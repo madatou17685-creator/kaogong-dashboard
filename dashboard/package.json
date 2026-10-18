@@ -1,0 +1,23 @@
+{
+  "name": "kaogong-dashboard",
+  "version": "2.0.0",
+  "private": true,
+  "type": "module",
+  "description": "粉笔学习仪表盘：行测学习数据采集、指标计算与可视化",
+  "engines": {
+    "node": ">=22"
+  },
+  "workspaces": [
+    "packages/*",
+    "apps/*"
+  ],
+  "scripts": {
+    "dev": "npm run dev -w @kg/web",
+    "build": "npm run build -w @kg/web",
+    "start": "npm run start -w @kg/web",
+    "db:migrate": "node --experimental-strip-types packages/db/src/migrate.ts",
+    "sync": "node --experimental-strip-types apps/collector/src/index.ts",
+    "verify": "node --experimental-strip-types scripts/verify.ts",
+    "backup": "node --experimental-strip-types scripts/backup.ts"
+  }
+}
