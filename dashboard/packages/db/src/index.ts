@@ -12,3 +12,4 @@ export * from "./repo/answers.ts";
 export * from "./repo/reports.ts";
 export * from "./repo/errors.ts";
 export * from "./repo/rollup.ts";
+export * from "./queries/coverage.ts";

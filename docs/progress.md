@@ -15,6 +15,7 @@
 | 2026-10-19 | T1.5 逐题作答明细 | 0.8h | 两阶段写入：阶段 1（`--reports`）写 4109 行骨架，阶段 2（`--details`）125 次请求补 time/flag/choice/question_index，updated=988 timed=948 orphan=0。`verify` 45/45。偏差：`time_sec IS NULL` 实测 236 而非预期的 276（实际构成 = 236 条 NULL + 40 条 `time=0`，合计 276 与预期一致）；60 套样本与模块 depth=0 全部复现任务书 §1.5 新表，包括 `69.3`/`61.7` 双分母 |
 | 2026-10-19 | T1.6 报告快照 + T1.7 错题清单 | 0.7h | 新增 0003 迁移（4 组变更）、`repo/reports.ts`、`repo/errors.ts`、`syncReport.ts`、`syncErrors.ts`。快照 append-only（连跑两次 → 2 条快照 / 610 行 stats）；错题 849 道、模块 255/201/95/94/91/76/37、`full_path` 全部以 module 开头。`verify` 58/58。偏差：①任务书「3451 条记录」是**原始记录数**（含父子重复），不是节点数；实测 306 节点 / 849 唯一题，已按实测走；②报告树 `correctCount` 字段 305/305 缺失，stats 的 `correct_count` 用 `answerCount × correctRatio / 100` 反算；③`wrong_questions.miss_count` 默认值是 1 而非 0，写入层必须显式赋值 0（已在 0003 注释说明） |
 | 2026-10-19 | T2.1 日汇总 + 0004 蓝图 | 0.7h | 98 天 / 375 场 / 151 完成 / 2837 已答 / 1985 对 / 93832 秒 / 126 场有耗时；双向 EXCEPT 0 行；by_module 4109/1985；蓝图一级 90 / 子行 10 / effective 10·20；typecheck + build 通过。偏差：①`sync_runs id=10` 为 absent 分支的合成测试，非真实失败；②成功 rollup 不单独写 `sync_runs`（避免每天 288 条），只有失败才写；③`--json` 仍仅支持 `--status` 与 `verify`，README 已注明 |
+| 2026-10-19 | T2.2 覆盖与可信度 | 0.5h | 新增 `queries/coverage.ts`：最新快照 305 节点、六模块覆盖率 2.20/3.19/7.83/2.55/7.49/6.14%、总计 1699/28663=5.93%；父子不求和（63 父 / 44 相等 / 19 不等 / 0 父<最大子）；收缩正确率 prior=最近 n≥30 祖先，唯物史观 53.3147%。ADR 补 D19/D20。偏差：M2-09 初版误把 depth=3 求和（1636）也断言 >1699，已改为逐层精确断言 1699/1980/2184/1636；M2 组随 T2.4 一起提交 |
 
 ## 当前状态
 
