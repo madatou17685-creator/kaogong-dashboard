@@ -61,6 +61,75 @@ export interface SessionSpeedRow {
   p90Sec: number | null;
 }
 
+export interface SlowestAnswerRow {
+  questionId: number;
+  timeSec: number;
+  correct: number | null;
+  sessionId: number;
+  sessionName: string;
+  sheetType: number | null;
+}
+
+/**
+ * 慢题 Top-N（T4.6）。
+ *
+ * 只取 answers.time_sec > 0：真题/模考 time 恒为 0（D7），自然被排除；
+ * NULL（未作答）也不进入。排序 time_sec DESC，再以 session_id/question_id
+ * 兜底，保证同一份数据两次查询顺序一致。
+ */
+export function getSlowestAnswers(
+  db: DatabaseSync,
+  limit: number = 10,
+): SlowestAnswerRow[] {
+  const safeLimit = Math.min(100, Math.max(0, Math.trunc(limit)));
+  if (safeLimit === 0) return [];
+
+  return db
+    .prepare(
+      `SELECT a.question_id AS questionId,
+              a.time_sec    AS timeSec,
+              a.correct     AS correct,
+              a.session_id  AS sessionId,
+              s.name        AS sessionName,
+              s.sheet_type  AS sheetType
+         FROM answers a
+         JOIN sessions s ON s.exercise_id = a.session_id
+        WHERE a.time_sec > 0
+        ORDER BY a.time_sec DESC, a.session_id DESC, a.question_id DESC
+        LIMIT ?`,
+    )
+    .all(safeLimit) as unknown as SlowestAnswerRow[];
+}
+
+/**
+ * 慢题条数（time_sec > 120），与 getSpeedSummary 同一练习窗口。
+ *
+ * 分母用 getSpeedSummary().overall.positiveTimeRecords；
+ * 页面显示「慢题占比」。last60 取最近 60 场练习，all 取 125 场。
+ */
+export function getSlowAnswerCount(
+  db: DatabaseSync,
+  window: SpeedWindow = "all",
+): number {
+  const limit = window === "last60" ? "LIMIT 60" : "";
+  const row = db
+    .prepare(
+      `WITH target AS (
+         SELECT exercise_id
+           FROM sessions
+          WHERE status = 1
+            AND sheet_type IN (${PRACTICE_TYPES})
+          ORDER BY updated_time DESC ${limit}
+       )
+       SELECT COUNT(*) AS count
+         FROM answers
+        WHERE session_id IN (SELECT exercise_id FROM target)
+          AND time_sec > 120`,
+    )
+    .get() as unknown as { count: number };
+  return row.count;
+}
+
 export interface SpeedSummary {
   window: SpeedWindow;
   sessionCount: number;

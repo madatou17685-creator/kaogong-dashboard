@@ -29,6 +29,88 @@ export interface TimeOfDayBucket {
   count: number;
 }
 
+export interface TimeOfDaySessionBucket {
+  hour: number;
+  sessions: number;
+}
+
+export interface WeekdaySessionBucket {
+  /** 0=周日，1=周一 … 6=周六 */
+  dow: number;
+  sessions: number;
+}
+
+/**
+ * 纯函数：把稀疏的小时聚合补成 0..23，按小时升序。
+ * 重复 hour 会累加；范围外的行忽略（防御 SQL 结果异常）。
+ */
+export function fillHourDistribution(
+  rows: readonly TimeOfDaySessionBucket[],
+): TimeOfDaySessionBucket[] {
+  const counts = new Map<number, number>();
+  for (const row of rows) {
+    if (!Number.isInteger(row.hour) || row.hour < 0 || row.hour > 23) continue;
+    counts.set(row.hour, (counts.get(row.hour) ?? 0) + row.sessions);
+  }
+  return Array.from({ length: 24 }, (_, hour) => ({
+    hour,
+    sessions: counts.get(hour) ?? 0,
+  }));
+}
+
+/** 纯函数：把稀疏的星期聚合补成 0..6（0=周日），按 dow 升序。 */
+export function fillWeekdayDistribution(
+  rows: readonly WeekdaySessionBucket[],
+): WeekdaySessionBucket[] {
+  const counts = new Map<number, number>();
+  for (const row of rows) {
+    if (!Number.isInteger(row.dow) || row.dow < 0 || row.dow > 6) continue;
+    counts.set(row.dow, (counts.get(row.dow) ?? 0) + row.sessions);
+  }
+  return Array.from({ length: 7 }, (_, dow) => ({
+    dow,
+    sessions: counts.get(dow) ?? 0,
+  }));
+}
+
+/**
+ * 时段分布：sessions.updated_time 按 Asia/Shanghai 小时聚合。
+ *
+ * SQLite 的 `+8 hours` 是固定偏移（中国无夏令时），与 D6 的归日口径一致。
+ * 含未完成场次：375 场都有 updated_time。
+ */
+export function getTimeOfDay(db: DatabaseSync): TimeOfDaySessionBucket[] {
+  const rows = db
+    .prepare(
+      `SELECT CAST(strftime('%H', updated_time / 1000, 'unixepoch', '+8 hours') AS INTEGER) AS hour,
+              COUNT(*) AS sessions
+         FROM sessions
+        WHERE updated_time IS NOT NULL
+        GROUP BY hour
+        ORDER BY hour`,
+    )
+    .all() as unknown as TimeOfDaySessionBucket[];
+  return fillHourDistribution(rows);
+}
+
+/**
+ * 星期分布：0=周日 … 6=周六，Asia/Shanghai。
+ * 与 getTimeOfDay 一样含未完成场次，不按窗口过滤。
+ */
+export function getWeekday(db: DatabaseSync): WeekdaySessionBucket[] {
+  const rows = db
+    .prepare(
+      `SELECT CAST(strftime('%w', updated_time / 1000, 'unixepoch', '+8 hours') AS INTEGER) AS dow,
+              COUNT(*) AS sessions
+         FROM sessions
+        WHERE updated_time IS NOT NULL
+        GROUP BY dow
+        ORDER BY dow`,
+    )
+    .all() as unknown as WeekdaySessionBucket[];
+  return fillWeekdayDistribution(rows);
+}
+
 export interface WeeklyVolumeRow {
   weekStart: string;
   answered: number;
@@ -240,20 +322,9 @@ export function getHabits(
     abandoned: number;
   };
 
-  const hourRows = db
-    .prepare(
-      `SELECT CAST(strftime('%H', updated_time / 1000, 'unixepoch', '+8 hours') AS INTEGER) AS hour,
-              COUNT(*) AS n
-         FROM sessions
-        WHERE updated_time IS NOT NULL
-        GROUP BY hour
-        ORDER BY hour`,
-    )
-    .all() as unknown as Array<{ hour: number; n: number }>;
-  const hourMap = new Map(hourRows.map((r) => [r.hour, r.n]));
-  const timeOfDay = Array.from({ length: 24 }, (_, hour) => ({
-    hour,
-    count: hourMap.get(hour) ?? 0,
+  const timeOfDay: TimeOfDayBucket[] = getTimeOfDay(db).map((row) => ({
+    hour: row.hour,
+    count: row.sessions,
   }));
   const timeOfDayPeaks = [...timeOfDay]
     .sort((a, b) => b.count - a.count || a.hour - b.hour)
