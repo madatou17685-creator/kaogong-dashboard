@@ -1,26 +1,76 @@
 @import "tailwindcss";
 
+/*
+ * next-themes 通过 <html class="dark"> 切换主题，而 Tailwind v4 的 dark:
+ * 默认走 prefers-color-scheme。必须显式改成 class 策略，否则所有 dark:
+ * 工具类都不会生效，而且不会报错。
+ */
+@custom-variant dark (&:where(.dark, .dark *));
+
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  color-scheme: light;
+
+  --canvas: #fafafa;
+  --surface: #ffffff;
+  --surface-2: #f4f4f5;
+  --line: rgb(0 0 0 / 8%);
+  --ink: #18181b;
+  --muted: #52525b;
+  --subtle: #71717a;
+  --accent: #0d9488;
+  --positive: #059669;
+  --negative: #dc2626;
+  --warning: #b45309;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+.dark {
+  color-scheme: dark;
+
+  --canvas: #0a0a0a;
+  --surface: #111111;
+  --surface-2: #161616;
+  --line: rgb(255 255 255 / 8%);
+  --ink: #ededed;
+  --muted: #a1a1aa;
+  --subtle: #71717a;
+  --accent: #2dd4bf;
+  --positive: #34d399;
+  --negative: #f87171;
+  --warning: #fbbf24;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+@theme {
+  --font-sans:
+    -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC",
+    "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif;
+  --font-mono: "SF Mono", ui-monospace, Menlo, monospace;
+  --radius-card: 0.75rem;
+}
+
+/*
+ * 用普通 @theme（而不是 inline）让 Tailwind 把 --color-* 变量写进产物，
+ * 便于 grep 审计令牌；颜色值仍然引用 --accent 等运行时变量，
+ * 因此 .dark 覆盖后所有工具类会跟着切换。
+ */
+@theme {
+  --color-canvas: var(--canvas);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-line: var(--line);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-subtle: var(--subtle);
+  --color-accent: var(--accent);
+  --color-positive: var(--positive);
+  --color-negative: var(--negative);
+  --color-warning: var(--warning);
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  min-height: 100%;
+  background-color: var(--canvas);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
 }

@@ -24,6 +24,7 @@
 | 2026-10-19 | T2.8 套卷指标 | 0.4h | 新增 `queries/sessions.ts`：有效套卷阈值 0.9（与分数无关）；valid 15 套均值 64.21 / 总体 sd 3.92 / 最低 57 / 最高 73.3 / 平均百分位 60.7；partial 11 套均值 14.20 / 最低 0 / 最高 33 / 平均百分位 0.2，stdDev=null 且不参与 valid；all 26 只给计数/清单、stats=null；云南卷 3900638915 = 73.3/63.3/77；总览 375/151/224/223，套卷完成 26 / 有效 15。ADR 插入 D24（总体标准差公式与阈值理由）。M2-34~38，verify 101/101。偏差：partial 标准差按需求返回 null（不计算）；all 不提供均值 |
 | 2026-10-19 | T2.9 指标纯函数单测 | 0.4h | 不装 vitest/jest，Node 24.22 `node --test` 直接跑 `.test.ts`；7 个测试文件、8 组纯函数/算法、**35 个用例，pass 35 / fail 0**。覆盖 shrink、roi、projectionA/B、coverage 聚合（父不 sum 子）、dailyRollup NULL 语义、validExam 0.89/0.9/0.91、streakGap（空/单日/连续 6/断档 326·400）、percentile（1..100→P90 90.1/P50 50.5）。为共享公式，生产代码抽出并复用纯函数：coverage shrink/ratio/summarizeDepth0、priority roiScore、projection projectionScore、rollup deriveDailyRollupTiming；数值无变化。`npm test` 35/35，verify 101/101，typecheck + build 通过 |
 | 2026-10-19 | T3.1 Next.js 初始化 | 0.4h | 依赖 `next-themes@0.4.6` / `lucide-react@1.59.0` / `@kg/db`（workspace）；`dev` / `start` 绑定 `127.0.0.1`。偏差：① 首次 build 在 TS 检查阶段报 TS5097（workspace 包内部用 `.ts` 后缀导入），按约定先试 `transpilePackages` 无效，确认 Turbopack 已 `Compiled successfully` 后移除；最终在 `apps/web/tsconfig.json` 加 `allowImportingTsExtensions`，build 通过。② 临时 spike 验证 `/spike` 为 ◐ Partial Prerender（`io()` 生效），`.next/static` 无 `node:sqlite` / `DatabaseSync` / `@kg/db`；无库 build exit 0 且不建库，`/spike` 200 含「数据库不可用」，恢复后显示 375；spike 已删除 |
+| 2026-10-19 | T3.2 设计令牌 | 0.4h | `globals.css` 两套 CSS 变量 + `@custom-variant dark` + `@theme` 颜色映射；深色默认 `#0A0A0A` / `#111` / white 8% / `#2DD4BF`；移除 Geist，改系统 CJK 字体栈；根布局 `suppressHydrationWarning` + `ThemeProvider`；`ThemeToggle` 带挂载占位；`body` 改 `min-h-dvh`；`/theme-preview` 临时展示 12 色块 / 字号阶梯 / 卡片 / 数字 / 按钮。验证：build 通过；产物含 `--color-accent:var(--accent)`、`--color-canvas`、`--radius-card:.75rem`、`.dark{...--canvas:#0a0a0a...}`、`min-height:100dvh`；`/theme-preview` 200 + `lang="zh-CN"` + `<title>考公仪表盘</title>` + next-themes 注入 `kg-theme`；ThemeToggle 实测 dark→light（body `#0A0A0A`→`#FAFAFA`，accent `#2DD4BF`→`#0D9488`，localStorage=`light`）；CDP 390/1440 均 `scrollWidth === innerWidth` 且无超宽元素；typecheck、`npm test` 35/35、verify 101/101。偏差：① Tailwind v4 `@theme inline` 不把 `--color-*` 写入产物，改为普通 `@theme`（主题切换仍走运行时变量）；② T3.1 删除 spike 后 `.next/dev/types` 残留旧路由，build 报 TS2307，清 `.next` 后恢复；③ headless Chrome `--window-size=390` 实际最小 500px，改用 CDP `Emulation.setDeviceMetricsOverride` 验证真实 390/1440 |
 
 ## M2 总结（2026-10-19）
 
@@ -32,7 +33,7 @@
 - **8 组纯函数单测 / 35 个用例**：`node --test`，pass 35 / fail 0；不新增依赖，测试不读库。
 - **新增迁移 0004_blueprint.sql**：`blueprints` / `blueprint_modules` / `daily_rollup.seconds_known` / `timed_sessions`。
 - **关键口径**：D19 报告树不是分区；D20 收缩先验 n≥30；D21 ROI 用 effective_q；D22 速度四分母 + P90 线性插值；D23 习惯 streak/双断档；D24 有效套卷 0.9 + 总体标准差；D25 错题观测账龄。
-- 数据层与指标层就绪；M3 Web 骨架进行中（T3.1 已完成）。
+- 数据层与指标层就绪；M3 Web 骨架进行中（T3.1–T3.2 已完成）。
 
 ## 当前状态
 
