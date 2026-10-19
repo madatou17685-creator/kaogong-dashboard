@@ -30,7 +30,7 @@ export interface DataTableProps<T> {
   /** 追加到每个 <tr> 的类名（例：整行点击需要 "relative"） */
   rowClassName?: string;
   /** 表格最小宽度类；窄屏列少的表可以调小 */
-  minWidthClassName?: string;
+  minWidthClass?: string;
 }
 
 const ALIGN_CLASS = {
@@ -58,7 +58,7 @@ export function DataTable<T>({
   caption,
   className,
   rowClassName,
-  minWidthClassName = "min-w-[560px]",
+  minWidthClass = "min-w-[560px]",
 }: DataTableProps<T>) {
   const pageSizeSafe = Math.max(1, pageSize);
   const totalPages = Math.max(1, Math.ceil(total / pageSizeSafe));
@@ -70,7 +70,7 @@ export function DataTable<T>({
         <table
           className={cn(
             "w-full border-collapse text-sm",
-            minWidthClassName,
+            minWidthClass,
           )}
         >
           {caption ? <caption className="sr-only">{caption}</caption> : null}

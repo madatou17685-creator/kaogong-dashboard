@@ -185,7 +185,7 @@ async function ModulesContent({
               total={data.leaves.length}
               hrefFor={hrefFor}
               rowClassName="relative hover:bg-surface-2/60"
-              minWidthClassName="min-w-[480px]"
+              minWidthClass="min-w-[480px]"
               caption="考点优先级表：按报告口径的作答正确率与缺口排序"
               empty={
                 <SectionEmpty

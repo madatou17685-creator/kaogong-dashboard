@@ -36,7 +36,7 @@ export function Panel({
         </div>
         {actions ? <div className="shrink-0">{actions}</div> : null}
       </div>
-      <div className={cn("p-4", bodyClassName)}>{children}</div>
+      <div className={bodyClassName ?? "p-4"}>{children}</div>
     </section>
   );
 }

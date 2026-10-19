@@ -375,3 +375,294 @@ export function getSessionChapters(
     elapsedTime: r.elapsed_time,
   }));
 }
+
+/** 单场逐题作答（T4.5 逐题网格） */
+export interface SessionAnswerRow {
+  questionId: number;
+  /** 练习场有 0 起序号；真题/模考全为 NULL */
+  questionIndex: number | null;
+  /** 1=对 0=错；NULL 防御性保留 */
+  correct: number | null;
+  /** 1=答对 -1=答错 10=未作答 */
+  answerStatus: number | null;
+  /** 秒；真题恒 0 */
+  timeSec: number | null;
+}
+
+export function getSessionAnswers(
+  db: DatabaseSync,
+  exerciseId: number,
+): SessionAnswerRow[] {
+  const rows = db
+    .prepare(
+      `SELECT question_id, question_index, correct, answer_status, time_sec
+         FROM answers
+        WHERE session_id = ?
+        ORDER BY question_id`,
+    )
+    .all(exerciseId) as unknown as Array<{
+    question_id: number;
+    question_index: number | null;
+    correct: number | null;
+    answer_status: number | null;
+    time_sec: number | null;
+  }>;
+  return rows.map((r) => ({
+    questionId: r.question_id,
+    questionIndex: r.question_index,
+    correct: r.correct,
+    answerStatus: r.answer_status,
+    timeSec: r.time_sec,
+  }));
+}
+
+/** 套卷列表视图（T4.5） */
+export const SESSION_VIEWS = ["all", "exams", "incomplete"] as const;
+export type SessionView = (typeof SESSION_VIEWS)[number];
+export const DEFAULT_SESSION_VIEW: SessionView = "all";
+
+export const SESSION_SORT_KEYS = ["updated", "score", "completion"] as const;
+export type SessionSortKey = (typeof SESSION_SORT_KEYS)[number];
+export const DEFAULT_SESSION_SORT: SessionSortKey = "updated";
+export const DEFAULT_SESSION_DIR: SessionSortDir = "desc";
+export const SESSION_PAGE_SIZE = 20;
+
+export type SessionSortDir = "asc" | "desc";
+
+export interface SessionListParams {
+  view: SessionView;
+  sort: SessionSortKey;
+  dir: SessionSortDir;
+  page: number;
+  pageSize: number;
+  /** true = 任一参数非法，已回退默认 */
+  fallback: boolean;
+}
+
+function firstParam(value: string | string[] | undefined): string | undefined {
+  return Array.isArray(value) ? value[0] : value;
+}
+
+export function parseSessionListParams(raw: {
+  view?: string | string[];
+  sort?: string | string[];
+  dir?: string | string[];
+  page?: string | string[];
+}): SessionListParams {
+  let fallback = false;
+
+  const rawView = firstParam(raw.view);
+  const view: SessionView = SESSION_VIEWS.some((item) => item === rawView)
+    ? (rawView as SessionView)
+    : DEFAULT_SESSION_VIEW;
+  if (rawView !== undefined && view !== rawView) fallback = true;
+
+  const rawSort = firstParam(raw.sort);
+  const sort: SessionSortKey = SESSION_SORT_KEYS.some(
+    (item) => item === rawSort,
+  )
+    ? (rawSort as SessionSortKey)
+    : DEFAULT_SESSION_SORT;
+  if (rawSort !== undefined && sort !== rawSort) fallback = true;
+
+  const rawDir = firstParam(raw.dir);
+  const dir: SessionSortDir =
+    rawDir === "asc" || rawDir === "desc" ? rawDir : DEFAULT_SESSION_DIR;
+  if (rawDir !== undefined && dir !== rawDir) fallback = true;
+
+  const rawPage = firstParam(raw.page);
+  const parsedPage =
+    rawPage !== undefined && /^\d+$/.test(rawPage) ? Number(rawPage) : 1;
+  if (rawPage !== undefined && !/^\d+$/.test(rawPage)) fallback = true;
+
+  return {
+    view,
+    sort,
+    dir,
+    page: Math.max(1, parsedPage),
+    pageSize: SESSION_PAGE_SIZE,
+    fallback,
+  };
+}
+
+export interface SessionListRow {
+  exerciseId: number;
+  name: string;
+  sheetType: number | null;
+  status: number | null;
+  updatedTime: number;
+  questionCount: number;
+  answerCount: number;
+  correctCount: number;
+  score: number;
+  fullMark: number;
+  paperRankPct: number | null;
+  /** answer_count / question_count；q=0 时为 0 */
+  completionRate: number;
+  /** 完成度 >= 0.9（只对真题/模考有展示意义） */
+  isValid: boolean;
+  /** status=0 且 updated_time < now−7d */
+  isAbandoned: boolean;
+}
+
+export interface SessionDetailRow extends SessionListRow {
+  paperAvgScore: number | null;
+  difficulty: number | null;
+  /** 秒；真题/模考恒 0（无逐题耗时） */
+  elapsedTime: number;
+}
+
+export interface SessionListResult {
+  rows: SessionListRow[];
+  total: number;
+  page: number;
+  totalPages: number;
+}
+
+const SESSION_SORT_SQL: Record<SessionSortKey, string> = {
+  updated: "updated_time",
+  // score 列混了两种量纲：真题 0–100，练习 score 恒为 0（页面显示 correct/question）。
+  // 排序必须归一化，否则 73.3/100 会排在 10/10 前面。
+  score: `(CASE
+    WHEN status != 1 THEN -1
+    WHEN full_mark > 0 THEN score * 1.0 / full_mark
+    WHEN question_count > 0 THEN CAST(correct_count AS REAL) / question_count
+    ELSE 0 END)`,
+  completion:
+    "(CASE WHEN question_count > 0 THEN CAST(answer_count AS REAL) / question_count ELSE 0 END)",
+};
+
+interface SessionListDbRow {
+  exercise_id: number;
+  name: string;
+  sheet_type: number | null;
+  status: number | null;
+  updated_time: number;
+  question_count: number;
+  answer_count: number;
+  correct_count: number;
+  score: number;
+  full_mark: number;
+  paper_rank_pct: number | null;
+  abandoned: number;
+}
+
+interface SessionDetailDbRow extends SessionListDbRow {
+  paper_avg_score: number | null;
+  difficulty: number | null;
+  elapsed_time: number;
+}
+
+function mapSessionRow(row: SessionListDbRow): SessionListRow {
+  return {
+    exerciseId: row.exercise_id,
+    name: row.name,
+    sheetType: row.sheet_type,
+    status: row.status,
+    updatedTime: row.updated_time,
+    questionCount: row.question_count,
+    answerCount: row.answer_count,
+    correctCount: row.correct_count,
+    score: row.score,
+    fullMark: row.full_mark,
+    paperRankPct: row.paper_rank_pct,
+    completionRate: ratio(row.answer_count, row.question_count),
+    isValid: isValidExam(row.answer_count, row.question_count),
+    isAbandoned: row.abandoned === 1,
+  };
+}
+
+/**
+ * 套卷列表（T4.5）。
+ *
+ * 视图：
+ *   all        → 375 场全部记录
+ *   exams      → status=1 且 sheet_type IN (1,2)，26 套
+ *   incomplete → status=0，224 场（其中 updated_time < now−7d 标弃卷）
+ *
+ * 排序只允许 updated / score / completion（白名单拼进 SQL）；
+ * 方向只允许 asc / desc；分页在 count 之后 clamp，避免 page=999 返回空表。
+ * 排序始终以 exercise_id DESC 兜底，保证同一 URL 结果确定。
+ *
+ * @param now 弃卷判定基准；verify / 单测可注入固定值
+ */
+export function listSessions(
+  db: DatabaseSync,
+  params: SessionListParams,
+  now: number = Date.now(),
+): SessionListResult {
+  const where =
+    params.view === "exams"
+      ? "status = 1 AND sheet_type IN (1, 2)"
+      : params.view === "incomplete"
+        ? "status = 0"
+        : "1 = 1";
+
+  const countRow = db
+    .prepare(`SELECT COUNT(*) AS total FROM sessions WHERE ${where}`)
+    .get() as unknown as { total: number };
+
+  const total = countRow.total;
+  const totalPages = Math.max(1, Math.ceil(total / params.pageSize));
+  const page = Math.min(Math.max(1, params.page), totalPages);
+  const offset = (page - 1) * params.pageSize;
+  const cutoff = now - ABANDONED_AFTER_DAYS * 86_400_000;
+
+  const direction = params.dir === "asc" ? "ASC" : "DESC";
+  const orderBy = `${SESSION_SORT_SQL[params.sort]} ${direction}, exercise_id DESC`;
+
+  const rows = db
+    .prepare(
+      `SELECT exercise_id, name, sheet_type, status, updated_time,
+              question_count, answer_count, correct_count, score, full_mark,
+              paper_rank_pct,
+              CASE WHEN status = 0 AND updated_time < ? THEN 1 ELSE 0 END AS abandoned
+         FROM sessions
+        WHERE ${where}
+        ORDER BY ${orderBy}
+        LIMIT ? OFFSET ?`,
+    )
+    .all(cutoff, params.pageSize, offset) as unknown as SessionListDbRow[];
+
+  return {
+    rows: rows.map(mapSessionRow),
+    total,
+    page,
+    totalPages,
+  };
+}
+
+/**
+ * 单场详情（T4.5）。
+ *
+ * 与 getExamSession 的区别：**不限制 status / sheet_type**。
+ * 列表 375 条全部可点，其中 224 条 status=0；若详情只查已完成真题，
+ * 这些链接会全部 404。未完成场次也可以看头部与「暂无明细」空态。
+ *
+ * @param now 弃卷判定基准；默认当前时间
+ */
+export function getSessionById(
+  db: DatabaseSync,
+  exerciseId: number,
+  now: number = Date.now(),
+): SessionDetailRow | null {
+  const cutoff = now - ABANDONED_AFTER_DAYS * 86_400_000;
+  const row = db
+    .prepare(
+      `SELECT exercise_id, name, sheet_type, status, updated_time,
+              question_count, answer_count, correct_count, score, full_mark,
+              paper_rank_pct, paper_avg_score, difficulty, elapsed_time,
+              CASE WHEN status = 0 AND updated_time < ? THEN 1 ELSE 0 END AS abandoned
+         FROM sessions
+        WHERE exercise_id = ?`,
+    )
+    .get(cutoff, exerciseId) as unknown as SessionDetailDbRow | undefined;
+
+  if (!row) return null;
+  return {
+    ...mapSessionRow(row),
+    paperAvgScore: row.paper_avg_score,
+    difficulty: row.difficulty,
+    elapsedTime: row.elapsed_time,
+  };
+}
