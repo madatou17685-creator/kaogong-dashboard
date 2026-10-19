@@ -23,6 +23,8 @@ T1.5 只需为 125 场练习（`sheet_type NOT IN (1,2)`）拉 `/api/xingce/exer
 - `report.difficulty` 实测 151/151 已是 1 位小数；`round1` 是防线，不是修正。
   注意 JS `Math.round(v*10)/10` 与 SQLite `ROUND(v,1)` 在 .x5 上不一致
   （`4.05` → JS 4.1 / SQLite 4.0），断言只对当前数据成立，属结构性保证。
-- 932 个唯一 `keypoint_id` 中有 5 个在不同场次挂在不同路径上
+- 单场 report 的 932 个唯一 `keypoint_id` 中有 5 个在不同场次挂在不同路径上
   （如 `28357` 既是「政治理论 > 新思想」又是「常识判断 > 政治常识 > 新思想」）。
-  `keypoint_catalog`（T1.6）不能拿 path 反推 keypoint_id。
+  这是 `session_keypoints` 的性质，**不适用于报告树**：
+  报告树实测 305 节点 / 305 唯一 id / 0 多路径 / 最大深度 3。
+  T1.6 写 `keypoint_catalog` 时不要把这 5 个多路径现象套过去。
