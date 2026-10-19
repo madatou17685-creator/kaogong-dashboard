@@ -1,0 +1,115 @@
+import { io } from "next/cache";
+import { cn } from "@/lib/cn";
+import { withReader } from "@/lib/db";
+import { readTopbarMeta } from "@/lib/queries/meta";
+
+const AS_OF_FORMATTER = new Intl.DateTimeFormat("zh-CN", {
+  timeZone: "Asia/Shanghai",
+  month: "2-digit",
+  day: "2-digit",
+  hour: "2-digit",
+  minute: "2-digit",
+  hour12: false,
+});
+
+function formatAsOf(ms: number): { date: string; time: string } {
+  const parts = AS_OF_FORMATTER.formatToParts(new Date(ms));
+  const value = (type: string) =>
+    parts.find((part) => part.type === type)?.value ?? "";
+
+  return {
+    date: `${value("month")}-${value("day")}`,
+    time: `${value("hour")}:${value("minute")}`,
+  };
+}
+
+function freshness(dataAsOf: number | null, now: number): {
+  dot: string;
+  title: string;
+} {
+  if (dataAsOf === null) {
+    return { dot: "bg-negative", title: "超过 24 小时未同步" };
+  }
+
+  const age = now - dataAsOf;
+  if (age < 6 * 60 * 60 * 1000) {
+    return { dot: "bg-positive", title: "正常" };
+  }
+  if (age <= 24 * 60 * 60 * 1000) {
+    return { dot: "bg-warning", title: "超过 6 小时未同步" };
+  }
+  return { dot: "bg-negative", title: "超过 24 小时未同步" };
+}
+
+export function TopbarMetaSkeleton() {
+  return (
+    <span className="inline-flex items-center gap-2" aria-hidden>
+      <span className="h-3 w-24 animate-pulse rounded bg-line sm:w-32" />
+      <span className="size-1.5 rounded-full bg-line" />
+    </span>
+  );
+}
+
+export function TopbarMetaError() {
+  return (
+    <span
+      className="inline-flex min-w-0 items-center gap-2 text-xs text-negative"
+      title="数据库不可用"
+    >
+      <span className="size-1.5 shrink-0 rounded-full bg-negative" aria-hidden />
+      <span className="truncate">数据库不可用</span>
+    </span>
+  );
+}
+
+export async function TopbarMeta() {
+  await io();
+
+  try {
+    const meta = withReader(readTopbarMeta);
+    const now = Date.now();
+    const tone = freshness(meta.dataAsOf, now);
+
+    if (meta.dataAsOf === null) {
+      return (
+        <span
+          className="inline-flex min-w-0 items-center gap-2 text-xs text-muted"
+          title={`数据截至 —，${tone.title}`}
+        >
+          <span className="truncate">
+            <span className="hidden sm:inline">数据截至 </span>
+            <span>—</span>
+          </span>
+          <span
+            className={cn("size-1.5 shrink-0 rounded-full", tone.dot)}
+            title={tone.title}
+            aria-hidden
+          />
+        </span>
+      );
+    }
+
+    const { date, time } = formatAsOf(meta.dataAsOf);
+    const label = `数据截至 ${date} ${time}`;
+
+    return (
+      <span
+        className="inline-flex min-w-0 items-center gap-2 text-xs text-muted"
+        title={`${label}，${tone.title}`}
+        aria-label={`${label}，${tone.title}`}
+      >
+        <span className="truncate">
+          <span className="hidden sm:inline">数据截至 {date} </span>
+          <span>{time}</span>
+        </span>
+        <span
+          className={cn("size-1.5 shrink-0 rounded-full", tone.dot)}
+          title={tone.title}
+          aria-hidden
+        />
+      </span>
+    );
+  } catch {
+    return <TopbarMetaError />;
+  }
+}

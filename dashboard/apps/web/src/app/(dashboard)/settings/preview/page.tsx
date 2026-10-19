@@ -1,5 +1,9 @@
-import { ThemeToggle } from "@/components/theme-toggle";
+import type { Metadata } from "next";
 import { cn } from "@/lib/cn";
+
+export const metadata: Metadata = {
+  title: "组件预览 · 考公仪表盘",
+};
 
 interface Token {
   name: string;
@@ -108,8 +112,7 @@ function Swatch({ token }: { token: Token }) {
 
 export default function ThemePreviewPage() {
   return (
-    <main className="min-h-screen bg-canvas px-4 py-8 text-ink md:px-10 md:py-12">
-      <div className="mx-auto max-w-5xl space-y-10">
+    <div className="mx-auto max-w-5xl space-y-10">
         <header className="flex flex-wrap items-start justify-between gap-4">
           <div>
             <p className="text-xs font-medium uppercase tracking-[0.18em] text-accent">
@@ -122,7 +125,6 @@ export default function ThemePreviewPage() {
               临时页面，用于检查深色 / 浅色两套变量。T3.6 后删除。
             </p>
           </div>
-          <ThemeToggle />
         </header>
 
         <section className="space-y-4">
@@ -210,7 +212,6 @@ export default function ThemePreviewPage() {
             radius-card 0.75rem · tabular-nums
           </p>
         </footer>
-      </div>
-    </main>
+    </div>
   );
 }
