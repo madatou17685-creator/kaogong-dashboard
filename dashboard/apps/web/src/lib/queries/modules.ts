@@ -18,6 +18,8 @@ import type {
 } from "@kg/db";
 import type { TreemapDatum } from "@/components/charts/module-treemap";
 import { REPORT_MODULE_ORDER } from "@kg/db";
+import type { KeypointDrawerItem } from "@/lib/keypoint-drawer";
+import { buildKeypointDrawerItems } from "@/lib/queries/keypoint-drawer";
 
 export interface ModuleCardData {
   module: string;
@@ -45,6 +47,8 @@ export interface ModulesPageData {
   treemap: TreemapDatum[];
   leaves: KeypointPriorityRow[];
   pageRows: KeypointPriorityRow[];
+  /** 抽屉数据：全部叶子预算，客户端 Map 查表，零请求 */
+  drawerItems: KeypointDrawerItem[];
   params: KeypointListParams;
   totalPages: number;
   lowSampleCount: number;
@@ -72,6 +76,7 @@ export function readModules(
 
   const sorted = sortKeypointRows(leaves, parsed.sort, parsed.dir as SortDir);
   const paginated = paginateKeypoints(sorted, parsed.page, KEYPOINT_PAGE_SIZE);
+  const drawerItems = buildKeypointDrawerItems(db, leaves);
 
   const priority: ModulePriorityRow[] = getModulePriority(db);
   const byModule = new Map(priority.map((row) => [row.module, row]));
@@ -129,6 +134,7 @@ export function readModules(
     treemap,
     leaves,
     pageRows: paginated.rows,
+    drawerItems,
     params: { ...parsed, page: paginated.page },
     totalPages: paginated.totalPages,
     lowSampleCount: leaves.filter((row) => row.lowSample).length,

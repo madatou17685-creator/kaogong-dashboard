@@ -181,6 +181,36 @@ export function getActiveWrongPaths(db: DatabaseSync): WrongPathRow[] {
 }
 
 /**
+ * 活跃错题的逐条 full_path（T4.4）。
+ *
+ * 与 getActiveWrongPaths 的 GROUP BY 版本不同：这里保留 849 条原始行，
+ * 由 JS 做前缀匹配。两版结果一致，但逐条版本能直接对应「一次取出 849 条」
+ * 的数据契约，避免以后有人误以为只查了聚合行。
+ */
+export function getActiveWrongFullPaths(db: DatabaseSync): string[] {
+  const rows = db
+    .prepare(
+      `SELECT full_path AS fullPath
+         FROM wrong_questions
+        WHERE cleared_at IS NULL AND full_path IS NOT NULL`,
+    )
+    .all() as unknown as Array<{ fullPath: string }>;
+  return rows.map((row) => row.fullPath);
+}
+
+/** 纯函数：full_path 前缀计数（与 countWrongByPrefix 同口径，输入为逐条路径） */
+export function countWrongFullPathsByPrefix(
+  paths: readonly string[],
+  path: string,
+): number {
+  let total = 0;
+  for (const fullPath of paths) {
+    if (fullPath === path || fullPath.startsWith(`${path} > `)) total += 1;
+  }
+  return total;
+}
+
+/**
  * 前缀匹配：路径相等，或 key 是 path 的祖先（path 以 `${key} > ` 开头）。
  *
  * 为什么带 ` > `：单纯 startsWith("数量关系") 会把「数量关系式」这类
@@ -224,42 +254,5 @@ export function pickWeakSiblings(
     .slice(0, Math.max(0, limit));
 }
 
-/**
- * 建议动作（规则写死，不用 LLM）。
- *
- * 目标是「一句可执行的话」，所以只暴露三件事：差距多少、补多少题、
- * 用多少题一组验证。所有分支都必须能在 n/gap 上复现。
- */
-export function buildAdvice(input: {
-  gap: number;
-  n: number;
-  rawAccuracy: number | null;
-  target: number;
-  q: number;
-}): string {
-  const targetPct = Math.round(input.target * 100);
-  const rawPct =
-    input.rawAccuracy === null ? null : Math.round(input.rawAccuracy * 100);
-
-  if (input.gap <= 0) {
-    return `已达标（目标 ${targetPct}%），保持每周一次复训，把时间让给缺口更大的考点。`;
-  }
-  if (input.n < 10) {
-    return `样本不足（n=${input.n}），先做 10 题建立基线，再判断是否值得投入。`;
-  }
-  if (rawPct !== null && rawPct < targetPct) {
-    return `当前 ${rawPct}%，低于目标 ${targetPct}%；以 20 题为一组，正确率连续两组过 ${targetPct}% 再加量。`;
-  }
-
-  // 原始值已达目标但收缩值没达：靠增加样本把噪声压下去。
-  const numerator = input.target * input.n - (input.rawAccuracy ?? 0) * input.n;
-  const denominator = (input.rawAccuracy ?? 0) - input.target;
-  const unlimited = denominator > 0 ? Math.ceil(numerator / denominator) : 0;
-  const remaining = Math.max(0, input.q - input.n);
-  const need = Math.min(Math.max(0, unlimited), remaining);
-
-  if (need <= 0) {
-    return `原始正确率已达目标，但样本仍偏少；再补 10 题巩固，避免回归。`;
-  }
-  return `先补 ${need} 题，把得分率稳定拉到 ${targetPct}% 以上。`;
-}
+// 建议动作的规则实现在 apps/web/src/lib/keypoint-advice.ts（T4.4）：
+// 它是纯展示规则，不属于指标层，放在 Web 侧可以单测而不依赖数据库。

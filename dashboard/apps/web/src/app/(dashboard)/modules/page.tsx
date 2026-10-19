@@ -7,9 +7,9 @@ import { ModuleTreemap } from "@/components/charts/module-treemap";
 import { DataTable, type DataTableColumn } from "@/components/data-table";
 import { DbErrorState, SectionEmpty } from "@/components/db-states";
 import {
-  KeypointFocusProvider,
+  KeypointDrawerProvider,
   KeypointRowTrigger,
-} from "@/components/keypoints/row-trigger";
+} from "@/components/keypoint-drawer";
 import { ModuleCard } from "@/components/module-card";
 import { Panel } from "@/components/panel";
 import { Skeleton } from "@/components/states";
@@ -174,7 +174,7 @@ async function ModulesContent({
           className="min-w-0"
           bodyClassName="p-0"
         >
-          <KeypointFocusProvider>
+          <KeypointDrawerProvider items={data.drawerItems}>
             <DataTable
               columns={buildColumns()}
               rows={data.pageRows}
@@ -195,7 +195,7 @@ async function ModulesContent({
                 />
               }
             />
-          </KeypointFocusProvider>
+          </KeypointDrawerProvider>
         </Panel>
       </div>
 
