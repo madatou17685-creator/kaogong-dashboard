@@ -42,3 +42,5 @@
 
 - 首次 `npm install` 出现 `5 high severity vulnerabilities`（Next.js 依赖树），暂不处理，等 M5 性能阶段统一评估。
 - `create-next-app` 在 `dashboard/` 下用 `apps/web` 目标成功；用 `apps/web` 且父目录不存在时会报 "path is not writable"，需先 `mkdir -p apps`。
+
+- 2026-10-19 可复现性验证通过 ✓（从零重建：migrate → history 13 次 → reports 151 次 → details 125 次，共 289 次请求；answers 4109 / timed 948 / 82806 秒 / zero 2925 / null 236 / qidx 988 / choice 988 / chapters 263 / keypoints 4772 / detail ok 125·na 26·null 224 / 60 套 548-488-33808，与重建前逐项相等；verify 45/45）
