@@ -511,3 +511,29 @@ nearest-rank 会得到 144，M2-25 专门锁死这一点。中位数用同一函
 6. `asOf` 可注入：verify 固定 2026-10-19，保证「182 天」可复现；UI 默认今天。
 
 代码：`packages/db/src/queries/habits.ts`；断言：`M2-26` ~ `M2-30`。
+
+---
+
+## D25. 错题负债：区分活跃/清除，账龄只能是观测账龄
+
+**事实**：`wrong_questions.first_seen_at` 全部等于首次同步时刻
+（2026-10-19 15:10:31），粉笔接口不提供错题实际产生时间。当前只有 1 次
+`wrong_questions` 成功观测。
+
+**决定**：
+
+1. 活跃（`cleared_at IS NULL`）与清除（`cleared_at IS NOT NULL`）**分开计数**，
+   禁止用 `total − cleared` 反推活跃。
+2. 负债率 = 活跃 / 最新 `report_snapshots.answer_count`（当前 849/3230=26.28%）；
+   快照为空则返回 `null`。**不用** sessions.answer_count 2837。
+3. 账龄必须返回：
+   - `tracking_since`（当前 2026-10-19）
+   - `tracking_days`（当前 0）
+   - `aging_mode = 'observed_since_tracking'`
+   - 文案「观测账龄」，不能写「错题账龄」。
+4. 周新增/清除在 `tracking_days < 7` 或成功观测 < 2 次时返回 **null**，不返回 0。
+5. 未来实现「本周新增」必须用 `first_seen_at`，**不能用 `last_seen_at`**；
+   `last_seen_at` 是最近一次仍在错题本里的时间，不是产生时间。
+6. 模块分布包含「非行测考试大纲的题目」，7 个模块之和必须 = 活跃数 849。
+
+代码：`packages/db/src/queries/errors.ts`；断言：`M2-31` ~ `M2-33`。

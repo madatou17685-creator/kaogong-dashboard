@@ -17,3 +17,4 @@ export * from "./queries/priority.ts";
 export * from "./queries/projection.ts";
 export * from "./queries/speed.ts";
 export * from "./queries/habits.ts";
+export * from "./queries/errors.ts";

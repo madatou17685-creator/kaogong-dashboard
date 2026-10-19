@@ -25,6 +25,7 @@ import {
   getProjection,
   getSpeedSummary,
   getTopRoi,
+  getWrongDebt,
   loadActiveBlueprint,
 } from "../../packages/db/src/index.ts";
 
@@ -1048,6 +1049,85 @@ export const metricsGroup: CheckGroup = {
               .map((x) => `${String(x.hour).padStart(2, "0")}:${x.count}`)
               .join(" / "),
             repro: "npm run verify -- --only=M2-30",
+          };
+        }),
+    },
+    {
+      id: "M2-31",
+      name: "错题 849 / 0 清除 / miss 0 / 7 模块",
+      run: () =>
+        withDb((db) => {
+          const now = Date.parse("2026-10-19T23:59:59+08:00");
+          const d = getWrongDebt(db, now);
+          const expected = new Map<string, number>([
+            ["政治理论", 76],
+            ["常识判断", 95],
+            ["言语理解与表达", 201],
+            ["数量关系", 91],
+            ["判断推理", 255],
+            ["资料分析", 94],
+            ["非行测考试大纲的题目", 37],
+          ]);
+          const ok =
+            d.active === 849 &&
+            d.cleared === 0 &&
+            d.missCountTotal === 0 &&
+            d.moduleDistribution.length === 7 &&
+            d.moduleDistributionSum === 849 &&
+            d.moduleDistribution.every((m) => expected.get(m.module) === m.active) &&
+            [...expected].every(([name, n]) =>
+              d.moduleDistribution.some((m) => m.module === name && m.active === n),
+            );
+          return {
+            ok,
+            detail:
+              `活跃 ${d.active} / 清除 ${d.cleared} / miss ${d.missCountTotal}; ` +
+              d.moduleDistribution.map((m) => `${m.module}:${m.active}`).join(" | ") +
+              `; Σ=${d.moduleDistributionSum}`,
+            repro: "npm run verify -- --only=M2-31",
+          };
+        }),
+    },
+    {
+      id: "M2-32",
+      name: "错题负债率 26.28%",
+      run: () =>
+        withDb((db) => {
+          const now = Date.parse("2026-10-19T23:59:59+08:00");
+          const d = getWrongDebt(db, now);
+          const expected = 849 / 3230;
+          return {
+            ok:
+              d.reportAnswerCount === 3230 &&
+              d.debtRatio !== null &&
+              near(d.debtRatio, expected, 0.0001),
+            detail:
+              `${d.active} / ${d.reportAnswerCount} = ` +
+              `${d.debtRatio === null ? "-" : (d.debtRatio * 100).toFixed(2)}%`,
+            repro: "npm run verify -- --only=M2-32",
+          };
+        }),
+    },
+    {
+      id: "M2-33",
+      name: "tracking_since / weekly null / tracking_days",
+      run: () =>
+        withDb((db) => {
+          const now = Date.parse("2026-10-19T23:59:59+08:00");
+          const d = getWrongDebt(db, now);
+          return {
+            ok:
+              d.trackingSinceDate === "2026-10-19" &&
+              d.trackingDays === 0 &&
+              d.agingMode === "observed_since_tracking" &&
+              d.weekly.available === false &&
+              d.weekly.newCount === null &&
+              d.weekly.clearedCount === null,
+            detail:
+              `tracking_since=${d.trackingSinceDate} tracking_days=${d.trackingDays} ` +
+              `aging_mode=${d.agingMode} weekly=${d.weekly.available ? "available" : "null"} ` +
+              `reason=${d.weekly.reason ?? "-"}`,
+            repro: "npm run verify -- --only=M2-33",
           };
         }),
     },
