@@ -61,6 +61,52 @@ export interface RollupResult {
   recomputedAt: number;
 }
 
+export interface DailyRollupTimingInput {
+  seconds: number;
+  timedSessions: number;
+}
+
+export interface DailyRollupTiming {
+  /** timed_sessions=0 时为 null，不写 0 */
+  secondsKnown: number | null;
+  /** timed_sessions=0 时为 null；否则四舍五入到分钟 */
+  minutes: number | null;
+}
+
+/** 纯函数：日汇总的 minutes/secondsKnown 语义（T2.1 / D22） */
+export function deriveDailyRollupTiming(
+  input: DailyRollupTimingInput,
+): DailyRollupTiming {
+  if (input.timedSessions <= 0) {
+    return { secondsKnown: null, minutes: null };
+  }
+  const secondsKnown = input.seconds;
+  return {
+    secondsKnown,
+    minutes: Math.round(secondsKnown / 60),
+  };
+}
+
+export interface DailyRollupInputRow extends DailyRollupTimingInput {
+  date: string;
+  sessions: number;
+  completed: number;
+  answered: number;
+  correct: number;
+}
+
+export type DailyRollupDerivedRow = DailyRollupInputRow & DailyRollupTiming;
+
+/** 纯函数：批量派生日汇总；空数组返回空数组 */
+export function aggregateDailyRollup(
+  rows: readonly DailyRollupInputRow[],
+): DailyRollupDerivedRow[] {
+  return rows.map((row) => ({
+    ...row,
+    ...deriveDailyRollupTiming(row),
+  }));
+}
+
 interface SessionDayAgg {
   date: string;
   sessions: number;
@@ -178,8 +224,12 @@ export function recomputeDailyRollup(
 
     for (const row of sessionDays) {
       const timed = Number(row.timed_sessions ?? 0);
-      const knownSeconds = timed > 0 ? Number(row.seconds ?? 0) : null;
-      const minutes = knownSeconds === null ? null : Math.round(knownSeconds / 60);
+      const timing = deriveDailyRollupTiming({
+        seconds: Number(row.seconds ?? 0),
+        timedSessions: timed,
+      });
+      const knownSeconds = timing.secondsKnown;
+      const minutes = timing.minutes;
 
       let byModuleJson: string | null = null;
       const byModule = modulesByDate.get(row.date);

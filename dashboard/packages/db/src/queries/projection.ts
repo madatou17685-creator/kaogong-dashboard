@@ -77,6 +77,87 @@ export interface ProjectionOptions {
   scienceAccuracy?: number;
 }
 
+/** 纯函数测试用的六模块正确率（0-1） */
+export interface ModuleAccuracyInput {
+  politics: number;
+  common: number;
+  verbal: number;
+  quantity: number;
+  judgment: number;
+  data: number;
+}
+
+export interface ProjectionPart {
+  questionCount: number;
+  accuracy: number;
+}
+
+/** 纯函数：Σ(q×acc)/Σq×100 */
+export function projectionScore(
+  parts: readonly ProjectionPart[],
+): number {
+  const total = parts.reduce((sum, p) => sum + p.questionCount, 0);
+  if (total <= 0) return 0;
+  const weighted = parts.reduce(
+    (sum, p) => sum + p.questionCount * p.accuracy,
+    0,
+  );
+  return (weighted / total) * 100;
+}
+
+/** 固定广东 90 题蓝图；数字推理/科学推理各 5，从父行拆出 */
+const FIXED_BLUEPRINT = {
+  politics: 8,
+  common: 7,
+  verbal: 15,
+  digital: 5,
+  math: 10,
+  science: 5,
+  judgmentOther: 20,
+  data: 20,
+} as const;
+
+function fixedParts(
+  acc: ModuleAccuracyInput,
+  digitalAccuracy: number,
+  scienceAccuracy: number,
+): ProjectionPart[] {
+  return [
+    { questionCount: FIXED_BLUEPRINT.politics, accuracy: acc.politics },
+    { questionCount: FIXED_BLUEPRINT.common, accuracy: acc.common },
+    { questionCount: FIXED_BLUEPRINT.verbal, accuracy: acc.verbal },
+    { questionCount: FIXED_BLUEPRINT.digital, accuracy: digitalAccuracy },
+    { questionCount: FIXED_BLUEPRINT.math, accuracy: acc.quantity },
+    { questionCount: FIXED_BLUEPRINT.science, accuracy: scienceAccuracy },
+    { questionCount: FIXED_BLUEPRINT.judgmentOther, accuracy: acc.judgment },
+    { questionCount: FIXED_BLUEPRINT.data, accuracy: acc.data },
+  ];
+}
+
+/** 纯函数：A 方案（数推/科推均 0） */
+export function projectionA(acc: ModuleAccuracyInput): number {
+  return projectionScore(fixedParts(acc, 0, 0));
+}
+
+/** 纯函数：B 方案（数推用给定值，默认 0.28；科推 0） */
+export function projectionB(
+  acc: ModuleAccuracyInput,
+  digitalAccuracy: number = 0.28,
+): number {
+  return projectionScore(fixedParts(acc, digitalAccuracy, 0));
+}
+
+/** 纯函数：科推情景（如 0.6） */
+export function projectionScience(
+  acc: ModuleAccuracyInput,
+  digitalAccuracy: number,
+  scienceAccuracy: number,
+): number {
+  return projectionScore(
+    fixedParts(acc, digitalAccuracy, scienceAccuracy),
+  );
+}
+
 /** 某个单场考点名（如数字推理/科学推理）的跨场统计 */
 export function getSingleSessionKeypointStats(
   db: DatabaseSync,
@@ -321,9 +402,7 @@ export function getProjection(
     }
   }
 
-  result.score =
-    result.totalQuestions > 0
-      ? (result.weightedCorrect / result.totalQuestions) * 100
-      : 0;
+  // 与纯函数 projectionScore 共用同一公式：Σ(q×acc)/Σq×100
+  result.score = projectionScore(result.lines);
   return result;
 }

@@ -211,7 +211,12 @@ export interface UnseenKeypointRow {
   priorN: number | null;
 }
 
-function roiOf(
+/**
+ * 纯函数：ROI 排序指数。
+ * gap 是比例（0-1），effectiveQ 是题量，share 是比例，unans 是题量；
+ * 分母 1+ln(1+unans)。只用于排序，不是分数。
+ */
+export function roiScore(
   gap: number,
   effectiveQ: number,
   share: number,
@@ -269,7 +274,7 @@ export function getModulePriority(db: DatabaseSync): ModulePriorityRow[] {
       unanswered,
       blueprintQ: effectiveQ,
       blueprintFullQ: parent.questionCount,
-      roi: roiOf(node.gap, effectiveQ, 1, unanswered),
+      roi: roiScore(node.gap, effectiveQ, 1, unanswered),
       missing: false,
     };
   });
@@ -308,7 +313,7 @@ export function getLeafPriority(db: DatabaseSync): KeypointPriorityRow[] {
     const effectiveQ = blueprint.effectiveQ.get(node.module) ?? 0;
     const share = node.q / moduleNode.q;
     const unanswered = Math.max(0, node.q - node.n);
-    const roi = roiOf(node.gap, effectiveQ, share, unanswered);
+    const roi = roiScore(node.gap, effectiveQ, share, unanswered);
 
     rows.push({
       keypointId: node.keypointId,

@@ -63,6 +63,50 @@ export interface CoverageNode {
   childrenCount: number;
 }
 
+/** 纯函数：贝叶斯收缩正确率（0-1） */
+export function shrinkAccuracy(
+  correct: number,
+  answered: number,
+  prior: number,
+  k: number = SHRINK_K,
+): number {
+  return (correct + prior * k) / (answered + k);
+}
+
+/** 纯函数：缺口不为负（target 达成时返回 0） */
+export function gapAgainstTarget(shrunk: number, target: number): number {
+  return Math.max(0, target - shrunk);
+}
+
+/** 纯函数：覆盖率；q=0 返回 null，n=0 且 q>0 返回 0（不是 NaN） */
+export function coverageRatio(
+  answered: number,
+  bank: number,
+): number | null {
+  return bank > 0 ? answered / bank : null;
+}
+
+export interface CoverageAggregateNode {
+  keypointId: number;
+  parentId: number | null;
+  depth: number;
+  n: number;
+  q: number;
+}
+
+/**
+ * 纯函数：只加 depth=0 的合计。
+ * 这是「父节点不 sum 子节点」的唯一允许聚合方式；中间层会交叉重叠。
+ */
+export function summarizeDepth0(
+  nodes: readonly CoverageAggregateNode[],
+): { answered: number; bank: number; coverage: number | null } {
+  const roots = nodes.filter((n) => n.depth === 0);
+  const answered = roots.reduce((sum, n) => sum + n.n, 0);
+  const bank = roots.reduce((sum, n) => sum + n.q, 0);
+  return { answered, bank, coverage: coverageRatio(answered, bank) };
+}
+
 export interface CoverageTotals {
   snapshotId: number;
   capturedAt: number;
@@ -183,7 +227,7 @@ export function getCoverageTree(db: DatabaseSync): CoverageNode[] {
     const correct = numberOrZero(row.correct_count);
     const q = numberOrZero(row.question_count);
     const priorInfo = buildPrior(row, byId);
-    const shrunk = (correct + priorInfo.prior * SHRINK_K) / (n + SHRINK_K);
+    const shrunk = shrinkAccuracy(correct, n, priorInfo.prior);
     const target = buildTarget(row, byId);
     const root = rootOf(row, byId);
     const children = childrenCount.get(row.keypoint_id) ?? 0;
@@ -198,7 +242,7 @@ export function getCoverageTree(db: DatabaseSync): CoverageNode[] {
       n,
       correct,
       q,
-      coverage: q > 0 ? n / q : null,
+      coverage: coverageRatio(n, q),
       rawAccuracy:
         n > 0 && row.correct_ratio !== null ? row.correct_ratio / 100 : null,
       shrunkAccuracy: shrunk,
@@ -236,17 +280,16 @@ export function getCoverageTotals(db: DatabaseSync): CoverageTotals | null {
   const snapshot = getLatestSnapshot(db);
   if (!snapshot) return null;
   const modules = getModuleCoverage(db);
-  const outlineAnswered = modules.reduce((sum, m) => sum + m.n, 0);
-  const outlineBank = modules.reduce((sum, m) => sum + m.q, 0);
+  const totals = summarizeDepth0(modules);
   const reportAnswerCount = numberOrZero(snapshot.answer_count);
   return {
     snapshotId: snapshot.id,
     capturedAt: snapshot.captured_at,
     reportAnswerCount,
     reportCorrectCount: numberOrZero(snapshot.correct_count),
-    outlineAnswered,
-    outlineBank,
-    coverage: outlineBank > 0 ? outlineAnswered / outlineBank : 0,
-    outsideOutline: Math.max(0, reportAnswerCount - outlineAnswered),
+    outlineAnswered: totals.answered,
+    outlineBank: totals.bank,
+    coverage: totals.coverage ?? 0,
+    outsideOutline: Math.max(0, reportAnswerCount - totals.answered),
   };
 }
