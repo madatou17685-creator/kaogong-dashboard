@@ -288,3 +288,29 @@ correct_count = round(answerCount × correctRatio / 100)
 > 注意：`answerCount × correctRatio / 100` 之所以能得到整数，是因为
 > `correctRatio` 本身就是 `correctCount / answerCount × 100`。这是往返恒等式，
 > 不是巧合；但依赖浮点运算，所以必须 `Math.round`，不能直接截断。
+
+---
+
+## D18. sessions 是可变状态，不是历史事实
+
+`sessions` 的 `difficulty` / `question_count` / `score` / `paper_rank_pct` 等字段
+**每次重拉 report 都会被覆盖**（T1.8 的 S2 实测：重拉后 `difficulty` 与之前一致，
+但机制上会被改写；接口若改了这套卷的难度，值就会跟着变）。
+
+因此：
+
+| 分析类型 | 数据源 | 例子 |
+|---|---|---|
+| **当前状态** | `sessions` | 最新分数、当前覆盖率、最新排名 |
+| **跨时间** | `report_snapshots` 或 `session_keypoints` 的历史快照 | 难度趋势、分数变化、正确率演变 |
+
+**硬约束**：
+
+1. 禁止用 `sessions.difficulty` 做「难度 vs 正确率」之类的跨时间分析。
+   那样得到的「难度越高正确率越低」其实是**被覆盖后的当前值**与历史正确率
+   的错配，结论无效。
+2. `report_snapshots` 目前**没有 `difficulty` 列**。若 T2.x 需要
+   「难度-正确率」相关性分析，必须新增快照列（`0004_*.sql`），
+   禁止用 `sessions` 代替。
+3. 同理，`sessions.score` 只代表「最后一次拉取时的分数」，
+   不是「用户在这套卷子上的历史最好成绩」。需要历史时读快照。

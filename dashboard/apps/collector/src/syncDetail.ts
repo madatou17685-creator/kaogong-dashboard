@@ -55,6 +55,12 @@ export interface SyncDetailOptions {
   /** 忽略断点，重拉全部 status=1 且非真题的会话 */
   force?: boolean;
   verbose?: boolean;
+  /** 增量模式：额外命中「updated_time > fetched_at」、要求骨架已就绪、时钟兜底 */
+  incremental?: boolean;
+  /** 本轮最多处理几场（undefined = 不限） */
+  limit?: number;
+  /** 本次运行的基准时间（每次运行算一次） */
+  now?: number;
 }
 
 export interface SyncDetailFailure {
@@ -76,6 +82,8 @@ export interface SyncDetailResult {
   notApplicableCount: number;
   /** 因缺 answers 骨架而跳过的场次数（前置条件未满足，不是接口故障） */
   missingSkeletonCount: number;
+  /** 因预算上限而未处理、留给下次的场次数 */
+  remaining: number;
   /** 被 UPDATE 的行数合计 */
   updatedRows: number;
   /** 其中 time_sec > 0 的条数 */
@@ -147,6 +155,7 @@ export async function syncDetail(
     skippedCount: 0,
     notApplicableCount: 0,
     missingSkeletonCount: 0,
+    remaining: 0,
     updatedRows: 0,
     timedRows: 0,
     orphanEntries: 0,
@@ -196,7 +205,21 @@ export async function syncDetail(
       targets.push(row);
     }
   } else {
-    targets = listPendingDetails(db, { force: options.force });
+    targets = listPendingDetails(db, {
+      force: options.force,
+      incremental: options.incremental,
+      limit: options.limit,
+      now: options.now,
+    });
+
+    if (options.limit !== undefined && targets.length >= options.limit) {
+      const all = listPendingDetails(db, {
+        force: options.force,
+        incremental: options.incremental,
+        now: options.now,
+      });
+      result.remaining = Math.max(0, all.length - targets.length);
+    }
   }
 
   // ── 2. 逐场串行（请求经 @kg/fenbi 的 150ms 串行队列）──────────────────

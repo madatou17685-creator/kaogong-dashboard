@@ -28,3 +28,10 @@ T1.5 只需为 125 场练习（`sheet_type NOT IN (1,2)`）拉 `/api/xingce/exer
   这是 `session_keypoints` 的性质，**不适用于报告树**：
   报告树实测 305 节点 / 305 唯一 id / 0 多路径 / 最大深度 3。
   T1.6 写 `keypoint_catalog` 时不要把这 5 个多路径现象套过去。
+- `sessions.difficulty` 是**可变字段**，每次重拉 report 都会被覆盖。
+  跨时间分析必须用 `report_snapshots`，详见 **ADR D18**。
+- `--details`（非增量）**没有** `report_fetched_at IS NOT NULL` 闸门，
+  这是设计：用户显式要求补明细时不该被 report 状态挡住。
+  闸门只在 `--incremental` 里生效（S5 已验证：阻挡 → 放行）。
+- 手工构造测试时**必须清 `*_last_tried_at`**：1 小时退避会静默挡住选择器，
+  让测试误判成「判据失效」（S4 / S5 各踩过一次）。

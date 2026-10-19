@@ -36,6 +36,12 @@ export interface SyncSessionOptions {
   force?: boolean;
   /** 打印每场进度 */
   verbose?: boolean;
+  /** 增量模式：额外命中「updated_time > fetched_at」与时钟异常兜底 */
+  incremental?: boolean;
+  /** 本轮最多处理几场（undefined = 不限） */
+  limit?: number;
+  /** 本次运行的基准时间（每次运行算一次，避免长跑漂移） */
+  now?: number;
 }
 
 export interface SyncSessionFailure {
@@ -56,6 +62,8 @@ export interface SyncSessionResult {
   errorCount: number;
   /** status=0 被跳过的场次数 */
   skippedCount: number;
+  /** 因预算上限而未处理、留给下次的场次数 */
+  remaining: number;
   /** 失败明细（用于 sync_runs.error 摘要） */
   failures: SyncSessionFailure[];
   /** 成功写入的场次统计 */
@@ -135,6 +143,7 @@ export async function syncSession(
     invalidCount: 0,
     errorCount: 0,
     skippedCount: 0,
+    remaining: 0,
     failures: [],
     applied: [],
     error: null,
@@ -167,7 +176,22 @@ export async function syncSession(
       result.ok = false;
     }
   } else {
-    targets = listPendingReports(db, { force: options.force });
+    targets = listPendingReports(db, {
+      force: options.force,
+      incremental: options.incremental,
+      limit: options.limit,
+      now: options.now,
+    });
+
+    // 预算耗尽时统计「还剩多少场」：用同一套判据但不带 LIMIT 再查一次
+    if (options.limit !== undefined && targets.length >= options.limit) {
+      const all = listPendingReports(db, {
+        force: options.force,
+        incremental: options.incremental,
+        now: options.now,
+      });
+      result.remaining = Math.max(0, all.length - targets.length);
+    }
   }
 
   // ── 1. 逐场串行拉取 ───────────────────────────────────────────────────

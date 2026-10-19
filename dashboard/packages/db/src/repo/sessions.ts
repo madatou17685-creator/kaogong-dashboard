@@ -540,21 +540,65 @@ export interface PendingReportRow {
   status: number | null;
 }
 
+/**
+ * 选择待拉 report 的会话（断点续跑的唯一判据是 report_fetched_at）。
+ *
+ * 增量模式（`incremental: true`）比全量模式多两条判据：
+ *
+ *   1. `updated_time > report_fetched_at` → 拉过之后用户又改过（重做同一套卷）
+ *   2. `report_fetched_at > now + 1d`     → 时钟异常兜底（S4）
+ *
+ * 为什么需要第 2 条：`report_fetched_at` 是本地 Date.now()，若本地时钟曾跳到
+ * 未来，该列会变成未来时间，第 1 条永远不成立 → 该场被永久跳过。
+ * 阈值 1 天足够容忍正常时钟漂移。
+ *
+ * **只兜「fetched_at 在未来」，不做「太旧就重拉」** —— 后者会让每场每轮都重拉。
+ *
+ * now 由调用方传入并**在每次运行开始时算一次**，避免长跑时判定漂移。
+ */
 export function listPendingReports(
   db: DatabaseSync,
-  options: { force?: boolean; maxAttempts?: number; retryAfterMs?: number; now?: number } = {},
+  options: {
+    force?: boolean;
+    incremental?: boolean;
+    maxAttempts?: number;
+    retryAfterMs?: number;
+    now?: number;
+    limit?: number;
+  } = {},
 ): PendingReportRow[] {
   const maxAttempts = options.maxAttempts ?? 3;
   const retryAfterMs = options.retryAfterMs ?? 3_600_000;
   const now = options.now ?? Date.now();
+  const limit = options.limit ?? -1; // -1 = 不限（SQLite 语义）
+  const clockGuard = now + 86_400_000;
 
   if (options.force) {
     return db
       .prepare(
         `SELECT exercise_id, name, status FROM sessions
-          WHERE status = 1 ORDER BY updated_time DESC`,
+          WHERE status = 1
+          ORDER BY updated_time DESC
+          LIMIT ?`,
       )
-      .all() as unknown as PendingReportRow[];
+      .all(limit) as unknown as PendingReportRow[];
+  }
+
+  if (options.incremental) {
+    return db
+      .prepare(
+        `SELECT exercise_id, name, status FROM sessions
+          WHERE status = 1
+            AND (report_fetched_at IS NULL
+                 OR updated_time > report_fetched_at
+                 OR report_fetched_at > ?)
+            AND (report_status IS NULL OR report_status NOT IN ('absent'))
+            AND report_attempts < ?
+            AND (report_last_tried_at IS NULL OR report_last_tried_at < ?)
+          ORDER BY updated_time DESC
+          LIMIT ?`,
+      )
+      .all(clockGuard, maxAttempts, now - retryAfterMs, limit) as unknown as PendingReportRow[];
   }
 
   return db
@@ -565,9 +609,10 @@ export function listPendingReports(
           AND (report_status IS NULL OR report_status NOT IN ('absent'))
           AND report_attempts < ?
           AND (report_last_tried_at IS NULL OR report_last_tried_at < ?)
-        ORDER BY updated_time DESC`,
+        ORDER BY updated_time DESC
+        LIMIT ?`,
     )
-    .all(maxAttempts, now - retryAfterMs) as unknown as PendingReportRow[];
+    .all(maxAttempts, now - retryAfterMs, limit) as unknown as PendingReportRow[];
 }
 
 /** 统计 report 采集状态（--status 与验收共用） */

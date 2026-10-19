@@ -26,6 +26,8 @@ import { syncReport } from "./syncReport.ts";
 import type { SyncReportResult } from "./syncReport.ts";
 import { syncErrors } from "./syncErrors.ts";
 import type { SyncErrorsResult } from "./syncErrors.ts";
+import { formatIncrementalResult, syncIncremental } from "./syncIncremental.ts";
+import type { SyncIncrementalResult } from "./syncIncremental.ts";
 
 interface Args {
   history: boolean;
@@ -33,11 +35,13 @@ interface Args {
   details: boolean;
   reportSnapshot: boolean;
   errors: boolean;
+  incremental: boolean;
   status: boolean;
   verbose: boolean;
   force: boolean;
   cursor?: string;
   ids?: string;
+  budget?: number;
 }
 
 function parseArgs(argv: string[]): Args {
@@ -47,6 +51,7 @@ function parseArgs(argv: string[]): Args {
     details: false,
     reportSnapshot: false,
     errors: false,
+    incremental: false,
     status: false,
     verbose: false,
     force: false,
@@ -58,6 +63,15 @@ function parseArgs(argv: string[]): Args {
     else if (a === "--details") args.details = true;
     else if (a === "--report-snapshot") args.reportSnapshot = true;
     else if (a === "--errors") args.errors = true;
+    else if (a === "--incremental") args.incremental = true;
+    else if (a === "--budget") {
+      const v = argv[i + 1];
+      if (v === undefined) throw new Error("--budget 需要一个数字");
+      const n = Number(v);
+      if (!Number.isInteger(n) || n <= 0) throw new Error(`--budget 非法：${v}`);
+      args.budget = n;
+      i += 1;
+    }
     else if (a === "--status") args.status = true;
     else if (a === "--force") args.force = true;
     else if (a === "--verbose" || a === "-v") args.verbose = true;
@@ -87,6 +101,8 @@ function parseArgs(argv: string[]): Args {
           "  --details --ids a,b,c  只补指定 exerciseId 的明细",
           "  --report-snapshot      拉一次用户报告，写快照 + 考点树（append-only）",
           "  --errors               同步错题清单与生命周期（按自然日判定清除）",
+          "  --incremental          增量同步：history→reports→details，可反复重入",
+          "  --incremental --budget N  每类最多处理 N 场（默认 40）",
           "  --status               查看 sessions 现状与最近同步记录",
         ].join("\n"),
       );
@@ -249,8 +265,63 @@ function printSessionResult(r: SyncSessionResult): void {
 async function main(): Promise<void> {
   const args = parseArgs(process.argv.slice(2));
 
-  if (!args.history && !args.reports && !args.details && !args.reportSnapshot && !args.errors && !args.status) {
+  if (!args.history && !args.reports && !args.details && !args.reportSnapshot && !args.errors && !args.incremental && !args.status) {
     console.log("没有任何命令。用 --help 查看用法。");
+    return;
+  }
+
+  // --incremental 是独立编排，不与其它命令混用
+  if (args.incremental) {
+    const db = openWriter();
+    const runId = beginRun(db, "incremental");
+    let result: SyncIncrementalResult | null = null;
+    try {
+      console.log("增量同步（history → reports → details，可反复重入）");
+      result = await syncIncremental(db, {
+        budget: args.budget,
+        verbose: args.verbose,
+        selfRunId: runId,
+      });
+
+      for (const line of formatIncrementalResult(result)) console.log(line);
+
+      if (result.status === "locked") {
+        console.log(`跳过：${result.error}`);
+        finishRun(db, runId, "locked", 0, 0, result.error);
+        return;
+      }
+
+      if (result.status === "auth_error") {
+        console.error(friendlyError(new Error(result.error ?? "登录已失效")));
+        finishRun(db, runId, "auth_error", result.totalRequests, 1, result.error);
+        process.exitCode = 1;
+        return;
+      }
+
+      if (!result.ok && result.error) console.error(`✗ ${result.error}`);
+      finishRun(
+        db,
+        runId,
+        result.status,
+        result.totalRequests,
+        result.status === "ok" ? 0 : 1,
+        result.error,
+      );
+      if (result.status === "failed") process.exitCode = 1;
+    } catch (e) {
+      console.error(friendlyError(e));
+      finishRun(
+        db,
+        runId,
+        "failed",
+        result?.totalRequests ?? 0,
+        1,
+        e instanceof Error ? e.message : String(e),
+      );
+      process.exitCode = 1;
+    } finally {
+      db.close();
+    }
     return;
   }
 

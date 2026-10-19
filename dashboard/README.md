@@ -10,11 +10,32 @@
 npm run db:migrate                       # 应用迁移（幂等，checksum 防篡改）
 npm run sync -- --history                # 回填练习历史（13 页 / 375 条）
 npm run sync -- --reports                # 拉 151 份单场 report
+npm run sync -- --details                # 补 125 场练习的逐题明细
+npm run sync -- --report-snapshot        # 写一条报告快照（append-only）
+npm run sync -- --errors                 # 同步错题清单与生命周期
+npm run sync -- --incremental            # 日常增量（推荐，5 分钟一次）
 npm run sync -- --status                 # 查看同步现状
 npm run typecheck                        # 只查 packages/* + collector + scripts
 npm run verify                           # 数据基线校验
 npm run build                            # 构建 web
 ```
+
+## 命令语义对照（重要）
+
+| 命令 | 选择范围 | 何时用 |
+|---|---|---|
+| `--reports` | 只补 `report_fetched_at IS NULL` | 首次回填、补漏 |
+| `--reports --force` | 全部 151 场 | 怀疑数据过期、接口改版后重拉 |
+| `--reports --ids X` | 指定场次（覆盖一切筛选） | 单场修复 |
+| `--incremental` | 未拉 + 过期（`updated_time > fetched_at`）+ 时钟异常 | **日常轮询（推荐）** |
+| `--details` | 只补 `detail_fetched_at IS NULL`，**无闸门** | 首次补明细 |
+| `--incremental` 内的 detail | 额外要求 `report_fetched_at IS NOT NULL` | 保证骨架先就绪 |
+| `--report-snapshot` | 每次运行新增一条快照（append-only） | 需要记录当前状态时 |
+| `--errors` | 全量对比，按自然日判定清除 | 每轮同步 |
+
+> ⚠️ **日常不要用 `--reports`，用 `--incremental`**。
+> `--reports` 只补「从没拉过」的场次，**不会刷新过期数据**；
+> 用户重做卷子后 `updated_time` 变了，只有 `--incremental` 才会重拉。
 
 ## 迁移 checksum 冲突
 

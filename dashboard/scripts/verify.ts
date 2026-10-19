@@ -927,6 +927,104 @@ async function checkSnapshotAndErrors() {
 }
 
 // ---------------------------------------------------------------------------
+// T1.8 增量同步：状态收敛不变量
+//
+// 这 5 条是「长期反复跑增量后，库是否仍处于自洽状态」的直接证据，
+// 比单次运行的 requests 数字更有价值 —— 它们能捕捉「跑了很多次之后
+// 慢慢变脏」的问题（僵尸锁、未来时间戳、漏拉）。
+// ---------------------------------------------------------------------------
+
+async function checkIncrementalInvariants() {
+  const { openReader } = await import("../packages/db/src/index.ts");
+  const { existsSync } = await import("node:fs");
+  const { dbPath } = await import("../packages/db/src/db.ts");
+
+  if (!existsSync(dbPath())) {
+    record("增量不变量库存在", false, `未找到数据库：${dbPath()}`);
+    return;
+  }
+
+  let db;
+  try {
+    db = openReader();
+  } catch (e) {
+    record("增量不变量库可读", false, e instanceof Error ? e.message : String(e));
+    return;
+  }
+
+  try {
+    const one = <T>(sql: string, ...params: Array<number | string>): T =>
+      db.prepare(sql).get(...params) as unknown as T;
+    const now = Date.now();
+
+    // 1. 无僵尸运行：超过 10 分钟还 running，会让互斥永久锁死
+    const staleRuns = one<{ n: number }>(
+      `SELECT COUNT(*) AS n FROM sync_runs
+        WHERE status = 'running' AND started_at < ?`,
+      now - 600_000,
+    ).n;
+    record(
+      "无僵尸增量运行",
+      staleRuns === 0,
+      `status=running 且超过 10 分钟的记录：${staleRuns} 条（必须 0，否则互斥永久锁死）`,
+    );
+
+    // 2. 无未来时间戳：时钟兜底失效时，脏值会永久滞留
+    const futureTs = one<{ n: number }>(
+      `SELECT COUNT(*) AS n FROM sessions
+        WHERE report_fetched_at > ?
+           OR detail_fetched_at > ?`,
+      now + 86_400_000,
+      now + 86_400_000,
+    ).n;
+    record(
+      "无未来时间戳",
+      futureTs === 0,
+      `fetched_at 超过 now+1d 的行：${futureTs} 条（必须 0）`,
+    );
+
+    // 3. 已完成会话全部有 report
+    const missingReport = one<{ n: number }>(
+      "SELECT COUNT(*) AS n FROM sessions WHERE status = 1 AND report_fetched_at IS NULL",
+    ).n;
+    record(
+      "已完成必有 report",
+      missingReport === 0,
+      `status=1 但 report_fetched_at IS NULL：${missingReport} 条`,
+    );
+
+    // 4. 练习场全部有 detail 状态（要么拉过，要么标了 absent/invalid/error）
+    const missingDetail = one<{ n: number }>(
+      `SELECT COUNT(*) AS n FROM sessions
+        WHERE status = 1
+          AND sheet_type NOT IN (1, 2)
+          AND detail_fetched_at IS NULL
+          AND detail_status IS NULL`,
+    ).n;
+    record(
+      "练习必有 detail 状态",
+      missingDetail === 0,
+      `练习场 detail 完全空白（既无 fetched_at 也无 status）：${missingDetail} 条`,
+    );
+
+    // 5. 已完成真题全部标 not_applicable
+    const examNotMarked = one<{ n: number }>(
+      `SELECT COUNT(*) AS n FROM sessions
+        WHERE status = 1
+          AND sheet_type IN (1, 2)
+          AND (detail_status IS NULL OR detail_status != 'not_applicable')`,
+    ).n;
+    record(
+      "真题必标 not_applicable",
+      examNotMarked === 0,
+      `status=1 的真题未标 not_applicable：${examNotMarked} 条`,
+    );
+  } finally {
+    db.close();
+  }
+}
+
+// ---------------------------------------------------------------------------
 
 function printSummary() {
   const pass = results.filter((r) => r.ok).length;
@@ -973,6 +1071,12 @@ try {
   await checkSnapshotAndErrors();
 } catch (e) {
   record("快照/错题校验", false, e instanceof Error ? e.message : String(e));
+}
+
+try {
+  await checkIncrementalInvariants();
+} catch (e) {
+  record("增量不变量校验", false, e instanceof Error ? e.message : String(e));
 }
 
 try {

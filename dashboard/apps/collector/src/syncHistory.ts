@@ -61,6 +61,26 @@ export interface SyncHistoryOptions {
   startCursor?: string;
   /** 是否打印每页进度 */
   verbose?: boolean;
+  /**
+   * 增量模式：翻到「已进入库里旧数据区」就停，不翻完全部 13 页。
+   *
+   * 终止判据（任一成立）：
+   *  a. page.cursor === null（翻到底）
+   *  b. 本页最老一条的 updatedTime **<** 库里 MAX(updated_time)
+   *     —— 说明后面的只会更老，已经覆盖完所有新数据
+   *  c. pages >= maxPages（兜底，默认 3 页 = 90 条）
+   *
+   * 为什么用 `<` 而不是 `<=`：同一毫秒可能有多条记录，
+   * 用 `<=` 会漏掉与 MAX(updated_time) 同毫秒的那条。用 `<` 会多翻一页，但不会漏。
+   */
+  incremental?: boolean;
+  /** 增量模式最多翻几页（默认 3） */
+  maxPages?: number;
+  /**
+   * 增量模式的「旧数据区」边界：库里 MAX(updated_time)。
+   * 由调用方（syncIncremental）查好传入；null 表示空库（继续翻到底或到上限）。
+   */
+  newestInDb?: number | null;
 }
 
 export interface SyncHistoryResult {
@@ -117,6 +137,10 @@ export async function fetchAllHistory(
   let pages = 0;
   let firstPageAt: number | null = null;
   let lastPageAt: number | null = null;
+
+  // 增量模式的「旧数据区」边界：库里已有的最新记录时间
+  const maxPages = options.maxPages ?? 3;
+  const newestInDb: number | null = options.incremental ? (options.newestInDb ?? null) : null;
 
   const base: SyncHistoryResult = {
     ok: true,
@@ -184,6 +208,15 @@ export async function fetchAllHistory(
 
     // 保险 0：正常结束
     if (nextCursor === null) break;
+
+    // 增量模式：已进入库里旧数据区 → 停（用 < 而非 <=，避免同毫秒漏数据）
+    if (newestInDb !== null && pageItems.length > 0) {
+      const oldestInPage = pageItems[pageItems.length - 1]?.updatedTime;
+      if (oldestInPage !== undefined && oldestInPage < newestInDb) break;
+    }
+
+    // 增量模式：页数上限兜底
+    if (options.incremental && pages >= maxPages) break;
 
     // 保险 1：cursor 未前进
     const nextParts = parseCursor(nextCursor);

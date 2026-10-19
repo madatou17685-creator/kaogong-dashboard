@@ -257,14 +257,32 @@ export interface PendingDetailRow {
  *    （**禁止用 now 冒充「拉过」**，否则 T1.8 增量会误判数据新鲜度）；
  *  - 这里的 NOT IN 是第二道保险：即使有人手动改坏 detail_status，
  *    真题也不会被选中。
+ *
+ * 增量模式（`incremental: true`）额外两条：
+ *  1. `report_fetched_at IS NOT NULL` —— **骨架必须先就绪**。
+ *     否则 report 预算耗尽时，detail 会选中「有新会话但没骨架」的场次，
+ *     每次都 hasSkeletonRows 失败、计入 skipped、打印一堆噪音。
+ *     加上这条后，detail 天然与 report 串行，且「report 本轮只跑了 5 场，
+ *     detail 最多也只跑这 5 场」自动成立，不需要额外联动逻辑。
+ *  2. `updated_time > detail_fetched_at` / `detail_fetched_at > now + 1d`
+ *     —— 重做补拉 + 时钟异常兜底（与 report 对称）。
  */
 export function listPendingDetails(
   db: DatabaseSync,
-  options: { force?: boolean; maxAttempts?: number; retryAfterMs?: number; now?: number } = {},
+  options: {
+    force?: boolean;
+    incremental?: boolean;
+    maxAttempts?: number;
+    retryAfterMs?: number;
+    now?: number;
+    limit?: number;
+  } = {},
 ): PendingDetailRow[] {
   const maxAttempts = options.maxAttempts ?? 3;
   const retryAfterMs = options.retryAfterMs ?? 3_600_000;
   const now = options.now ?? Date.now();
+  const limit = options.limit ?? -1;
+  const clockGuard = now + 86_400_000;
 
   if (options.force) {
     return db
@@ -272,9 +290,29 @@ export function listPendingDetails(
         `SELECT exercise_id, name, sheet_type, status FROM sessions
           WHERE status = 1
             AND sheet_type NOT IN (1, 2)
-          ORDER BY updated_time DESC`,
+          ORDER BY updated_time DESC
+          LIMIT ?`,
       )
-      .all() as unknown as PendingDetailRow[];
+      .all(limit) as unknown as PendingDetailRow[];
+  }
+
+  if (options.incremental) {
+    return db
+      .prepare(
+        `SELECT exercise_id, name, sheet_type, status FROM sessions
+          WHERE status = 1
+            AND sheet_type NOT IN (1, 2)
+            AND report_fetched_at IS NOT NULL
+            AND (detail_fetched_at IS NULL
+                 OR updated_time > detail_fetched_at
+                 OR detail_fetched_at > ?)
+            AND (detail_status IS NULL OR detail_status NOT IN ('absent', 'not_applicable'))
+            AND detail_attempts < ?
+            AND (detail_last_tried_at IS NULL OR detail_last_tried_at < ?)
+          ORDER BY updated_time DESC
+          LIMIT ?`,
+      )
+      .all(clockGuard, maxAttempts, now - retryAfterMs, limit) as unknown as PendingDetailRow[];
   }
 
   return db
@@ -286,9 +324,10 @@ export function listPendingDetails(
           AND (detail_status IS NULL OR detail_status NOT IN ('absent', 'not_applicable'))
           AND detail_attempts < ?
           AND (detail_last_tried_at IS NULL OR detail_last_tried_at < ?)
-        ORDER BY updated_time DESC`,
+        ORDER BY updated_time DESC
+        LIMIT ?`,
     )
-    .all(maxAttempts, now - retryAfterMs) as unknown as PendingDetailRow[];
+    .all(maxAttempts, now - retryAfterMs, limit) as unknown as PendingDetailRow[];
 }
 
 /**

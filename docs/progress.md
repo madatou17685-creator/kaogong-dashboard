@@ -49,3 +49,6 @@
 - 2026-10-19 可复现性验证通过 ✓（从零重建：migrate → history 13 次 → reports 151 次 → details 125 次，共 289 次请求；answers 4109 / timed 948 / 82806 秒 / zero 2925 / null 236 / qidx 988 / choice 988 / chapters 263 / keypoints 4772 / detail ok 125·na 26·null 224 / 60 套 548-488-33808，与重建前逐项相等；verify 45/45）
 
 - 2026-10-19 可复现性验证通过 ✓（T1.6/T1.7 之后，从零重建 5 条写入路径：migrate 3 个迁移 → history 13 → reports 151 → details 125 → report-snapshot 1 → errors 2，共 292 次请求；sessions 375 / answers 4109 / timed 948 / 82806 秒 / chapters 263 / keypoints 4772 / snapshots 1 / stats 305 / catalog 305 / 错题 849（255-201-95-94-91-76-37）/ 60 套 548-488-33808，除快照条数（重建跑 1 次 vs 提交时跑 2 次，属预期）外与备份逐项相等；verify 58/58）
+
+- 2026-10-19 事故记录：`023b235` 误删 ADR D17（暂存区残留的删除被一并提交），`d533f4f` 已恢复，净效果为零。此后提交文档一律用 `git commit -- <path>` 显式带路径，且提交前必须看 `git diff --cached --stat` 逐行核对。
+- 2026-10-19 / T1.8 增量同步 / 0.9h / 增量自愈（不记游标，只查库算差集）、互斥 `id < selfRunId`（先到先得）、detail 闸门仅在增量模式生效、时钟兜底 `now+1d`、history 翻页上限 3 页、预算 report/detail 各 40；verify 63/63。偏差：①互斥初版用 `id != selfRunId` 导致自锁（S1 暴露 `total requests=0`），已改 `id < selfRunId`；②S3-B 无法用 `--reports` 测（非增量只补 NULL 不刷新过期），改用探针验证判据 + S3-D 端到端（改 DB 的 `updated_time` 比 API 旧，让 history 覆盖回真实值，`requests=1+1+1=3`）；③S4/S5 各被 1 小时退避静默挡住一次，属测试构造问题，已记入 backlog（手工测试必须清 `*_last_tried_at`）
