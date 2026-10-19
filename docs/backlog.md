@@ -35,3 +35,9 @@ T1.5 只需为 125 场练习（`sheet_type NOT IN (1,2)`）拉 `/api/xingce/exer
   闸门只在 `--incremental` 里生效（S5 已验证：阻挡 → 放行）。
 - 手工构造测试时**必须清 `*_last_tried_at`**：1 小时退避会静默挡住选择器，
   让测试误判成「判据失效」（S4 / S5 各踩过一次）。
+- **采集写库命令的 `--json`**：当前只有 `--status` 支持。若要给 `--history` /
+  `--reports` / `--details` / `--incremental` 加 `--json`，需要先把各 sync 函数
+  的进度日志统一改走 stderr，再由 CLI 输出单行结果；本轮未做（避免无网络环境下
+  无法验证）。
+- **`--full` / `--watch`**：任务书 T1.9 提到，但当前用 `--history` + `--reports`
+  + `--details` 组合替代；`--watch` 每 5 分钟轮询计划由 T6.2 的 launchd 承担。

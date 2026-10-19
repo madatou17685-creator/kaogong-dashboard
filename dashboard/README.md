@@ -16,9 +16,17 @@ npm run sync -- --errors                 # 同步错题清单与生命周期
 npm run sync -- --incremental            # 日常增量（推荐，5 分钟一次）
 npm run sync -- --status                 # 查看同步现状
 npm run typecheck                        # 只查 packages/* + collector + scripts
-npm run verify                           # 数据基线校验
+npm run verify                           # 数据基线校验（63 条）
+npm run verify -- --only=RPT             # 只跑报告组
+npm run verify -- --only=RPT-03          # 只跑单条
+npm run verify -- --only='!RTY'          # 排除重试组（58 条）
+node --experimental-strip-types scripts/verify.ts --json   # 机器可读（stdout 仅一行 JSON）
 npm run build                            # 构建 web
 ```
+
+> ⚠️ `--json` 必须**直接用 `node` 调用**（或 `npm run --silent verify -- --json`）。
+> 普通 `npm run` 会往 stdout 打印两行 banner（`> kaogong-dashboard@...` 和
+> `> node ...`），污染 JSON。这是 npm 自身行为，脚本无法拦截。
 
 ## 命令语义对照（重要）
 
@@ -36,6 +44,33 @@ npm run build                            # 构建 web
 > ⚠️ **日常不要用 `--reports`，用 `--incremental`**。
 > `--reports` 只补「从没拉过」的场次，**不会刷新过期数据**；
 > 用户重做卷子后 `updated_time` 变了，只有 `--incremental` 才会重拉。
+
+## 运维面板
+
+```bash
+npm run sync -- --status            # 一屏：库大小 / 行数 / 待处理 / 新鲜度
+npm run sync -- --status --verbose  # 加状态分布 + 最近 5 次同步（含 duration）
+npm run sync -- --status --json     # 单行 JSON（stdout 无符号、无日志）
+```
+
+新鲜度三档：`< 6h ✓ 正常` / `6–24h ⚠ 超过 6 小时` / `> 24h ⚠⚠ 检查定时任务`。
+`--status` 使用只读连接；`--json` 里的新鲜度是 `level: ok|warn|stale|never`，不含符号。
+
+## verify 分组
+
+| 前缀 | 组 | 条数 |
+|---|---|---|
+| `RPT` | 报告口径（网络） | 9 |
+| `HIS` | 练习历史（sessions） | 8 |
+| `SES` | 单场 report（章节 / 考点） | 11 |
+| `ANS` | 逐题明细（answers） | 12 |
+| `SNP` | 报告快照（snapshots） | 9 |
+| `ERR` | 错题清单（wrong_questions） | 4 |
+| `INV` | 增量收敛不变量 | 5 |
+| `RTY` | 重试策略（本地 mock） | 5 |
+| | **合计** | **63** |
+
+`--only` 规则：**排除优先于包含**；支持组前缀（`RPT`）与精确 id（`RPT-03`）两级匹配。
 
 ## 迁移 checksum 冲突
 
