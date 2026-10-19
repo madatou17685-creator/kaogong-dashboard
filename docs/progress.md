@@ -13,6 +13,7 @@
 | 2026-10-19 | T1.4 拉取单场 report | 0.9h | 151/151 成功、0 失败；chapters 263、keypoints 4772、name_source 138/125/0；`verify` 33/33。三处修正均落地：①status=0 只打印跳过、不写字段（4224866735 验证）；②`upsertHistoryRows` 增加 0→1 状态自愈（清 report_status/attempts/last_tried_at，1→1 不动）；③`applyReport` 不写 name。偏差：`--ids 123` 不在库仅记 `sync_runs.error`、不建行，故 absent 的落库行为改由「不在库的 id」这一分支体现，未污染 sessions 表 |
 | 2026-10-19 | T1.4 扩展 answers 骨架写入 | 0.2h | **设计变更，非回归**：`applyReport` 新增 `answers` 骨架写入（`correct`/`answer_status` 来自 `report.answers`），因为 T1.5 发现 `detail.userAnswers` 没有正确性字段，逐题对错只能由 report 阶段产生。用 UPSERT 而非先删后插，避免 `--reports --force` 回退 T1.5 的明细列。`--reports --force` 重跑后 answers 4109 / chapters 263 / keypoints 4772 均不变 |
 | 2026-10-19 | T1.5 逐题作答明细 | 0.8h | 两阶段写入：阶段 1（`--reports`）写 4109 行骨架，阶段 2（`--details`）125 次请求补 time/flag/choice/question_index，updated=988 timed=948 orphan=0。`verify` 45/45。偏差：`time_sec IS NULL` 实测 236 而非预期的 276（实际构成 = 236 条 NULL + 40 条 `time=0`，合计 276 与预期一致）；60 套样本与模块 depth=0 全部复现任务书 §1.5 新表，包括 `69.3`/`61.7` 双分母 |
+| 2026-10-19 | T1.6 报告快照 + T1.7 错题清单 | 0.7h | 新增 0003 迁移（4 组变更）、`repo/reports.ts`、`repo/errors.ts`、`syncReport.ts`、`syncErrors.ts`。快照 append-only（连跑两次 → 2 条快照 / 610 行 stats）；错题 849 道、模块 255/201/95/94/91/76/37、`full_path` 全部以 module 开头。`verify` 58/58。偏差：①任务书「3451 条记录」是**原始记录数**（含父子重复），不是节点数；实测 306 节点 / 849 唯一题，已按实测走；②报告树 `correctCount` 字段 305/305 缺失，stats 的 `correct_count` 用 `answerCount × correctRatio / 100` 反算；③`wrong_questions.miss_count` 默认值是 1 而非 0，写入层必须显式赋值 0（已在 0003 注释说明） |
 | — | — | — | — |
 
 ## 当前状态
@@ -29,8 +30,10 @@
 - [x] T1.2 请求封装加固（退避重试 / 20s 超时 / 请求计数，`verify.ts` 21/22）
 - [x] T1.4 拉取单场 report（151/151，chapters 263 / keypoints 4772，`verify.ts` 33/33）
 - [x] T1.5 逐题作答明细（answers 4109，两阶段写入，`verify.ts` 45/45）
+- [x] T1.6 报告快照与考点树（305 节点 / depth 6-29-119-151，append-only）
+- [x] T1.7 错题清单（849 道 / 7 模块，按自然日判定清除，`verify.ts` 58/58）
 - [ ] T0.3 `.env` 实际写入（目前只有 `.env.example`）
-- [ ] T1.6 报告快照与考点统计
+- [ ] T1.8 增量同步策略
 
 ## 已知偏差
 

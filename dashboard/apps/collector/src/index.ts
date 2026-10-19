@@ -22,11 +22,17 @@ import { parseIds, summarizeFailures, syncSession } from "./syncSession.ts";
 import type { SyncSessionResult } from "./syncSession.ts";
 import { summarizeDetailFailures, syncDetail } from "./syncDetail.ts";
 import type { SyncDetailResult } from "./syncDetail.ts";
+import { syncReport } from "./syncReport.ts";
+import type { SyncReportResult } from "./syncReport.ts";
+import { syncErrors } from "./syncErrors.ts";
+import type { SyncErrorsResult } from "./syncErrors.ts";
 
 interface Args {
   history: boolean;
   reports: boolean;
   details: boolean;
+  reportSnapshot: boolean;
+  errors: boolean;
   status: boolean;
   verbose: boolean;
   force: boolean;
@@ -39,6 +45,8 @@ function parseArgs(argv: string[]): Args {
     history: false,
     reports: false,
     details: false,
+    reportSnapshot: false,
+    errors: false,
     status: false,
     verbose: false,
     force: false,
@@ -48,6 +56,8 @@ function parseArgs(argv: string[]): Args {
     if (a === "--history") args.history = true;
     else if (a === "--reports") args.reports = true;
     else if (a === "--details") args.details = true;
+    else if (a === "--report-snapshot") args.reportSnapshot = true;
+    else if (a === "--errors") args.errors = true;
     else if (a === "--status") args.status = true;
     else if (a === "--force") args.force = true;
     else if (a === "--verbose" || a === "-v") args.verbose = true;
@@ -75,6 +85,8 @@ function parseArgs(argv: string[]): Args {
           "  --details              为 125 场练习补逐题明细（真题跳过，标 not_applicable）",
           "  --details --force      忽略断点重拉全部练习明细",
           "  --details --ids a,b,c  只补指定 exerciseId 的明细",
+          "  --report-snapshot      拉一次用户报告，写快照 + 考点树（append-only）",
+          "  --errors               同步错题清单与生命周期（按自然日判定清除）",
           "  --status               查看 sessions 现状与最近同步记录",
         ].join("\n"),
       );
@@ -159,6 +171,25 @@ function showStatus(db: DatabaseSync): void {
   console.log("detail_status 分布：");
   for (const r of byDetail) console.log(`  ${r.s.padEnd(15)} ${r.n}`);
 
+  // 快照与错题（T1.6 / T1.7）
+  const snaps = db.prepare("SELECT COUNT(*) AS n FROM report_snapshots").get() as unknown as {
+    n: number;
+  };
+  const stats = db.prepare("SELECT COUNT(*) AS n FROM keypoint_stats").get() as unknown as {
+    n: number;
+  };
+  const catalog = db.prepare("SELECT COUNT(*) AS n FROM keypoint_catalog").get() as unknown as {
+    n: number;
+  };
+  const wrong = db
+    .prepare("SELECT COUNT(*) AS n FROM wrong_questions WHERE cleared_at IS NULL")
+    .get() as unknown as { n: number };
+  console.log("");
+  console.log(`report_snapshots: ${snaps.n} 条`);
+  console.log(`keypoint_stats: ${stats.n} 行`);
+  console.log(`keypoint_catalog: ${catalog.n} 个节点`);
+  console.log(`活跃错题: ${wrong.n} / 849`);
+
   const last = db
     .prepare(
       `SELECT mode, started_at, status, requests, failed, error
@@ -218,7 +249,7 @@ function printSessionResult(r: SyncSessionResult): void {
 async function main(): Promise<void> {
   const args = parseArgs(process.argv.slice(2));
 
-  if (!args.history && !args.reports && !args.details && !args.status) {
+  if (!args.history && !args.reports && !args.details && !args.reportSnapshot && !args.errors && !args.status) {
     console.log("没有任何命令。用 --help 查看用法。");
     return;
   }
@@ -278,7 +309,6 @@ async function main(): Promise<void> {
         console.log("");
       }
     }
-
     if (args.reports) {
       const runId = beginRun(db, "session_report");
     let result: SyncSessionResult | null = null;
@@ -326,7 +356,9 @@ async function main(): Promise<void> {
     }
     }
 
-    if (!args.details) return;
+    if (!args.details) {
+      // 继续往下走：--report-snapshot / --errors 可能单独指定
+    } else {
     console.log("");
 
     // ── T1.5 逐题明细 ──────────────────────────────────────────────────
@@ -396,6 +428,84 @@ async function main(): Promise<void> {
         e instanceof Error ? e.message : String(e),
       );
       process.exitCode = 1;
+    }
+    }
+
+    // ── T1.6 报告快照 ──────────────────────────────────────────────────
+    if (args.reportSnapshot) {
+      const snapRunId = beginRun(db, "report_snapshot");
+      let snapResult: SyncReportResult | null = null;
+      try {
+        console.log("拉取用户报告，写快照 + 考点树（append-only）");
+        snapResult = await syncReport(db, { verbose: args.verbose });
+
+        if (!snapResult.ok) {
+          console.error(`✗ ${snapResult.error ?? "快照写入失败"}`);
+          finishRun(db, snapRunId, "failed", 1, 1, snapResult.error);
+          process.exitCode = 1;
+        } else {
+          const m = snapResult.metrics;
+          console.log(
+            `snapshot_id=${snapResult.snapshotId} stats=${snapResult.statRows} 行 ` +
+              `catalog=${snapResult.catalogRows} 行（清理 ${snapResult.catalogDeleted}）`,
+          );
+          console.log(`depth 分布: ${JSON.stringify(snapResult.depthHistogram)}`);
+          console.log(
+            `口径: ${m?.quizName ?? "-"} | 预测分 ${m?.forecastScore?.toFixed(4) ?? "-"} | ` +
+              `答题 ${m?.answerCount ?? "-"}/${m?.correctCount ?? "-"} | ` +
+              `套数 ${m?.exerciseCount ?? "-"} | 天数 ${m?.exerciseDay ?? "-"}`,
+          );
+          finishRun(db, snapRunId, "ok", 1, 0, null);
+        }
+      } catch (e) {
+        console.error(friendlyError(e));
+        finishRun(
+          db,
+          snapRunId,
+          "failed",
+          1,
+          1,
+          e instanceof Error ? e.message : String(e),
+        );
+        process.exitCode = 1;
+      }
+    }
+
+    // ── T1.7 错题清单 ──────────────────────────────────────────────────
+    if (args.errors) {
+      const errRunId = beginRun(db, "wrong_questions");
+      let errResult: SyncErrorsResult | null = null;
+      try {
+        console.log("同步错题清单（父子重复按 questionId 去重；空树视为失败）");
+        errResult = await syncErrors(db, { verbose: args.verbose });
+
+        if (!errResult.ok) {
+          console.error(`✗ ${errResult.error ?? "错题同步失败"}`);
+          finishRun(db, errRunId, "failed", 2, 1, errResult.error);
+          process.exitCode = 1;
+        } else {
+          console.log(
+            `出现 ${errResult.present} 道 | 未出现累计 ${errResult.missed} 道 | ` +
+              `清除 ${errResult.cleared} 道 | 接口总数 ${errResult.apiCount ?? "-"}`,
+          );
+          console.log(
+            `模块分布: ${errResult.byModule.map((m) => `${m.module}:${m.n}`).join(" | ")}`,
+          );
+          if (errResult.error) console.log(`⚠ ${errResult.error}`);
+          finishRun(db, errRunId, "ok", 2, 0, errResult.error);
+        }
+      } catch (e) {
+        console.error(friendlyError(e));
+        finishRun(
+          db,
+          errRunId,
+          "failed",
+          2,
+          1,
+          e instanceof Error ? e.message : String(e),
+        );
+        process.exitCode = 1;
+      }
     }
   } finally {
     db.close();

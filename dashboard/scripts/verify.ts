@@ -722,6 +722,211 @@ async function checkAnswers() {
 }
 
 // ---------------------------------------------------------------------------
+// T1.6 报告快照与考点树 / T1.7 错题清单
+// ---------------------------------------------------------------------------
+
+async function checkSnapshotAndErrors() {
+  const { openReader } = await import("../packages/db/src/index.ts");
+  const { existsSync } = await import("node:fs");
+  const { dbPath } = await import("../packages/db/src/db.ts");
+
+  if (!existsSync(dbPath())) {
+    record("快照库存在", false, `未找到数据库：${dbPath()}`);
+    return;
+  }
+
+  let db;
+  try {
+    db = openReader();
+  } catch (e) {
+    record("快照库可读", false, e instanceof Error ? e.message : String(e));
+    return;
+  }
+
+  try {
+    const one = <T>(sql: string): T => db.prepare(sql).get() as unknown as T;
+
+    // ── T1.6 ────────────────────────────────────────────────────────────
+    const snapCount = one<{ n: number }>("SELECT COUNT(*) AS n FROM report_snapshots").n;
+    record("快照已生成", snapCount >= 1, `实际 ${snapCount} 条（append-only，每次运行 +1）`);
+
+    const latest = one<{
+      id: number;
+      quiz_name: string | null;
+      forecast_score: number | null;
+      answer_count: number | null;
+      correct_count: number | null;
+      exercise_count: number | null;
+      exercise_day: number | null;
+      score_rank: number | null;
+      total_users: number | null;
+    }>(`SELECT id, quiz_name, forecast_score, answer_count, correct_count,
+               exercise_count, exercise_day, score_rank, total_users
+          FROM report_snapshots ORDER BY captured_at DESC, id DESC LIMIT 1`);
+
+    record(
+      "最新快照指标",
+      near(latest.forecast_score, BASELINE.forecastScore, 0.01) &&
+        latest.answer_count === BASELINE.answerCount &&
+        latest.correct_count === BASELINE.correctCount &&
+        latest.exercise_count === BASELINE.exerciseCount &&
+        latest.exercise_day === BASELINE.exerciseDay,
+      `预测分 ${latest.forecast_score?.toFixed(4)} 答题 ${latest.answer_count}/${latest.correct_count} ` +
+        `套数 ${latest.exercise_count} 天数 ${latest.exercise_day}`,
+    );
+
+    record(
+      "快照口径",
+      latest.quiz_name === "国考-行政执法类",
+      `实际 ${latest.quiz_name ?? "-"}（报告口径，非单场口径）`,
+    );
+
+    // 排名用百分位（与报告断言同口径，绝对名次每日漂移）
+    const rankPct =
+      latest.score_rank !== null && latest.total_users
+        ? (latest.score_rank / latest.total_users) * 100
+        : NaN;
+    record(
+      "快照排名百分位",
+      near(rankPct, BASELINE.rankPercentile, BASELINE.rankPercentileTolerancePt),
+      `${latest.score_rank}/${latest.total_users} = ${Number.isNaN(rankPct) ? "-" : rankPct.toFixed(4)}%`,
+    );
+
+    // 最新快照的 depth 分布必须 6/29/119/151
+    const depthRows = db
+      .prepare(
+        "SELECT depth, COUNT(*) AS n FROM keypoint_stats WHERE snapshot_id = ? GROUP BY depth ORDER BY depth",
+      )
+      .all(latest.id) as unknown as Array<{ depth: number; n: number }>;
+    const depthMap = new Map(depthRows.map((r) => [r.depth, r.n]));
+    record(
+      "快照 depth 分布",
+      depthMap.get(0) === 6 &&
+        depthMap.get(1) === 29 &&
+        depthMap.get(2) === 119 &&
+        depthMap.get(3) === 151,
+      `0:${depthMap.get(0) ?? 0} 1:${depthMap.get(1) ?? 0} 2:${depthMap.get(2) ?? 0} 3:${depthMap.get(3) ?? 0} / 期望 6/29/119/151`,
+    );
+
+    const statTotalReal = (
+      db
+        .prepare("SELECT COUNT(*) AS n FROM keypoint_stats WHERE snapshot_id = ?")
+        .get(latest.id) as unknown as { n: number }
+    ).n;
+    record(
+      "快照节点总数",
+      statTotalReal === 305,
+      `实际 ${statTotalReal} / 期望 305`,
+    );
+
+    // depth=0 六模块：answer 1699 / question 28663，name 无重复
+    const mod0 = db
+      .prepare(
+        `SELECT name, answer_count, correct_count, question_count
+           FROM keypoint_stats WHERE snapshot_id = ? AND depth = 0`,
+      )
+      .all(latest.id) as unknown as Array<{
+      name: string;
+      answer_count: number | null;
+      correct_count: number | null;
+      question_count: number | null;
+    }>;
+    const sumAnswered = mod0.reduce((s, m) => s + (m.answer_count ?? 0), 0);
+    const sumBank = mod0.reduce((s, m) => s + (m.question_count ?? 0), 0);
+    const uniqueNames = new Set(mod0.map((m) => m.name));
+    record(
+      "快照六模块",
+      mod0.length === 6 && uniqueNames.size === 6 && sumAnswered === 1699 && sumBank === 28663,
+      `模块 ${mod0.length} 个（去重 ${uniqueNames.size}） 已答 ${sumAnswered} 题库 ${sumBank} / 期望 6 / 1699 / 28663`,
+    );
+
+    // parent_id IS NULL 只有一级模块
+    const rootOnly = (
+      db
+        .prepare(
+          "SELECT COUNT(*) AS n FROM keypoint_stats WHERE snapshot_id = ? AND parent_id IS NULL",
+        )
+        .get(latest.id) as unknown as { n: number }
+    ).n;
+    record("快照根节点唯一", rootOnly === 6, `parent_id IS NULL 的行数 ${rootOnly} / 期望 6`);
+
+    // keypoint_catalog 与报告树一致
+    const catTotal = one<{ n: number }>("SELECT COUNT(*) AS n FROM keypoint_catalog").n;
+    const catDepth = db
+      .prepare("SELECT depth, COUNT(*) AS n FROM keypoint_catalog GROUP BY depth ORDER BY depth")
+      .all() as unknown as Array<{ depth: number; n: number }>;
+    const catMap = new Map(catDepth.map((r) => [r.depth, r.n]));
+    record(
+      "catalog 与报告树一致",
+      catTotal === 305 &&
+        catMap.get(0) === 6 &&
+        catMap.get(1) === 29 &&
+        catMap.get(2) === 119 &&
+        catMap.get(3) === 151,
+      `${catTotal} 节点；depth 0:${catMap.get(0) ?? 0} 1:${catMap.get(1) ?? 0} 2:${catMap.get(2) ?? 0} 3:${catMap.get(3) ?? 0}`,
+    );
+
+    // ── T1.7 ────────────────────────────────────────────────────────────
+    const wq = one<{ total: number; active: number; cleared: number }>(
+      `SELECT COUNT(*) AS total,
+              SUM(CASE WHEN cleared_at IS NULL THEN 1 ELSE 0 END) AS active,
+              SUM(CASE WHEN cleared_at IS NOT NULL THEN 1 ELSE 0 END) AS cleared
+         FROM wrong_questions`,
+    );
+    record(
+      "活跃错题",
+      wq.active === BASELINE.wrongActive && wq.total === BASELINE.wrongActive,
+      `活跃 ${wq.active} / 总 ${wq.total} / 期望 ${BASELINE.wrongActive}`,
+    );
+
+    // 模块分布（任务书 §1.4 实测值）
+    const byModule = db
+      .prepare(
+        `SELECT module, COUNT(*) AS n FROM wrong_questions
+          WHERE cleared_at IS NULL GROUP BY module`,
+      )
+      .all() as unknown as Array<{ module: string; n: number }>;
+    const modMap = new Map(byModule.map((m) => [m.module, m.n]));
+    const expectedModules: ReadonlyArray<readonly [string, number]> = [
+      ["判断推理", 255],
+      ["言语理解与表达", 201],
+      ["常识判断", 95],
+      ["资料分析", 94],
+      ["数量关系", 91],
+      ["政治理论", 76],
+      ["非行测考试大纲的题目", 37],
+    ];
+    const moduleOk =
+      byModule.length === expectedModules.length &&
+      expectedModules.every(([name, n]) => modMap.get(name) === n);
+    record(
+      "错题模块分布",
+      moduleOk,
+      byModule.map((m) => `${m.module}:${m.n}`).join(" | "),
+    );
+
+    // full_path 必须以 module 开头（去重时取错层会立刻暴露）
+    const badPath = one<{ n: number }>(
+      `SELECT COUNT(*) AS n FROM wrong_questions
+        WHERE full_path NOT LIKE module || ' > %' AND full_path != module`,
+    ).n;
+    record("full_path 归属一致", badPath === 0, `不以 module 开头的行：${badPath}`);
+
+    // 首轮状态：miss_count 全 0、无已清除
+    const missSum = one<{ s: number | null }>(
+      "SELECT SUM(miss_count) AS s FROM wrong_questions",
+    ).s;
+    record(
+      "错题生命周期初始态",
+      (missSum ?? 0) === 0 && wq.cleared === 0,
+      `miss_count 合计 ${missSum ?? 0} / 已清除 ${wq.cleared}（首次同步后应全 0）`,
+    );
+  } finally {
+    db.close();
+  }
+}
+
+// ---------------------------------------------------------------------------
 
 function printSummary() {
   const pass = results.filter((r) => r.ok).length;
@@ -762,6 +967,12 @@ try {
   await checkAnswers();
 } catch (e) {
   record("answers 校验", false, e instanceof Error ? e.message : String(e));
+}
+
+try {
+  await checkSnapshotAndErrors();
+} catch (e) {
+  record("快照/错题校验", false, e instanceof Error ? e.message : String(e));
 }
 
 try {

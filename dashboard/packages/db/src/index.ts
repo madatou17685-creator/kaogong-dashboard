@@ -9,3 +9,5 @@ export * from "./db.ts";
 export * from "./types.ts";
 export * from "./repo/sessions.ts";
 export * from "./repo/answers.ts";
+export * from "./repo/reports.ts";
+export * from "./repo/errors.ts";
