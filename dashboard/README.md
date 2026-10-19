@@ -14,6 +14,7 @@ npm run sync -- --details                # 补 125 场练习的逐题明细
 npm run sync -- --report-snapshot        # 写一条报告快照（append-only）
 npm run sync -- --errors                 # 同步错题清单与生命周期
 npm run sync -- --incremental            # 日常增量（推荐，5 分钟一次）
+npm run sync -- --rollup                 # 全量重算 daily_rollup（手动修复入口）
 npm run sync -- --status                 # 查看同步现状
 npm run typecheck                        # 只查 packages/* + collector + scripts
 npm run verify                           # 数据基线校验（63 条）
@@ -24,7 +25,8 @@ node --experimental-strip-types scripts/verify.ts --json   # 机器可读（stdo
 npm run build                            # 构建 web
 ```
 
-> ⚠️ `--json` 必须**直接用 `node` 调用**（或 `npm run --silent verify -- --json`）。
+> ⚠️ `--json` 仅用于 `--status` 与 `verify`；采集命令不支持。
+> 且必须**直接用 `node` 调用**（或 `npm run --silent verify -- --json`）。
 > 普通 `npm run` 会往 stdout 打印两行 banner（`> kaogong-dashboard@...` 和
 > `> node ...`），污染 JSON。这是 npm 自身行为，脚本无法拦截。
 
@@ -40,6 +42,11 @@ npm run build                            # 构建 web
 | `--incremental` 内的 detail | 额外要求 `report_fetched_at IS NOT NULL` | 保证骨架先就绪 |
 | `--report-snapshot` | 每次运行新增一条快照（append-only） | 需要记录当前状态时 |
 | `--errors` | 全量对比，按自然日判定清除 | 每轮同步 |
+| `--rollup` | 全量重算 `daily_rollup` | 手动修复 / 怀疑日汇总过期时 |
+
+> `--history` / `--reports` / `--details` / `--incremental` **成功后会自动重算**
+> `daily_rollup`；`--rollup` 保留为手动修复入口。重算在采集写事务提交之后执行，
+> 失败只记 `sync_runs(mode='rollup', status='failed')`，不会回滚已写入的采集数据。
 
 > ⚠️ **日常不要用 `--reports`，用 `--incremental`**。
 > `--reports` 只补「从没拉过」的场次，**不会刷新过期数据**；

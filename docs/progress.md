@@ -14,7 +14,7 @@
 | 2026-10-19 | T1.4 扩展 answers 骨架写入 | 0.2h | **设计变更，非回归**：`applyReport` 新增 `answers` 骨架写入（`correct`/`answer_status` 来自 `report.answers`），因为 T1.5 发现 `detail.userAnswers` 没有正确性字段，逐题对错只能由 report 阶段产生。用 UPSERT 而非先删后插，避免 `--reports --force` 回退 T1.5 的明细列。`--reports --force` 重跑后 answers 4109 / chapters 263 / keypoints 4772 均不变 |
 | 2026-10-19 | T1.5 逐题作答明细 | 0.8h | 两阶段写入：阶段 1（`--reports`）写 4109 行骨架，阶段 2（`--details`）125 次请求补 time/flag/choice/question_index，updated=988 timed=948 orphan=0。`verify` 45/45。偏差：`time_sec IS NULL` 实测 236 而非预期的 276（实际构成 = 236 条 NULL + 40 条 `time=0`，合计 276 与预期一致）；60 套样本与模块 depth=0 全部复现任务书 §1.5 新表，包括 `69.3`/`61.7` 双分母 |
 | 2026-10-19 | T1.6 报告快照 + T1.7 错题清单 | 0.7h | 新增 0003 迁移（4 组变更）、`repo/reports.ts`、`repo/errors.ts`、`syncReport.ts`、`syncErrors.ts`。快照 append-only（连跑两次 → 2 条快照 / 610 行 stats）；错题 849 道、模块 255/201/95/94/91/76/37、`full_path` 全部以 module 开头。`verify` 58/58。偏差：①任务书「3451 条记录」是**原始记录数**（含父子重复），不是节点数；实测 306 节点 / 849 唯一题，已按实测走；②报告树 `correctCount` 字段 305/305 缺失，stats 的 `correct_count` 用 `answerCount × correctRatio / 100` 反算；③`wrong_questions.miss_count` 默认值是 1 而非 0，写入层必须显式赋值 0（已在 0003 注释说明） |
-| — | — | — | — |
+| 2026-10-19 | T2.1 日汇总 + 0004 蓝图 | 0.7h | 98 天 / 375 场 / 151 完成 / 2837 已答 / 1985 对 / 93832 秒 / 126 场有耗时；双向 EXCEPT 0 行；by_module 4109/1985；蓝图一级 90 / 子行 10 / effective 10·20；typecheck + build 通过。偏差：①`sync_runs id=10` 为 absent 分支的合成测试，非真实失败；②成功 rollup 不单独写 `sync_runs`（避免每天 288 条），只有失败才写；③`--json` 仍仅支持 `--status` 与 `verify`，README 已注明 |
 
 ## 当前状态
 
@@ -40,6 +40,9 @@
 - ~~`verify.ts` 的「排名」断言绑定 2026-10-18 的实时快照~~ **已解决（2026-10-19）**：
   改为「百分位 ±0.01pt」断言，基线仍取任务书 §1.1 的 `392913/12446083 = 3.1569%`，
   只换比较维度，不放宽验收值。
+- **`sync_runs id=10` 为 absent 分支的合成测试，非真实失败**：2026-10-19 用
+  `npm run sync -- --reports --ids 999999999` 验证「采集后自动重算 daily_rollup」，
+  该 id 不在库，requests=0、absent=1，未写任何 sessions；按审计日志不改写/不删除。
 
 ## 待记录
 

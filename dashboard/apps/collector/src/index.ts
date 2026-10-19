@@ -16,7 +16,13 @@
 import type { DatabaseSync } from "node:sqlite";
 import { existsSync, statSync } from "node:fs";
 import path from "node:path";
-import { dbPath, openReader, openWriter, withTransaction } from "@kg/db";
+import {
+  dbPath,
+  openReader,
+  openWriter,
+  recomputeDailyRollup,
+  withTransaction,
+} from "@kg/db";
 import { friendlyError } from "@kg/fenbi";
 import { printHistoryStats, syncHistory } from "./syncHistory.ts";
 import type { SyncHistoryResult } from "./syncHistory.ts";
@@ -38,6 +44,7 @@ interface Args {
   reportSnapshot: boolean;
   errors: boolean;
   incremental: boolean;
+  rollup: boolean;
   status: boolean;
   verbose: boolean;
   json: boolean;
@@ -55,6 +62,7 @@ function parseArgs(argv: string[]): Args {
     reportSnapshot: false,
     errors: false,
     incremental: false,
+    rollup: false,
     status: false,
     verbose: false,
     json: false,
@@ -68,6 +76,7 @@ function parseArgs(argv: string[]): Args {
     else if (a === "--report-snapshot") args.reportSnapshot = true;
     else if (a === "--errors") args.errors = true;
     else if (a === "--incremental") args.incremental = true;
+    else if (a === "--rollup") args.rollup = true;
     else if (a === "--budget") {
       const v = argv[i + 1];
       if (v === undefined) throw new Error("--budget 需要一个数字");
@@ -107,6 +116,10 @@ function parseArgs(argv: string[]): Args {
           "  --errors               同步错题清单与生命周期（按自然日判定清除）      [写]",
           "  --incremental          日常增量：history→reports→details，可反复重入  [写]",
           "  --incremental --budget N  每类最多处理 N 场（默认 40）               [写]",
+          "  --rollup               全量重算 daily_rollup（手动修复入口）          [写]",
+          "",
+          "  --history / --reports / --details / --incremental 成功后会自动重算",
+          "  daily_rollup；--rollup 保留为手动修复入口。",
           "",
           "只读",
           "  --status               运维面板：库大小 / 行数 / 待处理 / 新鲜度      [只读]",
@@ -149,6 +162,47 @@ function finishRun(
         WHERE id = ?`,
     ).run(Date.now(), status, requests, failed, error, id);
   });
+}
+
+/**
+ * 采集写事务提交之后重算 daily_rollup。
+ *
+ * 为什么不塞进采集事务：
+ *   - 重算失败不能回滚已写入的采集数据；
+ *   - 全量 DELETE + INSERT 会放大单个采集事务的锁时间。
+ *
+ * 审计策略：
+ *   - 成功不写 sync_runs。rollup 是采集的附属动作，不是独立任务；
+ *     5 分钟一次增量若每次都记，会每天多 288 条，淹没真正的采集日志。
+ *   - 失败才写一条 sync_runs(mode='rollup', status='failed')，并打印警告，
+ *     不改变本次采集命令的 exitCode。
+ *   - 需要 rollup 新鲜度时读 daily_rollup.recomputed_at（T5.1）。
+ */
+function recomputeRollupAfterWrite(db: DatabaseSync): void {
+  const startedAt = Date.now();
+  try {
+    const r = recomputeDailyRollup(db);
+    console.log(
+      `↻ daily_rollup 重算: ${r.days} 天 / ${r.sessions} 场 / ` +
+        `${r.answered} 已答 / ${r.secondsKnown} 秒 / ${r.timedSessions} 场有耗时`,
+    );
+  } catch (e) {
+    const msg = e instanceof Error ? e.message : String(e);
+    console.error(`⚠ daily_rollup 重算失败（采集数据已保留）：${msg}`);
+    try {
+      db.prepare(
+        `INSERT INTO sync_runs
+           (mode, started_at, finished_at, status, requests, failed, error)
+         VALUES ('rollup', ?, ?, 'failed', 0, 1, ?)`,
+      ).run(startedAt, Date.now(), msg);
+    } catch (finishError) {
+      console.error(
+        `⚠ 无法写入 rollup 失败记录：${
+          finishError instanceof Error ? finishError.message : String(finishError)
+        }`,
+      );
+    }
+  }
 }
 
 interface SyncRunInfo {
@@ -470,7 +524,7 @@ function printSessionResult(r: SyncSessionResult): void {
 async function main(): Promise<void> {
   const args = parseArgs(process.argv.slice(2));
 
-  if (!args.history && !args.reports && !args.details && !args.reportSnapshot && !args.errors && !args.incremental && !args.status) {
+  if (!args.history && !args.reports && !args.details && !args.reportSnapshot && !args.errors && !args.incremental && !args.status && !args.rollup) {
     console.log("没有任何命令。用 --help 查看用法。");
     return;
   }
@@ -480,6 +534,7 @@ async function main(): Promise<void> {
     const db = openWriter();
     const runId = beginRun(db, "incremental");
     let result: SyncIncrementalResult | null = null;
+    let needsRollup = false;
     try {
       console.log("增量同步（history → reports → details，可反复重入）");
       result = await syncIncremental(db, {
@@ -487,6 +542,9 @@ async function main(): Promise<void> {
         verbose: args.verbose,
         selfRunId: runId,
       });
+
+      // locked 没有任何写入；其余状态（ok/partial/auth_error/failed）都可能有写入。
+      if (result.status !== "locked") needsRollup = true;
 
       for (const line of formatIncrementalResult(result)) console.log(line);
 
@@ -525,6 +583,7 @@ async function main(): Promise<void> {
       );
       process.exitCode = 1;
     } finally {
+      if (needsRollup) recomputeRollupAfterWrite(db);
       db.close();
     }
     return;
@@ -547,6 +606,8 @@ async function main(): Promise<void> {
   }
 
   const db = openWriter();
+  // --rollup 单独使用时也要在 finally 里重算；采集命令成功后置 true。
+  let needsRollup = args.rollup;
   try {
     // --history 与 --reports 可同时执行：先建/更新 sessions，再拉 report
     if (args.history) {
@@ -559,6 +620,7 @@ async function main(): Promise<void> {
           startCursor: args.cursor,
           verbose: args.verbose || Boolean(args.cursor),
         });
+        needsRollup = true;
 
         if (!result.ok) {
           console.error(`✗ 中止：${result.error}`);
@@ -615,6 +677,7 @@ async function main(): Promise<void> {
         force: args.force,
         verbose: args.verbose,
       });
+      needsRollup = true;
 
       printSessionResult(result);
 
@@ -667,6 +730,7 @@ async function main(): Promise<void> {
         force: args.force,
         verbose: args.verbose,
       });
+      needsRollup = true;
 
       console.log(
         `requests=${detailResult.requests} ok=${detailResult.okCount}` +
@@ -795,6 +859,7 @@ async function main(): Promise<void> {
       }
     }
   } finally {
+    if (needsRollup) recomputeRollupAfterWrite(db);
     db.close();
   }
 }
