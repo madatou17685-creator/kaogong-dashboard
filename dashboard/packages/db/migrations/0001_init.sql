@@ -4,7 +4,8 @@
 -- 1. PRAGMA 不写在本文件里。`journal_mode = WAL` 不能在事务内切换
 --    （实测报 `cannot change into wal mode from within a transaction`），
 --    统一由 packages/db/src/db.ts 的 openWriter() 在开启事务前设置。
--- 2. 本迁移只建 11 张表（schema_migrations 由 migrate.ts 自行创建，不在此文件）。
+-- 2. 本文件只建 **10 张业务表**。第 11 张 `schema_migrations`（迁移账本）
+--    由 migrate.ts 在执行迁移前自行创建，不在本文件里。
 --    任务书 §3.1 中未给 DDL 的 5 张表延后：
 --    blueprints / plan_weeks / plan_tasks / wrong_snapshots / settings。
 -- 3. 时间字段一律为「毫秒时间戳」（INTEGER）。归日一律 Asia/Shanghai。
@@ -138,9 +139,14 @@ CREATE INDEX idx_answers_q ON answers(question_id);
 -- ---------------------------------------------------------------------------
 -- keypoint_catalog：报告大纲树（全量，T1.6 写）
 --
--- 陷阱：同一个 keypoint_id 在单场 report 里可能挂在两条不同路径下
---       （932 个唯一 id 中有 5 个，如 28357 既是「政治理论 > 新思想」
---       又是「常识判断 > 政治常识 > 新思想」）。故 path 不是全局键。
+-- 约束（实测 2026-10-19）：报告树 305 个节点、305 个唯一 id，
+--   树内无重复 id、**无多路径**（0 个 id 挂到两条路径），最大深度 3。
+--   故 (keypoint_id) 可作主键、path 在该树内唯一。
+--
+-- ⚠️ 不要把「单场 report 多路径」的现象写到这里：
+--   单场 report 的 932 个唯一 id 里有 5 个在不同场次挂到不同路径
+--   （如 28357 既是「政治理论 > 新思想」又是「常识判断 > 政治常识 > 新思想」），
+--   那是 session_keypoints 的事，与这张报告树表无关。
 -- ---------------------------------------------------------------------------
 CREATE TABLE keypoint_catalog (
   keypoint_id    INTEGER PRIMARY KEY,
