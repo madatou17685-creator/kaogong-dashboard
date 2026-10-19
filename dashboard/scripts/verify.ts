@@ -394,6 +394,144 @@ async function checkRetryPolicy() {
 }
 
 // ---------------------------------------------------------------------------
+// T1.4 单场 report（session_chapters / session_keypoints）
+// ---------------------------------------------------------------------------
+
+async function checkSessionReports() {
+  const { openReader } = await import("../packages/db/src/index.ts");
+  const { existsSync } = await import("node:fs");
+  const { dbPath } = await import("../packages/db/src/db.ts");
+
+  if (!existsSync(dbPath())) {
+    record("report 库存在", false, `未找到数据库：${dbPath()}（先跑 npm run sync -- --history --reports）`);
+    return;
+  }
+
+  let db;
+  try {
+    db = openReader();
+  } catch (e) {
+    record("report 库可读", false, e instanceof Error ? e.message : String(e));
+    return;
+  }
+
+  try {
+    const one = <T>(sql: string): T => db.prepare(sql).get() as unknown as T;
+
+    const fetched = one<{ n: number }>(
+      "SELECT COUNT(*) AS n FROM sessions WHERE report_fetched_at IS NOT NULL",
+    ).n;
+    record(
+      "report 已拉取",
+      fetched === BASELINE.completedSessions,
+      `实际 ${fetched} / 期望 ${BASELINE.completedSessions}`,
+    );
+
+    const chapters = one<{ n: number }>("SELECT COUNT(*) AS n FROM session_chapters").n;
+    record("章节总数", chapters === 263, `实际 ${chapters} / 期望 263`);
+
+    const keypoints = one<{ n: number }>("SELECT COUNT(*) AS n FROM session_keypoints").n;
+    record("考点节点总数", keypoints === 4772, `实际 ${keypoints} / 期望 4772`);
+
+    // paperId=0 归一化为 NULL 后，paper_id 非空恰为 26 套真题
+    const papers = one<{ n: number }>(
+      "SELECT COUNT(*) AS n FROM sessions WHERE paper_id IS NOT NULL",
+    ).n;
+    record("真题套数（paper_id）", papers === BASELINE.examSessions, `实际 ${papers} / 期望 ${BASELINE.examSessions}`);
+
+    // score / full_mark 只对 paper_id IS NOT NULL 有意义
+    const paperWithoutFullMark = one<{ n: number }>(
+      "SELECT COUNT(*) AS n FROM sessions WHERE paper_id IS NOT NULL AND full_mark = 0",
+    ).n;
+    record(
+      "真题满分非 0",
+      paperWithoutFullMark === 0,
+      `paper_id 非空但 full_mark=0 的场次：${paperWithoutFullMark}`,
+    );
+
+    // difficulty 一律 round 到 1 位小数
+    const badDifficulty = one<{ n: number }>(
+      "SELECT COUNT(*) AS n FROM sessions WHERE report_fetched_at IS NOT NULL AND difficulty != ROUND(difficulty, 1)",
+    ).n;
+    record("difficulty 已 round1", badDifficulty === 0, `不符：${badDifficulty} 场`);
+
+    // 考点题量是「累计包含」语义：只有 depth=0 的求和等于报告题量
+    const badDepth0 = one<{ n: number }>(`
+      SELECT COUNT(*) AS n FROM (
+        SELECT s.exercise_id
+          FROM sessions s
+          JOIN session_keypoints k ON k.session_id = s.exercise_id AND k.depth = 0
+         WHERE s.report_fetched_at IS NOT NULL
+         GROUP BY s.exercise_id
+        HAVING SUM(k.question_count) != s.question_count
+      )
+    `).n;
+    record("depth=0 题量对齐", badDepth0 === 0, `不符：${badDepth0} 场（全树求和会超 417.8%，只能看 depth=0）`);
+
+    // 章节得分用 accurate_score（chapters.score 有 11/151 与总分不符）
+    const badAccurate = one<{ n: number }>(`
+      SELECT COUNT(*) AS n FROM (
+        SELECT s.exercise_id
+          FROM sessions s
+          JOIN session_chapters c ON c.session_id = s.exercise_id
+         WHERE s.report_fetched_at IS NOT NULL
+         GROUP BY s.exercise_id
+        HAVING ABS(SUM(c.accurate_score) - s.score) > 0.001
+      )
+    `).n;
+    record("章节 accurate_score 对齐", badAccurate === 0, `不符：${badAccurate} 场`);
+
+    // 章节名兜底：125 场练习 name 为 NULL 时用 keypoints[i].name 补上
+    const sources = db
+      .prepare("SELECT name_source, COUNT(*) AS n FROM session_chapters GROUP BY 1 ORDER BY 1")
+      .all() as unknown as Array<{ name_source: string; n: number }>;
+    const srcMap = new Map(sources.map((s) => [s.name_source, s.n]));
+    const chapterN = srcMap.get("chapter") ?? 0;
+    const keypointN = srcMap.get("keypoint") ?? 0;
+    const missingN = srcMap.get("missing") ?? 0;
+    record(
+      "章节名兜底",
+      chapterN === 138 && keypointN === 125 && missingN === 0,
+      `chapter=${chapterN} keypoint=${keypointN} missing=${missingN} / 期望 138/125/0`,
+    );
+
+    // 云南卷回归样本
+    const yunnan = one<{
+      score: number;
+      correct_count: number;
+      question_count: number;
+      paper_rank_pct: number;
+      paper_avg_score: number;
+    }>(
+      `SELECT score, correct_count, question_count, paper_rank_pct, paper_avg_score
+         FROM sessions WHERE exercise_id = 3900638915`,
+    );
+    record(
+      "云南卷 3900638915",
+      near(yunnan.score, 73.3, 0.01) &&
+        yunnan.correct_count === 81 &&
+        yunnan.question_count === 110 &&
+        near(yunnan.paper_rank_pct, 77, 0.01) &&
+        near(yunnan.paper_avg_score, 63.3, 0.01),
+      `${yunnan.score} / ${yunnan.correct_count}/${yunnan.question_count} / pct ${yunnan.paper_rank_pct} / avg ${yunnan.paper_avg_score}`,
+    );
+
+    // 口径守卫：absent 只能来自「不在库的 id」，不能落到 status=0 的会话上
+    // （否则用户做完这张卷子后会被选择器永久跳过）
+    const incompleteMarked = one<{ n: number }>(
+      "SELECT COUNT(*) AS n FROM sessions WHERE status = 0 AND report_status IS NOT NULL",
+    ).n;
+    record(
+      "未完成会话未被标记",
+      incompleteMarked === 0,
+      `status=0 却带 report_status 的场次：${incompleteMarked}（必须为 0，否则做完后会被永久跳过）`,
+    );
+  } finally {
+    db.close();
+  }
+}
+
+// ---------------------------------------------------------------------------
 
 function printSummary() {
   const pass = results.filter((r) => r.ok).length;
@@ -422,6 +560,12 @@ try {
   await checkSessions();
 } catch (e) {
   record("sessions 校验", false, e instanceof Error ? e.message : String(e));
+}
+
+try {
+  await checkSessionReports();
+} catch (e) {
+  record("report 校验", false, e instanceof Error ? e.message : String(e));
 }
 
 try {

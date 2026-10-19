@@ -357,9 +357,18 @@ export interface ExerciseReport {
   [k: string]: unknown;
 }
 
-/** 单场报告（含章节 / 考点 / 逐题） */
-export function getExerciseReport(exerciseId: number) {
-  return fenbiGet<ExerciseReport>(`${tiku}/api/xingce/exercises/${exerciseId}/report`);
+/**
+ * 单场报告（含章节 / 考点 / 逐题）
+ *
+ * 返回 Promise<ExerciseReport | null>：
+ *  - `status=0` 的未完成会话、伪造的 exerciseId 都会返回 **HTTP 200 + 空 body**，
+ *    运行时值是 `undefined`。这里在源头归一化为 `null`，让调用方只需判断一种形态。
+ *  - 业务上 `null` 表示「这一场还没有报告」，**不是**错误，不应重试。
+ */
+export function getExerciseReport(exerciseId: number): Promise<ExerciseReport | null> {
+  return fenbiGet<ExerciseReport | null>(
+    `${tiku}/api/xingce/exercises/${exerciseId}/report`,
+  ).then((v) => v ?? null);
 }
 
 /** 单场作答明细（含每题耗时 time、标记 flag） */

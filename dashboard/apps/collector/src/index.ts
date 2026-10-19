@@ -18,35 +18,50 @@ import { openWriter, withTransaction } from "@kg/db";
 import { friendlyError } from "@kg/fenbi";
 import { printHistoryStats, syncHistory } from "./syncHistory.ts";
 import type { SyncHistoryResult } from "./syncHistory.ts";
+import { parseIds, summarizeFailures, syncSession } from "./syncSession.ts";
+import type { SyncSessionResult } from "./syncSession.ts";
 
 interface Args {
   history: boolean;
+  reports: boolean;
   status: boolean;
   verbose: boolean;
+  force: boolean;
   cursor?: string;
+  ids?: string;
 }
 
 function parseArgs(argv: string[]): Args {
-  const args: Args = { history: false, status: false, verbose: false };
+  const args: Args = { history: false, reports: false, status: false, verbose: false, force: false };
   for (let i = 0; i < argv.length; i += 1) {
     const a = argv[i];
     if (a === "--history") args.history = true;
+    else if (a === "--reports") args.reports = true;
     else if (a === "--status") args.status = true;
+    else if (a === "--force") args.force = true;
     else if (a === "--verbose" || a === "-v") args.verbose = true;
     else if (a === "--cursor") {
       const v = argv[i + 1];
       if (v === undefined) throw new Error("--cursor 需要一个值");
       args.cursor = v;
       i += 1;
+    } else if (a === "--ids") {
+      const v = argv[i + 1];
+      if (v === undefined) throw new Error("--ids 需要一个值（逗号分隔的 exerciseId）");
+      args.ids = v;
+      i += 1;
     } else if (a === "--help" || a === "-h") {
       console.log(
         [
           "用法：npm run sync -- <命令>",
           "",
-          "  --history            全量回填练习历史（游标翻页直到 cursor=null）",
-          "  --history --verbose  打印每页进度",
-          "  --history --cursor X 从指定游标开始（仅用于验证翻页保险）",
-          "  --status             查看 sessions 现状与最近同步记录",
+          "  --history              全量回填练习历史（游标翻页直到 cursor=null）",
+          "  --history --verbose    打印每页进度",
+          "  --history --cursor X   从指定游标开始（仅用于验证翻页保险）",
+          "  --reports              拉取所有 status=1 会话的单场 report（断点续跑）",
+          "  --reports --force      忽略断点重拉全部 status=1 会话",
+          "  --reports --ids a,b,c  只拉指定 exerciseId（不在库的记 absent，不建行）",
+          "  --status               查看 sessions 现状与最近同步记录",
         ].join("\n"),
       );
       process.exit(0);
@@ -54,6 +69,8 @@ function parseArgs(argv: string[]): Args {
       throw new Error(`未知参数：${a}`);
     }
   }
+  // --ids 隐含 --reports
+  if (args.ids && !args.reports) args.reports = true;
   return args;
 }
 
@@ -84,6 +101,33 @@ function finishRun(
 function showStatus(db: DatabaseSync): void {
   printHistoryStats(db);
 
+  const fetched = db
+    .prepare("SELECT COUNT(*) AS n FROM sessions WHERE report_fetched_at IS NOT NULL")
+    .get() as unknown as { n: number };
+  const papers = db
+    .prepare("SELECT COUNT(*) AS n FROM sessions WHERE paper_id IS NOT NULL")
+    .get() as unknown as { n: number };
+  const chapters = db
+    .prepare("SELECT COUNT(*) AS n FROM session_chapters")
+    .get() as unknown as { n: number };
+  const keypoints = db
+    .prepare("SELECT COUNT(*) AS n FROM session_keypoints")
+    .get() as unknown as { n: number };
+
+  console.log("");
+  console.log(`report 已拉: ${fetched.n} / 151（sessions）`);
+  console.log(`真题套数（paper_id 非空）: ${papers.n} / 26`);
+  console.log(`session_chapters: ${chapters.n} / 263`);
+  console.log(`session_keypoints: ${keypoints.n} / 4772`);
+
+  const byStatus = db
+    .prepare(
+      "SELECT COALESCE(report_status, '(未拉)') AS s, COUNT(*) AS n FROM sessions GROUP BY 1 ORDER BY 1",
+    )
+    .all() as unknown as Array<{ s: string; n: number }>;
+  console.log("report_status 分布：");
+  for (const r of byStatus) console.log(`  ${r.s.padEnd(12)} ${r.n}`);
+
   const last = db
     .prepare(
       `SELECT mode, started_at, status, requests, failed, error
@@ -107,16 +151,43 @@ function showStatus(db: DatabaseSync): void {
   for (const r of last) {
     const at = new Date(r.started_at).toLocaleString("sv-SE", { timeZone: "Asia/Shanghai" });
     console.log(
-      `  ${at}  ${r.mode.padEnd(12)}  ${r.status.padEnd(13)}  requests=${String(r.requests).padStart(3)} failed=${r.failed}` +
-        (r.error ? `  err=${r.error}` : ""),
+      `  ${at}  ${r.mode.padEnd(14)}  ${r.status.padEnd(13)}  requests=${String(r.requests).padStart(3)} failed=${r.failed}` +
+        (r.error ? `  err=${r.error.slice(0, 100)}` : ""),
     );
+  }
+}
+
+function printSessionResult(r: SyncSessionResult): void {
+  console.log(
+    `requests=${r.requests} ok=${r.okCount} absent=${r.absentCount}` +
+      ` invalid=${r.invalidCount} error=${r.errorCount} skipped=${r.skippedCount}`,
+  );
+  if (r.applied.length > 0) {
+    const chapters = r.applied.reduce((s, a) => s + a.chapters, 0);
+    const keypoints = r.applied.reduce((s, a) => s + a.keypoints, 0);
+    const sources = r.applied.reduce(
+      (acc, a) => ({
+        chapter: acc.chapter + a.nameSources.chapter,
+        keypoint: acc.keypoint + a.nameSources.keypoint,
+        missing: acc.missing + a.nameSources.missing,
+      }),
+      { chapter: 0, keypoint: 0, missing: 0 },
+    );
+    console.log(`写入 chapters=${chapters} keypoints=${keypoints}`);
+    console.log(
+      `name_source: chapter=${sources.chapter} keypoint=${sources.keypoint} missing=${sources.missing}`,
+    );
+  }
+  if (r.failures.length > 0) {
+    const summary = summarizeFailures(r.failures);
+    if (summary) console.log(`失败明细: ${summary}`);
   }
 }
 
 async function main(): Promise<void> {
   const args = parseArgs(process.argv.slice(2));
 
-  if (!args.history && !args.status) {
+  if (!args.history && !args.reports && !args.status) {
     console.log("没有任何命令。用 --help 查看用法。");
     return;
   }
@@ -128,34 +199,86 @@ async function main(): Promise<void> {
       return;
     }
 
-    if (!args.history) return;
+    // --history 与 --reports 可同时执行：先建/更新 sessions，再拉 report
+    if (args.history) {
+      const runId = beginRun(db, "history");
+      let result: SyncHistoryResult | null = null;
 
-    const runId = beginRun(db, "history");
-    let result: SyncHistoryResult | null = null;
+      try {
+        console.log("拉取练习历史（每页 30 条，游标翻页直到 cursor=null）");
+        result = await syncHistory(db, {
+          startCursor: args.cursor,
+          verbose: args.verbose || Boolean(args.cursor),
+        });
 
-    try {
-      console.log("拉取练习历史（每页 30 条，游标翻页直到 cursor=null）");
-      result = await syncHistory(db, {
-        startCursor: args.cursor,
-        verbose: args.verbose || Boolean(args.cursor),
-      });
+        if (!result.ok) {
+          console.error(`✗ 中止：${result.error}`);
+          console.error(
+            `  requests=${result.requests} received=${result.received} unique=${result.unique}（未写库）`,
+          );
+          finishRun(db, runId, result.status, result.requests, 1, result.error);
+          process.exitCode = 1;
+          return;
+        }
 
-      if (!result.ok) {
-        console.error(`✗ 中止：${result.error}`);
-        console.error(
-          `  requests=${result.requests} received=${result.received} unique=${result.unique}（未写库）`,
+        console.log(
+          `✓ requests=${result.requests} received=${result.received} unique=${result.unique}` +
+            ` inserted=${result.inserted} updated=${result.updated} deduped=${result.deduped}`,
         );
-        finishRun(db, runId, result.status, result.requests, 1, result.error);
+        finishRun(db, runId, "ok", result.requests, 0, null);
+        printHistoryStats(db);
+      } catch (e) {
+        console.error(friendlyError(e));
+        finishRun(
+          db,
+          runId,
+          "failed",
+          result?.requests ?? 0,
+          1,
+          e instanceof Error ? e.message : String(e),
+        );
         process.exitCode = 1;
         return;
       }
 
-      console.log(
-        `✓ requests=${result.requests} received=${result.received} unique=${result.unique}` +
-          ` inserted=${result.inserted} updated=${result.updated} deduped=${result.deduped}`,
-      );
-      finishRun(db, runId, "ok", result.requests, 0, null);
-      printHistoryStats(db);
+      if (!args.reports) return;
+      console.log("");
+    }
+
+    if (!args.reports) return;
+
+    const runId = beginRun(db, "session_report");
+    let result: SyncSessionResult | null = null;
+
+    try {
+      const ids = parseIds(args.ids);
+      if (ids) {
+        console.log(`拉取指定会话的 report：${ids.join(", ")}`);
+      } else if (args.force) {
+        console.log("强制重拉全部 status=1 会话的 report（忽略断点）");
+      } else {
+        console.log("拉取待补 report 的会话（断点判据：report_fetched_at IS NULL）");
+      }
+
+      result = await syncSession(db, {
+        ids,
+        force: args.force,
+        verbose: args.verbose,
+      });
+
+      printSessionResult(result);
+
+      const failed = result.absentCount + result.invalidCount + result.errorCount;
+      finishRun(db, runId, result.status, result.requests, failed, summarizeFailures(result.failures));
+
+      if (result.status === "auth_error") {
+        console.error(friendlyError(new Error(result.error ?? "登录已失效")));
+        console.error("已成功的场次已保留；更新 cookie 后重跑即可续跑。");
+        process.exitCode = 1;
+        return;
+      }
+
+      if (result.status === "failed") process.exitCode = 1;
     } catch (e) {
       console.error(friendlyError(e));
       finishRun(

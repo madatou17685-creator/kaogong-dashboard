@@ -10,6 +10,7 @@
 | 2026-10-19 | T1.3 回填练习历史 | 0.3h | 13 页 / 375 条；`verify` 17/17。偏差：初版把「重复 id」判重放在 `break` 之后，末页 15 条未计入 `seen`（`unique=360`），已调整判重顺序到 `break` 之前 |
 | 2026-10-19 | T1.2 请求封装加固 | 0.3h | 429/5xx 指数退避 3 次（1s/2s/4s ±20%）、20s 超时、`RequestCounter` 回调、4xx 不重试、AuthError 不重试；新增 5 条 verify 断言。偏差：①verify 里「排名」断言因全站用户数从 12446083 增至 12458802 而失败（排名 392913→393530），已用未改动的原始 `http.ts` 复现同样数值，确认与本次改动无关；②为验证重试加了 `FENBI_HOST_OVERRIDE` / `FENBI_RETRY_BASE_MS` / `FENBI_TIMEOUT_MS` 三个仅测试用的环境变量，`FENBI_HOST_OVERRIDE` 在 `NODE_ENV=production` 下失效 |
 | 2026-10-19 | 修正 `verify.ts` 排名断言 | 0.1h | 按批准方案把「绝对名次相等」改为「百分位 ±0.01pt」。理由：全站用户每日增长，绝对名次必然漂移（10-18 基线 392913/12446083 = 3.1569%；10-19 实测 393530/12458802 = 3.1587%，差 0.0017pt）。断言基线仍取自任务书 §1.1 的 392913/12446083，**未放宽验收值**，只换了比较维度 |
+| 2026-10-19 | T1.4 拉取单场 report | 0.9h | 151/151 成功、0 失败；chapters 263、keypoints 4772、name_source 138/125/0；`verify` 33/33。三处修正均落地：①status=0 只打印跳过、不写字段（4224866735 验证）；②`upsertHistoryRows` 增加 0→1 状态自愈（清 report_status/attempts/last_tried_at，1→1 不动）；③`applyReport` 不写 name。偏差：`--ids 123` 不在库仅记 `sync_runs.error`、不建行，故 absent 的落库行为改由「不在库的 id」这一分支体现，未污染 sessions 表 |
 | — | — | — | — |
 
 ## 当前状态
@@ -24,8 +25,9 @@
 - [x] T1.1 迁移器与建库（11 张表，`npm run db:migrate` 幂等）
 - [x] T1.3 回填练习历史（375 条，`verify.ts` 17/17）
 - [x] T1.2 请求封装加固（退避重试 / 20s 超时 / 请求计数，`verify.ts` 21/22）
+- [x] T1.4 拉取单场 report（151/151，chapters 263 / keypoints 4772，`verify.ts` 33/33）
 - [ ] T0.3 `.env` 实际写入（目前只有 `.env.example`）
-- [ ] T1.4 拉取单场 report
+- [ ] T1.5 拉取逐题明细
 
 ## 已知偏差
 

@@ -71,6 +71,13 @@ function toParams(item: HistoryItem): HistoryParams {
  *
  * difficulty 与 question_count 两边都有：report 更权威（1 位小数、真题真实题量），
  * 故仅在尚未拉过 report（report_fetched_at IS NULL）时才允许 history 覆盖。
+ *
+ * 状态迁移自愈（status 0 → 1）：
+ * 用户把一张未完成的卷子做完后，历史里 status 变 1，但 sessions 里可能残留着
+ * 上一轮采集留下的 report_status / report_attempts / report_last_tried_at。
+ * 若不清理，这张卷子可能因为 attempts >= 3 或被标成 absent 而被选择器永久跳过。
+ * 所以 status 从 0 迁到 1 的同时，把三个失败标记一并归零。
+ * 注意：不清 report_fetched_at —— 已经成功拉过的报告与状态无关，无需重拉。
  */
 const UPSERT_SQL = `
   INSERT INTO sessions (
@@ -90,7 +97,19 @@ const UPSERT_SQL = `
     question_count = CASE
                        WHEN sessions.report_fetched_at IS NULL THEN excluded.question_count
                        ELSE sessions.question_count
-                     END
+                     END,
+    report_status = CASE
+                      WHEN sessions.status = 0 AND excluded.status = 1 THEN NULL
+                      ELSE sessions.report_status
+                    END,
+    report_attempts = CASE
+                        WHEN sessions.status = 0 AND excluded.status = 1 THEN 0
+                        ELSE sessions.report_attempts
+                      END,
+    report_last_tried_at = CASE
+                             WHEN sessions.status = 0 AND excluded.status = 1 THEN NULL
+                             ELSE sessions.report_last_tried_at
+                           END
 `;
 
 /**
@@ -165,4 +184,338 @@ export function sheetTypeBreakdown(db: DatabaseSync): TypeStatusRow[] {
         ORDER BY sheet_type`,
     )
     .all() as unknown as TypeStatusRow[];
+}
+
+// ---------------------------------------------------------------------------
+// T1.4：单场 report
+// ---------------------------------------------------------------------------
+
+/** 四舍五入到 1 位小数（difficulty 口径） */
+export function round1(v: number | undefined | null): number | null {
+  if (v === undefined || v === null || !Number.isFinite(v)) return null;
+  return Math.round(v * 10) / 10;
+}
+
+/** report 里与本次落库相关的字段（结构由调用方校验） */
+export interface ReportPayload {
+  exerciseId: number;
+  type?: number;
+  paperId?: number;
+  paperAverageScore?: number;
+  paperScoreRank?: number;
+  paperHighestScore?: number;
+  fullMark?: number;
+  score?: number;
+  questionCount?: number;
+  answerCount?: number;
+  correctCount?: number;
+  elapsedTime?: number;
+  presetTime?: number;
+  createdTime?: number;
+  difficulty?: number;
+  client?: string;
+  quizId?: number;
+  chapters?: readonly ReportChapter[] | null;
+  keypoints?: readonly ReportKeypoint[] | null;
+}
+
+export interface ReportChapter {
+  name?: string | null;
+  questionCount?: number;
+  correctCount?: number;
+  score?: number;
+  accurateScore?: number;
+  presetScore?: number;
+  presetTime?: number;
+  elapsedTime?: number;
+  desc?: string | null;
+}
+
+export interface ReportKeypoint {
+  id: number;
+  name: string;
+  correctCount?: number;
+  questionCount?: number;
+  score?: number;
+  totalScore?: number;
+  time?: number;
+  keypoints?: readonly ReportKeypoint[] | null;
+}
+
+/** chapters 与 keypoints 的严格对齐判定（兜底章节名用） */
+export function checkAlignment(
+  chapters: readonly ReportChapter[],
+  keypoints: readonly ReportKeypoint[],
+): { aligned: boolean; mismatches: number[] } {
+  if (chapters.length !== keypoints.length) {
+    return { aligned: false, mismatches: [] };
+  }
+  const mismatches: number[] = [];
+  for (let i = 0; i < chapters.length; i += 1) {
+    const c = chapters[i];
+    const k = keypoints[i];
+    if (!c || !k || c.questionCount !== k.questionCount) {
+      mismatches.push(i);
+      if (mismatches.length >= 10) break;
+    }
+  }
+  return { aligned: mismatches.length === 0, mismatches };
+}
+
+const UPDATE_SESSIONS_SQL = `
+  UPDATE sessions SET
+    difficulty        = ?,
+    created_time      = ?,
+    client            = ?,
+    quiz_id           = ?,
+    question_count    = ?,
+    answer_count      = ?,
+    correct_count     = ?,
+    score             = ?,
+    full_mark         = ?,
+    elapsed_time      = ?,
+    preset_time       = ?,
+    paper_id          = ?,
+    paper_avg_score   = ?,
+    paper_rank_pct    = ?,
+    paper_highest     = ?,
+    report_fetched_at = ?,
+    report_status     = 'ok',
+    report_last_tried_at = ?,
+    report_last_error = NULL
+  WHERE exercise_id = ?
+`;
+
+const INSERT_CHAPTER_SQL = `
+  INSERT INTO session_chapters (
+    session_id, ordinal, name, name_source,
+    question_count, correct_count, score, accurate_score,
+    preset_score, preset_time, elapsed_time, description
+  ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+`;
+
+const INSERT_KEYPOINT_SQL = `
+  INSERT INTO session_keypoints (
+    session_id, keypoint_id, parent_id, name, path, depth,
+    question_count, correct_count, time_sec, score, total_score, ordinal
+  ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+`;
+
+export interface ApplyReportResult {
+  chapters: number;
+  keypoints: number;
+  /** 章节名来源分布，便于校验兜底是否生效 */
+  nameSources: { chapter: number; keypoint: number; missing: number };
+  /** chapters/keypoints 未对齐时，被兜底规则拦下的章节数 */
+  alignmentMismatches: number[];
+}
+
+/**
+ * 把一份单场 report 写入库（**调用方负责开事务**）。
+ *
+ * 保证：
+ *  - 单场一个事务；report_fetched_at 与业务字段同事务写入，
+ *    崩溃最多丢 1 场，不会出现「chapters 写了一半」的半成品。
+ *  - 章节与考点树先删后插，重复拉取行数不变（幂等）。
+ *  - paperId = 0 → NULL（125 场练习用 0 占位）；归一化后 paper_id IS NOT NULL
+ *    就是「26 套真题」的精确判据。
+ *  - difficulty 一律 round 到 1 位小数。
+ *  - 章节名兜底三道闸见 checkAlignment()。
+ *  - **不写 name**：name 只由 history 写入（历史是唯一权威，report 虽有值
+ *    但 151/151 与 history 一致，没有覆盖的必要）。
+ */
+export function applyReport(
+  db: DatabaseSync,
+  report: ReportPayload,
+  now: number = Date.now(),
+): ApplyReportResult {
+  const chapters = report.chapters ?? [];
+  const keypoints = report.keypoints ?? [];
+
+  const paperId = report.paperId && report.paperId > 0 ? report.paperId : null;
+  const isPaper = paperId !== null;
+
+  db.prepare(UPDATE_SESSIONS_SQL).run(
+    round1(report.difficulty),
+    report.createdTime ?? null,
+    report.client ?? null,
+    report.quizId ?? null,
+    report.questionCount ?? 0,
+    report.answerCount ?? 0,
+    report.correctCount ?? 0,
+    report.score ?? 0,
+    report.fullMark ?? 0,
+    report.elapsedTime ?? 0,
+    report.presetTime ?? 0,
+    paperId,
+    isPaper ? (report.paperAverageScore ?? null) : null,
+    isPaper ? (report.paperScoreRank ?? null) : null,
+    isPaper ? (report.paperHighestScore ?? null) : null,
+    now,
+    now,
+    report.exerciseId,
+  );
+
+  // 先删后插：保证该场次的行集与接口完全一致（UPSERT 会留下陈旧行）
+  db.prepare("DELETE FROM session_chapters WHERE session_id = ?").run(report.exerciseId);
+  db.prepare("DELETE FROM session_keypoints WHERE session_id = ?").run(report.exerciseId);
+
+  const alignment = checkAlignment(chapters, keypoints);
+  const nameSources = { chapter: 0, keypoint: 0, missing: 0 };
+
+  const insertChapter = db.prepare(INSERT_CHAPTER_SQL);
+  for (let i = 0; i < chapters.length; i += 1) {
+    const c = chapters[i];
+    if (!c) continue;
+
+    let name: string | null;
+    let nameSource: "chapter" | "keypoint" | "missing";
+    if (c.name !== undefined && c.name !== null && c.name !== "") {
+      name = c.name;
+      nameSource = "chapter";
+    } else if (alignment.aligned) {
+      name = keypoints[i]?.name ?? null;
+      nameSource = name === null ? "missing" : "keypoint";
+    } else {
+      name = null;
+      nameSource = "missing";
+    }
+    nameSources[nameSource] += 1;
+
+    insertChapter.run(
+      report.exerciseId,
+      i,
+      name,
+      nameSource,
+      c.questionCount ?? 0,
+      c.correctCount ?? 0,
+      c.score ?? 0,
+      c.accurateScore ?? null,
+      c.presetScore ?? null,
+      c.presetTime ?? null,
+      c.elapsedTime ?? null,
+      c.desc ?? null,
+    );
+  }
+
+  const insertKeypoint = db.prepare(INSERT_KEYPOINT_SQL);
+  let keypointCount = 0;
+
+  const flatten = (
+    nodes: readonly ReportKeypoint[],
+    parentId: number | null,
+    pathPrefix: string,
+    depth: number,
+  ): void => {
+    for (let i = 0; i < nodes.length; i += 1) {
+      const n = nodes[i];
+      if (!n) continue;
+      const path = pathPrefix === "" ? n.name : `${pathPrefix} > ${n.name}`;
+      insertKeypoint.run(
+        report.exerciseId,
+        n.id,
+        parentId,
+        n.name,
+        path,
+        depth,
+        n.questionCount ?? null,
+        n.correctCount ?? null,
+        n.time ?? null,
+        n.score ?? null,
+        n.totalScore ?? null,
+        i,
+      );
+      keypointCount += 1;
+      if (n.keypoints && n.keypoints.length > 0) {
+        flatten(n.keypoints, n.id, path, depth + 1);
+      }
+    }
+  };
+  flatten(keypoints, null, "", 0);
+
+  return {
+    chapters: chapters.length,
+    keypoints: keypointCount,
+    nameSources,
+    alignmentMismatches: alignment.mismatches,
+  };
+}
+
+/**
+ * 记录一次 report 拉取失败（**调用方负责开事务**）。
+ *
+ * 只写运维字段，不动任何业务字段 —— 保证「单场一个事务」的完整性：
+ * 失败时该场次的 chapters/keypoints 一行都不会被碰。
+ *
+ * absent 不增加 attempts：它不是故障，重试没有意义（status=0 的会话、
+ * 伪造 exerciseId 都返回 HTTP 200 + 空 body）。
+ */
+export function markReportFailure(
+  db: DatabaseSync,
+  exerciseId: number,
+  status: "absent" | "invalid" | "error",
+  message: string,
+  now: number = Date.now(),
+): void {
+  const increment = status === "absent" ? 0 : 1;
+  db.prepare(
+    `UPDATE sessions SET
+       report_status        = ?,
+       report_attempts      = report_attempts + ?,
+       report_last_tried_at = ?,
+       report_last_error    = ?
+     WHERE exercise_id = ?`,
+  ).run(status, increment, now, message.slice(0, 500), exerciseId);
+}
+
+/** 选择待拉 report 的会话（断点续跑的唯一判据是 report_fetched_at IS NULL） */
+export interface PendingReportRow {
+  exercise_id: number;
+  name: string;
+  status: number | null;
+}
+
+export function listPendingReports(
+  db: DatabaseSync,
+  options: { force?: boolean; maxAttempts?: number; retryAfterMs?: number; now?: number } = {},
+): PendingReportRow[] {
+  const maxAttempts = options.maxAttempts ?? 3;
+  const retryAfterMs = options.retryAfterMs ?? 3_600_000;
+  const now = options.now ?? Date.now();
+
+  if (options.force) {
+    return db
+      .prepare(
+        `SELECT exercise_id, name, status FROM sessions
+          WHERE status = 1 ORDER BY updated_time DESC`,
+      )
+      .all() as unknown as PendingReportRow[];
+  }
+
+  return db
+    .prepare(
+      `SELECT exercise_id, name, status FROM sessions
+        WHERE status = 1
+          AND report_fetched_at IS NULL
+          AND (report_status IS NULL OR report_status NOT IN ('absent'))
+          AND report_attempts < ?
+          AND (report_last_tried_at IS NULL OR report_last_tried_at < ?)
+        ORDER BY updated_time DESC`,
+    )
+    .all(maxAttempts, now - retryAfterMs) as unknown as PendingReportRow[];
+}
+
+/** 统计 report 采集状态（--status 与验收共用） */
+export interface ReportStatusRow {
+  report_status: string | null;
+  total: number;
+}
+
+export function reportStatusBreakdown(db: DatabaseSync): ReportStatusRow[] {
+  return db
+    .prepare(
+      `SELECT report_status, COUNT(*) AS total
+         FROM sessions GROUP BY report_status ORDER BY report_status`,
+    )
+    .all() as unknown as ReportStatusRow[];
 }
