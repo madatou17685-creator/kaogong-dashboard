@@ -62,7 +62,7 @@
 | 样式 | Tailwind v4 + shadcn/ui |
 | 图表 | Recharts 3 / react-activity-calendar / @number-flow/react |
 | 数据 | SQLite（`node:sqlite` 内置，避免 better-sqlite3 编译） |
-| 认证 | 单密码 + jose 签名 Cookie |
+| 认证 | 无认证；仅监听 127.0.0.1 |
 | 部署 | 本机 `npm start` + launchd 自启 |
 
 ## 7. 视觉基调
