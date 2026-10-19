@@ -2,7 +2,6 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import {
   buildKeypointAdvice,
-  catchUpQuestions,
   formatAdvicePercent,
   type KeypointAdviceInput,
 } from "./keypoint-advice.ts";
@@ -48,7 +47,7 @@ test("advice: raw==target 仍走低于目标分支", () => {
   assert.match(text, /^当前 80%，低于目标 80%/);
 });
 
-test("advice: raw>target 且公式 k=0 时提示已高于目标", () => {
+test("advice: raw>target 但收缩后仍低于目标时提示样本收缩", () => {
   const text = buildKeypointAdvice(
     input({ n: 16, correct: 14, rawAccuracy: 0.875, target: 0.85 }),
   );
@@ -74,63 +73,4 @@ test("percent: 去掉无意义的 .0，保留一位小数", () => {
   assert.equal(formatAdvicePercent(0.6), "60%");
   assert.equal(formatAdvicePercent(5 / 12), "41.7%");
   assert.equal(formatAdvicePercent(0.65), "65%");
-});
-
-test("catchUpQuestions: 公式正数并 cap q-n", () => {
-  assert.equal(
-    catchUpQuestions({
-      n: 10,
-      correct: 7,
-      rawAccuracy: 0.9,
-      target: 0.8,
-      q: 30,
-    }),
-    10,
-  );
-  assert.equal(
-    catchUpQuestions({
-      n: 10,
-      correct: 7,
-      rawAccuracy: 0.9,
-      target: 0.8,
-      q: 15,
-    }),
-    5,
-  );
-});
-
-test("catchUpQuestions: 真实一致输入下 raw>target 返回 0", () => {
-  assert.equal(
-    catchUpQuestions({
-      n: 16,
-      correct: 14,
-      rawAccuracy: 0.875,
-      target: 0.85,
-      q: 189,
-    }),
-    0,
-  );
-});
-
-test("catchUpQuestions: 无法计算返回 null", () => {
-  assert.equal(
-    catchUpQuestions({
-      n: 10,
-      correct: 5,
-      rawAccuracy: null,
-      target: 0.65,
-      q: 100,
-    }),
-    null,
-  );
-  assert.equal(
-    catchUpQuestions({
-      n: 10,
-      correct: 5,
-      rawAccuracy: 0.65,
-      target: 0.65,
-      q: 100,
-    }),
-    null,
-  );
 });

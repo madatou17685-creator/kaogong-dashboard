@@ -6,7 +6,7 @@
  *   gap <= 0        → 已达标
  *   n < 10          → 样本不足，先建基线
  *   raw <= target   → 当前低于目标，20 题一组验证
- *   raw > target    → 先补 k 题（公式见 catchUpQuestions）
+ *   raw > target 但收缩后仍低于目标 → 缺口来自样本收缩，再补 10 题巩固
  *
  * 收缩先验非空时，在建议后追加一句来源说明，方便追溯到祖先节点。
  */
@@ -29,34 +29,9 @@ export function formatAdvicePercent(ratio: number): string {
 }
 
 /**
- * 规则里的补题数：
- *
- *   k = ceil((target*n − correct) / (rawAccuracy − target))，cap q−n
- *
- * 注意：按定义 rawAccuracy > target 时分子一定为负，公式会得到 ≤ 0。
- * 这里保留公式原样并 clamp 到 0；调用方在 k=0 时改用「已高于目标」的
- * 兜底文案，避免出现「先补 0 题」。返回 null 表示无法计算。
+ * 规则里的补题数公式在 raw > target 时分子恒为负，已移除；
+ * 该分支改为固定输出「缺口来自样本收缩，再补 10 题巩固」。
  */
-export function catchUpQuestions(input: {
-  n: number;
-  correct: number;
-  rawAccuracy: number | null;
-  target: number;
-  q: number;
-}): number | null {
-  if (input.rawAccuracy === null) return null;
-  const denominator = input.rawAccuracy - input.target;
-  if (!(denominator > 0)) return null;
-
-  const raw = Math.ceil(
-    (input.target * input.n - input.correct) / denominator - 1e-9,
-  );
-  if (!Number.isFinite(raw)) return null;
-
-  const remaining = Math.max(0, input.q - input.n);
-  return Math.min(Math.max(0, raw), remaining);
-}
-
 export function buildKeypointAdvice(input: KeypointAdviceInput): string {
   let text: string;
 
@@ -73,13 +48,9 @@ export function buildKeypointAdvice(input: KeypointAdviceInput): string {
       input.target,
     )} 再加量。`;
   } else {
-    const need = catchUpQuestions(input);
-    text =
-      need !== null && need > 0
-        ? `先补 ${need} 题，把得分率拉到 ${formatAdvicePercent(input.target)}。`
-        : `原始正确率已高于目标 ${formatAdvicePercent(
-            input.target,
-          )}，缺口来自样本收缩；再补 10 题巩固，保持当前正确率。`;
+    text = `原始正确率已高于目标 ${formatAdvicePercent(
+      input.target,
+    )}，缺口来自样本收缩；再补 10 题巩固，保持当前正确率。`;
   }
 
   if (input.priorFrom !== null) {
