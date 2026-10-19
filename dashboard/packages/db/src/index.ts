@@ -1,0 +1,10 @@
+/**
+ * @kg/db —— 数据库包入口
+ *
+ * 读写分离：
+ *  - openWriter() 只允许 apps/collector 与迁移脚本使用
+ *  - openReader() 供 apps/web 只读使用
+ */
+export * from "./db.ts";
+export * from "./types.ts";
+export * from "./repo/sessions.ts";

@@ -1,0 +1,11 @@
+{
+  "name": "@kg/collector",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "粉笔数据采集进程（唯一可写库的进程）",
+  "dependencies": {
+    "@kg/db": "*",
+    "@kg/fenbi": "*"
+  }
+}

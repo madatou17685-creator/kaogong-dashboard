@@ -17,6 +17,7 @@
     "start": "npm run start -w @kg/web",
     "db:migrate": "node --experimental-strip-types packages/db/src/migrate.ts",
     "sync": "node --experimental-strip-types apps/collector/src/index.ts",
+    "typecheck": "tsc --noEmit -p tsconfig.check.json",
     "verify": "node --experimental-strip-types scripts/verify.ts",
     "backup": "node --experimental-strip-types scripts/backup.ts"
   }
