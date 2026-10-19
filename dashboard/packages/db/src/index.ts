@@ -8,3 +8,4 @@
 export * from "./db.ts";
 export * from "./types.ts";
 export * from "./repo/sessions.ts";
+export * from "./repo/answers.ts";

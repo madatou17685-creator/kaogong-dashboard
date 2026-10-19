@@ -4,6 +4,8 @@
  * 读写分离：本文件的所有写入函数只能由 apps/collector 调用。
  */
 import type { DatabaseSync } from "node:sqlite";
+import { applyAnswerSkeletons, buildAnswerSkeletons } from "./answers.ts";
+import type { ReportAnswerEntry } from "./answers.ts";
 
 /** history 接口的单条记录（字段名保持接口原样） */
 export interface HistoryItem {
@@ -74,10 +76,14 @@ function toParams(item: HistoryItem): HistoryParams {
  *
  * 状态迁移自愈（status 0 → 1）：
  * 用户把一张未完成的卷子做完后，历史里 status 变 1，但 sessions 里可能残留着
- * 上一轮采集留下的 report_status / report_attempts / report_last_tried_at。
- * 若不清理，这张卷子可能因为 attempts >= 3 或被标成 absent 而被选择器永久跳过。
- * 所以 status 从 0 迁到 1 的同时，把三个失败标记一并归零。
- * 注意：不清 report_fetched_at —— 已经成功拉过的报告与状态无关，无需重拉。
+ * 上一轮采集留下的失败标记。若不清理，这张卷子可能因为 attempts >= 3、
+ * 或被标成 absent / not_applicable 而被选择器永久跳过。
+ * 所以 status 从 0 迁到 1 的同时，把 report 与 detail **两套**失败标记一并归零
+ * （共 6 个字段：*_status / *_attempts / *_last_tried_at）。
+ *
+ * 注意：不清 report_fetched_at 与 detail_fetched_at —— 已成功拉过的数据与
+ * 状态变更无关，无需重拉。也不清 *_last_error（保留最后一次错误现场便于排查，
+ * 下次成功时会自动置 NULL）。
  */
 const UPSERT_SQL = `
   INSERT INTO sessions (
@@ -109,6 +115,18 @@ const UPSERT_SQL = `
     report_last_tried_at = CASE
                              WHEN sessions.status = 0 AND excluded.status = 1 THEN NULL
                              ELSE sessions.report_last_tried_at
+                           END,
+    detail_status = CASE
+                      WHEN sessions.status = 0 AND excluded.status = 1 THEN NULL
+                      ELSE sessions.detail_status
+                    END,
+    detail_attempts = CASE
+                        WHEN sessions.status = 0 AND excluded.status = 1 THEN 0
+                        ELSE sessions.detail_attempts
+                      END,
+    detail_last_tried_at = CASE
+                             WHEN sessions.status = 0 AND excluded.status = 1 THEN NULL
+                             ELSE sessions.detail_last_tried_at
                            END
 `;
 
@@ -196,6 +214,23 @@ export function round1(v: number | undefined | null): number | null {
   return Math.round(v * 10) / 10;
 }
 
+/**
+ * report 结构合法但内容不自洽（如 answers 行数与 questionCount 不符）。
+ *
+ * 与 FenbiApiError 的区别：这不是网络/接口故障，重试没有意义；
+ * 调用方必须把它当作 `invalid` 处理 —— **整场不写任何业务字段、
+ * 不写 report_fetched_at**，让下次重跑还能再试。
+ */
+export class InvalidReportError extends Error {
+  readonly exerciseId: number;
+
+  constructor(exerciseId: number, message: string) {
+    super(message);
+    this.name = "InvalidReportError";
+    this.exerciseId = exerciseId;
+  }
+}
+
 /** report 里与本次落库相关的字段（结构由调用方校验） */
 export interface ReportPayload {
   exerciseId: number;
@@ -217,6 +252,7 @@ export interface ReportPayload {
   quizId?: number;
   chapters?: readonly ReportChapter[] | null;
   keypoints?: readonly ReportKeypoint[] | null;
+  answers?: readonly ReportAnswerEntry[] | null;
 }
 
 export interface ReportChapter {
@@ -308,6 +344,8 @@ export interface ApplyReportResult {
   nameSources: { chapter: number; keypoint: number; missing: number };
   /** chapters/keypoints 未对齐时，被兜底规则拦下的章节数 */
   alignmentMismatches: number[];
+  /** 写入 answers 骨架的行数（= report.answers 条数 = questionCount） */
+  answerRows: number;
 }
 
 /**
@@ -331,6 +369,19 @@ export function applyReport(
 ): ApplyReportResult {
   const chapters = report.chapters ?? [];
   const keypoints = report.keypoints ?? [];
+
+  // ── 不变量校验（修正 2）：answers 必须覆盖全部题目 ──────────────────
+  // 实测 151/151 成立：练习 1224 = Σquestion_count；真题 2885 = Σquestion_count。
+  // 若接口退化返回空数组或残缺数组，这里直接抛错 → 走 invalid 分支 →
+  // 整场不写任何业务字段、不写 report_fetched_at，下次重跑还能再试。
+  // 这条同时替代了「rows.length === 0 时 delete-all」那个危险的兜底。
+  const reportAnswers = report.answers ?? [];
+  if (reportAnswers.length !== (report.questionCount ?? 0)) {
+    throw new InvalidReportError(
+      report.exerciseId,
+      `report.answers 行数 ${reportAnswers.length} != questionCount ${report.questionCount ?? 0}`,
+    );
+  }
 
   const paperId = report.paperId && report.paperId > 0 ? report.paperId : null;
   const isPaper = paperId !== null;
@@ -433,11 +484,25 @@ export function applyReport(
   };
   flatten(keypoints, null, "", 0);
 
+  // ── answers 骨架（T1.5 阶段 1）────────────────────────────────────────
+  // report.answers 是逐题对错的**唯一来源**（detail.userAnswers 没有 correct），
+  // 而真题永不拉 detail，所以骨架必须在这里就写全。
+  // T1.5 只对这些行做 UPDATE，补 time/flag/choice/question_index。
+  const isExam = report.type === 1 || report.type === 2;
+  const answerRows = applyAnswerSkeletons(
+    db,
+    report.exerciseId,
+    buildAnswerSkeletons(report.exerciseId, reportAnswers, isExam),
+    // 仅对新插入的行生效：真题写 0（无耗时记录，终态），练习写 NULL（等 detail）
+    isExam ? 0 : null,
+  );
+
   return {
     chapters: chapters.length,
     keypoints: keypointCount,
     nameSources,
     alignmentMismatches: alignment.mismatches,
+    answerRows,
   };
 }
 

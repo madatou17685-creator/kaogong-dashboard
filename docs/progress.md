@@ -11,6 +11,8 @@
 | 2026-10-19 | T1.2 请求封装加固 | 0.3h | 429/5xx 指数退避 3 次（1s/2s/4s ±20%）、20s 超时、`RequestCounter` 回调、4xx 不重试、AuthError 不重试；新增 5 条 verify 断言。偏差：①verify 里「排名」断言因全站用户数从 12446083 增至 12458802 而失败（排名 392913→393530），已用未改动的原始 `http.ts` 复现同样数值，确认与本次改动无关；②为验证重试加了 `FENBI_HOST_OVERRIDE` / `FENBI_RETRY_BASE_MS` / `FENBI_TIMEOUT_MS` 三个仅测试用的环境变量，`FENBI_HOST_OVERRIDE` 在 `NODE_ENV=production` 下失效 |
 | 2026-10-19 | 修正 `verify.ts` 排名断言 | 0.1h | 按批准方案把「绝对名次相等」改为「百分位 ±0.01pt」。理由：全站用户每日增长，绝对名次必然漂移（10-18 基线 392913/12446083 = 3.1569%；10-19 实测 393530/12458802 = 3.1587%，差 0.0017pt）。断言基线仍取自任务书 §1.1 的 392913/12446083，**未放宽验收值**，只换了比较维度 |
 | 2026-10-19 | T1.4 拉取单场 report | 0.9h | 151/151 成功、0 失败；chapters 263、keypoints 4772、name_source 138/125/0；`verify` 33/33。三处修正均落地：①status=0 只打印跳过、不写字段（4224866735 验证）；②`upsertHistoryRows` 增加 0→1 状态自愈（清 report_status/attempts/last_tried_at，1→1 不动）；③`applyReport` 不写 name。偏差：`--ids 123` 不在库仅记 `sync_runs.error`、不建行，故 absent 的落库行为改由「不在库的 id」这一分支体现，未污染 sessions 表 |
+| 2026-10-19 | T1.4 扩展 answers 骨架写入 | 0.2h | **设计变更，非回归**：`applyReport` 新增 `answers` 骨架写入（`correct`/`answer_status` 来自 `report.answers`），因为 T1.5 发现 `detail.userAnswers` 没有正确性字段，逐题对错只能由 report 阶段产生。用 UPSERT 而非先删后插，避免 `--reports --force` 回退 T1.5 的明细列。`--reports --force` 重跑后 answers 4109 / chapters 263 / keypoints 4772 均不变 |
+| 2026-10-19 | T1.5 逐题作答明细 | 0.8h | 两阶段写入：阶段 1（`--reports`）写 4109 行骨架，阶段 2（`--details`）125 次请求补 time/flag/choice/question_index，updated=988 timed=948 orphan=0。`verify` 45/45。偏差：`time_sec IS NULL` 实测 236 而非预期的 276（实际构成 = 236 条 NULL + 40 条 `time=0`，合计 276 与预期一致）；60 套样本与模块 depth=0 全部复现任务书 §1.5 新表，包括 `69.3`/`61.7` 双分母 |
 | — | — | — | — |
 
 ## 当前状态
@@ -26,8 +28,9 @@
 - [x] T1.3 回填练习历史（375 条，`verify.ts` 17/17）
 - [x] T1.2 请求封装加固（退避重试 / 20s 超时 / 请求计数，`verify.ts` 21/22）
 - [x] T1.4 拉取单场 report（151/151，chapters 263 / keypoints 4772，`verify.ts` 33/33）
+- [x] T1.5 逐题作答明细（answers 4109，两阶段写入，`verify.ts` 45/45）
 - [ ] T0.3 `.env` 实际写入（目前只有 `.env.example`）
-- [ ] T1.5 拉取逐题明细
+- [ ] T1.6 报告快照与考点统计
 
 ## 已知偏差
 

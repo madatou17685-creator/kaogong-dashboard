@@ -20,10 +20,13 @@ import { printHistoryStats, syncHistory } from "./syncHistory.ts";
 import type { SyncHistoryResult } from "./syncHistory.ts";
 import { parseIds, summarizeFailures, syncSession } from "./syncSession.ts";
 import type { SyncSessionResult } from "./syncSession.ts";
+import { summarizeDetailFailures, syncDetail } from "./syncDetail.ts";
+import type { SyncDetailResult } from "./syncDetail.ts";
 
 interface Args {
   history: boolean;
   reports: boolean;
+  details: boolean;
   status: boolean;
   verbose: boolean;
   force: boolean;
@@ -32,11 +35,19 @@ interface Args {
 }
 
 function parseArgs(argv: string[]): Args {
-  const args: Args = { history: false, reports: false, status: false, verbose: false, force: false };
+  const args: Args = {
+    history: false,
+    reports: false,
+    details: false,
+    status: false,
+    verbose: false,
+    force: false,
+  };
   for (let i = 0; i < argv.length; i += 1) {
     const a = argv[i];
     if (a === "--history") args.history = true;
     else if (a === "--reports") args.reports = true;
+    else if (a === "--details") args.details = true;
     else if (a === "--status") args.status = true;
     else if (a === "--force") args.force = true;
     else if (a === "--verbose" || a === "-v") args.verbose = true;
@@ -61,6 +72,9 @@ function parseArgs(argv: string[]): Args {
           "  --reports              拉取所有 status=1 会话的单场 report（断点续跑）",
           "  --reports --force      忽略断点重拉全部 status=1 会话",
           "  --reports --ids a,b,c  只拉指定 exerciseId（不在库的记 absent，不建行）",
+          "  --details              为 125 场练习补逐题明细（真题跳过，标 not_applicable）",
+          "  --details --force      忽略断点重拉全部练习明细",
+          "  --details --ids a,b,c  只补指定 exerciseId 的明细",
           "  --status               查看 sessions 现状与最近同步记录",
         ].join("\n"),
       );
@@ -69,8 +83,8 @@ function parseArgs(argv: string[]): Args {
       throw new Error(`未知参数：${a}`);
     }
   }
-  // --ids 隐含 --reports
-  if (args.ids && !args.reports) args.reports = true;
+  // --ids 隐含对应命令：给了 --details 就走明细，否则默认 --reports
+  if (args.ids && !args.reports && !args.details && !args.history) args.reports = true;
   return args;
 }
 
@@ -127,6 +141,23 @@ function showStatus(db: DatabaseSync): void {
     .all() as unknown as Array<{ s: string; n: number }>;
   console.log("report_status 分布：");
   for (const r of byStatus) console.log(`  ${r.s.padEnd(12)} ${r.n}`);
+
+  const answers = db.prepare("SELECT COUNT(*) AS n FROM answers").get() as unknown as {
+    n: number;
+  };
+  const detailFetched = db
+    .prepare("SELECT COUNT(*) AS n FROM sessions WHERE detail_fetched_at IS NOT NULL")
+    .get() as unknown as { n: number };
+  console.log("");
+  console.log(`answers 行数: ${answers.n} / 4109`);
+  console.log(`detail 已拉: ${detailFetched.n} / 125`);
+  const byDetail = db
+    .prepare(
+      "SELECT COALESCE(detail_status, '(未拉)') AS s, COUNT(*) AS n FROM sessions GROUP BY 1 ORDER BY 1",
+    )
+    .all() as unknown as Array<{ s: string; n: number }>;
+  console.log("detail_status 分布：");
+  for (const r of byDetail) console.log(`  ${r.s.padEnd(15)} ${r.n}`);
 
   const last = db
     .prepare(
@@ -187,7 +218,7 @@ function printSessionResult(r: SyncSessionResult): void {
 async function main(): Promise<void> {
   const args = parseArgs(process.argv.slice(2));
 
-  if (!args.history && !args.reports && !args.status) {
+  if (!args.history && !args.reports && !args.details && !args.status) {
     console.log("没有任何命令。用 --help 查看用法。");
     return;
   }
@@ -241,13 +272,15 @@ async function main(): Promise<void> {
         return;
       }
 
-      if (!args.reports) return;
-      console.log("");
+      if (!args.reports) {
+        if (args.details) console.log("");
+      } else {
+        console.log("");
+      }
     }
 
-    if (!args.reports) return;
-
-    const runId = beginRun(db, "session_report");
+    if (args.reports) {
+      const runId = beginRun(db, "session_report");
     let result: SyncSessionResult | null = null;
 
     try {
@@ -286,6 +319,79 @@ async function main(): Promise<void> {
         runId,
         "failed",
         result?.requests ?? 0,
+        1,
+        e instanceof Error ? e.message : String(e),
+      );
+      process.exitCode = 1;
+    }
+    }
+
+    if (!args.details) return;
+    console.log("");
+
+    // ── T1.5 逐题明细 ──────────────────────────────────────────────────
+    const detailRunId = beginRun(db, "session_detail");
+    let detailResult: SyncDetailResult | null = null;
+
+    try {
+      const ids = parseIds(args.ids);
+      if (ids) {
+        console.log(`补指定会话的逐题明细：${ids.join(", ")}`);
+      } else if (args.force) {
+        console.log("强制重拉全部练习的逐题明细（忽略断点）");
+      } else {
+        console.log("补逐题明细（断点判据：detail_fetched_at IS NULL；真题永久排除）");
+      }
+
+      detailResult = await syncDetail(db, {
+        ids,
+        force: args.force,
+        verbose: args.verbose,
+      });
+
+      console.log(
+        `requests=${detailResult.requests} ok=${detailResult.okCount}` +
+          ` absent=${detailResult.absentCount} invalid=${detailResult.invalidCount}` +
+          ` error=${detailResult.errorCount} skipped=${detailResult.skippedCount}` +
+          ` not_applicable=${detailResult.notApplicableCount}`,
+      );
+      if (detailResult.missingSkeletonCount > 0) {
+        console.log(
+          `⚠ ${detailResult.missingSkeletonCount} 场缺 answers 骨架，请先跑 ` +
+            `npm run sync -- --reports --force 再重试`,
+        );
+      }
+      console.log(
+        `updated=${detailResult.updatedRows} timed=${detailResult.timedRows}` +
+          ` orphan=${detailResult.orphanEntries}`,
+      );
+      const detailFailures = summarizeDetailFailures(detailResult.failures);
+      if (detailFailures) console.log(`失败明细: ${detailFailures}`);
+
+      const detailFailed =
+        detailResult.absentCount + detailResult.invalidCount + detailResult.errorCount;
+      finishRun(
+        db,
+        detailRunId,
+        detailResult.status,
+        detailResult.requests,
+        detailFailed,
+        detailFailures,
+      );
+
+      if (detailResult.status === "auth_error") {
+        console.error(friendlyError(new Error(detailResult.error ?? "登录已失效")));
+        process.exitCode = 1;
+        return;
+      }
+      if (detailResult.status === "failed") process.exitCode = 1;
+    } catch (e) {
+      console.error(friendlyError(e));
+      finishRun(
+        db,
+        detailRunId,
+        "failed",
+        detailResult?.requests ?? 0,
         1,
         e instanceof Error ? e.message : String(e),
       );

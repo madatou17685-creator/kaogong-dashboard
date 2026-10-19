@@ -24,6 +24,7 @@ import {
   withTransaction,
 } from "@kg/db";
 import type { ApplyReportResult, PendingReportRow, ReportPayload } from "@kg/db";
+import { InvalidReportError } from "@kg/db";
 import { AuthError, getExerciseReport } from "@kg/fenbi";
 
 export type ReportOutcome = "ok" | "absent" | "invalid" | "error" | "skipped_incomplete";
@@ -231,7 +232,21 @@ export async function syncSession(
 
     // ── 3. 单场一个事务 ─────────────────────────────────────────────────
     const payload = toPayload(report);
-    const applied = withTransaction(db, () => applyReport(db, payload));
+    let applied: ApplyReportResult;
+    try {
+      applied = withTransaction(db, () => applyReport(db, payload));
+    } catch (e) {
+      // 内容不自洽（如 answers 行数 != questionCount）：整场不写，走 invalid。
+      // 事务已回滚，report_fetched_at 未被写入，下次重跑还能再试。
+      if (e instanceof InvalidReportError) {
+        withTransaction(db, () => markReportFailure(db, id, "invalid", e.message));
+        result.invalidCount += 1;
+        result.failures.push({ exerciseId: id, outcome: "invalid", message: e.message });
+        if (options.verbose) console.log(`  ✗ ${id}: invalid — ${e.message}`);
+        continue;
+      }
+      throw e;
+    }
     result.okCount += 1;
     result.applied.push({ exerciseId: id, ...applied });
     if (options.verbose) {

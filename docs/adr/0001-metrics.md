@@ -175,3 +175,37 @@ UI 同时显示原始正确率与 `n`；`n < 10` 加灰标「样本不足」。
 就地修改会让任何用旧版建过库的环境直接 `migrate failed`。
 本地单用户场景可以删库重灌（见 `dashboard/README.md`），
 但这不该成为常规操作。
+
+---
+
+## D13. 逐题对错唯一权威是 report.answers，两阶段写入
+
+`answers` 表由两个阶段写入，**职责严格分离**：
+
+| 阶段 | 触发 | 写入列 | 来源 | 写入方式 |
+|---|---|---|---|---|
+| 1 | `--reports` | `correct` / `answer_status` | `report.answers` | **UPSERT** |
+| 2 | `--details` | `time_sec` / `flag` / `choice` / `question_index` | `detail.userAnswers` | **UPDATE** |
+
+**为什么必须分两阶段**：
+
+- `detail.userAnswers` **没有正确性字段**（实测全字段无 `correct` / `isCorrect` /
+  `answerStatus`），逐题对错只能来自 `report.answers`。
+- 真题（`sheet_type IN (1,2)`）**永不拉 detail**（逐题 time 恒 0，D7），
+  它们那 2885 行只能由阶段 1 产生。
+- 因此「行集来自 report、明细来自 detail」不是优化，是唯一可行的结构。
+
+**硬约束**：
+
+1. 阶段 1 **必须用 UPSERT**，`DO UPDATE` 只碰 `correct` / `answer_status`。
+   **禁止先删后插**：那会把阶段 2 已写入的 `time_sec` / `choice` /
+   `question_index` / `flag` 重置，而 `detail_fetched_at` 仍是「已拉过」，
+   导致速度指标静默归零、且断点判据认为数据完好。
+2. 阶段 2 只 UPDATE，**不 INSERT / DELETE**：行集由阶段 1 独占。
+   detail 里出现但 answers 没有的题号计入 `orphanEntries`，不落库。
+3. `question_index` **只从 detail 取**，取不到写 NULL。
+   禁止用 `report.answers` 的数组下标冒充——那个顺序无接口契约保证。
+4. `status = 10`（未作答）写 `correct = 0`，原值保留在 `answer_status`。
+5. `applyReport` 必须先校验 **`answers.length === questionCount`**，
+   不满足则整场 `invalid`、**不写 `report_fetched_at`**，下次重跑还能再试。
+   这条替代了「空数组时 delete-all」那种会永久丢数据的兜底。

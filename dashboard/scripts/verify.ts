@@ -532,6 +532,196 @@ async function checkSessionReports() {
 }
 
 // ---------------------------------------------------------------------------
+// T1.5 逐题作答明细（answers）
+// ---------------------------------------------------------------------------
+
+async function checkAnswers() {
+  const { openReader } = await import("../packages/db/src/index.ts");
+  const { existsSync } = await import("node:fs");
+  const { dbPath } = await import("../packages/db/src/db.ts");
+
+  if (!existsSync(dbPath())) {
+    record("answers 库存在", false, `未找到数据库：${dbPath()}`);
+    return;
+  }
+
+  let db;
+  try {
+    db = openReader();
+  } catch (e) {
+    record("answers 库可读", false, e instanceof Error ? e.message : String(e));
+    return;
+  }
+
+  try {
+    const one = <T>(sql: string): T => db.prepare(sql).get() as unknown as T;
+
+    // 1. 总行数 = 4109 = Σquestion_count
+    const total = one<{ n: number }>("SELECT COUNT(*) AS n FROM answers").n;
+    record("answers 总数", total === 4109, `实际 ${total} / 期望 4109`);
+
+    // 2. status 三值分布（1=对 / -1=错 / 10=未作答判错）
+    const dist = db
+      .prepare("SELECT answer_status, COUNT(*) AS n FROM answers GROUP BY 1 ORDER BY 1")
+      .all() as unknown as Array<{ answer_status: number; n: number }>;
+    const distMap = new Map(dist.map((d) => [d.answer_status, d.n]));
+    record(
+      "answer_status 分布",
+      distMap.get(1) === 1985 && distMap.get(-1) === 852 && distMap.get(10) === 1272,
+      `1:${distMap.get(1) ?? 0} -1:${distMap.get(-1) ?? 0} 10:${distMap.get(10) ?? 0} / 期望 1985/852/1272`,
+    );
+
+    // 3. 逐场 SUM(correct) == correct_count（151/151）
+    const badCorrect = one<{ n: number }>(`
+      SELECT COUNT(*) AS n FROM (
+        SELECT s.exercise_id
+          FROM sessions s
+          JOIN answers a ON a.session_id = s.exercise_id
+         WHERE s.report_fetched_at IS NOT NULL
+         GROUP BY s.exercise_id
+        HAVING SUM(a.correct) != s.correct_count
+      )
+    `).n;
+    record("逐场 correct 对齐", badCorrect === 0, `不符：${badCorrect} 场（correct 只认 report）`);
+
+    // 4. 逐场行数 == question_count（151/151）
+    const badRows = one<{ n: number }>(`
+      SELECT COUNT(*) AS n FROM (
+        SELECT s.exercise_id
+          FROM sessions s
+          JOIN answers a ON a.session_id = s.exercise_id
+         WHERE s.report_fetched_at IS NOT NULL
+         GROUP BY s.exercise_id
+        HAVING COUNT(*) != s.question_count
+      )
+    `).n;
+    record("逐场行数对齐", badRows === 0, `不符：${badRows} 场（行集 = report.answers 全集）`);
+
+    // 5. 速度：948 条 / 82806 秒
+    const timed = one<{ n: number; s: number | null }>(
+      "SELECT COUNT(*) AS n, SUM(time_sec) AS s FROM answers WHERE time_sec > 0",
+    );
+    record(
+      "time_sec>0 样本",
+      timed.n === 948 && timed.s === 82806,
+      `实际 ${timed.n} 条 / ${timed.s} 秒 / 期望 948 / 82806`,
+    );
+
+    // 6. 真题 2885 行 time_sec 全 0，且无一行 >0
+    const examRows = one<{ n: number }>(`
+      SELECT COUNT(*) AS n FROM answers a
+        JOIN sessions s ON s.exercise_id = a.session_id
+       WHERE s.sheet_type IN (1, 2)
+    `).n;
+    const examTimed = one<{ n: number }>(`
+      SELECT COUNT(*) AS n FROM answers a
+        JOIN sessions s ON s.exercise_id = a.session_id
+       WHERE s.sheet_type IN (1, 2) AND a.time_sec > 0
+    `).n;
+    record(
+      "真题无耗时",
+      examRows === 2885 && examTimed === 0,
+      `真题 ${examRows} 行 / time>0 的 ${examTimed} 行（必须 0，D7）`,
+    );
+
+    // 7. 真题 question_index / choice 全为 NULL（阶段 2 从不去碰它们）
+    const examDetail = one<{ idx: number; ch: number }>(`
+      SELECT SUM(CASE WHEN a.question_index IS NOT NULL THEN 1 ELSE 0 END) AS idx,
+             SUM(CASE WHEN a.choice IS NOT NULL THEN 1 ELSE 0 END) AS ch
+        FROM answers a JOIN sessions s ON s.exercise_id = a.session_id
+       WHERE s.sheet_type IN (1, 2)
+    `);
+    record(
+      "真题无明细列",
+      (examDetail.idx ?? 0) === 0 && (examDetail.ch ?? 0) === 0,
+      `question_index 非空 ${examDetail.idx ?? 0} / choice 非空 ${examDetail.ch ?? 0}（均须 0）`,
+    );
+
+    // 8. detail_fetched_at 非空 = 125
+    const detailFetched = one<{ n: number }>(
+      "SELECT COUNT(*) AS n FROM sessions WHERE detail_fetched_at IS NOT NULL",
+    ).n;
+    record("明细已拉取", detailFetched === 125, `实际 ${detailFetched} / 期望 125`);
+
+    // 9. detail_status：ok 125 / not_applicable 26
+    const ds = db
+      .prepare(
+        "SELECT COALESCE(detail_status, '(null)') AS s, COUNT(*) AS n FROM sessions GROUP BY 1",
+      )
+      .all() as unknown as Array<{ s: string; n: number }>;
+    const dsMap = new Map(ds.map((d) => [d.s, d.n]));
+    record(
+      "detail_status 分布",
+      dsMap.get("ok") === 125 && dsMap.get("not_applicable") === 26,
+      `ok:${dsMap.get("ok") ?? 0} not_applicable:${dsMap.get("not_applicable") ?? 0} null:${dsMap.get("(null)") ?? 0}`,
+    );
+
+    // 10. not_applicable 必须全是 status=1（未完成真题一个都不能被标）
+    const naIncomplete = one<{ n: number }>(
+      "SELECT COUNT(*) AS n FROM sessions WHERE detail_status = 'not_applicable' AND status = 0",
+    ).n;
+    record(
+      "未完成真题未被标 not_applicable",
+      naIncomplete === 0,
+      `status=0 且 not_applicable：${naIncomplete} 行（必须 0，否则做完后会被永久跳过）`,
+    );
+
+    // 11. 60 套样本（sheet_type 3/151/253/3122，updated_time DESC LIMIT 60）
+    const sample = one<{
+      n: number;
+      sum_q: number;
+      sum_ans: number;
+      sum_correct: number;
+      sum_elapsed: number;
+    }>(`
+      WITH s60 AS (
+        SELECT exercise_id, question_count, answer_count, correct_count, elapsed_time
+          FROM sessions
+         WHERE status = 1 AND sheet_type IN (3, 151, 253, 3122)
+         ORDER BY updated_time DESC LIMIT 60
+      )
+      SELECT COUNT(*) AS n, SUM(question_count) AS sum_q, SUM(answer_count) AS sum_ans,
+             SUM(correct_count) AS sum_correct, SUM(elapsed_time) AS sum_elapsed
+        FROM s60
+    `);
+    const secAnswered = sample.sum_elapsed / sample.sum_ans;
+    const secPaper = sample.sum_elapsed / sample.sum_q;
+    record(
+      "60 套样本双分母",
+      sample.n === 60 &&
+        sample.sum_q === 548 &&
+        sample.sum_ans === 488 &&
+        sample.sum_correct === 418 &&
+        sample.sum_elapsed === 33808 &&
+        near(secAnswered, 69.3, 0.1) &&
+        near(secPaper, 61.7, 0.1),
+      `n=${sample.n} q=${sample.sum_q} ans=${sample.sum_ans} c=${sample.sum_correct} ` +
+        `t=${sample.sum_elapsed} ${secAnswered.toFixed(1)}/已答 ${secPaper.toFixed(1)}/卷面`,
+    );
+
+    // 12. 同 60 套 depth=0：548 / 418 / 33808
+    const mod = one<{ q: number | null; c: number | null; t: number | null }>(`
+      WITH s60 AS (
+        SELECT exercise_id FROM sessions
+         WHERE status = 1 AND sheet_type IN (3, 151, 253, 3122)
+         ORDER BY updated_time DESC LIMIT 60
+      )
+      SELECT SUM(k.question_count) AS q, SUM(k.correct_count) AS c, SUM(k.time_sec) AS t
+        FROM session_keypoints k
+        JOIN s60 ON s60.exercise_id = k.session_id
+       WHERE k.depth = 0
+    `);
+    record(
+      "模块 depth=0 对齐",
+      (mod.q ?? 0) === 548 && (mod.c ?? 0) === 418 && (mod.t ?? 0) === 33808,
+      `q=${mod.q ?? 0} c=${mod.c ?? 0} t=${mod.t ?? 0} / 期望 548/418/33808`,
+    );
+  } finally {
+    db.close();
+  }
+}
+
+// ---------------------------------------------------------------------------
 
 function printSummary() {
   const pass = results.filter((r) => r.ok).length;
@@ -566,6 +756,12 @@ try {
   await checkSessionReports();
 } catch (e) {
   record("report 校验", false, e instanceof Error ? e.message : String(e));
+}
+
+try {
+  await checkAnswers();
+} catch (e) {
+  record("answers 校验", false, e instanceof Error ? e.message : String(e));
 }
 
 try {
