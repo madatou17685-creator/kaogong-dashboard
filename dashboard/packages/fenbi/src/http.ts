@@ -15,6 +15,9 @@ export class FenbiApiError extends Error {
 
 // ---------------------------------------------------------------------------
 // 串行 + 限速队列：所有请求依次发送、间隔 ≥ GAP_MS，避免触发风控
+//
+// 注意：重试发生在**同一个队列槽位内部**。队列语义不变——任意两个逻辑请求
+// 之间仍至少间隔 GAP_MS，全程严格串行；退避（1s/2s/4s）远大于 GAP_MS。
 // ---------------------------------------------------------------------------
 const GAP_MS = 150;
 let lastRequestAt = 0;
@@ -34,16 +37,272 @@ function enqueue<T>(fn: () => Promise<T>): Promise<T> {
   return run;
 }
 
+// ---------------------------------------------------------------------------
+// 重试策略（T1.2）
+//   - 429 / 5xx / 网络异常 / 超时 → 指数退避，最多重试 3 次（1s / 2s / 4s，±20% 抖动）
+//   - 4xx（除 401、429）→ 不重试，直接抛 FenbiApiError
+//   - 401 / 登录失效 → 抛 AuthError，不重试
+//   - 业务错误 code != 1（HTTP 200）→ 不重试
+// ---------------------------------------------------------------------------
+const DEFAULT_TIMEOUT_MS = 20_000;
+const MAX_RETRIES = 3;
+const RETRY_JITTER = 0.2;
+
+/** 单请求超时（毫秒）。默认 20s；可用 FENBI_TIMEOUT_MS 覆盖（仅用于本地验证） */
+const TIMEOUT_MS = (() => {
+  const raw = Number(process.env.FENBI_TIMEOUT_MS);
+  return Number.isFinite(raw) && raw > 0 ? raw : DEFAULT_TIMEOUT_MS;
+})();
+
+/** 退避基数（毫秒）。默认 1000（→ 1s/2s/4s）；可用 FENBI_RETRY_BASE_MS 覆盖（仅用于本地验证） */
+const RETRY_BASE_MS = (() => {
+  const raw = Number(process.env.FENBI_RETRY_BASE_MS);
+  return Number.isFinite(raw) && raw > 0 ? raw : 1_000;
+})();
+
+/** 第 n 次重试前的等待时长（n 从 1 开始）：1s / 2s / 4s，±20% 抖动 */
+export function retryDelayMs(retryIndex: number): number {
+  const base = RETRY_BASE_MS * 2 ** (retryIndex - 1);
+  const jitter = base * RETRY_JITTER;
+  return Math.round(base + (Math.random() * 2 - 1) * jitter);
+}
+
+function isRetryableStatus(status: number): boolean {
+  return status === 429 || (status >= 500 && status <= 599);
+}
+
+/**
+ * 测试钩子：把请求主机整体改写到另一个地址（含端口）。
+ *
+ * 仅用于本地验证重试与超时（如指向本地 mock 的 500 / 慢响应）。
+ * 默认不设置 → 完全不影响正常行为。
+ * 例：FENBI_HOST_OVERRIDE=http://127.0.0.1:8099
+ *
+ * 安全约束：改写后 cookie 会发往目标主机，因此 production 环境一律忽略该变量。
+ */
+function applyHostOverride(u: URL): void {
+  const override = process.env.FENBI_HOST_OVERRIDE;
+  if (!override) return;
+  if (process.env.NODE_ENV === "production") return;
+  const target = new URL(override);
+  u.protocol = target.protocol;
+  u.host = target.host;
+}
+
+// ---------------------------------------------------------------------------
+// 请求事件（供 collector 累计 sync_runs.requests）
+// ---------------------------------------------------------------------------
+export interface RequestEvent {
+  /** 完整 URL（含查询串） */
+  url: string;
+  /** 本次逻辑请求内的第几次尝试，1 起 */
+  attempt: number;
+  /** HTTP 状态码；网络失败/超时时为 undefined */
+  status?: number;
+  /** 本次尝试耗时（毫秒） */
+  durationMs: number;
+  /** 这次尝试是否成功 */
+  ok: boolean;
+  /** 是否为该逻辑请求的最后一次尝试（成功、或已放弃重试） */
+  final: boolean;
+  /** 失败原因（ok=false 时） */
+  error?: string;
+}
+
+export type RequestListener = (event: RequestEvent) => void;
+
+let requestListener: RequestListener | null = null;
+
+/** 注册请求事件监听（传 null 取消）。全局唯一，后注册的覆盖先注册的。 */
+export function setRequestListener(listener: RequestListener | null): void {
+  requestListener = listener;
+}
+
+function emit(event: RequestEvent): void {
+  if (!requestListener) return;
+  try {
+    requestListener(event);
+  } catch {
+    // 监听器自身的异常不得影响请求
+  }
+}
+
+/** 请求计数器：直接喂给 setRequestListener 即可统计 requests / retries / failures */
+export interface RequestCounter {
+  /** 实际发出的 HTTP 请求数（含重试） */
+  requests: number;
+  /** 重试次数（= requests - 逻辑请求数） */
+  retries: number;
+  /** 最终失败的逻辑请求数 */
+  failures: number;
+  onEvent: RequestListener;
+  reset: () => void;
+}
+
+export function createRequestCounter(): RequestCounter {
+  const counter: RequestCounter = {
+    requests: 0,
+    retries: 0,
+    failures: 0,
+    onEvent: (event) => {
+      counter.requests += 1;
+      if (event.attempt > 1) counter.retries += 1;
+      if (event.final && !event.ok) counter.failures += 1;
+    },
+    reset: () => {
+      counter.requests = 0;
+      counter.retries = 0;
+      counter.failures = 0;
+    },
+  };
+  return counter;
+}
+
 interface GetOptions {
   /** 附加查询参数；undefined / 空字符串会被忽略 */
   params?: Record<string, string | number | undefined>;
+}
+
+/** 单次尝试的结果：既有分类，也带完整的可观测信息 */
+interface AttemptResult {
+  outcome:
+    | { kind: "ok"; payload: unknown }
+    | { kind: "retryable"; error: FenbiApiError; status?: number }
+    | { kind: "fatal"; error: Error; status?: number };
+  status?: number;
+  durationMs: number;
+  error?: string;
+}
+
+/** 单次 HTTP 尝试。所有分类都在这里判定，外层只负责重试/抛错。 */
+async function attemptOnce(url: URL, cookie: string): Promise<AttemptResult> {
+  const startedAt = Date.now();
+
+  let res: Response;
+  try {
+    res = await fetch(url, {
+      headers: {
+        accept: "application/json, text/plain, */*",
+        "user-agent": USER_AGENT,
+        cookie,
+        referer: "https://www.fenbi.com/",
+      },
+      signal: AbortSignal.timeout(TIMEOUT_MS),
+    });
+  } catch (e) {
+    // 网络异常 / DNS 失败 / 超时：可重试
+    const name = e instanceof Error ? e.name : "";
+    const reason =
+      name === "TimeoutError" || name === "AbortError"
+        ? `请求超时（${TIMEOUT_MS}ms）`
+        : e instanceof Error
+          ? e.message
+          : String(e);
+    const err = new FenbiApiError(`网络请求失败（${url.host}）：${reason}`);
+    return {
+      outcome: { kind: "retryable", error: err },
+      durationMs: Date.now() - startedAt,
+      error: err.message,
+    };
+  }
+
+  const text = await res.text();
+  let json: unknown;
+  try {
+    json = JSON.parse(text);
+  } catch {
+    json = undefined;
+  }
+
+  const obj = json && typeof json === "object" ? (json as Record<string, unknown>) : undefined;
+  const durationMs = Date.now() - startedAt;
+
+  if (!res.ok) {
+    const msg =
+      (typeof obj?.msg === "string" && obj.msg) ||
+      (typeof obj?.detail === "string" && obj.detail) ||
+      res.statusText ||
+      `HTTP ${res.status}`;
+
+    // 登录失效：立即失败，绝不重试（重试只会加重风控）
+    if (res.status === 401 || /未登录|请登录|登录已过期/.test(msg)) {
+      return {
+        outcome: {
+          kind: "fatal",
+          error: new AuthError(`登录已失效（${msg}）`),
+          status: res.status,
+        },
+        status: res.status,
+        durationMs,
+        error: `AuthError: ${msg}`,
+      };
+    }
+
+    const code = typeof obj?.code === "number" ? obj.code : undefined;
+
+    if (isRetryableStatus(res.status)) {
+      return {
+        outcome: {
+          kind: "retryable",
+          error: new FenbiApiError(msg, code, res.status),
+          status: res.status,
+        },
+        status: res.status,
+        durationMs,
+        error: `${msg}（HTTP ${res.status}）`,
+      };
+    }
+
+    // 4xx（除 401/429）：不重试
+    return {
+      outcome: {
+        kind: "fatal",
+        error: new FenbiApiError(msg, code, res.status),
+        status: res.status,
+      },
+      status: res.status,
+      durationMs,
+      error: `${msg}（HTTP ${res.status}）`,
+    };
+  }
+
+  if (obj && typeof obj.code === "number") {
+    if (obj.code === 1) {
+      return { outcome: { kind: "ok", payload: obj.data ?? null }, status: res.status, durationMs };
+    }
+    const msg = typeof obj.msg === "string" && obj.msg ? obj.msg : `业务错误 code=${obj.code}`;
+    // 业务层的「未登录」同样不重试
+    if (/未登录|请登录|登录已过期/.test(msg)) {
+      return {
+        outcome: { kind: "fatal", error: new AuthError(msg), status: res.status },
+        status: res.status,
+        durationMs,
+        error: `AuthError: ${msg}`,
+      };
+    }
+    // 业务错误（HTTP 200 + code != 1）：不重试
+    return {
+      outcome: {
+        kind: "fatal",
+        error: new FenbiApiError(msg, obj.code, res.status),
+        status: res.status,
+      },
+      status: res.status,
+      durationMs,
+      error: msg,
+    };
+  }
+
+  return { outcome: { kind: "ok", payload: json }, status: res.status, durationMs };
 }
 
 /**
  * 调用粉笔 JSON 接口：
  *  - 自动附带公共参数与 Cookie
  *  - 自动拆 package：{code:1, data} → data；裸 JSON 原样返回
- *  - code != 1 → 抛 FenbiApiError；登录失效 → 抛 AuthError
+ *  - 20s 超时；429/5xx/网络异常 退避重试 3 次（1s/2s/4s，±20% 抖动）
+ *  - 4xx（除 401/429）与业务错误不重试
+ *  - code != 1 → 抛 FenbiApiError；登录失效 → 抛 AuthError（不重试）
  */
 export function fenbiGet<T = unknown>(url: string, options: GetOptions = {}): Promise<T> {
   return enqueue(async () => {
@@ -55,53 +314,54 @@ export function fenbiGet<T = unknown>(url: string, options: GetOptions = {}): Pr
       if (v === undefined || v === null || v === "") continue;
       u.searchParams.set(k, String(v));
     }
+    applyHostOverride(u);
 
-    let res: Response;
-    try {
-      res = await fetch(u, {
-        headers: {
-          accept: "application/json, text/plain, */*",
-          "user-agent": USER_AGENT,
-          cookie,
-          referer: "https://www.fenbi.com/",
-        },
-      });
-    } catch (e) {
-      throw new FenbiApiError(
-        `网络请求失败（${u.host}）：${e instanceof Error ? e.message : String(e)}`,
-      );
-    }
+    const href = u.toString();
 
-    const text = await res.text();
-    let json: unknown;
-    try {
-      json = JSON.parse(text);
-    } catch {
-      json = undefined;
-    }
+    for (let attempt = 1; ; attempt += 1) {
+      const { outcome, status, durationMs, error } = await attemptOnce(u, cookie);
 
-    const obj = json && typeof json === "object" ? (json as Record<string, unknown>) : undefined;
-
-    if (!res.ok) {
-      const msg =
-        (typeof obj?.msg === "string" && obj.msg) ||
-        (typeof obj?.detail === "string" && obj.detail) ||
-        res.statusText ||
-        `HTTP ${res.status}`;
-      if (res.status === 401 || /未登录|请登录|登录已过期/.test(msg)) {
-        throw new AuthError(`登录已失效（${msg}）`);
+      if (outcome.kind === "ok") {
+        emit({ url: href, attempt, status, durationMs, ok: true, final: true });
+        return outcome.payload as T;
       }
-      throw new FenbiApiError(msg, typeof obj?.code === "number" ? obj.code : undefined, res.status);
-    }
 
-    if (obj && typeof obj.code === "number") {
-      if (obj.code === 1) return (obj.data ?? null) as T;
-      const msg = typeof obj.msg === "string" && obj.msg ? obj.msg : `业务错误 code=${obj.code}`;
-      if (/未登录|请登录|登录已过期/.test(msg)) throw new AuthError(msg);
-      throw new FenbiApiError(msg, obj.code, res.status);
-    }
+      if (outcome.kind === "fatal") {
+        emit({
+          url: href,
+          attempt,
+          status,
+          durationMs,
+          ok: false,
+          final: true,
+          error: error ?? outcome.error.message,
+        });
+        throw outcome.error;
+      }
 
-    return json as T;
+      // retryable
+      const exhausted = attempt > MAX_RETRIES;
+      emit({
+        url: href,
+        attempt,
+        status,
+        durationMs,
+        ok: false,
+        final: exhausted,
+        error: error ?? outcome.error.message,
+      });
+
+      if (exhausted) {
+        const detail = status !== undefined ? `，HTTP ${status}` : "";
+        throw new FenbiApiError(
+          `重试 ${MAX_RETRIES} 次后仍失败：${outcome.error.message}${detail}`,
+          outcome.error.code,
+          outcome.error.httpStatus,
+        );
+      }
+
+      await new Promise((r) => setTimeout(r, retryDelayMs(attempt)));
+    }
   });
 }
 

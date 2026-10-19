@@ -14,8 +14,20 @@ const BASELINE = {
   correctCount: 2305,
   exerciseCount: 225,
   exerciseDay: 59,
+  /** 2026-10-18 实测快照：392913 / 12446083 = 3.156920936490621% */
   scoreRank: 392913,
   totalUsers: 12446083,
+  /**
+   * 排名断言的判定口径：**用百分位区间，不用绝对名次**。
+   *
+   * 原因：全站用户每天都在增长，绝对名次必然随日期漂移。
+   * 2026-10-19 实测 393530 / 12458802，百分位 3.158650%，
+   * 与基线 3.156921% 只差 0.0017pt，但绝对名次已差 617 位。
+   * 用名次会天天红；用百分位才是在验「数据对不对」而不是「今天第几名」。
+   */
+  rankPercentile: (392913 / 12446083) * 100,
+  /** 百分位容差（百分点）。任务书 §10「比率 ±0.1pt」对该值过宽，此处取 0.01pt */
+  rankPercentileTolerancePt: 0.01,
   historyRecords: 375,
   completedSessions: 151,
   examSessions: 26,
@@ -94,10 +106,16 @@ async function checkReport() {
     r.exerciseDay === BASELINE.exerciseDay,
     `实际 ${r.exerciseDay} / 期望 ${BASELINE.exerciseDay}`,
   );
+  // 排名：用百分位区间（绝对名次会随全站用户增长漂移，见 BASELINE.rankPercentile 注释）
+  const rank = r.scoreRankIndex;
+  const users = r.totalUserCount;
+  const pct = rank !== undefined && users ? (rank / users) * 100 : NaN;
   record(
-    "排名",
-    r.scoreRankIndex === BASELINE.scoreRank && r.totalUserCount === BASELINE.totalUsers,
-    `实际 ${r.scoreRankIndex}/${r.totalUserCount}`,
+    "排名百分位",
+    near(pct, BASELINE.rankPercentile, BASELINE.rankPercentileTolerancePt),
+    `实际 ${rank}/${users} = ${Number.isNaN(pct) ? "-" : pct.toFixed(4)}% / ` +
+      `期望 ${BASELINE.rankPercentile.toFixed(4)}% ±${BASELINE.rankPercentileTolerancePt}pt` +
+      `（名次会随用户增长漂移，只验百分位）`,
   );
   record(
     "报告口径",
@@ -117,6 +135,262 @@ async function checkReport() {
     answered === BASELINE.coverageAnswered && total === BASELINE.coverageTotal,
     `实际 ${answered}/${total} / 期望 ${BASELINE.coverageAnswered}/${BASELINE.coverageTotal}`,
   );
+}
+
+// ---------------------------------------------------------------------------
+// T1.3 练习历史回填（sessions 表）
+// ---------------------------------------------------------------------------
+
+/** 任务书 §1.3 实测的 sheetType 分布：总数 / 已完成 */
+const SHEET_TYPE_BASELINE: ReadonlyArray<readonly [number, number, number]> = [
+  [1, 37, 18],
+  [2, 31, 8],
+  [3, 232, 64],
+  [64, 2, 0],
+  [151, 10, 4],
+  [253, 22, 18],
+  [3122, 40, 39],
+  [3253, 1, 0],
+];
+
+async function checkSessions() {
+  const { openReader } = await import("../packages/db/src/index.ts");
+  const { existsSync } = await import("node:fs");
+  const { dbPath } = await import("../packages/db/src/db.ts");
+
+  if (!existsSync(dbPath())) {
+    record("sessions 库存在", false, `未找到数据库：${dbPath()}（先跑 npm run db:migrate + npm run sync -- --history）`);
+    return;
+  }
+
+  let db;
+  try {
+    db = openReader();
+  } catch (e) {
+    record("sessions 库可读", false, e instanceof Error ? e.message : String(e));
+    return;
+  }
+
+  try {
+    const one = <T>(sql: string): T => db.prepare(sql).get() as unknown as T;
+
+    // 1. 总数 375
+    const total = one<{ n: number }>("SELECT COUNT(*) AS n FROM sessions").n;
+    record("sessions 总数", total === BASELINE.historyRecords, `实际 ${total} / 期望 ${BASELINE.historyRecords}`);
+
+    // 2. 已完成 151
+    const done = one<{ n: number }>("SELECT COUNT(*) AS n FROM sessions WHERE status = 1").n;
+    record(
+      "已完成会话",
+      done === BASELINE.completedSessions,
+      `实际 ${done} / 期望 ${BASELINE.completedSessions}`,
+    );
+
+    // 3. sheetType 分布（8 组，数与完成数逐项相等）
+    const rows = db
+      .prepare(
+        `SELECT sheet_type, COUNT(*) AS total,
+                SUM(CASE WHEN status = 1 THEN 1 ELSE 0 END) AS completed
+           FROM sessions GROUP BY sheet_type ORDER BY sheet_type`,
+      )
+      .all() as unknown as Array<{ sheet_type: number; total: number; completed: number }>;
+
+    const distOk =
+      rows.length === SHEET_TYPE_BASELINE.length &&
+      SHEET_TYPE_BASELINE.every(([t, totalN, doneN], i) => {
+        const r = rows[i];
+        return r !== undefined && r.sheet_type === t && r.total === totalN && r.completed === doneN;
+      });
+    record(
+      "sheet_type 分布",
+      distOk,
+      `${rows.length} 组 ` + rows.map((r) => `${r.sheet_type}:${r.total}/${r.completed}`).join(" "),
+    );
+
+    // 4. 日期范围（Asia/Shanghai 归日）
+    const range = one<{ min_d: string | null; max_d: string | null }>(
+      `SELECT MIN(datetime(updated_time / 1000, 'unixepoch', '+8 hours')) AS min_d,
+              MAX(datetime(updated_time / 1000, 'unixepoch', '+8 hours')) AS max_d
+         FROM sessions`,
+    );
+    record(
+      "最早 / 最近记录",
+      range.min_d?.slice(0, 10) === "2022-03-03" && range.max_d?.slice(0, 10) === "2026-10-15",
+      `实际 ${range.min_d?.slice(0, 10)} ~ ${range.max_d?.slice(0, 10)} / 期望 2022-03-03 ~ 2026-10-15`,
+    );
+
+    // 5. 真题/模考（type 1/2）已完成 26 套
+    const exams = one<{ n: number }>(
+      "SELECT COUNT(*) AS n FROM sessions WHERE sheet_type IN (1, 2) AND status = 1",
+    ).n;
+    record("真题/模考已完成", exams === BASELINE.examSessions, `实际 ${exams} / 期望 ${BASELINE.examSessions}`);
+
+    // 6. 活跃日 98（Asia/Shanghai 归日，D6）
+    const activeDays = one<{ n: number }>(
+      `SELECT COUNT(DISTINCT date(updated_time / 1000, 'unixepoch', '+8 hours')) AS n FROM sessions`,
+    ).n;
+    record("活跃日", activeDays === BASELINE.activeDays, `实际 ${activeDays} / 期望 ${BASELINE.activeDays}`);
+
+    // 7. 智能练习可算题量 1224（history 字段口径，仅 sheetType 3/151/253/3122）
+    const practiceQ = one<{ n: number }>(
+      `SELECT COALESCE(SUM(question_count), 0) AS n FROM sessions WHERE sheet_type IN (3, 151, 253, 3122)`,
+    ).n;
+    record("智能练习题量", practiceQ === 1224, `实际 ${practiceQ} / 期望 1224`);
+
+    // 8. 口径守卫：已拉过 report 的会话才允许 question_count > 0 于真题
+    const suspicious = one<{ n: number }>(
+      `SELECT COUNT(*) AS n FROM sessions
+        WHERE sheet_type IN (1, 2) AND status = 1 AND report_fetched_at IS NULL AND question_count > 0`,
+    ).n;
+    record(
+      "真题题量未被 history 污染",
+      suspicious === 0,
+      `report_fetched_at IS NULL 却 question_count>0 的真题：${suspicious} 条（T1.4 前应为 26 套全 0）`,
+    );
+  } finally {
+    db.close();
+  }
+}
+
+// ---------------------------------------------------------------------------
+// T1.2 请求封装加固（重试策略）
+//
+// 用进程内 mock server，不碰粉笔、不依赖外网。退避基数临时调成 20ms，
+// 让 4 次尝试的总耗时落在几百毫秒内，避免拖慢 verify。
+// ---------------------------------------------------------------------------
+
+interface RetryProbe {
+  status: number;
+  requests: number;
+  retries: number;
+  failures: number;
+  elapsedMs: number;
+  errorName: string;
+  errorMessage: string;
+}
+
+async function probeRetry(
+  handler: (n: number) => { status: number; body: string },
+  opts: { retryBaseMs?: number; maxAttemptsGuardMs?: number } = {},
+): Promise<RetryProbe> {
+  const { createServer } = await import("node:http");
+  const http = await import("node:http");
+
+  const hits = { n: 0 };
+  const server = createServer((_req, res) => {
+    hits.n += 1;
+    const { status, body } = handler(hits.n);
+    res.writeHead(status, { "content-type": "application/json" });
+    res.end(body);
+  });
+
+  await new Promise<void>((resolve) => server.listen(0, "127.0.0.1", resolve));
+  const addr = server.address();
+  const port = typeof addr === "object" && addr !== null ? addr.port : 0;
+
+  const prevOverride = process.env.FENBI_HOST_OVERRIDE;
+  const prevBase = process.env.FENBI_RETRY_BASE_MS;
+  process.env.FENBI_HOST_OVERRIDE = `http://127.0.0.1:${port}`;
+  process.env.FENBI_RETRY_BASE_MS = String(opts.retryBaseMs ?? 20);
+
+  // 模块级常量在首次 import 时固化，必须用一个带查询串的模块路径强制重新求值
+  const nonce = `?t=${Date.now()}-${Math.random()}`;
+  const mod = await import(`../packages/fenbi/src/http.ts${nonce}`);
+  const counter = mod.createRequestCounter();
+  mod.setRequestListener(counter.onEvent);
+
+  const startedAt = Date.now();
+  let errorName = "";
+  let errorMessage = "";
+  try {
+    await mod.fenbiGet("https://tiku.fenbi.com/api/__retry_probe__");
+  } catch (e) {
+    errorName = e instanceof Error ? e.name : typeof e;
+    errorMessage = e instanceof Error ? e.message : String(e);
+  } finally {
+    mod.setRequestListener(null);
+    await new Promise<void>((resolve) => server.close(() => resolve()));
+    if (prevOverride === undefined) delete process.env.FENBI_HOST_OVERRIDE;
+    else process.env.FENBI_HOST_OVERRIDE = prevOverride;
+    if (prevBase === undefined) delete process.env.FENBI_RETRY_BASE_MS;
+    else process.env.FENBI_RETRY_BASE_MS = prevBase;
+  }
+
+  return {
+    status: hits.n,
+    requests: counter.requests,
+    retries: counter.retries,
+    failures: counter.failures,
+    elapsedMs: Date.now() - startedAt,
+    errorName,
+    errorMessage,
+  };
+}
+
+async function checkRetryPolicy() {
+  // 1. 500 → 重试 3 次后失败（共 4 次 HTTP）
+  try {
+    const probe = await probeRetry(() => ({ status: 500, body: JSON.stringify({ code: 500, msg: "sim-500" }) }));
+    record(
+      "500 重试 3 次后失败",
+      probe.requests === 4 && probe.retries === 3 && probe.failures === 1 && probe.errorName === "FenbiApiError",
+      `HTTP ${probe.requests} 次（重试 ${probe.retries}）、失败 ${probe.failures}、${probe.elapsedMs}ms、${probe.errorName}: ${probe.errorMessage}`,
+    );
+  } catch (e) {
+    record("500 重试 3 次后失败", false, e instanceof Error ? e.message : String(e));
+  }
+
+  // 2. 429 → 同样重试 3 次
+  try {
+    const probe = await probeRetry(() => ({ status: 429, body: JSON.stringify({ code: 429, msg: "sim-429" }) }));
+    record(
+      "429 重试 3 次后失败",
+      probe.requests === 4 && probe.retries === 3,
+      `HTTP ${probe.requests} 次（重试 ${probe.retries}）、${probe.elapsedMs}ms`,
+    );
+  } catch (e) {
+    record("429 重试 3 次后失败", false, e instanceof Error ? e.message : String(e));
+  }
+
+  // 3. 404 → 不重试
+  try {
+    const probe = await probeRetry(() => ({ status: 404, body: JSON.stringify({ code: 404, msg: "sim-404" }) }));
+    record(
+      "404 不重试",
+      probe.requests === 1 && probe.retries === 0 && probe.errorName === "FenbiApiError",
+      `HTTP ${probe.requests} 次（重试 ${probe.retries}）、${probe.elapsedMs}ms、${probe.errorMessage}`,
+    );
+  } catch (e) {
+    record("404 不重试", false, e instanceof Error ? e.message : String(e));
+  }
+
+  // 4. 401 → AuthError 且不重试
+  try {
+    const probe = await probeRetry(() => ({ status: 401, body: JSON.stringify({ code: 401, msg: "未登录" }) }));
+    record(
+      "401 不重试并抛 AuthError",
+      probe.requests === 1 && probe.retries === 0 && probe.errorName === "AuthError",
+      `HTTP ${probe.requests} 次、${probe.elapsedMs}ms、${probe.errorName}: ${probe.errorMessage}`,
+    );
+  } catch (e) {
+    record("401 不重试并抛 AuthError", false, e instanceof Error ? e.message : String(e));
+  }
+
+  // 5. 先 2 次 500 后成功 → 证明重试确实会「恢复」
+  try {
+    const probe = await probeRetry((n) =>
+      n <= 2
+        ? { status: 500, body: JSON.stringify({ code: 500, msg: "flaky" }) }
+        : { status: 200, body: JSON.stringify({ code: 1, data: { recovered: true } }) },
+    );
+    record(
+      "500 两次后恢复",
+      probe.requests === 3 && probe.retries === 2 && probe.failures === 0 && probe.errorName === "",
+      `HTTP ${probe.requests} 次（重试 ${probe.retries}）、失败 ${probe.failures}、${probe.elapsedMs}ms`,
+    );
+  } catch (e) {
+    record("500 两次后恢复", false, e instanceof Error ? e.message : String(e));
+  }
 }
 
 // ---------------------------------------------------------------------------
@@ -142,5 +416,17 @@ try {
   await checkReport();
 } catch (e) {
   record("verify 执行", false, e instanceof Error ? e.message : String(e));
+}
+
+try {
+  await checkSessions();
+} catch (e) {
+  record("sessions 校验", false, e instanceof Error ? e.message : String(e));
+}
+
+try {
+  await checkRetryPolicy();
+} catch (e) {
+  record("重试策略校验", false, e instanceof Error ? e.message : String(e));
 }
 printSummary();

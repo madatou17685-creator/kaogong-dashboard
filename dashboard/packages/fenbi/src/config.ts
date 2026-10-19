@@ -67,7 +67,7 @@ function parseCookie(raw: string): string {
 
   // curl 的 -b '...' / --cookie '...'
   const flag = /(?:--cookie|-b)[=\s]+(['"])([^'"]+)\1/i.exec(s);
-  if (flag) return flag[2].replace(/\s+/g, " ").trim();
+  if (flag) return (flag[2] ?? "").replace(/\s+/g, " ").trim();
 
   // 请求头 / fetch 调用中的 cookie: ...（取到引号、反斜杠或换行为止）
   const idx = s.toLowerCase().indexOf("cookie:");
