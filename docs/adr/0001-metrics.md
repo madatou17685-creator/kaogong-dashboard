@@ -265,26 +265,3 @@ UI 同时显示原始正确率与 `n`；`n < 10` 加灰标「样本不足」。
 
 **陷阱**：错题树的子节点字段名是 `children`，报告树是 `keypoints`。
 写错不会报错，只会静默少算节点（表现是「树只有 7 个根节点」）。
-
----
-
-## D17. 报告树的 correct_count 是反算值，不是接口原值
-
-粉笔 API 的 `tikuReport.keypoints` 节点只有 `correctRatio`，**没有 `correctCount`**
-（实测 305/305 节点缺失），三级及以下的节点也没有。
-
-因此 `keypoint_stats.correct_count` 与 `keypoint_catalog` 的统计一律由：
-
-```
-correct_count = round(answerCount × correctRatio / 100)
-```
-
-反算。实测全部 305 个节点的乘积与整数最大偏差 **2.842e-14**，
-取整无歧义；`answerCount = 0` 的 47 个节点反算结果为 0，符合预期。
-
-**禁止**用 `questionCount` 反算（那是卷面题量，口径不同）。
-若将来需要精确正确数，只能从单场 `report.answers` 逐题统计，不能用报告树。
-
-> 注意：`answerCount × correctRatio / 100` 之所以能得到整数，是因为
-> `correctRatio` 本身就是 `correctCount / answerCount × 100`。这是往返恒等式，
-> 不是巧合；但依赖浮点运算，所以必须 `Math.round`，不能直接截断。

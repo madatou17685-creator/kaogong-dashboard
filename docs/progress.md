@@ -47,3 +47,5 @@
 - `create-next-app` 在 `dashboard/` 下用 `apps/web` 目标成功；用 `apps/web` 且父目录不存在时会报 "path is not writable"，需先 `mkdir -p apps`。
 
 - 2026-10-19 可复现性验证通过 ✓（从零重建：migrate → history 13 次 → reports 151 次 → details 125 次，共 289 次请求；answers 4109 / timed 948 / 82806 秒 / zero 2925 / null 236 / qidx 988 / choice 988 / chapters 263 / keypoints 4772 / detail ok 125·na 26·null 224 / 60 套 548-488-33808，与重建前逐项相等；verify 45/45）
+
+- 2026-10-19 可复现性验证通过 ✓（T1.6/T1.7 之后，从零重建 5 条写入路径：migrate 3 个迁移 → history 13 → reports 151 → details 125 → report-snapshot 1 → errors 2，共 292 次请求；sessions 375 / answers 4109 / timed 948 / 82806 秒 / chapters 263 / keypoints 4772 / snapshots 1 / stats 305 / catalog 305 / 错题 849（255-201-95-94-91-76-37）/ 60 套 548-488-33808，除快照条数（重建跑 1 次 vs 提交时跑 2 次，属预期）外与备份逐项相等；verify 58/58）
