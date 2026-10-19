@@ -18,6 +18,8 @@ import {
   getCoverageTree,
   getDailyRollup,
   getDigitalReasoningStats,
+  getExamSession,
+  getExamSessionSummary,
   getHabits,
   getLeafPriority,
   getModuleCoverage,
@@ -1128,6 +1130,126 @@ export const metricsGroup: CheckGroup = {
               `aging_mode=${d.agingMode} weekly=${d.weekly.available ? "available" : "null"} ` +
               `reason=${d.weekly.reason ?? "-"}`,
             repro: "npm run verify -- --only=M2-33",
+          };
+        }),
+    },
+    {
+      id: "M2-34",
+      name: "有效套卷 15 / 64.21 / 3.92",
+      run: () =>
+        withDb((db) => {
+          const now = Date.parse("2026-10-19T23:59:59+08:00");
+          const s = getExamSessionSummary(db, now);
+          const st = s.valid.stats;
+          return {
+            ok:
+              s.threshold === 0.9 &&
+              s.valid.count === 15 &&
+              st !== null &&
+              near(st.meanScore, 64.214, 0.01) &&
+              near(st.stdDev ?? 0, 3.92446310553, 0.01) &&
+              st.minScore === 57 &&
+              st.maxScore === 73.3 &&
+              near(st.avgPercentile, 60.66, 0.1),
+            detail:
+              `valid ${s.valid.count}: mean=${st?.meanScore.toFixed(2)} ` +
+              `sd=${st?.stdDev?.toFixed(2)} min=${st?.minScore} ` +
+              `max=${st?.maxScore} pct=${st?.avgPercentile.toFixed(1)}`,
+            repro: "npm run verify -- --only=M2-34",
+          };
+        }),
+    },
+    {
+      id: "M2-35",
+      name: "中断 11 套仅参考、不参与均值",
+      run: () =>
+        withDb((db) => {
+          const now = Date.parse("2026-10-19T23:59:59+08:00");
+          const s = getExamSessionSummary(db, now);
+          const st = s.partial.stats;
+          return {
+            ok:
+              s.partial.count === 11 &&
+              st !== null &&
+              near(st.meanScore, 14.2, 0.01) &&
+              st.minScore === 0 &&
+              st.maxScore === 33 &&
+              near(st.avgPercentile, 0.21818181818, 0.1) &&
+              st.stdDev === null &&
+              s.valid.count + s.partial.count === s.all.count &&
+              s.all.stats === null,
+            detail:
+              `partial ${s.partial.count}: mean=${st?.meanScore.toFixed(2)} ` +
+              `min=${st?.minScore} max=${st?.maxScore} ` +
+              `pct=${st?.avgPercentile.toFixed(1)} sd=${st?.stdDev ?? "null"}; ` +
+              `all.stats=${s.all.stats === null ? "null" : "present"}`,
+            repro: "npm run verify -- --only=M2-35",
+          };
+        }),
+    },
+    {
+      id: "M2-36",
+      name: "云南卷 3900638915",
+      run: () =>
+        withDb((db) => {
+          const r = getExamSession(db, 3900638915);
+          return {
+            ok:
+              r !== null &&
+              near(r.score, 73.3, 0.01) &&
+              near(r.paperAvgScore ?? 0, 63.3, 0.01) &&
+              near(r.paperRankPct ?? 0, 77, 0.01) &&
+              near(r.scoreDelta ?? 0, 10, 0.01),
+            detail:
+              r === null
+                ? "未找到"
+                : `score=${r.score} avg=${r.paperAvgScore} pct=${r.paperRankPct} ` +
+                  `delta=${r.scoreDelta} completion=${r.completionRate}`,
+            repro: "npm run verify -- --only=M2-36",
+          };
+        }),
+    },
+    {
+      id: "M2-37",
+      name: "完成 26 / 有效 15 / 未完成 224 / 弃卷 223",
+      run: () =>
+        withDb((db) => {
+          const now = Date.parse("2026-10-19T23:59:59+08:00");
+          const s = getExamSessionSummary(db, now);
+          const o = s.overview;
+          return {
+            ok:
+              s.all.count === 26 &&
+              s.valid.count === 15 &&
+              o.total === 375 &&
+              o.completed === 151 &&
+              o.uncompleted === 224 &&
+              o.abandoned === 223 &&
+              o.completedExams === 26 &&
+              o.validExams === 15,
+            detail:
+              `completedExams=${o.completedExams} valid=${o.validExams}; ` +
+              `total=${o.total} completed=${o.completed} ` +
+              `uncompleted=${o.uncompleted} abandoned=${o.abandoned}`,
+            repro: "npm run verify -- --only=M2-37",
+          };
+        }),
+    },
+    {
+      id: "M2-38",
+      name: "总体标准差 3.92（不是样本 4.05）",
+      run: () =>
+        withDb((db) => {
+          const now = Date.parse("2026-10-19T23:59:59+08:00");
+          const s = getExamSessionSummary(db, now);
+          const sd = s.valid.stats?.stdDev ?? 0;
+          return {
+            ok:
+              near(sd, 3.92446310553, 0.01) &&
+              Math.abs(sd - 4.06220524205) > 0.05,
+            detail:
+              `valid sd=${sd.toFixed(4)}（总体，÷15）；样本 sd≈4.0622（÷14）`,
+            repro: "npm run verify -- --only=M2-38",
           };
         }),
     },
