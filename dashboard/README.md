@@ -6,6 +6,23 @@
 
 ## 命令
 
+| 命令 | 作用 | 是否写库 |
+|---|---|---|
+| `npm run dev` | 开发（127.0.0.1:3000） | 否 |
+| `npm run build` | 构建 | 否 |
+| `npm run start` | 生产启动（127.0.0.1:3000） | 否 |
+| `npm run sync -- --incremental` | 增量采集 | 是 |
+| `npm run sync -- --status` | 运维面板 | 否 |
+| `npm run sync -- --rollup` | 重算日汇总 | 是 |
+| `npm run verify` | 数据断言 | 否 |
+| `npm test` | 纯函数单测 | 否 |
+
+- `--json` 仅用于 `--status` 与 `verify`；采集命令不支持。
+- `--reports` 只补 `report_fetched_at IS NULL`，不刷新过期；日常用 `--incremental`。
+- 数据库默认 `data/fenbi.db`；可用 `DB_PATH` 覆盖（web 需重启）。
+
+### 完整命令
+
 ```bash
 npm run db:migrate                       # 应用迁移（幂等，checksum 防篡改）
 npm run sync -- --history                # 回填练习历史（13 页 / 375 条）
@@ -17,7 +34,7 @@ npm run sync -- --incremental            # 日常增量（推荐，5 分钟一�
 npm run sync -- --rollup                 # 全量重算 daily_rollup（手动修复入口）
 npm run sync -- --status                 # 查看同步现状
 npm run typecheck                        # 只查 packages/* + collector + scripts
-npm run verify                           # 数据基线校验（101 条）
+npm run verify                           # 数据基线校验（107 条）
 npm run verify -- --only=RPT             # 只跑报告组
 npm run verify -- --only=RPT-03          # 只跑单条
 npm run verify -- --only='!RTY'          # 排除重试组（96 条）
@@ -76,7 +93,8 @@ npm run sync -- --status --json     # 单行 JSON（stdout 无符号、无日志
 | `INV` | 增量收敛不变量 | 5 |
 | `RTY` | 重试策略（本地 mock） | 5 |
 | `M2` | 指标层（日汇总 / 覆盖 / ROI / 折算分 / 速度 / 习惯 / 错题负债 / 套卷） | 38 |
-| | **合计** | **101** |
+| `WEB` | Web 本地访问边界（静态） | 6 |
+| | **合计** | **107** |
 
 `--only` 规则：**排除优先于包含**；支持组前缀（`RPT`）与精确 id（`RPT-03`）两级匹配。
 
@@ -116,7 +134,7 @@ npm run verify
 ## 目录
 
 > **M2 指标层已完成**：覆盖率 / ROI / 折算分 / 速度 / 习惯 / 错题负债 / 套卷。  
-> 下一步 M3 Web 骨架（认证方案待定）。
+> M3 Web 骨架进行中；T3.5 本地访问边界本轮落地。
 
 ```
 packages/fenbi   粉笔接口客户端（150ms 串行队列、重试、超时）

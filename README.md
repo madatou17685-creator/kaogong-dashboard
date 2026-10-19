@@ -19,9 +19,20 @@ cd "/Users/faust/Documents/考公必胜！/dashboard"
 
 npm install          # 首次
 npm run build        # 构建 web
-npm run dev          # 开发（http://localhost:3000）
+npm run dev          # 开发（http://127.0.0.1:3000）
 npm run verify       # 数据基线校验
 ```
+
+## 本地使用与远程访问
+
+- 默认只监听 `127.0.0.1`，同网段其他设备无法访问。
+- 不要改成 `0.0.0.0`；不要把 3000 端口映射到公网。
+- 需要手机/平板访问时，用 Tailscale：在 Mac 上执行
+  `tailscale serve --bg 3000` 反代到 `127.0.0.1:3000`，再从同一 tailnet
+  的设备访问；也可用 Cloudflare Tunnel + Access。不要把应用本身绑定到
+  Tailscale IP 或 `0.0.0.0`。
+- 本项目没有登录页；它假设运行环境是「只有你能访问的本机」。
+- cookie 在 `dashboard/.secrets/cookie.txt`，绝不入库。
 
 ## 约束
 
