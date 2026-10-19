@@ -67,9 +67,14 @@
   `npm run sync -- --reports --ids 999999999` 验证「采集后自动重算 daily_rollup」，
   该 id 不在库，requests=0、absent=1，未写任何 sessions；按审计日志不改写/不删除。
 
+## 任务记录
+
 | 2026-10-19 | T4.1 总览页 | 1.1h | 新增 `getRecentSessions`（确定性排序 `updated_time DESC, exercise_id DESC`）、`queries/trend.ts`（range 白名单 + 逐日补窗 + 月度聚合 + 累计 + 6 档热力图）、`queries/keypoints.ts`（排序白名单/分页/快照/错题前缀/同模块 Top3/建议动作）、`components/charts/volume-accuracy-chart.tsx`（recharts ComposedChart，`"use client"` 叶子）、`lib/queries/overview.ts` + 页面。总览 6 KPI = 68.29 / 60.30 / 5.93% / 0 天 / 0 题 / 26.3%，Top5 = 重要会议讲话→经济建设→和差倍比问题→综合分析→对应关系-前后呼应；30 天窗口锚定 2026-04-20（180 题 / 89.4% / 7 活跃日）；空库 200 + 引导，无库 200 + DbErrorState。ADR：修正 D3、补 D21、新增 D26。verify M4 组 8 条，107→115。偏差：① 折算分与覆盖率均按 4 舍 5 入显示，预测分 68.2949→68.29（不是 68.30），title 给全精度；② 热力图从 5 档改为 6 档（0 无记录 + 仅记录 + 四档题量），否则 98 色块与「41 天最浅色」无法同时成立；③ 图表折线改 `domain=[0,1]` 并加 dot，否则孤立作答日不可见；④ 390 下 Panel 需 `min-w-0`，否则 `truncate` 的 min-content 撑破网格 |
 
 | 2026-10-20 | T4.2 趋势页 | 1.2h | 新增 `queries/trend.ts`（range 解析/逐日补窗/月度聚合/累计/6 档热力图/`resolveLastRecord`）、`charts/daily-area-chart.tsx`（ComposedChart 双轴：面积=题量、线=正确率）、`monthly-bar-chart.tsx`、`cumulative-chart.tsx`、`ScrollToEnd`、`Heatmap` 加 `showMonthLabels` + 6 档。四个 range 实测：7 天 2026-04-14→04-20 10 题 100.0% 1 活跃日；30 天 03-22→04-20 180 题 89.4% 7 天；90 天 01-21→04-20 1473 题 72.7% 21 天；全部 2022-03-03→2026-10-15 2837 题 70.0% 56 天 / 98 记录日。非法 range（365）回退 30 并显示提示条。热力图 98 色块、6 档 1595/42/23/16/6/11。390/1440 scrollWidth===innerWidth。M4-06/M4-07 扩为四区间+渲染序列断言，115/115 不变。偏差：①「全部」必须用最后一条**记录**日（2026-10-15）而非最近作答日，否则 07-08/10-15 两条纯记录日被切掉、记录日只剩 96；②图卡左 margin 原为 -18，46px 的 Y 轴被裁掉首位（1600→600、1200→200），改 0 后恢复；③`captureBeyondViewport` 会触发 ResponsiveContainer 重排导致截图错位，截图脚本改为先拉到整页高度再截视口；④热力图 243 周必然溢出，加 `ScrollToEnd` 默认滚到最近；⑤热力图原 `grid-rows-7` 被挤扁，改显式 `gridTemplateRows: repeat(7,11px)` |
+
+| 2026-10-20 | T4.3 模块与考点页 | 1.4h | 新增 `lib/queries/modules.ts`（6 卡 + 叶子排序/分页 + Treemap 数据）、`module-card.tsx`、`charts/module-treemap.tsx`、`keypoints/row-trigger.tsx`（整行按钮 + 选中态，T4.4 接抽屉）、`modules/page.tsx`。6 卡：政治 51.0/65/覆盖2.20/42.7s/0.1053；常识 47.8/65/3.19/33.5/0.1178；言语 75.0/82/7.83/62.4/0.1157；数量 40.5/65/2.55/111.7/0.2271；判断 77.0/75/7.49/55.0/0；资料 80.7/88/6.14/65.2/0.1915（缺口用收缩值 11.5/15.4/7.5/20.3/0/8.8）。表 198 行 / 10 页，默认 ROI 降序，n<10 共 127 行有灰标；`sort=n&dir=desc` 首行变为「对应关系-前后呼应」，非法参数回退 roi/desc 且 page clamp 到 10。390/1440 scrollWidth===innerWidth。M4-08 扩为「模块卡数字 + 排序白名单 + 同模块 Top3 + 错题前缀」，仍 115/115。偏差：① 政治卡的秒/卷面题实测 42.7s（§1.5 与 getSpeedSummary 一致），任务消息里的 55.0s 实际是判断推理；② 模块卡缺口原用「目标−原始正确率」，与 ROI 的「目标−收缩」不一致，已统一为 getModulePriority().gap；③ recharts Treemap 在 ResponsiveContainer 下同一页两次加载会出现整块空白（测量竞态），改为服务端确定性的二分切分布局（纯 CSS 百分比），只画 depth=0 六块；④ 390 下 Treemap 隐藏、改为模块清单；⑤ DataTable 增加 `minWidthClassName`，窄屏表格从 560 收到 480 |
+
 
 ## 待记录
 
