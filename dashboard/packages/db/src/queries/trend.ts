@@ -137,6 +137,17 @@ export function resolveAnchor(rows: readonly DailyInputRow[]): string | null {
   return lastAnswered ?? lastRecord;
 }
 
+/** 最后一条记录日（不论是否作答）；空表返回 null */
+export function resolveLastRecord(
+  rows: readonly DailyInputRow[],
+): string | null {
+  let last: string | null = null;
+  for (const row of rows) {
+    if (last === null || row.date > last) last = row.date;
+  }
+  return last;
+}
+
 export interface DailyWindow {
   range: TrendRange;
   /** 窗口第一天（含） */

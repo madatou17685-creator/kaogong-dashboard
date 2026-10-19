@@ -109,10 +109,10 @@ export function VolumeAccuracyChart({
       }
       style={{ height }}
     >
-      <ResponsiveContainer width="100%" height="100%">
+      <ResponsiveContainer width="100%" height="100%" debounce={0}>
         <ComposedChart
           data={[...data]}
-          margin={{ top: 8, right: 8, bottom: 0, left: -12 }}
+          margin={{ top: 8, right: 8, bottom: 0, left: 0 }}
         >
           <CartesianGrid
             stroke={GRID_STROKE}
@@ -135,7 +135,7 @@ export function VolumeAccuracyChart({
             tick={AXIS_TICK}
             tickLine={false}
             axisLine={false}
-            width={44}
+            width={46}
             allowDecimals={false}
           />
 

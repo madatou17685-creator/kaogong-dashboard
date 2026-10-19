@@ -1,0 +1,172 @@
+"use client";
+
+import {
+  Area,
+  CartesianGrid,
+  ComposedChart,
+  Line,
+  ResponsiveContainer,
+  Tooltip,
+  XAxis,
+  YAxis,
+} from "recharts";
+import type { TooltipContentProps } from "recharts";
+import { formatInt, formatPercent } from "@/lib/format";
+
+/**
+ * 日题量 / 正确率双轴面积图（T4.2）
+ *
+ * 左轴 = 当日作答数（Area，与「日题量」同源）；
+ * 右轴 = 当日正确率 correct/answered（Line，0-100%）。
+ *
+ * 为什么题量用 Area、正确率用 Line：两条都画面积会互相遮盖；
+ * 正确率是比例，用线更准确，也避免「面积大=正确率高」的误读。
+ *
+ * 无作答日 accuracy=null，`connectNulls=false` 断线，不补 0（D3）。
+ * 只用 flat fill，无渐变（AGENTS §7）。
+ */
+export interface DailyAreaPoint {
+  date: string;
+  answered: number;
+  accuracy: number | null;
+}
+
+export interface DailyAreaChartProps {
+  data: readonly DailyAreaPoint[];
+  height?: number;
+  ariaLabel?: string;
+}
+
+const AXIS_TICK = { fill: "var(--subtle)", fontSize: 11 } as const;
+const GRID_STROKE = "var(--line)";
+
+function tickDates(dates: readonly string[]): string[] {
+  if (dates.length <= 1) return [...dates];
+  const step = Math.max(1, Math.ceil(dates.length / 8));
+  const out: string[] = [];
+  for (let i = 0; i < dates.length; i += step) {
+    const d = dates[i];
+    if (d) out.push(d);
+  }
+  const last = dates[dates.length - 1];
+  if (last && out[out.length - 1] !== last) out.push(last);
+  return out;
+}
+
+function AreaTooltip({ active, payload, label }: TooltipContentProps) {
+  if (!active || !payload || payload.length === 0) return null;
+  const row = payload[0]?.payload as unknown as DailyAreaPoint | undefined;
+  if (!row) return null;
+
+  return (
+    <div className="rounded-card border border-line bg-surface px-3 py-2 text-xs text-ink">
+      <p className="font-medium tabular-nums">{String(label ?? row.date)}</p>
+      <p className="mt-1 text-muted">
+        题量 <span className="tabular-nums text-ink">{formatInt(row.answered)}</span>
+      </p>
+      <p className="text-muted">
+        正确率{" "}
+        <span className="tabular-nums text-ink">
+          {row.accuracy === null ? "无作答" : formatPercent(row.accuracy, 1)}
+        </span>
+      </p>
+    </div>
+  );
+}
+
+export function DailyAreaChart({
+  data,
+  height = 260,
+  ariaLabel,
+}: DailyAreaChartProps) {
+  const dates = data.map((d) => d.date);
+
+  return (
+    <div
+      role="img"
+      aria-label={
+        ariaLabel ??
+        `日题量与正确率双轴面积图，${data.length} 天，共 ${data.reduce((s, d) => s + d.answered, 0)} 题`
+      }
+      style={{ height }}
+    >
+      <ResponsiveContainer width="100%" height="100%" debounce={0}>
+        <ComposedChart
+          data={[...data]}
+          margin={{ top: 8, right: 4, bottom: 0, left: 0 }}
+        >
+          <CartesianGrid
+            stroke={GRID_STROKE}
+            strokeDasharray="3 3"
+            vertical={false}
+          />
+
+          <XAxis
+            dataKey="date"
+            ticks={tickDates(dates)}
+            tickFormatter={(value) => String(value).slice(5)}
+            tick={AXIS_TICK}
+            tickLine={false}
+            axisLine={{ stroke: GRID_STROKE }}
+            minTickGap={16}
+          />
+
+          <YAxis
+            yAxisId="volume"
+            tick={AXIS_TICK}
+            tickLine={false}
+            axisLine={false}
+            width={48}
+            allowDecimals={false}
+          />
+
+          <YAxis
+            yAxisId="accuracy"
+            orientation="right"
+            domain={[0, 1]}
+            tick={AXIS_TICK}
+            tickLine={false}
+            axisLine={false}
+            width={40}
+            tickFormatter={(value) => `${Math.round(Number(value) * 100)}%`}
+          />
+
+          <Tooltip
+            content={(props: TooltipContentProps) => <AreaTooltip {...props} />}
+            cursor={{ stroke: "var(--line)" }}
+          />
+
+          <Area
+            yAxisId="volume"
+            type="linear"
+            dataKey="answered"
+            name="题量"
+            stroke="var(--accent)"
+            strokeOpacity={0.45}
+            strokeWidth={1}
+            fill="var(--accent)"
+            fillOpacity={0.16}
+            isAnimationActive={false}
+          />
+
+          <Line
+            yAxisId="accuracy"
+            type="monotone"
+            dataKey="accuracy"
+            name="正确率"
+            stroke="var(--positive)"
+            strokeWidth={1.75}
+            dot={
+              data.length <= 120
+                ? { r: 2, strokeWidth: 0, fill: "var(--positive)" }
+                : false
+            }
+            activeDot={{ r: 3, strokeWidth: 0, fill: "var(--positive)" }}
+            connectNulls={false}
+            isAnimationActive={false}
+          />
+        </ComposedChart>
+      </ResponsiveContainer>
+    </div>
+  );
+}

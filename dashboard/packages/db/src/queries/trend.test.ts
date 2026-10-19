@@ -21,6 +21,7 @@ import {
   heatmapLevel,
   parseTrendRange,
   resolveAnchor,
+  resolveLastRecord,
   summarizeDaily,
   weekStart,
 } from "./trend.ts";
@@ -70,6 +71,34 @@ test("resolveAnchor: 取最后一条有作答的日期，不是最后一条记�
   assert.equal(resolveAnchor(ROWS), "2026-05-02");
   assert.equal(resolveAnchor([{ ...ROWS[2]! }]), "2026-04-21");
   assert.equal(resolveAnchor([]), null);
+});
+
+test("resolveLastRecord: 取最后一条记录，不管有没有作答", () => {
+  assert.equal(resolveLastRecord(ROWS), "2026-05-02");
+  assert.equal(
+    resolveLastRecord([
+      ...ROWS,
+      { date: "2026-06-10", sessions: 1, completed: 0, answered: 0, correct: 0 },
+    ]),
+    "2026-06-10",
+  );
+  assert.equal(resolveLastRecord([]), null);
+});
+
+test("全期窗口必须用最后记录日，否则尾部空记录会被切掉", () => {
+  const rows: DailyInputRow[] = [
+    ...ROWS,
+    { date: "2026-06-10", sessions: 1, completed: 0, answered: 0, correct: 0 },
+  ];
+  const trimmed = buildDailyWindow(rows, "all", resolveAnchor(rows)!);
+  const full = buildDailyWindow(rows, "all", resolveLastRecord(rows)!);
+  assert.ok(trimmed && full);
+  assert.equal(trimmed.end, "2026-05-02");
+  assert.equal(trimmed.summary.recordDays, 4);
+  assert.equal(full.end, "2026-06-10");
+  assert.equal(full.summary.recordDays, 5);
+  // 题量口径不受影响：多出来的是一天 0 作答的记录
+  assert.equal(full.summary.answered, trimmed.summary.answered);
 });
 
 test("buildDailyWindow: 7 天窗口逐日补齐，缺日 answered=0 且 accuracy=null", () => {

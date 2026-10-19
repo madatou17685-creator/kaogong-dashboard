@@ -21,6 +21,11 @@ import {
   getProjection,
   parseKeypointListParams,
   parseTrendRange,
+  resolveAnchor,
+  resolveLastRecord,
+  buildHeatmapDays,
+  buildCumulative,
+  aggregateMonths,
   pickWeakSiblings,
   getLeafPriority,
   countWrongByPrefix,
@@ -217,25 +222,62 @@ export const m4Group: CheckGroup = {
     },
     {
       id: "M4-06",
-      name: "趋势 range 白名单与非法回退",
-      run: async () => {
-        const good = ["7", "30", "90", "all"].every((raw) => {
-          const p = parseTrendRange(raw);
-          return String(p.range) === raw && p.fallback === false;
-        });
-        const defaulted = parseTrendRange(undefined);
-        const bad = ["365", "-1", "0", "abc", "", "7.5", "ALL"].every((raw) => {
-          const p = parseTrendRange(raw);
-          return p.range === 30 && p.fallback === true;
-        });
-        if (good && bad && defaulted.range === 30 && defaulted.fallback === false) {
-          return ok("7/30/90/all 原样；365/-1/0/abc/空/7.5/ALL → 30 且标记回退；缺省 30");
-        }
-        return fail(
-          `白名单=${good}；非法回退=${bad}；缺省=${JSON.stringify(defaulted)}`,
-          "npm run verify -- --only=M4-06",
-        );
-      },
+      name: "趋势四个 range 汇总 + 非法回退",
+      run: () =>
+        withDb((db) => {
+          const daily = getDailyRollup(db);
+          const anchor = resolveAnchor(daily);
+          const lastRecord = resolveLastRecord(daily);
+
+          const expected: Record<string, { start: string; answered: number; acc: number; active: number }> = {
+            "7": { start: "2026-04-14", answered: 10, acc: 100, active: 1 },
+            "30": { start: "2026-03-22", answered: 180, acc: 89.4, active: 7 },
+            "90": { start: "2026-01-21", answered: 1473, acc: 72.7, active: 21 },
+            all: { start: "2022-03-03", answered: 2837, acc: 70.0, active: 56 },
+          };
+
+          const rows: Array<[string, boolean, string]> = [];
+          for (const [key, want] of Object.entries(expected)) {
+            const range = key === "all" ? ("all" as const) : (Number(key) as 7 | 30 | 90);
+            const end = range === "all" ? lastRecord : anchor;
+            const w = buildDailyWindow(daily, range, end ?? undefined);
+            if (!w) {
+              rows.push([key, false, "窗口为空"]);
+              continue;
+            }
+            const pass =
+              w.start === want.start &&
+              w.summary.answered === want.answered &&
+              near((w.summary.accuracy ?? 0) * 100, want.acc, 0.1) &&
+              w.summary.activeDays === want.active;
+            rows.push([
+              key,
+              pass,
+              `${w.start}→${w.end} ${w.summary.answered}题 ${pct(w.summary.accuracy, 1)} ${w.summary.activeDays}天`,
+            ]);
+          }
+
+          const good = ["7", "30", "90", "all"].every((raw) => {
+            const p = parseTrendRange(raw);
+            return String(p.range) === raw && p.fallback === false;
+          });
+          const fallback = ["365", "-1", "0", "abc", "", "7.5", "ALL"].every((raw) => {
+            const p = parseTrendRange(raw);
+            return p.range === 30 && p.fallback === true;
+          });
+          const missing = parseTrendRange(undefined);
+
+          const pass =
+            rows.every(([, ok]) => ok) &&
+            good &&
+            fallback &&
+            missing.range === 30 &&
+            missing.fallback === false;
+
+          const detail = `${rows.map(([k, , v]) => `${k}:${v}`).join("；")}；白名单=${good}，非法回退=${fallback}，缺省=30`;
+          if (pass) return ok(detail);
+          return fail(detail, "npm run verify -- --only=M4-06");
+        }),
     },
     {
       id: "M4-07",
@@ -256,6 +298,18 @@ export const m4Group: CheckGroup = {
             else buckets["100+"] += 1;
           }
 
+          // 页面实际渲染的 6 档序列（全期，按周对齐）
+          const heat = buildHeatmapDays(daily, { to: "2026-10-20", weekStartsOn: 1 });
+          const rendered = heat.filter((d) => !d.placeholder);
+          const levelCount = [0, 0, 0, 0, 0, 0];
+          for (const d of rendered) levelCount[d.level] = (levelCount[d.level] ?? 0) + 1;
+          const colored = rendered.filter((d) => d.level > 0).length;
+          const placeholderOk = heat.length % 7 === 0;
+
+          const months = aggregateMonths(buildDailyWindow(daily, "all")?.points ?? []);
+          const cumulative = buildCumulative(daily);
+          const cumLast = cumulative[cumulative.length - 1]?.cumulative ?? 0;
+
           const pass =
             recorded === 98 &&
             answeredDays === 56 &&
@@ -264,9 +318,15 @@ export const m4Group: CheckGroup = {
             buckets["1-20"] === 23 &&
             buckets["21-50"] === 16 &&
             buckets["51-100"] === 6 &&
-            buckets["100+"] === 11;
+            buckets["100+"] === 11 &&
+            colored === 98 &&
+            levelCount[0] === rendered.length - 98 &&
+            levelCount[1] === 42 &&
+            placeholderOk &&
+            cumLast === 2837 &&
+            months.length >= 19;
 
-          const detail = `有记录 ${recorded} / 有作答 ${answeredDays} / 仅记录 ${recordOnly}；分档 ${JSON.stringify(buckets)}`;
+          const detail = `有记录 ${recorded} / 有作答 ${answeredDays} / 仅记录 ${recordOnly}；热力图色块 ${colored}（6 档 ${levelCount.join("/")}，共 ${rendered.length} 天，对齐 7=${placeholderOk}）；分档 ${JSON.stringify(buckets)}；月度 ${months.length} 个月；累计 ${cumLast}`;
           if (pass) return ok(detail);
           return fail(detail, "npm run verify -- --only=M4-07");
         }),

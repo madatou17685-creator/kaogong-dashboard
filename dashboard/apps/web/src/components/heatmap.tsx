@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import { ScrollToEnd } from "@/components/scroll-to-end";
 import { cn } from "@/lib/cn";
 
 /**
@@ -25,6 +26,8 @@ export interface HeatmapProps {
   legend?: ReactNode;
   /** 仅记录、0 题时的提示后缀 */
   recordOnlyNote?: string;
+  /** 顶部显示月份刻度（全期视图用） */
+  showMonthLabels?: boolean;
   className?: string;
 }
 
@@ -46,13 +49,43 @@ const LEVEL_TEXT: Record<HeatmapLevel, string> = {
   5: "100+ 题",
 };
 
+const CELL = 11;
+const GAP = 3;
+const PITCH = CELL + GAP;
+
+/**
+ * 月份刻度：在每列「该月第一次出现」的位置打标签。
+ * 列索引 = floor(index / 7)，index 是展平后的天序。
+ */
+function monthTicks(days: readonly HeatmapDay[]): Array<{ label: string; left: number }> {
+  const ticks: Array<{ label: string; left: number }> = [];
+  const seen = new Set<string>();
+  days.forEach((day, index) => {
+    const month = day.date.slice(0, 7);
+    if (seen.has(month)) return;
+    seen.add(month);
+    // 只标 1 月与 7 月，避免 20 个月标签重叠
+    const monthNum = Number(month.slice(5, 7));
+    if (monthNum !== 1 && monthNum !== 7) return;
+    ticks.push({
+      label: `${month.slice(2, 4)}/${month.slice(5, 7)}`,
+      left: Math.floor(index / 7) * PITCH,
+    });
+  });
+  return ticks;
+}
+
 export function Heatmap({
   days,
   unit,
   legend,
   recordOnlyNote,
+  showMonthLabels,
   className,
 }: HeatmapProps) {
+  const weeks = Math.ceil(days.length / 7);
+  const ticks = showMonthLabels ? monthTicks(days) : [];
+
   return (
     <div className={cn("space-y-2", className)}>
       <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-subtle">
@@ -73,36 +106,60 @@ export function Heatmap({
         </span>
       </div>
 
-      <div className="overflow-x-auto pb-1">
-        <div
-          className="grid w-max grid-flow-col grid-rows-7 gap-[3px]"
-          role="img"
-          aria-label={`学习热力图，共 ${days.filter((d) => !d.placeholder).length} 天`}
-        >
-          {days.map((day, index) =>
-            day.placeholder ? (
-              <div
-                key={`${day.date}-${index}`}
-                aria-hidden
-                className="size-[11px]"
-              />
-            ) : (
-              <div
-                key={`${day.date}-${index}`}
-                title={
-                  day.level === 1
-                    ? `${day.date}：有记录但未作答${recordOnlyNote ? `（${recordOnlyNote}）` : ""}`
-                    : `${day.date}：${day.value}${unit ?? ""}`
-                }
-                className={cn(
-                  "size-[11px] rounded-[2px]",
-                  LEVEL_CLASS[day.level],
-                )}
-              />
-            ),
-          )}
+      <ScrollToEnd label="学习热力图，可横向滚动">
+        <div className="w-max">
+          {ticks.length > 0 ? (
+            <div
+              className="relative mb-1 h-3"
+              style={{ width: weeks * PITCH }}
+              aria-hidden
+            >
+              {ticks.map((tick) => (
+                <span
+                  key={`${tick.label}-${tick.left}`}
+                  className="absolute top-0 text-[10px] tabular-nums text-subtle"
+                  style={{ left: tick.left }}
+                >
+                  {tick.label}
+                </span>
+              ))}
+            </div>
+          ) : null}
+
+          <div
+            className="grid grid-flow-col gap-[3px]"
+            style={{
+              gridTemplateRows: `repeat(7, ${CELL}px)`,
+              gridAutoColumns: `${CELL}px`,
+            }}
+            role="img"
+            aria-label={`学习热力图，共 ${days.filter((d) => !d.placeholder).length} 天`}
+          >
+            {days.map((day, index) =>
+              day.placeholder ? (
+                <div
+                  key={`${day.date}-${index}`}
+                  aria-hidden
+                  className="size-[11px]"
+                />
+              ) : (
+                <div
+                  key={`${day.date}-${index}`}
+                  title={
+                    day.level === 1
+                      ? `${day.date}：有记录但未作答${recordOnlyNote ? `（${recordOnlyNote}）` : ""}`
+                      : `${day.date}：${day.value}${unit ?? ""}`
+                  }
+                  className={cn(
+                    "size-[11px] rounded-[2px]",
+                    LEVEL_CLASS[day.level],
+                  )}
+                />
+              ),
+            )}
+          </div>
         </div>
-      </div>
+      </ScrollToEnd>
     </div>
   );
 }
