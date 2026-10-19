@@ -280,6 +280,69 @@ export function getExamSession(
   return row ? toRow(row) : null;
 }
 
+export interface RecentSessionRow {
+  exerciseId: number;
+  name: string;
+  sheetType: number | null;
+  status: number | null;
+  /** 毫秒时间戳 */
+  updatedTime: number;
+  score: number;
+  correctCount: number;
+  questionCount: number;
+  answerCount: number;
+}
+
+/**
+ * 最近 N 场练习/套卷（T4.1 总览「最近 5 场」）。
+ *
+ * 排序必须是确定性的：updated_time DESC 相同时间再按 exercise_id DESC，
+ * 否则同一天多场时顺序随 SQLite 执行计划漂移，验收无法复现。
+ *
+ * 只做展示选择，不做口径聚合；未完成场次的 question_count 可能为 0，
+ * 调用方必须按 status 区分「未完成」而不是显示 0 分。
+ */
+export function getRecentSessions(
+  db: DatabaseSync,
+  limit: number = 5,
+): RecentSessionRow[] {
+  const safeLimit = Math.min(50, Math.max(0, Math.trunc(limit)));
+  if (safeLimit === 0) return [];
+
+  const rows = db
+    .prepare(
+      `SELECT exercise_id, name, sheet_type, status, updated_time,
+              score, correct_count, question_count, answer_count
+         FROM sessions
+        WHERE updated_time IS NOT NULL
+        ORDER BY updated_time DESC, exercise_id DESC
+        LIMIT ?`,
+    )
+    .all(safeLimit) as unknown as Array<{
+    exercise_id: number;
+    name: string;
+    sheet_type: number | null;
+    status: number | null;
+    updated_time: number;
+    score: number;
+    correct_count: number;
+    question_count: number;
+    answer_count: number;
+  }>;
+
+  return rows.map((r) => ({
+    exerciseId: r.exercise_id,
+    name: r.name,
+    sheetType: r.sheet_type,
+    status: r.status,
+    updatedTime: r.updated_time,
+    score: r.score,
+    correctCount: r.correct_count,
+    questionCount: r.question_count,
+    answerCount: r.answer_count,
+  }));
+}
+
 /** 单套章节得分（T4.5 章节表） */
 export function getSessionChapters(
   db: DatabaseSync,

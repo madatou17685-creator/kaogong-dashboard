@@ -67,6 +67,8 @@
   `npm run sync -- --reports --ids 999999999` 验证「采集后自动重算 daily_rollup」，
   该 id 不在库，requests=0、absent=1，未写任何 sessions；按审计日志不改写/不删除。
 
+| 2026-10-19 | T4.1 总览页 | 1.1h | 新增 `getRecentSessions`（确定性排序 `updated_time DESC, exercise_id DESC`）、`queries/trend.ts`（range 白名单 + 逐日补窗 + 月度聚合 + 累计 + 6 档热力图）、`queries/keypoints.ts`（排序白名单/分页/快照/错题前缀/同模块 Top3/建议动作）、`components/charts/volume-accuracy-chart.tsx`（recharts ComposedChart，`"use client"` 叶子）、`lib/queries/overview.ts` + 页面。总览 6 KPI = 68.29 / 60.30 / 5.93% / 0 天 / 0 题 / 26.3%，Top5 = 重要会议讲话→经济建设→和差倍比问题→综合分析→对应关系-前后呼应；30 天窗口锚定 2026-04-20（180 题 / 89.4% / 7 活跃日）；空库 200 + 引导，无库 200 + DbErrorState。ADR：修正 D3、补 D21、新增 D26。verify M4 组 8 条，107→115。偏差：① 折算分与覆盖率均按 4 舍 5 入显示，预测分 68.2949→68.29（不是 68.30），title 给全精度；② 热力图从 5 档改为 6 档（0 无记录 + 仅记录 + 四档题量），否则 98 色块与「41 天最浅色」无法同时成立；③ 图表折线改 `domain=[0,1]` 并加 dot，否则孤立作答日不可见；④ 390 下 Panel 需 `min-w-0`，否则 `truncate` 的 min-content 撑破网格 |
+
 ## 待记录
 
 - 首次 `npm install` 出现 `5 high severity vulnerabilities`（Next.js 依赖树），暂不处理，等 M5 性能阶段统一评估。

@@ -19,3 +19,5 @@ export * from "./queries/speed.ts";
 export * from "./queries/habits.ts";
 export * from "./queries/errors.ts";
 export * from "./queries/sessions.ts";
+export * from "./queries/trend.ts";
+export * from "./queries/keypoints.ts";

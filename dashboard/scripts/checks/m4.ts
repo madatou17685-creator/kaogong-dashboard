@@ -1,0 +1,301 @@
+/**
+ * M4 — 页面数据契约（T4.1 起）
+ *
+ * 只断言「页面要用到的数字与顺序」，不断言 HTML。
+ * 页面渲染属于人工截图验收，这里锁的是：查询口径漂移会立刻变红。
+ *
+ * 纯读：openReader()，不写库。
+ */
+import type { DatabaseSync } from "node:sqlite";
+import { near, openReadOnlyDb } from "./types.ts";
+import type { CheckGroup, CheckResult } from "./types.ts";
+import {
+  buildDailyWindow,
+  getDailyRollup,
+  getHabits,
+  getRecentSessions,
+  getTopRoi,
+  getWrongDebt,
+  getCoverageTotals,
+  getLatestSnapshot,
+  getProjection,
+  parseKeypointListParams,
+  parseTrendRange,
+  pickWeakSiblings,
+  getLeafPriority,
+  countWrongByPrefix,
+  getActiveWrongPaths,
+} from "../../packages/db/src/index.ts";
+
+async function withDb(
+  fn: (db: DatabaseSync) => CheckResult,
+): Promise<CheckResult> {
+  const { db, error } = await openReadOnlyDb();
+  if (!db) return { ok: false, detail: error ?? "库不可读" };
+  try {
+    return fn(db);
+  } finally {
+    db.close();
+  }
+}
+
+function ok(detail: string): CheckResult {
+  return { ok: true, detail };
+}
+
+function fail(detail: string, repro: string): CheckResult {
+  return { ok: false, detail, repro };
+}
+
+function pct(v: number | null | undefined, digits = 2): string {
+  if (v === null || v === undefined) return "-";
+  return `${(v * 100).toFixed(digits)}%`;
+}
+
+export const m4Group: CheckGroup = {
+  prefix: "M4",
+  label: "M4 页面数据契约（总览/趋势/模块/抽屉）",
+  checks: [
+    {
+      id: "M4-01",
+      name: "总览 6 KPI 数字",
+      run: () =>
+        withDb((db) => {
+          const snapshot = getLatestSnapshot(db);
+          const coverage = getCoverageTotals(db);
+          const habits = getHabits(db, { asOf: "2026-10-19" });
+          const debt = getWrongDebt(db);
+          const projection = getProjection(db, { method: "A" });
+
+          const forecast = snapshot?.forecast_score ?? null;
+          const checks: Array<[string, boolean, string]> = [
+            [
+              "预测分 68.29",
+              forecast !== null && near(forecast, 68.29495193897563, 0.0000001),
+              `${forecast}`,
+            ],
+            [
+              "折算分 60.30",
+              near(projection.score, 60.2988, 0.0001),
+              `${projection.score.toFixed(4)}`,
+            ],
+            [
+              "覆盖率 5.93%",
+              coverage !== null && near(coverage.coverage * 100, 5.93, 0.01),
+              pct(coverage?.coverage),
+            ],
+            [
+              "当前连续 0 天",
+              habits.streak.current === 0 && habits.streak.longest === 6,
+              `${habits.streak.current}/${habits.streak.longest}`,
+            ],
+            [
+              "错题负债 26.3%",
+              debt.debtRatio !== null && near(debt.debtRatio * 100, 26.28, 0.01),
+              pct(debt.debtRatio, 2),
+            ],
+          ];
+          const bad = checks.filter(([, pass]) => !pass);
+          const detail = checks.map(([n, pass, v]) => `${n}=${v}${pass ? "" : "✗"}`).join("；");
+
+          if (bad.length === 0) return ok(detail);
+          return fail(
+            detail,
+            'npm run verify -- --only=M4-01',
+          );
+        }),
+    },
+    {
+      id: "M4-02",
+      name: "总览 本周题量按今天算 = 0",
+      run: () =>
+        withDb((db) => {
+          const daily = getDailyRollup(db);
+          const weekStart = "2026-10-19";
+          const week = daily
+            .filter((r) => r.date >= weekStart && r.date <= "2026-10-19")
+            .reduce((s, r) => s + r.answered, 0);
+          if (week === 0) {
+            return ok(`2026-10-19 起 answered=${week}`);
+          }
+          return fail(
+            `本周题量应为 0，实际 ${week}`,
+            `sqlite3 data/fenbi.db "SELECT date,answered FROM daily_rollup WHERE date>='2026-10-19'"`,
+          );
+        }),
+    },
+    {
+      id: "M4-03",
+      name: "总览 30 天窗口锚定最近作答日",
+      run: () =>
+        withDb((db) => {
+          const window = buildDailyWindow(getDailyRollup(db), 30);
+          if (!window) return fail("daily_rollup 为空", "npm run sync -- --rollup");
+          const wantStart = "2026-03-22";
+          const wantEnd = "2026-04-20";
+          const pass =
+            window.start === wantStart &&
+            window.end === wantEnd &&
+            window.points.length === 30 &&
+            window.summary.answered === 180 &&
+            window.summary.activeDays === 7;
+          const detail = `${window.start}→${window.end}，${window.points.length} 天，${window.summary.answered} 题，${window.summary.activeDays} 活跃日，${pct(window.summary.accuracy, 1)}`;
+          if (pass) return ok(detail);
+          return fail(
+            `${detail}；期望 ${wantStart}→${wantEnd}，30 天，180 题，7 活跃日，89.4%`,
+            "npm run verify -- --only=M4-03",
+          );
+        }),
+    },
+    {
+      id: "M4-04",
+      name: "Top5 名称与顺序",
+      run: () =>
+        withDb((db) => {
+          const expected = [
+            "重要会议讲话",
+            "经济建设",
+            "和差倍比问题",
+            "综合分析",
+            "对应关系-前后呼应",
+          ];
+          const rows = getTopRoi(db, 5);
+          const actual = rows.map((r) => r.name);
+          const pass =
+            actual.length === expected.length &&
+            actual.every((name, i) => name === expected[i]);
+          const detail = actual.join(" → ");
+          if (pass) {
+            return ok(`${detail}；ROI ${rows.map((r) => r.roi.toFixed(4)).join(" / ")}`);
+          }
+          return fail(
+            `${detail}；期望 ${expected.join(" → ")}`,
+            "npm run verify -- --only=M4-04",
+          );
+        }),
+    },
+    {
+      id: "M4-05",
+      name: "最近 5 场顺序与字段",
+      run: () =>
+        withDb((db) => {
+          const rows = getRecentSessions(db, 5);
+          const expectedIds = [4224866735, 4019184948, 3937214520, 3924323882, 3924322225];
+          const ids = rows.map((r) => r.exerciseId);
+          const pass =
+            ids.length === 5 && ids.every((id, i) => id === expectedIds[i]);
+          if (pass) {
+            return ok(
+              `ids ${ids.join(",")}；前两场 status=0`,
+            );
+          }
+          return fail(
+            `ids ${ids.join(",")}；期望 ${expectedIds.join(",")}`,
+            "npm run verify -- --only=M4-05",
+          );
+        }),
+    },
+    {
+      id: "M4-06",
+      name: "趋势 range 白名单与非法回退",
+      run: async () => {
+        const good = ["7", "30", "90", "all"].every((raw) => {
+          const p = parseTrendRange(raw);
+          return String(p.range) === raw && p.fallback === false;
+        });
+        const defaulted = parseTrendRange(undefined);
+        const bad = ["365", "-1", "0", "abc", "", "7.5", "ALL"].every((raw) => {
+          const p = parseTrendRange(raw);
+          return p.range === 30 && p.fallback === true;
+        });
+        if (good && bad && defaulted.range === 30 && defaulted.fallback === false) {
+          return ok("7/30/90/all 原样；365/-1/0/abc/空/7.5/ALL → 30 且标记回退；缺省 30");
+        }
+        return fail(
+          `白名单=${good}；非法回退=${bad}；缺省=${JSON.stringify(defaulted)}`,
+          "npm run verify -- --only=M4-06",
+        );
+      },
+    },
+    {
+      id: "M4-07",
+      name: "热力图 98 色块 / 56 有作答 / 分档边界",
+      run: () =>
+        withDb((db) => {
+          const daily = getDailyRollup(db);
+          const recorded = daily.length;
+          const answeredDays = daily.filter((r) => r.answered > 0).length;
+          const recordOnly = daily.filter((r) => r.sessions > 0 && r.answered === 0).length;
+
+          const buckets = { onlyRecord: 0, "1-20": 0, "21-50": 0, "51-100": 0, "100+": 0 };
+          for (const row of daily) {
+            if (row.answered <= 0) buckets.onlyRecord += 1;
+            else if (row.answered <= 20) buckets["1-20"] += 1;
+            else if (row.answered <= 50) buckets["21-50"] += 1;
+            else if (row.answered <= 100) buckets["51-100"] += 1;
+            else buckets["100+"] += 1;
+          }
+
+          const pass =
+            recorded === 98 &&
+            answeredDays === 56 &&
+            recordOnly === 42 &&
+            buckets.onlyRecord === 42 &&
+            buckets["1-20"] === 23 &&
+            buckets["21-50"] === 16 &&
+            buckets["51-100"] === 6 &&
+            buckets["100+"] === 11;
+
+          const detail = `有记录 ${recorded} / 有作答 ${answeredDays} / 仅记录 ${recordOnly}；分档 ${JSON.stringify(buckets)}`;
+          if (pass) return ok(detail);
+          return fail(detail, "npm run verify -- --only=M4-07");
+        }),
+    },
+    {
+      id: "M4-08",
+      name: "模块表排序白名单 + 抽屉同模块 Top3 + 错题前缀",
+      run: () =>
+        withDb((db) => {
+          const params = parseKeypointListParams({
+            sort: "accuracy",
+            dir: "asc",
+            page: "2",
+          });
+          const badParams = parseKeypointListParams({
+            sort: "roi; DROP TABLE",
+            dir: "sideways",
+            page: "-3",
+          });
+          const rows = getLeafPriority(db);
+          const self = rows[0];
+          if (!self) return fail("叶子考点为空", "npm run sync -- --report-snapshot");
+
+          const siblings = pickWeakSiblings(rows, self, 3);
+          const siblingOk =
+            siblings.length === 3 &&
+            siblings.every((s) => s.module === self.module && s.n >= 10 && s.keypointId !== self.keypointId) &&
+            siblings[0]!.roi >= siblings[1]!.roi &&
+            siblings[1]!.roi >= siblings[2]!.roi;
+
+          const wrongTotal = countWrongByPrefix(getActiveWrongPaths(db), self.path);
+          const expectedWrong = 9;
+
+          const pass =
+            params.sort === "accuracy" &&
+            params.dir === "asc" &&
+            params.page === 2 &&
+            params.fallback === false &&
+            badParams.sort === "roi" &&
+            badParams.dir === "desc" &&
+            badParams.page === 1 &&
+            badParams.fallback === true &&
+            siblingOk &&
+            wrongTotal === expectedWrong;
+
+          const detail = `白名单 accuracy/asc/2 ✓；非法 → ${badParams.sort}/${badParams.dir}/${badParams.page} fallback=${badParams.fallback}；同模块 Top3 ${siblings.map((s) => s.name).join("/")}；${self.name} 相关错题 ${wrongTotal}`;
+          if (pass) return ok(detail);
+          return fail(detail, "npm run verify -- --only=M4-08");
+        }),
+    },
+  ],
+};

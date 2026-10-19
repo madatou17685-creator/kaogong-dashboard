@@ -13,6 +13,8 @@ export interface KpiCardProps {
   title: string;
   value: string;
   unit?: string;
+  /** 鼠标悬停时的完整精度/原始值 */
+  valueTitle?: string;
   caption?: ReactNode;
   delta?: KpiDelta | null;
   sparkline?: readonly number[] | null;
@@ -47,6 +49,7 @@ export function KpiCard({
   title,
   value,
   unit,
+  valueTitle,
   caption,
   delta,
   sparkline,
@@ -64,7 +67,10 @@ export function KpiCard({
 
       <div className="mt-2 flex items-start justify-between gap-3">
         <div className="min-w-0">
-          <p className="flex items-baseline gap-1 text-3xl font-semibold tracking-tight tabular-nums text-ink">
+          <p
+            className="flex items-baseline gap-1 text-3xl font-semibold tracking-tight tabular-nums text-ink"
+            title={valueTitle}
+          >
             <span>{value}</span>
             {unit ? (
               <span className="text-sm font-normal text-muted">{unit}</span>

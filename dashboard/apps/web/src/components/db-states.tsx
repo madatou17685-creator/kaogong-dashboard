@@ -1,0 +1,109 @@
+import Link from "next/link";
+import { Database, RefreshCw, TerminalSquare } from "lucide-react";
+import { EmptyState, ErrorState } from "@/components/states";
+
+/**
+ * 库不可用 / 库为空 / 局部为空 的三种兜底。
+ *
+ * 原则（AGENTS §2.5）：库为空就显示空态与引导，**不许造假数字**。
+ * 因此这里只给「下一步做什么」，不给 0、不给示例数据。
+ */
+
+const SYNC_COMMANDS = [
+  "npm run db:migrate",
+  "npm run sync -- --history",
+  "npm run sync -- --reports",
+  "npm run sync -- --details",
+  "npm run sync -- --errors",
+  "npm run sync -- --report-snapshot",
+  "npm run sync -- --rollup",
+] as const;
+
+function CommandList({ commands }: { commands: readonly string[] }) {
+  return (
+    <ol className="mx-auto mt-3 w-full max-w-md space-y-1 text-left">
+      {commands.map((command, index) => (
+        <li
+          key={command}
+          className="flex items-baseline gap-2 rounded-[6px] bg-surface-2 px-3 py-1.5 font-mono text-[11px] leading-5 text-muted"
+        >
+          <span className="text-subtle">{index + 1}.</span>
+          <code className="break-all">{command}</code>
+        </li>
+      ))}
+    </ol>
+  );
+}
+
+export function DbErrorState({ detail }: { detail?: string }) {
+  return (
+    <ErrorState
+      title="数据库不可用"
+      message="页面没有读库，因为库文件不存在或无法打开。先建库并回填，再刷新本页。"
+      detail={detail}
+      retry={
+        <div className="flex flex-wrap items-center gap-3">
+          <CommandList commands={SYNC_COMMANDS.slice(0, 2)} />
+          <Link
+            href="/settings"
+            className="mt-2 inline-flex items-center gap-1 text-xs text-accent hover:underline"
+          >
+            查看设置与数据口径
+          </Link>
+        </div>
+      }
+    />
+  );
+}
+
+export function NoDataGuide({ scope }: { scope: string }) {
+  return (
+    <section className="rounded-card border border-line bg-surface px-4 py-8">
+      <EmptyState
+        icon={<Database className="size-5" aria-hidden />}
+        title="还没有学习数据"
+        description={
+          <>
+            数据库已经建好，但 <span className="text-ink">{scope}</span>{" "}
+            还没有任何记录。按下面顺序跑一遍采集（约 2-3 分钟，150ms 串行限速）：
+          </>
+        }
+      />
+      <CommandList commands={SYNC_COMMANDS} />
+      <p className="mt-4 text-center text-xs text-subtle">
+        只需回填一次；之后用{" "}
+        <code className="font-mono text-muted">npm run sync -- --incremental</code>{" "}
+        增量更新。
+      </p>
+    </section>
+  );
+}
+
+export function SectionEmpty({
+  title,
+  description,
+  command,
+}: {
+  title: string;
+  description: string;
+  command?: string;
+}) {
+  return (
+    <EmptyState
+      compact
+      icon={<RefreshCw className="size-4" aria-hidden />}
+      title={title}
+      description={
+        <>
+          {description}
+          {command ? (
+            <span className="mt-2 flex items-center justify-center gap-1 font-mono text-[11px] text-subtle">
+              <TerminalSquare className="size-3" aria-hidden />
+              {command}
+            </span>
+          ) : null}
+        </>
+      }
+    />
+  );
+}
