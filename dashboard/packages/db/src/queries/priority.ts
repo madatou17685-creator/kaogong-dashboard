@@ -35,6 +35,7 @@ export interface BlueprintModuleRow {
 export interface ActiveBlueprint {
   id: number;
   name: string;
+  examDate: string | null;
   totalQuestions: number;
   durationMin: number | null;
   modules: BlueprintModuleRow[];
@@ -47,6 +48,7 @@ export interface ActiveBlueprint {
 interface BlueprintHeadRow {
   id: number;
   name: string;
+  exam_date: string | null;
   total_questions: number;
   duration_min: number | null;
 }
@@ -68,7 +70,7 @@ interface BlueprintModuleDbRow {
 export function loadActiveBlueprint(db: DatabaseSync): ActiveBlueprint {
   const head = db
     .prepare(
-      `SELECT id, name, total_questions, duration_min
+      `SELECT id, name, exam_date, total_questions, duration_min
          FROM blueprints WHERE is_active = 1
         ORDER BY id LIMIT 1`,
     )
@@ -139,6 +141,7 @@ export function loadActiveBlueprint(db: DatabaseSync): ActiveBlueprint {
   return {
     id: head.id,
     name: head.name,
+    examDate: head.exam_date,
     totalQuestions: head.total_questions,
     durationMin: head.duration_min,
     modules,

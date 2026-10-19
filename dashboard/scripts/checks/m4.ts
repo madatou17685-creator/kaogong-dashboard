@@ -34,9 +34,15 @@ import {
   getActiveWrongPaths,
   getWrongClusters,
   getWrongTagStats,
+  loadActiveBlueprint,
   todayShanghai,
   weekStart,
 } from "../../packages/db/src/index.ts";
+import {
+  scenarioDelta,
+  scoreScenario,
+} from "../../apps/web/src/lib/projection-scenario.ts";
+import type { ScenarioLine } from "../../apps/web/src/lib/projection-scenario.ts";
 
 async function withDb(
   fn: (db: DatabaseSync) => CheckResult,
@@ -496,6 +502,153 @@ export const m4Group: CheckGroup = {
 
           if (pass) return ok(detail);
           return fail(detail, "npm run verify -- --only=M4-09");
+        }),
+    },
+    {
+      id: "M4-10",
+      name: "计划页：7 周 / 11 套 / 47 天 / A-B / 数学 +1.6066",
+      run: () =>
+        withDb((db) => {
+          const weeks = db
+            .prepare(
+              `SELECT week_no AS weekNo, start_date AS startDate,
+                      end_date AS endDate, theme, target_sets AS targetSets,
+                      target_questions AS targetQuestions
+                 FROM plan_weeks ORDER BY week_no`,
+            )
+            .all() as unknown as Array<{
+            weekNo: number;
+            startDate: string;
+            endDate: string;
+            theme: string;
+            targetSets: number;
+            targetQuestions: number | null;
+          }>;
+
+          const w1 = weeks[0];
+          const daily = db
+            .prepare(
+              `SELECT COALESCE(SUM(sessions),0) AS sessions,
+                      COALESCE(SUM(completed),0) AS completed,
+                      COALESCE(SUM(answered),0) AS answered
+                 FROM daily_rollup WHERE date BETWEEN ? AND ?`,
+            )
+            .get(w1?.startDate ?? "", w1?.endDate ?? "") as unknown as {
+            sessions: number;
+            completed: number;
+            answered: number;
+          };
+          const sets = db
+            .prepare(
+              `SELECT COUNT(*) AS n FROM sessions
+                WHERE status = 1 AND sheet_type IN (1,2)
+                  AND date(updated_time/1000,'unixepoch','+8 hours') BETWEEN ? AND ?`,
+            )
+            .get(w1?.startDate ?? "", w1?.endDate ?? "") as unknown as { n: number };
+
+          const blueprint = loadActiveBlueprint(db);
+          const today = "2026-10-20";
+          const examDate = blueprint.examDate;
+          const daysLeft =
+            examDate === null
+              ? null
+              : Math.round(
+                  (Date.parse(`${examDate}T00:00:00Z`) -
+                    Date.parse(`${today}T00:00:00Z`)) /
+                    86_400_000,
+                );
+
+          const projA = getProjection(db, { method: "A" });
+          const projB = getProjection(db, { method: "B" });
+
+          const findLine = (module: string, residual?: boolean) =>
+            projA.lines.find(
+              (line) =>
+                line.module === module &&
+                (residual === undefined || line.residual === residual),
+            );
+          const makeLine = (
+            key: string,
+            label: string,
+            module: string,
+            residual?: boolean,
+          ): ScenarioLine => {
+            const line = findLine(module, residual);
+            return {
+              key,
+              label,
+              questionCount: line?.questionCount ?? 0,
+              accuracy: line?.accuracy ?? 0,
+              source:
+                line?.source === "session"
+                  ? "report"
+                  : (line?.source ?? "zero"),
+            };
+          };
+
+          const scenarioLines: ScenarioLine[] = [
+            makeLine("politics", "政治理论", "政治理论"),
+            makeLine("common", "常识判断", "常识判断"),
+            makeLine("verbal", "言语理解与表达", "言语理解与表达"),
+            makeLine("math", "数学运算", "数量关系", true),
+            makeLine("digital", "数字推理", "数字推理"),
+            makeLine("judgment", "判断推理", "判断推理", true),
+            makeLine("science", "科学推理", "科学推理"),
+            makeLine("data", "资料分析", "资料分析"),
+          ];
+
+          const scenario = scoreScenario(scenarioLines);
+          const mathDelta = scenarioDelta(scenarioLines, "math", 0.55);
+          const w1TotalDays =
+            w1 === undefined
+              ? 0
+              : Math.round(
+                  (Date.parse(`${w1.endDate}T00:00:00Z`) -
+                    Date.parse(`${w1.startDate}T00:00:00Z`)) /
+                    86_400_000,
+                ) + 1;
+          const w1Elapsed =
+            w1 === undefined
+              ? 0
+              : Math.round(
+                  (Date.parse(`${today}T00:00:00Z`) -
+                    Date.parse(`${w1.startDate}T00:00:00Z`)) /
+                    86_400_000,
+                ) + 1;
+
+          const pass =
+            weeks.length === 7 &&
+            weeks.reduce((sum, week) => sum + week.targetSets, 0) === 11 &&
+            weeks.every((week) => week.targetQuestions === null) &&
+            w1?.weekNo === 1 &&
+            w1.startDate === "2026-10-15" &&
+            w1.endDate === "2026-10-25" &&
+            w1.targetSets === 1 &&
+            daily.sessions === 1 &&
+            daily.completed === 0 &&
+            daily.answered === 0 &&
+            sets.n === 0 &&
+            w1TotalDays === 11 &&
+            w1Elapsed === 6 &&
+            examDate === "2026-12-06" &&
+            daysLeft === 47 &&
+            near(projA.score, 60.2988, 0.0001) &&
+            near(projB.score, 61.8544, 0.0001) &&
+            near(projB.score - projA.score, 1.5556, 0.0001) &&
+            scenarioLines.length === 8 &&
+            scenario.totalQuestions === 90 &&
+            near(scenario.score, 60.2988, 0.0001) &&
+            near(mathDelta, 1.6066, 0.0001);
+
+          const detail =
+            `plan_weeks ${weeks.length} 周，目标套卷 ${weeks.reduce((s, week) => s + week.targetSets, 0)}，target_questions 全 NULL；` +
+            `W1 ${w1?.startDate}→${w1?.endDate} 已过 ${w1Elapsed}/${w1TotalDays} 天，daily ${daily.sessions}/${daily.completed}/${daily.answered}，套卷 ${sets.n}；` +
+            `考期 ${examDate}，今天 ${today}，倒计时 ${daysLeft} 天；` +
+            `A ${projA.score.toFixed(4)} / B ${projB.score.toFixed(4)} / B-A ${(projB.score - projA.score).toFixed(4)}；` +
+            `模拟 8 行 ${scenario.totalQuestions} 题 = ${scenario.score.toFixed(4)}，数学 55% 差值 ${mathDelta.toFixed(4)}`;
+
+          if (pass) return ok(detail);
+          return fail(detail, "npm run verify -- --only=M4-10");
         }),
     },
   ],
