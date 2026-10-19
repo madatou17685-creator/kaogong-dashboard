@@ -13,13 +13,18 @@
  *        last60 = 最近 60 场练习（默认，与任务书 §1.5 一致）
  *        all    = 全部 125 场练习
  *      练习定义：status=1 AND sheet_type IN (3,151,253,3122)。
- *   4. 「秒/已答」的分母有两种可追溯写法：
+ *   4. 速度分母必须写全名：
  *        - sessionAnswerCount：sessions.answer_count 之和（all125=983）
- *        - timedRecords：answers.time_sec IS NOT NULL 的条数（all125=988）
- *      用户给的 83.8 = 82806/988，因此对外常用 timedRecords；两者都返回，
- *      禁止混用。
- *   5. 逐题 time 的平均（82806/948=87.3）是第三种口径，单独返回，禁止与
- *      秒/卷面题或秒/已答混算。
+ *        - recordsWithTimeField：answers.time_sec IS NOT NULL 的条数（all125=988，
+ *          其中 40 条 time_sec=0，所以不能叫 timedRecords）
+ *        - positiveTimeRecords：answers.time_sec > 0 的条数（all125=948）
+ *      用户给的 83.8 = 82806/988（recordsWithTimeField）；
+ *      secondsPerSessionAnswered = 82806/983 = 84.2；
+ *      secondsPerPositiveRecord = 82806/948 = 87.3。
+ *      三者禁止混用。
+ *   5. 40 条 time_sec=0 与 5 条 answer_status=10 但有耗时的行，是
+ *      sessionAnswerCount 983 与 recordsWithTimeField 988 差异的来源；
+ *      其中 5 条分布在 4 场 choice='' 的异常场次（T1.5 明细）。
  *
  * 本文件只读。
  */
@@ -48,7 +53,7 @@ export interface SessionSpeedRow {
   /** sessions.answer_count（DB 的已答） */
   answered: number;
   /** answers.time_sec IS NOT NULL 的条数（含 time=0） */
-  timedRecords: number;
+  recordsWithTimeField: number;
   /** answers.time_sec > 0 的条数 */
   positiveTimeRecords: number;
   seconds: number;
@@ -62,16 +67,16 @@ export interface SpeedSummary {
   overall: {
     paperQuestions: number;
     sessionAnswerCount: number;
-    timedRecords: number;
+    recordsWithTimeField: number;
     positiveTimeRecords: number;
     seconds: number;
     secondsPerPaperQuestion: number | null;
+    /** 分母 sessions.answer_count（all125=983 → 84.2） */
     secondsPerSessionAnswered: number | null;
-    secondsPerTimedRecord: number | null;
+    /** 分母 time_sec > 0（all125=948 → 87.3） */
+    secondsPerPositiveRecord: number | null;
     medianSec: number | null;
     p90Sec: number | null;
-    /** 第三种口径：仅 time>0 的逐题平均 */
-    meanPositiveTimeSec: number | null;
   };
   modules: ModuleSpeedRow[];
   sessions: SessionSpeedRow[];
@@ -243,7 +248,7 @@ export function getSpeedSummary(
       updatedTime: s.updated_time,
       paperQuestions: s.question_count,
       answered: s.answer_count,
-      timedRecords: timedBySession.get(s.exercise_id) ?? 0,
+      recordsWithTimeField: timedBySession.get(s.exercise_id) ?? 0,
       positiveTimeRecords: times.length,
       seconds: s.elapsed_time,
       medianSec: median(times),
@@ -253,7 +258,10 @@ export function getSpeedSummary(
 
   const paperQuestions = sessions.reduce((sum, s) => sum + s.question_count, 0);
   const sessionAnswerCount = sessions.reduce((sum, s) => sum + s.answer_count, 0);
-  const timedRecords = sessionRows.reduce((sum, s) => sum + s.timedRecords, 0);
+  const recordsWithTimeField = sessionRows.reduce(
+    (sum, s) => sum + s.recordsWithTimeField,
+    0,
+  );
   const positiveTimeRecords = positiveTimes.length;
   const seconds = sessions.reduce((sum, s) => sum + s.elapsed_time, 0);
 
@@ -263,15 +271,14 @@ export function getSpeedSummary(
     overall: {
       paperQuestions,
       sessionAnswerCount,
-      timedRecords,
+      recordsWithTimeField,
       positiveTimeRecords,
       seconds,
       secondsPerPaperQuestion: ratio(seconds, paperQuestions),
       secondsPerSessionAnswered: ratio(seconds, sessionAnswerCount),
-      secondsPerTimedRecord: ratio(seconds, timedRecords),
+      secondsPerPositiveRecord: ratio(seconds, positiveTimeRecords),
       medianSec: median(positiveTimes),
       p90Sec: p90(positiveTimes),
-      meanPositiveTimeSec: ratio(seconds, positiveTimeRecords),
     },
     modules,
     sessions: sessionRows,

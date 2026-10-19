@@ -18,6 +18,7 @@ import {
   getCoverageTree,
   getDailyRollup,
   getDigitalReasoningStats,
+  getHabits,
   getLeafPriority,
   getModuleCoverage,
   getModulePriority,
@@ -809,10 +810,10 @@ export const metricsGroup: CheckGroup = {
             s.sessionCount === 60 &&
             s.overall.paperQuestions === 548 &&
             s.overall.sessionAnswerCount === 488 &&
-            s.overall.timedRecords === 488 &&
+            s.overall.recordsWithTimeField === 488 &&
             s.overall.seconds === 33808 &&
             near(s.overall.secondsPerPaperQuestion, 61.7, 0.1) &&
-            near(s.overall.secondsPerTimedRecord, 69.3, 0.1) &&
+            near(s.overall.secondsPerSessionAnswered, 69.3, 0.1) &&
             s.modules.every((m) => {
               const e = expected.get(m.module);
               return (
@@ -826,7 +827,7 @@ export const metricsGroup: CheckGroup = {
             detail:
               `60 场 / 548 卷面 / 488 有耗时记录 / 33808 秒 / ` +
               `${s.overall.secondsPerPaperQuestion?.toFixed(1)} 秒/卷面 / ` +
-              `${s.overall.secondsPerTimedRecord?.toFixed(1)} 秒/已答; ` +
+              `${s.overall.secondsPerSessionAnswered?.toFixed(1)} 秒/已答; ` +
               s.modules
                 .map((m) => `${m.module}:${m.secondsPerPaperQuestion?.toFixed(1)}`)
                 .join(" | "),
@@ -852,13 +853,12 @@ export const metricsGroup: CheckGroup = {
             s.sessionCount === 125 &&
             s.overall.paperQuestions === 1224 &&
             s.overall.sessionAnswerCount === 983 &&
-            s.overall.timedRecords === 988 &&
+            s.overall.recordsWithTimeField === 988 &&
             s.overall.positiveTimeRecords === 948 &&
             s.overall.seconds === 82806 &&
             near(s.overall.secondsPerPaperQuestion, 67.7, 0.1) &&
-            near(s.overall.secondsPerTimedRecord, 83.8, 0.1) &&
             near(s.overall.secondsPerSessionAnswered, 84.2, 0.1) &&
-            near(s.overall.meanPositiveTimeSec, 87.3, 0.1) &&
+            near(s.overall.secondsPerPositiveRecord, 87.3, 0.1) &&
             s.modules.every((m) => {
               const e = expected.get(m.module);
               return (
@@ -870,10 +870,10 @@ export const metricsGroup: CheckGroup = {
           return {
             ok,
             detail:
-              `125 场 / 1224 卷面 / answer_count=983 / timedRecords=988 / ` +
-              `time>0=948 / 82806 秒 / ` +
-              `${s.overall.secondsPerTimedRecord?.toFixed(1)} 秒每 timedRecord / ` +
-              `${s.overall.meanPositiveTimeSec?.toFixed(1)} 秒每正耗时题; ` +
+              `125 场 / 1224 卷面 / answer_count=983 / recordsWithTimeField=988 / ` +
+              `positiveTimeRecords=948 / 82806 秒 / ` +
+              `${s.overall.secondsPerSessionAnswered?.toFixed(1)} 秒每已答 / ` +
+              `${s.overall.secondsPerPositiveRecord?.toFixed(1)} 秒每正耗时题; ` +
               s.modules
                 .map((m) => `${m.module}:${m.secondsPerPaperQuestion?.toFixed(1)}`)
                 .join(" | "),
@@ -917,6 +917,137 @@ export const metricsGroup: CheckGroup = {
               `moduleMedianAvailable=${s.moduleMedianAvailable}; ` +
               `模块行含 median/p90 字段=${hasMedian}; 说明=${s.moduleMedianNote}`,
             repro: "npm run verify -- --only=M2-24",
+          };
+        }),
+    },
+    {
+      id: "M2-25",
+      name: "P90 算法锁死（last60）",
+      run: () =>
+        withDb((db) => {
+          const s = getSpeedSummary(db, "last60");
+          return {
+            ok:
+              s.overall.positiveTimeRecords === 448 &&
+              s.overall.medianSec !== null &&
+              s.overall.p90Sec !== null &&
+              near(s.overall.medianSec, 53, 1) &&
+              near(s.overall.p90Sec, 141.2, 0.1),
+            detail:
+              `last60 n=${s.overall.positiveTimeRecords} median=${s.overall.medianSec} ` +
+              `P90=${s.overall.p90Sec}（线性插值；nearest-rank 会得到 144）`,
+            repro: "npm run verify -- --only=M2-25",
+          };
+        }),
+    },
+    {
+      id: "M2-26",
+      name: "活跃日 98/57/56（习惯口径）",
+      run: () =>
+        withDb((db) => {
+          const h = getHabits(db, { asOf: "2026-10-19" });
+          return {
+            ok:
+              h.activeDays.any === 98 &&
+              h.activeDays.completed === 57 &&
+              h.activeDays.answered === 56,
+            detail: `有记录 ${h.activeDays.any} / 有完成 ${h.activeDays.completed} / 有作答 ${h.activeDays.answered}`,
+            repro: "npm run verify -- --only=M2-26",
+          };
+        }),
+    },
+    {
+      id: "M2-27",
+      name: "最长连续 6 / 最近作答 182 天前",
+      run: () =>
+        withDb((db) => {
+          const h = getHabits(db, { asOf: "2026-10-19" });
+          return {
+            ok:
+              h.streak.longest === 6 &&
+              h.streak.lastAnsweredDate === "2026-04-20" &&
+              h.streak.daysSinceLastAnswered === 182 &&
+              h.streak.basis === "answered>0",
+            detail:
+              `longest=${h.streak.longest} current=${h.streak.current} ` +
+              `last=${h.streak.lastAnsweredDate} daysSince=${h.streak.daysSinceLastAnswered} ` +
+              `basis=${h.streak.basis}`,
+            repro: "npm run verify -- --only=M2-27",
+          };
+        }),
+    },
+    {
+      id: "M2-28",
+      name: "断档 326 / 400 并存",
+      run: () =>
+        withDb((db) => {
+          const h = getHabits(db, { asOf: "2026-10-19" });
+          const a = h.gaps.anyRecord;
+          const b = h.gaps.answeredDay;
+          return {
+            ok:
+              a?.days === 326 &&
+              a.from === "2023-02-09" &&
+              a.to === "2024-01-01" &&
+              b?.days === 400 &&
+              b.from === "2024-10-15" &&
+              b.to === "2025-11-19",
+            detail:
+              `any=${a?.from}→${a?.to} ${a?.days} 天; ` +
+              `answered=${b?.from}→${b?.to} ${b?.days} 天`,
+            repro: "npm run verify -- --only=M2-28",
+          };
+        }),
+    },
+    {
+      id: "M2-29",
+      name: "完成率 40.3 / 未完成 59.7 / 弃卷 59.5",
+      run: () =>
+        withDb((db) => {
+          const h = getHabits(db, { asOf: "2026-10-19" });
+          const c = h.completion;
+          return {
+            ok:
+              c.total === 375 &&
+              c.completed === 151 &&
+              c.uncompleted === 224 &&
+              c.abandoned === 223 &&
+              near(c.completionRate, 151 / 375, 0.0001) &&
+              near(c.uncompletedRate, 224 / 375, 0.0001) &&
+              near(c.abandonmentRate, 223 / 375, 0.0001),
+            detail:
+              `${c.completed}/${c.total}=${(c.completionRate * 100).toFixed(1)}%; ` +
+              `未完成 ${c.uncompleted}=${(c.uncompletedRate * 100).toFixed(1)}%; ` +
+              `弃卷 ${c.abandoned}=${(c.abandonmentRate * 100).toFixed(1)}%`,
+            repro: "npm run verify -- --only=M2-29",
+          };
+        }),
+    },
+    {
+      id: "M2-30",
+      name: "时段峰值 17:51 / 19:32 / 00:28",
+      run: () =>
+        withDb((db) => {
+          const h = getHabits(db, { asOf: "2026-10-19" });
+          const p = h.timeOfDayPeaks;
+          const expected = [
+            [17, 51],
+            [19, 32],
+            [0, 28],
+          ] as const;
+          const ok =
+            h.timeOfDay.length === 24 &&
+            p.length === 3 &&
+            p.every(
+              (x, i) =>
+                x.hour === expected[i]?.[0] && x.count === expected[i]?.[1],
+            );
+          return {
+            ok,
+            detail: p
+              .map((x) => `${String(x.hour).padStart(2, "0")}:${x.count}`)
+              .join(" / "),
+            repro: "npm run verify -- --only=M2-30",
           };
         }),
     },

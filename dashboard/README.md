@@ -17,10 +17,10 @@ npm run sync -- --incremental            # 日常增量（推荐，5 分钟一�
 npm run sync -- --rollup                 # 全量重算 daily_rollup（手动修复入口）
 npm run sync -- --status                 # 查看同步现状
 npm run typecheck                        # 只查 packages/* + collector + scripts
-npm run verify                           # 数据基线校验（87 条）
+npm run verify                           # 数据基线校验（93 条）
 npm run verify -- --only=RPT             # 只跑报告组
 npm run verify -- --only=RPT-03          # 只跑单条
-npm run verify -- --only='!RTY'          # 排除重试组（82 条）
+npm run verify -- --only='!RTY'          # 排除重试组（88 条）
 node --experimental-strip-types scripts/verify.ts --json   # 机器可读（stdout 仅一行 JSON）
 npm run build                            # 构建 web
 ```
@@ -75,8 +75,8 @@ npm run sync -- --status --json     # 单行 JSON（stdout 无符号、无日志
 | `ERR` | 错题清单（wrong_questions） | 4 |
 | `INV` | 增量收敛不变量 | 5 |
 | `RTY` | 重试策略（本地 mock） | 5 |
-| `M2` | 指标层（日汇总 / 覆盖 / ROI / 折算分 / 速度） | 24 |
-| | **合计** | **87** |
+| `M2` | 指标层（日汇总 / 覆盖 / ROI / 折算分 / 速度 / 习惯） | 30 |
+| | **合计** | **93** |
 
 `--only` 规则：**排除优先于包含**；支持组前缀（`RPT`）与精确 id（`RPT-03`）两级匹配。
 

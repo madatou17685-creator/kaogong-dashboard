@@ -464,13 +464,50 @@ ROI     = gap × effective_q(module) × share / (1 + ln(1+unans))
 |---|---|---:|
 | `paperQuestions` | Σ sessions.question_count | 1,224 |
 | `sessionAnswerCount` | Σ sessions.answer_count | 983 |
-| `timedRecords` | `answers.time_sec IS NOT NULL` | 988 |
+| `recordsWithTimeField` | `answers.time_sec IS NOT NULL` | 988 |
 | `positiveTimeRecords` | `answers.time_sec > 0` | 948 |
 
-- 用户口径的「83.8 秒/已答」= 82,806 / **988**（timedRecords）。
-- `84.2` = 82,806 / 983（sessionAnswerCount）。
-- `87.3` = 82,806 / 948（逐题平均，第三种口径，只用于分布描述）。
-- last60：548 卷面 / 488 timedRecords / 33,808 秒 / 61.7 秒每卷面 / 69.3 秒每 timedRecord。
-- all125 整体中位数/P90 = **58 / 164**（948 条 time>0，线性插值）。
+- **禁止**把 `recordsWithTimeField` 叫 `timedRecords`：988 里有 40 条
+  `time_sec=0`（点了没选/整场无计时），真正有耗时的只有 948 条。
+- `84.2` = 82,806 / 983（`secondsPerSessionAnswered`，分母是 sessions.answer_count）。
+- `87.3` = 82,806 / 948（`secondsPerPositiveRecord`，分母是 time_sec>0）。
+- 983 与 988 差 5 条：4 场 `choice=''` 的异常场次里，有 5 条
+  `answer_status=10` 但 `time_sec>0`；明细见 T1.5。
+- last60：548 卷面 / 488 recordsWithTimeField / 33,808 秒 /
+  61.7 秒每卷面 / 69.3 秒每已答。
+- all125 整体中位数/P90 = **58 / 164**（948 条 time>0）。
 
-代码：`packages/db/src/queries/speed.ts`；断言：`M2-21` ~ `M2-24`。
+**P90 算法写死为线性插值**：
+
+```
+idx = (n - 1) * 0.9
+lo = floor(idx), hi = ceil(idx)
+P90 = v[lo] + (v[hi] - v[lo]) * (idx - lo)
+```
+
+与 Excel `PERCENTILE.INC` / numpy 默认一致。last60 的 P90 = **141.2**；
+nearest-rank 会得到 144，M2-25 专门锁死这一点。中位数用同一函数（p=0.5），
+两种算法在 n=948/448 下同值，但注释必须说明。
+
+代码：`packages/db/src/queries/speed.ts`；断言：`M2-21` ~ `M2-25`。
+
+---
+
+## D23. 习惯指标：streak 用 answered>0，断档保留两条
+
+**决定**：
+
+1. 活跃日三口径：98 有记录 / 57 有完成 / 56 有作答。任务书 baseline 的 98
+   只表示「有任意记录」，不能单独叫「学习天数」。
+2. streak 严格按 `answered > 0`，即 56 天口径；当前连续只从 asOf 或 asOf-1
+   向前算。最长连续 = **6 天**（2026-03-06 → 2026-03-11）。
+3. 断档保留两条，UI 必须分标签：
+   - any-record：**326 天**（2023-02-09 → 2024-01-01）
+   - answered-day：**400 天**（2024-10-15 → 2025-11-19）
+4. 完成率 = completed / 375；未完成 = 224 / 375；弃卷 = `status=0` 且
+   `updated_time` 距 asOf > 7 天 = 223 / 375。未完成不等于弃卷。
+5. 时段统计用 `sessions.updated_time` 的 Asia/Shanghai 小时；
+   峰值 17:51 / 19:32 / 00:28。
+6. `asOf` 可注入：verify 固定 2026-10-19，保证「182 天」可复现；UI 默认今天。
+
+代码：`packages/db/src/queries/habits.ts`；断言：`M2-26` ~ `M2-30`。
