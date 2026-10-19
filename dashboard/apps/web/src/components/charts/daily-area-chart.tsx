@@ -35,6 +35,12 @@ export interface DailyAreaChartProps {
   data: readonly DailyAreaPoint[];
   height?: number;
   ariaLabel?: string;
+  /**
+   * 横轴标签格式：
+   *   - "md"：MM-DD（区间 ≤ 90 天，年份可由窗口说明推断）
+   *   - "ym"：YY/MM（全部区间跨 5 年，只写 MM-DD 无法判断年份）
+   */
+  xFormat?: "md" | "ym";
 }
 
 const AXIS_TICK = { fill: "var(--subtle)", fontSize: 11 } as const;
@@ -50,6 +56,19 @@ function tickDates(dates: readonly string[]): string[] {
   }
   const last = dates[dates.length - 1];
   if (last && out[out.length - 1] !== last) out.push(last);
+  return out;
+}
+
+/** 全部区间的刻度只保留「该月第一次出现」，避免同月重复 */
+function monthlyTicks(dates: readonly string[]): string[] {
+  const seen = new Set<string>();
+  const out: string[] = [];
+  for (const date of dates) {
+    const month = date.slice(0, 7);
+    if (seen.has(month)) continue;
+    seen.add(month);
+    out.push(date);
+  }
   return out;
 }
 
@@ -78,8 +97,11 @@ export function DailyAreaChart({
   data,
   height = 260,
   ariaLabel,
+  xFormat = "md",
 }: DailyAreaChartProps) {
   const dates = data.map((d) => d.date);
+  const ticks =
+    xFormat === "ym" ? monthlyTicks(dates) : tickDates(dates);
 
   return (
     <div
@@ -103,12 +125,18 @@ export function DailyAreaChart({
 
           <XAxis
             dataKey="date"
-            ticks={tickDates(dates)}
-            tickFormatter={(value) => String(value).slice(5)}
+            ticks={ticks}
+            tickFormatter={(value) => {
+              const text = String(value);
+              return xFormat === "ym"
+                ? `${text.slice(2, 4)}/${text.slice(5, 7)}`
+                : text.slice(5);
+            }}
             tick={AXIS_TICK}
             tickLine={false}
             axisLine={{ stroke: GRID_STROKE }}
-            minTickGap={16}
+            interval="preserveStartEnd"
+            minTickGap={24}
           />
 
           <YAxis

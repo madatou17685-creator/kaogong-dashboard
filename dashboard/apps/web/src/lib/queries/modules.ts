@@ -1,0 +1,141 @@
+import "server-only";
+
+import type { DatabaseSync } from "node:sqlite";
+import {
+  getLeafPriority,
+  getModulePriority,
+  getSpeedSummary,
+  KEYPOINT_PAGE_SIZE,
+  parseKeypointListParams,
+  paginateKeypoints,
+  sortKeypointRows,
+} from "@kg/db";
+import type {
+  KeypointListParams,
+  KeypointPriorityRow,
+  ModulePriorityRow,
+  SortDir,
+} from "@kg/db";
+import type { TreemapDatum } from "@/components/charts/module-treemap";
+import { REPORT_MODULE_ORDER } from "@kg/db";
+
+export interface ModuleCardData {
+  module: string;
+  n: number;
+  q: number;
+  /** 作答正确率 correct/answer_count（报告口径） */
+  accuracy: number | null;
+  target: number;
+  /** 缺口 = max(0, target − 收缩正确率)，与 ROI 同源（D21） */
+  gap: number;
+  coverage: number | null;
+  /** 秒/卷面题（last60 均值） */
+  secondsPerPaperQuestion: number | null;
+  /** 单场卷面得分率 correct/question_count（last60） */
+  paperScoreRate: number | null;
+  /** 该模块 last60 的卷面题量 */
+  speedPaperQuestions: number;
+  roi: number;
+  /** 该模块是否在报告树里 */
+  present: boolean;
+}
+
+export interface ModulesPageData {
+  cards: ModuleCardData[];
+  treemap: TreemapDatum[];
+  leaves: KeypointPriorityRow[];
+  pageRows: KeypointPriorityRow[];
+  params: KeypointListParams;
+  totalPages: number;
+  lowSampleCount: number;
+  hasSnapshot: boolean;
+}
+
+const REQUESTED_ORDER = REPORT_MODULE_ORDER;
+
+/**
+ * 模块与考点页取数（T4.3）。
+ *
+ * 卡片顺序固定为报告大纲顺序（政治→资料），不按 ROI 排：
+ * 卡片是「掌握度面板」，顺序变化会让每周对比失去参照。
+ */
+export function readModules(
+  db: DatabaseSync,
+  rawParams: {
+    sort?: string | string[];
+    dir?: string | string[];
+    page?: string | string[];
+  },
+): ModulesPageData {
+  const parsed = parseKeypointListParams(rawParams);
+  const leaves = getLeafPriority(db);
+
+  const sorted = sortKeypointRows(leaves, parsed.sort, parsed.dir as SortDir);
+  const paginated = paginateKeypoints(sorted, parsed.page, KEYPOINT_PAGE_SIZE);
+
+  const priority: ModulePriorityRow[] = getModulePriority(db);
+  const byModule = new Map(priority.map((row) => [row.module, row]));
+
+  const speed = getSpeedSummary(db, "last60");
+  const speedByModule = new Map(speed.modules.map((row) => [row.module, row]));
+
+  const cards: ModuleCardData[] = REQUESTED_ORDER.map((module) => {
+    const report = byModule.get(module);
+    const fast = speedByModule.get(module);
+    if (!report || report.missing) {
+      return {
+        module,
+        n: 0,
+        q: 0,
+        accuracy: null,
+        target: 0,
+        gap: 0,
+        coverage: null,
+        secondsPerPaperQuestion: fast?.secondsPerPaperQuestion ?? null,
+        paperScoreRate: fast?.paperScoreRate ?? null,
+        speedPaperQuestions: fast?.paperQuestions ?? 0,
+        roi: 0,
+        present: false,
+      };
+    }
+    return {
+      module,
+      n: report.n,
+      q: report.q,
+      accuracy: report.rawAccuracy,
+      target: report.target,
+      gap: report.gap,
+      coverage: report.coverage,
+      secondsPerPaperQuestion: fast?.secondsPerPaperQuestion ?? null,
+      paperScoreRate: fast?.paperScoreRate ?? null,
+      speedPaperQuestions: fast?.paperQuestions ?? 0,
+      roi: report.roi,
+      present: true,
+    };
+  });
+
+  // Treemap 只取 depth=0 六模块；面积用大纲题库量 q。
+  const treemap: TreemapDatum[] = cards
+    .filter((card) => card.present)
+    .map((card) => ({
+      name: card.module,
+      questionCount: card.q,
+      coverage: card.coverage,
+      gap: card.gap,
+    }));
+
+  return {
+    cards,
+    treemap,
+    leaves,
+    pageRows: paginated.rows,
+    params: { ...parsed, page: paginated.page },
+    totalPages: paginated.totalPages,
+    lowSampleCount: leaves.filter((row) => row.lowSample).length,
+    hasSnapshot: cards.some((card) => card.present),
+  };
+}
+
+export type ModulesResult =
+  | { ok: true; data: ModulesPageData }
+  | { ok: false; detail: string };

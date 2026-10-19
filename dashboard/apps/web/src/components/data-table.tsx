@@ -27,6 +27,10 @@ export interface DataTableProps<T> {
   empty?: ReactNode;
   caption?: string;
   className?: string;
+  /** 追加到每个 <tr> 的类名（例：整行点击需要 "relative"） */
+  rowClassName?: string;
+  /** 表格最小宽度类；窄屏列少的表可以调小 */
+  minWidthClassName?: string;
 }
 
 const ALIGN_CLASS = {
@@ -53,6 +57,8 @@ export function DataTable<T>({
   empty,
   caption,
   className,
+  rowClassName,
+  minWidthClassName = "min-w-[560px]",
 }: DataTableProps<T>) {
   const pageSizeSafe = Math.max(1, pageSize);
   const totalPages = Math.max(1, Math.ceil(total / pageSizeSafe));
@@ -61,7 +67,12 @@ export function DataTable<T>({
   return (
     <div className={cn("w-full", className)}>
       <div className="w-full overflow-x-auto">
-        <table className="w-full min-w-[560px] border-collapse text-sm">
+        <table
+          className={cn(
+            "w-full border-collapse text-sm",
+            minWidthClassName,
+          )}
+        >
           {caption ? <caption className="sr-only">{caption}</caption> : null}
           <thead className="bg-surface-2">
             <tr>
@@ -125,7 +136,10 @@ export function DataTable<T>({
               rows.map((row) => (
                 <tr
                   key={rowKey(row)}
-                  className="border-b border-line last:border-0"
+                  className={cn(
+                    "border-b border-line last:border-0",
+                    rowClassName,
+                  )}
                 >
                   {columns.map((column) => (
                     <td

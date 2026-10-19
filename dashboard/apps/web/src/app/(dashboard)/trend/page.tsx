@@ -234,6 +234,7 @@ async function TrendContent({
             <DailyAreaChart
               data={data.daily}
               height={260}
+              xFormat={data.range === "all" ? "ym" : "md"}
               ariaLabel={`${rangeLabel}日题量与正确率面积图，${window.start} 至 ${window.end}`}
             />
             <p className="mt-2 text-xs leading-5 text-subtle">

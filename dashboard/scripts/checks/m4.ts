@@ -16,6 +16,8 @@ import {
   getRecentSessions,
   getTopRoi,
   getWrongDebt,
+  getModulePriority,
+  getSpeedSummary,
   getCoverageTotals,
   getLatestSnapshot,
   getProjection,
@@ -333,7 +335,7 @@ export const m4Group: CheckGroup = {
     },
     {
       id: "M4-08",
-      name: "模块表排序白名单 + 抽屉同模块 Top3 + 错题前缀",
+      name: "模块卡数字 + 排序白名单 + 同模块 Top3 + 错题前缀",
       run: () =>
         withDb((db) => {
           const params = parseKeypointListParams({
@@ -346,6 +348,44 @@ export const m4Group: CheckGroup = {
             dir: "sideways",
             page: "-3",
           });
+          // 6 张模块卡：作答正确率 / 目标 / 覆盖 / 秒/卷面题 / ROI
+          const expectedModules: Record<
+            string,
+            { acc: number; target: number; cov: number; sec: number; roi: number }
+          > = {
+            政治理论: { acc: 50.98, target: 65, cov: 2.2, sec: 42.7, roi: 0.1053 },
+            常识判断: { acc: 47.79, target: 65, cov: 3.19, sec: 33.5, roi: 0.1178 },
+            言语理解与表达: { acc: 75.0, target: 82, cov: 7.83, sec: 62.4, roi: 0.1157 },
+            数量关系: { acc: 40.54, target: 65, cov: 2.55, sec: 111.7, roi: 0.2271 },
+            判断推理: { acc: 76.97, target: 75, cov: 7.49, sec: 55.0, roi: 0 },
+            资料分析: { acc: 80.74, target: 88, cov: 6.14, sec: 65.2, roi: 0.1915 },
+          };
+          const modules = getModulePriority(db);
+          const speed = getSpeedSummary(db, "last60");
+          const speedByName = new Map(speed.modules.map((m) => [m.module, m]));
+          const moduleRows: Array<[string, boolean, string]> = Object.entries(
+            expectedModules,
+          ).map(([name, want]) => {
+            const got = modules.find((m) => m.module === name);
+            const fast = speedByName.get(name);
+            const acc = (got?.rawAccuracy ?? 0) * 100;
+            const cov = (got?.coverage ?? 0) * 100;
+            const sec = fast?.secondsPerPaperQuestion ?? 0;
+            const ok =
+              got !== undefined &&
+              near(acc, want.acc, 0.02) &&
+              (got.target * 100) === want.target &&
+              near(cov, want.cov, 0.02) &&
+              near(sec, want.sec, 0.1) &&
+              near(got.roi, want.roi, 0.0001);
+            return [
+              name,
+              ok,
+              `${acc.toFixed(2)}%/${got ? got.target * 100 : "-"}%/覆盖${cov.toFixed(2)}%/${sec.toFixed(1)}s/ROI${(got?.roi ?? 0).toFixed(4)}`,
+            ];
+          });
+          const modulesOk = moduleRows.every(([, ok]) => ok);
+
           const rows = getLeafPriority(db);
           const self = rows[0];
           if (!self) return fail("叶子考点为空", "npm run sync -- --report-snapshot");
@@ -361,6 +401,7 @@ export const m4Group: CheckGroup = {
           const expectedWrong = 9;
 
           const pass =
+            modulesOk &&
             params.sort === "accuracy" &&
             params.dir === "asc" &&
             params.page === 2 &&
@@ -372,7 +413,7 @@ export const m4Group: CheckGroup = {
             siblingOk &&
             wrongTotal === expectedWrong;
 
-          const detail = `白名单 accuracy/asc/2 ✓；非法 → ${badParams.sort}/${badParams.dir}/${badParams.page} fallback=${badParams.fallback}；同模块 Top3 ${siblings.map((s) => s.name).join("/")}；${self.name} 相关错题 ${wrongTotal}`;
+          const detail = `模块卡 ${moduleRows.map(([n, ok, v]) => `${n}${ok ? "✓" : "✗"}(${v})`).join("；")}；白名单 accuracy/asc/2 ✓；非法 → ${badParams.sort}/${badParams.dir}/${badParams.page} fallback=${badParams.fallback}；同模块 Top3 ${siblings.map((s) => s.name).join("/")}；${self.name} 相关错题 ${wrongTotal}`;
           if (pass) return ok(detail);
           return fail(detail, "npm run verify -- --only=M4-08");
         }),
