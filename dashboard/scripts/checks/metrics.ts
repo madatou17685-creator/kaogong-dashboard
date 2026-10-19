@@ -22,6 +22,7 @@ import {
   getModuleCoverage,
   getModulePriority,
   getProjection,
+  getSpeedSummary,
   getTopRoi,
   loadActiveBlueprint,
 } from "../../packages/db/src/index.ts";
@@ -787,6 +788,135 @@ export const metricsGroup: CheckGroup = {
               `B sources report/session/zero=${b.sourceCounts.report}/${b.sourceCounts.session}/${b.sourceCounts.zero}; ` +
               `科推 60% Δ=${delta.toFixed(4)} → ${c.score.toFixed(4)}`,
             repro: "npm run verify -- --only=M2-20",
+          };
+        }),
+    },
+    {
+      id: "M2-21",
+      name: "last60 模块均值（秒/卷面题）",
+      run: () =>
+        withDb((db) => {
+          const s = getSpeedSummary(db, "last60");
+          const expected = new Map<string, number>([
+            ["政治理论", 42.7],
+            ["常识判断", 33.5],
+            ["言语理解与表达", 62.4],
+            ["数量关系", 111.7],
+            ["判断推理", 55.0],
+            ["资料分析", 65.2],
+          ]);
+          const ok =
+            s.sessionCount === 60 &&
+            s.overall.paperQuestions === 548 &&
+            s.overall.sessionAnswerCount === 488 &&
+            s.overall.timedRecords === 488 &&
+            s.overall.seconds === 33808 &&
+            near(s.overall.secondsPerPaperQuestion, 61.7, 0.1) &&
+            near(s.overall.secondsPerTimedRecord, 69.3, 0.1) &&
+            s.modules.every((m) => {
+              const e = expected.get(m.module);
+              return (
+                e !== undefined &&
+                m.secondsPerPaperQuestion !== null &&
+                near(m.secondsPerPaperQuestion, e, 0.1)
+              );
+            });
+          return {
+            ok,
+            detail:
+              `60 场 / 548 卷面 / 488 有耗时记录 / 33808 秒 / ` +
+              `${s.overall.secondsPerPaperQuestion?.toFixed(1)} 秒/卷面 / ` +
+              `${s.overall.secondsPerTimedRecord?.toFixed(1)} 秒/已答; ` +
+              s.modules
+                .map((m) => `${m.module}:${m.secondsPerPaperQuestion?.toFixed(1)}`)
+                .join(" | "),
+            repro: "npm run verify -- --only=M2-21",
+          };
+        }),
+    },
+    {
+      id: "M2-22",
+      name: "all125 模块均值 + 988 口径",
+      run: () =>
+        withDb((db) => {
+          const s = getSpeedSummary(db, "all");
+          const expected = new Map<string, number>([
+            ["政治理论", 42.7],
+            ["常识判断", 34.2],
+            ["言语理解与表达", 65.8],
+            ["数量关系", 81.8],
+            ["判断推理", 57.8],
+            ["资料分析", 112.7],
+          ]);
+          const ok =
+            s.sessionCount === 125 &&
+            s.overall.paperQuestions === 1224 &&
+            s.overall.sessionAnswerCount === 983 &&
+            s.overall.timedRecords === 988 &&
+            s.overall.positiveTimeRecords === 948 &&
+            s.overall.seconds === 82806 &&
+            near(s.overall.secondsPerPaperQuestion, 67.7, 0.1) &&
+            near(s.overall.secondsPerTimedRecord, 83.8, 0.1) &&
+            near(s.overall.secondsPerSessionAnswered, 84.2, 0.1) &&
+            near(s.overall.meanPositiveTimeSec, 87.3, 0.1) &&
+            s.modules.every((m) => {
+              const e = expected.get(m.module);
+              return (
+                e !== undefined &&
+                m.secondsPerPaperQuestion !== null &&
+                near(m.secondsPerPaperQuestion, e, 0.1)
+              );
+            });
+          return {
+            ok,
+            detail:
+              `125 场 / 1224 卷面 / answer_count=983 / timedRecords=988 / ` +
+              `time>0=948 / 82806 秒 / ` +
+              `${s.overall.secondsPerTimedRecord?.toFixed(1)} 秒每 timedRecord / ` +
+              `${s.overall.meanPositiveTimeSec?.toFixed(1)} 秒每正耗时题; ` +
+              s.modules
+                .map((m) => `${m.module}:${m.secondsPerPaperQuestion?.toFixed(1)}`)
+                .join(" | "),
+            repro: "npm run verify -- --only=M2-22",
+          };
+        }),
+    },
+    {
+      id: "M2-23",
+      name: "整体中位数 / P90（948 条）",
+      run: () =>
+        withDb((db) => {
+          const s = getSpeedSummary(db, "all");
+          return {
+            ok:
+              s.overall.positiveTimeRecords === 948 &&
+              s.overall.medianSec !== null &&
+              s.overall.p90Sec !== null &&
+              near(s.overall.medianSec, 58, 1) &&
+              near(s.overall.p90Sec, 164, 1),
+            detail:
+              `n=${s.overall.positiveTimeRecords} median=${s.overall.medianSec} ` +
+              `P90=${s.overall.p90Sec}（线性插值，time>0）`,
+            repro: "npm run verify -- --only=M2-23",
+          };
+        }),
+    },
+    {
+      id: "M2-24",
+      name: "模块级中位数/P90 不可用",
+      run: () =>
+        withDb((db) => {
+          const s = getSpeedSummary(db, "all");
+          const hasMedian = s.modules.some((m) => {
+            const raw = m as unknown as Record<string, unknown>;
+            return "median" in raw || "medianSec" in raw || "p90" in raw;
+          });
+          return {
+            ok: s.moduleMedianAvailable === false && !hasMedian,
+            detail:
+              `moduleMedianAvailable=${s.moduleMedianAvailable}; ` +
+              `模块行含 median/p90 字段=${hasMedian}; 说明=${s.moduleMedianNote}`,
+            repro: "npm run verify -- --only=M2-24",
           };
         }),
     },

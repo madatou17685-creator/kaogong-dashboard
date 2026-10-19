@@ -439,3 +439,38 @@ ROI     = gap × effective_q(module) × share / (1 + ln(1+unans))
 已删除，改为「Top10 稳定 + 判断整体 ROI=0」。
 
 代码：`packages/db/src/queries/priority.ts`；断言：`M2-11` ~ `M2-13`、`M2-19`。
+
+---
+
+## D22. 速度指标：模块只给均值，中位数/P90 只给整体与单场
+
+**事实**：`answers` 表字段为
+`session_id | question_id | question_index | choice | correct | answer_status | time_sec | flag`，
+**没有 module / keypoint_id**；`session_keypoints` 只有模块级聚合，没有题 id。
+因此「按模块的中位数」算不出来。
+
+**决定**：
+
+1. 模块级只输出**均值**：`Σ keypoint.time_sec / Σ keypoint.question_count`，
+   分母是**卷面题量**，不是已答。UI 标注「均值」。
+2. 中位数/P90 只输出**整体**与**单场**，且只对 `answers.time_sec > 0`。
+3. 窗口：
+   - `last60`：最近 60 场练习（默认，任务书 §1.5）
+   - `all`：全部 125 场练习
+   练习定义：`status=1 AND sheet_type IN (3,151,253,3122)`。
+4. 速度分母有四种，禁止混用：
+
+| 字段 | 计算 | all125 |
+|---|---|---:|
+| `paperQuestions` | Σ sessions.question_count | 1,224 |
+| `sessionAnswerCount` | Σ sessions.answer_count | 983 |
+| `timedRecords` | `answers.time_sec IS NOT NULL` | 988 |
+| `positiveTimeRecords` | `answers.time_sec > 0` | 948 |
+
+- 用户口径的「83.8 秒/已答」= 82,806 / **988**（timedRecords）。
+- `84.2` = 82,806 / 983（sessionAnswerCount）。
+- `87.3` = 82,806 / 948（逐题平均，第三种口径，只用于分布描述）。
+- last60：548 卷面 / 488 timedRecords / 33,808 秒 / 61.7 秒每卷面 / 69.3 秒每 timedRecord。
+- all125 整体中位数/P90 = **58 / 164**（948 条 time>0，线性插值）。
+
+代码：`packages/db/src/queries/speed.ts`；断言：`M2-21` ~ `M2-24`。
