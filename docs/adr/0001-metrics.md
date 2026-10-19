@@ -647,3 +647,35 @@ dataAsOf = MAX(sync_runs.finished_at)
 `apps/web/src/components/topbar-meta.tsx` 只消费 `dataAsOf`。
 **断言**：M4-02 锁「本周题量按今天算」；D27 的 SQL 形态由 M4 组人工复核 + 本 ADR 约束
 （本组保持 8 条，不因口径修正扩编）。
+
+---
+
+## D28. 错题聚类用多标签叶子标签，不用 `leaf_name`
+
+**事实（2026-10-20，T4.7）**：
+
+- `wrong_questions.leaf_name` 是 D16 的 canonical 展示路径（每题一条），
+  按它分组求和 = **849**，但「对应关系-前后呼应」只有 **27**。
+- 粉笔错题树的节点是多标签：接口叶子 `827846` 的 `questionIds` 有 **82** 道；
+  这 82 道里有 55 道在 canonical 路径上被更深/更靠前的叶子抢走。
+- 错题树共 306 个节点 / **3,451** 条成员；其中 `is_leaf=1` 的成员 **1,217** 条，
+  覆盖 **798** 道唯一题；另有 **51** 道只挂在非叶子父节点（不进入 Top 聚类）。
+- 全部标签（含父节点）覆盖 849 道唯一题；聚类 Top10 合计 **399** 次。
+
+**决定**：
+
+1. `wrong_questions` 仍是负债/模块分布的唯一口径：活跃 849、模块分布 7 类求和 849。
+2. 新增 `wrong_question_tags(question_id, keypoint_id, module, name, path, depth, is_leaf)`，
+   由 `syncErrors` 在同一事务里全量替换（3,451 条）。
+3. Top 错题聚类只取 `is_leaf=1`，按 `COUNT(DISTINCT question_id)` 计数；
+   **不得**把聚类 `n` 相加当负债总数，也不得用 `leaf_name` 分组冒充 82。
+4. UI 必须分开写：
+   - 模块分布：「7 类，合计 849 道唯一题」；
+   - 聚类：「多标签叶子，合计 1,217 次 / 798 道唯一题；另有 51 道只挂父节点，
+     标签表整体覆盖 849 道；不可相加当负债总数」。
+5. `leaf_name` 继续只作展示，不参与任何聚类/负债统计。
+
+**代码**：`packages/db/src/repo/errors.ts`（`flattenWrongTags` / `replaceWrongTags`）、
+`packages/db/src/queries/errors.ts`（`getWrongClusters` / `getWrongTagStats`）、
+`apps/collector/src/syncErrors.ts`。
+**断言**：M4-09 锁 3,451 / 1,217 / 798 / 51 / Top1=82 / canonical 和 849。

@@ -226,3 +226,132 @@ export function getWrongDebt(
     },
   };
 }
+
+// ---------------------------------------------------------------------------
+// T4.7 多标签聚类
+// ---------------------------------------------------------------------------
+
+/**
+ * 错题树标签表统计。
+ *
+ * 实测（2026-10-20，849 道活跃错题）：
+ *   - allRows = 3,451（全部节点成员）
+ *   - leafRows = 1,217（is_leaf=1 的成员）
+ *   - leafNodes = 187（有活跃成员的实际叶子节点）
+ *   - taggedQuestions = 849（全部标签覆盖）
+ *   - leafTaggedQuestions = 798（只被叶子标签覆盖）
+ *   - parentOnlyQuestions = 51（只挂在非叶子父节点，不进入 Top 聚类）
+ *
+ * 聚类是**多标签**：同一题可进多个叶子，leafRows > leafTaggedQuestions 是正常的。
+ * 负债总数只能读 wrong_questions，不能读这里。
+ */
+export interface WrongTagStats {
+  allRows: number;
+  leafRows: number;
+  leafNodes: number;
+  taggedQuestions: number;
+  leafTaggedQuestions: number;
+  /** taggedQuestions − leafTaggedQuestions：只在父节点出现、不进入聚类 */
+  parentOnlyQuestions: number;
+}
+
+export function getWrongTagStats(db: DatabaseSync): WrongTagStats {
+  const row = db
+    .prepare(
+      `SELECT COUNT(*) AS allRows,
+              COALESCE(SUM(CASE WHEN t.is_leaf = 1 THEN 1 ELSE 0 END), 0) AS leafRows,
+              COUNT(DISTINCT CASE WHEN t.is_leaf = 1 THEN t.keypoint_id END) AS leafNodes,
+              COUNT(DISTINCT t.question_id) AS taggedQuestions,
+              COUNT(DISTINCT CASE WHEN t.is_leaf = 1 THEN t.question_id END) AS leafTaggedQuestions
+         FROM wrong_question_tags t
+         JOIN wrong_questions w
+           ON w.question_id = t.question_id
+          AND w.cleared_at IS NULL`,
+    )
+    .get() as unknown as {
+    allRows: number;
+    leafRows: number;
+    leafNodes: number;
+    taggedQuestions: number;
+    leafTaggedQuestions: number;
+  };
+
+  const taggedQuestions = Number(row.taggedQuestions);
+  const leafTaggedQuestions = Number(row.leafTaggedQuestions);
+
+  return {
+    allRows: Number(row.allRows),
+    leafRows: Number(row.leafRows),
+    leafNodes: Number(row.leafNodes),
+    taggedQuestions,
+    leafTaggedQuestions,
+    parentOnlyQuestions: Math.max(0, taggedQuestions - leafTaggedQuestions),
+  };
+}
+
+export interface WrongClusterRow {
+  keypointId: number;
+  leafName: string;
+  path: string;
+  module: string;
+  /** 该叶子标签下的唯一活跃错题数 */
+  n: number;
+  /** n / 活跃错题总数；多标签可重复，不能加总当负债总数 */
+  share: number;
+}
+
+/**
+ * Top 错题聚类（多标签叶子口径）。
+ *
+ * 为什么不用 wrong_questions.leaf_name：
+ *   leaf_name 是每题一条 canonical 路径（D16，仅展示）。实测
+ *   「对应关系-前后呼应」canonical 只有 27 道，而接口叶子 827846 有 82 道；
+ *   任务书要求 82 可定位，所以必须读 wrong_question_tags。
+ *
+ * 为什么不能 SUM(n)：
+ *   一题可同时属于多个叶子；实测 243 个叶子合计 1,217 次成员、
+ *   覆盖 849 道唯一题。n 相加不是负债总数 849。
+ *
+ * 排序：n DESC, name ASC, keypoint_id ASC，保证同数稳定。
+ */
+export function getWrongClusters(
+  db: DatabaseSync,
+  limit: number = 10,
+): WrongClusterRow[] {
+  const rows = db
+    .prepare(
+      `WITH active AS (
+         SELECT question_id FROM wrong_questions WHERE cleared_at IS NULL
+       )
+       SELECT t.keypoint_id AS keypointId,
+              t.name AS leafName,
+              t.path AS path,
+              t.module AS module,
+              COUNT(DISTINCT t.question_id) AS n,
+              COUNT(DISTINCT t.question_id) * 1.0
+                / NULLIF((SELECT COUNT(*) FROM active), 0) AS share
+         FROM wrong_question_tags t
+         JOIN active a ON a.question_id = t.question_id
+        WHERE t.is_leaf = 1
+        GROUP BY t.keypoint_id, t.name, t.path, t.module
+        ORDER BY n DESC, t.name ASC, t.keypoint_id ASC
+        LIMIT ?`,
+    )
+    .all(Math.max(0, limit)) as unknown as Array<{
+    keypointId: number;
+    leafName: string;
+    path: string;
+    module: string;
+    n: number;
+    share: number | null;
+  }>;
+
+  return rows.map((r) => ({
+    keypointId: Number(r.keypointId),
+    leafName: r.leafName,
+    path: r.path,
+    module: r.module,
+    n: Number(r.n),
+    share: r.share === null ? 0 : Number(r.share),
+  }));
+}

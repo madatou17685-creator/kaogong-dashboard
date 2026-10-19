@@ -836,8 +836,9 @@ async function main(): Promise<void> {
           process.exitCode = 1;
         } else {
           console.log(
-            `出现 ${errResult.present} 道 | 未出现累计 ${errResult.missed} 道 | ` +
-              `清除 ${errResult.cleared} 道 | 接口总数 ${errResult.apiCount ?? "-"}`,
+            `出现 ${errResult.present} 道 | 多标签 ${errResult.tags} 条 | ` +
+              `未出现累计 ${errResult.missed} 道 | 清除 ${errResult.cleared} 道 | ` +
+              `接口总数 ${errResult.apiCount ?? "-"}`,
           );
           console.log(
             `模块分布: ${errResult.byModule.map((m) => `${m.module}:${m.n}`).join(" | ")}`,

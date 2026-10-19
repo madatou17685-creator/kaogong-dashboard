@@ -1,0 +1,59 @@
+import "server-only";
+
+import type { DatabaseSync } from "node:sqlite";
+import {
+  getWrongClusters,
+  getWrongDebt,
+  getWrongTagStats,
+} from "@kg/db";
+import type {
+  WrongClusterRow,
+  WrongDebtModuleRow,
+  WrongDebtSummary,
+  WrongTagStats,
+} from "@kg/db";
+
+export interface ErrorsPageData {
+  /** 计算 tracking_days / 账龄用的时间点 */
+  asOf: number;
+  debt: WrongDebtSummary;
+  /** 按活跃数降序；数据库仍保留 7 类原名 */
+  moduleDistribution: WrongDebtModuleRow[];
+  clusters: WrongClusterRow[];
+  /** Top10 的成员数合计；用于说明「不是 849」 */
+  clusterTopSum: number;
+  tagStats: WrongTagStats;
+  /** 标签表有数据；false 时页面提示先跑 --errors */
+  tagsReady: boolean;
+}
+
+/**
+ * T4.7 一次性取数。
+ *
+ * 两个口径必须分开：
+ *   - 负债/模块分布：wrong_questions，按 question_id 去重，合计 = 849；
+ *   - Top 聚类：wrong_question_tags 的叶子成员，多标签，合计 = 1,217 次，
+ *     覆盖 849 道唯一题，不能相加当负债总数。
+ */
+export function readErrorsPage(
+  db: DatabaseSync,
+  now: number = Date.now(),
+): ErrorsPageData {
+  const debt = getWrongDebt(db, now);
+  const moduleDistribution = [...debt.moduleDistribution].sort((a, b) => {
+    if (b.active !== a.active) return b.active - a.active;
+    return a.module.localeCompare(b.module);
+  });
+  const clusters = getWrongClusters(db, 10);
+  const tagStats = getWrongTagStats(db);
+
+  return {
+    asOf: now,
+    debt,
+    moduleDistribution,
+    clusters,
+    clusterTopSum: clusters.reduce((sum, row) => sum + row.n, 0),
+    tagStats,
+    tagsReady: tagStats.leafRows > 0,
+  };
+}

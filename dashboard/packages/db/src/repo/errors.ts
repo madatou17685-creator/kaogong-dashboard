@@ -131,6 +131,108 @@ export function flattenWrongTree(tree: readonly WrongTreeNode[]): FlatWrongQuest
   return out;
 }
 
+/** 错题树的一个节点成员（多标签；同一题可出现在多个节点） */
+export interface FlatWrongTag {
+  questionId: number;
+  keypointId: number;
+  /** depth=0 的根节点名 */
+  module: string;
+  /** 节点名（可能是父节点，也可能是叶子） */
+  name: string;
+  /** 完整路径 */
+  path: string;
+  depth: number;
+  /** 该节点没有 children；聚类只取叶子 */
+  isLeaf: boolean;
+}
+
+/**
+ * 把错题树压平成**全部节点成员**，按 (questionId, keypointId) 去重。
+ *
+ * 与 flattenWrongTree 的区别：
+ *  - flattenWrongTree 每题只留一条 canonical 路径，供 wrong_questions 展示；
+ *  - 本函数保留父子所有成员，供 T4.7 的多标签聚类。
+ *
+ * 实测 306 个节点 / 3,451 条成员 / 849 道唯一题；叶子成员 1,217 条。
+ * 同一题出现在多个叶子节点是正常现象，**不能把聚类计数相加当负债总数**。
+ */
+export function flattenWrongTags(
+  tree: readonly WrongTreeNode[],
+): FlatWrongTag[] {
+  const out = new Map<string, FlatWrongTag>();
+
+  const walk = (
+    list: readonly WrongTreeNode[],
+    pathPrefix: string,
+    depth: number,
+    rootModule: string | null,
+  ): void => {
+    for (const n of list) {
+      if (!n) continue;
+      const path = pathPrefix === "" ? n.name : `${pathPrefix} > ${n.name}`;
+      const module = depth === 0 ? n.name : (rootModule ?? n.name);
+      const isLeaf = !n.children || n.children.length === 0;
+
+      // 同一节点的 questionIds 可能重复；Set 先去重，Map 再按题+节点去重
+      for (const questionId of new Set(n.questionIds ?? [])) {
+        const key = `${questionId}:${n.id}`;
+        if (out.has(key)) continue;
+        out.set(key, {
+          questionId,
+          keypointId: n.id,
+          module,
+          name: n.name,
+          path,
+          depth,
+          isLeaf,
+        });
+      }
+
+      if (n.children && n.children.length > 0) {
+        walk(n.children, path, depth + 1, module);
+      }
+    }
+  };
+
+  walk(tree, "", 0, null);
+  return [...out.values()];
+}
+
+// ---------------------------------------------------------------------------
+// 多标签写入
+// ---------------------------------------------------------------------------
+
+/**
+ * 用本轮错题树替换多标签表（**调用方负责开事务**）。
+ *
+ * 全表 DELETE + INSERT 是有意的：错题树是完整快照，旧标签可能对应已经
+ * 被清掉的题；只增量更新会留下幽灵聚类。空树在 syncErrors 里已经拦截，
+ * 不会走到这里。
+ */
+export function replaceWrongTags(
+  db: DatabaseSync,
+  tags: readonly FlatWrongTag[],
+): number {
+  db.exec("DELETE FROM wrong_question_tags");
+  const stmt = db.prepare(
+    `INSERT INTO wrong_question_tags (
+       question_id, keypoint_id, module, name, path, depth, is_leaf
+     ) VALUES (?, ?, ?, ?, ?, ?, ?)`,
+  );
+  for (const tag of tags) {
+    stmt.run(
+      tag.questionId,
+      tag.keypointId,
+      tag.module,
+      tag.name,
+      tag.path,
+      tag.depth,
+      tag.isLeaf ? 1 : 0,
+    );
+  }
+  return tags.length;
+}
+
 // ---------------------------------------------------------------------------
 // 生命周期写入
 // ---------------------------------------------------------------------------

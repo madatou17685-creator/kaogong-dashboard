@@ -1,7 +1,8 @@
 /**
  * 错题清单同步（T1.7）
  *
- * 流程：拉 getWrongTree() → 压平去重 → 单事务 upsert 本轮错题 + 给未出现的题累计 miss。
+ * 流程：拉 getWrongTree() → 压平去重 → 单事务 upsert 本轮错题
+ *       → 替换多标签表 → 给未出现的题累计 miss。
  *
  * ⚠️ 最关键的约束（AGENTS.md + 本轮裁决）：
  *    **拉取失败或树为空时，绝对不执行「本次没出现 → 累计 miss / 清空」。**
@@ -10,12 +11,14 @@
  */
 import type { DatabaseSync } from "node:sqlite";
 import {
+  flattenWrongTags,
   flattenWrongTree,
   incrementMisses,
+  replaceWrongTags,
   upsertWrongQuestions,
   withTransaction,
 } from "@kg/db";
-import type { FlatWrongQuestion, WrongTreeNode } from "@kg/db";
+import type { FlatWrongQuestion, FlatWrongTag, WrongTreeNode } from "@kg/db";
 import { getCollectNoteErrorCounts, getWrongTree } from "@kg/fenbi";
 
 export interface SyncErrorsOptions {
@@ -30,6 +33,8 @@ export interface SyncErrorsResult {
   missed: number;
   /** 本轮被清除的题数 */
   cleared: number;
+  /** 本轮写入的多标签成员数（全部节点，不是唯一题） */
+  tags: number;
   /** 接口给的总数（userCollectNoteError 的错题 allCount），用于交叉校验 */
   apiCount: number | null;
   byModule: Array<{ module: string; n: number }>;
@@ -53,6 +58,7 @@ export async function syncErrors(
     present: 0,
     missed: 0,
     cleared: 0,
+    tags: 0,
     apiCount: null,
     byModule: [],
     error: null,
@@ -71,7 +77,8 @@ export async function syncErrors(
   }
 
   const flat: FlatWrongQuestion[] = flattenWrongTree(tree);
-  if (flat.length === 0) {
+  const tags: FlatWrongTag[] = flattenWrongTags(tree);
+  if (flat.length === 0 || tags.length === 0) {
     return {
       ...empty,
       error: "错题树非空但没有任何 questionId，视为异常，不写库",
@@ -92,8 +99,10 @@ export async function syncErrors(
 
   const written = withTransaction(db, () => {
     const upserted = upsertWrongQuestions(db, flat);
+    // 标签表是接口树的完整快照：先清空再插入，避免已清除题留下幽灵聚类。
+    const tagCount = replaceWrongTags(db, tags);
     const miss = incrementMisses(db, presentIds);
-    return { upserted, miss };
+    return { upserted, tagCount, miss };
   });
 
   const byModule = db
@@ -107,7 +116,10 @@ export async function syncErrors(
     .all() as unknown as Array<{ module: string; n: number }>;
 
   if (options.verbose) {
-    console.log(`  出现 ${written.upserted} 道，未出现累计 ${written.miss.incremented} 道`);
+    console.log(
+      `  出现 ${written.upserted} 道，多标签 ${written.tagCount} 条，` +
+        `未出现累计 ${written.miss.incremented} 道`,
+    );
     console.log(
       `  模块分布: ${byModule.map((m) => `${m.module}:${m.n}`).join(" | ")}`,
     );
@@ -123,6 +135,7 @@ export async function syncErrors(
     present: written.upserted,
     missed: written.miss.incremented,
     cleared: written.miss.cleared,
+    tags: written.tagCount,
     apiCount,
     byModule,
     error: warning,

@@ -1,21 +1,444 @@
 import type { Metadata } from "next";
+import { io } from "next/cache";
+import { Suspense } from "react";
+import Link from "next/link";
+import { AlertTriangle, Tags } from "lucide-react";
+import { DbErrorState, SectionEmpty } from "@/components/db-states";
+import { KpiCard } from "@/components/kpi-card";
+import { Panel } from "@/components/panel";
+import { EmptyState, Skeleton } from "@/components/states";
+import { cn } from "@/lib/cn";
+import { EMPTY, formatInt, formatPercent } from "@/lib/format";
+import { loadErrorsPage } from "@/lib/queries/errors-loader";
+import type { ErrorsPageData } from "@/lib/queries/errors";
 
 export const metadata: Metadata = {
   title: "错题 · 考公仪表盘",
 };
 
-export default function ErrorsPage() {
+function PageHeader() {
   return (
-    <section className="space-y-4">
+    <header className="flex flex-wrap items-start justify-between gap-3">
       <div>
-        <h1 className="text-xl font-semibold">错题</h1>
-        <p className="text-sm text-muted">
-          849 道错题的模块分布、账龄、周新增/清除
+        <h1 className="text-xl font-semibold tracking-tight">错题</h1>
+        <p className="mt-1 text-sm text-muted">
+          负债、模块分布与多标签聚类；聚类计数不可相加当负债总数。
         </p>
       </div>
-      <div className="rounded-card border border-line bg-surface p-6 text-sm text-muted">
-        建设中：数据将在 M4 接入
+      <nav className="flex items-center gap-3 text-xs text-muted">
+        <Link href="/modules" className="hover:text-ink">
+          模块考点
+        </Link>
+        <Link href="/plan" className="hover:text-ink">
+          计划
+        </Link>
+      </nav>
+    </header>
+  );
+}
+
+/** 口径提示条：常驻，不可关闭 */
+function ScopeNotice() {
+  return (
+    <div className="rounded-card border border-line bg-surface-2 px-3 py-2 text-xs leading-5 text-muted">
+      <span className="font-medium text-ink">口径</span>
+      <span className="mx-2 text-subtle">|</span>
+      负债按 <code className="font-mono text-[11px]">wrong_questions</code>{" "}
+      去重；聚类按接口叶子标签多标签计数。两者不是同一个分母。
+    </div>
+  );
+}
+
+function moduleLabel(module: string): string {
+  return module === "非行测考试大纲的题目" ? "非大纲" : module;
+}
+
+function TagCoverageCard({ data }: { data: ErrorsPageData }) {
+  const { debt, tagStats } = data;
+  return (
+    <KpiCard
+      title="标签覆盖"
+      value={formatInt(tagStats.taggedQuestions)}
+      unit="道"
+      valueTitle={`标签表 ${tagStats.allRows} 条成员，覆盖 ${tagStats.taggedQuestions} 道唯一题；叶子 ${tagStats.leafRows} 条覆盖 ${tagStats.leafTaggedQuestions} 道`}
+      caption={
+        <span className="tabular-nums">
+          全部标签覆盖 {formatInt(tagStats.taggedQuestions)} 道
+          <span className="mx-1 text-subtle">·</span>
+          叶子 {formatInt(tagStats.leafRows)} 次 /{" "}
+          {formatInt(tagStats.leafTaggedQuestions)} 道
+          <span className="mx-1 text-subtle">·</span>
+          父节点兜底 {formatInt(tagStats.parentOnlyQuestions)} 道
+        </span>
+      }
+    />
+  );
+}
+
+function ModuleDistribution({ data }: { data: ErrorsPageData }) {
+  const rows = data.moduleDistribution;
+  const total = data.debt.moduleDistributionSum;
+
+  return (
+    <Panel
+      title="模块分布"
+      description={
+        <span className="tabular-nums">
+          {rows.length} 类，合计 {formatInt(total)} 道唯一题
+          <span className="mx-1 text-subtle">·</span>
+          含「非行测考试大纲的题目」，不过滤
+        </span>
+      }
+      className="min-w-0"
+    >
+      <ul className="space-y-3">
+        {rows.map((row) => {
+          const pct = total > 0 ? row.active / total : 0;
+          return (
+            <li key={row.module} className="min-w-0">
+              <div className="flex items-baseline justify-between gap-3 text-xs">
+                <span
+                  className="min-w-0 truncate text-ink"
+                  title={row.module}
+                >
+                  {moduleLabel(row.module)}
+                </span>
+                <span className="shrink-0 tabular-nums text-muted">
+                  <span className="text-ink">{formatInt(row.active)}</span> 道
+                  <span className="mx-1 text-subtle">·</span>
+                  {formatPercent(pct, 1)}
+                </span>
+              </div>
+              <div
+                className="mt-1 h-2 overflow-hidden rounded-full bg-surface-2"
+                role="img"
+                aria-label={`${moduleLabel(row.module)} ${row.active} 道，占 ${formatPercent(pct, 1)}`}
+              >
+                <div
+                  className="h-full rounded-full bg-accent"
+                  style={{ width: `${Math.max(pct * 100, row.active > 0 ? 1 : 0)}%` }}
+                />
+              </div>
+            </li>
+          );
+        })}
+      </ul>
+      <p className="mt-3 border-t border-line pt-3 text-xs leading-5 text-subtle">
+        模块分布按 <code className="font-mono text-[11px]">wrong_questions.module</code>{" "}
+        分组，一题只归一个一级模块；7 类之和必须等于活跃错题数。
+      </p>
+    </Panel>
+  );
+}
+
+function WeeklyAndAging({ data }: { data: ErrorsPageData }) {
+  const { debt } = data;
+  const weekly = debt.weekly;
+  const maxAge = Math.max(...debt.ageBuckets.map((b) => b.count), 1);
+
+  return (
+    <div className="grid gap-4 xl:grid-cols-2">
+      <Panel
+        title="本周新增 / 清除"
+        description="只统计本周（周一起，Asia/Shanghai）"
+        className="min-w-0"
+      >
+        <div className="grid grid-cols-2 gap-3">
+          <div className="rounded-card border border-line bg-surface-2 px-3 py-3">
+            <p className="text-xs text-muted">本周新增</p>
+            <p className="mt-1 text-2xl font-semibold tabular-nums text-ink">
+              {weekly.available ? formatInt(weekly.newCount) : EMPTY}
+            </p>
+            <p className="mt-1 text-[11px] leading-4 text-subtle">
+              按 first_seen_at
+            </p>
+          </div>
+          <div className="rounded-card border border-line bg-surface-2 px-3 py-3">
+            <p className="text-xs text-muted">本周清除</p>
+            <p className="mt-1 text-2xl font-semibold tabular-nums text-ink">
+              {weekly.available ? formatInt(weekly.clearedCount) : EMPTY}
+            </p>
+            <p className="mt-1 text-[11px] leading-4 text-subtle">
+              按 cleared_at
+            </p>
+          </div>
+        </div>
+
+        {!weekly.available ? (
+          <p className="mt-3 flex items-start gap-2 text-xs leading-5 text-muted">
+            <AlertTriangle
+              className="mt-0.5 size-3.5 shrink-0 text-warning"
+              aria-hidden
+            />
+            <span>
+              自 {debt.trackingSinceDate ?? EMPTY} 起跟踪，不足 7 天
+              {debt.trackingDays > 0 ? `（tracking_days=${debt.trackingDays}）` : ""}；
+              本周新增/清除返回「—」，不返回 0。
+            </span>
+          </p>
+        ) : (
+          <p className="mt-3 text-xs leading-5 text-subtle tabular-nums">
+            成功观测 {debt.observationCount} 次；tracking_days=
+            {debt.trackingDays}。
+          </p>
+        )}
+      </Panel>
+
+      <Panel
+        title="观测账龄，非实际错题年龄"
+        description={
+          <span>
+            0–6 天 {formatInt(debt.ageBuckets[0]?.count ?? 0)} 道
+            <span className="mx-1 text-subtle">·</span>
+            从首次同步起算
+          </span>
+        }
+        className="min-w-0"
+      >
+        <ul className="space-y-3">
+          {debt.ageBuckets.map((bucket) => {
+            const pct = bucket.count / maxAge;
+            return (
+              <li key={bucket.label} className="min-w-0">
+                <div className="flex items-baseline justify-between gap-3 text-xs">
+                  <span className="text-ink">{bucket.label}</span>
+                  <span className="tabular-nums text-muted">
+                    {formatInt(bucket.count)} 道
+                  </span>
+                </div>
+                <div className="mt-1 h-2 overflow-hidden rounded-full bg-surface-2">
+                  <div
+                    className={cn(
+                      "h-full rounded-full",
+                      bucket.count > 0 ? "bg-accent" : "bg-transparent",
+                    )}
+                    style={{ width: `${Math.max(pct * 100, bucket.count > 0 ? 1 : 0)}%` }}
+                  />
+                </div>
+              </li>
+            );
+          })}
+        </ul>
+        <p className="mt-3 border-t border-line pt-3 text-xs leading-5 text-subtle">
+          粉笔接口不提供错题实际产生时间；这里只能从首次同步{" "}
+          {debt.trackingSinceDate ?? EMPTY} 起算观测账龄，不能叫「错题年龄」。
+        </p>
+      </Panel>
+    </div>
+  );
+}
+
+function ClusterTable({ data }: { data: ErrorsPageData }) {
+  if (!data.tagsReady) {
+    return (
+      <SectionEmpty
+        title="聚类标签尚未同步"
+        description="wrong_question_tags 为空；先跑一次错题同步回填接口树成员。"
+        command="npm run sync -- --errors"
+      />
+    );
+  }
+
+  return (
+    <>
+      <div className="overflow-x-auto">
+        <table className="w-full table-fixed border-collapse text-sm sm:min-w-[560px] sm:table-auto">
+          <thead>
+            <tr className="border-b border-line text-left text-xs text-muted">
+              <th className="w-8 py-2 pr-1 font-medium">#</th>
+              <th className="py-2 pr-2 font-medium">聚类（叶子考点）</th>
+              <th className="hidden w-28 py-2 pr-3 font-medium sm:table-cell">
+                模块
+              </th>
+              <th className="w-12 py-2 pr-2 text-right font-medium">题数</th>
+              <th className="w-16 py-2 text-right font-medium sm:w-20">
+                占活跃错题
+              </th>
+            </tr>
+          </thead>
+          <tbody>
+            {data.clusters.map((row, index) => (
+              <tr
+                key={`${row.keypointId}-${row.path}`}
+                className="border-b border-line/70 last:border-b-0"
+              >
+                <td className="py-2.5 pr-1 tabular-nums text-subtle">
+                  {index + 1}
+                </td>
+                <td className="min-w-0 py-2.5 pr-2">
+                  <p className="truncate text-ink" title={row.path}>
+                    {row.leafName}
+                  </p>
+                  <p
+                    className="hidden truncate text-[11px] text-subtle sm:block"
+                    title={row.path}
+                  >
+                    {row.path}
+                  </p>
+                </td>
+                <td className="hidden py-2.5 pr-3 text-xs text-muted sm:table-cell">
+                  {moduleLabel(row.module)}
+                </td>
+                <td className="py-2.5 pr-2 text-right font-medium tabular-nums text-ink">
+                  {formatInt(row.n)}
+                </td>
+                <td className="py-2.5 text-right tabular-nums text-muted">
+                  {formatPercent(row.share, 2)}
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
       </div>
-    </section>
+
+      <div className="mt-3 space-y-1 border-t border-line pt-3 text-xs leading-5 text-subtle">
+        <p className="tabular-nums">
+          多标签叶子，合计 {formatInt(data.tagStats.leafRows)} 次 /{" "}
+          {formatInt(data.tagStats.leafTaggedQuestions)} 道唯一题，不可相加当负债总数
+          <span className="mx-1">·</span>
+          Top10 合计 {formatInt(data.clusterTopSum)} 次
+        </p>
+        <p>
+          标签表共 {formatInt(data.tagStats.allRows)} 条节点成员，整体覆盖{" "}
+          {formatInt(data.tagStats.taggedQuestions)} 道唯一题；另有{" "}
+          {formatInt(data.tagStats.parentOnlyQuestions)} 道只挂父节点，不进入 Top
+          聚类。负债卡与模块分布仍按 wrong_questions 去重为{" "}
+          {formatInt(data.debt.active)} 道。
+        </p>
+      </div>
+    </>
+  );
+}
+
+async function ErrorsContent() {
+  await io();
+  const result = loadErrorsPage();
+
+  if (!result.ok) {
+    return (
+      <div className="space-y-4">
+        <PageHeader />
+        <ScopeNotice />
+        <DbErrorState detail={result.detail} />
+      </div>
+    );
+  }
+
+  const data = result.data;
+  const { debt } = data;
+
+  if (debt.active === 0) {
+    return (
+      <div className="space-y-4">
+        <PageHeader />
+        <ScopeNotice />
+        <section className="rounded-card border border-line bg-surface px-4 py-8">
+          <EmptyState
+            icon={<Tags className="size-5" aria-hidden />}
+            title="当前没有活跃错题"
+            description={
+              <>
+                wrong_questions 里所有题的 cleared_at 都非空，或错题本尚未同步。
+                先跑一次错题同步，再回来看负债与聚类。
+              </>
+            }
+            action={
+              <code className="rounded-[6px] bg-surface-2 px-3 py-1.5 font-mono text-[11px] text-muted">
+                npm run sync -- --errors
+              </code>
+            }
+          />
+        </section>
+      </div>
+    );
+  }
+
+  return (
+    <div className="space-y-4">
+      <PageHeader />
+      <ScopeNotice />
+
+      <section
+        className="grid gap-3 sm:grid-cols-2 xl:grid-cols-3"
+        aria-label="错题负债指标"
+      >
+        <KpiCard
+          title="活跃错题"
+          value={formatInt(debt.active)}
+          unit="道"
+          valueTitle={`${debt.active} 道活跃 / ${debt.reportAnswerCount ?? EMPTY} 报告累计答题`}
+          caption={
+            <span className="tabular-nums">
+              {formatInt(debt.active)} /{" "}
+              {formatInt(debt.reportAnswerCount)} ={" "}
+              {formatPercent(debt.debtRatio, 1)}
+              <span className="mx-1 text-subtle">·</span>
+              分母是报告累计答题，不是 sessions.answer_count
+            </span>
+          }
+        />
+        <KpiCard
+          title="已清除"
+          value={formatInt(debt.cleared)}
+          unit="道"
+          valueTitle={`总记录 ${debt.total} 道；活跃 ${debt.active}；清除 ${debt.cleared}`}
+          caption={
+            <span className="tabular-nums">
+              总记录 {formatInt(debt.total)} 道
+              <span className="mx-1 text-subtle">·</span>
+              活跃与清除分开计数，不用总数反推
+            </span>
+          }
+        />
+        <TagCoverageCard data={data} />
+      </section>
+
+      <div className="grid gap-4 xl:grid-cols-2">
+        <ModuleDistribution data={data} />
+        <WeeklyAndAging data={data} />
+      </div>
+
+      <Panel
+        title="Top 错题聚类（多标签叶子）"
+        description={
+          <span>
+            按接口叶子考点统计；一题可进多个聚类
+            <span className="mx-1 text-subtle">·</span>
+            Top1 对应关系-前后呼应 82 题
+          </span>
+        }
+        className="min-w-0"
+        bodyClassName="p-4 pt-3"
+      >
+        <ClusterTable data={data} />
+      </Panel>
+    </div>
+  );
+}
+
+function ErrorsSkeleton() {
+  return (
+    <div className="space-y-4">
+      <PageHeader />
+      <Skeleton className="h-10" />
+      <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
+        <Skeleton className="h-28" />
+        <Skeleton className="h-28" />
+        <Skeleton className="h-28" />
+      </div>
+      <div className="grid gap-4 xl:grid-cols-2">
+        <Skeleton className="h-64" />
+        <Skeleton className="h-64" />
+      </div>
+      <Skeleton className="h-72" />
+    </div>
+  );
+}
+
+export default function ErrorsPage() {
+  return (
+    <Suspense fallback={<ErrorsSkeleton />}>
+      <ErrorsContent />
+    </Suspense>
   );
 }

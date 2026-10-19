@@ -32,6 +32,8 @@ import {
   getLeafPriority,
   countWrongByPrefix,
   getActiveWrongPaths,
+  getWrongClusters,
+  getWrongTagStats,
   todayShanghai,
   weekStart,
 } from "../../packages/db/src/index.ts";
@@ -416,6 +418,84 @@ export const m4Group: CheckGroup = {
           const detail = `模块卡 ${moduleRows.map(([n, ok, v]) => `${n}${ok ? "✓" : "✗"}(${v})`).join("；")}；白名单 accuracy/asc/2 ✓；非法 → ${badParams.sort}/${badParams.dir}/${badParams.page} fallback=${badParams.fallback}；同模块 Top3 ${siblings.map((s) => s.name).join("/")}；${self.name} 相关错题 ${wrongTotal}`;
           if (pass) return ok(detail);
           return fail(detail, "npm run verify -- --only=M4-08");
+        }),
+    },
+    {
+      id: "M4-09",
+      name: "错题页：负债 849 / 模块和 849 / 叶子聚类 1217-798-51 / Top1 82",
+      run: () =>
+        withDb((db) => {
+          // 固定 asOf，避免 tracking_days 随运行日期漂移
+          const asOf = Date.parse("2026-10-20T15:44:35+08:00");
+          const debt = getWrongDebt(db, asOf);
+          const tags = getWrongTagStats(db);
+          const clusters = getWrongClusters(db, 10);
+          const top = clusters[0];
+          const topSum = clusters.reduce((sum, row) => sum + row.n, 0);
+
+          const wantedModules: Record<string, number> = {
+            政治理论: 76,
+            常识判断: 95,
+            言语理解与表达: 201,
+            数量关系: 91,
+            判断推理: 255,
+            资料分析: 94,
+            非行测考试大纲的题目: 37,
+          };
+          const moduleMap = new Map(
+            debt.moduleDistribution.map((row) => [row.module, row.active]),
+          );
+          const modulesOk =
+            debt.moduleDistribution.length === 7 &&
+            Object.entries(wantedModules).every(
+              ([name, n]) => moduleMap.get(name) === n,
+            ) &&
+            debt.moduleDistributionSum === 849;
+
+          const leaf = db
+            .prepare(
+              `SELECT COUNT(*) AS groups, COALESCE(SUM(n), 0) AS total
+                 FROM (SELECT leaf_name, COUNT(*) AS n
+                         FROM wrong_questions
+                        WHERE cleared_at IS NULL
+                        GROUP BY leaf_name)`,
+            )
+            .get() as unknown as { groups: number; total: number };
+
+          const pass =
+            debt.active === 849 &&
+            debt.cleared === 0 &&
+            debt.total === 849 &&
+            debt.debtRatio !== null &&
+            near(debt.debtRatio * 100, 26.2848, 0.0001) &&
+            debt.weekly.available === false &&
+            debt.weekly.newCount === null &&
+            debt.weekly.clearedCount === null &&
+            debt.ageBuckets[0]?.count === 849 &&
+            modulesOk &&
+            tags.allRows === 3451 &&
+            tags.leafRows === 1217 &&
+            tags.taggedQuestions === 849 &&
+            tags.leafTaggedQuestions === 798 &&
+            tags.parentOnlyQuestions === 51 &&
+            leaf.groups === 177 &&
+            leaf.total === 849 &&
+            clusters.length === 10 &&
+            top?.n === 82 &&
+            top.leafName === "对应关系-前后呼应" &&
+            topSum === 399;
+
+          const detail =
+            `负债 ${debt.active}/${debt.cleared}/${debt.total}，` +
+            `负债率 ${pct(debt.debtRatio)}；模块 ${debt.moduleDistribution.map((m) => `${m.module}:${m.active}`).join("/")}，和 ${debt.moduleDistributionSum}；` +
+            `周新增/清除 ${String(debt.weekly.newCount)}/${String(debt.weekly.clearedCount)}；` +
+            `账龄0-6 ${debt.ageBuckets[0]?.count}；` +
+            `标签 ${tags.allRows} 条，叶子 ${tags.leafRows} 次 / ${tags.leafTaggedQuestions} 道，父节点兜底 ${tags.parentOnlyQuestions}；` +
+            `canonical ${leaf.groups} 组 / 和 ${leaf.total}；` +
+            `Top1 ${top?.leafName ?? "-"} ${top?.n ?? "-"}，Top10 和 ${topSum}`;
+
+          if (pass) return ok(detail);
+          return fail(detail, "npm run verify -- --only=M4-09");
         }),
     },
   ],
