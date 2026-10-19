@@ -23,6 +23,7 @@
 | 2026-10-19 | T2.7 错题负债 | 0.3h | 新增 `queries/errors.ts`：活跃 849 / 清除 0 / Σmiss 0；模块 255/201/95/94/91/76/37（含非大纲，Σ=849）；负债率 849/3230=26.28%；`tracking_since=2026-10-19`、`tracking_days=0`、`aging_mode='observed_since_tracking'`；周新增/清除因 tracking<7 天返回 null；账龄 0-6 天桶 849，明确标注「观测账龄」。ADR 补 D25（D24 留给 T2.8 有效套卷阈值）。偏差：模块顺序按 `MODULE_ORDER`（政治在前），计数与用户顺序一致；M2-31~33，verify 96/96 |
 | 2026-10-19 | T2.8 套卷指标 | 0.4h | 新增 `queries/sessions.ts`：有效套卷阈值 0.9（与分数无关）；valid 15 套均值 64.21 / 总体 sd 3.92 / 最低 57 / 最高 73.3 / 平均百分位 60.7；partial 11 套均值 14.20 / 最低 0 / 最高 33 / 平均百分位 0.2，stdDev=null 且不参与 valid；all 26 只给计数/清单、stats=null；云南卷 3900638915 = 73.3/63.3/77；总览 375/151/224/223，套卷完成 26 / 有效 15。ADR 插入 D24（总体标准差公式与阈值理由）。M2-34~38，verify 101/101。偏差：partial 标准差按需求返回 null（不计算）；all 不提供均值 |
 | 2026-10-19 | T2.9 指标纯函数单测 | 0.4h | 不装 vitest/jest，Node 24.22 `node --test` 直接跑 `.test.ts`；7 个测试文件、8 组纯函数/算法、**35 个用例，pass 35 / fail 0**。覆盖 shrink、roi、projectionA/B、coverage 聚合（父不 sum 子）、dailyRollup NULL 语义、validExam 0.89/0.9/0.91、streakGap（空/单日/连续 6/断档 326·400）、percentile（1..100→P90 90.1/P50 50.5）。为共享公式，生产代码抽出并复用纯函数：coverage shrink/ratio/summarizeDepth0、priority roiScore、projection projectionScore、rollup deriveDailyRollupTiming；数值无变化。`npm test` 35/35，verify 101/101，typecheck + build 通过 |
+| 2026-10-19 | T3.1 Next.js 初始化 | 0.4h | 依赖 `next-themes@0.4.6` / `lucide-react@1.59.0` / `@kg/db`（workspace）；`dev` / `start` 绑定 `127.0.0.1`。偏差：① 首次 build 在 TS 检查阶段报 TS5097（workspace 包内部用 `.ts` 后缀导入），按约定先试 `transpilePackages` 无效，确认 Turbopack 已 `Compiled successfully` 后移除；最终在 `apps/web/tsconfig.json` 加 `allowImportingTsExtensions`，build 通过。② 临时 spike 验证 `/spike` 为 ◐ Partial Prerender（`io()` 生效），`.next/static` 无 `node:sqlite` / `DatabaseSync` / `@kg/db`；无库 build exit 0 且不建库，`/spike` 200 含「数据库不可用」，恢复后显示 375；spike 已删除 |
 
 ## M2 总结（2026-10-19）
 
@@ -31,7 +32,7 @@
 - **8 组纯函数单测 / 35 个用例**：`node --test`，pass 35 / fail 0；不新增依赖，测试不读库。
 - **新增迁移 0004_blueprint.sql**：`blueprints` / `blueprint_modules` / `daily_rollup.seconds_known` / `timed_sessions`。
 - **关键口径**：D19 报告树不是分区；D20 收缩先验 n≥30；D21 ROI 用 effective_q；D22 速度四分母 + P90 线性插值；D23 习惯 streak/双断档；D24 有效套卷 0.9 + 总体标准差；D25 错题观测账龄。
-- 数据层与指标层就绪；下一步 M3 Web 骨架（认证方案待定）。
+- 数据层与指标层就绪；M3 Web 骨架进行中（T3.1 已完成）。
 
 ## 当前状态
 
