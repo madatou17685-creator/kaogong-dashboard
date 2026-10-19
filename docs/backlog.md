@@ -41,3 +41,16 @@ T1.5 只需为 125 场练习（`sheet_type NOT IN (1,2)`）拉 `/api/xingce/exer
   无法验证）。
 - **`--full` / `--watch`**：任务书 T1.9 提到，但当前用 `--history` + `--reports`
   + `--details` 组合替代；`--watch` 每 5 分钟轮询计划由 T6.2 的 launchd 承担。
+
+## Turbopack tracing 警告（M3 T3.4）
+
+`lib/db.ts` 的动态 fs 访问（`path.resolve(process.cwd())` /
+`path.join(getDashboardRoot(), raw)`）会让 Turbopack 报：
+
+```text
+Warning: Dynamic filesystem access causes tracing of the whole project
+```
+
+本地 `next start` 无影响。若 M6 采用 `output: 'standalone'` 或 Docker 部署，
+再评估 `outputFileTracingExcludes` 或 `/*turbopackIgnore: true*/`。
+**现在不要加 ignore**：跳过真实依赖追踪会让将来的 standalone 构建更容易缺文件。
