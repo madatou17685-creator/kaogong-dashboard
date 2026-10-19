@@ -115,6 +115,9 @@ npm run verify
 
 ## 目录
 
+> **M2 指标层已完成**：覆盖率 / ROI / 折算分 / 速度 / 习惯 / 错题负债 / 套卷。  
+> 下一步 M3 Web 骨架（认证方案待定）。
+
 ```
 packages/fenbi   粉笔接口客户端（150ms 串行队列、重试、超时）
 packages/db      Schema、迁移、repo 层（读写分离）
