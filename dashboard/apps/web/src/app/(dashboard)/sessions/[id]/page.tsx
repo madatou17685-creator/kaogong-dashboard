@@ -125,20 +125,35 @@ function ChapterTable({
 
   return (
     <div className="w-full overflow-x-auto">
-      <table className="w-full min-w-[520px] border-collapse text-sm">
+      <table className="w-full min-w-[320px] border-collapse text-sm sm:min-w-[520px]">
         <caption className="sr-only">章节题量、正确数、得分与耗时</caption>
         <thead className="bg-surface-2">
           <tr>
-            {["章节", "题量", "正确", "得分", "耗时"].map((header) => (
+            {[
+              { label: "章节", align: "text-left", visibility: "" },
+              { label: "题量", align: "text-right", visibility: "" },
+              {
+                label: "正确",
+                align: "text-right",
+                visibility: "hidden sm:table-cell",
+              },
+              { label: "得分", align: "text-right", visibility: "" },
+              {
+                label: "耗时",
+                align: "text-right",
+                visibility: "hidden md:table-cell",
+              },
+            ].map((header) => (
               <th
-                key={header}
+                key={header.label}
                 scope="col"
                 className={cn(
-                  "whitespace-nowrap px-3 py-2 text-xs font-medium text-muted",
-                  header === "章节" ? "text-left" : "text-right",
+                  "whitespace-nowrap px-2 py-2 text-xs font-medium text-muted sm:px-3",
+                  header.align,
+                  header.visibility,
                 )}
               >
-                {header}
+                {header.label}
               </th>
             ))}
           </tr>
@@ -149,9 +164,9 @@ function ChapterTable({
               key={chapter.ordinal}
               className="border-b border-line last:border-0"
             >
-              <td className="px-3 py-2 text-ink">
+              <td className="px-2 py-2 text-ink sm:px-3">
                 <span
-                  className="block max-w-[420px] truncate"
+                  className="block max-w-[180px] truncate sm:max-w-[420px]"
                   title={
                     chapter.nameSource === "keypoint"
                       ? "章节名由考点名回填"
@@ -161,18 +176,18 @@ function ChapterTable({
                   {chapter.name ?? `第 ${chapter.ordinal + 1} 节`}
                 </span>
               </td>
-              <td className="px-3 py-2 text-right tabular-nums text-muted">
+              <td className="px-2 py-2 text-right tabular-nums text-muted sm:px-3">
                 {formatInt(chapter.questionCount)}
               </td>
-              <td className="px-3 py-2 text-right tabular-nums text-ink">
+              <td className="hidden px-2 py-2 text-right tabular-nums text-ink sm:table-cell sm:px-3">
                 {formatInt(chapter.correctCount)}
               </td>
-              <td className="px-3 py-2 text-right tabular-nums text-ink">
+              <td className="px-2 py-2 text-right tabular-nums text-ink sm:px-3">
                 {chapter.accurateScore === null
                   ? "—"
                   : formatScore(chapter.accurateScore, 1)}
               </td>
-              <td className="px-3 py-2 text-right tabular-nums text-muted">
+              <td className="hidden px-2 py-2 text-right tabular-nums text-muted md:table-cell sm:px-3">
                 {hasTimedChapters && (chapter.elapsedTime ?? 0) > 0
                   ? `${formatInt(chapter.elapsedTime)}s`
                   : "—"}
@@ -182,7 +197,7 @@ function ChapterTable({
         </tbody>
       </table>
       {!hasTimedChapters ? (
-        <p className="border-t border-line px-3 py-2 text-[11px] text-subtle">
+        <p className="border-t border-line px-2 py-2 text-[11px] text-subtle sm:px-3">
           {isExam
             ? "真题无耗时记录：章节耗时全为 0，显示为「—」。"
             : "该场章节耗时全为 0，显示为「—」。"}

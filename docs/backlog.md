@@ -42,6 +42,12 @@ T1.5 只需为 125 场练习（`sheet_type NOT IN (1,2)`）拉 `/api/xingce/exer
 - **`--full` / `--watch`**：任务书 T1.9 提到，但当前用 `--history` + `--reports`
   + `--details` 组合替代；`--watch` 每 5 分钟轮询计划由 T6.2 的 launchd 承担。
 
+## `/sessions/[id]` 的 404 HTTP 状态（T4.5）
+
+`/sessions/[id]` 的 `notFound()` 在 PPR 下返回 HTTP 200（内容为 404 页）。
+本地单用户不影响使用；若将来需要真 404，需让该路由退出 PPR
+（全局禁用 `cacheComponents` 或加 proxy 预校验），暂不做。
+
 ## Turbopack tracing 警告（M3 T3.4）
 
 `lib/db.ts` 的动态 fs 访问（`path.resolve(process.cwd())` /
