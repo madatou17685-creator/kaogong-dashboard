@@ -34,8 +34,10 @@ import {
   getActiveWrongPaths,
   getWrongClusters,
   getWrongTagStats,
+  isValidExamDate,
   loadActiveBlueprint,
   todayShanghai,
+  validateBlueprintEdit,
   weekStart,
 } from "../../packages/db/src/index.ts";
 import {
@@ -81,7 +83,7 @@ function startOfWeekShanghai(today: string): string {
 
 export const m4Group: CheckGroup = {
   prefix: "M4",
-  label: "M4 页面数据契约（总览/趋势/模块/抽屉）",
+  label: "M4 页面数据契约（总览/趋势/模块/错题/计划/设置）",
   checks: [
     {
       id: "M4-01",
@@ -649,6 +651,96 @@ export const m4Group: CheckGroup = {
 
           if (pass) return ok(detail);
           return fail(detail, "npm run verify -- --only=M4-10");
+        }),
+    },
+    {
+      id: "M4-11",
+      name: "设置页：8 行 / Σ=90 / 子≤父 / 校验拒绝与考期",
+      run: () =>
+        withDb((db) => {
+          const blueprint = loadActiveBlueprint(db);
+          const rows = blueprint.modules.map((module) => ({
+            module: module.module,
+            questionCount: module.questionCount,
+            targetAccuracy: module.targetAccuracy,
+          }));
+          const current = {
+            totalQuestions: blueprint.totalQuestions,
+            modules: blueprint.modules.map((module) => ({
+              module: module.module,
+              parentModule: module.parentModule,
+              questionCount: module.questionCount,
+              targetAccuracy: module.targetAccuracy,
+            })),
+          };
+          const clone = () => rows.map((row) => ({ ...row }));
+
+          const topSum = current.modules
+            .filter((module) => module.parentModule === null)
+            .reduce((sum, module) => sum + module.questionCount, 0);
+          const childSums = new Map<string, number>();
+          for (const module of current.modules) {
+            if (module.parentModule === null) continue;
+            childSums.set(
+              module.parentModule,
+              (childSums.get(module.parentModule) ?? 0) + module.questionCount,
+            );
+          }
+          const childrenOk = [...childSums.entries()].every(([parent, sum]) => {
+            const parentQ =
+              current.modules.find((module) => module.module === parent)
+                ?.questionCount ?? 0;
+            return sum <= parentQ;
+          });
+
+          const valid = validateBlueprintEdit(current, clone());
+          const badTop = clone();
+          badTop[0]!.questionCount = 9;
+          const badChild = clone();
+          badChild[4]!.questionCount = 16;
+          const badTarget = clone();
+          badTarget[5]!.targetAccuracy = 101;
+          const missing = clone().slice(0, 7);
+
+          const errorsTop = validateBlueprintEdit(current, badTop);
+          const errorsChild = validateBlueprintEdit(current, badChild);
+          const errorsTarget = validateBlueprintEdit(current, badTarget);
+          const errorsMissing = validateBlueprintEdit(current, missing);
+
+          const pass =
+            current.modules.length === 8 &&
+            topSum === 90 &&
+            childrenOk &&
+            current.modules.every(
+              (module) =>
+                module.targetAccuracy >= 0 && module.targetAccuracy <= 100,
+            ) &&
+            valid.length === 0 &&
+            errorsTop.some((e) => e.module === "总计") &&
+            errorsChild.some(
+              (e) =>
+                e.module === "数量关系" &&
+                /子行合计 16 超过父行 15/.test(e.message),
+            ) &&
+            errorsTarget.some(
+              (e) =>
+                e.module === "判断推理" &&
+                e.field === "targetAccuracy" &&
+                /超出 0–100/.test(e.message),
+            ) &&
+            errorsMissing.some((e) => /缺少模块/.test(e.message)) &&
+            blueprint.examDate === "2026-12-06" &&
+            isValidExamDate(blueprint.examDate) &&
+            isValidExamDate(null) &&
+            !isValidExamDate("2026-02-31");
+
+          const detail =
+            `${current.modules.length} 行，一级和 ${topSum}/90，子行 ${[...childSums.entries()].map(([p, s]) => `${p}:${s}`).join("/")}；` +
+            `合法 ${valid.length} 错；top91 ${errorsTop.length} 错；child16 ${errorsChild.length} 错；target101 ${errorsTarget.length} 错；missing ${errorsMissing.length} 错；` +
+            `exam_date ${blueprint.examDate}，合法/空/2026-02-31 = ${String(isValidExamDate(blueprint.examDate))}/${String(isValidExamDate(null))}/${String(isValidExamDate("2026-02-31"))}`;
+
+          if (pass) return ok(detail);
+          return fail(detail, "npm run verify -- --only=M4-11");
         }),
     },
   ],

@@ -1,0 +1,247 @@
+#!/usr/bin/env node
+/**
+ * 设置写入器（T4.9）
+ *
+ * 为什么单独一个进程：AGENTS §2.3 规定 apps/web 只读、只有 apps/collector
+ * 能写库。Web 的 Server Action 校验参数后 spawn 本文件，通过 stdin 传 JSON，
+ * stdout 只输出一行 JSON 结果；不把 writer 暴露成 HTTP 接口。
+ *
+ * 支持：
+ *   { action: "updateBlueprint", modules: [{module, questionCount, targetAccuracy}] }
+ *   { action: "updateExamDate", examDate: "YYYY-MM-DD" | null }
+ *
+ * 本文件**不信任** action 传来的值，重新做完整校验；单事务写
+ * blueprints.exam_date + blueprint_modules，写完再 loadActiveBlueprint 复核。
+ *
+ * 手工测试：
+ *   echo '{"action":"updateExamDate","examDate":"2026-12-06"}' | npm run settings
+ */
+import { existsSync } from "node:fs";
+import type { DatabaseSync } from "node:sqlite";
+import {
+  dbPath,
+  isValidExamDate,
+  loadActiveBlueprint,
+  openWriter,
+  validateBlueprintEdit,
+  withTransaction,
+} from "@kg/db";
+import type {
+  BlueprintEditError,
+  BlueprintEditInput,
+} from "@kg/db";
+
+interface RawPayload {
+  action?: unknown;
+  examDate?: unknown;
+  modules?: unknown;
+}
+
+interface RawModule {
+  module?: unknown;
+  questionCount?: unknown;
+  targetAccuracy?: unknown;
+}
+
+interface WriterOk {
+  ok: true;
+  action: string;
+  blueprintId: number;
+  moduleCount: number;
+  examDate: string | null;
+}
+
+interface WriterFail {
+  ok: false;
+  errors: BlueprintEditError[];
+}
+
+function toNumber(value: unknown): number | null {
+  if (typeof value === "number" && Number.isFinite(value)) return value;
+  if (typeof value === "string" && value.trim() !== "") {
+    const n = Number(value);
+    if (Number.isFinite(n)) return n;
+  }
+  return null;
+}
+
+function normalizeExamDate(value: unknown): string | null {
+  if (value === null || value === undefined) return null;
+  if (typeof value !== "string") return null;
+  const trimmed = value.trim();
+  return trimmed === "" ? null : trimmed;
+}
+
+function fail(message: string, module = "form"): WriterFail {
+  return {
+    ok: false,
+    errors: [{ module, field: "form", message }],
+  };
+}
+
+async function readStdin(): Promise<string> {
+  const chunks: Buffer[] = [];
+  for await (const chunk of process.stdin) {
+    chunks.push(Buffer.isBuffer(chunk) ? chunk : Buffer.from(chunk));
+  }
+  return Buffer.concat(chunks).toString("utf8");
+}
+
+function updateBlueprint(
+  db: DatabaseSync,
+  payload: RawPayload,
+): WriterOk | WriterFail {
+  const blueprint = loadActiveBlueprint(db);
+  if (!Array.isArray(payload.modules)) {
+    return fail("modules 必须是数组");
+  }
+
+  const input: BlueprintEditInput[] = payload.modules.map((raw) => {
+    const row = raw as RawModule;
+    return {
+      module: typeof row.module === "string" ? row.module.trim() : "",
+      questionCount: toNumber(row.questionCount),
+      targetAccuracy: toNumber(row.targetAccuracy),
+    };
+  });
+
+  const errors = validateBlueprintEdit(
+    {
+      totalQuestions: blueprint.totalQuestions,
+      modules: blueprint.modules.map((module) => ({
+        module: module.module,
+        parentModule: module.parentModule,
+        questionCount: module.questionCount,
+        targetAccuracy: module.targetAccuracy,
+      })),
+    },
+    input,
+  );
+  if (errors.length > 0) return { ok: false, errors };
+
+  const byModule = new Map(input.map((row) => [row.module, row]));
+
+  withTransaction(db, () => {
+    for (const module of blueprint.modules) {
+      const row = byModule.get(module.module);
+      if (!row || row.questionCount === null || row.targetAccuracy === null) {
+        throw new Error(`模块 ${module.module} 缺少合法输入`);
+      }
+      const result = db
+        .prepare(
+          `UPDATE blueprint_modules
+              SET question_count = ?, target_accuracy = ?
+            WHERE blueprint_id = ? AND module = ?`,
+        )
+        .run(
+          row.questionCount,
+          row.targetAccuracy,
+          blueprint.id,
+          module.module,
+        );
+      if (Number(result.changes) !== 1) {
+        throw new Error(`模块 ${module.module} 更新失败（changes=${result.changes}）`);
+      }
+    }
+
+    // 写完再用同一个 loader 复核；失败会抛出并触发事务回滚。
+    const next = loadActiveBlueprint(db);
+    if (next.totalQuestions !== blueprint.totalQuestions) {
+      throw new Error("复核失败：total_questions 发生变化");
+    }
+    if (next.modules.length !== blueprint.modules.length) {
+      throw new Error("复核失败：模块行数发生变化");
+    }
+  });
+
+  const next = loadActiveBlueprint(db);
+  return {
+    ok: true,
+    action: "updateBlueprint",
+    blueprintId: next.id,
+    moduleCount: next.modules.length,
+    examDate: next.examDate,
+  };
+}
+
+function updateExamDate(
+  db: DatabaseSync,
+  payload: RawPayload,
+): WriterOk | WriterFail {
+  const blueprint = loadActiveBlueprint(db);
+  const examDate = normalizeExamDate(payload.examDate);
+  if (!isValidExamDate(examDate)) {
+    return {
+      ok: false,
+      errors: [
+        {
+          module: "考期",
+          field: "examDate",
+          message: "考期必须是 YYYY-MM-DD，或留空表示未设置",
+        },
+      ],
+    };
+  }
+
+  withTransaction(db, () => {
+    const result = db
+      .prepare(
+        `UPDATE blueprints
+            SET exam_date = ?
+          WHERE id = ? AND is_active = 1`,
+      )
+      .run(examDate, blueprint.id);
+    if (Number(result.changes) !== 1) {
+      throw new Error(`考期更新失败（changes=${result.changes}）`);
+    }
+  });
+
+  return {
+    ok: true,
+    action: "updateExamDate",
+    blueprintId: blueprint.id,
+    moduleCount: blueprint.modules.length,
+    examDate,
+  };
+}
+
+function emit(result: WriterOk | WriterFail): void {
+  process.stdout.write(`${JSON.stringify(result)}\n`);
+  process.exitCode = result.ok ? 0 : 1;
+}
+
+async function main(): Promise<void> {
+  if (!existsSync(dbPath())) {
+    emit(fail(`数据库不存在：${dbPath()}；先跑 npm run db:migrate`));
+    return;
+  }
+
+  let payload: RawPayload;
+  try {
+    payload = JSON.parse(await readStdin()) as RawPayload;
+  } catch {
+    emit(fail("请求不是合法 JSON"));
+    return;
+  }
+
+  const db = openWriter();
+  try {
+    if (payload.action === "updateBlueprint") {
+      emit(updateBlueprint(db, payload));
+      return;
+    }
+    if (payload.action === "updateExamDate") {
+      emit(updateExamDate(db, payload));
+      return;
+    }
+    emit(fail(`未知 action：${String(payload.action)}`));
+  } finally {
+    db.close();
+  }
+}
+
+try {
+  await main();
+} catch (e) {
+  emit(fail(e instanceof Error ? e.message : String(e)));
+}

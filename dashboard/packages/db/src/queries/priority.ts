@@ -30,6 +30,7 @@ export interface BlueprintModuleRow {
   questionCount: number;
   targetAccuracy: number;
   sortOrder: number;
+  note: string | null;
 }
 
 export interface ActiveBlueprint {
@@ -59,6 +60,7 @@ interface BlueprintModuleDbRow {
   question_count: number;
   target_accuracy: number;
   sort_order: number;
+  note: string | null;
 }
 
 /**
@@ -82,7 +84,7 @@ export function loadActiveBlueprint(db: DatabaseSync): ActiveBlueprint {
 
   const rows = db
     .prepare(
-      `SELECT module, parent_module, question_count, target_accuracy, sort_order
+      `SELECT module, parent_module, question_count, target_accuracy, sort_order, note
          FROM blueprint_modules
         WHERE blueprint_id = ?
         ORDER BY sort_order, module`,
@@ -99,6 +101,7 @@ export function loadActiveBlueprint(db: DatabaseSync): ActiveBlueprint {
     questionCount: r.question_count,
     targetAccuracy: r.target_accuracy,
     sortOrder: r.sort_order,
+    note: r.note,
   }));
 
   const topLevel = modules.filter((m) => m.parentModule === null);

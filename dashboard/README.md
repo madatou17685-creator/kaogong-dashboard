@@ -14,6 +14,7 @@
 | `npm run sync -- --incremental` | 增量采集 | 是 |
 | `npm run sync -- --status` | 运维面板 | 否 |
 | `npm run sync -- --rollup` | 重算日汇总 | 是 |
+| `npm run settings` | 设置 writer（stdin JSON；web Server Action 调用） | 是 |
 | `npm run verify` | 数据断言 | 否 |
 | `npm test` | 纯函数单测 | 否 |
 
@@ -33,13 +34,20 @@ npm run sync -- --errors                 # 同步错题清单与生命周期
 npm run sync -- --incremental            # 日常增量（推荐，5 分钟一次）
 npm run sync -- --rollup                 # 全量重算 daily_rollup（手动修复入口）
 npm run sync -- --status                 # 查看同步现状
+npm run settings                         # 设置 writer（从 stdin 读 JSON）
 npm run typecheck                        # 只查 packages/* + collector + scripts
-npm run verify                           # 数据基线校验（107 条）
+npm run verify                           # 数据基线校验（118 条）
 npm run verify -- --only=RPT             # 只跑报告组
 npm run verify -- --only=RPT-03          # 只跑单条
-npm run verify -- --only='!RTY'          # 排除重试组（96 条）
+npm run verify -- --only='!RTY'          # 排除重试组（113 条）
 node --experimental-strip-types scripts/verify.ts --json   # 机器可读（stdout 仅一行 JSON）
 npm run build                            # 构建 web
+```
+
+设置写入只允许走 collector writer（web 本身只读）：
+
+```bash
+echo '{"action":"updateExamDate","examDate":"2026-12-06"}' | npm run settings
 ```
 
 > ⚠️ `--json` 仅用于 `--status` 与 `verify`；采集命令不支持。

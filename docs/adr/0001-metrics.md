@@ -708,3 +708,34 @@ dataAsOf = MAX(sync_runs.finished_at)
    没有周题量；UI 显示「—」，不拿估算值冒充目标。
 5. 周实际作答来自 `daily_rollup`（含专项练习）；实际套卷另查
    `sessions.status=1 AND sheet_type IN (1,2)`，两者分列，不混算。
+
+---
+
+## D30. 设置写路径：Server Action 只转发，collector writer 写库
+
+**背景（2026-10-20，T4.9）**：AGENTS §2.3 规定 `apps/web` 只读、只有
+`apps/collector` 能写库；但设置页需要改蓝图与考期，且用户要求 Server Action。
+
+**决定**：
+
+1. `apps/web/src/app/(dashboard)/settings/actions.ts` 只负责解析 FormData、
+   调 `runSettingsWriter()`、成功后 `revalidatePath`：
+   `/settings`、`/overview`、`/modules`、`/plan`。
+2. `runSettingsWriter()` 用 `spawn` 启动
+   `apps/collector/src/settings.ts`，stdin 传 JSON，stdout 只收一行 JSON；
+   超时 10s，非 0/非法 JSON 返回可读错误。**不走 shell**。
+3. writer 内部重新做完整校验，单事务写 `blueprints.exam_date` +
+   `blueprint_modules`，写完再 `loadActiveBlueprint` 复核；不信任 action 值。
+4. 校验：白名单 8 行、模块名/父子关系不变、一级 Σ=90、子 Σ≤父、
+   question_count 正整数、target 0–100、考期合法 `YYYY-MM-DD` 或空。
+5. 页面不提供删库/清空/重灌/导出 JSON；手动刷新在 T5.2。
+6. 同步状态卡只读：最近 run、上次成功数据写入（排除 rollup）、
+   待处理 report/detail、`dataAsOf`。`dataAsOf` 取 D27 的动态值，
+   **不写死 15:44**；T4.7 的 `--errors` 回填会把 dataAsOf 推进到
+   2026-10-20 05:14:26，这是正确行为。
+
+**代码**：`packages/db/src/queries/blueprint-edit.ts`（校验）、
+`apps/collector/src/settings.ts`（writer）、
+`apps/web/src/lib/settings-writer.ts`（spawn）、
+`apps/web/src/app/(dashboard)/settings/actions.ts`（Server Action）。
+**断言**：M4-11 锁 8 行 / Σ90 / 子 5+5 / 拒绝 top91、child16、target101 / 考期。
