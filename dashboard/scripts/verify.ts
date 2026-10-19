@@ -3,17 +3,17 @@
  * 数据基线校验（任务书 §10）— 编排器
  *
  * 运行：
- *   npm run verify                       全部 63 条
+ *   npm run verify                       全部 83 条
  *   npm run verify -- --only=RPT         只跑报告组
  *   npm run verify -- --only=RPT-03      只跑单条
- *   npm run verify -- --only=!RTY        排除重试组（58 条）
+ *   npm run verify -- --only=!RTY        排除重试组（78 条）
  *   npm run verify -- --only=RPT,!RPT-03 报告组但排除 03
  *   npm run verify -- --json             机器可读（需加 --silent，见下）
  *
  * 原则：所有断言来自任务书 §1 的实测值。数字对不上时**先诊断，不改断言**。
  *
  * 分组（对齐原有 check 函数，只搬家不改逻辑）：
- *   RPT 9 / HIS 8 / SES 11 / ANS 12 / SNP 9 / ERR 4 / INV 5 / RTY 5 = 63
+ *   RPT 9 / HIS 8 / SES 11 / ANS 12 / SNP 9 / ERR 4 / INV 5 / RTY 5 / M2 20 = 83
  */
 import type { Check, CheckGroup, CheckResult } from "./checks/types.ts";
 import { reportGroup } from "./checks/report.ts";
@@ -24,6 +24,7 @@ import { snapshotGroup } from "./checks/snapshot.ts";
 import { errorsGroup } from "./checks/errors.ts";
 import { invariantsGroup } from "./checks/invariants.ts";
 import { retryGroup } from "./checks/retry.ts";
+import { metricsGroup } from "./checks/metrics.ts";
 
 // ---------------------------------------------------------------------------
 // 参数解析
@@ -52,14 +53,14 @@ function parseArgs(argv: string[]): Args {
           "",
           "  --only=RPT           只跑报告组（9 条）",
           "  --only=RPT-03        只跑单条",
-          "  --only=!RTY          排除重试组（58 条）",
+          "  --only=!RTY          排除重试组（78 条）",
           "  --only=RPT,SES       跑两组",
           "  --only=RPT,!RPT-03   报告组但排除 03（8 条）",
           "  --json               机器可读输出（用 npm run --silent，否则 npm banner 污染）",
           "",
           "规则：排除优先于包含；支持组前缀与精确 id 两级匹配。",
           "",
-          "分组：RPT 9 / HIS 8 / SES 11 / ANS 12 / SNP 9 / ERR 4 / INV 5 / RTY 5 = 63",
+          "分组：RPT 9 / HIS 8 / SES 11 / ANS 12 / SNP 9 / ERR 4 / INV 5 / RTY 5 / M2 20 = 83",
         ].join("\n"),
       );
       process.exit(0);
@@ -145,6 +146,7 @@ async function main(): Promise<void> {
     errorsGroup,
     invariantsGroup,
     retryGroup,
+    metricsGroup,
   ];
 
   const groups = filterGroups(allGroups, args.only);

@@ -14,3 +14,4 @@ export * from "./repo/errors.ts";
 export * from "./repo/rollup.ts";
 export * from "./queries/coverage.ts";
 export * from "./queries/priority.ts";
+export * from "./queries/projection.ts";

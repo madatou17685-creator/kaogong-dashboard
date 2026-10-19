@@ -1,0 +1,794 @@
+/**
+ * M2 — 指标层（日汇总 / 覆盖 / ROI / 折算分）
+ *
+ * 纯读：只用 openReader()，不写库。
+ * 失败时 repro 必须能直接粘贴执行（SQL 或单条 verify）。
+ *
+ * 数据来源：
+ *   - daily_rollup：T2.1 全量重算结果
+ *   - keypoint_stats / report_snapshots：最新报告快照
+ *   - blueprints / blueprint_modules：0004 种子
+ *   - session_keypoints：仅数字推理的单场回退（B 方案）
+ */
+import type { DatabaseSync } from "node:sqlite";
+import { near, openReadOnlyDb, sqlCmd } from "./types.ts";
+import type { CheckGroup, CheckResult } from "./types.ts";
+import {
+  getCoverageTotals,
+  getCoverageTree,
+  getDailyRollup,
+  getDigitalReasoningStats,
+  getLeafPriority,
+  getModuleCoverage,
+  getModulePriority,
+  getProjection,
+  getTopRoi,
+  loadActiveBlueprint,
+} from "../../packages/db/src/index.ts";
+
+async function withDb(
+  fn: (db: DatabaseSync) => CheckResult | Promise<CheckResult>,
+): Promise<CheckResult> {
+  const { db, error } = await openReadOnlyDb();
+  if (!db) return { ok: false, detail: error ?? "库不可读" };
+  try {
+    return await fn(db);
+  } finally {
+    db.close();
+  }
+}
+
+function pct(v: number | null | undefined, digits = 2): string {
+  if (v === null || v === undefined) return "-";
+  return `${(v * 100).toFixed(digits)}%`;
+}
+
+const MODULE_NAMES = [
+  "政治理论",
+  "常识判断",
+  "言语理解与表达",
+  "数量关系",
+  "判断推理",
+  "资料分析",
+] as const;
+
+export const metricsGroup: CheckGroup = {
+  prefix: "M2",
+  label: "指标层（日汇总/覆盖/ROI/折算分）",
+  checks: [
+    // ── T2.1 日汇总 ─────────────────────────────────────────────────────
+    {
+      id: "M2-01",
+      name: "daily_rollup 总量",
+      run: () =>
+        withDb((db) => {
+          const rows = getDailyRollup(db);
+          const sessions = rows.reduce((s, r) => s + r.sessions, 0);
+          const completed = rows.reduce((s, r) => s + r.completed, 0);
+          const answered = rows.reduce((s, r) => s + r.answered, 0);
+          const correct = rows.reduce((s, r) => s + r.correct, 0);
+          const seconds = rows.reduce((s, r) => s + (r.seconds_known ?? 0), 0);
+          const timed = rows.reduce((s, r) => s + r.timed_sessions, 0);
+          const ok =
+            rows.length === 98 &&
+            sessions === 375 &&
+            completed === 151 &&
+            answered === 2837 &&
+            correct === 1985 &&
+            seconds === 93832 &&
+            timed === 126;
+          return {
+            ok,
+            detail:
+              `${rows.length} 天 / ${sessions} 场 / ${completed} 完成 / ` +
+              `${answered} 已答 / ${correct} 对 / ${seconds} 秒 / ${timed} 场有耗时`,
+            repro: sqlCmd(
+              "SELECT COUNT(*), SUM(sessions), SUM(completed), SUM(answered), SUM(correct), SUM(seconds_known), SUM(timed_sessions) FROM daily_rollup",
+            ),
+          };
+        }),
+    },
+    {
+      id: "M2-02",
+      name: "三种活跃日口径",
+      run: () =>
+        withDb((db) => {
+          const rows = getDailyRollup(db);
+          const any = rows.length;
+          const completed = rows.filter((r) => r.completed > 0).length;
+          const answered = rows.filter((r) => r.answered > 0).length;
+          return {
+            ok: any === 98 && completed === 57 && answered === 56,
+            detail: `有记录 ${any} / 有完成 ${completed} / 有作答 ${answered}（期望 98/57/56）`,
+            repro: sqlCmd(
+              "SELECT COUNT(*) days_any, SUM(completed>0) days_completed, SUM(answered>0) days_answered FROM daily_rollup",
+            ),
+          };
+        }),
+    },
+    {
+      id: "M2-03",
+      name: "日汇总逐日双向对账",
+      run: () =>
+        withDb((db) => {
+          const row = db
+            .prepare(
+              `WITH direct AS (
+                 SELECT date(updated_time / 1000, 'unixepoch', '+8 hours') AS date,
+                        COUNT(*) AS sessions,
+                        SUM(CASE WHEN status = 1 THEN 1 ELSE 0 END) AS completed,
+                        SUM(answer_count) AS answered,
+                        SUM(correct_count) AS correct,
+                        CASE WHEN SUM(CASE WHEN elapsed_time > 0 THEN 1 ELSE 0 END) > 0
+                             THEN CAST(ROUND(SUM(elapsed_time) / 60.0) AS INTEGER) END AS minutes,
+                        CASE WHEN SUM(CASE WHEN elapsed_time > 0 THEN 1 ELSE 0 END) > 0
+                             THEN SUM(elapsed_time) END AS seconds_known,
+                        SUM(CASE WHEN elapsed_time > 0 THEN 1 ELSE 0 END) AS timed_sessions
+                   FROM sessions
+                  WHERE updated_time IS NOT NULL
+                  GROUP BY date
+               )
+               SELECT
+                 (SELECT COUNT(*) FROM (
+                    SELECT date,sessions,completed,answered,correct,
+                           COALESCE(minutes,-1),COALESCE(seconds_known,-1),timed_sessions
+                      FROM daily_rollup
+                    EXCEPT
+                    SELECT date,sessions,completed,answered,correct,
+                           COALESCE(minutes,-1),COALESCE(seconds_known,-1),timed_sessions
+                      FROM direct
+                 )) AS daily_minus_direct,
+                 (SELECT COUNT(*) FROM (
+                    SELECT date,sessions,completed,answered,correct,
+                           COALESCE(minutes,-1),COALESCE(seconds_known,-1),timed_sessions
+                      FROM direct
+                    EXCEPT
+                    SELECT date,sessions,completed,answered,correct,
+                           COALESCE(minutes,-1),COALESCE(seconds_known,-1),timed_sessions
+                      FROM daily_rollup
+                 )) AS direct_minus_daily`,
+            )
+            .get() as unknown as {
+            daily_minus_direct: number;
+            direct_minus_daily: number;
+          };
+          return {
+            ok:
+              row.daily_minus_direct === 0 && row.direct_minus_daily === 0,
+            detail: `daily−direct=${row.daily_minus_direct} / direct−daily=${row.direct_minus_daily}`,
+            repro: "npm run verify -- --only=M2-03",
+          };
+        }),
+    },
+    {
+      id: "M2-04",
+      name: "2026-03 report 口径",
+      run: () =>
+        withDb((db) => {
+          const daily = db
+            .prepare(
+              `SELECT SUM(sessions) AS sessions, SUM(completed) AS completed,
+                      SUM(answered) AS answered, SUM(correct) AS correct
+                 FROM daily_rollup
+                WHERE date BETWEEN '2026-03-01' AND '2026-03-31'`,
+            )
+            .get() as unknown as {
+            sessions: number;
+            completed: number;
+            answered: number;
+            correct: number;
+          };
+          const q = db
+            .prepare(
+              `SELECT COALESCE(SUM(question_count), 0) AS q
+                 FROM sessions
+                WHERE status = 1
+                  AND date(updated_time / 1000, 'unixepoch', '+8 hours')
+                      BETWEEN '2026-03-01' AND '2026-03-31'`,
+            )
+            .get() as unknown as { q: number };
+          const byModuleQ = db
+            .prepare(
+              `SELECT COALESCE(SUM(json_extract(j.value, '$.q')), 0) AS q
+                 FROM daily_rollup d, json_each(d.by_module) j
+                WHERE d.date BETWEEN '2026-03-01' AND '2026-03-31'`,
+            )
+            .get() as unknown as { q: number };
+
+          const ok =
+            daily.sessions === 85 &&
+            daily.completed === 67 &&
+            daily.answered === 1447 &&
+            daily.correct === 1047 &&
+            q.q === 1641 &&
+            byModuleQ.q === 1641;
+          return {
+            ok,
+            detail:
+              `${daily.sessions} 条 / ${daily.completed} 完成 / ${q.q} 卷面 / ` +
+              `${daily.answered} 已答 / ${daily.correct} 对 / by_module q=${byModuleQ.q}`,
+            repro: sqlCmd(
+              "SELECT COUNT(*), SUM(question_count), SUM(answer_count), SUM(correct_count) FROM sessions WHERE status=1 AND date(updated_time/1000,'unixepoch','+8 hours') BETWEEN '2026-03-01' AND '2026-03-31'",
+            ),
+          };
+        }),
+    },
+    {
+      id: "M2-05",
+      name: "2026-03 history 口径对照",
+      run: () =>
+        withDb((db) => {
+          const practice = db
+            .prepare(
+              `SELECT COUNT(*) AS n, COALESCE(SUM(question_count), 0) AS q
+                 FROM sessions
+                WHERE status = 1
+                  AND sheet_type NOT IN (1, 2)
+                  AND date(updated_time / 1000, 'unixepoch', '+8 hours')
+                      BETWEEN '2026-03-01' AND '2026-03-31'`,
+            )
+            .get() as unknown as { n: number; q: number };
+          const exam = db
+            .prepare(
+              `SELECT COUNT(*) AS n, COALESCE(SUM(question_count), 0) AS q
+                 FROM sessions
+                WHERE status = 1
+                  AND sheet_type IN (1, 2)
+                  AND date(updated_time / 1000, 'unixepoch', '+8 hours')
+                      BETWEEN '2026-03-01' AND '2026-03-31'`,
+            )
+            .get() as unknown as { n: number; q: number };
+          return {
+            ok:
+              practice.n === 57 &&
+              practice.q === 531 &&
+              exam.n === 10 &&
+              exam.q === 1110 &&
+              practice.q + exam.q === 1641,
+            detail: `练习 ${practice.n} 场 / ${practice.q} 题；真题 ${exam.n} 场 / ${exam.q} 题；合计 ${practice.q + exam.q}`,
+            repro: sqlCmd(
+              "SELECT sheet_type IN (1,2) AS is_exam, COUNT(*), SUM(question_count) FROM sessions WHERE status=1 AND date(updated_time/1000,'unixepoch','+8 hours') BETWEEN '2026-03-01' AND '2026-03-31' GROUP BY is_exam",
+            ),
+          };
+        }),
+    },
+    {
+      id: "M2-06",
+      name: "全库题量/正确数对账",
+      run: () =>
+        withDb((db) => {
+          const ses = db
+            .prepare(
+              `SELECT COUNT(*) AS n, COALESCE(SUM(question_count),0) AS q,
+                      COALESCE(SUM(correct_count),0) AS c
+                 FROM sessions`,
+            )
+            .get() as unknown as { n: number; q: number; c: number };
+          const ans = db
+            .prepare(
+              `SELECT COUNT(*) AS n, COALESCE(SUM(correct),0) AS c FROM answers`,
+            )
+            .get() as unknown as { n: number; c: number };
+          const mismatch = db
+            .prepare(
+              `SELECT COUNT(*) AS n FROM sessions s
+                WHERE s.question_count <>
+                      (SELECT COUNT(*) FROM answers a WHERE a.session_id = s.exercise_id)`,
+            )
+            .get() as unknown as { n: number };
+          return {
+            ok:
+              ses.n === 375 &&
+              ses.q === 4109 &&
+              ses.c === 1985 &&
+              ans.n === 4109 &&
+              ans.c === 1985 &&
+              mismatch.n === 0,
+            detail:
+              `sessions ${ses.n} / q=${ses.q} / c=${ses.c}; ` +
+              `answers ${ans.n} / c=${ans.c}; 逐场 mismatch=${mismatch.n}`,
+            repro: sqlCmd(
+              "SELECT COUNT(*), SUM(question_count), SUM(correct_count) FROM sessions; SELECT COUNT(*), SUM(correct) FROM answers",
+            ),
+          };
+        }),
+    },
+
+    // ── T2.2 覆盖与收缩 ─────────────────────────────────────────────────
+    {
+      id: "M2-07",
+      name: "六模块覆盖率",
+      run: () =>
+        withDb((db) => {
+          const modules = getModuleCoverage(db);
+          const expected = new Map<string, number>([
+            ["政治理论", 0.022039757994814176],
+            ["常识判断", 0.031929923707261935],
+            ["言语理解与表达", 0.07829591249280368],
+            ["数量关系", 0.025464556090846524],
+            ["判断推理", 0.07493597594922614],
+            ["资料分析", 0.06138364779874214],
+          ]);
+          const ok =
+            modules.length === 6 &&
+            modules.every((m) => {
+              const e = expected.get(m.name);
+              return e !== undefined && m.coverage !== null && near(m.coverage, e, 0.0001);
+            });
+          const detail = modules
+            .map((m) => `${m.name} ${pct(m.coverage)} (${m.n}/${m.q})`)
+            .join(" | ");
+          return {
+            ok,
+            detail,
+            repro: sqlCmd(
+              "SELECT name, answer_count, question_count, ROUND(100.0*answer_count/question_count,2) FROM keypoint_stats WHERE snapshot_id=(SELECT MAX(id) FROM report_snapshots) AND depth=0 ORDER BY name",
+            ),
+          };
+        }),
+    },
+    {
+      id: "M2-08",
+      name: "覆盖口径总量",
+      run: () =>
+        withDb((db) => {
+          const t = getCoverageTotals(db);
+          if (!t) return { ok: false, detail: "无报告快照" };
+          return {
+            ok:
+              t.outlineAnswered === 1699 &&
+              t.outlineBank === 28663 &&
+              t.outsideOutline === 1531 &&
+              t.reportAnswerCount === 3230 &&
+              t.reportCorrectCount === 2305 &&
+              near(t.coverage, 0.05927502354952378, 0.0001),
+            detail:
+              `大纲内 ${t.outlineAnswered}/${t.outlineBank}=${pct(t.coverage)}; ` +
+              `报告累计 ${t.reportAnswerCount}; 大纲外 ${t.outsideOutline}`,
+            repro: sqlCmd(
+              "SELECT SUM(answer_count), SUM(question_count) FROM keypoint_stats WHERE snapshot_id=(SELECT MAX(id) FROM report_snapshots) AND depth=0",
+            ),
+          };
+        }),
+    },
+    {
+      id: "M2-09",
+      name: "父子节点禁止求和",
+      run: () =>
+        withDb((db) => {
+          const row = db
+            .prepare(
+              `WITH s AS (
+                 SELECT * FROM keypoint_stats
+                  WHERE snapshot_id = (SELECT MAX(id) FROM report_snapshots)
+               ), k AS (
+                 SELECT parent_id, COUNT(*) AS nkids,
+                        SUM(answer_count) AS sum_a, MAX(answer_count) AS max_a
+                   FROM s WHERE parent_id IS NOT NULL GROUP BY parent_id
+               )
+               SELECT COUNT(*) AS parents,
+                      SUM(CASE WHEN p.answer_count = k.sum_a THEN 1 ELSE 0 END) AS equal,
+                      SUM(CASE WHEN p.answer_count <> k.sum_a THEN 1 ELSE 0 END) AS diff,
+                      SUM(CASE WHEN p.answer_count < k.max_a THEN 1 ELSE 0 END) AS parent_lt_max
+                 FROM s p JOIN k ON k.parent_id = p.keypoint_id`,
+            )
+            .get() as unknown as {
+            parents: number;
+            equal: number;
+            diff: number;
+            parent_lt_max: number;
+          };
+          const depth = db
+            .prepare(
+              `SELECT depth, SUM(answer_count) AS n
+                 FROM keypoint_stats
+                WHERE snapshot_id=(SELECT MAX(id) FROM report_snapshots)
+                GROUP BY depth ORDER BY depth`,
+            )
+            .all() as unknown as Array<{ depth: number; n: number }>;
+          const d = new Map(depth.map((x) => [x.depth, x.n]));
+          return {
+            ok:
+              row.parents === 63 &&
+              row.equal === 44 &&
+              row.diff === 19 &&
+              row.parent_lt_max === 0 &&
+              d.get(0) === 1699 &&
+              d.get(1) === 1980 &&
+              d.get(2) === 2184 &&
+              d.get(3) === 1636,
+            detail:
+              `父节点 ${row.parents} / 相等 ${row.equal} / 不等 ${row.diff} / ` +
+              `父<最大子 ${row.parent_lt_max}; depth 求和 0:${d.get(0)} 1:${d.get(1)} 2:${d.get(2)} 3:${d.get(3)}`,
+            repro: sqlCmd(
+              "WITH s AS (SELECT * FROM keypoint_stats WHERE snapshot_id=(SELECT MAX(id) FROM report_snapshots)), k AS (SELECT parent_id, SUM(answer_count) sum_a, MAX(answer_count) max_a FROM s WHERE parent_id IS NOT NULL GROUP BY parent_id) SELECT COUNT(*), SUM(p.answer_count=k.sum_a), SUM(p.answer_count<>k.sum_a), SUM(p.answer_count<k.max_a) FROM s p JOIN k ON k.parent_id=p.keypoint_id",
+            ),
+          };
+        }),
+    },
+    {
+      id: "M2-10",
+      name: "唯物史观收缩正确率",
+      run: () =>
+        withDb((db) => {
+          const node = getCoverageTree(db).find((n) => n.name === "唯物史观");
+          if (!node) return { ok: false, detail: "未找到唯物史观" };
+          return {
+            ok:
+              node.n === 1 &&
+              near(node.shrunkAccuracy, 0.5331465919701214, 0.0001) &&
+              node.shrunkAccuracy < 0.7 &&
+              node.priorFrom === "政治理论" &&
+              node.priorN === 51,
+            detail:
+              `n=${node.n} 原始=${pct(node.rawAccuracy)} 先验=${pct(node.prior)} ` +
+              `(${node.priorFrom} n=${node.priorN}) 收缩=${pct(node.shrunkAccuracy)}`,
+            repro: sqlCmd(
+              "SELECT name, answer_count, correct_count, correct_ratio FROM keypoint_stats WHERE snapshot_id=(SELECT MAX(id) FROM report_snapshots) AND name='唯物史观'",
+            ),
+          };
+        }),
+    },
+
+    // ── T2.3 ROI ────────────────────────────────────────────────────────
+    {
+      id: "M2-11",
+      name: "ROI 手算样本（并列关系）",
+      run: () =>
+        withDb((db) => {
+          const rows = getLeafPriority(db);
+          const node = rows.find((r) => r.name === "关联关系-并列关系");
+          if (!node) return { ok: false, detail: "未找到关联关系-并列关系" };
+          return {
+            ok:
+              node.n === 38 &&
+              node.q === 488 &&
+              node.blueprintQ === 15 &&
+              near(node.shrunkAccuracy, 0.6383431790081056, 0.0001) &&
+              near(node.gap, 0.1616568209918945, 1e-9) &&
+              near(node.share, 488 / 6948, 1e-9) &&
+              near(node.roi, 0.02394892839762703, 1e-9),
+            detail:
+              `n=${node.n} q=${node.q} 收缩=${pct(node.shrunkAccuracy)} ` +
+              `g=${pct(node.gap)} share=${node.share.toFixed(6)} ROI=${node.roi.toFixed(7)}`,
+            repro: "npm run verify -- --only=M2-11",
+          };
+        }),
+    },
+    {
+      id: "M2-12",
+      name: "Top10 稳定 + Top3",
+      run: () =>
+        withDb((db) => {
+          const a = getTopRoi(db, 10);
+          const b = getTopRoi(db, 10);
+          const same =
+            a.length === b.length &&
+            a.every((r, i) => r.keypointId === b[i]?.keypointId);
+          const top3 = a.slice(0, 3);
+          const expected = [
+            ["重要会议讲话", 0.07771608976573575],
+            ["经济建设", 0.07420619443594834],
+            ["和差倍比问题", 0.05650147100595013],
+          ] as const;
+          const ok =
+            same &&
+            top3.length === 3 &&
+            top3.every(
+              (r, i) =>
+                r.name === expected[i]?.[0] &&
+                near(r.roi, expected[i]?.[1] ?? 0, 1e-9),
+            );
+          return {
+            ok,
+            detail:
+              `两次一致=${same}; Top3 ` +
+              top3.map((r) => `${r.name} ${r.roi.toFixed(7)}`).join(" / "),
+            repro: "npm run verify -- --only=M2-12",
+          };
+        }),
+    },
+    {
+      id: "M2-13",
+      name: "模块 ROI + 判断为 0",
+      run: () =>
+        withDb((db) => {
+          const rows = getModulePriority(db);
+          const byName = new Map(rows.map((r) => [r.module, r]));
+          const expected = new Map<string, number>([
+            ["数量关系", 0.2270526448026041],
+            ["资料分析", 0.19151481897042],
+            ["常识判断", 0.11776604781196381],
+            ["言语理解与表达", 0.11569958170764245],
+            ["政治理论", 0.1052517594398236],
+            ["判断推理", 0],
+          ]);
+          const ok =
+            rows.length === 6 &&
+            rows.every((r) => {
+              const e = expected.get(r.module);
+              return e !== undefined && near(r.roi, e, 1e-9);
+            }) &&
+            byName.get("判断推理")?.gap === 0 &&
+            byName.get("判断推理")?.roi === 0;
+          return {
+            ok,
+            detail: rows
+              .map(
+                (r) =>
+                  `${r.module} ROI=${r.roi.toFixed(4)} gap=${pct(r.gap)} q_eff=${r.blueprintQ}`,
+              )
+              .join(" | "),
+            repro: "npm run verify -- --only=M2-13",
+          };
+        }),
+    },
+
+    // ── T2.4 折算分 + 蓝图 ──────────────────────────────────────────────
+    {
+      id: "M2-14",
+      name: "蓝图种子 + active 唯一索引",
+      run: () =>
+        withDb((db) => {
+          const bp = loadActiveBlueprint(db);
+          const targets = new Map(
+            bp.topLevel.map((m) => [m.module, m.targetAccuracy]),
+          );
+          const expectedTargets = new Map<string, number>([
+            ["政治理论", 65],
+            ["常识判断", 65],
+            ["言语理解与表达", 82],
+            ["数量关系", 65],
+            ["判断推理", 75],
+            ["资料分析", 88],
+          ]);
+          const idx = db
+            .prepare(
+              `SELECT il.name, il."unique" AS is_unique, il.partial AS is_partial,
+                      sm.sql AS index_sql
+                 FROM pragma_index_list('blueprints') il
+                 JOIN sqlite_master sm ON sm.type='index' AND sm.name=il.name
+                WHERE il.name='idx_blueprints_one_active'`,
+            )
+            .get() as unknown as
+            | { name: string; is_unique: number; is_partial: number; index_sql: string }
+            | undefined;
+          const targetOk =
+            bp.topLevel.length === 6 &&
+            bp.modules.length === 8 &&
+            [...expectedTargets].every(
+              ([name, value]) => targets.get(name) === value,
+            );
+          const indexOk =
+            idx !== undefined &&
+            idx.is_unique === 1 &&
+            idx.is_partial === 1 &&
+            idx.index_sql.includes("WHERE is_active = 1");
+          return {
+            ok:
+              bp.id === 1 &&
+              bp.totalQuestions === 90 &&
+              bp.topLevel.reduce((s, m) => s + m.questionCount, 0) === 90 &&
+              targetOk &&
+              indexOk,
+            detail:
+              `id=${bp.id} total=${bp.totalQuestions} 一级=${bp.topLevel.length} 模块行=${bp.modules.length}; ` +
+              `targets=${bp.topLevel.map((m) => `${m.module}:${m.targetAccuracy}`).join(",")}; ` +
+              `index unique/partial=${idx?.is_unique ?? "-"}/${idx?.is_partial ?? "-"}`,
+            repro: sqlCmd(
+              "SELECT name, is_active, total_questions FROM blueprints; SELECT module, parent_module, question_count, target_accuracy FROM blueprint_modules ORDER BY sort_order",
+            ),
+          };
+        }),
+    },
+    {
+      id: "M2-15",
+      name: "折算分 A（缺失模块按 0）",
+      run: () =>
+        withDb((db) => {
+          const a = getProjection(db, { method: "A" });
+          const missing = a.missing.map((m) => m.module).sort().join(",");
+          return {
+            ok:
+              a.method === "A" &&
+              near(a.score, 60.29879826705344, 0.01) &&
+              a.sourceCounts.report === 6 &&
+              a.sourceCounts.session === 0 &&
+              a.sourceCounts.zero === 2 &&
+              missing === "数字推理,科学推理",
+            detail:
+              `A=${a.score.toFixed(4)}; sources report/session/zero=` +
+              `${a.sourceCounts.report}/${a.sourceCounts.session}/${a.sourceCounts.zero}; missing=${missing}`,
+            repro: "npm run verify -- --only=M2-15",
+          };
+        }),
+    },
+    {
+      id: "M2-16",
+      name: "折算分 B / B−A",
+      run: () =>
+        withDb((db) => {
+          const a = getProjection(db, { method: "A" });
+          const b = getProjection(db, { method: "B" });
+          const digital = getDigitalReasoningStats(db);
+          return {
+            ok:
+              b.method === "B" &&
+              near(b.score, 61.854353822609, 0.01) &&
+              near(b.score - a.score, 1.5555555555555, 0.01) &&
+              digital.sessions === 9 &&
+              digital.questions === 50 &&
+              digital.correct === 14 &&
+              near(digital.accuracy, 0.28, 1e-9),
+            detail:
+              `A=${a.score.toFixed(4)} B=${b.score.toFixed(4)} diff=${(b.score - a.score).toFixed(4)}; ` +
+              `数字推理 ${digital.sessions} 场/${digital.questions} 题/对 ${digital.correct}=${pct(digital.accuracy)}`,
+            repro: "npm run verify -- --only=M2-16",
+          };
+        }),
+    },
+    {
+      id: "M2-17",
+      name: "蓝图子行约束 + residual",
+      run: () =>
+        withDb((db) => {
+          const bp = loadActiveBlueprint(db);
+          const children = bp.modules.filter((m) => m.parentModule !== null);
+          const childSum = children.reduce((s, m) => s + m.questionCount, 0);
+          const parentQ = new Map(
+            bp.topLevel.map((m) => [m.module, m.questionCount]),
+          );
+          const childQ = new Map<string, number>();
+          for (const c of children) {
+            childQ.set(c.parentModule ?? "", (childQ.get(c.parentModule ?? "") ?? 0) + c.questionCount);
+          }
+          const boundsOk = [...childQ].every(
+            ([parent, sum]) => sum <= (parentQ.get(parent) ?? 0),
+          );
+          const a = getProjection(db, { method: "A" });
+          const residual = (name: string) =>
+            a.lines.find((l) => l.module === name && l.parentModule === null)
+              ?.questionCount;
+          return {
+            ok:
+              childSum === 10 &&
+              children.length === 2 &&
+              boundsOk &&
+              bp.effectiveQ.get("数量关系") === 10 &&
+              bp.effectiveQ.get("判断推理") === 20 &&
+              residual("数量关系") === 10 &&
+              residual("判断推理") === 20,
+            detail:
+              `子行 ${children.length} 条 Σ=${childSum}; ` +
+              `effective 数量=${bp.effectiveQ.get("数量关系")} 判断=${bp.effectiveQ.get("判断推理")}; ` +
+              `projection residual 数量=${residual("数量关系")} 判断=${residual("判断推理")}`,
+            repro: sqlCmd(
+              "SELECT p.module, p.question_count, SUM(c.question_count) child_q, p.question_count-SUM(c.question_count) effective_q FROM blueprint_modules p JOIN blueprint_modules c ON c.blueprint_id=p.blueprint_id AND c.parent_module=p.module WHERE p.blueprint_id=1 AND p.parent_module IS NULL GROUP BY p.module, p.question_count",
+            ),
+          };
+        }),
+    },
+    {
+      id: "M2-18",
+      name: "by_module 逐日 q/c 对账",
+      run: () =>
+        withDb((db) => {
+          const totals = db
+            .prepare(
+              `SELECT
+                 (SELECT COUNT(*) FROM daily_rollup WHERE by_module IS NULL) AS null_days,
+                 (SELECT COUNT(*) FROM daily_rollup WHERE by_module IS NOT NULL) AS nonnull_days,
+                 (SELECT COALESCE(SUM(json_extract(j.value,'$.q')),0)
+                    FROM daily_rollup d, json_each(d.by_module) j) AS q_total,
+                 (SELECT COALESCE(SUM(json_extract(j.value,'$.c')),0)
+                    FROM daily_rollup d, json_each(d.by_module) j) AS c_total,
+                 (SELECT COUNT(*) FROM daily_rollup d, json_each(d.by_module) j
+                   WHERE j.key NOT IN ('政治理论','常识判断','言语理解与表达','数量关系','判断推理','资料分析')) AS unknown_keys`,
+            )
+            .get() as unknown as {
+            null_days: number;
+            nonnull_days: number;
+            q_total: number;
+            c_total: number;
+            unknown_keys: number;
+          };
+          const mismatch = db
+            .prepare(
+              `WITH per_day AS (
+                 SELECT d.date,
+                        SUM(json_extract(j.value,'$.q')) AS q,
+                        SUM(json_extract(j.value,'$.c')) AS c
+                   FROM daily_rollup d, json_each(d.by_module) j
+                  GROUP BY d.date
+               ), expected AS (
+                 SELECT date(updated_time/1000,'unixepoch','+8 hours') AS date,
+                        SUM(question_count) AS q, SUM(correct_count) AS c
+                   FROM sessions
+                  WHERE status=1 AND updated_time IS NOT NULL
+                  GROUP BY date
+               )
+               SELECT COUNT(*) AS n
+                 FROM daily_rollup d
+                 LEFT JOIN per_day p ON p.date=d.date
+                 LEFT JOIN expected e ON e.date=d.date
+                WHERE (d.completed > 0
+                       AND (COALESCE(p.q,-1) <> COALESCE(e.q,-1)
+                            OR COALESCE(p.c,-1) <> COALESCE(e.c,-1)))
+                   OR (d.completed = 0 AND d.by_module IS NOT NULL)`,
+            )
+            .get() as unknown as { n: number };
+          return {
+            ok:
+              totals.null_days === 41 &&
+              totals.nonnull_days === 57 &&
+              totals.q_total === 4109 &&
+              totals.c_total === 1985 &&
+              totals.unknown_keys === 0 &&
+              mismatch.n === 0,
+            detail:
+              `NULL ${totals.null_days} / 非 NULL ${totals.nonnull_days}; ` +
+              `Σq=${totals.q_total} Σc=${totals.c_total}; unknown=${totals.unknown_keys}; mismatch=${mismatch.n}`,
+            repro: sqlCmd(
+              "SELECT SUM(json_extract(j.value,'$.q')), SUM(json_extract(j.value,'$.c')) FROM daily_rollup d, json_each(d.by_module) j",
+            ),
+          };
+        }),
+    },
+    {
+      id: "M2-19",
+      name: "ROI 使用 effective_q（反证）",
+      run: () =>
+        withDb((db) => {
+          const top = getTopRoi(db, 10);
+          const node = top.find((r) => r.name === "和差倍比问题");
+          const modules = getModulePriority(db);
+          const quantity = modules.find((m) => m.module === "数量关系");
+          const wrongRoi = node ? node.roi * (15 / 10) : 0;
+          return {
+            ok:
+              node !== undefined &&
+              node.blueprintQ === 10 &&
+              near(node.roi, 0.05650147100595013, 1e-9) &&
+              Math.abs(node.roi - 0.0847522065089252) > 0.001 &&
+              near(wrongRoi, 0.0847522065089252, 1e-9) &&
+              quantity?.blueprintQ === 10 &&
+              quantity?.blueprintFullQ === 15 &&
+              near(quantity.roi, 0.2270526448026041, 1e-9),
+            detail:
+              `和差倍比 ROI=${node?.roi.toFixed(7)} (q_eff=${node?.blueprintQ}); ` +
+              `若用 15 会变成 ${wrongRoi.toFixed(7)}; ` +
+              `数量模块 ROI=${quantity?.roi.toFixed(4)} q_eff=${quantity?.blueprintQ}/${quantity?.blueprintFullQ}`,
+            repro: "npm run verify -- --only=M2-19",
+          };
+        }),
+    },
+    {
+      id: "M2-20",
+      name: "projection 来源覆盖 + 科推情景",
+      run: () =>
+        withDb((db) => {
+          const b = getProjection(db, { method: "B" });
+          const c = getProjection(db, {
+            method: "B",
+            scienceAccuracy: 0.6,
+          });
+          const delta = c.score - b.score;
+          return {
+            ok:
+              b.sourceCounts.report === 6 &&
+              b.sourceCounts.session === 1 &&
+              b.sourceCounts.zero === 1 &&
+              b.sourceCounts.scenario === 0 &&
+              c.sourceCounts.scenario === 1 &&
+              c.sourceCounts.zero === 0 &&
+              c.missing.length === 0 &&
+              near(delta, 3.3333333333333, 0.01),
+            detail:
+              `B sources report/session/zero=${b.sourceCounts.report}/${b.sourceCounts.session}/${b.sourceCounts.zero}; ` +
+              `科推 60% Δ=${delta.toFixed(4)} → ${c.score.toFixed(4)}`,
+            repro: "npm run verify -- --only=M2-20",
+          };
+        }),
+    },
+  ],
+};
