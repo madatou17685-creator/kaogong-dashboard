@@ -610,3 +610,40 @@ nearest-rank 会得到 144，M2-25 专门锁死这一点。中位数用同一函
 **代码**：`packages/db/src/queries/coverage.ts`（作答正确率与收缩）、
 `speed.ts`（单场卷面得分率）；页面文案见 `apps/web/src/app/(dashboard)/modules/page.tsx`。
 **断言**：M4-01、M4-08，以及 M2 组既有的覆盖/ROI 断言不受影响。
+
+---
+
+## D27. 数据截至 = 最后一次成功的数据写入（不是 rollup）
+
+**问题**：T4.1 初版顶栏用 `MAX(daily_rollup.recomputed_at)` 当「数据截至」。
+那是**汇总重算时间**：跑一次 `--rollup` 就会把它刷新到现在，但一条采集数据都没更新。
+结果是顶栏显示「刚刚同步」，实际数据可能已经几天没动 —— 这正是 T5.1 要防的误读。
+
+**决定**：
+
+```
+dataAsOf = MAX(sync_runs.finished_at)
+           WHERE status = 'ok'
+             AND mode IN ('history','session_report','session_detail',
+                          'report_snapshot','wrong_questions','incremental')
+           -- 显式排除 'rollup'
+        ?? MAX(report_snapshots.captured_at)   -- 没有任何成功采集记录时回退
+        ?? null
+```
+
+1. `rollup` 只重算 `daily_rollup`，**不改变数据新鲜度**，必须排除。
+2. `status='ok'` 是硬条件；`failed` / `partial` / `auth_error` 都不算「成功写入」。
+3. 回退顺序写死：`sync_runs` → `report_snapshots.captured_at` → `null`。
+   新库或从未成功同步时，报告快照时间至少能表示「这份数据是什么时候抓的」。
+4. 顶栏只显示 `dataAsOf`；页脚可以并列显示
+   「报告快照 MM-DD HH:mm · 汇总重算 MM-DD HH:mm · append-only」，
+   两者语义不同，**禁止**用一个替代另一个。
+
+**为什么不用 `sessions.updated_time`**：那是粉笔侧的练习时间，
+不是本地采集时间；用它会让「数据截至」变成「最近一次做题」。
+
+**代码**：`apps/web/src/lib/queries/meta.ts`（`readTopbarMeta` 返回
+`dataAsOf` / `dataAsOfSource` / `reportSnapshotAt` / `rollupAt`）；
+`apps/web/src/components/topbar-meta.tsx` 只消费 `dataAsOf`。
+**断言**：M4-02 锁「本周题量按今天算」；D27 的 SQL 形态由 M4 组人工复核 + 本 ADR 约束
+（本组保持 8 条，不因口径修正扩编）。

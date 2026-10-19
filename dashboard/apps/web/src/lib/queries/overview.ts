@@ -22,6 +22,7 @@ import type {
   RecentSessionRow,
   WrongDebtSummary,
 } from "@kg/db";
+import { readTopbarMeta } from "./meta";
 
 /** 总览「近 30 天」图的固定窗口长度 */
 export const OVERVIEW_WINDOW_DAYS = 30;
@@ -55,6 +56,10 @@ export interface OverviewData {
   } | null;
   topRoi: KeypointPriorityRow[];
   recentSessions: RecentSessionRow[];
+  /** 最新报告快照时间（页脚） */
+  reportSnapshotAt: number | null;
+  /** daily_rollup 最近一次重算时间（页脚，与数据新鲜度无关） */
+  rollupAt: number | null;
 }
 
 function dayDiff(from: string, to: string): number {
@@ -85,6 +90,7 @@ export function readOverview(
   const coverage = getCoverageTotals(db);
   const habits = getHabits(db, { asOf });
   const debt = getWrongDebt(db);
+  const meta = readTopbarMeta(db);
 
   // 蓝图缺失时 getProjection 会抛错；总览不应该因此整页 500。
   let projection: ProjectionResult | null = null;
@@ -134,5 +140,7 @@ export function readOverview(
           },
     topRoi: getTopRoi(db, 5),
     recentSessions: getRecentSessions(db, 5),
+    reportSnapshotAt: meta.reportSnapshotAt,
+    rollupAt: meta.rollupAt,
   };
 }

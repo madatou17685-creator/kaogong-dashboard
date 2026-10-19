@@ -69,6 +69,10 @@ export async function TopbarMeta() {
     const meta = withReader(readTopbarMeta);
     const now = Date.now();
     const tone = freshness(meta.dataAsOf, now);
+    const sourceNote =
+      meta.dataAsOfSource === "report_snapshots"
+        ? "（无成功采集记录，回退报告快照时间）"
+        : "";
 
     if (meta.dataAsOf === null) {
       return (
@@ -90,12 +94,12 @@ export async function TopbarMeta() {
     }
 
     const { date, time } = formatAsOf(meta.dataAsOf);
-    const label = `数据截至 ${date} ${time}`;
+    const label = `数据截至 ${date} ${time}${sourceNote}`;
 
     return (
       <span
         className="inline-flex min-w-0 items-center gap-2 text-xs text-muted"
-        title={`${label}，${tone.title}`}
+        title={`${label}，${tone.title}；口径：最后一次成功的数据写入，不含汇总重算`}
         aria-label={`${label}，${tone.title}`}
       >
         <span className="truncate">

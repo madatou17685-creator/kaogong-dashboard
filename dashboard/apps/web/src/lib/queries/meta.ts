@@ -2,25 +2,86 @@ import "server-only";
 
 import type { DatabaseSync } from "node:sqlite";
 
+/**
+ * 顶栏「数据截至」的口径（ADR D27）。
+ *
+ * dataAsOf = 最后一次**成功的数据写入**，不是汇总重算时间。
+ *
+ *   MAX(sync_runs.finished_at)
+ *   WHERE status = 'ok'
+ *     AND mode IN ('history','session_report','session_detail',
+ *                  'report_snapshot','wrong_questions','incremental')
+ *
+ * `rollup` 被显式排除：它只重算 daily_rollup，不改变任何采集数据的新鲜度。
+ * 若一条命中的记录都没有（新库、从未成功同步），回退到
+ * MAX(report_snapshots.captured_at)；再为空才是 null。
+ *
+ * reportSnapshotAt / rollupAt 只用于页脚并列展示与排查，
+ * **不得**用来表示「数据截至」。
+ */
+const DATA_WRITE_MODES = [
+  "history",
+  "session_report",
+  "session_detail",
+  "report_snapshot",
+  "wrong_questions",
+  "incremental",
+] as const;
+
+const MODE_PLACEHOLDERS = DATA_WRITE_MODES.map(() => "?").join(", ");
+
 export interface TopbarMeta {
-  /** MAX(daily_rollup.recomputed_at)，毫秒时间戳 */
+  /** 最后一次成功的数据写入；为空时回退报告快照时间 */
   dataAsOf: number | null;
+  /** 该时间来自 sync_runs 还是 report_snapshots 回退 */
+  dataAsOfSource: "sync_runs" | "report_snapshots" | "none";
+  /** 最新报告快照的采集时间（仅页脚/排查） */
+  reportSnapshotAt: number | null;
+  /** 最新 daily_rollup 重算时间（仅调试） */
+  rollupAt: number | null;
   /** MAX(daily_rollup.date)，YYYY-MM-DD（Asia/Shanghai） */
   latestRollupDate: string | null;
 }
 
 export function readTopbarMeta(db: DatabaseSync): TopbarMeta {
-  const row = db
+  const writeRow = db
     .prepare(
-      "SELECT MAX(recomputed_at) AS dataAsOf, MAX(date) AS latestRollupDate FROM daily_rollup",
+      `SELECT MAX(finished_at) AS dataAsOf
+         FROM sync_runs
+        WHERE status = 'ok'
+          AND mode IN (${MODE_PLACEHOLDERS})
+          AND finished_at IS NOT NULL`,
+    )
+    .get(...DATA_WRITE_MODES) as { dataAsOf: number | null } | undefined;
+
+  const snapshotRow = db
+    .prepare(
+      `SELECT MAX(captured_at) AS reportSnapshotAt FROM report_snapshots`,
+    )
+    .get() as { reportSnapshotAt: number | null } | undefined;
+
+  const rollupRow = db
+    .prepare(
+      `SELECT MAX(recomputed_at) AS rollupAt, MAX(date) AS latestRollupDate
+         FROM daily_rollup`,
     )
     .get() as
-    | { dataAsOf: number | null; latestRollupDate: string | null }
+    | { rollupAt: number | null; latestRollupDate: string | null }
     | undefined;
 
+  const reportSnapshotAt = snapshotRow?.reportSnapshotAt ?? null;
+  const fromSyncRuns = writeRow?.dataAsOf ?? null;
+
   return {
-    dataAsOf: row?.dataAsOf ?? null,
-    latestRollupDate: row?.latestRollupDate ?? null,
+    dataAsOf: fromSyncRuns ?? reportSnapshotAt,
+    dataAsOfSource: fromSyncRuns !== null
+      ? "sync_runs"
+      : reportSnapshotAt !== null
+        ? "report_snapshots"
+        : "none",
+    reportSnapshotAt,
+    rollupAt: rollupRow?.rollupAt ?? null,
+    latestRollupDate: rollupRow?.latestRollupDate ?? null,
   };
 }
 

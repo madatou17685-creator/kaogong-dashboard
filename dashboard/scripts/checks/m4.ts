@@ -25,6 +25,8 @@ import {
   getLeafPriority,
   countWrongByPrefix,
   getActiveWrongPaths,
+  todayShanghai,
+  weekStart,
 } from "../../packages/db/src/index.ts";
 
 async function withDb(
@@ -50,6 +52,16 @@ function fail(detail: string, repro: string): CheckResult {
 function pct(v: number | null | undefined, digits = 2): string {
   if (v === null || v === undefined) return "-";
   return `${(v * 100).toFixed(digits)}%`;
+}
+
+/**
+ * 本周一（Asia/Shanghai，周一为一周起点）。
+ *
+ * todayShanghai() 已按 Asia/Shanghai 给出 YYYY-MM-DD；weekStart() 用 UTC
+ * 解析同日零点再退回周一，对日期字符串是纯日历运算，不受进程时区影响。
+ */
+function startOfWeekShanghai(today: string): string {
+  return weekStart(today);
 }
 
 export const m4Group: CheckGroup = {
@@ -107,20 +119,28 @@ export const m4Group: CheckGroup = {
     },
     {
       id: "M4-02",
-      name: "总览 本周题量按今天算 = 0",
+      name: "总览 本周题量按今天算（周一起）",
       run: () =>
         withDb((db) => {
+          // 不能写死日期：下周跑就会去查上一周，看着通过其实测错了窗口。
+          const today = todayShanghai();
+          const weekStart = startOfWeekShanghai(today);
           const daily = getDailyRollup(db);
-          const weekStart = "2026-10-19";
           const week = daily
-            .filter((r) => r.date >= weekStart && r.date <= "2026-10-19")
+            .filter((r) => r.date >= weekStart && r.date <= today)
             .reduce((s, r) => s + r.answered, 0);
+          const inRange = daily
+            .filter((r) => r.date >= weekStart && r.date <= today)
+            .map((r) => `${r.date}:answered=${r.answered}`);
+
           if (week === 0) {
-            return ok(`2026-10-19 起 answered=${week}`);
+            return ok(
+              `今天 ${today}，本周一 ${weekStart}（Asia/Shanghai）；${weekStart}..${today} answered 合计 0${inRange.length === 0 ? "（无日行）" : `；行：${inRange.join("，")}`}`,
+            );
           }
           return fail(
-            `本周题量应为 0，实际 ${week}`,
-            `sqlite3 data/fenbi.db "SELECT date,answered FROM daily_rollup WHERE date>='2026-10-19'"`,
+            `今天 ${today}，本周一 ${weekStart}；期望 0，实际 ${week}（${inRange.join("，")}）`,
+            `sqlite3 data/fenbi.db "SELECT date,answered FROM daily_rollup WHERE date BETWEEN '${weekStart}' AND '${today}'"`,
           );
         }),
     },

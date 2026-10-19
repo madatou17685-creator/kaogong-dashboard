@@ -196,7 +196,7 @@ async function OverviewContent() {
           valueTitle={`本周（周一起）${data.weekAnswered} 题；按完成时间归日（Asia/Shanghai）`}
           caption={
             <span>
-              按完成时间归日
+              本周（周一起）
               <span className="mx-1 text-subtle">·</span>
               今天 {data.today}
             </span>
@@ -250,8 +250,8 @@ async function OverviewContent() {
               ariaLabel={`近 30 天日题量与正确率，${window.start} 至 ${window.end}，共 ${window.answered} 题`}
             />
             <p className="mt-2 text-xs leading-5 text-subtle">
-              柱 = 日作答数（correct/answered 口径的分子分母同源）；线 = 当日
-              correct/answered；无作答日留空不补 0。
+              柱 = 当日作答数；线 = 当日正确率（correct/answered）；
+              无作答日留空，不补 0。
             </p>
           </>
         ) : (
@@ -423,16 +423,18 @@ async function OverviewContent() {
         </Panel>
       </div>
 
-      <footer className="flex flex-wrap items-center justify-between gap-2 border-t border-line pt-3 text-xs text-subtle">
+      <footer className="flex flex-wrap items-center justify-between gap-x-4 gap-y-1 border-t border-line pt-3 text-xs text-subtle">
         <span className="inline-flex items-center gap-1">
           <Target className="size-3" aria-hidden />
           活跃日 {habits.activeDays.any}（有记录）/ {habits.activeDays.answered}
           （有作答）
         </span>
-        <span>
-          数据截至 {formatDateTime(snapshot?.capturedAt)}
+        <span className="tabular-nums">
+          报告快照 {formatDateTime(data.reportSnapshotAt)}
           <span className="mx-1">·</span>
-          报告快照为 append-only
+          汇总重算 {formatDateTime(data.rollupAt)}
+          <span className="mx-1">·</span>
+          append-only
         </span>
       </footer>
     </div>
