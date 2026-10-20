@@ -1,46 +1,52 @@
 # 考公必胜！
 
-行测学习数据仪表盘 + 备考计划。
+粉笔（fenbi.com）行测学习仪表盘：把练习历史、单场报告、逐题明细与错题本采集到本机 SQLite，按报告口径与单场口径分别计算指标，在本机 Web 上查看趋势、模块、套卷、速度、错题与计划。
 
-## 目录
+## 目录索引
 
 | 路径 | 说明 |
 |---|---|
-| `学习仪表盘-任务书.md` | 实施任务书（52 个任务卡、数据基线、验收标准） |
-| `AGENTS.md` | 项目规则，AI 每轮自动读取 |
-| `docs/adr/0001-metrics.md` | 指标口径决策（为什么这样算） |
-| `docs/progress.md` | 每轮进展记录 |
-| `dashboard/` | 代码根（npm workspaces） |
+| [`dashboard/`](dashboard/) | 代码根（npm workspaces）；**运维手册见 [`dashboard/README.md`](dashboard/README.md)** |
+| [`学习仪表盘-任务书.md`](学习仪表盘-任务书.md) | 实施任务书：任务卡、数据基线、验收标准 |
+| [`docs/adr/0001-metrics.md`](docs/adr/0001-metrics.md) | 指标口径决策（为什么这样算） |
+| [`docs/progress.md`](docs/progress.md) | 每轮进展、实测输出与偏差记录 |
+| [`docs/backlog.md`](docs/backlog.md) | 范围外想法与待办 |
+| [`dashboard/docs/evidence/`](dashboard/docs/evidence/) | 验收证据（截图、审计 JSON） |
+| [`AGENTS.md`](AGENTS.md) | 项目规则（AI 每轮自动读取） |
 
 ## 快速开始
 
 ```bash
 cd "/Users/faust/Documents/考公必胜！/dashboard"
 
-npm install          # 首次
-npm run build        # 构建 web
-npm run dev          # 开发（http://127.0.0.1:3000）
-npm run verify       # 数据基线校验
+npm install
+cp .env.example .env
+mkdir -p .secrets && cp /path/to/cookie.txt .secrets/cookie.txt && chmod 600 .secrets/cookie.txt
+npm run db:migrate
+npm run build
+npm start                 # http://127.0.0.1:3108
 ```
 
-## 本地使用与远程访问
+开发模式用 `npm run dev`（`http://127.0.0.1:3107`）。两个端口都只监听 `127.0.0.1`。
 
-- 默认只监听 `127.0.0.1`，同网段其他设备无法访问。
-- 不要改成 `0.0.0.0`；不要把 3000 端口映射到公网。
-- 需要手机/平板访问时，用 Tailscale：在 Mac 上执行
-  `tailscale serve --bg 3000` 反代到 `127.0.0.1:3000`，再从同一 tailnet
-  的设备访问；也可用 Cloudflare Tunnel + Access。不要把应用本身绑定到
-  Tailscale IP 或 `0.0.0.0`。
-- 本项目没有登录页；它假设运行环境是「只有你能访问的本机」。
-- cookie 在 `dashboard/.secrets/cookie.txt`，绝不入库。
+完整步骤、首次取数、备份恢复、launchd 与故障排查：[`dashboard/README.md`](dashboard/README.md)。
 
-## 约束
+## 部署（本机）
 
-- 路径含中文与全角「！」，**所有命令加双引号**
-- cookie 在 `dashboard/.secrets/cookie.txt`，**不入库、不打印**
-- 数据库 `dashboard/data/fenbi.db`，只有 collector 能写
+```bash
+cd "/Users/faust/Documents/考公必胜！/dashboard"
+./deploy/install.sh       # web + collector 两个 launchd agent，开机自启
+./deploy/uninstall.sh     # 卸载 agent，保留 data/backups/logs
+```
 
-## 数据来源
+- 生产端口 **3108**，开发端口 **3107**；不要改成 `0.0.0.0`。
+- collector 每 5 分钟增量同步一轮（`--watch`，`SYNC_INTERVAL_MS=300000`）。
+- 日志在 `dashboard/logs/`（已 gitignore）。
+- 远程访问是可选项，见 `dashboard/README.md` §7（Tailscale，默认不启用，不用 Funnel）。
 
-粉笔网（fenbi.com）个人账号数据，通过 `packages/fenbi` 调用其 Web 接口采集。
-仅用于个人学习用途。
+## 数据与隐私
+
+- 数据库：`dashboard/data/fenbi.db`（SQLite，gitignore）。只有 `apps/collector` 能写，web 只读。
+- cookie：`dashboard/.secrets/cookie.txt`（gitignore，`chmod 600`）。**不提交、不打印、不跨项目引用**。
+- 应用无登录页，只监听 loopback；需要远程访问时靠 Tailscale tailnet ACL，不开放公网。
+- 数据来源：粉笔网个人账号，经其 Web 接口采集，仅用于个人学习。

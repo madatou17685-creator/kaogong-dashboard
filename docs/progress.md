@@ -122,6 +122,8 @@
 
 | 2026-10-20 | T6.4 远程访问（文档） | 0.2h | 本机未安装 tailscale（`command -v tailscale` 为空），按用户决策**只写文档、未启用**：dashboard/README 新增「远程访问（可选，Tailscale）」，给出 `tailscale serve --bg http://127.0.0.1:3108` / `serve status` / `serve reset`，并明确不用 Funnel、不开放公网端口、不监听 0.0.0.0、应用无登录靠 tailnet ACL、LAN IP 直连应失败。未执行任何 `tailscale serve` 或 `funnel` 命令；任务书 T6.4 不勾选。偏差：无 |
 
+| 2026-10-20 | T6.5 运维手册 | 1.0h | 重写仓库根 `README.md`（一句话定位、目录索引、快速开始、部署、数据隐私，链接任务书/ADR/progress/dashboard README）与 `dashboard/README.md`（1 依赖、2 首次启动、3 端口 3107/3108、4 同步含 `--watch`、5 备份恢复、6 launchd、7 Tailscale、8 常见故障、9 验收、附录目录）；端口统一为 dev 3107 / prod 3108，删除旧 :3000 文案。`docs/evidence/m5/t56/README.md` 补「禁用分页 1.88 属 WCAG 1.4.3 豁免，不计入正文失败」。按文档做干净副本演练：rsync 排除 node_modules/.next/data/.secrets/logs → `npm install` **7.6s** → `cp .env.example .env` + 占位 cookie `chmod 600`（真实 cookie 未动）→ `npm run db:migrate` **0.2s**（6 个迁移）→ `npm run build` **8.5s**（空库 build 通过）→ bootout 两个 agent → `npm start` → `/api/health` 200 `{"rows":{"sessions":0}}`，**总计 25.1s**（目标 ≤10 分钟）；`/overview` 200 / 50,956 bytes，命中空态引导「还没有成功同步过数据」「按下面顺序跑采集」。演练后停临时服务、bootstrap 两个 agent 恢复，health 200 `sessions=375`，临时目录（仅占位 cookie）已删除。最终 `npm test` **109/109**、`npm run verify` **122/122**（WEB-01 已含端口断言）、typecheck、build 通过。任务书：T6.1/T6.5 勾选；T6.2 待真实重启；T6.3/T6.4 未勾并注明原因。偏差：① npm install 使用本机缓存，冷网络下载会更久，但远低于 10 分钟目标；② Docker 可选未做；③ Tailscale 文档已写未启用 |
+
 ## 待记录
 
 
