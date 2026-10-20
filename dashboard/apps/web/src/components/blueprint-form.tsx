@@ -121,8 +121,15 @@ export function BlueprintForm({ rows, totalQuestions }: BlueprintFormProps) {
         </div>
       ) : null}
 
+      <p className="mb-2 text-xs leading-5 text-subtle">
+        目标正确率是模块级蓝图目标；计划页 Top3 的缺口按报告考点目标计算，二者不混用。
+      </p>
+
       <div className="overflow-x-auto">
         <table className="w-full table-fixed border-collapse text-sm sm:min-w-[560px] sm:table-auto">
+          <caption className="sr-only">
+            蓝图模块题量与模块级目标正确率；计划页 Top3 缺口按报告考点目标计算，二者不混用。
+          </caption>
           <thead>
             <tr className="border-b border-line text-left text-xs text-muted">
               <th className="py-2 pr-2 font-medium">模块</th>
@@ -130,7 +137,7 @@ export function BlueprintForm({ rows, totalQuestions }: BlueprintFormProps) {
                 题量
               </th>
               <th className="w-20 py-2 text-right font-medium sm:w-24">
-                目标
+                目标（模块级）
               </th>
               <th className="hidden w-56 py-2 pl-3 font-medium sm:table-cell">
                 说明
