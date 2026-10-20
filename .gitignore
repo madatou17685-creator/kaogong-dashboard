@@ -23,6 +23,7 @@ backups/
 
 # 日志
 logs/
+dashboard/logs/
 *.log
 
 # 系统与编辑器

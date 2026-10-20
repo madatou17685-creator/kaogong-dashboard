@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+  <key>Label</key>
+  <string>com.kaogong.dashboard.web</string>
+
+  <key>ProgramArguments</key>
+  <array>
+    <string>/bin/zsh</string>
+    <string>-lc</string>
+    <string>cd "__DASHBOARD_ROOT__" &amp;&amp; exec __NPM__ start</string>
+  </array>
+
+  <key>WorkingDirectory</key>
+  <string>__DASHBOARD_ROOT__</string>
+
+  <key>EnvironmentVariables</key>
+  <dict>
+    <key>TZ</key>
+    <string>Asia/Shanghai</string>
+    <key>DB_PATH</key>
+    <string>__DASHBOARD_ROOT__/data/fenbi.db</string>
+    <key>FENBI_COOKIE_FILE</key>
+    <string>__DASHBOARD_ROOT__/.secrets/cookie.txt</string>
+    <key>PATH</key>
+    <string>/opt/homebrew/bin:/Users/faust/.local/bin:/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin</string>
+  </dict>
+
+  <key>RunAtLoad</key>
+  <true/>
+
+  <key>KeepAlive</key>
+  <true/>
+
+  <key>ThrottleInterval</key>
+  <integer>10</integer>
+
+  <key>StandardOutPath</key>
+  <string>__DASHBOARD_ROOT__/logs/web.log</string>
+
+  <key>StandardErrorPath</key>
+  <string>__DASHBOARD_ROOT__/logs/web.err.log</string>
+</dict>
+</plist>
