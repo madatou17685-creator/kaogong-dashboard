@@ -21,6 +21,7 @@
     "typecheck": "tsc --noEmit -p tsconfig.check.json",
     "test": "node --test",
     "verify": "node --experimental-strip-types scripts/verify.ts",
+    "screenshots": "node --experimental-strip-types scripts/screenshots.ts",
     "backup": "node --experimental-strip-types scripts/backup.ts"
   }
 }

@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { io } from "next/cache";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLeft } from "lucide-react";
@@ -351,6 +352,8 @@ async function SessionDetailContent({
 }: {
   params: Promise<{ id: string }>;
 }) {
+  await io();
+
   const { id } = await params;
   if (!/^\d+$/.test(id)) notFound();
   const exerciseId = Number(id);

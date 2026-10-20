@@ -1,0 +1,607 @@
+#!/usr/bin/env node
+/**
+ * T5.3 三档响应式截图。
+ *
+ * 用法：
+ *   npm run screenshots -- --base=http://127.0.0.1:3108
+ *
+ * 不引依赖：Node 24 全局 WebSocket + Chrome CDP。
+ * 输出：
+ *   docs/evidence/m5/t53/{390,768,1440}/{slug}.webp
+ *   docs/evidence/m5/t53/responsive.json
+ */
+import { spawn } from "node:child_process";
+import {
+  existsSync,
+  mkdirSync,
+  readFileSync,
+  rmSync,
+  writeFileSync,
+} from "node:fs";
+import path from "node:path";
+import { PROJECT_ROOT } from "@kg/db";
+
+interface Args {
+  base: string;
+  only?: string;
+}
+
+interface Viewport {
+  width: number;
+  height: number;
+  dpr: number;
+}
+
+interface RouteDef {
+  path: string;
+  slug: string;
+}
+
+interface Offender {
+  tag: string;
+  id: string;
+  className: string;
+  text: string;
+  left: number;
+  right: number;
+  width: number;
+}
+
+interface ScrollContainer {
+  tag: string;
+  id: string;
+  className: string;
+  text: string;
+  scrollWidth: number;
+  clientWidth: number;
+  overflowX: string;
+}
+
+interface TableMetric {
+  text: string;
+  scrollWidth: number;
+  clientWidth: number;
+  width: number;
+}
+
+interface Measurement {
+  scrollWidth: number;
+  bodyScrollWidth: number;
+  innerWidth: number;
+  pass: boolean;
+  offenders: Offender[];
+  scrollContainers: ScrollContainer[];
+  tables: TableMetric[];
+  sidebar: { count: number; visible: number; width: number } | null;
+  menuButton: { visible: boolean; width: number } | null;
+  heatmap: { width: number; scrollWidth: number; clientWidth: number } | null;
+  breakpoints: { md: boolean; lg: boolean; xl: boolean };
+  bodyErrorText: string | null;
+}
+
+interface ResultRow extends Measurement {
+  route: string;
+  slug: string;
+  width: number;
+  dpr: number;
+  screenshot: string;
+  fullHeight: number;
+  drawer?: Measurement | null;
+}
+
+const VIEWPORTS: Viewport[] = [
+  { width: 390, height: 844, dpr: 2 },
+  { width: 768, height: 1024, dpr: 1 },
+  { width: 1440, height: 900, dpr: 1 },
+];
+
+const ROUTES: RouteDef[] = [
+  { path: "/overview", slug: "overview" },
+  { path: "/trend", slug: "trend" },
+  { path: "/modules", slug: "modules" },
+  { path: "/sessions", slug: "sessions" },
+  { path: "/sessions/3900638915", slug: "session-3900638915" },
+  { path: "/speed", slug: "speed" },
+  { path: "/errors", slug: "errors" },
+  { path: "/plan", slug: "plan" },
+  { path: "/settings", slug: "settings" },
+];
+
+const OUT_DIR = path.join(PROJECT_ROOT, "docs/evidence/m5/t53");
+const CHROME =
+  process.env.CHROME_BIN ??
+  "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome";
+
+function parseArgs(argv: string[]): Args {
+  let base = "http://127.0.0.1:3108";
+  let only: string | undefined;
+
+  for (let i = 0; i < argv.length; i += 1) {
+    const arg = argv[i];
+    if (arg === undefined) continue;
+    if (arg.startsWith("--base=")) {
+      base = arg.slice("--base=".length).replace(/\/+$/, "");
+    } else if (arg === "--base") {
+      const value = argv[i + 1];
+      if (!value) throw new Error("--base 需要一个 URL");
+      base = value.replace(/\/+$/, "");
+      i += 1;
+    } else if (arg.startsWith("--only=")) {
+      only = arg.slice("--only=".length);
+    } else if (arg === "--help" || arg === "-h") {
+      console.log(
+        [
+          "用法：npm run screenshots -- --base=http://127.0.0.1:3108",
+          "",
+          "  --base=<url>   目标站点，默认 http://127.0.0.1:3108",
+          "  --only=<slug>  只跑一条路由（调试用）",
+        ].join("\n"),
+      );
+      process.exit(0);
+    } else {
+      throw new Error(`未知参数：${arg}`);
+    }
+  }
+
+  if (!base.startsWith("http://") && !base.startsWith("https://")) {
+    throw new Error(`--base 不是合法 URL：${base}`);
+  }
+
+  return { base, only };
+}
+
+const sleep = (ms: number): Promise<void> =>
+  new Promise((resolve) => setTimeout(resolve, ms));
+
+class Cdp {
+  private ws: WebSocket;
+  private nextId = 1;
+  private pending = new Map<
+    number,
+    { resolve: (value: unknown) => void; reject: (error: Error) => void }
+  >();
+  private listeners = new Map<string, Set<(params: unknown) => void>>();
+
+  constructor(ws: WebSocket) {
+    this.ws = ws;
+    ws.addEventListener("message", (event) => {
+      const message = JSON.parse(event.data) as {
+        id?: number;
+        method?: string;
+        params?: unknown;
+        result?: unknown;
+        error?: unknown;
+      };
+
+      if (typeof message.id === "number") {
+        const pending = this.pending.get(message.id);
+        if (!pending) return;
+        this.pending.delete(message.id);
+        if (message.error) {
+          pending.reject(new Error(JSON.stringify(message.error)));
+        } else {
+          pending.resolve(message.result);
+        }
+        return;
+      }
+
+      if (message.method) {
+        const handlers = this.listeners.get(message.method);
+        if (handlers) {
+          for (const handler of handlers) handler(message.params);
+        }
+      }
+    });
+  }
+
+  send<T = unknown>(method: string, params: Record<string, unknown> = {}): Promise<T> {
+    const id = this.nextId;
+    this.nextId += 1;
+
+    return new Promise<T>((resolve, reject) => {
+      this.pending.set(id, {
+        resolve: (value) => resolve(value as T),
+        reject,
+      });
+      this.ws.send(JSON.stringify({ id, method, params }));
+    });
+  }
+
+  on(method: string, handler: (params: unknown) => void): () => void {
+    const handlers = this.listeners.get(method) ?? new Set();
+    handlers.add(handler);
+    this.listeners.set(method, handlers);
+    return () => handlers.delete(handler);
+  }
+}
+
+async function waitForEvent(
+  cdp: Cdp,
+  method: string,
+  timeoutMs: number,
+): Promise<void> {
+  await new Promise<void>((resolve, reject) => {
+    const timer = setTimeout(() => {
+      off();
+      reject(new Error(`等待 ${method} 超时（${timeoutMs}ms）`));
+    }, timeoutMs);
+    const off = cdp.on(method, () => {
+      clearTimeout(timer);
+      off();
+      resolve();
+    });
+  });
+}
+
+async function evaluate<T>(cdp: Cdp, expression: string): Promise<T> {
+  const result = await cdp.send<{
+    result?: { value?: T };
+    exceptionDetails?: unknown;
+  }>("Runtime.evaluate", {
+    expression,
+    returnByValue: true,
+    awaitPromise: true,
+  });
+
+  if (result.exceptionDetails) {
+    throw new Error(JSON.stringify(result.exceptionDetails));
+  }
+  return result.result?.value as T;
+}
+
+async function waitForCondition(
+  cdp: Cdp,
+  expression: string,
+  timeoutMs: number,
+): Promise<boolean> {
+  const start = Date.now();
+  while (Date.now() - start < timeoutMs) {
+    if (await evaluate<boolean>(cdp, expression)) return true;
+    await sleep(100);
+  }
+  return false;
+}
+
+async function waitForChrome(userDataDir: string): Promise<number> {
+  const portFile = path.join(userDataDir, "DevToolsActivePort");
+  for (let i = 0; i < 150; i += 1) {
+    if (existsSync(portFile)) {
+      const text = readFileSync(portFile, "utf8").trim().split("\n");
+      const port = Number(text[0]);
+      if (Number.isInteger(port) && port > 0) return port;
+    }
+    await sleep(100);
+  }
+  throw new Error("Chrome 没有写出 DevToolsActivePort");
+}
+
+async function setViewport(
+  cdp: Cdp,
+  viewport: Viewport,
+  height = viewport.height,
+): Promise<void> {
+  await cdp.send("Emulation.setDeviceMetricsOverride", {
+    width: viewport.width,
+    height,
+    deviceScaleFactor: viewport.dpr,
+    mobile: viewport.width < 600,
+  });
+}
+
+const MEASURE_SCRIPT = `(() => {
+  const doc = document.documentElement;
+  const body = document.body;
+  const innerWidth = window.innerWidth;
+  const scrollSelector = ".overflow-x-auto, [data-scroll-container]";
+  const inScrollContainer = (el) => {
+    const container = el.closest(scrollSelector);
+    return container !== null && container !== el ? container : null;
+  };
+
+  const textOf = (el) => (el.textContent ?? "").trim().replace(/\\s+/g, " ").slice(0, 40);
+  const classOf = (el) => {
+    if (typeof el.className === "string") return el.className.slice(0, 200);
+    if (el.className && typeof el.className.baseVal === "string") return el.className.baseVal.slice(0, 200);
+    return "";
+  };
+
+  const offenders = [];
+  for (const el of document.querySelectorAll("body *")) {
+    const style = getComputedStyle(el);
+    if (style.display === "none" || style.visibility === "hidden") continue;
+    // 关闭状态的抽屉 / 装饰图标会带 aria-hidden；它们不在可访问树里，
+    // 也不参与页面滚动，不能算布局溢出。
+    if (el.closest('[aria-hidden="true"]') !== null) continue;
+    const rect = el.getBoundingClientRect();
+    if (rect.width === 0 && rect.height === 0) continue;
+    if (rect.right <= innerWidth + 1 && rect.left >= -1) continue;
+    if (inScrollContainer(el) !== null) continue;
+    offenders.push({
+      tag: el.tagName.toLowerCase(),
+      id: el.id ?? "",
+      className: classOf(el),
+      text: textOf(el),
+      left: Math.round(rect.left * 10) / 10,
+      right: Math.round(rect.right * 10) / 10,
+      width: Math.round(rect.width * 10) / 10,
+    });
+  }
+
+  const scrollContainers = [...document.querySelectorAll(scrollSelector)].map((el) => ({
+    tag: el.tagName.toLowerCase(),
+    id: el.id ?? "",
+    className: classOf(el),
+    text: textOf(el),
+    scrollWidth: el.scrollWidth,
+    clientWidth: el.clientWidth,
+    overflowX: getComputedStyle(el).overflowX,
+  }));
+
+  const tables = [...document.querySelectorAll("table")].map((el) => {
+    const rect = el.getBoundingClientRect();
+    return {
+      text: textOf(el),
+      scrollWidth: el.scrollWidth,
+      clientWidth: el.clientWidth,
+      width: Math.round(rect.width * 10) / 10,
+    };
+  });
+
+  const aside = [...document.querySelectorAll("aside")]
+    .filter((el) => el.getAttribute("aria-hidden") !== "true" && el.id !== "keypoint-drawer")
+    .map((el) => {
+      const rect = el.getBoundingClientRect();
+      return { display: getComputedStyle(el).display, width: Math.round(rect.width * 10) / 10 };
+    });
+  const visibleAside = aside.filter((row) => row.display !== "none" && row.width > 0);
+
+  const menu = document.querySelector('[aria-label="打开导航"]');
+  const menuRect = menu?.getBoundingClientRect();
+  const heatmap = document.querySelector('[role="img"][aria-label^="学习热力图"]');
+  const heatmapRect = heatmap?.getBoundingClientRect();
+  const bodyText = body?.innerText ?? "";
+  const errorText = /Application error|Internal Server Error/.test(bodyText)
+    ? bodyText.slice(0, 200)
+    : null;
+
+  return {
+    scrollWidth: doc.scrollWidth,
+    bodyScrollWidth: body?.scrollWidth ?? 0,
+    innerWidth,
+    pass: doc.scrollWidth === innerWidth,
+    offenders: offenders.slice(0, 50),
+    scrollContainers,
+    tables,
+    sidebar: aside.length === 0 ? null : {
+      count: aside.length,
+      visible: visibleAside.length,
+      width: visibleAside[0]?.width ?? 0,
+    },
+    menuButton: menu ? {
+      visible: menuRect ? menuRect.width > 0 && menuRect.height > 0 : false,
+      width: menuRect ? Math.round(menuRect.width * 10) / 10 : 0,
+    } : null,
+    heatmap: heatmapRect ? {
+      width: Math.round(heatmapRect.width * 10) / 10,
+      scrollWidth: heatmap?.scrollWidth ?? 0,
+      clientWidth: heatmap?.clientWidth ?? 0,
+    } : null,
+    breakpoints: {
+      md: matchMedia("(min-width: 768px)").matches,
+      lg: matchMedia("(min-width: 1024px)").matches,
+      xl: matchMedia("(min-width: 1280px)").matches,
+    },
+    bodyErrorText: errorText,
+  };
+})()`;
+
+async function measure(cdp: Cdp): Promise<Measurement> {
+  return evaluate<Measurement>(cdp, MEASURE_SCRIPT);
+}
+
+async function fullPageScreenshot(
+  cdp: Cdp,
+  viewport: Viewport,
+  file: string,
+): Promise<number> {
+  const metrics = await cdp.send<{
+    cssContentSize?: { height: number };
+    contentSize: { height: number };
+  }>("Page.getLayoutMetrics");
+  const contentHeight =
+    metrics.cssContentSize?.height ?? metrics.contentSize.height;
+  const fullHeight = Math.min(Math.max(Math.ceil(contentHeight), 1), 20_000);
+
+  await setViewport(cdp, viewport, fullHeight);
+  await sleep(300);
+
+  const shot = await cdp.send<{ data: string }>("Page.captureScreenshot", {
+    format: "webp",
+    quality: 80,
+    fromSurface: true,
+  });
+  writeFileSync(file, Buffer.from(shot.data, "base64"));
+
+  await setViewport(cdp, viewport);
+  await sleep(200);
+  return fullHeight;
+}
+
+async function openDrawerAndMeasure(cdp: Cdp): Promise<Measurement | null> {
+  const opened = await evaluate<boolean>(
+    cdp,
+    `(() => {
+      const button = document.querySelector('[aria-label="打开导航"]');
+      if (!button) return false;
+      button.click();
+      return true;
+    })()`,
+  );
+  if (!opened) return null;
+
+  await waitForCondition(
+    cdp,
+    `document.querySelector('[role="dialog"]') !== null || document.querySelector('[aria-label="关闭导航"]') !== null`,
+    3_000,
+  );
+  await sleep(300);
+  const drawer = await measure(cdp);
+
+  await evaluate(
+    cdp,
+    `document.querySelector('[aria-label="关闭导航"]')?.click() ?? true`,
+  );
+  await sleep(200);
+  return drawer;
+}
+
+async function main(): Promise<void> {
+  const args = parseArgs(process.argv.slice(2));
+  const routes = args.only
+    ? ROUTES.filter((route) => route.slug === args.only)
+    : ROUTES;
+
+  if (routes.length === 0) {
+    throw new Error(`--only=${args.only ?? ""} 没有匹配到路由`);
+  }
+
+  if (!existsSync(CHROME)) {
+    throw new Error(`找不到 Chrome：${CHROME}（可用 CHROME_BIN 覆盖）`);
+  }
+
+  const userDataDir = path.join(
+    process.env.TMPDIR ?? "/tmp",
+    `kg-t53-chrome-${process.pid}`,
+  );
+  rmSync(userDataDir, { recursive: true, force: true });
+  mkdirSync(userDataDir, { recursive: true });
+
+  const chrome = spawn(
+    CHROME,
+    [
+      "--headless=new",
+      "--disable-gpu",
+      "--hide-scrollbars",
+      "--no-first-run",
+      "--no-default-browser-check",
+      "--remote-debugging-port=0",
+      `--user-data-dir=${userDataDir}`,
+      "about:blank",
+    ],
+    { stdio: "ignore" },
+  );
+
+  const results: ResultRow[] = [];
+  let cdp: Cdp | null = null;
+
+  try {
+    const port = await waitForChrome(userDataDir);
+    const target = await fetch(
+      `http://127.0.0.1:${port}/json/new?${encodeURIComponent("about:blank")}`,
+      { method: "PUT" },
+    ).then((response) => response.json() as Promise<{ webSocketDebuggerUrl: string; id: string }>);
+
+    const ws = new WebSocket(target.webSocketDebuggerUrl);
+    await new Promise<void>((resolve, reject) => {
+      ws.addEventListener("open", () => resolve(), { once: true });
+      ws.addEventListener("error", () => reject(new Error("CDP WebSocket 失败")), {
+        once: true,
+      });
+    });
+    cdp = new Cdp(ws);
+
+    await cdp.send("Page.enable");
+    await cdp.send("Runtime.enable");
+    await cdp.send("Emulation.setEmulatedMedia", {
+      features: [{ name: "prefers-color-scheme", value: "dark" }],
+    });
+    await cdp.send("Page.addScriptToEvaluateOnNewDocument", {
+      source: `try { localStorage.setItem("kg-theme", "dark"); } catch {}`,
+    });
+
+    for (const viewport of VIEWPORTS) {
+      const dir = path.join(OUT_DIR, String(viewport.width));
+      mkdirSync(dir, { recursive: true });
+
+      for (const route of routes) {
+        await setViewport(cdp, viewport);
+
+        const loaded = waitForEvent(cdp, "Page.loadEventFired", 20_000);
+        await cdp.send("Page.navigate", {
+          url: `${args.base}${route.path}?t53=${viewport.width}`,
+        });
+        await loaded;
+        await evaluate(cdp, "document.fonts.ready.then(() => true)");
+        await waitForCondition(cdp, "document.querySelector('svg') !== null", 3_000);
+        await sleep(800);
+
+        const measurement = await measure(cdp);
+        const drawer =
+          viewport.width === 390 ? await openDrawerAndMeasure(cdp) : null;
+        const file = path.join(dir, `${route.slug}.webp`);
+        const fullHeight = await fullPageScreenshot(cdp, viewport, file);
+
+        const row: ResultRow = {
+          route: route.path,
+          slug: route.slug,
+          width: viewport.width,
+          dpr: viewport.dpr,
+          ...measurement,
+          screenshot: path.relative(PROJECT_ROOT, file),
+          fullHeight,
+          ...(drawer !== null ? { drawer } : {}),
+        };
+        results.push(row);
+
+        const offenderCount = measurement.offenders.length;
+        const mark = measurement.pass && offenderCount === 0 ? "✓" : "✗";
+        console.log(
+          `${mark} ${String(viewport.width).padStart(4)} ${route.path.padEnd(24)} ` +
+            `scroll=${measurement.scrollWidth}/${measurement.innerWidth} ` +
+            `offenders=${offenderCount} ` +
+            `containers=${measurement.scrollContainers.length}` +
+            (drawer ? ` drawer=${drawer.pass ? "ok" : "FAIL"}` : ""),
+        );
+      }
+    }
+
+    mkdirSync(OUT_DIR, { recursive: true });
+    const passed = results.filter(
+      (row) => row.pass && row.offenders.length === 0,
+    ).length;
+    const payload = {
+      generatedAt: new Date().toISOString(),
+      base: args.base,
+      viewports: VIEWPORTS,
+      summary: { passed, total: results.length },
+      results,
+    };
+    const jsonFile = path.join(OUT_DIR, "responsive.json");
+    writeFileSync(jsonFile, `${JSON.stringify(payload, null, 2)}\n`);
+
+    console.log("");
+    console.log(`responsive: ${passed}/${results.length} passed`);
+    console.log(`json: ${path.relative(PROJECT_ROOT, jsonFile)}`);
+
+    if (passed !== results.length) process.exitCode = 1;
+
+    await fetch(`http://127.0.0.1:${port}/json/close/${target.id}`).catch(
+      () => undefined,
+    );
+    ws.close();
+  } finally {
+    if (cdp) {
+      // 不等待浏览器优雅退出；临时 profile 下一轮会删除
+    }
+    chrome.kill("SIGKILL");
+    await sleep(200);
+    rmSync(userDataDir, { recursive: true, force: true });
+  }
+}
+
+try {
+  await main();
+} catch (error) {
+  console.error(`✗ ${error instanceof Error ? error.message : String(error)}`);
+  process.exitCode = 1;
+}

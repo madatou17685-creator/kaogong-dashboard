@@ -132,6 +132,12 @@ export function getWrongDebt(
   const snapshot = getLatestSnapshot(db);
   const reportAnswerCount = snapshot?.answer_count ?? null;
 
+  // COUNT(*) 空表返回 0，但 SUM(CASE...) 空表返回 NULL；统一成数字，
+  // 否则 /errors 的 `debt.active === 0` 空态分支永远不成立。
+  const active = Number(totals.active ?? 0);
+  const cleared = Number(totals.cleared ?? 0);
+  const total = Number(totals.total ?? 0);
+
   const trackingSince = totals.tracking_since;
   const trackingSinceDate =
     trackingSince === null ? null : shanghaiDate(trackingSince);
@@ -202,13 +208,13 @@ export function getWrongDebt(
   }
 
   return {
-    active: totals.active,
-    cleared: totals.cleared,
-    total: totals.total,
+    active,
+    cleared,
+    total,
     missCountTotal: totals.miss_total,
     moduleDistribution,
     moduleDistributionSum,
-    debtRatio: ratio(totals.active, reportAnswerCount),
+    debtRatio: ratio(active, reportAnswerCount),
     reportAnswerCount,
     trackingSince,
     trackingSinceDate,

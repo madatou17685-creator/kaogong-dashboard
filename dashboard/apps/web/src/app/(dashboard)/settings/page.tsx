@@ -157,7 +157,7 @@ function SyncStatus({ data }: { data: SettingsPageData }) {
       </div>
 
       <p className="text-[11px] leading-5 text-subtle">
-        手动刷新按钮在 T5.2 接入；本轮只读展示。dataAsOf 取最后一次成功的数据写入，
+        右上角刷新按钮触发增量同步；本面板只读展示。dataAsOf 取最后一次成功的数据写入，
         <code className="font-mono">rollup</code> 被排除，见 ADR D27。
       </p>
     </div>

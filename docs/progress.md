@@ -103,6 +103,8 @@
 
 | 2026-10-20 | T5.2 补丁（range 焦点） | 0.1h | `AutoRefresh` 原先把所有 `INPUT` 都当成「正在编辑」，计划页 `<input type="range">` 拖动后焦点留在滑杆上会永久停掉 60 秒刷新。抽出 `lib/focus-guard.ts`：TEXTAREA/SELECT/contenteditable 与文本类 INPUT 仍跳过，`type="range"` 不再阻塞；新增 1 条单测（range/文本/textarea/select/contenteditable/button 六种）。`npm test` 105/105、typecheck、build 通过，verify 仍 120/120；M5-02 增加「range 不阻塞自动刷新」静态检查 |
 
+| 2026-10-20 | T5.3 响应式与空态 | 1.6h | 新增 `scripts/screenshots.ts`（Node 24 WebSocket + Chrome CDP，无依赖）：三档 390×844@2x / 768×1024@1x / 1440×900@1x，深色 `prefers-color-scheme` + `kg-theme=dark`，等 `Page.loadEventFired` + `document.fonts.ready` + 800ms + 至少 1 个 svg，先量溢出再 full-page WebP q80。27 档全部 `scrollWidth===innerWidth`、offenders=0；390 九个页面开侧栏抽屉后仍 390/390。768 实测：侧栏隐藏、36px 菜单按钮可见（不是图标栏），`lg` 起才 240px；`xl=false` 两栏已堆单栏；`/plan` 周表 760/702 在 `.overflow-x-auto` 内横滚，页面不滚；热力图 3402/702 内部横滚、7 行 11px 可读；其余 5–9 列表格均 fit。空库 `data/empty-m5.db` 新进程 3110：10 条路由（含 `/sessions/123`）均 200、无 Application error/Internal Server Error，逐页命中中文引导；overview 黄色「还没有成功同步过数据」不遮挡引导；`/sessions/3900638915` 与 `/sessions/123` 内容 404（预期）；390 空态截图。修复：① `getWrongDebt` 空表 SUM 返回 NULL 导致 `/errors` 空态不触发，统一 `Number(... ?? 0)`；② 设置页过期文案「T5.2 接入」改为「右上角刷新按钮触发增量同步」；③ `/sessions/[id]` 补 `await io()`，消除 PPR 预渲染 `Date.now()` unstable 报错；④ 截图脚本排除 `aria-hidden` 关闭态抽屉，避免 fixed/translate 误报。证据 `docs/evidence/m5/t53/`（27 WebP + `responsive.json` + `empty.json` + `390/overview-empty.webp` + README）。`npm test` 105/105、typecheck、build、verify 120/120 |
+
 ## 待记录
 
 - 首次 `npm install` 出现 `5 high severity vulnerabilities`（Next.js 依赖树），暂不处理，等 M5 性能阶段统一评估。
