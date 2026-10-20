@@ -4,6 +4,9 @@
  * M5-01 只测同步横幅的纯函数，不读库：三态、24h 边界、红色优先。
  * 后续卡会在这里追加 M5-02（防抖）、M5-03（备份）、M5-04（无障碍）。
  */
+import { readFileSync } from "node:fs";
+import path from "node:path";
+import { PROJECT_ROOT } from "@kg/db";
 import { resolveSyncBanner } from "../../apps/web/src/lib/sync-banner.ts";
 import type { SyncRunSummary } from "../../apps/web/src/lib/sync-types.ts";
 import type { CheckGroup, CheckResult } from "./types.ts";
@@ -39,6 +42,10 @@ function ok(detail: string): CheckResult {
 
 function fail(detail: string): CheckResult {
   return { ok: false, detail, repro: "npm run verify -- --only=M5-01" };
+}
+
+function readSource(relativePath: string): string {
+  return readFileSync(path.join(PROJECT_ROOT, relativePath), "utf8");
 }
 
 export const m5Group: CheckGroup = {
@@ -184,6 +191,100 @@ export const m5Group: CheckGroup = {
 
         if (bad.length === 0) return ok(detail);
         return fail(detail);
+      },
+    },
+    {
+      id: "M5-02",
+      name: "手动同步：60s 防抖 / 仅 POST / 同源 / Retry-After / 无排队",
+      run: async () => {
+        const guard = readSource("apps/web/src/lib/sync-guard.ts");
+        const route = readSource("apps/web/src/app/api/sync/route.ts");
+        const manual = readSource("apps/web/src/lib/manual-sync.ts");
+        const auto = readSource("apps/web/src/components/auto-refresh.tsx");
+
+        const exportedFunctions = [
+          ...route.matchAll(/export\s+(?:async\s+)?function\s+([A-Za-z0-9_]+)/g),
+        ].map((match) => match[1]);
+
+        const rows: Array<[string, boolean, string]> = [
+          [
+            "DEBOUNCE_MS=60_000",
+            /DEBOUNCE_MS\s*=\s*60_000/.test(guard),
+            "sync-guard.ts",
+          ],
+          [
+            "仅 POST",
+            exportedFunctions.length === 1 && exportedFunctions[0] === "POST",
+            exportedFunctions.join(",") || "(none)",
+          ],
+          [
+            "无 GET/PUT/PATCH/DELETE",
+            !/export\s+(?:async\s+)?(?:const|function)\s+(GET|PUT|PATCH|DELETE)\b/.test(
+              route,
+            ),
+            "route.ts",
+          ],
+          [
+            "AutoRefresh 不含 /api/sync",
+            !auto.includes("/api/sync"),
+            "auto-refresh.tsx",
+          ],
+          [
+            "PROJECT_ROOT + spawn",
+            manual.includes("PROJECT_ROOT") && manual.includes("spawn("),
+            "manual-sync.ts",
+          ],
+          [
+            "cwd/env/stdin",
+            manual.includes("cwd: PROJECT_ROOT") &&
+              manual.includes("...process.env") &&
+              manual.includes('stdin.end("{}")'),
+            "manual-sync.ts",
+          ],
+          [
+            "Origin 校验",
+            route.includes("Origin") && route.includes("isSameOrigin"),
+            "route.ts",
+          ],
+          [
+            "Retry-After",
+            route.includes("Retry-After"),
+            "route.ts",
+          ],
+          [
+            "256KB/8KB 限长",
+            manual.includes("256 * 1024") && manual.includes("8 * 1024"),
+            "manual-sync.ts",
+          ],
+          [
+            "600s + SIGKILL",
+            manual.includes("10 * 60 * 1000") &&
+              manual.includes('"SIGKILL"'),
+            "manual-sync.ts",
+          ],
+          [
+            "stdout 取最后一行",
+            manual.includes(".at(-1)"),
+            "manual-sync.ts",
+          ],
+          [
+            "无排队逻辑",
+            !/Array|queue|\.push\(/i.test(manual),
+            "manual-sync.ts",
+          ],
+        ];
+
+        const bad = rows.filter(([, pass]) => !pass);
+        const detail = rows
+          .map(([name, pass, value]) => `${name}=${pass ? "✓" : `✗(${value})`}`)
+          .join("；");
+
+        if (bad.length === 0) return ok(detail);
+        return {
+          ok: false,
+          detail,
+          repro: "npm run verify -- --only=M5-02",
+        };
       },
     },
   ],

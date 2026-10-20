@@ -32,14 +32,15 @@ npm run sync -- --details                # 补 125 场练习的逐题明细
 npm run sync -- --report-snapshot        # 写一条报告快照（append-only）
 npm run sync -- --errors                 # 同步错题清单与生命周期
 npm run sync -- --incremental            # 日常增量（推荐，5 分钟一次）
+npm run sync -- --incremental --json     # 单行 JSON 结果（进度日志走 stderr）
 npm run sync -- --rollup                 # 全量重算 daily_rollup（手动修复入口）
 npm run sync -- --status                 # 查看同步现状
 npm run settings                         # 设置 writer（从 stdin 读 JSON）
 npm run typecheck                        # 只查 packages/* + collector + scripts
-npm run verify                           # 数据基线校验（119 条）
+npm run verify                           # 数据基线校验（120 条）
 npm run verify -- --only=RPT             # 只跑报告组
 npm run verify -- --only=RPT-03          # 只跑单条
-npm run verify -- --only='!RTY'          # 排除重试组（114 条）
+npm run verify -- --only='!RTY'          # 排除重试组（115 条）
 node --experimental-strip-types scripts/verify.ts --json   # 机器可读（stdout 仅一行 JSON）
 npm run build                            # 构建 web
 ```

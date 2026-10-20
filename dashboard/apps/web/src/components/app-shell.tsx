@@ -7,7 +7,6 @@ import {
   Layers,
   LayoutDashboard,
   Menu,
-  RefreshCw,
   Settings,
   Timer,
   TrendingUp,
@@ -16,6 +15,7 @@ import {
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState, type ReactNode } from "react";
+import { RefreshButton } from "@/components/refresh-button";
 import { ThemeToggle } from "@/components/theme-toggle";
 import { cn } from "@/lib/cn";
 
@@ -146,15 +146,7 @@ export function AppShell({
 
           <div className="flex shrink-0 items-center gap-2">
             <ThemeToggle />
-            <button
-              type="button"
-              disabled
-              title="同步将在 T5.2 接入"
-              aria-label="刷新数据（同步将在 T5.2 接入）"
-              className="inline-flex size-9 items-center justify-center rounded-card border border-line bg-surface text-subtle disabled:cursor-not-allowed disabled:opacity-50"
-            >
-              <RefreshCw className="size-4" aria-hidden />
-            </button>
+            <RefreshButton />
           </div>
         </header>
 

@@ -74,11 +74,20 @@ export interface SyncIncrementalResult {
     requests: number;
     ok: number;
     remaining: number;
+    /** 以下四个字段只做结果透传，供 CLI --json 汇总；不参与任何选择/写入逻辑 */
+    absent: number;
+    invalid: number;
+    error: number;
+    skipped: number;
   };
   detail: {
     requests: number;
     ok: number;
     remaining: number;
+    absent: number;
+    invalid: number;
+    error: number;
+    skipped: number;
   };
   /** 实际发出的总请求数（history + report + detail） */
   totalRequests: number;
@@ -144,8 +153,24 @@ export async function syncIncremental(
     status: "ok",
     now,
     history: { requests: 0, received: 0, inserted: 0, updated: 0, truncated: false },
-    report: { requests: 0, ok: 0, remaining: 0 },
-    detail: { requests: 0, ok: 0, remaining: 0 },
+    report: {
+      requests: 0,
+      ok: 0,
+      remaining: 0,
+      absent: 0,
+      invalid: 0,
+      error: 0,
+      skipped: 0,
+    },
+    detail: {
+      requests: 0,
+      ok: 0,
+      remaining: 0,
+      absent: 0,
+      invalid: 0,
+      error: 0,
+      skipped: 0,
+    },
     totalRequests: 0,
     error: null,
   };
@@ -202,6 +227,10 @@ export async function syncIncremental(
     requests: rep.requests,
     ok: rep.okCount,
     remaining: rep.remaining,
+    absent: rep.absentCount,
+    invalid: rep.invalidCount,
+    error: rep.errorCount,
+    skipped: rep.skippedCount,
   };
   result.totalRequests += rep.requests;
 
@@ -224,6 +253,10 @@ export async function syncIncremental(
     requests: det.requests,
     ok: det.okCount,
     remaining: det.remaining,
+    absent: det.absentCount,
+    invalid: det.invalidCount,
+    error: det.errorCount,
+    skipped: det.skippedCount,
   };
   result.totalRequests += det.requests;
 

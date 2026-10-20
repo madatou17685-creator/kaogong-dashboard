@@ -14,7 +14,7 @@
  *  - 每次运行写一条 sync_runs
  */
 import type { DatabaseSync } from "node:sqlite";
-import { existsSync, statSync } from "node:fs";
+import { existsSync, statSync, writeSync } from "node:fs";
 import path from "node:path";
 import {
   dbPath,
@@ -116,6 +116,7 @@ function parseArgs(argv: string[]): Args {
           "  --errors               同步错题清单与生命周期（按自然日判定清除）      [写]",
           "  --incremental          日常增量：history→reports→details，可反复重入  [写]",
           "  --incremental --budget N  每类最多处理 N 场（默认 40）               [写]",
+          "  --incremental --json   单行 JSON 结果（进度日志走 stderr）          [写]",
           "  --rollup               全量重算 daily_rollup（手动修复入口）          [写]",
           "",
           "  --history / --reports / --details / --incremental 成功后会自动重算",
@@ -521,6 +522,37 @@ function printSessionResult(r: SyncSessionResult): void {
   }
 }
 
+interface IncrementalCounts {
+  okCount: number;
+  absentCount: number;
+  invalidCount: number;
+  errorCount: number;
+  skippedCount: number;
+  remaining: number;
+}
+
+/**
+ * 把 report/detail 的结果汇总成 --json 的计数字段。
+ *
+ * 这里只读 syncIncremental 已经返回的子结果，不重新查库，也不改选择逻辑。
+ * okCount 是 report + detail 两个阶段的成功操作数之和，不是去重后的场次数。
+ * detail 的 notApplicable（真题永久排除）不计入 skipped：它不是「这次跳过」，
+ * 而是「永远不适用」。
+ */
+function incrementalCounts(result: SyncIncrementalResult | null): IncrementalCounts {
+  const report = result?.report;
+  const detail = result?.detail;
+
+  return {
+    okCount: (report?.ok ?? 0) + (detail?.ok ?? 0),
+    absentCount: (report?.absent ?? 0) + (detail?.absent ?? 0),
+    invalidCount: (report?.invalid ?? 0) + (detail?.invalid ?? 0),
+    errorCount: (report?.error ?? 0) + (detail?.error ?? 0),
+    skippedCount: (report?.skipped ?? 0) + (detail?.skipped ?? 0),
+    remaining: (report?.remaining ?? 0) + (detail?.remaining ?? 0),
+  };
+}
+
 async function main(): Promise<void> {
   const args = parseArgs(process.argv.slice(2));
 
@@ -531,11 +563,100 @@ async function main(): Promise<void> {
 
   // --incremental 是独立编排，不与其它命令混用
   if (args.incremental) {
-    const db = openWriter();
-    const runId = beginRun(db, "incremental");
+    const jsonMode = args.json;
+    const startedAt = Date.now();
+    const originalLog = console.log;
+
+    let db: DatabaseSync | null = null;
+    let runId: number | null = null;
     let result: SyncIncrementalResult | null = null;
     let needsRollup = false;
+    let status = "failed";
+    let requests = 0;
+    let error: string | null = null;
+    let emitted = false;
+
+    /**
+     * JSON 模式只允许 stdout 出现这一行。
+     *
+     * 用 writeSync 而不是 console.log / process.stdout.write：
+     *  - 信号处理器里也能同步写完再退出；
+     *  - 不会被其他异步日志插队。
+     */
+    const emitJson = (): void => {
+      if (emitted) return;
+      emitted = true;
+
+      const counts = incrementalCounts(result);
+      const failedCount =
+        counts.absentCount + counts.invalidCount + counts.errorCount;
+      const payload = {
+        ok: status === "ok",
+        status,
+        requests,
+        okCount: counts.okCount,
+        absentCount: counts.absentCount,
+        invalidCount: counts.invalidCount,
+        errorCount: counts.errorCount,
+        skippedCount: counts.skippedCount,
+        remaining: counts.remaining,
+        failed:
+          failedCount > 0
+            ? failedCount
+            : status === "ok" || status === "locked"
+              ? 0
+              : 1,
+        durationMs: Date.now() - startedAt,
+        error,
+      };
+
+      try {
+        writeSync(1, `${JSON.stringify(payload)}\n`);
+      } catch {
+        // stdout 已关闭时不再重试；退出码仍由调用方设置
+      }
+    };
+
+    /**
+     * SIGINT / SIGTERM 也输出一行 JSON。SIGKILL 无法捕获，由 /api/sync
+     * 的超时分支返回 504。
+     */
+    const onSignal = (signal: NodeJS.Signals): void => {
+      if (emitted) process.exit(signal === "SIGINT" ? 130 : 143);
+
+      if (db !== null && runId !== null) {
+        try {
+          finishRun(
+            db,
+            runId,
+            "failed",
+            result?.totalRequests ?? 0,
+            1,
+            `收到 ${signal}`,
+          );
+        } catch {
+          // 进程即将退出；sync_runs 留给下一次的 10 分钟僵尸窗口兜底
+        }
+      }
+
+      status = "failed";
+      requests = result?.totalRequests ?? 0;
+      error = `收到 ${signal}`;
+      emitJson();
+      process.exit(signal === "SIGINT" ? 130 : 143);
+    };
+
+    if (jsonMode) {
+      // 本分支内所有进度日志走 stderr，stdout 只留最后一行 JSON。
+      console.log = (...data: unknown[]) => console.error(...data);
+      process.once("SIGINT", onSignal);
+      process.once("SIGTERM", onSignal);
+    }
+
     try {
+      db = openWriter();
+      runId = beginRun(db, "incremental");
+
       console.log("增量同步（history → reports → details，可反复重入）");
       result = await syncIncremental(db, {
         budget: args.budget,
@@ -551,40 +672,59 @@ async function main(): Promise<void> {
       if (result.status === "locked") {
         console.log(`跳过：${result.error}`);
         finishRun(db, runId, "locked", 0, 0, result.error);
-        return;
-      }
-
-      if (result.status === "auth_error") {
+        status = "locked";
+        requests = 0;
+        error = result.error;
+      } else if (result.status === "auth_error") {
         console.error(friendlyError(new Error(result.error ?? "登录已失效")));
         finishRun(db, runId, "auth_error", result.totalRequests, 1, result.error);
+        status = "auth_error";
+        requests = result.totalRequests;
+        error = result.error;
         process.exitCode = 1;
-        return;
+      } else {
+        if (!result.ok && result.error) console.error(`✗ ${result.error}`);
+        finishRun(
+          db,
+          runId,
+          result.status,
+          result.totalRequests,
+          result.status === "ok" ? 0 : 1,
+          result.error,
+        );
+        status = result.status;
+        requests = result.totalRequests;
+        error = result.error;
+        if (result.status === "failed") process.exitCode = 1;
+      }
+    } catch (e) {
+      const message = e instanceof Error ? e.message : String(e);
+      console.error(friendlyError(e));
+
+      if (db !== null && runId !== null) {
+        finishRun(db, runId, "failed", result?.totalRequests ?? 0, 1, message);
       }
 
-      if (!result.ok && result.error) console.error(`✗ ${result.error}`);
-      finishRun(
-        db,
-        runId,
-        result.status,
-        result.totalRequests,
-        result.status === "ok" ? 0 : 1,
-        result.error,
-      );
-      if (result.status === "failed") process.exitCode = 1;
-    } catch (e) {
-      console.error(friendlyError(e));
-      finishRun(
-        db,
-        runId,
-        "failed",
-        result?.totalRequests ?? 0,
-        1,
-        e instanceof Error ? e.message : String(e),
-      );
+      status = "failed";
+      requests = result?.totalRequests ?? 0;
+      error = message;
       process.exitCode = 1;
     } finally {
-      if (needsRollup) recomputeRollupAfterWrite(db);
-      db.close();
+      if (db !== null) {
+        if (needsRollup) recomputeRollupAfterWrite(db);
+        try {
+          db.close();
+        } catch {
+          // 关闭失败不覆盖真正的错误
+        }
+      }
+
+      if (jsonMode) {
+        process.off("SIGINT", onSignal);
+        process.off("SIGTERM", onSignal);
+        emitJson();
+        console.log = originalLog;
+      }
     }
     return;
   }
@@ -600,9 +740,9 @@ async function main(): Promise<void> {
     return;
   }
 
-  // 写库命令的进度日志目前走 stdout；--json 仅用于 --status
+  // 写库命令的进度日志走 stdout；--json 目前仅支持 --status 与 --incremental
   if (args.json) {
-    throw new Error("--json 目前仅支持 --status（采集命令请用人类可读输出）");
+    throw new Error("--json 目前仅支持 --status 与 --incremental");
   }
 
   const db = openWriter();
