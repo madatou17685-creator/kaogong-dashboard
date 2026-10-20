@@ -148,9 +148,24 @@ export const reportGroup: CheckGroup = {
           answered += kp.answerCount ?? 0;
           total += kp.questionCount ?? 0;
         }
+
+        /**
+         * RPT-09 是 live API 检查，题库总量会随粉笔加题增长：
+         *  - 已答 1699 精确；
+         *  - 题库总量只设下限（只增不减），抓解析回归（0 / 取错字段 / 大幅缩水），
+         *    不追每日新增。
+         * DB 快照 28,663 仍由 snapshot.ts / metrics.ts 精确校验；
+         * UI 的覆盖率分母保持 28,663，不随 live 总量变化。
+         */
+        const answeredOk = answered === BASELINE.coverageAnswered;
+        const totalOk = total >= BASELINE.coverageTotal;
+        const drift = total - BASELINE.coverageTotal;
+
         return {
-          ok: answered === BASELINE.coverageAnswered && total === BASELINE.coverageTotal,
-          detail: `实际 ${answered}/${total} / 期望 ${BASELINE.coverageAnswered}/${BASELINE.coverageTotal}`,
+          ok: answeredOk && totalOk,
+          detail:
+            `实际 ${answered}/${total} / 期望 ${BASELINE.coverageAnswered}/≥${BASELINE.coverageTotal}` +
+            (drift > 0 ? `（题库较基线 +${drift}，外部漂移）` : ""),
           repro: REPRO_REPORT,
         };
       },
