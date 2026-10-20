@@ -24,6 +24,8 @@ import { PROJECT_ROOT } from "@kg/db";
 interface Args {
   base: string;
   only?: string;
+  out?: string;
+  viewports?: number[];
 }
 
 interface Viewport {
@@ -77,6 +79,7 @@ interface Measurement {
   heatmap: { width: number; scrollWidth: number; clientWidth: number } | null;
   breakpoints: { md: boolean; lg: boolean; xl: boolean };
   bodyErrorText: string | null;
+  badTokens: string[];
 }
 
 interface ResultRow extends Measurement {
@@ -115,6 +118,8 @@ const CHROME =
 function parseArgs(argv: string[]): Args {
   let base = "http://127.0.0.1:3108";
   let only: string | undefined;
+  let out: string | undefined;
+  let viewports: number[] | undefined;
 
   for (let i = 0; i < argv.length; i += 1) {
     const arg = argv[i];
@@ -128,13 +133,32 @@ function parseArgs(argv: string[]): Args {
       i += 1;
     } else if (arg.startsWith("--only=")) {
       only = arg.slice("--only=".length);
+    } else if (arg === "--only") {
+      const value = argv[i + 1];
+      if (!value) throw new Error("--only 需要一个或多个 slug");
+      only = value;
+      i += 1;
+    } else if (arg.startsWith("--out=")) {
+      out = arg.slice("--out=".length);
+    } else if (arg === "--out") {
+      const value = argv[i + 1];
+      if (!value) throw new Error("--out 需要一个目录");
+      out = value;
+      i += 1;
+    } else if (arg.startsWith("--viewports=")) {
+      viewports = arg
+        .slice("--viewports=".length)
+        .split(",")
+        .map((value) => Number(value.trim()));
     } else if (arg === "--help" || arg === "-h") {
       console.log(
         [
           "用法：npm run screenshots -- --base=http://127.0.0.1:3108",
           "",
-          "  --base=<url>   目标站点，默认 http://127.0.0.1:3108",
-          "  --only=<slug>  只跑一条路由（调试用）",
+          "  --base=<url>        目标站点，默认 http://127.0.0.1:3108",
+          "  --only=<slug,...>   只跑指定路由（逗号分隔，调试/回归用）",
+          "  --out=<dir>         输出目录（相对 dashboard/ 或绝对路径）",
+          "  --viewports=390,1440  只跑指定宽度（默认 390,768,1440）",
         ].join("\n"),
       );
       process.exit(0);
@@ -147,7 +171,13 @@ function parseArgs(argv: string[]): Args {
     throw new Error(`--base 不是合法 URL：${base}`);
   }
 
-  return { base, only };
+  if (viewports?.some((width) => !VIEWPORTS.some((v) => v.width === width))) {
+    throw new Error(
+      `--viewports 只支持 ${VIEWPORTS.map((v) => v.width).join(",")}`,
+    );
+  }
+
+  return { base, only, out, viewports };
 }
 
 const sleep = (ms: number): Promise<void> =>
@@ -363,6 +393,9 @@ const MEASURE_SCRIPT = `(() => {
   const errorText = /Application error|Internal Server Error/.test(bodyText)
     ? bodyText.slice(0, 200)
     : null;
+  const badTokens = ["NaN", "Infinity", "undefined"].filter((token) =>
+    bodyText.includes(token),
+  );
 
   return {
     scrollWidth: doc.scrollWidth,
@@ -392,6 +425,7 @@ const MEASURE_SCRIPT = `(() => {
       xl: matchMedia("(min-width: 1280px)").matches,
     },
     bodyErrorText: errorText,
+    badTokens,
   };
 })()`;
 
@@ -457,8 +491,15 @@ async function openDrawerAndMeasure(cdp: Cdp): Promise<Measurement | null> {
 
 async function main(): Promise<void> {
   const args = parseArgs(process.argv.slice(2));
-  const routes = args.only
-    ? ROUTES.filter((route) => route.slug === args.only)
+  const outDir = args.out
+    ? path.resolve(PROJECT_ROOT, args.out)
+    : OUT_DIR;
+  const viewports = args.viewports
+    ? VIEWPORTS.filter((viewport) => args.viewports?.includes(viewport.width))
+    : VIEWPORTS;
+  const only = args.only?.split(",").map((slug) => slug.trim()).filter(Boolean);
+  const routes = only
+    ? ROUTES.filter((route) => only.includes(route.slug))
     : ROUTES;
 
   if (routes.length === 0) {
@@ -519,8 +560,8 @@ async function main(): Promise<void> {
       source: `try { localStorage.setItem("kg-theme", "dark"); } catch {}`,
     });
 
-    for (const viewport of VIEWPORTS) {
-      const dir = path.join(OUT_DIR, String(viewport.width));
+    for (const viewport of viewports) {
+      const dir = path.join(outDir, String(viewport.width));
       mkdirSync(dir, { recursive: true });
 
       for (const route of routes) {
@@ -528,7 +569,7 @@ async function main(): Promise<void> {
 
         const loaded = waitForEvent(cdp, "Page.loadEventFired", 20_000);
         await cdp.send("Page.navigate", {
-          url: `${args.base}${route.path}?t53=${viewport.width}`,
+          url: `${args.base}${route.path}?shot=${viewport.width}`,
         });
         await loaded;
         await evaluate(cdp, "document.fonts.ready.then(() => true)");
@@ -554,29 +595,38 @@ async function main(): Promise<void> {
         results.push(row);
 
         const offenderCount = measurement.offenders.length;
-        const mark = measurement.pass && offenderCount === 0 ? "✓" : "✗";
+        const mark =
+          measurement.pass &&
+          offenderCount === 0 &&
+          measurement.badTokens.length === 0
+            ? "✓"
+            : "✗";
         console.log(
           `${mark} ${String(viewport.width).padStart(4)} ${route.path.padEnd(24)} ` +
             `scroll=${measurement.scrollWidth}/${measurement.innerWidth} ` +
             `offenders=${offenderCount} ` +
             `containers=${measurement.scrollContainers.length}` +
+            ` bad=${measurement.badTokens.join("|") || "-"}` +
             (drawer ? ` drawer=${drawer.pass ? "ok" : "FAIL"}` : ""),
         );
       }
     }
 
-    mkdirSync(OUT_DIR, { recursive: true });
+    mkdirSync(outDir, { recursive: true });
     const passed = results.filter(
-      (row) => row.pass && row.offenders.length === 0,
+      (row) =>
+        row.pass &&
+        row.offenders.length === 0 &&
+        row.badTokens.length === 0,
     ).length;
     const payload = {
       generatedAt: new Date().toISOString(),
       base: args.base,
-      viewports: VIEWPORTS,
+      viewports,
       summary: { passed, total: results.length },
       results,
     };
-    const jsonFile = path.join(OUT_DIR, "responsive.json");
+    const jsonFile = path.join(outDir, "responsive.json");
     writeFileSync(jsonFile, `${JSON.stringify(payload, null, 2)}\n`);
 
     console.log("");

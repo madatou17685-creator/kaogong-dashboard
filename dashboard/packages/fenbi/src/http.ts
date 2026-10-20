@@ -225,7 +225,14 @@ async function attemptOnce(url: URL, cookie: string): Promise<AttemptResult> {
       `HTTP ${res.status}`;
 
     // 登录失效：立即失败，绝不重试（重试只会加重风控）
-    if (res.status === 401 || /未登录|请登录|登录已过期/.test(msg)) {
+    //
+    // 粉笔对无效 cookie 实测返回 HTTP 453（不是标准 401/403），
+    // 因此把 453 一并归为 AuthError；否则场景 1 会被误记为 failed。
+    if (
+      res.status === 401 ||
+      res.status === 453 ||
+      /未登录|请登录|登录已过期/.test(msg)
+    ) {
       return {
         outcome: {
           kind: "fatal",

@@ -33,6 +33,7 @@
  */
 import type { DatabaseSync } from "node:sqlite";
 import { openWriter } from "@kg/db";
+import { AuthError } from "@kg/fenbi";
 import { syncDetail } from "./syncDetail.ts";
 import { syncHistory } from "./syncHistory.ts";
 import { syncSession } from "./syncSession.ts";
@@ -191,12 +192,29 @@ export async function syncIncremental(
     }
   ).t;
 
-  const hist = await syncHistory(db, {
-    incremental: true,
-    maxPages,
-    newestInDb,
-    verbose: options.verbose,
-  });
+  const hist = await (async () => {
+    try {
+      return await syncHistory(db, {
+        incremental: true,
+        maxPages,
+        newestInDb,
+        verbose: options.verbose,
+      });
+    } catch (e) {
+      // history 是三种采集里唯一没有自己吞异常的阶段：cookie 失效会直接
+      // 抛 AuthError。必须在增量编排层把它翻译成 auth_error，否则
+      // sync_runs 会落成 failed，页面无法提示「更新 cookie」。
+      if (e instanceof AuthError) {
+        result.ok = false;
+        result.status = "auth_error";
+        result.error = e.message;
+        return null;
+      }
+      throw e;
+    }
+  })();
+
+  if (hist === null) return result;
 
   result.history = {
     requests: hist.requests,
