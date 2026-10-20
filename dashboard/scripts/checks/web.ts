@@ -56,13 +56,15 @@ export const webGroup: CheckGroup = {
   checks: [
     {
       id: "WEB-01",
-      name: "dev/start 绑定 127.0.0.1",
+      name: "dev/start 绑定 127.0.0.1 与固定端口（3107 / 3108）",
       run: async () => {
         const pkg = readPackageJson();
         const dev = pkg.scripts?.dev ?? "";
         const start = pkg.scripts?.start ?? "";
-        const devOk = dev.includes("-H 127.0.0.1");
-        const startOk = start.includes("-H 127.0.0.1");
+        const devOk =
+          dev.includes("-H 127.0.0.1") && dev.includes("-p 3107");
+        const startOk =
+          start.includes("-H 127.0.0.1") && start.includes("-p 3108");
 
         if (devOk && startOk) {
           return ok(`dev="${dev}"；start="${start}"`);
