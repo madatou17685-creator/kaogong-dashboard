@@ -113,6 +113,7 @@ export function VolumeAccuracyChart({
         <ComposedChart
           data={[...data]}
           margin={{ top: 8, right: 8, bottom: 0, left: 0 }}
+          accessibilityLayer={false}
         >
           <CartesianGrid
             stroke={GRID_STROKE}

@@ -53,27 +53,27 @@ const TOKENS: Token[] = [
   {
     name: "subtle",
     variable: "--subtle",
-    value: "深 #71717A / 浅 #71717A",
+    value: "深 #82828B / 浅 #6B6B73",
   },
   {
     name: "accent",
     variable: "--accent",
-    value: "深 #2DD4BF / 浅 #0D9488",
+    value: "深 #2DD4BF / 浅 #0F766E",
   },
   {
     name: "positive",
     variable: "--positive",
-    value: "深 #34D399 / 浅 #059669",
+    value: "深 #34D399 / 浅 #047857",
   },
   {
     name: "negative",
     variable: "--negative",
-    value: "深 #F87171 / 浅 #DC2626",
+    value: "深 #F87171 / 浅 #C81E1E",
   },
   {
     name: "warning",
     variable: "--warning",
-    value: "深 #FBBF24 / 浅 #B45309",
+    value: "深 #FBBF24 / 浅 #92400E",
   },
   {
     name: "line on surface",
@@ -327,7 +327,7 @@ async function PreviewContent({
             <div className="flex flex-wrap gap-3">
               <button
                 type="button"
-                className="rounded-card bg-accent px-4 py-2 text-sm font-medium text-[#0A0A0A] transition-opacity hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+                className="rounded-card bg-accent px-4 py-2 text-sm font-medium text-canvas transition-opacity hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
               >
                 开始练习
               </button>

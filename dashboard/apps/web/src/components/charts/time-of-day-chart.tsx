@@ -39,15 +39,37 @@ export function TimeOfDayChart({
   data,
   peakHour,
   height = 220,
+  ariaLabel,
 }: {
   data: readonly TimeOfDayPoint[];
   peakHour: number | null;
   height?: number;
+  ariaLabel?: string;
 }) {
+  const total = data.reduce((sum, point) => sum + point.sessions, 0);
+  const peakSessions =
+    peakHour === null
+      ? null
+      : data.find((point) => point.hour === peakHour)?.sessions ?? null;
+
   return (
-    <div className="w-full min-w-0" style={{ height }}>
+    <div
+      role="img"
+      aria-label={
+        ariaLabel ??
+        `做题时段分布柱状图，峰值 ${peakHour ?? "—"} 点${
+          peakSessions === null ? "" : `（${peakSessions} 场）`
+        }，共 ${total} 场`
+      }
+      className="w-full min-w-0"
+      style={{ height }}
+    >
       <ResponsiveContainer width="100%" height="100%">
-        <BarChart data={data as TimeOfDayPoint[]} margin={{ top: 8, right: 4, bottom: 4, left: -20 }}>
+        <BarChart
+          data={data as TimeOfDayPoint[]}
+          margin={{ top: 8, right: 4, bottom: 4, left: -20 }}
+          accessibilityLayer={false}
+        >
           <XAxis
             dataKey="hour"
             tick={AXIS_TICK}

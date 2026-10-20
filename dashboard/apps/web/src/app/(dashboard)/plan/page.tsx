@@ -98,17 +98,20 @@ function WeekTable({ weeks }: { weeks: PlanWeekRow[] }) {
     <>
       <div className="hidden overflow-x-auto md:block">
         <table className="w-full min-w-[760px] border-collapse text-sm">
+          <caption className="sr-only">
+            7 周冲刺计划：每周日期、主题、目标与实际套卷、题量与完成场次
+          </caption>
           <thead>
             <tr className="border-b border-line text-left text-xs text-muted">
-              <th className="py-2 pr-3 font-medium">周次</th>
-              <th className="py-2 pr-3 font-medium">日期</th>
-              <th className="py-2 pr-3 font-medium">主题</th>
-              <th className="py-2 pr-3 text-right font-medium">目标套卷</th>
-              <th className="py-2 pr-3 text-right font-medium">实际套卷</th>
-              <th className="py-2 pr-3 text-right font-medium">目标题量</th>
-              <th className="py-2 pr-3 text-right font-medium">实际作答</th>
-              <th className="py-2 pr-3 text-right font-medium">完成场次</th>
-              <th className="py-2 font-medium">状态</th>
+              <th scope="col" className="py-2 pr-3 font-medium">周次</th>
+              <th scope="col" className="py-2 pr-3 font-medium">日期</th>
+              <th scope="col" className="py-2 pr-3 font-medium">主题</th>
+              <th scope="col" className="py-2 pr-3 text-right font-medium">目标套卷</th>
+              <th scope="col" className="py-2 pr-3 text-right font-medium">实际套卷</th>
+              <th scope="col" className="py-2 pr-3 text-right font-medium">目标题量</th>
+              <th scope="col" className="py-2 pr-3 text-right font-medium">实际作答</th>
+              <th scope="col" className="py-2 pr-3 text-right font-medium">完成场次</th>
+              <th scope="col" className="py-2 font-medium">状态</th>
             </tr>
           </thead>
           <tbody>

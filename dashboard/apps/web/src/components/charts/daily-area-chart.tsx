@@ -116,6 +116,7 @@ export function DailyAreaChart({
         <ComposedChart
           data={[...data]}
           margin={{ top: 8, right: 4, bottom: 0, left: 0 }}
+          accessibilityLayer={false}
         >
           <CartesianGrid
             stroke={GRID_STROKE}

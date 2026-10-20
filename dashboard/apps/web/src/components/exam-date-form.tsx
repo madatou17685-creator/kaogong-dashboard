@@ -30,7 +30,7 @@ export function ExamDateForm({ examDate }: ExamDateFormProps) {
             defaultValue={examDate ?? ""}
             aria-invalid={fieldError !== undefined}
             className={cn(
-              "w-full rounded-[6px] border bg-surface-2 px-3 py-2 text-sm tabular-nums text-ink outline-none focus:border-accent",
+              "w-full rounded-[6px] border bg-surface-2 px-3 py-2 text-sm tabular-nums text-ink focus:border-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent",
               fieldError ? "border-negative" : "border-line",
             )}
           />

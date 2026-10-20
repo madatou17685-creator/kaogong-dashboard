@@ -106,7 +106,7 @@ export function DataTable<T>({
                           dir: nextDir,
                           page: 1,
                         })}
-                        className="inline-flex items-center gap-1 hover:text-ink"
+                        className="inline-flex items-center gap-1 hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
                       >
                         {column.header}
                         <span aria-hidden>
@@ -173,7 +173,9 @@ export function DataTable<T>({
               上一页
             </Link>
           ) : (
-            <span className="text-subtle/50">上一页</span>
+            <span className="text-subtle/50" aria-disabled="true">
+              上一页
+            </span>
           )}
           <span className="tabular-nums">
             第 {currentPage} / {totalPages} 页
@@ -186,7 +188,9 @@ export function DataTable<T>({
               下一页
             </Link>
           ) : (
-            <span className="text-subtle/50">下一页</span>
+            <span className="text-subtle/50" aria-disabled="true">
+              下一页
+            </span>
           )}
         </div>
       </div>

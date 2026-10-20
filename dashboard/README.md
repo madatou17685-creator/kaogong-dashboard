@@ -19,6 +19,7 @@
 | `npm test` | 纯函数单测 | 否 |
 | `npm run backup` | VACUUM INTO 备份（保留 14 份） | 否（只读源库） |
 | `npm run restore -- <file>` | 原子恢复；先停 web | 是（替换库文件） |
+| `npm run a11y` | CDP 无障碍审计（9 页 × 深浅） | 否 |
 
 - `--json` 仅用于 `--status` 与 `verify`；采集命令不支持。
 - `--reports` 只补 `report_fetched_at IS NULL`，不刷新过期；日常用 `--incremental`。
@@ -40,11 +41,12 @@ npm run sync -- --status                 # 查看同步现状
 npm run settings                         # 设置 writer（从 stdin 读 JSON）
 npm run backup                           # 备份到 backups/（VACUUM INTO，保留 14 份）
 npm run restore -- /abs/path/fenbi-YYYYMMDD-HHmmss.db   # 恢复（先停 web；重启后生效）
+npm run a11y -- --out=docs/evidence/m5/t56/a11y-after.json   # CDP 无障碍审计
 npm run typecheck                        # 只查 packages/* + collector + scripts
-npm run verify                           # 数据基线校验（121 条）
+npm run verify                           # 数据基线校验（122 条）
 npm run verify -- --only=RPT             # 只跑报告组
 npm run verify -- --only=RPT-03          # 只跑单条
-npm run verify -- --only='!RTY'          # 排除重试组（116 条）
+npm run verify -- --only='!RTY'          # 排除重试组（117 条）
 node --experimental-strip-types scripts/verify.ts --json   # 机器可读（stdout 仅一行 JSON）
 npm run build                            # 构建 web
 ```
@@ -123,9 +125,9 @@ npm run restore -- /abs/path/backups/fenbi-YYYYMMDD-HHmmss.db
 | `RTY` | 重试策略（本地 mock） | 5 |
 | `M2` | 指标层（日汇总 / 覆盖 / ROI / 折算分 / 速度 / 习惯 / 错题负债 / 套卷） | 38 |
 | `M4` | M4 页面数据契约（总览 / 趋势 / 模块 / 错题 / 计划 / 设置） | 11 |
-| `M5` | M5 打磨（同步状态 / 防抖 / 备份 / 无障碍） | 3 |
+| `M5` | M5 打磨（同步状态 / 防抖 / 备份 / 无障碍） | 4 |
 | `WEB` | Web 本地访问边界（静态） | 6 |
-| | **合计** | **121** |
+| | **合计** | **122** |
 
 `--only` 规则：**排除优先于包含**；支持组前缀（`RPT`）与精确 id（`RPT-03`）两级匹配。
 

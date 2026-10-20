@@ -295,10 +295,18 @@ async function SpeedContent({
           {data.timeOfDay.every((row) => row.sessions === 0) ? (
             <EmptyState compact title="暂无场次时间数据" />
           ) : (
-            <TimeOfDayChart
-              data={data.timeOfDay}
-              peakHour={peakHour?.hour ?? null}
-            />
+            <>
+              <TimeOfDayChart
+                data={data.timeOfDay}
+                peakHour={peakHour?.hour ?? null}
+              />
+              <p className="mt-2 text-xs leading-5 text-subtle">
+                时段分布：峰值 {peakHour?.hour ?? "—"} 点（
+                {peakHour?.sessions ?? 0} 场）；共{" "}
+                {data.timeOfDay.reduce((sum, row) => sum + row.sessions, 0)} 场，
+                含未完成场次。
+              </p>
+            </>
           )}
         </Panel>
 
@@ -321,7 +329,15 @@ async function SpeedContent({
           {data.weekday.every((row) => row.sessions === 0) ? (
             <EmptyState compact title="暂无星期分布数据" />
           ) : (
-            <WeekdayRadarChart data={weekdayPoints} />
+            <>
+              <WeekdayRadarChart data={weekdayPoints} />
+              <p className="mt-2 text-xs leading-5 text-subtle">
+                星期分布：周{WEEKDAY_LABELS[weekdayPeak.dow]}最多（
+                {weekdayPeak.sessions} 场）；共{" "}
+                {data.weekday.reduce((sum, row) => sum + row.sessions, 0)} 场。
+                0=周日。
+              </p>
+            </>
           )}
         </Panel>
       </div>

@@ -34,14 +34,37 @@ function WeekdayTooltip({ active, payload }: TooltipContentProps) {
 export function WeekdayRadarChart({
   data,
   height = 260,
+  ariaLabel,
 }: {
   data: readonly WeekdayPoint[];
   height?: number;
+  ariaLabel?: string;
 }) {
+  const peak = data.reduce<WeekdayPoint | null>(
+    (best, point) =>
+      best === null || point.sessions > best.sessions ? point : best,
+    null,
+  );
+  const total = data.reduce((sum, point) => sum + point.sessions, 0);
+
   return (
-    <div className="w-full min-w-0" style={{ height }}>
+    <div
+      role="img"
+      aria-label={
+        ariaLabel ??
+        `星期分布雷达图，周${peak?.label ?? "—"}场次最多（${
+          peak?.sessions ?? 0
+        } 场），共 ${total} 场`
+      }
+      className="w-full min-w-0"
+      style={{ height }}
+    >
       <ResponsiveContainer width="100%" height="100%">
-        <RadarChart data={data as WeekdayPoint[]} outerRadius="72%">
+        <RadarChart
+          data={data as WeekdayPoint[]}
+          outerRadius="72%"
+          accessibilityLayer={false}
+        >
           <PolarGrid stroke="var(--line)" />
           <PolarAngleAxis
             dataKey="label"

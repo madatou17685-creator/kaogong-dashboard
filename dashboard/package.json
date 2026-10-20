@@ -25,6 +25,8 @@
     "explain": "node --experimental-strip-types scripts/explain.ts",
     "perf": "node --experimental-strip-types scripts/perf.ts",
     "backup": "node --experimental-strip-types scripts/backup.ts",
-    "restore": "node --experimental-strip-types scripts/restore.ts"
+    "restore": "node --experimental-strip-types scripts/restore.ts",
+    "a11y": "node --experimental-strip-types scripts/a11y.ts",
+    "a11y:shots": "node --experimental-strip-types scripts/a11y-shots.ts"
   }
 }

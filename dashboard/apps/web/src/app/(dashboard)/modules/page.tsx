@@ -125,6 +125,13 @@ async function ModulesContent({
                 height={260}
                 ariaLabel="六模块题库量与缺口 Treemap"
               />
+              <p className="mt-2 text-xs leading-5 text-subtle">
+                题库量 Treemap：面积 = 六个模块题库量，合计{" "}
+                {data.treemap
+                  .reduce((sum, row) => sum + row.questionCount, 0)
+                  .toLocaleString("zh-CN")}{" "}
+                题；颜色越深表示缺口越大。
+              </p>
             </div>
             <ul className="space-y-2 md:hidden">
               {data.cards.map((card) => {

@@ -132,14 +132,14 @@ export function BlueprintForm({ rows, totalQuestions }: BlueprintFormProps) {
           </caption>
           <thead>
             <tr className="border-b border-line text-left text-xs text-muted">
-              <th className="py-2 pr-2 font-medium">模块</th>
-              <th className="w-20 py-2 pr-2 text-right font-medium sm:w-24">
+              <th scope="col" className="py-2 pr-2 font-medium">模块</th>
+              <th scope="col" className="w-20 py-2 pr-2 text-right font-medium sm:w-24">
                 题量
               </th>
-              <th className="w-20 py-2 text-right font-medium sm:w-24">
+              <th scope="col" className="w-20 py-2 text-right font-medium sm:w-24">
                 目标（模块级）
               </th>
-              <th className="hidden w-56 py-2 pl-3 font-medium sm:table-cell">
+              <th scope="col" className="hidden w-56 py-2 pl-3 font-medium sm:table-cell">
                 说明
               </th>
             </tr>
@@ -179,7 +179,7 @@ export function BlueprintForm({ rows, totalQuestions }: BlueprintFormProps) {
                       aria-label={`${row.module} 题量`}
                       aria-invalid={qError !== null}
                       className={cn(
-                        "w-full rounded-[4px] border bg-surface-2 px-2 py-1 text-right tabular-nums text-ink outline-none focus:border-accent",
+                        "w-full rounded-[4px] border bg-surface-2 px-2 py-1 text-right tabular-nums text-ink focus:border-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent",
                         qError ? "border-negative" : "border-line",
                       )}
                     />
@@ -204,7 +204,7 @@ export function BlueprintForm({ rows, totalQuestions }: BlueprintFormProps) {
                         aria-label={`${row.module} 目标正确率`}
                         aria-invalid={tError !== null}
                         className={cn(
-                          "w-full rounded-[4px] border bg-surface-2 px-2 py-1 text-right tabular-nums text-ink outline-none focus:border-accent",
+                          "w-full rounded-[4px] border bg-surface-2 px-2 py-1 text-right tabular-nums text-ink focus:border-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent",
                           tError ? "border-negative" : "border-line",
                         )}
                       />

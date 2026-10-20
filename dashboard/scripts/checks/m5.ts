@@ -364,5 +364,87 @@ export const m5Group: CheckGroup = {
         };
       },
     },
+    {
+      id: "M5-04",
+      name: "无障碍：skip link / 图表 role=img / 表格 caption+scope / 焦点环",
+      run: async () => {
+        const shell = readSource("apps/web/src/components/app-shell.tsx");
+        const css = readSource("apps/web/src/app/globals.css");
+        const plan = readSource("apps/web/src/app/(dashboard)/plan/page.tsx");
+        const errors = readSource("apps/web/src/app/(dashboard)/errors/page.tsx");
+        const blueprint = readSource("apps/web/src/components/blueprint-form.tsx");
+
+        const charts = [
+          "cumulative-chart",
+          "daily-area-chart",
+          "module-treemap",
+          "monthly-bar-chart",
+          "speed-scatter-chart",
+          "time-of-day-chart",
+          "volume-accuracy-chart",
+          "weekday-radar-chart",
+        ];
+
+        const chartRows = charts.map((name) => {
+          const source = readSource(`apps/web/src/components/charts/${name}.tsx`);
+          return [
+            name,
+            source.includes('role="img"') && source.includes("aria-label"),
+            name,
+          ] as const;
+        });
+
+        const rows: Array<[string, boolean, string]> = [
+          [
+            "skip link",
+            shell.includes('href="#main-content"'),
+            "app-shell.tsx",
+          ],
+          [
+            "main id",
+            shell.includes('id="main-content"') && shell.includes("tabIndex={-1}"),
+            "app-shell.tsx",
+          ],
+          ...chartRows.map(([name, pass, value]) => [
+            `chart ${name}`,
+            pass,
+            value,
+          ] as [string, boolean, string]),
+          [
+            "plan caption+scope",
+            plan.includes("<caption") && plan.includes('scope="col"'),
+            "plan/page.tsx",
+          ],
+          [
+            "errors caption+scope",
+            errors.includes("<caption") && errors.includes('scope="col"'),
+            "errors/page.tsx",
+          ],
+          [
+            "blueprint caption+scope",
+            blueprint.includes("<caption") &&
+              blueprint.includes('scope="col"'),
+            "blueprint-form.tsx",
+          ],
+          [
+            "focus-visible 规则",
+            css.includes(":focus-visible") && css.includes("outline: 2px solid var(--accent)"),
+            "globals.css",
+          ],
+        ];
+
+        const bad = rows.filter(([, pass]) => !pass);
+        const detail = rows
+          .map(([name, pass, value]) => `${name}=${pass ? "✓" : `✗(${value})`}`)
+          .join("；");
+
+        if (bad.length === 0) return ok(detail);
+        return {
+          ok: false,
+          detail,
+          repro: "npm run verify -- --only=M5-04",
+        };
+      },
+    },
   ],
 };

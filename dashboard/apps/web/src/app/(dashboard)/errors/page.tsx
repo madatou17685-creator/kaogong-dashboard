@@ -243,15 +243,18 @@ function ClusterTable({ data }: { data: ErrorsPageData }) {
     <>
       <div className="overflow-x-auto">
         <table className="w-full table-fixed border-collapse text-sm sm:min-w-[560px] sm:table-auto">
+          <caption className="sr-only">
+            错题聚类：叶子考点、模块、题数与占活跃错题比例
+          </caption>
           <thead>
             <tr className="border-b border-line text-left text-xs text-muted">
-              <th className="w-8 py-2 pr-1 font-medium">#</th>
-              <th className="py-2 pr-2 font-medium">聚类（叶子考点）</th>
-              <th className="hidden w-28 py-2 pr-3 font-medium sm:table-cell">
+              <th scope="col" className="w-8 py-2 pr-1 font-medium">#</th>
+              <th scope="col" className="py-2 pr-2 font-medium">聚类（叶子考点）</th>
+              <th scope="col" className="hidden w-28 py-2 pr-3 font-medium sm:table-cell">
                 模块
               </th>
-              <th className="w-12 py-2 pr-2 text-right font-medium">题数</th>
-              <th className="w-16 py-2 text-right font-medium sm:w-20">
+              <th scope="col" className="w-12 py-2 pr-2 text-right font-medium">题数</th>
+              <th scope="col" className="w-16 py-2 text-right font-medium sm:w-20">
                 占活跃错题
               </th>
             </tr>

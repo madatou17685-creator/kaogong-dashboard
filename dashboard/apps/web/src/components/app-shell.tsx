@@ -14,7 +14,7 @@ import {
 } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useEffect, useState, type ReactNode } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 import { RefreshButton } from "@/components/refresh-button";
 import { ThemeToggle } from "@/components/theme-toggle";
 import { cn } from "@/lib/cn";
@@ -72,7 +72,7 @@ function NavItems({
             onClick={onNavigate}
             aria-current={active ? "page" : undefined}
             className={cn(
-              "relative flex items-center gap-3 rounded-card px-3 py-2 text-sm transition-colors",
+              "relative flex items-center gap-3 rounded-card px-3 py-2 text-sm transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent",
               active
                 ? "bg-surface-2 text-ink"
                 : "text-muted hover:bg-surface-2 hover:text-ink",
@@ -102,16 +102,73 @@ export function AppShell({
 }) {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
+  const menuRef = useRef<HTMLButtonElement | null>(null);
+  const closeRef = useRef<HTMLButtonElement | null>(null);
+  const panelRef = useRef<HTMLElement | null>(null);
+  const wasOpenRef = useRef(false);
 
   useEffect(() => {
     setOpen(false);
   }, [pathname]);
 
+  // 打开时聚焦关闭按钮；关闭后焦点回菜单按钮。
+  useEffect(() => {
+    if (open) {
+      wasOpenRef.current = true;
+      closeRef.current?.focus();
+      return;
+    }
+    if (wasOpenRef.current) {
+      wasOpenRef.current = false;
+      menuRef.current?.focus();
+    }
+  }, [open]);
+
   useEffect(() => {
     if (!open) return;
 
     const onKeyDown = (event: KeyboardEvent) => {
-      if (event.key === "Escape") setOpen(false);
+      if (event.key === "Escape") {
+        event.preventDefault();
+        setOpen(false);
+        return;
+      }
+      if (event.key !== "Tab") return;
+
+      const root = panelRef.current;
+      if (!root) return;
+      const focusables = Array.from(
+        root.querySelectorAll<HTMLElement>(
+          'button:not([disabled]), [href], input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])',
+        ),
+      ).filter(
+        (element) =>
+          element.offsetParent !== null || element === document.activeElement,
+      );
+
+      if (focusables.length === 0) {
+        event.preventDefault();
+        root.focus();
+        return;
+      }
+
+      const first = focusables[0]!;
+      const last = focusables[focusables.length - 1]!;
+      const current = document.activeElement;
+      if (!root.contains(current) || current === root) {
+        event.preventDefault();
+        (event.shiftKey ? last : first).focus();
+        return;
+      }
+      if (event.shiftKey) {
+        if (current === first) {
+          event.preventDefault();
+          last.focus();
+        }
+      } else if (current === last) {
+        event.preventDefault();
+        first.focus();
+      }
     };
 
     document.addEventListener("keydown", onKeyDown);
@@ -126,6 +183,13 @@ export function AppShell({
 
   return (
     <div className="flex min-h-dvh w-full bg-canvas">
+      <a
+        href="#main-content"
+        className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-[100] focus:rounded-card focus:bg-surface focus:px-4 focus:py-2 focus:text-sm focus:text-ink focus:outline-2 focus:outline-offset-2 focus:outline-accent"
+      >
+        跳到主内容
+      </a>
+
       <aside className="sticky top-0 hidden h-dvh w-60 shrink-0 flex-col border-r border-line bg-canvas lg:flex">
         <Brand />
         <NavItems pathname={pathname} />
@@ -135,9 +199,12 @@ export function AppShell({
       <div className="flex min-w-0 flex-1 flex-col">
         <header className="sticky top-0 z-30 flex h-14 items-center gap-3 border-b border-line bg-canvas px-4 lg:px-6">
           <button
+            ref={menuRef}
             type="button"
             onClick={() => setOpen(true)}
             aria-label="打开导航"
+            aria-expanded={open}
+            aria-controls="mobile-nav"
             className="inline-flex size-9 shrink-0 items-center justify-center rounded-card border border-line bg-surface text-muted lg:hidden"
           >
             <Menu className="size-4" aria-hidden />
@@ -151,25 +218,41 @@ export function AppShell({
           </div>
         </header>
 
-        <main className="min-w-0 flex-1 px-4 py-6 lg:px-8">{children}</main>
+        <main
+          id="main-content"
+          tabIndex={-1}
+          className="min-w-0 flex-1 px-4 py-6 lg:px-8"
+        >
+          {children}
+        </main>
       </div>
 
       {open ? (
         <div className="fixed inset-0 z-50 lg:hidden">
-          <button
-            type="button"
-            aria-label="关闭导航"
+          <div
+            aria-hidden
             onClick={() => setOpen(false)}
             className="absolute inset-0 bg-black/60"
           />
 
-          <aside className="relative flex h-full w-[min(82vw,280px)] flex-col border-r border-line bg-canvas">
+          <aside
+            id="mobile-nav"
+            ref={panelRef}
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="mobile-nav-title"
+            tabIndex={-1}
+            className="relative flex h-full w-[min(82vw,280px)] flex-col border-r border-line bg-canvas"
+          >
             <div className="flex h-14 items-center justify-between border-b border-line px-4">
               <div className="flex items-center gap-2">
                 <span className="size-2 rounded-full bg-accent" aria-hidden />
-                <span className="text-sm font-semibold">考公仪表盘</span>
+                <span id="mobile-nav-title" className="text-sm font-semibold">
+                  考公仪表盘
+                </span>
               </div>
               <button
+                ref={closeRef}
                 type="button"
                 onClick={() => setOpen(false)}
                 aria-label="关闭导航"

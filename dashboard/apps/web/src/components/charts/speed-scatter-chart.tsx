@@ -67,7 +67,10 @@ export function SpeedScatterChart({
   return (
     <div className="h-[340px] w-full min-w-0" role="img" aria-label={ariaLabel}>
       <ResponsiveContainer width="100%" height="100%">
-        <ScatterChart margin={{ top: 22, right: 18, bottom: 26, left: 2 }}>
+        <ScatterChart
+          margin={{ top: 22, right: 18, bottom: 26, left: 2 }}
+          accessibilityLayer={false}
+        >
           <CartesianGrid stroke={GRID_STROKE} strokeDasharray="3 3" />
 
           <ReferenceArea
