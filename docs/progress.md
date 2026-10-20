@@ -97,6 +97,8 @@
 - **ADR**：D26 报告树掌握度 = 作答正确率；D27 dataAsOf 只取成功数据写入；D28 错题多标签（1,217 叶子标签覆盖 798 + 51 父节点兜底 = 849）；D29 模拟器 8 行、数学只影响 10 题。
 - **偏差**：PPR 下 `/sessions/123` 内容 404 但 HTTP 200；「1,217 行覆盖 849」实为 798 + 51；390 表格在容器内横滚但页面 `scrollWidth === innerWidth`。
 
+| 2026-10-20 | T5.1 同步状态与数据新鲜度 | 0.6h | `readTopbarMeta` 新增 `lastRun`（只取 history/session_report/session_detail/report_snapshot/wrong_questions/incremental，**排除 rollup**）；顶栏 `title`/`aria-label` 增加上次 run 的 mode/status/时间/请求/失败与 80 字错误摘要。新增 `sync-banner.ts` 纯函数 + `SyncBanner` 服务端组件：failed/auth_error/cursor_stuck → 红，partial → 黄，dataAsOf 为 null 或 >24h → 黄，其余不显示；红色优先。总览正常态与空态两个分支都插入横幅，横幅复用 `readOverview` 已拿到的 `meta.lastRun`，不新增查询。三态截图用临时库副本 `data/t51-banner.db` 构造（真实库未动，截图后已删）：`docs/evidence/m5/t51/1440-{fresh,stale,failed}.webp`、`390-failed.webp`；1440/390 均 `scrollWidth===innerWidth`。`npm test` 95/95（新增 11 条 banner 单测）、typecheck、build 通过、verify 119/119（M5-01 11 个 case 全过）。偏差：① 设置页“最近 run”仍保留全量（含 rollup）用于排查，顶栏/横幅只认数据同步；② fresh 截图顶栏圆点是黄色（6–24h 档），但总览无横幅（横幅阈值是 >24h），两者口径不同且符合确认 1 |
+
 ## 待记录
 
 - 首次 `npm install` 出现 `5 high severity vulnerabilities`（Next.js 依赖树），暂不处理，等 M5 性能阶段统一评估。

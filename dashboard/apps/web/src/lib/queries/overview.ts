@@ -23,6 +23,7 @@ import type {
   WrongDebtSummary,
 } from "@kg/db";
 import { readTopbarMeta } from "./meta";
+import type { SyncRunSummary } from "@/lib/sync-types";
 
 /** 总览「近 30 天」图的固定窗口长度 */
 export const OVERVIEW_WINDOW_DAYS = 30;
@@ -60,6 +61,10 @@ export interface OverviewData {
   reportSnapshotAt: number | null;
   /** daily_rollup 最近一次重算时间（页脚，与数据新鲜度无关） */
   rollupAt: number | null;
+  /** 最后一次成功的数据写入；T5.1 横幅判断新鲜度用 */
+  dataAsOf: number | null;
+  /** 最近一次数据同步（不含 rollup）；T5.1 横幅判断失败用 */
+  lastRun: SyncRunSummary | null;
 }
 
 function dayDiff(from: string, to: string): number {
@@ -142,5 +147,7 @@ export function readOverview(
     recentSessions: getRecentSessions(db, 5),
     reportSnapshotAt: meta.reportSnapshotAt,
     rollupAt: meta.rollupAt,
+    dataAsOf: meta.dataAsOf,
+    lastRun: meta.lastRun,
   };
 }

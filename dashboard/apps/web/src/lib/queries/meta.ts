@@ -1,6 +1,7 @@
 import "server-only";
 
 import type { DatabaseSync } from "node:sqlite";
+import type { SyncRunSummary } from "@/lib/sync-types";
 
 /**
  * 顶栏「数据截至」的口径（ADR D27）。
@@ -41,6 +42,13 @@ export interface TopbarMeta {
   rollupAt: number | null;
   /** MAX(daily_rollup.date)，YYYY-MM-DD（Asia/Shanghai） */
   latestRollupDate: string | null;
+  /**
+   * 最近一次**数据同步**（不含 rollup）。
+   *
+   * 顶栏的「上次同步结果」与总览横幅都用它；rollup 只是汇总重算，
+   * 失败不应被描述成「数据同步失败」。
+   */
+  lastRun: SyncRunSummary | null;
 }
 
 export function readTopbarMeta(db: DatabaseSync): TopbarMeta {
@@ -69,6 +77,26 @@ export function readTopbarMeta(db: DatabaseSync): TopbarMeta {
     | { rollupAt: number | null; latestRollupDate: string | null }
     | undefined;
 
+  const lastRunRow = db
+    .prepare(
+      `SELECT id, mode, status, started_at, finished_at, requests, failed, error
+         FROM sync_runs
+        WHERE mode IN (${MODE_PLACEHOLDERS})
+        ORDER BY id DESC LIMIT 1`,
+    )
+    .get(...DATA_WRITE_MODES) as
+    | {
+        id: number;
+        mode: string | null;
+        status: string | null;
+        started_at: number | null;
+        finished_at: number | null;
+        requests: number;
+        failed: number;
+        error: string | null;
+      }
+    | undefined;
+
   const reportSnapshotAt = snapshotRow?.reportSnapshotAt ?? null;
   const fromSyncRuns = writeRow?.dataAsOf ?? null;
 
@@ -82,6 +110,18 @@ export function readTopbarMeta(db: DatabaseSync): TopbarMeta {
     reportSnapshotAt,
     rollupAt: rollupRow?.rollupAt ?? null,
     latestRollupDate: rollupRow?.latestRollupDate ?? null,
+    lastRun: lastRunRow
+      ? {
+          id: lastRunRow.id,
+          mode: lastRunRow.mode ?? "unknown",
+          status: lastRunRow.status ?? "unknown",
+          startedAt: lastRunRow.started_at,
+          finishedAt: lastRunRow.finished_at,
+          requests: lastRunRow.requests,
+          failed: lastRunRow.failed,
+          error: lastRunRow.error,
+        }
+      : null,
   };
 }
 

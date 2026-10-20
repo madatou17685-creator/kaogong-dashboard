@@ -1,0 +1,75 @@
+import Link from "next/link";
+import { AlertTriangle, Clock3 } from "lucide-react";
+import { cn } from "@/lib/cn";
+import { formatDateTime } from "@/lib/format";
+import type { SyncBannerState } from "@/lib/sync-banner";
+
+/**
+ * 总览页同步横幅。
+ *
+ * 服务端渲染，不轮询；T5.2 手动刷新成功后由 router.refresh() 重新计算。
+ * role="status" 让读屏在页面加载后能读到这条状态，而不是只靠颜色。
+ */
+export function SyncBanner({ state }: { state: SyncBannerState | null }) {
+  if (state === null) return null;
+
+  const negative = state.tone === "negative";
+  const Icon = negative ? AlertTriangle : Clock3;
+
+  let title: string;
+  let detail: string;
+  let extra: string | null = null;
+
+  if (state.reason === "stale") {
+    title =
+      state.dataAsOf === null
+        ? "还没有成功同步过数据"
+        : "数据已超过 24 小时未更新";
+    detail =
+      state.dataAsOf === null
+        ? "dataAsOf 为空；先跑一次增量同步。"
+        : `数据截至 ${formatDateTime(state.dataAsOf)}；可点右上角刷新，或运行 npm run sync -- --incremental。`;
+  } else {
+    title =
+      state.reason === "partial" ? "上次同步部分失败" : "上次同步失败";
+    detail =
+      `${state.run.mode} · ${formatDateTime(state.run.finishedAt ?? state.run.startedAt)}` +
+      ` · ${state.run.requests} 请求 / ${state.run.failed} 失败`;
+    extra = state.run.error;
+  }
+
+  return (
+    <section
+      role="status"
+      aria-live="polite"
+      className={cn(
+        "rounded-card border px-3 py-2.5 text-xs leading-5",
+        negative
+          ? "border-negative/30 bg-negative/5 text-negative"
+          : "border-warning/30 bg-warning/5 text-warning",
+      )}
+    >
+      <div className="flex flex-wrap items-start gap-x-2 gap-y-1">
+        <span className="inline-flex items-center gap-1.5 font-medium">
+          <Icon className="size-3.5 shrink-0" aria-hidden />
+          {title}
+        </span>
+        <span className="min-w-0 text-muted">{detail}</span>
+        <Link
+          href="/settings"
+          className="ml-auto shrink-0 text-accent hover:underline"
+        >
+          查看同步状态
+        </Link>
+      </div>
+      {extra ? (
+        <p
+          className="mt-1 line-clamp-2 break-all font-mono text-[11px] text-subtle"
+          title={extra}
+        >
+          {extra}
+        </p>
+      ) : null}
+    </section>
+  );
+}

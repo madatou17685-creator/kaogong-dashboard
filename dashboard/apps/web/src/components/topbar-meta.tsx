@@ -2,6 +2,7 @@ import { io } from "next/cache";
 import { cn } from "@/lib/cn";
 import { withReader } from "@/lib/db";
 import { readTopbarMeta } from "@/lib/queries/meta";
+import type { SyncRunSummary } from "@/lib/sync-types";
 
 const AS_OF_FORMATTER = new Intl.DateTimeFormat("zh-CN", {
   timeZone: "Asia/Shanghai",
@@ -41,6 +42,20 @@ function freshness(dataAsOf: number | null, now: number): {
   return { dot: "bg-negative", title: "超过 24 小时未同步" };
 }
 
+/** 「上次 incremental ok · 10-20 05:14 · 12 请求 / 0 失败」 */
+function lastRunNote(run: SyncRunSummary | null): string {
+  if (run === null) return "尚无同步记录";
+
+  const at = run.finishedAt ?? run.startedAt;
+  let when = "—";
+  if (at !== null) {
+    const p = formatAsOf(at);
+    when = `${p.date} ${p.time}`;
+  }
+
+  return `上次 ${run.mode} ${run.status} · ${when} · ${run.requests} 请求 / ${run.failed} 失败`;
+}
+
 export function TopbarMetaSkeleton() {
   return (
     <span className="inline-flex items-center gap-2" aria-hidden>
@@ -69,6 +84,11 @@ export async function TopbarMeta() {
     const meta = withReader(readTopbarMeta);
     const now = Date.now();
     const tone = freshness(meta.dataAsOf, now);
+    const runNote = lastRunNote(meta.lastRun);
+    const errorNote =
+      meta.lastRun?.error
+        ? `；错误：${meta.lastRun.error.slice(0, 80)}`
+        : "";
     const sourceNote =
       meta.dataAsOfSource === "report_snapshots"
         ? "（无成功采集记录，回退报告快照时间）"
@@ -78,7 +98,8 @@ export async function TopbarMeta() {
       return (
         <span
           className="inline-flex min-w-0 items-center gap-2 text-xs text-muted"
-          title={`数据截至 —，${tone.title}`}
+          title={`数据截至 —，${tone.title}；${runNote}${errorNote}`}
+          aria-label={`数据截至 —，${tone.title}；${runNote}`}
         >
           <span className="truncate">
             <span className="hidden sm:inline">数据截至 </span>
@@ -99,8 +120,8 @@ export async function TopbarMeta() {
     return (
       <span
         className="inline-flex min-w-0 items-center gap-2 text-xs text-muted"
-        title={`${label}，${tone.title}；口径：最后一次成功的数据写入，不含汇总重算`}
-        aria-label={`${label}，${tone.title}`}
+        title={`${label}，${tone.title}；${runNote}${errorNote}；口径：最后一次成功的数据写入，不含汇总重算`}
+        aria-label={`${label}，${tone.title}；${runNote}`}
       >
         <span className="truncate">
           <span className="hidden sm:inline">数据截至 {date} </span>

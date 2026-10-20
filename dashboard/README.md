@@ -36,10 +36,10 @@ npm run sync -- --rollup                 # 全量重算 daily_rollup（手动修
 npm run sync -- --status                 # 查看同步现状
 npm run settings                         # 设置 writer（从 stdin 读 JSON）
 npm run typecheck                        # 只查 packages/* + collector + scripts
-npm run verify                           # 数据基线校验（118 条）
+npm run verify                           # 数据基线校验（119 条）
 npm run verify -- --only=RPT             # 只跑报告组
 npm run verify -- --only=RPT-03          # 只跑单条
-npm run verify -- --only='!RTY'          # 排除重试组（113 条）
+npm run verify -- --only='!RTY'          # 排除重试组（114 条）
 node --experimental-strip-types scripts/verify.ts --json   # 机器可读（stdout 仅一行 JSON）
 npm run build                            # 构建 web
 ```

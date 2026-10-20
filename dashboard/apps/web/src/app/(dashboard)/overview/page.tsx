@@ -8,6 +8,8 @@ import { DbErrorState, NoDataGuide, SectionEmpty } from "@/components/db-states"
 import { KpiCard } from "@/components/kpi-card";
 import { Panel } from "@/components/panel";
 import { Skeleton } from "@/components/states";
+import { SyncBanner } from "@/components/sync-banner";
+import { resolveSyncBanner } from "@/lib/sync-banner";
 import {
   EMPTY,
   formatDate,
@@ -74,11 +76,17 @@ async function OverviewContent() {
   }
 
   const data = result.data;
+  const syncBanner = resolveSyncBanner({
+    lastRun: data.lastRun,
+    dataAsOf: data.dataAsOf,
+    now: Date.now(),
+  });
 
   if (data.snapshot === null && data.coverage === null) {
     return (
       <div className="space-y-4">
         <PageHeader />
+        <SyncBanner state={syncBanner} />
         <NoDataGuide scope="报告快照" />
       </div>
     );
@@ -106,6 +114,7 @@ async function OverviewContent() {
   return (
     <div className="space-y-4">
       <PageHeader />
+      <SyncBanner state={syncBanner} />
       <ScopeNotice />
 
       {/* ── 6 KPI ───────────────────────────────────────────────────── */}
