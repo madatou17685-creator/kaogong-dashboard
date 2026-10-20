@@ -87,6 +87,15 @@
 | 2026-10-20 | T4.8 计划页 | 1.3h | 新增 `projection-scenario.ts`（8 行纯函数，不 import @kg/db）+ 6 条单测（A/B/delta/夹值/空数组）、`queries/plan.ts`（7 周 + 按周 daily_rollup/sessions 聚合 + Top3 + 断档 + 8 行模拟）、`scenario-simulator.tsx`（8 滑杆、当前/模拟/差值、重置）、`/plan` 页面。实测：倒计时 47 天（2026-12-06 − 2026-10-20）；7 周目标套卷 11、实际 0；W1 已过 6/11 天、0/1 套、0 作答，显示「进行中 · 落后」；Top3 = 重要会议讲话 / 经济建设 / 和差倍比问题；849 错题；2026 广东卷 0/90 未作答；A 60.2988 / B 61.8544 / B−A 1.5556；数学 55% 差值 1.6066。目标题量列全「—」（target_questions NULL）。任务书 T4.8 验收从 +2~3 改为 +1.6，ADR 新增 D29。`apps/web/package.json` 加 `"type":"module"`，消除 Node 测试的 MODULE_TYPELESS 警告并让 verify 能 import 纯函数。`npm test` 77/77、typecheck、build 通过、verify 117/117（新增 M4-10）。390/1440 scrollWidth===innerWidth。偏差：① 计划原文只给套卷数，周题量不估算，列显示「—」；② W1 的 2026 广东卷 status=0，实际套卷按 0 显示，不把开卷算完成；③ 周实际作答含专项练习，和套卷数分列；④ 390 周表改卡片、模拟器单列，页面不横向溢出 |
 | 2026-10-20 | T4.9 设置页 | 2.2h | 新增 `blueprint-edit.ts` 纯校验（8 行白名单/一级 Σ=90/子 Σ≤父/count 正整数/target 0–100/考期日期）+ 7 条单测、`apps/collector/src/settings.ts` writer（stdin JSON/stdout JSON、10s 超时、单事务、写后 `loadActiveBlueprint` 复核）、`settings-writer.ts`（spawn，不走 shell）、Server Actions（`saveBlueprintAction` / `saveExamDateAction` + 4 个 revalidatePath）、`/settings` 页面（蓝图表 8 行 + 考期 + 同步状态只读 + 本地 ADR 路径，不做 /docs 路由）。E2E：政治 target 65→66 保存成功并落库；一级 91 被拒绝、DB 保持 8/65；考期 2026-12-07 保存后计划页倒计时 48 天，已改回 2026-12-06。同步状态动态读 `dataAsOf=2026-10-20 05:14:26`（T4.7 标签回填推进；不是写死 15:44），pending report/detail=0/0。`npm test` 84/84、typecheck、build 通过、verify 118/118（新增 M4-11）。390/1440 scrollWidth===innerWidth。偏差：① web 不直接 openWriter，Server Action spawn collector writer；② `apps/web/package.json` 加 `"type":"module"`，让 verify 可 import 纯函数且消除 Node 警告；③ 设置页不提供删库/清空/导出 JSON；④ `file://` 本地 ADR 链接可能被浏览器限制，路径文本始终可见；⑤ 失败时保留输入（实测 9/65 保留）并用 banner + 行内错误显示 |
 
+## M4 总结（2026-10-20）
+
+- **9 张任务卡全部完成**：T4.1–T4.9（含 T4.5 的 390 章节表补丁）；实际耗时 1.1 + 1.2 + 1.4 + 1.0 + 2.4 + 0.3 + 1.6 + 1.8 + 1.3 + 2.2 = **14.3h**。
+- **verify 118 条断言**：RPT 9 / HIS 8 / SES 11 / ANS 12 / SNP 9 / ERR 4 / INV 5 / RTY 5 / M2 38 / **M4 11** / WEB 6。
+- **12 个测试文件 / 84 个用例**：`node --test`，pass 84 / fail 0；不新增测试依赖，纯函数测试不读库。
+- **新增迁移 0005_plan_and_wrong_tags.sql**：`plan_weeks` 7 周（目标套卷合计 11）+ `wrong_question_tags` 3,451 条 + 考期 `2026-12-06`。
+- **页面**：总览、趋势、模块考点（含抽屉）、套卷列表/详情、速度习惯、错题、计划、设置；M4 组 11 条断言锁 6 KPI / 窗口 / Top5 / 最近 5 场 / 四区间 / 98 色块 / 模块卡 / 错题聚类 / 计划 A-B / 蓝图校验。
+- **ADR**：D26 报告树掌握度 = 作答正确率；D27 dataAsOf 只取成功数据写入；D28 错题多标签（1,217 叶子标签覆盖 798 + 51 父节点兜底 = 849）；D29 模拟器 8 行、数学只影响 10 题。
+- **偏差**：PPR 下 `/sessions/123` 内容 404 但 HTTP 200；「1,217 行覆盖 849」实为 798 + 51；390 表格在容器内横滚但页面 `scrollWidth === innerWidth`。
 
 ## 待记录
 
