@@ -38,10 +38,10 @@ function PageHeader() {
         </p>
       </div>
       <nav className="flex items-center gap-3 text-xs text-muted">
-        <Link href="/trend" className="hover:text-ink">
+        <Link href="/trend" prefetch={false} className="hover:text-ink">
           趋势
         </Link>
-        <Link href="/modules" className="hover:text-ink">
+        <Link href="/modules" prefetch={false} className="hover:text-ink">
           模块考点
         </Link>
       </nav>

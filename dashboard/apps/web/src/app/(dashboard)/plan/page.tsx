@@ -458,7 +458,7 @@ function TodayAdvice({ data }: { data: PlanPageData }) {
 
 async function PlanContent() {
   await io();
-  const result = loadPlan();
+  const result = await loadPlan();
 
   if (!result.ok) {
     return (

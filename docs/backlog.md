@@ -60,3 +60,13 @@ Warning: Dynamic filesystem access causes tracing of the whole project
 本地 `next start` 无影响。若 M6 采用 `output: 'standalone'` 或 Docker 部署，
 再评估 `outputFileTracingExcludes` 或 `/*turbopackIgnore: true*/`。
 **现在不要加 ignore**：跳过真实依赖追踪会让将来的 standalone 构建更容易缺文件。
+
+## 是否让模块卡 / 计划页消费 blueprint.target_accuracy（二期）
+
+当前 `blueprint.target_accuracy` 只用于设置页展示与 `getModulePriority` 的
+「模块在快照中缺失」兜底；`getLeafPriority` / `getTopRoi` 的 target/gap/ROI 来自
+`keypoint_stats.target_ratio`（报告口径），`/modules` 卡片目标也来自报告 target。
+
+T5.4 实测：target 65→66 后 `/plan` 缺口仍 19.9pt、ROI 0.0777；不是缓存问题。
+若二期要让蓝图 target 进入模块卡/计划页，需要重定 M4-04（Top5 顺序/ROI）与
+M4-08（模块卡 target/gap）基线，并按新口径更新 verify；本轮不做。

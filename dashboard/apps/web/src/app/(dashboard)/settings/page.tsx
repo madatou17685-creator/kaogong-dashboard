@@ -29,10 +29,10 @@ function PageHeader() {
         </p>
       </div>
       <nav className="flex items-center gap-3 text-xs text-muted">
-        <Link href="/plan" className="hover:text-ink">
+        <Link href="/plan" prefetch={false} className="hover:text-ink">
           计划
         </Link>
-        <Link href="/overview" className="hover:text-ink">
+        <Link href="/overview" prefetch={false} className="hover:text-ink">
           总览
         </Link>
       </nav>

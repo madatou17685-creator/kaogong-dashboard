@@ -16,7 +16,9 @@ import type {
   ProjectionResult,
   RecentSessionRow,
   WrongDebtSummary,
+  ActiveBlueprint,
 } from "@kg/db";
+import type { CachedPlanWeek } from "@/lib/queries/cached-reference";
 import type { ScenarioLine, ScenarioSource } from "@/lib/projection-scenario";
 
 const DAY_MS = 86_400_000;
@@ -75,15 +77,7 @@ export interface PlanPageData {
   latestIncomplete: RecentSessionRow | null;
 }
 
-interface PlanWeekDbRow {
-  week_no: number;
-  start_date: string;
-  end_date: string;
-  theme: string;
-  target_sets: number;
-  target_questions: number | null;
-  note: string | null;
-}
+type PlanWeekDbRow = CachedPlanWeek;
 
 interface DailyAggregateRow {
   sessions: number;
@@ -180,20 +174,27 @@ function buildScenarioLines(
  */
 export function readPlan(
   db: DatabaseSync,
-  options: { today?: string } = {},
+  options: {
+    today?: string;
+    /** 由 "use cache" 包装注入；测试/脚本不传时仍走 db */
+    blueprint?: ActiveBlueprint;
+    weeks?: PlanWeekDbRow[];
+  } = {},
 ): PlanPageData {
   const today = options.today ?? todayShanghai();
-  const blueprint = loadActiveBlueprint(db);
+  const blueprint = options.blueprint ?? loadActiveBlueprint(db);
   const now = Date.parse(`${today}T12:00:00+08:00`);
 
-  const weekRows = db
-    .prepare(
-      `SELECT week_no, start_date, end_date, theme,
-              target_sets, target_questions, note
-         FROM plan_weeks
-        ORDER BY week_no`,
-    )
-    .all() as unknown as PlanWeekDbRow[];
+  const weekRows =
+    options.weeks ??
+    (db
+      .prepare(
+        `SELECT week_no, start_date, end_date, theme,
+                target_sets, target_questions, note
+           FROM plan_weeks
+          ORDER BY week_no`,
+      )
+      .all() as unknown as PlanWeekDbRow[]);
 
   const dailyStmt = db.prepare(
     `SELECT COALESCE(SUM(sessions), 0) AS sessions,

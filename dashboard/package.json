@@ -22,6 +22,8 @@
     "test": "node --test",
     "verify": "node --experimental-strip-types scripts/verify.ts",
     "screenshots": "node --experimental-strip-types scripts/screenshots.ts",
+    "explain": "node --experimental-strip-types scripts/explain.ts",
+    "perf": "node --experimental-strip-types scripts/perf.ts",
     "backup": "node --experimental-strip-types scripts/backup.ts"
   }
 }

@@ -1,12 +1,14 @@
 "use server";
 
-import { revalidatePath } from "next/cache";
+import { revalidatePath, revalidateTag } from "next/cache";
 import { isValidExamDate } from "@kg/db";
 import type { BlueprintEditError } from "@kg/db";
 import { runSettingsWriter } from "@/lib/settings-writer";
 import type { SettingsActionState } from "@/lib/settings-action-state";
 
 function revalidateBlueprintPages(): void {
+  revalidateTag("blueprint", "max");
+  revalidateTag("plan", "max");
   revalidatePath("/settings");
   revalidatePath("/overview");
   revalidatePath("/modules");
