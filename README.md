@@ -8,6 +8,9 @@
 |---|---|
 | [`dashboard/`](dashboard/) | 代码根（npm workspaces）；**运维手册见 [`dashboard/README.md`](dashboard/README.md)** |
 | [`学习仪表盘-任务书.md`](学习仪表盘-任务书.md) | 实施任务书：任务卡、数据基线、验收标准 |
+| [`docs/architecture.md`](docs/architecture.md) | 架构与数据流（Mermaid）、读写边界、部署 |
+| [`docs/metrics.md`](docs/metrics.md) | 指标字典：公式 / 来源表 / 样本量 / 口径坑 |
+| [`docs/handover.md`](docs/handover.md) | 交接手册：启动、日常、排障、已知偏差、二期建议 |
 | [`docs/adr/0001-metrics.md`](docs/adr/0001-metrics.md) | 指标口径决策（为什么这样算） |
 | [`docs/progress.md`](docs/progress.md) | 每轮进展、实测输出与偏差记录 |
 | [`docs/backlog.md`](docs/backlog.md) | 范围外想法与待办 |

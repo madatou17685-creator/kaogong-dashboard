@@ -2,9 +2,10 @@
 
 粉笔学习仪表盘 · 代码根（npm workspaces）。
 
-> 仓库根还有一份总览 README：`../README.md`。
-> 指标口径：`../docs/adr/0001-metrics.md`；进度与偏差：`../docs/progress.md`；
-> 任务与验收：`../学习仪表盘-任务书.md`。
+> 仓库根还有一份总览 README：[`../README.md`](../README.md)。
+> 接手先读：[架构](../docs/architecture.md) · [指标字典](../docs/metrics.md) · [交接手册](../docs/handover.md)；
+> 指标口径：[ADR](../docs/adr/0001-metrics.md)；进度与偏差：[`../docs/progress.md`](../docs/progress.md)；
+> 任务与验收：[`../学习仪表盘-任务书.md`](../学习仪表盘-任务书.md)。
 
 ## 1. 依赖
 

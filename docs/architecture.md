@@ -1,0 +1,154 @@
+# 架构
+
+> 最后更新：2026-10-20 ｜ 对应 M7 结项
+> 口径细节见 [`adr/0001-metrics.md`](adr/0001-metrics.md)，指标字典见 [`metrics.md`](metrics.md)，
+> 运维步骤见 [`handover.md`](handover.md)。
+
+## 1. 一句话
+
+一个 Node 24 进程跑 Next.js RSC，一个独立 collector 进程按 150ms 串行队列采集粉笔数据，
+两者共享一个 SQLite 文件；web 只读，collector 是唯一写库者。
+
+## 2. 数据流
+
+```mermaid
+flowchart LR
+  API["粉笔 Web API<br/>tiku.fenbi.com / ke.fenbi.com"]
+
+  subgraph COL["apps/collector（唯一写库）"]
+    H["syncHistory<br/>练习历史"]
+    R["syncSession<br/>单场 report"]
+    D["syncDetail<br/>逐题明细"]
+    E["syncErrors<br/>错题树"]
+    S["syncReport<br/>报告快照"]
+    I["syncIncremental<br/>--watch 编排"]
+  end
+
+  subgraph DB["SQLite data/fenbi.db（WAL）"]
+    T1["sessions / session_chapters / session_keypoints"]
+    T2["answers"]
+    T3["report_snapshots / keypoint_stats / keypoint_catalog"]
+    T4["wrong_questions / wrong_question_tags"]
+    T5["daily_rollup / sync_runs / blueprints / plan_weeks"]
+  end
+
+  subgraph Q["packages/db"]
+    M["queries / metrics<br/>覆盖 · ROI · 折算分 · 速度 · 习惯 · 错题负债"]
+  end
+
+  subgraph WEB["apps/web（只读）"]
+    RSC["RSC 页面 + Server Components"]
+    ACT["Server Action<br/>设置写路径"]
+    SYNC["POST /api/sync<br/>60s 防抖"]
+  end
+
+  API --> H
+  API --> R
+  API --> D
+  API --> E
+  API --> S
+  I --> H
+  I --> R
+  I --> D
+  H --> T1
+  R --> T1
+  R --> T2
+  D --> T2
+  S --> T3
+  E --> T4
+  H --> T5
+  R --> T5
+  D --> T5
+
+  T1 --> M
+  T2 --> M
+  T3 --> M
+  T4 --> M
+  T5 --> M
+  M --> RSC
+  RSC --> BROWSER["浏览器<br/>http://127.0.0.1:3108"]
+  ACT --> WRITER["apps/collector/src/settings.ts<br/>独立 writer 进程"]
+  WRITER --> T5
+  SYNC --> I
+```
+
+关键点：
+
+- **所有粉笔请求串行**：`packages/fenbi/src/http.ts` 的全局队列，请求间隔 ≥150ms；
+  重试也在同一队列槽位内，绝不并发。
+- **写库只有 collector**：web 通过 `openReader()` 以 `readonly: true` 打开；
+  `apps/web/src/lib/db.ts` 带 `import "server-only"`。
+- **设置写路径**：Server Action 只做 FormData 解析，`spawn` collector 的 settings writer，
+  writer 重新校验后单事务写库（ADR D30）。
+- **手动同步**：`POST /api/sync` 先做 Origin/Host 校验与 60s 防抖，再 spawn
+  `collector --incremental --json`，stdout 只取最后一行 JSON（ADR D10）。
+
+## 3. Workspaces
+
+| 包 | 路径 | 职责 | 写库 |
+|---|---|---|---|
+| `@kg/fenbi` | `packages/fenbi` | 粉笔 HTTP 客户端：cookie、150ms 串行队列、重试、超时、接口封装 | 否 |
+| `@kg/db` | `packages/db` | schema/迁移、读写连接、repo、查询与指标纯函数 | writer 供 collector |
+| `@kg/collector` | `apps/collector` | 采集 CLI：history / report / detail / errors / snapshot / incremental / watch / settings | **是（唯一）** |
+| `@kg/web` | `apps/web` | Next.js 16 App Router + RSC；页面、图表、`/api/health`、`/api/sync` | 否（只读） |
+
+脚本：`scripts/verify.ts`（122 条数据断言）、`scripts/backup.ts` / `restore.ts`、
+`screenshots.ts` / `a11y.ts`（CDP 证据）、`perf.ts`、`explain.ts`。
+
+## 4. 数据库与新鲜度
+
+| 概念 | 表/字段 | 语义 |
+|---|---|---|
+| 采集日志 | `sync_runs` | 每次运行一条：mode / status / requests / failed / error / 起止时间 |
+| 数据截至 | `dataAsOf` | 最后一次 **成功的数据写入**（排除 `rollup`），失败时的回退见 D27 |
+| 日汇总 | `daily_rollup` | 按 Asia/Shanghai 归日的可重算汇总；`recomputed_at` 不是数据新鲜度 |
+| 报告快照 | `report_snapshots` | append-only；预测分/排名/覆盖的横截面 |
+| 错题生命周期 | `wrong_questions` | `cleared_at IS NULL` = 活跃；清除按自然日连续 2 天未出现（D15） |
+
+**不要把三个时间混用**：
+
+1. `sync_runs.finished_at`：本地采集完成时间；
+2. `report_snapshots.captured_at`：报告快照抓取时间；
+3. `daily_rollup.recomputed_at`：汇总重算时间（跑 `--rollup` 就会变）。
+
+顶栏只显示 `dataAsOf`；页脚可并列报告快照与汇总重算时间。
+
+## 5. 页面与查询边界
+
+| 页面 | 主要数据源 | 关键口径 |
+|---|---|---|
+| `/overview` | `report_snapshots` + `daily_rollup` | 报告掌握度与单场行为分列 |
+| `/trend` | `daily_rollup` | Asia/Shanghai 归日；无作答日留空 |
+| `/modules` | `keypoint_stats` | 掌握度 = 作答正确率；父节点禁止 sum 子节点 |
+| `/sessions` | `sessions` | 单场卷面得分率 / 完成度；真题单独成组 |
+| `/sessions/[id]` | `sessions` + `session_chapters` + `answers` | 真题无逐题耗时 |
+| `/speed` | `answers` + `session_keypoints` | last60 / all125；模块只给均值 |
+| `/errors` | `wrong_questions` + `wrong_question_tags` | 负债 849；聚类多标签不可相加 |
+| `/plan` | `plan_weeks` + `daily_rollup` + 蓝图 | 周目标套卷与每日作答分开 |
+| `/settings` | `blueprints` + `sync_runs` | 只读展示 + 写路径转发 |
+
+## 6. 部署与运行
+
+```text
+launchd
+├── com.kaogong.dashboard.web       npm start → next start -H 127.0.0.1 -p 3108
+└── com.kaogong.dashboard.collector npm run sync -- --watch（SYNC_INTERVAL_MS=300000）
+```
+
+- web 只监听 loopback；开发用 3107，生产用 3108。
+- 日志：`logs/web.log`、`logs/web.err.log`、`logs/collector.log`、`logs/collector.err.log`。
+- 备份：`npm run backup`（`VACUUM INTO`，保留 14 份）；恢复：`npm run restore -- <file>`。
+- 恢复前停 web/collector；恢复后必须重启 web（`cacheLife("max")` 不会自动失效）。
+- Docker 为可选项（T6.3 未做）；远程访问用 Tailscale（T6.4 文档已写、未启用），
+  不用 Funnel、不开放公网端口。
+
+## 7. 失败与降级
+
+| 失败 | 行为 |
+|---|---|
+| cookie 失效 | HTTP 401/453 或文案命中 → `AuthError` → `sync_runs.status=auth_error`，页面红横幅 |
+| 网络断 | 指数退避重试 3 次 → `failed`；页面红横幅，保留旧数据 |
+| 两个 collector 并发 | `sync_runs` 10 分钟僵尸窗口 + `id < selfRunId` 互斥 → 后到者 `locked`，不写库 |
+| 空库 | 页面显示中文空态与首次采集引导，不造假数字 |
+| DB 被移走/不可读 | `/api/health` 503；web 显示数据库不可用，不白屏 |
+| 报告树父节点 | 每个节点用自己的值；禁止 sum 子节点（D19） |
