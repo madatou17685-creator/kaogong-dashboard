@@ -184,7 +184,9 @@ tail -n 50 logs/collector.log logs/collector.err.log
 | `com.kaogong.dashboard.web` | `npm start`（3108） | `logs/web.log` / `logs/web.err.log` |
 | `com.kaogong.dashboard.collector` | `npm run sync -- --watch` | `logs/collector.log` / `logs/collector.err.log` |
 
-> 真实重启 Mac 后的自启需要用户亲自验证；本轮只验证了 bootstrap/kickstart。
+> 真实重启验证：`kern.boottime` 2026-10-20 23:56:42，launchd 于 23:57:30 启动
+> （web PID 812 / collector PID 808），`/api/health` 200；此前 bootstrap/kickstart
+> 与 kill 后 1s 自愈也已验证。
 > `logs/` 已 gitignore。
 
 ## 7. 远程访问（可选，Tailscale）

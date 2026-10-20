@@ -130,13 +130,15 @@
 
 | 2026-10-20 | T7.3 结项文档 | 2.0h | 新增 `docs/architecture.md`（Mermaid 数据流：粉笔 API → collector 五类采集 → SQLite 表 → `packages/db` 查询/指标 → RSC 页面；workspaces、collector/settings writer 写路径、`/api/sync` spawn、dataAsOf/rollup 区别、launchd/3108/logs/备份恢复）、`docs/metrics.md`（预测分、三个正确率、覆盖率 1699/28663=5.93%、折算分 A 60.2988/B 61.8544、错题负债 849/3230=26.28% 与多标签 3451/1217/798/51、ROI 与 effective_q 10/20、last60 69.3 秒/已答、all125 84.2/87.3、活跃日 98/57/56、断档 326/400、有效套卷 15/64.21/3.92、计划 7 周 11 套 target NULL；逐项链到 ADR 锚点）、`docs/handover.md`（5 分钟启动、日常、排障、已知偏差、二期建议、关键文件地图、验收）。给 ADR 的 D1–D30 加 `#d1`…`#d30` 锚点（D11 编号跳过，未改任何决策内容）。根 README 与 dashboard README 增加三份文档入口。`docs/evidence/m7/final-report.md` 汇总 12 项对账、4 场景、最终 122/122 与 109/109、已知限制、截图索引。最终复跑：`npm test` 109/109、`npm run verify` 122/122（`verify-final.txt`）、typecheck、build 通过；停 web → build → bootstrap web+collector，health 200 `sessions=375`，collector 首轮 `requests=1 updated=30`，dataAsOf 推进到 23:45:15。偏差：`npm install` 使用缓存、Docker/Tailscale 未启用、T6.2 真实重启待用户 |
 
+| 2026-10-21 | T6.2 重启验证 | 0.1h | 真实重启验证通过：`kern.boottime` = **Tue Oct 20 23:56:42 2026**；launchd web/collector 于 **23:57:30** 启动（PID **812 / 808**）；`curl http://127.0.0.1:3108/api/health` → 200 `{"ok":true,"db":"ok","rows":{"sessions":375}}`；collector **23:57:36** 首轮 `requests=1 inserted=0 updated=30 remaining=0`；`lsof -nP -iTCP:3108 -sTCP:LISTEN` → `127.0.0.1:3108`；00:02:36 第 2 轮正常。任务书 T6.2 已勾选。全程只读检查，未改代码/验收文字。偏差：无 |
+
 ## M7 总结
 
 - **T7.1 对账**：verify 122/122；12 项关键基线全部一致（排名按百分位）；补充对账与 27 张页面截图索引完成；记录 dataAsOf、报告快照时间与 live 28,783 vs DB 28,663 的 +120 漂移；覆盖率写 5.93%。
 - **T7.2 回归**：Cookie 失效 / 空库 / 断网 / 数据骤变 **4/4 PASS**；发现并修复粉笔 HTTP 453 未归 `auth_error` 的真实缺陷；真实库与 cookie 的 size/mtime/sha256 前后一致。
 - **T7.3 文档**：架构、指标字典、交接手册、结项报告齐备；新人按 README → architecture → metrics → handover 可接手。
 - **最终状态**：`npm test` 109/109、`npm run verify` 122/122、typecheck/build 通过、git 工作区干净；launchd web+collector 运行，health 200。
-- **遗留**：T6.2 真实重启待用户确认；T6.3 Docker 未做；T6.4 Tailscale 文档已写未启用；蓝图 target 未接 ROI；PPR 404 与 live 题库漂移为已知行为。
+- **遗留**：T6.2 已由真实重启验证（23:56:42 boottime / 23:57:30 launchd / health 200）；T6.3 Docker 未做；T6.4 Tailscale 文档已写未启用；蓝图 target 未接 ROI；PPR 404 与 live 题库漂移为已知行为。
 
 ## 待记录
 

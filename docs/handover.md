@@ -99,8 +99,8 @@ launchctl bootstrap gui/$(id -u) ~/Library/LaunchAgents/com.kaogong.dashboard.co
 4. **T6.3 Docker 未做**：可选；launchd 已覆盖本机自启。
 5. **T6.4 Tailscale 未启用**：文档已写（README §7），本机未安装 tailscale；
    不用 Funnel、不开放公网端口。
-6. **T6.2 真实重启待验证**：已安装并用 bootstrap/kickstart + kill 自愈验证，
-   但 Mac 真实重启后的自启仍待用户确认。
+6. **T6.2 已真实重启验证**：`kern.boottime` 2026-10-20 23:56:42；launchd 于 23:57:30
+   启动（web PID 812 / collector PID 808）；health 200；collector 23:57:36 首轮正常。
 7. **笔记/收藏不落库**：只有错题清单入库；笔记 3 / 收藏 5 来自 live
    `getCollectNoteErrorCounts`，对账时现场读取。
 8. **`.env` 不是 collector 的配置源**：collector 直接读 `process.env`，不会自动加载
