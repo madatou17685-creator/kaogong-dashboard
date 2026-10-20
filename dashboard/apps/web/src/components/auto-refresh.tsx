@@ -2,6 +2,7 @@
 
 import { useEffect, useRef } from "react";
 import { usePathname, useRouter } from "next/navigation";
+import { shouldSkipFocusedElement } from "@/lib/focus-guard";
 
 const REFRESH_INTERVAL_MS = 60_000;
 
@@ -12,14 +13,11 @@ function shouldSkip(): boolean {
 
   const active = document.activeElement;
   if (active instanceof HTMLElement) {
-    if (
-      active.tagName === "INPUT" ||
-      active.tagName === "TEXTAREA" ||
-      active.tagName === "SELECT" ||
-      active.isContentEditable
-    ) {
-      return true;
-    }
+    return shouldSkipFocusedElement({
+      tagName: active.tagName,
+      type: active instanceof HTMLInputElement ? active.type : undefined,
+      isContentEditable: active.isContentEditable,
+    });
   }
 
   return false;

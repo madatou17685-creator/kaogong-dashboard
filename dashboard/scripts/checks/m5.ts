@@ -201,6 +201,7 @@ export const m5Group: CheckGroup = {
         const route = readSource("apps/web/src/app/api/sync/route.ts");
         const manual = readSource("apps/web/src/lib/manual-sync.ts");
         const auto = readSource("apps/web/src/components/auto-refresh.tsx");
+        const focus = readSource("apps/web/src/lib/focus-guard.ts");
 
         const exportedFunctions = [
           ...route.matchAll(/export\s+(?:async\s+)?function\s+([A-Za-z0-9_]+)/g),
@@ -228,6 +229,11 @@ export const m5Group: CheckGroup = {
             "AutoRefresh 不含 /api/sync",
             !auto.includes("/api/sync"),
             "auto-refresh.tsx",
+          ],
+          [
+            "range 不阻塞自动刷新",
+            focus.includes('type !== "range"'),
+            "focus-guard.ts",
           ],
           [
             "PROJECT_ROOT + spawn",
