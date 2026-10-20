@@ -311,7 +311,7 @@ async function SessionsContent({
         : "还没有练习记录";
   const emptyDescription =
     params.view === "all"
-      ? "sessions 为空；先回填练习历史，再回来看分数、百分位与完成度。"
+      ? "练习历史为空；先回填练习历史，再回来看分数、百分位与完成度。"
       : "当前视图没有记录；切换到「全部」或先回填练习历史。";
 
   return (

@@ -29,7 +29,7 @@ function freshness(dataAsOf: number | null, now: number): {
   title: string;
 } {
   if (dataAsOf === null) {
-    return { dot: "bg-negative", title: "超过 24 小时未同步" };
+    return { dot: "bg-warning", title: "从未成功同步" };
   }
 
   const age = now - dataAsOf;

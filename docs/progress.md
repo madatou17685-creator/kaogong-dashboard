@@ -107,6 +107,8 @@
 
 | 2026-10-20 | T5.3 补丁（空库文案） | 0.2h | `/sessions` 默认空态由「暂无套卷记录」改为「还没有练习记录」+「sessions 为空；先回填练习历史，再回来看分数、百分位与完成度。」，保留 `npm run sync -- --history`；`/settings` 在 `dataAsOf=null` 时新增黄色引导「还没有成功同步过数据。点右上角刷新，或运行 npm run sync -- --incremental」，来源文案由「无成功记录」改为「还没有成功同步」。空库 3110 两页均命中新文案；typecheck、build 通过，verify 120/120 |
 
+| 2026-10-20 | T5.3 补丁（首次同步引导） | 0.2h | 首次同步不能引导 `--incremental`：其 history 每次最多 3 页（90 条），空库 375 场一次跑不完，必须走全量 history → reports → details。顶栏 `dataAsOf=null` 改为黄点「从未成功同步」；总览横幅改为「先按下方引导跑一次全量采集（history → reports → details）」；设置页黄色引导改为「首次请按总览页引导跑全量…之后可用右上角刷新或 npm run sync -- --incremental」；`/sessions` 空态措辞改为「练习历史为空」。空库 3110 复验：顶栏「从未成功同步」、横幅指向全量、设置页不再让人首跑增量；typecheck/build 通过，verify 120/120 |
+
 ## 待记录
 
 - 首次 `npm install` 出现 `5 high severity vulnerabilities`（Next.js 依赖树），暂不处理，等 M5 性能阶段统一评估。

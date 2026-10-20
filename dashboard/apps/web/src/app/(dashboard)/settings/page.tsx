@@ -130,7 +130,8 @@ function SyncStatus({ data }: { data: SettingsPageData }) {
 
       {sync.dataAsOf === null ? (
         <p className="rounded-card border border-warning/30 bg-warning/5 px-3 py-2 text-[11px] leading-5 text-warning">
-          还没有成功同步过数据。点右上角刷新，或运行{" "}
+          还没有成功同步过数据。首次请按总览页引导跑全量（history → reports →
+          details）；之后可用右上角刷新或{" "}
           <code className="font-mono">npm run sync -- --incremental</code>。
         </p>
       ) : null}

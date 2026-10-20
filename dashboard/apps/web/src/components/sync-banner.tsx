@@ -21,13 +21,15 @@ export function SyncBanner({ state }: { state: SyncBannerState | null }) {
   let extra: string | null = null;
 
   if (state.reason === "stale") {
+    // 空库首次必须走全量：--incremental 的 history 每次最多 3 页（90 条），
+    // 375 场一次跑不完；这里不能引导用户先跑增量。
     title =
       state.dataAsOf === null
         ? "还没有成功同步过数据"
         : "数据已超过 24 小时未更新";
     detail =
       state.dataAsOf === null
-        ? "dataAsOf 为空；先跑一次增量同步。"
+        ? "dataAsOf 为空；先按下方引导跑一次全量采集（history → reports → details）。"
         : `数据截至 ${formatDateTime(state.dataAsOf)}；可点右上角刷新，或运行 npm run sync -- --incremental。`;
   } else {
     title =
