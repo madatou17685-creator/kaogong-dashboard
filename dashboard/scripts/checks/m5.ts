@@ -4,7 +4,7 @@
  * M5-01 只测同步横幅的纯函数，不读库：三态、24h 边界、红色优先。
  * 后续卡会在这里追加 M5-02（防抖）、M5-03（备份）、M5-04（无障碍）。
  */
-import { readFileSync } from "node:fs";
+import { existsSync, readFileSync, readdirSync } from "node:fs";
 import path from "node:path";
 import { PROJECT_ROOT } from "@kg/db";
 import { resolveSyncBanner } from "../../apps/web/src/lib/sync-banner.ts";
@@ -290,6 +290,77 @@ export const m5Group: CheckGroup = {
           ok: false,
           detail,
           repro: "npm run verify -- --only=M5-02",
+        };
+      },
+    },
+    {
+      id: "M5-03",
+      name: "备份/恢复：VACUUM INTO / 保留 14 份 / 恢复校验 / backups 命名",
+      run: async () => {
+        const backup = readSource("scripts/backup.ts");
+        const restore = readSource("scripts/restore.ts");
+        const pkg = JSON.parse(readSource("package.json")) as {
+          scripts?: Record<string, string>;
+        };
+
+        const backupDir = path.join(PROJECT_ROOT, "backups");
+        const existing = existsSync(backupDir)
+          ? readdirSync(backupDir).filter((file) => file.endsWith(".db"))
+          : [];
+        const badNames = existing.filter(
+          (file) => !/^fenbi-\d{8}-\d{6}\.db$/.test(file),
+        );
+        const restoreScript = pkg.scripts?.restore ?? "";
+
+        const rows: Array<[string, boolean, string]> = [
+          [
+            "backup VACUUM INTO",
+            backup.includes("VACUUM INTO"),
+            "scripts/backup.ts",
+          ],
+          ["KEEP = 14", /KEEP = 14/.test(backup), "scripts/backup.ts"],
+          [
+            "fenbi-YYYYMMDD-HHmmss.db",
+            backup.includes("^fenbi-\\d{8}-\\d{6}\\.db$"),
+            "scripts/backup.ts",
+          ],
+          [
+            "restore integrity_check",
+            restore.includes("integrity_check"),
+            "scripts/restore.ts",
+          ],
+          [
+            "restore schema_migrations",
+            restore.includes("schema_migrations"),
+            "scripts/restore.ts",
+          ],
+          [
+            "restore renameSync",
+            restore.includes("renameSync("),
+            "scripts/restore.ts",
+          ],
+          [
+            "package restore",
+            restoreScript.includes("scripts/restore.ts"),
+            restoreScript || "(missing)",
+          ],
+          [
+            "backups ≤14 且命名匹配",
+            existing.length <= 14 && badNames.length === 0,
+            `${existing.length} 个${badNames.length ? `，异常 ${badNames.join(",")}` : ""}`,
+          ],
+        ];
+
+        const bad = rows.filter(([, pass]) => !pass);
+        const detail = rows
+          .map(([name, pass, value]) => `${name}=${pass ? "✓" : `✗(${value})`}`)
+          .join("；");
+
+        if (bad.length === 0) return ok(detail);
+        return {
+          ok: false,
+          detail,
+          repro: "npm run verify -- --only=M5-03",
         };
       },
     },

@@ -17,6 +17,8 @@
 | `npm run settings` | 设置 writer（stdin JSON；web Server Action 调用） | 是 |
 | `npm run verify` | 数据断言 | 否 |
 | `npm test` | 纯函数单测 | 否 |
+| `npm run backup` | VACUUM INTO 备份（保留 14 份） | 否（只读源库） |
+| `npm run restore -- <file>` | 原子恢复；先停 web | 是（替换库文件） |
 
 - `--json` 仅用于 `--status` 与 `verify`；采集命令不支持。
 - `--reports` 只补 `report_fetched_at IS NULL`，不刷新过期；日常用 `--incremental`。
@@ -36,11 +38,13 @@ npm run sync -- --incremental --json     # 单行 JSON 结果（进度日志走 
 npm run sync -- --rollup                 # 全量重算 daily_rollup（手动修复入口）
 npm run sync -- --status                 # 查看同步现状
 npm run settings                         # 设置 writer（从 stdin 读 JSON）
+npm run backup                           # 备份到 backups/（VACUUM INTO，保留 14 份）
+npm run restore -- /abs/path/fenbi-YYYYMMDD-HHmmss.db   # 恢复（先停 web；重启后生效）
 npm run typecheck                        # 只查 packages/* + collector + scripts
-npm run verify                           # 数据基线校验（120 条）
+npm run verify                           # 数据基线校验（121 条）
 npm run verify -- --only=RPT             # 只跑报告组
 npm run verify -- --only=RPT-03          # 只跑单条
-npm run verify -- --only='!RTY'          # 排除重试组（115 条）
+npm run verify -- --only='!RTY'          # 排除重试组（116 条）
 node --experimental-strip-types scripts/verify.ts --json   # 机器可读（stdout 仅一行 JSON）
 npm run build                            # 构建 web
 ```
@@ -89,6 +93,22 @@ npm run sync -- --status --json     # 单行 JSON（stdout 无符号、无日志
 新鲜度三档：`< 6h ✓ 正常` / `6–24h ⚠ 超过 6 小时` / `> 24h ⚠⚠ 检查定时任务`。
 `--status` 使用只读连接；`--json` 里的新鲜度是 `level: ok|warn|stale|never`，不含符号。
 
+## 备份与恢复
+
+```bash
+npm run backup
+# → backups/fenbi-YYYYMMDD-HHmmss.db（Asia/Shanghai，保留 14 份）
+
+npm run restore -- /abs/path/backups/fenbi-YYYYMMDD-HHmmss.db
+```
+
+- 备份用 `VACUUM INTO`，会带上 WAL 中已提交的数据；只读源库，不写业务表。
+- 同一秒重复备份会报错退出，不覆盖已有文件。
+- **恢复前先停 web/collector**；恢复后重启 web（`cacheLife("max")` 不会自动失效）。
+- 目标存在非空 `-wal` 时默认拒绝；确认已停进程可加 `--force`。
+- 若备份早于迁移 `0006`，恢复后先跑 `npm run db:migrate`。
+- 备份目录 `backups/` 已 gitignore。
+
 ## verify 分组
 
 | 前缀 | 组 | 条数 |
@@ -102,8 +122,10 @@ npm run sync -- --status --json     # 单行 JSON（stdout 无符号、无日志
 | `INV` | 增量收敛不变量 | 5 |
 | `RTY` | 重试策略（本地 mock） | 5 |
 | `M2` | 指标层（日汇总 / 覆盖 / ROI / 折算分 / 速度 / 习惯 / 错题负债 / 套卷） | 38 |
+| `M4` | M4 页面数据契约（总览 / 趋势 / 模块 / 错题 / 计划 / 设置） | 11 |
+| `M5` | M5 打磨（同步状态 / 防抖 / 备份 / 无障碍） | 3 |
 | `WEB` | Web 本地访问边界（静态） | 6 |
-| | **合计** | **107** |
+| | **合计** | **121** |
 
 `--only` 规则：**排除优先于包含**；支持组前缀（`RPT`）与精确 id（`RPT-03`）两级匹配。
 

@@ -1,0 +1,180 @@
+#!/usr/bin/env node
+/**
+ * 数据库备份（T5.5）
+ *
+ * 运行：
+ *   npm run backup
+ *   BACKUP_DIR=/abs/path npm run backup
+ *   DB_PATH=/abs/drill.db BACKUP_DIR=/abs/drill-backups npm run backup
+ *
+ * 规则：
+ *  - 用 VACUUM INTO 生成一致性快照（会包含 WAL 中已提交的数据）
+ *  - 只读打开源库；不写任何业务表
+ *  - 文件名固定为 fenbi-YYYYMMDD-HHmmss.db（Asia/Shanghai）
+ *  - 同一秒重复备份直接报错，不覆盖已有文件
+ *  - 只保留最近 KEEP 份；非匹配文件一律不碰
+ */
+import {
+  existsSync,
+  mkdirSync,
+  readdirSync,
+  statSync,
+  unlinkSync,
+} from "node:fs";
+import { fileURLToPath } from "node:url";
+import path from "node:path";
+import type { DatabaseSync } from "node:sqlite";
+import {
+  PROJECT_ROOT,
+  dbPath as resolveDbPath,
+  openReader,
+} from "@kg/db";
+
+export const KEEP = 14;
+export const BACKUP_FILE_RE = /^fenbi-\d{8}-\d{6}\.db$/;
+
+const SHANGHAI_FORMAT = new Intl.DateTimeFormat("en-CA", {
+  timeZone: "Asia/Shanghai",
+  year: "numeric",
+  month: "2-digit",
+  day: "2-digit",
+  hour: "2-digit",
+  minute: "2-digit",
+  second: "2-digit",
+  hourCycle: "h23",
+});
+
+/** Asia/Shanghai 时间戳，严格 YYYYMMDD-HHmmss */
+export function shanghaiStamp(date: Date = new Date()): string {
+  const parts = SHANGHAI_FORMAT.formatToParts(date);
+  const get = (type: Intl.DateTimeFormatPartTypes): string =>
+    parts.find((part) => part.type === type)?.value ?? "";
+
+  return `${get("year")}${get("month")}${get("day")}-${get("hour")}${get("minute")}${get("second")}`;
+}
+
+/**
+ * 纯函数：从文件名列表里挑出应删除的备份（最旧的在前）。
+ * 只认 fenbi-YYYYMMDD-HHmmss.db；其他文件完全不参与。
+ */
+export function selectBackupsToDelete(
+  files: readonly string[],
+  keep: number = KEEP,
+): string[] {
+  const matched = files
+    .filter((file) => BACKUP_FILE_RE.test(file))
+    .sort((a, b) => a.localeCompare(b));
+  const excess = Math.max(0, matched.length - Math.max(0, keep));
+  return matched.slice(0, excess);
+}
+
+function backupDir(): string {
+  const raw = process.env.BACKUP_DIR ?? path.join(PROJECT_ROOT, "backups");
+  return path.isAbsolute(raw) ? raw : path.join(PROJECT_ROOT, raw);
+}
+
+function integrityCheck(db: DatabaseSync): string {
+  const row = db.prepare("PRAGMA integrity_check").get() as
+    | Record<string, unknown>
+    | undefined;
+  return String(row ? Object.values(row)[0] : "");
+}
+
+function countSessions(db: DatabaseSync): number {
+  const row = db.prepare("SELECT COUNT(*) AS n FROM sessions").get() as
+    | { n: number }
+    | undefined;
+  return Number(row?.n ?? 0);
+}
+
+function formatBytes(bytes: number): string {
+  if (bytes < 1024) return `${bytes} bytes`;
+  const mib = bytes / (1024 * 1024);
+  return `${bytes.toLocaleString("en-US")} bytes (${mib.toFixed(2)} MiB)`;
+}
+
+function main(): void {
+  const source = resolveDbPath();
+  const dir = backupDir();
+
+  if (!existsSync(source)) {
+    throw new Error(`数据库不存在：${source}；先跑 npm run db:migrate + npm run sync`);
+  }
+
+  mkdirSync(dir, { recursive: true });
+
+  const stamp = shanghaiStamp();
+  const target = path.join(dir, `fenbi-${stamp}.db`);
+
+  if (existsSync(target)) {
+    throw new Error(`目标备份已存在，拒绝覆盖：${target}（同一秒重复备份）`);
+  }
+
+  // VACUUM INTO 只需读源库；路径不能参数绑定，单引号按 SQL 规则双写。
+  const quotedTarget = target.replace(/'/g, "''");
+  const sourceDb = openReader(source);
+
+  try {
+    sourceDb.exec(`VACUUM INTO '${quotedTarget}'`);
+  } finally {
+    sourceDb.close();
+  }
+
+  if (!existsSync(target)) {
+    throw new Error(`VACUUM INTO 未生成备份文件：${target}`);
+  }
+
+  const size = statSync(target).size;
+  const targetDb = openReader(target);
+  let integrity: string;
+  let sessions: number;
+
+  try {
+    integrity = integrityCheck(targetDb);
+    if (integrity !== "ok") {
+      throw new Error(`备份 integrity_check 失败：${integrity}`);
+    }
+    sessions = countSessions(targetDb);
+  } finally {
+    targetDb.close();
+  }
+
+  const matching = readdirSync(dir, { withFileTypes: true })
+    .filter((entry) => entry.isFile())
+    .map((entry) => entry.name);
+  const toDelete = selectBackupsToDelete(matching, KEEP);
+
+  for (const name of toDelete) {
+    unlinkSync(path.join(dir, name));
+    // 正常 VACUUM INTO 不会产生伴随文件；若历史遗留则一并清掉。
+    for (const suffix of ["-wal", "-shm"]) {
+      const sidecar = path.join(dir, `${name}${suffix}`);
+      if (existsSync(sidecar)) unlinkSync(sidecar);
+    }
+  }
+
+  const kept = matching.filter((name) => BACKUP_FILE_RE.test(name)).length - toDelete.length;
+
+  console.log("✓ backup 完成");
+  console.log(`  file:            ${target}`);
+  console.log(`  size:            ${formatBytes(size)}`);
+  console.log(`  sessions:        ${sessions}`);
+  console.log(`  integrity_check: ${integrity}`);
+  console.log(`  kept:            ${kept}`);
+  console.log(`  deleted:         ${toDelete.length}`);
+}
+
+function isMainModule(): boolean {
+  const entry = process.argv[1];
+  if (!entry) return false;
+  return path.resolve(entry) === fileURLToPath(import.meta.url);
+}
+
+if (isMainModule()) {
+  try {
+    main();
+  } catch (error) {
+    console.error(`✗ backup failed: ${error instanceof Error ? error.message : String(error)}`);
+    process.exitCode = 1;
+  }
+}

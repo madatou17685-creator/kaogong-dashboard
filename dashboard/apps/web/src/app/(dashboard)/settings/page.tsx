@@ -205,7 +205,8 @@ function LocalDocs() {
             className="mt-1 block break-all font-mono text-[11px] leading-5 text-accent hover:underline"
             title="本地文件路径；浏览器可能限制 file:// 跳转"
           >
-            {doc.file}
+            <span>{path.dirname(doc.file)}{path.sep}</span>
+            <span className="whitespace-nowrap">{path.basename(doc.file)}</span>
           </a>
           <p className="mt-0.5 text-[11px] text-subtle">{doc.note}</p>
         </li>
@@ -305,7 +306,7 @@ async function SettingsContent() {
 
           <Panel
             title="本轮不做"
-            description="避免误操作；备份与恢复在 T5.5"
+            description="备份与恢复用 CLI（npm run backup / npm run restore），不在设置页提供按钮；恢复前先停 web。"
             className="min-w-0"
           >
             <ul className="space-y-1 text-xs leading-5 text-muted">
