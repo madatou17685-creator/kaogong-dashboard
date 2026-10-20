@@ -120,6 +120,8 @@
 
 | 2026-10-20 | T6.2 launchd 自启 | 1.0h | 新增 `deploy/launchd/com.kaogong.dashboard.{web,collector}.plist` 模板（占位符 `__DASHBOARD_ROOT__` / `__NPM__`）、`deploy/install.sh`、`deploy/uninstall.sh`；根 `.gitignore` 显式补 `dashboard/logs/`。web：RunAtLoad + KeepAlive + ThrottleInterval 10，`/bin/zsh -lc 'cd root && exec npm start'`，TZ/DB_PATH/FENBI_COOKIE_FILE/PATH；collector：`exec npm run sync -- --watch`、`SYNC_INTERVAL_MS=300000`、ThrottleInterval 30。install.sh 检查 Darwin / node>=24 / npm / .next / DB，渲染后 `plutil -lint`，bootout 旧 agent → bootstrap 两个 → kickstart -k → 轮询 health 30 次；无 sudo、不重启。实测 `./deploy/install.sh` 成功，两份 plist lint OK；`launchctl print ...web` = `state = running`、`job state = running`、pid 89188；`/api/health` 200 `{"ok":true,"db":"ok","rows":{"sessions":375}}`。kill 监听进程 89221 后 **1 秒**内 health 恢复 200，新监听 PID 89383，launchd 记录 `last exit code = 143`，证明 KeepAlive 生效。`launchctl list` 两个 agent 均在；web.log 显示 `✓ Ready in 122ms`、collector.log 显示首轮 `requests=1 updated=30` 与「下次轮询 23:09:18」。collector 被 kickstart -k 时按设计打印「收到 SIGTERM：退出 watch / 共 1 轮」后重启。**未执行真实重启 Mac**：已安装 + bootstrap/kickstart 验证，真实重启待用户确认后再勾 T6.2。偏差：无 |
 
+| 2026-10-20 | T6.4 远程访问（文档） | 0.2h | 本机未安装 tailscale（`command -v tailscale` 为空），按用户决策**只写文档、未启用**：dashboard/README 新增「远程访问（可选，Tailscale）」，给出 `tailscale serve --bg http://127.0.0.1:3108` / `serve status` / `serve reset`，并明确不用 Funnel、不开放公网端口、不监听 0.0.0.0、应用无登录靠 tailnet ACL、LAN IP 直连应失败。未执行任何 `tailscale serve` 或 `funnel` 命令；任务书 T6.4 不勾选。偏差：无 |
+
 ## 待记录
 
 

@@ -164,6 +164,31 @@ npm run verify
 这是最后一次允许就地改 `0001_init.sql`（2026-10-19）。此后任何 schema 或
 注释变更一律新建 `000N_*.sql`，规则见 `../docs/adr/0001-metrics.md` 的 D12。
 
+## 远程访问（可选，Tailscale）
+
+> 本轮**只写文档，未启用**：本机未安装 tailscale，也没有执行 `tailscale serve`。
+> 默认部署不需要这一步；只有想在手机/平板上看仪表盘时才做。
+
+应用只监听 `127.0.0.1:3108`，本身**没有登录页**。远程访问靠 Tailscale
+把本机端口反代进 tailnet，再由 tailnet ACL 决定谁能访问：
+
+```bash
+# 在 Mac 上（需先安装 Tailscale 并登录同一 tailnet）
+tailscale serve --bg http://127.0.0.1:3108
+tailscale serve status
+tailscale serve reset        # 关闭反代
+```
+
+约束：
+
+- **不用 Funnel**（`tailscale funnel` 会把服务暴露到公网）。
+- **不开放公网端口**，不在路由器上做端口映射。
+- **不把应用改成 `0.0.0.0`**，也不绑定 Tailscale IP；只反代 loopback。
+- 应用无登录，安全性完全依赖 tailnet ACL；只把自己的设备加入 tailnet。
+- 验证边界：本机 LAN IP 直连应失败（例如 `http://192.168.x.x:3108` 拒绝连接），
+  只有 tailnet 内的设备通过 `tailscale serve` 地址能打开。
+- 不要替用户自动执行 `tailscale serve`；是否启用由用户自己决定。
+
 ## 目录
 
 > **M2 指标层已完成**：覆盖率 / ROI / 折算分 / 速度 / 习惯 / 错题负债 / 套卷。  
