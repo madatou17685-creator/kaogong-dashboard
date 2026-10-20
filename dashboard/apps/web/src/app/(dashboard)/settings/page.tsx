@@ -114,7 +114,7 @@ function SyncStatus({ data }: { data: SettingsPageData }) {
       ? "最后成功数据写入"
       : sync.dataAsOfSource === "report_snapshots"
         ? "回退到报告快照"
-        : "无成功记录";
+        : "还没有成功同步";
 
   return (
     <div className="space-y-3">
@@ -127,6 +127,13 @@ function SyncStatus({ data }: { data: SettingsPageData }) {
           {sourceLabel} · 不是汇总重算时间
         </p>
       </div>
+
+      {sync.dataAsOf === null ? (
+        <p className="rounded-card border border-warning/30 bg-warning/5 px-3 py-2 text-[11px] leading-5 text-warning">
+          还没有成功同步过数据。点右上角刷新，或运行{" "}
+          <code className="font-mono">npm run sync -- --incremental</code>。
+        </p>
+      ) : null}
 
       <div className="grid gap-2 sm:grid-cols-2">
         <div className="rounded-card border border-line bg-surface-2 px-3 py-2.5">

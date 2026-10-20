@@ -308,7 +308,11 @@ async function SessionsContent({
       ? "暂无已完成的真题/模考"
       : params.view === "incomplete"
         ? "暂无未完成场次"
-        : "暂无套卷记录";
+        : "还没有练习记录";
+  const emptyDescription =
+    params.view === "all"
+      ? "sessions 为空；先回填练习历史，再回来看分数、百分位与完成度。"
+      : "当前视图没有记录；切换到「全部」或先回填练习历史。";
 
   return (
     <div className="space-y-4">
@@ -368,7 +372,7 @@ async function SessionsContent({
           empty={
             <SectionEmpty
               title={emptyTitle}
-              description="当前视图没有记录；切换到「全部」或先回填练习历史。"
+              description={emptyDescription}
               command="npm run sync -- --history"
             />
           }
