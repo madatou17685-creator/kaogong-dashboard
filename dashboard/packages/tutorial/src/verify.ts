@@ -127,9 +127,20 @@ function checkBlockIds(page: RawPage): string[] {
   return duplicates.map((id) => `${page.id}#${id} 块 id 重复`);
 }
 
+export interface TutorialVerifyOptions {
+  contentDir?: string;
+  /**
+   * KaTeX 渲染校验器：返回 null 表示通过，返回字符串表示错误信息。
+   * 由 CLI 注入，避免让内容包硬依赖 KaTeX。
+   */
+  checkFormula?: (latex: string) => string | null;
+}
+
 export function verifyTutorial(
-  contentDir = DEFAULT_CONTENT_DIR,
+  input: string | TutorialVerifyOptions = {},
 ): TutorialVerifyResult {
+  const options = typeof input === "string" ? { contentDir: input } : input;
+  const contentDir = options.contentDir ?? DEFAULT_CONTENT_DIR;
   const checks: TutorialVerifyCheck[] = [];
   const warnings: string[] = [];
   const add = (id: string, ok: boolean, detail: string): void => {
@@ -256,21 +267,33 @@ export function verifyTutorial(
       : tableProblems.join("；"),
   );
 
-  const formulaProblems = pages.flatMap((page) =>
+  const formulaItems = pages.flatMap((page) =>
     page.blocks.flatMap((block) => {
       if (!isBlockOfType(block, "formula")) return [];
-      return block.items.flatMap((item, index) =>
-        item.formula.trim().length === 0
-          ? [`${page.id}#${block.id} 第 ${index + 1} 项公式为空`]
-          : [],
-      );
+      return block.items.map((item, index) => ({
+        pageId: page.id,
+        blockId: block.id,
+        index,
+        latex: item.formula,
+      }));
     }),
   );
+
+  const formulaProblems = formulaItems.flatMap((item) => {
+    const label = `${item.pageId}#${item.blockId} 第 ${item.index + 1} 项`;
+    if (item.latex.trim().length === 0) return [`${label} 公式为空`];
+    if (!options.checkFormula) return [];
+    const error = options.checkFormula(item.latex);
+    return error ? [`${label} KaTeX 渲染失败：${error}`] : [];
+  });
+
   add(
     "TUT-10",
     formulaProblems.length === 0,
     formulaProblems.length === 0
-      ? `${counts.formulas} 个公式块非空（KaTeX 渲染校验在 T9.5）`
+      ? options.checkFormula
+        ? `${counts.formulas} 个公式块 / ${formulaItems.length} 项 KaTeX 渲染通过`
+        : `${counts.formulas} 个公式块非空（未注入 KaTeX 校验器）`
       : formulaProblems.join("；"),
   );
 

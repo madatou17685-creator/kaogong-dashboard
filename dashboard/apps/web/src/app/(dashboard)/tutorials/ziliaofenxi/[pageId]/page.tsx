@@ -3,12 +3,12 @@ import { io } from "next/cache";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLeft } from "lucide-react";
-import { Panel } from "@/components/panel";
 import { EmptyState } from "@/components/states";
+import { BlockRenderer } from "@/components/tutorial/block-renderer";
 import { ReaderShell } from "@/components/tutorial/reader-shell";
-import { collectPageStats, countQuestions, getPageNeighbours, summarizeBlockTypes } from "@kg/tutorial";
+import { RichParagraph } from "@/components/tutorial/rich-text";
+import { countQuestions, getPageNeighbours } from "@kg/tutorial";
 import {
-  blockLabel,
   formatFetchedAt,
   getTutorialIndex,
   getTutorialPage,
@@ -85,23 +85,10 @@ export default async function TutorialPage({
   const page = getTutorialPage(pageId);
   if (!page) return <MissingPage pageId={pageId} />;
 
-  const stats = collectPageStats(page);
-  const blockTypes = summarizeBlockTypes(page);
   const questions = countQuestions(page);
   const { prev, next } = getPageNeighbours(index, pageId);
   const outlinePosition =
     index.outlinePages.findIndex((entry) => entry.id === pageId) + 1;
-
-  const metrics = [
-    { label: "内容块", value: stats.blocks },
-    { label: "例题", value: questions },
-    { label: "表格", value: stats.tables },
-    { label: "题干表", value: stats.stemTables },
-    { label: "公式块", value: stats.formulas },
-    { label: "行内分数", value: stats.fractions },
-    { label: "hintTerms", value: stats.hintTerms },
-    { label: "图片", value: stats.imageSrcs.size },
-  ];
 
   return (
     <div className="space-y-4">
@@ -124,68 +111,40 @@ export default async function TutorialPage({
             <p className="text-sm leading-6 text-muted">{page.subtitle}</p>
           ) : null}
           <p className="text-[11px] tabular-nums text-subtle">
-            已导入 {index.pages.length}/{index.totalOutlinePages} 页 · 快照{" "}
+            {page.blocks.length} 块 · {questions} 题 · 快照{" "}
             {formatFetchedAt(index.fetchedAt)}
           </p>
         </header>
 
-        <Panel
-          title="本页结构"
-          description="全部数字来自原始页面 JSON 与 manifest，未做归一化、未写死。"
-        >
-          <dl className="grid grid-cols-2 gap-2 sm:grid-cols-4">
-            {metrics.map((metric) => (
-              <div
-                key={metric.label}
-                className="rounded-[6px] border border-line bg-surface-2 px-3 py-2"
-              >
-                <dt className="text-[11px] text-subtle">{metric.label}</dt>
-                <dd className="mt-1 text-base font-semibold tabular-nums text-ink">
-                  {metric.value}
-                </dd>
-              </div>
-            ))}
-          </dl>
-
-          <div className="mt-4 flex flex-wrap gap-1.5 border-t border-line pt-3">
-            {blockTypes.map((item) => (
-              <span
-                key={item.type}
-                className="inline-flex items-center gap-1 rounded-[4px] border border-line bg-surface px-1.5 py-0.5 text-[11px] text-muted"
-              >
-                {blockLabel(item.type)}
-                <span className="tabular-nums text-ink">{item.count}</span>
-              </span>
-            ))}
+        {page.intro && page.intro.length > 0 ? (
+          <div className="rounded-card border border-line bg-surface px-4 py-3">
+            <RichParagraph tokens={page.intro} />
           </div>
-        </Panel>
-
-        {page.sectionNav && page.sectionNav.items.length > 0 ? (
-          <Panel
-            title={page.sectionNav.title ?? "本页导航"}
-            description="原始 sectionNav；锚点跳转在块渲染接入后启用。"
-          >
-            <ol className="space-y-1 text-sm text-muted">
-              {page.sectionNav.items.map((item, position) => (
-                <li key={item.id} className="flex gap-2">
-                  <span className="w-5 shrink-0 text-right text-[11px] tabular-nums text-subtle">
-                    {position + 1}
-                  </span>
-                  <span className="min-w-0 break-words">{item.label}</span>
-                </li>
-              ))}
-            </ol>
-          </Panel>
         ) : null}
 
-        <Panel
-          title="正文渲染"
-          description="T9.4 接入富文本与 11 个简单块；本轮只验证路由、目录与真实计数。"
-        >
-          <p className="text-sm leading-6 text-muted">
-            外壳、目录、上下页与图片路由已经就位。这里暂时不生成占位正文，避免把假内容混进阅读区。
-          </p>
-        </Panel>
+        {page.sectionNav && page.sectionNav.items.length > 0 ? (
+          <nav
+            aria-label={page.sectionNav.title ?? "本页导航"}
+            className="flex flex-wrap items-center gap-x-3 gap-y-1 border-y border-line py-2 text-[11px]"
+          >
+            <span className="text-subtle">
+              {page.sectionNav.title ?? "本页导航"}
+            </span>
+            {page.sectionNav.items.map((item) => (
+              <a
+                key={item.id}
+                href={`#tutorial-block-${item.targetBlockId}`}
+                className="text-muted underline decoration-line underline-offset-4 hover:text-accent"
+              >
+                {item.label}
+              </a>
+            ))}
+          </nav>
+        ) : null}
+
+        {page.blocks.map((block) => (
+          <BlockRenderer key={block.id} block={block} />
+        ))}
 
         <footer className="border-t border-line pt-3 text-[11px] leading-5 text-subtle">
           内容来源：上岸啦公考学习平台「资料分析（小P）」，仅供个人学习使用。

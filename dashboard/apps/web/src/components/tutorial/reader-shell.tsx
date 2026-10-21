@@ -11,7 +11,7 @@ import { PageNav } from "@/components/tutorial/page-nav";
  *   ≥1024  目录 + 正文
  *   <1024  正文；目录收进 <details>，页内导航放正文下方
  *
- * 本轮只做外壳：正文由页面作为 children 传入，T9.4 才接块渲染。
+ * 正文由页面作为 children 传入（T9.4/T9.5 起为 BlockRenderer 输出）。
  */
 export function ReaderShell({
   index,

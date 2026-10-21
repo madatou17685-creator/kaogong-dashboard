@@ -1,0 +1,68 @@
+import type { RawKeyPointBlock, RawKeyPointItem } from "@kg/tutorial";
+import { Figure } from "@/components/tutorial/figure";
+import { BlockHeading } from "@/components/tutorial/blocks/heading";
+import { RichParagraph } from "@/components/tutorial/rich-text";
+import { cn } from "@/lib/cn";
+
+function PointList({
+  points,
+  showBullet,
+}: {
+  points: RawKeyPointItem[];
+  showBullet: boolean;
+}) {
+  return (
+    <ul className="space-y-2">
+      {points.map((point, index) => (
+        <li key={index} className="flex gap-2">
+          {showBullet ? (
+            <span
+              className="mt-[0.7em] size-1.5 shrink-0 rounded-full bg-accent"
+              aria-hidden
+            />
+          ) : null}
+          <RichParagraph tokens={point.content} className="min-w-0" />
+        </li>
+      ))}
+    </ul>
+  );
+}
+
+export function KeyPointBlock({ block }: { block: RawKeyPointBlock }) {
+  const showBullet = block.showBullet !== false;
+
+  return (
+    <section className="rounded-card border border-line border-l-2 border-l-accent bg-surface p-4">
+      <BlockHeading>{block.title}</BlockHeading>
+
+      {block.points && block.points.length > 0 ? (
+        <div className="mt-2">
+          <PointList points={block.points} showBullet={showBullet} />
+        </div>
+      ) : null}
+
+      {block.sections?.map((section, index) => (
+        <div
+          key={index}
+          className={cn(
+            "space-y-2",
+            index === 0 && !block.points?.length ? "mt-2" : "mt-4 border-t border-line pt-3",
+          )}
+        >
+          {section.title ? (
+            <p className="text-sm font-medium text-ink">{section.title}</p>
+          ) : null}
+          {section.points && section.points.length > 0 ? (
+            <PointList points={section.points} showBullet={showBullet} />
+          ) : null}
+          {section.embeddedMedia ? (
+            <Figure media={section.embeddedMedia} className="mt-2" />
+          ) : null}
+          {section.embeddedMediaItems?.map((media, mediaIndex) => (
+            <Figure key={mediaIndex} media={media} className="mt-2" />
+          ))}
+        </div>
+      ))}
+    </section>
+  );
+}

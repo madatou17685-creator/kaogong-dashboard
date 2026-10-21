@@ -9,7 +9,12 @@
  * 以 manifest 为准，不写死 42：部分导入时校验磁盘上真实的页数。
  * 全量导入后（T9.1 --all）同一命令会校验 42 页。
  */
-import { formatTutorialVerify, verifyTutorial } from "@kg/tutorial";
+import katex from "katex";
+import {
+  adaptLatexForDark,
+  formatTutorialVerify,
+  verifyTutorial,
+} from "@kg/tutorial";
 
 interface Args {
   json: boolean;
@@ -40,7 +45,22 @@ function parseArgs(argv: string[]): Args {
 }
 
 const args = parseArgs(process.argv.slice(2));
-const result = verifyTutorial(args.contentDir);
+const result = verifyTutorial({
+  contentDir: args.contentDir,
+  checkFormula: (latex) => {
+    try {
+      katex.renderToString(adaptLatexForDark(latex), {
+        throwOnError: true,
+        strict: false,
+        trust: true,
+        displayMode: true,
+      });
+      return null;
+    } catch (error) {
+      return error instanceof Error ? error.message : String(error);
+    }
+  },
+});
 
 if (args.json) {
   console.log(JSON.stringify(result, null, 2));

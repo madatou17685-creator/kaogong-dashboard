@@ -12,6 +12,7 @@
   "dependencies": {
     "@kg/db": "*",
     "@kg/tutorial": "*",
+    "katex": "^0.19.0",
     "lucide-react": "1.59.0",
     "next": "16.4.2",
     "next-themes": "0.4.6",
@@ -21,6 +22,7 @@
   },
   "devDependencies": {
     "@tailwindcss/turbopack": "^4",
+    "@types/katex": "^0.16.8",
     "@types/node": "^24",
     "@types/react": "^19",
     "@types/react-dom": "^19",

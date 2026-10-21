@@ -292,7 +292,10 @@ export interface RawUnknownBlock extends RawBlockBase {
   [key: string]: unknown;
 }
 
-export type RawBlock =
+export type RawBlock = RawKnownBlock | RawUnknownBlock;
+
+/** 15 种已知块（不含未知兜底） */
+export type RawKnownBlock =
   | RawProseBlock
   | RawSectionHeadingBlock
   | RawCalloutBlock
@@ -307,11 +310,7 @@ export type RawBlock =
   | RawMediaBlock
   | RawCtaPanelBlock
   | RawMaterialHighlightBlock
-  | RawExampleRevealBlock
-  | RawUnknownBlock;
-
-/** 15 种已知块（不含未知兜底） */
-export type RawKnownBlock = Exclude<RawBlock, RawUnknownBlock>;
+  | RawExampleRevealBlock;
 
 /**
  * 类型守卫：未知块的 type 是 string，会把普通 `block.type === "x"` 的收窄打断，
