@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { Menu, X } from "lucide-react";
 import type { TutorialIndex } from "@kg/tutorial";
-import { Outline } from "@/components/tutorial/outline";
+import { Outline, type OutlineChapterBadge } from "@/components/tutorial/outline";
 
 /**
  * 移动端目录抽屉（T9.8）
@@ -12,9 +12,11 @@ import { Outline } from "@/components/tutorial/outline";
 export function MobileOutlineDrawer({
   index,
   currentPageId,
+  chapterBadges = {},
 }: {
   index: TutorialIndex;
   currentPageId: string;
+  chapterBadges?: Record<string, OutlineChapterBadge[]>;
 }) {
   const [open, setOpen] = useState(false);
   const closeRef = useRef<HTMLButtonElement | null>(null);
@@ -74,7 +76,11 @@ export function MobileOutlineDrawer({
               </button>
             </div>
             <div className="min-h-0 flex-1 overflow-y-auto p-3">
-              <Outline index={index} currentPageId={currentPageId} />
+              <Outline
+                index={index}
+                currentPageId={currentPageId}
+                chapterBadges={chapterBadges}
+              />
             </div>
           </aside>
         </div>

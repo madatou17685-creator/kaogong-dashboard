@@ -6,20 +6,30 @@ import { cn } from "@/lib/cn";
 import type { TutorialIndex } from "@kg/tutorial";
 import { useTutorialProgress } from "@/components/tutorial/use-tutorial-progress";
 
+export interface OutlineChapterBadge {
+  path: string;
+  label: string;
+  n: number;
+  accuracy: number;
+  target: number | null;
+}
+
 /**
  * 教程目录（T9.8）
  *
  * - 只列实际已导入的页；缺失页不显示
  * - 已读：小圆点；书签：星标
- * - 当前页 aria-current="page"
+ * - 章节 badge 由 RSC 查询后传入，客户端不查库
  */
 export function Outline({
   index,
   currentPageId,
+  chapterBadges = {},
   className,
 }: {
   index: TutorialIndex;
   currentPageId: string;
+  chapterBadges?: Record<string, OutlineChapterBadge[]>;
   className?: string;
 }) {
   const { ready, progress } = useTutorialProgress();
@@ -42,6 +52,10 @@ export function Outline({
           const read = ready && Boolean(progress.pages[page.id]);
           const bookmarked =
             ready && progress.bookmarks.includes(page.id);
+          const badges = [...(chapterBadges[page.id] ?? [])].sort(
+            (a, b) => a.accuracy - b.accuracy,
+          );
+          const weakest = badges[0];
 
           return (
             <li key={page.id}>
@@ -64,7 +78,30 @@ export function Outline({
                 >
                   {outlinePosition.get(page.id) ?? "—"}
                 </span>
-                <span className="min-w-0 flex-1 break-words">{page.title}</span>
+                <span className="min-w-0 flex-1">
+                  <span className="block break-words">{page.title}</span>
+                  {weakest ? (
+                    <span
+                      className="mt-0.5 flex flex-wrap items-center gap-1 text-[10px] leading-4 text-subtle"
+                      title={badges
+                        .map(
+                          (badge) =>
+                            `${badge.path} n=${badge.n} ${badge.accuracy.toFixed(1)}% 目标 ${badge.target ?? "—"}%`,
+                        )
+                        .join("；")}
+                    >
+                      <span className="max-w-full truncate text-muted">
+                        {weakest.label}
+                      </span>
+                      <span className="tabular-nums">
+                        {weakest.accuracy.toFixed(1)}%
+                      </span>
+                      {badges.length > 1 ? (
+                        <span>+{badges.length - 1}</span>
+                      ) : null}
+                    </span>
+                  ) : null}
+                </span>
                 {bookmarked ? (
                   <Star
                     className="size-3 shrink-0 fill-warning text-warning"

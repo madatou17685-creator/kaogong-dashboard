@@ -138,7 +138,7 @@ launchctl bootstrap gui/$(id -u) ~/Library/LaunchAgents/com.kaogong.dashboard.co
 | `dashboard/apps/collector/src/syncIncremental.ts` | 增量编排、互斥、状态汇总 |
 | `dashboard/apps/web/src/app/(dashboard)/` | 9 个页面 |
 | `dashboard/apps/web/src/lib/queries/` | 页面 loader 与 `dataAsOf` |
-| `dashboard/scripts/verify.ts` | 122 条数据断言 |
+| `dashboard/scripts/verify.ts` | 139 条数据断言（含 TUT 17） |
 | `dashboard/scripts/screenshots.ts` | CDP 截图（支持 `--out/--viewports/--only`） |
 | `dashboard/deploy/` | launchd plist 模板、install/uninstall |
 
@@ -147,12 +147,12 @@ launchctl bootstrap gui/$(id -u) ~/Library/LaunchAgents/com.kaogong.dashboard.co
 ```bash
 cd "/Users/faust/Documents/考公必胜！/dashboard"
 
-npm test          # 109/109
-npm run verify    # 122/122（RPT 需要网络 + 有效 cookie）
+npm test          # 126/126
+npm run verify    # 139/139（RPT 需要网络 + 有效 cookie；TUT 内容缺失时 skip）
 npm run typecheck
 npm run build
 ```
 
-分组预期：`RPT 9 / HIS 8 / SES 11 / ANS 12 / SNP 9 / ERR 4 / INV 5 / RTY 5 / M2 38 / M4 11 / M5 4 / WEB 6 = 122`。
+分组预期：`RPT 9 / HIS 8 / SES 11 / ANS 12 / SNP 9 / ERR 4 / INV 5 / RTY 5 / M2 38 / M4 11 / M5 4 / WEB 6 / TUT 17 = 139`。
 
 数据基线、12 项对账与四场景回归见 `docs/evidence/m7/`。

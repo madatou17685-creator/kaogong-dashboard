@@ -231,13 +231,13 @@ tailscale serve reset        # 关闭反代
 ## 9. 验收
 
 ```bash
-npm test          # 纯函数单测：109/109
-npm run verify    # 数据基线：122/122（RPT 组需要网络 + 有效 cookie）
+npm test          # 纯函数单测：126/126
+npm run verify    # 数据基线：139/139（RPT 组需要网络 + 有效 cookie；TUT 内容缺失时 skip）
 npm run typecheck
 npm run build
 ```
 
-分组：`RPT 9 / HIS 8 / SES 11 / ANS 12 / SNP 9 / ERR 4 / INV 5 / RTY 5 / M2 38 / M4 11 / M5 4 / WEB 6 = 122`。
+分组：`RPT 9 / HIS 8 / SES 11 / ANS 12 / SNP 9 / ERR 4 / INV 5 / RTY 5 / M2 38 / M4 11 / M5 4 / WEB 6 / TUT 17 = 139`。
 
 ```bash
 npm run verify -- --only=RPT

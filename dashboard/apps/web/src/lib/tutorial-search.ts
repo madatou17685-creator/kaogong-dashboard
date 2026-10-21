@@ -1,13 +1,15 @@
 import "server-only";
 
-import { statSync } from "node:fs";
+import { readdirSync, statSync } from "node:fs";
 import path from "node:path";
 import {
   DEFAULT_CONTENT_DIR,
   loadTutorialIndex,
   loadTutorialPage,
+  readManifest,
 } from "@kg/tutorial";
 import type { RawBlock, RawPage } from "@kg/tutorial";
+import { buildSearchSignature } from "@/lib/search-signature";
 
 /**
  * 教程全文搜索（T9.10）
@@ -94,8 +96,20 @@ function pageText(page: RawPage): string {
 function contentSignature(contentDir: string): string {
   try {
     const outline = statSync(path.join(contentDir, "outline.json")).mtimeMs;
-    const pages = statSync(path.join(contentDir, "pages")).mtimeMs;
-    return `${outline}:${pages}`;
+    const pagesDir = path.join(contentDir, "pages");
+    const pagesMtime = statSync(pagesDir).mtimeMs;
+    const fileCount = readdirSync(pagesDir).filter((name) =>
+      name.endsWith(".json"),
+    ).length;
+    const manifest = readManifest(contentDir);
+
+    return buildSearchSignature({
+      manifestFetchedAt: manifest?.fetchedAt ?? null,
+      pageCount: manifest?.counts.pages ?? 0,
+      fileCount,
+      outlineMtimeMs: outline,
+      pagesDirMtimeMs: pagesMtime,
+    });
   } catch {
     return "missing";
   }

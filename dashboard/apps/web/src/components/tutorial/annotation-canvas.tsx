@@ -66,6 +66,15 @@ export function AnnotationCanvas({
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [blockId, savedKey, editing]);
 
+  useEffect(() => {
+    if (!editing) return;
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") onExit();
+    };
+    document.addEventListener("keydown", onKeyDown);
+    return () => document.removeEventListener("keydown", onKeyDown);
+  }, [editing, onExit]);
+
   const draw = useCallback(
     (list: TutorialStroke[]) => {
       const canvas = canvasRef.current;

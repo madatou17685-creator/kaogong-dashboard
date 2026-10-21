@@ -6,6 +6,7 @@ import { ArrowLeft } from "lucide-react";
 import { EmptyState } from "@/components/states";
 import { BlockRenderer } from "@/components/tutorial/block-renderer";
 import { ReaderShell } from "@/components/tutorial/reader-shell";
+import type { OutlineChapterBadge } from "@/components/tutorial/outline";
 import { ReaderToolbar } from "@/components/tutorial/reader-toolbar";
 import { RichParagraph } from "@/components/tutorial/rich-text";
 import { TutorialProgressProvider } from "@/components/tutorial/use-tutorial-progress";
@@ -97,12 +98,35 @@ export default async function TutorialPage({
     index.outlinePages.findIndex((entry) => entry.id === pageId) + 1;
 
   const keypointPaths = resolveKeypointPaths(pageId);
-  const tutorialContext = loadTutorialContext(keypointPaths);
+  const allOutlinePaths = [
+    ...new Set(
+      index.outlinePages.flatMap((entry) => resolveKeypointPaths(entry.id)),
+    ),
+  ];
+  const tutorialContext = loadTutorialContext(allOutlinePaths);
   const overall = tutorialContext?.overall ?? null;
   const chapterBadges = keypointPaths.flatMap((path) => {
     const badge = tutorialContext?.byPath[path];
     return badge && badge.n > 0 && badge.accuracy !== null ? [badge] : [];
   });
+
+  const outlineChapterBadges: Record<string, OutlineChapterBadge[]> = {};
+  for (const entry of index.outlinePages) {
+    const badges = resolveKeypointPaths(entry.id).flatMap((path) => {
+      const badge = tutorialContext?.byPath[path];
+      if (!badge || badge.n === 0 || badge.accuracy === null) return [];
+      return [
+        {
+          path: badge.path,
+          label: badge.path.split(" > ").at(-1) ?? badge.path,
+          n: badge.n,
+          accuracy: badge.accuracy,
+          target: badge.target,
+        },
+      ];
+    });
+    if (badges.length > 0) outlineChapterBadges[entry.id] = badges;
+  }
 
   return (
     <div className="space-y-4">
@@ -114,6 +138,7 @@ export default async function TutorialPage({
           currentPageId={pageId}
           prev={prev}
           next={next}
+          chapterBadges={outlineChapterBadges}
         >
           <ReaderToolbar
             pageId={pageId}

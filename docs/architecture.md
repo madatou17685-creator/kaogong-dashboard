@@ -92,7 +92,7 @@ flowchart LR
 | `@kg/collector` | `apps/collector` | 采集 CLI：history / report / detail / errors / snapshot / incremental / watch / settings | **是（唯一）** |
 | `@kg/web` | `apps/web` | Next.js 16 App Router + RSC；页面、图表、`/api/health`、`/api/sync` | 否（只读） |
 
-脚本：`scripts/verify.ts`（122 条数据断言）、`scripts/backup.ts` / `restore.ts`、
+脚本：`scripts/verify.ts`（139 条数据断言，含 TUT 17）、`scripts/backup.ts` / `restore.ts`、
 `screenshots.ts` / `a11y.ts`（CDP 证据）、`perf.ts`、`explain.ts`。
 
 ## 4. 数据库与新鲜度

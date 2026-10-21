@@ -3,7 +3,7 @@
  * 数据基线校验（任务书 §10）— 编排器
  *
  * 运行：
- *   npm run verify                       全部 122 条
+ *   npm run verify                       全部 139 条
  *   npm run verify -- --only=RPT         只跑报告组
  *   npm run verify -- --only=RPT-03      只跑单条
  *   npm run verify -- --only=!RTY        排除重试组（117 条）
@@ -13,7 +13,7 @@
  * 原则：所有断言来自任务书 §1 的实测值。数字对不上时**先诊断，不改断言**。
  *
  * 分组（对齐原有 check 函数，只搬家不改逻辑）：
- *   RPT 9 / HIS 8 / SES 11 / ANS 12 / SNP 9 / ERR 4 / INV 5 / RTY 5 / M2 38 / M4 11 / M5 4 / WEB 6 = 122
+ *   RPT 9 / HIS 8 / SES 11 / ANS 12 / SNP 9 / ERR 4 / INV 5 / RTY 5 / M2 38 / M4 11 / M5 4 / WEB 6 / TUT 17 = 139
  */
 import type { Check, CheckGroup, CheckResult } from "./checks/types.ts";
 import { reportGroup } from "./checks/report.ts";
@@ -28,6 +28,7 @@ import { metricsGroup } from "./checks/metrics.ts";
 import { m4Group } from "./checks/m4.ts";
 import { m5Group } from "./checks/m5.ts";
 import { webGroup } from "./checks/web.ts";
+import { tutorialGroup } from "./checks/tutorial.ts";
 
 // ---------------------------------------------------------------------------
 // 参数解析
@@ -63,7 +64,7 @@ function parseArgs(argv: string[]): Args {
           "",
           "规则：排除优先于包含；支持组前缀与精确 id 两级匹配。",
           "",
-          "分组：RPT 9 / HIS 8 / SES 11 / ANS 12 / SNP 9 / ERR 4 / INV 5 / RTY 5 / M2 38 / M4 11 / M5 4 / WEB 6 = 122",
+          "分组：RPT 9 / HIS 8 / SES 11 / ANS 12 / SNP 9 / ERR 4 / INV 5 / RTY 5 / M2 38 / M4 11 / M5 4 / WEB 6 / TUT 17 = 139",
         ].join("\n"),
       );
       process.exit(0);
@@ -153,6 +154,7 @@ async function main(): Promise<void> {
     m4Group,
     m5Group,
     webGroup,
+    tutorialGroup,
   ];
 
   const groups = filterGroups(allGroups, args.only);

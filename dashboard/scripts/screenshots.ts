@@ -108,6 +108,11 @@ const ROUTES: RouteDef[] = [
   { path: "/errors", slug: "errors" },
   { path: "/plan", slug: "plan" },
   { path: "/settings", slug: "settings" },
+  { path: "/tutorials", slug: "tutorials" },
+  { path: "/tutorials/ziliaofenxi/ziliaofenxi-c1-p1", slug: "tutorials-c1-p1" },
+  { path: "/tutorials/ziliaofenxi/ziliaofenxi-c1-p3", slug: "tutorials-c1-p3" },
+  { path: "/tutorials/ziliaofenxi/ziliaofenxi-c17", slug: "tutorials-c17" },
+  { path: "/tutorials/ziliaofenxi/ziliaofenxi-c9", slug: "tutorials-c9" },
 ];
 
 const OUT_DIR = path.join(PROJECT_ROOT, "docs/evidence/m5/t53");
@@ -444,9 +449,21 @@ async function fullPageScreenshot(
   }>("Page.getLayoutMetrics");
   const contentHeight =
     metrics.cssContentSize?.height ?? metrics.contentSize.height;
-  const fullHeight = Math.min(Math.max(Math.ceil(contentHeight), 1), 20_000);
+  const fullHeight = Math.min(Math.max(Math.ceil(contentHeight), 1), 30_000);
 
-  await setViewport(cdp, viewport, fullHeight);
+  // Chrome 纹理上限约 16384px：超长页面降低 DPR，保证截图不是 0 字节
+  const maxPixels = 16_000;
+  const scale = Math.min(
+    viewport.dpr,
+    Math.max(0.25, maxPixels / fullHeight),
+  );
+
+  await cdp.send("Emulation.setDeviceMetricsOverride", {
+    width: viewport.width,
+    height: fullHeight,
+    deviceScaleFactor: scale,
+    mobile: viewport.width < 600,
+  });
   await sleep(300);
 
   const shot = await cdp.send<{ data: string }>("Page.captureScreenshot", {
@@ -454,7 +471,11 @@ async function fullPageScreenshot(
     quality: 80,
     fromSurface: true,
   });
-  writeFileSync(file, Buffer.from(shot.data, "base64"));
+  const bytes = Buffer.from(shot.data, "base64");
+  if (bytes.length === 0) {
+    throw new Error(`截图为空：${file}（${viewport.width}×${fullHeight}）`);
+  }
+  writeFileSync(file, bytes);
 
   await setViewport(cdp, viewport);
   await sleep(200);

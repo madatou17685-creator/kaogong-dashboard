@@ -65,4 +65,70 @@
 - `/tutorials/ziliaofenxi` 仍是 PPR 下 200 + 客户端跳转（用户确认不改 307）。
 - `hintTerms` 3556 与任务书 3553 的 +3 差异未回改；图片 61 是引用数。
 - 1440 正文 776px，未达到任务书旧值 860px（全局侧栏约束，已接受）。
-- 搜索索引按 content 目录 mtime 缓存；抓取器重写页面后需等 mtime 变化或重启 web。
+- 搜索索引签名同时校验 manifest.fetchedAt / 页数 / 文件数 / mtime；重抓后无需重启 web。纯函数测试见 `apps/web/src/lib/search-signature.test.ts`。
+- 目录章节 badge 已铺到 39 个有映射的章节行；c2 等一行显示最弱考点 + `+N`，title 里列全部。
+- 批注缩放：同一归一化点（0.450, 0.400）在 1440/1024/390 下采样 alpha=255、rgb=45,212,191，截图见 `dashboard/docs/evidence/t9/annotation-*.png`。
+
+## 6. 功能对照表（T9.12，对应任务书 §16.4）
+
+| 原站功能 | 状态 | 本模块实现 / 说明 |
+|---|---|---|
+| 15 种内容块 | ✅ | `block-renderer` + `blocks/*`；未知块 0 |
+| 297 道例题 | ✅ | `question-card`；293 选择题 + 4 无选项直接作答 |
+| 58 题干表 / 36 题干图 / 2 图片选项 | ✅ | `DataTable` / `Figure`；c2/c3-p4 已验证合并表头 |
+| 12 个解析补充块 | ✅ | `analysis-supplements`；c11-p1 验证 `title/lines/embeddedMedia` |
+| 28 公式 / 611 行内分数 | ✅ | 服务端 KaTeX + `adaptLatexForDark`；fraction 自定义 |
+| 3,553 hintTerms | ✅ | 实测 **3556**（+3 内容漂移）；悬停/聚焦联动 |
+| 材料段落标记 | ✅ | `material-highlight`；c1-p3 4 marker / 4 control |
+| 跨页 CTA | ✅ | `cta-panel` + `targetPageId` |
+| 章节目录 / 页内导航 / 上下页 | ✅ | `outline` / `page-nav`；39 个章节行带真实 badge |
+| 字号 A- / A+ | ⚠️ 未实现 | 本轮不做新功能；已记 backlog，不影响阅读 |
+| 禅模式 | ⚠️ 未实现 | 同上；未隐藏仪表盘 chrome |
+| 重做本页题目 | ✅ | 只清当前页 answers，不动笔记/书签/批注 |
+| 阅读进度 | ✅ | 85% + 1.5s 已读；localStorage |
+| 搜索 | ✅ | `/api/tutorials/search`；Ctrl/Cmd+K；「比重」20 条 |
+| 书签 | ✅ | 页面星标 + 目录星标 |
+| 评论 | ✅（本地化） | 块级纯文本笔记；无社交/服务端 |
+| 画板 / 每题批注 | ✅（本地化） | canvas；画笔/橡皮/撤销/清空/退出；归一化坐标 |
+| 收藏 | ✅（本地化） | 题卡星标 |
+| 排除卡 | ✅（本地化） | 每题排除一个错误选项 |
+| 错题本回写 | ➖ 不适用 | 原站 `wrongNotebookEligible=false`；不回写粉笔 |
+| 规则练习入口 | ➖ 不适用 | 本教程数据无 `rulePractice` |
+| 水印 | ➖ 不适用 | 个人本地快照不加水印 |
+| 付费墙 | ➖ 不适用 | 只处理当前账号免费内容 |
+| 多标签工作台 | ➖ 不适用 | 使用仪表盘现有导航 |
+| 阅读背景主题 | ✅ | 跟随仪表盘亮/暗主题 |
+| 键盘 A/B/C/D | ✅ | 题卡内按键选择 |
+| 键盘 ←/→、z、+/- | ⚠️ 未实现 | 上下页由链接完成；zen/字号快捷键记 backlog |
+| 焦点环 / 对比度 | ✅ | 全局 `:focus-visible` 2px accent；T5.6 审计 0 失败 |
+| 390 / 768 / 1440 | ✅ | 15 张截图 + `responsive.json`，15/15 无溢出 |
+
+> “未实现”项均已写明原因（本轮只收尾、不做新功能），无“未实现且未说明”项。
+
+## 7. 截图与证据
+
+`dashboard/docs/evidence/t9/`：
+
+- `390|768|1440/{tutorials,tutorials-c1-p1,tutorials-c1-p3,tutorials-c17,tutorials-c9}.webp`（15 张）
+- `annotation-1440.png` / `annotation-1024.png` / `annotation-390.png`
+- `responsive.json`（15/15 `scrollWidth===innerWidth`）
+
+> c17/c9 等超长页面超过 Chrome 16384px 纹理上限，截图脚本自动降低 DPR（≤16000px 像素高），不再产生 0 字节文件；`responsive.json` 的 `fullHeight` 为 CSS 高度。
+
+生成命令：
+
+```bash
+npm run screenshots -- --base=http://127.0.0.1:3108 \
+  --only=tutorials,tutorials-c1-p1,tutorials-c1-p3,tutorials-c17,tutorials-c9 \
+  --out=docs/evidence/t9
+```
+
+## 8. 验证入口
+
+```bash
+npm run tutorial:verify   # 17/17
+npm run verify            # 139/139（含 TUT 17；内容缺失时 TUT 显示 skip）
+npm run typecheck
+npm test
+npm run build
+```

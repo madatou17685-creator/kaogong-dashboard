@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 import type { TutorialIndex, TutorialIndexPage } from "@kg/tutorial";
-import { Outline } from "@/components/tutorial/outline";
+import { Outline, type OutlineChapterBadge } from "@/components/tutorial/outline";
 import { MobileOutlineDrawer } from "@/components/tutorial/mobile-outline-drawer";
 import { PageNav } from "@/components/tutorial/page-nav";
 
@@ -20,24 +20,34 @@ export function ReaderShell({
   currentPageId,
   prev,
   next,
+  chapterBadges = {},
   children,
 }: {
   index: TutorialIndex;
   currentPageId: string;
   prev: TutorialIndexPage | null;
   next: TutorialIndexPage | null;
+  chapterBadges?: Record<string, OutlineChapterBadge[]>;
   children: ReactNode;
 }) {
   return (
     <div className="grid min-w-0 gap-6 lg:grid-cols-[220px_minmax(0,1fr)] xl:-mx-8 xl:grid-cols-[220px_minmax(0,1fr)_180px] xl:gap-3">
       <aside className="hidden min-w-0 lg:block">
         <div className="sticky top-20 rounded-card border border-line bg-surface p-3">
-          <Outline index={index} currentPageId={currentPageId} />
+          <Outline
+            index={index}
+            currentPageId={currentPageId}
+            chapterBadges={chapterBadges}
+          />
         </div>
       </aside>
 
       <div className="min-w-0">
-        <MobileOutlineDrawer index={index} currentPageId={currentPageId} />
+        <MobileOutlineDrawer
+          index={index}
+          currentPageId={currentPageId}
+          chapterBadges={chapterBadges}
+        />
 
         <article className="min-w-0 space-y-4">{children}</article>
 
