@@ -60,6 +60,12 @@
 - **进度**：`kg:tutorial:v1:ziliaofenxi`；lastPageId / pages / answers / bookmarks / favorites / notes / annotations；
   85% + 1.5s 标记已读；重做本页只清 answers。
 
+## 4.1 阅读器控制
+
+- 字号：toolbar `A- / 100% / A+`，四档 0.9/1.0/1.1/1.2；`--reader-scale` 写在 `<html>`，CSS 规则在 `tutorials/reader.css`；持久化 key `kg:tutorial:v1:ziliaofenxi:ui`。
+- 禅模式：`html[data-zen="true"]` 隐藏 `[data-shell-chrome]`（全局侧栏/顶栏）与 `[data-reader-chrome]`（目录/页内导航），`.reader-grid` 变单列；按钮、`z`、`Esc` 退出；不持久化。
+- 快捷键：`←`/`→` 翻页、`z` 禅模式、`+`/`-` 字号、`Esc` 退出禅/批注/搜索；input/textarea/contenteditable 内不触发；`Ctrl/Cmd+K` 仍只开搜索。
+
 ## 5. 已知限制
 
 - `/tutorials/ziliaofenxi` 仍是 PPR 下 200 + 客户端跳转（用户确认不改 307）。
@@ -82,8 +88,8 @@
 | 材料段落标记 | ✅ | `material-highlight`；c1-p3 4 marker / 4 control |
 | 跨页 CTA | ✅ | `cta-panel` + `targetPageId` |
 | 章节目录 / 页内导航 / 上下页 | ✅ | `outline` / `page-nav`；39 个章节行带真实 badge |
-| 字号 A- / A+ | ⚠️ 未实现 | 本轮不做新功能；已记 backlog，不影响阅读 |
-| 禅模式 | ⚠️ 未实现 | 同上；未隐藏仪表盘 chrome |
+| 字号 A- / A+ | ✅ | 四档 0.9/1.0/1.1/1.2；`--reader-scale` 作用于正文/标题/表格；UI key `kg:tutorial:v1:ziliaofenxi:ui` |
+| 禅模式 | ✅ | 隐藏全局侧栏/顶栏 + 目录/页内导航；正文 1440 全宽；按钮 + Esc + z 退出 |
 | 重做本页题目 | ✅ | 只清当前页 answers，不动笔记/书签/批注 |
 | 阅读进度 | ✅ | 85% + 1.5s 已读；localStorage |
 | 搜索 | ✅ | `/api/tutorials/search`；Ctrl/Cmd+K；「比重」20 条 |
@@ -99,11 +105,11 @@
 | 多标签工作台 | ➖ 不适用 | 使用仪表盘现有导航 |
 | 阅读背景主题 | ✅ | 跟随仪表盘亮/暗主题 |
 | 键盘 A/B/C/D | ✅ | 题卡内按键选择 |
-| 键盘 ←/→、z、+/- | ⚠️ 未实现 | 上下页由链接完成；zen/字号快捷键记 backlog |
+| 键盘 ←/→、z、+/- | ✅ | 翻页 / 禅模式 / 字号；输入框内不触发；Esc 退出禅/批注/搜索 |
 | 焦点环 / 对比度 | ✅ | 全局 `:focus-visible` 2px accent；T5.6 审计 0 失败 |
 | 390 / 768 / 1440 | ✅ | 15 张截图 + `responsive.json`，15/15 无溢出 |
 
-> “未实现”项均已写明原因（本轮只收尾、不做新功能），无“未实现且未说明”项。
+> 原站功能矩阵中的“未实现”已全部补齐；➖ 项均写明不适用原因，无“未实现且未说明”项。
 
 ## 7. 截图与证据
 
@@ -111,6 +117,7 @@
 
 - `390|768|1440/{tutorials,tutorials-c1-p1,tutorials-c1-p3,tutorials-c17,tutorials-c9}.webp`（15 张）
 - `annotation-1440.png` / `annotation-1024.png` / `annotation-390.png`
+- `zen-1440.png` / `zen-390.png`（禅模式：header/aside/reader-aside `display:none`，toolbar top 0，1440 正文 1440px）
 - `responsive.json`（15/15 `scrollWidth===innerWidth`）
 
 > c17/c9 等超长页面超过 Chrome 16384px 纹理上限，截图脚本自动降低 DPR（≤16000px 像素高），不再产生 0 字节文件；`responsive.json` 的 `fullHeight` 为 CSS 高度。

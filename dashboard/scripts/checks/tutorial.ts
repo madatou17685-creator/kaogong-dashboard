@@ -71,10 +71,11 @@ const DEFINITIONS: Array<{ id: string; name: string }> = [
 
 function runCheck(id: string): CheckResult {
   if (!hasContent()) {
+    const skipped = id === "TUT-01" || id === "TUT-02";
     return {
-      ok: true,
-      detail:
-        "skip: 教程内容未导入（运行 npm run tutorial:import -- --all）",
+      ok: !skipped,
+      skipped,
+      detail: "skip: 教程内容未导入（运行 npm run tutorial:import -- --all）",
     };
   }
 

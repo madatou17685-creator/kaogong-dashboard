@@ -218,6 +218,7 @@ export function AnnotationCanvas({
   return (
     <div
       ref={containerRef}
+      data-annotation-editing={editing ? "true" : undefined}
       className={cn(
         "pointer-events-none absolute inset-0 z-10",
         editing ? "pointer-events-auto" : "",

@@ -144,7 +144,11 @@ export default async function TutorialPage({
             pageId={pageId}
             questionBlockIds={questionBlockIds}
             totalPages={index.totalOutlinePages}
+            prevPageId={prev?.id ?? null}
+            nextPageId={next?.id ?? null}
           />
+
+          <div className="tutorial-reader space-y-4" data-reader-scale>
 
           <header className="space-y-2">
           <p className="text-[11px] text-subtle">
@@ -238,6 +242,7 @@ export default async function TutorialPage({
         <footer className="border-t border-line pt-3 text-[11px] leading-5 text-subtle">
           内容来源：上岸啦公考学习平台「资料分析（小P）」，仅供个人学习使用。
         </footer>
+          </div>
         </ReaderShell>
       </TutorialProgressProvider>
     </div>

@@ -40,6 +40,7 @@ export function MobileOutlineDrawer({
     <>
       <button
         type="button"
+        data-reader-chrome
         onClick={() => setOpen(true)}
         aria-expanded={open}
         aria-controls="tutorial-outline-drawer"

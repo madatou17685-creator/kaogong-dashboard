@@ -13,6 +13,8 @@ export interface CheckResult {
   detail: string;
   /** 失败时的可复现命令（只在 !ok 时输出） */
   repro?: string;
+  /** 因前置内容缺失而跳过；不计失败，也不计 passed */
+  skipped?: boolean;
 }
 
 /** 一条断言 */

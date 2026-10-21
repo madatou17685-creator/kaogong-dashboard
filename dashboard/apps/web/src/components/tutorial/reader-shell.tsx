@@ -31,8 +31,8 @@ export function ReaderShell({
   children: ReactNode;
 }) {
   return (
-    <div className="grid min-w-0 gap-6 lg:grid-cols-[220px_minmax(0,1fr)] xl:-mx-8 xl:grid-cols-[220px_minmax(0,1fr)_180px] xl:gap-3">
-      <aside className="hidden min-w-0 lg:block">
+    <div className="reader-grid grid min-w-0 gap-6 lg:grid-cols-[220px_minmax(0,1fr)] xl:-mx-8 xl:grid-cols-[220px_minmax(0,1fr)_180px] xl:gap-3">
+      <aside data-reader-chrome className="hidden min-w-0 lg:block">
         <div className="sticky top-20 rounded-card border border-line bg-surface p-3">
           <Outline
             index={index}
@@ -59,7 +59,7 @@ export function ReaderShell({
         />
       </div>
 
-      <aside className="hidden min-w-0 xl:block">
+      <aside data-reader-chrome className="hidden min-w-0 xl:block">
         <div className="sticky top-20 space-y-3">
           <p className="text-xs font-semibold text-ink">本页位置</p>
           <PageNav prev={prev} next={next} orientation="vertical" />

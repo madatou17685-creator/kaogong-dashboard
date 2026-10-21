@@ -192,14 +192,20 @@ export function AppShell({
         跳到主内容
       </a>
 
-      <aside className="sticky top-0 hidden h-dvh w-60 shrink-0 flex-col border-r border-line bg-canvas lg:flex">
+      <aside
+        data-shell-chrome
+        className="sticky top-0 hidden h-dvh w-60 shrink-0 flex-col border-r border-line bg-canvas lg:flex"
+      >
         <Brand />
         <NavItems pathname={pathname} />
         <LocalOnly />
       </aside>
 
       <div className="flex min-w-0 flex-1 flex-col">
-        <header className="sticky top-0 z-30 flex h-14 items-center gap-3 border-b border-line bg-canvas px-4 lg:px-6">
+        <header
+          data-shell-chrome
+          className="sticky top-0 z-30 flex h-14 items-center gap-3 border-b border-line bg-canvas px-4 lg:px-6"
+        >
           <button
             ref={menuRef}
             type="button"

@@ -112,6 +112,7 @@ interface ExecutedCheck {
   id: string;
   name: string;
   ok: boolean;
+  skipped: boolean;
   detail: string;
   repro?: string;
   group: string;
@@ -132,6 +133,7 @@ async function runCheck(group: CheckGroup, check: Check): Promise<ExecutedCheck>
     id: check.id,
     name: check.name,
     ok: r.ok,
+    skipped: r.skipped === true,
     detail: r.detail,
     ...(r.ok ? {} : r.repro ? { repro: r.repro } : {}),
     group: group.prefix,
@@ -176,16 +178,20 @@ async function main(): Promise<void> {
     }
   }
 
-  const passed = executed.filter((c) => c.ok).length;
+  const skipped = executed.filter((c) => c.skipped).length;
+  const passed = executed.filter((c) => c.ok && !c.skipped).length;
+  const failed = executed.filter((c) => !c.ok && !c.skipped).length;
   const total = executed.length;
-  const ok = passed === total;
+  const ok = failed === 0;
 
   const groupSummary = groups.map((g) => {
     const list = executed.filter((c) => c.group === g.prefix);
+    const groupSkipped = list.filter((c) => c.skipped).length;
     return {
       prefix: g.prefix,
       label: g.label,
-      passed: list.filter((c) => c.ok).length,
+      passed: list.filter((c) => c.ok && !c.skipped).length,
+      skipped: groupSkipped,
       total: list.length,
     };
   });
@@ -195,11 +201,12 @@ async function main(): Promise<void> {
     process.stdout.write(
       `${JSON.stringify({
         ok,
-        summary: { passed, total, groups: groupSummary },
+        summary: { passed, skipped, total, groups: groupSummary },
         checks: executed.map((c) => ({
           id: c.id,
           name: c.name,
           ok: c.ok,
+          skipped: c.skipped,
           detail: c.detail,
           ...(c.repro ? { repro: c.repro } : {}),
         })),
@@ -214,8 +221,9 @@ async function main(): Promise<void> {
   console.log("");
   console.log("─".repeat(72));
   for (const c of executed) {
-    console.log(`${c.ok ? "✓" : "✗"} ${c.id} ${c.name.padEnd(width)}  ${c.detail}`);
-    if (!c.ok && c.repro) {
+    const mark = c.skipped ? "○" : c.ok ? "✓" : "✗";
+    console.log(`${mark} ${c.id} ${c.name.padEnd(width)}  ${c.detail}`);
+    if (!c.ok && !c.skipped && c.repro) {
       console.log(`     复现：${c.repro}`);
     }
   }
@@ -224,11 +232,19 @@ async function main(): Promise<void> {
   // 分组统计
   console.log("分组统计：");
   for (const g of groupSummary) {
-    const mark = g.passed === g.total ? "✓" : "✗";
-    console.log(`  ${mark} ${g.prefix.padEnd(4)} ${g.label.padEnd(22)} ${g.passed}/${g.total}`);
+    const mark = g.passed + g.skipped === g.total ? "✓" : "✗";
+    const counts =
+      g.skipped > 0
+        ? `${g.passed} passed / ${g.skipped} skipped`
+        : `${g.passed}/${g.total}`;
+    console.log(`  ${mark} ${g.prefix.padEnd(4)} ${g.label.padEnd(22)} ${counts}`);
   }
   console.log("─".repeat(72));
-  console.log(`${passed}/${total} passed${ok ? " 🎉" : ""}`);
+  console.log(
+    skipped > 0
+      ? `${passed} passed / ${skipped} skipped (${total} total)${ok ? " 🎉" : ""}`
+      : `${passed}/${total} passed${ok ? " 🎉" : ""}`,
+  );
   console.log("");
   if (!ok) process.exitCode = 1;
 }

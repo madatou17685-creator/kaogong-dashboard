@@ -1,0 +1,49 @@
+/* 教程阅读器：字号缩放 + 禅模式 */
+
+.tutorial-reader {
+  font-size: calc(15px * var(--reader-scale, 1));
+}
+
+.tutorial-reader .text-\[15px\] {
+  font-size: calc(15px * var(--reader-scale, 1));
+}
+.tutorial-reader .text-\[13\.5px\] {
+  font-size: calc(13.5px * var(--reader-scale, 1));
+}
+.tutorial-reader .text-\[13px\] {
+  font-size: calc(13px * var(--reader-scale, 1));
+}
+.tutorial-reader .text-\[11px\] {
+  font-size: calc(11px * var(--reader-scale, 1));
+}
+.tutorial-reader .text-\[10px\] {
+  font-size: calc(10px * var(--reader-scale, 1));
+}
+.tutorial-reader .text-xs {
+  font-size: calc(12px * var(--reader-scale, 1));
+}
+.tutorial-reader .text-sm {
+  font-size: calc(14px * var(--reader-scale, 1));
+}
+.tutorial-reader .text-base {
+  font-size: calc(16px * var(--reader-scale, 1));
+}
+.tutorial-reader .text-lg {
+  font-size: calc(18px * var(--reader-scale, 1));
+}
+.tutorial-reader .text-xl {
+  font-size: calc(20px * var(--reader-scale, 1));
+}
+
+html[data-zen="true"] [data-shell-chrome],
+html[data-zen="true"] [data-reader-chrome] {
+  display: none !important;
+}
+
+html[data-zen="true"] .reader-grid {
+  grid-template-columns: minmax(0, 1fr) !important;
+}
+
+html[data-zen="true"] [data-reader-toolbar] {
+  top: 0;
+}

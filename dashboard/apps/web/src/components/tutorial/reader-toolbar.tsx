@@ -1,27 +1,44 @@
 "use client";
 
-import { useEffect, useState } from "react";
-import { RotateCcw, Star } from "lucide-react";
+import { useCallback, useEffect, useState } from "react";
+import { useRouter } from "next/navigation";
+import {
+  Maximize2,
+  Minimize2,
+  Minus,
+  Plus,
+  RotateCcw,
+  Star,
+} from "lucide-react";
 import { TutorialSearch } from "@/components/tutorial/search-dialog";
 import { useTutorialProgress } from "@/components/tutorial/use-tutorial-progress";
 import { cn } from "@/lib/cn";
 
+const UI_KEY = "kg:tutorial:v1:ziliaofenxi:ui";
+const FONT_SCALES = [0.9, 1, 1.1, 1.2] as const;
+
 /**
- * 阅读器顶部工具条（T9.8）
+ * 阅读器顶部工具条（T9.8–T9.13）
  *
- * - 当前页滚动进度条；滚动到 85% 且停留 1.5s 标记已读
- * - 书签星标
- * - 「重做本页题目」只清当前页 answers，不动笔记/书签
+ * - 当前页滚动进度条；85% + 1.5s 标记已读
+ * - 字号四档（0.9/1/1.1/1.2），CSS 变量 --reader-scale
+ * - 禅模式（隐藏全局侧栏/顶栏 + 阅读页目录/页内导航）
+ * - 键盘：←/→ 翻页、z 禅模式、+/- 字号、Esc 退出禅/批注/搜索
  */
 export function ReaderToolbar({
   pageId,
   questionBlockIds,
   totalPages,
+  prevPageId,
+  nextPageId,
 }: {
   pageId: string;
   questionBlockIds: string[];
   totalPages: number;
+  prevPageId: string | null;
+  nextPageId: string | null;
 }) {
+  const router = useRouter();
   const {
     ready,
     progress,
@@ -31,6 +48,9 @@ export function ReaderToolbar({
     clearAnswers,
   } = useTutorialProgress();
   const [scrollPercent, setScrollPercent] = useState(0);
+  const [fontScale, setFontScale] = useState<number>(1);
+  const [uiReady, setUiReady] = useState(false);
+  const [zen, setZen] = useState(false);
 
   useEffect(() => {
     if (!ready) return;
@@ -65,12 +85,134 @@ export function ReaderToolbar({
     return () => clearTimeout(timer);
   }, [ready, scrollPercent, pageId, markPageRead]);
 
+  // 独立 UI key：只存字号；zen 不持久化
+  useEffect(() => {
+    try {
+      const parsed: unknown = JSON.parse(
+        window.localStorage.getItem(UI_KEY) ?? "{}",
+      );
+      const value =
+        typeof parsed === "object" && parsed !== null
+          ? (parsed as { fontScale?: unknown }).fontScale
+          : undefined;
+      if (
+        typeof value === "number" &&
+        FONT_SCALES.includes(value as (typeof FONT_SCALES)[number])
+      ) {
+        setFontScale(value);
+      }
+    } catch {
+      // 忽略损坏的 UI 设置
+    }
+    setUiReady(true);
+  }, []);
+
+  useEffect(() => {
+    document.documentElement.style.setProperty(
+      "--reader-scale",
+      String(fontScale),
+    );
+    if (!uiReady) return;
+    try {
+      const previous: unknown = JSON.parse(
+        window.localStorage.getItem(UI_KEY) ?? "{}",
+      );
+      const base =
+        typeof previous === "object" && previous !== null ? previous : {};
+      window.localStorage.setItem(
+        UI_KEY,
+        JSON.stringify({ ...base, fontScale }),
+      );
+    } catch {
+      // localStorage 不可用时仍生效于当前页
+    }
+  }, [fontScale, uiReady]);
+
+  useEffect(() => {
+    document.documentElement.dataset.zen = zen ? "true" : "false";
+    return () => {
+      delete document.documentElement.dataset.zen;
+    };
+  }, [zen]);
+
+  const stepFont = useCallback((direction: 1 | -1) => {
+    setFontScale((current) => {
+      const index = FONT_SCALES.indexOf(
+        current as (typeof FONT_SCALES)[number],
+      );
+      const next = Math.min(
+        FONT_SCALES.length - 1,
+        Math.max(0, (index === -1 ? 1 : index) + direction),
+      );
+      return FONT_SCALES[next] ?? current;
+    });
+  }, []);
+
+  useEffect(() => {
+    const onKeyDown = (event: KeyboardEvent) => {
+      const target = event.target as HTMLElement | null;
+      if (
+        target instanceof HTMLElement &&
+        target.closest(
+          'input, textarea, select, [contenteditable="true"], [contenteditable=""]',
+        )
+      ) {
+        return;
+      }
+      if (event.metaKey || event.ctrlKey || event.altKey) return;
+
+      if (event.key === "ArrowLeft" && prevPageId) {
+        event.preventDefault();
+        router.push(`/tutorials/ziliaofenxi/${prevPageId}`);
+        return;
+      }
+      if (event.key === "ArrowRight" && nextPageId) {
+        event.preventDefault();
+        router.push(`/tutorials/ziliaofenxi/${nextPageId}`);
+        return;
+      }
+      if (event.key === "z" || event.key === "Z") {
+        event.preventDefault();
+        setZen((value) => !value);
+        return;
+      }
+      if (event.key === "+" || event.key === "=") {
+        event.preventDefault();
+        stepFont(1);
+        return;
+      }
+      if (event.key === "-" || event.key === "_") {
+        event.preventDefault();
+        stepFont(-1);
+        return;
+      }
+      if (event.key === "Escape") {
+        if (
+          document.querySelector('[role="dialog"][aria-modal="true"]') ||
+          document.querySelector('[data-annotation-editing="true"]')
+        ) {
+          return;
+        }
+        setZen(false);
+      }
+    };
+
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [nextPageId, prevPageId, router, stepFont]);
+
   const readCount = Object.keys(progress.pages).length;
   const pageRead = Boolean(progress.pages[pageId]);
   const bookmarked = progress.bookmarks.includes(pageId);
+  const scalePercent = Math.round(fontScale * 100);
+  const canDecrease = fontScale > FONT_SCALES[0];
+  const canIncrease = fontScale < FONT_SCALES[FONT_SCALES.length - 1];
 
   return (
-    <div className="sticky top-14 z-20 rounded-card border border-line bg-canvas px-3 py-2">
+    <div
+      data-reader-toolbar
+      className="sticky top-14 z-20 rounded-card border border-line bg-canvas px-3 py-2"
+    >
       <div className="flex flex-wrap items-center justify-between gap-2">
         <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5 text-[11px] text-subtle">
           <span className="tabular-nums">
@@ -81,7 +223,54 @@ export function ReaderToolbar({
           {pageRead ? <span className="text-positive">已读</span> : null}
         </div>
 
-        <div className="flex items-center gap-1">
+        <div className="flex flex-wrap items-center gap-1">
+          <div
+            className="inline-flex items-center rounded-[6px] border border-line text-[11px] text-muted"
+            aria-label="正文字号"
+          >
+            <button
+              type="button"
+              onClick={() => stepFont(-1)}
+              disabled={!canDecrease}
+              aria-label="缩小字号"
+              className="inline-flex size-6 items-center justify-center rounded-l-[5px] hover:bg-surface-2 hover:text-ink disabled:cursor-not-allowed disabled:opacity-40"
+            >
+              <Minus className="size-3" aria-hidden />
+            </button>
+            <span className="min-w-9 text-center tabular-nums text-subtle">
+              {scalePercent}%
+            </span>
+            <button
+              type="button"
+              onClick={() => stepFont(1)}
+              disabled={!canIncrease}
+              aria-label="放大字号"
+              className="inline-flex size-6 items-center justify-center rounded-r-[5px] hover:bg-surface-2 hover:text-ink disabled:cursor-not-allowed disabled:opacity-40"
+            >
+              <Plus className="size-3" aria-hidden />
+            </button>
+          </div>
+
+          <button
+            type="button"
+            onClick={() => setZen((value) => !value)}
+            aria-pressed={zen}
+            aria-label={zen ? "退出禅模式" : "禅模式"}
+            className={cn(
+              "inline-flex items-center gap-1 rounded-[6px] border px-2 py-1 text-[11px]",
+              zen
+                ? "border-accent/40 bg-accent/10 text-accent"
+                : "border-line text-muted hover:bg-surface-2 hover:text-ink",
+            )}
+          >
+            {zen ? (
+              <Minimize2 className="size-3" aria-hidden />
+            ) : (
+              <Maximize2 className="size-3" aria-hidden />
+            )}
+            {zen ? "退出禅模式" : "禅模式"}
+          </button>
+
           <TutorialSearch />
           <button
             type="button"
