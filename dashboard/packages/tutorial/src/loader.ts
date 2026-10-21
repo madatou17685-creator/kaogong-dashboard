@@ -17,6 +17,7 @@ import type {
   TutorialManifest,
 } from "./raw-types.ts";
 import { KNOWN_BLOCK_TYPES } from "./stats.ts";
+import { SECTION_NAV_OVERRIDES } from "./section-nav-overrides.ts";
 
 /** dashboard/：本文件位于 packages/tutorial/src/loader.ts → 向上三级 */
 export const DASHBOARD_ROOT = path.resolve(
@@ -143,7 +144,31 @@ export function loadTutorialPage(
   if (!isRecord(raw)) return null;
   if (raw.id !== pageId || !Array.isArray(raw.blocks)) return null;
 
-  return raw as unknown as RawPage;
+  const page = raw as unknown as RawPage;
+  const overrides = SECTION_NAV_OVERRIDES[pageId];
+  if (!overrides || !page.sectionNav) return page;
+
+  const blockIds = new Set(page.blocks.map((block) => block.id));
+  const fallback =
+    page.blocks.find((block) => block.type === "section-heading")?.id ??
+    page.blocks[0]?.id ??
+    page.sectionNav.items[0]?.targetBlockId;
+
+  return {
+    ...page,
+    sectionNav: {
+      ...page.sectionNav,
+      items: page.sectionNav.items.map((item) => {
+        const mapped = overrides[item.targetBlockId] ?? item.targetBlockId;
+        const targetBlockId = blockIds.has(mapped)
+          ? mapped
+          : blockIds.has(item.targetBlockId)
+            ? item.targetBlockId
+            : (fallback ?? item.targetBlockId);
+        return { ...item, targetBlockId };
+      }),
+    },
+  };
 }
 
 export interface PageNeighbours {

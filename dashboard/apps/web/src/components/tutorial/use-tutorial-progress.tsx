@@ -26,6 +26,12 @@ export interface TutorialAnswer {
   at: number;
 }
 
+export interface TutorialStroke {
+  points: Array<[number, number]>;
+  color: string;
+  width: number;
+}
+
 export interface TutorialProgress {
   lastPageId: string | null;
   pages: Record<string, { readAt: number; percent: number }>;
@@ -36,11 +42,7 @@ export interface TutorialProgress {
   annotations: Record<
     string,
     {
-      strokes: Array<{
-        points: Array<[number, number]>;
-        color: string;
-        width: number;
-      }>;
+      strokes: TutorialStroke[];
       updatedAt: number;
     }
   >;
@@ -118,6 +120,7 @@ interface TutorialProgressValue {
   toggleBookmark: (pageId: string) => void;
   toggleFavorite: (blockId: string) => void;
   setNote: (blockId: string, text: string) => void;
+  setAnnotation: (blockId: string, strokes: TutorialStroke[]) => void;
   exportProgress: () => string;
 }
 
@@ -223,6 +226,21 @@ export function TutorialProgressProvider({ children }: { children: ReactNode }) 
     });
   }, []);
 
+  const setAnnotation = useCallback(
+    (blockId: string, strokes: TutorialStroke[]) => {
+      setProgress((prev) => {
+        const annotations = { ...prev.annotations };
+        if (strokes.length === 0) {
+          delete annotations[blockId];
+        } else {
+          annotations[blockId] = { strokes, updatedAt: Date.now() };
+        }
+        return { ...prev, annotations };
+      });
+    },
+    [],
+  );
+
   const exportProgress = useCallback(
     () => JSON.stringify(progress, null, 2),
     [progress],
@@ -240,6 +258,7 @@ export function TutorialProgressProvider({ children }: { children: ReactNode }) 
       toggleBookmark,
       toggleFavorite,
       setNote,
+      setAnnotation,
       exportProgress,
     }),
     [
@@ -253,6 +272,7 @@ export function TutorialProgressProvider({ children }: { children: ReactNode }) 
       toggleBookmark,
       toggleFavorite,
       setNote,
+      setAnnotation,
       exportProgress,
     ],
   );

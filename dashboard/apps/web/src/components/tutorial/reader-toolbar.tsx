@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { RotateCcw, Star } from "lucide-react";
+import { TutorialSearch } from "@/components/tutorial/search-dialog";
 import { useTutorialProgress } from "@/components/tutorial/use-tutorial-progress";
 import { cn } from "@/lib/cn";
 
@@ -81,6 +82,7 @@ export function ReaderToolbar({
         </div>
 
         <div className="flex items-center gap-1">
+          <TutorialSearch />
           <button
             type="button"
             onClick={() => toggleBookmark(pageId)}

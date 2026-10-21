@@ -93,7 +93,13 @@ async function ModulesContent({
         aria-label="模块掌握度"
       >
         {data.cards.map((card) => (
-          <ModuleCard key={card.module} data={card} />
+          <ModuleCard
+            key={card.module}
+            data={card}
+            tutorialHref={
+              card.module === "资料分析" ? "/tutorials/ziliaofenxi" : undefined
+            }
+          />
         ))}
       </section>
 

@@ -16,6 +16,7 @@ import { TipBlock } from "@/components/tutorial/blocks/tip";
 import { UnknownBlock } from "@/components/tutorial/blocks/unknown";
 import { MaterialHighlightBlock } from "@/components/tutorial/material-highlight";
 import { QuestionCard } from "@/components/tutorial/question-card";
+import { BlockNote } from "@/components/tutorial/block-note";
 
 /**
  * type → 组件（T9.4–T9.7）
@@ -59,13 +60,32 @@ function renderBlock(block: RawBlock) {
   return <UnknownBlock block={block} />;
 }
 
+const NOTE_BLOCK_TYPES = new Set([
+  "prose",
+  "section-heading",
+  "callout",
+  "tip",
+  "key-point",
+  "table",
+  "formula",
+  "flow",
+  "compare",
+  "accordion",
+  "card-grid",
+  "media",
+  "cta-panel",
+]);
+
 export function BlockRenderer({ block }: { block: RawBlock }) {
   return (
     <div
       id={`tutorial-block-${block.id}`}
       data-block-type={block.type}
-      className="scroll-mt-24"
+      className="relative scroll-mt-24"
     >
+      {NOTE_BLOCK_TYPES.has(block.type) ? (
+        <BlockNote blockId={block.id} />
+      ) : null}
       {renderBlock(block)}
     </div>
   );

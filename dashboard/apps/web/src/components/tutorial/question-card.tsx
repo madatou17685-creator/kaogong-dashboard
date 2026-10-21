@@ -9,11 +9,13 @@ import {
   ChevronDown,
   ChevronUp,
   NotebookPen,
+  Pencil,
   RotateCcw,
   Star,
   X,
 } from "lucide-react";
 import { DataTable } from "@/components/tutorial/blocks/data-table";
+import { AnnotationCanvas } from "@/components/tutorial/annotation-canvas";
 import { Figure } from "@/components/tutorial/figure";import {
   HighlightedParagraph,
   HighlightedRichText,
@@ -49,6 +51,7 @@ export function QuestionCard({ block }: { block: RawExampleRevealBlock }) {
   const [showAnalysis, setShowAnalysis] = useState(
     block.defaultShowAnalysis === true,
   );
+  const [annotating, setAnnotating] = useState(false);
 
   const options = block.options ?? [];
   const isChoice = options.length > 0;
@@ -123,9 +126,9 @@ export function QuestionCard({ block }: { block: RawExampleRevealBlock }) {
       <section
         onKeyDown={onKeyDown}
         tabIndex={-1}
-        className="rounded-card border border-line bg-surface p-4"
+        className="relative rounded-card border border-line bg-surface p-4"
       >
-        <header className="flex flex-wrap items-start justify-between gap-2">
+        <header className="relative z-20 flex flex-wrap items-start justify-between gap-2">
           <div className="min-w-0">
             <p className="text-[11px] text-subtle">
               {block.source ?? "例题"}
@@ -163,6 +166,21 @@ export function QuestionCard({ block }: { block: RawExampleRevealBlock }) {
                   aria-hidden
                 />
               ) : null}
+            </button>
+
+            <button
+              type="button"
+              onClick={() => setAnnotating((value) => !value)}
+              aria-pressed={annotating}
+              aria-label={annotating ? "退出批注" : "批注本题"}
+              className={cn(
+                "inline-flex size-7 items-center justify-center rounded-[6px]",
+                annotating
+                  ? "bg-accent/15 text-accent"
+                  : "text-subtle hover:bg-surface-2 hover:text-ink",
+              )}
+            >
+              <Pencil className="size-4" aria-hidden />
             </button>
 
             {submitted ? (
@@ -370,6 +388,12 @@ export function QuestionCard({ block }: { block: RawExampleRevealBlock }) {
             <AnalysisSupplements supplements={block.analysisSupplements} />
           </div>
         ) : null}
+
+        <AnnotationCanvas
+          blockId={block.id}
+          editing={annotating}
+          onExit={() => setAnnotating(false)}
+        />
       </section>
     </HintHighlightProvider>
   );

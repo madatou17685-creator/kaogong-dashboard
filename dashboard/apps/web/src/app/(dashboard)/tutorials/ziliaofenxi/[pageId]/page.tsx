@@ -9,12 +9,13 @@ import { ReaderShell } from "@/components/tutorial/reader-shell";
 import { ReaderToolbar } from "@/components/tutorial/reader-toolbar";
 import { RichParagraph } from "@/components/tutorial/rich-text";
 import { TutorialProgressProvider } from "@/components/tutorial/use-tutorial-progress";
-import { countQuestions, getPageNeighbours } from "@kg/tutorial";
+import { countQuestions, getPageNeighbours, resolveKeypointPaths } from "@kg/tutorial";
 import {
   formatFetchedAt,
   getTutorialIndex,
   getTutorialPage,
 } from "@/lib/tutorial";
+import { loadTutorialContext } from "@/lib/queries/tutorial-context";
 
 export const metadata: Metadata = {
   title: "资料分析（小P）· 教程 · 考公仪表盘",
@@ -95,6 +96,14 @@ export default async function TutorialPage({
   const outlinePosition =
     index.outlinePages.findIndex((entry) => entry.id === pageId) + 1;
 
+  const keypointPaths = resolveKeypointPaths(pageId);
+  const tutorialContext = loadTutorialContext(keypointPaths);
+  const overall = tutorialContext?.overall ?? null;
+  const chapterBadges = keypointPaths.flatMap((path) => {
+    const badge = tutorialContext?.byPath[path];
+    return badge && badge.n > 0 && badge.accuracy !== null ? [badge] : [];
+  });
+
   return (
     <div className="space-y-4">
       <BackLink />
@@ -126,6 +135,42 @@ export default async function TutorialPage({
             {page.blocks.length} 块 · {questions} 题 · 快照{" "}
             {formatFetchedAt(index.fetchedAt)}
           </p>
+
+          {overall ? (
+            <p
+              className="text-[11px] leading-5 text-muted"
+              title={`缺口 ${overall.gap.toFixed(1)}pt · 快照 ${new Date(overall.capturedAt).toISOString()}`}
+            >
+              <span className="text-ink">报告口径</span> · 资料分析 n=
+              <span className="tabular-nums">{overall.n}</span> ·{" "}
+              <span className="tabular-nums text-ink">
+                {overall.accuracy.toFixed(1)}%
+              </span>{" "}
+              · 目标 <span className="tabular-nums">{Math.round(overall.target)}%</span>{" "}
+              · 活跃错题{" "}
+              <span className="tabular-nums text-negative">{overall.activeWrong}</span>
+            </p>
+          ) : null}
+
+          {chapterBadges.length > 0 ? (
+            <div className="flex flex-wrap gap-1.5">
+              {chapterBadges.map((badge) => (
+                <span
+                  key={badge.path}
+                  title={`${badge.path} · 缺口 ${badge.gap?.toFixed(1) ?? "—"}pt`}
+                  className="inline-flex items-center gap-1 rounded-[4px] border border-line bg-surface-2 px-1.5 py-0.5 text-[10px] text-muted"
+                >
+                  <span className="text-ink">
+                    {badge.path.split(" > ").at(-1)}
+                  </span>
+                  <span className="tabular-nums">
+                    n={badge.n} · {badge.accuracy?.toFixed(1)}% · 目标{" "}
+                    {Math.round(badge.target ?? 0)}%
+                  </span>
+                </span>
+              ))}
+            </div>
+          ) : null}
         </header>
 
         {page.intro && page.intro.length > 0 ? (

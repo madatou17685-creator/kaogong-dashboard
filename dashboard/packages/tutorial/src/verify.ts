@@ -420,16 +420,14 @@ export function verifyTutorial(
     }
   }
   if (navProblems.length > 0) {
-    warnings.push(
-      `sectionNav 有 ${navProblems.length}/${navTotal} 项指向站方旧 block id，渲染时已跳过（不生成死链）`,
-    );
+    warnings.push(`sectionNav.targetBlockId 缺失 ${navProblems.length} 项`);
   }
   add(
     "TUT-13",
-    true,
-    navTotal === 0
-      ? "页面无 sectionNav"
-      : `${navTotal - navProblems.length}/${navTotal} 项 sectionNav.targetBlockId 存在${navProblems.length > 0 ? `（${navProblems.length} 项旧 id 跳过）` : ""}`,
+    navProblems.length === 0,
+    navProblems.length === 0
+      ? `${navTotal}/${navTotal} 项 sectionNav.targetBlockId 存在`
+      : navProblems.join("；"),
   );
 
   const ctaProblems: string[] = [];

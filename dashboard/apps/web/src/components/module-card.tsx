@@ -1,3 +1,5 @@
+import Link from "next/link";
+import { ArrowRight } from "lucide-react";
 import { cn } from "@/lib/cn";
 import { formatPercent } from "@/lib/format";
 import type { ModuleCardData } from "@/lib/queries/modules";
@@ -11,7 +13,13 @@ import type { ModuleCardData } from "@/lib/queries/modules";
  * 副行才是单场口径（最近 60 套的卷面得分率 correct / question_count），
  * 永远不能换算成缺口/分数。
  */
-export function ModuleCard({ data }: { data: ModuleCardData }) {
+export function ModuleCard({
+  data,
+  tutorialHref,
+}: {
+  data: ModuleCardData;
+  tutorialHref?: string;
+}) {
   if (!data.present) {
     return (
       <div className="rounded-card border border-line bg-surface p-4 opacity-60">
@@ -47,6 +55,17 @@ export function ModuleCard({ data }: { data: ModuleCardData }) {
           {data.roi.toFixed(4)}
         </span>
       </div>
+
+      {tutorialHref ? (
+        <Link
+          href={tutorialHref}
+          prefetch={false}
+          className="mt-2 inline-flex items-center gap-1 self-start rounded-[4px] border border-accent/30 bg-accent/10 px-1.5 py-0.5 text-[11px] text-accent hover:bg-accent/15"
+        >
+          去学
+          <ArrowRight className="size-3" aria-hidden />
+        </Link>
+      ) : null}
 
       <div className="mt-3">
         <p className="flex items-baseline gap-1 text-2xl font-semibold tabular-nums text-ink">
