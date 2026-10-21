@@ -1,0 +1,176 @@
+/**
+ * 内容计数：抓取器写 manifest、校验器复算都用这一份，避免两套口径漂移。
+ *
+ * 口径（任务书 §2 / §9.2）：
+ *  - tables 只统计 `type: "table"` 的块，题干表 stemTable 单列
+ *  - questions = example-reveal 数量
+ *  - fractions = 任意层级出现 `fraction` 的 token 数
+ *  - hintTerms = token.hintTerms 与 example-reveal.hintTerms 里的字符串总数
+ *  - images = 页面 JSON 中引用到的唯一 `assets/...` 路径数
+ */
+import type {
+  RawBlock,
+  RawPage,
+  TutorialCounts,
+} from "./raw-types.ts";
+
+export const KNOWN_BLOCK_TYPES: ReadonlySet<string> = new Set([
+  "prose",
+  "section-heading",
+  "callout",
+  "tip",
+  "key-point",
+  "table",
+  "formula",
+  "flow",
+  "compare",
+  "accordion",
+  "card-grid",
+  "media",
+  "cta-panel",
+  "material-highlight",
+  "example-reveal",
+]);
+
+export interface TutorialPageStats {
+  blocks: number;
+  questions: number;
+  tables: number;
+  stemTables: number;
+  formulas: number;
+  fractions: number;
+  hintTerms: number;
+  materialHighlights: number;
+  unknownBlocks: number;
+  imageSrcs: Set<string>;
+}
+
+export function countHintTermsIn(value: unknown): number {
+  if (Array.isArray(value)) {
+    return value.reduce((sum, item) => sum + countHintTermsIn(item), 0);
+  }
+  if (typeof value !== "object" || value === null) return 0;
+
+  let count = 0;
+  for (const [key, child] of Object.entries(value)) {
+    if (key === "hintTerms" && Array.isArray(child)) {
+      count += child.filter((term) => typeof term === "string").length;
+      continue;
+    }
+    count += countHintTermsIn(child);
+  }
+  return count;
+}
+
+export function countFractionsIn(value: unknown): number {
+  if (Array.isArray(value)) {
+    return value.reduce((sum, item) => sum + countFractionsIn(item), 0);
+  }
+  if (typeof value !== "object" || value === null) return 0;
+
+  let count = 0;
+  for (const [key, child] of Object.entries(value)) {
+    if (key === "fraction" && typeof child === "object" && child !== null) {
+      count += 1;
+    }
+    count += countFractionsIn(child);
+  }
+  return count;
+}
+
+export function collectImageSources(value: unknown): Set<string> {
+  const found = new Set<string>();
+
+  const walk = (node: unknown): void => {
+    if (Array.isArray(node)) {
+      for (const item of node) walk(item);
+      return;
+    }
+    if (typeof node !== "object" || node === null) return;
+
+    for (const [key, child] of Object.entries(node)) {
+      if (key === "src" && typeof child === "string" && child.startsWith("assets/")) {
+        found.add(child);
+      }
+      walk(child);
+    }
+  };
+
+  walk(value);
+  return found;
+}
+
+function isRecord(value: unknown): value is Record<string, unknown> {
+  return typeof value === "object" && value !== null;
+}
+
+export function collectPageStats(page: Pick<RawPage, "blocks">): TutorialPageStats {
+  const blocks = Array.isArray(page.blocks) ? page.blocks : [];
+  const stats: TutorialPageStats = {
+    blocks: blocks.length,
+    questions: 0,
+    tables: 0,
+    stemTables: 0,
+    formulas: 0,
+    fractions: countFractionsIn(page),
+    hintTerms: countHintTermsIn(page),
+    materialHighlights: 0,
+    unknownBlocks: 0,
+    imageSrcs: collectImageSources(page),
+  };
+
+  for (const block of blocks as RawBlock[]) {
+    const type = block.type;
+
+    if (!KNOWN_BLOCK_TYPES.has(type)) stats.unknownBlocks += 1;
+    if (type === "example-reveal") stats.questions += 1;
+    if (type === "table") stats.tables += 1;
+    if (type === "formula") stats.formulas += 1;
+    if (type === "material-highlight") stats.materialHighlights += 1;
+
+    if (
+      type === "example-reveal" &&
+      isRecord((block as Record<string, unknown>).stemTable)
+    ) {
+      stats.stemTables += 1;
+    }
+  }
+
+  return stats;
+}
+
+export function aggregateTutorialCounts(
+  pages: Array<Pick<RawPage, "blocks">>,
+): TutorialCounts {
+  const counts: TutorialCounts = {
+    pages: pages.length,
+    blocks: 0,
+    questions: 0,
+    tables: 0,
+    stemTables: 0,
+    formulas: 0,
+    fractions: 0,
+    hintTerms: 0,
+    images: 0,
+    materialHighlights: 0,
+    unknownBlocks: 0,
+  };
+  const assets = new Set<string>();
+
+  for (const page of pages) {
+    const stats = collectPageStats(page);
+    counts.blocks += stats.blocks;
+    counts.questions += stats.questions;
+    counts.tables += stats.tables;
+    counts.stemTables += stats.stemTables;
+    counts.formulas += stats.formulas;
+    counts.fractions += stats.fractions;
+    counts.hintTerms += stats.hintTerms;
+    counts.materialHighlights += stats.materialHighlights;
+    counts.unknownBlocks += stats.unknownBlocks;
+    for (const src of stats.imageSrcs) assets.add(src);
+  }
+
+  counts.images = assets.size;
+  return counts;
+}

@@ -2,6 +2,7 @@
 
 import {
   AlertTriangle,
+  BookOpen,
   CalendarCheck,
   FileText,
   Layers,
@@ -27,6 +28,7 @@ const NAV_ITEMS = [
   { href: "/speed", label: "速度习惯", icon: Timer },
   { href: "/errors", label: "错题", icon: AlertTriangle },
   { href: "/plan", label: "计划", icon: CalendarCheck },
+  { href: "/tutorials", label: "教程", icon: BookOpen },
   { href: "/settings", label: "设置", icon: Settings },
 ] as const;
 

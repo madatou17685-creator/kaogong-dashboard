@@ -1,0 +1,439 @@
+/**
+ * 资料分析（小P）原始 JSON 类型
+ *
+ * 原则（任务书 §4.2 / §6）：
+ *  - 原始 JSON 是唯一事实来源，不做有损归一化
+ *  - 禁止 any；未知块落到 RawUnknownBlock，由渲染器兜底
+ *  - 本文件只描述结构，不读取文件
+ */
+
+// ---------------------------------------------------------------------------
+// 富文本
+// ---------------------------------------------------------------------------
+
+export interface RawRichToken {
+  text: string;
+  /** strong / highlight / color-* / concept-* / underline-wavy / number-badge … */
+  style?: string;
+  fraction?: {
+    numerator: RawRichToken[];
+    denominator: RawRichToken[];
+  };
+  hintTerms?: string[];
+  markerId?: string;
+  markerTone?: string;
+  hideHintUnderline?: boolean;
+  disableHintLink?: boolean;
+  annotation?: string;
+  media?: RawMedia;
+}
+
+/** 一个段落 = 一串 token */
+export type RawRichParagraph = RawRichToken[];
+
+/** 多段落 = 段落数组 */
+export type RawRichParagraphs = RawRichParagraph[];
+
+// ---------------------------------------------------------------------------
+// 媒体 / 表格
+// ---------------------------------------------------------------------------
+
+export interface RawMedia {
+  src: string;
+  alt: string;
+  caption?: RawRichParagraph;
+  maxWidth?: string;
+  ratio?: string;
+  mediaType?: string;
+}
+
+export type RawTableCell = string | RawRichToken[];
+
+export interface RawTableHeaderCell {
+  content?: string | RawRichToken[];
+  colSpan?: number;
+  rowSpan?: number;
+  hidden?: boolean;
+}
+
+export type RawTableHeader = string | RawRichToken[] | RawTableHeaderCell;
+
+export interface RawTableSection {
+  title?: string;
+  rows: RawTableCell[][];
+  headerRows?: RawTableHeader[][];
+  [key: string]: unknown;
+}
+
+export interface RawTableData {
+  variant?: string;
+  title?: string;
+  intro?: RawRichParagraph;
+  columns: string[];
+  columnWidths?: string[];
+  centerColumns?: number[];
+  noWrapColumns?: number[];
+  rows: RawTableCell[][];
+  headerRows?: RawTableHeader[][];
+  sections?: RawTableSection[];
+  caption?: RawRichParagraph;
+  maxWidth?: string;
+  gridLines?: string;
+  revealIntro?: boolean;
+  [key: string]: unknown;
+}
+
+// ---------------------------------------------------------------------------
+// 块
+// ---------------------------------------------------------------------------
+
+export interface RawBlockBase {
+  id: string;
+  type: string;
+}
+
+export interface RawProseBlock extends RawBlockBase {
+  type: "prose";
+  title?: string;
+  paragraphs: RawRichParagraph[];
+}
+
+export interface RawSectionHeadingBlock extends RawBlockBase {
+  type: "section-heading";
+  title: string;
+  subtitle?: string;
+}
+
+export interface RawCalloutBlock extends RawBlockBase {
+  type: "callout";
+  variant: string;
+  title?: string;
+  content: RawRichParagraphs;
+}
+
+export interface RawTipBlock extends RawBlockBase {
+  type: "tip";
+  variant: string;
+  title?: string;
+  content: RawRichParagraphs;
+}
+
+export interface RawKeyPointItem {
+  content: RawRichParagraph;
+}
+
+export interface RawKeyPointSection {
+  title?: string;
+  points?: RawKeyPointItem[];
+  embeddedMedia?: RawMedia;
+  embeddedMediaItems?: RawMedia[];
+  [key: string]: unknown;
+}
+
+export interface RawKeyPointBlock extends RawBlockBase {
+  type: "key-point";
+  title: string;
+  revealVariant?: string;
+  showBullet?: boolean;
+  points?: RawKeyPointItem[];
+  sections?: RawKeyPointSection[];
+}
+
+export interface RawTableBlock extends RawBlockBase, RawTableData {
+  type: "table";
+}
+
+export interface RawFormulaItem {
+  label?: string;
+  formula: string;
+  note?: RawRichParagraph;
+}
+
+export interface RawFormulaBlock extends RawBlockBase {
+  type: "formula";
+  title?: string;
+  items: RawFormulaItem[];
+}
+
+export interface RawFlowStep {
+  title: string;
+  description?: string | RawRichParagraph;
+}
+
+export interface RawFlowBlock extends RawBlockBase {
+  type: "flow";
+  title: string;
+  layout?: string;
+  steps: RawFlowStep[];
+}
+
+export interface RawCompareItem {
+  content: RawRichParagraph;
+}
+
+export interface RawCompareBlock extends RawBlockBase {
+  type: "compare";
+  layout?: string;
+  title?: string;
+  leftTitle: string;
+  rightTitle: string;
+  keyPointRevealVariant?: string;
+  leftItems?: RawCompareItem[];
+  rightItems?: RawCompareItem[];
+  leftPoints?: RawCompareItem[];
+  rightPoints?: RawCompareItem[];
+  leftMedia?: RawMedia;
+  rightMedia?: RawMedia;
+}
+
+export interface RawAccordionItem {
+  title: string;
+  summary?: string;
+  content: RawRichParagraphs;
+}
+
+export interface RawAccordionBlock extends RawBlockBase {
+  type: "accordion";
+  title?: string;
+  items: RawAccordionItem[];
+}
+
+export interface RawCardGridCard {
+  id?: string;
+  title: string;
+  tone?: string;
+  points: RawRichParagraph[];
+  media?: RawMedia;
+}
+
+export interface RawCardGridBlock extends RawBlockBase {
+  type: "card-grid";
+  title?: string;
+  variant?: string;
+  columns?: number;
+  cards: RawCardGridCard[];
+}
+
+export interface RawMediaBlock extends RawBlockBase, RawMedia {
+  type: "media";
+  title?: string;
+}
+
+export interface RawCtaAction {
+  label: string;
+  targetPageId: string;
+}
+
+export interface RawCtaPanelBlock extends RawBlockBase {
+  type: "cta-panel";
+  title?: string;
+  content: RawRichParagraphs;
+  actions: RawCtaAction[];
+  embeddedMedia?: RawMedia;
+  embeddedMediaItems?: RawMedia[];
+}
+
+export interface RawMaterialParagraph {
+  id: string;
+  content: RawRichParagraph;
+}
+
+export interface RawMaterialControl {
+  id: string;
+  label: string;
+  tone: string;
+  content: RawRichParagraph;
+}
+
+export interface RawMaterialHighlightBlock extends RawBlockBase {
+  type: "material-highlight";
+  title?: string;
+  paragraphs: RawMaterialParagraph[];
+  controls: RawMaterialControl[];
+  footer?: RawRichParagraph;
+}
+
+export interface RawQuestionOption {
+  key: string;
+  text?: RawRichParagraph;
+  media?: RawMedia;
+}
+
+export interface RawAnalysisSupplement {
+  layout?: "media-left" | "media-right" | string;
+  title?: string;
+  content?: RawRichParagraph | RawRichParagraphs;
+  media?: RawMedia;
+  [key: string]: unknown;
+}
+
+export interface RawExampleRevealBlock extends RawBlockBase {
+  type: "example-reveal";
+  source?: string;
+  sourceBadgeVariant?: string;
+  title?: string;
+  isRealQuestion?: boolean;
+  wrongNotebookEligible?: boolean;
+  stem: RawRichParagraph;
+  stemTable?: RawTableData;
+  stemMedia?: RawMedia;
+  stemMediaLayout?: "above" | "below" | string;
+  options: RawQuestionOption[];
+  answer: string;
+  analysis: RawRichParagraphs;
+  analysisSupplements?: RawAnalysisSupplement[];
+  hintTerms?: Record<string, string[]>;
+  showAnalysisToggle?: boolean;
+  defaultShowAnalysis?: boolean;
+}
+
+/** 未知块：保留原始字段，渲染器用 <details> 兜底 */
+export interface RawUnknownBlock extends RawBlockBase {
+  [key: string]: unknown;
+}
+
+export type RawBlock =
+  | RawProseBlock
+  | RawSectionHeadingBlock
+  | RawCalloutBlock
+  | RawTipBlock
+  | RawKeyPointBlock
+  | RawTableBlock
+  | RawFormulaBlock
+  | RawFlowBlock
+  | RawCompareBlock
+  | RawAccordionBlock
+  | RawCardGridBlock
+  | RawMediaBlock
+  | RawCtaPanelBlock
+  | RawMaterialHighlightBlock
+  | RawExampleRevealBlock
+  | RawUnknownBlock;
+
+/** 15 种已知块（不含未知兜底） */
+export type RawKnownBlock = Exclude<RawBlock, RawUnknownBlock>;
+
+/**
+ * 类型守卫：未知块的 type 是 string，会把普通 `block.type === "x"` 的收窄打断，
+ * 统一用这个函数收窄，避免在渲染器里写 as。
+ */
+export function isBlockOfType<T extends RawKnownBlock["type"]>(
+  block: RawBlock,
+  type: T,
+): block is Extract<RawKnownBlock, { type: T }> {
+  return block.type === type;
+}
+
+// ---------------------------------------------------------------------------
+// 目录 / 页面
+// ---------------------------------------------------------------------------
+
+export interface RawTutorialMeta {
+  id: number;
+  tutorialKey: string;
+  title: string;
+  subtitle: string | null;
+  description: string | null;
+  coverUrl?: string | null;
+  categoryCode?: string;
+  accessMode: string;
+}
+
+export interface RawOutlinePage {
+  id: string;
+  nodeId: string;
+  title: string;
+  accessLevel: string;
+  accessible: boolean;
+}
+
+export interface RawTocNode {
+  id: string;
+  title: string;
+  level: number;
+  pageId?: string;
+  accessLevel?: string;
+  accessible?: boolean;
+  children?: RawTocNode[];
+}
+
+export interface RawOutline {
+  tutorial: RawTutorialMeta;
+  product?: {
+    id?: number;
+    productCode: string;
+    title?: string;
+    priceCent: number;
+    currency: string;
+    entitlementType?: string;
+  } | null;
+  unlocked: boolean;
+  defaultPageId: string;
+  toc: RawTocNode[];
+  pages: RawOutlinePage[];
+}
+
+export interface RawSectionNavItem {
+  id: string;
+  label: string;
+  targetBlockId: string;
+}
+
+export interface RawPage {
+  id: string;
+  nodeId: string;
+  title: string;
+  subtitle?: string;
+  accessLevel?: string;
+  accessible?: boolean;
+  intro?: RawRichParagraph;
+  renderProfile?: {
+    maxHighlightTokens?: number;
+    maxAccentTokens?: number;
+  };
+  sectionNav?: {
+    title?: string;
+    items: RawSectionNavItem[];
+  };
+  blocks: RawBlock[];
+}
+
+// ---------------------------------------------------------------------------
+// Manifest（抓取器产出）
+// ---------------------------------------------------------------------------
+
+export interface TutorialCounts {
+  pages: number;
+  blocks: number;
+  questions: number;
+  tables: number;
+  stemTables: number;
+  formulas: number;
+  fractions: number;
+  hintTerms: number;
+  images: number;
+  materialHighlights: number;
+  unknownBlocks: number;
+}
+
+export interface TutorialMissingAsset {
+  pageId: string;
+  src: string;
+  reason: string;
+}
+
+export interface TutorialManifest {
+  source: string;
+  tutorialKey: string;
+  fetchedAt: string;
+  outlinePageCount?: number;
+  importedPageCount?: number;
+  pages?: string[];
+  counts: TutorialCounts;
+  missingAssets: TutorialMissingAsset[];
+  hashes: {
+    outline: string;
+    pages: string;
+    assets: string;
+  };
+}
