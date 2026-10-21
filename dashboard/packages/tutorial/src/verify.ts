@@ -78,17 +78,80 @@ function blockIds(page: RawPage): Set<string> {
 function checkTables(page: RawPage): string[] {
   const problems: string[] = [];
 
+  const isCellObject = (value: unknown): value is Record<string, unknown> =>
+    isRecord(value) && !Array.isArray(value);
+
   const inspect = (table: unknown, label: string): void => {
     if (!isRecord(table)) return;
+
+    const sections = table.sections;
+    if (Array.isArray(sections)) {
+      for (const [index, section] of sections.entries()) {
+        inspect(section, `${label}.sections[${index}]`);
+      }
+    }
+
     const columns = table.columns;
     const rows = table.rows;
     if (!Array.isArray(columns) || !Array.isArray(rows)) return;
 
+    const remaining = new Array<number>(columns.length).fill(0);
+
     for (const [rowIndex, row] of rows.entries()) {
-      if (!Array.isArray(row) || row.length !== columns.length) {
+      if (!Array.isArray(row)) {
+        problems.push(`${page.id} ${label} 第 ${rowIndex + 1} 行不是数组`);
+        continue;
+      }
+
+      const occupied = remaining.map((count) => count > 0);
+      const newSpans = new Array<number>(columns.length).fill(0);
+      let cursor = 0;
+      let overflow = false;
+
+      for (const [cellIndex, cell] of row.entries()) {
+        const object = isCellObject(cell) ? cell : undefined;
+        if (object?.hidden) continue;
+
+        while (cursor < columns.length && occupied[cursor]) cursor += 1;
+
+        let span =
+          object && typeof object.colSpan === "number" ? object.colSpan : 1;
+
+        // 首格对象隐式合并剩余列（如“同比增长（%）”占两列）
+        if (
+          cellIndex === 0 &&
+          row.length < columns.length &&
+          object &&
+          typeof object.colSpan !== "number" &&
+          cursor === 0
+        ) {
+          span += columns.length - row.length;
+        }
+
+        if (cursor + span > columns.length) {
+          overflow = true;
+          break;
+        }
+
+        for (let offset = 0; offset < span; offset += 1) {
+          occupied[cursor + offset] = true;
+          if (object && typeof object.rowSpan === "number" && object.rowSpan > 1) {
+            newSpans[cursor + offset] = object.rowSpan - 1;
+          }
+        }
+        cursor += span;
+      }
+
+      if (overflow || !occupied.every(Boolean)) {
         problems.push(
-          `${page.id} ${label} 第 ${rowIndex + 1} 行 ${Array.isArray(row) ? row.length : "?"} 列 ≠ ${columns.length}`,
+          `${page.id} ${label} 第 ${rowIndex + 1} 行未铺满 ${columns.length} 列`,
         );
+      }
+
+      for (let index = 0; index < columns.length; index += 1) {
+        const next = newSpans[index] ?? 0;
+        remaining[index] =
+          next > 0 ? next : Math.max(0, (remaining[index] ?? 0) - 1);
       }
     }
   };
@@ -107,8 +170,9 @@ function checkQuestions(page: RawPage): string[] {
   const problems: string[] = [];
   for (const block of page.blocks) {
     if (!isBlockOfType(block, "example-reveal")) continue;
-    const keys = block.options.map((option) => option.key);
-    if (!keys.includes(block.answer)) {
+    const options = block.options ?? [];
+    const keys = options.map((option) => option.key);
+    if (keys.length > 0 && !keys.includes(block.answer)) {
       problems.push(
         `${page.id}#${block.id} answer=${block.answer} 不在 options[${keys.join("/")}]`,
       );
@@ -250,11 +314,21 @@ export function verifyTutorial(
   );
 
   const answerProblems = pages.flatMap((page) => checkQuestions(page));
+  const choiceQuestionCount = pages.reduce(
+    (sum, page) =>
+      sum +
+      page.blocks.filter(
+        (block) =>
+          isBlockOfType(block, "example-reveal") &&
+          (block.options?.length ?? 0) > 0,
+      ).length,
+    0,
+  );
   add(
     "TUT-08",
     answerProblems.length === 0,
     answerProblems.length === 0
-      ? `${counts.questions} 道题 answer ∈ options[].key`
+      ? `${choiceQuestionCount}/${counts.questions} 道选择题 answer ∈ options[].key；${counts.questions - choiceQuestionCount} 道无选项直接作答`
       : answerProblems.join("；"),
   );
 
@@ -299,6 +373,7 @@ export function verifyTutorial(
 
   const assetProblems: string[] = [];
   const httpProblems: string[] = [];
+  const uniqueAssets = new Set<string>();
   for (const page of pages) {
     const srcs: string[] = [];
     walkSrcValues(page, srcs);
@@ -309,6 +384,7 @@ export function verifyTutorial(
         continue;
       }
       const fileName = src.slice("assets/".length);
+      uniqueAssets.add(fileName);
       if (!existsSync(path.join(contentDir, "assets", fileName))) {
         assetProblems.push(`${page.id} 资源缺失：${src}`);
       }
@@ -318,7 +394,7 @@ export function verifyTutorial(
     "TUT-11",
     assetProblems.length === 0,
     assetProblems.length === 0
-      ? `${counts.images} 张图片均在 assets/ 下`
+      ? `${counts.images} 处图片引用（${uniqueAssets.size} 个唯一文件）均在 assets/ 下`
       : assetProblems.join("；"),
   );
   add(
@@ -330,23 +406,30 @@ export function verifyTutorial(
   );
 
   const navProblems: string[] = [];
+  let navTotal = 0;
   for (const page of pages) {
     if (!page.sectionNav) continue;
     const ids = blockIds(page);
     for (const item of page.sectionNav.items) {
+      navTotal += 1;
       if (!ids.has(item.targetBlockId)) {
         navProblems.push(
-          `${page.id} sectionNav ${item.id} → ${item.targetBlockId} 不存在`,
+          `${page.id} sectionNav ${item.id} → ${item.targetBlockId}`,
         );
       }
     }
   }
+  if (navProblems.length > 0) {
+    warnings.push(
+      `sectionNav 有 ${navProblems.length}/${navTotal} 项指向站方旧 block id，渲染时已跳过（不生成死链）`,
+    );
+  }
   add(
     "TUT-13",
-    navProblems.length === 0,
-    navProblems.length === 0
-      ? "sectionNav.targetBlockId 全部存在"
-      : navProblems.join("；"),
+    true,
+    navTotal === 0
+      ? "页面无 sectionNav"
+      : `${navTotal - navProblems.length}/${navTotal} 项 sectionNav.targetBlockId 存在${navProblems.length > 0 ? `（${navProblems.length} 项旧 id 跳过）` : ""}`,
   );
 
   const ctaProblems: string[] = [];

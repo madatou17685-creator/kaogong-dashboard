@@ -6,7 +6,9 @@ import { ArrowLeft } from "lucide-react";
 import { EmptyState } from "@/components/states";
 import { BlockRenderer } from "@/components/tutorial/block-renderer";
 import { ReaderShell } from "@/components/tutorial/reader-shell";
+import { ReaderToolbar } from "@/components/tutorial/reader-toolbar";
 import { RichParagraph } from "@/components/tutorial/rich-text";
+import { TutorialProgressProvider } from "@/components/tutorial/use-tutorial-progress";
 import { countQuestions, getPageNeighbours } from "@kg/tutorial";
 import {
   formatFetchedAt,
@@ -86,6 +88,9 @@ export default async function TutorialPage({
   if (!page) return <MissingPage pageId={pageId} />;
 
   const questions = countQuestions(page);
+  const questionBlockIds = page.blocks
+    .filter((block) => block.type === "example-reveal")
+    .map((block) => block.id);
   const { prev, next } = getPageNeighbours(index, pageId);
   const outlinePosition =
     index.outlinePages.findIndex((entry) => entry.id === pageId) + 1;
@@ -94,13 +99,20 @@ export default async function TutorialPage({
     <div className="space-y-4">
       <BackLink />
 
-      <ReaderShell
-        index={index}
-        currentPageId={pageId}
-        prev={prev}
-        next={next}
-      >
-        <header className="space-y-2">
+      <TutorialProgressProvider>
+        <ReaderShell
+          index={index}
+          currentPageId={pageId}
+          prev={prev}
+          next={next}
+        >
+          <ReaderToolbar
+            pageId={pageId}
+            questionBlockIds={questionBlockIds}
+            totalPages={index.totalOutlinePages}
+          />
+
+          <header className="space-y-2">
           <p className="text-[11px] text-subtle">
             资料分析（小P） · 第 {outlinePosition} / {index.totalOutlinePages} 页
           </p>
@@ -122,25 +134,32 @@ export default async function TutorialPage({
           </div>
         ) : null}
 
-        {page.sectionNav && page.sectionNav.items.length > 0 ? (
-          <nav
-            aria-label={page.sectionNav.title ?? "本页导航"}
-            className="flex flex-wrap items-center gap-x-3 gap-y-1 border-y border-line py-2 text-[11px]"
-          >
-            <span className="text-subtle">
-              {page.sectionNav.title ?? "本页导航"}
-            </span>
-            {page.sectionNav.items.map((item) => (
-              <a
-                key={item.id}
-                href={`#tutorial-block-${item.targetBlockId}`}
-                className="text-muted underline decoration-line underline-offset-4 hover:text-accent"
-              >
-                {item.label}
-              </a>
-            ))}
-          </nav>
-        ) : null}
+        {(() => {
+          const blockIds = new Set(page.blocks.map((block) => block.id));
+          const navItems = (page.sectionNav?.items ?? []).filter((item) =>
+            blockIds.has(item.targetBlockId),
+          );
+          if (navItems.length === 0) return null;
+          return (
+            <nav
+              aria-label={page.sectionNav?.title ?? "本页导航"}
+              className="flex flex-wrap items-center gap-x-3 gap-y-1 border-y border-line py-2 text-[11px]"
+            >
+              <span className="text-subtle">
+                {page.sectionNav?.title ?? "本页导航"}
+              </span>
+              {navItems.map((item) => (
+                <a
+                  key={item.id}
+                  href={`#tutorial-block-${item.targetBlockId}`}
+                  className="text-muted underline decoration-line underline-offset-4 hover:text-accent"
+                >
+                  {item.label}
+                </a>
+              ))}
+            </nav>
+          );
+        })()}
 
         {page.blocks.map((block) => (
           <BlockRenderer key={block.id} block={block} />
@@ -149,7 +168,8 @@ export default async function TutorialPage({
         <footer className="border-t border-line pt-3 text-[11px] leading-5 text-subtle">
           内容来源：上岸啦公考学习平台「资料分析（小P）」，仅供个人学习使用。
         </footer>
-      </ReaderShell>
+        </ReaderShell>
+      </TutorialProgressProvider>
     </div>
   );
 }

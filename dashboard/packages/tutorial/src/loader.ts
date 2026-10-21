@@ -32,8 +32,6 @@ export const DEFAULT_CONTENT_DIR = path.join(
   "ziliaofenxi",
 );
 
-export const ASSET_ROUTE_BASE = "/tutorials/ziliaofenxi/assets";
-
 export interface TutorialIndexPage {
   id: string;
   title: string;
@@ -166,14 +164,6 @@ export function getPageNeighbours(
         ? (index.pages[position + 1] ?? null)
         : null,
   };
-}
-
-/** `assets/{sha}.{ext}` → `/tutorials/ziliaofenxi/assets/{sha}.{ext}` */
-export function toAssetUrl(src: string): string {
-  if (src.startsWith("assets/")) {
-    return `${ASSET_ROUTE_BASE}/${src.slice("assets/".length)}`;
-  }
-  return src;
 }
 
 export function isKnownBlockType(type: string): boolean {

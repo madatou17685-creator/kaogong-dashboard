@@ -14,29 +14,17 @@ import { ProseBlock } from "@/components/tutorial/blocks/prose";
 import { SectionHeadingBlock } from "@/components/tutorial/blocks/section-heading";
 import { TipBlock } from "@/components/tutorial/blocks/tip";
 import { UnknownBlock } from "@/components/tutorial/blocks/unknown";
+import { MaterialHighlightBlock } from "@/components/tutorial/material-highlight";
+import { QuestionCard } from "@/components/tutorial/question-card";
 
 /**
- * type → 组件（T9.4 / T9.5）
+ * type → 组件（T9.4–T9.7）
  *
- * 本轮已实现 11 个简单块 + table + formula；
- * example-reveal（T9.6）与 material-highlight（T9.7）先用紧凑占位。
- * 未支持的块走 <details> 原始 JSON，不白屏。
+ * 15 种块全部有落点：
+ *  - 11 个简单块 + table + formula 是 RSC
+ *  - example-reveal / material-highlight 是客户端小岛
+ *  - 未知块走 <details> 原始 JSON
  */
-function PendingBlock({
-  block,
-  label,
-}: {
-  block: RawBlock;
-  label: string;
-}) {
-  return (
-    <section className="flex flex-wrap items-baseline justify-between gap-2 rounded-card border border-dashed border-line bg-surface px-4 py-3">
-      <p className="text-xs text-muted">{label}</p>
-      <p className="truncate text-[11px] text-subtle">{block.id}</p>
-    </section>
-  );
-}
-
 function renderBlock(block: RawBlock) {
   if (isBlockOfType(block, "prose")) return <ProseBlock block={block} />;
   if (isBlockOfType(block, "section-heading")) {
@@ -61,12 +49,11 @@ function renderBlock(block: RawBlock) {
   if (isBlockOfType(block, "cta-panel")) {
     return <CtaPanelBlock block={block} />;
   }
-
   if (isBlockOfType(block, "example-reveal")) {
-    return <PendingBlock block={block} label="例题块（T9.6 接入）" />;
+    return <QuestionCard block={block} />;
   }
   if (isBlockOfType(block, "material-highlight")) {
-    return <PendingBlock block={block} label="材料定位（T9.7 接入）" />;
+    return <MaterialHighlightBlock block={block} />;
   }
 
   return <UnknownBlock block={block} />;

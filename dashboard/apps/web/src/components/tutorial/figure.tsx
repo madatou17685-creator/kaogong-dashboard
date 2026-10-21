@@ -1,5 +1,5 @@
 import type { RawMedia } from "@kg/tutorial";
-import { toAssetUrl } from "@kg/tutorial";
+import { toAssetUrl } from "@kg/tutorial/asset-url";
 import { RichText } from "@/components/tutorial/rich-text";
 import { cn } from "@/lib/cn";
 
@@ -30,9 +30,13 @@ export function Figure({
           className="mx-auto block h-auto max-w-full"
         />
       </div>
-      {media.caption && media.caption.length > 0 ? (
+      {media.caption ? (
         <figcaption className="mt-2 text-center text-[11px] leading-5 text-muted">
-          <RichText tokens={media.caption} />
+          {typeof media.caption === "string" ? (
+            media.caption
+          ) : (
+            <RichText tokens={media.caption} />
+          )}
         </figcaption>
       ) : null}
     </figure>

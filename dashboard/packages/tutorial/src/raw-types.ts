@@ -41,13 +41,21 @@ export type RawRichParagraphs = RawRichParagraph[];
 export interface RawMedia {
   src: string;
   alt: string;
-  caption?: RawRichParagraph;
+  caption?: string | RawRichParagraph;
   maxWidth?: string;
   ratio?: string;
   mediaType?: string;
 }
 
-export type RawTableCell = string | RawRichToken[];
+export interface RawTableCellObject {
+  content?: string | RawRichToken[];
+  colSpan?: number;
+  rowSpan?: number;
+  noWrap?: boolean;
+  hidden?: boolean;
+}
+
+export type RawTableCell = string | RawRichToken[] | RawTableCellObject;
 
 export interface RawTableHeaderCell {
   content?: string | RawRichToken[];
@@ -59,24 +67,31 @@ export interface RawTableHeaderCell {
 export type RawTableHeader = string | RawRichToken[] | RawTableHeaderCell;
 
 export interface RawTableSection {
-  title?: string;
-  rows: RawTableCell[][];
+  title?: string | RawRichParagraph;
+  intro?: string | RawRichParagraphs;
+  gridLines?: string;
+  columns?: string[];
+  columnWidths?: string[];
+  centerColumns?: number[];
+  noWrapColumns?: number[];
+  rows?: RawTableCell[][];
   headerRows?: RawTableHeader[][];
+  caption?: string | RawRichParagraph;
   [key: string]: unknown;
 }
 
 export interface RawTableData {
   variant?: string;
-  title?: string;
-  intro?: RawRichParagraph;
-  columns: string[];
+  title?: string | RawRichParagraph;
+  intro?: string | RawRichParagraphs;
+  columns?: string[];
   columnWidths?: string[];
   centerColumns?: number[];
   noWrapColumns?: number[];
-  rows: RawTableCell[][];
+  rows?: RawTableCell[][];
   headerRows?: RawTableHeader[][];
   sections?: RawTableSection[];
-  caption?: RawRichParagraph;
+  caption?: string | RawRichParagraph;
   maxWidth?: string;
   gridLines?: string;
   revealIntro?: boolean;
@@ -255,15 +270,27 @@ export interface RawMaterialHighlightBlock extends RawBlockBase {
 
 export interface RawQuestionOption {
   key: string;
-  text?: RawRichParagraph;
+  text?: string | RawRichParagraph;
   media?: RawMedia;
 }
 
 export interface RawAnalysisSupplement {
+  id?: string;
+  insertAfterLine?: number;
   layout?: "media-left" | "media-right" | string;
-  title?: string;
+  title?: string | RawRichParagraph;
+  /** 实际站方字段：补充说明按行给出 */
+  lines?: RawRichParagraph[];
   content?: RawRichParagraph | RawRichParagraphs;
   media?: RawMedia;
+  embeddedMedia?: RawMedia;
+  [key: string]: unknown;
+}
+
+/** example-reveal 顶层 hintTerms 的实际结构（stem / options） */
+export interface RawQuestionHintTerms {
+  stem?: string[];
+  options?: Array<{ key: string; terms: string[] }>;
   [key: string]: unknown;
 }
 
@@ -274,15 +301,15 @@ export interface RawExampleRevealBlock extends RawBlockBase {
   title?: string;
   isRealQuestion?: boolean;
   wrongNotebookEligible?: boolean;
-  stem: RawRichParagraph;
+  stem: string | RawRichParagraph;
   stemTable?: RawTableData;
   stemMedia?: RawMedia;
   stemMediaLayout?: "above" | "below" | string;
-  options: RawQuestionOption[];
+  options?: RawQuestionOption[];
   answer: string;
   analysis: RawRichParagraphs;
   analysisSupplements?: RawAnalysisSupplement[];
-  hintTerms?: Record<string, string[]>;
+  hintTerms?: RawQuestionHintTerms;
   showAnalysisToggle?: boolean;
   defaultShowAnalysis?: boolean;
 }

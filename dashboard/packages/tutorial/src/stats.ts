@@ -6,7 +6,8 @@
  *  - questions = example-reveal 数量
  *  - fractions = 任意层级出现 `fraction` 的 token 数
  *  - hintTerms = token.hintTerms 与 example-reveal.hintTerms 里的字符串总数
- *  - images = 页面 JSON 中引用到的唯一 `assets/...` 路径数
+ *  - images = 页面 JSON 中 `assets/...` 的引用数（同一图片被多题复用计多次；
+ *    磁盘上按 sha256 去重后的唯一文件数可能更少）
  */
 import type {
   RawBlock,
@@ -42,6 +43,9 @@ export interface TutorialPageStats {
   hintTerms: number;
   materialHighlights: number;
   unknownBlocks: number;
+  /** 页面内图片引用数（同一图片被两题复用时计 2 次） */
+  imageRefs: number;
+  /** 页面内图片唯一文件集合 */
   imageSrcs: Set<string>;
 }
 
@@ -78,8 +82,8 @@ export function countFractionsIn(value: unknown): number {
   return count;
 }
 
-export function collectImageSources(value: unknown): Set<string> {
-  const found = new Set<string>();
+export function collectImageRefs(value: unknown): string[] {
+  const refs: string[] = [];
 
   const walk = (node: unknown): void => {
     if (Array.isArray(node)) {
@@ -90,14 +94,18 @@ export function collectImageSources(value: unknown): Set<string> {
 
     for (const [key, child] of Object.entries(node)) {
       if (key === "src" && typeof child === "string" && child.startsWith("assets/")) {
-        found.add(child);
+        refs.push(child);
       }
       walk(child);
     }
   };
 
   walk(value);
-  return found;
+  return refs;
+}
+
+export function collectImageSources(value: unknown): Set<string> {
+  return new Set(collectImageRefs(value));
 }
 
 function isRecord(value: unknown): value is Record<string, unknown> {
@@ -116,6 +124,7 @@ export function collectPageStats(page: Pick<RawPage, "blocks">): TutorialPageSta
     hintTerms: countHintTermsIn(page),
     materialHighlights: 0,
     unknownBlocks: 0,
+    imageRefs: collectImageRefs(page).length,
     imageSrcs: collectImageSources(page),
   };
 
@@ -155,7 +164,6 @@ export function aggregateTutorialCounts(
     materialHighlights: 0,
     unknownBlocks: 0,
   };
-  const assets = new Set<string>();
 
   for (const page of pages) {
     const stats = collectPageStats(page);
@@ -168,9 +176,8 @@ export function aggregateTutorialCounts(
     counts.hintTerms += stats.hintTerms;
     counts.materialHighlights += stats.materialHighlights;
     counts.unknownBlocks += stats.unknownBlocks;
-    for (const src of stats.imageSrcs) assets.add(src);
+    counts.images += stats.imageRefs;
   }
 
-  counts.images = assets.size;
   return counts;
 }

@@ -1,0 +1,376 @@
+"use client";
+
+import { useState, type KeyboardEvent } from "react";
+import type { RawExampleRevealBlock } from "@kg/tutorial";
+import { toAssetUrl } from "@kg/tutorial/asset-url";
+import {
+  Ban,
+  Check,
+  ChevronDown,
+  ChevronUp,
+  NotebookPen,
+  RotateCcw,
+  Star,
+  X,
+} from "lucide-react";
+import { DataTable } from "@/components/tutorial/blocks/data-table";
+import { Figure } from "@/components/tutorial/figure";import {
+  HighlightedParagraph,
+  HighlightedRichText,
+  HintHighlightProvider,
+} from "@/components/tutorial/hint-highlight-context";
+import { useTutorialProgress } from "@/components/tutorial/use-tutorial-progress";
+import { AnalysisSupplements } from "@/components/tutorial/analysis-supplements";
+import { cn } from "@/lib/cn";
+
+/**
+ * 例题卡（T9.6）
+ *
+ * - 题干 / 题干表 / 题干图 / 文字或图片选项 / 提交 / 解析 / 重做
+ * - 每题独立；答案写 localStorage（通过 TutorialProgressProvider）
+ * - hintTerms 联动：整道题共用一个 Provider
+ * - 收藏 / 块级笔记 / 排除一个错误选项；本轮为本地状态
+ */
+export function QuestionCard({ block }: { block: RawExampleRevealBlock }) {
+  const {
+    ready,
+    progress,
+    setAnswer,
+    clearAnswer,
+    toggleFavorite,
+    setNote,
+  } = useTutorialProgress();
+
+  const saved = progress.answers[block.id];
+  const [pendingChoice, setPendingChoice] = useState<string | null>(null);
+  const [excludedKey, setExcludedKey] = useState<string | null>(null);
+  const [noteOpen, setNoteOpen] = useState(false);
+  const [noteDraft, setNoteDraft] = useState("");
+  const [showAnalysis, setShowAnalysis] = useState(
+    block.defaultShowAnalysis === true,
+  );
+
+  const options = block.options ?? [];
+  const isChoice = options.length > 0;
+  const chosen = saved?.choice ?? pendingChoice;
+  const submitted = Boolean(saved);
+  const correct = saved?.correct ?? false;
+  const hasNote = Boolean(progress.notes[block.id]?.text);
+  const favorite = progress.favorites.includes(block.id);
+  const canToggleAnalysis = block.showAnalysisToggle !== false;
+
+  const optionKeys = options.map((option) => option.key);
+
+  const choose = (key: string) => {
+    if (submitted || !isChoice) return;
+    if (excludedKey === key) return;
+    setPendingChoice(key);
+  };
+
+  const submit = () => {
+    if (submitted || !isChoice || !chosen) return;
+    setAnswer(block.id, {
+      choice: chosen,
+      correct: chosen === block.answer,
+      at: Date.now(),
+    });
+    setShowAnalysis(true);
+  };
+
+  const redo = () => {
+    clearAnswer(block.id);
+    setPendingChoice(null);
+    setExcludedKey(null);
+    setShowAnalysis(block.defaultShowAnalysis === true);
+  };
+
+  const openNote = () => {
+    setNoteDraft(progress.notes[block.id]?.text ?? "");
+    setNoteOpen(true);
+  };
+
+  const optionClass = (key: string): string => {
+    if (submitted) {
+      if (key === block.answer) {
+        return "border-positive/50 bg-positive/10";
+      }
+      if (key === chosen) {
+        return "border-negative/50 bg-negative/10";
+      }
+      return "border-line bg-surface opacity-70";
+    }
+    if (excludedKey === key) {
+      return "border-line bg-surface opacity-40";
+    }
+    if (key === chosen) {
+      return "border-accent/60 bg-accent/10";
+    }
+    return "border-line bg-surface hover:border-accent/40 hover:bg-surface-2";
+  };
+
+  const onKeyDown = (event: KeyboardEvent<HTMLElement>) => {
+    if (submitted) return;
+    const target = event.target as HTMLElement;
+    if (target.tagName === "INPUT" || target.tagName === "TEXTAREA") return;
+    const key = event.key.toUpperCase();
+    if (!optionKeys.includes(key)) return;
+    event.preventDefault();
+    choose(key);
+  };
+
+  return (
+    <HintHighlightProvider>
+      <section
+        onKeyDown={onKeyDown}
+        tabIndex={-1}
+        className="rounded-card border border-line bg-surface p-4"
+      >
+        <header className="flex flex-wrap items-start justify-between gap-2">
+          <div className="min-w-0">
+            <p className="text-[11px] text-subtle">
+              {block.source ?? "例题"}
+              {block.isRealQuestion ? " · 真题" : ""}
+            </p>
+            {block.title ? (
+              <p className="mt-0.5 text-xs text-muted">{block.title}</p>
+            ) : null}
+          </div>
+
+          <div className="flex shrink-0 items-center gap-1">
+            <button
+              type="button"
+              onClick={() => toggleFavorite(block.id)}
+              aria-pressed={favorite}
+              aria-label={favorite ? "取消收藏" : "收藏本题"}
+              className="inline-flex size-7 items-center justify-center rounded-[6px] text-subtle hover:bg-surface-2 hover:text-ink"
+            >
+              <Star
+                className={cn("size-4", favorite ? "fill-warning text-warning" : "")}
+                aria-hidden
+              />
+            </button>
+
+            <button
+              type="button"
+              onClick={openNote}
+              aria-label="本题笔记"
+              className="relative inline-flex size-7 items-center justify-center rounded-[6px] text-subtle hover:bg-surface-2 hover:text-ink"
+            >
+              <NotebookPen className="size-4" aria-hidden />
+              {hasNote ? (
+                <span
+                  className="absolute right-1 top-1 size-1.5 rounded-full bg-accent"
+                  aria-hidden
+                />
+              ) : null}
+            </button>
+
+            {submitted ? (
+              <button
+                type="button"
+                onClick={redo}
+                className="inline-flex items-center gap-1 rounded-[6px] border border-line px-2 py-1 text-[11px] text-muted hover:bg-surface-2 hover:text-ink"
+              >
+                <RotateCcw className="size-3" aria-hidden />
+                重做
+              </button>
+            ) : null}
+          </div>
+        </header>
+
+        {noteOpen ? (
+          <div className="mt-2 rounded-[6px] border border-line bg-surface-2 p-2">
+            <textarea
+              value={noteDraft}
+              onChange={(event) => setNoteDraft(event.target.value)}
+              rows={4}
+              aria-label="本题笔记"
+              placeholder="写下这道题的思路、易错点…"
+              className="w-full resize-y rounded-[4px] border border-line bg-canvas px-2 py-1.5 text-[13px] leading-6 text-ink placeholder:text-subtle"
+            />
+            <div className="mt-1.5 flex justify-end gap-2">
+              <button
+                type="button"
+                onClick={() => setNoteOpen(false)}
+                className="rounded-[4px] px-2 py-1 text-[11px] text-muted hover:text-ink"
+              >
+                取消
+              </button>
+              <button
+                type="button"
+                onClick={() => {
+                  setNote(block.id, noteDraft);
+                  setNoteOpen(false);
+                }}
+                className="rounded-[4px] border border-accent/30 bg-accent/10 px-2 py-1 text-[11px] text-accent"
+              >
+                保存笔记
+              </button>
+            </div>
+          </div>
+        ) : null}
+
+        <div className="mt-3 space-y-3">
+          {block.stemMedia && block.stemMediaLayout === "above" ? (
+            <Figure media={block.stemMedia} />
+          ) : null}
+
+          <div className="text-[15px] leading-[1.9] text-ink">
+            <HighlightedRichText tokens={block.stem} />
+          </div>
+
+          {block.stemTable ? (
+            <DataTable
+              table={block.stemTable}
+              renderText={(tokens) => <HighlightedRichText tokens={tokens} />}
+            />
+          ) : null}
+
+          {block.stemMedia && block.stemMediaLayout !== "above" ? (
+            <Figure media={block.stemMedia} />
+          ) : null}
+        </div>
+
+        <div className="mt-3 grid gap-2">
+          {options.map((option) => {
+            return (
+              <div key={option.key} className="flex items-stretch gap-1.5">
+                <div
+                  onClick={(event) => {
+                    if ((event.target as HTMLElement).closest("button")) return;
+                    choose(option.key);
+                  }}
+                  className={cn(
+                    "flex min-w-0 flex-1 gap-2 rounded-card border px-2.5 py-2 text-left transition-colors",
+                    optionClass(option.key),
+                    submitted ? "cursor-default" : "cursor-pointer",
+                  )}
+                >
+                  <button
+                    type="button"
+                    onClick={() => choose(option.key)}
+                    disabled={submitted || excludedKey === option.key}
+                    aria-pressed={chosen === option.key}
+                    aria-label={`选择选项 ${option.key}`}
+                    className={cn(
+                      "mt-0.5 inline-flex size-5 shrink-0 items-center justify-center rounded-[4px] border border-line bg-surface-2 text-[11px] font-medium tabular-nums disabled:cursor-default",
+                      chosen === option.key ? "text-accent" : "text-muted",
+                    )}
+                  >
+                    {option.key}
+                  </button>
+                  <span className="min-w-0 flex-1 text-[13.5px] leading-[1.8] text-ink">
+                    {option.text && option.text.length > 0 ? (
+                      <HighlightedRichText tokens={option.text} />
+                    ) : null}
+                    {option.media ? (
+                      <span className="mt-1 block max-w-full rounded-xl border border-line bg-[#F8FAFC] p-1.5">
+                        <img
+                          src={toAssetUrl(option.media.src)}
+                          alt={option.media.alt}
+                          loading="lazy"
+                          decoding="async"
+                          className="mx-auto block h-auto max-w-full"
+                          style={
+                            option.media.maxWidth
+                              ? { maxWidth: option.media.maxWidth }
+                              : undefined
+                          }
+                        />
+                      </span>
+                    ) : null}
+                  </span>
+                  {submitted && option.key === block.answer ? (
+                    <Check className="mt-0.5 size-4 shrink-0 text-positive" aria-hidden />
+                  ) : null}
+                  {submitted && option.key === chosen && option.key !== block.answer ? (
+                    <X className="mt-0.5 size-4 shrink-0 text-negative" aria-hidden />
+                  ) : null}
+                </div>
+
+                {!submitted ? (
+                  <button
+                    type="button"
+                    onClick={() =>
+                      setExcludedKey((current) =>
+                        current === option.key ? null : option.key,
+                      )
+                    }
+                    aria-pressed={excludedKey === option.key}
+                    aria-label={`排除选项 ${option.key}`}
+                    title={excludedKey === option.key ? "取消排除" : "排除此选项"}
+                    className={cn(
+                      "inline-flex w-7 shrink-0 items-center justify-center rounded-[6px] border text-subtle",
+                      excludedKey === option.key
+                        ? "border-negative/40 bg-negative/10 text-negative"
+                        : "border-line hover:bg-surface-2 hover:text-ink",
+                    )}
+                  >
+                    <Ban className="size-3.5" aria-hidden />
+                  </button>
+                ) : null}
+              </div>
+            );
+          })}
+        </div>
+
+        {excludedKey ? (
+          <p className="mt-1 text-[11px] text-subtle">
+            已排除 {excludedKey}（仅本地状态，不参与判分）
+          </p>
+        ) : null}
+
+        <div className="mt-3 flex flex-wrap items-center gap-2">
+          {!submitted && isChoice ? (
+            <button
+              type="button"
+              onClick={submit}
+              disabled={!chosen || !ready}
+              className="inline-flex items-center rounded-[6px] border border-accent/40 bg-accent/10 px-3 py-1.5 text-xs font-medium text-accent disabled:cursor-not-allowed disabled:opacity-40"
+            >
+              提交答案
+            </button>
+          ) : submitted ? (
+            <p
+              className={cn(
+                "text-xs font-medium",
+                correct ? "text-positive" : "text-negative",
+              )}
+            >
+              {correct ? "回答正确" : "回答错误"} · 正确答案 {block.answer}
+            </p>
+          ) : null}
+
+          {block.analysis.length > 0 && canToggleAnalysis ? (
+            <button
+              type="button"
+              onClick={() => setShowAnalysis((value) => !value)}
+              className="inline-flex items-center gap-1 text-[11px] text-muted hover:text-ink"
+              aria-expanded={showAnalysis}
+            >
+              {showAnalysis ? (
+                <ChevronUp className="size-3" aria-hidden />
+              ) : (
+                <ChevronDown className="size-3" aria-hidden />
+              )}
+              {showAnalysis ? "收起解析" : "展开解析"}
+            </button>
+          ) : null}
+        </div>
+
+        {showAnalysis ? (
+          <div className="mt-3 space-y-2 border-t border-line pt-3">
+            <p className="text-[11px] text-subtle">解析</p>
+            {!isChoice ? (
+              <p className="text-xs text-muted">参考答案：{block.answer}</p>
+            ) : null}
+            {block.analysis.map((paragraph, index) => (
+              <HighlightedParagraph key={index} tokens={paragraph} />
+            ))}
+            <AnalysisSupplements supplements={block.analysisSupplements} />
+          </div>
+        ) : null}
+      </section>
+    </HintHighlightProvider>
+  );
+}

@@ -4,51 +4,17 @@ import type {
   RawRichParagraphs,
   RawRichToken,
 } from "@kg/tutorial";
-import { toAssetUrl } from "@kg/tutorial";
+import { toAssetUrl } from "@kg/tutorial/asset-url";
 import { cn } from "@/lib/cn";
+import { normalizeTokens, tokenClass } from "@/components/tutorial/rich-text-styles";
 
 /**
- * 富文本 token 渲染（T9.4）
+ * 富文本 token 渲染（服务端）
  *
- * - 只读 RSC，不把整页 JSON 序列化到客户端
- * - hintTerms 本轮只渲染虚线下划线，联动高亮在 T9.6
- * - markerId 只属于 material-highlight，T9.7 处理
+ * - 普通正文保持 RSC；题目内部的联动高亮用 hint-highlight-context 的客户端版本
+ * - fraction 用上下两行 + 横线
  * - 未知 style 按普通文本渲染
  */
-
-const STYLE_CLASSES: Record<string, string> = {
-  strong: "font-semibold text-ink",
-  highlight: "rounded bg-accent/15 px-0.5 text-ink",
-  "color-blue": "text-accent",
-  "color-green": "text-positive",
-  "color-rose": "text-negative",
-  "color-orange": "text-warning",
-  "underline-wavy":
-    "underline decoration-accent decoration-wavy underline-offset-4",
-  "number-badge":
-    "inline-flex items-baseline rounded border border-line bg-surface-2 px-1 tabular-nums text-ink",
-};
-
-const CONCEPT_BASE =
-  "inline-flex items-baseline rounded-[4px] border border-line border-l-2 bg-surface-2 px-1 text-ink";
-
-const CONCEPT_TONES: Record<string, string> = {
-  "concept-blue": "border-l-accent",
-  "concept-cyan": "border-l-accent",
-  "concept-teal": "border-l-accent",
-  "concept-purple": "border-l-accent",
-  "concept-green": "border-l-positive",
-  "concept-lime": "border-l-positive",
-  "concept-amber": "border-l-warning",
-  "concept-orange": "border-l-warning",
-  "concept-rose": "border-l-negative",
-  "concept-red": "border-l-negative",
-};
-
-function hintClass(token: RawRichToken): string {
-  if (token.hideHintUnderline || !token.hintTerms?.length) return "";
-  return "underline decoration-dotted decoration-muted/70 underline-offset-2";
-}
 
 function TokenMedia({ token }: { token: RawRichToken }) {
   if (!token.media) return null;
@@ -82,16 +48,9 @@ function Token({ token }: { token: RawRichToken }) {
   }
 
   if (token.media) return <TokenMedia token={token} />;
-
-  const conceptTone = token.style ? CONCEPT_TONES[token.style] : undefined;
-  const className = cn(
-    token.style ? STYLE_CLASSES[token.style] : undefined,
-    conceptTone ? CONCEPT_BASE : undefined,
-    conceptTone,
-    hintClass(token),
-  );
-
   if (!token.text) return null;
+
+  const className = tokenClass(token);
 
   if (className) {
     return (
@@ -100,7 +59,9 @@ function Token({ token }: { token: RawRichToken }) {
         data-hint-terms={
           token.hintTerms?.length ? token.hintTerms.join("|") : undefined
         }
-        title={token.hintTerms?.length ? `关联：${token.hintTerms.join("、")}` : undefined}
+        title={
+          token.hintTerms?.length ? `关联：${token.hintTerms.join("、")}` : undefined
+        }
       >
         {token.text}
       </span>
@@ -113,7 +74,7 @@ function Token({ token }: { token: RawRichToken }) {
 export function RichText({ tokens }: { tokens: RawRichToken[] }): ReactNode {
   return (
     <>
-      {tokens.map((token, index) => (
+      {normalizeTokens(tokens).map((token, index) => (
         <Token key={index} token={token} />
       ))}
     </>

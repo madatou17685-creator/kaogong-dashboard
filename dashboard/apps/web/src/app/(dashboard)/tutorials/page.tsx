@@ -3,6 +3,7 @@ import { io } from "next/cache";
 import Link from "next/link";
 import { BookOpen, ChevronRight } from "lucide-react";
 import { EmptyState } from "@/components/states";
+import { ExportProgressButton } from "@/components/tutorial/export-progress-button";
 import { formatFetchedAt, getTutorialIndex } from "@/lib/tutorial";
 
 export const metadata: Metadata = {
@@ -33,11 +34,14 @@ export default async function TutorialsPage() {
 
   return (
     <div className="space-y-5">
-      <header className="space-y-1">
-        <h1 className="text-xl font-semibold tracking-tight">教程</h1>
-        <p className="text-xs text-muted">
-          本地快照阅读器；内容来源：上岸啦公考学习平台，仅供个人学习。
-        </p>
+      <header className="flex flex-wrap items-start justify-between gap-3">
+        <div className="space-y-1">
+          <h1 className="text-xl font-semibold tracking-tight">教程</h1>
+          <p className="text-xs text-muted">
+            本地快照阅读器；内容来源：上岸啦公考学习平台，仅供个人学习。
+          </p>
+        </div>
+        <ExportProgressButton />
       </header>
 
       {!index || index.pages.length === 0 ? (
