@@ -27,6 +27,8 @@
     "backup": "node --experimental-strip-types scripts/backup.ts",
     "restore": "node --experimental-strip-types scripts/restore.ts",
     "tutorial:import": "node --experimental-strip-types scripts/import-ziliaofenxi.ts",
+    "tutorial:audit": "node --experimental-strip-types scripts/audit-yanyu.ts",
+    "tutorial:build": "node --experimental-strip-types scripts/build-yanyu.ts",
     "tutorial:verify": "node --experimental-strip-types scripts/verify-tutorial.ts",
     "a11y": "node --experimental-strip-types scripts/a11y.ts",
     "a11y:shots": "node --experimental-strip-types scripts/a11y-shots.ts"
