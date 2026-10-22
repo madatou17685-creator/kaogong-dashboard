@@ -33,6 +33,11 @@ const ROUTES = [
   { path: "/errors", slug: "errors" },
   { path: "/plan", slug: "plan" },
   { path: "/settings", slug: "settings" },
+  { path: "/tutorials", slug: "tutorials" },
+  { path: "/tutorials/yanyu/yanyu-c1-p1", slug: "tutorials-yanyu-c1-p1" },
+  { path: "/tutorials/yanyu/yanyu-c3-p2", slug: "tutorials-yanyu-c3-p2" },
+  { path: "/tutorials/yanyu/yanyu-c10-p2", slug: "tutorials-yanyu-c10-p2" },
+  { path: "/tutorials/yanyu/yanyu-c12-p2", slug: "tutorials-yanyu-c12-p2" },
 ] as const;
 
 const THEMES = ["light", "dark"] as const;

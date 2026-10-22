@@ -29,6 +29,7 @@
     "tutorial:import": "node --experimental-strip-types scripts/import-ziliaofenxi.ts",
     "tutorial:audit": "node --experimental-strip-types scripts/audit-yanyu.ts",
     "tutorial:render": "node --experimental-strip-types scripts/render-yanyu.ts",
+    "crawl:tutorial": "node --experimental-strip-types scripts/crawl-yanyu.ts",
     "tutorial:build": "node --experimental-strip-types scripts/build-yanyu.ts",
     "tutorial:verify": "node --experimental-strip-types scripts/verify-tutorial.ts",
     "a11y": "node --experimental-strip-types scripts/a11y.ts",

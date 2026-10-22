@@ -189,3 +189,7 @@ OCR 只进搜索索引与 `ocrText` 字段，不作为题干/答案来源。
 
 **教程注册表**：`packages/tutorial/src/registry.ts` 统一 key / contentDir / moduleName /
 basePath / keypoints / sourceLabel；新增教程只加一条记录 + 一个内容目录。
+
+**T10.5 最终状态（2026-10-23）**：张弓言语 29/29 页全部导入，327 块、102 道互动题、
+76 个原稿 `pdf-page`、9/9 章末总结；canonical 66 个正文页 1–66 无缺口无重复。
+`tutorial:verify --tutorial all` 两个教程各 17/17，`verify` 156/156。
