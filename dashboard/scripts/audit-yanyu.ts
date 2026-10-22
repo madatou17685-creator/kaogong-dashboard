@@ -70,6 +70,7 @@ interface SummaryPlan {
   title: string;
   hasExamples: boolean;
   alsoContentPage: number | null;
+  displayPageNumber: number;
 }
 
 const SUMMARIES: SummaryPlan[] = [
@@ -81,6 +82,7 @@ const SUMMARIES: SummaryPlan[] = [
     title: "第 3 箭 · 对策文段总结",
     hasExamples: false,
     alsoContentPage: null,
+    displayPageNumber: 19,
   },
   {
     id: "s04",
@@ -90,6 +92,7 @@ const SUMMARIES: SummaryPlan[] = [
     title: "第 4 箭 · 转折与因果总结",
     hasExamples: false,
     alsoContentPage: null,
+    displayPageNumber: 25,
   },
   {
     id: "s05",
@@ -99,6 +102,7 @@ const SUMMARIES: SummaryPlan[] = [
     title: "第 5 箭 · 细节判断与晦涩文段总结",
     hasExamples: true,
     alsoContentPage: 32,
+    displayPageNumber: 32,
   },
   {
     id: "s07",
@@ -108,6 +112,7 @@ const SUMMARIES: SummaryPlan[] = [
     title: "第 7 箭 · 语句排序总结",
     hasExamples: true,
     alsoContentPage: 46,
+    displayPageNumber: 46,
   },
   {
     id: "s08",
@@ -117,6 +122,7 @@ const SUMMARIES: SummaryPlan[] = [
     title: "第 8 箭 · 逻辑填空思维导图",
     hasExamples: false,
     alsoContentPage: null,
+    displayPageNumber: 50,
   },
   {
     id: "s09",
@@ -126,6 +132,7 @@ const SUMMARIES: SummaryPlan[] = [
     title: "第 9 箭 · 并列关系总结",
     hasExamples: false,
     alsoContentPage: null,
+    displayPageNumber: 54,
   },
   {
     id: "s10",
@@ -135,6 +142,7 @@ const SUMMARIES: SummaryPlan[] = [
     title: "第 10 箭 · 逻辑填空知识点总结（省流版）",
     hasExamples: false,
     alsoContentPage: null,
+    displayPageNumber: 58,
   },
   {
     id: "s11",
@@ -144,6 +152,7 @@ const SUMMARIES: SummaryPlan[] = [
     title: "第 11 箭 · 词语相对性 / 多空总结（省流版）",
     hasExamples: false,
     alsoContentPage: null,
+    displayPageNumber: 62,
   },
   {
     id: "s12",
@@ -153,6 +162,7 @@ const SUMMARIES: SummaryPlan[] = [
     title: "第 12 箭 · 选项设置总结",
     hasExamples: false,
     alsoContentPage: null,
+    displayPageNumber: 66,
   },
 ];
 
@@ -247,8 +257,11 @@ interface SummaryEntry {
   kind: "summary";
   hasExamples: boolean;
   alsoContentPage: number | null;
+  displayPageNumber: number;
   asset: string | null;
   ocr: string | null;
+  width: number;
+  height: number;
 }
 
 interface SupplementEntry {
@@ -414,6 +427,14 @@ function audit(sourceDir: string): void {
   ensureDir(OCR_DIR);
   ensureDir(TMP_DIR);
 
+  const previous = readJson<SourcePagesJson>(path.join(CONTENT_DIR, "source-pages.json"));
+  const previousPages = new Map(
+    (previous?.pages ?? []).map((page) => [`${page.file}#${page.pageIndex}`, page]),
+  );
+  const previousSummaries = new Map(
+    (previous?.summaries ?? []).map((summary) => [summary.id, summary]),
+  );
+
   const pdfs = listSourcePdfs(sourceDir);
   if (pdfs.length !== 14) {
     throw new Error(`expected 14 PDFs in ${sourceDir}, found ${pdfs.length}`);
@@ -539,11 +560,11 @@ function audit(sourceDir: string): void {
         footerPrinted: detectPrintedPage(record),
         kind: "content",
         alsoSummary: null,
-        asset: null,
-        ocr: null,
-        width: record.pixelWidth,
-        height: record.pixelHeight,
-        sha256: null,
+        asset: previousPages.get(`${file}#${pageIndex}`)?.asset ?? null,
+        ocr: previousPages.get(`${file}#${pageIndex}`)?.ocr ?? null,
+        width: previousPages.get(`${file}#${pageIndex}`)?.width ?? record.pixelWidth,
+        height: previousPages.get(`${file}#${pageIndex}`)?.height ?? record.pixelHeight,
+        sha256: previousPages.get(`${file}#${pageIndex}`)?.sha256 ?? null,
       });
     });
   }
@@ -571,8 +592,11 @@ function audit(sourceDir: string): void {
       kind: "summary",
       hasExamples: summary.hasExamples,
       alsoContentPage: summary.alsoContentPage,
-      asset: null,
-      ocr: null,
+      displayPageNumber: summary.displayPageNumber,
+      asset: previousSummaries.get(summary.id)?.asset ?? null,
+      ocr: previousSummaries.get(summary.id)?.ocr ?? null,
+      width: previousSummaries.get(summary.id)?.width ?? record.pixelWidth,
+      height: previousSummaries.get(summary.id)?.height ?? record.pixelHeight,
     };
   });
 
@@ -698,6 +722,7 @@ function audit(sourceDir: string): void {
       printedPage: summary.printedPage,
       hasExamples: summary.hasExamples,
       alsoContentPage: summary.alsoContentPage,
+      displayPageNumber: summary.displayPageNumber,
     })),
     supplements,
     files: files.map((file) => ({
@@ -748,9 +773,7 @@ function writeCanonicalMap(
     "|---:|---|---:|---|---|---|",
     ...pages.map((page) => {
       const summary = summaries.find((item) => item.id === page.alsoSummary);
-      return `| ${page.printedPage} | ${page.file} | ${page.pageIndex} | content | ${
-        summary?.hasExamples ? "是" : "否"
-      } | ${summary ? `同时是总结 ${summary.id}（${summary.title}）` : ""} |`;
+      return `| ${page.printedPage} | ${page.file} | ${page.pageIndex} | content | — | ${summary ? `同时是总结 ${summary.id}（${summary.title}）` : ""} |`;
     }),
     "",
     "## 章末总结页",
@@ -847,6 +870,7 @@ function writeReadme(
     "",
     "```bash",
     "npm run tutorial:audit -- --tutorial yanyu",
+    "npm run tutorial:render -- --from 1 --to 66",
     "npm run tutorial:build -- --tutorial yanyu --all",
     "```",
     "",

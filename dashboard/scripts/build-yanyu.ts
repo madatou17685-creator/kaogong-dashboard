@@ -191,13 +191,17 @@ function readJson<T>(filePath: string): T {
   return JSON.parse(readFileSync(filePath, "utf8")) as T;
 }
 
-function readSourcePages(): SourcePageEntry[] {
+interface SourcePagesFile {
+  pages: SourcePageEntry[];
+  summaries?: Array<{ displayPageNumber: number }>;
+}
+
+function readSourcePages(): SourcePagesFile {
   const file = path.join(CONTENT_DIR, "source-pages.json");
   if (!existsSync(file)) {
     throw new Error("缺少 source-pages.json，先运行 npm run tutorial:audit -- --tutorial yanyu");
   }
-  const parsed = readJson<{ pages: SourcePageEntry[] }>(file);
-  return parsed.pages;
+  return readJson<SourcePagesFile>(file);
 }
 
 function isRecord(value: unknown): value is Record<string, unknown> {
@@ -219,7 +223,7 @@ function collectSrcs(value: unknown, out: string[]): void {
 function validatePage(
   page: AuthoredPage,
   fileName: string,
-  sourcePages: SourcePageEntry[],
+  sourcePages: SourcePagesFile,
 ): string[] {
   const problems: string[] = [];
   const expectedId = fileName.replace(/\.json$/u, "");
@@ -236,7 +240,10 @@ function validatePage(
   }
 
   const blockIds = new Set(page.blocks.map((block) => block.id));
-  const printedPages = new Set(sourcePages.map((entry) => entry.printedPage));
+  const printedPages = new Set([
+    ...sourcePages.pages.map((entry) => entry.printedPage),
+    ...(sourcePages.summaries ?? []).map((summary) => summary.displayPageNumber),
+  ]);
 
   const srcs: string[] = [];
   collectSrcs(page, srcs);

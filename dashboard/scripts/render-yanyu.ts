@@ -2,10 +2,11 @@
  * 批量渲染原稿页 + OCR（T10.5）
  *
  * 用法：
- *   node --experimental-strip-types scripts/render-yanyu.ts --from 8 --to 32
- *   node --experimental-strip-types scripts/render-yanyu.ts --from 8 --to 32 --force
+ *   npm run tutorial:render -- --from 33 --to 66
+ *   npm run tutorial:render -- --from 33 --to 66 --force
  *
  * 只按 source-pages.json 的 canonical 映射渲染，不再推断页码。
+ * 正文页写 ocr/pNNN.json；总结页写 ocr/sNN.json，并回写 summaries[].asset/ocr。
  */
 import { spawnSync } from "node:child_process";
 import { createHash } from "node:crypto";
@@ -21,19 +22,28 @@ const OCR_DIR = path.join(CONTENT_DIR, "ocr");
 const TMP_DIR = path.join(CONTENT_DIR, ".tmp-render");
 const SWIFT_TOOL = path.join(ROOT, "scripts", "pdf", "extract-yanyu.swift");
 
-interface ContentPage {
-  printedPage: number;
+interface Renderable {
   file: string;
   pageIndex: number;
   asset: string | null;
   ocr: string | null;
   width: number;
   height: number;
-  sha256: string | null;
+  sha256?: string | null;
+}
+
+interface ContentPage extends Renderable {
+  printedPage: number;
+}
+
+interface SummaryPage extends Renderable {
+  id: string;
+  displayPageNumber: number;
 }
 
 interface SourcePages {
   pages: ContentPage[];
+  summaries?: SummaryPage[];
   [key: string]: unknown;
 }
 
@@ -61,24 +71,24 @@ const sourcePages = JSON.parse(readFileSync(sourcePath, "utf8")) as SourcePages;
 
 let rendered = 0;
 let skipped = 0;
-for (const page of sourcePages.pages) {
-  if (page.printedPage < from || page.printedPage > to) continue;
-  if (!force && page.asset && page.ocr && existsSync(path.join(CONTENT_DIR, page.asset))) {
+
+function renderEntry(entry: Renderable, name: string, label: string): void {
+  if (!force && entry.asset && entry.ocr && existsSync(path.join(CONTENT_DIR, entry.asset))) {
     skipped += 1;
-    continue;
+    return;
   }
 
-  const tmpJpg = path.join(TMP_DIR, `p${String(page.printedPage).padStart(3, "0")}.jpg`);
-  const tmpOcr = path.join(TMP_DIR, `p${String(page.printedPage).padStart(3, "0")}.json`);
+  const tmpJpg = path.join(TMP_DIR, `${name}.jpg`);
+  const tmpOcr = path.join(TMP_DIR, `${name}.json`);
   const result = spawnSync(
     "swift",
     [
       SWIFT_TOOL,
       "render",
       "--pdf",
-      path.join(SOURCE_DIR, page.file),
+      path.join(SOURCE_DIR, entry.file),
       "--page",
-      String(page.pageIndex),
+      String(entry.pageIndex),
       "--out",
       tmpJpg,
       "--ocr",
@@ -91,7 +101,7 @@ for (const page of sourcePages.pages) {
     { encoding: "utf8", timeout: 900_000 },
   );
   if (result.status !== 0) {
-    throw new Error(`render failed p${page.printedPage}: ${result.stderr}`);
+    throw new Error(`render failed ${label}: ${result.stderr}`);
   }
 
   const assetSha = sha256File(tmpJpg);
@@ -105,14 +115,14 @@ for (const page of sourcePages.pages) {
     lines: unknown[];
     text: string;
   };
-  const ocrName = `p${String(page.printedPage).padStart(3, "0")}.json`;
+  const ocrName = `${name}.json`;
   writeFileSync(
     path.join(OCR_DIR, ocrName),
     `${JSON.stringify(
       {
-        printedPage: page.printedPage,
-        sourceFile: page.file,
-        sourcePageIndex: page.pageIndex,
+        printedPage: label,
+        sourceFile: entry.file,
+        sourcePageIndex: entry.pageIndex,
         dpi: 250,
         width: ocrRaw.width,
         height: ocrRaw.height,
@@ -125,13 +135,23 @@ for (const page of sourcePages.pages) {
     "utf8",
   );
 
-  page.asset = `assets/${assetName}`;
-  page.ocr = `ocr/${ocrName}`;
-  page.width = ocrRaw.width;
-  page.height = ocrRaw.height;
-  page.sha256 = assetSha;
+  entry.asset = `assets/${assetName}`;
+  entry.ocr = `ocr/${ocrName}`;
+  entry.width = ocrRaw.width;
+  entry.height = ocrRaw.height;
+  entry.sha256 = assetSha;
   rendered += 1;
-  console.log(`[render] p${page.printedPage} ← ${page.file} p${page.pageIndex}`);
+  console.log(`[render] ${label} ← ${entry.file} p${entry.pageIndex}`);
+}
+
+for (const page of sourcePages.pages) {
+  if (page.printedPage < from || page.printedPage > to) continue;
+  renderEntry(page, `p${String(page.printedPage).padStart(3, "0")}`, `p${page.printedPage}`);
+}
+
+for (const summary of sourcePages.summaries ?? []) {
+  if (summary.displayPageNumber < from || summary.displayPageNumber > to) continue;
+  renderEntry(summary, summary.id, `summary ${summary.id}`);
 }
 
 writeFileSync(sourcePath, `${JSON.stringify(sourcePages, null, 2)}\n`, "utf8");
