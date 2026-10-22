@@ -139,3 +139,87 @@ npm run typecheck
 npm test
 npm run build
 ```
+
+---
+
+## 17. 多教程与张弓言语第 1 箭试点（T10）
+
+### 17.1 注册表
+
+`packages/tutorial/src/registry.ts` 是唯一写死教程元信息的地方：
+
+| key | 内容目录 | 标题 | 报告模块 | 路由前缀 |
+|---|---|---|---|---|
+| `ziliaofenxi` | `content/ziliaofenxi` | 资料分析（小P） | 资料分析 | `/tutorials/ziliaofenxi` |
+| `yanyu` | `content/yanyu` | 张弓言语十二箭 | 言语理解与表达 | `/tutorials/yanyu` |
+
+读取层：`loadTutorialIndexByKey(key)` / `loadTutorialPageByKey(key, pageId)`；
+未知 key 返回 `null`，页面 `notFound()`。旧 `loadTutorialIndex(contentDir)` 保留，测试与抓取器零改动。
+
+### 17.2 路由与兼容
+
+- 新：`/tutorials/[tutorialKey]`、`/tutorials/[tutorialKey]/[pageId]`、`/tutorials/[tutorialKey]/assets/[...path]`
+- 旧：`/tutorials/ziliaofenxi`、`/tutorials/ziliaofenxi/[pageId]` 改为薄包装，调用共享
+  `components/tutorial/tutorial-reader-page.tsx`；URL、书签、localStorage key 均不变。
+
+### 17.3 进度 / UI / 搜索 key
+
+| 项 | key |
+|---|---|
+| 资料分析进度 | `kg:tutorial:v1:ziliaofenxi`（历史值，不变） |
+| 资料分析 UI | `kg:tutorial:v1:ziliaofenxi:ui` |
+| 言语进度 | `kg:tutorial:v1:yanyu` |
+| 言语 UI | `kg:tutorial:v1:yanyu:ui` |
+
+搜索：`GET /api/tutorials/search?key=yanyu&q=主题词`；缺省 `key` 仍按 `ziliaofenxi`。
+索引缓存按教程分 Map；结构化讲义结果 `source: "note"`，原稿 OCR 结果 `source: "scan"`。
+
+### 17.4 `pdf-page` 块
+
+```ts
+interface RawPdfPageBlock {
+  type: "pdf-page";
+  src: string;            // assets/{sha256}.jpg
+  alt: string;
+  pageNumber: number;     // 印刷页码
+  sourceLabel?: string;
+  caption?: string | RawRichParagraph;
+  ocrText: string;        // 只用于搜索/无障碍
+  width?: number;
+  height?: number;
+}
+```
+
+- 图片 URL 由 `toAssetUrl(src, tutorialKey)` 生成；言语试点**只用 `pdf-page` 承载图片**，
+  不使用 rich-text 图片 / `option.media` / `media` 块，避免误指资料分析资源目录。
+- 计数：`TutorialCounts.pdfPages`；旧 manifest 缺失该字段按 0 处理，TUT-04 不会误报。
+- 查看器：缩略图 + 全屏；适应宽度 / 100% / 150% / 200%；Esc 关闭、←/→ 切原稿、
+  Tab 焦点锁、body 锁滚动；有 modal 时 `ReaderToolbar` 不抢全局翻页键。
+
+### 17.5 第 1 箭试点基线
+
+| 项 | 值 |
+|---|---:|
+| 教程页 | 3（`yanyu-c1-p1..p3`） |
+| 大纲计划 | 29 页（12 箭） |
+| 内容块 | 35 |
+| 互动例题 | 11（11/11 `answerVerified`） |
+| 原稿 `pdf-page` | 7（pp.1–7） |
+| 表格 / 公式 | 0 / 0 |
+| 未知块 / 缺失资源 | 0 / 0 |
+
+内容目录 `dashboard/content/yanyu/` 整体 gitignored，仅本机个人学习，不提交、不公开、不分发。
+
+### 17.6 命令
+
+```bash
+npm run tutorial:audit -- --tutorial yanyu        # 复制/审计 PDF，渲染 pp.1–7 + OCR
+node --experimental-strip-types scripts/audit-yanyu.ts --check
+
+npm run tutorial:build -- --tutorial yanyu --all  # 作者稿 → pages/outline/manifest
+npm run tutorial:verify -- --tutorial yanyu       # YAN 17 条
+npm run tutorial:verify                           # 资料分析 17 条（旧行为）
+npm run tutorial:verify -- --tutorial all         # 两个教程
+
+npm run verify                                    # 156 = 139 + YAN 17
+```

@@ -408,6 +408,8 @@ function main(): void {
   const available = existsSync(SRC_DIR)
     ? readdirSync(SRC_DIR)
         .filter((name) => name.endsWith(".json"))
+        .map((name) => name.slice(0, -".json".length))
+        .filter((id) => PLAN_PAGES.some((page) => page.id === id))
         .sort()
     : [];
   const targets = args.all

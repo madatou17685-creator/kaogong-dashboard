@@ -50,7 +50,7 @@ function renderBlock(block: RawBlock, tutorialKey: string, pdfPageGroup: PdfPage
   }
   if (isBlockOfType(block, "media")) return <MediaBlock block={block} />;
   if (isBlockOfType(block, "cta-panel")) {
-    return <CtaPanelBlock block={block} />;
+    return <CtaPanelBlock block={block} tutorialKey={tutorialKey} />;
   }
   if (isBlockOfType(block, "pdf-page")) {
     return (

@@ -4,7 +4,15 @@ import { BlockHeading } from "@/components/tutorial/blocks/heading";
 import { Figure } from "@/components/tutorial/figure";
 import { RichParagraphs } from "@/components/tutorial/rich-text";
 
-export function CtaPanelBlock({ block }: { block: RawCtaPanelBlock }) {
+export function CtaPanelBlock({
+  block,
+  tutorialKey = "ziliaofenxi",
+}: {
+  block: RawCtaPanelBlock;
+  tutorialKey?: string;
+}) {
+  const basePath =
+    tutorialKey === "yanyu" ? "/tutorials/yanyu" : "/tutorials/ziliaofenxi";
   return (
     <section className="rounded-card border border-line bg-surface p-4">
       {block.title ? <BlockHeading>{block.title}</BlockHeading> : null}
@@ -25,7 +33,7 @@ export function CtaPanelBlock({ block }: { block: RawCtaPanelBlock }) {
           {block.actions.map((action) => (
             <Link
               key={`${action.targetPageId}-${action.label}`}
-              href={`/tutorials/ziliaofenxi/${action.targetPageId}`}
+              href={`${basePath}/${action.targetPageId}`}
               prefetch={false}
               className="inline-flex items-center rounded-[6px] border border-accent/30 bg-accent/10 px-3 py-1.5 text-xs font-medium text-accent transition-colors hover:bg-accent/15"
             >

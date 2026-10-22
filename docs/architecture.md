@@ -152,3 +152,40 @@ launchd
 | 空库 | 页面显示中文空态与首次采集引导，不造假数字 |
 | DB 被移走/不可读 | `/api/health` 503；web 显示数据库不可用，不白屏 |
 | 报告树父节点 | 每个节点用自己的值；禁止 sum 子节点（D19） |
+
+## 教程内容流水线（T10，2026-10-22）
+
+资料分析走“站方 API → JSON 快照”；张弓言语走“本地 PDF → 页图 + OCR → 作者稿 → 构建”。
+两条线最终都产出同一套 `RawPage`，由同一个阅读器渲染。
+
+```mermaid
+flowchart LR
+  A[本地 PDF 14 个 / 89 页] --> B[audit-yanyu.ts<br/>复制 + sha256 + 页数]
+  B --> C[extract-yanyu.swift<br/>PDFKit 250dpi JPEG + Vision OCR]
+  C --> D[content/yanyu/<br/>source / assets / ocr / audit.json]
+  D --> E[作者稿 src/*.json<br/>答案人工核对 answerVerified]
+  E --> F[build-yanyu.ts<br/>门禁 + 剥离作者字段]
+  F --> G[pages/*.json + outline.json + manifest.json]
+  G --> H[apps/web<br/>/tutorials/yanyu/...]
+  H --> I[localStorage<br/>进度 / 答案 / 书签 / 笔记 / 批注]
+```
+
+**读写边界**：流水线只读源 PDF、只写 `dashboard/content/yanyu/`（gitignored）；
+web 只读内容目录，不写数据库，不请求站方。
+
+**质量门禁**（`build-yanyu.ts`，失败不生成 pages）：
+
+1. `page.id` 与文件名一致，且符合 `yanyu-c{章}-p{页}`；
+2. 每道 `example-reveal` 必须 `answerVerified: true`，答案 ∈ options；
+3. `analysis` 非空；选项 `note` 非空字符串、`noteTone` 白名单；
+4. `pdf-page.src` 以 `assets/` 开头且文件存在，`pageNumber` 在 `source-pages.json`，
+   `ocrText` 非空，`width/height` 为正；
+5. 所有 `sectionNav.targetBlockId` 存在；
+6. 构建后剥离 `answerVerified`，`pages/*.json` 是纯 `RawPage`。
+
+**PDF 规格**：250dpi、JPEG q60（q88 单页约 1.3MB，超出 400–800KB 目标）、
+文件名 `{sha256}.jpg`、保留整页（页眉/页码/手写批注不裁）。
+OCR 只进搜索索引与 `ocrText` 字段，不作为题干/答案来源。
+
+**教程注册表**：`packages/tutorial/src/registry.ts` 统一 key / contentDir / moduleName /
+basePath / keypoints / sourceLabel；新增教程只加一条记录 + 一个内容目录。
