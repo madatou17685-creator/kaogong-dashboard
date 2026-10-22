@@ -8,6 +8,7 @@
 |---|---|
 | [`dashboard/`](dashboard/) | 代码根（npm workspaces）；**运维手册见 [`dashboard/README.md`](dashboard/README.md)** |
 | [`学习仪表盘-任务书.md`](学习仪表盘-任务书.md) | 实施任务书：任务卡、数据基线、验收标准 |
+| [`张弓言语十二箭教程-任务书.md`](张弓言语十二箭教程-任务书.md) | 第二个教程「张弓言语十二箭」：第 1 箭试点任务卡、双轨内容模型、PDF 流水线 |
 | [`docs/architecture.md`](docs/architecture.md) | 架构与数据流（Mermaid）、读写边界、部署 |
 | [`docs/metrics.md`](docs/metrics.md) | 指标字典：公式 / 来源表 / 样本量 / 口径坑 |
 | [`docs/handover.md`](docs/handover.md) | 交接手册：启动、日常、排障、已知偏差、二期建议 |
