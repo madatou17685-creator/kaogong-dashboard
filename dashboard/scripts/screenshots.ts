@@ -126,6 +126,22 @@ const ROUTES: RouteDef[] = [
   { path: "/tutorials/yanyu/yanyu-c5-p1", slug: "tutorials-yanyu-c5-p1" },
   { path: "/tutorials/yanyu/yanyu-c5-p2", slug: "tutorials-yanyu-c5-p2" },
   { path: "/tutorials/yanyu/yanyu-c5-p3", slug: "tutorials-yanyu-c5-p3" },
+  { path: "/tutorials/yanyu/yanyu-c6-p1", slug: "tutorials-yanyu-c6-p1" },
+  { path: "/tutorials/yanyu/yanyu-c6-p2", slug: "tutorials-yanyu-c6-p2" },
+  { path: "/tutorials/yanyu/yanyu-c6-p3", slug: "tutorials-yanyu-c6-p3" },
+  { path: "/tutorials/yanyu/yanyu-c7-p1", slug: "tutorials-yanyu-c7-p1" },
+  { path: "/tutorials/yanyu/yanyu-c7-p2", slug: "tutorials-yanyu-c7-p2" },
+  { path: "/tutorials/yanyu/yanyu-c7-p3", slug: "tutorials-yanyu-c7-p3" },
+  { path: "/tutorials/yanyu/yanyu-c8-p1", slug: "tutorials-yanyu-c8-p1" },
+  { path: "/tutorials/yanyu/yanyu-c8-p2", slug: "tutorials-yanyu-c8-p2" },
+  { path: "/tutorials/yanyu/yanyu-c9-p1", slug: "tutorials-yanyu-c9-p1" },
+  { path: "/tutorials/yanyu/yanyu-c9-p2", slug: "tutorials-yanyu-c9-p2" },
+  { path: "/tutorials/yanyu/yanyu-c10-p1", slug: "tutorials-yanyu-c10-p1" },
+  { path: "/tutorials/yanyu/yanyu-c10-p2", slug: "tutorials-yanyu-c10-p2" },
+  { path: "/tutorials/yanyu/yanyu-c11-p1", slug: "tutorials-yanyu-c11-p1" },
+  { path: "/tutorials/yanyu/yanyu-c11-p2", slug: "tutorials-yanyu-c11-p2" },
+  { path: "/tutorials/yanyu/yanyu-c12-p1", slug: "tutorials-yanyu-c12-p1" },
+  { path: "/tutorials/yanyu/yanyu-c12-p2", slug: "tutorials-yanyu-c12-p2" },
 ];
 
 const OUT_DIR = path.join(PROJECT_ROOT, "docs/evidence/m5/t53");
