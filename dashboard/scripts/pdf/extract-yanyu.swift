@@ -320,12 +320,37 @@ func runRender(_ args: Arguments) {
     try! data.write(to: URL(fileURLWithPath: ocrPath))
 }
 
+func runThumbs(_ args: Arguments) {
+    guard let pdfPath = args.string("pdf"), let outDir = args.string("outdir") else {
+        fail("thumbs requires --pdf and --outdir")
+    }
+    let dpi = args.double("dpi", default: 110)
+    let quality = args.double("quality", default: 60)
+    let document = loadDocument(pdfPath)
+    try! FileManager.default.createDirectory(
+        atPath: outDir,
+        withIntermediateDirectories: true
+    )
+    for index in 0..<document.pageCount {
+        guard let page = document.page(at: index) else { continue }
+        let image = renderPage(page, scale: CGFloat(dpi / 72.0))
+        let name = String(format: "p%03d.jpg", index + 1)
+        writeJPEG(
+            image,
+            to: (outDir as NSString).appendingPathComponent(name),
+            quality: quality / 100.0
+        )
+    }
+}
+
 let args = Arguments(Array(CommandLine.arguments.dropFirst()))
 switch args.command {
 case "audit":
     runAudit(args)
 case "render":
     runRender(args)
+case "thumbs":
+    runThumbs(args)
 default:
-    fail("unknown command '\(args.command)' (expected audit | render)")
+    fail("unknown command '\(args.command)' (expected audit | render | thumbs)")
 }

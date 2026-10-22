@@ -1,12 +1,17 @@
 /**
- * 张弓言语十二箭 · 源审计 + 第 1 箭提取（T10.0）
+ * 张弓言语十二箭 · 源审计 + canonical 页码表（T10.0 / T10.4）
  *
  * 用法：
  *   npm run tutorial:audit -- --tutorial yanyu        # 复制/审计/渲染 pp.1–7
  *   node --experimental-strip-types scripts/audit-yanyu.ts --check
  *
- * 只读源 PDF：先复制到 content/yanyu/source/，之后所有哈希都针对副本，
- * 并复核副本与原始文件字节一致。content/ 整体 gitignored。
+ * 页码规则（T10.4 人工看图校对）：
+ *  - 66 个正文页 1–66 各一条，正文页不重复；
+ *  - 章末总结页单独进 summaries（kind=summary），笔记5 p7 / 笔记7 p8
+ *    同时是正文 p32 / p46，字段 alsoContentPage 显式标注；
+ *  - 无页码的续页 / 误印页进 supplements，attachedTo 指向所属印刷页；
+ *  - 5(1)、11(1) 不算正文页，只在 duplicateFiles 记录；
+ *  - 页脚 OCR 只做辅助，页码/题干/总结判断一律看图。
  */
 import { spawnSync } from "node:child_process";
 import { createHash } from "node:crypto";
@@ -33,6 +38,158 @@ const SWIFT_TOOL = path.join(ROOT, "scripts", "pdf", "extract-yanyu.swift");
 const DEFAULT_SOURCE_DIR = "/Users/faust/Downloads/考公资料/版本一";
 const PILOT_PAGES = 7;
 
+const fileOf = (lecture: number): string => `张弓言语“十二箭”笔记${lecture}.pdf`;
+
+interface ChapterPlan {
+  chapter: number;
+  start: number;
+  /** PDF 页码（1-based），顺序即印刷页顺序；不连续表示有续页/误印页 */
+  pageIndexes: number[];
+}
+
+const CHAPTERS: ChapterPlan[] = [
+  { chapter: 1, start: 1, pageIndexes: [1, 2, 3, 4, 5, 6, 7] },
+  { chapter: 2, start: 8, pageIndexes: [1, 3, 4, 5, 6, 7] },
+  { chapter: 3, start: 14, pageIndexes: [1, 2, 3, 4, 5, 6] },
+  { chapter: 4, start: 20, pageIndexes: [1, 2, 3, 4, 5, 6] },
+  { chapter: 5, start: 26, pageIndexes: [1, 2, 3, 4, 5, 6, 7] },
+  { chapter: 6, start: 33, pageIndexes: [1, 2, 3, 4, 5, 6, 7] },
+  { chapter: 7, start: 40, pageIndexes: [1, 3, 4, 5, 6, 7, 8] },
+  { chapter: 8, start: 47, pageIndexes: [1, 2, 4, 5] },
+  { chapter: 9, start: 51, pageIndexes: [1, 2, 3, 4] },
+  { chapter: 10, start: 55, pageIndexes: [1, 2, 3, 4] },
+  { chapter: 11, start: 59, pageIndexes: [1, 2, 3, 4] },
+  { chapter: 12, start: 63, pageIndexes: [2, 3, 4, 5] },
+];
+
+interface SummaryPlan {
+  id: string;
+  chapter: number;
+  file: string;
+  pageIndex: number;
+  title: string;
+  hasExamples: boolean;
+  alsoContentPage: number | null;
+}
+
+const SUMMARIES: SummaryPlan[] = [
+  {
+    id: "s03",
+    chapter: 3,
+    file: fileOf(3),
+    pageIndex: 7,
+    title: "第 3 箭 · 对策文段总结",
+    hasExamples: false,
+    alsoContentPage: null,
+  },
+  {
+    id: "s04",
+    chapter: 4,
+    file: fileOf(4),
+    pageIndex: 7,
+    title: "第 4 箭 · 转折与因果总结",
+    hasExamples: false,
+    alsoContentPage: null,
+  },
+  {
+    id: "s05",
+    chapter: 5,
+    file: fileOf(5),
+    pageIndex: 7,
+    title: "第 5 箭 · 细节判断与晦涩文段总结",
+    hasExamples: true,
+    alsoContentPage: 32,
+  },
+  {
+    id: "s07",
+    chapter: 7,
+    file: fileOf(7),
+    pageIndex: 8,
+    title: "第 7 箭 · 语句排序总结",
+    hasExamples: true,
+    alsoContentPage: 46,
+  },
+  {
+    id: "s08",
+    chapter: 8,
+    file: fileOf(8),
+    pageIndex: 6,
+    title: "第 8 箭 · 逻辑填空思维导图",
+    hasExamples: false,
+    alsoContentPage: null,
+  },
+  {
+    id: "s09",
+    chapter: 9,
+    file: fileOf(9),
+    pageIndex: 5,
+    title: "第 9 箭 · 并列关系总结",
+    hasExamples: false,
+    alsoContentPage: null,
+  },
+  {
+    id: "s10",
+    chapter: 10,
+    file: fileOf(10),
+    pageIndex: 5,
+    title: "第 10 箭 · 逻辑填空知识点总结（省流版）",
+    hasExamples: false,
+    alsoContentPage: null,
+  },
+  {
+    id: "s11",
+    chapter: 11,
+    file: fileOf(11),
+    pageIndex: 5,
+    title: "第 11 箭 · 词语相对性 / 多空总结（省流版）",
+    hasExamples: false,
+    alsoContentPage: null,
+  },
+  {
+    id: "s12",
+    chapter: 12,
+    file: fileOf(12),
+    pageIndex: 6,
+    title: "第 12 箭 · 选项设置总结",
+    hasExamples: false,
+    alsoContentPage: null,
+  },
+];
+
+interface SupplementPlan {
+  file: string;
+  pageIndex: number;
+  attachedTo: number;
+  reason: string;
+}
+
+const SUPPLEMENTS: SupplementPlan[] = [
+  {
+    file: fileOf(2),
+    pageIndex: 2,
+    attachedTo: 8,
+    reason: "无页码；例 2.1 后的“思维提升”续页，归入正文 p8",
+  },
+  {
+    file: fileOf(7),
+    pageIndex: 2,
+    attachedTo: 40,
+    reason: "无页码；排序“三步法”续页，归入正文 p40",
+  },
+  {
+    file: fileOf(8),
+    pageIndex: 3,
+    attachedTo: 48,
+    reason: "页脚误印 48；内容为词语辨析（3）（4），归入正文 p48",
+  },
+  {
+    file: fileOf(12),
+    pageIndex: 1,
+    attachedTo: 63,
+    reason: "无页码；第 12 讲标题页 / 选项设置开篇，归入正文 p63",
+  },
+];
+
 interface SourceFileRecord {
   file: string;
   sha256: string;
@@ -42,74 +199,6 @@ interface SourceFileRecord {
   duplicateOf: string | null;
   duplicateKind: "byte" | "near" | null;
   copiedTo: string;
-}
-
-interface AuditPage {
-  file: string;
-  pageIndex: number;
-  printedPage: number | null;
-  printedPageSource: "ocr" | "assigned" | "unknown";
-  kind: "content" | "summary";
-  dhash: string;
-  bottomText: string;
-  widthPt: number;
-  heightPt: number;
-  pixelWidth: number;
-  pixelHeight: number;
-  thumb: number[];
-  text: string;
-  duplicateOf: string | null;
-}
-
-interface SourcePagesEntry {
-  printedPage: number;
-  file: string;
-  pageIndex: number;
-  kind: "content" | "summary";
-  asset: string | null;
-  ocr: string | null;
-  width: number;
-  height: number;
-  sha256: string | null;
-}
-
-interface SourceJson {
-  source: string;
-  generatedAt: string;
-  files: SourceFileRecord[];
-  totalFiles: number;
-  totalPages: number;
-}
-
-interface AuditJson {
-  generatedAt: string;
-  duplicateFiles: Array<{
-    file: string;
-    duplicateOf: string;
-    sha256: string;
-    kind: "byte" | "near";
-  }>;
-  crossFileOverlaps: Array<{
-    printedPage: number;
-    pages: Array<{ file: string; pageIndex: number; textSimilarity: number }>;
-  }>;
-  duplicatePages: Array<{
-    file: string;
-    pageIndex: number;
-    duplicateOf: string;
-    similarity: number;
-    printedPage: number | null;
-    basis: "printed-page" | "image-similarity";
-  }>;
-  summaryPages: Array<{ file: string; pageIndex: number; printedPage: number | null }>;
-  manualNotes: string[];
-  missingPrintedPages: number[];
-  files: Array<{
-    file: string;
-    pageCount: number;
-    offset: number | null;
-    printedPages: Array<number | null>;
-  }>;
 }
 
 interface SwiftAuditPage {
@@ -123,19 +212,89 @@ interface SwiftAuditPage {
   thumb: number[];
   text: string;
   bottomText: string;
-  bottomLines: Array<{
-    text: string;
-    x: number;
-    y: number;
-    w: number;
-    h: number;
-  }>;
+  bottomLines: Array<{ text: string; x: number; y: number; w: number; h: number }>;
 }
 
 interface SwiftAuditResult {
   pdf: string;
   pageCount: number;
   pages: SwiftAuditPage[];
+}
+
+interface ContentPage {
+  printedPage: number;
+  chapter: number;
+  file: string;
+  pageIndex: number;
+  footerPrinted: number | null;
+  kind: "content";
+  /** 同一 PDF 页同时是总结页时，指向 summary id */
+  alsoSummary: string | null;
+  asset: string | null;
+  ocr: string | null;
+  width: number;
+  height: number;
+  sha256: string | null;
+}
+
+interface SummaryEntry {
+  id: string;
+  chapter: number;
+  title: string;
+  file: string;
+  pageIndex: number;
+  printedPage: number | null;
+  kind: "summary";
+  hasExamples: boolean;
+  alsoContentPage: number | null;
+  asset: string | null;
+  ocr: string | null;
+}
+
+interface SupplementEntry {
+  file: string;
+  pageIndex: number;
+  attachedTo: number;
+  reason: string;
+  kind: "supplement";
+}
+
+interface SourcePagesJson {
+  generatedAt: string;
+  canonicalVersion: 2;
+  pilotPrintedPages: number[];
+  pages: ContentPage[];
+  summaries: SummaryEntry[];
+  supplements: SupplementEntry[];
+}
+
+interface AuditJson {
+  generatedAt: string;
+  canonicalVersion: 2;
+  duplicateFiles: Array<{
+    file: string;
+    duplicateOf: string;
+    sha256: string;
+    kind: "byte" | "near";
+  }>;
+  crossFileOverlaps: Array<{
+    printedPage: number;
+    pages: Array<{ file: string; pageIndex: number }>;
+  }>;
+  footerUnreadPages: number[];
+  unmappedPages: Array<{ file: string; pageIndex: number }>;
+  summaryPages: Array<{
+    id: string;
+    chapter: number;
+    title: string;
+    file: string;
+    pageIndex: number;
+    hasExamples: boolean;
+    alsoContentPage: number | null;
+  }>;
+  supplements: SupplementEntry[];
+  files: Array<{ file: string; pageCount: number; sha256: string }>;
+  notes: string[];
 }
 
 function sha256File(filePath: string): string {
@@ -159,14 +318,10 @@ function writeJson(filePath: string, value: unknown): void {
   writeFileSync(filePath, `${JSON.stringify(value, null, 2)}\n`, "utf8");
 }
 
-/** 文件名 → 讲次；重复副本排在正本之后 */
 function parseLecture(file: string): { lecture: number; copy: number } {
   const match = /笔记(\d+)(\((\d+)\))?\.pdf$/u.exec(file);
   if (!match) return { lecture: Number.MAX_SAFE_INTEGER, copy: Number.MAX_SAFE_INTEGER };
-  return {
-    lecture: Number(match[1]),
-    copy: match[3] ? Number(match[3]) : 0,
-  };
+  return { lecture: Number(match[1]), copy: match[3] ? Number(match[3]) : 0 };
 }
 
 function listSourcePdfs(sourceDir: string): string[] {
@@ -183,7 +338,7 @@ function runSwiftAudit(pdfPath: string, outPath: string): SwiftAuditResult {
   const result = spawnSync(
     "swift",
     [SWIFT_TOOL, "audit", "--pdf", pdfPath, "--out", outPath],
-    { encoding: "utf8", timeout: 600_000 },
+    { encoding: "utf8", timeout: 900_000 },
   );
   if (result.status !== 0) {
     throw new Error(
@@ -220,7 +375,7 @@ function renderPage(
       "--quality",
       String(quality),
     ],
-    { encoding: "utf8", timeout: 600_000 },
+    { encoding: "utf8", timeout: 900_000 },
   );
   if (result.status !== 0) {
     throw new Error(
@@ -229,43 +384,7 @@ function renderPage(
   }
 }
 
-/** 32×32 灰度缩略图平均差异 → 相似度（1 = 完全相同） */
-function thumbSimilarity(left: number[], right: number[]): number {
-  const length = Math.min(left.length, right.length);
-  if (length === 0) return 0;
-  let difference = 0;
-  for (let index = 0; index < length; index += 1) {
-    difference += Math.abs((left[index] ?? 0) - (right[index] ?? 0));
-  }
-  return 1 - difference / (length * 255);
-}
-
-/** 字符二元组 Dice 相似度；OCR 文本比对比缩略图更能区分白底页面 */
-function textSimilarity(left: string, right: string): number {
-  const normalize = (value: string): string => value.replace(/\s+/gu, "");
-  const grams = (value: string): Map<string, number> => {
-    const normalized = normalize(value);
-    const map = new Map<string, number>();
-    for (let index = 0; index < normalized.length - 1; index += 1) {
-      const gram = normalized.slice(index, index + 2);
-      map.set(gram, (map.get(gram) ?? 0) + 1);
-    }
-    return map;
-  };
-  const leftGrams = grams(left);
-  const rightGrams = grams(right);
-  if (leftGrams.size === 0 || rightGrams.size === 0) return 0;
-  let overlap = 0;
-  for (const [gram, count] of leftGrams) {
-    overlap += Math.min(count, rightGrams.get(gram) ?? 0);
-  }
-  const total =
-    [...leftGrams.values()].reduce((sum, value) => sum + value, 0) +
-    [...rightGrams.values()].reduce((sum, value) => sum + value, 0);
-  return total === 0 ? 0 : (2 * overlap) / total;
-}
-
-/** 底部 OCR 里找独立页码：只认纯数字、最靠下、水平居中附近 */
+/** 只认底部 14% 的独立数字，用于 footerUnreadPages，不参与 canonical 决策 */
 function detectPrintedPage(page: SwiftAuditPage): number | null {
   const candidates = page.bottomLines
     .map((line) => ({ text: line.text.trim(), x: line.x, y: line.y }))
@@ -278,19 +397,14 @@ function detectPrintedPage(page: SwiftAuditPage): number | null {
   return candidates[0]?.page ?? null;
 }
 
-function modeOf(values: number[]): number | null {
-  if (values.length === 0) return null;
-  const counts = new Map<number, number>();
-  for (const value of values) counts.set(value, (counts.get(value) ?? 0) + 1);
-  let best: number | null = null;
-  let bestCount = 0;
-  for (const [value, count] of counts) {
-    if (count > bestCount) {
-      best = value;
-      bestCount = count;
-    }
+function thumbSimilarity(left: number[], right: number[]): number {
+  const length = Math.min(left.length, right.length);
+  if (length === 0) return 0;
+  let difference = 0;
+  for (let index = 0; index < length; index += 1) {
+    difference += Math.abs((left[index] ?? 0) - (right[index] ?? 0));
   }
-  return best;
+  return 1 - difference / (length * 255);
 }
 
 function audit(sourceDir: string): void {
@@ -306,7 +420,6 @@ function audit(sourceDir: string): void {
   }
 
   const files: SourceFileRecord[] = [];
-  const pages: AuditPage[] = [];
   const swiftResults = new Map<string, SwiftAuditResult>();
   let totalPages = 0;
 
@@ -317,11 +430,8 @@ function audit(sourceDir: string): void {
     const originalSha = sha256File(originalPath);
 
     if (existsSync(copyPath)) {
-      const copySha = sha256File(copyPath);
-      if (copySha !== originalSha) {
-        throw new Error(
-          `content copy differs from source (refusing to overwrite): ${file}`,
-        );
+      if (sha256File(copyPath) !== originalSha) {
+        throw new Error(`content copy differs from source (refusing to overwrite): ${file}`);
       }
     } else {
       copyFileSync(originalPath, copyPath);
@@ -336,32 +446,6 @@ function audit(sourceDir: string): void {
     totalPages += result.pageCount;
     rmSync(tempAuditPath, { force: true });
 
-    const printedPages = result.pages.map((page) => detectPrintedPage(page));
-    const offsets = printedPages.flatMap((printed, index) =>
-      printed === null ? [] : [printed - (index + 1)],
-    );
-    const offset = modeOf(offsets);
-
-    for (const page of result.pages) {
-      const printedPage = detectPrintedPage(page);
-      pages.push({
-        file,
-        pageIndex: page.pageIndex,
-        printedPage,
-        printedPageSource: printedPage === null ? "unknown" : "ocr",
-        kind: "content",
-        dhash: page.dhash,
-        bottomText: page.bottomText,
-        widthPt: page.widthPt,
-        heightPt: page.heightPt,
-        pixelWidth: page.pixelWidth,
-        pixelHeight: page.pixelHeight,
-        thumb: page.thumb,
-        text: page.text,
-        duplicateOf: null,
-      });
-    }
-
     files.push({
       file,
       sha256: originalSha,
@@ -372,12 +456,10 @@ function audit(sourceDir: string): void {
       duplicateKind: null,
       copiedTo: path.relative(ROOT, copyPath),
     });
-    console.log(
-      `[audit] ${file}: ${result.pageCount} pages, offset ${offset ?? "?"}, printed ${printedPages.join(",")}`,
-    );
+    console.log(`[audit] ${file}: ${result.pageCount} pages`);
   }
 
-  // 重复文件：sha256 相同，保留排序靠前的一份
+  // 重复文件：sha256 相同（笔记5(1)）；近重复（笔记11(1)）按页数 + 页脚序列 + 缩略图判定
   const bySha = new Map<string, SourceFileRecord>();
   for (const record of files) {
     const existing = bySha.get(record.sha256);
@@ -390,27 +472,21 @@ function audit(sourceDir: string): void {
     }
   }
 
-  const canonicalFiles = new Set(
-    files.filter((file) => file.canonical).map((file) => file.file),
-  );
-
-  // 近重复文件：页数相同 + 印刷页码无冲突（至少 2 页相同）+ 缩略图平均相似度 >= 0.9
-  const printedPagesOf = (file: string): Array<number | null> =>
+  const footerOf = (file: string): Array<number | null> =>
     (swiftResults.get(file)?.pages ?? []).map((page) => detectPrintedPage(page));
+
   for (const record of files) {
     if (!record.canonical) continue;
-    const own = pages.filter((page) => page.file === record.file);
-    const ownPrinted = printedPagesOf(record.file);
+    const ownFooter = footerOf(record.file);
     for (const candidate of files) {
       if (!candidate.canonical || candidate.file === record.file) continue;
       if (candidate.pageCount !== record.pageCount) continue;
-      const other = pages.filter((page) => page.file === candidate.file);
-      const otherPrinted = printedPagesOf(candidate.file);
+      const otherFooter = footerOf(candidate.file);
       let matching = 0;
       let conflict = false;
-      for (let index = 0; index < ownPrinted.length; index += 1) {
-        const left = ownPrinted[index];
-        const right = otherPrinted[index];
+      for (let index = 0; index < ownFooter.length; index += 1) {
+        const left = ownFooter[index];
+        const right = otherFooter[index];
         if (left === null || right === null) continue;
         if (left !== right) {
           conflict = true;
@@ -419,140 +495,123 @@ function audit(sourceDir: string): void {
         matching += 1;
       }
       if (conflict || matching < 2) continue;
-      const similarities = own.map((page, index) => {
-        const counterpart = other[index];
-        return counterpart ? thumbSimilarity(page.thumb, counterpart.thumb) : 0;
-      });
+      const ownPages = swiftResults.get(record.file)?.pages ?? [];
+      const otherPages = swiftResults.get(candidate.file)?.pages ?? [];
       const average =
-        similarities.reduce((sum, value) => sum + value, 0) / similarities.length;
+        ownPages.reduce((sum, page, index) => {
+          const counterpart = otherPages[index];
+          return sum + (counterpart ? thumbSimilarity(page.thumb, counterpart.thumb) : 0);
+        }, 0) / Math.max(1, ownPages.length);
       if (average >= 0.9) {
         candidate.canonical = false;
         candidate.duplicateOf = record.file;
         candidate.duplicateKind = "near";
-        canonicalFiles.delete(candidate.file);
       }
     }
   }
 
-  // 章末总结页：每个文件最后一页且 OCR 文本 < 400 字（实测 5 张：3/4/10/11/12 讲末）
-  for (const page of pages) {
-    const record = swiftResults.get(page.file);
-    if (
-      canonicalFiles.has(page.file) &&
-      record &&
-      page.pageIndex === record.pageCount &&
-      page.text.replace(/\s+/gu, "").length < 400
-    ) {
-      page.kind = "summary";
-    }
-  }
-
-  // 重复页：只认两侧都读到同一印刷页码的页（OCR 证据，不做推断）
-  const duplicatesByHash: AuditJson["duplicatePages"] = [];
-  const canonicalPages = pages.filter((page) => canonicalFiles.has(page.file));
-  const printedGroups = new Map<number, AuditPage[]>();
-  for (const page of canonicalPages) {
-    if (page.printedPage === null) continue;
-    const group = printedGroups.get(page.printedPage) ?? [];
-    group.push(page);
-    printedGroups.set(page.printedPage, group);
-  }
-  for (const [printedPage, group] of [...printedGroups.entries()].sort(
-    (a, b) => a[0] - b[0],
-  )) {
-    if (new Set(group.map((page) => page.file)).size < 2) continue;
-    const primary = group[0];
-    if (!primary) continue;
-    for (const page of group.slice(1)) {
-      duplicatesByHash.push({
-        file: page.file,
-        pageIndex: page.pageIndex,
-        duplicateOf: `${primary.file} p${primary.pageIndex}`,
-        similarity: Number(textSimilarity(primary.text, page.text).toFixed(4)),
-        printedPage,
-        basis: "printed-page",
-      });
-    }
-  }
-
-  const crossFileOverlaps = [...printedGroups.entries()]
-    .filter(([, group]) => new Set(group.map((page) => page.file)).size > 1)
-    .map(([printedPage, group]) => ({
-      printedPage,
-      pages: group
-        .filter((page) => page.kind === "content")
-        .map((page) => ({
-          file: page.file,
-          pageIndex: page.pageIndex,
-          textSimilarity: Number(
-            textSimilarity(group[0]?.text ?? "", page.text).toFixed(3),
-          ),
-        })),
-    }))
-    .filter((overlap) => overlap.pages.length > 1)
-    .sort((a, b) => a.printedPage - b.printedPage);
-
-  const seenPrinted = new Set(
-    canonicalPages.flatMap((page) =>
-      page.printedPage === null ? [] : [page.printedPage],
-    ),
+  const canonicalFiles = new Set(
+    files.filter((file) => file.canonical).map((file) => file.file),
   );
-  const missingPrintedPages: number[] = [];
-  for (let page = 1; page <= 66; page += 1) {
-    if (!seenPrinted.has(page)) missingPrintedPages.push(page);
+  if (canonicalFiles.size !== 12) {
+    throw new Error(`expected 12 canonical PDFs, got ${canonicalFiles.size}`);
   }
 
-  const auditJson: AuditJson = {
-    generatedAt: new Date().toISOString(),
-    duplicateFiles: files
-      .filter((file) => file.duplicateOf !== null)
-      .map((file) => ({
-        file: file.file,
-        duplicateOf: file.duplicateOf as string,
-        sha256: file.sha256,
-        kind: file.duplicateKind ?? "byte",
-      })),
-    crossFileOverlaps,
-    duplicatePages: duplicatesByHash,
-    summaryPages: canonicalPages
-      .filter((page) => page.kind === "summary")
-      .map((page) => ({
-        file: page.file,
-        pageIndex: page.pageIndex,
-        printedPage: page.printedPage,
-      })),
-    manualNotes: [
-      "重复文件：笔记5(1) 与笔记5 字节一致（sha256 相同）；笔记11(1) 与笔记11 页数/印刷页码一致且缩略图平均相似度 >= 0.9，判为近重复。",
-      "任务书 §1.1 提到印刷页 20 / 26 / 51 / 52 跨 PDF 重叠；本审计只把「两侧都 OCR 到同一页码」记为重叠（52/59/62/63）。20/26/51 的相邻 PDF 末页实际是章末总结图（无印刷页码），未计为内容页重叠，需人工复核。",
-      "5 张章末总结图按「每个文件最后一页且 OCR 正文字数 < 400」识别，实测落在笔记3/4/10/11/12 讲末；任务书 §15.1 列的是 7/8/10/11/12，以本审计的图像证据为准。",
-      "笔记9 最后 1 页据任务书是第 4 箭 p20 的重复；该页无印刷页码，OCR 文本与笔记4 p1 相似度低（可能为翻拍/裁切），未自动计为重复页。",
-    ],
-    missingPrintedPages,
-    files: files.map((file) => {
-      const record = swiftResults.get(file.file);
-      return {
-        file: file.file,
-        pageCount: file.pageCount,
-        offset: null,
-        printedPages: (record?.pages ?? []).map((page) => detectPrintedPage(page)),
-      };
-    }),
+  const pageRecord = (file: string, pageIndex: number): SwiftAuditPage => {
+    const record = swiftResults.get(file)?.pages.find((page) => page.pageIndex === pageIndex);
+    if (!record) throw new Error(`missing PDF page ${file} p${pageIndex}`);
+    return record;
   };
 
-  // 渲染试点 pp.1–7：笔记1 是第 1 箭正本，页码按 1..7 人工映射（OCR 缺页码的页也覆盖）
-  const pilotFile = files.find(
-    (file) => file.canonical && /笔记1\.pdf$/u.test(file.file),
-  );
-  if (!pilotFile) throw new Error("missing 笔记1.pdf for pilot pages");
-  const pilotRecord = swiftResults.get(pilotFile.file);
-  if (!pilotRecord || pilotRecord.pageCount < PILOT_PAGES) {
-    throw new Error("笔记1.pdf has fewer than 7 pages");
+  // 66 个正文页：从人工校对的分章 pageIndexes 生成
+  const pages: ContentPage[] = [];
+  for (const chapter of CHAPTERS) {
+    chapter.pageIndexes.forEach((pageIndex, offset) => {
+      const printedPage = chapter.start + offset;
+      const file = fileOf(chapter.chapter);
+      if (!canonicalFiles.has(file)) throw new Error(`canonical file missing: ${file}`);
+      const record = pageRecord(file, pageIndex);
+      pages.push({
+        printedPage,
+        chapter: chapter.chapter,
+        file,
+        pageIndex,
+        footerPrinted: detectPrintedPage(record),
+        kind: "content",
+        alsoSummary: null,
+        asset: null,
+        ocr: null,
+        width: record.pixelWidth,
+        height: record.pixelHeight,
+        sha256: null,
+      });
+    });
   }
-  const sourcePages: SourcePagesEntry[] = [];
+
+  pages.sort((a, b) => a.printedPage - b.printedPage);
+  if (pages.length !== 66) throw new Error(`content pages ${pages.length} != 66`);
+  for (let printedPage = 1; printedPage <= 66; printedPage += 1) {
+    const matches = pages.filter((page) => page.printedPage === printedPage);
+    if (matches.length !== 1) {
+      throw new Error(`printed page ${printedPage} has ${matches.length} canonical rows`);
+    }
+  }
+
+  const summaries: SummaryEntry[] = SUMMARIES.map((summary) => {
+    const record = pageRecord(summary.file, summary.pageIndex);
+    return {
+      id: summary.id,
+      chapter: summary.chapter,
+      title: summary.title,
+      file: summary.file,
+      pageIndex: summary.pageIndex,
+      printedPage:
+        summary.alsoContentPage ??
+        detectPrintedPage(record),
+      kind: "summary",
+      hasExamples: summary.hasExamples,
+      alsoContentPage: summary.alsoContentPage,
+      asset: null,
+      ocr: null,
+    };
+  });
+
+  for (const summary of summaries) {
+    if (summary.alsoContentPage !== null) {
+      const content = pages.find((page) => page.printedPage === summary.alsoContentPage);
+      if (!content) throw new Error(`summary ${summary.id} points to missing content page`);
+      content.alsoSummary = summary.id;
+    }
+  }
+
+  const supplements: SupplementEntry[] = SUPPLEMENTS.map((supplement) => ({
+    ...supplement,
+    kind: "supplement",
+  }));
+
+  // unmapped：canonical PDF 的每一页必须落在 content / summary / supplement
+  const mappedKeys = new Set<string>();
+  for (const page of pages) mappedKeys.add(`${page.file}#${page.pageIndex}`);
+  for (const summary of summaries) mappedKeys.add(`${summary.file}#${summary.pageIndex}`);
+  for (const supplement of supplements) mappedKeys.add(`${supplement.file}#${supplement.pageIndex}`);
+
+  const unmappedPages: Array<{ file: string; pageIndex: number }> = [];
+  for (const file of canonicalFiles) {
+    const count = swiftResults.get(file)?.pageCount ?? 0;
+    for (let pageIndex = 1; pageIndex <= count; pageIndex += 1) {
+      if (!mappedKeys.has(`${file}#${pageIndex}`)) {
+        unmappedPages.push({ file, pageIndex });
+      }
+    }
+  }
+
+  const footerUnreadPages = pages
+    .filter((page) => page.footerPrinted === null)
+    .map((page) => page.printedPage);
+
+  // 试点 pp.1–7：图 + OCR
   for (let printedPage = 1; printedPage <= PILOT_PAGES; printedPage += 1) {
-    const target = pages.find(
-      (page) => page.file === pilotFile.file && page.pageIndex === printedPage,
-    );
+    const target = pages.find((page) => page.printedPage === printedPage);
     if (!target) throw new Error(`missing pilot page ${printedPage}`);
 
     const tmpJpg = path.join(TMP_DIR, `p${String(printedPage).padStart(3, "0")}.jpg`);
@@ -589,41 +648,17 @@ function audit(sourceDir: string): void {
       text: ocrRaw.text,
     });
 
-    sourcePages.push({
-      printedPage,
-      file: target.file,
-      pageIndex: target.pageIndex,
-      kind: "content",
-      asset: `assets/${assetName}`,
-      ocr: `ocr/${ocrName}`,
-      width: ocrRaw.width,
-      height: ocrRaw.height,
-      sha256: assetSha,
-    });
+    target.asset = `assets/${assetName}`;
+    target.ocr = `ocr/${ocrName}`;
+    target.sha256 = assetSha;
+    target.width = ocrRaw.width;
+    target.height = ocrRaw.height;
     console.log(
-      `[render] p${printedPage} ← ${target.file} p${target.pageIndex} → ${assetName} (${ocrRaw.width}×${ocrRaw.height})`,
+      `[render] p${printedPage} ← ${target.file} p${target.pageIndex} → ${assetName}`,
     );
   }
 
-  // 未渲染的页只登记元数据
-  for (const page of pages) {
-    if (page.kind !== "content" || page.printedPage === null) continue;
-    if (page.printedPage <= PILOT_PAGES) continue;
-    sourcePages.push({
-      printedPage: page.printedPage,
-      file: page.file,
-      pageIndex: page.pageIndex,
-      kind: "content",
-      asset: null,
-      ocr: null,
-      width: page.pixelWidth,
-      height: page.pixelHeight,
-      sha256: null,
-    });
-  }
-  sourcePages.sort((a, b) => a.printedPage - b.printedPage || a.file.localeCompare(b.file));
-
-  const sourceJson: SourceJson = {
+  const sourceJson = {
     source: "本地 PDF：张弓言语十二箭（用户提供的内部资料，仅个人学习）",
     generatedAt: new Date().toISOString(),
     files,
@@ -631,30 +666,158 @@ function audit(sourceDir: string): void {
     totalPages,
   };
 
+  const sourcePages: SourcePagesJson = {
+    generatedAt: new Date().toISOString(),
+    canonicalVersion: 2,
+    pilotPrintedPages: [1, 2, 3, 4, 5, 6, 7],
+    pages,
+    summaries,
+    supplements,
+  };
+
+  const auditJson: AuditJson = {
+    generatedAt: new Date().toISOString(),
+    canonicalVersion: 2,
+    duplicateFiles: files
+      .filter((file) => file.duplicateOf !== null)
+      .map((file) => ({
+        file: file.file,
+        duplicateOf: file.duplicateOf as string,
+        sha256: file.sha256,
+        kind: file.duplicateKind ?? "byte",
+      })),
+    crossFileOverlaps: [],
+    footerUnreadPages,
+    unmappedPages,
+    summaryPages: summaries.map((summary) => ({
+      id: summary.id,
+      chapter: summary.chapter,
+      title: summary.title,
+      file: summary.file,
+      pageIndex: summary.pageIndex,
+      printedPage: summary.printedPage,
+      hasExamples: summary.hasExamples,
+      alsoContentPage: summary.alsoContentPage,
+    })),
+    supplements,
+    files: files.map((file) => ({
+      file: file.file,
+      pageCount: file.pageCount,
+      sha256: file.sha256,
+    })),
+    notes: [
+      "页码/题干/总结判断一律以图片为准；PDF 内嵌文字层不可信。笔记9 p5 的文字层写“第 4 箭 p20”，图片实际是“并列关系总结”。",
+      "5(1) 与 11(1) 不是独立正文页：5(1) 与 5 字节一致；11(1) 与 11 页数/页脚一致且缩略图近似。",
+      "笔记5 p7 同时是正文 p32 与总结 s05（带例题）；笔记7 p8 同时是正文 p46 与总结 s07（带例题）。",
+      "supplements 是 4 个无页码续页/误印页：笔记2 p2、笔记7 p2、笔记8 p3、笔记12 p1；不计入 66 个正文页。",
+      "footerUnreadPages 只表示页脚 OCR 没读到数字，不代表缺页；真实缺口看 unmappedPages（必须为空）。",
+    ],
+  };
+
   writeJson(path.join(CONTENT_DIR, "source.json"), sourceJson);
   writeJson(path.join(CONTENT_DIR, "audit.json"), auditJson);
-  writeJson(path.join(CONTENT_DIR, "source-pages.json"), {
-    generatedAt: new Date().toISOString(),
-    pilotPrintedPages: [1, 2, 3, 4, 5, 6, 7],
-    pages: sourcePages,
-  });
-
-  writeReadme(files, totalPages);
+  writeJson(path.join(CONTENT_DIR, "source-pages.json"), sourcePages);
+  writeCanonicalMap(pages, summaries, supplements, footerUnreadPages);
+  writeReadme(files, totalPages, summaries, supplements);
 
   rmSync(TMP_DIR, { recursive: true, force: true });
 
   console.log(
-    `[audit] ${files.length} files / ${totalPages} pages; duplicate files ${auditJson.duplicateFiles.length}; overlaps ${crossFileOverlaps.length}; summary ${auditJson.summaryPages.length}`,
+    `[audit] 66 content / ${summaries.length} summaries / ${supplements.length} supplements; footer-unread ${footerUnreadPages.length}; unmapped ${unmappedPages.length}`,
+  );
+  if (unmappedPages.length > 0) {
+    throw new Error(`unmapped pages: ${JSON.stringify(unmappedPages)}`);
+  }
+}
+
+function writeCanonicalMap(
+  pages: ContentPage[],
+  summaries: SummaryEntry[],
+  supplements: SupplementEntry[],
+  footerUnreadPages: number[],
+): void {
+  const lines = [
+    "# 张弓言语十二箭 · canonical 页码表（T10.4）",
+    "",
+    "> 以图片为准，不以 PDF 内嵌文字层为准。66 个正文页 1–66 各一条；",
+    "> 章末总结页单独列出；无页码续页/误印页进 supplements。",
+    "",
+    "## 正文页 1–66",
+    "",
+    "| 印刷页 | 文件 | PDF 页 | kind | 有例题 | 备注 |",
+    "|---:|---|---:|---|---|---|",
+    ...pages.map((page) => {
+      const summary = summaries.find((item) => item.id === page.alsoSummary);
+      return `| ${page.printedPage} | ${page.file} | ${page.pageIndex} | content | ${
+        summary?.hasExamples ? "是" : "否"
+      } | ${summary ? `同时是总结 ${summary.id}（${summary.title}）` : ""} |`;
+    }),
+    "",
+    "## 章末总结页",
+    "",
+    "| id | 印刷页 | 文件 | PDF 页 | 有例题 | 同时是正文页 | 标题 |",
+    "|---|---:|---|---:|---|---:|---|",
+    ...summaries.map(
+      (summary) =>
+        `| ${summary.id} | ${summary.printedPage ?? "—"} | ${summary.file} | ${summary.pageIndex} | ${
+          summary.hasExamples ? "是" : "否"
+        } | ${summary.alsoContentPage ?? "—"} | ${summary.title} |`,
+    ),
+    "",
+    "## supplements（不计入 66 个正文页）",
+    "",
+    "| 文件 | PDF 页 | 归入印刷页 | 理由 |",
+    "|---|---:|---:|---|",
+    ...supplements.map(
+      (supplement) =>
+        `| ${supplement.file} | ${supplement.pageIndex} | ${supplement.attachedTo} | ${supplement.reason} |`,
+    ),
+    "",
+    "## 页脚 OCR 未读到的正文页",
+    "",
+    footerUnreadPages.length > 0
+      ? `footerUnreadPages：${footerUnreadPages.join(", ")}。这些页的页码由分章顺序与图片内容确认，不代表缺页。`
+      : "footerUnreadPages：无。",
+    "",
+    "## 重复文件",
+    "",
+    "- 笔记5(1) 与 笔记5 字节一致（sha256 相同），不进入 canonical。",
+    "- 笔记11(1) 与 笔记11 页数/页脚一致、缩略图近似，不进入 canonical。",
+    "",
+    "## 反例：PDF 文字层不可信",
+    "",
+    "笔记9 p5 的 PDF 内嵌文字层写的是“第 4 箭 p20”，但图片实际是“并列关系总结”。",
+    "因此页码、题干、总结判断全部以图片为准；OCR 只做搜索层。",
+    "",
+  ];
+  writeFileSync(path.join(CONTENT_DIR, "canonical-map.md"), lines.join("\n"), "utf8");
+  writeFileSync(
+    path.join(ROOT, "docs", "evidence", "t10", "canonical-map.md"),
+    lines.join("\n"),
+    "utf8",
   );
 }
 
-function writeReadme(files: SourceFileRecord[], totalPages: number): void {
+function writeReadme(
+  files: SourceFileRecord[],
+  totalPages: number,
+  summaries: SummaryEntry[],
+  supplements: SupplementEntry[],
+): void {
   const lines = [
     "# 张弓言语十二箭 · 本地内容",
     "",
     "> 来源：用户提供的本地 PDF「张弓言语十二箭」笔记 1–12（14 个文件，含 2 个重复副本）。",
     "> 用途：**仅个人本地学习**，不公开、不分发、不商用、不部署公网。",
     "> 版权归原作者 / 上岸村所有；授权或条款变化时删除整个 `content/yanyu/` 目录。",
+    "",
+    "## 页码规则（重要）",
+    "",
+    "- **以图片为准，不以 PDF 内嵌文字层为准**。笔记9 p5 的文字层写“第 4 箭 p20”，",
+    "  图片实际是“并列关系总结”。",
+    "- 66 个正文页 1–66 各一条，见 `canonical-map.md`。",
+    "- 5(1)、11(1) 是重复副本，不是独立正文页。",
+    "- 无页码续页/误印页见 `canonical-map.md` 的 supplements，不计入 66。",
     "",
     "## 源文件 sha256",
     "",
@@ -663,21 +826,22 @@ function writeReadme(files: SourceFileRecord[], totalPages: number): void {
     ...files.map(
       (file) =>
         `| ${file.file} | ${file.pageCount} | ${file.bytes} | \`${file.sha256}\` | ${
-          file.duplicateOf ? `与 ${file.duplicateOf} 字节一致` : "正本"
+          file.duplicateOf ? `与 ${file.duplicateOf} 重复（${file.duplicateKind}）` : "正本"
         } |`,
     ),
     "",
-    `合计 ${files.length} 个文件 / ${totalPages} 页。`,
+    `合计 ${files.length} 个文件 / ${totalPages} 页；canonical 正文 66 页、总结 ${summaries.length} 页、supplements ${supplements.length} 页。`,
     "",
     "## 目录",
     "",
     "- `source/`：源 PDF 只读副本（不修改原件）",
     "- `source.json`：文件清单 + sha256 + 页数",
-    "- `source-pages.json`：印刷页 → 文件 / 页码 / asset / OCR",
-    "- `audit.json`：重复文件、重复页、跨文件重叠、章末总结页",
+    "- `source-pages.json`：66 正文页 + 9 总结页 + 4 supplements",
+    "- `audit.json`：重复文件、footerUnreadPages、unmappedPages、总结表",
+    "- `canonical-map.md`：人工校对后的页码表",
     "- `assets/{sha256}.jpg`：250dpi 原稿页（试点 pp.1–7）",
     "- `ocr/p00N.json`：Vision OCR 行文本 + bbox（只用于搜索）",
-    "- `src/`：作者稿；`pages/`：构建产物（T10.2/T10.3）",
+    "- `src/`：作者稿；`pages/`：构建产物",
     "",
     "## 重跑",
     "",
@@ -690,25 +854,24 @@ function writeReadme(files: SourceFileRecord[], totalPages: number): void {
   writeFileSync(path.join(CONTENT_DIR, "README.md"), lines.join("\n"), "utf8");
 }
 
-function readSourcePages(): { pages: SourcePagesEntry[] } | null {
-  return readJson<{ pages: SourcePagesEntry[] }>(
-    path.join(CONTENT_DIR, "source-pages.json"),
-  );
-}
-
 function check(): number {
   const failures: string[] = [];
   const sourceDir = process.env.YANYU_SOURCE_DIR ?? DEFAULT_SOURCE_DIR;
-  const sourceJson = readJson<SourceJson>(path.join(CONTENT_DIR, "source.json"));
+  const sourceJson = readJson<{
+    files: SourceFileRecord[];
+    totalFiles: number;
+    totalPages: number;
+  }>(path.join(CONTENT_DIR, "source.json"));
   const auditJson = readJson<AuditJson>(path.join(CONTENT_DIR, "audit.json"));
-  const sourcePages = readSourcePages();
+  const sourcePages = readJson<SourcePagesJson>(
+    path.join(CONTENT_DIR, "source-pages.json"),
+  );
 
   if (!sourceJson) failures.push("source.json 缺失");
   if (!auditJson) failures.push("audit.json 缺失");
   if (!sourcePages) failures.push("source-pages.json 缺失");
   if (!sourceJson || !auditJson || !sourcePages) {
-    printCheck(failures, []);
-    return 1;
+    return printCheck(failures, []);
   }
 
   if (sourceJson.totalFiles !== 14) failures.push(`文件数 ${sourceJson.totalFiles} ≠ 14`);
@@ -733,14 +896,59 @@ function check(): number {
     }
   }
 
-  if (auditJson.duplicateFiles.length < 2) failures.push("重复文件记录 < 2");
-  if (auditJson.manualNotes.length < 3) failures.push("audit.manualNotes 少于 3 条");
-  if (auditJson.summaryPages.length !== 5) {
-    failures.push(`章末总结页 ${auditJson.summaryPages.length} ≠ 5`);
+  if (sourcePages.canonicalVersion !== 2) failures.push("source-pages 不是 canonical v2");
+  if (sourcePages.pages.length !== 66) {
+    failures.push(`正文页 ${sourcePages.pages.length} ≠ 66`);
+  }
+  const printed = new Set<number>();
+  for (const page of sourcePages.pages) {
+    if (page.printedPage < 1 || page.printedPage > 66) {
+      failures.push(`正文页越界：${page.printedPage}`);
+    }
+    if (printed.has(page.printedPage)) {
+      failures.push(`正文页重复：${page.printedPage}`);
+    }
+    printed.add(page.printedPage);
+  }
+  for (let page = 1; page <= 66; page += 1) {
+    if (!printed.has(page)) failures.push(`正文页缺失：${page}`);
+  }
+
+  if (sourcePages.summaries.length !== 9) {
+    failures.push(`总结页 ${sourcePages.summaries.length} ≠ 9`);
+  }
+  if (!sourcePages.summaries.some((summary) => summary.hasExamples)) {
+    failures.push("总结页没有任何 hasExamples=true");
+  }
+  for (const summary of sourcePages.summaries) {
+    if (summary.alsoContentPage !== null) {
+      const content = sourcePages.pages.find(
+        (page) => page.printedPage === summary.alsoContentPage,
+      );
+      if (!content || content.alsoSummary !== summary.id) {
+        failures.push(`总结 ${summary.id} 与正文页 ${summary.alsoContentPage} 双向不一致`);
+      }
+    }
+  }
+
+  if (sourcePages.supplements.length !== 4) {
+    failures.push(`supplements ${sourcePages.supplements.length} ≠ 4`);
+  }
+  for (const supplement of sourcePages.supplements) {
+    if (!printed.has(supplement.attachedTo)) {
+      failures.push(`supplement ${supplement.file} p${supplement.pageIndex} 归入不存在的正文页 ${supplement.attachedTo}`);
+    }
+  }
+
+  if (auditJson.unmappedPages.length !== 0) {
+    failures.push(`unmappedPages ${auditJson.unmappedPages.length} 个（必须为 0）`);
+  }
+  if (auditJson.duplicateFiles.length !== 2) {
+    failures.push(`重复文件 ${auditJson.duplicateFiles.length} ≠ 2`);
   }
 
   const pilot = sourcePages.pages.filter(
-    (page) => page.printedPage >= 1 && page.printedPage <= PILOT_PAGES && page.kind === "content",
+    (page) => page.printedPage >= 1 && page.printedPage <= PILOT_PAGES,
   );
   if (pilot.length !== PILOT_PAGES) failures.push(`试点页 ${pilot.length} ≠ 7`);
 
@@ -754,12 +962,12 @@ function check(): number {
       failures.push(`p${page.printedPage} 缺 OCR`);
       continue;
     }
-    const assetPath = path.join(CONTENT_DIR, page.asset);
-    const ocrPath = path.join(CONTENT_DIR, page.ocr);
-    if (!existsSync(assetPath)) {
+    if (!existsSync(path.join(CONTENT_DIR, page.asset))) {
       failures.push(`p${page.printedPage} 图片不存在：${page.asset}`);
     }
-    const ocr = readJson<{ text: string; width: number; height: number }>(ocrPath);
+    const ocr = readJson<{ text: string; width: number; height: number }>(
+      path.join(CONTENT_DIR, page.ocr),
+    );
     if (!ocr) {
       failures.push(`p${page.printedPage} OCR 无法解析`);
       continue;
@@ -776,10 +984,12 @@ function check(): number {
 
   const lines = [
     `✓ 文件 ${sourceJson.totalFiles} 个 / 页数 ${sourceJson.totalPages}`,
+    `✓ 正文页 1–66 各一条（${sourcePages.pages.length}）`,
+    `✓ 总结页 ${sourcePages.summaries.length}（hasExamples ${sourcePages.summaries.filter((summary) => summary.hasExamples).length}）`,
+    `✓ supplements ${sourcePages.supplements.length}`,
+    `✓ unmappedPages ${auditJson.unmappedPages.length}`,
     `✓ 重复文件 ${auditJson.duplicateFiles.length} 个`,
-    `✓ 跨文件重叠 ${auditJson.crossFileOverlaps.length} 组`,
-    `✓ 重复页 ${auditJson.duplicatePages.length} 条`,
-    `✓ 章末总结 ${auditJson.summaryPages.length} 页`,
+    `✓ footerUnreadPages ${auditJson.footerUnreadPages.length} 页（不代表缺页）`,
     `✓ 试点 pp.1–7 图片 + OCR ${pilot.length}/7`,
     `✓ p1 OCR 含「中心理解题」`,
     `✓ 源文件 sha256 前后一致（只读复制）`,
