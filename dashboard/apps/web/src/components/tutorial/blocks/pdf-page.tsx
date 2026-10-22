@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { Maximize2 } from "lucide-react";
+import { ChevronDown, Maximize2 } from "lucide-react";
 import type { RawPdfPageBlock } from "@kg/tutorial";
 import { toAssetUrl } from "@kg/tutorial/asset-url";
 import { RichParagraph } from "@/components/tutorial/rich-text";
@@ -13,7 +13,8 @@ import {
 /**
  * 原稿页块（T10.2）
  *
- * - 缩略图直接显示整页扫描（含手写批注），点击打开全屏
+ * - 默认折叠，避免长文段被原稿缩略图打断
+ * - 展开后显示整页扫描（含手写批注），可全屏查看
  * - src 一律经 toAssetUrl(src, tutorialKey)；不接受 rich-text / option.media 图片
  * - width/height 写在 img 上，避免加载抖动
  */
@@ -53,53 +54,78 @@ export function PdfPageBlock({
       <RichParagraph tokens={block.caption} />
     ) : null;
 
+  const title = `${block.title ?? "原稿对照"} · p.${block.pageNumber}${
+    block.sourceLabel ? ` · ${block.sourceLabel}` : ""
+  }`;
+
   return (
     <figure
       data-pdf-page={block.id}
       data-pdf-page-number={block.pageNumber}
-      className="rounded-card border border-line bg-surface p-3"
+      className="rounded-card border border-line bg-surface"
     >
-      <div className="mb-2 flex flex-wrap items-center justify-between gap-2">
-        <figcaption className="min-w-0 text-[11px] text-subtle">
-          {block.title ?? "原稿对照"} · p.{block.pageNumber}
-          {block.sourceLabel ? ` · ${block.sourceLabel}` : ""}
-        </figcaption>
-        <button
-          type="button"
-          onClick={() => setOpen(true)}
-          className="inline-flex shrink-0 items-center gap-1 rounded-[6px] border border-line px-2 py-1 text-[11px] text-muted hover:bg-surface-2 hover:text-ink"
-        >
-          <Maximize2 className="size-3" aria-hidden />
-          全屏查看
-        </button>
-      </div>
+      <figcaption className="sr-only">{title}</figcaption>
 
-      <button
-        type="button"
-        onClick={() => setOpen(true)}
-        aria-label={`打开原稿第 ${block.pageNumber} 页全屏`}
-        className="block w-full overflow-hidden rounded-[6px] border border-line bg-white text-left"
-      >
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img
-          src={toAssetUrl(block.src, tutorialKey)}
-          alt={block.alt}
-          width={block.width}
-          height={block.height}
-          loading="lazy"
-          decoding="async"
-          className="block h-auto w-full"
-          style={
-            block.width && block.height
-              ? { aspectRatio: `${block.width} / ${block.height}` }
-              : undefined
-          }
-        />
-      </button>
+      <details className="group">
+        <summary className="flex cursor-pointer list-none flex-wrap items-center justify-between gap-2 px-3 py-2.5 text-[11px] text-subtle hover:text-ink">
+          <span className="min-w-0">
+            {title}
+            <span className="ml-2 text-[10px] text-subtle">
+              默认折叠 · 点击展开
+            </span>
+          </span>
+          <span className="inline-flex shrink-0 items-center gap-1 rounded-[4px] border border-line px-1.5 py-0.5 text-[10px] text-muted">
+            展开
+            <ChevronDown
+              className="size-3 transition-transform group-open:rotate-180"
+              aria-hidden
+            />
+          </span>
+        </summary>
 
-      {caption ? (
-        <div className="mt-2 text-[11px] leading-5 text-muted">{caption}</div>
-      ) : null}
+        <div className="border-t border-line p-3">
+          <div className="mb-2 flex flex-wrap items-center justify-between gap-2">
+            <p className="text-[11px] text-subtle">
+              原稿 p.{block.pageNumber}（含手写批注）
+            </p>
+            <button
+              type="button"
+              onClick={() => setOpen(true)}
+              className="inline-flex shrink-0 items-center gap-1 rounded-[6px] border border-line px-2 py-1 text-[11px] text-muted hover:bg-surface-2 hover:text-ink"
+            >
+              <Maximize2 className="size-3" aria-hidden />
+              全屏查看
+            </button>
+          </div>
+
+          <button
+            type="button"
+            onClick={() => setOpen(true)}
+            aria-label={`打开原稿第 ${block.pageNumber} 页全屏`}
+            className="block w-full overflow-hidden rounded-[6px] border border-line bg-white text-left"
+          >
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src={toAssetUrl(block.src, tutorialKey)}
+              alt={block.alt}
+              width={block.width}
+              height={block.height}
+              loading="lazy"
+              decoding="async"
+              className="block h-auto w-full"
+              style={
+                block.width && block.height
+                  ? { aspectRatio: `${block.width} / ${block.height}` }
+                  : undefined
+              }
+            />
+          </button>
+
+          {caption ? (
+            <div className="mt-2 text-[11px] leading-5 text-muted">{caption}</div>
+          ) : null}
+        </div>
+      </details>
 
       {open ? (
         <PdfPageViewer
