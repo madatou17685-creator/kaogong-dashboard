@@ -268,10 +268,29 @@ export interface RawMaterialHighlightBlock extends RawBlockBase {
   footer?: RawRichParagraph;
 }
 
+/** 原稿扫描页（T10.2）：整页图片 + 只用于搜索/无障碍的 OCR 文本 */
+export interface RawPdfPageBlock extends RawBlockBase {
+  type: "pdf-page";
+  title?: string;
+  src: string;
+  alt: string;
+  /** 印刷页码（正整数） */
+  pageNumber: number;
+  sourceLabel?: string;
+  caption?: string | RawRichParagraph;
+  /** 只用于搜索/无障碍，不作为题干/答案来源 */
+  ocrText: string;
+  width?: number;
+  height?: number;
+}
+
 export interface RawQuestionOption {
   key: string;
   text?: string | RawRichParagraph;
   media?: RawMedia;
+  /** 选项级批注，提交后显示；空字符串不渲染 */
+  note?: string | RawRichParagraph;
+  noteTone?: "positive" | "negative" | "neutral";
 }
 
 export interface RawAnalysisSupplement {
@@ -321,7 +340,7 @@ export interface RawUnknownBlock extends RawBlockBase {
 
 export type RawBlock = RawKnownBlock | RawUnknownBlock;
 
-/** 15 种已知块（不含未知兜底） */
+/** 16 种已知块（不含未知兜底） */
 export type RawKnownBlock =
   | RawProseBlock
   | RawSectionHeadingBlock
@@ -337,6 +356,7 @@ export type RawKnownBlock =
   | RawMediaBlock
   | RawCtaPanelBlock
   | RawMaterialHighlightBlock
+  | RawPdfPageBlock
   | RawExampleRevealBlock;
 
 /**

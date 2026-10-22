@@ -113,6 +113,9 @@ const ROUTES: RouteDef[] = [
   { path: "/tutorials/ziliaofenxi/ziliaofenxi-c1-p3", slug: "tutorials-c1-p3" },
   { path: "/tutorials/ziliaofenxi/ziliaofenxi-c17", slug: "tutorials-c17" },
   { path: "/tutorials/ziliaofenxi/ziliaofenxi-c9", slug: "tutorials-c9" },
+  { path: "/tutorials/yanyu/yanyu-c1-p1", slug: "tutorials-yanyu-c1-p1" },
+  { path: "/tutorials/yanyu/yanyu-c1-p2", slug: "tutorials-yanyu-c1-p2" },
+  { path: "/tutorials/yanyu/yanyu-c1-p3", slug: "tutorials-yanyu-c1-p3" },
 ];
 
 const OUT_DIR = path.join(PROJECT_ROOT, "docs/evidence/m5/t53");

@@ -30,6 +30,7 @@ export const KNOWN_BLOCK_TYPES: ReadonlySet<string> = new Set([
   "media",
   "cta-panel",
   "material-highlight",
+  "pdf-page",
   "example-reveal",
 ]);
 
@@ -42,6 +43,7 @@ export interface TutorialPageStats {
   fractions: number;
   hintTerms: number;
   materialHighlights: number;
+  pdfPages: number;
   unknownBlocks: number;
   /** 页面内图片引用数（同一图片被两题复用时计 2 次） */
   imageRefs: number;
@@ -123,6 +125,7 @@ export function collectPageStats(page: Pick<RawPage, "blocks">): TutorialPageSta
     fractions: countFractionsIn(page),
     hintTerms: countHintTermsIn(page),
     materialHighlights: 0,
+    pdfPages: 0,
     unknownBlocks: 0,
     imageRefs: collectImageRefs(page).length,
     imageSrcs: collectImageSources(page),
@@ -136,6 +139,7 @@ export function collectPageStats(page: Pick<RawPage, "blocks">): TutorialPageSta
     if (type === "table") stats.tables += 1;
     if (type === "formula") stats.formulas += 1;
     if (type === "material-highlight") stats.materialHighlights += 1;
+    if (type === "pdf-page") stats.pdfPages += 1;
 
     if (
       type === "example-reveal" &&
@@ -162,6 +166,7 @@ export function aggregateTutorialCounts(
     hintTerms: 0,
     images: 0,
     materialHighlights: 0,
+    pdfPages: 0,
     unknownBlocks: 0,
   };
 
@@ -175,6 +180,7 @@ export function aggregateTutorialCounts(
     counts.fractions += stats.fractions;
     counts.hintTerms += stats.hintTerms;
     counts.materialHighlights += stats.materialHighlights;
+    counts.pdfPages = (counts.pdfPages ?? 0) + stats.pdfPages;
     counts.unknownBlocks += stats.unknownBlocks;
     counts.images += stats.imageRefs;
   }

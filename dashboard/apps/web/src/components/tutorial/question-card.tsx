@@ -22,6 +22,7 @@ import { Figure } from "@/components/tutorial/figure";import {
   HintHighlightProvider,
 } from "@/components/tutorial/hint-highlight-context";
 import { useTutorialProgress } from "@/components/tutorial/use-tutorial-progress";
+import { RichParagraph } from "@/components/tutorial/rich-text";
 import { AnalysisSupplements } from "@/components/tutorial/analysis-supplements";
 import { cn } from "@/lib/cn";
 
@@ -33,7 +34,13 @@ import { cn } from "@/lib/cn";
  * - hintTerms 联动：整道题共用一个 Provider
  * - 收藏 / 块级笔记 / 排除一个错误选项；本轮为本地状态
  */
-export function QuestionCard({ block }: { block: RawExampleRevealBlock }) {
+export function QuestionCard({
+  block,
+  tutorialKey = "ziliaofenxi",
+}: {
+  block: RawExampleRevealBlock;
+  tutorialKey?: string;
+}) {
   const {
     ready,
     progress,
@@ -284,7 +291,7 @@ export function QuestionCard({ block }: { block: RawExampleRevealBlock }) {
                     {option.media ? (
                       <span className="mt-1 block max-w-full rounded-xl border border-line bg-[#F8FAFC] p-1.5">
                         <img
-                          src={toAssetUrl(option.media.src)}
+                          src={toAssetUrl(option.media.src, tutorialKey)}
                           alt={option.media.alt}
                           loading="lazy"
                           decoding="async"
@@ -295,6 +302,27 @@ export function QuestionCard({ block }: { block: RawExampleRevealBlock }) {
                               : undefined
                           }
                         />
+                      </span>
+                    ) : null}
+                    {submitted &&
+                    option.note &&
+                    (typeof option.note !== "string" ||
+                      option.note.trim().length > 0) ? (
+                      <span
+                        className={cn(
+                          "mt-1 block border-l-2 pl-2 text-[12px] leading-5",
+                          option.noteTone === "positive"
+                            ? "border-positive/40 text-positive"
+                            : option.noteTone === "negative"
+                              ? "border-negative/40 text-negative"
+                              : "border-line text-muted",
+                        )}
+                      >
+                        {typeof option.note === "string" ? (
+                          option.note
+                        ) : (
+                          <RichParagraph tokens={option.note} />
+                        )}
                       </span>
                     ) : null}
                   </span>

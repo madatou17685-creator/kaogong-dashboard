@@ -10,6 +10,8 @@ import { FlowBlock } from "@/components/tutorial/blocks/flow";
 import { FormulaBlock } from "@/components/tutorial/blocks/formula";
 import { KeyPointBlock } from "@/components/tutorial/blocks/key-point";
 import { MediaBlock } from "@/components/tutorial/blocks/media";
+import { PdfPageBlock } from "@/components/tutorial/blocks/pdf-page";
+import type { PdfPageEntry } from "@/components/tutorial/pdf-page-viewer";
 import { ProseBlock } from "@/components/tutorial/blocks/prose";
 import { SectionHeadingBlock } from "@/components/tutorial/blocks/section-heading";
 import { TipBlock } from "@/components/tutorial/blocks/tip";
@@ -26,7 +28,7 @@ import { BlockNote } from "@/components/tutorial/block-note";
  *  - example-reveal / material-highlight 是客户端小岛
  *  - 未知块走 <details> 原始 JSON
  */
-function renderBlock(block: RawBlock) {
+function renderBlock(block: RawBlock, tutorialKey: string, pdfPageGroup: PdfPageEntry[]) {
   if (isBlockOfType(block, "prose")) return <ProseBlock block={block} />;
   if (isBlockOfType(block, "section-heading")) {
     return <SectionHeadingBlock block={block} />;
@@ -50,8 +52,17 @@ function renderBlock(block: RawBlock) {
   if (isBlockOfType(block, "cta-panel")) {
     return <CtaPanelBlock block={block} />;
   }
+  if (isBlockOfType(block, "pdf-page")) {
+    return (
+      <PdfPageBlock
+        block={block}
+        tutorialKey={tutorialKey}
+        group={pdfPageGroup}
+      />
+    );
+  }
   if (isBlockOfType(block, "example-reveal")) {
-    return <QuestionCard block={block} />;
+    return <QuestionCard block={block} tutorialKey={tutorialKey} />;
   }
   if (isBlockOfType(block, "material-highlight")) {
     return <MaterialHighlightBlock block={block} />;
@@ -74,14 +85,17 @@ const NOTE_BLOCK_TYPES = new Set([
   "card-grid",
   "media",
   "cta-panel",
+  "pdf-page",
 ]);
 
 export function BlockRenderer({
   block,
   tutorialKey = "ziliaofenxi",
+  pdfPageGroup = [],
 }: {
   block: RawBlock;
   tutorialKey?: string;
+  pdfPageGroup?: PdfPageEntry[];
 }) {
   return (
     <div
@@ -93,7 +107,7 @@ export function BlockRenderer({
       {NOTE_BLOCK_TYPES.has(block.type) ? (
         <BlockNote blockId={block.id} />
       ) : null}
-      {renderBlock(block)}
+      {renderBlock(block, tutorialKey, pdfPageGroup)}
     </div>
   );
 }

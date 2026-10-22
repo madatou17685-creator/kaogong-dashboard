@@ -216,6 +216,9 @@ export function TutorialSearch({
                         <p className="text-xs font-medium text-ink">
                           {result.pageTitle}
                           <span className="ml-2 font-normal text-subtle">
+                            {result.source === "scan" ? "原稿" : "讲义"}
+                          </span>
+                          <span className="ml-2 font-normal text-subtle">
                             {result.pageId}
                           </span>
                         </p>

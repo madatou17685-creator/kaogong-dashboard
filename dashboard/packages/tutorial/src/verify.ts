@@ -257,11 +257,17 @@ export function verifyTutorial(
 
   const counts = aggregateTutorialCounts(pages);
 
+  // 兼容旧 manifest：pdfPages 缺失按 0 处理，避免 TUT-04 把 undefined 误报为不一致
+  const manifestCounts: TutorialCounts = {
+    ...manifest.counts,
+    pdfPages: manifest.counts.pdfPages ?? 0,
+  };
+
   // manifest 计数必须与复算一致（允许部分导入，但数字必须真实）
   const mismatches: string[] = [];
   for (const key of Object.keys(counts) as Array<keyof TutorialCounts>) {
-    if (counts[key] !== manifest.counts[key]) {
-      mismatches.push(`${key}: 实际 ${counts[key]} / manifest ${manifest.counts[key]}`);
+    if (counts[key] !== manifestCounts[key]) {
+      mismatches.push(`${key}: 实际 ${counts[key]} / manifest ${manifestCounts[key]}`);
     }
   }
   add(
@@ -387,6 +393,37 @@ export function verifyTutorial(
       uniqueAssets.add(fileName);
       if (!existsSync(path.join(contentDir, "assets", fileName))) {
         assetProblems.push(`${page.id} 资源缺失：${src}`);
+      }
+    }
+
+    for (const block of page.blocks) {
+      if (!isBlockOfType(block, "pdf-page")) continue;
+      if (typeof block.alt !== "string" || block.alt.trim().length === 0) {
+        assetProblems.push(`${page.id}#${block.id} pdf-page.alt 为空`);
+      }
+      if (
+        typeof block.pageNumber !== "number" ||
+        !Number.isInteger(block.pageNumber) ||
+        block.pageNumber <= 0
+      ) {
+        assetProblems.push(
+          `${page.id}#${block.id} pdf-page.pageNumber 不是正整数：${String(block.pageNumber)}`,
+        );
+      }
+      if (typeof block.ocrText !== "string" || block.ocrText.trim().length === 0) {
+        assetProblems.push(`${page.id}#${block.id} pdf-page.ocrText 为空`);
+      }
+      if (
+        block.width !== undefined &&
+        (!Number.isFinite(block.width) || block.width <= 0)
+      ) {
+        assetProblems.push(`${page.id}#${block.id} pdf-page.width 非法`);
+      }
+      if (
+        block.height !== undefined &&
+        (!Number.isFinite(block.height) || block.height <= 0)
+      ) {
+        assetProblems.push(`${page.id}#${block.id} pdf-page.height 非法`);
       }
     }
   }
@@ -529,6 +566,7 @@ export function formatTutorialVerify(result: TutorialVerifyResult): string {
     ["hintTerms", manifest.hintTerms],
     ["images", manifest.images],
     ["material", manifest.materialHighlights],
+    ["pdf pages", manifest.pdfPages ?? 0],
     ["missing assets", result.missingAssets],
     ["unknown blocks", manifest.unknownBlocks],
   ] as const) {

@@ -13,8 +13,10 @@ import {
   countQuestions,
   getPageNeighbours,
   getTutorialDefinition,
+  isBlockOfType,
   resolveTutorialKeypointPaths,
 } from "@kg/tutorial";
+import type { PdfPageEntry } from "@/components/tutorial/pdf-page-viewer";
 import {
   formatFetchedAt,
   getTutorialIndex,
@@ -121,6 +123,16 @@ export async function TutorialReaderPage({
   const questionBlockIds = page.blocks
     .filter((block) => block.type === "example-reveal")
     .map((block) => block.id);
+  const pdfPageGroup: PdfPageEntry[] = page.blocks
+    .filter((block) => isBlockOfType(block, "pdf-page"))
+    .map((block) => ({
+      id: block.id,
+      src: block.src,
+      alt: block.alt,
+      pageNumber: block.pageNumber,
+      width: block.width,
+      height: block.height,
+    }));
   const { prev, next } = getPageNeighbours(index, pageId);
   const outlinePosition =
     index.outlinePages.findIndex((entry) => entry.id === pageId) + 1;
@@ -284,6 +296,7 @@ export async function TutorialReaderPage({
                 key={block.id}
                 block={block}
                 tutorialKey={tutorialKey}
+                pdfPageGroup={pdfPageGroup}
               />
             ))}
 
