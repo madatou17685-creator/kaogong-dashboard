@@ -459,7 +459,8 @@ function main(): void {
         .map((name) => name.replace(/\.json$/u, ""))
         .filter((id) => PLAN_PAGES.some((page) => page.id === id))
     : [];
-  const importedIds = [...new Set([...existingIds, ...targets])].sort();
+  const allImported = new Set([...existingIds, ...targets]);
+  const importedIds = PLAN_PAGES.map((page) => page.id).filter((id) => allImported.has(id));
 
   const pagesForCounts: RawPage[] = [];
   for (const id of importedIds) {
