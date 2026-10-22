@@ -116,6 +116,16 @@ const ROUTES: RouteDef[] = [
   { path: "/tutorials/yanyu/yanyu-c1-p1", slug: "tutorials-yanyu-c1-p1" },
   { path: "/tutorials/yanyu/yanyu-c1-p2", slug: "tutorials-yanyu-c1-p2" },
   { path: "/tutorials/yanyu/yanyu-c1-p3", slug: "tutorials-yanyu-c1-p3" },
+  { path: "/tutorials/yanyu/yanyu-c2-p1", slug: "tutorials-yanyu-c2-p1" },
+  { path: "/tutorials/yanyu/yanyu-c2-p2", slug: "tutorials-yanyu-c2-p2" },
+  { path: "/tutorials/yanyu/yanyu-c2-p3", slug: "tutorials-yanyu-c2-p3" },
+  { path: "/tutorials/yanyu/yanyu-c3-p1", slug: "tutorials-yanyu-c3-p1" },
+  { path: "/tutorials/yanyu/yanyu-c3-p2", slug: "tutorials-yanyu-c3-p2" },
+  { path: "/tutorials/yanyu/yanyu-c4-p1", slug: "tutorials-yanyu-c4-p1" },
+  { path: "/tutorials/yanyu/yanyu-c4-p2", slug: "tutorials-yanyu-c4-p2" },
+  { path: "/tutorials/yanyu/yanyu-c5-p1", slug: "tutorials-yanyu-c5-p1" },
+  { path: "/tutorials/yanyu/yanyu-c5-p2", slug: "tutorials-yanyu-c5-p2" },
+  { path: "/tutorials/yanyu/yanyu-c5-p3", slug: "tutorials-yanyu-c5-p3" },
 ];
 
 const OUT_DIR = path.join(PROJECT_ROOT, "docs/evidence/m5/t53");
