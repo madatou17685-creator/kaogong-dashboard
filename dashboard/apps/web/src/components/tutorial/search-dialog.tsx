@@ -5,19 +5,24 @@ import { useEffect, useRef, useState } from "react";
 import { Clock, Search, X } from "lucide-react";
 import { cn } from "@/lib/cn";
 
-const RECENT_KEY = "kg:tutorial:search:recent:v1";
+const RECENT_KEY_BASE = "kg:tutorial:search:recent:v1";
 
 interface Result {
   pageId: string;
   pageTitle: string;
   blockId: string;
   snippet: string;
+  source?: "note" | "scan";
 }
 
-function readRecent(): string[] {
+function recentKey(tutorialKey: string): string {
+  return `${RECENT_KEY_BASE}:${tutorialKey}`;
+}
+
+function readRecent(tutorialKey: string): string[] {
   try {
     const parsed: unknown = JSON.parse(
-      window.localStorage.getItem(RECENT_KEY) ?? "[]",
+      window.localStorage.getItem(recentKey(tutorialKey)) ?? "[]",
     );
     return Array.isArray(parsed)
       ? parsed.filter((item): item is string => typeof item === "string").slice(0, 5)
@@ -27,8 +32,14 @@ function readRecent(): string[] {
   }
 }
 
-/** 教程搜索：顶部按钮 + Ctrl/Cmd+K（T9.10） */
-export function TutorialSearch() {
+/** 教程搜索：顶部按钮 + Ctrl/Cmd+K（T9.10 / T10.1） */
+export function TutorialSearch({
+  tutorialKey,
+  basePath,
+}: {
+  tutorialKey: string;
+  basePath: string;
+}) {
   const [open, setOpen] = useState(false);
   const [query, setQuery] = useState("");
   const [results, setResults] = useState<Result[]>([]);
@@ -49,7 +60,7 @@ export function TutorialSearch() {
 
   useEffect(() => {
     if (!open) return;
-    setRecent(readRecent());
+    setRecent(readRecent(tutorialKey));
     inputRef.current?.focus();
     const previous = document.body.style.overflow;
     document.body.style.overflow = "hidden";
@@ -75,9 +86,10 @@ export function TutorialSearch() {
     const controller = new AbortController();
     setLoading(true);
     const timer = setTimeout(() => {
-      fetch(`/api/tutorials/search?q=${encodeURIComponent(value)}`, {
-        signal: controller.signal,
-      })
+      fetch(
+        `/api/tutorials/search?key=${encodeURIComponent(tutorialKey)}&q=${encodeURIComponent(value)}`,
+        { signal: controller.signal },
+      )
         .then((response) => response.json() as Promise<{ results: Result[] }>)
         .then((data) => {
           setResults(Array.isArray(data.results) ? data.results : []);
@@ -94,13 +106,13 @@ export function TutorialSearch() {
       controller.abort();
       clearTimeout(timer);
     };
-  }, [query, open]);
+  }, [query, open, tutorialKey]);
 
   const remember = (value: string) => {
     const next = [value, ...recent.filter((item) => item !== value)].slice(0, 5);
     setRecent(next);
     try {
-      window.localStorage.setItem(RECENT_KEY, JSON.stringify(next));
+      window.localStorage.setItem(recentKey(tutorialKey), JSON.stringify(next));
     } catch {
       // 忽略 localStorage 不可用
     }
@@ -191,7 +203,7 @@ export function TutorialSearch() {
                   {results.map((result) => (
                     <li key={`${result.pageId}-${result.blockId}`}>
                       <Link
-                        href={`/tutorials/ziliaofenxi/${result.pageId}#tutorial-block-${result.blockId}`}
+                        href={`${basePath}/${result.pageId}#tutorial-block-${result.blockId}`}
                         prefetch={false}
                         onClick={() => {
                           remember(query.trim());

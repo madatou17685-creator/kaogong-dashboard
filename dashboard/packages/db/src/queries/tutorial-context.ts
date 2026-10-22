@@ -56,6 +56,7 @@ interface KeypointRow {
 export function getTutorialContext(
   db: DatabaseSync,
   paths: readonly string[],
+  moduleName = "资料分析",
 ): TutorialContext {
   const latest = db
     .prepare("SELECT MAX(id) AS id FROM report_snapshots")
@@ -74,7 +75,7 @@ export function getTutorialContext(
           WHERE s.snapshot_id = ? AND s.path = ?
           LIMIT 1`,
       )
-      .get(snapshotId, "资料分析") as unknown as OverallRow | undefined;
+      .get(snapshotId, moduleName) as unknown as OverallRow | undefined;
 
     if (row) {
       const wrong = db
@@ -83,7 +84,7 @@ export function getTutorialContext(
              FROM wrong_questions
             WHERE cleared_at IS NULL AND module = ?`,
         )
-        .get("资料分析") as unknown as { c: number } | undefined;
+        .get(moduleName) as unknown as { c: number } | undefined;
 
       overall = {
         snapshotId: row.snapshot_id,

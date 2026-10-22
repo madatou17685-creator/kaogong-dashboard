@@ -4,6 +4,8 @@ import katex from "katex";
 import {
   DEFAULT_CONTENT_DIR,
   adaptLatexForDark,
+  getTutorialDefinition,
+  tutorialContentDir,
   verifyTutorial,
 } from "@kg/tutorial";
 import type { TutorialVerifyResult } from "@kg/tutorial";
@@ -102,5 +104,87 @@ export const tutorialGroup: CheckGroup = {
     id: definition.id,
     name: definition.name,
     run: async () => runCheck(definition.id),
+  })),
+};
+
+// ---------------------------------------------------------------------------
+// YAN：张弓言语十二箭（T10.1 起）
+//
+// 先复用同一套 17 条内容检查；内容未构建时全部 skip，不失败。
+// 不能与 TUT 共用 cached 单例——两个教程的 manifest 不同。
+// ---------------------------------------------------------------------------
+
+const YAN_CONTENT_DIR = (() => {
+  const definition = getTutorialDefinition("yanyu");
+  return definition ? tutorialContentDir(definition) : path.join(DEFAULT_CONTENT_DIR, "..", "yanyu");
+})();
+
+const YAN_CONTENT_FILES = [
+  path.join(YAN_CONTENT_DIR, "outline.json"),
+  path.join(YAN_CONTENT_DIR, "manifest.json"),
+];
+
+let yanCached: TutorialVerifyResult | null = null;
+
+function yanResult(): TutorialVerifyResult {
+  if (!yanCached) {
+    yanCached = verifyTutorial({
+      contentDir: YAN_CONTENT_DIR,
+      checkFormula: (latex) => {
+        try {
+          katex.renderToString(adaptLatexForDark(latex), {
+            throwOnError: true,
+            strict: false,
+            trust: true,
+            displayMode: true,
+          });
+          return null;
+        } catch (error) {
+          return error instanceof Error ? error.message : String(error);
+        }
+      },
+    });
+  }
+  return yanCached;
+}
+
+function hasYanContent(): boolean {
+  return YAN_CONTENT_FILES.every((file) => existsSync(file));
+}
+
+function runYanCheck(index: number): CheckResult {
+  if (!hasYanContent()) {
+    return {
+      ok: true,
+      skipped: true,
+      detail: "skip: 言语内容未构建（运行 npm run tutorial:build -- --tutorial yanyu --all）",
+    };
+  }
+
+  const check = yanResult().checks[index];
+  if (!check) {
+    return {
+      ok: false,
+      detail: `verify.ts 未返回第 ${index + 1} 条检查`,
+      repro: "npm run tutorial:verify -- --tutorial yanyu",
+    };
+  }
+
+  return {
+    ok: check.ok,
+    detail: check.detail,
+    ...(check.ok
+      ? {}
+      : { repro: "npm run tutorial:verify -- --tutorial yanyu" }),
+  };
+}
+
+export const yanyuGroup: CheckGroup = {
+  prefix: "YAN",
+  label: "言语教程（第 1 箭）",
+  checks: DEFINITIONS.map((definition, index) => ({
+    id: `YAN-${String(index + 1).padStart(2, "0")}`,
+    name: definition.name,
+    run: async () => runYanCheck(index),
   })),
 };

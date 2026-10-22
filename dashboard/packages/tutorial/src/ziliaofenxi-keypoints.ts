@@ -52,3 +52,6 @@ export function resolveKeypointPaths(pageId: string): string[] {
   const chapter = pageId.replace(/-p\d+$/, "");
   return ZILIAOFENXI_KEYPOINTS[chapter] ?? [];
 }
+
+/** 多教程注册表用的显式命名；旧调用继续用 resolveKeypointPaths */
+export const resolveZiliaofenxiKeypointPaths = resolveKeypointPaths;

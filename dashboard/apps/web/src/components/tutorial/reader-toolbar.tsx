@@ -14,24 +14,32 @@ import { TutorialSearch } from "@/components/tutorial/search-dialog";
 import { useTutorialProgress } from "@/components/tutorial/use-tutorial-progress";
 import { cn } from "@/lib/cn";
 
-const UI_KEY = "kg:tutorial:v1:ziliaofenxi:ui";
 const FONT_SCALES = [0.9, 1, 1.1, 1.2] as const;
 
+function uiStorageKey(tutorialKey: string): string {
+  return `kg:tutorial:v1:${tutorialKey}:ui`;
+}
+
 /**
- * 阅读器顶部工具条（T9.8–T9.13）
+ * 阅读器顶部工具条（T9.8–T9.13 / T10.1）
  *
  * - 当前页滚动进度条；85% + 1.5s 标记已读
  * - 字号四档（0.9/1/1.1/1.2），CSS 变量 --reader-scale
  * - 禅模式（隐藏全局侧栏/顶栏 + 阅读页目录/页内导航）
  * - 键盘：←/→ 翻页、z 禅模式、+/- 字号、Esc 退出禅/批注/搜索
+ * - 有 modal dialog 打开时（搜索/原稿查看器）不抢任何快捷键
  */
 export function ReaderToolbar({
+  tutorialKey,
+  basePath,
   pageId,
   questionBlockIds,
   totalPages,
   prevPageId,
   nextPageId,
 }: {
+  tutorialKey: string;
+  basePath: string;
   pageId: string;
   questionBlockIds: string[];
   totalPages: number;
@@ -89,7 +97,7 @@ export function ReaderToolbar({
   useEffect(() => {
     try {
       const parsed: unknown = JSON.parse(
-        window.localStorage.getItem(UI_KEY) ?? "{}",
+        window.localStorage.getItem(uiStorageKey(tutorialKey)) ?? "{}",
       );
       const value =
         typeof parsed === "object" && parsed !== null
@@ -105,7 +113,7 @@ export function ReaderToolbar({
       // 忽略损坏的 UI 设置
     }
     setUiReady(true);
-  }, []);
+  }, [tutorialKey]);
 
   useEffect(() => {
     document.documentElement.style.setProperty(
@@ -115,18 +123,18 @@ export function ReaderToolbar({
     if (!uiReady) return;
     try {
       const previous: unknown = JSON.parse(
-        window.localStorage.getItem(UI_KEY) ?? "{}",
+        window.localStorage.getItem(uiStorageKey(tutorialKey)) ?? "{}",
       );
       const base =
         typeof previous === "object" && previous !== null ? previous : {};
       window.localStorage.setItem(
-        UI_KEY,
+        uiStorageKey(tutorialKey),
         JSON.stringify({ ...base, fontScale }),
       );
     } catch {
       // localStorage 不可用时仍生效于当前页
     }
-  }, [fontScale, uiReady]);
+  }, [fontScale, uiReady, tutorialKey]);
 
   useEffect(() => {
     document.documentElement.dataset.zen = zen ? "true" : "false";
@@ -160,15 +168,17 @@ export function ReaderToolbar({
         return;
       }
       if (event.metaKey || event.ctrlKey || event.altKey) return;
+      // 搜索弹窗 / 原稿查看器打开时，阅读器不抢 ←/→ 等全局键
+      if (document.querySelector('[role="dialog"][aria-modal="true"]')) return;
 
       if (event.key === "ArrowLeft" && prevPageId) {
         event.preventDefault();
-        router.push(`/tutorials/ziliaofenxi/${prevPageId}`);
+        router.push(`${basePath}/${prevPageId}`);
         return;
       }
       if (event.key === "ArrowRight" && nextPageId) {
         event.preventDefault();
-        router.push(`/tutorials/ziliaofenxi/${nextPageId}`);
+        router.push(`${basePath}/${nextPageId}`);
         return;
       }
       if (event.key === "z" || event.key === "Z") {
@@ -199,7 +209,7 @@ export function ReaderToolbar({
 
     window.addEventListener("keydown", onKeyDown);
     return () => window.removeEventListener("keydown", onKeyDown);
-  }, [nextPageId, prevPageId, router, stepFont]);
+  }, [basePath, nextPageId, prevPageId, router, stepFont]);
 
   const readCount = Object.keys(progress.pages).length;
   const pageRead = Boolean(progress.pages[pageId]);
@@ -271,7 +281,7 @@ export function ReaderToolbar({
             {zen ? "退出禅模式" : "禅模式"}
           </button>
 
-          <TutorialSearch />
+          <TutorialSearch tutorialKey={tutorialKey} basePath={basePath} />
           <button
             type="button"
             onClick={() => toggleBookmark(pageId)}

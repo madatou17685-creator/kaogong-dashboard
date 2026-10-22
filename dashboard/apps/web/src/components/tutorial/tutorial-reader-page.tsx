@@ -1,0 +1,298 @@
+import Link from "next/link";
+import { io } from "next/cache";
+import { notFound } from "next/navigation";
+import { ArrowLeft } from "lucide-react";
+import { EmptyState } from "@/components/states";
+import { BlockRenderer } from "@/components/tutorial/block-renderer";
+import { ReaderShell } from "@/components/tutorial/reader-shell";
+import type { OutlineChapterBadge } from "@/components/tutorial/outline";
+import { ReaderToolbar } from "@/components/tutorial/reader-toolbar";
+import { RichParagraph } from "@/components/tutorial/rich-text";
+import { TutorialProgressProvider } from "@/components/tutorial/use-tutorial-progress";
+import {
+  countQuestions,
+  getPageNeighbours,
+  getTutorialDefinition,
+  resolveTutorialKeypointPaths,
+} from "@kg/tutorial";
+import {
+  formatFetchedAt,
+  getTutorialIndex,
+  getTutorialPage,
+} from "@/lib/tutorial";
+import { loadTutorialContext } from "@/lib/queries/tutorial-context";
+
+/**
+ * 共享教程阅读页（T10.1）
+ *
+ * 资料分析旧路由与 /tutorials/[tutorialKey]/... 都走这里；
+ * 所有差异来自 registry（标题、模块名、basePath、来源、考点映射）。
+ */
+
+function BackLink() {
+  return (
+    <Link
+      href="/tutorials"
+      className="inline-flex items-center gap-1 text-xs text-muted hover:text-ink"
+    >
+      <ArrowLeft className="size-3.5" aria-hidden />
+      教程列表
+    </Link>
+  );
+}
+
+function buildHint(tutorialKey: string, pageId: string): string {
+  return tutorialKey === "ziliaofenxi"
+    ? `npm run tutorial:import -- --page ${pageId}`
+    : `npm run tutorial:build -- --tutorial ${tutorialKey} --page ${pageId}`;
+}
+
+function MissingPage({
+  tutorialKey,
+  pageId,
+}: {
+  tutorialKey: string;
+  pageId: string;
+}) {
+  return (
+    <div className="space-y-4">
+      <BackLink />
+      <section className="rounded-card border border-line bg-surface p-5">
+        <EmptyState
+          title={`这一页还没有导入：${pageId}`}
+          description={
+            <span>
+              目录里有这一页，但本地内容缺少文件。运行{" "}
+              <code className="text-muted">{buildHint(tutorialKey, pageId)}</code>{" "}
+              补齐，或 <code className="text-muted">--all</code> 全量构建。
+            </span>
+          }
+        />
+      </section>
+    </div>
+  );
+}
+
+export async function TutorialReaderPage({
+  tutorialKey,
+  pageId,
+}: {
+  tutorialKey: string;
+  pageId: string;
+}) {
+  await io();
+
+  const definition = getTutorialDefinition(tutorialKey);
+  if (!definition) notFound();
+
+  const index = getTutorialIndex(tutorialKey);
+
+  if (!index) {
+    return (
+      <div className="space-y-4">
+        <BackLink />
+        <section className="rounded-card border border-line bg-surface p-5">
+          <EmptyState
+            title="教程内容尚未导入"
+            description={
+              <span>
+                运行{" "}
+                <code className="text-muted">
+                  {tutorialKey === "ziliaofenxi"
+                    ? "npm run tutorial:import -- --all"
+                    : `npm run tutorial:build -- --tutorial ${tutorialKey} --all`}
+                </code>{" "}
+                后再回到本页。
+              </span>
+            }
+          />
+        </section>
+      </div>
+    );
+  }
+
+  const outlinePage = index.outlinePages.find((page) => page.id === pageId);
+  if (!outlinePage || outlinePage.accessible === false) notFound();
+
+  const page = getTutorialPage(tutorialKey, pageId);
+  if (!page) return <MissingPage tutorialKey={tutorialKey} pageId={pageId} />;
+
+  const questions = countQuestions(page);
+  const questionBlockIds = page.blocks
+    .filter((block) => block.type === "example-reveal")
+    .map((block) => block.id);
+  const { prev, next } = getPageNeighbours(index, pageId);
+  const outlinePosition =
+    index.outlinePages.findIndex((entry) => entry.id === pageId) + 1;
+
+  const keypointPaths = resolveTutorialKeypointPaths(tutorialKey, pageId);
+  const allOutlinePaths = [
+    ...new Set(
+      index.outlinePages.flatMap((entry) =>
+        resolveTutorialKeypointPaths(tutorialKey, entry.id),
+      ),
+    ),
+  ];
+  const tutorialContext = loadTutorialContext(
+    allOutlinePaths,
+    definition.moduleName,
+  );
+  const overall = tutorialContext?.overall ?? null;
+  const chapterBadges = keypointPaths.flatMap((path) => {
+    const badge = tutorialContext?.byPath[path];
+    return badge && badge.n > 0 && badge.accuracy !== null ? [badge] : [];
+  });
+
+  const outlineChapterBadges: Record<string, OutlineChapterBadge[]> = {};
+  for (const entry of index.outlinePages) {
+    const badges = resolveTutorialKeypointPaths(tutorialKey, entry.id).flatMap(
+      (path) => {
+        const badge = tutorialContext?.byPath[path];
+        if (!badge || badge.n === 0 || badge.accuracy === null) return [];
+        return [
+          {
+            path: badge.path,
+            label: badge.path.split(" > ").at(-1) ?? badge.path,
+            n: badge.n,
+            accuracy: badge.accuracy,
+            target: badge.target,
+          },
+        ];
+      },
+    );
+    if (badges.length > 0) outlineChapterBadges[entry.id] = badges;
+  }
+
+  return (
+    <div className="space-y-4">
+      <BackLink />
+
+      <TutorialProgressProvider tutorialKey={tutorialKey}>
+        <ReaderShell
+          index={index}
+          currentPageId={pageId}
+          basePath={definition.basePath}
+          prev={prev}
+          next={next}
+          chapterBadges={outlineChapterBadges}
+        >
+          <ReaderToolbar
+            tutorialKey={tutorialKey}
+            basePath={definition.basePath}
+            pageId={pageId}
+            questionBlockIds={questionBlockIds}
+            totalPages={index.totalOutlinePages}
+            prevPageId={prev?.id ?? null}
+            nextPageId={next?.id ?? null}
+          />
+
+          <div className="tutorial-reader space-y-4" data-reader-scale>
+            <header className="space-y-2">
+              <p className="text-[11px] text-subtle">
+                {definition.title} · 第 {outlinePosition} /{" "}
+                {index.totalOutlinePages} 页
+              </p>
+              <h1 className="break-words text-xl font-semibold tracking-tight">
+                {page.title}
+              </h1>
+              {page.subtitle ? (
+                <p className="text-sm leading-6 text-muted">{page.subtitle}</p>
+              ) : null}
+              <p className="text-[11px] tabular-nums text-subtle">
+                {page.blocks.length} 块 · {questions} 题 · 快照{" "}
+                {formatFetchedAt(index.fetchedAt)}
+              </p>
+
+              {overall ? (
+                <p
+                  className="text-[11px] leading-5 text-muted"
+                  title={`缺口 ${overall.gap.toFixed(1)}pt · 快照 ${new Date(overall.capturedAt).toISOString()}`}
+                >
+                  <span className="text-ink">报告口径</span> ·{" "}
+                  {definition.moduleName} n=
+                  <span className="tabular-nums">{overall.n}</span> ·{" "}
+                  <span className="tabular-nums text-ink">
+                    {overall.accuracy.toFixed(1)}%
+                  </span>{" "}
+                  · 目标{" "}
+                  <span className="tabular-nums">
+                    {Math.round(overall.target)}%
+                  </span>{" "}
+                  · 活跃错题{" "}
+                  <span className="tabular-nums text-negative">
+                    {overall.activeWrong}
+                  </span>
+                </p>
+              ) : null}
+
+              {chapterBadges.length > 0 ? (
+                <div className="flex flex-wrap gap-1.5">
+                  {chapterBadges.map((badge) => (
+                    <span
+                      key={badge.path}
+                      title={`${badge.path} · 缺口 ${badge.gap?.toFixed(1) ?? "—"}pt`}
+                      className="inline-flex items-center gap-1 rounded-[4px] border border-line bg-surface-2 px-1.5 py-0.5 text-[10px] text-muted"
+                    >
+                      <span className="text-ink">
+                        {badge.path.split(" > ").at(-1)}
+                      </span>
+                      <span className="tabular-nums">
+                        n={badge.n} · {badge.accuracy?.toFixed(1)}% · 目标{" "}
+                        {Math.round(badge.target ?? 0)}%
+                      </span>
+                    </span>
+                  ))}
+                </div>
+              ) : null}
+            </header>
+
+            {page.intro && page.intro.length > 0 ? (
+              <div className="rounded-card border border-line bg-surface px-4 py-3">
+                <RichParagraph tokens={page.intro} />
+              </div>
+            ) : null}
+
+            {(() => {
+              const blockIds = new Set(page.blocks.map((block) => block.id));
+              const navItems = (page.sectionNav?.items ?? []).filter((item) =>
+                blockIds.has(item.targetBlockId),
+              );
+              if (navItems.length === 0) return null;
+              return (
+                <nav
+                  aria-label={page.sectionNav?.title ?? "本页导航"}
+                  className="flex flex-wrap items-center gap-x-3 gap-y-1 border-y border-line py-2 text-[11px]"
+                >
+                  <span className="text-subtle">
+                    {page.sectionNav?.title ?? "本页导航"}
+                  </span>
+                  {navItems.map((item) => (
+                    <a
+                      key={item.id}
+                      href={`#tutorial-block-${item.targetBlockId}`}
+                      className="text-muted underline decoration-line underline-offset-4 hover:text-accent"
+                    >
+                      {item.label}
+                    </a>
+                  ))}
+                </nav>
+              );
+            })()}
+
+            {page.blocks.map((block) => (
+              <BlockRenderer
+                key={block.id}
+                block={block}
+                tutorialKey={tutorialKey}
+              />
+            ))}
+
+            <footer className="border-t border-line pt-3 text-[11px] leading-5 text-subtle">
+              内容来源：{definition.sourceLabel}
+            </footer>
+          </div>
+        </ReaderShell>
+      </TutorialProgressProvider>
+    </div>
+  );
+}

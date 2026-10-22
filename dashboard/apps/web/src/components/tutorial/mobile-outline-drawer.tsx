@@ -12,10 +12,12 @@ import { Outline, type OutlineChapterBadge } from "@/components/tutorial/outline
 export function MobileOutlineDrawer({
   index,
   currentPageId,
+  basePath,
   chapterBadges = {},
 }: {
   index: TutorialIndex;
   currentPageId: string;
+  basePath: string;
   chapterBadges?: Record<string, OutlineChapterBadge[]>;
 }) {
   const [open, setOpen] = useState(false);
@@ -80,6 +82,7 @@ export function MobileOutlineDrawer({
               <Outline
                 index={index}
                 currentPageId={currentPageId}
+                basePath={basePath}
                 chapterBadges={chapterBadges}
               />
             </div>

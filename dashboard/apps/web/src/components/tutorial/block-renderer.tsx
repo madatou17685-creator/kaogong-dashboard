@@ -76,11 +76,18 @@ const NOTE_BLOCK_TYPES = new Set([
   "cta-panel",
 ]);
 
-export function BlockRenderer({ block }: { block: RawBlock }) {
+export function BlockRenderer({
+  block,
+  tutorialKey = "ziliaofenxi",
+}: {
+  block: RawBlock;
+  tutorialKey?: string;
+}) {
   return (
     <div
       id={`tutorial-block-${block.id}`}
       data-block-type={block.type}
+      data-tutorial-key={tutorialKey}
       className="relative scroll-mt-24"
     >
       {NOTE_BLOCK_TYPES.has(block.type) ? (

@@ -440,6 +440,8 @@ export interface TutorialCounts {
   images: number;
   materialHighlights: number;
   unknownBlocks: number;
+  /** 原稿页块数量（旧 manifest 缺失时按 0 处理） */
+  pdfPages?: number;
 }
 
 export interface TutorialMissingAsset {

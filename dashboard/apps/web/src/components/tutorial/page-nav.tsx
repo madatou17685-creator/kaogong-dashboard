@@ -11,11 +11,13 @@ import type { TutorialIndexPage } from "@kg/tutorial";
 export function PageNav({
   prev,
   next,
+  basePath,
   className,
   orientation = "horizontal",
 }: {
   prev: TutorialIndexPage | null;
   next: TutorialIndexPage | null;
+  basePath: string;
   className?: string;
   orientation?: "horizontal" | "vertical";
 }) {
@@ -31,7 +33,7 @@ export function PageNav({
     >
       {prev ? (
         <Link
-          href={`/tutorials/ziliaofenxi/${prev.id}`}
+          href={`${basePath}/${prev.id}`}
           prefetch={false}
           className="group rounded-card border border-line bg-surface px-3 py-2.5 transition-colors hover:bg-surface-2"
         >
@@ -51,7 +53,7 @@ export function PageNav({
 
       {next ? (
         <Link
-          href={`/tutorials/ziliaofenxi/${next.id}`}
+          href={`${basePath}/${next.id}`}
           prefetch={false}
           className="group rounded-card border border-line bg-surface px-3 py-2.5 text-right transition-colors hover:bg-surface-2"
         >

@@ -10,9 +10,10 @@ import { withReader } from "@/lib/db";
  */
 export function loadTutorialContext(
   paths: readonly string[],
+  moduleName = "资料分析",
 ): TutorialContext | null {
   try {
-    return withReader((db) => getTutorialContext(db, paths));
+    return withReader((db) => getTutorialContext(db, paths, moduleName));
   } catch {
     return null;
   }

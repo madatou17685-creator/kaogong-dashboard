@@ -12,16 +12,11 @@ export const metadata: Metadata = {
 // 默认页由本地快照决定，必须在请求时读取。
 export const instant = false;
 
-/**
- * /tutorials/ziliaofenxi → 跳到默认页
- *
- * 默认页优先用 outline.defaultPageId；该页尚未导入时退到第一个已导入页。
- * 一页都没有时显示空态，不跳到不存在的 URL。
- */
+/** 资料分析旧入口：跳到默认页（T10.1 薄包装，URL 不变） */
 export default async function ZiliaofenxiEntryPage() {
   await connection();
 
-  const index = getTutorialIndex();
+  const index = getTutorialIndex("ziliaofenxi");
 
   if (!index || index.pages.length === 0) {
     return (

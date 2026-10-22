@@ -1,24 +1,29 @@
 /**
  * 教程数据访问（server-only）
  *
- * 内容来自 dashboard/content/ziliaofenxi/（gitignored 快照）。
- * README 与页面都不把内容写进代码；缺内容时返回 null，由页面显示空态。
+ * 内容来自 dashboard/content/{contentDirName}/（gitignored 快照）。
+ * key 由 registry 决定；未知 key 返回 null，由页面 notFound / 空态。
  */
 import "server-only";
 
 import { cache } from "react";
-import { loadTutorialIndex, loadTutorialPage } from "@kg/tutorial";
+import {
+  loadTutorialIndexByKey,
+  loadTutorialPageByKey,
+} from "@kg/tutorial";
 import type { TutorialIndex } from "@kg/tutorial";
 import type { RawPage } from "@kg/tutorial";
 
 export type { TutorialIndex, RawPage };
 
-export const getTutorialIndex = cache((): TutorialIndex | null =>
-  loadTutorialIndex(),
+export const getTutorialIndex = cache(
+  (tutorialKey: string): TutorialIndex | null =>
+    loadTutorialIndexByKey(tutorialKey),
 );
 
-export const getTutorialPage = cache((pageId: string): RawPage | null =>
-  loadTutorialPage(pageId),
+export const getTutorialPage = cache(
+  (tutorialKey: string, pageId: string): RawPage | null =>
+    loadTutorialPageByKey(tutorialKey, pageId),
 );
 
 const BLOCK_LABELS: Record<string, string> = {
@@ -37,6 +42,7 @@ const BLOCK_LABELS: Record<string, string> = {
   "cta-panel": "跳转面板",
   "material-highlight": "材料定位",
   "example-reveal": "例题",
+  "pdf-page": "原稿页",
 };
 
 export function blockLabel(type: string): string {

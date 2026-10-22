@@ -18,6 +18,7 @@ import { PageNav } from "@/components/tutorial/page-nav";
 export function ReaderShell({
   index,
   currentPageId,
+  basePath,
   prev,
   next,
   chapterBadges = {},
@@ -25,6 +26,7 @@ export function ReaderShell({
 }: {
   index: TutorialIndex;
   currentPageId: string;
+  basePath: string;
   prev: TutorialIndexPage | null;
   next: TutorialIndexPage | null;
   chapterBadges?: Record<string, OutlineChapterBadge[]>;
@@ -37,6 +39,7 @@ export function ReaderShell({
           <Outline
             index={index}
             currentPageId={currentPageId}
+            basePath={basePath}
             chapterBadges={chapterBadges}
           />
         </div>
@@ -46,6 +49,7 @@ export function ReaderShell({
         <MobileOutlineDrawer
           index={index}
           currentPageId={currentPageId}
+          basePath={basePath}
           chapterBadges={chapterBadges}
         />
 
@@ -54,6 +58,7 @@ export function ReaderShell({
         <PageNav
           prev={prev}
           next={next}
+          basePath={basePath}
           className="mt-6 xl:hidden"
           orientation="horizontal"
         />
@@ -62,7 +67,12 @@ export function ReaderShell({
       <aside data-reader-chrome className="hidden min-w-0 xl:block">
         <div className="sticky top-20 space-y-3">
           <p className="text-xs font-semibold text-ink">本页位置</p>
-          <PageNav prev={prev} next={next} orientation="vertical" />
+          <PageNav
+            prev={prev}
+            next={next}
+            basePath={basePath}
+            orientation="vertical"
+          />
         </div>
       </aside>
     </div>

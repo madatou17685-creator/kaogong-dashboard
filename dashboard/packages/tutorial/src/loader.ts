@@ -18,6 +18,7 @@ import type {
 } from "./raw-types.ts";
 import { KNOWN_BLOCK_TYPES } from "./stats.ts";
 import { SECTION_NAV_OVERRIDES } from "./section-nav-overrides.ts";
+import { getTutorialDefinition, tutorialContentDir } from "./registry.ts";
 
 /** dashboard/：本文件位于 packages/tutorial/src/loader.ts → 向上三级 */
 export const DASHBOARD_ROOT = path.resolve(
@@ -137,8 +138,7 @@ export function loadTutorialIndex(
 export function loadTutorialPage(
   pageId: string,
   contentDir = DEFAULT_CONTENT_DIR,
-): RawPage | null {
-  if (!/^[a-z0-9][a-z0-9-]*$/i.test(pageId)) return null;
+): RawPage | null {  if (!/^[a-z0-9][a-z0-9-]*$/i.test(pageId)) return null;
 
   const raw = readJsonFile(path.join(contentDir, "pages", `${pageId}.json`));
   if (!isRecord(raw)) return null;
@@ -171,8 +171,25 @@ export function loadTutorialPage(
   };
 }
 
-export interface PageNeighbours {
-  prev: TutorialIndexPage | null;
+/** 按注册表 key 读取；未知 key 返回 null（页面 notFound） */
+export function loadTutorialIndexByKey(
+  tutorialKey: string,
+): TutorialIndex | null {
+  const definition = getTutorialDefinition(tutorialKey);
+  if (!definition) return null;
+  return loadTutorialIndex(tutorialContentDir(definition));
+}
+
+export function loadTutorialPageByKey(
+  tutorialKey: string,
+  pageId: string,
+): RawPage | null {
+  const definition = getTutorialDefinition(tutorialKey);
+  if (!definition) return null;
+  return loadTutorialPage(pageId, tutorialContentDir(definition));
+}
+
+export interface PageNeighbours {  prev: TutorialIndexPage | null;
   next: TutorialIndexPage | null;
 }
 

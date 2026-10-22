@@ -3,26 +3,30 @@ import "server-only";
 import { readdirSync, statSync } from "node:fs";
 import path from "node:path";
 import {
-  DEFAULT_CONTENT_DIR,
+  getTutorialDefinition,
   loadTutorialIndex,
   loadTutorialPage,
   readManifest,
+  tutorialContentDir,
 } from "@kg/tutorial";
 import type { RawBlock, RawPage } from "@kg/tutorial";
 import { buildSearchSignature } from "@/lib/search-signature";
 
 /**
- * 教程全文搜索（T9.10）
+ * 教程全文搜索（T9.10 / T10.1）
  *
- * 扫描 42 页标题 + 正文；中文用 String.includes。
- * 服务端内存缓存，content 目录 mtime 变化时重建。
+ * 按 tutorialKey 独立扫描标题 + 正文；中文用 String.includes。
+ * 服务端内存缓存按 tutorialKey 分 Map，content 目录 mtime 变化时重建。
+ * T10.2 起 `pdf-page.ocrText` 也会进索引，source = "scan"。
  */
 
 export interface TutorialSearchResult {
+  tutorialKey: string;
   pageId: string;
   pageTitle: string;
   blockId: string;
   snippet: string;
+  source: "note" | "scan";
 }
 
 interface SearchDoc {
@@ -30,6 +34,7 @@ interface SearchDoc {
   pageTitle: string;
   blockId: string;
   text: string;
+  source: "note" | "scan";
 }
 
 const EXCLUDED_KEYS = new Set([
@@ -58,7 +63,6 @@ const EXCLUDED_KEYS = new Set([
   "productCode",
   "currency",
   "accessMode",
-  "variant",
 ]);
 
 function collectText(value: unknown, out: string[], key?: string): void {
@@ -101,6 +105,13 @@ function contentSignature(contentDir: string): string {
     const fileCount = readdirSync(pagesDir).filter((name) =>
       name.endsWith(".json"),
     ).length;
+    const ocrDir = path.join(contentDir, "ocr");
+    let ocrMtime = 0;
+    try {
+      ocrMtime = statSync(ocrDir).mtimeMs;
+    } catch {
+      // 没有 ocr/ 的教程（资料分析）按 0 处理
+    }
     const manifest = readManifest(contentDir);
 
     return buildSearchSignature({
@@ -108,24 +119,23 @@ function contentSignature(contentDir: string): string {
       pageCount: manifest?.counts.pages ?? 0,
       fileCount,
       outlineMtimeMs: outline,
-      pagesDirMtimeMs: pagesMtime,
+      pagesDirMtimeMs: pagesMtime + ocrMtime,
     });
   } catch {
     return "missing";
   }
 }
 
-let cache: { signature: string; docs: SearchDoc[] } | null = null;
+const caches = new Map<string, { signature: string; docs: SearchDoc[] }>();
 
-export function getSearchIndex(
-  contentDir = DEFAULT_CONTENT_DIR,
-): SearchDoc[] {
+export function getSearchIndex(contentDir: string): SearchDoc[] {
   const signature = contentSignature(contentDir);
-  if (cache?.signature === signature) return cache.docs;
+  const cached = caches.get(contentDir);
+  if (cached?.signature === signature) return cached.docs;
 
   const index = loadTutorialIndex(contentDir);
   if (!index) {
-    cache = { signature, docs: [] };
+    caches.set(contentDir, { signature, docs: [] });
     return [];
   }
 
@@ -140,9 +150,27 @@ export function getSearchIndex(
       pageTitle: page.title,
       blockId: page.blocks[0]?.id ?? "",
       text: pageText(page),
+      source: "note",
     });
 
     for (const block of page.blocks) {
+      if (block.type === "pdf-page") {
+        const ocrText =
+          typeof (block as { ocrText?: unknown }).ocrText === "string"
+            ? String((block as { ocrText?: string }).ocrText)
+            : "";
+        if (ocrText.trim().length > 0) {
+          docs.push({
+            pageId: page.id,
+            pageTitle: page.title,
+            blockId: block.id,
+            text: ocrText,
+            source: "scan",
+          });
+        }
+        continue;
+      }
+
       const text = blockText(block);
       if (text.length === 0) continue;
       docs.push({
@@ -150,11 +178,12 @@ export function getSearchIndex(
         pageTitle: page.title,
         blockId: block.id,
         text,
+        source: "note",
       });
     }
   }
 
-  cache = { signature, docs };
+  caches.set(contentDir, { signature, docs });
   return docs;
 }
 
@@ -166,13 +195,21 @@ function makeSnippet(text: string, index: number, queryLength: number): string {
   return `${prefix}${text.slice(start, end).trim()}${suffix}`;
 }
 
-export function searchTutorial(
-  query: string,
-  contentDir = DEFAULT_CONTENT_DIR,
+export function searchTutorial({
+  tutorialKey = "ziliaofenxi",
+  query,
   limit = 20,
-): TutorialSearchResult[] {
+}: {
+  tutorialKey?: string;
+  query: string;
+  limit?: number;
+}): TutorialSearchResult[] {
   const needle = query.trim().toLocaleLowerCase();
   if (needle.length === 0) return [];
+
+  const definition = getTutorialDefinition(tutorialKey);
+  if (!definition) return [];
+  const contentDir = tutorialContentDir(definition);
 
   const results: TutorialSearchResult[] = [];
   const seen = new Set<string>();
@@ -187,10 +224,12 @@ export function searchTutorial(
     seen.add(key);
 
     results.push({
+      tutorialKey,
       pageId: doc.pageId,
       pageTitle: doc.pageTitle,
       blockId: doc.blockId,
       snippet: makeSnippet(doc.text, index, needle.length),
+      source: doc.source,
     });
 
     if (results.length >= limit) break;

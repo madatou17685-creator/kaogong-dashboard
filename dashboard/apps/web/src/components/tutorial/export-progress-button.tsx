@@ -4,19 +4,25 @@ import { useState } from "react";
 import { Download } from "lucide-react";
 import { readStoredProgress } from "@/components/tutorial/use-tutorial-progress";
 
-/** 教程列表页：导出进度 JSON（T9.8） */
-export function ExportProgressButton() {
+/** 教程列表页：导出进度 JSON（T9.8 / T10.1 支持多教程） */
+export function ExportProgressButton({
+  tutorialKeys = ["ziliaofenxi"],
+}: {
+  tutorialKeys?: string[];
+}) {
   const [done, setDone] = useState(false);
 
   const exportJson = () => {
-    const progress = readStoredProgress();
-    const blob = new Blob([JSON.stringify(progress, null, 2)], {
+    const payload = Object.fromEntries(
+      tutorialKeys.map((key) => [key, readStoredProgress(key)]),
+    );
+    const blob = new Blob([JSON.stringify(payload, null, 2)], {
       type: "application/json",
     });
     const url = URL.createObjectURL(blob);
     const anchor = document.createElement("a");
     anchor.href = url;
-    anchor.download = "tutorial-progress-ziliaofenxi.json";
+    anchor.download = "tutorial-progress.json";
     document.body.appendChild(anchor);
     anchor.click();
     anchor.remove();

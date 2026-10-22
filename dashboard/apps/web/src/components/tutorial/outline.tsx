@@ -24,11 +24,13 @@ export interface OutlineChapterBadge {
 export function Outline({
   index,
   currentPageId,
+  basePath,
   chapterBadges = {},
   className,
 }: {
   index: TutorialIndex;
   currentPageId: string;
+  basePath: string;
   chapterBadges?: Record<string, OutlineChapterBadge[]>;
   className?: string;
 }) {
@@ -60,7 +62,7 @@ export function Outline({
           return (
             <li key={page.id}>
               <Link
-                href={`/tutorials/ziliaofenxi/${page.id}`}
+                href={`${basePath}/${page.id}`}
                 prefetch={false}
                 aria-current={active ? "page" : undefined}
                 className={cn(
@@ -122,8 +124,9 @@ export function Outline({
       </ol>
 
       <p className="border-t border-line pt-2 text-[11px] leading-5 text-subtle">
-        只显示已导入页面；全量抓取：{" "}
-        <code className="text-muted">npm run tutorial:import -- --all</code>
+        {basePath === "/tutorials/ziliaofenxi"
+          ? "只显示已导入页面；全量抓取：npm run tutorial:import -- --all"
+          : "只显示已导入页面；构建：npm run tutorial:build -- --tutorial yanyu --all"}
       </p>
     </nav>
   );

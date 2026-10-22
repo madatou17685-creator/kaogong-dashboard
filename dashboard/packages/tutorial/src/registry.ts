@@ -1,0 +1,103 @@
+/**
+ * 教程注册表（T10.1）
+ *
+ * 一个教程 = 内容目录 + 路由前缀 + 模块名 + 考点映射。
+ * 读取层、路由、搜索、进度 key 全部从这里取，避免再写死 `ziliaofenxi`。
+ */
+import path from "node:path";
+import { fileURLToPath } from "node:url";
+import {
+  ZILIAOFENXI_KEYPOINTS,
+  resolveZiliaofenxiKeypointPaths,
+} from "./ziliaofenxi-keypoints.ts";
+import { YANYU_KEYPOINTS, resolveYanyuKeypointPaths } from "./yanyu-keypoints.ts";
+
+/** dashboard/：本文件位于 packages/tutorial/src/registry.ts → 向上三级 */
+const DASHBOARD_ROOT = path.resolve(
+  path.dirname(fileURLToPath(import.meta.url)),
+  "..",
+  "..",
+  "..",
+);
+
+export interface TutorialDefinition {
+  /** URL / localStorage 用的稳定 key，不随标题变化 */
+  key: string;
+  /** dashboard/content/ 下的目录名 */
+  contentDirName: string;
+  title: string;
+  subtitle: string | null;
+  /** 报告口径模块名（keypoint_catalog.path / wrong_questions.module） */
+  moduleName: string;
+  /** 路由前缀，如 /tutorials/yanyu */
+  basePath: string;
+  /** 页脚来源文案 */
+  sourceLabel: string;
+  /** 页面 id → 考点路径 */
+  keypoints: Record<string, string[]>;
+}
+
+export const TUTORIAL_REGISTRY: readonly TutorialDefinition[] = [
+  {
+    key: "ziliaofenxi",
+    contentDirName: "ziliaofenxi",
+    title: "资料分析（小P）",
+    subtitle: null,
+    moduleName: "资料分析",
+    basePath: "/tutorials/ziliaofenxi",
+    sourceLabel: "上岸啦公考学习平台「资料分析（小P）」，仅供个人学习使用。",
+    keypoints: ZILIAOFENXI_KEYPOINTS,
+  },
+  {
+    key: "yanyu",
+    contentDirName: "yanyu",
+    title: "张弓言语十二箭",
+    subtitle: "言语理解与表达 · 12 讲",
+    moduleName: "言语理解与表达",
+    basePath: "/tutorials/yanyu",
+    sourceLabel:
+      "张弓言语十二箭（本地 PDF，仅个人本地学习，不公开、不分发）。",
+    keypoints: YANYU_KEYPOINTS,
+  },
+];
+
+const BY_KEY = new Map(
+  TUTORIAL_REGISTRY.map((definition) => [definition.key, definition]),
+);
+
+export function getTutorialDefinition(
+  tutorialKey: string,
+): TutorialDefinition | null {
+  return BY_KEY.get(tutorialKey) ?? null;
+}
+
+export function listTutorialDefinitions(): readonly TutorialDefinition[] {
+  return TUTORIAL_REGISTRY;
+}
+
+export function tutorialContentDir(definition: TutorialDefinition): string {
+  return path.join(DASHBOARD_ROOT, "content", definition.contentDirName);
+}
+
+/** 未知教程 / 未映射页返回 [] */
+export function resolveTutorialKeypointPaths(
+  tutorialKey: string,
+  pageId: string,
+): string[] {
+  if (tutorialKey === "ziliaofenxi") return resolveZiliaofenxiKeypointPaths(pageId);
+  if (tutorialKey === "yanyu") return resolveYanyuKeypointPaths(pageId);
+  return [];
+}
+
+export function tutorialProgressStorageKey(tutorialKey: string): string {
+  return `kg:tutorial:v1:${tutorialKey}`;
+}
+
+export function tutorialUiStorageKey(tutorialKey: string): string {
+  return `kg:tutorial:v1:${tutorialKey}:ui`;
+}
+
+export function tutorialPageHref(tutorialKey: string, pageId: string): string {
+  const definition = getTutorialDefinition(tutorialKey);
+  return `${definition?.basePath ?? "/tutorials"}/${pageId}`;
+}

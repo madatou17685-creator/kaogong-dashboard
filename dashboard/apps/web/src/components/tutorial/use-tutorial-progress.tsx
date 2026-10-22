@@ -11,14 +11,19 @@ import {
 } from "react";
 
 /**
- * 教程进度（T9.8）
+ * 教程进度（T9.8 / T10.1）
  *
- * localStorage key: kg:tutorial:v1:ziliaofenxi
+ * localStorage key: kg:tutorial:v1:{tutorialKey}
+ * 资料分析仍是 kg:tutorial:v1:ziliaofenxi，旧进度可读。
  * 只存个人学习状态，不写数据库、不上传。
- * annotations 预留给 T9.11，本轮保持原样。
  */
 
-export const TUTORIAL_PROGRESS_KEY = "kg:tutorial:v1:ziliaofenxi";
+export function tutorialProgressKey(tutorialKey: string): string {
+  return `kg:tutorial:v1:${tutorialKey}`;
+}
+
+/** 兼容旧代码；资料分析 key 与历史值完全一致 */
+export const TUTORIAL_PROGRESS_KEY = tutorialProgressKey("ziliaofenxi");
 
 export interface TutorialAnswer {
   choice: string;
@@ -100,10 +105,14 @@ export function parseProgress(raw: string | null): TutorialProgress {
   };
 }
 
-export function readStoredProgress(): TutorialProgress {
+export function readStoredProgress(
+  tutorialKey = "ziliaofenxi",
+): TutorialProgress {
   if (typeof window === "undefined") return emptyProgress();
   try {
-    return parseProgress(window.localStorage.getItem(TUTORIAL_PROGRESS_KEY));
+    return parseProgress(
+      window.localStorage.getItem(tutorialProgressKey(tutorialKey)),
+    );
   } catch {
     return emptyProgress();
   }
@@ -128,23 +137,31 @@ const TutorialProgressContext = createContext<TutorialProgressValue | null>(
   null,
 );
 
-export function TutorialProgressProvider({ children }: { children: ReactNode }) {
+export function TutorialProgressProvider({
+  tutorialKey,
+  children,
+}: {
+  tutorialKey: string;
+  children: ReactNode;
+}) {
   const [progress, setProgress] = useState<TutorialProgress>(emptyProgress);
   const [ready, setReady] = useState(false);
+  const storageKey = tutorialProgressKey(tutorialKey);
 
   useEffect(() => {
-    setProgress(readStoredProgress());
+    setReady(false);
+    setProgress(readStoredProgress(tutorialKey));
     setReady(true);
-  }, []);
+  }, [tutorialKey]);
 
   useEffect(() => {
     if (!ready) return;
     try {
-      window.localStorage.setItem(TUTORIAL_PROGRESS_KEY, JSON.stringify(progress));
+      window.localStorage.setItem(storageKey, JSON.stringify(progress));
     } catch {
       // localStorage 不可用/超限时保持内存态，不阻断阅读
     }
-  }, [progress, ready]);
+  }, [progress, ready, storageKey]);
 
   const setLastPage = useCallback((pageId: string) => {
     setProgress((prev) =>
