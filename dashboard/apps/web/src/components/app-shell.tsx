@@ -8,6 +8,8 @@ import {
   Layers,
   LayoutDashboard,
   Menu,
+  PanelLeftClose,
+  PanelLeftOpen,
   Settings,
   Timer,
   TrendingUp,
@@ -32,15 +34,26 @@ const NAV_ITEMS = [
   { href: "/settings", label: "设置", icon: Settings },
 ] as const;
 
+const SIDEBAR_STORAGE_KEY = "kg:shell:v1:sidebar";
+
 function isActive(pathname: string, href: string): boolean {
   return pathname === href || pathname.startsWith(`${href}/`);
 }
 
-function Brand() {
+function Brand({ collapsed }: { collapsed: boolean }) {
   return (
-    <div className="flex h-14 items-center gap-2 border-b border-line px-5">
+    <div
+      className={cn(
+        "flex h-14 items-center gap-2 border-b border-line",
+        collapsed ? "justify-center px-0" : "px-5",
+      )}
+    >
       <span className="size-2 rounded-full bg-accent" aria-hidden />
-      <span className="text-sm font-semibold tracking-tight">考公仪表盘</span>
+      {collapsed ? null : (
+        <span className="text-sm font-semibold tracking-tight">
+          考公仪表盘
+        </span>
+      )}
     </div>
   );
 }
@@ -55,13 +68,21 @@ function LocalOnly() {
 
 function NavItems({
   pathname,
+  collapsed = false,
   onNavigate,
 }: {
   pathname: string;
+  collapsed?: boolean;
   onNavigate?: () => void;
 }) {
   return (
-    <nav className="flex-1 space-y-1 overflow-y-auto p-3" aria-label="主导航">
+    <nav
+      className={cn(
+        "flex-1 space-y-1 overflow-y-auto",
+        collapsed ? "p-2" : "p-3",
+      )}
+      aria-label="主导航"
+    >
       {NAV_ITEMS.map((item) => {
         const active = isActive(pathname, item.href);
         const Icon = item.icon;
@@ -73,8 +94,10 @@ function NavItems({
             prefetch={false}
             onClick={onNavigate}
             aria-current={active ? "page" : undefined}
+            title={collapsed ? item.label : undefined}
             className={cn(
-              "relative flex items-center gap-3 rounded-card px-3 py-2 text-sm transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent",
+              "relative flex items-center rounded-card py-2 text-sm transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent",
+              collapsed ? "justify-center px-0" : "gap-3 px-3",
               active
                 ? "bg-surface-2 text-ink"
                 : "text-muted hover:bg-surface-2 hover:text-ink",
@@ -87,7 +110,9 @@ function NavItems({
               />
             ) : null}
             <Icon className="size-4 shrink-0" aria-hidden />
-            <span className="truncate">{item.label}</span>
+            <span className={collapsed ? "sr-only" : "truncate"}>
+              {item.label}
+            </span>
           </Link>
         );
       })}
@@ -104,6 +129,8 @@ export function AppShell({
 }) {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
+  const [sidebarCollapsed, setSidebarCollapsed] = useState(false);
+  const [sidebarReady, setSidebarReady] = useState(false);
   const menuRef = useRef<HTMLButtonElement | null>(null);
   const closeRef = useRef<HTMLButtonElement | null>(null);
   const panelRef = useRef<HTMLElement | null>(null);
@@ -112,6 +139,59 @@ export function AppShell({
   useEffect(() => {
     setOpen(false);
   }, [pathname]);
+
+  useEffect(() => {
+    try {
+      if (window.localStorage.getItem(SIDEBAR_STORAGE_KEY) === "collapsed") {
+        setSidebarCollapsed(true);
+      }
+    } catch {
+      // localStorage 不可用时保持展开
+    }
+    setSidebarReady(true);
+  }, []);
+
+  useEffect(() => {
+    if (!sidebarReady) return;
+    try {
+      window.localStorage.setItem(
+        SIDEBAR_STORAGE_KEY,
+        sidebarCollapsed ? "collapsed" : "expanded",
+      );
+    } catch {
+      // 忽略写入失败
+    }
+  }, [sidebarCollapsed, sidebarReady]);
+
+  // `[` 收起/展开桌面侧栏；输入框、弹窗和禅模式下不抢键。
+  useEffect(() => {
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (
+        event.key !== "[" ||
+        event.metaKey ||
+        event.ctrlKey ||
+        event.altKey
+      ) {
+        return;
+      }
+      if (!window.matchMedia("(min-width: 1024px)").matches) return;
+      if (document.documentElement.dataset.zen === "true") return;
+      if (document.querySelector('[role="dialog"][aria-modal="true"]')) return;
+      const target = event.target;
+      if (
+        target instanceof HTMLElement &&
+        target.closest(
+          'input, textarea, select, [contenteditable="true"], [contenteditable=""]',
+        )
+      ) {
+        return;
+      }
+      event.preventDefault();
+      setSidebarCollapsed((value) => !value);
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, []);
 
   // 打开时聚焦关闭按钮；关闭后焦点回菜单按钮。
   useEffect(() => {
@@ -193,12 +273,16 @@ export function AppShell({
       </a>
 
       <aside
+        id="desktop-sidebar"
         data-shell-chrome
-        className="sticky top-0 hidden h-dvh w-60 shrink-0 flex-col border-r border-line bg-canvas lg:flex"
+        className={cn(
+          "sticky top-0 hidden h-dvh shrink-0 flex-col overflow-hidden border-r border-line bg-canvas transition-[width] duration-150 lg:flex",
+          sidebarCollapsed ? "w-16" : "w-60",
+        )}
       >
-        <Brand />
-        <NavItems pathname={pathname} />
-        <LocalOnly />
+        <Brand collapsed={sidebarCollapsed} />
+        <NavItems pathname={pathname} collapsed={sidebarCollapsed} />
+        {sidebarCollapsed ? null : <LocalOnly />}
       </aside>
 
       <div className="flex min-w-0 flex-1 flex-col">
@@ -216,6 +300,25 @@ export function AppShell({
             className="inline-flex size-9 shrink-0 items-center justify-center rounded-card border border-line bg-surface text-muted lg:hidden"
           >
             <Menu className="size-4" aria-hidden />
+          </button>
+
+          <button
+            type="button"
+            onClick={() => setSidebarCollapsed((value) => !value)}
+            aria-label={sidebarCollapsed ? "展开侧边栏" : "收起侧边栏"}
+            aria-expanded={!sidebarCollapsed}
+            aria-controls="desktop-sidebar"
+            aria-keyshortcuts="["
+            title={
+              sidebarCollapsed ? "展开侧边栏（[）" : "收起侧边栏（[）"
+            }
+            className="hidden size-9 shrink-0 items-center justify-center rounded-card border border-line bg-surface text-muted hover:text-ink lg:inline-flex"
+          >
+            {sidebarCollapsed ? (
+              <PanelLeftOpen className="size-4" aria-hidden />
+            ) : (
+              <PanelLeftClose className="size-4" aria-hidden />
+            )}
           </button>
 
           <div className="min-w-0 flex-1">{topbarMeta}</div>

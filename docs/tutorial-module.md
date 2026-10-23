@@ -66,14 +66,16 @@
 ## 4.1 阅读器控制
 
 - 字号：toolbar `A- / 100% / A+`，四档 0.9/1.0/1.1/1.2；`--reader-scale` 写在 `<html>`，CSS 规则在 `tutorials/reader.css`；持久化 key `kg:tutorial:v1:ziliaofenxi:ui`。
+- 目录折叠：toolbar 「目录」按钮（`ListTree`）/ `o`；`<html data-outline="collapsed">` 让 `.reader-grid` 变单列（≥1536 保留右侧页内导航），目录 aside 隐藏；持久化 key `kg:reader:v1:outline`，跨教程共享。
+- 全局侧栏折叠：顶栏左侧按钮 / `[`；≥1024 收成 64px 图标栏，激活竖条与 `title`/`aria-label` 保留；持久化 key `kg:shell:v1:sidebar`。
 - 禅模式：`html[data-zen="true"]` 隐藏 `[data-shell-chrome]`（全局侧栏/顶栏）与 `[data-reader-chrome]`（目录/页内导航），`.reader-grid` 变单列；按钮、`z`、`Esc` 退出；不持久化。
-- 快捷键：`←`/`→` 翻页、`z` 禅模式、`+`/`-` 字号、`Esc` 退出禅/批注/搜索；input/textarea/contenteditable 内不触发；`Ctrl/Cmd+K` 仍只开搜索。
+- 快捷键：`←`/`→` 翻页、`z` 禅模式、`o` 目录、`[` 全局侧栏、`+`/`-` 字号、`Esc` 退出禅/批注/搜索；input/textarea/contenteditable 内不触发；`Ctrl/Cmd+K` 仍只开搜索。
 
 ## 5. 已知限制
 
 - `/tutorials/ziliaofenxi` 仍是 PPR 下 200 + 客户端跳转（用户确认不改 307）。
 - `hintTerms` 3556 与任务书 3553 的 +3 差异未回改；图片 61 是引用数。
-- 1440 正文 776px，未达到任务书旧值 860px（全局侧栏约束，已接受）。
+- 1440 正文 860px（1280 732px、1536 808px）；右栏 ≥1536 才出现，正文上限 860px。
 - 搜索索引签名同时校验 manifest.fetchedAt / 页数 / 文件数 / mtime；重抓后无需重启 web。纯函数测试见 `apps/web/src/lib/search-signature.test.ts`。
 - 目录章节 badge 已铺到 39 个有映射的章节行；c2 等一行显示最弱考点 + `+N`，title 里列全部。
 - 批注缩放：同一归一化点（0.450, 0.400）在 1440/1024/390 下采样 alpha=255、rgb=45,212,191，截图见 `dashboard/docs/evidence/t9/annotation-*.png`。

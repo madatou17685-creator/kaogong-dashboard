@@ -102,7 +102,7 @@ export function BlockRenderer({
       id={`tutorial-block-${block.id}`}
       data-block-type={block.type}
       data-tutorial-key={tutorialKey}
-      className="relative scroll-mt-32"
+      className="relative scroll-mt-40"
     >
       {NOTE_BLOCK_TYPES.has(block.type) ? (
         <BlockNote blockId={block.id} />

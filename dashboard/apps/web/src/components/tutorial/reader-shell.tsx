@@ -35,7 +35,12 @@ export function ReaderShell({
 }) {
   return (
     <div className="reader-grid grid min-w-0 gap-6 lg:grid-cols-[220px_minmax(0,1fr)] 2xl:grid-cols-[220px_minmax(0,1fr)_180px] 2xl:gap-3">
-      <aside data-reader-chrome className="hidden min-w-0 lg:block">
+      <aside
+        id="tutorial-outline"
+        data-reader-chrome
+        data-reader-outline
+        className="hidden min-w-0 lg:block"
+      >
         <div className="sticky top-16 max-h-[calc(100dvh-5rem)] overflow-y-auto overscroll-contain rounded-card border border-line bg-surface p-3 [scrollbar-gutter:stable]">
           <Outline
             index={index}

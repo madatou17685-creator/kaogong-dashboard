@@ -26,6 +26,7 @@ interface Args {
   only?: string;
   out?: string;
   viewports?: number[];
+  collapse?: string;
 }
 
 interface Viewport {
@@ -175,6 +176,7 @@ function parseArgs(argv: string[]): Args {
   let only: string | undefined;
   let out: string | undefined;
   let viewports: number[] | undefined;
+  let collapse: string | undefined;
 
   for (let i = 0; i < argv.length; i += 1) {
     const arg = argv[i];
@@ -205,6 +207,13 @@ function parseArgs(argv: string[]): Args {
         .slice("--viewports=".length)
         .split(",")
         .map((value) => Number(value.trim()));
+    } else if (arg.startsWith("--collapse=")) {
+      collapse = arg.slice("--collapse=".length);
+    } else if (arg === "--collapse") {
+      const value = argv[i + 1];
+      if (!value) throw new Error("--collapse 需要 sidebar,outline 之一或两者");
+      collapse = value;
+      i += 1;
     } else if (arg === "--help" || arg === "-h") {
       console.log(
         [
@@ -214,6 +223,7 @@ function parseArgs(argv: string[]): Args {
           "  --only=<slug,...>   只跑指定路由（逗号分隔，调试/回归用）",
           "  --out=<dir>         输出目录（相对 dashboard/ 或绝对路径）",
           "  --viewports=390,1440  只跑指定宽度（默认 390,768,1440）",
+          "  --collapse=sidebar,outline  预置折叠状态（验证用）",
         ].join("\n"),
       );
       process.exit(0);
@@ -232,7 +242,7 @@ function parseArgs(argv: string[]): Args {
     );
   }
 
-  return { base, only, out, viewports };
+  return { base, only, out, viewports, collapse };
 }
 
 const sleep = (ms: number): Promise<void> =>
@@ -601,6 +611,12 @@ async function main(): Promise<void> {
     ? ALL_VIEWPORTS.filter((viewport) => args.viewports?.includes(viewport.width))
     : VIEWPORTS;
   const only = args.only?.split(",").map((slug) => slug.trim()).filter(Boolean);
+  const collapse = new Set(
+    (args.collapse ?? "")
+      .split(",")
+      .map((value) => value.trim())
+      .filter(Boolean),
+  );
   const routes = only
     ? ROUTES.filter((route) => only.includes(route.slug))
     : ROUTES;
@@ -660,7 +676,17 @@ async function main(): Promise<void> {
       features: [{ name: "prefers-color-scheme", value: "dark" }],
     });
     await cdp.send("Page.addScriptToEvaluateOnNewDocument", {
-      source: `try { localStorage.setItem("kg-theme", "dark"); } catch {}`,
+      source: [
+        `try { localStorage.setItem("kg-theme", "dark"); } catch {}`,
+        collapse.has("sidebar")
+          ? `try { localStorage.setItem("kg:shell:v1:sidebar", "collapsed"); } catch {}`
+          : "",
+        collapse.has("outline")
+          ? `try { localStorage.setItem("kg:reader:v1:outline", "collapsed"); } catch {}`
+          : "",
+      ]
+        .filter(Boolean)
+        .join("\n"),
     });
 
     for (const viewport of viewports) {

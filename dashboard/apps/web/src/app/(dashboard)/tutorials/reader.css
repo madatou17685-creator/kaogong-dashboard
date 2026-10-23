@@ -1,4 +1,4 @@
-/* 教程阅读器：字号缩放 + 禅模式 */
+/* 教程阅读器：字号缩放 + 目录折叠 + 禅模式 */
 
 .tutorial-reader {
   font-size: calc(15px * var(--reader-scale, 1));
@@ -33,6 +33,21 @@
 }
 .tutorial-reader .text-xl {
   font-size: calc(20px * var(--reader-scale, 1));
+}
+
+/* 目录收起：≥1536 保留右侧页内导航，否则单栏；zen 规则放在最后优先。 */
+html[data-outline="collapsed"] .reader-grid {
+  grid-template-columns: minmax(0, 1fr) !important;
+}
+
+@media (min-width: 1536px) {
+  html[data-outline="collapsed"] .reader-grid {
+    grid-template-columns: minmax(0, 1fr) 180px !important;
+  }
+}
+
+html[data-outline="collapsed"] [data-reader-outline] {
+  display: none !important;
 }
 
 html[data-zen="true"] [data-shell-chrome],

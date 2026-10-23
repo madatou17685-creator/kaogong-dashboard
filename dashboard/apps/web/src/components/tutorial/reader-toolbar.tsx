@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import {
+  ListTree,
   Maximize2,
   Minimize2,
   Minus,
@@ -15,6 +16,7 @@ import { useTutorialProgress } from "@/components/tutorial/use-tutorial-progress
 import { cn } from "@/lib/cn";
 
 const FONT_SCALES = [0.9, 1, 1.1, 1.2] as const;
+const OUTLINE_STORAGE_KEY = "kg:reader:v1:outline";
 
 function uiStorageKey(tutorialKey: string): string {
   return `kg:tutorial:v1:${tutorialKey}:ui`;
@@ -58,6 +60,8 @@ export function ReaderToolbar({
   const [scrollPercent, setScrollPercent] = useState(0);
   const [fontScale, setFontScale] = useState<number>(1);
   const [uiReady, setUiReady] = useState(false);
+  const [outlineCollapsed, setOutlineCollapsed] = useState(false);
+  const [outlineReady, setOutlineReady] = useState(false);
   const [zen, setZen] = useState(false);
 
   useEffect(() => {
@@ -137,6 +141,38 @@ export function ReaderToolbar({
   }, [fontScale, uiReady, tutorialKey]);
 
   useEffect(() => {
+    try {
+      if (window.localStorage.getItem(OUTLINE_STORAGE_KEY) === "collapsed") {
+        setOutlineCollapsed(true);
+      }
+    } catch {
+      // localStorage 不可用时保持展开
+    }
+    setOutlineReady(true);
+  }, []);
+
+  useEffect(() => {
+    const root = document.documentElement;
+    if (outlineCollapsed) root.dataset.outline = "collapsed";
+    else delete root.dataset.outline;
+    return () => {
+      delete root.dataset.outline;
+    };
+  }, [outlineCollapsed]);
+
+  useEffect(() => {
+    if (!outlineReady) return;
+    try {
+      window.localStorage.setItem(
+        OUTLINE_STORAGE_KEY,
+        outlineCollapsed ? "collapsed" : "expanded",
+      );
+    } catch {
+      // 忽略写入失败
+    }
+  }, [outlineCollapsed, outlineReady]);
+
+  useEffect(() => {
     document.documentElement.dataset.zen = zen ? "true" : "false";
     return () => {
       delete document.documentElement.dataset.zen;
@@ -181,6 +217,13 @@ export function ReaderToolbar({
         router.push(`${basePath}/${nextPageId}`);
         return;
       }
+      if ((event.key === "o" || event.key === "O") && !zen) {
+        if (window.matchMedia("(min-width: 1024px)").matches) {
+          event.preventDefault();
+          setOutlineCollapsed((value) => !value);
+          return;
+        }
+      }
       if (event.key === "z" || event.key === "Z") {
         event.preventDefault();
         setZen((value) => !value);
@@ -209,7 +252,7 @@ export function ReaderToolbar({
 
     window.addEventListener("keydown", onKeyDown);
     return () => window.removeEventListener("keydown", onKeyDown);
-  }, [basePath, nextPageId, prevPageId, router, stepFont]);
+  }, [basePath, nextPageId, prevPageId, router, stepFont, zen]);
 
   const readCount = Object.keys(progress.pages).length;
   const pageRead = Boolean(progress.pages[pageId]);
@@ -234,6 +277,27 @@ export function ReaderToolbar({
         </div>
 
         <div className="flex flex-wrap items-center gap-1">
+          {zen ? null : (
+            <button
+              type="button"
+              onClick={() => setOutlineCollapsed((value) => !value)}
+              aria-label={outlineCollapsed ? "显示目录" : "隐藏目录"}
+              aria-expanded={!outlineCollapsed}
+              aria-controls="tutorial-outline"
+              aria-keyshortcuts="o"
+              title={outlineCollapsed ? "显示目录（o）" : "隐藏目录（o）"}
+              className={cn(
+                "hidden items-center gap-1 rounded-[6px] border px-2 py-1 text-[11px] lg:inline-flex",
+                outlineCollapsed
+                  ? "border-accent/40 bg-accent/10 text-accent"
+                  : "border-line text-muted hover:bg-surface-2 hover:text-ink",
+              )}
+            >
+              <ListTree className="size-3" aria-hidden />
+              <span className="hidden xl:inline">目录</span>
+            </button>
+          )}
+
           <div
             className="inline-flex items-center rounded-[6px] border border-line text-[11px] text-muted"
             aria-label="正文字号"
