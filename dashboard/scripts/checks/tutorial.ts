@@ -222,3 +222,75 @@ export const xingshiGroup = createTutorialGroup({
     },
   ],
 });
+
+/**
+ * 论证逻辑（薛睿）：17 条内容检查 + LUN-18 考点路径 + LUN-19 互动块占位。
+ *
+ * M12.1 只注册骨架：内容未导入时 17 条基础检查全部 skip；
+ * LUN-18 仍校验 keypoints.ts 的路径；LUN-19 等 M12.3 实现后改为真实校验。
+ */
+export const lunzhengGroup = createTutorialGroup({
+  key: "lunzheng",
+  prefix: "LUN",
+  label: "论证逻辑",
+  hint: "npm run tutorial:build -- --tutorial lunzheng --all",
+  extraChecks: [
+    {
+      id: "LUN-18",
+      name: "考点路径都在 keypoint_catalog",
+      run: async (): Promise<CheckResult> => {
+        const definition = getTutorialDefinition("lunzheng");
+        if (!definition) {
+          return { ok: false, detail: "registry 里没有 lunzheng" };
+        }
+        const paths = [...new Set(Object.values(definition.keypoints).flat())];
+        if (paths.length === 0) {
+          return { ok: false, detail: "lunzheng-keypoints.ts 没有任何映射" };
+        }
+        const opened = await openReadOnlyDb();
+        if (!opened.db) {
+          return {
+            ok: true,
+            skipped: true,
+            detail: `skip: 只读库不可用（${opened.error ?? "unknown"}）`,
+          };
+        }
+        try {
+          const placeholders = paths.map(() => "?").join(", ");
+          const rows = opened.db
+            .prepare(
+              `SELECT path FROM keypoint_catalog WHERE path IN (${placeholders})`,
+            )
+            .all(...paths) as unknown as Array<{ path: string }>;
+          const known = new Set(rows.map((row) => row.path));
+          const missing = paths.filter((item) => !known.has(item));
+          if (missing.length > 0) {
+            return {
+              ok: false,
+              detail: `keypoint_catalog 缺少：${missing.join("；")}`,
+              repro: `sqlite3 data/fenbi.db "SELECT path FROM keypoint_catalog WHERE path IN ('${missing.join("','")}')"`,
+            };
+          }
+          return {
+            ok: true,
+            detail: `${paths.length} 条路径全部存在（${paths
+              .map((item) => item.split(" > ").at(-1))
+              .join("、")}）`,
+          };
+        } finally {
+          opened.db.close();
+        }
+      },
+    },
+    {
+      id: "LUN-19",
+      name: "互动块结构合法",
+      run: async (): Promise<CheckResult> => ({
+        ok: true,
+        skipped: true,
+        detail: "skip: argument-structure / argument-sort 由 M12.3 实现",
+      }),
+    },
+  ],
+});
+

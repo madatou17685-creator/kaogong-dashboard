@@ -6,6 +6,7 @@ export * from "./section-nav-overrides.ts";
 export * from "./ziliaofenxi-keypoints.ts";
 export * from "./yanyu-keypoints.ts";
 export * from "./xingshi-keypoints.ts";
+export * from "./lunzheng-keypoints.ts";
 export * from "./stats.ts";
 export * from "./latex-theme.ts";
 export * from "./verify.ts";

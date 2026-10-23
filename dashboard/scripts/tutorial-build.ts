@@ -4,6 +4,7 @@
  *
  *   npm run tutorial:build -- --tutorial yanyu --all
  *   npm run tutorial:build -- --tutorial xingshi --all
+ *   npm run tutorial:build -- --tutorial lunzheng --all
  *
  * 各教程的页面计划与元信息在 scripts/build-{key}.ts；
  * 质量门禁共用 scripts/lib/tutorial-build.ts。
@@ -18,6 +19,7 @@ const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const BUILDERS: Record<string, string> = {
   yanyu: "build-yanyu.ts",
   xingshi: "build-xingshi.ts",
+  lunzheng: "build-lunzheng.ts",
 };
 
 function main(): void {
@@ -27,7 +29,7 @@ function main(): void {
 
   if (!key) {
     console.error(
-      "用法：npm run tutorial:build -- --tutorial <yanyu|xingshi> --all [--dry-run]",
+      "用法：npm run tutorial:build -- --tutorial <yanyu|xingshi|lunzheng> --all [--dry-run]",
     );
     process.exitCode = 1;
     return;
@@ -35,10 +37,11 @@ function main(): void {
   if (key === "--help" || key === "-h") {
     console.log(
       [
-        "用法：npm run tutorial:build -- --tutorial <yanyu|xingshi> [--all | --page <id>] [--dry-run]",
+        "用法：npm run tutorial:build -- --tutorial <yanyu|xingshi|lunzheng> [--all | --page <id>] [--dry-run]",
         "",
-        "  yanyu    张弓言语十二箭（29 页）",
-        "  xingshi  形式逻辑（薛睿）（34 页计划，按章导入）",
+        "  yanyu     张弓言语十二箭（29 页）",
+        "  xingshi   形式逻辑（薛睿）（34 页计划，按章导入）",
+        "  lunzheng  论证逻辑（薛睿）（78 页计划，按批导入）",
       ].join("\n"),
     );
     return;

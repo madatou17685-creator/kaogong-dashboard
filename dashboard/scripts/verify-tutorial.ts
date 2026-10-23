@@ -11,6 +11,8 @@
  *
  * 以 manifest 为准，不写死 42：部分导入时校验磁盘上真实的页数。
  */
+import { existsSync } from "node:fs";
+import path from "node:path";
 import katex from "katex";
 import {
   DEFAULT_CONTENT_DIR,
@@ -99,15 +101,27 @@ if (args.contentDir) {
   }
 }
 
-const results: Array<{ key: string; result: TutorialVerifyResult }> = targets.map(
-  (target) => ({
+const results: Array<{ key: string; result: TutorialVerifyResult }> = [];
+const skipped: Array<{ key: string; contentDir: string }> = [];
+for (const target of targets) {
+  // `all` 模式下跳过尚未导入的教程（如 M12.1 的 lunzheng 空态），
+  // 避免第四教程没有 outline/manifest 时让三教程基线命令整体失败。
+  if (
+    args.tutorial === "all" &&
+    !existsSync(path.join(target.contentDir, "outline.json")) &&
+    !existsSync(path.join(target.contentDir, "manifest.json"))
+  ) {
+    skipped.push(target);
+    continue;
+  }
+  results.push({
     key: target.key,
     result: verifyTutorial({
       contentDir: target.contentDir,
       checkFormula,
     }),
-  }),
-);
+  });
+}
 
 if (args.json) {
   if (results.length === 1) {
@@ -127,6 +141,12 @@ if (args.json) {
       console.log(`\n===== ${item.key} =====`);
     }
     console.log(formatTutorialVerify(item.result));
+  }
+  for (const item of skipped) {
+    console.log(`\n===== ${item.key} =====`);
+    console.log(
+      `skip: 内容未导入（运行 npm run tutorial:build -- --tutorial ${item.key} --all）`,
+    );
   }
 }
 
