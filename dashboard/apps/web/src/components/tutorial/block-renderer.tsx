@@ -18,6 +18,8 @@ import { TipBlock } from "@/components/tutorial/blocks/tip";
 import { UnknownBlock } from "@/components/tutorial/blocks/unknown";
 import { MaterialHighlightBlock } from "@/components/tutorial/material-highlight";
 import { QuestionCard } from "@/components/tutorial/question-card";
+import { ArgumentStructureBlock } from "@/components/tutorial/argument-structure";
+import { ArgumentSortBlock } from "@/components/tutorial/argument-sort";
 import { BlockNote } from "@/components/tutorial/block-note";
 
 /**
@@ -63,6 +65,12 @@ function renderBlock(block: RawBlock, tutorialKey: string, pdfPageGroup: PdfPage
   }
   if (isBlockOfType(block, "example-reveal")) {
     return <QuestionCard block={block} tutorialKey={tutorialKey} />;
+  }
+  if (isBlockOfType(block, "argument-structure")) {
+    return <ArgumentStructureBlock block={block} />;
+  }
+  if (isBlockOfType(block, "argument-sort")) {
+    return <ArgumentSortBlock block={block} />;
   }
   if (isBlockOfType(block, "material-highlight")) {
     return <MaterialHighlightBlock block={block} />;

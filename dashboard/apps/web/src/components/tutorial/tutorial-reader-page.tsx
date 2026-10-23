@@ -120,8 +120,18 @@ export async function TutorialReaderPage({
   if (!page) return <MissingPage tutorialKey={tutorialKey} pageId={pageId} />;
 
   const questions = countQuestions(page);
+  const interactiveBlockIds = page.blocks
+    .filter(
+      (block) =>
+        block.type === "argument-structure" || block.type === "argument-sort",
+    )
+    .map((block) => block.id);
   const questionBlockIds = page.blocks
-    .filter((block) => block.type === "example-reveal")
+    .filter((block) =>
+      ["example-reveal", "argument-structure", "argument-sort"].includes(
+        block.type,
+      ),
+    )
     .map((block) => block.id);
   const pdfPageGroup: PdfPageEntry[] = page.blocks
     .filter((block) => isBlockOfType(block, "pdf-page"))
@@ -211,8 +221,11 @@ export async function TutorialReaderPage({
                 <p className="text-sm leading-6 text-muted">{page.subtitle}</p>
               ) : null}
               <p className="text-[11px] tabular-nums text-subtle">
-                {page.blocks.length} 块 · {questions} 题 · 快照{" "}
-                {formatFetchedAt(index.fetchedAt)}
+                {page.blocks.length} 块 · {questions} 题
+                {interactiveBlockIds.length > 0
+                  ? ` · ${interactiveBlockIds.length} 互动`
+                  : ""}{" "}
+                · 快照 {formatFetchedAt(index.fetchedAt)}
               </p>
 
               {overall ? (

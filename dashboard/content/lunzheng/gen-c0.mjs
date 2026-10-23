@@ -7,6 +7,8 @@
  */
 import {
   accordionBlock,
+  argumentSortBlock,
+  argumentStructureBlock,
   exampleBlock,
   p,
   pdfBlock,
@@ -128,10 +130,11 @@ const page1 = {
     items: [
       { id: "s1", label: "考点与结构", targetBlockId: `${c0p1}-b1` },
       { id: "s2", label: "底层结构", targetBlockId: `${c0p1}-b2` },
-      { id: "s3", label: "考点特征", targetBlockId: `${c0p1}-b3` },
-      { id: "s4", label: "读题顺序", targetBlockId: `${c0p1}-b4` },
-      { id: "s5", label: "真题演练", targetBlockId: `${c0p1}-q001` },
-      { id: "s6", label: "原稿 p1–p4", targetBlockId: `${c0p1}-pdf-01` },
+      { id: "s3", label: "读题顺序", targetBlockId: `${c0p1}-b4` },
+      { id: "s4", label: "真题演练", targetBlockId: `${c0p1}-q001` },
+      { id: "s5", label: "结构拆解", targetBlockId: `${c0p1}-as01` },
+      { id: "s6", label: "分类互动", targetBlockId: `${c0p1}-sort01` },
+      { id: "s7", label: "原稿 p1–p4", targetBlockId: `${c0p1}-pdf-01` },
     ],
   },
   blocks: [
@@ -183,10 +186,81 @@ const page1 = {
         { title: "预判选项", description: t("先想“缺哪一段”，再看选项，避免被文字带走。") },
       ],
     },
+    argumentStructureBlock({
+      id: `${c0p1}-as01`,
+      title: "结构拆解：运动与体能",
+      prompt: "给下面四段文字选择角色：背景信息、论据、结论、提问句。",
+      direction: "cause-to-effect",
+      segments: [
+        {
+          id: "s1",
+          text: "某研究招募了两组平时不运动的大学生。",
+          role: "background",
+        },
+        {
+          id: "s2",
+          text: "A 组每天运动 30 分钟，B 组保持原样；三个月后 A 组体能测试成绩更好。",
+          role: "premise",
+        },
+        {
+          id: "s3",
+          text: "因此，规律运动能提高体能。",
+          role: "conclusion",
+        },
+        {
+          id: "s4",
+          text: "以下哪项如果为真，最能支持上述结论？",
+          role: "question",
+        },
+      ],
+      explanation: [
+        "背景信息交代实验对象；A/B 两组的结果是论据；“因此”后是结论；最后一句是提问句，不是论证的一部分。",
+        "支持方向：补“运动→体能提高”的机制；削弱方向：指出两组起点不同或另有他因。",
+      ],
+    }),
     exampleBlock({ pageId: c0p1, q: question("q001"), ...Q.q001 }),
     exampleBlock({ pageId: c0p1, q: question("q002"), ...Q.q002 }),
     exampleBlock({ pageId: c0p1, q: question("q003"), ...Q.q003 }),
     exampleBlock({ pageId: c0p1, q: question("q004"), ...Q.q004 }),
+    argumentSortBlock({
+      id: `${c0p1}-sort01`,
+      title: "分类练习：咖啡与心脏病",
+      prompt: "把下列陈述放入加强、削弱、无关三个桶。",
+      buckets: [
+        { id: "strengthen", label: "加强", tone: "positive" },
+        { id: "weaken", label: "削弱", tone: "negative" },
+        { id: "neither", label: "无关", tone: "neutral" },
+      ],
+      items: [
+        {
+          id: "i1",
+          text: "咖啡因会使心率加快、血压升高。",
+          bucket: "strengthen",
+          note: "提供机制：咖啡因→心率/血压→心脏病。",
+        },
+        {
+          id: "i2",
+          text: "喝咖啡的人往往同时吸烟。",
+          bucket: "weaken",
+          note: "另有他因：吸烟才是心脏病风险来源。",
+        },
+        {
+          id: "i3",
+          text: "咖啡豆主要产自南美洲。",
+          bucket: "neither",
+          note: "产地与心脏病风险无关。",
+        },
+        {
+          id: "i4",
+          text: "戒掉咖啡后，这部分人的心脏病风险下降。",
+          bucket: "strengthen",
+          note: "前后对比支持因果。",
+        },
+      ],
+      explanation: [
+        "题干论证是“喝咖啡→心脏病风险更高”。加强要补机制或前后对比；削弱要指出另有他因；产地属于无关信息。",
+      ],
+    }),
     pdfBlock(c0p1, 1, 0),
     pdfBlock(c0p1, 2, 1),
     pdfBlock(c0p1, 3, 2),

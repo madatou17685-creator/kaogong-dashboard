@@ -5,9 +5,15 @@ import {
   DEFAULT_CONTENT_DIR,
   adaptLatexForDark,
   getTutorialDefinition,
+  loadTutorialIndex,
+  loadTutorialPage,
   tutorialContentDir,
   verifyTutorial,
 } from "@kg/tutorial";
+import {
+  validateArgumentSortBlock,
+  validateArgumentStructureBlock,
+} from "@kg/tutorial/argument-blocks";
 import type { CheckGroup, CheckResult } from "./types.ts";
 import type { TutorialVerifyResult } from "@kg/tutorial";
 import { openReadOnlyDb } from "./types.ts";
@@ -285,11 +291,65 @@ export const lunzhengGroup = createTutorialGroup({
     {
       id: "LUN-19",
       name: "互动块结构合法",
-      run: async (): Promise<CheckResult> => ({
-        ok: true,
-        skipped: true,
-        detail: "skip: argument-structure / argument-sort 由 M12.3 实现",
-      }),
+      run: async (): Promise<CheckResult> => {
+        const definition = getTutorialDefinition("lunzheng");
+        if (!definition) {
+          return { ok: false, detail: "registry 里没有 lunzheng" };
+        }
+        const contentDir = tutorialContentDir(definition);
+        const index = loadTutorialIndex(contentDir);
+        if (!index) {
+          return {
+            ok: true,
+            skipped: true,
+            detail: "skip: 论证逻辑内容未导入",
+          };
+        }
+
+        const problems: string[] = [];
+        let structures = 0;
+        let sorts = 0;
+        for (const pageInfo of index.pages) {
+          const page = loadTutorialPage(pageInfo.id, contentDir);
+          if (!page) continue;
+          for (const block of page.blocks) {
+            if (block.type === "argument-structure") {
+              structures += 1;
+              problems.push(
+                ...validateArgumentStructureBlock(block).map(
+                  (problem) => `${page.id}#${block.id} ${problem}`,
+                ),
+              );
+            } else if (block.type === "argument-sort") {
+              sorts += 1;
+              problems.push(
+                ...validateArgumentSortBlock(block).map(
+                  (problem) => `${page.id}#${block.id} ${problem}`,
+                ),
+              );
+            }
+          }
+        }
+
+        if (structures + sorts === 0) {
+          return {
+            ok: true,
+            skipped: true,
+            detail: "skip: 已导入页还没有 argument-structure / argument-sort",
+          };
+        }
+        if (problems.length > 0) {
+          return {
+            ok: false,
+            detail: problems.slice(0, 8).join("；"),
+            repro: "npm run tutorial:verify -- --tutorial lunzheng",
+          };
+        }
+        return {
+          ok: true,
+          detail: `${structures} 组结构拆解 + ${sorts} 组分类互动，结构合法`,
+        };
+      },
     },
   ],
 });

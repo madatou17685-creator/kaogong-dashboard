@@ -137,6 +137,57 @@ export function accordionBlock({ id, title, items }) {
   };
 }
 
+/** 结构拆解互动块（M12.3） */
+export function argumentStructureBlock({
+  id,
+  title,
+  prompt,
+  direction,
+  segments,
+  explanation,
+}) {
+  return {
+    id,
+    type: "argument-structure",
+    ...(title ? { title } : {}),
+    ...(prompt ? { prompt } : {}),
+    ...(direction ? { direction } : {}),
+    segments: segments.map((segment) => ({
+      id: segment.id,
+      text: typeof segment.text === "string" ? t(segment.text) : segment.text,
+      role: segment.role,
+    })),
+    explanation: p(...explanation),
+  };
+}
+
+/** 分类互动块（M12.3） */
+export function argumentSortBlock({
+  id,
+  title,
+  prompt,
+  buckets,
+  items,
+  explanation,
+}) {
+  return {
+    id,
+    type: "argument-sort",
+    ...(title ? { title } : {}),
+    ...(prompt ? { prompt } : {}),
+    buckets,
+    items: items.map((item) => ({
+      id: item.id,
+      text: typeof item.text === "string" ? t(item.text) : item.text,
+      bucket: item.bucket,
+      ...(item.note
+        ? { note: typeof item.note === "string" ? t(item.note) : item.note }
+        : {}),
+    })),
+    explanation: p(...explanation),
+  };
+}
+
 export function writePage(page) {
   mkdirSync(SRC_DIR, { recursive: true });
   writeFileSync(

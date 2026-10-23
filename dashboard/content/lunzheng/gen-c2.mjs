@@ -8,6 +8,8 @@
  * 题 block id 用 `lunzheng-c2-pX-qNNN`，与审计题号绑定，后续不重编号。
  */
 import {
+  argumentSortBlock,
+  argumentStructureBlock,
   exampleBlock,
   p,
   pdfBlock,
@@ -897,6 +899,42 @@ for (const pageDef of PAGES) {
       points: pageDef.points.map((content) => ({ content: t(content) })),
     },
   ];
+  if (pageId === "lunzheng-c2-p1") {
+    blocks.push(
+      argumentStructureBlock({
+        id: `${pageId}-as01`,
+        title: "结构拆解：共享单车与短途打车",
+        prompt: "给下面四段文字选择角色：背景信息、论据、结论、提问句。",
+        direction: "cause-to-effect",
+        segments: [
+          {
+            id: "s1",
+            text: "某城市去年在地铁站和商圈周边投放了大量共享单车。",
+            role: "background",
+          },
+          {
+            id: "s2",
+            text: "投放后，3 公里以内的短途打车订单明显减少。",
+            role: "premise",
+          },
+          {
+            id: "s3",
+            text: "因此，共享单车替代了部分短途打车。",
+            role: "conclusion",
+          },
+          {
+            id: "s4",
+            text: "以下哪项如果为真，最能支持上述结论？",
+            role: "question",
+          },
+        ],
+        explanation: [
+          "背景信息交代投放地点；短途订单减少是论据；“因此”后是结论；最后一句是提问句。",
+          "支持方向：补“共享单车→短途出行替代”的机制；削弱方向：指出同期网约车涨价、公交改线等另有他因。",
+        ],
+      }),
+    );
+  }
   for (const id of pageDef.questionIds) {
     const data = DATA[id];
     if (!data) throw new Error(`DATA 缺少 ${id}`);
@@ -905,6 +943,49 @@ for (const pageDef of PAGES) {
         pageId,
         q: question(id),
         ...data,
+      }),
+    );
+  }
+  if (pageId === "lunzheng-c2-p1") {
+    blocks.push(
+      argumentSortBlock({
+        id: `${pageId}-sort01`,
+        title: "分类练习：保健品与记忆",
+        prompt: "把下列陈述放入加强、削弱、无关三个桶。",
+        buckets: [
+          { id: "strengthen", label: "加强", tone: "positive" },
+          { id: "weaken", label: "削弱", tone: "negative" },
+          { id: "neither", label: "无关", tone: "neutral" },
+        ],
+        items: [
+          {
+            id: "i1",
+            text: "两组被试在实验前的记忆水平相同。",
+            bucket: "strengthen",
+            note: "控制变量：起点相同，结果才可比。",
+          },
+          {
+            id: "i2",
+            text: "服用保健品的人同时参加了记忆训练。",
+            bucket: "weaken",
+            note: "另有他因：记忆训练可能才是效果来源。",
+          },
+          {
+            id: "i3",
+            text: "该保健品的价格比普通维生素高。",
+            bucket: "neither",
+            note: "价格与记忆改善无关。",
+          },
+          {
+            id: "i4",
+            text: "停用保健品后，记忆测试成绩下降。",
+            bucket: "strengthen",
+            note: "前后对比支持因果。",
+          },
+        ],
+        explanation: [
+          "题干的论证是“服用保健品→记忆力更好”。加强要控制变量或前后对比；削弱要指出另有他因；价格属于无关信息。",
+        ],
       }),
     );
   }
@@ -921,6 +1002,35 @@ for (const pageDef of PAGES) {
     });
   }
   const firstQuestion = pageDef.questionIds[0];
+  const navItems = [
+    { id: "s1", label: "本页要点", targetBlockId: `${pageId}-b1` },
+    { id: "s2", label: "方法", targetBlockId: `${pageId}-b2` },
+    { id: "s3", label: "要点清单", targetBlockId: `${pageId}-b3` },
+  ];
+  if (pageId === "lunzheng-c2-p1") {
+    navItems.push({
+      id: "s4",
+      label: "结构拆解",
+      targetBlockId: `${pageId}-as01`,
+    });
+  }
+  navItems.push({
+    id: "s5",
+    label: "真题演练",
+    targetBlockId: `${pageId}-${firstQuestion}`,
+  });
+  if (pageId === "lunzheng-c2-p1") {
+    navItems.push({
+      id: "s6",
+      label: "分类互动",
+      targetBlockId: `${pageId}-sort01`,
+    });
+  }
+  navItems.push({
+    id: "s7",
+    label: "原稿",
+    targetBlockId: `${pageId}-pdf-01`,
+  });
   writePage({
     id: pageId,
     nodeId: `lunzheng-${pageId}`,
@@ -931,13 +1041,7 @@ for (const pageDef of PAGES) {
     intro: pageDef.intro,
     sectionNav: {
       title: "本页导航",
-      items: [
-        { id: "s1", label: "本页要点", targetBlockId: `${pageId}-b1` },
-        { id: "s2", label: "方法", targetBlockId: `${pageId}-b2` },
-        { id: "s3", label: "要点清单", targetBlockId: `${pageId}-b3` },
-        { id: "s4", label: "真题演练", targetBlockId: `${pageId}-${firstQuestion}` },
-        { id: "s5", label: "原稿", targetBlockId: `${pageId}-pdf-01` },
-      ],
+      items: navItems,
     },
     blocks,
   });

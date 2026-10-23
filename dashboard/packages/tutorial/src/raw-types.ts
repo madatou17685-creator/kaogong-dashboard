@@ -336,6 +336,50 @@ export interface RawExampleRevealBlock extends RawBlockBase {
   defaultShowAnalysis?: boolean;
 }
 
+/** 论证结构互动：把短论证拆成 2–8 段，点选每段角色 */
+export type ArgumentRole =
+  | "background"
+  | "premise"
+  | "conclusion"
+  | "question";
+
+export interface RawArgumentStructureSegment {
+  id: string;
+  text: string | RawRichParagraph;
+  role: ArgumentRole;
+}
+
+export interface RawArgumentStructureBlock extends RawBlockBase {
+  type: "argument-structure";
+  title?: string;
+  prompt?: string;
+  direction?: "cause-to-effect" | "effect-to-cause" | "both";
+  segments: RawArgumentStructureSegment[];
+  explanation: RawRichParagraphs;
+}
+
+export interface RawArgumentSortBucket {
+  id: string;
+  label: string;
+  tone?: "positive" | "negative" | "neutral";
+}
+
+export interface RawArgumentSortItem {
+  id: string;
+  text: string | RawRichParagraph;
+  bucket: string;
+  note?: string | RawRichParagraph;
+}
+
+export interface RawArgumentSortBlock extends RawBlockBase {
+  type: "argument-sort";
+  title?: string;
+  prompt?: string;
+  buckets: RawArgumentSortBucket[];
+  items: RawArgumentSortItem[];
+  explanation: RawRichParagraphs;
+}
+
 /** 未知块：保留原始字段，渲染器用 <details> 兜底 */
 export interface RawUnknownBlock extends RawBlockBase {
   [key: string]: unknown;
@@ -343,7 +387,7 @@ export interface RawUnknownBlock extends RawBlockBase {
 
 export type RawBlock = RawKnownBlock | RawUnknownBlock;
 
-/** 16 种已知块（不含未知兜底） */
+/** 18 种已知块（不含未知兜底） */
 export type RawKnownBlock =
   | RawProseBlock
   | RawSectionHeadingBlock
@@ -360,7 +404,9 @@ export type RawKnownBlock =
   | RawCtaPanelBlock
   | RawMaterialHighlightBlock
   | RawPdfPageBlock
-  | RawExampleRevealBlock;
+  | RawExampleRevealBlock
+  | RawArgumentStructureBlock
+  | RawArgumentSortBlock;
 
 /**
  * 类型守卫：未知块的 type 是 string，会把普通 `block.type === "x"` 的收窄打断，

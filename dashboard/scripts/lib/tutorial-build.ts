@@ -21,6 +21,10 @@ import {
 } from "node:fs";
 import path from "node:path";
 import { aggregateTutorialCounts } from "@kg/tutorial";
+import {
+  validateArgumentSortBlock,
+  validateArgumentStructureBlock,
+} from "@kg/tutorial/argument-blocks";
 import type {
   RawBlock,
   RawOutline,
@@ -222,6 +226,24 @@ export function validatePage(
       } else {
         problems.push(`${page.id}#${block.id} pdf-page.width/height 缺失或非法`);
       }
+      continue;
+    }
+
+    if (block.type === "argument-structure") {
+      problems.push(
+        ...validateArgumentStructureBlock(block).map(
+          (problem) => `${page.id}#${block.id} ${problem}`,
+        ),
+      );
+      continue;
+    }
+
+    if (block.type === "argument-sort") {
+      problems.push(
+        ...validateArgumentSortBlock(block).map(
+          (problem) => `${page.id}#${block.id} ${problem}`,
+        ),
+      );
       continue;
     }
 

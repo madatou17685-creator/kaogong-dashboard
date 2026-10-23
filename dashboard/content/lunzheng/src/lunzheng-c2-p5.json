@@ -29,12 +29,12 @@
         "targetBlockId": "lunzheng-c2-p5-b3"
       },
       {
-        "id": "s4",
+        "id": "s5",
         "label": "真题演练",
         "targetBlockId": "lunzheng-c2-p5-q053"
       },
       {
-        "id": "s5",
+        "id": "s7",
         "label": "原稿",
         "targetBlockId": "lunzheng-c2-p5-pdf-01"
       }

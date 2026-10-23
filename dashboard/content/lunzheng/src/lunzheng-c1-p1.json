@@ -25,13 +25,13 @@
       },
       {
         "id": "s3",
-        "label": "底层结构",
-        "targetBlockId": "lunzheng-c1-p1-b3"
+        "label": "一句式 vs 两句式",
+        "targetBlockId": "lunzheng-c1-p1-b4"
       },
       {
         "id": "s4",
-        "label": "一句式 vs 两句式",
-        "targetBlockId": "lunzheng-c1-p1-b4"
+        "label": "结构拆解",
+        "targetBlockId": "lunzheng-c1-p1-as01"
       },
       {
         "id": "s5",
@@ -40,6 +40,11 @@
       },
       {
         "id": "s6",
+        "label": "分类互动",
+        "targetBlockId": "lunzheng-c1-p1-sort01"
+      },
+      {
+        "id": "s7",
         "label": "原稿 p10–p12",
         "targetBlockId": "lunzheng-c1-p1-pdf-01"
       }
@@ -162,6 +167,62 @@
       ]
     },
     {
+      "id": "lunzheng-c1-p1-as01",
+      "type": "argument-structure",
+      "title": "结构拆解：鲸与恒温动物",
+      "prompt": "这是一个最简单的三段论。给每句话选择角色。",
+      "segments": [
+        {
+          "id": "s1",
+          "text": [
+            {
+              "text": "所有哺乳动物都是恒温动物。"
+            }
+          ],
+          "role": "premise"
+        },
+        {
+          "id": "s2",
+          "text": [
+            {
+              "text": "鲸是哺乳动物。"
+            }
+          ],
+          "role": "premise"
+        },
+        {
+          "id": "s3",
+          "text": [
+            {
+              "text": "所以鲸是恒温动物。"
+            }
+          ],
+          "role": "conclusion"
+        },
+        {
+          "id": "s4",
+          "text": [
+            {
+              "text": "以下哪项如果为真，最能支持上述结论？"
+            }
+          ],
+          "role": "question"
+        }
+      ],
+      "explanation": [
+        [
+          {
+            "text": "前两句都是论据；“所以”后是结论；最后一句是提问句，不是论证的一部分。"
+          }
+        ],
+        [
+          {
+            "text": "三段论的结论由两个前提共同推出，少一个前提就不成立；这和论证题里的“缺桥”是同一件事。"
+          }
+        ]
+      ]
+    },
+    {
       "id": "lunzheng-c1-p1-exp",
       "type": "accordion",
       "title": "结构拆解：5 个无选项讲解题",
@@ -246,6 +307,99 @@
             ]
           ]
         }
+      ]
+    },
+    {
+      "id": "lunzheng-c1-p1-sort01",
+      "type": "argument-sort",
+      "title": "分类练习：把句子放回结构",
+      "prompt": "把下面四句话分别放入背景信息、论据、结论、提问句。",
+      "buckets": [
+        {
+          "id": "background",
+          "label": "背景信息",
+          "tone": "neutral"
+        },
+        {
+          "id": "premise",
+          "label": "论据",
+          "tone": "positive"
+        },
+        {
+          "id": "conclusion",
+          "label": "结论",
+          "tone": "positive"
+        },
+        {
+          "id": "question",
+          "label": "提问句",
+          "tone": "neutral"
+        }
+      ],
+      "items": [
+        {
+          "id": "i1",
+          "text": [
+            {
+              "text": "某研究调查了 1000 名成年人。"
+            }
+          ],
+          "bucket": "background",
+          "note": [
+            {
+              "text": "交代研究对象，本身不推出结论。"
+            }
+          ]
+        },
+        {
+          "id": "i2",
+          "text": [
+            {
+              "text": "每天步行 8000 步的人，心血管疾病风险更低。"
+            }
+          ],
+          "bucket": "premise",
+          "note": [
+            {
+              "text": "这是支持结论的事实/数据。"
+            }
+          ]
+        },
+        {
+          "id": "i3",
+          "text": [
+            {
+              "text": "因此，步行有助于保护心血管。"
+            }
+          ],
+          "bucket": "conclusion",
+          "note": [
+            {
+              "text": "“因此”后是结论。"
+            }
+          ]
+        },
+        {
+          "id": "i4",
+          "text": [
+            {
+              "text": "以下哪项如果为真，最能削弱上述结论？"
+            }
+          ],
+          "bucket": "question",
+          "note": [
+            {
+              "text": "这是问法，不是论据。"
+            }
+          ]
+        }
+      ],
+      "explanation": [
+        [
+          {
+            "text": "背景信息只交代对象；论据要能推出结论；结论是作者的观点；提问句是考官的问法。"
+          }
+        ]
       ]
     },
     {

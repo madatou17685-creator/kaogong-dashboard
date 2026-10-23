@@ -6,6 +6,8 @@
  */
 import {
   accordionBlock,
+  argumentSortBlock,
+  argumentStructureBlock,
   p,
   pdfBlock,
   t,
@@ -129,10 +131,11 @@ const page1 = {
     items: [
       { id: "s1", label: "分值与时序", targetBlockId: `${c1p1}-b1` },
       { id: "s2", label: "解题步骤", targetBlockId: `${c1p1}-b2` },
-      { id: "s3", label: "底层结构", targetBlockId: `${c1p1}-b3` },
-      { id: "s4", label: "一句式 vs 两句式", targetBlockId: `${c1p1}-b4` },
+      { id: "s3", label: "一句式 vs 两句式", targetBlockId: `${c1p1}-b4` },
+      { id: "s4", label: "结构拆解", targetBlockId: `${c1p1}-as01` },
       { id: "s5", label: "结构拆解 5 例", targetBlockId: `${c1p1}-exp` },
-      { id: "s6", label: "原稿 p10–p12", targetBlockId: `${c1p1}-pdf-01` },
+      { id: "s6", label: "分类互动", targetBlockId: `${c1p1}-sort01` },
+      { id: "s7", label: "原稿 p10–p12", targetBlockId: `${c1p1}-pdf-01` },
     ],
   },
   blocks: [
@@ -179,10 +182,81 @@ const page1 = {
         { content: t("不能只支持结论，否则论据没有参与推理。") },
       ],
     },
+    argumentStructureBlock({
+      id: `${c1p1}-as01`,
+      title: "结构拆解：鲸与恒温动物",
+      prompt: "这是一个最简单的三段论。给每句话选择角色。",
+      segments: [
+        {
+          id: "s1",
+          text: "所有哺乳动物都是恒温动物。",
+          role: "premise",
+        },
+        {
+          id: "s2",
+          text: "鲸是哺乳动物。",
+          role: "premise",
+        },
+        {
+          id: "s3",
+          text: "所以鲸是恒温动物。",
+          role: "conclusion",
+        },
+        {
+          id: "s4",
+          text: "以下哪项如果为真，最能支持上述结论？",
+          role: "question",
+        },
+      ],
+      explanation: [
+        "前两句都是论据；“所以”后是结论；最后一句是提问句，不是论证的一部分。",
+        "三段论的结论由两个前提共同推出，少一个前提就不成立；这和论证题里的“缺桥”是同一件事。",
+      ],
+    }),
     accordionBlock({
       id: `${c1p1}-exp`,
       title: "结构拆解：5 个无选项讲解题",
       items: explainItems.slice(0, 5),
+    }),
+    argumentSortBlock({
+      id: `${c1p1}-sort01`,
+      title: "分类练习：把句子放回结构",
+      prompt: "把下面四句话分别放入背景信息、论据、结论、提问句。",
+      buckets: [
+        { id: "background", label: "背景信息", tone: "neutral" },
+        { id: "premise", label: "论据", tone: "positive" },
+        { id: "conclusion", label: "结论", tone: "positive" },
+        { id: "question", label: "提问句", tone: "neutral" },
+      ],
+      items: [
+        {
+          id: "i1",
+          text: "某研究调查了 1000 名成年人。",
+          bucket: "background",
+          note: "交代研究对象，本身不推出结论。",
+        },
+        {
+          id: "i2",
+          text: "每天步行 8000 步的人，心血管疾病风险更低。",
+          bucket: "premise",
+          note: "这是支持结论的事实/数据。",
+        },
+        {
+          id: "i3",
+          text: "因此，步行有助于保护心血管。",
+          bucket: "conclusion",
+          note: "“因此”后是结论。",
+        },
+        {
+          id: "i4",
+          text: "以下哪项如果为真，最能削弱上述结论？",
+          bucket: "question",
+          note: "这是问法，不是论据。",
+        },
+      ],
+      explanation: [
+        "背景信息只交代对象；论据要能推出结论；结论是作者的观点；提问句是考官的问法。",
+      ],
     }),
     pdfBlock(c1p1, 10, 0),
     pdfBlock(c1p1, 11, 1),

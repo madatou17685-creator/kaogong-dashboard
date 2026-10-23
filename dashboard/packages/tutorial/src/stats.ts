@@ -32,6 +32,8 @@ export const KNOWN_BLOCK_TYPES: ReadonlySet<string> = new Set([
   "material-highlight",
   "pdf-page",
   "example-reveal",
+  "argument-structure",
+  "argument-sort",
 ]);
 
 export interface TutorialPageStats {
