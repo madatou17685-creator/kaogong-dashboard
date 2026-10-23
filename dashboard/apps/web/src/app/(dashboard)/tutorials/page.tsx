@@ -86,12 +86,7 @@ export default async function TutorialsPage() {
                       {
                         label: "已导入页面",
                         value: `${imported} / ${total}`,
-                        note:
-                          imported < total
-                            ? definition.key === "yanyu"
-                              ? "试点"
-                              : "部分导入"
-                            : "全部",
+                        note: imported < total ? "部分导入" : "全部",
                       },
                       {
                         label: "例题",
@@ -128,8 +123,7 @@ export default async function TutorialsPage() {
 
                   {imported < total ? (
                     <p className="mt-4 border-t border-line pt-3 text-[11px] leading-5 text-subtle">
-                      当前是{definition.key === "yanyu" ? "试点" : "样板页"}导入（
-                      {imported}/{total}）；全量运行{" "}
+                      当前是部分导入（{imported}/{total}）；全量运行{" "}
                       <code className="text-muted">
                         {buildCommand(definition.key)}
                       </code>

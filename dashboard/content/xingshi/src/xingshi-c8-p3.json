@@ -1,0 +1,615 @@
+{
+  "id": "xingshi-c8-p3",
+  "nodeId": "xingshi-xingshi-c8-p3",
+  "title": "集合推理练习（二）",
+  "subtitle": "第 8 章 · 综合（原稿 pp.78–80）",
+  "accessLevel": "free",
+  "accessible": true,
+  "intro": [
+    {
+      "text": "最后几题是「补前提」和「集合运算」。前者找缺的那一段包含关系，后者用「大多数 / 超过半数」做集合大小比较。"
+    }
+  ],
+  "sectionNav": {
+    "title": "本页导航",
+    "items": [
+      {
+        "id": "xingshi-c8-p3-nav-how",
+        "label": "补前提",
+        "targetBlockId": "xingshi-c8-p3-b2"
+      },
+      {
+        "id": "xingshi-c8-p3-nav-q1",
+        "label": "2021 北京",
+        "targetBlockId": "xingshi-c8-p3-q01"
+      },
+      {
+        "id": "xingshi-c8-p3-nav-q2",
+        "label": "2023 管综",
+        "targetBlockId": "xingshi-c8-p3-q02"
+      },
+      {
+        "id": "xingshi-c8-p3-nav-q3",
+        "label": "2023 上海",
+        "targetBlockId": "xingshi-c8-p3-q03"
+      },
+      {
+        "id": "xingshi-c8-p3-nav-q4",
+        "label": "2024 江苏",
+        "targetBlockId": "xingshi-c8-p3-q04"
+      },
+      {
+        "id": "xingshi-c8-p3-nav-q5",
+        "label": "2021 山东",
+        "targetBlockId": "xingshi-c8-p3-q05"
+      },
+      {
+        "id": "xingshi-c8-p3-nav-q6",
+        "label": "2012 管综",
+        "targetBlockId": "xingshi-c8-p3-q06"
+      },
+      {
+        "id": "xingshi-c8-p3-nav-summary",
+        "label": "本章小结",
+        "targetBlockId": "xingshi-c8-p3-b10"
+      },
+      {
+        "id": "xingshi-c8-p3-nav-pdf",
+        "label": "原稿 pp.78–80",
+        "targetBlockId": "xingshi-c8-p3-pdf-01"
+      }
+    ]
+  },
+  "blocks": [
+    {
+      "id": "xingshi-c8-p3-b1",
+      "type": "section-heading",
+      "title": "8.2 补前提与集合运算",
+      "subtitle": "缺哪一段包含，就补哪一段"
+    },
+    {
+      "id": "xingshi-c8-p3-b2",
+      "type": "prose",
+      "title": "补前提",
+      "paragraphs": [
+        [
+          {
+            "text": "补前提的题先看结论：结论是「有些 X 是 Y」，题干已有「有些 X 是 Z」，缺的就是「所有 Z 都是 Y」（或 Z→Y）。"
+          }
+        ],
+        [
+          {
+            "text": "补上的必须是全称，不能只补「有些」；否则接不上。"
+          }
+        ]
+      ]
+    },
+    {
+      "id": "xingshi-c8-p3-q01",
+      "type": "example-reveal",
+      "source": "2021 北京",
+      "title": "舞蹈教师：补哪个前提",
+      "isRealQuestion": true,
+      "wrongNotebookEligible": false,
+      "stem": "某培训机构的一些舞蹈教师拥有舞蹈师资格证，所以，该机构有些女教师拥有舞蹈师资格证。为使上述论证成立，需补充的前提是：",
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "该机构有些舞蹈教师是女教师。"
+            }
+          ],
+          "note": "只补「有些」接不上。",
+          "noteTone": "negative"
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "该机构有些女教师是舞蹈教师。"
+            }
+          ],
+          "note": "同样只覆盖「有些」。",
+          "noteTone": "negative"
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "该机构所有舞蹈教师均为女教师。"
+            }
+          ],
+          "note": "舞蹈教师 ⊂ 女教师，有证者即女教师有证。",
+          "noteTone": "positive"
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "该机构有些女舞蹈教师没有舞蹈师资格证。"
+            }
+          ],
+          "note": "与结论无关。",
+          "noteTone": "negative"
+        }
+      ],
+      "answer": "C",
+      "answerVerified": true,
+      "answerSource": "highlight+logic",
+      "analysis": [
+        [
+          {
+            "text": "题干：有的舞蹈教师有证。要得：有的女教师有证。"
+          }
+        ],
+        [
+          {
+            "text": "需要「舞蹈教师 → 女教师」（所有舞蹈教师都是女教师），C。"
+          }
+        ],
+        [
+          {
+            "text": "A、B 只补「有些」，接不上；D 与结论无关。"
+          }
+        ]
+      ],
+      "showAnalysisToggle": true,
+      "defaultShowAnalysis": false
+    },
+    {
+      "id": "xingshi-c8-p3-q02",
+      "type": "example-reveal",
+      "source": "2023 管综联考",
+      "title": "图书采购：历史与哲学",
+      "isRealQuestion": true,
+      "wrongNotebookEligible": false,
+      "stem": "某单位采购了一批图书，包括科学和人文两大类。具体情况如下：（1）哲学类图书都是英文版的；（2）部分文学类书不是英文版的；（3）历史类图书都是中文版的；（4）没有一本书是中英双语版的；（5）科学类图书既有中文版的，也有英文版的；（6）人文类图书既有哲学类的，也有文学类的，还有历史类的。根据以上信息，关于该单位采购的这批图书，可以得出以下哪项？",
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "有些文学类图书是中文版的。"
+            }
+          ],
+          "note": "文学非英文 → 可能中文也可能其他语种。",
+          "noteTone": "neutral"
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "有些历史类图书不属于哲学类。"
+            }
+          ],
+          "note": "哲学→英文、历史→中文、无中英双语 → 历史书不是哲学书。",
+          "noteTone": "positive"
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "英文版图书比中文版图书数量多。"
+            }
+          ],
+          "note": "题干没有数量比较。",
+          "noteTone": "negative"
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "有些图书既属于哲学类也属于科学类。"
+            }
+          ],
+          "note": "分类之间无交叉信息。",
+          "noteTone": "negative"
+        },
+        {
+          "key": "E",
+          "text": [
+            {
+              "text": "有些图书既属于文学类也属于历史类。"
+            }
+          ],
+          "note": "无法确定。",
+          "noteTone": "negative"
+        }
+      ],
+      "answer": "B",
+      "answerVerified": true,
+      "answerSource": "highlight+logic",
+      "analysis": [
+        [
+          {
+            "text": "哲学 → 英文；历史 → 中文；没有一本书中英双语。"
+          }
+        ],
+        [
+          {
+            "text": "历史书是中文书，因此不是英文书 → 不是哲学书。"
+          }
+        ],
+        [
+          {
+            "text": "历史类存在（人文类含历史类）→ 有些历史书不属于哲学类，B。"
+          }
+        ]
+      ],
+      "showAnalysisToggle": true,
+      "defaultShowAnalysis": false
+    },
+    {
+      "id": "xingshi-c8-p3-q03",
+      "type": "example-reveal",
+      "source": "2023 上海",
+      "title": "影像资料：科幻 / 故事 / 战争",
+      "isRealQuestion": true,
+      "wrongNotebookEligible": false,
+      "stem": "某单位购买了一批影像资料，有科幻片、故事片、战争片等；有国内的、欧美的、印度的；有中文的，也有英文原版的。其中，所有的科幻片都不是英文原版的，所有的故事片都是英文原版的，所有的故事片都是印度的。战争片既有印度的，也有欧美的；既有中文的，也有英文原版的。根据以上陈述，关于这批影像资料可以得出（）项。",
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "有些印度片不是科幻片。"
+            }
+          ],
+          "note": "故事片都是印度片；故事片都是英文原版，而科幻都不是英文 → 故事片不是科幻。",
+          "noteTone": "positive"
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "有些战争片也是故事片。"
+            }
+          ],
+          "note": "战争与故事无包含关系。",
+          "noteTone": "negative"
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "有些科幻片不是欧美的。"
+            }
+          ],
+          "note": "无法确定。",
+          "noteTone": "negative"
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "有些故事片是中文的。"
+            }
+          ],
+          "note": "故事片都是英文原版，不是中文。",
+          "noteTone": "negative"
+        }
+      ],
+      "answer": "A",
+      "answerVerified": true,
+      "answerSource": "highlight+logic",
+      "analysis": [
+        [
+          {
+            "text": "故事片 → 印度、英文原版；科幻 → 非英文原版。"
+          }
+        ],
+        [
+          {
+            "text": "故事片是英文原版 → 不是科幻；故事片存在 → 有些印度片不是科幻片。"
+          }
+        ],
+        [
+          {
+            "text": "A。"
+          }
+        ]
+      ],
+      "showAnalysisToggle": true,
+      "defaultShowAnalysis": false
+    },
+    {
+      "id": "xingshi-c8-p3-q04",
+      "type": "example-reveal",
+      "source": "2024 江苏",
+      "title": "运动会项目：不能推出哪项",
+      "isRealQuestion": true,
+      "wrongNotebookEligible": false,
+      "stem": "某学校举办田径运动会，所有参加800米跑的运动员都参加了100米跑，所有参加100米跑的运动员都参加了跳高，有些参加跳远的运动员参加了投掷链球，所有参加跳远的运动员都没有参加跳高。根据以上陈述，不能推出以下哪项？",
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "所有参加800米跑的运动员都参加了跳高。"
+            }
+          ],
+          "note": "800→100→跳高，能推出。",
+          "noteTone": "positive"
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "所有参加投掷链球的运动员都没有参加跳高。"
+            }
+          ],
+          "note": "链球∩跳远的人→非跳高；但「所有链球」不必然。",
+          "noteTone": "negative"
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "所有参加跳远的运动员都没有参加100米跑。"
+            }
+          ],
+          "note": "跳远→非跳高；100→跳高 → 非100。",
+          "noteTone": "positive"
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "有些参加800米跑的运动员参加了跳远。"
+            }
+          ],
+          "note": "800→跳高，跳远→非跳高，两者不相交，D 推不出。",
+          "noteTone": "negative"
+        }
+      ],
+      "answer": "D",
+      "answerVerified": true,
+      "answerSource": "highlight+logic",
+      "analysis": [
+        [
+          {
+            "text": "翻译：800→100→跳高；跳远→非跳高；有些跳远→链球。"
+          }
+        ],
+        [
+          {
+            "text": "800 的人参加跳高，跳远的人不参加跳高 → 800 与跳远不相交。"
+          }
+        ],
+        [
+          {
+            "text": "D「有些 800 参加跳远」不能推出（且与题干矛盾）。"
+          }
+        ]
+      ],
+      "showAnalysisToggle": true,
+      "defaultShowAnalysis": false
+    },
+    {
+      "id": "xingshi-c8-p3-q05",
+      "type": "example-reveal",
+      "source": "2021 山东",
+      "title": "本科毕业生：工学与就业",
+      "isRealQuestion": true,
+      "wrongNotebookEligible": false,
+      "stem": "某国针对本国本科毕业生的调查数据显示，该国的大多数本科毕业生为工学类，也有一部分本科毕业生为人文社科类，在这些毕业生中，大多数在毕业时就已经就业，只有少部分未就业。由此一定可以推出的是：",
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "大多数工学类本科毕业生在毕业时已就业。"
+            }
+          ],
+          "note": "工学与就业都是大多数，交集不保证大多数。",
+          "noteTone": "negative"
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "有些人文社科类本科毕业生在毕业时未就业。"
+            }
+          ],
+          "note": "未就业的是少部分，可能全是工学。",
+          "noteTone": "negative"
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "有些工学类本科毕业生在毕业时已就业。"
+            }
+          ],
+          "note": "工学 > 一半、就业 > 一半；若工学无人就业，就业者都来自人文（不足一半），矛盾。",
+          "noteTone": "positive"
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "有些人文社科类毕业生在毕业时已就业。"
+            }
+          ],
+          "note": "可能人文全部未就业。",
+          "noteTone": "neutral"
+        }
+      ],
+      "answer": "C",
+      "answerVerified": true,
+      "answerSource": "highlight+logic",
+      "analysis": [
+        [
+          {
+            "text": "工学占多数（>1/2），人文是「一部分」（<1/2）；已就业占多数（>1/2）。"
+          }
+        ],
+        [
+          {
+            "text": "若工学毕业生全都未就业，已就业者只能来自人文，而人文不足一半，矛盾。"
+          }
+        ],
+        [
+          {
+            "text": "所以有工学毕业生已就业，C。"
+          }
+        ]
+      ],
+      "showAnalysisToggle": true,
+      "defaultShowAnalysis": false
+    },
+    {
+      "id": "xingshi-c8-p3-q06",
+      "type": "example-reveal",
+      "source": "2012 管综联考",
+      "title": "百花山公园：集合大小比较",
+      "isRealQuestion": true,
+      "wrongNotebookEligible": false,
+      "stem": "百花山公园是市内最大的市民免费公园，园内种植着奇花异卉以及品种繁多的特色树种。其中有花植物占大多数。由于地处温带，园内的阔叶树种超过了半数；各种珍稀树种也超过了一般树种。一到春夏之交，鲜花满园，秋收季节，果满枝头。根据以上陈述，可以得出以下哪项？",
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "园内珍稀阔叶树种超过了一般非阔叶树种。"
+            }
+          ],
+          "note": "珍稀 > 一半、阔叶 > 一半 → 珍稀阔叶 = 珍稀 - 珍稀非阔叶，一般非阔叶 = 非阔叶 - 珍稀非阔叶；前者基数更大。",
+          "noteTone": "positive"
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "园内阔叶有花植物超过了非阔叶无花植物。"
+            }
+          ],
+          "note": "有花 > 一半，与阔叶交叉无法比较。",
+          "noteTone": "negative"
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "园内珍稀挂果树种超过了不挂果树种。"
+            }
+          ],
+          "note": "题干没有挂果信息。",
+          "noteTone": "negative"
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "百花山公园的果实市民可以免费采摘。"
+            }
+          ],
+          "note": "题干没有说可以采摘。",
+          "noteTone": "negative"
+        },
+        {
+          "key": "E",
+          "text": [
+            {
+              "text": "园内珍稀有花树种超过了半数。"
+            }
+          ],
+          "note": "珍稀与有花各自过半，交集不必然过半。",
+          "noteTone": "negative"
+        }
+      ],
+      "answer": "A",
+      "answerVerified": true,
+      "answerSource": "highlight+logic",
+      "analysis": [
+        [
+          {
+            "text": "设总数 N，珍稀 > N/2，阔叶 > N/2，非阔叶 < N/2。"
+          }
+        ],
+        [
+          {
+            "text": "珍稀阔叶 = 珍稀 − 珍稀非阔叶；一般非阔叶 = 非阔叶 − 珍稀非阔叶。"
+          }
+        ],
+        [
+          {
+            "text": "因为 珍稀 > N/2 > 非阔叶，所以 珍稀 − 珍稀非阔叶 > 非阔叶 − 珍稀非阔叶，A。"
+          }
+        ]
+      ],
+      "showAnalysisToggle": true,
+      "defaultShowAnalysis": false
+    },
+    {
+      "id": "xingshi-c8-p3-b10",
+      "type": "key-point",
+      "title": "第 8 章小结",
+      "revealVariant": "list",
+      "points": [
+        {
+          "content": [
+            {
+              "text": "所有 A 是 B → A 含于 B；所有 A 不是 B → A、B 不相交。"
+            }
+          ]
+        },
+        {
+          "content": [
+            {
+              "text": "有的 A 是 B → A、B 有交集；换位成「有的 B 是 A」成立。"
+            }
+          ]
+        },
+        {
+          "content": [
+            {
+              "text": "「有的 A 不是 B」不能反推「有的 B 不是 A」，也不能推出「有的 A 是 B」。"
+            }
+          ]
+        },
+        {
+          "content": [
+            {
+              "text": "「大多数 / 超过半数」题用集合大小：两个过半的集合必有交集。"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "xingshi-c8-p3-pdf-01",
+      "type": "pdf-page",
+      "src": "assets/a9624bf17deec591061f27e3d37e756d08e2d3179ce3d725ab91ab8bb6bc0973.jpg",
+      "alt": "原稿 p.78：2021 北京、2023 管综、2023 上海开头",
+      "pageNumber": 78,
+      "sourceLabel": "原稿 PDF p.78（本册页脚 35）",
+      "ocrText": " \n35 \n \n笔记：\nD.所有参加了一万米长跑项目的成员都是长期长跑锻炼者。 \n \n【2021.北京】某培训机构的一些舞蹈教师拥有舞蹈师资格证，所以，该机构\n有些女教师拥有舞蹈师资格证。 \n为使上述论证成立，需补充的前提是： \nA.该机构有些舞蹈教师是女教师。 \nB.该机构有些女教师是舞蹈教师。 \nC.该机构所有舞蹈教师均为女教师。 \nD.该机构有些女舞蹈教师没有舞蹈师资格证。 \n \n【2023.管综联考】某单位采购了一批图书，包括科学和人文两大类。具体情\n况如下： \n（1）哲学类图书都是英文版的； \n（2）部分文学类书不是英文版的； \n（3）历史类图书都是中文版的； \n（4）没有一本书是中英双语版的； \n（5）科学类图书既有中文版的，也有英文版的； \n（6）人文类图书既有哲学类的，也有文学类的，还有历史类的。 \n根据以上信息，关于该单位采购的这批图书，可以得出以下哪项？ \nA.有些文学类图书是中文版的。 \n \nB.有些历史类图书不属于哲学类。 \nC.英文版图书比中文版图书数量多。 \n \nD.有些图书既属于哲学类也属于科学类。 \nE.有些图书既属于文学类也属于历史类。 \n \n【2023.上海】某单位购买了一批影像资料，有科幻片、故事片、战争片等；\n有国内的、欧美的、印度的；有中文的，也有英文原版的。其中，所有的科\n幻片都不是英文原版的，所有的故事片都是英文原版的，所有的故事片都是\n①甲科室所有成员 → 参加短跑项目 \n②有的（参加短跑项目）的成员，跑一万米    条件：有的A是B \n③一些参加短跑项目的成员是长期长跑锻炼者     目标：有的A是C \n增加条件：B → C，所有的B都是C   即：所有跑一万米的，都是长期长跑锻炼者。选D\n条件：有的舞蹈教师拥有舞蹈师资格证 \n     （有的A是C） \n目标：有些女教师拥有舞蹈师资格证 \n     （有的B是C） \n增加条件：A → B，所有的A都是B \n即：所有的舞蹈教师都是女教师。选C\n①哲学类 → 英文版 \n③历史类 → 中文版 \n④中文版 → 非英文\n由①③④可得：历史类 → 中文版 → 非英文 → 非哲学类 \n            因为：所有的历史类都不是哲学类 \n            所以：有的历史类不是哲学类。选B\n",
+      "width": 2067,
+      "height": 2923
+    },
+    {
+      "id": "xingshi-c8-p3-pdf-02",
+      "type": "pdf-page",
+      "src": "assets/500ebb63312cb2c9247dccf7c01446ac460b2af1e63f044eaf298f0db1dd7730.jpg",
+      "alt": "原稿 p.79：2024 江苏、2021 山东、2012 管综",
+      "pageNumber": 79,
+      "sourceLabel": "原稿 PDF p.79（本册页脚 36）",
+      "ocrText": " \n36 \n \n笔记：\n印度的。战争片既有印度的，也有欧美的；既有中文的，也有英文原版的。 \n根据以上陈述，关于这批影像资料可以得出（ ）项。 \nA.有些印度片不是科幻片。 \nB.有些战争片也是故事片。 \nC.有些科幻片不是欧美的。 \nD.有些故事片是中文的。 \n \n【2024.江苏】某学校举办田径运动会，所有参加800 米跑的运动员都参加了\n100 米跑，所有参加100 米跑的运动员都参加了跳高，有些参加跳远的运动\n员参加了投掷链球，所有参加跳远的运动员都没有参加跳高。 \n根据以上陈述，不能推出以下哪项？ \nA.所有参加800 米跑的运动员都参加了跳高。 \nB.所有参加投掷链球的运动员都没有参加跳高。 \nC.所有参加跳远的运动员都没有参加100 米跑。 \nD.有些参加800 米跑的运动员参加了跳远。 \n \n【2021.山东】某国针对本国本科毕业生的调查数据显示，该国的大多数本科\n毕业生为工学类，也有一部分本科毕业生为人文社科类，在这些毕业生中，\n大多数在毕业时就已经就业，只有少部分未就业。 \n由此一定可以推出的是： \nA.大多数工学类本科毕业生在毕业时已就业。 \nB.有些人文社科类本科毕业生在毕业时未就业。 \nC.有些工学类本科毕业生在毕业时已就业。 \nD.有些人文社科类毕业生在毕业时已就业。 \n \n【2012.管综联考】百花山公园是市内最大的市民免费公园，园内种植着奇花\n异卉以及品种繁多的特色树种。其中有花植物占大多数。由于地处温带，园\n内的阔叶树种超过了半数；各种珍稀树种也超过了一般树种。一到春夏之交，\n①科幻片 → 非英文原版 \n②故事片 → 英文原版 \n③故事片 → 印度 \n④有的战争片，是印度，是欧美，是中文，是英文\n印度的\n由③可以推出：⑤有的故事片是印度的； \n               ⑥有的印度片是故事片 \n将留代入②可推出：⑦有的印度片是英文原版 \n将⑦代入①可推出：有的印度片不是科幻片。选A\n①800 → 100米 \n②100米 → 参加跳高 \n③参加跳远 → 非参加跳高\n④有些参加跳远的运动员参加投掷链球。 \n⑤有的参加投掷链球的运动员参加跳远，没参加跳高，没跑100米，没跑800米。\n所有参加800米的一定没跳远\n①毕业生：工学类超过一半 \n②毕业生：毕业时就业的超过一半 \n   ①②一定有交集。选C\n【范例在37页】\n",
+      "width": 2067,
+      "height": 2923
+    },
+    {
+      "id": "xingshi-c8-p3-pdf-03",
+      "type": "pdf-page",
+      "src": "assets/acf1194e217791840cdf48a895981b2bf256aeb8ddd74f1499ba183d788dae01.jpg",
+      "alt": "原稿 p.80：2012 管综与范例",
+      "pageNumber": 80,
+      "sourceLabel": "原稿 PDF p.80（本册页脚 37）",
+      "ocrText": " \n37 \n \n笔记：\n鲜花满园，秋收季节，果满枝头。 \n根据以上陈述，可以得出以下哪项？ \nA.园内珍稀阔叶树种超过了一般非阔叶树种。 \nB.园内阔叶有花植物超过了非阔叶无花植物。 \nC.园内珍稀挂果树种超过了不挂果树种。 \nD.百花山公园的果实市民可以免费采摘。 \nE.园内珍稀有花树种超过了半数。 \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n2021·山东 范例 \n【范例1】有100个苹果，从颜色分有红色和绿色。从品种分，有富士苹果和非富士苹果。 \n条件：红色苹果超过半数，富士苹果超过半数。 \n【正确选项】一定有红色的富士苹果。 \n（否则，苹果总数超过100个）\n2012管综联考 范例 \n【范例2】有100个苹果，从颜色分有红色和绿色。从品种分，有富士苹果和非富士苹果。 \n条件：红色苹果超过半数，富士苹果超过半数 \n【正确选项】红色的富士苹果数量超过绿色的非富士苹果数量。\n①阔叶树种超过了半数 \n②珍稀树种也超过了一般树种 \n两个超过一半的交集，一定大于两个不到一半的交集。选A\n",
+      "width": 2067,
+      "height": 2923
+    }
+  ]
+}

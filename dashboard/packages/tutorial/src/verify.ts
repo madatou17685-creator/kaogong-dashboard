@@ -532,7 +532,7 @@ export function verifyTutorial(
   const partial = pages.length < outline.pages.length;
   if (partial) {
     warnings.push(
-      `部分导入：${pages.length}/${outline.pages.length} 页；全量请运行 npm run tutorial:import -- --all`,
+      `部分导入：${pages.length}/${outline.pages.length} 页；补齐方式见 content/${path.basename(contentDir ?? DEFAULT_CONTENT_DIR)}/README.md`,
     );
   }
 

@@ -139,7 +139,7 @@ npm run screenshots -- --base=http://127.0.0.1:3108 \
 
 ```bash
 npm run tutorial:verify   # 17/17
-npm run verify            # 139/139（含 TUT 17；内容缺失时 TUT 显示 skip）
+npm run verify            # 174/174（TUT 17 + YAN 17 + XSL 18；内容缺失时对应组显示 skip）
 npm run typecheck
 npm test
 npm run build
@@ -235,5 +235,93 @@ npm run tutorial:verify -- --tutorial yanyu       # YAN 17 条
 npm run tutorial:verify                           # 资料分析 17 条（旧行为）
 npm run tutorial:verify -- --tutorial all         # 两个教程
 
-npm run verify                                    # 156 = 139 + YAN 17
+npm run verify                                    # 174 = 139 + YAN 17 + XSL 18
 ```
+
+---
+
+## 18. 形式逻辑（薛睿）· 第三个教程（M11）
+
+### 18.1 注册表与路由
+
+`packages/tutorial/src/registry.ts` 新增：
+
+| 项 | 值 |
+|---|---|
+| key | `xingshi` |
+| 内容目录 | `content/xingshi` |
+| 标题 / 副标题 | 形式逻辑（薛睿） / 判断推理 · 第 2–8 章 |
+| 报告模块 | `判断推理` |
+| 路由 | `/tutorials/xingshi` |
+| manifest key | `xingshi/xuerui-formallogic` |
+| 进度 / UI key | `kg:tutorial:v1:xingshi` / `kg:tutorial:v1:xingshi:ui` |
+
+`packages/tutorial/src/xingshi-keypoints.ts`：页面 → 考点路径。第 2 章 6 页都映射
+`判断推理 > 逻辑判断 > 翻译推理`（DB 实测 n=19 · 89.5% · 目标 75%）。页面头 badge 实测
+`报告口径 · 判断推理 n=673 · 77.0% · 目标 75% · 活跃错题 255`。
+
+### 18.2 源与页码
+
+- 源：`薛睿判断推理 － 形式逻辑合集版.pdf`，80 页 / 13,888,337 B /
+  sha256 `ca2264040b3e2c17bd3073e7277c402bbd295476e1a72d694491e40b936086d9`。
+- BOOX 导出：**印刷正文是矢量文字**，手写批注是整页位图 + 一层隐藏 OCR 文字
+  （字体 `WeiDLMSYBW` / `Roboto` / `NotoSansCJKJP`）；答案标记是**矢量荧光笔笔迹**。
+- 本册是三个分册合并，页脚页码各自重排：pp.1–28 印 1–28、pp.29–43 印 1–15、pp.44–80 印 1–37。
+  因此 `pdf-page.pageNumber` 用 **PDF 顺序页 1–80**，页脚号写在 `sourceLabel`。
+- 第 1 章「形式逻辑基础知识」只在目录页出现，原稿未含；教程只收录第 2–8 章。
+
+### 18.3 数据基线（manifest 为准）
+
+| 项 | 值 |
+|---|---:|
+| 已导入页面 | **34 / 34**（第 2–8 章） |
+| 内容块 | **343** |
+| 互动例题 | **154**（154/154 `answerVerified`） |
+| 原稿 `pdf-page` | **80**（pp.1–80，每页一张） |
+| 题面清点 | 185（153 互动 + 写作型例题 / 有争议或依赖图示的题） |
+| 表格 / 公式 / hintTerms | 0 |
+| 未知块 / 缺失资源 | 0 / 0 |
+
+第 2–8 章共 185 个题面；做成互动题 153 道，其余是写作型例题、有争议的修改版和依赖图示的题。
+页面分布：6 / 5 / 4 / 3 / 8 / 5 / 3 = 34 页。
+
+### 18.4 作者管线（与言语的差异）
+
+```bash
+npm run tutorial:audit -- --tutorial xingshi      # PyMuPDF：印刷层/手写层/荧光笔 + 250dpi 原稿
+node content/xingshi/gen-c2.mjs                   # 作者稿生成（content/ 内，不参与运行时）
+npm run tutorial:build -- --tutorial xingshi --all
+npm run tutorial:verify -- --tutorial xingshi
+```
+
+- 审计用 `scripts/pdf/extract-xingshi.py`（Python 3 + PyMuPDF 1.26.5，**仅作者期**）。
+  理由：答案标记是矢量笔迹、印刷/手写分离需要字体名，PDFKit 都读不到。
+- 题面切分/荧光笔匹配是纯函数 `scripts/lib/xingshi-inventory.ts`，11 条单测覆盖
+  （并排选项、跨页续行、选项后讲解、不同页不串题、页码重排、章节映射）。
+- 构建门禁与言语共用 `scripts/lib/tutorial-build.ts`；yanyu 迁移后 pages/outline 哈希不变。
+- CLI 分流：`scripts/tutorial-audit.ts` / `scripts/tutorial-build.ts` 按 `--tutorial` 分发。
+
+### 18.5 答案口径（硬规则）
+
+1. 荧光笔笔迹 bbox（零高度 stroke，按线宽上下扩张）压中选项行 → 候选答案；
+2. 用形式逻辑复核：翻译条件、顺推/逆否，得到唯一答案；
+3. 两者一致才写 `answerVerified: true` + `answerSource: "highlight+logic"`；
+   两者不一致或存在双答案 → 保留原题与官方答案，并在解析/选项 note 里写明疑点
+   （例：2024 浙江「小苏参加手工剪纸」D 与 E 都能推出结论，老师批注也写「E 项也是正确选项」）。
+
+### 18.6 校验
+
+- `XSL-01..17`：复用同一套 17 条内容检查；
+- `XSL-18`：`xingshi-keypoints.ts` 的每条路径必须在 `keypoint_catalog`（防 badge 静默消失）；
+- `npm run tutorial:verify -- --tutorial all` → 17 + 17 + 17；
+- `npm run verify` → **174/174**（139 + YAN 17 + XSL 18）。
+
+### 18.7 已知限制
+
+- 第 1 章缺失；第 2–8 章已全部导入。
+- 依赖图示的题（第 8 章环太湖自行车「如图」）暂不互动，保留原稿；要做需先裁图成 `stemMedia`。
+- 「2020 江苏事业单位.修改」版按印稿条件②会出现无解，未做成互动，见 backlog。
+- 2024 浙江「小苏参加手工剪纸」D/E 双答案、2020 省联考 E 也是正确选项，均保留官方答案并在解析说明。
+- 本机沙箱内 Chrome 无法完成 `Page.loadEventFired`，截图/a11y 改用 WKWebView + 自写审计
+  （`docs/evidence/t12-xingshi/`）；项目脚本 `screenshots.ts` / `a11y.ts` 未改逻辑，只加了路由。
+- 荧光笔候选依赖 PDF 矢量笔迹；若后续换扫描版原稿，候选会归零，只能人工逐题核对。

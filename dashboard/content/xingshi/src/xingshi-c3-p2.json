@@ -1,0 +1,777 @@
+{
+  "id": "xingshi-c3-p2",
+  "nodeId": "xingshi-xingshi-c3-p2",
+  "title": "代入验证法",
+  "subtitle": "第 3 章 · 3.2 代入验证（原稿 pp.18–20）",
+  "accessLevel": "free",
+  "accessible": true,
+  "intro": [
+    {
+      "text": "条件一多，直接找逆否容易漏。代入验证法的做法：把每个选项的前件代进题干，能推出后件就保留，推不出就排除。"
+    }
+  ],
+  "sectionNav": {
+    "title": "本页导航",
+    "items": [
+      {
+        "id": "xingshi-c3-p2-nav-how",
+        "label": "三步",
+        "targetBlockId": "xingshi-c3-p2-b2"
+      },
+      {
+        "id": "xingshi-c3-p2-nav-q1",
+        "label": "2016 国考",
+        "targetBlockId": "xingshi-c3-p2-q01"
+      },
+      {
+        "id": "xingshi-c3-p2-nav-q2",
+        "label": "2009 管综",
+        "targetBlockId": "xingshi-c3-p2-q02"
+      },
+      {
+        "id": "xingshi-c3-p2-nav-q3",
+        "label": "2024 北京",
+        "targetBlockId": "xingshi-c3-p2-q03"
+      },
+      {
+        "id": "xingshi-c3-p2-nav-q4",
+        "label": "2003 管综",
+        "targetBlockId": "xingshi-c3-p2-q04"
+      },
+      {
+        "id": "xingshi-c3-p2-nav-q5",
+        "label": "2020 上海",
+        "targetBlockId": "xingshi-c3-p2-q05"
+      },
+      {
+        "id": "xingshi-c3-p2-nav-example",
+        "label": "例题十问",
+        "targetBlockId": "xingshi-c3-p2-b6"
+      },
+      {
+        "id": "xingshi-c3-p2-nav-q6",
+        "label": "范例 1",
+        "targetBlockId": "xingshi-c3-p2-q06"
+      },
+      {
+        "id": "xingshi-c3-p2-nav-q7",
+        "label": "范例 2",
+        "targetBlockId": "xingshi-c3-p2-q07"
+      },
+      {
+        "id": "xingshi-c3-p2-nav-pdf",
+        "label": "原稿 pp.18–20",
+        "targetBlockId": "xingshi-c3-p2-pdf-01"
+      }
+    ]
+  },
+  "blocks": [
+    {
+      "id": "xingshi-c3-p2-b1",
+      "type": "section-heading",
+      "title": "3.2 代入验证法",
+      "subtitle": "把选项前件代进题干，看能否推出后件"
+    },
+    {
+      "id": "xingshi-c3-p2-b2",
+      "type": "key-point",
+      "title": "三步",
+      "revealVariant": "list",
+      "points": [
+        {
+          "content": [
+            {
+              "text": "① 把选项写成 A → B 的形式。"
+            }
+          ]
+        },
+        {
+          "content": [
+            {
+              "text": "② 把 A 代入题干确定的逻辑条件，顺着箭头推。"
+            }
+          ]
+        },
+        {
+          "content": [
+            {
+              "text": "③ 能推出 B → 成立；前件为假、后件为真、方向相反 → 不必然，排除。"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "xingshi-c3-p2-b3",
+      "type": "prose",
+      "title": "为什么快",
+      "paragraphs": [
+        [
+          {
+            "text": "代入验证不需要把题干每一条都推到底，只推与选项相关的那条链。"
+          }
+        ],
+        [
+          {
+            "text": "四个选项往往分别对应「否前」「肯后」「逆否」「串链」，先排除前两类，剩下的再比较。"
+          }
+        ]
+      ]
+    },
+    {
+      "id": "xingshi-c3-p2-q01",
+      "type": "example-reveal",
+      "source": "2016 国考",
+      "title": "“您感觉如何”：除非用含混的话应付",
+      "isRealQuestion": true,
+      "wrongNotebookEligible": false,
+      "stem": "记者采访时的提问要具体、简洁明了，切忌空泛、笼统、不着边际。《采访技巧》一书中尖锐地剖析了“您感觉如何”等问题的弊端，认为这些提问实际上在信息获取上等于原地踏步，它使采访对象没法回答，除非用含混不清或枯燥无味的话来应付。由此可以推出：",
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "记者采访时的提问如果具体、简洁明了，就不会给采访对象带来回答的困难。"
+            }
+          ],
+          "note": "题干只说「切忌空泛」，没有这条箭头。",
+          "noteTone": "negative"
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "采访对象如果没法回答提问，说明他没有用含混不清或枯燥无味的话来应付。"
+            }
+          ],
+          "note": "「没法回答 → 没用含混话」方向反了。",
+          "noteTone": "negative"
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "采访对象只有用含混不清或枯燥无味的话来应付，才能回答“您感觉如何”等问题的提问。"
+            }
+          ],
+          "note": "回答 → 含混应付，是「除非含混，否则没法回答」的逆否。",
+          "noteTone": "positive"
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "诸如“您感觉如何”这样的问题，只能使采访对象抓不住问题的要点而作泛泛的或言不由衷的回答。"
+            }
+          ],
+          "note": "「只能」过于绝对，题干没有排除其他应付方式。",
+          "noteTone": "negative"
+        }
+      ],
+      "answer": "C",
+      "answerVerified": true,
+      "answerSource": "highlight+logic",
+      "analysis": [
+        [
+          {
+            "text": "翻译：「没法回答，除非用含混不清或枯燥无味的话来应付」= 不用含混话 → 没法回答；逆否即 能回答 → 用了含混话。"
+          }
+        ],
+        [
+          {
+            "text": "C 写成「只有用含混话，才能回答」，正是这条逆否。"
+          }
+        ],
+        [
+          {
+            "text": "A 无中生有；B 方向反；D「只能」把可能性说死。"
+          }
+        ]
+      ],
+      "showAnalysisToggle": true,
+      "defaultShowAnalysis": false
+    },
+    {
+      "id": "xingshi-c3-p2-q02",
+      "type": "example-reveal",
+      "source": "2009 管综联考",
+      "title": "奥运尿检：原陈述为假",
+      "isRealQuestion": true,
+      "wrongNotebookEligible": false,
+      "stem": "对本届奥运会所有奖牌获得者进行了尿样化验，没有发现兴奋剂使用者。如果以上陈述为假，则以下哪项一定为真？Ⅰ.或者有的奖牌获得者没有化验尿样，或者在奖牌获得者中发现了兴奋剂的使用者。Ⅱ.虽然有的奖牌获得者没有化验尿样，但还是发现了兴奋剂使用者。Ⅲ.如果对所有奖牌获得者进行了化验尿样，则一定发现了兴奋剂使用者。",
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "只有Ⅰ。"
+            }
+          ],
+          "note": "漏了Ⅲ。",
+          "noteTone": "negative"
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "只有Ⅱ。"
+            }
+          ],
+          "note": "Ⅱ是「且」，不必然。",
+          "noteTone": "negative"
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "只有Ⅲ。"
+            }
+          ],
+          "note": "漏了Ⅰ。",
+          "noteTone": "negative"
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "只有Ⅰ和Ⅲ。"
+            }
+          ],
+          "note": "Ⅰ是原陈述的否定；Ⅲ由否定后的选言推出。",
+          "noteTone": "positive"
+        },
+        {
+          "key": "E",
+          "text": [
+            {
+              "text": "只有Ⅰ和Ⅱ。"
+            }
+          ],
+          "note": "Ⅱ不必然。",
+          "noteTone": "negative"
+        }
+      ],
+      "answer": "D",
+      "answerVerified": true,
+      "answerSource": "highlight+logic",
+      "analysis": [
+        [
+          {
+            "text": "原陈述 =「所有奖牌获得者都化验了」且「没有发现使用者」。"
+          }
+        ],
+        [
+          {
+            "text": "它的否定 = 有的没化验 或 发现了使用者——正是 Ⅰ。"
+          }
+        ],
+        [
+          {
+            "text": "Ⅱ 把「或」写成「且」（有的没化验 且 发现），不必然；Ⅲ：如果所有人都化验了，那么否定后的选言只剩「发现了使用者」，成立。选 D。"
+          }
+        ]
+      ],
+      "showAnalysisToggle": true,
+      "defaultShowAnalysis": false
+    },
+    {
+      "id": "xingshi-c3-p2-q03",
+      "type": "example-reveal",
+      "source": "2024 北京",
+      "title": "流水线组装机：论断为假",
+      "isRealQuestion": true,
+      "wrongNotebookEligible": false,
+      "stem": "某加工车间新增加了一条流水线。有人称，在试运行期间对流水线上的所有组装机都进行了测试，没有发现不合格的组装机。如果上述论断为假，那么以下一定为真的有？Ⅰ.流水线上有的组装机尚未经测试，同时发现了不合格的组装机。Ⅱ.或者有的组装机尚未经测试，或者发现了不合格的组装机。Ⅲ.如果对流水线上的所有组装机都进行了测试，则可发现不合格的组装机。",
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "仅Ⅰ和Ⅱ"
+            }
+          ],
+          "note": "Ⅰ是「且」，不必然。",
+          "noteTone": "negative"
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "仅Ⅱ和Ⅲ"
+            }
+          ],
+          "note": "Ⅱ是否定后的选言；Ⅲ由选言推出。",
+          "noteTone": "positive"
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "仅Ⅰ和Ⅲ"
+            }
+          ],
+          "note": "Ⅰ不必然。",
+          "noteTone": "negative"
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "Ⅰ、Ⅱ和Ⅲ"
+            }
+          ],
+          "note": "Ⅰ不必然。",
+          "noteTone": "negative"
+        }
+      ],
+      "answer": "B",
+      "answerVerified": true,
+      "answerSource": "highlight+logic",
+      "analysis": [
+        [
+          {
+            "text": "原论断 =「所有都测试」且「没有不合格」。其否定 = 有的没测试 或 发现不合格（Ⅱ）。"
+          }
+        ],
+        [
+          {
+            "text": "Ⅰ把「或」写成「且」，不必然。"
+          }
+        ],
+        [
+          {
+            "text": "Ⅲ：如果所有都测试了，选言只剩「发现不合格」，成立。选 Ⅱ 和 Ⅲ，B。"
+          }
+        ]
+      ],
+      "showAnalysisToggle": true,
+      "defaultShowAnalysis": false
+    },
+    {
+      "id": "xingshi-c3-p2-q04",
+      "type": "example-reveal",
+      "source": "2003 管综联考",
+      "title": "董事长不同意：三项工程怎么上",
+      "isRealQuestion": true,
+      "wrongNotebookEligible": false,
+      "stem": "总经理：根据本公司目前的实力，我主张环岛绿地和宏达小区这两项工程至少上马一个，但清河桥改造工程不能上马。董事长：我不同意。以下哪项，最为准确的表达了董事长实际同意的意思？",
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "环岛绿地、宏达小区河清河桥改造这三个工程都上马。"
+            }
+          ],
+          "note": "与原陈述的否定不等价。",
+          "noteTone": "negative"
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "环岛绿地、宏达小区河清河桥改造这三个工程都不上马。"
+            }
+          ],
+          "note": "可能清河上马而另外两个都不上。",
+          "noteTone": "negative"
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "环岛绿地和宏达小区两个工程中至多上马一个，但清河桥改造工程要上马。"
+            }
+          ],
+          "note": "漏掉「两个都不上、清河也不上」的情况。",
+          "noteTone": "negative"
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "环岛绿地和宏达小区两个工程至多上马一个，如果这点做不到，那也要保证清河桥改造工程上马。"
+            }
+          ],
+          "note": "「至多一个」不必然：两个都不上时也满足否定。",
+          "noteTone": "negative"
+        },
+        {
+          "key": "E",
+          "text": [
+            {
+              "text": "环岛绿地和宏达小区两个工程都不上马，如果这点做不到，那也要保证清河桥改造工程上马。"
+            }
+          ],
+          "note": "即（非环岛 且 非宏达）或 清河，等价于原陈述的否定。",
+          "noteTone": "positive"
+        }
+      ],
+      "answer": "E",
+      "answerVerified": true,
+      "answerSource": "highlight+logic",
+      "analysis": [
+        [
+          {
+            "text": "翻译：总经理 =（环岛 或 宏达）且 非清河。"
+          }
+        ],
+        [
+          {
+            "text": "否定 = 非（环岛 或 宏达）或 清河 =（非环岛 且 非宏达）或 清河。"
+          }
+        ],
+        [
+          {
+            "text": "E 写成「两个都不上；做不到（即至少一个上）也要保证清河上马」，正是这个选言。"
+          }
+        ]
+      ],
+      "showAnalysisToggle": true,
+      "defaultShowAnalysis": false
+    },
+    {
+      "id": "xingshi-c3-p2-q05",
+      "type": "example-reveal",
+      "source": "2020 上海",
+      "title": "旅行社线路：董事长反对",
+      "isRealQuestion": true,
+      "wrongNotebookEligible": false,
+      "stem": "在某旅行社的股东会上，总经理提出：根据目前公司整体规划，我提议欧洲线和北美线两条线路至少要开通一条，但南美线因航线问题不能马上开通。董事长表示反对。下列哪项最能准确表达董事长的意思？",
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "欧洲线、北美线和南美线三条线路都开通。"
+            }
+          ],
+          "note": "过强。",
+          "noteTone": "negative"
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "欧洲线、北美线和南美线三条线路都不开通。"
+            }
+          ],
+          "note": "过强。",
+          "noteTone": "negative"
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "欧洲线和北美线两条线路至多开通一条，但南美线要马上开通。"
+            }
+          ],
+          "note": "漏掉「两条都不开、南美也不开」的情况。",
+          "noteTone": "negative"
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "如果南美线不能马上开通，那么欧洲线和北美线两条线路都不能开通。"
+            }
+          ],
+          "note": "即（非欧 且 非北美）或 南美，是原陈述的否定。",
+          "noteTone": "positive"
+        }
+      ],
+      "answer": "D",
+      "answerVerified": true,
+      "answerSource": "highlight+logic",
+      "analysis": [
+        [
+          {
+            "text": "总经理 =（欧洲 或 北美）且 非南美。"
+          }
+        ],
+        [
+          {
+            "text": "否定 =（非欧洲 且 非北美）或 南美 = 如果非南美，则非欧洲且非北美。"
+          }
+        ],
+        [
+          {
+            "text": "D 正是这个意思；A、B 过强，C 只是否定里的一种情况。"
+          }
+        ]
+      ],
+      "showAnalysisToggle": true,
+      "defaultShowAnalysis": false
+    },
+    {
+      "id": "xingshi-c3-p2-b6",
+      "type": "accordion",
+      "title": "例题：十个句子，哪些一定成立",
+      "items": [
+        {
+          "title": "条件：Ⅰ A→B；Ⅱ B→非C；Ⅲ D→C；Ⅳ E→F",
+          "summary": "把四条逻辑先串成 A→B→非C→非D，再逐句代入。",
+          "content": [
+            [
+              {
+                "text": "（1）如果 A，那么 C：不成立。A→B→非C，得到的是 A→非C。"
+              }
+            ],
+            [
+              {
+                "text": "（2）只要 A，就不C：成立，A→B→非C。"
+              }
+            ],
+            [
+              {
+                "text": "（3）如果 B，那么 A：不成立，只有 A→B，不能 B→A。"
+              }
+            ],
+            [
+              {
+                "text": "（4）如果 C，那么非A：成立，A→非C 的逆否是 C→非A。"
+              }
+            ],
+            [
+              {
+                "text": "（5）除非 D，否则不A：不成立。它写成 非D→非A，而题干是 A→非D，方向相反。"
+              }
+            ],
+            [
+              {
+                "text": "（6）要有 D，就必须不能有 A：成立，A→非D 的逆否是 D→非A。"
+              }
+            ],
+            [
+              {
+                "text": "（7）A 和 C 至少有一个为真：不成立。题干只有 A→非C。"
+              }
+            ],
+            [
+              {
+                "text": "（8）A 和 D 至多有一个为真：成立，等价于 A→非D。"
+              }
+            ],
+            [
+              {
+                "text": "（9）如果 A，那么 F：不成立。A 链与 E→F 不相接。"
+              }
+            ],
+            [
+              {
+                "text": "（10）如果没有 F，那么没有 E：成立，E→F 的逆否。"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "xingshi-c3-p2-b7",
+      "type": "callout",
+      "variant": "warning",
+      "title": "范例 3：四个选项都不成立",
+      "content": [
+        [
+          {
+            "text": "条件仍是 A→B→非C。A「如果A，那么C」、B「如果非A，那么B」、C「如果B，那么A」、D「如果非C，那么B」——四条都不必然成立。"
+          }
+        ],
+        [
+          {
+            "text": "能成立的说法是：E 如果 A，那么非C；F 如果 B，那么非C；G 除非不C，否则不A（即 C→非A）。"
+          }
+        ],
+        [
+          {
+            "text": "这道题的价值是反过来练：选项前件为假、后件为真时，无论后件/前件写什么都推不出。"
+          }
+        ]
+      ]
+    },
+    {
+      "id": "xingshi-c3-p2-q06",
+      "type": "example-reveal",
+      "source": "范例 1",
+      "title": "A 为真：能推出谁",
+      "isRealQuestion": true,
+      "wrongNotebookEligible": false,
+      "stem": "Ⅰ.如果 A，那么 B。Ⅱ.只要 B，就非C。Ⅲ.A 为真。请问根据以上条件，能推出什么？",
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "C 为真。"
+            }
+          ],
+          "note": "A→B→非C，C 为假。",
+          "noteTone": "negative"
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "B 为假。"
+            }
+          ],
+          "note": "由 Ⅲ 和 Ⅰ，B 为真。",
+          "noteTone": "negative"
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "A 为假。"
+            }
+          ],
+          "note": "与 Ⅲ 矛盾。",
+          "noteTone": "negative"
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "B 为真。"
+            }
+          ],
+          "note": "A 真 → 前件真 → B 真。",
+          "noteTone": "positive"
+        }
+      ],
+      "answer": "D",
+      "answerVerified": true,
+      "answerSource": "highlight+logic",
+      "analysis": [
+        [
+          {
+            "text": "翻译：A→B，B→非C；事实：A 真。"
+          }
+        ],
+        [
+          {
+            "text": "A 真 → B 真 → 非C 真。"
+          }
+        ],
+        [
+          {
+            "text": "A 说 C 为真，与推出 C 为假相反；B 说 B 为假，与 B 为真相反；C 说 A 为假，与已知 A 真相反。"
+          }
+        ],
+        [
+          {
+            "text": "所以 B 为真，D。"
+          }
+        ]
+      ],
+      "showAnalysisToggle": true,
+      "defaultShowAnalysis": false
+    },
+    {
+      "id": "xingshi-c3-p2-q07",
+      "type": "example-reveal",
+      "source": "范例 2",
+      "title": "没有事实真：哪条箭头一定成立",
+      "isRealQuestion": true,
+      "wrongNotebookEligible": false,
+      "stem": "Ⅰ.如果 A，那么 B。Ⅱ.只要 B，就非C。请问根据以上条件，能推出什么？",
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "如果 A，那么 C。"
+            }
+          ],
+          "note": "A→B→非C，得不到 C。",
+          "noteTone": "negative"
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "如果非 A，那么 B。"
+            }
+          ],
+          "note": "否定前件，推不出。",
+          "noteTone": "negative"
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "如果 B，那么 A。"
+            }
+          ],
+          "note": "肯定后件，推不出。",
+          "noteTone": "negative"
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "如果 A，那么非 C。"
+            }
+          ],
+          "note": "A→B→非C，串链成立。",
+          "noteTone": "positive"
+        }
+      ],
+      "answer": "D",
+      "answerVerified": true,
+      "answerSource": "highlight+logic",
+      "analysis": [
+        [
+          {
+            "text": "两条逻辑串起来：A → B → 非C。"
+          }
+        ],
+        [
+          {
+            "text": "所以 A → 非C，D。"
+          }
+        ],
+        [
+          {
+            "text": "A 把后件写成 C；B 拿「非A」当前件，是否定前件；C 拿「B」当前件，是肯定后件——三条都不成立。"
+          }
+        ]
+      ],
+      "showAnalysisToggle": true,
+      "defaultShowAnalysis": false
+    },
+    {
+      "id": "xingshi-c3-p2-pdf-01",
+      "type": "pdf-page",
+      "src": "assets/4aab564075da06daace4822fc676585044425f3982d4a6ab512c2c81e801d93d.jpg",
+      "alt": "原稿 p.18：2016 国考、2009 管综、2024 北京",
+      "pageNumber": 18,
+      "sourceLabel": "原稿 PDF p.18（本册页脚 18）",
+      "ocrText": " \n18 \n \n笔记：\n【2009.管综联考】对本届奥运会所有奖牌获得者进行了尿样化验，没有发现\n兴奋剂使用者。 \n如果以上陈述为假，则以下哪项一定为真？ \nⅠ.或者有的奖牌获得者没有化验尿样，或者在奖牌获得者中发现了兴奋剂的\n使用者。 \nⅡ.虽然有的奖牌获得者没有化验尿样，但还是发现了兴奋剂使用者。 \nⅢ.如果对所有奖牌获得者进行了化验尿样，则一定发现了兴奋剂使用者。 \nA.只有Ⅰ。  \n \n \nB.只有Ⅱ。  \n \n \nC.只有Ⅲ。 \nD.只有Ⅰ和Ⅲ。  \n \nE.只有Ⅰ和Ⅱ。 \n \n【2024.北京】某加工车间新增加了一条流水线。有人称，在试运行期间对流\n水线上的所有组装机都进行了测试，没有发现不合格的组装机。 \n如果上述论断为假，那么以下一定为真的有？ \nⅠ.流水线上有的组装机尚未经测试，同时发现了不合格的组装机。 \nⅡ.或者有的组装机尚未经测试，或者发现了不合格的组装机。 \nⅢ.如果对流水线上的所有组装机都进行了测试，则可发现不合格的组装机。 \nA.仅Ⅰ和Ⅱ   \n \nB.仅Ⅱ和Ⅲ   \n \nC.仅Ⅰ和Ⅲ   \n \nD.Ⅰ、Ⅱ和Ⅲ \n \n【2003.管综联考】总经理：根据本公司目前的实力，我主张环岛绿地和宏达\n小区这两项工程至少上马一个，但清河桥改造工程不能上马。 \n董事长：我不同意。 \n以下哪项，最为准确的表达了董事长实际同意的意思？ \nA.环岛绿地、宏达小区河清河桥改造这三个工程都上马。 \nB.环岛绿地、宏达小区河清河桥改造这三个工程都不上马。 \nC.环岛绿地和宏达小区两个工程中至多上马一个，但清河桥改造工程要上马。 \nD.环岛绿地和宏达小区两个工程至多上马一个，如果这点做不到，那也要保\n证清河桥改造工程上马。 \nE.环岛绿地和宏达小区两个工程都不上马，如果这点做不到，那也要保证清\n非（A and B）=非A or 非B\nA → 非B \nB → 非A\n非(所有奖牌获得者进行了尿样化验 and 没有发现兴奋剂使用者) \n非所有奖牌获得者进行了尿样化验 or 有发现兴奋剂使用者\n不是一定真\n非（所有组装机都进行了测试 and 没有发现不合格的组装机）\n非所有组装机都进行了测试 or \n有发现不合格的组装机\nand不一定为真\n（A or B）and 非C\n董事长：非[(A or B）and 非C] = (非A and 非B) or C\n否定左边推右边\nA and B and C \n 非A and 非B and 非C\n(非A or\n 非B) and\n 非C\n(非A or\n 非B) and\n 非C\n",
+      "width": 2067,
+      "height": 2923
+    },
+    {
+      "id": "xingshi-c3-p2-pdf-02",
+      "type": "pdf-page",
+      "src": "assets/88a3d129a45952fb7532b9eee1f7742f3008d95ec30fb60a587c043498c01969.jpg",
+      "alt": "原稿 p.19：2003 管综、2020 上海、代入验证法",
+      "pageNumber": 19,
+      "sourceLabel": "原稿 PDF p.19（本册页脚 19）",
+      "ocrText": " \n19 \n \n笔记：\n河桥改造工程上马。 \n \n【2020.上海】在某旅行社的股东会上，总经理提出：根据目前公司整体规划，\n我提议欧洲线和北美线两条线路至少要开通一条，但南美线因航线问题不能\n马上开通。董事长表示反对。 \n下列哪项最能准确表达董事长的意思？ \nA.欧洲线、北美线和南美线三条线路都开通。 \nB.欧洲线、北美线和南美线三条线路都不开通。 \nC.欧洲线和北美线两条线路至多开通一条，但南美线要马上开通。 \nD.如果南美线不能马上开通，那么欧洲线和北美线两条线路都不能开通。 \n \n \n【代入验证法】 \n把选项中逻辑的前件，代入到确定为真的题干条件中，看看是否能推出选项\n逻辑的后件。 \n如果可以确定推出选项逻辑的后件，那么该选项逻辑成立，为正确选项。 \n如果不能确定推出选项逻辑的后件，那么该选项逻辑不必然为真，为错误选\n项。 \n \n【例题】 \nⅠ：如果A，那么B。 \n \nⅡ：只要B，就非C。 \nⅢ：只有C，才D。 \n \nⅣ：除非不E，否则F。 \n如果上述四个逻辑均为真，试判断以下10 个句子表述的逻辑是否一定成立？ \n（1）如果A，那么C。 \n（2）只要A，就不C。 \n（3）如果B，那么A。 \n（4）如果C，那么非A。 \n（5）除非D，否则不A。 \n总经理：（A or B）and 非C \n董事长：（非A and 非B）or C\n非C → 非A and 非B\nA → B               B → 非C \nD → C                E → F\n×   A → B → 非C  \n✓   A → B → 非C \n×    只能A → B，无法得到B → A \n ✓   否定后件，可以推出 \n ×  肯定后件，无法推出任何结论 \n①A → B → 非C → 非D \n②E → F\n非D → 非A\n",
+      "width": 2067,
+      "height": 2923
+    },
+    {
+      "id": "xingshi-c3-p2-pdf-03",
+      "type": "pdf-page",
+      "src": "assets/ca16fa2d40bf81984db8f07e888bdc141381e21001827e54416e73eb0bc3685c.jpg",
+      "alt": "原稿 p.20：例题十问、范例 1/2",
+      "pageNumber": 20,
+      "sourceLabel": "原稿 PDF p.20（本册页脚 20）",
+      "ocrText": " \n20 \n \n笔记：\n（6）要有D，就必须不能有A。 \n（7）A 和C 至少有一个为真。 \n（8）A 和D 至多有一个为真。 \n（9）如果A，那么F。 \n（10）如果没有F，那么没有E。 \n \n【代入事实真推理 VS 代入验证逻辑真假】 \n【范例1】 \nⅠ.如果A，那么B。  \nⅡ.只要B，就非C。 \n \nⅢ.A 为真。 \n请问根据以上条件，能推出什么？ \nA.C 为真。     B.B 为假。     C.A 为假。     D.B 为真。 \n \n【范例2】 \nⅠ.如果A，那么B。  \nⅡ.只要B，就非C。 \n请问根据以上条件，能推出什么？ \nA.如果A，那么C。      \nB.如果非A，那么B。 \nC.如果B，那么A。      \nD.如果A，那么非C。 \n \n通过以上两个例题的差别，我们能得出以下结论： \n把事实真代入逻辑的解题方法： \n把题干条件中的事实真，代入到题干条件的逻辑中，推出的事实真就是正确\n选项。 \n判断逻辑真假的代入验证法： \n把每个选项中逻辑的前件，代入到题干条件的逻辑中，看看能否推出选项逻\n辑的后件。 \n判断逻辑真和代入事实真的区别仅在于： \nD → A\n ✓   否定后件，推出前件为假 \n×   A or\n C\n =\n 非A → C   否定前件，无法推出结论 \n✓   非A or 非D = A → 非D\n×   在逻辑中无法串行推出 \n         ✓   非F → 非E  否定后件，推出前件为假\nA → B → 非C，代入A为真，得到B和非C为真\nA → B → 非C\n无法推出C \n否定前件，无法推出任何结论 \n逻辑无法逆推 \n肯定前件，后件为真\n",
+      "width": 2067,
+      "height": 2923
+    }
+  ]
+}

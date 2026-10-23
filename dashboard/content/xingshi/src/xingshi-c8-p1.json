@@ -1,0 +1,452 @@
+{
+  "id": "xingshi-c8-p1",
+  "nodeId": "xingshi-xingshi-c8-p1",
+  "title": "文氏图：题干与解题步骤",
+  "subtitle": "第 8 章 · 所有 / 有的（原稿 pp.74–75）",
+  "accessLevel": "free",
+  "accessible": true,
+  "intro": [
+    {
+      "text": "文氏图的题干只有两类条件：「所有的 A 都是 B」「有的 A 是 B」。把它们画成圈与圈的关系，再看选项需要哪一种关系。"
+    }
+  ],
+  "sectionNav": {
+    "title": "本页导航",
+    "items": [
+      {
+        "id": "xingshi-c8-p1-nav-rules",
+        "label": "两条基本规则",
+        "targetBlockId": "xingshi-c8-p1-b2"
+      },
+      {
+        "id": "xingshi-c8-p1-nav-steps",
+        "label": "做题步骤",
+        "targetBlockId": "xingshi-c8-p1-b4"
+      },
+      {
+        "id": "xingshi-c8-p1-nav-q1",
+        "label": "2023 广东",
+        "targetBlockId": "xingshi-c8-p1-q01"
+      },
+      {
+        "id": "xingshi-c8-p1-nav-q2",
+        "label": "2023 北京",
+        "targetBlockId": "xingshi-c8-p1-q02"
+      },
+      {
+        "id": "xingshi-c8-p1-nav-q3",
+        "label": "2018 国考",
+        "targetBlockId": "xingshi-c8-p1-q03"
+      },
+      {
+        "id": "xingshi-c8-p1-nav-q4",
+        "label": "2025 浙江",
+        "targetBlockId": "xingshi-c8-p1-q04"
+      },
+      {
+        "id": "xingshi-c8-p1-nav-pdf",
+        "label": "原稿 pp.74–75",
+        "targetBlockId": "xingshi-c8-p1-pdf-01"
+      }
+    ]
+  },
+  "blocks": [
+    {
+      "id": "xingshi-c8-p1-b1",
+      "type": "section-heading",
+      "title": "第 8 章 文氏图",
+      "subtitle": "全称画包含，特称画交集"
+    },
+    {
+      "id": "xingshi-c8-p1-b2",
+      "type": "key-point",
+      "title": "两条基本规则",
+      "revealVariant": "list",
+      "points": [
+        {
+          "content": [
+            {
+              "text": "所有 A 都是 B → A 圈在 B 里面（A→B）。"
+            }
+          ]
+        },
+        {
+          "content": [
+            {
+              "text": "有的 A 是 B → A 与 B 有交集（至少有一个元素同时在两边）。"
+            }
+          ]
+        },
+        {
+          "content": [
+            {
+              "text": "所有 A 都不是 B → A 与 B 不相交（A→非B）。"
+            }
+          ]
+        },
+        {
+          "content": [
+            {
+              "text": "「有的」不能反过来用：有的 A 是 B，不能推出有的 B 是 A？——可以；但不能推出有的 A 不是 B。"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "xingshi-c8-p1-b3",
+      "type": "prose",
+      "title": "两条可以放心用的换位",
+      "paragraphs": [
+        [
+          {
+            "text": "「所有 A 都是 B」为真 →「有的 A 是 B」为真（前提是 A 存在）。"
+          }
+        ],
+        [
+          {
+            "text": "「有的 A 是 B」为真 →「有的 B 是 A」也为真（交集是对称的）。"
+          }
+        ],
+        [
+          {
+            "text": "「所有 A 都不是 B」→「所有 B 都不是 A」。"
+          }
+        ]
+      ]
+    },
+    {
+      "id": "xingshi-c8-p1-b4",
+      "type": "flow",
+      "title": "做题步骤",
+      "steps": [
+        {
+          "title": "先把「所有」画成包含关系",
+          "description": "A→B、C→非B 这类先落图"
+        },
+        {
+          "title": "再把「有的」落成交集",
+          "description": "有的 D 是 B：D 与 B 必须有一个公共元素"
+        },
+        {
+          "title": "最后看选项要哪种关系",
+          "description": "要「有的」需找到具体元素；要「所有」需包含关系成立"
+        }
+      ]
+    },
+    {
+      "id": "xingshi-c8-p1-q01",
+      "type": "example-reveal",
+      "source": "2023 广东",
+      "title": "干部与博士：哪个一定对",
+      "isRealQuestion": true,
+      "wrongNotebookEligible": false,
+      "stem": "某部门有若干名干部和工勤人员。其中有多名干部是博士；并非所有的博士都是统计学专业毕业的；所有的男性都是统计学专业毕业的。由此可以推断该部门中（）。",
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "有些男性不是博士。"
+            }
+          ],
+          "note": "男性→统计，但统计者可能是博士，推不出。",
+          "noteTone": "negative"
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "有些博士不是男性。"
+            }
+          ],
+          "note": "有的博士非统计；男性→统计，逆否得非统计→非男性。",
+          "noteTone": "positive"
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "有些男性是工勤人员。"
+            }
+          ],
+          "note": "干部/工勤与性别无对应。",
+          "noteTone": "negative"
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "有些干部不是统计学专业毕业的。"
+            }
+          ],
+          "note": "干部博士可能全是统计。",
+          "noteTone": "negative"
+        }
+      ],
+      "answer": "B",
+      "answerVerified": true,
+      "answerSource": "highlight+logic",
+      "analysis": [
+        [
+          {
+            "text": "「并非所有博士都是统计」= 有的博士不是统计。"
+          }
+        ],
+        [
+          {
+            "text": "男性 → 统计，逆否：非统计 → 非男性。"
+          }
+        ],
+        [
+          {
+            "text": "所以有的博士不是男性，B。A 男性→统计，统计未必是博士；C、D 都没有对应关系。"
+          }
+        ]
+      ],
+      "showAnalysisToggle": true,
+      "defaultShowAnalysis": false
+    },
+    {
+      "id": "xingshi-c8-p1-q02",
+      "type": "example-reveal",
+      "source": "2023 北京",
+      "title": "五星级志愿者：于老师是否受表彰",
+      "isRealQuestion": true,
+      "wrongNotebookEligible": false,
+      "stem": "所有的五星级志愿者都受到表彰，有的教师是五星级志愿者，于老师是教师。若以上陈述为真，则以下哪项也一定为真？",
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "于老师是五星级志愿者。"
+            }
+          ],
+          "note": "于老师只是教师，未必是五星。",
+          "noteTone": "negative"
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "于老师受到表彰。"
+            }
+          ],
+          "note": "同上，于老师未必是五星。",
+          "noteTone": "negative"
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "有的教师受到表彰。"
+            }
+          ],
+          "note": "有的教师是五星，五星都受表彰 → 这些教师受表彰。",
+          "noteTone": "positive"
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "所有受到表彰的都是五星级志愿者。"
+            }
+          ],
+          "note": "肯定后件，反了。",
+          "noteTone": "negative"
+        }
+      ],
+      "answer": "C",
+      "answerVerified": true,
+      "answerSource": "highlight+logic",
+      "analysis": [
+        [
+          {
+            "text": "五星 → 表彰；有的教师是五星。"
+          }
+        ],
+        [
+          {
+            "text": "「有的教师是五星」里的教师，一定受表彰 → 有的教师受到表彰，C。"
+          }
+        ],
+        [
+          {
+            "text": "于老师无法确定是不是五星。"
+          }
+        ]
+      ],
+      "showAnalysisToggle": true,
+      "defaultShowAnalysis": false
+    },
+    {
+      "id": "xingshi-c8-p1-q03",
+      "type": "example-reveal",
+      "source": "2018 国考",
+      "title": "30 岁以下员工：谁不是部门经理",
+      "isRealQuestion": true,
+      "wrongNotebookEligible": false,
+      "stem": "某公司30岁以下的年轻员工中有一部分报名参加了公司在周末举办的外语培训班。该公司的部门经理一致同意在本周末开展野外拓展训练。所有报名参加外语培训班的员工都反对在本周末开展拓展训练。由此可以推出：",
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "所有部门经理年龄都在30岁以上。"
+            }
+          ],
+          "note": "题干只涉及「30岁以下参加培训」的一部分人。",
+          "noteTone": "negative"
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "该公司部门经理中有人报名参加了周末的外语培训班。"
+            }
+          ],
+          "note": "经理同意拓展，培训者反对，不能重合。",
+          "noteTone": "negative"
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "报名参加周末外语培训班的员工都是30岁以下的年轻人。"
+            }
+          ],
+          "note": "题干只说「30岁以下有一部分参加」，不是全部。",
+          "noteTone": "negative"
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "有些30岁以下的年轻员工不是部门经理。"
+            }
+          ],
+          "note": "30岁以下且参加培训的员工反对拓展，经理同意拓展 → 不是经理。",
+          "noteTone": "positive"
+        }
+      ],
+      "answer": "D",
+      "answerVerified": true,
+      "answerSource": "highlight+logic",
+      "analysis": [
+        [
+          {
+            "text": "翻译：30岁以下有一部分参加培训；经理同意拓展；参加培训 → 反对拓展。"
+          }
+        ],
+        [
+          {
+            "text": "参加培训的人反对拓展，而经理同意拓展 → 参加培训的人都不是经理。"
+          }
+        ],
+        [
+          {
+            "text": "这些参加培训的人里有 30 岁以下的员工，所以有些 30 岁以下员工不是经理。D。"
+          }
+        ]
+      ],
+      "showAnalysisToggle": true,
+      "defaultShowAnalysis": false
+    },
+    {
+      "id": "xingshi-c8-p1-q04",
+      "type": "example-reveal",
+      "source": "2025 浙江",
+      "title": "团建：综合部门与正式编制",
+      "isRealQuestion": true,
+      "wrongNotebookEligible": false,
+      "stem": "某单位所有正式编制员工都参加了周末举办的团建活动，该单位后勤部门所有员工都不是正式编制员工，综合部门有的员工没有参加周末举办的团建活动。由此可以推出该单位：",
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "综合部门有的员工不是正式编制员工。"
+            }
+          ],
+          "note": "正式 → 参加；综合有人没参加 → 逆否得不是正式。",
+          "noteTone": "positive"
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "有的正式编制员工不是综合部门的员工。"
+            }
+          ],
+          "note": "无法确定。",
+          "noteTone": "negative"
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "后勤部门有的员工没有参加团建活动。"
+            }
+          ],
+          "note": "后勤只是非正式，不代表没参加。",
+          "noteTone": "negative"
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "后勤部门所有员工都参加了团建活动。"
+            }
+          ],
+          "note": "同样推不出。",
+          "noteTone": "negative"
+        }
+      ],
+      "answer": "A",
+      "answerVerified": true,
+      "answerSource": "highlight+logic",
+      "analysis": [
+        [
+          {
+            "text": "正式编制 → 参加团建；逆否：没参加 → 不是正式编制。"
+          }
+        ],
+        [
+          {
+            "text": "综合部门有人没参加 → 这个人不是正式编制，A。"
+          }
+        ],
+        [
+          {
+            "text": "B 无法确定；C 后勤只是非正式，不代表没参加；D 更推不出。"
+          }
+        ]
+      ],
+      "showAnalysisToggle": true,
+      "defaultShowAnalysis": false
+    },
+    {
+      "id": "xingshi-c8-p1-pdf-01",
+      "type": "pdf-page",
+      "src": "assets/8135010dd03a58f9540b11c690b208826891bb17d283d6331a0b16b9284e3cd9.jpg",
+      "alt": "原稿 p.74：第 8 章题干特征、解题技巧",
+      "pageNumber": 74,
+      "sourceLabel": "原稿 PDF p.74（本册页脚 31）",
+      "ocrText": " \n31 \n \n笔记：\nD.江苏选手所骑自行车是灰色的。 \n \n第八章：文氏图 \n【题干特征】 \n题干的条件有，“所有的A 是D”，“有的A 是B”，问一定能推出什么。 \n \n【2023.广东】某部门有若干名干部和工勤人员。其中有多名干部是博士；并\n非所有的博士都是统计学专业毕业的；所有的男性都是统计学专业毕业的；\n由此可以推断该部门中（    ）。 \n【2018.北京】有些参加语言学暑期高级讲习班的学生获得过青年语言学奖。\n所有中文专业的三年级硕士生都参加了语言学暑期高级讲习班。所有中文专\n业的一年级硕士生都没有参加语言学暑期高级讲习班。 \n如果以上陈述为真，可以推出 \n \n【解题技巧】 \n（1）“所有的A 是B”为真，那么“有的A 是B 为真” \n（2）“有的A 是B”为真，“有的B 是A”也为真。 \n \n【做题步骤】 \n先把“所有的都是”类条件写出来，然后代入“有的是”条件； \n（1）A→B（所有的A 都是B） \n（2）C→非B（所有的C 都不是B） \n再增加条件： \n1.有的D 是B，能推出什么？ \n2.有的D 是C，能推出什么？ \n3.有的D 是A，能推出什么？ \n代入条件(2)，推出有的D不是C \n代入条件(2)，推出有的D不是B；代入条件(1)，推出有的D不是A \n代入条件(1)，推出有的D是B；代入条件(2)，推出有D不是C\n",
+      "width": 2067,
+      "height": 2923
+    },
+    {
+      "id": "xingshi-c8-p1-pdf-02",
+      "type": "pdf-page",
+      "src": "assets/71658e9c27c11dc246a55ff788f5be08700598d34e7319547e80b09f8ef81bc2.jpg",
+      "alt": "原稿 p.75：2023 广东、2023 北京、2018 国考、2025 浙江",
+      "pageNumber": 75,
+      "sourceLabel": "原稿 PDF p.75（本册页脚 32）",
+      "ocrText": " \n32 \n \n笔记：\n4.有的A 是D，能推出什么？ \n \n【2023.北京】所有的五星级志愿者都受到表彰，有的教师是五星级志愿者，\n于老师是教师。 \n若以上陈述为真，则以下哪项也一定为真？ \nA.于老师是五星级志愿者。 \nB.于老师受到表彰。 \nC.有的教师受到表彰。 \nD.所有受到表彰的都是五星级志愿者。 \n \n【2018.国考】某公司30 岁以下的年轻员工中有一部分报名参加了公司在周\n末举办的外语培训班。该公司的部门经理一致同意在本周末开展野外拓展训\n练。所有报名参加外语培训班的员工都反对在本周末开展拓展训练。 \n由此可以推出： \nA.所有部门经理年龄都在30 岁以上。 \nB.该公司部门经理中有人报名参加了周末的外语培训班。 \nC.报名参加周末外语培训班的员工都是30 岁以下的年轻人。 \nD.有些30 岁以下的年轻员工不是部门经理。 \n \n【2025.浙江】某单位所有正式编制员工都参加了周末举办的团建活动，该单\n位后勤部门所有员工都不是正式编制员工，综合部门有的员工没有参加周末\n举办的团建活动。 \n由此可以推出该单位： \nA.综合部门有的员工不是正式编制员工。 \nB.有的正式编制员工不是综合部门的员工。 \nC.后勤部门有的员工没有参加周末举办的团建活动。 \nD.后勤部门所有员工都参加了周末举办的团建活动。 \n \n有的A是D=有的D是A；代入(1)，推出有的D是B；代入(2)，推出有的D不是C\n①五星级志愿者 →  受到表彰 \n②有的教师，是五星志愿者\n将②代入①可得：有的教师受到表彰。选C\n①部门经理 →  同意野外拓展 \n②外语培训 →  非同意野外拓展 \n③有的30以下的员工，外语培训\n                   将③代入②替换可得到： \n     ④有的30以下的员工，非同意野外拓展 \n将④代入①可得：有的30岁以下不是部门经理\n①正式员工 →  团建 \n②后勤 →  非正式员工 \n③综合部门有的员工，没有参加团建\n将③非团建代入①可得： \n综合部门有的员工，不是正式员工\n",
+      "width": 2067,
+      "height": 2923
+    }
+  ]
+}

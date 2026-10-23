@@ -231,13 +231,13 @@ tailscale serve reset        # 关闭反代
 ## 9. 验收
 
 ```bash
-npm test          # 纯函数单测：126/126
-npm run verify    # 数据基线：139/139（RPT 组需要网络 + 有效 cookie；TUT 内容缺失时 skip）
+npm test          # 纯函数单测：137/137
+npm run verify    # 数据基线：174/174（RPT 组需要网络 + 有效 cookie；教程内容缺失时 skip）
 npm run typecheck
 npm run build
 ```
 
-分组：`RPT 9 / HIS 8 / SES 11 / ANS 12 / SNP 9 / ERR 4 / INV 5 / RTY 5 / M2 38 / M4 11 / M5 4 / WEB 6 / TUT 17 = 139`。
+分组：`RPT 9 / HIS 8 / SES 11 / ANS 12 / SNP 9 / ERR 4 / INV 5 / RTY 5 / M2 38 / M4 11 / M5 4 / WEB 6 / TUT 17 / YAN 17 / XSL 18 = 174`。
 
 ```bash
 npm run verify -- --only=RPT
@@ -255,6 +255,7 @@ apps/web         Next.js 仪表盘（只读）
 deploy/launchd   launchd plist 模板
 deploy/install.sh / uninstall.sh
 scripts/verify.ts 数据基线校验
+content/         教程内容（资料分析 / 言语 / 形式逻辑；除 src/ 作者稿外 gitignore）
 data/fenbi.db    SQLite（gitignore）
 backups/         备份（gitignore）
 logs/            launchd 日志（gitignore）

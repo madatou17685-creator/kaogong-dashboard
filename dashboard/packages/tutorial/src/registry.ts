@@ -11,6 +11,10 @@ import {
   resolveZiliaofenxiKeypointPaths,
 } from "./ziliaofenxi-keypoints.ts";
 import { YANYU_KEYPOINTS, resolveYanyuKeypointPaths } from "./yanyu-keypoints.ts";
+import {
+  XINGSHI_KEYPOINTS,
+  resolveXingshiKeypointPaths,
+} from "./xingshi-keypoints.ts";
 
 /** dashboard/：本文件位于 packages/tutorial/src/registry.ts → 向上三级 */
 const DASHBOARD_ROOT = path.resolve(
@@ -59,6 +63,17 @@ export const TUTORIAL_REGISTRY: readonly TutorialDefinition[] = [
       "张弓言语十二箭（本地 PDF，仅个人本地学习，不公开、不分发）。",
     keypoints: YANYU_KEYPOINTS,
   },
+  {
+    key: "xingshi",
+    contentDirName: "xingshi",
+    title: "形式逻辑（薛睿）",
+    subtitle: "判断推理 · 第 2–8 章",
+    moduleName: "判断推理",
+    basePath: "/tutorials/xingshi",
+    sourceLabel:
+      "薛睿判断推理 － 形式逻辑合集版（本地 PDF，仅个人本地学习，不公开、不分发）。",
+    keypoints: XINGSHI_KEYPOINTS,
+  },
 ];
 
 const BY_KEY = new Map(
@@ -86,6 +101,7 @@ export function resolveTutorialKeypointPaths(
 ): string[] {
   if (tutorialKey === "ziliaofenxi") return resolveZiliaofenxiKeypointPaths(pageId);
   if (tutorialKey === "yanyu") return resolveYanyuKeypointPaths(pageId);
+  if (tutorialKey === "xingshi") return resolveXingshiKeypointPaths(pageId);
   return [];
 }
 

@@ -1,0 +1,558 @@
+{
+  "id": "xingshi-c7-p2",
+  "nodeId": "xingshi-xingshi-c7-p2",
+  "title": "推理型条件",
+  "subtitle": "第 7 章 · 7.1 推理型条件（原稿 pp.66–67）",
+  "accessLevel": "free",
+  "accessible": true,
+  "intro": [
+    {
+      "text": "这一页的条件都带「如果…那么…」。先把每条条件落到位置表上，再用「一山不容二虎」把不可能的位置划掉。"
+    }
+  ],
+  "sectionNav": {
+    "title": "本页导航",
+    "items": [
+      {
+        "id": "xingshi-c7-p2-nav-how",
+        "label": "落表",
+        "targetBlockId": "xingshi-c7-p2-b2"
+      },
+      {
+        "id": "xingshi-c7-p2-nav-q1",
+        "label": "茶叶 · 问 1",
+        "targetBlockId": "xingshi-c7-p2-q01"
+      },
+      {
+        "id": "xingshi-c7-p2-nav-q2",
+        "label": "茶叶 · 问 2",
+        "targetBlockId": "xingshi-c7-p2-q02"
+      },
+      {
+        "id": "xingshi-c7-p2-nav-q3",
+        "label": "茶叶 · 问 3",
+        "targetBlockId": "xingshi-c7-p2-q03"
+      },
+      {
+        "id": "xingshi-c7-p2-nav-q4",
+        "label": "2022 国考",
+        "targetBlockId": "xingshi-c7-p2-q04"
+      },
+      {
+        "id": "xingshi-c7-p2-nav-q5",
+        "label": "例题",
+        "targetBlockId": "xingshi-c7-p2-q05"
+      },
+      {
+        "id": "xingshi-c7-p2-nav-q6",
+        "label": "2023 国考",
+        "targetBlockId": "xingshi-c7-p2-q06"
+      },
+      {
+        "id": "xingshi-c7-p2-nav-pdf",
+        "label": "原稿 pp.66–67",
+        "targetBlockId": "xingshi-c7-p2-pdf-01"
+      }
+    ]
+  },
+  "blocks": [
+    {
+      "id": "xingshi-c7-p2-b1",
+      "type": "section-heading",
+      "title": "7.1 推理型条件",
+      "subtitle": "先落表，再消元"
+    },
+    {
+      "id": "xingshi-c7-p2-b2",
+      "type": "prose",
+      "title": "落表",
+      "paragraphs": [
+        [
+          {
+            "text": "画一张「元素 × 位置」的表，把确定的位置先填上。"
+          }
+        ],
+        [
+          {
+            "text": "带箭头的条件，先看前件能不能确定；不能确定就找逆否，或者用「或」的分支假设。"
+          }
+        ],
+        [
+          {
+            "text": "每填一个位置，立刻划掉同行同列，避免重复。"
+          }
+        ]
+      ]
+    },
+    {
+      "id": "xingshi-c7-p2-q01",
+      "type": "example-reveal",
+      "source": "2017 江苏 · 问 1",
+      "title": "白茶在 3 号：黑茶在哪",
+      "isRealQuestion": true,
+      "wrongNotebookEligible": false,
+      "stem": "（共用材料）黑茶、白茶、黄茶、绿茶、红茶 5 种茶叶装在 1～5 号 5 个盒子中，每个盒子只装 1 种。①黄茶装在 2 号或者 4 号；②如果白茶装在 3 号，则绿茶装在 5 号；③红茶装在 1 号或者 2 号，当且仅当黑茶装在 5 号。问 1：如果白茶装在 3 号盒子中，则黑茶装在哪个盒子中？",
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "1 号。"
+            }
+          ],
+          "note": "白 3 → 绿 5；黑不能在 5，且红茶不在 1、2，推得黄 2、红 4、黑 1。",
+          "noteTone": "positive"
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "2 号。"
+            }
+          ],
+          "note": "2 号是黄茶。",
+          "noteTone": "negative"
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "4 号。"
+            }
+          ],
+          "note": "4 号是红茶。",
+          "noteTone": "negative"
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "5 号。"
+            }
+          ],
+          "note": "5 号是绿茶。",
+          "noteTone": "negative"
+        }
+      ],
+      "answer": "A",
+      "answerVerified": true,
+      "answerSource": "highlight+logic",
+      "analysis": [
+        [
+          {
+            "text": "白 3 → 绿 5。黑若在 5，会与绿茶冲突，所以黑不在 5。"
+          }
+        ],
+        [
+          {
+            "text": "由（3）的「当且仅当」：黑不在 5 → 红茶不在 1、2；红茶只能在 4（3 是白茶）。"
+          }
+        ],
+        [
+          {
+            "text": "黄茶在 2 或 4；4 已被红茶占 → 黄茶 2；剩下黑茶 1。A。"
+          }
+        ]
+      ],
+      "showAnalysisToggle": true,
+      "defaultShowAnalysis": false
+    },
+    {
+      "id": "xingshi-c7-p2-q02",
+      "type": "example-reveal",
+      "source": "2017 江苏 · 问 2",
+      "title": "绿茶在 2 号：黑茶在哪",
+      "isRealQuestion": true,
+      "wrongNotebookEligible": false,
+      "stem": "（共用材料）黑茶、白茶、黄茶、绿茶、红茶 5 种茶叶装在 1～5 号 5 个盒子中，每个盒子只装 1 种。①黄茶装在 2 号或者 4 号；②如果白茶装在 3 号，则绿茶装在 5 号；③红茶装在 1 号或者 2 号，当且仅当黑茶装在 5 号。问 2：如果绿茶装在 2 号盒子中，白茶没有装在 1 号盒子中，则黑茶装在哪个盒子中？",
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "1 号。"
+            }
+          ],
+          "note": "白 3 会让绿茶 5，与绿茶 2 冲突 → 白 5；黄 4、红 3、黑 1。",
+          "noteTone": "positive"
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "3 号。"
+            }
+          ],
+          "note": "3 号是红茶。",
+          "noteTone": "negative"
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "4 号。"
+            }
+          ],
+          "note": "4 号是黄茶。",
+          "noteTone": "negative"
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "5 号。"
+            }
+          ],
+          "note": "5 号是白茶。",
+          "noteTone": "negative"
+        }
+      ],
+      "answer": "A",
+      "answerVerified": true,
+      "answerSource": "highlight+logic",
+      "analysis": [
+        [
+          {
+            "text": "绿茶在 2 号 → 白茶不能在 3 号（否则绿茶在 5）。白茶又不在 1 号 → 白茶只能在 5 号。"
+          }
+        ],
+        [
+          {
+            "text": "黄茶在 2 或 4；2 已被绿茶占 → 黄茶 4。"
+          }
+        ],
+        [
+          {
+            "text": "黑茶不在 5（白茶占）→ 红茶不在 1、2；红茶只能 3。剩下黑茶 1。A。"
+          }
+        ]
+      ],
+      "showAnalysisToggle": true,
+      "defaultShowAnalysis": false
+    },
+    {
+      "id": "xingshi-c7-p2-q03",
+      "type": "example-reveal",
+      "source": "2017 江苏 · 问 3",
+      "title": "黑茶在 5 号：绿茶在哪",
+      "isRealQuestion": true,
+      "wrongNotebookEligible": false,
+      "stem": "（共用材料）黑茶、白茶、黄茶、绿茶、红茶 5 种茶叶装在 1～5 号 5 个盒子中，每个盒子只装 1 种。①黄茶装在 2 号或者 4 号；②如果白茶装在 3 号，则绿茶装在 5 号；③红茶装在 1 号或者 2 号，当且仅当黑茶装在 5 号。问 3：如果黑茶装在 5 号盒子中，黄茶没有装在 4 号盒子中，则绿茶装在哪个盒子中？",
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "1 号。"
+            }
+          ],
+          "note": "1 号是红茶。",
+          "noteTone": "negative"
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "2 号。"
+            }
+          ],
+          "note": "2 号是黄茶。",
+          "noteTone": "negative"
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "3 号。"
+            }
+          ],
+          "note": "黑 5 → 红在 1 或 2；黄非 4 → 黄 2；红 1；绿 3。",
+          "noteTone": "positive"
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "4 号。"
+            }
+          ],
+          "note": "4 号是白茶。",
+          "noteTone": "negative"
+        }
+      ],
+      "answer": "C",
+      "answerVerified": true,
+      "answerSource": "highlight+logic",
+      "analysis": [
+        [
+          {
+            "text": "黑 5 → 由（3）红茶在 1 或 2。"
+          }
+        ],
+        [
+          {
+            "text": "黄茶在 2 或 4，且题目说黄不在 4 → 黄茶 2；红茶只能 1。"
+          }
+        ],
+        [
+          {
+            "text": "剩下 3、4 给白、绿；白 3 会推出绿 5（与黑 5 冲突），所以白 4、绿 3。C。"
+          }
+        ]
+      ],
+      "showAnalysisToggle": true,
+      "defaultShowAnalysis": false
+    },
+    {
+      "id": "xingshi-c7-p2-q04",
+      "type": "example-reveal",
+      "source": "2022 国考",
+      "title": "五个柜子：怎么推出三号赤铁矿",
+      "isRealQuestion": true,
+      "wrongNotebookEligible": false,
+      "stem": "地理老师在五个柜子里放入了五种矿物，每个柜子只放一种矿物：赤铁矿、黑云母、绿泥石、黄铜矿、方铅矿。已知：（1）如果一号柜放赤铁矿，那么二号柜不放黑云母；（2）或者三号柜放赤铁矿，或者一号柜放赤铁矿；（3）如果二号柜不放黑云母，那么四号柜不放绿泥石；（4）若五号柜放方铅矿，则四号柜放绿泥石。以下哪项如果为真，可以得出“三号柜放赤铁矿”的结论？",
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "二号柜不放黑云母。"
+            }
+          ],
+          "note": "由（3）只到四号不绿。",
+          "noteTone": "negative"
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "一号柜不放黄铜矿。"
+            }
+          ],
+          "note": "无法接上箭头。",
+          "noteTone": "negative"
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "五号柜放的是方铅矿。"
+            }
+          ],
+          "note": "五 方铅 → 四 绿 → 二 黑（逆否③）→ 一非赤（逆否①）→ 三赤（②）。",
+          "noteTone": "positive"
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "四号柜不放绿泥石。"
+            }
+          ],
+          "note": "无法推出二号是否黑。",
+          "noteTone": "negative"
+        }
+      ],
+      "answer": "C",
+      "answerVerified": true,
+      "answerSource": "highlight+logic",
+      "analysis": [
+        [
+          {
+            "text": "翻译：①一赤→二非黑；②三赤或一赤；③二非黑→四非绿；④五方铅→四绿。"
+          }
+        ],
+        [
+          {
+            "text": "C：五方铅 → 四绿 → 逆否③ 二黑 → 逆否① 一非赤 → ② 三赤。"
+          }
+        ],
+        [
+          {
+            "text": "C。"
+          }
+        ]
+      ],
+      "showAnalysisToggle": true,
+      "defaultShowAnalysis": false
+    },
+    {
+      "id": "xingshi-c7-p2-q05",
+      "type": "example-reveal",
+      "source": "例题",
+      "title": "赤铁 / 黑云母：哪个一定为真",
+      "isRealQuestion": true,
+      "wrongNotebookEligible": false,
+      "stem": "地理老师在五个柜子里放入了五种矿物，每个柜子只放一种矿物：赤铁矿、黑云母、绿泥石、黄铜矿、方铅矿。已知：（1）一号柜放的是黑云母或者是黄铜矿；（2）二号柜和四号柜会放赤铁矿和黑云母中的一种；（3）如果二号柜放的是赤铁矿，那么五号柜放的是黑云母。根据以上信息，以下哪项一定为真？",
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "五号柜不放绿泥石。"
+            }
+          ],
+          "note": "无法确定。",
+          "noteTone": "neutral"
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "三号柜放的是黄铜矿。"
+            }
+          ],
+          "note": "无法确定。",
+          "noteTone": "neutral"
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "二号柜不放黑云母。"
+            }
+          ],
+          "note": "与推出的事实相反。",
+          "noteTone": "negative"
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "一号柜放的是黄铜矿。"
+            }
+          ],
+          "note": "二号若赤则五黑，与四黑冲突；故二号黑、四号赤，一号只能黄铜。",
+          "noteTone": "positive"
+        },
+        {
+          "key": "E",
+          "text": [
+            {
+              "text": "四号柜放的是黑云母。"
+            }
+          ],
+          "note": "四号是赤铁矿。",
+          "noteTone": "negative"
+        }
+      ],
+      "answer": "D",
+      "answerVerified": true,
+      "answerSource": "highlight+logic",
+      "analysis": [
+        [
+          {
+            "text": "（2）二号、四号分别放赤、黑中的一种。假设二号赤：由（3）五号黑，但四号也要黑（黑只有一块），矛盾。"
+          }
+        ],
+        [
+          {
+            "text": "所以二号黑、四号赤。"
+          }
+        ],
+        [
+          {
+            "text": "（1）一号是黑或黄铜；黑已在二号 → 一号黄铜。D。"
+          }
+        ]
+      ],
+      "showAnalysisToggle": true,
+      "defaultShowAnalysis": false
+    },
+    {
+      "id": "xingshi-c7-p2-q06",
+      "type": "example-reveal",
+      "source": "2023 国考",
+      "title": "五个项目：叶未参加高山滑雪",
+      "isRealQuestion": true,
+      "wrongNotebookEligible": false,
+      "stem": "石、方、白、于、叶5人参加单板滑雪、跳台滑雪、越野滑雪和高山滑雪4个项目的比赛，每人参加一个项目，每个项目均有1～2人参加。已知：（1）如果石和白至少有一人参加高山滑雪，则方参加单板滑雪，而于参加高山滑雪；（2）如果于和方至少有一人参加高山滑雪，则白和叶均参加单板滑雪。如果叶未参加高山滑雪，则可以得出以下哪项？",
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "方参加了越野滑雪。"
+            }
+          ],
+          "note": "方可能参加高山、单板。",
+          "noteTone": "negative"
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "叶未参加单板滑雪。"
+            }
+          ],
+          "note": "叶最终参加单板滑雪。",
+          "noteTone": "negative"
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "石参加了高山滑雪。"
+            }
+          ],
+          "note": "会导致单板超员，不成立。",
+          "noteTone": "negative"
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "白未参加跳台滑雪。"
+            }
+          ],
+          "note": "白参加单板，所以不可能跳台。",
+          "noteTone": "positive"
+        }
+      ],
+      "answer": "D",
+      "answerVerified": true,
+      "answerSource": "highlight+logic",
+      "analysis": [
+        [
+          {
+            "text": "假设白参加高山：由（1）方单板、于高山；由（2）于高山 → 白、叶单板，白同时高山和单板，矛盾。所以白不参加高山。"
+          }
+        ],
+        [
+          {
+            "text": "假设石参加高山：由（1）于高山；由（2）白、叶单板，单板至少 3 人（方、白、叶），超员。所以石也不参加高山。"
+          }
+        ],
+        [
+          {
+            "text": "高山只能在于、方中；无论谁，都会触发（2）→ 白、叶单板。白参加单板 → 不参加跳台，D。"
+          }
+        ]
+      ],
+      "showAnalysisToggle": true,
+      "defaultShowAnalysis": false
+    },
+    {
+      "id": "xingshi-c7-p2-pdf-01",
+      "type": "pdf-page",
+      "src": "assets/1b35e3744170dd8acba04ffd5936a528d29fe94ff5e516b8b67317683b70ba5f.jpg",
+      "alt": "原稿 p.66：茶叶三问、矿物、例题",
+      "pageNumber": 66,
+      "sourceLabel": "原稿 PDF p.66（本册页脚 23）",
+      "ocrText": " \n23 \n \n笔记：\n \n【2017.江苏】黑茶、白茶、黄茶等5 种茶叶装在1~5 号5 个盒子中，每个盒\n子只装1 种茶叶，已知：  \n（1）黄茶装在2 号或者4 号盒子中；  \n（2）如果白茶装在3 号盒子中，则绿茶装在5 号盒子中；  \n（3）红茶装在1 号或者2 号盒子中，当且仅当黑茶装在5 号盒子中。 \n【问1】如果白茶装在3 号盒子中，则黑茶装在哪个盒子中？ \nA.1 号。 \n \nB.2 号。 \n \nC.4 号。 \n \nD.5 号。 \n \n【问2】如果绿茶装在2 号盒子中，白茶没有装在1 号盒子中，则黑茶装在\n哪个盒子中？ \nA.1 号。 \n \nB.3 号。 \n \nC.4 号。 \n \nD.5 号。 \n \n【问3】如果黑茶装在5 号盒子中，黄茶没有装在4 号盒子中，则绿茶装在\n哪个盒子中？ \nA.1 号。 \n \nB.2 号。 \n \nC.3 号。 \n \nD.4 号。 \n \n【2022.国考】地理老师在五个柜子里放入了五种矿物，每个柜子只放一种矿\n物：赤铁矿、黑云母、绿泥石、黄铜矿、方铅矿。已知： \n（1）如果一号柜放赤铁矿，那么二号柜不放黑云母； \n（2）或者三号柜放赤铁矿，或者一号柜放赤铁矿； \n（3）如果二号柜不放黑云母，那么四号柜不放绿泥石； \n（4）若五号柜放方铅矿，则四号柜放绿泥石。 \n以下哪项如果为真，可以得出“三号柜放赤铁矿”的结论？ \nA.二号柜不放黑云母。  \n \nB.一号柜不放黄铜矿。 \nC.五号柜放的是方铅矿。 \n \nD.四号柜不放绿泥石。 \n \n【例题】地理老师在五个柜子里放入了五种矿物，每个柜子只放一种矿物：\n①黄茶=2 or 4 \n②白茶=3 → 绿茶=5 \n③红茶=1 or 2 → 黑茶=5 \n④黑茶=5 → 红茶=1 or 2\n黑   白    黄    红    绿 \n1    3     2     4      5\n第1步：白茶=3，则绿茶=5 \n第2步：绿茶=5，则条件③的后件为假，则红茶≠1≠2，所以红茶=4 \n第3步：由条件①可得，黄茶=2。只剩黑茶=1，选A。\n绿茶=2，白茶≠1\n第1步：绿茶=2，则黄茶=4 \n第2步：绿茶=2，条件②逆否得: 白茶≠3 \n第3步：白茶≠1≠3，所以白茶=5 \n第4步：白茶=5，条件③逆否: 红茶≠1≠2 \n                   所以红茶=3，黑茶=1\n黑    白     黄     红     绿 \n1      5      4      3       2\n黑茶=5，黄茶≠4\n第1步：黄茶≠4，所以黄茶=2 \n第2步：黑茶=5，代入条件④可得红茶=1 \n第3步：黑茶=5，对②做逆否：白茶≠3 \n       白茶=4，绿茶=3。选C\n第1步：一号柜不放赤铁矿\n第2步：对条件(1)做逆否：二号柜放黑云母\n第3步：条件(3)做逆否：四号柜放绿泥石\n第4步：五号柜放方铅矿，选C\n",
+      "width": 2067,
+      "height": 2923
+    },
+    {
+      "id": "xingshi-c7-p2-pdf-02",
+      "type": "pdf-page",
+      "src": "assets/a67a9bf450ef57f33467cdfc4a53f2a55459f8672325e976f3ec1317a66d8741.jpg",
+      "alt": "原稿 p.67：例题、2023 国考",
+      "pageNumber": 67,
+      "sourceLabel": "原稿 PDF p.67（本册页脚 24）",
+      "ocrText": " \n24 \n \n笔记：\n赤铁矿、黑云母、绿泥石、黄铜矿、方铅矿。已知： \n（1）一号柜放的是黑云母或者是黄铜矿； \n（2）二号柜和四号柜会放赤铁矿和黑云母中的一种； \n（3）如果二号柜放的是赤铁矿，那么五号柜放的是黑云母。 \n根据以上信息，以下哪项一定为真？ \nA.五号柜不放绿泥石。  \n \nB.三号柜放的是黄铜矿。 \n \nC.二号柜不放黑云母。  \n \nD.一号柜放的是黄铜矿。 \nE.四号柜放的是黑云母。 \n \n【2023.国考】石、方、白、于、叶5 人参加单板滑雪、跳台滑雪、越野滑雪\n和高山滑雪4 个项目的比赛，每人参加一个项目，每个项目均有1～2 人参\n加。已知： \n（1）如果石和白至少有一人参加高山滑雪，则方参加单板滑雪，而于参加高\n山滑雪； \n（2）如果于和方至少有一人参加高山滑雪，则白和叶均参加单板滑雪。 \n如果叶未参加高山滑雪，则可以得出以下哪项？ \nA.方参加了越野滑雪。 \nB.叶未参加单板滑雪。 \nC.石参加了高山滑雪。 \nD.白未参加跳台滑雪。 \n \n【2017.国考】大学毕业的张、王、李、赵4 人应聘到了同一家大型公司，每\n人负责一项工作，其中一人做行政管理，一人做销售，一人做研发，另一人\n做安保。已知： \n①张不做行政管理，也不做安保； \n②王不做行政管理，也不做研发； \n③如果张没有做研发，那么赵也没有做行政管理； \n④李不做行政管理，也不做安保； \n①一号柜=黑云母 or 黄铜矿 \n②二号柜和四号柜=赤铁矿和黑云母 \n③二号柜=赤铁矿 →  五号柜=黑云母 \n    \n第1步：如果条件③前件为真，则会产生四号柜=黑云母， \n       五号柜=黑云母，产生矛盾，所以二号柜≠赤铁矿 \n第2步：结合条件②，二号柜=黑云母，四号柜=赤铁矿 \n第3步：结合条件①，一号柜=黄铜矿。 \n第4步：三号柜 or 五号柜 = 绿泥石 or 方铅矿\n可能真                         绿泥石/方铅矿\n一号柜    二号柜    三号柜    四号柜   五号柜 \n黄铜矿    黑云母    绿/方     赤铁矿    绿/方\n①石=高山 or 白=高山 → 方=单板 and 于=高山 \n②于=高山 or 方=高山 → 白=单板 and 叶=单板\n③叶≠高山\n   第1步：串联①②可得： \n石高山 or\n 白高山 → 方单板 and\n 于高山 → 白单板 and\n 叶单板 \n   第2步：此时出现3个单板，但题干条件是每个项目1－2 \n           人参加，产生矛盾，说明前件为假。 \n           推出④：石≠高山 and 白≠高山 \n  第3步：只能叶=高山 or 方=高山，即条件②为真，推出: \n          白=单板 and 叶=单板。 选D\n①张≠行政≠安保 \n②王≠行政≠研发 \n③张≠研发 →  赵≠行政 \n④李≠行政≠安保 \n⑤赵≠研发≠安保\n",
+      "width": 2067,
+      "height": 2923
+    }
+  ]
+}

@@ -1,0 +1,573 @@
+{
+  "id": "xingshi-c4-p2",
+  "nodeId": "xingshi-xingshi-c4-p2",
+  "title": "两难推理（殊途同归）",
+  "subtitle": "第 4 章 · 4.2 殊途同归（原稿 pp.32–33）",
+  "accessLevel": "free",
+  "accessible": true,
+  "intro": [
+    {
+      "text": "殊途同归：条件把情况分成两支，两支最后都推出同一个结果，这个结果就是隐藏的事实真。常见于「如果 A 就…」「如果不 A 就…」的双分支。"
+    }
+  ],
+  "sectionNav": {
+    "title": "本页导航",
+    "items": [
+      {
+        "id": "xingshi-c4-p2-nav-how",
+        "label": "怎么找同归",
+        "targetBlockId": "xingshi-c4-p2-b2"
+      },
+      {
+        "id": "xingshi-c4-p2-nav-q1",
+        "label": "2023 北京",
+        "targetBlockId": "xingshi-c4-p2-q01"
+      },
+      {
+        "id": "xingshi-c4-p2-nav-q2",
+        "label": "2017 北京",
+        "targetBlockId": "xingshi-c4-p2-q02"
+      },
+      {
+        "id": "xingshi-c4-p2-nav-q3",
+        "label": "2020 上海",
+        "targetBlockId": "xingshi-c4-p2-q03"
+      },
+      {
+        "id": "xingshi-c4-p2-nav-q4",
+        "label": "2024 国考",
+        "targetBlockId": "xingshi-c4-p2-q04"
+      },
+      {
+        "id": "xingshi-c4-p2-nav-q5",
+        "label": "2023 管综",
+        "targetBlockId": "xingshi-c4-p2-q05"
+      },
+      {
+        "id": "xingshi-c4-p2-nav-q6",
+        "label": "2024 管综",
+        "targetBlockId": "xingshi-c4-p2-q06"
+      },
+      {
+        "id": "xingshi-c4-p2-nav-pdf",
+        "label": "原稿 pp.32–33",
+        "targetBlockId": "xingshi-c4-p2-pdf-01"
+      }
+    ]
+  },
+  "blocks": [
+    {
+      "id": "xingshi-c4-p2-b1",
+      "type": "section-heading",
+      "title": "4.2 两难推理：殊途同归",
+      "subtitle": "把 A 与 非A 两条路都走一遍"
+    },
+    {
+      "id": "xingshi-c4-p2-b2",
+      "type": "prose",
+      "title": "怎么找同归",
+      "paragraphs": [
+        [
+          {
+            "text": "先把条件按「A 成立」「A 不成立」分成两支。"
+          }
+        ],
+        [
+          {
+            "text": "两支分别顺推，落到同一个结论上，这个结论就是必然为真的。"
+          }
+        ],
+        [
+          {
+            "text": "如果两支结论不同，就回到题干看哪一支会产生矛盾。"
+          }
+        ]
+      ]
+    },
+    {
+      "id": "xingshi-c4-p2-q01",
+      "type": "example-reveal",
+      "source": "2023 北京",
+      "title": "小刘毕业：两条路都指向考研",
+      "isRealQuestion": true,
+      "wrongNotebookEligible": false,
+      "stem": "小刘是某大学计算机科学专业的大四学生。小张说：如果小刘喜欢离散数学，那么他会报考计算机科学专业的研究生。小王说：如果小刘不喜欢离散数学，那么他会成为算法程序员。小赵说：如果小刘不报考计算机科学专业的研究生，那么他不能成为算法程序员。如果小张、小王、小赵的论断均为真，那么以下哪项一定为真？",
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "小刘报考了计算机科学专业的研究生。"
+            }
+          ],
+          "note": "喜欢 → 考研；不喜欢 → 程序员 → 考研，两条路同归。",
+          "noteTone": "positive"
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "小刘没有报考计算机科学专业的研究生。"
+            }
+          ],
+          "note": "与两条路的结果都矛盾。",
+          "noteTone": "negative"
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "小刘喜欢离散数学。"
+            }
+          ],
+          "note": "喜欢与否都能推出考研，不能确定喜欢。",
+          "noteTone": "negative"
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "小刘不喜欢离散数学。"
+            }
+          ],
+          "note": "同样不能确定。",
+          "noteTone": "negative"
+        }
+      ],
+      "answer": "A",
+      "answerVerified": true,
+      "answerSource": "highlight+logic",
+      "analysis": [
+        [
+          {
+            "text": "翻译：喜欢 → 考研；不喜欢 → 程序员；不考研 → 非程序员。"
+          }
+        ],
+        [
+          {
+            "text": "第三条逆否：程序员 → 考研。"
+          }
+        ],
+        [
+          {
+            "text": "喜欢 → 考研；不喜欢 → 程序员 → 考研。两种情况都考研，A。"
+          }
+        ]
+      ],
+      "showAnalysisToggle": true,
+      "defaultShowAnalysis": false
+    },
+    {
+      "id": "xingshi-c4-p2-q02",
+      "type": "example-reveal",
+      "source": "2017 北京",
+      "title": "鲫鱼与鲤鱼：两位专家同真",
+      "isRealQuestion": true,
+      "wrongNotebookEligible": false,
+      "stem": "近日来，由于南方持续降雨，导致很多人工养鱼池被淹。因此，有几位养鱼专家就鲫鱼和鲤鱼的价格走势进行预测：李强说：只有鲫鱼价格上涨，鲤鱼价格才会上涨；孙振说：鲫鱼和鲤鱼的价格至少有一种会上涨；王刚说：只有鲤鱼价格不上涨，鲫鱼价格才不上涨；并且如果鲤鱼价格不上涨，则鲫鱼价格不上涨。假如事实证明三位专家的预测均为真，则以下哪项必须为真？",
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "鲫鱼价格上涨，鲤鱼价格不上涨。"
+            }
+          ],
+          "note": "若鲤不上涨 → 鲫也不涨，与孙振矛盾。",
+          "noteTone": "negative"
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "鲫鱼价格不上涨，鲤鱼价格上涨。"
+            }
+          ],
+          "note": "与「只有鲫涨，鲤才涨」矛盾。",
+          "noteTone": "negative"
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "鲫鱼和鲤鱼的价格都上涨。"
+            }
+          ],
+          "note": "鲤涨 → 鲫涨；鲤不涨会推出鲫也不涨，与「至少一种涨」冲突，所以只能都涨。",
+          "noteTone": "positive"
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "鲫鱼和鲤鱼的价格都不上涨。"
+            }
+          ],
+          "note": "与孙振矛盾。",
+          "noteTone": "negative"
+        }
+      ],
+      "answer": "C",
+      "answerVerified": true,
+      "answerSource": "highlight+logic",
+      "analysis": [
+        [
+          {
+            "text": "翻译：鲤涨 → 鲫涨；鲫涨 或 鲤涨；鲫不涨 → 鲤不涨；鲤不涨 → 鲫不涨。"
+          }
+        ],
+        [
+          {
+            "text": "假设鲤不涨 → 鲫不涨 → 与「至少一种涨」矛盾；所以鲤涨。"
+          }
+        ],
+        [
+          {
+            "text": "鲤涨 → 鲫涨，所以两种都涨，C。"
+          }
+        ]
+      ],
+      "showAnalysisToggle": true,
+      "defaultShowAnalysis": false
+    },
+    {
+      "id": "xingshi-c4-p2-q03",
+      "type": "example-reveal",
+      "source": "2020 上海",
+      "title": "北欧旅游：三人的愿望",
+      "isRealQuestion": true,
+      "wrongNotebookEligible": false,
+      "stem": "一家人准备一起去北欧旅游，各自表达如下愿望：父亲：若去挪威，则不去丹麦和冰岛；母亲：若不去冰岛，则去挪威和丹麦；儿子：若不去挪威，则去瑞典和芬兰。最终的方案满足了上述每个人的愿望。根据以上陈述，可以得出下列哪项？",
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "去瑞典、芬兰和丹麦。"
+            }
+          ],
+          "note": "冰岛必须去。",
+          "noteTone": "negative"
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "去瑞典、芬兰和冰岛。"
+            }
+          ],
+          "note": "挪威、丹麦都不去，瑞典、芬兰、冰岛去。",
+          "noteTone": "positive"
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "去瑞典、丹麦和冰岛。"
+            }
+          ],
+          "note": "丹麦与母亲的条件冲突。",
+          "noteTone": "negative"
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "去芬兰、丹麦和冰岛。"
+            }
+          ],
+          "note": "丹麦不能去。",
+          "noteTone": "negative"
+        }
+      ],
+      "answer": "B",
+      "answerVerified": true,
+      "answerSource": "highlight+logic",
+      "analysis": [
+        [
+          {
+            "text": "翻译：挪威 → 非丹麦且非冰岛；非冰岛 → 挪威且丹麦；非挪威 → 瑞典且芬兰。"
+          }
+        ],
+        [
+          {
+            "text": "假设不去冰岛：由母亲得挪威，再由父亲得非冰岛（一致）且非丹麦，但母亲同时要求去丹麦，矛盾。所以冰岛必须去。"
+          }
+        ],
+        [
+          {
+            "text": "冰岛去 → 父亲的条件前件（挪威）不能为真，否则要求非冰岛，矛盾 → 挪威不去。"
+          }
+        ],
+        [
+          {
+            "text": "挪威不去 → 儿子要求瑞典、芬兰；冰岛去、挪威不去、丹麦不去。B。"
+          }
+        ]
+      ],
+      "showAnalysisToggle": true,
+      "defaultShowAnalysis": false
+    },
+    {
+      "id": "xingshi-c4-p2-q04",
+      "type": "example-reveal",
+      "source": "2024 国考",
+      "title": "甲乙丙丁：预选赛结果",
+      "isRealQuestion": true,
+      "wrongNotebookEligible": false,
+      "stem": "甲、乙、丙、丁4人参加预选赛。对于预选赛结果，几位教练预测如下：（1）如果甲、乙均未通过，则丙通过；（2）如果乙、丙至少有1人通过，则丁也通过；（3）如果甲、乙至少有1人通过，则丙也通过，但是丁不通过。根据几位教练的预测，可以推出：",
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "丙和丁通过。"
+            }
+          ],
+          "note": "甲、乙都未通过 → 丙通过 → 丁通过。",
+          "noteTone": "positive"
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "甲和丁通过。"
+            }
+          ],
+          "note": "甲是否通过不确定。",
+          "noteTone": "negative"
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "甲和乙通过。"
+            }
+          ],
+          "note": "与推出的「甲乙均未通过」相反。",
+          "noteTone": "negative"
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "乙和丙通过。"
+            }
+          ],
+          "note": "乙未通过。",
+          "noteTone": "negative"
+        }
+      ],
+      "answer": "A",
+      "answerVerified": true,
+      "answerSource": "highlight+logic",
+      "analysis": [
+        [
+          {
+            "text": "假设甲或乙通过：由（3）得丙通过且丁不通过；由（2）乙或丙通过 → 丁通过，与丁不通过矛盾。"
+          }
+        ],
+        [
+          {
+            "text": "所以甲、乙均未通过；由（1）得丙通过；由（2）丙通过 → 丁通过。"
+          }
+        ],
+        [
+          {
+            "text": "丙、丁通过，A。"
+          }
+        ]
+      ],
+      "showAnalysisToggle": true,
+      "defaultShowAnalysis": false
+    },
+    {
+      "id": "xingshi-c4-p2-q05",
+      "type": "example-reveal",
+      "source": "2023 管综联考",
+      "title": "张先生买什么：橱柜 / 卫浴 / 供暖",
+      "isRealQuestion": true,
+      "wrongNotebookEligible": false,
+      "stem": "张先生欲花5万元购置橱柜、卫浴或供暖设备。已知：（1）如果买橱柜，就不买卫浴，也不买供暖设备；（2）如果不买橱柜，就买卫浴；（3）如果卫浴、橱柜至少有一种不买，则买供暖设备。根据以上陈述，关于张先生的购买打算，可以得出以下哪项？",
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "买橱柜和卫浴。"
+            }
+          ],
+          "note": "与（1）矛盾。",
+          "noteTone": "negative"
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "买橱柜和供暖设备。"
+            }
+          ],
+          "note": "与（1）矛盾。",
+          "noteTone": "negative"
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "买橱柜，但不买卫浴。"
+            }
+          ],
+          "note": "假设买橱柜会推出不买供暖，与（3）矛盾。",
+          "noteTone": "negative"
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "买卫浴和供暖设备。"
+            }
+          ],
+          "note": "不买橱柜 → 买卫浴；橱柜不买 → 买供暖。",
+          "noteTone": "positive"
+        },
+        {
+          "key": "E",
+          "text": [
+            {
+              "text": "买卫浴，但不买供暖设备。"
+            }
+          ],
+          "note": "与（3）矛盾。",
+          "noteTone": "negative"
+        }
+      ],
+      "answer": "D",
+      "answerVerified": true,
+      "answerSource": "highlight+logic",
+      "analysis": [
+        [
+          {
+            "text": "假设买橱柜：由（1）不买卫浴、不买供暖；但（3）前件「卫浴或橱柜至少一种不买」为真（卫浴不买），推出买供暖，矛盾。"
+          }
+        ],
+        [
+          {
+            "text": "所以不买橱柜；由（2）买卫浴；由（3）前件为真，买供暖。"
+          }
+        ],
+        [
+          {
+            "text": "卫浴和供暖都买，D。"
+          }
+        ]
+      ],
+      "showAnalysisToggle": true,
+      "defaultShowAnalysis": false
+    },
+    {
+      "id": "xingshi-c4-p2-q06",
+      "type": "example-reveal",
+      "source": "2024 管综联考",
+      "title": "H 市运动会：五项目金牌",
+      "isRealQuestion": true,
+      "wrongNotebookEligible": false,
+      "stem": "某省举办运动会。该省H市参加的跳水、射箭、体操、篮球和短跑等项目所获金牌情况如下：（1）跳水、射箭至少有一项获得金牌；（2）若射箭、短跑至少有一项获得金牌，则体操也获得金牌；（3）若短跑、篮球至少有一项未获金牌，则跳水也未获金牌。根据上述信息，可以得出以下哪项？",
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "跳水获得金牌。"
+            }
+          ],
+          "note": "若跳水未获金会推出体操获金，但无法排除。",
+          "noteTone": "negative"
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "篮球未获金牌。"
+            }
+          ],
+          "note": "无法确定。",
+          "noteTone": "negative"
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "射箭未获金牌。"
+            }
+          ],
+          "note": "无法确定。",
+          "noteTone": "negative"
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "体操获得金牌。"
+            }
+          ],
+          "note": "由（1）与（3）推出跳水/射箭至少一项获金，再由（2）得体操。",
+          "noteTone": "positive"
+        },
+        {
+          "key": "E",
+          "text": [
+            {
+              "text": "短跑未获金牌。"
+            }
+          ],
+          "note": "无法确定。",
+          "noteTone": "negative"
+        }
+      ],
+      "answer": "D",
+      "answerVerified": true,
+      "answerSource": "highlight+logic",
+      "analysis": [
+        [
+          {
+            "text": "假设跳水未获金：由（3）逆否得短跑、篮球都获金；由（1）则射箭获金；由（2）射箭获金 → 体操获金。"
+          }
+        ],
+        [
+          {
+            "text": "若跳水获金：由（1）（2）可推射箭或短跑是否获金，但（3）的前件若成立也会推出跳水未获金，矛盾，因此短跑、篮球都获金；(2) 得体操获金。"
+          }
+        ],
+        [
+          {
+            "text": "两条路都得到体操获金，D。"
+          }
+        ]
+      ],
+      "showAnalysisToggle": true,
+      "defaultShowAnalysis": false
+    },
+    {
+      "id": "xingshi-c4-p2-pdf-01",
+      "type": "pdf-page",
+      "src": "assets/4c943fb6fcf4d82ee66d721fc42e94736a8c23285e9731d8c7a508ce6ad7fa15.jpg",
+      "alt": "原稿 p.32：2023 北京、2017 北京、2020 上海",
+      "pageNumber": 32,
+      "sourceLabel": "原稿 PDF p.32（本册页脚 4）",
+      "ocrText": " \n4 \n \n笔记：\n小赵说：如果小刘不报考计算机科学专业的研究生，那么他不能成为算法程\n序员。 \n如果小张、小王、小赵的论断均为真，那么以下哪项一定为真？ \nA.小刘报考了计算机科学专业的研究生。 \nB.小刘没有报考计算机科学专业的研究生。 \nC.小刘喜欢离散数学。 \nD.小刘不喜欢离散数学。 \n \n【2017.北京】近日来，由于南方持续降雨，导致很多人工养鱼池被淹。因此，\n有几位养鱼专家就鲫鱼和鲤鱼的价格走势进行预测（   ） \n李强说：只有鲫鱼价格上涨，鲤鱼价格才会上涨； \n孙振说：鲫鱼和鲤鱼的价格至少有一种会上涨； \n王刚说：只有鲤鱼价格不上涨，鲫鱼价格才不上涨；并且如果鲤鱼价格不上\n涨，则鲫鱼价格不上涨。 \n假如事实证明三位专家的预测均为真，则以下哪项必须为真？ \nA.鲫鱼价格上涨，鲤鱼价格不上涨。 \nB.鲫鱼价格不上涨，鲤鱼价格上涨。 \nC.鲫鱼和鲤鱼的价格都上涨。 \nD.鲫鱼和鲤鱼的价格都不上涨。 \n \n【2020.上海】一家人准备一起去北欧旅游，各自表达如下愿望： \n父亲：若去挪威，则不去丹麦和冰岛； \n母亲：若不去冰岛，则去挪威和丹麦； \n儿子：若不去挪威，则去瑞典和芬兰。 \n最终的方案满足了上述每个人的愿望。 \n根据以上陈述，可以得出下列哪项？ \nA.去瑞典、芬兰和丹麦。 \nB.去瑞典、芬兰和冰岛。 \n①喜欢离散数学 → 报考计算机 \n②不喜欢离散数学 → 成为算法程序员 \n③不报考计算机 → 非成为算法程序员 \n条件③的逆否命题：成为算法程序员 → 报考计算机 \n串联②③：不喜欢离散数学 → 成为算法程序员 → 报考计算机\n喜欢离散数学、不喜欢离散数学都报考计算机，所以报考计算机为真\n①鲤鱼上涨 → 鲫鱼上涨 \n②鲫鱼上涨 or 鲤鱼上涨； \n 鲫鱼不上涨 → 鲤鱼上涨； \n 鲤鱼不上涨 → 鲫鱼上涨 \n③鲫鱼不上涨 → 鲤鱼不上涨； \n 鲤鱼不上涨 → 鲫鱼不上涨\n由②③可得，鲫鱼不上涨得出矛盾结论，所以鲫鱼\n上涨为真，代入逻辑③否定后件，可得鲤鱼上涨。\n殊途同归：①②可得，不论鲤鱼是否上涨，鲫鱼都上涨，所以\n鲫鱼上涨为真，代入逻辑③做逆否，也得鲫鱼、鲤鱼都上涨。\n①挪威 → 非丹麦 and 非冰岛 \n②非冰岛 → 挪威 and 丹麦 \n③非挪威 → 瑞典 and 芬兰\n       串联①②得： \n       挪威 → 非丹麦 and 非冰岛 → 挪威and丹麦 \n若挪威为真，会产生矛盾，所以挪威为假，代入逻辑③，\n去瑞典 and 芬兰；代入逻辑②，否定后件，推出去冰岛。\n",
+      "width": 2067,
+      "height": 2923
+    },
+    {
+      "id": "xingshi-c4-p2-pdf-02",
+      "type": "pdf-page",
+      "src": "assets/f915fdc5d5f4d5311a860cc9650ea3c3d881c9bb4d35f58cc4ac5a15ce4c6f02.jpg",
+      "alt": "原稿 p.33：2024 国考、2023 管综、2024 管综",
+      "pageNumber": 33,
+      "sourceLabel": "原稿 PDF p.33（本册页脚 5）",
+      "ocrText": " \n5 \n \n笔记：\nC.去瑞典、丹麦和冰岛。 \nD.去芬兰、丹麦和冰岛。 \n \n【2024.国考】甲、乙、丙、丁4 人参加预选赛。对于预选赛结果，几位教练\n预测如下： \n（1）如果甲、乙均未通过，则丙通过； \n（2）如果乙、丙至少有1 人通过，则丁也通过； \n（3）如果甲、乙至少有1 人通过，则丙也通过，但是丁不通过。 \n根据几位教练的预测，可以推出： \nA.丙和丁通过。  \n \nB.甲和丁通过。  \n \nC.甲和乙通过。  \n \nD.乙和丙通过。  \n \n \n【2023.管综联考】张先生欲花5 万元购置橱柜、卫浴或供暖设备。已知： \n（1）如果买橱柜，就不买卫浴，也不买供暖设备； \n（2）如果不买橱柜，就买卫浴； \n（3）如果卫浴、橱柜至少有一种不买，则买供暖设备。 \n根据以上陈述，关于张先生的购买打算，可以得出以下哪项？ \nA.买橱柜和卫浴。  \n \nB.买橱柜和供暖设备。 \nC.买橱柜，但不买卫浴。 \n \nD.买卫浴和供暖设备。 \nE.买卫浴，但不买供暖设备。 \n \n【2024.管综联考】某省举办运动会。该省H 市参加的跳水、射箭、体操、篮\n球和短跑等项目所获金牌情况如下： \n（1）跳水、射箭至少有一项获得金牌； \n①非甲 and 非乙 → 丙 \n②乙 or 丙 → 丁 \n③甲or 乙 → 丙 and 非丁 \n串联②③可得： \n甲or 乙 → 丙 and 非丁 → 丁 \n若甲 or 乙为真，产生矛盾，所以非甲 and 非乙为真，选A\n①橱柜 → 非卫浴 and 非供暖 \n②非橱柜 → 卫浴 \n③非卫浴 or 非橱柜 → 供暖\n串联①③可得： \n橱柜 → 非卫浴 and 非供暖 → 供暖 \n若橱柜为真则产生矛盾，所以橱柜为假，代入逻辑\n②可得卫浴为真，代入逻辑③可得供暖为真，选D。\n",
+      "width": 2067,
+      "height": 2923
+    }
+  ]
+}

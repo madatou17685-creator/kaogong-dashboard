@@ -8,183 +8,217 @@ import {
   tutorialContentDir,
   verifyTutorial,
 } from "@kg/tutorial";
-import type { TutorialVerifyResult } from "@kg/tutorial";
 import type { CheckGroup, CheckResult } from "./types.ts";
+import type { TutorialVerifyResult } from "@kg/tutorial";
+import { openReadOnlyDb } from "./types.ts";
 
 /**
- * TUT 组：教程内容（T9.13）
+ * TUT / YAN / XSL 组：教程内容（T9.13 / T10.1 / M11.1）
  *
- * - 复用 packages/tutorial/src/verify.ts 的 17 条检查
+ * - 复用 packages/tutorial/src/verify.ts 的 17 条内容检查
  * - 内容未导入时输出 skip，不视为失败
  * - KaTeX 校验器由这里注入（内容包不硬依赖 katex）
+ * - XSL 多一条「考点路径都在 keypoint_catalog」的结构断言（XSL-18）
  */
 
-const CONTENT_FILES = [
-  path.join(DEFAULT_CONTENT_DIR, "outline.json"),
-  path.join(DEFAULT_CONTENT_DIR, "manifest.json"),
-];
-
-let cached: TutorialVerifyResult | null = null;
-
-function result(): TutorialVerifyResult {
-  if (!cached) {
-    cached = verifyTutorial({
-      checkFormula: (latex) => {
-        try {
-          katex.renderToString(adaptLatexForDark(latex), {
-            throwOnError: true,
-            strict: false,
-            trust: true,
-            displayMode: true,
-          });
-          return null;
-        } catch (error) {
-          return error instanceof Error ? error.message : String(error);
-        }
-      },
-    });
-  }
-  return cached;
-}
-
-function hasContent(): boolean {
-  return CONTENT_FILES.every((file) => existsSync(file));
-}
-
 const DEFINITIONS: Array<{ id: string; name: string }> = [
-  { id: "TUT-01", name: "outline.json 存在且可解析" },
-  { id: "TUT-02", name: "manifest.json 存在且可解析" },
-  { id: "TUT-03", name: "outline 页面可加载" },
-  { id: "TUT-04", name: "manifest 计数与复算一致" },
-  { id: "TUT-05", name: "manifest.pages 与磁盘/页序一致" },
-  { id: "TUT-06", name: "页面 id 与文件名/outline 一致" },
-  { id: "TUT-07", name: "块 id 页内唯一" },
-  { id: "TUT-08", name: "题目 answer ∈ options[].key" },
-  { id: "TUT-09", name: "表格列数/合并单元格一致" },
-  { id: "TUT-10", name: "公式 KaTeX 渲染通过" },
-  { id: "TUT-11", name: "图片引用均指向 assets 文件" },
-  { id: "TUT-12", name: "页面 JSON 无 http 图片地址" },
-  { id: "TUT-13", name: "sectionNav.targetBlockId 存在" },
-  { id: "TUT-14", name: "cta-panel 目标页存在" },
-  { id: "TUT-15", name: "material marker/control 双向匹配" },
-  { id: "TUT-16", name: "未知块数量为 0" },
-  { id: "TUT-17", name: "manifest.missingAssets 为空" },
+  { id: "01", name: "outline.json 存在且可解析" },
+  { id: "02", name: "manifest.json 存在且可解析" },
+  { id: "03", name: "outline 页面可加载" },
+  { id: "04", name: "manifest 计数与复算一致" },
+  { id: "05", name: "manifest.pages 与磁盘/页序一致" },
+  { id: "06", name: "页面 id 与文件名/outline 一致" },
+  { id: "07", name: "块 id 页内唯一" },
+  { id: "08", name: "题目 answer ∈ options[].key" },
+  { id: "09", name: "表格列数/合并单元格一致" },
+  { id: "10", name: "公式 KaTeX 渲染通过" },
+  { id: "11", name: "图片引用均指向 assets 文件" },
+  { id: "12", name: "页面 JSON 无 http 图片地址" },
+  { id: "13", name: "sectionNav.targetBlockId 存在" },
+  { id: "14", name: "cta-panel 目标页存在" },
+  { id: "15", name: "material marker/control 双向匹配" },
+  { id: "16", name: "未知块数量为 0" },
+  { id: "17", name: "manifest.missingAssets 为空" },
 ];
 
-function runCheck(id: string): CheckResult {
-  if (!hasContent()) {
-    const skipped = id === "TUT-01" || id === "TUT-02";
-    return {
-      ok: !skipped,
-      skipped,
-      detail: "skip: 教程内容未导入（运行 npm run tutorial:import -- --all）",
-    };
+function checkFormula(latex: string): string | null {
+  try {
+    katex.renderToString(adaptLatexForDark(latex), {
+      throwOnError: true,
+      strict: false,
+      trust: true,
+      displayMode: true,
+    });
+    return null;
+  } catch (error) {
+    return error instanceof Error ? error.message : String(error);
   }
+}
 
-  const check = result().checks.find((item) => item.id === id);
-  if (!check) {
+interface TutorialGroupOptions {
+  /** registry key */
+  key: string;
+  /** verify 组前缀，如 TUT / YAN / XSL */
+  prefix: string;
+  label: string;
+  /** 内容缺失时提示的命令（不含 `npm run`） */
+  hint: string;
+  /**
+   * 旧 TUT 语义：内容缺失时 TUT-01/02 记为 skipped，其余 15 条记 passed。
+   * YAN/XSL 统一 17 条全部 skipped（不计 passed）。
+   */
+  primarySkips?: boolean;
+  /** 额外断言（如 XSL-18 的考点路径校验） */
+  extraChecks?: Array<{
+    id: string;
+    name: string;
+    run: () => Promise<CheckResult>;
+  }>;
+}
+
+function createTutorialGroup(options: TutorialGroupOptions): CheckGroup {
+  const definition = getTutorialDefinition(options.key);
+  const contentDir = definition
+    ? tutorialContentDir(definition)
+    : path.join(DEFAULT_CONTENT_DIR, "..", options.key);
+  const contentFiles = [
+    path.join(contentDir, "outline.json"),
+    path.join(contentDir, "manifest.json"),
+  ];
+
+  let cached: TutorialVerifyResult | null = null;
+  const result = (): TutorialVerifyResult => {
+    if (!cached) {
+      cached = verifyTutorial({ contentDir, checkFormula });
+    }
+    return cached;
+  };
+  const hasContent = (): boolean =>
+    contentFiles.every((file) => existsSync(file));
+
+  const runCheck = (index: number): CheckResult => {
+    if (!hasContent()) {
+      if (options.primarySkips === true) {
+        const primarySkip = index < 2;
+        return {
+          ok: !primarySkip,
+          skipped: true,
+          detail: `skip: ${options.label}内容未导入（运行 ${options.hint}）`,
+        };
+      }
+      return {
+        ok: true,
+        skipped: true,
+        detail: `skip: ${options.label}内容未导入（运行 ${options.hint}）`,
+      };
+    }
+    const check = result().checks[index];
+    if (!check) {
+      return {
+        ok: false,
+        detail: `verify 未返回第 ${index + 1} 条检查`,
+        repro: `npm run tutorial:verify -- --tutorial ${options.key}`,
+      };
+    }
     return {
-      ok: false,
-      detail: `verify.ts 未返回 ${id}`,
-      repro: "npm run tutorial:verify",
+      ok: check.ok,
+      detail: check.detail,
+      ...(check.ok
+        ? {}
+        : { repro: `npm run tutorial:verify -- --tutorial ${options.key}` }),
     };
-  }
+  };
+
+  const checks = DEFINITIONS.map((entry, index) => ({
+    id: `${options.prefix}-${entry.id}`,
+    name: entry.name,
+    run: async (): Promise<CheckResult> => runCheck(index),
+  }));
+
+  if (options.extraChecks) checks.push(...options.extraChecks);
 
   return {
-    ok: check.ok,
-    detail: check.detail,
-    ...(check.ok ? {} : { repro: "npm run tutorial:verify" }),
+    prefix: options.prefix,
+    label: options.label,
+    checks,
   };
 }
 
-export const tutorialGroup: CheckGroup = {
+/** 资料分析（旧路由 / 旧 key 不变） */
+export const tutorialGroup = createTutorialGroup({
+  key: "ziliaofenxi",
   prefix: "TUT",
-  label: "教程内容",
-  checks: DEFINITIONS.map((definition) => ({
-    id: definition.id,
-    name: definition.name,
-    run: async () => runCheck(definition.id),
-  })),
-};
+  label: "资料分析",
+  hint: "npm run tutorial:import -- --all",
+  primarySkips: true,
+});
 
-// ---------------------------------------------------------------------------
-// YAN：张弓言语十二箭（T10.1 起）
-//
-// 先复用同一套 17 条内容检查；内容未构建时全部 skip，不失败。
-// 不能与 TUT 共用 cached 单例——两个教程的 manifest 不同。
-// ---------------------------------------------------------------------------
+/** 张弓言语十二箭（T10.1 起） */
+export const yanyuGroup = createTutorialGroup({
+  key: "yanyu",
+  prefix: "YAN",
+  label: "言语",
+  hint: "npm run tutorial:build -- --tutorial yanyu --all",
+});
 
-const YAN_CONTENT_DIR = (() => {
-  const definition = getTutorialDefinition("yanyu");
-  return definition ? tutorialContentDir(definition) : path.join(DEFAULT_CONTENT_DIR, "..", "yanyu");
-})();
-
-const YAN_CONTENT_FILES = [
-  path.join(YAN_CONTENT_DIR, "outline.json"),
-  path.join(YAN_CONTENT_DIR, "manifest.json"),
-];
-
-let yanCached: TutorialVerifyResult | null = null;
-
-function yanResult(): TutorialVerifyResult {
-  if (!yanCached) {
-    yanCached = verifyTutorial({
-      contentDir: YAN_CONTENT_DIR,
-      checkFormula: (latex) => {
+/**
+ * 形式逻辑（薛睿）：17 条内容检查 + 1 条考点路径结构断言。
+ *
+ * XSL-18 防的是「keypoints.ts 里路径打错 → badge 静默消失」：
+ * 每个映射路径必须能在 keypoint_catalog 里查到；库不可用时 skip。
+ */
+export const xingshiGroup = createTutorialGroup({
+  key: "xingshi",
+  prefix: "XSL",
+  label: "形式逻辑",
+  hint: "npm run tutorial:build -- --tutorial xingshi --all",
+  extraChecks: [
+    {
+      id: "XSL-18",
+      name: "考点路径都在 keypoint_catalog",
+      run: async (): Promise<CheckResult> => {
+        const definition = getTutorialDefinition("xingshi");
+        if (!definition) {
+          return { ok: false, detail: "registry 里没有 xingshi" };
+        }
+        const paths = [...new Set(Object.values(definition.keypoints).flat())];
+        if (paths.length === 0) {
+          return { ok: false, detail: "xingshi-keypoints.ts 没有任何映射" };
+        }
+        const opened = await openReadOnlyDb();
+        if (!opened.db) {
+          return {
+            ok: true,
+            skipped: true,
+            detail: `skip: 只读库不可用（${opened.error ?? "unknown"}）`,
+          };
+        }
         try {
-          katex.renderToString(adaptLatexForDark(latex), {
-            throwOnError: true,
-            strict: false,
-            trust: true,
-            displayMode: true,
-          });
-          return null;
-        } catch (error) {
-          return error instanceof Error ? error.message : String(error);
+          const placeholders = paths.map(() => "?").join(", ");
+          const rows = opened.db
+            .prepare(
+              `SELECT path FROM keypoint_catalog WHERE path IN (${placeholders})`,
+            )
+            .all(...paths) as unknown as Array<{ path: string }>;
+          const known = new Set(rows.map((row) => row.path));
+          const missing = paths.filter((item) => !known.has(item));
+          if (missing.length > 0) {
+            return {
+              ok: false,
+              detail: `keypoint_catalog 缺少：${missing.join("；")}`,
+              repro: `sqlite3 data/fenbi.db "SELECT path FROM keypoint_catalog WHERE path IN ('${missing.join("','")}')"`,
+            };
+          }
+          return {
+            ok: true,
+            detail: `${paths.length} 条路径全部存在（${paths
+              .map((item) => item.split(" > ").at(-1))
+              .join("、")}）`,
+          };
+        } finally {
+          opened.db.close();
         }
       },
-    });
-  }
-  return yanCached;
-}
-
-function hasYanContent(): boolean {
-  return YAN_CONTENT_FILES.every((file) => existsSync(file));
-}
-
-function runYanCheck(index: number): CheckResult {
-  if (!hasYanContent()) {
-    return {
-      ok: true,
-      skipped: true,
-      detail: "skip: 言语内容未构建（运行 npm run tutorial:build -- --tutorial yanyu --all）",
-    };
-  }
-
-  const check = yanResult().checks[index];
-  if (!check) {
-    return {
-      ok: false,
-      detail: `verify.ts 未返回第 ${index + 1} 条检查`,
-      repro: "npm run tutorial:verify -- --tutorial yanyu",
-    };
-  }
-
-  return {
-    ok: check.ok,
-    detail: check.detail,
-    ...(check.ok
-      ? {}
-      : { repro: "npm run tutorial:verify -- --tutorial yanyu" }),
-  };
-}
-
-export const yanyuGroup: CheckGroup = {
-  prefix: "YAN",
-  label: "言语教程（第 1 箭）",
-  checks: DEFINITIONS.map((definition, index) => ({
-    id: `YAN-${String(index + 1).padStart(2, "0")}`,
-    name: definition.name,
-    run: async () => runYanCheck(index),
-  })),
-};
+    },
+  ],
+});

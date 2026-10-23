@@ -1,0 +1,348 @@
+{
+  "id": "xingshi-c4-p1",
+  "nodeId": "xingshi-xingshi-c4-p1",
+  "title": "推矛盾的原理",
+  "subtitle": "第 4 章 · 4.1 归谬（原稿 pp.29–31）",
+  "accessLevel": "free",
+  "accessible": true,
+  "intro": [
+    {
+      "text": "推矛盾（归谬）：先假设某句话的前件为真，顺着箭头推，推出与题干其他条件冲突，说明这个前件不能为真，从而得到隐藏的事实真——非前件。"
+    }
+  ],
+  "sectionNav": {
+    "title": "本页导航",
+    "items": [
+      {
+        "id": "xingshi-c4-p1-nav-principle",
+        "label": "推矛盾是什么",
+        "targetBlockId": "xingshi-c4-p1-b2"
+      },
+      {
+        "id": "xingshi-c4-p1-nav-patterns",
+        "label": "常见套路",
+        "targetBlockId": "xingshi-c4-p1-b3"
+      },
+      {
+        "id": "xingshi-c4-p1-nav-q1",
+        "label": "例题",
+        "targetBlockId": "xingshi-c4-p1-q01"
+      },
+      {
+        "id": "xingshi-c4-p1-nav-q2",
+        "label": "2018 浙江",
+        "targetBlockId": "xingshi-c4-p1-q02"
+      },
+      {
+        "id": "xingshi-c4-p1-nav-pdf",
+        "label": "原稿 pp.29–31",
+        "targetBlockId": "xingshi-c4-p1-pdf-01"
+      }
+    ]
+  },
+  "blocks": [
+    {
+      "id": "xingshi-c4-p1-b1",
+      "type": "section-heading",
+      "title": "4.1 先假设，再推出矛盾",
+      "subtitle": "矛盾出现的地方，就是隐藏事实真的位置"
+    },
+    {
+      "id": "xingshi-c4-p1-b2",
+      "type": "prose",
+      "title": "推矛盾是什么",
+      "paragraphs": [
+        [
+          {
+            "text": "已知 A→B 为真。若假设 A 为真，会推出 B，而 B 与题干其他条件矛盾，说明 A 不能为真，于是得到隐藏的事实真：非A。"
+          }
+        ],
+        [
+          {
+            "text": "注意：矛盾不是 A→B 本身有问题，而是 A 为真时推出的后件与别的条件冲突。"
+          }
+        ]
+      ]
+    },
+    {
+      "id": "xingshi-c4-p1-b3",
+      "type": "key-point",
+      "title": "常见套路",
+      "revealVariant": "list",
+      "points": [
+        {
+          "content": [
+            {
+              "text": "A→B 与 A→非B 同时为真 → A 不能为真 → 非A。"
+            }
+          ]
+        },
+        {
+          "content": [
+            {
+              "text": "A→B 与 非A→B 同时为真 → 无论 A 真假都能推出 B（殊途同归）。"
+            }
+          ]
+        },
+        {
+          "content": [
+            {
+              "text": "两难：A→B、非A→C，且 B、C 都会与题干冲突 → A 与 非A 都不能成立时，回到条件本身找矛盾。"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "xingshi-c4-p1-b4",
+      "type": "callout",
+      "variant": "note",
+      "title": "逻辑真 ≠ 事实真",
+      "content": [
+        [
+          {
+            "text": "条件句为真，只说明前件真时后件必真。推矛盾推出的是「前件这个事实不能为真」，不是「条件句为假」。"
+          }
+        ],
+        [
+          {
+            "text": "例：A>5 与 B=3→A=4。不是两条条件互相矛盾，而是「A>5」与「B=3 推出的 A=4」这两个后件冲突，所以 B=3 这个事实不成立。"
+          }
+        ]
+      ]
+    },
+    {
+      "id": "xingshi-c4-p1-b5",
+      "type": "accordion",
+      "title": "两个最小范例",
+      "items": [
+        {
+          "title": "范例 1：A→B 与 A→非B",
+          "summary": "两条都真时，A 一定不成立。",
+          "content": [
+            [
+              {
+                "text": "假设 A 真：由第一条得 B，由第二条得非B，B 与 非B 矛盾。"
+              }
+            ],
+            [
+              {
+                "text": "所以 A 不能为真，得非A。"
+              }
+            ]
+          ]
+        },
+        {
+          "title": "范例 2：非B→非A 与 B→非A",
+          "summary": "无论 B 真假，都能推出非A。",
+          "content": [
+            [
+              {
+                "text": "第一条逆否得 A→B；第二条是 B→非A。"
+              }
+            ],
+            [
+              {
+                "text": "若 A 真 → B 真 → 非A，矛盾，所以非A。"
+              }
+            ],
+            [
+              {
+                "text": "这就是「殊途同归」：两条路最后都指向非A。"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "xingshi-c4-p1-q01",
+      "type": "example-reveal",
+      "source": "例题",
+      "title": "小张被评优：两句话冲突",
+      "isRealQuestion": true,
+      "wrongNotebookEligible": false,
+      "stem": "小张说：如果小张被评为优秀，那么他会被浩海公司聘用。小李说：如果小张被评为优秀，那么他不会被浩海公司聘用。如果上述小张和小李的陈述均是真话，请问以下哪一个选项一定为真？",
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "小张被评为优秀。"
+            }
+          ],
+          "note": "若为真，会同时推出被聘用和没被聘用，矛盾。",
+          "noteTone": "negative"
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "小张没有被评为优秀。"
+            }
+          ],
+          "note": "A→B 与 A→非B 同时成立，A 不成立。",
+          "noteTone": "positive"
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "小张被浩海公司聘用。"
+            }
+          ],
+          "note": "推出矛盾，不能成立。",
+          "noteTone": "negative"
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "小张没有被浩海公司聘用。"
+            }
+          ],
+          "note": "同样不能成立。",
+          "noteTone": "negative"
+        },
+        {
+          "key": "E",
+          "text": [
+            {
+              "text": "以上选项都不一定为真。"
+            }
+          ],
+          "note": "B 一定能推出。",
+          "noteTone": "negative"
+        }
+      ],
+      "answer": "B",
+      "answerVerified": true,
+      "answerSource": "highlight+logic",
+      "analysis": [
+        [
+          {
+            "text": "两句话：评优 → 聘用；评优 → 非聘用。"
+          }
+        ],
+        [
+          {
+            "text": "假设评优为真，同时得到聘用和非聘用，矛盾，所以评优不能为真。"
+          }
+        ],
+        [
+          {
+            "text": "因此「小张没有被评为优秀」一定为真，B。"
+          }
+        ]
+      ],
+      "showAnalysisToggle": true,
+      "defaultShowAnalysis": false
+    },
+    {
+      "id": "xingshi-c4-p1-q02",
+      "type": "example-reveal",
+      "source": "2018 浙江",
+      "title": "阿健：电吉他与乐队主唱",
+      "isRealQuestion": true,
+      "wrongNotebookEligible": false,
+      "stem": "如果不学习电吉他，阿健就当不了乐队主唱；如果他想玩乐器，他会选择学习电吉他；如果他不玩乐器，他就当主唱。由此可以推出，阿健将：",
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "当主唱。"
+            }
+          ],
+          "note": "如果学吉他，不必然当主唱。",
+          "noteTone": "negative"
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "学习电吉他。"
+            }
+          ],
+          "note": "玩乐器 → 学吉他；不玩乐器 → 当主唱 → 学吉他。两种情况都学。",
+          "noteTone": "positive"
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "不学习电吉他。"
+            }
+          ],
+          "note": "与两条路的结果都冲突。",
+          "noteTone": "negative"
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "不当主唱。"
+            }
+          ],
+          "note": "不玩乐器时会当主唱。",
+          "noteTone": "negative"
+        }
+      ],
+      "answer": "B",
+      "answerVerified": true,
+      "answerSource": "highlight+logic",
+      "analysis": [
+        [
+          {
+            "text": "翻译：不学吉他 → 当不了主唱（即 主唱 → 学吉他）；想玩乐器 → 学吉他；不玩乐器 → 当主唱。"
+          }
+        ],
+        [
+          {
+            "text": "分两种情况：玩乐器 → 学吉他；不玩乐器 → 当主唱 → 学吉他。"
+          }
+        ],
+        [
+          {
+            "text": "两种情况都推出「学习电吉他」，B。"
+          }
+        ]
+      ],
+      "showAnalysisToggle": true,
+      "defaultShowAnalysis": false
+    },
+    {
+      "id": "xingshi-c4-p1-pdf-01",
+      "type": "pdf-page",
+      "src": "assets/f233916a9b5555da8d30b538f82841cbb9ee3aa60be3d0b4f41ec510e166433c.jpg",
+      "alt": "原稿 p.29：第 4 章开篇",
+      "pageNumber": 29,
+      "sourceLabel": "原稿 PDF p.29（本册页脚 1）",
+      "ocrText": " \n1 \n \n笔记：\n逻辑判断-形式逻辑 \n形式逻辑课程章节 \n第1 章  \n形式逻辑基础知识 \n第2 章  \n代入事实真进行推理 \n第3 章  \n判断逻辑真假 \n第4 章  \n通过推矛盾找到隐藏的事实真 \n第5 章  \n代入验证找矛盾 \n第6 章  \n真话假话 \n第7 章  \n一一对应 \n第8 章  \n文氏图 \n \n第四章：通过推矛盾找到隐藏的事实真 \n不同题型的题干特征： \n【第2 章：代入事实真推理题型题干特征】 \n题干：通过逻辑连词给出数个逻辑箭头，同时给出事实真。\n（条件既有逻辑真，\n也有事实真） \n选项：均为事实真的论述。（选项是事实真） \n \n【第3 章：判断逻辑真假题型题干特征】 \n题干：通过逻辑连词给出数个逻辑箭头。（条件是逻辑真） \n选项：也是包含逻辑连词的逻辑箭头。（选项也是逻辑真） \n \n【第4 章：通过推矛盾找到隐藏的事实真题干特征】 \n题干：通过逻辑连词给出数个逻辑箭头。（条件是逻辑真） \n",
+      "width": 2067,
+      "height": 2923
+    },
+    {
+      "id": "xingshi-c4-p1-pdf-02",
+      "type": "pdf-page",
+      "src": "assets/655ec3cf5ffda61790c1019823168b4d496c9a3f254f1b8ac8e25e7ab60bed73.jpg",
+      "alt": "原稿 p.30：推矛盾的原理",
+      "pageNumber": 30,
+      "sourceLabel": "原稿 PDF p.30（本册页脚 2）",
+      "ocrText": " \n2 \n \n笔记：\n选项：均为事实真的论述。（选项是事实真） \n \n4.1 通过推矛盾找到隐藏的事实真 \n【推矛盾的原理及常见产生矛盾套路类型】 \n“推矛盾”是指：通过推矛盾（归谬）得出隐藏的事实真。 \n“推矛盾”是过程和解题方法，最终的目的是：找到隐藏的事实真 \n关键要素是深刻理解“逻辑真不等于事实真”的思维模型。 \n \n逻辑公式： \n已知A→B 成立，若（A 为真导致）B 为真的情况下，会与题干其他条件产\n生矛盾。 \n说明：逻辑前件A 不能为真。（可以得到隐藏的事实真，非A） \n \n【例句1】如果他能听你的话，那么太阳就从西边出来了。   \n【例句2】如果这事儿像他说的一样，那么就见鬼了。 \n【例句3】如果他要是靠得住，猪都能上树。  \n \n【范例1】 条件1：A > 5 \n          条件2：B＝3 → A＝4 \n【常见思维误区】 \n有的同学提出了问题：为什么条件（1）和条件（2）矛盾，是条件（2）为假，\n而不是条件（1）为假。 \n此处一定要深刻理解“逻辑真”和“事实真”的区别： \n第一，并不是条件（1）和条件（2）矛盾，而是条件（1）和条件（2）的后\n件矛盾。 \n第二，推出的结论并不是条件（2）为假，而是条件（2）的前件“B＝3”这\n个事实真为假。 \n他听你的话 → 太阳从西边出来了\n他说对了 → 见鬼了\n他靠得住 → 猪上树\n",
+      "width": 2067,
+      "height": 2923
+    },
+    {
+      "id": "xingshi-c4-p1-pdf-03",
+      "type": "pdf-page",
+      "src": "assets/8cb6289fa8762a208663561e789358e501dec14632e4c3a865c502384002e9c5.jpg",
+      "alt": "原稿 p.31：4.2 殊途同归、例题、2018 浙江",
+      "pageNumber": 31,
+      "sourceLabel": "原稿 PDF p.31（本册页脚 3）",
+      "ocrText": " \n3 \n \n笔记：\n \n4.2 推矛盾与两难推理（殊途同归） \n【范例1】 （1）A → B \n          （2）A → 非B \n【范例2】 （1）非B → 非A \n          （2）B → 非A \n \n【例题】小张说：如果小张被评为优秀，那么他会被浩海公司聘用。 \n小李说：如果小张被评为优秀，那么他不会被浩海公司聘用。 \n如果上述小张和小李的陈述均是真话，请问以下哪一个选项一定为真？ \nA.小张被评为优秀。 \nB.小张没有被评为优秀。 \nC.小张被浩海公司聘用。 \nD.小张没有被浩海公司聘用。 \nE.以上选项都不一定为真。 \n \n【2018.浙江】如果不学习电吉他，阿健就当不了乐队主唱；如果他想玩乐器，\n他会选择学习电吉他；如果他不玩乐器，他就当主唱。 \n由此可以推出，阿健将： \nA.当主唱。 \nB.学习电吉他。 \nC.不学习电吉他。 \nD.不当主唱。 \n \n【2023.北京】小刘是某大学计算机科学专业的大四学生。 \n小张说：如果小刘喜欢离散数学，那么他会报考计算机科学专业的研究生。 \n小王说：如果小刘不喜欢离散数学，那么他会成为算法程序员。 \n①小张优秀 → 被聘用 \n②小张优秀 → 非被聘用\n①不学习电吉他 → 当不了乐队主唱 =当主唱 → 学习电吉他 \n②想玩乐器 → 学习电吉他 \n③不玩乐器 → 当主唱 \n串联①③：不玩乐器 → 当主唱 → 学习电吉他 \n想玩乐器和不玩乐器都推出学习电吉他，所以学习电吉他为真\n",
+      "width": 2067,
+      "height": 2923
+    }
+  ]
+}

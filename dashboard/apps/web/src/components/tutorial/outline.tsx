@@ -336,7 +336,9 @@ export function Outline({
       <p className="border-t border-line pt-2 text-[11px] leading-5 text-subtle">
         {basePath === "/tutorials/ziliaofenxi"
           ? "只显示已导入页面；全量抓取：npm run tutorial:import -- --all"
-          : "只显示已导入页面；构建：npm run tutorial:build -- --tutorial yanyu --all"}
+          : `只显示已导入页面；构建：npm run tutorial:build -- --tutorial ${
+              basePath.split("/").filter(Boolean).pop() ?? "yanyu"
+            } --all`}
       </p>
     </nav>
   );

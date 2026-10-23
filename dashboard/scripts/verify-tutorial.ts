@@ -3,8 +3,9 @@
  * 教程内容校验入口（T9.2 / T10.2）
  *
  *   npm run tutorial:verify                          # 资料分析（旧行为，17 条）
- *   npm run tutorial:verify -- --tutorial yanyu      # 言语第 1 箭
- *   npm run tutorial:verify -- --tutorial all        # 两个教程都验
+ *   npm run tutorial:verify -- --tutorial yanyu      # 言语
+ *   npm run tutorial:verify -- --tutorial xingshi    # 形式逻辑
+ *   npm run tutorial:verify -- --tutorial all        # 全部注册教程
  *   npm run tutorial:verify -- --json
  *   npm run tutorial:verify -- --content-dir /path/to/content
  *
@@ -16,6 +17,7 @@ import {
   adaptLatexForDark,
   formatTutorialVerify,
   getTutorialDefinition,
+  listTutorialDefinitions,
   tutorialContentDir,
   verifyTutorial,
 } from "@kg/tutorial";
@@ -40,12 +42,12 @@ function parseArgs(argv: string[]): Args {
       i += 1;
     } else if (arg === "--tutorial") {
       const value = argv[i + 1];
-      if (!value) throw new Error("--tutorial 需要 ziliaofenxi | yanyu | all");
+      if (!value) throw new Error("--tutorial 需要 ziliaofenxi | yanyu | xingshi | all");
       args.tutorial = value;
       i += 1;
     } else if (arg === "--help" || arg === "-h") {
       console.log(
-        "用法：npm run tutorial:verify [-- --tutorial ziliaofenxi|yanyu|all] [--json] [--content-dir <path>]",
+        "用法：npm run tutorial:verify [-- --tutorial ziliaofenxi|yanyu|xingshi|all] [--json] [--content-dir <path>]",
       );
       process.exit(0);
     } else {
@@ -76,14 +78,17 @@ if (args.contentDir) {
   targets.push({ key: args.tutorial ?? "custom", contentDir: args.contentDir });
 } else {
   const requested = args.tutorial ?? "ziliaofenxi";
+  const registered = listTutorialDefinitions().map((definition) => definition.key);
   const keys =
     requested === "all"
-      ? ["ziliaofenxi", "yanyu"]
-      : requested === "ziliaofenxi" || requested === "yanyu"
+      ? registered
+      : registered.includes(requested)
         ? [requested]
         : null;
   if (!keys) {
-    throw new Error(`未知教程：${requested}（可选 ziliaofenxi | yanyu | all）`);
+    throw new Error(
+      `未知教程：${requested}（可选 ${registered.join(" | ")} | all）`,
+    );
   }
   for (const key of keys) {
     const definition = getTutorialDefinition(key);

@@ -92,7 +92,7 @@ flowchart LR
 | `@kg/collector` | `apps/collector` | 采集 CLI：history / report / detail / errors / snapshot / incremental / watch / settings | **是（唯一）** |
 | `@kg/web` | `apps/web` | Next.js 16 App Router + RSC；页面、图表、`/api/health`、`/api/sync` | 否（只读） |
 
-脚本：`scripts/verify.ts`（139 条数据断言，含 TUT 17）、`scripts/backup.ts` / `restore.ts`、
+脚本：`scripts/verify.ts`（174 条数据断言，含 TUT 17 / YAN 17 / XSL 18）、`scripts/backup.ts` / `restore.ts`、
 `screenshots.ts` / `a11y.ts`（CDP 证据）、`perf.ts`、`explain.ts`。
 
 ## 4. 数据库与新鲜度
@@ -155,8 +155,8 @@ launchd
 
 ## 教程内容流水线（T10，2026-10-22）
 
-资料分析走“站方 API → JSON 快照”；张弓言语走“本地 PDF → 页图 + OCR → 作者稿 → 构建”。
-两条线最终都产出同一套 `RawPage`，由同一个阅读器渲染。
+资料分析走“站方 API → JSON 快照”；张弓言语、形式逻辑走“本地 PDF → 提取/渲染 → 作者稿 → 构建”。
+三条线最终都产出同一套 `RawPage`，由同一个阅读器渲染。
 
 ```mermaid
 flowchart LR
@@ -190,6 +190,16 @@ OCR 只进搜索索引与 `ocrText` 字段，不作为题干/答案来源。
 **教程注册表**：`packages/tutorial/src/registry.ts` 统一 key / contentDir / moduleName /
 basePath / keypoints / sourceLabel；新增教程只加一条记录 + 一个内容目录。
 
-**T10.5 最终状态（2026-10-23）**：张弓言语 29/29 页全部导入，327 块、102 道互动题、
+**T10.5 最终状态（2026-10-23）**：张弓言语 29/29 页全部导入，367 块、142 道互动题、
 76 个原稿 `pdf-page`、9/9 章末总结；canonical 66 个正文页 1–66 无缺口无重复。
-`tutorial:verify --tutorial all` 两个教程各 17/17，`verify` 156/156。
+`tutorial:verify --tutorial all` 三个教程各 17/17，`verify` 174/174。
+
+**M11（2026-10-23）形式逻辑**：源 PDF 是 BOOX 导出——印刷正文为矢量文字、手写批注为
+整页位图 + 隐藏 OCR 层、答案是矢量荧光笔笔迹。因此审计改用 `scripts/pdf/extract-xingshi.py`
+（Python 3 + PyMuPDF，**仅作者期**）：按字体拆印刷/手写，提取荧光笔 stroke 的 bbox，
+250dpi JPEG 由同一脚本渲染。题面切分与「笔迹 × 选项」匹配在
+`scripts/lib/xingshi-inventory.ts`（纯函数 + 11 条单测）。构建门禁与言语共用
+`scripts/lib/tutorial-build.ts`；yanyu 迁移后 pages/outline 哈希不变。
+`pdf-page.pageNumber` 用 PDF 顺序页 1–80（页脚页码按三个分册重排，不能当唯一键）。
+当前 34/34 页、343 块、154 道互动题、80 张原稿；第 2–8 章共 34 页。
+`tutorial:verify` 17/17，`verify` 174/174。

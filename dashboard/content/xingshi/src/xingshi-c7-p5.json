@@ -1,0 +1,453 @@
+{
+  "id": "xingshi-c7-p5",
+  "nodeId": "xingshi-xingshi-c7-p5",
+  "title": "直言命题型条件 · 综合",
+  "subtitle": "第 7 章 · 7.2 综合（原稿 pp.72–73）",
+  "accessLevel": "free",
+  "accessible": true,
+  "intro": [
+    {
+      "text": "最后一页综合「顺序、身份、交换、录取」四类对应。先找确定项，再让确定项把其他行划掉。"
+    }
+  ],
+  "sectionNav": {
+    "title": "本页导航",
+    "items": [
+      {
+        "id": "xingshi-c7-p5-nav-how",
+        "label": "确定项优先",
+        "targetBlockId": "xingshi-c7-p5-b2"
+      },
+      {
+        "id": "xingshi-c7-p5-nav-q1",
+        "label": "2025 广东",
+        "targetBlockId": "xingshi-c7-p5-q01"
+      },
+      {
+        "id": "xingshi-c7-p5-nav-q2",
+        "label": "2025 江苏",
+        "targetBlockId": "xingshi-c7-p5-q02"
+      },
+      {
+        "id": "xingshi-c7-p5-nav-q3",
+        "label": "2022 江苏 · 问 1",
+        "targetBlockId": "xingshi-c7-p5-q03"
+      },
+      {
+        "id": "xingshi-c7-p5-nav-q4",
+        "label": "2022 江苏 · 问 2",
+        "targetBlockId": "xingshi-c7-p5-q04"
+      },
+      {
+        "id": "xingshi-c7-p5-nav-summary",
+        "label": "本章小结",
+        "targetBlockId": "xingshi-c7-p5-b8"
+      },
+      {
+        "id": "xingshi-c7-p5-nav-pdf",
+        "label": "原稿 pp.72–73",
+        "targetBlockId": "xingshi-c7-p5-pdf-01"
+      }
+    ]
+  },
+  "blocks": [
+    {
+      "id": "xingshi-c7-p5-b1",
+      "type": "section-heading",
+      "title": "7.2 综合",
+      "subtitle": "先填确定项，再排除"
+    },
+    {
+      "id": "xingshi-c7-p5-b2",
+      "type": "prose",
+      "title": "确定项优先",
+      "paragraphs": [
+        [
+          {
+            "text": "题里出现「丙是历史学专业」「丁是湖北人」这种直接给死的条件，先填。"
+          }
+        ],
+        [
+          {
+            "text": "填完立刻划掉同行同列；再用「不是自己专业」这类规则把剩下的循环错位。"
+          }
+        ],
+        [
+          {
+            "text": "名次题先把「谁比谁高」画成顺序，再填具体名次。"
+          }
+        ]
+      ]
+    },
+    {
+      "id": "xingshi-c7-p5-q01",
+      "type": "example-reveal",
+      "source": "2025 广东",
+      "title": "技能竞赛：哪项判断错误",
+      "isRealQuestion": true,
+      "wrongNotebookEligible": false,
+      "stem": "在一次技能竞赛中，甲、乙、丙、丁4人排名前四且无人并列，已知：①甲和第三名是好友且名次比该好友高；②丁和甲不是好友但和第一名是好友；③乙的名次比丙高。根据上述信息，以下判断错误的是（）。",
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "丙的名次不高于第三名。"
+            }
+          ],
+          "note": "丙只能在第三 / 四，成立。",
+          "noteTone": "positive"
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "甲的名次一定高于丙。"
+            }
+          ],
+          "note": "甲在前二，成立。",
+          "noteTone": "positive"
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "乙和丁是好友。"
+            }
+          ],
+          "note": "需要单独验证，成立。",
+          "noteTone": "positive"
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "乙不可能是第一名。"
+            }
+          ],
+          "note": "与成立的排序冲突，错误。",
+          "noteTone": "negative"
+        }
+      ],
+      "answer": "D",
+      "answerVerified": true,
+      "answerSource": "highlight+logic",
+      "analysis": [
+        [
+          {
+            "text": "①甲名次比第三名高 → 甲在 1 或 2；②丁和第一名是好友、和甲不是好友 → 丁不是第一，也说明丁与甲不同名次。"
+          }
+        ],
+        [
+          {
+            "text": "③乙高于丙。可排出 乙1、甲2、丙3、丁4（或甲1、乙2…），乙可以是第一。"
+          }
+        ],
+        [
+          {
+            "text": "D「乙不可能是第一名」错误。"
+          }
+        ]
+      ],
+      "showAnalysisToggle": true,
+      "defaultShowAnalysis": false
+    },
+    {
+      "id": "xingshi-c7-p5-q02",
+      "type": "example-reveal",
+      "source": "2025 江苏",
+      "title": "交换书：不能推出哪项",
+      "isRealQuestion": true,
+      "wrongNotebookEligible": false,
+      "stem": "文学、经济学、历史学、社会学四个专业的学生甲、乙、丙、丁各自携带本专业的一本书参加读书会。读书会期间，四人交换了所带的书，已知：（1）丙是历史学专业学生，丁是文学专业学生；（2）交换书后，甲持有社会学书，乙不持有文学书；（3）交换书后，每个人所持有的书不是原来所携带的专业书。根据以上信息，不能推出以下哪项？",
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "甲是经济学专业学生。"
+            }
+          ],
+          "note": "甲若社会则持有本专业书，冲突 → 甲经济。",
+          "noteTone": "positive"
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "丙持有文学书。"
+            }
+          ],
+          "note": "唯一可行的错位组合中成立。",
+          "noteTone": "positive"
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "乙是社会学专业学生。"
+            }
+          ],
+          "note": "甲经济 → 乙社会。",
+          "noteTone": "positive"
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "丁持有历史书。"
+            }
+          ],
+          "note": "实际丁持有经济书，不能推出。",
+          "noteTone": "negative"
+        }
+      ],
+      "answer": "D",
+      "answerVerified": true,
+      "answerSource": "highlight+logic",
+      "analysis": [
+        [
+          {
+            "text": "甲持社会学书，且不能持本专业书 → 甲不是社会学专业；丙历史、丁文学 → 甲只能经济，乙社会。"
+          }
+        ],
+        [
+          {
+            "text": "乙不持文学 → 乙只能持历史（不能持本专业社会）；丙不持历史 → 丙持文学；丁持经济。"
+          }
+        ],
+        [
+          {
+            "text": "丁持有的是经济书，D 不能推出。"
+          }
+        ]
+      ],
+      "showAnalysisToggle": true,
+      "defaultShowAnalysis": false
+    },
+    {
+      "id": "xingshi-c7-p5-b3",
+      "type": "prose",
+      "title": "2022 江苏：四位室友（共用材料）",
+      "paragraphs": [
+        [
+          {
+            "text": "甲、乙、丙、丁 4 人为室友，来自江苏、浙江、湖南、湖北，毕业时都考上了研究生，录取她们的有师范大学、医科大学、财经大学、农业大学。已知：（1）甲考上的不是农业大学；（2）考上农业大学的是江苏人；（3）丙考上了师范大学；（4）丁是湖北人。"
+          }
+        ]
+      ]
+    },
+    {
+      "id": "xingshi-c7-p5-q03",
+      "type": "example-reveal",
+      "source": "2022 江苏 · 问 1",
+      "title": "室友录取：能推出哪项",
+      "isRealQuestion": true,
+      "wrongNotebookEligible": false,
+      "stem": "（共用材料：甲不是农大；农大是江苏人；丙是师范；丁是湖北人。）根据上述信息，可以推出以下哪项？",
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "丙是湖南人。"
+            }
+          ],
+          "note": "丙是浙江人。",
+          "noteTone": "negative"
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "甲是浙江人。"
+            }
+          ],
+          "note": "甲是湖南人。",
+          "noteTone": "negative"
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "丁考上了财经大学。"
+            }
+          ],
+          "note": "丁未必。",
+          "noteTone": "negative"
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "乙考上了农业大学。"
+            }
+          ],
+          "note": "甲、丙、丁都不可能是农大 → 乙农大。",
+          "noteTone": "positive"
+        }
+      ],
+      "answer": "D",
+      "answerVerified": true,
+      "answerSource": "highlight+logic",
+      "analysis": [
+        [
+          {
+            "text": "甲不是农大；丙是师范，不是农大；丁是湖北人，而农大要求江苏人 → 丁不是农大。"
+          }
+        ],
+        [
+          {
+            "text": "四个人里只有乙可能是农大，所以乙考上农业大学。D。"
+          }
+        ]
+      ],
+      "showAnalysisToggle": true,
+      "defaultShowAnalysis": false
+    },
+    {
+      "id": "xingshi-c7-p5-q04",
+      "type": "example-reveal",
+      "source": "2022 江苏 · 问 2",
+      "title": "医科大学是湖南人：哪项为假",
+      "isRealQuestion": true,
+      "wrongNotebookEligible": false,
+      "stem": "（共用材料：甲不是农大；农大是江苏人；丙是师范；丁是湖北人。）如果考上医科大学的是湖南人，那么以下哪项为假？",
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "甲考上了医科大学。"
+            }
+          ],
+          "note": "甲湖南 → 甲医大，成立。",
+          "noteTone": "positive"
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "丁考上了财经大学。"
+            }
+          ],
+          "note": "丁财经，成立。",
+          "noteTone": "positive"
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "丙不是浙江人。"
+            }
+          ],
+          "note": "丙其实是浙江人，这句话为假。",
+          "noteTone": "negative"
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "丙不是湖南人。"
+            }
+          ],
+          "note": "丙确实不是湖南人，成立。",
+          "noteTone": "positive"
+        }
+      ],
+      "answer": "C",
+      "answerVerified": true,
+      "answerSource": "highlight+logic",
+      "analysis": [
+        [
+          {
+            "text": "乙农大（江苏）；医科大学是湖南人 → 甲或丁；丁湖北 → 甲医大（湖南）。"
+          }
+        ],
+        [
+          {
+            "text": "丙师范，剩下丁财经；省份剩浙江给丙。"
+          }
+        ],
+        [
+          {
+            "text": "C「丙不是浙江人」与事实相反，为假。"
+          }
+        ]
+      ],
+      "showAnalysisToggle": true,
+      "defaultShowAnalysis": false
+    },
+    {
+      "id": "xingshi-c7-p5-b6",
+      "type": "callout",
+      "variant": "note",
+      "title": "带图的「环太湖自行车」题",
+      "content": [
+        [
+          {
+            "text": "原稿 p.73 还有一道带选手方位图的题（问 1 / 问 2），需要先裁图才能做成互动题；本页只保留原稿对照，暂不收录。"
+          }
+        ]
+      ]
+    },
+    {
+      "id": "xingshi-c7-p5-b8",
+      "type": "key-point",
+      "title": "第 7 章小结",
+      "revealVariant": "list",
+      "points": [
+        {
+          "content": [
+            {
+              "text": "一一对应三考点：位置独占、元素独占、最后位置给最后元素。"
+            }
+          ]
+        },
+        {
+          "content": [
+            {
+              "text": "带箭头的条件先落表；能触发前件就顺推，不能就找逆否。"
+            }
+          ]
+        },
+        {
+          "content": [
+            {
+              "text": "条件多时画排除表：某行 / 某列只剩一个空，直接确定。"
+            }
+          ]
+        },
+        {
+          "content": [
+            {
+              "text": "「比…大 / 高」先排顺序，「是…专业 / 人」再往顺序上套。"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "xingshi-c7-p5-pdf-01",
+      "type": "pdf-page",
+      "src": "assets/dbb3ed47b71045c4c9ebf90915560b8defad30c7a7c37f3b7400bd835bb9e50d.jpg",
+      "alt": "原稿 p.72：2025 广东、2025 江苏",
+      "pageNumber": 72,
+      "sourceLabel": "原稿 PDF p.72（本册页脚 29）",
+      "ocrText": " \n29 \n \n笔记：\n【2025.广东】在一次技能竞赛中，甲、乙、丙、丁4 人排名前四且无人并列，\n已知： \n①甲和第三名是好友且名次比该好友高； \n②丁和甲不是好友但和第一名是好友； \n③乙的名次比丙高。 \n根据上述信息，以下判断错误的是（   ）。 \nA.丙的名次不高于第三名。 \nB.甲的名次一定高于丙。 \nC.乙和丁是好友。 \nD.乙不可能是第一名。 \n \n【2025.江苏】文学、经济学、历史学、社会学四个专业的学生甲、乙、丙、\n丁各自携带本专业的一本书参加读书会。读书会期间，四人交换了所带的书，\n已知： \n（1）丙是历史学专业学生，丁是文学专业学生； \n（2）交换书后，甲持有社会学书，乙不持有文学书； \n（3）交换书后，每个人所持有的书不是原来所携带的专业书。 \n根据以上信息，不能推出以下哪项？ \nA.甲是经济学专业学生。 \n \nB.丙持有文学书。 \nC.乙是社会学专业学生。 \n \nD.丁持有历史书。 \n \n【2022.江苏】甲、乙、丙、丁4 人为室友，来自江苏、浙江、湖南、湖北，\n毕业时都考上了研究生，录取她们的有师范大学、医科大学、财经大学、农\n业大学，已知： \n（1）甲考上的不是农业大学， \n（2）考上农业大学的是江苏人， \n（3）丙考上了师范大学， \n（4）丁是湖北人。 \n①甲≠3，且名词更高（甲=1 or2） \n②甲≠1，所以甲=2；丁≠1，丁≠3，丁=2 or 4 \n（①表明甲和第三是好友，但②表明丁和甲不是好\n友，所以丁≠3；甲=2，所以丁=4) \n③乙的名次高于丙，所以乙=1，丙=3。选D\n①丙=历史，丁=文学 \n②甲≠社会学，乙没拿文学书 \n③甲拿社会学书，没拿文学书 \n 丁没拿文学书，乙没拿文学书\n由②可推出：甲=经济学，乙=社会学 \n由③可得：丙拿的文学书；丁拿经济/历史。选D\n①甲≠农业大学 \n②农业大学=江苏人 \n③丙=师范大学 \n④丁=湖北人\n",
+      "width": 2067,
+      "height": 2923
+    },
+    {
+      "id": "xingshi-c7-p5-pdf-02",
+      "type": "pdf-page",
+      "src": "assets/ff422bb234e718aa915a4884458139d5bdde76ab6b7ad070606d80efc886c1d5.jpg",
+      "alt": "原稿 p.73：2022 江苏两问（含图示题）",
+      "pageNumber": 73,
+      "sourceLabel": "原稿 PDF p.73（本册页脚 30）",
+      "ocrText": " \n30 \n \n笔记：\n【问1】根据上述信息，可以推出以下哪项？ \nA.丙是湖南人。 \n \n \n \nB.甲是浙江人。 \nC.丁考上了财经大学。  \n \nD.乙考上了农业大学。 \n \n【问2】如果考上医科大学的是湖南人，那么以下哪项为假？ \nA.甲考上了医科大学。  \n \nB.丁考上了财经大学。 \nC.丙不是浙江人。  \n \n \nD.丙不是湖南人。 \n \n【2025.江苏】在环太湖自行车比赛中，冲刺阶段排在前四位的是甲、乙、丙、\n丁四名选手（如图，圆圈表示选手），他们来自江苏、上海、浙江和安徽，所\n骑自行车颜色是蓝色、灰色、白色和黄色。已知： \n（1）江苏选手在选手丙的东南面； \n（2）上海选手在赛道的东部位置，他所骑自行\n车是蓝色的； \n（3）骑灰色自行车的选手不是排在第四位； \n（4）选手丁排在第三位，选手乙来自浙江； \n（5）安徽选手排在骑黄色自行车的选手之前，\n排在选手甲之后。 \n【问1】根据上述信息，可以推出以下哪项？ \nA.甲来自江苏，排第二位。 \nB.乙来自浙江，排第四位。 \nC.丙来自安徽，排第一位。 \nD.丁来自上海，排第三位。 \n \n【问2】如果丙所骑自行车是白色，则可以推出以下哪项？ \nA.选手甲所骑自行车不是蓝色的。  \n \nB.选手乙所骑自行车是灰色的。 \nC.安徽选手所骑自行车是黄色的。  \n \n终点 \n北 \n第1步：由①②可知，甲≠农业大学≠江苏人 \n第2步：由②③可知，丙≠江苏人 \n第3步：结合④丁=湖北人可知，只能是乙=江苏人。选D\n第1步：由问题1可知， \n乙=江苏人=农业大学\n第2步：丁=湖北人，医科大学=湖南人，丙=师范大学，丙=浙江人 \n第3步：甲=湖南人=医科大学，丁=湖北人=财经大学。选C\n白 \n安徽  丙\n江苏\n上海\n丁 灰\n乙 \n黄\n浙江\n甲 蓝\n",
+      "width": 2067,
+      "height": 2923
+    }
+  ]
+}

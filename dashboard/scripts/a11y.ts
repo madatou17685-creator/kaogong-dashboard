@@ -38,6 +38,8 @@ const ROUTES = [
   { path: "/tutorials/yanyu/yanyu-c3-p2", slug: "tutorials-yanyu-c3-p2" },
   { path: "/tutorials/yanyu/yanyu-c10-p2", slug: "tutorials-yanyu-c10-p2" },
   { path: "/tutorials/yanyu/yanyu-c12-p2", slug: "tutorials-yanyu-c12-p2" },
+  { path: "/tutorials/xingshi/xingshi-c2-p1", slug: "tutorials-xingshi-c2-p1" },
+  { path: "/tutorials/xingshi/xingshi-c2-p6", slug: "tutorials-xingshi-c2-p6" },
 ] as const;
 
 const THEMES = ["light", "dark"] as const;

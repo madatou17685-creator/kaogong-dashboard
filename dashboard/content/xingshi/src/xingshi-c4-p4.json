@@ -1,0 +1,511 @@
+{
+  "id": "xingshi-c4-p4",
+  "nodeId": "xingshi-xingshi-c4-p4",
+  "title": "综合练习",
+  "subtitle": "第 4 章 · 4.4 综合（原稿 pp.36–37）",
+  "accessLevel": "free",
+  "accessible": true,
+  "intro": [
+    {
+      "text": "最后一页把「推矛盾」放进完整题目：有时要假设两次，有时要用总数约束。先找会冲突的那条链，再补名额。"
+    }
+  ],
+  "sectionNav": {
+    "title": "本页导航",
+    "items": [
+      {
+        "id": "xingshi-c4-p4-nav-how",
+        "label": "两步",
+        "targetBlockId": "xingshi-c4-p4-b2"
+      },
+      {
+        "id": "xingshi-c4-p4-nav-q1",
+        "label": "2025 四川",
+        "targetBlockId": "xingshi-c4-p4-q01"
+      },
+      {
+        "id": "xingshi-c4-p4-nav-q2",
+        "label": "2017 山东",
+        "targetBlockId": "xingshi-c4-p4-q02"
+      },
+      {
+        "id": "xingshi-c4-p4-nav-q3",
+        "label": "2017 上海",
+        "targetBlockId": "xingshi-c4-p4-q03"
+      },
+      {
+        "id": "xingshi-c4-p4-nav-q4",
+        "label": "2022 四川",
+        "targetBlockId": "xingshi-c4-p4-q04"
+      },
+      {
+        "id": "xingshi-c4-p4-nav-q5",
+        "label": "2025 广东",
+        "targetBlockId": "xingshi-c4-p4-q05"
+      },
+      {
+        "id": "xingshi-c4-p4-nav-summary",
+        "label": "本章小结",
+        "targetBlockId": "xingshi-c4-p4-b8"
+      },
+      {
+        "id": "xingshi-c4-p4-nav-pdf",
+        "label": "原稿 pp.36–37",
+        "targetBlockId": "xingshi-c4-p4-pdf-01"
+      }
+    ]
+  },
+  "blocks": [
+    {
+      "id": "xingshi-c4-p4-b1",
+      "type": "section-heading",
+      "title": "4.4 综合练习",
+      "subtitle": "先假设，再补名额"
+    },
+    {
+      "id": "xingshi-c4-p4-b2",
+      "type": "prose",
+      "title": "两步",
+      "paragraphs": [
+        [
+          {
+            "text": "第一步：假设某个「不在 / 不是」成立，顺着条件推，看是否出现「同一人两组」「同一事两态」。"
+          }
+        ],
+        [
+          {
+            "text": "第二步：冲突出现 → 假设不成立 → 得到确定事实；再用总数（2–3 人 / 4 人优秀 / 选 3 人）补齐。"
+          }
+        ]
+      ]
+    },
+    {
+      "id": "xingshi-c4-p4-q01",
+      "type": "example-reveal",
+      "source": "2025 四川",
+      "title": "七位同学：谁选择留学",
+      "isRealQuestion": true,
+      "wrongNotebookEligible": false,
+      "stem": "某大学毕业班甲、乙、丙、丁、戊、己、庚7位同学对于未来的打算包括就业、考研、留学3种情况，每位同学只选择了其中一种，且每种情况都有上述7位同学中的2~3人选择。已知：（1）如果甲、丙两人中至少有一人选择就业或留学，则乙和戊选择考研；（2）如果乙、丁两人中至少有一人选择就业或考研，则己和庚选择留学；（3）如果戊、己两人中至少有一人选择考研或留学，则乙和丙选择就业。根据上述信息可以得出，选择留学的同学有：",
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "甲和乙。"
+            }
+          ],
+          "note": "乙留学，不是就业。",
+          "noteTone": "negative"
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "丙和戊。"
+            }
+          ],
+          "note": "丙考研、戊就业。",
+          "noteTone": "negative"
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "乙和丁。"
+            }
+          ],
+          "note": "假设乙、丁有就业/考研，会连锁推出乙同时就业和考研，矛盾；故两人都留学。",
+          "noteTone": "positive"
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "丁和庚。"
+            }
+          ],
+          "note": "庚的工作 / 考研 / 留学不确定，但丁已确定。",
+          "noteTone": "negative"
+        }
+      ],
+      "answer": "C",
+      "answerVerified": true,
+      "answerSource": "highlight+logic",
+      "analysis": [
+        [
+          {
+            "text": "翻译：①甲或丙在就业/留学 → 乙、戊考研；②乙或丁在就业/考研 → 己、庚留学；③戊或己在考研/留学 → 乙、丙就业。"
+          }
+        ],
+        [
+          {
+            "text": "假设②前件真：己、庚留学 → ③前件真 → 乙、丙就业 → ①前件真（丙就业）→ 乙考研，与乙就业矛盾。所以②前件假：乙、丁都不在就业/考研，只能留学。"
+          }
+        ],
+        [
+          {
+            "text": "乙留学 → ①后件假 → 甲、丙都不在就业/留学 → 甲、丙考研。C。"
+          }
+        ]
+      ],
+      "showAnalysisToggle": true,
+      "defaultShowAnalysis": false
+    },
+    {
+      "id": "xingshi-c4-p4-q02",
+      "type": "example-reveal",
+      "source": "2017 山东",
+      "title": "教工好声音：谁没获奖",
+      "isRealQuestion": true,
+      "wrongNotebookEligible": false,
+      "stem": "学校工会举办“教工好声音”歌唱比赛，赛后参赛者们预测比赛结果。张老师说：“如果我能获奖，那么李老师也能获奖。”李老师说：“如果我能获奖，那么刘老师也能获奖。”刘老师说：“如果田老师没获奖，那么我也不能获奖。”比赛结果公布后发现，上述3位老师说的都对，并且上述四位老师中有三位获奖。由此可以推出没有获奖的是：",
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "张老师。"
+            }
+          ],
+          "note": "若张获奖 → 李 → 刘 → 田，四人全获奖，与「三位获奖」矛盾。",
+          "noteTone": "positive"
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "李老师。"
+            }
+          ],
+          "note": "张获奖时李也获奖。",
+          "noteTone": "negative"
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "刘老师。"
+            }
+          ],
+          "note": "刘必须与李、田一致。",
+          "noteTone": "negative"
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "田老师。"
+            }
+          ],
+          "note": "刘获奖则田获奖。",
+          "noteTone": "negative"
+        }
+      ],
+      "answer": "A",
+      "answerVerified": true,
+      "answerSource": "highlight+logic",
+      "analysis": [
+        [
+          {
+            "text": "翻译：张→李；李→刘；刘说「非田→非刘」= 刘→田。串起来：张→李→刘→田。"
+          }
+        ],
+        [
+          {
+            "text": "若张获奖，则四人全获奖，与「三位获奖」矛盾；所以张不能获奖。"
+          }
+        ],
+        [
+          {
+            "text": "A。"
+          }
+        ]
+      ],
+      "showAnalysisToggle": true,
+      "defaultShowAnalysis": false
+    },
+    {
+      "id": "xingshi-c4-p4-q03",
+      "type": "example-reveal",
+      "source": "2017 上海",
+      "title": "选派三人：谁一定去",
+      "isRealQuestion": true,
+      "wrongNotebookEligible": false,
+      "stem": "某单位经过考察，从张、王、李、赵、陈5名工作人员中选派3人前往西部某地进行挂职锻炼。选派需要考虑如下情况：（1）张和王至多选派一人；（2）李和赵至少要选派一人；（3）如果不选派张，那么也不能选派赵；（4）如果选派李，那么也要选派王。根据以上信息，可以得出以下哪项？",
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "一定选派王。"
+            }
+          ],
+          "note": "选张时王就不选，A 不成立。",
+          "noteTone": "negative"
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "一定选派李。"
+            }
+          ],
+          "note": "选张、赵、陈时李不选，B 不成立。",
+          "noteTone": "negative"
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "一定选派赵。"
+            }
+          ],
+          "note": "同上。",
+          "noteTone": "negative"
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "一定选派陈。"
+            }
+          ],
+          "note": "两种可行组合（张赵陈 / 李王陈）都含陈。",
+          "noteTone": "positive"
+        }
+      ],
+      "answer": "D",
+      "answerVerified": true,
+      "answerSource": "highlight+logic",
+      "analysis": [
+        [
+          {
+            "text": "（1）张、王至多一人；（2）李、赵至少一人；（3）非张→非赵；（4）李→王。"
+          }
+        ],
+        [
+          {
+            "text": "若选张：则王不选、赵选（否则（2）无解），第三人只能是陈 → 张、赵、陈。"
+          }
+        ],
+        [
+          {
+            "text": "若不选张：则赵不选 → 李选 → 王选，第三人只能是陈 → 李、王、陈。"
+          }
+        ],
+        [
+          {
+            "text": "两种组合都选陈，D。"
+          }
+        ]
+      ],
+      "showAnalysisToggle": true,
+      "defaultShowAnalysis": false
+    },
+    {
+      "id": "xingshi-c4-p4-q04",
+      "type": "example-reveal",
+      "source": "2022 四川",
+      "title": "年终考评：四人优秀",
+      "isRealQuestion": true,
+      "wrongNotebookEligible": false,
+      "stem": "在年终考评中，黄某带领的团队7人中有4人被评为优秀，已知：（1）黄、丁、陈3人中有2人是优秀；（2）李、杨、肖、贾4人中有2人是优秀；（3）如果杨、贾两人中有人被评为优秀的，则陈也是优秀。根据以上陈述，可以得出以下哪项？",
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "陈、肖中至少有1人被评为优秀。"
+            }
+          ],
+          "note": "若杨贾都优秀 → 陈优秀；若都不优秀 → 李、肖优秀。两种都有陈或肖。",
+          "noteTone": "positive"
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "黄、李中至少有1人被评为优秀。"
+            }
+          ],
+          "note": "杨、贾、肖、陈优秀时黄、李都可为零。",
+          "noteTone": "negative"
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "丁、肖中至少有1人被评为优秀。"
+            }
+          ],
+          "note": "同样可能两人都不优秀。",
+          "noteTone": "negative"
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "丁、李中至少有1人被评为优秀。"
+            }
+          ],
+          "note": "同样不必然。",
+          "noteTone": "negative"
+        }
+      ],
+      "answer": "A",
+      "answerVerified": true,
+      "answerSource": "highlight+logic",
+      "analysis": [
+        [
+          {
+            "text": "若杨或贾优秀 → 陈优秀，A 成立。"
+          }
+        ],
+        [
+          {
+            "text": "若杨、贾都不优秀 → 李、肖两人必须优秀（第二组 2 人），A 也成立（肖）。"
+          }
+        ],
+        [
+          {
+            "text": "所以无论哪种情况，陈、肖至少一人优秀，A。B、C、D 都可以构造反例。"
+          }
+        ]
+      ],
+      "showAnalysisToggle": true,
+      "defaultShowAnalysis": false
+    },
+    {
+      "id": "xingshi-c4-p4-q05",
+      "type": "example-reveal",
+      "source": "2025 广东",
+      "title": "推选实习生：四个选项找必然",
+      "isRealQuestion": true,
+      "wrongNotebookEligible": false,
+      "stem": "研究所计划从7名在读研究生中，推选2名男生、2名女生到企业实习。已知：（1）赵、钱、孙是男生；（2）李、刘、王、吴是女生；（3）如果推选刘、吴其中一人，那么孙也会被推选。根据上述陈述，可以得知（）。",
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "赵、李中至少有1人被推选。"
+            }
+          ],
+          "note": "可以选孙、钱 + 李、王，赵不选。",
+          "noteTone": "negative"
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "孙、王中至少有1人被推选。"
+            }
+          ],
+          "note": "若孙不选 → 刘、吴都不选 → 女生只剩王；若王也不选，女生凑不满 2 人。",
+          "noteTone": "positive"
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "钱、王中至少有1人被推选。"
+            }
+          ],
+          "note": "可以选孙、赵 + 李、刘（孙在），钱不选。",
+          "noteTone": "negative"
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "孙、刘中至少有1人被推选。"
+            }
+          ],
+          "note": "可以选赵、钱 + 李、王，两人都不选。",
+          "noteTone": "negative"
+        }
+      ],
+      "answer": "B",
+      "answerVerified": true,
+      "answerSource": "highlight+logic",
+      "analysis": [
+        [
+          {
+            "text": "假设孙、王都不选：孙不选 → 刘、吴都不选；女生只剩李一人，凑不齐 2 名女生，矛盾。"
+          }
+        ],
+        [
+          {
+            "text": "所以孙、王至少一人被推选，B。"
+          }
+        ],
+        [
+          {
+            "text": "A、C、D 都能构造满足条件但不含两者的组合。"
+          }
+        ]
+      ],
+      "showAnalysisToggle": true,
+      "defaultShowAnalysis": false
+    },
+    {
+      "id": "xingshi-c4-p4-b8",
+      "type": "key-point",
+      "title": "第 4 章小结",
+      "revealVariant": "list",
+      "points": [
+        {
+          "content": [
+            {
+              "text": "推矛盾 = 假设前件为真 → 推出与题干冲突 → 前件不成立 → 非前件。"
+            }
+          ]
+        },
+        {
+          "content": [
+            {
+              "text": "两条路都指向同一结论时，结论就是隐藏的事实真（殊途同归）。"
+            }
+          ]
+        },
+        {
+          "content": [
+            {
+              "text": "名额题：假设「不在」推出两组冲突，再用总数补齐。"
+            }
+          ]
+        },
+        {
+          "content": [
+            {
+              "text": "推出的是「某个事实不成立」，不是「条件句为假」。"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "xingshi-c4-p4-pdf-01",
+      "type": "pdf-page",
+      "src": "assets/fca538c947bd9d3d6b200c7914291e9b0a21c9f47be7433be188f97b2c0e3009.jpg",
+      "alt": "原稿 p.36：2025 四川、2017 山东",
+      "pageNumber": 36,
+      "sourceLabel": "原稿 PDF p.36（本册页脚 8）",
+      "ocrText": " \n8 \n \n笔记：\n【2025.四川】某大学毕业班甲、乙、丙、丁、戊、己、庚7 位同学对于未来\n的打算包括就业、考研、留学3 种情况，每位同学只选择了其中一种，且每\n种情况都有上述7 位同学中的2~3 人选择。已知： \n（1）如果甲、丙两人中至少有一人选择就业或留学，则乙和戊选择考研； \n（2）如果乙、丁两人中至少有一人选择就业或考研，则己和庚选择留学； \n（3）如果戊、己两人中至少有一人选择考研或留学，则乙和丙选择就业。 \n根据上述信息可以得出，选择留学的同学有： \nA.甲和乙。 \nB.丙和戊。 \nC.乙和丁。 \nD.丁和庚。 \n \n4.3 推矛盾与两难推理（入选名额） \n【2017.山东】学校工会举办“教工好声音”歌唱比赛，赛后参赛者们预测比\n赛结果。 \n张老师说：“如果我能获奖，那么李老师也能获奖。” \n李老师说：“如果我能获奖，那么刘老师也能获奖。” \n刘老师说：“如果田老师没获奖，那么我也不能获奖。” \n比赛结果公布后发现，上述3 位老师说的都对，并且上述四位老师中有三位\n获奖。 \n由此可以推出没有获奖的是： \nA.张老师。 \nB.李老师。 \nC.刘老师。 \nD.田老师。 \n \n【2017.上海】某单位经过考察，从张、王、李、赵、陈5 名工作人员中选派\n串联②③可得： \n④乙 or 丁=就业 or 考研 → 己=庚=留学 → 乙=丙=就业 \n串联①④可得： \n乙 or\n 丁=就业 or\n 考研 → 己=庚=留学 → 乙=丙=就业 → 乙=戊=考研 \n串联后乙产生矛盾，所以乙 and 丁=留学（≠就业≠考研），选C。\n既不就业，也不考研=留学\n①甲 or 丙=就业 or 留学 → 乙=戊=考研 \n②乙 or 丁=就业 or 考研 → 己=庚=留学 \n③戊 or 己=考验 or 留学 → 乙=丙=就业\n4选3获奖，若都入选就产生矛盾\n①张 → 李 \n②李 → 刘 \n③非田 → 非刘；刘 → 田\n串联①②③可得：张 → 李 → 刘 → 田 \n若张入选，则4人都入选，与题干选3人产生矛盾，\n所以张不能入选，选A。\n",
+      "width": 2067,
+      "height": 2923
+    },
+    {
+      "id": "xingshi-c4-p4-pdf-02",
+      "type": "pdf-page",
+      "src": "assets/48386bd5ffc211895de8c73f3985d807030153e7bd44dfb6fdb24db14e723f20.jpg",
+      "alt": "原稿 p.37：2017 上海、2022 四川、2025 广东",
+      "pageNumber": 37,
+      "sourceLabel": "原稿 PDF p.37（本册页脚 9）",
+      "ocrText": " \n9 \n \n笔记：\n3 人前往西部某地进行挂职锻炼。选派需要考虑如下情况： \n（1）张和王至多选派一人； \n（2）李和赵至少要选派一人； \n（3）如果不选派张，那么也不能选派赵； \n（4）如果选派李，那么也要选派王。 \n根据以上信息，可以得出以下哪项？ \nA.一定选派王。 \nB.一定选派李。 \nC.一定选派赵。 \nD.一定选派陈。 \n \n【2022.四川】在年终考评中，黄某带领的团队7 人中有4 人被评为优秀，已\n知： \n（1）黄、丁、陈3 人中有2 人是优秀； \n（2）李、杨、肖、贾4 人中有2 人是优秀； \n（3）如果杨、贾两人中有人被评为优秀的，则陈也是优秀。 \n根据以上陈述，可以得出以下哪项？ \nA.陈、肖中至少有1 人被评为优秀。 \nB.黄、李中至少有1 人被评为优秀。 \nC.丁、肖中至少有1 人被评为优秀。 \nD.丁、李中至少有1 人被评为优秀。 \n \n【2025.广东】研究所计划从7 名在读研究生中，推选2 名男生、2 名女生到\n企业实习。已知： \n（1）赵、钱、孙是男生； \n（2）李、刘、王、吴是女生； \n（3）如果推选刘、吴其中一人，那么孙也会被推选。 \n根据上述陈述，可以得知（    ）。 \n①非张 or 非王 \n②李 or 赵 \n          ③非张 → 非赵 \n      ④李 → 王；非王 → 非李\n情况1：非王 \n非王 → 非李 → 张、赵、陈 \n情况2：王 \n王 → 非张 → 非赵 → 、陈、李 \n不论王是否入选，陈都入选，所以陈一定入选，选D。\n①黄、丁、陈，3选2 \n②李、杨、肖、贾，4选2 \n③杨 or 贾 → 陈\n情况1：非陈 \n非陈 → 非杨 and 非贾    入选：黄、丁、李、肖 \n情况2：陈 \n陈 → ？     \n所以至少是陈和黄、丁、李、肖中的一个会入选，选A\n①赵、钱、孙，3选2 \n②李、刘、王、吴，4选2 \n③刘 or 吴 → 孙\n",
+      "width": 2067,
+      "height": 2923
+    }
+  ]
+}

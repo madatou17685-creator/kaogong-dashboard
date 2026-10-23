@@ -1,5 +1,6 @@
 import Link from "next/link";
 import type { RawCtaPanelBlock } from "@kg/tutorial";
+import { tutorialBasePath } from "@kg/tutorial/asset-url";
 import { BlockHeading } from "@/components/tutorial/blocks/heading";
 import { Figure } from "@/components/tutorial/figure";
 import { RichParagraphs } from "@/components/tutorial/rich-text";
@@ -11,8 +12,7 @@ export function CtaPanelBlock({
   block: RawCtaPanelBlock;
   tutorialKey?: string;
 }) {
-  const basePath =
-    tutorialKey === "yanyu" ? "/tutorials/yanyu" : "/tutorials/ziliaofenxi";
+  const basePath = tutorialBasePath(tutorialKey);
   return (
     <section className="rounded-card border border-line bg-surface p-4">
       {block.title ? <BlockHeading>{block.title}</BlockHeading> : null}

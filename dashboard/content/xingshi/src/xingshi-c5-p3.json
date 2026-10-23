@@ -1,0 +1,504 @@
+{
+  "id": "xingshi-c5-p3",
+  "nodeId": "xingshi-xingshi-c5-p3",
+  "title": "综合练习",
+  "subtitle": "第 5 章 · 5.3 综合（原稿 pp.42–43）",
+  "accessLevel": "free",
+  "accessible": true,
+  "intro": [
+    {
+      "text": "最后一页综合「不可能」「可能是正确的」「可能为真」。先逐项检验是否前真后假，剩下的就是可能。"
+    }
+  ],
+  "sectionNav": {
+    "title": "本页导航",
+    "items": [
+      {
+        "id": "xingshi-c5-p3-nav-how",
+        "label": "排除法",
+        "targetBlockId": "xingshi-c5-p3-b2"
+      },
+      {
+        "id": "xingshi-c5-p3-nav-q1",
+        "label": "2019 广东",
+        "targetBlockId": "xingshi-c5-p3-q01"
+      },
+      {
+        "id": "xingshi-c5-p3-nav-q2",
+        "label": "2016 国考",
+        "targetBlockId": "xingshi-c5-p3-q02"
+      },
+      {
+        "id": "xingshi-c5-p3-nav-q3",
+        "label": "2020 上海",
+        "targetBlockId": "xingshi-c5-p3-q03"
+      },
+      {
+        "id": "xingshi-c5-p3-nav-q4",
+        "label": "2022 广东",
+        "targetBlockId": "xingshi-c5-p3-q04"
+      },
+      {
+        "id": "xingshi-c5-p3-nav-q5",
+        "label": "2017 北京",
+        "targetBlockId": "xingshi-c5-p3-q05"
+      },
+      {
+        "id": "xingshi-c5-p3-nav-summary",
+        "label": "本章小结",
+        "targetBlockId": "xingshi-c5-p3-b8"
+      },
+      {
+        "id": "xingshi-c5-p3-nav-pdf",
+        "label": "原稿 pp.42–43",
+        "targetBlockId": "xingshi-c5-p3-pdf-01"
+      }
+    ]
+  },
+  "blocks": [
+    {
+      "id": "xingshi-c5-p3-b1",
+      "type": "section-heading",
+      "title": "5.3 综合练习",
+      "subtitle": "逐项排除，剩下的那个就是「可能」"
+    },
+    {
+      "id": "xingshi-c5-p3-b2",
+      "type": "prose",
+      "title": "排除法",
+      "paragraphs": [
+        [
+          {
+            "text": "「可能是正确的」= 找一个不与题干冲突的组合。"
+          }
+        ],
+        [
+          {
+            "text": "「不可能发生」= 找一个让某条箭头前真后假的组合。"
+          }
+        ],
+        [
+          {
+            "text": "先把每个选项代入题干，标出冲突的那一条，再选。"
+          }
+        ]
+      ]
+    },
+    {
+      "id": "xingshi-c5-p3-q01",
+      "type": "example-reveal",
+      "source": "2019 广东",
+      "title": "会展产业：哪项不可能",
+      "isRealQuestion": true,
+      "wrongNotebookEligible": false,
+      "stem": "一座城市要想发展好会展产业，就需要“筑巢引凤”——先具备软硬件基础，再吸引会展活动。拥有完备的会展设施和理想的交通条件，只是说明一座城市具备了发展会展产业的硬件基础，要想吸引足够数量的高质量会展活动，还需要提高公共服务水平、构建良好的营商环境，从而加强软实力的建设。如果上述表述为真，则以下情况中不可能发生的是（）。",
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "甲市具备了发展会展产业的硬件基础，却发展不好会展产业。"
+            }
+          ],
+          "note": "有硬件不等于能发展好，可能。",
+          "noteTone": "negative"
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "乙市大力提升公共服务水平，吸引了足够数量的高质量会展活动。"
+            }
+          ],
+          "note": "可能。",
+          "noteTone": "negative"
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "丙市的会展产业非常发达，但市政设施老化的问题日渐突出。"
+            }
+          ],
+          "note": "「发达」与「设施老化」可以并存。",
+          "noteTone": "neutral"
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "丁市会展设施完备、交通条件理想，但未具备发展会展产业的硬件基础。"
+            }
+          ],
+          "note": "设施完备、交通理想就是硬件基础，直接矛盾。",
+          "noteTone": "positive"
+        }
+      ],
+      "answer": "D",
+      "answerVerified": true,
+      "answerSource": "highlight+logic",
+      "analysis": [
+        [
+          {
+            "text": "题干：发展好会展 → 软硬件基础；设施完备 + 交通理想 = 硬件基础。"
+          }
+        ],
+        [
+          {
+            "text": "D 说设施完备、交通理想却没有硬件基础，自相矛盾，不可能。"
+          }
+        ],
+        [
+          {
+            "text": "A、B、C 都能与题干共存。"
+          }
+        ]
+      ],
+      "showAnalysisToggle": true,
+      "defaultShowAnalysis": false
+    },
+    {
+      "id": "xingshi-c5-p3-q02",
+      "type": "example-reveal",
+      "source": "2016 国考",
+      "title": "周末出游：哪种组合可能",
+      "isRealQuestion": true,
+      "wrongNotebookEligible": false,
+      "stem": "甲、乙、丙、丁四人商量周末出游。甲说：乙去，我就肯定去；乙说：丙去我就不去；丙说：无论丁去不去，我都去；丁说：甲乙中至少有一人去，我就去。以下哪项推论可能是正确的？",
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "乙、丙两个人去了。"
+            }
+          ],
+          "note": "丙去 → 乙不去，矛盾。",
+          "noteTone": "negative"
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "甲一个人去了。"
+            }
+          ],
+          "note": "丙一定去，B 不可能。",
+          "noteTone": "negative"
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "甲、丙、丁三个人去了。"
+            }
+          ],
+          "note": "丙去、乙不去；甲去；丁因甲去而去，兼容。",
+          "noteTone": "positive"
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "四个人都去了。"
+            }
+          ],
+          "note": "乙与丙冲突。",
+          "noteTone": "negative"
+        }
+      ],
+      "answer": "C",
+      "answerVerified": true,
+      "answerSource": "highlight+logic",
+      "analysis": [
+        [
+          {
+            "text": "翻译：乙→甲；丙→非乙；丙必去；甲或乙→丁。"
+          }
+        ],
+        [
+          {
+            "text": "丙必去 → 乙不去；乙不去使「乙→甲」自动成立；甲去 → 丁去。"
+          }
+        ],
+        [
+          {
+            "text": "甲、丙、丁去、乙不去，C 可能成立。"
+          }
+        ]
+      ],
+      "showAnalysisToggle": true,
+      "defaultShowAnalysis": false
+    },
+    {
+      "id": "xingshi-c5-p3-q03",
+      "type": "example-reveal",
+      "source": "2020 上海",
+      "title": "干部选拔：哪项可能为真",
+      "isRealQuestion": true,
+      "wrongNotebookEligible": false,
+      "stem": "在干部选拔中，甲、乙、丙、丁4人脱颖而出。进一步考察，4人中2人拟任正科级，2人拟任副科级。已知：（1）若甲或乙之一任正科级，则丁任正科级；（2）若甲或乙之一任副科级，则丙任副科级；（3）如果丁任正科级，则丙也任正科级。根据以上信息，则下列哪项可能为真？",
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "甲、乙均任正科级。"
+            }
+          ],
+          "note": "甲乙都是正科：条件（1）（2）前件都不成立，丙、丁都是副科，与（3）不冲突。",
+          "noteTone": "positive"
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "乙、丙均任正科级。"
+            }
+          ],
+          "note": "甲乙之一有副科（甲），（2）→ 丙副科，矛盾。",
+          "noteTone": "negative"
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "甲、丙均任正科级。"
+            }
+          ],
+          "note": "乙是副科 →（2）丙副科，矛盾。",
+          "noteTone": "negative"
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "乙、丁均任正科级。"
+            }
+          ],
+          "note": "甲为副科 →（2）丙副科，矛盾。",
+          "noteTone": "negative"
+        }
+      ],
+      "answer": "A",
+      "answerVerified": true,
+      "answerSource": "highlight+logic",
+      "analysis": [
+        [
+          {
+            "text": "「甲或乙之一」按「恰好一人」理解。"
+          }
+        ],
+        [
+          {
+            "text": "A：甲、乙都正科 →（1）（2）前件都不成立，丙、丁都副科，满足 2 正 2 副。"
+          }
+        ],
+        [
+          {
+            "text": "B、C、D 都会让甲或乙之一为副科，从而推出丙副科，与「丙正科」冲突。"
+          }
+        ]
+      ],
+      "showAnalysisToggle": true,
+      "defaultShowAnalysis": false
+    },
+    {
+      "id": "xingshi-c5-p3-q04",
+      "type": "example-reveal",
+      "source": "2022 广东",
+      "title": "青年教师小组：哪组人满足条件",
+      "isRealQuestion": true,
+      "wrongNotebookEligible": false,
+      "stem": "某青年教师学习小组需由2位七年级和1位八年级的教师组成，并且教师教授的科目各不相同。七年级的候选人有：语文老师甲，数学老师乙，英语老师丙；八年级的候选人有：数学老师丁，历史老师戊，语文老师己。则以下人选组合能够满足条件的是（）。",
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "甲，己，戊。"
+            }
+          ],
+          "note": "甲、己都是语文，科目重复。",
+          "noteTone": "negative"
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "甲，乙，己。"
+            }
+          ],
+          "note": "甲、己都是语文。",
+          "noteTone": "negative"
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "乙，丙，戊。"
+            }
+          ],
+          "note": "乙数学、丙英语、戊历史；两位七年级（乙丙）+ 一位八年级（戊）。",
+          "noteTone": "positive"
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "乙，丙，丁。"
+            }
+          ],
+          "note": "乙、丁都是数学。",
+          "noteTone": "negative"
+        }
+      ],
+      "answer": "C",
+      "answerVerified": true,
+      "answerSource": "highlight+logic",
+      "analysis": [
+        [
+          {
+            "text": "条件：2 位七年级 + 1 位八年级，且三科各不相同。"
+          }
+        ],
+        [
+          {
+            "text": "A、B 语文重复；D 数学重复；C（乙数学、丙英语、戊历史）满足人数与科目要求。"
+          }
+        ],
+        [
+          {
+            "text": "C。"
+          }
+        ]
+      ],
+      "showAnalysisToggle": true,
+      "defaultShowAnalysis": false
+    },
+    {
+      "id": "xingshi-c5-p3-q05",
+      "type": "example-reveal",
+      "source": "2017 北京",
+      "title": "最后三个节目：可能次序",
+      "isRealQuestion": true,
+      "wrongNotebookEligible": false,
+      "stem": "张导演在为联欢会的最后三个节目进行排序，相邻的节目不能属于同一种类。张导演要从三个小品节目、三个歌曲节目、三个舞蹈节目中进行选择。要排好最后这三个节目，还要满足如下条件：（1）如第一个节目是小品，则第二个节目是舞蹈；（2）如第二个节目是歌曲，则第一个节目是舞蹈；（3）如第三个节目是小品或者舞蹈，则第二个节目是歌曲。请问以下哪项是节目安排的可能次序？",
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "节目一：小品；节目二：舞蹈；节目三：舞蹈。"
+            }
+          ],
+          "note": "二、三相邻同类，违反「相邻不同类」。",
+          "noteTone": "negative"
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "节目一：小品；节目二：歌曲；节目三：舞蹈。"
+            }
+          ],
+          "note": "（1）要求第二个是舞蹈，冲突。",
+          "noteTone": "negative"
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "节目一：歌曲；节目二：小品；节目三：舞蹈。"
+            }
+          ],
+          "note": "（3）第三个是舞蹈 → 第二个应为歌曲，冲突。",
+          "noteTone": "negative"
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "节目一：舞蹈；节目二：小品；节目三：歌曲。"
+            }
+          ],
+          "note": "相邻不同类；三条条件的前件都不成立，全部通过。",
+          "noteTone": "positive"
+        }
+      ],
+      "answer": "D",
+      "answerVerified": true,
+      "answerSource": "highlight+logic",
+      "analysis": [
+        [
+          {
+            "text": "逐条验证：A 相邻同类；B 违反（1）；C 违反（3）。"
+          }
+        ],
+        [
+          {
+            "text": "D：舞、小、歌，相邻不同类；（1）前件假；（2）前件假；（3）第三个是歌曲，前件假。"
+          }
+        ],
+        [
+          {
+            "text": "D 是唯一可能的次序。"
+          }
+        ]
+      ],
+      "showAnalysisToggle": true,
+      "defaultShowAnalysis": false
+    },
+    {
+      "id": "xingshi-c5-p3-b8",
+      "type": "key-point",
+      "title": "第 5 章小结",
+      "revealVariant": "list",
+      "points": [
+        {
+          "content": [
+            {
+              "text": "A→B 为假 = A 真且 B 假；「或」要全部为假，「且」只需一个为假。"
+            }
+          ]
+        },
+        {
+          "content": [
+            {
+              "text": "问「不可能 / 一定为假」：找前真后假；问「可能」：排除前真后假。"
+            }
+          ]
+        },
+        {
+          "content": [
+            {
+              "text": "复合条件（或 / 且）要逐项拆开判断，别整体肯定或否定。"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "xingshi-c5-p3-pdf-01",
+      "type": "pdf-page",
+      "src": "assets/19bb77c35c57f82096e9015efbe5a31974679249b93725b75a9ca06959051db8.jpg",
+      "alt": "原稿 p.42：2019 广东、2016 国考、2020 上海",
+      "pageNumber": 42,
+      "sourceLabel": "原稿 PDF p.42（本册页脚 14）",
+      "ocrText": " \n14 \n \n笔记：\n【2019.广东】一座城市要想发展好会展产业，就需要“筑巢引凤”——先具\n备软硬件基础，再吸引会展活动。拥有完备的会展设施和理想的交通条件，\n只是说明一座城市具备了发展会展产业的硬件基础，要想吸引足够数量的高\n质量会展活动，还需要提高公共服务水平、构建良好的营商环境，从而加强\n软实力的建设。 \n如果上述表述为真，则以下情况中不可能发生的是（    ）。 \nA.甲市具备了发展会展产业的硬件基础，却发展不好会展产业。 \nB.乙市大力提升公共服务水平，吸引了足够数量的高质量会展活动。 \nC.丙市的会展产业非常发达，但市政设施老化的问题日渐突出。 \nD.丁市会展设施完备、交通条件理想，但未具备发展会展产业的硬件基础。 \n \n5.2 问可能真（不矛盾）的选项 \n【2016.国考】甲、乙、丙、丁四人商量周末出游。 \n甲说：乙去，我就肯定去； \n乙说：丙去我就不去； \n丙说：无论丁去不去，我都去； \n丁说：甲乙中至少有一人去，我就去。 \n以下哪项推论可能是正确的？ \nA.乙、丙两个人去了。 \nB.甲一个人去了。 \nC.甲、丙、丁三个人去了。 \nD.四个人都去了。 \n \n【2020.上海】在干部选拔中，甲、乙、丙、丁4 人脱颖而出。进一步考察，\n4 人中2 人拟任正科级，2 人拟任副科级。已知： \n（1）若甲或乙之一任正科级，则丁任正科级； \n（2）若甲或乙之一任副科级，则丙任副科级； \n①完备的会展设施和理想的交通条件 → 具备了发展会展产业的硬件基础 \n②高质量会展活动 → 提高公共服务水平，构建良好的营商环境 → 加强软实力建设\n逻辑串行 \n  肯后无结论 \n逻辑串行 \n         前真后假\n                       与题干条件矛盾的情况： \n①甲：乙 → 甲           甲不去，乙去 \n②乙：丙 → 非乙         乙、丙都去 \n③丙：丙去                丙不去 \n④丁：甲 or 乙 → 丁     (甲 or 乙) and 非丁\nA与①②都矛盾 \nB与③④矛盾 \nC都不矛盾 \nD与②矛盾\n",
+      "width": 2067,
+      "height": 2923
+    },
+    {
+      "id": "xingshi-c5-p3-pdf-02",
+      "type": "pdf-page",
+      "src": "assets/05868ddf343a1199520787a8dda1818d5dd8e595ed967b9c10e1d4f635348d48.jpg",
+      "alt": "原稿 p.43：2022 广东、2017 北京",
+      "pageNumber": 43,
+      "sourceLabel": "原稿 PDF p.43（本册页脚 15）",
+      "ocrText": " \n15 \n \n笔记：\n（3）如果丁任正科级，则丙也任正科级。 \n根据以上信息，则下列哪项可能为真？ \nA.甲、乙均任正科级。 \nB.乙、丙均任正科级。 \nC.甲、丙均任正科级。 \nD.乙、丁均任正科级。 \n \n【2022.广东】某青年教师学习小组需由2 位七年级和1 位八年级的教师组\n成，并且教师教授的科目各不相同。 \n七年级的候选人有：语文老师甲，数学老师乙，英语老师丙； \n八年级的候选人有：数学老师丁，历史老师戊，语文老师己。 \n则以下人选组合能够满足条件的是（    ）。 \nA.甲，己，戊。 \nB.甲，乙，己。 \nC.乙，丙，戊。 \nD.乙，丙，丁。 \n \n【2017.北京】张导演在为联欢会的最后三个节目进行排序，相邻的节目不能\n属于同一种类。张导演要从三个小品节目、三个歌曲节目、三个舞蹈节目中\n进行选择。要排好最后这三个节目，还要满足如下条件： \n（1）如第一个节目是小品，则第二个节目是舞蹈； \n（2）如第二个节目是歌曲，则第一个节目是舞蹈； \n（3）如第三个节目是小品或者舞蹈，则第二个节目是歌曲。 \n请问以下哪项是节目安排的可能次序？ \nA.节目一：小品；节目二：舞蹈；节目三：舞蹈。 \nB.节目一：小品；节目二：歌曲；节目三：舞蹈。 \nC.节目一：歌曲；节目二：小品；节目三：舞蹈。 \nD.节目一：舞蹈；节目二：小品；节目三：歌曲。 \n \n与条件不矛盾的\n己、戊都是八年级，八年级只要一个 \n甲、己都是语文，科目需要各不相同 \n乙、丁都是数学，科目需要各不相同\n代入\n不可能的情况： \n①=小品，②=非舞蹈 \n②=歌曲，①=非舞蹈 \n③=小品 or舞蹈，②=非歌曲\n与条件③矛盾 \n与条件①②矛盾 \n与条件③矛盾\n串联（1）（3）可得： \n甲、乙恰好一个正科级 → 丁=正科 → 丙=正科 \n串联可得：三个正科，与题干矛盾，所以前件为假： \n情况①：甲=乙=正科；情况②：甲=乙=副科    选A\n与条件（1）矛盾 \n与条件（1）矛盾 \n与条件（3）矛盾\n",
+      "width": 2067,
+      "height": 2923
+    }
+  ]
+}

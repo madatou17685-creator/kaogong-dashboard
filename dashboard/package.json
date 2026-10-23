@@ -27,12 +27,14 @@
     "backup": "node --experimental-strip-types scripts/backup.ts",
     "restore": "node --experimental-strip-types scripts/restore.ts",
     "tutorial:import": "node --experimental-strip-types scripts/import-ziliaofenxi.ts",
-    "tutorial:audit": "node --experimental-strip-types scripts/audit-yanyu.ts",
+    "tutorial:audit": "node --experimental-strip-types scripts/tutorial-audit.ts",
     "tutorial:render": "node --experimental-strip-types scripts/render-yanyu.ts",
     "crawl:tutorial": "node --experimental-strip-types scripts/crawl-yanyu.ts",
-    "tutorial:build": "node --experimental-strip-types scripts/build-yanyu.ts",
+    "tutorial:build": "node --experimental-strip-types scripts/tutorial-build.ts",
     "tutorial:verify": "node --experimental-strip-types scripts/verify-tutorial.ts",
     "a11y": "node --experimental-strip-types scripts/a11y.ts",
-    "a11y:shots": "node --experimental-strip-types scripts/a11y-shots.ts"
+    "a11y:shots": "node --experimental-strip-types scripts/a11y-shots.ts",
+    "tutorial:audit:xingshi": "node --experimental-strip-types scripts/audit-xingshi.ts",
+    "tutorial:build:xingshi": "node --experimental-strip-types scripts/build-xingshi.ts"
   }
 }

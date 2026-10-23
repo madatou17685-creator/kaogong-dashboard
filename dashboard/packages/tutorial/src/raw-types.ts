@@ -274,7 +274,10 @@ export interface RawPdfPageBlock extends RawBlockBase {
   title?: string;
   src: string;
   alt: string;
-  /** 印刷页码（正整数） */
+  /**
+   * 原稿页码（正整数，教程内唯一）。
+   * 言语/资料分析用页脚印刷页码；形式逻辑用 PDF 顺序页 1–80（页脚按分册重排，会重复）。
+   */
   pageNumber: number;
   sourceLabel?: string;
   caption?: string | RawRichParagraph;

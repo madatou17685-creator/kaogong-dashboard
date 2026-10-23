@@ -12,7 +12,13 @@ export const ASSET_ROUTE_BASE = "/tutorials/ziliaofenxi/assets";
 const TUTORIAL_BASE_PATHS: Record<string, string> = {
   ziliaofenxi: "/tutorials/ziliaofenxi",
   yanyu: "/tutorials/yanyu",
+  xingshi: "/tutorials/xingshi",
 };
+
+/** 教程 key → 路由前缀（客户端组件可安全调用，不引入 registry 的 node:path） */
+export function tutorialBasePath(tutorialKey: string): string {
+  return TUTORIAL_BASE_PATHS[tutorialKey] ?? `/tutorials/${tutorialKey}`;
+}
 
 /** `assets/{sha}.{ext}` → `/tutorials/{key}/assets/{sha}.{ext}` */
 export function toAssetUrl(
@@ -20,7 +26,5 @@ export function toAssetUrl(
   tutorialKey = "ziliaofenxi",
 ): string {
   if (!src.startsWith("assets/")) return src;
-  const basePath =
-    TUTORIAL_BASE_PATHS[tutorialKey] ?? TUTORIAL_BASE_PATHS.ziliaofenxi;
-  return `${basePath}/assets/${src.slice("assets/".length)}`;
+  return `${tutorialBasePath(tutorialKey)}/assets/${src.slice("assets/".length)}`;
 }
