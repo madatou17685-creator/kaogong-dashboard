@@ -13,6 +13,7 @@ import type {
   RawOutline,
   RawOutlinePage,
   RawPage,
+  RawTocNode,
   RawTutorialMeta,
   TutorialManifest,
 } from "./raw-types.ts";
@@ -48,6 +49,8 @@ export interface TutorialIndex {
   /** 只有页面文件存在的页；顺序沿用 outline */
   pages: TutorialIndexPage[];
   outlinePages: RawOutlinePage[];
+  /** 站方目录树；用于按「箭 / 章」分组，缺失页由调用方过滤 */
+  toc: RawTocNode[];
   totalOutlinePages: number;
   importedPageCount: number;
   manifest: TutorialManifest | null;
@@ -128,6 +131,7 @@ export function loadTutorialIndex(
     defaultPageId,
     pages,
     outlinePages: outline.pages,
+    toc: outline.toc ?? [],
     totalOutlinePages: outline.pages.length,
     importedPageCount: pages.length,
     manifest,

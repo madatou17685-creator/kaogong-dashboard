@@ -80,6 +80,18 @@ interface Measurement {
   breakpoints: { md: boolean; lg: boolean; xl: boolean };
   bodyErrorText: string | null;
   badTokens: string[];
+  reader: {
+    columns: string;
+    articleWidth: number;
+    outline: {
+      clientHeight: number;
+      scrollHeight: number;
+      scrollTop: number;
+      overflowY: string;
+      activeVisible: boolean;
+    } | null;
+    railVisible: boolean;
+  } | null;
 }
 
 interface ResultRow extends Measurement {
@@ -97,6 +109,15 @@ const VIEWPORTS: Viewport[] = [
   { width: 768, height: 1024, dpr: 1 },
   { width: 1440, height: 900, dpr: 1 },
 ];
+
+/** 断点回归用的可选宽度；默认仍然只跑 390/768/1440。 */
+const OPTIONAL_VIEWPORTS: Viewport[] = [
+  { width: 1024, height: 900, dpr: 1 },
+  { width: 1280, height: 900, dpr: 1 },
+  { width: 1536, height: 900, dpr: 1 },
+];
+
+const ALL_VIEWPORTS = [...VIEWPORTS, ...OPTIONAL_VIEWPORTS];
 
 const ROUTES: RouteDef[] = [
   { path: "/overview", slug: "overview" },
@@ -205,9 +226,9 @@ function parseArgs(argv: string[]): Args {
     throw new Error(`--base 不是合法 URL：${base}`);
   }
 
-  if (viewports?.some((width) => !VIEWPORTS.some((v) => v.width === width))) {
+  if (viewports?.some((width) => !ALL_VIEWPORTS.some((v) => v.width === width))) {
     throw new Error(
-      `--viewports 只支持 ${VIEWPORTS.map((v) => v.width).join(",")}`,
+      `--viewports 只支持 ${ALL_VIEWPORTS.map((v) => v.width).join(",")}`,
     );
   }
 
@@ -431,6 +452,14 @@ const MEASURE_SCRIPT = `(() => {
     bodyText.includes(token),
   );
 
+  const readerGrid = document.querySelector(".reader-grid");
+  const readerArticle = readerGrid?.querySelector("article");
+  const readerAsides = readerGrid
+    ? [...readerGrid.querySelectorAll(":scope > aside")]
+    : [];
+  const outlineCard = readerAsides[0]?.querySelector(":scope > div") ?? null;
+  const railAside = readerAsides.at(-1) ?? null;
+
   return {
     scrollWidth: doc.scrollWidth,
     bodyScrollWidth: body?.scrollWidth ?? 0,
@@ -460,6 +489,30 @@ const MEASURE_SCRIPT = `(() => {
     },
     bodyErrorText: errorText,
     badTokens,
+    reader: readerGrid && readerArticle ? {
+      columns: getComputedStyle(readerGrid).gridTemplateColumns,
+      articleWidth: Math.round(readerArticle.getBoundingClientRect().width * 10) / 10,
+      outline: outlineCard ? (() => {
+        const cardRect = outlineCard.getBoundingClientRect();
+        const activeLink = outlineCard.querySelector('[aria-current="page"]');
+        const activeRect = activeLink?.getBoundingClientRect();
+        return {
+          clientHeight: outlineCard.clientHeight,
+          scrollHeight: outlineCard.scrollHeight,
+          scrollTop: Math.round(outlineCard.scrollTop),
+          overflowY: getComputedStyle(outlineCard).overflowY,
+          activeVisible: Boolean(
+            activeRect &&
+              activeRect.top >= cardRect.top &&
+              activeRect.bottom <= cardRect.bottom,
+          ),
+        };
+      })() : null,
+      railVisible: railAside
+        ? getComputedStyle(railAside).display !== "none" &&
+          railAside.getBoundingClientRect().width > 0
+        : false,
+    } : null,
   };
 })()`;
 
@@ -545,7 +598,7 @@ async function main(): Promise<void> {
     ? path.resolve(PROJECT_ROOT, args.out)
     : OUT_DIR;
   const viewports = args.viewports
-    ? VIEWPORTS.filter((viewport) => args.viewports?.includes(viewport.width))
+    ? ALL_VIEWPORTS.filter((viewport) => args.viewports?.includes(viewport.width))
     : VIEWPORTS;
   const only = args.only?.split(",").map((slug) => slug.trim()).filter(Boolean);
   const routes = only

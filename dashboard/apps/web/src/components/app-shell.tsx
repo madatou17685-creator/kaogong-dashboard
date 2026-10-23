@@ -204,7 +204,7 @@ export function AppShell({
       <div className="flex min-w-0 flex-1 flex-col">
         <header
           data-shell-chrome
-          className="sticky top-0 z-30 flex h-14 items-center gap-3 border-b border-line bg-canvas px-4 lg:px-6"
+          className="sticky top-0 z-30 flex h-14 items-center gap-3 border-b border-line bg-canvas px-4 lg:px-8"
         >
           <button
             ref={menuRef}

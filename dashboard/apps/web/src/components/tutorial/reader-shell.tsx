@@ -7,13 +7,14 @@ import { PageNav } from "@/components/tutorial/page-nav";
 /**
  * 阅读器外壳（T9.3）
  *
- * 布局（任务书 §8.8）：
- *   ≥1280  目录 220px | 正文（≥760px @1440） | 页内导航 180px
- *   ≥1024  目录 + 正文
- *   <1024  正文；目录收进 <details>，页内导航放正文下方
+ * 布局（任务书 §8.8 的可读性优先变体）：
+ *   ≥1536  目录 220px | 正文 max 860px | 页内导航 180px
+ *   ≥1024  目录 + 正文；页内导航放正文下方
+ *   <1024  正文；目录收进抽屉，页内导航放正文下方
  *
- * xl 用 -mx-8 抵消仪表盘主区 32px 内边距，换取正文宽度；
- * 目录不隐藏。
+ * 右栏不在 1280–1535 出现：三栏会把这个区间的正文压到 616–800px；
+ * 正文列 max-w-860 居中，宽屏不把行宽拉到 1000px 以上。
+ * 目录卡内部滚动，避免 29/42 页时下半段目录永远在视口外。
  */
 export function ReaderShell({
   index,
@@ -33,9 +34,9 @@ export function ReaderShell({
   children: ReactNode;
 }) {
   return (
-    <div className="reader-grid grid min-w-0 gap-6 lg:grid-cols-[220px_minmax(0,1fr)] xl:-mx-8 xl:grid-cols-[220px_minmax(0,1fr)_180px] xl:gap-3">
+    <div className="reader-grid grid min-w-0 gap-6 lg:grid-cols-[220px_minmax(0,1fr)] 2xl:grid-cols-[220px_minmax(0,1fr)_180px] 2xl:gap-3">
       <aside data-reader-chrome className="hidden min-w-0 lg:block">
-        <div className="sticky top-20 rounded-card border border-line bg-surface p-3">
+        <div className="sticky top-16 max-h-[calc(100dvh-5rem)] overflow-y-auto overscroll-contain rounded-card border border-line bg-surface p-3 [scrollbar-gutter:stable]">
           <Outline
             index={index}
             currentPageId={currentPageId}
@@ -53,19 +54,21 @@ export function ReaderShell({
           chapterBadges={chapterBadges}
         />
 
-        <article className="min-w-0 space-y-4">{children}</article>
+        <div className="mx-auto w-full max-w-[860px]">
+          <article className="min-w-0 space-y-4">{children}</article>
 
-        <PageNav
-          prev={prev}
-          next={next}
-          basePath={basePath}
-          className="mt-6 xl:hidden"
-          orientation="horizontal"
-        />
+          <PageNav
+            prev={prev}
+            next={next}
+            basePath={basePath}
+            className="mt-6 2xl:hidden"
+            orientation="horizontal"
+          />
+        </div>
       </div>
 
-      <aside data-reader-chrome className="hidden min-w-0 xl:block">
-        <div className="sticky top-20 space-y-3">
+      <aside data-reader-chrome className="hidden min-w-0 2xl:block">
+        <div className="sticky top-16 space-y-3">
           <p className="text-xs font-semibold text-ink">本页位置</p>
           <PageNav
             prev={prev}

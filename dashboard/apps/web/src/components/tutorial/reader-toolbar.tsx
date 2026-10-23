@@ -221,7 +221,7 @@ export function ReaderToolbar({
   return (
     <div
       data-reader-toolbar
-      className="sticky top-14 z-20 rounded-card border border-line bg-canvas px-3 py-2"
+      className="sticky top-16 z-20 rounded-card border border-line bg-canvas px-3 py-2"
     >
       <div className="flex flex-wrap items-center justify-between gap-2">
         <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5 text-[11px] text-subtle">
