@@ -4,9 +4,11 @@
  *
  *   npm run tutorial:audit -- --tutorial yanyu
  *   npm run tutorial:audit -- --tutorial xingshi [--check]
+ *   npm run tutorial:audit -- --tutorial lunzheng [--check]
  *
  * yanyu：Swift + Vision OCR（scripts/audit-yanyu.ts）
  * xingshi：PyMuPDF 提取矢量荧光笔 + 渲染原稿（scripts/audit-xingshi.ts）
+ * lunzheng：PyMuPDF 提取论证逻辑 p1–200 + 红色笔迹（scripts/audit-lunzheng.ts）
  */
 import { spawnSync } from "node:child_process";
 import path from "node:path";
@@ -17,6 +19,7 @@ const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const AUDITORS: Record<string, string> = {
   yanyu: "audit-yanyu.ts",
   xingshi: "audit-xingshi.ts",
+  lunzheng: "audit-lunzheng.ts",
 };
 
 function main(): void {
@@ -26,7 +29,7 @@ function main(): void {
 
   if (!key) {
     console.error(
-      "用法：npm run tutorial:audit -- --tutorial <yanyu|xingshi> [--check]",
+      "用法：npm run tutorial:audit -- --tutorial <yanyu|xingshi|lunzheng> [--check]",
     );
     process.exitCode = 1;
     return;
@@ -34,10 +37,11 @@ function main(): void {
   if (key === "--help" || key === "-h") {
     console.log(
       [
-        "用法：npm run tutorial:audit -- --tutorial <yanyu|xingshi>",
+        "用法：npm run tutorial:audit -- --tutorial <yanyu|xingshi|lunzheng>",
         "",
-        "  yanyu    复制/审计 14 个笔记 PDF，渲染试点页 + Vision OCR",
-        "  xingshi  提取形式逻辑 PDF（印刷层/手写层/荧光笔）+ 250dpi 原稿",
+        "  yanyu     复制/审计 14 个笔记 PDF，渲染试点页 + Vision OCR",
+        "  xingshi   提取形式逻辑 PDF（印刷层/手写层/荧光笔）+ 250dpi 原稿",
+        "  lunzheng  提取论证逻辑 p1–200（题面/红色笔迹）+ 250dpi 原稿",
       ].join("\n"),
     );
     return;
