@@ -274,6 +274,60 @@
       "defaultShowAnalysis": false
     },
     {
+      "id": "yanyu-c7-p2-q05",
+      "type": "example-reveal",
+      "source": "例 6（2023 重庆）",
+      "title": "化学合成的自动化",
+      "isRealQuestion": true,
+      "wrongNotebookEligible": false,
+      "stem": "①他们的研究和尝试有望引领化学走入自动化时代，加速药物研发进程，使药品的生产更加安全可靠\n②有科学家向这一任务发起了挑战，不少科学家都在想方设法让化学合成变得更自动化\n③目前还没有可涵盖所有合成有机化学的数字自动化标准和通用的化学操作编程语言\n④自动化在化学领域并非新鲜事，但这些自动化合成仅囿于单一类型的化学反应或流程\n⑤化学家的工作长期以来都通过人工方式完成，是一个非常手工的、由人力驱动的过程\n⑥比如，克罗宁团队利用研制出的“化学计算机”，自动制备出3种高品质药用化合物\n\n将以上6个句子重新排列，语序正确的是：",
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "③⑤②④⑥①"
+            }
+          ]
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "⑤④③②⑥①"
+            }
+          ]
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "①⑤③④②⑥"
+            }
+          ]
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "⑤③④②①⑥"
+            }
+          ]
+        }
+      ],
+      "answer": "B",
+      "answerVerified": true,
+      "analysis": [
+        [
+          {
+            "text": "⑤先交代化学家人工操作的背景，④指出自动化并非全新，③说明当前标准缺失，②引出科学家的挑战，⑥举例，①收束到前景。B 的衔接最顺。"
+          }
+        ]
+      ],
+      "showAnalysisToggle": true,
+      "defaultShowAnalysis": false
+    },
+    {
       "id": "yanyu-c7-p2-pdf-01",
       "type": "pdf-page",
       "title": "原稿对照",

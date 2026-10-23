@@ -386,6 +386,114 @@
       "defaultShowAnalysis": false
     },
     {
+      "id": "yanyu-c11-p1-q05",
+      "type": "example-reveal",
+      "source": "例 5（2023 国考）",
+      "title": "新旧动能转换",
+      "isRealQuestion": true,
+      "wrongNotebookEligible": false,
+      "stem": "推动长江经济带发展，必须加快新旧动能转换。这既需要有破的勇气，敢于“____”，破除旧的落后产能；也要有立的智慧，善于“腾笼换鸟”，培养新的绿色产能。破除旧动能与培育新动能____、相辅相成。只有____破除无效产能，才能给新产业发展创造条件，增加有效供给。\n\n依次填入画横线部分最恰当的一项是：",
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "脱胎换骨 齐头并进 果断"
+            }
+          ]
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "破釜沉舟 互为表里 直接"
+            }
+          ]
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "另起炉灶 双管齐下 彻底"
+            }
+          ]
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "壮士断腕 并行不悖 坚决"
+            }
+          ]
+        }
+      ],
+      "answer": "D",
+      "answerVerified": true,
+      "analysis": [
+        [
+          {
+            "text": "“壮士断腕”体现破除落后产能的决心；“并行不悖”说明破与立并不矛盾；“坚决”修饰破除无效产能，语气最合。"
+          }
+        ]
+      ],
+      "showAnalysisToggle": true,
+      "defaultShowAnalysis": false
+    },
+    {
+      "id": "yanyu-c11-p1-q06",
+      "type": "example-reveal",
+      "source": "例 6（2025 内蒙古）",
+      "title": "生命教育",
+      "isRealQuestion": true,
+      "wrongNotebookEligible": false,
+      "stem": "学校和家庭需要给予孩子们更充分的生命教育。比如，不妨在学生中间开展关于“死亡游戏”的讨论，祛除这种所谓“游戏”的____，帮助孩子们从健康角度认识其风险，从科学角度知晓其原理。通过真实案例，帮助孩子意识到生命的唯一性，树立对生命的____，让他们在面对“极限诱惑”时，选择正确的方向。\n\n依次填入画横线部分最恰当的一项是：",
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "危害性 崇拜感"
+            }
+          ]
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "娱乐性 敬畏感"
+            }
+          ]
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "虚幻性 崇敬感"
+            }
+          ]
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "神秘感 敬畏感"
+            }
+          ]
+        }
+      ],
+      "answer": "D",
+      "answerVerified": true,
+      "analysis": [
+        [
+          {
+            "text": "讨论的目的是祛除“死亡游戏”的神秘感；认识到生命唯一性后，应树立对生命的“敬畏感”。"
+          }
+        ]
+      ],
+      "showAnalysisToggle": true,
+      "defaultShowAnalysis": false
+    },
+    {
       "id": "yanyu-c11-p1-pdf-01",
       "type": "pdf-page",
       "title": "原稿对照",

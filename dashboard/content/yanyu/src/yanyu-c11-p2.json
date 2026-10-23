@@ -336,6 +336,114 @@
       "defaultShowAnalysis": false
     },
     {
+      "id": "yanyu-c11-p2-q05",
+      "type": "example-reveal",
+      "source": "例 7（2024 江西）",
+      "title": "关公由人到神",
+      "isRealQuestion": true,
+      "wrongNotebookEligible": false,
+      "stem": "历史上的关羽之所以经历由人到神的____跃升，从根本上讲，是因为他的道德品行和人格气质满足了不同时代价值信仰重构的精神需求，即在关公身上蕴含着中华优秀文化____的核心价值。那么这种核心价值是什么？自先秦以来，儒家主张刚、毅、直、俭者有之，认为孝、悌、忠、信者有之，可谓众说多歧，____。\n\n依次填入画横线部分最恰当的一项是：",
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "提高 一脉相承 鞭辟入里"
+            }
+          ]
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "擢拔 一以贯之 莫衷一是"
+            }
+          ]
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "提携 一如既往 各执一词"
+            }
+          ]
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "擢用 自始至终 众口难调"
+            }
+          ]
+        }
+      ],
+      "answer": "B",
+      "answerVerified": true,
+      "analysis": [
+        [
+          {
+            "text": "“擢拔”有提升、提拔之意，符合由人到神的跃升；“一以贯之”指用一种思想贯穿始终；“莫衷一是”与“众说多歧”呼应。"
+          }
+        ]
+      ],
+      "showAnalysisToggle": true,
+      "defaultShowAnalysis": false
+    },
+    {
+      "id": "yanyu-c11-p2-q06",
+      "type": "example-reveal",
+      "source": "例 9（2024 广西）",
+      "title": "统一是主流",
+      "isRealQuestion": true,
+      "wrongNotebookEligible": false,
+      "stem": "中华民族追求疆域领土统一、推崇中央政府权威、注重文化共识____，反对国家四分五裂、地方各自为政、价值观虚无混乱。尽管一些历史时期也曾出现过分裂局面，但统一始终是____。不论分裂的时间有多长、分裂的局面有多严重，最终都会重新走向统一。\n\n依次填入画横线部分最恰当的一项是：",
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "凝结 核心"
+            }
+          ]
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "汇合 重心"
+            }
+          ]
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "凝聚 主流"
+            }
+          ]
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "汇聚 主题"
+            }
+          ]
+        }
+      ],
+      "answer": "C",
+      "answerVerified": true,
+      "analysis": [
+        [
+          {
+            "text": "“文化共识”是抽象事物，用“凝聚”；文段强调统一是历史发展的主要趋势，“主流”最合适。"
+          }
+        ]
+      ],
+      "showAnalysisToggle": true,
+      "defaultShowAnalysis": false
+    },
+    {
       "id": "yanyu-c11-p2-pdf-01",
       "type": "pdf-page",
       "title": "原稿对照",

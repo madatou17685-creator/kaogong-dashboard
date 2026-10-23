@@ -308,6 +308,60 @@
       "defaultShowAnalysis": false
     },
     {
+      "id": "yanyu-c4-p1-q05",
+      "type": "example-reveal",
+      "source": "例 4（2023 吉林）",
+      "title": "灵活就业不是“低能”",
+      "isRealQuestion": true,
+      "wrongNotebookEligible": false,
+      "stem": "在关于灵活就业的讨论中，还有一种论调认为，灵活就业门槛过低、技能要求不高，年轻人投身其中是短视行为，不利于个人以及社会整体人力资本的积累。这种忧虑的初衷可以理解，但事实上，灵活就业进入的门槛确实不高，但要留存的门槛却并不低，也需要一定技能支撑，灵活就业并不意味着“低能”。\n\n这段文字意在强调：",
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "并非所有灵活就业都是低门槛"
+            }
+          ]
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "应摒弃对灵活就业形式的偏见"
+            }
+          ]
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "灵活就业在职越久越要技能傍身"
+            }
+          ]
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "年轻人对灵活就业无须过度忧虑"
+            }
+          ]
+        }
+      ],
+      "answer": "B",
+      "answerVerified": true,
+      "analysis": [
+        [
+          {
+            "text": "转折后反驳“短视、低能”的偏见，B 概括。A 只讲门槛，C 无中生有，D 主体是年轻人但文段讨论的是社会评价。"
+          }
+        ]
+      ],
+      "showAnalysisToggle": true,
+      "defaultShowAnalysis": false
+    },
+    {
       "id": "yanyu-c4-p1-pdf-01",
       "type": "pdf-page",
       "title": "原稿对照",

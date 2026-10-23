@@ -386,6 +386,60 @@
       "defaultShowAnalysis": false
     },
     {
+      "id": "yanyu-c12-p1-q05",
+      "type": "example-reveal",
+      "source": "例 5（2022 四川下）",
+      "title": "恩格尔系数下降",
+      "isRealQuestion": true,
+      "wrongNotebookEligible": false,
+      "stem": "回顾我国改革开放40多年历程，有很多____成就，其中之一就是恩格尔系数稳步下降。这与我国经济从高速发展迈向高质量发展相____，不仅侧面佐证了中国经济社会的发展进步，更是民众告别求温饱阶段、走向更加富裕生活的生动注解。\n\n依次填入画横线部分最恰当的一项是：",
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "可歌可泣 呼应"
+            }
+          ]
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "彪炳史册 匹配"
+            }
+          ]
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "来之不易 辉映"
+            }
+          ]
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "可圈可点 般配"
+            }
+          ]
+        }
+      ],
+      "answer": "B",
+      "answerVerified": true,
+      "analysis": [
+        [
+          {
+            "text": "改革开放成就是伟大业绩，“彪炳史册”最合；“与高质量发展相匹配”搭配自然。A 的“可歌可泣”多用于悲壮事迹，D 的“般配”多指人。"
+          }
+        ]
+      ],
+      "showAnalysisToggle": true,
+      "defaultShowAnalysis": false
+    },
+    {
       "id": "yanyu-c12-p1-pdf-01",
       "type": "pdf-page",
       "title": "原稿对照",

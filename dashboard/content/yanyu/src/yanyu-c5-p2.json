@@ -330,6 +330,60 @@
       "defaultShowAnalysis": false
     },
     {
+      "id": "yanyu-c5-p2-q05",
+      "type": "example-reveal",
+      "source": "例 8（2022 江苏）",
+      "title": "数字孪生“不是最新技术”",
+      "isRealQuestion": true,
+      "wrongNotebookEligible": false,
+      "stem": "数字孪生是指物理空间中的对象在虚拟空间中的数字模型，该模型通过传感器随时获取真实物体的数据，并随之一起演变、成熟甚至衰老。利用该模型，人们可以对物理对象进行分析、预测、诊断或者训练，从而优化和决策。这个数字模型就像是真实物体的孪生兄弟，因而得名。小到一颗螺丝钉，大到一座城市，物理世界中的各种事物均可拥有数字孪生模型。数字孪生并不是全新技术，而是建模仿真技术在制造领域的新发展之一。\n\n下列关于数字孪生说法与文意不符的是：",
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "本质是真实物体数字化模型"
+            }
+          ]
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "是制造领域研发出的最新技术"
+            }
+          ]
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "与物理对象间保持动态关联"
+            }
+          ]
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "因模型与真实物体关系得名"
+            }
+          ]
+        }
+      ],
+      "answer": "B",
+      "answerVerified": true,
+      "analysis": [
+        [
+          {
+            "text": "文段明确说“并不是全新技术”，B 的“最新技术”与文意不符。A/C/D 均可在文中找到依据。"
+          }
+        ]
+      ],
+      "showAnalysisToggle": true,
+      "defaultShowAnalysis": false
+    },
+    {
       "id": "yanyu-c5-p2-pdf-01",
       "type": "pdf-page",
       "title": "原稿对照",

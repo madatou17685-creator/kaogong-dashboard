@@ -341,6 +341,222 @@
       "defaultShowAnalysis": false
     },
     {
+      "id": "yanyu-c10-p2-q05",
+      "type": "example-reveal",
+      "source": "例 7（2025 国考）",
+      "title": "防空导弹的体系化",
+      "isRealQuestion": true,
+      "wrongNotebookEligible": false,
+      "stem": "各国正逐步形成以无人机、巡航导弹、弹道导弹、轰炸机等为主力的高效空袭体系，可以实现对目标空域的饱和袭击。这让只能命中单一目标的防空导弹陷入____的境地。面对复杂多样的战场威胁，防空导弹不再____，而是“攥指成拳”，朝着防空导弹系统升级转变。\n\n依次填入画横线部分最恰当的一项是：",
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "腹背受敌 各自为战"
+            }
+          ]
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "鞭长莫及 形单影只"
+            }
+          ]
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "捉襟见肘 故步自封"
+            }
+          ]
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "孤掌难鸣 单打独斗"
+            }
+          ]
+        }
+      ],
+      "answer": "D",
+      "answerVerified": true,
+      "analysis": [
+        [
+          {
+            "text": "单一目标的防空导弹面对体系化空袭，力量不足、难以独立应对，“孤掌难鸣”最贴切；后文“攥指成拳”反衬此前“单打独斗”。"
+          }
+        ]
+      ],
+      "showAnalysisToggle": true,
+      "defaultShowAnalysis": false
+    },
+    {
+      "id": "yanyu-c10-p2-q06",
+      "type": "example-reveal",
+      "source": "例 9（2023 山东）",
+      "title": "新业态不能因噎废食",
+      "isRealQuestion": true,
+      "wrongNotebookEligible": false,
+      "stem": "新业态快速发展，既为经济社会发展提供了新的增长点，也成为公共安全新的风险点。对新业态发展中的问题，既不能____，也不能____，重在找准鼓励创新和防控风险的平衡点，坚持在发展中规范、在规范中发展。\n\n依次填入画横线部分最恰当的一项是：",
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "小题大做 一叶障目"
+            }
+          ]
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "因小失大 因循守旧"
+            }
+          ]
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "坐以待毙 熟视无睹"
+            }
+          ]
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "因噎废食 一叶障目"
+            }
+          ]
+        }
+      ],
+      "answer": "D",
+      "answerVerified": true,
+      "analysis": [
+        [
+          {
+            "text": "不能因为出现问题就停止发展，用“因噎废食”；也不能只看到问题而看不到整体，用“一叶障目”。"
+          }
+        ]
+      ],
+      "showAnalysisToggle": true,
+      "defaultShowAnalysis": false
+    },
+    {
+      "id": "yanyu-c10-p2-q07",
+      "type": "example-reveal",
+      "source": "例 11（2023 国考）",
+      "title": "不能竭泽而渔",
+      "isRealQuestion": true,
+      "wrongNotebookEligible": false,
+      "stem": "地方政府要以民众利益、公共利益、国家利益为重，不能只追求短期利益，只追求政绩，而做出____的事情来。对官员的政绩考核、对政府的绩效评估，更要注重民生，注重社会的长远发展。这样才能从根本上避免破坏可持续发展大局、损害民众利益等____现象的继续发生。\n\n依次填入画横线部分最恰当的一项是：",
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "本末倒置 抱薪救火"
+            }
+          ]
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "饮鸩止渴 掩耳盗铃"
+            }
+          ]
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "扬汤止沸 移花接木"
+            }
+          ]
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "竭泽而渔 杀鸡取卵"
+            }
+          ]
+        }
+      ],
+      "answer": "D",
+      "answerVerified": true,
+      "analysis": [
+        [
+          {
+            "text": "只追求短期利益、损害长远发展，是“竭泽而渔”；两空意思相近，“杀鸡取卵”与之意近且搭配自然。"
+          }
+        ]
+      ],
+      "showAnalysisToggle": true,
+      "defaultShowAnalysis": false
+    },
+    {
+      "id": "yanyu-c10-p2-q08",
+      "type": "example-reveal",
+      "source": "例 12（2024 国考）",
+      "title": "年轻干部要真抓实干",
+      "isRealQuestion": true,
+      "wrongNotebookEligible": false,
+      "stem": "年轻干部要提高抓落实能力。干事业不能做样子，必须脚踏实地，抓工作落实要以上率下、____。特别是主要领导干部，既要带领大家一起定好盘子、理清路子、开对方子，又要做到重要任务亲自部署、关键环节亲自把关、落实情况亲自督查，不能高高在上、____，不能只挂帅不出征。干事业就要有钉钉子精神，抓铁有痕、踏石留印，____向前走，过了一山再登一峰，跨过一沟再越一壑，不断通过化解难题开创工作新局面。\n\n依次填入画横线部分最恰当的一项是：",
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "一马当先 刚愎自用 披荆斩棘"
+            }
+          ]
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "真抓实干 凌空蹈虚 稳扎稳打"
+            }
+          ]
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "掷地有声 好高骛远 久久为功"
+            }
+          ]
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "责无旁贷 坐而论道 兢兢业业"
+            }
+          ]
+        }
+      ],
+      "answer": "B",
+      "answerVerified": true,
+      "analysis": [
+        [
+          {
+            "text": "文段强调实干，第一空“真抓实干”最合；第二空与“高高在上”并列，指脱离实际，“凌空蹈虚”合适；第三空“稳扎稳打”与“钉钉子精神”呼应。"
+          }
+        ]
+      ],
+      "showAnalysisToggle": true,
+      "defaultShowAnalysis": false
+    },
+    {
       "id": "yanyu-c10-p2-pdf-01",
       "type": "pdf-page",
       "title": "原稿对照",

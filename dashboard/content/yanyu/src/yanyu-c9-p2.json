@@ -346,6 +346,222 @@
       "defaultShowAnalysis": false
     },
     {
+      "id": "yanyu-c9-p2-q05",
+      "type": "example-reveal",
+      "source": "例 9（2025 国考）",
+      "title": "不能好高骛远",
+      "isRealQuestion": true,
+      "wrongNotebookEligible": false,
+      "stem": "我们想问题、作决策、办事情，首先要考虑人口基数问题，考虑我国城乡区域发展水平差异大等实际，既不能____，也不能因循守旧，要保持历史耐心，坚持稳中求进、循序渐进、持续推进。\n\n填入画横线部分最恰当的一项是：",
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "朝令夕改"
+            }
+          ]
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "寅吃卯粮"
+            }
+          ]
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "好高骛远"
+            }
+          ]
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "一厢情愿"
+            }
+          ]
+        }
+      ],
+      "answer": "C",
+      "answerVerified": true,
+      "analysis": [
+        [
+          {
+            "text": "横线处与“因循守旧”构成反义并列，应表示脱离实际、追求过高目标，“好高骛远”最合适。"
+          }
+        ]
+      ],
+      "showAnalysisToggle": true,
+      "defaultShowAnalysis": false
+    },
+    {
+      "id": "yanyu-c9-p2-q06",
+      "type": "example-reveal",
+      "source": "例 10（2024 深圳）",
+      "title": "刀刃向内",
+      "isRealQuestion": true,
+      "wrongNotebookEligible": false,
+      "stem": "每一位党员干部都应该有刀刃向内的勇气，正视自己的缺点和错误并加以改正，不____，不文过饰非。\n\n填入画横线部分最恰当的一项是：",
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "隐恶扬善"
+            }
+          ]
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "掩耳盗铃"
+            }
+          ]
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "沽名钓誉"
+            }
+          ]
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "掩人耳目"
+            }
+          ]
+        }
+      ],
+      "answer": "B",
+      "answerVerified": true,
+      "analysis": [
+        [
+          {
+            "text": "“文过饰非”指用漂亮言辞掩饰过失，横线处应与其并列，表示自欺欺人，“掩耳盗铃”最贴切。"
+          }
+        ]
+      ],
+      "showAnalysisToggle": true,
+      "defaultShowAnalysis": false
+    },
+    {
+      "id": "yanyu-c9-p2-q07",
+      "type": "example-reveal",
+      "source": "例 11（2024 国考）",
+      "title": "守正与创新",
+      "isRealQuestion": true,
+      "wrongNotebookEligible": false,
+      "stem": "守正是创新的前提，创新是守正的路径。守正不是____，而是守住本和源、根和魂；创新也不是凭空幻想、____，而是在把握事物发展规律的基础上充分发挥主观能动性。只有守正，才能恪守正道、____；只有创新，才能与时俱进、推陈出新。\n\n依次填入画横线部分最恰当的一项是：",
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "陈陈相因 纸上谈兵 正本清源"
+            }
+          ]
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "抱残守缺 天马行空 返璞归真"
+            }
+          ]
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "食古不化 向壁虚造 拨乱反正"
+            }
+          ]
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "墨守成规 恣意妄为 固本强基"
+            }
+          ]
+        }
+      ],
+      "answer": "D",
+      "answerVerified": true,
+      "analysis": [
+        [
+          {
+            "text": "第一空与“守正”相对，表示守着老规矩不变，“墨守成规”合适；第二空与“凭空幻想”并列，“恣意妄为”合适；第三空与“恪守正道”呼应，“固本强基”合适。"
+          }
+        ]
+      ],
+      "showAnalysisToggle": true,
+      "defaultShowAnalysis": false
+    },
+    {
+      "id": "yanyu-c9-p2-q08",
+      "type": "example-reveal",
+      "source": "例 12（2024 深圳）",
+      "title": "“精专”读书法",
+      "isRealQuestion": true,
+      "wrongNotebookEligible": false,
+      "stem": "“精专”读书法，并不是让我们穿凿附会、____，那样只会“拘泥于章句而疏忽于会意，活脱书橱也”。而是提倡一种____、苦心孤诣的读书态度。读书就像品茗，虽然茶水的颜色和飘逸的茶香较易辨认，但茶中三味，却要细细品之才能体会得来。\n\n依次填入画横线部分最恰当的一项是：",
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "咬文嚼字 去粗取精"
+            }
+          ]
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "咬文嚼字 去伪存真"
+            }
+          ]
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "雕章琢句 去粗取精"
+            }
+          ]
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "雕章琢句 去伪存真"
+            }
+          ]
+        }
+      ],
+      "answer": "A",
+      "answerVerified": true,
+      "analysis": [
+        [
+          {
+            "text": "“穿凿附会”与“咬文嚼字”并列，都指过分抠字句；读书要取精华、去糟粕，“去粗取精”与“细细品之”呼应。"
+          }
+        ]
+      ],
+      "showAnalysisToggle": true,
+      "defaultShowAnalysis": false
+    },
+    {
       "id": "yanyu-c9-p2-pdf-02",
       "type": "pdf-page",
       "title": "原稿对照",

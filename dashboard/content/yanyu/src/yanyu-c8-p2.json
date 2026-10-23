@@ -341,6 +341,276 @@
       "defaultShowAnalysis": false
     },
     {
+      "id": "yanyu-c8-p2-q05",
+      "type": "example-reveal",
+      "source": "例 5（2022 福建）",
+      "title": "柔性电子与物体智能化",
+      "isRealQuestion": true,
+      "wrongNotebookEligible": false,
+      "stem": "沙发、台灯、水杯、音箱、灯罩、咖啡壶……生活中充斥着大量“非规则平面”物体，它们中的一些未来可能会智能化，其智能化后的人机交互不再是通过一块平面屏幕，而是会实现物体本身可感知、可____、可对话，而要做到这一点，柔性电子技术____。\n\n依次填入画横线部分最恰当的一项是：",
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "显示 大有可为"
+            }
+          ]
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "触摸 迫在眉睫"
+            }
+          ]
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "输出 永无止境"
+            }
+          ]
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "操控 前途无量"
+            }
+          ]
+        }
+      ],
+      "answer": "A",
+      "answerVerified": true,
+      "analysis": [
+        [
+          {
+            "text": "第一空与“感知”“对话”并列，应体现物体能“显示”信息；第二空说柔性电子技术在这一方向上有发展空间，“大有可为”最合适。"
+          }
+        ]
+      ],
+      "showAnalysisToggle": true,
+      "defaultShowAnalysis": false
+    },
+    {
+      "id": "yanyu-c8-p2-q06",
+      "type": "example-reveal",
+      "source": "例 6（2022 江苏）",
+      "title": "城区与郊区的错位互补",
+      "isRealQuestion": true,
+      "wrongNotebookEligible": false,
+      "stem": "以都市圈视角来看，超大城市的城区和郊区应该互相____、互相补充并____：城区是超大集聚，郊区则应该是中型或小型集聚；城区是尽显____的超级都市，郊区则是各有特色的市镇体系和生态田园；城区是高容积率和高密度的，郊区则是相对低容积率和低密度的。\n\n依次填入画横线部分最恰当的一项是：",
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "提携 美美与共 气势"
+            }
+          ]
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "呼应 融为一体 实力"
+            }
+          ]
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "错位 相得益彰 魅力"
+            }
+          ]
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "借鉴 珠联璧合 优势"
+            }
+          ]
+        }
+      ],
+      "answer": "C",
+      "answerVerified": true,
+      "analysis": [
+        [
+          {
+            "text": "城区与郊区功能不同，应“错位”发展；“互相补充并相得益彰”搭配自然；城区作为超级都市，尽显“魅力”。"
+          }
+        ]
+      ],
+      "showAnalysisToggle": true,
+      "defaultShowAnalysis": false
+    },
+    {
+      "id": "yanyu-c8-p2-q07",
+      "type": "example-reveal",
+      "source": "例 7（2024 江苏）",
+      "title": "极地的反差",
+      "isRealQuestion": true,
+      "wrongNotebookEligible": false,
+      "stem": "北极和南极是地球的极巅，它们遥相呼应，各据一方。冰天雪地是极地的特色，寒冷干燥是那里的常态，那里____，但生态环境却别有洞天：企鹅在南极雪地疾走，白熊在北极冰水游泳，苍鹰在高峰之巅盘旋……神奇的世界、迷人的景象，令人____。\n\n依次填入画横线部分最恰当的一项是：",
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "与世隔绝 心旷神怡"
+            }
+          ]
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "寸草不生 怦然心动"
+            }
+          ]
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "人迹罕至 心驰神往"
+            }
+          ]
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "冰冻三尺 赏心悦目"
+            }
+          ]
+        }
+      ],
+      "answer": "C",
+      "answerVerified": true,
+      "analysis": [
+        [
+          {
+            "text": "极地寒冷荒凉、很少有人到达，用“人迹罕至”；神奇景象令人向往，用“心驰神往”。B 的“寸草不生”与后文企鹅、白熊等生命景象矛盾。"
+          }
+        ]
+      ],
+      "showAnalysisToggle": true,
+      "defaultShowAnalysis": false
+    },
+    {
+      "id": "yanyu-c8-p2-q08",
+      "type": "example-reveal",
+      "source": "例 10（2025 内蒙古）",
+      "title": "人类活动与鸟类多样性",
+      "isRealQuestion": true,
+      "wrongNotebookEligible": false,
+      "stem": "新研究表明，人类活动对鸟类____的影响比之前认为的要大得多，森林砍伐、过度捕猎和入侵物种的引入，迅速摧毁了鸟类种群。世界上许多岛屿原本是____的鸟类天堂，但人类的介入与过度开发导致鸟类栖息地丧失。自然界在失去众多鸟类的同时，还失去了相关生态作用，包括种子传播和授粉等关键功能，这对生态系统产生了____影响。\n\n依次填入画横线部分最恰当的一项是：",
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "安全性 莺声燕语 报复性"
+            }
+          ]
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "复杂性 与世隔绝 隐蔽性"
+            }
+          ]
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "多样性 人迹罕至 连锁性"
+            }
+          ]
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "多元性 超然物外 灾难性"
+            }
+          ]
+        }
+      ],
+      "answer": "C",
+      "answerVerified": true,
+      "analysis": [
+        [
+          {
+            "text": "人类活动影响的是鸟类“多样性”；岛屿原本“人迹罕至”；失去鸟类会通过种子传播、授粉等产生“连锁性”影响。"
+          }
+        ]
+      ],
+      "showAnalysisToggle": true,
+      "defaultShowAnalysis": false
+    },
+    {
+      "id": "yanyu-c8-p2-q09",
+      "type": "example-reveal",
+      "source": "例 12（2022 山东）",
+      "title": "回忆录的选择性记忆",
+      "isRealQuestion": true,
+      "wrongNotebookEligible": false,
+      "stem": "“往事一旦写入回忆录，必然经过了一个主观____环节。说到底，回忆录是选择性记忆的产物。每个人骨子里都有____天性、趋利避害的本能。这决定了回忆录中的往事，可以被屏蔽、可以被改写，也可以被强化和升华。”\n\n依次填入画横线部分最恰当的一项是：",
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "筛选 扬长避短"
+            }
+          ]
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "提炼 避重就轻"
+            }
+          ]
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "评判 好大喜功"
+            }
+          ]
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "归纳 追名逐利"
+            }
+          ]
+        }
+      ],
+      "answer": "B",
+      "answerVerified": true,
+      "analysis": [
+        [
+          {
+            "text": "回忆录对往事有取舍，第一空“提炼”与“选择性记忆”呼应；第二空与“趋利避害”并列，“避重就轻”最贴切。"
+          }
+        ]
+      ],
+      "showAnalysisToggle": true,
+      "defaultShowAnalysis": false
+    },
+    {
       "id": "yanyu-c8-p2-pdf-01",
       "type": "pdf-page",
       "title": "原稿对照",

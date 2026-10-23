@@ -308,6 +308,60 @@
       ]
     },
     {
+      "id": "yanyu-c5-p3-q05",
+      "type": "example-reveal",
+      "source": "例 11（2025 江苏）",
+      "title": "司法建议的边界",
+      "isRealQuestion": true,
+      "wrongNotebookEligible": false,
+      "stem": "司法建议最初源于行政诉讼。近年来，司法建议适用范围不断拓展，从保障法院裁判执行措施，进阶升级为社会矛盾纠纷的预防性机制。司法建议既是对传统“治未病”理念的继承，也是对新时代“枫桥经验”的一项创新性实践。通过司法建议，对案件审理过程中发现的可能影响社会和谐的隐患或因素提出建议，以预防纠纷再次发生。有效司法建议不仅能预先准确找出矛盾纠纷产生的原因，还能进一步提升法院的权威，彰显司法的人文关怀。\n\n下列关于司法建议的说法，与文意不符的是：",
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "适用范围正在逐步地扩大"
+            }
+          ]
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "不会弱化司法机关的权威"
+            }
+          ]
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "可有效避免社会矛盾产生"
+            }
+          ]
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "是一种更柔性的治理方式"
+            }
+          ]
+        }
+      ],
+      "answer": "C",
+      "answerVerified": true,
+      "analysis": [
+        [
+          {
+            "text": "文段说“预防纠纷再次发生”，不是“避免社会矛盾产生”，C 绝对化。A/B/D 与文意相符。"
+          }
+        ]
+      ],
+      "showAnalysisToggle": true,
+      "defaultShowAnalysis": false
+    },
+    {
       "id": "yanyu-c5-p3-pdf-01",
       "type": "pdf-page",
       "title": "原稿对照",

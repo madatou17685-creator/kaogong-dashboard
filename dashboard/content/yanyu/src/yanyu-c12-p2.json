@@ -346,6 +346,222 @@
       "defaultShowAnalysis": false
     },
     {
+      "id": "yanyu-c12-p2-q05",
+      "type": "example-reveal",
+      "source": "例 6（2025 国考）",
+      "title": "《营造法式》的技术路径",
+      "isRealQuestion": true,
+      "wrongNotebookEligible": false,
+      "stem": "《营造法式》刊行之后，两浙一带的建筑技术借助官方的推广完全融入了中国古典木构建筑技术主流。以抬梁式为梁柱结构，屋面重量通过椽、檩、梁、斗栱、柱传递至基础的方案，形成此后中国官式建筑____发展路径。这种结构开间大，立柱少，气势恢宏，可细分为殿堂式与厅堂式，满足不同礼制等级需要。\n\n填入画横线部分最恰当的一项是：",
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "源远流长"
+            }
+          ]
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "标新立异"
+            }
+          ]
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "一枝独秀"
+            }
+          ]
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "一以贯之"
+            }
+          ]
+        }
+      ],
+      "answer": "D",
+      "answerVerified": true,
+      "analysis": [
+        [
+          {
+            "text": "文段强调这一技术方案形成后贯穿此后中国官式建筑的发展，“一以贯之”最贴切。"
+          }
+        ]
+      ],
+      "showAnalysisToggle": true,
+      "defaultShowAnalysis": false
+    },
+    {
+      "id": "yanyu-c12-p2-q06",
+      "type": "example-reveal",
+      "source": "例 9（2023 广东）",
+      "title": "政府不能大包大揽",
+      "isRealQuestion": true,
+      "wrongNotebookEligible": false,
+      "stem": "政府部门要制定政策、营造环境，发挥宣传发动、组织协调、引导扶持作用，但绝不能____。要坚持有为政府和有效市场相促进，充分发挥市场机制作用，调动市场主体积极性，以重点产业项目为____，促进资源要素更多向乡村流动，以产业“活水”变输血为造血。\n\n依次填入画横线部分最恰当的一项是：",
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "置身事外 核心"
+            }
+          ]
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "越俎代庖 根本"
+            }
+          ]
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "大包大揽 载体"
+            }
+          ]
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "袖手旁观 导向"
+            }
+          ]
+        }
+      ],
+      "answer": "C",
+      "answerVerified": true,
+      "analysis": [
+        [
+          {
+            "text": "政府不能把该由市场做的事全部包揽，“大包大揽”最合；以重点项目为“载体”促进资源流动，搭配恰当。"
+          }
+        ]
+      ],
+      "showAnalysisToggle": true,
+      "defaultShowAnalysis": false
+    },
+    {
+      "id": "yanyu-c12-p2-q07",
+      "type": "example-reveal",
+      "source": "例 10（2024 浙江）",
+      "title": "先秦儒学引诗叙事",
+      "isRealQuestion": true,
+      "wrongNotebookEligible": false,
+      "stem": "先秦儒学传世文献与出土文献中，存在着大量的引诗叙事。这些引诗叙事或因其义理方式不够“纯粹”，或因其文献形态不够“经典”，往往被____，甚至被忽视乃至遗忘其思想价值。然而这些引诗叙事，并不是先秦儒学诸子____的。研究先秦儒学引诗叙事，是还原先秦儒学的原始生命、____先秦儒学诗性智慧、彰显先秦儒学中国哲学特质的重要路径。\n\n依次填入画横线部分最恰当的一项是：",
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "轻描淡写 率性而为 突出"
+            }
+          ]
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "一带而过 随意而为 昭示"
+            }
+          ]
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "弃如敝履 随心所欲 揭示"
+            }
+          ]
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "熟视无睹 随其所宜 凸显"
+            }
+          ]
+        }
+      ],
+      "answer": "B",
+      "answerVerified": true,
+      "analysis": [
+        [
+          {
+            "text": "引诗叙事被轻视、被简单带过，“一带而过”合适；“随意而为”与“并不是”搭配，说明并非诸子随意为之；“昭示”与“诗性智慧”搭配自然。"
+          }
+        ]
+      ],
+      "showAnalysisToggle": true,
+      "defaultShowAnalysis": false
+    },
+    {
+      "id": "yanyu-c12-p2-q08",
+      "type": "example-reveal",
+      "source": "例 13（2025 湖南）",
+      "title": "屏南竹木弓箭",
+      "isRealQuestion": true,
+      "wrongNotebookEligible": false,
+      "stem": "福建屏南，群峰耸峙、雨量____，孕育了茂密的竹海，也造就了屏南传统竹木弓箭制作技艺。一代代弓箭工匠，致力于____竹木弓箭制作工艺、____传统竹木射箭运动，让传统体育运动重新焕发光彩。\n\n依次填入画横线部分最恰当的一项是：",
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "充足 再现 恢复"
+            }
+          ]
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "充沛 复原 复兴"
+            }
+          ]
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "丰沛 修复 弘扬"
+            }
+          ]
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "充实 还原 振兴"
+            }
+          ]
+        }
+      ],
+      "answer": "B",
+      "answerVerified": true,
+      "analysis": [
+        [
+          {
+            "text": "雨量“充沛”是固定搭配；对传统工艺进行“复原”，对传统运动进行“复兴”，都与“重新焕发光彩”呼应。"
+          }
+        ]
+      ],
+      "showAnalysisToggle": true,
+      "defaultShowAnalysis": false
+    },
+    {
       "id": "yanyu-c12-p2-pdf-01",
       "type": "pdf-page",
       "title": "原稿对照",

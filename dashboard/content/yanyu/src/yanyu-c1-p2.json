@@ -363,6 +363,60 @@
       "defaultShowAnalysis": false
     },
     {
+      "id": "yanyu-c1-p2-q05",
+      "type": "example-reveal",
+      "source": "残破古物（未编号，p.4）",
+      "title": "“废墟”何以是美的",
+      "isRealQuestion": true,
+      "wrongNotebookEligible": false,
+      "stem": "一般来说，残破的物体总是不美的。但偏偏有那么些古建筑、雕塑乃至日用品的残体被认为是美的，又该如何解释呢？可能因为\n\n最适合做这段文字标题的是：",
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "如何欣赏古建筑"
+            }
+          ]
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "“废墟”何以是美的"
+            }
+          ]
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "何为建筑的残缺之美"
+            }
+          ]
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "“世界遗产”的评选标准"
+            }
+          ]
+        }
+      ],
+      "answer": "B",
+      "answerVerified": true,
+      "analysis": [
+        [
+          {
+            "text": "文段围绕“残体为什么被认为是美的”发问，B 直接回应“废墟何以是美的”；A 只讲古建筑，C 只讲建筑残缺，D 落到“世界遗产”评选，均偏离核心问题。"
+          }
+        ]
+      ],
+      "showAnalysisToggle": true,
+      "defaultShowAnalysis": false
+    },
+    {
       "id": "yanyu-c1-p2-pdf-01",
       "type": "pdf-page",
       "title": "原稿对照",

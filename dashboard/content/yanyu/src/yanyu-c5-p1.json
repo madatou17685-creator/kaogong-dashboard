@@ -308,6 +308,60 @@
       "defaultShowAnalysis": false
     },
     {
+      "id": "yanyu-c5-p1-q05",
+      "type": "example-reveal",
+      "source": "例 4（2023 浙江）",
+      "title": "PAM 序列对 Cas9 编辑的影响",
+      "isRealQuestion": true,
+      "wrongNotebookEligible": false,
+      "stem": "研究人员介绍，来源于化脓链球菌的 Cas9 核酸酶现已广泛应用于水稻基因组编辑，有效促进了水稻功能基因组学研究和分子育种进程。Cas9 在进行基因组编辑的过程中需要识别、结合一段位于编辑位点靶 DNA 序列末端保守 NGG 序列（该保守序列被称为 PAM 识别序列，N 为碱基 A/T/G/C 中任意一种）。PAM 识别序列的存在极大限制了 Cas9 在基因组范围内的打靶序列选择，尤其在进行单碱基编辑替换时，由于待编辑靶碱基位置是固定的，周边若无 NGG 序列，基本无法进行靶碱基的编辑替换。\n\n这段文字意在说明：",
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "PAM 识别序列的特点和作用"
+            }
+          ]
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "Cas9 基因编辑方法的特殊性"
+            }
+          ]
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "Cas9 对水稻基因组编辑的重要性"
+            }
+          ]
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "PAM 识别序列对 Cas9 基因组编辑的影响"
+            }
+          ]
+        }
+      ],
+      "answer": "D",
+      "answerVerified": true,
+      "analysis": [
+        [
+          {
+            "text": "文段重点在 PAM 对 Cas9 打靶选择的限制和影响；D 最准确。A 只讲特点作用，B/C 对象不准。"
+          }
+        ]
+      ],
+      "showAnalysisToggle": true,
+      "defaultShowAnalysis": false
+    },
+    {
       "id": "yanyu-c5-p1-pdf-01",
       "type": "pdf-page",
       "title": "原稿对照",
