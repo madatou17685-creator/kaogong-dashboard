@@ -3136,6 +3136,50 @@ function q175Block(pageId) {
   return block;
 }
 
+function qBlockWithOptions(pageId, id, texts) {
+  const data = DATA[id];
+  const block = exampleBlock({
+    pageId,
+    q: question(id),
+    ...data,
+  });
+  const keys = ["A", "B", "C", "D", "E"];
+  block.options = texts.map((text, index) => {
+    const key = keys[index];
+    const note = data.notes[key];
+    return {
+      key,
+      text: t(text),
+      ...(note ? { note: note[0], noteTone: note[1] } : {}),
+    };
+  });
+  return block;
+}
+
+function q158Block(pageId) {
+  const block = qBlockWithOptions(pageId, "q158", [
+    "为了携带种子、土壤等种植必需品上天，飞船需要减少其他载荷以满足发射要求，这可能影响其他科学实验的安排。",
+    "有些航天员虽然在地面准备阶段学习掌握了植物栽培技术，但在太空的实际操作中他们可能会遇到意想不到的情况。",
+    "太空中的失重、宇宙射线等因素会对植物的生长和发育产生不良影响，食用这些植物可能有损航天员的健康。",
+    "有些航天员将植物带入太空，又成功带回地面，短暂的太空经历对这些植物后来的生长发育可能造成影响。",
+    "过去很多航天器携带植物上天，因为缺乏生长条件，这些植物都没有存活很长。",
+  ]);
+  block.source = "2023.管综联考 · 原稿 pp.85–86";
+  return block;
+}
+
+function q167Block(pageId) {
+  const block = qBlockWithOptions(pageId, "q167", [
+    "罗马人广泛使用银作为货币和装饰，而用来冶炼出银的银矿石主体是铅，这使得罗马帝国每年产铅量巨大。",
+    "铅金属熔点低又易铸造成型，拿来做水管极为合适，也可以用来制作生活中各种方便实用的合金工具。",
+    "罗马人习惯用铅制容器加热葡萄汁，而实验发现在铅容器中熬制葡萄汁减少至三分之一时，每升葡萄汁中会含有高达一克的铅。",
+    "罗马帝国早期很少有铅中毒的记载，直到公元 7 世纪，才有东罗马帝国的个别医师描述过慢性铅中毒症状，但对中毒原因莫衷一是。",
+    "罗马帝国的铅水管里一般会结有一层很厚的水垢，这些水垢阻挡了水和铅的接触，使得水中的含铅量极少，并不足以威胁人的健康。",
+  ]);
+  block.source = "2025.管综联考 · 原稿 pp.91–92";
+  return block;
+}
+
 function noOptionExamples(pageId) {
   return accordionBlock({
     id: `${pageId}-acc01`,
@@ -3352,6 +3396,14 @@ for (const pageDef of PAGES) {
     }
     if (id === "q154") {
       blocks.push(q154Block(pageId));
+      continue;
+    }
+    if (id === "q158") {
+      blocks.push(q158Block(pageId));
+      continue;
+    }
+    if (id === "q167") {
+      blocks.push(q167Block(pageId));
       continue;
     }
     if (id === "q175") {

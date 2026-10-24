@@ -34,6 +34,29 @@ import type {
   TutorialManifest,
 } from "@kg/tutorial";
 
+/**
+ * 选项串题检查：选项正文里若再次出现 A.–E. 标记，说明上/下一题的选项
+ * 被并入了本项（M12.2b q158/q167 的 p85–86、p91–92 就是这种情况）。
+ * 返回第一个可疑标记；干净文本返回 null。
+ */
+export function findOptionSpillover(text: string): string | null {
+  // 只认 A. / A． 这种选项点号；不要把「A、B 至少有一个为真」误判为串题。
+  const match = text.match(/(?:^|[\s。；;、])([A-E])\s*[.．]/u);
+  return match?.[1] ?? null;
+}
+
+function optionTextToString(value: unknown): string {
+  if (typeof value === "string") return value;
+  if (!Array.isArray(value)) return "";
+  return value
+    .map((token) => {
+      if (!token || typeof token !== "object") return "";
+      const text = (token as { text?: unknown }).text;
+      return typeof text === "string" ? text : "";
+    })
+    .join("");
+}
+
 export interface SourcePageEntry {
   /** 页脚印刷页码；可能重排，可能为 null */
   printedPage?: number | null;
@@ -250,7 +273,12 @@ export function validatePage(
     if (block.type !== "example-reveal") continue;
     const question = block as unknown as {
       answer?: unknown;
-      options?: Array<{ key?: unknown; note?: unknown; noteTone?: unknown }>;
+      options?: Array<{
+        key?: unknown;
+        text?: unknown;
+        note?: unknown;
+        noteTone?: unknown;
+      }>;
       analysis?: unknown;
       answerVerified?: unknown;
     };
@@ -272,6 +300,12 @@ export function validatePage(
       problems.push(`${page.id}#${block.id} analysis 为空`);
     }
     for (const option of options) {
+      const spillover = findOptionSpillover(optionTextToString(option.text));
+      if (spillover) {
+        problems.push(
+          `${page.id}#${block.id} 选项 ${String(option.key)} 文本包含其他选项标记 ${spillover}（疑似串题）`,
+        );
+      }
       if (
         option.note !== undefined &&
         typeof option.note === "string" &&
