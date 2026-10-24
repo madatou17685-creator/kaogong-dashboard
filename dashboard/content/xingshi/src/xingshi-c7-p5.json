@@ -253,7 +253,7 @@
               "text": "丙是湖南人。"
             }
           ],
-          "note": "丙是浙江人。",
+          "note": "无法确定。",
           "noteTone": "negative"
         },
         {
@@ -263,7 +263,7 @@
               "text": "甲是浙江人。"
             }
           ],
-          "note": "甲是湖南人。",
+          "note": "不能推出。",
           "noteTone": "negative"
         },
         {
