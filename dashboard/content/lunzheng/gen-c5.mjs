@@ -984,7 +984,10 @@ for (const pageDef of PAGES) {
   for (const id of pageDef.questionIds) {
     const data = DATA[id];
     if (!data) throw new Error(`DATA 缺少 ${id}`);
-    blocks.push(exampleBlock({ pageId, q: question(id), ...data }));
+    const block = exampleBlock({ pageId, q: question(id), ...data });
+    // inventory 把 q316 的 endPage 记成 166（下一页章标题页），原稿实际题面在 p165。
+    if (id === "q316") block.source = "2025.上海 · 原稿 p165";
+    blocks.push(block);
   }
 
   pageDef.scans.forEach((pageNumber, index) => {

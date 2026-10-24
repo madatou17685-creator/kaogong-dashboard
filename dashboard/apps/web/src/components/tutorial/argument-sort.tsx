@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import type {
   RawArgumentSortBlock,
   RawRichParagraph,
@@ -46,6 +46,10 @@ export function ArgumentSortBlock({ block }: { block: RawArgumentSortBlock }) {
   const saved = progress.answers[block.id];
   const submitted = Boolean(saved);
   const [pending, setPending] = useState<Record<string, string>>({});
+
+  useEffect(() => {
+    if (!saved) setPending({});
+  }, [block.id, saved]);
 
   const decoded = submitted ? decodeAssignments(saved?.choice) : [];
   const chosen = submitted

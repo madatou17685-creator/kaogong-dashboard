@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, type KeyboardEvent } from "react";
+import { useEffect, useState, type KeyboardEvent } from "react";
 import type { RawExampleRevealBlock } from "@kg/tutorial";
 import { toAssetUrl } from "@kg/tutorial/asset-url";
 import {
@@ -59,6 +59,14 @@ export function QuestionCard({
     block.defaultShowAnalysis === true,
   );
   const [annotating, setAnnotating] = useState(false);
+
+  useEffect(() => {
+    if (!saved) {
+      setPendingChoice(null);
+      setExcludedKey(null);
+      setShowAnalysis(block.defaultShowAnalysis === true);
+    }
+  }, [saved, block.defaultShowAnalysis]);
 
   const options = block.options ?? [];
   const isChoice = options.length > 0;
