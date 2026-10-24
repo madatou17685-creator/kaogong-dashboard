@@ -43,7 +43,12 @@ const ROUTES = [
   { path: "/tutorials/yanyu/yanyu-c10-p2", slug: "tutorials-yanyu-c10-p2" },
   { path: "/tutorials/yanyu/yanyu-c12-p2", slug: "tutorials-yanyu-c12-p2" },
   { path: "/tutorials/xingshi/xingshi-c2-p1", slug: "tutorials-xingshi-c2-p1" },
+  { path: "/tutorials/xingshi/xingshi-c2-p2", slug: "tutorials-xingshi-c2-p2" },
   { path: "/tutorials/xingshi/xingshi-c2-p6", slug: "tutorials-xingshi-c2-p6" },
+  { path: "/tutorials/xingshi/xingshi-c3-p3", slug: "tutorials-xingshi-c3-p3" },
+  { path: "/tutorials/xingshi/xingshi-c6-p3", slug: "tutorials-xingshi-c6-p3" },
+  { path: "/tutorials/xingshi/xingshi-c7-p1", slug: "tutorials-xingshi-c7-p1" },
+  { path: "/tutorials/xingshi/xingshi-c8-p1", slug: "tutorials-xingshi-c8-p1" },
 ] as const;
 
 const THEMES = ["light", "dark"] as const;

@@ -24,6 +24,11 @@
         "targetBlockId": "xingshi-c8-p1-b4"
       },
       {
+        "id": "xingshi-c8-p1-nav-sort",
+        "label": "分类互动",
+        "targetBlockId": "xingshi-c8-p1-sort01"
+      },
+      {
         "id": "xingshi-c8-p1-nav-q1",
         "label": "2023 广东",
         "targetBlockId": "xingshi-c8-p1-q01"
@@ -132,6 +137,113 @@
           "title": "最后看选项要哪种关系",
           "description": "要「有的」需找到具体元素；要「所有」需包含关系成立"
         }
+      ]
+    },
+    {
+      "id": "xingshi-c8-p1-sort01",
+      "type": "argument-sort",
+      "title": "必然、可能还是不可能",
+      "prompt": "已知：所有 A 都是 B；有的 B 是 C。判断下面每个结论属于必然、可能，还是不可能。",
+      "buckets": [
+        {
+          "id": "necessary",
+          "label": "必然",
+          "tone": "positive"
+        },
+        {
+          "id": "possible",
+          "label": "可能",
+          "tone": "neutral"
+        },
+        {
+          "id": "impossible",
+          "label": "不可能",
+          "tone": "negative"
+        }
+      ],
+      "items": [
+        {
+          "id": "i1",
+          "text": [
+            {
+              "text": "所有 A 都是 B。"
+            }
+          ],
+          "bucket": "necessary",
+          "note": [
+            {
+              "text": "题干直接给出。"
+            }
+          ]
+        },
+        {
+          "id": "i2",
+          "text": [
+            {
+              "text": "有的 C 是 B。"
+            }
+          ],
+          "bucket": "necessary",
+          "note": [
+            {
+              "text": "「有的 B 是 C」的交集关系对称，等价于「有的 C 是 B」。"
+            }
+          ]
+        },
+        {
+          "id": "i3",
+          "text": [
+            {
+              "text": "有的 A 是 C。"
+            }
+          ],
+          "bucket": "possible",
+          "note": [
+            {
+              "text": "B 中属于 C 的那部分可能在 A 外，不能保证。"
+            }
+          ]
+        },
+        {
+          "id": "i4",
+          "text": [
+            {
+              "text": "有的 A 不是 C。"
+            }
+          ],
+          "bucket": "possible",
+          "note": [
+            {
+              "text": "A 可能全在 C 内，也可能有部分在 C 外。"
+            }
+          ]
+        },
+        {
+          "id": "i5",
+          "text": [
+            {
+              "text": "有的 A 不是 B。"
+            }
+          ],
+          "bucket": "impossible",
+          "note": [
+            {
+              "text": "与「所有 A 都是 B」直接矛盾。"
+            }
+          ]
+        }
+      ],
+      "explanation": [
+        [
+          {
+            "text": "必然=题干直接给出，或由逆否、交集对称推出；可能=存在使之为真的文氏图，也存在使之为假的图；不可能=与题干矛盾。"
+          }
+        ],
+        [
+          {
+            "text": "画图时先放 A ⊆ B，再让 B 与 C 有交集，最后检查结论在每种画法下是否都成立。"
+          }
+        ]
       ]
     },
     {

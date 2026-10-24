@@ -19,6 +19,11 @@
         "targetBlockId": "xingshi-c6-p3-b2"
       },
       {
+        "id": "xingshi-c6-p3-nav-sort",
+        "label": "分类互动",
+        "targetBlockId": "xingshi-c6-p3-sort01"
+      },
+      {
         "id": "xingshi-c6-p3-nav-q1",
         "label": "2017 广东",
         "targetBlockId": "xingshi-c6-p3-q01"
@@ -70,6 +75,113 @@
         [
           {
             "text": "两真两假时：同真组通常占掉两个真，或者迫使其中一句为假。"
+          }
+        ]
+      ]
+    },
+    {
+      "id": "xingshi-c6-p3-sort01",
+      "type": "argument-sort",
+      "title": "矛盾、同真还是不能同假",
+      "prompt": "S 均非空。判断下面每对陈述的关系：矛盾（必一真一假）、同真（可以同真也可以同假）、不能同假（至少一个为真）。",
+      "buckets": [
+        {
+          "id": "contradiction",
+          "label": "矛盾",
+          "tone": "neutral"
+        },
+        {
+          "id": "compatible",
+          "label": "同真",
+          "tone": "neutral"
+        },
+        {
+          "id": "at-least-one",
+          "label": "不能同假",
+          "tone": "neutral"
+        }
+      ],
+      "items": [
+        {
+          "id": "i1",
+          "text": [
+            {
+              "text": "「所有 S 都是 P」与「有的 S 不是 P」。"
+            }
+          ],
+          "bucket": "contradiction",
+          "note": [
+            {
+              "text": "全称肯定与特称否定互为否定，必一真一假。"
+            }
+          ]
+        },
+        {
+          "id": "i2",
+          "text": [
+            {
+              "text": "「甲是医生」与「乙是医生」。"
+            }
+          ],
+          "bucket": "compatible",
+          "note": [
+            {
+              "text": "两人可以都是医生，也可以都不是，属于普通相容。"
+            }
+          ]
+        },
+        {
+          "id": "i3",
+          "text": [
+            {
+              "text": "「有的 S 是 P」与「有的 S 不是 P」。"
+            }
+          ],
+          "bucket": "at-least-one",
+          "note": [
+            {
+              "text": "S 非空时二者至少一真；也可同时为真（下反对）。"
+            }
+          ]
+        },
+        {
+          "id": "i4",
+          "text": [
+            {
+              "text": "「A 且 B」与「A」。"
+            }
+          ],
+          "bucket": "compatible",
+          "note": [
+            {
+              "text": "A 且 B 真则 A 真；两者可同真，A 假时也可同假。"
+            }
+          ]
+        },
+        {
+          "id": "i5",
+          "text": [
+            {
+              "text": "「A 或 B」与「非 A 且 非 B」。"
+            }
+          ],
+          "bucket": "contradiction",
+          "note": [
+            {
+              "text": "「A 或 B」的否定正是「非 A 且 非 B」，必一真一假。"
+            }
+          ]
+        }
+      ],
+      "explanation": [
+        [
+          {
+            "text": "矛盾=互为否定，必一真一假；同真=可以同时为真、也可以同时为假；不能同假=至少一个为真，但可以同时为真。"
+          }
+        ],
+        [
+          {
+            "text": "「不能同真、可以同假」的上反对关系不在本题三个桶里，遇到时不要硬塞。"
           }
         ]
       ]

@@ -19,6 +19,11 @@
         "targetBlockId": "xingshi-c3-p3-b2"
       },
       {
+        "id": "xingshi-c3-p3-nav-sort",
+        "label": "分类互动",
+        "targetBlockId": "xingshi-c3-p3-sort01"
+      },
+      {
         "id": "xingshi-c3-p3-nav-q1",
         "label": "2022 广东（修改）",
         "targetBlockId": "xingshi-c3-p3-q01"
@@ -85,6 +90,108 @@
         [
           {
             "text": "「除哪项外」的选项，先确认三条同义、一条反向；反向的那条就是答案。"
+          }
+        ]
+      ]
+    },
+    {
+      "id": "xingshi-c3-p3-sort01",
+      "type": "argument-sort",
+      "title": "肯前、否后还是推不出",
+      "prompt": "已知 A → B，判断下面每个推理属于肯前、否后，还是推不出。",
+      "buckets": [
+        {
+          "id": "affirm",
+          "label": "肯前",
+          "tone": "positive"
+        },
+        {
+          "id": "deny",
+          "label": "否后",
+          "tone": "positive"
+        },
+        {
+          "id": "none",
+          "label": "推不出",
+          "tone": "negative"
+        }
+      ],
+      "items": [
+        {
+          "id": "i1",
+          "text": [
+            {
+              "text": "已知 A 为真，推出 B 为真。"
+            }
+          ],
+          "bucket": "affirm",
+          "note": [
+            {
+              "text": "肯定前件，条件句直接给出后件。"
+            }
+          ]
+        },
+        {
+          "id": "i2",
+          "text": [
+            {
+              "text": "已知 B 为假，推出 A 为假。"
+            }
+          ],
+          "bucket": "deny",
+          "note": [
+            {
+              "text": "否定后件，逆否得 ¬A。"
+            }
+          ]
+        },
+        {
+          "id": "i3",
+          "text": [
+            {
+              "text": "已知 A 为假，推出 B 为假。"
+            }
+          ],
+          "bucket": "none",
+          "note": [
+            {
+              "text": "否定前件：A 假不约束 B，B 可真可假。"
+            }
+          ]
+        },
+        {
+          "id": "i4",
+          "text": [
+            {
+              "text": "已知 B 为真，推出 A 为真。"
+            }
+          ],
+          "bucket": "none",
+          "note": [
+            {
+              "text": "肯定后件：B 真可能另有原因，不能反推 A。"
+            }
+          ]
+        },
+        {
+          "id": "i5",
+          "text": [
+            {
+              "text": "已知 A 为假，推出 B 为真。"
+            }
+          ],
+          "bucket": "none",
+          "note": [
+            {
+              "text": "仍是否定前件：只能知道 B 不确定，不能确定 B 真。"
+            }
+          ]
+        }
+      ],
+      "explanation": [
+        [
+          {
+            "text": "肯前（A 真 → B 真）和否后（B 假 → A 假）是有效推理；否前（A 假）和肯后（B 真）都不能推出确定结论。"
           }
         ]
       ]

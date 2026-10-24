@@ -19,6 +19,11 @@
         "targetBlockId": "xingshi-c2-p2-b2"
       },
       {
+        "id": "xingshi-c2-p2-nav-sort",
+        "label": "分类互动",
+        "targetBlockId": "xingshi-c2-p2-sort01"
+      },
+      {
         "id": "xingshi-c2-p2-nav-q1",
         "label": "2023 陕西",
         "targetBlockId": "xingshi-c2-p2-q01"
@@ -93,6 +98,113 @@
         [
           {
             "text": "否定前件、肯定后件都推不出确定结论。选项里出现「一定」「必然」时，先检查它是不是从后件反推前件。"
+          }
+        ]
+      ]
+    },
+    {
+      "id": "xingshi-c2-p2-sort01",
+      "type": "argument-sort",
+      "title": "顺推、逆否还是推不出",
+      "prompt": "已知 A → B → C，判断下面每个推理用的是顺推、逆否，还是推不出。",
+      "buckets": [
+        {
+          "id": "forward",
+          "label": "顺推",
+          "tone": "positive"
+        },
+        {
+          "id": "contrapositive",
+          "label": "逆否",
+          "tone": "positive"
+        },
+        {
+          "id": "none",
+          "label": "推不出",
+          "tone": "negative"
+        }
+      ],
+      "items": [
+        {
+          "id": "i1",
+          "text": [
+            {
+              "text": "已知 A 为真，推出 B 为真。"
+            }
+          ],
+          "bucket": "forward",
+          "note": [
+            {
+              "text": "肯定前件：A 真 → B 真，是顺着箭头走。"
+            }
+          ]
+        },
+        {
+          "id": "i2",
+          "text": [
+            {
+              "text": "已知 C 为假，推出 A 为假。"
+            }
+          ],
+          "bucket": "contrapositive",
+          "note": [
+            {
+              "text": "否定后件：¬C → ¬B → ¬A，连续逆否。"
+            }
+          ]
+        },
+        {
+          "id": "i3",
+          "text": [
+            {
+              "text": "已知 A 为假，推出 B 为假。"
+            }
+          ],
+          "bucket": "none",
+          "note": [
+            {
+              "text": "否定前件：A 假时 B 可真可假，不能推出 B 假。"
+            }
+          ]
+        },
+        {
+          "id": "i4",
+          "text": [
+            {
+              "text": "已知 B 为真，推出 A 为真。"
+            }
+          ],
+          "bucket": "none",
+          "note": [
+            {
+              "text": "肯定后件：B 真可能是别的原因，不能反推 A。"
+            }
+          ]
+        },
+        {
+          "id": "i5",
+          "text": [
+            {
+              "text": "已知 B 为假，推出 A 为假。"
+            }
+          ],
+          "bucket": "contrapositive",
+          "note": [
+            {
+              "text": "否定后件：A → B，¬B → ¬A，是逆否。"
+            }
+          ]
+        }
+      ],
+      "explanation": [
+        [
+          {
+            "text": "顺推只认肯定前件，逆否只认否定后件；否定前件、肯定后件都只能得到不确定。"
+          }
+        ],
+        [
+          {
+            "text": "链式条件可以逐段顺推，也可以逐段逆否，但不能跳步反推。"
           }
         ]
       ]

@@ -24,6 +24,11 @@
         "targetBlockId": "xingshi-c7-p1-b4"
       },
       {
+        "id": "xingshi-c7-p1-nav-sort",
+        "label": "分类互动",
+        "targetBlockId": "xingshi-c7-p1-sort01"
+      },
+      {
         "id": "xingshi-c7-p1-nav-q1",
         "label": "2018 江苏",
         "targetBlockId": "xingshi-c7-p1-q01"
@@ -142,6 +147,113 @@
             ]
           ]
         }
+      ]
+    },
+    {
+      "id": "xingshi-c7-p1-sort01",
+      "type": "argument-sort",
+      "title": "确定、不确定还是无关",
+      "prompt": "甲、乙、丙、丁四人分别坐在 1–4 号，一人一座。已知：甲在 1 或 2 号；乙不在 3 号；丙在 4 号。判断下面每句话属于确定、不确定，还是无关。",
+      "buckets": [
+        {
+          "id": "certain",
+          "label": "确定",
+          "tone": "positive"
+        },
+        {
+          "id": "unsure",
+          "label": "不确定",
+          "tone": "neutral"
+        },
+        {
+          "id": "irrelevant",
+          "label": "无关",
+          "tone": "neutral"
+        }
+      ],
+      "items": [
+        {
+          "id": "i1",
+          "text": [
+            {
+              "text": "丙坐在 4 号。"
+            }
+          ],
+          "bucket": "certain",
+          "note": [
+            {
+              "text": "题干直接给出。"
+            }
+          ]
+        },
+        {
+          "id": "i2",
+          "text": [
+            {
+              "text": "丁坐在 3 号。"
+            }
+          ],
+          "bucket": "certain",
+          "note": [
+            {
+              "text": "丙占 4；乙不在 3，甲只在 1/2，3 号只能是丁。"
+            }
+          ]
+        },
+        {
+          "id": "i3",
+          "text": [
+            {
+              "text": "乙坐在 1 号。"
+            }
+          ],
+          "bucket": "unsure",
+          "note": [
+            {
+              "text": "乙可在 1 或 2，取决于甲怎么坐。"
+            }
+          ]
+        },
+        {
+          "id": "i4",
+          "text": [
+            {
+              "text": "甲坐在乙前面。"
+            }
+          ],
+          "bucket": "unsure",
+          "note": [
+            {
+              "text": "甲、乙占 1/2，谁前谁后都可能。"
+            }
+          ]
+        },
+        {
+          "id": "i5",
+          "text": [
+            {
+              "text": "今天下雨了。"
+            }
+          ],
+          "bucket": "irrelevant",
+          "note": [
+            {
+              "text": "天气与座位安排没有约束关系。"
+            }
+          ]
+        }
+      ],
+      "explanation": [
+        [
+          {
+            "text": "确定=由条件必然推出；不确定=存在多种满足条件的安排；无关=陈述与条件约束的对象无关。"
+          }
+        ],
+        [
+          {
+            "text": "先填死条件（丙=4），再把剩余位置枚举出来，确定与不确定就分开了。"
+          }
+        ]
       ]
     },
     {
