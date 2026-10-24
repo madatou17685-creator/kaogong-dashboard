@@ -339,17 +339,19 @@ export function validatePage(
   return problems;
 }
 
-/** 剥离作者字段（answerVerified / answerSource） */
+/** 剥离作者字段（answerVerified / answerSource / answerNote） */
 export function stripAuthorFields(page: AuthoredPage): RawPage {
   const blocks = page.blocks.map((block) => {
     const record = { ...(block as unknown as Record<string, unknown>) };
     delete record.answerVerified;
     delete record.answerSource;
+    delete record.answerNote;
     return record as unknown as RawBlock;
   });
   const pageRecord = { ...page, blocks } as unknown as Record<string, unknown>;
   delete pageRecord.answerVerified;
   delete pageRecord.answerSource;
+  delete pageRecord.answerNote;
   return pageRecord as unknown as RawPage;
 }
 

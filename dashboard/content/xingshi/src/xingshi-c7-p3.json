@@ -448,7 +448,8 @@
       ],
       "answer": "C",
       "answerVerified": true,
-      "answerSource": "highlight+logic",
+      "answerSource": "logic-only",
+      "answerNote": "红笔标在 B，但 B 使研发、生产都是博士，与「学历各不相同」冲突；逻辑取 C。",
       "analysis": [
         [
           {

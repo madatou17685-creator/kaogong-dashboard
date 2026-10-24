@@ -209,7 +209,8 @@
       ],
       "answer": "C",
       "answerVerified": true,
-      "answerSource": "highlight+logic",
+      "answerSource": "logic-only",
+      "answerNote": "原稿无荧光笔候选；丙必去→乙不去；甲去→丁去，甲、丙、丁三人同去与所有条件兼容，逻辑取 C。",
       "analysis": [
         [
           {

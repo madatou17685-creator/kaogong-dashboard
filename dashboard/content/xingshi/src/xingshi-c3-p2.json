@@ -719,7 +719,8 @@
       ],
       "answer": "D",
       "answerVerified": true,
-      "answerSource": "highlight+logic",
+      "answerSource": "logic-only",
+      "answerNote": "原稿无荧光笔候选；A→B、B→非C 串联得 A→非C，逻辑取 D。",
       "analysis": [
         [
           {

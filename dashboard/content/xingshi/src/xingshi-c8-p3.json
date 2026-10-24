@@ -136,7 +136,8 @@
       ],
       "answer": "C",
       "answerVerified": true,
-      "answerSource": "highlight+logic",
+      "answerSource": "logic-only",
+      "answerNote": "红笔标在 D，但 D 与结论无关；补前提「所有舞蹈教师都是女教师」取 C。",
       "analysis": [
         [
           {

@@ -1,4 +1,4 @@
-import { existsSync } from "node:fs";
+import { existsSync, readFileSync, readdirSync } from "node:fs";
 import path from "node:path";
 import katex from "katex";
 import {
@@ -224,6 +224,87 @@ export const xingshiGroup = createTutorialGroup({
         } finally {
           opened.db.close();
         }
+      },
+    },
+    {
+      id: "XSL-19",
+      name: "答案来源口径与 logic-only 白名单",
+      run: async (): Promise<CheckResult> => {
+        const definition = getTutorialDefinition("xingshi");
+        if (!definition) {
+          return { ok: false, detail: "registry 里没有 xingshi" };
+        }
+        const srcDir = path.join(tutorialContentDir(definition), "src");
+        const files = readdirSync(srcDir).filter((name) =>
+          name.endsWith(".json"),
+        );
+        const allowed = new Set(["highlight+logic", "logic-only"]);
+        const expectedLogicOnly = new Set([
+          "xingshi-c3-p2-q07",
+          "xingshi-c5-p3-q02",
+          "xingshi-c7-p3-q05",
+          "xingshi-c8-p3-q01",
+        ]);
+        const logicOnly: string[] = [];
+        const problems: string[] = [];
+        let total = 0;
+
+        for (const file of files) {
+          const page = JSON.parse(
+            readFileSync(path.join(srcDir, file), "utf8"),
+          ) as {
+            blocks?: Array<{
+              id?: unknown;
+              type?: unknown;
+              answerSource?: unknown;
+              answerNote?: unknown;
+            }>;
+          };
+          for (const block of page.blocks ?? []) {
+            if (block.type !== "example-reveal") continue;
+            total += 1;
+            const id =
+              typeof block.id === "string" ? block.id : `${file}#(无 id)`;
+            const source =
+              typeof block.answerSource === "string" ? block.answerSource : "";
+            if (!allowed.has(source)) {
+              problems.push(`${id} answerSource=${source || "(缺失)"}`);
+              continue;
+            }
+            if (source !== "logic-only") continue;
+            logicOnly.push(id);
+            if (
+              typeof block.answerNote !== "string" ||
+              block.answerNote.trim().length === 0
+            ) {
+              problems.push(`${id} logic-only 缺 answerNote`);
+            }
+          }
+        }
+
+        const unexpected = logicOnly.filter(
+          (id) => !expectedLogicOnly.has(id),
+        );
+        const missing = [...expectedLogicOnly].filter(
+          (id) => !logicOnly.includes(id),
+        );
+        if (unexpected.length > 0) {
+          problems.push(`多出的 logic-only：${unexpected.join("、")}`);
+        }
+        if (missing.length > 0) {
+          problems.push(`缺少的 logic-only：${missing.join("、")}`);
+        }
+        if (problems.length > 0) {
+          return {
+            ok: false,
+            detail: problems.join("；"),
+            repro: "npm run verify -- --only=XSL-19",
+          };
+        }
+        return {
+          ok: true,
+          detail: `${total} 题：${total - logicOnly.length} highlight+logic / ${logicOnly.length} logic-only（白名单 4 条一致，answerNote 均非空）`,
+        };
       },
     },
   ],
