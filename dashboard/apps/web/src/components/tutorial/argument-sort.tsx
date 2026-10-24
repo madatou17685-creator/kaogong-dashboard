@@ -12,8 +12,8 @@ import {
 } from "@kg/tutorial/argument-blocks";
 import { Check, RotateCcw, X } from "lucide-react";
 import {
-  RichParagraph,
   RichParagraphs,
+  RichText,
 } from "@/components/tutorial/rich-text";
 import { useTutorialProgress } from "@/components/tutorial/use-tutorial-progress";
 import { cn } from "@/lib/cn";
@@ -28,7 +28,11 @@ function BlockText({
   if (typeof value === "string") {
     return <span className={className}>{value}</span>;
   }
-  return <RichParagraph tokens={value} className={className} />;
+  return (
+    <span className={className}>
+      <RichText tokens={value} />
+    </span>
+  );
 }
 
 /**
@@ -131,7 +135,10 @@ export function ArgumentSortBlock({ block }: { block: RawArgumentSortBlock }) {
                   {index + 1}
                 </span>
                 <div className="min-w-0 flex-1 text-[13.5px] leading-[1.8] text-ink">
-                  <BlockText value={item.text} />
+                  <BlockText
+                    value={item.text}
+                    className="text-[13.5px] leading-[1.8] text-ink"
+                  />
                 </div>
                 {submitted ? (
                   itemCorrect ? (
@@ -173,9 +180,12 @@ export function ArgumentSortBlock({ block }: { block: RawArgumentSortBlock }) {
                       : ""}
                   </p>
                   {item.note ? (
-                    <p className="border-l-2 border-line pl-2 text-[12px] leading-5 text-muted">
-                      <BlockText value={item.note} />
-                    </p>
+                    <div className="border-l-2 border-line pl-2 text-[12px] leading-5 text-muted">
+                      <BlockText
+                        value={item.note}
+                        className="text-[12px] leading-5 text-muted"
+                      />
+                    </div>
                   ) : null}
                 </div>
               ) : null}

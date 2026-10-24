@@ -23,11 +23,12 @@ import { ArgumentSortBlock } from "@/components/tutorial/argument-sort";
 import { BlockNote } from "@/components/tutorial/block-note";
 
 /**
- * type → 组件（T9.4–T9.7）
+ * type → 组件（T9.4–T9.7 / M12.3）
  *
- * 15 种块全部有落点：
- *  - 11 个简单块 + table + formula 是 RSC
- *  - example-reveal / material-highlight 是客户端小岛
+ * 18 种块全部有落点：
+ *  - prose / section-heading / callout / tip / key-point / table / formula / flow /
+ *    compare / accordion / card-grid / media / cta-panel / pdf-page 是 RSC
+ *  - example-reveal / material-highlight / argument-structure / argument-sort 是客户端小岛
  *  - 未知块走 <details> 原始 JSON
  */
 function renderBlock(block: RawBlock, tutorialKey: string, pdfPageGroup: PdfPageEntry[]) {

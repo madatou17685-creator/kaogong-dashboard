@@ -12,7 +12,8 @@
  * 目录一次写全 78 页（导学 + 第 1–10 章）；只有作者稿存在的页 accessible=true，
  * 因此教程卡如实显示「已导入 X / 78」，目录只列已导入页。
  *
- * 本卡（M12.1）不写作者稿、不写 outline/manifest；LUN-19 只占位。
+ * 本卡（M12.1）不写作者稿、不写 outline/manifest；M12.2a 起作者稿存在时
+ * 正常生成 pages/outline/manifest；LUN-19 在 M12.3 起真实校验两种互动块。
  */
 import path from "node:path";
 import { fileURLToPath } from "node:url";

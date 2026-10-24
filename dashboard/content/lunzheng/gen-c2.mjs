@@ -8,6 +8,7 @@
  * 题 block id 用 `lunzheng-c2-pX-qNNN`，与审计题号绑定，后续不重编号。
  */
 import {
+  accordionBlock,
   argumentSortBlock,
   argumentStructureBlock,
   exampleBlock,
@@ -989,6 +990,25 @@ for (const pageDef of PAGES) {
       }),
     );
   }
+  if (pageId === "lunzheng-c2-p6") {
+    blocks.push(
+      accordionBlock({
+        id: `${pageId}-pre2000`,
+        title: "1999.10.17 · 管理知识调查（pre2000，不纳入互动）",
+        items: [
+          {
+            title: "1999.10.17 · 管理知识调查",
+            summary: "答案 D；pre2000 标签，不纳入 349/342/7 互动基线。",
+            content: [
+              "题干：为了估计当前人们管理基本知识掌握的水平，《管理者》杂志在读者中开展了一次管理知识有奖问答活动。答卷评分后发现，60％的参加者对于管理基本知识掌握的水平很高，30％左右的参加者也表现出了一定的水平。《管理者》杂志因此得出结论，目前社会群众对于管理基本知识的掌握还是不错的。以下哪项如果为真，则最能削弱以上结论？",
+              "选项：A. 管理基本知识的范围很广，仅凭一次答卷就得出结论未免过于草率。B. 掌握了管理基本知识与管理水平的真正提高还有相当的距离。C. 并非所有《管理者》的读者参加了此次答卷活动，其可信度值得商榷。D. 从发行渠道看，《管理者》的读者主要是高学历者和实际的经营管理者。E. 并不是所有人都那么认真。有少数人照抄了别人的答卷，还获了奖。",
+              "答案 D：杂志读者主要是高学历者和经营管理者，不能代表“社会群众”，样本不具代表性，结论被削弱。A/C 只质疑调查方式，力度弱；B 讨论知识到水平的距离；E 是少数人抄袭。本题标签为 1999 年，任务书题首规则只覆盖 20xx/例题，故只做静态参考，不做互动。",
+            ],
+          },
+        ],
+      }),
+    );
+  }
   pageDef.scans.forEach((pageNumber, index) => {
     blocks.push(pdfBlock(pageId, pageNumber, index));
   });
@@ -1012,6 +1032,13 @@ for (const pageDef of PAGES) {
       id: "s4",
       label: "结构拆解",
       targetBlockId: `${pageId}-as01`,
+    });
+  }
+  if (pageId === "lunzheng-c2-p6") {
+    navItems.push({
+      id: "s4",
+      label: "pre2000 参考",
+      targetBlockId: `${pageId}-pre2000`,
     });
   }
   navItems.push({

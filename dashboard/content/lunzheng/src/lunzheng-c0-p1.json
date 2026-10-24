@@ -30,13 +30,13 @@
       },
       {
         "id": "s4",
-        "label": "真题演练",
-        "targetBlockId": "lunzheng-c0-p1-q001"
+        "label": "结构拆解",
+        "targetBlockId": "lunzheng-c0-p1-as01"
       },
       {
         "id": "s5",
-        "label": "结构拆解",
-        "targetBlockId": "lunzheng-c0-p1-as01"
+        "label": "真题演练",
+        "targetBlockId": "lunzheng-c0-p1-q001"
       },
       {
         "id": "s6",

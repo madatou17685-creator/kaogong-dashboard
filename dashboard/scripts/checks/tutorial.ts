@@ -230,10 +230,10 @@ export const xingshiGroup = createTutorialGroup({
 });
 
 /**
- * 论证逻辑（薛睿）：17 条内容检查 + LUN-18 考点路径 + LUN-19 互动块占位。
+ * 论证逻辑（薛睿）：17 条内容检查 + LUN-18 考点路径 + LUN-19 互动块结构。
  *
- * M12.1 只注册骨架：内容未导入时 17 条基础检查全部 skip；
- * LUN-18 仍校验 keypoints.ts 的路径；LUN-19 等 M12.3 实现后改为真实校验。
+ * 内容未导入时 17 条基础检查全部 skip；LUN-18 仍校验 keypoints.ts 的路径；
+ * LUN-19 读取已导入页，逐块校验 argument-structure / argument-sort。
  */
 export const lunzhengGroup = createTutorialGroup({
   key: "lunzheng",
