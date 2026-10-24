@@ -87,7 +87,7 @@
     {
       "id": "xingshi-c7-p2-q01",
       "type": "example-reveal",
-      "source": "2017 江苏 · 问 1",
+      "source": "2017 江苏 · 问 1 · 原稿 p66",
       "title": "白茶在 3 号：黑茶在哪",
       "isRealQuestion": true,
       "wrongNotebookEligible": false,
@@ -160,7 +160,7 @@
     {
       "id": "xingshi-c7-p2-q02",
       "type": "example-reveal",
-      "source": "2017 江苏 · 问 2",
+      "source": "2017 江苏 · 问 2 · 原稿 p66",
       "title": "绿茶在 2 号：黑茶在哪",
       "isRealQuestion": true,
       "wrongNotebookEligible": false,
@@ -233,7 +233,7 @@
     {
       "id": "xingshi-c7-p2-q03",
       "type": "example-reveal",
-      "source": "2017 江苏 · 问 3",
+      "source": "2017 江苏 · 问 3 · 原稿 p66",
       "title": "黑茶在 5 号：绿茶在哪",
       "isRealQuestion": true,
       "wrongNotebookEligible": false,
@@ -306,7 +306,7 @@
     {
       "id": "xingshi-c7-p2-q04",
       "type": "example-reveal",
-      "source": "2022 国考",
+      "source": "2022 国考 · 原稿 p66",
       "title": "五个柜子：怎么推出三号赤铁矿",
       "isRealQuestion": true,
       "wrongNotebookEligible": false,
@@ -379,7 +379,7 @@
     {
       "id": "xingshi-c7-p2-q05",
       "type": "example-reveal",
-      "source": "例题",
+      "source": "例题 · 原稿 pp.66–67",
       "title": "赤铁 / 黑云母：哪个一定为真",
       "isRealQuestion": true,
       "wrongNotebookEligible": false,
@@ -462,7 +462,7 @@
     {
       "id": "xingshi-c7-p2-q06",
       "type": "example-reveal",
-      "source": "2023 国考",
+      "source": "2023 国考 · 原稿 p67",
       "title": "五个项目：叶未参加高山滑雪",
       "isRealQuestion": true,
       "wrongNotebookEligible": false,

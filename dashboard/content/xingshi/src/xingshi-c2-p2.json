@@ -100,7 +100,7 @@
     {
       "id": "xingshi-c2-p2-q01",
       "type": "example-reveal",
-      "source": "2023 陕西",
+      "source": "2023 陕西 · 原稿 p4",
       "title": "六位医生：施文确定无法参加",
       "isRealQuestion": true,
       "wrongNotebookEligible": false,
@@ -173,7 +173,7 @@
     {
       "id": "xingshi-c2-p2-q02",
       "type": "example-reveal",
-      "source": "2024 省联考",
+      "source": "2024 省联考 · 原稿 pp.4–5",
       "title": "谁是卧底：两人的身份",
       "isRealQuestion": true,
       "wrongNotebookEligible": false,
@@ -246,7 +246,7 @@
     {
       "id": "xingshi-c2-p2-q03",
       "type": "example-reveal",
-      "source": "2020 山东",
+      "source": "2020 山东 · 原稿 p5",
       "title": "志愿者报名：小灰已经报名",
       "isRealQuestion": true,
       "wrongNotebookEligible": false,
@@ -319,7 +319,7 @@
     {
       "id": "xingshi-c2-p2-q04",
       "type": "example-reveal",
-      "source": "2019 北京",
+      "source": "2019 北京 · 原稿 pp.5–6",
       "title": "六位教师：谁一定选上",
       "isRealQuestion": true,
       "wrongNotebookEligible": false,
@@ -392,7 +392,7 @@
     {
       "id": "xingshi-c2-p2-q05",
       "type": "example-reveal",
-      "source": "2016 管综联考",
+      "source": "2016 管综联考 · 原稿 p6",
       "title": "县委值班：王书记去哪",
       "isRealQuestion": true,
       "wrongNotebookEligible": false,
@@ -475,7 +475,7 @@
     {
       "id": "xingshi-c2-p2-q06",
       "type": "example-reveal",
-      "source": "2018 上海",
+      "source": "2018 上海 · 原稿 pp.6–7",
       "title": "工会寒假安排：王主席在哪过年",
       "isRealQuestion": true,
       "wrongNotebookEligible": false,

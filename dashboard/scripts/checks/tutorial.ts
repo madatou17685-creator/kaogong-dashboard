@@ -307,6 +307,58 @@ export const xingshiGroup = createTutorialGroup({
         };
       },
     },
+    {
+      id: "XSL-20",
+      name: "逐题 source 带原稿页码",
+      run: async (): Promise<CheckResult> => {
+        const definition = getTutorialDefinition("xingshi");
+        if (!definition) {
+          return { ok: false, detail: "registry 里没有 xingshi" };
+        }
+        const srcDir = path.join(tutorialContentDir(definition), "src");
+        const files = readdirSync(srcDir).filter((name) =>
+          name.endsWith(".json"),
+        );
+        const bad: string[] = [];
+        let total = 0;
+
+        for (const file of files) {
+          const page = JSON.parse(
+            readFileSync(path.join(srcDir, file), "utf8"),
+          ) as {
+            blocks?: Array<{
+              id?: unknown;
+              type?: unknown;
+              source?: unknown;
+            }>;
+          };
+          for (const block of page.blocks ?? []) {
+            if (block.type !== "example-reveal") continue;
+            total += 1;
+            if (!/原稿\s*p{1,2}\.?\d/u.test(String(block.source ?? ""))) {
+              bad.push(
+                typeof block.id === "string" ? block.id : `${file}#(无 id)`,
+              );
+            }
+          }
+        }
+
+        if (total === 0) {
+          return { ok: false, detail: "没有 example-reveal 块" };
+        }
+        if (bad.length > 0) {
+          return {
+            ok: false,
+            detail: `${bad.length}/${total} 条缺原稿页码：${bad.join("、")}`,
+            repro: "node content/xingshi/.tmp/patch-sources.mjs",
+          };
+        }
+        return {
+          ok: true,
+          detail: `${total}/${total} 条 example-reveal.source 均带原稿页码`,
+        };
+      },
+    },
   ],
 });
 

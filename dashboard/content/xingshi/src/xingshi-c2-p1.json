@@ -160,7 +160,7 @@
     {
       "id": "xingshi-c2-p1-q01",
       "type": "example-reveal",
-      "source": "例题 1",
+      "source": "例题 1 · 原稿 pp.1–2",
       "title": "一句话条件句：哪些事实能确定",
       "isRealQuestion": true,
       "wrongNotebookEligible": false,
@@ -319,7 +319,7 @@
     {
       "id": "xingshi-c2-p1-q02",
       "type": "example-reveal",
-      "source": "例题 4",
+      "source": "例题 4 · 原稿 p3",
       "title": "逆否：否定后件就否定前件",
       "isRealQuestion": true,
       "wrongNotebookEligible": false,
@@ -392,7 +392,7 @@
     {
       "id": "xingshi-c2-p1-q03",
       "type": "example-reveal",
-      "source": "2020 国考",
+      "source": "2020 国考 · 原稿 p3",
       "title": "五句条件接成链：小李没时间",
       "isRealQuestion": true,
       "wrongNotebookEligible": false,
@@ -465,7 +465,7 @@
     {
       "id": "xingshi-c2-p1-q04",
       "type": "example-reveal",
-      "source": "2016 国考",
+      "source": "2016 国考 · 原稿 pp.3–4",
       "title": "六节目终审：舞蹈 E 不能过",
       "isRealQuestion": true,
       "wrongNotebookEligible": false,

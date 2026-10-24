@@ -82,7 +82,7 @@
     {
       "id": "xingshi-c6-p4-q01",
       "type": "example-reveal",
-      "source": "2022 广东",
+      "source": "2022 广东 · 原稿 p52",
       "title": "两件作品：只有一个猜测正确",
       "isRealQuestion": true,
       "wrongNotebookEligible": false,
@@ -155,7 +155,7 @@
     {
       "id": "xingshi-c6-p4-q02",
       "type": "example-reveal",
-      "source": "2023 广东",
+      "source": "2023 广东 · 原稿 pp.52–53",
       "title": "课题评审：必然错误",
       "isRealQuestion": true,
       "wrongNotebookEligible": false,
@@ -228,7 +228,7 @@
     {
       "id": "xingshi-c6-p4-q03",
       "type": "example-reveal",
-      "source": "2025 国考",
+      "source": "2025 国考 · 原稿 p53",
       "title": "四方桌：只有一人说真话",
       "isRealQuestion": true,
       "wrongNotebookEligible": false,
@@ -301,7 +301,7 @@
     {
       "id": "xingshi-c6-p4-q04",
       "type": "example-reveal",
-      "source": "2025 浙江",
+      "source": "2025 浙江 · 原稿 p53",
       "title": "歌唱比赛：只有一名观众猜对",
       "isRealQuestion": true,
       "wrongNotebookEligible": false,
@@ -374,7 +374,7 @@
     {
       "id": "xingshi-c6-p4-q05",
       "type": "example-reveal",
-      "source": "2023 陕西",
+      "source": "2023 陕西 · 原稿 pp.53–54",
       "title": "四队出场顺序：只有一人预测为真",
       "isRealQuestion": true,
       "wrongNotebookEligible": false,

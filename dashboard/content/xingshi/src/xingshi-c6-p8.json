@@ -107,7 +107,7 @@
     {
       "id": "xingshi-c6-p8-q01",
       "type": "example-reveal",
-      "source": "2020 山东",
+      "source": "2020 山东 · 原稿 pp.60–61",
       "title": "企业捐赠：四句话两真两假",
       "isRealQuestion": true,
       "wrongNotebookEligible": false,
@@ -180,7 +180,7 @@
     {
       "id": "xingshi-c6-p8-q02",
       "type": "example-reveal",
-      "source": "2024 四川",
+      "source": "2024 四川 · 原稿 p61",
       "title": "瓷器：两真两假",
       "isRealQuestion": true,
       "wrongNotebookEligible": false,
@@ -253,7 +253,7 @@
     {
       "id": "xingshi-c6-p8-q03",
       "type": "example-reveal",
-      "source": "2018 国考",
+      "source": "2018 国考 · 原稿 p61",
       "title": "游泳队测试：只有一位教练正确",
       "isRealQuestion": true,
       "wrongNotebookEligible": false,
@@ -326,7 +326,7 @@
     {
       "id": "xingshi-c6-p8-q04",
       "type": "example-reveal",
-      "source": "2018 陕西",
+      "source": "2018 陕西 · 原稿 pp.61–62",
       "title": "英语成绩：只有一人断定属实",
       "isRealQuestion": true,
       "wrongNotebookEligible": false,
@@ -399,7 +399,7 @@
     {
       "id": "xingshi-c6-p8-q05",
       "type": "example-reveal",
-      "source": "2018 山东",
+      "source": "2018 山东 · 原稿 p62",
       "title": "作业：只有一人说的不对",
       "isRealQuestion": true,
       "wrongNotebookEligible": false,
@@ -472,7 +472,7 @@
     {
       "id": "xingshi-c6-p8-q06",
       "type": "example-reveal",
-      "source": "2023 福建省事业单位",
+      "source": "2023 福建省事业单位 · 原稿 p62",
       "title": "早餐：三句话只有一句真",
       "isRealQuestion": true,
       "wrongNotebookEligible": false,
@@ -545,7 +545,7 @@
     {
       "id": "xingshi-c6-p8-q07",
       "type": "example-reveal",
-      "source": "2022 北京",
+      "source": "2022 北京 · 原稿 pp.62–63",
       "title": "十五名讲解员：只有两个为真",
       "isRealQuestion": true,
       "wrongNotebookEligible": false,
@@ -618,7 +618,7 @@
     {
       "id": "xingshi-c6-p8-q08",
       "type": "example-reveal",
-      "source": "2022 上海",
+      "source": "2022 上海 · 原稿 p63",
       "title": "42 人工作室：只有一人说对",
       "isRealQuestion": true,
       "wrongNotebookEligible": false,
@@ -691,7 +691,7 @@
     {
       "id": "xingshi-c6-p8-q09",
       "type": "example-reveal",
-      "source": "2022 山东",
+      "source": "2022 山东 · 原稿 pp.63–64",
       "title": "三种检测仪：只有一种说法真",
       "isRealQuestion": true,
       "wrongNotebookEligible": false,
