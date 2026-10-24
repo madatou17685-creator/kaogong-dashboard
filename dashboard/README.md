@@ -231,13 +231,28 @@ tailscale serve reset        # 关闭反代
 ## 9. 验收
 
 ```bash
-npm test          # 纯函数单测：137/137
-npm run verify    # 数据基线：174/174（RPT 组需要网络 + 有效 cookie；教程内容缺失时 skip）
+npm test          # 纯函数单测：162/162
+npm run verify    # 数据基线：193/193（RPT 组需要网络 + 有效 cookie；教程内容缺失时 skip）
 npm run typecheck
 npm run build
 ```
 
-分组：`RPT 9 / HIS 8 / SES 11 / ANS 12 / SNP 9 / ERR 4 / INV 5 / RTY 5 / M2 38 / M4 11 / M5 4 / WEB 6 / TUT 17 / YAN 17 / XSL 18 = 174`。
+分组：`RPT 9 / HIS 8 / SES 11 / ANS 12 / SNP 9 / ERR 4 / INV 5 / RTY 5 / M2 38 / M4 11 / M5 4 / WEB 6 / TUT 17 / YAN 17 / XSL 18 / LUN 19 = 193`。
+
+教程单独验收：
+
+```bash
+npm run tutorial:verify -- --tutorial all   # 四教程各 17/17
+# 资料分析 42 页 / 297 题；言语 29 页 / 142 题；形式逻辑 34 页 / 154 题
+# 论证逻辑 78/78 页 / 356 题 / 200 原稿 / 12+12 互动
+
+# 论证逻辑证据（3108 已启动时）
+npm run screenshots -- --base=http://127.0.0.1:3108 \
+  --only=tutorials,tutorials-lunzheng-c0-p1,tutorials-lunzheng-c2-p1,tutorials-lunzheng-c3-p1,tutorials-lunzheng-c10-p1 \
+  --out=docs/evidence/t13-lunzheng
+npm run a11y -- --base=http://127.0.0.1:3108 --out=docs/evidence/t13-lunzheng/a11y.json
+npm run e2e:lunzheng -- --base=http://127.0.0.1:3108 --out=docs/evidence/t13-lunzheng/e2e.json
+```
 
 ```bash
 npm run verify -- --only=RPT
@@ -255,7 +270,7 @@ apps/web         Next.js 仪表盘（只读）
 deploy/launchd   launchd plist 模板
 deploy/install.sh / uninstall.sh
 scripts/verify.ts 数据基线校验
-content/         教程内容（资料分析 / 言语 / 形式逻辑；除 src/ 作者稿外 gitignore）
+content/         教程内容（资料分析 / 言语 / 形式逻辑 / 论证逻辑；除 src/ 作者稿外 gitignore）
 data/fenbi.db    SQLite（gitignore）
 backups/         备份（gitignore）
 logs/            launchd 日志（gitignore）

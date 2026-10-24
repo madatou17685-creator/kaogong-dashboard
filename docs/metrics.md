@@ -237,6 +237,6 @@ ROI     = gap × effective_q(module) × share / (1 + ln(1+unans))
 ## 15. 验收
 
 ```bash
-npm run verify   # 174/174；RPT 需要网络 + 有效 cookie
-npm test         # 126/126
+npm run verify   # 193/193；RPT 需要网络 + 有效 cookie
+npm test         # 162/162
 ```

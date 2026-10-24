@@ -9,7 +9,9 @@
 | [`dashboard/`](dashboard/) | 代码根（npm workspaces）；**运维手册见 [`dashboard/README.md`](dashboard/README.md)** |
 | [`学习仪表盘-任务书.md`](学习仪表盘-任务书.md) | 实施任务书：任务卡、数据基线、验收标准 |
 | [`张弓言语十二箭教程-任务书.md`](张弓言语十二箭教程-任务书.md) | 第二个教程「张弓言语十二箭」：第 1 箭试点任务卡、双轨内容模型、PDF 流水线 |
-| 张弓言语十二箭（教程） | 本地入口 `http://127.0.0.1:3108/tutorials/yanyu`；29/29 页，实现说明见 [`docs/tutorial-module.md`](docs/tutorial-module.md) §17 |
+| [`论证逻辑教程-任务书.md`](论证逻辑教程-任务书.md) | 第四个教程「论证逻辑（薛睿）」：M12.0–M12.5、两种新互动块、全量验收 |
+| 教程（四个） | `http://127.0.0.1:3108/tutorials`：资料分析 42 页 / 297 题；言语 29 页 / 142 题；形式逻辑 34 页 / 154 题；论证逻辑 **78/78 页 · 356 题 · 200 原稿 · 12+12 互动**。实现说明见 [`docs/tutorial-module.md`](docs/tutorial-module.md) §16–§19 |
+| 论证逻辑验收证据 | [`dashboard/docs/evidence/t13-lunzheng/`](dashboard/docs/evidence/t13-lunzheng/)：390/768/1440 共 15 张截图、15/15 responsive、a11y、e2e |
 | [`docs/architecture.md`](docs/architecture.md) | 架构与数据流（Mermaid）、读写边界、部署 |
 | [`docs/metrics.md`](docs/metrics.md) | 指标字典：公式 / 来源表 / 样本量 / 口径坑 |
 | [`docs/handover.md`](docs/handover.md) | 交接手册：启动、日常、排障、已知偏差、二期建议 |

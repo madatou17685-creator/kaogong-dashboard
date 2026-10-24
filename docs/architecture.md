@@ -92,8 +92,8 @@ flowchart LR
 | `@kg/collector` | `apps/collector` | 采集 CLI：history / report / detail / errors / snapshot / incremental / watch / settings | **是（唯一）** |
 | `@kg/web` | `apps/web` | Next.js 16 App Router + RSC；页面、图表、`/api/health`、`/api/sync` | 否（只读） |
 
-脚本：`scripts/verify.ts`（174 条数据断言，含 TUT 17 / YAN 17 / XSL 18）、`scripts/backup.ts` / `restore.ts`、
-`screenshots.ts` / `a11y.ts`（CDP 证据）、`perf.ts`、`explain.ts`。
+脚本：`scripts/verify.ts`（193 条数据断言，含 TUT 17 / YAN 17 / XSL 18 / LUN 19）、`scripts/backup.ts` / `restore.ts`、
+`screenshots.ts` / `a11y.ts` / `e2e-lunzheng.ts`（CDP 证据）、`perf.ts`、`explain.ts`。
 
 ## 4. 数据库与新鲜度
 
@@ -203,3 +203,30 @@ basePath / keypoints / sourceLabel；新增教程只加一条记录 + 一个内�
 `pdf-page.pageNumber` 用 PDF 顺序页 1–80（页脚页码按三个分册重排，不能当唯一键）。
 当前 34/34 页、343 块、154 道互动题、80 张原稿；第 2–8 章共 34 页。
 `tutorial:verify` 17/17，`verify` 174/174。
+
+**M12（2026-10-24）论证逻辑**：同一份 BOOX PDF 的论证逻辑分册（213 页，教程范围 p1–p200）。
+作者期管线固定为 **PDF → PyMuPDF 审计 → 作者稿 src → build → pages**：
+
+```mermaid
+flowchart LR
+  A[本地 PDF<br/>213 页 / 47.4 MB] --> B[scripts/pdf/extract-lunzheng.py<br/>PyMuPDF：文字层 / 红笔 stroke / 250dpi JPEG]
+  B --> C[scripts/audit-lunzheng.ts<br/>+ scripts/lib/lunzheng-inventory.ts<br/>题面切分 + 红笔候选]
+  C --> D[content/lunzheng/<br/>source / assets / ocr / lines / highlights / inventory]
+  D --> E[作者稿 src/*.json<br/>356 题 answerVerified + 12+12 互动]
+  E --> F[scripts/build-lunzheng.ts<br/>78 页 PLAN + option-spillover 门禁]
+  F --> G[pages/*.json + outline.json + manifest.json]
+  G --> H[apps/web<br/>/tutorials/lunzheng/...]
+  H --> I[localStorage<br/>kg:tutorial:v1:lunzheng]
+```
+
+**读写边界**：`dashboard/content/lunzheng/` 是**本机只读内容目录**，web 只读不写；
+其中 `source/`、`assets/`（200 张 250dpi JPEG，约 91 MB）、`ocr/`、`pages/`、
+`outline.json`、`manifest.json`、`source.json`、`source-pages.json`、`lines.json`、
+`highlights.json`、`question-inventory.json` 全部 **gitignored**，不提交、不分发。
+只有作者稿 `src/*.json`、`gen-*.mjs`、`README.md`、`canonical-map.md`、
+`question-inventory.md` 进 git。运行时不需要 Python / PyMuPDF，也不需要访问 PDF 源文件。
+
+**当前状态（2026-10-24）**：78/78 页、835 块、356 题、200 张原稿、12 组结构拆解 +
+12 组分类互动、0 未知块 / 0 缺失资源。四教程 `tutorial:verify` 各 17/17；
+`npm run verify` 193/193；`npm test` 162/162；`npm run e2e:lunzheng` 188/188 断言。
+证据在 `dashboard/docs/evidence/t13-lunzheng/`（15 张截图 + responsive / a11y / e2e）。

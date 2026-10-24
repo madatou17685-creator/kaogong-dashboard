@@ -138,8 +138,8 @@ npm run screenshots -- --base=http://127.0.0.1:3108 \
 ## 8. 验证入口
 
 ```bash
-npm run tutorial:verify   # 17/17
-npm run verify            # 174/174（TUT 17 + YAN 17 + XSL 18；内容缺失时对应组显示 skip）
+npm run tutorial:verify -- --tutorial all   # 四教程各 17/17
+npm run verify            # 193/193（TUT 17 + YAN 17 + XSL 18 + LUN 19；内容缺失时对应组显示 skip）
 npm run typecheck
 npm test
 npm run build
@@ -314,7 +314,7 @@ npm run tutorial:verify -- --tutorial xingshi
 - `XSL-01..17`：复用同一套 17 条内容检查；
 - `XSL-18`：`xingshi-keypoints.ts` 的每条路径必须在 `keypoint_catalog`（防 badge 静默消失）；
 - `npm run tutorial:verify -- --tutorial all` → 17 + 17 + 17；
-- `npm run verify` → **174/174**（139 + YAN 17 + XSL 18）。
+- `npm run verify` → **193/193**（174 + LUN 19；M12 后四教程各 17/17）。
 
 ### 18.7 已知限制
 
@@ -325,3 +325,197 @@ npm run tutorial:verify -- --tutorial xingshi
 - 本机沙箱内 Chrome 无法完成 `Page.loadEventFired`，截图/a11y 改用 WKWebView + 自写审计
   （`docs/evidence/t12-xingshi/`）；项目脚本 `screenshots.ts` / `a11y.ts` 未改逻辑，只加了路由。
 - 荧光笔候选依赖 PDF 矢量笔迹；若后续换扫描版原稿，候选会归零，只能人工逐题核对。
+
+## 19. 论证逻辑（薛睿）· 第四个教程（M12）
+
+### 19.1 注册表与路由
+
+`packages/tutorial/src/registry.ts`：
+
+| 项 | 值 |
+|---|---|
+| key | `lunzheng` |
+| 内容目录 | `content/lunzheng` |
+| 标题 / 副标题 | 论证逻辑（薛睿） / 判断推理 · 论证推理 10 章 |
+| 报告模块 | `判断推理` |
+| 路由 | `/tutorials/lunzheng` |
+| manifest key | `lunzheng/xuerui-argumentation` |
+| 进度 / UI key | `kg:tutorial:v1:lunzheng` / `kg:tutorial:v1:lunzheng:ui` |
+| 默认页 | `lunzheng-c0-p1` |
+
+`packages/tutorial/src/lunzheng-keypoints.ts`：11 章 → 13 条路径（c0 导学、c1 方法论、
+c2 二句式、c3 因果推理、c4 由果推因、c5 秒杀思路、c6 解释、c7 选非、c8 前提、
+c9 结论、c10 评价），全部存在于 `keypoint_catalog`，由 LUN-18 校验。
+
+### 19.2 源与页码
+
+- 源：`薛睿判断推理 － 论证逻辑合集.pdf`，213 页 / 47,421,911 B /
+  sha256 `47a95484d08310070571b1c3ef7639846883de22247cd6c074599a9e70dad28c`。
+- 教程范围：**PDF 顺序页 p1–p200**（导学 + 第 1–10 章）；p201–p213 是残缺形式逻辑，
+  已有 `xingshi` 教程，不纳入。
+- **页码一律用 PDF 顺序页**；页脚数字只写 `printedPage` / `sourceLabel`，
+  构建不用页脚。p38 / p46 页脚未识别，`printedPage: null`。
+- p77 / p83 是纯图片页（无文字层），保留原稿并人工转录，不从图片猜题。
+
+### 19.3 数据基线（manifest 为准）
+
+| 项 | 值 |
+|---|---:|
+| 已导入页面 | **78 / 78** |
+| 内容块 | **835** |
+| 互动例题 | **356**（356/356 `answerVerified`） |
+| 结构拆解 `argument-structure` | **12** |
+| 分类互动 `argument-sort` | **12** |
+| 原稿 `pdf-page` | **200**（p1–p200 全覆盖） |
+| 表格 / 公式 / hintTerms | 0 / 0 / 0 |
+| 未知块 / 缺失资源 | 0 / 0 |
+
+章页数：导学 2 / 第 1 章 2 / 第 2 章 7 / 第 3 章 34 / 第 4 章 5 / 第 5 章 10 /
+第 6 章 3 / 第 7 章 5 / 第 8 章 3 / 第 9 章 3 / 第 10 章 4。
+题数：7 / 0 / 53 / 164 / 20 / 45 / 10 / 22 / 10 / 11 / 14（第 1 章 12 个无选项讲解题用
+accordion，不计入 356）。
+
+### 19.4 作者管线
+
+```bash
+npm run tutorial:audit -- --tutorial lunzheng          # 复制 + sha256 + 200 页扫描 + 题单
+node content/lunzheng/gen-c3.mjs                       # 作者稿生成（content/ 内，不参与运行时）
+npm run tutorial:build -- --tutorial lunzheng --all
+npm run tutorial:verify -- --tutorial lunzheng
+```
+
+```mermaid
+flowchart LR
+  A[本地 PDF 213 页] --> B[scripts/pdf/extract-lunzheng.py<br/>PyMuPDF：文字层 / 笔迹 / 250dpi JPEG]
+  B --> C[scripts/lib/lunzheng-inventory.ts<br/>题面切分 + 红笔候选]
+  C --> D[content/lunzheng/<br/>source / assets / ocr / lines / highlights / inventory]
+  D --> E[作者稿 src/*.json<br/>answerVerified + analysis]
+  E --> F[scripts/build-lunzheng.ts<br/>78 页 PLAN + 门禁]
+  F --> G[pages/*.json + outline.json + manifest.json]
+  G --> H[apps/web<br/>/tutorials/lunzheng/...]
+```
+
+**读写边界**：`content/` 只在本机；`assets/`、`source/`、`ocr/`、`pages/`、
+`outline.json`、`manifest.json`、`source.json`、`source-pages.json`、`lines.json`、
+`highlights.json`、`question-inventory.json` 全部 gitignored。web 只读内容目录，
+不写数据库；作者期才需要 `python3` + `pymupdf`，运行时不需要 Python。
+
+### 19.5 答案规则
+
+1. 答案是**红色系矢量荧光笔 stroke**（不是 annotation）。
+   白名单 `#e34040`、`#fe9090`、`#d76e6e`、`#e47f7f`、`#ff7474`、`#d23232`、`#de6c6c`，
+   笔宽 ≥ 5。
+2. 有效候选：stroke bbox 扩张后**只与一个选项 key** 相交；同一 stroke 压中两个选项
+   视为批注。排除 11.6/13.2/13.3pt 红字批注、黄/紫/绿/粉高亮、白橡皮、蓝 1.5pt 边框。
+3. 单红笔：以红笔为准；逻辑复核冲突时保留红笔并在解析写明疑点。
+4. 多红笔：**不能套用「以红笔为准」**；以逻辑复核为准。逻辑唯一且在候选内 →
+   `highlight+logic`；逻辑唯一但不在候选内 → 标冲突、不直接发布；不能唯一 →
+   静态 `accordion`，不猜。
+5. 无红笔：逐题逻辑复核；能确定 → `answerSource: "logic-only"`；否则静态。
+6. 全部 356 题 = **307 单红笔 + 41 多红笔 + 8 无红笔**；`answerSource` =
+   **347 `highlight+logic` + 9 `logic-only`**。
+
+例外：
+
+- **q175**：2020 四川「白藜芦醇」审计串成 GMAT「Bevex」，按 p94–p95 原稿恢复为
+  GMAT 题（答案 C）。第 3 章 164 = 163 道 20xx + 1 道 GMAT；若要求纯 20xx，
+  可降级静态，第 3 章 163、全教程 355。
+- **q307**：`【例题】`（斯坦福男女比例 / 新石器时代战争，原稿 p161），按普通选择题
+  收录，答案 E。
+- **q379 / q381**：原稿只有 A–D 四项，不是缺 E；答案均 C。
+- **q155**：p84 红笔标在 A 旁并写「由果推因的削弱」，是批注不是答案；按“除哪项外”
+  逻辑取 D（`logic-only`）。
+- **1998/1999 标签题 q065/q277/q278**：不纳入 356，静态 `accordion` 呈现。
+
+### 19.6 `argument-structure` schema
+
+```ts
+export type ArgumentRole = "background" | "premise" | "conclusion" | "question";
+
+export interface RawArgumentStructureBlock extends RawBlockBase {
+  type: "argument-structure";
+  title?: string;
+  prompt?: string;
+  direction?: "cause-to-effect" | "effect-to-cause" | "both";
+  segments: Array<{
+    id: string;
+    text: string | RawRichParagraph;
+    role: ArgumentRole;
+  }>;
+  explanation: RawRichParagraphs;
+}
+```
+
+- 2–8 段，每段 4 个角色按钮；全部选完才能提交。
+- 角色标签：`background` 背景信息 / `premise` 论据 / `conclusion` 结论 / `question` 提问句。
+- 提交后逐段显示正确角色、对错边框、用户选择；解析区显示完整结构；支持单块「重做」。
+- 进度写入 `answers[block.id]`，`choice` 为 `[[segmentId, role], ...]`，`correct` 为布尔。
+
+### 19.7 `argument-sort` schema
+
+```ts
+export interface RawArgumentSortBlock extends RawBlockBase {
+  type: "argument-sort";
+  title?: string;
+  prompt?: string;
+  buckets: Array<{
+    id: string;
+    label: string;
+    tone?: "positive" | "negative" | "neutral";
+  }>;
+  items: Array<{
+    id: string;
+    text: string | RawRichParagraph;
+    bucket: string;
+    note?: string | RawRichParagraph;
+  }>;
+  explanation: RawRichParagraphs;
+}
+```
+
+- 2–4 桶、2–8 项；全部归类后才能提交。
+- 默认桶 `strengthen` 加强 / `weaken` 削弱 / `neither` 无关；各章可按题型替换
+  （由因推果/由果推因、补桥/他因、能解释/不能解释、能推出/不能推出、
+  评价结构/两人对话/评价论证）。
+- 提交后逐项显示正确桶、对错边框、note；解析区显示整体判断；支持单块「重做」。
+- 进度写入 `answers[block.id]`，`choice` 为 `[[itemId, bucketId], ...]`。
+
+两种块都通过 `@kg/tutorial/argument-blocks` 子路径导入运行时函数，避免 barrel 把
+`node:fs` 带进客户端包。页头「重做本页题目」的 `questionBlockIds` 同时包含
+`example-reveal` / `argument-structure` / `argument-sort`，一次清空三种互动；
+`TutorialCounts.questions` 仍只统计 `example-reveal`，新块计入 `blocks`，页头另显示
+「M 互动」。交互块不显示块笔记（`NOTE_BLOCK_TYPES` 未加入）。
+
+### 19.8 校验与测试
+
+- `LUN-01..17`：复用 TUT 17 条内容检查；
+- `LUN-18`：`lunzheng-keypoints.ts` 的 13 条路径都在 `keypoint_catalog`；
+- `LUN-19`：读取已导入页，逐块调用 `validateArgumentStructureBlock` /
+  `validateArgumentSortBlock`；当前 12 + 12 组全部合法；
+- `npm run tutorial:verify -- --tutorial all` → 四教程各 17/17；
+- `npm run verify` → **193/193**（RPT 9 / HIS 8 / SES 11 / ANS 12 / SNP 9 / ERR 4 /
+  INV 5 / RTY 5 / M2 38 / M4 11 / M5 4 / WEB 6 / TUT 17 / YAN 17 / XSL 18 / LUN 19）；
+- **option-spillover gate**：`scripts/lib/tutorial-build.ts` 的 `findOptionSpillover`
+  在选项正文再次出现 `A.`–`E.` 标记时 fail（只认 `A.` / `A．`，不认 `A、`）。
+  q158/q167 的脏文本是回归样本（`scripts/lib/tutorial-build.test.ts`）。
+- `npm run e2e:lunzheng`：CDP 驱动，16 步 / 188 条断言，覆盖结构块全对/错一个、
+  分类块全对/错一个、选择题错答→note/解析→单块重做、page-level 重做三组件、
+  c10-p1 单块重做边界、原稿全屏 Esc、书签与刷新持久化。
+
+### 19.9 已知限制
+
+- **对话选项截断**：审计按“行首 A–E”切选项，q377 只截到问句、q379/q381 只截到甲；
+  作者稿按 p196–p199 原稿补回对方回答。`findOptionSpillover` 抓不到“后续行被截断”，
+  这类题仍需人工对扫描页。
+- **原稿只有 A–D**：q379/q381 是四选项题，不是缺 E；不要按“少于 5 项”判成截断。
+- **同题重复**：q345↔q336、q347↔q263、q308↔q016、q309↔q095 按原稿计题。
+- **3 题页**：第 6–10 章有 7 个 3 题页（c6-p1 / c6-p3 / c8-p1 / c8-p3 / c9-p3 /
+  c10-p3 / c10-p4），原因是章节题量少且每页保留 1–3 张原稿；未拆散题组凑 4 题。
+- **p77 / p83 图片页**：审计曾把前后页题干/选项串在一起（q144/q154/q175），
+  已按原稿修复；另有 3 道未编号完整题只做静态补录，不改变 164 题基线。
+- **quiz 页题量差异**：第 2 章 53 题 / 7 页（6–9 题/页），未强行压到每页 4–6 题；
+  第 3 章 p1 总论 0 题、p4 加更 2 题、p12 3 题 + 6 个 accordion，均按原稿结构保留。
+- **原稿块位置**：跨页题的选项页可能落在相邻教程页，`source` 标真实起止页；
+  原稿块按题干起始页分配。
+- **内容只在本机**：`content/lunzheng/` 除作者稿/README/canonical-map/
+  question-inventory 外全部 gitignored；不提交 PDF、assets、ocr、pages。
