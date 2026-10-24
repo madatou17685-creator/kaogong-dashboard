@@ -34,6 +34,10 @@ const ROUTES = [
   { path: "/plan", slug: "plan" },
   { path: "/settings", slug: "settings" },
   { path: "/tutorials", slug: "tutorials" },
+  { path: "/tutorials/lunzheng/lunzheng-c0-p1", slug: "tutorials-lunzheng-c0-p1" },
+  { path: "/tutorials/lunzheng/lunzheng-c2-p1", slug: "tutorials-lunzheng-c2-p1" },
+  { path: "/tutorials/lunzheng/lunzheng-c3-p1", slug: "tutorials-lunzheng-c3-p1" },
+  { path: "/tutorials/lunzheng/lunzheng-c10-p1", slug: "tutorials-lunzheng-c10-p1" },
   { path: "/tutorials/yanyu/yanyu-c1-p1", slug: "tutorials-yanyu-c1-p1" },
   { path: "/tutorials/yanyu/yanyu-c3-p2", slug: "tutorials-yanyu-c3-p2" },
   { path: "/tutorials/yanyu/yanyu-c10-p2", slug: "tutorials-yanyu-c10-p2" },
@@ -255,6 +259,15 @@ interface PageAudit {
     missingScope: number;
     details: TableInfo[];
   };
+  /** 同一文档内重复的 id（M12.4 验收项） */
+  duplicateIds: Array<{ id: string; count: number }>;
+  /** 可见交互控件中拿不到可访问名称的元素（M12.4 验收项） */
+  namelessControls: Array<{
+    tag: string;
+    className: string;
+    text: string;
+    ariaLabel: string | null;
+  }>;
 }
 
 const AUDIT_SCRIPT = `(() => {
@@ -410,6 +423,65 @@ const AUDIT_SCRIPT = `(() => {
     ).length,
   }));
 
+  const idCounts = new Map();
+  for (const el of document.querySelectorAll("[id]")) {
+    if (!el.id) continue;
+    idCounts.set(el.id, (idCounts.get(el.id) || 0) + 1);
+  }
+  const duplicateIds = [...idCounts.entries()]
+    .filter(([, count]) => count > 1)
+    .map(([id, count]) => ({ id, count }));
+
+  const accessibleName = (el) => {
+    const ariaLabel = (el.getAttribute("aria-label") || "").trim();
+    if (ariaLabel) return ariaLabel;
+    const labelledBy = el.getAttribute("aria-labelledby");
+    if (labelledBy) {
+      const text = labelledBy
+        .split(/\\s+/)
+        .map((id) => document.getElementById(id)?.textContent || "")
+        .join(" ")
+        .trim();
+      if (text) return text;
+    }
+    const text = (el.innerText || el.textContent || "").trim();
+    if (text) return text;
+    if (el.labels && el.labels.length > 0) {
+      const labelText = [...el.labels]
+        .map((label) => label.innerText || label.textContent || "")
+        .join(" ")
+        .trim();
+      if (labelText) return labelText;
+    }
+    const title = (el.getAttribute("title") || "").trim();
+    if (title) return title;
+    if (el.tagName === "INPUT") {
+      const type = (el.getAttribute("type") || "text").toLowerCase();
+      if (type === "submit" || type === "button" || type === "reset") {
+        const value = (el.getAttribute("value") || "").trim();
+        if (value) return value;
+      }
+      const placeholder = (el.getAttribute("placeholder") || "").trim();
+      if (placeholder) return placeholder;
+    }
+    if (el.tagName === "IMG") return (el.getAttribute("alt") || "").trim();
+    return "";
+  };
+  const controls = [
+    ...document.querySelectorAll(
+      'button, a[href], input:not([type="hidden"]), select, textarea, [role="button"], [role="link"], [role="tab"], [role="switch"], [role="checkbox"], [role="radio"]',
+    ),
+  ];
+  const namelessControls = controls
+    .filter((el) => isVisible(el) && accessibleName(el) === "")
+    .slice(0, 50)
+    .map((el) => ({
+      tag: el.tagName.toLowerCase(),
+      className: classOf(el),
+      text: (el.textContent || "").trim().replace(/\\s+/g, " ").slice(0, 60),
+      ariaLabel: el.getAttribute("aria-label"),
+    }));
+
   return {
     contrast: {
       minNormal: normalEntries.length
@@ -428,6 +500,8 @@ const AUDIT_SCRIPT = `(() => {
       missingScope: tableDetails.reduce((sum, row) => sum + row.missingScope, 0),
       details: tableDetails,
     },
+    duplicateIds,
+    namelessControls,
   };
 })()`;
 
@@ -591,7 +665,9 @@ async function main(): Promise<void> {
             `min=${audit.contrast.minNormal ?? "—"} ` +
             `fail=${audit.contrast.failures.length} ` +
             `img=${audit.images.total}/${audit.images.missingLabel} ` +
-            `table=${audit.tables.total}/${audit.tables.missingCaption}/${audit.tables.missingScope}`,
+            `table=${audit.tables.total}/${audit.tables.missingCaption}/${audit.tables.missingScope} ` +
+            `dupId=${audit.duplicateIds.length} ` +
+            `nameless=${audit.namelessControls.length}`,
         );
       }
     }
@@ -634,6 +710,14 @@ async function main(): Promise<void> {
       ),
       tablesMissingScope: pages.reduce(
         (sum, page) => sum + page.tables.missingScope,
+        0,
+      ),
+      duplicateIds: pages.reduce(
+        (sum, page) => sum + page.duplicateIds.length,
+        0,
+      ),
+      namelessControls: pages.reduce(
+        (sum, page) => sum + page.namelessControls.length,
         0,
       ),
     };
