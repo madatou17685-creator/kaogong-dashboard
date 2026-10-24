@@ -240,3 +240,5 @@ ROI     = gap × effective_q(module) × share / (1 + ln(1+unans))
 npm run verify   # 193/193；RPT 需要网络 + 有效 cookie
 npm test         # 162/162
 ```
+
+教程基线（论证逻辑 manifest）：**78/78 页 / 835 块 / 356 题 / 200 原稿 / 12+12 互动 / 0 unknown / 0 missing**。

@@ -158,5 +158,5 @@ npm run build
 数据基线、12 项对账与四场景回归见 `docs/evidence/m7/`。
 
 教程验收：`npm run tutorial:verify -- --tutorial all` 四教程各 17/17（资料分析 42 页 / 297 题、
-言语 29 页 / 142 题、形式逻辑 34 页 / 154 题、论证逻辑 78 页 / 356 题）；
+言语 29 页 / 142 题、形式逻辑 34 页 / 154 题、论证逻辑 78 页 / 356 题 / 200 原稿 / 12+12 互动）；
 论证逻辑证据见 `dashboard/docs/evidence/t13-lunzheng/`（15 张截图 + responsive / a11y / e2e）。
