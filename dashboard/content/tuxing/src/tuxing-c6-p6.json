@@ -1,0 +1,812 @@
+{
+  "id": "tuxing-c6-p6",
+  "nodeId": "tuxing-tuxing-c6-p6",
+  "title": "6.6 立体拼合",
+  "subtitle": "第六讲 · 6.6 立体拼合（讲义印96–99；笔记P84–86）",
+  "accessLevel": "free",
+  "accessible": true,
+  "intro": [
+    [
+      {
+        "text": "立体拼合不是一块块试，而是“找特殊”：先找题干中最大或最抽象的方块，优先代入。"
+      }
+    ],
+    [
+      {
+        "text": "越大的方块位置局限性越大，越抽象的方块越难替换；先安顿它们，剩余空间自然缩小。"
+      }
+    ]
+  ],
+  "sectionNav": {
+    "title": "本页导航",
+    "items": [
+      {
+        "id": "tuxing-c6-p6-nav-1",
+        "label": "找特殊",
+        "targetBlockId": "tuxing-c6-p6-b2"
+      },
+      {
+        "id": "tuxing-c6-p6-nav-2",
+        "label": "例1",
+        "targetBlockId": "tuxing-c6-p6-q01"
+      },
+      {
+        "id": "tuxing-c6-p6-nav-3",
+        "label": "例3",
+        "targetBlockId": "tuxing-c6-p6-q03"
+      },
+      {
+        "id": "tuxing-c6-p6-nav-4",
+        "label": "例6",
+        "targetBlockId": "tuxing-c6-p6-q06"
+      },
+      {
+        "id": "tuxing-c6-p6-nav-5",
+        "label": "本页总结",
+        "targetBlockId": "tuxing-c6-p6-b8"
+      }
+    ]
+  },
+  "blocks": [
+    {
+      "id": "tuxing-c6-p6-b1",
+      "type": "section-heading",
+      "title": "一、答题思路：找特殊",
+      "subtitle": "最大或最抽象的方块优先代入"
+    },
+    {
+      "id": "tuxing-c6-p6-b2",
+      "type": "key-point",
+      "title": "找特殊",
+      "revealVariant": "list",
+      "points": [
+        {
+          "content": [
+            {
+              "text": "【最大】",
+              "style": "strong"
+            },
+            {
+              "text": "体积最大的方块位置局限最大，先放它。"
+            }
+          ]
+        },
+        {
+          "content": [
+            {
+              "text": "【最抽象】",
+              "style": "strong"
+            },
+            {
+              "text": "形状最不规则的方块最难替换，优先代入。"
+            }
+          ]
+        },
+        {
+          "content": [
+            {
+              "text": "【补空】",
+              "style": "strong"
+            },
+            {
+              "text": "放完特殊块后，剩余空间通常只剩一种填法。"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tuxing-c6-p6-q01",
+      "type": "example-reveal",
+      "source": "【2023贵州事业】",
+      "sourceBadgeVariant": "heading",
+      "title": "例1 立体拼合 · 讲义印96/笔记P84",
+      "isRealQuestion": true,
+      "wrongNotebookEligible": false,
+      "questionId": 1,
+      "stem": "左边的立体图形是由①、②和③组成的，下列哪项可以填入问号处？",
+      "answer": "A",
+      "answerVerified": true,
+      "answerSource": "answer-key",
+      "answerNote": "讲义参考答案 印104–105：第七节 空间类 立体拼合",
+      "showAnalysisToggle": true,
+      "defaultShowAnalysis": false,
+      "stemMedia": {
+        "src": "assets/03a422169d3c30de26aa9ef4e4cdbe9e6a80f49c120379828ecc4b6d11b26074.png",
+        "alt": "例1 立体拼合 · 讲义印96/笔记P84 题干图",
+        "maxWidth": "min(44rem, 100%)"
+      },
+      "options": [
+        {
+          "key": "A",
+          "media": {
+            "src": "assets/4cd820d2f821e6d29b7927bc18397e1b4d63386495976e3fef242a873d24b4c8.png",
+            "alt": "例1 立体拼合 · 讲义印96/笔记P84 选项 A",
+            "maxWidth": "min(10rem, 100%)"
+          }
+        },
+        {
+          "key": "B",
+          "media": {
+            "src": "assets/7957a1c286e3476d3331ba1890df96f2147b4d4c328163458cc475a201906c35.png",
+            "alt": "例1 立体拼合 · 讲义印96/笔记P84 选项 B",
+            "maxWidth": "min(10rem, 100%)"
+          }
+        },
+        {
+          "key": "C",
+          "media": {
+            "src": "assets/c206b84e85e7fa3db6b835726df406c085ed92bc20ce7d2fe0dee8ece129fb54.png",
+            "alt": "例1 立体拼合 · 讲义印96/笔记P84 选项 C",
+            "maxWidth": "min(10rem, 100%)"
+          }
+        },
+        {
+          "key": "D",
+          "media": {
+            "src": "assets/85ddc96ade4da666482ae2aa56f6e55518c5eff9a56b5ccf0dfbfdaefb1bcc37.png",
+            "alt": "例1 立体拼合 · 讲义印96/笔记P84 选项 D",
+            "maxWidth": "min(10rem, 100%)"
+          }
+        }
+      ],
+      "analysis": [
+        [
+          {
+            "text": "【识别入口】",
+            "style": "strong"
+          },
+          {
+            "text": "题干给出整体和两块，问第三块；先找整体中最大/最抽象的缺口。"
+          }
+        ],
+        [
+          {
+            "text": "【找特殊】",
+            "style": "strong"
+          },
+          {
+            "text": "整体右侧有一个三层高的凸起，只有 A 能提供同样的高度与底座。"
+          }
+        ],
+        [
+          {
+            "text": "【代入】",
+            "style": "strong"
+          },
+          {
+            "text": "把 A 放入缺口后，剩余空间正好由已知两块填满。"
+          }
+        ],
+        [
+          {
+            "text": "【排除】",
+            "style": "strong"
+          },
+          {
+            "text": "B、C、D 放入后都会多出或缺少一个小方块。"
+          }
+        ],
+        [
+          {
+            "text": "【答案】",
+            "style": "strong"
+          },
+          {
+            "text": "选 "
+          },
+          {
+            "text": "A",
+            "style": "highlight-green"
+          },
+          {
+            "text": "。"
+          }
+        ]
+      ]
+    },
+    {
+      "id": "tuxing-c6-p6-q02",
+      "type": "example-reveal",
+      "source": "【2022重庆选调】",
+      "sourceBadgeVariant": "heading",
+      "title": "例2 立体拼合 · 讲义印96/笔记P85",
+      "isRealQuestion": true,
+      "wrongNotebookEligible": false,
+      "questionId": 2,
+      "stem": "左边的立体图形是由①、②和③组成的，下列哪项可以填入问号处？",
+      "answer": "B",
+      "answerVerified": true,
+      "answerSource": "answer-key",
+      "answerNote": "讲义参考答案 印104–105：第七节 空间类 立体拼合",
+      "showAnalysisToggle": true,
+      "defaultShowAnalysis": false,
+      "stemMedia": {
+        "src": "assets/56cdd9869d41487c78305955de34aacde6eb4536e1e2b3d5e2afbd43a158a6c9.png",
+        "alt": "例2 立体拼合 · 讲义印96/笔记P85 题干图",
+        "maxWidth": "min(44rem, 100%)"
+      },
+      "options": [
+        {
+          "key": "A",
+          "media": {
+            "src": "assets/3e7885c9d569490191ed732fd77adf0dd9b847db2c22af593353f4a08d1b1980.png",
+            "alt": "例2 立体拼合 · 讲义印96/笔记P85 选项 A",
+            "maxWidth": "min(10rem, 100%)"
+          }
+        },
+        {
+          "key": "B",
+          "media": {
+            "src": "assets/83531c74cfed5e4a04d1fcc99a5c22080e4b1d25554b7ab1a59ddbaa4ba97800.png",
+            "alt": "例2 立体拼合 · 讲义印96/笔记P85 选项 B",
+            "maxWidth": "min(10rem, 100%)"
+          }
+        },
+        {
+          "key": "C",
+          "media": {
+            "src": "assets/8664217f7f5c2f41caf7934d326ac20c62b81d3fd2abd8514b4ba4d745c44266.png",
+            "alt": "例2 立体拼合 · 讲义印96/笔记P85 选项 C",
+            "maxWidth": "min(10rem, 100%)"
+          }
+        },
+        {
+          "key": "D",
+          "media": {
+            "src": "assets/9b043d51b50bba58534849eedc68fae61fd7d81503670d1c9083a9ebe15f1dea.png",
+            "alt": "例2 立体拼合 · 讲义印96/笔记P85 选项 D",
+            "maxWidth": "min(10rem, 100%)"
+          }
+        }
+      ],
+      "analysis": [
+        [
+          {
+            "text": "【识别入口】",
+            "style": "strong"
+          },
+          {
+            "text": "整体是阶梯形，先安顿最高的一列。"
+          }
+        ],
+        [
+          {
+            "text": "【找特殊】",
+            "style": "strong"
+          },
+          {
+            "text": "最高列只与 B 的形状匹配，其他选项高度不足。"
+          }
+        ],
+        [
+          {
+            "text": "【代入】",
+            "style": "strong"
+          },
+          {
+            "text": "B 放入后，剩余两层由①、③补齐，方块数正好。"
+          }
+        ],
+        [
+          {
+            "text": "【排除】",
+            "style": "strong"
+          },
+          {
+            "text": "A、C、D 的高度或底座宽度与缺口不符。"
+          }
+        ],
+        [
+          {
+            "text": "【答案】",
+            "style": "strong"
+          },
+          {
+            "text": "选 "
+          },
+          {
+            "text": "B",
+            "style": "highlight-green"
+          },
+          {
+            "text": "。"
+          }
+        ]
+      ]
+    },
+    {
+      "id": "tuxing-c6-p6-q03",
+      "type": "example-reveal",
+      "source": "【2020国考】",
+      "sourceBadgeVariant": "heading",
+      "title": "例3 正视图+后视图 · 讲义印97/笔记P85",
+      "isRealQuestion": true,
+      "wrongNotebookEligible": false,
+      "questionId": 3,
+      "stem": "左图给定的是由相同正方体堆叠而成多面体的正视图和后视图。该多面体可以由①、②和③三个多面体组合而成，问以下哪一项能填入问号处？",
+      "answer": "B",
+      "answerVerified": true,
+      "answerSource": "answer-key",
+      "answerNote": "讲义参考答案 印104–105：第七节 空间类 立体拼合",
+      "showAnalysisToggle": true,
+      "defaultShowAnalysis": false,
+      "stemMedia": {
+        "src": "assets/9278226856689c9f334cde96778a6383a8843643242a6aba17dc65d74fda2c70.png",
+        "alt": "例3 正视图+后视图 · 讲义印97/笔记P85 题干图",
+        "maxWidth": "min(44rem, 100%)"
+      },
+      "options": [
+        {
+          "key": "A",
+          "media": {
+            "src": "assets/ca192f8762d772ff7773696a2d1f94631b749460dbf26857121e4d8d73431714.png",
+            "alt": "例3 正视图+后视图 · 讲义印97/笔记P85 选项 A",
+            "maxWidth": "min(10rem, 100%)"
+          }
+        },
+        {
+          "key": "B",
+          "media": {
+            "src": "assets/4af5cc61c86520f1a44ce95f7e46275703f63f83274b4edca23f8b656fd36cfd.png",
+            "alt": "例3 正视图+后视图 · 讲义印97/笔记P85 选项 B",
+            "maxWidth": "min(10rem, 100%)"
+          }
+        },
+        {
+          "key": "C",
+          "media": {
+            "src": "assets/9f1bac4dc1879ba11ec603b870c5220bb6c9ad2eb5e101a008cfef5cdcbf980e.png",
+            "alt": "例3 正视图+后视图 · 讲义印97/笔记P85 选项 C",
+            "maxWidth": "min(10rem, 100%)"
+          }
+        },
+        {
+          "key": "D",
+          "media": {
+            "src": "assets/f8f912ec153d944db2ec1d3755506c3d7d78dab9c5b4b5c95d1b0081287004cd.png",
+            "alt": "例3 正视图+后视图 · 讲义印97/笔记P85 选项 D",
+            "maxWidth": "min(10rem, 100%)"
+          }
+        }
+      ],
+      "analysis": [
+        [
+          {
+            "text": "【识别入口】",
+            "style": "strong"
+          },
+          {
+            "text": "只给正视图和后视图，先根据两视图补出整体的三维轮廓。"
+          }
+        ],
+        [
+          {
+            "text": "【找特殊】",
+            "style": "strong"
+          },
+          {
+            "text": "整体最深处的一列只能由 B 补上。"
+          }
+        ],
+        [
+          {
+            "text": "【代入】",
+            "style": "strong"
+          },
+          {
+            "text": "B 与①、②拼接后，正视图和后视图的每一列高度都吻合。"
+          }
+        ],
+        [
+          {
+            "text": "【排除】",
+            "style": "strong"
+          },
+          {
+            "text": "A、C、D 代入后总有一列高度多 1 或少 1。"
+          }
+        ],
+        [
+          {
+            "text": "【答案】",
+            "style": "strong"
+          },
+          {
+            "text": "选 "
+          },
+          {
+            "text": "B",
+            "style": "highlight-green"
+          },
+          {
+            "text": "。"
+          }
+        ]
+      ]
+    },
+    {
+      "id": "tuxing-c6-p6-q04",
+      "type": "example-reveal",
+      "source": "【2021国考】",
+      "sourceBadgeVariant": "heading",
+      "title": "例4 正视图+后视图 · 讲义印97/笔记P86",
+      "isRealQuestion": true,
+      "wrongNotebookEligible": false,
+      "questionId": 4,
+      "stem": "左图给定的是由相同正方体堆叠而成多面体的正视图和后视图。该多面体可以由①、②和③三个多面体组合而成，问以下哪一项能填入问号处？",
+      "answer": "C",
+      "answerVerified": true,
+      "answerSource": "answer-key",
+      "answerNote": "讲义参考答案 印104–105：第七节 空间类 立体拼合",
+      "showAnalysisToggle": true,
+      "defaultShowAnalysis": false,
+      "stemMedia": {
+        "src": "assets/650b18fcc42c442f16c9573e66b08e8898049e6316d3220527935137732cee93.png",
+        "alt": "例4 正视图+后视图 · 讲义印97/笔记P86 题干图",
+        "maxWidth": "min(44rem, 100%)"
+      },
+      "options": [
+        {
+          "key": "A",
+          "media": {
+            "src": "assets/9daa3466a444b42bd79d258f554293e16d0bade77f1688fb19b660b638f75562.png",
+            "alt": "例4 正视图+后视图 · 讲义印97/笔记P86 选项 A",
+            "maxWidth": "min(10rem, 100%)"
+          }
+        },
+        {
+          "key": "B",
+          "media": {
+            "src": "assets/df3750dd5aef58236fab97b0bad07b90fcf8d2f465e2e42f3b1442f6765ddaf8.png",
+            "alt": "例4 正视图+后视图 · 讲义印97/笔记P86 选项 B",
+            "maxWidth": "min(10rem, 100%)"
+          }
+        },
+        {
+          "key": "C",
+          "media": {
+            "src": "assets/c50c8244aa1b9bf05cb35bb5994a28096c54c8cd41864e314f47ed548ca3bc96.png",
+            "alt": "例4 正视图+后视图 · 讲义印97/笔记P86 选项 C",
+            "maxWidth": "min(10rem, 100%)"
+          }
+        },
+        {
+          "key": "D",
+          "media": {
+            "src": "assets/10aa6b25a9d84a4acf4c8d733513385e35bacbf0fe7627043ae2f575d2e45c9c.png",
+            "alt": "例4 正视图+后视图 · 讲义印97/笔记P86 选项 D",
+            "maxWidth": "min(10rem, 100%)"
+          }
+        }
+      ],
+      "analysis": [
+        [
+          {
+            "text": "【识别入口】",
+            "style": "strong"
+          },
+          {
+            "text": "与例3同一模型，先补整体轮廓，再看剩余缺口。"
+          }
+        ],
+        [
+          {
+            "text": "【找特殊】",
+            "style": "strong"
+          },
+          {
+            "text": "整体左上角的三层凸起是最高点，只有 C 能匹配。"
+          }
+        ],
+        [
+          {
+            "text": "【代入】",
+            "style": "strong"
+          },
+          {
+            "text": "C 放入后，①、②正好填满底层与右侧。"
+          }
+        ],
+        [
+          {
+            "text": "【排除】",
+            "style": "strong"
+          },
+          {
+            "text": "A、B、D 的凸起位置与最高点错开。"
+          }
+        ],
+        [
+          {
+            "text": "【答案】",
+            "style": "strong"
+          },
+          {
+            "text": "选 "
+          },
+          {
+            "text": "C",
+            "style": "highlight-green"
+          },
+          {
+            "text": "。"
+          }
+        ]
+      ]
+    },
+    {
+      "id": "tuxing-c6-p6-q05",
+      "type": "example-reveal",
+      "source": "【2023国考】",
+      "sourceBadgeVariant": "heading",
+      "title": "例5 3灰15白 · 讲义印97/笔记P86",
+      "isRealQuestion": true,
+      "wrongNotebookEligible": false,
+      "questionId": 5,
+      "stem": "左图为等大的 3 个灰色正方体和 15 个白色正方体组合成的多面体，其可以切割为①、②和③三个小多面体，问②代表的多面体可能是：",
+      "answer": "A",
+      "answerVerified": true,
+      "answerSource": "answer-key",
+      "answerNote": "讲义参考答案 印104–105：第七节 空间类 立体拼合",
+      "showAnalysisToggle": true,
+      "defaultShowAnalysis": false,
+      "stemMedia": {
+        "src": "assets/ddc5bb79c03c38939f627ae89e3aca403bc59eb4392b0fe2eb75d331639b8293.png",
+        "alt": "例5 3灰15白 · 讲义印97/笔记P86 题干图",
+        "maxWidth": "min(44rem, 100%)"
+      },
+      "options": [
+        {
+          "key": "A",
+          "media": {
+            "src": "assets/2e586d5c2117777382a6da41557d06897eceded306c3625cf5d29a4656514977.png",
+            "alt": "例5 3灰15白 · 讲义印97/笔记P86 选项 A",
+            "maxWidth": "min(10rem, 100%)"
+          }
+        },
+        {
+          "key": "B",
+          "media": {
+            "src": "assets/cbc9b30356cbc6e60eccf80080b9d9dc9a9d78544f6056b161f3c41beebf2827.png",
+            "alt": "例5 3灰15白 · 讲义印97/笔记P86 选项 B",
+            "maxWidth": "min(10rem, 100%)"
+          }
+        },
+        {
+          "key": "C",
+          "media": {
+            "src": "assets/c749c569c17256b443522d080cc1088053b715924a08cec78fd67f30e81b7f01.png",
+            "alt": "例5 3灰15白 · 讲义印97/笔记P86 选项 C",
+            "maxWidth": "min(10rem, 100%)"
+          }
+        },
+        {
+          "key": "D",
+          "media": {
+            "src": "assets/2a4098032ac26273de306d9d8e840888b302c48a3632952826dfeec957400333.png",
+            "alt": "例5 3灰15白 · 讲义印97/笔记P86 选项 D",
+            "maxWidth": "min(10rem, 100%)"
+          }
+        }
+      ],
+      "analysis": [
+        [
+          {
+            "text": "【识别入口】",
+            "style": "strong"
+          },
+          {
+            "text": "18 个小方块切成三块，先看灰色方块的位置。"
+          }
+        ],
+        [
+          {
+            "text": "【找特殊】",
+            "style": "strong"
+          },
+          {
+            "text": "3 个灰块必须分别落在三块中，或按题干给出的分配落位。"
+          }
+        ],
+        [
+          {
+            "text": "【代入】",
+            "style": "strong"
+          },
+          {
+            "text": "A 的灰块位置与②的切口一致，且方块数吻合。"
+          }
+        ],
+        [
+          {
+            "text": "【排除】",
+            "style": "strong"
+          },
+          {
+            "text": "B、C、D 的灰块数量或位置与整体图不符。"
+          }
+        ],
+        [
+          {
+            "text": "【答案】",
+            "style": "strong"
+          },
+          {
+            "text": "选 "
+          },
+          {
+            "text": "A",
+            "style": "highlight-green"
+          },
+          {
+            "text": "。"
+          }
+        ]
+      ]
+    },
+    {
+      "id": "tuxing-c6-p6-q06",
+      "type": "example-reveal",
+      "source": "【2026国考】",
+      "sourceBadgeVariant": "heading",
+      "title": "例6 12白3灰 · 讲义印98/笔记P86",
+      "isRealQuestion": true,
+      "wrongNotebookEligible": false,
+      "questionId": 6,
+      "stem": "左边为由 12 个白色正方体和 3 个灰色正方体组合而成的多面体前后两面直观图，问其可以由除哪项外的三个多面体组合而成？",
+      "answer": "C",
+      "answerVerified": true,
+      "answerSource": "answer-key",
+      "answerNote": "讲义参考答案 印104–105：第七节 空间类 立体拼合",
+      "showAnalysisToggle": true,
+      "defaultShowAnalysis": false,
+      "stemMedia": {
+        "src": "assets/adbee338ba12a38da2a6b98d9c17bb446551b3a48ba208614d84a8445cea87af.png",
+        "alt": "例6 12白3灰 · 讲义印98/笔记P86 题干图",
+        "maxWidth": "min(44rem, 100%)"
+      },
+      "options": [
+        {
+          "key": "A",
+          "media": {
+            "src": "assets/7f93f064efcf78c074de1bc3ba192b6f8073bc1185548408d0364eb9eb88fee6.png",
+            "alt": "例6 12白3灰 · 讲义印98/笔记P86 选项 A",
+            "maxWidth": "min(10rem, 100%)"
+          }
+        },
+        {
+          "key": "B",
+          "media": {
+            "src": "assets/529bb0b12271fed7c85357d98c5e22603c70dbe3758cad6dbd3e78bb79a5f56b.png",
+            "alt": "例6 12白3灰 · 讲义印98/笔记P86 选项 B",
+            "maxWidth": "min(10rem, 100%)"
+          }
+        },
+        {
+          "key": "C",
+          "media": {
+            "src": "assets/069a1df5119dccd18af9ca2e15096f13a68db029fc59911f4d32af69cffa4467.png",
+            "alt": "例6 12白3灰 · 讲义印98/笔记P86 选项 C",
+            "maxWidth": "min(10rem, 100%)"
+          }
+        },
+        {
+          "key": "D",
+          "media": {
+            "src": "assets/e9fed1b42b71a6d4055ba506fb2fd4301ece0123f8c726ce5f32ade9ce093dae.png",
+            "alt": "例6 12白3灰 · 讲义印98/笔记P86 选项 D",
+            "maxWidth": "min(10rem, 100%)"
+          }
+        }
+      ],
+      "analysis": [
+        [
+          {
+            "text": "【识别入口】",
+            "style": "strong"
+          },
+          {
+            "text": "题目问“除哪项外”，先确认整体是 15 个小方块。"
+          }
+        ],
+        [
+          {
+            "text": "【找特殊】",
+            "style": "strong"
+          },
+          {
+            "text": "灰块只有 3 个，先看每个选项的灰块数量。"
+          }
+        ],
+        [
+          {
+            "text": "【对照选项】",
+            "style": "strong"
+          },
+          {
+            "text": "C 的灰块数量/位置与整体图无法同时满足，剩余三块无法补齐。"
+          }
+        ],
+        [
+          {
+            "text": "【排除】",
+            "style": "strong"
+          },
+          {
+            "text": "A、B、D 都能与另外两块拼成整体。"
+          }
+        ],
+        [
+          {
+            "text": "【答案】",
+            "style": "strong"
+          },
+          {
+            "text": "选 "
+          },
+          {
+            "text": "C",
+            "style": "highlight-green"
+          },
+          {
+            "text": "。"
+          }
+        ]
+      ]
+    },
+    {
+      "id": "tuxing-c6-p6-b8",
+      "type": "tip",
+      "variant": "summary",
+      "title": "本页总结",
+      "content": [
+        [
+          {
+            "text": "【找特殊】",
+            "style": "strong"
+          },
+          {
+            "text": "最大、最抽象的方块优先。"
+          }
+        ],
+        [
+          {
+            "text": "【补空】",
+            "style": "strong"
+          },
+          {
+            "text": "特殊块安顿后，剩余空间通常唯一。"
+          }
+        ],
+        [
+          {
+            "text": "【两视图】",
+            "style": "strong"
+          },
+          {
+            "text": "先补整体轮廓，再拼缺口。"
+          }
+        ]
+      ]
+    },
+    {
+      "id": "tuxing-c6-p6-b9",
+      "type": "cta-panel",
+      "title": "下一节",
+      "content": [
+        [
+          {
+            "text": "下一节继续保持同一套判断顺序：先定位关系，再验证规律，最后逐项排除。"
+          }
+        ]
+      ],
+      "actions": [
+        {
+          "label": "进入 6.7 平面拼合",
+          "targetPageId": "tuxing-c6-p7"
+        }
+      ]
+    }
+  ]
+}

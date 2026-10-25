@@ -25,6 +25,7 @@ import { useTutorialProgress } from "@/components/tutorial/use-tutorial-progress
 import { RichParagraph } from "@/components/tutorial/rich-text";
 import { AnalysisSupplements } from "@/components/tutorial/analysis-supplements";
 import { cn } from "@/lib/cn";
+import { clampMaxWidth } from "@/lib/media";
 
 /**
  * 例题卡（T9.6）
@@ -319,11 +320,7 @@ export function QuestionCard({
                       loading="lazy"
                       decoding="async"
                       className="mx-auto block h-auto max-w-full"
-                      style={
-                        option.media!.maxWidth
-                          ? { maxWidth: option.media!.maxWidth }
-                          : undefined
-                      }
+                      style={{ maxWidth: clampMaxWidth(option.media!.maxWidth) }}
                     />
                   </span>
                 </button>
@@ -406,11 +403,7 @@ export function QuestionCard({
                           loading="lazy"
                           decoding="async"
                           className="mx-auto block h-auto max-w-full"
-                          style={
-                            option.media.maxWidth
-                              ? { maxWidth: option.media.maxWidth }
-                              : undefined
-                          }
+                          style={{ maxWidth: clampMaxWidth(option.media.maxWidth) }}
                         />
                       </span>
                     ) : null}

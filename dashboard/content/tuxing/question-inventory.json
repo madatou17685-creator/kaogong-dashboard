@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-10-25T10:31:37.448662+00:00",
+  "generatedAt": "2026-10-25T16:47:31.956100+00:00",
   "scope": "full",
   "pages": [
     {
@@ -13286,24 +13286,24 @@
             },
             "options": {
               "A": {
-                "src": "assets/444a76156aec971899e25505f77bfc328604e3bbe99c56fe77c34280be0eb281.png",
-                "width": 29,
-                "height": 108
+                "src": "assets/4673f1ddf09c8df9c712ddb6bf55580865ad1d098bf10e0af59bf857f6da41a3.png",
+                "width": 120,
+                "height": 127
               },
               "B": {
-                "src": "assets/0c9d64a2ae99ccd2de199d6ab0c0021c1f4ddaff5345d69a11e4e1d6ef376b9f.png",
-                "width": 177,
-                "height": 108
+                "src": "assets/ef94ac9bee92b081cdce6952b448d36d37a5e7d4c38b738cdf89987f7bf376a8.png",
+                "width": 121,
+                "height": 127
               },
               "C": {
-                "src": "assets/b8ff67b25112ae0e73eadb7e3192ddf232b3222b04652eb43efdc892f0e4cd84.png",
-                "width": 176,
-                "height": 108
+                "src": "assets/caada3c7bd7263d9cf90636e73c68bfb33593a21e0c13cd2d175af2775e9ec26.png",
+                "width": 121,
+                "height": 127
               },
               "D": {
-                "src": "assets/0b3d2780bd7df867e1f43533637a6656178bb3f0b98f0e79cc9bff98c99555f4.png",
-                "width": 26,
-                "height": 108
+                "src": "assets/d91e7afae09a9add13c81bc097a07451b9ce9f323c1dd28068c6fa272b9e6935.png",
+                "width": 121,
+                "height": 127
               }
             }
           },
@@ -13563,7 +13563,6 @@
           "titlePage": 75,
           "pdfPage": 79,
           "title": "【 例 10 】 与 外 框 的 关系 - 看 得 见 的 外 框",
-          "titleOcr": "【 例 10 】 与 外 框 的 关系 - 看 得 见 的 外 框",
           "number": 10,
           "special": false,
           "section": "第六节 图形关系",
@@ -13577,59 +13576,44 @@
             "C",
             "D"
           ],
-          "optionKind": "image",
+          "optionKind": "text",
+          "options": [
+            {
+              "key": "A",
+              "text": "①②⑥，③④⑤"
+            },
+            {
+              "key": "B",
+              "text": "①②⑤，③④⑥"
+            },
+            {
+              "key": "C",
+              "text": "①③⑤，②④⑥"
+            },
+            {
+              "key": "D",
+              "text": "①⑤⑥，②③④"
+            }
+          ],
           "bbox": {
             "title": [
               89.57,
               374.69,
               258.91,
               389.38
-            ],
-            "optionsBand": [
-              523.91,
-              576.43
-            ],
-            "stem": [
-              178.7,
-              445.44,
-              362.72,
-              523.91
             ]
           },
           "assets": {
             "stem": {
-              "src": "assets/5006886b5ec7121dad970f1cf52753eca54f0d7f6c3aa57136f52802aed1aba4.png",
+              "src": "assets/2648aae41bd783a2e52e20c6e75cf93c0b2c79c48c3510931872f845cbb03d45.png",
               "width": 603,
-              "height": 184
-            },
-            "options": {
-              "A": {
-                "src": "assets/98d745dd4e21b092d5e02c05f4e0f1e80e394327a3213bc1605298fb90a3c46b.png",
-                "width": 32,
-                "height": 172
-              },
-              "B": {
-                "src": "assets/f6a6efccef1339adde969897da7af0ca0a4b8973556047e5d4dc96984466b259.png",
-                "width": 33,
-                "height": 172
-              },
-              "C": {
-                "src": "assets/fe77d71d6f573e6b1fde1df80eeb6c81d473db88a2294efdfbf5f5702aef2132.png",
-                "width": 34,
-                "height": 172
-              },
-              "D": {
-                "src": "assets/794039140f2daeb8746d9d30802730ef81496f1dc91b9a71f13e8b6399b10923.png",
-                "width": 6,
-                "height": 172
-              }
+              "height": 434
             }
           },
-          "cropMethod": "cell-band",
-          "stemSource": "same-block",
-          "cellCount": 4,
-          "analysisBlockCount": 0,
-          "warnings": []
+          "cropMethod": "override:text-options",
+          "warnings": [
+            "manual-override"
+          ]
         }
       ],
       "subQuestions": [],
@@ -13942,9 +13926,9 @@
           },
           "assets": {
             "stem": {
-              "src": "assets/3557d19799444d4aefef1d8784af11ef316cdab5355cbdca30620be2befa7690.png",
-              "width": 271,
-              "height": 243
+              "src": "assets/098ab8b78e55c653eb60184234639748d66c6bb4937df3efff5d3a4d57ee26dd.png",
+              "width": 161,
+              "height": 165
             },
             "options": {
               "A": {
@@ -14005,8 +13989,8 @@
           },
           "assets": {
             "stem": {
-              "src": "assets/f2d08093d5a0e217aae7d442935268a800b5e348b75a9d4c827d50981e7189f5.png",
-              "width": 236,
+              "src": "assets/522ac5dd46a34a12f22775d0e1b48d5d1cb81ad4080ac62dd0c0db3889e14f0b.png",
+              "width": 194,
               "height": 200
             },
             "options": {
@@ -16457,30 +16441,30 @@
           },
           "assets": {
             "stem": {
-              "src": "assets/7f432c8f2c055510e8c98a119fcdf09252752590b8cf7e1e48a8baa7eb3ff659.png",
-              "width": 859,
-              "height": 437
+              "src": "assets/1bf64deff0c3e9c0201bc7a088058a2c7e86ef82ceb82c36cdb42cb6ef90e5a4.png",
+              "width": 256,
+              "height": 193
             },
             "options": {
               "A": {
-                "src": "assets/056903643da29dd40a324493733f32f9967cca25ba9f1b1ba72e454b58199df3.png",
-                "width": 181,
-                "height": 295
+                "src": "assets/e173bd0a5d4f7475899205b700006ed0dd0c62c036a384c327bf69c5c6ede008.png",
+                "width": 303,
+                "height": 101
               },
               "B": {
-                "src": "assets/e32cf830359ca3c4e6ea475c54f8547b62531d9bd23e09893130202eb393fcb6.png",
-                "width": 210,
-                "height": 436
+                "src": "assets/fa1d7e175c23047491df9b4860b56dc410996707f212baaef1c6ed7b6055ad51.png",
+                "width": 300,
+                "height": 101
               },
               "C": {
-                "src": "assets/fd6f760a8057953c2e0b11488fcadf09f38339e6e3364cc4661a03bbae88e0fb.png",
-                "width": 210,
-                "height": 479
+                "src": "assets/16e93d9c84dceffcced0756b469264d39589b21a8437e53c8905bb181b98216d.png",
+                "width": 303,
+                "height": 120
               },
               "D": {
-                "src": "assets/6e30843c7b7fe2ad90d8c64948f5eb34969b170560dd7a186579cbf5ca845457.png",
-                "width": 184,
-                "height": 260
+                "src": "assets/486103f4da22e3764573fce7046d3cbe3313222f64086f76493c1ad34e52a8cc.png",
+                "width": 300,
+                "height": 120
               }
             }
           },
@@ -17297,8 +17281,8 @@
           },
           "assets": {
             "stem": {
-              "src": "assets/ecd12aee3b3ba169e3fb6b7e00cb1c1634266ae816b9ef15163fff1a26012106.png",
-              "width": 176,
+              "src": "assets/939033b5e744c3d2cbfd9f0c7165600adc3595dfab2e77c996271b22407b76b5.png",
+              "width": 141,
               "height": 150
             },
             "options": {
@@ -19279,30 +19263,30 @@
           },
           "assets": {
             "stem": {
-              "src": "assets/dcf15f01386f20da7a9c7d750fa22c513e45ff90bb74420aedf2ac74c8cab3f1.png",
-              "width": 771,
-              "height": 353
+              "src": "assets/f438b36897485bc649a8ab6c98726da0b206ef4f6817195df9e9dc3f081b09c6.png",
+              "width": 772,
+              "height": 149
             },
             "options": {
               "A": {
-                "src": "assets/b42409ebcc2634a2bfdfaff24eee26eca88b3155407ee746781e44ae45e14b78.png",
-                "width": 116,
-                "height": 125
+                "src": "assets/b0d5f36dfcac23462bfeb3de536777cb0fefea659e31d6487bc95acfa4c0422e.png",
+                "width": 200,
+                "height": 186
               },
               "B": {
-                "src": "assets/aeb74eb47089cf56fcb1cf220d53b87758ea4b072773bee6f4ef81c7d765294c.png",
-                "width": 120,
-                "height": 125
+                "src": "assets/01f4b2a6db70ffa44fbfb29dfb288f9da58459b6871ea0a8939755a05f81828a.png",
+                "width": 201,
+                "height": 186
               },
               "C": {
-                "src": "assets/674a46241e0105c88eee1f609e8de85f8e82f07520853b6e3997c87ffeee7edd.png",
-                "width": 120,
-                "height": 125
+                "src": "assets/6fbd7834f5b1696be643650a1cf1da71464f43434aea1d5f890f6c6914c99554.png",
+                "width": 200,
+                "height": 186
               },
               "D": {
-                "src": "assets/bb3482997c1f793e04f8cdcb927f7deff848c49cc69308f68f2bdc95e170b7ab.png",
-                "width": 120,
-                "height": 87
+                "src": "assets/9d68af13783ea9622a1af6f0c4470d12865e608169ce4c760558354299623bcf.png",
+                "width": 200,
+                "height": 186
               }
             }
           },
@@ -27521,24 +27505,24 @@
         },
         "options": {
           "A": {
-            "src": "assets/444a76156aec971899e25505f77bfc328604e3bbe99c56fe77c34280be0eb281.png",
-            "width": 29,
-            "height": 108
+            "src": "assets/4673f1ddf09c8df9c712ddb6bf55580865ad1d098bf10e0af59bf857f6da41a3.png",
+            "width": 120,
+            "height": 127
           },
           "B": {
-            "src": "assets/0c9d64a2ae99ccd2de199d6ab0c0021c1f4ddaff5345d69a11e4e1d6ef376b9f.png",
-            "width": 177,
-            "height": 108
+            "src": "assets/ef94ac9bee92b081cdce6952b448d36d37a5e7d4c38b738cdf89987f7bf376a8.png",
+            "width": 121,
+            "height": 127
           },
           "C": {
-            "src": "assets/b8ff67b25112ae0e73eadb7e3192ddf232b3222b04652eb43efdc892f0e4cd84.png",
-            "width": 176,
-            "height": 108
+            "src": "assets/caada3c7bd7263d9cf90636e73c68bfb33593a21e0c13cd2d175af2775e9ec26.png",
+            "width": 121,
+            "height": 127
           },
           "D": {
-            "src": "assets/0b3d2780bd7df867e1f43533637a6656178bb3f0b98f0e79cc9bff98c99555f4.png",
-            "width": 26,
-            "height": 108
+            "src": "assets/d91e7afae09a9add13c81bc097a07451b9ce9f323c1dd28068c6fa272b9e6935.png",
+            "width": 121,
+            "height": 127
           }
         }
       },
@@ -27727,7 +27711,6 @@
       "titlePage": 75,
       "pdfPage": 79,
       "title": "【 例 10 】 与 外 框 的 关系 - 看 得 见 的 外 框",
-      "titleOcr": "【 例 10 】 与 外 框 的 关系 - 看 得 见 的 外 框",
       "number": 10,
       "special": false,
       "section": "第六节 图形关系",
@@ -27741,59 +27724,44 @@
         "C",
         "D"
       ],
-      "optionKind": "image",
+      "optionKind": "text",
+      "options": [
+        {
+          "key": "A",
+          "text": "①②⑥，③④⑤"
+        },
+        {
+          "key": "B",
+          "text": "①②⑤，③④⑥"
+        },
+        {
+          "key": "C",
+          "text": "①③⑤，②④⑥"
+        },
+        {
+          "key": "D",
+          "text": "①⑤⑥，②③④"
+        }
+      ],
       "bbox": {
         "title": [
           89.57,
           374.69,
           258.91,
           389.38
-        ],
-        "optionsBand": [
-          523.91,
-          576.43
-        ],
-        "stem": [
-          178.7,
-          445.44,
-          362.72,
-          523.91
         ]
       },
       "assets": {
         "stem": {
-          "src": "assets/5006886b5ec7121dad970f1cf52753eca54f0d7f6c3aa57136f52802aed1aba4.png",
+          "src": "assets/2648aae41bd783a2e52e20c6e75cf93c0b2c79c48c3510931872f845cbb03d45.png",
           "width": 603,
-          "height": 184
-        },
-        "options": {
-          "A": {
-            "src": "assets/98d745dd4e21b092d5e02c05f4e0f1e80e394327a3213bc1605298fb90a3c46b.png",
-            "width": 32,
-            "height": 172
-          },
-          "B": {
-            "src": "assets/f6a6efccef1339adde969897da7af0ca0a4b8973556047e5d4dc96984466b259.png",
-            "width": 33,
-            "height": 172
-          },
-          "C": {
-            "src": "assets/fe77d71d6f573e6b1fde1df80eeb6c81d473db88a2294efdfbf5f5702aef2132.png",
-            "width": 34,
-            "height": 172
-          },
-          "D": {
-            "src": "assets/794039140f2daeb8746d9d30802730ef81496f1dc91b9a71f13e8b6399b10923.png",
-            "width": 6,
-            "height": 172
-          }
+          "height": 434
         }
       },
-      "cropMethod": "cell-band",
-      "stemSource": "same-block",
-      "cellCount": 4,
-      "analysisBlockCount": 0,
-      "warnings": []
+      "cropMethod": "override:text-options",
+      "warnings": [
+        "manual-override"
+      ]
     },
     {
       "id": "tuxing-p078-q01",
@@ -27900,9 +27868,9 @@
       },
       "assets": {
         "stem": {
-          "src": "assets/3557d19799444d4aefef1d8784af11ef316cdab5355cbdca30620be2befa7690.png",
-          "width": 271,
-          "height": 243
+          "src": "assets/098ab8b78e55c653eb60184234639748d66c6bb4937df3efff5d3a4d57ee26dd.png",
+          "width": 161,
+          "height": 165
         },
         "options": {
           "A": {
@@ -27963,8 +27931,8 @@
       },
       "assets": {
         "stem": {
-          "src": "assets/f2d08093d5a0e217aae7d442935268a800b5e348b75a9d4c827d50981e7189f5.png",
-          "width": 236,
+          "src": "assets/522ac5dd46a34a12f22775d0e1b48d5d1cb81ad4080ac62dd0c0db3889e14f0b.png",
+          "width": 194,
           "height": 200
         },
         "options": {
@@ -29430,30 +29398,30 @@
       },
       "assets": {
         "stem": {
-          "src": "assets/7f432c8f2c055510e8c98a119fcdf09252752590b8cf7e1e48a8baa7eb3ff659.png",
-          "width": 859,
-          "height": 437
+          "src": "assets/1bf64deff0c3e9c0201bc7a088058a2c7e86ef82ceb82c36cdb42cb6ef90e5a4.png",
+          "width": 256,
+          "height": 193
         },
         "options": {
           "A": {
-            "src": "assets/056903643da29dd40a324493733f32f9967cca25ba9f1b1ba72e454b58199df3.png",
-            "width": 181,
-            "height": 295
+            "src": "assets/e173bd0a5d4f7475899205b700006ed0dd0c62c036a384c327bf69c5c6ede008.png",
+            "width": 303,
+            "height": 101
           },
           "B": {
-            "src": "assets/e32cf830359ca3c4e6ea475c54f8547b62531d9bd23e09893130202eb393fcb6.png",
-            "width": 210,
-            "height": 436
+            "src": "assets/fa1d7e175c23047491df9b4860b56dc410996707f212baaef1c6ed7b6055ad51.png",
+            "width": 300,
+            "height": 101
           },
           "C": {
-            "src": "assets/fd6f760a8057953c2e0b11488fcadf09f38339e6e3364cc4661a03bbae88e0fb.png",
-            "width": 210,
-            "height": 479
+            "src": "assets/16e93d9c84dceffcced0756b469264d39589b21a8437e53c8905bb181b98216d.png",
+            "width": 303,
+            "height": 120
           },
           "D": {
-            "src": "assets/6e30843c7b7fe2ad90d8c64948f5eb34969b170560dd7a186579cbf5ca845457.png",
-            "width": 184,
-            "height": 260
+            "src": "assets/486103f4da22e3764573fce7046d3cbe3313222f64086f76493c1ad34e52a8cc.png",
+            "width": 300,
+            "height": 120
           }
         }
       },
@@ -29915,8 +29883,8 @@
       },
       "assets": {
         "stem": {
-          "src": "assets/ecd12aee3b3ba169e3fb6b7e00cb1c1634266ae816b9ef15163fff1a26012106.png",
-          "width": 176,
+          "src": "assets/939033b5e744c3d2cbfd9f0c7165600adc3595dfab2e77c996271b22407b76b5.png",
+          "width": 141,
           "height": 150
         },
         "options": {
@@ -31156,30 +31124,30 @@
       },
       "assets": {
         "stem": {
-          "src": "assets/dcf15f01386f20da7a9c7d750fa22c513e45ff90bb74420aedf2ac74c8cab3f1.png",
-          "width": 771,
-          "height": 353
+          "src": "assets/f438b36897485bc649a8ab6c98726da0b206ef4f6817195df9e9dc3f081b09c6.png",
+          "width": 772,
+          "height": 149
         },
         "options": {
           "A": {
-            "src": "assets/b42409ebcc2634a2bfdfaff24eee26eca88b3155407ee746781e44ae45e14b78.png",
-            "width": 116,
-            "height": 125
+            "src": "assets/b0d5f36dfcac23462bfeb3de536777cb0fefea659e31d6487bc95acfa4c0422e.png",
+            "width": 200,
+            "height": 186
           },
           "B": {
-            "src": "assets/aeb74eb47089cf56fcb1cf220d53b87758ea4b072773bee6f4ef81c7d765294c.png",
-            "width": 120,
-            "height": 125
+            "src": "assets/01f4b2a6db70ffa44fbfb29dfb288f9da58459b6871ea0a8939755a05f81828a.png",
+            "width": 201,
+            "height": 186
           },
           "C": {
-            "src": "assets/674a46241e0105c88eee1f609e8de85f8e82f07520853b6e3997c87ffeee7edd.png",
-            "width": 120,
-            "height": 125
+            "src": "assets/6fbd7834f5b1696be643650a1cf1da71464f43434aea1d5f890f6c6914c99554.png",
+            "width": 200,
+            "height": 186
           },
           "D": {
-            "src": "assets/bb3482997c1f793e04f8cdcb927f7deff848c49cc69308f68f2bdc95e170b7ab.png",
-            "width": 120,
-            "height": 87
+            "src": "assets/9d68af13783ea9622a1af6f0c4470d12865e608169ce4c760558354299623bcf.png",
+            "width": 200,
+            "height": 186
           }
         }
       },
@@ -31863,6 +31831,6 @@
     "subQuestions": 0,
     "numbered": 160,
     "special": 1,
-    "textOptions": 26
+    "textOptions": 27
   }
 }

@@ -12,6 +12,7 @@ import { BlockHeading } from "@/components/tutorial/blocks/heading";
 import { RichText } from "@/components/tutorial/rich-text";
 import { normalizeTokens } from "@/components/tutorial/rich-text-styles";
 import { cn } from "@/lib/cn";
+import { clampMaxWidth } from "@/lib/media";
 
 /**
  * 数据表格（T9.5 / T9.6）
@@ -293,7 +294,7 @@ function TableCore({
   return (
     <div
       className="min-w-0 space-y-2"
-      style={table.maxWidth ? { maxWidth: table.maxWidth } : undefined}
+      style={{ maxWidth: clampMaxWidth(table.maxWidth) }}
     >
       {table.caption ? (
         <p className="text-right text-[11px] leading-5 text-muted">
@@ -396,7 +397,7 @@ function SectionsTable({
   return (
     <section
       className="min-w-0 space-y-3"
-      style={table.maxWidth ? { maxWidth: table.maxWidth } : undefined}
+      style={{ maxWidth: clampMaxWidth(table.maxWidth) }}
     >
       {table.title ? (
         <BlockHeading>{renderTitle(table.title, renderText)}</BlockHeading>

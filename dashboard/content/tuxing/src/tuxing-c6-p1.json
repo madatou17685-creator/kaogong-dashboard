@@ -1,0 +1,806 @@
+{
+  "id": "tuxing-c6-p1",
+  "nodeId": "tuxing-tuxing-c6-p1",
+  "title": "6.1 六面体：相对面与箭头法",
+  "subtitle": "第六讲 · 6.1 六面体（讲义印77–80；笔记P63–66）",
+  "accessLevel": "free",
+  "accessible": true,
+  "intro": [
+    [
+      {
+        "text": "六面体先背答题顺序：第一步用相对面直接排除；第二步有唯一面/唯一边就用箭头法；第三步没有唯一特征，再用公共边或公共点。"
+      }
+    ],
+    [
+      {
+        "text": "相对面只能排除个别选项，箭头法才是主力；口诀只有六个字：找唯一，定方向。"
+      }
+    ]
+  ],
+  "sectionNav": {
+    "title": "本页导航",
+    "items": [
+      {
+        "id": "tuxing-c6-p1-nav-1",
+        "label": "答题顺序",
+        "targetBlockId": "tuxing-c6-p1-b2"
+      },
+      {
+        "id": "tuxing-c6-p1-nav-2",
+        "label": "相对面",
+        "targetBlockId": "tuxing-c6-p1-b3"
+      },
+      {
+        "id": "tuxing-c6-p1-nav-3",
+        "label": "相对面速记",
+        "targetBlockId": "tuxing-c6-p1-b4"
+      },
+      {
+        "id": "tuxing-c6-p1-nav-4",
+        "label": "箭头法",
+        "targetBlockId": "tuxing-c6-p1-b5"
+      },
+      {
+        "id": "tuxing-c6-p1-nav-5",
+        "label": "例1",
+        "targetBlockId": "tuxing-c6-p1-q01"
+      },
+      {
+        "id": "tuxing-c6-p1-nav-6",
+        "label": "本页总结",
+        "targetBlockId": "tuxing-c6-p1-b8"
+      }
+    ]
+  },
+  "blocks": [
+    {
+      "id": "tuxing-c6-p1-b1",
+      "type": "section-heading",
+      "title": "一、六面体答题总顺序",
+      "subtitle": "相对面 → 箭头法 → 公共边/公共点"
+    },
+    {
+      "id": "tuxing-c6-p1-b2",
+      "type": "flow",
+      "title": "三步走",
+      "layout": "vertical",
+      "steps": [
+        {
+          "title": "第一步：相对面",
+          "description": "出现相对面同框，直接排除。"
+        },
+        {
+          "title": "第二步：箭头法",
+          "description": "有唯一面、唯一边或唯一点，先画箭头。"
+        },
+        {
+          "title": "第三步：公共边/公共点",
+          "description": "没有唯一特征时，用相邻关系。"
+        }
+      ]
+    },
+    {
+      "id": "tuxing-c6-p1-b3",
+      "type": "key-point",
+      "title": "相对面：不能同时被看见",
+      "revealVariant": "list",
+      "points": [
+        {
+          "content": [
+            {
+              "text": "【定义】",
+              "style": "strong"
+            },
+            {
+              "text": "六面体中相隔一个面的两个面互为相对面，折成正方体后不能同时被看见。"
+            }
+          ]
+        },
+        {
+          "content": [
+            {
+              "text": "【排除】",
+              "style": "strong"
+            },
+            {
+              "text": "选项里若把相对面画成相邻面，直接排除。"
+            }
+          ]
+        },
+        {
+          "content": [
+            {
+              "text": "【测评】",
+              "style": "strong"
+            },
+            {
+              "text": "相对面很快但实战出现少，通常只能排除个别选项，不能作为唯一方法。"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tuxing-c6-p1-b4",
+      "type": "table",
+      "title": "相对面速记",
+      "columns": [
+        "展开图形态",
+        "相对面位置",
+        "口诀"
+      ],
+      "rows": [
+        [
+          "同行/同列",
+          "相隔一个面",
+          "中间隔一个"
+        ],
+        [
+          "Z 字形",
+          "Z 字两端",
+          "隔一列、紧邻 Z 字中线"
+        ],
+        [
+          "1-4-1",
+          "中间一行首尾、上下两行各自配对",
+          "同行隔一、上下对齐"
+        ]
+      ]
+    },
+    {
+      "id": "tuxing-c6-p1-b5",
+      "type": "key-point",
+      "title": "箭头法：找唯一，定方向",
+      "revealVariant": "list",
+      "points": [
+        {
+          "content": [
+            {
+              "text": "【找唯一】",
+              "style": "strong"
+            },
+            {
+              "text": "这个面只出现一次，并且有唯一的点或唯一的边。"
+            }
+          ]
+        },
+        {
+          "content": [
+            {
+              "text": "【定方向】",
+              "style": "strong"
+            },
+            {
+              "text": "以唯一点/唯一边为参照画箭头，题干与选项的作图标准必须一致。"
+            }
+          ]
+        },
+        {
+          "content": [
+            {
+              "text": "【优先看紧挨着】",
+              "style": "strong"
+            },
+            {
+              "text": "画完箭头先看箭头指向的面，再看左右相邻面。"
+            }
+          ]
+        },
+        {
+          "content": [
+            {
+              "text": "【双箭头】",
+              "style": "strong"
+            },
+            {
+              "text": "两个面都在右侧、容易混时，再画一个箭头区分细节。"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tuxing-c6-p1-q01",
+      "type": "example-reveal",
+      "source": "【2025内蒙古】",
+      "sourceBadgeVariant": "heading",
+      "title": "例1 相对面 · 讲义印78/笔记P63",
+      "isRealQuestion": true,
+      "wrongNotebookEligible": false,
+      "questionId": 1,
+      "stem": "左边给定的是纸盒的外表面展开图，右边哪一项能由它折叠而成？",
+      "answer": "A",
+      "answerVerified": true,
+      "answerSource": "answer-key",
+      "answerNote": "讲义参考答案 印104–105：第七节 空间类 六面体",
+      "showAnalysisToggle": true,
+      "defaultShowAnalysis": false,
+      "stemMedia": {
+        "src": "assets/a424fd9a8b4a9e72791114011aae94d03cfb94ef08350837c69ede18de0c684c.png",
+        "alt": "例1 相对面 · 讲义印78/笔记P63 题干图",
+        "maxWidth": "min(44rem, 100%)"
+      },
+      "options": [
+        {
+          "key": "A",
+          "media": {
+            "src": "assets/66be5e30599fcaecf34a5bf3e6a8b5160270fb1ff349be966059dcb180b71806.png",
+            "alt": "例1 相对面 · 讲义印78/笔记P63 选项 A",
+            "maxWidth": "min(10rem, 100%)"
+          }
+        },
+        {
+          "key": "B",
+          "media": {
+            "src": "assets/319873495d09cd4186138d73f250ff1bb86189a7f2f6fbf2c5b56586b88b5307.png",
+            "alt": "例1 相对面 · 讲义印78/笔记P63 选项 B",
+            "maxWidth": "min(10rem, 100%)"
+          }
+        },
+        {
+          "key": "C",
+          "media": {
+            "src": "assets/cad3f3bd852f6d1df07c0e35722355843169cd7bfc0f21357b82cfcabcd3834b.png",
+            "alt": "例1 相对面 · 讲义印78/笔记P63 选项 C",
+            "maxWidth": "min(10rem, 100%)"
+          }
+        },
+        {
+          "key": "D",
+          "media": {
+            "src": "assets/b5ca499e39ce25ace326a16d2936a51fcb01297be6b5b71afed5e344d6e8978f.png",
+            "alt": "例1 相对面 · 讲义印78/笔记P63 选项 D",
+            "maxWidth": "min(10rem, 100%)"
+          }
+        }
+      ],
+      "analysis": [
+        [
+          {
+            "text": "【识别入口】",
+            "style": "strong"
+          },
+          {
+            "text": "题干是六面体展开图，选项是折成的正方体；先用相对面排除同框。"
+          }
+        ],
+        [
+          {
+            "text": "【相对面】",
+            "style": "strong"
+          },
+          {
+            "text": "圆与十字、方框与带斜线的三角分别处于“隔一个面”的位置，不能同时出现在相邻的三个面上。"
+          }
+        ],
+        [
+          {
+            "text": "【对照选项】",
+            "style": "strong"
+          },
+          {
+            "text": "B、C、D 都出现了相对面同框或公共边方向矛盾；A 的三个面两两相邻，图案朝向与展开图一致。"
+          }
+        ],
+        [
+          {
+            "text": "【提示】",
+            "style": "strong"
+          },
+          {
+            "text": "相对面只能快速排掉个别项，剩余选项仍要用箭头法/公共边核对。"
+          }
+        ],
+        [
+          {
+            "text": "【答案】",
+            "style": "strong"
+          },
+          {
+            "text": "选 "
+          },
+          {
+            "text": "A",
+            "style": "highlight-green"
+          },
+          {
+            "text": "。"
+          }
+        ]
+      ]
+    },
+    {
+      "id": "tuxing-c6-p1-q02",
+      "type": "example-reveal",
+      "source": "【2026联考】",
+      "sourceBadgeVariant": "heading",
+      "title": "例2 箭头法 · 讲义印79/笔记P64",
+      "isRealQuestion": true,
+      "wrongNotebookEligible": false,
+      "questionId": 2,
+      "stem": "左边给定的是纸盒的外表面，右边哪一项可能是它的外表面展开图？",
+      "answer": "B",
+      "answerVerified": true,
+      "answerSource": "answer-key",
+      "answerNote": "讲义参考答案 印104–105：第七节 空间类 六面体",
+      "showAnalysisToggle": true,
+      "defaultShowAnalysis": false,
+      "stemMedia": {
+        "src": "assets/098ab8b78e55c653eb60184234639748d66c6bb4937df3efff5d3a4d57ee26dd.png",
+        "alt": "例2 箭头法 · 讲义印79/笔记P64 题干图",
+        "maxWidth": "min(44rem, 100%)"
+      },
+      "options": [
+        {
+          "key": "A",
+          "media": {
+            "src": "assets/2fe1cfc4f28b77eb2c94736f8b25ff08d254e8762cb1feb94d73946f79c173d2.png",
+            "alt": "例2 箭头法 · 讲义印79/笔记P64 选项 A",
+            "maxWidth": "min(10rem, 100%)"
+          }
+        },
+        {
+          "key": "B",
+          "media": {
+            "src": "assets/d548613a55a9fef26d51b73d650951f391b38ef3f9f8bafbe4c5acc569399605.png",
+            "alt": "例2 箭头法 · 讲义印79/笔记P64 选项 B",
+            "maxWidth": "min(10rem, 100%)"
+          }
+        },
+        {
+          "key": "C",
+          "media": {
+            "src": "assets/887e3732767c9ecc587800610a2a3130995749f526dc9d3956a286d836cad73d.png",
+            "alt": "例2 箭头法 · 讲义印79/笔记P64 选项 C",
+            "maxWidth": "min(10rem, 100%)"
+          }
+        },
+        {
+          "key": "D",
+          "media": {
+            "src": "assets/393b07dc531968d0eea7b0c813193ecdabe4d90203015040e5ff1725adcc48ec.png",
+            "alt": "例2 箭头法 · 讲义印79/笔记P64 选项 D",
+            "maxWidth": "min(10rem, 100%)"
+          }
+        }
+      ],
+      "analysis": [
+        [
+          {
+            "text": "【识别入口】",
+            "style": "strong"
+          },
+          {
+            "text": "立体纸盒带把手，把手是唯一的“凸起面”，可作为箭头法的参照。"
+          }
+        ],
+        [
+          {
+            "text": "【定方向】",
+            "style": "strong"
+          },
+          {
+            "text": "以把手面的唯一顶边画箭头，记住箭头下方是数字 4、右侧是数字 6 的相对位置。"
+          }
+        ],
+        [
+          {
+            "text": "【对照选项】",
+            "style": "strong"
+          },
+          {
+            "text": "B 项折起后把手、4、6 的相邻关系与箭头方向一致；A、C、D 都出现数字朝向或相邻面错位。"
+          }
+        ],
+        [
+          {
+            "text": "【提示】",
+            "style": "strong"
+          },
+          {
+            "text": "带把手的盒子，把手就是天然的唯一面，优先用它定方向。"
+          }
+        ],
+        [
+          {
+            "text": "【答案】",
+            "style": "strong"
+          },
+          {
+            "text": "选 "
+          },
+          {
+            "text": "B",
+            "style": "highlight-green"
+          },
+          {
+            "text": "。"
+          }
+        ]
+      ]
+    },
+    {
+      "id": "tuxing-c6-p1-q03",
+      "type": "example-reveal",
+      "source": "【2023福建事业】",
+      "sourceBadgeVariant": "heading",
+      "title": "例3 箭头法 · 讲义印79/笔记P65",
+      "isRealQuestion": true,
+      "wrongNotebookEligible": false,
+      "questionId": 3,
+      "stem": "左边给定的是纸盒的外表面，右边哪一项可能是它的外表面展开图？",
+      "answer": "D",
+      "answerVerified": true,
+      "answerSource": "answer-key",
+      "answerNote": "讲义参考答案 印104–105：第七节 空间类 六面体",
+      "showAnalysisToggle": true,
+      "defaultShowAnalysis": false,
+      "stemMedia": {
+        "src": "assets/522ac5dd46a34a12f22775d0e1b48d5d1cb81ad4080ac62dd0c0db3889e14f0b.png",
+        "alt": "例3 箭头法 · 讲义印79/笔记P65 题干图",
+        "maxWidth": "min(44rem, 100%)"
+      },
+      "options": [
+        {
+          "key": "A",
+          "media": {
+            "src": "assets/d2e6b33dcd0f5282a117930d4bf1113fa4837f61f0c9b55d358255dd3fe9049e.png",
+            "alt": "例3 箭头法 · 讲义印79/笔记P65 选项 A",
+            "maxWidth": "min(10rem, 100%)"
+          }
+        },
+        {
+          "key": "B",
+          "media": {
+            "src": "assets/699d93a9970659c92b346cb81c972c9c9c01d9026f068d1ac271732b099efbe0.png",
+            "alt": "例3 箭头法 · 讲义印79/笔记P65 选项 B",
+            "maxWidth": "min(10rem, 100%)"
+          }
+        },
+        {
+          "key": "C",
+          "media": {
+            "src": "assets/56e10e02cff501255432109b66266abc772190730adab4aaa39db8329d4b84d6.png",
+            "alt": "例3 箭头法 · 讲义印79/笔记P65 选项 C",
+            "maxWidth": "min(10rem, 100%)"
+          }
+        },
+        {
+          "key": "D",
+          "media": {
+            "src": "assets/4ebd2c721e7cbd4f111bd40b5b8731a3eaa88475ee731c2fbbb8fb90f11102fd.png",
+            "alt": "例3 箭头法 · 讲义印79/笔记P65 选项 D",
+            "maxWidth": "min(10rem, 100%)"
+          }
+        }
+      ],
+      "analysis": [
+        [
+          {
+            "text": "【识别入口】",
+            "style": "strong"
+          },
+          {
+            "text": "立体图三个可见面都有线条，其中带短竖线的面可作为唯一参照。"
+          }
+        ],
+        [
+          {
+            "text": "【定方向】",
+            "style": "strong"
+          },
+          {
+            "text": "以带竖线的面为基准，箭头指向相邻的斜线面，检查斜线落在箭头的左侧还是右侧。"
+          }
+        ],
+        [
+          {
+            "text": "【对照选项】",
+            "style": "strong"
+          },
+          {
+            "text": "D 项折起后三个面的左右关系与箭头法一致；A、B、C 的斜线方向或面序相反。"
+          }
+        ],
+        [
+          {
+            "text": "【提示】",
+            "style": "strong"
+          },
+          {
+            "text": "线条方向容易看反，画箭头时一定统一“从题干到选项”的观察方向。"
+          }
+        ],
+        [
+          {
+            "text": "【答案】",
+            "style": "strong"
+          },
+          {
+            "text": "选 "
+          },
+          {
+            "text": "D",
+            "style": "highlight-green"
+          },
+          {
+            "text": "。"
+          }
+        ]
+      ]
+    },
+    {
+      "id": "tuxing-c6-p1-q04",
+      "type": "example-reveal",
+      "source": "【2026河南事业】",
+      "sourceBadgeVariant": "heading",
+      "title": "例4 箭头法 · 讲义印80/笔记P65",
+      "isRealQuestion": true,
+      "wrongNotebookEligible": false,
+      "questionId": 4,
+      "stem": "左边给定的是纸盒的外表面展开图，右边哪一项能由它折叠而成？",
+      "answer": "C",
+      "answerVerified": true,
+      "answerSource": "answer-key",
+      "answerNote": "讲义参考答案 印104–105：第七节 空间类 六面体",
+      "showAnalysisToggle": true,
+      "defaultShowAnalysis": false,
+      "stemMedia": {
+        "src": "assets/7fba03871b11c198ecb8869040c33a16779ad8c0d5a10552a178bb991caa5e7d.png",
+        "alt": "例4 箭头法 · 讲义印80/笔记P65 题干图",
+        "maxWidth": "min(44rem, 100%)"
+      },
+      "options": [
+        {
+          "key": "A",
+          "media": {
+            "src": "assets/5d2e74ca515b6905a3b9a800a4ad6bfb8037eae3c93fd14d49c7ad780ddeb02e.png",
+            "alt": "例4 箭头法 · 讲义印80/笔记P65 选项 A",
+            "maxWidth": "min(10rem, 100%)"
+          }
+        },
+        {
+          "key": "B",
+          "media": {
+            "src": "assets/597b5d209e9e0cad348a2a46f9c79fdbf1fb0c8a52c825894cbbb8b33be08dbd.png",
+            "alt": "例4 箭头法 · 讲义印80/笔记P65 选项 B",
+            "maxWidth": "min(10rem, 100%)"
+          }
+        },
+        {
+          "key": "C",
+          "media": {
+            "src": "assets/427de92f4f170ae7011fa07ddbfada31579b365b741acbfd8cd00e9795971516.png",
+            "alt": "例4 箭头法 · 讲义印80/笔记P65 选项 C",
+            "maxWidth": "min(10rem, 100%)"
+          }
+        },
+        {
+          "key": "D",
+          "media": {
+            "src": "assets/3183c0f07d25e8a8e94fbcacfa67a64c9721e70c930665b5ee16f911181b939b.png",
+            "alt": "例4 箭头法 · 讲义印80/笔记P65 选项 D",
+            "maxWidth": "min(10rem, 100%)"
+          }
+        }
+      ],
+      "analysis": [
+        [
+          {
+            "text": "【识别入口】",
+            "style": "strong"
+          },
+          {
+            "text": "展开图中“圆+横线”的面只出现一次，且圆的位置唯一，适合做箭头参照。"
+          }
+        ],
+        [
+          {
+            "text": "【定方向】",
+            "style": "strong"
+          },
+          {
+            "text": "以圆心为唯一参照，箭头指向横线；再检查紧挨着的三角面和斜线面在箭头左/右。"
+          }
+        ],
+        [
+          {
+            "text": "【对照选项】",
+            "style": "strong"
+          },
+          {
+            "text": "C 项三个可见面的相邻顺序和箭头方向与展开图一致；A、B、D 出现三角朝向或圆面位置错误。"
+          }
+        ],
+        [
+          {
+            "text": "【提示】",
+            "style": "strong"
+          },
+          {
+            "text": "展开图折成立体后，箭头左侧/右侧的面序不会改变。"
+          }
+        ],
+        [
+          {
+            "text": "【答案】",
+            "style": "strong"
+          },
+          {
+            "text": "选 "
+          },
+          {
+            "text": "C",
+            "style": "highlight-green"
+          },
+          {
+            "text": "。"
+          }
+        ]
+      ]
+    },
+    {
+      "id": "tuxing-c6-p1-q05",
+      "type": "example-reveal",
+      "source": "【2024江苏】",
+      "sourceBadgeVariant": "heading",
+      "title": "例5 箭头法 · 讲义印80/笔记P66",
+      "isRealQuestion": true,
+      "wrongNotebookEligible": false,
+      "questionId": 5,
+      "stem": "左边给定的是纸盒的外表面展开图，右边哪一项能由它折叠而成？",
+      "answer": "C",
+      "answerVerified": true,
+      "answerSource": "answer-key",
+      "answerNote": "讲义参考答案 印104–105：第七节 空间类 六面体",
+      "showAnalysisToggle": true,
+      "defaultShowAnalysis": false,
+      "stemMedia": {
+        "src": "assets/b5ec834f70eaec3cce0e860cd20edefb79b9d2596a6bc7a721ab58915ea5d6b8.png",
+        "alt": "例5 箭头法 · 讲义印80/笔记P66 题干图",
+        "maxWidth": "min(44rem, 100%)"
+      },
+      "options": [
+        {
+          "key": "A",
+          "media": {
+            "src": "assets/2def0aa7c811f1ef639f4f0e20624401699c7301552b0164f148eb8ebef0c451.png",
+            "alt": "例5 箭头法 · 讲义印80/笔记P66 选项 A",
+            "maxWidth": "min(10rem, 100%)"
+          }
+        },
+        {
+          "key": "B",
+          "media": {
+            "src": "assets/2482ff8db7968edad71ed7cedb9006bfab4b8f369a85b63f90c94cbcf652ae2e.png",
+            "alt": "例5 箭头法 · 讲义印80/笔记P66 选项 B",
+            "maxWidth": "min(10rem, 100%)"
+          }
+        },
+        {
+          "key": "C",
+          "media": {
+            "src": "assets/166e563a6be55fb47b9958f696ff33816e039b38e19cd901e6d1b30c17506a1e.png",
+            "alt": "例5 箭头法 · 讲义印80/笔记P66 选项 C",
+            "maxWidth": "min(10rem, 100%)"
+          }
+        },
+        {
+          "key": "D",
+          "media": {
+            "src": "assets/9fbc5dbd226a4307db21156994c27fdd440331c4df0fd3e6dee35d534be528da.png",
+            "alt": "例5 箭头法 · 讲义印80/笔记P66 选项 D",
+            "maxWidth": "min(10rem, 100%)"
+          }
+        }
+      ],
+      "analysis": [
+        [
+          {
+            "text": "【识别入口】",
+            "style": "strong"
+          },
+          {
+            "text": "展开图由字母 E、F、T、Y、L、V 组成，字母本身带方向，适合用箭头法。"
+          }
+        ],
+        [
+          {
+            "text": "【定方向】",
+            "style": "strong"
+          },
+          {
+            "text": "以字母 E 的开口方向为箭头，记住 E 的下方是 T、右侧是 L；再核对选项中的字母朝向。"
+          }
+        ],
+        [
+          {
+            "text": "【对照选项】",
+            "style": "strong"
+          },
+          {
+            "text": "C 项的 E、L、T 三个面相邻关系与字母方向一致；A、B、D 都有字母倒置或相邻面错位。"
+          }
+        ],
+        [
+          {
+            "text": "【提示】",
+            "style": "strong"
+          },
+          {
+            "text": "字母/数字题优先看方向，不要只背相邻关系。"
+          }
+        ],
+        [
+          {
+            "text": "【答案】",
+            "style": "strong"
+          },
+          {
+            "text": "选 "
+          },
+          {
+            "text": "C",
+            "style": "highlight-green"
+          },
+          {
+            "text": "。"
+          }
+        ]
+      ]
+    },
+    {
+      "id": "tuxing-c6-p1-b8",
+      "type": "tip",
+      "variant": "summary",
+      "title": "本页总结",
+      "content": [
+        [
+          {
+            "text": "【顺序】",
+            "style": "strong"
+          },
+          {
+            "text": "相对面先排除，箭头法主攻，公共边/点收尾。"
+          }
+        ],
+        [
+          {
+            "text": "【相对面】",
+            "style": "strong"
+          },
+          {
+            "text": "同行隔一个、Z 字两端。"
+          }
+        ],
+        [
+          {
+            "text": "【箭头法】",
+            "style": "strong"
+          },
+          {
+            "text": "找唯一，定方向；题干和选项作图标准一致。"
+          }
+        ]
+      ]
+    },
+    {
+      "id": "tuxing-c6-p1-b9",
+      "type": "cta-panel",
+      "title": "下一节",
+      "content": [
+        [
+          {
+            "text": "下一节继续保持同一套判断顺序：先定位关系，再验证规律，最后逐项排除。"
+          }
+        ]
+      ],
+      "actions": [
+        {
+          "label": "进入 6.2 公共边、公共点与高频模型",
+          "targetPageId": "tuxing-c6-p2"
+        }
+      ]
+    }
+  ]
+}

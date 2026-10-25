@@ -1,0 +1,333 @@
+{
+  "id": "tuxing-c7-p2",
+  "nodeId": "tuxing-tuxing-c7-p2",
+  "title": "7.2 高频易错清单与考场策略",
+  "subtitle": "第七讲 · 高频易错与考场策略（笔记P30/P108–114；讲义答案页）",
+  "accessLevel": "free",
+  "accessible": true,
+  "intro": [
+    [
+      {
+        "text": "最后两页不再讲新题，只做两件事：把最容易混的知识点排成清单，把考场上的时间与顺序定下来。"
+      }
+    ],
+    [
+      {
+        "text": "图推不是“看出规律”就结束，而是要在 40 秒内排除三个错误选项；不会的题要敢于标记跳过。"
+      }
+    ]
+  ],
+  "sectionNav": {
+    "title": "本页导航",
+    "items": [
+      {
+        "id": "tuxing-c7-p2-nav-1",
+        "label": "高频易错清单",
+        "targetBlockId": "tuxing-c7-p2-b2"
+      },
+      {
+        "id": "tuxing-c7-p2-nav-2",
+        "label": "易错对照表",
+        "targetBlockId": "tuxing-c7-p2-b3"
+      },
+      {
+        "id": "tuxing-c7-p2-nav-3",
+        "label": "笔记P30：优先级",
+        "targetBlockId": "tuxing-c7-p2-b4"
+      },
+      {
+        "id": "tuxing-c7-p2-nav-4",
+        "label": "笔记P108：数量混淆",
+        "targetBlockId": "tuxing-c7-p2-b5"
+      },
+      {
+        "id": "tuxing-c7-p2-nav-5",
+        "label": "笔记P114：元素细化",
+        "targetBlockId": "tuxing-c7-p2-b6"
+      },
+      {
+        "id": "tuxing-c7-p2-nav-6",
+        "label": "考场策略",
+        "targetBlockId": "tuxing-c7-p2-b7"
+      }
+    ]
+  },
+  "blocks": [
+    {
+      "id": "tuxing-c7-p2-b1",
+      "type": "section-heading",
+      "title": "一、高频易错清单",
+      "subtitle": "考前只看这一页"
+    },
+    {
+      "id": "tuxing-c7-p2-b2",
+      "type": "key-point",
+      "title": "最容易混的八组",
+      "revealVariant": "list",
+      "points": [
+        {
+          "content": [
+            {
+              "text": "【对称 vs 曲直】",
+              "style": "strong"
+            },
+            {
+              "text": "先看对称，再看曲直；对称是大哥。"
+            }
+          ]
+        },
+        {
+          "content": [
+            {
+              "text": "【面 vs 笔画】",
+              "style": "strong"
+            },
+            {
+              "text": "面特征弱、端点多的图形，先数面再数笔画。"
+            }
+          ]
+        },
+        {
+          "content": [
+            {
+              "text": "【点 vs 线】",
+              "style": "strong"
+            },
+            {
+              "text": "切点、框点、曲直交点要分清；不要把所有交点都算上。"
+            }
+          ]
+        },
+        {
+          "content": [
+            {
+              "text": "【元素 vs 属性】",
+              "style": "strong"
+            },
+            {
+              "text": "元素无规律时，回到曲直/开闭/对称。"
+            }
+          ]
+        },
+        {
+          "content": [
+            {
+              "text": "【相离 vs 包含】",
+              "style": "strong"
+            },
+            {
+              "text": "两个图形分开看距离，套在一起看内外。"
+            }
+          ]
+        },
+        {
+          "content": [
+            {
+              "text": "【相交点 vs 相交线】",
+              "style": "strong"
+            },
+            {
+              "text": "只有公共点看位置，有公共边看数量/长短。"
+            }
+          ]
+        },
+        {
+          "content": [
+            {
+              "text": "【六面体 vs 四面体】",
+              "style": "strong"
+            },
+            {
+              "text": "六面体先相对面，四面体没有相对面。"
+            }
+          ]
+        },
+        {
+          "content": [
+            {
+              "text": "【三视图 vs 截面】",
+              "style": "strong"
+            },
+            {
+              "text": "三视图是看，截面是切；不要把视图当切面。"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tuxing-c7-p2-b3",
+      "type": "table",
+      "title": "易错对照表",
+      "columns": [
+        "易错点",
+        "错误做法",
+        "正确做法"
+      ],
+      "rows": [
+        [
+          "田字/十字架",
+          "硬数直角",
+          "直角太多改数笔画"
+        ],
+        [
+          "多端点",
+          "直接数点",
+          "先看笔画，再看曲直"
+        ],
+        [
+          "黑白块",
+          "只看数量",
+          "先看运算/位置，再看数量"
+        ],
+        [
+          "六面体",
+          "只看相邻面",
+          "先用相对面排除，再箭头法"
+        ],
+        [
+          "截面",
+          "把视图当截面",
+          "一刀平面，不能拐弯"
+        ],
+        [
+          "平面拼合",
+          "旋转某一块",
+          "多数题只能平移，不能旋转/翻转"
+        ]
+      ]
+    },
+    {
+      "id": "tuxing-c7-p2-b4",
+      "type": "media",
+      "title": "笔记P30：属性总结与宏观思路",
+      "src": "assets/8b834fdeb20b63e2dc79f82042996385d6de25335b4c1bdc9fc080b84e1d8dc5.png",
+      "alt": "笔记P30：属性总结与宏观思路",
+      "maxWidth": "min(44rem, 100%)",
+      "caption": "笔记P30：属性规律总结 + 宏观优先级——先属性后数量，对称是大哥、曲直是二哥。"
+    },
+    {
+      "id": "tuxing-c7-p2-b5",
+      "type": "media",
+      "title": "笔记P108：数量混淆点（田/十字架）",
+      "src": "assets/a8ddf25d4742946bdaa7a270da8ece84dd1070da82f5bd361f157227210e4b7e.png",
+      "alt": "笔记P108：数量混淆点",
+      "maxWidth": "min(44rem, 100%)",
+      "caption": "笔记P108：面、笔画、点、线、元素的混淆点与优先级。"
+    },
+    {
+      "id": "tuxing-c7-p2-b6",
+      "type": "media",
+      "title": "笔记P114：元素细化与找相同",
+      "src": "assets/158a3359b228d15690486fb6b4e485cef5f5cfe0d151ca1d0bcceaac34989e6a.png",
+      "alt": "笔记P114：元素细化与找相同",
+      "maxWidth": "min(44rem, 100%)",
+      "caption": "笔记P114：元素细化——先运算/换算，再找相同/找邻居，最后看属性。"
+    },
+    {
+      "id": "tuxing-c7-p2-b7",
+      "type": "key-point",
+      "title": "考场策略",
+      "revealVariant": "list",
+      "points": [
+        {
+          "content": [
+            {
+              "text": "【时间】",
+              "style": "strong"
+            },
+            {
+              "text": "单题 40 秒；超过 60 秒先标记跳过，最后回头。"
+            }
+          ]
+        },
+        {
+          "content": [
+            {
+              "text": "【顺序】",
+              "style": "strong"
+            },
+            {
+              "text": "先扫属性/数量，再扫图形关系；不要一上来就数面。"
+            }
+          ]
+        },
+        {
+          "content": [
+            {
+              "text": "【排除】",
+              "style": "strong"
+            },
+            {
+              "text": "看出规律后必须逐项排除，不要只看“像”的选项。"
+            }
+          ]
+        },
+        {
+          "content": [
+            {
+              "text": "【复盘】",
+              "style": "strong"
+            },
+            {
+              "text": "错题按“入口错/规律错/排除错”三类记录，不抄整题。"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tuxing-c7-p2-b8",
+      "type": "tip",
+      "variant": "summary",
+      "title": "本页总结",
+      "content": [
+        [
+          {
+            "text": "【清单】",
+            "style": "strong"
+          },
+          {
+            "text": "八组易混点考前过一遍。"
+          }
+        ],
+        [
+          {
+            "text": "【优先级】",
+            "style": "strong"
+          },
+          {
+            "text": "对称大哥、曲直二哥；先属性后数量。"
+          }
+        ],
+        [
+          {
+            "text": "【考场】",
+            "style": "strong"
+          },
+          {
+            "text": "40 秒未出规律就跳过，回头再战。"
+          }
+        ]
+      ]
+    },
+    {
+      "id": "tuxing-c7-p2-b9",
+      "type": "cta-panel",
+      "title": "回到开头",
+      "content": [
+        [
+          {
+            "text": "下一节继续保持同一套判断顺序：先定位关系，再验证规律，最后逐项排除。"
+          }
+        ]
+      ],
+      "actions": [
+        {
+          "label": "回到导学，按 3+3 重新过一遍",
+          "targetPageId": "tuxing-c1-p0"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,1344 @@
+{
+  "id": "tuxing-c6-p4",
+  "nodeId": "tuxing-tuxing-c6-p4",
+  "title": "6.4 三视图",
+  "subtitle": "第六讲 · 6.4 三视图（讲义印87–92；笔记P74–78）",
+  "accessLevel": "free",
+  "accessible": true,
+  "intro": [
+    [
+      {
+        "text": "三视图都是平面图：主视图从正面看，俯视图从头顶看，左视图从左侧看。"
+      }
+    ],
+    [
+      {
+        "text": "答题顺序：外部轮廓定方向，内部线条定选项；被遮挡的部分不画线，曲面会变成直线。"
+      }
+    ]
+  ],
+  "sectionNav": {
+    "title": "本页导航",
+    "items": [
+      {
+        "id": "tuxing-c6-p4-nav-1",
+        "label": "三视图定义",
+        "targetBlockId": "tuxing-c6-p4-b2"
+      },
+      {
+        "id": "tuxing-c6-p4-nav-2",
+        "label": "注意事项",
+        "targetBlockId": "tuxing-c6-p4-b3"
+      },
+      {
+        "id": "tuxing-c6-p4-nav-3",
+        "label": "答题思路",
+        "targetBlockId": "tuxing-c6-p4-b4"
+      },
+      {
+        "id": "tuxing-c6-p4-nav-4",
+        "label": "例1",
+        "targetBlockId": "tuxing-c6-p4-q01"
+      },
+      {
+        "id": "tuxing-c6-p4-nav-5",
+        "label": "例9",
+        "targetBlockId": "tuxing-c6-p4-q09"
+      },
+      {
+        "id": "tuxing-c6-p4-nav-6",
+        "label": "本页总结",
+        "targetBlockId": "tuxing-c6-p4-b15"
+      }
+    ]
+  },
+  "blocks": [
+    {
+      "id": "tuxing-c6-p4-b1",
+      "type": "section-heading",
+      "title": "一、三视图是什么",
+      "subtitle": "主视图、俯视图、左视图"
+    },
+    {
+      "id": "tuxing-c6-p4-b2",
+      "type": "key-point",
+      "title": "三个视角",
+      "revealVariant": "list",
+      "points": [
+        {
+          "content": [
+            {
+              "text": "【主视图】",
+              "style": "strong"
+            },
+            {
+              "text": "从正面看。"
+            }
+          ]
+        },
+        {
+          "content": [
+            {
+              "text": "【俯视图】",
+              "style": "strong"
+            },
+            {
+              "text": "从头顶向下看。"
+            }
+          ]
+        },
+        {
+          "content": [
+            {
+              "text": "【左视图】",
+              "style": "strong"
+            },
+            {
+              "text": "从左侧看。"
+            }
+          ]
+        },
+        {
+          "content": [
+            {
+              "text": "【视图 vs 三视图】",
+              "style": "strong"
+            },
+            {
+              "text": "视图可以从任意角度看；三视图固定三个方向。"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tuxing-c6-p4-b3",
+      "type": "key-point",
+      "title": "四个注意事项",
+      "revealVariant": "list",
+      "points": [
+        {
+          "content": [
+            {
+              "text": "【平面】",
+              "style": "strong"
+            },
+            {
+              "text": "观察到的三视图都是平面图。"
+            }
+          ]
+        },
+        {
+          "content": [
+            {
+              "text": "【内部线条】",
+              "style": "strong"
+            },
+            {
+              "text": "内部线条最容易挖坑，必须逐条核对。"
+            }
+          ]
+        },
+        {
+          "content": [
+            {
+              "text": "【遮挡】",
+              "style": "strong"
+            },
+            {
+              "text": "被遮挡的部分不画线。"
+            }
+          ]
+        },
+        {
+          "content": [
+            {
+              "text": "【曲面】",
+              "style": "strong"
+            },
+            {
+              "text": "曲面在视图中会变成直线或轮廓线。"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tuxing-c6-p4-b4",
+      "type": "flow",
+      "title": "答题思路",
+      "layout": "horizontal",
+      "steps": [
+        {
+          "title": "外部轮廓",
+          "description": "先定视图方向与外形"
+        },
+        {
+          "title": "内部线条",
+          "description": "再核对这些线是否存在"
+        },
+        {
+          "title": "遮挡关系",
+          "description": "被挡住的部分不画"
+        },
+        {
+          "title": "对照选项",
+          "description": "逐项排除"
+        }
+      ]
+    },
+    {
+      "id": "tuxing-c6-p4-q01",
+      "type": "example-reveal",
+      "source": "【2023湖北事业】",
+      "sourceBadgeVariant": "heading",
+      "title": "例1 三视图：小方块 · 讲义印88/笔记P74",
+      "isRealQuestion": true,
+      "wrongNotebookEligible": false,
+      "questionId": 1,
+      "stem": "下图所示为大小相同的小正方体堆成的物体的三视图，则该物体可能是：",
+      "answer": "D",
+      "answerVerified": true,
+      "answerSource": "answer-key",
+      "answerNote": "讲义参考答案 印104–105：第七节 空间类 三视图",
+      "showAnalysisToggle": true,
+      "defaultShowAnalysis": false,
+      "stemMedia": {
+        "src": "assets/49798b6cc8bd246a78eb076a923d011668c2746726abdbd919bf905ac6d0a972.png",
+        "alt": "例1 三视图：小方块 · 讲义印88/笔记P74 题干图",
+        "maxWidth": "min(44rem, 100%)"
+      },
+      "options": [
+        {
+          "key": "A",
+          "media": {
+            "src": "assets/a2699d67b4a5ef838b60e6b0da9189299f5bdc8e9bea9e45d6873195f45feb33.png",
+            "alt": "例1 三视图：小方块 · 讲义印88/笔记P74 选项 A",
+            "maxWidth": "min(10rem, 100%)"
+          }
+        },
+        {
+          "key": "B",
+          "media": {
+            "src": "assets/51b634302703049263cdc1d4bf88134121712d6a4c2657d6463ad5bc71bc21fb.png",
+            "alt": "例1 三视图：小方块 · 讲义印88/笔记P74 选项 B",
+            "maxWidth": "min(10rem, 100%)"
+          }
+        },
+        {
+          "key": "C",
+          "media": {
+            "src": "assets/3d7574e3ef33e7166216b0e03acc8b0d17e5b9a087cb733b45d2c5a0a7dcc54c.png",
+            "alt": "例1 三视图：小方块 · 讲义印88/笔记P74 选项 C",
+            "maxWidth": "min(10rem, 100%)"
+          }
+        },
+        {
+          "key": "D",
+          "media": {
+            "src": "assets/a632811e09bf51bca6cb99a1258fe310ddc93434910459dbd962d37bb5bacff4.png",
+            "alt": "例1 三视图：小方块 · 讲义印88/笔记P74 选项 D",
+            "maxWidth": "min(10rem, 100%)"
+          }
+        }
+      ],
+      "analysis": [
+        [
+          {
+            "text": "【识别入口】",
+            "style": "strong"
+          },
+          {
+            "text": "题干给出正视图、左视图、俯视图，先看俯视图定底面轮廓。"
+          }
+        ],
+        [
+          {
+            "text": "【轮廓】",
+            "style": "strong"
+          },
+          {
+            "text": "俯视图决定底面的占地形状；正视图/左视图决定每一列的高度。"
+          }
+        ],
+        [
+          {
+            "text": "【对照选项】",
+            "style": "strong"
+          },
+          {
+            "text": "D 的底面轮廓与俯视图一致，且各列高度同时满足正视图和左视图。"
+          }
+        ],
+        [
+          {
+            "text": "【排除】",
+            "style": "strong"
+          },
+          {
+            "text": "A、B、C 都有一列高度或底面缺口与三视图不符。"
+          }
+        ],
+        [
+          {
+            "text": "【答案】",
+            "style": "strong"
+          },
+          {
+            "text": "选 "
+          },
+          {
+            "text": "D",
+            "style": "highlight-green"
+          },
+          {
+            "text": "。"
+          }
+        ]
+      ]
+    },
+    {
+      "id": "tuxing-c6-p4-q02",
+      "type": "example-reveal",
+      "source": "【2024江西】",
+      "sourceBadgeVariant": "heading",
+      "title": "例2 三视图：找非视图 · 讲义印88/笔记P75",
+      "isRealQuestion": true,
+      "wrongNotebookEligible": false,
+      "questionId": 2,
+      "stem": "左边为给定的立体图形，从任一角度观看，下面哪项不是该多面体的视图？",
+      "answer": "C",
+      "answerVerified": true,
+      "answerSource": "answer-key",
+      "answerNote": "讲义参考答案 印104–105：第七节 空间类 三视图",
+      "showAnalysisToggle": true,
+      "defaultShowAnalysis": false,
+      "stemMedia": {
+        "src": "assets/42dc9d356df79be004cc19f6a30705716662b675ac082c179e9b94a193bb8bc3.png",
+        "alt": "例2 三视图：找非视图 · 讲义印88/笔记P75 题干图",
+        "maxWidth": "min(44rem, 100%)"
+      },
+      "options": [
+        {
+          "key": "A",
+          "media": {
+            "src": "assets/36f9510fef805663c46d712e67a8f9e35e6cefef5de4b54e82a395e039caaf3b.png",
+            "alt": "例2 三视图：找非视图 · 讲义印88/笔记P75 选项 A",
+            "maxWidth": "min(10rem, 100%)"
+          }
+        },
+        {
+          "key": "B",
+          "media": {
+            "src": "assets/89774d8698d09572c90babea7f675417d0a7b0bade12a19283e4866e900ed0e5.png",
+            "alt": "例2 三视图：找非视图 · 讲义印88/笔记P75 选项 B",
+            "maxWidth": "min(10rem, 100%)"
+          }
+        },
+        {
+          "key": "C",
+          "media": {
+            "src": "assets/191c348e7eab7e079a4e1d4e85d22e3386b49339201609462be020aa46b9277c.png",
+            "alt": "例2 三视图：找非视图 · 讲义印88/笔记P75 选项 C",
+            "maxWidth": "min(10rem, 100%)"
+          }
+        },
+        {
+          "key": "D",
+          "media": {
+            "src": "assets/dd166415d226ecd16e5870823b8df1554d0072d710bbe32593358daa89b09c97.png",
+            "alt": "例2 三视图：找非视图 · 讲义印88/笔记P75 选项 D",
+            "maxWidth": "min(10rem, 100%)"
+          }
+        }
+      ],
+      "analysis": [
+        [
+          {
+            "text": "【识别入口】",
+            "style": "strong"
+          },
+          {
+            "text": "题目问“不是视图”，三个正确视图都能在立体图上找到对应角度。"
+          }
+        ],
+        [
+          {
+            "text": "【曲面】",
+            "style": "strong"
+          },
+          {
+            "text": "立体图右侧的弧形是实心钩状结构，不会在视图中形成封闭的拱形孔洞。"
+          }
+        ],
+        [
+          {
+            "text": "【对照选项】",
+            "style": "strong"
+          },
+          {
+            "text": "C 把弧形画成了贯穿的拱门，与实心结构矛盾，因此不是视图。"
+          }
+        ],
+        [
+          {
+            "text": "【排除】",
+            "style": "strong"
+          },
+          {
+            "text": "A、B、D 都能由正面、侧面或顶面直接看到。"
+          }
+        ],
+        [
+          {
+            "text": "【答案】",
+            "style": "strong"
+          },
+          {
+            "text": "选 "
+          },
+          {
+            "text": "C",
+            "style": "highlight-green"
+          },
+          {
+            "text": "。"
+          }
+        ]
+      ]
+    },
+    {
+      "id": "tuxing-c6-p4-q03",
+      "type": "example-reveal",
+      "source": "【2025联考事业】",
+      "sourceBadgeVariant": "heading",
+      "title": "例3 俯视图+主视图 · 讲义印89/笔记P75",
+      "isRealQuestion": true,
+      "wrongNotebookEligible": false,
+      "questionId": 3,
+      "stem": "下列选项中，作为给定立体图形的俯视图和主视图均正确的是：",
+      "answer": "D",
+      "answerVerified": true,
+      "answerSource": "answer-key",
+      "answerNote": "讲义参考答案 印104–105：第七节 空间类 三视图",
+      "showAnalysisToggle": true,
+      "defaultShowAnalysis": false,
+      "stemMedia": {
+        "src": "assets/ff3e9009905cf5c50aba69b7e7ea85f67acd22d553c9b7ec857629f4d2b510c0.png",
+        "alt": "例3 俯视图+主视图 · 讲义印89/笔记P75 题干图",
+        "maxWidth": "min(44rem, 100%)"
+      },
+      "options": [
+        {
+          "key": "A",
+          "media": {
+            "src": "assets/e6cb2e1fc3a8bfba401a460b61ffb3c288bbdb8e9948aa6cfeb01c003b8dea81.png",
+            "alt": "例3 俯视图+主视图 · 讲义印89/笔记P75 选项 A",
+            "maxWidth": "min(10rem, 100%)"
+          }
+        },
+        {
+          "key": "B",
+          "media": {
+            "src": "assets/5b178f80dd466bee9e46ab9ccf12e74ec9f67811e7c573192518a8411f3e4a17.png",
+            "alt": "例3 俯视图+主视图 · 讲义印89/笔记P75 选项 B",
+            "maxWidth": "min(10rem, 100%)"
+          }
+        },
+        {
+          "key": "C",
+          "media": {
+            "src": "assets/bff7f361de6204073d0327f58dee221ab6cef52ab4706464e184af0ec3dd26e8.png",
+            "alt": "例3 俯视图+主视图 · 讲义印89/笔记P75 选项 C",
+            "maxWidth": "min(10rem, 100%)"
+          }
+        },
+        {
+          "key": "D",
+          "media": {
+            "src": "assets/b1773974c6f8298fa9c1ed7138e22149291d353b0b5f40760c46c5664de186b6.png",
+            "alt": "例3 俯视图+主视图 · 讲义印89/笔记P75 选项 D",
+            "maxWidth": "min(10rem, 100%)"
+          }
+        }
+      ],
+      "analysis": [
+        [
+          {
+            "text": "【识别入口】",
+            "style": "strong"
+          },
+          {
+            "text": "题干是带斜切口的立体图，先分别画俯视图与主视图。"
+          }
+        ],
+        [
+          {
+            "text": "【外部轮廓】",
+            "style": "strong"
+          },
+          {
+            "text": "主视图外轮廓是 L 形，俯视图外轮廓是长方形带一个凸起。"
+          }
+        ],
+        [
+          {
+            "text": "【内部线条】",
+            "style": "strong"
+          },
+          {
+            "text": "斜切面在两图中都表现为一条斜线，位置固定在右侧。"
+          }
+        ],
+        [
+          {
+            "text": "【对照选项】",
+            "style": "strong"
+          },
+          {
+            "text": "D 的两图轮廓与斜线位置都正确；A、B、C 的斜线或凸起位置错误。"
+          }
+        ],
+        [
+          {
+            "text": "【答案】",
+            "style": "strong"
+          },
+          {
+            "text": "选 "
+          },
+          {
+            "text": "D",
+            "style": "highlight-green"
+          },
+          {
+            "text": "。"
+          }
+        ]
+      ]
+    },
+    {
+      "id": "tuxing-c6-p4-q04",
+      "type": "example-reveal",
+      "source": "【2024联考事业】",
+      "sourceBadgeVariant": "heading",
+      "title": "例4 主视图+俯视图 · 讲义印89/笔记P76",
+      "isRealQuestion": true,
+      "wrongNotebookEligible": false,
+      "questionId": 4,
+      "stem": "以下是给定的立体图形，下面哪一项中的图形是该立体图形正确的主视图和俯视图？",
+      "answer": "D",
+      "answerVerified": true,
+      "answerSource": "answer-key",
+      "answerNote": "讲义参考答案 印104–105：第七节 空间类 三视图",
+      "showAnalysisToggle": true,
+      "defaultShowAnalysis": false,
+      "stemMedia": {
+        "src": "assets/1bf64deff0c3e9c0201bc7a088058a2c7e86ef82ceb82c36cdb42cb6ef90e5a4.png",
+        "alt": "例4 主视图+俯视图 · 讲义印89/笔记P76 题干图",
+        "maxWidth": "min(44rem, 100%)"
+      },
+      "options": [
+        {
+          "key": "A",
+          "media": {
+            "src": "assets/e173bd0a5d4f7475899205b700006ed0dd0c62c036a384c327bf69c5c6ede008.png",
+            "alt": "例4 主视图+俯视图 · 讲义印89/笔记P76 选项 A",
+            "maxWidth": "min(10rem, 100%)"
+          }
+        },
+        {
+          "key": "B",
+          "media": {
+            "src": "assets/fa1d7e175c23047491df9b4860b56dc410996707f212baaef1c6ed7b6055ad51.png",
+            "alt": "例4 主视图+俯视图 · 讲义印89/笔记P76 选项 B",
+            "maxWidth": "min(10rem, 100%)"
+          }
+        },
+        {
+          "key": "C",
+          "media": {
+            "src": "assets/16e93d9c84dceffcced0756b469264d39589b21a8437e53c8905bb181b98216d.png",
+            "alt": "例4 主视图+俯视图 · 讲义印89/笔记P76 选项 C",
+            "maxWidth": "min(10rem, 100%)"
+          }
+        },
+        {
+          "key": "D",
+          "media": {
+            "src": "assets/486103f4da22e3764573fce7046d3cbe3313222f64086f76493c1ad34e52a8cc.png",
+            "alt": "例4 主视图+俯视图 · 讲义印89/笔记P76 选项 D",
+            "maxWidth": "min(10rem, 100%)"
+          }
+        }
+      ],
+      "analysis": [
+        [
+          {
+            "text": "【识别入口】",
+            "style": "strong"
+          },
+          {
+            "text": "立体图由阶梯块和斜切块组成，先定主视图的高度阶梯。"
+          }
+        ],
+        [
+          {
+            "text": "【主视图】",
+            "style": "strong"
+          },
+          {
+            "text": "从正面看，左侧最高、右侧递减，底部有一条水平线。"
+          }
+        ],
+        [
+          {
+            "text": "【俯视图】",
+            "style": "strong"
+          },
+          {
+            "text": "从上看，外轮廓是矩形，内部有几条分隔线对应阶梯。"
+          }
+        ],
+        [
+          {
+            "text": "【对照选项】",
+            "style": "strong"
+          },
+          {
+            "text": "D 的主视图阶梯与俯视图分隔线都匹配；A、B、C 的分隔线数量不对。"
+          }
+        ],
+        [
+          {
+            "text": "【答案】",
+            "style": "strong"
+          },
+          {
+            "text": "选 "
+          },
+          {
+            "text": "D",
+            "style": "highlight-green"
+          },
+          {
+            "text": "。"
+          }
+        ]
+      ]
+    },
+    {
+      "id": "tuxing-c6-p4-q05",
+      "type": "example-reveal",
+      "source": "【2024联考事业】",
+      "sourceBadgeVariant": "heading",
+      "title": "例5 主视图+左视图 · 讲义印89/笔记P76",
+      "isRealQuestion": true,
+      "wrongNotebookEligible": false,
+      "questionId": 5,
+      "stem": "以下是给定的立体图形，下面哪一项中的图形是该立体图形正确的主视图和左视图？",
+      "answer": "C",
+      "answerVerified": true,
+      "answerSource": "answer-key",
+      "answerNote": "讲义参考答案 印104–105：第七节 空间类 三视图",
+      "showAnalysisToggle": true,
+      "defaultShowAnalysis": false,
+      "stemMedia": {
+        "src": "assets/761e5a360090f5bb3c99264f541061d9bf2c49ec93dbcef11abfe91487441eec.png",
+        "alt": "例5 主视图+左视图 · 讲义印89/笔记P76 题干图",
+        "maxWidth": "min(44rem, 100%)"
+      },
+      "options": [
+        {
+          "key": "A",
+          "media": {
+            "src": "assets/04a0caf1e4cd26c95cea01bb2d59f9bb3ec55d4c8653abccf4abe53bac4db21b.png",
+            "alt": "例5 主视图+左视图 · 讲义印89/笔记P76 选项 A",
+            "maxWidth": "min(10rem, 100%)"
+          }
+        },
+        {
+          "key": "B",
+          "media": {
+            "src": "assets/066e668afa1d62fb38e5ec03673dcd95555e4d5d6c2b937ca728d1c66014d077.png",
+            "alt": "例5 主视图+左视图 · 讲义印89/笔记P76 选项 B",
+            "maxWidth": "min(10rem, 100%)"
+          }
+        },
+        {
+          "key": "C",
+          "media": {
+            "src": "assets/14c77bd16f05a6454aac3b149a07a0f5ff0e13b8f70d7568c9e71408339e1a18.png",
+            "alt": "例5 主视图+左视图 · 讲义印89/笔记P76 选项 C",
+            "maxWidth": "min(10rem, 100%)"
+          }
+        },
+        {
+          "key": "D",
+          "media": {
+            "src": "assets/d9f0f877fff63d7e61f0cc7318dfc60f3476f4607c68d6473a2b28d4d7dc14a5.png",
+            "alt": "例5 主视图+左视图 · 讲义印89/笔记P76 选项 D",
+            "maxWidth": "min(10rem, 100%)"
+          }
+        }
+      ],
+      "analysis": [
+        [
+          {
+            "text": "【识别入口】",
+            "style": "strong"
+          },
+          {
+            "text": "先看主视图的外轮廓，再看左视图的侧面轮廓。"
+          }
+        ],
+        [
+          {
+            "text": "【主视图】",
+            "style": "strong"
+          },
+          {
+            "text": "正面是上窄下宽的台阶形，右侧有一条竖直边。"
+          }
+        ],
+        [
+          {
+            "text": "【左视图】",
+            "style": "strong"
+          },
+          {
+            "text": "从左侧看是矩形叠加一个小凸起，内部有一条横线。"
+          }
+        ],
+        [
+          {
+            "text": "【对照选项】",
+            "style": "strong"
+          },
+          {
+            "text": "C 的两图轮廓与内部横线都正确；A、B、D 的凸起或横线位置错。"
+          }
+        ],
+        [
+          {
+            "text": "【答案】",
+            "style": "strong"
+          },
+          {
+            "text": "选 "
+          },
+          {
+            "text": "C",
+            "style": "highlight-green"
+          },
+          {
+            "text": "。"
+          }
+        ]
+      ]
+    },
+    {
+      "id": "tuxing-c6-p4-q06",
+      "type": "example-reveal",
+      "source": "【2025联考】",
+      "sourceBadgeVariant": "heading",
+      "title": "例6 三视图对应 · 讲义印90/笔记P77",
+      "isRealQuestion": true,
+      "wrongNotebookEligible": false,
+      "questionId": 6,
+      "stem": "下面三视图依次与三个几何图形对应，三个几何图形的正确顺序是：",
+      "answer": "D",
+      "answerVerified": true,
+      "answerSource": "answer-key",
+      "answerNote": "讲义参考答案 印104–105：第七节 空间类 三视图",
+      "showAnalysisToggle": true,
+      "defaultShowAnalysis": false,
+      "stemMedia": {
+        "src": "assets/16b133f51b79b0b24844b036ba96b515ccc6941edfdcb81aafaae134339b70ba.png",
+        "alt": "例6 三视图对应 · 讲义印90/笔记P77 题干图",
+        "maxWidth": "min(44rem, 100%)"
+      },
+      "options": [
+        {
+          "key": "A",
+          "media": {
+            "src": "assets/ba9b0806afd0c43197e70876eccd3d152150d62b7ead68506d57df70c47fd17d.png",
+            "alt": "例6 三视图对应 · 讲义印90/笔记P77 选项 A",
+            "maxWidth": "min(10rem, 100%)"
+          }
+        },
+        {
+          "key": "B",
+          "media": {
+            "src": "assets/c140971e11e663bdcdbaeeb01bc2f2a881b5582384966873dd2c733147dc8f9e.png",
+            "alt": "例6 三视图对应 · 讲义印90/笔记P77 选项 B",
+            "maxWidth": "min(10rem, 100%)"
+          }
+        },
+        {
+          "key": "C",
+          "media": {
+            "src": "assets/6218eab2a97d36296789c9075b8d7a8a982a5d4b0115c01c479a4417abc333f6.png",
+            "alt": "例6 三视图对应 · 讲义印90/笔记P77 选项 C",
+            "maxWidth": "min(10rem, 100%)"
+          }
+        },
+        {
+          "key": "D",
+          "media": {
+            "src": "assets/002ca34046487e5705c33529de9f44845087f342212f053ea1391fcd9b6ef6a2.png",
+            "alt": "例6 三视图对应 · 讲义印90/笔记P77 选项 D",
+            "maxWidth": "min(10rem, 100%)"
+          }
+        }
+      ],
+      "analysis": [
+        [
+          {
+            "text": "【识别入口】",
+            "style": "strong"
+          },
+          {
+            "text": "题干给出三组视图，选项是三个几何体的排列顺序。"
+          }
+        ],
+        [
+          {
+            "text": "【第一组】",
+            "style": "strong"
+          },
+          {
+            "text": "俯视图是圆、主视图是矩形，对应圆柱。"
+          }
+        ],
+        [
+          {
+            "text": "【第二组】",
+            "style": "strong"
+          },
+          {
+            "text": "俯视图是正方形、主视图是正方形，对应正方体。"
+          }
+        ],
+        [
+          {
+            "text": "【第三组】",
+            "style": "strong"
+          },
+          {
+            "text": "俯视图是同心圆、主视图是梯形，对应圆台；只有 D 的顺序完全对应。"
+          }
+        ],
+        [
+          {
+            "text": "【答案】",
+            "style": "strong"
+          },
+          {
+            "text": "选 "
+          },
+          {
+            "text": "D",
+            "style": "highlight-green"
+          },
+          {
+            "text": "。"
+          }
+        ]
+      ]
+    },
+    {
+      "id": "tuxing-c6-p4-q07",
+      "type": "example-reveal",
+      "source": "【2025联考】",
+      "sourceBadgeVariant": "heading",
+      "title": "例7 视图规律 · 讲义印90/笔记P77",
+      "isRealQuestion": true,
+      "wrongNotebookEligible": false,
+      "questionId": 7,
+      "stem": "从所给的四个选项中，选择最合适的一个填入问号处，使之呈现一定的规律性：",
+      "answer": "B",
+      "answerVerified": true,
+      "answerSource": "answer-key",
+      "answerNote": "讲义参考答案 印104–105：第七节 空间类 三视图",
+      "showAnalysisToggle": true,
+      "defaultShowAnalysis": false,
+      "stemMedia": {
+        "src": "assets/2b63ec4ef7f8e669bb42c0b74b0255a72fc68c449cb3c41d3483d7b6641580e1.png",
+        "alt": "例7 视图规律 · 讲义印90/笔记P77 题干图",
+        "maxWidth": "min(44rem, 100%)"
+      },
+      "options": [
+        {
+          "key": "A",
+          "media": {
+            "src": "assets/355bfd7bb1a5b7350e9c0ce7d4227a2d515a52ca99314cf639002442d8182b14.png",
+            "alt": "例7 视图规律 · 讲义印90/笔记P77 选项 A",
+            "maxWidth": "min(10rem, 100%)"
+          }
+        },
+        {
+          "key": "B",
+          "media": {
+            "src": "assets/6357d3b6784d5f28e380d97af72de177b6366517f939d5adf7f0bb33f06876c5.png",
+            "alt": "例7 视图规律 · 讲义印90/笔记P77 选项 B",
+            "maxWidth": "min(10rem, 100%)"
+          }
+        },
+        {
+          "key": "C",
+          "media": {
+            "src": "assets/d90f144adb3ec8ecec0ec7fb8002d080d41d1876b9dbfc12289bda75412c1307.png",
+            "alt": "例7 视图规律 · 讲义印90/笔记P77 选项 C",
+            "maxWidth": "min(10rem, 100%)"
+          }
+        },
+        {
+          "key": "D",
+          "media": {
+            "src": "assets/e0bceb38fc437c1bba50c23e65ed742dbe6a3e590529bf71b6a06cf7469c7538.png",
+            "alt": "例7 视图规律 · 讲义印90/笔记P77 选项 D",
+            "maxWidth": "min(10rem, 100%)"
+          }
+        }
+      ],
+      "analysis": [
+        [
+          {
+            "text": "【识别入口】",
+            "style": "strong"
+          },
+          {
+            "text": "三行分别是立体图、主视图、俯视图，第三行缺一个。"
+          }
+        ],
+        [
+          {
+            "text": "【对应关系】",
+            "style": "strong"
+          },
+          {
+            "text": "第一列圆柱：主视图矩形、俯视图圆；第二列正方体：主视图正方形、俯视图正方形。"
+          }
+        ],
+        [
+          {
+            "text": "【第三列】",
+            "style": "strong"
+          },
+          {
+            "text": "圆台的主视图是梯形，俯视图应是“正方形套正方形”（内外轮廓）。"
+          }
+        ],
+        [
+          {
+            "text": "【对照选项】",
+            "style": "strong"
+          },
+          {
+            "text": "B 是正方形内含正方形的俯视图；A、C、D 都缺少内轮廓或形状不符。"
+          }
+        ],
+        [
+          {
+            "text": "【答案】",
+            "style": "strong"
+          },
+          {
+            "text": "选 "
+          },
+          {
+            "text": "B",
+            "style": "highlight-green"
+          },
+          {
+            "text": "。"
+          }
+        ]
+      ]
+    },
+    {
+      "id": "tuxing-c6-p4-q08",
+      "type": "example-reveal",
+      "source": "【2024联考】",
+      "sourceBadgeVariant": "heading",
+      "title": "例8 小方块三视图 · 讲义印91/笔记P78",
+      "isRealQuestion": true,
+      "wrongNotebookEligible": false,
+      "questionId": 8,
+      "stem": "从所给的四个选项中，选择最合适的一个填入问号处，使之呈现一定的规律性：",
+      "answer": "A",
+      "answerVerified": true,
+      "answerSource": "answer-key",
+      "answerNote": "讲义参考答案 印104–105：第七节 空间类 三视图",
+      "showAnalysisToggle": true,
+      "defaultShowAnalysis": false,
+      "stemMedia": {
+        "src": "assets/ced843682ee8fa048aaefe64cd73497b84a4e31b6713457c5aea608c3843fb16.png",
+        "alt": "例8 小方块三视图 · 讲义印91/笔记P78 题干图",
+        "maxWidth": "min(44rem, 100%)"
+      },
+      "options": [
+        {
+          "key": "A",
+          "media": {
+            "src": "assets/738f36a184cab4acad5743ed81d1fe8c2861ddc5e01905a99953a8d59386f244.png",
+            "alt": "例8 小方块三视图 · 讲义印91/笔记P78 选项 A",
+            "maxWidth": "min(10rem, 100%)"
+          }
+        },
+        {
+          "key": "B",
+          "media": {
+            "src": "assets/89fdfa08be009c2054773de191e9786e7a71fe705c3374fb47a6dc0f5afc21a9.png",
+            "alt": "例8 小方块三视图 · 讲义印91/笔记P78 选项 B",
+            "maxWidth": "min(10rem, 100%)"
+          }
+        },
+        {
+          "key": "C",
+          "media": {
+            "src": "assets/e6a2ba4c3c0dbbd15480ee15c845824149a5141474fa99ed6a1c93af6bb6375b.png",
+            "alt": "例8 小方块三视图 · 讲义印91/笔记P78 选项 C",
+            "maxWidth": "min(10rem, 100%)"
+          }
+        },
+        {
+          "key": "D",
+          "media": {
+            "src": "assets/5fbabdf32e6ab1720479de2b0d52be7529d7b85654394bbc8425516f9a83a506.png",
+            "alt": "例8 小方块三视图 · 讲义印91/笔记P78 选项 D",
+            "maxWidth": "min(10rem, 100%)"
+          }
+        }
+      ],
+      "analysis": [
+        [
+          {
+            "text": "【识别入口】",
+            "style": "strong"
+          },
+          {
+            "text": "题干是一组小方块堆叠图，先数每幅图的小方块总数。"
+          }
+        ],
+        [
+          {
+            "text": "【数量】",
+            "style": "strong"
+          },
+          {
+            "text": "从左到右，方块数依次增加 1，问号处应比前一图多 1 块。"
+          }
+        ],
+        [
+          {
+            "text": "【形状】",
+            "style": "strong"
+          },
+          {
+            "text": "缺口位置沿同一方向移动，底层始终是完整的一排。"
+          }
+        ],
+        [
+          {
+            "text": "【对照选项】",
+            "style": "strong"
+          },
+          {
+            "text": "A 的方块数与缺口位置都延续规律；B、C、D 的数量或缺口方向不符。"
+          }
+        ],
+        [
+          {
+            "text": "【答案】",
+            "style": "strong"
+          },
+          {
+            "text": "选 "
+          },
+          {
+            "text": "A",
+            "style": "highlight-green"
+          },
+          {
+            "text": "。"
+          }
+        ]
+      ]
+    },
+    {
+      "id": "tuxing-c6-p4-q09",
+      "type": "example-reveal",
+      "source": "【2026联考】",
+      "sourceBadgeVariant": "heading",
+      "title": "例9 彩色方块俯视图 · 讲义印91/笔记P78",
+      "isRealQuestion": true,
+      "wrongNotebookEligible": false,
+      "questionId": 9,
+      "stem": "左下图为 14 个白色、2 个灰色和 2 个黑色正方体组成的多面体的左视图和主视图，问哪一项可能是其正确的俯视图？",
+      "answer": "A",
+      "answerVerified": true,
+      "answerSource": "answer-key",
+      "answerNote": "讲义参考答案 印104–105：第七节 空间类 三视图",
+      "showAnalysisToggle": true,
+      "defaultShowAnalysis": false,
+      "stemMedia": {
+        "src": "assets/89b3096eb33a1bd80243d598b4ef4c4d8fb7071a28413f9c8ac496a3185ffc0d.png",
+        "alt": "例9 彩色方块俯视图 · 讲义印91/笔记P78 题干图",
+        "maxWidth": "min(44rem, 100%)"
+      },
+      "options": [
+        {
+          "key": "A",
+          "media": {
+            "src": "assets/08718253e519431bd90f6919e2fb613390fcba046593e02ca19ddd5c872a21a6.png",
+            "alt": "例9 彩色方块俯视图 · 讲义印91/笔记P78 选项 A",
+            "maxWidth": "min(10rem, 100%)"
+          }
+        },
+        {
+          "key": "B",
+          "media": {
+            "src": "assets/07b35323abf09acef0ea90003b42021fb50615097b705178a6cf6a6027cc49a0.png",
+            "alt": "例9 彩色方块俯视图 · 讲义印91/笔记P78 选项 B",
+            "maxWidth": "min(10rem, 100%)"
+          }
+        },
+        {
+          "key": "C",
+          "media": {
+            "src": "assets/dde4d9577b1f70257b4e5210a20377d1b5bcd53b9e2868661e26f0c7ca05c223.png",
+            "alt": "例9 彩色方块俯视图 · 讲义印91/笔记P78 选项 C",
+            "maxWidth": "min(10rem, 100%)"
+          }
+        },
+        {
+          "key": "D",
+          "media": {
+            "src": "assets/5374aa5cbf0dfbe685afd75daf9fa4423d06c8543b4866a22e65cc055c422921.png",
+            "alt": "例9 彩色方块俯视图 · 讲义印91/笔记P78 选项 D",
+            "maxWidth": "min(10rem, 100%)"
+          }
+        }
+      ],
+      "analysis": [
+        [
+          {
+            "text": "【识别入口】",
+            "style": "strong"
+          },
+          {
+            "text": "题目给了左视图和主视图，并给出 14 白、2 灰、2 黑的数量。"
+          }
+        ],
+        [
+          {
+            "text": "【数颜色】",
+            "style": "strong"
+          },
+          {
+            "text": "左视图与主视图里能看到的灰/黑块先定位，剩下的灰/黑块只能藏在俯视图的对应列。"
+          }
+        ],
+        [
+          {
+            "text": "【排布】",
+            "style": "strong"
+          },
+          {
+            "text": "俯视图是 3×3 缺一格；灰块在左侧一列，黑块在下方一行，数量正好 2+2。"
+          }
+        ],
+        [
+          {
+            "text": "【对照选项】",
+            "style": "strong"
+          },
+          {
+            "text": "A 的灰/黑位置与两视图一致；B、C、D 的颜色数量或位置不符。"
+          }
+        ],
+        [
+          {
+            "text": "【答案】",
+            "style": "strong"
+          },
+          {
+            "text": "选 "
+          },
+          {
+            "text": "A",
+            "style": "highlight-green"
+          },
+          {
+            "text": "。"
+          }
+        ]
+      ]
+    },
+    {
+      "id": "tuxing-c6-p4-q10",
+      "type": "example-reveal",
+      "source": "【2026天津】",
+      "sourceBadgeVariant": "heading",
+      "title": "例10 三阶魔方 · 讲义印92/笔记P78",
+      "isRealQuestion": true,
+      "wrongNotebookEligible": false,
+      "questionId": 10,
+      "stem": "以下为 22 个白色、5 个灰色正方体组合成的三阶魔方，问哪一项不可能是该魔方拧动 1 次后某一面的视图？",
+      "answer": "D",
+      "answerVerified": true,
+      "answerSource": "answer-key",
+      "answerNote": "讲义参考答案 印104–105：第七节 空间类 三视图",
+      "showAnalysisToggle": true,
+      "defaultShowAnalysis": false,
+      "stemMedia": {
+        "src": "assets/ce13ea3fe6353252d4d95f5cc13e92d31a19d5c91eeb9d3f28faffffcee68681.png",
+        "alt": "例10 三阶魔方 · 讲义印92/笔记P78 题干图",
+        "maxWidth": "min(44rem, 100%)"
+      },
+      "options": [
+        {
+          "key": "A",
+          "media": {
+            "src": "assets/10f60f28f4d1cfde6c28303b4499bf659de6da6fe9e2255f9acf0267e217cab0.png",
+            "alt": "例10 三阶魔方 · 讲义印92/笔记P78 选项 A",
+            "maxWidth": "min(10rem, 100%)"
+          }
+        },
+        {
+          "key": "B",
+          "media": {
+            "src": "assets/a520bff554d7dde16766922ef52ca48fd948dadf40c5074e205c9af2e0d3c477.png",
+            "alt": "例10 三阶魔方 · 讲义印92/笔记P78 选项 B",
+            "maxWidth": "min(10rem, 100%)"
+          }
+        },
+        {
+          "key": "C",
+          "media": {
+            "src": "assets/1278c37eab3e95506e19d4a7757a0e8bfa5c8592f81e23fbd6f3402855d63879.png",
+            "alt": "例10 三阶魔方 · 讲义印92/笔记P78 选项 C",
+            "maxWidth": "min(10rem, 100%)"
+          }
+        },
+        {
+          "key": "D",
+          "media": {
+            "src": "assets/2034a348ba70f05c8b9608400f6038a6ef9c5f2b1e79360fe5042938b14db951.png",
+            "alt": "例10 三阶魔方 · 讲义印92/笔记P78 选项 D",
+            "maxWidth": "min(10rem, 100%)"
+          }
+        }
+      ],
+      "analysis": [
+        [
+          {
+            "text": "【识别入口】",
+            "style": "strong"
+          },
+          {
+            "text": "三阶魔方拧动一次，只改变一个面上 9 个小方块的位置，颜色数量不变。"
+          }
+        ],
+        [
+          {
+            "text": "【数量】",
+            "style": "strong"
+          },
+          {
+            "text": "原图可见面有 5 个灰块；任一视图的灰块数量必须与某一面一致。"
+          }
+        ],
+        [
+          {
+            "text": "【位置】",
+            "style": "strong"
+          },
+          {
+            "text": "拧动 90°/180°/270° 后，灰块只能整体旋转，不能改变相对间距。"
+          }
+        ],
+        [
+          {
+            "text": "【对照选项】",
+            "style": "strong"
+          },
+          {
+            "text": "D 的灰块排成一条直线且数量/间距与任何一面都不符，因此不可能。"
+          }
+        ],
+        [
+          {
+            "text": "【答案】",
+            "style": "strong"
+          },
+          {
+            "text": "选 "
+          },
+          {
+            "text": "D",
+            "style": "highlight-green"
+          },
+          {
+            "text": "。"
+          }
+        ]
+      ]
+    },
+    {
+      "id": "tuxing-c6-p4-b15",
+      "type": "tip",
+      "variant": "summary",
+      "title": "本页总结",
+      "content": [
+        [
+          {
+            "text": "【顺序】",
+            "style": "strong"
+          },
+          {
+            "text": "外部轮廓定方向，内部线条定选项。"
+          }
+        ],
+        [
+          {
+            "text": "【遮挡】",
+            "style": "strong"
+          },
+          {
+            "text": "看不见的部分不画线。"
+          }
+        ],
+        [
+          {
+            "text": "【曲面】",
+            "style": "strong"
+          },
+          {
+            "text": "曲面在视图里变成直线/轮廓。"
+          }
+        ]
+      ]
+    },
+    {
+      "id": "tuxing-c6-p4-b16",
+      "type": "cta-panel",
+      "title": "下一节",
+      "content": [
+        [
+          {
+            "text": "下一节继续保持同一套判断顺序：先定位关系，再验证规律，最后逐项排除。"
+          }
+        ]
+      ],
+      "actions": [
+        {
+          "label": "进入 6.5 截面图",
+          "targetPageId": "tuxing-c6-p5"
+        }
+      ]
+    }
+  ]
+}

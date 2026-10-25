@@ -1,6 +1,6 @@
 # 图推裁图 QA
 
-> 生成时间：2026-10-25T10:31:37.470921+00:00
+> 生成时间：2026-10-25T16:47:31.975919+00:00
 > 范围：正文印1–103
 
 | 题 id | 印页 | 题号 | 节/考点 | 选项类型 | stem | 选项 | 解析图 | 裁法 | warnings |
@@ -108,7 +108,7 @@
 | tuxing-p074-q02 | 74 | 7 | 第六节 图形关系 / 图形关系 | text | ✓ | 文字 4 | — | override:text-options | manual-override |
 | tuxing-p074-q03 | 74 | 8 | 第六节 图形关系 / 图形关系 | text | ✓ | 文字 4 | — | override:text-options | manual-override |
 | tuxing-p075-q01 | 75 | 9 | 第六节 图形关系 / 图形关系 | text | ✓ | 文字 4 | — | override:text-options | manual-override |
-| tuxing-p075-q02 | 75 | 10 | 第六节 图形关系 / 图形关系 | image | ✓ | A,B,C,D | — | cell-band | — |
+| tuxing-p075-q02 | 75 | 10 | 第六节 图形关系 / 图形关系 | text | ✓ | 文字 4 | — | override:text-options | manual-override |
 | tuxing-p078-q01 | 78 | 1 | 第七节 空间类 / 六面体 | image | ✓ | A,B,C,D | — | label-row | — |
 | tuxing-p079-q01 | 79 | 2 | 第七节 空间类 / 六面体 | image | ✓ | A,B,C,D | — | override:row | manual-override |
 | tuxing-p079-q02 | 79 | 3 | 第七节 空间类 / 六面体 | image | ✓ | A,B,C,D | — | override:row | manual-override |
@@ -274,33 +274,3 @@
 | 101 | 2 | 4 | 2 | qa/sample-p101.png |
 | 102 | 2 | 3 | 2 | qa/sample-p102.png |
 | 103 | 1 | 1 | 1 | qa/sample-p103.png |
-
-## 20 题抽检（非随机，2026-10-25）
-
-> 抽检规则：5 类特殊裁法优先；跨页 4 题、2×2 2 题、text-options 8 题、parts 1 题、左右子题 1 题、row 3 题，另加印25 例9 做同日页对照。
-> 说明：全书中 `parts` 仅印91 例9 一题、左右子题仅印25 未编号例题一题，无法各凑 2 题；此处如实列出，不用普通题硬充。
-
-| # | 题 id | 印页 | 题号 | 裁法 | 抽检类型 | stem/options 缺边 | 答案解析泄漏 | 下一题泄漏 | 答案与答案页 |
-|---:|---|---:|---:|---|---|---|---|---|---|
-| 1 | tuxing-p011-q01 | 11 | 9 | override:row | 跨页 | 无 | 无 | 无 | A（一致） |
-| 2 | tuxing-p017-q01 | 17 | 17 | cell-band | 跨页 | 无 | 无 | 无 | A（一致） |
-| 3 | tuxing-p024-q01 | 24 | 8 | override:row | 跨页 | 无 | 无 | 无 | C（一致） |
-| 4 | tuxing-p042-q01 | 42 | 16 | cell-band | 跨页 | 无 | 无 | 无 | A（一致） |
-| 5 | tuxing-p027-q01 | 27 | 12 | override:quad | 2×2 | 无 | 无 | 无 | D（一致） |
-| 6 | tuxing-p087-q01 | 87 | 2 | override:quad | 2×2 | 无 | 无 | 无 | B（一致） |
-| 7 | tuxing-p025-q01 | 25 | 未编号 | cell-band | 左右子题 | 无 | 无 | 无 | A（答案页未列，红笔+复算） |
-| 8 | tuxing-p091-q02 | 91 | 9 | override:parts | parts | 无 | 无 | 无 | A（一致） |
-| 9 | tuxing-p029-q02 | 29 | 3 | override:text-options | text-options | 无 | 无 | 无 | A（一致） |
-| 10 | tuxing-p031-q01 | 31 | 5 | override:text-options | text-options | 无 | 无 | 无 | C（一致） |
-| 11 | tuxing-p031-q02 | 31 | 6 | override:text-options | text-options | 无 | 无 | 无 | C（一致） |
-| 12 | tuxing-p034-q01 | 34 | 1 | override:text-options | text-options | 无 | 无 | 无 | C（一致） |
-| 13 | tuxing-p035-q01 | 35 | 3 | override:text-options | text-options | 无 | 无 | 无 | C（一致） |
-| 14 | tuxing-p036-q02 | 36 | 6 | override:text-options | text-options | 无 | 无 | 无 | C（一致） |
-| 15 | tuxing-p038-q01 | 38 | 9 | override:text-options | text-options | 无 | 无 | 无 | C（一致） |
-| 16 | tuxing-p053-q01 | 53 | 1 | override:text-options | text-options | 无 | 无 | 无 | C（一致） |
-| 17 | tuxing-p045-q03 | 45 | 3 | override:row | row | 无 | 无 | 无 | C（一致） |
-| 18 | tuxing-p049-q03 | 49 | 11 | override:row | row | 无 | 无 | 无 | A（一致） |
-| 19 | tuxing-p084-q01 | 84 | 13 | override:row | row/纯文字题干 | 无 | 无 | 无 | D（一致） |
-| 20 | tuxing-p025-q02 | 25 | 9 | cell-band | 常规（对照） | 无 | 无 | 无 | C（一致） |
-
-**结论**：20/20 抽检答案与答案页一致；stem/options 未发现缺边、解析文字或下一题标题混入；第161题 stem（左侧黑白运算）与 analysis（右侧星星面板）保持分离。

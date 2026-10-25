@@ -1,0 +1,1336 @@
+{
+  "id": "tuxing-c6-p2",
+  "nodeId": "tuxing-tuxing-c6-p2",
+  "title": "6.2 六面体：公共边、公共点与高频模型",
+  "subtitle": "第六讲 · 6.2 六面体（讲义印80–84；笔记P67–71）",
+  "accessLevel": "free",
+  "accessible": true,
+  "intro": [
+    [
+      {
+        "text": "箭头法解决“有唯一面”的题；没有唯一面时，改看两个面的公共边，或三个面的公共点。"
+      }
+    ],
+    [
+      {
+        "text": "高频模型要背熟：两个六面体、找不同、分割面、公共边颜色一致；它们决定了展开图里哪条边会重合。"
+      }
+    ]
+  ],
+  "sectionNav": {
+    "title": "本页导航",
+    "items": [
+      {
+        "id": "tuxing-c6-p2-nav-1",
+        "label": "公共边",
+        "targetBlockId": "tuxing-c6-p2-b2"
+      },
+      {
+        "id": "tuxing-c6-p2-nav-2",
+        "label": "公共点",
+        "targetBlockId": "tuxing-c6-p2-b3"
+      },
+      {
+        "id": "tuxing-c6-p2-nav-3",
+        "label": "高频模型",
+        "targetBlockId": "tuxing-c6-p2-b4"
+      },
+      {
+        "id": "tuxing-c6-p2-nav-4",
+        "label": "例6",
+        "targetBlockId": "tuxing-c6-p2-q01"
+      },
+      {
+        "id": "tuxing-c6-p2-nav-5",
+        "label": "例13",
+        "targetBlockId": "tuxing-c6-p2-q08"
+      },
+      {
+        "id": "tuxing-c6-p2-nav-6",
+        "label": "本页总结",
+        "targetBlockId": "tuxing-c6-p2-b10"
+      }
+    ]
+  },
+  "blocks": [
+    {
+      "id": "tuxing-c6-p2-b1",
+      "type": "section-heading",
+      "title": "一、公共边与公共点",
+      "subtitle": "没有唯一面时，用相邻关系"
+    },
+    {
+      "id": "tuxing-c6-p2-b2",
+      "type": "key-point",
+      "title": "公共边：两个图形共同拥有且唯一的边",
+      "revealVariant": "list",
+      "points": [
+        {
+          "content": [
+            {
+              "text": "【构成直角的两条边】",
+              "style": "strong"
+            },
+            {
+              "text": "展开图中围成直角的两条边，折起后重合。"
+            }
+          ]
+        },
+        {
+          "content": [
+            {
+              "text": "【一列/行连着 4 个面】",
+              "style": "strong"
+            },
+            {
+              "text": "两端的两条边折起后是公共边。"
+            }
+          ]
+        },
+        {
+          "content": [
+            {
+              "text": "【1-4-1 模型】",
+              "style": "strong"
+            },
+            {
+              "text": "中间一行的首尾边、上下两行与中间行的连接边要逐条核对。"
+            }
+          ]
+        },
+        {
+          "content": [
+            {
+              "text": "【测评】",
+              "style": "strong"
+            },
+            {
+              "text": "公共边看周边图案很快，但相同图案左右容易混，最好搭配箭头法。"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tuxing-c6-p2-b3",
+      "type": "key-point",
+      "title": "公共点：相邻三个面的唯一交点",
+      "revealVariant": "list",
+      "points": [
+        {
+          "content": [
+            {
+              "text": "【定义】",
+              "style": "strong"
+            },
+            {
+              "text": "相邻三个面共有的点，折起前后相邻关系保持不变。"
+            }
+          ]
+        },
+        {
+          "content": [
+            {
+              "text": "【难点】",
+              "style": "strong"
+            },
+            {
+              "text": "不相邻的三个面找公共点难度大；调换图案位置时容易出错。"
+            }
+          ]
+        },
+        {
+          "content": [
+            {
+              "text": "【用法】",
+              "style": "strong"
+            },
+            {
+              "text": "先确定三个面，再把公共点引出的线/图案对齐。"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tuxing-c6-p2-b4",
+      "type": "table",
+      "title": "高频模型",
+      "columns": [
+        "模型",
+        "识别特征",
+        "突破口"
+      ],
+      "rows": [
+        [
+          "两个六面体",
+          "两个正方体拼成长方体",
+          "各自展开图分开看，再用公共边对齐"
+        ],
+        [
+          "找不同",
+          "四张展开图，三张同盒",
+          "先找出现次数最多的面"
+        ],
+        [
+          "分割面",
+          "一个面被线分成两块",
+          "分割线落到相邻面的哪条边"
+        ],
+        [
+          "公共边颜色一致",
+          "黑白方块粘接",
+          "公共边两侧颜色必须相同"
+        ]
+      ]
+    },
+    {
+      "id": "tuxing-c6-p2-q01",
+      "type": "example-reveal",
+      "source": "【2024四川事业】",
+      "sourceBadgeVariant": "heading",
+      "title": "例6 箭头法+公共边 · 讲义印81/笔记P67",
+      "isRealQuestion": true,
+      "wrongNotebookEligible": false,
+      "questionId": 6,
+      "stem": "左边给定的是纸盒的外表面，右边哪一项可能是它的外表面展开图？",
+      "answer": "A",
+      "answerVerified": true,
+      "answerSource": "answer-key",
+      "answerNote": "讲义参考答案 印104–105：第七节 空间类 六面体",
+      "showAnalysisToggle": true,
+      "defaultShowAnalysis": false,
+      "stemMedia": {
+        "src": "assets/e27f8a0525ccf8a7920b8d1061922c0991ac493d60b92c9340e7ab3a5002e90e.png",
+        "alt": "例6 箭头法+公共边 · 讲义印81/笔记P67 题干图",
+        "maxWidth": "min(44rem, 100%)"
+      },
+      "options": [
+        {
+          "key": "A",
+          "media": {
+            "src": "assets/6449b6f395246a86f1b4ab53d468c4006b04f306eb07979ce5e78524b8492690.png",
+            "alt": "例6 箭头法+公共边 · 讲义印81/笔记P67 选项 A",
+            "maxWidth": "min(10rem, 100%)"
+          }
+        },
+        {
+          "key": "B",
+          "media": {
+            "src": "assets/5b00a3016ae268a9e44161c2333b05d911ddde33fad85790dceda6b3ec5cb291.png",
+            "alt": "例6 箭头法+公共边 · 讲义印81/笔记P67 选项 B",
+            "maxWidth": "min(10rem, 100%)"
+          }
+        },
+        {
+          "key": "C",
+          "media": {
+            "src": "assets/20bb5027d1dd20fbbda94b30e51550c9a96bd30d358676956662a0d759519b8f.png",
+            "alt": "例6 箭头法+公共边 · 讲义印81/笔记P67 选项 C",
+            "maxWidth": "min(10rem, 100%)"
+          }
+        },
+        {
+          "key": "D",
+          "media": {
+            "src": "assets/a0ec685fe1d012c1f828cd8f415a80a1ec78223c5a6de4716d9598cf284e4eb3.png",
+            "alt": "例6 箭头法+公共边 · 讲义印81/笔记P67 选项 D",
+            "maxWidth": "min(10rem, 100%)"
+          }
+        }
+      ],
+      "analysis": [
+        [
+          {
+            "text": "【识别入口】",
+            "style": "strong"
+          },
+          {
+            "text": "立体图三个可见面都有斜线，先找唯一面，再用公共边核对周边图案。"
+          }
+        ],
+        [
+          {
+            "text": "【箭头法】",
+            "style": "strong"
+          },
+          {
+            "text": "以顶面唯一斜线为箭头，确定前面、右面的相邻顺序。"
+          }
+        ],
+        [
+          {
+            "text": "【公共边】",
+            "style": "strong"
+          },
+          {
+            "text": "展开图中与箭头面相邻的两条边，必须分别接前面和右面，且斜线端点对齐。"
+          }
+        ],
+        [
+          {
+            "text": "【对照选项】",
+            "style": "strong"
+          },
+          {
+            "text": "A 的公共边和斜线端点完全对应；B、C、D 都有一条公共边接错面。"
+          }
+        ],
+        [
+          {
+            "text": "【答案】",
+            "style": "strong"
+          },
+          {
+            "text": "选 "
+          },
+          {
+            "text": "A",
+            "style": "highlight-green"
+          },
+          {
+            "text": "。"
+          }
+        ]
+      ]
+    },
+    {
+      "id": "tuxing-c6-p2-q02",
+      "type": "example-reveal",
+      "source": "【2023江苏】",
+      "sourceBadgeVariant": "heading",
+      "title": "例7 箭头法+公共边 · 讲义印81/笔记P68",
+      "isRealQuestion": true,
+      "wrongNotebookEligible": false,
+      "questionId": 7,
+      "stem": "左边给定的是纸盒的外表面展开图，右边哪一项能由它折叠而成？",
+      "answer": "B",
+      "answerVerified": true,
+      "answerSource": "answer-key",
+      "answerNote": "讲义参考答案 印104–105：第七节 空间类 六面体",
+      "showAnalysisToggle": true,
+      "defaultShowAnalysis": false,
+      "stemMedia": {
+        "src": "assets/57e8dc2a296c3232647fed4bd71b4d4c095df907f473bf445d9807cd79fe1e8a.png",
+        "alt": "例7 箭头法+公共边 · 讲义印81/笔记P68 题干图",
+        "maxWidth": "min(44rem, 100%)"
+      },
+      "options": [
+        {
+          "key": "A",
+          "media": {
+            "src": "assets/2c51e6f2ecb4664ed882c48ca4566540aed0ba0817e9dec0d6a37f4185e19720.png",
+            "alt": "例7 箭头法+公共边 · 讲义印81/笔记P68 选项 A",
+            "maxWidth": "min(10rem, 100%)"
+          }
+        },
+        {
+          "key": "B",
+          "media": {
+            "src": "assets/13606d1186e9aaf24b125828e00f46476fa07c9593f9088f01b195876f7dcc42.png",
+            "alt": "例7 箭头法+公共边 · 讲义印81/笔记P68 选项 B",
+            "maxWidth": "min(10rem, 100%)"
+          }
+        },
+        {
+          "key": "C",
+          "media": {
+            "src": "assets/46921e0e6aa273537c0719449c2a0bc89fe7580d0c9512c2a279ab05721451e9.png",
+            "alt": "例7 箭头法+公共边 · 讲义印81/笔记P68 选项 C",
+            "maxWidth": "min(10rem, 100%)"
+          }
+        },
+        {
+          "key": "D",
+          "media": {
+            "src": "assets/56884009117ba61f47011a9ba24c5db56a5e875899501729f2e367faf38da31c.png",
+            "alt": "例7 箭头法+公共边 · 讲义印81/笔记P68 选项 D",
+            "maxWidth": "min(10rem, 100%)"
+          }
+        }
+      ],
+      "analysis": [
+        [
+          {
+            "text": "【识别入口】",
+            "style": "strong"
+          },
+          {
+            "text": "展开图是 2-3-1 型，先找出现一次的面作为箭头面。"
+          }
+        ],
+        [
+          {
+            "text": "【箭头法】",
+            "style": "strong"
+          },
+          {
+            "text": "以带折线的唯一面定方向，箭头指向相邻的面。"
+          }
+        ],
+        [
+          {
+            "text": "【公共边】",
+            "style": "strong"
+          },
+          {
+            "text": "折起后上下两条边会成为同一条公共边，检查图案是否连续。"
+          }
+        ],
+        [
+          {
+            "text": "【对照选项】",
+            "style": "strong"
+          },
+          {
+            "text": "B 的三个面顺序和公共边图案一致；A、C、D 的公共边两侧图案错位。"
+          }
+        ],
+        [
+          {
+            "text": "【答案】",
+            "style": "strong"
+          },
+          {
+            "text": "选 "
+          },
+          {
+            "text": "B",
+            "style": "highlight-green"
+          },
+          {
+            "text": "。"
+          }
+        ]
+      ]
+    },
+    {
+      "id": "tuxing-c6-p2-q03",
+      "type": "example-reveal",
+      "source": "【2025北京事业】",
+      "sourceBadgeVariant": "heading",
+      "title": "例8 箭头法+公共边 · 讲义印82/笔记P68",
+      "isRealQuestion": true,
+      "wrongNotebookEligible": false,
+      "questionId": 8,
+      "stem": "左边给定的是纸盒的外表面，右边哪一项可能是它的外表面展开图？",
+      "answer": "D",
+      "answerVerified": true,
+      "answerSource": "answer-key",
+      "answerNote": "讲义参考答案 印104–105：第七节 空间类 六面体",
+      "showAnalysisToggle": true,
+      "defaultShowAnalysis": false,
+      "stemMedia": {
+        "src": "assets/cb0e0728312344e66808a51b8c11bbaaa373ba4c727694537f97b22baee4a702.png",
+        "alt": "例8 箭头法+公共边 · 讲义印82/笔记P68 题干图",
+        "maxWidth": "min(44rem, 100%)"
+      },
+      "options": [
+        {
+          "key": "A",
+          "media": {
+            "src": "assets/887f1c6109c44430b0c39ec8f4c4a7630b24814c7fbfa808f36b9c1283c79e5e.png",
+            "alt": "例8 箭头法+公共边 · 讲义印82/笔记P68 选项 A",
+            "maxWidth": "min(10rem, 100%)"
+          }
+        },
+        {
+          "key": "B",
+          "media": {
+            "src": "assets/64c864f9d5b7248bb7410487d2f55157d5a8b14d81179705e709120744d9c8c9.png",
+            "alt": "例8 箭头法+公共边 · 讲义印82/笔记P68 选项 B",
+            "maxWidth": "min(10rem, 100%)"
+          }
+        },
+        {
+          "key": "C",
+          "media": {
+            "src": "assets/7dc67b4de1994a1513f094872d01d09489dae0fc5d273e7d17174431576fc00d.png",
+            "alt": "例8 箭头法+公共边 · 讲义印82/笔记P68 选项 C",
+            "maxWidth": "min(10rem, 100%)"
+          }
+        },
+        {
+          "key": "D",
+          "media": {
+            "src": "assets/92401feb49d590d8c4029eaf43ebd0dc04fed0f3cbcca5b3b44a7f38b2230ae5.png",
+            "alt": "例8 箭头法+公共边 · 讲义印82/笔记P68 选项 D",
+            "maxWidth": "min(10rem, 100%)"
+          }
+        }
+      ],
+      "analysis": [
+        [
+          {
+            "text": "【识别入口】",
+            "style": "strong"
+          },
+          {
+            "text": "立体图有黑白格与斜线，黑白格的位置是唯一参照。"
+          }
+        ],
+        [
+          {
+            "text": "【定方向】",
+            "style": "strong"
+          },
+          {
+            "text": "以顶面斜线为箭头，记住前面黑白格在箭头下方、右面黑白格在右侧。"
+          }
+        ],
+        [
+          {
+            "text": "【公共边】",
+            "style": "strong"
+          },
+          {
+            "text": "展开后黑白格必须落在公共边的同一侧，不能翻面。"
+          }
+        ],
+        [
+          {
+            "text": "【对照选项】",
+            "style": "strong"
+          },
+          {
+            "text": "D 的黑白格与公共边位置一致；A、B、C 都出现黑白格翻面或错位。"
+          }
+        ],
+        [
+          {
+            "text": "【答案】",
+            "style": "strong"
+          },
+          {
+            "text": "选 "
+          },
+          {
+            "text": "D",
+            "style": "highlight-green"
+          },
+          {
+            "text": "。"
+          }
+        ]
+      ]
+    },
+    {
+      "id": "tuxing-c6-p2-q04",
+      "type": "example-reveal",
+      "source": "【2024山东】",
+      "sourceBadgeVariant": "heading",
+      "title": "例9 箭头法：自身 · 讲义印82/笔记P69",
+      "isRealQuestion": true,
+      "wrongNotebookEligible": false,
+      "questionId": 9,
+      "stem": "左边给定的是纸盒的外表面展开图，右边哪一项能由它折叠而成？",
+      "answer": "B",
+      "answerVerified": true,
+      "answerSource": "answer-key",
+      "answerNote": "讲义参考答案 印104–105：第七节 空间类 六面体",
+      "showAnalysisToggle": true,
+      "defaultShowAnalysis": false,
+      "stemMedia": {
+        "src": "assets/fc01deb8da62986bbbf9489db4ae56be3a899dc97577440ba083a8c6ae98199f.png",
+        "alt": "例9 箭头法：自身 · 讲义印82/笔记P69 题干图",
+        "maxWidth": "min(44rem, 100%)"
+      },
+      "options": [
+        {
+          "key": "A",
+          "media": {
+            "src": "assets/4475f5bb3398fad85a570c6c3ceaf34fed1c269f988b898d7a9552cc2ae25ff6.png",
+            "alt": "例9 箭头法：自身 · 讲义印82/笔记P69 选项 A",
+            "maxWidth": "min(10rem, 100%)"
+          }
+        },
+        {
+          "key": "B",
+          "media": {
+            "src": "assets/19949c771a06992b944ade79bd98d0d8b91937f0c6c02405b96fc7a5c1f1806b.png",
+            "alt": "例9 箭头法：自身 · 讲义印82/笔记P69 选项 B",
+            "maxWidth": "min(10rem, 100%)"
+          }
+        },
+        {
+          "key": "C",
+          "media": {
+            "src": "assets/a859af2b0ed167c1ac8dff70fb8e8d582981ccb81420cf40244e8070f2c00fe7.png",
+            "alt": "例9 箭头法：自身 · 讲义印82/笔记P69 选项 C",
+            "maxWidth": "min(10rem, 100%)"
+          }
+        },
+        {
+          "key": "D",
+          "media": {
+            "src": "assets/1cd230f30b3b1a080ae9aaaf025928f5263cb19af6004a36bf9bc987c3e68ba4.png",
+            "alt": "例9 箭头法：自身 · 讲义印82/笔记P69 选项 D",
+            "maxWidth": "min(10rem, 100%)"
+          }
+        }
+      ],
+      "analysis": [
+        [
+          {
+            "text": "【识别入口】",
+            "style": "strong"
+          },
+          {
+            "text": "展开图四个面都有黑白三角，且图案自身带方向。"
+          }
+        ],
+        [
+          {
+            "text": "【看自身】",
+            "style": "strong"
+          },
+          {
+            "text": "先看每个面内部黑白三角的朝向，再把这个朝向当作箭头。"
+          }
+        ],
+        [
+          {
+            "text": "【相邻关系】",
+            "style": "strong"
+          },
+          {
+            "text": "折起后相邻面的黑白三角尖角应指向同一条公共边。"
+          }
+        ],
+        [
+          {
+            "text": "【对照选项】",
+            "style": "strong"
+          },
+          {
+            "text": "B 的三个面朝向一致；A、C、D 至少有一个面的三角方向相反。"
+          }
+        ],
+        [
+          {
+            "text": "【答案】",
+            "style": "strong"
+          },
+          {
+            "text": "选 "
+          },
+          {
+            "text": "B",
+            "style": "highlight-green"
+          },
+          {
+            "text": "。"
+          }
+        ]
+      ]
+    },
+    {
+      "id": "tuxing-c6-p2-q05",
+      "type": "example-reveal",
+      "source": "【2026天津事业】",
+      "sourceBadgeVariant": "heading",
+      "title": "例10 箭头法：两个面 · 讲义印82/笔记P69",
+      "isRealQuestion": true,
+      "wrongNotebookEligible": false,
+      "questionId": 10,
+      "stem": "沿着图1边线剪开折叠后，会做成一个方盒子。图2和图3是其中两个盒子，但每一个盒子都有一面是空白的。根据图1推断图2和图3的空白面图案应为：",
+      "answer": "D",
+      "answerVerified": true,
+      "answerSource": "answer-key",
+      "answerNote": "讲义参考答案 印104–105：第七节 空间类 六面体",
+      "showAnalysisToggle": true,
+      "defaultShowAnalysis": false,
+      "stemMedia": {
+        "src": "assets/6631f5878e58ceb04d0cfddec7167720a1f2893517028d8d131662f982167974.png",
+        "alt": "例10 箭头法：两个面 · 讲义印82/笔记P69 题干图",
+        "maxWidth": "min(44rem, 100%)"
+      },
+      "options": [
+        {
+          "key": "A",
+          "media": {
+            "src": "assets/192cf0385ed59c0181d9d7ae61f3dff3f262b11d846449e66305361d7ed9668f.png",
+            "alt": "例10 箭头法：两个面 · 讲义印82/笔记P69 选项 A",
+            "maxWidth": "min(10rem, 100%)"
+          }
+        },
+        {
+          "key": "B",
+          "media": {
+            "src": "assets/adc249ad96116a801cb15a73d803872a23de95317c785bd90a60517cb1a6edcf.png",
+            "alt": "例10 箭头法：两个面 · 讲义印82/笔记P69 选项 B",
+            "maxWidth": "min(10rem, 100%)"
+          }
+        },
+        {
+          "key": "C",
+          "media": {
+            "src": "assets/055011398e6078008ae17e201bb6d0d55e618a2078c0febc386c71a85e4366c5.png",
+            "alt": "例10 箭头法：两个面 · 讲义印82/笔记P69 选项 C",
+            "maxWidth": "min(10rem, 100%)"
+          }
+        },
+        {
+          "key": "D",
+          "media": {
+            "src": "assets/cba8c48854a60572d65ec38aa577b1a3dbca22eb9f60206459ca0f53c3157c32.png",
+            "alt": "例10 箭头法：两个面 · 讲义印82/笔记P69 选项 D",
+            "maxWidth": "min(10rem, 100%)"
+          }
+        }
+      ],
+      "analysis": [
+        [
+          {
+            "text": "【识别入口】",
+            "style": "strong"
+          },
+          {
+            "text": "图1是展开图，图2、图3各有一个空白面，先合并两图已出现的图案。"
+          }
+        ],
+        [
+          {
+            "text": "【并集】",
+            "style": "strong"
+          },
+          {
+            "text": "图2可见菱形与三角，图3可见圆环与三角；把重复的三角去掉，剩下菱形、圆环。"
+          }
+        ],
+        [
+          {
+            "text": "【位置】",
+            "style": "strong"
+          },
+          {
+            "text": "两个空白面在展开图中相邻，折起后图案方向要能同时满足图2、图3。"
+          }
+        ],
+        [
+          {
+            "text": "【对照选项】",
+            "style": "strong"
+          },
+          {
+            "text": "D 的圆环+菱形组合与展开图剩余两面一致；A、B、C 都多出或缺少图案。"
+          }
+        ],
+        [
+          {
+            "text": "【答案】",
+            "style": "strong"
+          },
+          {
+            "text": "选 "
+          },
+          {
+            "text": "D",
+            "style": "highlight-green"
+          },
+          {
+            "text": "。"
+          }
+        ]
+      ]
+    },
+    {
+      "id": "tuxing-c6-p2-q06",
+      "type": "example-reveal",
+      "source": "【2025山东事业】",
+      "sourceBadgeVariant": "heading",
+      "title": "例11 公共点 · 讲义印83/笔记P70",
+      "isRealQuestion": true,
+      "wrongNotebookEligible": false,
+      "questionId": 11,
+      "stem": "左边给定的是纸盒的外表面，右边哪一项可能是它的外表面展开图？",
+      "answer": "A",
+      "answerVerified": true,
+      "answerSource": "answer-key",
+      "answerNote": "讲义参考答案 印104–105：第七节 空间类 六面体",
+      "showAnalysisToggle": true,
+      "defaultShowAnalysis": false,
+      "stemMedia": {
+        "src": "assets/719df0fcf5a2f108e8635f49989947047d8e40dbb1f0f2123223a5e18f33bee8.png",
+        "alt": "例11 公共点 · 讲义印83/笔记P70 题干图",
+        "maxWidth": "min(44rem, 100%)"
+      },
+      "options": [
+        {
+          "key": "A",
+          "media": {
+            "src": "assets/56c1042f67dc69d4f15a8cfbbda1d0ce80d48da97b4f8dda169559285237ba11.png",
+            "alt": "例11 公共点 · 讲义印83/笔记P70 选项 A",
+            "maxWidth": "min(10rem, 100%)"
+          }
+        },
+        {
+          "key": "B",
+          "media": {
+            "src": "assets/c33e534fd51a6897aeb4514a6be1e443ea35722aff65278d89f3e000e46c61a6.png",
+            "alt": "例11 公共点 · 讲义印83/笔记P70 选项 B",
+            "maxWidth": "min(10rem, 100%)"
+          }
+        },
+        {
+          "key": "C",
+          "media": {
+            "src": "assets/d91d7499de63e534f6b9d7548200db308a421243195d44fdcfac0de274771607.png",
+            "alt": "例11 公共点 · 讲义印83/笔记P70 选项 C",
+            "maxWidth": "min(10rem, 100%)"
+          }
+        },
+        {
+          "key": "D",
+          "media": {
+            "src": "assets/d5e95e02ed62c7bbc15ba6d83297cb3088f6fedd61363a9a35456cc7807b010b.png",
+            "alt": "例11 公共点 · 讲义印83/笔记P70 选项 D",
+            "maxWidth": "min(10rem, 100%)"
+          }
+        }
+      ],
+      "analysis": [
+        [
+          {
+            "text": "【识别入口】",
+            "style": "strong"
+          },
+          {
+            "text": "立体图三个可见面在公共点处汇合，先锁定这个公共点。"
+          }
+        ],
+        [
+          {
+            "text": "【公共点】",
+            "style": "strong"
+          },
+          {
+            "text": "公共点引出的三条线分别属于三个面，折起后必须保持同样的三线关系。"
+          }
+        ],
+        [
+          {
+            "text": "【对照选项】",
+            "style": "strong"
+          },
+          {
+            "text": "A 的三个面在公共点处的线条连接方式与立体图一致。"
+          }
+        ],
+        [
+          {
+            "text": "【排除】",
+            "style": "strong"
+          },
+          {
+            "text": "B、C、D 都有一个面的线条没有接在公共点上。"
+          }
+        ],
+        [
+          {
+            "text": "【答案】",
+            "style": "strong"
+          },
+          {
+            "text": "选 "
+          },
+          {
+            "text": "A",
+            "style": "highlight-green"
+          },
+          {
+            "text": "。"
+          }
+        ]
+      ]
+    },
+    {
+      "id": "tuxing-c6-p2-q07",
+      "type": "example-reveal",
+      "source": "【2026国考】",
+      "sourceBadgeVariant": "heading",
+      "title": "例12 高频模型：两个六面体 · 讲义印83/笔记P70",
+      "isRealQuestion": true,
+      "wrongNotebookEligible": false,
+      "questionId": 12,
+      "stem": "下图为由 2 个正方体组合而成的长方体，问这 2 个正方体的外表面展开图可能分别是：",
+      "answer": "D",
+      "answerVerified": true,
+      "answerSource": "answer-key",
+      "answerNote": "讲义参考答案 印104–105：第七节 空间类 六面体",
+      "showAnalysisToggle": true,
+      "defaultShowAnalysis": false,
+      "stemMedia": {
+        "src": "assets/4fc9bdc561b1a19969ddbebf85a5c762ebad8832fd865edd055355a017ba7a35.png",
+        "alt": "例12 高频模型：两个六面体 · 讲义印83/笔记P70 题干图",
+        "maxWidth": "min(44rem, 100%)"
+      },
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "②和④"
+            }
+          ]
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "②和③"
+            }
+          ]
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "①和④"
+            }
+          ]
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "①和③"
+            }
+          ]
+        }
+      ],
+      "analysis": [
+        [
+          {
+            "text": "【识别入口】",
+            "style": "strong"
+          },
+          {
+            "text": "两个正方体拼成长方体，先把两个正方体分开，各自看三个可见面。"
+          }
+        ],
+        [
+          {
+            "text": "【分组】",
+            "style": "strong"
+          },
+          {
+            "text": "左边正方体的可见面与①③对应，右边正方体的可见面与③④对应。"
+          }
+        ],
+        [
+          {
+            "text": "【公共边】",
+            "style": "strong"
+          },
+          {
+            "text": "拼接处的两个面在展开图中不能同时出现，先排除含拼接面的选项。"
+          }
+        ],
+        [
+          {
+            "text": "【对照选项】",
+            "style": "strong"
+          },
+          {
+            "text": "D 的①和③分别能折成左、右两个正方体；A、B、C 有一张展开图多出拼接面。"
+          }
+        ],
+        [
+          {
+            "text": "【答案】",
+            "style": "strong"
+          },
+          {
+            "text": "选 "
+          },
+          {
+            "text": "D",
+            "style": "highlight-green"
+          },
+          {
+            "text": "。"
+          }
+        ]
+      ]
+    },
+    {
+      "id": "tuxing-c6-p2-q08",
+      "type": "example-reveal",
+      "source": "【2025湖北选调】",
+      "sourceBadgeVariant": "heading",
+      "title": "例13 高频模型：找不同 · 讲义印84/笔记P71",
+      "isRealQuestion": true,
+      "wrongNotebookEligible": false,
+      "questionId": 13,
+      "stem": "以下除哪一项外，均为同一正方体纸盒的外表面展开图？",
+      "answer": "D",
+      "answerVerified": true,
+      "answerSource": "answer-key",
+      "answerNote": "讲义参考答案 印104–105：第七节 空间类 六面体",
+      "showAnalysisToggle": true,
+      "defaultShowAnalysis": false,
+      "options": [
+        {
+          "key": "A",
+          "media": {
+            "src": "assets/7d9a94f2e6281269b5bd718519fd989e5e3a44a884216d51c99907f25817630b.png",
+            "alt": "例13 高频模型：找不同 · 讲义印84/笔记P71 选项 A",
+            "maxWidth": "min(10rem, 100%)"
+          }
+        },
+        {
+          "key": "B",
+          "media": {
+            "src": "assets/0b02d03557f36e78620708565beb3f74c686d50a9a30123eea32bec74d743fd6.png",
+            "alt": "例13 高频模型：找不同 · 讲义印84/笔记P71 选项 B",
+            "maxWidth": "min(10rem, 100%)"
+          }
+        },
+        {
+          "key": "C",
+          "media": {
+            "src": "assets/18b6fc86ccdc5789dc84d4f0e4b287af64846522ec76f87f43c90b01ff7164ad.png",
+            "alt": "例13 高频模型：找不同 · 讲义印84/笔记P71 选项 C",
+            "maxWidth": "min(10rem, 100%)"
+          }
+        },
+        {
+          "key": "D",
+          "media": {
+            "src": "assets/4c2cee1cf7cac01500f392611cd9285746f806591fa68d5219cbb886b97f5dd1.png",
+            "alt": "例13 高频模型：找不同 · 讲义印84/笔记P71 选项 D",
+            "maxWidth": "min(10rem, 100%)"
+          }
+        }
+      ],
+      "analysis": [
+        [
+          {
+            "text": "【识别入口】",
+            "style": "strong"
+          },
+          {
+            "text": "四张展开图，三张能折成同一个正方体，只有一张不同。"
+          }
+        ],
+        [
+          {
+            "text": "【找共同】",
+            "style": "strong"
+          },
+          {
+            "text": "先找出现次数最多的面（黑白三角/斜线面），以它为基准统一方向。"
+          }
+        ],
+        [
+          {
+            "text": "【逐张折叠】",
+            "style": "strong"
+          },
+          {
+            "text": "把 A、B、C 折起后，黑白三角与斜线面的相邻顺序完全一致。"
+          }
+        ],
+        [
+          {
+            "text": "【对照选项】",
+            "style": "strong"
+          },
+          {
+            "text": "D 中黑白三角的相对位置与其余三张相反，是不同的一张。"
+          }
+        ],
+        [
+          {
+            "text": "【答案】",
+            "style": "strong"
+          },
+          {
+            "text": "选 "
+          },
+          {
+            "text": "D",
+            "style": "highlight-green"
+          },
+          {
+            "text": "。"
+          }
+        ]
+      ]
+    },
+    {
+      "id": "tuxing-c6-p2-q09",
+      "type": "example-reveal",
+      "source": "【2024广东事业】",
+      "sourceBadgeVariant": "heading",
+      "title": "例14 高频模型：分割面 · 讲义印84/笔记P71",
+      "isRealQuestion": true,
+      "wrongNotebookEligible": false,
+      "questionId": 14,
+      "stem": "左边给定的是纸盒的外表面展开图，右边哪一项能由它折叠而成？",
+      "answer": "D",
+      "answerVerified": true,
+      "answerSource": "answer-key",
+      "answerNote": "讲义参考答案 印104–105：第七节 空间类 六面体",
+      "showAnalysisToggle": true,
+      "defaultShowAnalysis": false,
+      "stemMedia": {
+        "src": "assets/e6b13158f6e7cb80304e346b3c255b30f1f1a3d60c4ffd1b0f0996cbdec92850.png",
+        "alt": "例14 高频模型：分割面 · 讲义印84/笔记P71 题干图",
+        "maxWidth": "min(44rem, 100%)"
+      },
+      "options": [
+        {
+          "key": "A",
+          "media": {
+            "src": "assets/e0e9d05d3a7ddb09218cde4511224bb7f7adfd9024e23214ec98bc272ea20641.png",
+            "alt": "例14 高频模型：分割面 · 讲义印84/笔记P71 选项 A",
+            "maxWidth": "min(10rem, 100%)"
+          }
+        },
+        {
+          "key": "B",
+          "media": {
+            "src": "assets/7541a3c6121d53f06ad90ab9582a2cdea3c4f6888ca0694a5a453920fa0286b4.png",
+            "alt": "例14 高频模型：分割面 · 讲义印84/笔记P71 选项 B",
+            "maxWidth": "min(10rem, 100%)"
+          }
+        },
+        {
+          "key": "C",
+          "media": {
+            "src": "assets/8686bd41abd54be0f39b6ff192bad1cd0e6f813ba3beaea4139a0e670c9bdfe3.png",
+            "alt": "例14 高频模型：分割面 · 讲义印84/笔记P71 选项 C",
+            "maxWidth": "min(10rem, 100%)"
+          }
+        },
+        {
+          "key": "D",
+          "media": {
+            "src": "assets/78a30282a76611b1081950b91334468a86157fce522d120da7e644744d8e5631.png",
+            "alt": "例14 高频模型：分割面 · 讲义印84/笔记P71 选项 D",
+            "maxWidth": "min(10rem, 100%)"
+          }
+        }
+      ],
+      "analysis": [
+        [
+          {
+            "text": "【识别入口】",
+            "style": "strong"
+          },
+          {
+            "text": "展开图有四个带小三角的面，其中有的面被分割线分成两块。"
+          }
+        ],
+        [
+          {
+            "text": "【分割面】",
+            "style": "strong"
+          },
+          {
+            "text": "先看分割线落在哪条边，折起后这条分割线会和相邻面的哪条边相接。"
+          }
+        ],
+        [
+          {
+            "text": "【方向】",
+            "style": "strong"
+          },
+          {
+            "text": "小三角的尖角朝向分割线的一侧，折起后方向不能改变。"
+          }
+        ],
+        [
+          {
+            "text": "【对照选项】",
+            "style": "strong"
+          },
+          {
+            "text": "D 的分割线与小三角方向一致；A、B、C 的分割线落错边。"
+          }
+        ],
+        [
+          {
+            "text": "【答案】",
+            "style": "strong"
+          },
+          {
+            "text": "选 "
+          },
+          {
+            "text": "D",
+            "style": "highlight-green"
+          },
+          {
+            "text": "。"
+          }
+        ]
+      ]
+    },
+    {
+      "id": "tuxing-c6-p2-q10",
+      "type": "example-reveal",
+      "source": "【2025国考】",
+      "sourceBadgeVariant": "heading",
+      "title": "例15 高频模型：公共边颜色一致 · 讲义印84/笔记P71",
+      "isRealQuestion": true,
+      "wrongNotebookEligible": false,
+      "questionId": 15,
+      "stem": "左边给定的是纸盒的外表面，右边哪一项可能是它的外表面展开图？",
+      "answer": "D",
+      "answerVerified": true,
+      "answerSource": "answer-key",
+      "answerNote": "讲义参考答案 印104–105：第七节 空间类 六面体",
+      "showAnalysisToggle": true,
+      "defaultShowAnalysis": false,
+      "stemMedia": {
+        "src": "assets/42704dfff77886eb2093d13731ea86ffb1278d109a22a4d6775d94578bcc4a34.png",
+        "alt": "例15 高频模型：公共边颜色一致 · 讲义印84/笔记P71 题干图",
+        "maxWidth": "min(44rem, 100%)"
+      },
+      "options": [
+        {
+          "key": "A",
+          "media": {
+            "src": "assets/5f45f2bca6108fa1046217aa973f81ad795025e3f33f9650c1e9903a4b339260.png",
+            "alt": "例15 高频模型：公共边颜色一致 · 讲义印84/笔记P71 选项 A",
+            "maxWidth": "min(10rem, 100%)"
+          }
+        },
+        {
+          "key": "B",
+          "media": {
+            "src": "assets/790d0efd2d553305243e8d38420f5a61aebc5fbed3e37f91e2742459787012b5.png",
+            "alt": "例15 高频模型：公共边颜色一致 · 讲义印84/笔记P71 选项 B",
+            "maxWidth": "min(10rem, 100%)"
+          }
+        },
+        {
+          "key": "C",
+          "media": {
+            "src": "assets/79b60b4295cdfa9414f7911d225bdc8e3ac2d6e12fd192a002188b6fed51438e.png",
+            "alt": "例15 高频模型：公共边颜色一致 · 讲义印84/笔记P71 选项 C",
+            "maxWidth": "min(10rem, 100%)"
+          }
+        },
+        {
+          "key": "D",
+          "media": {
+            "src": "assets/5dd079cc8f1d898676889bde78b358604e9475aa6e0462e4c45e3d7768f32bfa.png",
+            "alt": "例15 高频模型：公共边颜色一致 · 讲义印84/笔记P71 选项 D",
+            "maxWidth": "min(10rem, 100%)"
+          }
+        }
+      ],
+      "analysis": [
+        [
+          {
+            "text": "【识别入口】",
+            "style": "strong"
+          },
+          {
+            "text": "4 黑 8 白小正方体粘成长方体，展开图的公共边两侧颜色必须相同。"
+          }
+        ],
+        [
+          {
+            "text": "【定黑块】",
+            "style": "strong"
+          },
+          {
+            "text": "先数长方体上黑色小方块的位置：顶面一条黑带、侧面两条黑带。"
+          }
+        ],
+        [
+          {
+            "text": "【公共边】",
+            "style": "strong"
+          },
+          {
+            "text": "展开图中相邻两块的颜色在公共边处必须连续，不能黑接白。"
+          }
+        ],
+        [
+          {
+            "text": "【对照选项】",
+            "style": "strong"
+          },
+          {
+            "text": "D 的黑带位置和公共边颜色完全连续；A、B、C 都有黑带断点。"
+          }
+        ],
+        [
+          {
+            "text": "【答案】",
+            "style": "strong"
+          },
+          {
+            "text": "选 "
+          },
+          {
+            "text": "D",
+            "style": "highlight-green"
+          },
+          {
+            "text": "。"
+          }
+        ]
+      ]
+    },
+    {
+      "id": "tuxing-c6-p2-b10",
+      "type": "tip",
+      "variant": "summary",
+      "title": "本页总结",
+      "content": [
+        [
+          {
+            "text": "【公共边】",
+            "style": "strong"
+          },
+          {
+            "text": "直角两边、4 连两端、1-4-1 首尾。"
+          }
+        ],
+        [
+          {
+            "text": "【公共点】",
+            "style": "strong"
+          },
+          {
+            "text": "三个面共点，折起前后线条关系不变。"
+          }
+        ],
+        [
+          {
+            "text": "【高频模型】",
+            "style": "strong"
+          },
+          {
+            "text": "两个六面体、找不同、分割面、颜色一致。"
+          }
+        ]
+      ]
+    },
+    {
+      "id": "tuxing-c6-p2-b11",
+      "type": "cta-panel",
+      "title": "下一节",
+      "content": [
+        [
+          {
+            "text": "下一节继续保持同一套判断顺序：先定位关系，再验证规律，最后逐项排除。"
+          }
+        ]
+      ],
+      "actions": [
+        {
+          "label": "进入 6.3 四面体与多面体",
+          "targetPageId": "tuxing-c6-p3"
+        }
+      ]
+    }
+  ]
+}

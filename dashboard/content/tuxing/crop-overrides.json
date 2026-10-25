@@ -458,7 +458,12 @@
         "titleNumber": 6,
         "layout": "row",
         "stem": { "space": "block", "blockIndex": 0, "pixelBbox": [0, 0, 707, 109] },
-        "optionsRow": { "space": "block", "blockIndex": 0, "pixelBbox": [0, 134, 707, 242], "count": 4 }
+        "options": {
+          "A": { "space": "page", "bbox": [205.63, 145.73, 237.6, 179.42] },
+          "B": { "space": "page", "bbox": [237.6, 145.73, 269.57, 179.42] },
+          "C": { "space": "page", "bbox": [269.57, 145.73, 301.54, 179.42] },
+          "D": { "space": "page", "bbox": [301.54, 145.73, 333.5, 179.42] }
+        }
       },
       {
         "titleNumber": 7,
@@ -493,19 +498,29 @@
           "C": "①③④，②⑤⑥",
           "D": "①③⑥，②④⑤"
         }
+      },
+      {
+        "titleNumber": 10,
+        "layout": "text-options",
+        "optionsText": {
+          "A": "①②⑥，③④⑤",
+          "B": "①②⑤，③④⑥",
+          "C": "①③⑤，②④⑥",
+          "D": "①⑤⑥，②③④"
+        }
       }
     ],
     "p079": [
       {
         "titleNumber": 2,
         "layout": "row",
-        "stem": { "space": "page", "bbox": [123, 456, 200, 542] },
+        "stem": { "space": "page", "bbox": [123, 456, 171, 542] },
         "optionsRow": { "space": "page", "bbox": [200, 456, 418, 542], "count": 4 }
       },
       {
         "titleNumber": 3,
         "layout": "row",
-        "stem": { "space": "page", "bbox": [131, 601, 200, 672] },
+        "stem": { "space": "page", "bbox": [131, 601, 188, 672] },
         "optionsRow": { "space": "page", "bbox": [200, 601, 410, 672], "count": 4 }
       }
     ],
@@ -555,8 +570,13 @@
       {
         "titleNumber": 4,
         "layout": "row",
-        "stem": { "space": "block", "blockIndex": 0, "pixelBbox": [0, 0, 10000, 10000] },
-        "optionsRow": { "space": "page", "bbox": [155, 315, 385, 463], "count": 4 }
+        "stem": { "space": "page", "bbox": [235, 315, 325, 369] },
+        "options": {
+          "A": { "space": "page", "bbox": [161.3, 382.9, 247.7, 411.8] },
+          "B": { "space": "page", "bbox": [288.0, 382.9, 380.2, 411.8] },
+          "C": { "space": "page", "bbox": [161.3, 423.4, 247.7, 455.0] },
+          "D": { "space": "page", "bbox": [288.0, 423.4, 380.2, 455.0] }
+        }
       }
     ],
     "p090": [
@@ -589,7 +609,7 @@
         "titleNumber": 1,
         "layout": "row",
         "topicOverride": { "section": "第七节 空间类", "topic": "截面图" },
-        "stem": { "space": "page", "bbox": [170, 102, 220, 158] },
+        "stem": { "space": "page", "bbox": [170, 102, 210, 158] },
         "optionsRow": { "space": "page", "bbox": [220, 102, 371, 158], "count": 4 }
       }
     ],
@@ -598,8 +618,13 @@
         "titleNumber": 2,
         "layout": "row",
         "topicOverride": { "section": "第七节 空间类", "topic": "平面拼合" },
-        "stem": { "space": "page", "bbox": [160, 146, 380, 246] },
-        "optionsRow": { "space": "page", "bbox": [160, 246, 286, 279], "count": 4 }
+        "stem": { "space": "page", "bbox": [160.5, 155, 380.5, 195] },
+        "options": {
+          "A": { "space": "page", "bbox": [160.99, 216.58, 215.71, 267.26] },
+          "B": { "space": "page", "bbox": [215.71, 216.58, 270.72, 267.26] },
+          "C": { "space": "page", "bbox": [270.72, 216.58, 325.44, 267.26] },
+          "D": { "space": "page", "bbox": [325.44, 216.58, 380.16, 267.26] }
+        }
       }
     ]
   }

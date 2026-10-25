@@ -1,0 +1,836 @@
+{
+  "id": "tuxing-c5-p1",
+  "nodeId": "tuxing-tuxing-c5-p1",
+  "title": "5.1 图形关系：相离、包含、相交",
+  "subtitle": "第五讲 · 5.1 图形关系（讲义印71–73；笔记P58–60）",
+  "accessLevel": "free",
+  "accessible": true,
+  "intro": [
+    [
+      {
+        "text": "图形关系题先看“是不是几个简单图形拼在一起”。常见只有三类：相离、包含、相交；命题者偏爱极端简单或极端复杂的构图。"
+      }
+    ],
+    [
+      {
+        "text": "相离看两个图形之间的距离；包含看谁在谁里面；相交再分相交于点、相交于线、相交于面。"
+      }
+    ]
+  ],
+  "sectionNav": {
+    "title": "本页导航",
+    "items": [
+      {
+        "id": "tuxing-c5-p1-nav-1",
+        "label": "三种基本关系",
+        "targetBlockId": "tuxing-c5-p1-b2"
+      },
+      {
+        "id": "tuxing-c5-p1-nav-2",
+        "label": "相交的三层考法",
+        "targetBlockId": "tuxing-c5-p1-b3"
+      },
+      {
+        "id": "tuxing-c5-p1-nav-3",
+        "label": "例1",
+        "targetBlockId": "tuxing-c5-p1-q01"
+      },
+      {
+        "id": "tuxing-c5-p1-nav-4",
+        "label": "例4",
+        "targetBlockId": "tuxing-c5-p1-q04"
+      },
+      {
+        "id": "tuxing-c5-p1-nav-5",
+        "label": "本页总结",
+        "targetBlockId": "tuxing-c5-p1-b9"
+      }
+    ]
+  },
+  "blocks": [
+    {
+      "id": "tuxing-c5-p1-b1",
+      "type": "section-heading",
+      "title": "一、先分类：相离、包含、相交",
+      "subtitle": "有多个简单图形时，优先看图形间关系"
+    },
+    {
+      "id": "tuxing-c5-p1-b2",
+      "type": "key-point",
+      "title": "三种基本关系",
+      "revealVariant": "list",
+      "points": [
+        {
+          "content": [
+            {
+              "text": "【相离】",
+              "style": "strong"
+            },
+            {
+              "text": "两个图形完全分开，没有公共点；高频考“之间的距离”。"
+            }
+          ]
+        },
+        {
+          "content": [
+            {
+              "text": "【包含】",
+              "style": "strong"
+            },
+            {
+              "text": "一个图形完整地放在另一个图形内部，边界不相交。"
+            }
+          ]
+        },
+        {
+          "content": [
+            {
+              "text": "【相交】",
+              "style": "strong"
+            },
+            {
+              "text": "两个图形有公共部分；再按点、线、面细分。"
+            }
+          ]
+        },
+        {
+          "content": [
+            {
+              "text": "【极端构图】",
+              "style": "strong"
+            },
+            {
+              "text": "图形特别简单或特别复杂时，先想图形关系，不要急着数面、数线。"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tuxing-c5-p1-b3",
+      "type": "key-point",
+      "title": "相交的三层考法",
+      "revealVariant": "list",
+      "points": [
+        {
+          "content": [
+            {
+              "text": "【相交于点】",
+              "style": "strong"
+            },
+            {
+              "text": "看交点在中间还是首尾；区分交点与切点，必要时看曲直性。"
+            }
+          ]
+        },
+        {
+          "content": [
+            {
+              "text": "【相交于线】",
+              "style": "strong"
+            },
+            {
+              "text": "看相交线数量，也看长短、整体/局部、曲线/直线。"
+            }
+          ]
+        },
+        {
+          "content": [
+            {
+              "text": "【相交于面】",
+              "style": "strong"
+            },
+            {
+              "text": "看相交面的形状、属性（对称/曲直）或面积。"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tuxing-c5-p1-b4",
+      "type": "table",
+      "title": "图形关系速查",
+      "columns": [
+        "关系",
+        "第一眼特征",
+        "高频细化"
+      ],
+      "rows": [
+        [
+          "相离",
+          "两个图形完全分开",
+          "距离远近、隔几个"
+        ],
+        [
+          "包含",
+          "一个在另一个里面",
+          "内外、层数"
+        ],
+        [
+          "相交于点",
+          "只有公共点",
+          "中间/首尾、交点/切点"
+        ],
+        [
+          "相交于线",
+          "有公共边",
+          "数量、长短、曲直"
+        ],
+        [
+          "相交于面",
+          "有公共区域",
+          "形状、属性、面积"
+        ]
+      ]
+    },
+    {
+      "id": "tuxing-c5-p1-b5",
+      "type": "flow",
+      "title": "做题顺序",
+      "layout": "horizontal",
+      "steps": [
+        {
+          "title": "数图形",
+          "description": "是不是 2–4 个简单图形？"
+        },
+        {
+          "title": "定关系",
+          "description": "相离 / 包含 / 相交"
+        },
+        {
+          "title": "再细化",
+          "description": "距离、内外、点线面"
+        },
+        {
+          "title": "对选项",
+          "description": "分组或选图，逐项排除"
+        }
+      ]
+    },
+    {
+      "id": "tuxing-c5-p1-q01",
+      "type": "example-reveal",
+      "source": "【2022福建】",
+      "sourceBadgeVariant": "heading",
+      "title": "例1 包含/相交 · 讲义印71/笔记P58",
+      "isRealQuestion": true,
+      "wrongNotebookEligible": false,
+      "questionId": 1,
+      "stem": "把下面的六个图形分为两类，使每一类图形都有各自的共同特征或规律，分类正确的一项是：",
+      "answer": "C",
+      "answerVerified": true,
+      "answerSource": "answer-key",
+      "answerNote": "讲义参考答案 印104–105：第六节 图形关系 图形关系",
+      "showAnalysisToggle": true,
+      "defaultShowAnalysis": false,
+      "stemMedia": {
+        "src": "assets/90ab11be8093647ea0b19c0d8ad4b3905d33d2f5ff2d71a81ee82669739425fe.png",
+        "alt": "例1 包含/相交 · 讲义印71/笔记P58 题干图",
+        "maxWidth": "min(44rem, 100%)"
+      },
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "①②⑥，③④⑤"
+            }
+          ]
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "①③④，②⑤⑥"
+            }
+          ]
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "①③⑥，②④⑤"
+            }
+          ]
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "①④⑥，②③⑤"
+            }
+          ]
+        }
+      ],
+      "analysis": [
+        [
+          {
+            "text": "【识别入口】",
+            "style": "strong"
+          },
+          {
+            "text": "六幅图都由两个简单图形组成，先看两个图形之间的位置关系。"
+          }
+        ],
+        [
+          {
+            "text": "【分组】",
+            "style": "strong"
+          },
+          {
+            "text": "①③⑥是一个图形完整地套在另一个图形内部，属于"
+          },
+          {
+            "text": "包含",
+            "style": "highlight-yellow"
+          },
+          {
+            "text": "；②④⑤的两个图形边界互相穿过，属于"
+          },
+          {
+            "text": "相交",
+            "style": "highlight-yellow"
+          },
+          {
+            "text": "。"
+          }
+        ],
+        [
+          {
+            "text": "【对照选项】",
+            "style": "strong"
+          },
+          {
+            "text": "C 项分成①③⑥ / ②④⑤，与“包含 / 相交”完全对应。"
+          }
+        ],
+        [
+          {
+            "text": "【排除】",
+            "style": "strong"
+          },
+          {
+            "text": "A、B、D 都把包含与相交混在同一组，直接排除。"
+          }
+        ],
+        [
+          {
+            "text": "【答案】",
+            "style": "strong"
+          },
+          {
+            "text": "选 "
+          },
+          {
+            "text": "C",
+            "style": "highlight-green"
+          },
+          {
+            "text": "。"
+          }
+        ]
+      ]
+    },
+    {
+      "id": "tuxing-c5-p1-q02",
+      "type": "example-reveal",
+      "source": "【2026国考】",
+      "sourceBadgeVariant": "heading",
+      "title": "例2 相离：之间的距离 · 讲义印72/笔记P58",
+      "isRealQuestion": true,
+      "wrongNotebookEligible": false,
+      "questionId": 2,
+      "stem": "把下面的六个图形分为两类，使每一类图形都有各自的共同特征或规律，分类正确的一项是：",
+      "answer": "C",
+      "answerVerified": true,
+      "answerSource": "answer-key",
+      "answerNote": "讲义参考答案 印104–105：第六节 图形关系 图形关系",
+      "showAnalysisToggle": true,
+      "defaultShowAnalysis": false,
+      "stemMedia": {
+        "src": "assets/3f1d8639371e6d6a1a1860b84303846d8c65164bb7e639f802d6e6aa993f290a.png",
+        "alt": "例2 相离：之间的距离 · 讲义印72/笔记P58 题干图",
+        "maxWidth": "min(44rem, 100%)"
+      },
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "①②③，④⑤⑥"
+            }
+          ]
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "①③④，②⑤⑥"
+            }
+          ]
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "①③⑥，②④⑤"
+            }
+          ]
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "①⑤⑥，②③④"
+            }
+          ]
+        }
+      ],
+      "analysis": [
+        [
+          {
+            "text": "【识别入口】",
+            "style": "strong"
+          },
+          {
+            "text": "六幅图都是蜂窝网格中的两个黑色六边形，二者不相邻，考“相离图形之间的距离”。"
+          }
+        ],
+        [
+          {
+            "text": "【分组】",
+            "style": "strong"
+          },
+          {
+            "text": "①③⑥的两个黑格之间隔着一个白格；②④⑤的两个黑格紧挨在一起。"
+          }
+        ],
+        [
+          {
+            "text": "【对照选项】",
+            "style": "strong"
+          },
+          {
+            "text": "C 项分为①③⑥ / ②④⑤，与“隔一格 / 相邻”一致。"
+          }
+        ],
+        [
+          {
+            "text": "【提示】",
+            "style": "strong"
+          },
+          {
+            "text": "相离题不要数黑格总数，只看两个图形之间的间隔。"
+          }
+        ],
+        [
+          {
+            "text": "【答案】",
+            "style": "strong"
+          },
+          {
+            "text": "选 "
+          },
+          {
+            "text": "C",
+            "style": "highlight-green"
+          },
+          {
+            "text": "。"
+          }
+        ]
+      ]
+    },
+    {
+      "id": "tuxing-c5-p1-q03",
+      "type": "example-reveal",
+      "source": "【2025国考】",
+      "sourceBadgeVariant": "heading",
+      "title": "例3 相交点：中间/首尾 · 讲义印72/笔记P59",
+      "isRealQuestion": true,
+      "wrongNotebookEligible": false,
+      "questionId": 3,
+      "stem": "从所给的四个选项中，选择最合适的一个填入问号处，使之呈现一定的规律性：",
+      "answer": "D",
+      "answerVerified": true,
+      "answerSource": "answer-key",
+      "answerNote": "讲义参考答案 印104–105：第六节 图形关系 图形关系",
+      "showAnalysisToggle": true,
+      "defaultShowAnalysis": false,
+      "stemMedia": {
+        "src": "assets/20503eae47ec12571fe3af0b84fcf46152320b80b2fe2d50e863700e55eb6966.png",
+        "alt": "例3 相交点：中间/首尾 · 讲义印72/笔记P59 题干图",
+        "maxWidth": "min(44rem, 100%)"
+      },
+      "options": [
+        {
+          "key": "A",
+          "media": {
+            "src": "assets/08783d9802d77041e3506c7ecc2b1b985e2e9dcd5e554ddd54dc492728ef8d08.png",
+            "alt": "例3 相交点：中间/首尾 · 讲义印72/笔记P59 选项 A",
+            "maxWidth": "min(10rem, 100%)"
+          }
+        },
+        {
+          "key": "B",
+          "media": {
+            "src": "assets/fca60eb936ab6363f1fb65b3b3e703acf0eb08b2ba09bbfea9b458b7fa6dd021.png",
+            "alt": "例3 相交点：中间/首尾 · 讲义印72/笔记P59 选项 B",
+            "maxWidth": "min(10rem, 100%)"
+          }
+        },
+        {
+          "key": "C",
+          "media": {
+            "src": "assets/c0452c75dcdf10272acad567d6b85494892bd38381b55ce95684f2540b23870a.png",
+            "alt": "例3 相交点：中间/首尾 · 讲义印72/笔记P59 选项 C",
+            "maxWidth": "min(10rem, 100%)"
+          }
+        },
+        {
+          "key": "D",
+          "media": {
+            "src": "assets/fa5de236abe7cfd9e78f0da0cff7dd5d7b6bf772781e311357f608696ba2ae5d.png",
+            "alt": "例3 相交点：中间/首尾 · 讲义印72/笔记P59 选项 D",
+            "maxWidth": "min(10rem, 100%)"
+          }
+        }
+      ],
+      "analysis": [
+        [
+          {
+            "text": "【识别入口】",
+            "style": "strong"
+          },
+          {
+            "text": "题干每幅都是两条折线相交，交点是唯一稳定的特征。"
+          }
+        ],
+        [
+          {
+            "text": "【规律】",
+            "style": "strong"
+          },
+          {
+            "text": "前三幅的交点落在图形中间；后两幅的交点移到线条的首端/尾端。问号处延续“首尾相交”。"
+          }
+        ],
+        [
+          {
+            "text": "【排除】",
+            "style": "strong"
+          },
+          {
+            "text": "A、B、C 的交点仍在中部或线条内部；只有 D 的交点落在首尾。"
+          }
+        ],
+        [
+          {
+            "text": "【提示】",
+            "style": "strong"
+          },
+          {
+            "text": "相交于点先看位置，再看交点与切点、曲直性。"
+          }
+        ],
+        [
+          {
+            "text": "【答案】",
+            "style": "strong"
+          },
+          {
+            "text": "选 "
+          },
+          {
+            "text": "D",
+            "style": "highlight-green"
+          },
+          {
+            "text": "。"
+          }
+        ]
+      ]
+    },
+    {
+      "id": "tuxing-c5-p1-q04",
+      "type": "example-reveal",
+      "source": "【2026四川】",
+      "sourceBadgeVariant": "heading",
+      "title": "例4 相交线：数量 · 讲义印73/笔记P59",
+      "isRealQuestion": true,
+      "wrongNotebookEligible": false,
+      "questionId": 4,
+      "stem": "从所给的四个选项中，选择最合适的一个填入问号处，使之呈现一定的规律性：",
+      "answer": "D",
+      "answerVerified": true,
+      "answerSource": "answer-key",
+      "answerNote": "讲义参考答案 印104–105：第六节 图形关系 图形关系",
+      "showAnalysisToggle": true,
+      "defaultShowAnalysis": false,
+      "stemMedia": {
+        "src": "assets/4805b1ceedeedd468aa6d5fa0726bcb4abd7be9d10b745f1325d4f1b99aa7dfe.png",
+        "alt": "例4 相交线：数量 · 讲义印73/笔记P59 题干图",
+        "maxWidth": "min(44rem, 100%)"
+      },
+      "options": [
+        {
+          "key": "A",
+          "media": {
+            "src": "assets/ba068fd329487cba5f1fc20a908c290aa8a59c63967be3e7060ff5210278f8f8.png",
+            "alt": "例4 相交线：数量 · 讲义印73/笔记P59 选项 A",
+            "maxWidth": "min(10rem, 100%)"
+          }
+        },
+        {
+          "key": "B",
+          "media": {
+            "src": "assets/1db1c87d2ce6d5c3e457642541bd395bbd09e568d2ffb8305ab133fc24805f21.png",
+            "alt": "例4 相交线：数量 · 讲义印73/笔记P59 选项 B",
+            "maxWidth": "min(10rem, 100%)"
+          }
+        },
+        {
+          "key": "C",
+          "media": {
+            "src": "assets/9b3f900795f0424accff5934698a9faafe6c9c7feae3b795f93f13ad0136bb31.png",
+            "alt": "例4 相交线：数量 · 讲义印73/笔记P59 选项 C",
+            "maxWidth": "min(10rem, 100%)"
+          }
+        },
+        {
+          "key": "D",
+          "media": {
+            "src": "assets/8d5a53ef1c87a1cb416b00847363bba2ce180bde0987b4e7beb6a7fa4c1f329a.png",
+            "alt": "例4 相交线：数量 · 讲义印73/笔记P59 选项 D",
+            "maxWidth": "min(10rem, 100%)"
+          }
+        }
+      ],
+      "analysis": [
+        [
+          {
+            "text": "【识别入口】",
+            "style": "strong"
+          },
+          {
+            "text": "每幅图都是两个图形部分重叠，重叠处的公共边就是“相交线”。"
+          }
+        ],
+        [
+          {
+            "text": "【计数】",
+            "style": "strong"
+          },
+          {
+            "text": "从左到右，相交线数量依次为 "
+          },
+          {
+            "text": "1、2、3、4、5",
+            "style": "highlight-yellow"
+          },
+          {
+            "text": "，呈等差递增。"
+          }
+        ],
+        [
+          {
+            "text": "【对照选项】",
+            "style": "strong"
+          },
+          {
+            "text": "问号处应有 6 条相交线；D 的重叠最复杂，公共边数为 6。"
+          }
+        ],
+        [
+          {
+            "text": "【排除】",
+            "style": "strong"
+          },
+          {
+            "text": "A、B、C 的相交线都少于 6 条。"
+          }
+        ],
+        [
+          {
+            "text": "【答案】",
+            "style": "strong"
+          },
+          {
+            "text": "选 "
+          },
+          {
+            "text": "D",
+            "style": "highlight-green"
+          },
+          {
+            "text": "。"
+          }
+        ]
+      ]
+    },
+    {
+      "id": "tuxing-c5-p1-q05",
+      "type": "example-reveal",
+      "source": "【2025山东】",
+      "sourceBadgeVariant": "heading",
+      "title": "例5 相交线：长短 · 讲义印73/笔记P60",
+      "isRealQuestion": true,
+      "wrongNotebookEligible": false,
+      "questionId": 5,
+      "stem": "把下面的六个图形分为两类，使每一类图形都有各自的共同特征或规律，分类正确的一项是：",
+      "answer": "C",
+      "answerVerified": true,
+      "answerSource": "answer-key",
+      "answerNote": "讲义参考答案 印104–105：第六节 图形关系 图形关系",
+      "showAnalysisToggle": true,
+      "defaultShowAnalysis": false,
+      "stemMedia": {
+        "src": "assets/c9ca3dcb4f6500511111120b1959a9e907cb7ab6e39d3090a4fe21fb41ee52ef.png",
+        "alt": "例5 相交线：长短 · 讲义印73/笔记P60 题干图",
+        "maxWidth": "min(44rem, 100%)"
+      },
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "①④⑥，②③⑤"
+            }
+          ]
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "①③⑤，②④⑥"
+            }
+          ]
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "①②⑤，③④⑥"
+            }
+          ]
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "①②⑥，③④⑤"
+            }
+          ]
+        }
+      ],
+      "analysis": [
+        [
+          {
+            "text": "【识别入口】",
+            "style": "strong"
+          },
+          {
+            "text": "六幅图都由两个图形相交而成，相交线的数量不足以分组，改看相交线的长短。"
+          }
+        ],
+        [
+          {
+            "text": "【分组】",
+            "style": "strong"
+          },
+          {
+            "text": "①②⑤的相交线是所在图形中较短的一条边；③④⑥的相交线贯穿较长，属于长边。"
+          }
+        ],
+        [
+          {
+            "text": "【对照选项】",
+            "style": "strong"
+          },
+          {
+            "text": "C 项分为①②⑤ / ③④⑥，与“短边 / 长边”一致。"
+          }
+        ],
+        [
+          {
+            "text": "【提示】",
+            "style": "strong"
+          },
+          {
+            "text": "相交于线：先数数量，数量无规律再看长短、整体/局部、曲直。"
+          }
+        ],
+        [
+          {
+            "text": "【答案】",
+            "style": "strong"
+          },
+          {
+            "text": "选 "
+          },
+          {
+            "text": "C",
+            "style": "highlight-green"
+          },
+          {
+            "text": "。"
+          }
+        ]
+      ]
+    },
+    {
+      "id": "tuxing-c5-p1-b9",
+      "type": "tip",
+      "variant": "summary",
+      "title": "本页总结",
+      "content": [
+        [
+          {
+            "text": "【先关系后数量】",
+            "style": "strong"
+          },
+          {
+            "text": "图形关系题先定相离、包含、相交，再决定数什么。"
+          }
+        ],
+        [
+          {
+            "text": "【相交三层】",
+            "style": "strong"
+          },
+          {
+            "text": "点看位置，线看数量与长短，面看形状与属性。"
+          }
+        ],
+        [
+          {
+            "text": "【极端构图】",
+            "style": "strong"
+          },
+          {
+            "text": "图形特别简单或复杂时，优先想图形关系。"
+          }
+        ]
+      ]
+    },
+    {
+      "id": "tuxing-c5-p1-b10",
+      "type": "cta-panel",
+      "title": "下一节",
+      "content": [
+        [
+          {
+            "text": "下一节继续保持同一套判断顺序：先定位关系，再验证规律，最后逐项排除。"
+          }
+        ]
+      ],
+      "actions": [
+        {
+          "label": "进入 5.2 共同图案与外框",
+          "targetPageId": "tuxing-c5-p2"
+        }
+      ]
+    }
+  ]
+}

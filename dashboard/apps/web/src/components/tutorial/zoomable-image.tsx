@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import type { RawMedia } from "@kg/tutorial";
 import { toAssetUrl } from "@kg/tutorial/asset-url";
 import { X } from "lucide-react";
+import { clampMaxWidth } from "@/lib/media";
 
 /**
  * 可放大图片（M14.1）
@@ -53,7 +54,7 @@ export function ZoomableImage({
           loading="lazy"
           decoding="async"
           className="mx-auto block h-auto max-w-full"
-          style={media.maxWidth ? { maxWidth: media.maxWidth } : undefined}
+          style={{ maxWidth: clampMaxWidth(media.maxWidth) }}
         />
       </button>
 

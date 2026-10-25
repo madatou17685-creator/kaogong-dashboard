@@ -80,12 +80,12 @@ python3 scripts/pdf/extract-tuxing.py --check
 ## 全量状态（2026-10-25）
 
 - 已跑印 1–103 正文，**161 题全部收录**：160 条 `answer-key` + 1 条 `red-pen+logic`（第 161 题）。
-- 选项：图片选项 **135** 题（540 张选项图）、文字选项 **26** 题；**161/161 为 4 选项，5 选项 0 题**。
-- 资产：160 张 stem + 540 张选项图 + 14 张解析 = **714 条引用**；内容寻址去重；0 缺失。
+- 选项：图片选项 **134** 题（536 张选项图）、文字选项 **27** 题；**161/161 为 4 选项，5 选项 0 题**。
+- 资产：160 张 stem + 536 张选项图 + 14 张解析 = **710 条引用**；内容寻址去重；0 缺失。
 - 无 stem 例外：**1 条**（印84 例13 纯文字题干，`_noStemAllowed`，`tuxing-p084-q01`），其余 160 题都有 stem。
-- `exceptions.json`：**49 条全部 resolved / 0 open**；kind 汇总：
-  `cross-page 5 / layout-row 19 / layout-quad 2 / layout-text-options 26 / layout-parts 1 / left-right 1 / no-stem 1`。
-- 泄漏：题干/选项 OCR **全量 700 张**（160 stem + 540 选项图；475 有文字 / 225 纯图形为空 / 0 OCR 失败），
+- `exceptions.json`：**56 条全部 resolved / 0 open**；kind 汇总：
+  `cross-page 5 / layout-row 19 / layout-quad 2 / layout-text-options 27 / layout-parts 1 / left-right 1 / no-stem 1`。
+- 泄漏：题干/选项 OCR **全量 696 张**（160 stem + 536 选项图；471 有文字 / 225 纯图形为空 / 0 OCR 失败），
   **0** 处「解密/解析/答案」，**0** 处下一题「例N+1」。
 - 覆盖：`source-pages.json` 覆盖印 1–132；`question-inventory.json` `scope: "full"`。
 - 20 题非随机抽检见 `qa-crops.md` 末尾；答案 20/20 与答案页一致。
@@ -152,6 +152,45 @@ npm run tutorial:verify -- --tutorial tuxing
 ```bash
 npm run tutorial:build:tuxing -- --all
 npm run tutorial:verify -- --tutorial tuxing
+```
+
+## 教程内容状态（M14.4）
+
+- 已导入 **36/36 页 / 161 题**：第五讲 `c5-p1`～`c5-p2` 2 页/10 题、
+  第六讲 `c6-p1`～`c6-p7` 7 页/57 题、第七讲 `c7-p1`～`c7-p2` 2 页/0 题。
+  `tutorial:verify --tutorial tuxing` **36/36，17/17，无 partial warning**。
+- 结构：**427 块 / 161 例题 / 28 表格 / 0 未知块 / 0 缺失资源**；
+  图片引用 **725 处**（723 个唯一文件）。
+- 选项口径：本卡 67 题中 **59 道图片选项 + 8 道文字选项**；
+  文字选项直接用 inventory `options[].text`，没有硬造选项图。
+- 答案口径：67 题全部 `answer-key`（印104–105）；无新增题目、无改答案；
+  第161题仍只在 `c2-p4`，本卡未重复收录。
+- 章末导图：`c5-p2` 用讲义印76（图形关系）；`c6-p7` 用讲义印131/132（空间类总图）；
+  `c7-p1` 用讲义印106/107 + 笔记P117/P129（3+3 判定树）；`c7-p2` 用笔记P30/P108/P114
+  （属性优先级、数量混淆点、元素细化）。方法图不标成思维导图。
+- 验收：`tutorial:build:tuxing --all` **36/36 页 / 161 题**；
+  `tutorial:verify --tutorial tuxing` **17/17（36/36，无 partial）**；
+  `tutorial:verify --tutorial all` 五教程各 **17/17**；
+  全量 **36 页 × 390/768/1440 = 108/108** 无横向溢出、0 坏图；
+  `npm test` 162/162；`typecheck`/`build` 通过；`npm run verify` **194/195**，
+  仅 RPT-07 基线漂移。抽 15 题（六面体 3、四面体/多面体 2、三视图 2、截面 2、
+  立体拼合 2、平面拼合 2、图形关系 2，含 p091-q02/p084-q01/p095-q09）逐题核对。
+- 裁图修订：`p074-q01` 的 A/D 选项原为 29/26px 细条，改为显式 page bbox（120/121px）；
+  `p075-q02` 原被 `_noText` 误当图片选项（只裁到分隔线），补 `text-options` 覆盖，
+  全量文字选项 26→27、图片选项 135→134；`p089-q02` 的 2×2 选项被按 4 列切开，
+  改为显式 page bbox，并把 stem 限定为立体图；`p099-q01` stem 含选项、选项只裁到局部，
+  已重设 stem/选项 bbox；`p079-q01/q02`、`p093-q01` stem 右侧混入相邻选项细条，
+  已收紧 bbox。修订后 `audit-tuxing --check` **161/161、0 open、0 缺失、0 泄漏**。
+- 全局响应式修复：25 页巡检发现 `c2-p1/p4/p5` 在 768 因 52rem `maxWidth` 溢出，
+  在 `Figure`/`ZoomableImage`/`QuestionCard`/`RichText`/`HintHighlight`/`DataTable`
+  统一 clamp 为 `min(值, 100%)`；未改作者稿里的原始值，也未改 M14.1 版式。
+- 偏差：任务书预计本范围 60 图片 + 7 文字，实际 inventory 为 **59 图片 + 8 文字**
+  （`p075-q02` 是文字分组题，原裁图错误已修）；`p076` 只有思维导图、无例题。
+
+```bash
+npm run tutorial:build:tuxing -- --all
+npm run tutorial:verify -- --tutorial tuxing
+npm run check:tutorial-responsive -- --tutorial tuxing --pages all
 ```
 
 ## 小样本状态（2026-10-25，已归档）

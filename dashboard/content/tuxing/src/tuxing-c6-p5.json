@@ -1,0 +1,1330 @@
+{
+  "id": "tuxing-c6-p5",
+  "nodeId": "tuxing-tuxing-c6-p5",
+  "title": "6.5 截面图",
+  "subtitle": "第六讲 · 6.5 截面图（讲义印92–96；笔记P78–83）",
+  "accessLevel": "free",
+  "accessible": true,
+  "intro": [
+    [
+      {
+        "text": "截面图是被切部分的形状，不是立体图本身。切割必须满足：一刀切、刀无限大、不能拐弯。"
+      }
+    ],
+    [
+      {
+        "text": "先熟悉常见立体图形的截面，再掌握新趋势“三点截面”：连接同一平面的两点，再用第三点画平行线。"
+      }
+    ]
+  ],
+  "sectionNav": {
+    "title": "本页导航",
+    "items": [
+      {
+        "id": "tuxing-c6-p5-nav-1",
+        "label": "切割原则",
+        "targetBlockId": "tuxing-c6-p5-b2"
+      },
+      {
+        "id": "tuxing-c6-p5-nav-2",
+        "label": "常见截面",
+        "targetBlockId": "tuxing-c6-p5-b3"
+      },
+      {
+        "id": "tuxing-c6-p5-nav-3",
+        "label": "三点截面",
+        "targetBlockId": "tuxing-c6-p5-b4"
+      },
+      {
+        "id": "tuxing-c6-p5-nav-4",
+        "label": "例1",
+        "targetBlockId": "tuxing-c6-p5-q01"
+      },
+      {
+        "id": "tuxing-c6-p5-nav-5",
+        "label": "例7",
+        "targetBlockId": "tuxing-c6-p5-q06"
+      },
+      {
+        "id": "tuxing-c6-p5-nav-6",
+        "label": "本页总结",
+        "targetBlockId": "tuxing-c6-p5-b15"
+      }
+    ]
+  },
+  "blocks": [
+    {
+      "id": "tuxing-c6-p5-b1",
+      "type": "section-heading",
+      "title": "一、截面图的基本规则",
+      "subtitle": "一刀切、刀无限大、不能拐弯"
+    },
+    {
+      "id": "tuxing-c6-p5-b2",
+      "type": "key-point",
+      "title": "切割原则",
+      "revealVariant": "list",
+      "points": [
+        {
+          "content": [
+            {
+              "text": "【一刀切】",
+              "style": "strong"
+            },
+            {
+              "text": "一个平面一次切完，不能中途换方向。"
+            }
+          ]
+        },
+        {
+          "content": [
+            {
+              "text": "【刀无限大】",
+              "style": "strong"
+            },
+            {
+              "text": "平面可以贯穿整个立体，不受刀具大小限制。"
+            }
+          ]
+        },
+        {
+          "content": [
+            {
+              "text": "【不能拐弯】",
+              "style": "strong"
+            },
+            {
+              "text": "截面边界必须是平面与立体表面的交线，不能折线拐弯。"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tuxing-c6-p5-b3",
+      "type": "table",
+      "title": "常见立体截面",
+      "columns": [
+        "立体",
+        "能切出",
+        "不能切出"
+      ],
+      "rows": [
+        [
+          "圆柱",
+          "圆、椭圆、矩形、曲线+直线",
+          "梯形、三角形"
+        ],
+        [
+          "圆锥",
+          "圆、椭圆、三角形、曲线+直线",
+          "梯形、矩形"
+        ],
+        [
+          "球",
+          "圆、椭圆",
+          "多边形"
+        ],
+        [
+          "正方体",
+          "三角形、四边形、五边形、六边形",
+          "七边形以上"
+        ]
+      ]
+    },
+    {
+      "id": "tuxing-c6-p5-b4",
+      "type": "key-point",
+      "title": "三点截面",
+      "revealVariant": "list",
+      "points": [
+        {
+          "content": [
+            {
+              "text": "【连线】",
+              "style": "strong"
+            },
+            {
+              "text": "先连接同一平面上的两个点。"
+            }
+          ]
+        },
+        {
+          "content": [
+            {
+              "text": "【平行线】",
+              "style": "strong"
+            },
+            {
+              "text": "用第三个点画这条线的平行线，得到完整截面。"
+            }
+          ]
+        },
+        {
+          "content": [
+            {
+              "text": "【视图角度】",
+              "style": "strong"
+            },
+            {
+              "text": "借助视图思考截面形状是否变化，尤其是斜切。"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tuxing-c6-p5-q01",
+      "type": "example-reveal",
+      "source": "【2022国考】",
+      "sourceBadgeVariant": "heading",
+      "title": "例1 空心立体 · 讲义印93/笔记P79",
+      "isRealQuestion": true,
+      "wrongNotebookEligible": false,
+      "questionId": 1,
+      "stem": "左图是给定的空心立体图形，将其从任一面剖开，右边哪项可能是该立体图形的截面？",
+      "answer": "B",
+      "answerVerified": true,
+      "answerSource": "answer-key",
+      "answerNote": "讲义参考答案 印104–105：第七节 空间类 截面图",
+      "showAnalysisToggle": true,
+      "defaultShowAnalysis": false,
+      "stemMedia": {
+        "src": "assets/939033b5e744c3d2cbfd9f0c7165600adc3595dfab2e77c996271b22407b76b5.png",
+        "alt": "例1 空心立体 · 讲义印93/笔记P79 题干图",
+        "maxWidth": "min(44rem, 100%)"
+      },
+      "options": [
+        {
+          "key": "A",
+          "media": {
+            "src": "assets/c7792b864df65f4fa1d90a0fb79eb11b24dc505ac0779674d16cf0a6d1093608.png",
+            "alt": "例1 空心立体 · 讲义印93/笔记P79 选项 A",
+            "maxWidth": "min(10rem, 100%)"
+          }
+        },
+        {
+          "key": "B",
+          "media": {
+            "src": "assets/1d83d0f34dac95222d6fa7346667af8683227807f7d99d9bd081984b3c3fc675.png",
+            "alt": "例1 空心立体 · 讲义印93/笔记P79 选项 B",
+            "maxWidth": "min(10rem, 100%)"
+          }
+        },
+        {
+          "key": "C",
+          "media": {
+            "src": "assets/9179672d7e3b876e33577133de3facb4287ba6df08d690fd76ca23b6bce65250.png",
+            "alt": "例1 空心立体 · 讲义印93/笔记P79 选项 C",
+            "maxWidth": "min(10rem, 100%)"
+          }
+        },
+        {
+          "key": "D",
+          "media": {
+            "src": "assets/27c68872dd4eee478dc379ce899fe593752b1b1b0a022c4f926db5ca2c3ecd4f.png",
+            "alt": "例1 空心立体 · 讲义印93/笔记P79 选项 D",
+            "maxWidth": "min(10rem, 100%)"
+          }
+        }
+      ],
+      "analysis": [
+        [
+          {
+            "text": "【识别入口】",
+            "style": "strong"
+          },
+          {
+            "text": "立体由圆锥台与内部空腔组成，先看空心部分的位置。"
+          }
+        ],
+        [
+          {
+            "text": "【截面】",
+            "style": "strong"
+          },
+          {
+            "text": "水平横切时，外轮廓是圆，内部空腔也是圆，截面应为圆环。"
+          }
+        ],
+        [
+          {
+            "text": "【对照选项】",
+            "style": "strong"
+          },
+          {
+            "text": "B 是同心圆环，符合“外圆内空”的结构。"
+          }
+        ],
+        [
+          {
+            "text": "【排除】",
+            "style": "strong"
+          },
+          {
+            "text": "A、C、D 都是实心多边形或缺口形状，与空心圆台不符。"
+          }
+        ],
+        [
+          {
+            "text": "【答案】",
+            "style": "strong"
+          },
+          {
+            "text": "选 "
+          },
+          {
+            "text": "B",
+            "style": "highlight-green"
+          },
+          {
+            "text": "。"
+          }
+        ]
+      ]
+    },
+    {
+      "id": "tuxing-c6-p5-q02",
+      "type": "example-reveal",
+      "source": "【2020联考】",
+      "sourceBadgeVariant": "heading",
+      "title": "例2 圆锥台 · 讲义印93/笔记P79",
+      "isRealQuestion": true,
+      "wrongNotebookEligible": false,
+      "questionId": 2,
+      "stem": "一圆锥台从正中心挖掉一个小圆锥体，然后从任意面剖开，下面哪一项不可能是该圆锥台的截面？",
+      "answer": "D",
+      "answerVerified": true,
+      "answerSource": "answer-key",
+      "answerNote": "讲义参考答案 印104–105：第七节 空间类 截面图",
+      "showAnalysisToggle": true,
+      "defaultShowAnalysis": false,
+      "stemMedia": {
+        "src": "assets/d7bc17209d117829eb9230a6435c06dd18eae132d7493c3dbdc5e797a8e7c17b.png",
+        "alt": "例2 圆锥台 · 讲义印93/笔记P79 题干图",
+        "maxWidth": "min(44rem, 100%)"
+      },
+      "options": [
+        {
+          "key": "A",
+          "media": {
+            "src": "assets/a481c7b555e2a1327dea5907e8f2634e414c159f33670b856e85e3582dc61ce7.png",
+            "alt": "例2 圆锥台 · 讲义印93/笔记P79 选项 A",
+            "maxWidth": "min(10rem, 100%)"
+          }
+        },
+        {
+          "key": "B",
+          "media": {
+            "src": "assets/a5062ccbc3d0c027ae6c4e4291a325ca83388a4548fbc117a69ba3a205aacc74.png",
+            "alt": "例2 圆锥台 · 讲义印93/笔记P79 选项 B",
+            "maxWidth": "min(10rem, 100%)"
+          }
+        },
+        {
+          "key": "C",
+          "media": {
+            "src": "assets/c3a2f5417f4df3506addabc62a5d6d2eb4cd1ca713a77e6a831267ef28bfc7ae.png",
+            "alt": "例2 圆锥台 · 讲义印93/笔记P79 选项 C",
+            "maxWidth": "min(10rem, 100%)"
+          }
+        },
+        {
+          "key": "D",
+          "media": {
+            "src": "assets/5dd180bc067cc1a6988f4e8624c96e5a434551c9ed16ffe8a0a483ecc4079cb8.png",
+            "alt": "例2 圆锥台 · 讲义印93/笔记P79 选项 D",
+            "maxWidth": "min(10rem, 100%)"
+          }
+        }
+      ],
+      "analysis": [
+        [
+          {
+            "text": "【识别入口】",
+            "style": "strong"
+          },
+          {
+            "text": "圆锥台中心被挖掉一个小圆锥，任何水平截面都带孔。"
+          }
+        ],
+        [
+          {
+            "text": "【截面】",
+            "style": "strong"
+          },
+          {
+            "text": "横切得到圆环；斜切得到椭圆环或带缺口的曲线形。"
+          }
+        ],
+        [
+          {
+            "text": "【对照选项】",
+            "style": "strong"
+          },
+          {
+            "text": "D 是完整实心圆，中心没有孔，与“挖掉小圆锥”矛盾。"
+          }
+        ],
+        [
+          {
+            "text": "【排除】",
+            "style": "strong"
+          },
+          {
+            "text": "A、B、C 都保留了中心孔或斜切后的缺口。"
+          }
+        ],
+        [
+          {
+            "text": "【答案】",
+            "style": "strong"
+          },
+          {
+            "text": "选 "
+          },
+          {
+            "text": "D",
+            "style": "highlight-green"
+          },
+          {
+            "text": "。"
+          }
+        ]
+      ]
+    },
+    {
+      "id": "tuxing-c6-p5-q03",
+      "type": "example-reveal",
+      "source": "【2022联考事业】",
+      "sourceBadgeVariant": "heading",
+      "title": "例3 中空圆柱 · 讲义印93/笔记P80",
+      "isRealQuestion": true,
+      "wrongNotebookEligible": false,
+      "questionId": 3,
+      "stem": "下面给出的是包含中空立体图形的圆柱体，以下哪个选项不可能是该立体图形的截面？",
+      "answer": "B",
+      "answerVerified": true,
+      "answerSource": "answer-key",
+      "answerNote": "讲义参考答案 印104–105：第七节 空间类 截面图",
+      "showAnalysisToggle": true,
+      "defaultShowAnalysis": false,
+      "stemMedia": {
+        "src": "assets/070cc351c7cbcdae09bf5b2897920c052f17613df34e12a630746ac8c48c5733.png",
+        "alt": "例3 中空圆柱 · 讲义印93/笔记P80 题干图",
+        "maxWidth": "min(44rem, 100%)"
+      },
+      "options": [
+        {
+          "key": "A",
+          "media": {
+            "src": "assets/24ae8626e1e369874936eac882c4b51f821d875be4565787ef55730061ab323b.png",
+            "alt": "例3 中空圆柱 · 讲义印93/笔记P80 选项 A",
+            "maxWidth": "min(10rem, 100%)"
+          }
+        },
+        {
+          "key": "B",
+          "media": {
+            "src": "assets/a3dc388edf97d51abcb54167e5d23b2680dcc58fb61bbc6b20addbf6c1efc8f1.png",
+            "alt": "例3 中空圆柱 · 讲义印93/笔记P80 选项 B",
+            "maxWidth": "min(10rem, 100%)"
+          }
+        },
+        {
+          "key": "C",
+          "media": {
+            "src": "assets/aebfd631e6fb5b931557fb8113e375224d2390de090977460c458ab95cb283c2.png",
+            "alt": "例3 中空圆柱 · 讲义印93/笔记P80 选项 C",
+            "maxWidth": "min(10rem, 100%)"
+          }
+        },
+        {
+          "key": "D",
+          "media": {
+            "src": "assets/a97aa0bc2e524b37273e776c1e1f7d34749fc54785d0450867ee888eafab0173.png",
+            "alt": "例3 中空圆柱 · 讲义印93/笔记P80 选项 D",
+            "maxWidth": "min(10rem, 100%)"
+          }
+        }
+      ],
+      "analysis": [
+        [
+          {
+            "text": "【识别入口】",
+            "style": "strong"
+          },
+          {
+            "text": "圆柱内部有一个沙漏形空腔，截面必须反映这个空腔。"
+          }
+        ],
+        [
+          {
+            "text": "【截面】",
+            "style": "strong"
+          },
+          {
+            "text": "竖直切会出现带沙漏缺口的矩形；水平切会出现圆环。"
+          }
+        ],
+        [
+          {
+            "text": "【对照选项】",
+            "style": "strong"
+          },
+          {
+            "text": "B 的孔是 D 形，边缘有一段直边，与沙漏空腔的曲线不符。"
+          }
+        ],
+        [
+          {
+            "text": "【排除】",
+            "style": "strong"
+          },
+          {
+            "text": "A、C 是带沙漏缺口的矩形，D 是圆环，都可能。"
+          }
+        ],
+        [
+          {
+            "text": "【答案】",
+            "style": "strong"
+          },
+          {
+            "text": "选 "
+          },
+          {
+            "text": "B",
+            "style": "highlight-green"
+          },
+          {
+            "text": "。"
+          }
+        ]
+      ]
+    },
+    {
+      "id": "tuxing-c6-p5-q04",
+      "type": "example-reveal",
+      "source": "【2026联考事业】",
+      "sourceBadgeVariant": "heading",
+      "title": "例4 正方体截角 · 讲义印94/笔记P80",
+      "isRealQuestion": true,
+      "wrongNotebookEligible": false,
+      "questionId": 4,
+      "stem": "左边是正方体被截去一部分的立体图形，将其从任一面剖开，以下哪项不可能是该立体图形的截面？",
+      "answer": "B",
+      "answerVerified": true,
+      "answerSource": "answer-key",
+      "answerNote": "讲义参考答案 印104–105：第七节 空间类 截面图",
+      "showAnalysisToggle": true,
+      "defaultShowAnalysis": false,
+      "stemMedia": {
+        "src": "assets/39fe4e34e3f39150e9fd10e8b9ca2da510a3a06f4e28d0eb1f3ef220ad11fc15.png",
+        "alt": "例4 正方体截角 · 讲义印94/笔记P80 题干图",
+        "maxWidth": "min(44rem, 100%)"
+      },
+      "options": [
+        {
+          "key": "A",
+          "media": {
+            "src": "assets/98dbaae8406c03f3425d879bcbfa329af5a603aacc018c175d509b5444e107da.png",
+            "alt": "例4 正方体截角 · 讲义印94/笔记P80 选项 A",
+            "maxWidth": "min(10rem, 100%)"
+          }
+        },
+        {
+          "key": "B",
+          "media": {
+            "src": "assets/9ece8abc70b6d9fb1ece2b78d6180f1faf579ea441d4cfd6ec04ec3c7d5cae7c.png",
+            "alt": "例4 正方体截角 · 讲义印94/笔记P80 选项 B",
+            "maxWidth": "min(10rem, 100%)"
+          }
+        },
+        {
+          "key": "C",
+          "media": {
+            "src": "assets/f2b9c494fd4b8aa397463a7d4c7502a30f675d65a6cfd5920e6065003bda895f.png",
+            "alt": "例4 正方体截角 · 讲义印94/笔记P80 选项 C",
+            "maxWidth": "min(10rem, 100%)"
+          }
+        },
+        {
+          "key": "D",
+          "media": {
+            "src": "assets/cc4464850fbee9e7b3928830359cb7169a9243213a46ffa10ad4e969dcc9ecc5.png",
+            "alt": "例4 正方体截角 · 讲义印94/笔记P80 选项 D",
+            "maxWidth": "min(10rem, 100%)"
+          }
+        }
+      ],
+      "analysis": [
+        [
+          {
+            "text": "【识别入口】",
+            "style": "strong"
+          },
+          {
+            "text": "正方体缺了一个角，截面最多经过 6 个面。"
+          }
+        ],
+        [
+          {
+            "text": "【截面】",
+            "style": "strong"
+          },
+          {
+            "text": "斜切缺角处可得到三角形、四边形、五边形或六边形。"
+          }
+        ],
+        [
+          {
+            "text": "【对照选项】",
+            "style": "strong"
+          },
+          {
+            "text": "B 是“T 形”凹多边形，需要切出内凹的折线，一刀平面做不到。"
+          }
+        ],
+        [
+          {
+            "text": "【排除】",
+            "style": "strong"
+          },
+          {
+            "text": "A、C、D 都是凸多边形，能由平面与正方体表面相交得到。"
+          }
+        ],
+        [
+          {
+            "text": "【答案】",
+            "style": "strong"
+          },
+          {
+            "text": "选 "
+          },
+          {
+            "text": "B",
+            "style": "highlight-green"
+          },
+          {
+            "text": "。"
+          }
+        ]
+      ]
+    },
+    {
+      "id": "tuxing-c6-p5-q05",
+      "type": "example-reveal",
+      "source": "【2021广东】",
+      "sourceBadgeVariant": "heading",
+      "title": "例5 立体截面 · 讲义印94/笔记P81",
+      "isRealQuestion": true,
+      "wrongNotebookEligible": false,
+      "questionId": 5,
+      "stem": "下列选项中，不属于左侧立体图形的截面的是：",
+      "answer": "A",
+      "answerVerified": true,
+      "answerSource": "answer-key",
+      "answerNote": "讲义参考答案 印104–105：第七节 空间类 截面图",
+      "showAnalysisToggle": true,
+      "defaultShowAnalysis": false,
+      "stemMedia": {
+        "src": "assets/bc6167f1fca380c8a6543bdd44997f4f93d464d2577ef8891ea007d8ae535231.png",
+        "alt": "例5 立体截面 · 讲义印94/笔记P81 题干图",
+        "maxWidth": "min(44rem, 100%)"
+      },
+      "options": [
+        {
+          "key": "A",
+          "media": {
+            "src": "assets/508fb3c3ada54bcb2d0e955e29955f8b2a81832fe63025cdf99d08b9bdf9e06e.png",
+            "alt": "例5 立体截面 · 讲义印94/笔记P81 选项 A",
+            "maxWidth": "min(10rem, 100%)"
+          }
+        },
+        {
+          "key": "B",
+          "media": {
+            "src": "assets/efeacfcec89eb925966128b8faf47a1aa94cc66178b7fa215c057e61d1cedf89.png",
+            "alt": "例5 立体截面 · 讲义印94/笔记P81 选项 B",
+            "maxWidth": "min(10rem, 100%)"
+          }
+        },
+        {
+          "key": "C",
+          "media": {
+            "src": "assets/27e17f6a851047d890a23121d17c2e20450e41a7fa25f05680c54d256292d7dc.png",
+            "alt": "例5 立体截面 · 讲义印94/笔记P81 选项 C",
+            "maxWidth": "min(10rem, 100%)"
+          }
+        },
+        {
+          "key": "D",
+          "media": {
+            "src": "assets/6fd1d16b71150ac329d0cbb06164ca67f4b20a176ed69e8be84250f2d939a52a.png",
+            "alt": "例5 立体截面 · 讲义印94/笔记P81 选项 D",
+            "maxWidth": "min(10rem, 100%)"
+          }
+        }
+      ],
+      "analysis": [
+        [
+          {
+            "text": "【识别入口】",
+            "style": "strong"
+          },
+          {
+            "text": "正方体内部挖了一个上大下小的圆锥孔。"
+          }
+        ],
+        [
+          {
+            "text": "【截面】",
+            "style": "strong"
+          },
+          {
+            "text": "水平切得到“正方形+一个圆孔”；斜切得到椭圆孔。"
+          }
+        ],
+        [
+          {
+            "text": "【对照选项】",
+            "style": "strong"
+          },
+          {
+            "text": "A 画了两个同心圆孔，相当于孔内还有一层，与单孔结构不符。"
+          }
+        ],
+        [
+          {
+            "text": "【排除】",
+            "style": "strong"
+          },
+          {
+            "text": "B、C、D 都只保留一个孔或完整外框。"
+          }
+        ],
+        [
+          {
+            "text": "【答案】",
+            "style": "strong"
+          },
+          {
+            "text": "选 "
+          },
+          {
+            "text": "A",
+            "style": "highlight-green"
+          },
+          {
+            "text": "。"
+          }
+        ]
+      ]
+    },
+    {
+      "id": "tuxing-c6-p5-q06",
+      "type": "example-reveal",
+      "source": "【2026联考】",
+      "sourceBadgeVariant": "heading",
+      "title": "例6 粘接多面体 · 讲义印94/笔记P81",
+      "isRealQuestion": true,
+      "wrongNotebookEligible": false,
+      "questionId": 6,
+      "stem": "左图为 3 个白色正方体和 4 个灰色正方体粘接而成的多面体，将其从任一方向剖开，下面哪一项不可能是该立体图形的截面？",
+      "answer": "B",
+      "answerVerified": true,
+      "answerSource": "answer-key",
+      "answerNote": "讲义参考答案 印104–105：第七节 空间类 截面图",
+      "showAnalysisToggle": true,
+      "defaultShowAnalysis": false,
+      "stemMedia": {
+        "src": "assets/d7bfebf73d68686d331790327506b0f780cb15d5f0c96279d3ba41e71f6354c8.png",
+        "alt": "例6 粘接多面体 · 讲义印94/笔记P81 题干图",
+        "maxWidth": "min(44rem, 100%)"
+      },
+      "options": [
+        {
+          "key": "A",
+          "media": {
+            "src": "assets/270856249240a17f662af5536ca07a2d4c1425341e236082aa84646e183054bd.png",
+            "alt": "例6 粘接多面体 · 讲义印94/笔记P81 选项 A",
+            "maxWidth": "min(10rem, 100%)"
+          }
+        },
+        {
+          "key": "B",
+          "media": {
+            "src": "assets/3044db218642d2beadc4a03f4731fa0764a6e09575cb842bdabfc1faf0b05d52.png",
+            "alt": "例6 粘接多面体 · 讲义印94/笔记P81 选项 B",
+            "maxWidth": "min(10rem, 100%)"
+          }
+        },
+        {
+          "key": "C",
+          "media": {
+            "src": "assets/783f4f42db58efe455c1f310f50670e9dc66a3734139e6d4219c00559ee0f311.png",
+            "alt": "例6 粘接多面体 · 讲义印94/笔记P81 选项 C",
+            "maxWidth": "min(10rem, 100%)"
+          }
+        },
+        {
+          "key": "D",
+          "media": {
+            "src": "assets/e18b113718da5a18e36c7c5943a8734432e3dd5d73f0435beade7e7af7674959.png",
+            "alt": "例6 粘接多面体 · 讲义印94/笔记P81 选项 D",
+            "maxWidth": "min(10rem, 100%)"
+          }
+        }
+      ],
+      "analysis": [
+        [
+          {
+            "text": "【识别入口】",
+            "style": "strong"
+          },
+          {
+            "text": "多面体由两层的白/灰小方块组成，截面颜色必须与切到的方块一致。"
+          }
+        ],
+        [
+          {
+            "text": "【数量】",
+            "style": "strong"
+          },
+          {
+            "text": "总共 3 白 4 灰；截面不可能出现比总数更多的同色方块。"
+          }
+        ],
+        [
+          {
+            "text": "【对照选项】",
+            "style": "strong"
+          },
+          {
+            "text": "B 是 2×2 全灰，需要 4 个灰块且排成完整正方形，与粘接位置不符。"
+          }
+        ],
+        [
+          {
+            "text": "【排除】",
+            "style": "strong"
+          },
+          {
+            "text": "A、C、D 的颜色数量与排布都能在立体图中找到。"
+          }
+        ],
+        [
+          {
+            "text": "【答案】",
+            "style": "strong"
+          },
+          {
+            "text": "选 "
+          },
+          {
+            "text": "B",
+            "style": "highlight-green"
+          },
+          {
+            "text": "。"
+          }
+        ]
+      ]
+    },
+    {
+      "id": "tuxing-c6-p5-q07",
+      "type": "example-reveal",
+      "source": "【2024国考】",
+      "sourceBadgeVariant": "heading",
+      "title": "例7 13白5灰 · 讲义印95/笔记P82",
+      "isRealQuestion": true,
+      "wrongNotebookEligible": false,
+      "questionId": 7,
+      "stem": "左图为 13 个白色正方体和 5 个灰色正方体组合而成的多面体，现用经 A、B、C 三个顶点的平面对该多面体进行切割，正确的截面是：",
+      "answer": "B",
+      "answerVerified": true,
+      "answerSource": "answer-key",
+      "answerNote": "讲义参考答案 印104–105：第七节 空间类 截面图",
+      "showAnalysisToggle": true,
+      "defaultShowAnalysis": false,
+      "stemMedia": {
+        "src": "assets/28bb1ccfba6d28f0781a526bda9ca1201d59992c3d6732d352154bc9c957688f.png",
+        "alt": "例7 13白5灰 · 讲义印95/笔记P82 题干图",
+        "maxWidth": "min(44rem, 100%)"
+      },
+      "options": [
+        {
+          "key": "A",
+          "media": {
+            "src": "assets/d0ae3dfef89e6bf2eaad4b44fe671874be8311a16c9e67a94d4dfdb288eb38d9.png",
+            "alt": "例7 13白5灰 · 讲义印95/笔记P82 选项 A",
+            "maxWidth": "min(10rem, 100%)"
+          }
+        },
+        {
+          "key": "B",
+          "media": {
+            "src": "assets/56bbd9c790b6470324f43c2981ff621f53f75159e376931688d2a25428fa5b23.png",
+            "alt": "例7 13白5灰 · 讲义印95/笔记P82 选项 B",
+            "maxWidth": "min(10rem, 100%)"
+          }
+        },
+        {
+          "key": "C",
+          "media": {
+            "src": "assets/e5d122afd645374135eed0f2f6255a0a678cd5890fbebbc74bbea008cb9a5f0b.png",
+            "alt": "例7 13白5灰 · 讲义印95/笔记P82 选项 C",
+            "maxWidth": "min(10rem, 100%)"
+          }
+        },
+        {
+          "key": "D",
+          "media": {
+            "src": "assets/313a3e0cf7c2729ee9c391a48ca138e14dd346f235da172832a6f8cfe456af72.png",
+            "alt": "例7 13白5灰 · 讲义印95/笔记P82 选项 D",
+            "maxWidth": "min(10rem, 100%)"
+          }
+        }
+      ],
+      "analysis": [
+        [
+          {
+            "text": "【识别入口】",
+            "style": "strong"
+          },
+          {
+            "text": "三点截面，先连接同一平面上的 A、B，再作平行线。"
+          }
+        ],
+        [
+          {
+            "text": "【形状】",
+            "style": "strong"
+          },
+          {
+            "text": "截面经过的每一排小方块数量由平面与各层的交线决定。"
+          }
+        ],
+        [
+          {
+            "text": "【颜色】",
+            "style": "strong"
+          },
+          {
+            "text": "切到的灰块位置固定，截面中的灰格必须与立体图对应。"
+          }
+        ],
+        [
+          {
+            "text": "【对照选项】",
+            "style": "strong"
+          },
+          {
+            "text": "B 的每排个数与灰格位置都与切割平面一致；A、C、D 的排数或灰格错位。"
+          }
+        ],
+        [
+          {
+            "text": "【答案】",
+            "style": "strong"
+          },
+          {
+            "text": "选 "
+          },
+          {
+            "text": "B",
+            "style": "highlight-green"
+          },
+          {
+            "text": "。"
+          }
+        ]
+      ]
+    },
+    {
+      "id": "tuxing-c6-p5-q08",
+      "type": "example-reveal",
+      "source": "【2024联考】",
+      "sourceBadgeVariant": "heading",
+      "title": "例8 15白5灰 · 讲义印95/笔记P82",
+      "isRealQuestion": true,
+      "wrongNotebookEligible": false,
+      "questionId": 8,
+      "stem": "下图为 15 个白色和 5 个灰色正方体组合而成的多面体，将其经 A、B、C 三个顶点切开后，正确的截面是：",
+      "answer": "C",
+      "answerVerified": true,
+      "answerSource": "answer-key",
+      "answerNote": "讲义参考答案 印104–105：第七节 空间类 截面图",
+      "showAnalysisToggle": true,
+      "defaultShowAnalysis": false,
+      "stemMedia": {
+        "src": "assets/0fcd51d246e0a142cb9520379a6f7ea306e0ea67690b79be018f1ceaa2f652c5.png",
+        "alt": "例8 15白5灰 · 讲义印95/笔记P82 题干图",
+        "maxWidth": "min(44rem, 100%)"
+      },
+      "options": [
+        {
+          "key": "A",
+          "media": {
+            "src": "assets/d0673e27244db62f0767f1598ebcb4e7516401aefec462beadf376685a047d99.png",
+            "alt": "例8 15白5灰 · 讲义印95/笔记P82 选项 A",
+            "maxWidth": "min(10rem, 100%)"
+          }
+        },
+        {
+          "key": "B",
+          "media": {
+            "src": "assets/64c9d71cce15de280e7d299bf2a874746c7794e0648fc0c07d00b0bb6a1a8c58.png",
+            "alt": "例8 15白5灰 · 讲义印95/笔记P82 选项 B",
+            "maxWidth": "min(10rem, 100%)"
+          }
+        },
+        {
+          "key": "C",
+          "media": {
+            "src": "assets/0f1223e680286e2ab85e6ca563e87e390ff71b47ba76dc5d1555da0bcd5f3735.png",
+            "alt": "例8 15白5灰 · 讲义印95/笔记P82 选项 C",
+            "maxWidth": "min(10rem, 100%)"
+          }
+        },
+        {
+          "key": "D",
+          "media": {
+            "src": "assets/f8548520d144b76be89e76f704fc9ac18d1d36936d3ccdc61963ce1a2b052699.png",
+            "alt": "例8 15白5灰 · 讲义印95/笔记P82 选项 D",
+            "maxWidth": "min(10rem, 100%)"
+          }
+        }
+      ],
+      "analysis": [
+        [
+          {
+            "text": "【识别入口】",
+            "style": "strong"
+          },
+          {
+            "text": "同样是三点截面，先看 A、B、C 是否在同一平面。"
+          }
+        ],
+        [
+          {
+            "text": "【截面】",
+            "style": "strong"
+          },
+          {
+            "text": "平面斜穿多层，截面的外轮廓是阶梯状，不是简单矩形。"
+          }
+        ],
+        [
+          {
+            "text": "【颜色】",
+            "style": "strong"
+          },
+          {
+            "text": "灰块只出现在被切到的层，数量不能超过 5。"
+          }
+        ],
+        [
+          {
+            "text": "【对照选项】",
+            "style": "strong"
+          },
+          {
+            "text": "C 的阶梯轮廓与灰格位置都匹配；A、B、D 的轮廓或灰格数量不符。"
+          }
+        ],
+        [
+          {
+            "text": "【答案】",
+            "style": "strong"
+          },
+          {
+            "text": "选 "
+          },
+          {
+            "text": "C",
+            "style": "highlight-green"
+          },
+          {
+            "text": "。"
+          }
+        ]
+      ]
+    },
+    {
+      "id": "tuxing-c6-p5-q09",
+      "type": "example-reveal",
+      "source": "【2025北京事业】",
+      "sourceBadgeVariant": "heading",
+      "title": "例9 过ABC · 讲义印95/笔记P83",
+      "isRealQuestion": true,
+      "wrongNotebookEligible": false,
+      "questionId": 9,
+      "stem": "左图为给定的多面体，将其沿过 A、B、C 三个顶点的平面切开后，正确的切面是：",
+      "answer": "A",
+      "answerVerified": true,
+      "answerSource": "answer-key",
+      "answerNote": "讲义参考答案 印104–105：第七节 空间类 截面图",
+      "showAnalysisToggle": true,
+      "defaultShowAnalysis": false,
+      "stemMedia": {
+        "src": "assets/f2bd403a28dcf10a2fadeab99de11b3121e59e87d803126062bc1ca4e0bbafa4.png",
+        "alt": "例9 过ABC · 讲义印95/笔记P83 题干图",
+        "maxWidth": "min(44rem, 100%)"
+      },
+      "options": [
+        {
+          "key": "A",
+          "media": {
+            "src": "assets/c8881e2ac4bc760901220eaa69911073659df64f6e58801146dfebd2d11bf673.png",
+            "alt": "例9 过ABC · 讲义印95/笔记P83 选项 A",
+            "maxWidth": "min(10rem, 100%)"
+          }
+        },
+        {
+          "key": "B",
+          "media": {
+            "src": "assets/c7f54a65e8fce6a45564bb98be228286f44d2957f0858f7dacccb147445906c7.png",
+            "alt": "例9 过ABC · 讲义印95/笔记P83 选项 B",
+            "maxWidth": "min(10rem, 100%)"
+          }
+        },
+        {
+          "key": "C",
+          "media": {
+            "src": "assets/31f101e3554b86e724a2377e4e72f8682f08a1a910031d3be3e7e8578576ab38.png",
+            "alt": "例9 过ABC · 讲义印95/笔记P83 选项 C",
+            "maxWidth": "min(10rem, 100%)"
+          }
+        },
+        {
+          "key": "D",
+          "media": {
+            "src": "assets/54817b6335cfb205f672668b2a811314661f737e4fb29b0435c7e2b13b5dfa10.png",
+            "alt": "例9 过ABC · 讲义印95/笔记P83 选项 D",
+            "maxWidth": "min(10rem, 100%)"
+          }
+        }
+      ],
+      "analysis": [
+        [
+          {
+            "text": "【识别入口】",
+            "style": "strong"
+          },
+          {
+            "text": "A 在顶部、B 在左侧、C 在右侧，三点确定一个斜切平面。"
+          }
+        ],
+        [
+          {
+            "text": "【连线】",
+            "style": "strong"
+          },
+          {
+            "text": "先连同一表面的两点，得到截面的一条边；再用第三点作平行线。"
+          }
+        ],
+        [
+          {
+            "text": "【形状】",
+            "style": "strong"
+          },
+          {
+            "text": "切面整体呈“上窄下宽”的梯形/箭头形，不会是纯三角形。"
+          }
+        ],
+        [
+          {
+            "text": "【对照选项】",
+            "style": "strong"
+          },
+          {
+            "text": "A 的外轮廓与三点位置一致；B、C、D 的顶角或底边比例不符。"
+          }
+        ],
+        [
+          {
+            "text": "【答案】",
+            "style": "strong"
+          },
+          {
+            "text": "选 "
+          },
+          {
+            "text": "A",
+            "style": "highlight-green"
+          },
+          {
+            "text": "。"
+          }
+        ]
+      ]
+    },
+    {
+      "id": "tuxing-c6-p5-q10",
+      "type": "example-reveal",
+      "source": "【2026国考】",
+      "sourceBadgeVariant": "heading",
+      "title": "例10 过PQR · 讲义印95/笔记P83",
+      "isRealQuestion": true,
+      "wrongNotebookEligible": false,
+      "questionId": 10,
+      "stem": "左边为给定的多面体，现用经 P、Q、R 三点的平面对其进行切割，切面为：",
+      "answer": "B",
+      "answerVerified": true,
+      "answerSource": "answer-key",
+      "answerNote": "讲义参考答案 印104–105：第七节 空间类 截面图",
+      "showAnalysisToggle": true,
+      "defaultShowAnalysis": false,
+      "stemMedia": {
+        "src": "assets/f783654bb24b63f36db003844e0e96e719bd50a478b10c0ef28c24acb95c410c.png",
+        "alt": "例10 过PQR · 讲义印95/笔记P83 题干图",
+        "maxWidth": "min(44rem, 100%)"
+      },
+      "options": [
+        {
+          "key": "A",
+          "media": {
+            "src": "assets/d2fc3ac23f77d4f720e42a71dd542c781bbe4187e47a6d3aab02abc2e3683437.png",
+            "alt": "例10 过PQR · 讲义印95/笔记P83 选项 A",
+            "maxWidth": "min(10rem, 100%)"
+          }
+        },
+        {
+          "key": "B",
+          "media": {
+            "src": "assets/e26dbde04d7887171139e0f9e36690b95ac5c87bb962ed86d314ccc491bfdf09.png",
+            "alt": "例10 过PQR · 讲义印95/笔记P83 选项 B",
+            "maxWidth": "min(10rem, 100%)"
+          }
+        },
+        {
+          "key": "C",
+          "media": {
+            "src": "assets/e23930a29b5964eb90b06cca0020b9259c39c5816ecd19f82b3ba605a0c48fe7.png",
+            "alt": "例10 过PQR · 讲义印95/笔记P83 选项 C",
+            "maxWidth": "min(10rem, 100%)"
+          }
+        },
+        {
+          "key": "D",
+          "media": {
+            "src": "assets/277c2eb092456612c0c3223e38f0a9806342e83525eac451b2de690497383861.png",
+            "alt": "例10 过PQR · 讲义印95/笔记P83 选项 D",
+            "maxWidth": "min(10rem, 100%)"
+          }
+        }
+      ],
+      "analysis": [
+        [
+          {
+            "text": "【识别入口】",
+            "style": "strong"
+          },
+          {
+            "text": "P、Q、R 三点分布在不同的面上，先判断它们是否共面。"
+          }
+        ],
+        [
+          {
+            "text": "【连线】",
+            "style": "strong"
+          },
+          {
+            "text": "连接同一平面内的两点，再用第三点作平行线，得到完整截面边界。"
+          }
+        ],
+        [
+          {
+            "text": "【形状】",
+            "style": "strong"
+          },
+          {
+            "text": "截面经过一个凸起的台阶，轮廓应为带直角的 L 形/阶梯形。"
+          }
+        ],
+        [
+          {
+            "text": "【对照选项】",
+            "style": "strong"
+          },
+          {
+            "text": "B 的阶梯轮廓与三点位置一致；A、C、D 缺少台阶或方向相反。"
+          }
+        ],
+        [
+          {
+            "text": "【答案】",
+            "style": "strong"
+          },
+          {
+            "text": "选 "
+          },
+          {
+            "text": "B",
+            "style": "highlight-green"
+          },
+          {
+            "text": "。"
+          }
+        ]
+      ]
+    },
+    {
+      "id": "tuxing-c6-p5-b15",
+      "type": "tip",
+      "variant": "summary",
+      "title": "本页总结",
+      "content": [
+        [
+          {
+            "text": "【三原则】",
+            "style": "strong"
+          },
+          {
+            "text": "一刀切、刀无限大、不能拐弯。"
+          }
+        ],
+        [
+          {
+            "text": "【常见截面】",
+            "style": "strong"
+          },
+          {
+            "text": "圆柱/圆锥/球/正方体各有固定的能与不能。"
+          }
+        ],
+        [
+          {
+            "text": "【三点截面】",
+            "style": "strong"
+          },
+          {
+            "text": "先连线，再作平行线。"
+          }
+        ]
+      ]
+    },
+    {
+      "id": "tuxing-c6-p5-b16",
+      "type": "cta-panel",
+      "title": "下一节",
+      "content": [
+        [
+          {
+            "text": "下一节继续保持同一套判断顺序：先定位关系，再验证规律，最后逐项排除。"
+          }
+        ]
+      ],
+      "actions": [
+        {
+          "label": "进入 6.6 立体拼合",
+          "targetPageId": "tuxing-c6-p6"
+        }
+      ]
+    }
+  ]
+}

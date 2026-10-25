@@ -1,0 +1,252 @@
+{
+  "id": "tuxing-c7-p1",
+  "nodeId": "tuxing-tuxing-c7-p1",
+  "title": "7.1 3+3 判定树全图与规律优先级",
+  "subtitle": "第七讲 · 3+3 判定树（讲义印106–107；笔记P117–129）",
+  "accessLevel": "free",
+  "accessible": true,
+  "intro": [
+    [
+      {
+        "text": "3+3 判定树只有一个入口问题：图形之间有没有一样的图案？"
+      }
+    ],
+    [
+      {
+        "text": "有一样的图案，走位置、样式、标记；没有一样的图案，走属性、数量、图形关系。属性里对称是“大哥”，曲直是“二哥”。"
+      }
+    ]
+  ],
+  "sectionNav": {
+    "title": "本页导航",
+    "items": [
+      {
+        "id": "tuxing-c7-p1-nav-1",
+        "label": "3+3 总图",
+        "targetBlockId": "tuxing-c7-p1-b2"
+      },
+      {
+        "id": "tuxing-c7-p1-nav-2",
+        "label": "判定树速查",
+        "targetBlockId": "tuxing-c7-p1-b4"
+      },
+      {
+        "id": "tuxing-c7-p1-nav-3",
+        "label": "规律优先级",
+        "targetBlockId": "tuxing-c7-p1-b5"
+      },
+      {
+        "id": "tuxing-c7-p1-nav-4",
+        "label": "笔记原图",
+        "targetBlockId": "tuxing-c7-p1-b6"
+      },
+      {
+        "id": "tuxing-c7-p1-nav-5",
+        "label": "本页总结",
+        "targetBlockId": "tuxing-c7-p1-b8"
+      }
+    ]
+  },
+  "blocks": [
+    {
+      "id": "tuxing-c7-p1-b1",
+      "type": "section-heading",
+      "title": "一、3+3 判定树",
+      "subtitle": "先问“有没有一样的图案”"
+    },
+    {
+      "id": "tuxing-c7-p1-b2",
+      "type": "media",
+      "title": "讲义印106：3+3 思维导图串讲（带例题）",
+      "src": "assets/4af48d849ddb5608d8443f0e27efa3b3e97b951003b5292decbd0139029816f0.png",
+      "alt": "讲义印106：3+3 思维导图串讲",
+      "maxWidth": "min(44rem, 100%)",
+      "caption": "讲义印106：3+3 总图 + 每组对应的例题，先看分支再看题。"
+    },
+    {
+      "id": "tuxing-c7-p1-b3",
+      "type": "media",
+      "title": "讲义印107：3+3 思维导图（纯图）",
+      "src": "assets/3855b871569ae4e44514b2bc705a6c6503461bc60e9478dd34ed27b2365ecded.png",
+      "alt": "讲义印107：3+3 思维导图",
+      "maxWidth": "min(44rem, 100%)",
+      "caption": "讲义印107：去掉例题后的纯判定树，考前只看这一张。"
+    },
+    {
+      "id": "tuxing-c7-p1-b4",
+      "type": "table",
+      "title": "3+3 判定树速查",
+      "columns": [
+        "入口",
+        "一级分支",
+        "二级细化"
+      ],
+      "rows": [
+        [
+          "有一样的图案",
+          "位置",
+          "平移、旋转/翻转、相邻比较"
+        ],
+        [
+          "有一样的图案",
+          "样式（运算）",
+          "加减同异、黑白运算"
+        ],
+        [
+          "有一样的图案",
+          "标记",
+          "点、线、角、面、多个标记"
+        ],
+        [
+          "没有一样的图案",
+          "属性",
+          "对称性、曲直性、开闭性"
+        ],
+        [
+          "没有一样的图案",
+          "数量",
+          "面、笔画、点、线、元素、直角"
+        ],
+        [
+          "没有一样的图案",
+          "图形关系",
+          "相离、包含、相交、共同图案、外框"
+        ]
+      ]
+    },
+    {
+      "id": "tuxing-c7-p1-b5",
+      "type": "key-point",
+      "title": "规律优先级",
+      "revealVariant": "list",
+      "points": [
+        {
+          "content": [
+            {
+              "text": "【先属性后数量】",
+              "style": "strong"
+            },
+            {
+              "text": "没有相同图案时，先看属性，再看数量。"
+            }
+          ]
+        },
+        {
+          "content": [
+            {
+              "text": "【对称是大哥】",
+              "style": "strong"
+            },
+            {
+              "text": "属性中对称性优先级最高。"
+            }
+          ]
+        },
+        {
+          "content": [
+            {
+              "text": "【曲直是二哥】",
+              "style": "strong"
+            },
+            {
+              "text": "对称无规律时，再看曲直性/开闭性。"
+            }
+          ]
+        },
+        {
+          "content": [
+            {
+              "text": "【数量有特征】",
+              "style": "strong"
+            },
+            {
+              "text": "图形有明显数量特征（面、笔画、点、线）时，直接定位数量。"
+            }
+          ]
+        },
+        {
+          "content": [
+            {
+              "text": "【极端构图】",
+              "style": "strong"
+            },
+            {
+              "text": "特别简单或特别复杂时，优先考虑图形关系。"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tuxing-c7-p1-b6",
+      "type": "media",
+      "title": "笔记P117：3+3 思维导图（宏观版）",
+      "src": "assets/b8076701cd893b31f671ebe5f3f9624a903c274b05ce580e622bf47539ac0791.png",
+      "alt": "笔记P117：3+3 思维导图宏观版",
+      "maxWidth": "min(44rem, 100%)",
+      "caption": "笔记P117：3+3 宏观版；笔记P117–129 为判定树展开，考前按分支逐页过。"
+    },
+    {
+      "id": "tuxing-c7-p1-b7",
+      "type": "media",
+      "title": "笔记P129：3+3 导图末页",
+      "src": "assets/121cafd9cd256bdd45aa3b94c29f83f21908656896e6499edc72e0dc8653f599.png",
+      "alt": "笔记P129：3+3 导图末页",
+      "maxWidth": "min(44rem, 100%)",
+      "caption": "笔记P129：判定树末页，用来检查自己是否漏掉分支。"
+    },
+    {
+      "id": "tuxing-c7-p1-b8",
+      "type": "tip",
+      "variant": "summary",
+      "title": "本页总结",
+      "content": [
+        [
+          {
+            "text": "【入口】",
+            "style": "strong"
+          },
+          {
+            "text": "有没有一样的图案。"
+          }
+        ],
+        [
+          {
+            "text": "【有一样】",
+            "style": "strong"
+          },
+          {
+            "text": "位置 → 样式 → 标记。"
+          }
+        ],
+        [
+          {
+            "text": "【没一样】",
+            "style": "strong"
+          },
+          {
+            "text": "属性 → 数量 → 图形关系；对称大哥、曲直二哥。"
+          }
+        ]
+      ]
+    },
+    {
+      "id": "tuxing-c7-p1-b9",
+      "type": "cta-panel",
+      "title": "下一节",
+      "content": [
+        [
+          {
+            "text": "下一节继续保持同一套判断顺序：先定位关系，再验证规律，最后逐项排除。"
+          }
+        ]
+      ],
+      "actions": [
+        {
+          "label": "进入 7.2 高频易错与考场策略",
+          "targetPageId": "tuxing-c7-p2"
+        }
+      ]
+    }
+  ]
+}

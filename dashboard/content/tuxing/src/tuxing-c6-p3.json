@@ -1,0 +1,801 @@
+{
+  "id": "tuxing-c6-p3",
+  "nodeId": "tuxing-tuxing-c6-p3",
+  "title": "6.3 四面体与多面体",
+  "subtitle": "第六讲 · 6.3 四面体与多面体（讲义印84–87；笔记P72–73）",
+  "accessLevel": "free",
+  "accessible": true,
+  "intro": [
+    [
+      {
+        "text": "四面体只有四个面，答题顺序固定：有唯一边/点先用箭头法；没有唯一特征再用公共边。"
+      }
+    ],
+    [
+      {
+        "text": "多面体的面数更多，先对比选项找差异，再用“公共边长度相等”排除。"
+      }
+    ]
+  ],
+  "sectionNav": {
+    "title": "本页导航",
+    "items": [
+      {
+        "id": "tuxing-c6-p3-nav-1",
+        "label": "四面体：箭头法",
+        "targetBlockId": "tuxing-c6-p3-b2"
+      },
+      {
+        "id": "tuxing-c6-p3-nav-2",
+        "label": "四面体：公共边",
+        "targetBlockId": "tuxing-c6-p3-b3"
+      },
+      {
+        "id": "tuxing-c6-p3-nav-3",
+        "label": "多面体：公共边长度",
+        "targetBlockId": "tuxing-c6-p3-b5"
+      },
+      {
+        "id": "tuxing-c6-p3-nav-4",
+        "label": "例1",
+        "targetBlockId": "tuxing-c6-p3-q01"
+      },
+      {
+        "id": "tuxing-c6-p3-nav-5",
+        "label": "本页总结",
+        "targetBlockId": "tuxing-c6-p3-b8"
+      }
+    ]
+  },
+  "blocks": [
+    {
+      "id": "tuxing-c6-p3-b1",
+      "type": "section-heading",
+      "title": "一、四面体",
+      "subtitle": "四个面，先箭头，后公共边"
+    },
+    {
+      "id": "tuxing-c6-p3-b2",
+      "type": "key-point",
+      "title": "四面体箭头法",
+      "revealVariant": "list",
+      "points": [
+        {
+          "content": [
+            {
+              "text": "【找唯一】",
+              "style": "strong"
+            },
+            {
+              "text": "结合选项，找一个唯一面的唯一顶点或唯一一条边。"
+            }
+          ]
+        },
+        {
+          "content": [
+            {
+              "text": "【定方向】",
+              "style": "strong"
+            },
+            {
+              "text": "以唯一顶点/边为参照画箭头，题干与选项的作图标准一致。"
+            }
+          ]
+        },
+        {
+          "content": [
+            {
+              "text": "【区分周边】",
+              "style": "strong"
+            },
+            {
+              "text": "箭头指向的面、箭头左侧/右侧的面要分别核对。"
+            }
+          ]
+        },
+        {
+          "content": [
+            {
+              "text": "【自身左右】",
+              "style": "strong"
+            },
+            {
+              "text": "图案自身有方向时，先区分面内左右，再看相邻面。"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tuxing-c6-p3-b3",
+      "type": "key-point",
+      "title": "四面体公共边",
+      "revealVariant": "list",
+      "points": [
+        {
+          "content": [
+            {
+              "text": "【一条直线】",
+              "style": "strong"
+            },
+            {
+              "text": "展开图中构成一条直线的两条边，折合后是同一条公共边。"
+            }
+          ]
+        },
+        {
+          "content": [
+            {
+              "text": "【平行四边形】",
+              "style": "strong"
+            },
+            {
+              "text": "平行四边形两端的两条边，折合后也是同一条边。"
+            }
+          ]
+        },
+        {
+          "content": [
+            {
+              "text": "【用法】",
+              "style": "strong"
+            },
+            {
+              "text": "没有唯一顶点/边时，用公共边两侧图案对齐。"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tuxing-c6-p3-b4",
+      "type": "section-heading",
+      "title": "二、多面体",
+      "subtitle": "对比选项找差异，公共边长度相等"
+    },
+    {
+      "id": "tuxing-c6-p3-b5",
+      "type": "key-point",
+      "title": "多面体：公共边长度",
+      "revealVariant": "list",
+      "points": [
+        {
+          "content": [
+            {
+              "text": "【先比选项】",
+              "style": "strong"
+            },
+            {
+              "text": "多面体展开图差异小，先找选项之间不同的那条边/那个面。"
+            }
+          ]
+        },
+        {
+          "content": [
+            {
+              "text": "【长度相等】",
+              "style": "strong"
+            },
+            {
+              "text": "折合在一起的公共边长度必须相等，长度不等直接排除。"
+            }
+          ]
+        },
+        {
+          "content": [
+            {
+              "text": "【面形匹配】",
+              "style": "strong"
+            },
+            {
+              "text": "三角形、四边形、五边形的边数要与立体图对应。"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tuxing-c6-p3-q01",
+      "type": "example-reveal",
+      "source": "【2024联考事业】",
+      "sourceBadgeVariant": "heading",
+      "title": "例1 四面体：箭头法 · 讲义印85/笔记P72",
+      "isRealQuestion": true,
+      "wrongNotebookEligible": false,
+      "questionId": 1,
+      "stem": "左边给定的是纸盒的外表面展开图，右边哪一项能由它折叠而成？",
+      "answer": "A",
+      "answerVerified": true,
+      "answerSource": "answer-key",
+      "answerNote": "讲义参考答案 印104–105：第七节 空间类 四面体",
+      "showAnalysisToggle": true,
+      "defaultShowAnalysis": false,
+      "stemMedia": {
+        "src": "assets/248e813f97791d148f138f5ce73e333ced26aa194c9e888bc5fc0297327f948c.png",
+        "alt": "例1 四面体：箭头法 · 讲义印85/笔记P72 题干图",
+        "maxWidth": "min(44rem, 100%)"
+      },
+      "options": [
+        {
+          "key": "A",
+          "media": {
+            "src": "assets/c412b92ec88af6e78cc8de44137bd525f4c3096c63d2d55fde10f736a5d0346a.png",
+            "alt": "例1 四面体：箭头法 · 讲义印85/笔记P72 选项 A",
+            "maxWidth": "min(10rem, 100%)"
+          }
+        },
+        {
+          "key": "B",
+          "media": {
+            "src": "assets/4824bb64a9335c2cc3c0bb387fae7945e90d3e2739cda1b9b47028c1695692aa.png",
+            "alt": "例1 四面体：箭头法 · 讲义印85/笔记P72 选项 B",
+            "maxWidth": "min(10rem, 100%)"
+          }
+        },
+        {
+          "key": "C",
+          "media": {
+            "src": "assets/7c68944a31abbdb637a423f70d4196faa3e522a0be550c675d2042a90b2437dc.png",
+            "alt": "例1 四面体：箭头法 · 讲义印85/笔记P72 选项 C",
+            "maxWidth": "min(10rem, 100%)"
+          }
+        },
+        {
+          "key": "D",
+          "media": {
+            "src": "assets/e613399950ba9fa04c587f9fd7f9adbaabe84af4a7ce33794d2b70dacda2c366.png",
+            "alt": "例1 四面体：箭头法 · 讲义印85/笔记P72 选项 D",
+            "maxWidth": "min(10rem, 100%)"
+          }
+        }
+      ],
+      "analysis": [
+        [
+          {
+            "text": "【识别入口】",
+            "style": "strong"
+          },
+          {
+            "text": "展开图四个面都有线条，先找唯一面/唯一顶点。"
+          }
+        ],
+        [
+          {
+            "text": "【箭头法】",
+            "style": "strong"
+          },
+          {
+            "text": "以带竖线的面为箭头，确定箭头指向的面和左右相邻面。"
+          }
+        ],
+        [
+          {
+            "text": "【对照选项】",
+            "style": "strong"
+          },
+          {
+            "text": "A 折起后三个可见面的方向与箭头一致；B、C、D 至少有一面左右相反。"
+          }
+        ],
+        [
+          {
+            "text": "【提示】",
+            "style": "strong"
+          },
+          {
+            "text": "四面体没有“上下”只有“周边”，箭头方向一定要统一。"
+          }
+        ],
+        [
+          {
+            "text": "【答案】",
+            "style": "strong"
+          },
+          {
+            "text": "选 "
+          },
+          {
+            "text": "A",
+            "style": "highlight-green"
+          },
+          {
+            "text": "。"
+          }
+        ]
+      ]
+    },
+    {
+      "id": "tuxing-c6-p3-q02",
+      "type": "example-reveal",
+      "source": "【2023江苏】",
+      "sourceBadgeVariant": "heading",
+      "title": "例2 四面体：箭头法+自身左右 · 讲义印85/笔记P72",
+      "isRealQuestion": true,
+      "wrongNotebookEligible": false,
+      "questionId": 2,
+      "stem": "左边给定的是纸盒的外表面，右边哪一项可能是它的外表面展开图？",
+      "answer": "C",
+      "answerVerified": true,
+      "answerSource": "answer-key",
+      "answerNote": "讲义参考答案 印104–105：第七节 空间类 四面体",
+      "showAnalysisToggle": true,
+      "defaultShowAnalysis": false,
+      "stemMedia": {
+        "src": "assets/fd2f8f71944feb1f76169a518aeae1c2fc3c29ae8e022c10f2c79713f529c6ff.png",
+        "alt": "例2 四面体：箭头法+自身左右 · 讲义印85/笔记P72 题干图",
+        "maxWidth": "min(44rem, 100%)"
+      },
+      "options": [
+        {
+          "key": "A",
+          "media": {
+            "src": "assets/c92932118563a1a92a5e4fb02851dd39bf0e46148199ee4481b7fdfa5bf547c3.png",
+            "alt": "例2 四面体：箭头法+自身左右 · 讲义印85/笔记P72 选项 A",
+            "maxWidth": "min(10rem, 100%)"
+          }
+        },
+        {
+          "key": "B",
+          "media": {
+            "src": "assets/79e5a00f9d3c0c1f9fc3e48f96ff6b669211588f9ebc8e6842e25fbf95980b2b.png",
+            "alt": "例2 四面体：箭头法+自身左右 · 讲义印85/笔记P72 选项 B",
+            "maxWidth": "min(10rem, 100%)"
+          }
+        },
+        {
+          "key": "C",
+          "media": {
+            "src": "assets/226733b4b37cada0e3685ef6e5f770e7433eceff4e0af3fcb92d57b4274ccb12.png",
+            "alt": "例2 四面体：箭头法+自身左右 · 讲义印85/笔记P72 选项 C",
+            "maxWidth": "min(10rem, 100%)"
+          }
+        },
+        {
+          "key": "D",
+          "media": {
+            "src": "assets/45912775dc31b30729868bf2ed9add56ad48ee21fa44042311f7c0998cb25754.png",
+            "alt": "例2 四面体：箭头法+自身左右 · 讲义印85/笔记P72 选项 D",
+            "maxWidth": "min(10rem, 100%)"
+          }
+        }
+      ],
+      "analysis": [
+        [
+          {
+            "text": "【识别入口】",
+            "style": "strong"
+          },
+          {
+            "text": "立体图三个可见面都有图案，图案自身带左右方向。"
+          }
+        ],
+        [
+          {
+            "text": "【自身左右】",
+            "style": "strong"
+          },
+          {
+            "text": "先看每个面内图案的左右，再把三个面的左右关系搬到展开图。"
+          }
+        ],
+        [
+          {
+            "text": "【箭头法】",
+            "style": "strong"
+          },
+          {
+            "text": "以顶部唯一顶点画箭头，检查箭头下方与左右两侧的图案。"
+          }
+        ],
+        [
+          {
+            "text": "【对照选项】",
+            "style": "strong"
+          },
+          {
+            "text": "C 的图案方向与立体图一致；A、B、D 都有一面图案翻面。"
+          }
+        ],
+        [
+          {
+            "text": "【答案】",
+            "style": "strong"
+          },
+          {
+            "text": "选 "
+          },
+          {
+            "text": "C",
+            "style": "highlight-green"
+          },
+          {
+            "text": "。"
+          }
+        ]
+      ]
+    },
+    {
+      "id": "tuxing-c6-p3-q03",
+      "type": "example-reveal",
+      "source": "【2022江苏】",
+      "sourceBadgeVariant": "heading",
+      "title": "例3 四面体：公共边 · 讲义印86/笔记P73",
+      "isRealQuestion": true,
+      "wrongNotebookEligible": false,
+      "questionId": 3,
+      "stem": "左边给定的是纸盒的外表面，右边哪一项可能是它的外表面展开图？",
+      "answer": "B",
+      "answerVerified": true,
+      "answerSource": "answer-key",
+      "answerNote": "讲义参考答案 印104–105：第七节 空间类 四面体",
+      "showAnalysisToggle": true,
+      "defaultShowAnalysis": false,
+      "stemMedia": {
+        "src": "assets/e48d3f7290006ec01d953ce79b1ed92031bdd487cddc5a81f6566ac643333968.png",
+        "alt": "例3 四面体：公共边 · 讲义印86/笔记P73 题干图",
+        "maxWidth": "min(44rem, 100%)"
+      },
+      "options": [
+        {
+          "key": "A",
+          "media": {
+            "src": "assets/400d432327cbed7a160cee5432aec3651c607cce1d0bd9bf1d935097ceef9642.png",
+            "alt": "例3 四面体：公共边 · 讲义印86/笔记P73 选项 A",
+            "maxWidth": "min(10rem, 100%)"
+          }
+        },
+        {
+          "key": "B",
+          "media": {
+            "src": "assets/9581d565803b44308daf540bf92e881995e40a20ae9b06d15cc4646585943320.png",
+            "alt": "例3 四面体：公共边 · 讲义印86/笔记P73 选项 B",
+            "maxWidth": "min(10rem, 100%)"
+          }
+        },
+        {
+          "key": "C",
+          "media": {
+            "src": "assets/b6bafea5d4f8aaecef5bb6b50575c217baa77abf0e532c7f030c5628ef7a67b1.png",
+            "alt": "例3 四面体：公共边 · 讲义印86/笔记P73 选项 C",
+            "maxWidth": "min(10rem, 100%)"
+          }
+        },
+        {
+          "key": "D",
+          "media": {
+            "src": "assets/cafcfdf52c624192f703571d597d32ab30c3a5e459d304a1f960b813a8e8fa2b.png",
+            "alt": "例3 四面体：公共边 · 讲义印86/笔记P73 选项 D",
+            "maxWidth": "min(10rem, 100%)"
+          }
+        }
+      ],
+      "analysis": [
+        [
+          {
+            "text": "【识别入口】",
+            "style": "strong"
+          },
+          {
+            "text": "立体图没有明显唯一顶点，改用公共边。"
+          }
+        ],
+        [
+          {
+            "text": "【公共边】",
+            "style": "strong"
+          },
+          {
+            "text": "展开图中构成一条直线的两条边折合后重合，检查两侧图案是否连续。"
+          }
+        ],
+        [
+          {
+            "text": "【对照选项】",
+            "style": "strong"
+          },
+          {
+            "text": "B 的公共边两侧图案完全衔接；A、C、D 在公共边处出现断点或错位。"
+          }
+        ],
+        [
+          {
+            "text": "【提示】",
+            "style": "strong"
+          },
+          {
+            "text": "四面体的公共边常藏在“直线”和“平行四边形两端”。"
+          }
+        ],
+        [
+          {
+            "text": "【答案】",
+            "style": "strong"
+          },
+          {
+            "text": "选 "
+          },
+          {
+            "text": "B",
+            "style": "highlight-green"
+          },
+          {
+            "text": "。"
+          }
+        ]
+      ]
+    },
+    {
+      "id": "tuxing-c6-p3-q04",
+      "type": "example-reveal",
+      "source": "【2021山东】",
+      "sourceBadgeVariant": "heading",
+      "title": "例1 多面体：公共边长度 · 讲义印86/笔记P73",
+      "isRealQuestion": true,
+      "wrongNotebookEligible": false,
+      "questionId": 1,
+      "stem": "左边给定的是纸盒的外表面，右边哪一项可能是它的外表面展开图？",
+      "answer": "C",
+      "answerVerified": true,
+      "answerSource": "answer-key",
+      "answerNote": "讲义参考答案 印104–105：第七节 空间类 多面体",
+      "showAnalysisToggle": true,
+      "defaultShowAnalysis": false,
+      "stemMedia": {
+        "src": "assets/604da38b495576fdbce214c45436e6254a8cd42949b7f7afc5c29e7bf49c926d.png",
+        "alt": "例1 多面体：公共边长度 · 讲义印86/笔记P73 题干图",
+        "maxWidth": "min(44rem, 100%)"
+      },
+      "options": [
+        {
+          "key": "A",
+          "media": {
+            "src": "assets/1266e778e9df66ab5fd84fd5ac0e79fd61d798754fbc91947dae212e46eba100.png",
+            "alt": "例1 多面体：公共边长度 · 讲义印86/笔记P73 选项 A",
+            "maxWidth": "min(10rem, 100%)"
+          }
+        },
+        {
+          "key": "B",
+          "media": {
+            "src": "assets/99cf926c3b833abc8a2cfe3c0ef98bbb28890907258886422db81b4f169621ea.png",
+            "alt": "例1 多面体：公共边长度 · 讲义印86/笔记P73 选项 B",
+            "maxWidth": "min(10rem, 100%)"
+          }
+        },
+        {
+          "key": "C",
+          "media": {
+            "src": "assets/7c8924a731b9a975c131dcd99c43ddd7566e3f21039b24bd4166ee1483541b80.png",
+            "alt": "例1 多面体：公共边长度 · 讲义印86/笔记P73 选项 C",
+            "maxWidth": "min(10rem, 100%)"
+          }
+        },
+        {
+          "key": "D",
+          "media": {
+            "src": "assets/c5b4e029a7377f814cb71732e52fb19755366d42fa65bf4e3bcebbedf24c1698.png",
+            "alt": "例1 多面体：公共边长度 · 讲义印86/笔记P73 选项 D",
+            "maxWidth": "min(10rem, 100%)"
+          }
+        }
+      ],
+      "analysis": [
+        [
+          {
+            "text": "【识别入口】",
+            "style": "strong"
+          },
+          {
+            "text": "多面体面数多，先对比四个选项，找它们不同的边。"
+          }
+        ],
+        [
+          {
+            "text": "【长度相等】",
+            "style": "strong"
+          },
+          {
+            "text": "折合在一起的公共边长度必须相等；把短边接到长边上直接排除。"
+          }
+        ],
+        [
+          {
+            "text": "【面形】",
+            "style": "strong"
+          },
+          {
+            "text": "每个面的边数要与立体图对应，三角形不能配四边形。"
+          }
+        ],
+        [
+          {
+            "text": "【对照选项】",
+            "style": "strong"
+          },
+          {
+            "text": "C 的所有公共边长度与面形都匹配；A、B、D 至少有一条边长度不符。"
+          }
+        ],
+        [
+          {
+            "text": "【答案】",
+            "style": "strong"
+          },
+          {
+            "text": "选 "
+          },
+          {
+            "text": "C",
+            "style": "highlight-green"
+          },
+          {
+            "text": "。"
+          }
+        ]
+      ]
+    },
+    {
+      "id": "tuxing-c6-p3-q05",
+      "type": "example-reveal",
+      "source": "【2022山东】",
+      "sourceBadgeVariant": "heading",
+      "title": "例2 多面体：公共边长度 · 讲义印87/笔记P73",
+      "isRealQuestion": true,
+      "wrongNotebookEligible": false,
+      "questionId": 2,
+      "stem": "左边给定的是纸盒的外表面，右边哪一项可能是它的外表面展开图？",
+      "answer": "B",
+      "answerVerified": true,
+      "answerSource": "answer-key",
+      "answerNote": "讲义参考答案 印104–105：第七节 空间类 多面体",
+      "showAnalysisToggle": true,
+      "defaultShowAnalysis": false,
+      "stemMedia": {
+        "src": "assets/316acaa56f9572f2dae50a161518ee1b6f15c3adda384c4569ef7a5d643ece71.png",
+        "alt": "例2 多面体：公共边长度 · 讲义印87/笔记P73 题干图",
+        "maxWidth": "min(44rem, 100%)"
+      },
+      "options": [
+        {
+          "key": "A",
+          "media": {
+            "src": "assets/62340fb29de4681b7bdf770efa7c504781aaf172200c53d7c3b0d59d4ad7915a.png",
+            "alt": "例2 多面体：公共边长度 · 讲义印87/笔记P73 选项 A",
+            "maxWidth": "min(10rem, 100%)"
+          }
+        },
+        {
+          "key": "B",
+          "media": {
+            "src": "assets/49ccfd9766a406888ee7158717ae32fd2e83c63cacd3d7a40e36b9985e93f17d.png",
+            "alt": "例2 多面体：公共边长度 · 讲义印87/笔记P73 选项 B",
+            "maxWidth": "min(10rem, 100%)"
+          }
+        },
+        {
+          "key": "C",
+          "media": {
+            "src": "assets/889cb66692e8f7c19b4151db90dfbe51ac0209419deb9c71a0ac247f1a7a50e1.png",
+            "alt": "例2 多面体：公共边长度 · 讲义印87/笔记P73 选项 C",
+            "maxWidth": "min(10rem, 100%)"
+          }
+        },
+        {
+          "key": "D",
+          "media": {
+            "src": "assets/cbf6b1db451648398e34d27ace5761d61d116978f28f07872ae5bbcca058a1e8.png",
+            "alt": "例2 多面体：公共边长度 · 讲义印87/笔记P73 选项 D",
+            "maxWidth": "min(10rem, 100%)"
+          }
+        }
+      ],
+      "analysis": [
+        [
+          {
+            "text": "【识别入口】",
+            "style": "strong"
+          },
+          {
+            "text": "四个选项都是同一多面体的展开图，差异在斜边和短边的拼接。"
+          }
+        ],
+        [
+          {
+            "text": "【公共边】",
+            "style": "strong"
+          },
+          {
+            "text": "先找最长边/最短边，再检查它们折合后是否与立体图对应。"
+          }
+        ],
+        [
+          {
+            "text": "【排除】",
+            "style": "strong"
+          },
+          {
+            "text": "A、C、D 都把不同长度的边拼在一起，折起后会出现缺口。"
+          }
+        ],
+        [
+          {
+            "text": "【对照选项】",
+            "style": "strong"
+          },
+          {
+            "text": "B 的每条公共边长度相等，面形也能对应。"
+          }
+        ],
+        [
+          {
+            "text": "【答案】",
+            "style": "strong"
+          },
+          {
+            "text": "选 "
+          },
+          {
+            "text": "B",
+            "style": "highlight-green"
+          },
+          {
+            "text": "。"
+          }
+        ]
+      ]
+    },
+    {
+      "id": "tuxing-c6-p3-b8",
+      "type": "tip",
+      "variant": "summary",
+      "title": "本页总结",
+      "content": [
+        [
+          {
+            "text": "【四面体】",
+            "style": "strong"
+          },
+          {
+            "text": "有唯一先箭头，无唯一用公共边。"
+          }
+        ],
+        [
+          {
+            "text": "【多面体】",
+            "style": "strong"
+          },
+          {
+            "text": "先比选项差异，再用公共边长度相等排除。"
+          }
+        ],
+        [
+          {
+            "text": "【共同点】",
+            "style": "strong"
+          },
+          {
+            "text": "折合前后相邻关系不变。"
+          }
+        ]
+      ]
+    },
+    {
+      "id": "tuxing-c6-p3-b9",
+      "type": "cta-panel",
+      "title": "下一节",
+      "content": [
+        [
+          {
+            "text": "下一节继续保持同一套判断顺序：先定位关系，再验证规律，最后逐项排除。"
+          }
+        ]
+      ],
+      "actions": [
+        {
+          "label": "进入 6.4 三视图",
+          "targetPageId": "tuxing-c6-p4"
+        }
+      ]
+    }
+  ]
+}

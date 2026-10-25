@@ -1,0 +1,778 @@
+{
+  "id": "tuxing-c5-p2",
+  "nodeId": "tuxing-tuxing-c5-p2",
+  "title": "5.2 图形关系：共同图案与外框",
+  "subtitle": "第五讲 · 5.2 共同图案与外框（讲义印74–76；笔记P61–62）",
+  "accessLevel": "free",
+  "accessible": true,
+  "intro": [
+    [
+      {
+        "text": "当图形变得复杂，先找“每幅图都出现的那一个小图形”，再看它与复杂图形的位置关系。"
+      }
+    ],
+    [
+      {
+        "text": "新趋势是“与外框的关系”：小图形是局部出头，还是全部藏在框里面；外框可能看得见，也可能要自己补出来。"
+      }
+    ]
+  ],
+  "sectionNav": {
+    "title": "本页导航",
+    "items": [
+      {
+        "id": "tuxing-c5-p2-nav-1",
+        "label": "共同图案+复杂图案",
+        "targetBlockId": "tuxing-c5-p2-b2"
+      },
+      {
+        "id": "tuxing-c5-p2-nav-2",
+        "label": "局部出头 vs 全部里面",
+        "targetBlockId": "tuxing-c5-p2-b3"
+      },
+      {
+        "id": "tuxing-c5-p2-nav-3",
+        "label": "例6",
+        "targetBlockId": "tuxing-c5-p2-q01"
+      },
+      {
+        "id": "tuxing-c5-p2-nav-4",
+        "label": "例9",
+        "targetBlockId": "tuxing-c5-p2-q04"
+      },
+      {
+        "id": "tuxing-c5-p2-nav-5",
+        "label": "图形关系导图",
+        "targetBlockId": "tuxing-c5-p2-b8"
+      }
+    ]
+  },
+  "blocks": [
+    {
+      "id": "tuxing-c5-p2-b1",
+      "type": "section-heading",
+      "title": "二、复杂图形：找共同图案，再看位置",
+      "subtitle": "共同图案 + 复杂图案 → 两者之间的位置关系"
+    },
+    {
+      "id": "tuxing-c5-p2-b2",
+      "type": "key-point",
+      "title": "共同图案 + 复杂图案",
+      "revealVariant": "list",
+      "points": [
+        {
+          "content": [
+            {
+              "text": "【先找共同】",
+              "style": "strong"
+            },
+            {
+              "text": "六幅图里反复出现的小图形（圆、三角、方块）就是共同图案。"
+            }
+          ]
+        },
+        {
+          "content": [
+            {
+              "text": "【再看位置】",
+              "style": "strong"
+            },
+            {
+              "text": "共同图案是在复杂图形内部、压在外框上，还是局部伸出外框。"
+            }
+          ]
+        },
+        {
+          "content": [
+            {
+              "text": "【外框】",
+              "style": "strong"
+            },
+            {
+              "text": "外框可能直接画出，也可能要靠图形边界补出来（“看不见的外框”）。"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tuxing-c5-p2-b3",
+      "type": "compare",
+      "title": "两种新趋势",
+      "leftTitle": "局部出头",
+      "rightTitle": "全部里面",
+      "keyPointRevealVariant": "list",
+      "leftPoints": [
+        {
+          "content": [
+            {
+              "text": "共同图案有一部分越过外框边界。"
+            }
+          ]
+        },
+        {
+          "content": [
+            {
+              "text": "常与“与外框相交”一起考。"
+            }
+          ]
+        }
+      ],
+      "rightPoints": [
+        {
+          "content": [
+            {
+              "text": "共同图案完整地落在复杂图形内部。"
+            }
+          ]
+        },
+        {
+          "content": [
+            {
+              "text": "常与“包含”一起考。"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tuxing-c5-p2-b4",
+      "type": "table",
+      "title": "外框速查",
+      "columns": [
+        "外框",
+        "判断方法",
+        "常见考法"
+      ],
+      "rows": [
+        [
+          "看得见",
+          "图形外侧有明显方框/圆框",
+          "共同图案是否压线、出头"
+        ],
+        [
+          "看不见",
+          "由黑白块或线条补出正方形",
+          "黑块是否顶到外框"
+        ],
+        [
+          "无外框",
+          "复杂图形自身充当边界",
+          "共同图案在内/在外"
+        ]
+      ]
+    },
+    {
+      "id": "tuxing-c5-p2-q01",
+      "type": "example-reveal",
+      "source": "【2020安徽】",
+      "sourceBadgeVariant": "heading",
+      "title": "例6 相交面：形状 · 讲义印74/笔记P60",
+      "isRealQuestion": true,
+      "wrongNotebookEligible": false,
+      "questionId": 6,
+      "stem": "从所给的四个选项中，选择最合适的一个填入问号处，使之呈现一定的规律性：",
+      "answer": "D",
+      "answerVerified": true,
+      "answerSource": "answer-key",
+      "answerNote": "讲义参考答案 印104–105：第六节 图形关系 图形关系",
+      "showAnalysisToggle": true,
+      "defaultShowAnalysis": false,
+      "stemMedia": {
+        "src": "assets/16c925cb759a3f8a496e7f81ed20730cf3d47fa0c51845907b5c8970d48b2f7b.png",
+        "alt": "例6 相交面：形状 · 讲义印74/笔记P60 题干图",
+        "maxWidth": "min(44rem, 100%)"
+      },
+      "options": [
+        {
+          "key": "A",
+          "media": {
+            "src": "assets/4673f1ddf09c8df9c712ddb6bf55580865ad1d098bf10e0af59bf857f6da41a3.png",
+            "alt": "例6 相交面：形状 · 讲义印74/笔记P60 选项 A",
+            "maxWidth": "min(10rem, 100%)"
+          }
+        },
+        {
+          "key": "B",
+          "media": {
+            "src": "assets/ef94ac9bee92b081cdce6952b448d36d37a5e7d4c38b738cdf89987f7bf376a8.png",
+            "alt": "例6 相交面：形状 · 讲义印74/笔记P60 选项 B",
+            "maxWidth": "min(10rem, 100%)"
+          }
+        },
+        {
+          "key": "C",
+          "media": {
+            "src": "assets/caada3c7bd7263d9cf90636e73c68bfb33593a21e0c13cd2d175af2775e9ec26.png",
+            "alt": "例6 相交面：形状 · 讲义印74/笔记P60 选项 C",
+            "maxWidth": "min(10rem, 100%)"
+          }
+        },
+        {
+          "key": "D",
+          "media": {
+            "src": "assets/d91e7afae09a9add13c81bc097a07451b9ce9f323c1dd28068c6fa272b9e6935.png",
+            "alt": "例6 相交面：形状 · 讲义印74/笔记P60 选项 D",
+            "maxWidth": "min(10rem, 100%)"
+          }
+        }
+      ],
+      "analysis": [
+        [
+          {
+            "text": "【识别入口】",
+            "style": "strong"
+          },
+          {
+            "text": "前一组由三角形组合，后一组由四边形组合，先看两组的对应关系。"
+          }
+        ],
+        [
+          {
+            "text": "【规律】",
+            "style": "strong"
+          },
+          {
+            "text": "图1对应图4，图2对应图5，图3对应图6；图3是两个三角形叠成的六角星，四边形版就是两个正方形叠成的八角星。"
+          }
+        ],
+        [
+          {
+            "text": "【对照选项】",
+            "style": "strong"
+          },
+          {
+            "text": "D 是两个正方形旋转叠成的八角星，与图3的构成方式完全对应。"
+          }
+        ],
+        [
+          {
+            "text": "【排除】",
+            "style": "strong"
+          },
+          {
+            "text": "A、B 只是两个三角形并排/上下相接，C 是四边形重叠但没有形成星形。"
+          }
+        ],
+        [
+          {
+            "text": "【答案】",
+            "style": "strong"
+          },
+          {
+            "text": "选 "
+          },
+          {
+            "text": "D",
+            "style": "highlight-green"
+          },
+          {
+            "text": "。"
+          }
+        ]
+      ]
+    },
+    {
+      "id": "tuxing-c5-p2-q02",
+      "type": "example-reveal",
+      "source": "【2023联考事业】",
+      "sourceBadgeVariant": "heading",
+      "title": "例7 共同+复杂 · 讲义印74/笔记P61",
+      "isRealQuestion": true,
+      "wrongNotebookEligible": false,
+      "questionId": 7,
+      "stem": "把下面的六个图形分为两类，使每一类图形都有各自的共同特征或规律，分类正确的一项是：",
+      "answer": "C",
+      "answerVerified": true,
+      "answerSource": "answer-key",
+      "answerNote": "讲义参考答案 印104–105：第六节 图形关系 图形关系",
+      "showAnalysisToggle": true,
+      "defaultShowAnalysis": false,
+      "stemMedia": {
+        "src": "assets/8d0b8aeb2acfb0943e41ad45064861cf6c33dbd819227615524bf5a1250bdca4.png",
+        "alt": "例7 共同+复杂 · 讲义印74/笔记P61 题干图",
+        "maxWidth": "min(44rem, 100%)"
+      },
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "①②⑥，③④⑤"
+            }
+          ]
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "①③④，②⑤⑥"
+            }
+          ]
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "①③⑥，②④⑤"
+            }
+          ]
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "①④⑥，②③⑤"
+            }
+          ]
+        }
+      ],
+      "analysis": [
+        [
+          {
+            "text": "【识别入口】",
+            "style": "strong"
+          },
+          {
+            "text": "六幅图都由一个共同的小图形加一个复杂图形组成，考两者之间的位置关系。"
+          }
+        ],
+        [
+          {
+            "text": "【分组】",
+            "style": "strong"
+          },
+          {
+            "text": "①④⑥的共同图案完整地落在复杂图形内部；②③⑤的共同图案局部伸出复杂图形。"
+          }
+        ],
+        [
+          {
+            "text": "【对照选项】",
+            "style": "strong"
+          },
+          {
+            "text": "D 项分为①④⑥ / ②③⑤，与“全部里面 / 局部出头”一致。"
+          }
+        ],
+        [
+          {
+            "text": "【提示】",
+            "style": "strong"
+          },
+          {
+            "text": "先找六幅图共有的小图形，不要被复杂外框带偏。"
+          }
+        ],
+        [
+          {
+            "text": "【答案】",
+            "style": "strong"
+          },
+          {
+            "text": "选 "
+          },
+          {
+            "text": "C",
+            "style": "highlight-green"
+          },
+          {
+            "text": "。"
+          }
+        ]
+      ]
+    },
+    {
+      "id": "tuxing-c5-p2-q03",
+      "type": "example-reveal",
+      "source": "【2022联考事业】",
+      "sourceBadgeVariant": "heading",
+      "title": "例8 共同+复杂 · 讲义印74/笔记P61",
+      "isRealQuestion": true,
+      "wrongNotebookEligible": false,
+      "questionId": 8,
+      "stem": "把下面的六个图形分为两类，使每一类图形都有各自的共同特征或规律，分类正确的一项是：",
+      "answer": "D",
+      "answerVerified": true,
+      "answerSource": "answer-key",
+      "answerNote": "讲义参考答案 印104–105：第六节 图形关系 图形关系",
+      "showAnalysisToggle": true,
+      "defaultShowAnalysis": false,
+      "stemMedia": {
+        "src": "assets/c594880b7ac08812f939b21c627f97ab3e4b2d78c8a9613d116fca272a8ff3eb.png",
+        "alt": "例8 共同+复杂 · 讲义印74/笔记P61 题干图",
+        "maxWidth": "min(44rem, 100%)"
+      },
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "①③④，②⑤⑥"
+            }
+          ]
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "①③⑤，②④⑥"
+            }
+          ]
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "①②⑥，③④⑤"
+            }
+          ]
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "①④⑥，②③⑤"
+            }
+          ]
+        }
+      ],
+      "analysis": [
+        [
+          {
+            "text": "【识别入口】",
+            "style": "strong"
+          },
+          {
+            "text": "六幅图的共同图案都是小圆，复杂图形各不相同。"
+          }
+        ],
+        [
+          {
+            "text": "【分组】",
+            "style": "strong"
+          },
+          {
+            "text": "①④⑥的小圆完全藏在复杂图形内部；②③⑤的小圆有一部分压在外框上、局部出头。"
+          }
+        ],
+        [
+          {
+            "text": "【对照选项】",
+            "style": "strong"
+          },
+          {
+            "text": "D 项分为①④⑥ / ②③⑤，与“里面 / 出头”一致。"
+          }
+        ],
+        [
+          {
+            "text": "【提示】",
+            "style": "strong"
+          },
+          {
+            "text": "共同图案越简单，越要把注意力放在它与外框的接触关系上。"
+          }
+        ],
+        [
+          {
+            "text": "【答案】",
+            "style": "strong"
+          },
+          {
+            "text": "选 "
+          },
+          {
+            "text": "D",
+            "style": "highlight-green"
+          },
+          {
+            "text": "。"
+          }
+        ]
+      ]
+    },
+    {
+      "id": "tuxing-c5-p2-q04",
+      "type": "example-reveal",
+      "source": "【2025国考】",
+      "sourceBadgeVariant": "heading",
+      "title": "例9 与外框关系：看不见的外框 · 讲义印75/笔记P62",
+      "isRealQuestion": true,
+      "wrongNotebookEligible": false,
+      "questionId": 9,
+      "stem": "把下面的六个图形分为两类，使每一类图形都有各自的共同特征或规律，分类正确的一项是：",
+      "answer": "C",
+      "answerVerified": true,
+      "answerSource": "answer-key",
+      "answerNote": "讲义参考答案 印104–105：第六节 图形关系 图形关系",
+      "showAnalysisToggle": true,
+      "defaultShowAnalysis": false,
+      "stemMedia": {
+        "src": "assets/2648aae41bd783a2e52e20c6e75cf93c0b2c79c48c3510931872f845cbb03d45.png",
+        "alt": "例9 与外框关系：看不见的外框 · 讲义印75/笔记P62 题干图",
+        "maxWidth": "min(44rem, 100%)"
+      },
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "①②④，③⑤⑥"
+            }
+          ]
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "①③⑤，②④⑥"
+            }
+          ]
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "①③④，②⑤⑥"
+            }
+          ]
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "①③⑥，②④⑤"
+            }
+          ]
+        }
+      ],
+      "analysis": [
+        [
+          {
+            "text": "【识别入口】",
+            "style": "strong"
+          },
+          {
+            "text": "六幅图都是黑白小方块拼成的正方形图案，外框没有单独画出，要先补出正方形外框。"
+          }
+        ],
+        [
+          {
+            "text": "【分组】",
+            "style": "strong"
+          },
+          {
+            "text": "①③④的黑块顶到外框边界；②⑤⑥的黑块都在内部，四周留有白块。"
+          }
+        ],
+        [
+          {
+            "text": "【对照选项】",
+            "style": "strong"
+          },
+          {
+            "text": "C 项分为①③④ / ②⑤⑥，与“顶到外框 / 全在内部”一致。"
+          }
+        ],
+        [
+          {
+            "text": "【提示】",
+            "style": "strong"
+          },
+          {
+            "text": "“看不见的外框”先补框，再判断黑块与框的关系。"
+          }
+        ],
+        [
+          {
+            "text": "【答案】",
+            "style": "strong"
+          },
+          {
+            "text": "选 "
+          },
+          {
+            "text": "C",
+            "style": "highlight-green"
+          },
+          {
+            "text": "。"
+          }
+        ]
+      ]
+    },
+    {
+      "id": "tuxing-c5-p2-q05",
+      "type": "example-reveal",
+      "source": "【2026四川】",
+      "sourceBadgeVariant": "heading",
+      "title": "例10 与外框关系：看得见的外框 · 讲义印75/笔记P62",
+      "isRealQuestion": true,
+      "wrongNotebookEligible": false,
+      "questionId": 10,
+      "stem": "把下面的六个图形分为两类，使每一类图形都有各自的共同特征或规律，分类正确的一项是：",
+      "answer": "A",
+      "answerVerified": true,
+      "answerSource": "answer-key",
+      "answerNote": "讲义参考答案 印104–105：第六节 图形关系 图形关系",
+      "showAnalysisToggle": true,
+      "defaultShowAnalysis": false,
+      "stemMedia": {
+        "src": "assets/2648aae41bd783a2e52e20c6e75cf93c0b2c79c48c3510931872f845cbb03d45.png",
+        "alt": "例10 与外框关系：看得见的外框 · 讲义印75/笔记P62 题干图",
+        "maxWidth": "min(44rem, 100%)"
+      },
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "①②⑥，③④⑤"
+            }
+          ]
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "①②⑤，③④⑥"
+            }
+          ]
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "①③⑤，②④⑥"
+            }
+          ]
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "①⑤⑥，②③④"
+            }
+          ]
+        }
+      ],
+      "analysis": [
+        [
+          {
+            "text": "【识别入口】",
+            "style": "strong"
+          },
+          {
+            "text": "每幅图外侧都有一个看得见的正方形外框，内部图形与外框的接触关系不同。"
+          }
+        ],
+        [
+          {
+            "text": "【分组】",
+            "style": "strong"
+          },
+          {
+            "text": "①②⑥的内部图形与外框边线相接/相连；③④⑤的内部图形与外框保持距离，完全不接触。"
+          }
+        ],
+        [
+          {
+            "text": "【对照选项】",
+            "style": "strong"
+          },
+          {
+            "text": "A 项分为①②⑥ / ③④⑤，与“接触外框 / 不接触”一致。"
+          }
+        ],
+        [
+          {
+            "text": "【提示】",
+            "style": "strong"
+          },
+          {
+            "text": "外框看得见时，先看内部图形有没有压线，再看内部规律。"
+          }
+        ],
+        [
+          {
+            "text": "【答案】",
+            "style": "strong"
+          },
+          {
+            "text": "选 "
+          },
+          {
+            "text": "A",
+            "style": "highlight-green"
+          },
+          {
+            "text": "。"
+          }
+        ]
+      ]
+    },
+    {
+      "id": "tuxing-c5-p2-b7",
+      "type": "tip",
+      "variant": "summary",
+      "title": "本页总结",
+      "content": [
+        [
+          {
+            "text": "【共同图案】",
+            "style": "strong"
+          },
+          {
+            "text": "复杂图形先找六幅共有的小图形。"
+          }
+        ],
+        [
+          {
+            "text": "【位置关系】",
+            "style": "strong"
+          },
+          {
+            "text": "共同图案全部在里面，还是局部出头。"
+          }
+        ],
+        [
+          {
+            "text": "【外框】",
+            "style": "strong"
+          },
+          {
+            "text": "看得见的外框看接触；看不见的外框先补框。"
+          }
+        ]
+      ]
+    },
+    {
+      "id": "tuxing-c5-p2-b8",
+      "type": "media",
+      "title": "第五讲章末：图形关系思维导图",
+      "src": "assets/9161918d17a97b92a7bfc8496c363ad6cae2403f4f73053dcdbbe8a9f9c74f2d.png",
+      "alt": "图形关系思维导图：相离、包含、相交与共同图案",
+      "maxWidth": "min(44rem, 100%)",
+      "caption": "讲义印76：图形关系总图——先分相离/包含/相交，再看共同图案与外框。"
+    },
+    {
+      "id": "tuxing-c5-p2-b9",
+      "type": "cta-panel",
+      "title": "下一讲",
+      "content": [
+        [
+          {
+            "text": "下一节继续保持同一套判断顺序：先定位关系，再验证规律，最后逐项排除。"
+          }
+        ]
+      ],
+      "actions": [
+        {
+          "label": "进入第六讲 空间类",
+          "targetPageId": "tuxing-c6-p1"
+        }
+      ]
+    }
+  ]
+}

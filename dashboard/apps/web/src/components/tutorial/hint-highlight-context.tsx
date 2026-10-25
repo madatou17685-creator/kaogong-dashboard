@@ -10,6 +10,7 @@ import {
 import type { RawRichParagraph, RawRichToken } from "@kg/tutorial";
 import { toAssetUrl } from "@kg/tutorial/asset-url";
 import { cn } from "@/lib/cn";
+import { clampMaxWidth } from "@/lib/media";
 import { splitHighlight } from "@/lib/hint-highlight";
 import { normalizeTokens, tokenClass } from "@/components/tutorial/rich-text-styles";
 
@@ -90,7 +91,7 @@ function TokenMedia({ token }: { token: RawRichToken }) {
         loading="lazy"
         decoding="async"
         className="mx-auto block h-auto max-w-full"
-        style={token.media.maxWidth ? { maxWidth: token.media.maxWidth } : undefined}
+        style={{ maxWidth: clampMaxWidth(token.media.maxWidth) }}
       />
     </span>
   );

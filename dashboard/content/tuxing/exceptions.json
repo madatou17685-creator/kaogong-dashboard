@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-10-25T10:31:37.469921+00:00",
+  "generatedAt": "2026-10-25T16:47:31.975501+00:00",
   "exceptions": [
     {
       "id": "tuxing-p011-q01",
@@ -375,6 +375,16 @@
     },
     {
       "id": "tuxing-p075-q01",
+      "printedPage": 75,
+      "kind": "layout-text-options",
+      "warnings": [
+        "manual-override"
+      ],
+      "status": "resolved",
+      "resolution": "crop-overrides.json"
+    },
+    {
+      "id": "tuxing-p075-q02",
       "printedPage": 75,
       "kind": "layout-text-options",
       "warnings": [

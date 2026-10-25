@@ -3,6 +3,7 @@ import { toAssetUrl } from "@kg/tutorial/asset-url";
 import { RichText } from "@/components/tutorial/rich-text";
 import { ZoomableImage } from "@/components/tutorial/zoomable-image";
 import { cn } from "@/lib/cn";
+import { clampMaxWidth } from "@/lib/media";
 
 /**
  * 图片 / 图表统一容器（任务书 §8.1.2 / §8.6 / M14.1）
@@ -27,7 +28,7 @@ export function Figure({
   return (
     <figure
       className={cn("mx-auto w-full", className)}
-      style={media.maxWidth ? { maxWidth: media.maxWidth } : undefined}
+      style={{ maxWidth: clampMaxWidth(media.maxWidth) }}
     >
       <div className="rounded-xl border border-line bg-[#F8FAFC] p-2">
         {zoomable ? (

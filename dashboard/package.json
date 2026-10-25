@@ -41,6 +41,7 @@
     "tutorial:audit:tuxing": "node --experimental-strip-types scripts/audit-tuxing.ts",
     "tutorial:build:xingshi": "node --experimental-strip-types scripts/build-xingshi.ts",
     "tutorial:build:lunzheng": "node --experimental-strip-types scripts/build-lunzheng.ts",
-    "tutorial:build:tuxing": "node --experimental-strip-types scripts/build-tuxing.ts"
+    "tutorial:build:tuxing": "node --experimental-strip-types scripts/build-tuxing.ts",
+    "check:tutorial-responsive": "node --experimental-strip-types scripts/check-tutorial-responsive.ts"
   }
 }
