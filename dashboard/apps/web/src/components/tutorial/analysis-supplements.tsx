@@ -3,11 +3,11 @@ import { Figure } from "@/components/tutorial/figure";
 import { HighlightedParagraph, HighlightedRichText } from "@/components/tutorial/hint-highlight-context";
 
 /**
- * 解析补充块（T9.6）
+ * 解析补充块（T9.6 / M14.1）
  *
  * 站方实际字段：title / lines / embeddedMedia / insertAfterLine；
- * 任务书还要求兼容 layout: media-left | media-right。
- * 本轮统一渲染在解析末尾（insertAfterLine 先不拆行，避免打乱解析顺序）。
+ * 兼容 layout: media-left | media-right | float-right。
+ * 只有 layout 为 float-right 时图片右浮动、文字环绕；其他 layout 保持原渲染。
  */
 
 function isParagraphs(
@@ -16,7 +16,15 @@ function isParagraphs(
   return Array.isArray(content[0]);
 }
 
-function SupplementBody({ supplement }: { supplement: RawAnalysisSupplement }) {
+function SupplementBody({
+  supplement,
+  tutorialKey,
+  zoomable,
+}: {
+  supplement: RawAnalysisSupplement;
+  tutorialKey?: string;
+  zoomable: boolean;
+}) {
   const media = supplement.embeddedMedia ?? supplement.media;
   const title =
     typeof supplement.title === "string" ? (
@@ -44,12 +52,31 @@ function SupplementBody({ supplement }: { supplement: RawAnalysisSupplement }) {
     </div>
   );
 
+  if (supplement.layout === "float-right" && media) {
+    return (
+      <div className="space-y-2 overflow-hidden">
+        {title}
+        <div className="float-right mb-2 ml-3 w-[45%] max-w-[260px]">
+          <Figure media={media} tutorialKey={tutorialKey} zoomable={zoomable} />
+        </div>
+        {lines}
+        <div className="clear-both" />
+      </div>
+    );
+  }
+
   if (supplement.layout === "media-left" || supplement.layout === "media-right") {
     const mediaFirst = supplement.layout === "media-left";
     return (
       <div className="grid gap-3 md:grid-cols-[minmax(0,260px)_minmax(0,1fr)]">
         <div className={mediaFirst ? "" : "md:order-2"}>
-          {media ? <Figure media={media} /> : null}
+          {media ? (
+            <Figure
+              media={media}
+              tutorialKey={tutorialKey}
+              zoomable={zoomable}
+            />
+          ) : null}
         </div>
         <div className={mediaFirst ? "" : "md:order-1"}>
           {title}
@@ -63,15 +90,26 @@ function SupplementBody({ supplement }: { supplement: RawAnalysisSupplement }) {
     <div className="space-y-2">
       {title}
       {lines}
-      {media ? <Figure media={media} className="mt-2" /> : null}
+      {media ? (
+        <Figure
+          media={media}
+          className="mt-2"
+          tutorialKey={tutorialKey}
+          zoomable={zoomable}
+        />
+      ) : null}
     </div>
   );
 }
 
 export function AnalysisSupplements({
   supplements,
+  tutorialKey,
+  zoomable = false,
 }: {
   supplements?: RawAnalysisSupplement[];
+  tutorialKey?: string;
+  zoomable?: boolean;
 }) {
   if (!supplements || supplements.length === 0) return null;
 
@@ -82,7 +120,11 @@ export function AnalysisSupplements({
           key={supplement.id ?? index}
           className="rounded-[6px] border border-line bg-surface-2 px-3 py-2.5"
         >
-          <SupplementBody supplement={supplement} />
+          <SupplementBody
+            supplement={supplement}
+            tutorialKey={tutorialKey}
+            zoomable={zoomable}
+          />
         </div>
       ))}
     </div>

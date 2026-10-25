@@ -209,6 +209,91 @@
         }
       }
     ],
+    "p047": [
+      {
+        "titleNumber": 5,
+        "layout": "text-options",
+        "stemBlockIndex": 0,
+        "optionsText": {
+          "A": "①②④，③⑤⑥",
+          "B": "①③⑤，②④⑥",
+          "C": "①②⑥，③④⑤",
+          "D": "①④⑥，②③⑤"
+        }
+      }
+    ],
+    "p065": [
+      {
+        "titleNumber": 8,
+        "layout": "text-options",
+        "stemBlockIndex": 1,
+        "optionsText": {
+          "A": "①②④，③⑤⑥",
+          "B": "①③④，②⑤⑥",
+          "C": "①③⑤，②④⑥",
+          "D": "①④⑥，②③⑤"
+        }
+      },
+      {
+        "titleNumber": 9,
+        "layout": "row",
+        "blockIndex": 3,
+        "stem": { "space": "block", "blockIndex": 3, "pixelBbox": [0, 0, 602, 105] },
+        "optionsRow": {
+          "space": "block",
+          "blockIndex": 3,
+          "pixelBbox": [0, 105, 602, 246],
+          "count": 4
+        }
+      }
+    ],
+    "p073": [
+      {
+        "titleNumber": 5,
+        "layout": "text-options",
+        "stemBlockIndex": 1,
+        "optionsText": {
+          "A": "①④⑥，②③⑤",
+          "B": "①③⑤，②④⑥",
+          "C": "①②⑤，③④⑥",
+          "D": "①②⑥，③④⑤"
+        }
+      }
+    ],
+    "p083": [
+      {
+        "titleNumber": 12,
+        "layout": "text-options",
+        "stemBbox": [110, 515, 430, 650],
+        "optionsText": {
+          "A": "②和④",
+          "B": "②和③",
+          "C": "①和④",
+          "D": "①和③"
+        }
+      }
+    ],
+    "p085": [
+      {
+        "titleNumber": 1,
+        "layout": "row",
+        "stem": { "space": "page", "bbox": [132, 503, 194, 555] },
+        "optionsRow": { "space": "page", "bbox": [218, 503, 412, 556], "count": 4 }
+      }
+    ],
+    "p095": [
+      {
+        "titleNumber": 9,
+        "layout": "row",
+        "stem": { "space": "page", "bbox": [131, 392, 201, 463] },
+        "options": {
+          "A": { "space": "page", "bbox": [217, 392, 259, 463] },
+          "B": { "space": "page", "bbox": [266, 392, 307, 463] },
+          "C": { "space": "page", "bbox": [314, 392, 355, 463] },
+          "D": { "space": "page", "bbox": [361, 392, 402, 463] }
+        }
+      }
+    ],
     "p045": [
       {
         "titleNumber": 3,
@@ -328,14 +413,6 @@
           "C": "①④⑥，②③⑤",
           "D": "①②⑥，③④⑤"
         }
-      }
-    ],
-    "p065": [
-      {
-        "titleNumber": 9,
-        "layout": "row",
-        "stem": { "space": "page", "bbox": [156, 548, 385, 582] },
-        "optionsRow": { "space": "page", "bbox": [156, 590, 385, 650], "count": 4 }
       }
     ],
     "p069": [

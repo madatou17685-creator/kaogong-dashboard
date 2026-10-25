@@ -78,6 +78,15 @@ export function QuestionCard({
   const canToggleAnalysis = block.showAnalysisToggle !== false;
 
   const optionKeys = options.map((option) => option.key);
+  const imageOptions =
+    options.length > 0 &&
+    options.every(
+      (option) =>
+        Boolean(option.media) &&
+        (option.text === undefined ||
+          (typeof option.text === "string" && option.text.trim().length === 0)),
+    );
+  const zoomable = tutorialKey === "tuxing";
 
   const choose = (key: string) => {
     if (submitted || !isChoice) return;
@@ -245,7 +254,11 @@ export function QuestionCard({
 
         <div className="mt-3 space-y-3">
           {block.stemMedia && block.stemMediaLayout === "above" ? (
-            <Figure media={block.stemMedia} />
+            <Figure
+              media={block.stemMedia}
+              tutorialKey={tutorialKey}
+              zoomable={zoomable}
+            />
           ) : null}
 
           <div className="text-[15px] leading-[1.9] text-ink">
@@ -260,11 +273,100 @@ export function QuestionCard({
           ) : null}
 
           {block.stemMedia && block.stemMediaLayout !== "above" ? (
-            <Figure media={block.stemMedia} />
+            <Figure
+              media={block.stemMedia}
+              tutorialKey={tutorialKey}
+              zoomable={zoomable}
+            />
           ) : null}
         </div>
 
-        <div className="mt-3 grid gap-2">
+        {imageOptions ? (
+          <div className="mt-3 grid grid-cols-2 gap-2 md:grid-cols-4">
+            {options.map((option) => (
+              <div
+                key={option.key}
+                onClick={(event) => {
+                  if ((event.target as HTMLElement).closest("button")) return;
+                  choose(option.key);
+                }}
+                className={cn(
+                  "relative min-w-0 rounded-card border p-2 pt-7 transition-colors",
+                  optionClass(option.key),
+                  submitted ? "cursor-default" : "cursor-pointer",
+                )}
+              >
+                <span
+                  className={cn(
+                    "absolute left-2 top-1 inline-flex size-5 items-center justify-center rounded-[4px] border border-line bg-surface-2 text-[11px] font-medium tabular-nums",
+                    chosen === option.key ? "text-accent" : "text-muted",
+                  )}
+                >
+                  {option.key}
+                </span>
+                <button
+                  type="button"
+                  onClick={() => choose(option.key)}
+                  disabled={submitted}
+                  aria-pressed={chosen === option.key}
+                  aria-label={`选择选项 ${option.key}`}
+                  className="block w-full cursor-pointer disabled:cursor-default"
+                >
+                  <span className="block rounded-xl border border-line bg-[#F8FAFC] p-1.5">
+                    <img
+                      src={toAssetUrl(option.media!.src, tutorialKey)}
+                      alt={option.media!.alt}
+                      loading="lazy"
+                      decoding="async"
+                      className="mx-auto block h-auto max-w-full"
+                      style={
+                        option.media!.maxWidth
+                          ? { maxWidth: option.media!.maxWidth }
+                          : undefined
+                      }
+                    />
+                  </span>
+                </button>
+                {submitted && option.key === block.answer ? (
+                  <Check
+                    className="absolute right-2 top-1 size-4 text-positive"
+                    aria-hidden
+                  />
+                ) : null}
+                {submitted &&
+                option.key === chosen &&
+                option.key !== block.answer ? (
+                  <X
+                    className="absolute right-2 top-1 size-4 text-negative"
+                    aria-hidden
+                  />
+                ) : null}
+                {submitted &&
+                option.note &&
+                (typeof option.note !== "string" ||
+                  option.note.trim().length > 0) ? (
+                  <span
+                    className={cn(
+                      "mt-1 block border-l-2 pl-2 text-[12px] leading-5",
+                      option.noteTone === "positive"
+                        ? "border-positive/40 text-positive"
+                        : option.noteTone === "negative"
+                          ? "border-negative/40 text-negative"
+                          : "border-line text-muted",
+                    )}
+                  >
+                    {typeof option.note === "string" ? (
+                      option.note
+                    ) : (
+                      <RichParagraph tokens={option.note} />
+                    )}
+                  </span>
+                ) : null}
+              </div>
+            ))}
+          </div>
+        ) : (
+          <div className="mt-3 grid gap-2">
           {options.map((option) => {
             return (
               <div key={option.key} className="flex items-stretch gap-1.5">
@@ -367,6 +469,7 @@ export function QuestionCard({
             );
           })}
         </div>
+        )}
 
         {excludedKey ? (
           <p className="mt-1 text-[11px] text-subtle">
@@ -421,7 +524,11 @@ export function QuestionCard({
             {block.analysis.map((paragraph, index) => (
               <HighlightedParagraph key={index} tokens={paragraph} />
             ))}
-            <AnalysisSupplements supplements={block.analysisSupplements} />
+            <AnalysisSupplements
+              supplements={block.analysisSupplements}
+              tutorialKey={tutorialKey}
+              zoomable={zoomable}
+            />
           </div>
         ) : null}
 

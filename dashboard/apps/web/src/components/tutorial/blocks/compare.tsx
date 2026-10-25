@@ -7,15 +7,26 @@ function Column({
   title,
   items,
   media,
+  tutorialKey,
+  zoomable,
 }: {
   title: string;
   items: RawCompareItem[];
   media?: RawCompareBlock["leftMedia"];
+  tutorialKey?: string;
+  zoomable: boolean;
 }) {
   return (
     <div className="min-w-0 rounded-card border border-line bg-surface p-4">
       <h3 className="text-sm font-semibold text-ink">{title}</h3>
-      {media ? <Figure media={media} className="mt-2" /> : null}
+      {media ? (
+        <Figure
+          media={media}
+          className="mt-2"
+          tutorialKey={tutorialKey}
+          zoomable={zoomable}
+        />
+      ) : null}
       <ul className="mt-2 space-y-2">
         {items.map((item, index) => (
           <li key={index} className="flex gap-2">
@@ -34,7 +45,15 @@ function Column({
   );
 }
 
-export function CompareBlock({ block }: { block: RawCompareBlock }) {
+export function CompareBlock({
+  block,
+  tutorialKey,
+  zoomable = false,
+}: {
+  block: RawCompareBlock;
+  tutorialKey?: string;
+  zoomable?: boolean;
+}) {
   const leftItems = block.leftItems ?? block.leftPoints ?? [];
   const rightItems = block.rightItems ?? block.rightPoints ?? [];
 
@@ -47,11 +66,15 @@ export function CompareBlock({ block }: { block: RawCompareBlock }) {
           title={block.leftTitle}
           items={leftItems}
           media={block.leftMedia}
+          tutorialKey={tutorialKey}
+          zoomable={zoomable}
         />
         <Column
           title={block.rightTitle}
           items={rightItems}
           media={block.rightMedia}
+          tutorialKey={tutorialKey}
+          zoomable={zoomable}
         />
       </div>
     </section>

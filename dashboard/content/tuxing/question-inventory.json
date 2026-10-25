@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-10-25T09:36:58.867919+00:00",
+  "generatedAt": "2026-10-25T10:31:37.448662+00:00",
   "scope": "full",
   "pages": [
     {
@@ -943,9 +943,9 @@
           },
           "assets": {
             "stem": {
-              "src": "assets/c150ecd6c71674f89de3497f3f3ef6a338120ed7604293b02bff5aa2d74cf57f.png",
-              "width": 13,
-              "height": 151
+              "src": "assets/d589220aec92df5cc2fd58013a2569fabdfb4c87c35db0aa92a24344dc722258.png",
+              "width": 869,
+              "height": 156
             },
             "options": {
               "A": {
@@ -971,7 +971,7 @@
             }
           },
           "cropMethod": "label-row",
-          "stemSource": "left-of-options",
+          "stemSource": "same-block-above",
           "cellCount": 4,
           "analysisBlockCount": 0,
           "warnings": []
@@ -1558,9 +1558,9 @@
           },
           "assets": {
             "stem": {
-              "src": "assets/cf7e54a26a55acc20a60c7e78a473626e701543402f9ff146b439665752cb92d.png",
-              "width": 14,
-              "height": 125
+              "src": "assets/c7157f285b102f22724f5062eb51e8b58cc173582040c83efdb1930c9309345a.png",
+              "width": 771,
+              "height": 128
             },
             "options": {
               "A": {
@@ -1591,7 +1591,7 @@
             }
           },
           "cropMethod": "label-row",
-          "stemSource": "left-of-options",
+          "stemSource": "same-block-above",
           "cellCount": 4,
           "analysisBlockCount": 2,
           "warnings": []
@@ -2064,9 +2064,9 @@
           },
           "assets": {
             "stem": {
-              "src": "assets/d8e9ad99d964be32d079735c68bff42b38c26e93a7689c3fa311a6904b899b5f.png",
-              "width": 6,
-              "height": 125
+              "src": "assets/edbf3e7fecc950427d6e8d92897463cbb77a23afb1e866e64dea4344317d9a3c.png",
+              "width": 710,
+              "height": 130
             },
             "options": {
               "A": {
@@ -2092,7 +2092,7 @@
             }
           },
           "cropMethod": "label-row",
-          "stemSource": "left-of-options",
+          "stemSource": "same-block-above",
           "cellCount": 4,
           "analysisBlockCount": 0,
           "warnings": []
@@ -3277,9 +3277,9 @@
           },
           "assets": {
             "stem": {
-              "src": "assets/8135e3ef49e5f953b2a33bdc55b5bff272a6d453becc04758ecc1a4005d0968e.png",
-              "width": 126,
-              "height": 141
+              "src": "assets/678eff9ce9d0e73e527babd5f8b7283ac0e61ee1a1538a198e2e217083158f07.png",
+              "width": 855,
+              "height": 144
             },
             "options": {
               "A": {
@@ -3310,7 +3310,7 @@
             }
           },
           "cropMethod": "label-row",
-          "stemSource": "left-of-options",
+          "stemSource": "same-block-above",
           "cellCount": 4,
           "analysisBlockCount": 1,
           "warnings": []
@@ -4409,9 +4409,9 @@
           },
           "assets": {
             "stem": {
-              "src": "assets/efcb4521a53446540e21d0000271f99a2c53ec232c1a629cdc09ee419dc409b3.png",
-              "width": 7,
-              "height": 147
+              "src": "assets/48a82de8441fb139978cf75272aaa1db25d31c1d86583e831820383c51704e8c.png",
+              "width": 868,
+              "height": 150
             },
             "options": {
               "A": {
@@ -4437,7 +4437,7 @@
             }
           },
           "cropMethod": "label-row",
-          "stemSource": "left-of-options",
+          "stemSource": "same-block-above",
           "cellCount": 4,
           "analysisBlockCount": 0,
           "warnings": []
@@ -6276,9 +6276,9 @@
           },
           "assets": {
             "stem": {
-              "src": "assets/290cc97d737a978a95366d1011e9a0971c925c8c5ebe00466c036be28cf613d9.png",
-              "width": 6,
-              "height": 120
+              "src": "assets/5f5c7b3f0b89e14e2d76d44c320b10152d5b010d1fc3db3f9bf417ff484bb4a4.png",
+              "width": 696,
+              "height": 125
             },
             "options": {
               "A": {
@@ -6304,7 +6304,7 @@
             }
           },
           "cropMethod": "label-row",
-          "stemSource": "left-of-options",
+          "stemSource": "same-block-above",
           "cellCount": 4,
           "analysisBlockCount": 0,
           "warnings": []
@@ -6642,9 +6642,9 @@
           },
           "assets": {
             "stem": {
-              "src": "assets/41a4f51461ece43ff058e798cb42a2bf4ed6d60874782fc9a61dd8f90b7226af.png",
-              "width": 9,
-              "height": 109
+              "src": "assets/2349eaeca3d5c167acf4d2aa52fb043fd5bcd5cb95269d3d7ea354160c2a60ca.png",
+              "width": 601,
+              "height": 112
             },
             "options": {
               "A": {
@@ -6670,7 +6670,7 @@
             }
           },
           "cropMethod": "label-row",
-          "stemSource": "left-of-options",
+          "stemSource": "same-block-above",
           "cellCount": 4,
           "analysisBlockCount": 0,
           "warnings": []
@@ -7853,9 +7853,9 @@
           },
           "assets": {
             "stem": {
-              "src": "assets/21a454a46b9e60ad59c5df2dff5f8b3aad5dbf2dedd83667b8e86a3315b310c2.png",
-              "width": 8,
-              "height": 118
+              "src": "assets/4533b0e155967f1207526f8a3b1793abd846bac01fc171c0144da6f2a5f144a4.png",
+              "width": 649,
+              "height": 122
             },
             "options": {
               "A": {
@@ -7881,7 +7881,7 @@
             }
           },
           "cropMethod": "label-row",
-          "stemSource": "left-of-options",
+          "stemSource": "same-block-above",
           "cellCount": 4,
           "analysisBlockCount": 0,
           "warnings": []
@@ -7985,7 +7985,6 @@
           "titlePage": 47,
           "pdfPage": 51,
           "title": "【 例 5】 所 有 面 - 只 有 2 种 面 - 运算",
-          "titleOcr": "【 例 5】 所 有 面 - 只 有 2 种 面 - 运算",
           "number": 5,
           "special": false,
           "section": "第五节 数量规律",
@@ -7999,59 +7998,44 @@
             "C",
             "D"
           ],
-          "optionKind": "image",
+          "optionKind": "text",
+          "options": [
+            {
+              "key": "A",
+              "text": "①②④，③⑤⑥"
+            },
+            {
+              "key": "B",
+              "text": "①③⑤，②④⑥"
+            },
+            {
+              "key": "C",
+              "text": "①②⑥，③④⑤"
+            },
+            {
+              "key": "D",
+              "text": "①④⑥，②③⑤"
+            }
+          ],
           "bbox": {
             "title": [
               89.57,
               353.95,
               244.8,
               367.49
-            ],
-            "optionsBand": [
-              613.63,
-              649.08
-            ],
-            "stem": [
-              191.5,
-              593.51,
-              387.53,
-              613.63
             ]
           },
           "assets": {
             "stem": {
-              "src": "assets/d07081391009e34119878264b451c7540c60ea21b539a1d310f68cc5f1d0fc3e.png",
-              "width": 896,
-              "height": 90
-            },
-            "options": {
-              "A": {
-                "src": "assets/7b5d27ca7392a833445cdcecf20613bce3857ee854526ebc43abce5957abd14a.png",
-                "width": 197,
-                "height": 160
-              },
-              "B": {
-                "src": "assets/bfa93cc0948fc58530e5b5e6a61fb1b3a15b6546335966d597afd21041dd38ca.png",
-                "width": 151,
-                "height": 160
-              },
-              "C": {
-                "src": "assets/253ed33a4bdb32bd512df17ad0daed05f91f7410f0217c162a57e7eba9060afc.png",
-                "width": 192,
-                "height": 160
-              },
-              "D": {
-                "src": "assets/1d10aafc0fbeb07ab00137f0a120036f481e8a2d804f1721c89e8cd3f7238313.png",
-                "width": 156,
-                "height": 160
-              }
+              "src": "assets/8d351471f2bf9b8f93100dfd3ba8827a9a8ce69c138d2329d24ae8a250f57178.png",
+              "width": 694,
+              "height": 106
             }
           },
-          "cropMethod": "cell-band",
-          "stemSource": "same-block",
-          "cellCount": 4,
-          "analysisBlockCount": 0,
-          "warnings": []
+          "cropMethod": "override:text-options",
+          "warnings": [
+            "manual-override"
+          ]
         }
       ],
       "subQuestions": [],
@@ -9828,9 +9812,9 @@
           },
           "assets": {
             "stem": {
-              "src": "assets/1207ee787bb04f1adae62b98673bd877a1c614228a692b620d00fe054fcd901c.png",
-              "width": 6,
-              "height": 108
+              "src": "assets/cf005a2b35891c1561567df025322b7bb884a04dd90972dbd00bf09c878e252b.png",
+              "width": 594,
+              "height": 110
             },
             "options": {
               "A": {
@@ -9856,7 +9840,7 @@
             }
           },
           "cropMethod": "label-row",
-          "stemSource": "left-of-options",
+          "stemSource": "same-block-above",
           "cellCount": 4,
           "analysisBlockCount": 0,
           "warnings": []
@@ -10291,9 +10275,9 @@
           },
           "assets": {
             "stem": {
-              "src": "assets/aab145b4981c9ded4a7a31ed413aec641300fc329ff392e2f14075d4543178db.png",
-              "width": 9,
-              "height": 92
+              "src": "assets/39c347866977da00ac31362352f0255f47f84c45c9e5a9ca38f846a6dead609e.png",
+              "width": 557,
+              "height": 98
             },
             "options": {
               "A": {
@@ -10319,7 +10303,7 @@
             }
           },
           "cropMethod": "label-row",
-          "stemSource": "left-of-options",
+          "stemSource": "same-block-above",
           "cellCount": 4,
           "analysisBlockCount": 0,
           "warnings": []
@@ -11452,7 +11436,6 @@
           "titlePage": 65,
           "pdfPage": 69,
           "title": "【 例 8】 (2026 浙 江 ) 把 下 面 的 六 个 图 形 分 为 两 类 ， 使 每 一 类 图 形 都 有 各 自 的 共同 特征 或",
-          "titleOcr": "【 例 8】 (2026 浙 江 ) 把 下 面 的 六 个 图 形 分 为 两 类 ， 使 每 一 类 图 形 都 有 各 自 的 共同 特征 或",
           "number": 8,
           "special": false,
           "section": "第五节 数量规律",
@@ -11466,59 +11449,44 @@
             "C",
             "D"
           ],
-          "optionKind": "image",
+          "optionKind": "text",
+          "options": [
+            {
+              "key": "A",
+              "text": "①②④，③⑤⑥"
+            },
+            {
+              "key": "B",
+              "text": "①③④，②⑤⑥"
+            },
+            {
+              "key": "C",
+              "text": "①③⑤，②④⑥"
+            },
+            {
+              "key": "D",
+              "text": "①④⑥，②③⑤"
+            }
+          ],
           "bbox": {
             "title": [
               89.57,
               256.03,
               475.78,
               271.58
-            ],
-            "optionsBand": [
-              519.04,
-              543.95
-            ],
-            "stem": [
-              195.87,
-              516.4,
-              345.55,
-              519.04
             ]
           },
           "assets": {
             "stem": {
-              "src": "assets/9b51e7310bd85874af6c9795802d933890d9711e0bffef6eac434913e75ec06e.png",
-              "width": 793,
-              "height": 12
-            },
-            "options": {
-              "A": {
-                "src": "assets/45b3e516e77050250793d64999df913dbb4c1f6c508d5e57476a616e9e67a7a3.png",
-                "width": 128,
-                "height": 130
-              },
-              "B": {
-                "src": "assets/e0e44fe0a9f774355b61d5716e85b4cf271d1e5d2b5379b2e18acfb15e910134.png",
-                "width": 128,
-                "height": 130
-              },
-              "C": {
-                "src": "assets/e7e6d3dd1cd24cd74ad86e01d2a0868d20cf096680f8e9ba3e30011ec619b1be.png",
-                "width": 122,
-                "height": 130
-              },
-              "D": {
-                "src": "assets/9e0a85ec1d76bd7553cd5a2c3d4ffdd295bb80c9f350b677db6361398ea0021e.png",
-                "width": 128,
-                "height": 130
-              }
+              "src": "assets/f7192ba11247082a59f716fc72a44aab42c298379ce1588c82fcd5ef1063d88a.png",
+              "width": 466,
+              "height": 337
             }
           },
-          "cropMethod": "cell-band",
-          "stemSource": "same-block",
-          "cellCount": 4,
-          "analysisBlockCount": 0,
-          "warnings": []
+          "cropMethod": "override:text-options",
+          "warnings": [
+            "manual-override"
+          ]
         },
         {
           "id": "tuxing-p065-q03",
@@ -11551,30 +11519,30 @@
           },
           "assets": {
             "stem": {
-              "src": "assets/ec3d51bc423f8e67a2cb8a84d87538bee7a3b313a787a7cc618208b1f5b29863.png",
-              "width": 783,
-              "height": 42
+              "src": "assets/764e330c9ecfde75067288f0fd200773a7b27977c10d1954a54c6b053915bc00.png",
+              "width": 600,
+              "height": 105
             },
             "options": {
               "A": {
-                "src": "assets/8c8bd943b614af3a4a834c91c5b8e92d50165aeaee7511527accf3177dc7d539.png",
-                "width": 202,
-                "height": 219
+                "src": "assets/56a1a4301646550fb24c112772b3fb14e0721bc8e93719e093cd5704295e8807.png",
+                "width": 149,
+                "height": 141
               },
               "B": {
-                "src": "assets/f934b0a2207363df7d962b55e5b113d1b12337fb6b6e1da576aa7e434df15aae.png",
-                "width": 209,
-                "height": 219
+                "src": "assets/0c36463d15e58497b05a5e889a1c842cd3835c7c3355033fe4c8ea457a2fcd30.png",
+                "width": 151,
+                "height": 141
               },
               "C": {
-                "src": "assets/9953b309fad85a4dcdca6c9fcf395c2f042ff7db0cec6e34123811e59f1ceac2.png",
-                "width": 209,
-                "height": 219
+                "src": "assets/d1d341b7e3d0f6d84ff85fc56efa75a39a1fda51fef9fa182a10f7b18df23ab6.png",
+                "width": 151,
+                "height": 141
               },
               "D": {
-                "src": "assets/1196e69a84da46c7bbf0bc620617a6f9c4a5c868ee2a372f73f9dcb3874e46ca.png",
-                "width": 203,
-                "height": 219
+                "src": "assets/2202f19112e85be92e9192c359b59d2db755f71b4d8d78f873aa08e4ed619f4f.png",
+                "width": 149,
+                "height": 141
               }
             }
           },
@@ -13136,7 +13104,6 @@
           "titlePage": 73,
           "pdfPage": 77,
           "title": "【 例 5 】 相交 线 - 长 短",
-          "titleOcr": "【 例 5 】 相交 线 - 长 短",
           "number": 5,
           "special": false,
           "section": "第六节 图形关系",
@@ -13150,59 +13117,44 @@
             "C",
             "D"
           ],
-          "optionKind": "image",
+          "optionKind": "text",
+          "options": [
+            {
+              "key": "A",
+              "text": "①④⑥，②③⑤"
+            },
+            {
+              "key": "B",
+              "text": "①③⑤，②④⑥"
+            },
+            {
+              "key": "C",
+              "text": "①②⑤，③④⑥"
+            },
+            {
+              "key": "D",
+              "text": "①②⑥，③④⑤"
+            }
+          ],
           "bbox": {
             "title": [
               89.57,
               273.89,
               184.32,
               287.71
-            ],
-            "optionsBand": [
-              542.59,
-              577.73
-            ],
-            "stem": [
-              70.0,
-              287.71,
-              470.0,
-              542.59
             ]
           },
           "assets": {
             "stem": {
-              "src": "assets/4e041bfa638662286d609f75785889477a76524f6bcfe3370438b5db23ebeee5.png",
-              "width": 596,
-              "height": 28
-            },
-            "options": {
-              "A": {
-                "src": "assets/5d7eb2c2d001568b63dde7941ea7c85b6caa93be753939fd9762b5f00e656802.png",
-                "width": 215,
-                "height": 153
-              },
-              "B": {
-                "src": "assets/66aae3a13f6cb24fcf5d8d1ac67a8a52e24561cf0d4d684d74d014e89525cc3c.png",
-                "width": 197,
-                "height": 135
-              },
-              "C": {
-                "src": "assets/dbf539bd5bc771b17ebafab38e93e7a680514eb02f8062da1b4bd714065ef45b.png",
-                "width": 182,
-                "height": 120
-              },
-              "D": {
-                "src": "assets/2544d9f1429a796334d670d1b818565a771d16624b78e3ce518620f5aa192ee9.png",
-                "width": 152,
-                "height": 116
-              }
+              "src": "assets/c9ca3dcb4f6500511111120b1959a9e907cb7ab6e39d3090a4fe21fb41ee52ef.png",
+              "width": 562,
+              "height": 405
             }
           },
-          "cropMethod": "generic-row",
-          "stemSource": "same-block",
-          "cellCount": 4,
-          "analysisBlockCount": 0,
-          "warnings": []
+          "cropMethod": "override:text-options",
+          "warnings": [
+            "manual-override"
+          ]
         }
       ],
       "subQuestions": [],
@@ -15055,7 +15007,6 @@
           "titlePage": 83,
           "pdfPage": 87,
           "title": "【 例 12 】 高 频 模型 中 - 两 个 六 面体",
-          "titleOcr": "【 例 12 】 高 频 模型 中 - 两 个 六 面体",
           "number": 12,
           "special": false,
           "section": "第七节 空间类",
@@ -15069,59 +15020,44 @@
             "C",
             "D"
           ],
-          "optionKind": "image",
+          "optionKind": "text",
+          "options": [
+            {
+              "key": "A",
+              "text": "②和④"
+            },
+            {
+              "key": "B",
+              "text": "②和③"
+            },
+            {
+              "key": "C",
+              "text": "①和④"
+            },
+            {
+              "key": "D",
+              "text": "①和③"
+            }
+          ],
           "bbox": {
             "title": [
               89.57,
               451.87,
               239.04,
               465.41
-            ],
-            "optionsBand": [
-              602.28,
-              644.74
-            ],
-            "stem": [
-              144.75,
-              582.37,
-              396.67,
-              602.28
             ]
           },
           "assets": {
             "stem": {
-              "src": "assets/ebb33f64aa22bef020716650a26244dcb96c7df9ebd02d91771e75dbc82efd18.png",
-              "width": 1050,
-              "height": 81
-            },
-            "options": {
-              "A": {
-                "src": "assets/91f3fdff8342c6e7a8442d709f9dbcd4d253f7e8ef38367496572f26d11b5693.png",
-                "width": 234,
-                "height": 175
-              },
-              "B": {
-                "src": "assets/57345b446876b7c8b2a570941179193a62bd805483b674bcd87a91af8d412451.png",
-                "width": 234,
-                "height": 175
-              },
-              "C": {
-                "src": "assets/04cbac34a0f8a935d2e7133fbfead3e9f2cd1d0df338124220aac18d0e80b3cf.png",
-                "width": 234,
-                "height": 175
-              },
-              "D": {
-                "src": "assets/30e8043b1dfb5140e97c629635abaa60028c388b3b41a670a4d628d4fcde9e6a.png",
-                "width": 232,
-                "height": 175
-              }
+              "src": "assets/4fc9bdc561b1a19969ddbebf85a5c762ebad8832fd865edd055355a017ba7a35.png",
+              "width": 863,
+              "height": 422
             }
           },
-          "cropMethod": "cell-band",
-          "stemSource": "same-block",
-          "cellCount": 4,
-          "analysisBlockCount": 0,
-          "warnings": []
+          "cropMethod": "override:text-options",
+          "warnings": [
+            "manual-override"
+          ]
         }
       ],
       "subQuestions": [],
@@ -15510,7 +15446,6 @@
           "titlePage": 85,
           "pdfPage": 89,
           "title": "【 例 1 】 箭 头 法",
-          "titleOcr": "【 例 1 】 箭 头 法",
           "number": 1,
           "special": false,
           "section": "第七节 空间类",
@@ -15525,58 +15460,48 @@
             "D"
           ],
           "optionKind": "image",
+          "options": null,
           "bbox": {
             "title": [
               89.57,
               462.24,
               152.35,
               475.78
-            ],
-            "optionsBand": [
-              507.08,
-              538.27
-            ],
-            "stem": [
-              70.0,
-              475.78,
-              470.0,
-              507.08
             ]
           },
           "assets": {
             "stem": {
-              "src": "assets/40c1f0d8ca0287acb9d3e748b08f5aec8d250e31a919fcd9c27c9404818fb9a4.png",
-              "width": 52,
-              "height": 138
+              "src": "assets/248e813f97791d148f138f5ce73e333ced26aa194c9e888bc5fc0297327f948c.png",
+              "width": 197,
+              "height": 169
             },
             "options": {
               "A": {
-                "src": "assets/d26d57e2410ff8e0fa1937e54347179030f35000206a2be7187c07b2130bf9d9.png",
-                "width": 149,
-                "height": 142
+                "src": "assets/c412b92ec88af6e78cc8de44137bd525f4c3096c63d2d55fde10f736a5d0346a.png",
+                "width": 125,
+                "height": 168
               },
               "B": {
-                "src": "assets/2d3daebb996759d3374c0bede7667affb940c3d41351a13935c30bd8dabfa777.png",
-                "width": 149,
-                "height": 142
+                "src": "assets/4824bb64a9335c2cc3c0bb387fae7945e90d3e2739cda1b9b47028c1695692aa.png",
+                "width": 126,
+                "height": 168
               },
               "C": {
-                "src": "assets/31f9e6ae54050a8ffd5219c6a23ad65d474f815dc6ab04ff857b3ebd2d6f0adb.png",
-                "width": 149,
-                "height": 142
+                "src": "assets/7c68944a31abbdb637a423f70d4196faa3e522a0be550c675d2042a90b2437dc.png",
+                "width": 126,
+                "height": 169
               },
               "D": {
-                "src": "assets/771c6b1f8ffecfb207d290a905b90bf2aa0dbbebc37375f6cf9db8c18ef1abda.png",
-                "width": 149,
-                "height": 142
+                "src": "assets/e613399950ba9fa04c587f9fd7f9adbaabe84af4a7ce33794d2b70dacda2c366.png",
+                "width": 126,
+                "height": 168
               }
             }
           },
-          "cropMethod": "label-row",
-          "stemSource": "left-of-options",
-          "cellCount": 4,
-          "analysisBlockCount": 0,
-          "warnings": []
+          "cropMethod": "override:row",
+          "warnings": [
+            "manual-override"
+          ]
         },
         {
           "id": "tuxing-p085-q02",
@@ -18130,7 +18055,6 @@
           "titlePage": 95,
           "pdfPage": 99,
           "title": "【 例 9 】( 2025 北京 事业 ) 左 图 为 给 定 的 多 面体 , 将 其 沿 过 A、B 、C 三 个 顶点 的 平面 切 开 后 ，",
-          "titleOcr": "【 例 9 】( 2025 北京 事业 ) 左 图 为 给 定 的 多 面体 , 将 其 沿 过 A、B 、C 三 个 顶点 的 平面 切 开 后 ，",
           "number": 9,
           "special": false,
           "section": "第七节 空间类",
@@ -18145,58 +18069,48 @@
             "D"
           ],
           "optionKind": "image",
+          "options": null,
           "bbox": {
             "title": [
               89.57,
               346.75,
               474.34,
               360.0
-            ],
-            "optionsBand": [
-              395.61,
-              460.41
-            ],
-            "stem": [
-              124.03,
-              392.61,
-              417.38,
-              395.61
             ]
           },
           "assets": {
             "stem": {
-              "src": "assets/09fd262123bccd6a40174ec8a47faec9e741ab54dffad38fc7bfa609aa8300ad.png",
-              "width": 1668,
-              "height": 15
+              "src": "assets/f2bd403a28dcf10a2fadeab99de11b3121e59e87d803126062bc1ca4e0bbafa4.png",
+              "width": 252,
+              "height": 239
             },
             "options": {
               "A": {
-                "src": "assets/2525b3c77ef0400598758460791e8c05eb2964c5915d3673bd445339da9a7d3c.png",
-                "width": 234,
-                "height": 279
+                "src": "assets/c8881e2ac4bc760901220eaa69911073659df64f6e58801146dfebd2d11bf673.png",
+                "width": 155,
+                "height": 223
               },
               "B": {
-                "src": "assets/2cf7205f5cbbafca6d8413a63d4f73d5551d80ae7fa12d2129766f1bea78ac6f.png",
-                "width": 235,
-                "height": 307
+                "src": "assets/c7f54a65e8fce6a45564bb98be228286f44d2957f0858f7dacccb147445906c7.png",
+                "width": 153,
+                "height": 231
               },
               "C": {
-                "src": "assets/fca6e89528abc7840f0d4e53693e0a02563654bdca7fe74e7ed0de30248972d2.png",
-                "width": 236,
-                "height": 278
+                "src": "assets/31f101e3554b86e724a2377e4e72f8682f08a1a910031d3be3e7e8578576ab38.png",
+                "width": 153,
+                "height": 230
               },
               "D": {
-                "src": "assets/a49c002bd708c5483e29cffe0faa18ff98cdbbc414f6cdf45e721f1f66f6e151.png",
-                "width": 234,
-                "height": 300
+                "src": "assets/54817b6335cfb205f672668b2a811314661f737e4fb29b0435c7e2b13b5dfa10.png",
+                "width": 153,
+                "height": 236
               }
             }
           },
-          "cropMethod": "cell-band",
-          "stemSource": "same-block",
-          "cellCount": 4,
-          "analysisBlockCount": 0,
-          "warnings": []
+          "cropMethod": "override:row",
+          "warnings": [
+            "manual-override"
+          ]
         },
         {
           "id": "tuxing-p095-q04",
@@ -20892,9 +20806,9 @@
       },
       "assets": {
         "stem": {
-          "src": "assets/c150ecd6c71674f89de3497f3f3ef6a338120ed7604293b02bff5aa2d74cf57f.png",
-          "width": 13,
-          "height": 151
+          "src": "assets/d589220aec92df5cc2fd58013a2569fabdfb4c87c35db0aa92a24344dc722258.png",
+          "width": 869,
+          "height": 156
         },
         "options": {
           "A": {
@@ -20920,7 +20834,7 @@
         }
       },
       "cropMethod": "label-row",
-      "stemSource": "left-of-options",
+      "stemSource": "same-block-above",
       "cellCount": 4,
       "analysisBlockCount": 0,
       "warnings": []
@@ -21198,9 +21112,9 @@
       },
       "assets": {
         "stem": {
-          "src": "assets/cf7e54a26a55acc20a60c7e78a473626e701543402f9ff146b439665752cb92d.png",
-          "width": 14,
-          "height": 125
+          "src": "assets/c7157f285b102f22724f5062eb51e8b58cc173582040c83efdb1930c9309345a.png",
+          "width": 771,
+          "height": 128
         },
         "options": {
           "A": {
@@ -21231,7 +21145,7 @@
         }
       },
       "cropMethod": "label-row",
-      "stemSource": "left-of-options",
+      "stemSource": "same-block-above",
       "cellCount": 4,
       "analysisBlockCount": 2,
       "warnings": []
@@ -21499,9 +21413,9 @@
       },
       "assets": {
         "stem": {
-          "src": "assets/d8e9ad99d964be32d079735c68bff42b38c26e93a7689c3fa311a6904b899b5f.png",
-          "width": 6,
-          "height": 125
+          "src": "assets/edbf3e7fecc950427d6e8d92897463cbb77a23afb1e866e64dea4344317d9a3c.png",
+          "width": 710,
+          "height": 130
         },
         "options": {
           "A": {
@@ -21527,7 +21441,7 @@
         }
       },
       "cropMethod": "label-row",
-      "stemSource": "left-of-options",
+      "stemSource": "same-block-above",
       "cellCount": 4,
       "analysisBlockCount": 0,
       "warnings": []
@@ -22097,9 +22011,9 @@
       },
       "assets": {
         "stem": {
-          "src": "assets/8135e3ef49e5f953b2a33bdc55b5bff272a6d453becc04758ecc1a4005d0968e.png",
-          "width": 126,
-          "height": 141
+          "src": "assets/678eff9ce9d0e73e527babd5f8b7283ac0e61ee1a1538a198e2e217083158f07.png",
+          "width": 855,
+          "height": 144
         },
         "options": {
           "A": {
@@ -22130,7 +22044,7 @@
         }
       },
       "cropMethod": "label-row",
-      "stemSource": "left-of-options",
+      "stemSource": "same-block-above",
       "cellCount": 4,
       "analysisBlockCount": 1,
       "warnings": []
@@ -22695,9 +22609,9 @@
       },
       "assets": {
         "stem": {
-          "src": "assets/efcb4521a53446540e21d0000271f99a2c53ec232c1a629cdc09ee419dc409b3.png",
-          "width": 7,
-          "height": 147
+          "src": "assets/48a82de8441fb139978cf75272aaa1db25d31c1d86583e831820383c51704e8c.png",
+          "width": 868,
+          "height": 150
         },
         "options": {
           "A": {
@@ -22723,7 +22637,7 @@
         }
       },
       "cropMethod": "label-row",
-      "stemSource": "left-of-options",
+      "stemSource": "same-block-above",
       "cellCount": 4,
       "analysisBlockCount": 0,
       "warnings": []
@@ -23687,9 +23601,9 @@
       },
       "assets": {
         "stem": {
-          "src": "assets/290cc97d737a978a95366d1011e9a0971c925c8c5ebe00466c036be28cf613d9.png",
-          "width": 6,
-          "height": 120
+          "src": "assets/5f5c7b3f0b89e14e2d76d44c320b10152d5b010d1fc3db3f9bf417ff484bb4a4.png",
+          "width": 696,
+          "height": 125
         },
         "options": {
           "A": {
@@ -23715,7 +23629,7 @@
         }
       },
       "cropMethod": "label-row",
-      "stemSource": "left-of-options",
+      "stemSource": "same-block-above",
       "cellCount": 4,
       "analysisBlockCount": 0,
       "warnings": []
@@ -23967,9 +23881,9 @@
       },
       "assets": {
         "stem": {
-          "src": "assets/41a4f51461ece43ff058e798cb42a2bf4ed6d60874782fc9a61dd8f90b7226af.png",
-          "width": 9,
-          "height": 109
+          "src": "assets/2349eaeca3d5c167acf4d2aa52fb043fd5bcd5cb95269d3d7ea354160c2a60ca.png",
+          "width": 601,
+          "height": 112
         },
         "options": {
           "A": {
@@ -23995,7 +23909,7 @@
         }
       },
       "cropMethod": "label-row",
-      "stemSource": "left-of-options",
+      "stemSource": "same-block-above",
       "cellCount": 4,
       "analysisBlockCount": 0,
       "warnings": []
@@ -24607,9 +24521,9 @@
       },
       "assets": {
         "stem": {
-          "src": "assets/21a454a46b9e60ad59c5df2dff5f8b3aad5dbf2dedd83667b8e86a3315b310c2.png",
-          "width": 8,
-          "height": 118
+          "src": "assets/4533b0e155967f1207526f8a3b1793abd846bac01fc171c0144da6f2a5f144a4.png",
+          "width": 649,
+          "height": 122
         },
         "options": {
           "A": {
@@ -24635,7 +24549,7 @@
         }
       },
       "cropMethod": "label-row",
-      "stemSource": "left-of-options",
+      "stemSource": "same-block-above",
       "cellCount": 4,
       "analysisBlockCount": 0,
       "warnings": []
@@ -24646,7 +24560,6 @@
       "titlePage": 47,
       "pdfPage": 51,
       "title": "【 例 5】 所 有 面 - 只 有 2 种 面 - 运算",
-      "titleOcr": "【 例 5】 所 有 面 - 只 有 2 种 面 - 运算",
       "number": 5,
       "special": false,
       "section": "第五节 数量规律",
@@ -24660,59 +24573,44 @@
         "C",
         "D"
       ],
-      "optionKind": "image",
+      "optionKind": "text",
+      "options": [
+        {
+          "key": "A",
+          "text": "①②④，③⑤⑥"
+        },
+        {
+          "key": "B",
+          "text": "①③⑤，②④⑥"
+        },
+        {
+          "key": "C",
+          "text": "①②⑥，③④⑤"
+        },
+        {
+          "key": "D",
+          "text": "①④⑥，②③⑤"
+        }
+      ],
       "bbox": {
         "title": [
           89.57,
           353.95,
           244.8,
           367.49
-        ],
-        "optionsBand": [
-          613.63,
-          649.08
-        ],
-        "stem": [
-          191.5,
-          593.51,
-          387.53,
-          613.63
         ]
       },
       "assets": {
         "stem": {
-          "src": "assets/d07081391009e34119878264b451c7540c60ea21b539a1d310f68cc5f1d0fc3e.png",
-          "width": 896,
-          "height": 90
-        },
-        "options": {
-          "A": {
-            "src": "assets/7b5d27ca7392a833445cdcecf20613bce3857ee854526ebc43abce5957abd14a.png",
-            "width": 197,
-            "height": 160
-          },
-          "B": {
-            "src": "assets/bfa93cc0948fc58530e5b5e6a61fb1b3a15b6546335966d597afd21041dd38ca.png",
-            "width": 151,
-            "height": 160
-          },
-          "C": {
-            "src": "assets/253ed33a4bdb32bd512df17ad0daed05f91f7410f0217c162a57e7eba9060afc.png",
-            "width": 192,
-            "height": 160
-          },
-          "D": {
-            "src": "assets/1d10aafc0fbeb07ab00137f0a120036f481e8a2d804f1721c89e8cd3f7238313.png",
-            "width": 156,
-            "height": 160
-          }
+          "src": "assets/8d351471f2bf9b8f93100dfd3ba8827a9a8ce69c138d2329d24ae8a250f57178.png",
+          "width": 694,
+          "height": 106
         }
       },
-      "cropMethod": "cell-band",
-      "stemSource": "same-block",
-      "cellCount": 4,
-      "analysisBlockCount": 0,
-      "warnings": []
+      "cropMethod": "override:text-options",
+      "warnings": [
+        "manual-override"
+      ]
     },
     {
       "id": "tuxing-p048-q01",
@@ -25689,9 +25587,9 @@
       },
       "assets": {
         "stem": {
-          "src": "assets/1207ee787bb04f1adae62b98673bd877a1c614228a692b620d00fe054fcd901c.png",
-          "width": 6,
-          "height": 108
+          "src": "assets/cf005a2b35891c1561567df025322b7bb884a04dd90972dbd00bf09c878e252b.png",
+          "width": 594,
+          "height": 110
         },
         "options": {
           "A": {
@@ -25717,7 +25615,7 @@
         }
       },
       "cropMethod": "label-row",
-      "stemSource": "left-of-options",
+      "stemSource": "same-block-above",
       "cellCount": 4,
       "analysisBlockCount": 0,
       "warnings": []
@@ -25974,9 +25872,9 @@
       },
       "assets": {
         "stem": {
-          "src": "assets/aab145b4981c9ded4a7a31ed413aec641300fc329ff392e2f14075d4543178db.png",
-          "width": 9,
-          "height": 92
+          "src": "assets/39c347866977da00ac31362352f0255f47f84c45c9e5a9ca38f846a6dead609e.png",
+          "width": 557,
+          "height": 98
         },
         "options": {
           "A": {
@@ -26002,7 +25900,7 @@
         }
       },
       "cropMethod": "label-row",
-      "stemSource": "left-of-options",
+      "stemSource": "same-block-above",
       "cellCount": 4,
       "analysisBlockCount": 0,
       "warnings": []
@@ -26647,7 +26545,6 @@
       "titlePage": 65,
       "pdfPage": 69,
       "title": "【 例 8】 (2026 浙 江 ) 把 下 面 的 六 个 图 形 分 为 两 类 ， 使 每 一 类 图 形 都 有 各 自 的 共同 特征 或",
-      "titleOcr": "【 例 8】 (2026 浙 江 ) 把 下 面 的 六 个 图 形 分 为 两 类 ， 使 每 一 类 图 形 都 有 各 自 的 共同 特征 或",
       "number": 8,
       "special": false,
       "section": "第五节 数量规律",
@@ -26661,59 +26558,44 @@
         "C",
         "D"
       ],
-      "optionKind": "image",
+      "optionKind": "text",
+      "options": [
+        {
+          "key": "A",
+          "text": "①②④，③⑤⑥"
+        },
+        {
+          "key": "B",
+          "text": "①③④，②⑤⑥"
+        },
+        {
+          "key": "C",
+          "text": "①③⑤，②④⑥"
+        },
+        {
+          "key": "D",
+          "text": "①④⑥，②③⑤"
+        }
+      ],
       "bbox": {
         "title": [
           89.57,
           256.03,
           475.78,
           271.58
-        ],
-        "optionsBand": [
-          519.04,
-          543.95
-        ],
-        "stem": [
-          195.87,
-          516.4,
-          345.55,
-          519.04
         ]
       },
       "assets": {
         "stem": {
-          "src": "assets/9b51e7310bd85874af6c9795802d933890d9711e0bffef6eac434913e75ec06e.png",
-          "width": 793,
-          "height": 12
-        },
-        "options": {
-          "A": {
-            "src": "assets/45b3e516e77050250793d64999df913dbb4c1f6c508d5e57476a616e9e67a7a3.png",
-            "width": 128,
-            "height": 130
-          },
-          "B": {
-            "src": "assets/e0e44fe0a9f774355b61d5716e85b4cf271d1e5d2b5379b2e18acfb15e910134.png",
-            "width": 128,
-            "height": 130
-          },
-          "C": {
-            "src": "assets/e7e6d3dd1cd24cd74ad86e01d2a0868d20cf096680f8e9ba3e30011ec619b1be.png",
-            "width": 122,
-            "height": 130
-          },
-          "D": {
-            "src": "assets/9e0a85ec1d76bd7553cd5a2c3d4ffdd295bb80c9f350b677db6361398ea0021e.png",
-            "width": 128,
-            "height": 130
-          }
+          "src": "assets/f7192ba11247082a59f716fc72a44aab42c298379ce1588c82fcd5ef1063d88a.png",
+          "width": 466,
+          "height": 337
         }
       },
-      "cropMethod": "cell-band",
-      "stemSource": "same-block",
-      "cellCount": 4,
-      "analysisBlockCount": 0,
-      "warnings": []
+      "cropMethod": "override:text-options",
+      "warnings": [
+        "manual-override"
+      ]
     },
     {
       "id": "tuxing-p065-q03",
@@ -26746,30 +26628,30 @@
       },
       "assets": {
         "stem": {
-          "src": "assets/ec3d51bc423f8e67a2cb8a84d87538bee7a3b313a787a7cc618208b1f5b29863.png",
-          "width": 783,
-          "height": 42
+          "src": "assets/764e330c9ecfde75067288f0fd200773a7b27977c10d1954a54c6b053915bc00.png",
+          "width": 600,
+          "height": 105
         },
         "options": {
           "A": {
-            "src": "assets/8c8bd943b614af3a4a834c91c5b8e92d50165aeaee7511527accf3177dc7d539.png",
-            "width": 202,
-            "height": 219
+            "src": "assets/56a1a4301646550fb24c112772b3fb14e0721bc8e93719e093cd5704295e8807.png",
+            "width": 149,
+            "height": 141
           },
           "B": {
-            "src": "assets/f934b0a2207363df7d962b55e5b113d1b12337fb6b6e1da576aa7e434df15aae.png",
-            "width": 209,
-            "height": 219
+            "src": "assets/0c36463d15e58497b05a5e889a1c842cd3835c7c3355033fe4c8ea457a2fcd30.png",
+            "width": 151,
+            "height": 141
           },
           "C": {
-            "src": "assets/9953b309fad85a4dcdca6c9fcf395c2f042ff7db0cec6e34123811e59f1ceac2.png",
-            "width": 209,
-            "height": 219
+            "src": "assets/d1d341b7e3d0f6d84ff85fc56efa75a39a1fda51fef9fa182a10f7b18df23ab6.png",
+            "width": 151,
+            "height": 141
           },
           "D": {
-            "src": "assets/1196e69a84da46c7bbf0bc620617a6f9c4a5c868ee2a372f73f9dcb3874e46ca.png",
-            "width": 203,
-            "height": 219
+            "src": "assets/2202f19112e85be92e9192c359b59d2db755f71b4d8d78f873aa08e4ed619f4f.png",
+            "width": 149,
+            "height": 141
           }
         }
       },
@@ -27550,7 +27432,6 @@
       "titlePage": 73,
       "pdfPage": 77,
       "title": "【 例 5 】 相交 线 - 长 短",
-      "titleOcr": "【 例 5 】 相交 线 - 长 短",
       "number": 5,
       "special": false,
       "section": "第六节 图形关系",
@@ -27564,59 +27445,44 @@
         "C",
         "D"
       ],
-      "optionKind": "image",
+      "optionKind": "text",
+      "options": [
+        {
+          "key": "A",
+          "text": "①④⑥，②③⑤"
+        },
+        {
+          "key": "B",
+          "text": "①③⑤，②④⑥"
+        },
+        {
+          "key": "C",
+          "text": "①②⑤，③④⑥"
+        },
+        {
+          "key": "D",
+          "text": "①②⑥，③④⑤"
+        }
+      ],
       "bbox": {
         "title": [
           89.57,
           273.89,
           184.32,
           287.71
-        ],
-        "optionsBand": [
-          542.59,
-          577.73
-        ],
-        "stem": [
-          70.0,
-          287.71,
-          470.0,
-          542.59
         ]
       },
       "assets": {
         "stem": {
-          "src": "assets/4e041bfa638662286d609f75785889477a76524f6bcfe3370438b5db23ebeee5.png",
-          "width": 596,
-          "height": 28
-        },
-        "options": {
-          "A": {
-            "src": "assets/5d7eb2c2d001568b63dde7941ea7c85b6caa93be753939fd9762b5f00e656802.png",
-            "width": 215,
-            "height": 153
-          },
-          "B": {
-            "src": "assets/66aae3a13f6cb24fcf5d8d1ac67a8a52e24561cf0d4d684d74d014e89525cc3c.png",
-            "width": 197,
-            "height": 135
-          },
-          "C": {
-            "src": "assets/dbf539bd5bc771b17ebafab38e93e7a680514eb02f8062da1b4bd714065ef45b.png",
-            "width": 182,
-            "height": 120
-          },
-          "D": {
-            "src": "assets/2544d9f1429a796334d670d1b818565a771d16624b78e3ce518620f5aa192ee9.png",
-            "width": 152,
-            "height": 116
-          }
+          "src": "assets/c9ca3dcb4f6500511111120b1959a9e907cb7ab6e39d3090a4fe21fb41ee52ef.png",
+          "width": 562,
+          "height": 405
         }
       },
-      "cropMethod": "generic-row",
-      "stemSource": "same-block",
-      "cellCount": 4,
-      "analysisBlockCount": 0,
-      "warnings": []
+      "cropMethod": "override:text-options",
+      "warnings": [
+        "manual-override"
+      ]
     },
     {
       "id": "tuxing-p074-q01",
@@ -28716,7 +28582,6 @@
       "titlePage": 83,
       "pdfPage": 87,
       "title": "【 例 12 】 高 频 模型 中 - 两 个 六 面体",
-      "titleOcr": "【 例 12 】 高 频 模型 中 - 两 个 六 面体",
       "number": 12,
       "special": false,
       "section": "第七节 空间类",
@@ -28730,59 +28595,44 @@
         "C",
         "D"
       ],
-      "optionKind": "image",
+      "optionKind": "text",
+      "options": [
+        {
+          "key": "A",
+          "text": "②和④"
+        },
+        {
+          "key": "B",
+          "text": "②和③"
+        },
+        {
+          "key": "C",
+          "text": "①和④"
+        },
+        {
+          "key": "D",
+          "text": "①和③"
+        }
+      ],
       "bbox": {
         "title": [
           89.57,
           451.87,
           239.04,
           465.41
-        ],
-        "optionsBand": [
-          602.28,
-          644.74
-        ],
-        "stem": [
-          144.75,
-          582.37,
-          396.67,
-          602.28
         ]
       },
       "assets": {
         "stem": {
-          "src": "assets/ebb33f64aa22bef020716650a26244dcb96c7df9ebd02d91771e75dbc82efd18.png",
-          "width": 1050,
-          "height": 81
-        },
-        "options": {
-          "A": {
-            "src": "assets/91f3fdff8342c6e7a8442d709f9dbcd4d253f7e8ef38367496572f26d11b5693.png",
-            "width": 234,
-            "height": 175
-          },
-          "B": {
-            "src": "assets/57345b446876b7c8b2a570941179193a62bd805483b674bcd87a91af8d412451.png",
-            "width": 234,
-            "height": 175
-          },
-          "C": {
-            "src": "assets/04cbac34a0f8a935d2e7133fbfead3e9f2cd1d0df338124220aac18d0e80b3cf.png",
-            "width": 234,
-            "height": 175
-          },
-          "D": {
-            "src": "assets/30e8043b1dfb5140e97c629635abaa60028c388b3b41a670a4d628d4fcde9e6a.png",
-            "width": 232,
-            "height": 175
-          }
+          "src": "assets/4fc9bdc561b1a19969ddbebf85a5c762ebad8832fd865edd055355a017ba7a35.png",
+          "width": 863,
+          "height": 422
         }
       },
-      "cropMethod": "cell-band",
-      "stemSource": "same-block",
-      "cellCount": 4,
-      "analysisBlockCount": 0,
-      "warnings": []
+      "cropMethod": "override:text-options",
+      "warnings": [
+        "manual-override"
+      ]
     },
     {
       "id": "tuxing-p084-q01",
@@ -28996,7 +28846,6 @@
       "titlePage": 85,
       "pdfPage": 89,
       "title": "【 例 1 】 箭 头 法",
-      "titleOcr": "【 例 1 】 箭 头 法",
       "number": 1,
       "special": false,
       "section": "第七节 空间类",
@@ -29011,58 +28860,48 @@
         "D"
       ],
       "optionKind": "image",
+      "options": null,
       "bbox": {
         "title": [
           89.57,
           462.24,
           152.35,
           475.78
-        ],
-        "optionsBand": [
-          507.08,
-          538.27
-        ],
-        "stem": [
-          70.0,
-          475.78,
-          470.0,
-          507.08
         ]
       },
       "assets": {
         "stem": {
-          "src": "assets/40c1f0d8ca0287acb9d3e748b08f5aec8d250e31a919fcd9c27c9404818fb9a4.png",
-          "width": 52,
-          "height": 138
+          "src": "assets/248e813f97791d148f138f5ce73e333ced26aa194c9e888bc5fc0297327f948c.png",
+          "width": 197,
+          "height": 169
         },
         "options": {
           "A": {
-            "src": "assets/d26d57e2410ff8e0fa1937e54347179030f35000206a2be7187c07b2130bf9d9.png",
-            "width": 149,
-            "height": 142
+            "src": "assets/c412b92ec88af6e78cc8de44137bd525f4c3096c63d2d55fde10f736a5d0346a.png",
+            "width": 125,
+            "height": 168
           },
           "B": {
-            "src": "assets/2d3daebb996759d3374c0bede7667affb940c3d41351a13935c30bd8dabfa777.png",
-            "width": 149,
-            "height": 142
+            "src": "assets/4824bb64a9335c2cc3c0bb387fae7945e90d3e2739cda1b9b47028c1695692aa.png",
+            "width": 126,
+            "height": 168
           },
           "C": {
-            "src": "assets/31f9e6ae54050a8ffd5219c6a23ad65d474f815dc6ab04ff857b3ebd2d6f0adb.png",
-            "width": 149,
-            "height": 142
+            "src": "assets/7c68944a31abbdb637a423f70d4196faa3e522a0be550c675d2042a90b2437dc.png",
+            "width": 126,
+            "height": 169
           },
           "D": {
-            "src": "assets/771c6b1f8ffecfb207d290a905b90bf2aa0dbbebc37375f6cf9db8c18ef1abda.png",
-            "width": 149,
-            "height": 142
+            "src": "assets/e613399950ba9fa04c587f9fd7f9adbaabe84af4a7ce33794d2b70dacda2c366.png",
+            "width": 126,
+            "height": 168
           }
         }
       },
-      "cropMethod": "label-row",
-      "stemSource": "left-of-options",
-      "cellCount": 4,
-      "analysisBlockCount": 0,
-      "warnings": []
+      "cropMethod": "override:row",
+      "warnings": [
+        "manual-override"
+      ]
     },
     {
       "id": "tuxing-p085-q02",
@@ -30637,7 +30476,6 @@
       "titlePage": 95,
       "pdfPage": 99,
       "title": "【 例 9 】( 2025 北京 事业 ) 左 图 为 给 定 的 多 面体 , 将 其 沿 过 A、B 、C 三 个 顶点 的 平面 切 开 后 ，",
-      "titleOcr": "【 例 9 】( 2025 北京 事业 ) 左 图 为 给 定 的 多 面体 , 将 其 沿 过 A、B 、C 三 个 顶点 的 平面 切 开 后 ，",
       "number": 9,
       "special": false,
       "section": "第七节 空间类",
@@ -30652,58 +30490,48 @@
         "D"
       ],
       "optionKind": "image",
+      "options": null,
       "bbox": {
         "title": [
           89.57,
           346.75,
           474.34,
           360.0
-        ],
-        "optionsBand": [
-          395.61,
-          460.41
-        ],
-        "stem": [
-          124.03,
-          392.61,
-          417.38,
-          395.61
         ]
       },
       "assets": {
         "stem": {
-          "src": "assets/09fd262123bccd6a40174ec8a47faec9e741ab54dffad38fc7bfa609aa8300ad.png",
-          "width": 1668,
-          "height": 15
+          "src": "assets/f2bd403a28dcf10a2fadeab99de11b3121e59e87d803126062bc1ca4e0bbafa4.png",
+          "width": 252,
+          "height": 239
         },
         "options": {
           "A": {
-            "src": "assets/2525b3c77ef0400598758460791e8c05eb2964c5915d3673bd445339da9a7d3c.png",
-            "width": 234,
-            "height": 279
+            "src": "assets/c8881e2ac4bc760901220eaa69911073659df64f6e58801146dfebd2d11bf673.png",
+            "width": 155,
+            "height": 223
           },
           "B": {
-            "src": "assets/2cf7205f5cbbafca6d8413a63d4f73d5551d80ae7fa12d2129766f1bea78ac6f.png",
-            "width": 235,
-            "height": 307
+            "src": "assets/c7f54a65e8fce6a45564bb98be228286f44d2957f0858f7dacccb147445906c7.png",
+            "width": 153,
+            "height": 231
           },
           "C": {
-            "src": "assets/fca6e89528abc7840f0d4e53693e0a02563654bdca7fe74e7ed0de30248972d2.png",
-            "width": 236,
-            "height": 278
+            "src": "assets/31f101e3554b86e724a2377e4e72f8682f08a1a910031d3be3e7e8578576ab38.png",
+            "width": 153,
+            "height": 230
           },
           "D": {
-            "src": "assets/a49c002bd708c5483e29cffe0faa18ff98cdbbc414f6cdf45e721f1f66f6e151.png",
-            "width": 234,
-            "height": 300
+            "src": "assets/54817b6335cfb205f672668b2a811314661f737e4fb29b0435c7e2b13b5dfa10.png",
+            "width": 153,
+            "height": 236
           }
         }
       },
-      "cropMethod": "cell-band",
-      "stemSource": "same-block",
-      "cellCount": 4,
-      "analysisBlockCount": 0,
-      "warnings": []
+      "cropMethod": "override:row",
+      "warnings": [
+        "manual-override"
+      ]
     },
     {
       "id": "tuxing-p095-q04",
@@ -32035,6 +31863,6 @@
     "subQuestions": 0,
     "numbered": 160,
     "special": 1,
-    "textOptions": 22
+    "textOptions": 26
   }
 }

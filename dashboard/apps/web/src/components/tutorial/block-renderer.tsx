@@ -31,7 +31,12 @@ import { BlockNote } from "@/components/tutorial/block-note";
  *  - example-reveal / material-highlight / argument-structure / argument-sort 是客户端小岛
  *  - 未知块走 <details> 原始 JSON
  */
-function renderBlock(block: RawBlock, tutorialKey: string, pdfPageGroup: PdfPageEntry[]) {
+function renderBlock(
+  block: RawBlock,
+  tutorialKey: string,
+  zoomable: boolean,
+  pdfPageGroup: PdfPageEntry[],
+) {
   if (isBlockOfType(block, "prose")) return <ProseBlock block={block} />;
   if (isBlockOfType(block, "section-heading")) {
     return <SectionHeadingBlock block={block} />;
@@ -39,19 +44,47 @@ function renderBlock(block: RawBlock, tutorialKey: string, pdfPageGroup: PdfPage
   if (isBlockOfType(block, "callout")) return <CalloutBlock block={block} />;
   if (isBlockOfType(block, "tip")) return <TipBlock block={block} />;
   if (isBlockOfType(block, "key-point")) {
-    return <KeyPointBlock block={block} />;
+    return (
+      <KeyPointBlock
+        block={block}
+        tutorialKey={tutorialKey}
+        zoomable={zoomable}
+      />
+    );
   }
   if (isBlockOfType(block, "table")) return <DataTable table={block} />;
   if (isBlockOfType(block, "formula")) return <FormulaBlock block={block} />;
   if (isBlockOfType(block, "flow")) return <FlowBlock block={block} />;
-  if (isBlockOfType(block, "compare")) return <CompareBlock block={block} />;
+  if (isBlockOfType(block, "compare")) {
+    return (
+      <CompareBlock
+        block={block}
+        tutorialKey={tutorialKey}
+        zoomable={zoomable}
+      />
+    );
+  }
   if (isBlockOfType(block, "accordion")) {
     return <AccordionBlock block={block} />;
   }
   if (isBlockOfType(block, "card-grid")) {
-    return <CardGridBlock block={block} />;
+    return (
+      <CardGridBlock
+        block={block}
+        tutorialKey={tutorialKey}
+        zoomable={zoomable}
+      />
+    );
   }
-  if (isBlockOfType(block, "media")) return <MediaBlock block={block} />;
+  if (isBlockOfType(block, "media")) {
+    return (
+      <MediaBlock
+        block={block}
+        tutorialKey={tutorialKey}
+        zoomable={zoomable}
+      />
+    );
+  }
   if (isBlockOfType(block, "cta-panel")) {
     return <CtaPanelBlock block={block} tutorialKey={tutorialKey} />;
   }
@@ -101,10 +134,12 @@ export function BlockRenderer({
   block,
   tutorialKey = "ziliaofenxi",
   pdfPageGroup = [],
+  zoomable = tutorialKey === "tuxing",
 }: {
   block: RawBlock;
   tutorialKey?: string;
   pdfPageGroup?: PdfPageEntry[];
+  zoomable?: boolean;
 }) {
   return (
     <div
@@ -116,7 +151,7 @@ export function BlockRenderer({
       {NOTE_BLOCK_TYPES.has(block.type) ? (
         <BlockNote blockId={block.id} />
       ) : null}
-      {renderBlock(block, tutorialKey, pdfPageGroup)}
+      {renderBlock(block, tutorialKey, zoomable, pdfPageGroup)}
     </div>
   );
 }

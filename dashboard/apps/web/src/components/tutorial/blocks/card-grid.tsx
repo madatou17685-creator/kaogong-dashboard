@@ -10,7 +10,15 @@ const COLUMN_CLASSES: Record<number, string> = {
   4: "sm:grid-cols-2 lg:grid-cols-4",
 };
 
-export function CardGridBlock({ block }: { block: RawCardGridBlock }) {
+export function CardGridBlock({
+  block,
+  tutorialKey,
+  zoomable = false,
+}: {
+  block: RawCardGridBlock;
+  tutorialKey?: string;
+  zoomable?: boolean;
+}) {
   const columns = block.columns ?? block.cards.length;
 
   return (
@@ -23,7 +31,14 @@ export function CardGridBlock({ block }: { block: RawCardGridBlock }) {
             key={card.id ?? index}
             className="min-w-0 rounded-card border border-line bg-surface p-4"
           >
-            {card.media ? <Figure media={card.media} className="mb-3" /> : null}
+            {card.media ? (
+              <Figure
+                media={card.media}
+                className="mb-3"
+                tutorialKey={tutorialKey}
+                zoomable={zoomable}
+              />
+            ) : null}
             <h3 className="text-sm font-semibold text-ink">{card.title}</h3>
             <ul className="mt-2 space-y-1.5">
               {card.points.map((point, pointIndex) => (

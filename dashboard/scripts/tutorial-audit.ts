@@ -20,6 +20,7 @@ const AUDITORS: Record<string, string> = {
   yanyu: "audit-yanyu.ts",
   xingshi: "audit-xingshi.ts",
   lunzheng: "audit-lunzheng.ts",
+  tuxing: "audit-tuxing.ts",
 };
 
 function main(): void {

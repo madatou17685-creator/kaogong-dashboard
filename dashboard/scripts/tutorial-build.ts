@@ -20,6 +20,7 @@ const BUILDERS: Record<string, string> = {
   yanyu: "build-yanyu.ts",
   xingshi: "build-xingshi.ts",
   lunzheng: "build-lunzheng.ts",
+  tuxing: "build-tuxing.ts",
 };
 
 function main(): void {
@@ -37,11 +38,12 @@ function main(): void {
   if (key === "--help" || key === "-h") {
     console.log(
       [
-        "用法：npm run tutorial:build -- --tutorial <yanyu|xingshi|lunzheng> [--all | --page <id>] [--dry-run]",
+        "用法：npm run tutorial:build -- --tutorial <yanyu|xingshi|lunzheng|tuxing> [--all | --page <id>] [--dry-run]",
         "",
         "  yanyu     张弓言语十二箭（29 页）",
         "  xingshi   形式逻辑（薛睿）（34 页计划，按章导入）",
         "  lunzheng  论证逻辑（薛睿）（78 页计划，按批导入）",
+        "  tuxing    图形推理（刘义恒）（36 页计划，按批导入）",
       ].join("\n"),
     );
     return;

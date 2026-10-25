@@ -80,12 +80,12 @@ python3 scripts/pdf/extract-tuxing.py --check
 ## 全量状态（2026-10-25）
 
 - 已跑印 1–103 正文，**161 题全部收录**：160 条 `answer-key` + 1 条 `red-pen+logic`（第 161 题）。
-- 选项：图片选项 **139** 题（556 张选项图）、文字选项 **22** 题；**161/161 为 4 选项，5 选项 0 题**。
-- 资产：160 张 stem + 556 张选项图 + 14 张解析 = **730 条引用**；内容寻址去重；0 缺失。
+- 选项：图片选项 **135** 题（540 张选项图）、文字选项 **26** 题；**161/161 为 4 选项，5 选项 0 题**。
+- 资产：160 张 stem + 540 张选项图 + 14 张解析 = **714 条引用**；内容寻址去重；0 缺失。
 - 无 stem 例外：**1 条**（印84 例13 纯文字题干，`_noStemAllowed`，`tuxing-p084-q01`），其余 160 题都有 stem。
 - `exceptions.json`：**49 条全部 resolved / 0 open**；kind 汇总：
-  `cross-page 5 / layout-row 17 / layout-quad 2 / layout-text-options 22 / layout-parts 1 / left-right 1 / no-stem 1`。
-- 泄漏：题干/选项 OCR **全量 716 张**（160 stem + 556 选项图；477 有文字 / 239 纯图形为空 / 0 OCR 失败），
+  `cross-page 5 / layout-row 19 / layout-quad 2 / layout-text-options 26 / layout-parts 1 / left-right 1 / no-stem 1`。
+- 泄漏：题干/选项 OCR **全量 700 张**（160 stem + 540 选项图；475 有文字 / 225 纯图形为空 / 0 OCR 失败），
   **0** 处「解密/解析/答案」，**0** 处下一题「例N+1」。
 - 覆盖：`source-pages.json` 覆盖印 1–132；`question-inventory.json` `scope: "full"`。
 - 20 题非随机抽检见 `qa-crops.md` 末尾；答案 20/20 与答案页一致。
@@ -94,6 +94,22 @@ python3 scripts/pdf/extract-tuxing.py --check
 ```bash
 # 终检（TS，含 OCR 泄漏检查）
 node --experimental-strip-types scripts/audit-tuxing.ts --check
+```
+
+## 教程骨架状态（M14.1）
+
+- registry 已注册 `tuxing`（`/tutorials/tuxing`）；`build-tuxing.ts` 写全 **36 页 PLAN**；
+  `tuxing-keypoints.ts` 覆盖 36 页，路径全部存在于 `keypoint_catalog`。
+- 已导入 **1/36 页**：`tuxing-c1-p3`（平移 1–4，8 块 / 4 题 / 20 张图）。
+- UI：题干图可放大（Esc/背景/关闭按钮），图片选项 2×2（移动端）/4 列（桌面），
+  `analysisSupplements` 支持 `float-right`，`key-point` 支持 `media-left/right`，
+  富文本支持 `highlight-yellow/green`。
+- `Figure` 默认 `tutorialKey="ziliaofenxi"`、`zoomable=false`，旧教程行为不变。
+- TX-21 口径：只允许 `tuxing-p084-q01` 一条无 `stemMedia`（纯文字题干），其余题必须有 stem。
+
+```bash
+npm run tutorial:build:tuxing -- --page tuxing-c1-p3
+npm run tutorial:verify -- --tutorial tuxing
 ```
 
 ## 小样本状态（2026-10-25，已归档）

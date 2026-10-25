@@ -34,6 +34,7 @@ const ROUTES = [
   { path: "/plan", slug: "plan" },
   { path: "/settings", slug: "settings" },
   { path: "/tutorials", slug: "tutorials" },
+  { path: "/tutorials/tuxing/tuxing-c1-p3", slug: "tutorials-tuxing-c1-p3" },
   { path: "/tutorials/lunzheng/lunzheng-c0-p1", slug: "tutorials-lunzheng-c0-p1" },
   { path: "/tutorials/lunzheng/lunzheng-c2-p1", slug: "tutorials-lunzheng-c2-p1" },
   { path: "/tutorials/lunzheng/lunzheng-c3-p1", slug: "tutorials-lunzheng-c3-p1" },

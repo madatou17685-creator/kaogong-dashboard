@@ -774,9 +774,20 @@ def build_question_from_labeled_row(
             rel, width, height = save_asset(trim_white(part), grayscale=True)
             options[letter] = {"src": rel, "width": width, "height": height}
 
-    # 题干：选项格左侧（题干在左）或同一块上方（题干在上）
+    # 题干：同一块上方（题干在上）或选项格左侧（题干在左）；按墨迹择优
     stem_image: Optional[Image.Image] = None
     stem_source = "same-block-above"
+    above_image: Optional[Image.Image] = None
+    left_image: Optional[Image.Image] = None
+    above_px = int(
+        (row_top_pt - block.bbox[1])
+        / max(1e-6, block.bbox[3] - block.bbox[1])
+        * block.height
+    )
+    if above_px > 8:
+        part = crop_block_pixels(block, [0, 0, block.width, above_px - 2])
+        if part is not None:
+            above_image = trim_white(part)
     first_cell_left = centers_pt[0] - spacing / 2.0
     if first_cell_left > block.bbox[0] + 10:
         part = crop_block_region(
@@ -788,18 +799,20 @@ def build_question_from_labeled_row(
             margin_pt=1.0,
         )
         if part is not None:
-            stem_image = trim_white(part)
+            left_image = trim_white(part)
+    if above_image is not None and left_image is not None:
+        above_ink = ink_pixels(above_image)
+        left_ink = ink_pixels(left_image)
+        if above_ink >= max(100, left_ink * 0.5):
+            stem_image = above_image
+        else:
+            stem_image = left_image
             stem_source = "left-of-options"
-    if stem_image is None:
-        above_px = int(
-            (row_top_pt - block.bbox[1])
-            / max(1e-6, block.bbox[3] - block.bbox[1])
-            * block.height
-        )
-        if above_px > 8:
-            part = crop_block_pixels(block, [0, 0, block.width, above_px - 2])
-            if part is not None:
-                stem_image = trim_white(part)
+    elif above_image is not None:
+        stem_image = above_image
+    elif left_image is not None:
+        stem_image = left_image
+        stem_source = "left-of-options"
     if stem_image is None:
         above = [
             item
@@ -1233,6 +1246,10 @@ def trim_white(image: Image.Image, pad: int = 4) -> Image.Image:
     left = max(0, int(cols[0]) - pad)
     right = min(arr.shape[1], int(cols[-1]) + 1 + pad)
     return image.crop((left, top, right, bottom))
+
+
+def ink_pixels(image: Image.Image) -> int:
+    return int((np.array(image.convert("L")) < INK_THRESHOLD).sum())
 
 
 def compose_vertical(images: Sequence[Image.Image], gap: int = 10) -> Optional[Image.Image]:

@@ -1,6 +1,6 @@
 # 图推裁图 QA
 
-> 生成时间：2026-10-25T09:36:58.889827+00:00
+> 生成时间：2026-10-25T10:31:37.470921+00:00
 > 范围：正文印1–103
 
 | 题 id | 印页 | 题号 | 节/考点 | 选项类型 | stem | 选项 | 解析图 | 裁法 | warnings |
@@ -61,7 +61,7 @@
 | tuxing-p045-q02 | 45 | 2 | 第五节 数量规律 / 面 | image | ✓ | A,B,C,D | — | cell-band | — |
 | tuxing-p045-q03 | 45 | 3 | 第五节 数量规律 / 面 | image | ✓ | A,B,C,D | — | override:row | manual-override |
 | tuxing-p046-q01 | 46 | 4 | 第五节 数量规律 / 面 | image | ✓ | A,B,C,D | — | label-row | — |
-| tuxing-p047-q01 | 47 | 5 | 第五节 数量规律 / 面 | image | ✓ | A,B,C,D | — | cell-band | — |
+| tuxing-p047-q01 | 47 | 5 | 第五节 数量规律 / 面 | text | ✓ | 文字 4 | — | override:text-options | manual-override |
 | tuxing-p048-q01 | 48 | 6 | 第五节 数量规律 / 面 | image | ✓ | A,B,C,D | — | cell-band | — |
 | tuxing-p048-q02 | 48 | 7 | 第五节 数量规律 / 面 | image | ✓ | A,B,C,D | — | cell-band | — |
 | tuxing-p048-q03 | 48 | 8 | 第五节 数量规律 / 面 | image | ✓ | A,B,C,D | — | cell-band | — |
@@ -90,7 +90,7 @@
 | tuxing-p064-q02 | 64 | 5 | 第五节 数量规律 / 元素 | image | ✓ | A,B,C,D | — | cell-band | — |
 | tuxing-p064-q03 | 64 | 6 | 第五节 数量规律 / 元素 | image | ✓ | A,B,C,D | — | cell-band | — |
 | tuxing-p065-q01 | 65 | 7 | 第五节 数量规律 / 元素 | image | ✓ | A,B,C,D | — | cell-band | — |
-| tuxing-p065-q02 | 65 | 8 | 第五节 数量规律 / 元素 | image | ✓ | A,B,C,D | — | cell-band | — |
+| tuxing-p065-q02 | 65 | 8 | 第五节 数量规律 / 元素 | text | ✓ | 文字 4 | — | override:text-options | manual-override |
 | tuxing-p065-q03 | 65 | 9 | 第五节 数量规律 / 元素 | image | ✓ | A,B,C,D | — | override:row | manual-override |
 | tuxing-p066-q01 | 66 | 10 | 第五节 数量规律 / 元素 | image | ✓ | A,B,C,D | — | cell-band | — |
 | tuxing-p066-q02 | 66 | 11 | 第五节 数量规律 / 元素 | image | ✓ | A,B,C,D | — | cell-band | — |
@@ -103,7 +103,7 @@
 | tuxing-p072-q01 | 72 | 2 | 第六节 图形关系 / 图形关系 | text | ✓ | 文字 4 | — | override:text-options | manual-override |
 | tuxing-p072-q02 | 72 | 3 | 第六节 图形关系 / 图形关系 | image | ✓ | A,B,C,D | — | cell-band | — |
 | tuxing-p073-q01 | 73 | 4 | 第六节 图形关系 / 图形关系 | image | ✓ | A,B,C,D | — | cell-band | — |
-| tuxing-p073-q02 | 73 | 5 | 第六节 图形关系 / 图形关系 | image | ✓ | A,B,C,D | — | generic-row | — |
+| tuxing-p073-q02 | 73 | 5 | 第六节 图形关系 / 图形关系 | text | ✓ | 文字 4 | — | override:text-options | manual-override |
 | tuxing-p074-q01 | 74 | 6 | 第六节 图形关系 / 图形关系 | image | ✓ | A,B,C,D | — | override:row | manual-override |
 | tuxing-p074-q02 | 74 | 7 | 第六节 图形关系 / 图形关系 | text | ✓ | 文字 4 | — | override:text-options | manual-override |
 | tuxing-p074-q03 | 74 | 8 | 第六节 图形关系 / 图形关系 | text | ✓ | 文字 4 | — | override:text-options | manual-override |
@@ -120,11 +120,11 @@
 | tuxing-p082-q02 | 82 | 9 | 第七节 空间类 / 六面体 | image | ✓ | A,B,C,D | — | label-row | — |
 | tuxing-p082-q03 | 82 | 10 | 第七节 空间类 / 六面体 | image | ✓ | A,B,C,D | — | override:row | manual-override |
 | tuxing-p083-q01 | 83 | 11 | 第七节 空间类 / 六面体 | image | ✓ | A,B,C,D | — | label-row | — |
-| tuxing-p083-q02 | 83 | 12 | 第七节 空间类 / 六面体 | image | ✓ | A,B,C,D | — | cell-band | — |
+| tuxing-p083-q02 | 83 | 12 | 第七节 空间类 / 六面体 | text | ✓ | 文字 4 | — | override:text-options | manual-override |
 | tuxing-p084-q01 | 84 | 13 | 第七节 空间类 / 六面体 | image | ✗ | A,B,C,D | — | override:row | manual-override |
 | tuxing-p084-q02 | 84 | 14 | 第七节 空间类 / 六面体 | image | ✓ | A,B,C,D | — | label-row | — |
 | tuxing-p084-q03 | 84 | 15 | 第七节 空间类 / 六面体 | image | ✓ | A,B,C,D | — | cell-band | — |
-| tuxing-p085-q01 | 85 | 1 | 第七节 空间类 / 四面体 | image | ✓ | A,B,C,D | — | label-row | — |
+| tuxing-p085-q01 | 85 | 1 | 第七节 空间类 / 四面体 | image | ✓ | A,B,C,D | — | override:row | manual-override |
 | tuxing-p085-q02 | 85 | 2 | 第七节 空间类 / 四面体 | image | ✓ | A,B,C,D | — | label-row | — |
 | tuxing-p086-q01 | 86 | 3 | 第七节 空间类 / 四面体 | image | ✓ | A,B,C,D | — | label-row | — |
 | tuxing-p086-q02 | 86 | 1 | 第七节 空间类 / 多面体 | image | ✓ | A,B,C,D | — | override:row | manual-override |
@@ -147,7 +147,7 @@
 | tuxing-p094-q03 | 94 | 6 | 第七节 空间类 / 截面图 | image | ✓ | A,B,C,D | ✓ | label-row | — |
 | tuxing-p095-q01 | 95 | 7 | 第七节 空间类 / 截面图 | image | ✓ | A,B,C,D | — | label-row | — |
 | tuxing-p095-q02 | 95 | 8 | 第七节 空间类 / 截面图 | image | ✓ | A,B,C,D | — | label-row | — |
-| tuxing-p095-q03 | 95 | 9 | 第七节 空间类 / 截面图 | image | ✓ | A,B,C,D | — | cell-band | — |
+| tuxing-p095-q03 | 95 | 9 | 第七节 空间类 / 截面图 | image | ✓ | A,B,C,D | — | override:row | manual-override |
 | tuxing-p095-q04 | 95 | 10 | 第七节 空间类 / 截面图 | image | ✓ | A,B,C,D | — | label-row | — |
 | tuxing-p096-q01 | 96 | 1 | 第七节 空间类 / 立体拼合 | image | ✓ | A,B,C,D | — | label-row | — |
 | tuxing-p096-q02 | 96 | 2 | 第七节 空间类 / 立体拼合 | image | ✓ | A,B,C,D | — | cell-band | — |

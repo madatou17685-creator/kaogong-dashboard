@@ -5,6 +5,8 @@ import type { RawRichToken } from "@kg/tutorial";
 export const STYLE_CLASSES: Record<string, string> = {
   strong: "font-semibold text-ink",
   highlight: "rounded bg-accent/15 px-0.5 text-ink",
+  "highlight-yellow": "rounded bg-warning/15 px-0.5 text-ink",
+  "highlight-green": "rounded bg-positive/15 px-0.5 text-ink",
   "color-blue": "text-accent",
   "color-green": "text-positive",
   "color-rose": "text-negative",

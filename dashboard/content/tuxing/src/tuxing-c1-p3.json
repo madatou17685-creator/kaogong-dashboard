@@ -1,0 +1,348 @@
+{
+  "id": "tuxing-c1-p3",
+  "nodeId": "tuxing-tuxing-c1-p3",
+  "title": "1.3 平移基础：方向、步数、标记与九宫格",
+  "subtitle": "第一讲 · 1.3 平移基础（讲义印4–8；笔记P2–4）",
+  "accessLevel": "free",
+  "accessible": true,
+  "intro": [
+    {
+      "text": "本页用 4 道例题建立平移题的固定动作：找相同图案 → 定方向 → 数步数；16 宫格再分内外圈。"
+    }
+  ],
+  "sectionNav": {
+    "title": "本页导航",
+    "items": [
+      {
+        "id": "tuxing-c1-p3-nav-method",
+        "label": "平移判定",
+        "targetBlockId": "tuxing-c1-p3-b3"
+      },
+      {
+        "id": "tuxing-c1-p3-nav-q1",
+        "label": "例 1",
+        "targetBlockId": "tuxing-c1-p3-q1"
+      },
+      {
+        "id": "tuxing-c1-p3-nav-q2",
+        "label": "例 2",
+        "targetBlockId": "tuxing-c1-p3-q2"
+      },
+      {
+        "id": "tuxing-c1-p3-nav-q3",
+        "label": "例 3",
+        "targetBlockId": "tuxing-c1-p3-q3"
+      },
+      {
+        "id": "tuxing-c1-p3-nav-q4",
+        "label": "例 4",
+        "targetBlockId": "tuxing-c1-p3-q4"
+      }
+    ]
+  },
+  "blocks": [
+    {
+      "id": "tuxing-c1-p3-b1",
+      "type": "section-heading",
+      "title": "一、平移题先看方向与步数",
+      "subtitle": "相同图案 → 位置规律 → 平移"
+    },
+    {
+      "id": "tuxing-c1-p3-b2",
+      "type": "prose",
+      "title": "本页要解决的问题",
+      "paragraphs": [
+        [
+          {
+            "text": "图形组成相同、只有位置变化时，优先考虑平移。先找相同图案，再判断移动方向、步数和是否循环。"
+          }
+        ]
+      ]
+    },
+    {
+      "id": "tuxing-c1-p3-b3",
+      "type": "key-point",
+      "title": "平移判定三步",
+      "points": [
+        {
+          "content": [
+            {
+              "text": "① 找相同图案：题干与选项的图形种类、数量基本一致。"
+            }
+          ]
+        },
+        {
+          "content": [
+            {
+              "text": "② 定方向：上下、左右、顺时针/逆时针，或沿九宫格外圈。"
+            }
+          ]
+        },
+        {
+          "content": [
+            {
+              "text": "③ 数步数：相邻两幅图逐一对应，确认步数是否恒定、递增或循环。"
+            }
+          ]
+        },
+        {
+          "content": [
+            {
+              "text": "遇到 16 宫格先分内外圈；遇到蜂窝、25 宫格先看隐藏外框和整体移动。"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tuxing-c1-p3-q1",
+      "type": "example-reveal",
+      "source": "讲义印5 · 笔记P2 · 例1",
+      "title": "例1 · 拆分思维，就近原则",
+      "isRealQuestion": true,
+      "stem": "从所给的四个选项中，选择最合适的一个填入问号处，使之呈现一定的规律性。",
+      "stemMedia": {
+        "src": "assets/a9d4e7c34c0f589ee12c0c06f28ba82e7a35a7e43049413f41807e7206ad2667.png",
+        "alt": "例1题干图",
+        "maxWidth": "44rem"
+      },
+      "options": [
+        {
+          "key": "A",
+          "media": {
+            "src": "assets/d217df205f2dcf5809ba371934da47cf8f3a34bbb30fe799ab64884a314b24e9.png",
+            "alt": "例1选项 A",
+            "maxWidth": "8.5rem"
+          }
+        },
+        {
+          "key": "B",
+          "media": {
+            "src": "assets/a0eb6e678ecf109314774a8dd28997410c4f630520b25c6707cc073af2e9bf72.png",
+            "alt": "例1选项 B",
+            "maxWidth": "8.5rem"
+          }
+        },
+        {
+          "key": "C",
+          "media": {
+            "src": "assets/b0a1e3c8e66f921a20912ae24a8fabdac7ba49b57b2c828f794737c9f1ad2e06.png",
+            "alt": "例1选项 C",
+            "maxWidth": "8.5rem"
+          }
+        },
+        {
+          "key": "D",
+          "media": {
+            "src": "assets/888797f79e3631653d2217ec5b36742b82acbec52baecc188508b31bdee1051b.png",
+            "alt": "例1选项 D",
+            "maxWidth": "8.5rem"
+          }
+        }
+      ],
+      "answer": "C",
+      "analysis": [
+        [
+          {
+            "text": "先拆分图形：重叠的图形分别看，再按就近原则判断移动方向。逐项比对后选 C。"
+          }
+        ]
+      ],
+      "answerVerified": true,
+      "answerSource": "answer-key",
+      "answerNote": "讲义印104–105：C"
+    },
+    {
+      "id": "tuxing-c1-p3-q2",
+      "type": "example-reveal",
+      "source": "讲义印5 · 笔记P2 · 例2",
+      "title": "例2 · “双胞胎”题型",
+      "isRealQuestion": true,
+      "stem": "从所给的四个选项中，选择最合适的一个填入问号处，使之呈现一定的规律性。",
+      "stemMedia": {
+        "src": "assets/b0cd69f28c9c9bfeab4e8b8830837ec69b1c657c438a2a131bd889009e16c066.png",
+        "alt": "例2题干图",
+        "maxWidth": "44rem"
+      },
+      "options": [
+        {
+          "key": "A",
+          "media": {
+            "src": "assets/213443104fd977d13d3c2f048cbf9839b205f973dfc99526d85890d4120b059e.png",
+            "alt": "例2选项 A",
+            "maxWidth": "8.5rem"
+          }
+        },
+        {
+          "key": "B",
+          "media": {
+            "src": "assets/a5a27b0a1b45fb0bb3bc37cb4e54d2682294c627c5fcaf88f9cd866d5f8db30a.png",
+            "alt": "例2选项 B",
+            "maxWidth": "8.5rem"
+          }
+        },
+        {
+          "key": "C",
+          "media": {
+            "src": "assets/d8fb6f85a50c413c149c8b46d00cdd07677eceed98c865a3765c9901fc5061ea.png",
+            "alt": "例2选项 C",
+            "maxWidth": "8.5rem"
+          }
+        },
+        {
+          "key": "D",
+          "media": {
+            "src": "assets/7478f081209bff6017526015b621bed242d988ef76499ea573bb1ef3dbae665f.png",
+            "alt": "例2选项 D",
+            "maxWidth": "8.5rem"
+          }
+        }
+      ],
+      "answer": "A",
+      "analysis": [
+        [
+          {
+            "text": "两个相同图形各自移动，先定位起点，再分别数步数，按方向锁定答案。选 A。"
+          }
+        ]
+      ],
+      "answerVerified": true,
+      "answerSource": "answer-key",
+      "answerNote": "讲义印104–105：A"
+    },
+    {
+      "id": "tuxing-c1-p3-q3",
+      "type": "example-reveal",
+      "source": "讲义印6 · 笔记P3 · 例3",
+      "title": "例3 · 找方向，走到头",
+      "isRealQuestion": true,
+      "stem": "从所给的四个选项中，选择最合适的一个填入问号处，使之呈现一定的规律性。",
+      "stemMedia": {
+        "src": "assets/bafa9e0a135e8ff7d67ba0aa4bdfa9cce079529fbdca6f7955b5b0ee0bbbcf2a.png",
+        "alt": "例3题干图",
+        "maxWidth": "44rem"
+      },
+      "options": [
+        {
+          "key": "A",
+          "media": {
+            "src": "assets/2b88d1f8accd355397dee806832ec15cce66bca402bd071cf24bd589e2cd252d.png",
+            "alt": "例3选项 A",
+            "maxWidth": "8.5rem"
+          }
+        },
+        {
+          "key": "B",
+          "media": {
+            "src": "assets/9dcf890c3d32dff89f40c28e254d03ac0860d78a86266d49cd93dde0ecc5649d.png",
+            "alt": "例3选项 B",
+            "maxWidth": "8.5rem"
+          }
+        },
+        {
+          "key": "C",
+          "media": {
+            "src": "assets/1e802865ca3d4e2b5277452dd81076d0f82e2f7a73c954164265be935a586bc4.png",
+            "alt": "例3选项 C",
+            "maxWidth": "8.5rem"
+          }
+        },
+        {
+          "key": "D",
+          "media": {
+            "src": "assets/542d335322483cb93e473493b3e8280a13f207007a189c0d80249839885f0154.png",
+            "alt": "例3选项 D",
+            "maxWidth": "8.5rem"
+          }
+        }
+      ],
+      "answer": "C",
+      "analysis": [
+        [
+          {
+            "text": "标记沿固定方向移动，走到边界后按规则折返或循环；用方向和步数定位。选 C。"
+          }
+        ]
+      ],
+      "answerVerified": true,
+      "answerSource": "answer-key",
+      "answerNote": "讲义印104–105：C"
+    },
+    {
+      "id": "tuxing-c1-p3-q4",
+      "type": "example-reveal",
+      "source": "讲义印7 · 笔记P4 · 例4",
+      "title": "例4 · 16 宫格：内外分开",
+      "isRealQuestion": true,
+      "stem": "从所给的四个选项中，选择最合适的一个填入问号处，使之呈现一定的规律性。",
+      "stemMedia": {
+        "src": "assets/d589220aec92df5cc2fd58013a2569fabdfb4c87c35db0aa92a24344dc722258.png",
+        "alt": "例4题干图",
+        "maxWidth": "44rem"
+      },
+      "options": [
+        {
+          "key": "A",
+          "media": {
+            "src": "assets/f85c9a2d391761369b63d537c6450f21a920dbb2ffd3de42e4dedaf9b2ba39c5.png",
+            "alt": "例4选项 A",
+            "maxWidth": "8.5rem"
+          }
+        },
+        {
+          "key": "B",
+          "media": {
+            "src": "assets/70262511ff58a8afcfaf8bfd3f12f5b1cc95066a306f3e6fcfdd568c09d23fef.png",
+            "alt": "例4选项 B",
+            "maxWidth": "8.5rem"
+          }
+        },
+        {
+          "key": "C",
+          "media": {
+            "src": "assets/e7fea1de5becf1fc5d63794337280099c747472d7a24abf5ee39815cb7b6fd79.png",
+            "alt": "例4选项 C",
+            "maxWidth": "8.5rem"
+          }
+        },
+        {
+          "key": "D",
+          "media": {
+            "src": "assets/7a3d50fbeb1e69e649c40ca9cc1f852eb937634f29df469e275cc57c404086a3.png",
+            "alt": "例4选项 D",
+            "maxWidth": "8.5rem"
+          }
+        }
+      ],
+      "answer": "C",
+      "analysis": [
+        [
+          {
+            "text": "16 宫格先分内外圈：内圈看内部点/线的规律，外圈看整体移动，再合并判断。选 C。"
+          }
+        ]
+      ],
+      "answerVerified": true,
+      "answerSource": "answer-key",
+      "answerNote": "讲义印104–105：C"
+    },
+    {
+      "id": "tuxing-c1-p3-b8",
+      "type": "tip",
+      "variant": "summary",
+      "title": "本页总结",
+      "content": [
+        [
+          {
+            "text": "先找相同图案，再定方向、数步数；九宫格/16 宫格先分内外圈。"
+          }
+        ],
+        [
+          {
+            "text": "平移题不靠“看感觉”，每一步都要能在相邻两幅图之间对应上。"
+          }
+        ]
+      ]
+    }
+  ]
+}
