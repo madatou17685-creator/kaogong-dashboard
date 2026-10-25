@@ -111,7 +111,8 @@ node --experimental-strip-types scripts/audit-tuxing.ts --check
 - 答案口径：**35 条 `answer-key` + 1 条 `red-pen+logic`**；唯一例外是
   `tuxing-c2-p4-q01`（第161题，印25 未编号例题，答案 A），其余 35 题均来自印104–105。
 - 章末导图：`c1-p7` 用讲义印17（相邻比较）；`c2-p1` 用印32（有一样的图案·宏观）；
-  `c2-p4` 用印24（加减同异+黑白运算）；`c2-p5` 用印32（标记）。
+  `c2-p4` 用印24，但它是**黑白运算方法图**（加减同异+黑白运算），不是章末思维导图；
+  `c2-p5` 用印32（标记）。样式章真正的 3+3 导图以笔记 P120–121 为准。
 - `c1-p3` 已从最小页升级为正式页（4 题），未改 M14.0 资产、未改 M14.1 UI。
 - 验收：13 页全部 **200**、172 张图全部 **200**；`tutorial:verify --tutorial tuxing`
   **17/17**（partial warning 保留）；`tutorial:verify --tutorial all` 前 4 教程仍 **17/17**；
