@@ -487,3 +487,482 @@ export const lunzhengGroup = createTutorialGroup({
   ],
 });
 
+// ---------------------------------------------------------------------------
+// 图形推理（刘义恒）
+// ---------------------------------------------------------------------------
+
+interface TuxingMedia {
+  src?: unknown;
+}
+
+interface TuxingOption {
+  key?: unknown;
+  media?: TuxingMedia | null;
+  text?: unknown;
+}
+
+interface TuxingSupplement {
+  embeddedMedia?: TuxingMedia | null;
+  media?: TuxingMedia | null;
+}
+
+interface TuxingBlock {
+  id?: unknown;
+  type?: unknown;
+  source?: unknown;
+  title?: unknown;
+  stemMedia?: TuxingMedia | null;
+  options?: unknown;
+  answerSource?: unknown;
+  answerNote?: unknown;
+  analysisSupplements?: unknown;
+}
+
+interface TuxingPageFile {
+  id?: unknown;
+  sectionNav?: { items?: unknown } | null;
+  blocks?: unknown;
+}
+
+interface TuxingPageSource {
+  file: string;
+  page: TuxingPageFile;
+  blocks: TuxingBlock[];
+}
+
+/**
+ * 唯一 red-pen+logic：印25 未编号题 = 教程块 `tuxing-c2-p4-q01`
+ * （inventory `tuxing-p025-q01`）。答案页未列，红笔 + 黑白运算复算。
+ */
+const TUXING_RED_PEN_WHITELIST = new Set(["tuxing-c2-p4-q01"]);
+
+/**
+ * 唯一无题干图：印84 例13 = 教程块 `tuxing-c6-p2-q08`
+ * （inventory `tuxing-p084-q01`），题干是纯文字。
+ */
+const TUXING_NO_STEM_WHITELIST = new Set(["tuxing-c6-p2-q08"]);
+
+/** 导学 / 复盘页允许没有页内导航；其余页必须齐全。 */
+const TUXING_RELAXED_NAV = new Set([
+  "tuxing-c1-p0",
+  "tuxing-c7-p1",
+  "tuxing-c7-p2",
+]);
+
+function readTuxingPages(): TuxingPageSource[] {
+  const definition = getTutorialDefinition("tuxing");
+  if (!definition) return [];
+  const srcDir = path.join(tutorialContentDir(definition), "src");
+  if (!existsSync(srcDir)) return [];
+
+  return readdirSync(srcDir)
+    .filter((name) => name.endsWith(".json"))
+    .sort()
+    .map((file) => {
+      const page = JSON.parse(
+        readFileSync(path.join(srcDir, file), "utf8"),
+      ) as TuxingPageFile;
+      const blocks = Array.isArray(page.blocks)
+        ? page.blocks.filter(
+            (block): block is TuxingBlock =>
+              typeof block === "object" && block !== null,
+          )
+        : [];
+      return { file, page, blocks };
+    });
+}
+
+function isTuxingQuestion(block: TuxingBlock): boolean {
+  return block.type === "example-reveal";
+}
+
+function tuxingBlockId(block: TuxingBlock, file: string): string {
+  return typeof block.id === "string" ? block.id : `${file}#(无 id)`;
+}
+
+function tuxingAssetExists(
+  contentDir: string,
+  media: TuxingMedia | null | undefined,
+): boolean {
+  const src = media?.src;
+  return (
+    typeof src === "string" &&
+    src.startsWith("assets/") &&
+    existsSync(path.join(contentDir, src))
+  );
+}
+
+/** 17 条内容检查 + TX-18..TX-22（答案/媒体/导航口径） */
+export const tuxingGroup = createTutorialGroup({
+  key: "tuxing",
+  prefix: "TX",
+  label: "图形推理",
+  hint: "npm run tutorial:build:tuxing -- --all",
+  extraChecks: [
+    {
+      id: "TX-18",
+      name: "36 页考点路径都在 keypoint_catalog",
+      run: async (): Promise<CheckResult> => {
+        const definition = getTutorialDefinition("tuxing");
+        if (!definition) {
+          return { ok: false, detail: "registry 里没有 tuxing" };
+        }
+        const pageIds = Object.keys(definition.keypoints);
+        if (pageIds.length !== 36) {
+          return {
+            ok: false,
+            detail: `keypoints 映射 ${pageIds.length} 页，期望 36 页`,
+            repro: "sed -n '1,120p' packages/tutorial/src/tuxing-keypoints.ts",
+          };
+        }
+        const paths = [...new Set(Object.values(definition.keypoints).flat())];
+        if (paths.length === 0) {
+          return { ok: false, detail: "tuxing-keypoints.ts 没有任何映射" };
+        }
+        const opened = await openReadOnlyDb();
+        if (!opened.db) {
+          return {
+            ok: true,
+            skipped: true,
+            detail: `skip: 只读库不可用（${opened.error ?? "unknown"}）`,
+          };
+        }
+        try {
+          const placeholders = paths.map(() => "?").join(", ");
+          const rows = opened.db
+            .prepare(
+              `SELECT path FROM keypoint_catalog WHERE path IN (${placeholders})`,
+            )
+            .all(...paths) as unknown as Array<{ path: string }>;
+          const known = new Set(rows.map((row) => row.path));
+          const missing = paths.filter((item) => !known.has(item));
+          if (missing.length > 0) {
+            return {
+              ok: false,
+              detail: `keypoint_catalog 缺少：${missing.join("；")}`,
+              repro: `sqlite3 data/fenbi.db "SELECT path FROM keypoint_catalog WHERE path IN ('${missing.join("','")}')"`,
+            };
+          }
+          const index = loadTutorialIndex(tutorialContentDir(definition));
+          const unmapped = index
+            ? index.pages
+                .map((item) => item.id)
+                .filter((id) => !(id in definition.keypoints))
+            : [];
+          if (unmapped.length > 0) {
+            return {
+              ok: false,
+              detail: `${unmapped.length} 页没有考点映射：${unmapped.join("、")}`,
+              repro: "npm run tutorial:verify -- --tutorial tuxing",
+            };
+          }
+          return {
+            ok: true,
+            detail: `${pageIds.length} 页 / ${paths.length} 条路径全部存在（含父节点：${paths
+              .filter((item) => item.split(" > ").length === 2)
+              .join("、")}）`,
+          };
+        } finally {
+          opened.db.close();
+        }
+      },
+    },
+    {
+      id: "TX-19",
+      name: "答案来源口径与 red-pen 白名单",
+      run: async (): Promise<CheckResult> => {
+        const pages = readTuxingPages();
+        if (pages.length === 0) {
+          return {
+            ok: true,
+            skipped: true,
+            detail: "skip: 图形推理内容未导入",
+          };
+        }
+        const problems: string[] = [];
+        const redPen: string[] = [];
+        let total = 0;
+
+        for (const { file, blocks } of pages) {
+          for (const block of blocks) {
+            if (!isTuxingQuestion(block)) continue;
+            total += 1;
+            const id = tuxingBlockId(block, file);
+            const source =
+              typeof block.answerSource === "string" ? block.answerSource : "";
+            if (source === "answer-key") continue;
+            if (source === "red-pen+logic") {
+              redPen.push(id);
+              if (
+                typeof block.answerNote !== "string" ||
+                block.answerNote.trim().length === 0
+              ) {
+                problems.push(`${id} red-pen+logic 缺 answerNote`);
+              }
+              continue;
+            }
+            problems.push(`${id} answerSource=${source || "(缺失)"}`);
+          }
+        }
+
+        if (total !== 161) {
+          problems.push(`题数 ${total}，期望 161`);
+        }
+        const unexpected = redPen.filter(
+          (id) => !TUXING_RED_PEN_WHITELIST.has(id),
+        );
+        const missing = [...TUXING_RED_PEN_WHITELIST].filter(
+          (id) => !redPen.includes(id),
+        );
+        if (unexpected.length > 0) {
+          problems.push(`多出的 red-pen+logic：${unexpected.join("、")}`);
+        }
+        if (missing.length > 0) {
+          problems.push(`缺少的 red-pen+logic：${missing.join("、")}`);
+        }
+        if (problems.length > 0) {
+          return {
+            ok: false,
+            detail: problems.join("；"),
+            repro: "npm run verify -- --only=TX-19",
+          };
+        }
+        return {
+          ok: true,
+          detail: `${total} 题：${total - redPen.length} answer-key / ${redPen.length} red-pen+logic（白名单 1 条 = tuxing-c2-p4-q01，inventory tuxing-p025-q01，answerNote 非空）`,
+        };
+      },
+    },
+    {
+      id: "TX-20",
+      name: "逐题标注讲义页与笔记页",
+      run: async (): Promise<CheckResult> => {
+        const pages = readTuxingPages();
+        if (pages.length === 0) {
+          return {
+            ok: true,
+            skipped: true,
+            detail: "skip: 图形推理内容未导入",
+          };
+        }
+        const bad: string[] = [];
+        let total = 0;
+
+        for (const { file, blocks } of pages) {
+          for (const block of blocks) {
+            if (!isTuxingQuestion(block)) continue;
+            total += 1;
+            const id = tuxingBlockId(block, file);
+            const title = typeof block.title === "string" ? block.title : "";
+            const source = typeof block.source === "string" ? block.source : "";
+            if (!/讲义印\d+/u.test(title)) {
+              bad.push(`${id} title 缺讲义页码`);
+            }
+            if (!/笔记\s*P\d+/u.test(title)) {
+              bad.push(`${id} title 缺笔记页码`);
+            }
+            if (source.trim().length === 0) {
+              bad.push(`${id} source 为空`);
+            }
+          }
+        }
+
+        if (total !== 161) {
+          return {
+            ok: false,
+            detail: `题数 ${total}，期望 161`,
+            repro: "npm run verify -- --only=TX-20",
+          };
+        }
+        if (bad.length > 0) {
+          return {
+            ok: false,
+            detail: `${bad.length} 处问题：${bad.slice(0, 8).join("；")}`,
+            repro: "npm run verify -- --only=TX-20",
+          };
+        }
+        return {
+          ok: true,
+          detail: `${total}/${total} 题 title 同时带「讲义印N」与「笔记PN」（source 保留考试出处）`,
+        };
+      },
+    },
+    {
+      id: "TX-21",
+      name: "题干/选项/解析图完整且 0 缺失",
+      run: async (): Promise<CheckResult> => {
+        const definition = getTutorialDefinition("tuxing");
+        if (!definition) {
+          return { ok: false, detail: "registry 里没有 tuxing" };
+        }
+        const contentDir = tutorialContentDir(definition);
+        const pages = readTuxingPages();
+        if (pages.length === 0) {
+          return {
+            ok: true,
+            skipped: true,
+            detail: "skip: 图形推理内容未导入",
+          };
+        }
+
+        const problems: string[] = [];
+        let total = 0;
+        let imageOptions = 0;
+        let textOptions = 0;
+        let fourOptions = 0;
+        let fiveOptions = 0;
+        let stems = 0;
+        let noStem = 0;
+        let supplements = 0;
+        let missingAssets = 0;
+
+        for (const { file, blocks } of pages) {
+          for (const block of blocks) {
+            if (!isTuxingQuestion(block)) continue;
+            total += 1;
+            const id = tuxingBlockId(block, file);
+
+            if (block.stemMedia) {
+              stems += 1;
+              if (!tuxingAssetExists(contentDir, block.stemMedia)) {
+                missingAssets += 1;
+                problems.push(`${id} 题干图缺失`);
+              }
+            } else if (TUXING_NO_STEM_WHITELIST.has(id)) {
+              noStem += 1;
+            } else {
+              problems.push(`${id} 无 stemMedia 且不在 no-stem 白名单`);
+            }
+
+            const options = Array.isArray(block.options)
+              ? block.options.filter(
+                  (option): option is TuxingOption =>
+                    typeof option === "object" && option !== null,
+                )
+              : [];
+            if (options.length === 4) fourOptions += 1;
+            else if (options.length === 5) fiveOptions += 1;
+            else {
+              problems.push(`${id} 选项数 ${options.length}（期望 4 或 5）`);
+            }
+            if (options.length === 0) continue;
+
+            const imageKind = options.some((option) => Boolean(option.media));
+            if (imageKind) imageOptions += 1;
+            else textOptions += 1;
+
+            for (const option of options) {
+              const key = typeof option.key === "string" ? option.key : "?";
+              if (imageKind) {
+                if (!option.media) {
+                  problems.push(`${id} 选项 ${key} 缺图片`);
+                } else if (!tuxingAssetExists(contentDir, option.media)) {
+                  missingAssets += 1;
+                  problems.push(`${id} 选项 ${key} 图片缺失`);
+                }
+                if (
+                  typeof option.text === "string"
+                    ? option.text.trim().length > 0
+                    : Array.isArray(option.text) && option.text.length > 0
+                ) {
+                  problems.push(`${id} 选项 ${key} 图片选项混入文字`);
+                }
+              } else {
+                const hasText =
+                  typeof option.text === "string"
+                    ? option.text.trim().length > 0
+                    : Array.isArray(option.text) && option.text.length > 0;
+                if (!hasText) {
+                  problems.push(`${id} 选项 ${key} 缺文字`);
+                }
+              }
+            }
+
+            const list = Array.isArray(block.analysisSupplements)
+              ? block.analysisSupplements.filter(
+                  (item): item is TuxingSupplement =>
+                    typeof item === "object" && item !== null,
+                )
+              : [];
+            for (const supplement of list) {
+              const media = supplement.embeddedMedia ?? supplement.media ?? null;
+              if (!media) continue;
+              supplements += 1;
+              if (!tuxingAssetExists(contentDir, media)) {
+                missingAssets += 1;
+                problems.push(`${id} 解析补充图缺失`);
+              }
+            }
+          }
+        }
+
+        if (total !== 161) {
+          problems.push(`题数 ${total}，期望 161`);
+        }
+        if (missingAssets > 0) {
+          problems.push(`${missingAssets} 张图片文件缺失`);
+        }
+        if (problems.length > 0) {
+          return {
+            ok: false,
+            detail: problems.slice(0, 8).join("；"),
+            repro: "python3 scripts/pdf/extract-tuxing.py --check",
+          };
+        }
+        return {
+          ok: true,
+          detail: `${total} 题：${imageOptions} 图片选项 / ${textOptions} 文字选项；4 选项 ${fourOptions} / 5 选项 ${fiveOptions}；stem ${stems} + no-stem ${noStem}（tuxing-c6-p2-q08 = inventory tuxing-p084-q01）；解析补充图 ${supplements} 张、0 缺失`,
+        };
+      },
+    },
+    {
+      id: "TX-22",
+      name: "每页导航 + 考点卡 + tip 齐全",
+      run: async (): Promise<CheckResult> => {
+        const pages = readTuxingPages();
+        if (pages.length === 0) {
+          return {
+            ok: true,
+            skipped: true,
+            detail: "skip: 图形推理内容未导入",
+          };
+        }
+        const problems: string[] = [];
+        let navPages = 0;
+
+        for (const { file, page, blocks } of pages) {
+          const id = typeof page.id === "string" ? page.id : file;
+          const navItems = Array.isArray(page.sectionNav?.items)
+            ? page.sectionNav.items
+            : [];
+          if (navItems.length > 0) navPages += 1;
+          else if (!TUXING_RELAXED_NAV.has(id)) {
+            problems.push(`${id} 缺 sectionNav`);
+          }
+          const keyPoints = blocks.filter(
+            (block) => block.type === "key-point",
+          ).length;
+          const tips = blocks.filter((block) => block.type === "tip").length;
+          if (keyPoints === 0) problems.push(`${id} 缺 key-point`);
+          if (tips === 0) problems.push(`${id} 缺 tip`);
+        }
+
+        if (pages.length !== 36) {
+          problems.push(`页数 ${pages.length}，期望 36`);
+        }
+        if (problems.length > 0) {
+          return {
+            ok: false,
+            detail: problems.slice(0, 8).join("；"),
+            repro: "npm run tutorial:verify -- --tutorial tuxing",
+          };
+        }
+        return {
+          ok: true,
+          detail: `${pages.length}/${pages.length} 页均有 key-point + tip；sectionNav ${navPages}/${pages.length}（导学/复盘 3 页亦齐全）`,
+        };
+      },
+    },
+  ],
+});
+

@@ -34,6 +34,7 @@
     "tutorial:verify": "node --experimental-strip-types scripts/verify-tutorial.ts",
     "a11y": "node --experimental-strip-types scripts/a11y.ts",
     "e2e:lunzheng": "node --experimental-strip-types scripts/e2e-lunzheng.ts",
+    "e2e:tuxing": "node --experimental-strip-types scripts/e2e-tuxing.ts",
     "e2e:xingshi": "node --experimental-strip-types scripts/e2e-xingshi.ts",
     "a11y:shots": "node --experimental-strip-types scripts/a11y-shots.ts",
     "tutorial:audit:xingshi": "node --experimental-strip-types scripts/audit-xingshi.ts",

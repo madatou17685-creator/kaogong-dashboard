@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState, type KeyboardEvent } from "react";
-import type { RawExampleRevealBlock } from "@kg/tutorial";
+import type { RawExampleRevealBlock, RawQuestionOption } from "@kg/tutorial";
 import { toAssetUrl } from "@kg/tutorial/asset-url";
 import {
   Ban,
@@ -79,14 +79,14 @@ export function QuestionCard({
   const canToggleAnalysis = block.showAnalysisToggle !== false;
 
   const optionKeys = options.map((option) => option.key);
+  const hasOptionText = (text: RawQuestionOption["text"]): boolean => {
+    if (text === undefined) return false;
+    if (typeof text === "string") return text.trim().length > 0;
+    return Array.isArray(text) && text.length > 0;
+  };
   const imageOptions =
     options.length > 0 &&
-    options.every(
-      (option) =>
-        Boolean(option.media) &&
-        (option.text === undefined ||
-          (typeof option.text === "string" && option.text.trim().length === 0)),
-    );
+    options.every((option) => Boolean(option.media) && !hasOptionText(option.text));
   const zoomable = tutorialKey === "tuxing";
 
   const choose = (key: string) => {

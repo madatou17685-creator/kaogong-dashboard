@@ -193,6 +193,38 @@ npm run tutorial:verify -- --tutorial tuxing
 npm run check:tutorial-responsive -- --tutorial tuxing --pages all
 ```
 
+## 教程验收状态（M14.5）
+
+- 计数口径复核（以 `question-inventory.json` 为准）：**134 图片选项 + 27 文字选项 = 161 题**；
+  4 选项 **161** / 5 选项 **0**；教程 manifest **725 图（723 唯一）/ 427 块 / 28 表 / 161 题**。
+  README 与 progress 中原先的 135/26 均已在 M14.4 修正为 134/27，本次复核无残留。
+- TX 组（`scripts/checks/tutorial.ts`）：17 条通用 + **TX-18～TX-22**，`npm run verify -- --only=TX`
+  **22/22**。TX-18 校验 36 页 / 26 条考点路径全部存在于 `keypoint_catalog`（含父节点）；
+  TX-19 唯一 `red-pen+logic` 白名单 = `tuxing-c2-p4-q01`（inventory `tuxing-p025-q01`），
+  `answerNote` 非空，其余 160 题 `answer-key`；TX-20 161/161 题 title 同时带讲义页与笔记页；
+  TX-21 校验题干/选项/解析补充图，0 缺失；TX-22 36/36 页 `sectionNav + key-point + tip`。
+- 全量 `npm run verify`：**216/217**，唯一失败仍是 RPT-07 排名百分位基线漂移（未改断言）。
+- E2E（`scripts/e2e-tuxing.ts`，`npm run e2e:tuxing`）：**135/135 断言 / 17 步全绿**。
+  覆盖 `c1-p3` 图片选项答错→提交→解析 5 段+解析图→单题重做→答对反馈、`c2-p5` 文字选项、
+  `c3-p2` 12 题整页重做（answers 清空 / aria-pressed 0 / 解析收起）、`c2-p4` 第161题（答案 A、
+  red-pen+logic 解析图）、`c6-p2-q08`（inventory `tuxing-p084-q01`，无题干图、4 张选项图）、
+  题干图放大 Esc、390/768/1440 无横向溢出、localStorage `kg:tutorial:v1:tuxing`；
+  所有图片 `naturalWidth>0`，网络 **0 个 4xx/5xx**。证据 `docs/evidence/m14.5/e2e.json`。
+- 响应式/截图/a11y：36 页 × 390/768/1440 = **108/108**；`screenshots` 全路由
+  **174/174**（含 `c1-p3`/`c3-p2`/`c6-p7`）；`a11y` **56 页 / 0 对比度失败 /
+  0 图片缺 alt / 0 无名控件**。证据 `docs/evidence/m14.5/{responsive,screenshots,a11y}.json`。
+- 修复：图片选项数据写成 `text: []`，`question-card` 原判定只认 `undefined`/空字符串，
+  导致 134 道图片选项全部走单列文字布局、M14.1 的 2×2/4 列网格未生效。M14.5 将空数组也视为
+  「无文字」，图片选项恢复网格；未改作者稿、未改 M14.1 CSS。修复后重跑上述全部检查。
+- 验收：`tutorial:verify --tutorial tuxing` **17/17（36/36）**；`--tutorial all` 五教程各
+  **17/17**；`npm test` **162/162**；`typecheck` / `build` 通过。
+
+```bash
+npm run verify -- --only=TX
+npm run e2e:tuxing
+npm run check:tutorial-responsive -- --tutorial tuxing --pages all
+```
+
 ## 小样本状态（2026-10-25，已归档）
 
 - 已跑：印 5（2 题）、23（1 题，上下文）、24（1 题，跨页）、25（2 题，含第 161 题）、
