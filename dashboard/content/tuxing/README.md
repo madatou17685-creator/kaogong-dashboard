@@ -1,0 +1,127 @@
+# 图形推理（刘义恒）· 本地内容
+
+> 来源：
+> - `2027判断推理-理论实战讲义（下）图推命题思维.pdf`（136 页，本地副本 `source/lecture.pdf`）
+> - `（完）27刘义恒图推理论命题思维个人笔记_压缩版.pdf`（171 页，本地副本 `source/notes.pdf`）
+> 用途：**仅个人本地学习**，不公开、不分发、不商用；版权归原作者 / 机构所有。
+> 本目录除 `src/`、`README.md`、`canonical-map.md`、`answer-key.json`、`question-inventory.json`、`qa-crops.md`、`exceptions.json`、`crop-overrides.json`、`source-pages.json` 外全部 gitignored。
+
+## 源与页码
+
+- 讲义：136 页，无文本层；**印刷页 = PDF 页 − 4**。
+- 笔记：171 页，印刷页 = PDF 页 − 3；每页一张整页扫描图，只用于口诀/优先级/易错点转写。
+- 正文：印 001–103；答案页：印 104–105；思维导图：印 106–107、131–132。
+- `pages[].pdfPage` 是 1 基 PDF 页；`source-pages.json` 覆盖印 1–132。
+
+## 题量口径（161）
+
+- **161 = 160 编号例题 + 1 未编号例题**。
+- 160 个编号题：位置 17 / 样式 12 / 标记 6 / 属性 16 / 数量 42 / 图形关系 10 / 空间 57。
+- 第 161 题：印 25「黑白运算·提速技巧」面板左侧未编号 `【例题】`；答案 **A**，
+  `answerSource: "red-pen+logic"`，`answerNote: "答案页未列，来源印25红笔+黑白运算复算"`。
+- 同面板右侧星星题**不计独立题**，作为第 161 题的解析图（`analysis`）。
+- 答案唯一权威：讲义印 104–105；只有第 161 题例外，见上。
+
+## 网站口径（重要）
+
+**网站（learn.shanganla.vip）仅用于参考页面组织、题目卡与解析格式，不参与内容、不参与答案核对。**
+不读取网站 API、不导出 72 题答案、不绕过 401、不复制网站正文/解析/图片。
+因此本目录**不生成** `qa-website-answers.md`；答案只认讲义印 104–105（第 161 题按上述红笔+复算口径）。
+
+## 裁图管线（M14.0）
+
+```bash
+# 小样本：印 5/23/24/25/27/44/51/71/91（23 为跨页上下文，44/51 为 sanity）
+python3 scripts/pdf/extract-tuxing.py --sample
+
+# 正式正文（印 1–103）
+python3 scripts/pdf/extract-tuxing.py --body
+
+# 只校验已有产物
+python3 scripts/pdf/extract-tuxing.py --check
+```
+
+算法要点：
+
+1. 250dpi 渲染整页；Tesseract `chi_sim --psm 6` 定位 `【例N】` 标题。
+2. 题目图形是嵌入位图。**选项行有稳定竖线边框**：在选项带内做列投影，
+   5 条竖线 = 4 格，6 条 = 5 格；按竖线切格，从嵌入图取像素（不含矢量标签/红笔）。
+3. 题干优先取同一复合图的上带；分块题干取选项块上方的块；都没有才回退整页渲染。
+4. 解析图只取「◆破解出题者『小心思』」面板内的嵌入图；没有该面板就不生成解析图，
+   避免把方法图（如印 24 黑白运算）误裁成解析。
+5. 文字选项（分组分类）走 `optionKind: "text"`，例如印 71 例 1。
+6. 例外全部写进 `exceptions.json`；人工裁图写进 `crop-overrides.json`（数据驱动，不硬编码）。
+
+## 已知布局与例外
+
+| 类型 | 样本 | 处理 |
+|---|---|---|
+| 标准复合图 | 印 5 例 1/2、印 23 例 7、印 25 例 9、印 91 例 8 | 竖线切格，自动 |
+| 跨页 | 印 23→24 例 8（标题在 23，题干/选项在 24） | 挂起标题，下一页第一个选项带接管 |
+| 2×2 选项 | 印 27 例 12（题干+四选项+字母在同一张图） | `crop-overrides.json` 的 `quad` |
+| 文字选项 | 印 71 例 1（六个图形分两类） | `text-options`，`optionKind: "text"` |
+| 选项在题干上方 | 印 91 例 9（选项行下面是题干大立方体） | `crop-overrides.json` 的 `parts`（视图 + 整块立方体） |
+| 左右子题 | 印 25 未编号【例题】 | 取左题为主；右侧星星面板作解析图 |
+
+## 答案口径
+
+`answer-key.json`：
+
+- `sections[].topics[].ranges[]`：160 条编号答案（印 104–105 人工转录）。
+- `specialAnswers[]`：第 161 题单独一条（印 25，答案 A，`red-pen+logic`）。
+- 校验：每个 range 的 `answers.length === to - from + 1`；总题数 160 + 1 = 161。
+
+`TX-19`（M14.5）白名单：
+
+- 只允许 `answerSource` 为 `answer-key`（160 条）或 **唯一一条** `red-pen+logic`（第 161 题，
+  `tuxing-c2-p4` 的未编号题）；其余任何 `red-pen+logic` 都 fail。
+- 该条必须有非空 `answerNote`。
+
+## 全量状态（2026-10-25）
+
+- 已跑印 1–103 正文，**161 题全部收录**：160 条 `answer-key` + 1 条 `red-pen+logic`（第 161 题）。
+- 选项：图片选项 **139** 题（556 张选项图）、文字选项 **22** 题；**161/161 为 4 选项，5 选项 0 题**。
+- 资产：160 张 stem + 556 张选项图 + 14 张解析 = **730 条引用**；内容寻址去重；0 缺失。
+- 无 stem 例外：**1 条**（印84 例13 纯文字题干，`_noStemAllowed`，`tuxing-p084-q01`），其余 160 题都有 stem。
+- `exceptions.json`：**49 条全部 resolved / 0 open**；kind 汇总：
+  `cross-page 5 / layout-row 17 / layout-quad 2 / layout-text-options 22 / layout-parts 1 / left-right 1 / no-stem 1`。
+- 泄漏：题干/选项 OCR **全量 716 张**（160 stem + 556 选项图；477 有文字 / 239 纯图形为空 / 0 OCR 失败），
+  **0** 处「解密/解析/答案」，**0** 处下一题「例N+1」。
+- 覆盖：`source-pages.json` 覆盖印 1–132；`question-inventory.json` `scope: "full"`。
+- 20 题非随机抽检见 `qa-crops.md` 末尾；答案 20/20 与答案页一致。
+- 特殊布局实数：`parts` 仅印91 例9 一题；左右子题仅印25 未编号例题一题，无法各凑 2 题。
+
+```bash
+# 终检（TS，含 OCR 泄漏检查）
+node --experimental-strip-types scripts/audit-tuxing.ts --check
+```
+
+## 小样本状态（2026-10-25，已归档）
+
+- 已跑：印 5（2 题）、23（1 题，上下文）、24（1 题，跨页）、25（2 题，含第 161 题）、
+  27（1 题，2×2）、44/51（0 题，sanity）、71（1 题，文字选项）、91（2 题）。
+- 合计 **10 题**：9 题在用户指定的 6 页（5/24/25/27/71/91），另 1 题为印 23 例 7（跨页上下文）。
+- 全部有 stem；图片选项 4/4；第 161 题有解析图；文字选项 1 题。
+- contact sheet：`qa/sample-pNNN.png`（整页标注）与 `qa/q-pNNN-XX.png`（单题切图）。
+- 全量结果以上一节为准。
+
+## 目录
+
+- `source/` 源 PDF 只读副本（不提交）
+- `render/` 250dpi 整页渲染（不提交）
+- `ocr/` 逐页 OCR（不提交）
+- `assets/{sha256}.png` 题干/选项/解析图（不提交）
+- `src/` 作者稿（进 git，`git add -f`）
+- `pages/`、`outline.json`、`manifest.json` 构建产物（不提交）
+- `answer-key.json`、`question-inventory.json`、`qa-crops.md`、`exceptions.json`、
+  `crop-overrides.json`、`source-pages.json` 作者期文本（进 git，`git add -f`）
+
+## 依赖
+
+作者期需要 `python3` + `pymupdf` + `pillow` + `numpy` + `tesseract`（含 `chi_sim` / `eng`）；
+运行时不需要 Python。
+
+```bash
+python3 -m pip install pymupdf pillow numpy
+brew install tesseract tesseract-lang
+```

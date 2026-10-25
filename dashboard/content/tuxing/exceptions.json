@@ -1,0 +1,474 @@
+{
+  "generatedAt": "2026-10-25T09:36:58.889417+00:00",
+  "exceptions": [
+    {
+      "id": "tuxing-p011-q01",
+      "printedPage": 11,
+      "kind": "layout-row",
+      "warnings": [
+        "manual-override"
+      ],
+      "status": "resolved",
+      "resolution": "crop-overrides.json"
+    },
+    {
+      "id": "tuxing-p011-q01",
+      "printedPage": 11,
+      "kind": "cross-page",
+      "status": "resolved",
+      "resolution": "标题在印10，题干/选项在印11。"
+    },
+    {
+      "id": "tuxing-p017-q01",
+      "printedPage": 17,
+      "kind": "cross-page",
+      "status": "resolved",
+      "resolution": "标题在印16，题干/选项在印17。"
+    },
+    {
+      "id": "tuxing-p023-q01",
+      "printedPage": 23,
+      "kind": "cross-page",
+      "status": "resolved",
+      "resolution": "标题在印22，题干/选项在印23。"
+    },
+    {
+      "id": "tuxing-p024-q01",
+      "printedPage": 24,
+      "kind": "layout-row",
+      "warnings": [
+        "manual-override"
+      ],
+      "status": "resolved",
+      "resolution": "crop-overrides.json"
+    },
+    {
+      "id": "tuxing-p024-q01",
+      "printedPage": 24,
+      "kind": "cross-page",
+      "status": "resolved",
+      "resolution": "标题在印23，题干/选项在印24。"
+    },
+    {
+      "id": "tuxing-p025-q01",
+      "printedPage": 25,
+      "kind": "left-right",
+      "status": "resolved",
+      "resolution": "收录左侧黑白运算题；右侧星星面板作为解析图；答案 A（印25红笔+规则复算）。"
+    },
+    {
+      "id": "tuxing-p027-q01",
+      "printedPage": 27,
+      "kind": "layout-quad",
+      "warnings": [
+        "manual-override"
+      ],
+      "status": "resolved",
+      "resolution": "crop-overrides.json"
+    },
+    {
+      "id": "tuxing-p029-q02",
+      "printedPage": 29,
+      "kind": "layout-text-options",
+      "warnings": [
+        "manual-override"
+      ],
+      "status": "resolved",
+      "resolution": "crop-overrides.json"
+    },
+    {
+      "id": "tuxing-p031-q01",
+      "printedPage": 31,
+      "kind": "layout-text-options",
+      "warnings": [
+        "manual-override"
+      ],
+      "status": "resolved",
+      "resolution": "crop-overrides.json"
+    },
+    {
+      "id": "tuxing-p031-q02",
+      "printedPage": 31,
+      "kind": "layout-text-options",
+      "warnings": [
+        "manual-override"
+      ],
+      "status": "resolved",
+      "resolution": "crop-overrides.json"
+    },
+    {
+      "id": "tuxing-p034-q01",
+      "printedPage": 34,
+      "kind": "layout-text-options",
+      "warnings": [
+        "manual-override"
+      ],
+      "status": "resolved",
+      "resolution": "crop-overrides.json"
+    },
+    {
+      "id": "tuxing-p034-q02",
+      "printedPage": 34,
+      "kind": "layout-text-options",
+      "warnings": [
+        "manual-override"
+      ],
+      "status": "resolved",
+      "resolution": "crop-overrides.json"
+    },
+    {
+      "id": "tuxing-p035-q01",
+      "printedPage": 35,
+      "kind": "layout-text-options",
+      "warnings": [
+        "manual-override"
+      ],
+      "status": "resolved",
+      "resolution": "crop-overrides.json"
+    },
+    {
+      "id": "tuxing-p036-q02",
+      "printedPage": 36,
+      "kind": "layout-text-options",
+      "warnings": [
+        "manual-override"
+      ],
+      "status": "resolved",
+      "resolution": "crop-overrides.json"
+    },
+    {
+      "id": "tuxing-p038-q01",
+      "printedPage": 38,
+      "kind": "layout-text-options",
+      "warnings": [
+        "manual-override"
+      ],
+      "status": "resolved",
+      "resolution": "crop-overrides.json"
+    },
+    {
+      "id": "tuxing-p040-q02",
+      "printedPage": 40,
+      "kind": "layout-text-options",
+      "warnings": [
+        "manual-override"
+      ],
+      "status": "resolved",
+      "resolution": "crop-overrides.json"
+    },
+    {
+      "id": "tuxing-p042-q01",
+      "printedPage": 42,
+      "kind": "cross-page",
+      "status": "resolved",
+      "resolution": "标题在印41，题干/选项在印42。"
+    },
+    {
+      "id": "tuxing-p045-q03",
+      "printedPage": 45,
+      "kind": "layout-row",
+      "warnings": [
+        "manual-override"
+      ],
+      "status": "resolved",
+      "resolution": "crop-overrides.json"
+    },
+    {
+      "id": "tuxing-p049-q01",
+      "printedPage": 49,
+      "kind": "layout-row",
+      "warnings": [
+        "manual-override"
+      ],
+      "status": "resolved",
+      "resolution": "crop-overrides.json"
+    },
+    {
+      "id": "tuxing-p049-q03",
+      "printedPage": 49,
+      "kind": "layout-row",
+      "warnings": [
+        "manual-override"
+      ],
+      "status": "resolved",
+      "resolution": "crop-overrides.json"
+    },
+    {
+      "id": "tuxing-p053-q01",
+      "printedPage": 53,
+      "kind": "layout-text-options",
+      "warnings": [
+        "manual-override"
+      ],
+      "status": "resolved",
+      "resolution": "crop-overrides.json"
+    },
+    {
+      "id": "tuxing-p054-q01",
+      "printedPage": 54,
+      "kind": "layout-text-options",
+      "warnings": [
+        "manual-override"
+      ],
+      "status": "resolved",
+      "resolution": "crop-overrides.json"
+    },
+    {
+      "id": "tuxing-p054-q02",
+      "printedPage": 54,
+      "kind": "layout-text-options",
+      "warnings": [
+        "manual-override"
+      ],
+      "status": "resolved",
+      "resolution": "crop-overrides.json"
+    },
+    {
+      "id": "tuxing-p054-q03",
+      "printedPage": 54,
+      "kind": "layout-text-options",
+      "warnings": [
+        "manual-override"
+      ],
+      "status": "resolved",
+      "resolution": "crop-overrides.json"
+    },
+    {
+      "id": "tuxing-p057-q01",
+      "printedPage": 57,
+      "kind": "layout-text-options",
+      "warnings": [
+        "manual-override"
+      ],
+      "status": "resolved",
+      "resolution": "crop-overrides.json"
+    },
+    {
+      "id": "tuxing-p059-q01",
+      "printedPage": 59,
+      "kind": "layout-row",
+      "warnings": [
+        "manual-override"
+      ],
+      "status": "resolved",
+      "resolution": "crop-overrides.json"
+    },
+    {
+      "id": "tuxing-p061-q01",
+      "printedPage": 61,
+      "kind": "layout-text-options",
+      "warnings": [
+        "manual-override"
+      ],
+      "status": "resolved",
+      "resolution": "crop-overrides.json"
+    },
+    {
+      "id": "tuxing-p063-q01",
+      "printedPage": 63,
+      "kind": "layout-text-options",
+      "warnings": [
+        "manual-override"
+      ],
+      "status": "resolved",
+      "resolution": "crop-overrides.json"
+    },
+    {
+      "id": "tuxing-p065-q03",
+      "printedPage": 65,
+      "kind": "layout-row",
+      "warnings": [
+        "manual-override"
+      ],
+      "status": "resolved",
+      "resolution": "crop-overrides.json"
+    },
+    {
+      "id": "tuxing-p069-q01",
+      "printedPage": 69,
+      "kind": "layout-text-options",
+      "warnings": [
+        "manual-override"
+      ],
+      "status": "resolved",
+      "resolution": "crop-overrides.json"
+    },
+    {
+      "id": "tuxing-p071-q01",
+      "printedPage": 71,
+      "kind": "layout-text-options",
+      "warnings": [
+        "manual-override"
+      ],
+      "status": "resolved",
+      "resolution": "crop-overrides.json"
+    },
+    {
+      "id": "tuxing-p072-q01",
+      "printedPage": 72,
+      "kind": "layout-text-options",
+      "warnings": [
+        "manual-override"
+      ],
+      "status": "resolved",
+      "resolution": "crop-overrides.json"
+    },
+    {
+      "id": "tuxing-p074-q01",
+      "printedPage": 74,
+      "kind": "layout-row",
+      "warnings": [
+        "manual-override"
+      ],
+      "status": "resolved",
+      "resolution": "crop-overrides.json"
+    },
+    {
+      "id": "tuxing-p074-q02",
+      "printedPage": 74,
+      "kind": "layout-text-options",
+      "warnings": [
+        "manual-override"
+      ],
+      "status": "resolved",
+      "resolution": "crop-overrides.json"
+    },
+    {
+      "id": "tuxing-p074-q03",
+      "printedPage": 74,
+      "kind": "layout-text-options",
+      "warnings": [
+        "manual-override"
+      ],
+      "status": "resolved",
+      "resolution": "crop-overrides.json"
+    },
+    {
+      "id": "tuxing-p075-q01",
+      "printedPage": 75,
+      "kind": "layout-text-options",
+      "warnings": [
+        "manual-override"
+      ],
+      "status": "resolved",
+      "resolution": "crop-overrides.json"
+    },
+    {
+      "id": "tuxing-p079-q01",
+      "printedPage": 79,
+      "kind": "layout-row",
+      "warnings": [
+        "manual-override"
+      ],
+      "status": "resolved",
+      "resolution": "crop-overrides.json"
+    },
+    {
+      "id": "tuxing-p079-q02",
+      "printedPage": 79,
+      "kind": "layout-row",
+      "warnings": [
+        "manual-override"
+      ],
+      "status": "resolved",
+      "resolution": "crop-overrides.json"
+    },
+    {
+      "id": "tuxing-p082-q03",
+      "printedPage": 82,
+      "kind": "layout-row",
+      "warnings": [
+        "manual-override"
+      ],
+      "status": "resolved",
+      "resolution": "crop-overrides.json"
+    },
+    {
+      "id": "tuxing-p084-q01",
+      "printedPage": 84,
+      "kind": "layout-row",
+      "warnings": [
+        "manual-override"
+      ],
+      "status": "resolved",
+      "resolution": "crop-overrides.json"
+    },
+    {
+      "id": "tuxing-p084-q01",
+      "printedPage": 84,
+      "kind": "no-stem",
+      "status": "resolved",
+      "resolution": "题干为纯文字，仅裁四张选项图。"
+    },
+    {
+      "id": "tuxing-p086-q02",
+      "printedPage": 86,
+      "kind": "layout-row",
+      "warnings": [
+        "manual-override"
+      ],
+      "status": "resolved",
+      "resolution": "crop-overrides.json"
+    },
+    {
+      "id": "tuxing-p087-q01",
+      "printedPage": 87,
+      "kind": "layout-quad",
+      "warnings": [
+        "manual-override"
+      ],
+      "status": "resolved",
+      "resolution": "crop-overrides.json"
+    },
+    {
+      "id": "tuxing-p089-q02",
+      "printedPage": 89,
+      "kind": "layout-row",
+      "warnings": [
+        "manual-override"
+      ],
+      "status": "resolved",
+      "resolution": "crop-overrides.json"
+    },
+    {
+      "id": "tuxing-p090-q01",
+      "printedPage": 90,
+      "kind": "layout-row",
+      "warnings": [
+        "manual-override"
+      ],
+      "status": "resolved",
+      "resolution": "crop-overrides.json"
+    },
+    {
+      "id": "tuxing-p091-q02",
+      "printedPage": 91,
+      "kind": "layout-parts",
+      "warnings": [
+        "manual-override"
+      ],
+      "status": "resolved",
+      "resolution": "crop-overrides.json"
+    },
+    {
+      "id": "tuxing-p093-q01",
+      "printedPage": 93,
+      "kind": "layout-row",
+      "warnings": [
+        "manual-override"
+      ],
+      "status": "resolved",
+      "resolution": "crop-overrides.json"
+    },
+    {
+      "id": "tuxing-p099-q01",
+      "printedPage": 99,
+      "kind": "layout-row",
+      "warnings": [
+        "manual-override"
+      ],
+      "status": "resolved",
+      "resolution": "crop-overrides.json"
+    }
+  ]
+}

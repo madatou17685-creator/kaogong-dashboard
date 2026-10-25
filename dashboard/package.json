@@ -38,6 +38,7 @@
     "a11y:shots": "node --experimental-strip-types scripts/a11y-shots.ts",
     "tutorial:audit:xingshi": "node --experimental-strip-types scripts/audit-xingshi.ts",
     "tutorial:audit:lunzheng": "node --experimental-strip-types scripts/audit-lunzheng.ts",
+    "tutorial:audit:tuxing": "node --experimental-strip-types scripts/audit-tuxing.ts",
     "tutorial:build:xingshi": "node --experimental-strip-types scripts/build-xingshi.ts",
     "tutorial:build:lunzheng": "node --experimental-strip-types scripts/build-lunzheng.ts"
   }

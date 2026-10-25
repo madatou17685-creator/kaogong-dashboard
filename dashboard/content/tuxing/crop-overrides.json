@@ -1,0 +1,529 @@
+{
+  "overrides": {
+    "_skip": {
+      "p032": [3],
+      "p043": [3],
+      "p053": [2],
+      "p055": [9],
+      "p056": [2],
+      "p062": [2],
+      "p068": [14],
+      "p073": [6],
+      "p092": [1]
+    },
+    "_skipPending": {
+      "p035": [3],
+      "p038": [9]
+    },
+    "_noStemAllowed": {
+      "p084": [13]
+    },
+    "_noText": {
+      "p031": [6],
+      "p038": [1],
+      "p047": [5],
+      "p057": [3],
+      "p061": [5],
+      "p069": [1],
+      "p072": [2],
+      "p075": [9, 10],
+      "p083": [12]
+    },
+    "_synthetic": {
+      "p035": [
+        { "number": 3, "text": "【例3】对称轴识别-A与非A", "yPt": 100 }
+      ],
+      "p038": [
+        { "number": 9, "text": "【例9】对称轴与点", "yPt": 100 }
+      ],
+      "p054": [
+        { "number": 2, "text": "【例2】面特征、去外框", "yPt": 100 }
+      ],
+      "p057": [
+        { "number": 2, "text": "【例2】切点", "yPt": 80 }
+      ],
+      "p059": [
+        { "number": 1, "text": "【例1】曲线与直线-运算", "yPt": 500 }
+      ],
+      "p063": [
+        { "number": 2, "text": "【例2】元素-分类", "yPt": 80 }
+      ],
+      "p074": [
+        { "number": 6, "text": "【例6】相交面-形状", "yPt": 90 }
+      ],
+      "p093": [
+        { "number": 1, "text": "【例1】空心立体-截面", "yPt": 80 }
+      ]
+    },
+    "p031": [
+      {
+        "titleNumber": 5,
+        "layout": "text-options",
+        "stemBlockIndex": 0,
+        "optionsText": {
+          "A": "①②⑥，③④⑤",
+          "B": "①③④，②⑤⑥",
+          "C": "①③⑥，②④⑤",
+          "D": "①④⑥，②③⑤"
+        }
+      },
+      {
+        "titleNumber": 6,
+        "layout": "text-options",
+        "stemBlockIndex": 4,
+        "optionsText": {
+          "A": "①③⑤，②④⑥",
+          "B": "①②⑤，③④⑥",
+          "C": "①②⑥，③④⑤",
+          "D": "①②④，③⑤⑥"
+        }
+      }
+    ],
+    "p034": [
+      {
+        "titleNumber": 1,
+        "layout": "text-options",
+        "stemBlockIndex": 0,
+        "optionsText": {
+          "A": "①②③，④⑤⑥",
+          "B": "①③④，②⑤⑥",
+          "C": "①④⑤，②③⑥",
+          "D": "①②⑥，③④⑤"
+        }
+      },
+      {
+        "titleNumber": 2,
+        "layout": "text-options",
+        "stemBlockIndex": 1,
+        "optionsText": {
+          "A": "1",
+          "B": "2",
+          "C": "3",
+          "D": "4"
+        }
+      }
+    ],
+    "p036": [
+      {
+        "titleNumber": 6,
+        "layout": "text-options",
+        "stemBlockIndex": 4,
+        "optionsText": {
+          "A": "①②⑥，③④⑤",
+          "B": "①③⑤，②④⑥",
+          "C": "①④⑥，②③⑤",
+          "D": "①⑤⑥，②③④"
+        }
+      }
+    ],
+    "p011": [
+      {
+        "pending": true,
+        "titleNumber": 9,
+        "layout": "row",
+        "blockIndex": 0,
+        "stem": { "space": "block", "blockIndex": 0, "pixelBbox": [0, 0, 937, 222] },
+        "optionsRow": {
+          "space": "page",
+          "bbox": [186.7, 154, 355.2, 207],
+          "count": 4
+        }
+      }
+    ],
+    "p024": [
+      {
+        "pending": true,
+        "titleNumber": 8,
+        "layout": "row",
+        "blockIndex": 0,
+        "stem": { "space": "block", "blockIndex": 0, "pixelBbox": [0, 0, 625, 485] },
+        "optionsRow": {
+          "space": "page",
+          "bbox": [186.7, 239, 354.4, 292],
+          "count": 4
+        }
+      }
+    ],
+    "p027": [
+      {
+        "titleContains": "例12",
+        "layout": "quad",
+        "pixelSpace": "block",
+        "blockIndex": 0,
+        "stem": [0, 0, 494, 350],
+        "options": {
+          "A": [494, 0, 674, 175],
+          "B": [674, 0, 854, 175],
+          "C": [494, 175, 674, 350],
+          "D": [674, 175, 854, 350]
+        }
+      }
+    ],
+    "p029": [
+      {
+        "titleNumber": 3,
+        "layout": "text-options",
+        "optionsText": {
+          "A": "①③⑤，②④⑥",
+          "B": "③④⑥，①②⑤",
+          "C": "②③④，①⑤⑥",
+          "D": "①④⑤，②③⑥"
+        }
+      }
+    ],
+    "p035": [
+      {
+        "titleNumber": 3,
+        "layout": "text-options",
+        "stemBlockIndex": 0,
+        "optionsText": {
+          "A": "①④⑥，②③⑤",
+          "B": "①②③，④⑤⑥",
+          "C": "①⑤⑥，②③④",
+          "D": "①③⑤，②④⑥"
+        }
+      }
+    ],
+    "p038": [
+      {
+        "titleNumber": 9,
+        "layout": "text-options",
+        "stemBlockIndex": 0,
+        "optionsText": {
+          "A": "①③④，②⑤⑥",
+          "B": "①②⑥，③④⑤",
+          "C": "①④⑤，②③⑥",
+          "D": "①④⑥，②③⑤"
+        }
+      }
+    ],
+    "p040": [
+      {
+        "titleNumber": 14,
+        "layout": "text-options",
+        "optionsText": {
+          "A": "①②③，④⑤⑥",
+          "B": "①③④，②⑤⑥",
+          "C": "①④⑤，②③⑥",
+          "D": "①②⑥，③④⑤"
+        }
+      }
+    ],
+    "p045": [
+      {
+        "titleNumber": 3,
+        "layout": "row",
+        "blockIndex": 2,
+        "stem": { "space": "block", "blockIndex": 2, "pixelBbox": [0, 0, 562, 139] },
+        "optionsRow": {
+          "space": "page",
+          "bbox": [169.8, 621, 370.1, 674],
+          "count": 4
+        }
+      }
+    ],
+    "p049": [
+      {
+        "titleNumber": 9,
+        "layout": "row",
+        "blockIndex": 0,
+        "stem": { "space": "block", "blockIndex": 0, "pixelBbox": [0, 0, 702, 139] },
+        "optionsRow": {
+          "space": "block",
+          "blockIndex": 0,
+          "pixelBbox": [0, 139, 702, 259],
+          "count": 4
+        }
+      },
+      {
+        "titleNumber": 11,
+        "layout": "row",
+        "stem": { "space": "page", "bbox": [194, 585, 348, 619] },
+        "optionsRow": { "space": "page", "bbox": [211.7, 622, 329.9, 661], "count": 4 }
+      }
+    ],
+    "p053": [
+      {
+        "titleNumber": 1,
+        "layout": "text-options",
+        "optionsText": {
+          "A": "①③⑤，②④⑥",
+          "B": "①②③，④⑤⑥",
+          "C": "①⑤⑥，②③④",
+          "D": "①④⑤，②③⑥"
+        }
+      }
+    ],
+    "p054": [
+      {
+        "titleNumber": 2,
+        "layout": "text-options",
+        "optionsText": {
+          "A": "①③⑤，②④⑥",
+          "B": "①②⑤，③④⑥",
+          "C": "①④⑥，②③⑤",
+          "D": "①②④，③⑤⑥"
+        }
+      },
+      {
+        "titleNumber": 3,
+        "layout": "text-options",
+        "optionsText": {
+          "A": "①②⑥，③④⑤",
+          "B": "①③④，②⑤⑥",
+          "C": "①③⑤，②④⑥",
+          "D": "①④⑥，②③⑤"
+        }
+      },
+      {
+        "titleNumber": 4,
+        "layout": "text-options",
+        "optionsText": {
+          "A": "①②③，④⑤⑥",
+          "B": "①②⑤，③④⑥",
+          "C": "①③⑥，②④⑤",
+          "D": "①④⑤，②③⑥"
+        }
+      }
+    ],
+    "p057": [
+      {
+        "titleNumber": 2,
+        "layout": "text-options",
+        "optionsText": {
+          "A": "①④⑤，②③⑥",
+          "B": "①③④，②⑤⑥",
+          "C": "①②⑤，③④⑥",
+          "D": "①②⑥，③④⑤"
+        }
+      }
+    ],
+    "p059": [
+      {
+        "titleNumber": 1,
+        "layout": "row",
+        "stem": { "space": "block", "blockIndex": 3, "pixelBbox": [0, 0, 702, 124] },
+        "optionsRow": { "space": "block", "blockIndex": 3, "pixelBbox": [0, 148, 702, 266], "count": 4 }
+      }
+    ],
+    "p061": [
+      {
+        "titleNumber": 5,
+        "layout": "text-options",
+        "optionsText": {
+          "A": "①②③，④⑤⑥",
+          "B": "①②⑤，③④⑥",
+          "C": "①⑤⑥，②③④",
+          "D": "①③④，②⑤⑥"
+        }
+      }
+    ],
+    "p063": [
+      {
+        "titleNumber": 2,
+        "layout": "text-options",
+        "optionsText": {
+          "A": "①③⑤，②④⑥",
+          "B": "①②④，③⑤⑥",
+          "C": "①④⑥，②③⑤",
+          "D": "①②⑥，③④⑤"
+        }
+      }
+    ],
+    "p065": [
+      {
+        "titleNumber": 9,
+        "layout": "row",
+        "stem": { "space": "page", "bbox": [156, 548, 385, 582] },
+        "optionsRow": { "space": "page", "bbox": [156, 590, 385, 650], "count": 4 }
+      }
+    ],
+    "p069": [
+      {
+        "titleNumber": 1,
+        "layout": "text-options",
+        "optionsText": {
+          "A": "①②⑥，③④⑤",
+          "B": "①③⑥，②④⑤",
+          "C": "①②⑤，③④⑥",
+          "D": "①④⑥，②③⑤"
+        }
+      }
+    ],
+    "p072": [
+      {
+        "titleNumber": 2,
+        "layout": "text-options",
+        "optionsText": {
+          "A": "①②③，④⑤⑥",
+          "B": "①③④，②⑤⑥",
+          "C": "①③⑥，②④⑤",
+          "D": "①⑤⑥，②③④"
+        }
+      }
+    ],
+    "p071": [
+      {
+        "titleContains": "例1",
+        "layout": "text-options",
+        "pixelSpace": "block",
+        "stemBlockIndex": 5,
+        "optionsText": {
+          "A": "①②⑥，③④⑤",
+          "B": "①③④，②⑤⑥",
+          "C": "①③⑥，②④⑤",
+          "D": "①④⑥，②③⑤"
+        }
+      }
+    ],
+    "p074": [
+      {
+        "titleNumber": 6,
+        "layout": "row",
+        "stem": { "space": "block", "blockIndex": 0, "pixelBbox": [0, 0, 707, 109] },
+        "optionsRow": { "space": "block", "blockIndex": 0, "pixelBbox": [0, 134, 707, 242], "count": 4 }
+      },
+      {
+        "titleNumber": 7,
+        "layout": "text-options",
+        "stemBlockIndex": 1,
+        "optionsText": {
+          "A": "①②⑥，③④⑤",
+          "B": "①③④，②⑤⑥",
+          "C": "①③⑥，②④⑤",
+          "D": "①④⑥，②③⑤"
+        }
+      },
+      {
+        "titleNumber": 8,
+        "layout": "text-options",
+        "stemBlockIndex": 2,
+        "optionsText": {
+          "A": "①③④，②⑤⑥",
+          "B": "①③⑤，②④⑥",
+          "C": "①②⑥，③④⑤",
+          "D": "①④⑥，②③⑤"
+        }
+      }
+    ],
+    "p075": [
+      {
+        "titleNumber": 9,
+        "layout": "text-options",
+        "optionsText": {
+          "A": "①②④，③⑤⑥",
+          "B": "①③⑤，②④⑥",
+          "C": "①③④，②⑤⑥",
+          "D": "①③⑥，②④⑤"
+        }
+      }
+    ],
+    "p079": [
+      {
+        "titleNumber": 2,
+        "layout": "row",
+        "stem": { "space": "page", "bbox": [123, 456, 200, 542] },
+        "optionsRow": { "space": "page", "bbox": [200, 456, 418, 542], "count": 4 }
+      },
+      {
+        "titleNumber": 3,
+        "layout": "row",
+        "stem": { "space": "page", "bbox": [131, 601, 200, 672] },
+        "optionsRow": { "space": "page", "bbox": [200, 601, 410, 672], "count": 4 }
+      }
+    ],
+    "p082": [
+      {
+        "titleNumber": 10,
+        "layout": "row",
+        "stem": { "space": "page", "bbox": [187, 433, 352, 497] },
+        "optionsRow": { "space": "page", "bbox": [166, 510, 375, 533], "count": 4 }
+      }
+    ],
+    "p084": [
+      {
+        "titleNumber": 13,
+        "layout": "row",
+        "options": {
+          "A": { "space": "block", "blockIndex": 0, "pixelBbox": [0, 0, 375, 333] },
+          "B": { "space": "block", "blockIndex": 0, "pixelBbox": [375, 0, 742, 333] },
+          "C": { "space": "block", "blockIndex": 0, "pixelBbox": [742, 0, 1118, 333] },
+          "D": { "space": "block", "blockIndex": 0, "pixelBbox": [1118, 0, 1417, 333] }
+        }
+      }
+    ],
+    "p086": [
+      {
+        "titleNumber": 1,
+        "layout": "row",
+        "stem": { "space": "block", "blockIndex": 4, "pixelBbox": [0, 0, 10000, 10000] },
+        "optionsRow": { "space": "page", "bbox": [85, 624, 456, 680], "count": 4 }
+      }
+    ],
+    "p087": [
+      {
+        "titleNumber": 2,
+        "layout": "quad",
+        "pixelSpace": "page",
+        "stem": [238, 146, 302, 184],
+        "options": {
+          "A": [200, 192, 268, 231],
+          "B": [283, 192, 356, 231],
+          "C": [200, 232, 260, 270],
+          "D": [285, 232, 356, 270]
+        }
+      }
+    ],
+    "p089": [
+      {
+        "titleNumber": 4,
+        "layout": "row",
+        "stem": { "space": "block", "blockIndex": 0, "pixelBbox": [0, 0, 10000, 10000] },
+        "optionsRow": { "space": "page", "bbox": [155, 315, 385, 463], "count": 4 }
+      }
+    ],
+    "p090": [
+      {
+        "titleNumber": 6,
+        "layout": "row",
+        "stem": { "space": "block", "blockIndex": 0, "pixelBbox": [0, 0, 739, 217] },
+        "optionsRow": { "space": "block", "blockIndex": 0, "pixelBbox": [0, 311, 739, 513], "count": 4 }
+      }
+    ],
+    "p091": [
+      {
+        "titleContains": "例9",
+        "layout": "parts",
+        "pixelSpace": "block",
+        "stemParts": [
+          { "blockIndex": 2, "space": "block", "pixelBbox": [0, 0, 500, 414] },
+          { "space": "page", "bbox": [230, 597, 312, 674] }
+        ],
+        "options": {
+          "A": { "blockIndex": 2, "pixelBbox": [650, 0, 880, 414] },
+          "B": { "blockIndex": 2, "pixelBbox": [930, 0, 1150, 414] },
+          "C": { "blockIndex": 2, "pixelBbox": [1220, 0, 1440, 414] },
+          "D": { "blockIndex": 2, "pixelBbox": [1530, 0, 1702, 414] }
+        }
+      }
+    ],
+    "p093": [
+      {
+        "titleNumber": 1,
+        "layout": "row",
+        "topicOverride": { "section": "第七节 空间类", "topic": "截面图" },
+        "stem": { "space": "page", "bbox": [170, 102, 220, 158] },
+        "optionsRow": { "space": "page", "bbox": [220, 102, 371, 158], "count": 4 }
+      }
+    ],
+    "p099": [
+      {
+        "titleNumber": 2,
+        "layout": "row",
+        "topicOverride": { "section": "第七节 空间类", "topic": "平面拼合" },
+        "stem": { "space": "page", "bbox": [160, 146, 380, 246] },
+        "optionsRow": { "space": "page", "bbox": [160, 246, 286, 279], "count": 4 }
+      }
+    ]
+  }
+}

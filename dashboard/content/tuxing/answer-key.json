@@ -1,0 +1,206 @@
+{
+  "source": "讲义参考答案（印刷页 104–105；PDF 页 108–109）",
+  "transcribedAt": "2026-10-25",
+  "note": "160 条编号答案来自印104–105；第 161 题为印25 未编号【例题】，单独放 specialAnswers。",
+  "sections": [
+    {
+      "section": "第一节 位置规律与相邻比较",
+      "topics": [
+        {
+          "topic": "平移",
+          "ranges": [
+            { "from": 1, "to": 5, "answers": "CACCB" },
+            { "from": 6, "to": 10, "answers": "AAAAB" },
+            { "from": 11, "to": 12, "answers": "AA" }
+          ]
+        },
+        {
+          "topic": "旋转/翻转",
+          "ranges": [
+            { "from": 13, "to": 15, "answers": "BAD" }
+          ]
+        },
+        {
+          "topic": "相邻比较",
+          "ranges": [
+            { "from": 16, "to": 17, "answers": "AA" }
+          ]
+        }
+      ]
+    },
+    {
+      "section": "第二节 样式规律",
+      "topics": [
+        {
+          "topic": "加减同异",
+          "ranges": [
+            { "from": 1, "to": 5, "answers": "ADAAD" },
+            { "from": 6, "to": 8, "answers": "ACC" }
+          ]
+        },
+        {
+          "topic": "黑白运算",
+          "ranges": [
+            { "from": 9, "to": 10, "answers": "CA" },
+            { "from": 11, "to": 12, "answers": "CD" }
+          ]
+        }
+      ]
+    },
+    {
+      "section": "第三节 标记",
+      "topics": [
+        {
+          "topic": "标记",
+          "ranges": [
+            { "from": 1, "to": 5, "answers": "ABAAC" },
+            { "from": 6, "to": 6, "answers": "C" }
+          ]
+        }
+      ]
+    },
+    {
+      "section": "第四节 属性规律",
+      "topics": [
+        {
+          "topic": "对称",
+          "ranges": [
+            { "from": 1, "to": 5, "answers": "CCCDA" },
+            { "from": 6, "to": 10, "answers": "CCACB" },
+            { "from": 11, "to": 12, "answers": "DD" }
+          ]
+        },
+        {
+          "topic": "曲直/开闭",
+          "ranges": [
+            { "from": 13, "to": 15, "answers": "BDD" },
+            { "from": 16, "to": 16, "answers": "A" }
+          ]
+        }
+      ]
+    },
+    {
+      "section": "第五节 数量规律",
+      "topics": [
+        {
+          "topic": "面",
+          "ranges": [
+            { "from": 1, "to": 5, "answers": "DBCCA" },
+            { "from": 6, "to": 10, "answers": "BBCCC" },
+            { "from": 11, "to": 12, "answers": "AA" }
+          ]
+        },
+        {
+          "topic": "笔画",
+          "ranges": [
+            { "from": 1, "to": 4, "answers": "CBBA" }
+          ]
+        },
+        {
+          "topic": "点",
+          "ranges": [
+            { "from": 1, "to": 5, "answers": "DBCDD" }
+          ]
+        },
+        {
+          "topic": "线",
+          "ranges": [
+            { "from": 1, "to": 5, "answers": "DAACC" }
+          ]
+        },
+        {
+          "topic": "元素",
+          "ranges": [
+            { "from": 1, "to": 5, "answers": "ACCAB" },
+            { "from": 6, "to": 10, "answers": "CABCD" },
+            { "from": 11, "to": 13, "answers": "BCB" }
+          ]
+        },
+        {
+          "topic": "直角",
+          "ranges": [
+            { "from": 1, "to": 3, "answers": "CDC" }
+          ]
+        }
+      ]
+    },
+    {
+      "section": "第六节 图形关系",
+      "topics": [
+        {
+          "topic": "图形关系",
+          "ranges": [
+            { "from": 1, "to": 5, "answers": "CCDDC" },
+            { "from": 6, "to": 10, "answers": "DCDCA" }
+          ]
+        }
+      ]
+    },
+    {
+      "section": "第七节 空间类",
+      "topics": [
+        {
+          "topic": "六面体",
+          "ranges": [
+            { "from": 1, "to": 5, "answers": "ABDCC" },
+            { "from": 6, "to": 10, "answers": "ABDBD" },
+            { "from": 11, "to": 15, "answers": "ADDDD" }
+          ]
+        },
+        {
+          "topic": "四面体",
+          "ranges": [
+            { "from": 1, "to": 3, "answers": "ACB" }
+          ]
+        },
+        {
+          "topic": "多面体",
+          "ranges": [
+            { "from": 1, "to": 2, "answers": "CB" }
+          ]
+        },
+        {
+          "topic": "三视图",
+          "ranges": [
+            { "from": 1, "to": 5, "answers": "DCDDC" },
+            { "from": 6, "to": 10, "answers": "DBAAD" }
+          ]
+        },
+        {
+          "topic": "截面图",
+          "ranges": [
+            { "from": 1, "to": 5, "answers": "BDBBA" },
+            { "from": 6, "to": 10, "answers": "BBCAB" }
+          ]
+        },
+        {
+          "topic": "立体拼合",
+          "ranges": [
+            { "from": 1, "to": 5, "answers": "ABBCA" },
+            { "from": 6, "to": 6, "answers": "C" }
+          ]
+        },
+        {
+          "topic": "平面拼合",
+          "ranges": [
+            { "from": 1, "to": 5, "answers": "CBBBA" },
+            { "from": 6, "to": 10, "answers": "DDBAD" },
+            { "from": 11, "to": 11, "answers": "C" }
+          ]
+        }
+      ]
+    }
+  ],
+  "specialAnswers": [
+    {
+      "id": "tuxing-c2-p4-q05",
+      "printedPage": 25,
+      "section": "第二节 样式规律",
+      "topic": "黑白运算",
+      "answer": "A",
+      "answerSource": "red-pen+logic",
+      "answerNote": "答案页未列，来源印25红笔+黑白运算复算",
+      "note": "印25「黑白运算·提速技巧」面板左侧未编号【例题】；右侧星星面板作为解析图，不计独立题。"
+    }
+  ]
+}
