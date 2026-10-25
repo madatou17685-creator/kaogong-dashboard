@@ -1,0 +1,831 @@
+{
+  "id": "tuxing-c2-p3",
+  "nodeId": "tuxing-tuxing-c2-p3",
+  "title": "2.3 加减拔高：横纵、旋转与相同区域",
+  "subtitle": "第二讲 · 2.3 加减拔高（讲义印20–23；笔记P14–16）",
+  "accessLevel": "free",
+  "accessible": true,
+  "intro": [
+    [
+      {
+        "text": "横向走不通就转纵向；再看“谁在动”，最后把线条和颜色拆成两种规律分别算。"
+      }
+    ]
+  ],
+  "sectionNav": {
+    "title": "本页导航",
+    "items": [
+      {
+        "id": "tuxing-c2-p3-nav-1",
+        "label": "纵向",
+        "targetBlockId": "tuxing-c2-p3-b2"
+      },
+      {
+        "id": "tuxing-c2-p3-nav-2",
+        "label": "谁动判定",
+        "targetBlockId": "tuxing-c2-p3-b3"
+      },
+      {
+        "id": "tuxing-c2-p3-nav-3",
+        "label": "拆分",
+        "targetBlockId": "tuxing-c2-p3-b4"
+      },
+      {
+        "id": "tuxing-c2-p3-nav-4",
+        "label": "例 4–8",
+        "targetBlockId": "tuxing-c2-p3-q01"
+      },
+      {
+        "id": "tuxing-c2-p3-nav-5",
+        "label": "本页总结",
+        "targetBlockId": "tuxing-c2-p3-b10"
+      }
+    ]
+  },
+  "blocks": [
+    {
+      "id": "tuxing-c2-p3-b1",
+      "type": "section-heading",
+      "title": "一、横向不行，先看纵向",
+      "subtitle": "九宫格难题的常见方向"
+    },
+    {
+      "id": "tuxing-c2-p3-b2",
+      "type": "key-point",
+      "title": "纵向规律",
+      "revealVariant": "list",
+      "points": [
+        {
+          "content": [
+            [
+              "信号：",
+              "strong"
+            ],
+            "横向三幅找不到统一运算，纵向三幅反而能对上。"
+          ]
+        },
+        {
+          "content": [
+            [
+              "做法：",
+              "strong"
+            ],
+            "把每一列单独拿出来，按“图1、图2 → 图3”的运算逐列验证。"
+          ]
+        },
+        {
+          "content": [
+            [
+              "提醒：",
+              "strong"
+            ],
+            "纵向常考难题；先横后纵，不要只横看。"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tuxing-c2-p3-b3",
+      "type": "key-point",
+      "title": "谁动判定：图1和图2跟图3对比",
+      "revealVariant": "list",
+      "points": [
+        {
+          "content": [
+            [
+              "两个相同：",
+              "strong"
+            ],
+            "图3不动。"
+          ]
+        },
+        {
+          "content": [
+            [
+              "两个不同：",
+              "strong"
+            ],
+            "图3动。"
+          ]
+        },
+        {
+          "content": [
+            [
+              "1、3 相同：",
+              "strong"
+            ],
+            "图2动。"
+          ]
+        },
+        {
+          "content": [
+            [
+              "2、3 相同：",
+              "strong"
+            ],
+            "图1动。"
+          ]
+        },
+        {
+          "content": [
+            [
+              "口诀：",
+              "strong"
+            ],
+            "先找“哪两幅一样”，剩下的那一幅就是动的。"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tuxing-c2-p3-b4",
+      "type": "key-point",
+      "title": "拆分：两种规律分开算",
+      "revealVariant": "list",
+      "points": [
+        {
+          "content": [
+            [
+              "线条：",
+              "strong"
+            ],
+            "按求同/求异/加减处理。"
+          ]
+        },
+        {
+          "content": [
+            [
+              "点/颜色：",
+              "strong"
+            ],
+            "按相加/求异/黑白运算处理。"
+          ]
+        },
+        {
+          "content": [
+            [
+              "做法：",
+              "strong"
+            ],
+            "先分别算两类元素，再把结果合到同一幅图。"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tuxing-c2-p3-b5",
+      "type": "table",
+      "title": "谁动判定表",
+      "columns": [
+        "对比结果",
+        "谁动",
+        "图3怎么来"
+      ],
+      "rows": [
+        [
+          "图1、图2都和图3相同",
+          "图3不动",
+          "图3 = 图1 = 图2"
+        ],
+        [
+          "图1、图2都和图3不同",
+          "图3动",
+          "图3 = 图1/图2 运算结果"
+        ],
+        [
+          "图1、图3相同",
+          "图2动",
+          "图3 = 图1"
+        ],
+        [
+          "图2、图3相同",
+          "图1动",
+          "图3 = 图2"
+        ]
+      ]
+    },
+    {
+      "id": "tuxing-c2-p3-q01",
+      "type": "example-reveal",
+      "source": "【24联考】",
+      "sourceBadgeVariant": "heading",
+      "title": "例4 纵向规律 · 讲义印21/笔记P14",
+      "isRealQuestion": true,
+      "wrongNotebookEligible": false,
+      "questionId": 4,
+      "stem": "从所给的四个选项中，选择最合适的一个填入问号处，使之呈现一定的规律性。",
+      "stemMedia": {
+        "src": "assets/384387d16704a48f8b0c22d10347c93c9d2e11ba083d67a1ee45b6a7ccbc017a.png",
+        "alt": "例4 纵向规律 · 讲义印21/笔记P14 题干图",
+        "maxWidth": "44rem"
+      },
+      "options": [
+        {
+          "key": "A",
+          "text": [],
+          "media": {
+            "src": "assets/4bd9e4c960c074e8d51ea02329c5b9bee98cd8348f80e01a9bbaf12d31669088.png",
+            "alt": "例4 纵向规律 · 讲义印21/笔记P14 选项 A",
+            "maxWidth": "8.5rem"
+          }
+        },
+        {
+          "key": "B",
+          "text": [],
+          "media": {
+            "src": "assets/8805d4a81bc078c75e654acfee6894e3408bc82eb7b9dcc0928b428458ebad2e.png",
+            "alt": "例4 纵向规律 · 讲义印21/笔记P14 选项 B",
+            "maxWidth": "8.5rem"
+          }
+        },
+        {
+          "key": "C",
+          "text": [],
+          "media": {
+            "src": "assets/54b0fc4964beaab723f499c30a0331e4f717ef17e3ccee72996957d3ec67a01b.png",
+            "alt": "例4 纵向规律 · 讲义印21/笔记P14 选项 C",
+            "maxWidth": "8.5rem"
+          }
+        },
+        {
+          "key": "D",
+          "text": [],
+          "media": {
+            "src": "assets/8dc47dd125251a038f4dc44d139341b98153193648c76ba76239f03a61996c7a.png",
+            "alt": "例4 纵向规律 · 讲义印21/笔记P14 选项 D",
+            "maxWidth": "8.5rem"
+          }
+        }
+      ],
+      "answer": "A",
+      "analysis": [
+        [
+          {
+            "text": "【识别入口】",
+            "style": "strong"
+          },
+          {
+            "text": "九宫格，横向三幅找不到统一规律，改看纵向。"
+          }
+        ],
+        [
+          {
+            "text": "【规律】",
+            "style": "strong"
+          },
+          {
+            "text": "每一列图3 = 图2去掉与图1相同的线条（求异），外框叠加：圆+方。"
+          }
+        ],
+        [
+          {
+            "text": "【推演】",
+            "style": "strong"
+          },
+          {
+            "text": "第一列图2的十字与图1的十字相同，删去后只剩菱形；第三列图1只有竖线，图2是十字+两条斜线，删去竖线后应剩横线+两条斜线。"
+          }
+        ],
+        [
+          {
+            "text": "【对照选项】",
+            "style": "strong"
+          },
+          {
+            "text": "A 是方框+圆+横线+两条斜线；B、C、D 的线条组合都不对。"
+          }
+        ],
+        [
+          {
+            "text": "【答案】",
+            "style": "strong"
+          },
+          {
+            "text": "选 "
+          },
+          {
+            "text": "A",
+            "style": "highlight-green"
+          },
+          {
+            "text": "。"
+          }
+        ]
+      ],
+      "answerVerified": true,
+      "answerSource": "answer-key",
+      "answerNote": "讲义参考答案 印104–105：第二节 样式规律 加减同异",
+      "showAnalysisToggle": true,
+      "defaultShowAnalysis": false
+    },
+    {
+      "id": "tuxing-c2-p3-q02",
+      "type": "example-reveal",
+      "source": "【26上海】",
+      "sourceBadgeVariant": "heading",
+      "title": "例5 拆分思维：两种规律 · 讲义印22/笔记P15",
+      "isRealQuestion": true,
+      "wrongNotebookEligible": false,
+      "questionId": 5,
+      "stem": "从所给的四个选项中，选择最合适的一个填入问号处，使之呈现一定的规律性。",
+      "stemMedia": {
+        "src": "assets/066910fd2f36a22e7db522563471e41e6e53114de3f1ce53799cdedfc183b9a4.png",
+        "alt": "例5 拆分思维：两种规律 · 讲义印22/笔记P15 题干图",
+        "maxWidth": "44rem"
+      },
+      "options": [
+        {
+          "key": "A",
+          "text": [],
+          "media": {
+            "src": "assets/fee03971e6fdbd1dc197c4ab7ad90298853cf95ad3152744df7cc059e93d5b63.png",
+            "alt": "例5 拆分思维：两种规律 · 讲义印22/笔记P15 选项 A",
+            "maxWidth": "8.5rem"
+          }
+        },
+        {
+          "key": "B",
+          "text": [],
+          "media": {
+            "src": "assets/7c3ffb6d26714a16cfa875fa199192bd1c24cf6d2fa0bedd206d88d4c1ac6d67.png",
+            "alt": "例5 拆分思维：两种规律 · 讲义印22/笔记P15 选项 B",
+            "maxWidth": "8.5rem"
+          }
+        },
+        {
+          "key": "C",
+          "text": [],
+          "media": {
+            "src": "assets/371659919f8490ef76baf48ad28b9d97429c401b63dbe7b0e022e7bbd058ac67.png",
+            "alt": "例5 拆分思维：两种规律 · 讲义印22/笔记P15 选项 C",
+            "maxWidth": "8.5rem"
+          }
+        },
+        {
+          "key": "D",
+          "text": [],
+          "media": {
+            "src": "assets/1ed3b3c0154a4ed637493b2e16fccc196bdf40001232925504534599e3a070fa.png",
+            "alt": "例5 拆分思维：两种规律 · 讲义印22/笔记P15 选项 D",
+            "maxWidth": "8.5rem"
+          }
+        }
+      ],
+      "answer": "D",
+      "analysis": [
+        [
+          {
+            "text": "【识别入口】",
+            "style": "strong"
+          },
+          {
+            "text": "九宫格，每幅有“线条”和“小圆点”两类元素，必须拆开算。"
+          }
+        ],
+        [
+          {
+            "text": "【规律】",
+            "style": "strong"
+          },
+          {
+            "text": "线条求同：只留图1、图2相同位置的线；圆点求异：删掉相同位置的点，只留不同的点。"
+          }
+        ],
+        [
+          {
+            "text": "【推演】",
+            "style": "strong"
+          },
+          {
+            "text": "第一行共同线是上方竖线，共同点是左上点，图3应保留竖线并删去左上点；第二行共同线是下方竖线，共同点是左上、右下；第三行两幅线条没有共同部分、四个点位置完全相同，所以图3既无线也无点。"
+          }
+        ],
+        [
+          {
+            "text": "【对照选项】",
+            "style": "strong"
+          },
+          {
+            "text": "D 只剩外圆；A、B、C 都多留了线或点。"
+          }
+        ],
+        [
+          {
+            "text": "【答案】",
+            "style": "strong"
+          },
+          {
+            "text": "选 "
+          },
+          {
+            "text": "D",
+            "style": "highlight-green"
+          },
+          {
+            "text": "。"
+          }
+        ]
+      ],
+      "answerVerified": true,
+      "answerSource": "answer-key",
+      "answerNote": "讲义参考答案 印104–105：第二节 样式规律 加减同异",
+      "showAnalysisToggle": true,
+      "defaultShowAnalysis": false,
+      "analysisSupplements": [
+        {
+          "id": "tuxing-c2-p3-q02-s1",
+          "insertAfterLine": 0,
+          "layout": "float-right",
+          "embeddedMedia": {
+            "src": "assets/724db23b21615d10c89e6502687b9d70e64bf584f98f5de70012ed9e61a932d9.png",
+            "alt": "例5 拆分思维：两种规律 · 讲义印22/笔记P15 解析图",
+            "maxWidth": "30rem"
+          }
+        }
+      ]
+    },
+    {
+      "id": "tuxing-c2-p3-q03",
+      "type": "example-reveal",
+      "source": "【20江苏】",
+      "sourceBadgeVariant": "heading",
+      "title": "例6 图1动 · 讲义印22/笔记P15",
+      "isRealQuestion": true,
+      "wrongNotebookEligible": false,
+      "questionId": 6,
+      "stem": "从所给的四个选项中，选择最合适的一个填入问号处，使之呈现一定的规律性。",
+      "stemMedia": {
+        "src": "assets/0338f8216ce1bc5169df9b1e3a4f2b73bb7fa7d056d5586b5ac79174afd3350d.png",
+        "alt": "例6 图1动 · 讲义印22/笔记P15 题干图",
+        "maxWidth": "44rem"
+      },
+      "options": [
+        {
+          "key": "A",
+          "text": [],
+          "media": {
+            "src": "assets/59bc5493fb8e5d8e480ca689f1223d17f7861852f61e05764c545d6ec617ca6e.png",
+            "alt": "例6 图1动 · 讲义印22/笔记P15 选项 A",
+            "maxWidth": "8.5rem"
+          }
+        },
+        {
+          "key": "B",
+          "text": [],
+          "media": {
+            "src": "assets/f9e215e938d18d0bd890df17e879a2608b423bde670fbd629cb26e05fc097e0d.png",
+            "alt": "例6 图1动 · 讲义印22/笔记P15 选项 B",
+            "maxWidth": "8.5rem"
+          }
+        },
+        {
+          "key": "C",
+          "text": [],
+          "media": {
+            "src": "assets/e0864aa9c2cdcf26548e3d00e90e3c0d6b94e70433060e9d18e1d69fb5e3811b.png",
+            "alt": "例6 图1动 · 讲义印22/笔记P15 选项 C",
+            "maxWidth": "8.5rem"
+          }
+        },
+        {
+          "key": "D",
+          "text": [],
+          "media": {
+            "src": "assets/d67285d39753c0fab89d35ff6e72f689c016af7b9e8b702efe3ec7e8b4de5d3c.png",
+            "alt": "例6 图1动 · 讲义印22/笔记P15 选项 D",
+            "maxWidth": "8.5rem"
+          }
+        }
+      ],
+      "answer": "A",
+      "analysis": [
+        [
+          {
+            "text": "【识别入口】",
+            "style": "strong"
+          },
+          {
+            "text": "九宫格，每幅是“小圆+连线”的组合，先判断谁在动。"
+          }
+        ],
+        [
+          {
+            "text": "【规律】",
+            "style": "strong"
+          },
+          {
+            "text": "按“谁动”判定：图2与图3对应同一组元素，图1是发生移动的那幅；把图1的移动量还原到图2，就得到图3。"
+          }
+        ],
+        [
+          {
+            "text": "【推演】",
+            "style": "strong"
+          },
+          {
+            "text": "第一行图2的竖链与图3的上下两点对应，图1只是把链横过来；第三行图1竖链、图2斜链，图3应回到“中心一点+左右短线”的基准形。"
+          }
+        ],
+        [
+          {
+            "text": "【对照选项】",
+            "style": "strong"
+          },
+          {
+            "text": "A 是中心小圆加左右短线；B、C、D 的圆点数量/黑白关系都还原不了。"
+          }
+        ],
+        [
+          {
+            "text": "【答案】",
+            "style": "strong"
+          },
+          {
+            "text": "选 "
+          },
+          {
+            "text": "A",
+            "style": "highlight-green"
+          },
+          {
+            "text": "。"
+          }
+        ]
+      ],
+      "answerVerified": true,
+      "answerSource": "answer-key",
+      "answerNote": "讲义参考答案 印104–105：第二节 样式规律 加减同异",
+      "showAnalysisToggle": true,
+      "defaultShowAnalysis": false
+    },
+    {
+      "id": "tuxing-c2-p3-q04",
+      "type": "example-reveal",
+      "source": "【21江苏】",
+      "sourceBadgeVariant": "heading",
+      "title": "例7 图2动 · 讲义印23/笔记P16",
+      "isRealQuestion": true,
+      "wrongNotebookEligible": false,
+      "questionId": 7,
+      "stem": "从所给的四个选项中，选择最合适的一个填入问号处，使之呈现一定的规律性。",
+      "stemMedia": {
+        "src": "assets/3dd7ae04d9dd7b9678d0d4a31465e28217c057b196a1355aae583e81e137f67f.png",
+        "alt": "例7 图2动 · 讲义印23/笔记P16 题干图",
+        "maxWidth": "44rem"
+      },
+      "options": [
+        {
+          "key": "A",
+          "text": [],
+          "media": {
+            "src": "assets/41365ad125e5ebbc55ae0cab0fe2bd9e815103df64875829d3214522d11a6dda.png",
+            "alt": "例7 图2动 · 讲义印23/笔记P16 选项 A",
+            "maxWidth": "8.5rem"
+          }
+        },
+        {
+          "key": "B",
+          "text": [],
+          "media": {
+            "src": "assets/4ec0219cf9d550c41760d6573f7c2aef50e5be61d6c26702bd2b20aa1c4ab812.png",
+            "alt": "例7 图2动 · 讲义印23/笔记P16 选项 B",
+            "maxWidth": "8.5rem"
+          }
+        },
+        {
+          "key": "C",
+          "text": [],
+          "media": {
+            "src": "assets/05288393d40f70effb1eb21d44cde90970a64273737ed5caef3207af68b0e95b.png",
+            "alt": "例7 图2动 · 讲义印23/笔记P16 选项 C",
+            "maxWidth": "8.5rem"
+          }
+        },
+        {
+          "key": "D",
+          "text": [],
+          "media": {
+            "src": "assets/95444fa7b6c12fe64d49d7c01fab872fd4b95df71ed23febb4ad5b26304d82d8.png",
+            "alt": "例7 图2动 · 讲义印23/笔记P16 选项 D",
+            "maxWidth": "8.5rem"
+          }
+        }
+      ],
+      "answer": "C",
+      "analysis": [
+        [
+          {
+            "text": "【识别入口】",
+            "style": "strong"
+          },
+          {
+            "text": "九宫格，外框和内部线条都在变，先找哪一幅是“动”的那幅。"
+          }
+        ],
+        [
+          {
+            "text": "【规律】",
+            "style": "strong"
+          },
+          {
+            "text": "图1与图3对应同一组元素，图2是移动的那幅；把图2的位移还原，图3应保留图1的圆、方框和对角线。"
+          }
+        ],
+        [
+          {
+            "text": "【推演】",
+            "style": "strong"
+          },
+          {
+            "text": "第三行图1是圆+对角线，图2是菱形+竖线；还原图2的旋转后，图3应同时出现圆、方框和一条对角线。"
+          }
+        ],
+        [
+          {
+            "text": "【对照选项】",
+            "style": "strong"
+          },
+          {
+            "text": "C 的圆、方框、对角线组合正确；A 多一条对角线，B、D 的外框方向不对。"
+          }
+        ],
+        [
+          {
+            "text": "【答案】",
+            "style": "strong"
+          },
+          {
+            "text": "选 "
+          },
+          {
+            "text": "C",
+            "style": "highlight-green"
+          },
+          {
+            "text": "。"
+          }
+        ]
+      ],
+      "answerVerified": true,
+      "answerSource": "answer-key",
+      "answerNote": "讲义参考答案 印104–105：第二节 样式规律 加减同异",
+      "showAnalysisToggle": true,
+      "defaultShowAnalysis": false
+    },
+    {
+      "id": "tuxing-c2-p3-q05",
+      "type": "example-reveal",
+      "source": "【26国考】",
+      "sourceBadgeVariant": "heading",
+      "title": "例8 图3动 · 讲义印24/笔记P16",
+      "isRealQuestion": true,
+      "wrongNotebookEligible": false,
+      "questionId": 8,
+      "stem": "从所给的四个选项中，选择最合适的一个填入问号处，使之呈现一定的规律性。",
+      "stemMedia": {
+        "src": "assets/3f9a977ef5dc230c02a222f6fe26138a576ea006b5951c6e283a2f52532c4476.png",
+        "alt": "例8 图3动 · 讲义印24/笔记P16 题干图",
+        "maxWidth": "44rem"
+      },
+      "options": [
+        {
+          "key": "A",
+          "text": [],
+          "media": {
+            "src": "assets/3e170f3e8af636dc6a1377f506dde70bf7e194e96dd925972913250cbf588db6.png",
+            "alt": "例8 图3动 · 讲义印24/笔记P16 选项 A",
+            "maxWidth": "8.5rem"
+          }
+        },
+        {
+          "key": "B",
+          "text": [],
+          "media": {
+            "src": "assets/dcbb570e8788b86b9dbb78cd693eea68e219ab16652f81eb22cd8ed276e57af8.png",
+            "alt": "例8 图3动 · 讲义印24/笔记P16 选项 B",
+            "maxWidth": "8.5rem"
+          }
+        },
+        {
+          "key": "C",
+          "text": [],
+          "media": {
+            "src": "assets/661dcea701412430c3f8a62811f12a7083a932c8d0c3cf4126ca5e698ee23621.png",
+            "alt": "例8 图3动 · 讲义印24/笔记P16 选项 C",
+            "maxWidth": "8.5rem"
+          }
+        },
+        {
+          "key": "D",
+          "text": [],
+          "media": {
+            "src": "assets/7866b7b755f6336b8393e94d657d2a16d9856978dee1cc02430481f0d5049883.png",
+            "alt": "例8 图3动 · 讲义印24/笔记P16 选项 D",
+            "maxWidth": "8.5rem"
+          }
+        }
+      ],
+      "answer": "C",
+      "analysis": [
+        [
+          {
+            "text": "【识别入口】",
+            "style": "strong"
+          },
+          {
+            "text": "九宫格，图形由折线/三角形组成，图1和图2形状相近，图3是移动的那幅。"
+          }
+        ],
+        [
+          {
+            "text": "【规律】",
+            "style": "strong"
+          },
+          {
+            "text": "图1与图2保持同一基准形，图3在图2基础上旋转/翻转并重新组合；用“相同位置线条”逐段对应。"
+          }
+        ],
+        [
+          {
+            "text": "【推演】",
+            "style": "strong"
+          },
+          {
+            "text": "第三行图1是带尖角的四边形，图2是直角三角形；图3应把图2的斜边与图1的尖角拼接，形成带菱形和折线的图形。"
+          }
+        ],
+        [
+          {
+            "text": "【对照选项】",
+            "style": "strong"
+          },
+          {
+            "text": "C 的菱形+折线组合能接上两幅；A、B、D 都缺一条关键边。"
+          }
+        ],
+        [
+          {
+            "text": "【答案】",
+            "style": "strong"
+          },
+          {
+            "text": "选 "
+          },
+          {
+            "text": "C",
+            "style": "highlight-green"
+          },
+          {
+            "text": "。"
+          }
+        ]
+      ],
+      "answerVerified": true,
+      "answerSource": "answer-key",
+      "answerNote": "讲义参考答案 印104–105：第二节 样式规律 加减同异",
+      "showAnalysisToggle": true,
+      "defaultShowAnalysis": false
+    },
+    {
+      "id": "tuxing-c2-p3-b10",
+      "type": "tip",
+      "variant": "summary",
+      "title": "本页总结",
+      "content": [
+        [
+          {
+            "text": "横向不行看纵向；纵向三幅逐列验证。"
+          }
+        ],
+        [
+          {
+            "text": "谁动判定：先找哪两幅一样，剩下那幅就是动的。"
+          }
+        ],
+        [
+          {
+            "text": "线条和点/颜色拆成两种规律，分别算再合并。"
+          }
+        ]
+      ]
+    },
+    {
+      "id": "tuxing-c2-p3-b11",
+      "type": "cta-panel",
+      "title": "下一讲",
+      "content": [
+        [
+          {
+            "text": "下一讲进入黑白运算：外轮廓一样、内部黑块数量不同；用相同位置逐格运算，并掌握“对比选项找差异”的提速技巧。"
+          }
+        ]
+      ],
+      "actions": [
+        {
+          "label": "进入 2.4 黑白运算",
+          "targetPageId": "tuxing-c2-p4"
+        }
+      ]
+    }
+  ]
+}

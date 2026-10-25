@@ -1,0 +1,679 @@
+{
+  "id": "tuxing-c1-p4",
+  "nodeId": "tuxing-tuxing-c1-p4",
+  "title": "1.4 16 宫格内外分开：点运动与内部规律",
+  "subtitle": "第一讲 · 1.4 16 宫格内外分开（讲义印9–11；笔记P4–5）",
+  "accessLevel": "free",
+  "accessible": true,
+  "intro": [
+    [
+      {
+        "text": "16 宫格不是“更大的九宫格”：先数个数确定平移，再观察内部有没有规律。内部有规律就内外分开，内部没规律就回到常规平移。"
+      }
+    ]
+  ],
+  "sectionNav": {
+    "title": "本页导航",
+    "items": [
+      {
+        "id": "tuxing-c1-p4-nav-1",
+        "label": "内外分开",
+        "targetBlockId": "tuxing-c1-p4-b2"
+      },
+      {
+        "id": "tuxing-c1-p4-nav-2",
+        "label": "点的运动",
+        "targetBlockId": "tuxing-c1-p4-b3"
+      },
+      {
+        "id": "tuxing-c1-p4-nav-3",
+        "label": "例 5",
+        "targetBlockId": "tuxing-c1-p4-q01"
+      },
+      {
+        "id": "tuxing-c1-p4-nav-4",
+        "label": "例 6",
+        "targetBlockId": "tuxing-c1-p4-q02"
+      },
+      {
+        "id": "tuxing-c1-p4-nav-5",
+        "label": "例 7",
+        "targetBlockId": "tuxing-c1-p4-q03"
+      },
+      {
+        "id": "tuxing-c1-p4-nav-6",
+        "label": "本页总结",
+        "targetBlockId": "tuxing-c1-p4-b9"
+      }
+    ]
+  },
+  "blocks": [
+    {
+      "id": "tuxing-c1-p4-b1",
+      "type": "section-heading",
+      "title": "一、16 宫格先问：内部有没有规律",
+      "subtitle": "内外分开看"
+    },
+    {
+      "id": "tuxing-c1-p4-b2",
+      "type": "key-point",
+      "title": "16 宫格思路",
+      "revealVariant": "list",
+      "points": [
+        {
+          "content": [
+            [
+              "第一步：",
+              "strong"
+            ],
+            "数个数确定是平移；先看内部是否有规律。"
+          ]
+        },
+        {
+          "content": [
+            [
+              "内部有规律：",
+              "strong"
+            ],
+            "内外分开看；内部绕圈（顺/逆时针），外部按外圈走。"
+          ]
+        },
+        {
+          "content": [
+            [
+              "内部无规律：",
+              "strong"
+            ],
+            "回到常规平移；方向多为直线（上下、左右）。"
+          ]
+        },
+        {
+          "content": [
+            [
+              "口诀：",
+              "strong"
+            ],
+            "内部有规律 → 内外分开；内部无规律 → 常规平移。"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tuxing-c1-p4-b3",
+      "type": "key-point",
+      "title": "点的运动：只盯“点”",
+      "revealVariant": "list",
+      "points": [
+        {
+          "content": [
+            {
+              "text": "端点：",
+              "style": "strong"
+            },
+            {
+              "text": "一条线的两个端点，分别沿外圈/内圈走。"
+            }
+          ]
+        },
+        {
+          "content": [
+            {
+              "text": "交点/十字交点：",
+              "style": "strong"
+            },
+            {
+              "text": "点在交点之间移动，先看交点类型。"
+            }
+          ]
+        },
+        {
+          "content": [
+            {
+              "text": "框内点：",
+              "style": "strong"
+            },
+            {
+              "text": "关注内部小圈、对角线；0 个框内点也是信息。"
+            }
+          ]
+        },
+        {
+          "content": [
+            {
+              "text": "做法：",
+              "style": "strong"
+            },
+            {
+              "text": "先标记端点/交点，再逐幅跟踪；不要被整条线带着走。"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tuxing-c1-p4-b4",
+      "type": "compare",
+      "title": "内外分开 vs 常规平移",
+      "leftTitle": "内外分开：内部有规律",
+      "rightTitle": "常规平移：内部无规律",
+      "leftItems": [
+        {
+          "content": [
+            {
+              "text": "内部点/线自成一套绕圈规律。"
+            }
+          ]
+        },
+        {
+          "content": [
+            {
+              "text": "外部图案按外圈走。"
+            }
+          ]
+        },
+        {
+          "content": [
+            {
+              "text": "两套规律同时验证。"
+            }
+          ]
+        }
+      ],
+      "rightItems": [
+        {
+          "content": [
+            {
+              "text": "内部没有稳定规律。"
+            }
+          ]
+        },
+        {
+          "content": [
+            {
+              "text": "所有图案按同一方向直线移动。"
+            }
+          ]
+        },
+        {
+          "content": [
+            {
+              "text": "步数恒定或递增。"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tuxing-c1-p4-q01",
+      "type": "example-reveal",
+      "source": "【23安徽事业】",
+      "sourceBadgeVariant": "heading",
+      "title": "例5 16 宫格：点的运动（一） · 讲义印8/笔记P4",
+      "isRealQuestion": true,
+      "wrongNotebookEligible": false,
+      "questionId": 5,
+      "stem": "从所给的四个选项中，选择最合适的一个填入问号处，使之呈现一定的规律性。",
+      "stemMedia": {
+        "src": "assets/2aa6cf09241bf064fc6a68d62866a4884edc54e2958bfb803c5d524e0ed6df0c.png",
+        "alt": "例5 16 宫格：点的运动（一） · 讲义印8/笔记P4 题干图",
+        "maxWidth": "44rem"
+      },
+      "options": [
+        {
+          "key": "A",
+          "text": [],
+          "media": {
+            "src": "assets/fb8c708e6f1f130e580f5d8e5a926469c3aabe2f2ddb883c0f09fe8e418f1954.png",
+            "alt": "例5 16 宫格：点的运动（一） · 讲义印8/笔记P4 选项 A",
+            "maxWidth": "8.5rem"
+          }
+        },
+        {
+          "key": "B",
+          "text": [],
+          "media": {
+            "src": "assets/2b956923ff009b67c8b8acf92445ff585f57392ecf937498cc99b7a2126fca93.png",
+            "alt": "例5 16 宫格：点的运动（一） · 讲义印8/笔记P4 选项 B",
+            "maxWidth": "8.5rem"
+          }
+        },
+        {
+          "key": "C",
+          "text": [],
+          "media": {
+            "src": "assets/b4987b3817c03f3cdc7ee5fc97722213f30220cbc6b24b4cf9e139959fd2a208.png",
+            "alt": "例5 16 宫格：点的运动（一） · 讲义印8/笔记P4 选项 C",
+            "maxWidth": "8.5rem"
+          }
+        },
+        {
+          "key": "D",
+          "text": [],
+          "media": {
+            "src": "assets/663f7d314b745f6a5282805958dec13a8461180b62ebc784e4f2d86cd7368742.png",
+            "alt": "例5 16 宫格：点的运动（一） · 讲义印8/笔记P4 选项 D",
+            "maxWidth": "8.5rem"
+          }
+        }
+      ],
+      "answer": "B",
+      "analysis": [
+        [
+          {
+            "text": "【识别入口】",
+            "style": "strong"
+          },
+          {
+            "text": "4×4 圆圈阵，只有一条连续折线，线的两个端点位置在变，走“点的运动”。"
+          }
+        ],
+        [
+          {
+            "text": "【规律】",
+            "style": "strong"
+          },
+          {
+            "text": "把折线看成一条绳子，只盯两个端点：端点沿外圈/内圈各自走位，折线整体随之平移；相邻两幅端点各移动 "
+          },
+          {
+            "text": "1 格",
+            "style": "highlight-yellow"
+          },
+          {
+            "text": "。"
+          }
+        ],
+        [
+          {
+            "text": "【推演】",
+            "style": "strong"
+          },
+          {
+            "text": "第 5 幅两端点分别在上中、下中，下一步继续按同一方向移动，折线整体应左移一格。"
+          }
+        ],
+        [
+          {
+            "text": "【对照选项】",
+            "style": "strong"
+          },
+          {
+            "text": "B 的端点位置与折线走向能接上第 5 幅；A、C、D 的端点或线条走向断开了。"
+          }
+        ],
+        [
+          {
+            "text": "【答案】",
+            "style": "strong"
+          },
+          {
+            "text": "选 "
+          },
+          {
+            "text": "B",
+            "style": "highlight-green"
+          },
+          {
+            "text": "。"
+          }
+        ]
+      ],
+      "answerVerified": true,
+      "answerSource": "answer-key",
+      "answerNote": "讲义参考答案 印104–105：第一节 位置规律与相邻比较 平移",
+      "showAnalysisToggle": true,
+      "defaultShowAnalysis": false
+    },
+    {
+      "id": "tuxing-c1-p4-q02",
+      "type": "example-reveal",
+      "source": "【26国考】",
+      "sourceBadgeVariant": "heading",
+      "title": "例6 16 宫格：点的运动（二） · 讲义印8/笔记P4",
+      "isRealQuestion": true,
+      "wrongNotebookEligible": false,
+      "questionId": 6,
+      "stem": "从所给的四个选项中，选择最合适的一个填入问号处，使之呈现一定的规律性。",
+      "stemMedia": {
+        "src": "assets/3a1306d3ee84cbd2c9d7dccc3c5c28e656817a7ecf2b7b3b21e7846c0f2067fb.png",
+        "alt": "例6 16 宫格：点的运动（二） · 讲义印8/笔记P4 题干图",
+        "maxWidth": "44rem"
+      },
+      "options": [
+        {
+          "key": "A",
+          "text": [],
+          "media": {
+            "src": "assets/e92ba3aa1f2e9f51313a620de386219882d14f5b3ad1aedd06bed61fd68652dc.png",
+            "alt": "例6 16 宫格：点的运动（二） · 讲义印8/笔记P4 选项 A",
+            "maxWidth": "8.5rem"
+          }
+        },
+        {
+          "key": "B",
+          "text": [],
+          "media": {
+            "src": "assets/4daf4d5fa71fea66a0fbd8b1bae6561a82b21fa18192bc17d3a93e75561d13d6.png",
+            "alt": "例6 16 宫格：点的运动（二） · 讲义印8/笔记P4 选项 B",
+            "maxWidth": "8.5rem"
+          }
+        },
+        {
+          "key": "C",
+          "text": [],
+          "media": {
+            "src": "assets/d190c30eb41b2728c7e7bc5d21e12fc9b3ca14bd158ec757657a531125d64feb.png",
+            "alt": "例6 16 宫格：点的运动（二） · 讲义印8/笔记P4 选项 C",
+            "maxWidth": "8.5rem"
+          }
+        },
+        {
+          "key": "D",
+          "text": [],
+          "media": {
+            "src": "assets/6ca39aa21136dbcb948ac2e5592e674a0e8b267f15f7c3e930764d841ab07fd4.png",
+            "alt": "例6 16 宫格：点的运动（二） · 讲义印8/笔记P4 选项 D",
+            "maxWidth": "8.5rem"
+          }
+        }
+      ],
+      "answer": "A",
+      "analysis": [
+        [
+          {
+            "text": "【识别入口】",
+            "style": "strong"
+          },
+          {
+            "text": "4×4 宫格中一个黑色三角形，形状不变，只有位置和朝向变化，走旋转/平移。"
+          }
+        ],
+        [
+          {
+            "text": "【规律】",
+            "style": "strong"
+          },
+          {
+            "text": "三角形整体绕自身中心旋转，同时直角顶点沿 16 宫格的外圈移动；每幅转 "
+          },
+          {
+            "text": "45°/90°",
+            "style": "highlight-yellow"
+          },
+          {
+            "text": "，顶点走一格。"
+          }
+        ],
+        [
+          {
+            "text": "【推演】",
+            "style": "strong"
+          },
+          {
+            "text": "第 5 幅顶点在左下、斜边朝右上；再转一步，顶点应落到右下偏上，斜边方向随之改变。"
+          }
+        ],
+        [
+          {
+            "text": "【对照选项】",
+            "style": "strong"
+          },
+          {
+            "text": "A 的顶点位置与旋转角度同时接上；B、D 旋转过头，C 的方向不对。"
+          }
+        ],
+        [
+          {
+            "text": "【答案】",
+            "style": "strong"
+          },
+          {
+            "text": "选 "
+          },
+          {
+            "text": "A",
+            "style": "highlight-green"
+          },
+          {
+            "text": "。"
+          }
+        ]
+      ],
+      "answerVerified": true,
+      "answerSource": "answer-key",
+      "answerNote": "讲义参考答案 印104–105：第一节 位置规律与相邻比较 平移",
+      "showAnalysisToggle": true,
+      "defaultShowAnalysis": false,
+      "analysisSupplements": [
+        {
+          "id": "tuxing-c1-p4-q02-s1",
+          "insertAfterLine": 0,
+          "layout": "float-right",
+          "embeddedMedia": {
+            "src": "assets/f070cefcf05b19b841d935cf345175f52eda552f866c4c602bd7b15e0034f914.png",
+            "alt": "例6 16 宫格：点的运动（二） · 讲义印8/笔记P4 解析图",
+            "maxWidth": "30rem"
+          }
+        }
+      ]
+    },
+    {
+      "id": "tuxing-c1-p4-q03",
+      "type": "example-reveal",
+      "source": "【22国考】",
+      "sourceBadgeVariant": "heading",
+      "title": "例7 16 宫格：拆分两部分 · 讲义印9/笔记P4",
+      "isRealQuestion": true,
+      "wrongNotebookEligible": false,
+      "questionId": 7,
+      "stem": "从所给的四个选项中，选择最合适的一个填入问号处，使之呈现一定的规律性。",
+      "stemMedia": {
+        "src": "assets/8f74432ef6190d500c93a7dd426a174e2fdd1ff133fa75ecf907e586ab9d4492.png",
+        "alt": "例7 16 宫格：拆分两部分 · 讲义印9/笔记P4 题干图",
+        "maxWidth": "44rem"
+      },
+      "options": [
+        {
+          "key": "A",
+          "text": [],
+          "media": {
+            "src": "assets/c980000853b971a980b638c8d85b4fd3ae8bc1c67bee419f158a0fe7778e9128.png",
+            "alt": "例7 16 宫格：拆分两部分 · 讲义印9/笔记P4 选项 A",
+            "maxWidth": "8.5rem"
+          }
+        },
+        {
+          "key": "B",
+          "text": [],
+          "media": {
+            "src": "assets/0d3357783eb9ad32c0fc7d368d5d5a32bae5f9a17e9c3a277e58d0924b65b4d7.png",
+            "alt": "例7 16 宫格：拆分两部分 · 讲义印9/笔记P4 选项 B",
+            "maxWidth": "8.5rem"
+          }
+        },
+        {
+          "key": "C",
+          "text": [],
+          "media": {
+            "src": "assets/00d96948543e471ad1904651e9b1e1aaa798ba23d77a73b914ecef6086c7c9e9.png",
+            "alt": "例7 16 宫格：拆分两部分 · 讲义印9/笔记P4 选项 C",
+            "maxWidth": "8.5rem"
+          }
+        },
+        {
+          "key": "D",
+          "text": [],
+          "media": {
+            "src": "assets/937adb437f1bb05d0fbc1a8946d1a8c5ba10f6fe5de8db58ad9328938e144ada.png",
+            "alt": "例7 16 宫格：拆分两部分 · 讲义印9/笔记P4 选项 D",
+            "maxWidth": "8.5rem"
+          }
+        }
+      ],
+      "answer": "A",
+      "analysis": [
+        [
+          {
+            "text": "【识别入口】",
+            "style": "strong"
+          },
+          {
+            "text": "九宫格，每格都是上下两个 2×4 圆点阵，黑点数量在变，先拆分再计数。"
+          }
+        ],
+        [
+          {
+            "text": "【拆分】",
+            "style": "strong"
+          },
+          {
+            "text": "把每格拆成上半部分和下半部分，分别数黑点。"
+          }
+        ],
+        [
+          {
+            "text": "【计数】",
+            "style": "strong"
+          },
+          {
+            "text": "第一行：上 "
+          },
+          {
+            "text": "4",
+            "style": "highlight-yellow"
+          },
+          {
+            "text": "、下 "
+          },
+          {
+            "text": "5",
+            "style": "highlight-yellow"
+          },
+          {
+            "text": "；第二行：上 "
+          },
+          {
+            "text": "4",
+            "style": "highlight-yellow"
+          },
+          {
+            "text": "、下 "
+          },
+          {
+            "text": "4",
+            "style": "highlight-yellow"
+          },
+          {
+            "text": "；第三行前两幅：上 "
+          },
+          {
+            "text": "4",
+            "style": "highlight-yellow"
+          },
+          {
+            "text": "、下 "
+          },
+          {
+            "text": "5",
+            "style": "highlight-yellow"
+          },
+          {
+            "text": "。"
+          }
+        ],
+        [
+          {
+            "text": "【规律】",
+            "style": "strong"
+          },
+          {
+            "text": "每一横行的上下黑点数固定，缺项应保持“上 4、下 5”。"
+          }
+        ],
+        [
+          {
+            "text": "【对照选项】",
+            "style": "strong"
+          },
+          {
+            "text": "A 上 4、下 5；B、C、D 的上半或下半黑点数不符。"
+          }
+        ],
+        [
+          {
+            "text": "【答案】",
+            "style": "strong"
+          },
+          {
+            "text": "选 "
+          },
+          {
+            "text": "A",
+            "style": "highlight-green"
+          },
+          {
+            "text": "。"
+          }
+        ]
+      ],
+      "answerVerified": true,
+      "answerSource": "answer-key",
+      "answerNote": "讲义参考答案 印104–105：第一节 位置规律与相邻比较 平移",
+      "showAnalysisToggle": true,
+      "defaultShowAnalysis": false,
+      "analysisSupplements": [
+        {
+          "id": "tuxing-c1-p4-q03-s1",
+          "insertAfterLine": 0,
+          "layout": "float-right",
+          "embeddedMedia": {
+            "src": "assets/c0cf0b225487b4bd43859132fbe4f400b5c9b2d15841dd90043f78c55fb79de9.png",
+            "alt": "例7 16 宫格：拆分两部分 · 讲义印9/笔记P4 解析图",
+            "maxWidth": "30rem"
+          }
+        }
+      ]
+    },
+    {
+      "id": "tuxing-c1-p4-b9",
+      "type": "tip",
+      "variant": "summary",
+      "title": "本页总结",
+      "content": [
+        [
+          {
+            "text": "16 宫格先数个数，再看内部；内部有规律就内外分开，没有就常规平移。"
+          }
+        ],
+        [
+          {
+            "text": "点的运动只盯端点/交点，不要被整条线带着走。"
+          }
+        ],
+        [
+          {
+            "text": "拆分两部分时，先分别数，再把两部分的数字对上。"
+          }
+        ]
+      ]
+    },
+    {
+      "id": "tuxing-c1-p4-b10",
+      "type": "cta-panel",
+      "title": "下一讲",
+      "content": [
+        [
+          {
+            "text": "下一讲把盘子扩大：25 宫格、蜂窝、隐藏外框；底层逻辑仍是“内外分开/常规平移”，但绕圈空间更大。"
+          }
+        ]
+      ],
+      "actions": [
+        {
+          "label": "进入 1.5 25 宫格、蜂窝与隐藏外框",
+          "targetPageId": "tuxing-c1-p5"
+        }
+      ]
+    }
+  ]
+}

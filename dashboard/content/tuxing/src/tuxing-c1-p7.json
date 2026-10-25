@@ -1,0 +1,487 @@
+{
+  "id": "tuxing-c1-p7",
+  "nodeId": "tuxing-tuxing-c1-p7",
+  "title": "1.7 相邻比较：不动定位、移动与颜色互换",
+  "subtitle": "第一讲 · 1.7 相邻比较（讲义印15–16；笔记P11–12）",
+  "accessLevel": "free",
+  "accessible": true,
+  "intro": [
+    [
+      {
+        "text": "位置规律通常“都在动”；一旦发现相邻两幅有图案不动，先走相邻比较：找不动，再看动的是位置还是颜色。"
+      }
+    ]
+  ],
+  "sectionNav": {
+    "title": "本页导航",
+    "items": [
+      {
+        "id": "tuxing-c1-p7-nav-1",
+        "label": "相邻比较",
+        "targetBlockId": "tuxing-c1-p7-b2"
+      },
+      {
+        "id": "tuxing-c1-p7-nav-2",
+        "label": "比较顺序",
+        "targetBlockId": "tuxing-c1-p7-b3"
+      },
+      {
+        "id": "tuxing-c1-p7-nav-3",
+        "label": "例 16",
+        "targetBlockId": "tuxing-c1-p7-q01"
+      },
+      {
+        "id": "tuxing-c1-p7-nav-4",
+        "label": "例 17",
+        "targetBlockId": "tuxing-c1-p7-q02"
+      },
+      {
+        "id": "tuxing-c1-p7-nav-5",
+        "label": "章末导图",
+        "targetBlockId": "tuxing-c1-p7-b8"
+      },
+      {
+        "id": "tuxing-c1-p7-nav-6",
+        "label": "本页总结",
+        "targetBlockId": "tuxing-c1-p7-b9"
+      }
+    ]
+  },
+  "blocks": [
+    {
+      "id": "tuxing-c1-p7-b1",
+      "type": "section-heading",
+      "title": "一、有图案不动，就先相邻比较",
+      "subtitle": "位置规律的最后一类"
+    },
+    {
+      "id": "tuxing-c1-p7-b2",
+      "type": "key-point",
+      "title": "相邻比较的识别",
+      "revealVariant": "list",
+      "points": [
+        {
+          "content": [
+            [
+              "教材原话：",
+              "strong"
+            ],
+            "位置规律，都在动；相邻比较，有不动。"
+          ]
+        },
+        {
+          "content": [
+            [
+              "信号：",
+              "strong"
+            ],
+            "相邻两幅里有黑块/图案保持原位，或有格子只变颜色不变位置。"
+          ]
+        },
+        {
+          "content": [
+            [
+              "做法：",
+              "strong"
+            ],
+            "先找不动部分当锚点，再看动的部分是“移动”还是“颜色互换”。"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tuxing-c1-p7-b3",
+      "type": "key-point",
+      "title": "比较顺序：先不动，后动",
+      "revealVariant": "list",
+      "points": [
+        {
+          "content": [
+            [
+              "① 找不动：",
+              "strong"
+            ],
+            "相邻两幅逐格对比，圈出位置不变的图案。"
+          ]
+        },
+        {
+          "content": [
+            [
+              "② 看动的部分：",
+              "strong"
+            ],
+            "是整体平移、局部旋转，还是黑白互换。"
+          ]
+        },
+        {
+          "content": [
+            [
+              "③ 验缺项：",
+              "strong"
+            ],
+            "用不动的锚点定位，再代入动的部分。"
+          ]
+        },
+        {
+          "content": [
+            [
+              "避免：",
+              "strong"
+            ],
+            "一上来就所有图案一起追，结果把不动的锚点也带跑了。"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tuxing-c1-p7-b4",
+      "type": "compare",
+      "title": "移动 vs 颜色互换",
+      "leftTitle": "移动：位置变了",
+      "rightTitle": "颜色互换：位置不变",
+      "leftItems": [
+        {
+          "content": [
+            {
+              "text": "图案的格子位置发生变化。"
+            }
+          ]
+        },
+        {
+          "content": [
+            {
+              "text": "黑白/颜色保持不变。"
+            }
+          ]
+        },
+        {
+          "content": [
+            {
+              "text": "用相邻两幅的位移量验证。"
+            }
+          ]
+        }
+      ],
+      "rightItems": [
+        {
+          "content": [
+            {
+              "text": "格子位置不变，只有黑白互换。"
+            }
+          ]
+        },
+        {
+          "content": [
+            {
+              "text": "先找哪些格子翻转。"
+            }
+          ]
+        },
+        {
+          "content": [
+            {
+              "text": "翻转的格子通常成组出现。"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tuxing-c1-p7-q01",
+      "type": "example-reveal",
+      "source": "【25联考】",
+      "sourceBadgeVariant": "heading",
+      "title": "例16 相邻比较 + 移动 · 讲义印16/笔记P11",
+      "isRealQuestion": true,
+      "wrongNotebookEligible": false,
+      "questionId": 16,
+      "stem": "从所给的四个选项中，选择最合适的一个填入问号处，使之呈现一定的规律性。",
+      "stemMedia": {
+        "src": "assets/9cbe574fba7cda5127ad4b21e2a8d9ac9e688aa69ba25a6f9c23d814ed27ff47.png",
+        "alt": "例16 相邻比较 + 移动 · 讲义印16/笔记P11 题干图",
+        "maxWidth": "44rem"
+      },
+      "options": [
+        {
+          "key": "A",
+          "text": [],
+          "media": {
+            "src": "assets/f573f5db6a7c03e07b5814d6551b4e626df4e7a963c3a6cd9f0a48915da60a8c.png",
+            "alt": "例16 相邻比较 + 移动 · 讲义印16/笔记P11 选项 A",
+            "maxWidth": "8.5rem"
+          }
+        },
+        {
+          "key": "B",
+          "text": [],
+          "media": {
+            "src": "assets/1e3c690021f5ce4b4981b5978a75a3026a6863e32a2b0994157f82598888b0a5.png",
+            "alt": "例16 相邻比较 + 移动 · 讲义印16/笔记P11 选项 B",
+            "maxWidth": "8.5rem"
+          }
+        },
+        {
+          "key": "C",
+          "text": [],
+          "media": {
+            "src": "assets/e15331d27f93c48390c077c74efafcce4d3e407285b28b4b0693294fe641d7c4.png",
+            "alt": "例16 相邻比较 + 移动 · 讲义印16/笔记P11 选项 C",
+            "maxWidth": "8.5rem"
+          }
+        },
+        {
+          "key": "D",
+          "text": [],
+          "media": {
+            "src": "assets/7eb3edc0d7cbcb4196cf5273c202114e33081444a63472c3e342b2c6425d12e0.png",
+            "alt": "例16 相邻比较 + 移动 · 讲义印16/笔记P11 选项 D",
+            "maxWidth": "8.5rem"
+          }
+        }
+      ],
+      "answer": "A",
+      "analysis": [
+        [
+          {
+            "text": "【识别入口】",
+            "style": "strong"
+          },
+          {
+            "text": "4×4 宫格里有多个小圆，部分圆在相邻两幅中位置不变，优先相邻比较。"
+          }
+        ],
+        [
+          {
+            "text": "【规律】",
+            "style": "strong"
+          },
+          {
+            "text": "先找不动的圆：左下角小圆五幅都在原位，作为锚点；其余三个圆相对锚点做平移。"
+          }
+        ],
+        [
+          {
+            "text": "【推演】",
+            "style": "strong"
+          },
+          {
+            "text": "相邻两幅逐一对应，三个动圆每步各走 "
+          },
+          {
+            "text": "1 格",
+            "style": "highlight-yellow"
+          },
+          {
+            "text": "；第 5 幅后应继续同方向走一格。"
+          }
+        ],
+        [
+          {
+            "text": "【对照选项】",
+            "style": "strong"
+          },
+          {
+            "text": "A 保持左下锚点不动，另外三个圆的位置也接上；B、C、D 都动了锚点或步数不对。"
+          }
+        ],
+        [
+          {
+            "text": "【答案】",
+            "style": "strong"
+          },
+          {
+            "text": "选 "
+          },
+          {
+            "text": "A",
+            "style": "highlight-green"
+          },
+          {
+            "text": "。"
+          }
+        ]
+      ],
+      "answerVerified": true,
+      "answerSource": "answer-key",
+      "answerNote": "讲义参考答案 印104–105：第一节 位置规律与相邻比较 相邻比较",
+      "showAnalysisToggle": true,
+      "defaultShowAnalysis": false,
+      "analysisSupplements": [
+        {
+          "id": "tuxing-c1-p7-q01-s1",
+          "insertAfterLine": 0,
+          "layout": "float-right",
+          "embeddedMedia": {
+            "src": "assets/a4e18655d840de44a5813251d6001ae1277a94ae7d687adc8431b39b0dd6aa3b.png",
+            "alt": "例16 相邻比较 + 移动 · 讲义印16/笔记P11 解析图",
+            "maxWidth": "30rem"
+          }
+        }
+      ]
+    },
+    {
+      "id": "tuxing-c1-p7-q02",
+      "type": "example-reveal",
+      "source": "【25联考事业】",
+      "sourceBadgeVariant": "heading",
+      "title": "例17 相邻比较 + 颜色 · 讲义印17/笔记P12",
+      "isRealQuestion": true,
+      "wrongNotebookEligible": false,
+      "questionId": 17,
+      "stem": "从所给的四个选项中，选择最合适的一个填入问号处，使之呈现一定的规律性。",
+      "stemMedia": {
+        "src": "assets/d94927726482f20907abdd34436970c10c669e704874527200ad56e55b3c8019.png",
+        "alt": "例17 相邻比较 + 颜色 · 讲义印17/笔记P12 题干图",
+        "maxWidth": "44rem"
+      },
+      "options": [
+        {
+          "key": "A",
+          "text": [],
+          "media": {
+            "src": "assets/07ebaa7c9eaeb661bd2c6f8e5026502bfe6153974b3c8f9b2ce68b81c827e85f.png",
+            "alt": "例17 相邻比较 + 颜色 · 讲义印17/笔记P12 选项 A",
+            "maxWidth": "8.5rem"
+          }
+        },
+        {
+          "key": "B",
+          "text": [],
+          "media": {
+            "src": "assets/eb9d602aeab02f1f239cb1e4249cfce20e259d824d2638e654683ef90cfe80dc.png",
+            "alt": "例17 相邻比较 + 颜色 · 讲义印17/笔记P12 选项 B",
+            "maxWidth": "8.5rem"
+          }
+        },
+        {
+          "key": "C",
+          "text": [],
+          "media": {
+            "src": "assets/8994589531640b6691c57d2ed72c55b8e766fd61baf4997c2fc7bc56e34e2e0c.png",
+            "alt": "例17 相邻比较 + 颜色 · 讲义印17/笔记P12 选项 C",
+            "maxWidth": "8.5rem"
+          }
+        },
+        {
+          "key": "D",
+          "text": [],
+          "media": {
+            "src": "assets/77c008c560f1c4ea6a4eadb31cfaf40f386e211d8bc8478b0d0689afd85e64ed.png",
+            "alt": "例17 相邻比较 + 颜色 · 讲义印17/笔记P12 选项 D",
+            "maxWidth": "8.5rem"
+          }
+        }
+      ],
+      "answer": "A",
+      "analysis": [
+        [
+          {
+            "text": "【识别入口】",
+            "style": "strong"
+          },
+          {
+            "text": "5×5 黑白格，黑块位置大部分不变，少数格子颜色互换，走相邻比较。"
+          }
+        ],
+        [
+          {
+            "text": "【规律】",
+            "style": "strong"
+          },
+          {
+            "text": "先找不动的黑块定位，再逐格比较相邻两幅，统计哪些格子发生黑白互换。"
+          }
+        ],
+        [
+          {
+            "text": "【推演】",
+            "style": "strong"
+          },
+          {
+            "text": "第 4→5 幅有固定的一组格子翻转；第 6 幅应继续翻转同一组，其余黑块保持不动。"
+          }
+        ],
+        [
+          {
+            "text": "【对照选项】",
+            "style": "strong"
+          },
+          {
+            "text": "A 的黑块分布与“只翻转该组”一致；B、C、D 都多翻或少翻了格子。"
+          }
+        ],
+        [
+          {
+            "text": "【答案】",
+            "style": "strong"
+          },
+          {
+            "text": "选 "
+          },
+          {
+            "text": "A",
+            "style": "highlight-green"
+          },
+          {
+            "text": "。"
+          }
+        ]
+      ],
+      "answerVerified": true,
+      "answerSource": "answer-key",
+      "answerNote": "讲义参考答案 印104–105：第一节 位置规律与相邻比较 相邻比较",
+      "showAnalysisToggle": true,
+      "defaultShowAnalysis": false
+    },
+    {
+      "id": "tuxing-c1-p7-b8",
+      "type": "media",
+      "title": "第一讲章末：相邻比较思维导图",
+      "src": "assets/293a31240d1827bee89104064a2ac79560131a83c07b947c3ccb5ab6120b8815.png",
+      "alt": "相邻比较思维导图",
+      "maxWidth": "46rem",
+      "caption": "讲义印17：部分图案不动 → 相邻比较；再看动的是颜色还是移动。"
+    },
+    {
+      "id": "tuxing-c1-p7-b9",
+      "type": "tip",
+      "variant": "summary",
+      "title": "本页总结",
+      "content": [
+        [
+          {
+            "text": "有图案不动 → 相邻比较；先找不动，再看动的是移动还是颜色。"
+          }
+        ],
+        [
+          {
+            "text": "相邻两幅逐格对比，锚点不动，其余图案按位移量/翻转组验证。"
+          }
+        ],
+        [
+          {
+            "text": "第一讲收口：位置规律 = 平移 + 旋转/翻转 + 相邻比较。"
+          }
+        ]
+      ]
+    },
+    {
+      "id": "tuxing-c1-p7-b10",
+      "type": "cta-panel",
+      "title": "下一讲",
+      "content": [
+        [
+          {
+            "text": "第一讲结束。下一讲从“完全一样”转到“部分一样”：先补位置规律，再进入样式规律（加减同异/黑白运算）。"
+          }
+        ]
+      ],
+      "actions": [
+        {
+          "label": "进入第二讲 2.1",
+          "targetPageId": "tuxing-c2-p1"
+        }
+      ]
+    }
+  ]
+}

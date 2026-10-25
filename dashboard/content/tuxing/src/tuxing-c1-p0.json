@@ -1,0 +1,288 @@
+{
+  "id": "tuxing-c1-p0",
+  "nodeId": "tuxing-tuxing-c1-p0",
+  "title": "导学：图推怎么考、怎么复盘",
+  "subtitle": "第一讲 · 导学（讲义印1–3；笔记P1）",
+  "accessLevel": "free",
+  "accessible": true,
+  "intro": [
+    [
+      {
+        "text": "图形推理的难点不在计算，而在“先看什么”。本页先建立一条固定的做题顺序：看组成 → 数个数 → 定大类 → 验选项。"
+      }
+    ]
+  ],
+  "sectionNav": {
+    "title": "本页导航",
+    "items": [
+      {
+        "id": "tuxing-c1-p0-nav-1",
+        "label": "导学",
+        "targetBlockId": "tuxing-c1-p0-b1"
+      },
+      {
+        "id": "tuxing-c1-p0-nav-2",
+        "label": "三步动作",
+        "targetBlockId": "tuxing-c1-p0-b3"
+      },
+      {
+        "id": "tuxing-c1-p0-nav-3",
+        "label": "复盘四问",
+        "targetBlockId": "tuxing-c1-p0-b4"
+      },
+      {
+        "id": "tuxing-c1-p0-nav-4",
+        "label": "做题顺序",
+        "targetBlockId": "tuxing-c1-p0-b6"
+      },
+      {
+        "id": "tuxing-c1-p0-nav-5",
+        "label": "本页总结",
+        "targetBlockId": "tuxing-c1-p0-b8"
+      }
+    ]
+  },
+  "blocks": [
+    {
+      "id": "tuxing-c1-p0-b1",
+      "type": "section-heading",
+      "title": "一、图推不是“看出来”的，是按顺序排出来的",
+      "subtitle": "先固定动作，再谈灵感"
+    },
+    {
+      "id": "tuxing-c1-p0-b2",
+      "type": "prose",
+      "title": "本教程怎么用",
+      "paragraphs": [
+        [
+          {
+            "text": "每一页只解决一类题：先给判定信号，再给方法/口诀，最后用例题把方法跑一遍。"
+          }
+        ],
+        [
+          {
+            "text": "看例题时先遮住解析，自己按本页方法走一遍，再展开对照；解析里的计数和答案要能落到具体图上。"
+          }
+        ]
+      ]
+    },
+    {
+      "id": "tuxing-c1-p0-b3",
+      "type": "key-point",
+      "title": "图推的三步固定动作",
+      "revealVariant": "list",
+      "points": [
+        {
+          "content": [
+            [
+              "① 看组成：",
+              "strong"
+            ],
+            "图案完全相同、部分相同，还是完全不同？这一步决定走位置、样式还是属性/数量。"
+          ]
+        },
+        {
+          "content": [
+            [
+              "② 定大类：",
+              "strong"
+            ],
+            "相同图案先位置，部分相同先样式/标记，完全不同先属性再数量，最后才看图形关系。"
+          ]
+        },
+        {
+          "content": [
+            [
+              "③ 验选项：",
+              "strong"
+            ],
+            "把推出来的落点/线条/数量代回选项，逐一排除，不靠“像不像”。"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tuxing-c1-p0-b4",
+      "type": "key-point",
+      "title": "复盘四问",
+      "revealVariant": "list",
+      "points": [
+        {
+          "content": [
+            [
+              "为什么走这条规律？",
+              "strong"
+            ],
+            "是哪一幅图、哪一个信号把你带到这条规律上的。"
+          ]
+        },
+        {
+          "content": [
+            [
+              "错在识别还是计算？",
+              "strong"
+            ],
+            "方向看错、步数数错、还是根本没看出组成相同。"
+          ]
+        },
+        {
+          "content": [
+            [
+              "哪一步可以更早？",
+              "strong"
+            ],
+            "下次看到同类信号，第一眼应该先看哪。"
+          ]
+        },
+        {
+          "content": [
+            [
+              "有没有第二条规律？",
+              "strong"
+            ],
+            "图推常有两种规律，优先选能同时解释更多图的。"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tuxing-c1-p0-b5",
+      "type": "compare",
+      "title": "考场做法 vs 复盘做法",
+      "leftTitle": "考场：先拿分",
+      "rightTitle": "复盘：找可复用的动作",
+      "leftItems": [
+        {
+          "content": [
+            {
+              "text": "看到组成相同，先数个数，再定方向/步数。"
+            }
+          ]
+        },
+        {
+          "content": [
+            {
+              "text": "推不出就换大类：位置→样式→属性→数量。"
+            }
+          ]
+        },
+        {
+          "content": [
+            {
+              "text": "选项只用来验证，不用来“猜”。"
+            }
+          ]
+        }
+      ],
+      "rightItems": [
+        {
+          "content": [
+            {
+              "text": "记录第一眼看到什么信号。"
+            }
+          ]
+        },
+        {
+          "content": [
+            {
+              "text": "把方法写成一句话，下一次先看这句话。"
+            }
+          ]
+        },
+        {
+          "content": [
+            {
+              "text": "把错题归到“识别/计算/选项”三类，不写“粗心”。"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tuxing-c1-p0-b6",
+      "type": "flow",
+      "title": "一道图推的标准顺序",
+      "steps": [
+        {
+          "title": "看组成",
+          "description": "图案相同/部分相同/完全不同，先分三类。"
+        },
+        {
+          "title": "数个数",
+          "description": "相同图案数 3、3、3 或 3、3、2 优先；3、3、4 先排除。"
+        },
+        {
+          "title": "定大类",
+          "description": "位置（平移/旋转/翻转/相邻比较）→ 样式（加减同异/黑白运算）→ 标记 → 属性 → 数量。"
+        },
+        {
+          "title": "验选项",
+          "description": "把推出来的位置、线条、数量代回四个选项，逐一排除。"
+        },
+        {
+          "title": "收口",
+          "description": "选完再看一眼：有没有更简单的规律能解释全部图。"
+        }
+      ]
+    },
+    {
+      "id": "tuxing-c1-p0-b7",
+      "type": "callout",
+      "variant": "note",
+      "title": "使用建议",
+      "content": [
+        [
+          {
+            "text": "先读方法页，再做题；做完一页回到本页的“三步固定动作”，检查自己是不是按顺序走的。"
+          }
+        ],
+        [
+          {
+            "text": "章末思维导图只用于复盘，不要在第一遍做题时先看导图。"
+          }
+        ]
+      ]
+    },
+    {
+      "id": "tuxing-c1-p0-b8",
+      "type": "tip",
+      "variant": "summary",
+      "title": "本页总结",
+      "content": [
+        [
+          {
+            "text": "图推先看组成，再定大类，最后用选项验证；不靠“感觉像”。"
+          }
+        ],
+        [
+          {
+            "text": "相同图案优先位置，部分相同优先样式/标记，完全不同先属性后数量。"
+          }
+        ],
+        [
+          {
+            "text": "复盘只记“下次先看什么”，不记“这题选什么”。"
+          }
+        ]
+      ]
+    },
+    {
+      "id": "tuxing-c1-p0-b9",
+      "type": "cta-panel",
+      "title": "下一讲",
+      "content": [
+        [
+          {
+            "text": "下一讲先把题面形式认全：一组图、两组图、九宫格、分组分类、空间类。形式不同，找规律的方向也不同。"
+          }
+        ]
+      ],
+      "actions": [
+        {
+          "label": "进入 1.1 题型入口",
+          "targetPageId": "tuxing-c1-p1"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,850 @@
+{
+  "id": "tuxing-c1-p5",
+  "nodeId": "tuxing-tuxing-c1-p5",
+  "title": "1.5 25 宫格、蜂窝与隐藏外框：大区域和特殊线条",
+  "subtitle": "第一讲 · 1.5 25 宫格、蜂窝与隐藏外框（讲义印11–12；笔记P5–8）",
+  "accessLevel": "free",
+  "accessible": true,
+  "intro": [
+    [
+      {
+        "text": "盘子变大后，规律没有变：还是先分内外、再定方向；蜂窝看圈层，非宫格先找隐藏外框。"
+      }
+    ]
+  ],
+  "sectionNav": {
+    "title": "本页导航",
+    "items": [
+      {
+        "id": "tuxing-c1-p5-nav-1",
+        "label": "25 宫格",
+        "targetBlockId": "tuxing-c1-p5-b2"
+      },
+      {
+        "id": "tuxing-c1-p5-nav-2",
+        "label": "蜂窝",
+        "targetBlockId": "tuxing-c1-p5-b3"
+      },
+      {
+        "id": "tuxing-c1-p5-nav-3",
+        "label": "隐藏外框",
+        "targetBlockId": "tuxing-c1-p5-b4"
+      },
+      {
+        "id": "tuxing-c1-p5-nav-4",
+        "label": "例 8–12",
+        "targetBlockId": "tuxing-c1-p5-q01"
+      },
+      {
+        "id": "tuxing-c1-p5-nav-5",
+        "label": "本页总结",
+        "targetBlockId": "tuxing-c1-p5-b10"
+      }
+    ]
+  },
+  "blocks": [
+    {
+      "id": "tuxing-c1-p5-b1",
+      "type": "section-heading",
+      "title": "一、盘子变大，底层逻辑不变",
+      "subtitle": "25 宫格 / 蜂窝 / 隐藏外框"
+    },
+    {
+      "id": "tuxing-c1-p5-b2",
+      "type": "key-point",
+      "title": "25 宫格：与 16 宫格同一套底层逻辑",
+      "revealVariant": "list",
+      "points": [
+        {
+          "content": [
+            [
+              "相同：",
+              "strong"
+            ],
+            "内外分开、常规平移两种思路不变。"
+          ]
+        },
+        {
+          "content": [
+            [
+              "不同：",
+              "strong"
+            ],
+            "多一圈，绕圈空间更大；黑块可以单个运动，也可以整体运动。"
+          ]
+        },
+        {
+          "content": [
+            [
+              "做法：",
+              "strong"
+            ],
+            "先数黑块个数，再分内外圈；外圈按 16 格走，内部按 3×3 走。"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tuxing-c1-p5-b3",
+      "type": "key-point",
+      "title": "蜂窝：按“圈”数，不按行列数",
+      "revealVariant": "list",
+      "points": [
+        {
+          "content": [
+            [
+              "思路：",
+              "strong"
+            ],
+            "与 25 宫格一致，先分内圈/外圈。"
+          ]
+        },
+        {
+          "content": [
+            [
+              "方向：",
+              "strong"
+            ],
+            "蜂窝的边是斜的，黑点常沿斜线走；注意方向会随边界改变。"
+          ]
+        },
+        {
+          "content": [
+            [
+              "易错：",
+              "strong"
+            ],
+            "把蜂窝当方格数行列，导致步数多数/少数。"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tuxing-c1-p5-b4",
+      "type": "key-point",
+      "title": "隐藏外框：非宫格类先找框",
+      "revealVariant": "list",
+      "points": [
+        {
+          "content": [
+            [
+              "信号：",
+              "strong"
+            ],
+            "图形不是标准宫格，但线条/图案沿某个看不见的框移动。"
+          ]
+        },
+        {
+          "content": [
+            [
+              "做法：",
+              "strong"
+            ],
+            "就近、找特殊（唯一、最长）；把外圈补成一个隐藏的九宫格。"
+          ]
+        },
+        {
+          "content": [
+            [
+              "提醒：",
+              "strong"
+            ],
+            "线条运动不适合宫格时，优先考虑隐藏外框。"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tuxing-c1-p5-b5",
+      "type": "table",
+      "title": "三类大盘对比",
+      "columns": [
+        "类型",
+        "识别信号",
+        "看法",
+        "易错点"
+      ],
+      "rows": [
+        [
+          "25 宫格",
+          "5×5 格点、黑块多",
+          "内外圈分开；外圈 16 格、内部 3×3",
+          "把内外混在一起数"
+        ],
+        [
+          "蜂窝",
+          "六边形网格、斜线多",
+          "按圈分层；沿斜线走",
+          "按行列数，步数错"
+        ],
+        [
+          "隐藏外框",
+          "非宫格、线条沿外框走",
+          "补出隐藏九宫格，找特殊线条",
+          "没找框就直接数线条"
+        ]
+      ]
+    },
+    {
+      "id": "tuxing-c1-p5-q01",
+      "type": "example-reveal",
+      "source": "【25重庆事业】",
+      "sourceBadgeVariant": "heading",
+      "title": "例8 25 宫格：内外分开 · 讲义印10/笔记P5",
+      "isRealQuestion": true,
+      "wrongNotebookEligible": false,
+      "questionId": 8,
+      "stem": "从所给的四个选项中，选择最合适的一个填入问号处，使之呈现一定的规律性。",
+      "stemMedia": {
+        "src": "assets/c7157f285b102f22724f5062eb51e8b58cc173582040c83efdb1930c9309345a.png",
+        "alt": "例8 25 宫格：内外分开 · 讲义印10/笔记P5 题干图",
+        "maxWidth": "44rem"
+      },
+      "options": [
+        {
+          "key": "A",
+          "text": [],
+          "media": {
+            "src": "assets/606d0db188dbc851d6b7c35070c09f05693ef2418bca4310b177d575e4f2bf74.png",
+            "alt": "例8 25 宫格：内外分开 · 讲义印10/笔记P5 选项 A",
+            "maxWidth": "8.5rem"
+          }
+        },
+        {
+          "key": "B",
+          "text": [],
+          "media": {
+            "src": "assets/16e174917fec5542759542f459d1bdb0eed2085866bd6fe0c7ec67da2662cb53.png",
+            "alt": "例8 25 宫格：内外分开 · 讲义印10/笔记P5 选项 B",
+            "maxWidth": "8.5rem"
+          }
+        },
+        {
+          "key": "C",
+          "text": [],
+          "media": {
+            "src": "assets/ba1989092f4d0847bbc0e981e9b13003ece9dd13f2bf6457039c0f152c2dfbfa.png",
+            "alt": "例8 25 宫格：内外分开 · 讲义印10/笔记P5 选项 C",
+            "maxWidth": "8.5rem"
+          }
+        },
+        {
+          "key": "D",
+          "text": [],
+          "media": {
+            "src": "assets/a740f94edafeb10eeb41eaf72bab474ec8eba7e61e67cd5d4b8c61a20f8724c1.png",
+            "alt": "例8 25 宫格：内外分开 · 讲义印10/笔记P5 选项 D",
+            "maxWidth": "8.5rem"
+          }
+        }
+      ],
+      "answer": "A",
+      "analysis": [
+        [
+          {
+            "text": "【识别入口】",
+            "style": "strong"
+          },
+          {
+            "text": "5×5 圆点阵，黑点数量多、位置乱，先按 25 宫格处理。"
+          }
+        ],
+        [
+          {
+            "text": "【拆分】",
+            "style": "strong"
+          },
+          {
+            "text": "外圈 16 格与内部 3×3 分开看；外圈黑点沿圈移动，内部黑点按 3×3 宫格移动。"
+          }
+        ],
+        [
+          {
+            "text": "【规律】",
+            "style": "strong"
+          },
+          {
+            "text": "外圈黑点每幅逆时针走固定步数，内部黑点按行/列平移；第 5 幅后内部黑点应落到中列。"
+          }
+        ],
+        [
+          {
+            "text": "【对照选项】",
+            "style": "strong"
+          },
+          {
+            "text": "A 的外圈与内部黑点位置同时接上；B、C、D 都有一处内/外圈位置不符。"
+          }
+        ],
+        [
+          {
+            "text": "【答案】",
+            "style": "strong"
+          },
+          {
+            "text": "选 "
+          },
+          {
+            "text": "A",
+            "style": "highlight-green"
+          },
+          {
+            "text": "。"
+          }
+        ]
+      ],
+      "answerVerified": true,
+      "answerSource": "answer-key",
+      "answerNote": "讲义参考答案 印104–105：第一节 位置规律与相邻比较 平移",
+      "showAnalysisToggle": true,
+      "defaultShowAnalysis": false,
+      "analysisSupplements": [
+        {
+          "id": "tuxing-c1-p5-q01-s1",
+          "insertAfterLine": 0,
+          "layout": "float-right",
+          "embeddedMedia": {
+            "src": "assets/be280ca131639fb3d584996f510d9441b6c690a6150b7ff6f16cefb40c87c223.png",
+            "alt": "例8 25 宫格：内外分开 · 讲义印10/笔记P5 解析图",
+            "maxWidth": "30rem"
+          }
+        }
+      ]
+    },
+    {
+      "id": "tuxing-c1-p5-q02",
+      "type": "example-reveal",
+      "source": "【25江苏选调】",
+      "sourceBadgeVariant": "heading",
+      "title": "例9 蜂窝类：内外分开 · 讲义印11/笔记P5",
+      "isRealQuestion": true,
+      "wrongNotebookEligible": false,
+      "questionId": 9,
+      "stem": "从所给的四个选项中，选择最合适的一个填入问号处，使之呈现一定的规律性。",
+      "stemMedia": {
+        "src": "assets/1436b8c5ec2fc51847555351d1fa02f7b1ac10052a0b64a59be70c3fa11309f5.png",
+        "alt": "例9 蜂窝类：内外分开 · 讲义印11/笔记P5 题干图",
+        "maxWidth": "44rem"
+      },
+      "options": [
+        {
+          "key": "A",
+          "text": [],
+          "media": {
+            "src": "assets/16dcb4c356a61885a1c41a195b4f78079fdc949020ede65a86c7fbe8551f33f9.png",
+            "alt": "例9 蜂窝类：内外分开 · 讲义印11/笔记P5 选项 A",
+            "maxWidth": "8.5rem"
+          }
+        },
+        {
+          "key": "B",
+          "text": [],
+          "media": {
+            "src": "assets/54144b8892f160e0cefea64489166f3a7e4d6b96acc4f35ae4772e0b316e48b6.png",
+            "alt": "例9 蜂窝类：内外分开 · 讲义印11/笔记P5 选项 B",
+            "maxWidth": "8.5rem"
+          }
+        },
+        {
+          "key": "C",
+          "text": [],
+          "media": {
+            "src": "assets/73ce60c700b0b0e07fc513aecadc8d324faa87c71f1595e6be148c00206ac44f.png",
+            "alt": "例9 蜂窝类：内外分开 · 讲义印11/笔记P5 选项 C",
+            "maxWidth": "8.5rem"
+          }
+        },
+        {
+          "key": "D",
+          "text": [],
+          "media": {
+            "src": "assets/ad601ee9baafde54a9de87ed23057ef00815fa873b06fd203e4477e54f1e70fc.png",
+            "alt": "例9 蜂窝类：内外分开 · 讲义印11/笔记P5 选项 D",
+            "maxWidth": "8.5rem"
+          }
+        }
+      ],
+      "answer": "A",
+      "analysis": [
+        [
+          {
+            "text": "【识别入口】",
+            "style": "strong"
+          },
+          {
+            "text": "蜂窝网格，图案数量不变，先按蜂窝的“圈”分层。"
+          }
+        ],
+        [
+          {
+            "text": "【拆分】",
+            "style": "strong"
+          },
+          {
+            "text": "蜂窝分内圈/外圈；每幅只让其中一圈的黑三角移动。"
+          }
+        ],
+        [
+          {
+            "text": "【规律】",
+            "style": "strong"
+          },
+          {
+            "text": "内圈黑三角逆时针走 "
+          },
+          {
+            "text": "1 格",
+            "style": "highlight-yellow"
+          },
+          {
+            "text": "，外圈黑三角顺时针走 "
+          },
+          {
+            "text": "1 格",
+            "style": "highlight-yellow"
+          },
+          {
+            "text": "；两圈同步走，到边界沿蜂窝边折返。"
+          }
+        ],
+        [
+          {
+            "text": "【对照选项】",
+            "style": "strong"
+          },
+          {
+            "text": "A 的内外圈位置同时吻合；B、C、D 有一圈方向相反或步数不对。"
+          }
+        ],
+        [
+          {
+            "text": "【答案】",
+            "style": "strong"
+          },
+          {
+            "text": "选 "
+          },
+          {
+            "text": "A",
+            "style": "highlight-green"
+          },
+          {
+            "text": "。"
+          }
+        ]
+      ],
+      "answerVerified": true,
+      "answerSource": "answer-key",
+      "answerNote": "讲义参考答案 印104–105：第一节 位置规律与相邻比较 平移",
+      "showAnalysisToggle": true,
+      "defaultShowAnalysis": false
+    },
+    {
+      "id": "tuxing-c1-p5-q03",
+      "type": "example-reveal",
+      "source": "【24国考】",
+      "sourceBadgeVariant": "heading",
+      "title": "例10 蜂窝类：斜着运动、方向变化 · 讲义印11/笔记P6",
+      "isRealQuestion": true,
+      "wrongNotebookEligible": false,
+      "questionId": 10,
+      "stem": "从所给的四个选项中，选择最合适的一个填入问号处，使之呈现一定的规律性。",
+      "stemMedia": {
+        "src": "assets/b020c12fdeabf7ab7c7d775dc82891fabee0f13261816724f3ed09bbfd88f9f5.png",
+        "alt": "例10 蜂窝类：斜着运动、方向变化 · 讲义印11/笔记P6 题干图",
+        "maxWidth": "44rem"
+      },
+      "options": [
+        {
+          "key": "A",
+          "text": [],
+          "media": {
+            "src": "assets/33aeb050fa652a1bd186289d90676a4ad0cc87e7d39c74d64179b1cdf4db92bc.png",
+            "alt": "例10 蜂窝类：斜着运动、方向变化 · 讲义印11/笔记P6 选项 A",
+            "maxWidth": "8.5rem"
+          }
+        },
+        {
+          "key": "B",
+          "text": [],
+          "media": {
+            "src": "assets/3a4996fe755abe27f49cca309a45c8791c439a8cb15b4ac515f6120a7f0379cd.png",
+            "alt": "例10 蜂窝类：斜着运动、方向变化 · 讲义印11/笔记P6 选项 B",
+            "maxWidth": "8.5rem"
+          }
+        },
+        {
+          "key": "C",
+          "text": [],
+          "media": {
+            "src": "assets/ff07d859e55cc7643ea87693e11c1c0daa97732fb4935650453be1bf2df75e01.png",
+            "alt": "例10 蜂窝类：斜着运动、方向变化 · 讲义印11/笔记P6 选项 C",
+            "maxWidth": "8.5rem"
+          }
+        },
+        {
+          "key": "D",
+          "text": [],
+          "media": {
+            "src": "assets/46372ae2c31e1cedbc7f74a662d8dcd9c6c0aaff54cc4141a49046b47256abb6.png",
+            "alt": "例10 蜂窝类：斜着运动、方向变化 · 讲义印11/笔记P6 选项 D",
+            "maxWidth": "8.5rem"
+          }
+        }
+      ],
+      "answer": "B",
+      "analysis": [
+        [
+          {
+            "text": "【识别入口】",
+            "style": "strong"
+          },
+          {
+            "text": "蜂窝网格，黑点沿斜线方向移动，注意“方向会变”。"
+          }
+        ],
+        [
+          {
+            "text": "【规律】",
+            "style": "strong"
+          },
+          {
+            "text": "黑点先沿左上—右下斜线走，碰到蜂窝边界后改走另一条斜线；不是简单的水平/垂直平移。"
+          }
+        ],
+        [
+          {
+            "text": "【推演】",
+            "style": "strong"
+          },
+          {
+            "text": "第 5 幅黑点在左上斜线末端，下一步应沿相邻斜线折向中下。"
+          }
+        ],
+        [
+          {
+            "text": "【对照选项】",
+            "style": "strong"
+          },
+          {
+            "text": "B 的落点与斜线方向衔接；A、C、D 都把黑点放回了水平线。"
+          }
+        ],
+        [
+          {
+            "text": "【答案】",
+            "style": "strong"
+          },
+          {
+            "text": "选 "
+          },
+          {
+            "text": "B",
+            "style": "highlight-green"
+          },
+          {
+            "text": "。"
+          }
+        ]
+      ],
+      "answerVerified": true,
+      "answerSource": "answer-key",
+      "answerNote": "讲义参考答案 印104–105：第一节 位置规律与相邻比较 平移",
+      "showAnalysisToggle": true,
+      "defaultShowAnalysis": false,
+      "analysisSupplements": [
+        {
+          "id": "tuxing-c1-p5-q03-s1",
+          "insertAfterLine": 0,
+          "layout": "float-right",
+          "embeddedMedia": {
+            "src": "assets/625c5e863fa35b441b159ea378b81c30f96fda8f83e9884bfa9d0f8affd02f11.png",
+            "alt": "例10 蜂窝类：斜着运动、方向变化 · 讲义印11/笔记P6 解析图",
+            "maxWidth": "30rem"
+          }
+        }
+      ]
+    },
+    {
+      "id": "tuxing-c1-p5-q04",
+      "type": "example-reveal",
+      "source": "【25浙江事业】",
+      "sourceBadgeVariant": "heading",
+      "title": "例11 隐藏外框 · 讲义印12/笔记P7",
+      "isRealQuestion": true,
+      "wrongNotebookEligible": false,
+      "questionId": 11,
+      "stem": "从所给的四个选项中，选择最合适的一个填入问号处，使之呈现一定的规律性。",
+      "stemMedia": {
+        "src": "assets/dda401b5f084c3cd7ca55a871abe40cf73b452affb6818c54fb29011875a8545.png",
+        "alt": "例11 隐藏外框 · 讲义印12/笔记P7 题干图",
+        "maxWidth": "44rem"
+      },
+      "options": [
+        {
+          "key": "A",
+          "text": [],
+          "media": {
+            "src": "assets/6663f46a68b64bf9285166228dd0b332126818c15a38b3952e56d68fd24376cc.png",
+            "alt": "例11 隐藏外框 · 讲义印12/笔记P7 选项 A",
+            "maxWidth": "8.5rem"
+          }
+        },
+        {
+          "key": "B",
+          "text": [],
+          "media": {
+            "src": "assets/685d868bd154c1aeddd97ffdb6b51722b89a410fc22540593f5f4145b1db2c28.png",
+            "alt": "例11 隐藏外框 · 讲义印12/笔记P7 选项 B",
+            "maxWidth": "8.5rem"
+          }
+        },
+        {
+          "key": "C",
+          "text": [],
+          "media": {
+            "src": "assets/dcfd7574e89648407c4e7ef3e54b328d1cfaa1811dad1c5b26e537027caa07af.png",
+            "alt": "例11 隐藏外框 · 讲义印12/笔记P7 选项 C",
+            "maxWidth": "8.5rem"
+          }
+        },
+        {
+          "key": "D",
+          "text": [],
+          "media": {
+            "src": "assets/148f7ff3b41c2b4c66d6bc9ed3a68f45555140cf0c569122360eba34eb362e70.png",
+            "alt": "例11 隐藏外框 · 讲义印12/笔记P7 选项 D",
+            "maxWidth": "8.5rem"
+          }
+        }
+      ],
+      "answer": "A",
+      "analysis": [
+        [
+          {
+            "text": "【识别入口】",
+            "style": "strong"
+          },
+          {
+            "text": "图形不是标准宫格，线条位置在变，先找隐藏外框。"
+          }
+        ],
+        [
+          {
+            "text": "【规律】",
+            "style": "strong"
+          },
+          {
+            "text": "把外圈连起来看成一个隐藏的九宫格；特殊线条（最长/唯一）沿外框移动。"
+          }
+        ],
+        [
+          {
+            "text": "【推演】",
+            "style": "strong"
+          },
+          {
+            "text": "第 5 幅特殊线条在右上角，下一步应沿外框向下折。"
+          }
+        ],
+        [
+          {
+            "text": "【对照选项】",
+            "style": "strong"
+          },
+          {
+            "text": "A 的特殊线条位置与开口方向吻合；B、C、D 的外框或开口不对。"
+          }
+        ],
+        [
+          {
+            "text": "【答案】",
+            "style": "strong"
+          },
+          {
+            "text": "选 "
+          },
+          {
+            "text": "A",
+            "style": "highlight-green"
+          },
+          {
+            "text": "。"
+          }
+        ]
+      ],
+      "answerVerified": true,
+      "answerSource": "answer-key",
+      "answerNote": "讲义参考答案 印104–105：第一节 位置规律与相邻比较 平移",
+      "showAnalysisToggle": true,
+      "defaultShowAnalysis": false,
+      "analysisSupplements": [
+        {
+          "id": "tuxing-c1-p5-q04-s1",
+          "insertAfterLine": 0,
+          "layout": "float-right",
+          "embeddedMedia": {
+            "src": "assets/9d86bd9edecfb662cec9db3ddebace0b360c2fe9922bf4fc545a6eed5d1f5772.png",
+            "alt": "例11 隐藏外框 · 讲义印12/笔记P7 解析图",
+            "maxWidth": "30rem"
+          }
+        }
+      ]
+    },
+    {
+      "id": "tuxing-c1-p5-q05",
+      "type": "example-reveal",
+      "source": "【20联考事业】",
+      "sourceBadgeVariant": "heading",
+      "title": "例12 隐藏外框：特殊线条 · 讲义印12/笔记P8",
+      "isRealQuestion": true,
+      "wrongNotebookEligible": false,
+      "questionId": 12,
+      "stem": "从所给的四个选项中，选择最合适的一个填入问号处，使之呈现一定的规律性。",
+      "stemMedia": {
+        "src": "assets/edbf3e7fecc950427d6e8d92897463cbb77a23afb1e866e64dea4344317d9a3c.png",
+        "alt": "例12 隐藏外框：特殊线条 · 讲义印12/笔记P8 题干图",
+        "maxWidth": "44rem"
+      },
+      "options": [
+        {
+          "key": "A",
+          "text": [],
+          "media": {
+            "src": "assets/ec62507138d15a264e43664a597de1aba114a6792ae19fbbdeb4284e057a1f19.png",
+            "alt": "例12 隐藏外框：特殊线条 · 讲义印12/笔记P8 选项 A",
+            "maxWidth": "8.5rem"
+          }
+        },
+        {
+          "key": "B",
+          "text": [],
+          "media": {
+            "src": "assets/6bb65e7d07eb038f41af18feae4d575fea57f790c3806af0d17bb4788658344e.png",
+            "alt": "例12 隐藏外框：特殊线条 · 讲义印12/笔记P8 选项 B",
+            "maxWidth": "8.5rem"
+          }
+        },
+        {
+          "key": "C",
+          "text": [],
+          "media": {
+            "src": "assets/1dc61c5e6001cbd5d489cba90bb7e7c2314229e5d9452f05a27538f107afa84f.png",
+            "alt": "例12 隐藏外框：特殊线条 · 讲义印12/笔记P8 选项 C",
+            "maxWidth": "8.5rem"
+          }
+        },
+        {
+          "key": "D",
+          "text": [],
+          "media": {
+            "src": "assets/ba642ca5c07dcdf98e218fa44307bdc19f1d9a5a1ac1ee493d697587ebc33acc.png",
+            "alt": "例12 隐藏外框：特殊线条 · 讲义印12/笔记P8 选项 D",
+            "maxWidth": "8.5rem"
+          }
+        }
+      ],
+      "answer": "A",
+      "analysis": [
+        [
+          {
+            "text": "【识别入口】",
+            "style": "strong"
+          },
+          {
+            "text": "图形由多条短线组成，没有明显宫格，走“隐藏外框+特殊线条”。"
+          }
+        ],
+        [
+          {
+            "text": "【规律】",
+            "style": "strong"
+          },
+          {
+            "text": "先找最长/唯一的线作为定位线，再看其余短线相对它的位置变化。"
+          }
+        ],
+        [
+          {
+            "text": "【推演】",
+            "style": "strong"
+          },
+          {
+            "text": "第 5 幅定位线在左上，其余线条依次向右下排；缺项应保持同样的相对顺序。"
+          }
+        ],
+        [
+          {
+            "text": "【对照选项】",
+            "style": "strong"
+          },
+          {
+            "text": "A 的定位线与短线顺序一致；B、C、D 都有一条线方向反了。"
+          }
+        ],
+        [
+          {
+            "text": "【答案】",
+            "style": "strong"
+          },
+          {
+            "text": "选 "
+          },
+          {
+            "text": "A",
+            "style": "highlight-green"
+          },
+          {
+            "text": "。"
+          }
+        ]
+      ],
+      "answerVerified": true,
+      "answerSource": "answer-key",
+      "answerNote": "讲义参考答案 印104–105：第一节 位置规律与相邻比较 平移",
+      "showAnalysisToggle": true,
+      "defaultShowAnalysis": false
+    },
+    {
+      "id": "tuxing-c1-p5-b10",
+      "type": "tip",
+      "variant": "summary",
+      "title": "本页总结",
+      "content": [
+        [
+          {
+            "text": "25 宫格与 16 宫格底层逻辑一样：先内外分开，再常规平移。"
+          }
+        ],
+        [
+          {
+            "text": "蜂窝按圈数，不按行列数；注意斜线方向和边界折返。"
+          }
+        ],
+        [
+          {
+            "text": "非宫格先找隐藏外框，再找特殊线条（唯一/最长）。"
+          }
+        ]
+      ]
+    },
+    {
+      "id": "tuxing-c1-p5-b11",
+      "type": "cta-panel",
+      "title": "下一讲",
+      "content": [
+        [
+          {
+            "text": "下一讲进入旋转与翻转：方向、角度、箭头法/时针法，以及“左右翻转只变左右、上下翻转只变上下”的区分。"
+          }
+        ]
+      ],
+      "actions": [
+        {
+          "label": "进入 1.6 旋转翻转",
+          "targetPageId": "tuxing-c1-p6"
+        }
+      ]
+    }
+  ]
+}

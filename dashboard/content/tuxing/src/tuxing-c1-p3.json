@@ -6,37 +6,44 @@
   "accessLevel": "free",
   "accessible": true,
   "intro": [
-    {
-      "text": "本页用 4 道例题建立平移题的固定动作：找相同图案 → 定方向 → 数步数；16 宫格再分内外圈。"
-    }
+    [
+      {
+        "text": "本页用 4 道例题建立平移题的固定动作：找相同图案 → 定方向 → 数步数；遇到 16 宫格先分内外圈。"
+      }
+    ]
   ],
   "sectionNav": {
     "title": "本页导航",
     "items": [
       {
-        "id": "tuxing-c1-p3-nav-method",
+        "id": "tuxing-c1-p3-nav-1",
         "label": "平移判定",
-        "targetBlockId": "tuxing-c1-p3-b3"
+        "targetBlockId": "tuxing-c1-p3-b2"
       },
       {
-        "id": "tuxing-c1-p3-nav-q1",
+        "id": "tuxing-c1-p3-nav-2",
         "label": "例 1",
-        "targetBlockId": "tuxing-c1-p3-q1"
+        "targetBlockId": "tuxing-c1-p3-q01"
       },
       {
-        "id": "tuxing-c1-p3-nav-q2",
+        "id": "tuxing-c1-p3-nav-3",
         "label": "例 2",
-        "targetBlockId": "tuxing-c1-p3-q2"
+        "targetBlockId": "tuxing-c1-p3-q02"
       },
       {
-        "id": "tuxing-c1-p3-nav-q3",
+        "id": "tuxing-c1-p3-nav-4",
         "label": "例 3",
-        "targetBlockId": "tuxing-c1-p3-q3"
+        "targetBlockId": "tuxing-c1-p3-q03"
       },
       {
-        "id": "tuxing-c1-p3-nav-q4",
+        "id": "tuxing-c1-p3-nav-5",
         "label": "例 4",
-        "targetBlockId": "tuxing-c1-p3-q4"
+        "targetBlockId": "tuxing-c1-p3-q04"
+      },
+      {
+        "id": "tuxing-c1-p3-nav-6",
+        "label": "本页总结",
+        "targetBlockId": "tuxing-c1-p3-b10"
       }
     ]
   },
@@ -49,93 +56,226 @@
     },
     {
       "id": "tuxing-c1-p3-b2",
-      "type": "prose",
-      "title": "本页要解决的问题",
-      "paragraphs": [
-        [
-          {
-            "text": "图形组成相同、只有位置变化时，优先考虑平移。先找相同图案，再判断移动方向、步数和是否循环。"
-          }
-        ]
+      "type": "key-point",
+      "title": "平移判定三步",
+      "revealVariant": "list",
+      "points": [
+        {
+          "content": [
+            [
+              "① 找相同图案：",
+              "strong"
+            ],
+            "题干与选项的图形种类、数量基本一致。"
+          ]
+        },
+        {
+          "content": [
+            [
+              "② 定方向：",
+              "strong"
+            ],
+            "上下、左右、斜对角线，或沿九宫格外圈顺时针/逆时针。"
+          ]
+        },
+        {
+          "content": [
+            [
+              "③ 数步数：",
+              "strong"
+            ],
+            "相邻两幅逐一对应，确认步数恒定、递增还是循环。"
+          ]
+        },
+        {
+          "content": [
+            [
+              "遇到 16 宫格：",
+              "strong"
+            ],
+            "先分内外圈；蜂窝、25 宫格先看隐藏外框和整体移动。"
+          ]
+        }
       ]
     },
     {
       "id": "tuxing-c1-p3-b3",
       "type": "key-point",
-      "title": "平移判定三步",
+      "title": "方向与步数口诀",
+      "revealVariant": "list",
       "points": [
         {
           "content": [
+            [
+              "直线：",
+              "strong"
+            ],
+            "上下、左右、斜对角线；步数多为恒定。"
+          ]
+        },
+        {
+          "content": [
+            [
+              "绕圈：",
+              "strong"
+            ],
+            "顺时针/逆时针；步数可能是 1、2、3…递增。"
+          ]
+        },
+        {
+          "content": [
+            [
+              "走到头：",
+              "strong"
+            ],
+            "先判断循环还是反弹；循环看“从头再来”，反弹看“到边折返”。"
+          ]
+        },
+        {
+          "content": [
+            [
+              "拆分：",
+              "strong"
+            ],
+            "双胞胎/多部件先分别标记，再按就近原则跟踪。"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tuxing-c1-p3-b4",
+      "type": "compare",
+      "title": "循环 vs 反弹",
+      "leftTitle": "循环：走到头就从头再来",
+      "rightTitle": "反弹：走到头就折返",
+      "leftItems": [
+        {
+          "content": [
             {
-              "text": "① 找相同图案：题干与选项的图形种类、数量基本一致。"
+              "text": "常见于九宫格外圈、蜂窝。"
             }
           ]
         },
         {
           "content": [
             {
-              "text": "② 定方向：上下、左右、顺时针/逆时针，或沿九宫格外圈。"
+              "text": "到最后一格后回到起点。"
             }
           ]
         },
         {
           "content": [
             {
-              "text": "③ 数步数：相邻两幅图逐一对应，确认步数是否恒定、递增或循环。"
+              "text": "步数通常恒定。"
+            }
+          ]
+        }
+      ],
+      "rightItems": [
+        {
+          "content": [
+            {
+              "text": "常见于一条直线上的往返。"
             }
           ]
         },
         {
           "content": [
             {
-              "text": "遇到 16 宫格先分内外圈；遇到蜂窝、25 宫格先看隐藏外框和整体移动。"
+              "text": "到端点后反向走。"
+            }
+          ]
+        },
+        {
+          "content": [
+            {
+              "text": "端点附近会出现“停一拍”或重复。"
             }
           ]
         }
       ]
     },
     {
-      "id": "tuxing-c1-p3-q1",
+      "id": "tuxing-c1-p3-b5",
+      "type": "table",
+      "title": "平移题的四个信号",
+      "columns": [
+        "信号",
+        "说明",
+        "做法"
+      ],
+      "rows": [
+        [
+          "图案完全一样",
+          "每幅的图案种类、数量不变",
+          "先位置，后样式"
+        ],
+        [
+          "数量 3、3、2",
+          "有重合，重合处只算一个",
+          "分别标记，再合并"
+        ],
+        [
+          "两个一样的小图案",
+          "“双胞胎”，各自移动",
+          "拆开、就近跟踪"
+        ],
+        [
+          "九宫格/16 宫格",
+          "可能有内外两圈",
+          "先分内外，再定方向"
+        ]
+      ]
+    },
+    {
+      "id": "tuxing-c1-p3-q01",
       "type": "example-reveal",
-      "source": "讲义印5 · 笔记P2 · 例1",
-      "title": "例1 · 拆分思维，就近原则",
+      "source": "【24山西】",
+      "sourceBadgeVariant": "heading",
+      "title": "例1 平移：拆分与就近 · 讲义印5/笔记P2",
       "isRealQuestion": true,
+      "wrongNotebookEligible": false,
+      "questionId": 1,
       "stem": "从所给的四个选项中，选择最合适的一个填入问号处，使之呈现一定的规律性。",
       "stemMedia": {
         "src": "assets/a9d4e7c34c0f589ee12c0c06f28ba82e7a35a7e43049413f41807e7206ad2667.png",
-        "alt": "例1题干图",
+        "alt": "例1 平移：拆分与就近 · 讲义印5/笔记P2 题干图",
         "maxWidth": "44rem"
       },
       "options": [
         {
           "key": "A",
+          "text": [],
           "media": {
             "src": "assets/d217df205f2dcf5809ba371934da47cf8f3a34bbb30fe799ab64884a314b24e9.png",
-            "alt": "例1选项 A",
+            "alt": "例1 平移：拆分与就近 · 讲义印5/笔记P2 选项 A",
             "maxWidth": "8.5rem"
           }
         },
         {
           "key": "B",
+          "text": [],
           "media": {
             "src": "assets/a0eb6e678ecf109314774a8dd28997410c4f630520b25c6707cc073af2e9bf72.png",
-            "alt": "例1选项 B",
+            "alt": "例1 平移：拆分与就近 · 讲义印5/笔记P2 选项 B",
             "maxWidth": "8.5rem"
           }
         },
         {
           "key": "C",
+          "text": [],
           "media": {
             "src": "assets/b0a1e3c8e66f921a20912ae24a8fabdac7ba49b57b2c828f794737c9f1ad2e06.png",
-            "alt": "例1选项 C",
+            "alt": "例1 平移：拆分与就近 · 讲义印5/笔记P2 选项 C",
             "maxWidth": "8.5rem"
           }
         },
         {
           "key": "D",
+          "text": [],
           "media": {
             "src": "assets/888797f79e3631653d2217ec5b36742b82acbec52baecc188508b31bdee1051b.png",
-            "alt": "例1选项 D",
+            "alt": "例1 平移：拆分与就近 · 讲义印5/笔记P2 选项 D",
             "maxWidth": "8.5rem"
           }
         }
@@ -144,56 +284,145 @@
       "analysis": [
         [
           {
-            "text": "先拆分图形：重叠的图形分别看，再按就近原则判断移动方向。逐项比对后选 C。"
+            "text": "【识别入口】",
+            "style": "strong"
+          },
+          {
+            "text": "每幅都是 3×3 宫格，图案数量不变，只有黑方块和黑点的位置在变，先走位置规律。"
+          }
+        ],
+        [
+          {
+            "text": "【拆分】",
+            "style": "strong"
+          },
+          {
+            "text": "把黑方块和黑点拆开看：黑方块沿外圈逆时针每次走 "
+          },
+          {
+            "text": "1 格",
+            "style": "highlight-yellow"
+          },
+          {
+            "text": "，路线是右上→中上→左上→左中→左下。"
+          }
+        ],
+        [
+          {
+            "text": "【计数】",
+            "style": "strong"
+          },
+          {
+            "text": "黑点也沿外圈逆时针走，但步数递增："
+          },
+          {
+            "text": "1、2、3、4",
+            "style": "highlight-yellow"
+          },
+          {
+            "text": " 格；第 5 幅在左中，再走 "
+          },
+          {
+            "text": "5 格",
+            "style": "highlight-yellow"
+          },
+          {
+            "text": " 到右上。"
+          }
+        ],
+        [
+          {
+            "text": "【对照选项】",
+            "style": "strong"
+          },
+          {
+            "text": "下一幅黑方块应到中下，黑点应到右上；C 同时满足，A、B、D 至少有一个元素的位置不符。"
+          }
+        ],
+        [
+          {
+            "text": "【答案】",
+            "style": "strong"
+          },
+          {
+            "text": "选 "
+          },
+          {
+            "text": "C",
+            "style": "highlight-green"
+          },
+          {
+            "text": "。"
           }
         ]
       ],
       "answerVerified": true,
       "answerSource": "answer-key",
-      "answerNote": "讲义印104–105：C"
+      "answerNote": "讲义参考答案 印104–105：第一节 位置规律与相邻比较 平移",
+      "showAnalysisToggle": true,
+      "defaultShowAnalysis": false,
+      "analysisSupplements": [
+        {
+          "id": "tuxing-c1-p3-q01-s1",
+          "insertAfterLine": 0,
+          "layout": "float-right",
+          "embeddedMedia": {
+            "src": "assets/e65f39db3caabe0f44873bcba2157361d16a81ed89c879d619dbb7e4fd6c310b.png",
+            "alt": "例1 平移：拆分与就近 · 讲义印5/笔记P2 解析图",
+            "maxWidth": "30rem"
+          }
+        }
+      ]
     },
     {
-      "id": "tuxing-c1-p3-q2",
+      "id": "tuxing-c1-p3-q02",
       "type": "example-reveal",
-      "source": "讲义印5 · 笔记P2 · 例2",
-      "title": "例2 · “双胞胎”题型",
+      "source": "【22江苏】",
+      "sourceBadgeVariant": "heading",
+      "title": "例2 平移：“双胞胎”题型 · 讲义印5/笔记P2",
       "isRealQuestion": true,
+      "wrongNotebookEligible": false,
+      "questionId": 2,
       "stem": "从所给的四个选项中，选择最合适的一个填入问号处，使之呈现一定的规律性。",
       "stemMedia": {
         "src": "assets/b0cd69f28c9c9bfeab4e8b8830837ec69b1c657c438a2a131bd889009e16c066.png",
-        "alt": "例2题干图",
+        "alt": "例2 平移：“双胞胎”题型 · 讲义印5/笔记P2 题干图",
         "maxWidth": "44rem"
       },
       "options": [
         {
           "key": "A",
+          "text": [],
           "media": {
             "src": "assets/213443104fd977d13d3c2f048cbf9839b205f973dfc99526d85890d4120b059e.png",
-            "alt": "例2选项 A",
+            "alt": "例2 平移：“双胞胎”题型 · 讲义印5/笔记P2 选项 A",
             "maxWidth": "8.5rem"
           }
         },
         {
           "key": "B",
+          "text": [],
           "media": {
             "src": "assets/a5a27b0a1b45fb0bb3bc37cb4e54d2682294c627c5fcaf88f9cd866d5f8db30a.png",
-            "alt": "例2选项 B",
+            "alt": "例2 平移：“双胞胎”题型 · 讲义印5/笔记P2 选项 B",
             "maxWidth": "8.5rem"
           }
         },
         {
           "key": "C",
+          "text": [],
           "media": {
             "src": "assets/d8fb6f85a50c413c149c8b46d00cdd07677eceed98c865a3765c9901fc5061ea.png",
-            "alt": "例2选项 C",
+            "alt": "例2 平移：“双胞胎”题型 · 讲义印5/笔记P2 选项 C",
             "maxWidth": "8.5rem"
           }
         },
         {
           "key": "D",
+          "text": [],
           "media": {
             "src": "assets/7478f081209bff6017526015b621bed242d988ef76499ea573bb1ef3dbae665f.png",
-            "alt": "例2选项 D",
+            "alt": "例2 平移：“双胞胎”题型 · 讲义印5/笔记P2 选项 D",
             "maxWidth": "8.5rem"
           }
         }
@@ -202,56 +431,124 @@
       "analysis": [
         [
           {
-            "text": "两个相同图形各自移动，先定位起点，再分别数步数，按方向锁定答案。选 A。"
+            "text": "【识别入口】",
+            "style": "strong"
+          },
+          {
+            "text": "3×3 圆点阵，每幅都有两枚黑点，属于“双胞胎”题：两枚点各自走，不能当成一个整体。"
+          }
+        ],
+        [
+          {
+            "text": "【标记】",
+            "style": "strong"
+          },
+          {
+            "text": "把两枚黑点分别标成 1、2，按就近原则逐幅对应；每幅只让其中一枚点移动，另一枚保持不动。"
+          }
+        ],
+        [
+          {
+            "text": "【规律】",
+            "style": "strong"
+          },
+          {
+            "text": "两枚点沿外圈移动，一枚在上排/左列之间往返，另一枚沿外圈逐步收拢；到第 5 幅两枚点落到同一格（右下），重合后图上只画一个黑点。"
+          }
+        ],
+        [
+          {
+            "text": "【对照选项】",
+            "style": "strong"
+          },
+          {
+            "text": "B、D 仍是两枚分离的黑点，C 落在左上；只有 A 的右下单点符合“重合”的结果。"
+          }
+        ],
+        [
+          {
+            "text": "【答案】",
+            "style": "strong"
+          },
+          {
+            "text": "选 "
+          },
+          {
+            "text": "A",
+            "style": "highlight-green"
+          },
+          {
+            "text": "。"
           }
         ]
       ],
       "answerVerified": true,
       "answerSource": "answer-key",
-      "answerNote": "讲义印104–105：A"
+      "answerNote": "讲义参考答案 印104–105：第一节 位置规律与相邻比较 平移",
+      "showAnalysisToggle": true,
+      "defaultShowAnalysis": false,
+      "analysisSupplements": [
+        {
+          "id": "tuxing-c1-p3-q02-s1",
+          "insertAfterLine": 0,
+          "layout": "float-right",
+          "embeddedMedia": {
+            "src": "assets/eb623bb0b1f0c42f8f68d29e590b969a6558c5064bfcf3555d7c68027f366275.png",
+            "alt": "例2 平移：“双胞胎”题型 · 讲义印5/笔记P2 解析图",
+            "maxWidth": "30rem"
+          }
+        }
+      ]
     },
     {
-      "id": "tuxing-c1-p3-q3",
+      "id": "tuxing-c1-p3-q03",
       "type": "example-reveal",
-      "source": "讲义印6 · 笔记P3 · 例3",
-      "title": "例3 · 找方向，走到头",
+      "source": "【23河北事业】",
+      "sourceBadgeVariant": "heading",
+      "title": "例3 平移：找方向，走到头 · 讲义印6/笔记P3",
       "isRealQuestion": true,
+      "wrongNotebookEligible": false,
+      "questionId": 3,
       "stem": "从所给的四个选项中，选择最合适的一个填入问号处，使之呈现一定的规律性。",
       "stemMedia": {
         "src": "assets/bafa9e0a135e8ff7d67ba0aa4bdfa9cce079529fbdca6f7955b5b0ee0bbbcf2a.png",
-        "alt": "例3题干图",
+        "alt": "例3 平移：找方向，走到头 · 讲义印6/笔记P3 题干图",
         "maxWidth": "44rem"
       },
       "options": [
         {
           "key": "A",
+          "text": [],
           "media": {
             "src": "assets/2b88d1f8accd355397dee806832ec15cce66bca402bd071cf24bd589e2cd252d.png",
-            "alt": "例3选项 A",
+            "alt": "例3 平移：找方向，走到头 · 讲义印6/笔记P3 选项 A",
             "maxWidth": "8.5rem"
           }
         },
         {
           "key": "B",
+          "text": [],
           "media": {
             "src": "assets/9dcf890c3d32dff89f40c28e254d03ac0860d78a86266d49cd93dde0ecc5649d.png",
-            "alt": "例3选项 B",
+            "alt": "例3 平移：找方向，走到头 · 讲义印6/笔记P3 选项 B",
             "maxWidth": "8.5rem"
           }
         },
         {
           "key": "C",
+          "text": [],
           "media": {
             "src": "assets/1e802865ca3d4e2b5277452dd81076d0f82e2f7a73c954164265be935a586bc4.png",
-            "alt": "例3选项 C",
+            "alt": "例3 平移：找方向，走到头 · 讲义印6/笔记P3 选项 C",
             "maxWidth": "8.5rem"
           }
         },
         {
           "key": "D",
+          "text": [],
           "media": {
             "src": "assets/542d335322483cb93e473493b3e8280a13f207007a189c0d80249839885f0154.png",
-            "alt": "例3选项 D",
+            "alt": "例3 平移：找方向，走到头 · 讲义印6/笔记P3 选项 D",
             "maxWidth": "8.5rem"
           }
         }
@@ -260,56 +557,138 @@
       "analysis": [
         [
           {
-            "text": "标记沿固定方向移动，走到边界后按规则折返或循环；用方向和步数定位。选 C。"
+            "text": "【识别入口】",
+            "style": "strong"
+          },
+          {
+            "text": "4×3 宫格，每列恰好一个黑块，黑块数量不变，优先看纵向平移。"
+          }
+        ],
+        [
+          {
+            "text": "【规律】",
+            "style": "strong"
+          },
+          {
+            "text": "每一列的黑块在自己的列内上下移动，到边界后按“走到头”规则折返或循环；逐列跟踪，第 5 幅四列分别在第 "
+          },
+          {
+            "text": "3、1、2、2",
+            "style": "highlight-yellow"
+          },
+          {
+            "text": " 行。"
+          }
+        ],
+        [
+          {
+            "text": "【计数】",
+            "style": "strong"
+          },
+          {
+            "text": "第 6 幅继续按同一方向走：第 1、4 列到顶行，第 2、3 列到底行。"
+          }
+        ],
+        [
+          {
+            "text": "【对照选项】",
+            "style": "strong"
+          },
+          {
+            "text": "C 的四列黑块分别落在第 "
+          },
+          {
+            "text": "1、3、3、1",
+            "style": "highlight-yellow"
+          },
+          {
+            "text": " 行，与逐列推演一致；A、B、D 都有列内位置不符。"
+          }
+        ],
+        [
+          {
+            "text": "【答案】",
+            "style": "strong"
+          },
+          {
+            "text": "选 "
+          },
+          {
+            "text": "C",
+            "style": "highlight-green"
+          },
+          {
+            "text": "。"
           }
         ]
       ],
       "answerVerified": true,
       "answerSource": "answer-key",
-      "answerNote": "讲义印104–105：C"
+      "answerNote": "讲义参考答案 印104–105：第一节 位置规律与相邻比较 平移",
+      "showAnalysisToggle": true,
+      "defaultShowAnalysis": false,
+      "analysisSupplements": [
+        {
+          "id": "tuxing-c1-p3-q03-s1",
+          "insertAfterLine": 0,
+          "layout": "float-right",
+          "embeddedMedia": {
+            "src": "assets/6d4e0ea5f4d3c29cddd6fe87de7ef53f021b6a1eb1367230519c26df63f202af.png",
+            "alt": "例3 平移：找方向，走到头 · 讲义印6/笔记P3 解析图",
+            "maxWidth": "30rem"
+          }
+        }
+      ]
     },
     {
-      "id": "tuxing-c1-p3-q4",
+      "id": "tuxing-c1-p3-q04",
       "type": "example-reveal",
-      "source": "讲义印7 · 笔记P4 · 例4",
-      "title": "例4 · 16 宫格：内外分开",
+      "source": "【24联考事业】",
+      "sourceBadgeVariant": "heading",
+      "title": "例4 16 宫格：内外分开 · 讲义印7/笔记P4",
       "isRealQuestion": true,
+      "wrongNotebookEligible": false,
+      "questionId": 4,
       "stem": "从所给的四个选项中，选择最合适的一个填入问号处，使之呈现一定的规律性。",
       "stemMedia": {
         "src": "assets/d589220aec92df5cc2fd58013a2569fabdfb4c87c35db0aa92a24344dc722258.png",
-        "alt": "例4题干图",
+        "alt": "例4 16 宫格：内外分开 · 讲义印7/笔记P4 题干图",
         "maxWidth": "44rem"
       },
       "options": [
         {
           "key": "A",
+          "text": [],
           "media": {
             "src": "assets/f85c9a2d391761369b63d537c6450f21a920dbb2ffd3de42e4dedaf9b2ba39c5.png",
-            "alt": "例4选项 A",
+            "alt": "例4 16 宫格：内外分开 · 讲义印7/笔记P4 选项 A",
             "maxWidth": "8.5rem"
           }
         },
         {
           "key": "B",
+          "text": [],
           "media": {
             "src": "assets/70262511ff58a8afcfaf8bfd3f12f5b1cc95066a306f3e6fcfdd568c09d23fef.png",
-            "alt": "例4选项 B",
+            "alt": "例4 16 宫格：内外分开 · 讲义印7/笔记P4 选项 B",
             "maxWidth": "8.5rem"
           }
         },
         {
           "key": "C",
+          "text": [],
           "media": {
             "src": "assets/e7fea1de5becf1fc5d63794337280099c747472d7a24abf5ee39815cb7b6fd79.png",
-            "alt": "例4选项 C",
+            "alt": "例4 16 宫格：内外分开 · 讲义印7/笔记P4 选项 C",
             "maxWidth": "8.5rem"
           }
         },
         {
           "key": "D",
+          "text": [],
           "media": {
             "src": "assets/7a3d50fbeb1e69e649c40ca9cc1f852eb937634f29df469e275cc57c404086a3.png",
-            "alt": "例4选项 D",
+            "alt": "例4 16 宫格：内外分开 · 讲义印7/笔记P4 选项 D",
             "maxWidth": "8.5rem"
           }
         }
@@ -318,30 +697,132 @@
       "analysis": [
         [
           {
-            "text": "16 宫格先分内外圈：内圈看内部点/线的规律，外圈看整体移动，再合并判断。选 C。"
+            "text": "【识别入口】",
+            "style": "strong"
+          },
+          {
+            "text": "4×4 宫格，图形有 X 和四角星两类；先数个数：每幅都是 "
+          },
+          {
+            "text": "2 个 X、5 个星",
+            "style": "highlight-yellow"
+          },
+          {
+            "text": "，数量不变。"
+          }
+        ],
+        [
+          {
+            "text": "【拆分】",
+            "style": "strong"
+          },
+          {
+            "text": "按 16 宫格内外分开：4 个星在外圈，1 个星在内部；两枚 X 也在外圈。"
+          }
+        ],
+        [
+          {
+            "text": "【规律】",
+            "style": "strong"
+          },
+          {
+            "text": "外圈 4 个星整体顺时针每次走 "
+          },
+          {
+            "text": "2 格",
+            "style": "highlight-yellow"
+          },
+          {
+            "text": "；内部星在 (2,2) 与 (3,3) 之间交替；两枚 X 沿外圈逆时针每次走 "
+          },
+          {
+            "text": "1 格",
+            "style": "highlight-yellow"
+          },
+          {
+            "text": "。"
+          }
+        ],
+        [
+          {
+            "text": "【推演】",
+            "style": "strong"
+          },
+          {
+            "text": "第 5 幅 X 在左上、右下，再逆时针 1 格到左中、右中；外圈星顺时针 2 格后落在左上、上中、左中、右下；内部星到 (3,3)。"
+          }
+        ],
+        [
+          {
+            "text": "【对照选项】",
+            "style": "strong"
+          },
+          {
+            "text": "C 的 X、外圈星、内部星位置全部吻合；A 的星位不对，B、D 的 X 已经偏离。"
+          }
+        ],
+        [
+          {
+            "text": "【答案】",
+            "style": "strong"
+          },
+          {
+            "text": "选 "
+          },
+          {
+            "text": "C",
+            "style": "highlight-green"
+          },
+          {
+            "text": "。"
           }
         ]
       ],
       "answerVerified": true,
       "answerSource": "answer-key",
-      "answerNote": "讲义印104–105：C"
+      "answerNote": "讲义参考答案 印104–105：第一节 位置规律与相邻比较 平移",
+      "showAnalysisToggle": true,
+      "defaultShowAnalysis": false
     },
     {
-      "id": "tuxing-c1-p3-b8",
+      "id": "tuxing-c1-p3-b10",
       "type": "tip",
       "variant": "summary",
       "title": "本页总结",
       "content": [
         [
           {
-            "text": "先找相同图案，再定方向、数步数；九宫格/16 宫格先分内外圈。"
+            "text": "先找相同图案，再定方向、数步数；每一步都要能在相邻两幅之间对应上。"
           }
         ],
         [
           {
-            "text": "平移题不靠“看感觉”，每一步都要能在相邻两幅图之间对应上。"
+            "text": "双胞胎题先分别标记；重合时只画一个，数量减少不等于规律断了。"
+          }
+        ],
+        [
+          {
+            "text": "九宫格/16 宫格先分内外圈；蜂窝、25 宫格先找隐藏外框。"
           }
         ]
+      ]
+    },
+    {
+      "id": "tuxing-c1-p3-b11",
+      "type": "cta-panel",
+      "title": "下一讲",
+      "content": [
+        [
+          {
+            "text": "下一讲专门处理 16 宫格：内部有规律就内外分开，内部无规律就回到常规平移。"
+          }
+        ]
+      ],
+      "actions": [
+        {
+          "label": "进入 1.4 16 宫格内外分开",
+          "targetPageId": "tuxing-c1-p4"
+        }
       ]
     }
   ]

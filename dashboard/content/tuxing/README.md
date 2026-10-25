@@ -96,19 +96,30 @@ python3 scripts/pdf/extract-tuxing.py --check
 node --experimental-strip-types scripts/audit-tuxing.ts --check
 ```
 
-## 教程骨架状态（M14.1）
+## 教程骨架状态（M14.2）
 
 - registry 已注册 `tuxing`（`/tutorials/tuxing`）；`build-tuxing.ts` 写全 **36 页 PLAN**；
   `tuxing-keypoints.ts` 覆盖 36 页，路径全部存在于 `keypoint_catalog`。
-- 已导入 **1/36 页**：`tuxing-c1-p3`（平移 1–4，8 块 / 4 题 / 20 张图）。
-- UI：题干图可放大（Esc/背景/关闭按钮），图片选项 2×2（移动端）/4 列（桌面），
-  `analysisSupplements` 支持 `float-right`，`key-point` 支持 `media-left/right`，
-  富文本支持 `highlight-yellow/green`。
-- `Figure` 默认 `tutorialKey="ziliaofenxi"`、`zoomable=false`，旧教程行为不变。
-- TX-21 口径：只允许 `tuxing-p084-q01` 一条无 `stemMedia`（纯文字题干），其余题必须有 stem。
+- 已导入 **13/36 页 / 36 题**：第一讲 `c1-p0`～`c1-p7`（8 页 / 17 题），
+  第二讲 `c2-p1`～`c2-p5`（5 页 / 19 题）。第三～七讲仍为未导入，`tutorial:verify`
+  保留 **13/36 partial warning**（允许）。
+- 结构：**133 块 / 36 例题 / 9 表格 / 0 未知块 / 0 缺失资源**；
+  图片引用 **185 处**（36 stem + 33×4 选项图 + 13 张解析图 + 4 张章末导图），
+  去重后 **172 个唯一文件**。
+- 选项口径：**33 道图片选项 + 3 道文字选项**（`tuxing-p029-q02`、`p031-q01`、`p031-q02`）；
+  文字选项直接使用 inventory `options[].text`，没有硬造选项图。
+- 答案口径：**35 条 `answer-key` + 1 条 `red-pen+logic`**；唯一例外是
+  `tuxing-c2-p4-q01`（第161题，印25 未编号例题，答案 A），其余 35 题均来自印104–105。
+- 章末导图：`c1-p7` 用讲义印17（相邻比较）；`c2-p1` 用印32（有一样的图案·宏观）；
+  `c2-p4` 用印24（加减同异+黑白运算）；`c2-p5` 用印32（标记）。
+- `c1-p3` 已从最小页升级为正式页（4 题），未改 M14.0 资产、未改 M14.1 UI。
+- 验收：13 页全部 **200**、172 张图全部 **200**；`tutorial:verify --tutorial tuxing`
+  **17/17**（partial warning 保留）；`tutorial:verify --tutorial all` 前 4 教程仍 **17/17**；
+  `npm test` 162/162；`typecheck` / `build` 通过；`npm run verify` **194/195**，仅 RPT-07
+  一条基线漂移（未改断言）。抽 11 题对照答案页（含第161题）全部一致。
 
 ```bash
-npm run tutorial:build:tuxing -- --page tuxing-c1-p3
+npm run tutorial:build:tuxing -- --all
 npm run tutorial:verify -- --tutorial tuxing
 ```
 
