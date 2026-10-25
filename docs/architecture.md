@@ -155,8 +155,8 @@ launchd
 
 ## 教程内容流水线（T10，2026-10-22）
 
-资料分析走“站方 API → JSON 快照”；张弓言语、形式逻辑走“本地 PDF → 提取/渲染 → 作者稿 → 构建”。
-三条线最终都产出同一套 `RawPage`，由同一个阅读器渲染。
+资料分析走“站方 API → JSON 快照”；张弓言语、形式逻辑、论证逻辑、图形推理走“本地 PDF → 提取/裁图 → 作者稿 → 构建”。
+五条线最终都产出同一套 `RawPage`，由同一个阅读器渲染。
 
 ```mermaid
 flowchart LR
@@ -230,3 +230,43 @@ flowchart LR
 12 组分类互动、0 未知块 / 0 缺失资源。四教程 `tutorial:verify` 各 17/17；
 `npm run verify` 193/193；`npm test` 162/162；`npm run e2e:lunzheng` 188/188 断言。
 证据在 `dashboard/docs/evidence/t13-lunzheng/`（15 张截图 + responsive / a11y / e2e）。
+
+**M14（2026-10-26）图形推理**：第五个教程，源是 136 页讲义 + 171 页笔记，讲义无文本层，
+题目是“复合位图 + 矢量文字”，选项行有稳定竖线边框。管线固定为
+**PDF → 250dpi 渲染/OCR → inventory → 作者稿 src → build → pages**：
+
+```mermaid
+flowchart LR
+  A[讲义 136 页 + 笔记 171 页<br/>本地 PDF] --> B[scripts/pdf/extract-tuxing.py<br/>PyMuPDF 250dpi + Tesseract chi_sim]
+  B --> C[content/tuxing/<br/>render / ocr / assets<br/>question-inventory.json / exceptions.json]
+  C --> D[作者稿 src/*.json<br/>36 页 / 161 题 / 134+27 选项]
+  D --> E[scripts/build-tuxing.ts<br/>36 页 PLAN + 门禁]
+  E --> F[pages/*.json + outline.json + manifest.json]
+  F --> G[apps/web<br/>/tutorials/tuxing/...]
+  G --> H[localStorage<br/>kg:tutorial:v1:tuxing]
+```
+
+**裁图要点**：题干取复合图上带；选项用竖线列投影切格（5 竖线=4 格、6 竖线=5 格）；
+解析图只取「破解出题者小心思」面板内嵌图；文字选项直接使用 inventory `text`；
+特殊布局（2×2、parts、text-options、row、显式 bbox）写 `crop-overrides.json`，
+例外写 `exceptions.json`（56 条 resolved / 0 open）。
+
+**读写边界**：`dashboard/content/tuxing/` 是**本机只读内容目录**，web 只读不写；
+`source/`、`render/`、`ocr/`、`assets/`（约 1.1k 张 PNG）、`pages/`、`outline.json`、
+`manifest.json`、PDF 全部 **gitignored**，不提交、不分发。只有作者稿 `src/*.json`、
+`README.md`、`answer-key.json`、`question-inventory.json`、`qa-crops.md`、
+`exceptions.json`、`crop-overrides.json`、`source-pages.json` 进 git。
+运行时不需要 Python / Tesseract，也不访问 PDF 源文件。
+
+**当前状态（2026-10-26）**：36/36 页、427 块、161 题、134 图片选项 + 27 文字选项、
+725 图（723 唯一）/ 28 表、0 未知块 / 0 缺失资源。五教程 `tutorial:verify` 各 17/17；
+`npm run verify` **216/217**（仅 RPT-07 排名百分位基线漂移）；`npm test` 162/162；
+`npm run e2e:tuxing` 135/135 断言；36 页 × 390/768/1440 = 108/108；截图 174/174；
+a11y 56 页 / 0 失败。证据在 `dashboard/docs/evidence/m14.5/`。
+
+**全局 media clamp（M14.4）**：`apps/web/src/lib/media.ts` 的
+`clampMaxWidth(value)` 统一返回 `min(value, 100%)`，接入 `Figure` /
+`ZoomableImage` / `QuestionCard` / `RichText` / `HintHighlight` / `DataTable`。
+图推作者稿里的 `44rem` / `52rem` / `8.5rem` 不再在 768/390 撑破正文；
+原始值不改，页面仍用同一套组件。M14.5 修复了 `question-card` 把
+`text: []` 当成“有文字”的判定，图片选项恢复 2×2/4 列网格。

@@ -536,3 +536,176 @@ export interface RawArgumentSortBlock extends RawBlockBase {
   原稿块按题干起始页分配。
 - **内容只在本机**：`content/lunzheng/` 除作者稿/README/canonical-map/
   question-inventory 外全部 gitignored；不提交 PDF、assets、ocr、pages。
+
+---
+
+## 20. 图形推理（刘义恒）· 第五个教程（M14）
+
+### 20.1 注册表与路由
+
+`packages/tutorial/src/registry.ts`：
+
+| 项 | 值 |
+|---|---|
+| key | `tuxing` |
+| 内容目录 | `content/tuxing` |
+| 标题 / 副标题 | 图形推理 · 命题思维（刘义恒） / 判断推理 · 7 讲 + 3+3 判定树 |
+| 报告模块 | `判断推理` |
+| 路由 | `/tutorials/tuxing` |
+| manifest key | `tuxing/liuyiheng-tuxing` |
+| 进度 / UI key | `kg:tutorial:v1:tuxing` / `kg:tutorial:v1:tuxing:ui` |
+| 默认页 | `tuxing-c1-p0` |
+
+`packages/tutorial/src/tuxing-keypoints.ts`：36 页 → **26 条唯一路径**，从
+`判断推理 > 图形推理` 的父节点到平移/旋转/翻转、样式、属性、数量、特殊规律、
+空间类等叶子；全部存在于 `keypoint_catalog`，由 TX-18 校验（不硬造叶子）。
+`asset-url.ts` 增加 `tuxing: "/tutorials/tuxing"`；`Figure` / `ZoomableImage` /
+`QuestionCard` / `RichText` / `HintHighlight` / `DataTable` 统一接收 `tutorialKey`。
+
+### 20.2 源与页码
+
+| 源 | 页数 | 页码规则 | 用途 |
+|---|---:|---|---|
+| `2027判断推理-理论实战讲义（下）图推命题思维.pdf` | 136 | **印刷页 = PDF 页 − 4** | 正文、答案页、思维导图 |
+| `（完）27刘义恒图推理论命题思维个人笔记_压缩版.pdf` | 171 | **印刷页 = PDF 页 − 3** | 口诀、优先级、易错点转写 |
+
+- 正文印 001–103；答案页印 104–105；思维导图印 106–107、131–132。
+- `pages[].printedPage` 是印刷页，`pages[].pdfPage` 是 1 基 PDF 页；
+  `source-pages.json` 覆盖印 1–132。
+- 讲义无文本层，题干/选项/解析全部是嵌入位图；笔记每页一张整页扫描图，
+  只用于转写，不直接当题面。
+
+### 20.3 数据基线（manifest 为准）
+
+| 项 | 值 |
+|---|---:|
+| 已导入页面 | **36 / 36** |
+| 内容块 | **427** |
+| 互动例题 | **161** |
+| 图片选项 / 文字选项 | **134 / 27** |
+| 4 选项 / 5 选项 | **161 / 0** |
+| 表格 | **28** |
+| 图片引用 / 唯一文件 | **725 / 723** |
+| 未知块 / 缺失资源 | **0 / 0** |
+
+章页数 / 题数：第 1 讲 8/17、第 2 讲 5/19、第 3 讲 3/16、第 4 讲 9/42、
+第 5 讲 2/10、第 6 讲 7/57、第 7 讲 2/0。161 = 160 编号例题 + 1 未编号例题
+（印25 面板左侧 `【例题】`，答案 A，`red-pen+logic`）。
+inventory 资产 710 条（160 stem + 536 选项图 + 14 解析图）；教程另用 16 张章末导图，
+manifest 725 条引用 / 723 唯一文件（2 处复用）。
+
+### 20.4 作者管线
+
+```bash
+# 1) 提取：渲染 + OCR + 切图 + 题库
+python3 scripts/pdf/extract-tuxing.py --sample   # 印 5/23/24/25/27/44/51/71/91
+python3 scripts/pdf/extract-tuxing.py --body     # 印 1–103 正文
+python3 scripts/pdf/extract-tuxing.py --check    # 只校验已有产物
+
+# 2) 审计：题库/资产/OCR 泄漏
+node --experimental-strip-types scripts/audit-tuxing.ts --check
+
+# 3) 作者稿 src/*.json → pages/outline/manifest
+npm run tutorial:build:tuxing -- --all
+
+# 4) 验收
+npm run tutorial:verify -- --tutorial tuxing
+```
+
+```mermaid
+flowchart LR
+  A[讲义 136 页 + 笔记 171 页<br/>本地 PDF，gitignored] --> B[scripts/pdf/extract-tuxing.py<br/>250dpi + Tesseract chi_sim]
+  B --> C[content/tuxing/<br/>source / render / ocr / assets<br/>question-inventory.json / exceptions.json]
+  C --> D[作者稿 src/*.json<br/>36 页 + 161 题 + 解析]
+  D --> E[scripts/build-tuxing.ts<br/>36 页 PLAN + 门禁]
+  E --> F[pages/*.json + outline.json + manifest.json]
+  F --> G[apps/web<br/>/tutorials/tuxing/...]
+  G --> H[localStorage<br/>kg:tutorial:v1:tuxing]
+```
+
+**读写边界**：`content/tuxing/` 除 `src/`、`README.md`、`answer-key.json`、
+`question-inventory.json`、`qa-crops.md`、`exceptions.json`、`crop-overrides.json`、
+`source-pages.json` 外全部 gitignored；`assets/`、`render/`、`ocr/`、`pages/`、
+`outline.json`、`manifest.json`、PDF 不入库。运行时不需要 Python / Tesseract。
+
+### 20.5 五图裁切、override 与例外
+
+1. 250dpi 渲染整页；Tesseract `chi_sim --psm 6` 定位 `【例N】` 标题。
+2. 题目图形是嵌入位图；选项行有稳定竖线边框：列投影出 5 条竖线 = 4 格、
+   6 条 = 5 格，按竖线切格；像素只取嵌入图，不含矢量标签/红笔。
+3. 题干优先取同一复合图的上带；分块题干取选项块上方的块；都没有才回退整页渲染。
+4. 解析图只取「◆破解出题者『小心思』」面板内的嵌入图；没有该面板就不生成，
+   避免把方法图（如印24 黑白运算）误裁成解析。
+5. 文字选项（分组分类）走 `optionKind: "text"`，直接使用 inventory 的
+   `options[].text`，不硬造选项图（全量 27 题）。
+6. 特殊布局写 `crop-overrides.json`（数据驱动，不硬编码）：
+   - `quad`：2×2 选项（印27 例12）；
+   - `parts`：选项在题干上方（印91 例9）；
+   - `text-options`：文字选项；
+   - `row`：选项行跨带/细条；
+   - 显式 page bbox：`p074-q01`、`p089-q02`、`p099-q01`、`p079-q01/q02`、
+     `p093-q01` 等（M14.4 共 6 处）。
+7. 例外全部写 `exceptions.json`；当前 **56 条 resolved / 0 open**：
+   `layout-row 19 / layout-text-options 27 / cross-page 5 / layout-quad 2 /
+   layout-parts 1 / left-right 1 / no-stem 1`。
+
+**no-stem 例外（1 条）**：印84 例13 题干是纯文字，只裁 4 个选项；
+inventory `tuxing-p084-q01` = 教程块 `tuxing-c6-p2-q08`，`_noStemAllowed`。
+
+### 20.6 答案口径与白名单
+
+- `answer-key.json`：`sections[].topics[].ranges[]` 共 160 条编号答案（印 104–105
+  人工转录），每个 range 校验 `answers.length === to - from + 1`；
+  `specialAnswers[]` 单独 1 条：印25 未编号题，答案 **A**，`red-pen+logic`。
+- TX-19 白名单严格一条：
+  `tuxing-c2-p4-q01`（inventory `tuxing-p025-q01`）= `red-pen+logic`，
+  `answerNote` 非空；其余 160 题必须 `answer-key`。
+- **网站只作设计参考**：`learn.shanganla.vip` 仅参考页面组织、题目卡与解析格式；
+  未读 API、未导出 72 题答案、未绕过 401、未复制网站正文/解析/图片。
+  因此不生成 `qa-website-answers.md`。
+
+### 20.7 校验、E2E 与证据
+
+- `TX-01..17`：复用 TUT 17 条内容检查（manifest、块、答案、表格、KaTeX、
+  图片、sectionNav、cta、material、未知块、missingAssets）。
+- `TX-18`：36 页 / 26 条路径全部在 `keypoint_catalog`（含父节点）；
+- `TX-19`：161 题答案来源与唯一 red-pen 白名单；
+- `TX-20`：161/161 题 `title` 带「讲义印N」+「笔记PN」；
+- `TX-21`：题干/选项/解析补充图完整，0 缺失；
+- `TX-22`：36/36 页 `sectionNav + key-point + tip`。
+- `npm run verify -- --only=TX` → **22/22**；全量 `npm run verify` → **216/217**，
+  唯一失败是 RPT-07 排名百分位基线漂移（未改断言）。
+- `npm run e2e:tuxing`（CDP，不引依赖）：**135/135 断言 / 17/17 步**。覆盖
+  `c1-p3` 图片选项答错→提交→解析 5 段+解析图→单题重做→答对反馈、`c2-p5` 文字选项、
+  `c3-p2` 12 题整页重做（answers 清空 / aria-pressed 0 / 解析收起）、
+  `c2-p4` 第161题（A / red-pen+logic / 解析图）、`c6-p2-q08`（无题干图、4 张选项图）、
+  题干图放大 Esc、390/768/1440 无横向溢出、localStorage `kg:tutorial:v1:tuxing`；
+  所有图片 `naturalWidth>0`，网络 0 个 4xx/5xx。
+- 响应式：36 页 × 390/768/1440 = **108/108**；`screenshots` 全路由
+  **174/174**（含 `c1-p3`/`c3-p2`/`c6-p7`）；`a11y` **56 页 / 0 对比度失败 /
+  0 图片缺 alt / 0 无名控件**。
+- 证据：`dashboard/docs/evidence/m14.5/{e2e,responsive,screenshots,a11y}.json`
+  （45MB WebP 不入库，JSON 足够；`t14-tuxing/README.md` 做索引）。
+
+### 20.8 全局响应式与图片选项修复
+
+- **M14.4 `clampMaxWidth`**：`apps/web/src/lib/media.ts` 新增
+  `clampMaxWidth(value) => min(value, 100%)`，接入 `Figure` / `ZoomableImage` /
+  `QuestionCard` / `RichText` / `HintHighlight` / `DataTable`。修掉 768 下
+  52rem/44rem `maxWidth` 造成的横向溢出；作者稿原始值未改，M14.1 版式未改。
+- **M14.5 空数组修复**：图片选项的作者稿写法是 `text: []`，`question-card` 原判定
+  只认 `undefined` / 空字符串，导致 134 道图片选项全部走单列文字布局、M14.1 的
+  2×2/4 列网格未生效。现在 `text: []` 也视为“无文字”，图片选项恢复网格；
+  未改作者稿、资产、CSS。
+
+### 20.9 已知限制
+
+- 网站只覆盖前 4 讲，第 5–7 讲无网站对照；网站 401，未做 72 题答案核对。
+- 站点式 `mind-map` / `checklist` 未实现，章末导图用 `media`、口诀/优先级用 `key-point`。
+- 选项图不做独立放大，避免与选中/提交交互冲突；只有题干图与解析补充图可放大。
+- 评论/标注重点未做；`block-note` 只做本地笔记。
+- `RPT-07` 实际 `397028/12535106 = 3.1673%`，期望 `3.1569% ±0.01pt`，差 `0.0104pt`；
+  只监控，不改断言/指标代码。
+- `p084-q01` no-stem、`p025-q01` red-pen+logic 各只有 1 题，无法按“至少 2 题”抽检。
+- `layout-row 19`、`cross-page 5` 等 56 条例外已 resolved；新增复合/跨页/文字选项
+  布局仍需逐页看原图。

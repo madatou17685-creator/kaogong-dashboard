@@ -237,14 +237,15 @@ npm run typecheck
 npm run build
 ```
 
-分组：`RPT 9 / HIS 8 / SES 11 / ANS 12 / SNP 9 / ERR 4 / INV 5 / RTY 5 / M2 38 / M4 11 / M5 4 / WEB 6 / TUT 17 / YAN 17 / XSL 18 / LUN 19 = 193`。
+分组：`RPT 9 / HIS 8 / SES 11 / ANS 12 / SNP 9 / ERR 4 / INV 5 / RTY 5 / M2 38 / M4 11 / M5 4 / WEB 6 / TUT 17 / YAN 17 / XSL 20 / LUN 19 / TX 22 = 217`（216/217，RPT-07 单列）。
 
 教程单独验收：
 
 ```bash
-npm run tutorial:verify -- --tutorial all   # 四教程各 17/17
+npm run tutorial:verify -- --tutorial all   # 五教程各 17/17
 # 资料分析 42 页 / 297 题；言语 29 页 / 142 题；形式逻辑 34 页 / 154 题
 # 论证逻辑 78/78 页 / 356 题 / 200 原稿 / 12+12 互动
+# 图形推理 36/36 页 / 161 题 / 725 图（723 唯一）
 
 # 论证逻辑证据（3108 已启动时）
 npm run screenshots -- --base=http://127.0.0.1:3108 \

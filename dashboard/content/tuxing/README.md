@@ -81,7 +81,8 @@ python3 scripts/pdf/extract-tuxing.py --check
 
 - 已跑印 1–103 正文，**161 题全部收录**：160 条 `answer-key` + 1 条 `red-pen+logic`（第 161 题）。
 - 选项：图片选项 **134** 题（536 张选项图）、文字选项 **27** 题；**161/161 为 4 选项，5 选项 0 题**。
-- 资产：160 张 stem + 536 张选项图 + 14 张解析 = **710 条引用**；内容寻址去重；0 缺失。
+- 资产：inventory **710 条引用**（160 stem + 536 选项图 + 14 解析图）；教程额外使用
+  16 张章末导图，manifest 合计 **725 条引用 / 723 唯一文件**；内容寻址去重；0 缺失。
 - 无 stem 例外：**1 条**（印84 例13 纯文字题干，`_noStemAllowed`，`tuxing-p084-q01`），其余 160 题都有 stem。
 - `exceptions.json`：**56 条全部 resolved / 0 open**；kind 汇总：
   `cross-page 5 / layout-row 19 / layout-quad 2 / layout-text-options 27 / layout-parts 1 / left-right 1 / no-stem 1`。
@@ -192,6 +193,86 @@ npm run tutorial:build:tuxing -- --all
 npm run tutorial:verify -- --tutorial tuxing
 npm run check:tutorial-responsive -- --tutorial tuxing --pages all
 ```
+
+## 最终口径（M14.6）
+
+> 以下数字以 `question-inventory.json` + 教程 `manifest.json` 为准；M14.5 已逐项复核。
+
+### 内容与资产
+
+| 项 | 值 |
+|---|---:|
+| 教程页 | **36 / 36** |
+| 互动例题 | **161**（160 编号 + 1 未编号） |
+| 答案口径 | **160 `answer-key` + 1 `red-pen+logic`** |
+| 图片选项 / 文字选项 | **134 / 27** |
+| 4 选项 / 5 选项 | **161 / 0** |
+| 内容块 | **427** |
+| 表格 | **28** |
+| 图片引用 / 唯一文件 | **725 / 723** |
+| 未知块 / 缺失资源 | **0 / 0** |
+
+章页数 / 题数：第 1 讲 8 页 / 17 题、第 2 讲 5 页 / 19 题、第 3 讲 3 页 / 16 题、
+第 4 讲 9 页 / 42 题、第 5 讲 2 页 / 10 题、第 6 讲 7 页 / 57 题、第 7 讲 2 页 / 0 题。
+
+inventory 资产共 **710 条引用**（160 stem + 536 选项图 + 14 解析图）；教程额外使用
+16 张章末导图，manifest 合计 **725 条引用 / 723 个唯一文件**（2 处复用）。
+
+### 例外清单
+
+- **无题干图（1 条）**：印84 例13 纯文字题干；inventory `tuxing-p084-q01` =
+  教程块 `tuxing-c6-p2-q08`；4 张选项图正常，页面不渲染题干图。
+- **红笔答案（1 条）**：印25 未编号 `【例题】`；inventory `tuxing-p025-q01` =
+  教程块 `tuxing-c2-p4-q01`；答案 **A**，`answerSource: "red-pen+logic"`，
+  `answerNote: "答案页未列，来源印25红笔+黑白运算复算"`。答案页只认印 104–105，
+  这题是唯一例外。
+- **M14.4 裁图修正（6 处）**：`p074-q01` A/D 细条改显式 bbox；`p075-q02` 补
+  `text-options`（图片 135→134、文字 26→27）；`p089-q02` 2×2 选项改显式 bbox；
+  `p099-q01` 重设 stem/选项 bbox；`p079-q01/q02`、`p093-q01` 收紧 stem bbox。
+- `exceptions.json` **56 条全部 resolved / 0 open**：
+  `layout-row 19 / layout-text-options 27 / cross-page 5 / layout-quad 2 /
+  layout-parts 1 / left-right 1 / no-stem 1`。
+
+### 白名单 block id 映射
+
+| inventory | 教程块 | 说明 |
+|---|---|---|
+| `tuxing-p025-q01` | `tuxing-c2-p4-q01` | 第161题，印25 未编号，`red-pen+logic` |
+| `tuxing-p084-q01` | `tuxing-c6-p2-q08` | 印84 例13，纯文字题干，唯一 no-stem |
+
+### 重跑命令
+
+```bash
+node --experimental-strip-types scripts/audit-tuxing.ts --check   # 161/161、0 open、0 缺失
+npm run tutorial:build:tuxing -- --all                            # src → pages/outline/manifest
+npm run tutorial:verify -- --tutorial tuxing                      # 17/17（36/36）
+npm run tutorial:verify -- --tutorial all                         # 五教程各 17/17
+npm run verify -- --only=TX                                       # 22/22
+npm run e2e:tuxing                                                # 135/135 断言
+npm run check:tutorial-responsive -- --tutorial tuxing --pages all # 108/108
+npm run screenshots -- --base=http://127.0.0.1:3108               # 全路由 174/174
+npm run a11y -- --base=http://127.0.0.1:3108                      # 56 页 / 0 失败
+```
+
+### 已知限制
+
+- **网站只作设计参考**：`learn.shanganla.vip` 仅参考页面组织、题目卡与解析格式；
+  未读 API、未导出 72 题答案、未生成 `qa-website-answers.md`。答案只认讲义印 104–105
+  （第161题按红笔+复算）。网站只覆盖前 4 讲，第 5–7 讲无网站对照。
+- **mind-map / checklist 未做**：章末导图用 `media`，口诀/优先级用 `key-point`，
+  不新增块类型。
+- **选项图不独立放大**：只有题干图与解析补充图可点开放大；选项图保持静态，
+  避免与选中/提交交互冲突。
+- **评论/标注重点未做**：站点式“评论、标注重点”未实现；现有 `block-note` 只做
+  本地笔记。
+- **RPT-07 基线漂移**：排名百分位实际 `397028/12535106 = 3.1673%`，期望
+  `3.1569% ±0.01pt`，差 `0.0104pt`；只监控，不改断言/指标代码。
+- **两条单项例外**：`p084-q01` no-stem、`p025-q01` red-pen+logic 各只有 1 题，
+  无法按“至少 2 题”做同类抽检。
+- **裁图例外仍需人工**：`layout-row 19`、`cross-page 5` 等 56 条已 resolved，
+  但新增页面若出现新的复合/跨页/文字选项布局，仍需逐页看原图。
+- **内容只在本机**：`source/`、`render/`、`ocr/`、`assets/`、`pages/`、
+  `outline.json`、`manifest.json` 全部 gitignored；运行时不需 Python / Tesseract。
 
 ## 教程验收状态（M14.5）
 
