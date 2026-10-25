@@ -1,0 +1,872 @@
+{
+  "id": "tuxing-c4-p5",
+  "nodeId": "tuxing-tuxing-c4-p5",
+  "title": "4.5 点：交点、切点与框点",
+  "subtitle": "第四讲 · 4.5 点（讲义印56–58；笔记P42–44）",
+  "accessLevel": "free",
+  "accessible": true,
+  "intro": [
+    [
+      {
+        "text": "本页把“点”分成四类：普通交点、切点、框上点/框内点、曲直交点；端点不是点，框内点 0 个也要算。"
+      }
+    ]
+  ],
+  "sectionNav": {
+    "title": "本页导航",
+    "items": [
+      {
+        "id": "tuxing-c4-p5-nav-1",
+        "label": "点的定义",
+        "targetBlockId": "tuxing-c4-p5-b2"
+      },
+      {
+        "id": "tuxing-c4-p5-nav-2",
+        "label": "点细化",
+        "targetBlockId": "tuxing-c4-p5-b3"
+      },
+      {
+        "id": "tuxing-c4-p5-nav-3",
+        "label": "切点 vs 框上点",
+        "targetBlockId": "tuxing-c4-p5-b4"
+      },
+      {
+        "id": "tuxing-c4-p5-nav-4",
+        "label": "例1",
+        "targetBlockId": "tuxing-c4-p5-q01"
+      },
+      {
+        "id": "tuxing-c4-p5-nav-5",
+        "label": "例5",
+        "targetBlockId": "tuxing-c4-p5-q05"
+      },
+      {
+        "id": "tuxing-c4-p5-nav-6",
+        "label": "本页总结",
+        "targetBlockId": "tuxing-c4-p5-b11"
+      }
+    ]
+  },
+  "blocks": [
+    {
+      "id": "tuxing-c4-p5-b1",
+      "type": "section-heading",
+      "title": "一、点：线与线相交的位置",
+      "subtitle": "交点；端点不是点"
+    },
+    {
+      "id": "tuxing-c4-p5-b2",
+      "type": "key-point",
+      "title": "点的定义",
+      "revealVariant": "list",
+      "points": [
+        {
+          "content": [
+            {
+              "text": "点：",
+              "style": "strong"
+            },
+            {
+              "text": "线与线相交的位置，即交点。"
+            }
+          ]
+        },
+        {
+          "content": [
+            {
+              "text": "端点不是点：",
+              "style": "strong"
+            },
+            {
+              "text": "线段的端点不算“点”，数点时不要数端点。"
+            }
+          ]
+        },
+        {
+          "content": [
+            {
+              "text": "框上点：",
+              "style": "strong"
+            },
+            {
+              "text": "内部线条与外框的交点。"
+            }
+          ]
+        },
+        {
+          "content": [
+            {
+              "text": "框内点：",
+              "style": "strong"
+            },
+            {
+              "text": "完全在框内的交点；0 个也是答案。"
+            }
+          ]
+        },
+        {
+          "content": [
+            {
+              "text": "曲直交点：",
+              "style": "strong"
+            },
+            {
+              "text": "曲线与直线的交点；不是圆时优先看这个。"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tuxing-c4-p5-b3",
+      "type": "key-point",
+      "title": "点细化的三类",
+      "revealVariant": "list",
+      "points": [
+        {
+          "content": [
+            {
+              "text": "切点：",
+              "style": "strong"
+            },
+            {
+              "text": "圆与直线/圆与圆相切的位置。"
+            }
+          ]
+        },
+        {
+          "content": [
+            {
+              "text": "框点：",
+              "style": "strong"
+            },
+            {
+              "text": "框上点、框内点；框也可以是多边形。"
+            }
+          ]
+        },
+        {
+          "content": [
+            {
+              "text": "曲直交点：",
+              "style": "strong"
+            },
+            {
+              "text": "曲线与直线的交点；圆/非圆都适用。"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tuxing-c4-p5-b4",
+      "type": "compare",
+      "title": "切点 vs 框上点",
+      "leftTitle": "切点",
+      "rightTitle": "框上点",
+      "leftItems": [
+        {
+          "content": [
+            {
+              "text": "圆与线只有一个公共点"
+            }
+          ]
+        },
+        {
+          "content": [
+            {
+              "text": "圆与线相切"
+            }
+          ]
+        },
+        {
+          "content": [
+            {
+              "text": "看圆与直线的接触方式"
+            }
+          ]
+        }
+      ],
+      "rightItems": [
+        {
+          "content": [
+            {
+              "text": "内部线与外框相交"
+            }
+          ]
+        },
+        {
+          "content": [
+            {
+              "text": "交点在外框上"
+            }
+          ]
+        },
+        {
+          "content": [
+            {
+              "text": "框可以是多边形"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tuxing-c4-p5-b5",
+      "type": "table",
+      "title": "点数量速查",
+      "columns": [
+        "特征",
+        "先看",
+        "注意"
+      ],
+      "rows": [
+        [
+          "面特征/多端点",
+          "先笔试笔画，再数点",
+          "不要一上来数点"
+        ],
+        [
+          "圆/曲线",
+          "切点、框点",
+          "切点 vs 交点"
+        ],
+        [
+          "非圆",
+          "曲直交点",
+          "曲线与直线的交点"
+        ],
+        [
+          "框内点",
+          "框内交点",
+          "0 个也是答案"
+        ]
+      ]
+    },
+    {
+      "id": "tuxing-c4-p5-q01",
+      "type": "example-reveal",
+      "source": "【25河南事业】",
+      "sourceBadgeVariant": "heading",
+      "title": "例1 点数量 · 讲义印56/笔记P42",
+      "isRealQuestion": true,
+      "wrongNotebookEligible": false,
+      "questionId": 1,
+      "stem": "把下面的六个图形分为两类，使每一类图形都有各自的共同特征或规律，分类正确的是：",
+      "stemMedia": {
+        "src": "assets/27a7e4c4be41690b9c826c19913d6c173d866cdfd5c9775b7be6b68f37413498.png",
+        "alt": "例1 点数量 题干图",
+        "maxWidth": "min(44rem, 100%)"
+      },
+      "options": [
+        {
+          "key": "A",
+          "text": [],
+          "media": {
+            "src": "assets/4deb6f251c0bcc119e11a09bd0564f835c5d4ac2e0efbdd7ce5f50a764afca83.png",
+            "alt": "例1 点数量 选项 A",
+            "maxWidth": "min(8.5rem, 100%)"
+          }
+        },
+        {
+          "key": "B",
+          "text": [],
+          "media": {
+            "src": "assets/c77a090dce852f5134ebee21ba4817be67e3331cdde16bb353965ea6422cb83c.png",
+            "alt": "例1 点数量 选项 B",
+            "maxWidth": "min(8.5rem, 100%)"
+          }
+        },
+        {
+          "key": "C",
+          "text": [],
+          "media": {
+            "src": "assets/78771f22cc5e94995bdc9a1fef68be43fbbd7e6adc925af0ad4cda3f10848fc0.png",
+            "alt": "例1 点数量 选项 C",
+            "maxWidth": "min(8.5rem, 100%)"
+          }
+        },
+        {
+          "key": "D",
+          "text": [],
+          "media": {
+            "src": "assets/52a5fdcf808cad7264f15cadc51cca8418232f1cad181f26c6ed974236c8bf4b.png",
+            "alt": "例1 点数量 选项 D",
+            "maxWidth": "min(8.5rem, 100%)"
+          }
+        }
+      ],
+      "answer": "D",
+      "analysis": [
+        [
+          {
+            "text": "【识别入口】",
+            "style": "strong"
+          },
+          {
+            "text": "图形由线条/圆组成，出现多端点；先试笔画，图⑤线条太多→改数点。"
+          }
+        ],
+        [
+          {
+            "text": "【规律】",
+            "style": "strong"
+          },
+          {
+            "text": "①两圆相交、②曲线相交、⑥三线相交各有"
+          },
+          {
+            "text": "2 个交点",
+            "style": "highlight-yellow"
+          },
+          {
+            "text": "；③三角形、④圆与圆、⑤“正”字各有"
+          },
+          {
+            "text": "4 个交点",
+            "style": "highlight-yellow"
+          },
+          {
+            "text": "。"
+          }
+        ],
+        [
+          {
+            "text": "【对照选项】",
+            "style": "strong"
+          },
+          {
+            "text": "D 分组①②⑥/③④⑤，符合。"
+          }
+        ],
+        [
+          {
+            "text": "【答案】",
+            "style": "strong"
+          },
+          {
+            "text": "选 "
+          },
+          {
+            "text": "D",
+            "style": "highlight-green"
+          },
+          {
+            "text": "。"
+          }
+        ]
+      ],
+      "answerVerified": true,
+      "answerSource": "answer-key",
+      "answerNote": "讲义参考答案 印104–105：第五节 数量规律 点",
+      "showAnalysisToggle": true,
+      "defaultShowAnalysis": false
+    },
+    {
+      "id": "tuxing-c4-p5-q02",
+      "type": "example-reveal",
+      "source": "【26四川】",
+      "sourceBadgeVariant": "heading",
+      "title": "例2 切点 · 讲义印57/笔记P43",
+      "isRealQuestion": true,
+      "wrongNotebookEligible": false,
+      "questionId": 2,
+      "stem": "把下面的六个图形分为两类，使每一类图形都有各自的共同特征或规律，分类正确的一项是：",
+      "stemMedia": {
+        "src": "assets/594b4158ebd0483630fa779cb684731d1a51e1c8d8a009eeaf68baa048942590.png",
+        "alt": "例2 切点 题干图",
+        "maxWidth": "min(44rem, 100%)"
+      },
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "①④⑤，②③⑥"
+            }
+          ]
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "①③④，②⑤⑥"
+            }
+          ]
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "①②⑤，③④⑥"
+            }
+          ]
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "①②⑥，③④⑤"
+            }
+          ]
+        }
+      ],
+      "answer": "B",
+      "analysis": [
+        [
+          {
+            "text": "【识别入口】",
+            "style": "strong"
+          },
+          {
+            "text": "每幅都有圆/曲线，先看切点；圆与直线相切才算切点。"
+          }
+        ],
+        [
+          {
+            "text": "【规律】",
+            "style": "strong"
+          },
+          {
+            "text": "①、③、④的圆与线条有"
+          },
+          {
+            "text": "1 个切点",
+            "style": "highlight-yellow"
+          },
+          {
+            "text": "；②、⑤、⑥的圆与线条"
+          },
+          {
+            "text": "没有切点",
+            "style": "highlight-yellow"
+          },
+          {
+            "text": "。"
+          }
+        ],
+        [
+          {
+            "text": "【对照选项】",
+            "style": "strong"
+          },
+          {
+            "text": "B 分组①③④/②⑤⑥，符合。"
+          }
+        ],
+        [
+          {
+            "text": "【答案】",
+            "style": "strong"
+          },
+          {
+            "text": "选 "
+          },
+          {
+            "text": "B",
+            "style": "highlight-green"
+          },
+          {
+            "text": "。"
+          }
+        ]
+      ],
+      "answerVerified": true,
+      "answerSource": "answer-key",
+      "answerNote": "讲义参考答案 印104–105：第五节 数量规律 点",
+      "showAnalysisToggle": true,
+      "defaultShowAnalysis": false
+    },
+    {
+      "id": "tuxing-c4-p5-q03",
+      "type": "example-reveal",
+      "source": "【24江苏选调】",
+      "sourceBadgeVariant": "heading",
+      "title": "例3 框上点 · 讲义印57/笔记P43",
+      "isRealQuestion": true,
+      "wrongNotebookEligible": false,
+      "questionId": 3,
+      "stem": "把下面的六个图形分为两类，使每一类图形都有各自的共同特征或规律，分类正确的一项是：",
+      "stemMedia": {
+        "src": "assets/b2b376d6c21351a1c72520202320bbbab8be449ecc90d69e17f8b6c270adc5a8.png",
+        "alt": "例3 框上点 题干图",
+        "maxWidth": "min(44rem, 100%)"
+      },
+      "options": [
+        {
+          "key": "A",
+          "text": [],
+          "media": {
+            "src": "assets/bbda0f0c4fcfc5ac06f96c672c1a6a71d3028aac06f8fb5754b2190f15a23741.png",
+            "alt": "例3 框上点 选项 A",
+            "maxWidth": "min(8.5rem, 100%)"
+          }
+        },
+        {
+          "key": "B",
+          "text": [],
+          "media": {
+            "src": "assets/e108025d18d717d2ce1458747fa75e40aaed514493e3b47f01695608f1036c5e.png",
+            "alt": "例3 框上点 选项 B",
+            "maxWidth": "min(8.5rem, 100%)"
+          }
+        },
+        {
+          "key": "C",
+          "text": [],
+          "media": {
+            "src": "assets/4a5776ac2b8b838940e446dfe8b00fa2e74fadceacf6223de7bfff68638357db.png",
+            "alt": "例3 框上点 选项 C",
+            "maxWidth": "min(8.5rem, 100%)"
+          }
+        },
+        {
+          "key": "D",
+          "text": [],
+          "media": {
+            "src": "assets/c6cb082a14feacd58df2cde1646fbb6f92af2c17d29e00f7d583ee89602aa249.png",
+            "alt": "例3 框上点 选项 D",
+            "maxWidth": "min(8.5rem, 100%)"
+          }
+        }
+      ],
+      "answer": "C",
+      "analysis": [
+        [
+          {
+            "text": "【识别入口】",
+            "style": "strong"
+          },
+          {
+            "text": "每幅都有圆，切点不明显→数“框上点”，即内部线条与外框的交点。"
+          }
+        ],
+        [
+          {
+            "text": "【规律】",
+            "style": "strong"
+          },
+          {
+            "text": "①、③、④各有"
+          },
+          {
+            "text": "4 个框上点",
+            "style": "highlight-yellow"
+          },
+          {
+            "text": "；②、⑤、⑥各有"
+          },
+          {
+            "text": "5 个框上点",
+            "style": "highlight-yellow"
+          },
+          {
+            "text": "。"
+          }
+        ],
+        [
+          {
+            "text": "【对照选项】",
+            "style": "strong"
+          },
+          {
+            "text": "C 分组①③④/②⑤⑥，符合。"
+          }
+        ],
+        [
+          {
+            "text": "【答案】",
+            "style": "strong"
+          },
+          {
+            "text": "选 "
+          },
+          {
+            "text": "C",
+            "style": "highlight-green"
+          },
+          {
+            "text": "。"
+          }
+        ]
+      ],
+      "answerVerified": true,
+      "answerSource": "answer-key",
+      "answerNote": "讲义参考答案 印104–105：第五节 数量规律 点",
+      "showAnalysisToggle": true,
+      "defaultShowAnalysis": false
+    },
+    {
+      "id": "tuxing-c4-p5-q04",
+      "type": "example-reveal",
+      "source": "【23联考】",
+      "sourceBadgeVariant": "heading",
+      "title": "例4 框内点（多边形） · 讲义印58/笔记P44",
+      "isRealQuestion": true,
+      "wrongNotebookEligible": false,
+      "questionId": 4,
+      "stem": "从所给四个选项中，选出最合适的一个填入问号处，使之呈现一定规律性。",
+      "stemMedia": {
+        "src": "assets/cf005a2b35891c1561567df025322b7bb884a04dd90972dbd00bf09c878e252b.png",
+        "alt": "例4 框内点（多边形） 题干图",
+        "maxWidth": "min(44rem, 100%)"
+      },
+      "options": [
+        {
+          "key": "A",
+          "text": [],
+          "media": {
+            "src": "assets/d21c9783fb2d057dfae23de54d6966dd638eb3c61cecb7664f8b57af8b6e3478.png",
+            "alt": "例4 框内点（多边形） 选项 A",
+            "maxWidth": "min(8.5rem, 100%)"
+          }
+        },
+        {
+          "key": "B",
+          "text": [],
+          "media": {
+            "src": "assets/61247b15be5965cf3cbd4bc24826aae5be1ebc78b3a37c76f50513a6f5ce017f.png",
+            "alt": "例4 框内点（多边形） 选项 B",
+            "maxWidth": "min(8.5rem, 100%)"
+          }
+        },
+        {
+          "key": "C",
+          "text": [],
+          "media": {
+            "src": "assets/aeb1b100d0d8f0f9c0ec76612f8dfba1354412558b88c18e974576000bdaec1e.png",
+            "alt": "例4 框内点（多边形） 选项 C",
+            "maxWidth": "min(8.5rem, 100%)"
+          }
+        },
+        {
+          "key": "D",
+          "text": [],
+          "media": {
+            "src": "assets/1ba6bb5eaf6503f6c3c584c363f6c8c36e1e8dad4a25daa3de6fb94bc53fc2cf.png",
+            "alt": "例4 框内点（多边形） 选项 D",
+            "maxWidth": "min(8.5rem, 100%)"
+          }
+        }
+      ],
+      "answer": "D",
+      "analysis": [
+        [
+          {
+            "text": "【识别入口】",
+            "style": "strong"
+          },
+          {
+            "text": "外框边数逐渐增加，内部有明显“凑点”→数框内点。"
+          }
+        ],
+        [
+          {
+            "text": "【规律】",
+            "style": "strong"
+          },
+          {
+            "text": "框内点依次为"
+          },
+          {
+            "text": "1、2、3、4、5",
+            "style": "highlight-yellow"
+          },
+          {
+            "text": "，问号处应为"
+          },
+          {
+            "text": "6",
+            "style": "highlight-yellow"
+          },
+          {
+            "text": "个。"
+          }
+        ],
+        [
+          {
+            "text": "【对照选项】",
+            "style": "strong"
+          },
+          {
+            "text": "D 的框内点数为 6；A、B、C 分别为 3、4、5。"
+          }
+        ],
+        [
+          {
+            "text": "【答案】",
+            "style": "strong"
+          },
+          {
+            "text": "选 "
+          },
+          {
+            "text": "D",
+            "style": "highlight-green"
+          },
+          {
+            "text": "。"
+          }
+        ]
+      ],
+      "answerVerified": true,
+      "answerSource": "answer-key",
+      "answerNote": "讲义参考答案 印104–105：第五节 数量规律 点",
+      "showAnalysisToggle": true,
+      "defaultShowAnalysis": false
+    },
+    {
+      "id": "tuxing-c4-p5-q05",
+      "type": "example-reveal",
+      "source": "【26浙江】",
+      "sourceBadgeVariant": "heading",
+      "title": "例5 曲直交点 · 讲义印58/笔记P44",
+      "isRealQuestion": true,
+      "wrongNotebookEligible": false,
+      "questionId": 5,
+      "stem": "从所给的四个选项中，选择最合适的一个填入问号处，使之呈现一定的规律性。",
+      "stemMedia": {
+        "src": "assets/b67bc7551c63b937b7ddfb3148542ab9821dda546fa826678f924079f048cded.png",
+        "alt": "例5 曲直交点 题干图",
+        "maxWidth": "min(44rem, 100%)"
+      },
+      "options": [
+        {
+          "key": "A",
+          "text": [],
+          "media": {
+            "src": "assets/fe08eda85651f97b88411c8047ca125e692e767f56551e3fe6169ca455cf0491.png",
+            "alt": "例5 曲直交点 选项 A",
+            "maxWidth": "min(8.5rem, 100%)"
+          }
+        },
+        {
+          "key": "B",
+          "text": [],
+          "media": {
+            "src": "assets/bdbe36416256457b04782ff008f5f9b33f8281a284ca749693aedc2c8a02cfe0.png",
+            "alt": "例5 曲直交点 选项 B",
+            "maxWidth": "min(8.5rem, 100%)"
+          }
+        },
+        {
+          "key": "C",
+          "text": [],
+          "media": {
+            "src": "assets/e4e0b0a74340a24faa2fd071f6996dd8340c405c14cc4a5631ac9414746508f9.png",
+            "alt": "例5 曲直交点 选项 C",
+            "maxWidth": "min(8.5rem, 100%)"
+          }
+        },
+        {
+          "key": "D",
+          "text": [],
+          "media": {
+            "src": "assets/7247562bbedce00e3f5e19fce1b2baa1ff84f9f83f846671622bf58fd5c48d39.png",
+            "alt": "例5 曲直交点 选项 D",
+            "maxWidth": "min(8.5rem, 100%)"
+          }
+        }
+      ],
+      "answer": "D",
+      "analysis": [
+        [
+          {
+            "text": "【识别入口】",
+            "style": "strong"
+          },
+          {
+            "text": "每幅都有曲线，且部分不是圆→看曲直交点。"
+          }
+        ],
+        [
+          {
+            "text": "【规律】",
+            "style": "strong"
+          },
+          {
+            "text": "每幅的"
+          },
+          {
+            "text": "曲直交点个数都是 3",
+            "style": "highlight-yellow"
+          },
+          {
+            "text": "。"
+          }
+        ],
+        [
+          {
+            "text": "【对照选项】",
+            "style": "strong"
+          },
+          {
+            "text": "D 有 3 个曲直交点；A、B、C 的曲直交点数不是 3。"
+          }
+        ],
+        [
+          {
+            "text": "【答案】",
+            "style": "strong"
+          },
+          {
+            "text": "选 "
+          },
+          {
+            "text": "D",
+            "style": "highlight-green"
+          },
+          {
+            "text": "。"
+          }
+        ]
+      ],
+      "answerVerified": true,
+      "answerSource": "answer-key",
+      "answerNote": "讲义参考答案 印104–105：第五节 数量规律 点",
+      "showAnalysisToggle": true,
+      "defaultShowAnalysis": false
+    },
+    {
+      "id": "tuxing-c4-p5-b11",
+      "type": "tip",
+      "variant": "summary",
+      "title": "本页总结",
+      "content": [
+        [
+          {
+            "text": "点是交点，端点不是点；框上点、框内点、切点、曲直交点要分清。"
+          }
+        ],
+        [
+          {
+            "text": "先笔试笔画，再数点；面→笔画→点是高频顺序。"
+          }
+        ],
+        [
+          {
+            "text": "框内点 0 个也是答案，不要跳过。"
+          }
+        ]
+      ]
+    },
+    {
+      "id": "tuxing-c4-p5-b12",
+      "type": "cta-panel",
+      "title": "下一讲",
+      "content": [
+        [
+          {
+            "text": "点收口。下一讲进入线：曲线/直线、横线/竖线、平行线。"
+          }
+        ]
+      ],
+      "actions": [
+        {
+          "label": "进入 4.6 线",
+          "targetPageId": "tuxing-c4-p6"
+        }
+      ]
+    }
+  ]
+}

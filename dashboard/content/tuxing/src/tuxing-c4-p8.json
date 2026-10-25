@@ -1,0 +1,950 @@
+{
+  "id": "tuxing-c4-p8",
+  "nodeId": "tuxing-tuxing-c4-p8",
+  "title": "4.8 元素：运算、换算与找相同",
+  "subtitle": "第四讲 · 4.8 元素（讲义印64–67；笔记P50–54）",
+  "accessLevel": "free",
+  "accessible": true,
+  "intro": [
+    [
+      {
+        "text": "本页继续元素：2 种元素的运算/换算，>2 种元素的自身找相同/邻居找相同，无相同时转属性。"
+      }
+    ]
+  ],
+  "sectionNav": {
+    "title": "本页导航",
+    "items": [
+      {
+        "id": "tuxing-c4-p8-nav-1",
+        "label": "运算 vs 换算",
+        "targetBlockId": "tuxing-c4-p8-b2"
+      },
+      {
+        "id": "tuxing-c4-p8-nav-2",
+        "label": "找相同",
+        "targetBlockId": "tuxing-c4-p8-b3"
+      },
+      {
+        "id": "tuxing-c4-p8-nav-3",
+        "label": "速查",
+        "targetBlockId": "tuxing-c4-p8-b4"
+      },
+      {
+        "id": "tuxing-c4-p8-nav-4",
+        "label": "例8",
+        "targetBlockId": "tuxing-c4-p8-q01"
+      },
+      {
+        "id": "tuxing-c4-p8-nav-5",
+        "label": "例10",
+        "targetBlockId": "tuxing-c4-p8-q03"
+      },
+      {
+        "id": "tuxing-c4-p8-nav-6",
+        "label": "例13",
+        "targetBlockId": "tuxing-c4-p8-q06"
+      }
+    ]
+  },
+  "blocks": [
+    {
+      "id": "tuxing-c4-p8-b1",
+      "type": "section-heading",
+      "title": "一、元素后半：运算、换算、找相同",
+      "subtitle": "2 种元素 → 先运算后换算；>2 种 → 找相同"
+    },
+    {
+      "id": "tuxing-c4-p8-b2",
+      "type": "key-point",
+      "title": "运算 vs 换算",
+      "revealVariant": "list",
+      "points": [
+        {
+          "content": [
+            {
+              "text": "运算：",
+              "style": "strong"
+            },
+            {
+              "text": "两种元素的数量直接相减/相加/倍数。"
+            }
+          ]
+        },
+        {
+          "content": [
+            {
+              "text": "换算：",
+              "style": "strong"
+            },
+            {
+              "text": "一个元素等价于另一个元素的若干倍；先换算再运算。"
+            }
+          ]
+        },
+        {
+          "content": [
+            {
+              "text": "公式：",
+              "style": "strong"
+            },
+            {
+              "text": "图1+图3=2×图2；化简后得到换算比例。"
+            }
+          ]
+        },
+        {
+          "content": [
+            {
+              "text": "验证：",
+              "style": "strong"
+            },
+            {
+              "text": "用换算比例回代每一幅，确认数量一致。"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tuxing-c4-p8-b3",
+      "type": "key-point",
+      "title": "找相同的两个方向",
+      "revealVariant": "list",
+      "points": [
+        {
+          "content": [
+            {
+              "text": "自身：",
+              "style": "strong"
+            },
+            {
+              "text": "每幅内部找相同；看对角/相邻/内外分开。"
+            }
+          ]
+        },
+        {
+          "content": [
+            {
+              "text": "邻居：",
+              "style": "strong"
+            },
+            {
+              "text": "相邻两幅找相同；看位置传递（右下→左上等）。"
+            }
+          ]
+        },
+        {
+          "content": [
+            {
+              "text": "比例：",
+              "style": "strong"
+            },
+            {
+              "text": "相同元素的个数比可能是 2:2:1、2:1:1 等。"
+            }
+          ]
+        },
+        {
+          "content": [
+            {
+              "text": "无相同：",
+              "style": "strong"
+            },
+            {
+              "text": "转属性：对称、曲直、开闭。"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tuxing-c4-p8-b4",
+      "type": "table",
+      "title": "元素后半速查",
+      "columns": [
+        "题型",
+        "特征",
+        "做法"
+      ],
+      "rows": [
+        [
+          "2 种元素运算",
+          "两种元素数量不等",
+          "相减/倍数/相加"
+        ],
+        [
+          "2 种元素换算",
+          "两种元素可互相替代",
+          "图1+图3=2×图2"
+        ],
+        [
+          ">2 种元素自身找相同",
+          "每幅内部有重复",
+          "看对角/相邻/内外"
+        ],
+        [
+          ">2 种元素邻居找相同",
+          "相邻图有公共元素",
+          "看位置传递"
+        ],
+        [
+          "无相同",
+          "元素之间没有重复",
+          "转属性"
+        ]
+      ]
+    },
+    {
+      "id": "tuxing-c4-p8-q01",
+      "type": "example-reveal",
+      "source": "【26浙江】",
+      "sourceBadgeVariant": "heading",
+      "title": "例8 找相同：自身（位置） · 讲义印65/笔记P51",
+      "isRealQuestion": true,
+      "wrongNotebookEligible": false,
+      "questionId": 8,
+      "stem": "把下面的六个图形分为两类，使每一类图形都有各自的共同特征或规律，分类正确的一项是：",
+      "stemMedia": {
+        "src": "assets/f7192ba11247082a59f716fc72a44aab42c298379ce1588c82fcd5ef1063d88a.png",
+        "alt": "例8 找相同：自身（位置） 题干图",
+        "maxWidth": "min(44rem, 100%)"
+      },
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "①②④，③⑤⑥"
+            }
+          ]
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "①③④，②⑤⑥"
+            }
+          ]
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "①③⑤，②④⑥"
+            }
+          ]
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "①④⑥，②③⑤"
+            }
+          ]
+        }
+      ],
+      "answer": "B",
+      "analysis": [
+        [
+          {
+            "text": "【识别入口】",
+            "style": "strong"
+          },
+          {
+            "text": "六幅都是 2×2 四格，每格一种小元素，先找相同元素。"
+          }
+        ],
+        [
+          {
+            "text": "【规律】",
+            "style": "strong"
+          },
+          {
+            "text": "①、③、④的相同元素位于"
+          },
+          {
+            "text": "对角",
+            "style": "highlight-yellow"
+          },
+          {
+            "text": "；②、⑤、⑥的相同元素位于"
+          },
+          {
+            "text": "相邻",
+            "style": "highlight-yellow"
+          },
+          {
+            "text": "。"
+          }
+        ],
+        [
+          {
+            "text": "【对照选项】",
+            "style": "strong"
+          },
+          {
+            "text": "B 分组①③④/②⑤⑥，符合。"
+          }
+        ],
+        [
+          {
+            "text": "【答案】",
+            "style": "strong"
+          },
+          {
+            "text": "选 "
+          },
+          {
+            "text": "B",
+            "style": "highlight-green"
+          },
+          {
+            "text": "。"
+          }
+        ]
+      ],
+      "answerVerified": true,
+      "answerSource": "answer-key",
+      "answerNote": "讲义参考答案 印104–105：第五节 数量规律 元素",
+      "showAnalysisToggle": true,
+      "defaultShowAnalysis": false
+    },
+    {
+      "id": "tuxing-c4-p8-q02",
+      "type": "example-reveal",
+      "source": "【21上海】",
+      "sourceBadgeVariant": "heading",
+      "title": "例9 找相同：邻居（求同） · 讲义印65/笔记P52",
+      "isRealQuestion": true,
+      "wrongNotebookEligible": false,
+      "questionId": 9,
+      "stem": "下列选项中，符合所给图形的变化规律的是：",
+      "stemMedia": {
+        "src": "assets/764e330c9ecfde75067288f0fd200773a7b27977c10d1954a54c6b053915bc00.png",
+        "alt": "例9 找相同：邻居（求同） 题干图",
+        "maxWidth": "min(44rem, 100%)"
+      },
+      "options": [
+        {
+          "key": "A",
+          "text": [],
+          "media": {
+            "src": "assets/56a1a4301646550fb24c112772b3fb14e0721bc8e93719e093cd5704295e8807.png",
+            "alt": "例9 找相同：邻居（求同） 选项 A",
+            "maxWidth": "min(8.5rem, 100%)"
+          }
+        },
+        {
+          "key": "B",
+          "text": [],
+          "media": {
+            "src": "assets/0c36463d15e58497b05a5e889a1c842cd3835c7c3355033fe4c8ea457a2fcd30.png",
+            "alt": "例9 找相同：邻居（求同） 选项 B",
+            "maxWidth": "min(8.5rem, 100%)"
+          }
+        },
+        {
+          "key": "C",
+          "text": [],
+          "media": {
+            "src": "assets/d1d341b7e3d0f6d84ff85fc56efa75a39a1fda51fef9fa182a10f7b18df23ab6.png",
+            "alt": "例9 找相同：邻居（求同） 选项 C",
+            "maxWidth": "min(8.5rem, 100%)"
+          }
+        },
+        {
+          "key": "D",
+          "text": [],
+          "media": {
+            "src": "assets/2202f19112e85be92e9192c359b59d2db755f71b4d8d78f873aa08e4ed619f4f.png",
+            "alt": "例9 找相同：邻居（求同） 选项 D",
+            "maxWidth": "min(8.5rem, 100%)"
+          }
+        }
+      ],
+      "answer": "C",
+      "analysis": [
+        [
+          {
+            "text": "【识别入口】",
+            "style": "strong"
+          },
+          {
+            "text": "图形零散，整体无对称→找相邻图形的相同元素。"
+          }
+        ],
+        [
+          {
+            "text": "【规律】",
+            "style": "strong"
+          },
+          {
+            "text": "图1与图2共有 4 个不同小元素，图3只有 2 个，且都来自图1、图2；图4与图5同理，问号处应只保留二者的"
+          },
+          {
+            "text": "公共元素",
+            "style": "highlight-yellow"
+          },
+          {
+            "text": "。"
+          }
+        ],
+        [
+          {
+            "text": "【对照选项】",
+            "style": "strong"
+          },
+          {
+            "text": "C 的 Λ 与 ✚ 正是图4、图5 的公共元素；A、B、D 含非公共元素。"
+          }
+        ],
+        [
+          {
+            "text": "【答案】",
+            "style": "strong"
+          },
+          {
+            "text": "选 "
+          },
+          {
+            "text": "C",
+            "style": "highlight-green"
+          },
+          {
+            "text": "。"
+          }
+        ]
+      ],
+      "answerVerified": true,
+      "answerSource": "answer-key",
+      "answerNote": "讲义参考答案 印104–105：第五节 数量规律 元素",
+      "showAnalysisToggle": true,
+      "defaultShowAnalysis": false
+    },
+    {
+      "id": "tuxing-c4-p8-q03",
+      "type": "example-reveal",
+      "source": "【25河南事业】",
+      "sourceBadgeVariant": "heading",
+      "title": "例10 找相同：邻居（位置传递） · 讲义印66/笔记P52",
+      "isRealQuestion": true,
+      "wrongNotebookEligible": false,
+      "questionId": 10,
+      "stem": "从所给的四个选项中选择最合适的一个填入问号处，使之呈现一定的规律性。",
+      "stemMedia": {
+        "src": "assets/118484d69886d033f09a53e7ebfc4d0380290ee64564d6d98b79a1975457e88a.png",
+        "alt": "例10 找相同：邻居（位置传递） 题干图",
+        "maxWidth": "min(44rem, 100%)"
+      },
+      "options": [
+        {
+          "key": "A",
+          "text": [],
+          "media": {
+            "src": "assets/90246e5a2a6097b07f2122b4731a2c51d0d28d35baad147059b1a0cf1a03df44.png",
+            "alt": "例10 找相同：邻居（位置传递） 选项 A",
+            "maxWidth": "min(8.5rem, 100%)"
+          }
+        },
+        {
+          "key": "B",
+          "text": [],
+          "media": {
+            "src": "assets/32b050b2be6ae3a06415b9ca447c8030b7c809eb127a07c9a0a053fb0fbf4040.png",
+            "alt": "例10 找相同：邻居（位置传递） 选项 B",
+            "maxWidth": "min(8.5rem, 100%)"
+          }
+        },
+        {
+          "key": "C",
+          "text": [],
+          "media": {
+            "src": "assets/61f44392d824f2fb884d19bbf084719b31dd664503166cfad7e975fa5a1777ff.png",
+            "alt": "例10 找相同：邻居（位置传递） 选项 C",
+            "maxWidth": "min(8.5rem, 100%)"
+          }
+        },
+        {
+          "key": "D",
+          "text": [],
+          "media": {
+            "src": "assets/1ca3fb08b6cda074fda2a4f89644172bfbf97ae64460395ec68f32b6ff422e84.png",
+            "alt": "例10 找相同：邻居（位置传递） 选项 D",
+            "maxWidth": "min(8.5rem, 100%)"
+          }
+        }
+      ],
+      "answer": "D",
+      "analysis": [
+        [
+          {
+            "text": "【识别入口】",
+            "style": "strong"
+          },
+          {
+            "text": "每幅由 2×2 小元素组成，元素种类多→看相邻位置传递。"
+          }
+        ],
+        [
+          {
+            "text": "【规律】",
+            "style": "strong"
+          },
+          {
+            "text": "相邻图中，上一幅"
+          },
+          {
+            "text": "右下角",
+            "style": "highlight-yellow"
+          },
+          {
+            "text": "的图形移到下一幅"
+          },
+          {
+            "text": "左上角",
+            "style": "highlight-yellow"
+          },
+          {
+            "text": "，上一幅"
+          },
+          {
+            "text": "左上角",
+            "style": "highlight-yellow"
+          },
+          {
+            "text": "的图形移到下一幅"
+          },
+          {
+            "text": "左下角",
+            "style": "highlight-yellow"
+          },
+          {
+            "text": "。"
+          }
+        ],
+        [
+          {
+            "text": "【对照选项】",
+            "style": "strong"
+          },
+          {
+            "text": "D 的位置对应正确；A、B、C 至少一个位置错位。"
+          }
+        ],
+        [
+          {
+            "text": "【答案】",
+            "style": "strong"
+          },
+          {
+            "text": "选 "
+          },
+          {
+            "text": "D",
+            "style": "highlight-green"
+          },
+          {
+            "text": "。"
+          }
+        ]
+      ],
+      "answerVerified": true,
+      "answerSource": "answer-key",
+      "answerNote": "讲义参考答案 印104–105：第五节 数量规律 元素",
+      "showAnalysisToggle": true,
+      "defaultShowAnalysis": false
+    },
+    {
+      "id": "tuxing-c4-p8-q04",
+      "type": "example-reveal",
+      "source": "【21江苏】",
+      "sourceBadgeVariant": "heading",
+      "title": "例11 找相同：邻居（正方形） · 讲义印66/笔记P52",
+      "isRealQuestion": true,
+      "wrongNotebookEligible": false,
+      "questionId": 11,
+      "stem": "从所给的四个选项中，选择最合适的一个填入问号处，使之呈现一定的规律性。",
+      "stemMedia": {
+        "src": "assets/ccd1486c82fd7a56e4657ebc3602e4a8265199884a75daedeecdf460a6b200ed.png",
+        "alt": "例11 找相同：邻居（正方形） 题干图",
+        "maxWidth": "min(44rem, 100%)"
+      },
+      "options": [
+        {
+          "key": "A",
+          "text": [],
+          "media": {
+            "src": "assets/984cf70beacbfee2ba7525d15865040ce44c82d12d7db8cda1ac2f5800380d35.png",
+            "alt": "例11 找相同：邻居（正方形） 选项 A",
+            "maxWidth": "min(8.5rem, 100%)"
+          }
+        },
+        {
+          "key": "B",
+          "text": [],
+          "media": {
+            "src": "assets/90b8edf04b2f2b273daf39774130df83516fe15e72f998332a2329c0edaacccd.png",
+            "alt": "例11 找相同：邻居（正方形） 选项 B",
+            "maxWidth": "min(8.5rem, 100%)"
+          }
+        },
+        {
+          "key": "C",
+          "text": [],
+          "media": {
+            "src": "assets/f8b95d434311380c649a32ca00b159d155739c1f64f2afca23c3e27291734c32.png",
+            "alt": "例11 找相同：邻居（正方形） 选项 C",
+            "maxWidth": "min(8.5rem, 100%)"
+          }
+        },
+        {
+          "key": "D",
+          "text": [],
+          "media": {
+            "src": "assets/3696deeeddd0d5d22602cbb69f3f7a9d7da1d5268d8b4eaa0d9e100ab05800e5.png",
+            "alt": "例11 找相同：邻居（正方形） 选项 D",
+            "maxWidth": "min(8.5rem, 100%)"
+          }
+        }
+      ],
+      "answer": "B",
+      "analysis": [
+        [
+          {
+            "text": "【识别入口】",
+            "style": "strong"
+          },
+          {
+            "text": "每幅由内外两个图形组成，元素种类多→找相邻图的公共元素。"
+          }
+        ],
+        [
+          {
+            "text": "【规律】",
+            "style": "strong"
+          },
+          {
+            "text": "相邻两幅图都"
+          },
+          {
+            "text": "共有一个正方形",
+            "style": "highlight-yellow"
+          },
+          {
+            "text": "，大小和位置可变。"
+          }
+        ],
+        [
+          {
+            "text": "【对照选项】",
+            "style": "strong"
+          },
+          {
+            "text": "B 含正方形且与上一幅的公共元素一致；A、C、D 没有正方形或公共元素不符。"
+          }
+        ],
+        [
+          {
+            "text": "【答案】",
+            "style": "strong"
+          },
+          {
+            "text": "选 "
+          },
+          {
+            "text": "B",
+            "style": "highlight-green"
+          },
+          {
+            "text": "。"
+          }
+        ]
+      ],
+      "answerVerified": true,
+      "answerSource": "answer-key",
+      "answerNote": "讲义参考答案 印104–105：第五节 数量规律 元素",
+      "showAnalysisToggle": true,
+      "defaultShowAnalysis": false
+    },
+    {
+      "id": "tuxing-c4-p8-q05",
+      "type": "example-reveal",
+      "source": "【26广东】",
+      "sourceBadgeVariant": "heading",
+      "title": "例12 无相同：属性（曲直） · 讲义印66/笔记P53",
+      "isRealQuestion": true,
+      "wrongNotebookEligible": false,
+      "questionId": 12,
+      "stem": "下列选项中最符合所给图形规律的是：",
+      "stemMedia": {
+        "src": "assets/3c3332ef7a408cc32921519b410fc85a146828c55f467e5bd9e61dd3e4a88c77.png",
+        "alt": "例12 无相同：属性（曲直） 题干图",
+        "maxWidth": "min(44rem, 100%)"
+      },
+      "options": [
+        {
+          "key": "A",
+          "text": [],
+          "media": {
+            "src": "assets/bc191bfef17f69427e0b87287cce5fe721b673533351b36d91f7967f624e23d0.png",
+            "alt": "例12 无相同：属性（曲直） 选项 A",
+            "maxWidth": "min(8.5rem, 100%)"
+          }
+        },
+        {
+          "key": "B",
+          "text": [],
+          "media": {
+            "src": "assets/8c39e3e9d9450190b8c2d6026f7fac456724f559e3894e40e507f27f71fd106f.png",
+            "alt": "例12 无相同：属性（曲直） 选项 B",
+            "maxWidth": "min(8.5rem, 100%)"
+          }
+        },
+        {
+          "key": "C",
+          "text": [],
+          "media": {
+            "src": "assets/5f9f51a274c432763a8a029a6f6a1de6c98ca11bf8cace31306fdc465adc2fb3.png",
+            "alt": "例12 无相同：属性（曲直） 选项 C",
+            "maxWidth": "min(8.5rem, 100%)"
+          }
+        },
+        {
+          "key": "D",
+          "text": [],
+          "media": {
+            "src": "assets/c3cb9889f36166581aed0207b2b13b613a0f6eb2fbcc4d2e839dfba6294e2d60.png",
+            "alt": "例12 无相同：属性（曲直） 选项 D",
+            "maxWidth": "min(8.5rem, 100%)"
+          }
+        }
+      ],
+      "answer": "C",
+      "analysis": [
+        [
+          {
+            "text": "【识别入口】",
+            "style": "strong"
+          },
+          {
+            "text": "九宫格由多个小元素组成，图与图之间没有相同元素→无相同看属性。"
+          }
+        ],
+        [
+          {
+            "text": "【规律】",
+            "style": "strong"
+          },
+          {
+            "text": "第一行都是"
+          },
+          {
+            "text": "纯直线",
+            "style": "highlight-yellow"
+          },
+          {
+            "text": "图形，第二行都是"
+          },
+          {
+            "text": "纯曲线",
+            "style": "highlight-yellow"
+          },
+          {
+            "text": "图形，第三行都是"
+          },
+          {
+            "text": "曲线+直线",
+            "style": "highlight-yellow"
+          },
+          {
+            "text": "图形；问号处应接曲线+直线。"
+          }
+        ],
+        [
+          {
+            "text": "【对照选项】",
+            "style": "strong"
+          },
+          {
+            "text": "C 含曲线+直线；A、B 纯直线，D 纯曲线。"
+          }
+        ],
+        [
+          {
+            "text": "【答案】",
+            "style": "strong"
+          },
+          {
+            "text": "选 "
+          },
+          {
+            "text": "C",
+            "style": "highlight-green"
+          },
+          {
+            "text": "。"
+          }
+        ]
+      ],
+      "answerVerified": true,
+      "answerSource": "answer-key",
+      "answerNote": "讲义参考答案 印104–105：第五节 数量规律 元素",
+      "showAnalysisToggle": true,
+      "defaultShowAnalysis": false
+    },
+    {
+      "id": "tuxing-c4-p8-q06",
+      "type": "example-reveal",
+      "source": "【22江苏】",
+      "sourceBadgeVariant": "heading",
+      "title": "例13 部分数 · 讲义印67/笔记P53",
+      "isRealQuestion": true,
+      "wrongNotebookEligible": false,
+      "questionId": 13,
+      "stem": "请从所给的四个选项中，选出最恰当的一项填入问号处，使之呈现一定的规律性。",
+      "stemMedia": {
+        "src": "assets/2241235e9cc537b99c6dea86e87798be4c01acc6e9fcfef2a2a0f820668cd8c0.png",
+        "alt": "例13 部分数 题干图",
+        "maxWidth": "min(44rem, 100%)"
+      },
+      "options": [
+        {
+          "key": "A",
+          "text": [],
+          "media": {
+            "src": "assets/7c8760a0af2bb30f6d42fb189b81a8f18da8782ccd4bc0fb0e9da812c0a8f68f.png",
+            "alt": "例13 部分数 选项 A",
+            "maxWidth": "min(8.5rem, 100%)"
+          }
+        },
+        {
+          "key": "B",
+          "text": [],
+          "media": {
+            "src": "assets/d9f0e0b6c6a724e4eb9e93179f09d38187a293636b2ea08f7ebc65477f3eafa8.png",
+            "alt": "例13 部分数 选项 B",
+            "maxWidth": "min(8.5rem, 100%)"
+          }
+        },
+        {
+          "key": "C",
+          "text": [],
+          "media": {
+            "src": "assets/f8868b80b269f03dac16629285f79d86b34fc02b181e7a4dd14558bbc20294f6.png",
+            "alt": "例13 部分数 选项 C",
+            "maxWidth": "min(8.5rem, 100%)"
+          }
+        },
+        {
+          "key": "D",
+          "text": [],
+          "media": {
+            "src": "assets/3eb4605730705acaf7799b87cb1bfd6acded7fa6ef606470a18801e78dc07a54.png",
+            "alt": "例13 部分数 选项 D",
+            "maxWidth": "min(8.5rem, 100%)"
+          }
+        }
+      ],
+      "answer": "B",
+      "analysis": [
+        [
+          {
+            "text": "【识别入口】",
+            "style": "strong"
+          },
+          {
+            "text": "图形是生活化符号，连在一起的部分算一部分→数部分数。"
+          }
+        ],
+        [
+          {
+            "text": "【规律】",
+            "style": "strong"
+          },
+          {
+            "text": "每幅都由"
+          },
+          {
+            "text": "2 个部分",
+            "style": "highlight-yellow"
+          },
+          {
+            "text": "组成，如信封、文件夹、相机等。"
+          }
+        ],
+        [
+          {
+            "text": "【对照选项】",
+            "style": "strong"
+          },
+          {
+            "text": "B 是 2 部分；A 1 部分、C 4 部分、D 多部分。"
+          }
+        ],
+        [
+          {
+            "text": "【答案】",
+            "style": "strong"
+          },
+          {
+            "text": "选 "
+          },
+          {
+            "text": "B",
+            "style": "highlight-green"
+          },
+          {
+            "text": "。"
+          }
+        ]
+      ],
+      "answerVerified": true,
+      "answerSource": "answer-key",
+      "answerNote": "讲义参考答案 印104–105：第五节 数量规律 元素",
+      "showAnalysisToggle": true,
+      "defaultShowAnalysis": false
+    },
+    {
+      "id": "tuxing-c4-p8-b11",
+      "type": "tip",
+      "variant": "summary",
+      "title": "本页总结",
+      "content": [
+        [
+          {
+            "text": "2 种元素先运算后换算；换算公式：图1+图3=2×图2。"
+          }
+        ],
+        [
+          {
+            "text": ">2 种元素找相同：自身看对角/相邻/内外，邻居看位置传递。"
+          }
+        ],
+        [
+          {
+            "text": "无相同转属性：对称、曲直、开闭；生活化图形数部分数。"
+          }
+        ]
+      ]
+    },
+    {
+      "id": "tuxing-c4-p8-b12",
+      "type": "cta-panel",
+      "title": "下一讲",
+      "content": [
+        [
+          {
+            "text": "元素收口。下一讲进入直角：直角三角形、十字架、矩形，注意白色框/黑色框。"
+          }
+        ]
+      ],
+      "actions": [
+        {
+          "label": "进入 4.9 直角",
+          "targetPageId": "tuxing-c4-p9"
+        }
+      ]
+    }
+  ]
+}

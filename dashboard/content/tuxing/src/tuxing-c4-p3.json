@@ -1,0 +1,1337 @@
+{
+  "id": "tuxing-c4-p3",
+  "nodeId": "tuxing-tuxing-c4-p3",
+  "title": "4.3 面的细化：所有面与最大面",
+  "subtitle": "第四讲 · 4.3 面细化（讲义印47–50；笔记P34–37）",
+  "accessLevel": "free",
+  "accessible": true,
+  "intro": [
+    [
+      {
+        "text": "本页把“面”拆成三条细化线：所有面、大小面、相同面；每条线再结合形状、属性、面积。"
+      }
+    ]
+  ],
+  "sectionNav": {
+    "title": "本页导航",
+    "items": [
+      {
+        "id": "tuxing-c4-p3-nav-1",
+        "label": "细化口诀",
+        "targetBlockId": "tuxing-c4-p3-b2"
+      },
+      {
+        "id": "tuxing-c4-p3-nav-2",
+        "label": "所有面",
+        "targetBlockId": "tuxing-c4-p3-b3"
+      },
+      {
+        "id": "tuxing-c4-p3-nav-3",
+        "label": "大小面",
+        "targetBlockId": "tuxing-c4-p3-b4"
+      },
+      {
+        "id": "tuxing-c4-p3-nav-4",
+        "label": "例4",
+        "targetBlockId": "tuxing-c4-p3-q01"
+      },
+      {
+        "id": "tuxing-c4-p3-nav-5",
+        "label": "例7",
+        "targetBlockId": "tuxing-c4-p3-q04"
+      },
+      {
+        "id": "tuxing-c4-p3-nav-6",
+        "label": "例12",
+        "targetBlockId": "tuxing-c4-p3-q09"
+      }
+    ]
+  },
+  "blocks": [
+    {
+      "id": "tuxing-c4-p3-b1",
+      "type": "section-heading",
+      "title": "一、面的细化：6+6",
+      "subtitle": "所有、大小、相同 + 形状、属性、面积"
+    },
+    {
+      "id": "tuxing-c4-p3-b2",
+      "type": "key-point",
+      "title": "面细化的口诀",
+      "revealVariant": "list",
+      "points": [
+        {
+          "content": [
+            {
+              "text": "6：",
+              "style": "strong"
+            },
+            {
+              "text": "所有面、大小面、相同面。"
+            }
+          ]
+        },
+        {
+          "content": [
+            {
+              "text": "+6：",
+              "style": "strong"
+            },
+            {
+              "text": "形状、属性（对称/曲直）、面积。"
+            }
+          ]
+        },
+        {
+          "content": [
+            {
+              "text": "所有面：",
+              "style": "strong"
+            },
+            {
+              "text": "分割后每个面的形状是否一样；是否都有三角形；是否只有 2 种面。"
+            }
+          ]
+        },
+        {
+          "content": [
+            {
+              "text": "大小面：",
+              "style": "strong"
+            },
+            {
+              "text": "明显最大/最小面；看形状、属性、面积。"
+            }
+          ]
+        },
+        {
+          "content": [
+            {
+              "text": "相同面：",
+              "style": "strong"
+            },
+            {
+              "text": "大小、形状都一样的面的个数/组数。"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tuxing-c4-p3-b3",
+      "type": "key-point",
+      "title": "所有面：三种问法",
+      "revealVariant": "list",
+      "points": [
+        {
+          "content": [
+            {
+              "text": "每个面形状一样：",
+              "style": "strong"
+            },
+            {
+              "text": "分割后所有面都是同一种形状（如全是四边形）。"
+            }
+          ]
+        },
+        {
+          "content": [
+            {
+              "text": "都有三角形：",
+              "style": "strong"
+            },
+            {
+              "text": "看三角形个数，注意从 0 开始。"
+            }
+          ]
+        },
+        {
+          "content": [
+            {
+              "text": "只有 2 种面：",
+              "style": "strong"
+            },
+            {
+              "text": "三角形与四边形运算：相减、倍数、相加。"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tuxing-c4-p3-b4",
+      "type": "key-point",
+      "title": "大小面：看什么",
+      "revealVariant": "list",
+      "points": [
+        {
+          "content": [
+            {
+              "text": "形状：",
+              "style": "strong"
+            },
+            {
+              "text": "最大/最小面是三角形、四边形还是其他。"
+            }
+          ]
+        },
+        {
+          "content": [
+            {
+              "text": "与外框关系：",
+              "style": "strong"
+            },
+            {
+              "text": "最大/最小面与外框形状相同，或成为下一幅外框（传递）。"
+            }
+          ]
+        },
+        {
+          "content": [
+            {
+              "text": "属性：",
+              "style": "strong"
+            },
+            {
+              "text": "最大/最小面的对称性、曲直性。"
+            }
+          ]
+        },
+        {
+          "content": [
+            {
+              "text": "面积：",
+              "style": "strong"
+            },
+            {
+              "text": "最大面是否占原图的一半。"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tuxing-c4-p3-b5",
+      "type": "table",
+      "title": "面的细化速查",
+      "columns": [
+        "细化方向",
+        "特征",
+        "做法"
+      ],
+      "rows": [
+        [
+          "所有面",
+          "每个面形状一样 / 都有三角形 / 只有 2 种面",
+          "看形状、数三角形、做运算"
+        ],
+        [
+          "大小面",
+          "明显大面/小面",
+          "看形状、属性、面积"
+        ],
+        [
+          "相同面",
+          "有明显一样的 face",
+          "数相同面的个数/组数"
+        ]
+      ],
+      "caption": "口诀：所有、大小、相同 + 形状、属性、面积。"
+    },
+    {
+      "id": "tuxing-c4-p3-b6",
+      "type": "section-heading",
+      "title": "二、所有面（例4–例6）"
+    },
+    {
+      "id": "tuxing-c4-p3-q01",
+      "type": "example-reveal",
+      "source": "【26浙江】",
+      "sourceBadgeVariant": "heading",
+      "title": "例4 所有面：每个面形状一样 · 讲义印46/笔记P34",
+      "isRealQuestion": true,
+      "wrongNotebookEligible": false,
+      "questionId": 4,
+      "stem": "从所给的四个选项中，选择最合适的一个填入问号处，使之呈现一定的规律性。",
+      "stemMedia": {
+        "src": "assets/4533b0e155967f1207526f8a3b1793abd846bac01fc171c0144da6f2a5f144a4.png",
+        "alt": "例4 所有面：每个面形状一样 题干图",
+        "maxWidth": "min(44rem, 100%)"
+      },
+      "options": [
+        {
+          "key": "A",
+          "text": [],
+          "media": {
+            "src": "assets/ac983cdf1748d1fcad8abf14e3cc45c6c79c8628942b796ea1e8bb3ddf946193.png",
+            "alt": "例4 所有面：每个面形状一样 选项 A",
+            "maxWidth": "min(8.5rem, 100%)"
+          }
+        },
+        {
+          "key": "B",
+          "text": [],
+          "media": {
+            "src": "assets/39b5f5ad12cc7dd89b4f6fe5795b3d186f7a607276c9121031b2718c09b22db6.png",
+            "alt": "例4 所有面：每个面形状一样 选项 B",
+            "maxWidth": "min(8.5rem, 100%)"
+          }
+        },
+        {
+          "key": "C",
+          "text": [],
+          "media": {
+            "src": "assets/02fc73d3fa5ba65bd011fd3acd07decf3b2b5c2c29c2a769718dfe97cc925de6.png",
+            "alt": "例4 所有面：每个面形状一样 选项 C",
+            "maxWidth": "min(8.5rem, 100%)"
+          }
+        },
+        {
+          "key": "D",
+          "text": [],
+          "media": {
+            "src": "assets/d1764c0ca4e7395f37e4951213a115c057128f7e47911cbf6e6a4f6e15b58f73.png",
+            "alt": "例4 所有面：每个面形状一样 选项 D",
+            "maxWidth": "min(8.5rem, 100%)"
+          }
+        }
+      ],
+      "answer": "C",
+      "analysis": [
+        [
+          {
+            "text": "【识别入口】",
+            "style": "strong"
+          },
+          {
+            "text": "每幅被分割成多个面，先看每个面的形状是否一致。"
+          }
+        ],
+        [
+          {
+            "text": "【规律】",
+            "style": "strong"
+          },
+          {
+            "text": "每幅的"
+          },
+          {
+            "text": "每一个面都是四边形",
+            "style": "highlight-yellow"
+          },
+          {
+            "text": "，没有三角形面。"
+          }
+        ],
+        [
+          {
+            "text": "【对照选项】",
+            "style": "strong"
+          },
+          {
+            "text": "C 的四个面全是四边形；A 有圆弧面，B 有三角形，D 有六边形。"
+          }
+        ],
+        [
+          {
+            "text": "【答案】",
+            "style": "strong"
+          },
+          {
+            "text": "选 "
+          },
+          {
+            "text": "C",
+            "style": "highlight-green"
+          },
+          {
+            "text": "。"
+          }
+        ]
+      ],
+      "answerVerified": true,
+      "answerSource": "answer-key",
+      "answerNote": "讲义参考答案 印104–105：第五节 数量规律 面",
+      "showAnalysisToggle": true,
+      "defaultShowAnalysis": false
+    },
+    {
+      "id": "tuxing-c4-p3-q02",
+      "type": "example-reveal",
+      "source": "【20联考事业】",
+      "sourceBadgeVariant": "heading",
+      "title": "例5 所有面：只有 2 种面（运算） · 讲义印47/笔记P34",
+      "isRealQuestion": true,
+      "wrongNotebookEligible": false,
+      "questionId": 5,
+      "stem": "把下面的六个图形分为两类，使每一类图形都有各自的共同特征或规律，分类正确的一项是：",
+      "stemMedia": {
+        "src": "assets/8d351471f2bf9b8f93100dfd3ba8827a9a8ce69c138d2329d24ae8a250f57178.png",
+        "alt": "例5 所有面：只有 2 种面（运算） 题干图",
+        "maxWidth": "min(44rem, 100%)"
+      },
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "①②④，③⑤⑥"
+            }
+          ]
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "①③⑤，②④⑥"
+            }
+          ]
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "①②⑥，③④⑤"
+            }
+          ]
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "①④⑥，②③⑤"
+            }
+          ]
+        }
+      ],
+      "answer": "A",
+      "analysis": [
+        [
+          {
+            "text": "【识别入口】",
+            "style": "strong"
+          },
+          {
+            "text": "六幅图都被分割，面数不相同，且都同时出现三角形和四边形→按 2 种面运算。"
+          }
+        ],
+        [
+          {
+            "text": "【规律】",
+            "style": "strong"
+          },
+          {
+            "text": "①T2/Q1、②T4/Q3、④T3/Q1，满足"
+          },
+          {
+            "text": "三角形−四边形=1",
+            "style": "highlight-yellow"
+          },
+          {
+            "text": "；③T2/Q4、⑤T2/Q3、⑥T2/Q3，满足"
+          },
+          {
+            "text": "四边形−三角形=1",
+            "style": "highlight-yellow"
+          },
+          {
+            "text": "。"
+          }
+        ],
+        [
+          {
+            "text": "【对照选项】",
+            "style": "strong"
+          },
+          {
+            "text": "A 分组①②④/③⑤⑥，正好对应两种差值。"
+          }
+        ],
+        [
+          {
+            "text": "【答案】",
+            "style": "strong"
+          },
+          {
+            "text": "选 "
+          },
+          {
+            "text": "A",
+            "style": "highlight-green"
+          },
+          {
+            "text": "。"
+          }
+        ]
+      ],
+      "answerVerified": true,
+      "answerSource": "answer-key",
+      "answerNote": "讲义参考答案 印104–105：第五节 数量规律 面",
+      "showAnalysisToggle": true,
+      "defaultShowAnalysis": false
+    },
+    {
+      "id": "tuxing-c4-p3-q03",
+      "type": "example-reveal",
+      "source": "【24广西】",
+      "sourceBadgeVariant": "heading",
+      "title": "例6 所有面：三角形 · 讲义印48/笔记P34",
+      "isRealQuestion": true,
+      "wrongNotebookEligible": false,
+      "questionId": 6,
+      "stem": "从所给的四个选项中，选择最合适的一个填入问号处，使之呈现一定的规律性。",
+      "stemMedia": {
+        "src": "assets/7f4392da838531abead92361eac52df8fe4bb83cf00bfa52337b571c262b3e74.png",
+        "alt": "例6 所有面：三角形 题干图",
+        "maxWidth": "min(44rem, 100%)"
+      },
+      "options": [
+        {
+          "key": "A",
+          "text": [],
+          "media": {
+            "src": "assets/af681263ab5ce168952ff7753dd3f50a0df74a64b1f6e8272f33ead0f8af1e2a.png",
+            "alt": "例6 所有面：三角形 选项 A",
+            "maxWidth": "min(8.5rem, 100%)"
+          }
+        },
+        {
+          "key": "B",
+          "text": [],
+          "media": {
+            "src": "assets/606971c77caf234c7d12c70bd0e6205ba13bf6d0529097ee9f3de0842c43c55f.png",
+            "alt": "例6 所有面：三角形 选项 B",
+            "maxWidth": "min(8.5rem, 100%)"
+          }
+        },
+        {
+          "key": "C",
+          "text": [],
+          "media": {
+            "src": "assets/b50ab149bb32c3a439de3d619c7363c8bf50a17f1d223ce53a14177b5e227eea.png",
+            "alt": "例6 所有面：三角形 选项 C",
+            "maxWidth": "min(8.5rem, 100%)"
+          }
+        },
+        {
+          "key": "D",
+          "text": [],
+          "media": {
+            "src": "assets/e801d2d22fed80088bd613dabea8cbea3a21adf63babbb8a84a6d64f36103382.png",
+            "alt": "例6 所有面：三角形 选项 D",
+            "maxWidth": "min(8.5rem, 100%)"
+          }
+        }
+      ],
+      "answer": "B",
+      "analysis": [
+        [
+          {
+            "text": "【识别入口】",
+            "style": "strong"
+          },
+          {
+            "text": "每幅都是正方形被线条分割，且都出现三角形；先数三角形个数。"
+          }
+        ],
+        [
+          {
+            "text": "【规律】",
+            "style": "strong"
+          },
+          {
+            "text": "三角形数量依次为"
+          },
+          {
+            "text": "0、1、2、3、4",
+            "style": "highlight-yellow"
+          },
+          {
+            "text": "，问号处应为"
+          },
+          {
+            "text": "5",
+            "style": "highlight-yellow"
+          },
+          {
+            "text": "个三角形。"
+          }
+        ],
+        [
+          {
+            "text": "【对照选项】",
+            "style": "strong"
+          },
+          {
+            "text": "B 有 5 个三角形；A 4、C 3、D 6。"
+          }
+        ],
+        [
+          {
+            "text": "【答案】",
+            "style": "strong"
+          },
+          {
+            "text": "选 "
+          },
+          {
+            "text": "B",
+            "style": "highlight-green"
+          },
+          {
+            "text": "。"
+          }
+        ]
+      ],
+      "answerVerified": true,
+      "answerSource": "answer-key",
+      "answerNote": "讲义参考答案 印104–105：第五节 数量规律 面",
+      "showAnalysisToggle": true,
+      "defaultShowAnalysis": false
+    },
+    {
+      "id": "tuxing-c4-p3-b10",
+      "type": "section-heading",
+      "title": "三、大小面（例7–例11）"
+    },
+    {
+      "id": "tuxing-c4-p3-q04",
+      "type": "example-reveal",
+      "source": "【22河南事业】",
+      "sourceBadgeVariant": "heading",
+      "title": "例7 最大面：形状（自身） · 讲义印48/笔记P35",
+      "isRealQuestion": true,
+      "wrongNotebookEligible": false,
+      "questionId": 7,
+      "stem": "从下面所给的四个选项中，选择最合适的一个填入问号处，使之呈现一定的规律性。",
+      "stemMedia": {
+        "src": "assets/ab45f3f3cd94dfee0fea1dc6e5ff2c116c9ecd41423e1c189a859b016bf32c86.png",
+        "alt": "例7 最大面：形状（自身） 题干图",
+        "maxWidth": "min(44rem, 100%)"
+      },
+      "options": [
+        {
+          "key": "A",
+          "text": [],
+          "media": {
+            "src": "assets/21e2df293d73a71aa8bb60d7adc5d5e453b803775acd572b7cfb8e239177a3c3.png",
+            "alt": "例7 最大面：形状（自身） 选项 A",
+            "maxWidth": "min(8.5rem, 100%)"
+          }
+        },
+        {
+          "key": "B",
+          "text": [],
+          "media": {
+            "src": "assets/10a9c93d6b1a4607e5da3d4b7fcd0d8bf319c2530f811176748cf881966db43f.png",
+            "alt": "例7 最大面：形状（自身） 选项 B",
+            "maxWidth": "min(8.5rem, 100%)"
+          }
+        },
+        {
+          "key": "C",
+          "text": [],
+          "media": {
+            "src": "assets/77a7d2b2048e748a1eb01b55c7305f4b2f0455528a2825177920d2accb37227b.png",
+            "alt": "例7 最大面：形状（自身） 选项 C",
+            "maxWidth": "min(8.5rem, 100%)"
+          }
+        },
+        {
+          "key": "D",
+          "text": [],
+          "media": {
+            "src": "assets/ffcff89bdeb2cc057e6ae166eacfbfcf154640dff7436fb5048c1c4d3f36ec9f.png",
+            "alt": "例7 最大面：形状（自身） 选项 D",
+            "maxWidth": "min(8.5rem, 100%)"
+          }
+        }
+      ],
+      "answer": "B",
+      "analysis": [
+        [
+          {
+            "text": "【识别入口】",
+            "style": "strong"
+          },
+          {
+            "text": "每幅都有明显的一大一小面，先找最大面，再看最大面的形状。"
+          }
+        ],
+        [
+          {
+            "text": "【规律】",
+            "style": "strong"
+          },
+          {
+            "text": "每幅的"
+          },
+          {
+            "text": "最大面都是三角形",
+            "style": "highlight-yellow"
+          },
+          {
+            "text": "。"
+          }
+        ],
+        [
+          {
+            "text": "【对照选项】",
+            "style": "strong"
+          },
+          {
+            "text": "B 的最大面是三角形；A 最大面是五边形，C 最大面是四边形，D 最大面是四边形。"
+          }
+        ],
+        [
+          {
+            "text": "【答案】",
+            "style": "strong"
+          },
+          {
+            "text": "选 "
+          },
+          {
+            "text": "B",
+            "style": "highlight-green"
+          },
+          {
+            "text": "。"
+          }
+        ]
+      ],
+      "answerVerified": true,
+      "answerSource": "answer-key",
+      "answerNote": "讲义参考答案 印104–105：第五节 数量规律 面",
+      "showAnalysisToggle": true,
+      "defaultShowAnalysis": false
+    },
+    {
+      "id": "tuxing-c4-p3-q05",
+      "type": "example-reveal",
+      "source": "【23联考】",
+      "sourceBadgeVariant": "heading",
+      "title": "例8 最大面：形状（与外框） · 讲义印48/笔记P35",
+      "isRealQuestion": true,
+      "wrongNotebookEligible": false,
+      "questionId": 8,
+      "stem": "从所给的四个选项中，选择最合适的一个填入问号处，使之呈现一定的规律性。",
+      "stemMedia": {
+        "src": "assets/7cb0fefb36ab55e5fdc2e69d8eb60d7e5446214812935a928d7deacb09a5d63a.png",
+        "alt": "例8 最大面：形状（与外框） 题干图",
+        "maxWidth": "min(44rem, 100%)"
+      },
+      "options": [
+        {
+          "key": "A",
+          "text": [],
+          "media": {
+            "src": "assets/d155f32555ac1a6ef0af6d4e8ba51b718cfed677701c109510f3292d10ab8a26.png",
+            "alt": "例8 最大面：形状（与外框） 选项 A",
+            "maxWidth": "min(8.5rem, 100%)"
+          }
+        },
+        {
+          "key": "B",
+          "text": [],
+          "media": {
+            "src": "assets/477f45afe0c770b2ba909913d5f61a9e943ad05f532a27459c58ab49dc06e489.png",
+            "alt": "例8 最大面：形状（与外框） 选项 B",
+            "maxWidth": "min(8.5rem, 100%)"
+          }
+        },
+        {
+          "key": "C",
+          "text": [],
+          "media": {
+            "src": "assets/211d953d92dbdfb8d569dee1ffc5dcfc7fe34f0d5014adec3818776149d58b60.png",
+            "alt": "例8 最大面：形状（与外框） 选项 C",
+            "maxWidth": "min(8.5rem, 100%)"
+          }
+        },
+        {
+          "key": "D",
+          "text": [],
+          "media": {
+            "src": "assets/e20eca05226a9ee8bbad66105b8769db266f0cd30b427cc0b83f33dd4791c01b.png",
+            "alt": "例8 最大面：形状（与外框） 选项 D",
+            "maxWidth": "min(8.5rem, 100%)"
+          }
+        }
+      ],
+      "answer": "C",
+      "analysis": [
+        [
+          {
+            "text": "【识别入口】",
+            "style": "strong"
+          },
+          {
+            "text": "每幅都有明显最大面，且外框也是规则图形；比较最大面与外框。"
+          }
+        ],
+        [
+          {
+            "text": "【规律】",
+            "style": "strong"
+          },
+          {
+            "text": "最大面的形状与"
+          },
+          {
+            "text": "外框形状相同",
+            "style": "highlight-yellow"
+          },
+          {
+            "text": "：外框是三角形，最大面也是三角形。"
+          }
+        ],
+        [
+          {
+            "text": "【对照选项】",
+            "style": "strong"
+          },
+          {
+            "text": "C 的最大面为三角形，与外框一致；A、B、D 的最大面形状与外框不同。"
+          }
+        ],
+        [
+          {
+            "text": "【答案】",
+            "style": "strong"
+          },
+          {
+            "text": "选 "
+          },
+          {
+            "text": "C",
+            "style": "highlight-green"
+          },
+          {
+            "text": "。"
+          }
+        ]
+      ],
+      "answerVerified": true,
+      "answerSource": "answer-key",
+      "answerNote": "讲义参考答案 印104–105：第五节 数量规律 面",
+      "showAnalysisToggle": true,
+      "defaultShowAnalysis": false
+    },
+    {
+      "id": "tuxing-c4-p3-q06",
+      "type": "example-reveal",
+      "source": "【24联考事业】",
+      "sourceBadgeVariant": "heading",
+      "title": "例9 大小面：外框传递 · 讲义印49/笔记P35",
+      "isRealQuestion": true,
+      "wrongNotebookEligible": false,
+      "questionId": 9,
+      "stem": "从所给的四个选项中，选择最合适的一个填入问号处，使之呈现一定的规律性。",
+      "stemMedia": {
+        "src": "assets/e6321458c9877a2f85929a2be46cbf437e2148fcc6616ff16c311d0af4d99448.png",
+        "alt": "例9 大小面：外框传递 题干图",
+        "maxWidth": "min(44rem, 100%)"
+      },
+      "options": [
+        {
+          "key": "A",
+          "text": [],
+          "media": {
+            "src": "assets/ecc9956465b223ca3dc0d313176018971c2488fd79ff6f4dec29acbc0023d2b8.png",
+            "alt": "例9 大小面：外框传递 选项 A",
+            "maxWidth": "min(8.5rem, 100%)"
+          }
+        },
+        {
+          "key": "B",
+          "text": [],
+          "media": {
+            "src": "assets/206db6bb4ee14fee9fe4b420c054b4f5966d09cb0defaab6a09be09819d94392.png",
+            "alt": "例9 大小面：外框传递 选项 B",
+            "maxWidth": "min(8.5rem, 100%)"
+          }
+        },
+        {
+          "key": "C",
+          "text": [],
+          "media": {
+            "src": "assets/1f1b52ab605e114de0f0fc86457aa70e4e085e8f2298248259864ab28aab60d8.png",
+            "alt": "例9 大小面：外框传递 选项 C",
+            "maxWidth": "min(8.5rem, 100%)"
+          }
+        },
+        {
+          "key": "D",
+          "text": [],
+          "media": {
+            "src": "assets/1e7d35981ac8ddf24e65bd1e805ae4ed08d45c88e3ae46c3103cce3635224ed9.png",
+            "alt": "例9 大小面：外框传递 选项 D",
+            "maxWidth": "min(8.5rem, 100%)"
+          }
+        }
+      ],
+      "answer": "C",
+      "analysis": [
+        [
+          {
+            "text": "【识别入口】",
+            "style": "strong"
+          },
+          {
+            "text": "每幅都有“最小面”，且最小面形状与下一幅的外框相同→看传递。"
+          }
+        ],
+        [
+          {
+            "text": "【规律】",
+            "style": "strong"
+          },
+          {
+            "text": "图1最小面是三角形→图2外框三角形；图2最小面是四边形→图3外框四边形；图3最小面是三角形→图4外框三角形；图4最小面是四边形→图5外框四边形；图5最小面是平行四边形→问号处外框应为"
+          },
+          {
+            "text": "平行四边形",
+            "style": "highlight-yellow"
+          },
+          {
+            "text": "。"
+          }
+        ],
+        [
+          {
+            "text": "【对照选项】",
+            "style": "strong"
+          },
+          {
+            "text": "C 的外框是平行四边形；A、B、D 外框形状不符。"
+          }
+        ],
+        [
+          {
+            "text": "【答案】",
+            "style": "strong"
+          },
+          {
+            "text": "选 "
+          },
+          {
+            "text": "C",
+            "style": "highlight-green"
+          },
+          {
+            "text": "。"
+          }
+        ]
+      ],
+      "answerVerified": true,
+      "answerSource": "answer-key",
+      "answerNote": "讲义参考答案 印104–105：第五节 数量规律 面",
+      "showAnalysisToggle": true,
+      "defaultShowAnalysis": false
+    },
+    {
+      "id": "tuxing-c4-p3-q07",
+      "type": "example-reveal",
+      "source": "【26联考】",
+      "sourceBadgeVariant": "heading",
+      "title": "例10 大小面：对称性 · 讲义印49/笔记P36",
+      "isRealQuestion": true,
+      "wrongNotebookEligible": false,
+      "questionId": 10,
+      "stem": "从所给的四个选项中，选择最合适的一个填入问号处，使之呈现一定的规律性。",
+      "stemMedia": {
+        "src": "assets/ebb8fd9a31dfe3fe8f3e2fa7d3c266c76b26183b0ddc5ddff4eb0ccc3501a354.png",
+        "alt": "例10 大小面：对称性 题干图",
+        "maxWidth": "min(44rem, 100%)"
+      },
+      "options": [
+        {
+          "key": "A",
+          "text": [],
+          "media": {
+            "src": "assets/4e32c2114f83aca2a877c41c0acf93cb2c5eb105fb77f2ba52069a3c76965545.png",
+            "alt": "例10 大小面：对称性 选项 A",
+            "maxWidth": "min(8.5rem, 100%)"
+          }
+        },
+        {
+          "key": "B",
+          "text": [],
+          "media": {
+            "src": "assets/336c976db44d25a3dd3013e7b52d78e8027a0dae4227e9c51b143889ce656d00.png",
+            "alt": "例10 大小面：对称性 选项 B",
+            "maxWidth": "min(8.5rem, 100%)"
+          }
+        },
+        {
+          "key": "C",
+          "text": [],
+          "media": {
+            "src": "assets/cfad9da5d8b164b2338c4e1619d2b0ba1722d2894208160d6fea9bc6282c98a2.png",
+            "alt": "例10 大小面：对称性 选项 C",
+            "maxWidth": "min(8.5rem, 100%)"
+          }
+        },
+        {
+          "key": "D",
+          "text": [],
+          "media": {
+            "src": "assets/1e6af87251a2e899a44901b5936804eb93ee48cfd1da22e37c7c6ff9ab036264.png",
+            "alt": "例10 大小面：对称性 选项 D",
+            "maxWidth": "min(8.5rem, 100%)"
+          }
+        }
+      ],
+      "answer": "C",
+      "analysis": [
+        [
+          {
+            "text": "【识别入口】",
+            "style": "strong"
+          },
+          {
+            "text": "每幅都有明显的大、中、小三个面，先按大小定位，再看对称性。"
+          }
+        ],
+        [
+          {
+            "text": "【规律】",
+            "style": "strong"
+          },
+          {
+            "text": "每组三幅分别让"
+          },
+          {
+            "text": "大面",
+            "style": "highlight-yellow"
+          },
+          {
+            "text": "、"
+          },
+          {
+            "text": "中面",
+            "style": "highlight-yellow"
+          },
+          {
+            "text": "、"
+          },
+          {
+            "text": "小面",
+            "style": "highlight-yellow"
+          },
+          {
+            "text": "轴对称：第一组图1大面、图3小面，所以图2中面；第二组同理，问号处应让中面轴对称。"
+          }
+        ],
+        [
+          {
+            "text": "【对照选项】",
+            "style": "strong"
+          },
+          {
+            "text": "C 的中面是轴对称图形；A、B、D 的中面不对称。"
+          }
+        ],
+        [
+          {
+            "text": "【答案】",
+            "style": "strong"
+          },
+          {
+            "text": "选 "
+          },
+          {
+            "text": "C",
+            "style": "highlight-green"
+          },
+          {
+            "text": "。"
+          }
+        ]
+      ],
+      "answerVerified": true,
+      "answerSource": "answer-key",
+      "answerNote": "讲义参考答案 印104–105：第五节 数量规律 面",
+      "showAnalysisToggle": true,
+      "defaultShowAnalysis": false
+    },
+    {
+      "id": "tuxing-c4-p3-q08",
+      "type": "example-reveal",
+      "source": "【25深圳事业】",
+      "sourceBadgeVariant": "heading",
+      "title": "例11 最大面：曲直性 · 讲义印49/笔记P36",
+      "isRealQuestion": true,
+      "wrongNotebookEligible": false,
+      "questionId": 11,
+      "stem": "从所给的四个选项中，选择最合适的一个填入问号处，使之呈现一定的规律性。",
+      "stemMedia": {
+        "src": "assets/6b6b4709e5714ff7a81bd36a7c500b261e804a0e90be465647cbe8185d9aa922.png",
+        "alt": "例11 最大面：曲直性 题干图",
+        "maxWidth": "min(44rem, 100%)"
+      },
+      "options": [
+        {
+          "key": "A",
+          "text": [],
+          "media": {
+            "src": "assets/a917a2da1ce9bf8edcc732d3b6423c57f2b3cb66a17659bc06717a506d6bf604.png",
+            "alt": "例11 最大面：曲直性 选项 A",
+            "maxWidth": "min(8.5rem, 100%)"
+          }
+        },
+        {
+          "key": "B",
+          "text": [],
+          "media": {
+            "src": "assets/81c70812b06f12abfb0d22fbc23b68712979a24299001d9d6ddcd133c5692f89.png",
+            "alt": "例11 最大面：曲直性 选项 B",
+            "maxWidth": "min(8.5rem, 100%)"
+          }
+        },
+        {
+          "key": "C",
+          "text": [],
+          "media": {
+            "src": "assets/4c9ee1e5b7b414637c63d39fb90a24cd3434d21d50950c967adff3ccb239a5a2.png",
+            "alt": "例11 最大面：曲直性 选项 C",
+            "maxWidth": "min(8.5rem, 100%)"
+          }
+        },
+        {
+          "key": "D",
+          "text": [],
+          "media": {
+            "src": "assets/6094e0de2f4515aa1ee3a796aa7396002877034d063bf52aa6224b29ce52fa64.png",
+            "alt": "例11 最大面：曲直性 选项 D",
+            "maxWidth": "min(8.5rem, 100%)"
+          }
+        }
+      ],
+      "answer": "A",
+      "analysis": [
+        [
+          {
+            "text": "【识别入口】",
+            "style": "strong"
+          },
+          {
+            "text": "每幅都含曲线，且有一个明显最大面；看最大面的曲直属性。"
+          }
+        ],
+        [
+          {
+            "text": "【规律】",
+            "style": "strong"
+          },
+          {
+            "text": "每幅的"
+          },
+          {
+            "text": "最大面都是曲线+直线",
+            "style": "highlight-yellow"
+          },
+          {
+            "text": "组合，没有纯曲线或纯直线最大面。"
+          }
+        ],
+        [
+          {
+            "text": "【对照选项】",
+            "style": "strong"
+          },
+          {
+            "text": "A 的最大面由曲线+直线构成；B、C、D 的最大面为纯曲线或纯圆。"
+          }
+        ],
+        [
+          {
+            "text": "【答案】",
+            "style": "strong"
+          },
+          {
+            "text": "选 "
+          },
+          {
+            "text": "A",
+            "style": "highlight-green"
+          },
+          {
+            "text": "。"
+          }
+        ]
+      ],
+      "answerVerified": true,
+      "answerSource": "answer-key",
+      "answerNote": "讲义参考答案 印104–105：第五节 数量规律 面",
+      "showAnalysisToggle": true,
+      "defaultShowAnalysis": false
+    },
+    {
+      "id": "tuxing-c4-p3-b16",
+      "type": "section-heading",
+      "title": "四、相同面（例12）"
+    },
+    {
+      "id": "tuxing-c4-p3-q09",
+      "type": "example-reveal",
+      "source": "【25联考事业】",
+      "sourceBadgeVariant": "heading",
+      "title": "例12 相同面 · 讲义印50/笔记P37",
+      "isRealQuestion": true,
+      "wrongNotebookEligible": false,
+      "questionId": 12,
+      "stem": "从所给的四个选项中，选择最合适的一个填入问号处，使之呈现一定的规律性。",
+      "stemMedia": {
+        "src": "assets/16033bf279705d3a16e80908d3e979e68dd264d0c6cd3f9f2822c408bcfdf292.png",
+        "alt": "例12 相同面 题干图",
+        "maxWidth": "min(44rem, 100%)"
+      },
+      "options": [
+        {
+          "key": "A",
+          "text": [],
+          "media": {
+            "src": "assets/e9e08ab53b5b33d09caa87612d0a7cdb2163160216e1d27202ecbca81b9b922d.png",
+            "alt": "例12 相同面 选项 A",
+            "maxWidth": "min(8.5rem, 100%)"
+          }
+        },
+        {
+          "key": "B",
+          "text": [],
+          "media": {
+            "src": "assets/08474ecd06022975166fc4d6bfd8fc83b93707e3a0969aacc870568a2b01053e.png",
+            "alt": "例12 相同面 选项 B",
+            "maxWidth": "min(8.5rem, 100%)"
+          }
+        },
+        {
+          "key": "C",
+          "text": [],
+          "media": {
+            "src": "assets/245e9bd3399127a06124f63f0dccae0552f85c1831c8ed96827391dbedc94c3e.png",
+            "alt": "例12 相同面 选项 C",
+            "maxWidth": "min(8.5rem, 100%)"
+          }
+        },
+        {
+          "key": "D",
+          "text": [],
+          "media": {
+            "src": "assets/1264c1a304ae30b0412e0d2ff39c7a021b7293461ae05592993244df0d3bfdf3.png",
+            "alt": "例12 相同面 选项 D",
+            "maxWidth": "min(8.5rem, 100%)"
+          }
+        }
+      ],
+      "answer": "A",
+      "analysis": [
+        [
+          {
+            "text": "【识别入口】",
+            "style": "strong"
+          },
+          {
+            "text": "两组图，第一组 4 个面、第二组 5 个面，数量不足以分组→看“相同面”。"
+          }
+        ],
+        [
+          {
+            "text": "【规律】",
+            "style": "strong"
+          },
+          {
+            "text": "第一组每幅有"
+          },
+          {
+            "text": "2 个相同面",
+            "style": "highlight-yellow"
+          },
+          {
+            "text": "，第二组每幅有"
+          },
+          {
+            "text": "3 个相同面",
+            "style": "highlight-yellow"
+          },
+          {
+            "text": "。"
+          }
+        ],
+        [
+          {
+            "text": "【对照选项】",
+            "style": "strong"
+          },
+          {
+            "text": "A 有 3 个相同面，符合第二组；B、C、D 的相同面数量不符。"
+          }
+        ],
+        [
+          {
+            "text": "【答案】",
+            "style": "strong"
+          },
+          {
+            "text": "选 "
+          },
+          {
+            "text": "A",
+            "style": "highlight-green"
+          },
+          {
+            "text": "。"
+          }
+        ]
+      ],
+      "answerVerified": true,
+      "answerSource": "answer-key",
+      "answerNote": "讲义参考答案 印104–105：第五节 数量规律 面",
+      "showAnalysisToggle": true,
+      "defaultShowAnalysis": false
+    },
+    {
+      "id": "tuxing-c4-p3-b18",
+      "type": "tip",
+      "variant": "summary",
+      "title": "本页总结",
+      "content": [
+        [
+          {
+            "text": "面细化口诀：所有、大小、相同 + 形状、属性、面积。"
+          }
+        ],
+        [
+          {
+            "text": "所有面先看“形状是否一样”，再看“都有三角形”，最后看“只有 2 种面”的运算。"
+          }
+        ],
+        [
+          {
+            "text": "大小面看形状、与外框关系、属性、面积；相同面看个数/组数。"
+          }
+        ]
+      ]
+    },
+    {
+      "id": "tuxing-c4-p3-b19",
+      "type": "cta-panel",
+      "title": "下一讲",
+      "content": [
+        [
+          {
+            "text": "面收口。下一讲进入笔画：先认日/田/五角星/圆相交，再去外框、数奇点。"
+          }
+        ]
+      ],
+      "actions": [
+        {
+          "label": "进入 4.4 笔画",
+          "targetPageId": "tuxing-c4-p4"
+        }
+      ]
+    }
+  ]
+}

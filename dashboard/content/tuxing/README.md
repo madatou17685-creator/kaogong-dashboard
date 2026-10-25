@@ -124,6 +124,36 @@ npm run tutorial:build:tuxing -- --all
 npm run tutorial:verify -- --tutorial tuxing
 ```
 
+## 教程内容状态（M14.3）
+
+- 已导入 **25/36 页 / 94 题**：第一讲 8 页/17 题、第二讲 5 页/19 题、
+  第三讲 `c3-p1`～`c3-p3` 3 页/16 题、第四讲 `c4-p1`～`c4-p9` 9 页/42 题。
+  第五～七讲仍为未导入，`tutorial:verify` 保留 **25/36 partial warning**（允许）。
+- 结构：**284 块 / 94 例题 / 21 表格 / 0 未知块 / 0 缺失资源**；
+  图片引用 **413 处**（412 个唯一文件）。
+- 选项口径：本卡 58 题中 **42 道图片选项 + 16 道文字选项**；文字选项直接用
+  inventory `options[].text`，没有硬造选项图。
+- 答案口径：58 题全部 `answer-key`（印104–105）；无新增题目、无改答案；
+  第161题仍只在 `c2-p4`，本卡未重复收录。
+- 章末导图：`c3-p3` 用讲义印42（属性规律导图）；`c4-p9` 用笔记P121（数量规律 3+3 导图）。
+  `c2-p4` 的印24 已改名为**黑白运算方法图**（fix commit），不再冒充章末思维导图。
+- 验收：`tutorial:build:tuxing --all` **25/36 页 / 94 题**；
+  `tutorial:verify --tutorial tuxing` **17/17**（partial warning）；
+  12 页全部 **200**、227 张引用图全部 **200**；`c3-p2`/`c4-p3` 在 390/768/1440
+  均无横向溢出；`npm test` 162/162；`typecheck`/`build` 通过；
+  `npm run verify` **194/195**，仅 RPT-07 基线漂移；抽 12 题对照答案页全部一致。
+- 偏差：① 印47 例5、印65 例8/9 三题裁图先放大核对，stem/文字选项完整，未改
+  `crop-overrides.json`；② 本卡相关的 5 道 layout-row 例外
+  （p045-q03、p049-q01/q03、p059-q01、p065-q03）逐题看原页，未发现坏图；
+  文字选项按 inventory `options[].text` 直接使用；③ 长页图片在 390 宽度下因
+  `max-width:44rem` 溢出，作者稿改为 `min(44rem, 100%)` / `min(8.5rem, 100%)`，
+  仅影响本卡新页，未改 M14.1 UI。
+
+```bash
+npm run tutorial:build:tuxing -- --all
+npm run tutorial:verify -- --tutorial tuxing
+```
+
 ## 小样本状态（2026-10-25，已归档）
 
 - 已跑：印 5（2 题）、23（1 题，上下文）、24（1 题，跨页）、25（2 题，含第 161 题）、

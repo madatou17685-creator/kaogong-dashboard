@@ -1,0 +1,266 @@
+{
+  "id": "tuxing-c3-p1",
+  "nodeId": "tuxing-tuxing-c3-p1",
+  "title": "3.1 无相同图案：属性优先与上一讲答疑",
+  "subtitle": "第三讲 · 3.1 属性优先（讲义印33；笔记P22/P30）",
+  "accessLevel": "free",
+  "accessible": true,
+  "intro": [
+    [
+      {
+        "text": "本页建立“没有一样图案”时的第一反应：先属性、后数量。属性三兄弟是对称、曲直、开闭，其中对称优先级最高。"
+      }
+    ]
+  ],
+  "sectionNav": {
+    "title": "本页导航",
+    "items": [
+      {
+        "id": "tuxing-c3-p1-nav-1",
+        "label": "属性信号",
+        "targetBlockId": "tuxing-c3-p1-b2"
+      },
+      {
+        "id": "tuxing-c3-p1-nav-2",
+        "label": "属性三兄弟",
+        "targetBlockId": "tuxing-c3-p1-b3"
+      },
+      {
+        "id": "tuxing-c3-p1-nav-3",
+        "label": "判定表",
+        "targetBlockId": "tuxing-c3-p1-b4"
+      },
+      {
+        "id": "tuxing-c3-p1-nav-4",
+        "label": "判定顺序",
+        "targetBlockId": "tuxing-c3-p1-b5"
+      },
+      {
+        "id": "tuxing-c3-p1-nav-5",
+        "label": "本页总结",
+        "targetBlockId": "tuxing-c3-p1-b7"
+      }
+    ]
+  },
+  "blocks": [
+    {
+      "id": "tuxing-c3-p1-b1",
+      "type": "section-heading",
+      "title": "一、没有一样图案，先走属性",
+      "subtitle": "每幅图案不同 → 属性 → 数量 → 图形关系"
+    },
+    {
+      "id": "tuxing-c3-p1-b2",
+      "type": "key-point",
+      "title": "属性规律的识别信号",
+      "revealVariant": "list",
+      "points": [
+        {
+          "content": [
+            {
+              "text": "① 每幅图案不同：",
+              "style": "strong"
+            },
+            {
+              "text": "题干没有相同图案，也找不到明显的平移/加减同异。"
+            }
+          ]
+        },
+        {
+          "content": [
+            {
+              "text": "② 图形很“规则”：",
+              "style": "strong"
+            },
+            {
+              "text": "出现等腰、等边、圆、正多边形、对称外框。"
+            }
+          ]
+        },
+        {
+          "content": [
+            {
+              "text": "③ 图形很“生活化”：",
+              "style": "strong"
+            },
+            {
+              "text": "出现云朵、箭头、齿轮、笑脸等生活符号。"
+            }
+          ]
+        },
+        {
+          "content": [
+            {
+              "text": "④ 图形有“缺口”：",
+              "style": "strong"
+            },
+            {
+              "text": "封闭面不完整，或出现明显开口。"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tuxing-c3-p1-b3",
+      "type": "key-point",
+      "title": "属性三兄弟：对称、曲直、开闭",
+      "revealVariant": "list",
+      "points": [
+        {
+          "content": [
+            {
+              "text": "对称性：",
+              "style": "strong"
+            },
+            {
+              "text": "先识别轴对称/中心对称，再细化方向、数量、与原图的关系。"
+            }
+          ]
+        },
+        {
+          "content": [
+            {
+              "text": "曲直性：",
+              "style": "strong"
+            },
+            {
+              "text": "看全直线、全曲线，还是曲线+直线；出现 1/2、2/3 曲线时优先。"
+            }
+          ]
+        },
+        {
+          "content": [
+            {
+              "text": "开闭性：",
+              "style": "strong"
+            },
+            {
+              "text": "看全开放、全封闭、半开半闭；生活化图形优先开闭。"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tuxing-c3-p1-b4",
+      "type": "table",
+      "title": "属性规律判定表",
+      "columns": [
+        "信号",
+        "优先属性",
+        "下一步"
+      ],
+      "rows": [
+        [
+          "图形“规则”“美观”",
+          "对称性",
+          "识别 → 方向 → 数量 → 与原图关系"
+        ],
+        [
+          "出现曲线（1/2、2/3）",
+          "曲直性",
+          "全直线 / 全曲线 / 曲线+直线"
+        ],
+        [
+          "生活化图形、明显缺口",
+          "开闭性",
+          "全开 / 全闭 / 半开半闭"
+        ],
+        [
+          "以上都不明显",
+          "数量",
+          "面 → 笔画 → 点 → 线 → 元素 → 直角"
+        ]
+      ],
+      "caption": "属性是“没有一样图案”时的第一优先级；对称又是属性里的第一优先级。"
+    },
+    {
+      "id": "tuxing-c3-p1-b5",
+      "type": "flow",
+      "title": "无相同图案的判定顺序",
+      "steps": [
+        {
+          "title": "先看有没有一样图案",
+          "description": "有 → 位置/样式/标记；没有 → 属性。"
+        },
+        {
+          "title": "属性先看对称",
+          "description": "规则、美观、等腰元素优先。"
+        },
+        {
+          "title": "再看曲直/开闭",
+          "description": "出现曲线看曲直，生活化/缺口看开闭。"
+        },
+        {
+          "title": "最后才数数量",
+          "description": "属性无答案，再进入面、笔画、点、线、元素、直角。"
+        }
+      ]
+    },
+    {
+      "id": "tuxing-c3-p1-b6",
+      "type": "callout",
+      "variant": "note",
+      "title": "上一讲答疑：什么时候考虑属性",
+      "content": [
+        [
+          {
+            "text": "位置和样式都要求“有一样的图案”；如果题干每幅图案都不同，先不要硬套平移/加减同异。"
+          }
+        ],
+        [
+          {
+            "text": "属性规律的特征是“图形不同但气质相似”：都很规则，或都生活化，或都带缺口。"
+          }
+        ],
+        [
+          {
+            "text": "属性没有唯一答案时，才进入数量；不要一上来就数面。"
+          }
+        ]
+      ]
+    },
+    {
+      "id": "tuxing-c3-p1-b7",
+      "type": "tip",
+      "variant": "summary",
+      "title": "本页总结",
+      "content": [
+        [
+          {
+            "text": "没有一样图案 → 先属性，后数量。"
+          }
+        ],
+        [
+          {
+            "text": "对称是属性里的第一优先级；规则、美观、等腰元素都是信号。"
+          }
+        ],
+        [
+          {
+            "text": "出现曲线看曲直，生活化/缺口看开闭；都不明显再数数量。"
+          }
+        ]
+      ]
+    },
+    {
+      "id": "tuxing-c3-p1-b8",
+      "type": "cta-panel",
+      "title": "下一讲",
+      "content": [
+        [
+          {
+            "text": "下一讲专攻对称性：先识别轴对称/中心对称，再细化方向、数量、与原图线面点的关系。"
+          }
+        ]
+      ],
+      "actions": [
+        {
+          "label": "进入 3.2 对称性",
+          "targetPageId": "tuxing-c3-p2"
+        }
+      ]
+    }
+  ]
+}

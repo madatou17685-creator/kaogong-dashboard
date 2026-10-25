@@ -1,0 +1,847 @@
+{
+  "id": "tuxing-c4-p6",
+  "nodeId": "tuxing-tuxing-c4-p6",
+  "title": "4.6 线：曲线/直线、横竖线与平行线",
+  "subtitle": "第四讲 · 4.6 线（讲义印58–61；笔记P45–47）",
+  "accessLevel": "free",
+  "accessible": true,
+  "intro": [
+    [
+      {
+        "text": "本页处理线的数量与运算：曲线/直线、横线/竖线、黑白框/大小框，以及平行线组数。"
+      }
+    ]
+  ],
+  "sectionNav": {
+    "title": "本页导航",
+    "items": [
+      {
+        "id": "tuxing-c4-p6-nav-1",
+        "label": "线的数量",
+        "targetBlockId": "tuxing-c4-p6-b2"
+      },
+      {
+        "id": "tuxing-c4-p6-nav-2",
+        "label": "线的运算",
+        "targetBlockId": "tuxing-c4-p6-b3"
+      },
+      {
+        "id": "tuxing-c4-p6-nav-3",
+        "label": "速查",
+        "targetBlockId": "tuxing-c4-p6-b4"
+      },
+      {
+        "id": "tuxing-c4-p6-nav-4",
+        "label": "例1",
+        "targetBlockId": "tuxing-c4-p6-q01"
+      },
+      {
+        "id": "tuxing-c4-p6-nav-5",
+        "label": "例5",
+        "targetBlockId": "tuxing-c4-p6-q05"
+      },
+      {
+        "id": "tuxing-c4-p6-nav-6",
+        "label": "本页总结",
+        "targetBlockId": "tuxing-c4-p6-b10"
+      }
+    ]
+  },
+  "blocks": [
+    {
+      "id": "tuxing-c4-p6-b1",
+      "type": "section-heading",
+      "title": "一、线：先分清曲线/直线",
+      "subtitle": "单一线条、都有曲线、多边形"
+    },
+    {
+      "id": "tuxing-c4-p6-b2",
+      "type": "key-point",
+      "title": "线的数量",
+      "revealVariant": "list",
+      "points": [
+        {
+          "content": [
+            {
+              "text": "直线：",
+              "style": "strong"
+            },
+            {
+              "text": "由无数点构成、向两端无限延长；看方向是否变化。"
+            }
+          ]
+        },
+        {
+          "content": [
+            {
+              "text": "曲线：",
+              "style": "strong"
+            },
+            {
+              "text": "动点运动时方向连续变化所成的线。"
+            }
+          ]
+        },
+        {
+          "content": [
+            {
+              "text": "数线：",
+              "style": "strong"
+            },
+            {
+              "text": "看有没有明显拐点；方向变化才算新线。"
+            }
+          ]
+        },
+        {
+          "content": [
+            {
+              "text": "多边形：",
+              "style": "strong"
+            },
+            {
+              "text": "按边数数线；内外框分开数。"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tuxing-c4-p6-b3",
+      "type": "key-point",
+      "title": "线的运算",
+      "revealVariant": "list",
+      "points": [
+        {
+          "content": [
+            {
+              "text": "曲线/直线：",
+              "style": "strong"
+            },
+            {
+              "text": "分别数，再做差/和。"
+            }
+          ]
+        },
+        {
+          "content": [
+            {
+              "text": "横线/竖线：",
+              "style": "strong"
+            },
+            {
+              "text": "分别数，比较多少或做差。"
+            }
+          ]
+        },
+        {
+          "content": [
+            {
+              "text": "黑白/大小框：",
+              "style": "strong"
+            },
+            {
+              "text": "拆开数黑白线、大小框线。"
+            }
+          ]
+        },
+        {
+          "content": [
+            {
+              "text": "平行线：",
+              "style": "strong"
+            },
+            {
+              "text": "数平行线的组数；一个方向通常 2 条。"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tuxing-c4-p6-b4",
+      "type": "table",
+      "title": "线数量速查",
+      "columns": [
+        "特征",
+        "做法",
+        "注意"
+      ],
+      "rows": [
+        [
+          "单一线条",
+          "直接数线",
+          "看拐点"
+        ],
+        [
+          "都有曲线",
+          "曲线/直线分别数",
+          "曲线+直线是高频"
+        ],
+        [
+          "多边形",
+          "按边数数",
+          "内外框分开"
+        ],
+        [
+          "平行线",
+          "数组数",
+          "一个方向 2 条"
+        ]
+      ]
+    },
+    {
+      "id": "tuxing-c4-p6-q01",
+      "type": "example-reveal",
+      "source": "【26联考事业】",
+      "sourceBadgeVariant": "heading",
+      "title": "例1 曲线与直线：运算 · 讲义印59/笔记P45",
+      "isRealQuestion": true,
+      "wrongNotebookEligible": false,
+      "questionId": 1,
+      "stem": "从所给的四个选项中，选择最合适的一个填入问号处，使之呈现一定的规律性。",
+      "stemMedia": {
+        "src": "assets/20de9745a1d534e952aaffff5aee94bfc8555e1632fcad004b9c4c22ce7a438b.png",
+        "alt": "例1 曲线与直线：运算 题干图",
+        "maxWidth": "min(44rem, 100%)"
+      },
+      "options": [
+        {
+          "key": "A",
+          "text": [],
+          "media": {
+            "src": "assets/4c3831bb3fad7b881a58f73a657abb75b1209d79c89e9f6ce87e353d619a12ac.png",
+            "alt": "例1 曲线与直线：运算 选项 A",
+            "maxWidth": "min(8.5rem, 100%)"
+          }
+        },
+        {
+          "key": "B",
+          "text": [],
+          "media": {
+            "src": "assets/73c66ce08165463145e8423dccc7bcd0f598607c036e489e4ddcbcffb56aee9f.png",
+            "alt": "例1 曲线与直线：运算 选项 B",
+            "maxWidth": "min(8.5rem, 100%)"
+          }
+        },
+        {
+          "key": "C",
+          "text": [],
+          "media": {
+            "src": "assets/abd11470b880720fecf4c8d3f4caa2a60478337160e87dddb3e8b94c46815045.png",
+            "alt": "例1 曲线与直线：运算 选项 C",
+            "maxWidth": "min(8.5rem, 100%)"
+          }
+        },
+        {
+          "key": "D",
+          "text": [],
+          "media": {
+            "src": "assets/69dc58cee6df3686b0c9ba38363a6823c8467a453b3592a313e833ae696f800e.png",
+            "alt": "例1 曲线与直线：运算 选项 D",
+            "maxWidth": "min(8.5rem, 100%)"
+          }
+        }
+      ],
+      "answer": "D",
+      "analysis": [
+        [
+          {
+            "text": "【识别入口】",
+            "style": "strong"
+          },
+          {
+            "text": "每幅都同时有曲线和直线→先分别数，再做运算。"
+          }
+        ],
+        [
+          {
+            "text": "【规律】",
+            "style": "strong"
+          },
+          {
+            "text": "曲线数"
+          },
+          {
+            "text": "2、3、2、4、4",
+            "style": "highlight-yellow"
+          },
+          {
+            "text": "，直线数"
+          },
+          {
+            "text": "6、6、4、5、4",
+            "style": "highlight-yellow"
+          },
+          {
+            "text": "，直线−曲线="
+          },
+          {
+            "text": "4、3、2、1、0",
+            "style": "highlight-yellow"
+          },
+          {
+            "text": "；下一幅应为"
+          },
+          {
+            "text": "−1",
+            "style": "highlight-yellow"
+          },
+          {
+            "text": "，即曲线比直线多 1。"
+          }
+        ],
+        [
+          {
+            "text": "【对照选项】",
+            "style": "strong"
+          },
+          {
+            "text": "D 曲线 3、直线 2，差为 −1。"
+          }
+        ],
+        [
+          {
+            "text": "【答案】",
+            "style": "strong"
+          },
+          {
+            "text": "选 "
+          },
+          {
+            "text": "D",
+            "style": "highlight-green"
+          },
+          {
+            "text": "。"
+          }
+        ]
+      ],
+      "answerVerified": true,
+      "answerSource": "answer-key",
+      "answerNote": "讲义参考答案 印104–105：第五节 数量规律 线",
+      "showAnalysisToggle": true,
+      "defaultShowAnalysis": false
+    },
+    {
+      "id": "tuxing-c4-p6-q02",
+      "type": "example-reveal",
+      "source": "【22江苏】",
+      "sourceBadgeVariant": "heading",
+      "title": "例2 横线与竖线：运算 · 讲义印60/笔记P46",
+      "isRealQuestion": true,
+      "wrongNotebookEligible": false,
+      "questionId": 2,
+      "stem": "请从所给的四个选项中，选出最恰当的一项填入问号处，使之呈现出一定的规律性。",
+      "stemMedia": {
+        "src": "assets/e102a792c4046ab4a7bb970f02ef37dba837668dd0ffd2635f5cf803f0e1c33e.png",
+        "alt": "例2 横线与竖线：运算 题干图",
+        "maxWidth": "min(44rem, 100%)"
+      },
+      "options": [
+        {
+          "key": "A",
+          "text": [],
+          "media": {
+            "src": "assets/b189560c2ad375035ad22cd4018a6656857d07cfa6ccfaafdc38d706ac8ae683.png",
+            "alt": "例2 横线与竖线：运算 选项 A",
+            "maxWidth": "min(8.5rem, 100%)"
+          }
+        },
+        {
+          "key": "B",
+          "text": [],
+          "media": {
+            "src": "assets/12e946ab81a1bc2820d653166db28bea9ca6bfc106af6a3a031512ef63b1041f.png",
+            "alt": "例2 横线与竖线：运算 选项 B",
+            "maxWidth": "min(8.5rem, 100%)"
+          }
+        },
+        {
+          "key": "C",
+          "text": [],
+          "media": {
+            "src": "assets/090599607156e1ff1ff090d7ab87ca969e323e87fa72418eafe85f13ac865b49.png",
+            "alt": "例2 横线与竖线：运算 选项 C",
+            "maxWidth": "min(8.5rem, 100%)"
+          }
+        },
+        {
+          "key": "D",
+          "text": [],
+          "media": {
+            "src": "assets/5d8e6bbe0a56f383f9f0b55b7b924fd778bd830cb3f6c20358b1794be3c18932.png",
+            "alt": "例2 横线与竖线：运算 选项 D",
+            "maxWidth": "min(8.5rem, 100%)"
+          }
+        }
+      ],
+      "answer": "A",
+      "analysis": [
+        [
+          {
+            "text": "【识别入口】",
+            "style": "strong"
+          },
+          {
+            "text": "九宫格内都是横竖线，先分别数横线、竖线。"
+          }
+        ],
+        [
+          {
+            "text": "【规律】",
+            "style": "strong"
+          },
+          {
+            "text": "每一幅的"
+          },
+          {
+            "text": "横线数都多于竖线数",
+            "style": "highlight-yellow"
+          },
+          {
+            "text": "；第三行前两幅也保持这一关系，问号处应继续“横线多于竖线”。"
+          }
+        ],
+        [
+          {
+            "text": "【对照选项】",
+            "style": "strong"
+          },
+          {
+            "text": "A 有 5 条横线、2 条竖线，横线多于竖线；B、C、D 的横竖线数量相等或竖线更多。"
+          }
+        ],
+        [
+          {
+            "text": "【答案】",
+            "style": "strong"
+          },
+          {
+            "text": "选 "
+          },
+          {
+            "text": "A",
+            "style": "highlight-green"
+          },
+          {
+            "text": "。"
+          }
+        ]
+      ],
+      "answerVerified": true,
+      "answerSource": "answer-key",
+      "answerNote": "讲义参考答案 印104–105：第五节 数量规律 线",
+      "showAnalysisToggle": true,
+      "defaultShowAnalysis": false
+    },
+    {
+      "id": "tuxing-c4-p6-q03",
+      "type": "example-reveal",
+      "source": "【22联考】",
+      "sourceBadgeVariant": "heading",
+      "title": "例3 黑框与白框：运算 · 讲义印60/笔记P46",
+      "isRealQuestion": true,
+      "wrongNotebookEligible": false,
+      "questionId": 3,
+      "stem": "从所给的四个选项中，选择最合适的一个填入问号处，使之呈现一定的规律性。",
+      "stemMedia": {
+        "src": "assets/39c347866977da00ac31362352f0255f47f84c45c9e5a9ca38f846a6dead609e.png",
+        "alt": "例3 黑框与白框：运算 题干图",
+        "maxWidth": "min(44rem, 100%)"
+      },
+      "options": [
+        {
+          "key": "A",
+          "text": [],
+          "media": {
+            "src": "assets/4827c59eb0d6e2c69b24c5ee297ce48c4a3f0d1a4e5e3701719454079490471b.png",
+            "alt": "例3 黑框与白框：运算 选项 A",
+            "maxWidth": "min(8.5rem, 100%)"
+          }
+        },
+        {
+          "key": "B",
+          "text": [],
+          "media": {
+            "src": "assets/91c458356008e133c78df08a3d967d84654f17884f3725e151a4f49ef8611f23.png",
+            "alt": "例3 黑框与白框：运算 选项 B",
+            "maxWidth": "min(8.5rem, 100%)"
+          }
+        },
+        {
+          "key": "C",
+          "text": [],
+          "media": {
+            "src": "assets/8b5d89e412660b4c264523b7948dc1db7a4c3c723c18f2df9ee42400713adbef.png",
+            "alt": "例3 黑框与白框：运算 选项 C",
+            "maxWidth": "min(8.5rem, 100%)"
+          }
+        },
+        {
+          "key": "D",
+          "text": [],
+          "media": {
+            "src": "assets/a44e3bb6d116f8a065a5e9c30406c935e0d62932e141cc75ccb60f2c93704da0.png",
+            "alt": "例3 黑框与白框：运算 选项 D",
+            "maxWidth": "min(8.5rem, 100%)"
+          }
+        }
+      ],
+      "answer": "A",
+      "analysis": [
+        [
+          {
+            "text": "【识别入口】",
+            "style": "strong"
+          },
+          {
+            "text": "图形分黑白两组，先拆开数各自线条。"
+          }
+        ],
+        [
+          {
+            "text": "【规律】",
+            "style": "strong"
+          },
+          {
+            "text": "第一组"
+          },
+          {
+            "text": "黑线比白线多 1",
+            "style": "highlight-yellow"
+          },
+          {
+            "text": "，第二组"
+          },
+          {
+            "text": "黑线=白线",
+            "style": "highlight-yellow"
+          },
+          {
+            "text": "，第三组"
+          },
+          {
+            "text": "黑线比白线少 1",
+            "style": "highlight-yellow"
+          },
+          {
+            "text": "。"
+          }
+        ],
+        [
+          {
+            "text": "【对照选项】",
+            "style": "strong"
+          },
+          {
+            "text": "A 黑线 6、白线 7，符合“黑线少 1”。"
+          }
+        ],
+        [
+          {
+            "text": "【答案】",
+            "style": "strong"
+          },
+          {
+            "text": "选 "
+          },
+          {
+            "text": "A",
+            "style": "highlight-green"
+          },
+          {
+            "text": "。"
+          }
+        ]
+      ],
+      "answerVerified": true,
+      "answerSource": "answer-key",
+      "answerNote": "讲义参考答案 印104–105：第五节 数量规律 线",
+      "showAnalysisToggle": true,
+      "defaultShowAnalysis": false
+    },
+    {
+      "id": "tuxing-c4-p6-q04",
+      "type": "example-reveal",
+      "source": "【25重庆事业】",
+      "sourceBadgeVariant": "heading",
+      "title": "例4 大框与小框：运算 · 讲义印60/笔记P46",
+      "isRealQuestion": true,
+      "wrongNotebookEligible": false,
+      "questionId": 4,
+      "stem": "从所给的四个选项中，选择最合适的一项填入问号处，使之呈现一定的规律性。",
+      "stemMedia": {
+        "src": "assets/7fa1b01c10b8d797ed72f0306489e7072f1df359ceb34d5f26590b151c59104d.png",
+        "alt": "例4 大框与小框：运算 题干图",
+        "maxWidth": "min(44rem, 100%)"
+      },
+      "options": [
+        {
+          "key": "A",
+          "text": [],
+          "media": {
+            "src": "assets/f58f87aa381637f4e3ac4727df2f02fe847ed6df5731d3be169ab4b46e2a1b5d.png",
+            "alt": "例4 大框与小框：运算 选项 A",
+            "maxWidth": "min(8.5rem, 100%)"
+          }
+        },
+        {
+          "key": "B",
+          "text": [],
+          "media": {
+            "src": "assets/8f044934f56ee4a18a80d112e9e839cb2a6ffec1cdc2daab772bb200dd053d5d.png",
+            "alt": "例4 大框与小框：运算 选项 B",
+            "maxWidth": "min(8.5rem, 100%)"
+          }
+        },
+        {
+          "key": "C",
+          "text": [],
+          "media": {
+            "src": "assets/e9325e65e2854b06565e46dcdc2a0df3cb6c1ceffc8abd16f955a7b5d5bbfc06.png",
+            "alt": "例4 大框与小框：运算 选项 C",
+            "maxWidth": "min(8.5rem, 100%)"
+          }
+        },
+        {
+          "key": "D",
+          "text": [],
+          "media": {
+            "src": "assets/eaca22d834fdf614909ba07f94968857ff3ef6a2a8e23eddbd614115c783d3b5.png",
+            "alt": "例4 大框与小框：运算 选项 D",
+            "maxWidth": "min(8.5rem, 100%)"
+          }
+        }
+      ],
+      "answer": "C",
+      "analysis": [
+        [
+          {
+            "text": "【识别入口】",
+            "style": "strong"
+          },
+          {
+            "text": "图形有明显大框和小框，先拆开数线。"
+          }
+        ],
+        [
+          {
+            "text": "【规律】",
+            "style": "strong"
+          },
+          {
+            "text": "第一组"
+          },
+          {
+            "text": "大框线数>小框",
+            "style": "highlight-yellow"
+          },
+          {
+            "text": "，第二组"
+          },
+          {
+            "text": "大框=小框",
+            "style": "highlight-yellow"
+          },
+          {
+            "text": "，第三组"
+          },
+          {
+            "text": "大框<小框",
+            "style": "highlight-yellow"
+          },
+          {
+            "text": "。"
+          }
+        ],
+        [
+          {
+            "text": "【对照选项】",
+            "style": "strong"
+          },
+          {
+            "text": "C 大框 6、小框 7，符合“大框少 1”。"
+          }
+        ],
+        [
+          {
+            "text": "【答案】",
+            "style": "strong"
+          },
+          {
+            "text": "选 "
+          },
+          {
+            "text": "C",
+            "style": "highlight-green"
+          },
+          {
+            "text": "。"
+          }
+        ]
+      ],
+      "answerVerified": true,
+      "answerSource": "answer-key",
+      "answerNote": "讲义参考答案 印104–105：第五节 数量规律 线",
+      "showAnalysisToggle": true,
+      "defaultShowAnalysis": false
+    },
+    {
+      "id": "tuxing-c4-p6-q05",
+      "type": "example-reveal",
+      "source": "【25浙江事业】",
+      "sourceBadgeVariant": "heading",
+      "title": "例5 平行线 · 讲义印61/笔记P47",
+      "isRealQuestion": true,
+      "wrongNotebookEligible": false,
+      "questionId": 5,
+      "stem": "把下面的六个图形分为两类，使每一类都有各自的共同特征或规律，分类正确的一项是：",
+      "stemMedia": {
+        "src": "assets/60965d647375964352cfe78be2398f66121dd4dd9970c9b8a24c2198800876bc.png",
+        "alt": "例5 平行线 题干图",
+        "maxWidth": "min(44rem, 100%)"
+      },
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "①②③，④⑤⑥"
+            }
+          ]
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "①②⑤，③④⑥"
+            }
+          ]
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "①⑤⑥，②③④"
+            }
+          ]
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "①③④，②⑤⑥"
+            }
+          ]
+        }
+      ],
+      "answer": "C",
+      "analysis": [
+        [
+          {
+            "text": "【识别入口】",
+            "style": "strong"
+          },
+          {
+            "text": "六幅图线条多、无明显对称→看平行线组数。"
+          }
+        ],
+        [
+          {
+            "text": "【规律】",
+            "style": "strong"
+          },
+          {
+            "text": "①、⑤、⑥各有"
+          },
+          {
+            "text": "1 组",
+            "style": "highlight-yellow"
+          },
+          {
+            "text": "平行线；②、③、④各有"
+          },
+          {
+            "text": "2 组",
+            "style": "highlight-yellow"
+          },
+          {
+            "text": "平行线。"
+          }
+        ],
+        [
+          {
+            "text": "【对照选项】",
+            "style": "strong"
+          },
+          {
+            "text": "C 分组①⑤⑥/②③④，符合。"
+          }
+        ],
+        [
+          {
+            "text": "【答案】",
+            "style": "strong"
+          },
+          {
+            "text": "选 "
+          },
+          {
+            "text": "C",
+            "style": "highlight-green"
+          },
+          {
+            "text": "。"
+          }
+        ]
+      ],
+      "answerVerified": true,
+      "answerSource": "answer-key",
+      "answerNote": "讲义参考答案 印104–105：第五节 数量规律 线",
+      "showAnalysisToggle": true,
+      "defaultShowAnalysis": false
+    },
+    {
+      "id": "tuxing-c4-p6-b10",
+      "type": "tip",
+      "variant": "summary",
+      "title": "本页总结",
+      "content": [
+        [
+          {
+            "text": "线数量先分清曲线/直线、横线/竖线，再做运算。"
+          }
+        ],
+        [
+          {
+            "text": "多边形按边数数，内外框分开；平行线数组数。"
+          }
+        ],
+        [
+          {
+            "text": "同时出现线特征和面特征时，线特征优先。"
+          }
+        ]
+      ]
+    },
+    {
+      "id": "tuxing-c4-p6-b11",
+      "type": "cta-panel",
+      "title": "下一讲",
+      "content": [
+        [
+          {
+            "text": "线收口。下一讲进入元素：独立小图形的数量、种类、部分数、运算与找相同。"
+          }
+        ]
+      ],
+      "actions": [
+        {
+          "label": "进入 4.7 元素",
+          "targetPageId": "tuxing-c4-p7"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,318 @@
+{
+  "id": "tuxing-c4-p1",
+  "nodeId": "tuxing-tuxing-c4-p1",
+  "title": "4.1 数量规律入口与优先级",
+  "subtitle": "第四讲 · 4.1 数量入口（讲义印44；笔记P31）",
+  "accessLevel": "free",
+  "accessible": true,
+  "intro": [
+    [
+      {
+        "text": "本页建立数量规律的总入口：属性无答案才数量；数量先看图形特征，再决定数面、笔画、点、线、元素还是直角。"
+      }
+    ]
+  ],
+  "sectionNav": {
+    "title": "本页导航",
+    "items": [
+      {
+        "id": "tuxing-c4-p1-nav-1",
+        "label": "优先级",
+        "targetBlockId": "tuxing-c4-p1-b2"
+      },
+      {
+        "id": "tuxing-c4-p1-nav-2",
+        "label": "数量六考点",
+        "targetBlockId": "tuxing-c4-p1-b3"
+      },
+      {
+        "id": "tuxing-c4-p1-nav-3",
+        "label": "图形特征",
+        "targetBlockId": "tuxing-c4-p1-b4"
+      },
+      {
+        "id": "tuxing-c4-p1-nav-4",
+        "label": "做题顺序",
+        "targetBlockId": "tuxing-c4-p1-b5"
+      },
+      {
+        "id": "tuxing-c4-p1-nav-5",
+        "label": "本页总结",
+        "targetBlockId": "tuxing-c4-p1-b7"
+      }
+    ]
+  },
+  "blocks": [
+    {
+      "id": "tuxing-c4-p1-b1",
+      "type": "section-heading",
+      "title": "一、属性无答案，才进入数量",
+      "subtitle": "对称 → 曲直 → 开闭 → 面/笔画/点/线/元素/直角"
+    },
+    {
+      "id": "tuxing-c4-p1-b2",
+      "type": "key-point",
+      "title": "数量规律的优先级",
+      "revealVariant": "list",
+      "points": [
+        {
+          "content": [
+            {
+              "text": "先属性：",
+              "style": "strong"
+            },
+            {
+              "text": "对称、曲直、开闭能解决大多数“图案不同”的题。"
+            }
+          ]
+        },
+        {
+          "content": [
+            {
+              "text": "再数量：",
+              "style": "strong"
+            },
+            {
+              "text": "属性无唯一答案，才数面、笔画、点、线、元素、直角。"
+            }
+          ]
+        },
+        {
+          "content": [
+            {
+              "text": "先面后线：",
+              "style": "strong"
+            },
+            {
+              "text": "面特征最明显；面不行再笔画，再点、线、元素、直角。"
+            }
+          ]
+        },
+        {
+          "content": [
+            {
+              "text": "动态调整：",
+              "style": "strong"
+            },
+            {
+              "text": "不同题型的优先级会变；不要死记顺序，按特征走。"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tuxing-c4-p1-b3",
+      "type": "key-point",
+      "title": "数量六考点",
+      "revealVariant": "list",
+      "points": [
+        {
+          "content": [
+            {
+              "text": "面：",
+              "style": "strong"
+            },
+            {
+              "text": "白色封闭区域；黑色不是面，虚线也算面。"
+            }
+          ]
+        },
+        {
+          "content": [
+            {
+              "text": "笔画：",
+              "style": "strong"
+            },
+            {
+              "text": "奇点 0/2 一笔画；多笔画=奇点数/2。"
+            }
+          ]
+        },
+        {
+          "content": [
+            {
+              "text": "点：",
+              "style": "strong"
+            },
+            {
+              "text": "交点、切点、框上点、框内点、曲直交点。"
+            }
+          ]
+        },
+        {
+          "content": [
+            {
+              "text": "线：",
+              "style": "strong"
+            },
+            {
+              "text": "曲线/直线、横线/竖线、平行线。"
+            }
+          ]
+        },
+        {
+          "content": [
+            {
+              "text": "元素：",
+              "style": "strong"
+            },
+            {
+              "text": "独立小图形；数量、种类、部分数、运算、换算。"
+            }
+          ]
+        },
+        {
+          "content": [
+            {
+              "text": "直角：",
+              "style": "strong"
+            },
+            {
+              "text": "直角三角形、十字架、矩形；注意白色框/黑色框。"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tuxing-c4-p1-b4",
+      "type": "table",
+      "title": "数量规律的图形特征",
+      "columns": [
+        "考点",
+        "出题者怎么画",
+        "第一动作"
+      ],
+      "rows": [
+        [
+          "面",
+          "图形被分割、封闭面明显、生活化",
+          "数白色封闭区域"
+        ],
+        [
+          "笔画",
+          "日/田/五角星/圆相交、多端点",
+          "去外框、数奇点"
+        ],
+        [
+          "点",
+          "面特征、多端点",
+          "先笔试笔画，再数点"
+        ],
+        [
+          "线",
+          "单一线条、都有曲线、多边形",
+          "数曲线/直线/横竖线/平行线"
+        ],
+        [
+          "元素",
+          "独立小图形、生活化",
+          "数个数/种类/部分数"
+        ],
+        [
+          "直角",
+          "直角三角形、十字架、矩形",
+          "数直角，注意黑白框"
+        ]
+      ],
+      "caption": "数量规律的入口不是“数”，而是“图形特征”；先看特征，再决定数什么。"
+    },
+    {
+      "id": "tuxing-c4-p1-b5",
+      "type": "flow",
+      "title": "数量题做题顺序",
+      "steps": [
+        {
+          "title": "先属性",
+          "description": "对称/曲直/开闭都试一遍。"
+        },
+        {
+          "title": "找特征",
+          "description": "面被分割？多端点？独立元素？直角？"
+        },
+        {
+          "title": "选考点",
+          "description": "按特征直接定位面/笔画/点/线/元素/直角。"
+        },
+        {
+          "title": "做运算",
+          "description": "数量相同/递增/递减/相加/相减/换算。"
+        },
+        {
+          "title": "对选项",
+          "description": "用差值或序列锁定唯一项。"
+        }
+      ]
+    },
+    {
+      "id": "tuxing-c4-p1-b6",
+      "type": "callout",
+      "variant": "note",
+      "title": "数量题的常见误区",
+      "content": [
+        [
+          {
+            "text": "黑色不是面：黑色区域再大也不数；白色封闭区域才是面。"
+          }
+        ],
+        [
+          {
+            "text": "端点也是奇点：数笔画时不要漏掉线段端点。"
+          }
+        ],
+        [
+          {
+            "text": "框内点 0 个也是答案：不要因为“没有点”就跳过。"
+          }
+        ],
+        [
+          {
+            "text": "面、笔画、点会混：先面→再笔画→再点，按高频顺序试。"
+          }
+        ]
+      ]
+    },
+    {
+      "id": "tuxing-c4-p1-b7",
+      "type": "tip",
+      "variant": "summary",
+      "title": "本页总结",
+      "content": [
+        [
+          {
+            "text": "属性无答案才数量；数量先看图形特征，再决定数什么。"
+          }
+        ],
+        [
+          {
+            "text": "高频顺序：面 → 笔画 → 点 → 线 → 元素 → 直角。"
+          }
+        ],
+        [
+          {
+            "text": "黑色不是面，端点也是奇点，框内点 0 个也要算。"
+          }
+        ]
+      ]
+    },
+    {
+      "id": "tuxing-c4-p1-b8",
+      "type": "cta-panel",
+      "title": "下一讲",
+      "content": [
+        [
+          {
+            "text": "数量第一站是“面”：白色封闭区域。先数面，再做面与面的运算。"
+          }
+        ]
+      ],
+      "actions": [
+        {
+          "label": "进入 4.2 面",
+          "targetPageId": "tuxing-c4-p2"
+        }
+      ]
+    }
+  ]
+}

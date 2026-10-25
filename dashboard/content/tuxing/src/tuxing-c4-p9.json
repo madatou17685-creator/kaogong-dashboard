@@ -1,0 +1,597 @@
+{
+  "id": "tuxing-c4-p9",
+  "nodeId": "tuxing-tuxing-c4-p9",
+  "title": "4.9 直角与数量综合",
+  "subtitle": "第四讲 · 4.9 直角（讲义印68–70；笔记P55–57）",
+  "accessLevel": "free",
+  "accessible": true,
+  "intro": [
+    [
+      {
+        "text": "本页收口数量规律：直角三角形、十字架、矩形先数直角；直角太多改数笔画；白色框数外直角，黑色框不数。"
+      }
+    ]
+  ],
+  "sectionNav": {
+    "title": "本页导航",
+    "items": [
+      {
+        "id": "tuxing-c4-p9-nav-1",
+        "label": "直角识别",
+        "targetBlockId": "tuxing-c4-p9-b2"
+      },
+      {
+        "id": "tuxing-c4-p9-nav-2",
+        "label": "直角 vs 笔画",
+        "targetBlockId": "tuxing-c4-p9-b3"
+      },
+      {
+        "id": "tuxing-c4-p9-nav-3",
+        "label": "例1",
+        "targetBlockId": "tuxing-c4-p9-q01"
+      },
+      {
+        "id": "tuxing-c4-p9-nav-4",
+        "label": "例3",
+        "targetBlockId": "tuxing-c4-p9-q03"
+      },
+      {
+        "id": "tuxing-c4-p9-nav-5",
+        "label": "数量导图",
+        "targetBlockId": "tuxing-c4-p9-b10"
+      },
+      {
+        "id": "tuxing-c4-p9-nav-6",
+        "label": "本页总结",
+        "targetBlockId": "tuxing-c4-p9-b9"
+      }
+    ]
+  },
+  "blocks": [
+    {
+      "id": "tuxing-c4-p9-b1",
+      "type": "section-heading",
+      "title": "一、直角：直角三角形、十字架、矩形",
+      "subtitle": "白色框数外直角，黑色框不数外直角"
+    },
+    {
+      "id": "tuxing-c4-p9-b2",
+      "type": "key-point",
+      "title": "直角的识别",
+      "revealVariant": "list",
+      "points": [
+        {
+          "content": [
+            {
+              "text": "直角：",
+              "style": "strong"
+            },
+            {
+              "text": "90° 的角；优先看直角三角形、十字架、矩形。"
+            }
+          ]
+        },
+        {
+          "content": [
+            {
+              "text": "十字架：",
+              "style": "strong"
+            },
+            {
+              "text": "横竖线相交，产生 4 个直角；但“田”字直角太多，改数笔画。"
+            }
+          ]
+        },
+        {
+          "content": [
+            {
+              "text": "白色框：",
+              "style": "strong"
+            },
+            {
+              "text": "数外直角（事业单位、江苏常见）。"
+            }
+          ]
+        },
+        {
+          "content": [
+            {
+              "text": "黑色框：",
+              "style": "strong"
+            },
+            {
+              "text": "不数外直角（国考常见）。"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tuxing-c4-p9-b3",
+      "type": "key-point",
+      "title": "直角 vs 笔画",
+      "revealVariant": "list",
+      "points": [
+        {
+          "content": [
+            {
+              "text": "直角少：",
+              "style": "strong"
+            },
+            {
+              "text": "数直角；常见序列 1、2、3、4、5、6。"
+            }
+          ]
+        },
+        {
+          "content": [
+            {
+              "text": "直角多：",
+              "style": "strong"
+            },
+            {
+              "text": "改数笔画；如“田”字、复杂十字架。"
+            }
+          ]
+        },
+        {
+          "content": [
+            {
+              "text": "十字架：",
+              "style": "strong"
+            },
+            {
+              "text": "先直角，直角无规律再笔画。"
+            }
+          ]
+        },
+        {
+          "content": [
+            {
+              "text": "白色/黑色框：",
+              "style": "strong"
+            },
+            {
+              "text": "先看框的颜色，再决定数不数外直角。"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tuxing-c4-p9-b4",
+      "type": "table",
+      "title": "直角速查",
+      "columns": [
+        "特征",
+        "做法",
+        "注意"
+      ],
+      "rows": [
+        [
+          "直角三角形、十字架、矩形",
+          "数直角",
+          "直角少时优先"
+        ],
+        [
+          "“田”字、复杂十字架",
+          "数笔画",
+          "直角太多改笔画"
+        ],
+        [
+          "白色框",
+          "数外直角",
+          "事业单位/江苏"
+        ],
+        [
+          "黑色框",
+          "不数外直角",
+          "国考"
+        ]
+      ]
+    },
+    {
+      "id": "tuxing-c4-p9-q01",
+      "type": "example-reveal",
+      "source": "【25浙江事业】",
+      "sourceBadgeVariant": "heading",
+      "title": "例1 直角 · 讲义印69/笔记P55",
+      "isRealQuestion": true,
+      "wrongNotebookEligible": false,
+      "questionId": 1,
+      "stem": "把下面的六个图形分为两类，使每一类都有各自的共同特征或规律，分类正确的一项是：",
+      "stemMedia": {
+        "src": "assets/627f8d00cef9c4ab23936eeb2b92f8612e3e0040a9166ef65c988459ee427318.png",
+        "alt": "例1 直角 题干图",
+        "maxWidth": "min(44rem, 100%)"
+      },
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "①②⑥，③④⑤"
+            }
+          ]
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "①③⑥，②④⑤"
+            }
+          ]
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "①②⑤，③④⑥"
+            }
+          ]
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "①④⑥，②③⑤"
+            }
+          ]
+        }
+      ],
+      "answer": "C",
+      "analysis": [
+        [
+          {
+            "text": "【识别入口】",
+            "style": "strong"
+          },
+          {
+            "text": "六幅图都有直角/十字架/矩形特征，先数直角。"
+          }
+        ],
+        [
+          {
+            "text": "【规律】",
+            "style": "strong"
+          },
+          {
+            "text": "①、②、⑤各有"
+          },
+          {
+            "text": "2 个直角",
+            "style": "highlight-yellow"
+          },
+          {
+            "text": "；③、④、⑥各有"
+          },
+          {
+            "text": "4 个直角",
+            "style": "highlight-yellow"
+          },
+          {
+            "text": "。"
+          }
+        ],
+        [
+          {
+            "text": "【对照选项】",
+            "style": "strong"
+          },
+          {
+            "text": "C 分组①②⑤/③④⑥，符合。"
+          }
+        ],
+        [
+          {
+            "text": "【答案】",
+            "style": "strong"
+          },
+          {
+            "text": "选 "
+          },
+          {
+            "text": "C",
+            "style": "highlight-green"
+          },
+          {
+            "text": "。"
+          }
+        ]
+      ],
+      "answerVerified": true,
+      "answerSource": "answer-key",
+      "answerNote": "讲义参考答案 印104–105：第五节 数量规律 直角",
+      "showAnalysisToggle": true,
+      "defaultShowAnalysis": false
+    },
+    {
+      "id": "tuxing-c4-p9-q02",
+      "type": "example-reveal",
+      "source": "【23浙江选调】",
+      "sourceBadgeVariant": "heading",
+      "title": "例2 直角：递增 · 讲义印69/笔记P56",
+      "isRealQuestion": true,
+      "wrongNotebookEligible": false,
+      "questionId": 2,
+      "stem": "从所给的四个选项中，选择最合适的一个填入问号处，使之呈现一定的规律性。",
+      "stemMedia": {
+        "src": "assets/0b83d711b30ea1a7cd5a95c4ef1d3be1d82d713827e917c28ff49f6569a95773.png",
+        "alt": "例2 直角：递增 题干图",
+        "maxWidth": "min(44rem, 100%)"
+      },
+      "options": [
+        {
+          "key": "A",
+          "text": [],
+          "media": {
+            "src": "assets/3b120ec0abeb7303106b186ec20f685d02a2367b7d2b2bfab93ae638e6dc696b.png",
+            "alt": "例2 直角：递增 选项 A",
+            "maxWidth": "min(8.5rem, 100%)"
+          }
+        },
+        {
+          "key": "B",
+          "text": [],
+          "media": {
+            "src": "assets/cb7e2d4b2cc85cdf1e0aa75070bbab413c023d01180ef7dbf4bb59a3733ba25c.png",
+            "alt": "例2 直角：递增 选项 B",
+            "maxWidth": "min(8.5rem, 100%)"
+          }
+        },
+        {
+          "key": "C",
+          "text": [],
+          "media": {
+            "src": "assets/1959f4e220fe0a2bc0bb8a4f4d9bf10a69f46beaa7259b48a6e876bbf94430ab.png",
+            "alt": "例2 直角：递增 选项 C",
+            "maxWidth": "min(8.5rem, 100%)"
+          }
+        },
+        {
+          "key": "D",
+          "text": [],
+          "media": {
+            "src": "assets/fe9f2059e0cf57d87ac4d347b8c58933e06677eab1ad6e10b7fa809ff614aa6d.png",
+            "alt": "例2 直角：递增 选项 D",
+            "maxWidth": "min(8.5rem, 100%)"
+          }
+        }
+      ],
+      "answer": "D",
+      "analysis": [
+        [
+          {
+            "text": "【识别入口】",
+            "style": "strong"
+          },
+          {
+            "text": "每幅都是正方形内加线条，先数直角；直角数量呈递增。"
+          }
+        ],
+        [
+          {
+            "text": "【规律】",
+            "style": "strong"
+          },
+          {
+            "text": "直角数依次为"
+          },
+          {
+            "text": "1、2、3、4、5",
+            "style": "highlight-yellow"
+          },
+          {
+            "text": "，问号处应为"
+          },
+          {
+            "text": "6",
+            "style": "highlight-yellow"
+          },
+          {
+            "text": "个。"
+          }
+        ],
+        [
+          {
+            "text": "【对照选项】",
+            "style": "strong"
+          },
+          {
+            "text": "D 有 6 个直角；A、B、C 的直角数不足。"
+          }
+        ],
+        [
+          {
+            "text": "【答案】",
+            "style": "strong"
+          },
+          {
+            "text": "选 "
+          },
+          {
+            "text": "D",
+            "style": "highlight-green"
+          },
+          {
+            "text": "。"
+          }
+        ]
+      ],
+      "answerVerified": true,
+      "answerSource": "answer-key",
+      "answerNote": "讲义参考答案 印104–105：第五节 数量规律 直角",
+      "showAnalysisToggle": true,
+      "defaultShowAnalysis": false
+    },
+    {
+      "id": "tuxing-c4-p9-q03",
+      "type": "example-reveal",
+      "source": "【23江苏】",
+      "sourceBadgeVariant": "heading",
+      "title": "例3 直角：递增（电话卡） · 讲义印69/笔记P56",
+      "isRealQuestion": true,
+      "wrongNotebookEligible": false,
+      "questionId": 3,
+      "stem": "从所给的四个选项中，选择最合适的一个填入问号处，使之呈现一定的规律性。",
+      "stemMedia": {
+        "src": "assets/c93c61443c9179c281a094aca4f4208c8d6eece051175f60153fd9dca1a62be2.png",
+        "alt": "例3 直角：递增（电话卡） 题干图",
+        "maxWidth": "min(44rem, 100%)"
+      },
+      "options": [
+        {
+          "key": "A",
+          "text": [],
+          "media": {
+            "src": "assets/567b9ceefce0dba657992661a4d26016713c90c4e17f8fade584494281b8a9da.png",
+            "alt": "例3 直角：递增（电话卡） 选项 A",
+            "maxWidth": "min(8.5rem, 100%)"
+          }
+        },
+        {
+          "key": "B",
+          "text": [],
+          "media": {
+            "src": "assets/be2fdcd1fd3f8048374c1fb751d54fdce77cf2c5b6fbc7d42743d0d07d9c249d.png",
+            "alt": "例3 直角：递增（电话卡） 选项 B",
+            "maxWidth": "min(8.5rem, 100%)"
+          }
+        },
+        {
+          "key": "C",
+          "text": [],
+          "media": {
+            "src": "assets/0170353471e974b3497146d7dc6965c9628c05977e65c7cb9ef38d70771221d1.png",
+            "alt": "例3 直角：递增（电话卡） 选项 C",
+            "maxWidth": "min(8.5rem, 100%)"
+          }
+        },
+        {
+          "key": "D",
+          "text": [],
+          "media": {
+            "src": "assets/d4610fe7e02fd986e922ab6ebe80d7fbed50f7fd4e82d85959f10986b34f9902.png",
+            "alt": "例3 直角：递增（电话卡） 选项 D",
+            "maxWidth": "min(8.5rem, 100%)"
+          }
+        }
+      ],
+      "answer": "C",
+      "analysis": [
+        [
+          {
+            "text": "【识别入口】",
+            "style": "strong"
+          },
+          {
+            "text": "每幅是“电话卡”模型，即正方形去掉一个角或加一条线，先数直角。"
+          }
+        ],
+        [
+          {
+            "text": "【规律】",
+            "style": "strong"
+          },
+          {
+            "text": "直角数依次为"
+          },
+          {
+            "text": "1、2、3、4、5",
+            "style": "highlight-yellow"
+          },
+          {
+            "text": "，问号处应为"
+          },
+          {
+            "text": "6",
+            "style": "highlight-yellow"
+          },
+          {
+            "text": "个。"
+          }
+        ],
+        [
+          {
+            "text": "【对照选项】",
+            "style": "strong"
+          },
+          {
+            "text": "C 的直角数为 6；A、B、D 的直角数不等于 6。"
+          }
+        ],
+        [
+          {
+            "text": "【答案】",
+            "style": "strong"
+          },
+          {
+            "text": "选 "
+          },
+          {
+            "text": "C",
+            "style": "highlight-green"
+          },
+          {
+            "text": "。"
+          }
+        ]
+      ],
+      "answerVerified": true,
+      "answerSource": "answer-key",
+      "answerNote": "讲义参考答案 印104–105：第五节 数量规律 直角",
+      "showAnalysisToggle": true,
+      "defaultShowAnalysis": false
+    },
+    {
+      "id": "tuxing-c4-p9-b9",
+      "type": "tip",
+      "variant": "summary",
+      "title": "本页总结",
+      "content": [
+        [
+          {
+            "text": "直角优先看直角三角形、十字架、矩形；直角少时数直角，直角多时数笔画。"
+          }
+        ],
+        [
+          {
+            "text": "“十字架”与“田”要区分：田字直角太多，改数笔画。"
+          }
+        ],
+        [
+          {
+            "text": "白色框数外直角，黑色框不数外直角。"
+          }
+        ]
+      ]
+    },
+    {
+      "id": "tuxing-c4-p9-b10",
+      "type": "media",
+      "title": "第四讲章末：数量规律 3+3 导图",
+      "src": "assets/15e45d8e62877bca3d0253b89358e175ba75fa8da00ca9973e5bf0ecd115e170.png",
+      "alt": "数量规律 3+3 思维导图",
+      "maxWidth": "min(52rem, 100%)",
+      "caption": "笔记P121：数量规律（面、笔画、点、线、元素、直角）的完整分支与易错点；来自 3+3 思维导图。"
+    },
+    {
+      "id": "tuxing-c4-p9-b11",
+      "type": "cta-panel",
+      "title": "下一讲",
+      "content": [
+        [
+          {
+            "text": "第四讲结束。下一讲进入图形关系：相离、包含、相交，以及共同图案与外框。"
+          }
+        ]
+      ],
+      "actions": [
+        {
+          "label": "进入第五讲 5.1",
+          "targetPageId": "tuxing-c5-p1"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,641 @@
+{
+  "id": "tuxing-c4-p2",
+  "nodeId": "tuxing-tuxing-c4-p2",
+  "title": "4.2 面：数量、运算与空间考平面",
+  "subtitle": "第四讲 · 4.2 面（讲义印44–47；笔记P31–33）",
+  "accessLevel": "free",
+  "accessible": true,
+  "intro": [
+    [
+      {
+        "text": "本页先建立“面”的定义：白色封闭区域才是面，黑色不是面；空间题按平面投影数，虚线也算面。"
+      }
+    ]
+  ],
+  "sectionNav": {
+    "title": "本页导航",
+    "items": [
+      {
+        "id": "tuxing-c4-p2-nav-1",
+        "label": "面的定义",
+        "targetBlockId": "tuxing-c4-p2-b2"
+      },
+      {
+        "id": "tuxing-c4-p2-nav-2",
+        "label": "三类考法",
+        "targetBlockId": "tuxing-c4-p2-b3"
+      },
+      {
+        "id": "tuxing-c4-p2-nav-3",
+        "label": "黑面 vs 虚线",
+        "targetBlockId": "tuxing-c4-p2-b4"
+      },
+      {
+        "id": "tuxing-c4-p2-nav-4",
+        "label": "例1",
+        "targetBlockId": "tuxing-c4-p2-q01"
+      },
+      {
+        "id": "tuxing-c4-p2-nav-5",
+        "label": "例3",
+        "targetBlockId": "tuxing-c4-p2-q03"
+      },
+      {
+        "id": "tuxing-c4-p2-nav-6",
+        "label": "本页总结",
+        "targetBlockId": "tuxing-c4-p2-b9"
+      }
+    ]
+  },
+  "blocks": [
+    {
+      "id": "tuxing-c4-p2-b1",
+      "type": "section-heading",
+      "title": "一、什么是“面”",
+      "subtitle": "白色封闭区域；黑色不是面"
+    },
+    {
+      "id": "tuxing-c4-p2-b2",
+      "type": "key-point",
+      "title": "面的定义",
+      "revealVariant": "list",
+      "points": [
+        {
+          "content": [
+            {
+              "text": "面：",
+              "style": "strong"
+            },
+            {
+              "text": "白色的封闭区域；由线条围成，内部是空白。"
+            }
+          ]
+        },
+        {
+          "content": [
+            {
+              "text": "黑色不是面：",
+              "style": "strong"
+            },
+            {
+              "text": "黑色区域再大也不数；只有白色封闭区域才算面。"
+            }
+          ]
+        },
+        {
+          "content": [
+            {
+              "text": "虚线也算面：",
+              "style": "strong"
+            },
+            {
+              "text": "立体图中的虚线围成的区域，按平面投影数面。"
+            }
+          ]
+        },
+        {
+          "content": [
+            {
+              "text": "生活化图形：",
+              "style": "strong"
+            },
+            {
+              "text": "云朵、太阳等生活化图形，先看封闭面是否明显。"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tuxing-c4-p2-b3",
+      "type": "key-point",
+      "title": "面数量的三类基础考法",
+      "revealVariant": "list",
+      "points": [
+        {
+          "content": [
+            {
+              "text": "普通分割：",
+              "style": "strong"
+            },
+            {
+              "text": "正方形/圆形被线条分割，直接数白色区域。"
+            }
+          ]
+        },
+        {
+          "content": [
+            {
+              "text": "汉字/字母/数字：",
+              "style": "strong"
+            },
+            {
+              "text": "数字母/汉字围成的封闭面；如 B=2、A=1、中=1。"
+            }
+          ]
+        },
+        {
+          "content": [
+            {
+              "text": "空间：",
+              "style": "strong"
+            },
+            {
+              "text": "立体图按平面投影数面；虚线部分也算面。"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tuxing-c4-p2-b4",
+      "type": "compare",
+      "title": "黑色不是面 vs 虚线也算面",
+      "leftTitle": "黑色区域",
+      "rightTitle": "虚线区域",
+      "leftItems": [
+        {
+          "content": [
+            {
+              "text": "黑色再大也不数"
+            }
+          ]
+        },
+        {
+          "content": [
+            {
+              "text": "不要把黑块当封闭面"
+            }
+          ]
+        },
+        {
+          "content": [
+            {
+              "text": "看白色空白"
+            }
+          ]
+        }
+      ],
+      "rightItems": [
+        {
+          "content": [
+            {
+              "text": "立体图的虚线围成面"
+            }
+          ]
+        },
+        {
+          "content": [
+            {
+              "text": "按平面投影数"
+            }
+          ]
+        },
+        {
+          "content": [
+            {
+              "text": "虚线部分也算面"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tuxing-c4-p2-b5",
+      "type": "table",
+      "title": "面数量的判定信号",
+      "columns": [
+        "信号",
+        "做法",
+        "注意"
+      ],
+      "rows": [
+        [
+          "图形被线条分割",
+          "数白色封闭区域",
+          "黑色不是面"
+        ],
+        [
+          "字母/汉字/数字",
+          "数封闭面",
+          "大小写、字体要看清"
+        ],
+        [
+          "立体图/虚线",
+          "按平面投影数",
+          "虚线也算面"
+        ],
+        [
+          "生活化图形",
+          "看封闭面是否明显",
+          "不要数黑色"
+        ]
+      ]
+    },
+    {
+      "id": "tuxing-c4-p2-q01",
+      "type": "example-reveal",
+      "source": "【23安徽事业】",
+      "sourceBadgeVariant": "heading",
+      "title": "例1 面数量 · 讲义印45/笔记P31",
+      "isRealQuestion": true,
+      "wrongNotebookEligible": false,
+      "questionId": 1,
+      "stem": "从所给的四个选项中，选择最合适的一个填入问号处，使之呈现一定的规律性。",
+      "stemMedia": {
+        "src": "assets/12bba3895ebf0b9a04a312fa0bd321f09366a2d9a61448317283e980309975d3.png",
+        "alt": "例1 面数量 题干图",
+        "maxWidth": "min(44rem, 100%)"
+      },
+      "options": [
+        {
+          "key": "A",
+          "text": [],
+          "media": {
+            "src": "assets/94632a6f2052e54782c0cf74e58b66466a2fe227b8fd5c1130c9abb447a3b84f.png",
+            "alt": "例1 面数量 选项 A",
+            "maxWidth": "min(8.5rem, 100%)"
+          }
+        },
+        {
+          "key": "B",
+          "text": [],
+          "media": {
+            "src": "assets/31a20a28393dd45b5126742ac900330f05ddc3e38f274c482b330ed3c8fc1614.png",
+            "alt": "例1 面数量 选项 B",
+            "maxWidth": "min(8.5rem, 100%)"
+          }
+        },
+        {
+          "key": "C",
+          "text": [],
+          "media": {
+            "src": "assets/7c80134239414d1e0c30df5bc745d331530f1fde9e337693bc2e2ac14dfaf4df.png",
+            "alt": "例1 面数量 选项 C",
+            "maxWidth": "min(8.5rem, 100%)"
+          }
+        },
+        {
+          "key": "D",
+          "text": [],
+          "media": {
+            "src": "assets/4c6c222deddcb11ea73cb6590235286c6d3aaf2c16c88a11e532af0d2cd90d34.png",
+            "alt": "例1 面数量 选项 D",
+            "maxWidth": "min(8.5rem, 100%)"
+          }
+        }
+      ],
+      "answer": "D",
+      "analysis": [
+        [
+          {
+            "text": "【识别入口】",
+            "style": "strong"
+          },
+          {
+            "text": "图案不同、无明显对称，图形被线条分割→数面。"
+          }
+        ],
+        [
+          {
+            "text": "【规律】",
+            "style": "strong"
+          },
+          {
+            "text": "面数量依次为"
+          },
+          {
+            "text": "3、4、5、6",
+            "style": "highlight-yellow"
+          },
+          {
+            "text": "，每次 +1，问号处应为"
+          },
+          {
+            "text": "7",
+            "style": "highlight-yellow"
+          },
+          {
+            "text": "个面。"
+          }
+        ],
+        [
+          {
+            "text": "【对照选项】",
+            "style": "strong"
+          },
+          {
+            "text": "A 3 面、B 5 面、C 6 面、D 7 面。"
+          }
+        ],
+        [
+          {
+            "text": "【答案】",
+            "style": "strong"
+          },
+          {
+            "text": "选 "
+          },
+          {
+            "text": "D",
+            "style": "highlight-green"
+          },
+          {
+            "text": "。"
+          }
+        ]
+      ],
+      "answerVerified": true,
+      "answerSource": "answer-key",
+      "answerNote": "讲义参考答案 印104–105：第五节 数量规律 面",
+      "showAnalysisToggle": true,
+      "defaultShowAnalysis": false
+    },
+    {
+      "id": "tuxing-c4-p2-q02",
+      "type": "example-reveal",
+      "source": "【25河南事业】",
+      "sourceBadgeVariant": "heading",
+      "title": "例2 面数量：汉字/字母/数字 · 讲义印45/笔记P32",
+      "isRealQuestion": true,
+      "wrongNotebookEligible": false,
+      "questionId": 2,
+      "stem": "从所给的四个选项中，选择最合适的一个填入问号处，使之呈现一定的规律性。",
+      "stemMedia": {
+        "src": "assets/d44a59874f8d394b377e66319a3e73c83e0164f04decbf6152e3b0ffeb49e1a4.png",
+        "alt": "例2 面数量：汉字/字母/数字 题干图",
+        "maxWidth": "min(44rem, 100%)"
+      },
+      "options": [
+        {
+          "key": "A",
+          "text": [],
+          "media": {
+            "src": "assets/4a8a57dff26ce9620e1c5267a3ceac00c9b99d43955d2ff1273ca838ec3baeb4.png",
+            "alt": "例2 面数量：汉字/字母/数字 选项 A",
+            "maxWidth": "min(8.5rem, 100%)"
+          }
+        },
+        {
+          "key": "B",
+          "text": [],
+          "media": {
+            "src": "assets/b702a30638c10179d318a65f5ee0ce1c7a7fb661b813a928489d355e6a4bf809.png",
+            "alt": "例2 面数量：汉字/字母/数字 选项 B",
+            "maxWidth": "min(8.5rem, 100%)"
+          }
+        },
+        {
+          "key": "C",
+          "text": [],
+          "media": {
+            "src": "assets/0f0cb082033467b8f23027fd81a23fe4242dea3cd4d151d32b60194977a0ad9e.png",
+            "alt": "例2 面数量：汉字/字母/数字 选项 C",
+            "maxWidth": "min(8.5rem, 100%)"
+          }
+        },
+        {
+          "key": "D",
+          "text": [],
+          "media": {
+            "src": "assets/4f7b6b2aedbf0f04ed15830e2a7c1db98c6563f88f13fad39aa6295a32c49c1f.png",
+            "alt": "例2 面数量：汉字/字母/数字 选项 D",
+            "maxWidth": "min(8.5rem, 100%)"
+          }
+        }
+      ],
+      "answer": "B",
+      "analysis": [
+        [
+          {
+            "text": "【识别入口】",
+            "style": "strong"
+          },
+          {
+            "text": "九宫格都是字母组合，字母 T 的转角不是曲线，优先数字母围成的封闭面。"
+          }
+        ],
+        [
+          {
+            "text": "【规律】",
+            "style": "strong"
+          },
+          {
+            "text": "第一行每词"
+          },
+          {
+            "text": "1 个面",
+            "style": "highlight-yellow"
+          },
+          {
+            "text": "，第二行每词"
+          },
+          {
+            "text": "2 个面",
+            "style": "highlight-yellow"
+          },
+          {
+            "text": "，第三行每词"
+          },
+          {
+            "text": "3 个面",
+            "style": "highlight-yellow"
+          },
+          {
+            "text": "；问号处应为 3 个面。"
+          }
+        ],
+        [
+          {
+            "text": "【对照选项】",
+            "style": "strong"
+          },
+          {
+            "text": "OAT 2 面、BAM 3 面、TIP 1 面、LAM 1 面。"
+          }
+        ],
+        [
+          {
+            "text": "【答案】",
+            "style": "strong"
+          },
+          {
+            "text": "选 "
+          },
+          {
+            "text": "B",
+            "style": "highlight-green"
+          },
+          {
+            "text": "。"
+          }
+        ]
+      ],
+      "answerVerified": true,
+      "answerSource": "answer-key",
+      "answerNote": "讲义参考答案 印104–105：第五节 数量规律 面",
+      "showAnalysisToggle": true,
+      "defaultShowAnalysis": false
+    },
+    {
+      "id": "tuxing-c4-p2-q03",
+      "type": "example-reveal",
+      "source": "【23上海】",
+      "sourceBadgeVariant": "heading",
+      "title": "例3 面数量：空间 · 讲义印45/笔记P32",
+      "isRealQuestion": true,
+      "wrongNotebookEligible": false,
+      "questionId": 3,
+      "stem": "下列选项中，符合所给图形的变化规律的是：",
+      "stemMedia": {
+        "src": "assets/33fea87d6a365bf2cba6fe2d4cee1a4eaed28321a54867d642175c98bc860311.png",
+        "alt": "例3 面数量：空间 题干图",
+        "maxWidth": "min(44rem, 100%)"
+      },
+      "options": [
+        {
+          "key": "A",
+          "text": [],
+          "media": {
+            "src": "assets/a243df426ac7b299efd48d3c30310db4a7e62388bb39379e133f711484a7beb6.png",
+            "alt": "例3 面数量：空间 选项 A",
+            "maxWidth": "min(8.5rem, 100%)"
+          }
+        },
+        {
+          "key": "B",
+          "text": [],
+          "media": {
+            "src": "assets/ad10b4f141e34dce65a26b851b3e7274e4cbe0bf04385bff807985fbacab650a.png",
+            "alt": "例3 面数量：空间 选项 B",
+            "maxWidth": "min(8.5rem, 100%)"
+          }
+        },
+        {
+          "key": "C",
+          "text": [],
+          "media": {
+            "src": "assets/5b7288abfa7890f301e34128ec4041831794c2c90c3515f0fc2142f46eb70b69.png",
+            "alt": "例3 面数量：空间 选项 C",
+            "maxWidth": "min(8.5rem, 100%)"
+          }
+        },
+        {
+          "key": "D",
+          "text": [],
+          "media": {
+            "src": "assets/ba009e75b3382310a86235b65bef0021a08f993b7a97f03895695210162be2dd.png",
+            "alt": "例3 面数量：空间 选项 D",
+            "maxWidth": "min(8.5rem, 100%)"
+          }
+        }
+      ],
+      "answer": "C",
+      "analysis": [
+        [
+          {
+            "text": "【识别入口】",
+            "style": "strong"
+          },
+          {
+            "text": "图形是立体图，出现虚线；空间题不要想立体，按“平面投影”数面，虚线也算面。"
+          }
+        ],
+        [
+          {
+            "text": "【规律】",
+            "style": "strong"
+          },
+          {
+            "text": "面数依次"
+          },
+          {
+            "text": "4、6、8、10",
+            "style": "highlight-yellow"
+          },
+          {
+            "text": "，每次 +2；问号处应为"
+          },
+          {
+            "text": "10",
+            "style": "highlight-yellow"
+          },
+          {
+            "text": "面。"
+          }
+        ],
+        [
+          {
+            "text": "【对照选项】",
+            "style": "strong"
+          },
+          {
+            "text": "C 的底面+侧面共 10 面；A 7、B 8、D 太多。"
+          }
+        ],
+        [
+          {
+            "text": "【答案】",
+            "style": "strong"
+          },
+          {
+            "text": "选 "
+          },
+          {
+            "text": "C",
+            "style": "highlight-green"
+          },
+          {
+            "text": "。"
+          }
+        ]
+      ],
+      "answerVerified": true,
+      "answerSource": "answer-key",
+      "answerNote": "讲义参考答案 印104–105：第五节 数量规律 面",
+      "showAnalysisToggle": true,
+      "defaultShowAnalysis": false
+    },
+    {
+      "id": "tuxing-c4-p2-b9",
+      "type": "tip",
+      "variant": "summary",
+      "title": "本页总结",
+      "content": [
+        [
+          {
+            "text": "面是白色封闭区域；黑色不是面，虚线也算面。"
+          }
+        ],
+        [
+          {
+            "text": "基础三类：普通分割、汉字/字母/数字、空间。"
+          }
+        ],
+        [
+          {
+            "text": "面数量先数清，再考虑面与面的运算。"
+          }
+        ]
+      ]
+    },
+    {
+      "id": "tuxing-c4-p2-b10",
+      "type": "cta-panel",
+      "title": "下一讲",
+      "content": [
+        [
+          {
+            "text": "面数量只是入口。下一讲进入面的细化：所有面、大小面、相同面。"
+          }
+        ]
+      ],
+      "actions": [
+        {
+          "label": "进入 4.3 面的细化",
+          "targetPageId": "tuxing-c4-p3"
+        }
+      ]
+    }
+  ]
+}

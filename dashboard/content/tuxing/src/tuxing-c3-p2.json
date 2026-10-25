@@ -1,0 +1,1698 @@
+{
+  "id": "tuxing-c3-p2",
+  "nodeId": "tuxing-tuxing-c3-p2",
+  "title": "3.2 对称性：识别、细化与多个规则图形",
+  "subtitle": "第三讲 · 3.2 对称性（讲义印33–39；笔记P22–27）",
+  "accessLevel": "free",
+  "accessible": true,
+  "intro": [
+    [
+      {
+        "text": "本页用 12 道题建立对称题的固定动作：先识别轴对称/中心对称，再按“方向→数量→与原图关系→多个图形”逐层细化。"
+      }
+    ]
+  ],
+  "sectionNav": {
+    "title": "本页导航",
+    "items": [
+      {
+        "id": "tuxing-c3-p2-nav-1",
+        "label": "对称识别",
+        "targetBlockId": "tuxing-c3-p2-b2"
+      },
+      {
+        "id": "tuxing-c3-p2-nav-2",
+        "label": "五步细化",
+        "targetBlockId": "tuxing-c3-p2-b3"
+      },
+      {
+        "id": "tuxing-c3-p2-nav-3",
+        "label": "轴对称 vs 中心对称",
+        "targetBlockId": "tuxing-c3-p2-b4"
+      },
+      {
+        "id": "tuxing-c3-p2-nav-4",
+        "label": "例1",
+        "targetBlockId": "tuxing-c3-p2-q01"
+      },
+      {
+        "id": "tuxing-c3-p2-nav-5",
+        "label": "例6",
+        "targetBlockId": "tuxing-c3-p2-q06"
+      },
+      {
+        "id": "tuxing-c3-p2-nav-6",
+        "label": "例11",
+        "targetBlockId": "tuxing-c3-p2-q11"
+      }
+    ]
+  },
+  "blocks": [
+    {
+      "id": "tuxing-c3-p2-b1",
+      "type": "section-heading",
+      "title": "一、对称题：先识别，再细化",
+      "subtitle": "规则、美观 → 对称 → 轴对称/中心对称"
+    },
+    {
+      "id": "tuxing-c3-p2-b2",
+      "type": "key-point",
+      "title": "对称性识别",
+      "revealVariant": "list",
+      "points": [
+        {
+          "content": [
+            {
+              "text": "轴对称：",
+              "style": "strong"
+            },
+            {
+              "text": "出现“等腰”元素，能画出一条对称轴；如等腰三角形、箭头、笑脸。"
+            }
+          ]
+        },
+        {
+          "content": [
+            {
+              "text": "中心对称：",
+              "style": "strong"
+            },
+            {
+              "text": "平行四边形、N/Z/S 变形、相同图形反着放，旋转 180° 重合。"
+            }
+          ]
+        },
+        {
+          "content": [
+            {
+              "text": "轴对称+中心对称：",
+              "style": "strong"
+            },
+            {
+              "text": "存在相互垂直的对称轴；如圆、正方形、正六边形。"
+            }
+          ]
+        },
+        {
+          "content": [
+            {
+              "text": "注意：",
+              "style": "strong"
+            },
+            {
+              "text": "外框对称不代表整体对称，内部填充/阴影可能破坏对称。"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tuxing-c3-p2-b3",
+      "type": "key-point",
+      "title": "对称轴的五步细化",
+      "revealVariant": "list",
+      "points": [
+        {
+          "content": [
+            {
+              "text": "① 方向：",
+              "style": "strong"
+            },
+            {
+              "text": "只有 1 条轴时，先看轴的方向（横/竖/斜/旋转）。"
+            }
+          ]
+        },
+        {
+          "content": [
+            {
+              "text": "② 数量：",
+              "style": "strong"
+            },
+            {
+              "text": "多条轴时，数轴的条数（常见 2、3、4、无数条）。"
+            }
+          ]
+        },
+        {
+          "content": [
+            {
+              "text": "③ 与原图关系：",
+              "style": "strong"
+            },
+            {
+              "text": "轴是否经过线、面、点，是否与某条线重合。"
+            }
+          ]
+        },
+        {
+          "content": [
+            {
+              "text": "④ 与笔画：",
+              "style": "strong"
+            },
+            {
+              "text": "轴穿过的面数/点数可与笔画数联动。"
+            }
+          ]
+        },
+        {
+          "content": [
+            {
+              "text": "⑤ 多个图形：",
+              "style": "strong"
+            },
+            {
+              "text": "1+1 看两轴平行/垂直/相交；N+N 先识别再运算。"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tuxing-c3-p2-b4",
+      "type": "compare",
+      "title": "轴对称 vs 中心对称",
+      "leftTitle": "轴对称",
+      "rightTitle": "中心对称",
+      "leftItems": [
+        {
+          "content": [
+            {
+              "text": "能画出一条对称轴"
+            }
+          ]
+        },
+        {
+          "content": [
+            {
+              "text": "沿轴对折后两边重合"
+            }
+          ]
+        },
+        {
+          "content": [
+            {
+              "text": "等腰三角形、箭头、笑脸"
+            }
+          ]
+        }
+      ],
+      "rightItems": [
+        {
+          "content": [
+            {
+              "text": "旋转 180° 后与原图重合"
+            }
+          ]
+        },
+        {
+          "content": [
+            {
+              "text": "平行四边形、N/Z/S 变形"
+            }
+          ]
+        },
+        {
+          "content": [
+            {
+              "text": "相同图形反着放"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tuxing-c3-p2-b5",
+      "type": "table",
+      "title": "对称轴与原图的关系",
+      "columns": [
+        "关系",
+        "看什么",
+        "典型题"
+      ],
+      "rows": [
+        [
+          "轴与线",
+          "轴是否与图中的线重合",
+          "例7"
+        ],
+        [
+          "轴与面",
+          "轴穿过几个面",
+          "例8"
+        ],
+        [
+          "轴与点",
+          "轴经过几个点",
+          "例9"
+        ],
+        [
+          "轴与笔画",
+          "轴穿过的面/点与笔画数联动",
+          "例10"
+        ]
+      ],
+      "caption": "方向、数量都无答案时，再走“轴与原图”的关系。"
+    },
+    {
+      "id": "tuxing-c3-p2-b6",
+      "type": "flow",
+      "title": "对称题做题顺序",
+      "steps": [
+        {
+          "title": "识别",
+          "description": "先判断轴对称/中心对称/两者都有。"
+        },
+        {
+          "title": "方向",
+          "description": "只有 1 条轴，先看轴的方向。"
+        },
+        {
+          "title": "数量",
+          "description": "多条轴，数轴的条数。"
+        },
+        {
+          "title": "关系",
+          "description": "方向、数量无答案，看轴与线/面/点的关系。"
+        },
+        {
+          "title": "多图形",
+          "description": "1+1 看轴间关系；N+N 先识别再运算。"
+        }
+      ]
+    },
+    {
+      "id": "tuxing-c3-p2-b7",
+      "type": "section-heading",
+      "title": "二、识别与方向（例1–例5）"
+    },
+    {
+      "id": "tuxing-c3-p2-q01",
+      "type": "example-reveal",
+      "source": "【26辽宁】",
+      "sourceBadgeVariant": "heading",
+      "title": "例1 对称轴识别 · 讲义印34/笔记P22",
+      "isRealQuestion": true,
+      "wrongNotebookEligible": false,
+      "questionId": 1,
+      "stem": "把下面的六个图形分为两类，使每一类图形都有各自的共同特征或规律，分类正确的一项是：",
+      "stemMedia": {
+        "src": "assets/470f2ba3841d59333a260eab47025201ee68ca904160a9124aa5c8cd2227865d.png",
+        "alt": "例1 对称轴识别 题干图",
+        "maxWidth": "min(44rem, 100%)"
+      },
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "①②③，④⑤⑥"
+            }
+          ]
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "①③④，②⑤⑥"
+            }
+          ]
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "①④⑤，②③⑥"
+            }
+          ]
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "①②⑥，③④⑤"
+            }
+          ]
+        }
+      ],
+      "answer": "C",
+      "analysis": [
+        [
+          {
+            "text": "【识别入口】",
+            "style": "strong"
+          },
+          {
+            "text": "每幅图案不同，但都很“规则”“美观”，优先走属性规律→对称性。"
+          }
+        ],
+        [
+          {
+            "text": "【规律】",
+            "style": "strong"
+          },
+          {
+            "text": "①④⑤既有轴对称又有中心对称：①沙漏有横竖两条轴，④同心圆有无数条轴，⑤同心方框有四条轴并能旋转 180° 重合；②③⑥只有轴对称：②箭头、③“中”、⑥笑脸都只有一条竖直轴。"
+          }
+        ],
+        [
+          {
+            "text": "【对照选项】",
+            "style": "strong"
+          },
+          {
+            "text": "C 把①④⑤与②③⑥分开，正好对应“轴对称+中心对称”与“只有轴对称”。"
+          }
+        ],
+        [
+          {
+            "text": "【答案】",
+            "style": "strong"
+          },
+          {
+            "text": "选 "
+          },
+          {
+            "text": "C",
+            "style": "highlight-green"
+          },
+          {
+            "text": "。"
+          }
+        ]
+      ],
+      "answerVerified": true,
+      "answerSource": "answer-key",
+      "answerNote": "讲义参考答案 印104–105：第四节 属性规律 对称",
+      "showAnalysisToggle": true,
+      "defaultShowAnalysis": false
+    },
+    {
+      "id": "tuxing-c3-p2-q02",
+      "type": "example-reveal",
+      "source": "【26天津事业】",
+      "sourceBadgeVariant": "heading",
+      "title": "例2 对称轴识别：题型创新 · 讲义印34/笔记P23",
+      "isRealQuestion": true,
+      "wrongNotebookEligible": false,
+      "questionId": 2,
+      "stem": "以下五个图形中，去掉一条直线后即成为轴对称图形的有几个？",
+      "stemMedia": {
+        "src": "assets/2e3d43b5f4f3593d1f8efada3d22b85bcc2b09411cc1bdbdf3f3814cd36ab62c.png",
+        "alt": "例2 对称轴识别：题型创新 题干图",
+        "maxWidth": "min(44rem, 100%)"
+      },
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "1"
+            }
+          ]
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "2"
+            }
+          ]
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "3"
+            }
+          ]
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "4"
+            }
+          ]
+        }
+      ],
+      "answer": "C",
+      "analysis": [
+        [
+          {
+            "text": "【识别入口】",
+            "style": "strong"
+          },
+          {
+            "text": "五个图形都不完全对称，题目要求“去掉一条直线后成为轴对称”，先给每幅图找候选对称轴，再删多余线。"
+          }
+        ],
+        [
+          {
+            "text": "【规律】",
+            "style": "strong"
+          },
+          {
+            "text": "①沿中间竖轴删去右侧多余斜线可对称；③沿斜轴删去一条交叉线可对称；⑤沿竖轴删去一条斜线可对称；②、④删一条仍无法消除不对称因素。共 "
+          },
+          {
+            "text": "3",
+            "style": "highlight-yellow"
+          },
+          {
+            "text": " 个。"
+          }
+        ],
+        [
+          {
+            "text": "【对照选项】",
+            "style": "strong"
+          },
+          {
+            "text": "3 对应 C；A、B、D 分别是 1、2、4 个，均不符。"
+          }
+        ],
+        [
+          {
+            "text": "【答案】",
+            "style": "strong"
+          },
+          {
+            "text": "选 "
+          },
+          {
+            "text": "C",
+            "style": "highlight-green"
+          },
+          {
+            "text": "。"
+          }
+        ]
+      ],
+      "answerVerified": true,
+      "answerSource": "answer-key",
+      "answerNote": "讲义参考答案 印104–105：第四节 属性规律 对称",
+      "showAnalysisToggle": true,
+      "defaultShowAnalysis": false
+    },
+    {
+      "id": "tuxing-c3-p2-q03",
+      "type": "example-reveal",
+      "source": "【24江西】",
+      "sourceBadgeVariant": "heading",
+      "title": "例3 对称轴识别：A 与非 A · 讲义印35/笔记P23",
+      "isRealQuestion": true,
+      "wrongNotebookEligible": false,
+      "questionId": 3,
+      "stem": "把下面的六个图形分为两类，使每一类图形都有各自的共同特征或规律，分类正确的一项是：",
+      "stemMedia": {
+        "src": "assets/be14677a99ebe54b427087fac28ae719affa5e40d7c09eb8bbfb3f10af09c80e.png",
+        "alt": "例3 对称轴识别：A 与非 A 题干图",
+        "maxWidth": "min(44rem, 100%)"
+      },
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "①④⑥，②③⑤"
+            }
+          ]
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "①②③，④⑤⑥"
+            }
+          ]
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "①⑤⑥，②③④"
+            }
+          ]
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "①③⑤，②④⑥"
+            }
+          ]
+        }
+      ],
+      "answer": "C",
+      "analysis": [
+        [
+          {
+            "text": "【识别入口】",
+            "style": "strong"
+          },
+          {
+            "text": "六幅图都带外框，但内部填充不同；先看整体能否画对称轴，注意“内部填充”会破坏对称。"
+          }
+        ],
+        [
+          {
+            "text": "【规律】",
+            "style": "strong"
+          },
+          {
+            "text": "②③④可画出对称轴：②的星形与黑块、③的六边形网格、④的星形与黑块组合整体对称；①⑤⑥的内部阴影或缺口使整体"
+          },
+          {
+            "text": "非轴对称",
+            "style": "highlight-yellow"
+          },
+          {
+            "text": "，不能只看外框。"
+          }
+        ],
+        [
+          {
+            "text": "【对照选项】",
+            "style": "strong"
+          },
+          {
+            "text": "C 把①⑤⑥与②③④分开，对应“非轴对称 vs 轴对称”。"
+          }
+        ],
+        [
+          {
+            "text": "【答案】",
+            "style": "strong"
+          },
+          {
+            "text": "选 "
+          },
+          {
+            "text": "C",
+            "style": "highlight-green"
+          },
+          {
+            "text": "。"
+          }
+        ]
+      ],
+      "answerVerified": true,
+      "answerSource": "answer-key",
+      "answerNote": "讲义参考答案 印104–105：第四节 属性规律 对称",
+      "showAnalysisToggle": true,
+      "defaultShowAnalysis": false
+    },
+    {
+      "id": "tuxing-c3-p2-q04",
+      "type": "example-reveal",
+      "source": "【21上海事业】",
+      "sourceBadgeVariant": "heading",
+      "title": "例4 对称轴识别：整体 · 讲义印35/笔记P24",
+      "isRealQuestion": true,
+      "wrongNotebookEligible": false,
+      "questionId": 4,
+      "stem": "下列选项中，符合所给图形的变化规律的是：",
+      "stemMedia": {
+        "src": "assets/169dfb7a030a4f943c01156c5e7f883d09948ecdd41e3bdd77be1dc8c1680efa.png",
+        "alt": "例4 对称轴识别：整体 题干图",
+        "maxWidth": "min(44rem, 100%)"
+      },
+      "options": [
+        {
+          "key": "A",
+          "text": [],
+          "media": {
+            "src": "assets/8ab3fac6397d7d6c17164bf7fcca51d04f10c86063311baf0068a24d24b30d75.png",
+            "alt": "例4 对称轴识别：整体 选项 A",
+            "maxWidth": "min(8.5rem, 100%)"
+          }
+        },
+        {
+          "key": "B",
+          "text": [],
+          "media": {
+            "src": "assets/a47858a1f2c1b3133c9c15da805912d4f5e1cf4c5857b8112ac0d9205c831161.png",
+            "alt": "例4 对称轴识别：整体 选项 B",
+            "maxWidth": "min(8.5rem, 100%)"
+          }
+        },
+        {
+          "key": "C",
+          "text": [],
+          "media": {
+            "src": "assets/0d6b8cf4ff6334d88e62650bfe10ada85cc26d8427be40c8eb3b263097aa7a09.png",
+            "alt": "例4 对称轴识别：整体 选项 C",
+            "maxWidth": "min(8.5rem, 100%)"
+          }
+        },
+        {
+          "key": "D",
+          "text": [],
+          "media": {
+            "src": "assets/e316f62e0ad01cd8b78a48cf547e15516bfb248e3368945bb0fa5caeebee554f.png",
+            "alt": "例4 对称轴识别：整体 选项 D",
+            "maxWidth": "min(8.5rem, 100%)"
+          }
+        }
+      ],
+      "answer": "D",
+      "analysis": [
+        [
+          {
+            "text": "【识别入口】",
+            "style": "strong"
+          },
+          {
+            "text": "九宫格，每格是 3×3 小黑格/阴影格，相邻图不一样；先看整体对称，不要逐格做黑白运算。"
+          }
+        ],
+        [
+          {
+            "text": "【规律】",
+            "style": "strong"
+          },
+          {
+            "text": "每幅图都沿"
+          },
+          {
+            "text": "左下—右上对角线",
+            "style": "highlight-yellow"
+          },
+          {
+            "text": "整体对称，黑格与阴影格关于该对角线成对出现。"
+          }
+        ],
+        [
+          {
+            "text": "【对照选项】",
+            "style": "strong"
+          },
+          {
+            "text": "D 的图案关于同一对角线成对对称；A、B、C 在对角线两侧的黑/阴影格不配对。"
+          }
+        ],
+        [
+          {
+            "text": "【答案】",
+            "style": "strong"
+          },
+          {
+            "text": "选 "
+          },
+          {
+            "text": "D",
+            "style": "highlight-green"
+          },
+          {
+            "text": "。"
+          }
+        ]
+      ],
+      "answerVerified": true,
+      "answerSource": "answer-key",
+      "answerNote": "讲义参考答案 印104–105：第四节 属性规律 对称",
+      "showAnalysisToggle": true,
+      "defaultShowAnalysis": false
+    },
+    {
+      "id": "tuxing-c3-p2-q05",
+      "type": "example-reveal",
+      "source": "【25重庆事业】",
+      "sourceBadgeVariant": "heading",
+      "title": "例5 对称轴方向 · 讲义印36/笔记P24",
+      "isRealQuestion": true,
+      "wrongNotebookEligible": false,
+      "questionId": 5,
+      "stem": "从所给的四个选项中，选择最合适的一项填入问号处，使之呈现一定的规律性。",
+      "stemMedia": {
+        "src": "assets/7956002d6fef5d8950630472f97f12094a25593e8b40f4095b38610aa113a6a7.png",
+        "alt": "例5 对称轴方向 题干图",
+        "maxWidth": "min(44rem, 100%)"
+      },
+      "options": [
+        {
+          "key": "A",
+          "text": [],
+          "media": {
+            "src": "assets/500eeca7166bc030c856ccc231db9b5a5651126b4691227404dbe22752b460bd.png",
+            "alt": "例5 对称轴方向 选项 A",
+            "maxWidth": "min(8.5rem, 100%)"
+          }
+        },
+        {
+          "key": "B",
+          "text": [],
+          "media": {
+            "src": "assets/c81617ddf75b6b318eda2ed4bac9e63a80cdd7b3fc30b2724ab8d6a704feba3d.png",
+            "alt": "例5 对称轴方向 选项 B",
+            "maxWidth": "min(8.5rem, 100%)"
+          }
+        },
+        {
+          "key": "C",
+          "text": [],
+          "media": {
+            "src": "assets/42b096e8c5aab3fa9fcc84b2bbf094c7d7e3dfa74e577984c6527538e5a01cc2.png",
+            "alt": "例5 对称轴方向 选项 C",
+            "maxWidth": "min(8.5rem, 100%)"
+          }
+        },
+        {
+          "key": "D",
+          "text": [],
+          "media": {
+            "src": "assets/005a00f52bc40358cc8346465018a65be36ef8934fba4e0f59be7e37c72c6859.png",
+            "alt": "例5 对称轴方向 选项 D",
+            "maxWidth": "min(8.5rem, 100%)"
+          }
+        }
+      ],
+      "answer": "A",
+      "analysis": [
+        [
+          {
+            "text": "【识别入口】",
+            "style": "strong"
+          },
+          {
+            "text": "每幅都是零散线条，先看是否对称；线条本身不对称时，改为数对称轴。"
+          }
+        ],
+        [
+          {
+            "text": "【规律】",
+            "style": "strong"
+          },
+          {
+            "text": "每幅只有"
+          },
+          {
+            "text": "1 条",
+            "style": "highlight-yellow"
+          },
+          {
+            "text": "对称轴，且对称轴方向按顺时针"
+          },
+          {
+            "text": "45°",
+            "style": "highlight-yellow"
+          },
+          {
+            "text": "依次旋转。"
+          }
+        ],
+        [
+          {
+            "text": "【对照选项】",
+            "style": "strong"
+          },
+          {
+            "text": "A 的对称轴方向接在上一幅之后；B、C、D 的轴向或轴线数量不符。"
+          }
+        ],
+        [
+          {
+            "text": "【答案】",
+            "style": "strong"
+          },
+          {
+            "text": "选 "
+          },
+          {
+            "text": "A",
+            "style": "highlight-green"
+          },
+          {
+            "text": "。"
+          }
+        ]
+      ],
+      "answerVerified": true,
+      "answerSource": "answer-key",
+      "answerNote": "讲义参考答案 印104–105：第四节 属性规律 对称",
+      "showAnalysisToggle": true,
+      "defaultShowAnalysis": false
+    },
+    {
+      "id": "tuxing-c3-p2-b13",
+      "type": "section-heading",
+      "title": "三、数量与原图关系（例6–例10）"
+    },
+    {
+      "id": "tuxing-c3-p2-q06",
+      "type": "example-reveal",
+      "source": "【24福建事业】",
+      "sourceBadgeVariant": "heading",
+      "title": "例6 对称轴数量 · 讲义印36/笔记P25",
+      "isRealQuestion": true,
+      "wrongNotebookEligible": false,
+      "questionId": 6,
+      "stem": "把下面的图形分为两类，使每一类图形都有各自的相同特征或规律，分类正确的是：",
+      "stemMedia": {
+        "src": "assets/9e35086eb5a82850e8a90c0b80f87fcd7ad4e25f99ffe48046d6d7b931d2cde1.png",
+        "alt": "例6 对称轴数量 题干图",
+        "maxWidth": "min(44rem, 100%)"
+      },
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "①②⑥，③④⑤"
+            }
+          ]
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "①③⑤，②④⑥"
+            }
+          ]
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "①④⑥，②③⑤"
+            }
+          ]
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "①⑤⑥，②③④"
+            }
+          ]
+        }
+      ],
+      "answer": "C",
+      "analysis": [
+        [
+          {
+            "text": "【识别入口】",
+            "style": "strong"
+          },
+          {
+            "text": "六幅图都是规则图形加内部线条，先识别对称轴，再数轴的数量。"
+          }
+        ],
+        [
+          {
+            "text": "【规律】",
+            "style": "strong"
+          },
+          {
+            "text": "①④⑥各有"
+          },
+          {
+            "text": "3 条",
+            "style": "highlight-yellow"
+          },
+          {
+            "text": "对称轴，②③⑤各有"
+          },
+          {
+            "text": "4 条",
+            "style": "highlight-yellow"
+          },
+          {
+            "text": "对称轴。"
+          }
+        ],
+        [
+          {
+            "text": "【对照选项】",
+            "style": "strong"
+          },
+          {
+            "text": "C 把①④⑥与②③⑤分开，符合数量分组。"
+          }
+        ],
+        [
+          {
+            "text": "【答案】",
+            "style": "strong"
+          },
+          {
+            "text": "选 "
+          },
+          {
+            "text": "C",
+            "style": "highlight-green"
+          },
+          {
+            "text": "。"
+          }
+        ]
+      ],
+      "answerVerified": true,
+      "answerSource": "answer-key",
+      "answerNote": "讲义参考答案 印104–105：第四节 属性规律 对称",
+      "showAnalysisToggle": true,
+      "defaultShowAnalysis": false
+    },
+    {
+      "id": "tuxing-c3-p2-q07",
+      "type": "example-reveal",
+      "source": "【25浙江事业】",
+      "sourceBadgeVariant": "heading",
+      "title": "例7 对称轴与线 · 讲义印37/笔记P25",
+      "isRealQuestion": true,
+      "wrongNotebookEligible": false,
+      "questionId": 7,
+      "stem": "从所给的四个选项中，选择最合适的一个填入问号处，使之呈现一定的规律性。",
+      "stemMedia": {
+        "src": "assets/5f5c7b3f0b89e14e2d76d44c320b10152d5b010d1fc3db3f9bf417ff484bb4a4.png",
+        "alt": "例7 对称轴与线 题干图",
+        "maxWidth": "min(44rem, 100%)"
+      },
+      "options": [
+        {
+          "key": "A",
+          "text": [],
+          "media": {
+            "src": "assets/0f24b533b1928d83a368cc672da00df31fc357e372ff37786060dd735e7a106e.png",
+            "alt": "例7 对称轴与线 选项 A",
+            "maxWidth": "min(8.5rem, 100%)"
+          }
+        },
+        {
+          "key": "B",
+          "text": [],
+          "media": {
+            "src": "assets/3d9be38344aeea0b4396c574c33682f4d7414458b5381ec78a1bd2803f217df0.png",
+            "alt": "例7 对称轴与线 选项 B",
+            "maxWidth": "min(8.5rem, 100%)"
+          }
+        },
+        {
+          "key": "C",
+          "text": [],
+          "media": {
+            "src": "assets/9e1b92c981948e992e5b28167915b42c9b4f0cd95472e7917e51796642e270c0.png",
+            "alt": "例7 对称轴与线 选项 C",
+            "maxWidth": "min(8.5rem, 100%)"
+          }
+        },
+        {
+          "key": "D",
+          "text": [],
+          "media": {
+            "src": "assets/f95d51f68c7eca06d9db4dc0147f1f7b7e07c8b4e6237f5a13d0b2b0ab38c0b1.png",
+            "alt": "例7 对称轴与线 选项 D",
+            "maxWidth": "min(8.5rem, 100%)"
+          }
+        }
+      ],
+      "answer": "C",
+      "analysis": [
+        [
+          {
+            "text": "【识别入口】",
+            "style": "strong"
+          },
+          {
+            "text": "每幅只有一条对称轴，方向和数量都无唯一答案，改看“对称轴与原图线条”的关系。"
+          }
+        ],
+        [
+          {
+            "text": "【规律】",
+            "style": "strong"
+          },
+          {
+            "text": "①③⑤的对称轴与原图中的某条线"
+          },
+          {
+            "text": "重合",
+            "style": "highlight-yellow"
+          },
+          {
+            "text": "；②④⑥的对称轴不经过原图线条，只穿过空白或交点。"
+          }
+        ],
+        [
+          {
+            "text": "【对照选项】",
+            "style": "strong"
+          },
+          {
+            "text": "C 把①③⑤与②④⑥分开，符合“轴与线重合/不重合”。"
+          }
+        ],
+        [
+          {
+            "text": "【答案】",
+            "style": "strong"
+          },
+          {
+            "text": "选 "
+          },
+          {
+            "text": "C",
+            "style": "highlight-green"
+          },
+          {
+            "text": "。"
+          }
+        ]
+      ],
+      "answerVerified": true,
+      "answerSource": "answer-key",
+      "answerNote": "讲义参考答案 印104–105：第四节 属性规律 对称",
+      "showAnalysisToggle": true,
+      "defaultShowAnalysis": false
+    },
+    {
+      "id": "tuxing-c3-p2-q08",
+      "type": "example-reveal",
+      "source": "【26联考事业】",
+      "sourceBadgeVariant": "heading",
+      "title": "例8 对称轴与面 · 讲义印37/笔记P25",
+      "isRealQuestion": true,
+      "wrongNotebookEligible": false,
+      "questionId": 8,
+      "stem": "从所给的四个选项中，选择最合适的一个填入问号处，使之呈现一定的规律性。",
+      "stemMedia": {
+        "src": "assets/c0176267f3ce295a9fb30c00e071c1d6291a92e02fc6eee1802b9adff3b83fd0.png",
+        "alt": "例8 对称轴与面 题干图",
+        "maxWidth": "min(44rem, 100%)"
+      },
+      "options": [
+        {
+          "key": "A",
+          "text": [],
+          "media": {
+            "src": "assets/d8003f79392b8fa4135de511754fa71a9ad1e0b32ecdf1d7978cfecd28f5dee3.png",
+            "alt": "例8 对称轴与面 选项 A",
+            "maxWidth": "min(8.5rem, 100%)"
+          }
+        },
+        {
+          "key": "B",
+          "text": [],
+          "media": {
+            "src": "assets/655c97a0897b8e8db0b0dccdf98690cba1a0b30dbdb9e4630e3a621f52c58efb.png",
+            "alt": "例8 对称轴与面 选项 B",
+            "maxWidth": "min(8.5rem, 100%)"
+          }
+        },
+        {
+          "key": "C",
+          "text": [],
+          "media": {
+            "src": "assets/80089d1ddbc4e9426f7871dfe8dfb86a6e3a2a6ae5e8174dadd015923f41033f.png",
+            "alt": "例8 对称轴与面 选项 C",
+            "maxWidth": "min(8.5rem, 100%)"
+          }
+        },
+        {
+          "key": "D",
+          "text": [],
+          "media": {
+            "src": "assets/3ea70b45236ca392c6bb51f3dcd90f6bef3fd12521f2f2de811a56e28acf554f.png",
+            "alt": "例8 对称轴与面 选项 D",
+            "maxWidth": "min(8.5rem, 100%)"
+          }
+        }
+      ],
+      "answer": "A",
+      "analysis": [
+        [
+          {
+            "text": "【识别入口】",
+            "style": "strong"
+          },
+          {
+            "text": "每幅都轴对称，且对称轴穿过图形内部；看轴穿过的“面”的数量。"
+          }
+        ],
+        [
+          {
+            "text": "【规律】",
+            "style": "strong"
+          },
+          {
+            "text": "对称轴依次穿过"
+          },
+          {
+            "text": "1、2、3、4、5",
+            "style": "highlight-yellow"
+          },
+          {
+            "text": "个面，问号处应穿过"
+          },
+          {
+            "text": "6",
+            "style": "highlight-yellow"
+          },
+          {
+            "text": "个面。"
+          }
+        ],
+        [
+          {
+            "text": "【对照选项】",
+            "style": "strong"
+          },
+          {
+            "text": "A 的对称轴穿过 6 个面；B、C、D 穿过的面数不足或位置不对。"
+          }
+        ],
+        [
+          {
+            "text": "【答案】",
+            "style": "strong"
+          },
+          {
+            "text": "选 "
+          },
+          {
+            "text": "A",
+            "style": "highlight-green"
+          },
+          {
+            "text": "。"
+          }
+        ]
+      ],
+      "answerVerified": true,
+      "answerSource": "answer-key",
+      "answerNote": "讲义参考答案 印104–105：第四节 属性规律 对称",
+      "showAnalysisToggle": true,
+      "defaultShowAnalysis": false
+    },
+    {
+      "id": "tuxing-c3-p2-q09",
+      "type": "example-reveal",
+      "source": "【20国考】",
+      "sourceBadgeVariant": "heading",
+      "title": "例9 对称轴与点 · 讲义印38/笔记P26",
+      "isRealQuestion": true,
+      "wrongNotebookEligible": false,
+      "questionId": 9,
+      "stem": "把下面的六个图形分为两类，使每一类图形都有各自的共同特征或规律，分类正确的一项是：",
+      "stemMedia": {
+        "src": "assets/22bf2404b81c6e796448b0bd3d8964bf1d30d30b25f13b4ff8174d8738a21278.png",
+        "alt": "例9 对称轴与点 题干图",
+        "maxWidth": "min(44rem, 100%)"
+      },
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "①③④，②⑤⑥"
+            }
+          ]
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "①②⑥，③④⑤"
+            }
+          ]
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "①④⑤，②③⑥"
+            }
+          ]
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "①④⑥，②③⑤"
+            }
+          ]
+        }
+      ],
+      "answer": "C",
+      "analysis": [
+        [
+          {
+            "text": "【识别入口】",
+            "style": "strong"
+          },
+          {
+            "text": "六幅图都是不规则图形，但都能画出一条对称轴；方向和数量无规律，看轴与原图“点”的关系。"
+          }
+        ],
+        [
+          {
+            "text": "【规律】",
+            "style": "strong"
+          },
+          {
+            "text": "①④⑤的对称轴"
+          },
+          {
+            "text": "没有经过",
+            "style": "highlight-yellow"
+          },
+          {
+            "text": "原图的点；②③⑥的对称轴"
+          },
+          {
+            "text": "经过 2 个点",
+            "style": "highlight-yellow"
+          },
+          {
+            "text": "，端点在轴上。"
+          }
+        ],
+        [
+          {
+            "text": "【对照选项】",
+            "style": "strong"
+          },
+          {
+            "text": "C 分组①④⑤/②③⑥，与“轴过 0 点/2 点”一致。"
+          }
+        ],
+        [
+          {
+            "text": "【答案】",
+            "style": "strong"
+          },
+          {
+            "text": "选 "
+          },
+          {
+            "text": "C",
+            "style": "highlight-green"
+          },
+          {
+            "text": "。"
+          }
+        ]
+      ],
+      "answerVerified": true,
+      "answerSource": "answer-key",
+      "answerNote": "讲义参考答案 印104–105：第四节 属性规律 对称",
+      "showAnalysisToggle": true,
+      "defaultShowAnalysis": false
+    },
+    {
+      "id": "tuxing-c3-p2-q10",
+      "type": "example-reveal",
+      "source": "【20国考】",
+      "sourceBadgeVariant": "heading",
+      "title": "例10 对称轴与笔画 · 讲义印38/笔记P26",
+      "isRealQuestion": true,
+      "wrongNotebookEligible": false,
+      "questionId": 10,
+      "stem": "把下面的六个图形分为两类，使每一类图形都有各自的共同特征或规律，分类正确的一项是：",
+      "stemMedia": {
+        "src": "assets/928b73dba1397e27e62a9773072c1b9c2d6d8e17879d1ecc3d96090ac78fb8fe.png",
+        "alt": "例10 对称轴与笔画 题干图",
+        "maxWidth": "min(44rem, 100%)"
+      },
+      "options": [
+        {
+          "key": "A",
+          "text": [],
+          "media": {
+            "src": "assets/5f75007816df4666c85e97c307c3486072c374fb95c28f16f75cbe71927f74c4.png",
+            "alt": "例10 对称轴与笔画 选项 A",
+            "maxWidth": "min(8.5rem, 100%)"
+          }
+        },
+        {
+          "key": "B",
+          "text": [],
+          "media": {
+            "src": "assets/4c2b915e011cb84b3cb7d2d587a27fe228b2525cbbd99c8930d95f8f5daf59b6.png",
+            "alt": "例10 对称轴与笔画 选项 B",
+            "maxWidth": "min(8.5rem, 100%)"
+          }
+        },
+        {
+          "key": "C",
+          "text": [],
+          "media": {
+            "src": "assets/79ced8a86cac32cd3f8d40092b45979797fd2625b62f032a14ee9158d29b11f5.png",
+            "alt": "例10 对称轴与笔画 选项 C",
+            "maxWidth": "min(8.5rem, 100%)"
+          }
+        },
+        {
+          "key": "D",
+          "text": [],
+          "media": {
+            "src": "assets/592ec812db8f5581bf7ffb3a3114ccdc50e8bf7ba3d2868e85febb8141ac0c74.png",
+            "alt": "例10 对称轴与笔画 选项 D",
+            "maxWidth": "min(8.5rem, 100%)"
+          }
+        }
+      ],
+      "answer": "B",
+      "analysis": [
+        [
+          {
+            "text": "【识别入口】",
+            "style": "strong"
+          },
+          {
+            "text": "每幅由两个独立小图形组成，先拆开看；一个轴对称、一个中心对称，再结合笔画。"
+          }
+        ],
+        [
+          {
+            "text": "【规律】",
+            "style": "strong"
+          },
+          {
+            "text": "第一组的"
+          },
+          {
+            "text": "一笔画图形是轴对称图形",
+            "style": "highlight-yellow"
+          },
+          {
+            "text": "，第二组的"
+          },
+          {
+            "text": "一笔画图形是中心对称图形",
+            "style": "highlight-yellow"
+          },
+          {
+            "text": "；每幅都由一个一笔画小图和一个两笔画小图组成。"
+          }
+        ],
+        [
+          {
+            "text": "【对照选项】",
+            "style": "strong"
+          },
+          {
+            "text": "B 的拆分关系与第二组一致：一笔画部分中心对称，另一部分轴对称。"
+          }
+        ],
+        [
+          {
+            "text": "【答案】",
+            "style": "strong"
+          },
+          {
+            "text": "选 "
+          },
+          {
+            "text": "B",
+            "style": "highlight-green"
+          },
+          {
+            "text": "。"
+          }
+        ]
+      ],
+      "answerVerified": true,
+      "answerSource": "answer-key",
+      "answerNote": "讲义参考答案 印104–105：第四节 属性规律 对称",
+      "showAnalysisToggle": true,
+      "defaultShowAnalysis": false
+    },
+    {
+      "id": "tuxing-c3-p2-b19",
+      "type": "section-heading",
+      "title": "四、多个对称图形（例11–例12）"
+    },
+    {
+      "id": "tuxing-c3-p2-q11",
+      "type": "example-reveal",
+      "source": "【25江苏选调】",
+      "sourceBadgeVariant": "heading",
+      "title": "例11 多个对称图形：识别 · 讲义印38/笔记P26",
+      "isRealQuestion": true,
+      "wrongNotebookEligible": false,
+      "questionId": 11,
+      "stem": "从所给的四个选项中，选择最合适的一个填入问号处，使之呈现一定的规律性。",
+      "stemMedia": {
+        "src": "assets/2349eaeca3d5c167acf4d2aa52fb043fd5bcd5cb95269d3d7ea354160c2a60ca.png",
+        "alt": "例11 多个对称图形：识别 题干图",
+        "maxWidth": "min(44rem, 100%)"
+      },
+      "options": [
+        {
+          "key": "A",
+          "text": [],
+          "media": {
+            "src": "assets/5f2231adeafa2115ba093b2fc81c427fb0bb84d9a7d278ffec069319efa56c56.png",
+            "alt": "例11 多个对称图形：识别 选项 A",
+            "maxWidth": "min(8.5rem, 100%)"
+          }
+        },
+        {
+          "key": "B",
+          "text": [],
+          "media": {
+            "src": "assets/a4648067fb6b2e9e7aba0a1d13f1c94124926b6464230303caff1385906fb589.png",
+            "alt": "例11 多个对称图形：识别 选项 B",
+            "maxWidth": "min(8.5rem, 100%)"
+          }
+        },
+        {
+          "key": "C",
+          "text": [],
+          "media": {
+            "src": "assets/03957d23d41f28dcecc369426d7972f541f560883db79cc37a1516c6c16e9b5f.png",
+            "alt": "例11 多个对称图形：识别 选项 C",
+            "maxWidth": "min(8.5rem, 100%)"
+          }
+        },
+        {
+          "key": "D",
+          "text": [],
+          "media": {
+            "src": "assets/988276d559c6f2956c4084f26bea130ee9392999ee8605656f9113718cb5c223.png",
+            "alt": "例11 多个对称图形：识别 选项 D",
+            "maxWidth": "min(8.5rem, 100%)"
+          }
+        }
+      ],
+      "answer": "D",
+      "analysis": [
+        [
+          {
+            "text": "【识别入口】",
+            "style": "strong"
+          },
+          {
+            "text": "每幅都有内外两个图形，先内外分开；外框和内部图形各自都有规则属性。"
+          }
+        ],
+        [
+          {
+            "text": "【规律】",
+            "style": "strong"
+          },
+          {
+            "text": "外框",
+            "style": "highlight-yellow"
+          },
+          {
+            "text": "都是轴对称图形，"
+          },
+          {
+            "text": "内部",
+            "style": "highlight-yellow"
+          },
+          {
+            "text": "图形都是中心对称图形。"
+          }
+        ],
+        [
+          {
+            "text": "【对照选项】",
+            "style": "strong"
+          },
+          {
+            "text": "D 的外框轴对称、内部中心对称；A、B、C 至少一部分属性不符。"
+          }
+        ],
+        [
+          {
+            "text": "【答案】",
+            "style": "strong"
+          },
+          {
+            "text": "选 "
+          },
+          {
+            "text": "D",
+            "style": "highlight-green"
+          },
+          {
+            "text": "。"
+          }
+        ]
+      ],
+      "answerVerified": true,
+      "answerSource": "answer-key",
+      "answerNote": "讲义参考答案 印104–105：第四节 属性规律 对称",
+      "showAnalysisToggle": true,
+      "defaultShowAnalysis": false
+    },
+    {
+      "id": "tuxing-c3-p2-q12",
+      "type": "example-reveal",
+      "source": "【22贵州】",
+      "sourceBadgeVariant": "heading",
+      "title": "例12 多个对称图形：平行/垂直/相交 · 讲义印39/笔记P27",
+      "isRealQuestion": true,
+      "wrongNotebookEligible": false,
+      "questionId": 12,
+      "stem": "从所给的四个选项中，选择最合适的一个填入问号处，使之呈现一定的规律性。",
+      "stemMedia": {
+        "src": "assets/3167ca646ff350a951ba227b2e844a64bc532efd79ed88c3a22b2adc92e4ed6a.png",
+        "alt": "例12 多个对称图形：平行/垂直/相交 题干图",
+        "maxWidth": "min(44rem, 100%)"
+      },
+      "options": [
+        {
+          "key": "A",
+          "text": [],
+          "media": {
+            "src": "assets/ccf7ee816220b70e151149c0b45d724a5bd4505004095489e25dbe0c895c2ad5.png",
+            "alt": "例12 多个对称图形：平行/垂直/相交 选项 A",
+            "maxWidth": "min(8.5rem, 100%)"
+          }
+        },
+        {
+          "key": "B",
+          "text": [],
+          "media": {
+            "src": "assets/f7938e7379f103ad73463987dc2f74c0da26887eca2f832bb15d4ec243509028.png",
+            "alt": "例12 多个对称图形：平行/垂直/相交 选项 B",
+            "maxWidth": "min(8.5rem, 100%)"
+          }
+        },
+        {
+          "key": "C",
+          "text": [],
+          "media": {
+            "src": "assets/bcd943a74502334171f651bf4dd0aac13e417a005597ba50e3e94550a7e8387b.png",
+            "alt": "例12 多个对称图形：平行/垂直/相交 选项 C",
+            "maxWidth": "min(8.5rem, 100%)"
+          }
+        },
+        {
+          "key": "D",
+          "text": [],
+          "media": {
+            "src": "assets/38b4810104d0669892d88d41f30b6c3e28470e7900a6c806a43cb81dfe4a0e20.png",
+            "alt": "例12 多个对称图形：平行/垂直/相交 选项 D",
+            "maxWidth": "min(8.5rem, 100%)"
+          }
+        }
+      ],
+      "answer": "D",
+      "analysis": [
+        [
+          {
+            "text": "【识别入口】",
+            "style": "strong"
+          },
+          {
+            "text": "每幅由两个带黑块的图形组成，拆开看各自只有一条对称轴。"
+          }
+        ],
+        [
+          {
+            "text": "【规律】",
+            "style": "strong"
+          },
+          {
+            "text": "两个图形的对称轴关系依次为"
+          },
+          {
+            "text": "平行→相交→垂直",
+            "style": "highlight-yellow"
+          },
+          {
+            "text": "循环；问号处应为垂直。"
+          }
+        ],
+        [
+          {
+            "text": "【对照选项】",
+            "style": "strong"
+          },
+          {
+            "text": "D 的两条对称轴垂直；A、B、C 为平行或斜交。"
+          }
+        ],
+        [
+          {
+            "text": "【答案】",
+            "style": "strong"
+          },
+          {
+            "text": "选 "
+          },
+          {
+            "text": "D",
+            "style": "highlight-green"
+          },
+          {
+            "text": "。"
+          }
+        ]
+      ],
+      "answerVerified": true,
+      "answerSource": "answer-key",
+      "answerNote": "讲义参考答案 印104–105：第四节 属性规律 对称",
+      "showAnalysisToggle": true,
+      "defaultShowAnalysis": false
+    },
+    {
+      "id": "tuxing-c3-p2-b22",
+      "type": "tip",
+      "variant": "summary",
+      "title": "本页总结",
+      "content": [
+        [
+          {
+            "text": "对称题先识别：轴对称、中心对称、两者都有；外框对称不代表整体对称。"
+          }
+        ],
+        [
+          {
+            "text": "1 条轴看方向，多条轴看数量；都没有答案，再看轴与线/面/点的关系。"
+          }
+        ],
+        [
+          {
+            "text": "多个规则图形：1+1 看两轴平行/垂直/相交；N+N 先识别再运算。"
+          }
+        ]
+      ]
+    },
+    {
+      "id": "tuxing-c3-p2-b23",
+      "type": "cta-panel",
+      "title": "下一讲",
+      "content": [
+        [
+          {
+            "text": "对称收口。下一讲进入曲直性与开闭性：出现 1/2、2/3 曲线先看曲直，生活化/缺口先看开闭。"
+          }
+        ]
+      ],
+      "actions": [
+        {
+          "label": "进入 3.3 曲直/开闭",
+          "targetPageId": "tuxing-c3-p3"
+        }
+      ]
+    }
+  ]
+}

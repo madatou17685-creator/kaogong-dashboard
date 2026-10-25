@@ -1,0 +1,695 @@
+{
+  "id": "tuxing-c4-p4",
+  "nodeId": "tuxing-tuxing-c4-p4",
+  "title": "4.4 笔画：特征、奇点与去外框",
+  "subtitle": "第四讲 · 4.4 笔画（讲义印51–55；笔记P38–41）",
+  "accessLevel": "free",
+  "accessible": true,
+  "intro": [
+    [
+      {
+        "text": "本页建立笔画的判定：先认日/田/五角星/圆相交等特征，再去外框、数奇点；端点也是奇点。"
+      }
+    ]
+  ],
+  "sectionNav": {
+    "title": "本页导航",
+    "items": [
+      {
+        "id": "tuxing-c4-p4-nav-1",
+        "label": "笔画判定",
+        "targetBlockId": "tuxing-c4-p4-b2"
+      },
+      {
+        "id": "tuxing-c4-p4-nav-2",
+        "label": "去外框",
+        "targetBlockId": "tuxing-c4-p4-b3"
+      },
+      {
+        "id": "tuxing-c4-p4-nav-3",
+        "label": "速查",
+        "targetBlockId": "tuxing-c4-p4-b4"
+      },
+      {
+        "id": "tuxing-c4-p4-nav-4",
+        "label": "例1",
+        "targetBlockId": "tuxing-c4-p4-q01"
+      },
+      {
+        "id": "tuxing-c4-p4-nav-5",
+        "label": "例4",
+        "targetBlockId": "tuxing-c4-p4-q04"
+      },
+      {
+        "id": "tuxing-c4-p4-nav-6",
+        "label": "本页总结",
+        "targetBlockId": "tuxing-c4-p4-b9"
+      }
+    ]
+  },
+  "blocks": [
+    {
+      "id": "tuxing-c4-p4-b1",
+      "type": "section-heading",
+      "title": "一、笔画：先认特征，再数奇点",
+      "subtitle": "日/田/五角星/圆相交 → 多端点/面特征"
+    },
+    {
+      "id": "tuxing-c4-p4-b2",
+      "type": "key-point",
+      "title": "笔画的判定",
+      "revealVariant": "list",
+      "points": [
+        {
+          "content": [
+            {
+              "text": "一笔画：",
+              "style": "strong"
+            },
+            {
+              "text": "线条连通，且奇点数为 0 或 2。"
+            }
+          ]
+        },
+        {
+          "content": [
+            {
+              "text": "奇点：",
+              "style": "strong"
+            },
+            {
+              "text": "以该点为中心，发出奇数条线；端点也是奇点。"
+            }
+          ]
+        },
+        {
+          "content": [
+            {
+              "text": "多笔画：",
+              "style": "strong"
+            },
+            {
+              "text": "笔画数=奇点数/2；不连通的部分要相加。"
+            }
+          ]
+        },
+        {
+          "content": [
+            {
+              "text": "去外框：",
+              "style": "strong"
+            },
+            {
+              "text": "外框不影响笔画数；先去最外面的框，再看剩下的。"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tuxing-c4-p4-b3",
+      "type": "key-point",
+      "title": "去外框的四个规则",
+      "revealVariant": "list",
+      "points": [
+        {
+          "content": [
+            {
+              "text": "外框：",
+              "style": "strong"
+            },
+            {
+              "text": "从一个点出发回到原点，路径不唯一，不影响笔画。"
+            }
+          ]
+        },
+        {
+          "content": [
+            {
+              "text": "优先去最外面的框：",
+              "style": "strong"
+            },
+            {
+              "text": "去掉后图形更清晰。"
+            }
+          ]
+        },
+        {
+          "content": [
+            {
+              "text": "去完后没有图案：",
+              "style": "strong"
+            },
+            {
+              "text": "还是一笔画。"
+            }
+          ]
+        },
+        {
+          "content": [
+            {
+              "text": "不连通的外框：",
+              "style": "strong"
+            },
+            {
+              "text": "不能去，算独立的一笔。"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tuxing-c4-p4-b4",
+      "type": "table",
+      "title": "笔画速查",
+      "columns": [
+        "特征",
+        "做法",
+        "注意"
+      ],
+      "rows": [
+        [
+          "日/田/五角星/圆相交",
+          "去外框、数奇点",
+          "旧版高频特征"
+        ],
+        [
+          "多端点",
+          "数奇点",
+          "端点也是奇点"
+        ],
+        [
+          "面特征明显",
+          "先笔试面，再笔画",
+          "面→笔画→点"
+        ],
+        [
+          "生活化图形",
+          "先开闭，再笔画",
+          "开闭不行转笔画"
+        ]
+      ]
+    },
+    {
+      "id": "tuxing-c4-p4-q01",
+      "type": "example-reveal",
+      "source": "【25浙江事业】",
+      "sourceBadgeVariant": "heading",
+      "title": "例1 五角星/日/田 · 讲义印53/笔记P39",
+      "isRealQuestion": true,
+      "wrongNotebookEligible": false,
+      "questionId": 1,
+      "stem": "把下面的六个图形分为两类，使每一类图形都有各自的共同特征或规律，分类正确的一项是：",
+      "stemMedia": {
+        "src": "assets/9d7af0826b3ca402f68ac588dd161aa816feea86087c26665832753e345b4aa9.png",
+        "alt": "例1 五角星/日/田 题干图",
+        "maxWidth": "min(44rem, 100%)"
+      },
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "①③⑤，②④⑥"
+            }
+          ]
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "①②③，④⑤⑥"
+            }
+          ]
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "①⑤⑥，②③④"
+            }
+          ]
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "①④⑤，②③⑥"
+            }
+          ]
+        }
+      ],
+      "answer": "C",
+      "analysis": [
+        [
+          {
+            "text": "【识别入口】",
+            "style": "strong"
+          },
+          {
+            "text": "六幅图都有日、田、五角星、圆相交等“老特征”，先考虑笔画；用去外框或数奇点。"
+          }
+        ],
+        [
+          {
+            "text": "【规律】",
+            "style": "strong"
+          },
+          {
+            "text": "①六边形内交叉、⑤矩形内斜线、⑥圆环都是"
+          },
+          {
+            "text": "两笔画",
+            "style": "highlight-yellow"
+          },
+          {
+            "text": "；②三角形、③梯形、④五角星都是"
+          },
+          {
+            "text": "一笔画",
+            "style": "highlight-yellow"
+          },
+          {
+            "text": "。"
+          }
+        ],
+        [
+          {
+            "text": "【对照选项】",
+            "style": "strong"
+          },
+          {
+            "text": "C 分组①⑤⑥/②③④，符合两笔画/一笔画。"
+          }
+        ],
+        [
+          {
+            "text": "【答案】",
+            "style": "strong"
+          },
+          {
+            "text": "选 "
+          },
+          {
+            "text": "C",
+            "style": "highlight-green"
+          },
+          {
+            "text": "。"
+          }
+        ]
+      ],
+      "answerVerified": true,
+      "answerSource": "answer-key",
+      "answerNote": "讲义参考答案 印104–105：第五节 数量规律 笔画",
+      "showAnalysisToggle": true,
+      "defaultShowAnalysis": false
+    },
+    {
+      "id": "tuxing-c4-p4-q02",
+      "type": "example-reveal",
+      "source": "【26陕西事业】",
+      "sourceBadgeVariant": "heading",
+      "title": "例2 面特征、去外框 · 讲义印54/笔记P40",
+      "isRealQuestion": true,
+      "wrongNotebookEligible": false,
+      "questionId": 2,
+      "stem": "把下面的六个图形分为两类，使每一类图形都有各自的共同特征或规律，分类正确的一项是：",
+      "stemMedia": {
+        "src": "assets/1ea0039703c7588e4d37f5df14d3899e3c9b25948e9d7dad48b6832e35eede15.png",
+        "alt": "例2 面特征、去外框 题干图",
+        "maxWidth": "min(44rem, 100%)"
+      },
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "①③⑤，②④⑥"
+            }
+          ]
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "①②⑤，③④⑥"
+            }
+          ]
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "①④⑥，②③⑤"
+            }
+          ]
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "①②④，③⑤⑥"
+            }
+          ]
+        }
+      ],
+      "answer": "B",
+      "analysis": [
+        [
+          {
+            "text": "【识别入口】",
+            "style": "strong"
+          },
+          {
+            "text": "方形外框加内部乱线，面数量差距大、无明显对称→去外框后数奇点。"
+          }
+        ],
+        [
+          {
+            "text": "【规律】",
+            "style": "strong"
+          },
+          {
+            "text": "①、②、⑤去外框后仍有"
+          },
+          {
+            "text": "2 个奇点",
+            "style": "highlight-yellow"
+          },
+          {
+            "text": "→两笔画；③、④、⑥去外框后"
+          },
+          {
+            "text": "0 个奇点",
+            "style": "highlight-yellow"
+          },
+          {
+            "text": "→一笔画。"
+          }
+        ],
+        [
+          {
+            "text": "【对照选项】",
+            "style": "strong"
+          },
+          {
+            "text": "B 分组①②⑤/③④⑥，符合。"
+          }
+        ],
+        [
+          {
+            "text": "【答案】",
+            "style": "strong"
+          },
+          {
+            "text": "选 "
+          },
+          {
+            "text": "B",
+            "style": "highlight-green"
+          },
+          {
+            "text": "。"
+          }
+        ]
+      ],
+      "answerVerified": true,
+      "answerSource": "answer-key",
+      "answerNote": "讲义参考答案 印104–105：第五节 数量规律 笔画",
+      "showAnalysisToggle": true,
+      "defaultShowAnalysis": false
+    },
+    {
+      "id": "tuxing-c4-p4-q03",
+      "type": "example-reveal",
+      "source": "【25国考】",
+      "sourceBadgeVariant": "heading",
+      "title": "例3 多端点 · 讲义印54/笔记P40",
+      "isRealQuestion": true,
+      "wrongNotebookEligible": false,
+      "questionId": 3,
+      "stem": "把下面的六个图形分为两类，使每一类图形都有各自的共同特征或规律，分类正确的一项是：",
+      "stemMedia": {
+        "src": "assets/1ea0039703c7588e4d37f5df14d3899e3c9b25948e9d7dad48b6832e35eede15.png",
+        "alt": "例3 多端点 题干图",
+        "maxWidth": "min(44rem, 100%)"
+      },
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "①②⑥，③④⑤"
+            }
+          ]
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "①③④，②⑤⑥"
+            }
+          ]
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "①③⑤，②④⑥"
+            }
+          ]
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "①④⑥，②③⑤"
+            }
+          ]
+        }
+      ],
+      "answer": "B",
+      "analysis": [
+        [
+          {
+            "text": "【识别入口】",
+            "style": "strong"
+          },
+          {
+            "text": "图形有多端点/出头线，先数奇点；不要被面数干扰。"
+          }
+        ],
+        [
+          {
+            "text": "【规律】",
+            "style": "strong"
+          },
+          {
+            "text": "①、③、④的奇点数为"
+          },
+          {
+            "text": "0 或 2",
+            "style": "highlight-yellow"
+          },
+          {
+            "text": "→一笔画；②、⑤、⑥的奇点数为"
+          },
+          {
+            "text": "4",
+            "style": "highlight-yellow"
+          },
+          {
+            "text": "→两笔画。"
+          }
+        ],
+        [
+          {
+            "text": "【对照选项】",
+            "style": "strong"
+          },
+          {
+            "text": "B 分组①③④/②⑤⑥，符合。"
+          }
+        ],
+        [
+          {
+            "text": "【答案】",
+            "style": "strong"
+          },
+          {
+            "text": "选 "
+          },
+          {
+            "text": "B",
+            "style": "highlight-green"
+          },
+          {
+            "text": "。"
+          }
+        ]
+      ],
+      "answerVerified": true,
+      "answerSource": "answer-key",
+      "answerNote": "讲义参考答案 印104–105：第五节 数量规律 笔画",
+      "showAnalysisToggle": true,
+      "defaultShowAnalysis": false
+    },
+    {
+      "id": "tuxing-c4-p4-q04",
+      "type": "example-reveal",
+      "source": "【26浙江】",
+      "sourceBadgeVariant": "heading",
+      "title": "例4 生活化、三笔画 · 讲义印54/笔记P41",
+      "isRealQuestion": true,
+      "wrongNotebookEligible": false,
+      "questionId": 4,
+      "stem": "把下面的六个图形分为两类，使每一类图形都有各自的共同特征或规律，分类正确的一项是：",
+      "stemMedia": {
+        "src": "assets/9c99ded9ba81aaec70da1944a64a44573fe86a50ed6a106036290737dec7a582.png",
+        "alt": "例4 生活化、三笔画 题干图",
+        "maxWidth": "min(44rem, 100%)"
+      },
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "①②③，④⑤⑥"
+            }
+          ]
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "①②⑤，③④⑥"
+            }
+          ]
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "①③⑥，②④⑤"
+            }
+          ]
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "①④⑤，②③⑥"
+            }
+          ]
+        }
+      ],
+      "answer": "A",
+      "analysis": [
+        [
+          {
+            "text": "【识别入口】",
+            "style": "strong"
+          },
+          {
+            "text": "图形是生活化符号，先看开闭；开闭不能分组，转笔画。"
+          }
+        ],
+        [
+          {
+            "text": "【规律】",
+            "style": "strong"
+          },
+          {
+            "text": "①箭头、②禁行、③双箭头都是"
+          },
+          {
+            "text": "一笔画",
+            "style": "highlight-yellow"
+          },
+          {
+            "text": "；④圆+竖线、⑤温度计、⑥相机都是"
+          },
+          {
+            "text": "三笔画",
+            "style": "highlight-yellow"
+          },
+          {
+            "text": "。"
+          }
+        ],
+        [
+          {
+            "text": "【对照选项】",
+            "style": "strong"
+          },
+          {
+            "text": "A 分组①②③/④⑤⑥，符合。"
+          }
+        ],
+        [
+          {
+            "text": "【答案】",
+            "style": "strong"
+          },
+          {
+            "text": "选 "
+          },
+          {
+            "text": "A",
+            "style": "highlight-green"
+          },
+          {
+            "text": "。"
+          }
+        ]
+      ],
+      "answerVerified": true,
+      "answerSource": "answer-key",
+      "answerNote": "讲义参考答案 印104–105：第五节 数量规律 笔画",
+      "showAnalysisToggle": true,
+      "defaultShowAnalysis": false
+    },
+    {
+      "id": "tuxing-c4-p4-b9",
+      "type": "tip",
+      "variant": "summary",
+      "title": "本页总结",
+      "content": [
+        [
+          {
+            "text": "一笔画=连通+奇点 0/2；多笔画=奇点数/2；不连通要相加。"
+          }
+        ],
+        [
+          {
+            "text": "先认日/田/五角星/圆相交，再去外框、数奇点。"
+          }
+        ],
+        [
+          {
+            "text": "端点也是奇点；黑色框/白色框的直角规则不同。"
+          }
+        ]
+      ]
+    },
+    {
+      "id": "tuxing-c4-p4-b10",
+      "type": "cta-panel",
+      "title": "下一讲",
+      "content": [
+        [
+          {
+            "text": "笔画收口。下一讲进入点：切点、框上点、框内点、曲直交点。"
+          }
+        ]
+      ],
+      "actions": [
+        {
+          "label": "进入 4.5 点",
+          "targetPageId": "tuxing-c4-p5"
+        }
+      ]
+    }
+  ]
+}
