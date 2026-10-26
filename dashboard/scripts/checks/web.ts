@@ -1,6 +1,13 @@
 import { existsSync, readdirSync, readFileSync } from "node:fs";
 import path from "node:path";
 import { PROJECT_ROOT } from "@kg/db";
+import {
+  INK_REFERENCE_WIDTH,
+  buildInkPath,
+  migrateStroke,
+  sanitizeStrokes,
+} from "../../apps/web/src/lib/annotation/ink.ts";
+import type { TutorialStroke } from "../../apps/web/src/lib/annotation/ink.ts";
 import type { CheckGroup, CheckResult } from "./types.ts";
 
 const WEB_DIR = path.join(PROJECT_ROOT, "apps/web");
@@ -180,6 +187,116 @@ export const webGroup: CheckGroup = {
         return fail(
           `缺失：${missing.join(", ")}`,
           `ls -l ${missing.map((p) => `'apps/web/${p}'`).join(" ")}`,
+        );
+      },
+    },
+    {
+      id: "WEB-07",
+      name: "批注笔迹内核（1000 参考单位 / v1 迁移 / sanitize）",
+      run: async () => {
+        const stroke: TutorialStroke = {
+          points: [
+            [0.1, 0.1],
+            [0.2, 0.2],
+            [0.3, 0.1],
+          ],
+          color: "#2DD4BF",
+          width: 0.004,
+          version: 2,
+          simulated: true,
+        };
+        const pathData = buildInkPath(stroke);
+        const legacy = migrateStroke(
+          {
+            points: [
+              [0.5, 0.5],
+              [0.6, 0.6],
+            ],
+            color: "#2DD4BF",
+            width: 0.004,
+          },
+          2,
+        );
+        const sanitized = sanitizeStrokes([
+          {
+            points: [
+              [0.1, 0.2],
+              [Number.NaN, 0.3],
+            ],
+            color: "#2DD4BF",
+            width: 0.004,
+          },
+          { points: [], color: "#2DD4BF", width: 0.004 },
+          { points: [[0.2, 0.2]], color: "#2DD4BF", width: 0 },
+          {
+            points: [
+              [0.3, 0.4],
+              [0.5, 0.6],
+            ],
+            pressures: [0.4],
+            color: "#2DD4BF",
+            width: 0.004,
+          },
+        ]);
+
+        const canvasPath = path.join(
+          SRC_DIR,
+          "components/tutorial/annotation-canvas.tsx",
+        );
+        const toolbarPath = path.join(
+          SRC_DIR,
+          "components/tutorial/annotation-toolbar.tsx",
+        );
+        const canvas = existsSync(canvasPath)
+          ? readFileSync(canvasPath, "utf8")
+          : "";
+        const toolbar = existsSync(toolbarPath)
+          ? readFileSync(toolbarPath, "utf8")
+          : "";
+
+        const pathOk =
+          pathData.length > 0 &&
+          pathData.startsWith("M") &&
+          pathData.endsWith("Z");
+        const migrateOk =
+          legacy.version === 2 &&
+          legacy.points[0]?.[1] === 1 &&
+          legacy.simulated === true;
+        const sanitizeOk =
+          sanitized.length === 2 &&
+          sanitized[0]?.points.length === 1 &&
+          sanitized[1]?.pressures === undefined;
+        const referenceOk = INK_REFERENCE_WIDTH === 1000;
+        const noStringify =
+          canvas.length > 0 &&
+          !canvas.includes("savedKey") &&
+          !canvas.includes("JSON.stringify(");
+        const markersOk =
+          canvas.includes("data-ink-stroke") &&
+          canvas.includes("data-ink-live");
+        const toolbarOk =
+          toolbar.includes('role="toolbar"') &&
+          toolbar.includes('aria-label="批注工具"');
+
+        if (
+          pathOk &&
+          migrateOk &&
+          sanitizeOk &&
+          referenceOk &&
+          noStringify &&
+          markersOk &&
+          toolbarOk
+        ) {
+          return ok(
+            `path ${pathData.length} 字符；v1→v2 y=1；sanitize 2 笔；` +
+              "无 JSON.stringify；data-ink 标记齐全；工具栏 aria 齐全",
+          );
+        }
+        return fail(
+          `path=${pathOk}(${pathData.length})；migrate=${migrateOk}；` +
+            `sanitize=${sanitizeOk}；ref=${referenceOk}；` +
+            `noStringify=${noStringify}；markers=${markersOk}；toolbar=${toolbarOk}`,
+          "npm run verify -- --only=WEB-07",
         );
       },
     },

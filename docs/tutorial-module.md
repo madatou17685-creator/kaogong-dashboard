@@ -58,8 +58,9 @@
 - **搜索**：`GET /api/tutorials/search?q=` 扫描 42 页标题 + 正文；Ctrl/Cmd+K 打开；结果带
   `tutorial-block-{blockId}` 锚点；最近 5 条查询存 localStorage。
 - **块级笔记**：prose / callout / table / key-point 等普通块右上角按钮；纯文本；有笔记显示圆点。
-- **批注**：题卡右上角铅笔；canvas 绝对覆盖；画笔 / 橡皮 / 撤销 / 清空 / 退出；坐标 0–1 归一化，
-  ResizeObserver 重绘；只保存有笔画的题。
+- **批注**：题卡右上角铅笔；SVG 覆盖；已保存笔画 memo 化 `<path>`，当前笔 rAF 只改 `d`；
+  perfect-freehand 压感轮廓（笔压变宽/收笔）；画笔 / 橡皮 / 手形 + 撤销 / 重做 / 清空 / 完成；
+  坐标 `x/宽`、`y/宽`（v2）；旧 v1 数据按 `aspect` 迁移；只保存有笔画的题。
 - **进度**：`kg:tutorial:v1:ziliaofenxi`；lastPageId / pages / answers / bookmarks / favorites / notes / annotations；
   85% + 1.5s 标记已读；重做本页只清 answers。
 
@@ -78,7 +79,9 @@
 - 1440 正文 860px（1280 732px、1536 808px）；右栏 ≥1536 才出现，正文上限 860px。
 - 搜索索引签名同时校验 manifest.fetchedAt / 页数 / 文件数 / mtime；重抓后无需重启 web。纯函数测试见 `apps/web/src/lib/search-signature.test.ts`。
 - 目录章节 badge 已铺到 39 个有映射的章节行；c2 等一行显示最弱考点 + `+N`，title 里列全部。
-- 批注缩放：同一归一化点（0.450, 0.400）在 1440/1024/390 下采样 alpha=255、rgb=45,212,191，截图见 `dashboard/docs/evidence/t9/annotation-*.png`。
+- 批注渲染：SVG 路径 + perfect-freehand 压感轮廓；已保存笔画 memo，当前笔 rAF 只改 `d`，不再按整卡高度分配 canvas 像素。
+- 批注数据：仍只存当前浏览器 localStorage（`kg:tutorial:v1:<tutorial>`），**无跨设备同步**；旧 v1 数据按 `aspect` 迁移，首次保存升级 v2。
+- 批注交互：笔/手两种模式；**不做双指缩放书写、OCR/手写识别、按文本块锚定**；原稿扫描件不覆盖手写批注。
 
 ## 6. 功能对照表（T9.12，对应任务书 §16.4）
 
@@ -100,7 +103,7 @@
 | 搜索 | ✅ | `/api/tutorials/search`；Ctrl/Cmd+K；「比重」20 条 |
 | 书签 | ✅ | 页面星标 + 目录星标 |
 | 评论 | ✅（本地化） | 块级纯文本笔记；无社交/服务端 |
-| 画板 / 每题批注 | ✅（本地化） | canvas；画笔/橡皮/撤销/清空/退出；归一化坐标 |
+| 画板 / 每题批注 | ✅（本地化） | SVG + 压感；笔/手模式；撤销/重做/清空可撤销；坐标 y/宽；不跨设备 |
 | 收藏 | ✅（本地化） | 题卡星标 |
 | 排除卡 | ✅（本地化） | 每题排除一个错误选项 |
 | 错题本回写 | ➖ 不适用 | 原站 `wrongNotebookEligible=false`；不回写粉笔 |

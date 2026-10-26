@@ -64,10 +64,41 @@ interface PageMeasurement {
   pass: boolean;
 }
 
+interface AnnotationStrokeState {
+  points: Array<[number, number]>;
+  pressures?: number[];
+  version?: number;
+  simulated?: boolean;
+  width: number;
+}
+
+interface AnnotationState {
+  strokes: AnnotationStrokeState[];
+  aspect?: number;
+}
+
+interface ToolbarButtonState {
+  label: string | null;
+  width: number;
+  height: number;
+}
+
+interface ToolbarRect {
+  left: number;
+  top: number;
+  right: number;
+  bottom: number;
+  width: number;
+  height: number;
+  innerWidth: number;
+  innerHeight: number;
+}
+
 const CHROME =
   process.env.CHROME_BIN ??
   "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome";
 const PROGRESS_KEY = "kg:tutorial:v1:tuxing";
+const ANNOTATION_BLOCK_ID = "tuxing-c1-p3-q01";
 const VIEWPORT = { width: 1280, height: 900, dpr: 1 };
 const OVERFLOW_VIEWPORTS = [
   { width: 390, height: 844, dpr: 2 },
@@ -382,6 +413,180 @@ window.__kgE2E = {
   progressKeyExists: function () {
     return localStorage.getItem(this.key) !== null;
   },
+  annotations: function () {
+    return this.read().annotations || {};
+  },
+  annotationOf: function (blockId) {
+    return this.annotations()[blockId] || null;
+  },
+  annotationStrokes: function (blockId) {
+    var annotation = this.annotationOf(blockId);
+    return annotation && Array.isArray(annotation.strokes) ? annotation.strokes : [];
+  },
+  annotationEditing: function () {
+    return document.querySelector('[data-annotation-editing="true"]') !== null;
+  },
+  annotationToolbar: function () {
+    return document.querySelector('[role="toolbar"][aria-label="批注工具"]');
+  },
+  enterAnnotation: function (index) {
+    var card = this.questions()[index];
+    var button = card ? card.querySelector('[aria-label="批注本题"]') : null;
+    if (!button) return false;
+    button.click();
+    return true;
+  },
+  clickToolbar: function (label) {
+    var bar = this.annotationToolbar();
+    if (!bar) return false;
+    var button = bar.querySelector('[aria-label="' + label + '"]');
+    if (!button) return false;
+    button.click();
+    return true;
+  },
+  toolbarButtonState: function (label) {
+    var bar = this.annotationToolbar();
+    if (!bar) return null;
+    var button = bar.querySelector('[aria-label="' + label + '"]');
+    if (!button) return null;
+    return {
+      pressed: button.getAttribute('aria-pressed'),
+      disabled: button.disabled === true,
+    };
+  },
+  toolbarRect: function () {
+    var bar = this.annotationToolbar();
+    if (!bar) return null;
+    var r = bar.getBoundingClientRect();
+    return {
+      left: r.left,
+      top: r.top,
+      right: r.right,
+      bottom: r.bottom,
+      width: r.width,
+      height: r.height,
+      innerWidth: window.innerWidth,
+      innerHeight: window.innerHeight,
+    };
+  },
+  toolbarButtons: function () {
+    var bar = this.annotationToolbar();
+    if (!bar) return [];
+    return Array.prototype.slice.call(bar.querySelectorAll('button')).map(function (button) {
+      var r = button.getBoundingClientRect();
+      return {
+        label: button.getAttribute('aria-label'),
+        width: r.width,
+        height: r.height,
+      };
+    });
+  },
+  toolbarFixedCheck: function () {
+    var bar = this.annotationToolbar();
+    if (!bar) return null;
+    var before = bar.getBoundingClientRect().top;
+    window.scrollBy(0, 220);
+    var after = bar.getBoundingClientRect().top;
+    window.scrollBy(0, -220);
+    return { before: before, after: after, delta: Math.abs(after - before) };
+  },
+  inputLayer: function () {
+    return document.querySelector('[data-annotation-editing="true"]');
+  },
+  inputRect: function () {
+    var layer = this.inputLayer();
+    if (!layer) return null;
+    var r = layer.getBoundingClientRect();
+    return { left: r.left, top: r.top, width: r.width, height: r.height };
+  },
+  inputPointerEvents: function () {
+    var layer = this.inputLayer();
+    return layer ? getComputedStyle(layer).pointerEvents : null;
+  },
+  inkPaths: function () {
+    return Array.prototype.slice.call(document.querySelectorAll('[data-ink-stroke]'));
+  },
+  inkCount: function () {
+    return this.inkPaths().length;
+  },
+  inkD: function (index) {
+    var path = this.inkPaths()[index || 0];
+    return path ? path.getAttribute('d') : null;
+  },
+  scrollToCard: function (index) {
+    var card = this.questions()[index];
+    if (!card) return false;
+    var top = card.getBoundingClientRect().top + window.scrollY;
+    window.scrollTo(0, Math.max(0, top - 120));
+    return true;
+  },
+  annotationStartPoint: function () {
+    var layer = this.inputLayer();
+    if (!layer) return null;
+    var r = layer.getBoundingClientRect();
+    var visibleTop = Math.max(r.top, 0);
+    var visibleBottom = Math.min(r.top + r.height, window.innerHeight);
+    var x = Math.round(r.left + Math.min(120, r.width * 0.25));
+    var y = Math.round(
+      visibleTop + Math.min(180, Math.max(120, (visibleBottom - visibleTop) * 0.3)),
+    );
+    var hit = document.elementFromPoint(x, y);
+    return {
+      x: x,
+      y: y,
+      hitTag: hit ? hit.tagName : null,
+      hitAnnotation: hit ? hit.hasAttribute('data-annotation-editing') : false,
+      visibleHeight: visibleBottom - visibleTop,
+    };
+  },
+  dispatchTouchStroke: function (pointerId) {
+    var layer = this.inputLayer();
+    if (!layer) return false;
+    var r = layer.getBoundingClientRect();
+    var x = r.left + Math.min(240, r.width * 0.75);
+    var y = r.top + Math.min(260, r.height * 0.75);
+    var base = {
+      bubbles: true,
+      cancelable: true,
+      composed: true,
+      pointerId: pointerId,
+      pointerType: 'touch',
+      isPrimary: true,
+      button: 0,
+      buttons: 1,
+      pressure: 0.5,
+    };
+    layer.dispatchEvent(new PointerEvent('pointerdown', Object.assign({}, base, { clientX: x, clientY: y })));
+    layer.dispatchEvent(new PointerEvent('pointermove', Object.assign({}, base, { clientX: x + 40, clientY: y + 20 })));
+    layer.dispatchEvent(new PointerEvent('pointerup', Object.assign({}, base, { buttons: 0, clientX: x + 40, clientY: y + 20 })));
+    return true;
+  },
+  writeLegacyAnnotation: function (blockId) {
+    var data = this.read();
+    data.annotations = {};
+    data.annotations[blockId] = {
+      strokes: [
+        {
+          points: [
+            [0.5, 0.5],
+            [0.6, 0.6],
+          ],
+          color: '#2DD4BF',
+          width: 0.004,
+        },
+      ],
+      updatedAt: Date.now(),
+    };
+    localStorage.setItem(this.key, JSON.stringify(data));
+    return true;
+  },
+  expandAnalysis: function (index) {
+    var card = this.questions()[index];
+    var toggle = card ? card.querySelector('button[aria-expanded]') : null;
+    if (!toggle) return false;
+    toggle.click();
+    return true;
+  },
 };
 true;
 `;
@@ -576,7 +781,626 @@ async function runImagePage(cdp: Cdp, base: string, steps: Step[]): Promise<void
   steps.push(zoom);
 }
 
-async function runTextOptionsPage(cdp: Cdp, base: string, steps: Step[]): Promise<void> {
+async function drawPenStroke(
+  cdp: Cdp,
+  start: { x: number; y: number },
+  forces: number[],
+): Promise<void> {
+  await cdp.send("Input.dispatchMouseEvent", {
+    type: "mousePressed",
+    x: start.x,
+    y: start.y,
+    button: "left",
+    buttons: 1,
+    clickCount: 1,
+    pointerType: "pen",
+    force: 0.2,
+  });
+  for (let index = 0; index < forces.length; index += 1) {
+    await cdp.send("Input.dispatchMouseEvent", {
+      type: "mouseMoved",
+      x: start.x + (index + 1) * 14,
+      y: start.y + (index + 1) * 9 + Math.round(Math.sin(index) * 5),
+      button: "left",
+      buttons: 1,
+      pointerType: "pen",
+      force: forces[index],
+    });
+    await sleep(20);
+  }
+  await cdp.send("Input.dispatchMouseEvent", {
+    type: "mouseReleased",
+    x: start.x + forces.length * 14,
+    y: start.y + forces.length * 9,
+    button: "left",
+    buttons: 0,
+    clickCount: 1,
+    pointerType: "pen",
+    force: 0.1,
+  });
+  await sleep(450);
+}
+
+async function runAnnotation(
+  cdp: Cdp,
+  base: string,
+  steps: Step[],
+): Promise<void> {
+  await setViewport(cdp, 820, 1180, 2);
+  await navigate(cdp, base, PATHS.c1p3);
+  await clearProgress(cdp);
+
+  const page = "tuxing-c1-p3";
+  const blockIdLiteral = JSON.stringify(ANNOTATION_BLOCK_ID);
+  const readAnnotation = (): Promise<AnnotationState | null> =>
+    evaluate<AnnotationState | null>(
+      cdp,
+      `window.__kgE2E.annotationOf(${blockIdLiteral})`,
+    );
+  const readStrokes = async (): Promise<AnnotationStrokeState[]> =>
+    (await readAnnotation())?.strokes ?? [];
+
+  const draw = makeStep(page, "annotation-draw-pen");
+  check(draw, "初始 strokes", (await readStrokes()).length, 0);
+  checkTrue(
+    draw,
+    "进入批注",
+    await evaluate<boolean>(cdp, "window.__kgE2E.enterAnnotation(0)"),
+  );
+  await sleep(450);
+  checkTrue(
+    draw,
+    "data-annotation-editing",
+    await evaluate<boolean>(cdp, "window.__kgE2E.annotationEditing()"),
+  );
+  checkTrue(
+    draw,
+    "工具栏存在",
+    await evaluate<boolean>(cdp, "window.__kgE2E.annotationToolbar() !== null"),
+  );
+  checkTrue(
+    draw,
+    "滚动到题卡",
+    await evaluate<boolean>(cdp, "window.__kgE2E.scrollToCard(0)"),
+  );
+  await sleep(450);
+
+  const start = await evaluate<{
+    x: number;
+    y: number;
+    hitTag: string | null;
+    hitAnnotation: boolean;
+    visibleHeight: number;
+  } | null>(cdp, "window.__kgE2E.annotationStartPoint()");
+  checkTrue(draw, "输入层可见高度 >= 120", (start?.visibleHeight ?? 0) >= 120);
+  checkTrue(
+    draw,
+    `起点命中输入层（${start?.hitTag ?? "null"}）`,
+    start?.hitAnnotation === true,
+  );
+  if (!start || !start.hitAnnotation) {
+    steps.push(draw);
+    await setViewport(cdp, VIEWPORT.width, VIEWPORT.height, VIEWPORT.dpr);
+    return;
+  }
+
+  await drawPenStroke(cdp, start, [
+    0.3, 0.4, 0.5, 0.55, 0.6, 0.7, 0.75, 0.8, 0.85, 0.9,
+  ]);
+  await sleep(450);
+
+  const annotation = await readAnnotation();
+  const stroke = annotation?.strokes[0];
+  const pressures = stroke?.pressures ?? [];
+  const spread =
+    pressures.length > 0 ? Math.max(...pressures) - Math.min(...pressures) : 0;
+  check(draw, "strokes 长度", annotation?.strokes.length ?? null, 1);
+  checkTrue(draw, "points >= 2", (stroke?.points.length ?? 0) >= 2);
+  check(
+    draw,
+    "pressures 与 points 等长",
+    stroke?.pressures?.length ?? null,
+    stroke?.points.length ?? -1,
+  );
+  checkTrue(draw, `压感极差 ${spread.toFixed(3)} >= 0.2`, spread >= 0.2);
+  check(draw, "version", stroke?.version ?? null, 2);
+  check(draw, "simulated", stroke?.simulated ?? null, false);
+  checkTrue(draw, "aspect > 0", (annotation?.aspect ?? 0) > 0);
+  checkTrue(
+    draw,
+    "width ≈ 0.004",
+    Math.abs((stroke?.width ?? 0) - 0.004) < 1e-9,
+  );
+  checkTrue(
+    draw,
+    "已保存 path 数量 >= 1",
+    (await evaluate<number>(cdp, "window.__kgE2E.inkCount()")) >= 1,
+  );
+  const pathData = await evaluate<string | null>(
+    cdp,
+    "window.__kgE2E.inkD(0)",
+  );
+  checkTrue(draw, "path d 非空", Boolean(pathData));
+  checkTrue(
+    draw,
+    "path 是填充轮廓（含 Q 曲线）",
+    (pathData ?? "").includes("Q"),
+  );
+
+  const toolbarRect = await evaluate<ToolbarRect | null>(
+    cdp,
+    "window.__kgE2E.toolbarRect()",
+  );
+  checkTrue(
+    draw,
+    "工具栏 rect.bottom <= innerHeight + 1",
+    (toolbarRect?.bottom ?? Number.POSITIVE_INFINITY) <=
+      (toolbarRect?.innerHeight ?? 0) + 1,
+  );
+  checkTrue(
+    draw,
+    "工具栏 rect.top >= 0",
+    (toolbarRect?.top ?? -1) >= 0,
+  );
+  checkTrue(
+    draw,
+    "工具栏固定（滚动 220px 后 top 不变）",
+    ((await evaluate<{ delta: number } | null>(
+      cdp,
+      "window.__kgE2E.toolbarFixedCheck()",
+    ))?.delta ?? Number.POSITIVE_INFINITY) <= 1.5,
+  );
+
+  const buttons = await evaluate<ToolbarButtonState[]>(
+    cdp,
+    "window.__kgE2E.toolbarButtons()",
+  );
+  check(draw, "工具栏按钮数量", buttons.length, 7);
+  check(
+    draw,
+    "工具栏按钮顺序",
+    buttons.map((button) => button.label),
+    ["画笔", "橡皮", "手形", "撤销", "重做", "清空", "退出批注"],
+  );
+  checkTrue(
+    draw,
+    "工具栏按钮均 >= 43.5px",
+    buttons.every((button) => Math.min(button.width, button.height) >= 43.5),
+  );
+  check(
+    draw,
+    "画笔 aria-pressed",
+    await evaluate<string | null>(
+      cdp,
+      'window.__kgE2E.toolbarButtonState("画笔")?.pressed ?? null',
+    ),
+    "true",
+  );
+  check(
+    draw,
+    "橡皮 aria-pressed",
+    await evaluate<string | null>(
+      cdp,
+      'window.__kgE2E.toolbarButtonState("橡皮")?.pressed ?? null',
+    ),
+    "false",
+  );
+  check(
+    draw,
+    "手形 aria-pressed",
+    await evaluate<string | null>(
+      cdp,
+      'window.__kgE2E.toolbarButtonState("手形")?.pressed ?? null',
+    ),
+    "false",
+  );
+  check(
+    draw,
+    "撤销初始可用（可撤销刚画的笔）",
+    await evaluate<boolean | null>(
+      cdp,
+      'window.__kgE2E.toolbarButtonState("撤销")?.disabled ?? null',
+    ),
+    false,
+  );
+  check(
+    draw,
+    "重做初始 disabled",
+    await evaluate<boolean | null>(
+      cdp,
+      'window.__kgE2E.toolbarButtonState("重做")?.disabled ?? null',
+    ),
+    true,
+  );
+  steps.push(draw);
+
+  const undoRedo = makeStep(page, "annotation-undo-redo-clear");
+  checkTrue(
+    undoRedo,
+    "点击撤销",
+    await evaluate<boolean>(cdp, 'window.__kgE2E.clickToolbar("撤销")'),
+  );
+  await sleep(350);
+  check(undoRedo, "撤销后 strokes", (await readStrokes()).length, 0);
+  check(
+    undoRedo,
+    "撤销后 path",
+    await evaluate<number>(cdp, "window.__kgE2E.inkCount()"),
+    0,
+  );
+  check(
+    undoRedo,
+    "撤销后撤销禁用",
+    await evaluate<boolean | null>(
+      cdp,
+      'window.__kgE2E.toolbarButtonState("撤销")?.disabled ?? null',
+    ),
+    true,
+  );
+  check(
+    undoRedo,
+    "撤销后重做可用",
+    await evaluate<boolean | null>(
+      cdp,
+      'window.__kgE2E.toolbarButtonState("重做")?.disabled ?? null',
+    ),
+    false,
+  );
+  checkTrue(
+    undoRedo,
+    "点击重做",
+    await evaluate<boolean>(cdp, 'window.__kgE2E.clickToolbar("重做")'),
+  );
+  await sleep(350);
+  check(undoRedo, "重做后 strokes", (await readStrokes()).length, 1);
+  check(
+    undoRedo,
+    "重做后 path",
+    await evaluate<number>(cdp, "window.__kgE2E.inkCount()"),
+    1,
+  );
+  checkTrue(
+    undoRedo,
+    "点击清空",
+    await evaluate<boolean>(cdp, 'window.__kgE2E.clickToolbar("清空")'),
+  );
+  await sleep(350);
+  check(undoRedo, "清空后 strokes", (await readStrokes()).length, 0);
+  checkTrue(
+    undoRedo,
+    "清空可撤销（点击撤销）",
+    await evaluate<boolean>(cdp, 'window.__kgE2E.clickToolbar("撤销")'),
+  );
+  await sleep(350);
+  check(undoRedo, "撤销清空后 strokes", (await readStrokes()).length, 1);
+  check(
+    undoRedo,
+    "撤销清空后 path",
+    await evaluate<number>(cdp, "window.__kgE2E.inkCount()"),
+    1,
+  );
+  steps.push(undoRedo);
+
+  const palm = makeStep(page, "annotation-palm-rejection");
+  const beforePalm = (await readStrokes()).length;
+  checkTrue(
+    palm,
+    "派发 touch pointerdown",
+    await evaluate<boolean>(cdp, "window.__kgE2E.dispatchTouchStroke(21)"),
+  );
+  await sleep(350);
+  check(palm, "touch 后 strokes 不变", (await readStrokes()).length, beforePalm);
+  check(
+    palm,
+    "touch 后 path 不变",
+    await evaluate<number>(cdp, "window.__kgE2E.inkCount()"),
+    beforePalm,
+  );
+  steps.push(palm);
+
+  const hand = makeStep(page, "annotation-hand-mode");
+  checkTrue(
+    hand,
+    "点击手形",
+    await evaluate<boolean>(cdp, 'window.__kgE2E.clickToolbar("手形")'),
+  );
+  await sleep(250);
+  check(
+    hand,
+    "手形时输入层 pointer-events",
+    await evaluate<string | null>(
+      cdp,
+      "window.__kgE2E.inputPointerEvents()",
+    ),
+    "none",
+  );
+  check(
+    hand,
+    "手形 aria-pressed",
+    await evaluate<string | null>(
+      cdp,
+      'window.__kgE2E.toolbarButtonState("手形")?.pressed ?? null',
+    ),
+    "true",
+  );
+  checkTrue(
+    hand,
+    "点击画笔",
+    await evaluate<boolean>(cdp, 'window.__kgE2E.clickToolbar("画笔")'),
+  );
+  await sleep(250);
+  check(
+    hand,
+    "画笔时输入层 pointer-events",
+    await evaluate<string | null>(
+      cdp,
+      "window.__kgE2E.inputPointerEvents()",
+    ),
+    "auto",
+  );
+  check(
+    hand,
+    "画笔 aria-pressed",
+    await evaluate<string | null>(
+      cdp,
+      'window.__kgE2E.toolbarButtonState("画笔")?.pressed ?? null',
+    ),
+    "true",
+  );
+  steps.push(hand);
+
+  const refresh = makeStep(page, "annotation-refresh-persistence");
+  await reload(cdp);
+  check(
+    refresh,
+    "刷新后 path 数量",
+    await evaluate<number>(cdp, "window.__kgE2E.inkCount()"),
+    1,
+  );
+  check(
+    refresh,
+    "刷新后不在批注模式",
+    await evaluate<boolean>(cdp, "window.__kgE2E.annotationEditing()"),
+    false,
+  );
+  checkTrue(
+    refresh,
+    "刷新后重新进入批注",
+    await evaluate<boolean>(cdp, "window.__kgE2E.enterAnnotation(0)"),
+  );
+  await sleep(450);
+  check(
+    refresh,
+    "重新进入后 path 仍在",
+    await evaluate<number>(cdp, "window.__kgE2E.inkCount()"),
+    1,
+  );
+  checkTrue(
+    refresh,
+    "退出批注（刷新后）",
+    await evaluate<boolean>(cdp, 'window.__kgE2E.clickToolbar("退出批注")'),
+  );
+  await sleep(300);
+  steps.push(refresh);
+
+  const legacy = makeStep(page, "annotation-legacy-v1");
+  checkTrue(
+    legacy,
+    "写入 v1 批注",
+    await evaluate<boolean>(
+      cdp,
+      `window.__kgE2E.writeLegacyAnnotation(${blockIdLiteral})`,
+    ),
+  );
+  await reload(cdp);
+  checkTrue(
+    legacy,
+    "v1 刷新后 path >= 1",
+    (await evaluate<number>(cdp, "window.__kgE2E.inkCount()")) >= 1,
+  );
+  check(
+    legacy,
+    "v1 原始 version 缺省",
+    (await readStrokes())[0]?.version ?? null,
+    null,
+  );
+  checkTrue(
+    legacy,
+    "v1 进入批注",
+    await evaluate<boolean>(cdp, "window.__kgE2E.enterAnnotation(0)"),
+  );
+  await sleep(450);
+  checkTrue(
+    legacy,
+    "v1 滚动到题卡",
+    await evaluate<boolean>(cdp, "window.__kgE2E.scrollToCard(0)"),
+  );
+  await sleep(350);
+  const legacyStart = await evaluate<{
+    x: number;
+    y: number;
+    hitTag: string | null;
+    hitAnnotation: boolean;
+    visibleHeight: number;
+  } | null>(cdp, "window.__kgE2E.annotationStartPoint()");
+  checkTrue(
+    legacy,
+    `v1 起点命中输入层（${legacyStart?.hitTag ?? "null"}）`,
+    legacyStart?.hitAnnotation === true,
+  );
+  if (legacyStart && legacyStart.hitAnnotation) {
+    await drawPenStroke(cdp, legacyStart, [
+      0.35, 0.45, 0.55, 0.65, 0.75, 0.85,
+    ]);
+  }
+  const legacyAfter = await readAnnotation();
+  check(legacy, "旧数据 + 新笔 = 2 笔", legacyAfter?.strokes.length ?? null, 2);
+  check(
+    legacy,
+    "旧数据首次保存 version 2",
+    legacyAfter?.strokes[0]?.version ?? null,
+    2,
+  );
+  check(
+    legacy,
+    "旧数据 simulated=true",
+    legacyAfter?.strokes[0]?.simulated ?? null,
+    true,
+  );
+  checkTrue(legacy, "旧数据 aspect > 0", (legacyAfter?.aspect ?? 0) > 0);
+  checkTrue(
+    legacy,
+    "退出批注（旧数据后）",
+    await evaluate<boolean>(cdp, 'window.__kgE2E.clickToolbar("退出批注")'),
+  );
+  await sleep(350);
+  steps.push(legacy);
+
+  const expand = makeStep(page, "annotation-expand-analysis");
+  const beforeExpandD = await evaluate<string | null>(
+    cdp,
+    "window.__kgE2E.inkD(0)",
+  );
+  checkTrue(
+    expand,
+    "展开解析",
+    await evaluate<boolean>(cdp, "window.__kgE2E.expandAnalysis(0)"),
+  );
+  await sleep(550);
+  const afterExpandD = await evaluate<string | null>(
+    cdp,
+    "window.__kgE2E.inkD(0)",
+  );
+  check(expand, "展开后 path d 字符串不变", afterExpandD, beforeExpandD);
+  checkTrue(expand, "d 非空", Boolean(afterExpandD));
+  checkTrue(
+    expand,
+    "展开后重新进入批注",
+    await evaluate<boolean>(cdp, "window.__kgE2E.enterAnnotation(0)"),
+  );
+  await sleep(450);
+  check(
+    expand,
+    "批注态 path d 字符串不变",
+    await evaluate<string | null>(cdp, "window.__kgE2E.inkD(0)"),
+    beforeExpandD,
+  );
+  checkTrue(
+    expand,
+    "退出批注（展开后）",
+    await evaluate<boolean>(cdp, 'window.__kgE2E.clickToolbar("退出批注")'),
+  );
+  await sleep(300);
+  steps.push(expand);
+
+  const rotate = makeStep(page, "annotation-rotate");
+  await setViewport(cdp, 1180, 820, 2);
+  await sleep(600);
+  check(
+    rotate,
+    "旋转后 path d 字符串不变",
+    await evaluate<string | null>(cdp, "window.__kgE2E.inkD(0)"),
+    beforeExpandD,
+  );
+  const rotateOverflow = await evaluate<PageMeasurement>(
+    cdp,
+    "window.__kgE2E.overflow()",
+  );
+  check(rotate, "1180×820 无横向溢出", rotateOverflow.pass, true);
+  await setViewport(cdp, 820, 1180, 2);
+  await sleep(400);
+  steps.push(rotate);
+
+  const small = makeStep(page, "annotation-toolbar-390");
+  await setViewport(cdp, 390, 844, 2);
+  await sleep(500);
+  checkTrue(
+    small,
+    "390 进入批注",
+    await evaluate<boolean>(cdp, "window.__kgE2E.enterAnnotation(0)"),
+  );
+  await sleep(450);
+  const smallOverflow = await evaluate<PageMeasurement>(
+    cdp,
+    "window.__kgE2E.overflow()",
+  );
+  check(small, "390 scrollWidth === innerWidth", smallOverflow.pass, true);
+  const smallRect = await evaluate<ToolbarRect | null>(
+    cdp,
+    "window.__kgE2E.toolbarRect()",
+  );
+  checkTrue(
+    small,
+    "390 工具栏在视口内",
+    Boolean(smallRect) &&
+      (smallRect?.top ?? -1) >= 0 &&
+      (smallRect?.bottom ?? Number.POSITIVE_INFINITY) <=
+        (smallRect?.innerHeight ?? 0) + 1,
+  );
+  checkTrue(
+    small,
+    "390 工具栏不横向越界",
+    Boolean(smallRect) &&
+      (smallRect?.left ?? -1) >= -1 &&
+      (smallRect?.right ?? Number.POSITIVE_INFINITY) <=
+        (smallRect?.innerWidth ?? 0) + 1,
+  );
+  const smallButtons = await evaluate<ToolbarButtonState[]>(
+    cdp,
+    "window.__kgE2E.toolbarButtons()",
+  );
+  checkTrue(
+    small,
+    "390 工具栏按钮均 >= 43.5px",
+    smallButtons.length === 7 &&
+      smallButtons.every(
+        (button) => Math.min(button.width, button.height) >= 43.5,
+      ),
+  );
+  steps.push(small);
+
+  const large = makeStep(page, "annotation-toolbar-820");
+  await setViewport(cdp, 820, 1180, 2);
+  await sleep(500);
+  const largeOverflow = await evaluate<PageMeasurement>(
+    cdp,
+    "window.__kgE2E.overflow()",
+  );
+  check(large, "820 scrollWidth === innerWidth", largeOverflow.pass, true);
+  const largeRect = await evaluate<ToolbarRect | null>(
+    cdp,
+    "window.__kgE2E.toolbarRect()",
+  );
+  checkTrue(
+    large,
+    "820 工具栏在视口内",
+    Boolean(largeRect) &&
+      (largeRect?.top ?? -1) >= 0 &&
+      (largeRect?.bottom ?? Number.POSITIVE_INFINITY) <=
+        (largeRect?.innerHeight ?? 0) + 1,
+  );
+  const largeButtons = await evaluate<ToolbarButtonState[]>(
+    cdp,
+    "window.__kgE2E.toolbarButtons()",
+  );
+  checkTrue(
+    large,
+    "820 工具栏按钮均 >= 43.5px",
+    largeButtons.length === 7 &&
+      largeButtons.every(
+        (button) => Math.min(button.width, button.height) >= 43.5,
+      ),
+  );
+  steps.push(large);
+
+  await setViewport(cdp, VIEWPORT.width, VIEWPORT.height, VIEWPORT.dpr);
+}
+
+async function runTextOptionsPage(
+  cdp: Cdp,
+  base: string,
+  steps: Step[],
+): Promise<void> {
   await navigate(cdp, base, PATHS.c2p5);
   await clearProgress(cdp);
 
@@ -833,6 +1657,7 @@ async function main(): Promise<void> {
     });
 
     await runImagePage(cdp, args.base, steps);
+    await runAnnotation(cdp, args.base, steps);
     await runTextOptionsPage(cdp, args.base, steps);
     await runLongPage(cdp, args.base, steps);
     await runLastQuestion(cdp, args.base, steps);

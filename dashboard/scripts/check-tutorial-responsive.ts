@@ -62,6 +62,7 @@ interface PageMeasurement {
 const VIEWPORTS: Record<number, Viewport> = {
   390: { width: 390, height: 844, dpr: 2 },
   768: { width: 768, height: 1024, dpr: 1 },
+  1024: { width: 1024, height: 768, dpr: 1 },
   1440: { width: 1440, height: 900, dpr: 1 },
 };
 
@@ -102,7 +103,7 @@ function parseArgs(argv: string[]): Args {
   }
   for (const width of args.viewports) {
     if (!VIEWPORTS[width]) {
-      throw new Error(`不支持的宽度：${width}（可选 390/768/1440）`);
+      throw new Error(`不支持的宽度：${width}（可选 390/768/1024/1440）`);
     }
   }
   return args;
