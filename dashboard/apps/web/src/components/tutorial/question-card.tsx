@@ -137,6 +137,7 @@ export function QuestionCard({
   };
 
   const onKeyDown = (event: KeyboardEvent<HTMLElement>) => {
+    if (annotating) return;
     if (submitted) return;
     const target = event.target as HTMLElement;
     if (target.tagName === "INPUT" || target.tagName === "TEXTAREA") return;
