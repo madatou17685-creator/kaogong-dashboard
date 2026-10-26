@@ -9,6 +9,9 @@ import {
   useState,
   type ReactNode,
 } from "react";
+import type { TutorialAnnotation, TutorialStroke } from "@/lib/annotation/ink";
+
+export type { TutorialAnnotation, TutorialStroke };
 
 /**
  * 教程进度（T9.8 / T10.1）
@@ -31,12 +34,6 @@ export interface TutorialAnswer {
   at: number;
 }
 
-export interface TutorialStroke {
-  points: Array<[number, number]>;
-  color: string;
-  width: number;
-}
-
 export interface TutorialProgress {
   lastPageId: string | null;
   pages: Record<string, { readAt: number; percent: number }>;
@@ -44,13 +41,7 @@ export interface TutorialProgress {
   bookmarks: string[];
   favorites: string[];
   notes: Record<string, { text: string; updatedAt: number }>;
-  annotations: Record<
-    string,
-    {
-      strokes: TutorialStroke[];
-      updatedAt: number;
-    }
-  >;
+  annotations: Record<string, TutorialAnnotation>;
 }
 
 export function emptyProgress(): TutorialProgress {
@@ -129,7 +120,11 @@ interface TutorialProgressValue {
   toggleBookmark: (pageId: string) => void;
   toggleFavorite: (blockId: string) => void;
   setNote: (blockId: string, text: string) => void;
-  setAnnotation: (blockId: string, strokes: TutorialStroke[]) => void;
+  setAnnotation: (
+    blockId: string,
+    strokes: TutorialStroke[],
+    aspect?: number,
+  ) => void;
   exportProgress: () => string;
 }
 
@@ -244,13 +239,20 @@ export function TutorialProgressProvider({
   }, []);
 
   const setAnnotation = useCallback(
-    (blockId: string, strokes: TutorialStroke[]) => {
+    (blockId: string, strokes: TutorialStroke[], aspect?: number) => {
       setProgress((prev) => {
         const annotations = { ...prev.annotations };
         if (strokes.length === 0) {
           delete annotations[blockId];
         } else {
-          annotations[blockId] = { strokes, updatedAt: Date.now() };
+          const annotation: TutorialAnnotation = {
+            strokes,
+            updatedAt: Date.now(),
+          };
+          if (aspect !== undefined && Number.isFinite(aspect) && aspect > 0) {
+            annotation.aspect = aspect;
+          }
+          annotations[blockId] = annotation;
         }
         return { ...prev, annotations };
       });
