@@ -31,6 +31,7 @@ import {
   undo,
   type InkHistory,
 } from "@/lib/annotation/history";
+import { hasSeenPen, markPenSeen } from "@/lib/annotation/pen-mode";
 import {
   AnnotationToolbar,
   type AnnotationTool,
@@ -117,7 +118,6 @@ export function AnnotationCanvas({
   const strokesRef = useRef<TutorialStroke[]>([]);
   const historyRef = useRef<InkHistory>(history);
   const activeRef = useRef<ActiveStroke | null>(null);
-  const penSeenRef = useRef(false);
   const wasEditingRef = useRef(false);
   const finishRef = useRef<() => void>(() => {});
 
@@ -384,8 +384,8 @@ export function AnnotationCanvas({
     if (!editing) return;
     if (tool === "hand") return;
     const pointerType = event.pointerType || "mouse";
-    if (pointerType === "pen") penSeenRef.current = true;
-    if (pointerType === "touch" && penSeenRef.current) return;
+    if (pointerType === "pen") markPenSeen();
+    if (pointerType === "touch" && hasSeenPen()) return;
     if (activeRef.current) return;
 
     const rect = event.currentTarget.getBoundingClientRect();
@@ -432,7 +432,7 @@ export function AnnotationCanvas({
 
   const onPointerMove = (event: ReactPointerEvent<HTMLDivElement>) => {
     if (!editing) return;
-    if (event.pointerType === "pen") penSeenRef.current = true;
+    if (event.pointerType === "pen") markPenSeen();
 
     const active = activeRef.current;
     if (!active || active.pointerId !== event.pointerId) return;

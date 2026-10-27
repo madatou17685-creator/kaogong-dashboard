@@ -99,6 +99,7 @@ const CHROME =
   "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome";
 const PROGRESS_KEY = "kg:tutorial:v1:tuxing";
 const ANNOTATION_BLOCK_ID = "tuxing-c1-p3-q01";
+const ANNOTATION_BLOCK_ID_2 = "tuxing-c1-p3-q02";
 const VIEWPORT = { width: 1280, height: 900, dpr: 1 };
 const OVERFLOW_VIEWPORTS = [
   { width: 390, height: 844, dpr: 2 },
@@ -640,7 +641,7 @@ async function reload(cdp: Cdp): Promise<void> {
 async function clearProgress(cdp: Cdp): Promise<void> {
   await evaluate(
     cdp,
-    `(() => { try { localStorage.removeItem(${JSON.stringify(PROGRESS_KEY)}); } catch {} return true; })()`,
+    `(() => { try { localStorage.removeItem(${JSON.stringify(PROGRESS_KEY)}); sessionStorage.removeItem("kg:annotation:pen-seen"); } catch {} return true; })()`,
   );
   await reload(cdp);
 }
@@ -832,13 +833,21 @@ async function runAnnotation(
 
   const page = "tuxing-c1-p3";
   const blockIdLiteral = JSON.stringify(ANNOTATION_BLOCK_ID);
-  const readAnnotation = (): Promise<AnnotationState | null> =>
+  const readAnnotationOf = (
+    blockId: string,
+  ): Promise<AnnotationState | null> =>
     evaluate<AnnotationState | null>(
       cdp,
-      `window.__kgE2E.annotationOf(${blockIdLiteral})`,
+      `window.__kgE2E.annotationOf(${JSON.stringify(blockId)})`,
     );
+  const readStrokesOf = async (
+    blockId: string,
+  ): Promise<AnnotationStrokeState[]> =>
+    (await readAnnotationOf(blockId))?.strokes ?? [];
+  const readAnnotation = (): Promise<AnnotationState | null> =>
+    readAnnotationOf(ANNOTATION_BLOCK_ID);
   const readStrokes = async (): Promise<AnnotationStrokeState[]> =>
-    (await readAnnotation())?.strokes ?? [];
+    readStrokesOf(ANNOTATION_BLOCK_ID);
 
   const draw = makeStep(page, "annotation-draw-pen");
   check(draw, "初始 strokes", (await readStrokes()).length, 0);
@@ -1148,6 +1157,110 @@ async function runAnnotation(
     "true",
   );
   steps.push(hand);
+
+  const crossCard = makeStep(page, "annotation-pen-mode-cross-card");
+  check(crossCard, "q1 当前 strokes", (await readStrokes()).length, 1);
+  check(
+    crossCard,
+    "sessionStorage pen-seen",
+    await evaluate<string | null>(
+      cdp,
+      'sessionStorage.getItem("kg:annotation:pen-seen")',
+    ),
+    "1",
+  );
+  checkTrue(
+    crossCard,
+    "退出 q1 批注",
+    await evaluate<boolean>(cdp, 'window.__kgE2E.clickToolbar("退出批注")'),
+  );
+  await sleep(300);
+  checkTrue(
+    crossCard,
+    "进入 q2 批注",
+    await evaluate<boolean>(cdp, "window.__kgE2E.enterAnnotation(1)"),
+  );
+  await sleep(450);
+  checkTrue(
+    crossCard,
+    "滚动到 q2",
+    await evaluate<boolean>(cdp, "window.__kgE2E.scrollToCard(1)"),
+  );
+  await sleep(450);
+  checkTrue(
+    crossCard,
+    "q2 派发 touch",
+    await evaluate<boolean>(cdp, "window.__kgE2E.dispatchTouchStroke(22)"),
+  );
+  await sleep(350);
+  check(
+    crossCard,
+    "q2 touch 后 strokes",
+    (await readStrokesOf(ANNOTATION_BLOCK_ID_2)).length,
+    0,
+  );
+  check(crossCard, "q1 仍为 1 笔", (await readStrokes()).length, 1);
+
+  const q2Start = await evaluate<{
+    x: number;
+    y: number;
+    hitTag: string | null;
+    hitAnnotation: boolean;
+    visibleHeight: number;
+  } | null>(cdp, "window.__kgE2E.annotationStartPoint()");
+  checkTrue(
+    crossCard,
+    `q2 起点命中输入层（${q2Start?.hitTag ?? "null"}）`,
+    q2Start?.hitAnnotation === true,
+  );
+  if (q2Start && q2Start.hitAnnotation) {
+    await drawPenStroke(cdp, q2Start, [0.3, 0.5, 0.7, 0.9]);
+  }
+  check(
+    crossCard,
+    "q2 笔写后 strokes",
+    (await readStrokesOf(ANNOTATION_BLOCK_ID_2)).length,
+    1,
+  );
+  check(
+    crossCard,
+    "q1 仍为 1 笔（未受影响）",
+    (await readStrokes()).length,
+    1,
+  );
+
+  // 还原 fixture：清空 q2，回到 q1，后续 refresh/迁移用例不变
+  checkTrue(
+    crossCard,
+    "清空 q2（还原 fixture）",
+    await evaluate<boolean>(cdp, 'window.__kgE2E.clickToolbar("清空")'),
+  );
+  await sleep(350);
+  check(
+    crossCard,
+    "q2 清空后 strokes",
+    (await readStrokesOf(ANNOTATION_BLOCK_ID_2)).length,
+    0,
+  );
+  checkTrue(
+    crossCard,
+    "退出 q2 批注",
+    await evaluate<boolean>(cdp, 'window.__kgE2E.clickToolbar("退出批注")'),
+  );
+  await sleep(300);
+  checkTrue(
+    crossCard,
+    "回到 q1 批注",
+    await evaluate<boolean>(cdp, "window.__kgE2E.enterAnnotation(0)"),
+  );
+  await sleep(450);
+  checkTrue(
+    crossCard,
+    "回到 q1 滚动",
+    await evaluate<boolean>(cdp, "window.__kgE2E.scrollToCard(0)"),
+  );
+  await sleep(450);
+  steps.push(crossCard);
 
   const refresh = makeStep(page, "annotation-refresh-persistence");
   await reload(cdp);
