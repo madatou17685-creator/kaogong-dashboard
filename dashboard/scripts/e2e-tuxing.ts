@@ -346,9 +346,20 @@ window.__kgE2E = {
   pageRedo: function () {
     var toolbar = document.querySelector("[data-reader-toolbar]");
     var button = this.btn(toolbar, "重做本页题目");
-    if (!button) return false;
+    if (!button) return Promise.resolve(false);
     button.click();
-    return true;
+    return new Promise(function (resolve) {
+      setTimeout(function () {
+        var dialog = document.querySelector('[role="alertdialog"]');
+        var confirm = dialog
+          ? Array.prototype.slice.call(dialog.querySelectorAll("button")).find(function (item) {
+              return (item.textContent || "").trim() === "确认重做";
+            })
+          : null;
+        if (confirm) confirm.click();
+        resolve(true);
+      }, 50);
+    });
   },
   openStemZoom: function (index) {
     var card = this.questions()[index];

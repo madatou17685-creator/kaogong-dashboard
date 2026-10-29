@@ -17,6 +17,20 @@ import {
 import type { CheckGroup, CheckResult } from "./types.ts";
 import type { TutorialVerifyResult } from "@kg/tutorial";
 import { openReadOnlyDb } from "./types.ts";
+import {
+  buildReviewCollection,
+  buildTutorialStats,
+  clearAnswerInProgress,
+  emptyProgress,
+  parseProgress,
+  resolveContinuePage,
+  selectContinueTarget,
+  setAnswerInProgress,
+  setDraftInProgress,
+  summarizePageLearning,
+  toggleExcludedKey,
+  type TutorialLearningCatalog,
+} from "../../apps/web/src/lib/tutorial-learning.ts";
 
 /**
  * TUT / YAN / XSL 组：教程内容（T9.13 / T10.1 / M11.1）
@@ -965,4 +979,336 @@ export const tuxingGroup = createTutorialGroup({
     },
   ],
 });
+
+// ---------------------------------------------------------------------------
+// M15 教程学习体验（纯函数契约）
+// ---------------------------------------------------------------------------
+
+const M15_V1 = {
+  lastPageId: "m15-p2",
+  pages: { "m15-p1": { readAt: 100, percent: 100 } },
+  answers: {
+    "m15-q1": { choice: "A", correct: false, at: 10 },
+    "m15-q2": { choice: "B", correct: true, at: 20 },
+  },
+  bookmarks: ["m15-p1"],
+  favorites: ["m15-q2"],
+  notes: { "m15-note": { text: "块笔记", updatedAt: 5 } },
+  annotations: {
+    "m15-q1": {
+      strokes: [
+        {
+          points: [
+            [0.1, 0.1],
+            [0.2, 0.2],
+          ],
+          color: "#2DD4BF",
+          width: 0.004,
+        },
+      ],
+      updatedAt: 6,
+    },
+  },
+};
+
+function m15Catalog(): TutorialLearningCatalog {
+  return {
+    tutorials: [
+      {
+        tutorialKey: "m15",
+        title: "M15 教程",
+        subtitle: null,
+        basePath: "/tutorials/m15",
+        defaultPageId: "m15-p1",
+        totalPages: 2,
+        importedPages: 2,
+        exampleCount: 2,
+        pdfPageCount: 0,
+        fetchedAt: null,
+        buildCommand: "npm run tutorial:build -- --tutorial m15 --all",
+        available: true,
+        pages: [
+          {
+            pageId: "m15-p1",
+            title: "第一页",
+            pageNumber: 1,
+            chapterTitle: "第一章",
+            groupTitle: null,
+            blocks: [
+              { id: "m15-q1", type: "example-reveal", title: "题 1" },
+              { id: "m15-q2", type: "example-reveal", title: "题 2" },
+              { id: "m15-arg", type: "argument-structure", title: "结构" },
+              { id: "m15-note", type: "prose", title: "笔记块" },
+            ],
+          },
+          {
+            pageId: "m15-p2",
+            title: "第二页",
+            pageNumber: 2,
+            chapterTitle: "第一章",
+            groupTitle: null,
+            blocks: [
+              { id: "m15-q3", type: "example-reveal", title: "题 3" },
+            ],
+          },
+        ],
+      },
+    ],
+  };
+}
+
+export const m15Group: CheckGroup = {
+  prefix: "M15",
+  label: "教程学习体验",
+  checks: [
+    {
+      id: "M15-01",
+      name: "v1 进度无损迁移且 attempts 只补一次",
+      run: async (): Promise<CheckResult> => {
+        const progress = parseProgress(JSON.stringify(M15_V1));
+        const problems: string[] = [];
+        if (progress.schemaVersion !== 2) problems.push("schemaVersion != 2");
+        if (progress.lastPageId !== "m15-p2") problems.push("lastPageId 丢失");
+        if (progress.pages["m15-p1"]?.percent !== 100) {
+          problems.push("pages 丢失");
+        }
+        if (progress.answers["m15-q1"]?.choice !== "A") {
+          problems.push("answers 丢失");
+        }
+        if (progress.attempts["m15-q1"]?.length !== 1) {
+          problems.push("attempts 未补或重复");
+        }
+        if (progress.attempts["m15-q1"]?.[0]?.attempt !== 1) {
+          problems.push("attempt 序号不是 1");
+        }
+        if (progress.bookmarks[0] !== "m15-p1") problems.push("bookmarks 丢失");
+        if (progress.favorites[0] !== "m15-q2") problems.push("favorites 丢失");
+        if (progress.notes["m15-note"]?.text !== "块笔记") {
+          problems.push("notes 丢失");
+        }
+        if (!progress.annotations["m15-q1"]) problems.push("annotations 丢失");
+        const again = parseProgress(JSON.stringify(progress));
+        if (again.attempts["m15-q1"]?.length !== 1) {
+          problems.push("v2 二次读取重复迁移");
+        }
+        if (problems.length > 0) {
+          return {
+            ok: false,
+            detail: problems.join("；"),
+            repro: "node --test apps/web/src/lib/tutorial-learning.test.ts",
+          };
+        }
+        return {
+          ok: true,
+          detail:
+            "v1 的 pages/answers/bookmarks/favorites/notes/annotations 均保留；answers→attempt 1 条；v2 二次读取不重复",
+        };
+      },
+    },
+    {
+      id: "M15-02",
+      name: "attempts 保留与 20 次上限",
+      run: async (): Promise<CheckResult> => {
+        let progress = emptyProgress();
+        for (let index = 1; index <= 25; index += 1) {
+          progress = setAnswerInProgress(progress, "m15-q1", {
+            choice: "A",
+            correct: index % 2 === 1,
+            at: index,
+          });
+        }
+        const attempts = progress.attempts["m15-q1"] ?? [];
+        const redone = clearAnswerInProgress(progress, "m15-q1");
+        const problems: string[] = [];
+        if (attempts.length !== 20) problems.push(`attempts=${attempts.length}`);
+        if (attempts[attempts.length - 1]?.attempt !== 25) {
+          problems.push("最新 attempt 序号不是 25");
+        }
+        if (redone.answers["m15-q1"] !== undefined) {
+          problems.push("重做后 answers 未清");
+        }
+        if (redone.attempts["m15-q1"]?.length !== 20) {
+          problems.push("重做清掉了 attempts");
+        }
+        if (problems.length > 0) {
+          return {
+            ok: false,
+            detail: problems.join("；"),
+            repro: "node --test apps/web/src/lib/tutorial-learning.test.ts",
+          };
+        }
+        return {
+          ok: true,
+          detail:
+            "25 次提交只保留最近 20 条（序号 6–25）；重做只清 answers，attempts 仍 20 条",
+        };
+      },
+    },
+    {
+      id: "M15-03",
+      name: "真实续学与失效页面回退",
+      run: async (): Promise<CheckResult> => {
+        const catalog = m15Catalog();
+        const tutorial = catalog.tutorials[0];
+        if (!tutorial) {
+          return { ok: false, detail: "M15 fixture 缺少教程" };
+        }
+        const progress = parseProgress(JSON.stringify(M15_V1));
+        const valid = resolveContinuePage(tutorial, progress);
+        const invalid = resolveContinuePage(tutorial, {
+          ...progress,
+          lastPageId: "deleted-page",
+        });
+        const target = selectContinueTarget(catalog, { m15: progress });
+        const first = selectContinueTarget(catalog, {});
+        const problems: string[] = [];
+        if (valid?.pageId !== "m15-p2" || valid.fallback) {
+          problems.push("有效 lastPageId 未直达");
+        }
+        if (invalid?.pageId !== "m15-p1" || !invalid.fallback) {
+          problems.push("失效 lastPageId 未回退默认页");
+        }
+        if (target?.pageId !== "m15-p2" || !target.isContinue) {
+          problems.push("首页续学未使用最近页面");
+        }
+        if (first?.isContinue !== false || first.pageId !== "m15-p1") {
+          problems.push("无记录时未显示第一套教程的开始学习");
+        }
+        if (problems.length > 0) {
+          return {
+            ok: false,
+            detail: problems.join("；"),
+            repro: "node --test apps/web/src/lib/tutorial-learning.test.ts",
+          };
+        }
+        return {
+          ok: true,
+          detail:
+            "有效 lastPageId → m15-p2；失效 → m15-p1（fallback）；无记录 → 第一套教程开始学习",
+        };
+      },
+    },
+    {
+      id: "M15-04",
+      name: "多项排除、draft 恢复与提交清理",
+      run: async (): Promise<CheckResult> => {
+        const optionKeys = ["A", "B", "C", "D"];
+        const first = toggleExcludedKey([], "A", optionKeys);
+        const second = toggleExcludedKey(first.excludedKeys, "C", optionKeys);
+        const restored = toggleExcludedKey(second.excludedKeys, "C", optionKeys);
+        const blocked = toggleExcludedKey(["A", "B", "C"], "D", optionKeys);
+        let progress = setDraftInProgress(
+          emptyProgress(),
+          "m15-q1",
+          { choice: "A", excludedKeys: ["B", "C"] },
+          123,
+        );
+        progress = parseProgress(JSON.stringify(progress));
+        const draft = progress.drafts["m15-q1"];
+        const submitted = setAnswerInProgress(progress, "m15-q1", {
+          choice: "A",
+          correct: true,
+          at: 124,
+        });
+        const problems: string[] = [];
+        if (first.excludedKeys.join(",") !== "A") problems.push("排除 A 失败");
+        if (second.excludedKeys.join(",") !== "A,C") {
+          problems.push("排除 A+C 失败");
+        }
+        if (restored.excludedKeys.join(",") !== "A") {
+          problems.push("取消排除 C 失败");
+        }
+        if (!blocked.blocked || blocked.excludedKeys.length !== 3) {
+          problems.push("未阻止排除最后候选");
+        }
+        if (draft?.choice !== "A" || draft.excludedKeys.join(",") !== "B,C") {
+          problems.push("draft 刷新恢复失败");
+        }
+        if (submitted.drafts["m15-q1"] !== undefined) {
+          problems.push("提交后 draft 未清");
+        }
+        if (problems.length > 0) {
+          return {
+            ok: false,
+            detail: problems.join("；"),
+            repro: "node --test apps/web/src/lib/tutorial-learning.test.ts",
+          };
+        }
+        return {
+          ok: true,
+          detail:
+            "A+C 可同时排除、C 可恢复；最后候选被阻止；draft 刷新保留、提交后清空",
+        };
+      },
+    },
+    {
+      id: "M15-05",
+      name: "复习选择器、正确率分母与 orphan",
+      run: async (): Promise<CheckResult> => {
+        const catalog = m15Catalog();
+        const tutorial = catalog.tutorials[0];
+        if (!tutorial) {
+          return { ok: false, detail: "M15 fixture 缺少教程" };
+        }
+        let progress = parseProgress(JSON.stringify(M15_V1));
+        progress = setAnswerInProgress(progress, "m15-arg", {
+          choice: "[[a,premise]]",
+          correct: true,
+          at: 30,
+        });
+        progress.attempts["deleted-q"] = [
+          { choice: "A", correct: false, at: 31, attempt: 1 },
+        ];
+        const stats = buildTutorialStats(tutorial, progress);
+        const review = buildReviewCollection(catalog, { m15: progress });
+        let pageProgress = setAnswerInProgress(emptyProgress(), "m15-q1", {
+          choice: "A",
+          correct: false,
+          at: 40,
+        });
+        pageProgress = setAnswerInProgress(pageProgress, "m15-arg", {
+          choice: "[[a,premise]]",
+          correct: true,
+          at: 41,
+        });
+        const page = summarizePageLearning(
+          tutorial.pages[0]?.blocks ?? [],
+          pageProgress,
+        );
+        const problems: string[] = [];
+        if (stats.answeredExamples !== 2) {
+          problems.push(`例题已答=${stats.answeredExamples}`);
+        }
+        if (stats.latestCorrectExamples !== 1) {
+          problems.push(`最近答对=${stats.latestCorrectExamples}`);
+        }
+        if (stats.accuracy !== 0.5) problems.push(`正确率=${stats.accuracy}`);
+        if (stats.reviewCount !== 1) problems.push(`待复习=${stats.reviewCount}`);
+        if (review.pending.length !== 1) problems.push("待复习列表不匹配");
+        if (review.favorites.length !== 1) problems.push("收藏列表不匹配");
+        if (review.notes.length !== 1) problems.push("笔记列表不匹配");
+        if (review.bookmarks.length !== 1) problems.push("书签列表不匹配");
+        if (review.orphan.length !== 1 || review.orphan[0]?.href !== null) {
+          problems.push("orphan 未单独保留或生成了死链");
+        }
+        if (review.totalPending !== 2) problems.push("待复习总数不匹配");
+        if (page.answered !== 2 || page.nextBlockId !== "m15-q2") {
+          problems.push("本页状态/下一未答不匹配");
+        }
+        if (problems.length > 0) {
+          return {
+            ok: false,
+            detail: problems.join("；"),
+            repro: "node --test apps/web/src/lib/tutorial-learning.test.ts",
+          };
+        }
+        return {
+          ok: true,
+          detail:
+            "待复习 1 + orphan 1；收藏/笔记/书签各 1；argument 不进例题分母；本页下一未答=m15-q2",
+        };
+      },
+    },
+  ],
+};
 

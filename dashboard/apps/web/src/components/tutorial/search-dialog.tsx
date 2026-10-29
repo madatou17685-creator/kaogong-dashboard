@@ -46,6 +46,8 @@ export function TutorialSearch({
   const [loading, setLoading] = useState(false);
   const [recent, setRecent] = useState<string[]>([]);
   const inputRef = useRef<HTMLInputElement | null>(null);
+  const triggerRef = useRef<HTMLButtonElement | null>(null);
+  const dialogRef = useRef<HTMLDivElement | null>(null);
 
   useEffect(() => {
     const onKeyDown = (event: KeyboardEvent) => {
@@ -61,18 +63,62 @@ export function TutorialSearch({
   useEffect(() => {
     if (!open) return;
     setRecent(readRecent(tutorialKey));
+    const activeElement = document.activeElement;
+    const previous =
+      activeElement instanceof HTMLElement && activeElement !== document.body
+        ? activeElement
+        : triggerRef.current;
     inputRef.current?.focus();
-    const previous = document.body.style.overflow;
-    document.body.style.overflow = "hidden";
-    const onKeyDown = (event: KeyboardEvent) => {
-      if (event.key === "Escape") setOpen(false);
+
+    const focusables = (): HTMLElement[] => {
+      const dialog = dialogRef.current;
+      if (!dialog) return [];
+      return Array.from(
+        dialog.querySelectorAll<HTMLElement>(
+          'a[href], button:not([disabled]), input, select, textarea, [tabindex]:not([tabindex="-1"])',
+        ),
+      ).filter((element) => !element.hasAttribute("aria-hidden"));
     };
+
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        event.preventDefault();
+        setOpen(false);
+        return;
+      }
+      if (event.key !== "Tab") return;
+      const items = focusables();
+      if (items.length === 0) {
+        event.preventDefault();
+        return;
+      }
+      const first = items[0]!;
+      const last = items[items.length - 1]!;
+      const active = document.activeElement;
+      if (
+        event.shiftKey &&
+        (active === first || !dialogRef.current?.contains(active))
+      ) {
+        event.preventDefault();
+        last.focus();
+      } else if (
+        !event.shiftKey &&
+        (active === last || !dialogRef.current?.contains(active))
+      ) {
+        event.preventDefault();
+        first.focus();
+      }
+    };
+
     document.addEventListener("keydown", onKeyDown);
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
     return () => {
       document.removeEventListener("keydown", onKeyDown);
-      document.body.style.overflow = previous;
+      document.body.style.overflow = previousOverflow;
+      previous?.focus();
     };
-  }, [open]);
+  }, [open, tutorialKey]);
 
   useEffect(() => {
     if (!open) return;
@@ -121,14 +167,16 @@ export function TutorialSearch({
   return (
     <>
       <button
+        ref={triggerRef}
         type="button"
         onClick={() => setOpen(true)}
-        className="inline-flex items-center gap-1 rounded-[6px] border border-line px-2 py-1 text-[11px] text-muted hover:bg-surface-2 hover:text-ink"
+        className="inline-flex size-11 items-center justify-center gap-1 rounded-[6px] border border-line text-[11px] text-muted hover:bg-surface-2 hover:text-ink xl:size-auto xl:px-2 xl:py-1"
         aria-label="搜索教程"
+        title="搜索教程（⌘K）"
       >
-        <Search className="size-3" aria-hidden />
-        搜索
-        <kbd className="rounded border border-line bg-surface-2 px-1 text-[10px] text-subtle">
+        <Search className="size-3.5" aria-hidden />
+        <span className="hidden xl:inline">搜索</span>
+        <kbd className="hidden rounded border border-line bg-surface-2 px-1 text-[10px] text-subtle xl:inline">
           ⌘K
         </kbd>
       </button>
@@ -141,6 +189,7 @@ export function TutorialSearch({
             className="absolute inset-0 bg-black/70"
           />
           <div
+            ref={dialogRef}
             role="dialog"
             aria-modal="true"
             aria-label="搜索教程"

@@ -6,8 +6,10 @@ import type { TutorialIndex } from "@kg/tutorial";
 import { Outline, type OutlineChapterBadge } from "@/components/tutorial/outline";
 
 /**
- * 移动端目录抽屉（T9.8）
+ * 移动端目录抽屉（T9.8 / M15.4）
+ *
  * <1024 显示按钮；打开后左侧抽屉 + 遮罩，Esc/遮罩关闭，锁定 body 滚动。
+ * Tab 焦点锁在抽屉内；关闭后焦点回到触发按钮。
  */
 export function MobileOutlineDrawer({
   index,
@@ -21,35 +23,83 @@ export function MobileOutlineDrawer({
   chapterBadges?: Record<string, OutlineChapterBadge[]>;
 }) {
   const [open, setOpen] = useState(false);
+  const triggerRef = useRef<HTMLButtonElement | null>(null);
   const closeRef = useRef<HTMLButtonElement | null>(null);
+  const dialogRef = useRef<HTMLElement | null>(null);
 
   useEffect(() => {
     if (!open) return;
+    const previous =
+      document.activeElement instanceof HTMLElement
+        ? document.activeElement
+        : null;
     closeRef.current?.focus();
-    const onKeyDown = (event: KeyboardEvent) => {
-      if (event.key === "Escape") setOpen(false);
+
+    const focusables = (): HTMLElement[] => {
+      const dialog = dialogRef.current;
+      if (!dialog) return [];
+      return Array.from(
+        dialog.querySelectorAll<HTMLElement>(
+          'a[href], button:not([disabled]), input, select, textarea, [tabindex]:not([tabindex="-1"])',
+        ),
+      ).filter((element) => !element.hasAttribute("aria-hidden"));
     };
+
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        event.preventDefault();
+        setOpen(false);
+        return;
+      }
+      if (event.key !== "Tab") return;
+      const items = focusables();
+      if (items.length === 0) {
+        event.preventDefault();
+        return;
+      }
+      const first = items[0]!;
+      const last = items[items.length - 1]!;
+      const active = document.activeElement;
+      if (
+        event.shiftKey &&
+        (active === first || !dialogRef.current?.contains(active))
+      ) {
+        event.preventDefault();
+        last.focus();
+      } else if (
+        !event.shiftKey &&
+        (active === last || !dialogRef.current?.contains(active))
+      ) {
+        event.preventDefault();
+        first.focus();
+      }
+    };
+
     document.addEventListener("keydown", onKeyDown);
-    const previous = document.body.style.overflow;
+    const previousOverflow = document.body.style.overflow;
     document.body.style.overflow = "hidden";
     return () => {
       document.removeEventListener("keydown", onKeyDown);
-      document.body.style.overflow = previous;
+      document.body.style.overflow = previousOverflow;
+      const target = triggerRef.current ?? previous;
+      target?.focus();
     };
   }, [open]);
 
   return (
     <>
       <button
+        ref={triggerRef}
         type="button"
         data-reader-chrome
         onClick={() => setOpen(true)}
         aria-expanded={open}
         aria-controls="tutorial-outline-drawer"
-        className="mb-4 inline-flex items-center gap-1.5 rounded-card border border-line bg-surface px-3 py-2 text-xs text-muted hover:text-ink lg:hidden"
+        aria-label="打开教程目录"
+        title="打开教程目录"
+        className="inline-flex size-11 items-center justify-center rounded-[6px] border border-line bg-surface text-muted hover:bg-surface-2 hover:text-ink lg:hidden"
       >
-        <Menu className="size-3.5" aria-hidden />
-        目录（{index.pages.length}/{index.totalOutlinePages} 页）
+        <Menu className="size-4" aria-hidden />
       </button>
 
       {open ? (
@@ -60,6 +110,7 @@ export function MobileOutlineDrawer({
             className="absolute inset-0 bg-black/60"
           />
           <aside
+            ref={dialogRef}
             id="tutorial-outline-drawer"
             role="dialog"
             aria-modal="true"
@@ -73,7 +124,7 @@ export function MobileOutlineDrawer({
                 type="button"
                 onClick={() => setOpen(false)}
                 aria-label="关闭目录"
-                className="inline-flex size-8 items-center justify-center rounded-card text-muted hover:bg-surface-2 hover:text-ink"
+                className="inline-flex size-11 items-center justify-center rounded-card text-muted hover:bg-surface-2 hover:text-ink"
               >
                 <X className="size-4" aria-hidden />
               </button>

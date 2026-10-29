@@ -9,6 +9,7 @@ import type { OutlineChapterBadge } from "@/components/tutorial/outline";
 import { ReaderToolbar } from "@/components/tutorial/reader-toolbar";
 import { RichParagraph } from "@/components/tutorial/rich-text";
 import { TutorialProgressProvider } from "@/components/tutorial/use-tutorial-progress";
+import type { TutorialLearningBlock } from "@/lib/tutorial-learning";
 import {
   countQuestions,
   getPageNeighbours,
@@ -120,19 +121,44 @@ export async function TutorialReaderPage({
   if (!page) return <MissingPage tutorialKey={tutorialKey} pageId={pageId} />;
 
   const questions = countQuestions(page);
-  const interactiveBlockIds = page.blocks
-    .filter(
-      (block) =>
-        block.type === "argument-structure" || block.type === "argument-sort",
-    )
-    .map((block) => block.id);
-  const questionBlockIds = page.blocks
-    .filter((block) =>
-      ["example-reveal", "argument-structure", "argument-sort"].includes(
-        block.type,
-      ),
-    )
-    .map((block) => block.id);
+  const interactiveBlocks: TutorialLearningBlock[] = page.blocks.flatMap(
+    (block) => {
+      const title =
+        "title" in block && typeof block.title === "string"
+          ? block.title
+          : undefined;
+      const source =
+        "source" in block && typeof block.source === "string"
+          ? block.source
+          : undefined;
+      if (block.type === "example-reveal") {
+        return [
+          {
+            id: block.id,
+            type: block.type,
+            ...(title ? { title } : {}),
+            ...(source ? { source } : {}),
+          },
+        ];
+      }
+      if (
+        block.type === "argument-structure" ||
+        block.type === "argument-sort"
+      ) {
+        return [
+          {
+            id: block.id,
+            type: block.type,
+            ...(title ? { title } : {}),
+          },
+        ];
+      }
+      return [];
+    },
+  );
+  const argumentBlockCount = interactiveBlocks.filter(
+    (block) => block.type !== "example-reveal",
+  ).length;
   const pdfPageGroup: PdfPageEntry[] = page.blocks
     .filter((block) => isBlockOfType(block, "pdf-page"))
     .map((block) => ({
@@ -185,6 +211,11 @@ export async function TutorialReaderPage({
     if (badges.length > 0) outlineChapterBadges[entry.id] = badges;
   }
 
+  const blockIds = new Set(page.blocks.map((block) => block.id));
+  const sectionNavItems = (page.sectionNav?.items ?? []).filter((item) =>
+    blockIds.has(item.targetBlockId),
+  );
+
   return (
     <div className="space-y-4">
       <BackLink />
@@ -197,77 +228,35 @@ export async function TutorialReaderPage({
           prev={prev}
           next={next}
           chapterBadges={outlineChapterBadges}
+          sectionNavItems={sectionNavItems}
+          interactiveBlocks={interactiveBlocks}
         >
           <ReaderToolbar
             tutorialKey={tutorialKey}
             basePath={definition.basePath}
             pageId={pageId}
-            questionBlockIds={questionBlockIds}
+            interactiveBlocks={interactiveBlocks}
             totalPages={index.totalOutlinePages}
             prevPageId={prev?.id ?? null}
             nextPageId={next?.id ?? null}
+            index={index}
+            chapterBadges={outlineChapterBadges}
           />
 
-          <div className="tutorial-reader space-y-4" data-reader-scale>
+          <div className="tutorial-reader space-y-5" data-reader-scale>
             <header className="space-y-2">
               <p className="text-[11px] text-subtle">
                 {definition.title} · 第 {outlinePosition} /{" "}
                 {index.totalOutlinePages} 页
+                {argumentBlockCount > 0
+                  ? ` · ${argumentBlockCount} 互动`
+                  : ""}
               </p>
               <h1 className="break-words text-xl font-semibold tracking-tight">
                 {page.title}
               </h1>
               {page.subtitle ? (
                 <p className="text-sm leading-6 text-muted">{page.subtitle}</p>
-              ) : null}
-              <p className="text-[11px] tabular-nums text-subtle">
-                {page.blocks.length} 块 · {questions} 题
-                {interactiveBlockIds.length > 0
-                  ? ` · ${interactiveBlockIds.length} 互动`
-                  : ""}{" "}
-                · 快照 {formatFetchedAt(index.fetchedAt)}
-              </p>
-
-              {overall ? (
-                <p
-                  className="text-[11px] leading-5 text-muted"
-                  title={`缺口 ${overall.gap.toFixed(1)}pt · 快照 ${new Date(overall.capturedAt).toISOString()}`}
-                >
-                  <span className="text-ink">报告口径</span> ·{" "}
-                  {definition.moduleName} n=
-                  <span className="tabular-nums">{overall.n}</span> ·{" "}
-                  <span className="tabular-nums text-ink">
-                    {overall.accuracy.toFixed(1)}%
-                  </span>{" "}
-                  · 目标{" "}
-                  <span className="tabular-nums">
-                    {Math.round(overall.target)}%
-                  </span>{" "}
-                  · 活跃错题{" "}
-                  <span className="tabular-nums text-negative">
-                    {overall.activeWrong}
-                  </span>
-                </p>
-              ) : null}
-
-              {chapterBadges.length > 0 ? (
-                <div className="flex flex-wrap gap-1.5">
-                  {chapterBadges.map((badge) => (
-                    <span
-                      key={badge.path}
-                      title={`${badge.path} · 缺口 ${badge.gap?.toFixed(1) ?? "—"}pt`}
-                      className="inline-flex items-center gap-1 rounded-[4px] border border-line bg-surface-2 px-1.5 py-0.5 text-[10px] text-muted"
-                    >
-                      <span className="text-ink">
-                        {badge.path.split(" > ").at(-1)}
-                      </span>
-                      <span className="tabular-nums">
-                        n={badge.n} · {badge.accuracy?.toFixed(1)}% · 目标{" "}
-                        {Math.round(badge.target ?? 0)}%
-                      </span>
-                    </span>
-                  ))}
-                </div>
               ) : null}
             </header>
 
@@ -277,32 +266,86 @@ export async function TutorialReaderPage({
               </div>
             ) : null}
 
-            {(() => {
-              const blockIds = new Set(page.blocks.map((block) => block.id));
-              const navItems = (page.sectionNav?.items ?? []).filter((item) =>
-                blockIds.has(item.targetBlockId),
-              );
-              if (navItems.length === 0) return null;
-              return (
-                <nav
-                  aria-label={page.sectionNav?.title ?? "本页导航"}
-                  className="flex flex-wrap items-center gap-x-3 gap-y-1 border-y border-line py-2 text-[11px]"
-                >
-                  <span className="text-subtle">
-                    {page.sectionNav?.title ?? "本页导航"}
-                  </span>
-                  {navItems.map((item) => (
-                    <a
-                      key={item.id}
-                      href={`#tutorial-block-${item.targetBlockId}`}
-                      className="text-muted underline decoration-line underline-offset-4 hover:text-accent"
-                    >
-                      {item.label}
-                    </a>
-                  ))}
-                </nav>
-              );
-            })()}
+            <details className="rounded-card border border-line bg-surface px-4 py-3 text-[11px] leading-5 text-subtle">
+              <summary className="cursor-pointer select-none text-muted hover:text-ink">
+                学习数据与来源
+              </summary>
+              <div className="mt-2 space-y-1">
+                <p className="tabular-nums">
+                  {page.blocks.length} 块 · {questions} 题
+                  {argumentBlockCount > 0
+                    ? ` · ${argumentBlockCount} 互动`
+                    : ""}{" "}
+                  · 快照 {formatFetchedAt(index.fetchedAt)}
+                </p>
+
+                {overall ? (
+                  <p
+                    className="text-muted"
+                    title={`缺口 ${overall.gap.toFixed(1)}pt · 快照 ${new Date(overall.capturedAt).toISOString()}`}
+                  >
+                    <span className="text-ink">来源：最新报告快照</span> ·{" "}
+                    {definition.moduleName} n=
+                    <span className="tabular-nums">{overall.n}</span> ·{" "}
+                    <span className="tabular-nums text-ink">
+                      {overall.accuracy.toFixed(1)}%
+                    </span>{" "}
+                    · 目标{" "}
+                    <span className="tabular-nums">
+                      {Math.round(overall.target)}%
+                    </span>{" "}
+                    · 活跃错题{" "}
+                    <span className="tabular-nums text-negative">
+                      {overall.activeWrong}
+                    </span>
+                  </p>
+                ) : (
+                  <p className="text-muted">
+                    报告数据暂不可用（数据库不可用时不显示假数字）。
+                  </p>
+                )}
+
+                {chapterBadges.length > 0 ? (
+                  <div className="flex flex-wrap gap-1.5 pt-1">
+                    {chapterBadges.map((badge) => (
+                      <span
+                        key={badge.path}
+                        title={`${badge.path} · 缺口 ${badge.gap?.toFixed(1) ?? "—"}pt`}
+                        className="inline-flex items-center gap-1 rounded-[4px] border border-line bg-surface-2 px-1.5 py-0.5 text-[10px] text-muted"
+                      >
+                        <span className="text-ink">
+                          {badge.path.split(" > ").at(-1)}
+                        </span>
+                        <span className="tabular-nums">
+                          n={badge.n} · {badge.accuracy?.toFixed(1)}% · 目标{" "}
+                          {Math.round(badge.target ?? 0)}%
+                        </span>
+                      </span>
+                    ))}
+                  </div>
+                ) : null}
+              </div>
+            </details>
+
+            {sectionNavItems.length > 0 ? (
+              <nav
+                aria-label={page.sectionNav?.title ?? "本页导航"}
+                className="flex flex-wrap items-center gap-x-3 gap-y-1 border-y border-line py-2 text-[11px] 2xl:hidden"
+              >
+                <span className="text-subtle">
+                  {page.sectionNav?.title ?? "本页导航"}
+                </span>
+                {sectionNavItems.map((item) => (
+                  <a
+                    key={item.id}
+                    href={`#tutorial-block-${item.targetBlockId}`}
+                    className="text-muted underline decoration-line underline-offset-4 hover:text-accent"
+                  >
+                    {item.label}
+                  </a>
+                ))}
+              </nav>
+            ) : null}
 
             {page.blocks.map((block) => (
               <BlockRenderer

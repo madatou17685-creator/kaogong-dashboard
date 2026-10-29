@@ -63,7 +63,9 @@ const VIEWPORTS: Record<number, Viewport> = {
   390: { width: 390, height: 844, dpr: 2 },
   768: { width: 768, height: 1024, dpr: 1 },
   1024: { width: 1024, height: 768, dpr: 1 },
+  1280: { width: 1280, height: 900, dpr: 1 },
   1440: { width: 1440, height: 900, dpr: 1 },
+  1536: { width: 1536, height: 900, dpr: 1 },
 };
 
 function parseArgs(argv: string[]): Args {

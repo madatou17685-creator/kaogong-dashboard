@@ -10,14 +10,34 @@ import {
   type ReactNode,
 } from "react";
 import type { TutorialAnnotation, TutorialStroke } from "@/lib/annotation/ink";
+import {
+  clearAnswerInProgress,
+  clearAnswersInProgress,
+  emptyProgress,
+  markPageReadInProgress,
+  parseProgress,
+  recordPageVisit,
+  setAnswerInProgress,
+  setDraftInProgress,
+  type TutorialAnswer,
+  type TutorialDraft,
+  type TutorialProgress,
+} from "@/lib/tutorial-learning";
 
 export type { TutorialAnnotation, TutorialStroke };
+export type {
+  TutorialAnswer,
+  TutorialAttempt,
+  TutorialDraft,
+  TutorialProgress,
+} from "@/lib/tutorial-learning";
 
 /**
- * 教程进度（T9.8 / T10.1）
+ * 教程进度（T9.8 / T10.1 / M15.1）
  *
  * localStorage key: kg:tutorial:v1:{tutorialKey}
  * 资料分析仍是 kg:tutorial:v1:ziliaofenxi，旧进度可读。
+ * 内部 schema v2：answers 是当前状态，attempts 是历史；重做不清历史。
  * 只存个人学习状态，不写数据库、不上传。
  */
 
@@ -27,74 +47,6 @@ export function tutorialProgressKey(tutorialKey: string): string {
 
 /** 兼容旧代码；资料分析 key 与历史值完全一致 */
 export const TUTORIAL_PROGRESS_KEY = tutorialProgressKey("ziliaofenxi");
-
-export interface TutorialAnswer {
-  choice: string;
-  correct: boolean;
-  at: number;
-}
-
-export interface TutorialProgress {
-  lastPageId: string | null;
-  pages: Record<string, { readAt: number; percent: number }>;
-  answers: Record<string, TutorialAnswer>;
-  bookmarks: string[];
-  favorites: string[];
-  notes: Record<string, { text: string; updatedAt: number }>;
-  annotations: Record<string, TutorialAnnotation>;
-}
-
-export function emptyProgress(): TutorialProgress {
-  return {
-    lastPageId: null,
-    pages: {},
-    answers: {},
-    bookmarks: [],
-    favorites: [],
-    notes: {},
-    annotations: {},
-  };
-}
-
-function isRecord(value: unknown): value is Record<string, unknown> {
-  return typeof value === "object" && value !== null;
-}
-
-/** 容错读取：未知字段忽略，缺失字段补默认值 */
-export function parseProgress(raw: string | null): TutorialProgress {
-  if (!raw) return emptyProgress();
-  let parsed: unknown;
-  try {
-    parsed = JSON.parse(raw);
-  } catch {
-    return emptyProgress();
-  }
-  if (!isRecord(parsed)) return emptyProgress();
-
-  const base = emptyProgress();
-  return {
-    lastPageId:
-      typeof parsed.lastPageId === "string" ? parsed.lastPageId : base.lastPageId,
-    pages: isRecord(parsed.pages)
-      ? (parsed.pages as TutorialProgress["pages"])
-      : base.pages,
-    answers: isRecord(parsed.answers)
-      ? (parsed.answers as TutorialProgress["answers"])
-      : base.answers,
-    bookmarks: Array.isArray(parsed.bookmarks)
-      ? parsed.bookmarks.filter((item): item is string => typeof item === "string")
-      : base.bookmarks,
-    favorites: Array.isArray(parsed.favorites)
-      ? parsed.favorites.filter((item): item is string => typeof item === "string")
-      : base.favorites,
-    notes: isRecord(parsed.notes)
-      ? (parsed.notes as TutorialProgress["notes"])
-      : base.notes,
-    annotations: isRecord(parsed.annotations)
-      ? (parsed.annotations as TutorialProgress["annotations"])
-      : base.annotations,
-  };
-}
 
 export function readStoredProgress(
   tutorialKey = "ziliaofenxi",
@@ -115,6 +67,10 @@ interface TutorialProgressValue {
   setLastPage: (pageId: string) => void;
   markPageRead: (pageId: string, percent?: number) => void;
   setAnswer: (blockId: string, answer: TutorialAnswer) => void;
+  setDraft: (
+    blockId: string,
+    draft: Pick<TutorialDraft, "choice" | "excludedKeys">,
+  ) => void;
   clearAnswer: (blockId: string) => void;
   clearAnswers: (blockIds: string[]) => void;
   toggleBookmark: (pageId: string) => void;
@@ -159,53 +115,33 @@ export function TutorialProgressProvider({
   }, [progress, ready, storageKey]);
 
   const setLastPage = useCallback((pageId: string) => {
-    setProgress((prev) =>
-      prev.lastPageId === pageId ? prev : { ...prev, lastPageId: pageId },
-    );
+    setProgress((prev) => recordPageVisit(prev, pageId));
   }, []);
 
   const markPageRead = useCallback((pageId: string, percent = 100) => {
-    setProgress((prev) => {
-      const existing = prev.pages[pageId];
-      if (existing && existing.percent >= percent) return prev;
-      return {
-        ...prev,
-        pages: {
-          ...prev.pages,
-          [pageId]: { readAt: Date.now(), percent },
-        },
-      };
-    });
+    setProgress((prev) => markPageReadInProgress(prev, pageId, percent));
   }, []);
 
   const setAnswer = useCallback((blockId: string, answer: TutorialAnswer) => {
-    setProgress((prev) => ({
-      ...prev,
-      answers: { ...prev.answers, [blockId]: answer },
-    }));
+    setProgress((prev) => setAnswerInProgress(prev, blockId, answer));
   }, []);
 
+  const setDraft = useCallback(
+    (
+      blockId: string,
+      draft: Pick<TutorialDraft, "choice" | "excludedKeys">,
+    ) => {
+      setProgress((prev) => setDraftInProgress(prev, blockId, draft));
+    },
+    [],
+  );
+
   const clearAnswer = useCallback((blockId: string) => {
-    setProgress((prev) => {
-      if (!(blockId in prev.answers)) return prev;
-      const answers = { ...prev.answers };
-      delete answers[blockId];
-      return { ...prev, answers };
-    });
+    setProgress((prev) => clearAnswerInProgress(prev, blockId));
   }, []);
 
   const clearAnswers = useCallback((blockIds: string[]) => {
-    setProgress((prev) => {
-      const answers = { ...prev.answers };
-      let changed = false;
-      for (const blockId of blockIds) {
-        if (blockId in answers) {
-          delete answers[blockId];
-          changed = true;
-        }
-      }
-      return changed ? { ...prev, answers } : prev;
-    });
+    setProgress((prev) => clearAnswersInProgress(prev, blockIds));
   }, []);
 
   const toggleBookmark = useCallback((pageId: string) => {
@@ -272,6 +208,7 @@ export function TutorialProgressProvider({
       setLastPage,
       markPageRead,
       setAnswer,
+      setDraft,
       clearAnswer,
       clearAnswers,
       toggleBookmark,
@@ -286,6 +223,7 @@ export function TutorialProgressProvider({
       setLastPage,
       markPageRead,
       setAnswer,
+      setDraft,
       clearAnswer,
       clearAnswers,
       toggleBookmark,

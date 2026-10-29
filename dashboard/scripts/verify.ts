@@ -30,6 +30,7 @@ import { m5Group } from "./checks/m5.ts";
 import { webGroup } from "./checks/web.ts";
 import {
   lunzhengGroup,
+  m15Group,
   tutorialGroup,
   tuxingGroup,
   xingshiGroup,
@@ -167,6 +168,7 @@ async function main(): Promise<void> {
     xingshiGroup,
     lunzhengGroup,
     tuxingGroup,
+    m15Group,
   ];
 
   const groups = filterGroups(allGroups, args.only);

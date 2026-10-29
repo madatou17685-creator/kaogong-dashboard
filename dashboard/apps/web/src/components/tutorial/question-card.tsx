@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState, type KeyboardEvent } from "react";
+import { useEffect, useRef, useState, type KeyboardEvent } from "react";
 import type { RawExampleRevealBlock, RawQuestionOption } from "@kg/tutorial";
 import { toAssetUrl } from "@kg/tutorial/asset-url";
 import {
@@ -8,6 +8,7 @@ import {
   Check,
   ChevronDown,
   ChevronUp,
+  Maximize2,
   NotebookPen,
   Pencil,
   RotateCcw,
@@ -16,24 +17,31 @@ import {
 } from "lucide-react";
 import { DataTable } from "@/components/tutorial/blocks/data-table";
 import { AnnotationCanvas } from "@/components/tutorial/annotation-canvas";
-import { Figure } from "@/components/tutorial/figure";import {
+import { Figure } from "@/components/tutorial/figure";
+import {
   HighlightedParagraph,
   HighlightedRichText,
   HintHighlightProvider,
 } from "@/components/tutorial/hint-highlight-context";
+import { ImageLightbox } from "@/components/tutorial/image-lightbox";
 import { useTutorialProgress } from "@/components/tutorial/use-tutorial-progress";
 import { RichParagraph } from "@/components/tutorial/rich-text";
 import { AnalysisSupplements } from "@/components/tutorial/analysis-supplements";
+import {
+  normalizeExcludedKeys,
+  toggleExcludedKey,
+} from "@/lib/tutorial-learning";
 import { cn } from "@/lib/cn";
 import { clampMaxWidth } from "@/lib/media";
 
 /**
- * 例题卡（T9.6）
+ * 例题卡（T9.6 / M15.2）
  *
  * - 题干 / 题干表 / 题干图 / 文字或图片选项 / 提交 / 解析 / 重做
  * - 每题独立；答案写 localStorage（通过 TutorialProgressProvider）
+ * - 文字/图片选项统一支持多排除；排除状态写 draft，刷新恢复
+ * - 图片选项的“选择 / 排除 / 放大”是三个独立按钮，不嵌套 button
  * - hintTerms 联动：整道题共用一个 Provider
- * - 收藏 / 块级笔记 / 排除一个错误选项；本轮为本地状态
  */
 export function QuestionCard({
   block,
@@ -46,30 +54,59 @@ export function QuestionCard({
     ready,
     progress,
     setAnswer,
+    setDraft,
     clearAnswer,
     toggleFavorite,
     setNote,
   } = useTutorialProgress();
 
   const saved = progress.answers[block.id];
+  const options = block.options ?? [];
+  const optionKeys = options.map((option) => option.key);
+  const optionKeySignature = optionKeys.join("|");
+
   const [pendingChoice, setPendingChoice] = useState<string | null>(null);
-  const [excludedKey, setExcludedKey] = useState<string | null>(null);
+  const [excludedKeys, setExcludedKeys] = useState<string[]>([]);
+  const [excludeNotice, setExcludeNotice] = useState<string | null>(null);
   const [noteOpen, setNoteOpen] = useState(false);
   const [noteDraft, setNoteDraft] = useState("");
   const [showAnalysis, setShowAnalysis] = useState(
     block.defaultShowAnalysis === true,
   );
   const [annotating, setAnnotating] = useState(false);
+  const [zoomOption, setZoomOption] = useState<RawQuestionOption | null>(null);
+  const zoomTriggerRef = useRef<HTMLButtonElement | null>(null);
+  const hydratedRef = useRef<string | null>(null);
 
   useEffect(() => {
-    if (!saved) {
-      setPendingChoice(null);
-      setExcludedKey(null);
-      setShowAnalysis(block.defaultShowAnalysis === true);
-    }
-  }, [saved, block.defaultShowAnalysis]);
+    if (!ready) return;
+    const hydrationKey = `${block.id}:${saved ? "submitted" : "draft"}`;
+    if (hydratedRef.current === hydrationKey) return;
+    hydratedRef.current = hydrationKey;
 
-  const options = block.options ?? [];
+    if (saved) {
+      setPendingChoice(null);
+      setExcludedKeys([]);
+      setExcludeNotice(null);
+      return;
+    }
+
+    const draft = progress.drafts[block.id];
+    setPendingChoice(draft?.choice ?? null);
+    setExcludedKeys(
+      normalizeExcludedKeys(draft?.excludedKeys ?? [], optionKeys),
+    );
+    setExcludeNotice(null);
+    setShowAnalysis(block.defaultShowAnalysis === true);
+  }, [
+    ready,
+    block.id,
+    block.defaultShowAnalysis,
+    saved,
+    progress.drafts,
+    optionKeySignature,
+  ]);
+
   const isChoice = options.length > 0;
   const chosen = saved?.choice ?? pendingChoice;
   const submitted = Boolean(saved);
@@ -78,7 +115,6 @@ export function QuestionCard({
   const favorite = progress.favorites.includes(block.id);
   const canToggleAnalysis = block.showAnalysisToggle !== false;
 
-  const optionKeys = options.map((option) => option.key);
   const hasOptionText = (text: RawQuestionOption["text"]): boolean => {
     if (text === undefined) return false;
     if (typeof text === "string") return text.trim().length > 0;
@@ -86,30 +122,62 @@ export function QuestionCard({
   };
   const imageOptions =
     options.length > 0 &&
-    options.every((option) => Boolean(option.media) && !hasOptionText(option.text));
+    options.every(
+      (option) => Boolean(option.media) && !hasOptionText(option.text),
+    );
   const zoomable = tutorialKey === "tuxing";
 
+  const persistDraft = (choice: string | null, keys: string[]) => {
+    if (!ready) return;
+    setDraft(block.id, { choice, excludedKeys: keys });
+  };
+
   const choose = (key: string) => {
-    if (submitted || !isChoice) return;
-    if (excludedKey === key) return;
+    if (!ready || submitted || !isChoice) return;
+    if (excludedKeys.includes(key)) return;
     setPendingChoice(key);
+    setExcludeNotice(null);
+    persistDraft(key, excludedKeys);
+  };
+
+  const toggleExclude = (key: string) => {
+    if (!ready || submitted) return;
+    const result = toggleExcludedKey(excludedKeys, key, optionKeys);
+    if (result.blocked) {
+      setExcludeNotice("至少保留一个可选项，不能把全部选项都排除。");
+      return;
+    }
+    const nextChoice =
+      pendingChoice !== null && result.excludedKeys.includes(pendingChoice)
+        ? null
+        : pendingChoice;
+    setExcludedKeys(result.excludedKeys);
+    setPendingChoice(nextChoice);
+    setExcludeNotice(null);
+    persistDraft(nextChoice, result.excludedKeys);
   };
 
   const submit = () => {
     if (submitted || !isChoice || !chosen) return;
+    if (excludedKeys.includes(chosen)) return;
     setAnswer(block.id, {
       choice: chosen,
       correct: chosen === block.answer,
       at: Date.now(),
     });
     setShowAnalysis(true);
+    setPendingChoice(null);
+    setExcludedKeys([]);
+    setExcludeNotice(null);
   };
 
   const redo = () => {
     clearAnswer(block.id);
     setPendingChoice(null);
-    setExcludedKey(null);
+    setExcludedKeys([]);
+    setExcludeNotice(null);
     setShowAnalysis(block.defaultShowAnalysis === true);
+    setZoomOption(null);
   };
 
   const openNote = () => {
@@ -127,7 +195,7 @@ export function QuestionCard({
       }
       return "border-line bg-surface opacity-70";
     }
-    if (excludedKey === key) {
+    if (excludedKeys.includes(key)) {
       return "border-line bg-surface opacity-40";
     }
     if (key === chosen) {
@@ -137,8 +205,7 @@ export function QuestionCard({
   };
 
   const onKeyDown = (event: KeyboardEvent<HTMLElement>) => {
-    if (annotating) return;
-    if (submitted) return;
+    if (annotating || submitted || !ready) return;
     const target = event.target as HTMLElement;
     if (target.tagName === "INPUT" || target.tagName === "TEXTAREA") return;
     const key = event.key.toUpperCase();
@@ -146,6 +213,11 @@ export function QuestionCard({
     event.preventDefault();
     choose(key);
   };
+
+  const excludedSummary =
+    excludedKeys.length > 0
+      ? `已排除 ${excludedKeys.join("、")}（仅本地状态，不参与判分）`
+      : null;
 
   return (
     <HintHighlightProvider>
@@ -285,189 +357,260 @@ export function QuestionCard({
 
         {imageOptions ? (
           <div className="mt-3 grid grid-cols-2 gap-2 md:grid-cols-4">
-            {options.map((option) => (
-              <div
-                key={option.key}
-                onClick={(event) => {
-                  if ((event.target as HTMLElement).closest("button")) return;
-                  choose(option.key);
-                }}
-                className={cn(
-                  "relative min-w-0 rounded-card border p-2 pt-7 transition-colors",
-                  optionClass(option.key),
-                  submitted ? "cursor-default" : "cursor-pointer",
-                )}
-              >
-                <span
-                  className={cn(
-                    "absolute left-2 top-1 inline-flex size-5 items-center justify-center rounded-[4px] border border-line bg-surface-2 text-[11px] font-medium tabular-nums",
-                    chosen === option.key ? "text-accent" : "text-muted",
-                  )}
-                >
-                  {option.key}
-                </span>
-                <button
-                  type="button"
-                  onClick={() => choose(option.key)}
-                  disabled={submitted}
-                  aria-pressed={chosen === option.key}
-                  aria-label={`选择选项 ${option.key}`}
-                  className="block w-full cursor-pointer disabled:cursor-default"
-                >
-                  <span className="block rounded-xl border border-line bg-[#F8FAFC] p-1.5">
-                    <img
-                      src={toAssetUrl(option.media!.src, tutorialKey)}
-                      alt={option.media!.alt}
-                      loading="lazy"
-                      decoding="async"
-                      className="mx-auto block h-auto max-w-full"
-                      style={{ maxWidth: clampMaxWidth(option.media!.maxWidth) }}
-                    />
-                  </span>
-                </button>
-                {submitted && option.key === block.answer ? (
-                  <Check
-                    className="absolute right-2 top-1 size-4 text-positive"
-                    aria-hidden
-                  />
-                ) : null}
-                {submitted &&
-                option.key === chosen &&
-                option.key !== block.answer ? (
-                  <X
-                    className="absolute right-2 top-1 size-4 text-negative"
-                    aria-hidden
-                  />
-                ) : null}
-                {submitted &&
-                option.note &&
-                (typeof option.note !== "string" ||
-                  option.note.trim().length > 0) ? (
-                  <span
-                    className={cn(
-                      "mt-1 block border-l-2 pl-2 text-[12px] leading-5",
-                      option.noteTone === "positive"
-                        ? "border-positive/40 text-positive"
-                        : option.noteTone === "negative"
-                          ? "border-negative/40 text-negative"
-                          : "border-line text-muted",
-                    )}
-                  >
-                    {typeof option.note === "string" ? (
-                      option.note
-                    ) : (
-                      <RichParagraph tokens={option.note} />
-                    )}
-                  </span>
-                ) : null}
-              </div>
-            ))}
-          </div>
-        ) : (
-          <div className="mt-3 grid gap-2">
-          {options.map((option) => {
-            return (
-              <div key={option.key} className="flex items-stretch gap-1.5">
+            {options.map((option) => {
+              const excluded = excludedKeys.includes(option.key);
+              return (
                 <div
+                  key={option.key}
                   onClick={(event) => {
                     if ((event.target as HTMLElement).closest("button")) return;
                     choose(option.key);
                   }}
                   className={cn(
-                    "flex min-w-0 flex-1 gap-2 rounded-card border px-2.5 py-2 text-left transition-colors",
+                    "relative min-w-0 rounded-card border p-2 pt-7 transition-colors",
                     optionClass(option.key),
                     submitted ? "cursor-default" : "cursor-pointer",
                   )}
                 >
-                  <button
-                    type="button"
-                    onClick={() => choose(option.key)}
-                    disabled={submitted || excludedKey === option.key}
-                    aria-pressed={chosen === option.key}
-                    aria-label={`选择选项 ${option.key}`}
+                  <span
                     className={cn(
-                      "mt-0.5 inline-flex size-5 shrink-0 items-center justify-center rounded-[4px] border border-line bg-surface-2 text-[11px] font-medium tabular-nums disabled:cursor-default",
+                      "absolute left-2 top-1 inline-flex size-5 items-center justify-center rounded-[4px] border border-line bg-surface-2 text-[11px] font-medium tabular-nums",
                       chosen === option.key ? "text-accent" : "text-muted",
                     )}
                   >
                     {option.key}
-                  </button>
-                  <span className="min-w-0 flex-1 text-[13.5px] leading-[1.8] text-ink">
-                    {option.text && option.text.length > 0 ? (
-                      <HighlightedRichText tokens={option.text} />
-                    ) : null}
+                  </span>
+
+                  <div className="absolute right-1 top-1 flex items-center gap-0.5">
                     {option.media ? (
-                      <span className="mt-1 block max-w-full rounded-xl border border-line bg-[#F8FAFC] p-1.5">
-                        <img
-                          src={toAssetUrl(option.media.src, tutorialKey)}
-                          alt={option.media.alt}
-                          loading="lazy"
-                          decoding="async"
-                          className="mx-auto block h-auto max-w-full"
-                          style={{ maxWidth: clampMaxWidth(option.media.maxWidth) }}
-                        />
-                      </span>
+                      <button
+                        type="button"
+                        onClick={(event) => {
+                          zoomTriggerRef.current = event.currentTarget;
+                          setZoomOption(option);
+                        }}
+                        aria-label={`放大选项 ${option.key}`}
+                        title={`放大选项 ${option.key}`}
+                        className="inline-flex size-7 items-center justify-center rounded-[4px] text-subtle hover:bg-surface-2 hover:text-ink"
+                      >
+                        <Maximize2 className="size-3.5" aria-hidden />
+                      </button>
                     ) : null}
-                    {submitted &&
-                    option.note &&
-                    (typeof option.note !== "string" ||
-                      option.note.trim().length > 0) ? (
-                      <span
+                    {!submitted ? (
+                      <button
+                        type="button"
+                        onClick={() => toggleExclude(option.key)}
+                        aria-pressed={excluded}
+                        aria-label={
+                          excluded
+                            ? `取消排除选项 ${option.key}`
+                            : `排除选项 ${option.key}`
+                        }
+                        title={excluded ? "取消排除" : "排除此选项"}
                         className={cn(
-                          "mt-1 block border-l-2 pl-2 text-[12px] leading-5",
-                          option.noteTone === "positive"
-                            ? "border-positive/40 text-positive"
-                            : option.noteTone === "negative"
-                              ? "border-negative/40 text-negative"
-                              : "border-line text-muted",
+                          "inline-flex size-7 items-center justify-center rounded-[4px] text-subtle",
+                          excluded
+                            ? "bg-negative/10 text-negative"
+                            : "hover:bg-surface-2 hover:text-ink",
                         )}
                       >
-                        {typeof option.note === "string" ? (
-                          option.note
-                        ) : (
-                          <RichParagraph tokens={option.note} />
-                        )}
-                      </span>
+                        <Ban className="size-3.5" aria-hidden />
+                      </button>
                     ) : null}
-                  </span>
-                  {submitted && option.key === block.answer ? (
-                    <Check className="mt-0.5 size-4 shrink-0 text-positive" aria-hidden />
-                  ) : null}
-                  {submitted && option.key === chosen && option.key !== block.answer ? (
-                    <X className="mt-0.5 size-4 shrink-0 text-negative" aria-hidden />
-                  ) : null}
-                </div>
+                  </div>
 
-                {!submitted ? (
                   <button
                     type="button"
-                    onClick={() =>
-                      setExcludedKey((current) =>
-                        current === option.key ? null : option.key,
-                      )
-                    }
-                    aria-pressed={excludedKey === option.key}
-                    aria-label={`排除选项 ${option.key}`}
-                    title={excludedKey === option.key ? "取消排除" : "排除此选项"}
+                    onClick={() => choose(option.key)}
+                    disabled={submitted || excluded}
+                    aria-pressed={chosen === option.key}
+                    aria-label={`选择选项 ${option.key}`}
+                    className="block w-full cursor-pointer disabled:cursor-default"
+                  >
+                    <span className="block rounded-xl border border-line bg-[#F8FAFC] p-1.5">
+                      <img
+                        src={toAssetUrl(option.media!.src, tutorialKey)}
+                        alt={option.media!.alt}
+                        loading="lazy"
+                        decoding="async"
+                        className="mx-auto block h-auto max-w-full"
+                        style={{ maxWidth: clampMaxWidth(option.media!.maxWidth) }}
+                      />
+                    </span>
+                  </button>
+
+                  {submitted && option.key === block.answer ? (
+                    <Check
+                      className="absolute bottom-1 right-2 size-4 text-positive"
+                      aria-hidden
+                    />
+                  ) : null}
+                  {submitted &&
+                  option.key === chosen &&
+                  option.key !== block.answer ? (
+                    <X
+                      className="absolute bottom-1 right-2 size-4 text-negative"
+                      aria-hidden
+                    />
+                  ) : null}
+                  {submitted &&
+                  option.note &&
+                  (typeof option.note !== "string" ||
+                    option.note.trim().length > 0) ? (
+                    <span
+                      className={cn(
+                        "mt-1 block border-l-2 pl-2 text-[12px] leading-5",
+                        option.noteTone === "positive"
+                          ? "border-positive/40 text-positive"
+                          : option.noteTone === "negative"
+                            ? "border-negative/40 text-negative"
+                            : "border-line text-muted",
+                      )}
+                    >
+                      {typeof option.note === "string" ? (
+                        option.note
+                      ) : (
+                        <RichParagraph tokens={option.note} />
+                      )}
+                    </span>
+                  ) : null}
+                </div>
+              );
+            })}
+          </div>
+        ) : (
+          <div className="mt-3 grid gap-2">
+            {options.map((option) => {
+              const excluded = excludedKeys.includes(option.key);
+              return (
+                <div key={option.key} className="flex items-stretch gap-1.5">
+                  <div
+                    onClick={(event) => {
+                      if ((event.target as HTMLElement).closest("button")) return;
+                      choose(option.key);
+                    }}
                     className={cn(
-                      "inline-flex w-7 shrink-0 items-center justify-center rounded-[6px] border text-subtle",
-                      excludedKey === option.key
-                        ? "border-negative/40 bg-negative/10 text-negative"
-                        : "border-line hover:bg-surface-2 hover:text-ink",
+                      "flex min-w-0 flex-1 gap-2 rounded-card border px-2.5 py-2 text-left transition-colors",
+                      optionClass(option.key),
+                      submitted ? "cursor-default" : "cursor-pointer",
                     )}
                   >
-                    <Ban className="size-3.5" aria-hidden />
-                  </button>
-                ) : null}
-              </div>
-            );
-          })}
-        </div>
+                    <button
+                      type="button"
+                      onClick={() => choose(option.key)}
+                      disabled={submitted || excluded}
+                      aria-pressed={chosen === option.key}
+                      aria-label={`选择选项 ${option.key}`}
+                      className={cn(
+                        "mt-0.5 inline-flex size-5 shrink-0 items-center justify-center rounded-[4px] border border-line bg-surface-2 text-[11px] font-medium tabular-nums disabled:cursor-default",
+                        chosen === option.key ? "text-accent" : "text-muted",
+                      )}
+                    >
+                      {option.key}
+                    </button>
+                    <span className="min-w-0 flex-1 text-[13.5px] leading-[1.8] text-ink">
+                      {option.text && option.text.length > 0 ? (
+                        <HighlightedRichText tokens={option.text} />
+                      ) : null}
+                      {option.media ? (
+                        <span className="mt-1 block max-w-full rounded-xl border border-line bg-[#F8FAFC] p-1.5">
+                          <img
+                            src={toAssetUrl(option.media.src, tutorialKey)}
+                            alt={option.media.alt}
+                            loading="lazy"
+                            decoding="async"
+                            className="mx-auto block h-auto max-w-full"
+                            style={{ maxWidth: clampMaxWidth(option.media.maxWidth) }}
+                          />
+                        </span>
+                      ) : null}
+                      {submitted &&
+                      option.note &&
+                      (typeof option.note !== "string" ||
+                        option.note.trim().length > 0) ? (
+                        <span
+                          className={cn(
+                            "mt-1 block border-l-2 pl-2 text-[12px] leading-5",
+                            option.noteTone === "positive"
+                              ? "border-positive/40 text-positive"
+                              : option.noteTone === "negative"
+                                ? "border-negative/40 text-negative"
+                                : "border-line text-muted",
+                          )}
+                        >
+                          {typeof option.note === "string" ? (
+                            option.note
+                          ) : (
+                            <RichParagraph tokens={option.note} />
+                          )}
+                        </span>
+                      ) : null}
+                    </span>
+                    {submitted && option.key === block.answer ? (
+                      <Check
+                        className="mt-0.5 size-4 shrink-0 text-positive"
+                        aria-hidden
+                      />
+                    ) : null}
+                    {submitted &&
+                    option.key === chosen &&
+                    option.key !== block.answer ? (
+                      <X
+                        className="mt-0.5 size-4 shrink-0 text-negative"
+                        aria-hidden
+                      />
+                    ) : null}
+                  </div>
+
+                  <div className="flex flex-col gap-1">
+                    {option.media ? (
+                      <button
+                        type="button"
+                        onClick={(event) => {
+                          zoomTriggerRef.current = event.currentTarget;
+                          setZoomOption(option);
+                        }}
+                        aria-label={`放大选项 ${option.key}`}
+                        title={`放大选项 ${option.key}`}
+                        className="inline-flex w-7 flex-1 items-center justify-center rounded-[6px] border border-line text-subtle hover:bg-surface-2 hover:text-ink"
+                      >
+                        <Maximize2 className="size-3.5" aria-hidden />
+                      </button>
+                    ) : null}
+                    {!submitted ? (
+                      <button
+                        type="button"
+                        onClick={() => toggleExclude(option.key)}
+                        aria-pressed={excluded}
+                        aria-label={
+                          excluded
+                            ? `取消排除选项 ${option.key}`
+                            : `排除选项 ${option.key}`
+                        }
+                        title={excluded ? "取消排除" : "排除此选项"}
+                        className={cn(
+                          "inline-flex w-7 flex-1 items-center justify-center rounded-[6px] border text-subtle",
+                          excluded
+                            ? "border-negative/40 bg-negative/10 text-negative"
+                            : "border-line hover:bg-surface-2 hover:text-ink",
+                        )}
+                      >
+                        <Ban className="size-3.5" aria-hidden />
+                      </button>
+                    ) : null}
+                  </div>
+                </div>
+              );
+            })}
+          </div>
         )}
 
-        {excludedKey ? (
-          <p className="mt-1 text-[11px] text-subtle">
-            已排除 {excludedKey}（仅本地状态，不参与判分）
+        {excludedSummary ? (
+          <p className="mt-1 text-[11px] text-subtle">{excludedSummary}</p>
+        ) : null}
+        {excludeNotice ? (
+          <p className="mt-1 text-[11px] text-negative" role="status">
+            {excludeNotice}
           </p>
         ) : null}
 
@@ -524,6 +667,16 @@ export function QuestionCard({
               zoomable={zoomable}
             />
           </div>
+        ) : null}
+
+        {zoomOption?.media ? (
+          <ImageLightbox
+            open
+            media={zoomOption.media}
+            tutorialKey={tutorialKey}
+            onClose={() => setZoomOption(null)}
+            triggerRef={zoomTriggerRef}
+          />
         ) : null}
 
         <AnnotationCanvas

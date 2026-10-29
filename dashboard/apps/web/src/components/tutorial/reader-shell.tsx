@@ -1,20 +1,23 @@
 import type { ReactNode } from "react";
 import type { TutorialIndex, TutorialIndexPage } from "@kg/tutorial";
 import { Outline, type OutlineChapterBadge } from "@/components/tutorial/outline";
-import { MobileOutlineDrawer } from "@/components/tutorial/mobile-outline-drawer";
 import { PageNav } from "@/components/tutorial/page-nav";
+import {
+  SectionRail,
+  type SectionNavItem,
+} from "@/components/tutorial/section-rail";
+import type { TutorialLearningBlock } from "@/lib/tutorial-learning";
 
 /**
- * 阅读器外壳（T9.3）
+ * 阅读器外壳（T9.3 / M15.4）
  *
  * 布局（任务书 §8.8 的可读性优先变体）：
- *   ≥1536  目录 220px | 正文 max 860px | 页内导航 180px
- *   ≥1024  目录 + 正文；页内导航放正文下方
- *   <1024  正文；目录收进抽屉，页内导航放正文下方
+ *   ≥1536  目录 220px | 正文 max 860px | 小节导航 180px
+ *   ≥1024  目录 + 正文；小节导航放正文下方
+ *   <1024  正文；目录收进移动抽屉，小节导航放正文下方
  *
  * 右栏不在 1280–1535 出现：三栏会把这个区间的正文压到 616–800px；
  * 正文列 max-w-860 居中，宽屏不把行宽拉到 1000px 以上。
- * 目录卡内部滚动，避免 29/42 页时下半段目录永远在视口外。
  */
 export function ReaderShell({
   index,
@@ -23,6 +26,8 @@ export function ReaderShell({
   prev,
   next,
   chapterBadges = {},
+  sectionNavItems,
+  interactiveBlocks,
   children,
 }: {
   index: TutorialIndex;
@@ -31,6 +36,8 @@ export function ReaderShell({
   prev: TutorialIndexPage | null;
   next: TutorialIndexPage | null;
   chapterBadges?: Record<string, OutlineChapterBadge[]>;
+  sectionNavItems: SectionNavItem[];
+  interactiveBlocks: TutorialLearningBlock[];
   children: ReactNode;
 }) {
   return (
@@ -52,15 +59,8 @@ export function ReaderShell({
       </aside>
 
       <div className="min-w-0">
-        <MobileOutlineDrawer
-          index={index}
-          currentPageId={currentPageId}
-          basePath={basePath}
-          chapterBadges={chapterBadges}
-        />
-
         <div className="mx-auto w-full max-w-[860px]">
-          <article className="min-w-0 space-y-4">{children}</article>
+          <article className="min-w-0 space-y-5">{children}</article>
 
           <PageNav
             prev={prev}
@@ -73,13 +73,14 @@ export function ReaderShell({
       </div>
 
       <aside data-reader-chrome className="hidden min-w-0 2xl:block">
-        <div className="sticky top-16 space-y-3">
-          <p className="text-xs font-semibold text-ink">本页位置</p>
-          <PageNav
+        <div className="sticky top-16">
+          <SectionRail
+            pageId={currentPageId}
+            basePath={basePath}
+            sectionNavItems={sectionNavItems}
+            interactiveBlocks={interactiveBlocks}
             prev={prev}
             next={next}
-            basePath={basePath}
-            orientation="vertical"
           />
         </div>
       </aside>

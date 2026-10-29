@@ -712,3 +712,70 @@ inventory `tuxing-p084-q01` = 教程块 `tuxing-c6-p2-q08`，`_noStemAllowed`。
 - `p084-q01` no-stem、`p025-q01` red-pen+logic 各只有 1 题，无法按“至少 2 题”抽检。
 - `layout-row 19`、`cross-page 5` 等 56 条例外已 resolved；新增复合/跨页/文字选项
   布局仍需逐页看原图。
+
+---
+
+## 21. 教程学习体验升级（M15.1–M15.4，2026-10-29）
+
+### 21.1 本地进度 schema v2（key 不变）
+
+- 存储 key 仍为 `kg:tutorial:v1:{tutorialKey}`；UI key 仍为 `kg:tutorial:v1:{tutorialKey}:ui`。`v1` 只是稳定键名，不因内部 schema 升级而变化。
+- 内部新增 `schemaVersion: 2`、`lastVisitedAt`、`attempts`、`drafts`；`answers` 仍是当前已提交状态。重做只清 `answers` / `drafts`，`attempts` 最多保留最近 20 条。
+- 旧数据迁移：没有 `schemaVersion`（或不是 2）时按 v1 读取；`answers` 每个 block 补一条 `attempt: 1`，保留原 `choice/correct/at`；已 v2 不重复补。`pages/bookmarks/favorites/notes/annotations` 原样保留；坏 JSON/坏字段逐项回退，不整包清空。
+- 纯函数在 `apps/web/src/lib/tutorial-learning.ts`，单测 `tutorial-learning.test.ts` 覆盖空数据、完整 v1、只迁移一次、重做保留、20 条上限、损坏 JSON、续学回退、复习 orphan。
+
+### 21.2 教程首页成为学习中心
+
+- `app/(dashboard)/tutorials/page.tsx` 只做 RSC：`buildTutorialLearningCatalog()` 从真实 index + pages 投影轻量目录（页序、章组、block id/type/title/source），不传题干、答案、解析、OCR。
+- `TutorialHome` 客户端读取多教程 localStorage：ready 前显示 skeleton，不先显示假 0。首屏顺序为标题说明 → 继续学习主卡 → 教程卡片 → 复习与回看/导出 → 内容信息折叠区。
+- 续学：有效 `lastPageId` 直达；失效回退 `defaultPageId` 并提示；无记录时第一套可用教程显示“开始学习”。旧数据没有 `lastVisitedAt` 时用 `pages.readAt` 作为次级依据。
+- 指标口径：已浏览=`pages` 键数；教程已答=至少一次 attempt 的唯一 `example-reveal`；最近答对=每道例题最近一条 attempt 为正确；最近作答正确率=最近答对/教程已答，旁边固定写“本机教程作答 · n=…”，n=0 显示 `—`；待复习=最近一条 attempt 为错误的互动块（含结构/分类）。argument blocks 不进例题正确率分母。
+
+### 21.3 答题、草稿与复习中心
+
+- 选项排除改为 `excludedKeys` 多项：文字/图片统一，至少保留一个候选；被排除项不能选择，取消排除后恢复；未提交选择/排除写 `drafts`，刷新恢复，提交后清空。
+- 图片选项拆成“选择 / 排除 / 放大”三个兄弟按钮，不嵌套 `button`；`image-lightbox.tsx` 提供独立遮罩、Esc 关闭、Tab 焦点锁和关闭后焦点恢复，不改变 choice/exclusions。
+- 灯箱按原图宽高比计算显示尺寸：小图最多放大 4 倍（视口不足时按可用空间），大图等比缩到 390/1280 等视口内；不拉伸、不裁切、不横向溢出。实测 1280 下 94×98 缩略图放大到 374×390，390 下到 356×371。
+- 每次提交追加 attempt；单题/整页重做只清当前 answers/drafts。整页重做有二次确认，文案明确“历史答题、笔记、收藏和批注都会保留”。
+- 本页状态显示当前已答 x/y、待答、最近答错与“下一未答”；无互动题显示“本页无互动题”，不出现假操作。
+- `/tutorials/review` 提供待复习/收藏题目/我的笔记/页面书签四视图，支持教程筛选；待复习按每 block 最近 attempt 判定，答对后离开队列；无法定位的旧 page/block 单列“无法定位（保留本地记录）”，不生成死链、不自动删除。
+
+### 21.4 阅读器导航与移动端
+
+- ≥1536 右栏改为真实 `sectionNav`：`section-rail.tsx` 做 scrollspy、当前小节高亮、本页学习状态、下一未答与上下页；<1536 不出现第三栏，顶部横向导航保留。
+- 页头只保留标题/副标题/intro；块数、快照、报告来源/n、章节 badge 收进“学习数据与来源”折叠区。
+- 移动工具条主操作收为目录、页码/进度、搜索、书签、更多；字号、禅模式、整页重做进入“更多阅读设置”面板。主要触控目标约 44×44px。
+- 搜索弹窗、移动目录、更多面板均补齐 Tab 焦点锁、Esc 关闭、关闭后焦点回触发按钮；图片灯箱同样处理。
+- `reader.css`：正文 16px、页标题 24px、小节标题 20px，保留四档字号缩放；未改全局 CSS。
+- 目录：已读文案统一为“已浏览”，组头显示真实已浏览进度，既有粉笔 badge 未删未混算；维护命令收进“内容信息”折叠区。
+
+### 21.5 验证与证据
+
+```bash
+npm test                                   # 185/185
+npm run typecheck
+npm run build                              # Next 16.4.2，23 个静态/动态路由
+npm run tutorial:verify -- --tutorial all  # 五教程各 17/17
+npm run verify                             # 222/223，仅 RPT-07 外部漂移
+npm run verify -- --only=M15               # 5/5
+npm run e2e:tutorial-learning -- --base=http://127.0.0.1:3108 --out=docs/evidence/m15/e2e.json
+npm run e2e:tuxing -- --base=http://127.0.0.1:3108 --out=docs/evidence/m15/e2e-tuxing.json
+npm run e2e:xingshi -- --base=http://127.0.0.1:3108 --out=docs/evidence/m15/e2e-xingshi.json
+npm run e2e:lunzheng -- --base=http://127.0.0.1:3108 --out=docs/evidence/m15/e2e-lunzheng.json
+npm run check:tutorial-responsive -- --tutorial ziliaofenxi --pages ziliaofenxi-c9,ziliaofenxi-c17,ziliaofenxi-c1-p1 --viewports 390,768,1024,1280,1440,1536 --out docs/evidence/m15/responsive-ziliaofenxi.json
+npm run check:tutorial-responsive -- --tutorial yanyu --pages yanyu-c1-p1 --viewports 390,768,1024,1280,1440,1536 --out docs/evidence/m15/responsive-yanyu.json
+npm run check:tutorial-responsive -- --tutorial tuxing --pages tuxing-c3-p2 --viewports 390,768,1024,1280,1440,1536 --out docs/evidence/m15/responsive-tuxing.json
+npm run check:tutorial-responsive -- --tutorial lunzheng --pages lunzheng-c2-p6 --viewports 390,768,1024,1280,1440,1536 --out docs/evidence/m15/responsive-lunzheng.json
+npm run screenshots -- --base=http://127.0.0.1:3108 --only=tutorials,tutorials-review,tutorials-lunzheng-c2-p6 --viewports=390,768,1440 --out=docs/evidence/m15/final
+npm run a11y -- --base=http://127.0.0.1:3108 --out=docs/evidence/m15/a11y.json
+```
+
+结果：新 E2E **119/119 断言 / 11/11 步**（含图片灯箱 390/1280 真实尺寸断言）；既有 `e2e:tuxing` **234/234 / 28/28**、`e2e:xingshi` **273/273 / 25/25**、`e2e:lunzheng` **188/188 / 16/16**；`check:tutorial-responsive` 的 yanyu/tuxing/lunzheng 各 **6/6**，资料分析 c17/c1-p1 各 **6/6**，图片页 390/1280 **2/2**；a11y **60 页 / 0 对比度失败 / 0 图片缺 alt / 0 无名控件 / 0 重复 id**（minNormal 4.55）。证据在 `dashboard/docs/evidence/m15/`。
+
+### 21.6 已知限制
+
+- `check-tutorial-responsive` 对 `ziliaofenxi-c9` 的 `errorText` 使用 `/404/` 匹配正文；c9 题目数据含“4041.7 亿元”，会把正常页误判为错误页。实际六档 `scrollWidth===innerWidth`、offenders=0、broken=0；未改该脚本既有判定语义，单列说明。
+- 复习中心第一轮只有教程筛选，没有章/组筛选；orphan 只展示不删除；不提供批量清空。
+- 不做进度 JSON 导入/恢复、跨设备同步、跨 Tab 合并、localStorage 配额可见提示（留 M15.6）；不做错因标签、信心评分、间隔复习（留 M15.7）；不做全局搜索升级（留 M15.5）。
+- 多 Tab 同时写同一 key 仍可能最后写入覆盖；第一轮不声称解决，也不因此清数据。
+- M15.1 的手动浏览器验证曾使用 OpenCode 内置浏览器；正式 E2E 全部使用临时 Chrome profile，未读写日常浏览器进度。

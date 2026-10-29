@@ -99,7 +99,7 @@ function buildGroups(
  *
  * - 只列实际已导入的页；缺失页不显示
  * - 有 toc 层级时按「箭 / 章」分组，当前组默认展开
- * - 已读：小圆点；书签：星标
+ * - 已浏览：小圆点；书签：星标
  * - 章节 badge 由 RSC 查询后传入，客户端不查库
  * - 目录卡内部可滚；切页把当前项滚进可视区
  */
@@ -231,8 +231,8 @@ export function Outline({
         {read ? (
           <span
             className="mt-1.5 size-1.5 shrink-0 rounded-full bg-positive"
-            title="已读"
-            aria-label="已读"
+            title="已浏览"
+            aria-label="已浏览"
           />
         ) : null}
       </Link>
@@ -265,6 +265,10 @@ export function Outline({
                 (page) => page.id === currentPageId,
               );
               const weakest = group.badges[0];
+              const readCount = ready
+                ? group.pages.filter((page) => Boolean(progress.pages[page.id]))
+                    .length
+                : 0;
 
               // 单页章节不再套一层组头，直接显示页面本身。
               if (group.pages.length === 1) {
@@ -298,6 +302,11 @@ export function Outline({
                     <span className="min-w-0 flex-1">
                       <span className="block break-words font-medium">
                         {group.title}
+                      </span>
+                      <span className="mt-0.5 block text-[10px] tabular-nums text-subtle">
+                        {ready
+                          ? `已浏览 ${readCount}/${group.pages.length}`
+                          : "已浏览 —"}
                       </span>
                       {weakest ? (
                         <span
@@ -333,13 +342,18 @@ export function Outline({
             ))}
       </ol>
 
-      <p className="border-t border-line pt-2 text-[11px] leading-5 text-subtle">
-        {basePath === "/tutorials/ziliaofenxi"
-          ? "只显示已导入页面；全量抓取：npm run tutorial:import -- --all"
-          : `只显示已导入页面；构建：npm run tutorial:build -- --tutorial ${
-              basePath.split("/").filter(Boolean).pop() ?? "yanyu"
-            } --all`}
-      </p>
+      <details className="border-t border-line pt-2 text-[11px] leading-5 text-subtle">
+        <summary className="cursor-pointer select-none text-muted hover:text-ink">
+          内容信息
+        </summary>
+        <p className="mt-1">
+          {basePath === "/tutorials/ziliaofenxi"
+            ? "只显示已导入页面；全量抓取：npm run tutorial:import -- --all"
+            : `只显示已导入页面；构建：npm run tutorial:build -- --tutorial ${
+                basePath.split("/").filter(Boolean).pop() ?? "yanyu"
+              } --all`}
+        </p>
+      </details>
     </nav>
   );
 }

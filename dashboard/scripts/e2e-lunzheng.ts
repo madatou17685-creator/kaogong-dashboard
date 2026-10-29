@@ -389,9 +389,20 @@ window.__kgE2E = {
   pageRedo: function () {
     var toolbar = document.querySelector("[data-reader-toolbar]");
     var button = this.btnIncludes(toolbar, "重做本页题目");
-    if (!button) return false;
+    if (!button) return Promise.resolve(false);
     button.click();
-    return true;
+    return new Promise(function (resolve) {
+      setTimeout(function () {
+        var dialog = document.querySelector('[role="alertdialog"]');
+        var confirm = dialog
+          ? Array.prototype.slice.call(dialog.querySelectorAll("button")).find(function (item) {
+              return (item.textContent || "").trim() === "确认重做";
+            })
+          : null;
+        if (confirm) confirm.click();
+        resolve(true);
+      }, 50);
+    });
   },
   bookmarkState: function () {
     var button = document.querySelector('[aria-label="加入书签"], [aria-label="取消书签"]');
