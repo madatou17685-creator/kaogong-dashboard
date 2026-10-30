@@ -147,19 +147,20 @@ launchctl bootstrap gui/$(id -u) ~/Library/LaunchAgents/com.kaogong.dashboard.co
 ```bash
 cd "/Users/faust/Documents/考公必胜！/dashboard"
 
-npm test          # 162/162
-npm run verify    # 216/217（RPT-07 单列；RPT 需要网络 + 有效 cookie；教程内容缺失时 skip）
+npm test          # 186/186
+npm run verify    # 245/245（RPT 需要网络 + 有效 cookie；教程内容缺失时 skip）
 npm run typecheck
 npm run build
 ```
 
-分组预期：`RPT 9 / HIS 8 / SES 11 / ANS 12 / SNP 9 / ERR 4 / INV 5 / RTY 5 / M2 38 / M4 11 / M5 4 / WEB 6 / TUT 17 / YAN 17 / XSL 20 / LUN 19 / TX 22 = 217`（216/217，仅 RPT-07 漂移）。
+分组预期：`RPT 9 / HIS 8 / SES 11 / ANS 12 / SNP 9 / ERR 4 / INV 5 / RTY 5 / M2 38 / M4 11 / M5 4 / WEB 7 / TUT 17 / YAN 17 / XSL 20 / LUN 19 / TX 22 / SL 22 / M15 5 = 245`。
 
 数据基线、12 项对账与四场景回归见 `docs/evidence/m7/`。
 
-教程验收：`npm run tutorial:verify -- --tutorial all` 五教程各 17/17（资料分析 42 页 / 297 题、
+教程验收：`npm run tutorial:verify -- --tutorial all` 六教程各 17/17（资料分析 42 页 / 297 题、
 言语 29 页 / 142 题、形式逻辑 34 页 / 154 题、论证逻辑 78 页 / 356 题 / 200 原稿 / 12+12 互动、
-图形推理 36 页 / 161 题 / 725 图）；
+图形推理 36 页 / 161 题 / 725 图、数量关系 15/48 页试点 / 49 题 / 39 原稿）；
 论证逻辑证据见 `dashboard/docs/evidence/t13-lunzheng/`（15 张截图 + responsive / a11y / e2e）；
 图形推理证据见 `dashboard/docs/evidence/m14.5/`（E2E 135/135、responsive 108/108、
-screenshots 174/174、a11y 56 页 0 失败）。
+screenshots 174/174、a11y 56 页 0 失败）；数量关系证据见
+`dashboard/docs/evidence/m17/`（responsive 45/45、screenshots 9/9、a11y 64 页 0 失败）。

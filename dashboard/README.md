@@ -250,20 +250,21 @@ lsof -nP -iTCP:3108 -sTCP:LISTEN                                                
 
 ```bash
 npm test          # 纯函数单测：186/186
-npm run verify    # 数据基线：223/223（RPT 组需要网络 + 有效 cookie；教程内容缺失时 skip）
+npm run verify    # 数据基线：245/245（RPT 组需要网络 + 有效 cookie；教程内容缺失时 skip）
 npm run typecheck
 npm run build
 ```
 
-分组：`RPT 9 / HIS 8 / SES 11 / ANS 12 / SNP 9 / ERR 4 / INV 5 / RTY 5 / M2 38 / M4 11 / M5 4 / WEB 7 / TUT 17 / YAN 17 / XSL 20 / LUN 19 / TX 22 / M15 5 = 223`。
+分组：`RPT 9 / HIS 8 / SES 11 / ANS 12 / SNP 9 / ERR 4 / INV 5 / RTY 5 / M2 38 / M4 11 / M5 4 / WEB 7 / TUT 17 / YAN 17 / XSL 20 / LUN 19 / TX 22 / SL 22 / M15 5 = 245`。
 
 教程单独验收：
 
 ```bash
-npm run tutorial:verify -- --tutorial all   # 五教程各 17/17
+npm run tutorial:verify -- --tutorial all   # 六教程各 17/17
 # 资料分析 42 页 / 297 题；言语 29 页 / 142 题；形式逻辑 34 页 / 154 题
 # 论证逻辑 78/78 页 / 356 题 / 200 原稿 / 12+12 互动
 # 图形推理 36/36 页 / 161 题 / 725 图（723 唯一）
+# 数量关系 15/48 页（第 1–4 讲试点）/ 49 题 / 39 原稿
 
 # 论证逻辑证据（3108 已启动时）
 npm run screenshots -- --base=http://127.0.0.1:3108 \
@@ -289,7 +290,7 @@ apps/web         Next.js 仪表盘（只读）
 deploy/launchd   launchd plist 模板
 deploy/install.sh / uninstall.sh
 scripts/verify.ts 数据基线校验
-content/         教程内容（资料分析 / 言语 / 形式逻辑 / 论证逻辑；除 src/ 作者稿外 gitignore）
+content/         教程内容（资料分析 / 言语 / 形式逻辑 / 论证逻辑 / 图形推理 / 数量关系；除 src/ 作者稿外 gitignore）
 data/fenbi.db    SQLite（gitignore）
 backups/         备份（gitignore）
 logs/            launchd 日志（gitignore）

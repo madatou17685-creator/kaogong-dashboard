@@ -270,3 +270,27 @@ a11y 56 页 / 0 失败。证据在 `dashboard/docs/evidence/m14.5/`。
 图推作者稿里的 `44rem` / `52rem` / `8.5rem` 不再在 768/390 撑破正文；
 原始值不改，页面仍用同一套组件。M14.5 修复了 `question-card` 把
 `text: []` 当成“有文字”的判定，图片选项恢复 2×2/4 列网格。
+
+**M17（2026-10-31）数量关系**：第六个教程，13 份笔记 144 页 + 3 份讲义 + 1 份课后解析；
+12 份笔记无文本层，统一 250dpi 渲染 + Vision OCR。管线：
+
+```text
+数量关系 PDF（13 册 / 144 页）
+  → PDFKit 250dpi + Vision OCR（复用 scripts/pdf/extract-yanyu.swift，不改）
+  → content/shuliang/{source,assets,ocr,source-pages.json,audit.json}
+  → question-inventory.json（pp.1–39 共 87 条记录 / 86 个不同例；试点选 49 道）
+  → gen-c1..c4.mjs → src/*.json
+  → build-shuliang.ts（48 页 PLAN）→ pages/outline/manifest
+  → apps/web /tutorials/shuliang/...
+```
+
+- `source-pages.json` 只映射 13 份笔记的 144 页；讲义/课后解析只作校对，不进页码表。
+- `scripts/audit-shuliang.ts` 先复制 17 个源文件并核对附录 A sha256，再串行渲染；
+  `--check` 只读校验 144/144 asset+ocr、页码 1–144 连续、footerMismatches 均带 reason。
+- 构建复用 `scripts/lib/tutorial-build.ts` 门禁；`build-shuliang.ts` 只写 48 页 PLAN、
+  meta id 4、manifest `shuliang/xiaop-13`、默认 `shuliang-c1-p0`。
+- `content/shuliang/` 与 `content/ziliaofenxi` 等一样是**本机只读内容目录**：
+  web 只读，不写 DB；`source/`、`assets/`、`ocr/`、`pages/`、`outline.json`、
+  `manifest.json` gitignored；作者稿与文本清单 `git add -f`。
+- 当前试点 **15/48 页 / 202 块 / 49 题 / 39 原稿**；`tutorial:verify` 六教程各 17/17；
+  `verify` **245/245**；证据 `dashboard/docs/evidence/m17/`。

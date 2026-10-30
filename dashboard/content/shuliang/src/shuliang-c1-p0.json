@@ -267,6 +267,24 @@
           }
         ]
       ]
+    },
+    {
+      "id": "shuliang-c1-p0-cta",
+      "type": "cta-panel",
+      "title": "下一讲",
+      "content": [
+        [
+          {
+            "text": "下一页先讲两类等量关系：公式型与题目设置型。"
+          }
+        ]
+      ],
+      "actions": [
+        {
+          "label": "开始第 1 讲 · 方程思维",
+          "targetPageId": "shuliang-c1-p1"
+        }
+      ]
     }
   ]
 }

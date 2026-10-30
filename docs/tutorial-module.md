@@ -779,3 +779,132 @@ npm run a11y -- --base=http://127.0.0.1:3108 --out=docs/evidence/m15/a11y.json
 - 不做进度 JSON 导入/恢复、跨设备同步、跨 Tab 合并、localStorage 配额可见提示（留 M15.6）；不做错因标签、信心评分、间隔复习（留 M15.7）；不做全局搜索升级（留 M15.5）。
 - 多 Tab 同时写同一 key 仍可能最后写入覆盖；第一轮不声称解决，也不因此清数据。
 - M15.1 的手动浏览器验证曾使用 OpenCode 内置浏览器；正式 E2E 全部使用临时 Chrome profile，未读写日常浏览器进度。
+
+---
+
+## 22. 数量关系（小P）· 第六个教程（M17）
+
+### 22.1 注册表与路由
+
+`packages/tutorial/src/registry.ts`：
+
+| 项 | 值 |
+|---|---|
+| key | `shuliang` |
+| 内容目录 | `content/shuliang` |
+| 标题 / 副标题 | 数量关系（小P） / 数量关系 · 13 讲 |
+| 报告模块 | `数量关系` |
+| 路由 | `/tutorials/shuliang` |
+| manifest key | `shuliang/xiaop-13` |
+| 进度 / UI key | `kg:tutorial:v1:shuliang` / `kg:tutorial:v1:shuliang:ui` |
+| 默认页 | `shuliang-c1-p0` |
+
+`packages/tutorial/src/shuliang-keypoints.ts`：第 1–4 讲 15 个试点页 → 9 条唯一路径
+（`数量关系`、`数量关系 > 数学运算`、不定方程普通/方程组、和差倍比、经济利润、
+统筹规划、工程问题、工程问题-其他）；后续 33 页按章回退，M17.3/M17.4 再细化。
+全部路径已核对 `keypoint_catalog`，SL-18 守住。
+
+### 22.2 源、页码与资产
+
+- 源：小P 27 数量关系理论课笔记，**13 份笔记 / 144 页** + 3 份干净讲义（28 页）+
+  1 份课后解析（3 页）。17 个文件 sha256 与任务书附录 A 一致。
+- `source-pages.json` 只映射 13 份笔记的 144 页；页码为 13 册累计页序 1–144。
+  讲义只用于第 1/3/4 讲文字校对（`7070` / `1212` 伪影必须对照原稿图清理）；
+  课后解析只有答案+解析、没有题干/选项，只作校对，不做题卡。
+- 资产：`assets/{sha256}.jpg` 250dpi/q88；`ocr/pNNN.json` 为 Vision OCR。
+  `source/`、`assets/`、`ocr/`、`pages/`、`outline.json`、`manifest.json` 不提交；
+  作者稿、README、source/source-pages/audit/question-inventory 用 `git add -f` 跟踪。
+
+### 22.3 数据基线（manifest 为准）
+
+| 项 | 值 |
+|---|---:|
+| 计划页 | 48（13 讲） |
+| 已导入页 | **15 / 48**（第 1–4 讲） |
+| 内容块 | **202** |
+| 互动例题 | **49**（49/49 `answerVerified`） |
+| 原稿 `pdf-page` | **39**（pp.1–39 各一次） |
+| 公式 / 表格 / 图片 | 14 / 1 / 39 |
+| 未知块 / 缺失资源 | 0 / 0 |
+
+页数：c1 5（含导学）、c2 3、c3 3、c4 4。题数：4 / 4 / 3 / 3 / 4 / 4 / 4 / 4 / 3 / 3 / 4 / 2 / 3 / 4
+（导学 0）。49 道是「试点入选题」，不是 pp.1–39 全部例题：`question-inventory.json`
+的 `pageAudit` 覆盖 pp.1–39 共 **87 条记录 / 86 个不同例**（49 导入 + 37 保留，其中 1 条 needs-review；另 1 条 p39 重复），其余 37 道保留原稿页，M17.3+ 可补录。
+
+### 22.4 作者管线
+
+```bash
+cp 17 个源文件 → content/shuliang/source/    # 先复制，再算 sha256
+npm run tutorial:audit:shuliang -- --check   # 144/144 asset+ocr
+node content/shuliang/gen-inventory.mjs      # question-inventory.json
+node content/shuliang/gen-c1.mjs             # 作者稿 src/*.json
+npm run tutorial:build:shuliang -- --all     # pages/outline/manifest
+npm run tutorial:verify -- --tutorial shuliang
+```
+
+管线：PDF → 250dpi 渲染 + Vision OCR → `question-inventory.json` →
+`gen-cN.mjs` → `src/*.json` → `build-shuliang.ts` → `pages/outline/manifest`。
+`gen-lib.mjs` 按 `printedPage` 取 `source-pages.json`，`pdfPage()` 写
+`pageNumber=printedPage`；`inventoryQuestion()` 按 `tutorialBlockId` 取题，
+避免题干/答案在生成器与题库两处漂移。
+
+### 22.5 答案口径
+
+- 统一 `answerSource: "解析原文+复算"`，`answerVerified: true`；
+  SL-19 只允许这一种来源，不允许 `logic-only` / `red-pen+logic`。
+- 先读印刷「所以选择 X」，再按题干复算；冲突时标 `needs-review`，不猜、不导入。
+- 当前 1 条 `needs-review`：p2 夜光灯。印刷解析写「选择 B」，但 B=31 不是 4 的倍数，
+  复算 A=32，手写批注也标 A；按规则未导入。
+- 每题 `source` 必须带 `原稿 pN` / `pp.N–M`，SL-20 校验 1–144。
+
+### 22.6 SL 校验
+
+- `SL-01..17`：复用 TUT 17 条内容检查（manifest、块、答案、表格、KaTeX、
+  图片、sectionNav、cta、material、未知块、missingAssets）。
+- `SL-18`：15 个试点页 / 9 条路径全部在 `keypoint_catalog`，且已导入页都有精确映射。
+- `SL-19`：49/49 题 `answerVerified=true` + `answerSource=解析原文+复算`；
+  M17.1 无例题时 skip。
+- `SL-20`：49/49 题 `source` 带原稿页码，范围 1–144；M17.1 无例题时 skip。
+- `SL-21`：15/15 页 `sectionNav + key-point + tip` 齐全。
+- `SL-22`：partial 时只校验已导入页原稿无重复、页码合法；当前 `partial: 15/48`、
+  pp.1–39 各一次；48/48 后才要求 1–144 全覆盖。
+- `npm run verify -- --only=SL` → **22/22**；全量 `npm run verify` → **245/245**
+  （223 条既有 + SL 22）。
+
+### 22.7 验收与证据
+
+```bash
+npm run tutorial:audit:shuliang -- --check   # PASS 144/144
+npm run tutorial:build:shuliang -- --all     # 15/48 页；49 题；39 原稿
+npm run tutorial:verify -- --tutorial all    # 六教程各 17/17
+npm run verify -- --only=SL                  # 22/22
+npm run verify                               # 245/245
+npm test                                     # 186/186
+npm run typecheck && npm run build
+npm run check:tutorial-responsive -- --tutorial shuliang \
+  --pages shuliang-c1-p0,...,shuliang-c4-p4  # 45/45
+```
+
+- 响应式：15 页 × 390/768/1440 = **45/45**，`scrollWidth===innerWidth`，0 破图。
+- 抽检：20 题（第1讲6 / 第2讲5 / 第3讲4 / 第4讲5）逐题对照原稿图，**20/20**。
+- 截图：`/tutorials`、`c1-p0`、`c4-p3` × 三档 = **9/9**。
+- a11y：**64 页 / 0 对比度失败 / 0 缺 alt / 0 无名控件 / 0 重复 id**
+  （minNormal 4.55 / minLarge 5.22）。
+- 证据：`dashboard/docs/evidence/m17/`
+  （`build.json`、`verify.json`、`responsive.json`、`spot-check.json`、
+  `screenshots/responsive.json`、`a11y.json`、`README.md`）。
+
+### 22.8 已知限制
+
+- 试点只导入 15/48 页，`tutorial:verify` 会显示 partial warning；M17.5 全量后必须
+  48/48、无 partial。
+- 题库 `pageAudit` 覆盖 87 条记录 / 86 个不同例，但只导入 49 道；其余 37 道未写互动解析，
+  不等于已验收。M17.3+ 补录时先改 inventory，再改 gen。
+- p2 夜光灯 `needs-review`，不导入；若要恢复，先确认原稿答案（A=32 与手写一致，
+  印刷「选择 B」疑为笔误）。
+- c2-p3 按 PLAN 覆盖 pp.18–22 共 5 张原稿，超过模板建议的 1–4 张；为保证
+  pp.1–39 不重复，暂不拆页。
+- `check-tutorial-responsive --pages all` 会按 outline 48 页扫描，未导入页会 404；
+  试点验收必须显式传 15 个 page id，或等全量后再用 `--pages all`。
+- 课后解析没有题干/选项，不能据解析反推题干；需要成页时让用户补题目 PDF。
+- 仅本机个人学习；不公开、不分发、不商用，assets/source/pages 不提交。

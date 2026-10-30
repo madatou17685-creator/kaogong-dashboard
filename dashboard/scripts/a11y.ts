@@ -38,6 +38,8 @@ const ROUTES = [
   { path: "/tutorials/tuxing/tuxing-c1-p3", slug: "tutorials-tuxing-c1-p3" },
   { path: "/tutorials/tuxing/tuxing-c3-p2", slug: "tutorials-tuxing-c3-p2" },
   { path: "/tutorials/tuxing/tuxing-c6-p7", slug: "tutorials-tuxing-c6-p7" },
+  { path: "/tutorials/shuliang/shuliang-c1-p0", slug: "tutorials-shuliang-c1-p0" },
+  { path: "/tutorials/shuliang/shuliang-c4-p3", slug: "tutorials-shuliang-c4-p3" },
   { path: "/tutorials/lunzheng/lunzheng-c0-p1", slug: "tutorials-lunzheng-c0-p1" },
   { path: "/tutorials/lunzheng/lunzheng-c2-p1", slug: "tutorials-lunzheng-c2-p1" },
   { path: "/tutorials/lunzheng/lunzheng-c2-p6", slug: "tutorials-lunzheng-c2-p6" },
