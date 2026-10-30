@@ -189,29 +189,47 @@ tail -n 50 logs/collector.log logs/collector.err.log
 > 与 kill 后 1s 自愈也已验证。
 > `logs/` 已 gitignore。
 
-## 7. 远程访问（可选，Tailscale）
-
-> 默认不启用。本机未安装 tailscale，也没有执行 `tailscale serve`。
-> 只有想在手机/平板上看仪表盘时才做。
+## 7. 远程访问（Tailscale，已启用）
 
 应用只监听 `127.0.0.1:3108`，本身**没有登录页**。远程访问靠 Tailscale
-把本机端口反代进 tailnet，再由 tailnet ACL 决定谁能访问：
+把本机端口反代进 tailnet，再由 tailnet ACL 决定谁能访问。当前已启用：
 
 ```bash
-tailscale serve --bg http://127.0.0.1:3108
-tailscale serve status
-tailscale serve reset        # 关闭反代
+tailscale serve --bg --https=443 http://127.0.0.1:3108
+tailscale serve status                 # 查看实际地址
+tailscale serve --https=443 off        # 关闭反代
+tailscale serve reset                  # 清空全部 Serve 配置
 ```
+
+访问地址形如 `https://<node>.<tailnet>.ts.net/`，实际主机名用
+`tailscale serve status` 查看；本文档不记录完整 tailnet 主机名。
+
+前提与状态：
+
+- Tailscale 已安装并登录同一 tailnet；iPad 上也要装 Tailscale 并保持连接。
+- tailnet 已启用 HTTPS Certificates，证书由 Let's Encrypt 自动签发并续期。
+  节点名会出现在公开的 Certificate Transparency 日志里，不要用敏感主机名。
+- `serve` 配置由 tailscaled 持久化，重启后仍在；用 `tailscale serve status` 确认。
+- Mac 睡眠或关机时不可达；使用时保持 Mac 唤醒并联网。
+- 应用无登录，安全性完全依赖 tailnet ACL；只把自己的设备加入 tailnet。
+- iPad 的答题进度与批注是 **origin 级 localStorage**，只存在 iPad，
+  不会同步到 Mac 的 `http://127.0.0.1:3108`（跨设备同步不在当前范围）。
 
 约束：
 
 - **不用 Funnel**（`tailscale funnel` 会把服务暴露到公网）。
 - **不开放公网端口**，不在路由器上做端口映射。
 - **不把应用改成 `0.0.0.0`**，也不绑定 Tailscale IP；只反代 loopback。
-- 应用无登录，安全性完全依赖 tailnet ACL；只把自己的设备加入 tailnet。
-- 验证边界：本机 LAN IP 直连应失败（如 `http://192.168.x.x:3108` 拒绝连接），
-  只有 tailnet 内的设备通过 `tailscale serve` 地址能打开。
-- 不要替用户自动执行 `tailscale serve`；是否启用由用户自己决定。
+- 启用/关闭由用户决定；不要让脚本或定时任务自动打开。
+
+验证边界：
+
+```bash
+curl -sS -o /dev/null -w '%{http_code}\n' https://<node>.<tailnet>.ts.net/api/health  # 200
+curl -sS -o /dev/null -w '%{http_code}\n' http://127.0.0.1:3108/api/health             # 200
+curl -sS -o /dev/null -w '%{http_code}\n' http://192.168.x.x:3108/api/health           # 连接失败
+lsof -nP -iTCP:3108 -sTCP:LISTEN                                                       # 127.0.0.1:3108
+```
 
 ## 8. 常见故障
 

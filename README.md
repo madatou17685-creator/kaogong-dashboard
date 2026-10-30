@@ -51,7 +51,7 @@ cd "/Users/faust/Documents/考公必胜！/dashboard"
 - 生产端口 **3108**，开发端口 **3107**；不要改成 `0.0.0.0`。
 - collector 每 5 分钟增量同步一轮（`--watch`，`SYNC_INTERVAL_MS=300000`）。
 - 日志在 `dashboard/logs/`（已 gitignore）。
-- 远程访问是可选项，见 `dashboard/README.md` §7（Tailscale，默认不启用，不用 Funnel）。
+- 远程访问已启用，见 `dashboard/README.md` §7（Tailscale serve 反代 loopback，不用 Funnel）。
 
 ## 数据与隐私
 
