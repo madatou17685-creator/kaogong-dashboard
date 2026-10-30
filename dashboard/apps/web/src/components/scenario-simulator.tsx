@@ -12,7 +12,7 @@ import type { ScenarioLine } from "@/lib/projection-scenario";
 
 export interface ScenarioSimulatorProps {
   lines: ScenarioLine[];
-  /** 当前 A 方案折算分；来自服务端 projection，不随滑杆变化 */
+  /** 当前折算分；来自服务端 projection，不随滑杆变化 */
   currentScore: number;
 }
 
@@ -23,12 +23,12 @@ const SOURCE_LABEL: Record<ScenarioLine["source"], string> = {
 };
 
 /**
- * 8 行折算分滑杆（T4.8）。
+ * 折算分滑杆（T4.8 / 江苏A 7 行）。
  *
  * 纯客户端：只 import projection-scenario.ts（无 @kg/db），
- * 服务端把 8 行初始值和当前分传进来。
+ * 服务端把 projection.lines 的初始值和当前分传进来。
  *
- * 题量固定，只改正确率；分值 = Σ(q×acc)/90×100。
+ * 题量固定，只改正确率；分值 = Σ(q×acc)/Σq×100。
  */
 export function ScenarioSimulator({
   lines,
@@ -59,12 +59,12 @@ export function ScenarioSimulator({
     <div className="space-y-4">
       <div className="grid gap-3 sm:grid-cols-3">
         <div className="rounded-card border border-line bg-surface-2 px-3 py-3">
-          <p className="text-xs text-muted">当前折算分（A 方案）</p>
+          <p className="text-xs text-muted">当前折算分</p>
           <p className="mt-1 text-2xl font-semibold tabular-nums text-ink">
             {formatScore(currentScore, 2)}
           </p>
-          <p className="mt-1 text-[11px] text-subtle">
-            数推 / 科推按 0
+          <p className="mt-1 text-[11px] tabular-nums text-subtle">
+            报告口径 · {totalQuestions} 题
           </p>
         </div>
         <div className="rounded-card border border-line bg-surface-2 px-3 py-3">
@@ -143,8 +143,7 @@ export function ScenarioSimulator({
 
       <div className="flex flex-wrap items-center justify-between gap-3 border-t border-line pt-3">
         <p className="max-w-2xl text-xs leading-5 text-subtle">
-          滑杆只改正确率，不改题量：数学 10、数推 5、判断（除科推）20、科推 5。
-          把数学从 40.54% 拉到 55%，只影响 10 题，差值约 +1.61，不是 +2~3。
+          共 {lines.length} 行 / {totalQuestions} 题；滑杆只改正确率，不改题量。
         </p>
         <button
           type="button"

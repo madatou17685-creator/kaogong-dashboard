@@ -32,8 +32,9 @@ export interface ErrorsPageData {
  *
  * 两个口径必须分开：
  *   - 负债/模块分布：wrong_questions，按 question_id 去重，合计 = 849；
- *   - Top 聚类：wrong_question_tags 的叶子成员，多标签，合计 = 1,217 次，
- *     覆盖 849 道唯一题，不能相加当负债总数。
+ *   - Top 聚类：wrong_question_tags 的叶子成员，多标签，合计 = 1,268 次，
+ *     覆盖 824 道唯一题；另有 25 道只挂父节点，标签表整体覆盖 849 道，
+ *     不能相加当负债总数。
  */
 export function readErrorsPage(
   db: DatabaseSync,

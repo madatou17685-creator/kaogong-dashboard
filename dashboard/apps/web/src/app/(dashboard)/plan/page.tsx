@@ -30,7 +30,7 @@ function PageHeader() {
       <div>
         <h1 className="text-xl font-semibold tracking-tight">计划</h1>
         <p className="mt-1 text-sm text-muted">
-          7 周冲刺目标、今日建议与 8 行折算分情景模拟。
+          6 周冲刺目标、今日建议与折算分情景模拟。
         </p>
       </div>
       <nav className="flex items-center gap-3 text-xs text-muted">
@@ -50,7 +50,7 @@ function ScopeNotice() {
     <div className="rounded-card border border-line bg-surface-2 px-3 py-2 text-xs leading-5 text-muted">
       <span className="font-medium text-ink">口径</span>
       <span className="mx-2 text-subtle">|</span>
-      折算分按广东 90 题蓝图；模块正确率用报告口径（已答为分母）；
+      折算分按 active 蓝图题量自算；模块正确率用报告口径（已答为分母）；
       周实际作答来自 daily_rollup，套卷数另查 sessions；目标题量为「—」表示计划未给。
     </div>
   );
@@ -99,7 +99,7 @@ function WeekTable({ weeks }: { weeks: PlanWeekRow[] }) {
       <div className="hidden overflow-x-auto md:block">
         <table className="w-full min-w-[760px] border-collapse text-sm">
           <caption className="sr-only">
-            7 周冲刺计划：每周日期、主题、目标与实际套卷、题量与完成场次
+            {weeks.length} 周冲刺计划：每周日期、主题、目标与实际套卷、题量与完成场次
           </caption>
           <thead>
             <tr className="border-b border-line text-left text-xs text-muted">
@@ -319,6 +319,12 @@ function TodayAdvice({ data }: { data: PlanPageData }) {
   const incomplete = data.latestIncomplete;
   const lastAnswered = data.habits.streak.lastAnsweredDate;
   const since = data.habits.streak.daysSinceLastAnswered;
+  const resumeHint =
+    incomplete?.name.includes("江苏") === true
+      ? `先把「${incomplete.name}」做完，比继续开新卷更划算。`
+      : current?.note
+        ? `本周计划：${current.note}；按计划推进，比继续开新卷更划算。`
+        : "按当前计划周推进，比继续开新卷更划算。";
 
   return (
     <Panel
@@ -421,7 +427,7 @@ function TodayAdvice({ data }: { data: PlanPageData }) {
               <p className="mt-1 text-[11px] tabular-nums text-subtle">
                 最后更新 {formatDateTime(incomplete.updatedTime)}
                 <span className="mx-1">·</span>
-                0 / {incomplete.questionCount > 0 ? incomplete.questionCount : 90} 题
+                0 / {incomplete.questionCount > 0 ? incomplete.questionCount : data.totalQuestions} 题
               </p>
               <Link
                 href={`/sessions/${incomplete.exerciseId}`}
@@ -450,7 +456,7 @@ function TodayAdvice({ data }: { data: PlanPageData }) {
               {data.habits.gaps.anyRecord
                 ? `（${data.habits.gaps.anyRecord.from} → ${data.habits.gaps.anyRecord.to}）`
                 : ""}
-              ；先把 10-15 打开的 2026 广东卷做完，比继续开新卷更划算。
+              ；{resumeHint}
             </p>
           </div>
         </div>
@@ -484,7 +490,7 @@ async function PlanContent() {
           <EmptyState
             icon={<CalendarDays className="size-5" aria-hidden />}
             title="计划未初始化"
-            description="plan_weeks 为空；先跑一次迁移，7 周计划会随 0005 种子写入。"
+            description="plan_weeks 为空；先跑一次迁移，6 周计划会随 0007 种子写入。"
             action={
               <code className="rounded-[6px] bg-surface-2 px-3 py-1.5 font-mono text-[11px] text-muted">
                 npm run db:migrate
@@ -503,7 +509,7 @@ async function PlanContent() {
       <CountdownCards data={data} />
 
       <Panel
-        title="7 周冲刺计划"
+        title="6 周冲刺计划"
         description={
           <span className="tabular-nums">
             目标套卷合计 {data.totalTargetSets} 套
@@ -519,7 +525,9 @@ async function PlanContent() {
         <p className="mt-3 border-t border-line pt-3 text-xs leading-5 text-subtle">
           实际套卷只算 status=1 且 sheet_type IN (1,2) 的真题/模考；
           实际作答来自 daily_rollup（含专项练习），两者分母不同，分列展示。
-          2026 广东卷目前 status=0，所以 W1 实际套卷为 0。
+          {data.weeks[0]?.note
+            ? `W1 目标卷：${data.weeks[0].note}；开卷未作答不计完成。`
+            : "开卷未作答不计完成。"}
         </p>
       </Panel>
 
@@ -529,7 +537,7 @@ async function PlanContent() {
         title="情景模拟器"
         description={
           data.projection
-            ? `8 行滑杆 · 当前 A 方案 ${formatScore(data.projection.score, 2)} · 题量固定 90`
+            ? `${data.scenarioLines.length} 行滑杆 · 当前折算分 ${formatScore(data.projection.score, 2)} · 共 ${data.projection.totalQuestions} 题`
             : "蓝图未初始化，无法模拟"
         }
         className="min-w-0"
@@ -547,9 +555,9 @@ async function PlanContent() {
           />
         )}
         <p className="mt-3 border-t border-line pt-3 text-xs leading-5 text-subtle">
-          公式：Σ(题量 × 正确率) / 90 × 100。正确率来自报告口径；
-          数推/科推默认 0（A 方案）。B 方案（数推 28%）= 61.85，只作情景参考，
-          不进入模块卡/缺口/ROI。数学 40.54→55 只影响 10 题，差值 +1.61。
+          公式：Σ(题量 × 正确率) /{" "}
+          {data.projection?.totalQuestions ?? data.totalQuestions} × 100。
+          正确率来自报告口径；数字推理按报告子节点，数学运算是数量父行减去数字推理后的剩余。
         </p>
       </Panel>
     </div>

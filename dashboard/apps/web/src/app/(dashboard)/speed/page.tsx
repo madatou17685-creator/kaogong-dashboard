@@ -14,6 +14,7 @@ import { cn } from "@/lib/cn";
 import { formatInt, formatPercent } from "@/lib/format";
 import { sheetTypeLabel } from "@/lib/sheet-type";
 import {
+  SLOW_QUESTION_SECONDS,
   SPEED_SLOW_SECONDS,
   SPEED_TARGET_PCT,
   speedQuadrant,
@@ -206,8 +207,8 @@ async function SpeedContent({
         <KpiCard
           title="慢题占比"
           value={formatPercent(slowRate, 1)}
-          valueTitle={`>${SPEED_SLOW_SECONDS * 2}s，即 >120s`}
-          caption={`${formatInt(data.slowCount)} / ${formatInt(timedTotal)} 题 >120s`}
+          valueTitle={`>${SLOW_QUESTION_SECONDS}s 的单题耗时`}
+          caption={`${formatInt(data.slowCount)} / ${formatInt(timedTotal)} 题 >${SLOW_QUESTION_SECONDS}s`}
         />
       </section>
 
@@ -217,7 +218,7 @@ async function SpeedContent({
           <span>
             x = 秒/卷面题（0–130），y = 卷面得分率（0–100%），气泡 = 卷面题量
             <span className="mx-1 text-subtle">·</span>
-            阈值 x=60s（广东卷 90 题 / 90 分钟）、y=75%（蓝图加权约 75.7%，取整）
+            阈值 x={SPEED_SLOW_SECONDS}s（江苏A 135 题 / 120 分钟）、y={SPEED_TARGET_PCT}%（目标加权取整）
           </span>
         }
         className="min-w-0"
@@ -267,7 +268,7 @@ async function SpeedContent({
                 ))}
               </ul>
               <p className="mt-2 text-[11px] leading-4 text-subtle">
-                390 下用清单替代散点；阈值 x&gt;60s、y&lt;75% 为「慢且错」。
+                390 下用清单替代散点；阈值 x&gt;{SPEED_SLOW_SECONDS}s、y&lt;{SPEED_TARGET_PCT}% 为「慢且错」。
               </p>
             </div>
           </>
@@ -434,7 +435,7 @@ async function SpeedContent({
       </Panel>
 
       <footer className="border-t border-line pt-3 text-xs leading-5 text-subtle">
-        慢题占比阈值 &gt;120s；中位数/P90 用线性插值，分母为 time_sec &gt; 0
+        慢题占比阈值 &gt;{SLOW_QUESTION_SECONDS}s；中位数/P90 用线性插值，分母为 time_sec &gt; 0
         的题。真题/模考不参与散点、分位数与 Top10。
       </footer>
     </div>

@@ -45,7 +45,7 @@ export function formatDateTime(ms: number | null | undefined): string {
   return SHANGHAI_DATE_TIME.format(new Date(ms)).replace(/\//g, "-");
 }
 
-/** 0.0593 → "5.93%"；缺值 → "—" */
+/** 0.0594 → "5.94%"；缺值 → "—" */
 export function formatPercent(
   ratio: number | null | undefined,
   digits = 2,

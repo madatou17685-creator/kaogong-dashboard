@@ -54,7 +54,7 @@ function ScatterTooltip({ active, payload }: TooltipContentProps) {
 /**
  * 模块速度/正确率散点（T4.6）。
  *
- * 阈值线 x=60s（广东卷 90 题/90 分钟）、y=75%（蓝图加权约 75.7%）。
+ * 阈值线 x=53.3s（江苏A 135 题/120 分钟）、y=75%（目标加权取整）。
  * 背景四块只是象限提示；没有渐变、没有额外依赖。
  */
 export function SpeedScatterChart({

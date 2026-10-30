@@ -312,7 +312,7 @@ async function PreviewContent({
             <p className="mt-2 text-4xl font-semibold tabular-nums tracking-tight">
               68.29
             </p>
-            <p className="mt-2 text-xs text-subtle">n=305 · 国考行政执法类</p>
+            <p className="mt-2 text-xs text-subtle">n=371 · 江苏省考（A类）</p>
             <div className="mt-4 h-px bg-line" />
             <p className="mt-3 text-sm text-positive">+1.55 pt 较上次</p>
           </div>
@@ -357,7 +357,7 @@ async function PreviewContent({
             title="预测分"
             value="68.29"
             unit="分"
-            caption="报告口径 · n=305"
+            caption="报告口径 · n=371"
             delta={{
               value: 1.55,
               suffix: "pt",
@@ -369,10 +369,10 @@ async function PreviewContent({
           />
           <KpiCard
             title="大纲覆盖率"
-            value="5.93"
+            value="5.94"
             unit="%"
-            caption="已答 1699 / 题库 28663"
-            sparkline={[2.2, 2.4, 2.8, 3.1, 3.6, 4.2, 4.8, 5.2, 5.7, 5.93]}
+            caption="已答 1811 / 题库 30510"
+            sparkline={[2.2, 2.4, 2.8, 3.1, 3.6, 4.2, 4.8, 5.2, 5.7, 5.94]}
             sparklineLabel="覆盖率趋势示例"
           />
           <KpiCard
@@ -398,9 +398,9 @@ async function PreviewContent({
       >
         <div className="flex flex-wrap items-center gap-8">
           <CoverageRing
-            value={0.0593}
-            covered={1699}
-            total={28663}
+            value={0.0594}
+            covered={1811}
+            total={30510}
             label="大纲覆盖 · 示例"
           />
           <CoverageRing value={null} covered={0} total={0} label="无数据示例" />

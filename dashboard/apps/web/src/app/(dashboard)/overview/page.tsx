@@ -50,13 +50,25 @@ function PageHeader() {
 }
 
 /** 口径提示条：常驻，不可关闭 */
-function ScopeNotice() {
+function ScopeNotice({
+  quizName,
+  blueprintName,
+  totalQuestions,
+  outlineBank,
+}: {
+  quizName: string | null;
+  blueprintName: string | null;
+  totalQuestions: number | null;
+  outlineBank: number | null;
+}) {
   return (
     <div className="rounded-card border border-line bg-surface-2 px-3 py-2 text-xs leading-5 text-muted">
       <span className="font-medium text-ink">口径</span>
       <span className="mx-2 text-subtle">|</span>
-      报告口径 = 国考-行政执法类；折算分按广东 90 题自算，科学推理按 0 计入；
-      覆盖率分母是题库量（28663），不是考试题量。
+      报告口径 = {quizName ?? "报告快照缺失"}；折算分按{" "}
+      {blueprintName ?? "蓝图缺失"} {totalQuestions ?? "—"} 题自算；
+      覆盖率分母是题库量（{outlineBank === null ? "—" : formatInt(outlineBank)}），
+      不是考试题量。
     </div>
   );
 }
@@ -108,14 +120,18 @@ async function OverviewContent() {
     forecast === null ? "报告快照缺失" : String(forecast);
 
   const projectionScore = projection?.score ?? null;
-  const scienceLine = projection?.lines.find((l) => l.module === "科学推理");
-  const scienceQ = scienceLine?.questionCount ?? 5;
+  const digitalLine = projection?.lines.find((l) => l.module === "数字推理");
 
   return (
     <div className="space-y-4">
       <PageHeader />
       <SyncBanner state={syncBanner} />
-      <ScopeNotice />
+      <ScopeNotice
+        quizName={snapshot?.quizName ?? null}
+        blueprintName={projection?.blueprintName ?? null}
+        totalQuestions={projection?.totalQuestions ?? null}
+        outlineBank={coverage?.outlineBank ?? null}
+      />
 
       {/* ── 6 KPI ───────────────────────────────────────────────────── */}
       <section
@@ -132,7 +148,9 @@ async function OverviewContent() {
           }
           caption={
             <span>
-              报告口径 · {snapshot?.quizName ?? "国考-行政执法类"}
+              报告口径
+              <span className="mx-1 text-subtle">·</span>
+              {snapshot?.quizName ?? "报告快照缺失"}
               <span className="mx-1 text-subtle">·</span>
               快照 {formatDate(snapshot?.capturedAt)}
             </span>
@@ -140,7 +158,7 @@ async function OverviewContent() {
         />
 
         <KpiCard
-          title="广东折算分"
+          title="江苏A折算分"
           value={formatScore(projectionScore, 2)}
           valueTitle={
             projection === null
@@ -148,13 +166,18 @@ async function OverviewContent() {
               : `${projection.blueprintName} · 加权正确 ${projection.weightedCorrect.toFixed(4)} / ${projection.totalQuestions} 题`
           }
           caption={
-            <span className="flex flex-wrap items-center gap-1">
-              <span>A 方案 · 科推/数推未计入</span>
-              <span className="text-subtle">·</span>
+            projection === null ? (
+              "蓝图缺失，无法折算"
+            ) : digitalLine === undefined ? (
+              "数字推理无报告数据"
+            ) : (
               <span className="tabular-nums">
-                科学推理 {scienceQ} 题按 0
+                数字推理 {digitalLine.questionCount} 题按报告
+                {digitalLine.n === null ? "" : ` n=${digitalLine.n}`}
+                <span className="mx-1 text-subtle">·</span>
+                {formatPercent(digitalLine.accuracy, 1)}
               </span>
-            </span>
+            )
           }
         />
 

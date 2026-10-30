@@ -231,7 +231,7 @@ export function BlueprintForm({ rows, totalQuestions }: BlueprintFormProps) {
 
       <p className="text-xs leading-5 text-subtle">
         只允许改题量与目标正确率；模块名和父子关系只读。保存时由 collector
-        再校验一次：一级 Σ=90、子 Σ≤父、target 0–100。
+        再校验一次：一级 Σ={totalQuestions}、子 Σ≤父、target 0–100。
       </p>
     </form>
   );

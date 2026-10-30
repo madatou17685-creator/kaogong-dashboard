@@ -23,7 +23,7 @@ function errorState(
 }
 
 /**
- * 保存 8 行蓝图。只接受白名单里的模块行；具体校验由 collector writer
+ * 保存当前 active 蓝图的白名单模块行。只接受白名单里的模块行；具体校验由 collector writer
  * 再做一次（不信任 action 传来的值）。
  */
 export async function saveBlueprintAction(

@@ -46,7 +46,7 @@ function ScopeNotice() {
       <span className="font-medium text-ink">写路径</span>
       <span className="mx-2 text-subtle">|</span>
       Server Action 只做转发；collector 的 settings writer 重新校验后单事务写库。
-      蓝图表只接受白名单 8 行，模块名/父子关系只读。
+      蓝图表只接受当前蓝图的白名单模块行，模块名/父子关系只读。
     </div>
   );
 }
@@ -178,7 +178,7 @@ function LocalDocs() {
     {
       label: "指标口径决策",
       file: path.join(repoRoot, "docs", "adr", "0001-metrics.md"),
-      note: "D1/D2/D3/D21/D25/D26/D27/D28/D29",
+      note: "D1/D2/D3/D21/D25/D26/D27/D28/D29/D30",
     },
     {
       label: "进展与偏差",
@@ -239,7 +239,7 @@ async function SettingsContent() {
           <EmptyState
             icon={<Database className="size-5" aria-hidden />}
             title="蓝图未初始化"
-            description="blueprints 没有 active 行；先跑迁移写入广东 90 题种子。"
+            description="blueprints 没有 active 行；先跑迁移写入江苏A 135 题种子。"
             action={
               <code className="rounded-[6px] bg-surface-2 px-3 py-1.5 font-mono text-[11px] text-muted">
                 npm run db:migrate

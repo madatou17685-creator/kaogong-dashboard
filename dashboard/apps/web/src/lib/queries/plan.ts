@@ -65,6 +65,8 @@ export interface PlanPageData {
   examDate: string | null;
   /** examDate − today；考期为空时 null；已过考期为负数 */
   daysLeft: number | null;
+  /** active 蓝图总题量（当前 135） */
+  totalQuestions: number;
   weeks: PlanWeekRow[];
   totalTargetSets: number;
   totalActualSets: number;
@@ -73,7 +75,7 @@ export interface PlanPageData {
   habits: HabitSummary;
   projection: ProjectionResult | null;
   scenarioLines: ScenarioLine[];
-  /** 最近一条未完成场次（用于「已开卷未作答」提示） */
+  /** 最近一条未完成场次（江苏A 优先，用于「已开卷未作答」提示） */
   latestIncomplete: RecentSessionRow | null;
 }
 
@@ -117,49 +119,39 @@ function buildScenarioLines(
 ): ScenarioLine[] {
   if (!projection) return [];
 
-  const line = (
-    key: string,
-    label: string,
-    module: string,
-    options: { residual?: boolean } = {},
-  ): ScenarioLine => {
-    const found = projection.lines.find(
-      (l) =>
-        l.module === module &&
-        (options.residual === undefined || l.residual === options.residual),
-    );
-    if (!found) {
+  const keyByModule: Record<string, string> = {
+    政治理论: "politics",
+    常识判断: "common",
+    言语理解与表达: "verbal",
+    数字推理: "digital",
+    判断推理: "judgment",
+    资料分析: "data",
+  };
+
+  return projection.lines
+    .filter((line) => line.questionCount > 0)
+    .map((line) => {
+      const isMathResidual = line.module === "数量关系" && line.residual;
+      const key = isMathResidual
+        ? "math"
+        : (keyByModule[line.module] ??
+          (line.residual ? `${line.module}-residual` : line.module));
+      const label = isMathResidual
+        ? "数学运算（数量剩余）"
+        : line.module === "判断推理"
+          ? "判断推理"
+          : line.module;
+      const source: ScenarioSource =
+        line.source === "report" ? "report" : "zero";
       return {
         key,
         label,
-        questionCount: 0,
-        accuracy: 0,
-        source: "zero",
-        note: "蓝图剩余题量为 0，滑杆禁用",
+        questionCount: line.questionCount,
+        accuracy: line.accuracy,
+        source,
+        note: line.note ?? undefined,
       };
-    }
-    const source: ScenarioSource =
-      found.source === "report" ? "report" : "zero";
-    return {
-      key,
-      label,
-      questionCount: found.questionCount,
-      accuracy: found.accuracy,
-      source,
-      note: found.note ?? undefined,
-    };
-  };
-
-  return [
-    line("politics", "政治理论", "政治理论"),
-    line("common", "常识判断", "常识判断"),
-    line("verbal", "言语理解与表达", "言语理解与表达"),
-    line("math", "数学运算（数量剩余）", "数量关系", { residual: true }),
-    line("digital", "数字推理", "数字推理"),
-    line("judgment", "判断推理（除科推）", "判断推理"),
-    line("science", "科学推理", "科学推理"),
-    line("data", "资料分析", "资料分析"),
-  ];
+    });
 }
 
 /**
@@ -270,12 +262,49 @@ export function readPlan(
   }
 
   const recent = getRecentSessions(db, 10);
-  const latestIncomplete = recent.find((session) => session.status === 0) ?? null;
+  const jiangsuIncomplete = db
+    .prepare(
+      `SELECT exercise_id, name, sheet_type, status, updated_time,
+              score, correct_count, question_count, answer_count
+         FROM sessions
+        WHERE status = 0
+          AND name LIKE '%江苏%'
+          AND updated_time IS NOT NULL
+        ORDER BY updated_time DESC, exercise_id DESC
+        LIMIT 1`,
+    )
+    .get() as unknown as
+    | {
+        exercise_id: number;
+        name: string;
+        sheet_type: number | null;
+        status: number | null;
+        updated_time: number;
+        score: number;
+        correct_count: number;
+        question_count: number;
+        answer_count: number;
+      }
+    | undefined;
+  const latestIncomplete: RecentSessionRow | null = jiangsuIncomplete
+    ? {
+        exerciseId: jiangsuIncomplete.exercise_id,
+        name: jiangsuIncomplete.name,
+        sheetType: jiangsuIncomplete.sheet_type,
+        status: jiangsuIncomplete.status,
+        updatedTime: jiangsuIncomplete.updated_time,
+        score: jiangsuIncomplete.score,
+        correctCount: jiangsuIncomplete.correct_count,
+        questionCount: jiangsuIncomplete.question_count,
+        answerCount: jiangsuIncomplete.answer_count,
+      }
+    : (recent.find((session) => session.status === 0) ?? null);
 
   return {
     today,
     examDate: blueprint.examDate,
     daysLeft: daysLeft(today, blueprint.examDate),
+    totalQuestions: blueprint.totalQuestions,
     weeks,
     totalTargetSets: weeks.reduce((sum, week) => sum + week.targetSets, 0),
     totalActualSets: weeks.reduce((sum, week) => sum + week.actual.sets, 0),
