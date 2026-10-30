@@ -82,7 +82,7 @@ export const snapshotGroup: CheckGroup = {
             | { quiz_name: string | null }
             | undefined;
           return {
-            ok: s?.quiz_name === "国考-行政执法类",
+            ok: s?.quiz_name === "江苏省考（A类）",
             detail: `实际 ${s?.quiz_name ?? "-"}（报告口径，非单场口径）`,
             repro: sqlCmd("SELECT quiz_name FROM report_snapshots ORDER BY captured_at DESC LIMIT 1"),
           };
@@ -134,8 +134,8 @@ export const snapshotGroup: CheckGroup = {
           const m = new Map(rows.map((r) => [r.depth, r.n]));
           return {
             ok:
-              m.get(0) === 6 && m.get(1) === 29 && m.get(2) === 119 && m.get(3) === 151,
-            detail: `0:${m.get(0) ?? 0} 1:${m.get(1) ?? 0} 2:${m.get(2) ?? 0} 3:${m.get(3) ?? 0} / 期望 6/29/119/151`,
+              m.get(0) === 6 && m.get(1) === 33 && m.get(2) === 175 && m.get(3) === 157,
+            detail: `0:${m.get(0) ?? 0} 1:${m.get(1) ?? 0} 2:${m.get(2) ?? 0} 3:${m.get(3) ?? 0} / 期望 6/33/175/157`,
             repro: sqlCmd(
               "SELECT depth, COUNT(*) FROM keypoint_stats WHERE snapshot_id=(SELECT id FROM report_snapshots ORDER BY captured_at DESC LIMIT 1) GROUP BY depth ORDER BY depth",
             ),
@@ -160,8 +160,8 @@ export const snapshotGroup: CheckGroup = {
               .get(latest.id) as { n: number }
           ).n;
           return {
-            ok: n === 305,
-            detail: `实际 ${n} / 期望 305`,
+            ok: n === 371,
+            detail: `实际 ${n} / 期望 371`,
             repro: sqlCmd(
               "SELECT COUNT(*) FROM keypoint_stats WHERE snapshot_id=(SELECT id FROM report_snapshots ORDER BY captured_at DESC LIMIT 1)",
             ),
@@ -195,8 +195,8 @@ export const snapshotGroup: CheckGroup = {
           const uniqueNames = new Set(mod0.map((m) => m.name));
           return {
             ok:
-              mod0.length === 6 && uniqueNames.size === 6 && sumAnswered === 1699 && sumBank === 28663,
-            detail: `模块 ${mod0.length} 个（去重 ${uniqueNames.size}） 已答 ${sumAnswered} 题库 ${sumBank} / 期望 6 / 1699 / 28663`,
+              mod0.length === 6 && uniqueNames.size === 6 && sumAnswered === 1811 && sumBank === 30510,
+            detail: `模块 ${mod0.length} 个（去重 ${uniqueNames.size}） 已答 ${sumAnswered} 题库 ${sumBank} / 期望 6 / 1811 / 30510`,
             repro: sqlCmd(
               "SELECT name, answer_count, question_count FROM keypoint_stats WHERE snapshot_id=(SELECT id FROM report_snapshots ORDER BY captured_at DESC LIMIT 1) AND depth=0",
             ),
@@ -250,11 +250,11 @@ export const snapshotGroup: CheckGroup = {
           const m = new Map(rows.map((r) => [r.depth, r.n]));
           return {
             ok:
-              total === 305 &&
+              total === 371 &&
               m.get(0) === 6 &&
-              m.get(1) === 29 &&
-              m.get(2) === 119 &&
-              m.get(3) === 151,
+              m.get(1) === 33 &&
+              m.get(2) === 175 &&
+              m.get(3) === 157,
             detail: `${total} 节点；depth 0:${m.get(0) ?? 0} 1:${m.get(1) ?? 0} 2:${m.get(2) ?? 0} 3:${m.get(3) ?? 0}`,
             repro: sqlCmd(
               "SELECT depth, COUNT(*) FROM keypoint_catalog GROUP BY depth ORDER BY depth",

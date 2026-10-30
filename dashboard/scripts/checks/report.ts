@@ -114,11 +114,15 @@ export const reportGroup: CheckGroup = {
         const users = r.data.totalUserCount;
         const pct = rank !== undefined && users ? (rank / users) * 100 : NaN;
         return {
-          ok: near(pct, BASELINE.rankPercentile, BASELINE.rankPercentileTolerancePt),
+          ok: near(
+            pct,
+            BASELINE.rankPercentile,
+            BASELINE.liveRankPercentileTolerancePt,
+          ),
           detail:
             `实际 ${rank}/${users} = ${Number.isNaN(pct) ? "-" : pct.toFixed(4)}% / ` +
-            `期望 ${BASELINE.rankPercentile.toFixed(4)}% ±${BASELINE.rankPercentileTolerancePt}pt` +
-            `（名次会随用户增长漂移，只验百分位）`,
+            `期望 ${BASELINE.rankPercentile.toFixed(4)}% ±${BASELINE.liveRankPercentileTolerancePt}pt` +
+            `（江苏A live 池随全站增长，只做量级校验；本地快照由 SNP-04 精确校验）`,
           repro: REPRO_REPORT,
         };
       },
@@ -130,8 +134,8 @@ export const reportGroup: CheckGroup = {
         const r = await fetchTikuReport();
         if (!r.ok) return r.result;
         return {
-          ok: r.data.userQuiz?.name === "国考-行政执法类",
-          detail: `实际 ${r.data.userQuiz?.name ?? "-"}（若粉笔切换了考试，此项会失败，属预期）`,
+          ok: r.data.userQuiz?.name === "江苏省考（A类）",
+          detail: `实际 ${r.data.userQuiz?.name ?? "-"}（目标考试：2026-12-06 江苏省考 A 类）`,
           repro: REPRO_REPORT,
         };
       },
@@ -151,11 +155,11 @@ export const reportGroup: CheckGroup = {
 
         /**
          * RPT-09 是 live API 检查，题库总量会随粉笔加题增长：
-         *  - 已答 1699 精确；
+         *  - 已答 1811 精确（江苏A 快照）；
          *  - 题库总量只设下限（只增不减），抓解析回归（0 / 取错字段 / 大幅缩水），
          *    不追每日新增。
-         * DB 快照 28,663 仍由 snapshot.ts / metrics.ts 精确校验；
-         * UI 的覆盖率分母保持 28,663，不随 live 总量变化。
+         * DB 快照 30,510 仍由 snapshot.ts / metrics.ts 精确校验；
+         * UI 的覆盖率分母保持 30,510，不随 live 总量变化。
          */
         const answeredOk = answered === BASELINE.coverageAnswered;
         const totalOk = total >= BASELINE.coverageTotal;

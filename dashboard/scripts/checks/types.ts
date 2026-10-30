@@ -41,20 +41,18 @@ export const BASELINE = {
   correctCount: 2305,
   exerciseCount: 225,
   exerciseDay: 59,
-  /** 2026-10-18 实测快照：392913 / 12446083 = 3.156920936490621% */
-  scoreRank: 392913,
-  totalUsers: 12446083,
   /**
-   * 排名断言的判定口径：**用百分位区间，不用绝对名次**。
-   *
-   * 原因：全站用户每天都在增长，绝对名次必然随日期漂移。
-   * 2026-10-19 实测 393530 / 12458802，百分位 3.158650%，
-   * 与基线 3.156921% 只差 0.0017pt，但绝对名次已差 617 位。
-   * 用名次会天天红；用百分位才是在验「数据对不对」而不是「今天第几名」。
+   * 2026-10-30 江苏A 快照：206420 / 739815 = 27.9015699871%。
+   * 旧国考基线 3.1569% 仅用于历史对照，不再参与断言。
    */
-  rankPercentile: (392913 / 12446083) * 100,
-  /** 百分位容差（百分点）。任务书 §10「比率 ±0.1pt」对该值过宽，此处取 0.01pt */
+  rankPercentile: (206420 / 739815) * 100,
+  /** 本地快照（SNP-04）的百分位容差：快照值不变，应精确到 0.01pt */
   rankPercentileTolerancePt: 0.01,
+  /**
+   * RPT-07 是 live API 检查：江苏A 池 739,815 人会随全站增长，
+   * 名次/总人数同步漂移，因此只做量级校验，容差 1.0pt。
+   */
+  liveRankPercentileTolerancePt: 1.0,
   historyRecords: 375,
   completedSessions: 151,
   examSessions: 26,
@@ -63,8 +61,8 @@ export const BASELINE = {
   collectCount: 5,
   activeDays: 98,
   maxGapDays: 326,
-  coverageAnswered: 1699,
-  coverageTotal: 28663,
+  coverageAnswered: 1811,
+  coverageTotal: 30510,
   secondsPerQuestion: 69.3,
 } as const;
 
