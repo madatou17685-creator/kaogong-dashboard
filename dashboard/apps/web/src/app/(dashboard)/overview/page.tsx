@@ -145,7 +145,7 @@ async function OverviewContent() {
           valueTitle={
             projection === null
               ? "蓝图缺失，无法折算"
-              : `${projection.blueprintName} · 方法 ${projection.method} · 加权正确 ${projection.weightedCorrect.toFixed(4)} / ${projection.totalQuestions} 题`
+              : `${projection.blueprintName} · 加权正确 ${projection.weightedCorrect.toFixed(4)} / ${projection.totalQuestions} 题`
           }
           caption={
             <span className="flex flex-wrap items-center gap-1">

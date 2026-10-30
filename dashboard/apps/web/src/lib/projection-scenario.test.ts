@@ -7,8 +7,7 @@ import {
   scoreScenario,
 } from "./projection-scenario.ts";
 import type { ScenarioLine } from "./projection-scenario.ts";
-import { projectionA, projectionB } from "@kg/db";
-import type { ModuleAccuracyInput } from "@kg/db";
+import { projectionScore } from "@kg/db";
 
 const close = (actual: number, expected: number, eps = 1e-9): void => {
   assert.ok(
@@ -17,97 +16,84 @@ const close = (actual: number, expected: number, eps = 1e-9): void => {
   );
 };
 
-/** 2026-10-19 报告六模块原始正确率（0-1） */
-const ACC: ModuleAccuracyInput = {
-  politics: 0.5098039215686274,
-  common: 0.4778761061946903,
-  verbal: 0.75,
-  quantity: 0.40540540540540543,
-  judgment: 0.7696879643387815,
-  data: 0.8073770491803279,
-};
-
+/**
+ * 2026-10-30 江苏A 报告树（raw）7 行：
+ *   政治 15 · 常识 5 · 言语 30 · 数学 15 · 数推 5 · 判断 45 · 资料 20
+ * 数学 31/78 由父行 94/45 减数推 16/14 反算。
+ */
 const LINES: ScenarioLine[] = [
   {
     key: "politics",
     label: "政治理论",
-    questionCount: 8,
-    accuracy: ACC.politics,
+    questionCount: 15,
+    accuracy: 26 / 51,
     source: "report",
   },
   {
     key: "common",
     label: "常识判断",
-    questionCount: 7,
-    accuracy: ACC.common,
+    questionCount: 5,
+    accuracy: 44 / 98,
     source: "report",
   },
   {
     key: "verbal",
     label: "言语理解与表达",
-    questionCount: 15,
-    accuracy: ACC.verbal,
+    questionCount: 30,
+    accuracy: 412 / 549,
     source: "report",
   },
   {
     key: "math",
-    label: "数学运算",
-    questionCount: 10,
-    accuracy: ACC.quantity,
+    label: "数学运算（数量剩余）",
+    questionCount: 15,
+    accuracy: 31 / 78,
     source: "report",
   },
   {
     key: "digital",
     label: "数字推理",
     questionCount: 5,
-    accuracy: 0,
-    source: "zero",
-  },
-  {
-    key: "judgment",
-    label: "判断推理（除科推）",
-    questionCount: 20,
-    accuracy: ACC.judgment,
+    accuracy: 14 / 16,
     source: "report",
   },
   {
-    key: "science",
-    label: "科学推理",
-    questionCount: 5,
-    accuracy: 0,
-    source: "zero",
+    key: "judgment",
+    label: "判断推理",
+    questionCount: 45,
+    accuracy: 537 / 698,
+    source: "report",
   },
   {
     key: "data",
     label: "资料分析",
     questionCount: 20,
-    accuracy: ACC.data,
+    accuracy: 250 / 321,
     source: "report",
   },
 ];
 
-test("scenario: 8 行合计 90 题", () => {
+test("scenario: 7 行合计 135 题", () => {
   assert.equal(
     LINES.reduce((sum, l) => sum + l.questionCount, 0),
-    90,
+    135,
   );
 });
 
-test("scenario: 初始值 = projectionA = 60.29879826705344", () => {
+test("scenario: 初始值 = projectionScore = 68.8435735359", () => {
   const score = scoreScenario(LINES).score;
-  close(score, projectionA(ACC), 1e-12);
-  close(score, 60.29879826705344, 1e-12);
+  close(score, projectionScore(LINES), 1e-12);
+  close(score, 68.8435735359, 1e-9);
 });
 
-test("scenario: 数推 28% = projectionB = 61.854353822609", () => {
-  const score = scenarioScoreWith(LINES, "digital", 0.28);
-  close(score, projectionB(ACC), 1e-12);
-  close(score, 61.854353822609, 1e-12);
+test("scenario: 数推 87.5% → 100% 差值可复算", () => {
+  const delta = scenarioDelta(LINES, "digital", 1);
+  close(delta, (5 * 0.125) / 135 * 100, 1e-12);
 });
 
-test("scenario: 数学 40.54% → 55% 差值 = 1.6066", () => {
+test("scenario: 数学 39.7436% → 55% 差值 = 1.6952", () => {
   const delta = scenarioDelta(LINES, "math", 0.55);
-  close(delta, 1.6066066066066, 1e-12);
+  close(delta, 1.6951566952, 1e-9);
 });
 
 test("scenario: 越界值被夹到 0-1", () => {

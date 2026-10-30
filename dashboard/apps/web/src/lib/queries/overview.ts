@@ -100,7 +100,7 @@ export function readOverview(
   // 蓝图缺失时 getProjection 会抛错；总览不应该因此整页 500。
   let projection: ProjectionResult | null = null;
   try {
-    projection = getProjection(db, { method: "A" });
+    projection = getProjection(db);
   } catch {
     projection = null;
   }

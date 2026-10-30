@@ -94,7 +94,7 @@ export const m4Group: CheckGroup = {
           const coverage = getCoverageTotals(db);
           const habits = getHabits(db, { asOf: "2026-10-19" });
           const debt = getWrongDebt(db);
-          const projection = getProjection(db, { method: "A" });
+          const projection = getProjection(db);
 
           const forecast = snapshot?.forecast_score ?? null;
           const checks: Array<[string, boolean, string]> = [
@@ -560,8 +560,7 @@ export const m4Group: CheckGroup = {
                     86_400_000,
                 );
 
-          const projA = getProjection(db, { method: "A" });
-          const projB = getProjection(db, { method: "B" });
+          const projA = getProjection(db);
 
           const findLine = (module: string, residual?: boolean) =>
             projA.lines.find(
@@ -581,10 +580,7 @@ export const m4Group: CheckGroup = {
               label,
               questionCount: line?.questionCount ?? 0,
               accuracy: line?.accuracy ?? 0,
-              source:
-                line?.source === "session"
-                  ? "report"
-                  : (line?.source ?? "zero"),
+              source: line?.source === "report" ? "report" : "zero",
             };
           };
 
@@ -594,7 +590,7 @@ export const m4Group: CheckGroup = {
             makeLine("verbal", "言语理解与表达", "言语理解与表达"),
             makeLine("math", "数学运算", "数量关系", true),
             makeLine("digital", "数字推理", "数字推理"),
-            makeLine("judgment", "判断推理", "判断推理", true),
+            makeLine("judgment", "判断推理", "判断推理"),
             makeLine("science", "科学推理", "科学推理"),
             makeLine("data", "资料分析", "资料分析"),
           ];
@@ -635,8 +631,6 @@ export const m4Group: CheckGroup = {
             examDate === "2026-12-06" &&
             daysLeft === 47 &&
             near(projA.score, 60.2988, 0.0001) &&
-            near(projB.score, 61.8544, 0.0001) &&
-            near(projB.score - projA.score, 1.5556, 0.0001) &&
             scenarioLines.length === 8 &&
             scenario.totalQuestions === 90 &&
             near(scenario.score, 60.2988, 0.0001) &&
@@ -646,7 +640,7 @@ export const m4Group: CheckGroup = {
             `plan_weeks ${weeks.length} 周，目标套卷 ${weeks.reduce((s, week) => s + week.targetSets, 0)}，target_questions 全 NULL；` +
             `W1 ${w1?.startDate}→${w1?.endDate} 已过 ${w1Elapsed}/${w1TotalDays} 天，daily ${daily.sessions}/${daily.completed}/${daily.answered}，套卷 ${sets.n}；` +
             `考期 ${examDate}，今天 ${today}，倒计时 ${daysLeft} 天；` +
-            `A ${projA.score.toFixed(4)} / B ${projB.score.toFixed(4)} / B-A ${(projB.score - projA.score).toFixed(4)}；` +
+            `A ${projA.score.toFixed(4)}；` +
             `模拟 8 行 ${scenario.totalQuestions} 题 = ${scenario.score.toFixed(4)}，数学 55% 差值 ${mathDelta.toFixed(4)}`;
 
           if (pass) return ok(detail);

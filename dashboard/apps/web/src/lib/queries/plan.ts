@@ -139,7 +139,7 @@ function buildScenarioLines(
       };
     }
     const source: ScenarioSource =
-      found.source === "session" ? "report" : found.source;
+      found.source === "report" ? "report" : "zero";
     return {
       key,
       label,
@@ -156,7 +156,7 @@ function buildScenarioLines(
     line("verbal", "言语理解与表达", "言语理解与表达"),
     line("math", "数学运算（数量剩余）", "数量关系", { residual: true }),
     line("digital", "数字推理", "数字推理"),
-    line("judgment", "判断推理（除科推）", "判断推理", { residual: true }),
+    line("judgment", "判断推理（除科推）", "判断推理"),
     line("science", "科学推理", "科学推理"),
     line("data", "资料分析", "资料分析"),
   ];
@@ -264,7 +264,7 @@ export function readPlan(
 
   let projection: ProjectionResult | null = null;
   try {
-    projection = getProjection(db, { method: "A" });
+    projection = getProjection(db);
   } catch {
     projection = null;
   }

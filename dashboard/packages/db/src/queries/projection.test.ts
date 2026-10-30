@@ -1,12 +1,9 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import {
-  projectionA,
-  projectionB,
-  projectionScience,
   projectionScore,
+  residualAccuracy,
 } from "./projection.ts";
-import type { ModuleAccuracyInput } from "./projection.ts";
 
 const close = (actual: number, expected: number, eps = 1e-3): void => {
   assert.ok(
@@ -15,30 +12,45 @@ const close = (actual: number, expected: number, eps = 1e-3): void => {
   );
 };
 
-/** 2026-10-19 报告六模块原始正确率（0-1） */
-const ACC: ModuleAccuracyInput = {
-  politics: 0.5098039215686274,
-  common: 0.4778761061946903,
-  verbal: 0.75,
-  quantity: 0.40540540540540543,
-  judgment: 0.7696879643387815,
-  data: 0.8073770491803279,
-};
+/**
+ * 2026-10-30 江苏A 报告树（raw）：
+ *   政治 26/51 · 常识 44/98 · 言语 412/549 · 数学 31/78 ·
+ *   数推 14/16 · 判断 537/698 · 资料 250/321
+ * 数学 31/78 由父行减数字推理反算（94×47.87% − 16×87.5%）。
+ */
+const JIANGSU_A = [
+  { questionCount: 15, accuracy: 26 / 51 },
+  { questionCount: 5, accuracy: 44 / 98 },
+  { questionCount: 30, accuracy: 412 / 549 },
+  { questionCount: 15, accuracy: 31 / 78 },
+  { questionCount: 5, accuracy: 14 / 16 },
+  { questionCount: 45, accuracy: 537 / 698 },
+  { questionCount: 20, accuracy: 250 / 321 },
+] as const;
 
-test("projectionA: 数推/科推均 0 → 60.2988", () => {
-  close(projectionA(ACC), 60.2988);
+test("projectionScore: 江苏A 7 行 → 68.8436", () => {
+  close(projectionScore(JIANGSU_A), 68.8435735359);
 });
 
-test("projectionB: 数推 28% → 61.8544", () => {
-  close(projectionB(ACC), 61.8544);
+test("projectionScore: 合计题量 135", () => {
+  assert.equal(
+    JIANGSU_A.reduce((sum, p) => sum + p.questionCount, 0),
+    135,
+  );
 });
 
-test("projection: B − A = 1.5556", () => {
-  close(projectionB(ACC) - projectionA(ACC), 1.5556);
+test("residualAccuracy: 数量 94/45 减数推 16/14 → 31/78", () => {
+  const acc = residualAccuracy(45, 94, 14, 16, 45 / 94);
+  close(acc, 31 / 78, 1e-12);
 });
 
-test("projection: 科推 60% 情景 +3.3333", () => {
-  close(projectionScience(ACC, 0.28, 0.6) - projectionB(ACC), 3.3333);
+test("residualAccuracy: 分母 <=0 回退父行正确率", () => {
+  close(residualAccuracy(45, 94, 96, 100, 45 / 94), 45 / 94, 1e-12);
+  close(residualAccuracy(0, 0, 0, 0, 0.5), 0.5, 1e-12);
+});
+
+test("residualAccuracy: 子行正确数超过父行时不为负", () => {
+  assert.equal(residualAccuracy(1, 10, 5, 8, 0.1), 0);
 });
 
 test("projectionScore: 空数组返回 0，正常权重可复算", () => {
