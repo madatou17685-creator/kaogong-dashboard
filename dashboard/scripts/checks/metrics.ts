@@ -6,9 +6,9 @@
  *
  * 数据来源：
  *   - daily_rollup：T2.1 全量重算结果
- *   - keypoint_stats / report_snapshots：最新报告快照
- *   - blueprints / blueprint_modules：0004 种子
- *   - session_keypoints：仅数字推理的单场回退（B 方案）
+ *   - keypoint_stats / report_snapshots：最新报告快照（2026-10-30 江苏A）
+ *   - blueprints / blueprint_modules：0007 江苏A 种子
+ *   - projection：active 蓝图 + 报告树，数字推理取报告子节点
  */
 import type { DatabaseSync } from "node:sqlite";
 import { near, openReadOnlyDb, sqlCmd } from "./types.ts";
@@ -17,7 +17,6 @@ import {
   getCoverageTotals,
   getCoverageTree,
   getDailyRollup,
-  getDigitalReasoningStats,
   getExamSession,
   getExamSessionSummary,
   getHabits,
@@ -307,12 +306,12 @@ export const metricsGroup: CheckGroup = {
         withDb((db) => {
           const modules = getModuleCoverage(db);
           const expected = new Map<string, number>([
-            ["政治理论", 0.022039757994814176],
-            ["常识判断", 0.031929923707261935],
-            ["言语理解与表达", 0.07829591249280368],
-            ["数量关系", 0.025464556090846524],
-            ["判断推理", 0.07493597594922614],
-            ["资料分析", 0.06138364779874214],
+            ["政治理论", 0.02072328321820398],
+            ["常识判断", 0.03294117647058824],
+            ["言语理解与表达", 0.06967005076142133],
+            ["数量关系", 0.024152106885919837],
+            ["判断推理", 0.07890572009947999],
+            ["资料分析", 0.07203770197486535],
           ]);
           const ok =
             modules.length === 6 &&
@@ -341,12 +340,12 @@ export const metricsGroup: CheckGroup = {
           if (!t) return { ok: false, detail: "无报告快照" };
           return {
             ok:
-              t.outlineAnswered === 1699 &&
-              t.outlineBank === 28663 &&
-              t.outsideOutline === 1531 &&
+              t.outlineAnswered === 1811 &&
+              t.outlineBank === 30510 &&
+              t.outsideOutline === 1419 &&
               t.reportAnswerCount === 3230 &&
               t.reportCorrectCount === 2305 &&
-              near(t.coverage, 0.05927502354952378, 0.0001),
+              near(t.coverage, 0.05935758767617175, 0.0001),
             detail:
               `大纲内 ${t.outlineAnswered}/${t.outlineBank}=${pct(t.coverage)}; ` +
               `报告累计 ${t.reportAnswerCount}; 大纲外 ${t.outsideOutline}`,
@@ -394,14 +393,14 @@ export const metricsGroup: CheckGroup = {
           const d = new Map(depth.map((x) => [x.depth, x.n]));
           return {
             ok:
-              row.parents === 63 &&
-              row.equal === 44 &&
-              row.diff === 19 &&
+              row.parents === 69 &&
+              row.equal === 49 &&
+              row.diff === 20 &&
               row.parent_lt_max === 0 &&
-              d.get(0) === 1699 &&
-              d.get(1) === 1980 &&
-              d.get(2) === 2184 &&
-              d.get(3) === 1636,
+              d.get(0) === 1811 &&
+              d.get(1) === 2157 &&
+              d.get(2) === 2276 &&
+              d.get(3) === 1661,
             detail:
               `父节点 ${row.parents} / 相等 ${row.equal} / 不等 ${row.diff} / ` +
               `父<最大子 ${row.parent_lt_max}; depth 求和 0:${d.get(0)} 1:${d.get(1)} 2:${d.get(2)} 3:${d.get(3)}`,
@@ -448,11 +447,11 @@ export const metricsGroup: CheckGroup = {
             ok:
               node.n === 38 &&
               node.q === 488 &&
-              node.blueprintQ === 15 &&
+              node.blueprintQ === 30 &&
               near(node.shrunkAccuracy, 0.6383431790081056, 0.0001) &&
               near(node.gap, 0.1616568209918945, 1e-9) &&
-              near(node.share, 488 / 6948, 1e-9) &&
-              near(node.roi, 0.02394892839762703, 1e-9),
+              near(node.share, 488 / 7880, 1e-9) &&
+              near(node.roi, 0.04223278033165294, 1e-9),
             detail:
               `n=${node.n} q=${node.q} 收缩=${pct(node.shrunkAccuracy)} ` +
               `g=${pct(node.gap)} share=${node.share.toFixed(6)} ROI=${node.roi.toFixed(7)}`,
@@ -472,9 +471,9 @@ export const metricsGroup: CheckGroup = {
             a.every((r, i) => r.keypointId === b[i]?.keypointId);
           const top3 = a.slice(0, 3);
           const expected = [
-            ["重要会议讲话", 0.07771608976573575],
-            ["经济建设", 0.07420619443594834],
-            ["和差倍比问题", 0.05650147100595013],
+            ["重要会议讲话", 0.145117200842329],
+            ["经济建设", 0.137502773182404],
+            ["综合资料", 0.109686021959434],
           ] as const;
           const ok =
             same &&
@@ -501,11 +500,11 @@ export const metricsGroup: CheckGroup = {
           const rows = getModulePriority(db);
           const byName = new Map(rows.map((r) => [r.module, r]));
           const expected = new Map<string, number>([
-            ["数量关系", 0.2270526448026041],
-            ["资料分析", 0.19151481897042],
-            ["常识判断", 0.11776604781196381],
-            ["言语理解与表达", 0.11569958170764245],
-            ["政治理论", 0.1052517594398236],
+            ["数量关系", 0.243440807875957],
+            ["资料分析", 0.239446241386131],
+            ["言语理解与表达", 0.226766706491101],
+            ["政治理论", 0.195934317757224],
+            ["常识判断", 0.097839735995603],
             ["判断推理", 0],
           ]);
           const ok =
@@ -532,7 +531,7 @@ export const metricsGroup: CheckGroup = {
     // ── T2.4 折算分 + 蓝图 ──────────────────────────────────────────────
     {
       id: "M2-14",
-      name: "蓝图种子 + active 唯一索引",
+      name: "蓝图种子 + active 唯一索引（江苏A 135）",
       run: () =>
         withDb((db) => {
           const bp = loadActiveBlueprint(db);
@@ -560,7 +559,7 @@ export const metricsGroup: CheckGroup = {
             | undefined;
           const targetOk =
             bp.topLevel.length === 6 &&
-            bp.modules.length === 8 &&
+            bp.modules.length === 7 &&
             [...expectedTargets].every(
               ([name, value]) => targets.get(name) === value,
             );
@@ -572,69 +571,80 @@ export const metricsGroup: CheckGroup = {
           return {
             ok:
               bp.id === 1 &&
-              bp.totalQuestions === 90 &&
-              bp.topLevel.reduce((s, m) => s + m.questionCount, 0) === 90 &&
+              bp.name === "江苏省考（A类）" &&
+              bp.totalQuestions === 135 &&
+              bp.durationMin === 120 &&
+              bp.examDate === "2026-12-06" &&
+              bp.topLevel.reduce((s, m) => s + m.questionCount, 0) === 135 &&
+              bp.effectiveQ.get("数量关系") === 15 &&
+              bp.effectiveQ.get("判断推理") === 45 &&
               targetOk &&
               indexOk,
             detail:
-              `id=${bp.id} total=${bp.totalQuestions} 一级=${bp.topLevel.length} 模块行=${bp.modules.length}; ` +
+              `id=${bp.id} ${bp.name} total=${bp.totalQuestions} ${bp.durationMin}min 考期=${bp.examDate} 一级=${bp.topLevel.length} 模块行=${bp.modules.length}; ` +
+              `effective 数量=${bp.effectiveQ.get("数量关系")} 判断=${bp.effectiveQ.get("判断推理")}; ` +
               `targets=${bp.topLevel.map((m) => `${m.module}:${m.targetAccuracy}`).join(",")}; ` +
               `index unique/partial=${idx?.is_unique ?? "-"}/${idx?.is_partial ?? "-"}`,
             repro: sqlCmd(
-              "SELECT name, is_active, total_questions FROM blueprints; SELECT module, parent_module, question_count, target_accuracy FROM blueprint_modules ORDER BY sort_order",
+              "SELECT name, is_active, total_questions, duration_min, exam_date FROM blueprints; SELECT module, parent_module, question_count, target_accuracy FROM blueprint_modules ORDER BY sort_order",
             ),
           };
         }),
     },
     {
       id: "M2-15",
-      name: "折算分 A（缺失模块按 0）",
+      name: "折算分（江苏A 7 行 / 报告树驱动）",
       run: () =>
         withDb((db) => {
-          const a = getProjection(db, { method: "A" });
-          const missing = a.missing.map((m) => m.module).sort().join(",");
+          const p = getProjection(db);
+          const missing = p.missing.map((m) => m.module).sort().join(",");
           return {
             ok:
-              a.method === "A" &&
-              near(a.score, 60.29879826705344, 0.01) &&
-              a.sourceCounts.report === 6 &&
-              a.sourceCounts.session === 0 &&
-              a.sourceCounts.zero === 2 &&
-              missing === "数字推理,科学推理",
+              near(p.score, 68.8435735359, 0.01) &&
+              p.lines.length === 7 &&
+              p.totalQuestions === 135 &&
+              p.sourceCounts.report === 7 &&
+              p.sourceCounts.session === 0 &&
+              p.sourceCounts.zero === 0 &&
+              p.sourceCounts.scenario === 0 &&
+              p.missing.length === 0,
             detail:
-              `A=${a.score.toFixed(4)}; sources report/session/zero=` +
-              `${a.sourceCounts.report}/${a.sourceCounts.session}/${a.sourceCounts.zero}; missing=${missing}`,
+              `score=${p.score.toFixed(4)}; ${p.lines.length} 行 / ${p.totalQuestions} 题; ` +
+              `sources report/session/zero/scenario=` +
+              `${p.sourceCounts.report}/${p.sourceCounts.session}/${p.sourceCounts.zero}/${p.sourceCounts.scenario}; ` +
+              `missing=${missing || "[]"}`,
             repro: "npm run verify -- --only=M2-15",
           };
         }),
     },
     {
       id: "M2-16",
-      name: "折算分 B / B−A",
+      name: "数字推理按报告子节点（n=16 / 87.5%）",
       run: () =>
         withDb((db) => {
-          const a = getProjection(db, { method: "A" });
-          const b = getProjection(db, { method: "B" });
-          const digital = getDigitalReasoningStats(db);
+          const p = getProjection(db);
+          const digital = p.lines.find((l) => l.module === "数字推理");
           return {
             ok:
-              b.method === "B" &&
-              near(b.score, 61.854353822609, 0.01) &&
-              near(b.score - a.score, 1.5555555555555, 0.01) &&
-              digital.sessions === 9 &&
-              digital.questions === 50 &&
-              digital.correct === 14 &&
-              near(digital.accuracy, 0.28, 1e-9),
+              digital !== undefined &&
+              digital.parentModule === "数量关系" &&
+              digital.questionCount === 5 &&
+              digital.source === "report" &&
+              digital.n === 16 &&
+              near(digital.accuracy, 0.875, 1e-9) &&
+              digital.residual === false,
             detail:
-              `A=${a.score.toFixed(4)} B=${b.score.toFixed(4)} diff=${(b.score - a.score).toFixed(4)}; ` +
-              `数字推理 ${digital.sessions} 场/${digital.questions} 题/对 ${digital.correct}=${pct(digital.accuracy)}`,
+              digital === undefined
+                ? "缺少数字推理行"
+                : `数字推理 q=${digital.questionCount} source=${digital.source} ` +
+                  `n=${digital.n} acc=${pct(digital.accuracy)} residual=${digital.residual}`,
             repro: "npm run verify -- --only=M2-16",
           };
         }),
     },
     {
       id: "M2-17",
-      name: "蓝图子行约束 + residual",
+      name: "蓝图子行约束 + residual（江苏A 数推 5）",
       run: () =>
         withDb((db) => {
           const bp = loadActiveBlueprint(db);
@@ -650,23 +660,25 @@ export const metricsGroup: CheckGroup = {
           const boundsOk = [...childQ].every(
             ([parent, sum]) => sum <= (parentQ.get(parent) ?? 0),
           );
-          const a = getProjection(db, { method: "A" });
+          const p = getProjection(db);
           const residual = (name: string) =>
-            a.lines.find((l) => l.module === name && l.parentModule === null)
+            p.lines.find((l) => l.module === name && l.parentModule === null)
               ?.questionCount;
+          const judgment = p.lines.find((l) => l.module === "判断推理");
           return {
             ok:
-              childSum === 10 &&
-              children.length === 2 &&
+              childSum === 5 &&
+              children.length === 1 &&
               boundsOk &&
-              bp.effectiveQ.get("数量关系") === 10 &&
-              bp.effectiveQ.get("判断推理") === 20 &&
-              residual("数量关系") === 10 &&
-              residual("判断推理") === 20,
+              bp.effectiveQ.get("数量关系") === 15 &&
+              bp.effectiveQ.get("判断推理") === 45 &&
+              residual("数量关系") === 15 &&
+              judgment?.questionCount === 45 &&
+              judgment?.residual === false,
             detail:
               `子行 ${children.length} 条 Σ=${childSum}; ` +
               `effective 数量=${bp.effectiveQ.get("数量关系")} 判断=${bp.effectiveQ.get("判断推理")}; ` +
-              `projection residual 数量=${residual("数量关系")} 判断=${residual("判断推理")}`,
+              `projection residual 数量=${residual("数量关系")} 判断=${judgment?.questionCount}`,
             repro: sqlCmd(
               "SELECT p.module, p.question_count, SUM(c.question_count) child_q, p.question_count-SUM(c.question_count) effective_q FROM blueprint_modules p JOIN blueprint_modules c ON c.blueprint_id=p.blueprint_id AND c.parent_module=p.module WHERE p.blueprint_id=1 AND p.parent_module IS NULL GROUP BY p.module, p.question_count",
             ),
@@ -748,20 +760,20 @@ export const metricsGroup: CheckGroup = {
           const node = top.find((r) => r.name === "和差倍比问题");
           const modules = getModulePriority(db);
           const quantity = modules.find((m) => m.module === "数量关系");
-          const wrongRoi = node ? node.roi * (15 / 10) : 0;
+          const wrongRoi = node ? node.roi * (20 / 15) : 0;
           return {
             ok:
               node !== undefined &&
-              node.blueprintQ === 10 &&
-              near(node.roi, 0.05650147100595013, 1e-9) &&
-              Math.abs(node.roi - 0.0847522065089252) > 0.001 &&
-              near(wrongRoi, 0.0847522065089252, 1e-9) &&
-              quantity?.blueprintQ === 10 &&
-              quantity?.blueprintFullQ === 15 &&
-              near(quantity.roi, 0.2270526448026041, 1e-9),
+              node.blueprintQ === 15 &&
+              near(node.roi, 0.06446604186076153, 1e-9) &&
+              Math.abs(node.roi - 0.08595472248101537) > 0.001 &&
+              near(wrongRoi, 0.08595472248101537, 1e-9) &&
+              quantity?.blueprintQ === 15 &&
+              quantity?.blueprintFullQ === 20 &&
+              near(quantity.roi, 0.243440807875957, 1e-9),
             detail:
               `和差倍比 ROI=${node?.roi.toFixed(7)} (q_eff=${node?.blueprintQ}); ` +
-              `若用 15 会变成 ${wrongRoi.toFixed(7)}; ` +
+              `若用 20 会变成 ${wrongRoi.toFixed(7)}; ` +
               `数量模块 ROI=${quantity?.roi.toFixed(4)} q_eff=${quantity?.blueprintQ}/${quantity?.blueprintFullQ}`,
             repro: "npm run verify -- --only=M2-19",
           };
@@ -769,28 +781,22 @@ export const metricsGroup: CheckGroup = {
     },
     {
       id: "M2-20",
-      name: "projection 来源覆盖 + 科推情景",
+      name: "projection 来源覆盖（江苏A 7/0/0/0）",
       run: () =>
         withDb((db) => {
-          const b = getProjection(db, { method: "B" });
-          const c = getProjection(db, {
-            method: "B",
-            scienceAccuracy: 0.6,
-          });
-          const delta = c.score - b.score;
+          const p = getProjection(db);
           return {
             ok:
-              b.sourceCounts.report === 6 &&
-              b.sourceCounts.session === 1 &&
-              b.sourceCounts.zero === 1 &&
-              b.sourceCounts.scenario === 0 &&
-              c.sourceCounts.scenario === 1 &&
-              c.sourceCounts.zero === 0 &&
-              c.missing.length === 0 &&
-              near(delta, 3.3333333333333, 0.01),
+              p.sourceCounts.report === 7 &&
+              p.sourceCounts.session === 0 &&
+              p.sourceCounts.zero === 0 &&
+              p.sourceCounts.scenario === 0 &&
+              p.missing.length === 0 &&
+              p.lines.length === 7,
             detail:
-              `B sources report/session/zero=${b.sourceCounts.report}/${b.sourceCounts.session}/${b.sourceCounts.zero}; ` +
-              `科推 60% Δ=${delta.toFixed(4)} → ${c.score.toFixed(4)}`,
+              `sources report/session/zero/scenario=` +
+              `${p.sourceCounts.report}/${p.sourceCounts.session}/${p.sourceCounts.zero}/${p.sourceCounts.scenario}; ` +
+              `missing=${p.missing.length}; lines=${p.lines.length}`,
             repro: "npm run verify -- --only=M2-20",
           };
         }),
