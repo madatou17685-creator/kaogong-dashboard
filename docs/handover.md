@@ -94,11 +94,11 @@ launchctl bootstrap gui/$(id -u) ~/Library/LaunchAgents/com.kaogong.dashboard.co
    改 target 不会改变折算分或 Top3 ROI（T5.4 已记录，见 `docs/backlog.md`）。
 2. **PPR 404**：`/sessions/<不存在>` 返回 **HTTP 200 + 内容 404**，这是 Next PPR 的已知行为；
    页面显示「页面不存在」，不是 500。
-3. **live 题库漂移**：粉笔每天加题，live 28,783 vs DB 快照 28,663（+120）。
-   UI 分母固定 28,663，RPT-09 只验 `>= 28,663`，不追每日新增。
+3. **live 题库漂移**：粉笔每天加题；当前 live 与 DB 快照同为 30,510（江苏A）。
+   UI 分母固定 30,510，RPT-09 只验 `>= 30,510`，不追每日新增。
 4. **T6.3 Docker 未做**：可选；launchd 已覆盖本机自启。
-5. **T6.4 Tailscale 未启用**：文档已写（README §7），本机未安装 tailscale；
-   不用 Funnel、不开放公网端口。
+5. **Tailscale 已启用（2026-10-28）**：`tailscale serve --bg --https=443
+   http://127.0.0.1:3108`；不用 Funnel、不开放公网端口、不监听 0.0.0.0。
 6. **T6.2 已真实重启验证**：`kern.boottime` 2026-10-20 23:56:42；launchd 于 23:57:30
    启动（web PID 812 / collector PID 808）；health 200；collector 23:57:36 首轮正常。
 7. **笔记/收藏不落库**：只有错题清单入库；笔记 3 / 收藏 5 来自 live
@@ -114,8 +114,8 @@ launchctl bootstrap gui/$(id -u) ~/Library/LaunchAgents/com.kaogong.dashboard.co
 1. **题目全文/解析**：`universal/auth/questions` 对部分真题返回「无权查看」，
    可缓存已授权的题目与解析，做错题重做/背题。
 2. **申论**：当前 `tiku_prefix=shenlun` 返回 `data: null`；二期单独接申论题库与评分。
-3. **多考试切换**：报告永远绑定账号当前考试（D1）；可同时保存多份蓝图/快照，
-   做国考 vs 广东省考的双口径对照。
+3. **多考试切换**：报告永远绑定账号当前考试（当前江苏A，D31）；可同时保存多份蓝图/快照，
+   做国考 vs 江苏省考 A 类的双口径对照。
 4. **target 接线**：让蓝图 target 进入 ROI/缺口计算（需重定 M4-04/M4-08 并更新 ADR）。
 5. **Docker / Tailscale**：需要跨机器部署时再做；Tailscale 只在启用时跑
    `tailscale serve --bg http://127.0.0.1:3108`，不用 Funnel。
