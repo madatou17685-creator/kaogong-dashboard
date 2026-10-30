@@ -46,7 +46,7 @@ function ScopeNotice() {
       <span className="font-medium text-ink">写路径</span>
       <span className="mx-2 text-subtle">|</span>
       Server Action 只做转发；collector 的 settings writer 重新校验后单事务写库。
-      蓝图表只接受当前蓝图的白名单模块行，模块名/父子关系只读。
+      蓝图表只接受白名单 7 行（当前江苏A），模块名/父子关系只读。
     </div>
   );
 }
