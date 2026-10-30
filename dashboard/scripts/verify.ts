@@ -31,6 +31,7 @@ import { webGroup } from "./checks/web.ts";
 import {
   lunzhengGroup,
   m15Group,
+  shuliangGroup,
   tutorialGroup,
   tuxingGroup,
   xingshiGroup,
@@ -168,6 +169,7 @@ async function main(): Promise<void> {
     xingshiGroup,
     lunzhengGroup,
     tuxingGroup,
+    shuliangGroup,
     m15Group,
   ];
 

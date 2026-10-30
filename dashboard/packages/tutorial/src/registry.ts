@@ -23,6 +23,10 @@ import {
   TUXING_KEYPOINTS,
   resolveTuxingKeypointPaths,
 } from "./tuxing-keypoints.ts";
+import {
+  SHULIANG_KEYPOINTS,
+  resolveShuliangKeypointPaths,
+} from "./shuliang-keypoints.ts";
 
 /** dashboard/：本文件位于 packages/tutorial/src/registry.ts → 向上三级 */
 const DASHBOARD_ROOT = path.resolve(
@@ -104,6 +108,17 @@ export const TUTORIAL_REGISTRY: readonly TutorialDefinition[] = [
       "2027 判断推理理论实战讲义（下）图推命题思维 + 刘义恒图推理论命题思维个人笔记（本地 PDF，仅个人本地学习，不公开、不分发）。",
     keypoints: TUXING_KEYPOINTS,
   },
+  {
+    key: "shuliang",
+    contentDirName: "shuliang",
+    title: "数量关系（小P）",
+    subtitle: "数量关系 · 13 讲",
+    moduleName: "数量关系",
+    basePath: "/tutorials/shuliang",
+    sourceLabel:
+      "小P 数量关系理论课笔记 1–13（本地 PDF，仅个人本地学习，不公开、不分发）。",
+    keypoints: SHULIANG_KEYPOINTS,
+  },
 ];
 
 const BY_KEY = new Map(
@@ -134,6 +149,7 @@ export function resolveTutorialKeypointPaths(
   if (tutorialKey === "xingshi") return resolveXingshiKeypointPaths(pageId);
   if (tutorialKey === "lunzheng") return resolveLunzhengKeypointPaths(pageId);
   if (tutorialKey === "tuxing") return resolveTuxingKeypointPaths(pageId);
+  if (tutorialKey === "shuliang") return resolveShuliangKeypointPaths(pageId);
   return [];
 }
 

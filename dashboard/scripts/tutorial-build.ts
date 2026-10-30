@@ -21,6 +21,7 @@ const BUILDERS: Record<string, string> = {
   xingshi: "build-xingshi.ts",
   lunzheng: "build-lunzheng.ts",
   tuxing: "build-tuxing.ts",
+  shuliang: "build-shuliang.ts",
 };
 
 function main(): void {
@@ -30,7 +31,7 @@ function main(): void {
 
   if (!key) {
     console.error(
-      "用法：npm run tutorial:build -- --tutorial <yanyu|xingshi|lunzheng> --all [--dry-run]",
+      "用法：npm run tutorial:build -- --tutorial <yanyu|xingshi|lunzheng|tuxing|shuliang> --all [--dry-run]",
     );
     process.exitCode = 1;
     return;
@@ -44,6 +45,7 @@ function main(): void {
         "  xingshi   形式逻辑（薛睿）（34 页计划，按章导入）",
         "  lunzheng  论证逻辑（薛睿）（78 页计划，按批导入）",
         "  tuxing    图形推理（刘义恒）（36 页计划，按批导入）",
+        "  shuliang  数量关系（小P）（48 页计划，按讲导入）",
       ].join("\n"),
     );
     return;
