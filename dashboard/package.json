@@ -41,9 +41,11 @@
     "tutorial:audit:xingshi": "node --experimental-strip-types scripts/audit-xingshi.ts",
     "tutorial:audit:lunzheng": "node --experimental-strip-types scripts/audit-lunzheng.ts",
     "tutorial:audit:tuxing": "node --experimental-strip-types scripts/audit-tuxing.ts",
+    "tutorial:audit:shuliang": "node --experimental-strip-types scripts/audit-shuliang.ts",
     "tutorial:build:xingshi": "node --experimental-strip-types scripts/build-xingshi.ts",
     "tutorial:build:lunzheng": "node --experimental-strip-types scripts/build-lunzheng.ts",
     "tutorial:build:tuxing": "node --experimental-strip-types scripts/build-tuxing.ts",
+    "tutorial:build:shuliang": "node --experimental-strip-types scripts/build-shuliang.ts",
     "check:tutorial-responsive": "node --experimental-strip-types scripts/check-tutorial-responsive.ts"
   }
 }
