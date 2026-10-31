@@ -1,19 +1,19 @@
 {
   "scope": "pilot",
   "source": "数量关系（小P）13 讲",
-  "generatedAt": "2026-10-30T18:55:00.883Z",
+  "generatedAt": "2026-10-31T09:42:03.666Z",
   "coveredPrintedPages": {
     "from": 1,
-    "to": 39
+    "to": 85
   },
   "selection": {
-    "imported": 49,
-    "deferred": 37,
+    "imported": 90,
+    "deferred": 104,
     "needsReview": 1,
     "duplicateEntries": 1,
-    "uniqueExamples": 86,
-    "records": 87,
-    "rule": "pp.1–39 共 87 条记录 / 86 个不同例（49 导入 + 37 保留，其中 1 条 needs-review；另 1 条 p39 重复）。"
+    "uniqueExamples": 194,
+    "records": 195,
+    "rule": "pp.1–85 共 195 条记录 / 194 个不同例（90 导入 + 104 保留，其中 1 条 needs-review；另 1 条重复）。"
   },
   "pageAudit": [
     {
@@ -935,6 +935,1149 @@
           "reason": "与 p.38 例 1 同题，不重复计数。"
         }
       ]
+    },
+    {
+      "printedPage": 40,
+      "chapter": 5,
+      "exampleCount": 0,
+      "examples": []
+    },
+    {
+      "printedPage": 41,
+      "chapter": 5,
+      "exampleCount": 3,
+      "examples": [
+        {
+          "label": "例 1",
+          "title": "相向相遇：狗来回跑的总路程",
+          "id": "shuliang-p041-q01",
+          "selected": true,
+          "status": "verified"
+        },
+        {
+          "label": "例 2",
+          "title": "错车：相对速度与车厢节数",
+          "id": "shuliang-p041-q02",
+          "selected": true,
+          "status": "verified"
+        },
+        {
+          "label": "例 3",
+          "title": "追及：先走 90 分钟，再追 1.5 小时",
+          "id": "shuliang-p041-q03",
+          "selected": true,
+          "status": "verified"
+        }
+      ]
+    },
+    {
+      "printedPage": 42,
+      "chapter": 5,
+      "exampleCount": 3,
+      "examples": [
+        {
+          "label": "例 1",
+          "title": "甲乙丙 400 米环形跑道",
+          "id": null,
+          "selected": false,
+          "status": "catalogued",
+          "reason": "M17.3 未选入互动；原稿 p.42，保留原稿页。"
+        },
+        {
+          "label": "例 2",
+          "title": "甲乙两车 50/40，AB 距离 225",
+          "id": null,
+          "selected": false,
+          "status": "catalogued",
+          "reason": "M17.3 未选入互动；原稿 p.42，保留原稿页。"
+        },
+        {
+          "label": "例 3",
+          "title": "三车间距相等：相对速度比",
+          "id": "shuliang-p042-q03",
+          "selected": true,
+          "status": "verified"
+        }
+      ]
+    },
+    {
+      "printedPage": 43,
+      "chapter": 5,
+      "exampleCount": 1,
+      "examples": [
+        {
+          "label": "例 1",
+          "title": "王鹏/李华/周可套圈",
+          "id": null,
+          "selected": false,
+          "status": "catalogued",
+          "reason": "M17.3 未选入互动；原稿 p.43，保留原稿页。"
+        }
+      ]
+    },
+    {
+      "printedPage": 44,
+      "chapter": 5,
+      "exampleCount": 3,
+      "examples": [
+        {
+          "label": "例 1",
+          "title": "环形同向：相邻两次相遇间隔固定",
+          "id": "shuliang-p044-q01",
+          "selected": true,
+          "status": "verified"
+        },
+        {
+          "label": "例 2",
+          "title": "不同起点相向：先合走半圈",
+          "id": "shuliang-p044-q02",
+          "selected": true,
+          "status": "verified"
+        },
+        {
+          "label": "例 3",
+          "title": "甲乙背向第 4 次相遇",
+          "id": null,
+          "selected": false,
+          "status": "catalogued",
+          "reason": "M17.3 未选入互动；跨 pp.44–45，保留原稿页。"
+        }
+      ]
+    },
+    {
+      "printedPage": 45,
+      "chapter": 5,
+      "exampleCount": 3,
+      "examples": [
+        {
+          "label": "例 1",
+          "title": "两端折返：第二次相遇合走 3 个全程",
+          "id": "shuliang-p045-q01",
+          "selected": true,
+          "status": "verified"
+        },
+        {
+          "label": "例 2",
+          "title": "绿道往返：第 7 次相遇的位置",
+          "id": "shuliang-p045-q02",
+          "selected": true,
+          "status": "verified"
+        },
+        {
+          "label": "例 3",
+          "title": "甲乙圆形跑道 3 倍速",
+          "id": null,
+          "selected": false,
+          "status": "catalogued",
+          "reason": "M17.3 未选入互动；原稿 p.45，保留原稿页。"
+        }
+      ]
+    },
+    {
+      "printedPage": 46,
+      "chapter": 5,
+      "exampleCount": 2,
+      "examples": [
+        {
+          "label": "例 1",
+          "title": "小朗/小峰体育场跑步",
+          "id": null,
+          "selected": false,
+          "status": "catalogued",
+          "reason": "M17.3 未选入互动；原稿 p.46，保留原稿页。"
+        },
+        {
+          "label": "例 2",
+          "title": "三人追及：以乙为参照系",
+          "id": "shuliang-p046-q02",
+          "selected": true,
+          "status": "verified"
+        }
+      ]
+    },
+    {
+      "printedPage": 47,
+      "chapter": 5,
+      "exampleCount": 2,
+      "examples": [
+        {
+          "label": "例 1",
+          "title": "顺水逆水：先求船速再求时间",
+          "id": "shuliang-p047-q01",
+          "selected": true,
+          "status": "verified"
+        },
+        {
+          "label": "例 2",
+          "title": "A/B 往返 5 天/7 天漂流",
+          "id": null,
+          "selected": false,
+          "status": "catalogued",
+          "reason": "M17.3 未选入互动；原稿 p.47，保留原稿页。"
+        }
+      ]
+    },
+    {
+      "printedPage": 48,
+      "chapter": 5,
+      "exampleCount": 4,
+      "examples": [
+        {
+          "label": "例 1",
+          "title": "客船顺水 8 小时、逆水 1.5 倍",
+          "id": null,
+          "selected": false,
+          "status": "catalogued",
+          "reason": "M17.3 未选入互动；原稿 p.48，保留原稿页。"
+        },
+        {
+          "label": "例 2",
+          "title": "轮船顺 40 逆 24 与顺 60 逆 20",
+          "id": null,
+          "selected": false,
+          "status": "catalogued",
+          "reason": "M17.3 未选入互动；原稿 p.48，保留原稿页。"
+        },
+        {
+          "label": "例 3",
+          "title": "货船 240/60 与 150/90",
+          "id": null,
+          "selected": false,
+          "status": "catalogued",
+          "reason": "M17.3 未选入互动；原稿 p.48，保留原稿页。"
+        },
+        {
+          "label": "例 4",
+          "title": "帽子落水：10 分钟后追",
+          "id": null,
+          "selected": false,
+          "status": "catalogued",
+          "reason": "M17.3 未选入互动；跨 pp.48–49，保留原稿页。"
+        }
+      ]
+    },
+    {
+      "printedPage": 49,
+      "chapter": 5,
+      "exampleCount": 1,
+      "examples": [
+        {
+          "label": "例 1",
+          "title": "工具包落水：以水为参照系",
+          "id": "shuliang-p049-q01",
+          "selected": true,
+          "status": "verified"
+        }
+      ]
+    },
+    {
+      "printedPage": 50,
+      "chapter": 6,
+      "exampleCount": 2,
+      "examples": [
+        {
+          "label": "例 1",
+          "title": "火车过隧道与桥梁：车长+桥长",
+          "id": "shuliang-p050-q01",
+          "selected": true,
+          "status": "verified"
+        },
+        {
+          "label": "例 2",
+          "title": "变速过桥：路程比 8:15",
+          "id": "shuliang-p050-q02",
+          "selected": true,
+          "status": "verified"
+        }
+      ]
+    },
+    {
+      "printedPage": 51,
+      "chapter": 6,
+      "exampleCount": 1,
+      "examples": [
+        {
+          "label": "例 1",
+          "title": "等路程平均速度：30 与 60 的调和平均",
+          "id": "shuliang-p051-q01",
+          "selected": true,
+          "status": "verified"
+        }
+      ]
+    },
+    {
+      "printedPage": 52,
+      "chapter": 6,
+      "exampleCount": 3,
+      "examples": [
+        {
+          "label": "例 1",
+          "title": "上下坡往返：总路程要除以 2",
+          "id": "shuliang-p052-q01",
+          "selected": true,
+          "status": "verified"
+        },
+        {
+          "label": "例 2",
+          "title": "111 km 平路/上坡/下坡往返",
+          "id": null,
+          "selected": false,
+          "status": "catalogued",
+          "reason": "M17.3 未选入互动；原稿 p.52，保留原稿页。"
+        },
+        {
+          "label": "例 3",
+          "title": "上下坡等距：假设全平地的盈亏法",
+          "id": "shuliang-p052-q03",
+          "selected": true,
+          "status": "verified"
+        }
+      ]
+    },
+    {
+      "printedPage": 53,
+      "chapter": 6,
+      "exampleCount": 1,
+      "examples": [
+        {
+          "label": "例 1",
+          "title": "平路 1/3，甲乙往返差 40 分钟",
+          "id": null,
+          "selected": false,
+          "status": "catalogued",
+          "reason": "M17.3 未选入互动；原稿 p.53，保留原稿页。"
+        }
+      ]
+    },
+    {
+      "printedPage": 54,
+      "chapter": 6,
+      "exampleCount": 3,
+      "examples": [
+        {
+          "label": "例 1",
+          "title": "匀加速到匀减速：最大速度是平均速度的 2 倍",
+          "id": "shuliang-p054-q01",
+          "selected": true,
+          "status": "verified"
+        },
+        {
+          "label": "例 2",
+          "title": "加速 50 秒行驶 1 公里",
+          "id": null,
+          "selected": false,
+          "status": "catalogued",
+          "reason": "M17.3 未选入互动；原稿 p.54，保留原稿页。"
+        },
+        {
+          "label": "例 3",
+          "title": "小李父子配速图",
+          "id": null,
+          "selected": false,
+          "status": "catalogued",
+          "reason": "M17.3 未选入互动；图像题，原稿 p.54，保留原稿页。"
+        }
+      ]
+    },
+    {
+      "printedPage": 55,
+      "chapter": 6,
+      "exampleCount": 3,
+      "examples": [
+        {
+          "label": "例 1",
+          "title": "4 点 13 分时针分针夹角",
+          "id": null,
+          "selected": false,
+          "status": "catalogued",
+          "reason": "M17.3 未选入互动；原稿 p.55，保留原稿页。"
+        },
+        {
+          "label": "例 2",
+          "title": "钟面夹角：11 点 40 分",
+          "id": "shuliang-p055-q02",
+          "selected": true,
+          "status": "verified"
+        },
+        {
+          "label": "例 3",
+          "title": "下一次垂直：要追 180°",
+          "id": "shuliang-p055-q03",
+          "selected": true,
+          "status": "verified"
+        }
+      ]
+    },
+    {
+      "printedPage": 56,
+      "chapter": 6,
+      "exampleCount": 3,
+      "examples": [
+        {
+          "label": "例 1",
+          "title": "12 小时内直角次数",
+          "id": null,
+          "selected": false,
+          "status": "catalogued",
+          "reason": "M17.3 未选入互动；原稿 p.56，保留原稿页。"
+        },
+        {
+          "label": "例 2",
+          "title": "木工锯木头与时针重合",
+          "id": null,
+          "selected": false,
+          "status": "catalogued",
+          "reason": "M17.3 未选入互动；原稿 p.56，保留原稿页。"
+        },
+        {
+          "label": "例 3",
+          "title": "甲乙环湖走走停停",
+          "id": null,
+          "selected": false,
+          "status": "catalogued",
+          "reason": "M17.3 未选入互动；跨 pp.56–57，保留原稿页。"
+        }
+      ]
+    },
+    {
+      "printedPage": 57,
+      "chapter": 6,
+      "exampleCount": 1,
+      "examples": [
+        {
+          "label": "例 1",
+          "title": "走走停停的环形追及：代入选项",
+          "id": "shuliang-p057-q01",
+          "selected": true,
+          "status": "verified"
+        }
+      ]
+    },
+    {
+      "printedPage": 58,
+      "chapter": 6,
+      "exampleCount": 3,
+      "examples": [
+        {
+          "label": "例 1",
+          "title": "发车间隔：相遇车数要 +1",
+          "id": "shuliang-p058-q01",
+          "selected": true,
+          "status": "verified"
+        },
+        {
+          "label": "例 2",
+          "title": "电车 20 km，最多遇见几辆",
+          "id": null,
+          "selected": false,
+          "status": "catalogued",
+          "reason": "M17.3 未选入互动；原稿 p.58，保留原稿页。"
+        },
+        {
+          "label": "例 3",
+          "title": "小李提前出发 36 分钟",
+          "id": null,
+          "selected": false,
+          "status": "catalogued",
+          "reason": "M17.3 未选入互动；原稿 p.58，保留原稿页。"
+        }
+      ]
+    },
+    {
+      "printedPage": 59,
+      "chapter": 6,
+      "exampleCount": 1,
+      "examples": [
+        {
+          "label": "例 1",
+          "title": "错过班车改乘出租车",
+          "id": null,
+          "selected": false,
+          "status": "catalogued",
+          "reason": "M17.3 未选入互动；原稿 p.59，保留原稿页。"
+        }
+      ]
+    },
+    {
+      "printedPage": 60,
+      "chapter": 6,
+      "exampleCount": 3,
+      "examples": [
+        {
+          "label": "例 1",
+          "title": "一车两班：同时到达的折返点",
+          "id": "shuliang-p060-q01",
+          "selected": true,
+          "status": "verified"
+        },
+        {
+          "label": "例 2",
+          "title": "150 km，A/B 两组步行",
+          "id": null,
+          "selected": false,
+          "status": "catalogued",
+          "reason": "M17.3 未选入互动；原稿 p.60，保留原稿页。"
+        },
+        {
+          "label": "例 3",
+          "title": "南北校区，空车 50 载客 40",
+          "id": null,
+          "selected": false,
+          "status": "catalogued",
+          "reason": "M17.3 未选入互动；跨 pp.60–61，保留原稿页。"
+        }
+      ]
+    },
+    {
+      "printedPage": 61,
+      "chapter": 6,
+      "exampleCount": 1,
+      "examples": [
+        {
+          "label": "例 1",
+          "title": "甲 4 km/h、乙 3 km/h 步行比",
+          "id": null,
+          "selected": false,
+          "status": "catalogued",
+          "reason": "M17.3 未选入互动；原稿 p.61，保留原稿页。"
+        }
+      ]
+    },
+    {
+      "printedPage": 62,
+      "chapter": 7,
+      "exampleCount": 2,
+      "examples": [
+        {
+          "label": "例 1",
+          "title": "稀释杀虫剂：溶质不变，浓度与溶液成反比",
+          "id": "shuliang-p062-q01",
+          "selected": true,
+          "status": "verified"
+        },
+        {
+          "label": "例 2",
+          "title": "等量蒸发：10% → 12% → 15%",
+          "id": "shuliang-p062-q02",
+          "selected": true,
+          "status": "verified"
+        }
+      ]
+    },
+    {
+      "printedPage": 63,
+      "chapter": 7,
+      "exampleCount": 3,
+      "examples": [
+        {
+          "label": "例 1",
+          "title": "20% 加水变 15% 再加水",
+          "id": null,
+          "selected": false,
+          "status": "catalogued",
+          "reason": "M17.3 未选入互动；原稿 p.63，保留原稿页。"
+        },
+        {
+          "label": "例 2",
+          "title": "加水变 3% 再加水变 2%",
+          "id": null,
+          "selected": false,
+          "status": "catalogued",
+          "reason": "M17.3 未选入互动；原稿 p.63，保留原稿页。"
+        },
+        {
+          "label": "例 3",
+          "title": "水母盐渍：干物质不变",
+          "id": "shuliang-p063-q03",
+          "selected": true,
+          "status": "verified"
+        }
+      ]
+    },
+    {
+      "printedPage": 64,
+      "chapter": 7,
+      "exampleCount": 2,
+      "examples": [
+        {
+          "label": "例 1",
+          "title": "海水养殖场盐度 3.5%→5%",
+          "id": null,
+          "selected": false,
+          "status": "catalogued",
+          "reason": "M17.3 未选入互动；原稿 p.64，保留原稿页。"
+        },
+        {
+          "label": "例 2",
+          "title": "10% 盐水 50 kg 加盐到 20%",
+          "id": null,
+          "selected": false,
+          "status": "catalogued",
+          "reason": "M17.3 未选入互动；原稿 p.64，保留原稿页。"
+        }
+      ]
+    },
+    {
+      "printedPage": 65,
+      "chapter": 7,
+      "exampleCount": 2,
+      "examples": [
+        {
+          "label": "例 1",
+          "title": "两杯蜂蜜水 1:7 与 1:9",
+          "id": null,
+          "selected": false,
+          "status": "catalogued",
+          "reason": "M17.3 未选入互动；原稿 p.65，保留原稿页。"
+        },
+        {
+          "label": "例 2",
+          "title": "70%/45% 各取部分混合",
+          "id": null,
+          "selected": false,
+          "status": "catalogued",
+          "reason": "M17.3 未选入互动；原稿 p.65，保留原稿页。"
+        }
+      ]
+    },
+    {
+      "printedPage": 66,
+      "chapter": 7,
+      "exampleCount": 3,
+      "examples": [
+        {
+          "label": "例 1",
+          "title": "白糖 20% 糖水 12 kg",
+          "id": null,
+          "selected": false,
+          "status": "catalogued",
+          "reason": "M17.3 未选入互动；原稿 p.66，保留原稿页。"
+        },
+        {
+          "label": "例 2",
+          "title": "蒸发后补 12% 溶液：先求溶液比",
+          "id": "shuliang-p066-q02",
+          "selected": true,
+          "status": "verified"
+        },
+        {
+          "label": "例 3",
+          "title": "三液混合：总溶质与总质量",
+          "id": "shuliang-p066-q03",
+          "selected": true,
+          "status": "verified"
+        }
+      ]
+    },
+    {
+      "printedPage": 67,
+      "chapter": 7,
+      "exampleCount": 2,
+      "examples": [
+        {
+          "label": "例 1",
+          "title": "1000 g 20% 酒精加 A/B",
+          "id": null,
+          "selected": false,
+          "status": "catalogued",
+          "reason": "M17.3 未选入互动；原稿 p.67，保留原稿页。"
+        },
+        {
+          "label": "例 2",
+          "title": "三杯混合：整体溶质守恒",
+          "id": "shuliang-p067-q02",
+          "selected": true,
+          "status": "verified"
+        }
+      ]
+    },
+    {
+      "printedPage": 68,
+      "chapter": 7,
+      "exampleCount": 3,
+      "examples": [
+        {
+          "label": "例 1",
+          "title": "消毒液倒 2/5 再加水两次",
+          "id": null,
+          "selected": false,
+          "status": "catalogued",
+          "reason": "M17.3 未选入互动；原稿 p.68，保留原稿页。"
+        },
+        {
+          "label": "例 2",
+          "title": "120 g 80% 酒精加海水三次",
+          "id": null,
+          "selected": false,
+          "status": "catalogued",
+          "reason": "M17.3 未选入互动；原稿 p.68，保留原稿页。"
+        },
+        {
+          "label": "例 3",
+          "title": "倒出再加入 20% 盐水：统一基准",
+          "id": "shuliang-p068-q03",
+          "selected": true,
+          "status": "verified"
+        }
+      ]
+    },
+    {
+      "printedPage": 69,
+      "chapter": 7,
+      "exampleCount": 2,
+      "examples": [
+        {
+          "label": "例 1",
+          "title": "交换相等：按总量比分配",
+          "id": "shuliang-p069-q01",
+          "selected": true,
+          "status": "verified"
+        },
+        {
+          "label": "例 2",
+          "title": "200 ml 水与纯酒精互换",
+          "id": null,
+          "selected": false,
+          "status": "catalogued",
+          "reason": "M17.3 未选入互动；原稿 p.69，保留原稿页。"
+        }
+      ]
+    },
+    {
+      "printedPage": 70,
+      "chapter": 7,
+      "exampleCount": 3,
+      "examples": [
+        {
+          "label": "例 1",
+          "title": "农场 A/B 增产 10%/25%",
+          "id": null,
+          "selected": false,
+          "status": "catalogued",
+          "reason": "M17.3 未选入互动；原稿 p.70，保留原稿页。"
+        },
+        {
+          "label": "例 2",
+          "title": "甲乙效率提高/降低与工期",
+          "id": null,
+          "selected": false,
+          "status": "catalogued",
+          "reason": "M17.3 未选入互动；原稿 p.70，保留原稿页。"
+        },
+        {
+          "label": "例 3",
+          "title": "高铁 1500 km 两段速度",
+          "id": null,
+          "selected": false,
+          "status": "catalogued",
+          "reason": "M17.3 未选入互动；原稿 p.70，保留原稿页。"
+        }
+      ]
+    },
+    {
+      "printedPage": 71,
+      "chapter": 7,
+      "exampleCount": 1,
+      "examples": [
+        {
+          "label": "例 1",
+          "title": "音乐系/美术系男女生比例",
+          "id": null,
+          "selected": false,
+          "status": "catalogued",
+          "reason": "M17.3 未选入互动；原稿 p.71，保留原稿页。"
+        }
+      ]
+    },
+    {
+      "printedPage": 72,
+      "chapter": 8,
+      "exampleCount": 1,
+      "examples": [
+        {
+          "label": "例 1",
+          "title": "最不利：6 种颜色拿 2 个同色",
+          "id": "shuliang-p072-q01",
+          "selected": true,
+          "status": "verified"
+        }
+      ]
+    },
+    {
+      "printedPage": 73,
+      "chapter": 8,
+      "exampleCount": 4,
+      "examples": [
+        {
+          "label": "例 1",
+          "title": "最不利：6 个同色，注意容量不足",
+          "id": "shuliang-p073-q01",
+          "selected": true,
+          "status": "verified"
+        },
+        {
+          "label": "例 2",
+          "title": "男生分 4 组，至少一组 >2 人",
+          "id": null,
+          "selected": false,
+          "status": "catalogued",
+          "reason": "M17.3 未选入互动；原稿 p.73，保留原稿页。"
+        },
+        {
+          "label": "例 3",
+          "title": "身高 148–170，5 人同高",
+          "id": null,
+          "selected": false,
+          "status": "catalogued",
+          "reason": "M17.3 未选入互动；原稿 p.73，保留原稿页。"
+        },
+        {
+          "label": "例 4",
+          "title": "逆向抽屉：保证有一家至少 201 箱",
+          "id": "shuliang-p073-q04",
+          "selected": true,
+          "status": "verified"
+        }
+      ]
+    },
+    {
+      "printedPage": 74,
+      "chapter": 8,
+      "exampleCount": 4,
+      "examples": [
+        {
+          "label": "例 1",
+          "title": "29 份文件，至少一人 ≥4 份",
+          "id": null,
+          "selected": false,
+          "status": "catalogued",
+          "reason": "M17.3 未选入互动；原稿 p.74，保留原稿页。"
+        },
+        {
+          "label": "例 2",
+          "title": "1–20 号码，差为 13 的倍数",
+          "id": null,
+          "selected": false,
+          "status": "catalogued",
+          "reason": "M17.3 未选入互动；原稿 p.74，保留原稿页。"
+        },
+        {
+          "label": "例 3",
+          "title": "5 人平均 29 岁，最大年龄",
+          "id": null,
+          "selected": false,
+          "status": "catalogued",
+          "reason": "M17.3 未选入互动；原稿 p.74，保留原稿页。"
+        },
+        {
+          "label": "例 4",
+          "title": "5 人共 91 分，最低分最低",
+          "id": null,
+          "selected": false,
+          "status": "catalogued",
+          "reason": "M17.3 未选入互动；跨 pp.74–75，保留原稿页。"
+        }
+      ]
+    },
+    {
+      "printedPage": 75,
+      "chapter": 8,
+      "exampleCount": 3,
+      "examples": [
+        {
+          "label": "例 1",
+          "title": "构造数列：蛋糕最少分几块",
+          "id": "shuliang-p075-q01",
+          "selected": true,
+          "status": "verified"
+        },
+        {
+          "label": "例 2",
+          "title": "400 个玩具，相同个数人数",
+          "id": null,
+          "selected": false,
+          "status": "catalogued",
+          "reason": "M17.3 未选入互动；原稿 p.75，保留原稿页。"
+        },
+        {
+          "label": "例 3",
+          "title": "20 人考试，第 10 名最低",
+          "id": null,
+          "selected": false,
+          "status": "catalogued",
+          "reason": "M17.3 未选入互动；原稿 p.75，保留原稿页。"
+        }
+      ]
+    },
+    {
+      "printedPage": 76,
+      "chapter": 8,
+      "exampleCount": 3,
+      "examples": [
+        {
+          "label": "例 1",
+          "title": "构造数列：70～75 分最多几人",
+          "id": "shuliang-p076-q01",
+          "selected": true,
+          "status": "verified"
+        },
+        {
+          "label": "例 2",
+          "title": "构造数列：75 人分 3 队",
+          "id": "shuliang-p076-q02",
+          "selected": true,
+          "status": "verified"
+        },
+        {
+          "label": "例 3",
+          "title": "96 名志愿者，D 班最多",
+          "id": null,
+          "selected": false,
+          "status": "catalogued",
+          "reason": "M17.3 未选入互动；跨 pp.76–77，保留原稿页。"
+        }
+      ]
+    },
+    {
+      "printedPage": 77,
+      "chapter": 8,
+      "exampleCount": 3,
+      "examples": [
+        {
+          "label": "例 1",
+          "title": "54 人唱歌/跳舞都不喜欢 7 人",
+          "id": null,
+          "selected": false,
+          "status": "catalogued",
+          "reason": "M17.3 未选入互动；原稿 p.77，保留原稿页。"
+        },
+        {
+          "label": "例 2",
+          "title": "46 人两题，只对第二题",
+          "id": null,
+          "selected": false,
+          "status": "catalogued",
+          "reason": "M17.3 未选入互动；原稿 p.77，保留原稿页。"
+        },
+        {
+          "label": "例 3",
+          "title": "物理/化学及格率与人数",
+          "id": null,
+          "selected": false,
+          "status": "catalogued",
+          "reason": "M17.3 未选入互动；跨 pp.77–78，保留原稿页。"
+        }
+      ]
+    },
+    {
+      "printedPage": 78,
+      "chapter": 8,
+      "exampleCount": 2,
+      "examples": [
+        {
+          "label": "例 1",
+          "title": "两门兴趣课程，最少多少人",
+          "id": null,
+          "selected": false,
+          "status": "catalogued",
+          "reason": "M17.3 未选入互动；原稿 p.78，保留原稿页。"
+        },
+        {
+          "label": "例 2",
+          "title": "语文 51、数学 48，只语文最多",
+          "id": null,
+          "selected": false,
+          "status": "catalogued",
+          "reason": "M17.3 未选入互动；跨 pp.78–79，保留原稿页。"
+        }
+      ]
+    },
+    {
+      "printedPage": 79,
+      "chapter": 8,
+      "exampleCount": 1,
+      "examples": [
+        {
+          "label": "例 1",
+          "title": "48 名游客，三景点门票",
+          "id": null,
+          "selected": false,
+          "status": "catalogued",
+          "reason": "M17.3 未选入互动；原稿 p.79，保留原稿页。"
+        }
+      ]
+    },
+    {
+      "printedPage": 80,
+      "chapter": 8,
+      "exampleCount": 5,
+      "examples": [
+        {
+          "label": "例 1",
+          "title": "三集合容斥：至少会一种 + 都不会",
+          "id": "shuliang-p080-q01",
+          "selected": true,
+          "status": "verified"
+        },
+        {
+          "label": "例 2",
+          "title": "90% 回收率，问卷发放量",
+          "id": null,
+          "selected": false,
+          "status": "catalogued",
+          "reason": "M17.3 未选入互动；原稿 p.80，保留原稿页。"
+        },
+        {
+          "label": "例 3",
+          "title": "50 人选修甲乙丙，均未选",
+          "id": null,
+          "selected": false,
+          "status": "catalogued",
+          "reason": "M17.3 未选入互动；原稿 p.80，保留原稿页。"
+        },
+        {
+          "label": "例 4",
+          "title": "26 人不能胜任 A/B/C",
+          "id": null,
+          "selected": false,
+          "status": "catalogued",
+          "reason": "M17.3 未选入互动；原稿 p.80，保留原稿页。"
+        },
+        {
+          "label": "例 5",
+          "title": "72 人参加 A/B/C 项目",
+          "id": null,
+          "selected": false,
+          "status": "catalogued",
+          "reason": "M17.3 未选入互动；跨 pp.80–81，保留原稿页。"
+        }
+      ]
+    },
+    {
+      "printedPage": 81,
+      "chapter": 8,
+      "exampleCount": 2,
+      "examples": [
+        {
+          "label": "例 1",
+          "title": "三个教育基地，x 与 y 关系",
+          "id": null,
+          "selected": false,
+          "status": "catalogued",
+          "reason": "M17.3 未选入互动；原稿 p.81，保留原稿页。"
+        },
+        {
+          "label": "例 3",
+          "title": "三集合：没有甲 = 有乙",
+          "id": "shuliang-p081-q03",
+          "selected": true,
+          "status": "verified"
+        }
+      ]
+    },
+    {
+      "printedPage": 82,
+      "chapter": 8,
+      "exampleCount": 5,
+      "examples": [
+        {
+          "label": "例 1",
+          "title": "三集合反向：100 本杂志至少几人同借",
+          "id": "shuliang-p082-q01",
+          "selected": true,
+          "status": "verified"
+        },
+        {
+          "label": "例 2",
+          "title": "45 人四题全对至少几人",
+          "id": null,
+          "selected": false,
+          "status": "catalogued",
+          "reason": "M17.3 未选入互动；原稿 p.82，保留原稿页。"
+        },
+        {
+          "label": "例 3",
+          "title": "100 人运动会，至少参加两项",
+          "id": null,
+          "selected": false,
+          "status": "catalogued",
+          "reason": "M17.3 未选入互动；原稿 p.82，保留原稿页。"
+        },
+        {
+          "label": "例 4",
+          "title": "50 人报名 100/200/400 米",
+          "id": null,
+          "selected": false,
+          "status": "catalogued",
+          "reason": "M17.3 未选入互动；原稿 p.82，保留原稿页。"
+        },
+        {
+          "label": "例 5",
+          "title": "五指标合格率：先铺满一、二层",
+          "id": "shuliang-p082-q05",
+          "selected": true,
+          "status": "verified"
+        }
+      ]
+    },
+    {
+      "printedPage": 83,
+      "chapter": 8,
+      "exampleCount": 2,
+      "examples": [
+        {
+          "label": "例 1",
+          "title": "球衣九折，原销量至少",
+          "id": null,
+          "selected": false,
+          "status": "catalogued",
+          "reason": "M17.3 未选入互动；原稿 p.83，保留原稿页。"
+        },
+        {
+          "label": "例 2",
+          "title": "三个特困生读本平方和",
+          "id": null,
+          "selected": false,
+          "status": "catalogued",
+          "reason": "M17.3 未选入互动；原稿 p.83，保留原稿页。"
+        }
+      ]
+    },
+    {
+      "printedPage": 84,
+      "chapter": 8,
+      "exampleCount": 3,
+      "examples": [
+        {
+          "label": "例 1",
+          "title": "正月初五/六/七人数",
+          "id": null,
+          "selected": false,
+          "status": "catalogued",
+          "reason": "M17.3 未选入互动；原稿 p.84，保留原稿页。"
+        },
+        {
+          "label": "例 2",
+          "title": "100 个家庭电话调查",
+          "id": null,
+          "selected": false,
+          "status": "catalogued",
+          "reason": "M17.3 未选入互动；原稿 p.84，保留原稿页。"
+        },
+        {
+          "label": "例 3",
+          "title": "统筹：15 张饼至少 15 分钟",
+          "id": "shuliang-p084-q03",
+          "selected": true,
+          "status": "verified"
+        }
+      ]
+    },
+    {
+      "printedPage": 85,
+      "chapter": 8,
+      "exampleCount": 0,
+      "examples": []
     }
   ],
   "questions": [
@@ -2905,6 +4048,1656 @@
       "optionNotes": {
         "C": "相遇用时²=甲超时×乙超时=8×18=144，t=12。",
         "B": "把 8+18 的一半当相遇时间。"
+      },
+      "status": "verified",
+      "selected": true,
+      "note": ""
+    },
+    {
+      "id": "shuliang-p041-q01",
+      "chapter": 5,
+      "printedPage": 41,
+      "sourcePages": [
+        41
+      ],
+      "sourceLabel": "例 1",
+      "tutorialBlockId": "shuliang-c5-p1-q01",
+      "title": "相向相遇：狗来回跑的总路程",
+      "stem": "甲乙两人从相距 10 千米的地方相向而行，甲每小时走 6 千米，乙每小时走 4 千米。甲出发时带着一只狗，狗每小时跑 10 千米，当狗碰到乙的时候就往回跑向甲，碰到甲的时候又折回跑向乙，如此反复。当甲乙两人相遇时，狗跑的路程是：",
+      "options": [
+        {
+          "key": "A",
+          "text": "10 千米"
+        },
+        {
+          "key": "B",
+          "text": "12 千米"
+        },
+        {
+          "key": "C",
+          "text": "15 千米"
+        },
+        {
+          "key": "D",
+          "text": "20 千米"
+        }
+      ],
+      "answer": "A",
+      "answerSource": "解析原文+复算",
+      "analysis": "破题点：狗一直在跑，速度不变，所以只要求出「狗跑了多久」——也就是甲乙从出发到相遇的时间。狗来回折返不改变总时间。\n列式：甲乙相向而行，相对速度 6+4=10 千米/小时，相距 10 千米，相遇时间 10÷10=1 小时；狗跑的路程 10×1=10 千米。\n易错点：不要一段一段算狗的路程；折返次数无限多，但总时间就是相遇时间。",
+      "optionNotes": {
+        "A": "相遇时间 10÷(6+4)=1 小时，狗跑 10×1=10 千米。",
+        "B": "把狗跑的时间当成甲走完全程的时间。",
+        "D": "把来回折返当成多跑了几趟。"
+      },
+      "status": "verified",
+      "selected": true,
+      "note": ""
+    },
+    {
+      "id": "shuliang-p041-q02",
+      "chapter": 5,
+      "printedPage": 41,
+      "sourcePages": [
+        41
+      ],
+      "sourceLabel": "例 2",
+      "tutorialBlockId": "shuliang-c5-p1-q02",
+      "title": "错车：相对速度与车厢节数",
+      "stem": "一列客运列车和一列货运列车分别以 72 千米/小时和 60 千米/小时的速度匀速相向而行。已知货运列车车头、车尾、单节车厢的长度均为 10 米，每节车厢装 50 吨含铁量为 60% 的铁矿石。若客运列车司机测得货运列车从他身边完全通过用时 12 秒，那么该货运列车装的铁矿石共含铁（ ）吨。",
+      "options": [
+        {
+          "key": "A",
+          "text": "1260"
+        },
+        {
+          "key": "B",
+          "text": "1320"
+        },
+        {
+          "key": "C",
+          "text": "2100"
+        },
+        {
+          "key": "D",
+          "text": "2200"
+        }
+      ],
+      "answer": "A",
+      "answerSource": "解析原文+复算",
+      "analysis": "破题点：司机与客运列车相对静止，货运列车「完全通过」的相对路程就是货运列车全长；相向而行，相对速度是两车速度之和。\n列式：72 km/h=20 m/s，60 km/h=50/3 m/s，相对速度 20+50/3=110/3 m/s；12 秒通过 110/3×12=440 米；每节 10 米，共 44 节，车头车尾各 1 节不装矿，装矿 42 节；42×50×60%=1260 吨。\n易错点：单位要先统一成米/秒；车头、车尾不是装矿车厢，不能用 44 节直接乘。",
+      "optionNotes": {
+        "A": "72 km/h=20 m/s，60 km/h=50/3 m/s；相对 110/3 m/s，12 秒通过 440 米，44 节，42 节装矿。",
+        "C": "把 44 节全按装矿车厢算。"
+      },
+      "status": "verified",
+      "selected": true,
+      "note": ""
+    },
+    {
+      "id": "shuliang-p041-q03",
+      "chapter": 5,
+      "printedPage": 41,
+      "sourcePages": [
+        41,
+        42
+      ],
+      "sourceLabel": "例 3",
+      "tutorialBlockId": "shuliang-c5-p1-q03",
+      "title": "追及：先走 90 分钟，再追 1.5 小时",
+      "stem": "甲以每小时 6 千米的速度步行从 A 地前往 B 地，在甲出发 90 分钟时，乙发现甲落下了重要物品，立即骑自行车以每小时 12 千米的速度追甲，终于在上午 11 点追上了甲。问甲出发时间是上午几点：",
+      "options": [
+        {
+          "key": "A",
+          "text": "7"
+        },
+        {
+          "key": "B",
+          "text": "8"
+        },
+        {
+          "key": "C",
+          "text": "9"
+        },
+        {
+          "key": "D",
+          "text": "10"
+        }
+      ],
+      "answer": "B",
+      "answerSource": "解析原文+复算",
+      "analysis": "破题点：追及问题，先算甲先出发形成的「初始距离」，再用速度差求追及时间。\n列式：90 分钟=1.5 小时，甲领先 6×1.5=9 千米；乙追甲的速度差 12−6=6 千米/小时，追及时间 9÷6=1.5 小时；11:00 往前 1.5 小时是 9:30 开始追，甲比乙早出发 1.5 小时，所以甲 8:00 出发。\n易错点：11 点是「追上」的时刻，不是乙出发的时刻；要把追及时间和甲先走的时间分开减。",
+      "optionNotes": {
+        "B": "甲先走 1.5 小时，领先 9 千米；速度差 6，追 1.5 小时；11 点往前 1.5 小时是 9:30 开始追，再往前 1.5 小时是 8:00。",
+        "C": "把 9:30 开始追当成甲出发时间。"
+      },
+      "status": "verified",
+      "selected": true,
+      "note": ""
+    },
+    {
+      "id": "shuliang-p042-q03",
+      "chapter": 5,
+      "printedPage": 42,
+      "sourcePages": [
+        42,
+        43
+      ],
+      "sourceLabel": "例 3",
+      "tutorialBlockId": "shuliang-c5-p2-q01",
+      "title": "三车间距相等：相对速度比",
+      "stem": "有客、货、轿三车在同一道路上同向匀速行驶，在某时刻，货车在中，客车在前，轿车在后，且三车间距相等。一分钟后，轿车追上了货车；又过了 1/2 分钟，轿车追上了客车。问再过多少分钟，货车可以追上客车？",
+      "options": [
+        {
+          "key": "A",
+          "text": "1/2"
+        },
+        {
+          "key": "B",
+          "text": "1"
+        },
+        {
+          "key": "C",
+          "text": "3/2"
+        },
+        {
+          "key": "D",
+          "text": "3"
+        }
+      ],
+      "answer": "C",
+      "answerSource": "解析原文+复算",
+      "analysis": "破题点：三车间距相等，所以轿车到客车的距离是轿车到货车的 2 倍；两次追及时间已知，可反推相对速度比。\n列式：轿车追货车用 1 分钟，轿车追客车用 1.5 分钟，距离比 2:1，速度比 2/1.5=4:3；设轿车—货车相对速度 3，则轿车—客车 4，货车—客车 1。货车追客车间距与轿车—货车相同，需 3 分钟；已过 1+0.5=1.5 分钟，还需 1.5 分钟。\n易错点：问的是「再过」多少分钟，要减掉已经过的 1.5 分钟。",
+      "optionNotes": {
+        "C": "设轿车追货车相对速度 3，则追客车为 4，货车追客车为 1；货车追客车需 3 分钟，已过 1.5 分钟，还需 1.5 分钟。",
+        "A": "把「再过」当成总时间。"
+      },
+      "status": "verified",
+      "selected": true,
+      "note": ""
+    },
+    {
+      "id": "shuliang-p044-q01",
+      "chapter": 5,
+      "printedPage": 44,
+      "sourcePages": [
+        44
+      ],
+      "sourceLabel": "例 1",
+      "tutorialBlockId": "shuliang-c5-p2-q02",
+      "title": "环形同向：相邻两次相遇间隔固定",
+      "stem": "甲、乙两人同时沿环形跑道同向匀速散步，5 分钟后他们第一次相遇，20 分钟后第二次相遇，问他们多少分钟后第三次相遇？",
+      "options": [
+        {
+          "key": "A",
+          "text": "45"
+        },
+        {
+          "key": "B",
+          "text": "40"
+        },
+        {
+          "key": "C",
+          "text": "35"
+        },
+        {
+          "key": "D",
+          "text": "30"
+        }
+      ],
+      "answer": "C",
+      "answerSource": "解析原文+复算",
+      "analysis": "破题点：环形同向追及，每追上一圈用时相同；第一次相遇后，相邻两次相遇的时间间隔固定。\n列式：第一次 5 分钟，第二次 20 分钟，间隔 20−5=15 分钟；第三次在第二次后 15 分钟，即 20+15=35 分钟。\n易错点：20 分钟是第二次相遇的时刻，不是间隔；第三次要用 20+15，不是 20+20。",
+      "optionNotes": {
+        "C": "第一次 5 分钟，第二次 20 分钟，间隔 15 分钟；第三次 20+15=35 分钟。",
+        "B": "把 20 分钟当成每次相遇的间隔。"
+      },
+      "status": "verified",
+      "selected": true,
+      "note": ""
+    },
+    {
+      "id": "shuliang-p044-q02",
+      "chapter": 5,
+      "printedPage": 44,
+      "sourcePages": [
+        44
+      ],
+      "sourceLabel": "例 2",
+      "tutorialBlockId": "shuliang-c5-p2-q03",
+      "title": "不同起点相向：先合走半圈",
+      "stem": "小贾和小李在某 400 米圆形冰场滑冰，小贾从 A 点出发顺时针以 6 米/秒的速度滑行，小李从 A 点对应直径的另一端点 B 出发逆时针以 4 米/秒的速度滑行。问 10 分钟内他们会相遇几次？",
+      "options": [
+        {
+          "key": "A",
+          "text": "15"
+        },
+        {
+          "key": "B",
+          "text": "16"
+        },
+        {
+          "key": "C",
+          "text": "17"
+        },
+        {
+          "key": "D",
+          "text": "14"
+        }
+      ],
+      "answer": "A",
+      "answerSource": "解析原文+复算",
+      "analysis": "破题点：不同起点、相向而行；第一次相遇只需合走半圈，之后每次相遇合走一整圈。\n列式：相对速度 6+4=10 米/秒；首次合走 200 米，用 20 秒；余下 600−20=580 秒，每 400÷10=40 秒相遇一次，可再遇 580÷40=14.5 次，取 14 次；共 1+14=15 次。\n易错点：不同起点要先扣掉半圈；相遇次数取整数，不能四舍五入。",
+      "optionNotes": {
+        "A": "首次相距半圈 200 米，相对速度 10，用 20 秒；之后每圈 400 米需 40 秒；600 秒内 1+(600−20)÷40=15.5，取 15 次。",
+        "B": "把 600÷40=15 后忘了加首次相遇。"
+      },
+      "status": "verified",
+      "selected": true,
+      "note": ""
+    },
+    {
+      "id": "shuliang-p045-q01",
+      "chapter": 5,
+      "printedPage": 45,
+      "sourcePages": [
+        45
+      ],
+      "sourceLabel": "例 1",
+      "tutorialBlockId": "shuliang-c5-p3-q01",
+      "title": "两端折返：第二次相遇合走 3 个全程",
+      "stem": "货车 A 由甲城开往乙城，货车 B 由乙城开往甲城，它们同时出发并以各自恒定的速度行驶，在途中第一次相遇时，它们离甲城为 35 千米。相遇后两车继续以原来的速度行驶至目的城市后立即折返，途中再一次相遇，这时它们离乙城为 25 千米。则甲乙两城相距多少千米：",
+      "options": [
+        {
+          "key": "A",
+          "text": "80"
+        },
+        {
+          "key": "B",
+          "text": "85"
+        },
+        {
+          "key": "C",
+          "text": "90"
+        },
+        {
+          "key": "D",
+          "text": "95"
+        }
+      ],
+      "answer": "A",
+      "answerSource": "解析原文+复算",
+      "analysis": "破题点：两端出发、到达后折返，第一次相遇两人合走 1 个全程，第二次相遇合走 3 个全程；速度不变，路程与时间成正比。\n列式：第一次相遇 A 走 35 千米；到第二次相遇，A 共走 35×3=105 千米；此时 A 已到乙城后返回 25 千米，所以全程=105−25=80 千米。\n易错点：第二次相遇不是合走 2 个全程；A 走的路程要减去返回的 25 千米。",
+      "optionNotes": {
+        "A": "第一次相遇 A 走 35；第二次相遇两人合计走 3 个全程，A 走 35×3=105；105−25=80。",
+        "C": "把第二次相遇当成合计走 2 个全程。"
+      },
+      "status": "verified",
+      "selected": true,
+      "note": ""
+    },
+    {
+      "id": "shuliang-p045-q02",
+      "chapter": 5,
+      "printedPage": 45,
+      "sourcePages": [
+        45
+      ],
+      "sourceLabel": "例 2",
+      "tutorialBlockId": "shuliang-c5-p3-q02",
+      "title": "绿道往返：第 7 次相遇的位置",
+      "stem": "小王和小李沿着绿道往返运动，绿道总长度为 3 公里。小王每小时走 2 公里；小李每小时跑 4 公里。如果两人同时从绿道的一端出发，则当两人第 7 次相遇时，距离出发点（ ）公里。",
+      "options": [
+        {
+          "key": "A",
+          "text": "0"
+        },
+        {
+          "key": "B",
+          "text": "1"
+        },
+        {
+          "key": "C",
+          "text": "1.5"
+        },
+        {
+          "key": "D",
+          "text": "2"
+        }
+      ],
+      "answer": "D",
+      "answerSource": "解析原文+复算",
+      "analysis": "破题点：两端往返相遇，每次相遇两人合走 2 个全程；先求每次相遇用时，再算第 7 次时小王的位置。\n列式：相对速度 2+4=6 公里/小时，每次相遇合走 2×3=6 公里，用 1 小时；第 7 次相遇在出发后 7 小时，小王走 2×7=14 公里；14=4×3+2，即 4 个来回后又走 2 公里，距离出发点 2 公里。\n易错点：往返运动中「相遇」包括迎面相遇，每次合走 2 个全程；不要按同向追及算。",
+      "optionNotes": {
+        "D": "相对速度 6，每次相遇合走 2 个全程 6 公里，用 1 小时；7 次共 7 小时，小王走 14 公里=4 个来回+2 公里。",
+        "B": "把第 7 次当成走了 6 个来回。"
+      },
+      "status": "verified",
+      "selected": true,
+      "note": ""
+    },
+    {
+      "id": "shuliang-p046-q02",
+      "chapter": 5,
+      "printedPage": 46,
+      "sourcePages": [
+        46
+      ],
+      "sourceLabel": "例 2",
+      "tutorialBlockId": "shuliang-c5-p3-q03",
+      "title": "三人追及：以乙为参照系",
+      "stem": "甲、乙、丙从长 360 米的圆形跑道上的不同点同时出发，沿顺时针方向匀速跑步。3 分钟后甲追上乙，又过 1 分 30 秒后丙也追上乙，又过 3 分 30 秒后丙追上甲，又过 5 分 30 秒后丙第二次追上乙。问出发时甲在乙身后多少米？",
+      "options": [
+        {
+          "key": "A",
+          "text": "48"
+        },
+        {
+          "key": "B",
+          "text": "84"
+        },
+        {
+          "key": "C",
+          "text": "108"
+        },
+        {
+          "key": "D",
+          "text": "144"
+        }
+      ],
+      "answer": "B",
+      "answerSource": "解析原文+复算",
+      "analysis": "破题点：三人同向，追及距离都等于出发时的间距；丙两次追上乙的间隔正好是丙套乙一圈的时间。\n列式：丙第一次追上乙在 4.5 分钟，第二次在 13.5 分钟，间隔 9 分钟，所以丙—乙相对速度 360÷9=40 米/分；乙丙初始距离 40×4.5=180 米。设甲乙间距 L，则甲—乙相对速度 L/3；丙—甲初始距离 180−L，丙 8 分钟追上甲，8(40−L/3)=180−L，解得 L=84 米。\n易错点：三个「追上」的起始时刻不同，要把「又过」累加成绝对时刻；丙追乙两次之间正好套一圈。",
+      "optionNotes": {
+        "B": "丙两次追上乙间隔 9 分钟，丙—乙相对速度 40 米/分；乙丙初始距离 180 米；由丙追甲 8 分钟得甲乙间距 84。",
+        "A": "把 3 分钟当成甲丙间距。"
+      },
+      "status": "verified",
+      "selected": true,
+      "note": ""
+    },
+    {
+      "id": "shuliang-p047-q01",
+      "chapter": 5,
+      "printedPage": 47,
+      "sourcePages": [
+        47
+      ],
+      "sourceLabel": "例 1",
+      "tutorialBlockId": "shuliang-c5-p4-q01",
+      "title": "顺水逆水：先求船速再求时间",
+      "stem": "甲驾驶一艘小船在河中匀速行驶，已知顺水行驶 120 千米，用时 6 小时；在同样的水流速度下，逆水行驶 80 千米用时 8 小时。则甲驾驶这艘小船在静止水面上行驶 150 千米需要（ ）小时。",
+      "options": [
+        {
+          "key": "A",
+          "text": "10"
+        },
+        {
+          "key": "B",
+          "text": "9"
+        },
+        {
+          "key": "C",
+          "text": "8"
+        },
+        {
+          "key": "D",
+          "text": "12"
+        }
+      ],
+      "answer": "A",
+      "answerSource": "解析原文+复算",
+      "analysis": "破题点：顺水速度=船速+水速，逆水速度=船速−水速；先求两个实际速度，再取平均得船速。\n列式：顺水 120÷6=20 千米/小时，逆水 80÷8=10 千米/小时；船速=(20+10)÷2=15 千米/小时；150÷15=10 小时。\n易错点：船速是顺、逆水的算术平均，水速是差的一半；不要直接把 20 或 10 当船速。",
+      "optionNotes": {
+        "A": "顺水 20，逆水 10，船速 (20+10)/2=15；150÷15=10。",
+        "C": "把逆水速度当船速。"
+      },
+      "status": "verified",
+      "selected": true,
+      "note": ""
+    },
+    {
+      "id": "shuliang-p049-q01",
+      "chapter": 5,
+      "printedPage": 49,
+      "sourcePages": [
+        49
+      ],
+      "sourceLabel": "例 1",
+      "tutorialBlockId": "shuliang-c5-p4-q02",
+      "title": "工具包落水：以水为参照系",
+      "stem": "一艘维修快艇沿着河流逆流而上执行维修任务，快艇航行到途中某处时工具包掉进了河里，10 分钟后，驾驶员到达目的地时发现工具包丢失后立即返回追寻，已知水的流速为每秒 1 米，如果工具包会浮在水面上漂流，那么驾驶员将在距离丢失处（ ）米的地方找回工具包。",
+      "options": [
+        {
+          "key": "A",
+          "text": "640"
+        },
+        {
+          "key": "B",
+          "text": "900"
+        },
+        {
+          "key": "C",
+          "text": "1080"
+        },
+        {
+          "key": "D",
+          "text": "1200"
+        }
+      ],
+      "answer": "D",
+      "answerSource": "解析原文+复算",
+      "analysis": "破题点：以河水为参照系，工具包相对水静止，快艇相对水的速度不变；离开多久，回来追上也多久。\n列式：快艇离开工具包 10 分钟，返回追上也要 10 分钟，工具包共漂流 20 分钟；20×60×1=1200 米。\n易错点：不要用地面参照系分别算快艇和工具包的路程；以水为参照最快。",
+      "optionNotes": {
+        "D": "以水为参照，工具包静止；快艇离开 10 分钟，回来也要 10 分钟，共漂 20 分钟；20×60×1=1200。",
+        "C": "只算离开的 10 分钟。"
+      },
+      "status": "verified",
+      "selected": true,
+      "note": ""
+    },
+    {
+      "id": "shuliang-p050-q01",
+      "chapter": 6,
+      "printedPage": 50,
+      "sourcePages": [
+        50
+      ],
+      "sourceLabel": "例 1",
+      "tutorialBlockId": "shuliang-c6-p1-q01",
+      "title": "火车过隧道与桥梁：车长+桥长",
+      "stem": "一列火车经过两个隧道和一座桥梁，第一个隧道长 600 米，火车通过用时 18 秒；第二个隧道长 480 米，火车通过用时 15 秒；桥梁长 800 米，火车通过时速度为原来的一半，则火车通过桥梁所需的时间为？",
+      "options": [
+        {
+          "key": "A",
+          "text": "20 秒"
+        },
+        {
+          "key": "B",
+          "text": "25 秒"
+        },
+        {
+          "key": "C",
+          "text": "40 秒"
+        },
+        {
+          "key": "D",
+          "text": "46 秒"
+        }
+      ],
+      "answer": "D",
+      "answerSource": "解析原文+复算",
+      "analysis": "破题点：火车「通过」隧道/桥梁的路程=车长+隧道（桥）长；两次通过可联立求车速与车长。\n列式：设车长 x、速度 v，600+x=18v，480+x=15v，相减得 120=3v，v=40 米/秒，x=120 米；过桥速度减半为 20 米/秒，路程 800+120=920 米，时间 920÷20=46 秒。\n易错点：通过的路程必须加车长；速度减半后不能用原来的 40。",
+      "optionNotes": {
+        "D": "600+L=18v，480+L=15v，得 v=40、L=120；半速 20，(800+120)÷20=46。",
+        "C": "漏掉车长，直接用 800÷20。"
+      },
+      "status": "verified",
+      "selected": true,
+      "note": ""
+    },
+    {
+      "id": "shuliang-p050-q02",
+      "chapter": 6,
+      "printedPage": 50,
+      "sourcePages": [
+        50
+      ],
+      "sourceLabel": "例 2",
+      "tutorialBlockId": "shuliang-c6-p1-q02",
+      "title": "变速过桥：路程比 8:15",
+      "stem": "一列火车，如果速度降低 20%，经过 2100 米的大桥，用时 100 秒；如果速度提高 25%，通过一条 4200 米的隧道，用时 120 秒。问这列火车的长度是多少？",
+      "options": [
+        {
+          "key": "A",
+          "text": "200 米"
+        },
+        {
+          "key": "B",
+          "text": "300 米"
+        },
+        {
+          "key": "C",
+          "text": "400 米"
+        },
+        {
+          "key": "D",
+          "text": "500 米"
+        }
+      ],
+      "answer": "B",
+      "answerSource": "解析原文+复算",
+      "analysis": "破题点：两次速度分别是原速的 0.8 和 1.25 倍，化成整数比 16:25；时间已知，可求两次通过的路程比。\n列式：速度比 0.8:1.25=16:25，时间比 100:120=5:6，路程比 16×5:25×6=80:150=8:15；两次路程差 7 份=4200−2100=2100 米，1 份 300 米；8 份=2400 米=2100+车长，车长 300 米。\n易错点：速度降低/提高的基数都是原速；路程比要同时乘速度比和时间比。",
+      "optionNotes": {
+        "B": "速度比 16:25，时间比 5:6，路程比 8:15；差 7 份=2100，1 份 300；8 份 2400，减桥长 2100 得 300。",
+        "C": "把 4200−2100 直接当车长。"
+      },
+      "status": "verified",
+      "selected": true,
+      "note": ""
+    },
+    {
+      "id": "shuliang-p051-q01",
+      "chapter": 6,
+      "printedPage": 51,
+      "sourcePages": [
+        51
+      ],
+      "sourceLabel": "例 1",
+      "tutorialBlockId": "shuliang-c6-p1-q03",
+      "title": "等路程平均速度：30 与 60 的调和平均",
+      "stem": "小明开车去姐姐家的速度为 30 公里/时，开车回家的速度为 60 公里/时，则小明开车往返的平均速度是（ ）公里/时。",
+      "options": [
+        {
+          "key": "A",
+          "text": "50"
+        },
+        {
+          "key": "B",
+          "text": "45"
+        },
+        {
+          "key": "C",
+          "text": "30"
+        },
+        {
+          "key": "D",
+          "text": "40"
+        }
+      ],
+      "answer": "D",
+      "answerSource": "解析原文+复算",
+      "analysis": "破题点：往返路程相同，平均速度不是速度的算术平均，而是总路程÷总时间，即调和平均。\n列式：设单程 L，总时间 L/30+L/60=L/20，平均速度 2L÷(L/20)=40 公里/时；或用 2×30×60/(30+60)=40。\n易错点：等路程平均速度一定小于算术平均 45；只有两段路程相等才能用这个公式。",
+      "optionNotes": {
+        "D": "等路程平均速度=2×30×60/(30+60)=40。",
+        "B": "45 是算术平均，不是平均速度。"
+      },
+      "status": "verified",
+      "selected": true,
+      "note": ""
+    },
+    {
+      "id": "shuliang-p052-q01",
+      "chapter": 6,
+      "printedPage": 52,
+      "sourcePages": [
+        52
+      ],
+      "sourceLabel": "例 1",
+      "tutorialBlockId": "shuliang-c6-p2-q01",
+      "title": "上下坡往返：总路程要除以 2",
+      "stem": "小明从家到学校去上学，先上坡后下坡。到学校后，小明发现没带物理课本，立刻回家拿书，往返共用 36 分钟，假设小明上坡速度为 80 米/分钟，下坡速度为 100 米/分钟，小明家到学校有多远？",
+      "options": [
+        {
+          "key": "A",
+          "text": "2400 米"
+        },
+        {
+          "key": "B",
+          "text": "1720 米"
+        },
+        {
+          "key": "C",
+          "text": "1600 米"
+        },
+        {
+          "key": "D",
+          "text": "1200 米"
+        }
+      ],
+      "answer": "C",
+      "answerSource": "解析原文+复算",
+      "analysis": "破题点：去程的上坡是回程的下坡，往返合起来上坡总路程=下坡总路程，可用等路程平均速度。\n列式：平均速度 2×80×100/(80+100)=800/9 米/分钟；36 分钟总路程 800/9×36=3200 米；这是往返总路程，单程 1600 米。\n易错点：3200 米是往返总路程，问「家到学校」要除以 2。",
+      "optionNotes": {
+        "C": "往返上坡总路程=下坡总路程，平均速度 2×80×100/180=800/9；总路程 800/9×36=3200，单程 1600。",
+        "A": "把往返总路程 3200 当成单程。"
+      },
+      "status": "verified",
+      "selected": true,
+      "note": ""
+    },
+    {
+      "id": "shuliang-p052-q03",
+      "chapter": 6,
+      "printedPage": 52,
+      "sourcePages": [
+        52,
+        53
+      ],
+      "sourceLabel": "例 3",
+      "tutorialBlockId": "shuliang-c6-p2-q02",
+      "title": "上下坡等距：假设全平地的盈亏法",
+      "stem": "一条长 146 公里的山区公路分为上坡、平地和下坡三段，其中上下坡的距离相等。某越野车以上坡 20 km/h、平地 30 km/h、下坡 50 km/h 的速度行驶，跑完该条公路正好用时 5 小时，问该公路中的平地路程为多少公里？",
+      "options": [
+        {
+          "key": "A",
+          "text": "40"
+        },
+        {
+          "key": "B",
+          "text": "55"
+        },
+        {
+          "key": "C",
+          "text": "66"
+        },
+        {
+          "key": "D",
+          "text": "75"
+        }
+      ],
+      "answer": "C",
+      "answerSource": "解析原文+复算",
+      "analysis": "破题点：上下坡距离相等，先求上下坡的平均速度；全程时间已知，可用「假设全平地」的盈亏法求平地时间。\n列式：上下坡平均速度 2×20×50/(20+50)=200/7 km/h；若 5 小时全走平地，可走 150 公里，实际 146，少 4 公里；每把 1 小时平地换成上下坡少走 30−200/7=10/7 公里，所以上下坡共 4÷(10/7)=2.8 小时；平地 5−2.8=2.2 小时，平地路程 2.2×30=66 公里。\n易错点：上下坡平均速度不是 (20+50)/2=35；假设法要抓住「总时间 5 小时」不变。",
+      "optionNotes": {
+        "C": "上下坡平均 200/7；假设 5 小时全平地走 150，少 4；上下坡时间 4÷(30−200/7)=2.8，平地 2.2×30=66。",
+        "B": "把上下坡平均速度当成 30。"
+      },
+      "status": "verified",
+      "selected": true,
+      "note": ""
+    },
+    {
+      "id": "shuliang-p054-q01",
+      "chapter": 6,
+      "printedPage": 54,
+      "sourcePages": [
+        54
+      ],
+      "sourceLabel": "例 1",
+      "tutorialBlockId": "shuliang-c6-p2-q03",
+      "title": "匀加速到匀减速：最大速度是平均速度的 2 倍",
+      "stem": "一辆车从甲地行驶到乙地共 20 千米，用时 20 分钟，已知该车在匀加速到最大速度后开始匀减速，到乙地时速度恰好为 0，问该车行驶的最大速度是多少千米/小时？",
+      "options": [
+        {
+          "key": "A",
+          "text": "100"
+        },
+        {
+          "key": "B",
+          "text": "108"
+        },
+        {
+          "key": "C",
+          "text": "116"
+        },
+        {
+          "key": "D",
+          "text": "120"
+        }
+      ],
+      "answer": "D",
+      "answerSource": "解析原文+复算",
+      "analysis": "破题点：匀加速阶段平均速度=(0+v)/2，匀减速阶段也是 v/2，所以全程平均速度就是 v/2。\n列式：20 分钟=1/3 小时，全程平均速度 20÷(1/3)=60 千米/小时；v/2=60，v=120 千米/小时。\n易错点：最大速度是平均速度的 2 倍；时间要先化成小时。",
+      "optionNotes": {
+        "D": "匀加速、匀减速平均速度都是 v/2，全程平均 v/2；20 分钟=1/3 小时，20÷(1/3)=60，v=120。",
+        "A": "把平均速度当成最大速度。"
+      },
+      "status": "verified",
+      "selected": true,
+      "note": ""
+    },
+    {
+      "id": "shuliang-p055-q02",
+      "chapter": 6,
+      "printedPage": 55,
+      "sourcePages": [
+        55
+      ],
+      "sourceLabel": "例 2",
+      "tutorialBlockId": "shuliang-c6-p3-q01",
+      "title": "钟面夹角：11 点 40 分",
+      "stem": "上午 11 点 40 分，钟表的时针和分针的夹角为（ ）度。",
+      "options": [
+        {
+          "key": "A",
+          "text": "110"
+        },
+        {
+          "key": "B",
+          "text": "90"
+        },
+        {
+          "key": "C",
+          "text": "105"
+        },
+        {
+          "key": "D",
+          "text": "95"
+        }
+      ],
+      "answer": "A",
+      "answerSource": "解析原文+复算",
+      "analysis": "破题点：钟面追及问题；分针每分钟转 6°，时针每分钟转 0.5°，相对速度 5.5°/分钟。\n列式：11 点整，时针在 330°、分针在 0°；40 分钟后，时针 330+40×0.5=350°，分针 40×6=240°；夹角 350−240=110°。\n易错点：时针也在走，不能只算分针；夹角取小于 180° 的那个。",
+      "optionNotes": {
+        "A": "11 点整时针 330°、分针 0°；40 分钟后时针 350°、分针 240°；夹角 110°。",
+        "B": "把 11 点整的 30° 直接当答案。"
+      },
+      "status": "verified",
+      "selected": true,
+      "note": ""
+    },
+    {
+      "id": "shuliang-p055-q03",
+      "chapter": 6,
+      "printedPage": 55,
+      "sourcePages": [
+        55,
+        56
+      ],
+      "sourceLabel": "例 3",
+      "tutorialBlockId": "shuliang-c6-p3-q02",
+      "title": "下一次垂直：要追 180°",
+      "stem": "小强同学吃完中饭发现他家时钟的时针和分针刚好垂直，且时针刚过 12，分针刚过 3，问时针和分针再次垂直至少要过（ ）小时。",
+      "options": [
+        {
+          "key": "A",
+          "text": "3/11"
+        },
+        {
+          "key": "B",
+          "text": "6/11"
+        },
+        {
+          "key": "C",
+          "text": "2/3"
+        },
+        {
+          "key": "D",
+          "text": "3/4"
+        }
+      ],
+      "answer": "B",
+      "answerSource": "解析原文+复算",
+      "analysis": "破题点：时针刚过 12、分针刚过 3，分针领先时针约 90°；下一次垂直是分针领先 270°。\n列式：需要多追 270−90=180°；相对速度 5.5°/分钟，时间 180÷5.5=360/11 分钟=6/11 小时。\n易错点：垂直有两种状态（领先 90° 或 270°）；「再次」要取下一个状态。",
+      "optionNotes": {
+        "B": "分针领先 90°，下次垂直需领先 270°，多走 180°；180÷5.5=360/11 分钟=6/11 小时。",
+        "A": "把 180° 当成 90°。"
+      },
+      "status": "verified",
+      "selected": true,
+      "note": ""
+    },
+    {
+      "id": "shuliang-p057-q01",
+      "chapter": 6,
+      "printedPage": 57,
+      "sourcePages": [
+        57
+      ],
+      "sourceLabel": "例 1",
+      "tutorialBlockId": "shuliang-c6-p3-q03",
+      "title": "走走停停的环形追及：代入选项",
+      "stem": "夫妻二人绕周长 400 米的环形操场跑道健步走，从起点按逆时针方向同时出发，丈夫每分钟走 100 米，妻子每分钟走 80 米，两人都是每走 200 米停下休息 1 分钟，丈夫（ ）分钟后可追上妻子并在一起休息 1 分钟。",
+      "options": [
+        {
+          "key": "A",
+          "text": "39"
+        },
+        {
+          "key": "B",
+          "text": "40"
+        },
+        {
+          "key": "C",
+          "text": "41"
+        },
+        {
+          "key": "D",
+          "text": "42"
+        }
+      ],
+      "answer": "C",
+      "answerSource": "解析原文+复算",
+      "analysis": "破题点：两人走走停停，运动不均匀，适合代入选项；追上并「一起休息」要求套圈发生在两人都刚走完 200 米的休息点。\n列式：丈夫每 2 分钟走 200 米、休 1 分钟，周期 3 分钟；妻子每 2.5 分钟走 200 米、休 1 分钟，周期 3.5 分钟。40 分钟时丈夫走了 13 个 200 米再加 100 米=2700 米，妻子走了 11 个 200 米再加 120 米=2320 米，丈夫领先 380 米；第 41 分钟丈夫再走 100 米、妻子再走 80 米，丈夫多 20 米，正好达到 400 米套圈，且两人都进入休息。\n易错点：不能直接用 400÷(100−80)=20 分钟，因为两人休息时间不同；要按「同时休息」的节点验证。",
+      "optionNotes": {
+        "C": "丈夫 2 分钟 200 米、休 1 分钟；妻子 2.5 分钟 200 米、休 1 分钟。40 分钟时丈夫领先 380 米，再 1 分钟多走 20 米正好套圈 400 米。",
+        "B": "40 分钟时还差 20 米，没有完成套圈。"
+      },
+      "status": "verified",
+      "selected": true,
+      "note": ""
+    },
+    {
+      "id": "shuliang-p058-q01",
+      "chapter": 6,
+      "printedPage": 58,
+      "sourcePages": [
+        58
+      ],
+      "sourceLabel": "例 1",
+      "tutorialBlockId": "shuliang-c6-p4-q01",
+      "title": "发车间隔：相遇车数要 +1",
+      "stem": "甲、乙两站从上午 6 时开始每隔 8 分钟同时相向发出一辆公共汽车，速度相同，汽车单程运行需 45 分钟。有一名乘客坐 6 点 16 分从甲站开出的汽车，途中他能遇到几辆从乙站开往甲站的公共汽车？",
+      "options": [
+        {
+          "key": "A",
+          "text": "6"
+        },
+        {
+          "key": "B",
+          "text": "8"
+        },
+        {
+          "key": "C",
+          "text": "11"
+        },
+        {
+          "key": "D",
+          "text": "12"
+        }
+      ],
+      "answer": "B",
+      "answerSource": "解析原文+复算",
+      "analysis": "破题点：乘客到达乙站时，乙站已经发出的车都可能在路上遇到；关键是算出发车时间段内有几班。\n列式：6:16+45 分钟=7:01；乙站从 6:00 到 7:01 共 61 分钟，每 8 分钟一班，班次数 floor(61/8)+1=7+1=8。\n易错点：两端都算，所以要 +1；不要漏掉 6:00 首发。",
+      "optionNotes": {
+        "B": "到乙站 7:01；乙站 6:00 起每 8 分钟一班，floor(61/8)+1=8 辆。",
+        "A": "忘了加 6:00 首发那一班。"
+      },
+      "status": "verified",
+      "selected": true,
+      "note": ""
+    },
+    {
+      "id": "shuliang-p060-q01",
+      "chapter": 6,
+      "printedPage": 60,
+      "sourcePages": [
+        60
+      ],
+      "sourceLabel": "例 1",
+      "tutorialBlockId": "shuliang-c6-p4-q02",
+      "title": "一车两班：同时到达的折返点",
+      "stem": "甲、乙两班学生到离学校 24 千米的飞机场参观。但只有一辆汽车，一次只能乘坐一个班的学生，为了尽快到达飞机场，两个班商定，由甲班先坐车，乙班先步行，同时出发，甲班学生在途中某次下车后再步行去飞机场，汽车则从某地立即返回接在途中步行的乙班学生，如果两班学生步行的速度相同，汽车速度是他们步行速度的 7 倍，那么汽车在距飞机场多少千米处返回接乙班学生，才能使两班学生同时到达飞机场？",
+      "options": [
+        {
+          "key": "A",
+          "text": "1.5"
+        },
+        {
+          "key": "B",
+          "text": "2.4"
+        },
+        {
+          "key": "C",
+          "text": "3.6"
+        },
+        {
+          "key": "D",
+          "text": "4.8"
+        }
+      ],
+      "answer": "D",
+      "answerSource": "解析原文+复算",
+      "analysis": "破题点：两班同时到达，步行速度相同，所以两班步行路程相同；设甲下车后步行 x 千米，用速度比把汽车往返路程表示出来。\n列式：车速:步速=7:1；甲下车后，汽车回头接乙再前往机场，回头路程 3x、之后前行 4x；乙班也步行 x 千米。总路程 x+3x+x=5x=24，x=4.8 千米。\n易错点：汽车回头路程是 3x，不是 2x；总路程由「甲走 x + 车回头 3x + 乙走 x」组成。",
+      "optionNotes": {
+        "D": "车:人=7:1；甲下车后车回头 3x、再前行 4x；乙走 x；总路程 x+3x+x=5x=24，x=4.8。",
+        "C": "把汽车回头路程当成 2x。"
+      },
+      "status": "verified",
+      "selected": true,
+      "note": ""
+    },
+    {
+      "id": "shuliang-p062-q01",
+      "chapter": 7,
+      "printedPage": 62,
+      "sourcePages": [
+        62
+      ],
+      "sourceLabel": "例 1",
+      "tutorialBlockId": "shuliang-c7-p1-q01",
+      "title": "稀释杀虫剂：溶质不变，浓度与溶液成反比",
+      "stem": "某种杀虫剂每桶 5 公斤，浓度为 40%，使用时需将浓度稀释到 5%，每亩地喷洒 60 公斤。若某农户家有 4 亩地，则至少需要该杀虫剂：",
+      "options": [
+        {
+          "key": "A",
+          "text": "3 桶"
+        },
+        {
+          "key": "B",
+          "text": "4 桶"
+        },
+        {
+          "key": "C",
+          "text": "5 桶"
+        },
+        {
+          "key": "D",
+          "text": "6 桶"
+        }
+      ],
+      "answer": "D",
+      "answerSource": "解析原文+复算",
+      "analysis": "破题点：稀释过程中溶质不变，浓度与溶液质量成反比；先算一桶稀释后能配多少 5% 溶液。\n列式：一桶溶质 5×40%=2 公斤；稀释到 5% 后溶液质量 2÷5%=40 公斤；4 亩需 4×60=240 公斤；240÷40=6 桶。\n易错点：不能直接用 240÷5；要先按溶质守恒把一桶稀释成 40 公斤。",
+      "optionNotes": {
+        "D": "5kg×40%=2kg 溶质；5% 溶液 40kg；4 亩需 240kg；240÷40=6 桶。",
+        "C": "把每亩 60 公斤直接除以每桶 5 公斤，漏掉稀释。"
+      },
+      "status": "verified",
+      "selected": true,
+      "note": ""
+    },
+    {
+      "id": "shuliang-p062-q02",
+      "chapter": 7,
+      "printedPage": 62,
+      "sourcePages": [
+        62
+      ],
+      "sourceLabel": "例 2",
+      "tutorialBlockId": "shuliang-c7-p1-q02",
+      "title": "等量蒸发：10% → 12% → 15%",
+      "stem": "一种溶液，蒸发掉一定量的水后，溶液的浓度为 10%；再蒸发掉同样多的水后，溶液的浓度变为 12%；第三次蒸发掉同样多的水后，溶液的浓度将变为多少？",
+      "options": [
+        {
+          "key": "A",
+          "text": "14%"
+        },
+        {
+          "key": "B",
+          "text": "17%"
+        },
+        {
+          "key": "C",
+          "text": "16%"
+        },
+        {
+          "key": "D",
+          "text": "15%"
+        }
+      ],
+      "answer": "D",
+      "answerSource": "解析原文+复算",
+      "analysis": "破题点：每次蒸发水量相同、溶质不变；浓度与溶液质量成反比。\n列式：10% 与 12% 的浓度比 5:6，所以溶液质量比 6:5，即每次蒸发 1 份；第三次溶液由 5 份变 4 份，浓度比 4:5，浓度=12%×5/4=15%。\n易错点：浓度差不是等差数列；要用「溶液质量比」推下一次。",
+      "optionNotes": {
+        "D": "10%→12% 溶液比 6:5；再蒸发一份，5:4；12%×5/4=15%。",
+        "A": "把浓度差 2% 直接加到 12%。"
+      },
+      "status": "verified",
+      "selected": true,
+      "note": ""
+    },
+    {
+      "id": "shuliang-p063-q03",
+      "chapter": 7,
+      "printedPage": 63,
+      "sourcePages": [
+        63,
+        64
+      ],
+      "sourceLabel": "例 3",
+      "tutorialBlockId": "shuliang-c7-p1-q03",
+      "title": "水母盐渍：干物质不变",
+      "stem": "有一批新鲜水母重 100 公斤，含水量为 98%，后经过盐渍，该批水母的含水量变为 90%，求在盐渍过程中失去的水的重量是（ ）公斤。",
+      "options": [
+        {
+          "key": "A",
+          "text": "80"
+        },
+        {
+          "key": "B",
+          "text": "32"
+        },
+        {
+          "key": "C",
+          "text": "10"
+        },
+        {
+          "key": "D",
+          "text": "8"
+        }
+      ],
+      "answer": "A",
+      "answerSource": "解析原文+复算",
+      "analysis": "破题点：盐渍只失水，水母的「干物质」质量不变；把含水量换成干物质占比。\n列式：原干物质 100×(1−98%)=2 公斤；盐渍后干物质占 1−90%=10%，总质量 2÷10%=20 公斤；失去水 100−20=80 公斤。\n易错点：不变量是干物质 2 公斤，不是水；含水 90% 时干物质只占 10%。",
+      "optionNotes": {
+        "A": "干物质 2 公斤不变；盐渍后占 10%，总重 20 公斤；失去 80 公斤水。",
+        "B": "把 90% 当成失去的水的比例。"
+      },
+      "status": "verified",
+      "selected": true,
+      "note": ""
+    },
+    {
+      "id": "shuliang-p066-q02",
+      "chapter": 7,
+      "printedPage": 66,
+      "sourcePages": [
+        66
+      ],
+      "sourceLabel": "例 2",
+      "tutorialBlockId": "shuliang-c7-p2-q01",
+      "title": "蒸发后补 12% 溶液：先求溶液比",
+      "stem": "将一满容器浓度为 24% 的溶液放置太阳下暴晒一段时间，经过一段时间蒸发水分后溶液浓度变为 36% 且无沉淀。然后再用浓度为 12% 的溶液将容器加满。请问容器内溶液浓度变为多少？",
+      "options": [
+        {
+          "key": "A",
+          "text": "24%"
+        },
+        {
+          "key": "B",
+          "text": "28%"
+        },
+        {
+          "key": "C",
+          "text": "30%"
+        },
+        {
+          "key": "D",
+          "text": "32%"
+        }
+      ],
+      "answer": "B",
+      "answerSource": "解析原文+复算",
+      "analysis": "破题点：蒸发时溶质不变，浓度与溶液质量成反比；补满时加入的 12% 溶液体积等于蒸发掉的水。\n列式：24% 与 36% 的浓度比 2:3，溶液质量比 3:2，即 3 份变 2 份，蒸发 1 份；补 1 份 12% 后，混合浓度 (2×36%+1×12%)÷3=28%。\n易错点：补的是 1 份 12% 溶液，不是 1 份水；混合后总份数是 3。",
+      "optionNotes": {
+        "B": "24%→36% 溶液比 3:2，蒸发 1 份；补 1 份 12%，混合 (2×36+12)/3=28%。",
+        "C": "把补满当成补 2 份。"
+      },
+      "status": "verified",
+      "selected": true,
+      "note": ""
+    },
+    {
+      "id": "shuliang-p066-q03",
+      "chapter": 7,
+      "printedPage": 66,
+      "sourcePages": [
+        66,
+        67
+      ],
+      "sourceLabel": "例 3",
+      "tutorialBlockId": "shuliang-c7-p2-q02",
+      "title": "三液混合：总溶质与总质量",
+      "stem": "使用浓度为 60% 的硫酸溶液 50 克和浓度为 90% 的硫酸溶液若干克，配制浓度为 66% 的硫酸溶液 100 克，需要加水的质量是：",
+      "options": [
+        {
+          "key": "A",
+          "text": "10 克"
+        },
+        {
+          "key": "B",
+          "text": "12 克"
+        },
+        {
+          "key": "C",
+          "text": "15 克"
+        },
+        {
+          "key": "D",
+          "text": "18 克"
+        }
+      ],
+      "answer": "A",
+      "answerSource": "解析原文+复算",
+      "analysis": "破题点：三种液体混合，抓住「总溶质=66 克」和「总质量=100 克」两个等式。\n列式：100 克 66% 溶液含溶质 66 克；50 克 60% 含 30 克；设 90% 溶液 x 克，30+0.9x=66，x=40；水=100−50−40=10 克。\n易错点：90% 溶液的质量不是 50 克；加水质量要用总质量减去两种溶液。",
+      "optionNotes": {
+        "A": "溶质 66 克；50×60%=30，90% 需 40 克；水 100−50−40=10。",
+        "B": "把 90% 溶液算成 50 克。"
+      },
+      "status": "verified",
+      "selected": true,
+      "note": ""
+    },
+    {
+      "id": "shuliang-p067-q02",
+      "chapter": 7,
+      "printedPage": 67,
+      "sourcePages": [
+        67
+      ],
+      "sourceLabel": "例 2",
+      "tutorialBlockId": "shuliang-c7-p2-q03",
+      "title": "三杯混合：整体溶质守恒",
+      "stem": "A 烧杯中有 50 克浓度为 30% 的盐水，B 烧杯中有 30 克浓度为 40% 的盐水，C 烧杯中有未知浓度的盐水 100 克，现将 C 烧杯中的一部分盐水倒入 A 烧杯中，其余的倒入 B 烧杯中，最终两个烧杯中盐水浓度恰好均为 45%，则 C 烧杯中盐水浓度为：",
+      "options": [
+        {
+          "key": "A",
+          "text": "50%"
+        },
+        {
+          "key": "B",
+          "text": "54%"
+        },
+        {
+          "key": "C",
+          "text": "60%"
+        },
+        {
+          "key": "D",
+          "text": "64%"
+        }
+      ],
+      "answer": "B",
+      "answerSource": "解析原文+复算",
+      "analysis": "破题点：C 全部倒入 A、B，最终两杯都是 45%，等价于三杯混合后整体浓度 45%。\n列式：总质量 50+30+100=180 克，总溶质 180×45%=81 克；A、B 原有溶质 50×30%+30×40%=15+12=27 克；C 的溶质 81−27=54 克，浓度 54÷100=54%。\n易错点：不需要分别求倒入 A、B 的量；整体混合的溶质守恒更直接。",
+      "optionNotes": {
+        "B": "总溶质 180×45%=81；A 15+B 12=27；C 54/100=54%。",
+        "A": "只算 A 杯的溶质。"
+      },
+      "status": "verified",
+      "selected": true,
+      "note": ""
+    },
+    {
+      "id": "shuliang-p068-q03",
+      "chapter": 7,
+      "printedPage": 68,
+      "sourcePages": [
+        68,
+        69
+      ],
+      "sourceLabel": "例 3",
+      "tutorialBlockId": "shuliang-c7-p3-q01",
+      "title": "倒出再加入 20% 盐水：统一基准",
+      "stem": "现有浓度为 70% 的盐水 100 克。从中倒出 40 克，再加入 40 克浓度为 20% 的盐水，如此操作共 5 次后，问盐水的浓度在以下哪个范围内？",
+      "options": [
+        {
+          "key": "A",
+          "text": "低于 23%"
+        },
+        {
+          "key": "B",
+          "text": "23%~25%"
+        },
+        {
+          "key": "C",
+          "text": "25%~27%"
+        },
+        {
+          "key": "D",
+          "text": "高于 27%"
+        }
+      ],
+      "answer": "B",
+      "answerSource": "解析原文+复算",
+      "analysis": "破题点：每次倒出 40 克、加入 40 克 20% 盐水，总量不变；把 20% 作为基准，问题变成「50% 溶液每次稀释为 3/5」。\n列式：统一减去 20% 后，初始相当于 50% 盐水 100 克；每次倒出 40 克（占 2/5）再补 20% 盐水，溶质变为原来的 3/5；5 次后 50%×(3/5)^5=3.888%，再加回 20%，得 23.888%。\n易错点：不能直接对 70% 乘 0.6；要先统一基准，最后加回 20%。",
+      "optionNotes": {
+        "B": "每次倒 40 加 40，浓度变为原来的 3/5；统一减 20% 后算 50%×0.6^5+20%=23.888%。",
+        "C": "把 0.6^5 算成 0.1 以上。"
+      },
+      "status": "verified",
+      "selected": true,
+      "note": ""
+    },
+    {
+      "id": "shuliang-p069-q01",
+      "chapter": 7,
+      "printedPage": 69,
+      "sourcePages": [
+        69
+      ],
+      "sourceLabel": "例 1",
+      "tutorialBlockId": "shuliang-c7-p3-q02",
+      "title": "交换相等：按总量比分配",
+      "stem": "甲、乙两只装盐水的桶，甲桶有盐水 90 千克，浓度为 40%；乙桶有盐水 60 千克，浓度为 20%。要使两桶盐水的浓度相等，需把两桶盐水相互交换多少千克？",
+      "options": [
+        {
+          "key": "A",
+          "text": "24"
+        },
+        {
+          "key": "B",
+          "text": "28"
+        },
+        {
+          "key": "C",
+          "text": "32"
+        },
+        {
+          "key": "D",
+          "text": "36"
+        }
+      ],
+      "answer": "D",
+      "answerSource": "解析原文+复算",
+      "analysis": "破题点：交换后两桶浓度相等，说明每桶内甲、乙原溶液的比例相同，都等于两桶总量之比。\n列式：甲、乙总量比 90:60=3:2；交换后甲桶中乙溶液占 2/(3+2)，即 90×2/5=36 千克；所以交换 36 千克。\n易错点：交换的是「溶液」不是溶质；两桶交换量相同。",
+      "optionNotes": {
+        "D": "交换后比例 90:60=3:2；甲桶需 90×2/5=36 千克乙桶溶液。",
+        "C": "把 60×3/5=36 算成 32。"
+      },
+      "status": "verified",
+      "selected": true,
+      "note": ""
+    },
+    {
+      "id": "shuliang-p072-q01",
+      "chapter": 8,
+      "printedPage": 72,
+      "sourcePages": [
+        72
+      ],
+      "sourceLabel": "例 1",
+      "tutorialBlockId": "shuliang-c8-p1-q01",
+      "title": "最不利：6 种颜色拿 2 个同色",
+      "stem": "有 6 种颜色的小球，数量分别为 4，6，8，9，11，10，将它们放在一个盒子里，那么，拿到相同颜色的球最多需要的次数为：",
+      "options": [
+        {
+          "key": "A",
+          "text": "6"
+        },
+        {
+          "key": "B",
+          "text": "12"
+        },
+        {
+          "key": "C",
+          "text": "11"
+        },
+        {
+          "key": "D",
+          "text": "7"
+        }
+      ],
+      "answer": "D",
+      "answerSource": "解析原文+复算",
+      "analysis": "破题点：最不利构造；要保证拿到 2 个同色，先让每种颜色都只拿 1 个。\n列式：6 种颜色各拿 1 个，共 6 次；再拿第 7 个，无论什么颜色都会与前面某个同色。\n易错点：问的是「保证」同色，不是「可能」；答案与每种颜色的数量无关，只要都 ≥2。",
+      "optionNotes": {
+        "D": "最不利每种颜色各拿 1 个，共 6 次；第 7 次必同色。",
+        "A": "把颜色数当答案。"
+      },
+      "status": "verified",
+      "selected": true,
+      "note": ""
+    },
+    {
+      "id": "shuliang-p073-q01",
+      "chapter": 8,
+      "printedPage": 73,
+      "sourcePages": [
+        73
+      ],
+      "sourceLabel": "例 1",
+      "tutorialBlockId": "shuliang-c8-p1-q02",
+      "title": "最不利：6 个同色，注意容量不足",
+      "stem": "有 6 种颜色的小球，数量分别为 4，6，8，9，11，10，将它们放在一个盒子里，那么，拿到 6 个相同颜色的球最多需要的次数为：",
+      "options": [
+        {
+          "key": "A",
+          "text": "6"
+        },
+        {
+          "key": "B",
+          "text": "29"
+        },
+        {
+          "key": "C",
+          "text": "30"
+        },
+        {
+          "key": "D",
+          "text": "31"
+        }
+      ],
+      "answer": "C",
+      "answerSource": "解析原文+复算",
+      "analysis": "破题点：最不利构造；要保证 6 个同色，先让每种颜色都尽量不到 6 个。\n列式：6 种颜色分别最多先拿 min(数量,5) 个：4+5+5+5+5+5=29 个；再拿 1 个必有某色达到 6 个，共 30 次。\n易错点：不能直接用 6×5+1=31，因为第一种只有 4 个，拿不到 5 个。",
+      "optionNotes": {
+        "C": "每种最多先拿 5 个，但第一种只有 4 个；4+5×5=29，再 1 个=30。",
+        "D": "用 6×5+1=31，忽略了第一种只有 4 个。"
+      },
+      "status": "verified",
+      "selected": true,
+      "note": ""
+    },
+    {
+      "id": "shuliang-p073-q04",
+      "chapter": 8,
+      "printedPage": 73,
+      "sourcePages": [
+        73,
+        74
+      ],
+      "sourceLabel": "例 4",
+      "tutorialBlockId": "shuliang-c8-p1-q03",
+      "title": "逆向抽屉：保证有一家至少 201 箱",
+      "stem": "某白酒厂家有 10001 箱白酒需要分配给若干地区总经销商，分配要求如下：无论什么分配方式都要有经销商至少分到 201 箱白酒，则经销商至多有（ ）家。",
+      "options": [
+        {
+          "key": "A",
+          "text": "48"
+        },
+        {
+          "key": "B",
+          "text": "49"
+        },
+        {
+          "key": "C",
+          "text": "50"
+        },
+        {
+          "key": "D",
+          "text": "51"
+        }
+      ],
+      "answer": "C",
+      "answerSource": "解析原文+复算",
+      "analysis": "破题点：反推抽屉数；要保证至少一家 ≥201，最不利是其他家都只拿 200。\n列式：先留 1 箱，使某家达到 201；其余 10001−1=10000 箱，每家先分 200 箱，10000÷200=50 家。\n易错点：不能直接 10001÷201；「至少 201」的保证来自 200n+1 的结构。",
+      "optionNotes": {
+        "C": "先留 1 箱给「至少 201」；其余 10000 箱每家 200，最多 50 家。",
+        "D": "把 10001÷200 直接取整。"
+      },
+      "status": "verified",
+      "selected": true,
+      "note": ""
+    },
+    {
+      "id": "shuliang-p075-q01",
+      "chapter": 8,
+      "printedPage": 75,
+      "sourcePages": [
+        75
+      ],
+      "sourceLabel": "例 1",
+      "tutorialBlockId": "shuliang-c8-p2-q01",
+      "title": "构造数列：蛋糕最少分几块",
+      "stem": "有 41 块蛋糕分给 7 人，若每个人分得的蛋糕数各不相同，且分得蛋糕数最多的人不超过 9 块，则分得蛋糕数最少分得（ ）块蛋糕？",
+      "options": [
+        {
+          "key": "A",
+          "text": "1"
+        },
+        {
+          "key": "B",
+          "text": "2"
+        },
+        {
+          "key": "C",
+          "text": "3"
+        },
+        {
+          "key": "D",
+          "text": "4"
+        }
+      ],
+      "answer": "B",
+      "answerSource": "解析原文+复算",
+      "analysis": "破题点：要让最少的人尽量少，其他人就要尽量多，且互不相同、最多不超过 9。\n列式：其他 6 人最多为 9、8、7、6、5、4，和 39；最少者 41−39=2 块。\n易错点：其他人不能都取 9；「各不相同」是硬条件。",
+      "optionNotes": {
+        "B": "其他人尽量多：9+8+7+6+5+4=39；最少 41−39=2。",
+        "A": "让其他人各 9 块，超过「各不相同」。"
+      },
+      "status": "verified",
+      "selected": true,
+      "note": ""
+    },
+    {
+      "id": "shuliang-p076-q01",
+      "chapter": 8,
+      "printedPage": 76,
+      "sourcePages": [
+        76
+      ],
+      "sourceLabel": "例 1",
+      "tutorialBlockId": "shuliang-c8-p2-q02",
+      "title": "构造数列：70～75 分最多几人",
+      "stem": "100 名学生参加百分制考试，所有学生的成绩都是整数，且平均分为 86.2 分。已知有 70% 的学生成绩不低于 70 分。问最多有多少学生的成绩在 70～75 分？",
+      "options": [
+        {
+          "key": "A",
+          "text": "不到 25 人"
+        },
+        {
+          "key": "B",
+          "text": "25～28 人"
+        },
+        {
+          "key": "C",
+          "text": "29～32 人"
+        },
+        {
+          "key": "D",
+          "text": "超过 32 人"
+        }
+      ],
+      "answer": "A",
+      "answerSource": "解析原文+复算",
+      "analysis": "破题点：平均分固定，高于平均分的「盈余」等于低于平均分的「亏损」；要让 70～75 段人数最多，需让亏损总额尽量大、人均亏损尽量小。\n列式：低于 70 分的 30 人取 69；设 70～75 有 n 人取 75，其余 70−n 人取 100；由总分 8620 得 30×69+75n+100(70−n)=8620，解得 n=18。\n易错点：低于 70 分的只有 30 人，不是 70 人；70～75 段取上限 75 才能让人数最多。",
+      "optionNotes": {
+        "A": "30 人低于 70，尽量取 69；高于 86.2 的取 100；70-75 段取 75，解得 n=18。",
+        "B": "把 70-75 段人数直接按 30% 算。"
+      },
+      "status": "verified",
+      "selected": true,
+      "note": ""
+    },
+    {
+      "id": "shuliang-p076-q02",
+      "chapter": 8,
+      "printedPage": 76,
+      "sourcePages": [
+        76
+      ],
+      "sourceLabel": "例 2",
+      "tutorialBlockId": "shuliang-c8-p2-q03",
+      "title": "构造数列：75 人分 3 队",
+      "stem": "将 75 人分为 3 队，其中人数最多的队的人数是人数最少的队的 2.5 倍。问人数第 2 多的队最少有多少人？",
+      "options": [
+        {
+          "key": "A",
+          "text": "19"
+        },
+        {
+          "key": "B",
+          "text": "21"
+        },
+        {
+          "key": "C",
+          "text": "25"
+        },
+        {
+          "key": "D",
+          "text": "33"
+        }
+      ],
+      "answer": "A",
+      "answerSource": "解析原文+复算",
+      "analysis": "破题点：设最少队 2a、最多队 5a，第二队至少 2a；总数固定，要让第二队尽量少，就要让 a 尽量大。\n列式：2a+5a+b=75，b≥2a，所以 9a≤75，a≤8.33，a 取 8；b=75−7×8=19。\n易错点：人数必须是整数；a 要向下取整，b 不能小于 2a。",
+      "optionNotes": {
+        "A": "设最少 2a、最多 5a、第二 b≥2a；7a+b=75；a 最大 8，b=19。",
+        "B": "把 a=8.33 直接取整成 8.5。"
+      },
+      "status": "verified",
+      "selected": true,
+      "note": ""
+    },
+    {
+      "id": "shuliang-p080-q01",
+      "chapter": 8,
+      "printedPage": 80,
+      "sourcePages": [
+        80
+      ],
+      "sourceLabel": "例 1",
+      "tutorialBlockId": "shuliang-c8-p3-q01",
+      "title": "三集合容斥：至少会一种 + 都不会",
+      "stem": "为了解某校乒乓球、篮球、排球三种球类的运动情况，采访了某班的同学，了解到会打乒乓球的 32 人，会打篮球的 25 人，会打排球的 23 人，只会打两种球类的 18 人，三种球类都会打的 8 人，三种球类都不会的 6 人，问这个班共有多少人？",
+      "options": [
+        {
+          "key": "A",
+          "text": "50"
+        },
+        {
+          "key": "B",
+          "text": "52"
+        },
+        {
+          "key": "C",
+          "text": "60"
+        },
+        {
+          "key": "D",
+          "text": "76"
+        }
+      ],
+      "answer": "B",
+      "answerSource": "解析原文+复算",
+      "analysis": "破题点：三集合容斥；总人次=只一层+2×只两层+3×三层，先求至少会一种的人数。\n列式：总人次 32+25+23=80；至少会一种=80−18−2×8=80−34=46；全班=46+6=52。\n易错点：三种都会的人在总人次里算了 3 次，要减 2 次；「都不会」的 6 人要加回。",
+      "optionNotes": {
+        "B": "总人次 80；减仅两层 18、减 2×三层 16，得 46；加都不 6=52。",
+        "A": "忘了加三种都不会的 6 人。"
+      },
+      "status": "verified",
+      "selected": true,
+      "note": ""
+    },
+    {
+      "id": "shuliang-p081-q03",
+      "chapter": 8,
+      "printedPage": 81,
+      "sourcePages": [
+        81
+      ],
+      "sourceLabel": "例 3",
+      "tutorialBlockId": "shuliang-c8-p3-q02",
+      "title": "三集合：没有甲 = 有乙",
+      "stem": "某单位 65 名职工中，拥有甲、乙、丙三项认证中至少一项的职工正好占 80%，没有甲认证的职工与有乙认证的职工人数一样多，仅有丙认证的职工有 3 人，三项认证都有的职工有 6 人，问有多少人仅拥有甲、乙两项认证？",
+      "options": [
+        {
+          "key": "A",
+          "text": "10"
+        },
+        {
+          "key": "B",
+          "text": "13"
+        },
+        {
+          "key": "C",
+          "text": "16"
+        },
+        {
+          "key": "D",
+          "text": "19"
+        }
+      ],
+      "answer": "A",
+      "answerSource": "解析原文+复算",
+      "analysis": "破题点：先求至少一项的人数与都没有的人数；「没有甲=有乙」可列等式，消去相同部分。\n列式：至少一项 65×80%=52，都没有 13；没有甲=仅乙+仅乙丙+仅丙+都没有，有乙=仅乙+仅甲乙+仅乙丙+6；两边消去仅乙、仅乙丙，得 仅丙+13=仅甲乙+6，仅甲乙=3+13−6=10。\n易错点：「没有甲」包含都没有的人；等式两边要逐项对齐，不能只减 6。",
+      "optionNotes": {
+        "A": "至少一项 52，都没有 13；没有甲=有乙，消去相同项得仅甲乙=3+13−6=10。",
+        "B": "把「都没有」的 13 直接当答案。"
+      },
+      "status": "verified",
+      "selected": true,
+      "note": ""
+    },
+    {
+      "id": "shuliang-p082-q01",
+      "chapter": 8,
+      "printedPage": 82,
+      "sourcePages": [
+        82
+      ],
+      "sourceLabel": "例 1",
+      "tutorialBlockId": "shuliang-c8-p4-q01",
+      "title": "三集合反向：100 本杂志至少几人同借",
+      "stem": "阅览室有 100 本杂志。小赵借阅过其中 75 本，小王借阅过 70 本，小刘借阅过 60 本，则三人共同借阅过的杂志最少有（ ）本。",
+      "options": [
+        {
+          "key": "A",
+          "text": "5"
+        },
+        {
+          "key": "B",
+          "text": "10"
+        },
+        {
+          "key": "C",
+          "text": "15"
+        },
+        {
+          "key": "D",
+          "text": "30"
+        }
+      ],
+      "answer": "A",
+      "answerSource": "解析原文+复算",
+      "analysis": "破题点：三集合反向构造；总人次固定，要让三层（三人都借过）尽量少，先把一、二层铺满。\n列式：总人次 75+70+60=205；100 本杂志铺满两层需要 200 人次；剩余 205−200=5 人次只能落在第三层，所以至少 5 本三人共同借阅。\n易错点：不是 205−100=105；每本杂志最多贡献 3 人次，要按「层」铺。",
+      "optionNotes": {
+        "A": "总人次 205；铺满两层 200，剩 5 人次只能在第三层；至少 5 本。",
+        "B": "把 205−100=105 当答案。"
+      },
+      "status": "verified",
+      "selected": true,
+      "note": ""
+    },
+    {
+      "id": "shuliang-p082-q05",
+      "chapter": 8,
+      "printedPage": 82,
+      "sourcePages": [
+        82,
+        83
+      ],
+      "sourceLabel": "例 5",
+      "tutorialBlockId": "shuliang-c8-p4-q02",
+      "title": "五指标合格率：先铺满一、二层",
+      "stem": "酪蛋白磷酸肽等几项指标，符合三项及以上指标要求的奶粉品牌可以认定为合格。某次对一批奶粉品牌进行抽检发现符合上述各项指标要求的品牌数量分别占抽检总量的 82%、78%、73%、90%、57%，那么此次抽检的奶粉品牌的合格率至少是（ ）。",
+      "options": [
+        {
+          "key": "A",
+          "text": "70%"
+        },
+        {
+          "key": "B",
+          "text": "66%"
+        },
+        {
+          "key": "C",
+          "text": "62%"
+        },
+        {
+          "key": "D",
+          "text": "58%"
+        }
+      ],
+      "answer": "C",
+      "answerSource": "解析原文+复算",
+      "analysis": "破题点：五集合反向构造；合格=至少满足 3 项，要让合格率尽量低，先把只满足 1、2 项的名额铺满。\n列式：总人次 82+78+73+90+57=380；100 个品牌铺满两层 200 人次，剩 180；最多 57 个品牌能到五层，五层贡献 57×3=171，剩 9 人次铺到四层，需 9÷(4−2)=4.5→5 个；合格至少 57+5=62 个，即 62%。\n易错点：五层最多只有 57 个（受最小占比限制），不能按 180÷3=60 算。",
+      "optionNotes": {
+        "C": "总人次 380；铺满两层 200，剩 180；五层最多 57×3=171，剩 9 铺四层需 5；共 62。",
+        "B": "把 180÷3=60 直接当答案，超过 57 的上限。"
+      },
+      "status": "verified",
+      "selected": true,
+      "note": ""
+    },
+    {
+      "id": "shuliang-p084-q03",
+      "chapter": 8,
+      "printedPage": 84,
+      "sourcePages": [
+        84
+      ],
+      "sourceLabel": "例 3",
+      "tutorialBlockId": "shuliang-c8-p4-q03",
+      "title": "统筹：15 张饼至少 15 分钟",
+      "stem": "用一个饼铛烙煎饼，每次饼铛上最多只能同时放两个煎饼，煎熟一个煎饼需要 2 分钟的时间，其中每煎熟一面需要一分钟。如果需要煎熟 15 个煎饼，至少需要多少分钟？",
+      "options": [
+        {
+          "key": "A",
+          "text": "14"
+        },
+        {
+          "key": "B",
+          "text": "15"
+        },
+        {
+          "key": "C",
+          "text": "16"
+        },
+        {
+          "key": "D",
+          "text": "30"
+        }
+      ],
+      "answer": "B",
+      "answerSource": "解析原文+复算",
+      "analysis": "破题点：统筹问题；饼铛每分钟可烙 2 个面，总面数固定，时间由「总面数÷每分钟面数」决定。\n列式：15 个饼×2 面=30 面；每分钟烙 2 面；30÷2=15 分钟。\n易错点：不是 15×2=30 分钟；最后几个饼可以通过调换顺序让饼铛不空。",
+      "optionNotes": {
+        "B": "15 个饼共 30 面，每分钟烙 2 面，30÷2=15 分钟。",
+        "D": "15×2=30，忘了同时放两个。"
       },
       "status": "verified",
       "selected": true,

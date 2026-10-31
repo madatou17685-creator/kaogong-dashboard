@@ -98,10 +98,15 @@ export function question(pageId, index, data) {
 export function inventoryQuestion(blockId) {
   const data = questionById.get(blockId);
   if (!data) throw new Error(`question-inventory.json 缺少 ${blockId}`);
+  const sourcePages = Array.isArray(data.sourcePages) ? data.sourcePages : [];
+  const pageLabel =
+    sourcePages.length > 1
+      ? `pp.${sourcePages[0]}–${sourcePages[sourcePages.length - 1]}`
+      : `p.${data.printedPage}`;
   return {
     id: blockId,
     type: "example-reveal",
-    source: `${data.sourceLabel} · 原稿 p.${data.printedPage}`,
+    source: `${data.sourceLabel} · 原稿 ${pageLabel}`,
     title: data.title,
     isRealQuestion: true,
     wrongNotebookEligible: false,

@@ -100,7 +100,7 @@ const PLAN: BuildPlanChapter[] = [
   {
     title: "第五讲 · 行程问题（一）",
     pages: [
-      { id: "shuliang-c5-p1", title: "基础行程：三量关系与单主体运动" },
+      { id: "shuliang-c5-p1", title: "基础行程与相对运动：三量关系与相对速度" },
       { id: "shuliang-c5-p2", title: "相遇与追及：相对速度与多主体" },
       { id: "shuliang-c5-p3", title: "环形运动：同起点、不同起点与套圈" },
       { id: "shuliang-c5-p4", title: "流水行船与综合" },
@@ -109,10 +109,10 @@ const PLAN: BuildPlanChapter[] = [
   {
     title: "第六讲 · 行程问题（二）",
     pages: [
-      { id: "shuliang-c6-p1", title: "火车过桥：完全通过、完全在桥与错车" },
+      { id: "shuliang-c6-p1", title: "火车过桥与等路程平均速度" },
       { id: "shuliang-c6-p2", title: "等路程平均速度与匀变速" },
-      { id: "shuliang-c6-p3", title: "钟面问题：夹角与追及" },
-      { id: "shuliang-c6-p4", title: "发车间隔与综合" },
+      { id: "shuliang-c6-p3", title: "钟面问题与间歇运动" },
+      { id: "shuliang-c6-p4", title: "发车间隔与换乘综合" },
     ],
   },
   {
@@ -129,7 +129,7 @@ const PLAN: BuildPlanChapter[] = [
       { id: "shuliang-c8-p1", title: "抽屉原理与最不利构造" },
       { id: "shuliang-c8-p2", title: "构造数列" },
       { id: "shuliang-c8-p3", title: "多集合反向构造" },
-      { id: "shuliang-c8-p4", title: "和定积最与非典型最值" },
+      { id: "shuliang-c8-p4", title: "非典型最值：多集合、整数倍数与统筹" },
     ],
   },
   {
@@ -190,7 +190,7 @@ function main(): void {
       title: "数量关系（小P）",
       subtitle: "数量关系 · 13 讲",
       description:
-        "小P 数量关系理论课：方法/公式 + 原稿页对照 + 互动例题；本轮试点第 1–4 讲 15 页。",
+        "小P 数量关系理论课：13 讲结构化讲义 + 原稿批注 + 互动例题。",
       categoryCode: "shuliang",
     },
     sourceLabel:
