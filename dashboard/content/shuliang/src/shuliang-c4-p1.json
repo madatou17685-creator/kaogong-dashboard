@@ -405,6 +405,144 @@
       "defaultShowAnalysis": false
     },
     {
+      "id": "shuliang-c4-p1-q05",
+      "type": "example-reveal",
+      "source": "例 2 · 原稿 p.31",
+      "title": "草地变冷：草在减少的牛吃草",
+      "isRealQuestion": true,
+      "wrongNotebookEligible": false,
+      "stem": "由于天气逐渐冷起来，牧场上的草不仅不长大，反而以固定的速度在减少。已知某块草地上的草可供 20 头牛吃 5 天，或可供 15 头牛吃 6 天。照此计算，可供多少头牛吃 10 天？",
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "3"
+            }
+          ]
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "4"
+            }
+          ]
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "5"
+            }
+          ],
+          "note": "设草每天减少 d、初始 G：100=G−5d，90=G−6d，得 d=10、G=150；10 天时 10n=150−100=50，n=5。",
+          "noteTone": "positive"
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "6"
+            }
+          ],
+          "note": "把「草减少」当成「草生长」，算成 6 头。",
+          "noteTone": "negative"
+        }
+      ],
+      "answer": "C",
+      "answerVerified": true,
+      "answerSource": "解析原文+复算",
+      "analysis": [
+        [
+          {
+            "text": "破题点：草在减少，牛吃掉的量=初始草量−草自然减少量；两种吃法可以联立求初始量和每天减少量。"
+          }
+        ],
+        [
+          {
+            "text": "列式：20×5=G−5d=100，15×6=G−6d=90；相减得 d=10，G=150；10 天时 10n=150−10×10=50，n=5。"
+          }
+        ],
+        [
+          {
+            "text": "易错点：草是减少不是生长，符号不能反；10 天时草自然减少 100，不是 50。"
+          }
+        ]
+      ],
+      "showAnalysisToggle": true,
+      "defaultShowAnalysis": false
+    },
+    {
+      "id": "shuliang-c4-p1-q06",
+      "type": "example-reveal",
+      "source": "例 3 · 原稿 p.31",
+      "title": "自动扶梯：时间 4:5，速度 5:4",
+      "isRealQuestion": true,
+      "wrongNotebookEligible": false,
+      "stem": "自动扶梯以均匀的速度由下往上行驶，小李和小王要从扶梯上楼，小李每分钟走 20 级，结果小李用 4 分钟到达楼上，小王用 5 分钟到达楼上，那么扶梯共有（ ）级。",
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "80"
+            }
+          ]
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "100"
+            }
+          ]
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "110"
+            }
+          ],
+          "note": "把 30×4 算成 110。",
+          "noteTone": "negative"
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "120"
+            }
+          ],
+          "note": "时间 4:5，总速度 5:4；差 1 份=6 级/分；小李总速度 30，30×4=120。",
+          "noteTone": "positive"
+        }
+      ],
+      "answer": "D",
+      "answerVerified": true,
+      "answerSource": "解析原文+复算",
+      "analysis": [
+        [
+          {
+            "text": "破题点：扶梯级数=人走的速度×时间+扶梯速度×时间；两人时间比 4:5，总速度比 5:4。"
+          }
+        ],
+        [
+          {
+            "text": "列式：小李总速度比小王多 1 份；小李每分钟走 20 级，小王 5 分钟走 100 级，两人总速度差 6 级/分；1 份=6，小李总速度 30，级数 30×4=120。"
+          }
+        ],
+        [
+          {
+            "text": "易错点：总速度=人速+梯速，不是人速；级数用总速度×时间。"
+          }
+        ]
+      ],
+      "showAnalysisToggle": true,
+      "defaultShowAnalysis": false
+    },
+    {
       "id": "shuliang-c4-p1-b6",
       "type": "tip",
       "variant": "warning",

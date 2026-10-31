@@ -329,6 +329,144 @@
       "defaultShowAnalysis": false
     },
     {
+      "id": "shuliang-c3-p3-q04",
+      "type": "example-reveal",
+      "source": "例 1 · 原稿 p.28",
+      "title": "A/B 机器配送 E/F：先假设全从 A 来",
+      "isRealQuestion": true,
+      "wrongNotebookEligible": false,
+      "stem": "A、B 两地分别有 10 台和 6 台型号相同的机器，准备配送到 E、F 两地，其中 E 地 11 台，F 地 5 台。若每台机器从 A 到 E 和 F 的物流费用分别为 350 元和 550 元，从 B 到 E 和 F 的物流费用分别为 600 元和 900 元，则配送这 16 台机器的总物流费用最少为（ ）。",
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "7850"
+            }
+          ]
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "8100"
+            }
+          ],
+          "note": "全从 A 来 11×350+5×550=6600；E 改 B 多 250，F 改 B 多 350；E 的 6 台改 B，6600+1500=8100。",
+          "noteTone": "positive"
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "8400"
+            }
+          ],
+          "note": "把 E 和 F 都改 B，算成 6600+250×6+350×?",
+          "noteTone": "negative"
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "8700"
+            }
+          ]
+        }
+      ],
+      "answer": "B",
+      "answerVerified": true,
+      "answerSource": "解析原文+复算",
+      "analysis": [
+        [
+          {
+            "text": "破题点：A 到两地都更便宜，但 A 只有 10 台，不够 16 台；假设全从 A 来，再把超出部分改成 B。"
+          }
+        ],
+        [
+          {
+            "text": "列式：全从 A 来 11×350+5×550=6600；A 只有 10 台，需改 6 台从 B 来；E 改 B 多 600−350=250，F 改 B 多 900−550=350；E 的 6 台改 B 最便宜，6600+6×250=8100。"
+          }
+        ],
+        [
+          {
+            "text": "易错点：不是把所有 E 都改 B；要比较 E、F 改 B 的差价，选差价小的。"
+          }
+        ]
+      ],
+      "showAnalysisToggle": true,
+      "defaultShowAnalysis": false
+    },
+    {
+      "id": "shuliang-c3-p3-q05",
+      "type": "example-reveal",
+      "source": "例 2 · 原稿 p.28",
+      "title": "甲持股 10%：两次投资后降到 8%、5%",
+      "isRealQuestion": true,
+      "wrongNotebookEligible": false,
+      "stem": "甲以技术入股加入某互联网初创企业，占企业总股份的 10%。随后企业先后两次引入外来投资，其中第二次投资的金额是第一次的 10 倍。在两次投资完成之后，甲持有的股份占企业总股份的比例先后下降到 8% 和 5%。那么第一次投资前公司的估算价值是第二次投资前的百分之几？",
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "24%"
+            }
+          ],
+          "note": "甲资本不变；10%→8% 总资本 5:4；8%→5% 总资本 5:8；第二次投资=10×第一次，得 3b=10a，a/b=3/10，4a/5b=24%。",
+          "noteTone": "positive"
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "28%"
+            }
+          ],
+          "note": "把 4a/5b 算成 28%。",
+          "noteTone": "negative"
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "32%"
+            }
+          ]
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "36%"
+            }
+          ]
+        }
+      ],
+      "answer": "A",
+      "answerVerified": true,
+      "answerSource": "解析原文+复算",
+      "analysis": [
+        [
+          {
+            "text": "破题点：甲的自持资本不变，总资本与持股比例成反比；把两次投资前后的总资本用 a、b 表示。"
+          }
+        ],
+        [
+          {
+            "text": "列式：10%→8%，总资本 5:4，设第一次投资前 4a、后 5a；8%→5%，总资本 5:8，设第二次投资前 5b、后 8b；第二次投资 8b−5b=10(5a−4a)，3b=10a，a/b=3/10；第一次投资前/第二次投资前=4a/5b=4/5×3/10=24%。"
+          }
+        ],
+        [
+          {
+            "text": "易错点：甲的自持资本不变；第二次投资是第一次的 10 倍，不是总资本。"
+          }
+        ]
+      ],
+      "showAnalysisToggle": true,
+      "defaultShowAnalysis": false
+    },
+    {
       "id": "shuliang-c3-p3-b6",
       "type": "tip",
       "variant": "warning",

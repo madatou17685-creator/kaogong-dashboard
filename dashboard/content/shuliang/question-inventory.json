@@ -1,19 +1,19 @@
 {
   "scope": "full",
   "source": "数量关系（小P）13 讲",
-  "generatedAt": "2026-10-31T12:27:58.228Z",
+  "generatedAt": "2026-10-31T13:56:41.871Z",
   "coveredPrintedPages": {
     "from": 1,
     "to": 144
   },
   "selection": {
-    "imported": 143,
-    "deferred": 182,
+    "imported": 178,
+    "deferred": 147,
     "needsReview": 2,
     "duplicateEntries": 1,
     "uniqueExamples": 325,
     "records": 326,
-    "rule": "pp.1–144 共 326 条记录 / 325 个不同例（143 导入 + 182 保留，其中 2 条 needs-review；另 1 条重复）。"
+    "rule": "pp.1–144 共 326 条记录 / 325 个不同例（178 导入 + 147 保留，其中 2 条 needs-review；另 1 条重复）。"
   },
   "pageAudit": [
     {
@@ -80,11 +80,10 @@
       "examples": [
         {
           "label": "例 1",
-          "title": "装修材料费打五折",
-          "id": null,
-          "selected": false,
-          "status": "catalogued",
-          "reason": "本轮试点未选入互动；原稿 p.4，M17.3+ 可补录。"
+          "title": "装修总费用：材料费打八折比六折高 4/13",
+          "id": "shuliang-p004-q01",
+          "selected": true,
+          "status": "verified"
         }
       ]
     },
@@ -116,11 +115,10 @@
         },
         {
           "label": "例 3",
-          "title": "甲乙工程队修公路",
-          "id": null,
-          "selected": false,
-          "status": "catalogued",
-          "reason": "本轮试点未选入互动；原稿 p.5，M17.3+ 可补录。"
+          "title": "甲乙修公路：假设甲效率等于乙",
+          "id": "shuliang-p005-q03",
+          "selected": true,
+          "status": "verified"
         }
       ]
     },
@@ -138,19 +136,17 @@
         },
         {
           "label": "例 1",
-          "title": "小王上山下山",
-          "id": null,
-          "selected": false,
-          "status": "catalogued",
-          "reason": "本轮试点未选入互动；原稿 p.6，M17.3+ 可补录。"
+          "title": "小王上山下山：30 分钟走 1680 米",
+          "id": "shuliang-p006-q01",
+          "selected": true,
+          "status": "verified"
         },
         {
           "label": "例 3",
-          "title": "防疫物资变量型鸡兔同笼",
-          "id": null,
-          "selected": false,
-          "status": "catalogued",
-          "reason": "本轮试点未选入互动；跨 p.6–7，M17.3+ 可补录。"
+          "title": "防疫物资：变量型鸡兔同笼",
+          "id": "shuliang-p006-q03",
+          "selected": true,
+          "status": "verified"
         }
       ]
     },
@@ -175,11 +171,10 @@
       "examples": [
         {
           "label": "例 1",
-          "title": "51 名学生租船",
-          "id": null,
-          "selected": false,
-          "status": "catalogued",
-          "reason": "本轮试点未选入互动；原稿 p.8，M17.3+ 可补录。"
+          "title": "51 人租船：5x+3y=51",
+          "id": "shuliang-p008-q01",
+          "selected": true,
+          "status": "verified"
         }
       ]
     },
@@ -288,27 +283,24 @@
       "examples": [
         {
           "label": "例 1",
-          "title": "甲乙丙植树队",
-          "id": null,
-          "selected": false,
-          "status": "catalogued",
-          "reason": "本轮试点未选入互动；原稿 p.14，M17.3+ 可补录。"
+          "title": "植树队：乙种 250 棵时丙种 220 棵",
+          "id": "shuliang-p014-q01",
+          "selected": true,
+          "status": "verified"
         },
         {
           "label": "例 2",
-          "title": "A/B 两队合作 20/30 天",
-          "id": null,
-          "selected": false,
-          "status": "catalogued",
-          "reason": "本轮试点未选入互动；原稿 p.14，M17.3+ 可补录。"
+          "title": "A/B 两队合作：时间比 2:3",
+          "id": "shuliang-p014-q02",
+          "selected": true,
+          "status": "verified"
         },
         {
           "label": "例 3",
-          "title": "智能设备开机/待机",
-          "id": null,
-          "selected": false,
-          "status": "catalogued",
-          "reason": "本轮试点未选入互动；原稿 p.14，M17.3+ 可补录。"
+          "title": "智能设备：开机 N 分钟，待机也 N 分钟",
+          "id": "shuliang-p014-q03",
+          "selected": true,
+          "status": "verified"
         }
       ]
     },
@@ -333,11 +325,10 @@
         },
         {
           "label": "例 3",
-          "title": "货车往返 AB 两地",
-          "id": null,
-          "selected": false,
-          "status": "catalogued",
-          "reason": "本轮试点未选入互动；原稿 p.15，M17.3+ 可补录。"
+          "title": "货车往返：满载 60、空车 90",
+          "id": "shuliang-p015-q03",
+          "selected": true,
+          "status": "verified"
         }
       ]
     },
@@ -348,11 +339,10 @@
       "examples": [
         {
           "label": "例 1",
-          "title": "红蓝黑签字笔",
-          "id": null,
-          "selected": false,
-          "status": "catalogued",
-          "reason": "本轮试点未选入互动；原稿 p.16，M17.3+ 可补录。"
+          "title": "红蓝黑签字笔：两次比例通分",
+          "id": "shuliang-p016-q01",
+          "selected": true,
+          "status": "verified"
         }
       ]
     },
@@ -399,11 +389,10 @@
         },
         {
           "label": "例 2",
-          "title": "甲乙两车 120 公里",
-          "id": null,
-          "selected": false,
-          "status": "catalogued",
-          "reason": "本轮试点未选入互动；原稿 p.18，M17.3+ 可补录。"
+          "title": "甲乙两车 120 公里：时间差 10 分钟",
+          "id": "shuliang-p018-q02",
+          "selected": true,
+          "status": "verified"
         }
       ]
     },
@@ -421,11 +410,10 @@
         },
         {
           "label": "例 2",
-          "title": "两幅拼图丙帮甲乙",
-          "id": null,
-          "selected": false,
-          "status": "catalogued",
-          "reason": "本轮试点未选入互动；原稿 p.19，M17.3+ 可补录。"
+          "title": "两幅拼图：丙帮甲、乙各多久",
+          "id": "shuliang-p019-q02",
+          "selected": true,
+          "status": "verified"
         }
       ]
     },
@@ -443,11 +431,10 @@
         },
         {
           "label": "例 2",
-          "title": "柑橘采摘三组",
-          "id": null,
-          "selected": false,
-          "status": "catalogued",
-          "reason": "本轮试点未选入互动；原稿 p.20，M17.3+ 可补录。"
+          "title": "柑橘采摘：人数比×速度比=采摘量比",
+          "id": "shuliang-p020-q02",
+          "selected": true,
+          "status": "verified"
         }
       ]
     },
@@ -458,35 +445,31 @@
       "examples": [
         {
           "label": "例 1",
-          "title": "老张父子爬山",
-          "id": null,
-          "selected": false,
-          "status": "catalogued",
-          "reason": "本轮试点未选入互动；原稿 p.21，M17.3+ 可补录。"
+          "title": "老张父子爬山：速度比 3:2",
+          "id": "shuliang-p021-q01",
+          "selected": true,
+          "status": "verified"
         },
         {
           "label": "例 2",
-          "title": "红白蓝球比例",
-          "id": null,
-          "selected": false,
-          "status": "catalogued",
-          "reason": "本轮试点未选入互动；原稿 p.21，M17.3+ 可补录。"
+          "title": "红白蓝球：白球不变，两次通分",
+          "id": "shuliang-p021-q02",
+          "selected": true,
+          "status": "verified"
         },
         {
           "label": "例 3",
-          "title": "树苗重新分配",
-          "id": null,
-          "selected": false,
-          "status": "catalogued",
-          "reason": "本轮试点未选入互动；原稿 p.21，M17.3+ 可补录。"
+          "title": "树苗重新分配：总量不变，通分到 70",
+          "id": "shuliang-p021-q03",
+          "selected": true,
+          "status": "verified"
         },
         {
           "label": "例 4",
-          "title": "红白球两次放入",
-          "id": null,
-          "selected": false,
-          "status": "catalogued",
-          "reason": "本轮试点未选入互动；原稿 p.21，M17.3+ 可补录。"
+          "title": "红白球：两次放入，红球比白球多 80",
+          "id": "shuliang-p021-q04",
+          "selected": true,
+          "status": "verified"
         }
       ]
     },
@@ -504,27 +487,24 @@
         },
         {
           "label": "例 1",
-          "title": "甲乙两袋杂粮",
-          "id": null,
-          "selected": false,
-          "status": "catalogued",
-          "reason": "本轮试点未选入互动；原稿 p.22，M17.3+ 可补录。"
+          "title": "甲乙两袋杂粮：总量不变",
+          "id": "shuliang-p022-q01",
+          "selected": true,
+          "status": "verified"
         },
         {
           "label": "例 2",
-          "title": "小霖小蒙 7∶8 年龄",
-          "id": null,
-          "selected": false,
-          "status": "catalogued",
-          "reason": "本轮试点未选入互动；原稿 p.22，M17.3+ 可补录。"
+          "title": "小霖小蒙：年龄差不变",
+          "id": "shuliang-p022-q02",
+          "selected": true,
+          "status": "verified"
         },
         {
           "label": "例 3",
-          "title": "甲乙 3∶5 年龄",
-          "id": null,
-          "selected": false,
-          "status": "catalogued",
-          "reason": "本轮试点未选入互动；原稿 p.22，M17.3+ 可补录。"
+          "title": "甲乙年龄：9 年前乙是甲的二倍",
+          "id": "shuliang-p022-q03",
+          "selected": true,
+          "status": "verified"
         }
       ]
     },
@@ -556,11 +536,10 @@
         },
         {
           "label": "例 1",
-          "title": "商品降价 30 元",
-          "id": null,
-          "selected": false,
-          "status": "catalogued",
-          "reason": "本轮试点未选入互动；原稿 p.23，M17.3+ 可补录。"
+          "title": "商品降价 30 元比八折贵 10 元",
+          "id": "shuliang-p023-q01",
+          "selected": true,
+          "status": "verified"
         }
       ]
     },
@@ -578,11 +557,10 @@
         },
         {
           "label": "例 2",
-          "title": "商品原价 25 元最大利润",
-          "id": null,
-          "selected": false,
-          "status": "catalogued",
-          "reason": "本轮试点未选入互动；原稿 p.24，M17.3+ 可补录。"
+          "title": "原价 25 元、成本 15 元：最大利润定价",
+          "id": "shuliang-p024-q02",
+          "selected": true,
+          "status": "verified"
         }
       ]
     },
@@ -607,11 +585,10 @@
         },
         {
           "label": "例 2",
-          "title": "健身馆/游泳馆面积差",
-          "id": null,
-          "selected": false,
-          "status": "catalogued",
-          "reason": "本轮试点未选入互动；原稿 p.25，M17.3+ 可补录。"
+          "title": "瑜伽/游泳馆：周长固定，正方形面积最大",
+          "id": "shuliang-p025-q02",
+          "selected": true,
+          "status": "verified"
         }
       ]
     },
@@ -629,19 +606,17 @@
         },
         {
           "label": "例 2",
-          "title": "9000 吨货物大/小船",
-          "id": null,
-          "selected": false,
-          "status": "catalogued",
-          "reason": "本轮试点未选入互动；原稿 p.26，M17.3+ 可补录。"
+          "title": "9000 吨货物：大船优先",
+          "id": "shuliang-p026-q02",
+          "selected": true,
+          "status": "verified"
         },
         {
           "label": "例 3",
-          "title": "8000 吨货物大/小船",
-          "id": null,
-          "selected": false,
-          "status": "catalogued",
-          "reason": "与 9000 吨题同型，本轮只保留一道；原稿 p.26。"
+          "title": "8000 吨货物：11 大 + 8 小",
+          "id": "shuliang-p026-q03",
+          "selected": true,
+          "status": "verified"
         }
       ]
     },
@@ -673,19 +648,17 @@
       "examples": [
         {
           "label": "例 1",
-          "title": "A/B 机器配送到 E/F",
-          "id": null,
-          "selected": false,
-          "status": "catalogued",
-          "reason": "本轮试点未选入互动；原稿 p.28，M17.3+ 可补录。"
+          "title": "A/B 机器配送 E/F：先假设全从 A 来",
+          "id": "shuliang-p028-q01",
+          "selected": true,
+          "status": "verified"
         },
         {
           "label": "例 2",
-          "title": "两次投资股份占比",
-          "id": null,
-          "selected": false,
-          "status": "catalogued",
-          "reason": "本轮试点未选入互动；原稿 p.28，M17.3+ 可补录。"
+          "title": "甲持股 10%：两次投资后降到 8%、5%",
+          "id": "shuliang-p028-q02",
+          "selected": true,
+          "status": "verified"
         }
       ]
     },
@@ -745,19 +718,17 @@
         },
         {
           "label": "例 2",
-          "title": "草地变冷、草在减少",
-          "id": null,
-          "selected": false,
-          "status": "catalogued",
-          "reason": "本轮试点未选入互动；原稿 p.31，M17.3+ 可补录。"
+          "title": "草地变冷：草在减少的牛吃草",
+          "id": "shuliang-p031-q02",
+          "selected": true,
+          "status": "verified"
         },
         {
           "label": "例 3",
-          "title": "自动扶梯级数",
-          "id": null,
-          "selected": false,
-          "status": "catalogued",
-          "reason": "本轮试点未选入互动；原稿 p.31，M17.3+ 可补录。"
+          "title": "自动扶梯：时间 4:5，速度 5:4",
+          "id": "shuliang-p031-q03",
+          "selected": true,
+          "status": "verified"
         }
       ]
     },
@@ -796,11 +767,10 @@
         },
         {
           "label": "例 1",
-          "title": "师徒生产甲乙配件",
-          "id": null,
-          "selected": false,
-          "status": "catalogued",
-          "reason": "本轮试点未选入互动；原稿 p.33，M17.3+ 可补录。"
+          "title": "师徒生产配件：比较优势分工",
+          "id": "shuliang-p033-q01",
+          "selected": true,
+          "status": "verified"
         }
       ]
     },
@@ -818,11 +788,10 @@
         },
         {
           "label": "例 2",
-          "title": "甲乙两队效率比",
-          "id": null,
-          "selected": false,
-          "status": "catalogued",
-          "reason": "本轮试点未选入互动；原稿 p.34，M17.3+ 可补录。"
+          "title": "甲乙合作效率提高 20%：求效率比",
+          "id": "shuliang-p034-q02",
+          "selected": true,
+          "status": "verified"
         }
       ]
     },
@@ -840,11 +809,10 @@
         },
         {
           "label": "例 2",
-          "title": "K/L 仓库搬运",
-          "id": null,
-          "selected": false,
-          "status": "catalogued",
-          "reason": "本轮试点未选入互动；原稿 p.35，M17.3+ 可补录。"
+          "title": "K/L 仓库：整体效率不变",
+          "id": "shuliang-p035-q02",
+          "selected": true,
+          "status": "verified"
         }
       ]
     },
@@ -869,11 +837,10 @@
         },
         {
           "label": "例 3",
-          "title": "蚂蚁运食物",
-          "id": null,
-          "selected": false,
-          "status": "catalogued",
-          "reason": "与工程问题同构，本轮未选入；原稿 p.36。"
+          "title": "蚂蚁运食物：速度增加 1 米/分",
+          "id": "shuliang-p036-q03",
+          "selected": true,
+          "status": "verified"
         }
       ]
     },
@@ -905,19 +872,17 @@
         },
         {
           "label": "例 1",
-          "title": "轨道检修（4 小时）",
-          "id": null,
-          "selected": false,
-          "status": "catalogued",
-          "reason": "与 p.39 例题重复，本轮只保留 p.38 相遇题；原稿 pp.38–39。"
+          "title": "轨道检修：合作 4 小时，甲快 15 小时",
+          "id": "shuliang-p038-q01",
+          "selected": true,
+          "status": "verified"
         },
         {
           "label": "例 3",
           "title": "小王/小刘相遇后 27 分钟",
-          "id": null,
-          "selected": false,
-          "status": "catalogued",
-          "reason": "本轮试点未选入互动；原稿 p.38，M17.3+ 可补录。"
+          "id": "shuliang-p038-q03",
+          "selected": true,
+          "status": "verified"
         }
       ]
     },
@@ -9231,6 +9196,1407 @@
       "optionNotes": {
         "B": "A 周期 7、B 周期 9，共同周期 63；人数≤62；再减首端 6 人、末端 8 人，最多 48。",
         "C": "直接用 62，没减首尾两段。"
+      },
+      "status": "verified",
+      "selected": true,
+      "note": ""
+    },
+    {
+      "id": "shuliang-p004-q01",
+      "chapter": 1,
+      "printedPage": 4,
+      "sourcePages": [
+        4
+      ],
+      "sourceLabel": "例 1",
+      "tutorialBlockId": "shuliang-c1-p2-q05",
+      "title": "装修总费用：材料费打八折比六折高 4/13",
+      "stem": "某房屋业主找专业的设计公司进行设计装修，总费用包括设计费、材料费和人工费三项，其中，设计费为 150 元/平方米，人工费总是为材料费的一半，已知房屋装修面积为 100 平方米，材料费打八折时装修总费用比材料费打六折时高 4/13，问如果材料费打五折，装修总费用为多少万元？",
+      "options": [
+        {
+          "key": "A",
+          "text": "15"
+        },
+        {
+          "key": "B",
+          "text": "16.5"
+        },
+        {
+          "key": "C",
+          "text": "18"
+        },
+        {
+          "key": "D",
+          "text": "19.5"
+        }
+      ],
+      "answer": "B",
+      "answerSource": "解析原文+复算",
+      "analysis": "破题点：设计费固定，人工费是材料费的一半；把材料费设为 2a，人工费就是 a，三种折扣只改材料费。\n列式：设计费 150×100=1.5 万元；八折总费用 0.8×2a+a+1.5，六折 0.6×2a+a+1.5；由「八折比六折高 4/13」列比例，解得 a=10 万；五折总费用 0.5×20+10+1.5=16.5 万。\n易错点：设计费不随折扣变化；材料费五折是 10 万，不是 15 万；最后单位是万元。",
+      "optionNotes": {
+        "B": "设计费 1.5 万；设材料费 2a、人工费 a；1.6a+0.8a+1.5 = 17/13×(1.2a+0.6a+1.5)，a=10 万；五折 15+1.5=16.5 万。",
+        "A": "只算了材料费五折后的 15 万，漏掉设计费 1.5 万。"
+      },
+      "status": "verified",
+      "selected": true,
+      "note": ""
+    },
+    {
+      "id": "shuliang-p005-q03",
+      "chapter": 1,
+      "printedPage": 5,
+      "sourcePages": [
+        5
+      ],
+      "sourceLabel": "例 3",
+      "tutorialBlockId": "shuliang-c1-p2-q06",
+      "title": "甲乙修公路：假设甲效率等于乙",
+      "stem": "甲乙两个工程队共同修建一段长为 2100 千米的公路，甲队每天比乙队少修 50 千米，甲队先单独修 3 天，余下的路程与乙队合修 6 天完成，则乙队每天所修公路的长度是：",
+      "options": [
+        {
+          "key": "A",
+          "text": "135 千米"
+        },
+        {
+          "key": "B",
+          "text": "140 千米"
+        },
+        {
+          "key": "C",
+          "text": "160 千米"
+        },
+        {
+          "key": "D",
+          "text": "170 千米"
+        }
+      ],
+      "answer": "D",
+      "answerSource": "解析原文+复算",
+      "analysis": "破题点：甲每天比乙少 50 千米，属于「差」；假设甲效率等于乙，甲工作的 9 天每天补 50 千米，总量变成 2100+50×9。\n列式：甲先做 3 天、后来合修 6 天，甲共 9 天；假设甲也按乙的效率修，总量 2100+450=2550；这相当于乙做 9+6=15 天；乙每天 2550÷15=170 千米。\n易错点：甲一共工作 9 天，不是 3 天；补的 50×9 要加在总量上，不是减。",
+      "optionNotes": {
+        "D": "假设甲每天多修 50 千米，总量变 2100+50×9=2550；9 天甲+6 天乙=15 天，2550÷15=170。",
+        "C": "把甲少修的 50 千米只乘了 3 天。"
+      },
+      "status": "verified",
+      "selected": true,
+      "note": ""
+    },
+    {
+      "id": "shuliang-p006-q01",
+      "chapter": 1,
+      "printedPage": 6,
+      "sourcePages": [
+        6
+      ],
+      "sourceLabel": "例 1",
+      "tutorialBlockId": "shuliang-c1-p2-q07",
+      "title": "小王上山下山：30 分钟走 1680 米",
+      "stem": "小王上山每分钟走 50 米，下山每分钟走 80 米。他从山脚出发到达山顶后立刻原路下山，出发 30 分钟内一共走了 1680 米。问他走到山脚还要多少分钟？",
+      "options": [
+        {
+          "key": "A",
+          "text": "8"
+        },
+        {
+          "key": "B",
+          "text": "9"
+        },
+        {
+          "key": "C",
+          "text": "10"
+        },
+        {
+          "key": "D",
+          "text": "12"
+        }
+      ],
+      "answer": "B",
+      "answerSource": "解析原文+复算",
+      "analysis": "破题点：30 分钟内既有上山也有下山，属于鸡兔同笼；假设全上山，比较总路程差。\n列式：全上山 50×30=1500 米，实际 1680 米，多 180 米；每分钟下山比上山多 30 米，下山 180÷30=6 分钟，上山 24 分钟；单程 24×50=1200 米；下山共 1200÷80=15 分钟，已下 6 分钟，还要 9 分钟。\n易错点：问「还要」多少分钟，不是下山总时间；单程是 1200 米，不是 1680 米。",
+      "optionNotes": {
+        "B": "假设 30 分钟全上山，走 1500 米；多 180 米，每分钟下山多 30 米，下山 6 分钟；单程 1200 米，下山共 15 分钟，还要 9 分钟。",
+        "C": "把下山 6 分钟当成还要走的时间。"
+      },
+      "status": "verified",
+      "selected": true,
+      "note": ""
+    },
+    {
+      "id": "shuliang-p006-q03",
+      "chapter": 1,
+      "printedPage": 6,
+      "sourcePages": [
+        6,
+        7
+      ],
+      "sourceLabel": "例 3",
+      "tutorialBlockId": "shuliang-c1-p2-q08",
+      "title": "防疫物资：变量型鸡兔同笼",
+      "stem": "某企业将一批防疫物资赠送给“一带一路”沿线国家的若干家医院。如果向每家医院赠送 10 箱口罩和 7 箱防护服，则剩余的口罩比防护服多 20 箱。如果向每家医院赠送 12 箱口罩和 8 箱防护服，则还缺 8 箱口罩和 11 箱防护服。如该企业决定额外采购物资，口罩和防护服按 2：1 的比例向每家医院捐赠相同数量的物资，且捐完后没有剩余，问口罩和防护服总计至少还要采购多少箱？",
+      "options": [
+        {
+          "key": "A",
+          "text": "54"
+        },
+        {
+          "key": "B",
+          "text": "63"
+        },
+        {
+          "key": "C",
+          "text": "75"
+        },
+        {
+          "key": "D",
+          "text": "87"
+        }
+      ],
+      "answer": "D",
+      "answerSource": "解析原文+复算",
+      "analysis": "破题点：两种赠送方案里医院数量不变，设医院 a 家，把口罩、防护服总量用 a 表示。\n列式：第二次缺 8 箱口罩、11 箱防护服，所以口罩总量 12a−8、防护服 8a−11；第一次剩余口罩 10a−8、防护服 7a−11，差 20：(10a−8)−(7a−11)=20，a=17；口罩 196、防护服 125；按 2:1 发，防护服需补 17×8−125=11，口罩需 272−196=76；共 87。\n易错点：两次方案的总量不同；口罩和防护服要分别补，不能只算口罩。",
+      "optionNotes": {
+        "D": "设医院 a 家；口罩 10a−8、防护服 8a−11；由第一次剩余差 20 得 a=17；现有口罩 196、防护服 125；按 2:1 发，需口罩 272，补 76+11=87。",
+        "C": "只算了口罩缺口 76，漏掉防护服 11。"
+      },
+      "status": "verified",
+      "selected": true,
+      "note": ""
+    },
+    {
+      "id": "shuliang-p008-q01",
+      "chapter": 1,
+      "printedPage": 8,
+      "sourcePages": [
+        8
+      ],
+      "sourceLabel": "例 1",
+      "tutorialBlockId": "shuliang-c1-p3-q04",
+      "title": "51 人租船：5x+3y=51",
+      "stem": "某个班级组织 51 个学生到公园划船。假设每只大船可以坐 5 个人，每只小船可以坐 3 个人，如果要求每只船都要坐满，那么有（ ）种不同的租船方案。",
+      "options": [
+        {
+          "key": "A",
+          "text": "1"
+        },
+        {
+          "key": "B",
+          "text": "2"
+        },
+        {
+          "key": "C",
+          "text": "3"
+        },
+        {
+          "key": "D",
+          "text": "4"
+        }
+      ],
+      "answer": "D",
+      "answerSource": "解析原文+复算",
+      "analysis": "破题点：大船 x、小船 y，5x+3y=51；51 和 3 有公因数 3，所以 5x 也是 3 的倍数，x 是 3 的倍数。\n列式：x=0→y=17；x=3→y=12；x=6→y=7；x=9→y=2；x=12 时 y<0；共 4 组。\n易错点：没有要求两种船都租，x=0 也算一种；列举要从 0 开始。",
+      "optionNotes": {
+        "D": "5x+3y=51；x 必为 3 的倍数，x=0/3/6/9 四组；x=12 时 y<0。",
+        "C": "漏掉 x=0（全用小船）这一组。"
+      },
+      "status": "verified",
+      "selected": true,
+      "note": ""
+    },
+    {
+      "id": "shuliang-p014-q01",
+      "chapter": 2,
+      "printedPage": 14,
+      "sourcePages": [
+        14
+      ],
+      "sourceLabel": "例 1",
+      "tutorialBlockId": "shuliang-c2-p1-q05",
+      "title": "植树队：乙种 250 棵时丙种 220 棵",
+      "stem": "甲、乙、丙三个植树队同时各种 400 棵树，当甲队把 400 棵树全部种完时，乙队还有 150 棵树没种，丙队才种了 220 棵树。当乙队全部种完时，丙队还有多少棵树没种？",
+      "options": [
+        {
+          "key": "A",
+          "text": "48"
+        },
+        {
+          "key": "B",
+          "text": "52"
+        },
+        {
+          "key": "C",
+          "text": "66"
+        },
+        {
+          "key": "D",
+          "text": "74"
+        }
+      ],
+      "answer": "A",
+      "answerSource": "解析原文+复算",
+      "analysis": "破题点：同一段时间内，工作量与效率成正比；先求乙、丙的效率比。\n列式：甲完成 400 时，乙完成 250、丙完成 220，乙:丙=250:220=25:22；乙完成 400 时，丙完成 400×22/25=352；丙还剩 400−352=48。\n易错点：乙还剩 150，所以乙完成 250，不是 400；丙的剩余是 48，不是 180。",
+      "optionNotes": {
+        "A": "乙:丙效率 250:220=25:22；乙种完 400 时，丙种 400×22/25=352，剩 48。",
+        "D": "把 400−220=180 当答案。"
+      },
+      "status": "verified",
+      "selected": true,
+      "note": ""
+    },
+    {
+      "id": "shuliang-p014-q02",
+      "chapter": 2,
+      "printedPage": 14,
+      "sourcePages": [
+        14
+      ],
+      "sourceLabel": "例 2",
+      "tutorialBlockId": "shuliang-c2-p1-q06",
+      "title": "A/B 两队合作：时间比 2:3",
+      "stem": "一项工程，若交给 A 队施工，需要 20 天，若交给 B 队，需要 30 天，如果交给他们两队一起施工，需要多少天完成？",
+      "options": [
+        {
+          "key": "A",
+          "text": "10"
+        },
+        {
+          "key": "B",
+          "text": "11"
+        },
+        {
+          "key": "C",
+          "text": "12"
+        },
+        {
+          "key": "D",
+          "text": "15"
+        }
+      ],
+      "answer": "C",
+      "answerSource": "解析原文+复算",
+      "analysis": "破题点：工程量相同，时间与效率成反比；先求效率比，再赋值得总量。\n列式：A、B 时间比 2:3，效率比 3:2；赋 A 效率 3、B 效率 2，总量 20×3=60；合作效率 5，时间 60÷5=12。\n易错点：合作时间不是两人单独时间的平均；效率比是时间比的反比。",
+      "optionNotes": {
+        "C": "时间比 20:30=2:3，效率比 3:2；赋效率 3、2，总量 60；合作 60÷5=12。",
+        "D": "把 30÷2=15 当合作时间。"
+      },
+      "status": "verified",
+      "selected": true,
+      "note": ""
+    },
+    {
+      "id": "shuliang-p014-q03",
+      "chapter": 2,
+      "printedPage": 14,
+      "sourcePages": [
+        14
+      ],
+      "sourceLabel": "例 3",
+      "tutorialBlockId": "shuliang-c2-p1-q07",
+      "title": "智能设备：开机 N 分钟，待机也 N 分钟",
+      "stem": "某智能设备满电情况下不接外部电源，可以开机使用 3 小时或者待机 51 小时，现在满电且不接外部电源情况下，开机使用 N 分钟后，剩余电量的待机时长也是 N 分钟，问 N 是多少？",
+      "options": [
+        {
+          "key": "A",
+          "text": "140"
+        },
+        {
+          "key": "B",
+          "text": "150"
+        },
+        {
+          "key": "C",
+          "text": "160"
+        },
+        {
+          "key": "D",
+          "text": "170"
+        }
+      ],
+      "answer": "D",
+      "answerSource": "解析原文+复算",
+      "analysis": "破题点：总电量相同，开机 3 小时=180 分钟、待机 51 小时=3060 分钟，耗电效率比 17:1。\n列式：设待机每分钟耗电 1，开机 17；开机 N 分钟耗 17N，待机 N 分钟耗 N；17N+N=3060，N=170。\n易错点：剩余待机时长也要耗电，不能只算开机；单位统一成分钟。",
+      "optionNotes": {
+        "D": "总电量 51×60 分钟待机；开机:待机耗电 17:1；17N+N=3060，N=170。",
+        "C": "把开机 3 小时当 180 分钟，忘了待机也耗电。"
+      },
+      "status": "verified",
+      "selected": true,
+      "note": ""
+    },
+    {
+      "id": "shuliang-p015-q03",
+      "chapter": 2,
+      "printedPage": 15,
+      "sourcePages": [
+        15
+      ],
+      "sourceLabel": "例 3",
+      "tutorialBlockId": "shuliang-c2-p2-q05",
+      "title": "货车往返：满载 60、空车 90",
+      "stem": "某公司有一批货物需要从 A 地运往 B 地，装满货物时，货车速度为 60 千米/小时，空车时速度为满载时的 1.5 倍，已知货车从 A 地出发再返回 A 地用时 3 个小时（不考虑在 B 地的停留时间），则 AB 两地距离是（ ）千米。",
+      "options": [
+        {
+          "key": "A",
+          "text": "108"
+        },
+        {
+          "key": "B",
+          "text": "110"
+        },
+        {
+          "key": "C",
+          "text": "112"
+        },
+        {
+          "key": "D",
+          "text": "114"
+        }
+      ],
+      "answer": "A",
+      "answerSource": "解析原文+复算",
+      "analysis": "破题点：往返路程相同，速度比 60:90=2:3，时间比 3:2；总时间 3 小时。\n列式：去程时间 3×3/5=1.8 小时；距离 1.8×60=108 千米。\n易错点：空车速度是 90，不是 60；时间比是速度比的反比。",
+      "optionNotes": {
+        "A": "满载 60、空车 90，速度比 2:3，时间比 3:2；总 3 小时，去 1.8 小时；1.8×60=108。",
+        "B": "把 3 小时平均分成 1.5 和 1.5。"
+      },
+      "status": "verified",
+      "selected": true,
+      "note": ""
+    },
+    {
+      "id": "shuliang-p016-q01",
+      "chapter": 2,
+      "printedPage": 16,
+      "sourcePages": [
+        16
+      ],
+      "sourceLabel": "例 1",
+      "tutorialBlockId": "shuliang-c2-p2-q06",
+      "title": "红蓝黑签字笔：两次比例通分",
+      "stem": "某公司按 1：3：4 的比例订购了一批红色、蓝色、黑色的签字笔，实际使用时发现三种颜色的笔消耗比例为 1：4：5。当某种颜色的签字笔用完时，发现另两种颜色的签字笔共剩下 100 盒。此时又购进三种颜色签字笔总共 900 盒，从而使三种颜色的签字笔可以同时用完。问新购进黑色签字笔多少盒？",
+      "options": [
+        {
+          "key": "A",
+          "text": "450"
+        },
+        {
+          "key": "B",
+          "text": "425"
+        },
+        {
+          "key": "C",
+          "text": "500"
+        },
+        {
+          "key": "D",
+          "text": "475"
+        }
+      ],
+      "answer": "A",
+      "answerSource": "解析原文+复算",
+      "analysis": "破题点：蓝色最先用完，以蓝色为桥梁把购买和消耗比例通分。\n列式：购买 1:3:4=4:12:16，消耗 3:12:15；红剩 1 份、黑剩 1 份，共 100 盒，每份 50；原有黑 16×50=800，消耗 15×50=750，剩 50；新购后共 1000 盒，黑占 5/9=500；新购 500−50=450。\n易错点：新购后总数是 1000 盒（原有剩余 100 + 新购 900），不是 900；黑色新购要减掉原有剩余的 50。",
+      "optionNotes": {
+        "A": "购买 4:12:16、消耗 3:12:15，红黑各剩 1 份=50；共 1000 盒按 3:12:15 分，黑 500；新购 500−50=450。",
+        "C": "把新购 900 盒全按黑色占 5/9 算成 500。"
+      },
+      "status": "verified",
+      "selected": true,
+      "note": ""
+    },
+    {
+      "id": "shuliang-p018-q02",
+      "chapter": 2,
+      "printedPage": 18,
+      "sourcePages": [
+        18
+      ],
+      "sourceLabel": "例 2",
+      "tutorialBlockId": "shuliang-c2-p3-q05",
+      "title": "甲乙两车 120 公里：时间差 10 分钟",
+      "stem": "甲乙两车相约从 a 地前往 120 公里外的 b 地，甲车上午八点准时出发，乙车晚出发五分钟，却早到五分钟，且两车的速度之比为 8：9，则两车的时速相差了多少千米/小时？",
+      "options": [
+        {
+          "key": "A",
+          "text": "8"
+        },
+        {
+          "key": "B",
+          "text": "9"
+        },
+        {
+          "key": "C",
+          "text": "10"
+        },
+        {
+          "key": "D",
+          "text": "11"
+        }
+      ],
+      "answer": "C",
+      "answerSource": "解析原文+复算",
+      "analysis": "破题点：路程相同，速度比 8:9，时间比 9:8；乙晚出发 5 分钟、早到 5 分钟，甲比乙多走 10 分钟。\n列式：时间差 1 份=10 分钟；甲 90 分钟=1.5 小时，速度 120÷1.5=80；乙 80 分钟=4/3 小时，速度 120÷(4/3)=90；差 10。\n易错点：时间差是 5+5=10 分钟，不是 5 分钟；速度比 8:9 对应甲:乙。",
+      "optionNotes": {
+        "C": "速度 8:9，时间 9:8，差 1 份=10 分钟；甲 90 分钟、乙 80 分钟；120/1.5=80、120/(4/3)=90，差 10。",
+        "D": "把晚出发 5 分钟加早到 5 分钟算成 5 分钟。"
+      },
+      "status": "verified",
+      "selected": true,
+      "note": ""
+    },
+    {
+      "id": "shuliang-p019-q02",
+      "chapter": 2,
+      "printedPage": 19,
+      "sourcePages": [
+        19
+      ],
+      "sourceLabel": "例 2",
+      "tutorialBlockId": "shuliang-c2-p3-q06",
+      "title": "两幅拼图：丙帮甲、乙各多久",
+      "stem": "甲乙丙三人完成同一幅拼图的时间分别需要 1 小时、1.2 小时、1.5 小时。现在有两幅拼图需要甲、乙完成，两人同时开始，丙刚开始帮助甲拼图，后来又帮助乙拼，最后两个拼图同时完成。问：丙分别帮助甲、乙多长时间？",
+      "options": [
+        {
+          "key": "A",
+          "text": "0.1 小时、0.3 小时"
+        },
+        {
+          "key": "B",
+          "text": "0.3 小时、0.5 小时"
+        },
+        {
+          "key": "C",
+          "text": "0.5 小时、0.6 小时"
+        },
+        {
+          "key": "D",
+          "text": "0.6 小时、0.2 小时"
+        }
+      ],
+      "answer": "B",
+      "answerSource": "解析原文+复算",
+      "analysis": "破题点：三人的时间比 1:1.2:1.5=10:12:15，效率比 6:5:4；两幅拼图工作量相同。\n列式：赋效率甲 6、乙 5、丙 4，一幅工程量 6；两幅共 12，三人一直工作，总时间 12÷15=0.8 小时；甲做 6×0.8=4.8，还差 1.2，丙帮 1.2÷4=0.3 小时；丙帮乙 0.8−0.3=0.5 小时。\n易错点：两幅拼图是同时完成，三人都没有休息；丙帮甲的时间不是 0.5。",
+      "optionNotes": {
+        "B": "效率比 6:5:4；两幅总量 12，合作 12/15=0.8 小时；甲 0.8 小时做 4.8，丙补 1.2 用 0.3；帮乙 0.5。",
+        "D": "把丙帮甲、乙的时间对调。"
+      },
+      "status": "verified",
+      "selected": true,
+      "note": ""
+    },
+    {
+      "id": "shuliang-p020-q02",
+      "chapter": 2,
+      "printedPage": 20,
+      "sourcePages": [
+        20
+      ],
+      "sourceLabel": "例 2",
+      "tutorialBlockId": "shuliang-c2-p3-q07",
+      "title": "柑橘采摘：人数比×速度比=采摘量比",
+      "stem": "某小区组织“情满金秋”柑橘采摘活动，参加人员按年龄分成老、中、青三组，老年组、中年组的人数之比为 5：2，中年组、青年组的人数之比为 3：4。老年组、中年组、青年组平均每人采摘速度之比为 1：2：3。已知青年组共采摘 80 斤柑橘，那么三组人员一共采摘柑橘：",
+      "options": [
+        {
+          "key": "A",
+          "text": "170 斤"
+        },
+        {
+          "key": "B",
+          "text": "212 斤"
+        },
+        {
+          "key": "C",
+          "text": "255 斤"
+        },
+        {
+          "key": "D",
+          "text": "298 斤"
+        }
+      ],
+      "answer": "A",
+      "answerSource": "解析原文+复算",
+      "analysis": "破题点：采摘量=人数×人均速度；先把人数比通分成 15:6:8，再乘速度比。\n列式：人数 15:6:8，速度 1:2:3，采摘量 15:12:24=5:4:8；青年 8 份=80，1 份=10；总 17 份=170。\n易错点：人数比要两次通分；采摘量比不是人数比。",
+      "optionNotes": {
+        "A": "人数 15:6:8，速度 1:2:3，采摘量 15:12:24=5:4:8；青年 80，总 80×17/8=170。",
+        "C": "把人数比直接当采摘量比。"
+      },
+      "status": "verified",
+      "selected": true,
+      "note": ""
+    },
+    {
+      "id": "shuliang-p021-q01",
+      "chapter": 2,
+      "printedPage": 21,
+      "sourcePages": [
+        21
+      ],
+      "sourceLabel": "例 1",
+      "tutorialBlockId": "shuliang-c2-p3-q08",
+      "title": "老张父子爬山：速度比 3:2",
+      "stem": "老张和儿子小张本来打算一起从家出发开车去爬山，出发这天因为小张还有工作要处理，晚出门半小时。经过一小时，小张追上了老张。再过 1 小时小张到达山脚，此时老张距离山脚还有 10 千米。则老张家离山脚距离多少千米？",
+      "options": [
+        {
+          "key": "A",
+          "text": "40"
+        },
+        {
+          "key": "B",
+          "text": "50"
+        },
+        {
+          "key": "C",
+          "text": "60"
+        },
+        {
+          "key": "D",
+          "text": "70"
+        }
+      ],
+      "answer": "C",
+      "answerSource": "解析原文+复算",
+      "analysis": "破题点：追及时两人路程相同，时间比 2:3，所以速度比 3:2；到山脚时两人总时间比 2:2.5。\n列式：小张 1 小时追上老张 1.5 小时的路，速度比 3:2；小张到山脚共用 2 小时，老张 2.5 小时，路程比 3×2:2×2.5=6:5；差 1 份=10 千米，总 6 份=60。\n易错点：老张先走 0.5 小时，追上时老张走了 1.5 小时；路程比不是 3:2。",
+      "optionNotes": {
+        "C": "小张 1 小时追上老张 1.5 小时路程，速度比 3:2；到山脚小张 2 小时、老张 2.5 小时，路程比 6:5；差 1 份=10，总 6 份=60。",
+        "B": "把 10 千米当成 1 份后只乘了 5。"
+      },
+      "status": "verified",
+      "selected": true,
+      "note": ""
+    },
+    {
+      "id": "shuliang-p021-q02",
+      "chapter": 2,
+      "printedPage": 21,
+      "sourcePages": [
+        21
+      ],
+      "sourceLabel": "例 2",
+      "tutorialBlockId": "shuliang-c2-p3-q09",
+      "title": "红白蓝球：白球不变，两次通分",
+      "stem": "一个袋子里红球、白球、蓝球的数量比例为 3：8：4，再向袋子中放入 14 个红球和若干个蓝球后，红球、白球、蓝球的数量比例变为 5：4：3。如果此时从袋子里取出 10 个红球、6 个白球和 2 个蓝球后，袋子里剩余红球、白球、蓝球的数量比例为：",
+      "options": [
+        {
+          "key": "A",
+          "text": "1:2:1"
+        },
+        {
+          "key": "B",
+          "text": "2:3:1"
+        },
+        {
+          "key": "C",
+          "text": "1:1:2"
+        },
+        {
+          "key": "D",
+          "text": "1:1:1"
+        }
+      ],
+      "answer": "D",
+      "answerSource": "解析原文+复算",
+      "analysis": "破题点：放入红球、蓝球时白球数量不变，以白球为桥梁把两个比例通分。\n列式：原来 3:8:4，后来 5:4:3=10:8:6；红球多 7 份=14，1 份=2；后来红 20、白 16、蓝 12；取出 10 红、6 白、2 蓝，剩 10、10、10，即 1:1:1。\n易错点：白球前后都是 8 份，不需要变；红球多 7 份对应 14 个。",
+      "optionNotes": {
+        "D": "白球不变，3:8:4 与 5:4:3=10:8:6；红多 7 份=14，1 份=2；后来 20/16/12；取出后 10/10/10=1:1:1。",
+        "C": "把后来红球算成 20 后直接减 10、6、2，顺序错。"
+      },
+      "status": "verified",
+      "selected": true,
+      "note": ""
+    },
+    {
+      "id": "shuliang-p021-q03",
+      "chapter": 2,
+      "printedPage": 21,
+      "sourcePages": [
+        21
+      ],
+      "sourceLabel": "例 3",
+      "tutorialBlockId": "shuliang-c2-p3-q10",
+      "title": "树苗重新分配：总量不变，通分到 70",
+      "stem": "植树节期间，学校组织 ABC 三个班依次所领树苗比是 7：4：3。若把树苗重新分配，使其比依次为 5：3：2，则其中一个班会比原来所得树苗多 4 棵。问该班原来所分配种植的树苗有多少棵？",
+      "options": [
+        {
+          "key": "A",
+          "text": "28"
+        },
+        {
+          "key": "B",
+          "text": "60"
+        },
+        {
+          "key": "C",
+          "text": "70"
+        },
+        {
+          "key": "D",
+          "text": "80"
+        }
+      ],
+      "answer": "D",
+      "answerSource": "解析原文+复算",
+      "analysis": "破题点：树苗总数不变，把两个比例的总份数通分到最小公倍数 70。\n列式：7:4:3=35:20:15，5:3:2=35:21:14；只有 B 班多 1 份，1 份=4 棵；B 原来 20×4=80。\n易错点：总量不变，两个比例的总份数要相同；多 4 棵的是 B 班。",
+      "optionNotes": {
+        "D": "总量不变，7:4:3=35:20:15，5:3:2=35:21:14；B 多 1 份=4，原来 20×4=80。",
+        "A": "把 A 班 35 份当成答案。"
+      },
+      "status": "verified",
+      "selected": true,
+      "note": ""
+    },
+    {
+      "id": "shuliang-p021-q04",
+      "chapter": 2,
+      "printedPage": 21,
+      "sourcePages": [
+        21
+      ],
+      "sourceLabel": "例 4",
+      "tutorialBlockId": "shuliang-c2-p3-q11",
+      "title": "红白球：两次放入，红球比白球多 80",
+      "stem": "袋子里红球与白球的数量之比是 9：3。放入若干只红球后，红球与白球数量之比变为 5：1；再放入若干只白球后，红球与白球数量之比变为 3：1。已知放入的红球比白球多 80 只。那么袋子里原来共有（ ）只球。",
+      "options": [
+        {
+          "key": "A",
+          "text": "200"
+        },
+        {
+          "key": "B",
+          "text": "220"
+        },
+        {
+          "key": "C",
+          "text": "240"
+        },
+        {
+          "key": "D",
+          "text": "260"
+        }
+      ],
+      "answer": "C",
+      "answerSource": "解析原文+复算",
+      "analysis": "破题点：第一次只加红球，白球不变；第二次只加白球，红球不变；分别通分。\n列式：原来 9:3；第一次 5:1=15:3（红加 6 份）；第二次 3:1=15:5（白加 2 份）；红比白多放 4 份=80，1 份=20；原来 12 份=240。\n易错点：第一次白球不变，第二次红球不变；两次放入的差是 6−2=4 份。",
+      "optionNotes": {
+        "C": "原来 9:3=15:5；第一次红加 6 份，第二次白加 2 份；差 4 份=80，1 份=20；原来 12×20=240。",
+        "D": "把 1 份算成 20 后乘了 13 份。"
+      },
+      "status": "verified",
+      "selected": true,
+      "note": ""
+    },
+    {
+      "id": "shuliang-p022-q01",
+      "chapter": 2,
+      "printedPage": 22,
+      "sourcePages": [
+        22
+      ],
+      "sourceLabel": "例 1",
+      "tutorialBlockId": "shuliang-c2-p3-q12",
+      "title": "甲乙两袋杂粮：总量不变",
+      "stem": "某包装车间包装甲、乙两种规格的袋装杂粮，甲、乙两袋杂粮的重量之比为 5：2，如果从甲袋中称出 2 公斤放入乙袋后，甲、乙两袋杂粮的重量之比变为 4：3。问甲袋杂粮原来重量为：",
+      "options": [
+        {
+          "key": "A",
+          "text": "8 公斤"
+        },
+        {
+          "key": "B",
+          "text": "10 公斤"
+        },
+        {
+          "key": "C",
+          "text": "12 公斤"
+        },
+        {
+          "key": "D",
+          "text": "15 公斤"
+        }
+      ],
+      "answer": "B",
+      "answerSource": "解析原文+复算",
+      "analysis": "破题点：从甲袋拿 2 公斤给乙，两袋总量不变；原来 5:2 共 7 份，后来 4:3 也共 7 份，不需要通分。\n列式：甲少 1 份=2 公斤；原来甲 5 份=10 公斤。\n易错点：总量不变，可以直接比较份数；甲少 1 份，不是 2 份。",
+      "optionNotes": {
+        "B": "总量 7 份不变；甲从 5 份变 4 份，少 1 份=2 公斤；原来 5×2=10。",
+        "C": "把乙的 3 份当成甲。"
+      },
+      "status": "verified",
+      "selected": true,
+      "note": ""
+    },
+    {
+      "id": "shuliang-p022-q02",
+      "chapter": 2,
+      "printedPage": 22,
+      "sourcePages": [
+        22
+      ],
+      "sourceLabel": "例 2",
+      "tutorialBlockId": "shuliang-c2-p3-q13",
+      "title": "小霖小蒙：年龄差不变",
+      "stem": "小霖和小蒙两人在 2022 年时的年龄之比为 7：8，2 年后，小霖和小蒙的年龄之比为 8：9，则可计算得出在 2025 年时，小霖的年龄是（ ）岁。",
+      "options": [
+        {
+          "key": "A",
+          "text": "16"
+        },
+        {
+          "key": "B",
+          "text": "17"
+        },
+        {
+          "key": "C",
+          "text": "18"
+        },
+        {
+          "key": "D",
+          "text": "19"
+        }
+      ],
+      "answer": "B",
+      "answerSource": "解析原文+复算",
+      "analysis": "破题点：两人年龄差不变，两个比例中差都是 1 份，所以 1 份对应 2 年。\n列式：7:8 与 8:9 的差都是 1 份；2 年后比例各增 1 份，1 份=2 年；2022 年小霖 7×2=14 岁，2025 年 14+3=17 岁。\n易错点：1 份=2 年，2022 年小霖 14 岁，不是 16；2025 年加 3 年。",
+      "optionNotes": {
+        "B": "年龄差 1 份不变，7:8→8:9 差都是 1 份；1 份=2 年；2022 小霖 14，2025 17。",
+        "C": "把 2024 年的 16 岁当成 2025 年。"
+      },
+      "status": "verified",
+      "selected": true,
+      "note": ""
+    },
+    {
+      "id": "shuliang-p022-q03",
+      "chapter": 2,
+      "printedPage": 22,
+      "sourcePages": [
+        22
+      ],
+      "sourceLabel": "例 3",
+      "tutorialBlockId": "shuliang-c2-p3-q14",
+      "title": "甲乙年龄：9 年前乙是甲的二倍",
+      "stem": "甲、乙两人现在的年龄之比为 3：5，9 年前乙的年龄刚好为甲的二倍，则 9 年前甲（ ）岁。",
+      "options": [
+        {
+          "key": "A",
+          "text": "18"
+        },
+        {
+          "key": "B",
+          "text": "27"
+        },
+        {
+          "key": "C",
+          "text": "36"
+        },
+        {
+          "key": "D",
+          "text": "45"
+        }
+      ],
+      "answer": "A",
+      "answerSource": "解析原文+复算",
+      "analysis": "破题点：两人年龄差不变，把 9 年前的比例 1:2 调整为与现在 3:5 可比较的形式。\n列式：现在 3:5，9 年前 1:2=2:4；3−2=1 份=9 年；9 年前甲 2 份=18 岁。\n易错点：问的是 9 年前甲的年龄，不是现在；比例要统一年龄差。",
+      "optionNotes": {
+        "A": "现在 3:5，9 年前 1:2=2:4；差 1 份=9 年；9 年前甲 2 份=18。",
+        "B": "把现在甲 3 份=27 当答案。"
+      },
+      "status": "verified",
+      "selected": true,
+      "note": ""
+    },
+    {
+      "id": "shuliang-p023-q01",
+      "chapter": 3,
+      "printedPage": 23,
+      "sourcePages": [
+        23
+      ],
+      "sourceLabel": "例 1",
+      "tutorialBlockId": "shuliang-c3-p1-q05",
+      "title": "商品降价 30 元比八折贵 10 元",
+      "stem": "某种商品如果每件降价 30 元，单价比打八折销售时贵 10 元，则这种商品的定价是多少元/件？",
+      "options": [
+        {
+          "key": "A",
+          "text": "200"
+        },
+        {
+          "key": "B",
+          "text": "250"
+        },
+        {
+          "key": "C",
+          "text": "300"
+        },
+        {
+          "key": "D",
+          "text": "350"
+        }
+      ],
+      "answer": "A",
+      "answerSource": "解析原文+复算",
+      "analysis": "破题点：降价 30 元后的价格 = 八折价格 + 10 元；设定价 x，列一元一次方程。\n列式：x−30=0.8x+10；0.2x=40；x=200。\n易错点：是「比八折贵 10 元」，不是「比八折便宜 10 元」；八折是 0.8x。",
+      "optionNotes": {
+        "A": "定价 x：x−30=0.8x+10，0.2x=40，x=200。",
+        "B": "把八折后加 10 当成 0.8x=210。"
+      },
+      "status": "verified",
+      "selected": true,
+      "note": ""
+    },
+    {
+      "id": "shuliang-p024-q02",
+      "chapter": 3,
+      "printedPage": 24,
+      "sourcePages": [
+        24
+      ],
+      "sourceLabel": "例 2",
+      "tutorialBlockId": "shuliang-c3-p1-q06",
+      "title": "原价 25 元、成本 15 元：最大利润定价",
+      "stem": "某种商品原价 25 元，成本为 15 元，每天可销售 20 个。现在每降价 1 元就可以多卖 5 个，为获得最大利润，需要按照多少元来卖？",
+      "options": [
+        {
+          "key": "A",
+          "text": "23"
+        },
+        {
+          "key": "B",
+          "text": "22"
+        },
+        {
+          "key": "C",
+          "text": "21"
+        },
+        {
+          "key": "D",
+          "text": "20"
+        }
+      ],
+      "answer": "B",
+      "answerSource": "解析原文+复算",
+      "analysis": "破题点：利润=单件利润×销量；降价 x 元后，单件利润 10−x，销量 20+5x。\n列式：利润 (10−x)(20+5x)=5(10−x)(4+x)；和定积最，10−x=4+x，x=3；售价 25−3=22。\n易错点：问的是售价，不是降价金额；x=3 时要减回原价。",
+      "optionNotes": {
+        "B": "降价 x 元，利润 (10−x)(20+5x)=5(10−x)(4+x)；10−x=4+x，x=3；售价 22。",
+        "C": "把降价 3 元当成售价 21。"
+      },
+      "status": "verified",
+      "selected": true,
+      "note": ""
+    },
+    {
+      "id": "shuliang-p025-q02",
+      "chapter": 3,
+      "printedPage": 25,
+      "sourcePages": [
+        25
+      ],
+      "sourceLabel": "例 2",
+      "tutorialBlockId": "shuliang-c3-p2-q04",
+      "title": "瑜伽/游泳馆：周长固定，正方形面积最大",
+      "stem": "某健身馆准备将一块周长为 100 米的长方形区域划为瑜伽场地，将一块周长为 160 米的长方形区域划为游泳场馆，若瑜伽场地和游泳场馆均是满足周长条件下的最大面积，问两块场地面积之差为多少平方米？",
+      "options": [
+        {
+          "key": "A",
+          "text": "625"
+        },
+        {
+          "key": "B",
+          "text": "845"
+        },
+        {
+          "key": "C",
+          "text": "975"
+        },
+        {
+          "key": "D",
+          "text": "1150"
+        }
+      ],
+      "answer": "C",
+      "answerSource": "解析原文+复算",
+      "analysis": "破题点：周长固定时，长方形越接近正方形面积越大；最大面积就是正方形。\n列式：瑜伽边长 100÷4=25，面积 625；游泳边长 160÷4=40，面积 1600；差 975。\n易错点：不是用 100×160；周长要除以 4 才是边长。",
+      "optionNotes": {
+        "C": "周长固定，正方形最大；瑜伽 (100/4)²=625，游泳 (160/4)²=1600，差 975。",
+        "D": "把 1600−625 算成 1150。"
+      },
+      "status": "verified",
+      "selected": true,
+      "note": ""
+    },
+    {
+      "id": "shuliang-p026-q02",
+      "chapter": 3,
+      "printedPage": 26,
+      "sourcePages": [
+        26
+      ],
+      "sourceLabel": "例 2",
+      "tutorialBlockId": "shuliang-c3-p2-q05",
+      "title": "9000 吨货物：大船优先",
+      "stem": "甲地有 9000 吨货物要运到乙地，大油轮载重 700 吨，小船载重量 40 吨，大油轮运一趟耗油 1400 升，小船一趟耗油 95 升，问运完这些货最少耗油多少升？",
+      "options": [
+        {
+          "key": "A",
+          "text": "18225"
+        },
+        {
+          "key": "B",
+          "text": "18260"
+        },
+        {
+          "key": "C",
+          "text": "18320"
+        },
+        {
+          "key": "D",
+          "text": "18200"
+        }
+      ],
+      "answer": "D",
+      "answerSource": "解析原文+复算",
+      "analysis": "破题点：比较每吨耗油，大船更省；先尽量用大船，再看余数怎么补。\n列式：大船每吨 1400÷700=2 升，小船 95÷40=2.375 升；9000÷700=12 余 600；余 600 用 15 小船耗 1425 升，改用 1 大船耗 1400 升；共 13 大，13×1400=18200。\n易错点：余数 600 不能只用小船，比较 15 小船与 1 大船的耗油；大船优先。",
+      "optionNotes": {
+        "D": "大船每吨 2 升、小船 2.375 升；9000/700=12 余 600；12 大 + 1 大 =13 大，耗油 18200。",
+        "A": "用 12 大 + 15 小，耗油 18225。"
+      },
+      "status": "verified",
+      "selected": true,
+      "note": ""
+    },
+    {
+      "id": "shuliang-p026-q03",
+      "chapter": 3,
+      "printedPage": 26,
+      "sourcePages": [
+        26
+      ],
+      "sourceLabel": "例 3",
+      "tutorialBlockId": "shuliang-c3-p2-q06",
+      "title": "8000 吨货物：11 大 + 8 小",
+      "stem": "甲地有 8000 吨货物要运到乙地，大油轮载重 700 吨，小船载重量 40 吨，大油轮运一趟耗油 1400 升，小船一趟耗油 95 升，问运完这些货最少耗油多少升？",
+      "options": [
+        {
+          "key": "A",
+          "text": "16160"
+        },
+        {
+          "key": "B",
+          "text": "16350"
+        },
+        {
+          "key": "C",
+          "text": "16800"
+        },
+        {
+          "key": "D",
+          "text": "19000"
+        }
+      ],
+      "answer": "A",
+      "answerSource": "解析原文+复算",
+      "analysis": "破题点：同 9000 吨题，先尽量用大船，再比较余数。\n列式：8000÷700=11 余 300；300÷40=7.5，需 8 小船；耗油 11×1400+8×95=15400+760=16160。\n易错点：300 吨需要 8 艘小船，不能向下取整成 7；12 艘大船不是最省。",
+      "optionNotes": {
+        "A": "8000/700=11 余 300；300/40=8 小船；11×1400+8×95=16160。",
+        "C": "用 12 大船算成 16800。"
+      },
+      "status": "verified",
+      "selected": true,
+      "note": ""
+    },
+    {
+      "id": "shuliang-p028-q01",
+      "chapter": 3,
+      "printedPage": 28,
+      "sourcePages": [
+        28
+      ],
+      "sourceLabel": "例 1",
+      "tutorialBlockId": "shuliang-c3-p3-q04",
+      "title": "A/B 机器配送 E/F：先假设全从 A 来",
+      "stem": "A、B 两地分别有 10 台和 6 台型号相同的机器，准备配送到 E、F 两地，其中 E 地 11 台，F 地 5 台。若每台机器从 A 到 E 和 F 的物流费用分别为 350 元和 550 元，从 B 到 E 和 F 的物流费用分别为 600 元和 900 元，则配送这 16 台机器的总物流费用最少为（ ）。",
+      "options": [
+        {
+          "key": "A",
+          "text": "7850"
+        },
+        {
+          "key": "B",
+          "text": "8100"
+        },
+        {
+          "key": "C",
+          "text": "8400"
+        },
+        {
+          "key": "D",
+          "text": "8700"
+        }
+      ],
+      "answer": "B",
+      "answerSource": "解析原文+复算",
+      "analysis": "破题点：A 到两地都更便宜，但 A 只有 10 台，不够 16 台；假设全从 A 来，再把超出部分改成 B。\n列式：全从 A 来 11×350+5×550=6600；A 只有 10 台，需改 6 台从 B 来；E 改 B 多 600−350=250，F 改 B 多 900−550=350；E 的 6 台改 B 最便宜，6600+6×250=8100。\n易错点：不是把所有 E 都改 B；要比较 E、F 改 B 的差价，选差价小的。",
+      "optionNotes": {
+        "B": "全从 A 来 11×350+5×550=6600；E 改 B 多 250，F 改 B 多 350；E 的 6 台改 B，6600+1500=8100。",
+        "C": "把 E 和 F 都改 B，算成 6600+250×6+350×?"
+      },
+      "status": "verified",
+      "selected": true,
+      "note": ""
+    },
+    {
+      "id": "shuliang-p028-q02",
+      "chapter": 3,
+      "printedPage": 28,
+      "sourcePages": [
+        28
+      ],
+      "sourceLabel": "例 2",
+      "tutorialBlockId": "shuliang-c3-p3-q05",
+      "title": "甲持股 10%：两次投资后降到 8%、5%",
+      "stem": "甲以技术入股加入某互联网初创企业，占企业总股份的 10%。随后企业先后两次引入外来投资，其中第二次投资的金额是第一次的 10 倍。在两次投资完成之后，甲持有的股份占企业总股份的比例先后下降到 8% 和 5%。那么第一次投资前公司的估算价值是第二次投资前的百分之几？",
+      "options": [
+        {
+          "key": "A",
+          "text": "24%"
+        },
+        {
+          "key": "B",
+          "text": "28%"
+        },
+        {
+          "key": "C",
+          "text": "32%"
+        },
+        {
+          "key": "D",
+          "text": "36%"
+        }
+      ],
+      "answer": "A",
+      "answerSource": "解析原文+复算",
+      "analysis": "破题点：甲的自持资本不变，总资本与持股比例成反比；把两次投资前后的总资本用 a、b 表示。\n列式：10%→8%，总资本 5:4，设第一次投资前 4a、后 5a；8%→5%，总资本 5:8，设第二次投资前 5b、后 8b；第二次投资 8b−5b=10(5a−4a)，3b=10a，a/b=3/10；第一次投资前/第二次投资前=4a/5b=4/5×3/10=24%。\n易错点：甲的自持资本不变；第二次投资是第一次的 10 倍，不是总资本。",
+      "optionNotes": {
+        "A": "甲资本不变；10%→8% 总资本 5:4；8%→5% 总资本 5:8；第二次投资=10×第一次，得 3b=10a，a/b=3/10，4a/5b=24%。",
+        "B": "把 4a/5b 算成 28%。"
+      },
+      "status": "verified",
+      "selected": true,
+      "note": ""
+    },
+    {
+      "id": "shuliang-p031-q02",
+      "chapter": 4,
+      "printedPage": 31,
+      "sourcePages": [
+        31
+      ],
+      "sourceLabel": "例 2",
+      "tutorialBlockId": "shuliang-c4-p1-q05",
+      "title": "草地变冷：草在减少的牛吃草",
+      "stem": "由于天气逐渐冷起来，牧场上的草不仅不长大，反而以固定的速度在减少。已知某块草地上的草可供 20 头牛吃 5 天，或可供 15 头牛吃 6 天。照此计算，可供多少头牛吃 10 天？",
+      "options": [
+        {
+          "key": "A",
+          "text": "3"
+        },
+        {
+          "key": "B",
+          "text": "4"
+        },
+        {
+          "key": "C",
+          "text": "5"
+        },
+        {
+          "key": "D",
+          "text": "6"
+        }
+      ],
+      "answer": "C",
+      "answerSource": "解析原文+复算",
+      "analysis": "破题点：草在减少，牛吃掉的量=初始草量−草自然减少量；两种吃法可以联立求初始量和每天减少量。\n列式：20×5=G−5d=100，15×6=G−6d=90；相减得 d=10，G=150；10 天时 10n=150−10×10=50，n=5。\n易错点：草是减少不是生长，符号不能反；10 天时草自然减少 100，不是 50。",
+      "optionNotes": {
+        "C": "设草每天减少 d、初始 G：100=G−5d，90=G−6d，得 d=10、G=150；10 天时 10n=150−100=50，n=5。",
+        "D": "把「草减少」当成「草生长」，算成 6 头。"
+      },
+      "status": "verified",
+      "selected": true,
+      "note": ""
+    },
+    {
+      "id": "shuliang-p031-q03",
+      "chapter": 4,
+      "printedPage": 31,
+      "sourcePages": [
+        31
+      ],
+      "sourceLabel": "例 3",
+      "tutorialBlockId": "shuliang-c4-p1-q06",
+      "title": "自动扶梯：时间 4:5，速度 5:4",
+      "stem": "自动扶梯以均匀的速度由下往上行驶，小李和小王要从扶梯上楼，小李每分钟走 20 级，结果小李用 4 分钟到达楼上，小王用 5 分钟到达楼上，那么扶梯共有（ ）级。",
+      "options": [
+        {
+          "key": "A",
+          "text": "80"
+        },
+        {
+          "key": "B",
+          "text": "100"
+        },
+        {
+          "key": "C",
+          "text": "110"
+        },
+        {
+          "key": "D",
+          "text": "120"
+        }
+      ],
+      "answer": "D",
+      "answerSource": "解析原文+复算",
+      "analysis": "破题点：扶梯级数=人走的速度×时间+扶梯速度×时间；两人时间比 4:5，总速度比 5:4。\n列式：小李总速度比小王多 1 份；小李每分钟走 20 级，小王 5 分钟走 100 级，两人总速度差 6 级/分；1 份=6，小李总速度 30，级数 30×4=120。\n易错点：总速度=人速+梯速，不是人速；级数用总速度×时间。",
+      "optionNotes": {
+        "D": "时间 4:5，总速度 5:4；差 1 份=6 级/分；小李总速度 30，30×4=120。",
+        "C": "把 30×4 算成 110。"
+      },
+      "status": "verified",
+      "selected": true,
+      "note": ""
+    },
+    {
+      "id": "shuliang-p033-q01",
+      "chapter": 4,
+      "printedPage": 33,
+      "sourcePages": [
+        33
+      ],
+      "sourceLabel": "例 1",
+      "tutorialBlockId": "shuliang-c4-p2-q03",
+      "title": "师徒生产配件：比较优势分工",
+      "stem": "师徒两人生产一产品，每套产品由甲乙配件各 1 个组成。师傅每天生产 150 个甲配件或 75 个乙配件；徒弟每天生产 60 个甲配件或 24 个乙配件，师徒决定合作生产，并进行合理分工，则他们工作 15 天后最多能生产该种产品的套数为：",
+      "options": [
+        {
+          "key": "A",
+          "text": "900"
+        },
+        {
+          "key": "B",
+          "text": "950"
+        },
+        {
+          "key": "C",
+          "text": "1000"
+        },
+        {
+          "key": "D",
+          "text": "1050"
+        }
+      ],
+      "answer": "D",
+      "answerSource": "解析原文+复算",
+      "analysis": "破题点：师傅做乙相对更擅长（75 vs 60），徒弟做甲相对更擅长（60 vs 24），先按比较优势分工。\n列式：徒弟 15 天做 900 个甲；师傅用 12 天做 900 个乙；师傅剩 3 天，每天 150 个甲或 75 个乙，3 天可做 150 套（1 天甲+2 天乙）；共 900+150=1050。\n易错点：不是两人都做同一种；师傅最后 3 天要按 1:2 分配甲乙。",
+      "optionNotes": {
+        "D": "师傅做乙更优、徒弟做甲更优；15 天徒弟 900 甲；师傅 12 天 900 乙；剩 3 天做 150 套；共 1050。",
+        "C": "只算了 900 套，漏掉师傅最后 3 天。"
+      },
+      "status": "verified",
+      "selected": true,
+      "note": ""
+    },
+    {
+      "id": "shuliang-p034-q02",
+      "chapter": 4,
+      "printedPage": 34,
+      "sourcePages": [
+        34
+      ],
+      "sourceLabel": "例 2",
+      "tutorialBlockId": "shuliang-c4-p3-q04",
+      "title": "甲乙合作效率提高 20%：求效率比",
+      "stem": "甲和乙两个工程队共同承担某项工程的施工任务。两队合作时各自的效率均比单独施工时高 20%。已知两队合作施工需要 25 天完工；如甲先施工 15 天后乙加入，两队合作 15 天后剩余工作乙单独施工还需要 10 天完成。问甲队的效率是乙队的多少倍？",
+      "options": [
+        {
+          "key": "A",
+          "text": "3/2"
+        },
+        {
+          "key": "B",
+          "text": "4/3"
+        },
+        {
+          "key": "C",
+          "text": "13/12"
+        },
+        {
+          "key": "D",
+          "text": "2/3"
+        }
+      ],
+      "answer": "D",
+      "answerSource": "解析原文+复算",
+      "analysis": "破题点：合作时效率提高 20%，先折成「不提高效率」的等效时间，再消除效率变化。\n列式：合作 25 天，若不提高效率需 25÷(6/5)=30 天；第二种情况甲 15 天 + 合作 15 天 + 乙 10 天，折成 15甲 + 18(甲+乙) + 10乙 = 33甲+28乙；30(甲+乙)=33甲+28乙，2甲=3乙，甲/乙=2/3。\n易错点：合作效率是各自的 1.2 倍；问甲是乙的多少倍，不要答成 3/2。",
+      "optionNotes": {
+        "D": "若合作不提高效率，合作需 30 天；第二种情况折成 30(甲+乙)=33甲+28乙；3甲=2乙，甲/乙=2/3。",
+        "A": "把甲、乙效率比倒过来。"
+      },
+      "status": "verified",
+      "selected": true,
+      "note": ""
+    },
+    {
+      "id": "shuliang-p035-q02",
+      "chapter": 4,
+      "printedPage": 35,
+      "sourcePages": [
+        35
+      ],
+      "sourceLabel": "例 2",
+      "tutorialBlockId": "shuliang-c4-p3-q05",
+      "title": "K/L 仓库：整体效率不变",
+      "stem": "甲、乙、丙三个物流公司合作完成两个仓库 K 和 L 的货物搬运任务。已知两个仓库的工作量相同，他们先在 K 工作 2 小时，完成了 K 工作量的 75%；然后乙、丙先去 L 工作，甲留在 K 继续工作，并用 3 小时完成了 K 的剩余工作量后再去 L 工作，直至任务全部完成。甲在 L 工作的总时间为：",
+      "options": [
+        {
+          "key": "A",
+          "text": "20 分钟"
+        },
+        {
+          "key": "B",
+          "text": "30 分钟"
+        },
+        {
+          "key": "C",
+          "text": "40 分钟"
+        },
+        {
+          "key": "D",
+          "text": "50 分钟"
+        }
+      ],
+      "answer": "A",
+      "answerSource": "解析原文+复算",
+      "analysis": "破题点：三人在两个仓库间流动，但始终都在工作，总效率不变；把两个仓库看成一个整体。\n列式：2 小时完成 75% 的 K，K 需要 2÷75%=8/3 小时，两个仓库共 16/3 小时；甲在 K 工作 2+3=5 小时，所以在 L 工作 16/3−5=1/3 小时=20 分钟。\n易错点：两个仓库工作量相同，总工作时间是 2 个 K；甲在 K 的 5 小时要减掉。",
+      "optionNotes": {
+        "A": "2 小时完成 75% K，K 需 8/3 小时；两仓库共 16/3 小时；甲在 K 5 小时，在 L 16/3−5=1/3 小时=20 分钟。",
+        "B": "把 1/3 小时算成 30 分钟。"
+      },
+      "status": "verified",
+      "selected": true,
+      "note": ""
+    },
+    {
+      "id": "shuliang-p036-q03",
+      "chapter": 4,
+      "printedPage": 36,
+      "sourcePages": [
+        36
+      ],
+      "sourceLabel": "例 3",
+      "tutorialBlockId": "shuliang-c4-p4-q05",
+      "title": "蚂蚁运食物：速度增加 1 米/分",
+      "stem": "一群蚂蚁将食物从 A 处运往 B 处，如果它们的速度每分钟增加 1 米，可提前 15 分钟到达；如果它们的速度每分钟再增加 2 米，则又可提前 15 分钟到达。那么 A 处到 B 处之间的路程是（ ）米。",
+      "options": [
+        {
+          "key": "A",
+          "text": "120"
+        },
+        {
+          "key": "B",
+          "text": "180"
+        },
+        {
+          "key": "C",
+          "text": "240"
+        },
+        {
+          "key": "D",
+          "text": "270"
+        }
+      ],
+      "answer": "B",
+      "answerSource": "解析原文+复算",
+      "analysis": "破题点：路程不变，速度增加、时间减少；把三种情况都写成 vt。\n列式：vt=(v+1)(t−15)=(v+3)(t−30)；由前两式得 t=15v+15，代入第三式解得 v=3、t=60；路程 3×60=180。\n易错点：第二次是「再增加 2 米」，总速度是 v+3，不是 v+2；提前 15 分钟是相对原时间。",
+      "optionNotes": {
+        "B": "vt=(v+1)(t−15)=(v+3)(t−30)；解得 v=3、t=60；路程 180。",
+        "C": "把速度增加 2 米当成 v+2。"
+      },
+      "status": "verified",
+      "selected": true,
+      "note": ""
+    },
+    {
+      "id": "shuliang-p038-q01",
+      "chapter": 4,
+      "printedPage": 38,
+      "sourcePages": [
+        38
+      ],
+      "sourceLabel": "例 1",
+      "tutorialBlockId": "shuliang-c4-p4-q06",
+      "title": "轨道检修：合作 4 小时，甲快 15 小时",
+      "stem": "轨道交通公司定期进行轨道检修工作，甲、乙两个工程队合作进行需 4 小时完成，甲队单独完成比乙队单独完成快 15 小时，则甲队单独完成需要的时间是：",
+      "options": [
+        {
+          "key": "A",
+          "text": "5 小时"
+        },
+        {
+          "key": "B",
+          "text": "6 小时"
+        },
+        {
+          "key": "C",
+          "text": "7 小时"
+        },
+        {
+          "key": "D",
+          "text": "8 小时"
+        }
+      ],
+      "answer": "A",
+      "answerSource": "解析原文+复算",
+      "analysis": "破题点：合作时间 4 小时，甲比乙快 15 小时；用工作时间表示效率，列方程。\n列式：设甲 t 小时、乙 t+15 小时；1/t+1/(t+15)=1/4；4(t+15)+4t=t(t+15)；t²+7t−60=0；(t−5)(t+12)=0；t=5。\n易错点：甲比乙快 15 小时，乙是 t+15；合作效率是两人效率之和。",
+      "optionNotes": {
+        "A": "设甲 t 小时、乙 t+15；1/t+1/(t+15)=1/4；解得 t=5。",
+        "B": "把 4+? 当成甲的时间。"
+      },
+      "status": "verified",
+      "selected": true,
+      "note": ""
+    },
+    {
+      "id": "shuliang-p038-q03",
+      "chapter": 4,
+      "printedPage": 38,
+      "sourcePages": [
+        38
+      ],
+      "sourceLabel": "例 3",
+      "tutorialBlockId": "shuliang-c4-p4-q07",
+      "title": "小王/小刘相遇后 27 分钟",
+      "stem": "小王和小刘两人分别从甲镇和乙镇同时出发，匀速相向而行，1 小时后他们在甲镇和乙镇之间的丙镇相遇，相遇后两人继续前进，小刘在小王到达乙镇之后 27 分钟到达甲镇，那么小王和小刘的速度之比为：",
+      "options": [
+        {
+          "key": "A",
+          "text": "5：4"
+        },
+        {
+          "key": "B",
+          "text": "6：5"
+        },
+        {
+          "key": "C",
+          "text": "3：2"
+        },
+        {
+          "key": "D",
+          "text": "4：3"
+        }
+      ],
+      "answer": "A",
+      "answerSource": "解析原文+复算",
+      "analysis": "破题点：相遇后继续走，属于「相遇后到达对面」模型；相遇用时²=甲超时×乙超时。\n列式：相遇用时 60 分钟，设小刘超时 t 分钟：60²=t(t+27)，t=48；小王全程 60+48=108 分钟，小刘 60+75=135 分钟；路程相同，速度比=时间反比=135:108=5:4。\n易错点：27 分钟是小刘比小王晚到的时间，不是小刘的超时；速度比是时间比的反比。",
+      "optionNotes": {
+        "A": "相遇 60 分钟；60×60=t(t+27)，t=48；小王全程 108、小刘 135，时间比 4:5，速度比 5:4。",
+        "B": "把 27 分钟直接当时间差。"
       },
       "status": "verified",
       "selected": true,

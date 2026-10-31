@@ -406,6 +406,144 @@
       "defaultShowAnalysis": false
     },
     {
+      "id": "shuliang-c2-p2-q05",
+      "type": "example-reveal",
+      "source": "例 3 · 原稿 p.15",
+      "title": "货车往返：满载 60、空车 90",
+      "isRealQuestion": true,
+      "wrongNotebookEligible": false,
+      "stem": "某公司有一批货物需要从 A 地运往 B 地，装满货物时，货车速度为 60 千米/小时，空车时速度为满载时的 1.5 倍，已知货车从 A 地出发再返回 A 地用时 3 个小时（不考虑在 B 地的停留时间），则 AB 两地距离是（ ）千米。",
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "108"
+            }
+          ],
+          "note": "满载 60、空车 90，速度比 2:3，时间比 3:2；总 3 小时，去 1.8 小时；1.8×60=108。",
+          "noteTone": "positive"
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "110"
+            }
+          ],
+          "note": "把 3 小时平均分成 1.5 和 1.5。",
+          "noteTone": "negative"
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "112"
+            }
+          ]
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "114"
+            }
+          ]
+        }
+      ],
+      "answer": "A",
+      "answerVerified": true,
+      "answerSource": "解析原文+复算",
+      "analysis": [
+        [
+          {
+            "text": "破题点：往返路程相同，速度比 60:90=2:3，时间比 3:2；总时间 3 小时。"
+          }
+        ],
+        [
+          {
+            "text": "列式：去程时间 3×3/5=1.8 小时；距离 1.8×60=108 千米。"
+          }
+        ],
+        [
+          {
+            "text": "易错点：空车速度是 90，不是 60；时间比是速度比的反比。"
+          }
+        ]
+      ],
+      "showAnalysisToggle": true,
+      "defaultShowAnalysis": false
+    },
+    {
+      "id": "shuliang-c2-p2-q06",
+      "type": "example-reveal",
+      "source": "例 1 · 原稿 p.16",
+      "title": "红蓝黑签字笔：两次比例通分",
+      "isRealQuestion": true,
+      "wrongNotebookEligible": false,
+      "stem": "某公司按 1：3：4 的比例订购了一批红色、蓝色、黑色的签字笔，实际使用时发现三种颜色的笔消耗比例为 1：4：5。当某种颜色的签字笔用完时，发现另两种颜色的签字笔共剩下 100 盒。此时又购进三种颜色签字笔总共 900 盒，从而使三种颜色的签字笔可以同时用完。问新购进黑色签字笔多少盒？",
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "450"
+            }
+          ],
+          "note": "购买 4:12:16、消耗 3:12:15，红黑各剩 1 份=50；共 1000 盒按 3:12:15 分，黑 500；新购 500−50=450。",
+          "noteTone": "positive"
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "425"
+            }
+          ]
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "500"
+            }
+          ],
+          "note": "把新购 900 盒全按黑色占 5/9 算成 500。",
+          "noteTone": "negative"
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "475"
+            }
+          ]
+        }
+      ],
+      "answer": "A",
+      "answerVerified": true,
+      "answerSource": "解析原文+复算",
+      "analysis": [
+        [
+          {
+            "text": "破题点：蓝色最先用完，以蓝色为桥梁把购买和消耗比例通分。"
+          }
+        ],
+        [
+          {
+            "text": "列式：购买 1:3:4=4:12:16，消耗 3:12:15；红剩 1 份、黑剩 1 份，共 100 盒，每份 50；原有黑 16×50=800，消耗 15×50=750，剩 50；新购后共 1000 盒，黑占 5/9=500；新购 500−50=450。"
+          }
+        ],
+        [
+          {
+            "text": "易错点：新购后总数是 1000 盒（原有剩余 100 + 新购 900），不是 900；黑色新购要减掉原有剩余的 50。"
+          }
+        ]
+      ],
+      "showAnalysisToggle": true,
+      "defaultShowAnalysis": false
+    },
+    {
       "id": "shuliang-c2-p2-b6",
       "type": "tip",
       "variant": "warning",

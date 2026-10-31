@@ -398,6 +398,213 @@
       "defaultShowAnalysis": false
     },
     {
+      "id": "shuliang-c4-p4-q05",
+      "type": "example-reveal",
+      "source": "例 3 · 原稿 p.36",
+      "title": "蚂蚁运食物：速度增加 1 米/分",
+      "isRealQuestion": true,
+      "wrongNotebookEligible": false,
+      "stem": "一群蚂蚁将食物从 A 处运往 B 处，如果它们的速度每分钟增加 1 米，可提前 15 分钟到达；如果它们的速度每分钟再增加 2 米，则又可提前 15 分钟到达。那么 A 处到 B 处之间的路程是（ ）米。",
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "120"
+            }
+          ]
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "180"
+            }
+          ],
+          "note": "vt=(v+1)(t−15)=(v+3)(t−30)；解得 v=3、t=60；路程 180。",
+          "noteTone": "positive"
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "240"
+            }
+          ],
+          "note": "把速度增加 2 米当成 v+2。",
+          "noteTone": "negative"
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "270"
+            }
+          ]
+        }
+      ],
+      "answer": "B",
+      "answerVerified": true,
+      "answerSource": "解析原文+复算",
+      "analysis": [
+        [
+          {
+            "text": "破题点：路程不变，速度增加、时间减少；把三种情况都写成 vt。"
+          }
+        ],
+        [
+          {
+            "text": "列式：vt=(v+1)(t−15)=(v+3)(t−30)；由前两式得 t=15v+15，代入第三式解得 v=3、t=60；路程 3×60=180。"
+          }
+        ],
+        [
+          {
+            "text": "易错点：第二次是「再增加 2 米」，总速度是 v+3，不是 v+2；提前 15 分钟是相对原时间。"
+          }
+        ]
+      ],
+      "showAnalysisToggle": true,
+      "defaultShowAnalysis": false
+    },
+    {
+      "id": "shuliang-c4-p4-q06",
+      "type": "example-reveal",
+      "source": "例 1 · 原稿 p.38",
+      "title": "轨道检修：合作 4 小时，甲快 15 小时",
+      "isRealQuestion": true,
+      "wrongNotebookEligible": false,
+      "stem": "轨道交通公司定期进行轨道检修工作，甲、乙两个工程队合作进行需 4 小时完成，甲队单独完成比乙队单独完成快 15 小时，则甲队单独完成需要的时间是：",
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "5 小时"
+            }
+          ],
+          "note": "设甲 t 小时、乙 t+15；1/t+1/(t+15)=1/4；解得 t=5。",
+          "noteTone": "positive"
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "6 小时"
+            }
+          ],
+          "note": "把 4+? 当成甲的时间。",
+          "noteTone": "negative"
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "7 小时"
+            }
+          ]
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "8 小时"
+            }
+          ]
+        }
+      ],
+      "answer": "A",
+      "answerVerified": true,
+      "answerSource": "解析原文+复算",
+      "analysis": [
+        [
+          {
+            "text": "破题点：合作时间 4 小时，甲比乙快 15 小时；用工作时间表示效率，列方程。"
+          }
+        ],
+        [
+          {
+            "text": "列式：设甲 t 小时、乙 t+15 小时；1/t+1/(t+15)=1/4；4(t+15)+4t=t(t+15)；t²+7t−60=0；(t−5)(t+12)=0；t=5。"
+          }
+        ],
+        [
+          {
+            "text": "易错点：甲比乙快 15 小时，乙是 t+15；合作效率是两人效率之和。"
+          }
+        ]
+      ],
+      "showAnalysisToggle": true,
+      "defaultShowAnalysis": false
+    },
+    {
+      "id": "shuliang-c4-p4-q07",
+      "type": "example-reveal",
+      "source": "例 3 · 原稿 p.38",
+      "title": "小王/小刘相遇后 27 分钟",
+      "isRealQuestion": true,
+      "wrongNotebookEligible": false,
+      "stem": "小王和小刘两人分别从甲镇和乙镇同时出发，匀速相向而行，1 小时后他们在甲镇和乙镇之间的丙镇相遇，相遇后两人继续前进，小刘在小王到达乙镇之后 27 分钟到达甲镇，那么小王和小刘的速度之比为：",
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "5：4"
+            }
+          ],
+          "note": "相遇 60 分钟；60×60=t(t+27)，t=48；小王全程 108、小刘 135，时间比 4:5，速度比 5:4。",
+          "noteTone": "positive"
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "6：5"
+            }
+          ],
+          "note": "把 27 分钟直接当时间差。",
+          "noteTone": "negative"
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "3：2"
+            }
+          ]
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "4：3"
+            }
+          ]
+        }
+      ],
+      "answer": "A",
+      "answerVerified": true,
+      "answerSource": "解析原文+复算",
+      "analysis": [
+        [
+          {
+            "text": "破题点：相遇后继续走，属于「相遇后到达对面」模型；相遇用时²=甲超时×乙超时。"
+          }
+        ],
+        [
+          {
+            "text": "列式：相遇用时 60 分钟，设小刘超时 t 分钟：60²=t(t+27)，t=48；小王全程 60+48=108 分钟，小刘 60+75=135 分钟；路程相同，速度比=时间反比=135:108=5:4。"
+          }
+        ],
+        [
+          {
+            "text": "易错点：27 分钟是小刘比小王晚到的时间，不是小刘的超时；速度比是时间比的反比。"
+          }
+        ]
+      ],
+      "showAnalysisToggle": true,
+      "defaultShowAnalysis": false
+    },
+    {
       "id": "shuliang-c4-p4-b6",
       "type": "tip",
       "variant": "warning",

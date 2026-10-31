@@ -404,6 +404,696 @@
       "defaultShowAnalysis": false
     },
     {
+      "id": "shuliang-c2-p3-q05",
+      "type": "example-reveal",
+      "source": "例 2 · 原稿 p.18",
+      "title": "甲乙两车 120 公里：时间差 10 分钟",
+      "isRealQuestion": true,
+      "wrongNotebookEligible": false,
+      "stem": "甲乙两车相约从 a 地前往 120 公里外的 b 地，甲车上午八点准时出发，乙车晚出发五分钟，却早到五分钟，且两车的速度之比为 8：9，则两车的时速相差了多少千米/小时？",
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "8"
+            }
+          ]
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "9"
+            }
+          ]
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "10"
+            }
+          ],
+          "note": "速度 8:9，时间 9:8，差 1 份=10 分钟；甲 90 分钟、乙 80 分钟；120/1.5=80、120/(4/3)=90，差 10。",
+          "noteTone": "positive"
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "11"
+            }
+          ],
+          "note": "把晚出发 5 分钟加早到 5 分钟算成 5 分钟。",
+          "noteTone": "negative"
+        }
+      ],
+      "answer": "C",
+      "answerVerified": true,
+      "answerSource": "解析原文+复算",
+      "analysis": [
+        [
+          {
+            "text": "破题点：路程相同，速度比 8:9，时间比 9:8；乙晚出发 5 分钟、早到 5 分钟，甲比乙多走 10 分钟。"
+          }
+        ],
+        [
+          {
+            "text": "列式：时间差 1 份=10 分钟；甲 90 分钟=1.5 小时，速度 120÷1.5=80；乙 80 分钟=4/3 小时，速度 120÷(4/3)=90；差 10。"
+          }
+        ],
+        [
+          {
+            "text": "易错点：时间差是 5+5=10 分钟，不是 5 分钟；速度比 8:9 对应甲:乙。"
+          }
+        ]
+      ],
+      "showAnalysisToggle": true,
+      "defaultShowAnalysis": false
+    },
+    {
+      "id": "shuliang-c2-p3-q06",
+      "type": "example-reveal",
+      "source": "例 2 · 原稿 p.19",
+      "title": "两幅拼图：丙帮甲、乙各多久",
+      "isRealQuestion": true,
+      "wrongNotebookEligible": false,
+      "stem": "甲乙丙三人完成同一幅拼图的时间分别需要 1 小时、1.2 小时、1.5 小时。现在有两幅拼图需要甲、乙完成，两人同时开始，丙刚开始帮助甲拼图，后来又帮助乙拼，最后两个拼图同时完成。问：丙分别帮助甲、乙多长时间？",
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "0.1 小时、0.3 小时"
+            }
+          ]
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "0.3 小时、0.5 小时"
+            }
+          ],
+          "note": "效率比 6:5:4；两幅总量 12，合作 12/15=0.8 小时；甲 0.8 小时做 4.8，丙补 1.2 用 0.3；帮乙 0.5。",
+          "noteTone": "positive"
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "0.5 小时、0.6 小时"
+            }
+          ]
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "0.6 小时、0.2 小时"
+            }
+          ],
+          "note": "把丙帮甲、乙的时间对调。",
+          "noteTone": "negative"
+        }
+      ],
+      "answer": "B",
+      "answerVerified": true,
+      "answerSource": "解析原文+复算",
+      "analysis": [
+        [
+          {
+            "text": "破题点：三人的时间比 1:1.2:1.5=10:12:15，效率比 6:5:4；两幅拼图工作量相同。"
+          }
+        ],
+        [
+          {
+            "text": "列式：赋效率甲 6、乙 5、丙 4，一幅工程量 6；两幅共 12，三人一直工作，总时间 12÷15=0.8 小时；甲做 6×0.8=4.8，还差 1.2，丙帮 1.2÷4=0.3 小时；丙帮乙 0.8−0.3=0.5 小时。"
+          }
+        ],
+        [
+          {
+            "text": "易错点：两幅拼图是同时完成，三人都没有休息；丙帮甲的时间不是 0.5。"
+          }
+        ]
+      ],
+      "showAnalysisToggle": true,
+      "defaultShowAnalysis": false
+    },
+    {
+      "id": "shuliang-c2-p3-q07",
+      "type": "example-reveal",
+      "source": "例 2 · 原稿 p.20",
+      "title": "柑橘采摘：人数比×速度比=采摘量比",
+      "isRealQuestion": true,
+      "wrongNotebookEligible": false,
+      "stem": "某小区组织“情满金秋”柑橘采摘活动，参加人员按年龄分成老、中、青三组，老年组、中年组的人数之比为 5：2，中年组、青年组的人数之比为 3：4。老年组、中年组、青年组平均每人采摘速度之比为 1：2：3。已知青年组共采摘 80 斤柑橘，那么三组人员一共采摘柑橘：",
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "170 斤"
+            }
+          ],
+          "note": "人数 15:6:8，速度 1:2:3，采摘量 15:12:24=5:4:8；青年 80，总 80×17/8=170。",
+          "noteTone": "positive"
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "212 斤"
+            }
+          ]
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "255 斤"
+            }
+          ],
+          "note": "把人数比直接当采摘量比。",
+          "noteTone": "negative"
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "298 斤"
+            }
+          ]
+        }
+      ],
+      "answer": "A",
+      "answerVerified": true,
+      "answerSource": "解析原文+复算",
+      "analysis": [
+        [
+          {
+            "text": "破题点：采摘量=人数×人均速度；先把人数比通分成 15:6:8，再乘速度比。"
+          }
+        ],
+        [
+          {
+            "text": "列式：人数 15:6:8，速度 1:2:3，采摘量 15:12:24=5:4:8；青年 8 份=80，1 份=10；总 17 份=170。"
+          }
+        ],
+        [
+          {
+            "text": "易错点：人数比要两次通分；采摘量比不是人数比。"
+          }
+        ]
+      ],
+      "showAnalysisToggle": true,
+      "defaultShowAnalysis": false
+    },
+    {
+      "id": "shuliang-c2-p3-q08",
+      "type": "example-reveal",
+      "source": "例 1 · 原稿 p.21",
+      "title": "老张父子爬山：速度比 3:2",
+      "isRealQuestion": true,
+      "wrongNotebookEligible": false,
+      "stem": "老张和儿子小张本来打算一起从家出发开车去爬山，出发这天因为小张还有工作要处理，晚出门半小时。经过一小时，小张追上了老张。再过 1 小时小张到达山脚，此时老张距离山脚还有 10 千米。则老张家离山脚距离多少千米？",
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "40"
+            }
+          ]
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "50"
+            }
+          ],
+          "note": "把 10 千米当成 1 份后只乘了 5。",
+          "noteTone": "negative"
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "60"
+            }
+          ],
+          "note": "小张 1 小时追上老张 1.5 小时路程，速度比 3:2；到山脚小张 2 小时、老张 2.5 小时，路程比 6:5；差 1 份=10，总 6 份=60。",
+          "noteTone": "positive"
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "70"
+            }
+          ]
+        }
+      ],
+      "answer": "C",
+      "answerVerified": true,
+      "answerSource": "解析原文+复算",
+      "analysis": [
+        [
+          {
+            "text": "破题点：追及时两人路程相同，时间比 2:3，所以速度比 3:2；到山脚时两人总时间比 2:2.5。"
+          }
+        ],
+        [
+          {
+            "text": "列式：小张 1 小时追上老张 1.5 小时的路，速度比 3:2；小张到山脚共用 2 小时，老张 2.5 小时，路程比 3×2:2×2.5=6:5；差 1 份=10 千米，总 6 份=60。"
+          }
+        ],
+        [
+          {
+            "text": "易错点：老张先走 0.5 小时，追上时老张走了 1.5 小时；路程比不是 3:2。"
+          }
+        ]
+      ],
+      "showAnalysisToggle": true,
+      "defaultShowAnalysis": false
+    },
+    {
+      "id": "shuliang-c2-p3-q09",
+      "type": "example-reveal",
+      "source": "例 2 · 原稿 p.21",
+      "title": "红白蓝球：白球不变，两次通分",
+      "isRealQuestion": true,
+      "wrongNotebookEligible": false,
+      "stem": "一个袋子里红球、白球、蓝球的数量比例为 3：8：4，再向袋子中放入 14 个红球和若干个蓝球后，红球、白球、蓝球的数量比例变为 5：4：3。如果此时从袋子里取出 10 个红球、6 个白球和 2 个蓝球后，袋子里剩余红球、白球、蓝球的数量比例为：",
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "1:2:1"
+            }
+          ]
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "2:3:1"
+            }
+          ]
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "1:1:2"
+            }
+          ],
+          "note": "把后来红球算成 20 后直接减 10、6、2，顺序错。",
+          "noteTone": "negative"
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "1:1:1"
+            }
+          ],
+          "note": "白球不变，3:8:4 与 5:4:3=10:8:6；红多 7 份=14，1 份=2；后来 20/16/12；取出后 10/10/10=1:1:1。",
+          "noteTone": "positive"
+        }
+      ],
+      "answer": "D",
+      "answerVerified": true,
+      "answerSource": "解析原文+复算",
+      "analysis": [
+        [
+          {
+            "text": "破题点：放入红球、蓝球时白球数量不变，以白球为桥梁把两个比例通分。"
+          }
+        ],
+        [
+          {
+            "text": "列式：原来 3:8:4，后来 5:4:3=10:8:6；红球多 7 份=14，1 份=2；后来红 20、白 16、蓝 12；取出 10 红、6 白、2 蓝，剩 10、10、10，即 1:1:1。"
+          }
+        ],
+        [
+          {
+            "text": "易错点：白球前后都是 8 份，不需要变；红球多 7 份对应 14 个。"
+          }
+        ]
+      ],
+      "showAnalysisToggle": true,
+      "defaultShowAnalysis": false
+    },
+    {
+      "id": "shuliang-c2-p3-q10",
+      "type": "example-reveal",
+      "source": "例 3 · 原稿 p.21",
+      "title": "树苗重新分配：总量不变，通分到 70",
+      "isRealQuestion": true,
+      "wrongNotebookEligible": false,
+      "stem": "植树节期间，学校组织 ABC 三个班依次所领树苗比是 7：4：3。若把树苗重新分配，使其比依次为 5：3：2，则其中一个班会比原来所得树苗多 4 棵。问该班原来所分配种植的树苗有多少棵？",
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "28"
+            }
+          ],
+          "note": "把 A 班 35 份当成答案。",
+          "noteTone": "negative"
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "60"
+            }
+          ]
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "70"
+            }
+          ]
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "80"
+            }
+          ],
+          "note": "总量不变，7:4:3=35:20:15，5:3:2=35:21:14；B 多 1 份=4，原来 20×4=80。",
+          "noteTone": "positive"
+        }
+      ],
+      "answer": "D",
+      "answerVerified": true,
+      "answerSource": "解析原文+复算",
+      "analysis": [
+        [
+          {
+            "text": "破题点：树苗总数不变，把两个比例的总份数通分到最小公倍数 70。"
+          }
+        ],
+        [
+          {
+            "text": "列式：7:4:3=35:20:15，5:3:2=35:21:14；只有 B 班多 1 份，1 份=4 棵；B 原来 20×4=80。"
+          }
+        ],
+        [
+          {
+            "text": "易错点：总量不变，两个比例的总份数要相同；多 4 棵的是 B 班。"
+          }
+        ]
+      ],
+      "showAnalysisToggle": true,
+      "defaultShowAnalysis": false
+    },
+    {
+      "id": "shuliang-c2-p3-q11",
+      "type": "example-reveal",
+      "source": "例 4 · 原稿 p.21",
+      "title": "红白球：两次放入，红球比白球多 80",
+      "isRealQuestion": true,
+      "wrongNotebookEligible": false,
+      "stem": "袋子里红球与白球的数量之比是 9：3。放入若干只红球后，红球与白球数量之比变为 5：1；再放入若干只白球后，红球与白球数量之比变为 3：1。已知放入的红球比白球多 80 只。那么袋子里原来共有（ ）只球。",
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "200"
+            }
+          ]
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "220"
+            }
+          ]
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "240"
+            }
+          ],
+          "note": "原来 9:3=15:5；第一次红加 6 份，第二次白加 2 份；差 4 份=80，1 份=20；原来 12×20=240。",
+          "noteTone": "positive"
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "260"
+            }
+          ],
+          "note": "把 1 份算成 20 后乘了 13 份。",
+          "noteTone": "negative"
+        }
+      ],
+      "answer": "C",
+      "answerVerified": true,
+      "answerSource": "解析原文+复算",
+      "analysis": [
+        [
+          {
+            "text": "破题点：第一次只加红球，白球不变；第二次只加白球，红球不变；分别通分。"
+          }
+        ],
+        [
+          {
+            "text": "列式：原来 9:3；第一次 5:1=15:3（红加 6 份）；第二次 3:1=15:5（白加 2 份）；红比白多放 4 份=80，1 份=20；原来 12 份=240。"
+          }
+        ],
+        [
+          {
+            "text": "易错点：第一次白球不变，第二次红球不变；两次放入的差是 6−2=4 份。"
+          }
+        ]
+      ],
+      "showAnalysisToggle": true,
+      "defaultShowAnalysis": false
+    },
+    {
+      "id": "shuliang-c2-p3-q12",
+      "type": "example-reveal",
+      "source": "例 1 · 原稿 p.22",
+      "title": "甲乙两袋杂粮：总量不变",
+      "isRealQuestion": true,
+      "wrongNotebookEligible": false,
+      "stem": "某包装车间包装甲、乙两种规格的袋装杂粮，甲、乙两袋杂粮的重量之比为 5：2，如果从甲袋中称出 2 公斤放入乙袋后，甲、乙两袋杂粮的重量之比变为 4：3。问甲袋杂粮原来重量为：",
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "8 公斤"
+            }
+          ]
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "10 公斤"
+            }
+          ],
+          "note": "总量 7 份不变；甲从 5 份变 4 份，少 1 份=2 公斤；原来 5×2=10。",
+          "noteTone": "positive"
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "12 公斤"
+            }
+          ],
+          "note": "把乙的 3 份当成甲。",
+          "noteTone": "negative"
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "15 公斤"
+            }
+          ]
+        }
+      ],
+      "answer": "B",
+      "answerVerified": true,
+      "answerSource": "解析原文+复算",
+      "analysis": [
+        [
+          {
+            "text": "破题点：从甲袋拿 2 公斤给乙，两袋总量不变；原来 5:2 共 7 份，后来 4:3 也共 7 份，不需要通分。"
+          }
+        ],
+        [
+          {
+            "text": "列式：甲少 1 份=2 公斤；原来甲 5 份=10 公斤。"
+          }
+        ],
+        [
+          {
+            "text": "易错点：总量不变，可以直接比较份数；甲少 1 份，不是 2 份。"
+          }
+        ]
+      ],
+      "showAnalysisToggle": true,
+      "defaultShowAnalysis": false
+    },
+    {
+      "id": "shuliang-c2-p3-q13",
+      "type": "example-reveal",
+      "source": "例 2 · 原稿 p.22",
+      "title": "小霖小蒙：年龄差不变",
+      "isRealQuestion": true,
+      "wrongNotebookEligible": false,
+      "stem": "小霖和小蒙两人在 2022 年时的年龄之比为 7：8，2 年后，小霖和小蒙的年龄之比为 8：9，则可计算得出在 2025 年时，小霖的年龄是（ ）岁。",
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "16"
+            }
+          ]
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "17"
+            }
+          ],
+          "note": "年龄差 1 份不变，7:8→8:9 差都是 1 份；1 份=2 年；2022 小霖 14，2025 17。",
+          "noteTone": "positive"
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "18"
+            }
+          ],
+          "note": "把 2024 年的 16 岁当成 2025 年。",
+          "noteTone": "negative"
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "19"
+            }
+          ]
+        }
+      ],
+      "answer": "B",
+      "answerVerified": true,
+      "answerSource": "解析原文+复算",
+      "analysis": [
+        [
+          {
+            "text": "破题点：两人年龄差不变，两个比例中差都是 1 份，所以 1 份对应 2 年。"
+          }
+        ],
+        [
+          {
+            "text": "列式：7:8 与 8:9 的差都是 1 份；2 年后比例各增 1 份，1 份=2 年；2022 年小霖 7×2=14 岁，2025 年 14+3=17 岁。"
+          }
+        ],
+        [
+          {
+            "text": "易错点：1 份=2 年，2022 年小霖 14 岁，不是 16；2025 年加 3 年。"
+          }
+        ]
+      ],
+      "showAnalysisToggle": true,
+      "defaultShowAnalysis": false
+    },
+    {
+      "id": "shuliang-c2-p3-q14",
+      "type": "example-reveal",
+      "source": "例 3 · 原稿 p.22",
+      "title": "甲乙年龄：9 年前乙是甲的二倍",
+      "isRealQuestion": true,
+      "wrongNotebookEligible": false,
+      "stem": "甲、乙两人现在的年龄之比为 3：5，9 年前乙的年龄刚好为甲的二倍，则 9 年前甲（ ）岁。",
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "18"
+            }
+          ],
+          "note": "现在 3:5，9 年前 1:2=2:4；差 1 份=9 年；9 年前甲 2 份=18。",
+          "noteTone": "positive"
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "27"
+            }
+          ],
+          "note": "把现在甲 3 份=27 当答案。",
+          "noteTone": "negative"
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "36"
+            }
+          ]
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "45"
+            }
+          ]
+        }
+      ],
+      "answer": "A",
+      "answerVerified": true,
+      "answerSource": "解析原文+复算",
+      "analysis": [
+        [
+          {
+            "text": "破题点：两人年龄差不变，把 9 年前的比例 1:2 调整为与现在 3:5 可比较的形式。"
+          }
+        ],
+        [
+          {
+            "text": "列式：现在 3:5，9 年前 1:2=2:4；3−2=1 份=9 年；9 年前甲 2 份=18 岁。"
+          }
+        ],
+        [
+          {
+            "text": "易错点：问的是 9 年前甲的年龄，不是现在；比例要统一年龄差。"
+          }
+        ]
+      ],
+      "showAnalysisToggle": true,
+      "defaultShowAnalysis": false
+    },
+    {
       "id": "shuliang-c2-p3-b6",
       "type": "tip",
       "variant": "warning",

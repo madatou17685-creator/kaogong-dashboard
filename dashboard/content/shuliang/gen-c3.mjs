@@ -107,6 +107,8 @@ function buildP1() {
       inventoryQuestion("shuliang-c3-p1-q02"),
       inventoryQuestion("shuliang-c3-p1-q03"),
       inventoryQuestion("shuliang-c3-p1-q04"),
+      inventoryQuestion("shuliang-c3-p1-q05"),
+      inventoryQuestion("shuliang-c3-p1-q06"),
       {
         id: block(p, 6),
         type: "tip",
@@ -220,6 +222,9 @@ function buildP2() {
       inventoryQuestion("shuliang-c3-p2-q01"),
       inventoryQuestion("shuliang-c3-p2-q02"),
       inventoryQuestion("shuliang-c3-p2-q03"),
+      inventoryQuestion("shuliang-c3-p2-q04"),
+      inventoryQuestion("shuliang-c3-p2-q05"),
+      inventoryQuestion("shuliang-c3-p2-q06"),
       {
         id: block(p, 6),
         type: "tip",
@@ -334,6 +339,8 @@ function buildP3() {
       inventoryQuestion("shuliang-c3-p3-q01"),
       inventoryQuestion("shuliang-c3-p3-q02"),
       inventoryQuestion("shuliang-c3-p3-q03"),
+      inventoryQuestion("shuliang-c3-p3-q04"),
+      inventoryQuestion("shuliang-c3-p3-q05"),
       {
         id: block(p, 6),
         type: "tip",

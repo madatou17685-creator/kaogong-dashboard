@@ -417,6 +417,213 @@
       "defaultShowAnalysis": false
     },
     {
+      "id": "shuliang-c2-p1-q05",
+      "type": "example-reveal",
+      "source": "例 1 · 原稿 p.14",
+      "title": "植树队：乙种 250 棵时丙种 220 棵",
+      "isRealQuestion": true,
+      "wrongNotebookEligible": false,
+      "stem": "甲、乙、丙三个植树队同时各种 400 棵树，当甲队把 400 棵树全部种完时，乙队还有 150 棵树没种，丙队才种了 220 棵树。当乙队全部种完时，丙队还有多少棵树没种？",
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "48"
+            }
+          ],
+          "note": "乙:丙效率 250:220=25:22；乙种完 400 时，丙种 400×22/25=352，剩 48。",
+          "noteTone": "positive"
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "52"
+            }
+          ]
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "66"
+            }
+          ]
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "74"
+            }
+          ],
+          "note": "把 400−220=180 当答案。",
+          "noteTone": "negative"
+        }
+      ],
+      "answer": "A",
+      "answerVerified": true,
+      "answerSource": "解析原文+复算",
+      "analysis": [
+        [
+          {
+            "text": "破题点：同一段时间内，工作量与效率成正比；先求乙、丙的效率比。"
+          }
+        ],
+        [
+          {
+            "text": "列式：甲完成 400 时，乙完成 250、丙完成 220，乙:丙=250:220=25:22；乙完成 400 时，丙完成 400×22/25=352；丙还剩 400−352=48。"
+          }
+        ],
+        [
+          {
+            "text": "易错点：乙还剩 150，所以乙完成 250，不是 400；丙的剩余是 48，不是 180。"
+          }
+        ]
+      ],
+      "showAnalysisToggle": true,
+      "defaultShowAnalysis": false
+    },
+    {
+      "id": "shuliang-c2-p1-q06",
+      "type": "example-reveal",
+      "source": "例 2 · 原稿 p.14",
+      "title": "A/B 两队合作：时间比 2:3",
+      "isRealQuestion": true,
+      "wrongNotebookEligible": false,
+      "stem": "一项工程，若交给 A 队施工，需要 20 天，若交给 B 队，需要 30 天，如果交给他们两队一起施工，需要多少天完成？",
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "10"
+            }
+          ]
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "11"
+            }
+          ]
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "12"
+            }
+          ],
+          "note": "时间比 20:30=2:3，效率比 3:2；赋效率 3、2，总量 60；合作 60÷5=12。",
+          "noteTone": "positive"
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "15"
+            }
+          ],
+          "note": "把 30÷2=15 当合作时间。",
+          "noteTone": "negative"
+        }
+      ],
+      "answer": "C",
+      "answerVerified": true,
+      "answerSource": "解析原文+复算",
+      "analysis": [
+        [
+          {
+            "text": "破题点：工程量相同，时间与效率成反比；先求效率比，再赋值得总量。"
+          }
+        ],
+        [
+          {
+            "text": "列式：A、B 时间比 2:3，效率比 3:2；赋 A 效率 3、B 效率 2，总量 20×3=60；合作效率 5，时间 60÷5=12。"
+          }
+        ],
+        [
+          {
+            "text": "易错点：合作时间不是两人单独时间的平均；效率比是时间比的反比。"
+          }
+        ]
+      ],
+      "showAnalysisToggle": true,
+      "defaultShowAnalysis": false
+    },
+    {
+      "id": "shuliang-c2-p1-q07",
+      "type": "example-reveal",
+      "source": "例 3 · 原稿 p.14",
+      "title": "智能设备：开机 N 分钟，待机也 N 分钟",
+      "isRealQuestion": true,
+      "wrongNotebookEligible": false,
+      "stem": "某智能设备满电情况下不接外部电源，可以开机使用 3 小时或者待机 51 小时，现在满电且不接外部电源情况下，开机使用 N 分钟后，剩余电量的待机时长也是 N 分钟，问 N 是多少？",
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "140"
+            }
+          ]
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "150"
+            }
+          ]
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "160"
+            }
+          ],
+          "note": "把开机 3 小时当 180 分钟，忘了待机也耗电。",
+          "noteTone": "negative"
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "170"
+            }
+          ],
+          "note": "总电量 51×60 分钟待机；开机:待机耗电 17:1；17N+N=3060，N=170。",
+          "noteTone": "positive"
+        }
+      ],
+      "answer": "D",
+      "answerVerified": true,
+      "answerSource": "解析原文+复算",
+      "analysis": [
+        [
+          {
+            "text": "破题点：总电量相同，开机 3 小时=180 分钟、待机 51 小时=3060 分钟，耗电效率比 17:1。"
+          }
+        ],
+        [
+          {
+            "text": "列式：设待机每分钟耗电 1，开机 17；开机 N 分钟耗 17N，待机 N 分钟耗 N；17N+N=3060，N=170。"
+          }
+        ],
+        [
+          {
+            "text": "易错点：剩余待机时长也要耗电，不能只算开机；单位统一成分钟。"
+          }
+        ]
+      ],
+      "showAnalysisToggle": true,
+      "defaultShowAnalysis": false
+    },
+    {
       "id": "shuliang-c2-p1-b6",
       "type": "tip",
       "variant": "warning",

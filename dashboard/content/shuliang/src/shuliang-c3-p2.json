@@ -337,6 +337,213 @@
       "defaultShowAnalysis": false
     },
     {
+      "id": "shuliang-c3-p2-q04",
+      "type": "example-reveal",
+      "source": "例 2 · 原稿 p.25",
+      "title": "瑜伽/游泳馆：周长固定，正方形面积最大",
+      "isRealQuestion": true,
+      "wrongNotebookEligible": false,
+      "stem": "某健身馆准备将一块周长为 100 米的长方形区域划为瑜伽场地，将一块周长为 160 米的长方形区域划为游泳场馆，若瑜伽场地和游泳场馆均是满足周长条件下的最大面积，问两块场地面积之差为多少平方米？",
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "625"
+            }
+          ]
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "845"
+            }
+          ]
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "975"
+            }
+          ],
+          "note": "周长固定，正方形最大；瑜伽 (100/4)²=625，游泳 (160/4)²=1600，差 975。",
+          "noteTone": "positive"
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "1150"
+            }
+          ],
+          "note": "把 1600−625 算成 1150。",
+          "noteTone": "negative"
+        }
+      ],
+      "answer": "C",
+      "answerVerified": true,
+      "answerSource": "解析原文+复算",
+      "analysis": [
+        [
+          {
+            "text": "破题点：周长固定时，长方形越接近正方形面积越大；最大面积就是正方形。"
+          }
+        ],
+        [
+          {
+            "text": "列式：瑜伽边长 100÷4=25，面积 625；游泳边长 160÷4=40，面积 1600；差 975。"
+          }
+        ],
+        [
+          {
+            "text": "易错点：不是用 100×160；周长要除以 4 才是边长。"
+          }
+        ]
+      ],
+      "showAnalysisToggle": true,
+      "defaultShowAnalysis": false
+    },
+    {
+      "id": "shuliang-c3-p2-q05",
+      "type": "example-reveal",
+      "source": "例 2 · 原稿 p.26",
+      "title": "9000 吨货物：大船优先",
+      "isRealQuestion": true,
+      "wrongNotebookEligible": false,
+      "stem": "甲地有 9000 吨货物要运到乙地，大油轮载重 700 吨，小船载重量 40 吨，大油轮运一趟耗油 1400 升，小船一趟耗油 95 升，问运完这些货最少耗油多少升？",
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "18225"
+            }
+          ],
+          "note": "用 12 大 + 15 小，耗油 18225。",
+          "noteTone": "negative"
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "18260"
+            }
+          ]
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "18320"
+            }
+          ]
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "18200"
+            }
+          ],
+          "note": "大船每吨 2 升、小船 2.375 升；9000/700=12 余 600；12 大 + 1 大 =13 大，耗油 18200。",
+          "noteTone": "positive"
+        }
+      ],
+      "answer": "D",
+      "answerVerified": true,
+      "answerSource": "解析原文+复算",
+      "analysis": [
+        [
+          {
+            "text": "破题点：比较每吨耗油，大船更省；先尽量用大船，再看余数怎么补。"
+          }
+        ],
+        [
+          {
+            "text": "列式：大船每吨 1400÷700=2 升，小船 95÷40=2.375 升；9000÷700=12 余 600；余 600 用 15 小船耗 1425 升，改用 1 大船耗 1400 升；共 13 大，13×1400=18200。"
+          }
+        ],
+        [
+          {
+            "text": "易错点：余数 600 不能只用小船，比较 15 小船与 1 大船的耗油；大船优先。"
+          }
+        ]
+      ],
+      "showAnalysisToggle": true,
+      "defaultShowAnalysis": false
+    },
+    {
+      "id": "shuliang-c3-p2-q06",
+      "type": "example-reveal",
+      "source": "例 3 · 原稿 p.26",
+      "title": "8000 吨货物：11 大 + 8 小",
+      "isRealQuestion": true,
+      "wrongNotebookEligible": false,
+      "stem": "甲地有 8000 吨货物要运到乙地，大油轮载重 700 吨，小船载重量 40 吨，大油轮运一趟耗油 1400 升，小船一趟耗油 95 升，问运完这些货最少耗油多少升？",
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "16160"
+            }
+          ],
+          "note": "8000/700=11 余 300；300/40=8 小船；11×1400+8×95=16160。",
+          "noteTone": "positive"
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "16350"
+            }
+          ]
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "16800"
+            }
+          ],
+          "note": "用 12 大船算成 16800。",
+          "noteTone": "negative"
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "19000"
+            }
+          ]
+        }
+      ],
+      "answer": "A",
+      "answerVerified": true,
+      "answerSource": "解析原文+复算",
+      "analysis": [
+        [
+          {
+            "text": "破题点：同 9000 吨题，先尽量用大船，再比较余数。"
+          }
+        ],
+        [
+          {
+            "text": "列式：8000÷700=11 余 300；300÷40=7.5，需 8 小船；耗油 11×1400+8×95=15400+760=16160。"
+          }
+        ],
+        [
+          {
+            "text": "易错点：300 吨需要 8 艘小船，不能向下取整成 7；12 艘大船不是最省。"
+          }
+        ]
+      ],
+      "showAnalysisToggle": true,
+      "defaultShowAnalysis": false
+    },
+    {
       "id": "shuliang-c3-p2-b6",
       "type": "tip",
       "variant": "warning",

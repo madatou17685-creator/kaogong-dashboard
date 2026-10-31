@@ -264,6 +264,75 @@
       "defaultShowAnalysis": false
     },
     {
+      "id": "shuliang-c4-p2-q03",
+      "type": "example-reveal",
+      "source": "例 1 · 原稿 p.33",
+      "title": "师徒生产配件：比较优势分工",
+      "isRealQuestion": true,
+      "wrongNotebookEligible": false,
+      "stem": "师徒两人生产一产品，每套产品由甲乙配件各 1 个组成。师傅每天生产 150 个甲配件或 75 个乙配件；徒弟每天生产 60 个甲配件或 24 个乙配件，师徒决定合作生产，并进行合理分工，则他们工作 15 天后最多能生产该种产品的套数为：",
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "900"
+            }
+          ]
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "950"
+            }
+          ]
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "1000"
+            }
+          ],
+          "note": "只算了 900 套，漏掉师傅最后 3 天。",
+          "noteTone": "negative"
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "1050"
+            }
+          ],
+          "note": "师傅做乙更优、徒弟做甲更优；15 天徒弟 900 甲；师傅 12 天 900 乙；剩 3 天做 150 套；共 1050。",
+          "noteTone": "positive"
+        }
+      ],
+      "answer": "D",
+      "answerVerified": true,
+      "answerSource": "解析原文+复算",
+      "analysis": [
+        [
+          {
+            "text": "破题点：师傅做乙相对更擅长（75 vs 60），徒弟做甲相对更擅长（60 vs 24），先按比较优势分工。"
+          }
+        ],
+        [
+          {
+            "text": "列式：徒弟 15 天做 900 个甲；师傅用 12 天做 900 个乙；师傅剩 3 天，每天 150 个甲或 75 个乙，3 天可做 150 套（1 天甲+2 天乙）；共 900+150=1050。"
+          }
+        ],
+        [
+          {
+            "text": "易错点：不是两人都做同一种；师傅最后 3 天要按 1:2 分配甲乙。"
+          }
+        ]
+      ],
+      "showAnalysisToggle": true,
+      "defaultShowAnalysis": false
+    },
+    {
       "id": "shuliang-c4-p2-b6",
       "type": "tip",
       "variant": "warning",

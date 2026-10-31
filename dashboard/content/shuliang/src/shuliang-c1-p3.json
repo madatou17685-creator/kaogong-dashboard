@@ -393,6 +393,75 @@
       "defaultShowAnalysis": false
     },
     {
+      "id": "shuliang-c1-p3-q04",
+      "type": "example-reveal",
+      "source": "例 1 · 原稿 p.8",
+      "title": "51 人租船：5x+3y=51",
+      "isRealQuestion": true,
+      "wrongNotebookEligible": false,
+      "stem": "某个班级组织 51 个学生到公园划船。假设每只大船可以坐 5 个人，每只小船可以坐 3 个人，如果要求每只船都要坐满，那么有（ ）种不同的租船方案。",
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "1"
+            }
+          ]
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "2"
+            }
+          ]
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "3"
+            }
+          ],
+          "note": "漏掉 x=0（全用小船）这一组。",
+          "noteTone": "negative"
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "4"
+            }
+          ],
+          "note": "5x+3y=51；x 必为 3 的倍数，x=0/3/6/9 四组；x=12 时 y<0。",
+          "noteTone": "positive"
+        }
+      ],
+      "answer": "D",
+      "answerVerified": true,
+      "answerSource": "解析原文+复算",
+      "analysis": [
+        [
+          {
+            "text": "破题点：大船 x、小船 y，5x+3y=51；51 和 3 有公因数 3，所以 5x 也是 3 的倍数，x 是 3 的倍数。"
+          }
+        ],
+        [
+          {
+            "text": "列式：x=0→y=17；x=3→y=12；x=6→y=7；x=9→y=2；x=12 时 y<0；共 4 组。"
+          }
+        ],
+        [
+          {
+            "text": "易错点：没有要求两种船都租，x=0 也算一种；列举要从 0 开始。"
+          }
+        ]
+      ],
+      "showAnalysisToggle": true,
+      "defaultShowAnalysis": false
+    },
+    {
       "id": "shuliang-c1-p3-b7",
       "type": "tip",
       "variant": "warning",
