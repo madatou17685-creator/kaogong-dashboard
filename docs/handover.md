@@ -159,8 +159,9 @@ npm run build
 
 教程验收：`npm run tutorial:verify -- --tutorial all` 六教程各 17/17（资料分析 42 页 / 297 题、
 言语 29 页 / 142 题、形式逻辑 34 页 / 154 题、论证逻辑 78 页 / 356 题 / 200 原稿 / 12+12 互动、
-图形推理 36 页 / 161 题 / 725 图、数量关系 15/48 页试点 / 49 题 / 39 原稿）；
+图形推理 36 页 / 161 题 / 725 图、数量关系 48/48 页 / 178 题 / 144 原稿）；
 论证逻辑证据见 `dashboard/docs/evidence/t13-lunzheng/`（15 张截图 + responsive / a11y / e2e）；
 图形推理证据见 `dashboard/docs/evidence/m14.5/`（E2E 135/135、responsive 108/108、
 screenshots 174/174、a11y 56 页 0 失败）；数量关系证据见
-`dashboard/docs/evidence/m17/`（responsive 45/45、screenshots 9/9、a11y 64 页 0 失败）。
+`dashboard/docs/evidence/m17-full/`（E2E 65/65、responsive 144/144、screenshots 18/18、
+a11y 72 页 0 失败）。

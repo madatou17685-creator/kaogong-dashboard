@@ -278,8 +278,8 @@ a11y 56 页 / 0 失败。证据在 `dashboard/docs/evidence/m14.5/`。
 数量关系 PDF（13 册 / 144 页）
   → PDFKit 250dpi + Vision OCR（复用 scripts/pdf/extract-yanyu.swift，不改）
   → content/shuliang/{source,assets,ocr,source-pages.json,audit.json}
-  → question-inventory.json（pp.1–39 共 87 条记录 / 86 个不同例；试点选 49 道）
-  → gen-c1..c4.mjs → src/*.json
+  → question-inventory.json（pp.1–144 共 326 条记录 / 325 个不同例；178 导入）
+  → gen-c1..c13.mjs → src/*.json（48 页）
   → build-shuliang.ts（48 页 PLAN）→ pages/outline/manifest
   → apps/web /tutorials/shuliang/...
 ```
@@ -292,5 +292,5 @@ a11y 56 页 / 0 失败。证据在 `dashboard/docs/evidence/m14.5/`。
 - `content/shuliang/` 与 `content/ziliaofenxi` 等一样是**本机只读内容目录**：
   web 只读，不写 DB；`source/`、`assets/`、`ocr/`、`pages/`、`outline.json`、
   `manifest.json` gitignored；作者稿与文本清单 `git add -f`。
-- 当前试点 **15/48 页 / 202 块 / 49 题 / 39 原稿**；`tutorial:verify` 六教程各 17/17；
-  `verify` **245/245**；证据 `dashboard/docs/evidence/m17/`。
+- 当前全量 **48/48 页 / 747 块 / 178 题 / 144 原稿**；`tutorial:verify` 六教程各 17/17；
+  `verify` **245/245**；证据 `dashboard/docs/evidence/m17-full/`。

@@ -824,18 +824,18 @@ npm run a11y -- --base=http://127.0.0.1:3108 --out=docs/evidence/m15/a11y.json
 |---|---:|
 | 计划页 | 48（13 讲） |
 | 已导入页 | **48 / 48**（13 讲） |
-| 内容块 | **711** |
-| 互动例题 | **143**（143/143 `answerVerified`） |
+| 内容块 | **747** |
+| 互动例题 | **178**（178/178 `answerVerified`） |
 | 原稿 `pdf-page` | **144**（pp.1–144 各一次） |
 | 公式 / 表格 / 图片 | 60 / 3 / 144 |
 | 未知块 / 缺失资源 | 0 / 0 |
 
 页数：c1 5（含导学）、c2 3、c3 3、c4 4、c5 4、c6 4、c7 3、c8 4、c9 4、c10 2、c11 3、c12 5、c13 4。
-逐页题数：c1 `0/4/4/3/3`、c2 `3/3/4`、c3 `4/3/4`、c4 `3/4/3/4`、
+逐页题数：c1 `0/4/8/4/3`、c2 `7/6/14`、c3 `6/6/5`、c4 `6/3/5/7`、
 c5 `3/3/3/2`、c6 `3/3/3/2`、c7 `3/3/2`、c8 `3/3/2/3`、
 c9 `3/3/3/3`、c10 `3/3`、c11 `3/3/3`、c12 `3/3/3/3/2`、c13 `3/3/3/3`。
-143 道是「已入选题」，不是 pp.1–144 全部例题：`question-inventory.json`
-的 `pageAudit` 覆盖 pp.1–144 共 **326 条记录 / 325 个不同例**（143 导入 + 182 保留，其中 2 条 needs-review；另 1 条 p39 重复）。
+178 道是「已入选题」，不是 pp.1–144 全部例题：`question-inventory.json`
+的 `pageAudit` 覆盖 pp.1–144 共 **326 条记录 / 325 个不同例**（178 导入 + 147 保留，其中 2 条 needs-review；另 1 条 p39 重复）。
 
 ### 22.4 作者管线
 
@@ -868,8 +868,8 @@ npm run tutorial:verify -- --tutorial shuliang
 - `SL-01..17`：复用 TUT 17 条内容检查（manifest、块、答案、表格、KaTeX、
   图片、sectionNav、cta、material、未知块、missingAssets）。
 - `SL-18`：48 个已导入页 / 37 条路径全部在 `keypoint_catalog`，且已导入页都有精确映射。
-- `SL-19`：143/143 题 `answerVerified=true` + `answerSource=解析原文+复算`。
-- `SL-20`：143/143 题 `source` 带原稿页码，范围 1–144。
+- `SL-19`：178/178 题 `answerVerified=true` + `answerSource=解析原文+复算`。
+- `SL-20`：178/178 题 `source` 带原稿页码，范围 1–144。
 - `SL-21`：48/48 页 `sectionNav + key-point + tip` 齐全。
 - `SL-22`：48/48 时要求原稿 1–144 各一次；当前 144 页各一次。
 - `npm run verify -- --only=SL` → **22/22**；全量 `npm run verify` → **245/245**
@@ -879,7 +879,7 @@ npm run tutorial:verify -- --tutorial shuliang
 
 ```bash
 npm run tutorial:audit:shuliang -- --check   # PASS 144/144
-npm run tutorial:build:shuliang -- --all     # 48/48 页；143 题；144 原稿
+npm run tutorial:build:shuliang -- --all     # 48/48 页；178 题；144 原稿
 npm run tutorial:verify -- --tutorial all    # 六教程各 17/17
 npm run verify -- --only=SL                  # 22/22
 npm run verify                               # 245/245
@@ -890,24 +890,24 @@ npm run check:tutorial-responsive -- --tutorial shuliang --pages all
 ```
 
 - 响应式：48 页 × 390/768/1440 = **144/144**，`scrollWidth===innerWidth`，0 破图。
-- 抽检：M17.4 抽 20 题（第 9 讲 4 / 第 10 讲 3 / 第 11 讲 4 / 第 12 讲 5 / 第 13 讲 4）**20/20**。
-- M17.2/M17.3：各 45/45；抽检各 20/20。
-- 证据：`dashboard/docs/evidence/m17/`（M17.2）、`m17/m17-3/`（M17.3）、`m17/m17-4/`（M17.4）。
+- E2E：`npm run e2e:shuliang` **65/65 断言 / 14/14 步**；包含 c2-p3 新补录题 q05、c4-p4 原稿灯箱、c13-p4 CTA、三档响应式与 localStorage。
+- 截图：`/tutorials` + c1-p0 / c5-p3 / c8-p1 / c11-p2 / c13-p3 × 三档 = **18/18**。
+- a11y：**72 页 / 0 对比度失败 / 0 图片缺 alt / 0 无名控件 / 0 重复 id**（minNormal 4.55 / minLarge 5.22）。
+- 抽检：最终 20 题（10 道 M17.5a 补录 + 10 道既有题）**20/20**。
+- 证据：`dashboard/docs/evidence/m17-full/`（`build.json`、`verify.json`、`e2e.json`、`responsive.json`、`screenshots/`、`a11y.json`、`spot-check.json`、`README.md`）。
 
 ### 22.8 已知限制
 
-- M17.4 后 48/48 页、144 原稿各一次，`tutorial:verify` **无 partial**。
-- 题库 `pageAudit` 覆盖 326 条记录 / 325 个不同例，但只导入 143 道；其余 182 条保留原稿页，
-  不等于已验收。M17.5 只补 pp.1–39 的 37 条，**pp.40–85 的 67 条不强制补录**。
-- **needs-review 2 条**：
-  - p2 夜光灯：印刷解析写 B，复算 A=32，手写也标 A；不导入。
-  - p135 实习生分配：印刷解析写「38+126=166」并答 B=4，但 38+126=164，且 164→170 需补 6；
-    解析算术与复算冲突，不导入。
+- M17.5 后 48/48 页、144 原稿各一次、178 题，`tutorial:verify` **无 partial**。
+- 题库 `pageAudit` 覆盖 326 条记录 / 325 个不同例，但只导入 178 道；其余 147 条保留原稿页，
+  不等于已验收。M17.5a 只补了 pp.1–39 的 35/36 条；p17 例2 原稿无选项，保留 deferred。
+- **needs-review 2 条**：p2 夜光灯、p135 实习生分配；都不导入。
+- c2-p3 现有 14 题，已加顶部分组 tip + 6 项 sectionNav；仍是全教程最长的一页。
 - c2-p3 按 PLAN 覆盖 pp.18–22 共 5 张原稿，超过模板建议的 1–4 张；为保证
   pp.1–39 不重复，暂不拆页。
 - 第 9–13 讲按原稿实际内容调整了页码边界（页面 id 不变）：c9 86–89/90–92/93–95/96–98、
   c10 99–102/103–106、c11 107–109/110–112/113–116、c12 117–120/121–124/125–127/128–130/131、
   c13 132–135/136–138/139–141/142–144；pp.1–144 仍各一次。
-- `audit-shuliang.ts` 的 README 模板已同步 1–144 / 48 页 / 143 题。
+- `audit-shuliang.ts` 的 README 模板已同步 1–144 / 48 页 / 178 题。
 - 课后解析没有题干/选项，不能据解析反推题干；需要成页时让用户补题目 PDF。
 - 仅本机个人学习；不公开、不分发、不商用，assets/source/pages 不提交。

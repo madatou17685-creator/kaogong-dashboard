@@ -31,14 +31,19 @@
         "targetBlockId": "shuliang-c2-p3-b4"
       },
       {
-        "id": "shuliang-c2-p3-nav-q1",
-        "label": "例 1",
+        "id": "shuliang-c2-p3-nav-g1",
+        "label": "例 1–4",
         "targetBlockId": "shuliang-c2-p3-q01"
       },
       {
-        "id": "shuliang-c2-p3-nav-q4",
-        "label": "例 4",
-        "targetBlockId": "shuliang-c2-p3-q04"
+        "id": "shuliang-c2-p3-nav-g2",
+        "label": "例 5–11",
+        "targetBlockId": "shuliang-c2-p3-q05"
+      },
+      {
+        "id": "shuliang-c2-p3-nav-g3",
+        "label": "例 12–14",
+        "targetBlockId": "shuliang-c2-p3-q12"
       },
       {
         "id": "shuliang-c2-p3-nav-pdf",
@@ -124,6 +129,24 @@
       "type": "section-heading",
       "title": "二、例题：零件、交替、技工、马拉松",
       "subtitle": "先转效率比，再赋值或通分"
+    },
+    {
+      "id": "shuliang-c2-p3-b10",
+      "type": "tip",
+      "variant": "note",
+      "title": "本页 14 题：按 4 组做",
+      "content": [
+        [
+          {
+            "text": "本页题量较大，建议分组做：例 1–4 是基础（合作、交替、技工、马拉松）；例 5–7 是比例转化（甲乙两车、拼图、柑橘）；例 8–11 是通分（老张、红白蓝、树苗、红白球）；例 12–14 是年龄与杂粮。"
+          }
+        ],
+        [
+          {
+            "text": "每组做完先看方法卡，再进下一组；卡住时先回看「三者反比」和「比例通分」两张方法卡，不要从头硬算。"
+          }
+        ]
+      ]
     },
     {
       "id": "shuliang-c2-p3-q01",

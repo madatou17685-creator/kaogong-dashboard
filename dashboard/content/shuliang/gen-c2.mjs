@@ -270,8 +270,9 @@ function buildP3() {
     sectionNav: sectionNav(p, [
       ["inverse", "三者反比", block(p, 3)],
       ["merge", "比例通分", block(p, 4)],
-      ["q1", "例 1", `${p}-q01`],
-      ["q4", "例 4", `${p}-q04`],
+      ["g1", "例 1–4", `${p}-q01`],
+      ["g2", "例 5–11", `${p}-q05`],
+      ["g3", "例 12–14", `${p}-q12`],
       ["pdf", "原稿 pp.18–22", `${p}-pdf-01`],
     ]),
     blocks: [
@@ -337,6 +338,16 @@ function buildP3() {
         type: "section-heading",
         title: "二、例题：零件、交替、技工、马拉松",
         subtitle: "先转效率比，再赋值或通分",
+      },
+      {
+        id: block(p, 10),
+        type: "tip",
+        variant: "note",
+        title: "本页 14 题：按 4 组做",
+        content: rt(
+          "本页题量较大，建议分组做：例 1–4 是基础（合作、交替、技工、马拉松）；例 5–7 是比例转化（甲乙两车、拼图、柑橘）；例 8–11 是通分（老张、红白蓝、树苗、红白球）；例 12–14 是年龄与杂粮。",
+          "每组做完先看方法卡，再进下一组；卡住时先回看「三者反比」和「比例通分」两张方法卡，不要从头硬算。",
+        ),
       },
       inventoryQuestion("shuliang-c2-p3-q01"),
       inventoryQuestion("shuliang-c2-p3-q02"),
