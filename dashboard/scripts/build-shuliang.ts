@@ -136,24 +136,24 @@ const PLAN: BuildPlanChapter[] = [
     title: "第九讲 · 排列组合（一）",
     pages: [
       { id: "shuliang-c9-p1", title: "计数规则：加法、乘法与排列组合公式" },
-      { id: "shuliang-c9-p2", title: "捆绑法与相邻问题" },
-      { id: "shuliang-c9-p3", title: "分组分配与平均分堆" },
-      { id: "shuliang-c9-p4", title: "环形排列与反面思想" },
+      { id: "shuliang-c9-p2", title: "分组分配与平均分堆" },
+      { id: "shuliang-c9-p3", title: "捆绑法与反面思想" },
+      { id: "shuliang-c9-p4", title: "环形排列与综合" },
     ],
   },
   {
     title: "第十讲 · 排列组合（二）",
     pages: [
       { id: "shuliang-c10-p1", title: "插空法：不相邻问题" },
-      { id: "shuliang-c10-p2", title: "插空法综合与变形" },
+      { id: "shuliang-c10-p2", title: "同素分堆与隔板法" },
     ],
   },
   {
     title: "第十一讲 · 排列组合（三）",
     pages: [
-      { id: "shuliang-c11-p1", title: "定序问题" },
-      { id: "shuliang-c11-p2", title: "隔板法" },
-      { id: "shuliang-c11-p3", title: "错位排列与分组综合" },
+      { id: "shuliang-c11-p1", title: "定序、多面手与循环赛" },
+      { id: "shuliang-c11-p2", title: "循环赛、错位与涂色" },
+      { id: "shuliang-c11-p3", title: "涂色、递推与最短路径" },
     ],
   },
   {
@@ -161,8 +161,8 @@ const PLAN: BuildPlanChapter[] = [
     pages: [
       { id: "shuliang-c12-p1", title: "古典概率：给情况求概率" },
       { id: "shuliang-c12-p2", title: "条件概率与独立事件" },
-      { id: "shuliang-c12-p3", title: "给概率求概率" },
-      { id: "shuliang-c12-p4", title: "多次独立重复与综合" },
+      { id: "shuliang-c12-p3", title: "给概率求概率与几何概率" },
+      { id: "shuliang-c12-p4", title: "概率与排列组合、倒推" },
       { id: "shuliang-c12-p5", title: "概率综合与易错点" },
     ],
   },
@@ -170,9 +170,9 @@ const PLAN: BuildPlanChapter[] = [
     title: "第十三讲 · 周期问题",
     pages: [
       { id: "shuliang-c13-p1", title: "周期与余数：完整周期与余数时间" },
-      { id: "shuliang-c13-p2", title: "周期相遇：最小公倍数与公共周期" },
-      { id: "shuliang-c13-p3", title: "日期与星期问题" },
-      { id: "shuliang-c13-p4", title: "周期综合与易错点" },
+      { id: "shuliang-c13-p2", title: "日期与星期问题" },
+      { id: "shuliang-c13-p3", title: "周期容斥与交替工作" },
+      { id: "shuliang-c13-p4", title: "方阵与规律型周期" },
     ],
   },
 ];

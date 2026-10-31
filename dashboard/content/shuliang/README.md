@@ -61,7 +61,7 @@
 - `audit.json`：缺失、OCR 失败、页脚核对（不提交）
 - `assets/{sha256}.jpg`：250dpi 原稿页（不提交）
 - `ocr/pNNN.json`：Vision OCR（不提交）
-- `question-inventory.json`：pp.1–85 题目总表
+- `question-inventory.json`：pp.1–144 题目总表
 - `src/`：作者稿（`git add -f`）
 - `pages/`、`outline.json`、`manifest.json`：构建产物（不提交）
 
@@ -75,13 +75,20 @@ npm run tutorial:audit:shuliang -- --from 1 --to 39
 
 当前：144 页 / 0 缺失 / 0 OCR 空页。
 
-## 当前结果（M17.3）
+## 当前结果（M17.4）
 
-- 已导入 **30 / 48 页**（第 1–8 讲；c1-p0～p4、c2-p1～p3、c3-p1～p3、c4-p1～p4、c5-p1～p4、c6-p1～p4、c7-p1～p3、c8-p1～p4）。
-- 内容块 **429** / 互动例题 **90** / 原稿 `pdf-page` **85**（pp.1–85 各一次）/ 公式 35 / 表 2 / 图 85。
-- `question-inventory.json`：pp.1–85 共 **195 条记录 / 194 个不同例**（90 导入 + 104 保留，其中 1 条 needs-review；另 1 条 p39 重复）。
-- **needs-review 1 条**：p2 夜光灯。印刷解析写「选择 B」，但 B=31 不是 4 的倍数，复算 A=32，手写批注也标 A；按规则未导入、未猜。
-- 验收：`tutorial:verify` 17/17（partial 30/48）；`verify --only=SL` 22/22；全量 `verify` 245/245；响应式 45/45；抽检 20/20。
+- 已导入 **48 / 48 页**（13 讲；c1-p0～c13-p4）。
+- 内容块 **711** / 互动例题 **143** / 原稿 `pdf-page` **144**（pp.1–144 各一次）/ 公式 60 / 表 3 / 图 144。
+- `question-inventory.json`：pp.1–144 共 **326 条记录 / 325 个不同例**（143 导入 + 182 保留，其中 2 条 needs-review；另 1 条 p39 重复）。
+- **needs-review 2 条**：
+  - p2 夜光灯：印刷解析写「选择 B」，但 B=31 不是 4 的倍数，复算 A=32，手写批注也标 A；按规则未导入。
+  - p135 实习生分配：印刷解析写「38+126=166」并答 B=4，但 38+126=164，且 164→170 需补 6；解析算术与复算冲突，按规则未导入。
+- 验收：`tutorial:verify` 17/17（无 partial）；`verify --only=SL` 22/22；全量 `verify` 245/245；响应式 144/144；抽检 20/20。
+
+### M17.3 历史
+
+- 30 / 48 页；429 块；90 题；85 原稿（pp.1–85 各一次）。
+- pp.1–85 共 195 条记录 / 194 个不同例（90 导入 + 104 保留，其中 1 条 needs-review；另 1 条 p39 重复）。
 
 ### M17.2 试点历史
 

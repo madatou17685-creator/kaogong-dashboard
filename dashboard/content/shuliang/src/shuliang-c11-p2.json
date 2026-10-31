@@ -1,0 +1,477 @@
+{
+  "id": "shuliang-c11-p2",
+  "nodeId": "shuliang-shuliang-c11-p2",
+  "title": "循环赛、错位与涂色",
+  "subtitle": "第 11 讲 · 11.2 错位与涂色（原稿 pp.110–112）",
+  "accessLevel": "free",
+  "accessible": true,
+  "intro": [
+    [
+      {
+        "text": "错位排列要求「每个都不在原来的位置」，记 D3=2、D4=9、D5=44；涂色问题先看区域是否首尾相接。"
+      }
+    ],
+    [
+      {
+        "text": "这一页用手机错位、四面墙涂色、五区域涂色三道题，练错位与环形涂色。"
+      }
+    ]
+  ],
+  "sectionNav": {
+    "title": "本页导航",
+    "items": [
+      {
+        "id": "shuliang-c11-p2-nav-derange",
+        "label": "错位排列",
+        "targetBlockId": "shuliang-c11-p2-b2"
+      },
+      {
+        "id": "shuliang-c11-p2-nav-color",
+        "label": "环形涂色",
+        "targetBlockId": "shuliang-c11-p2-b4"
+      },
+      {
+        "id": "shuliang-c11-p2-nav-q1",
+        "label": "例 2 手机",
+        "targetBlockId": "shuliang-c11-p2-q01"
+      },
+      {
+        "id": "shuliang-c11-p2-nav-q2",
+        "label": "例 1 四面墙",
+        "targetBlockId": "shuliang-c11-p2-q02"
+      },
+      {
+        "id": "shuliang-c11-p2-nav-q3",
+        "label": "例 2 五区域",
+        "targetBlockId": "shuliang-c11-p2-q03"
+      },
+      {
+        "id": "shuliang-c11-p2-nav-pdf",
+        "label": "原稿 pp.110–112",
+        "targetBlockId": "shuliang-c11-p2-pdf-01"
+      }
+    ]
+  },
+  "blocks": [
+    {
+      "id": "shuliang-c11-p2-b1",
+      "type": "section-heading",
+      "title": "一、错位排列：每个都不在原位",
+      "subtitle": "记 D3=2、D4=9、D5=44"
+    },
+    {
+      "id": "shuliang-c11-p2-b2",
+      "type": "formula",
+      "title": "错位排列",
+      "items": [
+        {
+          "label": "递推",
+          "formula": "D_n = (n-1)(D_{n-1} + D_{n-2})"
+        },
+        {
+          "label": "常用值",
+          "formula": "D_3=2,\\ D_4=9,\\ D_5=44",
+          "note": [
+            [
+              {
+                "text": "考场上直接记这三个值。"
+              }
+            ]
+          ]
+        },
+        {
+          "label": "部分错位",
+          "formula": "C_n^k \\times D_k",
+          "note": [
+            [
+              {
+                "text": "n 个里恰好 k 个错位，先选错位的人。"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "shuliang-c11-p2-b3",
+      "type": "prose",
+      "title": "先选错位的人，再错位",
+      "paragraphs": [
+        [
+          {
+            "text": "「恰好一人拿对」的反面是「其余三人全错位」：先选拿对的人 C(4,1)=4，再乘 D3=2。"
+          }
+        ],
+        [
+          {
+            "text": "「恰好四个贴错」先选贴错的 4 个瓶子 C(6,4)=15，再乘 D4=9。"
+          }
+        ]
+      ]
+    },
+    {
+      "id": "shuliang-c11-p2-b4",
+      "type": "section-heading",
+      "title": "二、涂色：先看是不是环",
+      "subtitle": "环形用扇形公式，线形逐步乘"
+    },
+    {
+      "id": "shuliang-c11-p2-b5",
+      "type": "formula",
+      "title": "扇形涂色公式",
+      "items": [
+        {
+          "label": "环形 n 块、m 色",
+          "formula": "(m-1)^n + (m-1)(-1)^n",
+          "note": [
+            [
+              {
+                "text": "首尾也相邻时才能用。"
+              }
+            ]
+          ]
+        },
+        {
+          "label": "线形逐步乘",
+          "formula": "m \\times (m-1)^{n-1}",
+          "note": [
+            [
+              {
+                "text": "线形首尾不相邻，不能套环形公式。"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "shuliang-c11-p2-b6",
+      "type": "callout",
+      "variant": "note",
+      "title": "老师批注：五区域不是简单环",
+      "content": [
+        [
+          {
+            "text": "A、B、C、D、E 五个区域首尾相邻，但 C、E 不相邻；按 A→B→C→D→E 逐步涂，每步只避开已涂的相邻区域。"
+          }
+        ],
+        [
+          {
+            "text": "A 4 种、B 3 种、C 3 种、D 2 种、E 2 种，乘得 144。"
+          }
+        ]
+      ]
+    },
+    {
+      "id": "shuliang-c11-p2-b7",
+      "type": "section-heading",
+      "title": "三、例题：错位与涂色",
+      "subtitle": "手机、四面墙、五区域"
+    },
+    {
+      "id": "shuliang-c11-p2-q01",
+      "type": "example-reveal",
+      "source": "例 2 · 原稿 p.110",
+      "title": "四位同学取手机：恰好一人拿对",
+      "isRealQuestion": true,
+      "wrongNotebookEligible": false,
+      "stem": "四位同学的手机完全相同，他们将四部手机混放在一起再取回，只有一人拿到自己的手机，而其他三人均没有拿到自己的手机。这样的拿法共有多少种？",
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "6 种"
+            }
+          ],
+          "note": "只算了 3 人错位 2 种。",
+          "noteTone": "negative"
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "8 种"
+            }
+          ],
+          "note": "选拿到自己手机的人 C(4,1)=4；其余 3 人错位 D3=2；4×2=8。",
+          "noteTone": "positive"
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "10 种"
+            }
+          ]
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "12 种"
+            }
+          ]
+        }
+      ],
+      "answer": "B",
+      "answerVerified": true,
+      "answerSource": "解析原文+复算",
+      "analysis": [
+        [
+          {
+            "text": "破题点：恰好一人拿对，先选出这个人，剩下 3 人全部错位。"
+          }
+        ],
+        [
+          {
+            "text": "列式：C(4,1)=4；3 个元素的错位排列 D3=2；4×2=8。"
+          }
+        ],
+        [
+          {
+            "text": "易错点：错位排列 D3=2、D4=9、D5=44 要记；不要用 3!=6。"
+          }
+        ]
+      ],
+      "showAnalysisToggle": true,
+      "defaultShowAnalysis": false
+    },
+    {
+      "id": "shuliang-c11-p2-q02",
+      "type": "example-reveal",
+      "source": "例 1 · 原稿 p.111",
+      "title": "四面墙涂色：环形涂色公式",
+      "isRealQuestion": true,
+      "wrongNotebookEligible": false,
+      "stem": "如图所示，一面墙被分成 A、B、C、D 四块，现有 4 种不同的颜色，要求在每一块里涂上一种颜色且相邻的两块颜色不相同（可以使用少于 4 种颜色），问有几种不同的涂法？",
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "84"
+            }
+          ],
+          "note": "4 块两两相邻成环，扇形公式 (4−1)^4+(4−1)(−1)^4=84。",
+          "noteTone": "positive"
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "64"
+            }
+          ]
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "36"
+            }
+          ],
+          "note": "只算了 AC 同色或不同色的一种。",
+          "noteTone": "negative"
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "24"
+            }
+          ]
+        }
+      ],
+      "answer": "A",
+      "answerVerified": true,
+      "answerSource": "解析原文+复算",
+      "analysis": [
+        [
+          {
+            "text": "破题点：4 块首尾相接成环，属于环形涂色；可用扇形涂色公式，也可分类。"
+          }
+        ],
+        [
+          {
+            "text": "列式：扇形公式 (m−1)^n+(m−1)(−1)^n=(4−1)^4+3×1=81+3=84。"
+          }
+        ],
+        [
+          {
+            "text": "易错点：环形涂色与线形不同，首尾也相邻；公式中 n 是区域数、m 是颜色数。"
+          }
+        ]
+      ],
+      "showAnalysisToggle": true,
+      "defaultShowAnalysis": false
+    },
+    {
+      "id": "shuliang-c11-p2-q03",
+      "type": "example-reveal",
+      "source": "例 2 · 原稿 pp.111–112",
+      "title": "五区域涂色：按相邻关系逐步乘",
+      "isRealQuestion": true,
+      "wrongNotebookEligible": false,
+      "stem": "从 4 种不同的颜色中选取若干种颜色给图中 A、B、C、D、E 五个封闭区域涂色，相邻两个区域不同色。问：涂色方法总共有多少种？",
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "144"
+            }
+          ],
+          "note": "A 先涂 4 种；B、C、D、E 依次 3、3、2、2，乘得 144。",
+          "noteTone": "positive"
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "106"
+            }
+          ],
+          "note": "把 B 和 D 当成必须不同。",
+          "noteTone": "negative"
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "98"
+            }
+          ]
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "96"
+            }
+          ]
+        }
+      ],
+      "answer": "A",
+      "answerVerified": true,
+      "answerSource": "解析原文+复算",
+      "analysis": [
+        [
+          {
+            "text": "破题点：五个区域首尾相邻，但 C、E 不相邻；按 A→B→C→D→E 的顺序涂，每步只避开已涂的相邻区域。"
+          }
+        ],
+        [
+          {
+            "text": "列式：A 有 4 种；B 不能同 A，3 种；C 不能同 B，3 种；D 不能同 B、C，2 种；E 不能同 D、B，2 种；4×3×3×2×2=144。"
+          }
+        ],
+        [
+          {
+            "text": "易错点：E 只与 D、B 相邻，不与 A 相邻；不要把五个区域当成一个简单环。"
+          }
+        ]
+      ],
+      "showAnalysisToggle": true,
+      "defaultShowAnalysis": false
+    },
+    {
+      "id": "shuliang-c11-p2-b8",
+      "type": "key-point",
+      "title": "本页方法清单",
+      "revealVariant": "list",
+      "points": [
+        {
+          "content": [
+            {
+              "text": "错位：记 D3=2、D4=9、D5=44。"
+            }
+          ]
+        },
+        {
+          "content": [
+            {
+              "text": "部分错位：先选错位对象，再乘 Dk。"
+            }
+          ]
+        },
+        {
+          "content": [
+            {
+              "text": "涂色：先判断环形还是线形。"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "shuliang-c11-p2-b9",
+      "type": "tip",
+      "variant": "warning",
+      "title": "本页易错点",
+      "content": [
+        [
+          {
+            "text": "错位不是全排列；恰好一人拿对要乘 C(4,1)，不是 4!。"
+          }
+        ],
+        [
+          {
+            "text": "五区域中 E 只与 D、B 相邻，不与 A 相邻；不要直接套环形公式。"
+          }
+        ]
+      ]
+    },
+    {
+      "id": "shuliang-c11-p2-pdf-01",
+      "type": "pdf-page",
+      "src": "assets/3abb07001e03bae330631470af94326e1188040686618b8cf56dfd313be36443.jpg",
+      "alt": "原稿 p.110：篮球比赛、无人机航线、错位排列、手机、瓶子",
+      "pageNumber": 110,
+      "sourceLabel": "原稿 p.110（第 11 讲 · 排列组合（三））",
+      "ocrText": "二B\n数量关系\n、C\nA.3\nB.2\nC.1\nD.O\n解析一\nA已比赛3场，说明和B、C、D都比赛过了，D比赛场次≥1，排除D。现在A、B、\nC比赛队次之和=3+2+1=6，而总比赛队次累计必然为偶数（每场比赛2支队），所以排除A、\nC，所以选择B。\n解析二\nA已比赛3场，说明和B、C、D都比赛过了。而C只比赛了1场，说明和B、\nD 都没比过。B比赛了2场，说明是和A、D比赛，所以D和A、B比过，没和C比过，选\n择B。\n这道题和握手原理是一样。\n某市低空经济示范区要为8个无人机起降点设计航线网络。若任意两个起降点之间最\n后面的题是根多1条航线，且每个起降点至少连接3条航线，问最少需要设计多少条航线？\n据握手定理找\n的。很多涉及\nA.12\n到人次问题，\nB.22\nC.28\nD.56\n也有重复统计\n哟需要结果\n解析\n8个起降点，每个起降点至少连接3条航线，所以每个点单向统计，至少8x3=24条。\n卡2，把重复\n昀顺序消除\n实际每条航线被统计2次，所以至少设计24-2=12条航线，选择A。\n掉。\n四、错位排序\n3、\n4、\n0、\n1、\n2、9、44、265.....\n6….个对象错位排序情况数分别为：\n直接记住这个结论就可以，记住这几个数字。这种题考\n评比较低，但是考到了就是赚到了，因为可以秒。\n例\n四位同学的手机完全相同，他们将四部手机混放在一起再取回，只有一人拿到自\n己的手机，而其他三人均没有拿到自己手机。这样的拿法共有多少种？\nA.6种\nB.8种\nC.10种\nD.12 种\n四个人选出一个拿到自己的手机是C41\n解析\n4个中3个错位排序，首先确定错位排序人选，C4，3个对象的错位排序有2种可能，\n三个人不能享到自己，就是错位排列\n所以一共有C4x2=4x2=8种拿法，所以选择B。\n例，六个瓶子都贴有标签，其中恰好贴错了四个，贴错的可能情况有多少种？\n贴错了，就是和本釆的没有对应上，其实就是错位排序，都错开了。\nA.15种\nB.30种\nC.135种\nD.270种\n解析\n6个对象中4个错位排序，先确定错位排序人选，Cf=C，4个对象错位排序\n先选，再错位排序。\n有9种可能，所以一共有C。x9=15x9=135种可能，所以选择C。\n110",
+      "width": 2067,
+      "height": 2923
+    },
+    {
+      "id": "shuliang-c11-p2-pdf-02",
+      "type": "pdf-page",
+      "src": "assets/129f3f5e97179c3bd75766a95c1ea3745c327cdb3c72737b0f95a16431ae4373.jpg",
+      "alt": "原稿 p.111：扇形涂色公式、四面墙、五区域",
+      "pageNumber": 111,
+      "sourceLabel": "原稿 p.111（第 11 讲 · 排列组合（三））",
+      "ocrText": "数量关系第十一课—排列组合（三）\n五、涂色问题\n扇形涂色定理\n主要就是记住这个公式\n当多块区域两两相连形成闭环，则符合扇形涂色定理\n扇形数n，m 种颜色，涂色方案=（m-1）”+（m-1）x（-1）\"\n如图所示，一面墙被分成A、B、C、D四块，现有4种不同的颜色，要求在每一块\n里涂上一种颜色且相邻两块颜色不相同（可以便用少于4种颜色），问有几和不同的涂\n法？\nB\n：\n扫一扫免费资料\n简单套公式\n分情况讨论\n比较笨方\n法。\nA.84\nB.64\nC.36\nD.24\na4=34+3（-1）！\n解析-\n4个面两两相连，可以看作4个扇形涂色问题，所以根据公式，存在=34\n可以用公式，因为是四个面，并且是两两相邻关\n+3=81+3=84种涂法，所以选择A。系，相当于绕成了一个环，所以可以用扇形公式。\n解析二\n由于互不相邻面可以同色也可以不同色，所以可以从他们分类讨论出发\n① 如果 AC同色，则AC涂色方式有C4=4种方式，而后B、D必须在剩下3种顾色中各\n自选取1种颜色，分别都有C；=3种方式，所以一共有4x3x3=36种方式。\n② 如果 AC不同色，则AC涂色方式有Ai=12种方式，而后B、D必须在剩下2种颜色\n中各自选取1种颜色，分别都有C2=2种方式，所以一共有12x2x2=48种方式。\n所以一共有 36+48=84种方式。\n例，从4种不同的颜色中选取若干种颜色给图中 A、B、C、D、E五个封闭区域涂色，\n相邻两个区域不同色。问：涂色方法总共有多少种？\n111",
+      "width": 2067,
+      "height": 2923
+    },
+    {
+      "id": "shuliang-c11-p2-pdf-03",
+      "type": "pdf-page",
+      "src": "assets/d547d417bc13dc17d242d82f18324b9334419f021adda676e2274f6bdaf5a009.jpg",
+      "alt": "原稿 p.112：五区域解析、五个圆三色",
+      "pageNumber": 112,
+      "sourceLabel": "原稿 p.112（第 11 讲 · 排列组合（三））",
+      "ocrText": "数量关系\n这个不是两两相邻就不能套扇\n形公式了，很复杂，很乱，不\n能给它看成一个环形。\nB\nE\n从a入手，因为已最简单，已只和b相邻，先给a\n挑个颜色，就是C41。然后看b，因为b的选择\n是受a影响的，此时只剩下三个颜色，因此是\nC31。接下来看c， c不和b的颜色一样就行，所\n以C31，d: C21, e: 1种。所以4x3x3x2x2=\n4x36=144\nA.144\nB.106\nC.98\nD.96\n解析一\n观祭到 CE不相邻，所以分类讨论：\n①如果CE同色，则CE涂色方式有C.=4种方式，而后B、D必须在剩下3种颜色中分\n别选取2种颜色，则B、D涂色方式有A？=6种方式，最后 A必须在除了B的颜色外的3种\n颜色中选取1种，则A涂色方式有C，=3种方式，所以一共有4x6x3=72种方式。\n② 如果CE不同色，则CE涂色方式有A4=12种方式，而后B、D必须是剩下2种颜色中\n分别选取1中，有A’=2种方式，最后A必须在除了B的颜色外的3种颜色种选取1种，则\nA涂色方式有C，=3种方式，所以一共有12x2x3=72种方式。\n所以一共有72+72=144种方式，选择A。\n解析二\n从4种颜色中选1种给A区域，有C」=4种可能，B不能和A相同，所以有\nC，=3种可能，C不能和B相同，也有C；=3种可能，D不能和B、C相同，有C2=2种可能，\n最后E不能和D、B相同，有Cz=2种可能，所以一共有4x3x3x2x2=144种方案，选择A\n选项。\n如上图所示，五个圆相连，现在用三种不同颜色分别给每个圆涂色，要求相连接的两\n个圆不能涂同种颜色，共有不同的涂色方法：\nA.36种\nS\nB.72种\nC.144种\n112\n先把T拉出来，不管已，因为定\n好了P之后就可以在剩下两个\n顾色选一个给T。剩下的就是扇\n形，可以用扇形公式。\nD.32种！\n13-1）4+13-1）1-1）4\n=2+2=18\n不管P是哪个颜色，T\n的情况数都是2个。18X2=36",
+      "width": 2067,
+      "height": 2923
+    },
+    {
+      "id": "shuliang-c11-p2-cta",
+      "type": "cta-panel",
+      "title": "下一讲",
+      "content": [
+        [
+          {
+            "text": "下一页继续：递推数列与不规则路网的标数法。"
+          }
+        ]
+      ],
+      "actions": [
+        {
+          "label": "下一节：涂色、递推与最短路径",
+          "targetPageId": "shuliang-c11-p3"
+        }
+      ]
+    }
+  ]
+}
