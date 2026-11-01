@@ -43,8 +43,11 @@ export interface TutorialDefinition {
   contentDirName: string;
   title: string;
   subtitle: string | null;
-  /** 报告口径模块名（keypoint_catalog.path / wrong_questions.module） */
-  moduleName: string;
+  /**
+   * 报告口径模块名（keypoint_catalog.path / wrong_questions.module）。
+   * 申论没有对应的行测报告树，必须为 null；不得伪造「申论」节点。
+   */
+  moduleName: string | null;
   /** 路由前缀，如 /tutorials/yanyu */
   basePath: string;
   /** 页脚来源文案 */
@@ -118,6 +121,18 @@ export const TUTORIAL_REGISTRY: readonly TutorialDefinition[] = [
     sourceLabel:
       "小P 数量关系理论课笔记 1–13（本地 PDF，仅个人本地学习，不公开、不分发）。",
     keypoints: SHULIANG_KEYPOINTS,
+  },
+  {
+    key: "shenlun",
+    contentDirName: "shenlun",
+    title: "申论 · 2025 江苏 A 卷",
+    subtitle: "江苏省考 A 类 · 1 套卷 / 4 题",
+    // 申论没有行测报告树；null 让阅读页跳过报告 badge，不伪造考点。
+    moduleName: null,
+    basePath: "/tutorials/shenlun",
+    sourceLabel:
+      "2025 年江苏省考申论 A 卷（粉笔题库回忆版整理，仅个人本地学习，不公开、不分发）。",
+    keypoints: {},
   },
 ];
 

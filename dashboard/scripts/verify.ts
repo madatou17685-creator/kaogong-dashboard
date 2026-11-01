@@ -28,6 +28,7 @@ import { metricsGroup } from "./checks/metrics.ts";
 import { m4Group } from "./checks/m4.ts";
 import { m5Group } from "./checks/m5.ts";
 import { webGroup } from "./checks/web.ts";
+import { shenlunGroup } from "./checks/shenlun.ts";
 import {
   lunzhengGroup,
   m15Group,
@@ -170,6 +171,7 @@ async function main(): Promise<void> {
     lunzhengGroup,
     tuxingGroup,
     shuliangGroup,
+    shenlunGroup,
     m15Group,
   ];
 

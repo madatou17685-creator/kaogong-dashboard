@@ -34,6 +34,9 @@ export const KNOWN_BLOCK_TYPES: ReadonlySet<string> = new Set([
   "example-reveal",
   "argument-structure",
   "argument-sort",
+  "shenlun-material",
+  "shenlun-practice",
+  "shenlun-review",
 ]);
 
 export interface TutorialPageStats {
@@ -46,6 +49,10 @@ export interface TutorialPageStats {
   hintTerms: number;
   materialHighlights: number;
   pdfPages: number;
+  shenlunMaterials: number;
+  shenlunQuestions: number;
+  shenlunReferences: number;
+  shenlunRubricPoints: number;
   unknownBlocks: number;
   /** 页面内图片引用数（同一图片被两题复用时计 2 次） */
   imageRefs: number;
@@ -128,6 +135,10 @@ export function collectPageStats(page: Pick<RawPage, "blocks">): TutorialPageSta
     hintTerms: countHintTermsIn(page),
     materialHighlights: 0,
     pdfPages: 0,
+    shenlunMaterials: 0,
+    shenlunQuestions: 0,
+    shenlunReferences: 0,
+    shenlunRubricPoints: 0,
     unknownBlocks: 0,
     imageRefs: collectImageRefs(page).length,
     imageSrcs: collectImageSources(page),
@@ -142,6 +153,17 @@ export function collectPageStats(page: Pick<RawPage, "blocks">): TutorialPageSta
     if (type === "formula") stats.formulas += 1;
     if (type === "material-highlight") stats.materialHighlights += 1;
     if (type === "pdf-page") stats.pdfPages += 1;
+    if (type === "shenlun-material") stats.shenlunMaterials += 1;
+    if (type === "shenlun-practice") {
+      stats.shenlunQuestions += 1;
+      const record = block as Record<string, unknown>;
+      if (Array.isArray(record.references)) {
+        stats.shenlunReferences += record.references.length;
+      }
+      if (isRecord(record.rubric) && Array.isArray(record.rubric.points)) {
+        stats.shenlunRubricPoints += record.rubric.points.length;
+      }
+    }
 
     if (
       type === "example-reveal" &&
@@ -169,6 +191,10 @@ export function aggregateTutorialCounts(
     images: 0,
     materialHighlights: 0,
     pdfPages: 0,
+    shenlunMaterials: 0,
+    shenlunQuestions: 0,
+    shenlunReferences: 0,
+    shenlunRubricPoints: 0,
     unknownBlocks: 0,
   };
 
@@ -183,6 +209,12 @@ export function aggregateTutorialCounts(
     counts.hintTerms += stats.hintTerms;
     counts.materialHighlights += stats.materialHighlights;
     counts.pdfPages = (counts.pdfPages ?? 0) + stats.pdfPages;
+    counts.shenlunMaterials = (counts.shenlunMaterials ?? 0) + stats.shenlunMaterials;
+    counts.shenlunQuestions = (counts.shenlunQuestions ?? 0) + stats.shenlunQuestions;
+    counts.shenlunReferences =
+      (counts.shenlunReferences ?? 0) + stats.shenlunReferences;
+    counts.shenlunRubricPoints =
+      (counts.shenlunRubricPoints ?? 0) + stats.shenlunRubricPoints;
     counts.unknownBlocks += stats.unknownBlocks;
     counts.images += stats.imageRefs;
   }

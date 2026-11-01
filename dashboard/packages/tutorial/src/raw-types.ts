@@ -380,6 +380,149 @@ export interface RawArgumentSortBlock extends RawBlockBase {
   explanation: RawRichParagraphs;
 }
 
+// ---------------------------------------------------------------------------
+// 申论（M18.1）
+// ---------------------------------------------------------------------------
+
+/** 申论材料段落：paragraphId 全卷唯一、稳定；text 是归一化前的原文 */
+export interface RawShenlunParagraph {
+  paragraphId: string;
+  text: string;
+}
+
+export interface RawShenlunMaterialBlock extends RawBlockBase {
+  type: "shenlun-material";
+  paperId: string;
+  materialId: string;
+  ordinal: number;
+  label: string;
+  title: string | null;
+  /** 页脚来源文案，由构建器写入 */
+  sourceLabel?: string;
+  paragraphs: RawShenlunParagraph[];
+}
+
+export interface RawShenlunReference {
+  referenceId: string;
+  organization: string;
+  answerText: string;
+  sourceName: string;
+  sourceUrl: string | null;
+  sourceKind: "official" | "institution" | "teacher" | "user" | "unknown";
+  independence: "independent" | "same-source" | "unknown";
+  referenceGroup: string | null;
+  reviewed: true;
+  notes: string | null;
+}
+
+export interface RawShenlunEvidence {
+  materialId: string;
+  paragraphId: string;
+  /** 归一化后必须是该段落连续原文 */
+  quote: string;
+  /** 重复 quote 时必填；默认第一次 */
+  occurrence: number | null;
+}
+
+export interface RawShenlunRubricPoint {
+  pointId: string;
+  label: string;
+  materialEvidence: RawShenlunEvidence[];
+  referenceIds: string[];
+  note: string | null;
+}
+
+/** 篇章维度：用于大作文的审题、结构、论证、语言等人工复盘，不折合计分 */
+export interface RawShenlunEssayCriterion {
+  criterionId: string;
+  label: string;
+  description: string;
+  prompts: string[];
+  referenceIds: string[];
+}
+
+/** 作答页的材料快照：只放本题 materialIds 指向的材料 */
+export interface RawShenlunMaterialSnapshot {
+  materialId: string;
+  ordinal: number;
+  label: string;
+  title: string | null;
+  /** 材料页 pageId，用于证据跳回 */
+  pageId: string;
+  paragraphs: RawShenlunParagraph[];
+}
+
+/**
+ * 全卷材料页索引（M18.2）
+ *
+ * 评分点证据不一定落在本题 materialIds 里（如 Q4 的证据取自资料 6），
+ * 因此作答页需要一份不带正文的「materialId → 材料页」索引，才能把
+ * 证据准确跳回对应段落，而不是错改成关联材料或丢失证据。
+ */
+export interface RawShenlunMaterialRef {
+  materialId: string;
+  ordinal: number;
+  label: string;
+  pageId: string;
+}
+
+export interface RawShenlunPracticeBlock extends RawBlockBase {
+  type: "shenlun-practice";
+  paperId: string;
+  paperTitle: string;
+  questionId: string;
+  ordinal: number;
+  questionType: string;
+  sourceQuestionType: string;
+  title: string;
+  prompt: string;
+  requirements: string[];
+  wordLimit: {
+    min: number | null;
+    max: number | null;
+    label: string;
+  } | null;
+  maxScore: number | null;
+  /** 题干/要求/材料引用/答案/rubric 的规范序列化哈希 */
+  questionHash: string;
+  materials: RawShenlunMaterialSnapshot[];
+  /** 全卷材料页索引；证据可落在关联材料之外 */
+  materialIndex: RawShenlunMaterialRef[];
+  references: RawShenlunReference[];
+  rubric: {
+    rubricVersion: string;
+    reviewMode: "coverage" | "essay";
+    points: RawShenlunRubricPoint[];
+    /** reviewMode=essay 时至少 1 项；coverage 题为空数组 */
+    essayCriteria: RawShenlunEssayCriterion[];
+  };
+}
+
+export interface RawShenlunReviewQuestion {
+  questionId: string;
+  ordinal: number;
+  title: string;
+  questionHash: string;
+  rubricVersion: string;
+  reviewMode: "coverage" | "essay";
+  referenceCount: number;
+  points: Array<{ pointId: string; label: string }>;
+  essayCriteria: Array<{ criterionId: string; label: string }>;
+}
+
+/** 全卷复盘只放只读元数据；作答/逐点状态从 kg:shenlun:v1 读取 */
+export interface RawShenlunReviewBlock extends RawBlockBase {
+  type: "shenlun-review";
+  paperId: string;
+  paperTitle: string;
+  materialCount: number;
+  questionCount: number;
+  referenceCount: number;
+  referenceGroups: string[];
+  rubricPointCount: number;
+  questions: RawShenlunReviewQuestion[];
+}
+
 /** 未知块：保留原始字段，渲染器用 <details> 兜底 */
 export interface RawUnknownBlock extends RawBlockBase {
   [key: string]: unknown;
@@ -387,7 +530,7 @@ export interface RawUnknownBlock extends RawBlockBase {
 
 export type RawBlock = RawKnownBlock | RawUnknownBlock;
 
-/** 18 种已知块（不含未知兜底） */
+/** 21 种已知块（不含未知兜底）；申论三种块在 M18.1 加入 */
 export type RawKnownBlock =
   | RawProseBlock
   | RawSectionHeadingBlock
@@ -406,7 +549,10 @@ export type RawKnownBlock =
   | RawPdfPageBlock
   | RawExampleRevealBlock
   | RawArgumentStructureBlock
-  | RawArgumentSortBlock;
+  | RawArgumentSortBlock
+  | RawShenlunMaterialBlock
+  | RawShenlunPracticeBlock
+  | RawShenlunReviewBlock;
 
 /**
  * 类型守卫：未知块的 type 是 string，会把普通 `block.type === "x"` 的收窄打断，
@@ -500,6 +646,7 @@ export interface RawPage {
 export interface TutorialCounts {
   pages: number;
   blocks: number;
+  /** 旧口径：只统计 example-reveal；申论题不进入此字段 */
   questions: number;
   tables: number;
   stemTables: number;
@@ -511,6 +658,11 @@ export interface TutorialCounts {
   unknownBlocks: number;
   /** 原稿页块数量（旧 manifest 缺失时按 0 处理） */
   pdfPages?: number;
+  /** 申论独立计数（旧 manifest 缺失时按 0 处理，不并入 questions） */
+  shenlunMaterials?: number;
+  shenlunQuestions?: number;
+  shenlunReferences?: number;
+  shenlunRubricPoints?: number;
 }
 
 export interface TutorialMissingAsset {

@@ -6,6 +6,7 @@
   "exports": {
     ".": "./src/index.ts",
     "./asset-url": "./src/asset-url.ts",
-    "./argument-blocks": "./src/argument-blocks.ts"
+    "./argument-blocks": "./src/argument-blocks.ts",
+    "./shenlun-layout": "./src/shenlun-layout/index.ts"
   }
 }

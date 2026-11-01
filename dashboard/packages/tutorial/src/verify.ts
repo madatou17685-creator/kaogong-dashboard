@@ -261,6 +261,10 @@ export function verifyTutorial(
   const manifestCounts: TutorialCounts = {
     ...manifest.counts,
     pdfPages: manifest.counts.pdfPages ?? 0,
+    shenlunMaterials: manifest.counts.shenlunMaterials ?? 0,
+    shenlunQuestions: manifest.counts.shenlunQuestions ?? 0,
+    shenlunReferences: manifest.counts.shenlunReferences ?? 0,
+    shenlunRubricPoints: manifest.counts.shenlunRubricPoints ?? 0,
   };
 
   // manifest 计数必须与复算一致（允许部分导入，但数字必须真实）
@@ -571,6 +575,18 @@ export function formatTutorialVerify(result: TutorialVerifyResult): string {
     ["unknown blocks", manifest.unknownBlocks],
   ] as const) {
     lines.push(`✓ ${label.padEnd(14)} ${String(value).padStart(4)}`);
+  }
+
+  // 申论独立计数只在有内容时打印，旧教程输出保持原样
+  for (const [label, value] of [
+    ["申论材料", manifest.shenlunMaterials ?? 0],
+    ["申论题目", manifest.shenlunQuestions ?? 0],
+    ["申论答案", manifest.shenlunReferences ?? 0],
+    ["申论评分点", manifest.shenlunRubricPoints ?? 0],
+  ] as const) {
+    if (value > 0) {
+      lines.push(`✓ ${label.padEnd(12)} ${String(value).padStart(4)}`);
+    }
   }
 
   for (const warning of result.warnings) {
