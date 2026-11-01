@@ -36,6 +36,7 @@
     "e2e:lunzheng": "node --experimental-strip-types scripts/e2e-lunzheng.ts",
     "e2e:tutorial-learning": "node --experimental-strip-types scripts/e2e-tutorial-learning.ts",
     "e2e:shuliang": "node --experimental-strip-types scripts/e2e-shuliang.ts",
+    "e2e:shenlun": "node --experimental-strip-types scripts/e2e-shenlun.ts",
     "e2e:tuxing": "node --experimental-strip-types scripts/e2e-tuxing.ts",
     "e2e:xingshi": "node --experimental-strip-types scripts/e2e-xingshi.ts",
     "a11y:shots": "node --experimental-strip-types scripts/a11y-shots.ts",
@@ -47,6 +48,7 @@
     "tutorial:build:lunzheng": "node --experimental-strip-types scripts/build-lunzheng.ts",
     "tutorial:build:tuxing": "node --experimental-strip-types scripts/build-tuxing.ts",
     "tutorial:build:shuliang": "node --experimental-strip-types scripts/build-shuliang.ts",
+    "tutorial:build:shenlun": "node --experimental-strip-types scripts/build-shenlun.ts",
     "check:tutorial-responsive": "node --experimental-strip-types scripts/check-tutorial-responsive.ts"
   }
 }
