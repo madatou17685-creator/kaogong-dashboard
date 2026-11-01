@@ -1,0 +1,232 @@
+# 申论学习模块（M18）
+
+> 日期：2026-11-02 ｜ 范围：M18.0–M18.4 ｜ 状态：单卷训练闭环完成，M19+ 留待后续
+> 路由：`/tutorials/shenlun`、`/tutorials/shenlun/[pageId]`
+> 内容：本机 `dashboard/content/shenlun/`（gitignored，不提交、不分发）
+
+## 1. 一句话
+
+一套真实的 2025 江苏省考申论 A 卷，完成**材料阅读 → 独立初稿 → 多参考答案与材料证据对照 → 人工逐项复盘 → 针对薄弱点改写 / 空白闭卷重做 → 相邻稿比较**的闭环；作答只存本机浏览器，不接 AI、不计算正确率、不写数据库。
+
+M18.4 的训练口径：
+
+- **独立写与看反馈分开**：初稿、改写、闭卷重做都有自己的书写状态；书写时收起参考答案与复盘。
+- **待自评 ≠ 待改进**：未评点单独计数；`partial / missed / 待改进` 才是待改进。
+- **大作文不再只看内容点**：审题立意、标题开头、结构与分论点、材料使用与论证、语言与卷面各有独立人工维度。
+- **当前版本才进入完成统计**：`questionHash` 或 `rubricVersion` 不匹配的旧稿保留为历史，不混入当前进度。
+
+## 2. 内容来源与审计
+
+| 项 | 值 |
+|---|---|
+| paperId | `jiangsu-a-2025` |
+| 试卷 | 2025 年江苏省公考《申论》题（A、乡镇选调卷） |
+| 来源 | 粉笔题库回忆版整理（用户提供） |
+| sourceKind | `recollection` |
+| 权利 | `rightsConfirmed: true`；仅本机个人学习，不公开、不分发、不商用 |
+| 材料 M | 7（资料 1–7） |
+| 自然段 | 46 |
+| 题目 Q | 4 |
+| 参考答案 R | 11（Q1–Q3 各 3，Q4 2） |
+| 内容点 | 18 |
+| 大作文篇章维度 | 5（Q4；审题立意 / 标题开头 / 结构 / 论证 / 语言卷面） |
+| 材料证据 | 33 条 |
+| 页面 P = M+Q+2 | 13 |
+| 缺口 | 0 |
+
+- Q4 使用 `reviewMode: "essay"`；内容点保留为参考立意线索，篇章维度单独人工判断，
+  不折合计分，也不把某一版范文的结构当作唯一正确答案。
+
+- 11 份答案全部 `reviewed: true`，全部粉笔系同源：`referenceGroup: "fenbi"`、
+  `independence: "same-source"`；页面统一标「粉笔系同源 · 同源组 1」，
+  **不声称独立机构共识**，只称「参考答案」。
+- 4 份源文件 sha256 记录在 `content/shenlun/source.json`；`SLN-01` 每次校验。
+- 17 页带格用户卷只作 source 副本，不作内容源。
+
+## 3. 内容模型与页面投影
+
+唯一事实来源：`content/shenlun/src/paper.json`。构建器
+`packages/tutorial/src/shenlun-build.ts` 做 unknown 校验、ID/引用/证据校验、
+`questionHash` 与页面投影；`scripts/build-shenlun.ts` 只负责 IO。
+
+三种 RawBlock：
+
+| 块 | 页面 | 内容 |
+|---|---|---|
+| `shenlun-material` | `c1-p1` … `c1-p7` | 一份材料全文 + 稳定 `paragraphId` 锚点 |
+| `shenlun-practice` | `c2-p1` … `c2-p4` | 题干、要求、关联材料快照、全卷 `materialIndex`、参考答案、rubric、`questionHash` |
+| `shenlun-review` | `c3-p0` | 全卷只读元数据（题目、rubricVersion、评分点、答案数） |
+
+`c0-p0` 是试卷导览。总页数固定 `P = M + Q + 2`，不为了好验收改题数。
+
+**跨材料证据**：Q4 的 `materialIds` 是资料 7，但评分点 4 的证据取自资料 6。
+`materialIndex` 是不带正文的「materialId → 材料页」索引，证据链接按它跳到
+`/tutorials/shenlun/c1-p6#shenlun-paragraph-m6-p3`，不会错改成资料 7，也不会丢证据。
+`SLN-05` 校验 `materialIndex` 覆盖全部材料且证据材料都在索引内。
+
+**跨页合并段落**：资料 1 的 10 个自然段在 `paper.json` 中按语义合并，页面逐段渲染
+`id="shenlun-paragraph-{paragraphId}"`；E2E 校验 10/10 锚点存在且文本与源一致。
+
+## 4. 方格引擎移植
+
+- 上游：<https://github.com/Murphy3569/shenlun-answer-sheet>
+- 固定 commit：`08c3a63ebfb0506a22c96b972d84496bf49b855a`（MIT）
+- 目录：`packages/tutorial/src/shenlun-layout/`
+- 只移植：`types / punctuationRules / numberRules / lineBreakRules / cellAllocator /
+  tokenizer / profile / layoutEngine / index` + `testUtils` + 5 个 `node:test` 用例
+  + 上游 `LICENSE` + 本地 `README.md`。
+- 不移植：`caret.ts`（原生 textarea，不做 caret → cell 映射）、React 应用、
+  PDF/DOCX、字体、Vitest、mock。
+- 本地改动只有两类：相对 import 补 `.ts`；为满足本仓库 `noUncheckedIndexedAccess`
+  补非空断言（循环边界已保证下标有效）。逐文件清单见该目录 `README.md`。
+- 测试：`node --test packages/tutorial/src/shenlun-layout/*.test.ts`，**132/132**；
+  覆盖数字两两成组、标点避头尾/挤占/压缩、换行、容量与溢出、分页、
+  配置开关、回归与固定种子不变量。
+- 页面常驻说明：「方格用于篇幅练习；规则包含常见书写约定，不代表当年官方答题纸或阅卷计字标准。」
+
+## 5. 本机存储
+
+key：`kg:shenlun:v1`（与旧教程 `kg:tutorial:v1:*` 完全隔离）。
+
+```ts
+interface ShenlunProgressV1 {
+  schemaVersion: 1;
+  drafts: Record<
+    string,
+    {
+      text: string;
+      updatedAt: number;
+      startedAt?: number | null;
+      mode?: "initial" | "revision" | "retest";
+      targetPointIds?: string[];
+      basedOnAttemptId?: string | null;
+    }
+  >;
+  attempts: Record<
+    string,
+    Array<{
+      /* 原有不可变快照字段保持不变 */
+      mode?: "initial" | "revision" | "retest";
+      targetPointIds?: string[];
+      basedOnAttemptId?: string | null;
+      essayReviews?: Record<
+        string,
+        {
+          rating: "needs-work" | "adequate" | "strong";
+          cause: ShenlunErrorCause | null;
+          note: string;
+          updatedAt: number;
+        }
+      >;
+    }>
+  >; // 最多 20 份/题
+}
+```
+
+`questionKey = "${paperId}/${questionId}"`。新增字段均为向后兼容的可选字段；
+旧 attempt / 草稿缺少 `mode` 时显示「旧记录（模式未标）」，不补造改写或重做历史。
+
+- 草稿 500ms 防抖写入；`pagehide` / `visibilitychange(hidden)` / 组件卸载前 flush。
+- 提交后追加**不可变 attempt** 并清草稿；重做新增 attempt，不覆盖旧稿。
+- 旧 attempt 保存 `questionHash + rubricVersion + answerText + reviews`；
+  内容更新后不用新规则重写历史。
+- 解析坏 JSON / 坏字段时逐题回退，不清空其他有效记录。
+- 内容更新导致 `questionKey` 不在当前卷时，attempt **保留**并在全卷复盘页与首页
+  显式提示（orphan），不删除、不并入当前卷统计。
+- 写失败（配额/隐私模式）时保留编辑器文本、显示可见错误、提供「复制答案」，
+  绝不显示「已保存」。
+
+实现：
+
+- `apps/web/src/lib/shenlun-learning.ts`：解析、不可变更新、统计、二稿比较、orphan；
+- `apps/web/src/components/tutorial/use-shenlun-progress.ts`：读写、500ms 防抖、
+  三态保存状态、flush、只读快照；
+- 组件不重写统计或存储口径。
+
+## 6. 指标口径
+
+| 指标 | 口径 |
+|---|---|
+| 已作答 | 当前卷**当前版本**至少 1 次 attempt 的不同题数，分母 Q；历史版本不计入 |
+| 已完成复盘 | 当前版本最新 attempt 中，全部内容点与篇章维度都有状态的题数 |
+| 待自评 | 当前版本最新 attempt 尚未评点的内容点 + 篇章维度数量；不混入待改进 |
+| 待改进 | 当前版本最新 attempt 中 `partial + missed` 内容点 + `needs-work` 篇章维度；不累加历次 |
+| 人工判断覆盖 | `covered 或 adequate/strong / 已评条目`；没有已评条目显示「—」，不叫正确率 |
+| 作答用时 | 本稿从本次开始书写到提交的墙钟时间，含页面停留；不冒充纯书写或思考时间 |
+| 正文字符数 | 布局引擎 `countLogicalChars`（不含换行） |
+| 已用格数 | 当前 profile 的视觉格数，不声称官方阅卷计字 |
+| 参考答案数 | 原始份数；同源组数另列，不称独立机构数 |
+
+**禁止出现**：申论正确率、最近答对、AI 分、预测分、与行测预测分合成总分。
+申论的 `partial / missed / needs-work` 不进入 `/tutorials/review` 的选择题 `correct=false` 口径。
+
+## 7. 交互流程
+
+1. 作答页展示题干、要求、关联材料入口、字数与原卷分值；书写阶段**不展示**参考答案与复盘。
+2. 原生 `textarea`：IME composition 不拦截、不改写；方格只是预览。草稿记录本稿 `startedAt`、`mode`、目标条目和基于哪一稿。
+3. 实时统计正文字符数、已用格数、本稿计时；字数提醒严格读 `paper.json`：
+   - Q1「不超过 250 字」：超出只提醒，不截断；
+   - Q2/Q3/Q4「300/350/1000 字左右」：只给建议区间，不是硬上限。
+4. 空答案禁用提交；非空提交生成不可变 attempt，切到「对照与自评」阶段，才展开参考答案与复盘。
+5. 参考答案逐份切换 / 并排比较，显示真实来源与 n；同源组不构成独立共识。
+6. 每个内容点先显示自己的作答、材料证据与参考表达，再选择 `covered / partial / missed`；大作文另按 5 个篇章维度选择 `待改进 / 基本达成 / 表现较好`，都可填错因与下一步具体改法。
+7. 完成复盘后可选：
+   - **针对性改写**：带入原稿，列出 partial/missed/待改进条目，收起反馈后书写；
+   - **空白闭卷重做**：空白新稿、独立计时，提交后才重新展开反馈；
+   - 两者都生成新 attempt 并标注模式，不混称「二稿」。
+8. 相邻两稿只有 `questionHash` 与 `rubricVersion` 都相同才比较内容点状态；版本不匹配只保留历史快照。全卷复盘只聚合每题当前版本最新 attempt，不计算正确率。
+9. 全文搜索排除申论的 `answerText / references / rubric / essayCriteria / materialEvidence` 和全卷复盘块，提交前不会从搜索旁路返回答案；材料与题干仍可搜索。此限制面向正常学习 UI，不是防作弊安全边界。
+10. 材料页接受站内 `returnTo` 参数，提供「返回本题」；作答页可展开关联材料全文并跳证据段落。
+
+## 8. 构建与验收
+
+```bash
+cd "/Users/faust/Documents/考公必胜！/dashboard"
+
+npm run tutorial:build:shenlun
+npm run tutorial:verify -- --tutorial all   # 7 教程各 17/17
+npm run verify -- --only=SLN                # 12/12，无 skip
+npm run verify                              # 257/257
+npm test                                    # 351/351（含方格 132）
+npm run typecheck
+npm run build
+
+npm run e2e:shenlun -- --base=http://127.0.0.1:3108 --out=docs/evidence/m18/e2e.json
+npm run check:tutorial-responsive -- --tutorial shenlun --pages all \
+  --viewports 390,768,1440 --out docs/evidence/m18/responsive.json
+npm run a11y -- --base=http://127.0.0.1:3108 --out=docs/evidence/m18/a11y.json
+```
+
+当前实测（2026-11-02，M18.4 后）：
+ 
+- `SLN 12/12`（SLN-01～12，无 skip）
+- 7 教程各 17/17；全量 `verify 257/257`
+- `npm test 351/351`；typecheck / build 通过
+- E2E **162/162 断言 / 22/22 步**（含搜索防泄露、改写模式、闭卷计时、Q4 五个篇章维度、旧版本隔离）
+- 响应式 **13 页 × 3 档 = 39/39**
+- 截图 **7 路由 × 3 档 = 21/21**（含 seeded 教程首页、作答页与全卷复盘）
+- a11y **82 页 / 0 对比度失败 / 0 缺 label / 0 缺 caption/scope / 0 重复 id / 0 无名控件**（minNormal 4.55）
+- 运行时边界：E2E 记录 **0 外部请求 / 0 模型请求 / 0 非 GET 请求**；同源搜索 GET 为学习者主动行为
+
+## 9. 已知限制
+
+- 只有一套卷（2025 江苏 A），不做多试卷、多年度题库；因此也不做跨卷能力画像或自动选题。
+- 参考答案全部同源（粉笔系），不能当独立机构共识或官方标准答案。
+- 人工复盘没有 Gold/校准/holdout，不产生任何分数或预测；大作文维度也只是自检框架，不是阅卷分值。
+- 没有遗忘调度、到期队列或自动“今日复习”；闭卷重做由学习者主动发起，记录间隔天数不等于掌握度。
+- 方格是常见书写约定，不是官方答题纸；不提供 PDF/DOCX 导出或格内直接编辑。
+- 只存本机浏览器：换浏览器/清站点数据即丢失；无跨设备同步、无多 Tab 冲突解决。教程首页“导出进度 JSON”已包含申论草稿、attempt、自评与备注，文件含私人作答，需自行保管。
+- 每题最多 20 次 attempt 是存储上限，不是学习指标；达到上限保留最新 20 份。
+- 内容缺失时 `SLN-01～11` 统一 skip（不是 pass），`SLN-12` 与 Node 测试仍运行。
+
+## 10. 故障排查
+
+| 现象 | 原因 / 处理 |
+|---|---|
+| `tutorial:build:shenlun` exit 1 且提示缺 `paper.json` | 本机内容未就位；按 `content/shenlun/README.md` 整理，不生成示例卷 |
+| 页面显示「教程内容尚未导入」 | 未构建或 `outline.json` 缺失；运行 `npm run tutorial:build:shenlun` |
+| 证据链接跳不到段落 | 检查 `materialIndex` 是否覆盖该材料；`SLN-05` 会直接失败 |
+| 保存状态一直「保存失败」 | 浏览器存储被禁用/配额满；用「复制答案」备份，清理站点数据后重试 |
+| 旧作答不显示在统计里 | 可能是 orphan（内容更新后 questionKey 不在当前卷）；全卷复盘页会列出 |
+| 相邻稿显示「版本不同」 | `questionHash` 或 `rubricVersion` 变了；只保留历史快照，属预期行为 |
+| 页面数字与预期不符 | 先跑 `npm run verify -- --only=SLN`；不改断言，先诊断内容或解析 |

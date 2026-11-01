@@ -911,3 +911,82 @@ npm run check:tutorial-responsive -- --tutorial shuliang --pages all
 - `audit-shuliang.ts` 的 README 模板已同步 1–144 / 48 页 / 178 题。
 - 课后解析没有题干/选项，不能据解析反推题干；需要成页时让用户补题目 PDF。
 - 仅本机个人学习；不公开、不分发、不商用，assets/source/pages 不提交。
+
+## 23. 申论（2025 江苏 A）· 第七个教程（M18）
+
+### 23.1 注册表与路由
+
+| 项 | 值 |
+|---|---|
+| key | `shenlun` |
+| contentDir | `content/shenlun` |
+| basePath | `/tutorials/shenlun` |
+| moduleName | `null`（没有行测报告树，不伪造「申论」节点） |
+| 页面 | `c0-p0` 导览、`c1-p1…p7` 材料、`c2-p1…p4` 作答、`c3-p0` 全卷复盘 |
+
+阅读页在 `moduleName=null` 时不请求行测上下文、不显示考点 badge；
+首页申论卡使用申论专属统计，不出现「最近答对 / 正确率」。
+
+### 23.2 内容与来源
+
+唯一内容源 `content/shenlun/src/paper.json`；来源是用户提供的 2025 江苏省考
+申论 A 卷（粉笔题库回忆版整理），`sourceKind=recollection`，仅本机个人学习。
+M=7 / 段落 46 / Q=4 / R=11 / 内容点 18 / Q4 篇章维度 5 / 证据 33 / P=13，缺口 0。
+11 份答案全部 `reviewed=true`，全部粉笔系同源（`referenceGroup=fenbi`），
+页面统一标「粉笔系同源 · 同源组 1」，不称官方答案或独立机构共识。
+
+### 23.3 三种块
+
+- `shenlun-material`：材料全文 + 稳定段落锚点；
+- `shenlun-practice`：题干、要求、材料快照、全卷 `materialIndex`、参考答案、
+  rubric、`questionHash`；
+- `shenlun-review`：全卷只读元数据。
+
+`materialIndex` 让跨材料证据（Q4 评分点 4 在资料 6）能跳到准确段落，
+不会错改成资料 7。资料 1 的 10 个跨页合并段落锚点由 E2E 逐段核对。
+
+### 23.4 作答、存储与复盘
+
+- key：`kg:shenlun:v1`；草稿 500ms 防抖，页面隐藏/卸载 flush；
+- 空答案不能提交；书写态不展示参考答案与复盘；提交后才进入对照自评；
+- 内容点 `covered/partial/missed` + 错因 + 备注；大作文 Q4 另有 5 个篇章维度
+  `待改进/基本达成/表现较好`；内容点与维度全部有状态才完成复盘；
+- 完成复盘后可「针对性改写」或「空白闭卷重做」，新稿记录 mode / 目标条目 /
+  基于哪一稿，并独立计时；
+- 只有当前 `questionHash + rubricVersion` 的最新 attempt 进入完成统计；
+  版本不匹配只保留历史；
+- 全卷复盘只取当前版本最新 attempt；未评点与待改进分开，不累计历史；
+- orphan（内容更新后旧 questionKey）保留并显式提示；
+- localStorage 写失败保留文本、显示错误、提供复制答案；导出 JSON 包含申论草稿/attempt/复盘。
+
+方格引擎只移植 Murphy3569/shenlun-answer-sheet 固定 commit `08c3a63` 的 MIT 纯布局文件，
+测试改用 `node:test`；不装 Vitest、不搬 React/PDF/字体。详见 `docs/shenlun-module.md`。
+
+### 23.5 校验与验收
+
+```bash
+npm run tutorial:build:shenlun               # 13 页 / 16 块
+npm run tutorial:verify -- --tutorial all    # 七教程各 17/17
+npm run verify -- --only=SLN                 # 12/12，无 skip
+npm run verify                               # 257/257
+npm test                                     # 351/351
+npm run typecheck && npm run build
+npm run e2e:shenlun -- --base=http://127.0.0.1:3108 --out=docs/evidence/m18/e2e.json
+# 162/162 断言 / 22/22 步
+npm run check:tutorial-responsive -- --tutorial shenlun --pages all \
+  --viewports 390,768,1440 --out docs/evidence/m18/responsive.json
+# 39/39
+npm run a11y -- --base=http://127.0.0.1:3108 --out=docs/evidence/m18/a11y.json
+# 82 页 / 0 失败
+```
+
+截图：教程首页 + 申论首页 + 导览 + 最长材料 + 代表作答 + 全卷复盘 × 390/768/1440，
+共 21/21，证据在 `dashboard/docs/evidence/m18/screenshots/`。
+
+### 23.6 已知限制
+
+- 只有一套卷；不接 AI、不做预测分、不做多试卷题库。
+- 参考答案同源，不是独立机构共识；人工复盘没有 Gold/校准。
+- 方格不是官方答题纸；不提供 PDF/DOCX 导出或格内直接编辑。
+- 只存本机浏览器，无跨设备同步；每题最多 20 次 attempt。
+- `SLN-01～11` 在无本机内容时 skip（不是 pass），`SLN-12` 与 Node 测试仍运行。

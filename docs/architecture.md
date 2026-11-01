@@ -294,3 +294,44 @@ a11y 56 页 / 0 失败。证据在 `dashboard/docs/evidence/m14.5/`。
   `manifest.json` gitignored；作者稿与文本清单 `git add -f`。
 - 当前全量 **48/48 页 / 747 块 / 178 题 / 144 原稿**；`tutorial:verify` 六教程各 17/17；
   `verify` **245/245**；证据 `dashboard/docs/evidence/m17-full/`。
+
+## 申论内容流水线（M18，2026-11-02）
+
+第七个教程，也是第一个**非行测**教程：没有粉笔报告树，`moduleName=null`，
+不伪造考点 badge、不计算正确率。唯一内容源是 `content/shenlun/src/paper.json`。
+
+```mermaid
+flowchart LR
+  A[用户提供 4 份原件<br/>试卷 / 答案解析 / 带格卷 / docx] --> B[content/shenlun/source/<br/>只读副本 + sha256]
+  B --> C[content/shenlun/src/paper.json<br/>7 材料 / 4 题 / 11 答案 / 18 评分点]
+  C --> D[packages/tutorial/src/shenlun-build.ts<br/>unknown 校验 + 证据连续 + questionHash]
+  D --> E[scripts/build-shenlun.ts<br/>pages/outline.json/manifest.json]
+  E --> F[apps/web /tutorials/shenlun/...]
+  F --> G[localStorage kg:shenlun:v1<br/>草稿 / attempt / 逐点复盘]
+  F --> H[packages/tutorial/src/shenlun-layout/<br/>Murphy MIT 方格引擎（纯函数）]
+```
+
+**两条 localStorage key 的边界**：
+
+| key | 归属 | 内容 | 写入方 |
+|---|---|---|---|
+| `kg:tutorial:v1:{tutorialKey}` | 旧教程 + 申论阅读进度 | `lastPageId`、页阅读百分比、书签、笔记、批注 | `TutorialProgressProvider` |
+| `kg:shenlun:v1` | 申论作答 | `drafts`（含本稿 startedAt/mode/目标条目）、`attempts`（最多 20/题，含内容点 reviews 与大作文 essayReviews）、改写/闭卷模式 | `use-shenlun-progress` |
+
+两者互不改 schema：申论答案不写进 `kg:tutorial:v1:*` 的 `choice/correct`；
+阅读进度仍走旧 key。申论的 `partial/missed/needs-work` 不进入选择题复习中心。
+新增字段全部为可选，旧记录不改写；`questionHash` 或 `rubricVersion` 不匹配的
+attempt 只作为历史保留，不计入当前卷统计。
+
+**读写边界**：`content/shenlun/` 本机只读；web 不写 DB、不请求外网、不调模型。
+全文搜索只允许同源 GET `/api/tutorials/search`，且申论索引排除
+`references / rubric / essayCriteria / materialEvidence / answerText`；
+E2E 记录作答全程 0 外部请求 / 0 模型请求 / 0 非 GET 请求。
+
+**页面投影**：`paper.json → M+Q+2 = 13 页`。作答页除本题材料快照外，还带
+不带正文的 `materialIndex`，用于把评分点证据（可能来自关联材料之外，如 Q4 证据在资料 6）
+准确跳回材料页段落锚点。
+
+**方格引擎**：只移植 Murphy3569/shenlun-answer-sheet 固定 commit `08c3a63` 的
+纯 TypeScript 布局文件（MIT），不搬 React 应用、caret 编辑器、PDF/DOCX、字体或新依赖。
+详见 `docs/shenlun-module.md` 与 `packages/tutorial/src/shenlun-layout/README.md`。
