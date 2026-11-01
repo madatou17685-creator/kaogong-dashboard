@@ -20,6 +20,14 @@ import {
 } from "node:fs";
 import path from "node:path";
 import { PROJECT_ROOT } from "@kg/db";
+import { buildShenlunPages, isBlockOfType, parseShenlunPaper } from "@kg/tutorial";
+import { createDefaultProfile, layoutBlock } from "@kg/tutorial/shenlun-layout";
+import {
+  shenlunQuestionKey,
+  type ShenlunAttempt,
+  type ShenlunPointReview,
+  type ShenlunProgressV1,
+} from "../apps/web/src/lib/shenlun-learning.ts";
 
 interface Args {
   base: string;
@@ -38,6 +46,8 @@ interface Viewport {
 interface RouteDef {
   path: string;
   slug: string;
+  /** 截图证据用：仅对临时 profile 注入申论作答种子（结束随 profile 删除） */
+  seed?: "shenlun";
 }
 
 interface Offender {
@@ -131,7 +141,25 @@ const ROUTES: RouteDef[] = [
   { path: "/plan", slug: "plan" },
   { path: "/settings", slug: "settings" },
   { path: "/tutorials", slug: "tutorials" },
+  {
+    path: "/tutorials",
+    slug: "tutorials-shenlun-home",
+    seed: "shenlun",
+  },
   { path: "/tutorials/review", slug: "tutorials-review" },
+  { path: "/tutorials/shenlun", slug: "tutorials-shenlun" },
+  { path: "/tutorials/shenlun/c0-p0", slug: "tutorials-shenlun-c0-p0" },
+  { path: "/tutorials/shenlun/c1-p5", slug: "tutorials-shenlun-c1-p5" },
+  {
+    path: "/tutorials/shenlun/c2-p4",
+    slug: "tutorials-shenlun-c2-p4",
+    seed: "shenlun",
+  },
+  {
+    path: "/tutorials/shenlun/c3-p0",
+    slug: "tutorials-shenlun-c3-p0",
+    seed: "shenlun",
+  },
   { path: "/tutorials/tuxing/tuxing-c1-p3", slug: "tutorials-tuxing-c1-p3" },
   { path: "/tutorials/tuxing/tuxing-c3-p2", slug: "tutorials-tuxing-c3-p2" },
   { path: "/tutorials/tuxing/tuxing-c6-p7", slug: "tutorials-tuxing-c6-p7" },
@@ -625,6 +653,96 @@ async function openDrawerAndMeasure(cdp: Cdp): Promise<Measurement | null> {
   return drawer;
 }
 
+/**
+ * 截图证据种子：只在临时 Chrome profile 里写入两条申论作答。
+ * 文本是通用测试输入，不是用户真实答案；profile 结束时整个删除。
+ */
+function buildShenlunSeed(): string | null {
+  const paperPath = path.join(
+    PROJECT_ROOT,
+    "content/shenlun/src/paper.json",
+  );
+  if (!existsSync(paperPath)) return null;
+  const parsed = parseShenlunPaper(JSON.parse(readFileSync(paperPath, "utf8")));
+  if (!parsed.ok || !parsed.paper) return null;
+  const paper = parsed.paper;
+  const blocks = buildShenlunPages(paper)
+    .flatMap((page) => page.blocks)
+    .filter((block) => isBlockOfType(block, "shenlun-practice"));
+  const profile = createDefaultProfile();
+  const progress: ShenlunProgressV1 = {
+    schemaVersion: 1,
+    drafts: {},
+    attempts: {},
+  };
+  const submittedAt = Date.now() - 90 * 60 * 1000;
+
+  const add = (
+    block: (typeof blocks)[number],
+    answerText: string,
+    statuses: ShenlunPointReview["status"][],
+  ): void => {
+    const capacity = block.wordLimit?.max ?? 0;
+    const layout = layoutBlock(
+      {
+        blockId: block.id,
+        blockTitle: block.title,
+        text: answerText,
+        capacity,
+      },
+      profile,
+    );
+    const pointIds = block.rubric.points.map((point) => point.pointId);
+    const reviews: Record<string, ShenlunPointReview> = {};
+    statuses.forEach((status, index) => {
+      const pointId = pointIds[index];
+      if (!pointId) return;
+      reviews[pointId] = {
+        status,
+        cause: status === "covered" ? null : "missing-point",
+        note: status === "missed" ? "截图种子：该点未展开" : "",
+        updatedAt: submittedAt + 60_000,
+      };
+    });
+    const attempt: ShenlunAttempt = {
+      attemptId: `${block.questionId}-seed-1`,
+      questionKey: shenlunQuestionKey(paper.paperId, block.questionId),
+      questionHash: block.questionHash,
+      rubricVersion: block.rubric.rubricVersion,
+      answerText,
+      logicalCharacterCount: layout.logicalCharCount,
+      usedCellCount: layout.occupiedCellCount,
+      startedAt: submittedAt - 12 * 60 * 1000,
+      submittedAt,
+      durationSeconds: 12 * 60,
+      reviews,
+      reviewCompletedAt: statuses.length === pointIds.length ? submittedAt + 60_000 : null,
+    };
+    progress.attempts[attempt.questionKey] = [attempt];
+  };
+
+  const q1 = blocks.find((block) => block.ordinal === 1);
+  const q4 = blocks.find((block) => block.ordinal === 4);
+  if (q1) {
+    add(
+      q1,
+      "南京以沉浸式展陈让经典走近年轻人；西安用对诗潮玩让诗词走出课本；山西借游戏 IP 打造文旅新赛道；自贡把恐龙超级 IP 延伸到产业链；苏州以互动文创与 VR 升级消费体验。",
+      [],
+    );
+  }
+  if (q4) {
+    add(
+      q4,
+      "文化创新是培育新质生产力的重要支点。要以数字技术推动文化产业转型，让传统内容获得新的表达与传播；要以多领域跨界融合拓展经济版图，把文化流量转化为产业增量；还要以政策扶持与服务保障厚植生态土壤，让创意、资本、人才在本地形成可持续的协作网络。",
+      ["covered", "partial", "covered", "missed"],
+    );
+  }
+  if (Object.keys(progress.attempts).length === 0) return null;
+  return `try { localStorage.setItem("kg:shenlun:v1", ${JSON.stringify(
+    JSON.stringify(progress),
+  )}); } catch {}`;
+}
+
 async function main(): Promise<void> {
   const args = parseArgs(process.argv.slice(2));
   const outDir = args.out
@@ -718,6 +836,17 @@ async function main(): Promise<void> {
 
       for (const route of routes) {
         await setViewport(cdp, viewport);
+        let seedIdentifier: string | null = null;
+        if (route.seed === "shenlun") {
+          const seedSource = buildShenlunSeed();
+          if (seedSource) {
+            const injected = await cdp.send<{ identifier: string }>(
+              "Page.addScriptToEvaluateOnNewDocument",
+              { source: seedSource },
+            );
+            seedIdentifier = injected.identifier;
+          }
+        }
 
         const loaded = waitForEvent(cdp, "Page.loadEventFired", 20_000);
         await cdp.send("Page.navigate", {
@@ -734,6 +863,12 @@ async function main(): Promise<void> {
         const file = path.join(dir, `${route.slug}.webp`);
         const fullHeight = await fullPageScreenshot(cdp, viewport, file);
 
+        if (seedIdentifier) {
+          await cdp.send("Page.removeScriptToEvaluateOnNewDocument", {
+            identifier: seedIdentifier,
+          });
+          seedIdentifier = null;
+        }
         const row: ResultRow = {
           route: route.path,
           slug: route.slug,

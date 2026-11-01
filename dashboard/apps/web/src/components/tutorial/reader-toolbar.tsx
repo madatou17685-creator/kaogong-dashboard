@@ -59,6 +59,7 @@ export function ReaderToolbar({
   nextPageId,
   index,
   chapterBadges = {},
+  emptyStatusLabel,
 }: {
   tutorialKey: string;
   basePath: string;
@@ -69,6 +70,7 @@ export function ReaderToolbar({
   nextPageId: string | null;
   index: TutorialIndex;
   chapterBadges?: Record<string, OutlineChapterBadge[]>;
+  emptyStatusLabel?: string;
 }) {
   const router = useRouter();
   const {
@@ -519,7 +521,11 @@ export function ReaderToolbar({
       </div>
 
       <div className="mt-1.5">
-        <PageLearningStatus interactiveBlocks={interactiveBlocks} compact />
+        <PageLearningStatus
+          interactiveBlocks={interactiveBlocks}
+          compact
+          emptyLabel={emptyStatusLabel}
+        />
       </div>
 
       {redoConfirmOpen ? (

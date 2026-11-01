@@ -63,9 +63,17 @@ const EXCLUDED_KEYS = new Set([
   "productCode",
   "currency",
   "accessMode",
+  // 申论：提交前不通过全文搜索旁路返回参考答案、评分点或复盘依据
+  "references",
+  "rubric",
+  "answerText",
+  "essayCriteria",
+  "materialEvidence",
+  "referenceIds",
 ]);
 
 function collectText(value: unknown, out: string[], key?: string): void {
+  if (key && EXCLUDED_KEYS.has(key)) return;
   if (typeof value === "string") {
     if (!key || !EXCLUDED_KEYS.has(key)) out.push(value);
     return;
@@ -154,6 +162,8 @@ export function getSearchIndex(contentDir: string): SearchDoc[] {
     });
 
     for (const block of page.blocks) {
+      // 全卷复盘块的 questions[].points 是评分点标签；提交前不进入搜索索引。
+      if (block.type === "shenlun-review") continue;
       if (block.type === "pdf-page") {
         const ocrText =
           typeof (block as { ocrText?: unknown }).ocrText === "string"

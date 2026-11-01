@@ -18,6 +18,9 @@ import { TipBlock } from "@/components/tutorial/blocks/tip";
 import { UnknownBlock } from "@/components/tutorial/blocks/unknown";
 import { MaterialHighlightBlock } from "@/components/tutorial/material-highlight";
 import { QuestionCard } from "@/components/tutorial/question-card";
+import { ShenlunMaterialBlock } from "@/components/tutorial/shenlun-material";
+import { ShenlunPaperReview } from "@/components/tutorial/shenlun-paper-review";
+import { ShenlunPracticeCard } from "@/components/tutorial/shenlun-practice-card";
 import { ArgumentStructureBlock } from "@/components/tutorial/argument-structure";
 import { ArgumentSortBlock } from "@/components/tutorial/argument-sort";
 import { BlockNote } from "@/components/tutorial/block-note";
@@ -25,10 +28,11 @@ import { BlockNote } from "@/components/tutorial/block-note";
 /**
  * type → 组件（T9.4–T9.7 / M12.3）
  *
- * 18 种块全部有落点：
+ * 21 种块全部有落点：
  *  - prose / section-heading / callout / tip / key-point / table / formula / flow /
  *    compare / accordion / card-grid / media / cta-panel / pdf-page 是 RSC
  *  - example-reveal / material-highlight / argument-structure / argument-sort 是客户端小岛
+ *  - shenlun-material / shenlun-practice / shenlun-review 是申论 RSC（M18.1 只读骨架）
  *  - 未知块走 <details> 原始 JSON
  */
 function renderBlock(
@@ -108,6 +112,15 @@ function renderBlock(
   }
   if (isBlockOfType(block, "material-highlight")) {
     return <MaterialHighlightBlock block={block} />;
+  }
+  if (isBlockOfType(block, "shenlun-material")) {
+    return <ShenlunMaterialBlock block={block} />;
+  }
+  if (isBlockOfType(block, "shenlun-practice")) {
+    return <ShenlunPracticeCard block={block} tutorialKey={tutorialKey} />;
+  }
+  if (isBlockOfType(block, "shenlun-review")) {
+    return <ShenlunPaperReview block={block} tutorialKey={tutorialKey} />;
   }
 
   return <UnknownBlock block={block} />;

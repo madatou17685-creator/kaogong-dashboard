@@ -26,6 +26,7 @@ export function SectionRail({
   interactiveBlocks,
   prev,
   next,
+  emptyStatusLabel,
 }: {
   pageId: string;
   basePath: string;
@@ -33,6 +34,7 @@ export function SectionRail({
   interactiveBlocks: TutorialLearningBlock[];
   prev: TutorialIndexPage | null;
   next: TutorialIndexPage | null;
+  emptyStatusLabel?: string;
 }) {
   const [activeBlockId, setActiveBlockId] = useState<string | null>(
     sectionNavItems[0]?.targetBlockId ?? null,
@@ -110,6 +112,7 @@ export function SectionRail({
         <PageLearningStatus
           interactiveBlocks={interactiveBlocks}
           className="mt-1.5"
+          emptyLabel={emptyStatusLabel}
         />
       </div>
 

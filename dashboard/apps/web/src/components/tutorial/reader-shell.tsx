@@ -28,6 +28,7 @@ export function ReaderShell({
   chapterBadges = {},
   sectionNavItems,
   interactiveBlocks,
+  emptyStatusLabel,
   children,
 }: {
   index: TutorialIndex;
@@ -38,6 +39,7 @@ export function ReaderShell({
   chapterBadges?: Record<string, OutlineChapterBadge[]>;
   sectionNavItems: SectionNavItem[];
   interactiveBlocks: TutorialLearningBlock[];
+  emptyStatusLabel?: string;
   children: ReactNode;
 }) {
   return (
@@ -79,6 +81,7 @@ export function ReaderShell({
             basePath={basePath}
             sectionNavItems={sectionNavItems}
             interactiveBlocks={interactiveBlocks}
+            emptyStatusLabel={emptyStatusLabel}
             prev={prev}
             next={next}
           />

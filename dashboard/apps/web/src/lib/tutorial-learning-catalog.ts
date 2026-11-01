@@ -9,6 +9,7 @@ import {
 } from "@kg/tutorial";
 import { getTutorialIndex, getTutorialPage } from "@/lib/tutorial";
 import type {
+  ShenlunCatalogCounts,
   TutorialLearningBlock,
   TutorialLearningCatalog,
   TutorialLearningPage,
@@ -70,6 +71,15 @@ function blockMeta(block: RawBlock): {
   if (!title && isBlockOfType(block, "argument-sort")) {
     title = "分类互动";
   }
+  if (!title && isBlockOfType(block, "shenlun-material")) {
+    title = block.label;
+  }
+  if (!title && isBlockOfType(block, "shenlun-practice")) {
+    title = `第 ${block.ordinal} 题`;
+  }
+  if (!title && isBlockOfType(block, "shenlun-review")) {
+    title = "全卷复盘";
+  }
 
   const source =
     isBlockOfType(block, "example-reveal") &&
@@ -85,9 +95,9 @@ function blockMeta(block: RawBlock): {
 }
 
 function buildCommand(tutorialKey: string): string {
-  return tutorialKey === "ziliaofenxi"
-    ? "npm run tutorial:import -- --all"
-    : `npm run tutorial:build -- --tutorial ${tutorialKey} --all`;
+  if (tutorialKey === "ziliaofenxi") return "npm run tutorial:import -- --all";
+  if (tutorialKey === "shenlun") return "npm run tutorial:build:shenlun";
+  return `npm run tutorial:build -- --tutorial ${tutorialKey} --all`;
 }
 
 function buildTutorial(
@@ -113,16 +123,42 @@ function buildTutorial(
   }
 
   const tocMeta = collectTocMeta(index.toc);
+  const shenlunState: {
+    projection: {
+      paperId: string;
+      referenceGroups: string[];
+      questions: ShenlunCatalogCounts["questions"];
+    } | null;
+  } = { projection: null };
   const pages: TutorialLearningPage[] = index.pages.map((page, position) => {
     const outlinePosition =
       index.outlinePages.findIndex((entry) => entry.id === page.id) + 1;
     const rawPage = getTutorialPage(definition.key, page.id);
     const blocks: TutorialLearningBlock[] = (rawPage?.blocks ?? []).map(
-      (block) => ({
-        id: block.id,
-        type: block.type,
-        ...blockMeta(block),
-      }),
+      (block) => {
+        if (isBlockOfType(block, "shenlun-review")) {
+          shenlunState.projection = {
+            paperId: block.paperId,
+            referenceGroups: block.referenceGroups,
+            questions: block.questions.map((question) => ({
+              questionId: question.questionId,
+              ordinal: question.ordinal,
+              questionHash: question.questionHash,
+              rubricVersion: question.rubricVersion,
+              pointIds: question.points.map((point) => point.pointId),
+              criterionIds: question.essayCriteria.map(
+                (criterion) => criterion.criterionId,
+              ),
+              referenceCount: question.referenceCount,
+            })),
+          };
+        }
+        return {
+          id: block.id,
+          type: block.type,
+          ...blockMeta(block),
+        };
+      },
     );
     const meta = tocMeta.get(page.id);
     return {
@@ -136,6 +172,21 @@ function buildTutorial(
   });
 
   const allBlocks = pages.flatMap((page) => page.blocks);
+  const projection = shenlunState.projection;
+  const shenlunCounts: ShenlunCatalogCounts | undefined =
+    definition.key === "shenlun" && projection
+      ? {
+          paperId: projection.paperId,
+          materialCount: index.manifest?.counts.shenlunMaterials ?? 0,
+          questionCount: index.manifest?.counts.shenlunQuestions ?? 0,
+          referenceCount: index.manifest?.counts.shenlunReferences ?? 0,
+          referenceGroupCount: projection.referenceGroups.length,
+          rubricPointCount: index.manifest?.counts.shenlunRubricPoints ?? 0,
+          referenceGroups: projection.referenceGroups,
+          questions: projection.questions,
+        }
+      : undefined;
+
   return {
     tutorialKey: definition.key,
     title: definition.title,
@@ -151,6 +202,7 @@ function buildTutorial(
     buildCommand: buildCommand(definition.key),
     available: true,
     pages,
+    ...(shenlunCounts ? { shenlunCounts } : {}),
   };
 }
 

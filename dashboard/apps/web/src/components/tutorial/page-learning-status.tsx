@@ -18,10 +18,12 @@ export function PageLearningStatus({
   interactiveBlocks,
   className,
   compact = false,
+  emptyLabel = "本页无互动题",
 }: {
   interactiveBlocks: TutorialLearningBlock[];
   className?: string;
   compact?: boolean;
+  emptyLabel?: string;
 }) {
   const { ready, progress } = useTutorialProgress();
   const summary = summarizePageLearning(interactiveBlocks, progress);
@@ -49,7 +51,7 @@ export function PageLearningStatus({
 
   if (summary.total === 0) {
     return (
-      <p className={cn("text-[11px] text-subtle", className)}>本页无互动题</p>
+      <p className={cn("text-[11px] text-subtle", className)}>{emptyLabel}</p>
     );
   }
 

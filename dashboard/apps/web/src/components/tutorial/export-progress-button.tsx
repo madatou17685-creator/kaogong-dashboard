@@ -3,8 +3,10 @@
 import { useState } from "react";
 import { Download } from "lucide-react";
 import { readStoredProgress } from "@/components/tutorial/use-tutorial-progress";
+import { readStoredShenlunProgress } from "@/components/tutorial/use-shenlun-progress";
+import { buildTutorialProgressExport } from "@/lib/tutorial-progress-export";
 
-/** 教程列表页：导出进度 JSON（T9.8 / T10.1 支持多教程） */
+/** 教程列表页：导出进度 JSON（T9.8 / T10.1 支持多教程，M18 纳入申论作答） */
 export function ExportProgressButton({
   tutorialKeys = ["ziliaofenxi"],
 }: {
@@ -13,9 +15,26 @@ export function ExportProgressButton({
   const [done, setDone] = useState(false);
 
   const exportJson = () => {
-    const payload = Object.fromEntries(
-      tutorialKeys.map((key) => [key, readStoredProgress(key)]),
+    const includesShenlun = tutorialKeys.includes("shenlun");
+    const tutorials = Object.fromEntries(
+      tutorialKeys
+        .filter((key) => key !== "shenlun")
+        .map((key) => [key, readStoredProgress(key)]),
     );
+    const shenlun = includesShenlun
+      ? readStoredShenlunProgress()
+      : null;
+    const payload = buildTutorialProgressExport({
+      tutorials,
+      shenlun: shenlun
+        ? {
+            storageKey: "kg:shenlun:v1",
+            progress: shenlun.progress,
+            error: shenlun.error,
+          }
+        : null,
+      exportedAt: new Date().toISOString(),
+    });
     const blob = new Blob([JSON.stringify(payload, null, 2)], {
       type: "application/json",
     });

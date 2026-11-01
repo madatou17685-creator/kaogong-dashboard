@@ -6,6 +6,16 @@ import { EmptyState } from "@/components/states";
 import { ExportProgressButton } from "@/components/tutorial/export-progress-button";
 import { useTutorialLearning } from "@/components/tutorial/use-tutorial-learning";
 import {
+  useShenlunProgressSnapshot,
+  type ShenlunProgressSnapshot,
+} from "@/components/tutorial/use-shenlun-progress";
+import {
+  buildShenlunStats,
+  listShenlunOrphanAttempts,
+  pickShenlunNextAction,
+  type ShenlunPaperMeta,
+} from "@/lib/shenlun-learning";
+import {
   formatTutorialTime,
   type TutorialLearningCatalog,
   type TutorialLearningStats,
@@ -37,15 +47,208 @@ function StatSkeleton() {
   );
 }
 
+/** 申论卡：下一步动作 + 已浏览/已作答/完成复盘/待改进；不出现「最近答对/正确率」 */
+function ShenlunStats({
+  tutorial,
+  stats,
+  snapshot,
+}: {
+  tutorial: TutorialLearningTutorial;
+  stats: TutorialLearningStats;
+  snapshot: ShenlunProgressSnapshot;
+}) {
+  const counts = tutorial.shenlunCounts;
+  if (!snapshot.ready) return <StatSkeleton />;
+
+  const meta: ShenlunPaperMeta | null = counts
+    ? {
+        paperId: counts.paperId,
+        questions: counts.questions,
+        referenceGroups: counts.referenceGroups,
+      }
+    : null;
+  const shenlunStats = meta
+    ? buildShenlunStats(meta, snapshot.progress)
+    : null;
+  const orphans = meta
+    ? listShenlunOrphanAttempts(snapshot.progress, meta)
+    : [];
+  const nextAction = shenlunStats
+    ? pickShenlunNextAction(shenlunStats)
+    : null;
+  const nextQuestion = nextAction
+    ? counts?.questions.find(
+        (question) => question.questionId === nextAction.questionId,
+      )
+    : null;
+  const nextHref = nextQuestion
+    ? `${tutorial.basePath}/c2-p${nextQuestion.ordinal}`
+    : null;
+  const nextCopy =
+    nextAction?.kind === "review"
+      ? `第 ${nextQuestion?.ordinal ?? "—"} 题还有 ${nextAction.count} 项未自评`
+      : nextAction?.kind === "revise"
+        ? `第 ${nextQuestion?.ordinal ?? "—"} 题有 ${nextAction.count} 项待改进`
+        : nextAction?.kind === "draft"
+          ? `第 ${nextQuestion?.ordinal ?? "—"} 题有未提交草稿`
+          : nextAction?.kind === "retest"
+            ? "全卷已复盘，可挑一题闭卷重做"
+            : nextAction?.kind === "rework"
+              ? `第 ${nextQuestion?.ordinal ?? "—"} 题按当前题面重新作答`
+              : nextAction?.kind === "start"
+                ? `下一题：第 ${nextQuestion?.ordinal ?? "—"} 题`
+                : null;
+  const nextLabel =
+    nextAction?.kind === "review"
+      ? "去完成自评"
+      : nextAction?.kind === "revise"
+        ? "去针对性改写"
+        : nextAction?.kind === "draft"
+          ? "继续草稿"
+          : nextAction?.kind === "retest"
+            ? "去闭卷重做"
+            : nextAction?.kind === "rework"
+              ? "去重做"
+              : "开始作答";
+
+  return (
+    <>
+      {snapshot.error ? (
+        <p
+          role="alert"
+          className="mt-4 rounded-[4px] border border-negative/40 bg-negative/10 px-2 py-2 text-[11px] leading-5 text-negative"
+        >
+          {snapshot.error}
+        </p>
+      ) : null}
+      {nextAction && nextCopy && nextHref ? (
+        <div
+          data-home-shenlun="next-action"
+          className="mt-5 flex flex-wrap items-center justify-between gap-3 rounded-[6px] border border-accent/30 bg-accent/5 px-3 py-2.5"
+        >
+          <div>
+            <p className="text-[10px] tracking-wide text-accent">下一步</p>
+            <p className="mt-0.5 text-[12px] font-medium text-ink">
+              {nextCopy}
+            </p>
+          </div>
+          <Link
+            href={nextHref}
+            prefetch={false}
+            className="inline-flex items-center gap-1 rounded-[4px] border border-accent/40 bg-surface px-2 py-1 text-[10px] text-accent hover:bg-accent/10"
+          >
+            {nextLabel}
+            <ChevronRight className="size-3" aria-hidden />
+          </Link>
+        </div>
+      ) : null}
+      <dl className="mt-3 grid grid-cols-2 gap-3 sm:grid-cols-4">
+        <div className="rounded-[6px] border border-line bg-surface-2 px-3 py-2">
+          <dt className="text-[11px] text-subtle">已浏览</dt>
+          <dd className="mt-1 text-sm font-semibold tabular-nums text-ink">
+            {stats.readPages}/{tutorial.importedPages}
+          </dd>
+          <p className="mt-0.5 text-[10px] text-subtle">本机阅读记录</p>
+        </div>
+        <div className="rounded-[6px] border border-line bg-surface-2 px-3 py-2">
+          <dt className="text-[11px] text-subtle">已作答</dt>
+          <dd
+            className="mt-1 text-sm font-semibold tabular-nums text-ink"
+            data-home-shenlun="answered"
+          >
+            {shenlunStats?.answeredQuestions ?? 0}/
+            {shenlunStats?.totalQuestions ?? counts?.questionCount ?? 0}
+          </dd>
+          <p className="mt-0.5 text-[10px] text-subtle">至少提交一次</p>
+        </div>
+        <div className="rounded-[6px] border border-line bg-surface-2 px-3 py-2">
+          <dt className="text-[11px] text-subtle">完成复盘</dt>
+          <dd
+            className="mt-1 text-sm font-semibold tabular-nums text-ink"
+            data-home-shenlun="reviewed"
+          >
+            {shenlunStats?.reviewedQuestions ?? 0}/
+            {shenlunStats?.totalQuestions ?? counts?.questionCount ?? 0}
+          </dd>
+          <p className="mt-0.5 text-[10px] text-subtle">最新一次全部评点</p>
+        </div>
+        <div className="rounded-[6px] border border-line bg-surface-2 px-3 py-2">
+          <dt className="text-[11px] text-subtle">待改进</dt>
+          <dd
+            className="mt-1 text-sm font-semibold tabular-nums text-ink"
+            data-home-shenlun="pending"
+          >
+            {shenlunStats?.pendingReviewPoints ?? 0}
+          </dd>
+          <p className="mt-0.5 text-[10px] text-subtle">
+            最新稿 partial / missed / 待改进
+          </p>
+        </div>
+      </dl>
+      <div className="mt-3 flex flex-wrap items-baseline justify-between gap-2 border-t border-line pt-3 text-[11px] text-muted">
+        <span>
+          待自评{" "}
+          <span
+            className="font-medium tabular-nums text-ink"
+            data-home-shenlun="unreviewed"
+          >
+            {shenlunStats?.unreviewedPointCount ?? 0}
+          </span>
+          <span className="ml-1 text-subtle">
+            项 · 未评完不会算完成复盘
+          </span>
+        </span>
+        <span>
+          人工判断覆盖{" "}
+          <span
+            className="font-medium tabular-nums text-ink"
+            data-home-shenlun="coverage"
+          >
+            {shenlunStats && shenlunStats.selfCoverage !== null
+              ? `${shenlunStats.coveredPointCount}/${shenlunStats.reviewedPointCount}`
+              : "—"}
+          </span>
+          <span className="ml-1 text-subtle">
+            · 不是正确率或得分 · 内容点 {counts?.rubricPointCount ?? 0} 个 ·
+            篇章维度{" "}
+            {counts?.questions.reduce(
+              (sum, question) => sum + question.criterionIds.length,
+              0,
+            ) ?? 0}{" "}
+            个
+          </span>
+        </span>
+        <span className="text-subtle">
+          材料 {counts?.materialCount ?? 0} · 题目 {counts?.questionCount ?? 0} ·
+          参考答案 {counts?.referenceCount ?? 0}（同源组{" "}
+          {counts?.referenceGroupCount ?? 0}）
+        </span>
+      </div>
+      {orphans.length > 0 ? (
+        <p
+          data-home-shenlun="orphans"
+          className="mt-2 rounded-[4px] border border-accent/30 bg-accent/5 px-2 py-1.5 text-[10px] leading-4 text-muted"
+        >
+          本机另有 {orphans.length} 组旧作答不属于当前卷（内容更新后保留，不删除、不计入上方统计）。
+          打开全卷复盘可查看。
+        </p>
+      ) : null}
+    </>
+  );
+}
+
 function TutorialCard({
   tutorial,
   stats,
   ready,
+  shenlunSnapshot,
 }: {
   tutorial: TutorialLearningTutorial;
   stats: TutorialLearningStats | null;
   ready: boolean;
+  shenlunSnapshot: ShenlunProgressSnapshot;
 }) {
+  const isShenlun = tutorial.tutorialKey === "shenlun";
   const firstPage = tutorial.pages[0];
   const primaryPageId =
     stats?.lastPageId ?? tutorial.defaultPageId ?? firstPage?.pageId ?? null;
@@ -90,6 +293,14 @@ function TutorialCard({
         <StatSkeleton />
       ) : (
         <>
+          {isShenlun ? (
+            <ShenlunStats
+              tutorial={tutorial}
+              stats={stats}
+              snapshot={shenlunSnapshot}
+            />
+          ) : (
+            <>
           <dl className="mt-5 grid grid-cols-2 gap-3 sm:grid-cols-4">
             <div className="rounded-[6px] border border-line bg-surface-2 px-3 py-2">
               <dt className="text-[11px] text-subtle">已浏览</dt>
@@ -141,6 +352,8 @@ function TutorialCard({
               </span>
             </span>
           </div>
+            </>
+          )}
 
           <div className="mt-3 flex flex-wrap items-center gap-2">
             {canStart ? (
@@ -163,8 +376,9 @@ function TutorialCard({
               </Link>
             ) : null}
             <span className="text-[10px] text-subtle">
-              共 {tutorial.exampleCount} 道例题 · {tutorial.importedPages}/
-              {tutorial.totalPages} 页已导入
+              {isShenlun
+                ? `共 ${tutorial.shenlunCounts?.questionCount ?? 0} 道申论题 · ${tutorial.importedPages}/${tutorial.totalPages} 页已导入`
+                : `共 ${tutorial.exampleCount} 道例题 · ${tutorial.importedPages}/${tutorial.totalPages} 页已导入`}
             </span>
           </div>
         </>
@@ -176,8 +390,9 @@ function TutorialCard({
         </summary>
         <div className="mt-2 space-y-1">
           <p>
-            已导入 {tutorial.importedPages}/{tutorial.totalPages} 页 · 例题{" "}
-            {tutorial.exampleCount} · 原稿页 {tutorial.pdfPageCount}
+            {isShenlun
+              ? `已导入 ${tutorial.importedPages}/${tutorial.totalPages} 页 · 材料 ${tutorial.shenlunCounts?.materialCount ?? 0} · 题目 ${tutorial.shenlunCounts?.questionCount ?? 0} · 参考答案 ${tutorial.shenlunCounts?.referenceCount ?? 0} · 内容点 ${tutorial.shenlunCounts?.rubricPointCount ?? 0}`
+              : `已导入 ${tutorial.importedPages}/${tutorial.totalPages} 页 · 例题 ${tutorial.exampleCount} · 原稿页 ${tutorial.pdfPageCount}`}
           </p>
           <p>
             构建时间{" "}
@@ -201,6 +416,7 @@ export function TutorialHome({
 }) {
   const { ready, statsByKey, continueTarget, review } =
     useTutorialLearning(catalog);
+  const shenlunSnapshot = useShenlunProgressSnapshot();
   const availableCount = catalog.tutorials.filter(
     (tutorial) => tutorial.available,
   ).length;
@@ -279,6 +495,7 @@ export function TutorialHome({
             tutorial={tutorial}
             stats={statsByKey[tutorial.tutorialKey] ?? null}
             ready={ready}
+            shenlunSnapshot={shenlunSnapshot}
           />
         ))}
       </div>

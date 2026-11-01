@@ -405,6 +405,30 @@ export interface TutorialLearningPage {
   blocks: TutorialLearningBlock[];
 }
 
+/** 申论内容计数：首页卡只显示真实内容量，不混入行测例题口径 */
+export interface ShenlunCatalogQuestionMeta {
+  questionId: string;
+  ordinal: number;
+  questionHash: string;
+  rubricVersion: string;
+  pointIds: string[];
+  criterionIds: string[];
+  referenceCount: number;
+}
+
+export interface ShenlunCatalogCounts {
+  paperId: string;
+  materialCount: number;
+  questionCount: number;
+  referenceCount: number;
+  referenceGroupCount: number;
+  rubricPointCount: number;
+  /** 同源组原始值；用于 buildShenlunStats 的 referenceGroupCount 口径 */
+  referenceGroups: string[];
+  /** 每题评分点与 rubric 版本；首页统计只读这份投影 */
+  questions: ShenlunCatalogQuestionMeta[];
+}
+
 export interface TutorialLearningTutorial {
   tutorialKey: string;
   title: string;
@@ -419,6 +443,8 @@ export interface TutorialLearningTutorial {
   buildCommand: string;
   available: boolean;
   pages: TutorialLearningPage[];
+  /** 仅申论教程有值；旧教程保持 undefined，统计形状不变 */
+  shenlunCounts?: ShenlunCatalogCounts | null;
 }
 
 export interface TutorialLearningCatalog {

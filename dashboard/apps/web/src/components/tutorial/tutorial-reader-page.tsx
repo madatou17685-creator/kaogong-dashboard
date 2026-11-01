@@ -45,9 +45,17 @@ function BackLink() {
 }
 
 function buildHint(tutorialKey: string, pageId: string): string {
+  if (tutorialKey === "shenlun") return "npm run tutorial:build:shenlun";
   return tutorialKey === "ziliaofenxi"
     ? `npm run tutorial:import -- --page ${pageId}`
     : `npm run tutorial:build -- --tutorial ${tutorialKey} --page ${pageId}`;
+}
+
+function fullBuildCommand(tutorialKey: string): string {
+  if (tutorialKey === "shenlun") return "npm run tutorial:build:shenlun";
+  return tutorialKey === "ziliaofenxi"
+    ? "npm run tutorial:import -- --all"
+    : `npm run tutorial:build -- --tutorial ${tutorialKey} --all`;
 }
 
 function MissingPage({
@@ -100,11 +108,7 @@ export async function TutorialReaderPage({
             description={
               <span>
                 运行{" "}
-                <code className="text-muted">
-                  {tutorialKey === "ziliaofenxi"
-                    ? "npm run tutorial:import -- --all"
-                    : `npm run tutorial:build -- --tutorial ${tutorialKey} --all`}
-                </code>{" "}
+                <code className="text-muted">{fullBuildCommand(tutorialKey)}</code>{" "}
                 后再回到本页。
               </span>
             }
@@ -121,6 +125,25 @@ export async function TutorialReaderPage({
   if (!page) return <MissingPage tutorialKey={tutorialKey} pageId={pageId} />;
 
   const questions = countQuestions(page);
+  const shenlunMaterialCount = page.blocks.filter(
+    (block) => block.type === "shenlun-material",
+  ).length;
+  const shenlunPracticeCount = page.blocks.filter(
+    (block) => block.type === "shenlun-practice",
+  ).length;
+  const isShenlun = definition.moduleName === null;
+  const shenlunStatusLabel = isShenlun
+    ? shenlunPracticeCount > 0
+      ? "申论作答 · 先独立书写，提交后再逐项自评"
+      : shenlunMaterialCount > 0
+        ? "申论材料 · 只读原文，可从作答页跳回证据"
+        : pageId === "c3-p0"
+          ? "申论全卷复盘 · 人工判断，不计算正确率"
+          : "申论试卷 · 按阶段完成初稿、自评与改写"
+    : undefined;
+  const questionCountLabel = isShenlun
+    ? `${shenlunMaterialCount} 份材料 · ${shenlunPracticeCount} 道申论题`
+    : `${questions} 题`;
   const interactiveBlocks: TutorialLearningBlock[] = page.blocks.flatMap(
     (block) => {
       const title =
@@ -181,10 +204,10 @@ export async function TutorialReaderPage({
       ),
     ),
   ];
-  const tutorialContext = loadTutorialContext(
-    allOutlinePaths,
-    definition.moduleName,
-  );
+  // 申论没有行测报告树（moduleName=null）：不查报告、不显示 badge，也不伪造考点。
+  const tutorialContext = definition.moduleName
+    ? loadTutorialContext(allOutlinePaths, definition.moduleName)
+    : null;
   const overall = tutorialContext?.overall ?? null;
   const chapterBadges = keypointPaths.flatMap((path) => {
     const badge = tutorialContext?.byPath[path];
@@ -230,6 +253,7 @@ export async function TutorialReaderPage({
           chapterBadges={outlineChapterBadges}
           sectionNavItems={sectionNavItems}
           interactiveBlocks={interactiveBlocks}
+          emptyStatusLabel={shenlunStatusLabel}
         >
           <ReaderToolbar
             tutorialKey={tutorialKey}
@@ -241,6 +265,7 @@ export async function TutorialReaderPage({
             nextPageId={next?.id ?? null}
             index={index}
             chapterBadges={outlineChapterBadges}
+            emptyStatusLabel={shenlunStatusLabel}
           />
 
           <div className="tutorial-reader space-y-5" data-reader-scale>
@@ -272,7 +297,7 @@ export async function TutorialReaderPage({
               </summary>
               <div className="mt-2 space-y-1">
                 <p className="tabular-nums">
-                  {page.blocks.length} 块 · {questions} 题
+                  {page.blocks.length} 块 · {questionCountLabel}
                   {argumentBlockCount > 0
                     ? ` · ${argumentBlockCount} 互动`
                     : ""}{" "}
@@ -299,9 +324,13 @@ export async function TutorialReaderPage({
                       {overall.activeWrong}
                     </span>
                   </p>
-                ) : (
+                ) : definition.moduleName ? (
                   <p className="text-muted">
                     报告数据暂不可用（数据库不可用时不显示假数字）。
+                  </p>
+                ) : (
+                  <p className="text-muted">
+                    申论不适用行测报告口径；参考答案数与同源组见作答页，不计算正确率。
                   </p>
                 )}
 
