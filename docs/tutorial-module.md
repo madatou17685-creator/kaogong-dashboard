@@ -990,3 +990,87 @@ npm run a11y -- --base=http://127.0.0.1:3108 --out=docs/evidence/m18/a11y.json
 - 方格不是官方答题纸；不提供 PDF/DOCX 导出或格内直接编辑。
 - 只存本机浏览器，无跨设备同步；每题最多 20 次 attempt。
 - `SLN-01～11` 在无本机内容时 skip（不是 pass），`SLN-12` 与 Node 测试仍运行。
+
+## 24. 申论方法论（第 8 教程，M18.5）
+
+### 24.1 注册表与路由
+
+| 项 | 值 |
+|---|---|
+| key | `shenlun-fangfa` |
+| contentDir | `content/shenlun-fangfa`（gitignored，可再生） |
+| basePath | `/tutorials/shenlun-fangfa` |
+| moduleName | `null`（没有行测报告树，不伪造「申论」节点） |
+| 页面 | `slm-01` … `slm-17`；默认 `slm-01`，末页 `slm-17` |
+| 构建命令 | `npm run tutorial:build:shenlun-fangfa` |
+
+内容源是 `packages/tutorial/src/shenlun-fangfa/course.ts`（唯一事实来源，入库）；
+`build.ts` 是纯函数，负责展开 4 章 17 页 outline、生成页序与校验不变量。
+`scripts/build-shenlun-fangfa.ts` 只做 IO，写 `content/shenlun-fangfa/`。
+与第七教程共用阅读器，但内容、页面 id、进度存储（`kg:tutorial:v1:shenlun-fangfa`）
+互不影响。
+
+### 24.2 内容与边界
+
+来源为本地申论训练方法笔记（小马哥 / 白鹭 / 袁东体系），只读参考、全部改写，
+不整体复制。✅ 写成规则；⚠️ 标「参考」（就近合并、自拟概括词、条件 / 假设关系、
+公文五把钥匙）；❌ 只进「常见误区」并明确不作为规则（3W 十六字方针、按领域归类、
+字数 85%–95%、第一句必须总括句）。
+
+13 道自测统一 `source=本教程自测`、`isRealQuestion=false`、
+`wrongNotebookEligible=false`；每题 4 选项、答案唯一，不冒充真题。
+M18.5d 另修正 4 处口径：客观题只作目标导向补充、6 种开头的第 6 种标注 5.5
+补充模板、双主题开头改为结构骨架、范文论证段改标「问题对策型」。
+
+完整说明见 [`docs/shenlun-fangfa.md`](shenlun-fangfa.md)。
+
+### 24.3 数据基线（manifest 为准）
+
+```text
+pages 17 / blocks 111 / questions 13 / tables 22
+sectionNav 79 / cta-panel 2 / unknownBlocks 0 / missingAssets 0
+```
+
+- 4 章：通用方法 5 页、小题方法 5 页、大作文 5 页、训练闭环 2 页。
+- 13 道自测分布在 13 页，每页 1 道；`slm-01` / `slm-04` / `slm-13` / `slm-17`
+  无自测，以 prose / 表格 / 流程为主。
+- `slm-01` CTA → `slm-02` / `slm-06` / `slm-11`；`slm-17` CTA → `slm-01` / `slm-16`。
+
+### 24.4 SLM 校验
+
+`scripts/checks/tutorial.ts` 的 `shenlunFangfaGroup` 复用 `createTutorialGroup`：
+
+- `SLM-01～17`：通用内容检查（outline / manifest / 页加载 / 计数 / id / answer /
+  表格 / 公式 / 资源 / sectionNav / CTA / marker / unknown / missing）；
+- `SLM-18`：只校验结构——4 章、17 页、默认页 `slm-01`、末页 `slm-17`、
+  13 道 `example-reveal`，不校验正文措辞。
+- 内容未构建时 SLM 17 条统一 skip，不是 pass；正式验收不允许 skip。
+
+`npm run verify -- --only=SLM` 当前 **18/18**。
+
+### 24.5 验收与证据
+
+```bash
+npm run tutorial:build:shenlun-fangfa        # 17 页 / 4 章 / 111 块 / 13 题
+npm run tutorial:verify -- --tutorial all     # 8 教程各 17/17
+npm run verify -- --only=SLM                  # 18/18
+npm test                                      # 362/362
+npm run typecheck && npm run build
+npm run check:tutorial-responsive -- --tutorial shenlun-fangfa \
+  --pages all --viewports 390,768,1440        # 51/51
+npm run a11y -- --base=http://127.0.0.1:3108 \
+  --out=docs/evidence/m18-5/a11y.json          # 88 页 / 0 失败
+```
+
+截图：`/tutorials` + 教程首页 + `slm-01` + `slm-17` × 390/768/1440，共 **12/12**；
+证据在 `dashboard/docs/evidence/m18-5/`。`a11y.ts` 增加 3 条路由，
+`screenshots.ts` 增加 3 条路由；`check:tutorial-responsive.ts` 的页 id 正则
+兼容 `slm-01` 形态。
+
+### 24.6 已知限制
+
+- 自测不是真题，不落盘错题库、不导出、不跨设备同步。
+- 没有行测报告树与考点映射；不显示正确率 / 最近答对。
+- 不做 AI 批改、建议分、多试卷、遗忘调度。
+- 与《申论 · 2025 江苏 A 卷》的联动仅为文案引导，不是自动跳题或自动评分。
+- ⚠️ 条目只能作参考，不得在批改或页面文案里升级成硬规则。
