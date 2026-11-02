@@ -1,0 +1,581 @@
+"use client";
+
+import {
+  memo,
+  useCallback,
+  useEffect,
+  useMemo,
+  useRef,
+  useState,
+  type PointerEvent as ReactPointerEvent,
+  type ReactNode,
+} from "react";
+import {
+  ChevronUp,
+  Eraser,
+  Hand,
+  Pencil,
+  Redo2,
+  Trash2,
+  Undo2,
+} from "lucide-react";
+import {
+  INK_DEFAULT_COLOR,
+  INK_DEFAULT_WIDTH,
+  INK_MIN_POINT_DISTANCE,
+  INK_REFERENCE_WIDTH,
+  buildInkPath,
+  clampPressure,
+  decimateStroke,
+  smoothPressure,
+  type TutorialStroke,
+} from "@/lib/annotation/ink";
+import {
+  canRedo,
+  canUndo,
+  createHistory,
+  push,
+  redo,
+  undo,
+  type InkHistory,
+} from "@/lib/annotation/history";
+import { cn } from "@/lib/cn";
+
+/**
+ * 速算手写草稿（M20.5）
+ *
+ * - 复用批注内核的纯函数（perfect-freehand / RDP / 压感），不依赖教程 provider
+ * - 坐标口径 x/宽、y/宽；书写面固定高度，viewBox 按 aspect 拉伸
+ * - 笔迹只在本组内存：换题由 drill 清空，暂停由 drill 提升状态保留
+ * - 不写 localStorage；不改题库、判分、计时与键盘提交
+ */
+
+export type ScratchStroke = TutorialStroke;
+type ScratchTool = "brush" | "eraser" | "hand";
+type Point = [number, number];
+
+interface ActiveStroke {
+  pointerId: number;
+  tool: "brush" | "eraser";
+  rect: DOMRect;
+  stroke: ScratchStroke | null;
+  lastPressure: number;
+  raf: number | null;
+  changed: boolean;
+}
+
+export interface ScratchPadProps {
+  open: boolean;
+  strokes: readonly ScratchStroke[];
+  onStrokesChange: (next: ScratchStroke[]) => void;
+  onClose: () => void;
+}
+
+const TOOL_BUTTON =
+  "inline-flex size-11 shrink-0 items-center justify-center rounded-[8px] transition-colors";
+const ACTIVE_BUTTON = "bg-accent/15 text-accent";
+const INACTIVE_BUTTON = "text-muted hover:bg-surface hover:text-ink";
+
+const InkStrokePath = memo(function InkStrokePath({
+  stroke,
+}: {
+  stroke: ScratchStroke;
+}) {
+  const d = useMemo(() => buildInkPath(stroke), [stroke]);
+  return <path data-ink-stroke fill="currentColor" d={d} />;
+});
+InkStrokePath.displayName = "InkStrokePath";
+
+function pointFromClient(
+  clientX: number,
+  clientY: number,
+  rect: DOMRect,
+): Point | null {
+  if (rect.width <= 0 || rect.height <= 0) return null;
+  const x = (clientX - rect.left) / rect.width;
+  const maxY = rect.height / rect.width;
+  const y = (clientY - rect.top) / rect.width;
+  return [Math.min(1, Math.max(0, x)), Math.min(maxY, Math.max(0, y))];
+}
+
+function ToolbarButton({
+  label,
+  pressed,
+  onClick,
+  disabled,
+  children,
+}: {
+  label: string;
+  pressed?: boolean;
+  onClick: () => void;
+  disabled?: boolean;
+  children: ReactNode;
+}) {
+  return (
+    <button
+      type="button"
+      onClick={onClick}
+      disabled={disabled}
+      aria-label={label}
+      aria-pressed={pressed}
+      title={label}
+      className={cn(
+        TOOL_BUTTON,
+        pressed === true ? ACTIVE_BUTTON : INACTIVE_BUTTON,
+        "disabled:cursor-not-allowed disabled:opacity-40",
+      )}
+    >
+      {children}
+    </button>
+  );
+}
+
+export function ScratchPad({
+  open,
+  strokes: savedStrokes,
+  onStrokesChange,
+  onClose,
+}: ScratchPadProps) {
+  const [strokes, setStrokes] = useState<ScratchStroke[]>(() => [
+    ...savedStrokes,
+  ]);
+  const [history, setHistory] = useState<InkHistory>(() =>
+    createHistory([...savedStrokes]),
+  );
+  const [tool, setTool] = useState<ScratchTool>("brush");
+  const [size, setSize] = useState({ width: 0, height: 0 });
+  const [frozenAspect, setFrozenAspect] = useState<number | null>(null);
+
+  const panelRef = useRef<HTMLElement | null>(null);
+  const surfaceRef = useRef<HTMLDivElement | null>(null);
+  const livePathRef = useRef<SVGPathElement | null>(null);
+  const strokesRef = useRef<ScratchStroke[]>(strokes);
+  const historyRef = useRef<InkHistory>(history);
+  const activeRef = useRef<ActiveStroke | null>(null);
+  const finishRef = useRef<() => void>(() => {});
+  const wasOpenRef = useRef(open);
+
+  const currentAspect =
+    size.width > 0 && size.height > 0 ? size.height / size.width : 1;
+  const viewAspect = frozenAspect ?? currentAspect;
+
+  const applyStrokes = useCallback((next: ScratchStroke[]) => {
+    strokesRef.current = next;
+    setStrokes(next);
+  }, []);
+
+  const applyHistory = useCallback((next: InkHistory) => {
+    historyRef.current = next;
+    setHistory(next);
+  }, []);
+
+  const commit = useCallback(
+    (next: ScratchStroke[]) => {
+      applyStrokes(next);
+      applyHistory(push(historyRef.current, next));
+      onStrokesChange(next);
+    },
+    [applyHistory, applyStrokes, onStrokesChange],
+  );
+
+  const clearLivePath = useCallback(() => {
+    livePathRef.current?.setAttribute("d", "");
+  }, []);
+
+  const scheduleLive = useCallback((active: ActiveStroke) => {
+    if (active.raf !== null) return;
+    active.raf = window.requestAnimationFrame(() => {
+      active.raf = null;
+      if (activeRef.current !== active) return;
+      const stroke = active.stroke;
+      const path = livePathRef.current;
+      if (!stroke || !path) return;
+      path.setAttribute("d", buildInkPath(stroke, { last: false }));
+    });
+  }, []);
+
+  const appendPoints = useCallback(
+    (active: ActiveStroke, events: PointerEvent[]) => {
+      const stroke = active.stroke;
+      if (!stroke) return;
+      const isPen = stroke.simulated === false;
+
+      for (const event of events) {
+        const point = pointFromClient(
+          event.clientX,
+          event.clientY,
+          active.rect,
+        );
+        if (!point) continue;
+        const last = stroke.points[stroke.points.length - 1];
+        if (
+          last &&
+          Math.hypot(point[0] - last[0], point[1] - last[1]) <
+            INK_MIN_POINT_DISTANCE
+        ) {
+          continue;
+        }
+        stroke.points.push(point);
+        if (isPen) {
+          active.lastPressure = smoothPressure(
+            active.lastPressure,
+            event.pressure,
+          );
+          if (!stroke.pressures) stroke.pressures = [];
+          stroke.pressures.push(active.lastPressure);
+        }
+      }
+    },
+    [],
+  );
+
+  const eraseAt = useCallback(
+    (point: Point, rect: DOMRect, active: ActiveStroke) => {
+      if (rect.width <= 0) return;
+      const radius = 16 / rect.width;
+      const current = strokesRef.current;
+      const next = current.filter(
+        (stroke) =>
+          !stroke.points.some(
+            ([x, y]) => Math.hypot(x - point[0], y - point[1]) <= radius,
+          ),
+      );
+      if (next.length === current.length) return;
+      applyStrokes(next);
+      active.changed = true;
+    },
+    [applyStrokes],
+  );
+
+  const finishPointer = useCallback(
+    (pointerId?: number) => {
+      const active = activeRef.current;
+      if (!active) return;
+      if (pointerId !== undefined && active.pointerId !== pointerId) return;
+      activeRef.current = null;
+      if (active.raf !== null) {
+        window.cancelAnimationFrame(active.raf);
+        active.raf = null;
+      }
+
+      if (active.tool === "eraser") {
+        if (active.changed) commit(strokesRef.current);
+        clearLivePath();
+        return;
+      }
+
+      const stroke = active.stroke;
+      if (!stroke || stroke.points.length === 0) {
+        clearLivePath();
+        return;
+      }
+
+      commit([...strokesRef.current, decimateStroke(stroke)]);
+      clearLivePath();
+    },
+    [clearLivePath, commit],
+  );
+
+  useEffect(() => {
+    finishRef.current = () => finishPointer();
+  }, [finishPointer]);
+
+  // 切后台/失焦时结束当前笔，避免“粘笔”
+  useEffect(() => {
+    if (!open) return;
+    const onBlur = (): void => finishRef.current();
+    const onVisibility = (): void => {
+      if (document.visibilityState === "hidden") finishRef.current();
+    };
+    window.addEventListener("blur", onBlur);
+    document.addEventListener("visibilitychange", onVisibility);
+    return () => {
+      window.removeEventListener("blur", onBlur);
+      document.removeEventListener("visibilitychange", onVisibility);
+    };
+  }, [open]);
+
+  // 书写面尺寸
+  useEffect(() => {
+    if (!open) return;
+    const surface = surfaceRef.current;
+    if (!surface) return;
+    const observer = new ResizeObserver((entries) => {
+      const rect = entries[0]?.contentRect;
+      if (!rect) return;
+      setSize((prev) =>
+        prev.width === rect.width && prev.height === rect.height
+          ? prev
+          : { width: rect.width, height: rect.height },
+      );
+    });
+    observer.observe(surface);
+    return () => observer.disconnect();
+  }, [open]);
+
+  // 只从“收起”切到“展开”时滚动到可见；暂停恢复不抢滚动
+  useEffect(() => {
+    if (!open) {
+      wasOpenRef.current = false;
+      return;
+    }
+    const wasOpen = wasOpenRef.current;
+    wasOpenRef.current = true;
+    if (wasOpen) return;
+    const frame = requestAnimationFrame(() => {
+      panelRef.current?.scrollIntoView({ block: "end" });
+    });
+    return () => cancelAnimationFrame(frame);
+  }, [open]);
+
+  const step = useCallback(
+    (direction: "undo" | "redo") => {
+      finishRef.current();
+      const current = historyRef.current;
+      const next = direction === "undo" ? undo(current) : redo(current);
+      if (next === current) return;
+      applyHistory(next);
+      applyStrokes(next.present);
+      onStrokesChange(next.present);
+    },
+    [applyHistory, applyStrokes, onStrokesChange],
+  );
+
+  const handleUndo = useCallback(() => step("undo"), [step]);
+  const handleRedo = useCallback(() => step("redo"), [step]);
+
+  const handleClear = useCallback(() => {
+    finishRef.current();
+    if (strokesRef.current.length === 0) return;
+    const next: ScratchStroke[] = [];
+    applyHistory(push(historyRef.current, next));
+    applyStrokes(next);
+    onStrokesChange(next);
+  }, [applyHistory, applyStrokes, onStrokesChange]);
+
+  const chooseTool = (next: ScratchTool): void => {
+    if (next === tool) return;
+    finishRef.current();
+    setTool(next);
+  };
+
+  // Cmd/Ctrl+Z 撤销、Shift+Cmd/Ctrl+Z 重做；只在面板打开时生效
+  useEffect(() => {
+    if (!open) return;
+    const onKeyDown = (event: KeyboardEvent): void => {
+      if (!(event.metaKey || event.ctrlKey)) return;
+      if (event.key.toLowerCase() !== "z") return;
+      const target = event.target;
+      if (
+        target instanceof HTMLElement &&
+        target.closest("input, textarea, select, [contenteditable='true']") !==
+          null
+      ) {
+        return;
+      }
+      event.preventDefault();
+      step(event.shiftKey ? "redo" : "undo");
+    };
+    document.addEventListener("keydown", onKeyDown);
+    return () => document.removeEventListener("keydown", onKeyDown);
+  }, [open, step]);
+
+  const onPointerDown = (event: ReactPointerEvent<HTMLDivElement>) => {
+    if (!open || tool === "hand") return;
+    if (event.pointerType === "mouse" && event.button !== 0) return;
+    if (activeRef.current) return;
+
+    const rect = event.currentTarget.getBoundingClientRect();
+    if (rect.width <= 0 || rect.height <= 0) return;
+    const point = pointFromClient(event.clientX, event.clientY, rect);
+    if (!point) return;
+
+    try {
+      event.currentTarget.setPointerCapture(event.pointerId);
+    } catch {
+      // 合成事件/触屏边界下可能不支持捕获，不影响绘制
+    }
+
+    if (frozenAspect === null && rect.width > 0) {
+      setFrozenAspect(rect.height / rect.width);
+    }
+
+    const isPen = event.pointerType === "pen";
+    const active: ActiveStroke = {
+      pointerId: event.pointerId,
+      tool: tool === "eraser" ? "eraser" : "brush",
+      rect,
+      stroke: null,
+      lastPressure: isPen ? clampPressure(event.pressure) : 0.5,
+      raf: null,
+      changed: false,
+    };
+
+    if (tool === "eraser") {
+      activeRef.current = active;
+      eraseAt(point, rect, active);
+      return;
+    }
+
+    const stroke: ScratchStroke = {
+      points: [point],
+      color: INK_DEFAULT_COLOR,
+      width: INK_DEFAULT_WIDTH,
+      version: 2,
+      simulated: !isPen,
+    };
+    if (isPen) stroke.pressures = [active.lastPressure];
+    active.stroke = stroke;
+    activeRef.current = active;
+    scheduleLive(active);
+  };
+
+  const onPointerMove = (event: ReactPointerEvent<HTMLDivElement>) => {
+    const active = activeRef.current;
+    if (!active || active.pointerId !== event.pointerId) return;
+
+    const native = event.nativeEvent;
+    const coalesced =
+      typeof native.getCoalescedEvents === "function"
+        ? native.getCoalescedEvents()
+        : [];
+    const events = coalesced.length > 0 ? coalesced : [native];
+
+    if (active.tool === "eraser") {
+      for (const item of events) {
+        const point = pointFromClient(
+          item.clientX,
+          item.clientY,
+          active.rect,
+        );
+        if (point) eraseAt(point, active.rect, active);
+      }
+      return;
+    }
+
+    appendPoints(active, events);
+    scheduleLive(active);
+  };
+
+  const onPointerEnd = (event: ReactPointerEvent<HTMLDivElement>) => {
+    finishPointer(event.pointerId);
+  };
+
+  if (!open) return null;
+
+  return (
+    <section
+      ref={panelRef}
+      id="suansuan-scratch-panel"
+      data-suansuan-scratch="true"
+      data-suansuan-scratch-open="true"
+      aria-label="手写草稿"
+      className="mt-4 rounded-[6px] border border-line bg-surface-2 p-2"
+    >
+      <div className="flex flex-wrap items-center justify-between gap-2">
+        <div
+          role="toolbar"
+          aria-label="草稿工具"
+          className="flex flex-wrap items-center gap-1"
+        >
+          <ToolbarButton
+            label="画笔"
+            pressed={tool === "brush"}
+            onClick={() => chooseTool("brush")}
+          >
+            <Pencil className="size-5" aria-hidden />
+          </ToolbarButton>
+          <ToolbarButton
+            label="橡皮"
+            pressed={tool === "eraser"}
+            onClick={() => chooseTool("eraser")}
+          >
+            <Eraser className="size-5" aria-hidden />
+          </ToolbarButton>
+          <ToolbarButton
+            label="手形"
+            pressed={tool === "hand"}
+            onClick={() => chooseTool("hand")}
+          >
+            <Hand className="size-5" aria-hidden />
+          </ToolbarButton>
+
+          <span className="mx-0.5 h-6 w-px bg-line" aria-hidden />
+
+          <ToolbarButton
+            label="撤销"
+            onClick={handleUndo}
+            disabled={!canUndo(history)}
+          >
+            <Undo2 className="size-5" aria-hidden />
+          </ToolbarButton>
+          <ToolbarButton
+            label="重做"
+            onClick={handleRedo}
+            disabled={!canRedo(history)}
+          >
+            <Redo2 className="size-5" aria-hidden />
+          </ToolbarButton>
+          <ToolbarButton
+            label="清空"
+            onClick={handleClear}
+            disabled={strokes.length === 0}
+          >
+            <Trash2 className="size-5" aria-hidden />
+          </ToolbarButton>
+        </div>
+
+        <button
+          type="button"
+          onClick={onClose}
+          aria-label="收起草稿"
+          className="inline-flex min-h-11 items-center gap-1 rounded-[8px] border border-line bg-surface px-3 text-xs text-muted hover:text-ink"
+        >
+          <ChevronUp className="size-4" aria-hidden />
+          收起
+        </button>
+      </div>
+
+      <div
+        ref={surfaceRef}
+        data-suansuan-scratch-surface="true"
+        data-suansuan-scratch-tool={tool}
+        className="relative mt-2 h-56 overflow-hidden rounded-[4px] border border-line bg-canvas sm:h-64"
+      >
+        <svg
+          role="img"
+          aria-label={`手写草稿，共 ${strokes.length} 笔`}
+          viewBox={`0 0 ${INK_REFERENCE_WIDTH} ${viewAspect * INK_REFERENCE_WIDTH}`}
+          preserveAspectRatio="none"
+          className="pointer-events-none absolute inset-0 h-full w-full text-accent"
+        >
+          <title>{`手写草稿，共 ${strokes.length} 笔`}</title>
+          {strokes.map((stroke, index) => (
+            <InkStrokePath key={index} stroke={stroke} />
+          ))}
+          <path ref={livePathRef} data-ink-live fill="currentColor" d="" />
+        </svg>
+
+        <div
+          aria-hidden="true"
+          className={cn(
+            "absolute inset-0",
+            tool === "hand"
+              ? "pointer-events-none"
+              : "pointer-events-auto cursor-crosshair touch-none select-none",
+          )}
+          onPointerDown={onPointerDown}
+          onPointerMove={onPointerMove}
+          onPointerUp={onPointerEnd}
+          onPointerCancel={onPointerEnd}
+          onLostPointerCapture={onPointerEnd}
+          onContextMenu={(event) => event.preventDefault()}
+        />
+      </div>
+
+      <p className="mt-1.5 text-[11px] leading-5 text-subtle">
+        手写草稿 · 换题自动清空 · 仅本机内存
+      </p>
+    </section>
+  );
+}

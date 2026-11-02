@@ -250,12 +250,12 @@ lsof -nP -iTCP:3108 -sTCP:LISTEN                                                
 
 ```bash
 npm test          # 纯函数单测：486/486
-npm run verify    # 数据基线：303/303（RPT 组需要网络 + 有效 cookie；教程/题库内容缺失时 skip）
+npm run verify    # 数据基线：304/304（RPT 组需要网络 + 有效 cookie；教程/题库内容缺失时 skip）
 npm run typecheck
 npm run build
 ```
 
-分组：`RPT 9 / HIS 8 / SES 11 / ANS 12 / SNP 9 / ERR 4 / INV 5 / RTY 5 / M2 38 / M4 11 / M5 4 / WEB 7 / TUT 17 / YAN 17 / XSL 20 / LUN 19 / TX 22 / SL 22 / SLM 23 / SLN 18 / SLH 5 / M15 5 / SS 12 = 303`。
+分组：`RPT 9 / HIS 8 / SES 11 / ANS 12 / SNP 9 / ERR 4 / INV 5 / RTY 5 / M2 38 / M4 11 / M5 4 / WEB 7 / TUT 17 / YAN 17 / XSL 20 / LUN 19 / TX 22 / SL 22 / SLM 23 / SLN 18 / SLH 5 / M15 5 / SS 13 = 304`。
 
 教程单独验收：
 
@@ -287,10 +287,11 @@ npm run verify -- --only='!RTY'
 npm run suansuan:build -- --source "/Users/faust/Downloads/考公资料/速算练习"
 
 # 断言与 E2E（3108 已启动时）
-npm run verify -- --only=SS      # 12/12
-npm run verify                   # 303/303
+npm run verify -- --only=SS      # 13/13
+npm run verify                   # 304/304
 npm run e2e:suansuan -- --base=http://127.0.0.1:3108 --out=docs/evidence/m20/e2e.json
 
+# 答题区「草稿」：手写草稿（触控笔/鼠标/手指）；换题清空，只在本组内存（M20.5）
 # 首页 /suansuan；练习 /suansuan/drill?mode=type&type=sum&count=3&practice=practice&seed=…
 # 题库 1,316 题 / 1,736 作答；1,269 有答案 PDF（matched 1,267 + excluded 2）；
 # 62期作业十三 47 题缺答案 PDF，由公式计算；记录只写 kg:suansuan:v1。

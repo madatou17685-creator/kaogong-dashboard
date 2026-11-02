@@ -88,6 +88,8 @@ const URL_62_13 =
   "/suansuan/drill?mode=assignment&cohort=62&assignment=13&practice=practice&seed=e2e13";
 const URL_FAIL =
   "/suansuan/drill?mode=type&type=sum&count=1&practice=practice&seed=fail";
+const URL_SCRATCH =
+  "/suansuan/drill?mode=type&type=sum&count=3&practice=practice&seed=scratch";
 
 function parseArgs(argv: string[]): Args {
   let base = "http://127.0.0.1:3108";
@@ -378,6 +380,69 @@ window.__ss = {
   pauseDialog: function () {
     var el = document.querySelector('[data-suansuan-phase="paused"]');
     return el ? this.norm(el.innerText) : "";
+  },
+  scratchToggle: function () { return this.click("草稿") || this.click("收起草稿"); },
+  scratchOpen: function () { return document.querySelector('[data-suansuan-scratch]') !== null; },
+  scratchCount: function () {
+    var panel = document.querySelector('[data-suansuan-scratch]');
+    return panel ? panel.querySelectorAll('[data-ink-stroke]').length : -1;
+  },
+  scratchTool: function () {
+    var surface = document.querySelector('[data-suansuan-scratch-surface]');
+    return surface ? surface.getAttribute('data-suansuan-scratch-tool') : null;
+  },
+  scratchTouchAction: function () {
+    var surface = document.querySelector('[data-suansuan-scratch-surface]');
+    if (!surface) return "";
+    var layer = surface.querySelector('div[aria-hidden="true"]');
+    return layer ? getComputedStyle(layer).touchAction : "";
+  },
+  scratchClick: function (label) {
+    var panel = document.querySelector('[data-suansuan-scratch]');
+    if (!panel) return false;
+    var b = this.all("button", panel).find(function (item) {
+      return (item.getAttribute("aria-label") || "") === label ||
+        (item.textContent || "").trim() === label;
+    });
+    if (!b) return false;
+    b.click();
+    return true;
+  },
+  scratchDraw: function (points) {
+    var surface = document.querySelector('[data-suansuan-scratch-surface]');
+    if (!surface) return false;
+    var layer = surface.querySelector('div[aria-hidden="true"]');
+    if (!layer) return false;
+    var rect = layer.getBoundingClientRect();
+    var self = this;
+    function fire(type, point, buttons) {
+      layer.dispatchEvent(new PointerEvent(type, {
+        bubbles: true,
+        cancelable: true,
+        pointerId: 7,
+        pointerType: "mouse",
+        isPrimary: true,
+        button: 0,
+        buttons: buttons,
+        clientX: rect.left + point[0],
+        clientY: rect.top + point[1],
+        pressure: 0.5
+      }));
+    }
+    fire("pointerdown", points[0], 1);
+    for (var i = 1; i < points.length; i += 1) fire("pointermove", points[i], 1);
+    fire("pointerup", points[points.length - 1], 0);
+    return self.scratchCount() >= 0;
+  },
+  scratchUndoKey: function (shift) {
+    document.body.dispatchEvent(new KeyboardEvent("keydown", {
+      key: "z",
+      metaKey: true,
+      shiftKey: !!shift,
+      bubbles: true,
+      cancelable: true
+    }));
+    return true;
   }
 };
 `;
@@ -1160,6 +1225,235 @@ async function runStorageFailure(
   );
 }
 
+async function runScratchPad(
+  cdp: Cdp,
+  base: string,
+  steps: Step[],
+  out: string,
+): Promise<void> {
+  const step = makeStep(
+    URL_SCRATCH,
+    "手写草稿：开关/笔迹/撤销/暂停保留/换题清空",
+  );
+  steps.push(step);
+
+  await navigate(cdp, base, URL_SCRATCH);
+  await cdp.send("Emulation.setDeviceMetricsOverride", {
+    width: 1440,
+    height: 900,
+    deviceScaleFactor: 1,
+    mobile: false,
+  });
+  await injectHelpers(cdp);
+  await sleep(300);
+
+  checkTrue(step, "开始门可用", await waitForGate(cdp));
+  checkTrue(step, "点击开始", await evaluate<boolean>(cdp, "window.__ss.start()"));
+  checkTrue(step, "进入答题", await waitForAnswering(cdp));
+
+  check(
+    step,
+    "默认不展开",
+    await evaluate<boolean>(cdp, "window.__ss.scratchOpen()"),
+    false,
+  );
+  checkTrue(
+    step,
+    "展开草稿",
+    await evaluate<boolean>(cdp, "window.__ss.scratchToggle()"),
+  );
+  await sleep(120);
+  check(
+    step,
+    "草稿面板出现",
+    await evaluate<boolean>(cdp, "window.__ss.scratchOpen()"),
+    true,
+  );
+  check(step, "初始 0 笔", await evaluate<number>(cdp, "window.__ss.scratchCount()"), 0);
+  check(
+    step,
+    "默认画笔",
+    await evaluate<string | null>(cdp, "window.__ss.scratchTool()"),
+    "brush",
+  );
+  check(
+    step,
+    "书写层禁用触屏滚动",
+    await evaluate<string>(cdp, "window.__ss.scratchTouchAction()"),
+    "none",
+  );
+
+  checkTrue(
+    step,
+    "画一笔",
+    await evaluate<boolean>(
+      cdp,
+      "window.__ss.scratchDraw([[30,40],[70,50],[110,80],[150,70]])",
+    ),
+  );
+  await sleep(120);
+  check(step, "落笔 1 笔", await evaluate<number>(cdp, "window.__ss.scratchCount()"), 1);
+  checkTrue(
+    step,
+    "撤销",
+    await evaluate<boolean>(cdp, "window.__ss.scratchClick('撤销')"),
+  );
+  await sleep(80);
+  check(step, "撤销后 0 笔", await evaluate<number>(cdp, "window.__ss.scratchCount()"), 0);
+  checkTrue(
+    step,
+    "重做",
+    await evaluate<boolean>(cdp, "window.__ss.scratchClick('重做')"),
+  );
+  await sleep(80);
+  check(step, "重做后 1 笔", await evaluate<number>(cdp, "window.__ss.scratchCount()"), 1);
+
+  checkTrue(
+    step,
+    "Cmd+Z 撤销",
+    await evaluate<boolean>(cdp, "window.__ss.scratchUndoKey(false)"),
+  );
+  await sleep(80);
+  check(
+    step,
+    "快捷键撤销后 0 笔",
+    await evaluate<number>(cdp, "window.__ss.scratchCount()"),
+    0,
+  );
+  checkTrue(
+    step,
+    "Shift+Cmd+Z 重做",
+    await evaluate<boolean>(cdp, "window.__ss.scratchUndoKey(true)"),
+  );
+  await sleep(80);
+  check(
+    step,
+    "快捷键重做后 1 笔",
+    await evaluate<number>(cdp, "window.__ss.scratchCount()"),
+    1,
+  );
+
+  checkTrue(
+    step,
+    "清空",
+    await evaluate<boolean>(cdp, "window.__ss.scratchClick('清空')"),
+  );
+  await sleep(80);
+  check(step, "清空后 0 笔", await evaluate<number>(cdp, "window.__ss.scratchCount()"), 0);
+
+  await evaluate(
+    cdp,
+    "window.__ss.scratchDraw([[40,60],[90,80],[140,100]])",
+  );
+  await sleep(120);
+  check(step, "暂停前 1 笔", await evaluate<number>(cdp, "window.__ss.scratchCount()"), 1);
+  checkTrue(step, "暂停", await evaluate<boolean>(cdp, "window.__ss.pause()"));
+  checkTrue(
+    step,
+    "进入暂停",
+    await waitForCondition(cdp, `window.__ss.phase() === "paused"`, 5_000),
+  );
+  check(
+    step,
+    "暂停时草稿面板卸载",
+    await evaluate<boolean>(cdp, "window.__ss.scratchOpen()"),
+    false,
+  );
+  checkTrue(step, "继续", await evaluate<boolean>(cdp, "window.__ss.resume()"));
+  checkTrue(step, "恢复答题", await waitForAnswering(cdp));
+  check(
+    step,
+    "恢复后仍展开",
+    await evaluate<boolean>(cdp, "window.__ss.scratchOpen()"),
+    true,
+  );
+  check(step, "恢复后 1 笔", await evaluate<number>(cdp, "window.__ss.scratchCount()"), 1);
+
+  await evaluate(
+    cdp,
+    `document.querySelector('[data-suansuan-scratch]')?.scrollIntoView({ block: "end" })`,
+  );
+  await sleep(250);
+  const shot = await cdp.send<{ data: string }>("Page.captureScreenshot", {
+    format: "png",
+  });
+  const evidenceDir = path.dirname(out);
+  mkdirSync(evidenceDir, { recursive: true });
+  writeFileSync(
+    path.join(evidenceDir, "scratch-open.png"),
+    Buffer.from(shot.data, "base64"),
+  );
+
+  checkTrue(step, "跳过", await evaluate<boolean>(cdp, "window.__ss.skip()"));
+  checkTrue(step, "跳过反馈", await waitForFeedback(cdp, "skipped"));
+  checkTrue(step, "下一题", await evaluate<boolean>(cdp, "window.__ss.next()"));
+  checkTrue(step, "第 2 题答题", await waitForAnswering(cdp));
+  check(step, "换题后 0 笔", await evaluate<number>(cdp, "window.__ss.scratchCount()"), 0);
+  check(
+    step,
+    "换题后仍展开",
+    await evaluate<boolean>(cdp, "window.__ss.scratchOpen()"),
+    true,
+  );
+
+  checkTrue(
+    step,
+    "切橡皮",
+    await evaluate<boolean>(cdp, "window.__ss.scratchClick('橡皮')"),
+  );
+  check(
+    step,
+    "橡皮生效",
+    await evaluate<string | null>(cdp, "window.__ss.scratchTool()"),
+    "eraser",
+  );
+  checkTrue(
+    step,
+    "切手形",
+    await evaluate<boolean>(cdp, "window.__ss.scratchClick('手形')"),
+  );
+  check(
+    step,
+    "手形生效",
+    await evaluate<string | null>(cdp, "window.__ss.scratchTool()"),
+    "hand",
+  );
+
+  for (const width of [390, 768, 1440]) {
+    await cdp.send("Emulation.setDeviceMetricsOverride", {
+      width,
+      height: 900,
+      deviceScaleFactor: 1,
+      mobile: false,
+    });
+    await sleep(220);
+    check(
+      step,
+      `${width}px 草稿展开无横向溢出`,
+      await evaluate<boolean>(
+        cdp,
+        "document.documentElement.scrollWidth <= window.innerWidth",
+      ),
+      true,
+    );
+  }
+
+  checkTrue(
+    step,
+    "收起草稿",
+    await evaluate<boolean>(cdp, "window.__ss.scratchToggle()"),
+  );
+  await sleep(80);
+  check(
+    step,
+    "收起后面板消失",
+    await evaluate<boolean>(cdp, "window.__ss.scratchOpen()"),
+    false,
+  );
+
+  await cdp.send("Emulation.clearDeviceMetricsOverride");
+}
+
 async function runHomeStats(
   cdp: Cdp,
   base: string,
@@ -1396,6 +1690,7 @@ async function main(): Promise<void> {
     await runMissingAnswerGate(cdp, args.base, steps);
     await runStorageFailure(cdp, args.base, steps, bank);
     await runHomeStats(cdp, args.base, steps, bank);
+    await runScratchPad(cdp, args.base, steps, args.out);
     await runBoundary(cdp, args.base, steps, bank, network, consoleErrors);
     await cleanup(cdp, args.base, steps);
 

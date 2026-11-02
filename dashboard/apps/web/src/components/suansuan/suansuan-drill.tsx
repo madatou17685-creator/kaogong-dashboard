@@ -8,6 +8,7 @@ import {
   CheckCircle2,
   MinusCircle,
   Pause,
+  Pencil,
   Play,
   SkipForward,
   XCircle,
@@ -32,6 +33,10 @@ import {
   type SuansuanType,
 } from "@kg/suansuan";
 import { QuestionCard } from "@/components/suansuan/question-card";
+import {
+  ScratchPad,
+  type ScratchStroke,
+} from "@/components/suansuan/scratch-pad";
 import { formatSuansuanDuration } from "@/components/suansuan/duration";
 import {
   SuansuanSummary,
@@ -146,6 +151,28 @@ function questionSourceText(question: SuansuanQuestion): string {
   return `${question.cohort}期${suansuanAssignmentLabel(question.assignment)} · 印刷 p${question.source.workbookPrintedPage}`;
 }
 
+function ScratchToggle({
+  open,
+  onToggle,
+}: {
+  open: boolean;
+  onToggle: () => void;
+}) {
+  return (
+    <button
+      type="button"
+      onClick={onToggle}
+      aria-expanded={open}
+      aria-controls="suansuan-scratch-panel"
+      data-suansuan-scratch-toggle="true"
+      className="inline-flex min-h-11 items-center gap-1.5 rounded-card border border-line bg-surface px-4 text-sm text-muted hover:text-ink"
+    >
+      <Pencil className="size-4" aria-hidden />
+      {open ? "收起草稿" : "草稿"}
+    </button>
+  );
+}
+
 export function SuansuanDrill({
   config,
   questions,
@@ -170,6 +197,8 @@ export function SuansuanDrill({
     "answering",
   );
   const [exitConfirm, setExitConfirm] = useState(false);
+  const [scratchOpen, setScratchOpen] = useState(false);
+  const [scratchStrokes, setScratchStrokes] = useState<ScratchStroke[]>([]);
   const [, setTick] = useState(0);
 
   const resultsRef = useRef<SuansuanItemResult[]>([]);
@@ -236,6 +265,7 @@ export function SuansuanDrill({
     setDraft(next === undefined ? { kind: "number", value: "" } : createDraft(next));
     setFeedback(null);
     setInputError(null);
+    setScratchStrokes([]);
     setPhase("answering");
   }, [finish, index, questions, total]);
 
@@ -280,6 +310,8 @@ export function SuansuanDrill({
     setFeedback(null);
     setInputError(null);
     setSession(null);
+    setScratchStrokes([]);
+    setScratchOpen(false);
     setPhase("answering");
     storage.saveSettings({ practiceMode: config.practiceMode });
     if (config.mode !== "review") storage.saveConfig(config);
@@ -705,6 +737,10 @@ export function SuansuanDrill({
             </p>
           ) : null}
 
+          <p className="mt-2 text-[11px] leading-5 text-subtle">
+            答题时可展开草稿板手写演算；换题自动清空，仅本机内存。
+          </p>
+
           <div className="mt-4 flex flex-wrap items-center gap-3">
             <button
               type="button"
@@ -831,6 +867,10 @@ export function SuansuanDrill({
               >
                 提交
               </button>
+              <ScratchToggle
+                open={scratchOpen}
+                onToggle={() => setScratchOpen((value) => !value)}
+              />
               <p className="text-[11px] text-subtle">
                 Enter 提交
                 {question?.type === "assume" ? "；A 输入后 Enter 跳到 X" : ""}
@@ -898,16 +938,32 @@ export function SuansuanDrill({
                   </div>
                 ) : null}
               </dl>
-              <button
-                type="button"
-                onClick={nextFromFeedback}
-                className="mt-3 inline-flex min-h-11 items-center rounded-card bg-accent px-4 text-sm font-semibold text-canvas hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
-              >
-                {index + 1 >= total ? "查看汇总" : "下一题"}
-              </button>
+              <div className="mt-3 flex flex-wrap items-center gap-3">
+                <button
+                  type="button"
+                  onClick={nextFromFeedback}
+                  className="inline-flex min-h-11 items-center rounded-card bg-accent px-4 text-sm font-semibold text-canvas hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+                >
+                  {index + 1 >= total ? "查看汇总" : "下一题"}
+                </button>
+                <ScratchToggle
+                  open={scratchOpen}
+                  onToggle={() => setScratchOpen((value) => !value)}
+                />
+              </div>
               <p className="mt-1 text-[11px] text-subtle">Enter 继续</p>
             </div>
           ) : null}
+
+          {question === undefined ? null : (
+            <ScratchPad
+              key={question.id}
+              open={scratchOpen}
+              strokes={scratchStrokes}
+              onStrokesChange={setScratchStrokes}
+              onClose={() => setScratchOpen(false)}
+            />
+          )}
         </section>
       ) : null}
 

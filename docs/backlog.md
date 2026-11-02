@@ -414,3 +414,8 @@ T10.6 已把言语互动题从 102 道补到 **142 道**；144 道内容 = **142
   与速算题库分开口径。
 - **与学习计划联动**：速算练习记录未进入 `/plan` 或每日计划；若联动，需先定义「速算练习算不算
   当日任务」的口径，避免与粉笔报告口径混算。
+- **草稿与批注的指针引擎未合并（2026-11-03）**：`suansuan/scratch-pad.tsx` 与
+  `tutorial/annotation-canvas.tsx` 各自维护 Pointer/压感/橡皮/实时路径逻辑
+  （纯函数 `lib/annotation/ink.ts`、`history.ts` 已共用）。若后续抽公共 hook，
+  需同步 WEB-07 对 `annotation-canvas.tsx` 的 `data-ink-*` 断言与 TUT E2E，
+  不能为了复用而放宽验收。

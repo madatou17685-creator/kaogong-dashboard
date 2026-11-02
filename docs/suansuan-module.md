@@ -292,6 +292,25 @@ interface SuansuanWrongEntry {
 | 分数大小比较 | 4 | 4:00 / 错 ≤1 | 5:30 / 错 ≤1 |
 | 假设分配/415 | 15 | 17:00 / 错 ≤3 | 21:00 / 错 ≤5 |
 
+### 6.5 手写草稿（M20.5）
+
+- 答题区「提交」右侧有「草稿」开关；反馈块旁也有同一开关（看答案后可继续重算）。
+  展开后在题目下方出现一块 `h-56 sm:h-64` 的书写面，题干与输入框始终可见，只纵向撑高页面。
+- 工具：画笔 / 橡皮（16px 半径整笔删除）/ 手形（让手指滚页）；撤销 / 重做 / 清空；
+  「收起」。所有按钮 ≥44px、有 `aria-label`，开关带 `aria-expanded` / `aria-controls`。
+- 输入：触控笔、鼠标、手指都直接可画；笔压走 EMA 平滑，鼠标/手指用速度模拟压感。
+  不复用教程的 `kg:annotation:pen-seen` 笔模式，否则手机手指会被静默忽略。
+- **只在本组内存**：换题 / 重新开始清空；暂停时 drill 提升状态保留，恢复后笔迹还在；
+  刷新丢失（与「未完成组不跨刷新续做」一致）。不写 localStorage，不动 `kg:suansuan:v1`。
+- 计时不暂停：书写属于解题过程，继续计入有效用时。
+- 键盘：`Cmd/Ctrl+Z` 撤销、`Shift+Cmd/Ctrl+Z` 重做（焦点在输入框时不拦截，保留文本撤销）；
+  Enter / Esc / 比较题 `<` `>` 仍走 drill 原逻辑。
+- 渲染复用 `lib/annotation/ink.ts` + `history.ts` 的纯函数；渲染颜色用主题 `--accent`，
+  深色为青绿、浅色为深青绿，不另存颜色 token。
+- 打开面板时 `scrollIntoView({ block: "end" })`，让整块书写面进入视口。
+- a11y：题面 SVG 有 `aria-label/title`，指针层 `aria-hidden`；功能为手写补充，
+  键盘用户仍可完全作答。
+
 ---
 
 ## 7. 方法速查
@@ -306,7 +325,7 @@ interface SuansuanWrongEntry {
 
 ## 8. 断言与验收
 
-### 8.1 SS 断言（12 条）
+### 8.1 SS 断言（13 条）
 
 | id | 名称 | 断言 |
 |---|---|---|
@@ -322,6 +341,7 @@ interface SuansuanWrongEntry {
 | SS-10 | 统计口径 | 今日；正确率 n；中位有效用时；连续天数；14 天桶；下一步分支 |
 | SS-11 | 路由/导航/空态 | 路由文件、nav 项、drill 读 searchParams、空态含 `suansuan:build` |
 | SS-12 | 方法卡覆盖 | 6 类齐全；每类 ≥3 要点 + 例子 + 来源；错题提示覆盖 6 类 |
+| SS-13 | 手写草稿 | 复用笔迹内核；开关/暂停保留/换题清空；不写本机存储；不新增绘图依赖 |
 
 ### 8.2 命令
 
@@ -334,8 +354,8 @@ npm run suansuan:build -- --source "/Users/faust/Downloads/考公资料/速算�
 npm run typecheck
 npm test
 npm run build
-npm run verify -- --only=SS      # 12/12
-npm run verify                   # 303/303
+npm run verify -- --only=SS      # 13/13
+npm run verify                   # 304/304
 
 # 3108 已启动时
 npm run e2e:suansuan -- --base=http://127.0.0.1:3108 --out=docs/evidence/m20/e2e.json
@@ -347,9 +367,17 @@ npm run check:tutorial-responsive -- --base=http://127.0.0.1:3108 \
   --viewports 390,768,1440
 npm run screenshots -- --base=http://127.0.0.1:3108 \
   --only=suansuan,suansuan-drill --out=docs/evidence/m20/screenshots
+
+# M20.5 手写草稿证据（输出到 m20-5）
+npm run e2e:suansuan -- --base=http://127.0.0.1:3108 --out=docs/evidence/m20-5/e2e.json
+npm run a11y -- --base=http://127.0.0.1:3108 --only=suansuan-drill \
+  --out=docs/evidence/m20-5/a11y-drill.json
+npm run check:tutorial-responsive -- --base=http://127.0.0.1:3108 \
+  --path "/suansuan/drill?mode=type&type=sum&count=3&practice=practice&seed=scratch" \
+  --viewports 390,768,1440 --out=docs/evidence/m20-5/responsive-drill.json
 ```
 
-### 8.3 E2E 覆盖（202/202）
+### 8.3 E2E 覆盖（246/246）
 
 `scripts/e2e-suansuan.ts`（Node 24 全局 WebSocket + Chrome CDP + 临时 profile，不引依赖）：
 
@@ -367,6 +395,10 @@ npm run screenshots -- --base=http://127.0.0.1:3108 \
    恢复后重试落盘。
 8. 62期十三开始门：「答案 PDF 缺失，47 题答案由公式计算」。
 9. 网络：0 外部请求、0 非 GET、0 API 请求；0 console error；结束清 localStorage 与 profile。
+10. **手写草稿（M20.5）**：默认收起；展开/收起；画笔落笔、撤销/重做、
+    `Cmd+Z` / `Shift+Cmd+Z`、清空；暂停→恢复笔迹保留；换题清空；
+    画笔/橡皮/手形切换；书写层 `touch-action: none`；
+    390/768/1440 展开态无横向溢出；落 `scratch-open.png` 截图。
 
 E2E 用 `readSuansuanBank()` + `parseSuansuanConfig()` + `selectSuansuanSession()`
 计算每组 expected 题，不硬编码题目或答案。
@@ -386,4 +418,5 @@ E2E 用 `readSuansuanBank()` + `parseSuansuanConfig()` + `selectSuansuanSession(
 - **答案口径**：有答案 PDF 的题以答案 PDF 为对照、公式值判分；2 条 excluded 与
   47 条 missing 已在题库/界面/文档标注。
 - **自动暂停**：E2E 只验手动暂停；真实切后台行为需按 §6.2 手工验证。
+- **草稿不持久化**：只在本组内存；换题/刷新丢失，不做跨题保留或草稿导出。
 - **版权**：源与生成物只在本机 `content/`（gitignored）；方法卡改写；不对外分发。

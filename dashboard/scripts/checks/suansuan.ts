@@ -1625,6 +1625,96 @@ const ss12 = (): CheckResult => {
   };
 };
 
+const ss13 = (): CheckResult => {
+  const problems: string[] = [];
+  const expect = (ok: boolean, message: string): void => {
+    if (!ok) problems.push(message);
+  };
+  const read = (relative: string): string | null => {
+    const file = path.join(ROOT, relative);
+    return existsSync(file) ? readFileSync(file, "utf8") : null;
+  };
+
+  const scratch = read("apps/web/src/components/suansuan/scratch-pad.tsx");
+  const drill = read("apps/web/src/components/suansuan/suansuan-drill.tsx");
+  const webPackage = read("apps/web/package.json");
+
+  if (scratch === null) {
+    problems.push("scratch-pad.tsx 不存在");
+  } else {
+    expect(scratch.startsWith('"use client";'), 'scratch-pad 缺 "use client"');
+    expect(scratch.includes("buildInkPath"), "草稿板没有复用 buildInkPath");
+    expect(scratch.includes("decimateStroke"), "提交前没有抽稀笔迹");
+    expect(scratch.includes("createHistory"), "草稿板没有撤销历史栈");
+    expect(
+      scratch.includes("data-suansuan-scratch"),
+      "草稿板缺 data-suansuan-scratch 钩子",
+    );
+    expect(scratch.includes("data-ink-stroke"), "草稿板缺已提交笔迹标记");
+    expect(scratch.includes("data-ink-live"), "草稿板缺实时笔迹标记");
+    expect(scratch.includes("touch-none"), "书写面没有禁用触屏滚动");
+    expect(scratch.includes('role="toolbar"'), "工具栏缺 role=toolbar");
+    expect(
+      scratch.includes('aria-label="草稿工具"'),
+      "工具栏缺 aria-label=草稿工具",
+    );
+    expect(
+      !/localStorage\.|window\.localStorage|sessionStorage\.|window\.sessionStorage/.test(
+        scratch,
+      ),
+      "草稿板不应写本机存储",
+    );
+    expect(
+      !scratch.includes("SUANSUAN_STORAGE_KEY"),
+      "草稿板不应碰练习记录 key",
+    );
+    expect(
+      !scratch.includes("pen-mode") && !scratch.includes("hasSeenPen"),
+      "草稿板不应复用教程的笔模式（手指必须能画）",
+    );
+  }
+
+  if (drill === null) {
+    problems.push("drill 组件不可读");
+  } else {
+    expect(drill.includes("ScratchPad"), "drill 没有渲染草稿板");
+    expect(drill.includes("scratchStrokes"), "drill 没有提升草稿状态");
+    expect(drill.includes("aria-expanded"), "草稿开关缺 aria-expanded");
+    expect(
+      drill.includes('aria-controls="suansuan-scratch-panel"'),
+      "草稿开关缺 aria-controls",
+    );
+    const resets = (drill.match(/setScratchStrokes\(\[\]\)/g) ?? []).length;
+    expect(resets >= 2, `重开/换题没有清空草稿（找到 ${resets} 处）`);
+  }
+
+  if (webPackage === null) {
+    problems.push("apps/web/package.json 不可读");
+  } else {
+    for (const dependency of [
+      "tldraw",
+      "excalidraw",
+      "signature_pad",
+      "fabric",
+      "konva",
+    ]) {
+      expect(
+        !webPackage.includes(`"${dependency}"`),
+        `不应新增绘图依赖 ${dependency}`,
+      );
+    }
+  }
+
+  return {
+    ok: problems.length === 0,
+    detail:
+      problems.length === 0
+        ? "草稿板复用笔迹内核；开关/暂停保留/换题清空；不写本机存储；未新增绘图依赖"
+        : problems.join("；"),
+    ...(problems.length > 0 ? { repro: "npm run verify -- --only=SS-13" } : {}),
+  };
+};
+
 export const suansuanGroup: CheckGroup = {
   prefix: "SS",
   label: "速算练习题库",
@@ -1641,5 +1731,6 @@ export const suansuanGroup: CheckGroup = {
     { id: "SS-10", name: "统计口径", run: async () => ss10() },
     { id: "SS-11", name: "路由/导航/空态", run: async () => ss11() },
     { id: "SS-12", name: "方法卡覆盖", run: async () => ss12() },
+    { id: "SS-13", name: "手写草稿", run: async () => ss13() },
   ],
 };
