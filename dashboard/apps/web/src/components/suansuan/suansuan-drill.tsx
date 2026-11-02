@@ -33,10 +33,7 @@ import {
   type SuansuanType,
 } from "@kg/suansuan";
 import { QuestionCard } from "@/components/suansuan/question-card";
-import {
-  ScratchPad,
-  type ScratchStroke,
-} from "@/components/suansuan/scratch-pad";
+import { type ScratchStroke } from "@/components/suansuan/scratch-pad";
 import { formatSuansuanDuration } from "@/components/suansuan/duration";
 import {
   SuansuanSummary,
@@ -738,7 +735,7 @@ export function SuansuanDrill({
           ) : null}
 
           <p className="mt-2 text-[11px] leading-5 text-subtle">
-            答题时可展开草稿板手写演算；换题自动清空，仅本机内存。
+            答题时可在题目卡片上手写演算；换题自动清空，仅本机内存。
           </p>
 
           <div className="mt-4 flex flex-wrap items-center gap-3">
@@ -834,6 +831,7 @@ export function SuansuanDrill({
               <p className="text-sm text-muted">本组没有题目。</p>
             ) : (
               <QuestionCard
+                key={question.id}
                 question={question}
                 draft={draft}
                 onDraftChange={handleDraftChange}
@@ -844,6 +842,12 @@ export function SuansuanDrill({
                 aRef={aRef}
                 xRef={xRef}
                 compareRef={compareRef}
+                scratch={{
+                  open: scratchOpen,
+                  strokes: scratchStrokes,
+                  onStrokesChange: setScratchStrokes,
+                  onClose: () => setScratchOpen(false),
+                }}
               />
             )}
           </div>
@@ -954,16 +958,6 @@ export function SuansuanDrill({
               <p className="mt-1 text-[11px] text-subtle">Enter 继续</p>
             </div>
           ) : null}
-
-          {question === undefined ? null : (
-            <ScratchPad
-              key={question.id}
-              open={scratchOpen}
-              strokes={scratchStrokes}
-              onStrokesChange={setScratchStrokes}
-              onClose={() => setScratchOpen(false)}
-            />
-          )}
         </section>
       ) : null}
 

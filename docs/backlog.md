@@ -418,4 +418,5 @@ T10.6 已把言语互动题从 102 道补到 **142 道**；144 道内容 = **142
   `tutorial/annotation-canvas.tsx` 各自维护 Pointer/压感/橡皮/实时路径逻辑
   （纯函数 `lib/annotation/ink.ts`、`history.ts` 已共用）。若后续抽公共 hook，
   需同步 WEB-07 对 `annotation-canvas.tsx` 的 `data-ink-*` 断言与 TUT E2E，
-  不能为了复用而放宽验收。
+  不能为了复用而放宽验收。M20.6 已把草稿层从「提交按钮下方」移到题干卡片内，
+  指针引擎仍是同一份，未改变上述合并范围。

@@ -1636,6 +1636,9 @@ const ss13 = (): CheckResult => {
   };
 
   const scratch = read("apps/web/src/components/suansuan/scratch-pad.tsx");
+  const questionCard = read(
+    "apps/web/src/components/suansuan/question-card.tsx",
+  );
   const drill = read("apps/web/src/components/suansuan/suansuan-drill.tsx");
   const webPackage = read("apps/web/package.json");
 
@@ -1652,6 +1655,15 @@ const ss13 = (): CheckResult => {
     );
     expect(scratch.includes("data-ink-stroke"), "草稿板缺已提交笔迹标记");
     expect(scratch.includes("data-ink-live"), "草稿板缺实时笔迹标记");
+    expect(
+      scratch.includes("data-suansuan-question-frame"),
+      "书写层没有挂在题干卡片上",
+    );
+    expect(
+      scratch.includes("min-h-72"),
+      "展开书写层时题干卡片没有增高留出书写空间",
+    );
+    expect(scratch.includes('role="img"'), "题干框缺 role=img");
     expect(scratch.includes("touch-none"), "书写面没有禁用触屏滚动");
     expect(scratch.includes('role="toolbar"'), "工具栏缺 role=toolbar");
     expect(
@@ -1674,10 +1686,31 @@ const ss13 = (): CheckResult => {
     );
   }
 
+  if (questionCard === null) {
+    problems.push("question-card 组件不可读");
+  } else {
+    const frames = (questionCard.match(/<ScratchPad/g) ?? []).length;
+    expect(
+      frames >= 6,
+      `6 种题型没有全部用 ScratchPad 渲染题干框（找到 ${frames} 处）`,
+    );
+    expect(
+      questionCard.includes("scratch: QuestionScratchProps"),
+      "question-card 没有接收题上书写状态",
+    );
+  }
+
   if (drill === null) {
     problems.push("drill 组件不可读");
   } else {
-    expect(drill.includes("ScratchPad"), "drill 没有渲染草稿板");
+    expect(
+      drill.includes("scratch={{"),
+      "drill 没有把草稿状态透传给题干框",
+    );
+    expect(
+      !drill.includes("<ScratchPad"),
+      "drill 不应再渲染底部草稿面板",
+    );
     expect(drill.includes("scratchStrokes"), "drill 没有提升草稿状态");
     expect(drill.includes("aria-expanded"), "草稿开关缺 aria-expanded");
     expect(
@@ -1709,7 +1742,7 @@ const ss13 = (): CheckResult => {
     ok: problems.length === 0,
     detail:
       problems.length === 0
-        ? "草稿板复用笔迹内核；开关/暂停保留/换题清空；不写本机存储；未新增绘图依赖"
+        ? "草稿层挂在题干卡片内；6 种题型全部接入；开关/暂停保留/换题清空；不写本机存储；未新增绘图依赖"
         : problems.join("；"),
     ...(problems.length > 0 ? { repro: "npm run verify -- --only=SS-13" } : {}),
   };

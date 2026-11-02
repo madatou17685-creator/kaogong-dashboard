@@ -15,7 +15,7 @@
 | [`申论方法论教程-任务书.md`](申论方法论教程-任务书.md) | 第八个教程「申论方法论」：M18.5a–M18.5d、4 章 17 页、16 道教程自测、SLM 校验与全量验收 |
 | [`申论学习中心-任务书.md`](申论学习中心-任务书.md) | M19：首页合并卡、`/tutorials/shenlun-hub`、真题卷 21 页、方法论 157 块 / 16 自测、SLH/SLM+/SLN+ 断言 |
 | 教程（首页 7 张卡 / 底层 8 个教程） | `http://127.0.0.1:3108/tutorials`：资料分析 42 页 / 297 题；言语 29 页 / 142 题；形式逻辑 34 页 / 154 题；论证逻辑 **78/78 页 · 356 题 · 200 原稿 · 12+12 互动**；图形推理 **36/36 页 · 161 题 · 725 图（723 唯一）**；数量关系 **48/48 页 · 178 题 · 144 原稿**；**申论学习中心**（方法 17 页 / 157 块 / 16 自测 + 真题 21 页 / 4 题 / 11 参考答案 / 18 内容点 / 5 个作文维度）→ [`/tutorials/shenlun-hub`](http://127.0.0.1:3108/tutorials/shenlun-hub)（不再单独显示两张申论卡；底层仍是 `shenlun` 与 `shenlun-fangfa` 两个教程）。实现说明见 [`docs/tutorial-module.md`](docs/tutorial-module.md) §16–§25 |
-| **速算练习（M20）** | [`/suansuan`](http://127.0.0.1:3108/suansuan) + `/suansuan/drill`：四海速算提升训练营 **61/62 期**，**1,316 题 / 1,736 作答**；**1,269 题有答案 PDF**（matched 1,267 + excluded 2）、**47 题公式计算**（62期作业十三缺答案 PDF）。源为 **31 份 PDF + 1 份 HTML**（2 份讲义 + 2 份作业 + 27 份答案 PDF + 方法笔记 HTML）；练习记录只写本机 localStorage（`kg:suansuan:v1`），答题区可展开手写草稿板（触控笔/鼠标/手指；换题清空、仅本组内存），个人学习 · 非官方，源与题库生成物只在本机 `content/`（gitignored）。实现说明见 [`docs/suansuan-module.md`](docs/suansuan-module.md) |
+| **速算练习（M20）** | [`/suansuan`](http://127.0.0.1:3108/suansuan) + `/suansuan/drill`：四海速算提升训练营 **61/62 期**，**1,316 题 / 1,736 作答**；**1,269 题有答案 PDF**（matched 1,267 + excluded 2）、**47 题公式计算**（62期作业十三缺答案 PDF）。源为 **31 份 PDF + 1 份 HTML**（2 份讲义 + 2 份作业 + 27 份答案 PDF + 方法笔记 HTML）；练习记录只写本机 localStorage（`kg:suansuan:v1`），答题区可在题干卡片上直接手写演算（触控笔/鼠标/手指；换题清空、仅本组内存），个人学习 · 非官方，源与题库生成物只在本机 `content/`（gitignored）。实现说明见 [`docs/suansuan-module.md`](docs/suansuan-module.md) |
 | 论证逻辑验收证据 | [`dashboard/docs/evidence/t13-lunzheng/`](dashboard/docs/evidence/t13-lunzheng/)：390/768/1440 共 15 张截图、15/15 responsive、a11y、e2e |
 | 图形推理验收证据 | [`dashboard/docs/evidence/m14.5/`](dashboard/docs/evidence/m14.5/)：36 页 108/108 responsive、全路由 174/174、a11y 56 页 0 失败、E2E 135/135 |
 | 申论验收证据 | [`dashboard/docs/evidence/m18/`](dashboard/docs/evidence/m18/)：13 页 39/39 responsive、E2E 162/162、截图 21/21、a11y 82 页 0 失败、SLN 12/12 |
@@ -23,6 +23,7 @@
 | 申论学习中心验收证据 | [`dashboard/docs/evidence/m19/`](dashboard/docs/evidence/m19/)：21 页 63/63 + 方法论 51/51 + hub 3/3 responsive、a11y 100 页 0 失败、SLH 5/5 + SLM 23/23 + SLN 18/18、verify 291/291、截图 240/240 |
 | 速算练习验收证据（M20） | [`dashboard/docs/evidence/m20/`](dashboard/docs/evidence/m20/)：E2E **202/202**、SS **12/12**、全量 verify **303/303**、a11y 首页/drill 0 失败、响应式 3/3 + 3/3、截图 6/6 |
 | 速算手写草稿证据（M20.5） | [`dashboard/docs/evidence/m20-5/`](dashboard/docs/evidence/m20-5/)：草稿步骤 **44/44**、E2E **246/246**、SS **13/13**、全量 verify **304/304**、a11y 0 失败、响应式 3/3、截图 1/1 |
+| 速算题上书写证据（M20.6） | [`dashboard/docs/evidence/m20-6/`](dashboard/docs/evidence/m20-6/)：草稿步骤 **46/46**、E2E **248/248**、SS **13/13**、全量 verify **304/304**、a11y 0 失败、响应式 3/3、截图 1/1 |
 | [`docs/architecture.md`](docs/architecture.md) | 架构与数据流（Mermaid）、读写边界、部署 |
 | [`docs/metrics.md`](docs/metrics.md) | 指标字典：公式 / 来源表 / 样本量 / 口径坑 |
 | [`docs/handover.md`](docs/handover.md) | 交接手册：启动、日常、排障、已知偏差、二期建议 |

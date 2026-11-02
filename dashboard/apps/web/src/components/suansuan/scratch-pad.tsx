@@ -42,10 +42,11 @@ import {
 import { cn } from "@/lib/cn";
 
 /**
- * 速算手写草稿（M20.5）
+ * 速算手写草稿（M20.5，M20.6 移到题干卡片内）
  *
  * - 复用批注内核的纯函数（perfect-freehand / RDP / 压感），不依赖教程 provider
- * - 坐标口径 x/宽、y/宽；书写面固定高度，viewBox 按 aspect 拉伸
+ * - 坐标口径 x/宽、y/宽；书写面随题干框尺寸变化，viewBox 按 aspect 拉伸
+ * - 展开时题干框增高、透明书写层覆盖题干，题目与笔迹同屏
  * - 笔迹只在本组内存：换题由 drill 清空，暂停由 drill 提升状态保留
  * - 不写 localStorage；不改题库、判分、计时与键盘提交
  */
@@ -64,11 +65,18 @@ interface ActiveStroke {
   changed: boolean;
 }
 
-export interface ScratchPadProps {
+/** drill 透传给题干框的草稿状态（暂停/恢复靠它保留笔迹） */
+export interface QuestionScratchProps {
   open: boolean;
   strokes: readonly ScratchStroke[];
   onStrokesChange: (next: ScratchStroke[]) => void;
   onClose: () => void;
+}
+
+export interface ScratchPadProps extends QuestionScratchProps {
+  /** 题干 aria-label；书写层与题干框同域 */
+  label: string;
+  children: ReactNode;
 }
 
 const TOOL_BUTTON =
@@ -135,6 +143,8 @@ export function ScratchPad({
   strokes: savedStrokes,
   onStrokesChange,
   onClose,
+  label,
+  children,
 }: ScratchPadProps) {
   const [strokes, setStrokes] = useState<ScratchStroke[]>(() => [
     ...savedStrokes,
@@ -295,7 +305,7 @@ export function ScratchPad({
     };
   }, [open]);
 
-  // 书写面尺寸
+  // 书写面尺寸（展开时跟随题干框）
   useEffect(() => {
     if (!open) return;
     const surface = surfaceRef.current;
@@ -313,7 +323,7 @@ export function ScratchPad({
     return () => observer.disconnect();
   }, [open]);
 
-  // 只从“收起”切到“展开”时滚动到可见；暂停恢复不抢滚动
+  // 只从“收起”切到“展开”时把题干框带回视口；暂停恢复不抢滚动
   useEffect(() => {
     if (!open) {
       wasOpenRef.current = false;
@@ -323,7 +333,7 @@ export function ScratchPad({
     wasOpenRef.current = true;
     if (wasOpen) return;
     const frame = requestAnimationFrame(() => {
-      panelRef.current?.scrollIntoView({ block: "end" });
+      panelRef.current?.scrollIntoView({ block: "nearest" });
     });
     return () => cancelAnimationFrame(frame);
   }, [open]);
@@ -359,7 +369,7 @@ export function ScratchPad({
     setTool(next);
   };
 
-  // Cmd/Ctrl+Z 撤销、Shift+Cmd/Ctrl+Z 重做；只在面板打开时生效
+  // Cmd/Ctrl+Z 撤销、Shift+Cmd/Ctrl+Z 重做；只在书写层展开时生效
   useEffect(() => {
     if (!open) return;
     const onKeyDown = (event: KeyboardEvent): void => {
@@ -461,121 +471,131 @@ export function ScratchPad({
     finishPointer(event.pointerId);
   };
 
-  if (!open) return null;
-
   return (
     <section
       ref={panelRef}
       id="suansuan-scratch-panel"
-      data-suansuan-scratch="true"
-      data-suansuan-scratch-open="true"
-      aria-label="手写草稿"
-      className="mt-4 rounded-[6px] border border-line bg-surface-2 p-2"
+      data-suansuan-scratch={open ? "true" : undefined}
+      data-suansuan-scratch-open={open ? "true" : undefined}
+      aria-label={open ? "手写草稿" : undefined}
     >
-      <div className="flex flex-wrap items-center justify-between gap-2">
+      {open ? (
+        <div className="mb-2 flex flex-wrap items-center justify-between gap-2 rounded-[6px] border border-line bg-surface-2 px-2 py-1">
+          <div
+            role="toolbar"
+            aria-label="草稿工具"
+            className="flex flex-wrap items-center gap-1"
+          >
+            <ToolbarButton
+              label="画笔"
+              pressed={tool === "brush"}
+              onClick={() => chooseTool("brush")}
+            >
+              <Pencil className="size-5" aria-hidden />
+            </ToolbarButton>
+            <ToolbarButton
+              label="橡皮"
+              pressed={tool === "eraser"}
+              onClick={() => chooseTool("eraser")}
+            >
+              <Eraser className="size-5" aria-hidden />
+            </ToolbarButton>
+            <ToolbarButton
+              label="手形"
+              pressed={tool === "hand"}
+              onClick={() => chooseTool("hand")}
+            >
+              <Hand className="size-5" aria-hidden />
+            </ToolbarButton>
+
+            <span className="mx-0.5 h-6 w-px bg-line" aria-hidden />
+
+            <ToolbarButton
+              label="撤销"
+              onClick={handleUndo}
+              disabled={!canUndo(history)}
+            >
+              <Undo2 className="size-5" aria-hidden />
+            </ToolbarButton>
+            <ToolbarButton
+              label="重做"
+              onClick={handleRedo}
+              disabled={!canRedo(history)}
+            >
+              <Redo2 className="size-5" aria-hidden />
+            </ToolbarButton>
+            <ToolbarButton
+              label="清空"
+              onClick={handleClear}
+              disabled={strokes.length === 0}
+            >
+              <Trash2 className="size-5" aria-hidden />
+            </ToolbarButton>
+          </div>
+
+          <button
+            type="button"
+            onClick={onClose}
+            aria-label="收起草稿"
+            className="inline-flex min-h-11 items-center gap-1 rounded-[8px] border border-line bg-surface px-3 text-xs text-muted hover:text-ink"
+          >
+            <ChevronUp className="size-4" aria-hidden />
+            收起
+          </button>
+        </div>
+      ) : null}
+
+      <div className="relative" data-suansuan-question-frame="true">
         <div
-          role="toolbar"
-          aria-label="草稿工具"
-          className="flex flex-wrap items-center gap-1"
+          role="img"
+          aria-label={label}
+          className={cn(
+            "rounded-[6px] border border-line bg-surface-2 px-4 py-4 text-center text-2xl font-medium tabular-nums text-ink",
+            open && "min-h-72 sm:min-h-80",
+          )}
         >
-          <ToolbarButton
-            label="画笔"
-            pressed={tool === "brush"}
-            onClick={() => chooseTool("brush")}
-          >
-            <Pencil className="size-5" aria-hidden />
-          </ToolbarButton>
-          <ToolbarButton
-            label="橡皮"
-            pressed={tool === "eraser"}
-            onClick={() => chooseTool("eraser")}
-          >
-            <Eraser className="size-5" aria-hidden />
-          </ToolbarButton>
-          <ToolbarButton
-            label="手形"
-            pressed={tool === "hand"}
-            onClick={() => chooseTool("hand")}
-          >
-            <Hand className="size-5" aria-hidden />
-          </ToolbarButton>
-
-          <span className="mx-0.5 h-6 w-px bg-line" aria-hidden />
-
-          <ToolbarButton
-            label="撤销"
-            onClick={handleUndo}
-            disabled={!canUndo(history)}
-          >
-            <Undo2 className="size-5" aria-hidden />
-          </ToolbarButton>
-          <ToolbarButton
-            label="重做"
-            onClick={handleRedo}
-            disabled={!canRedo(history)}
-          >
-            <Redo2 className="size-5" aria-hidden />
-          </ToolbarButton>
-          <ToolbarButton
-            label="清空"
-            onClick={handleClear}
-            disabled={strokes.length === 0}
-          >
-            <Trash2 className="size-5" aria-hidden />
-          </ToolbarButton>
+          {children}
         </div>
 
-        <button
-          type="button"
-          onClick={onClose}
-          aria-label="收起草稿"
-          className="inline-flex min-h-11 items-center gap-1 rounded-[8px] border border-line bg-surface px-3 text-xs text-muted hover:text-ink"
-        >
-          <ChevronUp className="size-4" aria-hidden />
-          收起
-        </button>
+        {open ? (
+          <div
+            ref={surfaceRef}
+            data-suansuan-scratch-surface="true"
+            data-suansuan-scratch-tool={tool}
+            className="absolute inset-0 overflow-hidden rounded-[6px]"
+          >
+            <svg
+              role="img"
+              aria-label={`手写草稿，共 ${strokes.length} 笔`}
+              viewBox={`0 0 ${INK_REFERENCE_WIDTH} ${viewAspect * INK_REFERENCE_WIDTH}`}
+              preserveAspectRatio="none"
+              className="pointer-events-none absolute inset-0 h-full w-full text-accent"
+            >
+              <title>{`手写草稿，共 ${strokes.length} 笔`}</title>
+              {strokes.map((stroke, index) => (
+                <InkStrokePath key={index} stroke={stroke} />
+              ))}
+              <path ref={livePathRef} data-ink-live fill="currentColor" d="" />
+            </svg>
+
+            <div
+              aria-hidden="true"
+              className={cn(
+                "absolute inset-0",
+                tool === "hand"
+                  ? "pointer-events-none"
+                  : "pointer-events-auto cursor-crosshair touch-none select-none",
+              )}
+              onPointerDown={onPointerDown}
+              onPointerMove={onPointerMove}
+              onPointerUp={onPointerEnd}
+              onPointerCancel={onPointerEnd}
+              onLostPointerCapture={onPointerEnd}
+              onContextMenu={(event) => event.preventDefault()}
+            />
+          </div>
+        ) : null}
       </div>
-
-      <div
-        ref={surfaceRef}
-        data-suansuan-scratch-surface="true"
-        data-suansuan-scratch-tool={tool}
-        className="relative mt-2 h-56 overflow-hidden rounded-[4px] border border-line bg-canvas sm:h-64"
-      >
-        <svg
-          role="img"
-          aria-label={`手写草稿，共 ${strokes.length} 笔`}
-          viewBox={`0 0 ${INK_REFERENCE_WIDTH} ${viewAspect * INK_REFERENCE_WIDTH}`}
-          preserveAspectRatio="none"
-          className="pointer-events-none absolute inset-0 h-full w-full text-accent"
-        >
-          <title>{`手写草稿，共 ${strokes.length} 笔`}</title>
-          {strokes.map((stroke, index) => (
-            <InkStrokePath key={index} stroke={stroke} />
-          ))}
-          <path ref={livePathRef} data-ink-live fill="currentColor" d="" />
-        </svg>
-
-        <div
-          aria-hidden="true"
-          className={cn(
-            "absolute inset-0",
-            tool === "hand"
-              ? "pointer-events-none"
-              : "pointer-events-auto cursor-crosshair touch-none select-none",
-          )}
-          onPointerDown={onPointerDown}
-          onPointerMove={onPointerMove}
-          onPointerUp={onPointerEnd}
-          onPointerCancel={onPointerEnd}
-          onLostPointerCapture={onPointerEnd}
-          onContextMenu={(event) => event.preventDefault()}
-        />
-      </div>
-
-      <p className="mt-1.5 text-[11px] leading-5 text-subtle">
-        手写草稿 · 换题自动清空 · 仅本机内存
-      </p>
     </section>
   );
 }

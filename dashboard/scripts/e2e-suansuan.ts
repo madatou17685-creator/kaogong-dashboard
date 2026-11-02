@@ -383,6 +383,24 @@ window.__ss = {
   },
   scratchToggle: function () { return this.click("草稿") || this.click("收起草稿"); },
   scratchOpen: function () { return document.querySelector('[data-suansuan-scratch]') !== null; },
+  scratchOnCard: function () {
+    var surface = document.querySelector('[data-suansuan-scratch-surface]');
+    var frame = document.querySelector('[data-suansuan-question-frame]');
+    if (!surface || !frame) return false;
+    var s = surface.getBoundingClientRect();
+    var f = frame.getBoundingClientRect();
+    return frame.contains(surface) &&
+      frame.querySelector('[role="img"]') !== null &&
+      Math.abs(s.top - f.top) <= 2 &&
+      Math.abs(s.height - f.height) <= 2;
+  },
+  scratchAboveInput: function () {
+    var surface = document.querySelector('[data-suansuan-scratch-surface]');
+    var input = document.querySelector('[data-suansuan-question] input');
+    if (!surface || !input) return false;
+    return surface.getBoundingClientRect().bottom <=
+      input.getBoundingClientRect().top + 1;
+  },
   scratchCount: function () {
     var panel = document.querySelector('[data-suansuan-scratch]');
     return panel ? panel.querySelectorAll('[data-ink-stroke]').length : -1;
@@ -1233,7 +1251,7 @@ async function runScratchPad(
 ): Promise<void> {
   const step = makeStep(
     URL_SCRATCH,
-    "手写草稿：开关/笔迹/撤销/暂停保留/换题清空",
+    "题目内手写草稿：开关/笔迹/撤销/暂停保留/换题清空",
   );
   steps.push(step);
 
@@ -1281,6 +1299,18 @@ async function runScratchPad(
     "书写层禁用触屏滚动",
     await evaluate<string>(cdp, "window.__ss.scratchTouchAction()"),
     "none",
+  );
+  check(
+    step,
+    "书写层在题干卡片内",
+    await evaluate<boolean>(cdp, "window.__ss.scratchOnCard()"),
+    true,
+  );
+  check(
+    step,
+    "书写层位于答案输入框上方",
+    await evaluate<boolean>(cdp, "window.__ss.scratchAboveInput()"),
+    true,
   );
 
   checkTrue(

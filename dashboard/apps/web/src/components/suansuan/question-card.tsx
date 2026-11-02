@@ -1,7 +1,11 @@
 "use client";
 
-import type { ReactNode, RefObject } from "react";
+import type { RefObject } from "react";
 import type { SuansuanDraft, SuansuanQuestion } from "@kg/suansuan";
+import {
+  ScratchPad,
+  type QuestionScratchProps,
+} from "@/components/suansuan/scratch-pad";
 
 /**
  * 6 种题型的题干渲染与输入（M20 SS3）
@@ -21,6 +25,8 @@ export interface QuestionCardProps {
   aRef: RefObject<HTMLInputElement | null>;
   xRef: RefObject<HTMLInputElement | null>;
   compareRef: RefObject<HTMLButtonElement | null>;
+  /** 题上书写状态；展开时题干框增高并覆盖透明书写层 */
+  scratch: QuestionScratchProps;
 }
 
 const inputClass =
@@ -42,24 +48,6 @@ function Fraction({
   );
 }
 
-function EquationFrame({
-  label,
-  children,
-}: {
-  label: string;
-  children: ReactNode;
-}) {
-  return (
-    <div
-      role="img"
-      aria-label={label}
-      className="rounded-[6px] border border-line bg-surface-2 px-4 py-4 text-center text-2xl font-medium tabular-nums text-ink"
-    >
-      {children}
-    </div>
-  );
-}
-
 export function QuestionCard({
   question,
   draft,
@@ -71,6 +59,7 @@ export function QuestionCard({
   aRef,
   xRef,
   compareRef,
+  scratch,
 }: QuestionCardProps) {
   const formId = `suansuan-${question.id}`;
 
@@ -82,8 +71,9 @@ export function QuestionCard({
   if (question.type === "sum") {
     return (
       <div className="space-y-4">
-        <EquationFrame
+        <ScratchPad
           label={`${question.operands.join(" 加 ")} 等于多少`}
+          {...scratch}
         >
           <ul className="mx-auto w-32">
             {question.operands.map((operand, index) => (
@@ -101,7 +91,7 @@ export function QuestionCard({
               <span className="text-subtle">和</span>
             </li>
           </ul>
-        </EquationFrame>
+        </ScratchPad>
         <div>
           <label
             htmlFor={`${formId}-answer`}
@@ -137,14 +127,15 @@ export function QuestionCard({
   if (question.type === "subtract") {
     return (
       <div className="space-y-4">
-        <EquationFrame
+        <ScratchPad
           label={`${question.left} 减 ${question.right} 等于多少`}
+          {...scratch}
         >
           <span>
             {question.left} <span className="text-subtle">−</span>{" "}
             {question.right}
           </span>
-        </EquationFrame>
+        </ScratchPad>
         <div>
           <label
             htmlFor={`${formId}-answer`}
@@ -180,14 +171,15 @@ export function QuestionCard({
   if (question.type === "multiply") {
     return (
       <div className="space-y-4">
-        <EquationFrame
+        <ScratchPad
           label={`${question.base} 乘以 ${question.ratePct}%，积是多少`}
+          {...scratch}
         >
           <span>
             {question.base} <span className="text-subtle">×</span>{" "}
             {question.ratePct}%
           </span>
-        </EquationFrame>
+        </ScratchPad>
         <div>
           <label
             htmlFor={`${formId}-answer`}
@@ -223,8 +215,9 @@ export function QuestionCard({
   if (question.type === "divide") {
     return (
       <div className="space-y-4">
-        <EquationFrame
+        <ScratchPad
           label={`${question.numerator} 除以 ${question.denominator}，用百分数表示`}
+          {...scratch}
         >
           <span className="inline-flex items-center gap-3">
             <Fraction
@@ -233,7 +226,7 @@ export function QuestionCard({
             />
             <span className="text-subtle">× 100%</span>
           </span>
-        </EquationFrame>
+        </ScratchPad>
         <div>
           <label
             htmlFor={`${formId}-answer`}
@@ -274,21 +267,26 @@ export function QuestionCard({
   if (question.type === "compare") {
     return (
       <div className="space-y-4">
-        <div className="flex items-center justify-center gap-4 rounded-[6px] border border-line bg-surface-2 px-4 py-4 text-2xl tabular-nums">
-          <span className="sr-only">左边分数</span>
-          <Fraction
-            numerator={question.left.numerator}
-            denominator={question.left.denominator}
-          />
-          <span className="text-base text-subtle">
-            {compareValue === null ? "?" : compareValue}
-          </span>
-          <span className="sr-only">右边分数</span>
-          <Fraction
-            numerator={question.right.numerator}
-            denominator={question.right.denominator}
-          />
-        </div>
+        <ScratchPad
+          label={`${question.left.numerator}/${question.left.denominator} 与 ${question.right.numerator}/${question.right.denominator} 比较大小`}
+          {...scratch}
+        >
+          <div className="flex items-center justify-center gap-4">
+            <span className="sr-only">左边分数</span>
+            <Fraction
+              numerator={question.left.numerator}
+              denominator={question.left.denominator}
+            />
+            <span className="text-base text-subtle">
+              {compareValue === null ? "?" : compareValue}
+            </span>
+            <span className="sr-only">右边分数</span>
+            <Fraction
+              numerator={question.right.numerator}
+              denominator={question.right.denominator}
+            />
+          </div>
+        </ScratchPad>
         <fieldset>
           <legend className="text-xs font-medium text-muted">
             左边分数与右边分数相比
@@ -324,8 +322,9 @@ export function QuestionCard({
 
   return (
     <div className="space-y-4">
-      <EquationFrame
+      <ScratchPad
         label={`本期量 ${question.current}，增长率 ${question.ratePct}%，求前期 A 与变化量 X`}
+        {...scratch}
       >
         <p className="text-xl">
           本期 B = <span className="font-semibold">{question.current}</span>
@@ -334,7 +333,7 @@ export function QuestionCard({
           增长率 R ={" "}
           <span className="font-semibold">{question.ratePct}%</span>
         </p>
-      </EquationFrame>
+      </ScratchPad>
       <div className="grid gap-3 sm:grid-cols-2">
         <div>
           <label

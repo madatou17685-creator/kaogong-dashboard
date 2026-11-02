@@ -291,7 +291,7 @@ npm run verify -- --only=SS      # 13/13
 npm run verify                   # 304/304
 npm run e2e:suansuan -- --base=http://127.0.0.1:3108 --out=docs/evidence/m20/e2e.json
 
-# 答题区「草稿」：手写草稿（触控笔/鼠标/手指）；换题清空，只在本组内存（M20.5）
+# 答题区「草稿」：题干卡片上直接手写演算（触控笔/鼠标/手指）；换题清空，只在本组内存（M20.6）
 # 首页 /suansuan；练习 /suansuan/drill?mode=type&type=sum&count=3&practice=practice&seed=…
 # 题库 1,316 题 / 1,736 作答；1,269 有答案 PDF（matched 1,267 + excluded 2）；
 # 62期作业十三 47 题缺答案 PDF，由公式计算；记录只写 kg:suansuan:v1。
