@@ -49,6 +49,7 @@
     "tutorial:build:tuxing": "node --experimental-strip-types scripts/build-tuxing.ts",
     "tutorial:build:shuliang": "node --experimental-strip-types scripts/build-shuliang.ts",
     "tutorial:build:shenlun": "node --experimental-strip-types scripts/build-shenlun.ts",
+    "tutorial:build:shenlun-fangfa": "node --experimental-strip-types scripts/build-shenlun-fangfa.ts",
     "check:tutorial-responsive": "node --experimental-strip-types scripts/check-tutorial-responsive.ts"
   }
 }

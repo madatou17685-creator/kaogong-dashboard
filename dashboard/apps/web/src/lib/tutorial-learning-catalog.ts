@@ -97,6 +97,9 @@ function blockMeta(block: RawBlock): {
 function buildCommand(tutorialKey: string): string {
   if (tutorialKey === "ziliaofenxi") return "npm run tutorial:import -- --all";
   if (tutorialKey === "shenlun") return "npm run tutorial:build:shenlun";
+  if (tutorialKey === "shenlun-fangfa") {
+    return "npm run tutorial:build:shenlun-fangfa";
+  }
   return `npm run tutorial:build -- --tutorial ${tutorialKey} --all`;
 }
 

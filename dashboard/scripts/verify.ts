@@ -3,7 +3,7 @@
  * 数据基线校验（任务书 §10）— 编排器
  *
  * 运行：
- *   npm run verify                       全部 217 条（139 + YAN 17 + XSL 20 + LUN 19 + TX 22）
+ *   npm run verify                       全部 275 条（含 8 教程各自的 17 条内容检查）
  *   npm run verify -- --only=RPT         只跑报告组
  *   npm run verify -- --only=RPT-03      只跑单条
  *   npm run verify -- --only=!RTY        排除重试组（117 条）
@@ -13,7 +13,7 @@
  * 原则：所有断言来自任务书 §1 的实测值。数字对不上时**先诊断，不改断言**。
  *
  * 分组（对齐原有 check 函数，只搬家不改逻辑）：
- *   RPT 9 / HIS 8 / SES 11 / ANS 12 / SNP 9 / ERR 4 / INV 5 / RTY 5 / M2 38 / M4 11 / M5 4 / WEB 6 / TUT 17 / YAN 17 / XSL 20 / LUN 19 / TX 22 = 217
+ *   RPT 9 / HIS 8 / SES 11 / ANS 12 / SNP 9 / ERR 4 / INV 5 / RTY 5 / M2 38 / M4 11 / M5 4 / WEB 7 / TUT 17 / YAN 17 / XSL 20 / LUN 19 / TX 22 / SL 22 / SLM 18 / SLN 12 / M15 5 = 275
  */
 import type { Check, CheckGroup, CheckResult } from "./checks/types.ts";
 import { reportGroup } from "./checks/report.ts";
@@ -32,6 +32,7 @@ import { shenlunGroup } from "./checks/shenlun.ts";
 import {
   lunzhengGroup,
   m15Group,
+  shenlunFangfaGroup,
   shuliangGroup,
   tutorialGroup,
   tuxingGroup,
@@ -73,7 +74,7 @@ function parseArgs(argv: string[]): Args {
           "",
           "规则：排除优先于包含；支持组前缀与精确 id 两级匹配。",
           "",
-          "分组：RPT 9 / HIS 8 / SES 11 / ANS 12 / SNP 9 / ERR 4 / INV 5 / RTY 5 / M2 38 / M4 11 / M5 4 / WEB 6 / TUT 17 / YAN 17 / XSL 20 / LUN 19 / TX 22 = 217",
+          "分组：RPT 9 / HIS 8 / SES 11 / ANS 12 / SNP 9 / ERR 4 / INV 5 / RTY 5 / M2 38 / M4 11 / M5 4 / WEB 7 / TUT 17 / YAN 17 / XSL 20 / LUN 19 / TX 22 / SL 22 / SLM 18 / SLN 12 / M15 5 = 275",
         ].join("\n"),
       );
       process.exit(0);
@@ -171,6 +172,7 @@ async function main(): Promise<void> {
     lunzhengGroup,
     tuxingGroup,
     shuliangGroup,
+    shenlunFangfaGroup,
     shenlunGroup,
     m15Group,
   ];

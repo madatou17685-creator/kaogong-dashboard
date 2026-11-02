@@ -134,6 +134,18 @@ export const TUTORIAL_REGISTRY: readonly TutorialDefinition[] = [
       "2025 年江苏省考申论 A 卷（粉笔题库回忆版整理，仅个人本地学习，不公开、不分发）。",
     keypoints: {},
   },
+  {
+    key: "shenlun-fangfa",
+    contentDirName: "shenlun-fangfa",
+    title: "申论方法论 · 小题与大作文",
+    subtitle: "方法论 · 17 节 / 小题 + 大作文 + 训练闭环",
+    // 方法论教程同样没有行测报告树，也不映射考点。
+    moduleName: null,
+    basePath: "/tutorials/shenlun-fangfa",
+    sourceLabel:
+      "整理自本地申论训练方法笔记（小马哥／白鹭／袁东体系），仅个人学习使用，不替代真题答案。",
+    keypoints: {},
+  },
 ];
 
 const BY_KEY = new Map(

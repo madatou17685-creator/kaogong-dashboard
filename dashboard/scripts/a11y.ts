@@ -40,6 +40,15 @@ const ROUTES = [
   { path: "/tutorials/shenlun/c1-p5", slug: "tutorials-shenlun-c1-p5" },
   { path: "/tutorials/shenlun/c2-p4", slug: "tutorials-shenlun-c2-p4" },
   { path: "/tutorials/shenlun/c3-p0", slug: "tutorials-shenlun-c3-p0" },
+  { path: "/tutorials/shenlun-fangfa", slug: "tutorials-shenlun-fangfa" },
+  {
+    path: "/tutorials/shenlun-fangfa/slm-01",
+    slug: "tutorials-shenlun-fangfa-slm-01",
+  },
+  {
+    path: "/tutorials/shenlun-fangfa/slm-17",
+    slug: "tutorials-shenlun-fangfa-slm-17",
+  },
   { path: "/tutorials/tuxing/tuxing-c1-p3", slug: "tutorials-tuxing-c1-p3" },
   { path: "/tutorials/tuxing/tuxing-c3-p2", slug: "tutorials-tuxing-c3-p2" },
   { path: "/tutorials/tuxing/tuxing-c6-p7", slug: "tutorials-tuxing-c6-p7" },

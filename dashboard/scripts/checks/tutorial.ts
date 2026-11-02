@@ -1343,6 +1343,93 @@ export const shuliangGroup = createTutorialGroup({
   ],
 });
 
+/**
+ * 申论方法论（第 8 教程）：17 条内容检查 + 1 条完整性结构断言。
+ *
+ * SLM-18 只校验页面结构（4 章 / 17 页 / 默认页 / 末页 / 13 道自测），
+ * 不校验正文措辞；内容未构建时 17 条统一 skip，由本组如实报告。
+ */
+export const shenlunFangfaGroup = createTutorialGroup({
+  key: "shenlun-fangfa",
+  prefix: "SLM",
+  label: "申论方法论",
+  hint: "npm run tutorial:build:shenlun-fangfa",
+  extraChecks: [
+    {
+      id: "SLM-18",
+      name: "4 章 17 页 / 默认页 slm-01 / 末页 slm-17 / 13 道自测",
+      run: async (): Promise<CheckResult> => {
+        const definition = getTutorialDefinition("shenlun-fangfa");
+        if (!definition) {
+          return { ok: false, detail: "registry 里没有 shenlun-fangfa" };
+        }
+        const contentDir = tutorialContentDir(definition);
+        const index = loadTutorialIndex(contentDir);
+        if (!index) {
+          return {
+            ok: true,
+            skipped: true,
+            detail:
+              "skip: 申论方法论内容未构建（运行 npm run tutorial:build:shenlun-fangfa）",
+          };
+        }
+
+        const problems: string[] = [];
+        const chapterIds = index.toc
+          .filter((node) => node.level === 1)
+          .map((node) => node.id);
+        if (chapterIds.length !== 4) {
+          problems.push(`章数 ${chapterIds.length}，期望 4`);
+        }
+
+        const pageIds = index.outlinePages.map((page) => page.id);
+        if (pageIds.length !== 17) {
+          problems.push(`outline 页数 ${pageIds.length}，期望 17`);
+        }
+        if (index.importedPageCount !== 17) {
+          problems.push(
+            `已导入 ${index.importedPageCount}/${index.totalOutlinePages}，期望 17/17`,
+          );
+        }
+        if (index.defaultPageId !== "slm-01") {
+          problems.push(`默认页 ${index.defaultPageId}，期望 slm-01`);
+        }
+        const lastPageId = pageIds.at(-1);
+        if (lastPageId !== "slm-17") {
+          problems.push(`末页 ${lastPageId ?? "(无)"}，期望 slm-17`);
+        }
+
+        let examples = 0;
+        for (const pageInfo of index.pages) {
+          const page = loadTutorialPage(pageInfo.id, contentDir);
+          if (!page) {
+            problems.push(`${pageInfo.id} 页面文件读取失败`);
+            continue;
+          }
+          examples += page.blocks.filter(
+            (block) => block.type === "example-reveal",
+          ).length;
+        }
+        if (examples !== 13) {
+          problems.push(`自测 ${examples} 道，期望 13 道`);
+        }
+
+        if (problems.length > 0) {
+          return {
+            ok: false,
+            detail: problems.join("；"),
+            repro: "npm run verify -- --only=SLM-18",
+          };
+        }
+        return {
+          ok: true,
+          detail: `${chapterIds.length} 章 / ${pageIds.length} 页 / 默认页 ${index.defaultPageId} / 末页 ${lastPageId} / ${examples} 道自测`,
+        };
+      },
+    },
+  ],
+});
+
 // ---------------------------------------------------------------------------
 // M15 教程学习体验（纯函数契约）
 // ---------------------------------------------------------------------------

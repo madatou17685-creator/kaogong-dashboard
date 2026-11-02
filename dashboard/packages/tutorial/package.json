@@ -7,6 +7,7 @@
     ".": "./src/index.ts",
     "./asset-url": "./src/asset-url.ts",
     "./argument-blocks": "./src/argument-blocks.ts",
-    "./shenlun-layout": "./src/shenlun-layout/index.ts"
+    "./shenlun-layout": "./src/shenlun-layout/index.ts",
+    "./shenlun-fangfa": "./src/shenlun-fangfa/build.ts"
   }
 }

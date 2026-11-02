@@ -120,7 +120,8 @@ function outlinePageIds(tutorial: string): string[] {
   const walk = (nodes: Array<{ id?: string; pageId?: string; children?: unknown[] }>): void => {
     for (const node of nodes) {
       const id = node.pageId ?? node.id;
-      if (id && /^(?:[a-z]+-)?c\d+-p\d+$/u.test(id)) ids.push(id);
+      // 兼容 `c1-p0` / `tuxing-c1-p3` 与申论方法论的 `slm-01` 两类页 id。
+      if (id && /^(?:(?:[a-z]+-)?c\d+-p\d+|slm-\d{2})$/u.test(id)) ids.push(id);
       if (Array.isArray(node.children)) {
         walk(node.children as Array<{ id?: string; pageId?: string; children?: unknown[] }>);
       }
