@@ -249,13 +249,13 @@ lsof -nP -iTCP:3108 -sTCP:LISTEN                                                
 ## 9. 验收
 
 ```bash
-npm test          # 纯函数单测：186/186
-npm run verify    # 数据基线：245/245（RPT 组需要网络 + 有效 cookie；教程内容缺失时 skip）
+npm test          # 纯函数单测：486/486
+npm run verify    # 数据基线：303/303（RPT 组需要网络 + 有效 cookie；教程/题库内容缺失时 skip）
 npm run typecheck
 npm run build
 ```
 
-分组：`RPT 9 / HIS 8 / SES 11 / ANS 12 / SNP 9 / ERR 4 / INV 5 / RTY 5 / M2 38 / M4 11 / M5 4 / WEB 7 / TUT 17 / YAN 17 / XSL 20 / LUN 19 / TX 22 / SL 22 / M15 5 = 245`。
+分组：`RPT 9 / HIS 8 / SES 11 / ANS 12 / SNP 9 / ERR 4 / INV 5 / RTY 5 / M2 38 / M4 11 / M5 4 / WEB 7 / TUT 17 / YAN 17 / XSL 20 / LUN 19 / TX 22 / SL 22 / SLM 23 / SLN 18 / SLH 5 / M15 5 / SS 12 = 303`。
 
 教程单独验收：
 
@@ -280,17 +280,35 @@ npm run verify -- --only=RPT-03
 npm run verify -- --only='!RTY'
 ```
 
+速算练习（M20）：
+
+```bash
+# 题库：从源 PDF 复现（生成物在 content/suansuan/，gitignored）
+npm run suansuan:build -- --source "/Users/faust/Downloads/考公资料/速算练习"
+
+# 断言与 E2E（3108 已启动时）
+npm run verify -- --only=SS      # 12/12
+npm run verify                   # 303/303
+npm run e2e:suansuan -- --base=http://127.0.0.1:3108 --out=docs/evidence/m20/e2e.json
+
+# 首页 /suansuan；练习 /suansuan/drill?mode=type&type=sum&count=3&practice=practice&seed=…
+# 题库 1,316 题 / 1,736 作答；1,269 有答案 PDF（matched 1,267 + excluded 2）；
+# 62期作业十三 47 题缺答案 PDF，由公式计算；记录只写 kg:suansuan:v1。
+```
+
 ## 附录：目录
 
 ```
 packages/fenbi   粉笔接口客户端（150ms 串行队列、重试、超时）
 packages/db      Schema、迁移、repo 层（读写分离）
+packages/suansuan 速算题库/判分/会话/存储/统计纯逻辑（. 与 ./bank 分入口）
 apps/collector   采集进程（唯一可写库；--watch 常驻）
 apps/web         Next.js 仪表盘（只读）
 deploy/launchd   launchd plist 模板
 deploy/install.sh / uninstall.sh
 scripts/verify.ts 数据基线校验
-content/         教程内容（资料分析 / 言语 / 形式逻辑 / 论证逻辑 / 图形推理 / 数量关系；除 src/ 作者稿外 gitignore）
+scripts/e2e-suansuan.ts 速算练习 CDP E2E
+content/         教程内容（资料分析 / 言语 / 形式逻辑 / 论证逻辑 / 图形推理 / 数量关系）；速算题库生成物（均 gitignore）
 data/fenbi.db    SQLite（gitignore）
 backups/         备份（gitignore）
 logs/            launchd 日志（gitignore）

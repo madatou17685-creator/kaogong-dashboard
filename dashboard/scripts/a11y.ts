@@ -37,6 +37,11 @@ const ROUTES = [
   { path: "/tutorials/review", slug: "tutorials-review" },
   { path: "/tutorials/shenlun", slug: "tutorials-shenlun" },
   { path: "/tutorials/shenlun-hub", slug: "tutorials-shenlun-hub" },
+  { path: "/suansuan", slug: "suansuan" },
+  {
+    path: "/suansuan/drill?mode=type&type=sum&count=3&practice=practice&seed=a11y",
+    slug: "suansuan-drill",
+  },
   { path: "/tutorials/shenlun/c0-p0", slug: "tutorials-shenlun-c0-p0" },
   { path: "/tutorials/shenlun/c1-p5", slug: "tutorials-shenlun-c1-p5" },
   { path: "/tutorials/shenlun/c2-p4", slug: "tutorials-shenlun-c2-p4" },
@@ -686,8 +691,9 @@ async function main(): Promise<void> {
 
       for (const route of routes) {
         const loaded = waitForEvent(cdp, "Page.loadEventFired", 20_000);
+        const querySeparator = route.path.includes("?") ? "&" : "?";
         await cdp.send("Page.navigate", {
-          url: `${args.base}${route.path}?t56=${theme}`,
+          url: `${args.base}${route.path}${querySeparator}t56=${theme}`,
         });
         await loaded;
         await evaluate(cdp, "document.fonts.ready.then(() => true)");

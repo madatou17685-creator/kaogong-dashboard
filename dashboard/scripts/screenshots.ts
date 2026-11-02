@@ -153,6 +153,11 @@ const ROUTES: RouteDef[] = [
     slug: "tutorials-shenlun-hub",
     seed: "shenlun",
   },
+  { path: "/suansuan", slug: "suansuan" },
+  {
+    path: "/suansuan/drill?mode=type&type=sum&count=3&practice=practice&seed=screenshot",
+    slug: "suansuan-drill",
+  },
   { path: "/tutorials/shenlun/c0-p0", slug: "tutorials-shenlun-c0-p0" },
   { path: "/tutorials/shenlun/c1-p5", slug: "tutorials-shenlun-c1-p5" },
   { path: "/tutorials/shenlun/m2-p1", slug: "tutorials-shenlun-m2-p1" },
@@ -874,7 +879,7 @@ async function main(): Promise<void> {
 
         const loaded = waitForEvent(cdp, "Page.loadEventFired", 20_000);
         await cdp.send("Page.navigate", {
-          url: `${args.base}${route.path}?shot=${viewport.width}`,
+          url: `${args.base}${route.path}${route.path.includes("?") ? "&" : "?"}shot=${viewport.width}`,
         });
         await loaded;
         await evaluate(cdp, "document.fonts.ready.then(() => true)");
