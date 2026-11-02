@@ -6,7 +6,9 @@
  * 不读文件、不写文件、不碰数据库；IO 在 scripts/build-shenlun.ts。
  */
 import { createHash } from "node:crypto";
+import { SHENLUN_FANGFA_CHAPTERS } from "./shenlun-fangfa/course.ts";
 import type {
+  RawBlock,
   RawCalloutBlock,
   RawCtaPanelBlock,
   RawKeyPointBlock,
@@ -18,9 +20,11 @@ import type {
   RawShenlunMaterialRef,
   RawShenlunEssayCriterion,
   RawShenlunMaterialSnapshot,
+  RawShenlunMethodBridgeBlock,
   RawShenlunPracticeBlock,
   RawShenlunReference,
   RawShenlunReviewBlock,
+  RawShenlunReviewGuideBlock,
   RawShenlunRubricPoint,
 } from "./raw-types.ts";
 
@@ -931,9 +935,113 @@ export function computeShenlunQuestionHash(question: ShenlunQuestion): string {
 export const SHENLUN_PAGE_IDS = {
   overview: "c0-p0",
   material: (ordinal: number) => `c1-p${ordinal}`,
+  method: (ordinal: number) => `m2-p${ordinal}`,
   practice: (ordinal: number) => `c2-p${ordinal}`,
+  reviewGuide: (ordinal: number) => `r2-p${ordinal}`,
   review: "c3-p0",
 } as const;
+
+/**
+ * 题型 → 方法论页 + 只读块（M19.2）。
+ *
+ * 这里只存页面 id 与块 id，正文由 resolveMethodBridgeSource 从
+ * shenlun-fangfa/course.ts 抽取；不手抄、不编造第二份内容源。
+ */
+export interface ShenlunMethodBridgeSource {
+  methodPageId: string;
+  sourceBlockIds: readonly string[];
+}
+
+export const SHENLUN_METHOD_BRIDGE_SOURCES: Record<
+  ShenlunQuestionType,
+  ShenlunMethodBridgeSource
+> = {
+  归纳概括: {
+    methodPageId: "slm-06",
+    sourceBlockIds: ["slm-06-prose", "slm-06-rules", "slm-06-flow"],
+  },
+  综合分析: {
+    methodPageId: "slm-07",
+    sourceBlockIds: ["slm-07-prose", "slm-07-total", "slm-07-flow"],
+  },
+  提出对策: {
+    methodPageId: "slm-08",
+    sourceBlockIds: ["slm-08-prose", "slm-08-table", "slm-08-flow"],
+  },
+  公文写作: {
+    methodPageId: "slm-09",
+    sourceBlockIds: ["slm-09-prose", "slm-09-formats", "slm-09-structure"],
+  },
+  综合写作: {
+    methodPageId: "slm-11",
+    sourceBlockIds: ["slm-11-first", "slm-11-scores", "slm-11-flow"],
+  },
+};
+
+const METHOD_BRIDGE_BLOCK_TYPES: ReadonlySet<string> = new Set([
+  "prose",
+  "key-point",
+  "table",
+  "flow",
+  "compare",
+  "callout",
+  "tip",
+]);
+
+interface ResolvedMethodBridgeSource {
+  methodPageId: string;
+  methodPageTitle: string;
+  blocks: RawBlock[];
+}
+
+function findMethodPage(methodPageId: string) {
+  return SHENLUN_FANGFA_CHAPTERS.flatMap((chapter) => chapter.pages).find(
+    (page) => page.id === methodPageId,
+  );
+}
+
+function resolveMethodBridgeSource(
+  question: ShenlunQuestion,
+): ResolvedMethodBridgeSource {
+  const source = SHENLUN_METHOD_BRIDGE_SOURCES[question.questionType];
+  if (!source) {
+    throw new Error(
+      `${question.questionId} 的题型 ${question.questionType} 没有方法导入映射`,
+    );
+  }
+  const methodPage = findMethodPage(source.methodPageId);
+  if (!methodPage) {
+    throw new Error(
+      `${question.questionId} 的方法导入映射指向不存在的方法论页：${source.methodPageId}`,
+    );
+  }
+
+  const blockById = new Map(
+    methodPage.blocks.map((block) => [block.id, block]),
+  );
+  const blocks: RawBlock[] = [];
+  for (const blockId of source.sourceBlockIds) {
+    const block = blockById.get(blockId);
+    if (!block) {
+      throw new Error(
+        `${question.questionId} 的方法导入引用了 ${source.methodPageId} 中不存在的块：${blockId}`,
+      );
+    }
+    if (!METHOD_BRIDGE_BLOCK_TYPES.has(block.type)) {
+      throw new Error(
+        `${question.questionId} 的方法导入块 ${blockId} 类型为 ${block.type}，只允许非互动内容块`,
+      );
+    }
+    // 只读投影：避免与方法论页共享可变对象；块 id 保持源 id 以便追溯。
+    blocks.push(structuredClone(block));
+  }
+
+  return {
+    methodPageId: methodPage.id,
+    methodPageTitle: methodPage.title,
+    blocks,
+  };
+}
 
 function rich(text: string): RawRichParagraph {
   return [{ text }];
@@ -1045,6 +1153,85 @@ function buildMaterialPage(
     accessible: true,
     intro: rich(
       "本页为原文只读材料；段落左侧的 paragraphId 是题目证据锚点，可从小题页跳回。",
+    ),
+    blocks: [block],
+  };
+}
+
+function buildMethodBridgePage(
+  paper: ShenlunPaper,
+  question: ShenlunQuestion,
+): RawPage {
+  const source = resolveMethodBridgeSource(question);
+  const block: RawShenlunMethodBridgeBlock = {
+    id: `shenlun-method-bridge-${question.questionId}`,
+    type: "shenlun-method-bridge",
+    title: `第 ${question.ordinal} 题 · 方法导入`,
+    paperId: paper.paperId,
+    questionId: question.questionId,
+    questionType: question.questionType,
+    methodPageId: source.methodPageId,
+    methodPageTitle: source.methodPageTitle,
+    sourceBlockIds: source.blocks.map((sourceBlock) => sourceBlock.id),
+    ctaLabel: `去作答第 ${question.ordinal} 题`,
+    practicePageId: SHENLUN_PAGE_IDS.practice(question.ordinal),
+  };
+
+  return {
+    id: SHENLUN_PAGE_IDS.method(question.ordinal),
+    nodeId: `shenlun-${SHENLUN_PAGE_IDS.method(question.ordinal)}`,
+    title: `第 ${question.ordinal} 题 · 方法导入`,
+    subtitle: `${question.questionType} · 对应方法论 ${source.methodPageId}`,
+    accessLevel: "free",
+    accessible: true,
+    intro: rich(
+      "本页先给出本题对应的方法入口；下面几段只读引用方法论，不替代真题答案。读完再去作答页独立书写。",
+    ),
+    blocks: [block, ...source.blocks],
+  };
+}
+
+const SHENLUN_ERROR_NOTEBOOK_PAGE_ID = "slm-16";
+
+function buildReviewGuidePage(
+  paper: ShenlunPaper,
+  question: ShenlunQuestion,
+): RawPage {
+  const source = resolveMethodBridgeSource(question);
+  const errorNotebookPage = findMethodPage(SHENLUN_ERROR_NOTEBOOK_PAGE_ID);
+  if (!errorNotebookPage) {
+    throw new Error(
+      `复盘指引缺少方法论错题库页：${SHENLUN_ERROR_NOTEBOOK_PAGE_ID}`,
+    );
+  }
+  const relatedMethodPageIds = [source.methodPageId, errorNotebookPage.id];
+  const relatedMethodTitles: Record<string, string> = {
+    [source.methodPageId]: source.methodPageTitle,
+    [errorNotebookPage.id]: errorNotebookPage.title,
+  };
+  const block: RawShenlunReviewGuideBlock = {
+    id: `shenlun-review-guide-${question.questionId}`,
+    type: "shenlun-review-guide",
+    title: `第 ${question.ordinal} 题 · 复盘指引`,
+    paperId: paper.paperId,
+    questionId: question.questionId,
+    questionTitle: question.title,
+    practicePageId: SHENLUN_PAGE_IDS.practice(question.ordinal),
+    relatedMethodPageIds,
+    relatedMethodTitles,
+    errorChecklistCta: "去方法论第 16 节记录错因",
+    errorNotebookPageId: errorNotebookPage.id,
+  };
+
+  return {
+    id: SHENLUN_PAGE_IDS.reviewGuide(question.ordinal),
+    nodeId: `shenlun-${SHENLUN_PAGE_IDS.reviewGuide(question.ordinal)}`,
+    title: `第 ${question.ordinal} 题 · 复盘指引`,
+    subtitle: "回方法 · 回本题自评 · 记录错因",
+    accessLevel: "free",
+    accessible: true,
+    intro: rich(
+      "本页只指路：先回本题完成逐点自评，再回方法页对照，最后到错题库记录错因；本页不重复评分。",
     ),
     blocks: [block],
   };
@@ -1167,14 +1354,37 @@ function buildReviewPage(paper: ShenlunPaper): RawPage {
   };
 }
 
-/** paper.json → 13 页（M 材料 + Q 作答 + 2 导览/复盘） */
+function assertUniqueShenlunPageAndBlockIds(pages: RawPage[]): void {
+  const pageIds = new Set<string>();
+  const blockIds = new Set<string>();
+  for (const page of pages) {
+    if (pageIds.has(page.id)) {
+      throw new Error(`重复页面 id：${page.id}`);
+    }
+    pageIds.add(page.id);
+    for (const block of page.blocks) {
+      if (blockIds.has(block.id)) {
+        throw new Error(`重复块 id：${block.id}（页面 ${page.id}）`);
+      }
+      blockIds.add(block.id);
+    }
+  }
+}
+
+/** paper.json → 21 页（M 材料 + Q × 3 方法/作答/复盘指引 + 2 导览/复盘） */
 export function buildShenlunPages(paper: ShenlunPaper): RawPage[] {
-  return [
+  const pages = [
     buildOverviewPage(paper),
     ...paper.materials.map((material) => buildMaterialPage(paper, material)),
-    ...paper.questions.map((question) => buildPracticePage(paper, question)),
+    ...paper.questions.flatMap((question) => [
+      buildMethodBridgePage(paper, question),
+      buildPracticePage(paper, question),
+      buildReviewGuidePage(paper, question),
+    ]),
     buildReviewPage(paper),
   ];
+  assertUniqueShenlunPageAndBlockIds(pages);
+  return pages;
 }
 
 export function buildShenlunOutline(paper: ShenlunPaper): RawOutline {
@@ -1182,23 +1392,33 @@ export function buildShenlunOutline(paper: ShenlunPaper): RawOutline {
     id: SHENLUN_PAGE_IDS.material(material.ordinal),
     title: material.label,
   }));
-  const practicePages = paper.questions.map((question) => ({
-    id: SHENLUN_PAGE_IDS.practice(question.ordinal),
-    title: `第 ${question.ordinal} 题`,
-  }));
+  const questionPages = paper.questions.flatMap((question) => [
+    {
+      id: SHENLUN_PAGE_IDS.method(question.ordinal),
+      title: `第 ${question.ordinal} 题 · 方法导入`,
+    },
+    {
+      id: SHENLUN_PAGE_IDS.practice(question.ordinal),
+      title: `第 ${question.ordinal} 题`,
+    },
+    {
+      id: SHENLUN_PAGE_IDS.reviewGuide(question.ordinal),
+      title: `第 ${question.ordinal} 题 · 复盘指引`,
+    },
+  ]);
   const overviewPage = { id: SHENLUN_PAGE_IDS.overview, title: "试卷导览" };
   const reviewPage = { id: SHENLUN_PAGE_IDS.review, title: "全卷复盘" };
   const allPages = [
     overviewPage,
     ...materialPages,
-    ...practicePages,
+    ...questionPages,
     reviewPage,
   ];
 
   const chapters = [
     { title: "试卷导览", pages: [overviewPage] },
     { title: "给定资料", pages: materialPages },
-    { title: "作答", pages: practicePages },
+    { title: "逐题训练", pages: questionPages },
     { title: "全卷复盘", pages: [reviewPage] },
   ];
 
@@ -1251,7 +1471,10 @@ export interface ShenlunContentCounts {
   references: number;
   reviewedReferences: number;
   rubricPoints: number;
+  /** 内容页 = M + Q + 2（导览 + 材料 + 作答 + 全卷复盘）；不含方法导入/复盘指引 */
   pages: number;
+  /** 构建总页数 = pages + 2Q（每题方法导入 + 复盘指引） */
+  totalPages: number;
   referenceGroups: number;
 }
 
@@ -1259,6 +1482,7 @@ export function computeShenlunContentCounts(
   paper: ShenlunPaper,
 ): ShenlunContentCounts {
   const references = paper.questions.flatMap((question) => question.references);
+  const pages = paper.materials.length + paper.questions.length + 2;
   return {
     materials: paper.materials.length,
     paragraphs: paper.materials.reduce(
@@ -1272,7 +1496,8 @@ export function computeShenlunContentCounts(
       (sum, question) => sum + question.rubric.points.length,
       0,
     ),
-    pages: paper.materials.length + paper.questions.length + 2,
+    pages,
+    totalPages: pages + paper.questions.length * 2,
     referenceGroups: new Set(
       references
         .map((reference) => reference.referenceGroup)

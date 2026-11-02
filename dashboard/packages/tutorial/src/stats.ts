@@ -37,6 +37,10 @@ export const KNOWN_BLOCK_TYPES: ReadonlySet<string> = new Set([
   "shenlun-material",
   "shenlun-practice",
   "shenlun-review",
+  "shenlun-method-bridge",
+  "shenlun-review-guide",
+  "shenlun-error-checklist",
+  "shenlun-plan-checklist",
 ]);
 
 export interface TutorialPageStats {

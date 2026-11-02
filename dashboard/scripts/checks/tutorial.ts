@@ -5,6 +5,7 @@ import {
   DEFAULT_CONTENT_DIR,
   adaptLatexForDark,
   getTutorialDefinition,
+  isBlockOfType,
   loadTutorialIndex,
   loadTutorialPage,
   resolveShuliangKeypointPaths,
@@ -16,7 +17,12 @@ import {
   validateArgumentStructureBlock,
 } from "@kg/tutorial/argument-blocks";
 import type { CheckGroup, CheckResult } from "./types.ts";
-import type { TutorialVerifyResult } from "@kg/tutorial";
+import type {
+  RawCompareBlock,
+  RawPage,
+  RawTableBlock,
+  TutorialVerifyResult,
+} from "@kg/tutorial";
 import { openReadOnlyDb } from "./types.ts";
 import {
   buildReviewCollection,
@@ -1349,6 +1355,42 @@ export const shuliangGroup = createTutorialGroup({
  * SLM-18 只校验页面结构（4 章 / 17 页 / 默认页 / 末页 / 13 道自测），
  * 不校验正文措辞；内容未构建时 17 条统一 skip，由本组如实报告。
  */
+
+function skipFangfa(): CheckResult {
+  return {
+    ok: true,
+    skipped: true,
+    detail:
+      "skip: 申论方法论内容未构建（运行 npm run tutorial:build:shenlun-fangfa）",
+  };
+}
+
+function loadFangfaPage(pageId: string): RawPage | null {
+  const definition = getTutorialDefinition("shenlun-fangfa");
+  if (!definition) return null;
+  return loadTutorialPage(pageId, tutorialContentDir(definition));
+}
+
+function fangfaCompareBlock(
+  page: RawPage,
+  id: string,
+): RawCompareBlock | undefined {
+  return page.blocks.find(
+    (block): block is RawCompareBlock =>
+      isBlockOfType(block, "compare") && block.id === id,
+  );
+}
+
+function fangfaTableBlock(
+  page: RawPage,
+  id: string,
+): RawTableBlock | undefined {
+  return page.blocks.find(
+    (block): block is RawTableBlock =>
+      isBlockOfType(block, "table") && block.id === id,
+  );
+}
+
 export const shenlunFangfaGroup = createTutorialGroup({
   key: "shenlun-fangfa",
   prefix: "SLM",
@@ -1357,7 +1399,7 @@ export const shenlunFangfaGroup = createTutorialGroup({
   extraChecks: [
     {
       id: "SLM-18",
-      name: "4 章 17 页 / 默认页 slm-01 / 末页 slm-17 / 13 道自测",
+      name: "4 章 17 页 / 默认页 slm-01 / 末页 slm-17 / 16 道自测",
       run: async (): Promise<CheckResult> => {
         const definition = getTutorialDefinition("shenlun-fangfa");
         if (!definition) {
@@ -1410,8 +1452,8 @@ export const shenlunFangfaGroup = createTutorialGroup({
             (block) => block.type === "example-reveal",
           ).length;
         }
-        if (examples !== 13) {
-          problems.push(`自测 ${examples} 道，期望 13 道`);
+        if (examples !== 16) {
+          problems.push(`自测 ${examples} 道，期望 16 道`);
         }
 
         if (problems.length > 0) {
@@ -1424,6 +1466,240 @@ export const shenlunFangfaGroup = createTutorialGroup({
         return {
           ok: true,
           detail: `${chapterIds.length} 章 / ${pageIds.length} 页 / 默认页 ${index.defaultPageId} / 末页 ${lastPageId} / ${examples} 道自测`,
+        };
+      },
+    },
+    {
+      id: "SLM-19",
+      name: "slm-10 双视角：两版对照、同源组、非老师原答案",
+      run: async (): Promise<CheckResult> => {
+        const page = loadFangfaPage("slm-10");
+        if (!page) return skipFangfa();
+        const problems: string[] = [];
+        const block = fangfaCompareBlock(page, "slm-10-q1-compare");
+        if (!block) {
+          problems.push("缺少 slm-10-q1-compare 两栏对照块");
+        } else {
+          if (!block.leftTitle.includes("按小马哥结构整理")) {
+            problems.push(`左栏标题=${block.leftTitle}`);
+          }
+          if (!block.rightTitle.includes("按白鹭结构整理")) {
+            problems.push(`右栏标题=${block.rightTitle}`);
+          }
+          if ((block.leftItems ?? []).length === 0) {
+            problems.push("左栏没有参考答案条目");
+          }
+          if ((block.rightItems ?? []).length === 0) {
+            problems.push("右栏没有参考答案条目");
+          }
+        }
+        const pageText = JSON.stringify(page);
+        for (const phrase of [
+          "referenceGroup=fenbi",
+          "independence=same-source",
+          "同源组 1",
+          "不是两位老师原答案",
+        ]) {
+          if (!pageText.includes(phrase)) problems.push(`页内缺少「${phrase}」`);
+        }
+        if (problems.length > 0) {
+          return {
+            ok: false,
+            detail: problems.join("；"),
+            repro: "npm run tutorial:build:shenlun-fangfa",
+          };
+        }
+        return {
+          ok: true,
+          detail:
+            "Q1 两版并列：左「按小马哥结构整理」/右「按白鹭结构整理」；同源组 1、same-source，明确非老师原答案",
+        };
+      },
+    },
+    {
+      id: "SLM-20",
+      name: "slm-15 大作文范文 ↔ 5 个篇章维度映射齐全",
+      run: async (): Promise<CheckResult> => {
+        const page = loadFangfaPage("slm-15");
+        if (!page) return skipFangfa();
+        const block = fangfaTableBlock(page, "slm-15-q4-map");
+        if (!block) {
+          return {
+            ok: false,
+            detail: "缺少 slm-15-q4-map 维度映射表",
+            repro: "npm run tutorial:build:shenlun-fangfa",
+          };
+        }
+        const rows = block.rows ?? [];
+        const expected = [
+          "审题与立意",
+          "标题与开头",
+          "结构与分论点",
+          "材料使用与论证",
+          "语言与卷面",
+        ];
+        const firstColumn = rows.map((row) => {
+          const cell = row[0];
+          return typeof cell === "string" ? cell : "";
+        });
+        const missing = expected.filter(
+          (dimension) =>
+            !firstColumn.some((cell) => cell.includes(dimension)),
+        );
+        const problems: string[] = [];
+        if (rows.length !== 5) problems.push(`映射表 ${rows.length} 行，期望 5 行`);
+        if (missing.length > 0) {
+          problems.push(`缺少维度：${missing.join("、")}`);
+        }
+        if (problems.length > 0) {
+          return {
+            ok: false,
+            detail: problems.join("；"),
+            repro: "npm run tutorial:build:shenlun-fangfa",
+          };
+        }
+        return {
+          ok: true,
+          detail: `5 行映射覆盖：${expected.join(" / ")}`,
+        };
+      },
+    },
+    {
+      id: "SLM-21",
+      name: "slm-16 错题勾选块、A–H 完整、H2 仅 retired",
+      run: async (): Promise<CheckResult> => {
+        const page = loadFangfaPage("slm-16");
+        if (!page) return skipFangfa();
+        const blocks = page.blocks.filter((block) =>
+          isBlockOfType(block, "shenlun-error-checklist"),
+        );
+        if (blocks.length !== 1) {
+          return {
+            ok: false,
+            detail: `shenlun-error-checklist 块 ${blocks.length} 个，期望 1 个`,
+            repro: "npm run tutorial:build:shenlun-fangfa",
+          };
+        }
+        const block = blocks[0];
+        if (!block) {
+          return { ok: false, detail: "错题勾选块不存在" };
+        }
+        const problems: string[] = [];
+        const categories = block.categories.map((category) => category.code);
+        const expectedCategories = ["A", "B", "C", "D", "E", "F", "G", "H"];
+        if (categories.join(",") !== expectedCategories.join(",")) {
+          problems.push(`分类=${categories.join(",")}`);
+        }
+        const itemCodes = block.categories.flatMap((category) =>
+          category.items.map((item) => item.code),
+        );
+        if (itemCodes.includes("H2")) problems.push("H2 仍出现在可勾选项");
+        if (!block.retiredCodes.some((entry) => entry.code === "H2")) {
+          problems.push("retiredCodes 缺少 H2");
+        }
+        if (block.categories.some((category) => category.items.length === 0)) {
+          problems.push("存在没有可勾选项的分类");
+        }
+        if (problems.length > 0) {
+          return {
+            ok: false,
+            detail: problems.join("；"),
+            repro: "npm run tutorial:build:shenlun-fangfa",
+          };
+        }
+        return {
+          ok: true,
+          detail: `A–H 8 类 / ${itemCodes.length} 个可勾选项；H2 仅在 retiredCodes，不进入 items`,
+        };
+      },
+    },
+    {
+      id: "SLM-22",
+      name: "slm-17 计划块：4 周 20 项，跨教程用 href",
+      run: async (): Promise<CheckResult> => {
+        const page = loadFangfaPage("slm-17");
+        if (!page) return skipFangfa();
+        const blocks = page.blocks.filter((block) =>
+          isBlockOfType(block, "shenlun-plan-checklist"),
+        );
+        if (blocks.length !== 1) {
+          return {
+            ok: false,
+            detail: `shenlun-plan-checklist 块 ${blocks.length} 个，期望 1 个`,
+            repro: "npm run tutorial:build:shenlun-fangfa",
+          };
+        }
+        const block = blocks[0];
+        if (!block) {
+          return { ok: false, detail: "计划勾选块不存在" };
+        }
+        const problems: string[] = [];
+        if (block.weeks.length !== 4) {
+          problems.push(`周数 ${block.weeks.length}，期望 4`);
+        }
+        const items = block.weeks.flatMap((week) => week.items);
+        if (items.length !== 20) {
+          problems.push(`计划项 ${items.length}，期望 20`);
+        }
+        const crossTutorial = items.filter((item) => item.href !== undefined);
+        for (const item of crossTutorial) {
+          if (item.targetPageId !== undefined) {
+            problems.push(`${item.itemId} 同时有 href 与 targetPageId`);
+          }
+          if (!item.href?.startsWith("/tutorials/")) {
+            problems.push(`${item.itemId} href 不是站内教程路径`);
+          }
+        }
+        for (const item of items) {
+          if (item.href === undefined && item.targetPageId === undefined) {
+            problems.push(`${item.itemId} 既无 targetPageId 也无 href`);
+          }
+        }
+        if (problems.length > 0) {
+          return {
+            ok: false,
+            detail: problems.join("；"),
+            repro: "npm run tutorial:build:shenlun-fangfa",
+          };
+        }
+        return {
+          ok: true,
+          detail: `4 周 / ${items.length} 项；跨教程 ${crossTutorial.length} 项全部用 href，未写 targetPageId`,
+        };
+      },
+    },
+    {
+      id: "SLM-23",
+      name: "slm-02 与 slm-05 差/好对照 ≥4 组",
+      run: async (): Promise<CheckResult> => {
+        const pages = ["slm-02", "slm-05"].map((pageId) =>
+          loadFangfaPage(pageId),
+        );
+        if (pages.some((page) => page === null)) return skipFangfa();
+        const counts: Record<string, number> = {};
+        for (const [index, page] of pages.entries()) {
+          if (!page) continue;
+          const pageId = index === 0 ? "slm-02" : "slm-05";
+          let pairs = 0;
+          for (const block of page.blocks) {
+            if (!isBlockOfType(block, "compare")) continue;
+            const left = block.leftItems ?? block.leftPoints ?? [];
+            const right = block.rightItems ?? block.rightPoints ?? [];
+            pairs += Math.min(left.length, right.length);
+          }
+          counts[pageId] = pairs;
+        }
+        const total = (counts["slm-02"] ?? 0) + (counts["slm-05"] ?? 0);
+        if (total < 4) {
+          return {
+            ok: false,
+            detail: `差/好对照 ${total} 组，期望 ≥4（slm-02 ${counts["slm-02"] ?? 0} / slm-05 ${counts["slm-05"] ?? 0}）`,
+            repro: "npm run tutorial:build:shenlun-fangfa",
+          };
+        }
+        return {
+          ok: true,
+          detail: `差/好对照 ${total} 组（slm-02 ${counts["slm-02"] ?? 0} / slm-05 ${counts["slm-05"] ?? 0}），≥4`,
         };
       },
     },

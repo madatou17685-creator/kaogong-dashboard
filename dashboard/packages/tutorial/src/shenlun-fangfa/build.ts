@@ -20,6 +20,13 @@ import type {
 import { isBlockOfType } from "../raw-types.ts";
 import { KNOWN_BLOCK_TYPES } from "../stats.ts";
 import { SHENLUN_FANGFA_CHAPTERS } from "./course.ts";
+import {
+  SHENLUN_ERROR_CATEGORIES,
+  SHENLUN_ERROR_PAPER_ID,
+  SHENLUN_ERROR_QUESTIONS,
+  SHENLUN_ERROR_RETIRED_CODES,
+  SHENLUN_PLAN_WEEKS,
+} from "./checklists.ts";
 
 export const SHENLUN_FANGFA_TUTORIAL_KEY = "shenlun-fangfa";
 export const SHENLUN_FANGFA_TUTORIAL_ID = 8;
@@ -264,6 +271,159 @@ function checkExampleReveal(
   return problems;
 }
 
+function checkShenlunErrorChecklist(
+  pageId: string,
+  block: Extract<RawBlock, { type: "shenlun-error-checklist" }>,
+): string[] {
+  const problems: string[] = [];
+  const label = `${pageId}#${block.id}`;
+
+  if (block.paperId !== SHENLUN_ERROR_PAPER_ID) {
+    problems.push(
+      `${label} paperId=${block.paperId}，应为 ${SHENLUN_ERROR_PAPER_ID}`,
+    );
+  }
+  if (block.questions.length !== SHENLUN_ERROR_QUESTIONS.length) {
+    problems.push(
+      `${label} 题目 ${block.questions.length} 道，应为 ${SHENLUN_ERROR_QUESTIONS.length} 道`,
+    );
+  }
+  const expectedQuestions = SHENLUN_ERROR_QUESTIONS.map((question) => ({
+    questionId: question.questionId,
+    ordinal: question.ordinal,
+    label: question.label,
+  }));
+  if (JSON.stringify(block.questions) !== JSON.stringify(expectedQuestions)) {
+    problems.push(`${label} 题目元数据与 checklists.ts 不一致`);
+  }
+
+  const actualCategories = block.categories.map((category) => ({
+    code: category.code,
+    title: category.title,
+    items: category.items.map((item) => ({
+      code: item.code,
+      label: item.label,
+    })),
+  }));
+  const expectedCategories = SHENLUN_ERROR_CATEGORIES.map((category) => ({
+    code: category.code,
+    title: category.title,
+    items: category.items.map((item) => ({
+      code: item.code,
+      label: item.label,
+    })),
+  }));
+  if (JSON.stringify(actualCategories) !== JSON.stringify(expectedCategories)) {
+    problems.push(`${label} A–H 分类与 checklists.ts 不一致`);
+  }
+
+  const codes = block.categories.flatMap((category) =>
+    category.items.map((item) => item.code),
+  );
+  if (codes.includes("H2")) {
+    problems.push(`${label} H2 不可作为独立错题；应只写入 retiredCodes`);
+  }
+  if (new Set(codes).size !== codes.length) {
+    problems.push(`${label} 错因编号重复`);
+  }
+  const expectedRetired = SHENLUN_ERROR_RETIRED_CODES.map((entry) => ({
+    code: entry.code,
+    mergedInto: entry.mergedInto,
+    reason: entry.reason,
+  }));
+  if (JSON.stringify(block.retiredCodes) !== JSON.stringify(expectedRetired)) {
+    problems.push(`${label} retiredCodes 与 checklists.ts 不一致`);
+  }
+
+  return problems;
+}
+
+function checkShenlunPlanChecklist(
+  pageId: string,
+  block: Extract<RawBlock, { type: "shenlun-plan-checklist" }>,
+): string[] {
+  const problems: string[] = [];
+  const label = `${pageId}#${block.id}`;
+
+  if (block.weeks.length !== SHENLUN_PLAN_WEEKS.length) {
+    problems.push(
+      `${label} 周数 ${block.weeks.length}，应为 ${SHENLUN_PLAN_WEEKS.length}`,
+    );
+  }
+
+  const itemIds = new Set<string>();
+  for (const [weekIndex, week] of block.weeks.entries()) {
+    const expected = SHENLUN_PLAN_WEEKS[weekIndex];
+    if (!expected) {
+      problems.push(`${label} 第 ${weekIndex + 1} 周不在 checklists.ts`);
+      continue;
+    }
+    if (week.week !== expected.week) {
+      problems.push(
+        `${label} 第 ${weekIndex + 1} 周编号 ${week.week}，应为 ${expected.week}`,
+      );
+    }
+    if (week.title.trim().length === 0) {
+      problems.push(`${label} 第 ${week.week} 周标题为空`);
+    }
+    if (week.note.trim().length === 0) {
+      problems.push(`${label} 第 ${week.week} 周说明为空`);
+    }
+    if (week.title !== expected.title || week.note !== expected.note) {
+      problems.push(`${label} 第 ${week.week} 周标题/说明与 checklists.ts 不一致`);
+    }
+    if (week.items.length !== expected.items.length) {
+      problems.push(
+        `${label} 第 ${week.week} 周 ${week.items.length} 项，应为 ${expected.items.length} 项`,
+      );
+    }
+
+    for (const [itemIndex, item] of week.items.entries()) {
+      const expectedItem = expected.items[itemIndex];
+      if (!expectedItem) {
+        problems.push(
+          `${label} 第 ${week.week} 周第 ${itemIndex + 1} 项不在 checklists.ts`,
+        );
+        continue;
+      }
+      if (item.itemId.trim().length === 0) {
+        problems.push(`${label} 第 ${week.week} 周存在空 itemId`);
+      }
+      if (itemIds.has(item.itemId)) {
+        problems.push(`${label} itemId 跨周重复：${item.itemId}`);
+      }
+      itemIds.add(item.itemId);
+      if (item.label.trim().length === 0) {
+        problems.push(`${label} ${item.itemId} 标签为空`);
+      }
+      if (
+        item.itemId !== expectedItem.itemId ||
+        item.label !== expectedItem.label
+      ) {
+        problems.push(`${label} ${item.itemId} 与 checklists.ts 不一致`);
+      }
+      if (item.targetPageId && item.href) {
+        problems.push(`${label} ${item.itemId} 不能同时有 targetPageId 与 href`);
+      }
+      if (!item.targetPageId && !item.href) {
+        problems.push(`${label} ${item.itemId} 缺少目标页或文字链接`);
+      }
+      if (item.href) {
+        if (!item.href.startsWith("/tutorials/")) {
+          problems.push(
+            `${label} ${item.itemId} href 必须是站内 /tutorials/ 路径：${item.href}`,
+          );
+        }
+        if (/\s/u.test(item.href)) {
+          problems.push(`${label} ${item.itemId} href 含空白：${item.href}`);
+        }
+      }
+    }
+  }
+
+  return problems;
+}
+
 function checkBlock(pageId: string, block: RawBlock): string[] {
   const problems: string[] = [];
   const label = `${pageId}#${block.id}`;
@@ -332,6 +492,10 @@ function checkBlock(pageId: string, block: RawBlock): string[] {
         ),
       );
     }
+  } else if (isBlockOfType(block, "shenlun-error-checklist")) {
+    problems.push(...checkShenlunErrorChecklist(pageId, block));
+  } else if (isBlockOfType(block, "shenlun-plan-checklist")) {
+    problems.push(...checkShenlunPlanChecklist(pageId, block));
   }
 
   return problems;
@@ -373,6 +537,18 @@ function collectPageProblems(
           problems.push(
             `${page.id}#${block.id} → ${action.targetPageId} 不在 outline`,
           );
+        }
+      }
+    }
+
+    if (isBlockOfType(block, "shenlun-plan-checklist")) {
+      for (const week of block.weeks) {
+        for (const item of week.items) {
+          if (item.targetPageId && !pageIds.has(item.targetPageId)) {
+            problems.push(
+              `${page.id}#${block.id} ${item.itemId} → ${item.targetPageId} 不在 outline`,
+            );
+          }
         }
       }
     }

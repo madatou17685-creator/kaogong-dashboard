@@ -36,14 +36,26 @@ const ROUTES = [
   { path: "/tutorials", slug: "tutorials" },
   { path: "/tutorials/review", slug: "tutorials-review" },
   { path: "/tutorials/shenlun", slug: "tutorials-shenlun" },
+  { path: "/tutorials/shenlun-hub", slug: "tutorials-shenlun-hub" },
   { path: "/tutorials/shenlun/c0-p0", slug: "tutorials-shenlun-c0-p0" },
   { path: "/tutorials/shenlun/c1-p5", slug: "tutorials-shenlun-c1-p5" },
   { path: "/tutorials/shenlun/c2-p4", slug: "tutorials-shenlun-c2-p4" },
   { path: "/tutorials/shenlun/c3-p0", slug: "tutorials-shenlun-c3-p0" },
+  { path: "/tutorials/shenlun/m2-p1", slug: "tutorials-shenlun-m2-p1" },
+  { path: "/tutorials/shenlun/m2-p2", slug: "tutorials-shenlun-m2-p2" },
+  { path: "/tutorials/shenlun/r2-p1", slug: "tutorials-shenlun-r2-p1" },
   { path: "/tutorials/shenlun-fangfa", slug: "tutorials-shenlun-fangfa" },
   {
     path: "/tutorials/shenlun-fangfa/slm-01",
     slug: "tutorials-shenlun-fangfa-slm-01",
+  },
+  {
+    path: "/tutorials/shenlun-fangfa/slm-10",
+    slug: "tutorials-shenlun-fangfa-slm-10",
+  },
+  {
+    path: "/tutorials/shenlun-fangfa/slm-16",
+    slug: "tutorials-shenlun-fangfa-slm-16",
   },
   {
     path: "/tutorials/shenlun-fangfa/slm-17",

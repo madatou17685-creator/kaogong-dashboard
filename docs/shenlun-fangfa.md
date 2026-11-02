@@ -1,7 +1,8 @@
 # 申论方法论教程（第 8 教程）
 
-> 状态：M18.5d 已完成（2026-11-02）——4 章 / 17 页 / 13 道自测。
+> 状态：M18.5d 已完成（2026-11-02）；M19.3–M19.8 内容打磨、可勾选清单与断言已完成（2026-11-02）——4 章 / 17 页 / 157 块 / 16 道自测。
 > 入口：`http://127.0.0.1:3108/tutorials/shenlun-fangfa`
+> 学习中心：`/tutorials/shenlun-hub`（聚合页，不注册为第 9 个教程）
 > 内容源：`dashboard/packages/tutorial/src/shenlun-fangfa/course.ts`
 > 生成物：`dashboard/content/shenlun-fangfa/`（gitignored，可随时再生）
 
@@ -20,9 +21,10 @@
 | ⚠️ 待验证 | 标「参考」，不写成硬性判据 | 就近合并、自拟概括词、条件 / 假设关系、公文五把钥匙 |
 | ❌ 未复现 / 已证伪 | 只进「常见误区」，明确「不作为规则」 | 3W 十六字方针、按领域归类、字数 85%–95%、第一句必须总括句 |
 
-**自测口径**：13 道全部是 `source: "本教程自测"`、`isRealQuestion: false`、
+**自测口径**：16 道全部是 `source: "本教程自测"`、`isRealQuestion: false`、
 `wrongNotebookEligible: false`；每题 4 个选项、答案唯一、`answer ∈ options[].key`，
 题干不出现「真题 / 官方答案」。自测只用于检查方法记忆，不是真题，也不进错题库。
+M19.4 在 `slm-10` 新增 3 道「我该学哪版」自测（8A / 8B / 8C），总数 13 → 16。
 
 M18.5d 修正的 4 处口径：
 
@@ -49,7 +51,7 @@ M18.5d 修正的 4 处口径：
 | | `slm-07` | 综合分析题 | 1 |
 | | `slm-08` | 对策启示题 | 1 |
 | | `slm-09` | 公文写作题 | 1 |
-| | `slm-10` | 双视角：小马哥 vs 白鹭 | 1 |
+| | `slm-10` | 双视角：小马哥 vs 白鹭 | 4 |
 | 三 大作文 | `slm-11` | 袁东总纲：累进四类文 | 1 |
 | | `slm-12` | 主题类型：单/双/多与 AB/ABC | 1 |
 | | `slm-13` | 标题、总论点与开头 | 0 |
@@ -58,11 +60,64 @@ M18.5d 修正的 4 处口径：
 | 四 训练闭环 | `slm-16` | 错题库：记录、归因与复发提醒 | 1 |
 | | `slm-17` | 命题预判与 4 周训练计划 | 0 |
 
-- 页面 id 固定为 `slm-01` … `slm-17`，不随标题变化。
+- 页面 id 固定为 `slm-01` … `slm-17`，不随标题变化；合计 16 道自测。
 - 默认页 `slm-01`，末页 `slm-17`。
 - `slm-01` 的 CTA 分别指向 `slm-02` / `slm-06` / `slm-11`；`slm-17` 回到
   `slm-01` / `slm-16`。目标页都在本教程 outline 内。
-- 页内导航 `sectionNav` 共 79 项，构建时逐项校验目标块存在。
+- 页内导航 `sectionNav` 共 97 项，构建时逐项校验目标块存在。
+
+## 2.1 M19.3 / M19.4 打磨说明
+
+M19.3 打磨 slm-01…09：
+
+- `slm-01`：加「按当前状态选入口」决策流与 `/tutorials/shenlun-hub` 入口说明。
+- `slm-02`：加 Q1 同一题的「照抄细节 vs 概括成效」差/好对照。
+- `slm-03`：用 Q1 真实题干拆四要素（资料 1-4 / 归纳概括 / 20 分 / 250 字 / 一段话）。
+- `slm-04`：用 `m1-p4`（总分）与 `m5-p4`（并分 / 递进）原文做标色演示。
+- `slm-05`：差/好对照扩到 4 组，并加「为什么好」判断表。
+- `slm-06` / `slm-07` / `slm-09`：分别用 Q1 / Q2 / Q3 参考答案示范归纳、分析、公文。
+- `slm-08`：Q3 原题是公文（简讯），只借用其「现成做法」练对策来源中的「概括」，
+  并明确标注为题型迁移，不把 Q3 答成对策清单。
+
+M19.4 打磨 slm-10…15：
+
+- `slm-10`：Q1 的 `q1-r2` / `q1-r3` 两份同源参考答案并列，左「按小马哥结构整理」、
+  右「按白鹭结构整理」；标 `referenceGroup=fenbi`、`independence=same-source`、
+  同源组 1，声明不是两位老师原答案、同源组内不构成独立机构共识；新增 3 道自测。
+- `slm-11`：用 Q4 与 `q4-r2` 演示累进四类文；只演示判断逻辑，不给分数。
+- `slm-12`：Q4 判为「单主题 + 双落点」，不硬套 AB / ABC；明确判不出时按单主题多维度写。
+- `slm-13`：Q4 标题与开头逐句标注（名言 → 指示 → 影响 → 总论点）。
+- `slm-14`：Q4 资源活化段拆解（分论点句 → 原理句 → 例子 → 解释 → 反面 → 回扣）。
+- `slm-15`：`q4-r2` 对应 Q4 的 5 个篇章维度（`q4-e1..e5`）做映射表；声明这是自检框架，
+  不是阅卷分值、不做 AI 评分、不是唯一正确结构；保留补充段可选与文无定式。
+
+**内容来源与标注**：Q1–Q4 题干、参考答案、评分点、5 个篇章维度与 `m1-p4` / `m5-p4`
+原文均从 `content/shenlun/src/paper.json` **只读转录**并标注题号 / 参考答案 id；
+方法解释、对照改写与自测留在 `course.ts`。`paper.json` 变更时这些转录需手动同步，
+本期不做运行时投影或自动校验（见 `docs/backlog.md`）。
+
+### 2.2 M19.5 可勾选清单
+
+- `slm-16` 新增 `shenlun-error-checklist`：A–H 8 类、29 个可勾选项；H2 已并入 C4，
+  只在 `retiredCodes` 展示，不可勾选、不可独立计数。
+- `slm-17` 新增 `shenlun-plan-checklist`：4 周 20 项；本教程内页用 `targetPageId`，
+  真题卷等跨教程项用 `href` 文字链接，不写 `targetPageId`。
+- 两个块的数据源统一为 `packages/tutorial/src/shenlun-fangfa/checklists.ts`；
+  页面组件不复制第二份分类/计划。
+- 存储为 `kg:shenlun-hub:v1:errors` 与 `kg:shenlun-hub:v1:plan`，详见
+  `docs/shenlun-hub.md`；方法论阅读进度仍用 `kg:tutorial:v1:shenlun-fangfa`，三套 key 隔离。
+
+### 2.3 M19.7 SLM+ 断言
+
+在 `shenlunFangfaGroup.extraChecks` 追加 5 条；内容未构建时统一 skip：
+
+| id | 检查 |
+|---|---|
+| SLM-19 | slm-10 Q1 两版并列，左「按小马哥结构整理」、右「按白鹭结构整理」，同源组 1 / same-source / 非老师原答案 |
+| SLM-20 | slm-15 范文 ↔ 5 个篇章维度映射表存在且五维齐全 |
+| SLM-21 | slm-16 含 `shenlun-error-checklist`，A–H 完整，H2 只在 `retiredCodes` |
+| SLM-22 | slm-17 含 `shenlun-plan-checklist`，4 周 20 项，跨教程项用 `href` |
+| SLM-23 | slm-02 + slm-05 差/好对照合计 ≥4 组（当前实测 6 组，不把 6 写死） |
 
 ## 3. 注册与路由
 
@@ -84,16 +139,16 @@ M18.5d 修正的 4 处口径：
 cd "/Users/faust/Documents/考公必胜！/dashboard"
 
 npm run tutorial:build:shenlun-fangfa
-# 17 页 / 4 章 / 111 块 / 13 道自测；未知块 0；缺失资源 0
+# 17 页 / 4 章 / 157 块 / 16 道自测；未知块 0；缺失资源 0
 
 npm run tutorial:verify -- --tutorial shenlun-fangfa
 # 17/17，无 partial
 
 npm run tutorial:verify -- --tutorial all
-# 8 教程各 17/17
+# 8 个底层教程各 17/17（首页显示 7 张卡；hub 不注册）
 
 npm run verify -- --only=SLM
-# 18/18：SLM-01～17 内容检查 + SLM-18 结构断言
+# 23/23：SLM-01～17 内容检查 + SLM-18 结构 + SLM-19～23 M19 打磨块
 
 npm test
 npm run typecheck
@@ -103,23 +158,28 @@ npm run check:tutorial-responsive -- --tutorial shenlun-fangfa \
   --pages all --viewports 390,768,1440
 # 17 页 × 3 档 = 51/51
 
-npm run a11y -- --base=http://127.0.0.1:3108 \
-  --out=docs/evidence/m18-5/a11y.json
-# 88 页 / 0 对比度失败 / 0 缺 alt / 0 缺 caption/scope / 0 重复 id / 0 无名控件
+npm run a11y -- --base=http://127.0.0.1:3110 \
+  --out=docs/evidence/m19/a11y.json
+# 100 页 / 0 对比度失败 / 0 缺 alt / 0 缺 caption/scope / 0 重复 id / 0 无名控件
 ```
 
 `SLM-18` 只校验结构：4 章、17 页、默认页 `slm-01`、末页 `slm-17`、
-13 道 `example-reveal`；不校验正文措辞。内容未构建时 SLM 17 条统一 skip，
+16 道 `example-reveal`；不校验正文措辞。内容未构建时 SLM 23 条统一 skip，
 正式验收不允许 skip。
 
-证据目录：`dashboard/docs/evidence/m18-5/`（README、命令输出、responsive /
-a11y JSON、4 路由 × 3 档截图）。
+证据目录：`dashboard/docs/evidence/m18-5/`（M18.5 基线）与 `dashboard/docs/evidence/m19/`
+（M19.7/M19.8 的 g-verify、h-responsive、h-a11y、responsive、a11y 与 screenshots）。
 
 ## 5. 已知限制
 
 - 内容来自本地方法笔记，不是官方教材；⚠️ 项只能作参考，不能当硬性判据。
-- 13 道自测是教程自测，不是真题；`wrongNotebookEligible=false`，
+- 16 道自测是教程自测，不是真题；`wrongNotebookEligible=false`，
   目前不落盘错题库、不导出、不跨设备同步。
+- Q1–Q4 的题干 / 答案 / 评分点 / 5 个篇章维度是从 `paper.json` 只读转录，
+  不是运行时引用；`paper.json` 更新后需手动同步并重新构建。
+- `slm-10` 的两栏是「按小马哥结构整理 / 按白鹭结构整理」，不是两位老师原答案；
+  同源组内不构成独立机构共识。
+- `slm-15` 的 5 个篇章维度是人工自检框架，不是阅卷分值表；教程不评字迹、不给卷面分。
 - 没有行测报告树，也没有考点映射；首页不显示正确率 / 最近答对。
 - 不做 AI 批改、不显示建议分、不做多试卷、不做遗忘调度。
 - 与《申论 · 2025 江苏 A 卷》的联动是文案引导，不是自动跳题或自动评分。

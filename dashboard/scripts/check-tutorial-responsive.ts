@@ -25,6 +25,8 @@ interface Args {
   base: string;
   tutorial: string;
   pages: string[] | "all";
+  /** 绝对站内路由；用于 hub 这类不属于教程阅读器的页面 */
+  paths: string[] | null;
   viewports: number[];
   out: string;
 }
@@ -73,11 +75,14 @@ function parseArgs(argv: string[]): Args {
     base: "http://127.0.0.1:3108",
     tutorial: "tuxing",
     pages: "all",
+    paths: null,
     viewports: [390, 768, 1440],
-    out: path.join(ROOT, "docs/evidence/m14.4/responsive.json"),
+    out: path.join(ROOT, "docs/evidence/m19/responsive.json"),
   };
+  const paths: string[] = [];
   for (let i = 0; i < argv.length; i += 1) {
     const arg = argv[i];
+    if (arg === undefined) continue;
     const next = (): string => {
       const value = argv[i + 1];
       if (!value) throw new Error(`${arg} 需要一个值`);
@@ -85,24 +90,40 @@ function parseArgs(argv: string[]): Args {
       return value;
     };
     if (arg === "--base") args.base = next().replace(/\/+$/u, "");
-    else if (arg === "--tutorial") args.tutorial = next();
+    else if (arg.startsWith("--base=")) {
+      args.base = arg.slice("--base=".length).replace(/\/+$/u, "");
+    } else if (arg === "--tutorial") args.tutorial = next();
     else if (arg === "--pages") {
       const value = next();
       args.pages = value === "all" ? "all" : value.split(",").map((v) => v.trim());
+    } else if (arg === "--path") {
+      paths.push(...next().split(",").map((value) => value.trim()).filter(Boolean));
+    } else if (arg.startsWith("--path=")) {
+      paths.push(
+        ...arg
+          .slice("--path=".length)
+          .split(",")
+          .map((value) => value.trim())
+          .filter(Boolean),
+      );
     } else if (arg === "--viewports") {
       args.viewports = next().split(",").map((value) => Number(value.trim()));
     } else if (arg === "--out") {
       const value = next();
       args.out = path.isAbsolute(value) ? value : path.join(ROOT, value);
+    } else if (arg.startsWith("--out=")) {
+      const value = arg.slice("--out=".length);
+      args.out = path.isAbsolute(value) ? value : path.join(ROOT, value);
     } else if (arg === "--help" || arg === "-h") {
       console.log(
-        "用法：npm run check:tutorial-responsive -- [--tutorial tuxing] [--pages all|id,id] [--viewports 390,768,1440] [--out path] [--base url]",
+        "用法：npm run check:tutorial-responsive -- [--tutorial tuxing] [--pages all|id,id] [--path /tutorials/shenlun-hub] [--viewports 390,768,1440] [--out path] [--base url]",
       );
       process.exit(0);
     } else {
       throw new Error(`未知参数：${arg}`);
     }
   }
+  if (paths.length > 0) args.paths = paths;
   for (const width of args.viewports) {
     if (!VIEWPORTS[width]) {
       throw new Error(`不支持的宽度：${width}（可选 390/768/1024/1440）`);
@@ -120,8 +141,16 @@ function outlinePageIds(tutorial: string): string[] {
   const walk = (nodes: Array<{ id?: string; pageId?: string; children?: unknown[] }>): void => {
     for (const node of nodes) {
       const id = node.pageId ?? node.id;
-      // 兼容 `c1-p0` / `tuxing-c1-p3` 与申论方法论的 `slm-01` 两类页 id。
-      if (id && /^(?:(?:[a-z]+-)?c\d+-p\d+|slm-\d{2})$/u.test(id)) ids.push(id);
+      // 兼容 `c1-p0` / `tuxing-c1-p3`、申论方法论的 `slm-01`，
+      // 以及 M19 真题卷辅助页 `m2-p1` / `r2-p1`。
+      if (
+        id &&
+        /^(?:(?:[a-z]+-)?c\d+-p\d+|c\d+-p\d+|m2-p\d+|r2-p\d+|slm-\d{2})$/u.test(
+          id,
+        )
+      ) {
+        ids.push(id);
+      }
       if (Array.isArray(node.children)) {
         walk(node.children as Array<{ id?: string; pageId?: string; children?: unknown[] }>);
       }
@@ -289,7 +318,9 @@ async function loadAndSettle(cdp: Cdp, url: string): Promise<void> {
 
 async function main(): Promise<void> {
   const args = parseArgs(process.argv.slice(2));
-  const pages = args.pages === "all" ? outlinePageIds(args.tutorial) : args.pages;
+  const pages =
+    args.paths ??
+    (args.pages === "all" ? outlinePageIds(args.tutorial) : args.pages);
   if (pages.length === 0) throw new Error("没有可检查的页面");
 
   const userDataDir = path.join(os.tmpdir(), `kg-responsive-${process.pid}`);
@@ -330,7 +361,9 @@ async function main(): Promise<void> {
         mobile: viewport.width < 600,
       });
       for (const page of pages) {
-        const url = `${args.base}/tutorials/${args.tutorial}/${page}`;
+        const url = args.paths
+          ? `${args.base}${page.startsWith("/") ? page : `/${page}`}`
+          : `${args.base}/tutorials/${args.tutorial}/${page}`;
         await loadAndSettle(cdp, url);
         const measured = await evaluate<{
           innerWidth: number;
@@ -342,9 +375,10 @@ async function main(): Promise<void> {
           hasArticle: boolean;
           errorText: string | null;
         }>(cdp, MEASURE);
+        const requiresArticle = args.paths === null;
         const pass =
           measured.errorText === null &&
-          measured.hasArticle &&
+          (!requiresArticle || measured.hasArticle) &&
           measured.brokenImages === 0 &&
           measured.offenders.length === 0 &&
           measured.scrollWidth <= measured.innerWidth;
@@ -372,7 +406,7 @@ async function main(): Promise<void> {
       {
         generatedAt: new Date().toISOString(),
         base: args.base,
-        tutorial: args.tutorial,
+        tutorial: args.paths ? "custom" : args.tutorial,
         viewports: args.viewports,
         pages: pages.length,
         total: rows.length,

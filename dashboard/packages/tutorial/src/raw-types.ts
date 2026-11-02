@@ -523,6 +523,98 @@ export interface RawShenlunReviewBlock extends RawBlockBase {
   questions: RawShenlunReviewQuestion[];
 }
 
+/**
+ * 方法导入页（M19.2）
+ *
+ * 题型 → 方法论页的只读引用。正文块由构建器从 shenlun-fangfa/course.ts
+ * 抽取后作为同页内容块投影，不在本块里手写第二份内容。
+ */
+export interface RawShenlunMethodBridgeBlock extends RawBlockBase {
+  type: "shenlun-method-bridge";
+  title: string;
+  paperId: string;
+  questionId: string;
+  questionType: string;
+  /** 对应方法论页 id，如 "slm-06" */
+  methodPageId: string;
+  methodPageTitle: string;
+  /** 从方法论页抽取的块 id 列表（只读引用） */
+  sourceBlockIds: string[];
+  /** 去作答页的链接文案 */
+  ctaLabel: string;
+  /** 本题作答页 id，如 "c2-p1" */
+  practicePageId: string;
+}
+
+/** 复盘指引页（M19.2）：回方法论 + 错因复盘入口；本卡不实现勾选表单 */
+export interface RawShenlunReviewGuideBlock extends RawBlockBase {
+  type: "shenlun-review-guide";
+  title: string;
+  paperId: string;
+  questionId: string;
+  questionTitle: string;
+  /** 本题作答页 id */
+  practicePageId: string;
+  /** 相关方法论页 id（本题方法页 + 错题库页） */
+  relatedMethodPageIds: string[];
+  /** pageId → 方法论页标题，构建时从 course.ts 读取 */
+  relatedMethodTitles: Record<string, string>;
+  /** 错因勾选入口文案 */
+  errorChecklistCta: string;
+  /** 错题库页 id，固定 slm-16 */
+  errorNotebookPageId: string;
+}
+
+/**
+ * 错题勾选表单（M19.5 / slm-16）
+ *
+ * 分类与题目元数据来自 shenlun-fangfa/checklists.ts；本块只负责投影，
+ * 勾选状态在 kg:shenlun-hub:v1:errors，不写回内容包。
+ * H2 只允许出现在 retiredCodes，不可作为 items 独立计数。
+ */
+export interface RawShenlunErrorChecklistBlock extends RawBlockBase {
+  type: "shenlun-error-checklist";
+  title: string;
+  paperId: string;
+  questions: Array<{
+    questionId: string;
+    ordinal: number;
+    label: string;
+  }>;
+  categories: Array<{
+    code: string;
+    title: string;
+    items: Array<{
+      code: string;
+      label: string;
+    }>;
+  }>;
+  retiredCodes: Array<{
+    code: string;
+    mergedInto: string;
+    reason: string;
+  }>;
+}
+
+/** 4 周计划勾选表单（M19.5 / slm-17） */
+export interface RawShenlunPlanChecklistBlock extends RawBlockBase {
+  type: "shenlun-plan-checklist";
+  title: string;
+  weeks: Array<{
+    week: 1 | 2 | 3 | 4;
+    title: string;
+    note: string;
+    items: Array<{
+      itemId: string;
+      label: string;
+      /** 本教程内目标页；必须存在于当前 outline */
+      targetPageId?: string;
+      /** 跨教程文字链接；不使用 cta-panel.targetPageId */
+      href?: string;
+    }>;
+  }>;
+}
+
 /** 未知块：保留原始字段，渲染器用 <details> 兜底 */
 export interface RawUnknownBlock extends RawBlockBase {
   [key: string]: unknown;
@@ -530,7 +622,7 @@ export interface RawUnknownBlock extends RawBlockBase {
 
 export type RawBlock = RawKnownBlock | RawUnknownBlock;
 
-/** 21 种已知块（不含未知兜底）；申论三种块在 M18.1 加入 */
+/** 25 种已知块（不含未知兜底）；申论块在 M18.1 / M19.2 / M19.5 加入 */
 export type RawKnownBlock =
   | RawProseBlock
   | RawSectionHeadingBlock
@@ -552,7 +644,11 @@ export type RawKnownBlock =
   | RawArgumentSortBlock
   | RawShenlunMaterialBlock
   | RawShenlunPracticeBlock
-  | RawShenlunReviewBlock;
+  | RawShenlunReviewBlock
+  | RawShenlunMethodBridgeBlock
+  | RawShenlunReviewGuideBlock
+  | RawShenlunErrorChecklistBlock
+  | RawShenlunPlanChecklistBlock;
 
 /**
  * 类型守卫：未知块的 type 是 string，会把普通 `block.type === "x"` 的收窄打断，

@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { BookOpen, ChevronRight, ClipboardList, Clock3 } from "lucide-react";
 import { EmptyState } from "@/components/states";
+import { ShenlunHubCard } from "@/components/shenlun-hub/hub-card";
 import { ExportProgressButton } from "@/components/tutorial/export-progress-button";
 import { useTutorialLearning } from "@/components/tutorial/use-tutorial-learning";
 import {
@@ -414,12 +415,27 @@ export function TutorialHome({
   catalog: TutorialLearningCatalog;
   reviewHref?: string | null;
 }) {
-  const { ready, statsByKey, continueTarget, review } =
+  const { ready, statsByKey, progressByKey, continueTarget, review } =
     useTutorialLearning(catalog);
   const shenlunSnapshot = useShenlunProgressSnapshot();
   const availableCount = catalog.tutorials.filter(
     (tutorial) => tutorial.available,
   ).length;
+  const shenlunTutorial =
+    catalog.tutorials.find((tutorial) => tutorial.tutorialKey === "shenlun") ??
+    null;
+  const methodTutorial =
+    catalog.tutorials.find(
+      (tutorial) => tutorial.tutorialKey === "shenlun-fangfa",
+    ) ?? null;
+  const mergeShenlun = shenlunTutorial !== null && methodTutorial !== null;
+  const visibleTutorials = mergeShenlun
+    ? catalog.tutorials.filter(
+        (tutorial) =>
+          tutorial.tutorialKey !== "shenlun" &&
+          tutorial.tutorialKey !== "shenlun-fangfa",
+      )
+    : catalog.tutorials;
 
   return (
     <div className="space-y-5">
@@ -489,7 +505,18 @@ export function TutorialHome({
       )}
 
       <div className="grid gap-4 lg:grid-cols-2">
-        {catalog.tutorials.map((tutorial) => (
+        {mergeShenlun && shenlunTutorial && methodTutorial ? (
+          <ShenlunHubCard
+            shenlunTutorial={shenlunTutorial}
+            methodTutorial={methodTutorial}
+            shenlunTutorialStats={statsByKey["shenlun"] ?? null}
+            methodTutorialStats={statsByKey["shenlun-fangfa"] ?? null}
+            shenlunProgress={progressByKey["shenlun"] ?? null}
+            snapshot={shenlunSnapshot}
+            ready={ready}
+          />
+        ) : null}
+        {visibleTutorials.map((tutorial) => (
           <TutorialCard
             key={tutorial.tutorialKey}
             tutorial={tutorial}

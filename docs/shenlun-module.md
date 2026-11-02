@@ -1,12 +1,20 @@
-# 申论学习模块（M18）
+# 申论学习模块（M18 / M19）
 
-> 日期：2026-11-02 ｜ 范围：M18.0–M18.4 ｜ 状态：单卷训练闭环完成，M19+ 留待后续
-> 路由：`/tutorials/shenlun`、`/tutorials/shenlun/[pageId]`
+> 日期：2026-11-02 ｜ 范围：M18.0–M18.4、M19.1–M19.8 ｜ 状态：单卷训练闭环 + 学习中心完成
+> 路由：`/tutorials/shenlun`、`/tutorials/shenlun/[pageId]`、`/tutorials/shenlun-hub`
 > 内容：本机 `dashboard/content/shenlun/`（gitignored，不提交、不分发）
 
 ## 1. 一句话
 
 一套真实的 2025 江苏省考申论 A 卷，完成**材料阅读 → 独立初稿 → 多参考答案与材料证据对照 → 人工逐项复盘 → 针对薄弱点改写 / 空白闭卷重做 → 相邻稿比较**的闭环；作答只存本机浏览器，不接 AI、不计算正确率、不写数据库。
+
+M19 把真题卷从 13 页重组为 **21 页**，并新增 `/tutorials/shenlun-hub` 聚合页与首页合并卡。M19.2 的三段结构为：
+
+- **方法导入页 `m2-pN`**：从方法论教程只读投影 2–3 个块，先看方法再作答；
+- **作答页 `c2-pN`**：保留原题干、要求、参考答案、rubric 与 `questionHash`；
+- **复盘指引页 `r2-pN`**：回本题自评、回方法页对照、去 slm-16 记录错因。
+
+旧 13 页 id（`c0-p0` / `c1-p1..7` / `c2-p1..4` / `c3-p0`）全部继续可访问；`questionHash`、`rubricVersion` 与旧 attempt 数据不变。M19 的 hub 是聚合页，不注册为第 9 个教程；首页显示 7 张卡，底层仍是 8 个教程。
 
 M18.4 的训练口径：
 
@@ -31,7 +39,8 @@ M18.4 的训练口径：
 | 内容点 | 18 |
 | 大作文篇章维度 | 5（Q4；审题立意 / 标题开头 / 结构 / 论证 / 语言卷面） |
 | 材料证据 | 33 条 |
-| 页面 P = M+Q+2 | 13 |
+| 内容页 P = M+Q+2 | 13 |
+| 构建总页 | 21（+4 方法导入 +4 复盘指引） |
 | 缺口 | 0 |
 
 - Q4 使用 `reviewMode: "essay"`；内容点保留为参考立意线索，篇章维度单独人工判断，
@@ -49,15 +58,26 @@ M18.4 的训练口径：
 `packages/tutorial/src/shenlun-build.ts` 做 unknown 校验、ID/引用/证据校验、
 `questionHash` 与页面投影；`scripts/build-shenlun.ts` 只负责 IO。
 
-三种 RawBlock：
+三种内容 RawBlock + 两种辅助页块：
 
 | 块 | 页面 | 内容 |
 |---|---|---|
 | `shenlun-material` | `c1-p1` … `c1-p7` | 一份材料全文 + 稳定 `paragraphId` 锚点 |
 | `shenlun-practice` | `c2-p1` … `c2-p4` | 题干、要求、关联材料快照、全卷 `materialIndex`、参考答案、rubric、`questionHash` |
 | `shenlun-review` | `c3-p0` | 全卷只读元数据（题目、rubricVersion、评分点、答案数） |
+| `shenlun-method-bridge` | `m2-p1` … `m2-p4` | 题型、对应方法论页、3 个只读源块、作答页入口 |
+| `shenlun-review-guide` | `r2-p1` … `r2-p4` | 回本题、回对应方法页、去 slm-16 记录错因 |
 
-`c0-p0` 是试卷导览。总页数固定 `P = M + Q + 2`，不为了好验收改题数。
+`c0-p0` 是试卷导览。内容页固定 `P = M + Q + 2 = 13`；构建总页再加每题 2 个辅助页，共 **21 页**：
+
+```text
+c0-p0
+→ c1-p1 … c1-p7
+→ [m2-p1 → c2-p1 → r2-p1] ×4
+→ c3-p0
+```
+
+`m2-p*` / `r2-p*` 不计题、不改变作答/复盘分母；只有 `c2-pN` 进入 `buildShenlunStats` 的题目统计。
 
 **跨材料证据**：Q4 的 `materialIds` 是资料 7，但评分点 4 的证据取自资料 6。
 `materialIndex` 是不带正文的「materialId → 材料页」索引，证据链接按它跳到
@@ -87,6 +107,9 @@ M18.4 的训练口径：
 ## 5. 本机存储
 
 key：`kg:shenlun:v1`（与旧教程 `kg:tutorial:v1:*` 完全隔离）。
+
+M19 新增的错题勾选与计划 key 不在本文件：`kg:shenlun-hub:v1:errors` / `kg:shenlun-hub:v1:plan`，
+详见 `docs/shenlun-hub.md`；两边不互相覆盖。
 
 ```ts
 interface ShenlunProgressV1 {
@@ -184,29 +207,31 @@ interface ShenlunProgressV1 {
 cd "/Users/faust/Documents/考公必胜！/dashboard"
 
 npm run tutorial:build:shenlun
-npm run tutorial:verify -- --tutorial all   # 7 教程各 17/17
-npm run verify -- --only=SLN                # 12/12，无 skip
-npm run verify                              # 257/257
-npm test                                    # 351/351（含方格 132）
+npm run tutorial:verify -- --tutorial all   # 8 个底层教程各 17/17
+npm run verify -- --only=SLN                # 18/18，无 skip
+npm run verify                              # 291/291
+npm test                                    # 414/414（含方格 132）
 npm run typecheck
 npm run build
 
-npm run e2e:shenlun -- --base=http://127.0.0.1:3108 --out=docs/evidence/m18/e2e.json
+npm run e2e:shenlun -- --base=http://127.0.0.1:3110 --out=docs/evidence/m19/e2e.json
 npm run check:tutorial-responsive -- --tutorial shenlun --pages all \
-  --viewports 390,768,1440 --out docs/evidence/m18/responsive.json
-npm run a11y -- --base=http://127.0.0.1:3108 --out=docs/evidence/m18/a11y.json
+  --viewports 390,768,1440 --out docs/evidence/m19/responsive-shenlun.json
+npm run a11y -- --base=http://127.0.0.1:3110 --out=docs/evidence/m19/a11y.json
 ```
 
-当前实测（2026-11-02，M18.4 后）：
- 
-- `SLN 12/12`（SLN-01～12，无 skip）
-- 7 教程各 17/17；全量 `verify 257/257`
-- `npm test 351/351`；typecheck / build 通过
+当前实测（2026-11-02，M19.7 / M19.8 后）：
+
+- `SLN 18/18`（SLN-01～12 旧断言 + SLN-13～18 新页结构；无 skip）
+- 8 个底层教程各 17/17；全量 `verify 291/291`（SLH 5 + SLM 23 + SLN 18）
+- `npm test 414/414`；typecheck / build 通过
 - E2E **162/162 断言 / 22/22 步**（含搜索防泄露、改写模式、闭卷计时、Q4 五个篇章维度、旧版本隔离）
-- 响应式 **13 页 × 3 档 = 39/39**
-- 截图 **7 路由 × 3 档 = 21/21**（含 seeded 教程首页、作答页与全卷复盘）
-- a11y **82 页 / 0 对比度失败 / 0 缺 label / 0 缺 caption/scope / 0 重复 id / 0 无名控件**（minNormal 4.55）
+- 响应式 **21 页 × 3 档 = 63/63**；方法论 17 页 × 3 档 = 51/51；hub 3/3
+- 截图 **240/240**（80 路由 × 3 档，含 hub、slm-10/16/17、m2-p1、r2-p1）
+- a11y **100 页 / 0 对比度失败 / 0 缺 alt / 0 缺 caption+scope / 0 重复 id / 0 无名控件**（minNormal 4.55）
 - 运行时边界：E2E 记录 **0 外部请求 / 0 模型请求 / 0 非 GET 请求**；同源搜索 GET 为学习者主动行为
+
+SLN-13～18 分别锁 21 页页序、新页/旧页可加载、`questionHash` 重算、`m2-p*` 方法导入块与题型映射、`r2-p*` 复盘指引块。SLN-03 / SLN-10 的 21 页与命名空间调整仍是 M19.2 的授权例外，未再扩大。
 
 ## 9. 已知限制
 
@@ -217,7 +242,8 @@ npm run a11y -- --base=http://127.0.0.1:3108 --out=docs/evidence/m18/a11y.json
 - 方格是常见书写约定，不是官方答题纸；不提供 PDF/DOCX 导出或格内直接编辑。
 - 只存本机浏览器：换浏览器/清站点数据即丢失；无跨设备同步、无多 Tab 冲突解决。教程首页“导出进度 JSON”已包含申论草稿、attempt、自评与备注，文件含私人作答，需自行保管。
 - 每题最多 20 次 attempt 是存储上限，不是学习指标；达到上限保留最新 20 份。
-- 内容缺失时 `SLN-01～11` 统一 skip（不是 pass），`SLN-12` 与 Node 测试仍运行。
+- 内容缺失时 `SLN-01～11` 与 `SLN-13～18` 统一 skip（不是 pass），`SLN-12` 与 Node 测试仍运行；正式验收不允许 skip。
+- 方法导入页 `m2-p*` 的只读投影会进入申论搜索索引，与方法论教程可能出现重复结果；当前未加搜索排除，见 `docs/backlog.md`。
 
 ## 10. 故障排查
 

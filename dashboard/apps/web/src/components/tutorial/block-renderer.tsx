@@ -19,8 +19,12 @@ import { UnknownBlock } from "@/components/tutorial/blocks/unknown";
 import { MaterialHighlightBlock } from "@/components/tutorial/material-highlight";
 import { QuestionCard } from "@/components/tutorial/question-card";
 import { ShenlunMaterialBlock } from "@/components/tutorial/shenlun-material";
+import { ShenlunMethodBridgeBlock } from "@/components/tutorial/shenlun-method-bridge";
 import { ShenlunPaperReview } from "@/components/tutorial/shenlun-paper-review";
 import { ShenlunPracticeCard } from "@/components/tutorial/shenlun-practice-card";
+import { ShenlunReviewGuideBlock } from "@/components/tutorial/shenlun-review-guide";
+import { ShenlunErrorChecklistBlock } from "@/components/shenlun/shenlun-error-checklist";
+import { ShenlunPlanChecklistBlock } from "@/components/shenlun/shenlun-plan-checklist";
 import { ArgumentStructureBlock } from "@/components/tutorial/argument-structure";
 import { ArgumentSortBlock } from "@/components/tutorial/argument-sort";
 import { BlockNote } from "@/components/tutorial/block-note";
@@ -115,6 +119,23 @@ function renderBlock(
   }
   if (isBlockOfType(block, "shenlun-material")) {
     return <ShenlunMaterialBlock block={block} />;
+  }
+  if (isBlockOfType(block, "shenlun-method-bridge")) {
+    return <ShenlunMethodBridgeBlock block={block} />;
+  }
+  if (isBlockOfType(block, "shenlun-review-guide")) {
+    return <ShenlunReviewGuideBlock block={block} />;
+  }
+  if (isBlockOfType(block, "shenlun-error-checklist")) {
+    return <ShenlunErrorChecklistBlock block={block} />;
+  }
+  if (isBlockOfType(block, "shenlun-plan-checklist")) {
+    return (
+      <ShenlunPlanChecklistBlock
+        block={block}
+        basePath={`/tutorials/${tutorialKey}`}
+      />
+    );
   }
   if (isBlockOfType(block, "shenlun-practice")) {
     return <ShenlunPracticeCard block={block} tutorialKey={tutorialKey} />;

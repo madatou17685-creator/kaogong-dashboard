@@ -121,20 +121,23 @@ test("合法 paper 解析通过并给出 M/Q/R/points/pages", () => {
     reviewedReferences: 2,
     rubricPoints: 1,
     pages: 4,
+    totalPages: 6,
     referenceGroups: 1,
   });
 });
 
-test("页面投影：M+Q+2 页，材料快照与源材料一致", () => {
+test("页面投影：21 页结构（此处 1 题 fixture 为 6 页），方法块从 course.ts 只读投影", () => {
   const paper = parseFixture();
   const pages = buildShenlunPages(paper);
-  assert.equal(pages.length, 4);
+  assert.equal(pages.length, 6);
   assert.deepEqual(
     pages.map((page) => page.id),
     [
       SHENLUN_PAGE_IDS.overview,
       SHENLUN_PAGE_IDS.material(1),
+      SHENLUN_PAGE_IDS.method(1),
       SHENLUN_PAGE_IDS.practice(1),
+      SHENLUN_PAGE_IDS.reviewGuide(1),
       SHENLUN_PAGE_IDS.review,
     ],
   );
@@ -147,7 +150,28 @@ test("页面投影：M+Q+2 页，材料快照与源材料一致", () => {
     "TEST 材料第一段，包含关键句。",
   );
 
-  const practicePage = pages[2];
+  const methodPage = pages[2];
+  const bridgeBlock = methodPage?.blocks[0];
+  assert.ok(bridgeBlock && isBlockOfType(bridgeBlock, "shenlun-method-bridge"));
+  assert.equal(bridgeBlock.methodPageId, "slm-06");
+  assert.equal(bridgeBlock.methodPageTitle, "归纳概括题");
+  assert.deepEqual(bridgeBlock.sourceBlockIds, [
+    "slm-06-prose",
+    "slm-06-rules",
+    "slm-06-flow",
+  ]);
+  assert.equal(bridgeBlock.practicePageId, SHENLUN_PAGE_IDS.practice(1));
+  const projectedBlocks = methodPage?.blocks.slice(1) ?? [];
+  assert.deepEqual(
+    projectedBlocks.map((block) => block.id),
+    bridgeBlock.sourceBlockIds,
+  );
+  assert.equal(
+    projectedBlocks.some((block) => block.type === "example-reveal"),
+    false,
+  );
+
+  const practicePage = pages[3];
   const practiceBlock = practicePage?.blocks[0];
   assert.ok(practiceBlock && isBlockOfType(practiceBlock, "shenlun-practice"));
   assert.equal(practiceBlock.questionHash.length, 64);
@@ -155,15 +179,43 @@ test("页面投影：M+Q+2 页，材料快照与源材料一致", () => {
   assert.equal(practiceBlock.materials[0]?.paragraphs[0]?.paragraphId, "test-m1-p1");
   assert.equal(practiceBlock.references.length, 2);
 
-  const reviewPage = pages[3];
+  const reviewGuidePage = pages[4];
+  const reviewGuideBlock = reviewGuidePage?.blocks[0];
+  assert.ok(
+    reviewGuideBlock &&
+      isBlockOfType(reviewGuideBlock, "shenlun-review-guide"),
+  );
+  assert.deepEqual(reviewGuideBlock.relatedMethodPageIds, [
+    "slm-06",
+    "slm-16",
+  ]);
+  assert.equal(reviewGuideBlock.relatedMethodTitles["slm-06"], "归纳概括题");
+  assert.equal(
+    reviewGuideBlock.relatedMethodTitles["slm-16"],
+    "错题库：记录、归因与复发提醒",
+  );
+  assert.equal(reviewGuideBlock.practicePageId, SHENLUN_PAGE_IDS.practice(1));
+
+  const reviewPage = pages[5];
   const reviewBlock = reviewPage?.blocks[0];
   assert.ok(reviewBlock && isBlockOfType(reviewBlock, "shenlun-review"));
   assert.deepEqual(reviewBlock.referenceGroups, ["test-group"]);
   assert.equal(reviewBlock.questions[0]?.referenceCount, 2);
 
   const outline = buildShenlunOutline(paper);
-  assert.equal(outline.pages.length, 4);
+  assert.equal(outline.pages.length, 6);
   assert.equal(outline.defaultPageId, SHENLUN_PAGE_IDS.overview);
+  const practiceChapter = outline.toc.find(
+    (node) => node.title === "逐题训练",
+  );
+  assert.deepEqual(
+    practiceChapter?.children?.map((child) => child.pageId),
+    [
+      SHENLUN_PAGE_IDS.method(1),
+      SHENLUN_PAGE_IDS.practice(1),
+      SHENLUN_PAGE_IDS.reviewGuide(1),
+    ],
+  );
 });
 
 test("大作文篇章维度进入练习页与复盘投影，引用仍须可解析", () => {
@@ -192,10 +244,10 @@ test("大作文篇章维度进入练习页与复盘投影，引用仍须可解�
   assert.equal(parsed.questions[0]?.rubric.essayCriteria.length, 1);
 
   const pages = buildShenlunPages(parsed);
-  const practice = pages[2]?.blocks[0];
+  const practice = pages[3]?.blocks[0];
   assert.ok(practice && isBlockOfType(practice, "shenlun-practice"));
   assert.equal(practice.rubric.essayCriteria[0]?.criterionId, "test-e1");
-  const review = pages[3]?.blocks[0];
+  const review = pages[5]?.blocks[0];
   assert.ok(review && isBlockOfType(review, "shenlun-review"));
   assert.equal(review.questions[0]?.reviewMode, "essay");
   assert.deepEqual(

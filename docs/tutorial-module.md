@@ -1017,8 +1017,11 @@ npm run a11y -- --base=http://127.0.0.1:3108 --out=docs/evidence/m18/a11y.json
 公文五把钥匙）；❌ 只进「常见误区」并明确不作为规则（3W 十六字方针、按领域归类、
 字数 85%–95%、第一句必须总括句）。
 
-13 道自测统一 `source=本教程自测`、`isRealQuestion=false`、
+16 道自测统一 `source=本教程自测`、`isRealQuestion=false`、
 `wrongNotebookEligible=false`；每题 4 选项、答案唯一，不冒充真题。
+M19.3 / M19.4 用 Q1–Q4 的题干、参考答案、评分点与 `m1-p4` / `m5-p4` 原文做示范；
+`slm-10` 补 Q1 两版同源参考答案对照与 3 道「我该学哪版」自测，
+`slm-15` 补 Q4 的 5 个篇章维度映射表。
 M18.5d 另修正 4 处口径：客观题只作目标导向补充、6 种开头的第 6 种标注 5.5
 补充模板、双主题开头改为结构骨架、范文论证段改标「问题对策型」。
 
@@ -1027,12 +1030,13 @@ M18.5d 另修正 4 处口径：客观题只作目标导向补充、6 种开头�
 ### 24.3 数据基线（manifest 为准）
 
 ```text
-pages 17 / blocks 111 / questions 13 / tables 22
-sectionNav 79 / cta-panel 2 / unknownBlocks 0 / missingAssets 0
+pages 17 / blocks 156 / questions 16 / tables 35
+sectionNav 97 / cta-panel 2 / unknownBlocks 0 / missingAssets 0
 ```
 
 - 4 章：通用方法 5 页、小题方法 5 页、大作文 5 页、训练闭环 2 页。
-- 13 道自测分布在 13 页，每页 1 道；`slm-01` / `slm-04` / `slm-13` / `slm-17`
+- 16 道自测分布在 14 页：`slm-10` 有 4 道（自测 8 / 8A / 8B / 8C），
+  其余有自测的页各 1 道；`slm-01` / `slm-04` / `slm-13` / `slm-17`
   无自测，以 prose / 表格 / 流程为主。
 - `slm-01` CTA → `slm-02` / `slm-06` / `slm-11`；`slm-17` CTA → `slm-01` / `slm-16`。
 
@@ -1043,7 +1047,7 @@ sectionNav 79 / cta-panel 2 / unknownBlocks 0 / missingAssets 0
 - `SLM-01～17`：通用内容检查（outline / manifest / 页加载 / 计数 / id / answer /
   表格 / 公式 / 资源 / sectionNav / CTA / marker / unknown / missing）；
 - `SLM-18`：只校验结构——4 章、17 页、默认页 `slm-01`、末页 `slm-17`、
-  13 道 `example-reveal`，不校验正文措辞。
+  16 道 `example-reveal`，不校验正文措辞。
 - 内容未构建时 SLM 17 条统一 skip，不是 pass；正式验收不允许 skip。
 
 `npm run verify -- --only=SLM` 当前 **18/18**。
@@ -1051,7 +1055,7 @@ sectionNav 79 / cta-panel 2 / unknownBlocks 0 / missingAssets 0
 ### 24.5 验收与证据
 
 ```bash
-npm run tutorial:build:shenlun-fangfa        # 17 页 / 4 章 / 111 块 / 13 题
+npm run tutorial:build:shenlun-fangfa        # 17 页 / 4 章 / 156 块 / 16 题
 npm run tutorial:verify -- --tutorial all     # 8 教程各 17/17
 npm run verify -- --only=SLM                  # 18/18
 npm test                                      # 362/362
@@ -1074,3 +1078,86 @@ npm run a11y -- --base=http://127.0.0.1:3108 \
 - 不做 AI 批改、建议分、多试卷、遗忘调度。
 - 与《申论 · 2025 江苏 A 卷》的联动仅为文案引导，不是自动跳题或自动评分。
 - ⚠️ 条目只能作参考，不得在批改或页面文案里升级成硬规则。
+
+---
+
+## 25. 申论学习中心（M19.1–M19.8）
+
+### 25.1 首页与路由
+
+- 首页 `/tutorials` 把 `shenlun` 与 `shenlun-fangfa` 合并成一张大卡「申论 · 方法 + 真题」；
+  其余 6 张非申论卡不变，因此首页显示 **7 张卡**。
+- 底层 `TUTORIAL_REGISTRY` 仍是 **8 个教程**；hub 不注册、不伪造 `moduleName`，
+  `tutorial:verify -- --tutorial all` 继续校验 8 个教程。
+- 新路由 `/tutorials/shenlun-hub` 是聚合页：总览、下一步、方法论 17 节、真题 21 页、
+  4 周计划、错题本。
+- 两个原教程路由 `/tutorials/shenlun` 与 `/tutorials/shenlun-fangfa` 继续可访问。
+
+### 25.2 真题卷 21 页
+
+`/tutorials/shenlun` 页序：
+
+```text
+c0-p0
+→ c1-p1 … c1-p7
+→ [m2-p1 → c2-p1 → r2-p1] ×4
+→ c3-p0
+```
+
+- `m2-pN`：方法导入，按题型映射 slm-06/07/08/09/11，只读投影 3 个非互动块；
+- `c2-pN`：原作答页，`questionHash` / `rubricVersion` 不变；
+- `r2-pN`：复盘指引，回本题、回对应方法页、去 slm-16 记录错因；
+- 旧 13 页 id 全部保留；`m2/r2` 不计题，作答/复盘分母固定 4。
+
+### 25.3 本机存储
+
+| 用途 | key | schema |
+|---|---|---|
+| 真题作答/复盘 | `kg:shenlun:v1` | v1（M18 不动） |
+| 方法论阅读 | `kg:tutorial:v1:shenlun-fangfa` | v2（M18.5 不动） |
+| 错题勾选 | `kg:shenlun-hub:v1:errors` | v1 |
+| 4 周计划 | `kg:shenlun-hub:v1:plan` | v1 |
+
+错题勾选 1 次初现 / 2 次复发 / ≥3 次顽固；改归因备注不累加，只有「再次出现 +1」才累加；
+H2 已并入 C4，只在 `retiredCodes` 展示。计划 4 周 20 项，跨教程项用 `href`。
+详见 `docs/shenlun-hub.md`。
+
+### 25.4 断言与验收
+
+| 组 | 条数 | 说明 |
+|---|---:|---|
+| SLH | 5 | hub 路由/合并卡/两个存储/下一步动作；始终运行 |
+| SLM+ | +5（23） | slm-10 双视角、slm-15 五维、slm-16/17 勾选块、差好对照 ≥4 |
+| SLN+ | +6（18） | 21 页页序、新旧页可加载、questionHash、m2/r2 块类型 |
+
+```bash
+npm run tutorial:build:shenlun-fangfa   # 17 页 / 157 块 / 16 自测
+npm run tutorial:build:shenlun          # 21 页 / 36 块
+npm run tutorial:verify -- --tutorial all
+npm run verify -- --only=SLH            # 5/5
+npm run verify -- --only=SLM            # 23/23
+npm run verify -- --only=SLN            # 18/18
+npm run verify                          # 291/291
+npm test                                # 414/414
+npm run typecheck && npm run build
+```
+
+### 25.5 响应式、a11y 与截图
+
+- 响应式：真题 21 页 × 390/768/1440 = **63/63**；方法论 17 页 × 3 = **51/51**；
+  hub 3/3。`check-tutorial-responsive.ts` 的页 id 正则已覆盖 `m2-p*` / `r2-p*`，
+  并新增 `--path` 绝对路由模式跑 hub。
+- a11y：50 路由 × 2 主题 = **100 页**，0 对比度失败 / 0 缺 alt /
+  0 缺 caption+scope / 0 重复 id / 0 无名控件（minNormal 4.55）。
+- 截图：默认输出 `docs/evidence/m19/screenshots/`；全路由 **240/240**
+  （80 路由 × 3 档），至少包含 hub、slm-10、slm-16、slm-17、m2-p1、r2-p1。
+- E2E：`e2e:shenlun` **162/162 断言 / 22/22 步**，未回归。
+
+### 25.6 已知限制
+
+- 只存本机浏览器；无跨设备同步、无多 Tab 冲突解决、无导入恢复。
+- 不计算申论正确率、预测分、AI 分；错题勾选不进入行测错题本。
+- 方法导入页的只读投影会进入申论搜索索引，可能与方法论教程重复；
+  当前未加搜索排除，见 `docs/backlog.md`。
+- 计划跨教程项只做文字链接，不写 `cta-panel.targetPageId`。
+- 大作文五维映射是人工自检框架，不是阅卷分值表。

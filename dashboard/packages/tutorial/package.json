@@ -8,6 +8,7 @@
     "./asset-url": "./src/asset-url.ts",
     "./argument-blocks": "./src/argument-blocks.ts",
     "./shenlun-layout": "./src/shenlun-layout/index.ts",
-    "./shenlun-fangfa": "./src/shenlun-fangfa/build.ts"
+    "./shenlun-fangfa": "./src/shenlun-fangfa/build.ts",
+    "./shenlun-fangfa/checklists": "./src/shenlun-fangfa/checklists.ts"
   }
 }

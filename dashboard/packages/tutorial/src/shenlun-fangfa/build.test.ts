@@ -10,6 +10,12 @@ import {
   buildShenlunFangfaContent,
   validateShenlunFangfaContent,
 } from "./build.ts";
+import {
+  SHENLUN_ERROR_CATEGORIES,
+  SHENLUN_ERROR_QUESTIONS,
+  SHENLUN_PLAN_TOTAL_ITEMS,
+  SHENLUN_PLAN_WEEKS,
+} from "./checklists.ts";
 
 const CONTENT = buildShenlunFangfaContent();
 
@@ -99,11 +105,11 @@ test("块 id：每页内部唯一", () => {
   }
 });
 
-test("自测：13 道、4 选项、答案唯一且在 options 内", () => {
+test("自测：16 道、4 选项、答案唯一且在 options 内", () => {
   const questions = CONTENT.pages.flatMap((page) =>
     page.blocks.filter((block) => block.type === "example-reveal"),
   );
-  assert.equal(questions.length, 13);
+  assert.equal(questions.length, 16);
   for (const question of questions) {
     assert.ok(isBlockOfType(question, "example-reveal"));
     assert.equal(question.source, "本教程自测");
@@ -130,6 +136,9 @@ test("自测：13 道、4 选项、答案唯一且在 options 内", () => {
       "slm-08-q1",
       "slm-09-q1",
       "slm-10-q1",
+      "slm-10-q2",
+      "slm-10-q3",
+      "slm-10-q4",
       "slm-11-q1",
       "slm-12-q1",
       "slm-14-q1",
@@ -203,6 +212,8 @@ test("块类型与 prose：未知块 0，无空 prose", () => {
           "accordion",
           "cta-panel",
           "example-reveal",
+          "shenlun-error-checklist",
+          "shenlun-plan-checklist",
         ].includes(block.type),
         `${block.id} 未知类型 ${block.type}`,
       );
@@ -216,6 +227,196 @@ test("块类型与 prose：未知块 0，无空 prose", () => {
       }
     }
   }
+});
+
+test("M19.3：真实题干、材料与参考答案可追溯", () => {
+  const pageText = (pageId: string): string => {
+    const page = CONTENT.pages.find((entry) => entry.id === pageId);
+    assert.ok(page, `缺少 ${pageId}`);
+    return JSON.stringify(page);
+  };
+
+  assert.match(pageText("slm-03"), /给定资料1-4/u);
+  assert.match(pageText("slm-03"), /20分/u);
+  assert.match(pageText("slm-04"), /《大梦·红楼》/u);
+  assert.match(pageText("slm-04"), /更令人惊叹的是/u);
+  assert.match(pageText("slm-06"), /Q1 参考答案（粉笔·小马哥版，同源组 1）/u);
+  assert.match(pageText("slm-07"), /Q2 参考答案（粉笔题库版，同源组 1）/u);
+  assert.match(pageText("slm-08"), /Q3 是公文，不是对策题/u);
+  assert.match(pageText("slm-09"), /扬州市第三届大运河青年文创产业合作大会胜利召开/u);
+});
+
+test("M19.4：双视角同源对照与 Q4 五维映射", () => {
+  const page10 = CONTENT.pages.find((page) => page.id === "slm-10");
+  assert.ok(page10, "缺少 slm-10");
+  const compare = page10.blocks.find((block) => block.id === "slm-10-q1-compare");
+  assert.ok(compare && isBlockOfType(compare, "compare"));
+  assert.equal(compare.leftTitle, "按小马哥结构整理（q1-r2）");
+  assert.equal(compare.rightTitle, "按白鹭结构整理（q1-r3）");
+  const compareText = JSON.stringify(compare);
+  assert.match(compareText, /南京在江宁织造博物馆/u);
+  assert.match(compareText, /活化文化资源/u);
+
+  const boundary = page10.blocks.find((block) => block.id === "slm-10-boundary");
+  assert.ok(boundary);
+  const boundaryText = JSON.stringify(boundary);
+  assert.match(boundaryText, /referenceGroup=fenbi/u);
+  assert.match(boundaryText, /independence=same-source/u);
+  assert.match(boundaryText, /不是两位老师原答案/u);
+  assert.match(boundaryText, /不构成独立机构共识/u);
+
+  const page15 = CONTENT.pages.find((page) => page.id === "slm-15");
+  assert.ok(page15, "缺少 slm-15");
+  const map = page15.blocks.find((block) => block.id === "slm-15-q4-map");
+  assert.ok(map && isBlockOfType(map, "table"));
+  const mapText = JSON.stringify(map);
+  for (const label of [
+    "审题与立意",
+    "标题与开头",
+    "结构与分论点",
+    "材料使用与论证",
+    "语言与卷面",
+  ]) {
+    assert.match(mapText, new RegExp(label, "u"));
+  }
+
+  const callout = page15.blocks.find(
+    (block) => block.id === "slm-15-q4-callout",
+  );
+  assert.ok(callout);
+  const calloutText = JSON.stringify(callout);
+  assert.match(calloutText, /不是阅卷分值表/u);
+  assert.match(calloutText, /补充段可选/u);
+});
+
+test("M19.5：slm-16 错题勾选块与 H2 退休说明", () => {
+  const page = CONTENT.pages.find((entry) => entry.id === "slm-16");
+  assert.ok(page, "缺少 slm-16");
+  const block = page.blocks.find(
+    (entry) => entry.id === "slm-16-checklist",
+  );
+  assert.ok(block && isBlockOfType(block, "shenlun-error-checklist"));
+  assert.equal(block.paperId, "jiangsu-a-2025");
+  assert.deepEqual(
+    block.questions.map((question) => question.questionId),
+    SHENLUN_ERROR_QUESTIONS.map((question) => question.questionId),
+  );
+  assert.equal(block.categories.length, SHENLUN_ERROR_CATEGORIES.length);
+  const codes = block.categories.flatMap((category) =>
+    category.items.map((item) => item.code),
+  );
+  assert.equal(codes.length, 29);
+  assert.equal(new Set(codes).size, codes.length);
+  assert.equal(codes.includes("H2"), false);
+  assert.deepEqual(
+    block.retiredCodes.map((entry) => `${entry.code}->${entry.mergedInto}`),
+    ["H2->C4"],
+  );
+  assert.match(JSON.stringify(block), /层次不分明/u);
+});
+
+test("M19.5：slm-17 计划 20 项、目标页真实、跨教程用 href", () => {
+  const page = CONTENT.pages.find((entry) => entry.id === "slm-17");
+  assert.ok(page, "缺少 slm-17");
+  const block = page.blocks.find((entry) => entry.id === "slm-17-plan");
+  assert.ok(block && isBlockOfType(block, "shenlun-plan-checklist"));
+  assert.equal(
+    block.weeks.reduce((sum, week) => sum + week.items.length, 0),
+    SHENLUN_PLAN_TOTAL_ITEMS,
+  );
+  assert.equal(SHENLUN_PLAN_TOTAL_ITEMS, 20);
+  assert.deepEqual(
+    block.weeks.map((week) => week.items.length),
+    [5, 4, 5, 6],
+  );
+
+  const pageIds = new Set(CONTENT.pages.map((entry) => entry.id));
+  const itemIds = new Set<string>();
+  for (const week of block.weeks) {
+    for (const item of week.items) {
+      assert.equal(itemIds.has(item.itemId), false, `${item.itemId} 重复`);
+      itemIds.add(item.itemId);
+      if (item.targetPageId) {
+        assert.ok(pageIds.has(item.targetPageId), `${item.itemId} 目标不存在`);
+        assert.equal(item.href, undefined);
+      }
+      if (item.href) {
+        assert.match(item.href, /^\/tutorials\//u);
+        assert.equal(item.targetPageId, undefined);
+      }
+    }
+  }
+  assert.deepEqual(
+    block.weeks.flatMap((week) =>
+      week.items.filter((item) => item.href).map((item) => item.itemId),
+    ),
+    ["shenlun-q1", "shenlun-q2", "shenlun-q3", "shenlun-q4", "shenlun-c3-p0"],
+  );
+  assert.deepEqual(
+    SHENLUN_PLAN_WEEKS.map((week) => week.week),
+    [1, 2, 3, 4],
+  );
+});
+
+test("负例：H2 进入 items、计划目标越界、双目标与重复 itemId 都会被拒绝", () => {
+  const withH2 = structuredClone(CONTENT);
+  const errorBlock = withH2.pages
+    .find((page) => page.id === "slm-16")
+    ?.blocks.find((block) => block.id === "slm-16-checklist");
+  assert.ok(errorBlock && isBlockOfType(errorBlock, "shenlun-error-checklist"));
+  const hCategory = errorBlock.categories.find(
+    (category) => category.code === "H",
+  );
+  assert.ok(hCategory);
+  hCategory.items.push({ code: "H2", label: "分论点并列无递进" });
+  assert.ok(
+    validateShenlunFangfaContent(withH2).some((problem) =>
+      problem.includes("H2 不可作为独立错题"),
+    ),
+  );
+
+  const badTarget = structuredClone(CONTENT);
+  const planBlock = badTarget.pages
+    .find((page) => page.id === "slm-17")
+    ?.blocks.find((block) => block.id === "slm-17-plan");
+  assert.ok(planBlock && isBlockOfType(planBlock, "shenlun-plan-checklist"));
+  const firstItem = planBlock.weeks[0]?.items[0];
+  assert.ok(firstItem);
+  firstItem.targetPageId = "slm-99";
+  assert.ok(
+    validateShenlunFangfaContent(badTarget).some((problem) =>
+      problem.includes("不在 outline"),
+    ),
+  );
+
+  const bothTargets = structuredClone(CONTENT);
+  const planBlock2 = bothTargets.pages
+    .find((page) => page.id === "slm-17")
+    ?.blocks.find((block) => block.id === "slm-17-plan");
+  assert.ok(planBlock2 && isBlockOfType(planBlock2, "shenlun-plan-checklist"));
+  const item2 = planBlock2.weeks[0]?.items[0];
+  assert.ok(item2);
+  item2.href = "/tutorials/shenlun/c2-p1";
+  assert.ok(
+    validateShenlunFangfaContent(bothTargets).some((problem) =>
+      problem.includes("不能同时有 targetPageId 与 href"),
+    ),
+  );
+
+  const duplicateItem = structuredClone(CONTENT);
+  const planBlock3 = duplicateItem.pages
+    .find((page) => page.id === "slm-17")
+    ?.blocks.find((block) => block.id === "slm-17-plan");
+  assert.ok(planBlock3 && isBlockOfType(planBlock3, "shenlun-plan-checklist"));
+  const week1 = planBlock3.weeks[0];
+  const week2 = planBlock3.weeks[1];
+  assert.ok(week1 && week2 && week2.items[0] && week1.items[0]);
+  week2.items[0].itemId = week1.items[0].itemId;
+  assert.ok(
+    validateShenlunFangfaContent(duplicateItem).some((problem) =>
+      problem.includes("itemId 跨周重复"),
+    ),
+  );
 });
 
 test("负例：重复页 id、错误答案、越界 CTA、表格行宽、空 prose、真题字样", () => {

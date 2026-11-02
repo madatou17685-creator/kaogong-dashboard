@@ -148,8 +148,15 @@ const ROUTES: RouteDef[] = [
   },
   { path: "/tutorials/review", slug: "tutorials-review" },
   { path: "/tutorials/shenlun", slug: "tutorials-shenlun" },
+  {
+    path: "/tutorials/shenlun-hub",
+    slug: "tutorials-shenlun-hub",
+    seed: "shenlun",
+  },
   { path: "/tutorials/shenlun/c0-p0", slug: "tutorials-shenlun-c0-p0" },
   { path: "/tutorials/shenlun/c1-p5", slug: "tutorials-shenlun-c1-p5" },
+  { path: "/tutorials/shenlun/m2-p1", slug: "tutorials-shenlun-m2-p1" },
+  { path: "/tutorials/shenlun/r2-p1", slug: "tutorials-shenlun-r2-p1" },
   {
     path: "/tutorials/shenlun/c2-p4",
     slug: "tutorials-shenlun-c2-p4",
@@ -164,6 +171,14 @@ const ROUTES: RouteDef[] = [
   {
     path: "/tutorials/shenlun-fangfa/slm-01",
     slug: "tutorials-shenlun-fangfa-slm-01",
+  },
+  {
+    path: "/tutorials/shenlun-fangfa/slm-10",
+    slug: "tutorials-shenlun-fangfa-slm-10",
+  },
+  {
+    path: "/tutorials/shenlun-fangfa/slm-16",
+    slug: "tutorials-shenlun-fangfa-slm-16",
   },
   {
     path: "/tutorials/shenlun-fangfa/slm-17",
@@ -226,7 +241,7 @@ const ROUTES: RouteDef[] = [
   { path: "/tutorials/yanyu/yanyu-c12-p2", slug: "tutorials-yanyu-c12-p2" },
 ];
 
-const OUT_DIR = path.join(PROJECT_ROOT, "docs/evidence/m5/t53");
+const OUT_DIR = path.join(PROJECT_ROOT, "docs/evidence/m19/screenshots");
 const CHROME =
   process.env.CHROME_BIN ??
   "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome";

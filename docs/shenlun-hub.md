@@ -1,0 +1,108 @@
+# 申论学习中心（M19）
+
+> 日期：2026-11-02 ｜ 路由：`/tutorials/shenlun-hub` ｜ 状态：M19.1–M19.8 完成
+> 关联：`docs/shenlun-module.md`（真题卷 21 页）、`docs/shenlun-fangfa.md`（方法论 17 页）、`docs/tutorial-module.md` §25
+
+## 1. 定位
+
+申论学习中心是**聚合页**，不是第 9 个教程：
+
+- 首页 `/tutorials` 把 `shenlun` 与 `shenlun-fangfa` 两张卡合并成一张「申论 · 方法 + 真题」大卡；
+- 大卡点击进入 `/tutorials/shenlun-hub`；
+- `TUTORIAL_REGISTRY` 仍保留 **8 个底层教程**，hub 不注册、没有 `moduleName`；
+- 因此 `tutorial:verify -- --tutorial all` 继续校验 8 个底层教程，首页只显示 **7 张卡**。
+
+## 2. 页面结构
+
+| 区域 | 数据来源 | 口径 |
+|---|---|---|
+| 本机进度总览 | 方法论 `useTutorialLearning` + 真题 `buildShenlunStats` | 方法阅读 x/17、真题作答 x/4、完成复盘 x/4、待改进 N |
+| 下一步动作 | `buildShenlunHubNextAction` | 方法未读完优先方法；方法读完再委托 `pickShenlunNextAction` |
+| 方法论 17 节 | `buildHubMethodSections` | 只显示已读/未读，不显示正确率 |
+| 真题卷 21 页 | `buildHubPaperView` | 只有 `c2-p1..4` 参与作答/复盘，`m2/r2` 是支持页，分母固定 4 |
+| 四周训练计划 | `SHENLUN_PLAN_WEEKS` + `kg:shenlun-hub:v1:plan` | 4 周 20 项，只显示真实 x/20 |
+| 错题本 | `kg:shenlun-hub:v1:errors` | 按 errorCode 汇总涉及题数；不跨题合并 occurrences |
+
+首页合并卡与 hub 都只调用 `buildShenlunHubSummary`，组件不另写统计口径。
+
+## 3. 本机存储
+
+两个 key 均为 schema v1，与 `kg:shenlun:v1`、`kg:tutorial:v1:*` 完全隔离；只存本机 localStorage，不写数据库、不请求粉笔。
+
+### 3.1 错题勾选 `kg:shenlun-hub:v1:errors`
+
+```ts
+interface ShenlunHubErrorsV1 {
+  schemaVersion: 1;
+  entries: Record<
+    string,
+    {
+      errorCode: string; // A1..A4 / B1..B4 / C1..C5 / D1..D4 / E1..E2 / F1..F3 / G1..G4 / H1/H3/H4
+      cause: "material-reading" | "method" | "missing-point" | "structure" | "expression" | "time" | "other" | null;
+      note: string;
+      occurrences: number;
+      firstAt: number;
+      lastAt: number;
+    }
+  >;
+}
+```
+
+- key 形如 `jiangsu-a-2025/q1/A1`；
+- 首次勾选 `occurrences=1`；改归因/备注只更新元数据，不累加、不改 `firstAt/lastAt`；
+- 只有用户明确点「再次出现 +1」才 `occurrences+1` 并更新 `lastAt`；
+- 1 次 = 初现，2 次 = 复发，≥3 次 = 顽固；
+- 取消勾选删除整条记录，重新勾选从 1 开始，不保留虚假复发次数；
+- H2「分论点并列无递进」已并入 C4，**不可勾选、不可独立计数**，只在 slm-16 的 `retiredCodes` 展示；
+- 坏 JSON / 坏 schema / 坏 key / key 与 errorCode 不一致 / occurrences≤0 逐条丢弃，其他有效记录保留。
+
+### 3.2 四周计划 `kg:shenlun-hub:v1:plan`
+
+```ts
+interface ShenlunHubPlanV1 {
+  schemaVersion: 1;
+  completed: Record<string, { completedAt: number }>;
+}
+```
+
+- key 形如 `w1/slm-02`，week 固定 1..4；
+- 勾选写入 `completedAt`；取消勾选删除该键；不显示百分比或掌握度；
+- 跨教程项（真题第 1–4 题、全卷复盘）用 `href` 文字链接，不写 `targetPageId`；
+- 非法周次、空 itemId、坏 `completedAt` 丢弃，其他有效勾选保留。
+
+## 4. 断言（SLH）
+
+新建 `dashboard/scripts/checks/shenlun-hub.ts`，5 条，**始终运行**（内容未构建也不 skip）：
+
+| id | 检查 |
+|---|---|
+| SLH-01 | hub 路由存在；`getTutorialDefinition("shenlun-hub")` 为 null；registry 无该 key |
+| SLH-02 | registry 8 教程；首页合并两张申论卡并保留其余 6 卡；合并卡指向 hub |
+| SLH-03 | errors v1 解析、record/update/confirm/remove、H2 拒绝、坏数据回退 |
+| SLH-04 | plan v1 解析、勾选/取消、按周计数、非法周次/空 itemId 回退 |
+| SLH-05 | method-start / method-continue / start / review / revise / draft / rework / retest / empty 分支；summary 与首页/hub 同源 |
+
+SLH 只做纯函数、文件与源码契约检查，不读写真实 localStorage、不写库、不发网络。
+
+## 5. 验收命令
+
+```bash
+cd "/Users/faust/Documents/考公必胜！/dashboard"
+
+npm run verify -- --only=SLH          # 5/5
+npm run verify -- --only=SLM          # 23/23
+npm run verify -- --only=SLN          # 18/18
+npm run verify                        # 291/291
+
+npm run check:tutorial-responsive -- --path=/tutorials/shenlun-hub \
+  --viewports 390,768,1440
+```
+
+## 6. 已知限制
+
+- 只存本机浏览器：换浏览器、清站点数据或多设备即丢失；**无跨设备同步**。
+- 不计算正确率、预测分、掌握度或 AI 分；错题勾选只是人工训练记录，不进入行测错题本。
+- 错题本与计划只提供 JSON 复制备份，尚未做导入恢复、导出 Word/PDF。
+- 方法导入页 `m2-p*` 从方法论只读投影 3 个块，申论教程搜索索引可能与方法论教程重复；当前未加 `sourceTutorialKey` 排除，已记 `docs/backlog.md`。
+- 计划跨教程项用文字链接，不走 `cta-panel.targetPageId`；如果未来要统一站内导航，需要先扩展内容契约。
+- hub 不是教程：没有 `TUTORIAL_REGISTRY` 项、没有独立存储 key、没有考点 badge。

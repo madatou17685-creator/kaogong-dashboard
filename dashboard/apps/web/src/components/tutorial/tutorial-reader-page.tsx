@@ -131,18 +131,48 @@ export async function TutorialReaderPage({
   const shenlunPracticeCount = page.blocks.filter(
     (block) => block.type === "shenlun-practice",
   ).length;
+  const shenlunMethodBridgeCount = page.blocks.filter(
+    (block) => block.type === "shenlun-method-bridge",
+  ).length;
+  const shenlunReviewGuideCount = page.blocks.filter(
+    (block) => block.type === "shenlun-review-guide",
+  ).length;
+  const shenlunErrorChecklistCount = page.blocks.filter(
+    (block) => block.type === "shenlun-error-checklist",
+  ).length;
+  const shenlunPlanChecklistCount = page.blocks.filter(
+    (block) => block.type === "shenlun-plan-checklist",
+  ).length;
   const isShenlun = definition.moduleName === null;
   const shenlunStatusLabel = isShenlun
     ? shenlunPracticeCount > 0
       ? "申论作答 · 先独立书写，提交后再逐项自评"
-      : shenlunMaterialCount > 0
-        ? "申论材料 · 只读原文，可从作答页跳回证据"
-        : pageId === "c3-p0"
-          ? "申论全卷复盘 · 人工判断，不计算正确率"
-          : "申论试卷 · 按阶段完成初稿、自评与改写"
+      : shenlunMethodBridgeCount > 0
+        ? "申论方法导入 · 先看方法，再独立作答"
+        : shenlunReviewGuideCount > 0
+          ? "申论复盘指引 · 回方法、回本题自评、记录错因"
+          : shenlunErrorChecklistCount > 0
+            ? "申论错题记录 · 只存本机，不进入行测错题本"
+            : shenlunPlanChecklistCount > 0
+              ? "训练计划 · 勾选保存在本机"
+              : shenlunMaterialCount > 0
+                ? "申论材料 · 只读原文，可从作答页跳回证据"
+                : pageId === "c3-p0"
+                  ? "申论全卷复盘 · 人工判断，不计算正确率"
+                  : "申论试卷 · 按阶段完成初稿、自评与改写"
     : undefined;
   const questionCountLabel = isShenlun
-    ? `${shenlunMaterialCount} 份材料 · ${shenlunPracticeCount} 道申论题`
+    ? shenlunPracticeCount > 0
+      ? `${shenlunMaterialCount} 份材料 · ${shenlunPracticeCount} 道申论题`
+      : shenlunMethodBridgeCount > 0
+        ? "方法导入 · 只读引用"
+        : shenlunReviewGuideCount > 0
+          ? "复盘指引 · 只读"
+          : shenlunErrorChecklistCount > 0
+            ? "错题记录 · 本机"
+            : shenlunPlanChecklistCount > 0
+              ? "4 周计划 · 本机勾选"
+              : `${shenlunMaterialCount} 份材料 · ${shenlunPracticeCount} 道申论题`
     : `${questions} 题`;
   const interactiveBlocks: TutorialLearningBlock[] = page.blocks.flatMap(
     (block) => {

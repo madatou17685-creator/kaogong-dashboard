@@ -138,10 +138,10 @@ function main(): void {
     `[shenlun] paper.json：${paper.paperId} / ${paper.year} ${paper.examType} ${paper.paperCategory}`,
   );
   console.log(
-    `[shenlun] 页面 ${pages.length} = ${paper.materials.length} 材料 + ${paper.questions.length} 作答 + 2 导览/复盘`,
+    `[shenlun] 页面 ${pages.length} = ${paper.materials.length} 材料 + ${paper.questions.length} 题 × 3（方法/作答/复盘指引） + 2 导览/复盘`,
   );
   console.log(
-    `[shenlun] 块 ${counts.blocks}；材料 ${contentCounts.materials}；题目 ${contentCounts.questions}；参考答案 ${contentCounts.references}；评分点 ${contentCounts.rubricPoints}；同源组 ${contentCounts.referenceGroups}`,
+    `[shenlun] 内容页 ${contentCounts.pages}（M+Q+2）/ 构建总页 ${contentCounts.totalPages}；块 ${counts.blocks}；材料 ${contentCounts.materials}；题目 ${contentCounts.questions}；参考答案 ${contentCounts.references}；评分点 ${contentCounts.rubricPoints}；同源组 ${contentCounts.referenceGroups}`,
   );
 
   if (args.dryRun) {

@@ -12,6 +12,7 @@ import path from "node:path";
 import {
   SHENLUN_PAGE_IDS,
   SHENLUN_QUESTION_TYPES,
+  SHENLUN_METHOD_BRIDGE_SOURCES,
   aggregateTutorialCounts,
   buildShenlunPages,
   computeShenlunContentCounts,
@@ -27,6 +28,7 @@ import {
   tutorialContentDir,
 } from "@kg/tutorial";
 import type { RawPage, ShenlunPaper } from "@kg/tutorial";
+import { SHENLUN_FANGFA_CHAPTERS } from "../../packages/tutorial/src/shenlun-fangfa/course.ts";
 import type { CheckGroup, CheckResult } from "./types.ts";
 import {
   SHENLUN_ATTEMPT_LIMIT,
@@ -98,6 +100,19 @@ function skipContent(): CheckResult {
   };
 }
 
+function skipBuiltContent(): CheckResult {
+  return {
+    ok: true,
+    skipped: true,
+    detail:
+      "skip: 申论内容未构建（运行 npm run tutorial:build:shenlun）",
+  };
+}
+
+function loadBuiltShenlunPage(pageId: string): RawPage | null {
+  return loadTutorialPage(pageId, CONTENT_DIR);
+}
+
 function failPaper(errors: string[]): CheckResult {
   return {
     ok: false,
@@ -139,39 +154,279 @@ function questionInventory(
   return null;
 }
 
-function collectIds(paper: ShenlunPaper): {
-  ids: Map<string, string>;
+export interface ShenlunIdNamespaces {
+  /** 内容命名空间：paper / material / paragraph / question / reference / point */
+  contentIds: Map<string, string>;
+  /** 页面投影命名空间：page / block */
+  pageIds: Set<string>;
+  blockIds: Set<string>;
   duplicates: string[];
-} {
-  const ids = new Map<string, string>();
+}
+
+/**
+ * SLN-03 的 ID 检查（M19.2 命名空间澄清）
+ *
+ * `m2-p1`…`m2-p4` 既是方法导入页 id，也是资料 2 的既有 paragraphId。
+ * 页 id 是 URL 路径段，paragraphId 是 `#shenlun-paragraph-*` 片段，两者不共享
+ * 真实命名空间；因此内容 ID 与页面投影 ID 分别检查唯一性，不再做无意义的全局重名。
+ * 内容命名空间内部仍保持原来的跨类型唯一性。
+ */
+export function collectShenlunIdNamespaces(
+  paper: ShenlunPaper,
+  pages: RawPage[],
+): ShenlunIdNamespaces {
+  const contentIds = new Map<string, string>();
   const duplicates: string[] = [];
-  const add = (id: string, kind: string): void => {
-    if (ids.has(id)) {
+  const addContent = (id: string, kind: string): void => {
+    if (contentIds.has(id)) {
       duplicates.push(`${kind} 重复 id：${id}`);
       return;
     }
-    ids.set(id, kind);
+    contentIds.set(id, kind);
   };
+
+  addContent(paper.paperId, "paper");
   for (const material of paper.materials) {
-    add(material.materialId, "material");
+    addContent(material.materialId, "material");
     for (const paragraph of material.paragraphs) {
-      add(paragraph.paragraphId, "paragraph");
+      addContent(paragraph.paragraphId, "paragraph");
     }
   }
   for (const question of paper.questions) {
-    add(question.questionId, "question");
+    addContent(question.questionId, "question");
     for (const reference of question.references) {
-      add(reference.referenceId, "reference");
+      addContent(reference.referenceId, "reference");
     }
     for (const point of question.rubric.points) {
-      add(point.pointId, "point");
+      addContent(point.pointId, "point");
     }
   }
-  for (const page of buildShenlunPages(paper)) {
-    add(page.id, "page");
-    for (const block of page.blocks) add(block.id, "block");
+
+  const pageIds = new Set<string>();
+  const blockIds = new Set<string>();
+  for (const page of pages) {
+    if (pageIds.has(page.id)) duplicates.push(`page 重复 id：${page.id}`);
+    pageIds.add(page.id);
+    for (const block of page.blocks) {
+      if (blockIds.has(block.id)) duplicates.push(`block 重复 id：${block.id}`);
+      blockIds.add(block.id);
+    }
   }
-  return { ids, duplicates };
+
+  return { contentIds, pageIds, blockIds, duplicates };
+}
+
+/**
+ * SLN-03 的引用完整性检查（与唯一性分开，不因拆命名空间而放宽）
+ *
+ * - 内容：question → material；point → evidence(material/paragraph)；point/criterion → reference
+ * - 页面：practice 快照/materialIndex → 材料页；method bridge → 方法页/源块/作答页；
+ *   review guide → 方法页/错题库页/作答页；review → 各题作答页
+ */
+export function collectShenlunReferenceProblems(
+  paper: ShenlunPaper,
+  pages: RawPage[],
+): string[] {
+  const problems: string[] = [];
+  const materialById = new Map(
+    paper.materials.map((material) => [material.materialId, material] as const),
+  );
+  const paragraphById = new Map(
+    paper.materials.flatMap((material) =>
+      material.paragraphs.map(
+        (paragraph) =>
+          [
+            paragraph.paragraphId,
+            { materialId: material.materialId },
+          ] as const,
+      ),
+    ),
+  );
+  const questionById = new Map(
+    paper.questions.map((question) => [question.questionId, question] as const),
+  );
+  const referenceIdsByQuestion = new Map(
+    paper.questions.map(
+      (question) =>
+        [
+          question.questionId,
+          new Set(question.references.map((reference) => reference.referenceId)),
+        ] as const,
+    ),
+  );
+  const pageIds = new Set(pages.map((page) => page.id));
+  const methodPageById = new Map(
+    SHENLUN_FANGFA_CHAPTERS.flatMap((chapter) => chapter.pages).map(
+      (page) => [page.id, page] as const,
+    ),
+  );
+
+  for (const question of paper.questions) {
+    for (const materialId of question.materialIds) {
+      if (!materialById.has(materialId)) {
+        problems.push(`${question.questionId} materialIds → ${materialId} 不存在`);
+      }
+    }
+    const localReferenceIds =
+      referenceIdsByQuestion.get(question.questionId) ?? new Set<string>();
+    for (const point of question.rubric.points) {
+      for (const evidence of point.materialEvidence) {
+        if (!materialById.has(evidence.materialId)) {
+          problems.push(
+            `${point.pointId} evidence.materialId → ${evidence.materialId} 不存在`,
+          );
+        }
+        const paragraph = paragraphById.get(evidence.paragraphId);
+        if (!paragraph) {
+          problems.push(
+            `${point.pointId} evidence.paragraphId → ${evidence.paragraphId} 不存在`,
+          );
+        } else if (paragraph.materialId !== evidence.materialId) {
+          problems.push(
+            `${point.pointId} evidence.paragraphId ${evidence.paragraphId} 不属于 ${evidence.materialId}`,
+          );
+        }
+      }
+      for (const referenceId of point.referenceIds) {
+        if (!localReferenceIds.has(referenceId)) {
+          problems.push(
+            `${point.pointId} referenceIds → ${referenceId} 不在 ${question.questionId} 的答案中`,
+          );
+        }
+      }
+    }
+    for (const criterion of question.rubric.essayCriteria) {
+      for (const referenceId of criterion.referenceIds) {
+        if (!localReferenceIds.has(referenceId)) {
+          problems.push(
+            `${criterion.criterionId} referenceIds → ${referenceId} 不在 ${question.questionId} 的答案中`,
+          );
+        }
+      }
+    }
+  }
+
+  for (const page of pages) {
+    for (const block of page.blocks) {
+      if (isBlockOfType(block, "shenlun-practice")) {
+        if (!questionById.has(block.questionId)) {
+          problems.push(
+            `${page.id}#${block.id} questionId → ${block.questionId} 不存在`,
+          );
+        }
+        for (const snapshot of block.materials) {
+          const material = materialById.get(snapshot.materialId);
+          if (!material) {
+            problems.push(
+              `${page.id}#${block.id} snapshot.materialId → ${snapshot.materialId} 不存在`,
+            );
+            continue;
+          }
+          const expectedPageId = SHENLUN_PAGE_IDS.material(material.ordinal);
+          if (snapshot.pageId !== expectedPageId) {
+            problems.push(
+              `${page.id}#${block.id} snapshot.pageId → ${snapshot.pageId}，应为 ${expectedPageId}`,
+            );
+          }
+        }
+        const indexIds = new Set<string>();
+        for (const reference of block.materialIndex) {
+          indexIds.add(reference.materialId);
+          const material = materialById.get(reference.materialId);
+          if (!material) {
+            problems.push(
+              `${page.id}#${block.id} materialIndex.materialId → ${reference.materialId} 不存在`,
+            );
+            continue;
+          }
+          const expectedPageId = SHENLUN_PAGE_IDS.material(material.ordinal);
+          if (reference.pageId !== expectedPageId) {
+            problems.push(
+              `${page.id}#${block.id} materialIndex.pageId → ${reference.pageId}，应为 ${expectedPageId}`,
+            );
+          }
+        }
+        for (const point of block.rubric.points) {
+          for (const evidence of point.materialEvidence) {
+            if (!indexIds.has(evidence.materialId)) {
+              problems.push(
+                `${page.id}#${block.id} 证据材料 ${evidence.materialId} 不在 materialIndex`,
+              );
+            }
+          }
+        }
+      } else if (isBlockOfType(block, "shenlun-method-bridge")) {
+        const methodPage = methodPageById.get(block.methodPageId);
+        if (!methodPage) {
+          problems.push(
+            `${page.id}#${block.id} methodPageId → ${block.methodPageId} 不存在`,
+          );
+        } else {
+          for (const sourceBlockId of block.sourceBlockIds) {
+            if (
+              !methodPage.blocks.some(
+                (sourceBlock) => sourceBlock.id === sourceBlockId,
+              )
+            ) {
+              problems.push(
+                `${page.id}#${block.id} sourceBlockIds → ${sourceBlockId} 不在 ${block.methodPageId}`,
+              );
+            }
+            if (
+              !page.blocks.some(
+                (pageBlock) => pageBlock.id === sourceBlockId,
+              )
+            ) {
+              problems.push(
+                `${page.id}#${block.id} sourceBlockIds → ${sourceBlockId} 未投影到当前页`,
+              );
+            }
+          }
+        }
+        if (!pageIds.has(block.practicePageId)) {
+          problems.push(
+            `${page.id}#${block.id} practicePageId → ${block.practicePageId} 不存在`,
+          );
+        }
+      } else if (isBlockOfType(block, "shenlun-review-guide")) {
+        for (const methodPageId of block.relatedMethodPageIds) {
+          if (!methodPageById.has(methodPageId)) {
+            problems.push(
+              `${page.id}#${block.id} relatedMethodPageIds → ${methodPageId} 不存在`,
+            );
+          }
+        }
+        if (!methodPageById.has(block.errorNotebookPageId)) {
+          problems.push(
+            `${page.id}#${block.id} errorNotebookPageId → ${block.errorNotebookPageId} 不存在`,
+          );
+        }
+        if (!pageIds.has(block.practicePageId)) {
+          problems.push(
+            `${page.id}#${block.id} practicePageId → ${block.practicePageId} 不存在`,
+          );
+        }
+      } else if (isBlockOfType(block, "shenlun-review")) {
+        for (const question of block.questions) {
+          const source = questionById.get(question.questionId);
+          if (!source) {
+            problems.push(
+              `${page.id}#${block.id} questionId → ${question.questionId} 不存在`,
+            );
+            continue;
+          }
+          const practicePageId = SHENLUN_PAGE_IDS.practice(source.ordinal);
+          if (!pageIds.has(practicePageId)) {
+            problems.push(
+              `${page.id}#${block.id} ${question.questionId} 缺少作答页 ${practicePageId}`,
+            );
+          }
+        }
+      }
+    }
+  }
+
+  return problems;
 }
 
 function practiceBlocks(pages: RawPage[]) {
@@ -281,28 +536,31 @@ const sln02 = withPaper(({ paper }) => {
 });
 
 const sln03 = withPaper(({ paper }) => {
-  const { duplicates } = collectIds(paper);
   const pages = buildShenlunPages(paper);
+  const namespaces = collectShenlunIdNamespaces(paper, pages);
   const expectedPageIds = [
     SHENLUN_PAGE_IDS.overview,
     ...paper.materials.map((material) =>
       SHENLUN_PAGE_IDS.material(material.ordinal),
     ),
-    ...paper.questions.map((question) =>
+    ...paper.questions.flatMap((question) => [
+      SHENLUN_PAGE_IDS.method(question.ordinal),
       SHENLUN_PAGE_IDS.practice(question.ordinal),
-    ),
+      SHENLUN_PAGE_IDS.reviewGuide(question.ordinal),
+    ]),
     SHENLUN_PAGE_IDS.review,
   ];
   const actualPageIds = pages.map((page) => page.id);
-  const problems = [...duplicates];
+  const problems = [...namespaces.duplicates];
   if (actualPageIds.join(",") !== expectedPageIds.join(",")) {
-    problems.push("页面 id 顺序与 M+Q+2 计划不一致");
+    problems.push("页面 id 顺序与 21 页计划不一致");
   }
+  problems.push(...collectShenlunReferenceProblems(paper, pages));
   return {
     ok: problems.length === 0,
     detail:
       problems.length === 0
-        ? `${paper.materials.length + paper.questions.length + 2} 页 / ${pages.flatMap((page) => page.blocks).length} 块；material/paragraph/question/reference/point/block/page id 唯一`
+        ? `${pages.length} 页 / ${pages.flatMap((page) => page.blocks).length} 块；内容 ID（paper/material/paragraph/question/reference/point）与导航 ID（page/block）分命名空间唯一；引用完整`
         : problems.join("；"),
   };
 });
@@ -707,7 +965,7 @@ const sln10 = withPaper(({ paper }) => {
   };
   const expected = computeShenlunContentCounts(paper);
   const problems: string[] = [];
-  if (counts.pages !== expected.pages) problems.push(`pages=${counts.pages}`);
+  if (counts.pages !== expected.totalPages) problems.push(`pages=${counts.pages}`);
   if (counts.shenlunMaterials !== expected.materials) {
     problems.push(`shenlunMaterials=${counts.shenlunMaterials ?? 0}`);
   }
@@ -903,6 +1161,267 @@ const sln12 = async (): Promise<CheckResult> => {
 };
 
 // ---------------------------------------------------------------------------
+// SLN-13..18：21 页重组后结构（M19.7）
+// ---------------------------------------------------------------------------
+
+const sln13 = withPaper(({ paper }) => {
+  const index = loadTutorialIndex(CONTENT_DIR);
+  if (!index) return skipBuiltContent();
+  const expectedPageIds = [
+    SHENLUN_PAGE_IDS.overview,
+    ...paper.materials.map((material) =>
+      SHENLUN_PAGE_IDS.material(material.ordinal),
+    ),
+    ...paper.questions.flatMap((question) => [
+      SHENLUN_PAGE_IDS.method(question.ordinal),
+      SHENLUN_PAGE_IDS.practice(question.ordinal),
+      SHENLUN_PAGE_IDS.reviewGuide(question.ordinal),
+    ]),
+    SHENLUN_PAGE_IDS.review,
+  ];
+  const actualPageIds = index.outlinePages.map((page) => page.id);
+  const problems: string[] = [];
+  if (index.totalOutlinePages !== 21) {
+    problems.push(`outline 页数 ${index.totalOutlinePages}，期望 21`);
+  }
+  if (actualPageIds.length !== 21) {
+    problems.push(`outline.pages ${actualPageIds.length} 项，期望 21`);
+  }
+  if (index.importedPageCount !== 21) {
+    problems.push(
+      `已导入 ${index.importedPageCount}/${index.totalOutlinePages}，期望 21/21`,
+    );
+  }
+  if (actualPageIds.join(",") !== expectedPageIds.join(",")) {
+    problems.push("outline 页序与任务书 21 页不一致");
+  }
+  return {
+    ok: problems.length === 0,
+    detail:
+      problems.length === 0
+        ? `21 页：c0-p0 + 7 材料 + 4 题 ×（方法/作答/复盘指引）+ c3-p0；已导入 21/21`
+        : problems.join("；"),
+    ...(problems.length > 0
+      ? { repro: "npm run tutorial:build:shenlun" }
+      : {}),
+  };
+});
+
+function checkPageIds(
+  pageIds: readonly string[],
+  label: string,
+): CheckResult {
+  const missing: string[] = [];
+  for (const pageId of pageIds) {
+    if (!loadBuiltShenlunPage(pageId)) missing.push(pageId);
+  }
+  return {
+    ok: missing.length === 0,
+    detail:
+      missing.length === 0
+        ? `${pageIds.length}/${pageIds.length} 个${label}可加载`
+        : `${missing.length} 个${label}不可加载：${missing.join("、")}`,
+    ...(missing.length > 0
+      ? { repro: "npm run tutorial:build:shenlun" }
+      : {}),
+  };
+}
+
+const sln14 = withPaper(({ paper }) => {
+  const index = loadTutorialIndex(CONTENT_DIR);
+  if (!index) return skipBuiltContent();
+  const pageIds = paper.questions.flatMap((question) => [
+    SHENLUN_PAGE_IDS.method(question.ordinal),
+    SHENLUN_PAGE_IDS.reviewGuide(question.ordinal),
+  ]);
+  const outlineIds = new Set(index.outlinePages.map((page) => page.id));
+  const missingOutline = pageIds.filter((pageId) => !outlineIds.has(pageId));
+  if (missingOutline.length > 0) {
+    return {
+      ok: false,
+      detail: `新页不在 outline：${missingOutline.join("、")}`,
+      repro: "npm run tutorial:build:shenlun",
+    };
+  }
+  return checkPageIds(pageIds, "新页");
+});
+
+const sln15 = withPaper(({ paper }) => {
+  const index = loadTutorialIndex(CONTENT_DIR);
+  if (!index) return skipBuiltContent();
+  const pageIds = [
+    SHENLUN_PAGE_IDS.overview,
+    ...paper.materials.map((material) =>
+      SHENLUN_PAGE_IDS.material(material.ordinal),
+    ),
+    ...paper.questions.map((question) =>
+      SHENLUN_PAGE_IDS.practice(question.ordinal),
+    ),
+    SHENLUN_PAGE_IDS.review,
+  ];
+  const outlineIds = new Set(index.outlinePages.map((page) => page.id));
+  const missingOutline = pageIds.filter((pageId) => !outlineIds.has(pageId));
+  if (missingOutline.length > 0) {
+    return {
+      ok: false,
+      detail: `旧页不在 outline：${missingOutline.join("、")}`,
+      repro: "npm run tutorial:build:shenlun",
+    };
+  }
+  return checkPageIds(pageIds, "旧页");
+});
+
+const sln16 = withPaper(({ paper }) => {
+  const index = loadTutorialIndex(CONTENT_DIR);
+  if (!index) return skipBuiltContent();
+  const problems: string[] = [];
+  let checked = 0;
+  for (const question of paper.questions) {
+    const page = loadBuiltShenlunPage(SHENLUN_PAGE_IDS.practice(question.ordinal));
+    if (!page) {
+      problems.push(`作答页 ${SHENLUN_PAGE_IDS.practice(question.ordinal)} 不可加载`);
+      continue;
+    }
+    const block = page.blocks.find((item) =>
+      isBlockOfType(item, "shenlun-practice"),
+    );
+    if (!block) {
+      problems.push(`${page.id} 缺少 shenlun-practice 块`);
+      continue;
+    }
+    checked += 1;
+    const expected = computeShenlunQuestionHash(question);
+    if (block.questionHash !== expected) {
+      problems.push(`${question.questionId} questionHash 与 paper.json 重算不一致`);
+    }
+  }
+  return {
+    ok: problems.length === 0,
+    detail:
+      problems.length === 0
+        ? `${checked}/4 题 questionHash 与 paper.json 重算一致`
+        : problems.join("；"),
+    ...(problems.length > 0
+      ? { repro: "npm run tutorial:build:shenlun" }
+      : {}),
+  };
+});
+
+const sln17 = withPaper(({ paper }) => {
+  const index = loadTutorialIndex(CONTENT_DIR);
+  if (!index) return skipBuiltContent();
+  const problems: string[] = [];
+  for (const question of paper.questions) {
+    const pageId = SHENLUN_PAGE_IDS.method(question.ordinal);
+    const page = loadBuiltShenlunPage(pageId);
+    if (!page) {
+      problems.push(`${pageId} 不可加载`);
+      continue;
+    }
+    const bridges = page.blocks.filter((block) =>
+      isBlockOfType(block, "shenlun-method-bridge"),
+    );
+    if (bridges.length !== 1) {
+      problems.push(`${pageId} 方法导入块 ${bridges.length} 个，期望 1 个`);
+      continue;
+    }
+    const bridge = bridges[0];
+    if (!bridge) continue;
+    const source = SHENLUN_METHOD_BRIDGE_SOURCES[question.questionType];
+    if (!source) {
+      problems.push(`${question.questionId} 题型 ${question.questionType} 没有方法映射`);
+      continue;
+    }
+    if (bridge.questionId !== question.questionId) {
+      problems.push(`${pageId} questionId=${bridge.questionId}`);
+    }
+    if (bridge.methodPageId !== source.methodPageId) {
+      problems.push(
+        `${pageId} methodPageId=${bridge.methodPageId}，应为 ${source.methodPageId}`,
+      );
+    }
+    if (bridge.practicePageId !== SHENLUN_PAGE_IDS.practice(question.ordinal)) {
+      problems.push(
+        `${pageId} practicePageId=${bridge.practicePageId}，应为 ${SHENLUN_PAGE_IDS.practice(question.ordinal)}`,
+      );
+    }
+    if (bridge.sourceBlockIds.join(",") !== source.sourceBlockIds.join(",")) {
+      problems.push(`${pageId} sourceBlockIds 与题型映射不一致`);
+    }
+    for (const sourceBlockId of bridge.sourceBlockIds) {
+      if (!page.blocks.some((block) => block.id === sourceBlockId)) {
+        problems.push(`${pageId} 缺少投影源块 ${sourceBlockId}`);
+      }
+    }
+  }
+  return {
+    ok: problems.length === 0,
+    detail:
+      problems.length === 0
+        ? `4/4 方法导入页各 1 个 bridge；题型 → slm-06/07/09/11 映射正确；源块均已投影`
+        : problems.join("；"),
+    ...(problems.length > 0
+      ? { repro: "npm run tutorial:build:shenlun" }
+      : {}),
+  };
+});
+
+const sln18 = withPaper(({ paper }) => {
+  const index = loadTutorialIndex(CONTENT_DIR);
+  if (!index) return skipBuiltContent();
+  const problems: string[] = [];
+  for (const question of paper.questions) {
+    const pageId = SHENLUN_PAGE_IDS.reviewGuide(question.ordinal);
+    const page = loadBuiltShenlunPage(pageId);
+    if (!page) {
+      problems.push(`${pageId} 不可加载`);
+      continue;
+    }
+    const guides = page.blocks.filter((block) =>
+      isBlockOfType(block, "shenlun-review-guide"),
+    );
+    if (guides.length !== 1) {
+      problems.push(`${pageId} 复盘指引块 ${guides.length} 个，期望 1 个`);
+      continue;
+    }
+    const guide = guides[0];
+    if (!guide) continue;
+    const source = SHENLUN_METHOD_BRIDGE_SOURCES[question.questionType];
+    if (!source) {
+      problems.push(`${question.questionId} 题型没有方法映射`);
+      continue;
+    }
+    if (guide.questionId !== question.questionId) {
+      problems.push(`${pageId} questionId=${guide.questionId}`);
+    }
+    if (guide.practicePageId !== SHENLUN_PAGE_IDS.practice(question.ordinal)) {
+      problems.push(
+        `${pageId} practicePageId=${guide.practicePageId}，应为 ${SHENLUN_PAGE_IDS.practice(question.ordinal)}`,
+      );
+    }
+    if (!guide.relatedMethodPageIds.includes(source.methodPageId)) {
+      problems.push(`${pageId} relatedMethodPageIds 缺少 ${source.methodPageId}`);
+    }
+    if (!guide.relatedMethodPageIds.includes("slm-16")) {
+      problems.push(`${pageId} relatedMethodPageIds 缺少 slm-16`);
+    }
+    if (guide.errorNotebookPageId !== "slm-16") {
+      problems.push(`${pageId} errorNotebookPageId=${guide.errorNotebookPageId}`);
+    }
+  }
+  return {
+    ok: problems.length === 0,
+    detail:
+      problems.length === 0
+        ? `4/4 复盘指引页各 1 个 guide；均回本题 + 对应方法页 + slm-16`
+        : problems.join("；"),
+    ...(problems.length > 0
+      ? { repro: "npm run tutorial:build:shenlun" }
+      : {}),
+  };
+});
+
+// ---------------------------------------------------------------------------
 // 组
 // ---------------------------------------------------------------------------
 
@@ -922,5 +1441,11 @@ export const shenlunGroup: CheckGroup = {
     { id: "SLN-10", name: "manifest 新计数准确；旧 questions 不受影响；unknown/missing=0", run: sln10 },
     { id: "SLN-11", name: "生产内容无 TEST-/TODO/[待补充]/空答案", run: sln11 },
     { id: "SLN-12", name: "申论统计纯函数（已作答/复盘/版本隔离/20 上限）", run: sln12 },
+    { id: "SLN-13", name: "21 页结构：outline 页数与页序", run: sln13 },
+    { id: "SLN-14", name: "新页 id 存在：m2-p1..4 / r2-p1..4 全部可加载", run: sln14 },
+    { id: "SLN-15", name: "旧页 id 兼容：13 页全部可加载", run: sln15 },
+    { id: "SLN-16", name: "4 题 questionHash 与 paper.json 重算一致", run: sln16 },
+    { id: "SLN-17", name: "m2-p* 各含 1 个方法导入块，题型映射正确", run: sln17 },
+    { id: "SLN-18", name: "r2-p* 各含 1 个复盘指引块", run: sln18 },
   ],
 };
