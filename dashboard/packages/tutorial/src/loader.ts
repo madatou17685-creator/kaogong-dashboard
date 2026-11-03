@@ -21,13 +21,14 @@ import { KNOWN_BLOCK_TYPES } from "./stats.ts";
 import { SECTION_NAV_OVERRIDES } from "./section-nav-overrides.ts";
 import { getTutorialDefinition, tutorialContentDir } from "./registry.ts";
 
-/** dashboard/：本文件位于 packages/tutorial/src/loader.ts → 向上三级 */
-export const DASHBOARD_ROOT = path.resolve(
-  path.dirname(fileURLToPath(import.meta.url)),
-  "..",
-  "..",
-  "..",
-);
+/**
+ * dashboard/：本文件位于 packages/tutorial/src/loader.ts → 向上三级。
+ * 站点部署（standalone）打包后 import.meta.url 会指向 .next/server，
+ * 因此允许 KG_DASHBOARD_ROOT 显式覆盖；本地不设置时行为不变。
+ */
+export const DASHBOARD_ROOT = process.env.KG_DASHBOARD_ROOT
+  ? path.resolve(process.env.KG_DASHBOARD_ROOT)
+  : path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..", "..", "..");
 
 export const DEFAULT_CONTENT_DIR = path.join(
   DASHBOARD_ROOT,

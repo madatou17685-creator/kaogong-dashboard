@@ -25,6 +25,7 @@
     "explain": "node --experimental-strip-types scripts/explain.ts",
     "perf": "node --experimental-strip-types scripts/perf.ts",
     "backup": "node --experimental-strip-types scripts/backup.ts",
+    "site:build": "node --experimental-strip-types scripts/build-site-stage.ts",
     "restore": "node --experimental-strip-types scripts/restore.ts",
     "tutorial:import": "node --experimental-strip-types scripts/import-ziliaofenxi.ts",
     "tutorial:audit": "node --experimental-strip-types scripts/tutorial-audit.ts",
@@ -53,5 +54,8 @@
     "suansuan:build": "node --experimental-strip-types scripts/build-suansuan.ts",
     "e2e:suansuan": "node --experimental-strip-types scripts/e2e-suansuan.ts",
     "check:tutorial-responsive": "node --experimental-strip-types scripts/check-tutorial-responsive.ts"
+  },
+  "devDependencies": {
+    "sharp": "0.35.5"
   }
 }

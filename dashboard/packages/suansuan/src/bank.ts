@@ -56,12 +56,9 @@ export const SUANS_SOURCE_LABEL = "四海速算提升训练营 61/62期";
  * 不能用 `process.cwd()`：Next.js 在 apps/web 下启动时 cwd 是 apps/web，
  * 会定位到 apps/web/content/suansuan/。测试与构建脚本可传 root 覆盖。
  */
-export const SUANS_DASHBOARD_ROOT = path.resolve(
-  path.dirname(fileURLToPath(import.meta.url)),
-  "..",
-  "..",
-  "..",
-);
+export const SUANS_DASHBOARD_ROOT = process.env.KG_DASHBOARD_ROOT
+  ? path.resolve(process.env.KG_DASHBOARD_ROOT)
+  : path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..", "..", "..");
 
 export interface ReadSuansuanBankResult {
   bank: SuansuanBank | null;

@@ -28,13 +28,14 @@ import {
   resolveShuliangKeypointPaths,
 } from "./shuliang-keypoints.ts";
 
-/** dashboard/：本文件位于 packages/tutorial/src/registry.ts → 向上三级 */
-const DASHBOARD_ROOT = path.resolve(
-  path.dirname(fileURLToPath(import.meta.url)),
-  "..",
-  "..",
-  "..",
-);
+/**
+ * dashboard/：本文件位于 packages/tutorial/src/registry.ts → 向上三级。
+ * 站点部署（standalone）打包后 import.meta.url 会指向 .next/server，
+ * 因此允许 KG_DASHBOARD_ROOT 显式覆盖；本地不设置时行为不变。
+ */
+const DASHBOARD_ROOT = process.env.KG_DASHBOARD_ROOT
+  ? path.resolve(process.env.KG_DASHBOARD_ROOT)
+  : path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..", "..", "..");
 
 export interface TutorialDefinition {
   /** URL / localStorage 用的稳定 key，不随标题变化 */
