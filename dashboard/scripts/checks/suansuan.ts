@@ -1684,6 +1684,15 @@ const ss13 = (): CheckResult => {
       !scratch.includes("pen-mode") && !scratch.includes("hasSeenPen"),
       "草稿板不应复用教程的笔模式（手指必须能画）",
     );
+    expect(
+      scratch.includes("getCoalescedEvents"),
+      "草稿板没有读取合并的指针采样（iPad 240Hz 会被丢成 60Hz）",
+    );
+    expect(
+      scratch.includes("INK_PROFILE_WRITING") &&
+        scratch.includes("INK_WRITING_WIDTH"),
+      "草稿板没有使用书写笔迹参数（粗细/平滑）",
+    );
   }
 
   if (questionCard === null) {

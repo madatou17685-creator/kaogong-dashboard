@@ -21,13 +21,13 @@ import {
 } from "lucide-react";
 import {
   INK_DEFAULT_COLOR,
-  INK_DEFAULT_WIDTH,
   INK_MIN_POINT_DISTANCE,
+  INK_PROFILE_WRITING,
   INK_REFERENCE_WIDTH,
+  INK_WRITING_WIDTH,
   buildInkPath,
-  clampPressure,
   decimateStroke,
-  smoothPressure,
+  nextPenPressure,
   type TutorialStroke,
 } from "@/lib/annotation/ink";
 import {
@@ -54,13 +54,19 @@ import { cn } from "@/lib/cn";
 export type ScratchStroke = TutorialStroke;
 type ScratchTool = "brush" | "eraser" | "hand";
 type Point = [number, number];
+type PointerKind = "pen" | "touch" | "mouse";
 
 interface ActiveStroke {
   pointerId: number;
+  pointerType: PointerKind;
   tool: "brush" | "eraser";
   rect: DOMRect;
   stroke: ScratchStroke | null;
   lastPressure: number;
+  /** 已写入的笔压力样本数，用于前两个样本预热 */
+  pressureSamples: number;
+  /** 橡皮按下时的笔画快照；掌迹被笔接管时用来还原 */
+  snapshot: ScratchStroke[] | null;
   raf: number | null;
   changed: boolean;
 }
@@ -89,7 +95,10 @@ const InkStrokePath = memo(function InkStrokePath({
 }: {
   stroke: ScratchStroke;
 }) {
-  const d = useMemo(() => buildInkPath(stroke), [stroke]);
+  const d = useMemo(
+    () => buildInkPath(stroke, { profile: INK_PROFILE_WRITING }),
+    [stroke],
+  );
   return <path data-ink-stroke fill="currentColor" d={d} />;
 });
 InkStrokePath.displayName = "InkStrokePath";
@@ -154,7 +163,6 @@ export function ScratchPad({
   );
   const [tool, setTool] = useState<ScratchTool>("brush");
   const [size, setSize] = useState({ width: 0, height: 0 });
-  const [frozenAspect, setFrozenAspect] = useState<number | null>(null);
 
   const panelRef = useRef<HTMLElement | null>(null);
   const surfaceRef = useRef<HTMLDivElement | null>(null);
@@ -165,9 +173,10 @@ export function ScratchPad({
   const finishRef = useRef<() => void>(() => {});
   const wasOpenRef = useRef(open);
 
-  const currentAspect =
+  // 坐标口径是 y/宽，viewBox 必须跟随当前 height/width；
+  // 冻结旧比例会在 iPad 旋转后把笔迹纵向拉伸。
+  const viewAspect =
     size.width > 0 && size.height > 0 ? size.height / size.width : 1;
-  const viewAspect = frozenAspect ?? currentAspect;
 
   const applyStrokes = useCallback((next: ScratchStroke[]) => {
     strokesRef.current = next;
@@ -200,9 +209,29 @@ export function ScratchPad({
       const stroke = active.stroke;
       const path = livePathRef.current;
       if (!stroke || !path) return;
-      path.setAttribute("d", buildInkPath(stroke, { last: false }));
+      // last 默认 true：实时笔迹与提交后的形状一致，抬笔不再跳变
+      path.setAttribute(
+        "d",
+        buildInkPath(stroke, { profile: INK_PROFILE_WRITING }),
+      );
     });
   }, []);
+
+  /**
+   * 丢弃未提交的笔画（手掌先落屏时被笔接管）。
+   * 橡皮已经改动了 strokes，必须用按下时的快照还原，避免脏数据和脏历史。
+   */
+  const discardActive = useCallback(() => {
+    const active = activeRef.current;
+    if (!active) return;
+    activeRef.current = null;
+    if (active.raf !== null) {
+      window.cancelAnimationFrame(active.raf);
+      active.raf = null;
+    }
+    if (active.snapshot) applyStrokes(active.snapshot);
+    clearLivePath();
+  }, [applyStrokes, clearLivePath]);
 
   const appendPoints = useCallback(
     (active: ActiveStroke, events: PointerEvent[]) => {
@@ -227,10 +256,12 @@ export function ScratchPad({
         }
         stroke.points.push(point);
         if (isPen) {
-          active.lastPressure = smoothPressure(
+          active.lastPressure = nextPenPressure(
             active.lastPressure,
             event.pressure,
+            active.pressureSamples,
           );
+          active.pressureSamples += 1;
           if (!stroke.pressures) stroke.pressures = [];
           stroke.pressures.push(active.lastPressure);
         }
@@ -392,31 +423,44 @@ export function ScratchPad({
 
   const onPointerDown = (event: ReactPointerEvent<HTMLDivElement>) => {
     if (!open || tool === "hand") return;
-    if (event.pointerType === "mouse" && event.button !== 0) return;
-    if (activeRef.current) return;
+    const pointerType: PointerKind =
+      event.pointerType === "pen"
+        ? "pen"
+        : event.pointerType === "touch"
+          ? "touch"
+          : "mouse";
+    if (pointerType === "mouse" && event.button !== 0) return;
+
+    const running = activeRef.current;
+    if (running) {
+      // 笔优先：笔落下时接管并丢弃正在进行的掌/指笔画；
+      // 其余第二指针（掌、第二根手指、鼠标）一律忽略。
+      if (pointerType !== "pen" || running.pointerType !== "touch") return;
+      discardActive();
+    }
 
     const rect = event.currentTarget.getBoundingClientRect();
     if (rect.width <= 0 || rect.height <= 0) return;
     const point = pointFromClient(event.clientX, event.clientY, rect);
     if (!point) return;
 
+    event.preventDefault();
     try {
       event.currentTarget.setPointerCapture(event.pointerId);
     } catch {
       // 合成事件/触屏边界下可能不支持捕获，不影响绘制
     }
 
-    if (frozenAspect === null && rect.width > 0) {
-      setFrozenAspect(rect.height / rect.width);
-    }
-
-    const isPen = event.pointerType === "pen";
+    const isPen = pointerType === "pen";
     const active: ActiveStroke = {
       pointerId: event.pointerId,
+      pointerType,
       tool: tool === "eraser" ? "eraser" : "brush",
       rect,
       stroke: null,
-      lastPressure: isPen ? clampPressure(event.pressure) : 0.5,
+      lastPressure: 0.5,
+      pressureSamples: isPen ? 1 : 0,
+      snapshot: tool === "eraser" ? strokesRef.current : null,
       raf: null,
       changed: false,
     };
@@ -430,7 +474,7 @@ export function ScratchPad({
     const stroke: ScratchStroke = {
       points: [point],
       color: INK_DEFAULT_COLOR,
-      width: INK_DEFAULT_WIDTH,
+      width: INK_WRITING_WIDTH,
       version: 2,
       simulated: !isPen,
     };
@@ -449,7 +493,9 @@ export function ScratchPad({
       typeof native.getCoalescedEvents === "function"
         ? native.getCoalescedEvents()
         : [];
-    const events = coalesced.length > 0 ? coalesced : [native];
+    // 规范里 coalesced 不含当前事件；部分实现又会包含。
+    // 统一补上 native，重复点由 appendPoints 的最小距离过滤掉。
+    const events = [...coalesced, native];
 
     if (active.tool === "eraser") {
       for (const item of events) {
@@ -584,7 +630,7 @@ export function ScratchPad({
                 "absolute inset-0",
                 tool === "hand"
                   ? "pointer-events-none"
-                  : "pointer-events-auto cursor-crosshair touch-none select-none",
+                  : "pointer-events-auto cursor-crosshair touch-none select-none [-webkit-touch-callout:none]",
               )}
               onPointerDown={onPointerDown}
               onPointerMove={onPointerMove}

@@ -426,31 +426,70 @@ window.__ss = {
     b.click();
     return true;
   },
-  scratchDraw: function (points) {
+  scratchSurface: function () {
     var surface = document.querySelector('[data-suansuan-scratch-surface]');
-    if (!surface) return false;
+    if (!surface) return null;
     var layer = surface.querySelector('div[aria-hidden="true"]');
-    if (!layer) return false;
-    var rect = layer.getBoundingClientRect();
-    var self = this;
-    function fire(type, point, buttons) {
-      layer.dispatchEvent(new PointerEvent(type, {
-        bubbles: true,
-        cancelable: true,
-        pointerId: 7,
-        pointerType: "mouse",
-        isPrimary: true,
-        button: 0,
-        buttons: buttons,
-        clientX: rect.left + point[0],
-        clientY: rect.top + point[1],
-        pressure: 0.5
-      }));
+    if (!layer) return null;
+    return { layer: layer, rect: layer.getBoundingClientRect() };
+  },
+  scratchFire: function (target, type, point, buttons, pointerId, pointerType) {
+    target.layer.dispatchEvent(new PointerEvent(type, {
+      bubbles: true,
+      cancelable: true,
+      pointerId: pointerId,
+      pointerType: pointerType,
+      isPrimary: true,
+      button: 0,
+      buttons: buttons,
+      clientX: target.rect.left + point[0],
+      clientY: target.rect.top + point[1],
+      pressure: 0.5
+    }));
+  },
+  scratchDraw: function (points, pointerType) {
+    var target = this.scratchSurface();
+    if (!target) return false;
+    var kind = pointerType || "mouse";
+    var id = kind === "pen" ? 12 : kind === "touch" ? 11 : 7;
+    this.scratchFire(target, "pointerdown", points[0], 1, id, kind);
+    for (var i = 1; i < points.length; i += 1) {
+      this.scratchFire(target, "pointermove", points[i], 1, id, kind);
     }
-    fire("pointerdown", points[0], 1);
-    for (var i = 1; i < points.length; i += 1) fire("pointermove", points[i], 1);
-    fire("pointerup", points[points.length - 1], 0);
-    return self.scratchCount() >= 0;
+    this.scratchFire(target, "pointerup", points[points.length - 1], 0, id, kind);
+    return true;
+  },
+  // 掌先落屏并移动，笔随后落下：掌迹应被丢弃，只提交笔迹
+  scratchPalmThenPen: function (palm, pen) {
+    var target = this.scratchSurface();
+    if (!target) return false;
+    this.scratchFire(target, "pointerdown", palm[0], 1, 21, "touch");
+    for (var i = 1; i < palm.length; i += 1) {
+      this.scratchFire(target, "pointermove", palm[i], 1, 21, "touch");
+    }
+    this.scratchFire(target, "pointerdown", pen[0], 1, 22, "pen");
+    for (var j = 1; j < pen.length; j += 1) {
+      this.scratchFire(target, "pointermove", pen[j], 1, 22, "pen");
+    }
+    this.scratchFire(target, "pointerup", pen[pen.length - 1], 0, 22, "pen");
+    this.scratchFire(target, "pointerup", palm[palm.length - 1], 0, 21, "touch");
+    return true;
+  },
+  // 笔书写期间插入掌/指事件：笔迹不受影响
+  scratchPenThenTouch: function (pen, touch) {
+    var target = this.scratchSurface();
+    if (!target) return false;
+    this.scratchFire(target, "pointerdown", pen[0], 1, 22, "pen");
+    for (var i = 1; i < pen.length; i += 1) {
+      this.scratchFire(target, "pointermove", pen[i], 1, 22, "pen");
+    }
+    this.scratchFire(target, "pointerdown", touch[0], 1, 21, "touch");
+    for (var j = 1; j < touch.length; j += 1) {
+      this.scratchFire(target, "pointermove", touch[j], 1, 21, "touch");
+    }
+    this.scratchFire(target, "pointerup", touch[touch.length - 1], 0, 21, "touch");
+    this.scratchFire(target, "pointerup", pen[pen.length - 1], 0, 22, "pen");
+    return true;
   },
   scratchUndoKey: function (shift) {
     document.body.dispatchEvent(new KeyboardEvent("keydown", {
@@ -1370,6 +1409,50 @@ async function runScratchPad(
   );
   await sleep(80);
   check(step, "清空后 0 笔", await evaluate<number>(cdp, "window.__ss.scratchCount()"), 0);
+
+  checkTrue(
+    step,
+    "掌先落屏后落笔",
+    await evaluate<boolean>(
+      cdp,
+      "window.__ss.scratchPalmThenPen([[20,30],[45,45],[70,55]], [[200,80],[240,100],[280,120]])",
+    ),
+  );
+  await sleep(120);
+  check(
+    step,
+    "掌迹被丢弃，只留笔迹 1 笔",
+    await evaluate<number>(cdp, "window.__ss.scratchCount()"),
+    1,
+  );
+  checkTrue(
+    step,
+    "清空掌/笔场景",
+    await evaluate<boolean>(cdp, "window.__ss.scratchClick('清空')"),
+  );
+  await sleep(80);
+
+  checkTrue(
+    step,
+    "笔书写期间插入掌/指",
+    await evaluate<boolean>(
+      cdp,
+      "window.__ss.scratchPenThenTouch([[60,50],[100,70],[140,90]], [[200,140],[230,150]])",
+    ),
+  );
+  await sleep(120);
+  check(
+    step,
+    "掌/指未污染笔迹，仍为 1 笔",
+    await evaluate<number>(cdp, "window.__ss.scratchCount()"),
+    1,
+  );
+  checkTrue(
+    step,
+    "清空掌/指场景",
+    await evaluate<boolean>(cdp, "window.__ss.scratchClick('清空')"),
+  );
+  await sleep(80);
 
   await evaluate(
     cdp,

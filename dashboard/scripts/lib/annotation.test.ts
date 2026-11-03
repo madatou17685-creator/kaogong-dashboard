@@ -10,11 +10,17 @@ import {
   undo,
 } from "../../apps/web/src/lib/annotation/history.ts";
 import {
+  INK_DEFAULT_WIDTH,
+  INK_PROFILE_BRUSH,
+  INK_PROFILE_WRITING,
   INK_REFERENCE_WIDTH,
+  INK_WRITING_WIDTH,
+  INK_WRITING_PRESSURE_EMA,
   buildInkPath,
   clampPressure,
   decimateStroke,
   migrateStroke,
+  nextPenPressure,
   prepareStrokes,
   sanitizeStrokes,
   smoothPressure,
@@ -45,6 +51,36 @@ test("压感 EMA：prev + (raw - prev) * 0.6；无 prev 时直接用钳制值", 
   assert.ok(
     Math.abs(smoothPressure(0.5, 0) - (0.5 + (0.05 - 0.5) * 0.6)) < 1e-12,
   );
+});
+
+test("压感 EMA：可传自定义 alpha；非法 alpha 回退 0.6", () => {
+  assert.ok(
+    Math.abs(
+      smoothPressure(0.2, 0.9, INK_WRITING_PRESSURE_EMA) -
+        (0.2 + (0.9 - 0.2) * INK_WRITING_PRESSURE_EMA),
+    ) < 1e-12,
+  );
+  assert.ok(Math.abs(smoothPressure(0.2, 0.9, Number.NaN) - 0.62) < 1e-12);
+  assert.ok(Math.abs(smoothPressure(0.2, 0.9, 2) - 0.9) < 1e-12);
+});
+
+test("笔压力预热：前两个样本固定 0.5，之后才走 EMA", () => {
+  // Apple Pencil 起笔常报 0.33 / 0，预热期不能被它带细
+  assert.equal(nextPenPressure(0.5, 0.33, 0), 0.5);
+  assert.equal(nextPenPressure(0.5, 0, 1), 0.5);
+  const afterWarmup = nextPenPressure(0.5, 1, 2);
+  assert.ok(
+    Math.abs(afterWarmup - (0.5 + (1 - 0.5) * INK_WRITING_PRESSURE_EMA)) <
+      1e-12,
+  );
+});
+
+test("书写口径：线宽更粗，profile 默认仍是 brush", () => {
+  assert.ok(INK_WRITING_WIDTH > INK_DEFAULT_WIDTH);
+  assert.equal(INK_PROFILE_BRUSH.thinning, 0.45);
+  assert.equal(INK_PROFILE_BRUSH.streamline, 0.25);
+  assert.ok(INK_PROFILE_WRITING.thinning < INK_PROFILE_BRUSH.thinning);
+  assert.ok(INK_PROFILE_WRITING.streamline > INK_PROFILE_BRUSH.streamline);
 });
 
 test("抽稀：100 个共线点显著减少，首尾与压感同步保留", () => {
@@ -112,6 +148,27 @@ test("path：单点生成 dot path，不抛错", () => {
   assert.ok(d.length > 0);
   assert.ok(d.startsWith("M"));
   assert.ok(d.endsWith("Z"));
+});
+
+test("path：writing profile 与 brush 不同，缺省 profile 仍等于 brush", () => {
+  const stroke = makeStroke(
+    [
+      [0.1, 0.1],
+      [0.2, 0.15],
+      [0.3, 0.2],
+      [0.4, 0.15],
+      [0.5, 0.1],
+    ],
+    { version: 2, simulated: false, pressures: [0.5, 0.7, 0.9, 0.7, 0.5] },
+  );
+  const brush = buildInkPath(stroke);
+  assert.equal(buildInkPath(stroke, { profile: INK_PROFILE_BRUSH }), brush);
+
+  const writing = buildInkPath(stroke, { profile: INK_PROFILE_WRITING });
+  assert.ok(writing.length > 0);
+  assert.ok(writing.startsWith("M"));
+  assert.ok(writing.endsWith("Z"));
+  assert.notEqual(writing, brush);
 });
 
 test("sanitize：丢弃 NaN / 空点 / 非法 width；pressures 长度不匹配时只丢压感", () => {

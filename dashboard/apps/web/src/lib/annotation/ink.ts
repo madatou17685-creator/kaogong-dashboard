@@ -22,10 +22,41 @@ export const INK_REFERENCE_WIDTH = 1000;
 export const INK_DEFAULT_COLOR = "#2DD4BF";
 export const INK_DEFAULT_WIDTH = 0.004;
 
+/**
+ * 手写（速算草稿）基础线宽。
+ * 0.005 × 1000 = 5 参考单位，直径区间 4.1–6.0；
+ * 对比 0.004 + thinning 0.45 的 2.38–5.8：细端 +72%，粗细波动 2.4 倍 → 1.5 倍。
+ * 同时 size=5 越过 perfect-freehand 内部硬编码的 END_NOISE_THRESHOLD=3。
+ */
+export const INK_WRITING_WIDTH = 0.005;
+
 export const INK_MIN_PRESSURE = 0.05;
 export const INK_MAX_PRESSURE = 1;
 /** 压感低通：next = prev + (raw - prev) * EMA */
 export const INK_PRESSURE_EMA = 0.6;
+/** 手写模式压感低通：Pencil 压力噪声大，0.35 比 0.6 明显更稳 */
+export const INK_WRITING_PRESSURE_EMA = 0.35;
+/** Apple Pencil 前 1–2 个 pressure 样本常报 0.33/0，预热期固定 0.5 */
+export const INK_PRESSURE_WARMUP = 2;
+
+export interface InkProfile {
+  /** 压感对线宽的影响；0 = 等宽中性笔 */
+  thinning: number;
+  /** 位置流线化；越大越平滑，也越滞手 */
+  streamline: number;
+}
+
+/** 教程批注：保持 M20 之前的渲染口径 */
+export const INK_PROFILE_BRUSH: InkProfile = {
+  thinning: 0.45,
+  streamline: 0.25,
+};
+
+/** 速算手写：中性笔观感，抖动更少、粗细更稳 */
+export const INK_PROFILE_WRITING: InkProfile = {
+  thinning: 0.2,
+  streamline: 0.4,
+};
 
 /** 0.5 参考单位 = 0.0005 归一化 */
 export const INK_MIN_POINT_DISTANCE = 0.5 / INK_REFERENCE_WIDTH;
@@ -79,10 +110,32 @@ export function clampPressure(value: number): number {
 export function smoothPressure(
   previous: number | undefined,
   raw: number,
+  alpha: number = INK_PRESSURE_EMA,
 ): number {
   const clamped = clampPressure(raw);
   if (previous === undefined || !Number.isFinite(previous)) return clamped;
-  return previous + (clamped - previous) * INK_PRESSURE_EMA;
+  return previous + (clamped - previous) * clampAlpha(alpha);
+}
+
+/**
+ * 笔输入的压力样本：前 INK_PRESSURE_WARMUP 个样本固定 0.5，
+ * 避免 Apple Pencil 起笔的 0.33/0 直接把笔画画细，之后再走 EMA。
+ * sampleIndex 是“已存样本数”，首个样本传 0。
+ */
+export function nextPenPressure(
+  previous: number,
+  raw: number,
+  sampleIndex: number,
+): number {
+  if (!Number.isFinite(sampleIndex) || sampleIndex < INK_PRESSURE_WARMUP) {
+    return 0.5;
+  }
+  return smoothPressure(previous, raw, INK_WRITING_PRESSURE_EMA);
+}
+
+function clampAlpha(alpha: number): number {
+  if (!Number.isFinite(alpha)) return INK_PRESSURE_EMA;
+  return Math.min(1, Math.max(0, alpha));
 }
 
 /**
@@ -341,6 +394,8 @@ function outlineToSvgPath(outline: readonly (readonly number[])[]): string {
 export interface BuildInkPathOptions {
   /** 绘制中 false；提交/已保存 true */
   last?: boolean;
+  /** 笔迹参数；缺省沿用教程批注的 brush 口径 */
+  profile?: InkProfile;
 }
 
 /**
@@ -362,12 +417,13 @@ export function buildInkPath(
 
   const simulated =
     stroke.simulated ?? stroke.pressures === undefined;
+  const profile = options.profile ?? INK_PROFILE_BRUSH;
 
   const outline = getStroke(points, {
     size: Math.max(1, stroke.width * INK_REFERENCE_WIDTH),
-    thinning: 0.45,
+    thinning: profile.thinning,
     smoothing: 0.5,
-    streamline: 0.25,
+    streamline: profile.streamline,
     simulatePressure: simulated,
     start: { cap: true, taper: 0 },
     end: { cap: true, taper: 0 },
