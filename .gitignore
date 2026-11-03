@@ -1,10 +1,14 @@
 # 依赖与产物
 node_modules/
 .next/
+.next-standalone/
 out/
 dist/
 build/
 *.tsbuildinfo
+
+# ZCode 站点部署暂存（含 node_modules）与本地预览
+.zcode-site/
 
 # 数据与凭据（绝不入库）
 .secrets/
