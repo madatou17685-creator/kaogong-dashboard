@@ -1646,15 +1646,27 @@ const ss13 = (): CheckResult => {
     problems.push("scratch-pad.tsx 不存在");
   } else {
     expect(scratch.startsWith('"use client";'), 'scratch-pad 缺 "use client"');
-    expect(scratch.includes("buildInkPath"), "草稿板没有复用 buildInkPath");
-    expect(scratch.includes("decimateStroke"), "提交前没有抽稀笔迹");
+    expect(
+      scratch.includes("paintIncremental") && scratch.includes("paintAll"),
+      "草稿板没有用 canvas 增量内核（M21 起必须只补画新一段）",
+    );
+    expect(
+      !scratch.includes("buildInkPath") && !scratch.includes("perfect-freehand"),
+      "草稿板回退到了 SVG/perfect-freehand 全量重算",
+    );
+    expect(
+      !scratch.includes("decimateStroke"),
+      "草稿板又在提交前抽稀（落笔即所见，抬笔不许改形状）",
+    );
     expect(scratch.includes("createHistory"), "草稿板没有撤销历史栈");
     expect(
       scratch.includes("data-suansuan-scratch"),
       "草稿板缺 data-suansuan-scratch 钩子",
     );
-    expect(scratch.includes("data-ink-stroke"), "草稿板缺已提交笔迹标记");
-    expect(scratch.includes("data-ink-live"), "草稿板缺实时笔迹标记");
+    expect(
+      scratch.includes("data-ink-canvas") && scratch.includes("data-ink-count"),
+      "草稿板缺 canvas 笔迹标记（e2e 靠它读笔数）",
+    );
     expect(
       scratch.includes("data-suansuan-question-frame"),
       "书写层没有挂在题干卡片上",
@@ -1689,13 +1701,16 @@ const ss13 = (): CheckResult => {
       "草稿板没有读取合并的指针采样（iPad 240Hz 会被丢成 60Hz）",
     );
     expect(
-      scratch.includes("inkOptionsFromSettings") &&
-        scratch.includes("inkStrokeWidth"),
-      "草稿板没有使用书写笔触参数（粗细/收尖/压感）",
+      scratch.includes("inkStrokeWidth") && scratch.includes("eraserWidth"),
+      "草稿板没有按书写面宽度换算笔触/橡皮口径",
     );
     expect(
-      scratch.includes("hitTestStroke") && scratch.includes("eraserRadius"),
-      "草稿板橡皮没有按线段命中",
+      scratch.includes("eraseAlong") && scratch.includes("kind"),
+      "草稿板橡皮不是像素擦除（M21 起必须能擦半笔且可 undo）",
+    );
+    expect(
+      !scratch.includes('setAttribute("d"'),
+      "草稿板实时层又回到 SVG path 重算",
     );
     expect(
       scratch.includes("bindScrollBlock") && scratch.includes("lockPageScroll"),

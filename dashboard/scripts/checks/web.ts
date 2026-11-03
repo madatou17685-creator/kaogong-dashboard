@@ -3,12 +3,17 @@ import path from "node:path";
 import { PROJECT_ROOT } from "@kg/db";
 import {
   INK_REFERENCE_WIDTH,
-  INK_STROKE_OPTIONS_DEFAULT,
-  INK_TAPER_RATIO,
-  buildInkPath,
   migrateStroke,
   sanitizeStrokes,
 } from "../../apps/web/src/lib/annotation/ink.ts";
+import {
+  INK_DOT_DIAMETER_PX,
+  INK_DOT_STEP_PX,
+  INK_DOTS_PER_PX,
+  INK_HALO_ALPHA,
+  paintIncremental,
+  type InkContext,
+} from "../../apps/web/src/lib/annotation/ink-canvas.ts";
 import type { TutorialStroke } from "../../apps/web/src/lib/annotation/ink.ts";
 import type { CheckGroup, CheckResult } from "./types.ts";
 
@@ -194,20 +199,8 @@ export const webGroup: CheckGroup = {
     },
     {
       id: "WEB-07",
-      name: "批注笔迹内核（1000 参考单位 / v1 迁移 / sanitize）",
+      name: "批注笔迹内核（1000 参考单位 / v1 迁移 / sanitize / canvas 增量）",
       run: async () => {
-        const stroke: TutorialStroke = {
-          points: [
-            [0.1, 0.1],
-            [0.2, 0.2],
-            [0.3, 0.1],
-          ],
-          color: "#2DD4BF",
-          width: 0.004,
-          version: 2,
-          simulated: true,
-        };
-        const pathData = buildInkPath(stroke);
         const legacy = migrateStroke(
           {
             points: [
@@ -239,7 +232,110 @@ export const webGroup: CheckGroup = {
             color: "#2DD4BF",
             width: 0.004,
           },
+          {
+            points: [
+              [0.1, 0.1],
+              [0.2, 0.2],
+            ],
+            color: "#2DD4BF",
+            width: 0.004,
+            kind: "erase",
+          },
         ]);
+
+        // 录制用假 ctx：验证「先光晕后实心」「点间距 ≥1px」「增量只留尾部 3 点」
+        interface Op {
+          kind: string;
+          x: number;
+          y: number;
+          radius: number;
+          alpha: number;
+        }
+        const ops: Op[] = [];
+        const fake: InkContext = {
+          strokeStyle: "",
+          fillStyle: "",
+          lineWidth: 1,
+          lineCap: "round",
+          lineJoin: "round",
+          beginPath() {
+            ops.push({ kind: "begin", x: 0, y: 0, radius: 0, alpha: 0 });
+          },
+          arc(x, y, radius) {
+            const match = /,([0-9.]+)\)$/.exec(String(fake.strokeStyle));
+            ops.push({
+              kind: "arc",
+              x,
+              y,
+              radius,
+              alpha: match ? Number(match[1]) : Number.NaN,
+            });
+          },
+          fill() {
+            ops.push({ kind: "fill", x: 0, y: 0, radius: 0, alpha: 0 });
+          },
+          stroke() {
+            ops.push({ kind: "stroke", x: 0, y: 0, radius: 0, alpha: 0 });
+          },
+          moveTo() {},
+          lineTo() {},
+          clearRect() {},
+        };
+        const live = [
+          { x: 0, y: 0, pressure: 0.5 },
+          { x: 5, y: 1, pressure: 0.5 },
+          { x: 10, y: 4, pressure: 0.5 },
+          { x: 15, y: 9, pressure: 0.5 },
+          { x: 20, y: 16, pressure: 0.5 },
+        ];
+        paintIncremental(fake, live, { red: 1, green: 2, blue: 3 });
+
+        // 每段曲线单独 beginPath：间距只能在同一 pass 内比较，不能跨段
+        const passes: Op[][] = [];
+        let current: Op[] = [];
+        for (const op of ops) {
+          if (op.kind === "begin") {
+            current = [];
+            passes.push(current);
+            continue;
+          }
+          if (op.kind === "arc") current.push(op);
+        }
+        const arcs = passes.flat();
+        const ghostArcs = arcs.filter((op) => Math.abs(op.alpha - 0.1) < 1e-9);
+        const solidArcs = arcs.filter((op) => Math.abs(op.alpha - 1) < 1e-9);
+        const ghostPassIndex = ops.findIndex(
+          (op) => op.kind === "arc" && Math.abs(op.alpha - 0.1) < 1e-9,
+        );
+        const solidPassIndex = ops.findIndex(
+          (op) => op.kind === "arc" && Math.abs(op.alpha - 1) < 1e-9,
+        );
+        // 同一个 pass 内相邻落点的曼哈顿间距必须 ≥1px（阈值本身就是 1）
+        const spacingOk = (list: Op[]): boolean => {
+          for (let index = 1; index < list.length; index += 1) {
+            const prev = list[index - 1];
+            const next = list[index];
+            if (!prev || !next) return false;
+            if (Math.abs(prev.x - next.x) + Math.abs(prev.y - next.y) < 1) {
+              return false;
+            }
+          }
+          return true;
+        };
+        const constOk =
+          INK_DOT_DIAMETER_PX === 2 &&
+          INK_HALO_ALPHA === 0.1 &&
+          INK_DOTS_PER_PX === 20 &&
+          INK_DOT_STEP_PX === 1;
+        const engineOk =
+          live.length === 3 &&
+          ghostArcs.length > 0 &&
+          solidArcs.length > 0 &&
+          ghostPassIndex >= 0 &&
+          solidPassIndex > ghostPassIndex &&
+          ghostArcs.every((op) => Math.abs(op.radius - 2) < 1e-9) &&
+          solidArcs.every((op) => Math.abs(op.radius - 1) < 1e-9) &&
+          passes.every((pass) => spacingOk(pass));
 
         const canvasPath = path.join(
           SRC_DIR,
@@ -256,29 +352,16 @@ export const webGroup: CheckGroup = {
           ? readFileSync(toolbarPath, "utf8")
           : "";
 
-        const pathOk =
-          pathData.length > 0 &&
-          pathData.startsWith("M") &&
-          pathData.endsWith("Z");
         const migrateOk =
           legacy.version === 2 &&
           legacy.points[0]?.[1] === 1 &&
           legacy.simulated === true;
         const sanitizeOk =
-          sanitized.length === 2 &&
+          sanitized.length === 3 &&
           sanitized[0]?.points.length === 1 &&
-          sanitized[1]?.pressures === undefined;
+          sanitized[1]?.pressures === undefined &&
+          sanitized[2]?.kind === "erase";
         const referenceOk = INK_REFERENCE_WIDTH === 1000;
-        // M20.8：对齐上岸啦口径——thinning .58、两端收尖、参数落笔时快照
-        const taperOk =
-          INK_TAPER_RATIO === 1.25 &&
-          INK_STROKE_OPTIONS_DEFAULT.thinning === 0.58 &&
-          INK_STROKE_OPTIONS_DEFAULT.taperRatio > 0 &&
-          buildInkPath({
-            ...stroke,
-            options: INK_STROKE_OPTIONS_DEFAULT,
-          }) !== pathData &&
-          canvas.includes("inkOptionsFromSettings");
         const noStringify =
           canvas.length > 0 &&
           !canvas.includes("savedKey") &&
@@ -287,32 +370,38 @@ export const webGroup: CheckGroup = {
         const scrollOk =
           canvas.includes("bindScrollBlock") &&
           canvas.includes("lockPageScroll");
+        // M21：实时层必须走 canvas 增量内核，不能再回到 SVG 全量重算
         const markersOk =
-          canvas.includes("data-ink-stroke") &&
-          canvas.includes("data-ink-live");
+          canvas.includes("data-ink-canvas") &&
+          canvas.includes("paintIncremental") &&
+          canvas.includes("eraseAlong") &&
+          !canvas.includes("buildInkPath") &&
+          !canvas.includes("requestAnimationFrame");
         const toolbarOk =
           toolbar.includes('role="toolbar"') &&
           toolbar.includes('aria-label="批注工具"');
 
         if (
-          pathOk &&
           migrateOk &&
           sanitizeOk &&
           referenceOk &&
-          taperOk &&
+          constOk &&
+          engineOk &&
           scrollOk &&
           noStringify &&
           markersOk &&
           toolbarOk
         ) {
           return ok(
-            `path ${pathData.length} 字符；v1→v2 y=1；sanitize 2 笔；` +
-              "收尖口径 .58/1.25；书写禁滚；无 JSON.stringify；data-ink 标记齐全；工具栏 aria 齐全",
+            `v1→v2 y=1；sanitize 2 笔；左侧同步 ${live.length} 点；` +
+              `光晕 ${ghostArcs.length} 点 / 实心 ${solidArcs.length} 点，先晕后实；` +
+              "点距 ≥1px；橡皮可重放；canvas 增量 + 无 rAF；工具栏 aria 齐全",
           );
         }
         return fail(
-          `path=${pathOk}(${pathData.length})；migrate=${migrateOk}；` +
-            `sanitize=${sanitizeOk}；ref=${referenceOk}；taper=${taperOk}；` +
+          `migrate=${migrateOk}；sanitize=${sanitizeOk}；` +
+            `ref=${referenceOk}；const=${constOk}；engine=${engineOk}` +
+            `(${live.length}/${ghostArcs.length}/${solidArcs.length})；` +
             `scroll=${scrollOk}；noStringify=${noStringify}；markers=${markersOk}；toolbar=${toolbarOk}`,
           "npm run verify -- --only=WEB-07",
         );

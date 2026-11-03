@@ -515,15 +515,35 @@ window.__kgE2E = {
     var layer = this.inputLayer();
     return layer ? getComputedStyle(layer).pointerEvents : null;
   },
-  inkPaths: function () {
-    return Array.prototype.slice.call(document.querySelectorAll('[data-ink-stroke]'));
+  inkCanvas: function () {
+    return document.querySelector('[data-ink-canvas="annotation"]');
   },
   inkCount: function () {
-    return this.inkPaths().length;
+    var canvas = this.inkCanvas();
+    if (!canvas) return 0;
+    var raw = canvas.getAttribute('data-ink-count');
+    return raw === null ? 0 : parseInt(raw, 10);
   },
-  inkD: function (index) {
-    var path = this.inkPaths()[index || 0];
-    return path ? path.getAttribute('d') : null;
+  /**
+   * 笔迹数据指纹。canvas 版没有 <path d>，用「笔数 + 点数 + 坐标和」
+   * 判断重排/旋转/切编辑态有没有改动笔迹。
+   */
+  inkD: function () {
+    var canvas = this.inkCanvas();
+    return canvas ? canvas.getAttribute('data-ink-signature') : null;
+  },
+  /** 画布上非透明像素数（每 4px 采样一次，够用且便宜） */
+  inkPixels: function () {
+    var canvas = this.inkCanvas();
+    if (!canvas) return 0;
+    var ctx = canvas.getContext('2d');
+    if (!ctx) return 0;
+    var data = ctx.getImageData(0, 0, canvas.width, canvas.height).data;
+    var count = 0;
+    for (var i = 3; i < data.length; i += 16) {
+      if (data[i] > 0) count += 1;
+    }
+    return count;
   },
   scrollToCard: function (index) {
     var card = this.questions()[index];
@@ -926,25 +946,27 @@ async function runAnnotation(
   check(draw, "version", stroke?.version ?? null, 2);
   check(draw, "simulated", stroke?.simulated ?? null, false);
   checkTrue(draw, "aspect > 0", (annotation?.aspect ?? 0) > 0);
+  // M21 起线宽 = 墨点直径 / 书写面宽度，不再是固定的 0.004
   checkTrue(
     draw,
-    "width ≈ 0.004",
-    Math.abs((stroke?.width ?? 0) - 0.004) < 1e-9,
+    "width 落在 (0, 0.02)",
+    (stroke?.width ?? 0) > 0 && (stroke?.width ?? 1) < 0.02,
   );
   checkTrue(
     draw,
-    "已保存 path 数量 >= 1",
+    "已保存笔数 >= 1",
     (await evaluate<number>(cdp, "window.__kgE2E.inkCount()")) >= 1,
   );
   const pathData = await evaluate<string | null>(
     cdp,
     "window.__kgE2E.inkD(0)",
   );
-  checkTrue(draw, "path d 非空", Boolean(pathData));
+  checkTrue(draw, "笔迹指纹非空", Boolean(pathData));
+  // 渲染器换成 canvas 后，判据从「path 里有 Q 曲线」改为「画布上真的有墨」
   checkTrue(
     draw,
-    "path 是填充轮廓（含 Q 曲线）",
-    (pathData ?? "").includes("Q"),
+    "画布上有墨迹像素",
+    (await evaluate<number>(cdp, "window.__kgE2E.inkPixels()")) > 0,
   );
 
   const toolbarRect = await evaluate<ToolbarRect | null>(
@@ -1395,8 +1417,8 @@ async function runAnnotation(
     cdp,
     "window.__kgE2E.inkD(0)",
   );
-  check(expand, "展开后 path d 字符串不变", afterExpandD, beforeExpandD);
-  checkTrue(expand, "d 非空", Boolean(afterExpandD));
+  check(expand, "展开后笔迹指纹不变", afterExpandD, beforeExpandD);
+  checkTrue(expand, "笔迹指纹非空", Boolean(afterExpandD));
   checkTrue(
     expand,
     "展开后重新进入批注",
@@ -1405,7 +1427,7 @@ async function runAnnotation(
   await sleep(450);
   check(
     expand,
-    "批注态 path d 字符串不变",
+    "批注态笔迹指纹不变",
     await evaluate<string | null>(cdp, "window.__kgE2E.inkD(0)"),
     beforeExpandD,
   );
@@ -1422,7 +1444,7 @@ async function runAnnotation(
   await sleep(600);
   check(
     rotate,
-    "旋转后 path d 字符串不变",
+    "旋转后笔迹指纹不变",
     await evaluate<string | null>(cdp, "window.__kgE2E.inkD(0)"),
     beforeExpandD,
   );

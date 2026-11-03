@@ -13,22 +13,17 @@ import {
 import { cn } from "@/lib/cn";
 
 /**
- * 笔触参数（M20.8）
+ * 笔触参数（M21）
  *
- * - 四个滑杆对齐上岸啦：笔触大小 / 变细程度 / 平滑度 / 流畅度
- * - 参数只影响之后写的笔：落笔时快照进 stroke.options
+ * - 只有「笔触大小」一项：粉笔内核的墨点直径恒定，没有变细/平滑/流畅
+ * - 参数只影响之后写的笔：落笔时换算进 stroke.width
  * - localStorage 全局共享；隐私模式下读失败回落默认值
  */
 
 const BUTTON =
   "inline-flex size-11 shrink-0 items-center justify-center rounded-[8px] transition-colors text-muted hover:bg-surface hover:text-ink";
 
-const SETTING_KEYS: InkSettingKey[] = [
-  "sizePx",
-  "thinning",
-  "smoothing",
-  "streamline",
-];
+const SETTING_KEYS: InkSettingKey[] = ["sizePx"];
 
 /** 读取失败/未授权（隐私模式）一律用默认值，不抛错 */
 function readInkSettings(): InkSettings {

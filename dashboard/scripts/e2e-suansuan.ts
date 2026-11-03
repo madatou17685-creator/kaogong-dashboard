@@ -402,8 +402,10 @@ window.__ss = {
       input.getBoundingClientRect().top + 1;
   },
   scratchCount: function () {
-    var panel = document.querySelector('[data-suansuan-scratch]');
-    return panel ? panel.querySelectorAll('[data-ink-stroke]').length : -1;
+    var canvas = document.querySelector('[data-ink-canvas="scratch"]');
+    if (!canvas) return -1;
+    var raw = canvas.getAttribute('data-ink-count');
+    return raw === null ? -1 : parseInt(raw, 10);
   },
   scratchTool: function () {
     var surface = document.querySelector('[data-suansuan-scratch-surface]');

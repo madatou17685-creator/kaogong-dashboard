@@ -1,10 +1,8 @@
 "use client";
 
 import {
-  memo,
   useCallback,
   useEffect,
-  useMemo,
   useRef,
   useState,
   type PointerEvent as ReactPointerEvent,
@@ -14,19 +12,27 @@ import {
   INK_MIN_POINT_DISTANCE,
   INK_REFERENCE_WIDTH,
   INK_RULED_SPACING_PX,
-  buildInkPath,
   clampPressure,
-  decimateStroke,
-  eraserRadius,
-  hitTestStroke,
+  eraserWidth,
+  inkSignature,
+  isEraseStroke,
   prepareStrokes,
   resolveAspect,
+  strokeDotDiameter,
+  strokePixels,
   type TutorialStroke,
 } from "@/lib/annotation/ink";
+import { inkStrokeWidth } from "@/lib/annotation/ink-settings";
 import {
-  inkOptionsFromSettings,
-  inkStrokeWidth,
-} from "@/lib/annotation/ink-settings";
+  clientToPixel,
+  eraseAlong,
+  extraPoint,
+  paintAll,
+  paintIncremental,
+  parseInkColor,
+  trimToLimit,
+  type InkPixel,
+} from "@/lib/annotation/ink-canvas";
 import {
   bindScrollBlock,
   lockPageScroll,
@@ -53,10 +59,13 @@ import { useTutorialProgress } from "@/components/tutorial/use-tutorial-progress
 import { cn } from "@/lib/cn";
 
 /**
- * 每题批注（T9.11b）
+ * 每题批注（T9.11b，M21 改为 canvas 增量内核）
  *
- * - 已保存笔画：每条一个 memo 化 <path>，d 由 buildInkPath 计算
- * - 当前笔画：一个 <path>，rAF 里只改 d
+ * - 渲染内核 `ink-canvas.ts`：每个 pointermove 只补画新到达的一段，
+ *   已画部分永不重绘；无滤波、无抽稀 → 零延迟、抬笔不改形状
+ * - 画布 1:1 CSS 像素（不乘 DPR）；高度 = 宽度 × viewAspect，
+ *   viewAspect 取「保存时比例」与「当前比例」的较大值，题干变高不拉伸旧笔迹
+ * - 橡皮是像素擦除，以 `kind:"erase"` 的笔画进历史栈
  * - 输入层：透明 div，Pointer Events；笔/鼠标书写，手机触屏兜底
  * - 坐标：x/宽、y/宽（v2）；旧数据按 aspect 迁移
  * - 只保存有笔画的题；localStorage key 不变
@@ -64,45 +73,44 @@ import { cn } from "@/lib/cn";
 
 type DrawingTool = "brush" | "eraser";
 
-type Point = [number, number];
-
-interface ActiveStroke {
+interface ActiveGesture {
   pointerId: number;
   tool: DrawingTool;
   rect: DOMRect;
-  stroke: TutorialStroke | null;
-  raf: number | null;
-  changed: boolean;
-}
-
-const InkStrokePath = memo(function InkStrokePath({
-  stroke,
-}: {
+  /** 画布 backing store 宽度；归一化坐标 = 像素 / 它 */
+  canvasWidth: number;
+  /** 实时绘制队列：paintIncremental 会 shift，只留最后 3 个点 */
+  live: InkPixel[];
+  /** 完整笔迹（归一化），抬笔时落库 */
   stroke: TutorialStroke;
-}) {
-  const d = useMemo(() => buildInkPath(stroke), [stroke]);
-  return <path data-ink-stroke fill={stroke.color} d={d} />;
-});
-InkStrokePath.displayName = "InkStrokePath";
-
-function pointFromClient(
-  clientX: number,
-  clientY: number,
-  rect: DOMRect,
-): Point | null {
-  if (rect.width <= 0 || rect.height <= 0) return null;
-  const x = (clientX - rect.left) / rect.width;
-  const maxY = rect.height / rect.width;
-  const y = (clientY - rect.top) / rect.width;
-  return [
-    Math.min(1, Math.max(0, x)),
-    Math.min(maxY, Math.max(0, y)),
-  ];
+  firstMove: boolean;
+  moved: boolean;
+  /** 最近一次事件时间；用来判定「pointerup 丢失」的僵死手势 */
+  lastAt: number;
 }
+
+/**
+ * 手势僵死阈值：pointerup 丢失时 activeRef 会一直占着，
+ * 之后所有 pointerdown 都被忽略，批注就再也写不进去了。
+ */
+const INK_GESTURE_STALE_MS = 1200;
 
 function aspectFromRect(rect: DOMRect): number | undefined {
   if (rect.width > 0 && rect.height > 0) return rect.height / rect.width;
   return undefined;
+}
+
+/** 画布上下文初始化；改 canvas.width 会重置这些状态，所以每次取 ctx 都要设 */
+function prepareContext(
+  canvas: HTMLCanvasElement,
+): CanvasRenderingContext2D | null {
+  const ctx = canvas.getContext("2d", { alpha: true });
+  if (!ctx) return null;
+  ctx.lineCap = "round";
+  ctx.lineJoin = "round";
+  ctx.imageSmoothingEnabled = true;
+  ctx.imageSmoothingQuality = "high";
+  return ctx;
 }
 
 export function AnnotationCanvas({
@@ -132,11 +140,12 @@ export function AnnotationCanvas({
 
   const containerRef = useRef<HTMLDivElement | null>(null);
   const editLayerRef = useRef<HTMLDivElement | null>(null);
+  const canvasRef = useRef<HTMLCanvasElement | null>(null);
+  const ctxRef = useRef<CanvasRenderingContext2D | null>(null);
   const scrollUnlockRef = useRef<(() => void) | null>(null);
-  const livePathRef = useRef<SVGPathElement | null>(null);
   const strokesRef = useRef<TutorialStroke[]>([]);
   const historyRef = useRef<InkHistory>(history);
-  const activeRef = useRef<ActiveStroke | null>(null);
+  const activeRef = useRef<ActiveGesture | null>(null);
   const wasEditingRef = useRef(false);
   const finishRef = useRef<() => void>(() => {});
 
@@ -157,13 +166,15 @@ export function AnnotationCanvas({
   );
   const aspectForSave =
     size.width > 0 && currentAspect > 0 ? currentAspect : undefined;
-  const svgHeight = size.width > 0 ? size.width * viewAspect : 0;
+  // 画布 CSS 像素高度；与 backing store 高度一致，保证 1:1
+  const canvasHeight = size.width > 0 ? Math.round(size.width * viewAspect) : 0;
   // 淡横线：按 CSS px 间距换算到 viewBox
   const ruledUnit = size.width > 0 ? INK_REFERENCE_WIDTH / size.width : 0;
   const ruledCount =
     size.width > 0 && size.height > 0
       ? Math.floor(size.height / INK_RULED_SPACING_PX)
       : 0;
+  const inkCount = strokes.filter((stroke) => !isEraseStroke(stroke)).length;
 
   const applyStrokes = useCallback((next: TutorialStroke[]) => {
     strokesRef.current = next;
@@ -175,21 +186,67 @@ export function AnnotationCanvas({
     setHistory(next);
   }, []);
 
+  /** 整屏重放：undo / redo / 清空 / 改尺寸 / 切编辑态都走这里 */
+  const replay = useCallback((list: readonly TutorialStroke[]) => {
+    const canvas = canvasRef.current;
+    const ctx = ctxRef.current;
+    if (!canvas || !ctx || canvas.width <= 0 || canvas.height <= 0) return;
+
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    for (const stroke of list) {
+      if (isEraseStroke(stroke)) {
+        const points = strokePixels(stroke, canvas.width);
+        const radius = (stroke.width * canvas.width) / 2;
+        const first = points[0];
+        if (!first) continue;
+        if (points.length === 1) {
+          eraseAlong(ctx, first, undefined, radius);
+          continue;
+        }
+        for (let index = 1; index < points.length; index += 1) {
+          const current = points[index];
+          if (!current) continue;
+          eraseAlong(ctx, current, points[index - 1], radius);
+        }
+        continue;
+      }
+      paintAll(
+        ctx,
+        strokePixels(stroke, canvas.width),
+        parseInkColor(stroke.color),
+        strokeDotDiameter(stroke, canvas.width),
+      );
+    }
+  }, []);
+
+  // 挂载时先同步量一次容器。
+  // ResizeObserver 的首帧通知在后台标签页 / 被遮挡时不派发，只靠它会让画布
+  // 停在 1×1；getBoundingClientRect 是同步的。
   useEffect(() => {
     const container = containerRef.current;
     if (!container) return;
-    const observer = new ResizeObserver((entries) => {
-      const rect = entries[0]?.contentRect;
-      if (!rect) return;
-      setSize((prev) =>
-        prev.width === rect.width && prev.height === rect.height
-          ? prev
-          : { width: rect.width, height: rect.height },
-      );
-    });
-    observer.observe(container);
-    return () => observer.disconnect();
+    const rect = container.getBoundingClientRect();
+    if (!(rect.width > 0) || !(rect.height > 0)) return;
+    setSize((prev) =>
+      prev.width === rect.width && prev.height === rect.height
+        ? prev
+        : { width: rect.width, height: rect.height },
+    );
   }, []);
+
+  // 画布尺寸 = 书写面 CSS 尺寸（1:1，不乘 DPR）；改尺寸会清空位图，必须重放。
+  // 必须排在「读数据 → 重放」的 effect 之前，保证它们重放时画布已是新尺寸。
+  useEffect(() => {
+    const canvas = canvasRef.current;
+    if (!canvas) return;
+    const width = Math.max(1, Math.round(size.width));
+    const height = Math.max(1, canvasHeight);
+    if (canvas.width === width && canvas.height === height) return;
+    canvas.width = width;
+    canvas.height = height;
+    ctxRef.current = prepareContext(canvas);
+    replay(strokesRef.current);
+  }, [canvasHeight, replay, size.width]);
 
   // 非编辑态：从 provider 的已保存数据渲染。
   // 依赖用 updatedAt + aspect；strokes 用引用比较，不做 JSON.stringify。
@@ -198,11 +255,13 @@ export function AnnotationCanvas({
     const next = prepareStrokes(savedStrokes, migrationAspect);
     applyStrokes(next);
     applyHistory(createHistory(next));
+    replay(next);
   }, [
     applyHistory,
     applyStrokes,
     editing,
     migrationAspect,
+    replay,
     savedStrokes,
     savedUpdatedAt,
   ]);
@@ -218,18 +277,16 @@ export function AnnotationCanvas({
     const next = prepareStrokes(savedStrokes, migrationAspect);
     applyStrokes(next);
     applyHistory(createHistory(next));
+    replay(next);
   }, [
     applyHistory,
     applyStrokes,
     editing,
     migrationAspect,
+    replay,
     savedStrokes,
     savedUpdatedAt,
   ]);
-
-  const clearLivePath = useCallback(() => {
-    livePathRef.current?.setAttribute("d", "");
-  }, []);
 
   /**
    * 一笔期间锁住整页滚动：手掌落在书写层之外时也不会把页面带走。
@@ -255,110 +312,59 @@ export function AnnotationCanvas({
   // 退出编辑/卸载时兜底释放，避免页面永久滚不动
   useEffect(() => unlockDrawingScroll, [unlockDrawingScroll]);
 
-  const scheduleLive = useCallback((active: ActiveStroke) => {
-    if (active.raf !== null) return;
-    active.raf = window.requestAnimationFrame(() => {
-      active.raf = null;
-      if (activeRef.current !== active) return;
-      const stroke = active.stroke;
-      const path = livePathRef.current;
-      if (!stroke || !path) return;
-      path.setAttribute("d", buildInkPath(stroke));
-    });
-  }, []);
-
-  const appendPoints = useCallback(
-    (active: ActiveStroke, events: PointerEvent[]) => {
-      const stroke = active.stroke;
-      if (!stroke) return;
-      const isPen = stroke.simulated === false;
-
-      for (const event of events) {
-        const point = pointFromClient(
-          event.clientX,
-          event.clientY,
-          active.rect,
-        );
-        if (!point) continue;
-        const last = stroke.points[stroke.points.length - 1];
-        if (
-          last &&
-          Math.hypot(point[0] - last[0], point[1] - last[1]) <
-            INK_MIN_POINT_DISTANCE
-        ) {
-          continue;
-        }
-        stroke.points.push(point);
-        if (isPen) {
-          // 压感直通（上岸啦同口径）：原样存，渲染交给 perfect-freehand
-          if (!stroke.pressures) stroke.pressures = [];
-          stroke.pressures.push(clampPressure(event.pressure));
-        }
-      }
-    },
-    [],
-  );
-
-  const eraseAt = useCallback(
-    (point: Point, rect: DOMRect, active: ActiveStroke) => {
-      if (rect.width <= 0) return;
-      // 整笔删除，命中按折线（线段距离）算，半径 = (橡皮 + 笔触) / 2
-      const radius = eraserRadius(rect.width, inkSettings.sizePx);
-      const current = strokesRef.current;
-      const next = current.filter(
-        (stroke) => !hitTestStroke(point, stroke, radius),
-      );
-      if (next.length === current.length) return;
-      applyStrokes(next);
-      active.changed = true;
-    },
-    [applyStrokes, inkSettings.sizePx],
-  );
-
   const finishPointer = useCallback(
     (pointerId?: number) => {
       const active = activeRef.current;
       if (!active) return;
       if (pointerId !== undefined && active.pointerId !== pointerId) return;
       activeRef.current = null;
-      if (active.raf !== null) {
-        window.cancelAnimationFrame(active.raf);
-        active.raf = null;
+
+      const ctx = ctxRef.current;
+      if (active.moved && active.live.length > 0) {
+        const last = active.live[active.live.length - 1];
+        const previous = active.live[active.live.length - 2];
+        if (active.tool === "eraser" && ctx && last) {
+          const radius = (active.stroke.width * active.canvasWidth) / 2;
+          eraseAlong(ctx, last, previous, radius);
+        } else if (ctx) {
+          paintIncremental(
+            ctx,
+            active.live,
+            parseInkColor(active.stroke.color),
+            strokeDotDiameter(active.stroke, active.canvasWidth),
+          );
+        }
+      }
+
+      unlockDrawingScroll();
+
+      // 与粉笔一致：少于 2 个点的「点一下」不留墨
+      if (active.stroke.points.length < 2) {
+        if (active.moved) replay(strokesRef.current);
+        return;
       }
 
       const saveAspect = aspectFromRect(active.rect) ?? aspectForSave;
-
-      if (active.tool === "eraser") {
-        if (active.changed) {
-          const next = strokesRef.current;
-          applyHistory(push(historyRef.current, next));
-          setAnnotation(blockId, next, saveAspect);
-        }
-        unlockDrawingScroll();
-        return;
+      const points = trimToLimit(active.stroke.points);
+      const committed: TutorialStroke = { ...active.stroke, points };
+      if (active.stroke.pressures) {
+        committed.pressures = trimToLimit(active.stroke.pressures).slice(
+          0,
+          points.length,
+        );
       }
 
-      const stroke = active.stroke;
-      if (!stroke || stroke.points.length === 0) {
-        clearLivePath();
-        unlockDrawingScroll();
-        return;
-      }
-
-      const committed = decimateStroke(stroke);
       const next = [...strokesRef.current, committed];
       applyStrokes(next);
       applyHistory(push(historyRef.current, next));
       setAnnotation(blockId, next, saveAspect);
-      clearLivePath();
-      unlockDrawingScroll();
     },
     [
       applyHistory,
       applyStrokes,
       aspectForSave,
       blockId,
-      clearLivePath,
+      replay,
       setAnnotation,
       unlockDrawingScroll,
     ],
@@ -387,6 +393,22 @@ export function AnnotationCanvas({
       document.removeEventListener("visibilitychange", onVisibility);
     };
   }, [editing]);
+
+  useEffect(() => {
+    const container = containerRef.current;
+    if (!container) return;
+    const observer = new ResizeObserver((entries) => {
+      const rect = entries[0]?.contentRect;
+      if (!rect) return;
+      setSize((prev) =>
+        prev.width === rect.width && prev.height === rect.height
+          ? prev
+          : { width: rect.width, height: rect.height },
+      );
+    });
+    observer.observe(container);
+    return () => observer.disconnect();
+  }, []);
 
   useEffect(() => {
     if (!editing) return;
@@ -423,10 +445,20 @@ export function AnnotationCanvas({
       strokesRef.current = next.present;
       setStrokes(next.present);
       setAnnotation(blockId, next.present, aspectForSave);
+      replay(next.present);
     };
     document.addEventListener("keydown", onKeyDown);
     return () => document.removeEventListener("keydown", onKeyDown);
-  }, [aspectForSave, blockId, editing, onExit, setAnnotation]);
+  }, [aspectForSave, blockId, editing, onExit, replay, setAnnotation]);
+
+  const eraseAlongPath = useCallback(
+    (from: InkPixel | undefined, to: InkPixel, radius: number) => {
+      const ctx = ctxRef.current;
+      if (!ctx) return;
+      eraseAlong(ctx, to, from, radius);
+    },
+    [],
+  );
 
   const onPointerDown = (event: ReactPointerEvent<HTMLDivElement>) => {
     if (!editing) return;
@@ -434,11 +466,27 @@ export function AnnotationCanvas({
     const pointerType = event.pointerType || "mouse";
     if (pointerType === "pen") markPenSeen();
     if (pointerType === "touch" && hasSeenPen()) return;
-    if (activeRef.current) return;
+    const running = activeRef.current;
+    if (running) {
+      const stale = Date.now() - running.lastAt > INK_GESTURE_STALE_MS;
+      if (running.pointerId === event.pointerId || stale) {
+        activeRef.current = null;
+        unlockDrawingScroll();
+        if (running.moved) replay(strokesRef.current);
+      } else {
+        return;
+      }
+    }
 
     const rect = event.currentTarget.getBoundingClientRect();
-    if (rect.width <= 0 || rect.height <= 0) return;
-    const point = pointFromClient(event.clientX, event.clientY, rect);
+    const canvas = canvasRef.current;
+    if (!canvas || rect.width <= 0 || rect.height <= 0) return;
+    const point = clientToPixel(
+      event.clientX,
+      event.clientY,
+      rect,
+      canvas.width,
+    );
     if (!point) return;
 
     event.preventDefault();
@@ -451,34 +499,31 @@ export function AnnotationCanvas({
     }
 
     const isPen = pointerType === "pen";
-    const active: ActiveStroke = {
-      pointerId: event.pointerId,
-      tool,
-      rect,
-      stroke: null,
-      raf: null,
-      changed: false,
-    };
-
-    if (tool === "eraser") {
-      activeRef.current = active;
-      eraseAt(point, rect, active);
-      return;
-    }
-
+    const isErase = tool === "eraser";
     const stroke: TutorialStroke = {
-      points: [point],
+      points: [[point.x / canvas.width, point.y / canvas.width]],
       color: INK_DEFAULT_COLOR,
-      // 落笔时快照笔触参数；旧笔没有 options，走 LEGACY 口径
-      width: inkStrokeWidth(inkSettings, rect.width),
+      // 落笔时换算：之后调参数不影响这一笔
+      width: isErase
+        ? eraserWidth(rect.width)
+        : inkStrokeWidth(inkSettings, rect.width),
       version: 2,
+      kind: isErase ? "erase" : "ink",
       simulated: !isPen,
-      options: inkOptionsFromSettings(inkSettings),
     };
     if (isPen) stroke.pressures = [clampPressure(event.pressure)];
-    active.stroke = stroke;
-    activeRef.current = active;
-    scheduleLive(active);
+
+    activeRef.current = {
+      pointerId: event.pointerId,
+      tool: isErase ? "eraser" : "brush",
+      rect,
+      canvasWidth: canvas.width,
+      live: [point],
+      stroke,
+      firstMove: true,
+      moved: false,
+      lastAt: Date.now(),
+    };
   };
 
   const onPointerMove = (event: ReactPointerEvent<HTMLDivElement>) => {
@@ -487,31 +532,90 @@ export function AnnotationCanvas({
 
     const active = activeRef.current;
     if (!active || active.pointerId !== event.pointerId) return;
+    active.lastAt = Date.now();
+    const ctx = ctxRef.current;
+    if (!ctx) return;
 
     const native = event.nativeEvent;
     const coalesced =
       typeof native.getCoalescedEvents === "function"
         ? native.getCoalescedEvents()
         : [];
-    const events = coalesced.length > 0 ? coalesced : [native];
+    const events: PointerEvent[] =
+      coalesced.length > 0 ? coalesced : [native];
+    const isErase = active.tool === "eraser";
+    const isPen = event.pointerType === "pen";
+    const frameColor = parseInkColor(active.stroke.color);
+    const dotDiameter = strokeDotDiameter(active.stroke, active.canvasWidth);
+    const eraseRadius = (active.stroke.width * active.canvasWidth) / 2;
+    const minDistance = INK_MIN_POINT_DISTANCE * active.canvasWidth;
 
-    if (active.tool === "eraser") {
-      for (const item of events) {
-        const point = pointFromClient(
-          item.clientX,
-          item.clientY,
-          active.rect,
-        );
-        if (point) eraseAt(point, active.rect, active);
+    for (const sample of events) {
+      const point = clientToPixel(
+        sample.clientX,
+        sample.clientY,
+        active.rect,
+        active.canvasWidth,
+      );
+      if (!point) continue;
+
+      const previous = active.live[active.live.length - 1];
+      if (
+        previous &&
+        Math.hypot(point.x - previous.x, point.y - previous.y) < minDistance
+      ) {
+        continue;
       }
-      return;
+
+      // 起笔补一个「前置点」：让样条从落笔点精确起步
+      if (active.firstMove && previous) {
+        const pre = extraPoint(previous, point);
+        active.live.unshift(pre);
+        active.stroke.points.unshift([
+          pre.x / active.canvasWidth,
+          pre.y / active.canvasWidth,
+        ]);
+        if (isPen && active.stroke.pressures) {
+          active.stroke.pressures.unshift(clampPressure(pre.pressure));
+        }
+        active.firstMove = false;
+      }
+
+      active.live.push(point);
+      active.stroke.points.push([
+        point.x / active.canvasWidth,
+        point.y / active.canvasWidth,
+      ]);
+      if (isPen) {
+        if (!active.stroke.pressures) active.stroke.pressures = [];
+        active.stroke.pressures.push(clampPressure(sample.pressure));
+      }
+      active.moved = true;
+
+      if (isErase) {
+        eraseAlongPath(
+          active.live[active.live.length - 2],
+          point,
+          eraseRadius,
+        );
+      } else {
+        paintIncremental(ctx, active.live, frameColor, dotDiameter);
+      }
     }
 
-    appendPoints(active, events);
-    scheduleLive(active);
+    event.preventDefault();
   };
 
   const onPointerEnd = (event: ReactPointerEvent<HTMLDivElement>) => {
+    if (event.type === "pointercancel") {
+      const active = activeRef.current;
+      if (active && active.pointerId === event.pointerId) {
+        activeRef.current = null;
+        unlockDrawingScroll();
+        if (active.moved) replay(strokesRef.current);
+      }
+      return;
+    }
     finishPointer(event.pointerId);
   };
 
@@ -525,7 +629,8 @@ export function AnnotationCanvas({
     strokesRef.current = next.present;
     setStrokes(next.present);
     setAnnotation(blockId, next.present, aspectForSave);
-  }, [aspectForSave, blockId, setAnnotation]);
+    replay(next.present);
+  }, [aspectForSave, blockId, replay, setAnnotation]);
 
   const handleRedo = useCallback(() => {
     finishRef.current();
@@ -537,7 +642,8 @@ export function AnnotationCanvas({
     strokesRef.current = next.present;
     setStrokes(next.present);
     setAnnotation(blockId, next.present, aspectForSave);
-  }, [aspectForSave, blockId, setAnnotation]);
+    replay(next.present);
+  }, [aspectForSave, blockId, replay, setAnnotation]);
 
   const handleClear = useCallback(() => {
     finishRef.current();
@@ -549,7 +655,8 @@ export function AnnotationCanvas({
     strokesRef.current = [];
     setStrokes([]);
     setAnnotation(blockId, []);
-  }, [blockId, setAnnotation]);
+    replay([]);
+  }, [blockId, replay, setAnnotation]);
 
   const chooseTool = (next: AnnotationTool) => {
     if (next === tool) return;
@@ -568,18 +675,14 @@ export function AnnotationCanvas({
         className="pointer-events-none absolute inset-0 z-10"
       >
         <div className="absolute inset-0 overflow-hidden">
-          <svg
-            role="img"
-            aria-label={`题目批注，共 ${strokes.length} 笔`}
-            viewBox={`0 0 ${INK_REFERENCE_WIDTH} ${viewAspect * INK_REFERENCE_WIDTH}`}
-            width="100%"
-            height={svgHeight}
-            preserveAspectRatio="none"
-            className="pointer-events-none block"
-          >
-            <title>{`题目批注，共 ${strokes.length} 笔`}</title>
-            {ruledCount > 0 ? (
-              <g className="text-line" opacity={0.55} aria-hidden>
+          {ruledCount > 0 ? (
+            <svg
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-0 h-full w-full text-line"
+              viewBox={`0 0 ${INK_REFERENCE_WIDTH} ${viewAspect * INK_REFERENCE_WIDTH}`}
+              preserveAspectRatio="none"
+            >
+              <g opacity={0.55}>
                 {Array.from({ length: ruledCount }, (_, index) => {
                   const y = (index + 1) * INK_RULED_SPACING_PX * ruledUnit;
                   return (
@@ -596,17 +699,19 @@ export function AnnotationCanvas({
                   );
                 })}
               </g>
-            ) : null}
-            {strokes.map((stroke, index) => (
-              <InkStrokePath key={index} stroke={stroke} />
-            ))}
-            <path
-              ref={livePathRef}
-              data-ink-live
-              fill={INK_DEFAULT_COLOR}
-              d=""
-            />
-          </svg>
+            </svg>
+          ) : null}
+
+          <canvas
+            ref={canvasRef}
+            role="img"
+            aria-label={`题目批注，共 ${inkCount} 笔`}
+            data-ink-canvas="annotation"
+            data-ink-count={inkCount}
+            data-ink-signature={inkSignature(strokes)}
+            style={{ height: canvasHeight > 0 ? `${canvasHeight}px` : undefined }}
+            className="pointer-events-none absolute inset-x-0 top-0 w-full"
+          />
         </div>
 
         <div
