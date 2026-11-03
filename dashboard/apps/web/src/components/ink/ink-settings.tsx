@@ -1,0 +1,223 @@
+"use client";
+
+import { useCallback, useEffect, useRef, useState } from "react";
+import { RotateCcw, SlidersHorizontal } from "lucide-react";
+import {
+  INK_SETTING_RANGES,
+  INK_SETTINGS_DEFAULT,
+  INK_SETTINGS_STORAGE_KEY,
+  sanitizeInkSettings,
+  type InkSettingKey,
+  type InkSettings,
+} from "@/lib/annotation/ink-settings";
+import { cn } from "@/lib/cn";
+
+/**
+ * 笔触参数（M20.8）
+ *
+ * - 四个滑杆对齐上岸啦：笔触大小 / 变细程度 / 平滑度 / 流畅度
+ * - 参数只影响之后写的笔：落笔时快照进 stroke.options
+ * - localStorage 全局共享；隐私模式下读失败回落默认值
+ */
+
+const BUTTON =
+  "inline-flex size-11 shrink-0 items-center justify-center rounded-[8px] transition-colors text-muted hover:bg-surface hover:text-ink";
+
+const SETTING_KEYS: InkSettingKey[] = [
+  "sizePx",
+  "thinning",
+  "smoothing",
+  "streamline",
+];
+
+/** 读取失败/未授权（隐私模式）一律用默认值，不抛错 */
+function readInkSettings(): InkSettings {
+  if (typeof window === "undefined") return { ...INK_SETTINGS_DEFAULT };
+  try {
+    const raw = window.localStorage.getItem(INK_SETTINGS_STORAGE_KEY);
+    if (!raw) return { ...INK_SETTINGS_DEFAULT };
+    return sanitizeInkSettings(JSON.parse(raw) as unknown);
+  } catch {
+    return { ...INK_SETTINGS_DEFAULT };
+  }
+}
+
+function writeInkSettings(settings: InkSettings): void {
+  if (typeof window === "undefined") return;
+  try {
+    window.localStorage.setItem(
+      INK_SETTINGS_STORAGE_KEY,
+      JSON.stringify(settings),
+    );
+  } catch {
+    // 隐私模式/配额满：只影响下次默认值，不影响本次书写
+  }
+}
+
+export interface UseInkSettings {
+  settings: InkSettings;
+  update: (patch: Partial<InkSettings>) => void;
+  reset: () => void;
+}
+
+/** 首帧用默认值，挂载后再读 localStorage，避免 SSR/CSR 不一致 */
+export function useInkSettings(): UseInkSettings {
+  const [settings, setSettings] = useState<InkSettings>({
+    ...INK_SETTINGS_DEFAULT,
+  });
+
+  useEffect(() => {
+    setSettings(readInkSettings());
+  }, []);
+
+  const update = useCallback((patch: Partial<InkSettings>) => {
+    setSettings((previous) => {
+      const next = sanitizeInkSettings({ ...previous, ...patch });
+      writeInkSettings(next);
+      return next;
+    });
+  }, []);
+
+  const reset = useCallback(() => {
+    const next = { ...INK_SETTINGS_DEFAULT };
+    writeInkSettings(next);
+    setSettings(next);
+  }, []);
+
+  return { settings, update, reset };
+}
+
+function formatValue(key: InkSettingKey, value: number): string {
+  const range = INK_SETTING_RANGES[key];
+  if (key === "sizePx") return `${value.toFixed(range.digits)}${range.unit ?? ""}`;
+  return value.toFixed(range.digits);
+}
+
+export interface InkSettingsPanelProps {
+  settings: InkSettings;
+  onChange: (patch: Partial<InkSettings>) => void;
+  onReset: () => void;
+}
+
+export function InkSettingsPanel({
+  settings,
+  onChange,
+  onReset,
+}: InkSettingsPanelProps) {
+  return (
+    <div
+      data-ink-settings="true"
+      role="group"
+      aria-label="笔触设置"
+      className="w-60 rounded-card border border-line bg-surface p-3"
+    >
+      {SETTING_KEYS.map((key) => {
+        const range = INK_SETTING_RANGES[key];
+        const value = settings[key];
+        return (
+          <label key={key} className="mb-3 block last:mb-0">
+            <span className="flex items-center justify-between text-[11px] text-muted">
+              <span>{range.label}</span>
+              <span className="font-mono tabular-nums text-ink">
+                {formatValue(key, value)}
+              </span>
+            </span>
+            <input
+              type="range"
+              min={range.min}
+              max={range.max}
+              step={range.step}
+              value={value}
+              aria-label={range.label}
+              onChange={(event) =>
+                onChange({ [key]: Number(event.target.value) })
+              }
+              className="mt-1.5 h-2 w-full cursor-pointer appearance-none rounded-full bg-surface-2 accent-accent"
+            />
+          </label>
+        );
+      })}
+
+      <div className="mt-1 flex items-center justify-between border-t border-line pt-2">
+        <span className="text-[10px] leading-relaxed text-subtle">
+          只影响之后写的笔
+        </span>
+        <button
+          type="button"
+          onClick={onReset}
+          aria-label="恢复默认笔触"
+          className="inline-flex min-h-9 items-center gap-1 rounded-[6px] border border-line bg-surface-2 px-2 text-[11px] text-muted hover:text-ink"
+        >
+          <RotateCcw className="size-3.5" aria-hidden />
+          恢复默认
+        </button>
+      </div>
+    </div>
+  );
+}
+
+export interface InkSettingsButtonProps extends InkSettingsPanelProps {
+  /** 面板相对触发按钮的方向；固定底栏用 up */
+  placement?: "up" | "down";
+  className?: string;
+}
+
+export function InkSettingsButton({
+  settings,
+  onChange,
+  onReset,
+  placement = "up",
+  className,
+}: InkSettingsButtonProps) {
+  const [open, setOpen] = useState(false);
+  const rootRef = useRef<HTMLDivElement | null>(null);
+
+  useEffect(() => {
+    if (!open) return;
+    const onPointerDown = (event: PointerEvent) => {
+      const target = event.target;
+      if (!(target instanceof Node)) return;
+      if (rootRef.current?.contains(target)) return;
+      setOpen(false);
+    };
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") setOpen(false);
+    };
+    document.addEventListener("pointerdown", onPointerDown, true);
+    document.addEventListener("keydown", onKeyDown);
+    return () => {
+      document.removeEventListener("pointerdown", onPointerDown, true);
+      document.removeEventListener("keydown", onKeyDown);
+    };
+  }, [open]);
+
+  return (
+    <div ref={rootRef} className={cn("relative", className)}>
+      <button
+        type="button"
+        onClick={() => setOpen((value) => !value)}
+        aria-label="笔触设置"
+        aria-expanded={open}
+        title="笔触设置"
+        className={cn(BUTTON, open && "bg-accent/15 text-accent")}
+      >
+        <SlidersHorizontal className="size-5" aria-hidden />
+      </button>
+
+      {open ? (
+        <div
+          className={cn(
+            "absolute right-0 z-50",
+            placement === "up" ? "bottom-full mb-2" : "top-full mt-2",
+          )}
+        >
+          <InkSettingsPanel
+            settings={settings}
+            onChange={onChange}
+            onReset={onReset}
+          />
+        </div>
+      ) : null}
+    </div>
+  );
+}

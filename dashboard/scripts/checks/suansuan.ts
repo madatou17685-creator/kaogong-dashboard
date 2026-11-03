@@ -1689,9 +1689,13 @@ const ss13 = (): CheckResult => {
       "草稿板没有读取合并的指针采样（iPad 240Hz 会被丢成 60Hz）",
     );
     expect(
-      scratch.includes("INK_PROFILE_WRITING") &&
-        scratch.includes("INK_WRITING_WIDTH"),
-      "草稿板没有使用书写笔迹参数（粗细/平滑）",
+      scratch.includes("inkOptionsFromSettings") &&
+        scratch.includes("inkStrokeWidth"),
+      "草稿板没有使用书写笔触参数（粗细/收尖/压感）",
+    );
+    expect(
+      scratch.includes("hitTestStroke") && scratch.includes("eraserRadius"),
+      "草稿板橡皮没有按线段命中",
     );
   }
 

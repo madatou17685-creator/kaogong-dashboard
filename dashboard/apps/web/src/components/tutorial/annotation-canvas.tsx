@@ -11,17 +11,26 @@ import {
 } from "react";
 import {
   INK_DEFAULT_COLOR,
-  INK_DEFAULT_WIDTH,
   INK_MIN_POINT_DISTANCE,
   INK_REFERENCE_WIDTH,
+  INK_RULED_SPACING_PX,
   buildInkPath,
   clampPressure,
   decimateStroke,
+  eraserRadius,
+  hitTestStroke,
   prepareStrokes,
   resolveAspect,
-  smoothPressure,
   type TutorialStroke,
 } from "@/lib/annotation/ink";
+import {
+  inkOptionsFromSettings,
+  inkStrokeWidth,
+} from "@/lib/annotation/ink-settings";
+import {
+  InkSettingsButton,
+  useInkSettings,
+} from "@/components/ink/ink-settings";
 import {
   canRedo,
   canUndo,
@@ -58,7 +67,6 @@ interface ActiveStroke {
   tool: DrawingTool;
   rect: DOMRect;
   stroke: TutorialStroke | null;
-  lastPressure: number;
   raf: number | null;
   changed: boolean;
 }
@@ -112,6 +120,11 @@ export function AnnotationCanvas({
   const [strokes, setStrokes] = useState<TutorialStroke[]>([]);
   const [history, setHistory] = useState<InkHistory>(() => createHistory([]));
   const [tool, setTool] = useState<AnnotationTool>("brush");
+  const {
+    settings: inkSettings,
+    update: updateInkSettings,
+    reset: resetInkSettings,
+  } = useInkSettings();
 
   const containerRef = useRef<HTMLDivElement | null>(null);
   const livePathRef = useRef<SVGPathElement | null>(null);
@@ -139,6 +152,12 @@ export function AnnotationCanvas({
   const aspectForSave =
     size.width > 0 && currentAspect > 0 ? currentAspect : undefined;
   const svgHeight = size.width > 0 ? size.width * viewAspect : 0;
+  // 淡横线：按 CSS px 间距换算到 viewBox
+  const ruledUnit = size.width > 0 ? INK_REFERENCE_WIDTH / size.width : 0;
+  const ruledCount =
+    size.width > 0 && size.height > 0
+      ? Math.floor(size.height / INK_RULED_SPACING_PX)
+      : 0;
 
   const applyStrokes = useCallback((next: TutorialStroke[]) => {
     strokesRef.current = next;
@@ -214,7 +233,7 @@ export function AnnotationCanvas({
       const stroke = active.stroke;
       const path = livePathRef.current;
       if (!stroke || !path) return;
-      path.setAttribute("d", buildInkPath(stroke, { last: false }));
+      path.setAttribute("d", buildInkPath(stroke));
     });
   }, []);
 
@@ -241,12 +260,9 @@ export function AnnotationCanvas({
         }
         stroke.points.push(point);
         if (isPen) {
-          active.lastPressure = smoothPressure(
-            active.lastPressure,
-            event.pressure,
-          );
+          // 压感直通（上岸啦同口径）：原样存，渲染交给 perfect-freehand
           if (!stroke.pressures) stroke.pressures = [];
-          stroke.pressures.push(active.lastPressure);
+          stroke.pressures.push(clampPressure(event.pressure));
         }
       }
     },
@@ -256,19 +272,17 @@ export function AnnotationCanvas({
   const eraseAt = useCallback(
     (point: Point, rect: DOMRect, active: ActiveStroke) => {
       if (rect.width <= 0) return;
-      const radius = 16 / rect.width;
+      // 整笔删除，命中按折线（线段距离）算，半径 = (橡皮 + 笔触) / 2
+      const radius = eraserRadius(rect.width, inkSettings.sizePx);
       const current = strokesRef.current;
       const next = current.filter(
-        (stroke) =>
-          !stroke.points.some(
-            ([x, y]) => Math.hypot(x - point[0], y - point[1]) <= radius,
-          ),
+        (stroke) => !hitTestStroke(point, stroke, radius),
       );
       if (next.length === current.length) return;
       applyStrokes(next);
       active.changed = true;
     },
-    [applyStrokes],
+    [applyStrokes, inkSettings.sizePx],
   );
 
   const finishPointer = useCallback(
@@ -406,7 +420,6 @@ export function AnnotationCanvas({
       tool,
       rect,
       stroke: null,
-      lastPressure: isPen ? clampPressure(event.pressure) : 0.5,
       raf: null,
       changed: false,
     };
@@ -420,11 +433,13 @@ export function AnnotationCanvas({
     const stroke: TutorialStroke = {
       points: [point],
       color: INK_DEFAULT_COLOR,
-      width: INK_DEFAULT_WIDTH,
+      // 落笔时快照笔触参数；旧笔没有 options，走 LEGACY 口径
+      width: inkStrokeWidth(inkSettings, rect.width),
       version: 2,
       simulated: !isPen,
+      options: inkOptionsFromSettings(inkSettings),
     };
-    if (isPen) stroke.pressures = [active.lastPressure];
+    if (isPen) stroke.pressures = [clampPressure(event.pressure)];
     active.stroke = stroke;
     activeRef.current = active;
     scheduleLive(active);
@@ -527,6 +542,25 @@ export function AnnotationCanvas({
             className="pointer-events-none block"
           >
             <title>{`题目批注，共 ${strokes.length} 笔`}</title>
+            {ruledCount > 0 ? (
+              <g className="text-line" opacity={0.55} aria-hidden>
+                {Array.from({ length: ruledCount }, (_, index) => {
+                  const y = (index + 1) * INK_RULED_SPACING_PX * ruledUnit;
+                  return (
+                    <line
+                      key={index}
+                      x1={0}
+                      x2={INK_REFERENCE_WIDTH}
+                      y1={y}
+                      y2={y}
+                      stroke="currentColor"
+                      strokeWidth={1}
+                      vectorEffect="non-scaling-stroke"
+                    />
+                  );
+                })}
+              </g>
+            ) : null}
             {strokes.map((stroke, index) => (
               <InkStrokePath key={index} stroke={stroke} />
             ))}
@@ -567,6 +601,13 @@ export function AnnotationCanvas({
           onRedo={handleRedo}
           onClear={handleClear}
           onExit={handleExit}
+          settingsSlot={
+            <InkSettingsButton
+              settings={inkSettings}
+              onChange={updateInkSettings}
+              onReset={resetInkSettings}
+            />
+          }
         />
       ) : null}
     </>

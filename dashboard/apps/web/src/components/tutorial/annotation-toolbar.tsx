@@ -9,10 +9,11 @@ import {
   Trash2,
   Undo2,
 } from "lucide-react";
+import type { ReactNode } from "react";
 import { cn } from "@/lib/cn";
 
 /**
- * 批注工具栏（T9.11c）
+ * 批注工具栏（T9.11c，M20.8 加笔触设置槽位）
  *
  * - 仅编辑态渲染；固定视口底部，避开 Home Indicator
  * - 每个按钮 ≥ 44×44；aria-label 固定，E2E 依赖
@@ -35,6 +36,8 @@ export interface AnnotationToolbarProps {
   onRedo: () => void;
   onClear: () => void;
   onExit: () => void;
+  /** 笔触设置按钮（M20.8）；不传则不渲染 */
+  settingsSlot?: ReactNode;
 }
 
 export function AnnotationToolbar({
@@ -46,6 +49,7 @@ export function AnnotationToolbar({
   onRedo,
   onClear,
   onExit,
+  settingsSlot,
 }: AnnotationToolbarProps) {
   return (
     <div
@@ -140,6 +144,8 @@ export function AnnotationToolbar({
         </button>
 
         <span className="mx-0.5 h-6 w-px bg-line" aria-hidden />
+
+        {settingsSlot}
 
         <button
           type="button"

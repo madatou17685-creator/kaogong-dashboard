@@ -3,6 +3,8 @@ import path from "node:path";
 import { PROJECT_ROOT } from "@kg/db";
 import {
   INK_REFERENCE_WIDTH,
+  INK_STROKE_OPTIONS_DEFAULT,
+  INK_TAPER_RATIO,
   buildInkPath,
   migrateStroke,
   sanitizeStrokes,
@@ -267,6 +269,16 @@ export const webGroup: CheckGroup = {
           sanitized[0]?.points.length === 1 &&
           sanitized[1]?.pressures === undefined;
         const referenceOk = INK_REFERENCE_WIDTH === 1000;
+        // M20.8：对齐上岸啦口径——thinning .58、两端收尖、参数落笔时快照
+        const taperOk =
+          INK_TAPER_RATIO === 1.25 &&
+          INK_STROKE_OPTIONS_DEFAULT.thinning === 0.58 &&
+          INK_STROKE_OPTIONS_DEFAULT.taperRatio > 0 &&
+          buildInkPath({
+            ...stroke,
+            options: INK_STROKE_OPTIONS_DEFAULT,
+          }) !== pathData &&
+          canvas.includes("inkOptionsFromSettings");
         const noStringify =
           canvas.length > 0 &&
           !canvas.includes("savedKey") &&
@@ -283,18 +295,19 @@ export const webGroup: CheckGroup = {
           migrateOk &&
           sanitizeOk &&
           referenceOk &&
+          taperOk &&
           noStringify &&
           markersOk &&
           toolbarOk
         ) {
           return ok(
             `path ${pathData.length} 字符；v1→v2 y=1；sanitize 2 笔；` +
-              "无 JSON.stringify；data-ink 标记齐全；工具栏 aria 齐全",
+              "收尖口径 .58/1.25；无 JSON.stringify；data-ink 标记齐全；工具栏 aria 齐全",
           );
         }
         return fail(
           `path=${pathOk}(${pathData.length})；migrate=${migrateOk}；` +
-            `sanitize=${sanitizeOk}；ref=${referenceOk}；` +
+            `sanitize=${sanitizeOk}；ref=${referenceOk}；taper=${taperOk}；` +
             `noStringify=${noStringify}；markers=${markersOk}；toolbar=${toolbarOk}`,
           "npm run verify -- --only=WEB-07",
         );

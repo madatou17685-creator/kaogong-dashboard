@@ -1,7 +1,7 @@
 import { getStroke } from "perfect-freehand";
 
 /**
- * 批注笔迹内核（T9.11a）
+ * 批注笔迹内核（T9.11a，M20.8 对齐上岸啦书写口径）
  *
  * 坐标口径：
  * - 存储：`x / 卡片宽`、`y / 卡片宽`（v2；y 可以 > 1）
@@ -12,6 +12,12 @@ import { getStroke } from "perfect-freehand";
  * 笔画会被整条当成噪声丢掉。统一按 1000 参考宽度计算，再由 SVG
  * `viewBox="0 0 1000 ..."` 缩放到卡片宽度。
  *
+ * M20.8 起，新笔在落笔时快照 `InkStrokeOptions`（thinning / smoothing /
+ * streamline / taperRatio），与上岸啦 `hc-canvas` 的默认值一致：
+ * size 4px、thinning .58、smoothing .5、streamline .5、两端 taper 5px。
+ * 压感直通（不做 EMA / 预热），抬笔不做形状抽稀以外的二次平滑。
+ * 没有 options 的旧笔走 LEGACY 口径，渲染结果与 M20.7 之前一致。
+ *
  * 本文件是纯函数，不依赖 React / DOM；`scripts/checks/web.ts` 与
  * `node --test` 可直接 import。
  */
@@ -20,42 +26,54 @@ import { getStroke } from "perfect-freehand";
 export const INK_REFERENCE_WIDTH = 1000;
 
 export const INK_DEFAULT_COLOR = "#2DD4BF";
+/** 旧数据缺 width 时的兜底 */
 export const INK_DEFAULT_WIDTH = 0.004;
 
 /**
- * 手写（速算草稿）基础线宽。
- * 0.005 × 1000 = 5 参考单位，直径区间 4.1–6.0；
- * 对比 0.004 + thinning 0.45 的 2.38–5.8：细端 +72%，粗细波动 2.4 倍 → 1.5 倍。
- * 同时 size=5 越过 perfect-freehand 内部硬编码的 END_NOISE_THRESHOLD=3。
+ * 笔触直径（CSS px），M20.8 起对齐上岸啦默认值 size=4。
+ * 落笔时换算成 `width = INK_PEN_SIZE_PX / 书写面宽度` 存盘，
+ * 渲染再乘回参考宽度，所以卡宽变化时笔迹等比缩放。
  */
-export const INK_WRITING_WIDTH = 0.005;
+export const INK_PEN_SIZE_PX = 4;
 
-export const INK_MIN_PRESSURE = 0.05;
+/** 起笔/收笔收尖长度 = size × ratio；上岸啦 5px / 4px */
+export const INK_TAPER_RATIO = 1.25;
+
+/** 橡皮直径（CSS px）；命中半径 = (橡皮 + 笔触) / 2 */
+export const INK_ERASER_SIZE_PX = 12;
+
+/** 书写面淡横线间距（CSS px） */
+export const INK_RULED_SPACING_PX = 28;
+
+export const INK_MIN_PRESSURE = 0;
 export const INK_MAX_PRESSURE = 1;
-/** 压感低通：next = prev + (raw - prev) * EMA */
-export const INK_PRESSURE_EMA = 0.6;
-/** 手写模式压感低通：Pencil 压力噪声大，0.35 比 0.6 明显更稳 */
-export const INK_WRITING_PRESSURE_EMA = 0.35;
-/** Apple Pencil 前 1–2 个 pressure 样本常报 0.33/0，预热期固定 0.5 */
-export const INK_PRESSURE_WARMUP = 2;
 
-export interface InkProfile {
-  /** 压感对线宽的影响；0 = 等宽中性笔 */
+/** 单笔渲染参数；落笔时快照，改参数只影响之后写的笔 */
+export interface InkStrokeOptions {
+  /** 压感对线宽的影响；0 = 等宽 */
   thinning: number;
+  /** 位置平滑权重 */
+  smoothing: number;
   /** 位置流线化；越大越平滑，也越滞手 */
   streamline: number;
+  /** 收尖长度 = size × ratio；0 = 钝头 */
+  taperRatio: number;
 }
 
-/** 教程批注：保持 M20 之前的渲染口径 */
-export const INK_PROFILE_BRUSH: InkProfile = {
-  thinning: 0.45,
-  streamline: 0.25,
+/** 新笔默认口径：上岸啦 `size 4 / thinning .58 / taper 5px` */
+export const INK_STROKE_OPTIONS_DEFAULT: InkStrokeOptions = {
+  thinning: 0.58,
+  smoothing: 0.5,
+  streamline: 0.5,
+  taperRatio: INK_TAPER_RATIO,
 };
 
-/** 速算手写：中性笔观感，抖动更少、粗细更稳 */
-export const INK_PROFILE_WRITING: InkProfile = {
-  thinning: 0.2,
-  streamline: 0.4,
+/** 旧笔（无 options）口径：与 M20.7 之前的批注渲染完全一致 */
+export const INK_STROKE_OPTIONS_LEGACY: InkStrokeOptions = {
+  thinning: 0.45,
+  smoothing: 0.5,
+  streamline: 0.25,
+  taperRatio: 0,
 };
 
 /** 0.5 参考单位 = 0.0005 归一化 */
@@ -78,6 +96,8 @@ export interface TutorialStroke {
   version?: 1 | 2;
   /** true = 鼠标/手指，速度模拟压感 */
   simulated?: boolean;
+  /** M20.8 起新笔落盘时快照；缺省走 INK_STROKE_OPTIONS_LEGACY */
+  options?: InkStrokeOptions;
 }
 
 export interface TutorialAnnotation {
@@ -100,42 +120,42 @@ function roundTo(value: number, digits: number): number {
   return Math.round(value * factor) / factor;
 }
 
-/** 压感钳制：-1 → 0.05，2 → 1；非有限值回退 0.5 */
+/** 压感钳制：0 → 0，2 → 1；非有限值回退 0.5。压感直通，不做低通滤波。 */
 export function clampPressure(value: number): number {
   if (!Number.isFinite(value)) return 0.5;
   return Math.min(INK_MAX_PRESSURE, Math.max(INK_MIN_PRESSURE, value));
 }
 
-/** 压感 EMA；previous 缺失时直接返回钳制后的原始值 */
-export function smoothPressure(
-  previous: number | undefined,
-  raw: number,
-  alpha: number = INK_PRESSURE_EMA,
-): number {
-  const clamped = clampPressure(raw);
-  if (previous === undefined || !Number.isFinite(previous)) return clamped;
-  return previous + (clamped - previous) * clampAlpha(alpha);
+function clampUnit(value: unknown, fallback: number): number {
+  if (typeof value !== "number" || !Number.isFinite(value)) return fallback;
+  return Math.min(1, Math.max(0, value));
 }
 
-/**
- * 笔输入的压力样本：前 INK_PRESSURE_WARMUP 个样本固定 0.5，
- * 避免 Apple Pencil 起笔的 0.33/0 直接把笔画画细，之后再走 EMA。
- * sampleIndex 是“已存样本数”，首个样本传 0。
- */
-export function nextPenPressure(
-  previous: number,
-  raw: number,
-  sampleIndex: number,
-): number {
-  if (!Number.isFinite(sampleIndex) || sampleIndex < INK_PRESSURE_WARMUP) {
-    return 0.5;
+/** 校验单笔参数；任一项非法就整块丢弃，回落到旧口径 */
+export function sanitizeInkStrokeOptions(
+  input: unknown,
+): InkStrokeOptions | undefined {
+  if (!isRecord(input)) return undefined;
+  const thinning = input.thinning;
+  const smoothing = input.smoothing;
+  const streamline = input.streamline;
+  const taperRatio = input.taperRatio;
+  if (
+    typeof thinning !== "number" ||
+    typeof smoothing !== "number" ||
+    typeof streamline !== "number"
+  ) {
+    return undefined;
   }
-  return smoothPressure(previous, raw, INK_WRITING_PRESSURE_EMA);
-}
-
-function clampAlpha(alpha: number): number {
-  if (!Number.isFinite(alpha)) return INK_PRESSURE_EMA;
-  return Math.min(1, Math.max(0, alpha));
+  return {
+    thinning: clampUnit(thinning, INK_STROKE_OPTIONS_DEFAULT.thinning),
+    smoothing: clampUnit(smoothing, INK_STROKE_OPTIONS_DEFAULT.smoothing),
+    streamline: clampUnit(streamline, INK_STROKE_OPTIONS_DEFAULT.streamline),
+    taperRatio:
+      typeof taperRatio === "number" && Number.isFinite(taperRatio)
+        ? Math.min(4, Math.max(0, taperRatio))
+        : INK_STROKE_OPTIONS_DEFAULT.taperRatio,
+  };
 }
 
 /**
@@ -181,11 +201,13 @@ export function sanitizeStrokes(input: unknown): TutorialStroke[] {
     const version = raw.version === 2 ? 2 : raw.version === 1 ? 1 : undefined;
     const simulated =
       typeof raw.simulated === "boolean" ? raw.simulated : undefined;
+    const options = sanitizeInkStrokeOptions(raw.options);
 
     const stroke: TutorialStroke = { points, color, width };
     if (pressures) stroke.pressures = pressures;
     if (version !== undefined) stroke.version = version;
     if (simulated !== undefined) stroke.simulated = simulated;
+    if (options) stroke.options = options;
     strokes.push(stroke);
   }
 
@@ -215,6 +237,7 @@ export function migrateStroke(
     version: 2,
     simulated: stroke.simulated ?? true,
   };
+  if (stroke.options) migrated.options = stroke.options;
   if (stroke.pressures && stroke.pressures.length === points.length) {
     migrated.pressures = stroke.pressures.map((value) => roundTo(value, 3));
   }
@@ -358,6 +381,7 @@ export function decimateStroke(stroke: TutorialStroke): TutorialStroke {
   };
   if (stroke.version !== undefined) next.version = stroke.version;
   if (stroke.simulated !== undefined) next.simulated = stroke.simulated;
+  if (stroke.options) next.options = stroke.options;
   if (stroke.pressures && stroke.pressures.length === stroke.points.length) {
     next.pressures = indices.map((index) =>
       roundTo(stroke.pressures?.[index] ?? 0.5, 3),
@@ -392,10 +416,53 @@ function outlineToSvgPath(outline: readonly (readonly number[])[]): string {
 }
 
 export interface BuildInkPathOptions {
-  /** 绘制中 false；提交/已保存 true */
+  /** 绘制中 false；提交/已保存 true。默认 true：笔尖不滞后 */
   last?: boolean;
-  /** 笔迹参数；缺省沿用教程批注的 brush 口径 */
-  profile?: InkProfile;
+}
+
+/** 把 px 笔触换算成归一化线宽 */
+export function strokeWidthFromPx(
+  penSizePx: number,
+  surfaceWidthPx: number,
+): number {
+  if (!(surfaceWidthPx > 0) || !(penSizePx > 0)) return INK_DEFAULT_WIDTH;
+  return penSizePx / surfaceWidthPx;
+}
+
+/** 橡皮命中半径（归一化）：(橡皮直径 + 笔触直径) / 2 */
+export function eraserRadius(
+  surfaceWidthPx: number,
+  penSizePx: number = INK_PEN_SIZE_PX,
+): number {
+  const diameter = INK_ERASER_SIZE_PX + Math.max(0, penSizePx);
+  if (!(surfaceWidthPx > 0)) return diameter / 2 / INK_REFERENCE_WIDTH;
+  return diameter / 2 / surfaceWidthPx;
+}
+
+/**
+ * 整笔命中：点到整条折线的距离（线段距离，不是顶点距离）。
+ * 旧实现只看顶点，快速画出的长直线中段擦不到。
+ */
+export function hitTestStroke(
+  point: InkPoint,
+  stroke: TutorialStroke,
+  radius: number,
+): boolean {
+  const points = stroke.points;
+  if (points.length === 0) return false;
+  const radiusSq = radius * radius;
+  const first = points[0];
+  if (!first) return false;
+  if (points.length === 1) {
+    return segmentDistanceSq(point, first, first) <= radiusSq;
+  }
+  for (let index = 0; index < points.length - 1; index += 1) {
+    const start = points[index];
+    const end = points[index + 1];
+    if (!start || !end) continue;
+    if (segmentDistanceSq(point, start, end) <= radiusSq) return true;
+  }
+  return false;
 }
 
 /**
@@ -417,16 +484,18 @@ export function buildInkPath(
 
   const simulated =
     stroke.simulated ?? stroke.pressures === undefined;
-  const profile = options.profile ?? INK_PROFILE_BRUSH;
+  const ink = stroke.options ?? INK_STROKE_OPTIONS_LEGACY;
+  const size = Math.max(1, stroke.width * INK_REFERENCE_WIDTH);
+  const taper = size * ink.taperRatio;
 
   const outline = getStroke(points, {
-    size: Math.max(1, stroke.width * INK_REFERENCE_WIDTH),
-    thinning: profile.thinning,
-    smoothing: 0.5,
-    streamline: profile.streamline,
+    size,
+    thinning: ink.thinning,
+    smoothing: ink.smoothing,
+    streamline: ink.streamline,
     simulatePressure: simulated,
-    start: { cap: true, taper: 0 },
-    end: { cap: true, taper: 0 },
+    start: { cap: true, taper },
+    end: { cap: true, taper },
     last: options.last ?? true,
   });
 

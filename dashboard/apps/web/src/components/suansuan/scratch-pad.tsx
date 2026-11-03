@@ -22,14 +22,23 @@ import {
 import {
   INK_DEFAULT_COLOR,
   INK_MIN_POINT_DISTANCE,
-  INK_PROFILE_WRITING,
   INK_REFERENCE_WIDTH,
-  INK_WRITING_WIDTH,
+  INK_RULED_SPACING_PX,
   buildInkPath,
+  clampPressure,
   decimateStroke,
-  nextPenPressure,
+  eraserRadius,
+  hitTestStroke,
   type TutorialStroke,
 } from "@/lib/annotation/ink";
+import {
+  inkOptionsFromSettings,
+  inkStrokeWidth,
+} from "@/lib/annotation/ink-settings";
+import {
+  InkSettingsButton,
+  useInkSettings,
+} from "@/components/ink/ink-settings";
 import {
   canRedo,
   canUndo,
@@ -62,9 +71,6 @@ interface ActiveStroke {
   tool: "brush" | "eraser";
   rect: DOMRect;
   stroke: ScratchStroke | null;
-  lastPressure: number;
-  /** 已写入的笔压力样本数，用于前两个样本预热 */
-  pressureSamples: number;
   /** 橡皮按下时的笔画快照；掌迹被笔接管时用来还原 */
   snapshot: ScratchStroke[] | null;
   raf: number | null;
@@ -95,10 +101,7 @@ const InkStrokePath = memo(function InkStrokePath({
 }: {
   stroke: ScratchStroke;
 }) {
-  const d = useMemo(
-    () => buildInkPath(stroke, { profile: INK_PROFILE_WRITING }),
-    [stroke],
-  );
+  const d = useMemo(() => buildInkPath(stroke), [stroke]);
   return <path data-ink-stroke fill="currentColor" d={d} />;
 });
 InkStrokePath.displayName = "InkStrokePath";
@@ -163,6 +166,11 @@ export function ScratchPad({
   );
   const [tool, setTool] = useState<ScratchTool>("brush");
   const [size, setSize] = useState({ width: 0, height: 0 });
+  const {
+    settings: inkSettings,
+    update: updateInkSettings,
+    reset: resetInkSettings,
+  } = useInkSettings();
 
   const panelRef = useRef<HTMLElement | null>(null);
   const surfaceRef = useRef<HTMLDivElement | null>(null);
@@ -177,6 +185,12 @@ export function ScratchPad({
   // 冻结旧比例会在 iPad 旋转后把笔迹纵向拉伸。
   const viewAspect =
     size.width > 0 && size.height > 0 ? size.height / size.width : 1;
+  // 淡横线：按 CSS px 间距换算到 viewBox，随卡宽缩放
+  const ruledUnit = size.width > 0 ? INK_REFERENCE_WIDTH / size.width : 0;
+  const ruledCount =
+    size.width > 0 && size.height > 0
+      ? Math.floor(size.height / INK_RULED_SPACING_PX)
+      : 0;
 
   const applyStrokes = useCallback((next: ScratchStroke[]) => {
     strokesRef.current = next;
@@ -210,10 +224,7 @@ export function ScratchPad({
       const path = livePathRef.current;
       if (!stroke || !path) return;
       // last 默认 true：实时笔迹与提交后的形状一致，抬笔不再跳变
-      path.setAttribute(
-        "d",
-        buildInkPath(stroke, { profile: INK_PROFILE_WRITING }),
-      );
+      path.setAttribute("d", buildInkPath(stroke));
     });
   }, []);
 
@@ -256,14 +267,9 @@ export function ScratchPad({
         }
         stroke.points.push(point);
         if (isPen) {
-          active.lastPressure = nextPenPressure(
-            active.lastPressure,
-            event.pressure,
-            active.pressureSamples,
-          );
-          active.pressureSamples += 1;
+          // 压感直通，不做 EMA/预热：上岸啦同样原样喂给 perfect-freehand
           if (!stroke.pressures) stroke.pressures = [];
-          stroke.pressures.push(active.lastPressure);
+          stroke.pressures.push(clampPressure(event.pressure));
         }
       }
     },
@@ -273,19 +279,17 @@ export function ScratchPad({
   const eraseAt = useCallback(
     (point: Point, rect: DOMRect, active: ActiveStroke) => {
       if (rect.width <= 0) return;
-      const radius = 16 / rect.width;
+      // 整笔删除，命中按折线（线段距离）算，半径 = (橡皮 + 笔触) / 2
+      const radius = eraserRadius(rect.width, inkSettings.sizePx);
       const current = strokesRef.current;
       const next = current.filter(
-        (stroke) =>
-          !stroke.points.some(
-            ([x, y]) => Math.hypot(x - point[0], y - point[1]) <= radius,
-          ),
+        (stroke) => !hitTestStroke(point, stroke, radius),
       );
       if (next.length === current.length) return;
       applyStrokes(next);
       active.changed = true;
     },
-    [applyStrokes],
+    [applyStrokes, inkSettings.sizePx],
   );
 
   const finishPointer = useCallback(
@@ -458,8 +462,6 @@ export function ScratchPad({
       tool: tool === "eraser" ? "eraser" : "brush",
       rect,
       stroke: null,
-      lastPressure: 0.5,
-      pressureSamples: isPen ? 1 : 0,
       snapshot: tool === "eraser" ? strokesRef.current : null,
       raf: null,
       changed: false,
@@ -474,11 +476,13 @@ export function ScratchPad({
     const stroke: ScratchStroke = {
       points: [point],
       color: INK_DEFAULT_COLOR,
-      width: INK_WRITING_WIDTH,
+      // 落笔时把当前笔触参数快照进这一笔，之后调参数不影响它
+      width: inkStrokeWidth(inkSettings, rect.width),
       version: 2,
       simulated: !isPen,
+      options: inkOptionsFromSettings(inkSettings),
     };
-    if (isPen) stroke.pressures = [active.lastPressure];
+    if (isPen) stroke.pressures = [clampPressure(event.pressure)];
     active.stroke = stroke;
     activeRef.current = active;
     scheduleLive(active);
@@ -577,6 +581,14 @@ export function ScratchPad({
             >
               <Trash2 className="size-5" aria-hidden />
             </ToolbarButton>
+
+            <span className="mx-0.5 h-6 w-px bg-line" aria-hidden />
+
+            <InkSettingsButton
+              settings={inkSettings}
+              onChange={updateInkSettings}
+              onReset={resetInkSettings}
+            />
           </div>
 
           <button
@@ -618,6 +630,25 @@ export function ScratchPad({
               className="pointer-events-none absolute inset-0 h-full w-full text-accent"
             >
               <title>{`手写草稿，共 ${strokes.length} 笔`}</title>
+              {ruledCount > 0 ? (
+                <g className="text-line" opacity={0.55} aria-hidden>
+                  {Array.from({ length: ruledCount }, (_, index) => {
+                    const y = (index + 1) * INK_RULED_SPACING_PX * ruledUnit;
+                    return (
+                      <line
+                        key={index}
+                        x1={0}
+                        x2={INK_REFERENCE_WIDTH}
+                        y1={y}
+                        y2={y}
+                        stroke="currentColor"
+                        strokeWidth={1}
+                        vectorEffect="non-scaling-stroke"
+                      />
+                    );
+                  })}
+                </g>
+              ) : null}
               {strokes.map((stroke, index) => (
                 <InkStrokePath key={index} stroke={stroke} />
               ))}
