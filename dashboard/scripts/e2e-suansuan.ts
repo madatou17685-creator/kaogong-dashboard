@@ -433,6 +433,17 @@ window.__ss = {
     if (!layer) return null;
     return { layer: layer, rect: layer.getBoundingClientRect() };
   },
+  // 书写层必须吃掉触摸默认行为，否则 iPad 上手一动页面就跟着滚
+  scratchTouchBlocked: function () {
+    var target = this.scratchSurface();
+    if (!target) return false;
+    var start = new TouchEvent("touchstart", { bubbles: true, cancelable: true });
+    var move = new TouchEvent("touchmove", { bubbles: true, cancelable: true });
+    return (
+      target.layer.dispatchEvent(start) === false &&
+      target.layer.dispatchEvent(move) === false
+    );
+  },
   scratchFire: function (target, type, point, buttons, pointerId, pointerType) {
     target.layer.dispatchEvent(new PointerEvent(type, {
       bubbles: true,
@@ -1327,6 +1338,11 @@ async function runScratchPad(
     true,
   );
   check(step, "初始 0 笔", await evaluate<number>(cdp, "window.__ss.scratchCount()"), 0);
+  checkTrue(
+    step,
+    "书写层挡住触摸滚动",
+    await evaluate<boolean>(cdp, "window.__ss.scratchTouchBlocked()"),
+  );
   check(
     step,
     "默认画笔",

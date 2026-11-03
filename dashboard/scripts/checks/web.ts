@@ -283,6 +283,10 @@ export const webGroup: CheckGroup = {
           canvas.length > 0 &&
           !canvas.includes("savedKey") &&
           !canvas.includes("JSON.stringify(");
+        // M20.9：书写时页面不能被触摸滚走
+        const scrollOk =
+          canvas.includes("bindScrollBlock") &&
+          canvas.includes("lockPageScroll");
         const markersOk =
           canvas.includes("data-ink-stroke") &&
           canvas.includes("data-ink-live");
@@ -296,19 +300,20 @@ export const webGroup: CheckGroup = {
           sanitizeOk &&
           referenceOk &&
           taperOk &&
+          scrollOk &&
           noStringify &&
           markersOk &&
           toolbarOk
         ) {
           return ok(
             `path ${pathData.length} 字符；v1→v2 y=1；sanitize 2 笔；` +
-              "收尖口径 .58/1.25；无 JSON.stringify；data-ink 标记齐全；工具栏 aria 齐全",
+              "收尖口径 .58/1.25；书写禁滚；无 JSON.stringify；data-ink 标记齐全；工具栏 aria 齐全",
           );
         }
         return fail(
           `path=${pathOk}(${pathData.length})；migrate=${migrateOk}；` +
             `sanitize=${sanitizeOk}；ref=${referenceOk}；taper=${taperOk}；` +
-            `noStringify=${noStringify}；markers=${markersOk}；toolbar=${toolbarOk}`,
+            `scroll=${scrollOk}；noStringify=${noStringify}；markers=${markersOk}；toolbar=${toolbarOk}`,
           "npm run verify -- --only=WEB-07",
         );
       },

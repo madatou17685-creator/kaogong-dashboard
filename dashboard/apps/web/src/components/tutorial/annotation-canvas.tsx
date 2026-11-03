@@ -28,6 +28,10 @@ import {
   inkStrokeWidth,
 } from "@/lib/annotation/ink-settings";
 import {
+  bindScrollBlock,
+  lockPageScroll,
+} from "@/lib/annotation/scroll-lock";
+import {
   InkSettingsButton,
   useInkSettings,
 } from "@/components/ink/ink-settings";
@@ -127,6 +131,8 @@ export function AnnotationCanvas({
   } = useInkSettings();
 
   const containerRef = useRef<HTMLDivElement | null>(null);
+  const editLayerRef = useRef<HTMLDivElement | null>(null);
+  const scrollUnlockRef = useRef<(() => void) | null>(null);
   const livePathRef = useRef<SVGPathElement | null>(null);
   const strokesRef = useRef<TutorialStroke[]>([]);
   const historyRef = useRef<InkHistory>(history);
@@ -225,6 +231,30 @@ export function AnnotationCanvas({
     livePathRef.current?.setAttribute("d", "");
   }, []);
 
+  /**
+   * 一笔期间锁住整页滚动：手掌落在书写层之外时也不会把页面带走。
+   * 教程页很长，这一点比速算草稿更要紧。
+   */
+  const lockDrawingScroll = useCallback(() => {
+    if (scrollUnlockRef.current) return;
+    scrollUnlockRef.current = lockPageScroll();
+  }, []);
+
+  const unlockDrawingScroll = useCallback(() => {
+    scrollUnlockRef.current?.();
+    scrollUnlockRef.current = null;
+  }, []);
+
+  // 书写层常驻挡滚动（上岸啦同款）：从画布开始的触摸不滚页面
+  useEffect(() => {
+    const layer = editLayerRef.current;
+    if (!editing || !layer) return;
+    return bindScrollBlock(layer);
+  }, [editing]);
+
+  // 退出编辑/卸载时兜底释放，避免页面永久滚不动
+  useEffect(() => unlockDrawingScroll, [unlockDrawingScroll]);
+
   const scheduleLive = useCallback((active: ActiveStroke) => {
     if (active.raf !== null) return;
     active.raf = window.requestAnimationFrame(() => {
@@ -304,12 +334,14 @@ export function AnnotationCanvas({
           applyHistory(push(historyRef.current, next));
           setAnnotation(blockId, next, saveAspect);
         }
+        unlockDrawingScroll();
         return;
       }
 
       const stroke = active.stroke;
       if (!stroke || stroke.points.length === 0) {
         clearLivePath();
+        unlockDrawingScroll();
         return;
       }
 
@@ -319,6 +351,7 @@ export function AnnotationCanvas({
       applyHistory(push(historyRef.current, next));
       setAnnotation(blockId, next, saveAspect);
       clearLivePath();
+      unlockDrawingScroll();
     },
     [
       applyHistory,
@@ -327,6 +360,7 @@ export function AnnotationCanvas({
       blockId,
       clearLivePath,
       setAnnotation,
+      unlockDrawingScroll,
     ],
   );
 
@@ -408,6 +442,8 @@ export function AnnotationCanvas({
     if (!point) return;
 
     event.preventDefault();
+    // 一笔期间整页禁滚：教程页很长，手掌落在画布外也不能把页面带走
+    lockDrawingScroll();
     try {
       event.currentTarget.setPointerCapture(event.pointerId);
     } catch {
@@ -574,12 +610,13 @@ export function AnnotationCanvas({
         </div>
 
         <div
+          ref={editLayerRef}
           data-annotation-editing={editing ? "true" : undefined}
           aria-hidden="true"
           className={cn(
             "absolute inset-0",
             editing && tool !== "hand"
-              ? "pointer-events-auto cursor-crosshair touch-none select-none"
+              ? "pointer-events-auto cursor-crosshair touch-none select-none [-webkit-touch-callout:none]"
               : "pointer-events-none",
           )}
           onPointerDown={onPointerDown}

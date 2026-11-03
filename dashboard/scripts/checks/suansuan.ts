@@ -1697,6 +1697,10 @@ const ss13 = (): CheckResult => {
       scratch.includes("hitTestStroke") && scratch.includes("eraserRadius"),
       "草稿板橡皮没有按线段命中",
     );
+    expect(
+      scratch.includes("bindScrollBlock") && scratch.includes("lockPageScroll"),
+      "草稿板没有挡触摸滚动（书写时页面会跟着走）",
+    );
   }
 
   if (questionCard === null) {

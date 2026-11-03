@@ -36,6 +36,10 @@ import {
   inkStrokeWidth,
 } from "@/lib/annotation/ink-settings";
 import {
+  bindScrollBlock,
+  lockPageScroll,
+} from "@/lib/annotation/scroll-lock";
+import {
   InkSettingsButton,
   useInkSettings,
 } from "@/components/ink/ink-settings";
@@ -174,6 +178,8 @@ export function ScratchPad({
 
   const panelRef = useRef<HTMLElement | null>(null);
   const surfaceRef = useRef<HTMLDivElement | null>(null);
+  const pointerLayerRef = useRef<HTMLDivElement | null>(null);
+  const scrollUnlockRef = useRef<(() => void) | null>(null);
   const livePathRef = useRef<SVGPathElement | null>(null);
   const strokesRef = useRef<ScratchStroke[]>(strokes);
   const historyRef = useRef<InkHistory>(history);
@@ -215,6 +221,30 @@ export function ScratchPad({
     livePathRef.current?.setAttribute("d", "");
   }, []);
 
+  /**
+   * 一笔期间锁住整页滚动：手掌落在书写层之外（输入框、工具条、页边）
+   * 时也不会把页面带走。可重复调用，抬笔统一解。
+   */
+  const lockDrawingScroll = useCallback(() => {
+    if (scrollUnlockRef.current) return;
+    scrollUnlockRef.current = lockPageScroll();
+  }, []);
+
+  const unlockDrawingScroll = useCallback(() => {
+    scrollUnlockRef.current?.();
+    scrollUnlockRef.current = null;
+  }, []);
+
+  // 书写层常驻挡滚动（上岸啦同款）：从画布开始的触摸不滚页面
+  useEffect(() => {
+    const layer = pointerLayerRef.current;
+    if (!open || !layer) return;
+    return bindScrollBlock(layer);
+  }, [open]);
+
+  // 卸载/收起时兜底释放，避免页面永久滚不动
+  useEffect(() => unlockDrawingScroll, [unlockDrawingScroll]);
+
   const scheduleLive = useCallback((active: ActiveStroke) => {
     if (active.raf !== null) return;
     active.raf = window.requestAnimationFrame(() => {
@@ -242,7 +272,8 @@ export function ScratchPad({
     }
     if (active.snapshot) applyStrokes(active.snapshot);
     clearLivePath();
-  }, [applyStrokes, clearLivePath]);
+    unlockDrawingScroll();
+  }, [applyStrokes, clearLivePath, unlockDrawingScroll]);
 
   const appendPoints = useCallback(
     (active: ActiveStroke, events: PointerEvent[]) => {
@@ -306,19 +337,22 @@ export function ScratchPad({
       if (active.tool === "eraser") {
         if (active.changed) commit(strokesRef.current);
         clearLivePath();
+        unlockDrawingScroll();
         return;
       }
 
       const stroke = active.stroke;
       if (!stroke || stroke.points.length === 0) {
         clearLivePath();
+        unlockDrawingScroll();
         return;
       }
 
       commit([...strokesRef.current, decimateStroke(stroke)]);
       clearLivePath();
+      unlockDrawingScroll();
     },
-    [clearLivePath, commit],
+    [clearLivePath, commit, unlockDrawingScroll],
   );
 
   useEffect(() => {
@@ -449,6 +483,8 @@ export function ScratchPad({
     if (!point) return;
 
     event.preventDefault();
+    // 一笔期间整页禁滚：手掌落在书写层外也不会把页面带走
+    lockDrawingScroll();
     try {
       event.currentTarget.setPointerCapture(event.pointerId);
     } catch {
@@ -656,6 +692,7 @@ export function ScratchPad({
             </svg>
 
             <div
+              ref={pointerLayerRef}
               aria-hidden="true"
               className={cn(
                 "absolute inset-0",

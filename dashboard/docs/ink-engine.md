@@ -79,6 +79,11 @@ getStroke(points, { size, thinning, smoothing, streamline,
   批注用 `pen-mode.ts` 记住是否见过笔，见过笔后手指不落墨。
 - **橡皮**：`hitTestStroke(point, stroke, radius)` 按折线**线段**距离整笔删除，
   `radius = eraserRadius(卡宽, sizePx) = (12 + sizePx) / 2 / 卡宽`。
+- **滚动防护**（M20.9）：书写层常驻 `bindScrollBlock(layer)`（非 passive 的
+  `touchstart` / `touchmove` / `dblclick` + `preventDefault`），一笔期间再叠加
+  `lockPageScroll()` 在 document 捕获阶段挡住 `touchmove`。手形工具层是
+  `pointer-events:none`，不绑监听，滚动照常。只靠 `touch-action:none` 挡不住
+  落在画布外的手掌，会表现为「一边写一边屏幕跟着走」。
 
 ## 5. 参数抽屉
 
