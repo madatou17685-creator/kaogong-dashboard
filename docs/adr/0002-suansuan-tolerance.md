@@ -27,7 +27,7 @@ tol(题) = max(旧口径下限, 1% × |判分精值|)
 |---|---|---|---|
 | 乘法 | `exact` | 0.05 | `|user − exact| ≤ max(0.05, 1%·|exact|)` |
 | 除法 | `exactPct` | 0.005 | `|user − exactPct| ≤ max(0.005, 1%·|exactPct|)` |
-| 假设分配 | `exactA` | 1 | `A+X=B` 且 `|A − exactA| ≤ max(1, 1%·|exactA|)` |
+| 假设分配 | `exactA` / `B − exactA` | 1 | A、X 分别 `|值 − 精确值| ≤ max(1, 1%·|exactA|)`；**不要求 `A+X=B`** |
 | 求和 / 减法 | `exact` | — | 精确相等 |
 | 分数比较 | `answer` | — | 精确 |
 
@@ -36,6 +36,21 @@ tol(题) = max(旧口径下限, 1% × |判分精值|)
 
 **为什么用 `exact*` 而不是 `answer*`**：`answer` / `answerPct` / `answerA`
 可能来自答案 PDF；判分唯一基准是公式值，答案 PDF 只做题库对照。
+
+### D1.1 假设分配不再要求 A+X=B（2026-11-05 修订）
+
+网页作答时 A、X 分别估算/取整，相加常差几单位。旧规则 `A+X=B` 会把
+「两项都估得差不多」判错。现改为 A、X 各自与精确值比较：
+
+- `tol = max(1, 1%·|exactA|)`，A、X 共用这一绝对容差；
+- `exactX = B − exactA`，不使用展示用的 `answerX`；
+- **完全移除** `A+X=B` 的判分与题卡/方法卡文案。
+
+X 复用 A 的容差是刻意的：旧规则下 `A+X=B` 且 A 在容差内，必然有
+`|X−exactX| = |A−exactA| ≤ tol`，所以新规则是旧规则的**超集**；
+若给 X 单独用 1%×X，小增长率时容差会缩到 ±1，反而比旧规则更严。
+
+题库的答案 PDF 对照仍要求 `keyA + keyX === B`（见 D2），两者不要混。
 
 ---
 
@@ -87,7 +102,7 @@ tol(题) = max(旧口径下限, 1% × |判分精值|)
 
 ## 验证
 
-- 单测：`packages/suansuan/src/grading.test.ts`（±1% 边界、下限保护、A±1%）。
-- 断言：`scripts/checks/suansuan.ts` SS-07（精确/±1%/下限保护/>100%/负增长率/A±1%/A+X≠B）。
+- 单测：`packages/suansuan/src/grading.test.ts`（±1% 边界、下限保护、A/X 分别判分、A+X≠B 仍判对）。
+- 断言：`scripts/checks/suansuan.ts` SS-07（精确/±1%/下限保护/>100%/负增长率/A±1/X±1）。
 - 页面：提交后「说明」显示允许区间与偏差；汇总错题清单显示「允许范围」；
   首页 KPI 下方显示口径说明。

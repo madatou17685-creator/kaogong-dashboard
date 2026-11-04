@@ -859,43 +859,60 @@ const ss07 = (): CheckResult => {
     problems.push("fixture 缺少 assume");
   } else {
     const tolerance = Math.max(1, Math.abs(assume.exactA) * 0.01);
+    const offset = Math.max(1, Math.floor(tolerance * 0.5));
+    const nearA = assume.answerA + offset;
+    const nearX = assume.answerX + offset;
+    expect(nearA + nearX !== assume.current, "fixture 应能构造 A+X≠B");
     expect(
       gradeSuansuanAnswer(assume, {
         kind: "pair",
         a: String(assume.answerA),
         x: String(assume.answerX),
       }).correct,
-      "假设分配 A+X=B 应判对",
+      "假设分配精确值应判对",
     );
-    expect(
-      !gradeSuansuanAnswer(assume, {
-        kind: "pair",
-        a: String(assume.answerA),
-        x: String(assume.answerX + 1),
-      }).correct,
-      "假设分配 A+X≠B 应判错",
-    );
-    const nearA = assume.answerA + Math.max(1, Math.floor(tolerance * 0.5));
     expect(
       gradeSuansuanAnswer(assume, {
         kind: "pair",
         a: String(nearA),
-        x: String(assume.current - nearA),
+        x: String(nearX),
       }).correct,
-      "假设分配 A 在 ±1% 内应判对",
+      "假设分配 A、X 都在容差内（A+X≠B）应判对",
     );
     const farA = assume.answerA + Math.ceil(tolerance) + 1;
+    const aOff = gradeSuansuanAnswer(assume, {
+      kind: "pair",
+      a: String(farA),
+      x: String(assume.answerX),
+    });
+    expect(
+      !aOff.correct && aOff.detail.includes("超出"),
+      "假设分配 A 超出应判错",
+    );
+    const farX = assume.answerX + Math.ceil(tolerance) + 1;
+    const xOff = gradeSuansuanAnswer(assume, {
+      kind: "pair",
+      a: String(assume.answerA),
+      x: String(farX),
+    });
+    expect(
+      !xOff.correct && xOff.detail.includes("超出"),
+      "假设分配 X 超出应判错",
+    );
     expect(
       !gradeSuansuanAnswer(assume, {
         kind: "pair",
         a: String(farA),
-        x: String(assume.current - farA),
+        x: String(farX),
       }).correct,
-      "假设分配 A 超出 ±1% 应判错",
+      "假设分配 A、X 都超出应判错",
     );
+    const rangeText = suansuanAllowedRangeText(assume);
     expect(
-      suansuanAllowedRangeText(assume) !== null,
-      "假设分配应给出允许区间",
+      rangeText !== null &&
+        rangeText.includes("A ") &&
+        rangeText.includes("X "),
+      "假设分配应给出 A、X 两段允许区间",
     );
   }
 
@@ -950,7 +967,7 @@ const ss07 = (): CheckResult => {
     ok: problems.length === 0,
     detail:
       problems.length === 0
-        ? "判分边界通过：精确/±1%/下限保护/>100%/负增长率/A±1%/A+X≠B/全角/千分位/空值"
+        ? "判分边界通过：精确/±1%/下限保护/>100%/负增长率/A±1%/X±1%/全角/千分位/空值"
         : problems.join("；"),
   };
 };

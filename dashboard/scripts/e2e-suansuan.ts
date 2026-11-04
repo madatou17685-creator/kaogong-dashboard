@@ -10,7 +10,7 @@
  *    1,269 对照、47 公式、2 excluded、4 KPI、下一步、6 张方法卡
  *  - 单题型 seed 选题与 `selectSuansuanSession` 直接计算一致（不硬编码题）
  *  - 练习模式：正确「正确」、错误「再看一遍 + 参考答案 + 方法提示」、跳过「未作答」
- *  - 比较题键盘 < / >；假设分配 A→Enter→X，A+X=B 判对、A+X≠B 判错
+ *  - 比较题键盘 < / >；假设分配 A→Enter→X，A、X 分别在容差内判对（不要求 A+X=B）
  *  - 计时模式提交后不显示对错；Esc/按钮暂停（遮题、冻结）；手动恢复
  *  - 汇总：correct/answered(n)、未作答、分节用时、题量不匹配不评级、
  *    未完成分节「继续练 + 未作答 N 题」、错题清单、重练本组错题/未作答
@@ -619,14 +619,20 @@ function wrongAnswerText(question: SuansuanQuestion): string {
     case "sum":
     case "subtract":
       return String(question.exact + 1);
-    case "multiply":
-      return (question.exact + 1).toFixed(1);
-    case "divide":
-      return (question.exactPct + 1).toFixed(2);
+    case "multiply": {
+      const tolerance = Math.max(0.05, Math.abs(question.exact) * 0.01);
+      return (question.exact + tolerance * 2).toFixed(1);
+    }
+    case "divide": {
+      const tolerance = Math.max(0.005, Math.abs(question.exactPct) * 0.01);
+      return (question.exactPct + tolerance * 2).toFixed(2);
+    }
     case "compare":
       return question.answer === "<" ? ">" : "<";
-    case "assume":
-      return `${question.answerA + 1}，${question.answerX}`;
+    case "assume": {
+      const tolerance = Math.max(1, Math.abs(question.exactA) * 0.01);
+      return `${question.answerA + Math.ceil(tolerance) + 1}，${question.answerX}`;
+    }
   }
 }
 
@@ -1116,7 +1122,10 @@ async function runAssumePair(
   bank: BankContext,
 ): Promise<void> {
   const ids = expectedIds(URL_ASSUME, bank);
-  const step = makeStep(URL_ASSUME, "假设分配 A→Enter→X + A+X=B / A+X≠B");
+  const step = makeStep(
+    URL_ASSUME,
+    "假设分配 A→Enter→X + A、X 分别容差（不要求 A+X=B）",
+  );
   steps.push(step);
 
   await navigate(cdp, base, URL_ASSUME);
@@ -1140,7 +1149,7 @@ async function runAssumePair(
   checkTrue(step, "焦点在 X", (activeId ?? "").endsWith("-x"));
   await evaluate(cdp, `window.__ss.setX(${JSON.stringify(String(q0.answerX))})`);
   checkTrue(step, "X 输入后 Enter 提交", await evaluate<boolean>(cdp, "window.__ss.pressEnter(window.__ss.xEl())"));
-  checkTrue(step, "A+X=B 判对", await waitForFeedback(cdp, "correct"));
+  checkTrue(step, "A、X 分别判对", await waitForFeedback(cdp, "correct"));
   checkIncludes(
     step,
     "假设分配参考答案",
@@ -1151,17 +1160,33 @@ async function runAssumePair(
   checkTrue(step, "下一题", await evaluate<boolean>(cdp, "window.__ss.next()"));
   checkTrue(step, "第 2 题答题", await waitForAnswering(cdp));
   const q1 = assumeOf(bank, ids[1] ?? "");
-  await fillPair(cdp, q1.answerA + 1, q1.answerX, false);
-  checkTrue(step, "A+X≠B 判错", await waitForFeedback(cdp, "wrong"));
-  const wrongText = await evaluate<string>(cdp, "window.__ss.feedbackText()");
-  checkIncludes(step, "错误说明含 A+X", wrongText, "A+X=");
-  checkIncludes(step, "错误说明含 B", wrongText, `B=${q1.current}`);
+  await fillPair(cdp, q1.answerA + 1, q1.answerX + 1, false);
+  checkTrue(
+    step,
+    "A、X 都在容差内（A+X≠B）判对",
+    await waitForFeedback(cdp, "correct"),
+  );
+  checkIncludes(
+    step,
+    "判对说明含容差",
+    await evaluate<string>(cdp, "window.__ss.feedbackText()"),
+    "均在容差内",
+  );
 
   checkTrue(step, "下一题（第 3 题）", await evaluate<boolean>(cdp, "window.__ss.next()"));
   checkTrue(step, "第 3 题答题", await waitForAnswering(cdp));
   const q2 = assumeOf(bank, ids[2] ?? "");
-  await fillPair(cdp, q2.answerA, q2.answerX, false);
-  checkTrue(step, "第 3 题判对", await waitForFeedback(cdp, "correct"));
+  const toleranceQ2 = Math.max(1, Math.abs(q2.exactA) * 0.01);
+  const farA = q2.answerA + Math.ceil(toleranceQ2) + 1;
+  await fillPair(cdp, farA, q2.answerX, false);
+  checkTrue(step, "A 超出容差判错", await waitForFeedback(cdp, "wrong"));
+  const wrongText = await evaluate<string>(cdp, "window.__ss.feedbackText()");
+  checkIncludes(step, "错误说明含超出", wrongText, "超出");
+  const lowerA = Math.ceil(q2.exactA - toleranceQ2 - 1e-9);
+  const upperA = Math.floor(q2.exactA + toleranceQ2 + 1e-9);
+  checkIncludes(step, "错误说明含 A 区间", wrongText, `${lowerA}–${upperA}`);
+  checkIncludes(step, "错误说明含 X 在容差内", wrongText, "X 在容差内");
+
   checkTrue(step, "查看汇总", await evaluate<boolean>(cdp, "window.__ss.next()"));
   checkTrue(step, "汇总出现", await waitForSummary(cdp));
   const assumeSummary = await evaluate<string>(cdp, "window.__ss.summaryText()");
@@ -1169,7 +1194,7 @@ async function runAssumePair(
   checkIncludes(step, "汇总显示允许范围", assumeSummary, "允许范围");
 
   const storage = await storageOf(cdp);
-  check(step, "q1 attempt 判错", storage.attempts[ids[1] ?? ""]?.[0]?.correct, false);
+  check(step, "q2 attempt 判错", storage.attempts[ids[2] ?? ""]?.[0]?.correct, false);
   const session = storage.sessions[0];
   check(step, "assume 组 itemCount", session?.itemCount, 3);
   check(step, "assume 组 answered", session?.answeredCount, 3);

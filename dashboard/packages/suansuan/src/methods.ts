@@ -36,7 +36,7 @@ export const SUANSUAN_METHOD_TIPS: Record<SuansuanType, string> = {
   multiply: "百分数先百化分或拆成整数部分 + 百分数部分，分别算积再相加。",
   divide: "先凑 1，或把分子拆成 50%/10%/5%/1% 分段；按百分数保留 2 位。",
   compare: "交叉相乘比大小：a/b 与 c/d 比较 ad 与 bc。",
-  assume: "A=B/(1+R)，X=B−A；最后用 A+X=B 回验，A 按整数作答。",
+  assume: "A=B/(1+R)，X=B−A；A、X 分别按 ±1% 判分，按整数作答。",
 };
 
 export const SUANSUAN_METHOD_CARDS: readonly SuansuanMethodCard[] = [
@@ -133,7 +133,7 @@ export const SUANSUAN_METHOD_CARDS: readonly SuansuanMethodCard[] = [
       "先由 B 和 R 求 A：A=B/(1+R)。",
       "X=B−A；负增长时 X 为负。",
       "415 份数法：把 1+R 拆成 100 份 + R 份，先求 1% 对应量。",
-      "用 A+X=B 回验，A 按整数作答。",
+      "A、X 分别取整作答；判分不要求 A+X=B。",
     ],
     example: {
       prompt: "B=676，R=6%",

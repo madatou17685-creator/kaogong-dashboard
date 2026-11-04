@@ -6,9 +6,11 @@
  * - 乘法：|user − exact| ≤ max(0.05, 1%·|exact|) + 1e-9
  * - 除法：|user − exactPct| ≤ max(0.005, 1%·|exactPct|) + 1e-9（输入是百分数）
  * - 比较：精确
- * - 假设分配：A+X=B 且 |A − exactA| ≤ max(1, 1%·|exactA|)；负增长率 X 可为负
+ * - 假设分配：A、X 分别 |值 − 精确值| ≤ max(1, 1%·|exactA|)（X 的精值 = B − exactA）；
+ *   **不要求 A+X=B**；负增长率 X 可为负
  *
  * 1% 是速算容差；max(旧下限, …) 保证新规则永不比旧口径更严。
+ * 假设分配的 X 复用 A 的绝对容差，保证旧规则判对的答案不会变错。
  * 这里只判用户作答；答案 PDF 对照容差（§7.2）仍是 ±0.05 / ±0.005pp / ±1。
  *
  * 输入只接受十进制：拒绝 1e3 / NaN / Infinity；接受全角数字、千分位逗号、
@@ -22,7 +24,7 @@ import type {
 } from "./types.ts";
 import { suansuanHintForType } from "./methods.ts";
 
-/** 速算相对容差：乘、除、假设分配的 A 都按 1% 判 */
+/** 速算相对容差：乘、除按 1% 判；假设分配的 A、X 复用 A 的 1% 容差 */
 export const SUANSUAN_RELATIVE_TOLERANCE = 0.01;
 /** 旧口径下限：保证新规则不会比旧规则更严 */
 export const SUANSUAN_MULTIPLY_TOLERANCE_FLOOR = 0.05;
@@ -33,7 +35,7 @@ const PERCENT_LABEL = `±${Math.round(SUANSUAN_RELATIVE_TOLERANCE * 100)}%`;
 
 /** 首页口径上屏；变更判分规则时同步改这里与 ADR */
 export const SUANSUAN_GRADING_NOTE =
-  "判分口径：乘/除/假设分配按 ±1% 相对容差（不低于 ±0.05 / ±0.005pp / ±1）；加减与比较精确；2026-11-04 前的记录按旧口径，不回算。";
+  "判分口径：乘/除按 ±1% 相对容差（不低于 ±0.05 / ±0.005pp）；假设分配的 A、X 分别与精确值比较，容差都取 1%×A（不低于 ±1），不要求 A+X=B；加减与比较精确；2026-11-04 前的记录按旧口径，不回算。";
 
 const FULL_WIDTH_DIGITS = "０１２３４５６７８９";
 
@@ -109,7 +111,7 @@ export interface SuansuanAllowedRange {
   upper: number;
 }
 
-/** 乘/除/假设分配的实际容差；加减与比较返回 null */
+/** 乘/除的实际容差；假设分配返回 A 的容差（X 复用同一绝对容差）；加减与比较返回 null */
 export function suansuanAnswerTolerance(
   question: SuansuanQuestion,
 ): SuansuanAnswerTolerance | null {
@@ -171,6 +173,16 @@ function decimalBound(
   return rounded / factor;
 }
 
+function integerRange(
+  exact: number,
+  tolerance: number,
+): SuansuanAllowedRange {
+  return {
+    lower: Math.ceil(exact - tolerance - EPSILON),
+    upper: Math.floor(exact + tolerance + EPSILON),
+  };
+}
+
 /**
  * 允许区间；加减与比较返回 null。
  * 边界收到展示精度（乘 1 位、除 2 位、假设分配整数），
@@ -195,16 +207,55 @@ export function suansuanAllowedRange(
       upper: decimalBound(upper, 2, "floor"),
     };
   }
+  return integerRange(tolerance.exact, tolerance.tolerance);
+}
+
+export interface SuansuanAssumeTolerance {
+  /** 未取整的精确 A */
+  exactA: number;
+  /** X 的精确值 = B − exactA */
+  exactX: number;
+  /** A、X 共用的绝对容差 */
+  tolerance: number;
+}
+
+/** 假设分配：A、X 分别判分，X 复用 A 的绝对容差 */
+export function suansuanAssumeTolerance(
+  question: Extract<SuansuanQuestion, { type: "assume" }>,
+): SuansuanAssumeTolerance {
+  const relative = Math.abs(question.exactA) * SUANSUAN_RELATIVE_TOLERANCE;
   return {
-    lower: Math.ceil(lower - EPSILON),
-    upper: Math.floor(upper + EPSILON),
+    exactA: question.exactA,
+    exactX: question.current - question.exactA,
+    tolerance: Math.max(SUANSUAN_ASSUME_TOLERANCE_FLOOR, relative),
   };
 }
 
-/** 允许区间展示：乘/除为数值区间，假设分配带 A；加减/比较返回 null */
+export interface SuansuanAssumeAllowedRanges {
+  a: SuansuanAllowedRange;
+  x: SuansuanAllowedRange;
+}
+
+/** 假设分配：A、X 各自的整数允许区间 */
+export function suansuanAssumeAllowedRanges(
+  question: Extract<SuansuanQuestion, { type: "assume" }>,
+): SuansuanAssumeAllowedRanges {
+  const tolerance = suansuanAssumeTolerance(question);
+  return {
+    a: integerRange(tolerance.exactA, tolerance.tolerance),
+    x: integerRange(tolerance.exactX, tolerance.tolerance),
+  };
+}
+
+/** 允许区间展示：乘/除为数值区间，假设分配带 A、X；加减/比较返回 null */
 export function suansuanAllowedRangeText(
   question: SuansuanQuestion,
 ): string | null {
+  if (question.type === "assume") {
+    const ranges = suansuanAssumeAllowedRanges(question);
+    const tolerance = suansuanAssumeTolerance(question);
+    return `A ${ranges.a.lower}–${ranges.a.upper}；X ${ranges.x.lower}–${ranges.x.upper}（容差 ±${compactNumber(tolerance.tolerance)}）`;
+  }
   const tolerance = suansuanAnswerTolerance(question);
   const range = suansuanAllowedRange(question);
   if (tolerance === null || range === null) return null;
@@ -212,10 +263,7 @@ export function suansuanAllowedRangeText(
   if (question.type === "multiply") {
     return `${range.lower.toFixed(1)}–${range.upper.toFixed(1)}（${label}）`;
   }
-  if (question.type === "divide") {
-    return `${range.lower.toFixed(2)}–${range.upper.toFixed(2)}（${label}）`;
-  }
-  return `A ${range.lower}–${range.upper}（${label}）`;
+  return `${range.lower.toFixed(2)}–${range.upper.toFixed(2)}（${label}）`;
 }
 
 function userNumberText(question: SuansuanQuestion, value: number): string {
@@ -272,26 +320,23 @@ export function gradeSuansuanAnswer(
       );
     }
     const answer: SuansuanAnswer = { kind: "pair", a, x };
-    const tolerance = suansuanAnswerTolerance(question);
-    const range = suansuanAllowedRange(question);
-    const toleranceValue =
-      tolerance?.tolerance ?? SUANSUAN_ASSUME_TOLERANCE_FLOOR;
-    const sumOk = a + x === question.current;
-    const aOk = Math.abs(a - question.exactA) <= toleranceValue + EPSILON;
-    const correct = sumOk && aOk;
-    const rangeText =
-      tolerance === null || range === null
-        ? ""
-        : `${range.lower}–${range.upper}，${toleranceLabel(tolerance)}`;
+    const tolerance = suansuanAssumeTolerance(question);
+    const ranges = suansuanAssumeAllowedRanges(question);
+    const aOk = Math.abs(a - tolerance.exactA) <= tolerance.tolerance + EPSILON;
+    const xOk = Math.abs(x - tolerance.exactX) <= tolerance.tolerance + EPSILON;
+    const correct = aOk && xOk;
+    const rangeA = `${ranges.a.lower}–${ranges.a.upper}`;
+    const rangeX = `${ranges.x.lower}–${ranges.x.upper}`;
     let detail: string;
     if (correct) {
-      detail = `A+X=B，且 A 在容差内（${rangeText}）。`;
-    } else if (!sumOk) {
-      detail = `A+X=${a + x}，应等于 B=${question.current}。`;
+      detail = `A、X 均在容差内（A ${rangeA}；X ${rangeX}）。`;
     } else {
-      detail = `A=${a} 与精确前期值 ${question.exactA.toFixed(1)} 相差 ${compactNumber(
-        Math.abs(a - question.exactA),
-      )}，超出 ${rangeText}。`;
+      const parts: string[] = [];
+      if (!aOk) parts.push(`A=${a} 超出 ${rangeA}`);
+      else parts.push("A 在容差内");
+      if (!xOk) parts.push(`X=${x} 超出 ${rangeX}`);
+      else parts.push("X 在容差内");
+      detail = `${parts.join("；")}（精确 A=${tolerance.exactA.toFixed(1)}、X=${tolerance.exactX.toFixed(1)}）。`;
     }
     return {
       parsed: true,

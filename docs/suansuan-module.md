@@ -121,8 +121,9 @@ drill 才接收选中的完整题目（整套 47 / 单题型 ≤50 / 重练 ≤5
 
 ## 3. 判分与容差
 
-速算只要求“算出差不多的数”，乘/除/假设分配用 **±1% 相对容差**；
-加减与比较仍精确。口径决策见 `docs/adr/0002-suansuan-tolerance.md`。
+速算只要求“算出差不多的数”，乘/除用 **±1% 相对容差**；假设分配的 A、X
+分别判分（同一绝对容差）；加减与比较仍精确。口径决策见
+`docs/adr/0002-suansuan-tolerance.md`。
 
 | 题型 | 输入 | 判定 | 展示 |
 |---|---|---|---|
@@ -130,20 +131,24 @@ drill 才接收选中的完整题目（整套 47 / 单题型 ≤50 / 重练 ≤5
 | 乘法 | 积（1 位小数） | `\|user − exact\| ≤ max(0.05, 1%·\|exact\|) + 1e-9` | 1 位小数；反馈含允许区间 |
 | 除法 | 百分数（2 位小数，如 `154.23`） | `\|user − exactPct\| ≤ max(0.005, 1%·\|exactPct\|) + 1e-9`；不截断 >100% | 2 位小数 + `%` |
 | 比较 | `<` / `>` | 精确 | `<` / `>` |
-| 假设分配/415 | A、X 整数 | `A+X=B` **且** `\|A − exactA\| ≤ max(1, 1%·\|exactA\|) + 1e-9`；负增长率 X 可为负 | `A=…，X=…`；反馈含 A 的允许区间 |
+| 假设分配/415 | A、X 整数 | `\|A − exactA\| ≤ max(1, 1%·\|exactA\|) + 1e-9` 且 `\|X − exactX\| ≤ 同一容差`，`exactX = B − exactA`；**不要求 `A+X=B`**；负增长率 X 可为负 | `A=…，X=…`；反馈含 A、X 的允许区间 |
 
-- `max(旧下限, …)` 保证新规则**永不比旧口径更严**：小数值题仍有
-  ±0.05 / ±0.005pp / ±1 的保护。
+- `max(旧下限, …)` 保证新规则**永不比旧口径更严**：乘/除小数值题仍有
+  ±0.05 / ±0.005pp 的保护，假设分配 A、X 的下限都是 ±1。
+- 假设分配去掉 `A+X=B` 后，旧规则判对的答案仍判对；新增接受 A、X 各自取整后相加不等于 B。
 - 容差只作用于**用户作答**；任务书 §7.2 的答案 PDF 对照容差
   （±0.05 / ±0.005pp / A±1）**保持不变**，不要混用。
 - 判分基准是 `exact` / `exactPct` / `exactA`（公式值），不是
-  `answer` / `answerPct` / `answerA`（可能来自答案 PDF）。
+  `answer` / `answerPct` / `answerA`（可能来自答案 PDF）；假设分配的 X 用
+  `B − exactA`，不用 `answerX`。
 - 输入归一化：去空格/千分位逗号、全角数字转半角、全角 `－`/`％` 转半角；
   拒绝空、`NaN`、`Infinity`、指数写法、多个小数点。
 - 除法输入的是百分数（`154.23`），不会把 `1.54` 自动解释成 154%。
 - 乘法输入的是积（`94.3`），不是增长率。
 - 展示与提示 API：`expectedSuansuanAnswerText(question)` 给参考答案；
-  `suansuanAnswerTolerance(question)` 给实际容差；
+  `suansuanAnswerTolerance(question)` 给乘/除容差（假设分配返回 A 的容差）；
+  `suansuanAssumeTolerance(question)` 给 A、X 的精值与共用容差；
+  `suansuanAssumeAllowedRanges(question)` 给 A、X 两段整数区间；
   `suansuanAllowedRange(question)` / `suansuanAllowedRangeText(question)` 给允许区间；
   `SUANSUAN_GRADING_NOTE` 供首页口径上屏；
   `gradeSuansuanAnswer(question, draft)` 返回 `{ parsed, correct, answer, expectedText,
@@ -361,7 +366,7 @@ interface SuansuanWrongEntry {
 | SS-04 | 计算答案自洽 | 求和/减法/乘法/除法/比较/假设分配公式自洽；A+X=B；分母非 0 |
 | SS-05 | 答案 PDF 对照 | `matched + excluded = 1,269`；`missing = 47`；`unexplained = 0`；排除项有 reason |
 | SS-06 | 62期十三缺答案标记 | 恰好 47 题 `missing` + `computed`；`answerPdfPage=null` |
-| SS-07 | 判分与容差 | 精确/±1%/下限保护/>100%/负增长率/A±1%/A+X≠B/全角/千分位 |
+| SS-07 | 判分与容差 | 精确/±1%/下限保护/>100%/负增长率/A±1/X±1/全角/千分位 |
 | SS-08 | 会话选择 | 整套 47；单题型 1–50；review 过滤未知；种子确定；坏参数 |
 | SS-09 | 本机存储 schema | 空/坏 JSON/坏 schema 回退；attempt 20；session 50；错题进出；不可变 |
 | SS-10 | 统计口径 | 今日；正确率 n；中位有效用时；连续天数；14 天桶；下一步分支 |
@@ -412,7 +417,7 @@ npm run check:tutorial-responsive -- --base=http://127.0.0.1:3108 \
    4 KPI、下一步、6 张方法卡。
 2. `type=sum&count=3&seed=final`：首题与 `selectSuansuanSession` 一致；正确/再看一遍/
    跳过；汇总 1/2、未作答、不评级。
-3. 比较题键盘 `<` / `>`（记录实际符号）；假设分配 A→Enter→X，A+X=B 判对、A+X≠B 判错。
+3. 比较题键盘 `<` / `>`（记录实际符号）；假设分配 A→Enter→X，A、X 分别在容差内判对（不要求 A+X=B），超出判错。
 4. 计时模式提交后不显示对错；手动暂停→遮题→继续；汇总才显示正确率。
 5. 汇总分节用时、未完成分节「继续练 + 未作答 1 题」、错题清单；
    重练带实际 `ids`（答错 + 跳过），review 不覆盖 `lastConfig`。

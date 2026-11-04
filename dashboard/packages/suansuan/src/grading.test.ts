@@ -6,6 +6,7 @@ import {
   normalizeSuansuanNumber,
   suansuanAllowedRangeText,
   suansuanAnswerTolerance,
+  suansuanAssumeTolerance,
 } from "./grading.ts";
 import { SUANSUAN_FIXTURE_QUESTIONS } from "./test-fixtures.ts";
 import type { SuansuanQuestion, SuansuanType } from "./types.ts";
@@ -223,33 +224,32 @@ test("分数比较：精确匹配，未选拒绝", () => {
   );
 });
 
-test("假设分配：A+X=B 且 A 在 ±1% 内；负增长率 X 可为负", () => {
+test("假设分配：A、X 分别判分（同一绝对容差），不要求 A+X=B", () => {
   const assume = question("assume");
   assert.equal(assume.type, "assume");
   if (assume.type !== "assume") return;
-  const tolerance = suansuanAnswerTolerance(assume);
-  assert.equal(tolerance?.relative, true);
-  const tol = tolerance?.tolerance ?? 0;
+  const tolerance = suansuanAssumeTolerance(assume);
+  assert.equal(tolerance.exactX, assume.current - assume.exactA);
+  assert.equal(
+    tolerance.tolerance,
+    Math.max(1, Math.abs(assume.exactA) * 0.01),
+  );
+  const tol = tolerance.tolerance;
   assert.ok(tol > 1);
 
-  const correct = gradeSuansuanAnswer(assume, {
+  const exact = gradeSuansuanAnswer(assume, {
     kind: "pair",
     a: String(assume.answerA),
     x: String(assume.answerX),
   });
-  assert.equal(correct.parsed, true);
-  assert.equal(correct.correct, true);
+  assert.equal(exact.parsed, true);
+  assert.equal(exact.correct, true);
 
-  const sumBroken = gradeSuansuanAnswer(assume, {
-    kind: "pair",
-    a: String(assume.answerA),
-    x: String(assume.answerX + 1),
-  });
-  assert.equal(sumBroken.correct, false);
-  assert.match(sumBroken.detail, /A\+X/);
-
-  const nearA = assume.answerA + Math.max(1, Math.floor(tol * 0.5));
-  const nearX = assume.current - nearA;
+  // 核心新行为：A、X 都在容差内，但 A+X≠B，仍判对
+  const offset = Math.max(1, Math.floor(tol * 0.5));
+  const nearA = assume.answerA + offset;
+  const nearX = assume.answerX + offset;
+  assert.notEqual(nearA + nearX, assume.current);
   assert.equal(
     gradeSuansuanAnswer(assume, {
       kind: "pair",
@@ -260,18 +260,34 @@ test("假设分配：A+X=B 且 A 在 ±1% 内；负增长率 X 可为负", () =>
   );
 
   const farA = assume.answerA + Math.ceil(tol) + 1;
-  const farX = assume.current - farA;
   const aOff = gradeSuansuanAnswer(assume, {
+    kind: "pair",
+    a: String(farA),
+    x: String(assume.answerX),
+  });
+  assert.equal(aOff.correct, false);
+  assert.match(aOff.detail, /A=.*超出/);
+
+  const farX = assume.answerX + Math.ceil(tol) + 1;
+  const xOff = gradeSuansuanAnswer(assume, {
+    kind: "pair",
+    a: String(assume.answerA),
+    x: String(farX),
+  });
+  assert.equal(xOff.correct, false);
+  assert.match(xOff.detail, /X=.*超出/);
+
+  const bothOff = gradeSuansuanAnswer(assume, {
     kind: "pair",
     a: String(farA),
     x: String(farX),
   });
-  assert.equal(aOff.correct, false);
-  assert.match(aOff.detail, /超出/);
+  assert.equal(bothOff.correct, false);
+  assert.match(bothOff.detail, /A=.*超出.*X=.*超出/);
 
   assert.match(
     suansuanAllowedRangeText(assume) ?? "",
-    /^A \d+–\d+（±1%）$/,
+    /^A \d+–\d+；X \d+–\d+（容差 ±[\d.]+）$/,
   );
 
   const negative = SUANSUAN_FIXTURE_QUESTIONS.find(

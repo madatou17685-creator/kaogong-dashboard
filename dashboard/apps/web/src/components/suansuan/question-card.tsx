@@ -397,7 +397,7 @@ export function QuestionCard({
         </div>
       </div>
       <p className="text-[11px] text-subtle">
-        提示：A + X 应等于 B；A 允许与精确值相差 1% 以内。
+        提示：A、X 分别允许与精确值相差 1% 以内。
       </p>
     </div>
   );
