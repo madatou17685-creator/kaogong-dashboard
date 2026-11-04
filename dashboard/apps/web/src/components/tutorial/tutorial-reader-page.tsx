@@ -32,14 +32,20 @@ import { loadTutorialContext } from "@/lib/queries/tutorial-context";
  * 所有差异来自 registry（标题、模块名、basePath、来源、考点映射）。
  */
 
-function BackLink() {
+function BackLink({
+  href = "/tutorials",
+  label = "教程列表",
+}: {
+  href?: string;
+  label?: string;
+}) {
   return (
     <Link
-      href="/tutorials"
+      href={href}
       className="inline-flex items-center gap-1 text-xs text-muted hover:text-ink"
     >
       <ArrowLeft className="size-3.5" aria-hidden />
-      教程列表
+      {label}
     </Link>
   );
 }
@@ -61,13 +67,17 @@ function fullBuildCommand(tutorialKey: string): string {
 function MissingPage({
   tutorialKey,
   pageId,
+  backHref,
+  backLabel,
 }: {
   tutorialKey: string;
   pageId: string;
+  backHref: string;
+  backLabel: string;
 }) {
   return (
     <div className="space-y-4">
-      <BackLink />
+      <BackLink href={backHref} label={backLabel} />
       <section className="rounded-card border border-line bg-surface p-5">
         <EmptyState
           title={`这一页还没有导入：${pageId}`}
@@ -87,9 +97,14 @@ function MissingPage({
 export async function TutorialReaderPage({
   tutorialKey,
   pageId,
+  backHref = "/tutorials",
+  backLabel = "教程列表",
 }: {
   tutorialKey: string;
   pageId: string;
+  /** 可选：返回入口。默认保持 /tutorials + 教程列表，旧路由行为不变。 */
+  backHref?: string;
+  backLabel?: string;
 }) {
   await io();
 
@@ -101,7 +116,7 @@ export async function TutorialReaderPage({
   if (!index) {
     return (
       <div className="space-y-4">
-        <BackLink />
+        <BackLink href={backHref} label={backLabel} />
         <section className="rounded-card border border-line bg-surface p-5">
           <EmptyState
             title="教程内容尚未导入"
@@ -122,7 +137,16 @@ export async function TutorialReaderPage({
   if (!outlinePage || outlinePage.accessible === false) notFound();
 
   const page = getTutorialPage(tutorialKey, pageId);
-  if (!page) return <MissingPage tutorialKey={tutorialKey} pageId={pageId} />;
+  if (!page) {
+    return (
+      <MissingPage
+        tutorialKey={tutorialKey}
+        pageId={pageId}
+        backHref={backHref}
+        backLabel={backLabel}
+      />
+    );
+  }
 
   const questions = countQuestions(page);
   const shenlunMaterialCount = page.blocks.filter(
@@ -143,8 +167,11 @@ export async function TutorialReaderPage({
   const shenlunPlanChecklistCount = page.blocks.filter(
     (block) => block.type === "shenlun-plan-checklist",
   ).length;
+  const isShenlunMethod = tutorialKey === "shenlun-fangfa";
   const isShenlun = definition.moduleName === null;
-  const shenlunStatusLabel = isShenlun
+  const shenlunStatusLabel = isShenlunMethod
+    ? "申论方法论 · 阅读与自测，只存本机"
+    : isShenlun
     ? shenlunPracticeCount > 0
       ? "申论作答 · 先独立书写，提交后再逐项自评"
       : shenlunMethodBridgeCount > 0
@@ -161,7 +188,9 @@ export async function TutorialReaderPage({
                   ? "申论全卷复盘 · 人工判断，不计算正确率"
                   : "申论试卷 · 按阶段完成初稿、自评与改写"
     : undefined;
-  const questionCountLabel = isShenlun
+  const questionCountLabel = isShenlunMethod
+    ? `${index.totalOutlinePages} 节 · 本页 ${questions} 道自测`
+    : isShenlun
     ? shenlunPracticeCount > 0
       ? `${shenlunMaterialCount} 份材料 · ${shenlunPracticeCount} 道申论题`
       : shenlunMethodBridgeCount > 0
@@ -271,7 +300,7 @@ export async function TutorialReaderPage({
 
   return (
     <div className="space-y-4">
-      <BackLink />
+      <BackLink href={backHref} label={backLabel} />
 
       <TutorialProgressProvider tutorialKey={tutorialKey}>
         <ReaderShell

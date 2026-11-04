@@ -1,0 +1,155 @@
+"use client";
+
+import { useMemo } from "react";
+import type { ShenlunMaterial } from "@kg/tutorial";
+import { cn } from "@/lib/cn";
+
+/**
+ * 材料栏（M22.2）
+ *
+ * - 先渲染本题 materialIds，其余材料收进「本卷其他材料」；
+ * - 若本题证据落在其他材料，其他材料默认展开，保证锚点可达；
+ * - 段落 id = `shenlun-paragraph-{paragraphId}`，供作答卡证据链接同页跳转。
+ */
+export function ShenlunMaterialPanel({
+  materials,
+  questionMaterialIds,
+  evidenceParagraphIds,
+  showAll = false,
+}: {
+  materials: readonly ShenlunMaterial[];
+  questionMaterialIds: readonly string[];
+  evidenceParagraphIds: readonly string[];
+  /** 作文题默认展开全卷材料：legacy 2025 q4 的 materialIds 只有 m7，保持哈希不变 */
+  showAll?: boolean;
+}) {
+  const evidenceSet = useMemo(
+    () => new Set(evidenceParagraphIds),
+    [evidenceParagraphIds],
+  );
+  const questionMaterials = useMemo(() => {
+    const byId = new Map(materials.map((material) => [material.materialId, material]));
+    return questionMaterialIds.flatMap((materialId) => {
+      const material = byId.get(materialId);
+      return material ? [material] : [];
+    });
+  }, [materials, questionMaterialIds]);
+  const questionMaterialIdSet = useMemo(
+    () => new Set(questionMaterialIds),
+    [questionMaterialIds],
+  );
+  const otherMaterials = useMemo(
+    () =>
+      materials
+        .filter((material) => !questionMaterialIdSet.has(material.materialId))
+        .sort((a, b) => a.ordinal - b.ordinal),
+    [materials, questionMaterialIdSet],
+  );
+  const questionParagraphIds = useMemo(
+    () =>
+      new Set(
+        questionMaterials.flatMap((material) =>
+          material.paragraphs.map((paragraph) => paragraph.paragraphId),
+        ),
+      ),
+    [questionMaterials],
+  );
+  const hasOutsideEvidence = useMemo(
+    () =>
+      [...evidenceSet].some((paragraphId) => !questionParagraphIds.has(paragraphId)),
+    [evidenceSet, questionParagraphIds],
+  );
+
+  return (
+    <div className="space-y-4" data-shenlun-material-panel>
+      {questionMaterials.map((material) => (
+        <MaterialSection
+          key={material.materialId}
+          material={material}
+          evidenceSet={evidenceSet}
+        />
+      ))}
+
+      {otherMaterials.length > 0 ? (
+        showAll ? (
+          <div className="space-y-4 border-t border-line pt-4">
+            <p className="text-[11px] text-subtle">
+              本卷其他材料（{otherMaterials.length} 份）· 作文题按全卷材料展示
+            </p>
+            {otherMaterials.map((material) => (
+              <MaterialSection
+                key={material.materialId}
+                material={material}
+                evidenceSet={evidenceSet}
+              />
+            ))}
+          </div>
+        ) : (
+          <details
+            open={hasOutsideEvidence}
+            className="rounded-[6px] border border-line bg-surface-2"
+          >
+            <summary className="cursor-pointer select-none px-3 py-2 text-[11px] font-medium text-muted hover:text-ink">
+              本卷其他材料（{otherMaterials.length} 份）
+              {hasOutsideEvidence ? " · 本题有证据落在其中" : ""}
+            </summary>
+            <div className="space-y-4 border-t border-line p-3">
+              {otherMaterials.map((material) => (
+                <MaterialSection
+                  key={material.materialId}
+                  material={material}
+                  evidenceSet={evidenceSet}
+                />
+              ))}
+            </div>
+          </details>
+        )
+      ) : null}
+    </div>
+  );
+}
+
+function MaterialSection({
+  material,
+  evidenceSet,
+}: {
+  material: ShenlunMaterial;
+  evidenceSet: ReadonlySet<string>;
+}) {
+  return (
+    <section
+      id={`shenlun-material-${material.materialId}`}
+      data-shenlun-material={material.materialId}
+      className="scroll-mt-24"
+    >
+      <h3 className="mb-2 border-b border-line pb-1.5 text-[12px] font-semibold text-ink">
+        给定资料 {material.ordinal}
+        {material.title ? (
+          <span className="ml-1.5 font-normal text-subtle">
+            · {material.title}
+          </span>
+        ) : null}
+      </h3>
+      <div className="space-y-2.5">
+        {material.paragraphs.map((paragraph) => {
+          const isEvidence = evidenceSet.has(paragraph.paragraphId);
+          return (
+            <p
+              key={paragraph.paragraphId}
+              id={`shenlun-paragraph-${paragraph.paragraphId}`}
+              data-shenlun-paragraph={paragraph.paragraphId}
+              data-shenlun-evidence={isEvidence ? "true" : undefined}
+              className={cn(
+                "scroll-mt-24 text-[13px] leading-7 text-muted",
+                isEvidence &&
+                  "rounded-[2px] border-l-2 border-accent bg-accent/5 py-1 pl-2 text-ink",
+              )}
+            >
+              {paragraph.text}
+            </p>
+          );
+        })}
+      </div>
+    </section>
+  );
+}

@@ -269,6 +269,8 @@ function RubricReview({
   attempt,
   pointIds,
   criterionIds,
+  basePath,
+  materialMode,
   readOnly,
   onReview,
   onEssayReview,
@@ -277,6 +279,8 @@ function RubricReview({
   attempt: ShenlunAttempt;
   pointIds: string[];
   criterionIds: string[];
+  basePath: string;
+  materialMode: "link" | "inline";
   readOnly: boolean;
   onReview: (
     pointId: string,
@@ -291,7 +295,6 @@ function RubricReview({
     },
   ) => void;
 }) {
-  const basePath = tutorialBasePath("shenlun");
   const referenceById = useMemo(
     () => new Map(block.references.map((reference) => [reference.referenceId, reference])),
     [block.references],
@@ -335,7 +338,7 @@ function RubricReview({
         <div className="mt-3">
           <h4 className="text-[11px] font-medium text-ink">内容要点</h4>
           <p className="mt-0.5 text-[10px] leading-4 text-subtle">
-            这些是参考内容线索，不等同于官方唯一采分点；先找自己的相关表达，再对照证据和答案。
+            参考要点（据参考答案拆条，非官方评分标准）。这些是参考内容线索，先找自己的相关表达，再对照证据和答案。
           </p>
           <ol className="mt-2 space-y-4">
             {block.rubric.points.map((point, index) => (
@@ -345,6 +348,7 @@ function RubricReview({
                 index={index}
                 attempt={attempt}
                 basePath={basePath}
+                materialMode={materialMode}
                 returnTo={`${basePath}/c2-p${block.ordinal}`}
                 referenceById={referenceById}
                 materialRefById={materialRefById}
@@ -360,7 +364,7 @@ function RubricReview({
         <div className="mt-4 border-t border-line pt-3">
           <h4 className="text-[11px] font-medium text-ink">篇章维度</h4>
           <p className="mt-0.5 text-[10px] leading-4 text-subtle">
-            大作文不只检查内容点，还检查审题、结构和论证。这里做人工判断，不折算分值。
+            参考要点（据参考答案拆条，非官方评分标准）。大作文还检查审题、结构和论证；这里做人工判断，不折算分值。
           </p>
           <ol className="mt-2 space-y-3">
             {block.rubric.essayCriteria.map((criterion, index) => (
@@ -396,6 +400,7 @@ function RubricPointRow({
   index,
   attempt,
   basePath,
+  materialMode,
   returnTo,
   referenceById,
   materialRefById,
@@ -406,6 +411,7 @@ function RubricPointRow({
   index: number;
   attempt: ShenlunAttempt;
   basePath: string;
+  materialMode: "link" | "inline";
   returnTo: string;
   referenceById: Map<string, RawShenlunReference>;
   materialRefById: Map<string, { materialId: string; label: string; pageId: string }>;
@@ -446,11 +452,14 @@ function RubricPointRow({
           <ul className="mt-1 space-y-1.5">
             {point.materialEvidence.map((evidence, evidenceIndex) => {
               const material = materialRefById.get(evidence.materialId);
-              const href = material
-                ? `${basePath}/${material.pageId}?returnTo=${encodeURIComponent(
-                    returnTo,
-                  )}#shenlun-paragraph-${evidence.paragraphId}`
-                : null;
+              const href =
+                materialMode === "inline"
+                  ? `#shenlun-paragraph-${evidence.paragraphId}`
+                  : material && material.pageId.length > 0
+                    ? `${basePath}/${material.pageId}?returnTo=${encodeURIComponent(
+                        returnTo,
+                      )}#shenlun-paragraph-${evidence.paragraphId}`
+                    : null;
               return (
                 <li
                   key={`${point.pointId}-evidence-${evidenceIndex}`}
@@ -465,13 +474,22 @@ function RubricPointRow({
                         : ""}
                     </span>
                     {href ? (
-                      <Link
-                        href={href}
-                        prefetch={false}
-                        className="text-[10px] text-accent hover:underline"
-                      >
-                        跳到原文
-                      </Link>
+                      materialMode === "inline" ? (
+                        <a
+                          href={href}
+                          className="text-[10px] text-accent hover:underline"
+                        >
+                          定位材料
+                        </a>
+                      ) : (
+                        <Link
+                          href={href}
+                          prefetch={false}
+                          className="text-[10px] text-accent hover:underline"
+                        >
+                          跳到原文
+                        </Link>
+                      )
                     ) : null}
                   </div>
                   <blockquote className="mt-1 border-l-2 border-accent/40 pl-2 text-[11px] leading-5 text-ink">
@@ -899,11 +917,17 @@ function AttemptHistory({
 export function ShenlunPracticeCard({
   block,
   tutorialKey,
+  basePath: basePathOverride,
+  materialMode = "link",
 }: {
   block: RawShenlunPracticeBlock;
   tutorialKey: string;
+  /** 可选：覆盖 tutorialBasePath(tutorialKey)，题库单题页传入 /shenlun/q/... */
+  basePath?: string;
+  /** inline：材料同屏，不渲染跳往材料页的路由链接；默认保持旧 21 页行为 */
+  materialMode?: "link" | "inline";
 }) {
-  const basePath = tutorialBasePath(tutorialKey);
+  const basePath = basePathOverride ?? tutorialBasePath(tutorialKey);
   const questionKey = shenlunQuestionKey(block.paperId, block.questionId);
   const {
     ready,
@@ -1205,7 +1229,11 @@ export function ShenlunPracticeCard({
   };
 
   return (
-    <section className="rounded-card border border-line bg-surface p-4 sm:p-5">
+    <section
+      data-shenlun-card
+      data-shenlun-ready={ready ? "true" : "false"}
+      className="rounded-card border border-line bg-surface p-4 sm:p-5"
+    >
       <header className="border-b border-line pb-3">
         <p className="text-[11px] tracking-wide text-subtle">
           第 {block.ordinal} 题 · {block.questionType} · 原卷题型：
@@ -1317,40 +1345,51 @@ export function ShenlunPracticeCard({
                       {material.label}
                       {material.title ? ` · ${material.title}` : ""}
                     </span>
-                    <Link
-                      href={`${basePath}/${material.pageId}?returnTo=${encodeURIComponent(
-                        `${basePath}/c2-p${block.ordinal}`,
-                      )}`}
-                      prefetch={false}
-                      className="text-[11px] text-accent hover:underline"
-                    >
-                      打开材料页
-                    </Link>
+                    {materialMode === "inline" ? (
+                      <a
+                        href={`#shenlun-paragraph-${material.paragraphs[0]?.paragraphId ?? ""}`}
+                        className="text-[11px] text-accent hover:underline"
+                      >
+                        定位材料栏
+                      </a>
+                    ) : material.pageId.length > 0 ? (
+                      <Link
+                        href={`${basePath}/${material.pageId}?returnTo=${encodeURIComponent(
+                          `${basePath}/c2-p${block.ordinal}`,
+                        )}`}
+                        prefetch={false}
+                        className="text-[11px] text-accent hover:underline"
+                      >
+                        打开材料页
+                      </Link>
+                    ) : null}
                   </div>
                   <p className="mt-1 text-[11px] text-subtle">
                     {material.paragraphs.length} 个自然段 ·{" "}
                     {material.paragraphs[0]?.paragraphId ?? "—"} …{" "}
                     {material.paragraphs.at(-1)?.paragraphId ?? "—"}
                   </p>
-                  <details className="mt-2 border-t border-line pt-2">
-                    <summary className="cursor-pointer select-none text-[10px] text-muted hover:text-ink">
-                      在本页展开材料
-                    </summary>
-                    <div className="mt-2 max-h-[28rem] space-y-2 overflow-y-auto pr-1">
-                      {material.paragraphs.map((paragraph) => (
-                        <p
-                          key={paragraph.paragraphId}
-                          id={`shenlun-paragraph-${paragraph.paragraphId}`}
-                          className="scroll-mt-32 text-[12px] leading-6 text-muted"
-                        >
-                          <span className="mr-1 select-all text-[9px] tabular-nums text-subtle">
-                            {paragraph.paragraphId}
-                          </span>
-                          {paragraph.text}
-                        </p>
-                      ))}
-                    </div>
-                  </details>
+                  {materialMode === "link" ? (
+                    <details className="mt-2 border-t border-line pt-2">
+                      <summary className="cursor-pointer select-none text-[10px] text-muted hover:text-ink">
+                        在本页展开材料
+                      </summary>
+                      <div className="mt-2 max-h-[28rem] space-y-2 overflow-y-auto pr-1">
+                        {material.paragraphs.map((paragraph) => (
+                          <p
+                            key={paragraph.paragraphId}
+                            id={`shenlun-paragraph-${paragraph.paragraphId}`}
+                            className="scroll-mt-32 text-[12px] leading-6 text-muted"
+                          >
+                            <span className="mr-1 select-all text-[9px] tabular-nums text-subtle">
+                              {paragraph.paragraphId}
+                            </span>
+                            {paragraph.text}
+                          </p>
+                        ))}
+                      </div>
+                    </details>
+                  ) : null}
                 </li>
               ))}
             </ul>
@@ -1675,6 +1714,8 @@ export function ShenlunPracticeCard({
             attempt={latest}
             pointIds={pointIds}
             criterionIds={criterionIds}
+            basePath={basePath}
+            materialMode={materialMode}
             readOnly={!hashMatchesLatest || !rubricMatchesLatest}
             onReview={handleReview}
             onEssayReview={handleEssayReview}
