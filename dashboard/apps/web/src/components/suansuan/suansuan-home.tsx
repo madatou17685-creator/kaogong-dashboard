@@ -15,6 +15,7 @@ import {
   SUANSUAN_METHOD_CARDS,
   SUANSUAN_RUBRIC,
   SUANSUAN_ASSIGNMENT_COUNT,
+  SUANSUAN_GRADING_NOTE,
   SUANSUAN_TYPES,
   SUANSUAN_TYPE_LABELS,
   buildSuansuanStats,
@@ -400,6 +401,13 @@ export function SuansuanHome({
           />
         </div>
       </div>
+
+      <p
+        data-suansuan-grading-note="true"
+        className="text-[11px] leading-5 text-subtle"
+      >
+        {SUANSUAN_GRADING_NOTE}
+      </p>
 
       <Panel
         title="下一步"

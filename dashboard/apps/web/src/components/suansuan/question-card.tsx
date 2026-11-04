@@ -185,7 +185,7 @@ export function QuestionCard({
             htmlFor={`${formId}-answer`}
             className="text-xs font-medium text-muted"
           >
-            积（保留 1 位小数）
+            积（保留 1 位小数，±1% 内算对）
           </label>
           <input
             id={`${formId}-answer`}
@@ -232,7 +232,7 @@ export function QuestionCard({
             htmlFor={`${formId}-answer`}
             className="text-xs font-medium text-muted"
           >
-            百分数（保留 2 位小数，不用写 %）
+            百分数（保留 2 位小数，±1% 内算对，不用写 %）
           </label>
           <div className="mt-1 flex items-center gap-2">
             <input
@@ -397,7 +397,7 @@ export function QuestionCard({
         </div>
       </div>
       <p className="text-[11px] text-subtle">
-        提示：A + X 应等于 B；A 允许与精确值相差 1 以内。
+        提示：A + X 应等于 B；A 允许与精确值相差 1% 以内。
       </p>
     </div>
   );

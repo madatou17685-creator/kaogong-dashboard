@@ -84,6 +84,8 @@ const URL_ASSUME =
   "/suansuan/drill?mode=type&type=assume&count=3&practice=practice&seed=assume";
 const URL_TIMED =
   "/suansuan/drill?mode=type&type=sum&count=2&practice=timed&seed=timed";
+const URL_MULTIPLY =
+  "/suansuan/drill?mode=type&type=multiply&count=2&practice=practice&seed=tolerance";
 const URL_62_13 =
   "/suansuan/drill?mode=assignment&cohort=62&assignment=13&practice=practice&seed=e2e13";
 const URL_FAIL =
@@ -822,6 +824,7 @@ async function runSumPractice(
   checkIncludes(step, "反馈正确", correctText, "正确");
   checkIncludes(step, "参考答案", correctText, "参考答案");
   checkIncludes(step, "方法提示", correctText, "方法提示");
+  checkIncludes(step, "答对也显示说明", correctText, "说明");
   checkIncludes(step, "参考答案值", correctText, expectedSuansuanAnswerText(q0));
 
   checkTrue(step, "下一题", await evaluate<boolean>(cdp, "window.__ss.next()"));
@@ -892,6 +895,70 @@ async function runSumPractice(
   check(step, "q2 跳过不写 attempt", storage.attempts[ids[2] ?? ""] ?? null, null);
   check(step, "lastConfig 为本次单题型", storage.lastConfig?.mode, "type");
   check(step, "lastConfig.seed", storage.lastConfig?.seed, "final");
+}
+
+async function runMultiplyTolerance(
+  cdp: Cdp,
+  base: string,
+  steps: Step[],
+  bank: BankContext,
+): Promise<void> {
+  const ids = expectedIds(URL_MULTIPLY, bank);
+  const step = makeStep(
+    URL_MULTIPLY,
+    "乘法 ±1% 容差：近似判对 / 超界判错 / 汇总允许范围",
+  );
+  steps.push(step);
+
+  await navigate(cdp, base, URL_MULTIPLY);
+  await injectHelpers(cdp);
+  checkTrue(step, "开始门可用", await waitForGate(cdp));
+  checkTrue(step, "点击开始", await evaluate<boolean>(cdp, "window.__ss.start()"));
+  checkTrue(step, "进入答题", await waitForAnswering(cdp));
+  check(step, "首题与纯函数一致", await evaluate<string | null>(cdp, "window.__ss.qid()"), ids[0]);
+
+  const q0 = questionOf(bank, ids[0] ?? "");
+  if (q0.type !== "multiply") {
+    throw new Error(`期望乘法题，实际是 ${q0.type}`);
+  }
+  const tolerance = Math.max(0.05, Math.abs(q0.exact) * 0.01);
+  const nearValue = q0.exact + tolerance * 0.5;
+  const near =
+    Math.abs(Number(nearValue.toFixed(1)) - q0.exact) <= tolerance
+      ? nearValue.toFixed(1)
+      : String(nearValue);
+  checkTrue(
+    step,
+    "近似值在 ±1% 内",
+    Math.abs(Number(near) - q0.exact) <= tolerance,
+  );
+  await evaluate(cdp, `window.__ss.setAnswer(${JSON.stringify(near)})`);
+  checkTrue(step, "近似值提交", await evaluate<boolean>(cdp, "window.__ss.submit()"));
+  checkTrue(step, "近似值判对", await waitForFeedback(cdp, "correct"));
+  const nearText = await evaluate<string>(cdp, "window.__ss.feedbackText()");
+  checkIncludes(step, "反馈含容差", nearText, "在容差内");
+  checkIncludes(step, "反馈含允许区间", nearText, "允许");
+
+  checkTrue(step, "下一题", await evaluate<boolean>(cdp, "window.__ss.next()"));
+  checkTrue(step, "第 2 题答题", await waitForAnswering(cdp));
+  const q1 = questionOf(bank, ids[1] ?? "");
+  if (q1.type !== "multiply") {
+    throw new Error(`期望乘法题，实际是 ${q1.type}`);
+  }
+  const farTolerance = Math.max(0.05, Math.abs(q1.exact) * 0.01);
+  const far = (q1.exact + farTolerance * 3).toFixed(1);
+  await evaluate(cdp, `window.__ss.setAnswer(${JSON.stringify(far)})`);
+  checkTrue(step, "超界值提交", await evaluate<boolean>(cdp, "window.__ss.submit()"));
+  checkTrue(step, "超界值判错", await waitForFeedback(cdp, "wrong"));
+  const farText = await evaluate<string>(cdp, "window.__ss.feedbackText()");
+  checkIncludes(step, "错误反馈含允许区间", farText, "允许");
+  checkIncludes(step, "错误反馈含偏差", farText, "偏差");
+
+  checkTrue(step, "查看汇总", await evaluate<boolean>(cdp, "window.__ss.next()"));
+  checkTrue(step, "汇总出现", await waitForSummary(cdp));
+  const summary = await evaluate<string>(cdp, "window.__ss.summaryText()");
+  checkIncludes(step, "汇总正确率", summary, "1 / 2，n=2");
+  checkIncludes(step, "汇总显示允许范围", summary, "允许范围");
 }
 
 async function runWrongReplay(
@@ -1051,6 +1118,12 @@ async function runAssumePair(
   check(step, "首题与纯函数一致", await evaluate<string | null>(cdp, "window.__ss.qid()"), ids[0]);
 
   const q0 = assumeOf(bank, ids[0] ?? "");
+  checkIncludes(
+    step,
+    "假设分配容差提示",
+    await evaluate<string>(cdp, "window.__ss.body()"),
+    "相差 1% 以内",
+  );
   await evaluate(cdp, `window.__ss.setA(${JSON.stringify(String(q0.answerA))})`);
   checkTrue(step, "A 输入后 Enter 跳到 X", await evaluate<boolean>(cdp, "window.__ss.pressEnter(window.__ss.aEl())"));
   await sleep(150);
@@ -1082,12 +1155,9 @@ async function runAssumePair(
   checkTrue(step, "第 3 题判对", await waitForFeedback(cdp, "correct"));
   checkTrue(step, "查看汇总", await evaluate<boolean>(cdp, "window.__ss.next()"));
   checkTrue(step, "汇总出现", await waitForSummary(cdp));
-  checkIncludes(
-    step,
-    "假设分配组正确率",
-    await evaluate<string>(cdp, "window.__ss.summaryText()"),
-    "2 / 3，n=3",
-  );
+  const assumeSummary = await evaluate<string>(cdp, "window.__ss.summaryText()");
+  checkIncludes(step, "假设分配组正确率", assumeSummary, "2 / 3，n=3");
+  checkIncludes(step, "汇总显示允许范围", assumeSummary, "允许范围");
 
   const storage = await storageOf(cdp);
   check(step, "q1 attempt 判错", storage.attempts[ids[1] ?? ""]?.[0]?.correct, false);
@@ -1197,7 +1267,7 @@ async function runMissingAnswerGate(
     step,
     "未开始不写 session",
     (await storageOf(cdp)).sessions.length,
-    4,
+    5,
   );
 }
 
@@ -1603,9 +1673,9 @@ async function runHomeStats(
   const stats = buildSuansuanStats(storage, { questionIds: bank.questionIds }, Date.now());
   const sums = await sessionSums(storage);
 
-  check(step, "session 数量", sums.sessions, 5);
+  check(step, "session 数量", sums.sessions, 6);
   check(step, "attempt 总数 = 各组 answered 之和", sums.attempts, sums.answered);
-  check(step, "answered 总数", sums.answered, 11);
+  check(step, "answered 总数", sums.answered, 13);
   checkTrue(step, "perType 计数自洽", sums.perTypeOk);
   checkTrue(step, "perSection 计数与用时自洽", sums.perSectionOk);
 
@@ -1663,7 +1733,7 @@ async function runHomeStats(
     step,
     "最近 5 组按新→旧",
     storage.sessions.map((session) => session.type),
-    ["sum", "sum", "assume", "compare", "sum"],
+    ["sum", "sum", "multiply", "assume", "compare", "sum"],
   );
 }
 
@@ -1692,7 +1762,7 @@ async function runBoundary(
   // 首页计数与题库纯函数一致（防止硬编码断言）
   const storage = await storageOf(cdp);
   const stats = buildSuansuanStats(storage, { questionIds: bank.questionIds }, Date.now());
-  check(step, "统计样本 n", stats.totalAttempts, 11);
+  check(step, "统计样本 n", stats.totalAttempts, 13);
 }
 
 async function cleanup(cdp: Cdp, base: string, steps: Step[]): Promise<void> {
@@ -1817,6 +1887,7 @@ async function main(): Promise<void> {
     await runWrongReplay(cdp, args.base, steps, bank, sumIds);
     await runCompareKeyboard(cdp, args.base, steps, bank);
     await runAssumePair(cdp, args.base, steps, bank);
+    await runMultiplyTolerance(cdp, args.base, steps, bank);
     await runTimedAndPause(cdp, args.base, steps, bank);
     await runMissingAnswerGate(cdp, args.base, steps);
     await runStorageFailure(cdp, args.base, steps, bank);

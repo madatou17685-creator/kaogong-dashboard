@@ -935,7 +935,7 @@ export function SuansuanDrill({
                   <dt className="shrink-0 text-muted">方法提示</dt>
                   <dd className="text-muted">{feedback.grade.hint}</dd>
                 </div>
-                {!feedback.grade.correct ? (
+                {!feedback.skipped ? (
                   <div className="flex gap-2">
                     <dt className="shrink-0 text-muted">说明</dt>
                     <dd className="text-muted">{feedback.grade.detail}</dd>

@@ -9,6 +9,7 @@ import {
   expectedSuansuanAnswerText,
   medianOfPositive,
   suansuanAssignmentLabel,
+  suansuanAllowedRangeText,
   suansuanConfigLabel,
   suansuanRubricFor,
   suansuanHintForType,
@@ -286,6 +287,7 @@ export function SuansuanSummary({
               const question = questionById.get(item.questionId);
               if (question === undefined) return null;
               const skippedItem = item.status === "skipped";
+              const allowedRange = suansuanAllowedRangeText(question);
               return (
                 <li
                   key={item.questionId}
@@ -321,6 +323,14 @@ export function SuansuanSummary({
                         {expectedSuansuanAnswerText(question)}
                       </dd>
                     </div>
+                    {allowedRange !== null ? (
+                      <div className="flex gap-2">
+                        <dt className="shrink-0 text-muted">允许范围</dt>
+                        <dd className="tabular-nums text-muted">
+                          {allowedRange}
+                        </dd>
+                      </div>
+                    ) : null}
                     <div className="flex gap-2 sm:col-span-2">
                       <dt className="shrink-0 text-muted">来源页</dt>
                       <dd className="text-muted">{sourceLabel(question)}</dd>

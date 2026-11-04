@@ -33,6 +33,7 @@ import {
   expectedSuansuanAnswerText,
   gradeSuansuanAnswer,
   normalizeSuansuanNumber,
+  suansuanAllowedRangeText,
   parseSuansuanConfig,
   parseSuansuanStorage,
   recordSuansuanAttempt,
@@ -752,30 +753,35 @@ const ss07 = (): CheckResult => {
   if (multiply === null || multiply.type !== "multiply") {
     problems.push("fixture 缺少 multiply");
   } else {
+    const tolerance = Math.max(0.05, Math.abs(multiply.exact) * 0.01);
     expect(
       gradeSuansuanAnswer(multiply, {
         kind: "number",
-        value: String(multiply.exact + 0.05),
+        value: String(multiply.exact + tolerance),
       }).correct,
-      "乘法 +0.05 应判对",
+      "乘法 +1% 应判对",
     );
     expect(
       gradeSuansuanAnswer(multiply, {
         kind: "number",
-        value: String(multiply.exact - 0.05),
+        value: String(multiply.exact - tolerance),
       }).correct,
-      "乘法 −0.05 应判对",
+      "乘法 −1% 应判对",
     );
     expect(
       !gradeSuansuanAnswer(multiply, {
         kind: "number",
-        value: String(multiply.exact + 0.0501),
+        value: String(multiply.exact + tolerance + 0.001),
       }).correct,
-      "乘法 +0.0501 应判错",
+      "乘法超出 +1% 应判错",
     );
     expect(
       /^\d+\.\d$/.test(expectedSuansuanAnswerText(multiply)),
       "乘法展示应为 1 位小数",
+    );
+    expect(
+      suansuanAllowedRangeText(multiply) !== null,
+      "乘法应给出允许区间",
     );
   }
 
@@ -783,23 +789,28 @@ const ss07 = (): CheckResult => {
   if (divide === null || divide.type !== "divide") {
     problems.push("fixture 缺少 divide");
   } else {
+    const tolerance = Math.max(0.005, Math.abs(divide.exactPct) * 0.01);
     expect(
       gradeSuansuanAnswer(divide, {
         kind: "number",
-        value: String(divide.exactPct + 0.005),
+        value: String(divide.exactPct + tolerance),
       }).correct,
-      "除法 +0.005pp 应判对",
+      "除法 +1% 应判对",
     );
     expect(
       !gradeSuansuanAnswer(divide, {
         kind: "number",
-        value: String(divide.exactPct + 0.0051),
+        value: String(divide.exactPct + tolerance + 0.001),
       }).correct,
-      "除法 +0.0051pp 应判错",
+      "除法超出 +1% 应判错",
     );
     expect(
       /^\d+\.\d{2}%$/.test(expectedSuansuanAnswerText(divide)),
       "除法展示应为 2 位小数 + %",
+    );
+    expect(
+      suansuanAllowedRangeText(divide) !== null,
+      "除法应给出允许区间",
     );
   }
 
@@ -841,6 +852,7 @@ const ss07 = (): CheckResult => {
   if (assume === null || assume.type !== "assume") {
     problems.push("fixture 缺少 assume");
   } else {
+    const tolerance = Math.max(1, Math.abs(assume.exactA) * 0.01);
     expect(
       gradeSuansuanAnswer(assume, {
         kind: "pair",
@@ -857,13 +869,27 @@ const ss07 = (): CheckResult => {
       }).correct,
       "假设分配 A+X≠B 应判错",
     );
+    const nearA = assume.answerA + Math.max(1, Math.floor(tolerance * 0.5));
+    expect(
+      gradeSuansuanAnswer(assume, {
+        kind: "pair",
+        a: String(nearA),
+        x: String(assume.current - nearA),
+      }).correct,
+      "假设分配 A 在 ±1% 内应判对",
+    );
+    const farA = assume.answerA + Math.ceil(tolerance) + 1;
     expect(
       !gradeSuansuanAnswer(assume, {
         kind: "pair",
-        a: String(assume.answerA + 2),
-        x: String(assume.answerX - 2),
+        a: String(farA),
+        x: String(assume.current - farA),
       }).correct,
-      "假设分配 A 偏离超过 1 应判错",
+      "假设分配 A 超出 ±1% 应判错",
+    );
+    expect(
+      suansuanAllowedRangeText(assume) !== null,
+      "假设分配应给出允许区间",
     );
   }
 
@@ -918,7 +944,7 @@ const ss07 = (): CheckResult => {
     ok: problems.length === 0,
     detail:
       problems.length === 0
-        ? "判分边界 15 项通过：精确/±0.05/±0.005pp/>100%/负增长率/A±1/A+X≠B/全角/千分位/空值"
+        ? "判分边界通过：精确/±1%/下限保护/>100%/负增长率/A±1%/A+X≠B/全角/千分位/空值"
         : problems.join("；"),
   };
 };

@@ -121,21 +121,34 @@ drill 才接收选中的完整题目（整套 47 / 单题型 ≤50 / 重练 ≤5
 
 ## 3. 判分与容差
 
+速算只要求“算出差不多的数”，乘/除/假设分配用 **±1% 相对容差**；
+加减与比较仍精确。口径决策见 `docs/adr/0002-suansuan-tolerance.md`。
+
 | 题型 | 输入 | 判定 | 展示 |
 |---|---|---|---|
 | 求和 / 减法 | 整数 | 精确相等 | 整数 |
-| 乘法 | 积（1 位小数） | `\|user − exact\| ≤ 0.05 + 1e-9` | 1 位小数 |
-| 除法 | 百分数（2 位小数，如 `154.23`） | `\|user − exactPct\| ≤ 0.005 + 1e-9`；不截断 >100% | 2 位小数 + `%` |
+| 乘法 | 积（1 位小数） | `\|user − exact\| ≤ max(0.05, 1%·\|exact\|) + 1e-9` | 1 位小数；反馈含允许区间 |
+| 除法 | 百分数（2 位小数，如 `154.23`） | `\|user − exactPct\| ≤ max(0.005, 1%·\|exactPct\|) + 1e-9`；不截断 >100% | 2 位小数 + `%` |
 | 比较 | `<` / `>` | 精确 | `<` / `>` |
-| 假设分配/415 | A、X 整数 | `A+X=B` **且** `\|A − exactA\| ≤ 1 + 1e-9`；负增长率 X 可为负 | `A=…，X=…` |
+| 假设分配/415 | A、X 整数 | `A+X=B` **且** `\|A − exactA\| ≤ max(1, 1%·\|exactA\|) + 1e-9`；负增长率 X 可为负 | `A=…，X=…`；反馈含 A 的允许区间 |
 
+- `max(旧下限, …)` 保证新规则**永不比旧口径更严**：小数值题仍有
+  ±0.05 / ±0.005pp / ±1 的保护。
+- 容差只作用于**用户作答**；任务书 §7.2 的答案 PDF 对照容差
+  （±0.05 / ±0.005pp / A±1）**保持不变**，不要混用。
+- 判分基准是 `exact` / `exactPct` / `exactA`（公式值），不是
+  `answer` / `answerPct` / `answerA`（可能来自答案 PDF）。
 - 输入归一化：去空格/千分位逗号、全角数字转半角、全角 `－`/`％` 转半角；
   拒绝空、`NaN`、`Infinity`、指数写法、多个小数点。
 - 除法输入的是百分数（`154.23`），不会把 `1.54` 自动解释成 154%。
 - 乘法输入的是积（`94.3`），不是增长率。
-- 展示与提示 API：`expectedSuansuanAnswerText(question)` 给参考答案，
+- 展示与提示 API：`expectedSuansuanAnswerText(question)` 给参考答案；
+  `suansuanAnswerTolerance(question)` 给实际容差；
+  `suansuanAllowedRange(question)` / `suansuanAllowedRangeText(question)` 给允许区间；
+  `SUANSUAN_GRADING_NOTE` 供首页口径上屏；
   `gradeSuansuanAnswer(question, draft)` 返回 `{ parsed, correct, answer, expectedText,
   userText, hint, detail }`；页面直接用 `grade.userText`。
+- 历史 attempt 只存 `correct: boolean`，切换口径后**不回算**；首页标注生效日期。
 
 ---
 
@@ -337,7 +350,7 @@ interface SuansuanWrongEntry {
 | SS-04 | 计算答案自洽 | 求和/减法/乘法/除法/比较/假设分配公式自洽；A+X=B；分母非 0 |
 | SS-05 | 答案 PDF 对照 | `matched + excluded = 1,269`；`missing = 47`；`unexplained = 0`；排除项有 reason |
 | SS-06 | 62期十三缺答案标记 | 恰好 47 题 `missing` + `computed`；`answerPdfPage=null` |
-| SS-07 | 判分与容差 | 精确/±0.05/±0.005pp/>100%/负增长率/A±1/A+X≠B/全角/千分位 |
+| SS-07 | 判分与容差 | 精确/±1%/下限保护/>100%/负增长率/A±1%/A+X≠B/全角/千分位 |
 | SS-08 | 会话选择 | 整套 47；单题型 1–50；review 过滤未知；种子确定；坏参数 |
 | SS-09 | 本机存储 schema | 空/坏 JSON/坏 schema 回退；attempt 20；session 50；错题进出；不可变 |
 | SS-10 | 统计口径 | 今日；正确率 n；中位有效用时；连续天数；14 天桶；下一步分支 |
