@@ -298,12 +298,12 @@ a11y 56 页 / 0 失败。证据在 `dashboard/docs/evidence/m14.5/`。
 ## 申论内容流水线（M18，2026-11-02）
 
 第七个教程，也是第一个**非行测**教程：没有粉笔报告树，`moduleName=null`，
-不伪造考点 badge、不计算正确率。唯一内容源是 `content/shenlun/src/paper.json`。
+不伪造考点 badge、不计算正确率。唯一内容源是 `packages/tutorial/src/shenlun-bank/source/paper.json`。
 
 ```mermaid
 flowchart LR
   A[用户提供 4 份原件<br/>试卷 / 答案解析 / 带格卷 / docx] --> B[content/shenlun/source/<br/>只读副本 + sha256]
-  B --> C[content/shenlun/src/paper.json<br/>7 材料 / 4 题 / 11 答案 / 18 评分点]
+  B --> C[packages/tutorial/src/shenlun-bank/source/paper.json<br/>7 材料 / 4 题 / 11 答案 / 18 评分点]
   C --> D[packages/tutorial/src/shenlun-build.ts<br/>unknown 校验 + 证据连续 + questionHash]
   D --> E[scripts/build-shenlun.ts<br/>pages/outline.json/manifest.json]
   E --> F[apps/web /tutorials/shenlun/...]

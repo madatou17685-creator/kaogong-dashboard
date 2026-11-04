@@ -54,7 +54,7 @@ M18.4 的训练口径：
 
 ## 3. 内容模型与页面投影
 
-唯一事实来源：`content/shenlun/src/paper.json`。构建器
+唯一事实来源：`packages/tutorial/src/shenlun-bank/source/paper.json`。构建器
 `packages/tutorial/src/shenlun-build.ts` 做 unknown 校验、ID/引用/证据校验、
 `questionHash` 与页面投影；`scripts/build-shenlun.ts` 只负责 IO。
 
@@ -269,8 +269,8 @@ M22 没有重写 2025 卷，而是在同一份内容源上并行两条视图：
 
 - 两边的 `questionKey` 都是 `jiangsu-a-2025/qN`，`questionHash` 逐题相同；
   旧 attempt 在新单题页继续可见，A1 决策未改 `answerText` / `references` / `rubricVersion`。
-- 2025 卷的 `source/paper.json` 是唯一内容源；`content/shenlun/src/paper.json` 只是
-  SLN 18 条直接读取的兼容副本，`shenlun:bank:build` 会比对两份 sha256，不一致即失败。
+- 2025 卷的 `source/paper.json` 是唯一内容源；SLN 18 条夹具、
+  21 页构建、e2e、screenshots 与题库构建均读它，不再保留 `content/` 副本。
 - 题库另外收录 2017–2026 其余 24 题，共 28 题 / 10 卷；21 页卷仍只覆盖 2025 一卷。
 - 新入口 `/shenlun` 与 `/shenlun/bank`、`/shenlun/papers`、`/shenlun/method`；
   旧 `/tutorials/shenlun` 与 `/tutorials/shenlun-hub` 继续可访问，不加重定向。

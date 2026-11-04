@@ -472,7 +472,7 @@ T10.6 已把言语互动题从 102 道补到 **142 道**；144 道内容 = **142
 - **计划跨教程链接（2026-11-05，M22.4）**：已于 M22 收尾改为 `/shenlun/q/jiangsu-a-2025/q1..q4` 与 `/shenlun/papers/jiangsu-a-2025`；SLM-22 / tutorial verify / build.test 已允许 `/shenlun/` 路径。
 - **旧方法论路由（2026-11-05，M22.4）**：`/tutorials/shenlun-fangfa/**` 仍可访问，但阅读页工具栏链接已按 registry 指向 `/shenlun/method`；是否显式重定向留到旧路由下线时决定。
 - **M22.5 已完成（2026-11-05）**：SBL 8 条、e2e 12 步 95 断言、响应式 5 路由×3 档、a11y 7 新路由 0 失败、截图 89 路由×3 档、文档汇总。后续不再开 M22 卡。
-- **2025 paper 兼容副本（2026-11-05，M22.5）**：`content/shenlun/src/paper.json` 仍被 SLN 18 条直接读取，无法在不动 SLN 的前提下删除；`shenlun:bank:build` 已加两份 sha256 不一致即失败。若未来允许改 SLN 路径，删除副本并让 SLN 改读 `shenlun-bank/source/paper.json`。
+- **2025 paper 兼容副本（2026-11-05，M22.5；已解决）**：commit 6 把 SLN 夹具改读 `shenlun-bank/source/paper.json`，删除 `content/shenlun/src/paper.json` 与 bank 构建的双副本 sha 门禁；现已单源。
 - **旧申论路由重定向（2026-11-05，M22.5）**：`/tutorials/shenlun*`、`/tutorials/shenlun-hub` 仍可访问、无 redirect；等旧入口彻底下线时再加 308 并补 e2e。
 - **计划跨教程链接（2026-11-05，M22.5）**：已随 M22 收尾完成；旧 `/tutorials/shenlun/c2-pN` 仅保留为 legacy 路由，不再出现在计划里。
 - **题库搜索/筛选/错题调度/今日任务（2026-11-05，M22.5）**：M22 只做一站式作答；这些仍未做，不要塞进现有 Hub。

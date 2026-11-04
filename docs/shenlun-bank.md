@@ -82,10 +82,10 @@ npm run shenlun:bank:build                # 写 content/shenlun/bank/**
 3. **2025 答案正文**：`paper.json` 的 `answerText` 与 docx `【参考答案】` 正文逐字一致，
    未被截断；差额只是 `参考答案说明` 与优点点评，按 §6.2 进 `answerNote`。
    A1 决策保留 `questionHash`，不升 `rubricVersion`。
-4. **2025 paper 单一源 + 兼容副本**：`source/paper.json` 是唯一内容源，
-   `scripts/build-shenlun.ts` 与 `preview/screenshots` 均读它；
-   `content/shenlun/src/paper.json` 只作为 SLN 18 条直接读取的兼容副本保留。
-   `shenlun:bank:build` 会比对两份 sha256，不一致直接失败。
+4. **2025 paper 唯一源**：`source/paper.json` 是唯一内容源；
+   `scripts/build-shenlun.ts`、`scripts/checks/shenlun.ts`（SLN 夹具）、
+   e2e/screenshots/bank 构建均读它。`content/shenlun/src/paper.json` 已删除，
+   不再有兼容副本。
 
 ## 6. SBL 断言（8 条）
 

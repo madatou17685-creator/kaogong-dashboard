@@ -50,7 +50,15 @@ const DEFINITION = getTutorialDefinition("shenlun");
 const CONTENT_DIR = DEFINITION
   ? tutorialContentDir(DEFINITION)
   : path.join(process.cwd(), "content", "shenlun");
-const PAPER_PATH = path.join(CONTENT_DIR, "src", "paper.json");
+const PAPER_PATH = path.join(
+  process.cwd(),
+  "packages",
+  "tutorial",
+  "src",
+  "shenlun-bank",
+  "source",
+  "paper.json",
+);
 const SOURCE_PATH = path.join(CONTENT_DIR, "source.json");
 const INVENTORY_PATH = path.join(CONTENT_DIR, "question-inventory.json");
 
@@ -96,7 +104,7 @@ function skipContent(): CheckResult {
     ok: true,
     skipped: true,
     detail:
-      "skip: 申论内容未导入（运行 npm run tutorial:build:shenlun；缺 paper.json 时构建器会给出中文引导）",
+      "skip: 缺少 packages/tutorial/src/shenlun-bank/source/paper.json；运行 npm run shenlun:bank:build 校验源文件",
   };
 }
 

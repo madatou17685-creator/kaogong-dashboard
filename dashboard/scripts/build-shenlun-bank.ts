@@ -52,14 +52,6 @@ const SRC_DIR = path.join(
 const OUT_DIR = path.join(ROOT, "content", "shenlun", "bank");
 // 2025 保真基线：使用随包入库的 paper.json 副本，避免作者态源文件只存在于 gitignore 的 content/。
 const PAPER_JSON = path.join(SRC_DIR, "paper.json");
-// 兼容副本：SLN 18 条仍直接读 content/shenlun/src/paper.json；两份必须一致。
-const LEGACY_PAPER_JSON = path.join(
-  ROOT,
-  "content",
-  "shenlun",
-  "src",
-  "paper.json",
-);
 const FIDELITY_PAPER_ID = "jiangsu-a-2025";
 
 interface Args {
@@ -203,17 +195,6 @@ function collectSourceFiles(): string[] {
   return files;
 }
 
-function assertPaperCopiesInSync(errors: string[]): void {
-  if (!existsSync(PAPER_JSON) || !existsSync(LEGACY_PAPER_JSON)) return;
-  const sourceHash = sha256(readFileSync(PAPER_JSON, "utf8"));
-  const legacyHash = sha256(readFileSync(LEGACY_PAPER_JSON, "utf8"));
-  if (sourceHash !== legacyHash) {
-    errors.push(
-      `paper.json 双副本不一致：${path.relative(ROOT, PAPER_JSON)} ${sourceHash.slice(0, 12)} ≠ ${path.relative(ROOT, LEGACY_PAPER_JSON)} ${legacyHash.slice(0, 12)}；SLN 仍读 legacy 副本，构建已停止`,
-    );
-  }
-}
-
 function listJsonFiles(dir: string): string[] {
   if (!existsSync(dir)) return [];
   return readdirSync(dir)
@@ -235,7 +216,6 @@ function main(): void {
   const index = readIndex(path.join(SRC_DIR, "index.json"));
 
   const errors: string[] = [];
-  assertPaperCopiesInSync(errors);
   const papers: ShenlunBankPaperSource[] = [];
   const entries: ShenlunBankQuestion[] = [];
   const evidenceByQuestion = new Map<string, { total: number; hits: number }>();

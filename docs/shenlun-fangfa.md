@@ -98,7 +98,7 @@ M19.4 打磨 slm-10…15：
   不是阅卷分值、不做 AI 评分、不是唯一正确结构；保留补充段可选与文无定式。
 
 **内容来源与标注**：Q1–Q4 题干、参考答案、评分点、5 个篇章维度与 `m1-p4` / `m5-p4`
-原文均从 `content/shenlun/src/paper.json` **只读转录**并标注题号 / 参考答案 id；
+原文均从 `packages/tutorial/src/shenlun-bank/source/paper.json` **只读转录**并标注题号 / 参考答案 id；
 方法解释、对照改写与自测留在 `course.ts`。`paper.json` 变更时这些转录需手动同步，
 本期不做运行时投影或自动校验（见 `docs/backlog.md`）。
 

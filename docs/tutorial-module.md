@@ -929,7 +929,7 @@ npm run check:tutorial-responsive -- --tutorial shuliang --pages all
 
 ### 23.2 内容与来源
 
-唯一内容源 `content/shenlun/src/paper.json`；来源是用户提供的 2025 江苏省考
+唯一内容源 `packages/tutorial/src/shenlun-bank/source/paper.json`；来源是用户提供的 2025 江苏省考
 申论 A 卷（粉笔题库回忆版整理），`sourceKind=recollection`，仅本机个人学习。
 M=7 / 段落 46 / Q=4 / R=11 / 内容点 18 / Q4 篇章维度 5 / 证据 33 / P=13，缺口 0。
 11 份答案全部 `reviewed=true`，全部粉笔系同源（`referenceGroup=fenbi`），
@@ -1175,7 +1175,7 @@ npm run typecheck && npm run build
   `kg:shenlun-hub:v1:errors` / `plan` 不变。
 - 题库作者态源在 `packages/tutorial/src/shenlun-bank/source/`；构建产物在
   `content/shenlun/bank/`（gitignored）。`source/paper.json` 是 2025 卷唯一源，
-  `content/shenlun/src/paper.json` 仅作 SLN 兼容副本，bank 构建会比对 sha256。
+  SLN 夹具、21 页构建与 bank 构建都读这一份，不再保留 `content/` 副本。
 - 断言：SLH 5 条（SLH-02 改为首页不再引用 ShenlunHubCard / 只渲染 6 卡；
   SLH-05 改为新 hub 的 KPI 与下一步共用同一份 stats），SBL 8 条（题库产物、
   2025 保真、入口、材料同屏、口径、无占位、旧路由、内容规则），SLN 18 条未动。
