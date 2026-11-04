@@ -755,6 +755,9 @@ async function runHomeEntry(
   checkIncludes(step, "排除项", body, "matched 1,267 + excluded 2");
   checkIncludes(step, "公式计算", body, "47 题");
   checkIncludes(step, "62期十三说明", body, "62期作业十三缺答案 PDF");
+  checkIncludes(step, "网页评级表头", body, "优秀（网页）");
+  checkIncludes(step, "网页优秀时间", body, "07:10");
+  checkIncludes(step, "材料原值小字", body, "材料 06:00");
   check(
     step,
     "KPI 数量",
@@ -812,6 +815,12 @@ async function runSumPractice(
   await navigate(cdp, base, URL_SUM);
   await injectHelpers(cdp);
   checkTrue(step, "开始门可用", await waitForGate(cdp));
+  checkIncludes(
+    step,
+    "开始门网页标准",
+    await evaluate<string>(cdp, "window.__ss.body()"),
+    "优秀（网页）",
+  );
   checkTrue(step, "点击开始", await evaluate<boolean>(cdp, "window.__ss.start()"));
   checkTrue(step, "进入答题", await waitForAnswering(cdp));
   check(step, "首题与纯函数一致", await evaluate<string | null>(cdp, "window.__ss.qid()"), ids[0]);

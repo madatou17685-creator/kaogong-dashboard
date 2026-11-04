@@ -649,7 +649,8 @@ export function SuansuanDrill({
           <div className="mt-4 overflow-x-auto">
             <table className="w-full border-collapse text-xs">
               <caption className="text-left text-[11px] leading-5 text-muted">
-                材料建议时间（作业 PDF 第 2 页自我测评表）；只有题量与分节一致时才评级。
+                网页作答 = 材料建议时间（作业 PDF 第 2 页）+ 每题输入补偿（基础/除法
+                5s、比较 1s、假设分配 10s）；小字为材料原值与补偿。只有题量与分节一致时才评级。
               </caption>
               <thead>
                 <tr className="border-b border-line text-left text-[11px] text-muted">
@@ -660,10 +661,10 @@ export function SuansuanDrill({
                     题量
                   </th>
                   <th scope="col" className="py-2 pr-2 text-right font-medium">
-                    优秀
+                    优秀（网页）
                   </th>
                   <th scope="col" className="py-2 text-right font-medium">
-                    及格
+                    及格（网页）
                   </th>
                 </tr>
               </thead>
@@ -693,15 +694,23 @@ export function SuansuanDrill({
                         {row.questionCount}
                       </td>
                       <td className="py-2 pr-2 text-right tabular-nums">
-                        {formatSuansuanDuration(row.excellent.seconds * 1000)}
+                        {formatSuansuanDuration(row.web.excellent.seconds * 1000)}
                         <span className="block text-[10px] text-subtle">
-                          错≤{row.excellent.maxWrong}
+                          材料 {formatSuansuanDuration(row.material.excellent.seconds * 1000)} +
+                          {formatSuansuanDuration((row.web.excellent.seconds - row.material.excellent.seconds) * 1000)}
+                        </span>
+                        <span className="block text-[10px] text-subtle">
+                          错≤{row.web.excellent.maxWrong}
                         </span>
                       </td>
                       <td className="py-2 text-right tabular-nums">
-                        {formatSuansuanDuration(row.pass.seconds * 1000)}
+                        {formatSuansuanDuration(row.web.pass.seconds * 1000)}
                         <span className="block text-[10px] text-subtle">
-                          错≤{row.pass.maxWrong}
+                          材料 {formatSuansuanDuration(row.material.pass.seconds * 1000)} +
+                          {formatSuansuanDuration((row.web.pass.seconds - row.material.pass.seconds) * 1000)}
+                        </span>
+                        <span className="block text-[10px] text-subtle">
+                          错≤{row.web.pass.maxWrong}
                         </span>
                       </td>
                     </tr>
@@ -720,7 +729,7 @@ export function SuansuanDrill({
           ) : null}
           {config.mode === "assignment" ? (
             <p className="mt-2 text-[11px] leading-5 text-subtle">
-              整套练习按分节对照材料标准；材料未给「合计」标准，因此不算总评级。
+              整套练习按分节对照网页标准（材料 + 输入补偿）；材料未给「合计」标准，因此不算总评级。
             </p>
           ) : null}
           {config.mode === "review" ? (

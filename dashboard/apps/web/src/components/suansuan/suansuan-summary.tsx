@@ -185,15 +185,16 @@ export function SuansuanSummary({
       </section>
 
       <section className="rounded-card border border-line bg-surface p-4">
-        <h2 className="text-sm font-semibold text-ink">分节对照材料标准</h2>
+        <h2 className="text-sm font-semibold text-ink">分节对照网页标准</h2>
         <p className="mt-1 text-xs leading-5 text-muted">
-          材料只给了分节时间与错题标准，「合计」列未填，因此不计算总评级；题量与分节不一致时不评级。
+          材料原值来自作业 PDF；网页作答要唤醒键盘与输入，因此按题加补偿（基础/除法
+          5s、比较 1s、假设分配 10s）。材料「合计」列未填，因此不计算总评级；题量与分节不一致时不评级。
           分节里有未作答时按「继续练」处理：跳过不计错题，但不算完成该分节。
         </p>
         <div className="mt-3 overflow-x-auto">
           <table className="w-full min-w-[560px] border-collapse text-xs">
             <caption className="sr-only">
-              按分节统计本组有效用时、错题数与材料优秀/及格标准
+              按分节统计本组有效用时、错题数与网页优秀/及格标准
             </caption>
             <thead>
               <tr className="border-b border-line text-left text-[11px] text-muted">
@@ -210,10 +211,10 @@ export function SuansuanSummary({
                   错题
                 </th>
                 <th scope="col" className="py-2 pr-2 text-right font-medium">
-                  优秀
+                  网页优秀
                 </th>
                 <th scope="col" className="py-2 pr-2 text-right font-medium">
-                  及格
+                  网页及格
                 </th>
                 <th scope="col" className="py-2 font-medium">
                   结果
@@ -239,14 +240,28 @@ export function SuansuanSummary({
                     {row.wrongCount}
                   </td>
                   <td className="py-2 pr-2 text-right tabular-nums text-subtle">
-                    {row.rubric === null
-                      ? "—"
-                      : `${formatSuansuanDuration(row.rubric.excellent.seconds * 1000)} / 错≤${row.rubric.excellent.maxWrong}`}
+                    {row.rubric === null ? (
+                      "—"
+                    ) : (
+                      <>
+                        {`${formatSuansuanDuration(row.rubric.web.excellent.seconds * 1000)} / 错≤${row.rubric.web.excellent.maxWrong}`}
+                        <span className="block text-[10px]">
+                          {`材料 ${formatSuansuanDuration(row.rubric.material.excellent.seconds * 1000)} +${formatSuansuanDuration((row.rubric.web.excellent.seconds - row.rubric.material.excellent.seconds) * 1000)}`}
+                        </span>
+                      </>
+                    )}
                   </td>
                   <td className="py-2 pr-2 text-right tabular-nums text-subtle">
-                    {row.rubric === null
-                      ? "—"
-                      : `${formatSuansuanDuration(row.rubric.pass.seconds * 1000)} / 错≤${row.rubric.pass.maxWrong}`}
+                    {row.rubric === null ? (
+                      "—"
+                    ) : (
+                      <>
+                        {`${formatSuansuanDuration(row.rubric.web.pass.seconds * 1000)} / 错≤${row.rubric.web.pass.maxWrong}`}
+                        <span className="block text-[10px]">
+                          {`材料 ${formatSuansuanDuration(row.rubric.material.pass.seconds * 1000)} +${formatSuansuanDuration((row.rubric.web.pass.seconds - row.rubric.material.pass.seconds) * 1000)}`}
+                        </span>
+                      </>
+                    )}
                   </td>
                   <td className="py-2">
                     {row.evaluation === null ? (

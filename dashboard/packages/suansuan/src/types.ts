@@ -387,12 +387,21 @@ export interface SuansuanRubricStandard {
   maxWrong: number;
 }
 
+export interface SuansuanRubricStandards {
+  excellent: SuansuanRubricStandard;
+  pass: SuansuanRubricStandard;
+}
+
 export interface SuansuanRubricSection {
   section: SuansuanSection;
   label: string;
   questionCount: number;
-  excellent: SuansuanRubricStandard;
-  pass: SuansuanRubricStandard;
+  /** 作业 PDF 自我测评表原值 */
+  material: SuansuanRubricStandards;
+  /** 网页作答每题的输入补偿（秒） */
+  inputOverheadSeconds: number;
+  /** 本站判级用：material + questionCount × inputOverheadSeconds */
+  web: SuansuanRubricStandards;
   source: string;
 }
 

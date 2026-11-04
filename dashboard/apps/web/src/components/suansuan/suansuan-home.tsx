@@ -89,7 +89,8 @@ function RubricTable() {
     <div className="mt-3 overflow-x-auto">
       <table className="w-full border-collapse text-xs">
         <caption className="text-left text-[11px] leading-5 text-muted">
-          材料建议时间（作业 PDF 第 2 页自我测评表）；只有分节题量一致时汇总才评级。
+          网页作答 = 材料建议时间（作业 PDF 第 2 页）+ 每题输入补偿（基础/除法
+          5s、比较 1s、假设分配 10s）；小字为材料原值与补偿。只有分节题量一致时汇总才评级。
         </caption>
         <thead>
           <tr className="border-b border-line text-left text-[11px] text-muted">
@@ -100,10 +101,10 @@ function RubricTable() {
               题量
             </th>
             <th scope="col" className="py-2 pr-2 text-right font-medium">
-              优秀
+              优秀（网页）
             </th>
             <th scope="col" className="py-2 text-right font-medium">
-              及格
+              及格（网页）
             </th>
           </tr>
         </thead>
@@ -117,12 +118,20 @@ function RubricTable() {
                 {row.questionCount}
               </td>
               <td className="py-2 pr-2 text-right tabular-nums text-muted">
-                {formatSuansuanDuration(row.excellent.seconds * 1000)}
-                <span className="block text-[10px]">错≤{row.excellent.maxWrong}</span>
+                {formatSuansuanDuration(row.web.excellent.seconds * 1000)}
+                <span className="block text-[10px]">
+                  材料 {formatSuansuanDuration(row.material.excellent.seconds * 1000)} +
+                  {formatSuansuanDuration((row.web.excellent.seconds - row.material.excellent.seconds) * 1000)}
+                </span>
+                <span className="block text-[10px]">错≤{row.web.excellent.maxWrong}</span>
               </td>
               <td className="py-2 text-right tabular-nums text-muted">
-                {formatSuansuanDuration(row.pass.seconds * 1000)}
-                <span className="block text-[10px]">错≤{row.pass.maxWrong}</span>
+                {formatSuansuanDuration(row.web.pass.seconds * 1000)}
+                <span className="block text-[10px]">
+                  材料 {formatSuansuanDuration(row.material.pass.seconds * 1000)} +
+                  {formatSuansuanDuration((row.web.pass.seconds - row.material.pass.seconds) * 1000)}
+                </span>
+                <span className="block text-[10px]">错≤{row.web.pass.maxWrong}</span>
               </td>
             </tr>
           ))}
@@ -450,7 +459,7 @@ export function SuansuanHome({
       <div className="grid gap-4 lg:grid-cols-2">
         <Panel
           title="整套计时"
-          description="一整套 47 题 / 62 作答，按分节对照材料标准。"
+          description="一整套 47 题 / 62 作答，按分节对照网页标准（材料 + 输入补偿）。"
           actions={
             <span className="text-[11px] text-subtle">
               题量 {formatInt(selectedAssignment?.questions ?? 0)} · 作答{" "}

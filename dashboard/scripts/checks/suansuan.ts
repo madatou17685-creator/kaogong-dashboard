@@ -16,8 +16,10 @@
  * SS-10 统计口径
  * SS-11 路由/导航/空态
  * SS-12 方法卡覆盖
+ * SS-13 手写草稿
+ * SS-14 分节评级（网页补偿）
  *
- * 题库未生成时 SS-01–06 返回 skipped，不算失败；SS-07–12 始终运行。
+ * 题库未生成时 SS-01–06 返回 skipped，不算失败；SS-07–14 始终运行。
  */
 import { createHash } from "node:crypto";
 import { existsSync, readdirSync, readFileSync } from "node:fs";
@@ -31,9 +33,11 @@ import {
   buildSuansuanStats,
   emptySuansuanStorage,
   expectedSuansuanAnswerText,
+  evaluateSuansuanRubric,
   gradeSuansuanAnswer,
   normalizeSuansuanNumber,
   suansuanAllowedRangeText,
+  suansuanRubricFor,
   parseSuansuanConfig,
   parseSuansuanStorage,
   recordSuansuanAttempt,
@@ -45,6 +49,7 @@ import {
   suansuanMethodCard,
   typeFromQuestionId,
   SUANSUAN_ATTEMPT_LIMIT,
+  SUANSUAN_INPUT_OVERHEAD_SECONDS,
   SUANSUAN_METHOD_CARDS,
   SUANSUAN_METHOD_TIPS,
   SUANSUAN_RUBRIC,
@@ -55,6 +60,7 @@ import type {
   SuansuanConfig,
   SuansuanManifest,
   SuansuanQuestion,
+  SuansuanSection,
   SuansuanSession,
   SuansuanSessionItemStats,
   SuansuanStorageV1,
@@ -1806,6 +1812,134 @@ const ss13 = (): CheckResult => {
   };
 };
 
+const ss14 = (): CheckResult => {
+  const problems: string[] = [];
+  const expect = (ok: boolean, message: string): void => {
+    if (!ok) problems.push(message);
+  };
+
+  const expected: Record<
+    SuansuanSection,
+    {
+      count: number;
+      overhead: number;
+      excellent: [number, number];
+      pass: [number, number];
+    }
+  > = {
+    basic: { count: 14, overhead: 5, excellent: [360, 1], pass: [420, 1] },
+    divide: { count: 14, overhead: 5, excellent: [420, 1], pass: [510, 2] },
+    compare: { count: 4, overhead: 1, excellent: [240, 1], pass: [330, 1] },
+    assume: { count: 15, overhead: 10, excellent: [1020, 3], pass: [1260, 5] },
+  };
+
+  expect(SUANSUAN_RUBRIC.length === 4, "标准应为 4 节");
+  expect(
+    SUANSUAN_INPUT_OVERHEAD_SECONDS.basic === 5 &&
+      SUANSUAN_INPUT_OVERHEAD_SECONDS.divide === 5 &&
+      SUANSUAN_INPUT_OVERHEAD_SECONDS.compare === 1 &&
+      SUANSUAN_INPUT_OVERHEAD_SECONDS.assume === 10,
+    "输入补偿应为 5/5/1/10 秒",
+  );
+
+  for (const [section, values] of Object.entries(expected)) {
+    const rubric = suansuanRubricFor(section as SuansuanSection, values.count);
+    if (rubric === null) {
+      problems.push(`缺少 ${section} 标准`);
+      continue;
+    }
+    expect(
+      rubric.material.excellent.seconds === values.excellent[0] &&
+        rubric.material.excellent.maxWrong === values.excellent[1],
+      `${section} 材料优秀标准不对`,
+    );
+    expect(
+      rubric.material.pass.seconds === values.pass[0] &&
+        rubric.material.pass.maxWrong === values.pass[1],
+      `${section} 材料及格标准不对`,
+    );
+    expect(
+      rubric.inputOverheadSeconds === values.overhead,
+      `${section} 输入补偿不对`,
+    );
+    expect(
+      rubric.web.excellent.seconds ===
+        rubric.material.excellent.seconds + values.count * values.overhead &&
+        rubric.web.excellent.maxWrong === rubric.material.excellent.maxWrong,
+      `${section} 网页优秀标准不对`,
+    );
+    expect(
+      rubric.web.pass.seconds ===
+        rubric.material.pass.seconds + values.count * values.overhead &&
+        rubric.web.pass.maxWrong === rubric.material.pass.maxWrong,
+      `${section} 网页及格标准不对`,
+    );
+  }
+
+  const excellent = evaluateSuansuanRubric({
+    section: "basic",
+    count: 14,
+    activeMs: 430_000,
+    wrongCount: 1,
+  });
+  expect(excellent?.level === "excellent", "基础 430s 应为网页优秀");
+  const withinWebPass = evaluateSuansuanRubric({
+    section: "basic",
+    count: 14,
+    activeMs: 450_000,
+    wrongCount: 1,
+  });
+  expect(
+    withinWebPass?.level === "pass" && withinWebPass.label === "达到及格",
+    "基础 450s（超材料及格）应判网页及格",
+  );
+  const passEdge = evaluateSuansuanRubric({
+    section: "basic",
+    count: 14,
+    activeMs: 490_000,
+    wrongCount: 1,
+  });
+  expect(passEdge?.level === "pass", "基础 490s 应为网页及格边界");
+  const overWebPass = evaluateSuansuanRubric({
+    section: "basic",
+    count: 14,
+    activeMs: 491_000,
+    wrongCount: 1,
+  });
+  expect(
+    overWebPass?.level === "keep" && overWebPass.detail === "错题达标、用时超标",
+    "基础 491s 应超网页及格",
+  );
+  const wrongOver = evaluateSuansuanRubric({
+    section: "basic",
+    count: 14,
+    activeMs: 430_000,
+    wrongCount: 2,
+  });
+  expect(
+    wrongOver?.level === "keep" && wrongOver.detail === "用时达标、错题超标",
+    "基础错 2 应超优秀错题线",
+  );
+  expect(
+    evaluateSuansuanRubric({
+      section: "divide",
+      count: 10,
+      activeMs: 1000,
+      wrongCount: 0,
+    }) === null,
+    "题量不匹配不应评级",
+  );
+
+  return {
+    ok: problems.length === 0,
+    detail:
+      problems.length === 0
+        ? "4 节 material 保留 PDF 原值；web = material + 题量×补偿（5/5/1/10s）；基础 430s 优秀、490s 及格、491s 继续练"
+        : problems.join("；"),
+    ...(problems.length > 0 ? { repro: "npm run verify -- --only=SS-14" } : {}),
+  };
+};
+
 export const suansuanGroup: CheckGroup = {
   prefix: "SS",
   label: "速算练习题库",
@@ -1823,5 +1957,6 @@ export const suansuanGroup: CheckGroup = {
     { id: "SS-11", name: "路由/导航/空态", run: async () => ss11() },
     { id: "SS-12", name: "方法卡覆盖", run: async () => ss12() },
     { id: "SS-13", name: "手写草稿", run: async () => ss13() },
+    { id: "SS-14", name: "分节评级（网页补偿）", run: async () => ss14() },
   ],
 };
