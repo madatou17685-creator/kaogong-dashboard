@@ -1,9 +1,9 @@
 "use client";
 
 import Link from "next/link";
+import { useMemo } from "react";
 import { BookOpen, ChevronRight, ClipboardList, Clock3 } from "lucide-react";
 import { EmptyState } from "@/components/states";
-import { ShenlunHubCard } from "@/components/shenlun-hub/hub-card";
 import { ExportProgressButton } from "@/components/tutorial/export-progress-button";
 import { useTutorialLearning } from "@/components/tutorial/use-tutorial-learning";
 import {
@@ -415,27 +415,26 @@ export function TutorialHome({
   catalog: TutorialLearningCatalog;
   reviewHref?: string | null;
 }) {
-  const { ready, statsByKey, progressByKey, continueTarget, review } =
-    useTutorialLearning(catalog);
-  const shenlunSnapshot = useShenlunProgressSnapshot();
-  const availableCount = catalog.tutorials.filter(
-    (tutorial) => tutorial.available,
-  ).length;
-  const shenlunTutorial =
-    catalog.tutorials.find((tutorial) => tutorial.tutorialKey === "shenlun") ??
-    null;
-  const methodTutorial =
-    catalog.tutorials.find(
-      (tutorial) => tutorial.tutorialKey === "shenlun-fangfa",
-    ) ?? null;
-  const mergeShenlun = shenlunTutorial !== null && methodTutorial !== null;
-  const visibleTutorials = mergeShenlun
-    ? catalog.tutorials.filter(
+  // 申论已独立为 /shenlun 一级入口：教程页永久只保留 6 张行测卡。
+  const visibleTutorials = useMemo(
+    () =>
+      catalog.tutorials.filter(
         (tutorial) =>
           tutorial.tutorialKey !== "shenlun" &&
           tutorial.tutorialKey !== "shenlun-fangfa",
-      )
-    : catalog.tutorials;
+      ),
+    [catalog],
+  );
+  const visibleCatalog = useMemo(
+    () => ({ ...catalog, tutorials: visibleTutorials }),
+    [catalog, visibleTutorials],
+  );
+  const { ready, statsByKey, progressByKey, continueTarget, review } =
+    useTutorialLearning(visibleCatalog);
+  const shenlunSnapshot = useShenlunProgressSnapshot();
+  const availableCount = visibleTutorials.filter(
+    (tutorial) => tutorial.available,
+  ).length;
 
   return (
     <div className="space-y-5">
@@ -505,17 +504,6 @@ export function TutorialHome({
       )}
 
       <div className="grid gap-4 lg:grid-cols-2">
-        {mergeShenlun && shenlunTutorial && methodTutorial ? (
-          <ShenlunHubCard
-            shenlunTutorial={shenlunTutorial}
-            methodTutorial={methodTutorial}
-            shenlunTutorialStats={statsByKey["shenlun"] ?? null}
-            methodTutorialStats={statsByKey["shenlun-fangfa"] ?? null}
-            shenlunProgress={progressByKey["shenlun"] ?? null}
-            snapshot={shenlunSnapshot}
-            ready={ready}
-          />
-        ) : null}
         {visibleTutorials.map((tutorial) => (
           <TutorialCard
             key={tutorial.tutorialKey}
@@ -549,7 +537,7 @@ export function TutorialHome({
               </Link>
             ) : null}
             <ExportProgressButton
-              tutorialKeys={catalog.tutorials.map(
+              tutorialKeys={visibleTutorials.map(
                 (tutorial) => tutorial.tutorialKey,
               )}
             />

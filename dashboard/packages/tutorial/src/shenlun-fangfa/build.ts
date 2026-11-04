@@ -409,9 +409,12 @@ function checkShenlunPlanChecklist(
         problems.push(`${label} ${item.itemId} 缺少目标页或文字链接`);
       }
       if (item.href) {
-        if (!item.href.startsWith("/tutorials/")) {
+        if (
+          !item.href.startsWith("/tutorials/") &&
+          !item.href.startsWith("/shenlun/")
+        ) {
           problems.push(
-            `${label} ${item.itemId} href 必须是站内 /tutorials/ 路径：${item.href}`,
+            `${label} ${item.itemId} href 必须是站内 /tutorials/ 或 /shenlun/ 路径：${item.href}`,
           );
         }
         if (/\s/u.test(item.href)) {

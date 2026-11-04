@@ -380,7 +380,7 @@ test("plan：20 项真实计数、取消删除 completedAt、按周汇总", () =
   );
   assert.equal(view.weeks[0]?.items[0]?.completed, true);
   assert.equal(view.weeks[0]?.items[0]?.completedAt, 100);
-  assert.equal(view.weeks[3]?.items[0]?.href, "/tutorials/shenlun/c2-p1");
+  assert.equal(view.weeks[3]?.items[0]?.href, "/shenlun/q/jiangsu-a-2025/q1");
 
   const undone = setShenlunHubPlanItem(plan, 1, "slm-02", false, 400);
   const undoneView = buildHubPlanView(SHENLUN_PLAN_WEEKS, undone);

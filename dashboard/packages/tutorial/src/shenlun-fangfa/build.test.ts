@@ -341,7 +341,7 @@ test("M19.5：slm-17 计划 20 项、目标页真实、跨教程用 href", () =>
         assert.equal(item.href, undefined);
       }
       if (item.href) {
-        assert.match(item.href, /^\/tutorials\//u);
+        assert.match(item.href, /^\/(tutorials|shenlun)\//u);
         assert.equal(item.targetPageId, undefined);
       }
     }

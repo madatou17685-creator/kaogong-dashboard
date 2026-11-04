@@ -142,7 +142,7 @@ export const TUTORIAL_REGISTRY: readonly TutorialDefinition[] = [
     subtitle: "方法论 · 17 节 / 小题 + 大作文 + 训练闭环",
     // 方法论教程同样没有行测报告树，也不映射考点。
     moduleName: null,
-    basePath: "/tutorials/shenlun-fangfa",
+    basePath: "/shenlun/method",
     sourceLabel:
       "整理自本地申论训练方法笔记（小马哥／白鹭／袁东体系），仅个人学习使用，不替代真题答案。",
     keypoints: {},

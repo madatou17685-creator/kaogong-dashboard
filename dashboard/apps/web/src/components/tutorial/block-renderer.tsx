@@ -1,5 +1,5 @@
 import type { RawBlock } from "@kg/tutorial";
-import { isBlockOfType } from "@kg/tutorial";
+import { isBlockOfType, tutorialBasePath } from "@kg/tutorial";
 import { AccordionBlock } from "@/components/tutorial/blocks/accordion";
 import { CalloutBlock } from "@/components/tutorial/blocks/callout";
 import { CardGridBlock } from "@/components/tutorial/blocks/card-grid";
@@ -133,7 +133,7 @@ function renderBlock(
     return (
       <ShenlunPlanChecklistBlock
         block={block}
-        basePath={`/tutorials/${tutorialKey}`}
+        basePath={tutorialBasePath(tutorialKey)}
       />
     );
   }

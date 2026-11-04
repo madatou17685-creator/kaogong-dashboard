@@ -1,7 +1,7 @@
 /**
  * 申论内容契约与页面投影（M18.1）
  *
- * 唯一内容源：content/shenlun/src/paper.json
+ * 唯一内容源：packages/tutorial/src/shenlun-bank/source/paper.json
  * 本文件只做纯函数：unknown 校验、ID/引用/证据校验、页面投影、questionHash、计数。
  * 不读文件、不写文件、不碰数据库；IO 在 scripts/build-shenlun.ts。
  */

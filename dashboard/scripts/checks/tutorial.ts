@@ -1646,8 +1646,11 @@ export const shenlunFangfaGroup = createTutorialGroup({
           if (item.targetPageId !== undefined) {
             problems.push(`${item.itemId} 同时有 href 与 targetPageId`);
           }
-          if (!item.href?.startsWith("/tutorials/")) {
-            problems.push(`${item.itemId} href 不是站内教程路径`);
+          if (
+            !item.href?.startsWith("/tutorials/") &&
+            !item.href?.startsWith("/shenlun/")
+          ) {
+            problems.push(`${item.itemId} href 不是站内教程或申论路径`);
           }
         }
         for (const item of items) {

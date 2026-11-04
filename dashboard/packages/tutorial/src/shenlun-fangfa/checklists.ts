@@ -224,28 +224,28 @@ export const SHENLUN_PLAN_WEEKS: readonly ShenlunPlanWeekDef[] = [
       {
         itemId: "shenlun-q1",
         label: "真题第 1 题 · 归纳概括",
-        href: "/tutorials/shenlun/c2-p1",
+        href: "/shenlun/q/jiangsu-a-2025/q1",
       },
       {
         itemId: "shenlun-q2",
         label: "真题第 2 题 · 综合分析",
-        href: "/tutorials/shenlun/c2-p2",
+        href: "/shenlun/q/jiangsu-a-2025/q2",
       },
       {
         itemId: "shenlun-q3",
         label: "真题第 3 题 · 公文写作",
-        href: "/tutorials/shenlun/c2-p3",
+        href: "/shenlun/q/jiangsu-a-2025/q3",
       },
       {
         itemId: "shenlun-q4",
         label: "真题第 4 题 · 综合写作",
-        href: "/tutorials/shenlun/c2-p4",
+        href: "/shenlun/q/jiangsu-a-2025/q4",
       },
       { itemId: "slm-16", label: "按 A–H 归档错因", targetPageId: "slm-16" },
       {
         itemId: "shenlun-c3-p0",
         label: "全卷复盘 · 对照 4 题",
-        href: "/tutorials/shenlun/c3-p0",
+        href: "/shenlun/papers/jiangsu-a-2025",
       },
     ],
   },

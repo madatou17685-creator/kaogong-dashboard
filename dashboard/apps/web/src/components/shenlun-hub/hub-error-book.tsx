@@ -6,6 +6,7 @@ import { SHENLUN_ERROR_CAUSE_LABELS } from "@/lib/shenlun-labels";
 import type { ShenlunHubErrorsV1 } from "@/lib/shenlun-hub-storage";
 import type { ShenlunCatalogQuestionMeta } from "@/lib/tutorial-learning";
 import { formatShenlunHubDateTime } from "@/components/shenlun-hub/storage-controls";
+import { tutorialBasePath } from "@kg/tutorial/asset-url";
 
 const SEVERITY_TONE: Record<string, string> = {
   initial: "border-line bg-surface-2 text-muted",
@@ -29,7 +30,7 @@ export function HubErrorBook({
   methodAvailable: boolean;
 }) {
   const view = buildHubErrorView(errors, questions, 10);
-  const slm16Href = "/tutorials/shenlun-fangfa/slm-16";
+  const slm16Href = `${tutorialBasePath("shenlun-fangfa")}/slm-16`;
 
   return (
     <section
