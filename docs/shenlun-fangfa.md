@@ -6,6 +6,12 @@
 > 内容源：`dashboard/packages/tutorial/src/shenlun-fangfa/course.ts`
 > 生成物：`dashboard/content/shenlun-fangfa/`（gitignored，可随时再生）
 
+> **M22.4 迁移（2026-11-05）**：新入口为 `/shenlun/method`（目录）与
+> `/shenlun/method/[pageId]`（阅读）；旧 `/tutorials/shenlun-fangfa/**` 仍可访问。
+> `registry.ts` 的 basePath 已改为 `/shenlun/method`，`asset-url.ts` 同步。
+> 阅读进度 key 仍是 `kg:tutorial:v1:shenlun-fangfa`，与 basePath 无关；
+> 实机用同一份 localStorage 快照验证 5/17 → 5/17 不变，slm-16/17 勾选仍写原 key。
+
 本教程讲**方法**，与第七个教程《申论 · 2025 江苏 A 卷》的真题练习卷分开：
 方法论负责「怎么读、怎么审、怎么写、怎么复盘」，真题卷负责「在真实题目上练」。
 两者共用教程阅读器，但内容、页面 id 与进度存储互不影响。

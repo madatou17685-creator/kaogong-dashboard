@@ -256,3 +256,26 @@ SLN-13～18 分别锁 21 页页序、新页/旧页可加载、`questionHash` 重
 | 旧作答不显示在统计里 | 可能是 orphan（内容更新后 questionKey 不在当前卷）；全卷复盘页会列出 |
 | 相邻稿显示「版本不同」 | `questionHash` 或 `rubricVersion` 变了；只保留历史快照，属预期行为 |
 | 页面数字与预期不符 | 先跑 `npm run verify -- --only=SLN`；不改断言，先诊断内容或解析 |
+
+## 11. M22：题库与 21 页卷的关系
+
+M22 没有重写 2025 卷，而是在同一份内容源上并行两条视图：
+
+| 视图 | 路由 | 内容 | 用途 |
+|---|---|---|---|
+| 旧 21 页卷 | `/tutorials/shenlun/*` | `source/paper.json` 的 21 页投影（1 导览 + 7 材料 + 4×3 + 1 复盘） | 方法导入、逐页材料、作答、复盘指引 |
+| 题库单题 | `/shenlun/q/jiangsu-a-2025/qN` | 同一 `ShenlunQuestion` + 单题材料快照 + `answerNote` | 一站式作答、材料同屏 |
+| 题库整卷 | `/shenlun/papers/jiangsu-a-2025` | 卷级材料池 + 题序 | 整卷顺序练习 |
+
+- 两边的 `questionKey` 都是 `jiangsu-a-2025/qN`，`questionHash` 逐题相同；
+  旧 attempt 在新单题页继续可见，A1 决策未改 `answerText` / `references` / `rubricVersion`。
+- 2025 卷的 `source/paper.json` 是唯一内容源；`content/shenlun/src/paper.json` 只是
+  SLN 18 条直接读取的兼容副本，`shenlun:bank:build` 会比对两份 sha256，不一致即失败。
+- 题库另外收录 2017–2026 其余 24 题，共 28 题 / 10 卷；21 页卷仍只覆盖 2025 一卷。
+- 新入口 `/shenlun` 与 `/shenlun/bank`、`/shenlun/papers`、`/shenlun/method`；
+  旧 `/tutorials/shenlun` 与 `/tutorials/shenlun-hub` 继续可访问，不加重定向。
+- 口径：题库要点标「参考要点（据参考答案拆条，非官方评分标准）」；21 页卷的
+  `rubricPoint` 与题库 `pointId` 同名但用途不同（前者页面自评，后者题库自评）。
+- 已知限制：21 页卷的 Q4 `materialIds` 仍只含 `m7`（保 hash），题库作文页用卷级
+  材料池展示全卷；旧 `/tutorials/shenlun-fangfa` 的工具栏链接已按 registry 指向
+  `/shenlun/method`。

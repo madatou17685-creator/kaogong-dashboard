@@ -3,7 +3,29 @@
 > 日期：2026-11-02 ｜ 路由：`/tutorials/shenlun-hub` ｜ 状态：M19.1–M19.8 完成
 > 关联：`docs/shenlun-module.md`（真题卷 21 页）、`docs/shenlun-fangfa.md`（方法论 17 页）、`docs/tutorial-module.md` §25
 
-## 1. 定位
+## 0. M22.4 迁移（2026-11-05，最新）
+
+申论已从「教程聚合页」独立为一级入口，**本节优先于下方 M19 历史描述**：
+
+- 新入口：侧栏「申论」→ `/shenlun`（八块 Hub）；旧 `/tutorials/shenlun-hub` 仍可访问，不再有入口。
+- 方法论：`/shenlun/method`（4 章 17 节目录）、`/shenlun/method/[pageId]`（复用 `TutorialReaderPage`）。
+- 题库：`/shenlun/bank`、`/shenlun/q/[paperId]/[questionId]`、`/shenlun/papers(/[paperId])`。
+- 教程首页 `/tutorials` 只保留 6 张行测卡；`shenlun` / `shenlun-fangfa` 永久过滤。
+- `registry.ts` 的 `shenlun-fangfa.basePath` = `/shenlun/method`，`asset-url.ts` 同步；
+  `shenlun.basePath` 仍为 `/tutorials/shenlun`（旧 21 页兼容）。
+- 方法论阅读进度 key 仍是 `kg:tutorial:v1:shenlun-fangfa`，与 basePath 无关；
+  错题 / 计划 key 仍是 `kg:shenlun-hub:v1:errors` / `plan`，未迁移。
+- 新 Hub 八块：Header 口径 chips、下一步、四 KPI（方法 x/17、专项 x/28、整卷 y/5、待改进 n）、
+  学习路径、题型四卡、整卷列表、方法论目录、错题本 + 4 周计划。
+- 下一步纯函数：`apps/web/src/lib/shenlun-bank-next-action.ts`，优先级
+  方法未读完 → 草稿 → 未自评 → 待改进 → 未做专项 → 未做整卷 → 闭卷重做。
+- 断言：SLH-02 改为「首页不再引用 ShenlunHubCard、只渲染 6 卡」；SLH-05 的首页卡检查
+  改为「新 `/shenlun` hub 同含 `buildShenlunBankStats` 与 `buildShenlunBankNextAction`，
+  且 next-action 实参包含 `stats`」；next-action 9 分支测试逐条断言 kind+href；
+  SLH-01/03/04 未动，SLN 18 条未动。
+- 题库契约与运维见 `docs/shenlun-bank.md`。
+
+## 1. 定位（M19 历史，已被 §0 取代）
 
 申论学习中心是**聚合页**，不是第 9 个教程：
 

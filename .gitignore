@@ -32,6 +32,7 @@ dashboard/logs/
 *.log
 
 # 系统与编辑器
+.zcode/
 .DS_Store
 .idea/
 .vscode/
