@@ -1,0 +1,160 @@
+{
+  "schemaVersion": 1,
+  "paperId": "jiangsu-a-2022",
+  "year": 2022,
+  "questionKey": "jiangsu-a-2022/q2",
+  "question": {
+    "questionId": "q2",
+    "ordinal": 2,
+    "questionType": "综合分析",
+    "sourceQuestionType": "综合分析",
+    "title": "综合分析：代际职业观与政府引导",
+    "prompt": "“给定资料4”中说“老一代有老一代的经验，新一代有新一代的兴趣，在鲜活的时代画板上，社会成员间的互相理解与政府的适当引导往往是最好的调色剂。”请结合给定资料4、5，谈谈你的理解和认识。（20分）",
+    "requirements": [
+      "观点正确，分析透彻，篇幅250字左右。"
+    ],
+    "wordLimit": {
+      "min": null,
+      "max": null,
+      "label": "250字左右"
+    },
+    "maxScore": 20,
+    "materialIds": [
+      "m4",
+      "m5"
+    ],
+    "references": [
+      {
+        "referenceId": "q2-r1",
+        "organization": "粉笔题库",
+        "answerText": "这句话指随着社会发展，新职业不断涌现，产生职业观念代际差异，需要积极解决。对此，我表示赞同。\n1.职业观念的冲突表现在：长辈不理解新职业的工作内容，认为新职业是不务正业、没有前途，阻挠年轻人择业，引发家庭冲突。\n2.这需要两代人相互理解：老一代人要与时俱进，转变传统就业观念，理解包容新一代选择；新一代人明确所选职业的社会价值和发展前景，跟长辈深入沟通，消除疑虑。\n3.政府也需要适当引导：将新兴职业纳入国家职业分类大典，及时反映就业方向变化；探索新兴职业职称制度，评审中取消非必要限制，突出专业成绩，实现人才和产业双向促进。\n总之，年轻人在选择职业时，要积极承担社会责任，不断提升能力，做出贡献。",
+        "sourceName": "粉笔题库（已登录账号导出）",
+        "sourceUrl": null,
+        "sourceKind": "institution",
+        "independence": "same-source",
+        "referenceGroup": "fenbi",
+        "reviewed": true,
+        "notes": "粉笔题库参考答案；参考答案说明见题库 answerNote。"
+      },
+      {
+        "referenceId": "q2-r2",
+        "organization": "粉笔·小马哥",
+        "answerText": "这句话指出新职业带来职业观念代际差异，需靠理解与引导化解。一、冲突源于认知错位。老一代以传统经验看待新职业，视电竞等为不务正业，阻挠子女择业，引发家庭矛盾。二、理解需要双向奔赴。老一代应与时俱进、包容新选择；新一代应讲清职业的社会价值与发展前景，以规划消除疑虑。三、引导关键在政府。将新职业纳入职业分类大典，反映就业方向变化；在新兴领域增设职称系列，弱化学历资历、突出业绩贡献，形成人才与产业互促的生态。因此，社会多一分理解、政府多一分引导，新职业才能获得应有尊重。",
+        "sourceName": "小马哥方法论",
+        "sourceUrl": null,
+        "sourceKind": "teacher",
+        "independence": "same-source",
+        "referenceGroup": "fenbi",
+        "reviewed": true,
+        "notes": "答案来源：小马哥方法论｜解释表态—冲突／理解／引导三层—结论；233 字口径（去空白）"
+      },
+      {
+        "referenceId": "q2-r3",
+        "organization": "粉笔·白鹭",
+        "answerText": "这句话点明新职业引发的观念代际差异，需以理解与引导化解。社会成员层面——老一代转变观念：小胡父亲视电竞为“不务正业”，致父子冲突、两头落空，说明以旧经验否定新兴趣只会两败俱伤；新一代要主动沟通：小胡认清电竞需天赋、苦练、心态与协作，立志做电竞教育并向父亲说明职业价值，说明用事实与规划才能赢得理解。政府层面——做好引导：将新职业纳入职业分类大典，反映就业方向变化；在新兴领域增设职称系列，弱化学历资历、突出业绩，以“指挥棒”促进人才与产业互促。故代际多一分理解、政府多一分引导，新职业才能被看见、被尊重。",
+        "sourceName": "白鹭方法论",
+        "sourceUrl": null,
+        "sourceKind": "teacher",
+        "independence": "same-source",
+        "referenceGroup": "fenbi",
+        "reviewed": true,
+        "notes": "答案来源：白鹭方法论｜按题干主体分栏——“社会成员（老一代／新一代）＋政府”；252 字口径（去空白）"
+      }
+    ],
+    "rubric": {
+      "rubricVersion": "2026-11-05.1",
+      "reviewMode": "coverage",
+      "points": [
+        {
+          "pointId": "q2-p1",
+          "label": "表态：代际职业观差异需要积极解决",
+          "materialEvidence": [
+            {
+              "materialId": "m4",
+              "paragraphId": "m4-p1",
+              "quote": "新职业的不断出现也在呼唤传统就业观念的升级。",
+              "occurrence": null
+            }
+          ],
+          "referenceIds": [
+            "q2-r1"
+          ],
+          "note": "据参考答案第 1 个要点层次（人工拆条）"
+        },
+        {
+          "pointId": "q2-p2",
+          "label": "冲突：长辈不理解新职业，引发家庭矛盾",
+          "materialEvidence": [
+            {
+              "materialId": "m4",
+              "paragraphId": "m4-p8",
+              "quote": "我看就是不务正业！",
+              "occurrence": null
+            }
+          ],
+          "referenceIds": [
+            "q2-r1"
+          ],
+          "note": "据参考答案第 2 个要点层次（人工拆条）"
+        },
+        {
+          "pointId": "q2-p3",
+          "label": "相互理解：老一辈转变观念，新一代沟通价值",
+          "materialEvidence": [
+            {
+              "materialId": "m4",
+              "paragraphId": "m4-p11",
+              "quote": "社会成员间的互相理解与政府的适当引导往往是最好的调色剂。",
+              "occurrence": null
+            }
+          ],
+          "referenceIds": [
+            "q2-r1"
+          ],
+          "note": "据参考答案第 3 个要点层次（人工拆条）"
+        },
+        {
+          "pointId": "q2-p4",
+          "label": "政府引导：纳入职业分类大典、探索职称制度",
+          "materialEvidence": [
+            {
+              "materialId": "m5",
+              "paragraphId": "m5-p1",
+              "quote": "《中华人民共和国职业分类大典》是人力资源和社会保障部联合国家市场监督管理总局、国家统计局",
+              "occurrence": null
+            }
+          ],
+          "referenceIds": [
+            "q2-r1"
+          ],
+          "note": "据参考答案第 4 个要点层次（人工拆条）"
+        },
+        {
+          "pointId": "q2-p5",
+          "label": "结论：青年承担社会责任、提升能力",
+          "materialEvidence": [
+            {
+              "materialId": "m4",
+              "paragraphId": "m4-p1",
+              "quote": "新职业的不断出现也在呼唤传统就业观念的升级。",
+              "occurrence": null
+            }
+          ],
+          "referenceIds": [
+            "q2-r1"
+          ],
+          "note": "据参考答案第 5 个要点层次（人工拆条）"
+        }
+      ],
+      "essayCriteria": []
+    }
+  },
+  "answerNote": "参考答案说明：（1）思路方面，本参考答案按照“解释抽象的观点、现象+表态+分析论证+总结”的答题思路展开。（2）内容方面，首先对观点句子进行解释与表态；接着“分析论证”部分，从“两代人的职业观念冲突”“两代人需要相互理解”“政府需要适当引导”三个方面分别进行分析；最后在“总结”部分，结合全篇材料与考情，自行补充了对策。（3）词句表达方面，本参考答案加上了“总之”等连接词来承接上下文。\n\n两版差异：小马哥版按“冲突—理解—引导”推进，是问题解决式逻辑；白鹭版按“谁来做”分栏（老一代、新一代、政府），把题干“社会成员互相理解”“政府适当引导”直接落成主体。若题干给出明确主体，白鹭版更省力；若要写透因果，小马哥版更顺。",
+  "source": {
+    "volume": "02_综合分析题",
+    "sourceQuestionLabel": "第二题",
+    "answerOrigin": "fenbi",
+    "answerOriginNote": null
+  },
+  "rightsNote": "粉笔题库（已登录账号导出）参考答案与解析；仅个人本地学习，不公开、不分发。"
+}

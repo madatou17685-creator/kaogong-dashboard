@@ -1,0 +1,178 @@
+{
+  "schemaVersion": 1,
+  "paperId": "jiangsu-a-2023",
+  "year": 2023,
+  "questionKey": "jiangsu-a-2023/q1",
+  "question": {
+    "questionId": "q1",
+    "ordinal": 1,
+    "questionType": "归纳概括",
+    "sourceQuestionType": "归纳概括",
+    "title": "归纳概括：传统文化智慧赋能社会治理",
+    "prompt": "“给定资料1-4”中，一些地方和部门借鉴传统文化中的相关智慧赋能现代社会治理，在不同领域取得了显著成效，请用一段话对此进行归纳概括。（20分）",
+    "requirements": [
+      "紧扣给定资料，全面、准确。篇幅不超过250字。"
+    ],
+    "wordLimit": {
+      "min": null,
+      "max": 250,
+      "label": "不超过250字"
+    },
+    "maxScore": 20,
+    "materialIds": [
+      "m1",
+      "m2",
+      "m3",
+      "m4"
+    ],
+    "references": [
+      {
+        "referenceId": "q1-r1",
+        "organization": "粉笔题库",
+        "answerText": "一些地方和部门借鉴传统文化的智慧赋能社会治理，在不同领域取得显著成效：大山村借用“六尺巷”故事，化解村民间的土地纠纷；小雪街道成立“和为贵”调解室，减少邻里纠纷，改善民风；梅林村贯彻落实“河长制”，畅通河道，改善水质，美化风景；Y省贯彻儒家生态理想，保障象群南返，促进人和自然和谐相处；Z市延续“耕读”传统，推广全民阅读，精准对接群众需求，建设“书香城市”，提升文明习惯，传播思想、成就梦想；全国上下以“天下为公”“先集体后个人”的文化自觉，在疫情防控期间调度人员和物资，为国际社会提供援助。",
+        "sourceName": "粉笔题库（已登录账号导出）",
+        "sourceUrl": null,
+        "sourceKind": "institution",
+        "independence": "same-source",
+        "referenceGroup": "fenbi",
+        "reviewed": true,
+        "notes": "粉笔题库参考答案；参考答案说明见题库 answerNote。"
+      },
+      {
+        "referenceId": "q1-r2",
+        "organization": "粉笔·小马哥",
+        "answerText": "大山村借“六尺巷”故事劝解村民各让一步，化解土地纠纷、建成公共绿地；小雪街道设“和为贵”调解室，用经典名句营造和谐氛围，邻里纠纷减少、民风改善；梅林村落实河长制，村级河长清淤泥、连水系、治污水，水质由劣Ⅴ类升为Ⅲ类；Y省传承儒家生态理念，保障象群安全南返，群众自发投喂、静默避让，促进人象和谐；Z市延续“耕读”传统，推广全民阅读、建设书香城市，改变村民不良习惯；全国上下以“天下为公”的文化自觉，疫情防控中千里驰援、援助国际社会。",
+        "sourceName": "小马哥方法论",
+        "sourceUrl": null,
+        "sourceKind": "teacher",
+        "independence": "same-source",
+        "referenceGroup": "fenbi",
+        "reviewed": true,
+        "notes": "答案来源：小马哥方法论｜结构固定、要素融合——一条一地方，“概括词＋做法→成效”；215 字口径（去空白）"
+      },
+      {
+        "referenceId": "q1-r3",
+        "organization": "粉笔·白鹭",
+        "answerText": "传统智慧赋能现代治理，各领域成效显著：矛盾化解领域——借鉴“六尺巷”“和为贵”理念，以劝解调解代替对抗，成效是土地纠纷化解、邻里纠纷减少、民风改善；生态治理领域——借鉴古代河长设置与儒家生态理想，落实河长制、保障象群南返，成效是水质提升、人象和谐；文明培育领域——延续“耕读传家”传统，推广全民阅读、建设书香城市，成效是改变不良习惯、涵养文明风尚；应急动员领域——弘扬“天下为公”“先集体后个人”的文化自觉，成效是凝聚八方支援合力、展现大国担当。",
+        "sourceName": "白鹭方法论",
+        "sourceUrl": null,
+        "sourceKind": "teacher",
+        "independence": "same-source",
+        "referenceGroup": "fenbi",
+        "reviewed": true,
+        "notes": "答案来源：白鹭方法论｜结构随题干、要素分栏——题干点明“不同领域”，故按治理领域分栏；223 字口径（去空白）"
+      }
+    ],
+    "rubric": {
+      "rubricVersion": "2026-11-05.1",
+      "reviewMode": "coverage",
+      "points": [
+        {
+          "pointId": "q1-p1",
+          "label": "大山村：借六尺巷化解土地纠纷",
+          "materialEvidence": [
+            {
+              "materialId": "m1",
+              "paragraphId": "m1-p2",
+              "quote": "在H省D县龙门镇大山村活动广场的一面墙上",
+              "occurrence": null
+            }
+          ],
+          "referenceIds": [
+            "q1-r1"
+          ],
+          "note": "据参考答案第 1 个要点层次（人工拆条）"
+        },
+        {
+          "pointId": "q1-p2",
+          "label": "小雪街道：和为贵调解室改善民风",
+          "materialEvidence": [
+            {
+              "materialId": "m1",
+              "paragraphId": "m1-p3",
+              "quote": "”在Q市小雪街道的“和为贵”调解室",
+              "occurrence": null
+            }
+          ],
+          "referenceIds": [
+            "q1-r1"
+          ],
+          "note": "据参考答案第 2 个要点层次（人工拆条）"
+        },
+        {
+          "pointId": "q1-p3",
+          "label": "梅林村：落实河长制改善水质",
+          "materialEvidence": [
+            {
+              "materialId": "m2",
+              "paragraphId": "m2-p4",
+              "quote": "墩子河是流经J市B县梅林村的一条河流",
+              "occurrence": null
+            }
+          ],
+          "referenceIds": [
+            "q1-r1"
+          ],
+          "note": "据参考答案第 3 个要点层次（人工拆条）"
+        },
+        {
+          "pointId": "q1-p4",
+          "label": "Y省：儒家生态理想保障象群南返",
+          "materialEvidence": [
+            {
+              "materialId": "m3",
+              "paragraphId": "m3-p3",
+              "quote": "我们一路上都在努力让象群南返。",
+              "occurrence": null
+            }
+          ],
+          "referenceIds": [
+            "q1-r1"
+          ],
+          "note": "据参考答案第 4 个要点层次（人工拆条）"
+        },
+        {
+          "pointId": "q1-p5",
+          "label": "Z市：耕读传统推广全民阅读",
+          "materialEvidence": [
+            {
+              "materialId": "m4",
+              "paragraphId": "m4-p1",
+              "quote": "“耕读传家久",
+              "occurrence": null
+            }
+          ],
+          "referenceIds": [
+            "q1-r1"
+          ],
+          "note": "据参考答案第 5 个要点层次（人工拆条）"
+        },
+        {
+          "pointId": "q1-p6",
+          "label": "全国：天下为公，疫情中援助国际",
+          "materialEvidence": [
+            {
+              "materialId": "m4",
+              "paragraphId": "m4-p4",
+              "quote": "中华优秀传统文化中这种“天下为公”“先集体后个人”的文化自觉",
+              "occurrence": null
+            }
+          ],
+          "referenceIds": [
+            "q1-r1"
+          ],
+          "note": "据参考答案第 6 个要点层次（人工拆条）"
+        }
+      ],
+      "essayCriteria": []
+    }
+  },
+  "answerNote": "参考答案说明：本参考答案按照“总结性引导语+一些地方和部门借鉴传统文化的智慧赋能社会治理，在不同领域取得显著成效”的结构，具体从大山村、小雪街道、梅林村、Y省、Z市、全国上下这六个层面，介绍了地方、部门将传统文化中的智慧赋能现代社会治理，取得的显著成效。答案用一段话的形式呈现，符合题目要求。\n\n两版差异：小马哥版以“地方／部门”为条，六个案例一个不落，最贴近材料顺序，漏点风险最低；白鹭版抓题干“不同领域”四字，把六个案例归并为四个领域，结构更清爽，但归并时容易把“大山村＋小雪街道”并成一条而丢掉具体地名关键词——考场上要保留地名。",
+  "source": {
+    "volume": "01_归纳概括题",
+    "sourceQuestionLabel": "第一题",
+    "answerOrigin": "fenbi",
+    "answerOriginNote": null
+  },
+  "rightsNote": "粉笔题库（已登录账号导出）参考答案与解析；仅个人本地学习，不公开、不分发。"
+}

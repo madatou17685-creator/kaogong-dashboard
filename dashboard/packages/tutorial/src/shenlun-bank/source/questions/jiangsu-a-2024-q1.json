@@ -1,0 +1,162 @@
+{
+  "schemaVersion": 1,
+  "paperId": "jiangsu-a-2024",
+  "year": 2024,
+  "questionKey": "jiangsu-a-2024/q1",
+  "question": {
+    "questionId": "q1",
+    "ordinal": 1,
+    "questionType": "归纳概括",
+    "sourceQuestionType": "归纳概括",
+    "title": "归纳概括：阅读活动的新现象与群体收获",
+    "prompt": "“给定资料1-4”列举了阅读活动中的一些新现象，展现了不同群体采用不同方式在阅读活动中取得的相应收获，请用一段话对此进行归纳概括。（20分）",
+    "requirements": [
+      "紧扣给定资料，全面、准确。篇幅不超过250字。"
+    ],
+    "wordLimit": {
+      "min": null,
+      "max": 250,
+      "label": "不超过250字"
+    },
+    "maxScore": 20,
+    "materialIds": [
+      "m1",
+      "m2",
+      "m3",
+      "m4"
+    ],
+    "references": [
+      {
+        "referenceId": "q1-r1",
+        "organization": "粉笔题库",
+        "answerText": "不同群体在不同阅读活动中取得相应收获：残障人士得益于《马拉喀什条约》的实施，特殊阅读需求关注度提升，获得更多无障碍阅读资源，享受阅读乐趣，提升社会融合度；公众对文博场馆的关注度日益提升，通过实地参观和数字化体验历史文化，实现了阅读的跨界延伸，满足对文化滋养的需求；老年人、社区居民等通过“有声图书馆”和城市书房，享受便捷舒适阅读服务，提升阅读新鲜感和吸引力，改变日常生活；人们通过有声特色航班、听书APP等阅读新手段，高效利用碎片化时间，获取新闻热点、高价值话题和信息，丰富了阅读方式，激发阅读热情。",
+        "sourceName": "粉笔题库（已登录账号导出）",
+        "sourceUrl": null,
+        "sourceKind": "institution",
+        "independence": "same-source",
+        "referenceGroup": "fenbi",
+        "reviewed": true,
+        "notes": "粉笔题库参考答案；参考答案说明见题库 answerNote。"
+      },
+      {
+        "referenceId": "q1-r2",
+        "organization": "粉笔·小马哥",
+        "answerText": "残障人士借助《马拉喀什条约》实施和无障碍设施，获得更多有声读物与无障碍文化服务，特殊阅读需求受到关注，社会融合度提升；公众通过实地参观文博场馆和数字化体验，实现阅读跨界延伸，满足文化滋养需求；老年人和社区居民通过“有声图书馆”扫码听书、城市书房就近阅读，破解借书难、视力差的问题，享受便捷服务，养成阅读习惯；人们通过有声航班、听书APP、播客、短视频讲书等新手段，利用碎片化时间获取信息，丰富阅读方式、激发阅读热情。",
+        "sourceName": "小马哥方法论",
+        "sourceUrl": null,
+        "sourceKind": "teacher",
+        "independence": "same-source",
+        "referenceGroup": "fenbi",
+        "reviewed": true,
+        "notes": "答案来源：小马哥方法论｜结构固定、要素融合——一条一群体，“概括词＋方式→收获”；208 字口径（去空白）"
+      },
+      {
+        "referenceId": "q1-r3",
+        "organization": "粉笔·白鹭",
+        "answerText": "阅读新现象中，不同群体以不同方式获得相应收获：残障人士——方式：依托《马拉喀什条约》与视障阅览室、无障碍服务；收获：获得有声读物、享受阅读乐趣、提升社会融合度。公众——方式：走进文博场馆、体验“数字藏经洞”与文创产品；收获：实现阅读跨界延伸、满足文化滋养需求。老年人与社区居民——方式：使用“有声图书馆”扫码听书、到城市书房就近阅读；收获：破解借书难视力差问题、养成阅读习惯。广大读者——方式：乘坐有声航班、使用听书APP与播客、观看讲书短视频；收获：利用碎片时间、丰富阅读方式、激发阅读热情。",
+        "sourceName": "白鹭方法论",
+        "sourceUrl": null,
+        "sourceKind": "teacher",
+        "independence": "same-source",
+        "referenceGroup": "fenbi",
+        "reviewed": true,
+        "notes": "答案来源：白鹭方法论｜结构随题干、要素分栏——题干三要素（群体／方式／收获）三栏对齐；247 字口径（去空白）"
+      }
+    ],
+    "rubric": {
+      "rubricVersion": "2026-11-05.1",
+      "reviewMode": "coverage",
+      "points": [
+        {
+          "pointId": "q1-p1",
+          "label": "总括：不同群体以不同方式获得阅读收获",
+          "materialEvidence": [
+            {
+              "materialId": "m4",
+              "paragraphId": "m4-p6",
+              "quote": "丰富多彩的阅读形式极大激发了越来越多人的阅读热情。",
+              "occurrence": null
+            }
+          ],
+          "referenceIds": [
+            "q1-r1"
+          ],
+          "note": "据参考答案第 1 个要点层次（人工拆条）"
+        },
+        {
+          "pointId": "q1-p2",
+          "label": "残障人士：条约保障无障碍阅读资源",
+          "materialEvidence": [
+            {
+              "materialId": "m1",
+              "paragraphId": "m1-p1",
+              "quote": "《马拉喀什条约》的生效实施",
+              "occurrence": null
+            }
+          ],
+          "referenceIds": [
+            "q1-r1"
+          ],
+          "note": "据参考答案第 2 个要点层次（人工拆条）"
+        },
+        {
+          "pointId": "q1-p3",
+          "label": "公众：文博场馆与数字化体验延伸阅读",
+          "materialEvidence": [
+            {
+              "materialId": "m2",
+              "paragraphId": "m2-p2",
+              "quote": "某种程度上可以看作是阅读的跨界和延伸",
+              "occurrence": null
+            }
+          ],
+          "referenceIds": [
+            "q1-r1"
+          ],
+          "note": "据参考答案第 3 个要点层次（人工拆条）"
+        },
+        {
+          "pointId": "q1-p4",
+          "label": "老年人/社区居民：有声图书馆与城市书房",
+          "materialEvidence": [
+            {
+              "materialId": "m3",
+              "paragraphId": "m3-p1",
+              "quote": "盐城市龙冈镇新时代文明实践所里的“有声图书馆”格外引人注目",
+              "occurrence": null
+            }
+          ],
+          "referenceIds": [
+            "q1-r1"
+          ],
+          "note": "据参考答案第 4 个要点层次（人工拆条）"
+        },
+        {
+          "pointId": "q1-p5",
+          "label": "大众：有声航班与听书 APP 利用碎片时间",
+          "materialEvidence": [
+            {
+              "materialId": "m4",
+              "paragraphId": "m4-p4",
+              "quote": "将碎片化时间利用起来",
+              "occurrence": null
+            }
+          ],
+          "referenceIds": [
+            "q1-r1"
+          ],
+          "note": "据参考答案第 5 个要点层次（人工拆条）"
+        }
+      ],
+      "essayCriteria": []
+    }
+  },
+  "answerNote": "参考答案说明：本参考答案以“总结性引导语+不同群体在阅读活动中采用不同方式取得的收获”的结构呈现，具体收获分别从残障人士通过《马拉喀什条约》取得的收获、公众通过实地参观和数字化体验文博场馆取得的收获、老年人和社区居民等通过“有声图书馆”和城市书房取得的收获、人们通过有声特色航班和听书APP等阅读新手段取得的收获四个方面展开，各条答案要点之间在内容上相互并列，没有交叉，并以一段话的形式进行呈现。\n\n两版差异：本题题干明写“不同群体＋不同方式＋相应收获”三要素，白鹭版据此三栏对齐，是最贴合题面的形态；小马哥版仍用一条贯穿，靠“借助／通过”把方式与收获黏合，更省字数。若考场上时间紧、字数卡得死，小马哥版更稳；若题干要素多、怕漏栏，白鹭版更保险。",
+  "source": {
+    "volume": "01_归纳概括题",
+    "sourceQuestionLabel": "第一题",
+    "answerOrigin": "fenbi",
+    "answerOriginNote": null
+  },
+  "rightsNote": "粉笔题库（已登录账号导出）参考答案与解析；仅个人本地学习，不公开、不分发。"
+}

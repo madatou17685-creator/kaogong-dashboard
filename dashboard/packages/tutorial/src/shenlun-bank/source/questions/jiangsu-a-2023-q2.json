@@ -1,0 +1,159 @@
+{
+  "schemaVersion": 1,
+  "paperId": "jiangsu-a-2023",
+  "year": 2023,
+  "questionKey": "jiangsu-a-2023/q2",
+  "question": {
+    "questionId": "q2",
+    "ordinal": 2,
+    "questionType": "综合分析",
+    "sourceQuestionType": "综合分析",
+    "title": "综合分析：“游必有方”的当代内涵",
+    "prompt": "“父母在，不远游，游必有方。”是我国传统文化中的经典语录，请结合“给定资料5”中的事例，谈谈你对这句话当代内涵的理解和认识。（20分）",
+    "requirements": [
+      "观点正确，分析透彻，见解深刻。篇幅250字左右。"
+    ],
+    "wordLimit": {
+      "min": null,
+      "max": null,
+      "label": "250字左右"
+    },
+    "maxScore": 20,
+    "materialIds": [
+      "m5"
+    ],
+    "references": [
+      {
+        "referenceId": "q2-r1",
+        "organization": "粉笔题库",
+        "answerText": "这句话强调孝顺父母长辈，天经地义。但在这个时代，尽孝的方式不止一种，要结合实际情况选择。\n1.陪伴父母长辈应当是我们的优先考量。如小万在爷爷晚年时，选择辞职回家陪伴，帮助其完成愿望，快乐度过余生，值得我们点赞和鼓励。\n2.当国家有需求时，对国家尽忠就是对父母尽孝。如黄旭华弃医学造船，工作后隐姓埋名，保守国家机密，舍小家为大家，值得我们由衷钦佩。\n3.但更多情况下，忠孝可以两全。如周先生毕业后选择回家乡工作，不但为国、为家乡尽忠，也为老人尽孝，也是人生智慧的体现。\n总之，当代年轻人在尽孝时，也应当考量事业发展、国家需要，做好平衡与取舍，让人生不留、少留遗憾。",
+        "sourceName": "粉笔题库（已登录账号导出）",
+        "sourceUrl": null,
+        "sourceKind": "institution",
+        "independence": "same-source",
+        "referenceGroup": "fenbi",
+        "reviewed": true,
+        "notes": "粉笔题库参考答案；参考答案说明见题库 answerNote。"
+      },
+      {
+        "referenceId": "q2-r2",
+        "organization": "粉笔·小马哥",
+        "answerText": "这句话强调孝亲敬老，但尽孝方式应随时代而变。一、陪伴是最基本的孝。小万辞职回乡陪伴独居爷爷，帮其完成去北京的心愿，让老人安度晚年，值得肯定。二、尽忠也是尽孝。黄旭华弃医学造船、隐姓埋名三十年，以对国家尽忠回报父母，母亲终能理解，令人钦佩。三、忠孝可以两全。周先生毕业后回乡任教，既为家乡尽忠，又陪母亲至九十三岁，事业家庭兼顾。因此，当代青年应结合国家需要、事业发展与父母实际，做好平衡取舍，让“游必有方”落为可安排的陪伴与可托付的晚年。",
+        "sourceName": "小马哥方法论",
+        "sourceUrl": null,
+        "sourceKind": "teacher",
+        "independence": "same-source",
+        "referenceGroup": "fenbi",
+        "reviewed": true,
+        "notes": "答案来源：小马哥方法论｜解释表态—三层论证—结论，三个人物各成一条；218 字口径（去空白）"
+      },
+      {
+        "referenceId": "q2-r3",
+        "organization": "粉笔·白鹭",
+        "answerText": "这句话在当代应读作三层：一、“父母在”是情感前提——孝亲敬老仍是天经地义，小万辞职陪爷爷、帮其圆梦，正是这份情感的当代表达。二、“不远游”不再是地理禁令——黄旭华隐姓埋名三十年、未能送父，忠即是孝；周先生回乡任教、陪母至九十三岁，忠孝两全，可见距离不是标准。三、“游必有方”才是核心——“方”是安顿之方：或如小万妥善安排陪伴与事业，或如黄旭华以国家使命告慰父母，或如周先生兼顾事业与尽孝。故当代尽孝，重在以沟通消解误解、以安排托底晚年，在个人发展、国家需要与亲情之间找到平衡。",
+        "sourceName": "白鹭方法论",
+        "sourceUrl": null,
+        "sourceKind": "teacher",
+        "independence": "same-source",
+        "referenceGroup": "fenbi",
+        "reviewed": true,
+        "notes": "答案来源：白鹭方法论｜按句子成分拆解为“父母在／不远游／游必有方”三层；238 字口径（去空白）"
+      }
+    ],
+    "rubric": {
+      "rubricVersion": "2026-11-05.1",
+      "reviewMode": "coverage",
+      "points": [
+        {
+          "pointId": "q2-p1",
+          "label": "表态：孝顺天经地义，尽孝方式可多元",
+          "materialEvidence": [
+            {
+              "materialId": "m5",
+              "paragraphId": "m5-p1",
+              "quote": "“父母在，不远游，游必有方。",
+              "occurrence": null
+            }
+          ],
+          "referenceIds": [
+            "q2-r1"
+          ],
+          "note": "据参考答案第 1 个要点层次（人工拆条）"
+        },
+        {
+          "pointId": "q2-p2",
+          "label": "陪伴优先：小万辞职回家照顾爷爷",
+          "materialEvidence": [
+            {
+              "materialId": "m5",
+              "paragraphId": "m5-p8",
+              "quote": "小万决定辞职回家陪爷爷。",
+              "occurrence": null
+            }
+          ],
+          "referenceIds": [
+            "q2-r1"
+          ],
+          "note": "据参考答案第 2 个要点层次（人工拆条）"
+        },
+        {
+          "pointId": "q2-p3",
+          "label": "尽忠即尽孝：黄旭华隐姓埋名舍小家",
+          "materialEvidence": [
+            {
+              "materialId": "m5",
+              "paragraphId": "m5-p3",
+              "quote": "你愿意一辈子隐姓埋名参加吗？",
+              "occurrence": null
+            }
+          ],
+          "referenceIds": [
+            "q2-r1"
+          ],
+          "note": "据参考答案第 3 个要点层次（人工拆条）"
+        },
+        {
+          "pointId": "q2-p4",
+          "label": "忠孝两全：周先生回乡工作兼顾家国",
+          "materialEvidence": [
+            {
+              "materialId": "m5",
+              "paragraphId": "m5-p6",
+              "quote": "想到要为家里的老母亲尽孝",
+              "occurrence": null
+            }
+          ],
+          "referenceIds": [
+            "q2-r1"
+          ],
+          "note": "据参考答案第 4 个要点层次（人工拆条）"
+        },
+        {
+          "pointId": "q2-p5",
+          "label": "结论：兼顾事业与国家需要，平衡取舍",
+          "materialEvidence": [
+            {
+              "materialId": "m5",
+              "paragraphId": "m5-p1",
+              "quote": "游必有方。",
+              "occurrence": null
+            }
+          ],
+          "referenceIds": [
+            "q2-r1"
+          ],
+          "note": "据参考答案第 5 个要点层次（人工拆条）"
+        }
+      ],
+      "essayCriteria": []
+    }
+  },
+  "answerNote": "参考答案说明：（1）思路方面，本参考答案按照观点现象分析题“解释抽象的观点、现象、句子+表态+分析论证+总结”的思路展开。（2）内容方面，本参考答案首先对“父母在，不远游，游必有方”进行了表态和总体解释；接着“分析论证”部分，从“陪伴父母长辈应当是我们的优先考量”“当国家有需求时，对国家尽忠就是对父母尽孝”“忠孝可以两全”三个方面分别进行分析；最后在“总结”部分，提出了对策。\n\n两版差异：小马哥版用“三个层次＋结论”把三个人物排成递进（陪伴—尽忠—两全），逻辑顺、好背；白鹭版把题干原句拆成三个成分逐一对应，答题痕迹与题干高度贴合，阅卷时“扣题”感更强。两版都必须出现黄旭华、周先生、小万三个事例，这点一致。",
+  "source": {
+    "volume": "02_综合分析题",
+    "sourceQuestionLabel": "第二题",
+    "answerOrigin": "fenbi",
+    "answerOriginNote": null
+  },
+  "rightsNote": "粉笔题库（已登录账号导出）参考答案与解析；仅个人本地学习，不公开、不分发。"
+}

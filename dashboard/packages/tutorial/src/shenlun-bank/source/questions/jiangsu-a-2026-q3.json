@@ -1,0 +1,159 @@
+{
+  "schemaVersion": 1,
+  "paperId": "jiangsu-a-2026",
+  "year": 2026,
+  "questionKey": "jiangsu-a-2026/q3",
+  "question": {
+    "questionId": "q3",
+    "ordinal": 3,
+    "questionType": "公文写作",
+    "sourceQuestionType": "公文写作",
+    "title": "公文写作：标准化专题讲座总结",
+    "prompt": "假如你是“材料6”中N市市场监督管理局办公室的工作人员小颜，你将在李教授的讲座最后进行简要总结，请拟写相关内容。（20分）",
+    "requirements": [
+      "切合情境，条理清晰，重点突出，语言得体，350字左右。"
+    ],
+    "wordLimit": {
+      "min": null,
+      "max": null,
+      "label": "350字左右"
+    },
+    "maxScore": 20,
+    "materialIds": [
+      "m6"
+    ],
+    "references": [
+      {
+        "referenceId": "q3-r1",
+        "organization": "网络公开解析",
+        "answerText": "标准化升级人类文明\n各位听众：\n今天是第56届世界标准日。为提高全社会标准化意识，根据国家标准委通知要求，举办了本次公益讲座，李教授围绕“中国标准化三千年兴衰史”做了精彩讲解。\n一、回顾历史进程。考古文物蕴藏最早国家标准，秦代规定统一标准，宋元标准化领先世界，明清标准化进程落后于西方，20世纪加入国际标准化组织。\n二、讲述标准作用。介绍国际标准组织职能与历史，以及国家标准机构和部门在社会经济发展中作用与重要性，突出标准全球通用性和对文明进步基础性作用。\n三、介绍江苏成果。将前沿领域作为标准化建设重点，牵头制定国际、国家标准，在未来产业领域组织开展标准研制，围绕最新发布标准与听众问答互动。\n今天的活动还有发布标准化优秀实践成果、启动年度标准化计划项目，希望继续参与。",
+        "sourceName": "唐棣讲申论（2026-11 公开解析）",
+        "sourceUrl": null,
+        "sourceKind": "teacher",
+        "independence": "same-source",
+        "referenceGroup": "public-analysis",
+        "reviewed": true,
+        "notes": "网络公开解析，非粉笔官方；完整说明见题库 answerNote。"
+      },
+      {
+        "referenceId": "q3-r2",
+        "organization": "粉笔·小马哥",
+        "answerText": "在“从秦制到中国标准”专题讲座上的总结\n各位领导、各位来宾、同志们：\n刚才，李教授作了一场精彩的讲座。下面我作简要总结。\n一、讲座回顾了标准化历史。从秦朝“书同文、车同轨、统一度量衡”，到汉铜权、唐营造尺、宋活字印刷、明清官窑规格，系统展现了我国三千年的标准化积淀与历史智慧。\n二、讲座阐释了标准化体系。介绍了ISO、IEC、ITU三大国际组织的运作机制，以及国家标准化管理委员会等在标准制定、实施、监管中的作用，明确标准是衔接技术、市场与全球治理的桥梁。\n三、讲座介绍了江苏实践。南京政务服务、苏州智能制造、无锡物联网、徐州工程机械等标准化成果，直观展现了标准对高质量发展的赋能作用。\n李教授还就标准化服务中小企业、推动标准落地等问题逐一答疑。希望大家以此次讲座为契机，学标准、用标准、建标准，为质量强市建设贡献力量。谢谢大家！",
+        "sourceName": "小马哥方法论",
+        "sourceUrl": null,
+        "sourceKind": "teacher",
+        "independence": "same-source",
+        "referenceGroup": "fenbi",
+        "reviewed": true,
+        "notes": "答案来源：小马哥方法论｜发言稿格式（标题＋称谓、无落款）；正文按“回顾—阐释—介绍—号召”分条复述；359 字口径（去空白）"
+      },
+      {
+        "referenceId": "q3-r3",
+        "organization": "粉笔·白鹭",
+        "answerText": "在“从秦制到中国标准”专题讲座上的总结\n各位领导、各位来宾、同志们：\n感谢李教授的精彩讲授。今天的讲座，让我们对标准化有了更系统的认识。\n一是看清来路。从秦制“书同文、车同轨、统一度量衡”，到汉铜权、唐营造尺、宋活字印刷、明清官窑规制，三千年标准化积淀，是我们最深厚的历史智慧。\n二是认清格局。ISO、IEC、ITU三大国际组织与国家标准化管理委员会、中国标准化研究院各司其职，标准正是衔接技术、市场与全球治理的桥梁。\n三是找准落点。南京政务服务、苏州智能制造、无锡物联网、徐州工程机械的标准化实践，证明标准就是高质量发展的硬支撑。\n下一步，希望大家把所学转化为所用：立足岗位学标准、用标准、建标准，让标准真正服务企业、赋能产业。再次感谢李教授！",
+        "sourceName": "白鹭方法论",
+        "sourceUrl": null,
+        "sourceKind": "teacher",
+        "independence": "same-source",
+        "referenceGroup": "fenbi",
+        "reviewed": true,
+        "notes": "答案来源：白鹭方法论｜讲逻辑：不复述内容，而把讲座转化为“看清来路—认清格局—找准落点—落实要求”；317 字口径（去空白）"
+      }
+    ],
+    "rubric": {
+      "rubricVersion": "2026-11-05.1",
+      "reviewMode": "coverage",
+      "points": [
+        {
+          "pointId": "q3-p1",
+          "label": "格式：标题＋称谓＋分条总结＋结束语",
+          "materialEvidence": [
+            {
+              "materialId": "m6",
+              "paragraphId": "m6-p1",
+              "quote": "特邀国内标准化领域权威专家李教授主讲。",
+              "occurrence": null
+            }
+          ],
+          "referenceIds": [
+            "q3-r1"
+          ],
+          "note": "据参考答案；格式项按公文规范核对"
+        },
+        {
+          "pointId": "q3-p2",
+          "label": "回顾历史：秦统一标准到明清与 ISO",
+          "materialEvidence": [
+            {
+              "materialId": "m6",
+              "paragraphId": "m6-p2",
+              "quote": "通过展示秦朝“书同文、车同轨、统一度量衡”的珍贵文物图片",
+              "occurrence": null
+            }
+          ],
+          "referenceIds": [
+            "q3-r1"
+          ],
+          "note": "据参考答案第 2 个要点层次（人工拆条）"
+        },
+        {
+          "pointId": "q3-p3",
+          "label": "阐释作用：三大国际组织与国内机构",
+          "materialEvidence": [
+            {
+              "materialId": "m6",
+              "paragraphId": "m6-p3",
+              "quote": "重点介绍国际标准化组织（ISO）、国际电工委员会（IEC）、国际电信联盟（ITU）三大国际标准化组织的运作机制与核心职能",
+              "occurrence": null
+            }
+          ],
+          "referenceIds": [
+            "q3-r1"
+          ],
+          "note": "据参考答案第 3 个要点层次（人工拆条）"
+        },
+        {
+          "pointId": "q3-p4",
+          "label": "介绍江苏：前沿领域标准与产业案例",
+          "materialEvidence": [
+            {
+              "materialId": "m6",
+              "paragraphId": "m6-p4",
+              "quote": "列举了南京市政务服务标准化试点、苏州市智能制造标准应用、无锡市物联网产业标准体系、徐州市工程机械标准创新基地等典型案例",
+              "occurrence": null
+            }
+          ],
+          "referenceIds": [
+            "q3-r1"
+          ],
+          "note": "据参考答案第 4 个要点层次（人工拆条）"
+        },
+        {
+          "pointId": "q3-p5",
+          "label": "收束：致谢并呼应现场互动",
+          "materialEvidence": [
+            {
+              "materialId": "m6",
+              "paragraphId": "m6-p5",
+              "quote": "讲座尾声设置互动答疑环节",
+              "occurrence": null
+            }
+          ],
+          "referenceIds": [
+            "q3-r1"
+          ],
+          "note": "据参考答案第 5 个要点层次（人工拆条）"
+        }
+      ],
+      "essayCriteria": []
+    }
+  },
+  "answerNote": "说明：题干、作答要求与给定资料据原卷PDF录入；参考答案来自网络公开解析（唐棣讲申论，2026-11），非粉笔官方答案，仅供对照参考。\n\n两版差异：小马哥版是“复述式总结”，把教授讲了什么按三条讲清楚，稳妥、好写、不会漏内容；白鹭版是“转化式总结”，把讲座内容提炼成对听众的三点启示并落到下一步要求，更像领导讲话、更有高度。风险：复述式易写成流水账，转化式易脱离讲座内容。",
+  "source": {
+    "volume": "03_公文写作题",
+    "sourceQuestionLabel": "第三题",
+    "answerOrigin": "public-analysis",
+    "answerOriginNote": "参考答案来自网络公开解析（唐棣讲申论，2026-11），非粉笔官方答案。"
+  },
+  "rightsNote": "题干、作答要求与给定资料据原卷 PDF 录入；参考答案来自网络公开解析（唐棣讲申论，2026-11），非粉笔官方；仅个人本地学习，不公开、不分发。"
+}

@@ -1,0 +1,159 @@
+{
+  "schemaVersion": 1,
+  "paperId": "jiangsu-a-2023",
+  "year": 2023,
+  "questionKey": "jiangsu-a-2023/q3",
+  "question": {
+    "questionId": "q3",
+    "ordinal": 3,
+    "questionType": "公文写作",
+    "sourceQuestionType": "公文写作",
+    "title": "公文写作：“清风廉韵”微视频征集启事",
+    "prompt": "假如你是“给定资料6”中Y市文明办的一名工作人员，请你为即将举办的“微视频大赛”拟写一则微视频作品征集启事。（20分）",
+    "requirements": [
+      "符合给定资料情境，可行性强，要素齐全，条理清楚。篇幅350字左右。"
+    ],
+    "wordLimit": {
+      "min": null,
+      "max": null,
+      "label": "350字左右"
+    },
+    "maxScore": 20,
+    "materialIds": [
+      "m6"
+    ],
+    "references": [
+      {
+        "referenceId": "q3-r1",
+        "organization": "粉笔题库",
+        "answerText": "Y市“清风廉韵”微视频大赛作品征集启事\n“廉文化”是传统文化和社会主义核心价值观的重要组成部分，能为建设廉洁政府、实现政治清明提供强大的精神支持。我市特举办“清风廉韵”微视频大赛，鼓励市民用现代方式来讲好古今廉政故事。征集启事如下：\n一、主办单位：Y市文明办、市妇联、市教育局\n二、征集时间：即日起至XXXX年XX月XX日\n三、征集对象：全体市民\n四、作品要求：1.拍摄方式上，可通过PC、手机、摄像头、DV等多种视频终端摄录；2.作品时长上，控制在30秒~10分钟内；3.视频内容上，要发人深省，具有深刻的教育意义；4.作品形态上，包括但不限于纪录短片、DV短片、动画、动漫等。\n五、参考作品：微视频《棋局人生 勿忘初心》\n六、投稿方式：发送至投稿邮箱xxxxx@xxxxx.com",
+        "sourceName": "粉笔题库（已登录账号导出）",
+        "sourceUrl": null,
+        "sourceKind": "institution",
+        "independence": "same-source",
+        "referenceGroup": "fenbi",
+        "reviewed": true,
+        "notes": "粉笔题库参考答案；参考答案说明见题库 answerNote。"
+      },
+      {
+        "referenceId": "q3-r2",
+        "organization": "粉笔·小马哥",
+        "answerText": "Y市“清风廉韵”微视频大赛作品征集启事\n为用新时代新方式讲好廉洁故事、传递清风正气，Y市文明办、市妇联、市教育局决定联合举办“清风廉韵”微视频大赛，现面向全体市民征集作品。\n一、活动主题：清风廉韵——用独具创意的方式讲述古今廉洁故事。\n二、征集时间：即日起至××××年××月××日。\n三、征集对象：全体市民。\n四、作品要求：内容紧扣廉洁主题，发人深省、教育意义强；时长30秒至10分钟；形态包括纪录短片、DV短片、动画、动漫等；可用PC、手机、摄像头、DV等终端摄录，须为原创。\n五、参考作品：《棋局人生 勿忘初心》。\n六、投稿方式：作品发送至邮箱××××@××××，注明作者姓名、联系方式。\n七、评选奖励：组织专家评审，评选优秀作品并予以奖励，择优在市级平台展播。\nY市文明办\n××××年××月××日",
+        "sourceName": "小马哥方法论",
+        "sourceUrl": null,
+        "sourceKind": "teacher",
+        "independence": "same-source",
+        "referenceGroup": "fenbi",
+        "reviewed": true,
+        "notes": "答案来源：小马哥方法论｜启事格式（标题＋落款）；要素清单式，一条一项，可行性强；340 字口径（去空白）"
+      },
+      {
+        "referenceId": "q3-r3",
+        "organization": "粉笔·白鹭",
+        "answerText": "Y市“清风廉韵”微视频大赛作品征集启事\n廉文化源远流长，是社会主义核心价值观的重要组成部分。一部3分28秒的《棋局人生 勿忘初心》，让廉洁故事“活”了起来。新年来临之际，市文明办、市妇联、市教育局联合举办“清风廉韵”微视频大赛，邀您用镜头讲述身边的廉洁故事。\n一、谁能参加：全体市民，无论年龄职业，只要您有创意、有故事。\n二、拍什么：古今廉洁故事皆可，鼓励独具创意的表达，作品须发人深省、富有教育意义。\n三、怎么拍：时长30秒至10分钟；纪录短片、DV短片、动画、动漫等形式不限；手机、相机、DV均可拍摄，作品须原创。\n四、怎么投：即日起至××月××日，将作品发送至××××@××××，注明姓名与联系方式。\n五、有何收获：专家评审、择优展播、颁发奖励，让好作品被更多人看见。\n以最接地气的方式传递正能量，期待您的作品！\nY市文明办\n××××年××月××日",
+        "sourceName": "白鹭方法论",
+        "sourceUrl": null,
+        "sourceKind": "teacher",
+        "independence": "same-source",
+        "referenceGroup": "fenbi",
+        "reviewed": true,
+        "notes": "答案来源：白鹭方法论｜讲过渡：以设问串起“谁能参加—拍什么—怎么拍—怎么投—有何收获”，语言有号召力；367 字口径（去空白）"
+      }
+    ],
+    "rubric": {
+      "rubricVersion": "2026-11-05.1",
+      "reviewMode": "coverage",
+      "points": [
+        {
+          "pointId": "q3-p1",
+          "label": "格式：标题＋导语＋对象/时间/要求/投稿",
+          "materialEvidence": [
+            {
+              "materialId": "m6",
+              "paragraphId": "m6-p1",
+              "quote": "微视频《棋局人生 勿忘初心》近日在Y市火了",
+              "occurrence": null
+            }
+          ],
+          "referenceIds": [
+            "q3-r1"
+          ],
+          "note": "据参考答案；格式项按公文规范核对"
+        },
+        {
+          "pointId": "q3-p2",
+          "label": "目的：以现代方式讲好廉政故事",
+          "materialEvidence": [
+            {
+              "materialId": "m6",
+              "paragraphId": "m6-p3",
+              "quote": "“廉文化在我国传统文化中源远流长",
+              "occurrence": null
+            }
+          ],
+          "referenceIds": [
+            "q3-r1"
+          ],
+          "note": "据参考答案第 2 个要点层次（人工拆条）"
+        },
+        {
+          "pointId": "q3-p3",
+          "label": "对象与载体：面向市民征集微视频",
+          "materialEvidence": [
+            {
+              "materialId": "m6",
+              "paragraphId": "m6-p4",
+              "quote": "微视频是近年来火爆的视频短片的统称",
+              "occurrence": null
+            }
+          ],
+          "referenceIds": [
+            "q3-r1"
+          ],
+          "note": "据参考答案第 3 个要点层次（人工拆条）"
+        },
+        {
+          "pointId": "q3-p4",
+          "label": "作品要求：30 秒—10 分钟，内容发人深省",
+          "materialEvidence": [
+            {
+              "materialId": "m6",
+              "paragraphId": "m6-p4",
+              "quote": "短则30秒",
+              "occurrence": null
+            }
+          ],
+          "referenceIds": [
+            "q3-r1"
+          ],
+          "note": "据参考答案第 4 个要点层次（人工拆条）"
+        },
+        {
+          "pointId": "q3-p5",
+          "label": "传播：依托廉政教育基地与公众号展播",
+          "materialEvidence": [
+            {
+              "materialId": "m6",
+              "paragraphId": "m6-p1",
+              "quote": "经“廉洁人家”公众号展播后累计播放超过50000+。",
+              "occurrence": null
+            }
+          ],
+          "referenceIds": [
+            "q3-r1"
+          ],
+          "note": "据参考答案第 5 个要点层次（人工拆条）"
+        }
+      ],
+      "essayCriteria": []
+    }
+  },
+  "answerNote": "参考答案说明：（1）格式方面，本参考答案写到了“标题”“正文”两个部分。（2）正文部分，一方面，内容上，围绕“Y市‘清风廉韵’微视频大赛”这一主题，本参考答案的开头先写到了“‘廉文化’的价值、微视频大赛的背景”；主体部分写到了“主办单位”“征集时间”“征集对象”“作品要求”“参考作品”“投稿方式”六个方面的内容。另一方面，形式上，本参考答案做到了分段、分条撰写，整体上条理较为清晰。\n\n两版差异：小马哥版是“七要素清单”，标题规范、信息密度高，最不容易漏项；白鹭版用设问做小标题，把“要求”翻译成“读者关心的问题”，吸引力强。风险：清单式略生硬，设问式须确保时间、邮箱、对象等硬信息不丢。",
+  "source": {
+    "volume": "03_公文写作题",
+    "sourceQuestionLabel": "第三题",
+    "answerOrigin": "fenbi",
+    "answerOriginNote": null
+  },
+  "rightsNote": "粉笔题库（已登录账号导出）参考答案与解析；仅个人本地学习，不公开、不分发。"
+}

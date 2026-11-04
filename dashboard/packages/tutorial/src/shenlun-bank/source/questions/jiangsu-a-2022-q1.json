@@ -1,0 +1,177 @@
+{
+  "schemaVersion": 1,
+  "paperId": "jiangsu-a-2022",
+  "year": 2022,
+  "questionKey": "jiangsu-a-2022/q1",
+  "question": {
+    "questionId": "q1",
+    "ordinal": 1,
+    "questionType": "归纳概括",
+    "sourceQuestionType": "归纳概括",
+    "title": "归纳概括：新职业的积极作用",
+    "prompt": "“给定资料1～3中”列举了新时代出现的一些新职业，这些新职业对社会发展起到了一定的积极作用，请用一段话对此进行概括。（20分）",
+    "requirements": [
+      "紧扣给定资料，准确全面，条理清晰，语言流畅。篇幅不超过250字。"
+    ],
+    "wordLimit": {
+      "min": null,
+      "max": 250,
+      "label": "不超过250字"
+    },
+    "maxScore": 20,
+    "materialIds": [
+      "m1",
+      "m2",
+      "m3"
+    ],
+    "references": [
+      {
+        "referenceId": "q1-r1",
+        "organization": "粉笔题库",
+        "answerText": "新职业引领的新业态是社会发展的新气象、新希望：外卖员便利群众生活，提供基础物资保障，促进城市发展和社会稳定；网络监督师监督他人自律，使其高效利用时间，提升其效率和信心，满足个性化需求；网上导购师为客户提供购物建议，减少支出，引导其自我约束和理性消费，并提供平等自由的工作模式；社群管理师帮助企业维持用户活跃度，增强粘性，满足特定群体就业需求；制冰师满足冬奥会等赛事需求，助推国家规划落实，保证场地设施供给，推动群众冰雪运动；助老员提供贴心舒适的养老服务，应对老龄社会，弘扬敬老爱老助老的传统美德。",
+        "sourceName": "粉笔题库（已登录账号导出）",
+        "sourceUrl": null,
+        "sourceKind": "institution",
+        "independence": "same-source",
+        "referenceGroup": "fenbi",
+        "reviewed": true,
+        "notes": "粉笔题库参考答案；参考答案说明见题库 answerNote。"
+      },
+      {
+        "referenceId": "q1-r2",
+        "organization": "粉笔·小马哥",
+        "answerText": "外卖骑手便利群众生活，提供基础物资保障，促进城市发展和社会稳定；网络监督师在线监督学习作息，帮助客户高效利用时间，提升复习效率和信心；网上导购师提供合理购物建议，帮助客户减少支出、理性消费，并提供平等自由的就业模式；社群管理师帮助企业维持社群活跃度、增强用户粘性，为偏内向年轻人提供稳定收入；制冰师满足冬奥等赛事制冰需求，助推冰雪运动规划落实，保障场地设施供给；助老员提供贴心养老服务，应对老龄社会，弘扬敬老爱老助老美德。",
+        "sourceName": "小马哥方法论",
+        "sourceUrl": null,
+        "sourceKind": "teacher",
+        "independence": "same-source",
+        "referenceGroup": "fenbi",
+        "reviewed": true,
+        "notes": "答案来源：小马哥方法论｜结构固定、要素融合——一条一职业，“概括词＋做法→作用”；211 字口径（去空白）"
+      },
+      {
+        "referenceId": "q1-r3",
+        "organization": "粉笔·白鹭",
+        "answerText": "新职业对社会发展的积极作用体现在三个面向：一是便利生活、兜底民生。外卖骑手送餐保供，维护城市运行与社会稳定；助老员提供居家养老服务，应对老龄社会、弘扬传统美德。二是引导自律、促进理性。网络监督师监督学习作息，提升效率与信心；网上导购师提供购物建议，引导理性消费。三是支撑产业、服务大局。社群管理师维持社群活跃、增强用户粘性，拓宽灵活就业渠道；制冰师服务冬奥赛事、保障场地供给，推动群众冰雪运动。",
+        "sourceName": "白鹭方法论",
+        "sourceUrl": null,
+        "sourceKind": "teacher",
+        "independence": "same-source",
+        "referenceGroup": "fenbi",
+        "reviewed": true,
+        "notes": "答案来源：白鹭方法论｜结构随题干、要素分栏——题干问“对社会发展的作用”，故按作用面向归栏；197 字口径（去空白）"
+      }
+    ],
+    "rubric": {
+      "rubricVersion": "2026-11-05.1",
+      "reviewMode": "coverage",
+      "points": [
+        {
+          "pointId": "q1-p1",
+          "label": "外卖员：便利生活、保障物资、促进稳定",
+          "materialEvidence": [
+            {
+              "materialId": "m1",
+              "paragraphId": "m1-p5",
+              "quote": "还能在基础物资保障、城市发展",
+              "occurrence": null
+            }
+          ],
+          "referenceIds": [
+            "q1-r1"
+          ],
+          "note": "据参考答案第 1 个要点层次（人工拆条）"
+        },
+        {
+          "pointId": "q1-p2",
+          "label": "网络监督师：监督自律、提升效率",
+          "materialEvidence": [
+            {
+              "materialId": "m2",
+              "paragraphId": "m2-p1",
+              "quote": "两周前她收到了来自父母的“特殊礼物”——网络监督师在线服务。",
+              "occurrence": null
+            }
+          ],
+          "referenceIds": [
+            "q1-r1"
+          ],
+          "note": "据参考答案第 2 个要点层次（人工拆条）"
+        },
+        {
+          "pointId": "q1-p3",
+          "label": "网上导购师：提供建议、引导理性消费",
+          "materialEvidence": [
+            {
+              "materialId": "m2",
+              "paragraphId": "m2-p3",
+              "quote": "“网上导购师”这种时髦职业就诞生了。",
+              "occurrence": null
+            }
+          ],
+          "referenceIds": [
+            "q1-r1"
+          ],
+          "note": "据参考答案第 3 个要点层次（人工拆条）"
+        },
+        {
+          "pointId": "q1-p4",
+          "label": "社群管理师：维持活跃、增强粘性",
+          "materialEvidence": [
+            {
+              "materialId": "m2",
+              "paragraphId": "m2-p5",
+              "quote": "这样的社群管理师已经有近百人。",
+              "occurrence": null
+            }
+          ],
+          "referenceIds": [
+            "q1-r1"
+          ],
+          "note": "据参考答案第 4 个要点层次（人工拆条）"
+        },
+        {
+          "pointId": "q1-p5",
+          "label": "制冰师：服务赛事、推动冰雪运动",
+          "materialEvidence": [
+            {
+              "materialId": "m3",
+              "paragraphId": "m3-p1",
+              "quote": "随着北京冬奥会渐近的脚步",
+              "occurrence": null
+            }
+          ],
+          "referenceIds": [
+            "q1-r1"
+          ],
+          "note": "据参考答案第 5 个要点层次（人工拆条）"
+        },
+        {
+          "pointId": "q1-p6",
+          "label": "助老员：养老服务、应对老龄社会",
+          "materialEvidence": [
+            {
+              "materialId": "m3",
+              "paragraphId": "m3-p5",
+              "quote": "随着老龄社会的到来",
+              "occurrence": null
+            }
+          ],
+          "referenceIds": [
+            "q1-r1"
+          ],
+          "note": "据参考答案第 6 个要点层次（人工拆条）"
+        }
+      ],
+      "essayCriteria": []
+    }
+  },
+  "answerNote": "参考答案说明：本参考答案按照“总结性引导语+新职业对社会发展起到的积极作用”，具体从“外卖员”“网络监督师”“网上导购师”“社群管理师”“制冰师”“助老员”等六个新职业对社会的积极作用展开，各条答案要点之间在内容上相互并列，没有交叉，并以一段话的形式进行呈现。\n\n两版差异：小马哥版按六个职业平铺，职业名即概括词，最不容易漏点；白鹭版按“民生—个人—产业”三个作用面向归栏，结构感强、层次清楚，但需要自己归并，归并维度材料未直接给出（属归纳动作），考场上有归类争议风险。求稳选小马哥版。",
+  "source": {
+    "volume": "01_归纳概括题",
+    "sourceQuestionLabel": "第一题",
+    "answerOrigin": "fenbi",
+    "answerOriginNote": null
+  },
+  "rightsNote": "粉笔题库（已登录账号导出）参考答案与解析；仅个人本地学习，不公开、不分发。"
+}

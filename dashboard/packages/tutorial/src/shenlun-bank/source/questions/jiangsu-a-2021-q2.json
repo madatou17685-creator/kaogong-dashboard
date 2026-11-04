@@ -1,0 +1,160 @@
+{
+  "schemaVersion": 1,
+  "paperId": "jiangsu-a-2021",
+  "year": 2021,
+  "questionKey": "jiangsu-a-2021/q2",
+  "question": {
+    "questionId": "q2",
+    "ordinal": 2,
+    "questionType": "综合分析",
+    "sourceQuestionType": "综合分析",
+    "title": "综合分析：两种“绣花功夫”比较",
+    "prompt": "“给定资料3”与“给定资料4”中提到了一些地方在应对社会发展变化新情况时所采用的两种“绣花功夫”，请对其进行比较分析。（15分）",
+    "requirements": [
+      "观点正确，分析透彻，篇幅250字左右。"
+    ],
+    "wordLimit": {
+      "min": null,
+      "max": null,
+      "label": "250字左右"
+    },
+    "maxScore": 15,
+    "materialIds": [
+      "m3",
+      "m4"
+    ],
+    "references": [
+      {
+        "referenceId": "q2-r1",
+        "organization": "粉笔题库",
+        "answerText": "第一种是指精细全面、为民服务的工作方式；第二种是指注重数字化政绩、不作为的工作方式。\n不同之处：1.出发点不同：前者解决基层工作细碎难的问题，满足群众需求；后者是为了应付检查，营造高政绩。\n2.方式不同：前者创新工作方式，充分利用信息化技术，明确责任制度、针对性治理；后者盲目设置目标，形式主义，弄虚作假，糊弄上级。\n3.效果不同：前者节约成本，提高效率，方便群众，提升民众幸福感；后者增加企业负担，耗费干部精力，浪费财政资金，让群众失望。\n前者治理方式值得点赞、学习，后者应该避免。因此，我们要创新工作方式，为民办实事。",
+        "sourceName": "粉笔题库（已登录账号导出）",
+        "sourceUrl": null,
+        "sourceKind": "institution",
+        "independence": "same-source",
+        "referenceGroup": "fenbi",
+        "reviewed": true,
+        "notes": "粉笔题库参考答案；参考答案说明见题库 answerNote。"
+      },
+      {
+        "referenceId": "q2-r2",
+        "organization": "粉笔·小马哥",
+        "answerText": "两种“绣花功夫”性质相反。第一种是精细为民的真功夫：新江区以二维码替代传统公示牌，节约经费、提高效率、方便群众监督；N市推行“点位长”责任制，精准治理污染，PM2.5五年下降近一半，提升群众蓝天幸福。第二种是应付检查的假功夫：为让问卷“合格”教村民改口，为显政绩让企业重复签约，为迎检把企业变成“专业户”，耗费干部精力、浪费财政资金、困扰企业群众。二者出发点、方式、效果均不同：前者为民务实，后者为己务虚。因此，应褒扬前者、纠治后者，让“绣花功夫”回归为民本位。",
+        "sourceName": "小马哥方法论",
+        "sourceUrl": null,
+        "sourceKind": "teacher",
+        "independence": "same-source",
+        "referenceGroup": "fenbi",
+        "reviewed": true,
+        "notes": "答案来源：小马哥方法论｜分别解释两种做法—比较不同—结论；231 字口径（去空白）"
+      },
+      {
+        "referenceId": "q2-r3",
+        "organization": "粉笔·白鹭",
+        "answerText": "两种“绣花功夫”形似而神异，可从三个维度比较：出发点——前者为民，解决基层工作细碎难、满足群众需求；后者为己，应付检查、营造政绩。方式——前者求精，用信息化手段（二维码公示牌）、责任制（点位长）和针对性治理；后者务虚，盲目设目标、弄虚作假、重复签约。成效——前者增效，节约经费、提高效率、方便群众、提升幸福感；后者添乱，增加企业负担、耗费干部精力、浪费财政资金、让群众失望。可见，前者是治理能力现代化的真功夫，后者是形式主义的假功夫，应褒前者、戒后者。",
+        "sourceName": "白鹭方法论",
+        "sourceUrl": null,
+        "sourceKind": "teacher",
+        "independence": "same-source",
+        "referenceGroup": "fenbi",
+        "reviewed": true,
+        "notes": "答案来源：白鹭方法论｜比较分析按维度分栏——出发点／方式／成效三栏显性对比；226 字口径（去空白）"
+      }
+    ],
+    "rubric": {
+      "rubricVersion": "2026-11-05.1",
+      "reviewMode": "coverage",
+      "points": [
+        {
+          "pointId": "q2-p1",
+          "label": "第一种：精细全面、为民服务的绣花功夫",
+          "materialEvidence": [
+            {
+              "materialId": "m3",
+              "paragraphId": "m3-p1",
+              "quote": "用的多是“绣花功夫”。",
+              "occurrence": null
+            }
+          ],
+          "referenceIds": [
+            "q2-r1"
+          ],
+          "note": "据参考答案第 1 个要点层次（人工拆条）"
+        },
+        {
+          "pointId": "q2-p2",
+          "label": "第二种：重形式、轻实效的绣花功夫",
+          "materialEvidence": [
+            {
+              "materialId": "m4",
+              "paragraphId": "m4-p1",
+              "quote": "中部地区某乡镇迎来一次上级问卷调查",
+              "occurrence": null
+            }
+          ],
+          "referenceIds": [
+            "q2-r1"
+          ],
+          "note": "据参考答案第 2 个要点层次（人工拆条）"
+        },
+        {
+          "pointId": "q2-p3",
+          "label": "出发点不同：满足群众需求 vs 应付检查",
+          "materialEvidence": [
+            {
+              "materialId": "m4",
+              "paragraphId": "m4-p1",
+              "quote": "但为了检查能过关",
+              "occurrence": null
+            }
+          ],
+          "referenceIds": [
+            "q2-r1"
+          ],
+          "note": "据参考答案第 3 个要点层次（人工拆条）"
+        },
+        {
+          "pointId": "q2-p4",
+          "label": "方式不同：创新治理 vs 形式主义",
+          "materialEvidence": [
+            {
+              "materialId": "m4",
+              "paragraphId": "m4-p2",
+              "quote": "虚活不少",
+              "occurrence": null
+            }
+          ],
+          "referenceIds": [
+            "q2-r1"
+          ],
+          "note": "据参考答案第 4 个要点层次（人工拆条）"
+        },
+        {
+          "pointId": "q2-p5",
+          "label": "效果不同：便民增效 vs 增加负担",
+          "materialEvidence": [
+            {
+              "materialId": "m4",
+              "paragraphId": "m4-p2",
+              "quote": "做一些自以为领导满意却让群众失望的蠢事。",
+              "occurrence": null
+            }
+          ],
+          "referenceIds": [
+            "q2-r1"
+          ],
+          "note": "据参考答案第 5 个要点层次（人工拆条）"
+        }
+      ],
+      "essayCriteria": []
+    }
+  },
+  "answerNote": "参考答案说明：本参考答案首先分别解释了两种“绣花功夫”的内涵，接着从出发点、方式、效果三个角度入手，对比了不同点；最后总结性地给出了结论。\n参考答案二\n第一种“绣花功夫”是指精细全面、为民服务的工作方式。为解决基层工作细碎难的问题，满足群众需求，创新工作方式，充分利用信息化技术，明确责任制度、进行针对性治理，不仅节约了成本，提高了效率，还方便了群众，提升了民众幸福感。\n第二种“绣花功夫”是指注重数字化政绩、不作为的工作方式。为了应付检查，营造高政绩，盲目设置目标，形式主义，弄虚作假，糊弄上级。导致企业负担增加，耗费干部精力，还浪费财政资金，让群众失望。\n因此，我们要点赞、学习前者治理方式，避免后者行为，创新工作方式，为民办实事。\n\n两版差异：小马哥版先分别陈述两种做法再作比较，读者先看懂“是什么”再看“差在哪”；白鹭版直接上比较维度，三栏一一对照，比较的“动作”更明显。比较分析题若题干明写“比较”，白鹭版的对照式更契合；若材料细节多、怕漏点，小马哥版的分别陈述更保险。",
+  "source": {
+    "volume": "02_综合分析题",
+    "sourceQuestionLabel": "第二题",
+    "answerOrigin": "fenbi",
+    "answerOriginNote": null
+  },
+  "rightsNote": "粉笔题库（已登录账号导出）参考答案与解析；仅个人本地学习，不公开、不分发。"
+}

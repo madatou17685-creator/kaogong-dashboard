@@ -1,0 +1,161 @@
+{
+  "schemaVersion": 1,
+  "paperId": "jiangsu-a-2026",
+  "year": 2026,
+  "questionKey": "jiangsu-a-2026/q1",
+  "question": {
+    "questionId": "q1",
+    "ordinal": 1,
+    "questionType": "归纳概括",
+    "sourceQuestionType": "归纳概括",
+    "title": "归纳概括：中国品牌“讲好故事”的创新方式与成效",
+    "prompt": "“材料1-3”列举了一些中国品牌走向世界的成功案例，请用一段话归纳概括其中蕴含的“讲好中国品牌故事”的创新方式与相应成效。（20分）",
+    "requirements": [
+      "紧扣给定材料，全面准确，不超过300字。"
+    ],
+    "wordLimit": {
+      "min": null,
+      "max": 300,
+      "label": "不超过300字"
+    },
+    "maxScore": 20,
+    "materialIds": [
+      "m1",
+      "m2",
+      "m3"
+    ],
+    "references": [
+      {
+        "referenceId": "q1-r1",
+        "organization": "网络公开解析",
+        "answerText": "中国品牌讲好故事，走向世界。一是D品牌携手国家级高光时刻，展示实力与追求。引入国际顶尖设计力量，将品牌与科技、历史文化与时尚融合，锁定年轻消费者；打造全球时尚符号，以中国品牌设计语言向世界传递文化自信。\n二是H品牌坚持全球自主创牌，深入全球国家和地区，服务用户家庭；建立全球研发体系，实施全球技术+本地需求创新策略，满足功能需求，承载文化价值；导入人单合一管理模式激发员工创新活力；输出品牌价值，提高海外市场收入。\n三是G品牌以优质服务和责任担当收获全球市场认可，实现可持续发展；采取系列公益实践与普惠举措，展现大国担当，树立中国品牌国际化发展标杆；推出全心+服务品牌，确保跨区域一致快速响应和服务质量。",
+        "sourceName": "唐棣讲申论（2026-11 公开解析）",
+        "sourceUrl": null,
+        "sourceKind": "teacher",
+        "independence": "same-source",
+        "referenceGroup": "public-analysis",
+        "reviewed": true,
+        "notes": "网络公开解析，非粉笔官方；完整说明见题库 answerNote。"
+      },
+      {
+        "referenceId": "q1-r2",
+        "organization": "粉笔·小马哥",
+        "answerText": "D品牌以多元叙事打响国际知名度：依托登顶珠峰实测素材，在国际展会讲述极限故事，塑造专业可靠形象；联动哈尔滨冰雪节推联名产品、发起短视频互动，锁定新生代群体；将传统美学融入设计、携手国际设计师亮相时装周，传递东方美学。H品牌以“三步走”战略扎根全球市场：布局全球研发中心，以“全球研发＋市场需求”适配区域需求；独创“人单合一”模式激活创造力，制作微纪录片传播管理理念；参与国际标准制定、投身公益、赞助赛事，实现从产品出海到责任赋能的升级。G品牌以优质服务讲述有温度的故事：深入偏远乡村建基站、育人才，赢得信赖口碑；参与“数字普惠”倡议，捐赠设备、设专项基金，缩小数字鸿沟，树立国际化标杆。",
+        "sourceName": "小马哥方法论",
+        "sourceUrl": null,
+        "sourceKind": "teacher",
+        "independence": "same-source",
+        "referenceGroup": "fenbi",
+        "reviewed": true,
+        "notes": "答案来源：小马哥方法论｜结构固定、要素融合——一条一品牌，“概括词＋做法→成效”；293 字口径（去空白）"
+      },
+      {
+        "referenceId": "q1-r3",
+        "organization": "粉笔·白鹭",
+        "answerText": "中国品牌讲好故事、走向世界，方式与成效一一对应：D品牌——方式：以登顶珠峰实测素材开展极限叙事，联动冰雪文旅推出联名产品并借短视频互动，将传统美学融入设计、亮相国际时装周；成效：塑造专业可靠形象、锁定新生代群体、传递东方美学。H品牌——方式：布局全球研发中心适配区域需求，独创“人单合一”模式并制作微纪录片，参与国际标准制定、公益援助与赛事赞助；成效：精准贴合市场、展现管理理念、实现品牌升级。G品牌——方式：深入偏远乡村建基站、育人才，参与“数字普惠”倡议、设专项基金；成效：赢得信赖口碑、缩小数字鸿沟、树立国际化标杆。",
+        "sourceName": "白鹭方法论",
+        "sourceUrl": null,
+        "sourceKind": "teacher",
+        "independence": "same-source",
+        "referenceGroup": "fenbi",
+        "reviewed": true,
+        "notes": "答案来源：白鹭方法论｜结构随题干、要素分栏——题干两要素（方式／成效）逐品牌配对；261 字口径（去空白）"
+      }
+    ],
+    "rubric": {
+      "rubricVersion": "2026-11-05.1",
+      "reviewMode": "coverage",
+      "points": [
+        {
+          "pointId": "q1-p1",
+          "label": "总括：以多元叙事讲好中国品牌故事",
+          "materialEvidence": [
+            {
+              "materialId": "m1",
+              "paragraphId": "m1-p1",
+              "quote": "以多元叙事方式讲好品牌故事",
+              "occurrence": null
+            }
+          ],
+          "referenceIds": [
+            "q1-r1"
+          ],
+          "note": "据参考答案第 1 个要点层次（人工拆条）"
+        },
+        {
+          "pointId": "q1-p2",
+          "label": "D品牌：登顶珠峰实测＋国际展会讲极限故事",
+          "materialEvidence": [
+            {
+              "materialId": "m1",
+              "paragraphId": "m1-p1",
+              "quote": "多次伴随中国登山队登顶珠穆朗玛峰",
+              "occurrence": null
+            }
+          ],
+          "referenceIds": [
+            "q1-r1"
+          ],
+          "note": "据参考答案第 2 个要点层次（人工拆条）"
+        },
+        {
+          "pointId": "q1-p3",
+          "label": "D品牌：冰雪文旅＋国风设计锁定年轻群体",
+          "materialEvidence": [
+            {
+              "materialId": "m1",
+              "paragraphId": "m1-p2",
+              "quote": "以“尔滨好暖”为核心主题",
+              "occurrence": null
+            }
+          ],
+          "referenceIds": [
+            "q1-r1"
+          ],
+          "note": "据参考答案第 3 个要点层次（人工拆条）"
+        },
+        {
+          "pointId": "q1-p4",
+          "label": "H品牌：全球研发＋人单合一＋责任赋能",
+          "materialEvidence": [
+            {
+              "materialId": "m2",
+              "paragraphId": "m2-p2",
+              "quote": "H品牌独创“人单合一”管理模式",
+              "occurrence": null
+            }
+          ],
+          "referenceIds": [
+            "q1-r1"
+          ],
+          "note": "据参考答案第 4 个要点层次（人工拆条）"
+        },
+        {
+          "pointId": "q1-p5",
+          "label": "G品牌：优质服务与数字普惠树立标杆",
+          "materialEvidence": [
+            {
+              "materialId": "m3",
+              "paragraphId": "m3-p2",
+              "quote": "主动参与联合国“数字普惠”倡议。",
+              "occurrence": null
+            }
+          ],
+          "referenceIds": [
+            "q1-r1"
+          ],
+          "note": "据参考答案第 5 个要点层次（人工拆条）"
+        }
+      ],
+      "essayCriteria": []
+    }
+  },
+  "answerNote": "说明：题干、作答要求与给定资料据原卷PDF录入；参考答案来自网络公开解析（唐棣讲申论，2026-11），非粉笔官方答案，仅供对照参考。\n\n两版差异：小马哥版按品牌成条、举措与成效融为一体，读者看到的是“这个品牌做了什么、结果如何”；白鹭版把“方式／成效”两栏显性对齐，读者看到的是“题目问的两要素是否一一落实”。漏点风险：小马哥版易在成效表述上偷懒；白鹭版易因分栏字数翻倍而超限。本题两版在“按材料原有三个品牌骨架排列”上一致，差异只在栏内组织方式。",
+  "source": {
+    "volume": "01_归纳概括题",
+    "sourceQuestionLabel": "第一题",
+    "answerOrigin": "public-analysis",
+    "answerOriginNote": "参考答案来自网络公开解析（唐棣讲申论，2026-11），非粉笔官方答案。"
+  },
+  "rightsNote": "题干、作答要求与给定资料据原卷 PDF 录入；参考答案来自网络公开解析（唐棣讲申论，2026-11），非粉笔官方；仅个人本地学习，不公开、不分发。"
+}

@@ -1,0 +1,176 @@
+{
+  "schemaVersion": 1,
+  "paperId": "jiangsu-a-2025",
+  "year": 2025,
+  "questionKey": "jiangsu-a-2025/q2",
+  "question": {
+    "questionId": "q2",
+    "ordinal": 2,
+    "questionType": "综合分析",
+    "sourceQuestionType": "综合分析",
+    "title": "综合分析：如何让“流量经济”健康发展",
+    "prompt": "“给定资料5”中列举的“出圈”“爆火”现象都不乏创意，但效果不一，请结合给定资料，就如何让“流量经济”健康发展，谈谈你的理解和认识。（20分）",
+    "requirements": [
+      "观点正确，分析透彻，见解深刻。",
+      "篇幅300字左右。"
+    ],
+    "wordLimit": {
+      "min": null,
+      "max": null,
+      "label": "300字左右"
+    },
+    "maxScore": 20,
+    "materialIds": [
+      "m5"
+    ],
+    "references": [
+      {
+        "referenceId": "q2-r1",
+        "organization": "粉笔题库",
+        "answerText": "各地“流量经济”发展的案例，有经验有教训，须理性分析：\n1.B城的案例值得肯定学习。要做好充分准备，在充分挖掘城市独特资源的基础上，在创意上下足功夫，持续优化、增添旅游项目，满足游客的个性化需求；同时及时整改问题，号召市民配合，实现持续爆火。\n2.Z城的案例既有经验也有教训。要打造创意爆品，同时政府要有高效细致的执行力和浓厚的人文关怀。但因为消费形式同质化，流量渐失，因此要不断丰富消费形式，持续调动消费者好奇心，让消费热情可持续。\n3.H城的案例值得反思。虽然对待纷至沓来的网友，政府部门迅速反应，加强服务和保障，但因未做好规划，影响到群众生活，因此要合理规划个人IP的直播时间、地点，兼顾好群众生活，让城市话题更持久。\n因此，城市“流量经济”发展需全面考量，要抓住机遇，扬长补短，做好规划。",
+        "sourceName": "2025年江苏省公考《申论》题（A、乡镇选调卷）_参考答案及解析.pdf",
+        "sourceUrl": null,
+        "sourceKind": "institution",
+        "independence": "same-source",
+        "referenceGroup": "fenbi",
+        "reviewed": true,
+        "notes": "粉笔题库参考答案；按 B/Z/H 三城逐条分析。"
+      },
+      {
+        "referenceId": "q2-r2",
+        "organization": "粉笔·小马哥",
+        "answerText": "流量经济是借网络热点汇聚人气、带动旅游消费的经济形态。创意能引爆一时热度，但流量能否转化为长久效益，取决于产业承接、治理支撑和服务温度。一、立足特色引流量。B城依托冰雪资源持续上新，把交响乐搬进商场、升起人造月亮、请来驯鹿，以差异化供给满足个性化需求。二、培育业态接流量。Z城烧烤门槛低、形式单一，火爆后同质化严重、网红店迅速冷清，须培育多元业态、延伸产业链。三、提升治理稳流量。H城因扰民和考点环境仅热12天，须统筹游客与居民，完善承载配套和应急管理。四、真诚服务留流量。诚恳退票、连夜整改，发布《致全市人民的一封信》，号召市民让路让景让利，以人文关怀赢得口碑。",
+        "sourceName": "2025年江苏省考申论A卷_参考答案.docx",
+        "sourceUrl": null,
+        "sourceKind": "teacher",
+        "independence": "same-source",
+        "referenceGroup": "fenbi",
+        "reviewed": true,
+        "notes": "用户提供的两版对照稿；小马哥版，四条并列对策。"
+      },
+      {
+        "referenceId": "q2-r3",
+        "organization": "粉笔·白鹭",
+        "answerText": "流量经济是借网络热点汇聚人气、带动消费的经济形态。创意决定流量能否“引得来”：B城以人造月亮、飞马踏冰等持续创意满足个性化需求，Z城以“小串小饼小葱”的仪式感迅速走红，可见创意须立足本地独特资源与真实供给。产业决定流量能否“接得住”：Z城烧烤技术门槛低、消费形式单一，火爆后同质化严重、店铺迅速冷清，唯有培育多元业态、延伸产业链，流量才有落点。治理决定流量能否“留得下”：H城因扰民和考点环境仅热12天，须统筹游客与居民、完善配套承载；B城诚恳退票、连夜整改、号召市民让路让景让利，以真诚服务把“头回客”变“回头客”。创意、产业、治理协同发力，流量方能变“留量”。",
+        "sourceName": "2025年江苏省考申论A卷_参考答案.docx",
+        "sourceUrl": null,
+        "sourceKind": "teacher",
+        "independence": "same-source",
+        "referenceGroup": "fenbi",
+        "reviewed": true,
+        "notes": "用户提供的两版对照稿；白鹭版，引得来—接得住—留得下三层递进。"
+      }
+    ],
+    "rubric": {
+      "rubricVersion": "2025-11-01.1",
+      "reviewMode": "coverage",
+      "points": [
+        {
+          "pointId": "q2-p1",
+          "label": "总论：流量有冷热，须理性分析、全面考量",
+          "materialEvidence": [
+            {
+              "materialId": "m5",
+              "paragraphId": "m5-p16",
+              "quote": "H城想借力此次流量，一举带火当地旅游似乎并不容易",
+              "occurrence": null
+            },
+            {
+              "materialId": "m5",
+              "paragraphId": "m5-p10",
+              "quote": "流量狂欢后，留下的是同质化的小吃一条街",
+              "occurrence": null
+            }
+          ],
+          "referenceIds": [
+            "q2-r1",
+            "q2-r2",
+            "q2-r3"
+          ],
+          "note": "三版答案均有总起判断；材料以 Z/H 城的冷清与困境支撑。"
+        },
+        {
+          "pointId": "q2-p2",
+          "label": "B 城经验：立足独特资源，持续创意与整改",
+          "materialEvidence": [
+            {
+              "materialId": "m5",
+              "paragraphId": "m5-p5",
+              "quote": "冰雪世界是我们的独特资源和魅力源泉！哪里不满意我们就调整哪里，需要什么我们就上什么",
+              "occurrence": null
+            },
+            {
+              "materialId": "m5",
+              "paragraphId": "m5-p4",
+              "quote": "为满足广大游客个性化需求，B城在创意上可谓下足了功夫",
+              "occurrence": null
+            }
+          ],
+          "referenceIds": [
+            "q2-r1",
+            "q2-r2",
+            "q2-r3"
+          ],
+          "note": "三版答案均把 B 城作为正面经验。"
+        },
+        {
+          "pointId": "q2-p3",
+          "label": "Z 城教训：创意爆品后须丰富消费形式",
+          "materialEvidence": [
+            {
+              "materialId": "m5",
+              "paragraphId": "m5-p11",
+              "quote": "烧烤作为一种美食体验，没有什么技术门槛，虽然在初期能够吸引大量游客，但毕竟消费形式相对单一",
+              "occurrence": null
+            },
+            {
+              "materialId": "m5",
+              "paragraphId": "m5-p10",
+              "quote": "放弃本行改做炒锅饼和紫米糕等网红产品",
+              "occurrence": null
+            }
+          ],
+          "referenceIds": [
+            "q2-r1",
+            "q2-r2",
+            "q2-r3"
+          ],
+          "note": "三版答案均指出 Z 城同质化、消费形式单一的问题。"
+        },
+        {
+          "pointId": "q2-p4",
+          "label": "H 城反思：快速反应之外须兼顾居民生活",
+          "materialEvidence": [
+            {
+              "materialId": "m5",
+              "paragraphId": "m5-p15",
+              "quote": "H南站附近有多所学校，还有多个居民小区。“H城树哥”爆火后，全国各地的主播们蜂拥而至，给当地居民的生活带来了不小的困扰",
+              "occurrence": null
+            },
+            {
+              "materialId": "m5",
+              "paragraphId": "m5-p14",
+              "quote": "H城火速反应，直接把沥青车开到了南站，连夜修缮路面",
+              "occurrence": null
+            }
+          ],
+          "referenceIds": [
+            "q2-r1",
+            "q2-r2",
+            "q2-r3"
+          ],
+          "note": "三版答案均写到 H 城的快速服务与扰民/规划问题。"
+        }
+      ],
+      "essayCriteria": []
+    }
+  },
+  "answerNote": "参考答案说明：（1）思路方面，本参考答案按照观点现象分析题“解释抽象的观点、现象+表态+分析论证+总结”的一般答题思路展开。（2）内容方面，本参考答案先对“流量经济”这一话题进行了表态；接着“分析论证”部分，分析了各地“流量经济”发展的优点、经验及存在的问题、不足等；最后在“总结”部分提出了对策。（3）词句表达方面，本参考答案加上了“因此”等连接词来承接上下文。",
+  "source": {
+    "volume": "02_综合分析题",
+    "sourceQuestionLabel": "第二题",
+    "answerOrigin": "fenbi",
+    "answerOriginNote": null
+  },
+  "rightsNote": "粉笔题库（已登录账号导出）参考答案与解析；仅个人本地学习，不公开、不分发。"
+}

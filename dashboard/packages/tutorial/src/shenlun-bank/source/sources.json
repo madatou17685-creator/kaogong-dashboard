@@ -1,0 +1,43 @@
+{
+  "schemaVersion": 1,
+  "sourceDirectory": "/Users/faust/Documents/zcode-all/1/江苏A申论真题分类/",
+  "exportedAt": "2026-11-04",
+  "volumes": [
+    {
+      "volume": "00_目录与说明",
+      "title": "目录与说明",
+      "file": "00_目录与说明.docx",
+      "questionCount": 0,
+      "notes": "总说明 + 分册题目一览 + 使用建议"
+    },
+    {
+      "volume": "01_归纳概括题",
+      "title": "归纳概括题专项",
+      "file": "01_归纳概括题.docx",
+      "questionCount": 5,
+      "notes": "2026–2022；扉页「共 4 题」是笔误，实际 5 题"
+    },
+    {
+      "volume": "02_综合分析题",
+      "title": "综合分析题专项",
+      "file": "02_综合分析题.docx",
+      "questionCount": 8,
+      "notes": "2026–2019"
+    },
+    {
+      "volume": "03_公文写作题",
+      "title": "公文写作题专项",
+      "file": "03_公文写作题.docx",
+      "questionCount": 9,
+      "notes": "2026–2020、2018、2017；2017 的公文是第一题"
+    },
+    {
+      "volume": "04_作文题",
+      "title": "作文题专项",
+      "file": "04_作文题.docx",
+      "questionCount": 6,
+      "notes": "2026–2021；2026 起无粉笔官方答案"
+    }
+  ],
+  "rightsNote": "四册 docx 为本地整理的江苏省考 A 类申论真题分类；粉笔题库参考答案已登录账号导出；2026 年四题参考答案来自网络公开解析（唐棣讲申论，2026-11），非粉笔官方；仅个人本地学习，不公开、不分发。"
+}

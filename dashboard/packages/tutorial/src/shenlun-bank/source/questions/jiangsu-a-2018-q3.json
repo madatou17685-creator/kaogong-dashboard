@@ -1,0 +1,178 @@
+{
+  "schemaVersion": 1,
+  "paperId": "jiangsu-a-2018",
+  "year": 2018,
+  "questionKey": "jiangsu-a-2018/q3",
+  "question": {
+    "questionId": "q3",
+    "ordinal": 3,
+    "questionType": "公文写作",
+    "sourceQuestionType": "公文写作",
+    "title": "公文写作：致W市第一人民医院的感谢信",
+    "prompt": "请以“给定资料5”中李阿姨女儿的名义，给刘医生所在的W市第一人民医院写一封感谢信。（25分）",
+    "requirements": [
+      "（1）内容完整，条理清晰；",
+      "（2）结构严谨，语言流畅；",
+      "（3）情感真挚，有感染力；",
+      "（4）篇幅400字左右。"
+    ],
+    "wordLimit": {
+      "min": null,
+      "max": null,
+      "label": "400字左右"
+    },
+    "maxScore": 25,
+    "materialIds": [
+      "m5"
+    ],
+    "references": [
+      {
+        "referenceId": "q3-r1",
+        "organization": "粉笔题库",
+        "answerText": "感谢信\nW市第一人民医院:\n我是贵院病患李XX的女儿小张。我母亲曾是一名“干燥综合征”患者，多年来深受病症困扰，如今已经痊愈，这主要得益于贵院皮肤科主任刘医生的守护。\n刘医生为人谦和，耐心细致地让人震惊。在为我母亲治疗的650天里，两人有5000多条微信互动，有问询、有指导、有安慰。刘医生医术精湛，不辞辛劳，呕心沥血。去年2月的一天深夜，母亲突发胸痛，刘医生根据我母亲的描述准确辨症，提供有针对性指导，减轻了病痛。刘医生医者仁心、有大爱。受到刘医生帮助关爱的不止我母亲，他还建立了微信病友群达300多人。我母亲多次想向刘医生送点礼物表达感谢，但都被拒绝了，刘医生这种无私奉献的精神真的让我们非常敬佩。\n请允许我代表全家向刘医生及贵院表达最诚挚的谢意！我将认真学习并传递刘医生的精神！\n小张\nXXXX年XX月XX日",
+        "sourceName": "粉笔题库（已登录账号导出）",
+        "sourceUrl": null,
+        "sourceKind": "institution",
+        "independence": "same-source",
+        "referenceGroup": "fenbi",
+        "reviewed": true,
+        "notes": "粉笔题库参考答案；参考答案说明见题库 answerNote。"
+      },
+      {
+        "referenceId": "q3-r2",
+        "organization": "粉笔·小马哥",
+        "answerText": "感谢信\nW市第一人民医院：\n我是贵院皮肤科患者李××的女儿小张。母亲患“干燥综合征”多年，口眼干燥、全身乏力、低热，痛苦不堪。如今她已痊愈，重拾开朗，这一切都要感谢皮肤科主任刘医生。\n一谢他耐心细致。650天治疗，5000多条微信互动，有问询、有指导、有安慰，无论多晚都及时回复。\n二谢他医术精湛。去年2月深夜，母亲突发胸痛、无法动弹，刘医生凭描述准确判断，指导深呼吸平复，排除心梗可能，给出观察与就诊建议，如一剂定心丸。\n三谢他医者仁心。他建起300多人的病友群，让病友都得到指导和帮助；母亲多次想送礼物，他总说“你们健康了，就是给我的最好的礼物”。\n刘医生把患者当亲人，把职业当事业。请允许我代表全家，向刘医生及贵院致以最诚挚的谢意！我们也会把这份温暖传递下去。\n患者家属 小张\n××××年××月××日",
+        "sourceName": "小马哥方法论",
+        "sourceUrl": null,
+        "sourceKind": "teacher",
+        "independence": "same-source",
+        "referenceGroup": "fenbi",
+        "reviewed": true,
+        "notes": "答案来源：小马哥方法论｜书信格式（标题＋称谓＋落款）；“身份事由—四条致谢理由—再次致谢”；344 字口径（去空白）"
+      },
+      {
+        "referenceId": "q3-r3",
+        "organization": "粉笔·白鹭",
+        "answerText": "感谢信\n尊敬的W市第一人民医院领导、皮肤科刘医生：\n写下这封信时，母亲正在厨房里哼着歌。她已经很久没有这样了。\n两年前，母亲被“干燥综合征”困住：口眼干燥、全身乏力、低热不退。她不愿见人，话也少了。是您，让她重新笑了起来。\n650天，5000多条微信。有问询，有指导，有安慰。母亲说，您早已是她的朋友和家人。\n我永远记得去年2月那个深夜。11点，母亲突发胸痛，像被点了穴，动弹不得。她颤抖着发微信，您几乎立刻回复：“别慌，深呼吸，吸气——呼气——吸气。”您一条条分析：心绞痛不会30秒缓解，不会有冰冻感，不会全身游走；检查已排除心脏病史，更可能是干燥综合征的过敏反应。放下手机，已是零点。那一夜，我们全家都睡了安稳觉。\n您还建起300多人的病友群。母亲想送点礼物，您只说：“你们健康了，就是给我的最好的礼物。”\n医者仁心，不在别处，就在这一条条深夜的回复里，在这一句句“别慌”里。谢谢您，刘医生！谢谢贵院！\n患者女儿 小张\n××××年××月××日",
+        "sourceName": "白鹭方法论",
+        "sourceUrl": null,
+        "sourceKind": "teacher",
+        "independence": "same-source",
+        "referenceGroup": "fenbi",
+        "reviewed": true,
+        "notes": "答案来源：白鹭方法论｜讲故事：以“两年—那一夜—一群人”的叙事递进替代分条，情感真挚；413 字口径（去空白）"
+      }
+    ],
+    "rubric": {
+      "rubricVersion": "2026-11-05.1",
+      "reviewMode": "coverage",
+      "points": [
+        {
+          "pointId": "q3-p1",
+          "label": "格式：标题＋称谓＋正文＋致敬＋落款",
+          "materialEvidence": [
+            {
+              "materialId": "m5",
+              "paragraphId": "m5-p1",
+              "quote": "李阿姨遇到了一位天使般的守护神——W市第一人民医院皮肤科主任刘医生。",
+              "occurrence": null
+            }
+          ],
+          "referenceIds": [
+            "q3-r1"
+          ],
+          "note": "据参考答案；格式项按公文规范核对"
+        },
+        {
+          "pointId": "q3-p2",
+          "label": "缘由：母亲患干燥综合征，经刘医生治愈",
+          "materialEvidence": [
+            {
+              "materialId": "m5",
+              "paragraphId": "m5-p1",
+              "quote": "退休职工李阿姨曾是一名“干燥综合征”患者",
+              "occurrence": null
+            }
+          ],
+          "referenceIds": [
+            "q3-r1"
+          ],
+          "note": "据参考答案第 2 个要点层次（人工拆条）"
+        },
+        {
+          "pointId": "q3-p3",
+          "label": "医术：650 天、5000 条微信互动",
+          "materialEvidence": [
+            {
+              "materialId": "m5",
+              "paragraphId": "m5-p1",
+              "quote": "两人有5000多条微信互动",
+              "occurrence": null
+            }
+          ],
+          "referenceIds": [
+            "q3-r1"
+          ],
+          "note": "据参考答案第 3 个要点层次（人工拆条）"
+        },
+        {
+          "pointId": "q3-p4",
+          "label": "医德：建 300 人病友群",
+          "materialEvidence": [
+            {
+              "materialId": "m5",
+              "paragraphId": "m5-p3",
+              "quote": "“刘医生建立的病友微信群里有300多人呢",
+              "occurrence": null
+            }
+          ],
+          "referenceIds": [
+            "q3-r1"
+          ],
+          "note": "据参考答案第 4 个要点层次（人工拆条）"
+        },
+        {
+          "pointId": "q3-p5",
+          "label": "医德：拒收礼物，不收患者馈赠",
+          "materialEvidence": [
+            {
+              "materialId": "m5",
+              "paragraphId": "m5-p3",
+              "quote": "可刘主任从未接受",
+              "occurrence": null
+            }
+          ],
+          "referenceIds": [
+            "q3-r1"
+          ],
+          "note": "据参考答案第 5 个要点层次（人工拆条）"
+        },
+        {
+          "pointId": "q3-p6",
+          "label": "致敬：代表全家致谢，学习并传递精神",
+          "materialEvidence": [
+            {
+              "materialId": "m5",
+              "paragraphId": "m5-p3",
+              "quote": "向刘主任表达感激之情",
+              "occurrence": null
+            }
+          ],
+          "referenceIds": [
+            "q3-r1"
+          ],
+          "note": "据参考答案第 6 个要点层次（人工拆条）"
+        }
+      ],
+      "essayCriteria": []
+    }
+  },
+  "answerNote": "参考答案说明：（1）格式方面，本参考答案写到了“标题”“称谓”“正文”“落款”。（2）正文部分，一方面从内容来看，开头部分首先介绍了自己和母亲的基本情况。其次主体部分从刘医生“为人谦和，细致耐心”“医术精湛”“医者仁心，有大爱”“无私奉献”四个方面阐述了向刘医生致谢原因。另一方面，形式上，本参考答案做到了分段、分条撰写，整体上条理较为清晰。（3）本参考答案能够结合题目要求“语言流畅”，在语言表达上做到了简洁、流畅。\n\n两版差异：小马哥版用“一谢、二谢、三谢”分条，条理清楚、要点齐全，适合应试；白鹭版用“母亲哼歌”这个细节开场，以“两年—那一夜—一群人”推进，情感真挚、有感染力，正对题干“情感真挚”的要求。风险：叙事式若细节失真会显得编造，分条式若只罗列则失之干巴。",
+  "source": {
+    "volume": "03_公文写作题",
+    "sourceQuestionLabel": "第三题",
+    "answerOrigin": "fenbi",
+    "answerOriginNote": null
+  },
+  "rightsNote": "粉笔题库（已登录账号导出）参考答案与解析；仅个人本地学习，不公开、不分发。"
+}

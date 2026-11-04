@@ -1,0 +1,188 @@
+{
+  "schemaVersion": 1,
+  "paperId": "jiangsu-a-2025",
+  "year": 2025,
+  "questionKey": "jiangsu-a-2025/q3",
+  "question": {
+    "questionId": "q3",
+    "ordinal": 3,
+    "questionType": "公文写作",
+    "sourceQuestionType": "公文写作（简讯）",
+    "title": "简讯：扬州市第三届大运河青年文创产业合作大会",
+    "prompt": "请就“给定资料6”中“扬州市第三届大运河青年文创产业合作大会”的举行，写一则简讯。（20分）",
+    "requirements": [
+      "要素齐全，突出亮点、意义，条理清楚。",
+      "篇幅350字左右。"
+    ],
+    "wordLimit": {
+      "min": null,
+      "max": null,
+      "label": "350字左右"
+    },
+    "maxScore": 20,
+    "materialIds": [
+      "m6"
+    ],
+    "references": [
+      {
+        "referenceId": "q3-r1",
+        "organization": "粉笔题库",
+        "answerText": "扬州市第三届大运河青年文创产业合作大会胜利召开\n2024年5月28日上午，扬州市第三届大运河青年文创产业合作大会在扬州广陵公共文化中心举行。来自扬州市青商会的青年创客，以及相关院校、企业、产业基金的嘉宾们相聚在京杭大运河畔共谋发展。\n大会亮点纷呈。首先，发布了大运河青澜文创湾知识产权（版权）服务平台，旨在保护创作者权益，激发创作热情，推动文创产业持续创新。此外，扬州市大运河青年文创展厅授牌仪式也顺利举行，通过产学研深度融合，为扬州经济注入新活力。大会现场还为“行走扬州城：文创产品设计与体验研究生工作坊”项目揭牌，该项目系广陵区与省内外多所院校联合实施，集结多学科领域的学生设计实践，聚焦多个场景，探讨用户体验设计的创新方法和实践路径。\n此次大会促进了扬州青年文创人才的交流与合作，一幅新时代的《清明上河图》正徐徐展开。",
+        "sourceName": "2025年江苏省公考《申论》题（A、乡镇选调卷）_参考答案及解析.pdf",
+        "sourceUrl": null,
+        "sourceKind": "institution",
+        "independence": "same-source",
+        "referenceGroup": "fenbi",
+        "reviewed": true,
+        "notes": "粉笔题库参考答案；标题+导语+三亮点+意义。"
+      },
+      {
+        "referenceId": "q3-r2",
+        "organization": "粉笔·小马哥",
+        "answerText": "运河畔聚青年创客 扬州共谋文创发展\n5月28日上午，扬州市第三届大运河青年文创产业合作大会在广陵公共文化中心举行。市青商会青年创客及院校、企业、产业基金嘉宾相聚京杭大运河畔，共谋文创产业发展。\n会上发布大运河青澜文创湾知识产权（版权）服务平台，保护创作者权益、激发创作热情；扬州市大运河青年文创展厅授牌，以产学研融合为经济发展注入新活力。\n同期启动“行走扬州城：文创产品设计与体验研究生工作坊”，由广陵区与南京艺术学院等5所高校联合实施，聚焦文旅、交通、健康医疗、智慧服务、社区邻里、低碳产业等场景，探讨用户体验设计的创新路径。\n自2021年起，广陵区打造“大运河青年文创”品牌，构建“运河青创”生态体系，建设青年文创集聚区，提供政策支持和服务保障，形成产业集聚、协同发展态势。大会将进一步凝聚青年创意力量，推动运河文化创造性转化。",
+        "sourceName": "2025年江苏省考申论A卷_参考答案.docx",
+        "sourceUrl": null,
+        "sourceKind": "teacher",
+        "independence": "same-source",
+        "referenceGroup": "fenbi",
+        "reviewed": true,
+        "notes": "用户提供的两版对照稿；小马哥版，公文语体。"
+      },
+      {
+        "referenceId": "q3-r3",
+        "organization": "粉笔·白鹭",
+        "answerText": "一河通南北 青春创未来\n5月28日上午，扬州市第三届大运河青年文创产业合作大会在广陵公共文化中心举行。青年创客与院校、企业、产业基金嘉宾相聚京杭大运河畔，共赴一场关于创意与传承的约定。\n会场内外，亮点接连落地：大运河青澜文创湾知识产权（版权）服务平台正式发布，为创作者权益撑起“保护伞”；扬州市大运河青年文创展厅授牌，让青年创意有了常设展示窗口；“行走扬州城：文创产品设计与体验研究生工作坊”同步启动，广陵区联合南京艺术学院等5所高校，聚焦文旅、交通、健康医疗、智慧服务等场景，探索用户体验设计新路径。\n今年是大运河申遗成功10周年，10年来文化力量不断转化为发展能量。广陵区自2021年打造“大运河青年文创”品牌、构建“运河青创”生态体系以来，产业集聚、协同发展态势初显。此次大会以产学研深度融合为扬州经济注入新的活力。",
+        "sourceName": "2025年江苏省考申论A卷_参考答案.docx",
+        "sourceUrl": null,
+        "sourceKind": "teacher",
+        "independence": "same-source",
+        "referenceGroup": "fenbi",
+        "reviewed": true,
+        "notes": "用户提供的两版对照稿；白鹭版，新闻通讯语体。"
+      }
+    ],
+    "rubric": {
+      "rubricVersion": "2025-11-01.1",
+      "reviewMode": "coverage",
+      "points": [
+        {
+          "pointId": "q3-p1",
+          "label": "标题与导语：时间、地点、事件、与会人员齐全",
+          "materialEvidence": [
+            {
+              "materialId": "m6",
+              "paragraphId": "m6-p1",
+              "quote": "2024年5月28日上午，扬州市第三届大运河青年文创产业合作大会在扬州广陵公共文化中心举行",
+              "occurrence": null
+            },
+            {
+              "materialId": "m6",
+              "paragraphId": "m6-p1",
+              "quote": "来自扬州市青商会的青年创客，以及相关院校、企业、产业基金的嘉宾们相聚在京杭大运河畔共谋发展",
+              "occurrence": null
+            }
+          ],
+          "referenceIds": [
+            "q3-r1",
+            "q3-r2",
+            "q3-r3"
+          ],
+          "note": "三版答案均先交代 5W 导语。"
+        },
+        {
+          "pointId": "q3-p2",
+          "label": "亮点一：发布版权服务平台",
+          "materialEvidence": [
+            {
+              "materialId": "m6",
+              "paragraphId": "m6-p3",
+              "quote": "大运河青澜文创湾知识产权（版权）服务平台致力于保护创作者的权益，激发他们的创作热情，推动文创产业的持续创新",
+              "occurrence": null
+            }
+          ],
+          "referenceIds": [
+            "q3-r1",
+            "q3-r2",
+            "q3-r3"
+          ],
+          "note": "三版答案均把版权服务平台列为大会亮点。"
+        },
+        {
+          "pointId": "q3-p3",
+          "label": "亮点二：文创展厅授牌与产学研融合",
+          "materialEvidence": [
+            {
+              "materialId": "m6",
+              "paragraphId": "m6-p3",
+              "quote": "活动现场，扬州市大运河青年文创展厅授牌仪式同时顺利举行",
+              "occurrence": null
+            },
+            {
+              "materialId": "m6",
+              "paragraphId": "m6-p3",
+              "quote": "通过产学研的深度融合，为扬州经济发展注入新的活力",
+              "occurrence": null
+            }
+          ],
+          "referenceIds": [
+            "q3-r1",
+            "q3-r2",
+            "q3-r3"
+          ],
+          "note": "三版答案均写到展厅授牌/产学研。"
+        },
+        {
+          "pointId": "q3-p4",
+          "label": "亮点三：研究生工作坊启动",
+          "materialEvidence": [
+            {
+              "materialId": "m6",
+              "paragraphId": "m6-p4",
+              "quote": "“行走扬州城：文创产品设计与体验研究生工作坊”在合作大会现场启动",
+              "occurrence": null
+            }
+          ],
+          "referenceIds": [
+            "q3-r1",
+            "q3-r2",
+            "q3-r3"
+          ],
+          "note": "三版答案均写到工作坊与多高校联合。"
+        },
+        {
+          "pointId": "q3-p5",
+          "label": "背景与意义：大运河申遗 10 周年、产业集聚",
+          "materialEvidence": [
+            {
+              "materialId": "m6",
+              "paragraphId": "m6-p2",
+              "quote": "大运河申遗成功10年来，文化力量转化为强大的发展能量",
+              "occurrence": null
+            },
+            {
+              "materialId": "m6",
+              "paragraphId": "m6-p3",
+              "quote": "形成了产业集聚、协同发展的良好态势",
+              "occurrence": null
+            }
+          ],
+          "referenceIds": [
+            "q3-r1",
+            "q3-r2",
+            "q3-r3"
+          ],
+          "note": "三版答案均以申遗/品牌背景或产业集聚收束意义。"
+        }
+      ],
+      "essayCriteria": []
+    }
+  },
+  "answerNote": "参考答案说明：（1）格式方面，本参考答案写到了“标题”“正文”两个部分。（2）正文部分，一方面从内容上来看，围绕“扬州市第三届大运河青年文创产业合作大会”这一主题，本参考答案的开头先介绍了此次大会举办的背景；主体部分介绍了此次大会的三个亮点及意义；结尾进行了总结。另一方面，形式上，本参考答案做到了分段、分条撰写，整体上条理较为清晰。",
+  "source": {
+    "volume": "03_公文写作题",
+    "sourceQuestionLabel": "第三题",
+    "answerOrigin": "fenbi",
+    "answerOriginNote": null
+  },
+  "rightsNote": "粉笔题库（已登录账号导出）参考答案与解析；仅个人本地学习，不公开、不分发。"
+}

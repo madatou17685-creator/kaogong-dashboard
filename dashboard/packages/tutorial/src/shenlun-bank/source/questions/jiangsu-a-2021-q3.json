@@ -1,0 +1,159 @@
+{
+  "schemaVersion": 1,
+  "paperId": "jiangsu-a-2021",
+  "year": 2021,
+  "questionKey": "jiangsu-a-2021/q3",
+  "question": {
+    "questionId": "q3",
+    "ordinal": 3,
+    "questionType": "公文写作",
+    "sourceQuestionType": "公文写作",
+    "title": "公文写作：青年干部论坛落实方案",
+    "prompt": "假如你是“给定资料6”中N市Y区委组织部的一名工作人员，将负责第三届“扬新时代精神 创新青年风采”青年干部论坛活动，领导要求本次论坛要“保持特色，创新形式，扩大影响，做出品牌”，请就如何落实领导要求，谈谈你开展这项活动的思路。（25分）",
+    "requirements": [
+      "紧扣给定资料，切合实际，可行性强，条理清楚，篇幅350字左右。"
+    ],
+    "wordLimit": {
+      "min": null,
+      "max": null,
+      "label": "350字左右"
+    },
+    "maxScore": 25,
+    "materialIds": [
+      "m6"
+    ],
+    "references": [
+      {
+        "referenceId": "q3-r1",
+        "organization": "粉笔题库",
+        "answerText": "一、保持特色。延续主题，扬新时代精神，创新青年风采；参与主体年轻化，以青年干部为主；沿用规定，保留参加者模拟上调一级身份发表观点的方式。\n二、创新形式。选拔方式多样化，如基层单位推荐，群众票选优秀干部等，为青年提供演讲机会；丰富活动种类，如沙盘分析、无领导小组讨论等，展现青年积极风貌。\n三、扩大影响。宣传手段多元化，与传统媒体和新媒体开展合作，共同联办活动；扩大辐射范围，向全市基层一线发出邀请，选拔优秀青年干部。\n四、打造品牌。提升品牌印象，根据活动所需的人力、物力和财力等因素，明确活动周期和举办时间；延续品牌生命力，打造精品板块，不断更新策划活动方案。",
+        "sourceName": "粉笔题库（已登录账号导出）",
+        "sourceUrl": null,
+        "sourceKind": "institution",
+        "independence": "same-source",
+        "referenceGroup": "fenbi",
+        "reviewed": true,
+        "notes": "粉笔题库参考答案；参考答案说明见题库 answerNote。"
+      },
+      {
+        "referenceId": "q3-r2",
+        "organization": "粉笔·小马哥",
+        "answerText": "关于举办第三届青年干部论坛的工作思路\n第三届“扬新时代精神 创新青年风采”青年干部论坛拟于近期举办。现就落实“保持特色、创新形式、扩大影响、做出品牌”要求，提出如下思路。\n一、保持特色。延续论坛主题，参加主体仍以90后青年干部为主；保留“模拟职务上调一级身份发言”的规定，让干部站高一层想问题；继续设置主旨演讲与“千变万化”辩论赛两大板块。\n二、创新形式。选拔上采取单位推荐、征文评选、群众票选相结合；活动上增加沙盘推演、无领导小组讨论、情景模拟等；辩题紧扣基层治理热点，如垃圾分类、老旧小区改造。\n三、扩大影响。与报社、电视台、新媒体共同联办，全程直播、专题报道；邀请市民代表、企业代表旁听；优秀发言结集推送，放大传播效应。\n四、做出品牌。固定每年一届，明确周期与主题；建立优秀选手库，跟踪培养使用；形成方案模板与成果汇编，持续擦亮论坛品牌。",
+        "sourceName": "小马哥方法论",
+        "sourceUrl": null,
+        "sourceKind": "teacher",
+        "independence": "same-source",
+        "referenceGroup": "fenbi",
+        "reviewed": true,
+        "notes": "答案来源：小马哥方法论｜思路类文稿（标题＋分条）；严格对应领导四句话，一条一要求；366 字口径（去空白）"
+      },
+      {
+        "referenceId": "q3-r3",
+        "organization": "粉笔·白鹭",
+        "answerText": "关于举办第三届青年干部论坛的工作思路\n第三届青年干部论坛将紧扣“扬新时代精神 创新青年风采”主题，按“特色—形式—影响—品牌”四步推进。\n一、保持特色。举措：沿用“模拟职务上调一级身份发言”的规定，坚持以90后青年干部为主体，保留主旨演讲与辩论赛两大板块。成效：让干部站高一层谋事，延续论坛最鲜明的辨识度。\n二、创新形式。举措：采取单位推荐、征文评选、群众票选多元选拔，增设沙盘推演、无领导小组讨论、情景模拟。成效：人人有舞台，处处见真章。\n三、扩大影响。举措：与报社、电视台、新媒体联办，全程直播、专题报道，邀请市民和企业代表旁听。成效：从“圈内热”变为“全城议”。\n四、做出品牌。举措：固定届次与周期，建立优秀选手库跟踪培养，汇编成果、沉淀方案。成效：一届接着一届办，品牌越擦越亮。",
+        "sourceName": "白鹭方法论",
+        "sourceUrl": null,
+        "sourceKind": "teacher",
+        "independence": "same-source",
+        "referenceGroup": "fenbi",
+        "reviewed": true,
+        "notes": "答案来源：白鹭方法论｜按四要求分栏，每栏“举措—成效”配对，前置提炼四字；337 字口径（去空白）"
+      }
+    ],
+    "rubric": {
+      "rubricVersion": "2026-11-05.1",
+      "reviewMode": "coverage",
+      "points": [
+        {
+          "pointId": "q3-p1",
+          "label": "格式：分条落实（特色/形式/影响/品牌）",
+          "materialEvidence": [
+            {
+              "materialId": "m6",
+              "paragraphId": "m6-p4",
+              "quote": "创新青年风采”为主题的青年干部论坛主旨演讲中的情景",
+              "occurrence": null
+            }
+          ],
+          "referenceIds": [
+            "q3-r1"
+          ],
+          "note": "据参考答案；格式项按公文规范核对"
+        },
+        {
+          "pointId": "q3-p2",
+          "label": "保持特色：延续主题、青年主体、模拟身份",
+          "materialEvidence": [
+            {
+              "materialId": "m6",
+              "paragraphId": "m6-p4",
+              "quote": "要求参加者必须模拟自己职务上调一级身份发表观点。",
+              "occurrence": null
+            }
+          ],
+          "referenceIds": [
+            "q3-r1"
+          ],
+          "note": "据参考答案第 2 个要点层次（人工拆条）"
+        },
+        {
+          "pointId": "q3-p3",
+          "label": "创新形式：推荐票选、沙盘与辩论赛",
+          "materialEvidence": [
+            {
+              "materialId": "m6",
+              "paragraphId": "m6-p5",
+              "quote": "可以自由组队参加论坛后期的“千变万化”辩论赛。",
+              "occurrence": null
+            }
+          ],
+          "referenceIds": [
+            "q3-r1"
+          ],
+          "note": "据参考答案第 3 个要点层次（人工拆条）"
+        },
+        {
+          "pointId": "q3-p4",
+          "label": "扩大影响：媒体合作、向基层一线邀请",
+          "materialEvidence": [
+            {
+              "materialId": "m6",
+              "paragraphId": "m6-p8",
+              "quote": "共同联办。",
+              "occurrence": null
+            }
+          ],
+          "referenceIds": [
+            "q3-r1"
+          ],
+          "note": "据参考答案第 4 个要点层次（人工拆条）"
+        },
+        {
+          "pointId": "q3-p5",
+          "label": "打造品牌：明确周期、精品板块、更新方案",
+          "materialEvidence": [
+            {
+              "materialId": "m6",
+              "paragraphId": "m6-p10",
+              "quote": "这个论坛今后还要继续办下去。",
+              "occurrence": null
+            }
+          ],
+          "referenceIds": [
+            "q3-r1"
+          ],
+          "note": "据参考答案第 5 个要点层次（人工拆条）"
+        }
+      ],
+      "essayCriteria": []
+    }
+  },
+  "answerNote": "参考答案说明：本参考答案按照“保持特色”“创新形式”“扩大影响”“打造品牌”这四个方面进行了分条撰写，各条答案要点在内容上相互并列，没有交叉。\n\n两版差异：小马哥版把每条写成“做法清单”，落地细节多（辩题举例、旁听对象），可操作性强；白鹭版每条补一句“成效”，把“做了会怎样”说透，更像向领导汇报的思路。风险：前者易写成流水账，后者易因“成效”占字数而压缩举措细节。",
+  "source": {
+    "volume": "03_公文写作题",
+    "sourceQuestionLabel": "第三题",
+    "answerOrigin": "fenbi",
+    "answerOriginNote": null
+  },
+  "rightsNote": "粉笔题库（已登录账号导出）参考答案与解析；仅个人本地学习，不公开、不分发。"
+}

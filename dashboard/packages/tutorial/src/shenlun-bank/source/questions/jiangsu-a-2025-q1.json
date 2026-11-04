@@ -1,0 +1,197 @@
+{
+  "schemaVersion": 1,
+  "paperId": "jiangsu-a-2025",
+  "year": 2025,
+  "questionKey": "jiangsu-a-2025/q1",
+  "question": {
+    "questionId": "q1",
+    "ordinal": 1,
+    "questionType": "归纳概括",
+    "sourceQuestionType": "归纳概括",
+    "title": "归纳概括：文化创意与旅游深度融合的成效",
+    "prompt": "“给定资料1-4”中，一些地区将各具特色的文化创意与地方旅游深度融合取得了显著成效，请用一段话对此进行归纳概括。（20分）",
+    "requirements": [
+      "紧扣给定资料，全面、准确。",
+      "篇幅不超过250字。"
+    ],
+    "wordLimit": {
+      "min": null,
+      "max": 250,
+      "label": "不超过250字"
+    },
+    "maxScore": 20,
+    "materialIds": [
+      "m1",
+      "m2",
+      "m3",
+      "m4"
+    ],
+    "references": [
+      {
+        "referenceId": "q1-r1",
+        "organization": "粉笔题库",
+        "answerText": "文化创意与地方旅游深度融合的显著成效有：南京江宁织造博物馆推出《大梦·红楼》沉浸体验项目，吸引众多年轻人参与，激发观众重读原著兴趣；西安开展古装对诗活动，激活人们的文化基因，提升游客对诗词的兴趣和储备量，增强游客的旅游参与体验和情感共鸣；山西推出“跟着悟空游山西”活动，迎合游戏带来的市场需求，吸引海内外游客，打造文旅新赛道；自贡打造恐龙超级IP，产生巨大经济效益的同时，塑造城市灵魂和核心竞争力；苏州博物馆推进文创产业跨界融合，让年轻人了解文物和苏州文化，增加门票收入，扩宽文创产业发展空间。",
+        "sourceName": "2025年江苏省公考《申论》题（A、乡镇选调卷）_参考答案及解析.pdf",
+        "sourceUrl": null,
+        "sourceKind": "institution",
+        "independence": "same-source",
+        "referenceGroup": "fenbi",
+        "reviewed": true,
+        "notes": "粉笔题库参考答案；原文含逐段材料来源与答题思路。"
+      },
+      {
+        "referenceId": "q1-r2",
+        "organization": "粉笔·小马哥",
+        "answerText": "南京在江宁织造博物馆打造《大梦·红楼》沉浸展陈，以数字化、行进式体验还原情节，带动年轻人重读经典；西安兴起“对诗人”潮玩，市民自发参与，让诗词走出课本、增强情感共鸣；山西借《黑神话：悟空》推出“跟着悟空游山西”，发布线路、设打卡点、送通关文牒和文创，听取建议优化服务，国庆游客增长85%、消费翻番；自贡以恐龙为核心打造超级IP，用动画片、主题业态和动漫小镇延伸产业链；苏州博物馆以互动文创和VR沉浸体验升级消费，“为一座馆奔赴一座城”渐成潮流。创意与旅游融合，让资源活起来、品牌亮起来、消费旺起来。",
+        "sourceName": "2025年江苏省考申论A卷_参考答案.docx",
+        "sourceUrl": null,
+        "sourceKind": "teacher",
+        "independence": "same-source",
+        "referenceGroup": "fenbi",
+        "reviewed": true,
+        "notes": "用户提供的两版对照稿；小马哥版，247 字口径。"
+      },
+      {
+        "referenceId": "q1-r3",
+        "organization": "粉笔·白鹭",
+        "answerText": "活化文化资源：南京以《大梦·红楼》行进式沉浸展陈还原原著情节，西安以“对诗人”潮玩让诗词走出课本，吸引年轻人亲近经典、增强情感共鸣。打造文化IP：山西借《黑神话：悟空》设打卡点、送通关文牒、推特色文创，国庆游客增长85%、消费翻番；自贡以恐龙为核心开发动画片、主题业态和动漫文旅小镇，延伸产业链、塑造城市灵魂。创新文创产品：苏州博物馆以互动体验、情绪价值和VR沉浸展陈升级消费，“为一座馆奔赴一座城”渐成潮流。创意与旅游深度融合，文化资源正加快转化为城市竞争力和消费增量。",
+        "sourceName": "2025年江苏省考申论A卷_参考答案.docx",
+        "sourceUrl": null,
+        "sourceKind": "teacher",
+        "independence": "same-source",
+        "referenceGroup": "fenbi",
+        "reviewed": true,
+        "notes": "用户提供的两版对照稿；白鹭版，236 字口径。"
+      }
+    ],
+    "rubric": {
+      "rubricVersion": "2025-11-01.1",
+      "reviewMode": "coverage",
+      "points": [
+        {
+          "pointId": "q1-p1",
+          "label": "南京：沉浸式展陈让经典走近年轻人",
+          "materialEvidence": [
+            {
+              "materialId": "m1",
+              "paragraphId": "m1-p4",
+              "quote": "《大梦·红楼》是全国首个以《红楼梦》为主题的全场域行进式近景沉浸体验项目",
+              "occurrence": null
+            },
+            {
+              "materialId": "m1",
+              "paragraphId": "m1-p5",
+              "quote": "一些原本对《红楼梦》了解不深的年轻人体验后也决定回去重读原著",
+              "occurrence": null
+            }
+          ],
+          "referenceIds": [
+            "q1-r1",
+            "q1-r2",
+            "q1-r3"
+          ],
+          "note": "三版答案均写到南京《大梦·红楼》的沉浸体验与重读经典效果。"
+        },
+        {
+          "pointId": "q1-p2",
+          "label": "西安：对诗潮玩让诗词走出课本",
+          "materialEvidence": [
+            {
+              "materialId": "m1",
+              "paragraphId": "m1-p10",
+              "quote": "对诗贴近年轻人、更接地气，让诗词走出课本、活了起来",
+              "occurrence": null
+            },
+            {
+              "materialId": "m1",
+              "paragraphId": "m1-p7",
+              "quote": "激活了心中日用而不觉的文化基因",
+              "occurrence": null
+            }
+          ],
+          "referenceIds": [
+            "q1-r1",
+            "q1-r2",
+            "q1-r3"
+          ],
+          "note": "三版答案均覆盖西安“对诗人”与情感共鸣。"
+        },
+        {
+          "pointId": "q1-p3",
+          "label": "山西：借游戏 IP 打造文旅新赛道",
+          "materialEvidence": [
+            {
+              "materialId": "m2",
+              "paragraphId": "m2-p4",
+              "quote": "山西共接待国内游客约3650万人次，较上年同期增长85%；游客旅游消费近230亿元，较上年同期翻了一番",
+              "occurrence": null
+            },
+            {
+              "materialId": "m2",
+              "paragraphId": "m2-p5",
+              "quote": "把“跟着悟空游山西”推上了一条文旅发展的新赛道",
+              "occurrence": null
+            }
+          ],
+          "referenceIds": [
+            "q1-r1",
+            "q1-r2",
+            "q1-r3"
+          ],
+          "note": "三版答案均写到山西“跟着悟空游山西”与游客/消费增长。"
+        },
+        {
+          "pointId": "q1-p4",
+          "label": "自贡：恐龙超级 IP 延伸产业链",
+          "materialEvidence": [
+            {
+              "materialId": "m3",
+              "paragraphId": "m3-p3",
+              "quote": "恐龙超级IP得到全球旅行者和本市居民的认可，城市的灵魂得到塑造，城市核心竞争力得到构筑",
+              "occurrence": null
+            }
+          ],
+          "referenceIds": [
+            "q1-r1",
+            "q1-r2",
+            "q1-r3"
+          ],
+          "note": "三版答案均覆盖自贡恐龙 IP、产业链与城市核心竞争力。"
+        },
+        {
+          "pointId": "q1-p5",
+          "label": "苏州：互动文创与 VR 升级消费",
+          "materialEvidence": [
+            {
+              "materialId": "m4",
+              "paragraphId": "m4-p2",
+              "quote": "“为了一座馆，奔赴一座城”正成为当下许多年轻人的假期出行选择",
+              "occurrence": null
+            },
+            {
+              "materialId": "m4",
+              "paragraphId": "m4-p3",
+              "quote": "数实结合、沉浸式体验也成为苏州文创产业的新趋势",
+              "occurrence": null
+            }
+          ],
+          "referenceIds": [
+            "q1-r1",
+            "q1-r2",
+            "q1-r3"
+          ],
+          "note": "三版答案均覆盖苏州博物馆互动文创、VR 与“为一座馆奔赴一座城”。"
+        }
+      ],
+      "essayCriteria": []
+    }
+  },
+  "answerNote": "参考答案说明：本参考答案按照“总结性引导语+各地区将文化创意与地方旅游深度融合的成效”的结构，具体介绍了“南京江宁织造博物馆推出《大梦·红楼》沉浸体验项目”“西安开展古装对诗活动”“山西推出‘跟着悟空游山西’活动”“自贡打造恐龙超级IP”“苏州博物馆推进文创产业跨界融合”五个方面的文化创意与地方旅游深度融合取得的显著成效。答案用一段话的形式呈现，符合题目要求。",
+  "source": {
+    "volume": "01_归纳概括题",
+    "sourceQuestionLabel": "第一题",
+    "answerOrigin": "fenbi",
+    "answerOriginNote": null
+  },
+  "rightsNote": "粉笔题库（已登录账号导出）参考答案与解析；仅个人本地学习，不公开、不分发。"
+}

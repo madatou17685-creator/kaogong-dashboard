@@ -1,0 +1,159 @@
+{
+  "schemaVersion": 1,
+  "paperId": "jiangsu-a-2019",
+  "year": 2019,
+  "questionKey": "jiangsu-a-2019/q2",
+  "question": {
+    "questionId": "q2",
+    "ordinal": 2,
+    "questionType": "综合分析",
+    "sourceQuestionType": "综合分析",
+    "title": "综合分析：评析“粉丝文化”网友观点",
+    "prompt": "“给定材料3”中的“粉丝文化”引起热议，请对网友的不同观点进行评析。（15分）",
+    "requirements": [
+      "观点正确，分析透彻。篇幅250字左右。"
+    ],
+    "wordLimit": {
+      "min": null,
+      "max": null,
+      "label": "250字左右"
+    },
+    "maxScore": 15,
+    "materialIds": [
+      "m3"
+    ],
+    "references": [
+      {
+        "referenceId": "q2-r1",
+        "organization": "粉笔题库",
+        "answerText": "关于“粉丝文化”的两种观点，前者只看到其弊端，不见其好处；后者对“粉丝文化”赞誉过度，忽视其不良影响。两者均失之偏颇。\n粉丝文化能为粉丝提供精神力量，推动其前进；帮助偶像增加人气和收入；揭露不端行为，引发大众对社会问题的关注。但负面影响也不容小觑：助长唯利是图的风气，扰乱网络秩序，渲染焦虑情绪，破坏网络理性氛围，助推虚假信息、污文化、丧文化等不良文化的传播。\n偶像应加强自律，规范自身行为，传递正确价值观；粉丝应理性追星，及时举报不良信息；平台应加强监管，规范网络行为；政府要依法管理，严格处罚违法现象。",
+        "sourceName": "粉笔题库（已登录账号导出）",
+        "sourceUrl": null,
+        "sourceKind": "institution",
+        "independence": "same-source",
+        "referenceGroup": "fenbi",
+        "reviewed": true,
+        "notes": "粉笔题库参考答案；参考答案说明见题库 answerNote。"
+      },
+      {
+        "referenceId": "q2-r2",
+        "organization": "粉笔·小马哥",
+        "answerText": "两种观点均有失偏颇：前者只见弊端，后者赞誉过度。粉丝文化确有积极作用：为粉丝提供精神力量，助偶像提升人气收入，也能通过围观披露推动学术不端、行业垄断等问题暴露。但其负面影响不容小觑：明星博主与粉丝相互迎合，助长唯利是图，渲染焦虑、传播污文化丧文化，占用公共资源，扰乱网络秩序。因此，应兴利除弊：偶像加强自律、传递正确价值观；粉丝理性追星、举报不良信息；平台加强监管；政府依法治理，严格处罚违法行为。",
+        "sourceName": "小马哥方法论",
+        "sourceUrl": null,
+        "sourceKind": "teacher",
+        "independence": "same-source",
+        "referenceGroup": "fenbi",
+        "reviewed": true,
+        "notes": "答案来源：小马哥方法论｜表态（均偏颇）—积极作用—消极影响—对策；199 字口径（去空白）"
+      },
+      {
+        "referenceId": "q2-r3",
+        "organization": "粉笔·白鹭",
+        "answerText": "两种网友观点各执一端，均不全面。观点一（全盘否定）——合理处：确实看到明星博主与粉丝相互迎合、内容低俗、占用公共资源等问题；偏颇处：无视粉丝文化提供精神动力、推动问题暴露的正面作用。观点二（全盘肯定）——合理处：粉丝与网友的围观披露，确使学术不端、行业垄断等隐蔽问题进入公众视野；偏颇处：夸大其进步意义，忽视唯利是图、渲染焦虑、传播污文化丧文化等危害。可见，粉丝文化利弊并存，关键在于引导：偶像自律、粉丝理性、平台监管、政府依法治理，方能兴其利、除其弊。",
+        "sourceName": "白鹭方法论",
+        "sourceUrl": null,
+        "sourceKind": "teacher",
+        "independence": "same-source",
+        "referenceGroup": "fenbi",
+        "reviewed": true,
+        "notes": "答案来源：白鹭方法论｜按“观点一／观点二”分栏评析，再作综合判断；227 字口径（去空白）"
+      }
+    ],
+    "rubric": {
+      "rubricVersion": "2026-11-05.1",
+      "reviewMode": "coverage",
+      "points": [
+        {
+          "pointId": "q2-p1",
+          "label": "表态：两种观点均失之偏颇",
+          "materialEvidence": [
+            {
+              "materialId": "m3",
+              "paragraphId": "m3-p4",
+              "quote": "粉丝文化是一个比较复杂的现象",
+              "occurrence": null
+            }
+          ],
+          "referenceIds": [
+            "q2-r1"
+          ],
+          "note": "据参考答案第 1 个要点层次（人工拆条）"
+        },
+        {
+          "pointId": "q2-p2",
+          "label": "正面：提供精神力量、增加偶像人气",
+          "materialEvidence": [
+            {
+              "materialId": "m3",
+              "paragraphId": "m3-p2",
+              "quote": "就像是一种信仰",
+              "occurrence": null
+            }
+          ],
+          "referenceIds": [
+            "q2-r1"
+          ],
+          "note": "据参考答案第 2 个要点层次（人工拆条）"
+        },
+        {
+          "pointId": "q2-p3",
+          "label": "负面：唯利是图、扰乱网络秩序",
+          "materialEvidence": [
+            {
+              "materialId": "m3",
+              "paragraphId": "m3-p4",
+              "quote": "粉丝文化就是低俗文化",
+              "occurrence": null
+            }
+          ],
+          "referenceIds": [
+            "q2-r1"
+          ],
+          "note": "据参考答案第 3 个要点层次（人工拆条）"
+        },
+        {
+          "pointId": "q2-p4",
+          "label": "对策：偶像自律、粉丝理性、平台监管",
+          "materialEvidence": [
+            {
+              "materialId": "m3",
+              "paragraphId": "m3-p5",
+              "quote": "粉丝力量的崛起是谁也无法回避的一个事实。",
+              "occurrence": null
+            }
+          ],
+          "referenceIds": [
+            "q2-r1"
+          ],
+          "note": "据参考答案第 4 个要点层次（人工拆条）"
+        },
+        {
+          "pointId": "q2-p5",
+          "label": "对策：政府依法管理、严格处罚",
+          "materialEvidence": [
+            {
+              "materialId": "m3",
+              "paragraphId": "m3-p4",
+              "quote": "这些内容大量占用公共资源和社会注意力",
+              "occurrence": null
+            }
+          ],
+          "referenceIds": [
+            "q2-r1"
+          ],
+          "note": "据参考答案第 5 个要点层次（人工拆条）"
+        }
+      ],
+      "essayCriteria": []
+    }
+  },
+  "answerNote": "参考答案说明：思路方面，本参考答案按照观点现象分析题“表态+分析论证+总结”的一般答题思路展开。内容方面，本参考答案先对“网友的不同观点”进行了表态；“分析论证”部分先分析了粉丝文化的积极影响，接着分析了粉丝文化的负面影响；最后总结部分提出了对策。词句表达方面，本参考答案加上了“但”“也”等连接词来承接上下文。\n\n两版差异：小马哥版先给总判断，再正反两面论证，最后落到四方对策，是“评析＋治理”的完整链条；白鹭版把两种网友观点分别拆成“合理／偏颇”，评析的针对性更强。若题干问“对网友的不同观点进行评析”，逐观点评更贴题；若要写出深度，小马哥版的正反论证更饱满。",
+  "source": {
+    "volume": "02_综合分析题",
+    "sourceQuestionLabel": "第二题",
+    "answerOrigin": "fenbi",
+    "answerOriginNote": null
+  },
+  "rightsNote": "粉笔题库（已登录账号导出）参考答案与解析；仅个人本地学习，不公开、不分发。"
+}

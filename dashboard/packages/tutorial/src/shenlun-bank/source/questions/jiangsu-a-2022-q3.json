@@ -1,0 +1,175 @@
+{
+  "schemaVersion": 1,
+  "paperId": "jiangsu-a-2022",
+  "year": 2022,
+  "questionKey": "jiangsu-a-2022/q3",
+  "question": {
+    "questionId": "q3",
+    "ordinal": 3,
+    "questionType": "公文写作",
+    "sourceQuestionType": "公文写作",
+    "title": "公文写作：新业态群体招新宣传单",
+    "prompt": "“给定资料6”中的W市总工会在新业态群体中发展新会员的工作正在持续推进中，假如你是该总工会一名工作人员，请你为招新工作拟定一份宣传单。（20分）",
+    "requirements": [
+      "符合给定资料情境，有吸引力，操作性强，语言流畅，篇幅350字左右。"
+    ],
+    "wordLimit": {
+      "min": null,
+      "max": null,
+      "label": "350字左右"
+    },
+    "maxScore": 20,
+    "materialIds": [
+      "m6"
+    ],
+    "references": [
+      {
+        "referenceId": "q3-r1",
+        "organization": "粉笔题库",
+        "answerText": "工会纳新送温暖 你的需要我来管\n从事新职业的工友们：\n大家好！目前我市各类新职业从业人数增长快，已突破百万。为了提升大家的幸福感、归属感，解决维权难等问题，我市总工会围绕新业态成立工会组织，提供各类普惠服务，打造多元服务体系。工会的具体服务内容包括：\n一、定期举办活动。比如，天冷时会免费提供围脖手套等御寒物资；提供免费体检服务，普及健康知识。二、提供服务驿站。现已建设驿站55家，让大家休息、充电，同时解决快递用房紧张、进小区难等问题。三、构建关爱平台。如开展常态化交通安全培训，开通线上线下24小时心理和法律咨询服务，让大家困难有处说，问题有人解。\n现在，只需要下载并注册“暖心工惠APP”，就可以在线申请入会，成为会员。快来加入工会的大家庭吧！\nW市总工会\nXXXX年XX月XX日",
+        "sourceName": "粉笔题库（已登录账号导出）",
+        "sourceUrl": null,
+        "sourceKind": "institution",
+        "independence": "same-source",
+        "referenceGroup": "fenbi",
+        "reviewed": true,
+        "notes": "粉笔题库参考答案；参考答案说明见题库 answerNote。"
+      },
+      {
+        "referenceId": "q3-r2",
+        "organization": "粉笔·小马哥",
+        "answerText": "加入工会大家庭 温暖一路同行\n亲爱的快递员、外卖配送员、网约车司机朋友们：\n你们风雨无阻、早出晚归，是城市运转不可缺少的力量。为让大家维权有门、困难有帮，W市总工会持续推进新就业形态建会入会工作，目前已成立工会组织35家、吸纳会员2563人。加入工会，您将享受：\n一、暖心物资。天冷有围脖手套，节日有慰问关怀。\n二、健康服务。8000个免费体检名额，义诊进站点，为身体提个醒。\n三、歇脚驿站。全市55家服务驿站，可喝水、歇脚、充电，帮您解决进小区难。\n四、成长支持。政策咨询、技能培训、交通安全培训，助您提升本领。\n五、权益保障。线上线下24小时心理和法律咨询，困难有处说、问题有人解。\n入会很简单：下载并注册“暖心工惠APP”，在线提交申请即可。\n哪里有职工，哪里就有工会组织。W市总工会，等您回家！\nW市总工会\n××××年××月××日",
+        "sourceName": "小马哥方法论",
+        "sourceUrl": null,
+        "sourceKind": "teacher",
+        "independence": "same-source",
+        "referenceGroup": "fenbi",
+        "reviewed": true,
+        "notes": "答案来源：小马哥方法论｜宣传单格式（标题＋称谓＋落款）；“背景—五项服务—入会方式—号召”；357 字口径（去空白）"
+      },
+      {
+        "referenceId": "q3-r3",
+        "organization": "粉笔·白鹭",
+        "answerText": "工会喊你入会啦！\n快递小哥、外卖骑手、网约车司机朋友们：\n你每天穿过大半个城市，把热饭送到别人手上；你接了单就出发，风雨里也没停过。可你想过吗——权益受了损找谁？身体扛不住了去哪查？累了渴了在哪歇脚？\n加入W市总工会，这些都有答案。\n这里有一份“暖心包”：天冷送围脖手套，全年8000个免费体检名额，义诊直接开进站点。\n这里有一个“避风港”：全市55家服务驿站，喝水、歇脚、充电，还能帮您解决进小区难。\n这里有一条“成长路”：政策咨询、技能培训、交通安全课堂，让您越干越有底气。\n这里有一部“连心线”：24小时心理和法律咨询，困难有处说、问题有人解。\n入会只需一步：下载注册“暖心工惠APP”，在线申请，马上成为会员。\nW市已有100多万新就业形态劳动者，工会就在你身边。来吧，加入我们！\nW市总工会\n××××年××月××日",
+        "sourceName": "白鹭方法论",
+        "sourceUrl": null,
+        "sourceKind": "teacher",
+        "independence": "same-source",
+        "referenceGroup": "fenbi",
+        "reviewed": true,
+        "notes": "答案来源：白鹭方法论｜讲逻辑：以“四问”唤起共情，再以“四有”逐项作答，结尾号召；351 字口径（去空白）"
+      }
+    ],
+    "rubric": {
+      "rubricVersion": "2026-11-05.1",
+      "reviewMode": "coverage",
+      "points": [
+        {
+          "pointId": "q3-p1",
+          "label": "格式：标题＋称谓＋服务清单＋入会方式＋落款",
+          "materialEvidence": [
+            {
+              "materialId": "m6",
+              "paragraphId": "m6-p2",
+              "quote": "市总工会工作人员正在进行“招新”宣传。",
+              "occurrence": null
+            }
+          ],
+          "referenceIds": [
+            "q3-r1"
+          ],
+          "note": "据参考答案；格式项按公文规范核对"
+        },
+        {
+          "pointId": "q3-p2",
+          "label": "背景：新职业人数增长快、维权难",
+          "materialEvidence": [
+            {
+              "materialId": "m6",
+              "paragraphId": "m6-p1",
+              "quote": "W市总工会针对新业态职工增长快、权益维护难等情况",
+              "occurrence": null
+            }
+          ],
+          "referenceIds": [
+            "q3-r1"
+          ],
+          "note": "据参考答案第 2 个要点层次（人工拆条）"
+        },
+        {
+          "pointId": "q3-p3",
+          "label": "服务一：定期活动与御寒物资、免费体检",
+          "materialEvidence": [
+            {
+              "materialId": "m6",
+              "paragraphId": "m6-p1",
+              "quote": "这是工会给我们免费提供的围脖和手套",
+              "occurrence": null
+            }
+          ],
+          "referenceIds": [
+            "q3-r1"
+          ],
+          "note": "据参考答案第 3 个要点层次（人工拆条）"
+        },
+        {
+          "pointId": "q3-p4",
+          "label": "服务二：服务驿站 55 家，休息充电",
+          "materialEvidence": [
+            {
+              "materialId": "m6",
+              "paragraphId": "m6-p3",
+              "quote": "联建共建快递小哥服务驿站55家",
+              "occurrence": null
+            }
+          ],
+          "referenceIds": [
+            "q3-r1"
+          ],
+          "note": "据参考答案第 4 个要点层次（人工拆条）"
+        },
+        {
+          "pointId": "q3-p5",
+          "label": "服务三：关爱平台，心理法律咨询",
+          "materialEvidence": [
+            {
+              "materialId": "m6",
+              "paragraphId": "m6-p3",
+              "quote": "开通线上线下24小时心理和法律咨询服务",
+              "occurrence": null
+            }
+          ],
+          "referenceIds": [
+            "q3-r1"
+          ],
+          "note": "据参考答案第 5 个要点层次（人工拆条）"
+        },
+        {
+          "pointId": "q3-p6",
+          "label": "入会：下载注册 APP 在线申请",
+          "materialEvidence": [
+            {
+              "materialId": "m6",
+              "paragraphId": "m6-p2",
+              "quote": "“您下载并注册‘暖心工惠APP’",
+              "occurrence": null
+            }
+          ],
+          "referenceIds": [
+            "q3-r1"
+          ],
+          "note": "据参考答案第 6 个要点层次（人工拆条）"
+        }
+      ],
+      "essayCriteria": []
+    }
+  },
+  "answerNote": "参考答案说明：（1）格式方面，本参考答案写到了“标题”“称谓”“正文”“落款”四个部分。（2）正文部分，一方面从内容上来看，围绕“工会招新”这一主题，本参考答案的开头先写到了“工会成立的背景、意义，工会的职能等”；主体部分从“定期举办活动”“提供服务驿站”“构建关爱平台”这三个方面介绍了工会提供的具体服务；结尾介绍了入会方式，并邀请新业态群体加入。另一方面，形式上，本参考答案做到了分段、分条撰写，整体上条理较为清晰。\n\n两版差异：小马哥版把服务做成“一、二、三、四、五”的清单，信息清楚、便于对照；白鹭版用第二人称和设问开头，把同一批服务包装成“暖心包／避风港／成长路／连心线”，感染力强。宣传单题要求“有吸引力”，白鹭版更贴；但小马哥版更不容易漏“体检名额、55家驿站、APP入会”这些硬信息。",
+  "source": {
+    "volume": "03_公文写作题",
+    "sourceQuestionLabel": "第三题",
+    "answerOrigin": "fenbi",
+    "answerOriginNote": null
+  },
+  "rightsNote": "粉笔题库（已登录账号导出）参考答案与解析；仅个人本地学习，不公开、不分发。"
+}

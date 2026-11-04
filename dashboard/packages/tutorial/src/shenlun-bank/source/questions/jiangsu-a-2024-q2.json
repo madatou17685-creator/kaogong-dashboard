@@ -1,0 +1,144 @@
+{
+  "schemaVersion": 1,
+  "paperId": "jiangsu-a-2024",
+  "year": 2024,
+  "questionKey": "jiangsu-a-2024/q2",
+  "question": {
+    "questionId": "q2",
+    "ordinal": 2,
+    "questionType": "综合分析",
+    "sourceQuestionType": "综合分析",
+    "title": "综合分析：阅读推广与阅读推销",
+    "prompt": "“给定资料5-6”中提到的“阅读推广”与“阅读推销”是现实生活中的常见现象，这两类现象涉及哪些问题？请围绕这些问题谈谈你的认识。（20分）",
+    "requirements": [
+      "归类合理，观点正确，分析透彻，见解深刻。篇幅300字左右。"
+    ],
+    "wordLimit": {
+      "min": null,
+      "max": null,
+      "label": "300字左右"
+    },
+    "maxScore": 20,
+    "materialIds": [
+      "m5",
+      "m6"
+    ],
+    "references": [
+      {
+        "referenceId": "q2-r1",
+        "organization": "粉笔题库",
+        "answerText": "阅读推广是通过丰富的形式向读者传播书香，普及阅读的公益活动，旨在让人富有底气、树立文化自信，要大力支持。但由于推广宣传力度不够，阅读活动较少，导致持续性和创新性不足，影响力亟待扩大。\n阅读推销则是利用直播等现代营销手段快速售书的营销模式，需要审慎对待。虽取得一定市场成效，但由于当前图书价格立法缺失，主播定位偏差，使得推销过度商业化，图书质量参差不齐，直播方式轻浮、模式雷同，甚至出现低价盗版书等问题，长此以往必将损害阅读文化的健康发展。\n因此，两者应有机结合，取长补短。阅读推广可借鉴推销的营销策略，提高活动吸引力和实效性，吸引更多人加入；而阅读推销也应注重图书质量与文化内涵，避免低俗化，同时打击低价盗版书，共同营造一个更加健康、多元的阅读环境。",
+        "sourceName": "粉笔题库（已登录账号导出）",
+        "sourceUrl": null,
+        "sourceKind": "institution",
+        "independence": "same-source",
+        "referenceGroup": "fenbi",
+        "reviewed": true,
+        "notes": "粉笔题库参考答案；参考答案说明见题库 answerNote。"
+      },
+      {
+        "referenceId": "q2-r2",
+        "organization": "粉笔·小马哥",
+        "answerText": "两类现象性质不同、问题各异，应分类施策。一、阅读推广是公益性书香传播，问题在供给不足。推广活动数量少、名额难抢，宣传力度不够，持续性和创新性不足，影响力有限。应加大扶持，壮大“守阅人”队伍，丰富走读、直播等形式。二、阅读推销是商业化图书营销，问题在失范。图书质量参差、名著缺位，低价倾销催生专供直播的盗版书，主播定位偏差、模式雷同，读者冲动购买而不阅读。应加强监管、打击盗版、完善图书价格立法。三、二者可以互补。推广可借鉴推销的传播策略，推销应坚守文化内涵。因此，应推动推广与推销各归其位、良性互动。",
+        "sourceName": "小马哥方法论",
+        "sourceUrl": null,
+        "sourceKind": "teacher",
+        "independence": "same-source",
+        "referenceGroup": "fenbi",
+        "reviewed": true,
+        "notes": "答案来源：小马哥方法论｜表态—分析—对策，两类现象各成一条，末尾落到互补；250 字口径（去空白）"
+      },
+      {
+        "referenceId": "q2-r3",
+        "organization": "粉笔·白鹭",
+        "answerText": "两类现象涉及的问题可归为三类：一是供给不足问题。阅读推广多为公益，活动数量少、名额“秒抢”，宣传力度不够，持续性与创新性不足，影响力难以扩大。二是营销失范问题。阅读推销以“直播＋成功学＋低价”为套路，图书质量参差、名著缺位，主播定位偏差，读者冲动下单却不阅读。三是制度缺位问题。图书价格立法缺失，低价倾销催生专供直播的盗版书，破坏正常流通秩序。认识上，推广与推销并非对立：推广是公益传播，旨在让人有底气、有文化自信；推销是商业营销，能扩大图书触达。故应扶持推广、规范推销，以立法与监管守住底线，让二者互补共生。",
+        "sourceName": "白鹭方法论",
+        "sourceUrl": null,
+        "sourceKind": "teacher",
+        "independence": "same-source",
+        "referenceGroup": "fenbi",
+        "reviewed": true,
+        "notes": "答案来源：白鹭方法论｜题干要求“归类合理”，故按问题性质归为供给、营销、制度三栏；255 字口径（去空白）"
+      }
+    ],
+    "rubric": {
+      "rubricVersion": "2026-11-05.1",
+      "reviewMode": "coverage",
+      "points": [
+        {
+          "pointId": "q2-p1",
+          "label": "阅读推广：公益传播书香，但持续性不足",
+          "materialEvidence": [
+            {
+              "materialId": "m5",
+              "paragraphId": "m5-p3",
+              "quote": "我是从参加图书馆组织的亲子阅读活动开始的",
+              "occurrence": null
+            }
+          ],
+          "referenceIds": [
+            "q2-r1"
+          ],
+          "note": "据参考答案第 1 个要点层次（人工拆条）"
+        },
+        {
+          "pointId": "q2-p2",
+          "label": "阅读推销：直播有效，但过度商业化",
+          "materialEvidence": [
+            {
+              "materialId": "m6",
+              "paragraphId": "m6-p4",
+              "quote": "直播+成功学+低价",
+              "occurrence": null
+            }
+          ],
+          "referenceIds": [
+            "q2-r1"
+          ],
+          "note": "据参考答案第 2 个要点层次（人工拆条）"
+        },
+        {
+          "pointId": "q2-p3",
+          "label": "两者应结合：推广借营销、推销重文化",
+          "materialEvidence": [
+            {
+              "materialId": "m6",
+              "paragraphId": "m6-p6",
+              "quote": "董主播只是“阅读推销”。",
+              "occurrence": null
+            }
+          ],
+          "referenceIds": [
+            "q2-r1"
+          ],
+          "note": "据参考答案第 3 个要点层次（人工拆条）"
+        },
+        {
+          "pointId": "q2-p4",
+          "label": "结论：打击盗版，营造健康阅读环境",
+          "materialEvidence": [
+            {
+              "materialId": "m6",
+              "paragraphId": "m6-p4",
+              "quote": "现在已经出现了专门为直播渠道制作的低价盗版书。",
+              "occurrence": null
+            }
+          ],
+          "referenceIds": [
+            "q2-r1"
+          ],
+          "note": "据参考答案第 4 个要点层次（人工拆条）"
+        }
+      ],
+      "essayCriteria": []
+    }
+  },
+  "answerNote": "参考答案说明：思路方面，本参考答案按照观点现象分析题“解释抽象观点、现象+表态+分析论证+总结”的一般答题思路展开。内容方面，本参考答案先阐释了“阅读推广”“阅读推销”的含义，再分别对两者表态；“分析论证”部分，按照题干要求重点分析了“问题”，此外，“阅读推销”中也根据资料写入了成绩；最后对“阅读推广”“阅读推销”进了总结，突出了改进措施。词句表达方面，本答案加上了“但”“因此”等连接词来承接上下文。\n\n两版差异：小马哥版以“两类现象”为纲，各写问题与对策，是“分别评析”的稳妥写法；白鹭版紧扣题干“涉及哪些问题”，先归类再谈认识，把“问题”提到结构最前，更贴题面要求。若题干强调“归类合理”，白鹭版的归类动作更明显。",
+  "source": {
+    "volume": "02_综合分析题",
+    "sourceQuestionLabel": "第二题",
+    "answerOrigin": "fenbi",
+    "answerOriginNote": null
+  },
+  "rightsNote": "粉笔题库（已登录账号导出）参考答案与解析；仅个人本地学习，不公开、不分发。"
+}

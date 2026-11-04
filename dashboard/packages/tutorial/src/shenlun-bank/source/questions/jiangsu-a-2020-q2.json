@@ -1,0 +1,143 @@
+{
+  "schemaVersion": 1,
+  "paperId": "jiangsu-a-2020",
+  "year": 2020,
+  "questionKey": "jiangsu-a-2020/q2",
+  "question": {
+    "questionId": "q2",
+    "ordinal": 2,
+    "questionType": "综合分析",
+    "sourceQuestionType": "综合分析",
+    "title": "综合分析：张先生与小胡的职业观",
+    "prompt": "“给定资料2”中的张先生与小胡通过自身在互联网世界的经历，总结出各自的职业观，请对他们的职业观分别进行评析。（15分）",
+    "requirements": [
+      "观点正确，分析透彻。篇幅250字左右。"
+    ],
+    "wordLimit": {
+      "min": null,
+      "max": null,
+      "label": "250字左右"
+    },
+    "maxScore": 15,
+    "materialIds": [
+      "m2"
+    ],
+    "references": [
+      {
+        "referenceId": "q2-r1",
+        "organization": "粉笔题库",
+        "answerText": "张先生的职业观有可以肯定的地方，但有一定负面影响，总体并不值得提倡。张先生能够顺应网络潮流，积极参与公益事业，将时间价值最大化，丰富自己，帮助他人，回馈社会，获得成就感。但同时，他没有平衡个人工作与网络爱好之间的关系，主次不分，工作效率低下，影响人际关系。\n小胡的职业观有积极的一面，但观念存在偏差，需要理性看待。小胡敢于尝试新鲜事物，投身互联网新行业，寻求职业发展，挑战自我。但他过度重视名声和金钱，职业稳定性差，缺少社会责任感。\n因此，我们要勇于承担社会责任，平衡工作与生活关系，理性选择职业，努力实现个人价值。",
+        "sourceName": "粉笔题库（已登录账号导出）",
+        "sourceUrl": null,
+        "sourceKind": "institution",
+        "independence": "same-source",
+        "referenceGroup": "fenbi",
+        "reviewed": true,
+        "notes": "粉笔题库参考答案；参考答案说明见题库 answerNote。"
+      },
+      {
+        "referenceId": "q2-r2",
+        "organization": "粉笔·小马哥",
+        "answerText": "张先生的职业观有其合理处，但存在偏差。他顺应网络潮流参与公益，将时间价值最大化，助人亦获得成就感；但以“有价值即正业”模糊职业边界，主次不分，工作时间频繁看手机，影响本职与人际关系。小胡的职业观有积极面，但取向有误。他敢于尝试、投身新行业，主动寻求发展；但过度看重财富与名声，随风口频繁跳槽，职业稳定性差，缺少社会责任。因此，青年应平衡工作与生活，理性选择职业，把个人价值融入社会需要，而非以“有价值”或“风口”为唯一标准。",
+        "sourceName": "小马哥方法论",
+        "sourceUrl": null,
+        "sourceKind": "teacher",
+        "independence": "same-source",
+        "referenceGroup": "fenbi",
+        "reviewed": true,
+        "notes": "答案来源：小马哥方法论｜分别评析（合理处＋偏差）—结论；212 字口径（去空白）"
+      },
+      {
+        "referenceId": "q2-r3",
+        "organization": "粉笔·白鹭",
+        "answerText": "两种职业观各有可取，也各有偏颇。张先生——观点：职业只是一份工作，网上做有价值的事就是正业。可取：顺应网络潮流参与公益，把时间价值最大化，助人亦悦己。偏颇：以“有价值”消解职业边界，主次不分，工作时间频繁看手机，影响本职与人际关系。小胡——观点：年轻人要抓风口，风口意味着财富与名声。可取：敢试新事物，投身互联网新行业，主动寻求发展。偏颇：以财富名声为唯一标尺，随风口频繁跳槽，职业稳定性差，缺少责任沉淀。可见，职业观应与价值创造、责任担当相统一，而非以“有价值”或“风口”为单一尺度。",
+        "sourceName": "白鹭方法论",
+        "sourceUrl": null,
+        "sourceKind": "teacher",
+        "independence": "same-source",
+        "referenceGroup": "fenbi",
+        "reviewed": true,
+        "notes": "答案来源：白鹭方法论｜两对象分两栏，每栏“观点—可取—偏颇”三段式对齐；243 字口径（去空白）"
+      }
+    ],
+    "rubric": {
+      "rubricVersion": "2026-11-05.1",
+      "reviewMode": "coverage",
+      "points": [
+        {
+          "pointId": "q2-p1",
+          "label": "张先生：顺应网络潮流做公益，但主次不分",
+          "materialEvidence": [
+            {
+              "materialId": "m2",
+              "paragraphId": "m2-p1",
+              "quote": "沉迷网络几乎就是年轻人不务正业的代名词。",
+              "occurrence": null
+            }
+          ],
+          "referenceIds": [
+            "q2-r1"
+          ],
+          "note": "据参考答案第 1 个要点层次（人工拆条）"
+        },
+        {
+          "pointId": "q2-p2",
+          "label": "小胡：敢于尝试新行业，但追逐风口、稳定性差",
+          "materialEvidence": [
+            {
+              "materialId": "m2",
+              "paragraphId": "m2-p5",
+              "quote": "越来越受到风口的裹挟。",
+              "occurrence": null
+            }
+          ],
+          "referenceIds": [
+            "q2-r1"
+          ],
+          "note": "据参考答案第 2 个要点层次（人工拆条）"
+        },
+        {
+          "pointId": "q2-p3",
+          "label": "结论：承担社会责任、平衡工作生活",
+          "materialEvidence": [
+            {
+              "materialId": "m2",
+              "paragraphId": "m2-p3",
+              "quote": "也带给他人和社会更多回馈。",
+              "occurrence": null
+            }
+          ],
+          "referenceIds": [
+            "q2-r1"
+          ],
+          "note": "据参考答案第 3 个要点层次（人工拆条）"
+        },
+        {
+          "pointId": "q2-p4",
+          "label": "总评：两种职业观均有偏差，需理性看待",
+          "materialEvidence": [
+            {
+              "materialId": "m2",
+              "paragraphId": "m2-p1",
+              "quote": "他们大都利用课余、下班时间、周末和节假日在网上经营着新身份。",
+              "occurrence": null
+            }
+          ],
+          "referenceIds": [
+            "q2-r1"
+          ],
+          "note": "据参考答案第 4 个要点层次（人工拆条）"
+        }
+      ],
+      "essayCriteria": []
+    }
+  },
+  "answerNote": "参考答案说明：思路方面，本参考答案按照观点现象分析题“表态+分析论证+总结”的一般答题思路展开。内容方面，本参考答案分别对张先生的职业观与小胡的职业观进行了表态，并阐述了各自的意义和问题；最后进行了总结。词句表达方面，本参考答案加上了“但”“同时”“因此”等连接词来承接上下文。\n\n两版差异：小马哥版把两人的“合理—偏差”写进同一段叙述流，紧凑；白鹭版先点明各自观点原话，再分“可取／偏颇”，评析的对象更清楚。评析题最怕“只评不析”，白鹭版把“观点是什么”单列，扣题更实。",
+  "source": {
+    "volume": "02_综合分析题",
+    "sourceQuestionLabel": "第二题",
+    "answerOrigin": "fenbi",
+    "answerOriginNote": null
+  },
+  "rightsNote": "粉笔题库（已登录账号导出）参考答案与解析；仅个人本地学习，不公开、不分发。"
+}
