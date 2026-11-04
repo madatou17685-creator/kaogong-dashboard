@@ -2,7 +2,7 @@
 /**
  * 申论构建器（M18.1）
  *
- * 唯一输入：content/shenlun/src/paper.json
+ * 唯一输入：packages/tutorial/src/shenlun-bank/source/paper.json
  * 输出：content/shenlun/pages/*.json、outline.json、manifest.json
  *
  * 本脚本是 IO 薄壳：校验、投影、哈希与计数全部在 @kg/tutorial 的
@@ -33,7 +33,15 @@ import type { TutorialManifest } from "@kg/tutorial";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const CONTENT_DIR = path.join(ROOT, "content", "shenlun");
-const PAPER_PATH = path.join(CONTENT_DIR, "src", "paper.json");
+const PAPER_PATH = path.join(
+  ROOT,
+  "packages",
+  "tutorial",
+  "src",
+  "shenlun-bank",
+  "source",
+  "paper.json",
+);
 const PAGES_DIR = path.join(CONTENT_DIR, "pages");
 const MANIFEST_TUTORIAL_KEY = "shenlun/jiangsu-a-2025";
 
@@ -49,7 +57,7 @@ function parseArgs(argv: string[]): Args {
     else if (arg === "--help" || arg === "-h") {
       console.log(
         "用法：npm run tutorial:build:shenlun [-- --dry-run]\n" +
-          "输入：content/shenlun/src/paper.json；输出：pages/outline.json/manifest.json",
+          "输入：packages/tutorial/src/shenlun-bank/source/paper.json；输出：pages/outline.json/manifest.json",
       );
       process.exit(0);
     } else {
@@ -67,11 +75,15 @@ function main(): void {
   const args = parseArgs(process.argv.slice(2));
 
   if (!existsSync(PAPER_PATH)) {
-    console.error("缺少 content/shenlun/src/paper.json。");
+    console.error(
+      "缺少 packages/tutorial/src/shenlun-bank/source/paper.json。",
+    );
     console.error(
       "本命令只从真实 paper.json 生成页面，不会创建示例卷或 mock 内容。",
     );
-    console.error("请先按 content/shenlun/README.md 整理唯一内容源，再运行：");
+    console.error(
+      "请先按 docs/shenlun-bank.md 整理唯一内容源，再运行：",
+    );
     console.error("  npm run tutorial:build:shenlun");
     process.exitCode = 1;
     return;

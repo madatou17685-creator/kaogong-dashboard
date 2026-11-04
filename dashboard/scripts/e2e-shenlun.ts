@@ -67,6 +67,7 @@ const C1P1 = "/tutorials/shenlun/c1-p1";
 const C2P2 = "/tutorials/shenlun/c2-p2";
 const C3P0 = "/tutorials/shenlun/c3-p0";
 const HOME = "/tutorials";
+const HUB = "/shenlun";
 
 function parseArgs(argv: string[]): Args {
   let base = "http://127.0.0.1:3108";
@@ -422,7 +423,10 @@ async function insertText(cdp: Cdp, text: string): Promise<void> {
 }
 
 async function readPaper() {
-  const file = path.join(PROJECT_ROOT, "content/shenlun/src/paper.json");
+  const file = path.join(
+    PROJECT_ROOT,
+    "packages/tutorial/src/shenlun-bank/source/paper.json",
+  );
   const raw: unknown = JSON.parse(readFileSync(file, "utf8"));
   const parsed = parseShenlunPaper(raw);
   if (!parsed.ok || !parsed.paper) {
@@ -906,50 +910,34 @@ async function runSubmitAndReview(
   check(reviewStep, "错因已保存", notedReview?.cause, "material-reading");
   check(reviewStep, "备注已保存", notedReview?.note, "E2E 备注");
 
-  // 首页 / 全卷复盘同步
-  await navigate(cdp, base, HOME);
+  // hub / 全卷复盘同步（M22.4：申论已从教程首页迁到 /shenlun）
+  await navigate(cdp, base, HUB);
   await waitForCondition(
     cdp,
-    "document.querySelector('[data-home-shenlun=\"reviewed\"]') !== null",
+    `document.querySelector('[data-shenlun-kpi="answered"]') !== null`,
     10_000,
   );
   await sleep(500);
-  check(
-    reviewStep,
-    "首页完成复盘 1/4",
-    await evaluate<string>(
-      cdp,
-      "document.querySelector('[data-home-shenlun=\"reviewed\"]').textContent.trim()",
-    ),
-    "1/4",
+  const hubAnswered = await evaluate<string>(
+    cdp,
+    `document.querySelector('[data-shenlun-kpi="answered"]')?.innerText ?? ""`,
   );
-  check(
-    reviewStep,
-    "首页待改进 0",
-    await evaluate<string>(
-      cdp,
-      "document.querySelector('[data-home-shenlun=\"pending\"]').textContent.trim()",
-    ),
-    "0",
+  const hubWeak = await evaluate<string>(
+    cdp,
+    `document.querySelector('[data-shenlun-kpi="weak"]')?.innerText ?? ""`,
   );
-  check(
-    reviewStep,
-    "首页待自评 0",
-    await evaluate<string>(
-      cdp,
-      "document.querySelector('[data-home-shenlun=\"unreviewed\"]').textContent.trim()",
-    ),
-    "0",
+  const hubQ1Text = await evaluate<string>(
+    cdp,
+    `[...document.querySelectorAll('a[href="/shenlun/q/jiangsu-a-2025/q1"]')].map(function (a) { return a.textContent || ""; }).join(" ")`,
   );
-  check(
+  checkTrue(
     reviewStep,
-    "首页自评覆盖 5/5",
-    await evaluate<string>(
-      cdp,
-      "document.querySelector('[data-home-shenlun=\"coverage\"]').textContent.trim()",
-    ),
-    "5/5",
+    "hub 专项作答 1/28",
+    hubAnswered.includes("1") && hubAnswered.includes("/ 28 题"),
   );
+  checkTrue(reviewStep, "hub 待改进 0", hubWeak.includes("0"));
+  checkTrue(reviewStep, "hub 题目行已复盘", hubQ1Text.includes("已复盘"));
+  checkTrue(reviewStep, "hub 题目行要点 5/5", hubQ1Text.includes("要点 5/5"));
 
   await navigate(cdp, base, C3P0);
   await waitForCondition(
@@ -1050,48 +1038,36 @@ async function runSecondAttempt(
   );
   await sleep(800);
 
-  await navigate(cdp, base, HOME);
+  await navigate(cdp, base, HUB);
   await waitForCondition(
     cdp,
-    "document.querySelector('[data-home-shenlun=\"pending\"]') !== null",
+    `document.querySelector('[data-shenlun-kpi="weak"]') !== null`,
     10_000,
   );
   await sleep(500);
-  check(
-    step,
-    "首页待改进只取最新稿（1）",
-    await evaluate<string>(
-      cdp,
-      "document.querySelector('[data-home-shenlun=\"pending\"]').textContent.trim()",
-    ),
-    "1",
+  const hubWeak2 = await evaluate<string>(
+    cdp,
+    `document.querySelector('[data-shenlun-kpi="weak"]')?.innerText ?? ""`,
   );
-  check(
-    step,
-    "首页待自评 4（新稿未评完）",
-    await evaluate<string>(
-      cdp,
-      "document.querySelector('[data-home-shenlun=\"unreviewed\"]').textContent.trim()",
-    ),
-    "4",
+  const hubAnswered2 = await evaluate<string>(
+    cdp,
+    `document.querySelector('[data-shenlun-kpi="answered"]')?.innerText ?? ""`,
   );
-  check(
-    step,
-    "首页完成复盘回到 0/4（最新稿未评完）",
-    await evaluate<string>(
-      cdp,
-      "document.querySelector('[data-home-shenlun=\"reviewed\"]').textContent.trim()",
-    ),
-    "0/4",
+  const hubQ1Text2 = await evaluate<string>(
+    cdp,
+    `[...document.querySelectorAll('a[href="/shenlun/q/jiangsu-a-2025/q1"]')].map(function (a) { return a.textContent || ""; }).join(" ")`,
   );
-  check(
+  checkTrue(step, "hub 待改进只取最新稿（1）", hubWeak2.includes("1"));
+  checkTrue(
     step,
-    "首页自评覆盖 0/1",
-    await evaluate<string>(
-      cdp,
-      "document.querySelector('[data-home-shenlun=\"coverage\"]').textContent.trim()",
-    ),
-    "0/1",
+    "hub 题目行待自评 4（新稿未评完）",
+    hubQ1Text2.includes("待自评 4 点"),
+  );
+  checkTrue(step, "hub 题目行要点 1/5", hubQ1Text2.includes("要点 1/5"));
+  checkTrue(
+    step,
+    "hub 专项作答仍 1/28",
+    hubAnswered2.includes("1") && hubAnswered2.includes("/ 28 题"),
   );
 
   // 模拟 rubricVersion 变化：只保留历史快照，不错误比较、不重写历史
@@ -1547,20 +1523,18 @@ async function runOrphan(
     "1/4",
   );
 
-  await navigate(cdp, base, HOME);
+  await navigate(cdp, base, HUB);
   await waitForCondition(
     cdp,
-    "document.querySelector('[data-home-shenlun=\"orphans\"]') !== null",
+    `document.querySelector('[data-shenlun-kpi="answered"]') !== null`,
     10_000,
   );
-  checkTrue(
-    step,
-    "首页也提示 orphan",
-    await evaluate<boolean>(
-      cdp,
-      "document.querySelector('[data-home-shenlun=\"orphans\"]') !== null",
-    ),
+  await sleep(500);
+  const orphanRow = await evaluate<string>(
+    cdp,
+    `[...document.querySelectorAll('a[href="/shenlun/q/jiangsu-a-2025/q1"]')].map(function (a) { return a.textContent || ""; }).join(" ")`,
   );
+  checkTrue(step, "hub 题目行提示需重做", orphanRow.includes("需重做"));
 }
 
 async function runContinueAfterAnswer(
@@ -1568,45 +1542,45 @@ async function runContinueAfterAnswer(
   base: string,
   steps: Step[],
 ): Promise<void> {
-  const step = makeStep(HOME, "只有作答、未达 85% 阅读进度仍可续学");
+  const step = makeStep(HUB, "有作答但方法未读时 hub 仍给下一步");
   steps.push(step);
-  // 先回到最近作答页（不滚动 → 阅读进度 < 85%），再回首页看续学入口。
+  // 先回到最近作答页（不滚动 → 方法阅读进度仍为 0），再回 hub 看下一步。
   await navigate(cdp, base, C2P1);
   await sleep(500);
-  await navigate(cdp, base, HOME);
+  await navigate(cdp, base, HUB);
   await waitForCondition(
     cdp,
-    "document.querySelector('[data-home-shenlun=\"answered\"]') !== null",
+    `document.querySelector('[data-shenlun-kpi="answered"]') !== null`,
     10_000,
   );
   await sleep(500);
   const answered = await evaluate<string>(
     cdp,
-    "document.querySelector('[data-home-shenlun=\"answered\"]').textContent.trim()",
+    `document.querySelector('[data-shenlun-kpi="answered"]')?.innerText ?? ""`,
   );
   checkTrue(step, "已作答题数 > 0", !answered.startsWith("0/"));
   checkTrue(
     step,
-    "继续学习入口存在",
+    "下一步入口存在",
     await evaluate<boolean>(
       cdp,
-      "Array.prototype.slice.call(document.querySelectorAll('a')).some(function (a) { return (a.textContent || '').includes('继续第'); })",
+      `document.querySelector('[data-shenlun-next] a') !== null`,
     ),
   );
   checkTrue(
     step,
-    "继续入口指向最近申论作答页",
+    "下一步优先方法未读",
     await evaluate<boolean>(
       cdp,
-      "Array.prototype.slice.call(document.querySelectorAll('a')).some(function (a) { var h = a.getAttribute('href') || ''; return h.indexOf('/tutorials/shenlun/c2-p1') === 0 && (a.textContent || '').includes('继续第'); })",
+      `(() => { var a = document.querySelector('[data-shenlun-next] a'); var h = a ? (a.getAttribute('href') || '') : ''; return h === '/shenlun/method/slm-01'; })()`,
     ),
   );
   checkTrue(
     step,
-    "已浏览仍为 0（未滚动到 85%）",
+    "方法阅读仍为 0/17",
     await evaluate<boolean>(
       cdp,
-      "document.body.innerText.includes('0/13')",
+      `(() => { var el = document.querySelector('[data-shenlun-kpi="method"]'); return el !== null && el.innerText.includes("/ 17 节"); })()`,
     ),
   );
 }

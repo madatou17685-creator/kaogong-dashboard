@@ -153,6 +153,13 @@ const ROUTES: RouteDef[] = [
     slug: "tutorials-shenlun-hub",
     seed: "shenlun",
   },
+  { path: "/shenlun", slug: "shenlun" },
+  { path: "/shenlun/bank", slug: "shenlun-bank" },
+  { path: "/shenlun/q/jiangsu-a-2024/q3", slug: "shenlun-q-2024-q3" },
+  { path: "/shenlun/papers", slug: "shenlun-papers" },
+  { path: "/shenlun/papers/jiangsu-a-2025", slug: "shenlun-paper-2025" },
+  { path: "/shenlun/method", slug: "shenlun-method" },
+  { path: "/shenlun/method/slm-01", slug: "shenlun-method-slm-01" },
   { path: "/suansuan", slug: "suansuan" },
   {
     path: "/suansuan/drill?mode=type&type=sum&count=3&practice=practice&seed=screenshot",
@@ -689,7 +696,7 @@ async function openDrawerAndMeasure(cdp: Cdp): Promise<Measurement | null> {
 function buildShenlunSeed(): string | null {
   const paperPath = path.join(
     PROJECT_ROOT,
-    "content/shenlun/src/paper.json",
+    "packages/tutorial/src/shenlun-bank/source/paper.json",
   );
   if (!existsSync(paperPath)) return null;
   const parsed = parseShenlunPaper(JSON.parse(readFileSync(paperPath, "utf8")));

@@ -108,31 +108,27 @@ const slh02 = (): CheckResult => {
   if (home === null) {
     problems.push(`${HOME_COMPONENT} 不可读`);
   } else {
-    if (!home.includes("mergeShenlun")) problems.push("首页缺少 mergeShenlun");
+    if (home.includes("ShenlunHubCard")) {
+      problems.push("首页仍引用 ShenlunHubCard");
+    }
+    if (home.includes("mergeShenlun")) {
+      problems.push("首页仍保留 mergeShenlun 分支");
+    }
     if (!home.includes('tutorial.tutorialKey !== "shenlun"')) {
       problems.push("首页未过滤 shenlun 卡");
     }
     if (!home.includes('tutorial.tutorialKey !== "shenlun-fangfa"')) {
       problems.push("首页未过滤 shenlun-fangfa 卡");
     }
-    if (!home.includes("ShenlunHubCard")) {
-      problems.push("首页未渲染合并后的申论大卡");
-    }
     if (!home.includes("visibleTutorials.map")) {
-      problems.push("首页未继续渲染其余教程卡");
+      problems.push("首页未渲染 6 张行测卡");
     }
-  }
-  const card = readText(HUB_CARD);
-  if (card === null) {
-    problems.push(`${HUB_CARD} 不可读`);
-  } else if (!card.includes('href="/tutorials/shenlun-hub"')) {
-    problems.push("合并卡未指向 /tutorials/shenlun-hub");
   }
   return {
     ok: problems.length === 0,
     detail:
       problems.length === 0
-        ? "registry 8 教程；首页合并申论两卡并保留其余 6 卡；合并卡指向 hub"
+        ? "registry 8 教程；首页已移除申论合并卡，只渲染 6 张行测卡"
         : problems.join("；"),
     ...(problems.length > 0
       ? { repro: "grep -n 'mergeShenlun\\|ShenlunHubCard' apps/web/src/components/tutorial/tutorial-home.tsx" }
@@ -576,7 +572,7 @@ const slh05 = (): CheckResult => {
 
   const hubCard = readText(HUB_CARD);
   const hubPage = readText(HUB_PAGE);
-  const home = readText(HOME_COMPONENT);
+  const bankHub = readText("apps/web/src/components/shenlun/hub-page.tsx");
   for (const [label, source] of [
     ["hub-card", hubCard],
     ["hub-page", hubPage],
@@ -588,15 +584,25 @@ const slh05 = (): CheckResult => {
       problems.push(`${label} 绕过 summary 直接调用 pickShenlunNextAction`);
     }
   }
-  if (home === null || !home.includes("ShenlunHubCard")) {
-    problems.push("首页未渲染 ShenlunHubCard");
+  if (bankHub === null) {
+    problems.push("apps/web/src/components/shenlun/hub-page.tsx 不可读");
+  } else {
+    const hasStats = bankHub.includes("buildShenlunBankStats");
+    const hasNext = bankHub.includes("buildShenlunBankNextAction");
+    const sharesStats =
+      /buildShenlunBankNextAction\(\s*\{[^}]*\bstats\b[^}]*\}\s*\)/s.test(
+        bankHub,
+      );
+    if (!hasStats || !hasNext || !sharesStats) {
+      problems.push("新 hub 的 KPI 与下一步动作未共用同一份 stats");
+    }
   }
 
   return {
     ok: problems.length === 0,
     detail:
       problems.length === 0
-        ? "method-start / method-continue / start / review / revise / draft / rework / retest / empty 分支正确；summary 与直接调用一致；首页与 hub 同源"
+        ? "method-start / method-continue / shenlun-start / shenlun-review / shenlun-revise / shenlun-draft / shenlun-rework / shenlun-retest / empty 分支正确；legacy hub summary 与直接调用一致；新 /shenlun hub 的 KPI 与下一步动作共用同一份 stats"
         : problems.join("；"),
     ...(problems.length > 0
       ? { repro: "node --test apps/web/src/lib/shenlun-hub-next-action.test.ts" }

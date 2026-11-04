@@ -1,0 +1,549 @@
+/**
+ * SBL 组：申论题库（M22.5）
+ *
+ * 只读：
+ *  - content/shenlun/bank/**（构建产物）
+ *  - packages/tutorial/src/shenlun-bank/source/**（作者态源）
+ *  - apps/web 路由/组件源码
+ * 不写文件、不读 localStorage、不发网络。
+ *
+ * SBL-01 题库产物完整
+ * SBL-02 2025 卷保真（现场重算 hash，不写死）
+ * SBL-03 入口与导航
+ * SBL-04 材料同屏
+ * SBL-05 口径分离
+ * SBL-06 无占位
+ * SBL-07 旧路由兼容
+ * SBL-08 内容规则
+ */
+import { existsSync, readFileSync, readdirSync } from "node:fs";
+import path from "node:path";
+import {
+  computeShenlunQuestionHash,
+  parseShenlunPaper,
+  type ShenlunBankManifest,
+  type ShenlunBankQuestion,
+  type ShenlunQuestion,
+} from "@kg/tutorial";
+import type { CheckGroup, CheckResult } from "./types.ts";
+
+const ROOT = process.cwd();
+const BANK_DIR = path.join(ROOT, "content", "shenlun", "bank");
+const SOURCE_DIR = path.join(
+  ROOT,
+  "packages",
+  "tutorial",
+  "src",
+  "shenlun-bank",
+  "source",
+);
+const QUESTION_DIR = path.join(BANK_DIR, "questions");
+const PAPER_DIR = path.join(BANK_DIR, "papers");
+const MANIFEST_PATH = path.join(BANK_DIR, "manifest.json");
+const SOURCE_PAPER = path.join(SOURCE_DIR, "paper.json");
+const PLACEHOLDER = /(TODO|\[待补充\]|TEST-)/u;
+const FORBIDDEN_METRICS = ["正确率", "预测分", "掌握度", "得分"] as const;
+
+function readText(relative: string): string | null {
+  const file = path.join(ROOT, relative);
+  return existsSync(file) ? readFileSync(file, "utf8") : null;
+}
+
+function readJson<T>(file: string): T | null {
+  if (!existsSync(file)) return null;
+  try {
+    return JSON.parse(readFileSync(file, "utf8")) as T;
+  } catch {
+    return null;
+  }
+}
+
+function manifest(): ShenlunBankManifest | null {
+  return readJson<ShenlunBankManifest>(MANIFEST_PATH);
+}
+
+function questionPath(questionKey: string): string {
+  const [paperId, questionId] = questionKey.split("/");
+  return path.join(QUESTION_DIR, paperId ?? "", `${questionId ?? ""}.json`);
+}
+
+function readQuestion(questionKey: string): ShenlunBankQuestion | null {
+  return readJson<ShenlunBankQuestion>(questionPath(questionKey));
+}
+
+function listFiles(dir: string, suffix: string): string[] {
+  if (!existsSync(dir)) return [];
+  return readdirSync(dir, { withFileTypes: true }).flatMap((entry) => {
+    const file = path.join(dir, entry.name);
+    if (entry.isDirectory()) return listFiles(file, suffix);
+    return entry.name.endsWith(suffix) ? [file] : [];
+  });
+}
+
+const SBL_01 = (): CheckResult => {
+  const data = manifest();
+  if (data === null) {
+    return {
+      ok: false,
+      detail: "缺少 content/shenlun/bank/manifest.json",
+      repro: "npm run shenlun:bank:build",
+    };
+  }
+  const problems: string[] = [];
+  if (data.counts.questions !== 28) {
+    problems.push(`题量 ${data.counts.questions}，期望 28`);
+  }
+  if (data.counts.papers !== 10) {
+    problems.push(`卷数 ${data.counts.papers}，期望 10`);
+  }
+  if (data.counts.completePapers !== 5) {
+    problems.push(`完整卷 ${data.counts.completePapers}，期望 5`);
+  }
+  const expectedTypes: Record<string, number> = {
+    归纳概括: 5,
+    综合分析: 8,
+    公文写作: 9,
+    综合写作: 6,
+  };
+  for (const [type, expected] of Object.entries(expectedTypes)) {
+    const actual = data.counts.byQuestionType[type] ?? 0;
+    if (actual !== expected) {
+      problems.push(`${type} ${actual}，期望 ${expected}`);
+    }
+  }
+  const keys = new Set<string>();
+  for (const question of data.questions) {
+    const questionId = question.questionKey.split("/")[1] ?? "";
+    if (question.questionKey !== `${question.paperId}/${questionId}`) {
+      problems.push(`${question.questionKey} 与 paperId/questionId 不一致`);
+    }
+    if (keys.has(question.questionKey)) {
+      problems.push(`questionKey 重复：${question.questionKey}`);
+    }
+    keys.add(question.questionKey);
+    const entry = readQuestion(question.questionKey);
+    if (entry === null) {
+      problems.push(`缺少单题文件：${question.questionKey}`);
+      continue;
+    }
+    if (entry.questionKey !== question.questionKey) {
+      problems.push(`${question.questionKey} 单题文件 questionKey 不一致`);
+    }
+    if (entry.question.questionId !== questionId) {
+      problems.push(`${question.questionKey} questionId 不一致`);
+    }
+    if (entry.paperId !== question.paperId) {
+      problems.push(`${question.questionKey} paperId 不一致`);
+    }
+  }
+  if (listFiles(QUESTION_DIR, ".json").length !== 28) {
+    problems.push(`questions 目录 ${listFiles(QUESTION_DIR, ".json").length} 个文件，期望 28`);
+  }
+  if (listFiles(PAPER_DIR, ".json").length !== 10) {
+    problems.push(`papers 目录 ${listFiles(PAPER_DIR, ".json").length} 个文件，期望 10`);
+  }
+  if (keys.size !== 28) {
+    problems.push(`questionKey 唯一数 ${keys.size}，期望 28`);
+  }
+  return {
+    ok: problems.length === 0,
+    detail:
+      problems.length === 0
+        ? "28 题 / 10 卷（完整 5）；题型 5/8/9/6；questionKey 唯一且 = paperId/questionId"
+        : problems.slice(0, 8).join("；"),
+    ...(problems.length > 0
+      ? { repro: "npm run shenlun:bank:build && npm run verify -- --only=SBL-01" }
+      : {}),
+  };
+};
+
+const SBL_02 = (): CheckResult => {
+  const raw = readJson<unknown>(SOURCE_PAPER);
+  if (raw === null) {
+    return {
+      ok: false,
+      detail: "缺少 source/paper.json",
+      repro: "ls packages/tutorial/src/shenlun-bank/source/paper.json",
+    };
+  }
+  const parsed = parseShenlunPaper(raw);
+  if (!parsed.ok || parsed.paper === null) {
+    return {
+      ok: false,
+      detail: `paper.json 校验失败：${parsed.errors.slice(0, 3).join("；")}`,
+      repro: "npm run shenlun:bank:build -- --dry-run",
+    };
+  }
+  const data = manifest();
+  const byKey = new Map(
+    (data?.questions ?? []).map((question) => [question.questionKey, question]),
+  );
+  const problems: string[] = [];
+  for (const question of parsed.paper.questions) {
+    const questionKey = `${parsed.paper.paperId}/${question.questionId}`;
+    const entry = readQuestion(questionKey);
+    if (entry === null) {
+      problems.push(`${questionKey} 缺少单题文件`);
+      continue;
+    }
+    const expected = computeShenlunQuestionHash(question);
+    const actual = computeShenlunQuestionHash(entry.question);
+    if (actual !== expected) {
+      problems.push(`${questionKey} hash ${actual.slice(0, 12)} ≠ 源 ${expected.slice(0, 12)}`);
+    }
+    const manifestHash = byKey.get(questionKey)?.questionHash;
+    if (manifestHash !== undefined && manifestHash !== actual) {
+      problems.push(`${questionKey} manifest hash 与单题不符`);
+    }
+  }
+  return {
+    ok: problems.length === 0,
+    detail:
+      problems.length === 0
+        ? `2025 ${parsed.paper.questions.length}/${parsed.paper.questions.length} 题 hash 与 source/paper.json 现场重算一致`
+        : problems.join("；"),
+    ...(problems.length > 0
+      ? { repro: "npm run verify -- --only=SBL-02" }
+      : {}),
+  };
+};
+
+const SBL_03 = (): CheckResult => {
+  const problems: string[] = [];
+  const route = "apps/web/src/app/(dashboard)/shenlun/page.tsx";
+  if (!existsSync(path.join(ROOT, route))) problems.push(`缺少路由 ${route}`);
+  const shell = readText("apps/web/src/components/app-shell.tsx");
+  if (shell === null) {
+    problems.push("app-shell.tsx 不可读");
+  } else {
+    if (!shell.includes('href: "/shenlun"')) {
+      problems.push('app-shell 缺少 href: "/shenlun"');
+    }
+    if (!shell.includes('label: "申论"')) {
+      problems.push('app-shell 缺少 label: "申论"');
+    }
+  }
+  const home = readText("apps/web/src/components/tutorial/tutorial-home.tsx");
+  if (home === null) {
+    problems.push("tutorial-home.tsx 不可读");
+  } else if (home.includes("ShenlunHubCard")) {
+    problems.push("tutorial-home 仍引用 ShenlunHubCard");
+  }
+  return {
+    ok: problems.length === 0,
+    detail:
+      problems.length === 0
+        ? "/shenlun 路由存在；侧栏 href/label 正确；教程首页不再引用 ShenlunHubCard"
+        : problems.join("；"),
+    ...(problems.length > 0
+      ? { repro: "npm run verify -- --only=SBL-03" }
+      : {}),
+  };
+};
+
+const SBL_04 = (): CheckResult => {
+  const data = manifest();
+  if (data === null) {
+    return {
+      ok: false,
+      detail: "缺少 manifest",
+      repro: "npm run shenlun:bank:build",
+    };
+  }
+  const problems: string[] = [];
+  const page = readText(
+    "apps/web/src/app/(dashboard)/shenlun/q/[paperId]/[questionId]/page.tsx",
+  );
+  if (page === null) {
+    problems.push("作答页 RSC 不可读");
+  } else if (!page.includes('materialMode="inline"')) {
+    problems.push('作答页未使用 materialMode="inline"');
+  }
+  const workspace = readText(
+    "apps/web/src/components/shenlun/hub-answer-workspace.tsx",
+  );
+  if (workspace === null) {
+    problems.push("hub-answer-workspace 不可读");
+  } else if (workspace.includes("/c1-p")) {
+    problems.push("workspace 出现 /c1-p 伪造链接");
+  }
+  for (const question of data.questions) {
+    const entry = readQuestion(question.questionKey);
+    if (entry === null) {
+      problems.push(`${question.questionKey} 缺单题`);
+      continue;
+    }
+    const ids = entry.materials.map((material) => material.materialId);
+    if (ids.length !== entry.question.materialIds.length) {
+      problems.push(`${question.questionKey} materials 与 materialIds 数量不符`);
+    }
+    if (ids.join(",") !== entry.question.materialIds.join(",")) {
+      problems.push(`${question.questionKey} materials 顺序与 materialIds 不符`);
+    }
+    if (entry.materials.some((material) => material.paragraphs.length === 0)) {
+      problems.push(`${question.questionKey} 存在空材料`);
+    }
+  }
+  return {
+    ok: problems.length === 0,
+    detail:
+      problems.length === 0
+        ? "作答页 materialMode=inline；28 题 materials 与 materialIds 一一对应；无 /c1-p 链接"
+        : problems.slice(0, 8).join("；"),
+    ...(problems.length > 0
+      ? { repro: "npm run verify -- --only=SBL-04" }
+      : {}),
+  };
+};
+
+const SBL_05 = (): CheckResult => {
+  const problems: string[] = [];
+  const stats = readText("apps/web/src/lib/shenlun-bank-stats.ts");
+  if (stats === null) {
+    problems.push("shenlun-bank-stats.ts 不可读");
+  } else {
+    if (!stats.includes("byType")) problems.push("统计模块缺少 byType");
+    if (!stats.includes("byPaper")) problems.push("统计模块缺少 byPaper");
+  }
+  const files = [
+    ...listFiles(
+      path.join(ROOT, "apps/web/src/components/shenlun"),
+      ".tsx",
+    ).filter((file) => {
+      const name = path.basename(file);
+      return (
+        name.startsWith("hub-") ||
+        name === "bank-page.tsx" ||
+        name === "paper-overview.tsx" ||
+        name === "papers-page.tsx" ||
+        name === "method-catalog.tsx" ||
+        name === "use-shenlun-bank-progress.ts"
+      );
+    }),
+    ...listFiles(path.join(ROOT, "apps/web/src/lib"), ".ts").filter((file) => {
+      const name = path.basename(file);
+      return name.startsWith("shenlun-bank");
+    }),
+    ...listFiles(
+      path.join(ROOT, "apps/web/src/app/(dashboard)/shenlun"),
+      ".tsx",
+    ),
+    path.join(ROOT, "packages/tutorial/src/shenlun-bank.ts"),
+    path.join(ROOT, "packages/tutorial/src/shenlun-bank-io.ts"),
+    path.join(ROOT, "scripts/build-shenlun-bank.ts"),
+  ];
+  let hits = 0;
+  for (const file of files) {
+    if (!existsSync(file)) continue;
+    const source = readFileSync(file, "utf8");
+    for (const term of FORBIDDEN_METRICS) {
+      if (source.includes(term)) {
+        hits += 1;
+        problems.push(`${path.relative(ROOT, file)} 出现「${term}」`);
+      }
+    }
+  }
+  return {
+    ok: problems.length === 0,
+    detail:
+      problems.length === 0
+        ? `byType/byPaper 同存；${files.length} 个新增文件 0 处能力评分字样`
+        : problems.slice(0, 8).join("；"),
+    ...(problems.length > 0
+      ? { repro: "grep -rn '正确率\\|预测分\\|掌握度\\|得分' apps/web/src/components/shenlun apps/web/src/lib/shenlun-bank*.ts" }
+      : {}),
+  };
+};
+
+const SBL_06 = (): CheckResult => {
+  const data = manifest();
+  if (data === null) {
+    return {
+      ok: false,
+      detail: "缺少 manifest",
+      repro: "npm run shenlun:bank:build",
+    };
+  }
+  const problems: string[] = [];
+  for (const question of data.questions) {
+    const entry = readQuestion(question.questionKey);
+    if (entry === null) {
+      problems.push(`${question.questionKey} 缺单题`);
+      continue;
+    }
+    const q: ShenlunQuestion = entry.question;
+    if (q.prompt.trim().length === 0) {
+      problems.push(`${question.questionKey} 空题干`);
+    }
+    if (entry.materials.length === 0) {
+      problems.push(`${question.questionKey} 空材料`);
+    }
+    for (const material of entry.materials) {
+      if (material.paragraphs.length === 0) {
+        problems.push(`${question.questionKey}/${material.materialId} 空段落`);
+      }
+      for (const paragraph of material.paragraphs) {
+        if (PLACEHOLDER.test(paragraph.text)) {
+          problems.push(`${question.questionKey}/${paragraph.paragraphId} 占位`);
+        }
+      }
+    }
+    const texts = [
+      q.title,
+      q.prompt,
+      ...q.requirements,
+      ...q.references.map((reference) => reference.answerText),
+      ...q.rubric.points.map((point) => point.label),
+      entry.answerNote ?? "",
+    ];
+    if (texts.some((text) => PLACEHOLDER.test(text))) {
+      problems.push(`${question.questionKey} 含占位文本`);
+    }
+    if (q.references.some((reference) => reference.answerText.trim().length === 0)) {
+      problems.push(`${question.questionKey} 空参考答案`);
+    }
+  }
+  return {
+    ok: problems.length === 0,
+    detail:
+      problems.length === 0
+        ? `${data.questions.length} 题无 TODO / 待补充 / TEST- / 空题干 / 空材料 / 空答案`
+        : problems.slice(0, 8).join("；"),
+    ...(problems.length > 0
+      ? { repro: "npm run verify -- --only=SBL-06" }
+      : {}),
+  };
+};
+
+const SBL_07 = (): CheckResult => {
+  const problems: string[] = [];
+  const routes = [
+    "apps/web/src/app/(dashboard)/tutorials/shenlun-hub/page.tsx",
+    "apps/web/src/app/(dashboard)/tutorials/[tutorialKey]/[pageId]/page.tsx",
+    "apps/web/src/app/(dashboard)/tutorials/[tutorialKey]/page.tsx",
+  ];
+  for (const route of routes) {
+    if (!existsSync(path.join(ROOT, route))) problems.push(`缺少 ${route}`);
+  }
+  const content = [
+    "content/shenlun/pages/c2-p1.json",
+    "content/shenlun-fangfa/pages/slm-01.json",
+  ];
+  for (const file of content) {
+    if (!existsSync(path.join(ROOT, file))) problems.push(`缺少 ${file}`);
+  }
+  return {
+    ok: problems.length === 0,
+    detail:
+      problems.length === 0
+        ? "/tutorials/shenlun-hub、/tutorials/shenlun/c2-p1、/tutorials/shenlun-fangfa/slm-01 路由与内容均存在"
+        : problems.join("；"),
+    ...(problems.length > 0
+      ? { repro: "npm run verify -- --only=SBL-07" }
+      : {}),
+  };
+};
+
+const SBL_08 = (): CheckResult => {
+  const data = manifest();
+  if (data === null) {
+    return {
+      ok: false,
+      detail: "缺少 manifest",
+      repro: "npm run shenlun:bank:build",
+    };
+  }
+  const problems: string[] = [];
+  let publicCount = 0;
+  let newFormatCount = 0;
+  let essayCount = 0;
+  let partialCount = 0;
+
+  for (const question of data.questions) {
+    const entry = readQuestion(question.questionKey);
+    if (entry === null) {
+      problems.push(`${question.questionKey} 缺单题`);
+      continue;
+    }
+    if (entry.year === 2026) {
+      publicCount += 1;
+      if (entry.source.answerOrigin !== "public-analysis") {
+        problems.push(`${question.questionKey} 2026 来源非 public-analysis`);
+      }
+      if (!entry.rightsNote.trim()) {
+        problems.push(`${question.questionKey} 2026 rightsNote 为空`);
+      }
+      if (!entry.source.answerOriginNote?.trim()) {
+        problems.push(`${question.questionKey} 2026 answerOriginNote 为空`);
+      }
+    }
+    if (entry.question.questionType === "公文写作") {
+      const label = entry.question.rubric.points[0]?.label ?? "";
+      if (entry.questionKey === "jiangsu-a-2025/q3") {
+        if (!label.includes("标题") || !label.includes("导语")) {
+          problems.push(`${question.questionKey} 遗留格式点未同时含标题/导语`);
+        }
+      } else {
+        newFormatCount += 1;
+        if (!label.startsWith("格式：")) {
+          problems.push(`${question.questionKey} 公文首点非「格式：」`);
+        }
+      }
+    }
+    if (entry.question.questionType === "综合写作") {
+      essayCount += 1;
+      const criteria = entry.question.rubric.essayCriteria;
+      if (criteria.length !== 5) {
+        problems.push(`${question.questionKey} 作文维度 ${criteria.length}，期望 5`);
+      }
+      const ids = criteria.map((criterion) => criterion.criterionId);
+      const expected = [1, 2, 3, 4, 5].map(
+        (index) => `${entry.question.questionId}-e${index}`,
+      );
+      if (ids.join(",") !== expected.join(",")) {
+        problems.push(`${question.questionKey} 维度 id 非 ${expected.join("/")}`);
+      }
+    }
+  }
+
+  for (const paper of data.papers) {
+    if (paper.complete) continue;
+    partialCount += 1;
+    if (paper.missingQuestionIds.length === 0) {
+      problems.push(`${paper.paperId} 部分卷缺题清单为空`);
+    }
+  }
+
+  if (publicCount !== 4) problems.push(`2026 题 ${publicCount}，期望 4`);
+  if (newFormatCount !== 8) {
+    problems.push(`新公文格式点 ${newFormatCount}，期望 8`);
+  }
+  if (essayCount !== 6) problems.push(`作文 ${essayCount}，期望 6`);
+  if (partialCount !== 5) problems.push(`部分卷 ${partialCount}，期望 5`);
+
+  return {
+    ok: problems.length === 0,
+    detail:
+      problems.length === 0
+        ? `2026 4 题来源标注；公文 8 新格式点 + 2025 q3 遗留例外；作文 6×5 维度；部分卷 5 份缺题清单非空`
+        : problems.slice(0, 8).join("；"),
+    ...(problems.length > 0
+      ? { repro: "npm run verify -- --only=SBL-08" }
+      : {}),
+  };
+};
+
+export const shenlunBankGroup: CheckGroup = {
+  prefix: "SBL",
+  label: "申论题库",
+  checks: [
+    { id: "SBL-01", name: "题库产物完整", run: async () => SBL_01() },
+    { id: "SBL-02", name: "2025 卷保真", run: async () => SBL_02() },
+    { id: "SBL-03", name: "入口与导航", run: async () => SBL_03() },
+    { id: "SBL-04", name: "材料同屏", run: async () => SBL_04() },
+    { id: "SBL-05", name: "口径分离", run: async () => SBL_05() },
+    { id: "SBL-06", name: "无占位内容", run: async () => SBL_06() },
+    { id: "SBL-07", name: "旧路由兼容", run: async () => SBL_07() },
+    { id: "SBL-08", name: "内容规则", run: async () => SBL_08() },
+  ],
+};

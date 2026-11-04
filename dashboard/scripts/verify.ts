@@ -13,7 +13,7 @@
  * 原则：所有断言来自任务书 §1 的实测值。数字对不上时**先诊断，不改断言**。
  *
  * 分组（对齐原有 check 函数，只搬家不改逻辑）：
- *   RPT 9 / HIS 8 / SES 11 / ANS 12 / SNP 9 / ERR 4 / INV 5 / RTY 5 / M2 38 / M4 11 / M5 4 / WEB 7 / TUT 17 / YAN 17 / XSL 20 / LUN 19 / TX 22 / SL 22 / SLM 23 / SLN 18 / SLH 5 / M15 5 / SS 14 = 305
+ *   RPT 9 / HIS 8 / SES 11 / ANS 12 / SNP 9 / ERR 4 / INV 5 / RTY 5 / M2 38 / M4 11 / M5 4 / WEB 7 / TUT 17 / YAN 17 / XSL 20 / LUN 19 / TX 22 / SL 22 / SLM 23 / SLN 18 / SLH 5 / SBL 8 / M15 5 / SS 14 = 313
  */
 import type { Check, CheckGroup, CheckResult } from "./checks/types.ts";
 import { reportGroup } from "./checks/report.ts";
@@ -30,6 +30,7 @@ import { m5Group } from "./checks/m5.ts";
 import { webGroup } from "./checks/web.ts";
 import { shenlunGroup } from "./checks/shenlun.ts";
 import { shenlunHubGroup } from "./checks/shenlun-hub.ts";
+import { shenlunBankGroup } from "./checks/shenlun-bank.ts";
 import { suansuanGroup } from "./checks/suansuan.ts";
 import {
   lunzhengGroup,
@@ -73,12 +74,13 @@ function parseArgs(argv: string[]): Args {
           "  --only=RPT,SES       跑两组",
           "  --only=RPT,!RPT-03   报告组但排除 03（8 条）",
           "  --only=SLH           只跑申论学习中心组（5 条）",
+          "  --only=SBL           只跑申论题库组（8 条）",
           "  --only=SS            只跑速算练习题库组（14 条）",
           "  --json               机器可读输出（用 npm run --silent，否则 npm banner 污染）",
           "",
           "规则：排除优先于包含；支持组前缀与精确 id 两级匹配。",
           "",
-          "分组：RPT 9 / HIS 8 / SES 11 / ANS 12 / SNP 9 / ERR 4 / INV 5 / RTY 5 / M2 38 / M4 11 / M5 4 / WEB 7 / TUT 17 / YAN 17 / XSL 20 / LUN 19 / TX 22 / SL 22 / SLM 23 / SLN 18 / SLH 5 / M15 5 / SS 14 = 305",
+          "分组：RPT 9 / HIS 8 / SES 11 / ANS 12 / SNP 9 / ERR 4 / INV 5 / RTY 5 / M2 38 / M4 11 / M5 4 / WEB 7 / TUT 17 / YAN 17 / XSL 20 / LUN 19 / TX 22 / SL 22 / SLM 23 / SLN 18 / SLH 5 / SBL 8 / M15 5 / SS 14 = 313",
         ].join("\n"),
       );
       process.exit(0);
@@ -179,6 +181,7 @@ async function main(): Promise<void> {
     shenlunFangfaGroup,
     shenlunGroup,
     shenlunHubGroup,
+    shenlunBankGroup,
     m15Group,
     suansuanGroup,
   ];
