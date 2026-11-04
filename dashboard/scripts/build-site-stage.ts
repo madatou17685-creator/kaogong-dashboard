@@ -195,6 +195,12 @@ async function buildContent(): Promise<ModuleStats[]> {
       }
     }
 
+    // 申论题库（M22）：Web 从 content/shenlun/bank/** 读取，纯 JSON、无图片引用
+    const bankSrc = path.join(srcDir, "bank");
+    if (existsSync(bankSrc)) {
+      cpSync(bankSrc, path.join(destDir, "bank"), { recursive: true });
+    }
+
     const stat: ModuleStats = {
       key: definition.key,
       pages,
@@ -398,6 +404,15 @@ function verifyStage(stats: ModuleStats[]): void {
     const raw = readFileSync(file, "utf8");
     if (leftoverRe.test(raw)) {
       fail(`仍存在未改写的图片引用：${path.relative(STAGE, file)}`);
+    }
+  }
+
+  // 子目录内容（如申论题库）也必须进入 stage，否则线上会显示“题库未构建”
+  for (const definition of TUTORIAL_REGISTRY) {
+    const srcBank = path.join(CONTENT_ROOT, definition.contentDirName, "bank");
+    const destBank = path.join(STAGE, "content", definition.contentDirName, "bank");
+    if (existsSync(srcBank) && !existsSync(path.join(destBank, "manifest.json"))) {
+      fail(`内容子目录未打包：content/${definition.contentDirName}/bank`);
     }
   }
 
