@@ -1803,7 +1803,7 @@ export const shenlunFangfaGroup = createTutorialGroup({
     },
     {
       id: "SLM-24",
-      name: "真题带做：7 条注册 / 3 节接入 / Q1 共享 / 引用与实战链接",
+      name: "真题带做：7 条注册 / 4 节接入 / 题型映射 / 引用与实战链接",
       run: async (): Promise<CheckResult> => {
         const definition = getTutorialDefinition("shenlun-fangfa");
         if (!definition) {
@@ -1831,26 +1831,75 @@ export const shenlunFangfaGroup = createTutorialGroup({
         if (SHENLUN_GUIDES.length !== 7) {
           problems.push(`guide 注册 ${SHENLUN_GUIDES.length} 条，期望 7`);
         }
-        if (available.length !== 3) {
-          problems.push(`可带做 ${available.length} 节，期望 3（Q1 三节）`);
+        if (available.length !== 4) {
+          problems.push(`可带做 ${available.length} 节，期望 4（Q1 三节 + Q2）`);
         }
-        if (SHENLUN_GUIDES.filter((guide) => guide.steps.length === 0).length !== 4) {
-          problems.push("待接入 guide 不是 4 节");
+        if (SHENLUN_GUIDES.filter((guide) => guide.steps.length === 0).length !== 3) {
+          problems.push("待接入 guide 不是 3 节（slm-09 / slm-13 / slm-14）");
         }
 
-        const q1PageIds = ["slm-03", "slm-04", "slm-06"];
-        const q1Guides = available.filter((guide) =>
-          q1PageIds.includes(guide.methodPageId),
-        );
-        if (q1Guides.length !== 3) {
-          problems.push(`Q1 带做 ${q1Guides.length} 节，期望 3`);
-        }
-        for (const guide of q1Guides) {
-          if (guide.questionKey !== "jiangsu-a-2025/q1") {
-            problems.push(`${guide.guideId} questionKey=${guide.questionKey}`);
+        const expectedByPage = new Map<
+          string,
+          { guideId: string; questionKey: string; questionType: string; href: string }
+        >([
+          [
+            "slm-03",
+            {
+              guideId: "slm-03-q1-review",
+              questionKey: "jiangsu-a-2025/q1",
+              questionType: "归纳概括",
+              href: "/shenlun/q/jiangsu-a-2025/q1",
+            },
+          ],
+          [
+            "slm-04",
+            {
+              guideId: "slm-04-q1-reading",
+              questionKey: "jiangsu-a-2025/q1",
+              questionType: "归纳概括",
+              href: "/shenlun/q/jiangsu-a-2025/q1",
+            },
+          ],
+          [
+            "slm-06",
+            {
+              guideId: "slm-06-q1-summary",
+              questionKey: "jiangsu-a-2025/q1",
+              questionType: "归纳概括",
+              href: "/shenlun/q/jiangsu-a-2025/q1",
+            },
+          ],
+          [
+            "slm-07",
+            {
+              guideId: "slm-07-q2-analysis",
+              questionKey: "jiangsu-a-2023/q2",
+              questionType: "综合分析",
+              href: "/shenlun/q/jiangsu-a-2023/q2",
+            },
+          ],
+        ]);
+
+        for (const guide of available) {
+          const expected = expectedByPage.get(guide.methodPageId);
+          if (!expected) {
+            problems.push(`${guide.guideId} 不在预期的 5 节映射内`);
+            continue;
           }
-          if (guide.practiceHref !== "/shenlun/q/jiangsu-a-2025/q1") {
-            problems.push(`${guide.guideId} practiceHref=${guide.practiceHref}`);
+          if (guide.guideId !== expected.guideId) {
+            problems.push(
+              `${guide.methodPageId} guideId=${guide.guideId}，期望 ${expected.guideId}`,
+            );
+          }
+          if (guide.questionKey !== expected.questionKey) {
+            problems.push(
+              `${guide.guideId} questionKey=${guide.questionKey}，期望 ${expected.questionKey}`,
+            );
+          }
+          if (guide.practiceHref !== expected.href) {
+            problems.push(
+              `${guide.guideId} practiceHref=${guide.practiceHref}，期望 ${expected.href}`,
+            );
           }
           const page = pages.find((entry) => entry.id === guide.methodPageId);
           const block = page?.blocks.find(
@@ -1866,6 +1915,11 @@ export const shenlunFangfaGroup = createTutorialGroup({
             );
           }
         }
+        if (available.length !== expectedByPage.size) {
+          problems.push(
+            `可带做节数与映射不一致：${available.length} vs ${expectedByPage.size}`,
+          );
+        }
 
         const { snapshots, problems: bankProblems } = loadGuideBankSnapshots();
         problems.push(...bankProblems);
@@ -1880,6 +1934,15 @@ export const shenlunFangfaGroup = createTutorialGroup({
             if (!snapshot) {
               problems.push(`${guide.guideId} 没有题库快照`);
               continue;
+            }
+            const expected = expectedByPage.get(guide.methodPageId);
+            if (
+              expected &&
+              snapshot.entry.question.questionType !== expected.questionType
+            ) {
+              problems.push(
+                `${guide.guideId} 题型=${snapshot.entry.question.questionType}，期望 ${expected.questionType}`,
+              );
             }
             const built = buildShenlunGuidedProjection(
               guide,
@@ -1918,7 +1981,7 @@ export const shenlunFangfaGroup = createTutorialGroup({
         }
         return {
           ok: true,
-          detail: `7 条注册 / ${available.length} 节可带做 / 4 节待接入；Q1 三节共享 jiangsu-a-2025/q1；引用、证据与实战链接全部命中`,
+          detail: `7 条注册 / ${available.length} 节可带做 / 3 节待接入；Q1 共享、Q2 综合分析映射正确；引用、证据与实战链接全部命中`,
         };
       },
     },

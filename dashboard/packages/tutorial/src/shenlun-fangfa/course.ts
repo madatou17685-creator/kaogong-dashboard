@@ -1091,7 +1091,12 @@ const SLM07: RawPage = {
       { id: "slm-07-nav-3", label: "按偏向展开", targetBlockId: "slm-07-compare" },
       { id: "slm-07-nav-4", label: "作答顺序", targetBlockId: "slm-07-flow" },
       { id: "slm-07-nav-5", label: "3W 说明", targetBlockId: "slm-07-warning" },
-      { id: "slm-07-nav-6", label: "Q2 示范", targetBlockId: "slm-07-example-intro" },
+      { id: "slm-07-nav-6", label: "真题带做", targetBlockId: "slm-07-guided" },
+      {
+        id: "slm-07-nav-7",
+        label: "2025 Q2 对照",
+        targetBlockId: "slm-07-example-intro",
+      },
     ],
   },
   blocks: [
@@ -1245,18 +1250,26 @@ const SLM07: RawPage = {
       ],
     },
     {
+      id: "slm-07-guided",
+      type: "shenlun-guided",
+      guideId: "slm-07-q2-analysis",
+    },
+    {
       id: "slm-07-example-intro",
       type: "prose",
-      title: "用 Q2 参考答案看总括与展开",
+      title: "2025 Q2 参考答案：另一种「综合分析」示范",
       paragraphs: [
         p(
-          t("下面这段是《申论 · 2025 江苏 A 卷》Q2 的参考答案", "strong"),
+          t("上面带做的是 2023 Q2「游必有方」，下面这段是《申论 · 2025 江苏 A 卷》Q2 的参考答案", "strong"),
           t(
             "（粉笔题库版，同源组 1；referenceGroup=fenbi，independence=same-source）。页面只称参考答案，同源组内不构成独立机构共识。",
           ),
         ),
         plain(
-          "Q2 问「如何让流量经济健康发展，谈谈你的理解和认识」，参考答案先总起，再按 B / Z / H 三城分述，最后收束。",
+          "这是另一道综合分析题，用来对照「总括—分层—收束」；不是上面带做的答案，也不提前泄露「游必有方」的完整答案。",
+        ),
+        plain(
+          "2025 Q2 问「如何让流量经济健康发展，谈谈你的理解和认识」，参考答案先总起，再按 B / Z / H 三城分述，最后收束。",
         ),
       ],
     },

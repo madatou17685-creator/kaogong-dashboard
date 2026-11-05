@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { isBlockOfType, type RawBlock } from "../raw-types.ts";
+import { isBlockOfType, type RawBlock, type RawPage } from "../raw-types.ts";
 import { SHENLUN_FANGFA_CHAPTERS } from "./course.ts";
 import {
   SHENLUN_FANGFA_DEFAULT_PAGE_ID,
@@ -244,6 +244,28 @@ test("M19.3 / M23.2：真实题干、材料与参考答案可追溯", () => {
   assert.match(pageText("slm-07"), /Q2 参考答案（粉笔题库版，同源组 1）/u);
   assert.match(pageText("slm-08"), /Q3 是公文，不是对策题/u);
   assert.match(pageText("slm-09"), /扬州市第三届大运河青年文创产业合作大会胜利召开/u);
+});
+
+test("M23.3：slm-07 带做块在 2025 Q2 静态对照之前", () => {
+  const pageById = (pageId: string): RawPage => {
+    const page = CONTENT.pages.find((entry) => entry.id === pageId);
+    assert.ok(page, `缺少 ${pageId}`);
+    return page;
+  };
+  const blockIndex = (pageId: string, blockId: string): number => {
+    const page = pageById(pageId);
+    return page.blocks.findIndex((block) => block.id === blockId);
+  };
+
+  assert.match(JSON.stringify(pageById("slm-07")), /"guideId":"slm-07-q2-analysis"/);
+
+  const slm07Guided = blockIndex("slm-07", "slm-07-guided");
+  const slm07Static = blockIndex("slm-07", "slm-07-example-intro");
+  assert.ok(slm07Guided >= 0 && slm07Static >= 0, "slm-07 带做或静态对照缺失");
+  assert.ok(
+    slm07Guided < slm07Static,
+    "slm-07 带做必须排在 2025 Q2 静态对照之前",
+  );
 });
 
 test("M19.4：双视角同源对照与 Q4 五维映射", () => {

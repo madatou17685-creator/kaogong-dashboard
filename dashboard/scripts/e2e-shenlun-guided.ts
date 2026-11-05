@@ -7,10 +7,11 @@
  *
  * 覆盖：
  *  - slm-06 完整走通：单选（错→改对）→ 单选 → 排序 → 草稿 → 草稿 → 单选
- *  - 两级提示、证据揭示、参考中间产物、完整参考答案
+ *  - slm-07 完整走通：句意草稿 → 事例多选 → 怎么办单选 → 结构排序 → 收束草稿 → 3W 单选
+ *  - 两级提示、证据揭示、参考中间产物、完整参考答案只在最后一步
  *  - 下一步 / 上一步修改 / 刷新恢复 / 重新开始（二次确认）
- *  - 跳转 /shenlun/q/jiangsu-a-2025/q1
- *  - slm-03 / slm-04 带做入口与页内锚点
+ *  - 跳转 /shenlun/q/jiangsu-a-2025/q1、/shenlun/q/jiangsu-a-2023/q2
+ *  - slm-03 / slm-04 带做入口与页内锚点；目录累计 0→1/7
  *  - 带做不写 kg:shenlun:v1、不自测 answers、不自动标记已读
  *  - 0 外部请求 / 0 非 GET / 0 页面异常 / 0 console error
  */
@@ -280,11 +281,23 @@ async function clickByAriaLabel(cdp: Cdp, label: string): Promise<boolean> {
       const el = Array.from(document.querySelectorAll("[aria-label]")).find(
         (node) => node.getAttribute("aria-label") === ${JSON.stringify(label)},
       );
-      if (!(el instanceof HTMLElement)) return false;
+      if (!el) return false;
       el.click();
       return true;
     })()`,
   );
+}
+
+async function pickAndSubmit(
+  cdp: Cdp,
+  keys: readonly string[],
+): Promise<void> {
+  for (const key of keys) {
+    await clickSelector(cdp, `[data-guided-option="${key}"] input`);
+    await sleep(80);
+  }
+  await clickSelector(cdp, "[data-guided-submit]");
+  await sleep(250);
 }
 
 async function typeDraft(cdp: Cdp, text: string): Promise<boolean> {
@@ -861,7 +874,7 @@ async function main(): Promise<void> {
         cdp,
         `document.querySelectorAll('[data-guided-flag="available"]').length`,
       ),
-      2,
+      3,
     );
     check(
       catalogStep,
@@ -870,7 +883,7 @@ async function main(): Promise<void> {
         cdp,
         `document.querySelectorAll('[data-guided-flag="planned"]').length`,
       ),
-      4,
+      3,
     );
     check(
       catalogStep,
@@ -993,7 +1006,268 @@ async function main(): Promise<void> {
     }
     steps.push(otherStep);
 
-    // 12. 390 响应式
+    // 12. slm-07 2023 Q2 综合分析完整路径
+    const analysisStep = makeStep(
+      "/shenlun/method/slm-07",
+      "2023 Q2 综合分析完整带做",
+    );
+    await navigate(cdp, args.base, "/shenlun/method/slm-07");
+    checkTrue(
+      analysisStep,
+      "带做区出现",
+      await waitForCondition(
+        cdp,
+        guidedReadyExpression("slm-07-q2-analysis"),
+        15_000,
+      ),
+    );
+    check(
+      analysisStep,
+      "当前步骤",
+      await evaluate<string | null>(
+        cdp,
+        `document.querySelector('[data-shenlun-guided]')?.getAttribute('data-guided-step')`,
+      ),
+      "1",
+    );
+    checkTrue(
+      analysisStep,
+      "页内锚点",
+      await evaluate<boolean>(
+        cdp,
+        `!!document.querySelector('a[href="#tutorial-block-slm-07-guided"]')`,
+      ),
+    );
+    checkTrue(
+      analysisStep,
+      "题干来自题库（游必有方 / 250字）",
+      await evaluate<boolean>(
+        cdp,
+        `(() => { const t = document.querySelector('[data-shenlun-guided]')?.textContent ?? ""; return t.includes("游必有方") && t.includes("250字左右"); })()`,
+      ),
+    );
+    checkTrue(
+      analysisStep,
+      "第一步展示 m5-p1 材料",
+      await evaluate<boolean>(
+        cdp,
+        `(document.querySelector('[data-shenlun-guided]')?.textContent ?? "").includes("几千年来一直是儒家文化的经典语录")`,
+      ),
+    );
+    check(
+      analysisStep,
+      "第一步不提前出现完整答案",
+      await evaluate<boolean>(
+        cdp,
+        `!!document.querySelector('[data-guided-reference]')`,
+      ),
+      false,
+    );
+    checkTrue(
+      analysisStep,
+      "输入句意草稿",
+      await typeDraft(
+        cdp,
+        "这句话今天强调孝亲敬老仍是前提，尽孝不必固守不远游，游必有方重在安排。",
+      ),
+    );
+    await sleep(700);
+    await clickSelector(cdp, "[data-guided-sample]");
+    await sleep(200);
+    checkTrue(
+      analysisStep,
+      "句意参考中间产物",
+      await evaluate<boolean>(
+        cdp,
+        `(document.querySelector('[data-guided-sample-text]')?.textContent ?? "").includes("孝亲敬老仍是前提")`,
+      ),
+    );
+    await clickSelector(cdp, "[data-guided-next]");
+    await waitForCondition(
+      cdp,
+      `document.querySelector('[data-shenlun-guided]')?.getAttribute('data-guided-step') === "2"`,
+      5_000,
+    );
+    await pickAndSubmit(cdp, ["A", "B", "C"]);
+    checkTrue(
+      analysisStep,
+      "事例多选判定正确",
+      await evaluate<boolean>(
+        cdp,
+        `(document.querySelector('[data-shenlun-guided]')?.textContent ?? "").includes("本题选对了")`,
+      ),
+    );
+    checkTrue(
+      analysisStep,
+      "错误选项有选项级解析",
+      await evaluate<boolean>(
+        cdp,
+        `(document.querySelector('[data-guided-option="D"]')?.textContent ?? "").includes("过度推论")`,
+      ),
+    );
+    await clickSelector(cdp, "[data-guided-next]");
+    await waitForCondition(
+      cdp,
+      `document.querySelector('[data-shenlun-guided]')?.getAttribute('data-guided-step') === "3"`,
+      5_000,
+    );
+    await pickAndSubmit(cdp, ["A"]);
+    await clickSelector(cdp, "[data-guided-next]");
+    await waitForCondition(
+      cdp,
+      `document.querySelector('[data-shenlun-guided]')?.getAttribute('data-guided-step') === "4"`,
+      5_000,
+    );
+    for (const [label, times] of [
+      ["上移「总括：孝亲敬老仍是前提，尽孝方式可以多元」", 2],
+      ["上移「分层一：小万辞职回家陪伴爷爷，陪伴优先」", 1],
+      ["上移「分层二：黄旭华隐姓埋名，对国家尽忠即对父母尽孝」", 2],
+      ["上移「分层三：周先生回乡工作，忠孝可以两全」", 1],
+    ] as const) {
+      for (let i = 0; i < times; i += 1) {
+        await clickByAriaLabel(cdp, label);
+        await sleep(80);
+      }
+    }
+    await clickSelector(cdp, "[data-guided-submit]");
+    await sleep(250);
+    checkTrue(
+      analysisStep,
+      "答案骨架排序正确",
+      await evaluate<boolean>(
+        cdp,
+        `(document.querySelector('[data-shenlun-guided]')?.textContent ?? "").includes("顺序正确")`,
+      ),
+    );
+    await clickSelector(cdp, "[data-guided-next]");
+    await waitForCondition(
+      cdp,
+      `document.querySelector('[data-shenlun-guided]')?.getAttribute('data-guided-step') === "5"`,
+      5_000,
+    );
+    checkTrue(
+      analysisStep,
+      "输入收束草稿",
+      await typeDraft(
+        cdp,
+        "所以，当代青年尽孝，应把父母晚年、事业与国家需要放在一起权衡，做出适合自己的安排。",
+      ),
+    );
+    await sleep(700);
+    await clickSelector(cdp, "[data-guided-next]");
+    await waitForCondition(
+      cdp,
+      `document.querySelector('[data-shenlun-guided]')?.getAttribute('data-guided-step') === "6"`,
+      5_000,
+    );
+    check(
+      analysisStep,
+      "最后一步前仍无完整答案",
+      await evaluate<boolean>(
+        cdp,
+        `!!document.querySelector('[data-guided-reference]')`,
+      ),
+      false,
+    );
+    await pickAndSubmit(cdp, ["B"]);
+    checkTrue(
+      analysisStep,
+      "最后一步出现完整答案按钮",
+      await evaluate<boolean>(
+        cdp,
+        `!!document.querySelector('[data-guided-reference]')`,
+      ),
+    );
+    await clickSelector(cdp, "[data-guided-reference]");
+    await sleep(200);
+    checkTrue(
+      analysisStep,
+      "完整答案来自题库",
+      await evaluate<boolean>(
+        cdp,
+        `(() => { const t = document.querySelector('[data-guided-reference-list]')?.textContent ?? ""; return t.includes("陪伴父母长辈应当是我们的优先考量") && t.includes("黄旭华"); })()`,
+      ),
+    );
+    check(
+      analysisStep,
+      "实战链接准确",
+      await evaluate<string | null>(
+        cdp,
+        `document.querySelector('[data-guided-practice]')?.getAttribute('href')`,
+      ),
+      "/shenlun/q/jiangsu-a-2023/q2",
+    );
+    checkTrue(
+      analysisStep,
+      "完成面板出现",
+      await evaluate<boolean>(cdp, `!!document.querySelector('[data-guided-complete]')`),
+    );
+    const analysisStore = parseJson(await readStorage(cdp, GUIDED_KEY));
+    checkTrue(
+      analysisStep,
+      "本机记录完成时间",
+      typeof guideState(analysisStore, "slm-07-q2-analysis")?.completedAt ===
+        "number",
+    );
+    check(
+      analysisStep,
+      "正式作答哨兵未变",
+      await readStorage(cdp, SHENLUN_KEY),
+      SHENLUN_SEED,
+    );
+    const tutorialAfterAnalysis = parseJson(await readStorage(cdp, TUTORIAL_KEY));
+    check(
+      analysisStep,
+      "自测答案未变",
+      tutorialAfterAnalysis?.answers,
+      JSON.parse(TUTORIAL_SEED).answers,
+    );
+    steps.push(analysisStep);
+
+    const analysisCatalogStep = makeStep(
+      "/shenlun/method",
+      "完成 slm-07 后目录 1/7",
+    );
+    await navigate(cdp, args.base, "/shenlun/method");
+    checkTrue(
+      analysisCatalogStep,
+      "目录读取到 1/7",
+      await waitForCondition(
+        cdp,
+        `document.querySelector("[data-method-guided-progress]")?.getAttribute("data-method-guided-progress") === "1/7"`,
+        15_000,
+      ),
+    );
+    check(
+      analysisCatalogStep,
+      "目录累计 1/7",
+      await evaluate<string | null>(
+        cdp,
+        `document.querySelector("[data-method-guided-progress]")?.getAttribute("data-method-guided-progress")`,
+      ),
+      "1/7",
+    );
+    check(
+      analysisCatalogStep,
+      "已完成 1 节",
+      await evaluate<number>(
+        cdp,
+        `document.querySelectorAll('[data-guided-flag="completed"]').length`,
+      ),
+      1,
+    );
+    check(
+      analysisCatalogStep,
+      "待接入仍为 3 节",
+      await evaluate<number>(
+        cdp,
+        `document.querySelectorAll('[data-guided-flag="planned"]').length`,
+      ),
+      3,
+    );
+    steps.push(analysisCatalogStep);
+
+    // 13. 390 响应式
     const mobileStep = makeStep("/shenlun/method/slm-06", "390 无横向溢出");
     await setViewport(cdp, 390, 844, 2);
     await navigate(cdp, args.base, "/shenlun/method/slm-06");

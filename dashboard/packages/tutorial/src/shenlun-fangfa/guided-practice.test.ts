@@ -20,19 +20,21 @@ import {
 } from "../shenlun-bank.ts";
 import { buildShenlunFangfaContent } from "./build.ts";
 
-const PAPER_SOURCE_URL = new URL(
-  "../shenlun-bank/source/papers/jiangsu-a-2025.json",
-  import.meta.url,
-);
-const QUESTION_SOURCE_URL = new URL(
-  "../shenlun-bank/source/questions/jiangsu-a-2025-q1.json",
+const PAPER_SOURCE_DIR = new URL("../shenlun-bank/source/papers/", import.meta.url);
+const QUESTION_SOURCE_DIR = new URL(
+  "../shenlun-bank/source/questions/",
   import.meta.url,
 );
 
-function loadQ1() {
-  const paperRaw = JSON.parse(readFileSync(PAPER_SOURCE_URL, "utf8")) as unknown;
+function loadSnapshot(paperId: string, questionId: string) {
+  const paperRaw = JSON.parse(
+    readFileSync(new URL(`${paperId}.json`, PAPER_SOURCE_DIR), "utf8"),
+  ) as unknown;
   const questionRaw = JSON.parse(
-    readFileSync(QUESTION_SOURCE_URL, "utf8"),
+    readFileSync(
+      new URL(`${paperId}-${questionId}.json`, QUESTION_SOURCE_DIR),
+      "utf8",
+    ),
   ) as unknown;
   const paperParsed = parseShenlunBankPaperSource(paperRaw);
   assert.equal(paperParsed.ok, true, paperParsed.errors.join("；"));
@@ -51,30 +53,41 @@ function loadQ1() {
     questionKeys: [built.entry.questionKey],
     complete: false,
     missingQuestionIds: paperParsed.paper.questionIds.filter(
-      (questionId) => questionId !== "q1",
+      (entryQuestionId) => entryQuestionId !== questionId,
     ),
   };
   return { paper, entry: built.entry };
+}
+
+function loadQ1() {
+  return loadSnapshot("jiangsu-a-2025", "q1");
 }
 
 function cloneGuide(guide: ShenlunGuideDefinition): ShenlunGuideDefinition {
   return structuredClone(guide);
 }
 
-test("注册表：7 条 guide，Q1 三节可带做，其余 4 节未开放", () => {
+test("注册表：7 条 guide，4 节可带做，其余 3 节未开放", () => {
   assert.equal(SHENLUN_GUIDES.length, 7);
   const available = SHENLUN_GUIDES.filter(isShenlunGuideAvailable);
   assert.deepEqual(
     available.map((guide) => guide.guideId),
-    ["slm-03-q1-review", "slm-04-q1-reading", "slm-06-q1-summary"],
+    [
+      "slm-03-q1-review",
+      "slm-04-q1-reading",
+      "slm-06-q1-summary",
+      "slm-07-q2-analysis",
+    ],
   );
   assert.deepEqual(
     SHENLUN_GUIDES.filter((guide) => !isShenlunGuideAvailable(guide)).map(
       (guide) => guide.methodPageId,
     ),
-    ["slm-07", "slm-09", "slm-13", "slm-14"],
+    ["slm-09", "slm-13", "slm-14"],
   );
   assert.equal(getShenlunGuideForPage("slm-06")?.guideId, "slm-06-q1-summary");
+  assert.equal(getShenlunGuideForPage("slm-07")?.guideId, "slm-07-q2-analysis");
+  assert.equal(getShenlunGuideForPage("slm-09")?.guideId, "slm-09-q3-briefing");
   assert.equal(getShenlunGuide("slm-09-q3-briefing")?.steps.length, 0);
 });
 
@@ -112,9 +125,13 @@ test("结构校验通过：步骤数、提示、选项解析、排序答案完�
   }
 });
 
-test("题库引用校验：questionKey / paragraphId / pointId 全部命中", () => {
-  const { paper, entry } = loadQ1();
-  const index = buildShenlunGuideBankIndex([{ paper, entry }]);
+test("题库引用校验：5 节 questionKey / paragraphId / pointId 全部命中", () => {
+  const snapshots = [
+    loadSnapshot("jiangsu-a-2025", "q1"),
+    loadSnapshot("jiangsu-a-2023", "q2"),
+    loadSnapshot("jiangsu-a-2025", "q3"),
+  ];
+  const index = buildShenlunGuideBankIndex(snapshots);
   assert.deepEqual(validateShenlunGuides(SHENLUN_GUIDES, index), []);
 });
 
@@ -170,7 +187,7 @@ test("投影：题干、材料、证据和参考答案来自题库，不在脚�
     "证据要点应带题库 quote",
   );
   assert.equal(projection.guideTotal, 7);
-  assert.equal(projection.guideAvailable, 3);
+  assert.equal(projection.guideAvailable, 4);
 });
 
 test("投影：错误引用返回中文错误，不生成 mock", () => {
@@ -199,9 +216,9 @@ test("draft 步骤没有自动正误、答案或评分字段", () => {
   }
 });
 
-test("页面块：slm-03/04/06 各 1 个带做块，guideId 与页面一致", () => {
+test("页面块：slm-03/04/06/07 各 1 个带做块，guideId 与页面一致", () => {
   const content = buildShenlunFangfaContent();
-  for (const pageId of ["slm-03", "slm-04", "slm-06"]) {
+  for (const pageId of ["slm-03", "slm-04", "slm-06", "slm-07"]) {
     const page = content.pages.find((entry) => entry.id === pageId);
     assert.ok(page);
     const blocks = page.blocks.filter((block) => block.type === "shenlun-guided");

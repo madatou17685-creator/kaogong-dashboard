@@ -250,7 +250,7 @@ test("完成数只统计可带做且版本匹配的 guide", () => {
     1200,
   );
   let store = withState(emptyShenlunGuidedStore(), finished);
-  const planned = requireGuide("slm-09-q3-briefing");
+  const planned = requireGuide("slm-13-q4-opening");
   assert.equal(countCompletedShenlunGuides(store, [OTHER_GUIDE, GUIDE, planned]), 1);
   const staleGuide = { ...OTHER_GUIDE, guideVersion: "old" };
   assert.equal(countCompletedShenlunGuides(store, [staleGuide, GUIDE]), 0);
@@ -270,9 +270,10 @@ test("重置只清当前 guide，其他 guide 与其它 key 概念隔离", () =>
 test("目录投影：带做 0/7、计划节不冒充可用、继续带做指向真实步骤", () => {
   const empty = buildShenlunGuidedCatalog(emptyShenlunGuidedStore(), SHENLUN_GUIDES);
   assert.equal(empty.total, 7);
-  assert.equal(empty.available, 3);
+  assert.equal(empty.available, 4);
   assert.equal(empty.completed, 0);
-  assert.equal(empty.byPageId["slm-07"], "planned");
+  assert.equal(empty.byPageId["slm-07"], "available");
+  assert.equal(empty.byPageId["slm-09"], "planned");
   assert.equal(empty.byPageId["slm-13"], "planned");
   assert.equal(empty.byPageId["slm-03"], "available");
   assert.equal(empty.next?.guideId, "slm-03-q1-review");
