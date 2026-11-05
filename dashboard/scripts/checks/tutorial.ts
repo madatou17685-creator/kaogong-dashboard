@@ -16,6 +16,21 @@ import {
   validateArgumentSortBlock,
   validateArgumentStructureBlock,
 } from "@kg/tutorial/argument-blocks";
+import {
+  SHENLUN_GUIDES,
+  buildShenlunGuideBankIndex,
+  buildShenlunGuidedProjection,
+  getShenlunGuideForPage,
+  isShenlunGuideAvailable,
+  validateShenlunGuideBlocks,
+  validateShenlunGuides,
+  type ShenlunGuideBankSnapshot,
+} from "@kg/tutorial/shenlun-fangfa/guided-practice";
+import {
+  buildShenlunBankQuestion,
+  parseShenlunBankPaperSource,
+  parseShenlunBankQuestionSource,
+} from "@kg/tutorial";
 import type { CheckGroup, CheckResult } from "./types.ts";
 import type {
   RawCompareBlock,
@@ -1371,6 +1386,86 @@ function loadFangfaPage(pageId: string): RawPage | null {
   return loadTutorialPage(pageId, tutorialContentDir(definition));
 }
 
+function readJsonFile(file: string): unknown {
+  return JSON.parse(readFileSync(file, "utf8"));
+}
+
+/** 从已入库的题库作者态构造引用索引；不依赖 content/shenlun/bank 是否已构建。 */
+function loadGuideBankSnapshots(): {
+  snapshots: ShenlunGuideBankSnapshot[];
+  problems: string[];
+} {
+  const sourceDir = path.join(
+    process.cwd(),
+    "packages",
+    "tutorial",
+    "src",
+    "shenlun-bank",
+    "source",
+  );
+  const snapshots: ShenlunGuideBankSnapshot[] = [];
+  const problems: string[] = [];
+  const cache = new Map<string, unknown>();
+
+  for (const guide of SHENLUN_GUIDES) {
+    if (!isShenlunGuideAvailable(guide)) continue;
+    const match = /^([a-z0-9-]+)\/(q[1-4])$/u.exec(guide.questionKey);
+    if (!match) {
+      problems.push(`${guide.guideId} questionKey 非法：${guide.questionKey}`);
+      continue;
+    }
+    const paperId = match[1];
+    const questionId = match[2];
+    if (!paperId || !questionId) continue;
+    const paperFile = path.join(sourceDir, "papers", `${paperId}.json`);
+    const questionFile = path.join(
+      sourceDir,
+      "questions",
+      `${paperId}-${questionId}.json`,
+    );
+    if (!existsSync(paperFile) || !existsSync(questionFile)) {
+      problems.push(`${guide.guideId} 缺少题库作者态：${paperId}/${questionId}`);
+      continue;
+    }
+    const paperRaw = cache.get(paperFile) ?? readJsonFile(paperFile);
+    cache.set(paperFile, paperRaw);
+    const questionRaw = cache.get(questionFile) ?? readJsonFile(questionFile);
+    cache.set(questionFile, questionRaw);
+    const paperParsed = parseShenlunBankPaperSource(paperRaw);
+    if (!paperParsed.ok || !paperParsed.paper) {
+      problems.push(
+        `${paperId} 作者态校验失败：${paperParsed.errors.join("；")}`,
+      );
+      continue;
+    }
+    const questionParsed = parseShenlunBankQuestionSource(questionRaw);
+    if (!questionParsed.ok || !questionParsed.source) {
+      problems.push(
+        `${guide.questionKey} 作者态校验失败：${questionParsed.errors.join("；")}`,
+      );
+      continue;
+    }
+    const built = buildShenlunBankQuestion(
+      questionParsed.source,
+      paperParsed.paper,
+    );
+    if (!built.ok || !built.entry) {
+      problems.push(`${guide.questionKey} 构建失败：${built.errors.join("；")}`);
+      continue;
+    }
+    snapshots.push({
+      paper: {
+        paperId: paperParsed.paper.paperId,
+        title: paperParsed.paper.title,
+        year: paperParsed.paper.year,
+        materials: paperParsed.paper.materials,
+      },
+      entry: built.entry,
+    });
+  }
+  return { snapshots, problems };
+}
+
 function fangfaCompareBlock(
   page: RawPage,
   id: string,
@@ -1703,6 +1798,127 @@ export const shenlunFangfaGroup = createTutorialGroup({
         return {
           ok: true,
           detail: `差/好对照 ${total} 组（slm-02 ${counts["slm-02"] ?? 0} / slm-05 ${counts["slm-05"] ?? 0}），≥4`,
+        };
+      },
+    },
+    {
+      id: "SLM-24",
+      name: "真题带做：7 条注册 / 3 节接入 / Q1 共享 / 引用与实战链接",
+      run: async (): Promise<CheckResult> => {
+        const definition = getTutorialDefinition("shenlun-fangfa");
+        if (!definition) {
+          return { ok: false, detail: "registry 里没有 shenlun-fangfa" };
+        }
+        const contentDir = tutorialContentDir(definition);
+        const index = loadTutorialIndex(contentDir);
+        if (!index) return skipFangfa();
+
+        const pages = index.pages
+          .map((pageInfo) => loadTutorialPage(pageInfo.id, contentDir))
+          .filter((page): page is RawPage => page !== null);
+        if (pages.length !== index.pages.length) {
+          return {
+            ok: false,
+            detail: `页面读取 ${pages.length}/${index.pages.length}，带做块校验不完整`,
+            repro: "npm run tutorial:build:shenlun-fangfa",
+          };
+        }
+
+        const problems: string[] = [];
+        problems.push(...validateShenlunGuideBlocks(pages));
+
+        const available = SHENLUN_GUIDES.filter(isShenlunGuideAvailable);
+        if (SHENLUN_GUIDES.length !== 7) {
+          problems.push(`guide 注册 ${SHENLUN_GUIDES.length} 条，期望 7`);
+        }
+        if (available.length !== 3) {
+          problems.push(`可带做 ${available.length} 节，期望 3（Q1 三节）`);
+        }
+        if (SHENLUN_GUIDES.filter((guide) => guide.steps.length === 0).length !== 4) {
+          problems.push("待接入 guide 不是 4 节");
+        }
+
+        const q1PageIds = ["slm-03", "slm-04", "slm-06"];
+        const q1Guides = available.filter((guide) =>
+          q1PageIds.includes(guide.methodPageId),
+        );
+        if (q1Guides.length !== 3) {
+          problems.push(`Q1 带做 ${q1Guides.length} 节，期望 3`);
+        }
+        for (const guide of q1Guides) {
+          if (guide.questionKey !== "jiangsu-a-2025/q1") {
+            problems.push(`${guide.guideId} questionKey=${guide.questionKey}`);
+          }
+          if (guide.practiceHref !== "/shenlun/q/jiangsu-a-2025/q1") {
+            problems.push(`${guide.guideId} practiceHref=${guide.practiceHref}`);
+          }
+          const page = pages.find((entry) => entry.id === guide.methodPageId);
+          const block = page?.blocks.find(
+            (entry) =>
+              isBlockOfType(entry, "shenlun-guided") &&
+              entry.guideId === guide.guideId,
+          );
+          if (!block) {
+            problems.push(`${guide.methodPageId} 缺少 ${guide.guideId} 带做块`);
+          } else if (block.id !== guide.blockId) {
+            problems.push(
+              `${guide.methodPageId} 块 id ${block.id} ≠ ${guide.blockId}`,
+            );
+          }
+        }
+
+        const { snapshots, problems: bankProblems } = loadGuideBankSnapshots();
+        problems.push(...bankProblems);
+        if (snapshots.length > 0) {
+          const bankIndex = buildShenlunGuideBankIndex(snapshots);
+          problems.push(...validateShenlunGuides(SHENLUN_GUIDES, bankIndex));
+          const byKey = new Map(
+            snapshots.map((snapshot) => [snapshot.entry.questionKey, snapshot]),
+          );
+          for (const guide of available) {
+            const snapshot = byKey.get(guide.questionKey);
+            if (!snapshot) {
+              problems.push(`${guide.guideId} 没有题库快照`);
+              continue;
+            }
+            const built = buildShenlunGuidedProjection(
+              guide,
+              snapshot.paper,
+              snapshot.entry,
+            );
+            if (built.error || !built.projection) {
+              problems.push(
+                `${guide.guideId} 投影失败：${built.error ?? "未知错误"}`,
+              );
+            }
+          }
+        }
+
+        for (const guide of available) {
+          for (const step of guide.steps) {
+            if (step.kind !== "draft") continue;
+            const record = step as unknown as Record<string, unknown>;
+            if (
+              "answer" in record ||
+              "answers" in record ||
+              "correct" in record ||
+              "score" in record
+            ) {
+              problems.push(`${guide.guideId}#${step.stepId} draft 含判分字段`);
+            }
+          }
+        }
+
+        if (problems.length > 0) {
+          return {
+            ok: false,
+            detail: problems.join("；"),
+            repro: "npm run tutorial:build:shenlun-fangfa",
+          };
+        }
+        return {
+          ok: true,
+          detail: `7 条注册 / ${available.length} 节可带做 / 4 节待接入；Q1 三节共享 jiangsu-a-2025/q1；引用、证据与实战链接全部命中`,
         };
       },
     },

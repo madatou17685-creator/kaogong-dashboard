@@ -970,6 +970,7 @@ const sln10 = withPaper(({ paper }) => {
     shenlunQuestions: index.manifest.counts.shenlunQuestions ?? 0,
     shenlunReferences: index.manifest.counts.shenlunReferences ?? 0,
     shenlunRubricPoints: index.manifest.counts.shenlunRubricPoints ?? 0,
+    shenlunGuides: index.manifest.counts.shenlunGuides ?? 0,
   };
   const expected = computeShenlunContentCounts(paper);
   const problems: string[] = [];

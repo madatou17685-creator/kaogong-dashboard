@@ -1,0 +1,1077 @@
+#!/usr/bin/env node
+/**
+ * M23 申论方法论 · 真题带做 E2E（CDP，不引依赖，隔离临时 profile）
+ *
+ *   npm run e2e:shenlun-guided -- --base=http://127.0.0.1:3108 \
+ *     --out=docs/evidence/m23/session-1-e2e.json
+ *
+ * 覆盖：
+ *  - slm-06 完整走通：单选（错→改对）→ 单选 → 排序 → 草稿 → 草稿 → 单选
+ *  - 两级提示、证据揭示、参考中间产物、完整参考答案
+ *  - 下一步 / 上一步修改 / 刷新恢复 / 重新开始（二次确认）
+ *  - 跳转 /shenlun/q/jiangsu-a-2025/q1
+ *  - slm-03 / slm-04 带做入口与页内锚点
+ *  - 带做不写 kg:shenlun:v1、不自测 answers、不自动标记已读
+ *  - 0 外部请求 / 0 非 GET / 0 页面异常 / 0 console error
+ */
+import { spawn } from "node:child_process";
+import {
+  existsSync,
+  mkdirSync,
+  readFileSync,
+  rmSync,
+  writeFileSync,
+} from "node:fs";
+import path from "node:path";
+import { PROJECT_ROOT } from "@kg/db";
+
+interface Args {
+  base: string;
+  out: string;
+}
+
+interface Assertion {
+  name: string;
+  expected: unknown;
+  actual: unknown;
+  pass: boolean;
+}
+
+interface Step {
+  page: string;
+  step: string;
+  assertions: Assertion[];
+  pass: boolean;
+}
+
+const CHROME =
+  process.env.CHROME_BIN ??
+  "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome";
+const GUIDED_KEY = "kg:shenlun-method-guide:v1";
+const SHENLUN_KEY = "kg:shenlun:v1";
+const TUTORIAL_KEY = "kg:tutorial:v1:shenlun-fangfa";
+
+const SHENLUN_SEED = JSON.stringify({
+  schemaVersion: 1,
+  drafts: {},
+  attempts: {},
+});
+const TUTORIAL_SEED = JSON.stringify({
+  schemaVersion: 2,
+  lastPageId: "slm-01",
+  lastVisitedAt: 1000,
+  pages: { "slm-01": { readAt: 1000, percent: 100 } },
+  answers: {
+    "slm-06-q1": { choice: "A", correct: false, at: 1000 },
+  },
+  attempts: {
+    "slm-06-q1": [{ choice: "A", correct: false, at: 1000, attempt: 1 }],
+  },
+  drafts: {},
+  bookmarks: [],
+  favorites: [],
+  notes: { "slm-06-guided": { text: "M23 哨兵笔记", updatedAt: 1000 } },
+  annotations: {},
+});
+
+function parseArgs(argv: readonly string[]): Args {
+  let base = "http://127.0.0.1:3108";
+  let out = "docs/evidence/m23/session-1-e2e.json";
+  for (let i = 0; i < argv.length; i += 1) {
+    const arg = argv[i];
+    if (arg === undefined) continue;
+    if (arg.startsWith("--base=")) base = arg.slice("--base=".length);
+    else if (arg === "--base") {
+      base = argv[i + 1] ?? base;
+      i += 1;
+    } else if (arg.startsWith("--out=")) out = arg.slice("--out=".length);
+    else if (arg === "--out") {
+      out = argv[i + 1] ?? out;
+      i += 1;
+    } else if (arg === "--help" || arg === "-h") {
+      console.log(
+        "用法：npm run e2e:shenlun-guided -- [--base=<url>] [--out=<json>]",
+      );
+      process.exit(0);
+    } else {
+      throw new Error(`未知参数：${arg}`);
+    }
+  }
+  base = base.replace(/\/+$/u, "");
+  return { base, out: path.isAbsolute(out) ? out : path.join(PROJECT_ROOT, out) };
+}
+
+const sleep = (ms: number): Promise<void> =>
+  new Promise((resolve) => setTimeout(resolve, ms));
+
+class Cdp {
+  private ws: WebSocket;
+  private nextId = 1;
+  private pending = new Map<
+    number,
+    { resolve: (value: unknown) => void; reject: (error: Error) => void }
+  >();
+  private listeners = new Map<string, Set<(params: unknown) => void>>();
+
+  constructor(ws: WebSocket) {
+    this.ws = ws;
+    ws.addEventListener("message", (event) => {
+      const message = JSON.parse(event.data) as {
+        id?: number;
+        method?: string;
+        params?: unknown;
+        result?: unknown;
+        error?: unknown;
+      };
+      if (typeof message.id === "number") {
+        const pending = this.pending.get(message.id);
+        if (!pending) return;
+        this.pending.delete(message.id);
+        if (message.error) pending.reject(new Error(JSON.stringify(message.error)));
+        else pending.resolve(message.result);
+        return;
+      }
+      if (message.method) {
+        const handlers = this.listeners.get(message.method);
+        if (handlers) for (const handler of handlers) handler(message.params);
+      }
+    });
+  }
+
+  send<T = unknown>(method: string, params: Record<string, unknown> = {}): Promise<T> {
+    const id = this.nextId;
+    this.nextId += 1;
+    return new Promise<T>((resolve, reject) => {
+      this.pending.set(id, { resolve: (value) => resolve(value as T), reject });
+      this.ws.send(JSON.stringify({ id, method, params }));
+    });
+  }
+
+  on(method: string, handler: (params: unknown) => void): () => void {
+    const handlers = this.listeners.get(method) ?? new Set();
+    handlers.add(handler);
+    this.listeners.set(method, handlers);
+    return () => handlers.delete(handler);
+  }
+}
+
+async function evaluate<T>(cdp: Cdp, expression: string): Promise<T> {
+  const result = await cdp.send<{
+    result?: { value?: T };
+    exceptionDetails?: unknown;
+  }>("Runtime.evaluate", {
+    expression,
+    returnByValue: true,
+    awaitPromise: true,
+  });
+  if (result.exceptionDetails) throw new Error(JSON.stringify(result.exceptionDetails));
+  return result.result?.value as T;
+}
+
+async function waitForEvent(cdp: Cdp, method: string, timeoutMs: number): Promise<void> {
+  await new Promise<void>((resolve, reject) => {
+    const timer = setTimeout(() => {
+      off();
+      reject(new Error(`等待 ${method} 超时（${timeoutMs}ms）`));
+    }, timeoutMs);
+    const off = cdp.on(method, () => {
+      clearTimeout(timer);
+      off();
+      resolve();
+    });
+  });
+}
+
+async function waitForCondition(
+  cdp: Cdp,
+  expression: string,
+  timeoutMs: number,
+): Promise<boolean> {
+  const start = Date.now();
+  while (Date.now() - start < timeoutMs) {
+    if (await evaluate<boolean>(cdp, expression)) return true;
+    await sleep(100);
+  }
+  return false;
+}
+
+async function waitForChrome(userDataDir: string): Promise<number> {
+  const portFile = path.join(userDataDir, "DevToolsActivePort");
+  for (let i = 0; i < 150; i += 1) {
+    if (existsSync(portFile)) {
+      const text = readFileSync(portFile, "utf8").trim().split("\n");
+      const port = Number(text[0]);
+      if (Number.isInteger(port) && port > 0) return port;
+    }
+    await sleep(100);
+  }
+  throw new Error("Chrome 没有写出 DevToolsActivePort");
+}
+
+function makeStep(page: string, step: string): Step {
+  return { page, step, assertions: [], pass: true };
+}
+
+function check(step: Step, name: string, actual: unknown, expected: unknown): void {
+  const pass = JSON.stringify(actual) === JSON.stringify(expected);
+  step.assertions.push({ name, expected, actual, pass });
+  if (!pass) step.pass = false;
+}
+
+function checkTrue(step: Step, name: string, actual: boolean): void {
+  step.assertions.push({ name, expected: true, actual, pass: actual === true });
+  if (actual !== true) step.pass = false;
+}
+
+async function navigate(
+  cdp: Cdp,
+  base: string,
+  pagePath: string,
+  expectedPath: string = pagePath,
+): Promise<boolean> {
+  const loaded = waitForEvent(cdp, "Page.loadEventFired", 25_000);
+  await cdp.send("Page.navigate", { url: `${base}${pagePath}` });
+  await loaded;
+  return waitForCondition(
+    cdp,
+    `location.pathname === ${JSON.stringify(expectedPath)} && document.readyState === "complete"`,
+    15_000,
+  );
+}
+
+async function reload(cdp: Cdp): Promise<boolean> {
+  const loaded = waitForEvent(cdp, "Page.loadEventFired", 25_000);
+  await cdp.send("Page.reload", { ignoreCache: false });
+  await loaded;
+  return waitForCondition(cdp, `document.readyState === "complete"`, 15_000);
+}
+
+async function setViewport(
+  cdp: Cdp,
+  width: number,
+  height: number,
+  dpr = 1,
+): Promise<void> {
+  await cdp.send("Emulation.setDeviceMetricsOverride", {
+    width,
+    height,
+    deviceScaleFactor: dpr,
+    mobile: width < 600,
+  });
+  await sleep(200);
+}
+
+async function clickSelector(cdp: Cdp, selector: string): Promise<boolean> {
+  return evaluate<boolean>(
+    cdp,
+    `(() => {
+      const el = document.querySelector(${JSON.stringify(selector)});
+      if (!(el instanceof HTMLElement)) return false;
+      el.click();
+      return true;
+    })()`,
+  );
+}
+
+async function clickByAriaLabel(cdp: Cdp, label: string): Promise<boolean> {
+  return evaluate<boolean>(
+    cdp,
+    `(() => {
+      const el = Array.from(document.querySelectorAll("[aria-label]")).find(
+        (node) => node.getAttribute("aria-label") === ${JSON.stringify(label)},
+      );
+      if (!(el instanceof HTMLElement)) return false;
+      el.click();
+      return true;
+    })()`,
+  );
+}
+
+async function typeDraft(cdp: Cdp, text: string): Promise<boolean> {
+  return evaluate<boolean>(
+    cdp,
+    `(() => {
+      const el = document.querySelector("textarea[data-guided-draft]");
+      if (!(el instanceof HTMLTextAreaElement)) return false;
+      el.focus();
+      const setter = Object.getOwnPropertyDescriptor(
+        HTMLTextAreaElement.prototype,
+        "value",
+      )?.set;
+      if (!setter) return false;
+      setter.call(el, ${JSON.stringify(text)});
+      el.dispatchEvent(new Event("input", { bubbles: true }));
+      return true;
+    })()`,
+  );
+}
+
+async function readStorage(cdp: Cdp, key: string): Promise<string | null> {
+  return evaluate<string | null>(
+    cdp,
+    `(() => { try { return localStorage.getItem(${JSON.stringify(key)}); } catch { return null; } })()`,
+  );
+}
+
+function guidedReadyExpression(guideId?: string): string {
+  const selector = guideId
+    ? `[data-shenlun-guided=${JSON.stringify(guideId)}]`
+    : "[data-shenlun-guided]";
+  return `document.querySelector(${JSON.stringify(selector)})?.getAttribute("data-guided-ready") === "1"`;
+}
+
+function parseJson(value: string | null): Record<string, unknown> | null {
+  if (value === null) return null;
+  try {
+    const parsed = JSON.parse(value) as unknown;
+    return typeof parsed === "object" && parsed !== null
+      ? (parsed as Record<string, unknown>)
+      : null;
+  } catch {
+    return null;
+  }
+}
+
+function guideState(store: Record<string, unknown> | null, guideId: string) {
+  const guides = store?.guides;
+  if (typeof guides !== "object" || guides === null) return null;
+  const state = (guides as Record<string, unknown>)[guideId];
+  return typeof state === "object" && state !== null
+    ? (state as Record<string, unknown>)
+    : null;
+}
+
+async function main(): Promise<void> {
+  const args = parseArgs(process.argv.slice(2));
+  if (!existsSync(CHROME)) {
+    throw new Error(`找不到 Chrome：${CHROME}（可用 CHROME_BIN 覆盖）`);
+  }
+
+  const userDataDir = path.join(
+    process.env.TMPDIR ?? "/tmp",
+    `kg-e2e-shenlun-guided-${process.pid}`,
+  );
+  rmSync(userDataDir, { recursive: true, force: true, maxRetries: 5, retryDelay: 100 });
+  mkdirSync(userDataDir, { recursive: true });
+
+  const chrome = spawn(
+    CHROME,
+    [
+      "--headless=new",
+      "--disable-gpu",
+      "--hide-scrollbars",
+      "--no-first-run",
+      "--no-default-browser-check",
+      "--remote-debugging-port=0",
+      `--user-data-dir=${userDataDir}`,
+      "about:blank",
+    ],
+    { stdio: "ignore" },
+  );
+
+  const steps: Step[] = [];
+  const externalRequests: string[] = [];
+  const nonGetRequests: string[] = [];
+  const consoleErrors: string[] = [];
+  const exceptions: string[] = [];
+  let ws: WebSocket | null = null;
+
+  try {
+    const port = await waitForChrome(userDataDir);
+    const target = await fetch(
+      `http://127.0.0.1:${port}/json/new?${encodeURIComponent("about:blank")}`,
+      { method: "PUT" },
+    ).then(
+      (response) =>
+        response.json() as Promise<{ webSocketDebuggerUrl: string }>,
+    );
+    ws = new WebSocket(target.webSocketDebuggerUrl);
+    await new Promise<void>((resolve, reject) => {
+      ws?.addEventListener("open", () => resolve(), { once: true });
+      ws?.addEventListener("error", () => reject(new Error("CDP WebSocket 失败")), {
+        once: true,
+      });
+    });
+    const cdp = new Cdp(ws);
+    await cdp.send("Page.enable");
+    await cdp.send("Runtime.enable");
+    await cdp.send("Network.enable");
+    await setViewport(cdp, 1440, 900);
+
+    cdp.on("Network.requestWillBeSent", (params) => {
+      const entry = params as {
+        request?: { url?: string; method?: string };
+      };
+      const url = entry.request?.url ?? "";
+      const method = entry.request?.method ?? "GET";
+      if (url.startsWith("data:") || url.startsWith("blob:")) return;
+      if (!url.startsWith(args.base)) {
+        externalRequests.push(url);
+        return;
+      }
+      if (method !== "GET") nonGetRequests.push(`${method} ${url}`);
+    });
+    cdp.on("Runtime.consoleAPICalled", (params) => {
+      const entry = params as { type?: string; args?: Array<{ value?: unknown }> };
+      if (entry.type !== "error") return;
+      consoleErrors.push(
+        (entry.args ?? [])
+          .map((item) => String(item.value ?? ""))
+          .join(" ")
+          .slice(0, 300),
+      );
+    });
+    cdp.on("Runtime.exceptionThrown", (params) => {
+      const entry = params as {
+        exceptionDetails?: { text?: string; exception?: { description?: string } };
+      };
+      exceptions.push(
+        entry.exceptionDetails?.exception?.description ??
+          entry.exceptionDetails?.text ??
+          "unknown exception",
+      );
+    });
+
+    // 先在同源页面写入哨兵，再进入带做，验证隔离。
+    const seedStep = makeStep("/overview", "写入哨兵存储");
+    const seeded = await navigate(cdp, args.base, "/overview");
+    checkTrue(seedStep, "同源页面可打开", seeded);
+    await evaluate(cdp, `localStorage.setItem(${JSON.stringify(SHENLUN_KEY)}, ${JSON.stringify(SHENLUN_SEED)})`);
+    await evaluate(cdp, `localStorage.setItem(${JSON.stringify(TUTORIAL_KEY)}, ${JSON.stringify(TUTORIAL_SEED)})`);
+    await evaluate(cdp, `localStorage.removeItem(${JSON.stringify(GUIDED_KEY)})`);
+    check(seedStep, "正式作答哨兵", await readStorage(cdp, SHENLUN_KEY), SHENLUN_SEED);
+    check(seedStep, "教程进度哨兵", await readStorage(cdp, TUTORIAL_KEY), TUTORIAL_SEED);
+    steps.push(seedStep);
+
+    // 1. slm-06 带做入口与真实题干
+    const entryStep = makeStep("/shenlun/method/slm-06", "带做入口与题库题干");
+    const opened = await navigate(cdp, args.base, "/shenlun/method/slm-06");
+    checkTrue(entryStep, "页面打开", opened);
+    checkTrue(
+      entryStep,
+      "带做区出现并完成本机恢复",
+      await waitForCondition(cdp, guidedReadyExpression(), 15_000),
+    );
+    check(
+      entryStep,
+      "当前步骤",
+      await evaluate<string>(
+        cdp,
+        `document.querySelector('[data-shenlun-guided]')?.getAttribute('data-guided-step')`,
+      ),
+      "1",
+    );
+    checkTrue(
+      entryStep,
+      "页内导航有「真题带做」锚点",
+      await evaluate<boolean>(
+        cdp,
+        `!!document.querySelector('a[href="#tutorial-block-slm-06-guided"]')`,
+      ),
+    );
+    checkTrue(
+      entryStep,
+      "题干来自题库（给定资料1-4 / 250字）",
+      await evaluate<boolean>(
+        cdp,
+        `(() => { const t = document.querySelector('[data-shenlun-guided]')?.textContent ?? ""; return t.includes("给定资料1-4") && t.includes("不超过250字"); })()`,
+      ),
+    );
+    checkTrue(
+      entryStep,
+      "第一步展示南京材料（来自题库）",
+      await evaluate<boolean>(
+        cdp,
+        `(document.querySelector('[data-shenlun-guided]')?.textContent ?? "").includes("江宁织造博物馆")`,
+      ),
+    );
+    steps.push(entryStep);
+
+    // 2. 客观步骤：错 → 解析 → 改对
+    const objectiveStep = makeStep("/shenlun/method/slm-06", "客观步骤作答与选项解析");
+    await clickSelector(cdp, `[data-guided-option="B"] input`);
+    await sleep(120);
+    await clickSelector(cdp, "[data-guided-submit]");
+    await sleep(250);
+    check(
+      objectiveStep,
+      "错误提交显示选错",
+      await evaluate<boolean>(
+        cdp,
+        `(document.querySelector('[data-shenlun-guided]')?.textContent ?? "").includes("选错了")`,
+      ),
+      true,
+    );
+    checkTrue(
+      objectiveStep,
+      "选项级解析已展开",
+      await evaluate<boolean>(
+        cdp,
+        `(document.querySelector('[data-guided-option="C"]')?.textContent ?? "").includes("正确项解析")`,
+      ),
+    );
+    await clickSelector(cdp, `[data-guided-option="C"] input`);
+    await sleep(120);
+    await clickSelector(cdp, "[data-guided-submit]");
+    await sleep(250);
+    check(
+      objectiveStep,
+      "改选后判定正确",
+      await evaluate<boolean>(
+        cdp,
+        `(document.querySelector('[data-shenlun-guided]')?.textContent ?? "").includes("本题选对了")`,
+      ),
+      true,
+    );
+    steps.push(objectiveStep);
+
+    // 3. 两级提示 + 证据
+    const hintStep = makeStep("/shenlun/method/slm-06", "两级提示与证据揭示");
+    await clickSelector(cdp, '[data-guided-hint="1"]');
+    await sleep(150);
+    check(
+      hintStep,
+      "第一级提示",
+      await evaluate<boolean>(
+        cdp,
+        `!!document.querySelector('[data-guided-hint-text="1"]')`,
+      ),
+      true,
+    );
+    await clickSelector(cdp, '[data-guided-hint="2"]');
+    await sleep(150);
+    check(
+      hintStep,
+      "第二级提示",
+      await evaluate<boolean>(
+        cdp,
+        `!!document.querySelector('[data-guided-hint-text="2"]')`,
+      ),
+      true,
+    );
+    check(
+      hintStep,
+      "已看提示 2/2",
+      await evaluate<boolean>(
+        cdp,
+        `(document.querySelector('[data-shenlun-guided]')?.textContent ?? "").includes("已看 2/2")`,
+      ),
+      true,
+    );
+    await clickSelector(cdp, "[data-guided-evidence]");
+    await sleep(200);
+    checkTrue(
+      hintStep,
+      "证据列表出现",
+      await evaluate<boolean>(
+        cdp,
+        `!!document.querySelector('[data-guided-evidence-list]')`,
+      ),
+    );
+    checkTrue(
+      hintStep,
+      "证据 quote 来自题库",
+      await evaluate<boolean>(
+        cdp,
+        `(document.querySelector('[data-guided-evidence-list]')?.textContent ?? "").includes("决定回去重读原著")`,
+      ),
+    );
+    steps.push(hintStep);
+
+    // 4. 下一步 / 排序步骤
+    const sortStep = makeStep("/shenlun/method/slm-06", "排序步骤与下一步");
+    await clickSelector(cdp, "[data-guided-next]");
+    checkTrue(
+      sortStep,
+      "进入第 2 步",
+      await waitForCondition(
+        cdp,
+        `document.querySelector('[data-shenlun-guided]')?.getAttribute('data-guided-step') === "2"`,
+        5_000,
+      ),
+    );
+    await clickSelector(cdp, `[data-guided-option="C"] input`);
+    await sleep(120);
+    await clickSelector(cdp, "[data-guided-submit]");
+    await sleep(200);
+    await clickSelector(cdp, "[data-guided-next]");
+    checkTrue(
+      sortStep,
+      "进入第 3 步（排序）",
+      await waitForCondition(
+        cdp,
+        `document.querySelector('[data-shenlun-guided]')?.getAttribute('data-guided-step') === "3"`,
+        5_000,
+      ),
+    );
+    // 初始顺序：苏州 / 南京 / 自贡 / 西安 / 山西；逐步上移成材料顺序。
+    for (const [label, times] of [
+      ["上移「南京」", 1],
+      ["上移「西安」", 2],
+      ["上移「山西」", 2],
+      ["上移「自贡」", 1],
+    ] as const) {
+      for (let i = 0; i < times; i += 1) {
+        await clickByAriaLabel(cdp, label);
+        await sleep(80);
+      }
+    }
+    await clickSelector(cdp, "[data-guided-submit]");
+    await sleep(250);
+    check(
+      sortStep,
+      "排序提交正确",
+      await evaluate<boolean>(
+        cdp,
+        `(document.querySelector('[data-shenlun-guided]')?.textContent ?? "").includes("顺序正确")`,
+      ),
+      true,
+    );
+    steps.push(sortStep);
+
+    // 5. 草稿 + 参考中间产物 + 刷新恢复
+    const draftStep = makeStep("/shenlun/method/slm-06", "开放草稿与刷新恢复");
+    await clickSelector(cdp, "[data-guided-next]");
+    checkTrue(
+      draftStep,
+      "进入第 4 步（草稿）",
+      await waitForCondition(
+        cdp,
+        `document.querySelector('[data-shenlun-guided]')?.getAttribute('data-guided-step') === "4"`,
+        5_000,
+      ),
+    );
+    const draft1 = "南京：打造《大梦·红楼》沉浸展陈，带动年轻人重读经典。";
+    checkTrue(draftStep, "输入草稿", await typeDraft(cdp, draft1));
+    await sleep(700);
+    await clickSelector(cdp, "[data-guided-sample]");
+    await sleep(200);
+    checkTrue(
+      draftStep,
+      "参考中间产物按需揭示",
+      await evaluate<boolean>(
+        cdp,
+        `(document.querySelector('[data-guided-sample-text]')?.textContent ?? "").includes("南京：打造")`,
+      ),
+    );
+    await reload(cdp);
+    await waitForCondition(cdp, guidedReadyExpression(), 15_000);
+    check(
+      draftStep,
+      "刷新后仍在第 4 步",
+      await evaluate<string>(
+        cdp,
+        `document.querySelector('[data-shenlun-guided]')?.getAttribute('data-guided-step')`,
+      ),
+      "4",
+    );
+    check(
+      draftStep,
+      "刷新后草稿恢复",
+      await evaluate<string>(
+        cdp,
+        `document.querySelector('textarea[data-guided-draft]')?.value`,
+      ),
+      draft1,
+    );
+    steps.push(draftStep);
+
+    // 6. 上一步修改
+    const backStep = makeStep("/shenlun/method/slm-06", "上一步修改并保留后续草稿");
+    await clickSelector(cdp, "[data-guided-prev]");
+    await waitForCondition(
+      cdp,
+      `document.querySelector('[data-shenlun-guided]')?.getAttribute('data-guided-step') === "3"`,
+      5_000,
+    );
+    check(
+      backStep,
+      "上一步回到排序",
+      await evaluate<string>(
+        cdp,
+        `document.querySelector('[data-shenlun-guided]')?.getAttribute('data-guided-step')`,
+      ),
+      "3",
+    );
+    await clickByAriaLabel(cdp, "上移「苏州」");
+    await sleep(100);
+    await clickSelector(cdp, "[data-guided-submit]");
+    await sleep(250);
+    check(
+      backStep,
+      "修改后提交判错",
+      await evaluate<boolean>(
+        cdp,
+        `(document.querySelector('[data-shenlun-guided]')?.textContent ?? "").includes("顺序还不对")`,
+      ),
+      true,
+    );
+    await clickByAriaLabel(cdp, "下移「苏州」");
+    await sleep(100);
+    await clickSelector(cdp, "[data-guided-submit]");
+    await sleep(250);
+    check(
+      backStep,
+      "改回后再次判对",
+      await evaluate<boolean>(
+        cdp,
+        `(document.querySelector('[data-shenlun-guided]')?.textContent ?? "").includes("顺序正确")`,
+      ),
+      true,
+    );
+    await clickSelector(cdp, "[data-guided-next]");
+    await waitForCondition(
+      cdp,
+      `document.querySelector('[data-shenlun-guided]')?.getAttribute('data-guided-step') === "4"`,
+      5_000,
+    );
+    check(
+      backStep,
+      "返回后草稿仍在",
+      await evaluate<string>(
+        cdp,
+        `document.querySelector('textarea[data-guided-draft]')?.value`,
+      ),
+      draft1,
+    );
+    steps.push(backStep);
+
+    // 7. 完成剩余步骤，揭示完整答案与实战链接
+    const finishStep = makeStep("/shenlun/method/slm-06", "完成带做并跳独立实战");
+    await clickSelector(cdp, "[data-guided-next]");
+    await waitForCondition(
+      cdp,
+      `document.querySelector('[data-shenlun-guided]')?.getAttribute('data-guided-step') === "5"`,
+      5_000,
+    );
+    await typeDraft(cdp, "自贡：以恐龙为核心打造超级 IP，延伸产业链。");
+    await sleep(300);
+    await clickSelector(cdp, "[data-guided-next]");
+    await waitForCondition(
+      cdp,
+      `document.querySelector('[data-shenlun-guided]')?.getAttribute('data-guided-step') === "6"`,
+      5_000,
+    );
+    await clickSelector(cdp, `[data-guided-option="A"] input`);
+    await sleep(120);
+    await clickSelector(cdp, "[data-guided-submit]");
+    await sleep(250);
+    checkTrue(
+      finishStep,
+      "出现完整参考答案按钮",
+      await evaluate<boolean>(cdp, `!!document.querySelector('[data-guided-reference]')`),
+    );
+    await clickSelector(cdp, "[data-guided-reference]");
+    await sleep(200);
+    checkTrue(
+      finishStep,
+      "完整答案来自题库",
+      await evaluate<boolean>(
+        cdp,
+        `(document.querySelector('[data-guided-reference-list]')?.textContent ?? "").includes("南京在江宁织造博物馆")`,
+      ),
+    );
+    checkTrue(
+      finishStep,
+      "完成面板出现",
+      await evaluate<boolean>(cdp, `!!document.querySelector('[data-guided-complete]')`),
+    );
+    check(
+      finishStep,
+      "实战链接准确",
+      await evaluate<string>(
+        cdp,
+        `document.querySelector('[data-guided-practice]')?.getAttribute('href')`,
+      ),
+      "/shenlun/q/jiangsu-a-2025/q1",
+    );
+
+    const guidedStore = parseJson(await readStorage(cdp, GUIDED_KEY));
+    const completedState = guideState(guidedStore, "slm-06-q1-summary");
+    checkTrue(
+      finishStep,
+      "本机记录完成时间",
+      typeof completedState?.completedAt === "number",
+    );
+    check(
+      finishStep,
+      "状态版本与 guide 一致",
+      completedState?.guideVersion,
+      "2026-11-05.1",
+    );
+    steps.push(finishStep);
+
+    // 8. 跳转独立实战
+    const practiceStep = makeStep("/shenlun/q/jiangsu-a-2025/q1", "从带做跳独立实战");
+    await clickSelector(cdp, "[data-guided-practice]");
+    checkTrue(
+      practiceStep,
+      "进入 Q1 作答页",
+      await waitForCondition(
+        cdp,
+        `location.pathname === "/shenlun/q/jiangsu-a-2025/q1"`,
+        15_000,
+      ),
+    );
+    checkTrue(
+      practiceStep,
+      "作答页有题目",
+      await waitForCondition(
+        cdp,
+        `!!document.querySelector("[data-shenlun-ready]")`,
+        15_000,
+      ),
+    );
+    steps.push(practiceStep);
+
+    // 9. 目录带做进度与继续入口
+    const catalogStep = makeStep("/shenlun/method", "目录带做进度与已读口径");
+    await navigate(cdp, args.base, "/shenlun/method");
+    checkTrue(
+      catalogStep,
+      "目录出现带做进度",
+      await waitForCondition(
+        cdp,
+        `document.querySelector("[data-method-guided-progress]")?.getAttribute("data-method-guided-progress") === "1/7"`,
+        15_000,
+      ),
+    );
+    check(
+      catalogStep,
+      "目录带做 1/7",
+      await evaluate<string | null>(
+        cdp,
+        `document.querySelector("[data-method-guided-progress]")?.getAttribute("data-method-guided-progress")`,
+      ),
+      "1/7",
+    );
+    check(
+      catalogStep,
+      "已完成节徽标",
+      await evaluate<number>(
+        cdp,
+        `document.querySelectorAll('[data-guided-flag="completed"]').length`,
+      ),
+      1,
+    );
+    check(
+      catalogStep,
+      "可带做节徽标",
+      await evaluate<number>(
+        cdp,
+        `document.querySelectorAll('[data-guided-flag="available"]').length`,
+      ),
+      2,
+    );
+    check(
+      catalogStep,
+      "待接入节徽标",
+      await evaluate<number>(
+        cdp,
+        `document.querySelectorAll('[data-guided-flag="planned"]').length`,
+      ),
+      4,
+    );
+    check(
+      catalogStep,
+      "继续带做入口指向下一节",
+      await evaluate<string | null>(
+        cdp,
+        `document.querySelector("[data-method-guided-next] a")?.getAttribute("href")`,
+      ),
+      "/shenlun/method/slm-03#tutorial-block-slm-03-guided",
+    );
+    checkTrue(
+      catalogStep,
+      "已读口径为 85% 并短暂停留",
+      await evaluate<boolean>(
+        cdp,
+        `(document.body.textContent ?? "").includes("阅读至页内约 85% 并短暂停留后记录")`,
+      ),
+    );
+    steps.push(catalogStep);
+
+    // 10. 删除内部草稿后重新开始；确认只清本 guide
+    const resetStep = makeStep("/shenlun/method/slm-06", "重新开始只清本 guide");
+    await navigate(cdp, args.base, "/shenlun/method/slm-06");
+    await waitForCondition(cdp, guidedReadyExpression(), 15_000);
+    check(
+      resetStep,
+      "回到时恢复第 6 步",
+      await evaluate<string>(
+        cdp,
+        `document.querySelector('[data-shenlun-guided]')?.getAttribute('data-guided-step')`,
+      ),
+      "6",
+    );
+    await clickSelector(cdp, "[data-guided-reset]");
+    await sleep(150);
+    checkTrue(
+      resetStep,
+      "出现二次确认",
+      await evaluate<boolean>(cdp, `!!document.querySelector('[data-guided-reset-confirm]')`),
+    );
+    await clickSelector(cdp, "[data-guided-reset-confirm-button]");
+    await sleep(700);
+    check(
+      resetStep,
+      "重置回到第 1 步",
+      await evaluate<string>(
+        cdp,
+        `document.querySelector('[data-shenlun-guided]')?.getAttribute('data-guided-step')`,
+      ),
+      "1",
+    );
+    const resetStore = parseJson(await readStorage(cdp, GUIDED_KEY));
+    check(
+      resetStep,
+      "本 guide 状态已删除",
+      guideState(resetStore, "slm-06-q1-summary"),
+      null,
+    );
+    check(
+      resetStep,
+      "正式作答哨兵未变",
+      await readStorage(cdp, SHENLUN_KEY),
+      SHENLUN_SEED,
+    );
+    const tutorialAfter = parseJson(await readStorage(cdp, TUTORIAL_KEY));
+    check(
+      resetStep,
+      "自测答案未变",
+      tutorialAfter?.answers,
+      JSON.parse(TUTORIAL_SEED).answers,
+    );
+    check(
+      resetStep,
+      "自测 attempts 未变",
+      tutorialAfter?.attempts,
+      JSON.parse(TUTORIAL_SEED).attempts,
+    );
+    check(
+      resetStep,
+      "哨兵笔记未变",
+      tutorialAfter?.notes,
+      JSON.parse(TUTORIAL_SEED).notes,
+    );
+    check(
+      resetStep,
+      "带做未自动标记已读",
+      (tutorialAfter?.pages as Record<string, unknown> | undefined)?.["slm-06"],
+      undefined,
+    );
+    steps.push(resetStep);
+
+    // 11. slm-03 / slm-04 入口
+    const otherStep = makeStep("/shenlun/method/slm-03,slm-04", "三节导航与共享题干");
+    for (const [pageId, guideId] of [
+      ["slm-03", "slm-03-q1-review"],
+      ["slm-04", "slm-04-q1-reading"],
+    ] as const) {
+      await navigate(cdp, args.base, `/shenlun/method/${pageId}`);
+      checkTrue(
+        otherStep,
+        `${pageId} 带做出现`,
+        await waitForCondition(cdp, guidedReadyExpression(guideId), 15_000),
+      );
+      checkTrue(
+        otherStep,
+        `${pageId} 页内锚点`,
+        await evaluate<boolean>(
+          cdp,
+          `!!document.querySelector('a[href="#tutorial-block-${pageId}-guided"]')`,
+        ),
+      );
+      checkTrue(
+        otherStep,
+        `${pageId} 与 slm-06 同题干`,
+        await evaluate<boolean>(
+          cdp,
+          `(document.querySelector('[data-shenlun-guided]')?.textContent ?? "").includes("给定资料1-4")`,
+        ),
+      );
+    }
+    steps.push(otherStep);
+
+    // 12. 390 响应式
+    const mobileStep = makeStep("/shenlun/method/slm-06", "390 无横向溢出");
+    await setViewport(cdp, 390, 844, 2);
+    await navigate(cdp, args.base, "/shenlun/method/slm-06");
+    await waitForCondition(cdp, guidedReadyExpression(), 15_000);
+    await sleep(500);
+    const overflow = await evaluate<{ scrollWidth: number; innerWidth: number }>(
+      cdp,
+      `({ scrollWidth: document.documentElement.scrollWidth, innerWidth: window.innerWidth })`,
+    );
+    check(mobileStep, "390 页面宽度", overflow.scrollWidth, overflow.innerWidth);
+    checkTrue(
+      mobileStep,
+      "390 带做仍可操作",
+      await evaluate<boolean>(cdp, `!!document.querySelector("[data-guided-submit]")`),
+    );
+    steps.push(mobileStep);
+
+    const failedSteps = steps.filter((step) => !step.pass);
+    const assertions = steps.flatMap((step) => step.assertions);
+    const failedAssertions = assertions.filter((assertion) => !assertion.pass);
+    const networkStep = makeStep("network", "网络与运行时");
+    check(networkStep, "外部请求", externalRequests, []);
+    check(networkStep, "非 GET 请求", nonGetRequests, []);
+    check(networkStep, "console error", consoleErrors, []);
+    check(networkStep, "页面异常", exceptions, []);
+    steps.push(networkStep);
+
+    const allAssertions = steps.flatMap((step) => step.assertions);
+    const allPass = steps.every((step) => step.pass);
+    const summary = {
+      generatedAt: new Date().toISOString(),
+      base: args.base,
+      steps: steps.length,
+      passedSteps: steps.filter((step) => step.pass).length,
+      assertions: allAssertions.length,
+      passedAssertions: allAssertions.filter((assertion) => assertion.pass).length,
+      failed: allAssertions.filter((assertion) => !assertion.pass),
+      externalRequests,
+      nonGetRequests,
+      consoleErrors,
+      exceptions,
+      pass: allPass,
+    };
+
+    mkdirSync(path.dirname(args.out), { recursive: true });
+    writeFileSync(
+      args.out,
+      `${JSON.stringify({ summary, steps }, null, 2)}\n`,
+      "utf8",
+    );
+
+    console.log(
+      `[e2e:shenlun-guided] ${summary.passedSteps}/${summary.steps} 步 · ${summary.passedAssertions}/${summary.assertions} 断言`,
+    );
+    if (failedAssertions.length > 0 || !allPass) {
+      for (const step of failedSteps) {
+        console.error(`✗ ${step.page} · ${step.step}`);
+        for (const assertion of step.assertions) {
+          if (!assertion.pass) {
+            console.error(
+              `  - ${assertion.name}: 期望 ${JSON.stringify(assertion.expected)}，实际 ${JSON.stringify(assertion.actual)}`,
+            );
+          }
+        }
+      }
+      process.exitCode = 1;
+      return;
+    }
+    console.log(`[e2e:shenlun-guided] 证据写入 ${args.out}`);
+  } finally {
+    ws?.close();
+    chrome.kill("SIGTERM");
+    await sleep(300);
+    rmSync(userDataDir, { recursive: true, force: true, maxRetries: 5, retryDelay: 100 });
+  }
+}
+
+main().catch((error: unknown) => {
+  console.error(error instanceof Error ? error.message : String(error));
+  process.exitCode = 1;
+});
