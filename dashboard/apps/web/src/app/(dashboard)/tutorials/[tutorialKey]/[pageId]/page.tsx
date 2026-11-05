@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { TutorialReaderPage } from "@/components/tutorial/tutorial-reader-page";
 import { getTutorialDefinition } from "@kg/tutorial";
+import { getShenlunGuidedPageData } from "@/lib/shenlun-guided";
 
 export const instant = false;
 
@@ -25,5 +26,15 @@ export default async function TutorialPage({
   params: Promise<{ tutorialKey: string; pageId: string }>;
 }) {
   const { tutorialKey, pageId } = await params;
-  return <TutorialReaderPage tutorialKey={tutorialKey} pageId={pageId} />;
+  const guided =
+    tutorialKey === "shenlun-fangfa"
+      ? await getShenlunGuidedPageData(pageId)
+      : null;
+  return (
+    <TutorialReaderPage
+      tutorialKey={tutorialKey}
+      pageId={pageId}
+      guided={guided}
+    />
+  );
 }

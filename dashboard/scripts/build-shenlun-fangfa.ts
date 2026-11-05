@@ -29,6 +29,18 @@ import {
   buildShenlunFangfaContent,
   validateShenlunFangfaContent,
 } from "@kg/tutorial/shenlun-fangfa";
+import {
+  SHENLUN_GUIDES,
+  buildShenlunGuideBankIndex,
+  isShenlunGuideAvailable,
+  parseShenlunQuestionKey,
+  validateShenlunGuides,
+  type ShenlunGuideBankSnapshot,
+} from "@kg/tutorial/shenlun-fangfa/guided-practice";
+import {
+  readShenlunBankPaper,
+  readShenlunBankQuestion,
+} from "@kg/tutorial/shenlun-bank-io";
 import type { TutorialManifest } from "@kg/tutorial";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
@@ -64,6 +76,51 @@ function sha256(value: string): string {
   return createHash("sha256").update(value).digest("hex");
 }
 
+/**
+ * 带做的题库引用校验：questionKey / paragraphId / pointId / criterionId
+ * 必须真实存在。只读题库构建产物，不请求粉笔、不写库。
+ */
+function collectGuideBankProblems(): string[] {
+  const problems: string[] = [];
+  const snapshots: ShenlunGuideBankSnapshot[] = [];
+  const paperCache = new Map<string, ReturnType<typeof readShenlunBankPaper>>();
+
+  for (const guide of SHENLUN_GUIDES) {
+    if (!isShenlunGuideAvailable(guide)) continue;
+    const parsed = parseShenlunQuestionKey(guide.questionKey);
+    if (!parsed) continue; // 结构校验会报 questionKey
+    let paperResult = paperCache.get(parsed.paperId);
+    if (!paperResult) {
+      paperResult = readShenlunBankPaper(parsed.paperId);
+      paperCache.set(parsed.paperId, paperResult);
+    }
+    if (paperResult.data === null) {
+      problems.push(
+        `带做 ${guide.guideId} 读取题库失败：${paperResult.error ?? "未知错误"}`,
+      );
+      continue;
+    }
+    const entryResult = readShenlunBankQuestion(parsed.paperId, parsed.questionId);
+    if (entryResult.data === null) {
+      problems.push(
+        `带做 ${guide.guideId} 读取题目失败：${entryResult.error ?? "未知错误"}`,
+      );
+      continue;
+    }
+    snapshots.push({ paper: paperResult.data, entry: entryResult.data });
+  }
+
+  if (snapshots.length > 0) {
+    problems.push(
+      ...validateShenlunGuides(
+        SHENLUN_GUIDES,
+        buildShenlunGuideBankIndex(snapshots),
+      ),
+    );
+  }
+  return problems;
+}
+
 function main(): void {
   const args = parseArgs(process.argv.slice(2));
 
@@ -80,6 +137,17 @@ function main(): void {
   if (problems.length > 0) {
     console.error(`内容校验失败（${problems.length} 项）：`);
     for (const problem of problems) console.error(`  ✗ ${problem}`);
+    process.exitCode = 1;
+    return;
+  }
+
+  const guideProblems = collectGuideBankProblems();
+  if (guideProblems.length > 0) {
+    console.error(`带做题库引用校验失败（${guideProblems.length} 项）：`);
+    for (const problem of guideProblems) console.error(`  ✗ ${problem}`);
+    if (guideProblems.some((problem) => problem.includes("读取题库失败"))) {
+      console.error("  提示：先运行 npm run shenlun:bank:build 生成题库产物。");
+    }
     process.exitCode = 1;
     return;
   }

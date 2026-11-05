@@ -10,6 +10,7 @@ import { ReaderToolbar } from "@/components/tutorial/reader-toolbar";
 import { RichParagraph } from "@/components/tutorial/rich-text";
 import { TutorialProgressProvider } from "@/components/tutorial/use-tutorial-progress";
 import type { TutorialLearningBlock } from "@/lib/tutorial-learning";
+import type { ShenlunGuidedProjection } from "@kg/tutorial/shenlun-fangfa/guided-practice";
 import {
   countQuestions,
   getPageNeighbours,
@@ -99,12 +100,19 @@ export async function TutorialReaderPage({
   pageId,
   backHref = "/tutorials",
   backLabel = "教程列表",
+  guided = null,
 }: {
   tutorialKey: string;
   pageId: string;
   /** 可选：返回入口。默认保持 /tutorials + 教程列表，旧路由行为不变。 */
   backHref?: string;
   backLabel?: string;
+  /** 可选：服务端解析好的申论带做投影；其他教程传 null 时零影响。 */
+  guided?: {
+    projection: ShenlunGuidedProjection | null;
+    error: string | null;
+    planned: boolean;
+  } | null;
 }) {
   await io();
 
@@ -441,6 +449,7 @@ export async function TutorialReaderPage({
                 block={block}
                 tutorialKey={tutorialKey}
                 pdfPageGroup={pdfPageGroup}
+                guided={guided}
               />
             ))}
 

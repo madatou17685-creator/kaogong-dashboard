@@ -20,6 +20,7 @@ import type {
 import { isBlockOfType } from "../raw-types.ts";
 import { KNOWN_BLOCK_TYPES } from "../stats.ts";
 import { SHENLUN_FANGFA_CHAPTERS } from "./course.ts";
+import { validateShenlunGuideBlocks } from "./guided-practice.ts";
 import {
   SHENLUN_ERROR_CATEGORIES,
   SHENLUN_ERROR_PAPER_ID,
@@ -499,6 +500,10 @@ function checkBlock(pageId: string, block: RawBlock): string[] {
     problems.push(...checkShenlunErrorChecklist(pageId, block));
   } else if (isBlockOfType(block, "shenlun-plan-checklist")) {
     problems.push(...checkShenlunPlanChecklist(pageId, block));
+  } else if (isBlockOfType(block, "shenlun-guided")) {
+    if (block.guideId.trim().length === 0) {
+      problems.push(`${label} shenlun-guided 缺少 guideId`);
+    }
   }
 
   return problems;
@@ -599,6 +604,8 @@ export function validateShenlunFangfaContent(
   for (const page of pages) {
     problems.push(...collectPageProblems(page, pageIds));
   }
+
+  problems.push(...validateShenlunGuideBlocks(pages));
 
   const outlineIds = outline.pages.map((page) => page.id);
   const outlineIdSet = new Set(outlineIds);

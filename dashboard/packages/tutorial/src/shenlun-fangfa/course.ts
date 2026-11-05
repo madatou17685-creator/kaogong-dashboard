@@ -47,6 +47,7 @@ const SLM01: RawPage = {
       { id: "slm-01-nav-3", label: "内容边界", targetBlockId: "slm-01-boundary" },
       { id: "slm-01-nav-4", label: "从这里开始", targetBlockId: "slm-01-entry" },
       { id: "slm-01-nav-5", label: "学习中心入口", targetBlockId: "slm-01-hub" },
+      { id: "slm-01-nav-6", label: "真题带做", targetBlockId: "slm-01-guided" },
     ],
   },
   blocks: [
@@ -167,6 +168,23 @@ const SLM01: RawPage = {
         ),
         plain(
           "也可以直接从 /tutorials/shenlun-fangfa 进入本教程。方法页与真题页是两条入口，不是两套内容：方法讲怎么答，真题卷用来练。",
+        ),
+      ],
+    },
+    {
+      id: "slm-01-guided",
+      type: "tip",
+      variant: "tip",
+      title: "真题带做：先看示范，再独立作答",
+      content: [
+        plain(
+          "带做只出现在有真题支撑的方法页：先自己判断一步，再看两级提示、证据和参考中间产物；开放步骤只保存草稿，不自动判分。",
+        ),
+        plain(
+          "带做进度单独存在本机，不计入 16 道自测，也不会生成正式作答记录。",
+        ),
+        plain(
+          "带做完成不等于掌握。每个带做最后都会指向同一道题的独立实战，必须自己从头写一遍，再回作答页逐点自评。",
         ),
       ],
     },
@@ -384,7 +402,8 @@ const SLM03: RawPage = {
       { id: "slm-03-nav-3", label: "名词定对象", targetBlockId: "slm-03-nouns" },
       { id: "slm-03-nav-4", label: "审题五步", targetBlockId: "slm-03-flow" },
       { id: "slm-03-nav-5", label: "句数预判", targetBlockId: "slm-03-callout" },
-      { id: "slm-03-nav-6", label: "Q1 题干拆解", targetBlockId: "slm-03-q1-intro" },
+      { id: "slm-03-nav-6", label: "真题带做", targetBlockId: "slm-03-guided" },
+      { id: "slm-03-nav-7", label: "Q1 易错点", targetBlockId: "slm-03-q1-tip" },
     ],
   },
   blocks: [
@@ -477,55 +496,9 @@ const SLM03: RawPage = {
       ],
     },
     {
-      id: "slm-03-q1-intro",
-      type: "prose",
-      title: "用 Q1 题干走一遍四要素",
-      paragraphs: [
-        p(
-          t("题干原文（《申论 · 2025 江苏 A 卷》Q1）：", "strong"),
-          t(
-            "“给定资料1-4”中，一些地区将各具特色的文化创意与地方旅游深度融合取得了显著成效，请用一段话对此进行归纳概括。（20分）",
-          ),
-        ),
-        plain("要求：紧扣给定资料，全面、准确。篇幅不超过250字。"),
-        plain(
-          "先不看材料，只拆题干；拆完再决定读哪几则、答什么、写多长。",
-        ),
-      ],
-    },
-    {
-      id: "slm-03-q1-breakdown",
-      type: "table",
-      title: "Q1 四要素拆解",
-      columns: ["要素", "题干原词", "拆解结果", "对作答的影响"],
-      rows: [
-        [
-          "动词",
-          "归纳概括",
-          "归纳概括题，不是分析题、公文题",
-          "只概括，不分析原因、不提对策",
-        ],
-        [
-          "名词",
-          "文化创意与地方旅游深度融合的显著成效",
-          "作答对象是「成效」，单一要素",
-          "每条落脚在效果，不写做法过程",
-        ],
-        [
-          "要求",
-          "给定资料1-4；紧扣给定资料；全面、准确；一段话",
-          "范围 4 则材料；要点求全；写成一段",
-          "不越界读资料5-7；不遗漏地区；不分条写",
-        ],
-        [
-          "分值/字数",
-          "20分；不超过250字",
-          "20分，250字上限",
-          "按 2 行一句估，约 5-6 句；先保要点再压缩",
-        ],
-      ],
-      caption:
-        "四要素不是四个标签：最后要落到「答什么、答几点、写多长」。",
+      id: "slm-03-guided",
+      type: "shenlun-guided",
+      guideId: "slm-03-q1-review",
     },
     {
       id: "slm-03-q1-tip",
@@ -579,7 +552,8 @@ const SLM04: RawPage = {
       { id: "slm-04-nav-2", label: "8 类信号词", targetBlockId: "slm-04-table" },
       { id: "slm-04-nav-3", label: "总分与并分", targetBlockId: "slm-04-compare" },
       { id: "slm-04-nav-4", label: "踩点补救", targetBlockId: "slm-04-rescue" },
-      { id: "slm-04-nav-5", label: "材料标色演示", targetBlockId: "slm-04-demo-intro" },
+      { id: "slm-04-nav-5", label: "真题带做", targetBlockId: "slm-04-guided" },
+      { id: "slm-04-nav-6", label: "标色只是入口", targetBlockId: "slm-04-demo-tip" },
     ],
   },
   blocks: [
@@ -682,74 +656,9 @@ const SLM04: RawPage = {
       ],
     },
     {
-      id: "slm-04-demo-intro",
-      type: "prose",
-      title: "用真实材料段落看信号词",
-      paragraphs: [
-        p(
-          t("下面两段都来自《申论 · 2025 江苏 A 卷》的给定资料，", "strong"),
-          t("只节选与本页相关的句子；标色是本教程加的，原文没有颜色。"),
-        ),
-        plain("先自己找信号词，再看后面的拆解。"),
-      ],
-    },
-    {
-      id: "slm-04-demo",
-      type: "compare",
-      title: "同一组材料，两种关系",
-      leftTitle: "总分：m1-p4（南京《大梦·红楼》）",
-      rightTitle: "并分 / 递进：m5-p4（B城创意举措）",
-      leftItems: [
-        {
-          content: p(
-            t(
-              "《大梦·红楼》是全国首个以《红楼梦》为主题的全场域行进式近景沉浸体验项目。",
-              "highlight",
-            ),
-          ),
-        },
-        {
-          content: p(
-            t("它从曹雪芹的视角……项目采用"),
-            t("多线并行、穿插叙事", "underline-wavy"),
-            t("的方式，在2000平方米的空间内设置了"),
-            t(
-              "3大沉浸展区、4条不同的观众动线以及20个原著经典情节的还原",
-              "highlight-yellow",
-            ),
-            t("。"),
-          ),
-        },
-        {
-          content: plain(
-            "判断：首句给项目定性，后面用并列数字说明「沉浸」怎么实现。问「是什么项目」，留总句；问「怎么沉浸」，分述才是要点。",
-          ),
-        },
-      ],
-      rightItems: [
-        {
-          content: p(
-            t(
-              "为彰显“音乐之都”的底蕴，直接将交响音乐会搬进了商场；游客想拍带月亮的雪景，就在圣索菲亚大教堂上空升起了一轮圆圆的人造月亮；",
-            ),
-            t("更令人惊叹的是", "highlight-yellow"),
-            t("，还把鄂伦春族人请到了中央大街表演驯鹿。"),
-          ),
-        },
-        {
-          content: p(
-            t("标志词：", "strong"),
-            t(
-              "「为……」是目的，「游客想……就……」是并列，「更令人惊叹的是」是递进。",
-            ),
-          ),
-        },
-        {
-          content: plain(
-            "判断：这些是同一层级的并列举措，问「B城做了哪些创意举措」时要全留；只挑一半，就是并分只留一半。",
-          ),
-        },
-      ],
+      id: "slm-04-guided",
+      type: "shenlun-guided",
+      guideId: "slm-04-q1-reading",
     },
     {
       id: "slm-04-demo-tip",
@@ -767,7 +676,7 @@ const SLM04: RawPage = {
           "递进关系：「更 / 尤其 / 关键是」后面的内容，往往是重点后移。",
         ),
         plain(
-          "两段都是节选，省略号表示删去与本页无关的句子；标色只标结构信号，不代替你的圈点。",
+          "信号词只提示重点位置，不替你判断取舍；同一段材料换个题干，留与丢就会变。",
         ),
       ],
     },
@@ -993,7 +902,8 @@ const SLM06: RawPage = {
       { id: "slm-06-nav-3", label: "大哥与小弟", targetBlockId: "slm-06-compare" },
       { id: "slm-06-nav-4", label: "答案结构", targetBlockId: "slm-06-structure" },
       { id: "slm-06-nav-5", label: "五步作答", targetBlockId: "slm-06-flow" },
-      { id: "slm-06-nav-6", label: "Q1 示范", targetBlockId: "slm-06-example-intro" },
+      { id: "slm-06-nav-6", label: "真题带做", targetBlockId: "slm-06-guided" },
+      { id: "slm-06-nav-7", label: "Q1 只问成效", targetBlockId: "slm-06-example-tip" },
     ],
   },
   blocks: [
@@ -1121,66 +1031,9 @@ const SLM06: RawPage = {
       ],
     },
     {
-      id: "slm-06-example-intro",
-      type: "prose",
-      title: "用 Q1 参考答案看结构",
-      paragraphs: [
-        p(
-          t("下面这段是《申论 · 2025 江苏 A 卷》Q1 的参考答案", "strong"),
-          t(
-            "（粉笔·小马哥版，同源组 1；referenceGroup=fenbi，independence=same-source）。页面只称参考答案，同源组内不构成独立机构共识。",
-          ),
-        ),
-        plain(
-          "只看它怎么组织，不背原文；你的答案仍要从材料重新找点。",
-        ),
-      ],
-    },
-    {
-      id: "slm-06-example",
-      type: "callout",
-      variant: "note",
-      title: "Q1 参考答案（粉笔·小马哥版，同源组 1）",
-      content: [
-        plain(
-          "南京在江宁织造博物馆打造《大梦·红楼》沉浸展陈，以数字化、行进式体验还原情节，带动年轻人重读经典；西安兴起“对诗人”潮玩，市民自发参与，让诗词走出课本、增强情感共鸣；山西借《黑神话：悟空》推出“跟着悟空游山西”，发布线路、设打卡点、送通关文牒和文创，听取建议优化服务，国庆游客增长85%、消费翻番；自贡以恐龙为核心打造超级IP，用动画片、主题业态和动漫小镇延伸产业链；苏州博物馆以互动文创和VR沉浸体验升级消费，“为一座馆奔赴一座城”渐成潮流。创意与旅游融合，让资源活起来、品牌亮起来、消费旺起来。",
-        ),
-      ],
-    },
-    {
-      id: "slm-06-example-map",
-      type: "table",
-      title: "Q1 答案与采分点对照",
-      columns: ["采分点", "答案里的对应", "方法点"],
-      rows: [
-        [
-          "q1-p1 南京：沉浸式展陈让经典走近年轻人",
-          "「南京……打造《大梦·红楼》沉浸展陈……带动年轻人重读经典」",
-          "地区 + 做法 + 成效，一条只说一件事",
-        ],
-        [
-          "q1-p2 西安：对诗潮玩让诗词走出课本",
-          "「西安兴起‘对诗人’潮玩……让诗词走出课本、增强情感共鸣」",
-          "成效落在「兴趣 / 共鸣」，不写活动流程",
-        ],
-        [
-          "q1-p3 山西：借游戏 IP 打造文旅新赛道",
-          "「山西借《黑神话：悟空》推出‘跟着悟空游山西’……游客增长85%、消费翻番」",
-          "借 IP 的做法要转成「新赛道」这个成效",
-        ],
-        [
-          "q1-p4 自贡：恐龙超级 IP 延伸产业链",
-          "「自贡以恐龙为核心打造超级IP……延伸产业链」",
-          "做法与成效之间用「延伸 / 塑造」连接",
-        ],
-        [
-          "q1-p5 苏州：互动文创与 VR 升级消费",
-          "「苏州博物馆以互动文创和VR沉浸体验升级消费」",
-          "最后一条可以带一句城市品牌，但不另起新点",
-        ],
-      ],
-      caption:
-        "开头不写总括句，直接五条并列；最后一句是收束，不占新采分点。这不是唯一写法，但这道题按材料地区分条最稳。",
+      id: "slm-06-guided",
+      type: "shenlun-guided",
+      guideId: "slm-06-q1-summary",
     },
     {
       id: "slm-06-example-tip",

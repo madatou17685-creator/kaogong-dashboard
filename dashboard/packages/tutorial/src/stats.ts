@@ -41,6 +41,7 @@ export const KNOWN_BLOCK_TYPES: ReadonlySet<string> = new Set([
   "shenlun-review-guide",
   "shenlun-error-checklist",
   "shenlun-plan-checklist",
+  "shenlun-guided",
 ]);
 
 export interface TutorialPageStats {
@@ -57,6 +58,7 @@ export interface TutorialPageStats {
   shenlunQuestions: number;
   shenlunReferences: number;
   shenlunRubricPoints: number;
+  shenlunGuides: number;
   unknownBlocks: number;
   /** 页面内图片引用数（同一图片被两题复用时计 2 次） */
   imageRefs: number;
@@ -143,6 +145,7 @@ export function collectPageStats(page: Pick<RawPage, "blocks">): TutorialPageSta
     shenlunQuestions: 0,
     shenlunReferences: 0,
     shenlunRubricPoints: 0,
+    shenlunGuides: 0,
     unknownBlocks: 0,
     imageRefs: collectImageRefs(page).length,
     imageSrcs: collectImageSources(page),
@@ -158,6 +161,7 @@ export function collectPageStats(page: Pick<RawPage, "blocks">): TutorialPageSta
     if (type === "material-highlight") stats.materialHighlights += 1;
     if (type === "pdf-page") stats.pdfPages += 1;
     if (type === "shenlun-material") stats.shenlunMaterials += 1;
+    if (type === "shenlun-guided") stats.shenlunGuides += 1;
     if (type === "shenlun-practice") {
       stats.shenlunQuestions += 1;
       const record = block as Record<string, unknown>;
@@ -199,6 +203,7 @@ export function aggregateTutorialCounts(
     shenlunQuestions: 0,
     shenlunReferences: 0,
     shenlunRubricPoints: 0,
+    shenlunGuides: 0,
     unknownBlocks: 0,
   };
 
@@ -219,6 +224,7 @@ export function aggregateTutorialCounts(
       (counts.shenlunReferences ?? 0) + stats.shenlunReferences;
     counts.shenlunRubricPoints =
       (counts.shenlunRubricPoints ?? 0) + stats.shenlunRubricPoints;
+    counts.shenlunGuides = (counts.shenlunGuides ?? 0) + stats.shenlunGuides;
     counts.unknownBlocks += stats.unknownBlocks;
     counts.images += stats.imageRefs;
   }

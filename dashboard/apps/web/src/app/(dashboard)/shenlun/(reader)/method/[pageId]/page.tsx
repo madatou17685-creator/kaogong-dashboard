@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { TutorialReaderPage } from "@/components/tutorial/tutorial-reader-page";
+import { getShenlunGuidedPageData } from "@/lib/shenlun-guided";
 
 export const instant = false;
 
@@ -19,12 +20,14 @@ export default async function ShenlunMethodPage({
   params: Promise<{ pageId: string }>;
 }) {
   const { pageId } = await params;
+  const guided = await getShenlunGuidedPageData(pageId);
   return (
     <TutorialReaderPage
       tutorialKey="shenlun-fangfa"
       pageId={pageId}
       backHref="/shenlun"
       backLabel="申论学习中心"
+      guided={guided}
     />
   );
 }

@@ -265,6 +265,7 @@ export function verifyTutorial(
     shenlunQuestions: manifest.counts.shenlunQuestions ?? 0,
     shenlunReferences: manifest.counts.shenlunReferences ?? 0,
     shenlunRubricPoints: manifest.counts.shenlunRubricPoints ?? 0,
+    shenlunGuides: manifest.counts.shenlunGuides ?? 0,
   };
 
   // manifest 计数必须与复算一致（允许部分导入，但数字必须真实）

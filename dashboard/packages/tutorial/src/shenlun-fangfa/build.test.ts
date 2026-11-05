@@ -214,6 +214,7 @@ test("块类型与 prose：未知块 0，无空 prose", () => {
           "example-reveal",
           "shenlun-error-checklist",
           "shenlun-plan-checklist",
+          "shenlun-guided",
         ].includes(block.type),
         `${block.id} 未知类型 ${block.type}`,
       );
@@ -229,18 +230,17 @@ test("块类型与 prose：未知块 0，无空 prose", () => {
   }
 });
 
-test("M19.3：真实题干、材料与参考答案可追溯", () => {
+test("M19.3 / M23.2：真实题干、材料与参考答案可追溯", () => {
   const pageText = (pageId: string): string => {
     const page = CONTENT.pages.find((entry) => entry.id === pageId);
     assert.ok(page, `缺少 ${pageId}`);
     return JSON.stringify(page);
   };
 
-  assert.match(pageText("slm-03"), /给定资料1-4/u);
-  assert.match(pageText("slm-03"), /20分/u);
-  assert.match(pageText("slm-04"), /《大梦·红楼》/u);
-  assert.match(pageText("slm-04"), /更令人惊叹的是/u);
-  assert.match(pageText("slm-06"), /Q1 参考答案（粉笔·小马哥版，同源组 1）/u);
+  // Q1 三节不再手工转录题干/材料/答案，改为 questionKey + guideId 引用题库投影。
+  assert.match(pageText("slm-03"), /"guideId":"slm-03-q1-review"/);
+  assert.match(pageText("slm-04"), /"guideId":"slm-04-q1-reading"/);
+  assert.match(pageText("slm-06"), /"guideId":"slm-06-q1-summary"/);
   assert.match(pageText("slm-07"), /Q2 参考答案（粉笔题库版，同源组 1）/u);
   assert.match(pageText("slm-08"), /Q3 是公文，不是对策题/u);
   assert.match(pageText("slm-09"), /扬州市第三届大运河青年文创产业合作大会胜利召开/u);

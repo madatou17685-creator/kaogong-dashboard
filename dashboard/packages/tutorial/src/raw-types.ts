@@ -615,6 +615,18 @@ export interface RawShenlunPlanChecklistBlock extends RawBlockBase {
   }>;
 }
 
+/**
+ * 真题分步带做（M23.1）
+ *
+ * 块里只放稳定引用 `guideId`；题干、材料、答案、证据和 rubric 由
+ * 服务端按 `questionKey` 从题库投影，不在 course.ts 复制第二份。
+ */
+export interface RawShenlunGuidedBlock extends RawBlockBase {
+  type: "shenlun-guided";
+  /** 对应 shenlun-fangfa/guided-practice.ts 的 guideId */
+  guideId: string;
+}
+
 /** 未知块：保留原始字段，渲染器用 <details> 兜底 */
 export interface RawUnknownBlock extends RawBlockBase {
   [key: string]: unknown;
@@ -622,7 +634,7 @@ export interface RawUnknownBlock extends RawBlockBase {
 
 export type RawBlock = RawKnownBlock | RawUnknownBlock;
 
-/** 25 种已知块（不含未知兜底）；申论块在 M18.1 / M19.2 / M19.5 加入 */
+/** 26 种已知块（不含未知兜底）；申论块在 M18.1 / M19.2 / M19.5 / M23.1 加入 */
 export type RawKnownBlock =
   | RawProseBlock
   | RawSectionHeadingBlock
@@ -648,7 +660,8 @@ export type RawKnownBlock =
   | RawShenlunMethodBridgeBlock
   | RawShenlunReviewGuideBlock
   | RawShenlunErrorChecklistBlock
-  | RawShenlunPlanChecklistBlock;
+  | RawShenlunPlanChecklistBlock
+  | RawShenlunGuidedBlock;
 
 /**
  * 类型守卫：未知块的 type 是 string，会把普通 `block.type === "x"` 的收窄打断，
@@ -759,6 +772,8 @@ export interface TutorialCounts {
   shenlunQuestions?: number;
   shenlunReferences?: number;
   shenlunRubricPoints?: number;
+  /** 真题带做块数量（旧 manifest 缺失时按 0 处理） */
+  shenlunGuides?: number;
 }
 
 export interface TutorialMissingAsset {
