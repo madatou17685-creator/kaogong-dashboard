@@ -1803,7 +1803,7 @@ export const shenlunFangfaGroup = createTutorialGroup({
     },
     {
       id: "SLM-24",
-      name: "真题带做：7 条注册 / 6 节接入 / 题型映射 / 引用与实战链接",
+      name: "真题带做：7 条注册 / 7 节接入 / 题型映射 / 引用与实战链接",
       run: async (): Promise<CheckResult> => {
         const definition = getTutorialDefinition("shenlun-fangfa");
         if (!definition) {
@@ -1831,11 +1831,11 @@ export const shenlunFangfaGroup = createTutorialGroup({
         if (SHENLUN_GUIDES.length !== 7) {
           problems.push(`guide 注册 ${SHENLUN_GUIDES.length} 条，期望 7`);
         }
-        if (available.length !== 6) {
-          problems.push(`可带做 ${available.length} 节，期望 6`);
+        if (available.length !== 7) {
+          problems.push(`可带做 ${available.length} 节，期望 7`);
         }
-        if (SHENLUN_GUIDES.filter((guide) => guide.steps.length === 0).length !== 1) {
-          problems.push("待接入 guide 不是 1 节（slm-14）");
+        if (SHENLUN_GUIDES.filter((guide) => guide.steps.length === 0).length !== 0) {
+          problems.push("仍有 guide 没有接入步骤");
         }
 
         const expectedByPage = new Map<
@@ -1896,12 +1896,21 @@ export const shenlunFangfaGroup = createTutorialGroup({
               href: "/shenlun/q/jiangsu-a-2025/q4",
             },
           ],
+          [
+            "slm-14",
+            {
+              guideId: "slm-14-q4-argument",
+              questionKey: "jiangsu-a-2025/q4",
+              questionType: "综合写作",
+              href: "/shenlun/q/jiangsu-a-2025/q4",
+            },
+          ],
         ]);
 
         for (const guide of available) {
           const expected = expectedByPage.get(guide.methodPageId);
           if (!expected) {
-            problems.push(`${guide.guideId} 不在预期的 6 节映射内`);
+            problems.push(`${guide.guideId} 不在预期的 7 节映射内`);
             continue;
           }
           if (guide.guideId !== expected.guideId) {
@@ -1999,7 +2008,7 @@ export const shenlunFangfaGroup = createTutorialGroup({
         }
         return {
           ok: true,
-          detail: `7 条注册 / ${available.length} 节可带做 / 1 节待接入；Q1 共享、Q2 综合分析、Q3 公文写作、Q4 标题开头映射正确；引用、证据与实战链接全部命中`,
+          detail: `7 条注册 / ${available.length} 节可带做；Q1 共享、Q2 综合分析、Q3 公文写作、Q4 综合写作映射正确；引用、证据与实战链接全部命中`,
         };
       },
     },

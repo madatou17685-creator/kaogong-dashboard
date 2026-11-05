@@ -2911,7 +2911,8 @@ const SLM14: RawPage = {
       { id: "slm-14-nav-3", label: "包装词", targetBlockId: "slm-14-pack" },
       { id: "slm-14-nav-4", label: "论证 5 步", targetBlockId: "slm-14-argue" },
       { id: "slm-14-nav-5", label: "问题对策型", targetBlockId: "slm-14-fallback" },
-      { id: "slm-14-nav-6", label: "Q4 段落拆解", targetBlockId: "slm-14-q4" },
+      { id: "slm-14-nav-6", label: "真题带做", targetBlockId: "slm-14-guided" },
+      { id: "slm-14-nav-7", label: "Q4 段落拆解", targetBlockId: "slm-14-q4" },
     ],
   },
   blocks: [
@@ -3053,9 +3054,14 @@ const SLM14: RawPage = {
       ],
     },
     {
+      id: "slm-14-guided",
+      type: "shenlun-guided",
+      guideId: "slm-14-q4-argument",
+    },
+    {
       id: "slm-14-q4",
       type: "table",
-      title: "Q4 分论点段拆解（资源活化段）",
+      title: "Q4 分论点段对照（q4-r2 · 资源活化段）",
       columns: ["段落成分", "原文（q4-r2）", "作用"],
       rows: [
         [

@@ -284,14 +284,21 @@ test("M23.3 / M23.4：带做块在静态对照之前，Q3 不再维护第二份�
   assert.match(JSON.stringify(slm09), /Q3 简讯结构对照（完整答案见上方带做）/u);
 });
 
-test("M23.5：slm-13 带做在 Q4 静态对照之前", () => {
-  const page = CONTENT.pages.find((entry) => entry.id === "slm-13");
-  assert.ok(page, "缺少 slm-13");
-  assert.match(JSON.stringify(page), /"guideId":"slm-13-q4-opening"/);
-  const guided = page.blocks.findIndex((block) => block.id === "slm-13-guided");
-  const staticTable = page.blocks.findIndex((block) => block.id === "slm-13-q4");
-  assert.ok(guided >= 0 && staticTable >= 0, "slm-13 带做或 Q4 对照缺失");
-  assert.ok(guided < staticTable, "slm-13 带做必须排在 Q4 静态对照之前");
+test("M23.5 / M23.6：slm-13 / slm-14 带做在 Q4 静态对照之前", () => {
+  for (const [pageId, guideId, blockId, tableViewId] of [
+    ["slm-13", "slm-13-q4-opening", "slm-13-guided", "slm-13-q4"],
+    ["slm-14", "slm-14-q4-argument", "slm-14-guided", "slm-14-q4"],
+  ] as const) {
+    const page = CONTENT.pages.find((entry) => entry.id === pageId);
+    assert.ok(page, `缺少 ${pageId}`);
+    assert.match(JSON.stringify(page), new RegExp(`"guideId":"${guideId}"`, "u"));
+    const guided = page.blocks.findIndex((block) => block.id === blockId);
+    const staticTable = page.blocks.findIndex(
+      (block) => block.id === tableViewId,
+    );
+    assert.ok(guided >= 0 && staticTable >= 0, `${pageId} 带做或 Q4 对照缺失`);
+    assert.ok(guided < staticTable, `${pageId} 带做必须排在 Q4 静态对照之前`);
+  }
 });
 
 test("M19.4：双视角同源对照与 Q4 五维映射", () => {

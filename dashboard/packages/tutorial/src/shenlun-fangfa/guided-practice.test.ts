@@ -67,7 +67,7 @@ function cloneGuide(guide: ShenlunGuideDefinition): ShenlunGuideDefinition {
   return structuredClone(guide);
 }
 
-test("注册表：7 条 guide，6 节可带做，slm-14 待接入", () => {
+test("注册表：7 条 guide，7 节全部可带做", () => {
   assert.equal(SHENLUN_GUIDES.length, 7);
   const available = SHENLUN_GUIDES.filter(isShenlunGuideAvailable);
   assert.deepEqual(
@@ -79,13 +79,12 @@ test("注册表：7 条 guide，6 节可带做，slm-14 待接入", () => {
       "slm-07-q2-analysis",
       "slm-09-q3-briefing",
       "slm-13-q4-opening",
+      "slm-14-q4-argument",
     ],
   );
   assert.deepEqual(
-    SHENLUN_GUIDES.filter((guide) => !isShenlunGuideAvailable(guide)).map(
-      (guide) => guide.methodPageId,
-    ),
-    ["slm-14"],
+    SHENLUN_GUIDES.filter((guide) => !isShenlunGuideAvailable(guide)),
+    [],
   );
   assert.equal(getShenlunGuideForPage("slm-06")?.guideId, "slm-06-q1-summary");
   assert.equal(getShenlunGuideForPage("slm-07")?.guideId, "slm-07-q2-analysis");
@@ -94,7 +93,7 @@ test("注册表：7 条 guide，6 节可带做，slm-14 待接入", () => {
   assert.equal(getShenlunGuideForPage("slm-14")?.guideId, "slm-14-q4-argument");
   assert.ok((getShenlunGuide("slm-09-q3-briefing")?.steps.length ?? 0) > 0);
   assert.ok((getShenlunGuide("slm-13-q4-opening")?.steps.length ?? 0) > 0);
-  assert.equal(getShenlunGuide("slm-14-q4-argument")?.steps.length, 0);
+  assert.ok((getShenlunGuide("slm-14-q4-argument")?.steps.length ?? 0) > 0);
 });
 
 test("Q1 三节共享同一 questionKey 与实战链接", () => {
@@ -131,7 +130,7 @@ test("结构校验通过：步骤数、提示、选项解析、排序答案完�
   }
 });
 
-test("题库引用校验：6 节 questionKey / paragraphId / pointId 全部命中", () => {
+test("题库引用校验：7 节 questionKey / paragraphId / pointId 全部命中", () => {
   const snapshots = [
     loadSnapshot("jiangsu-a-2025", "q1"),
     loadSnapshot("jiangsu-a-2023", "q2"),
@@ -194,7 +193,7 @@ test("投影：题干、材料、证据和参考答案来自题库，不在脚�
     "证据要点应带题库 quote",
   );
   assert.equal(projection.guideTotal, 7);
-  assert.equal(projection.guideAvailable, 6);
+  assert.equal(projection.guideAvailable, 7);
 });
 
 test("投影：错误引用返回中文错误，不生成 mock", () => {
@@ -223,7 +222,7 @@ test("draft 步骤没有自动正误、答案或评分字段", () => {
   }
 });
 
-test("页面块：slm-03/04/06/07/09/13 各 1 个带做块，guideId 与页面一致", () => {
+test("页面块：slm-03/04/06/07/09/13/14 各 1 个带做块，guideId 与页面一致", () => {
   const content = buildShenlunFangfaContent();
   for (const pageId of [
     "slm-03",
@@ -232,6 +231,7 @@ test("页面块：slm-03/04/06/07/09/13 各 1 个带做块，guideId 与页面�
     "slm-07",
     "slm-09",
     "slm-13",
+    "slm-14",
   ]) {
     const page = content.pages.find((entry) => entry.id === pageId);
     assert.ok(page);

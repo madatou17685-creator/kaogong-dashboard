@@ -877,7 +877,7 @@ async function main(): Promise<void> {
         cdp,
         `document.querySelectorAll('[data-guided-flag="available"]').length`,
       ),
-      5,
+      6,
     );
     check(
       catalogStep,
@@ -886,7 +886,7 @@ async function main(): Promise<void> {
         cdp,
         `document.querySelectorAll('[data-guided-flag="planned"]').length`,
       ),
-      1,
+      0,
     );
     check(
       catalogStep,
@@ -1261,12 +1261,12 @@ async function main(): Promise<void> {
     );
     check(
       analysisCatalogStep,
-      "待接入仍为 1 节",
+      "七节全部已接入",
       await evaluate<number>(
         cdp,
         `document.querySelectorAll('[data-guided-flag="planned"]').length`,
       ),
-      1,
+      0,
     );
     steps.push(analysisCatalogStep);
 
@@ -1750,6 +1750,277 @@ async function main(): Promise<void> {
     );
     check(
       finalCatalogStep,
+      "可带做 4 节",
+      await evaluate<number>(
+        cdp,
+        `document.querySelectorAll('[data-guided-flag="available"]').length`,
+      ),
+      4,
+    );
+    check(
+      finalCatalogStep,
+      "待接入 0 节",
+      await evaluate<number>(
+        cdp,
+        `document.querySelectorAll('[data-guided-flag="planned"]').length`,
+      ),
+      0,
+    );
+    steps.push(finalCatalogStep);
+
+    // 15. slm-14 2025 Q4 分论点与论证
+    const argumentStep = makeStep(
+      "/shenlun/method/slm-14",
+      "2025 Q4 分论点与论证完整带做",
+    );
+    await navigate(cdp, args.base, "/shenlun/method/slm-14");
+    checkTrue(
+      argumentStep,
+      "带做区出现",
+      await waitForCondition(
+        cdp,
+        guidedReadyExpression("slm-14-q4-argument"),
+        15_000,
+      ),
+    );
+    check(
+      argumentStep,
+      "当前步骤",
+      await evaluate<string | null>(
+        cdp,
+        `document.querySelector('[data-shenlun-guided]')?.getAttribute('data-guided-step')`,
+      ),
+      "1",
+    );
+    checkTrue(
+      argumentStep,
+      "页内锚点",
+      await evaluate<boolean>(
+        cdp,
+        `!!document.querySelector('a[href="#tutorial-block-slm-14-guided"]')`,
+      ),
+    );
+    checkTrue(
+      argumentStep,
+      "题干来自题库（Q4）",
+      await evaluate<boolean>(
+        cdp,
+        `(() => { const t = document.querySelector('[data-shenlun-guided]')?.textContent ?? ""; return t.includes("文化创新赋能新质生产力") && t.includes("1000字左右"); })()`,
+      ),
+    );
+    checkTrue(
+      argumentStep,
+      "输入分论点草稿",
+      await typeDraft(
+        cdp,
+        "以资源活化固本，让文化创新「有根可依」。",
+      ),
+    );
+    await sleep(700);
+    await clickSelector(cdp, "[data-guided-sample]");
+    await sleep(200);
+    checkTrue(
+      argumentStep,
+      "分论点参考中间产物",
+      await evaluate<boolean>(
+        cdp,
+        `(document.querySelector('[data-guided-sample-text]')?.textContent ?? "").includes("以资源活化固本")`,
+      ),
+    );
+    await clickSelector(cdp, "[data-guided-next]");
+    await waitForCondition(
+      cdp,
+      `document.querySelector('[data-shenlun-guided]')?.getAttribute('data-guided-step') === "2"`,
+      5_000,
+    );
+    checkTrue(
+      argumentStep,
+      "第二步展示南京与苏州材料",
+      await evaluate<boolean>(
+        cdp,
+        `(() => { const t = document.querySelector('[data-shenlun-guided]')?.textContent ?? ""; return t.includes("江宁织造博物馆") && t.includes("吴王夫差剑"); })()`,
+      ),
+    );
+    await pickAndSubmit(cdp, ["A", "B"]);
+    checkTrue(
+      argumentStep,
+      "例证选择正确",
+      await evaluate<boolean>(
+        cdp,
+        `(document.querySelector('[data-shenlun-guided]')?.textContent ?? "").includes("本题选对了")`,
+      ),
+    );
+    await clickSelector(cdp, "[data-guided-next]");
+    await waitForCondition(
+      cdp,
+      `document.querySelector('[data-shenlun-guided]')?.getAttribute('data-guided-step') === "3"`,
+      5_000,
+    );
+    checkTrue(
+      argumentStep,
+      "输入例后解释草稿",
+      await typeDraft(
+        cdp,
+        "其共性是把沉睡的文化资源转化为可感知、可参与、可消费的体验。",
+      ),
+    );
+    await sleep(700);
+    await clickSelector(cdp, "[data-guided-sample]");
+    await sleep(200);
+    checkTrue(
+      argumentStep,
+      "例后解释参考中间产物",
+      await evaluate<boolean>(
+        cdp,
+        `(document.querySelector('[data-guided-sample-text]')?.textContent ?? "").includes("可感知、可参与、可消费")`,
+      ),
+    );
+    await clickSelector(cdp, "[data-guided-next]");
+    await waitForCondition(
+      cdp,
+      `document.querySelector('[data-shenlun-guided]')?.getAttribute('data-guided-step') === "4"`,
+      5_000,
+    );
+    await pickAndSubmit(cdp, ["C"]);
+    checkTrue(
+      argumentStep,
+      "段末回扣判定正确",
+      await evaluate<boolean>(
+        cdp,
+        `(document.querySelector('[data-shenlun-guided]')?.textContent ?? "").includes("本题选对了")`,
+      ),
+    );
+    await clickSelector(cdp, "[data-guided-next]");
+    await waitForCondition(
+      cdp,
+      `document.querySelector('[data-shenlun-guided]')?.getAttribute('data-guided-step') === "5"`,
+      5_000,
+    );
+    check(
+      argumentStep,
+      "最后一步前仍无完整答案",
+      await evaluate<boolean>(
+        cdp,
+        `!!document.querySelector('[data-guided-reference]')`,
+      ),
+      false,
+    );
+    await pickAndSubmit(cdp, ["B"]);
+    checkTrue(
+      argumentStep,
+      "最后一步出现完整答案按钮",
+      await evaluate<boolean>(
+        cdp,
+        `!!document.querySelector('[data-guided-reference]')`,
+      ),
+    );
+    await clickSelector(cdp, "[data-guided-reference]");
+    await sleep(200);
+    checkTrue(
+      argumentStep,
+      "完整答案来自题库",
+      await evaluate<boolean>(
+        cdp,
+        `(() => { const t = document.querySelector('[data-guided-reference-list]')?.textContent ?? ""; return t.includes("以文化创新创造，激活新质生产力动能") && t.includes("以文化创新之笔，绘新质生产力蓝图"); })()`,
+      ),
+    );
+    check(
+      argumentStep,
+      "实战链接准确",
+      await evaluate<string | null>(
+        cdp,
+        `document.querySelector('[data-guided-practice]')?.getAttribute('href')`,
+      ),
+      "/shenlun/q/jiangsu-a-2025/q4",
+    );
+    checkTrue(
+      argumentStep,
+      "完成面板出现",
+      await evaluate<boolean>(cdp, `!!document.querySelector('[data-guided-complete]')`),
+    );
+    check(
+      argumentStep,
+      "Q4 静态对照表仍在带做之后",
+      await evaluate<boolean>(
+        cdp,
+        `(() => {
+          const guided = document.querySelector('[data-shenlun-guided]');
+          const table = document.querySelector('[id="tutorial-block-slm-14-q4"]');
+          if (!guided || !table) return false;
+          return (guided.compareDocumentPosition(table) & Node.DOCUMENT_POSITION_FOLLOWING) !== 0;
+        })()`,
+      ),
+      true,
+    );
+    const argumentStore = parseJson(await readStorage(cdp, GUIDED_KEY));
+    checkTrue(
+      argumentStep,
+      "本机记录完成时间",
+      typeof guideState(argumentStore, "slm-14-q4-argument")?.completedAt ===
+        "number",
+    );
+    checkTrue(
+      argumentStep,
+      "slm-13 进度未被覆盖",
+      typeof guideState(argumentStore, "slm-13-q4-opening")?.completedAt ===
+        "number",
+    );
+    check(
+      argumentStep,
+      "Q4 两节进度彼此独立",
+      Object.keys(
+        (argumentStore?.guides as Record<string, unknown> | undefined) ?? {},
+      )
+        .filter(
+          (guideId) =>
+            guideId === "slm-13-q4-opening" ||
+            guideId === "slm-14-q4-argument",
+        )
+        .sort(),
+      ["slm-13-q4-opening", "slm-14-q4-argument"],
+    );
+    check(
+      argumentStep,
+      "正式作答哨兵未变",
+      await readStorage(cdp, SHENLUN_KEY),
+      SHENLUN_SEED,
+    );
+    steps.push(argumentStep);
+
+    const finalSevenStep = makeStep(
+      "/shenlun/method",
+      "完成四节后目录 4/7",
+    );
+    await navigate(cdp, args.base, "/shenlun/method");
+    checkTrue(
+      finalSevenStep,
+      "目录读取到 4/7",
+      await waitForCondition(
+        cdp,
+        `document.querySelector("[data-method-guided-progress]")?.getAttribute("data-method-guided-progress") === "4/7"`,
+        15_000,
+      ),
+    );
+    check(
+      finalSevenStep,
+      "目录累计 4/7",
+      await evaluate<string | null>(
+        cdp,
+        `document.querySelector("[data-method-guided-progress]")?.getAttribute("data-method-guided-progress")`,
+      ),
+      "4/7",
+    );
+    check(
+      finalSevenStep,
+      "已完成 4 节",
+      await evaluate<number>(
+        cdp,
+        `document.querySelectorAll('[data-guided-flag="completed"]').length`,
+      ),
+      4,
+    );
+    check(
+      finalSevenStep,
       "可带做 3 节",
       await evaluate<number>(
         cdp,
@@ -1758,17 +2029,26 @@ async function main(): Promise<void> {
       3,
     );
     check(
-      finalCatalogStep,
-      "待接入 1 节",
+      finalSevenStep,
+      "待接入 0 节",
       await evaluate<number>(
         cdp,
         `document.querySelectorAll('[data-guided-flag="planned"]').length`,
       ),
-      1,
+      0,
     );
-    steps.push(finalCatalogStep);
+    check(
+      finalSevenStep,
+      "继续带做指向未完成的 slm-03",
+      await evaluate<string | null>(
+        cdp,
+        `document.querySelector("[data-method-guided-next] a")?.getAttribute("href")`,
+      ),
+      "/shenlun/method/slm-03#tutorial-block-slm-03-guided",
+    );
+    steps.push(finalSevenStep);
 
-    // 14. 390 响应式
+    // 16. 390 响应式
     const mobileStep = makeStep("/shenlun/method/slm-06", "390 无横向溢出");
     await setViewport(cdp, 390, 844, 2);
     await navigate(cdp, args.base, "/shenlun/method/slm-06");
