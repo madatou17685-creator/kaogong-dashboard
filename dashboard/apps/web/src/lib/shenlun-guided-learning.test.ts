@@ -250,8 +250,8 @@ test("完成数只统计可带做且版本匹配的 guide", () => {
     1200,
   );
   let store = withState(emptyShenlunGuidedStore(), finished);
-  const planned = requireGuide("slm-13-q4-opening");
-  assert.equal(countCompletedShenlunGuides(store, [OTHER_GUIDE, GUIDE, planned]), 1);
+  const additional = requireGuide("slm-13-q4-opening");
+  assert.equal(countCompletedShenlunGuides(store, [OTHER_GUIDE, GUIDE, additional]), 1);
   const staleGuide = { ...OTHER_GUIDE, guideVersion: "old" };
   assert.equal(countCompletedShenlunGuides(store, [staleGuide, GUIDE]), 0);
   store = resetShenlunGuidedGuide(store, OTHER_GUIDE.guideId);
@@ -267,8 +267,7 @@ test("重置只清当前 guide，其他 guide 与其它 key 概念隔离", () =>
   assert.ok(store.guides[OTHER_GUIDE.guideId]);
 });
 
-test("目录投影：带做 0/7、七节均可用、继续带做指向真实步骤", () => {
-  const empty = buildShenlunGuidedCatalog(emptyShenlunGuidedStore(), SHENLUN_GUIDES);
+test("目录投影：带做 0/7、七节均可用、继续带做指向真实步骤", () => {  const empty = buildShenlunGuidedCatalog(emptyShenlunGuidedStore(), SHENLUN_GUIDES);
   assert.equal(empty.total, 7);
   assert.equal(empty.available, 7);
   assert.equal(empty.completed, 0);
@@ -310,4 +309,76 @@ test("目录投影：带做 0/7、七节均可用、继续带做指向真实步�
   assert.equal(done.completed, 1);
   assert.equal(done.byPageId["slm-06"], "completed");
   assert.equal(done.next?.label, "开始带做");
+});
+
+function finishGuide(
+  store: ShenlunGuidedStore,
+  guide: ShenlunGuideDefinition,
+  base: number,
+): ShenlunGuidedStore {
+  let state = createShenlunGuidedGuideState(guide, base);
+  for (const step of guide.steps) {
+    if (step.kind === "draft") {
+      state = setShenlunGuidedDraft(state, step.stepId, "草稿", base + 1);
+    } else if (step.kind === "sort") {
+      state = submitShenlunGuidedStep(state, step, step.correctOrder, base + 1);
+    } else if (step.kind === "single") {
+      state = submitShenlunGuidedStep(state, step, [step.answer], base + 1);
+    } else {
+      state = submitShenlunGuidedStep(state, step, step.answers, base + 1);
+    }
+  }
+  state = completeShenlunGuidedGuideIfDone(state, guide, base + 2);
+  return withState(store, state);
+}
+
+test("Q4 两节共享 questionKey，但 guideId 状态互不覆盖", () => {
+  const opening = requireGuide("slm-13-q4-opening");
+  const argument = requireGuide("slm-14-q4-argument");
+  assert.equal(opening.questionKey, argument.questionKey);
+
+  let store = emptyShenlunGuidedStore();
+  let openingState = createShenlunGuidedGuideState(opening, 1000);
+  openingState = goToShenlunGuidedStep(openingState, opening, 3);
+  let argumentState = createShenlunGuidedGuideState(argument, 2000);
+  argumentState = setShenlunGuidedDraft(
+    argumentState,
+    argument.steps[0]!.stepId,
+    "论证草稿",
+    2001,
+  );
+  store = withState(store, openingState);
+  store = withState(store, argumentState);
+
+  const openingRead = getShenlunGuidedGuideState(store, opening);
+  const argumentRead = getShenlunGuidedGuideState(store, argument);
+  assert.equal(openingRead.state?.stepIndex, 3);
+  assert.equal(argumentRead.state?.stepIndex, 0);
+  assert.equal(
+    argumentRead.state?.steps[argument.steps[0]!.stepId]?.draft,
+    "论证草稿",
+  );
+  assert.equal(
+    openingRead.state?.steps[argument.steps[0]!.stepId]?.draft,
+    undefined,
+  );
+});
+
+test("目录 7/7：全部 guide 完成后 completed=7、next=null", () => {
+  let store = emptyShenlunGuidedStore();
+  let base = 1000;
+  for (const guide of SHENLUN_GUIDES) {
+    store = finishGuide(store, guide, base);
+    base += 10;
+  }
+  const catalog = buildShenlunGuidedCatalog(store, SHENLUN_GUIDES);
+  assert.equal(catalog.total, 7);
+  assert.equal(catalog.available, 7);
+  assert.equal(catalog.completed, 7);
+  assert.equal(catalog.inProgress, 0);
+  assert.equal(catalog.next, null);
+  assert.deepEqual(
+    Object.values(catalog.byPageId).filter((flag) => flag === "completed"),
+    ["completed", "completed", "completed", "completed", "completed", "completed", "completed"],
+  );
 });

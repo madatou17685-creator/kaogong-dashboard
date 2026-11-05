@@ -155,15 +155,15 @@ export function ShenlunMethodCatalog({
             <Link
               href={`/shenlun/method/${guided.next.methodPageId}#tutorial-block-${guided.next.blockId}`}
               prefetch={false}
-              className="inline-flex items-center gap-1 rounded-[5px] border border-accent/50 bg-accent/15 px-3 py-1.5 text-[11px] text-accent hover:bg-accent/20"
+              className="inline-flex items-center gap-1 rounded-[5px] border border-accent/50 bg-surface px-3 py-1.5 text-[11px] text-accent hover:bg-accent/15"
             >
               {guided.next.label}
               <ArrowRight className="size-3" aria-hidden />
             </Link>
           </div>
           <p className="mt-2 border-t border-line pt-2 text-[10px] leading-4 text-subtle">
-            本期接入 {guided.available} 节（slm-03 / slm-04 / slm-06 共用 2025
-            江苏 A Q1）；其余 {guided.total - guided.available} 节待后续会话接入，不显示为已完成。
+            {guided.available} / {guided.total} 节已接入；Q1 三节共享 2025 江苏 A
+            Q1，Q4 两节共享 2025 江苏 A Q4；带做不生成正式作答。
           </p>
         </section>
       ) : null}

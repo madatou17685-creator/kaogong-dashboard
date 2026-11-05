@@ -1,6 +1,6 @@
 # 申论方法论教程（第 8 教程）
 
-> 状态：M18.5d 已完成（2026-11-02）；M19.3–M19.8 内容打磨、可勾选清单与断言已完成（2026-11-02）——4 章 / 17 页 / 157 块 / 16 道自测。
+> 状态：M18.5d 已完成（2026-11-02）；M19.3–M19.8 内容打磨、可勾选清单与断言已完成（2026-11-02）；**M23 七节真题带做已完成（2026-11-05）**——4 章 / 17 页 / 157 块 / 16 道自测 / 7 节带做。
 > 入口：`http://127.0.0.1:3108/tutorials/shenlun-fangfa`
 > 学习中心：`/tutorials/shenlun-hub`（聚合页，不注册为第 9 个教程）
 > 内容源：`dashboard/packages/tutorial/src/shenlun-fangfa/course.ts`
@@ -67,6 +67,7 @@ M18.5d 修正的 4 处口径：
 | | `slm-17` | 命题预判与 4 周训练计划 | 0 |
 
 - 页面 id 固定为 `slm-01` … `slm-17`，不随标题变化；合计 16 道自测。
+- 其中 `slm-03 / 04 / 06 / 07 / 09 / 13 / 14` 各嵌入 1 个真实题库带做块，共 7 节；其余 10 页只有阅读与自测。
 - 默认页 `slm-01`，末页 `slm-17`。
 - `slm-01` 的 CTA 分别指向 `slm-02` / `slm-06` / `slm-11`；`slm-17` 回到
   `slm-01` / `slm-16`。目标页都在本教程 outline 内。
@@ -98,9 +99,11 @@ M19.4 打磨 slm-10…15：
   不是阅卷分值、不做 AI 评分、不是唯一正确结构；保留补充段可选与文无定式。
 
 **内容来源与标注**：Q1–Q4 题干、参考答案、评分点、5 个篇章维度与 `m1-p4` / `m5-p4`
-原文均从 `packages/tutorial/src/shenlun-bank/source/paper.json` **只读转录**并标注题号 / 参考答案 id；
-方法解释、对照改写与自测留在 `course.ts`。`paper.json` 变更时这些转录需手动同步，
-本期不做运行时投影或自动校验（见 `docs/backlog.md`）。
+原文仍以 `packages/tutorial/src/shenlun-bank/source/` 为唯一作者态。七节带做通过
+`questionKey` 在服务端运行时投影题干、材料、证据与参考答案，不在 `course.ts` 维护第二份；
+其余静态方法页保留的示例性引用，以及方法解释、对照改写与自测，仍留在 `course.ts`。
+题库构建会校验题干 / 参考答案 / 证据 quote 的连续命中，带做引用另由
+`guided-practice.ts` 与 `scripts/checks/tutorial.ts` 的 SLM-24 校验（见 §6）。
 
 ### 2.2 M19.5 可勾选清单
 
@@ -131,7 +134,7 @@ M19.4 打磨 slm-10…15：
 |---|---|
 | key | `shenlun-fangfa` |
 | contentDir | `content/shenlun-fangfa` |
-| basePath | `/tutorials/shenlun-fangfa` |
+| basePath | `/shenlun/method`（旧 `/tutorials/shenlun-fangfa` 仍兼容） |
 | moduleName | `null`（没有行测报告树，不伪造「申论」节点） |
 | keypoints | `{}`；`resolveTutorialKeypointPaths` 返回 `[]` |
 | 存储 key | 教程学习进度沿用 `kg:tutorial:v1:shenlun-fangfa` |
@@ -145,7 +148,7 @@ M19.4 打磨 slm-10…15：
 cd "/Users/faust/Documents/考公必胜！/dashboard"
 
 npm run tutorial:build:shenlun-fangfa
-# 17 页 / 4 章 / 157 块 / 16 道自测；未知块 0；缺失资源 0
+# 17 页 / 4 章 / 157 块 / 16 道自测 / 7 个带做块；未知块 0；缺失资源 0
 
 npm run tutorial:verify -- --tutorial shenlun-fangfa
 # 17/17，无 partial
@@ -154,24 +157,34 @@ npm run tutorial:verify -- --tutorial all
 # 8 个底层教程各 17/17（首页显示 7 张卡；hub 不注册）
 
 npm run verify -- --only=SLM
-# 23/23：SLM-01～17 内容检查 + SLM-18 结构 + SLM-19～23 M19 打磨块
+# 24/24：SLM-01～17 内容检查 + SLM-18 结构 + SLM-19～24（含 7 节带做映射）
 
 npm test
 npm run typecheck
 npm run build
 
+npm run e2e:shenlun-guided -- --base=http://127.0.0.1:3108 \
+  --out=docs/evidence/m23/final-e2e.json
+# 21 步 / 162 断言：Q1 三节回归 + Q2 + Q3 + Q4 两节 + 目录 0→4/7 + 隔离
+
+npm run e2e:shenlun-bank -- --base=http://127.0.0.1:3108 \
+  --out=docs/evidence/m23/final-bank-e2e.json
+# 95/95：题库 12 步回归
+
 npm run check:tutorial-responsive -- --tutorial shenlun-fangfa \
-  --pages all --viewports 390,768,1440
+  --pages all --viewports 390,768,1440 \
+  --out=docs/evidence/m23/final-responsive.json
 # 17 页 × 3 档 = 51/51
 
-npm run a11y -- --base=http://127.0.0.1:3110 \
-  --out=docs/evidence/m19/a11y.json
-# 100 页 / 0 对比度失败 / 0 缺 alt / 0 缺 caption/scope / 0 重复 id / 0 无名控件
+npm run a11y -- --base=http://127.0.0.1:3108 \
+  --out=docs/evidence/m23/final-a11y.json
+# 122 页（含 /shenlun/method/slm-06、slm-14 深浅主题）/ 0 对比度失败 / 0 缺 alt / 0 缺 caption/scope / 0 重复 id / 0 无名控件
 ```
 
 `SLM-18` 只校验结构：4 章、17 页、默认页 `slm-01`、末页 `slm-17`、
-16 道 `example-reveal`；不校验正文措辞。内容未构建时 SLM 23 条统一 skip，
-正式验收不允许 skip。
+16 道 `example-reveal`；不校验正文措辞。`SLM-24` 校验 7 条 guide 注册、7 节接入、
+`questionKey` / 题型 / 实战链接映射、`paragraphId / pointId / criterionId` 引用与
+draft 无判分字段。内容未构建时 SLM 24 条统一 skip，正式验收不允许 skip。
 
 证据目录：`dashboard/docs/evidence/m18-5/`（M18.5 基线）与 `dashboard/docs/evidence/m19/`
 （M19.7/M19.8 的 g-verify、h-responsive、h-a11y、responsive、a11y 与 screenshots）。
@@ -181,13 +194,83 @@ npm run a11y -- --base=http://127.0.0.1:3110 \
 - 内容来自本地方法笔记，不是官方教材；⚠️ 项只能作参考，不能当硬性判据。
 - 16 道自测是教程自测，不是真题；`wrongNotebookEligible=false`，
   目前不落盘错题库、不导出、不跨设备同步。
-- Q1–Q4 的题干 / 答案 / 评分点 / 5 个篇章维度是从 `paper.json` 只读转录，
-  不是运行时引用；`paper.json` 更新后需手动同步并重新构建。
+- Q1–Q4 的题干 / 答案 / 评分点 / 5 个篇章维度以 `packages/tutorial/src/shenlun-bank/source/`
+  为唯一作者态；七节带做运行时投影，静态方法页中的示例性引用仍需随题库更新手动同步。
 - `slm-10` 的两栏是「按小马哥结构整理 / 按白鹭结构整理」，不是两位老师原答案；
   同源组内不构成独立机构共识。
 - `slm-15` 的 5 个篇章维度是人工自检框架，不是阅卷分值表；教程不评字迹、不给卷面分。
 - 没有行测报告树，也没有考点映射；首页不显示正确率 / 最近答对。
-- 不做 AI 批改、不显示建议分、不做多试卷、不做遗忘调度。
-- 与《申论 · 2025 江苏 A 卷》的联动是文案引导，不是自动跳题或自动评分。
+- 不做 AI 批改、不显示建议分、不做遗忘调度。
+- 与《申论 · 2025 江苏 A 卷》的联动是文案引导与「去独立实战」链接，不是自动跳题或自动评分。
+- 带做只覆盖 7 节，不代表 17 节全部可带做；`slm-08` 没有真实对策真题，本轮不伪造。
+- 带做完成 ≠ 独立实战完成，不产生正确率、掌握度、预测分或能力评分。
 - 方法笔记可能随考纲更新；改动必须落在 `course.ts` 后重新构建，
   不要手改 `content/` 生成物。
+
+## 6. 真题分步带做（M23）
+
+七节方法页嵌入真实题库带做，不另建第二套教程路由：
+
+| 方法页 | guideId | questionKey | 题型 | 步数 |
+|---|---|---|---|---:|
+| `slm-03` | `slm-03-q1-review` | `jiangsu-a-2025/q1` | 归纳概括 | 5 |
+| `slm-04` | `slm-04-q1-reading` | `jiangsu-a-2025/q1` | 归纳概括 | 5 |
+| `slm-06` | `slm-06-q1-summary` | `jiangsu-a-2025/q1` | 归纳概括 | 6 |
+| `slm-07` | `slm-07-q2-analysis` | `jiangsu-a-2023/q2` | 综合分析 | 6 |
+| `slm-09` | `slm-09-q3-briefing` | `jiangsu-a-2025/q3` | 公文写作 | 6 |
+| `slm-13` | `slm-13-q4-opening` | `jiangsu-a-2025/q4` | 综合写作 | 5 |
+| `slm-14` | `slm-14-q4-argument` | `jiangsu-a-2025/q4` | 综合写作 | 5 |
+
+- 作者态脚本：`dashboard/packages/tutorial/src/shenlun-fangfa/guided-practice.ts`。
+  只保存教学脚本与题库引用；题干、材料、参考答案、证据一律由
+  `apps/web/src/lib/shenlun-guided.ts` 在服务端按 `questionKey` 投影。
+- 步骤类型：`single / multiple / sort` 客观步骤即时判选项并给选项级解析；
+  `draft` 开放步骤只保存草稿、揭示参考中间产物，由学习者自对照，
+  不含 `answer / answers / correct / score` 等判分字段。
+- 完整参考答案只在最后一步提交后揭示；最后一步之前页面不出现完整答案按钮。
+- 独立实战链接固定为 `/shenlun/q/{paperId}/{questionId}`，Q1 三节共享
+  `/shenlun/q/jiangsu-a-2025/q1`，Q4 两节共享 `/shenlun/q/jiangsu-a-2025/q4`。
+
+### 6.1 本机状态与隔离
+
+- 存储 key：`kg:shenlun-method-guide:v1`（schemaVersion 1），
+  与正式作答 `kg:shenlun:v1`、方法自测 `kg:tutorial:v1:shenlun-fangfa`、
+  hub 计划/错题 `kg:shenlun-hub:v1:*` 完全隔离。
+- 按 `guideId + guideVersion + questionKey` 保存当前步骤、已尝试步骤、
+  选择/排序提交、草稿、提示级别、证据/参考揭示与完成时间。
+- 首次操作后才写盘；写入防抖 + `pagehide / visibilitychange` flush。
+- 版本不一致时返回空进度并提示旧版存在，不在读取时静默删除旧记录。
+- 草稿上限 2000 字；损坏 JSON、错误类型、超大数据均容错回退。
+- 重新开始需二次确认，只清当前 guide，不清阅读、自测、正式作答或其它 guide。
+- 带做完成只记录在本 key，不生成 `attempt`，不写错题库，不伪造已读。
+
+### 6.2 目录口径
+
+`/shenlun/method` 并列显示三套状态，互不混算：
+
+- 已读：阅读至页内约 85% 并短暂停留后记录（`kg:tutorial:v1:shenlun-fangfa`）。
+- 自测：16 道 `example-reveal`，用于方法记忆。
+- 真题带做：`x/7`，来自 7 个 guide 的真实完成状态；未接入或版本过期不冒充完成。
+
+### 6.3 构建与校验
+
+```bash
+cd "/Users/faust/Documents/考公必胜！/dashboard"
+
+npm run shenlun:bank:build
+npm run tutorial:build:shenlun-fangfa
+npm run tutorial:verify -- --tutorial shenlun-fangfa
+npm run verify -- --only=SLM
+npm run verify -- --only=SBL
+npm run e2e:shenlun-guided -- --base=http://127.0.0.1:3108 \
+  --out=docs/evidence/m23/final-e2e.json
+```
+
+`SLM-24` 校验：7 条注册 / 7 节接入；Q1、Q2、Q3、Q4 的 `questionKey` 与题型映射；
+每个 `shenlun-guided` 块与页面、`blockId` 一致；`paragraphId / pointId /
+criterionId` 全部命中题库；实战链接与 `questionKey` 一致；draft 不含判分字段。
+`packages/tutorial/src/shenlun-fangfa/guided-practice.test.ts` 与
+`apps/web/src/lib/shenlun-guided-learning.test.ts` 另覆盖引用失效、损坏存储、
+版本变化、重置、guide 间隔离、Q4 两节共享题目但进度独立、7/7 完成状态。
+
+证据：`dashboard/docs/evidence/m23/`（session-1/2/3 E2E、响应式、a11y 与交接）。

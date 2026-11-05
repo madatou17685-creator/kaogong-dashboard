@@ -44,6 +44,8 @@ const ROUTES = [
   { path: "/shenlun/papers/jiangsu-a-2025", slug: "shenlun-paper-2025" },
   { path: "/shenlun/method", slug: "shenlun-method" },
   { path: "/shenlun/method/slm-01", slug: "shenlun-method-slm-01" },
+  { path: "/shenlun/method/slm-06", slug: "shenlun-method-slm-06" },
+  { path: "/shenlun/method/slm-14", slug: "shenlun-method-slm-14" },
   { path: "/suansuan", slug: "suansuan" },
   {
     path: "/suansuan/drill?mode=type&type=sum&count=3&practice=practice&seed=a11y",

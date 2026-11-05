@@ -301,6 +301,52 @@ test("M23.5 / M23.6：slm-13 / slm-14 带做在 Q4 静态对照之前", () => {
   }
 });
 
+test("M23.7：7 页各 1 个带做块，Q4 两节共享题库但块独立", () => {
+  const guidedPages = [
+    "slm-03",
+    "slm-04",
+    "slm-06",
+    "slm-07",
+    "slm-09",
+    "slm-13",
+    "slm-14",
+  ];
+  const blocks = guidedPages.map((pageId) => {
+    const page = CONTENT.pages.find((entry) => entry.id === pageId);
+    assert.ok(page, `缺少 ${pageId}`);
+    const pageBlocks = page.blocks.filter((block) =>
+      isBlockOfType(block, "shenlun-guided"),
+    );
+    assert.equal(pageBlocks.length, 1, `${pageId} 应只有 1 个带做块`);
+    return pageBlocks[0]!;
+  });
+  assert.deepEqual(
+    blocks.map((block) => block.guideId),
+    [
+      "slm-03-q1-review",
+      "slm-04-q1-reading",
+      "slm-06-q1-summary",
+      "slm-07-q2-analysis",
+      "slm-09-q3-briefing",
+      "slm-13-q4-opening",
+      "slm-14-q4-argument",
+    ],
+  );
+  assert.deepEqual(
+    blocks.map((block) => block.id),
+    [
+      "slm-03-guided",
+      "slm-04-guided",
+      "slm-06-guided",
+      "slm-07-guided",
+      "slm-09-guided",
+      "slm-13-guided",
+      "slm-14-guided",
+    ],
+  );
+  assert.equal(blocks.length, 7);
+});
+
 test("M19.4：双视角同源对照与 Q4 五维映射", () => {
   const page10 = CONTENT.pages.find((page) => page.id === "slm-10");
   assert.ok(page10, "缺少 slm-10");
