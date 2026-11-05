@@ -24,7 +24,7 @@ const READ_RULE =
  * 三套状态并列但不混算：
  *  - 已读：kg:tutorial:v1:shenlun-fangfa（滚动至 85% + 1.5 秒）
  *  - 自测：16 道 example-reveal
- *  - 真题带做：kg:shenlun-method-guide:v1（本机，7 节中 4 节已接入）
+ *  - 真题带做：kg:shenlun-method-guide:v1（本机，7 节中 5 节已接入）
  */
 export function ShenlunMethodCatalog({
   catalog,

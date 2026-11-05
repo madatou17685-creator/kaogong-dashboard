@@ -8,10 +8,11 @@
  * 覆盖：
  *  - slm-06 完整走通：单选（错→改对）→ 单选 → 排序 → 草稿 → 草稿 → 单选
  *  - slm-07 完整走通：句意草稿 → 事例多选 → 怎么办单选 → 结构排序 → 收束草稿 → 3W 单选
+ *  - slm-09 完整走通：文种单选 → 事实要素多选 → 亮点多选 → 导语草稿 → 结构排序 → 结尾单选
  *  - 两级提示、证据揭示、参考中间产物、完整参考答案只在最后一步
  *  - 下一步 / 上一步修改 / 刷新恢复 / 重新开始（二次确认）
- *  - 跳转 /shenlun/q/jiangsu-a-2025/q1、/shenlun/q/jiangsu-a-2023/q2
- *  - slm-03 / slm-04 带做入口与页内锚点；目录累计 0→1/7
+ *  - 跳转 /shenlun/q/jiangsu-a-2025/q1、/shenlun/q/jiangsu-a-2023/q2、/shenlun/q/jiangsu-a-2025/q3
+ *  - slm-03 / slm-04 带做入口与页内锚点；目录累计 0→1/7→2/7
  *  - 带做不写 kg:shenlun:v1、不自测 answers、不自动标记已读
  *  - 0 外部请求 / 0 非 GET / 0 页面异常 / 0 console error
  */
@@ -874,7 +875,7 @@ async function main(): Promise<void> {
         cdp,
         `document.querySelectorAll('[data-guided-flag="available"]').length`,
       ),
-      3,
+      4,
     );
     check(
       catalogStep,
@@ -883,7 +884,7 @@ async function main(): Promise<void> {
         cdp,
         `document.querySelectorAll('[data-guided-flag="planned"]').length`,
       ),
-      3,
+      2,
     );
     check(
       catalogStep,
@@ -1258,16 +1259,291 @@ async function main(): Promise<void> {
     );
     check(
       analysisCatalogStep,
-      "待接入仍为 3 节",
+      "待接入仍为 2 节",
       await evaluate<number>(
         cdp,
         `document.querySelectorAll('[data-guided-flag="planned"]').length`,
       ),
-      3,
+      2,
     );
     steps.push(analysisCatalogStep);
 
-    // 13. 390 响应式
+    // 13. slm-09 2025 Q3 简讯完整路径
+    const briefingStep = makeStep(
+      "/shenlun/method/slm-09",
+      "2025 Q3 简讯完整带做",
+    );
+    await navigate(cdp, args.base, "/shenlun/method/slm-09");
+    checkTrue(
+      briefingStep,
+      "带做区出现",
+      await waitForCondition(
+        cdp,
+        guidedReadyExpression("slm-09-q3-briefing"),
+        15_000,
+      ),
+    );
+    check(
+      briefingStep,
+      "当前步骤",
+      await evaluate<string | null>(
+        cdp,
+        `document.querySelector('[data-shenlun-guided]')?.getAttribute('data-guided-step')`,
+      ),
+      "1",
+    );
+    checkTrue(
+      briefingStep,
+      "页内锚点",
+      await evaluate<boolean>(
+        cdp,
+        `!!document.querySelector('a[href="#tutorial-block-slm-09-guided"]')`,
+      ),
+    );
+    checkTrue(
+      briefingStep,
+      "题干来自题库（简讯 / 350字）",
+      await evaluate<boolean>(
+        cdp,
+        `(() => { const t = document.querySelector('[data-shenlun-guided]')?.textContent ?? ""; return t.includes("简讯") && t.includes("350字左右"); })()`,
+      ),
+    );
+    check(
+      briefingStep,
+      "第一步不提前出现完整答案",
+      await evaluate<boolean>(
+        cdp,
+        `!!document.querySelector('[data-guided-reference]')`,
+      ),
+      false,
+    );
+    await pickAndSubmit(cdp, ["A"]);
+    checkTrue(
+      briefingStep,
+      "文种格式判定正确",
+      await evaluate<boolean>(
+        cdp,
+        `(document.querySelector('[data-shenlun-guided]')?.textContent ?? "").includes("本题选对了")`,
+      ),
+    );
+    await clickSelector(cdp, "[data-guided-next]");
+    await waitForCondition(
+      cdp,
+      `document.querySelector('[data-shenlun-guided]')?.getAttribute('data-guided-step') === "2"`,
+      5_000,
+    );
+    checkTrue(
+      briefingStep,
+      "第二步展示 m6-p1 材料",
+      await evaluate<boolean>(
+        cdp,
+        `(document.querySelector('[data-shenlun-guided]')?.textContent ?? "").includes("2024年5月28日上午")`,
+      ),
+    );
+    await pickAndSubmit(cdp, ["A", "B", "C", "D"]);
+    await clickSelector(cdp, "[data-guided-next]");
+    await waitForCondition(
+      cdp,
+      `document.querySelector('[data-shenlun-guided]')?.getAttribute('data-guided-step') === "3"`,
+      5_000,
+    );
+    await pickAndSubmit(cdp, ["A", "B", "C"]);
+    checkTrue(
+      briefingStep,
+      "三个亮点判定正确",
+      await evaluate<boolean>(
+        cdp,
+        `(document.querySelector('[data-shenlun-guided]')?.textContent ?? "").includes("本题选对了")`,
+      ),
+    );
+    await clickSelector(cdp, "[data-guided-next]");
+    await waitForCondition(
+      cdp,
+      `document.querySelector('[data-shenlun-guided]')?.getAttribute('data-guided-step') === "4"`,
+      5_000,
+    );
+    checkTrue(
+      briefingStep,
+      "输入导语草稿",
+      await typeDraft(
+        cdp,
+        "2024年5月28日上午，扬州市第三届大运河青年文创产业合作大会在扬州广陵公共文化中心举行，青年创客与院校、企业、产业基金嘉宾相聚京杭大运河畔。",
+      ),
+    );
+    await sleep(700);
+    await clickSelector(cdp, "[data-guided-sample]");
+    await sleep(200);
+    checkTrue(
+      briefingStep,
+      "导语参考中间产物",
+      await evaluate<boolean>(
+        cdp,
+        `(document.querySelector('[data-guided-sample-text]')?.textContent ?? "").includes("2024 年 5 月 28 日上午")`,
+      ),
+    );
+    await clickSelector(cdp, "[data-guided-next]");
+    await waitForCondition(
+      cdp,
+      `document.querySelector('[data-shenlun-guided]')?.getAttribute('data-guided-step') === "5"`,
+      5_000,
+    );
+    for (const [label, times] of [
+      ["上移「标题：点明大会举行」", 1],
+      ["上移「导语：时间、地点、事件、与会人员」", 2],
+      ["上移「主体一：发布版权服务平台」", 3],
+      ["上移「主体二：文创展厅授牌」", 2],
+    ] as const) {
+      for (let i = 0; i < times; i += 1) {
+        await clickByAriaLabel(cdp, label);
+        await sleep(80);
+      }
+    }
+    await clickSelector(cdp, "[data-guided-submit]");
+    await sleep(250);
+    checkTrue(
+      briefingStep,
+      "简讯骨架排序正确",
+      await evaluate<boolean>(
+        cdp,
+        `(document.querySelector('[data-shenlun-guided]')?.textContent ?? "").includes("顺序正确")`,
+      ),
+    );
+    await clickSelector(cdp, "[data-guided-next]");
+    await waitForCondition(
+      cdp,
+      `document.querySelector('[data-shenlun-guided]')?.getAttribute('data-guided-step') === "6"`,
+      5_000,
+    );
+    check(
+      briefingStep,
+      "最后一步前仍无完整答案",
+      await evaluate<boolean>(
+        cdp,
+        `!!document.querySelector('[data-guided-reference]')`,
+      ),
+      false,
+    );
+    await pickAndSubmit(cdp, ["A"]);
+    checkTrue(
+      briefingStep,
+      "最后一步出现完整答案按钮",
+      await evaluate<boolean>(
+        cdp,
+        `!!document.querySelector('[data-guided-reference]')`,
+      ),
+    );
+    await clickSelector(cdp, "[data-guided-reference]");
+    await sleep(200);
+    checkTrue(
+      briefingStep,
+      "完整答案来自题库",
+      await evaluate<boolean>(
+        cdp,
+        `(() => { const t = document.querySelector('[data-guided-reference-list]')?.textContent ?? ""; return t.includes("扬州市第三届大运河青年文创产业合作大会胜利召开") && t.includes("保护创作者权益"); })()`,
+      ),
+    );
+    check(
+      briefingStep,
+      "实战链接准确",
+      await evaluate<string | null>(
+        cdp,
+        `document.querySelector('[data-guided-practice]')?.getAttribute('href')`,
+      ),
+      "/shenlun/q/jiangsu-a-2025/q3",
+    );
+    checkTrue(
+      briefingStep,
+      "完成面板出现",
+      await evaluate<boolean>(cdp, `!!document.querySelector('[data-guided-complete]')`),
+    );
+    check(
+      briefingStep,
+      "文种对照表仍在带做之后",
+      await evaluate<boolean>(
+        cdp,
+        `(() => {
+          const guided = document.querySelector('[data-shenlun-guided]');
+          const map = document.querySelector('[id="tutorial-block-slm-09-example-map"]');
+          if (!guided || !map) return false;
+          return (guided.compareDocumentPosition(map) & Node.DOCUMENT_POSITION_FOLLOWING) !== 0;
+        })()`,
+      ),
+      true,
+    );
+    const briefingStore = parseJson(await readStorage(cdp, GUIDED_KEY));
+    checkTrue(
+      briefingStep,
+      "本机记录完成时间",
+      typeof guideState(briefingStore, "slm-09-q3-briefing")?.completedAt ===
+        "number",
+    );
+    checkTrue(
+      briefingStep,
+      "slm-07 进度未被覆盖",
+      typeof guideState(briefingStore, "slm-07-q2-analysis")?.completedAt ===
+        "number",
+    );
+    check(
+      briefingStep,
+      "正式作答哨兵未变",
+      await readStorage(cdp, SHENLUN_KEY),
+      SHENLUN_SEED,
+    );
+    steps.push(briefingStep);
+
+    const finalCatalogStep = makeStep(
+      "/shenlun/method",
+      "完成两节后目录 2/7",
+    );
+    await navigate(cdp, args.base, "/shenlun/method");
+    checkTrue(
+      finalCatalogStep,
+      "目录读取到 2/7",
+      await waitForCondition(
+        cdp,
+        `document.querySelector("[data-method-guided-progress]")?.getAttribute("data-method-guided-progress") === "2/7"`,
+        15_000,
+      ),
+    );
+    check(
+      finalCatalogStep,
+      "目录累计 2/7",
+      await evaluate<string | null>(
+        cdp,
+        `document.querySelector("[data-method-guided-progress]")?.getAttribute("data-method-guided-progress")`,
+      ),
+      "2/7",
+    );
+    check(
+      finalCatalogStep,
+      "已完成 2 节",
+      await evaluate<number>(
+        cdp,
+        `document.querySelectorAll('[data-guided-flag="completed"]').length`,
+      ),
+      2,
+    );
+    check(
+      finalCatalogStep,
+      "可带做 3 节",
+      await evaluate<number>(
+        cdp,
+        `document.querySelectorAll('[data-guided-flag="available"]').length`,
+      ),
+      3,
+    );
+    check(
+      finalCatalogStep,
+      "待接入 2 节",
+      await evaluate<number>(
+        cdp,
+        `document.querySelectorAll('[data-guided-flag="planned"]').length`,
+      ),
+      2,
+    );
+    steps.push(finalCatalogStep);
+
+    // 14. 390 响应式
     const mobileStep = makeStep("/shenlun/method/slm-06", "390 无横向溢出");
     await setViewport(cdp, 390, 844, 2);
     await navigate(cdp, args.base, "/shenlun/method/slm-06");

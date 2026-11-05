@@ -246,7 +246,7 @@ test("M19.3 / M23.2：真实题干、材料与参考答案可追溯", () => {
   assert.match(pageText("slm-09"), /扬州市第三届大运河青年文创产业合作大会胜利召开/u);
 });
 
-test("M23.3：slm-07 带做块在 2025 Q2 静态对照之前", () => {
+test("M23.3 / M23.4：带做块在静态对照之前，Q3 不再维护第二份完整答案", () => {
   const pageById = (pageId: string): RawPage => {
     const page = CONTENT.pages.find((entry) => entry.id === pageId);
     assert.ok(page, `缺少 ${pageId}`);
@@ -258,6 +258,7 @@ test("M23.3：slm-07 带做块在 2025 Q2 静态对照之前", () => {
   };
 
   assert.match(JSON.stringify(pageById("slm-07")), /"guideId":"slm-07-q2-analysis"/);
+  assert.match(JSON.stringify(pageById("slm-09")), /"guideId":"slm-09-q3-briefing"/);
 
   const slm07Guided = blockIndex("slm-07", "slm-07-guided");
   const slm07Static = blockIndex("slm-07", "slm-07-example-intro");
@@ -266,6 +267,21 @@ test("M23.3：slm-07 带做块在 2025 Q2 静态对照之前", () => {
     slm07Guided < slm07Static,
     "slm-07 带做必须排在 2025 Q2 静态对照之前",
   );
+
+  const slm09 = pageById("slm-09");
+  const slm09Guided = blockIndex("slm-09", "slm-09-guided");
+  const slm09Static = blockIndex("slm-09", "slm-09-example-intro");
+  assert.ok(slm09Guided >= 0 && slm09Static >= 0, "slm-09 带做或结构对照缺失");
+  assert.ok(
+    slm09Guided < slm09Static,
+    "slm-09 带做必须排在结构对照之前",
+  );
+  assert.equal(
+    slm09.blocks.some((block) => block.id === "slm-09-example"),
+    false,
+    "slm-09 不应再维护第二份完整参考答案",
+  );
+  assert.match(JSON.stringify(slm09), /Q3 简讯结构对照（完整答案见上方带做）/u);
 });
 
 test("M19.4：双视角同源对照与 Q4 五维映射", () => {

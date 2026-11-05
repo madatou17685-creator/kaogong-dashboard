@@ -1803,7 +1803,7 @@ export const shenlunFangfaGroup = createTutorialGroup({
     },
     {
       id: "SLM-24",
-      name: "真题带做：7 条注册 / 4 节接入 / 题型映射 / 引用与实战链接",
+      name: "真题带做：7 条注册 / 5 节接入 / 题型映射 / 引用与实战链接",
       run: async (): Promise<CheckResult> => {
         const definition = getTutorialDefinition("shenlun-fangfa");
         if (!definition) {
@@ -1831,11 +1831,11 @@ export const shenlunFangfaGroup = createTutorialGroup({
         if (SHENLUN_GUIDES.length !== 7) {
           problems.push(`guide 注册 ${SHENLUN_GUIDES.length} 条，期望 7`);
         }
-        if (available.length !== 4) {
-          problems.push(`可带做 ${available.length} 节，期望 4（Q1 三节 + Q2）`);
+        if (available.length !== 5) {
+          problems.push(`可带做 ${available.length} 节，期望 5（Q1 三节 + Q2 + Q3）`);
         }
-        if (SHENLUN_GUIDES.filter((guide) => guide.steps.length === 0).length !== 3) {
-          problems.push("待接入 guide 不是 3 节（slm-09 / slm-13 / slm-14）");
+        if (SHENLUN_GUIDES.filter((guide) => guide.steps.length === 0).length !== 2) {
+          problems.push("待接入 guide 不是 2 节（slm-13 / slm-14）");
         }
 
         const expectedByPage = new Map<
@@ -1876,6 +1876,15 @@ export const shenlunFangfaGroup = createTutorialGroup({
               questionKey: "jiangsu-a-2023/q2",
               questionType: "综合分析",
               href: "/shenlun/q/jiangsu-a-2023/q2",
+            },
+          ],
+          [
+            "slm-09",
+            {
+              guideId: "slm-09-q3-briefing",
+              questionKey: "jiangsu-a-2025/q3",
+              questionType: "公文写作",
+              href: "/shenlun/q/jiangsu-a-2025/q3",
             },
           ],
         ]);
@@ -1981,7 +1990,7 @@ export const shenlunFangfaGroup = createTutorialGroup({
         }
         return {
           ok: true,
-          detail: `7 条注册 / ${available.length} 节可带做 / 3 节待接入；Q1 共享、Q2 综合分析映射正确；引用、证据与实战链接全部命中`,
+          detail: `7 条注册 / ${available.length} 节可带做 / 2 节待接入；Q1 共享、Q2 综合分析、Q3 公文写作映射正确；引用、证据与实战链接全部命中`,
         };
       },
     },

@@ -1584,7 +1584,12 @@ const SLM09: RawPage = {
       { id: "slm-09-nav-4", label: "格式优先级", targetBlockId: "slm-09-priority" },
       { id: "slm-09-nav-5", label: "语言风格", targetBlockId: "slm-09-language" },
       { id: "slm-09-nav-6", label: "五把钥匙", targetBlockId: "slm-09-warning" },
-      { id: "slm-09-nav-7", label: "Q3 简讯示范", targetBlockId: "slm-09-example-intro" },
+      { id: "slm-09-nav-7", label: "真题带做", targetBlockId: "slm-09-guided" },
+      {
+        id: "slm-09-nav-8",
+        label: "Q3 结构对照",
+        targetBlockId: "slm-09-example-intro",
+      },
     ],
   },
   blocks: [
@@ -1730,42 +1735,20 @@ const SLM09: RawPage = {
       ],
     },
     {
+      id: "slm-09-guided",
+      type: "shenlun-guided",
+      guideId: "slm-09-q3-briefing",
+    },
+    {
       id: "slm-09-example-intro",
       type: "prose",
-      title: "用 Q3 参考答案看简讯结构",
+      title: "Q3 简讯结构对照（完整答案见上方带做）",
       paragraphs: [
-        p(
-          t("Q3 原题：", "strong"),
-          t(
-            "请就“给定资料6”中“扬州市第三届大运河青年文创产业合作大会”的举行，写一则简讯。（20分）要求：要素齐全，突出亮点、意义，条理清楚；篇幅350字左右。",
-          ),
-        ),
-        p(
-          t("下面这段是 Q3 的参考答案，", "strong"),
-          t(
-            "粉笔系同源 · 同源组 1（referenceGroup=fenbi，independence=same-source）。只称参考答案，同源组内不构成独立机构共识。",
-          ),
+        plain(
+          "上面带做的最后一步已经给出题库里的完整参考答案；这里不再维护第二份全文，只用结构表检查「标题—导语—主体—意义」是否对齐。",
         ),
         plain(
           "简讯不是四段公文：它按「标题—导语—主体—意义」组织，格式表里简讯没有称谓、落款，正好对应。",
-        ),
-      ],
-    },
-    {
-      id: "slm-09-example",
-      type: "callout",
-      variant: "note",
-      title: "Q3 参考答案（粉笔题库版，同源组 1）",
-      content: [
-        p(t("扬州市第三届大运河青年文创产业合作大会胜利召开", "strong")),
-        plain(
-          "2024年5月28日上午，扬州市第三届大运河青年文创产业合作大会在扬州广陵公共文化中心举行。来自扬州市青商会的青年创客，以及相关院校、企业、产业基金的嘉宾们相聚在京杭大运河畔共谋发展。",
-        ),
-        plain(
-          "大会亮点纷呈。首先，发布了大运河青澜文创湾知识产权（版权）服务平台，旨在保护创作者权益，激发创作热情，推动文创产业持续创新。此外，扬州市大运河青年文创展厅授牌仪式也顺利举行，通过产学研深度融合，为扬州经济注入新活力。大会现场还为“行走扬州城：文创产品设计与体验研究生工作坊”项目揭牌，该项目系广陵区与省内外多所院校联合实施，集结多学科领域的学生设计实践，聚焦多个场景，探讨用户体验设计的创新方法和实践路径。",
-        ),
-        plain(
-          "此次大会促进了扬州青年文创人才的交流与合作，一幅新时代的《清明上河图》正徐徐展开。",
         ),
       ],
     },
