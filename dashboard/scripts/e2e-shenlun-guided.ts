@@ -9,10 +9,12 @@
  *  - slm-06 完整走通：单选（错→改对）→ 单选 → 排序 → 草稿 → 草稿 → 单选
  *  - slm-07 完整走通：句意草稿 → 事例多选 → 怎么办单选 → 结构排序 → 收束草稿 → 3W 单选
  *  - slm-09 完整走通：文种单选 → 事实要素多选 → 亮点多选 → 导语草稿 → 结构排序 → 结尾单选
+ *  - slm-13 完整走通：主题落点多选 → 标题草稿 → 总论点草稿 → 开头成分排序 → 文无定式单选
+ *  - slm-14 完整走通：分论点草稿 → 例证多选 → 例后解释草稿 → 段末回扣单选 → 五步辨析单选
  *  - 两级提示、证据揭示、参考中间产物、完整参考答案只在最后一步
  *  - 下一步 / 上一步修改 / 刷新恢复 / 重新开始（二次确认）
- *  - 跳转 /shenlun/q/jiangsu-a-2025/q1、/shenlun/q/jiangsu-a-2023/q2、/shenlun/q/jiangsu-a-2025/q3
- *  - slm-03 / slm-04 带做入口与页内锚点；目录累计 0→1/7→2/7
+ *  - 跳转 /shenlun/q/jiangsu-a-2025/q1、/shenlun/q/jiangsu-a-2023/q2、/shenlun/q/jiangsu-a-2025/q3、/shenlun/q/jiangsu-a-2025/q4
+ *  - slm-03 / slm-04 带做入口与页内锚点；目录累计 0→1/7→2/7→3/7→4/7
  *  - 带做不写 kg:shenlun:v1、不自测 answers、不自动标记已读
  *  - 0 外部请求 / 0 非 GET / 0 页面异常 / 0 console error
  */
@@ -875,7 +877,7 @@ async function main(): Promise<void> {
         cdp,
         `document.querySelectorAll('[data-guided-flag="available"]').length`,
       ),
-      4,
+      5,
     );
     check(
       catalogStep,
@@ -884,7 +886,7 @@ async function main(): Promise<void> {
         cdp,
         `document.querySelectorAll('[data-guided-flag="planned"]').length`,
       ),
-      2,
+      1,
     );
     check(
       catalogStep,
@@ -1259,12 +1261,12 @@ async function main(): Promise<void> {
     );
     check(
       analysisCatalogStep,
-      "待接入仍为 2 节",
+      "待接入仍为 1 节",
       await evaluate<number>(
         cdp,
         `document.querySelectorAll('[data-guided-flag="planned"]').length`,
       ),
-      2,
+      1,
     );
     steps.push(analysisCatalogStep);
 
@@ -1491,37 +1493,260 @@ async function main(): Promise<void> {
     );
     steps.push(briefingStep);
 
+    // 14. slm-13 2025 Q4 标题、总论点与开头
+    const openingStep = makeStep(
+      "/shenlun/method/slm-13",
+      "2025 Q4 标题与开头完整带做",
+    );
+    await navigate(cdp, args.base, "/shenlun/method/slm-13");
+    checkTrue(
+      openingStep,
+      "带做区出现",
+      await waitForCondition(
+        cdp,
+        guidedReadyExpression("slm-13-q4-opening"),
+        15_000,
+      ),
+    );
+    check(
+      openingStep,
+      "当前步骤",
+      await evaluate<string | null>(
+        cdp,
+        `document.querySelector('[data-shenlun-guided]')?.getAttribute('data-guided-step')`,
+      ),
+      "1",
+    );
+    checkTrue(
+      openingStep,
+      "页内锚点",
+      await evaluate<boolean>(
+        cdp,
+        `!!document.querySelector('a[href="#tutorial-block-slm-13-guided"]')`,
+      ),
+    );
+    checkTrue(
+      openingStep,
+      "题干来自题库（Q4 / 1000字左右）",
+      await evaluate<boolean>(
+        cdp,
+        `(() => { const t = document.querySelector('[data-shenlun-guided]')?.textContent ?? ""; return t.includes("文化创新赋能新质生产力") && t.includes("1000字左右"); })()`,
+      ),
+    );
+    await pickAndSubmit(cdp, ["A", "B", "C"]);
+    checkTrue(
+      openingStep,
+      "主题与两个落点判定正确",
+      await evaluate<boolean>(
+        cdp,
+        `(document.querySelector('[data-shenlun-guided]')?.textContent ?? "").includes("本题选对了")`,
+      ),
+    );
+    await clickSelector(cdp, "[data-guided-next]");
+    await waitForCondition(
+      cdp,
+      `document.querySelector('[data-shenlun-guided]')?.getAttribute('data-guided-step') === "2"`,
+      5_000,
+    );
+    checkTrue(
+      openingStep,
+      "输入标题草稿",
+      await typeDraft(
+        cdp,
+        "以文化创新创造，激活新质生产力动能",
+      ),
+    );
+    await sleep(700);
+    await clickSelector(cdp, "[data-guided-sample]");
+    await sleep(200);
+    checkTrue(
+      openingStep,
+      "标题参考中间产物",
+      await evaluate<boolean>(
+        cdp,
+        `(document.querySelector('[data-guided-sample-text]')?.textContent ?? "").includes("以文化创新创造，激活新质生产力动能")`,
+      ),
+    );
+    await clickSelector(cdp, "[data-guided-next]");
+    await waitForCondition(
+      cdp,
+      `document.querySelector('[data-shenlun-guided]')?.getAttribute('data-guided-step') === "3"`,
+      5_000,
+    );
+    checkTrue(
+      openingStep,
+      "输入总论点草稿",
+      await typeDraft(
+        cdp,
+        "新征程上，唯有激发文化创新创造活力，方能赋能新质生产力、助力奋进新征程。",
+      ),
+    );
+    await sleep(700);
+    await clickSelector(cdp, "[data-guided-sample]");
+    await sleep(200);
+    checkTrue(
+      openingStep,
+      "总论点参考中间产物",
+      await evaluate<boolean>(
+        cdp,
+        `(document.querySelector('[data-guided-sample-text]')?.textContent ?? "").includes("方能赋能新质生产力、助力奋进新征程")`,
+      ),
+    );
+    await clickSelector(cdp, "[data-guided-next]");
+    await waitForCondition(
+      cdp,
+      `document.querySelector('[data-shenlun-guided]')?.getAttribute('data-guided-step') === "4"`,
+      5_000,
+    );
+    for (const [label, times] of [
+      ["上移「名言：惟创新者进，惟创新者强，惟创新者胜」", 2],
+      ["上移「背景 / 指示：要着力激发全民族文化创新创造活力」", 2],
+      ["上移「影响：文化创新创造，既是文化繁荣的生命线，也是动能接续转换的源头水」", 1],
+    ] as const) {
+      for (let i = 0; i < times; i += 1) {
+        await clickByAriaLabel(cdp, label);
+        await sleep(80);
+      }
+    }
+    await clickSelector(cdp, "[data-guided-submit]");
+    await sleep(250);
+    checkTrue(
+      openingStep,
+      "开头成分排序正确",
+      await evaluate<boolean>(
+        cdp,
+        `(document.querySelector('[data-shenlun-guided]')?.textContent ?? "").includes("顺序正确")`,
+      ),
+    );
+    await clickSelector(cdp, "[data-guided-next]");
+    await waitForCondition(
+      cdp,
+      `document.querySelector('[data-shenlun-guided]')?.getAttribute('data-guided-step') === "5"`,
+      5_000,
+    );
+    check(
+      openingStep,
+      "最后一步前仍无完整答案",
+      await evaluate<boolean>(
+        cdp,
+        `!!document.querySelector('[data-guided-reference]')`,
+      ),
+      false,
+    );
+    await pickAndSubmit(cdp, ["B"]);
+    checkTrue(
+      openingStep,
+      "最后一步出现完整答案按钮",
+      await evaluate<boolean>(
+        cdp,
+        `!!document.querySelector('[data-guided-reference]')`,
+      ),
+    );
+    await clickSelector(cdp, "[data-guided-reference]");
+    await sleep(200);
+    checkTrue(
+      openingStep,
+      "完整答案来自题库",
+      await evaluate<boolean>(
+        cdp,
+        `(() => { const t = document.querySelector('[data-guided-reference-list]')?.textContent ?? ""; return t.includes("以文化创新创造，激活新质生产力动能") && t.includes("以文化创新之笔，绘新质生产力蓝图"); })()`,
+      ),
+    );
+    check(
+      openingStep,
+      "实战链接准确",
+      await evaluate<string | null>(
+        cdp,
+        `document.querySelector('[data-guided-practice]')?.getAttribute('href')`,
+      ),
+      "/shenlun/q/jiangsu-a-2025/q4",
+    );
+    checkTrue(
+      openingStep,
+      "完成面板出现",
+      await evaluate<boolean>(cdp, `!!document.querySelector('[data-guided-complete]')`),
+    );
+    check(
+      openingStep,
+      "Q4 静态对照表仍在带做之后",
+      await evaluate<boolean>(
+        cdp,
+        `(() => {
+          const guided = document.querySelector('[data-shenlun-guided]');
+          const table = document.querySelector('[id="tutorial-block-slm-13-q4"]');
+          if (!guided || !table) return false;
+          return (guided.compareDocumentPosition(table) & Node.DOCUMENT_POSITION_FOLLOWING) !== 0;
+        })()`,
+      ),
+      true,
+    );
+    const openingStore = parseJson(await readStorage(cdp, GUIDED_KEY));
+    checkTrue(
+      openingStep,
+      "本机记录完成时间",
+      typeof guideState(openingStore, "slm-13-q4-opening")?.completedAt ===
+        "number",
+    );
+    checkTrue(
+      openingStep,
+      "slm-09 进度未被覆盖",
+      typeof guideState(openingStore, "slm-09-q3-briefing")?.completedAt ===
+        "number",
+    );
+    check(
+      openingStep,
+      "正式作答哨兵未变",
+      await readStorage(cdp, SHENLUN_KEY),
+      SHENLUN_SEED,
+    );
+    const tutorialAfterOpening = parseJson(await readStorage(cdp, TUTORIAL_KEY));
+    check(
+      openingStep,
+      "自测答案未变（Q4 带做不写自测）",
+      tutorialAfterOpening?.answers,
+      JSON.parse(TUTORIAL_SEED).answers,
+    );
+    check(
+      openingStep,
+      "带做未自动标记已读",
+      (tutorialAfterOpening?.pages as Record<string, unknown> | undefined)?.[
+        "slm-13"
+      ],
+      undefined,
+    );
+    steps.push(openingStep);
+
     const finalCatalogStep = makeStep(
       "/shenlun/method",
-      "完成两节后目录 2/7",
+      "完成三节后目录 3/7",
     );
     await navigate(cdp, args.base, "/shenlun/method");
     checkTrue(
       finalCatalogStep,
-      "目录读取到 2/7",
+      "目录读取到 3/7",
       await waitForCondition(
         cdp,
-        `document.querySelector("[data-method-guided-progress]")?.getAttribute("data-method-guided-progress") === "2/7"`,
+        `document.querySelector("[data-method-guided-progress]")?.getAttribute("data-method-guided-progress") === "3/7"`,
         15_000,
       ),
     );
     check(
       finalCatalogStep,
-      "目录累计 2/7",
+      "目录累计 3/7",
       await evaluate<string | null>(
         cdp,
         `document.querySelector("[data-method-guided-progress]")?.getAttribute("data-method-guided-progress")`,
       ),
-      "2/7",
+      "3/7",
     );
     check(
       finalCatalogStep,
-      "已完成 2 节",
+      "已完成 3 节",
       await evaluate<number>(
         cdp,
         `document.querySelectorAll('[data-guided-flag="completed"]').length`,
       ),
-      2,
+      3,
     );
     check(
       finalCatalogStep,
@@ -1534,12 +1759,12 @@ async function main(): Promise<void> {
     );
     check(
       finalCatalogStep,
-      "待接入 2 节",
+      "待接入 1 节",
       await evaluate<number>(
         cdp,
         `document.querySelectorAll('[data-guided-flag="planned"]').length`,
       ),
-      2,
+      1,
     );
     steps.push(finalCatalogStep);
 

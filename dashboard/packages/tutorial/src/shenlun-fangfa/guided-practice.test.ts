@@ -67,7 +67,7 @@ function cloneGuide(guide: ShenlunGuideDefinition): ShenlunGuideDefinition {
   return structuredClone(guide);
 }
 
-test("注册表：7 条 guide，5 节可带做，其余 2 节未开放", () => {
+test("注册表：7 条 guide，6 节可带做，slm-14 待接入", () => {
   assert.equal(SHENLUN_GUIDES.length, 7);
   const available = SHENLUN_GUIDES.filter(isShenlunGuideAvailable);
   assert.deepEqual(
@@ -78,18 +78,23 @@ test("注册表：7 条 guide，5 节可带做，其余 2 节未开放", () => {
       "slm-06-q1-summary",
       "slm-07-q2-analysis",
       "slm-09-q3-briefing",
+      "slm-13-q4-opening",
     ],
   );
   assert.deepEqual(
     SHENLUN_GUIDES.filter((guide) => !isShenlunGuideAvailable(guide)).map(
       (guide) => guide.methodPageId,
     ),
-    ["slm-13", "slm-14"],
+    ["slm-14"],
   );
   assert.equal(getShenlunGuideForPage("slm-06")?.guideId, "slm-06-q1-summary");
   assert.equal(getShenlunGuideForPage("slm-07")?.guideId, "slm-07-q2-analysis");
   assert.equal(getShenlunGuideForPage("slm-09")?.guideId, "slm-09-q3-briefing");
+  assert.equal(getShenlunGuideForPage("slm-13")?.guideId, "slm-13-q4-opening");
+  assert.equal(getShenlunGuideForPage("slm-14")?.guideId, "slm-14-q4-argument");
   assert.ok((getShenlunGuide("slm-09-q3-briefing")?.steps.length ?? 0) > 0);
+  assert.ok((getShenlunGuide("slm-13-q4-opening")?.steps.length ?? 0) > 0);
+  assert.equal(getShenlunGuide("slm-14-q4-argument")?.steps.length, 0);
 });
 
 test("Q1 三节共享同一 questionKey 与实战链接", () => {
@@ -126,11 +131,12 @@ test("结构校验通过：步骤数、提示、选项解析、排序答案完�
   }
 });
 
-test("题库引用校验：5 节 questionKey / paragraphId / pointId 全部命中", () => {
+test("题库引用校验：6 节 questionKey / paragraphId / pointId 全部命中", () => {
   const snapshots = [
     loadSnapshot("jiangsu-a-2025", "q1"),
     loadSnapshot("jiangsu-a-2023", "q2"),
     loadSnapshot("jiangsu-a-2025", "q3"),
+    loadSnapshot("jiangsu-a-2025", "q4"),
   ];
   const index = buildShenlunGuideBankIndex(snapshots);
   assert.deepEqual(validateShenlunGuides(SHENLUN_GUIDES, index), []);
@@ -188,7 +194,7 @@ test("投影：题干、材料、证据和参考答案来自题库，不在脚�
     "证据要点应带题库 quote",
   );
   assert.equal(projection.guideTotal, 7);
-  assert.equal(projection.guideAvailable, 5);
+  assert.equal(projection.guideAvailable, 6);
 });
 
 test("投影：错误引用返回中文错误，不生成 mock", () => {
@@ -217,9 +223,16 @@ test("draft 步骤没有自动正误、答案或评分字段", () => {
   }
 });
 
-test("页面块：slm-03/04/06/07/09 各 1 个带做块，guideId 与页面一致", () => {
+test("页面块：slm-03/04/06/07/09/13 各 1 个带做块，guideId 与页面一致", () => {
   const content = buildShenlunFangfaContent();
-  for (const pageId of ["slm-03", "slm-04", "slm-06", "slm-07", "slm-09"]) {
+  for (const pageId of [
+    "slm-03",
+    "slm-04",
+    "slm-06",
+    "slm-07",
+    "slm-09",
+    "slm-13",
+  ]) {
     const page = content.pages.find((entry) => entry.id === pageId);
     assert.ok(page);
     const blocks = page.blocks.filter((block) => block.type === "shenlun-guided");

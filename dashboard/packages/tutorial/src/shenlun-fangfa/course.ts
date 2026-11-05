@@ -2643,7 +2643,8 @@ const SLM13: RawPage = {
       { id: "slm-13-nav-3", label: "「以」字模板", targetBlockId: "slm-13-templates" },
       { id: "slm-13-nav-4", label: "开头 4 步", targetBlockId: "slm-13-open" },
       { id: "slm-13-nav-5", label: "6 种写法", targetBlockId: "slm-13-six" },
-      { id: "slm-13-nav-6", label: "Q4 标题开头", targetBlockId: "slm-13-q4" },
+      { id: "slm-13-nav-6", label: "真题带做", targetBlockId: "slm-13-guided" },
+      { id: "slm-13-nav-7", label: "Q4 标题开头", targetBlockId: "slm-13-q4" },
     ],
   },
   blocks: [
@@ -2831,9 +2832,14 @@ const SLM13: RawPage = {
       ],
     },
     {
+      id: "slm-13-guided",
+      type: "shenlun-guided",
+      guideId: "slm-13-q4-opening",
+    },
+    {
       id: "slm-13-q4",
       type: "table",
-      title: "Q4 标题与开头：逐句标注",
+      title: "Q4 标题与开头对照（q4-r2）",
       columns: ["位置", "原文（q4-r2）", "作用", "对应规则"],
       rows: [
         [

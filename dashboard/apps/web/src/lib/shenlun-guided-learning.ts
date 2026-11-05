@@ -567,7 +567,7 @@ function flagFor(
 /**
  * `/shenlun/method` 的目录投影：
  *  - `completed` / `total` 用于「真题带做 x/7」；
- *  - `byPageId` 用于每节徽标；未接入的 4 节显示 planned，不冒充完成；
+ *  - `byPageId` 用于每节徽标；未接入的 guide 显示 planned，不冒充完成；
  *  - `next` 优先「带做中」，其次第一未开始，最后已完成的第一节。
  */
 export function buildShenlunGuidedCatalog(

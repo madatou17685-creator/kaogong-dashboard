@@ -267,14 +267,15 @@ test("重置只清当前 guide，其他 guide 与其它 key 概念隔离", () =>
   assert.ok(store.guides[OTHER_GUIDE.guideId]);
 });
 
-test("目录投影：带做 0/7、计划节不冒充可用、继续带做指向真实步骤", () => {
+test("目录投影：带做 0/7、slm-13 可用、slm-14 待接入、继续带做指向真实步骤", () => {
   const empty = buildShenlunGuidedCatalog(emptyShenlunGuidedStore(), SHENLUN_GUIDES);
   assert.equal(empty.total, 7);
-  assert.equal(empty.available, 5);
+  assert.equal(empty.available, 6);
   assert.equal(empty.completed, 0);
   assert.equal(empty.byPageId["slm-07"], "available");
   assert.equal(empty.byPageId["slm-09"], "available");
-  assert.equal(empty.byPageId["slm-13"], "planned");
+  assert.equal(empty.byPageId["slm-13"], "available");
+  assert.equal(empty.byPageId["slm-14"], "planned");
   assert.equal(empty.byPageId["slm-03"], "available");
   assert.equal(empty.next?.guideId, "slm-03-q1-review");
   assert.equal(empty.next?.label, "开始带做");
