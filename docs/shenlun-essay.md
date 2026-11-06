@@ -1,16 +1,17 @@
 # 申论大作文专项（M26）
 
-> 状态：2026-11-06 已完成。
-> 入口：`/shenlun/essay`（提纲训练）、`/shenlun/sentences`（句库）。
+> 状态：2026-11-06 已完成（M26）；M27 模板工坊同日完成。
+> 入口：`/shenlun/essay`（提纲训练）、`/shenlun/template`（模板工坊）、`/shenlun/sentences`（句库）。
 > 数据源：题库 6 篇江苏 A `Q4` + 袁东版范文；不新造题。
 
 ## 1. 目标与边界
 
-大作文专项只解决三件事：
+大作文专项解决四件事：
 
 1. **审题与提纲**：6 道江苏 A 真题，先判主题类型，再写标题、总论点、3 个分论点。
 2. **对照**：从题库袁东版范文里提炼参考提纲，逐条标注原文锚点；不冒充官方答案。
-3. **表达**：72 条句库，按类别 / 主题搜索，只查「怎么说」，不替代「写什么」。
+3. **模板**：4 个骨架 × 3 种文体，在 `/shenlun/template` 填槽位，再套到本题提纲。
+4. **表达**：72 条句库，按类别 / 主题搜索，只查「怎么说」，不替代「写什么」。
 
 明确不做：
 
@@ -97,31 +98,42 @@ key: kg:shenlun-essay-outline:v1
 - 跨省例题不进入江苏 A 统计；
 - 参考提纲不唯一，以题干和材料为准。
 
+## 6.1 与模板工坊的关系
+
+- 每张真题卡加「用模板」，跳到 `/shenlun/template?question=...`；
+- 模板工坊按题型推荐骨架（单 / AB / ABC / 多），填完可「套到本题提纲」；
+- 作答页提纲面板也支持从「我的模板」套用，已有内容先确认再替换；
+- 模板只写 `kg:shenlun-essay-outline:v1`，不写 `kg:shenlun:v1`、不生成 attempt；
+- 模板被套用 3 次后提示「该脱模板了」，但不强制。
+
+详细规则见 [`docs/shenlun-template.md`](shenlun-template.md)。
+
 ## 7. 验证
 
 ```bash
 cd "/Users/faust/Documents/考公必胜！/dashboard"
 
 npm run tutorial:build:shenlun-fangfa   # 17 页 / 4 章 / 173 块 / 19 道自测
-npm test                                # 598/598
+npm test                                # 611/611
 npm run typecheck
 npm run build
-npm run verify -- --only=SLM,SLE        # SLM 25/25 + SLE 6/6
+npm run verify -- --only=SLM,SLE,SLT    # 25 + 6 + 5
 npm run e2e:shenlun-experience -- --base=http://127.0.0.1:3108
 npm run a11y -- --base=http://127.0.0.1:3108 --only=shenlun-essay
 npm run a11y -- --base=http://127.0.0.1:3108 --only=shenlun-sentences
+npm run a11y -- --base=http://127.0.0.1:3108 --only=shenlun-template
 npm run check:tutorial-responsive -- --path=/shenlun/essay,/shenlun/sentences --viewports 390,768,1440
 ```
 
 2026-11-06 实测：
 
 - `tutorial:build:shenlun-fangfa`：17 页 / 4 章 / 173 块 / 19 道自测；
-- `npm test`：598/598；
-- `verify --only=SLE`：6/6；全量 317/331（14 条既有 HIS/M2/M4 漂移不变）；
-- `e2e:shenlun-experience`：203/203 断言 · 17 步；
+- `npm test`：611/611；
+- `verify --only=SLM,SLE,SLT`：25 + 6 + 5；全量 322/336（14 条既有 HIS/M2/M4 漂移不变）；
+- `e2e:shenlun-experience`：224/224 断言 · 18 步；
 - a11y：`/shenlun/essay` min 4.75 / 4.86，`/shenlun/sentences` min 4.75 / 4.96，
-  2025 Q4 提纲 light 4.81 / dark 4.60，均 0 失败；
-- responsive：两路由 × 390/768/1440 = 6/6；
+  `/shenlun/template` min 4.75 / 4.86，2025 Q4 提纲 light 4.81 / dark 4.60，均 0 失败；
+- responsive：essay + sentences 两路由 × 390/768/1440 = 6/6，template 3/3；
 - 截图：`dashboard/docs/evidence/m26/shots/`。
 
 ## 8. 已知限制
@@ -130,4 +142,6 @@ npm run check:tutorial-responsive -- --path=/shenlun/essay,/shenlun/sentences --
 - 句库 72 条，未做收藏 / 分组 / 分页；
 - 作答页提纲只在写作阶段显示，复盘阶段不显示；
 - 参考提纲是人工提炼，不保证覆盖所有写法；
-- 跨省例题只做方法示例，不提供完整范文全文。
+- 跨省例题只做方法示例，不提供完整范文全文；
+- 模板只有 4 个固定骨架，不支持自定义新骨架；没有模板版本历史；
+- 「脱模板」只提示、不强制；模板使用次数按保存的模板计，不按题型统计。

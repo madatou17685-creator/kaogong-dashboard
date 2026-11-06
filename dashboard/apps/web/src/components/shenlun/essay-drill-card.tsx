@@ -9,6 +9,7 @@ import {
   ChevronUp,
   PenLine,
   RotateCcw,
+  Wand2,
 } from "lucide-react";
 import {
   SHENLUN_ESSAY_THEME_TYPES,
@@ -241,10 +242,21 @@ export function EssayDrillCard({
               </button>
             )}
             <Link
+              href={`/shenlun/template?question=${encodeURIComponent(
+                question.questionKey,
+              )}`}
+              prefetch={false}
+              data-shenlun-essay-template={question.year}
+              className="ml-auto inline-flex min-h-9 items-center gap-1 rounded-[5px] border border-line px-2.5 text-[11px] text-muted hover:text-ink"
+            >
+              <Wand2 className="size-3" aria-hidden />
+              用模板
+            </Link>
+            <Link
               href={`/shenlun/q/${question.paperId}/${question.questionId}`}
               prefetch={false}
               data-shenlun-essay-write={question.year}
-              className="ml-auto inline-flex min-h-9 items-center gap-1 rounded-[5px] border border-accent/40 bg-accent/10 px-2.5 text-[11px] font-medium text-accent hover:bg-accent/15"
+              className="inline-flex min-h-9 items-center gap-1 rounded-[5px] border border-accent/40 bg-accent/10 px-2.5 text-[11px] font-medium text-accent hover:bg-accent/15"
             >
               去写全文
               <ArrowRight className="size-3" aria-hidden />

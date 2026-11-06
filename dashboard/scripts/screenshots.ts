@@ -163,6 +163,7 @@ const ROUTES: RouteDef[] = [
   { path: "/shenlun/method/slm-01", slug: "shenlun-method-slm-01" },
   { path: "/shenlun/essay", slug: "shenlun-essay" },
   { path: "/shenlun/sentences", slug: "shenlun-sentences" },
+  { path: "/shenlun/template", slug: "shenlun-template" },
   { path: "/suansuan", slug: "suansuan" },
   {
     path: "/suansuan/drill?mode=type&type=sum&count=3&practice=practice&seed=screenshot",

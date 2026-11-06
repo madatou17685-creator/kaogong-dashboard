@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useState } from "react";
 import {
   Check,
@@ -7,13 +8,17 @@ import {
   ChevronUp,
   ListChecks,
   RotateCcw,
+  Wand2,
 } from "lucide-react";
 import {
   SHENLUN_ESSAY_THEME_TYPES,
   type ShenlunEssayDrill,
 } from "@kg/tutorial/shenlun-essay-drills";
+import { getShenlunTemplate } from "@kg/tutorial/shenlun-templates";
 import { useShenlunEssayOutline } from "@/components/shenlun/use-shenlun-essay-outline";
+import { useShenlunTemplateStore } from "@/components/shenlun/use-shenlun-template";
 import { isShenlunEssayOutlineFilled } from "@/lib/shenlun-essay-outline";
+import { shenlunTemplateDraftToOutline } from "@/lib/shenlun-template";
 
 /**
  * 作文作答前的「先列提纲」步骤（M26）
@@ -45,18 +50,45 @@ export function EssayOutlinePanel({
   const [userOpen, setUserOpen] = useState<boolean | null>(null);
   const open = userOpen ?? !filled;
   const [confirmClear, setConfirmClear] = useState(false);
+  const templateStore = useShenlunTemplateStore();
+  const [selectedTemplateId, setSelectedTemplateId] = useState("");
+  const [confirmApply, setConfirmApply] = useState(false);
+  const [applyMessage, setApplyMessage] = useState<string | null>(null);
+  const savedTemplates = templateStore.store.saved;
+  const selectedSaved =
+    savedTemplates.find((item) => item.id === selectedTemplateId) ?? null;
+  const themeType = outline?.themeType ?? "";
+  const title = outline?.title ?? "";
+  const thesis = outline?.thesis ?? "";
+  const points = outline?.points ?? ["", "", ""];
+  const hasAnyOutline =
+    title.trim().length > 0 ||
+    thesis.trim().length > 0 ||
+    points.some((point) => point.trim().length > 0);
 
   const update = (
     patch: Parameters<typeof controller.update>[1],
   ): void => {
     controller.update(questionKey, patch);
     setConfirmClear(false);
+    setApplyMessage(null);
   };
 
-  const themeType = outline?.themeType ?? "";
-  const title = outline?.title ?? "";
-  const thesis = outline?.thesis ?? "";
-  const points = outline?.points ?? ["", "", ""];
+  const applyTemplate = (): void => {
+    if (!selectedSaved || !controller.ready) return;
+    const base = getShenlunTemplate(selectedSaved.templateId);
+    if (!base) return;
+    const mapped = shenlunTemplateDraftToOutline(base, selectedSaved);
+    controller.update(questionKey, {
+      themeType: drill?.themeType ?? mapped.themeType,
+      title: mapped.title,
+      thesis: mapped.thesis,
+      points: mapped.points,
+    });
+    templateStore.incrementUsage(selectedSaved.id);
+    setConfirmApply(false);
+    setApplyMessage("已套用模板；可继续手改。");
+  };
 
   return (
     <section
@@ -216,6 +248,88 @@ export function EssayOutlinePanel({
                 清空
               </button>
             )}
+          </div>
+
+          <div className="rounded-[4px] border border-line bg-surface/60 px-2 py-2">
+            <div className="flex flex-wrap items-center justify-between gap-1">
+              <span className="inline-flex items-center gap-1 text-[10px] text-subtle">
+                <Wand2 className="size-3" aria-hidden />
+                套模板（可选）
+              </span>
+              <Link
+                href="/shenlun/template"
+                prefetch={false}
+                className="text-[10px] text-accent hover:text-ink"
+              >
+                模板工坊
+              </Link>
+            </div>
+            {!templateStore.ready ? (
+              <p className="mt-1 text-[10px] text-subtle">正在读取模板…</p>
+            ) : savedTemplates.length === 0 ? (
+              <p className="mt-1 text-[10px] leading-4 text-subtle">
+                还没有保存的模板；先去模板工坊建一个，再回来套用。
+              </p>
+            ) : (
+              <div className="mt-1.5 flex flex-wrap items-center gap-1.5">
+                <select
+                  value={selectedTemplateId}
+                  onChange={(event) => {
+                    setSelectedTemplateId(event.target.value);
+                    setConfirmApply(false);
+                    setApplyMessage(null);
+                  }}
+                  aria-label="选择模板"
+                  data-shenlun-outline-template
+                  className="min-h-8 min-w-0 flex-1 rounded-[4px] border border-line bg-surface px-1.5 text-[10px] text-ink"
+                >
+                  <option value="">选择我的模板</option>
+                  {savedTemplates.map((item) => (
+                    <option key={item.id} value={item.id}>
+                      {item.name}
+                    </option>
+                  ))}
+                </select>
+                {confirmApply ? (
+                  <>
+                    <button
+                      type="button"
+                      onClick={applyTemplate}
+                      data-shenlun-outline-template-confirm
+                      className="min-h-8 rounded-[4px] border border-negative/40 bg-negative/10 px-2 text-[10px] text-negative"
+                    >
+                      确认替换
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => setConfirmApply(false)}
+                      className="min-h-8 rounded-[4px] border border-line px-2 text-[10px] text-muted"
+                    >
+                      取消
+                    </button>
+                  </>
+                ) : (
+                  <button
+                    type="button"
+                    onClick={() => {
+                      if (!selectedSaved) return;
+                      if (hasAnyOutline) setConfirmApply(true);
+                      else applyTemplate();
+                    }}
+                    disabled={!selectedSaved}
+                    data-shenlun-outline-template-apply
+                    className="min-h-8 rounded-[4px] border border-accent/40 bg-surface px-2 text-[10px] text-accent hover:bg-accent/10 disabled:opacity-40"
+                  >
+                    套用
+                  </button>
+                )}
+              </div>
+            )}
+            {applyMessage ? (
+              <p role="status" className="mt-1 text-[10px] text-positive">
+                {applyMessage}
+              </p>
+            ) : null}
           </div>
 
           {controller.storageError ? (

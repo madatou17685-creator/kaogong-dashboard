@@ -127,6 +127,13 @@ export function ShenlunEssayPage({
             5 维自评
           </span>
           <Link
+            href="/shenlun/template"
+            prefetch={false}
+            className="rounded-[4px] border border-line px-2 py-1 text-muted hover:text-ink"
+          >
+            模板工坊
+          </Link>
+          <Link
             href="/shenlun/sentences"
             prefetch={false}
             className="ml-auto inline-flex items-center gap-1 rounded-[4px] border border-accent/30 bg-accent/10 px-2 py-1 text-accent hover:bg-accent/15"

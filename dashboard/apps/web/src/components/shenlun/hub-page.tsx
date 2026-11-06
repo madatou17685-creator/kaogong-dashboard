@@ -595,6 +595,13 @@ export function ShenlunHubPage({
               <ArrowRight className="size-3" aria-hidden />
             </Link>
             <Link
+              href="/shenlun/template"
+              prefetch={false}
+              className="inline-flex min-h-9 items-center rounded-[5px] border border-line px-3 text-[11px] text-muted hover:text-ink"
+            >
+              模板工坊
+            </Link>
+            <Link
               href="/shenlun/sentences"
               prefetch={false}
               className="inline-flex min-h-9 items-center rounded-[5px] border border-line px-3 text-[11px] text-muted hover:text-ink"

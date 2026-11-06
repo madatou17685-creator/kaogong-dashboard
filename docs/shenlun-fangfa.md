@@ -1,6 +1,6 @@
 # 申论方法论教程（第 8 教程）
 
-> 状态：M18.5d 已完成（2026-11-02）；M19.3–M19.8 内容打磨、可勾选清单与断言已完成（2026-11-02）；**M23 七节真题带做已完成（2026-11-05）**；**M26 大作文方法升级（2026-11-06）**——4 章 / 17 页 / 173 块 / 19 道自测 / 7 节带做。
+> 状态：M18.5d 已完成（2026-11-02）；M19.3–M19.8 内容打磨、可勾选清单与断言已完成（2026-11-02）；**M23 七节真题带做已完成（2026-11-05）**；**M26 大作文方法升级（2026-11-06）**——4 章 / 17 页 / 173 块 / 19 道自测 / 7 节带做；**M27 模板工坊（2026-11-06）**——4 个骨架 × 3 种文体。
 > 入口：`http://127.0.0.1:3108/tutorials/shenlun-fangfa`
 > 学习中心：`/tutorials/shenlun-hub`（聚合页，不注册为第 9 个教程）
 > 内容源：`dashboard/packages/tutorial/src/shenlun-fangfa/course.ts`
@@ -129,6 +129,20 @@ M19.4 打磨 slm-10…15：
   与 `/shenlun/essay` 共用 `kg:shenlun-essay-outline:v1`，不写 `kg:shenlun:v1`、
   不生成 attempt、不计入作答字数；不列提纲也能直接写正文。
 
+## 2.4 M27 模板工坊（2026-11-06）
+
+在方法页之外新增 `/shenlun/template`，把「方法 → 模板 → 真题 → 成文」串起来：
+
+- 4 个骨架：单主题 / 双主题 AB / 双主题 ABC / 多主题；
+- 3 种文体：议论文 / 策论文 / 政论文；
+- 7 个槽位：标题、总论点、3 个分论点、开头（可选）、结尾（可选）；
+- 规则检查：关键词覆盖、分论点重复、包装混用、材料依据；只提示，不评分；
+- 「套到本题提纲」写 `kg:shenlun-essay-outline:v1`，不写 `kg:shenlun:v1`、不生成 attempt；
+- 我的模板存 `kg:shenlun-template:v1`；套用 3 次后提示「该脱模板了」，不强制。
+
+模板不是整篇范文；方法页仍负责「为什么」，模板工坊负责「怎么填」，真题页负责「写全文」。
+详细规则见 [`docs/shenlun-template.md`](shenlun-template.md)。
+
 **内容来源与标注**：Q1–Q4 题干、参考答案、评分点、5 个篇章维度与 `m1-p4` / `m5-p4`
 原文仍以 `packages/tutorial/src/shenlun-bank/source/` 为唯一作者态。七节带做通过
 `questionKey` 在服务端运行时投影题干、材料、证据与参考答案，不在 `course.ts` 维护第二份；
@@ -209,7 +223,7 @@ npm run check:tutorial-responsive -- --tutorial shenlun-fangfa \
 
 npm run a11y -- --base=http://127.0.0.1:3108 \
   --out=docs/evidence/m23/final-a11y.json
-# 124 页（含 /shenlun/method/slm-06、slm-13、slm-14、/shenlun/essay、/shenlun/sentences 深浅主题）/ 0 对比度失败 / 0 缺 alt / 0 缺 caption/scope / 0 重复 id / 0 无名控件
+# 125 页（含 /shenlun/method/slm-06、slm-13、slm-14、/shenlun/essay、/shenlun/sentences、/shenlun/template 深浅主题）/ 0 对比度失败 / 0 缺 alt / 0 缺 caption/scope / 0 重复 id / 0 无名控件
 ```
 
 `SLM-18` 只校验结构：4 章、17 页、默认页 `slm-01`、末页 `slm-17`、

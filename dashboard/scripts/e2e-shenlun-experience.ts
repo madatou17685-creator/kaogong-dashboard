@@ -27,6 +27,10 @@
  * 15. 句库 72 条 → 搜索「压舱石」只剩 1 条
  * 16. 2024 Q4 作答前提纲自动收起 → 展开回填 → 开始写正文聚焦
  * 17. 0 console error / 0 4xx-5xx / 0 外部请求
+ *
+ * 会话 D / M27：
+ * 18. 模板工坊 4 骨架 → 选 AB → 填槽位 → 保存 → 套到 2024 Q4 → 作答页下拉可见
+ * 19. 0 console error / 0 4xx-5xx / 0 外部请求
  */
 import { spawn } from "node:child_process";
 import {
@@ -2065,7 +2069,239 @@ async function main(): Promise<void> {
       );
     }
 
-    // 18. 运行时边界
+    // 18. 模板工坊 + 套到作答提纲（M27）
+    {
+      const step = makeStep("/shenlun/template", "模板工坊与套提纲");
+      steps.push(step);
+      await setViewport(cdp, 1440, 1000, 1);
+
+      checkTrue(
+        step,
+        "打开模板工坊",
+        await navigate(
+          cdp,
+          args.base,
+          "/shenlun/template?question=jiangsu-a-2024%2Fq4",
+        ),
+      );
+      checkTrue(
+        step,
+        "模板工坊就绪",
+        await waitForCondition(
+          cdp,
+          `document.querySelectorAll('[data-shenlun-template-option]').length === 4 &&
+            document.querySelectorAll('[data-shenlun-template-field]').length === 7`,
+          15_000,
+        ),
+      );
+      check(
+        step,
+        "默认题目为 2024 Q4",
+        await evaluate<string | null>(
+          cdp,
+          `document.querySelector('[data-shenlun-template-question]')?.value ?? null`,
+        ),
+        "jiangsu-a-2024/q4",
+      );
+      checkTrue(
+        step,
+        "切换到双主题 AB",
+        await clickSelector(cdp, '[data-shenlun-template-option="dual-ab"]'),
+      );
+      await sleep(400);
+      checkTrue(
+        step,
+        "AB 模板已选中",
+        await waitForCondition(
+          cdp,
+          `document.querySelector('[data-shenlun-template-option="dual-ab"]')?.getAttribute("aria-pressed") === "true"`,
+          5_000,
+        ),
+      );
+
+      checkTrue(
+        step,
+        "填写 AB 模板槽位",
+        await evaluate<boolean>(
+          cdp,
+          `(() => {
+            const setVal = (el, value) => {
+              const proto = el.tagName === 'TEXTAREA'
+                ? HTMLTextAreaElement.prototype
+                : HTMLInputElement.prototype;
+              Object.getOwnPropertyDescriptor(proto, 'value').set.call(el, value);
+              el.dispatchEvent(new Event('input', { bubbles: true }));
+            };
+            const set = (id, value) => {
+              const el = document.querySelector('[data-shenlun-template-field="' + id + '"]');
+              if (!el) return false;
+              setVal(el, value);
+              return true;
+            };
+            const ok = [
+              set('title', '以书香涵养人生 以阅读照亮未来'),
+              set('thesis', '诗书满腹方能拓展人生，全民阅读才能引领未来。'),
+              set('point-1', '诗书满腹，拓展人生的宽度与厚度。'),
+              set('point-2', '全民阅读，提升国家的软实力与凝聚力。'),
+              set('point-3', '以个体之读带动全民之读，让书香成为中国式现代化的底色。'),
+            ];
+            ['m8-p2','m8-p3','m8-p4'].forEach((value, index) => {
+              const el = document.querySelector('[data-shenlun-template-basis="point-' + (index + 1) + '"]');
+              if (el) setVal(el, value);
+            });
+            return ok.every(Boolean);
+          })()`,
+        ),
+      );
+      checkTrue(
+        step,
+        "必填项已填完",
+        await waitForCondition(
+          cdp,
+          'document.body.innerText.includes("必填项已填完")',
+          5_000,
+        ),
+      );
+
+      checkTrue(
+        step,
+        "填写模板名称",
+        await evaluate<boolean>(
+          cdp,
+          `(() => {
+            const el = document.querySelector('[data-shenlun-template-name]');
+            if (!(el instanceof HTMLInputElement)) return false;
+            const setter = Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, 'value').set;
+            setter.call(el, '我的 AB 模板 v1');
+            el.dispatchEvent(new Event('input', { bubbles: true }));
+            return true;
+          })()`,
+        ),
+      );
+      checkTrue(
+        step,
+        "保存模板",
+        await clickSelector(cdp, "[data-shenlun-template-save]"),
+      );
+      checkTrue(
+        step,
+        "我的模板出现",
+        await waitForCondition(
+          cdp,
+          'document.querySelectorAll("[data-shenlun-template-saved]").length === 1',
+          5_000,
+        ),
+      );
+
+      checkTrue(
+        step,
+        "提纲存储就绪",
+        await waitForCondition(
+          cdp,
+          `(() => {
+            const button = document.querySelector("[data-shenlun-template-apply]");
+            return button instanceof HTMLButtonElement && !button.disabled;
+          })()`,
+          10_000,
+        ),
+      );
+      checkTrue(
+        step,
+        "套到本题提纲",
+        await clickSelector(cdp, "[data-shenlun-template-apply]"),
+      );
+      await sleep(200);
+      if (
+        await evaluate<boolean>(
+          cdp,
+          'document.querySelector("[data-shenlun-template-confirm-apply]") !== null',
+        )
+      ) {
+        await clickSelector(cdp, "[data-shenlun-template-confirm-apply]");
+      }
+      checkTrue(
+        step,
+        "套用成功",
+        await waitForCondition(
+          cdp,
+          'document.body.innerText.includes("已套到本题提纲")',
+          5_000,
+        ),
+      );
+      checkTrue(
+        step,
+        "提纲已写入本机",
+        await evaluate<boolean>(
+          cdp,
+          `(() => {
+            const raw = localStorage.getItem("kg:shenlun-essay-outline:v1");
+            return typeof raw === "string" && raw.includes("以书香涵养人生");
+          })()`,
+        ),
+      );
+
+      checkTrue(
+        step,
+        "打开 2024 Q4 作答页",
+        await navigate(cdp, args.base, ESSAY_PATH_2024),
+      );
+      checkTrue(
+        step,
+        "作答页 hydrate 完成",
+        await waitForCondition(
+          cdp,
+          'document.querySelector(\'[data-shenlun-ready="true"]\') !== null',
+          25_000,
+        ),
+      );
+      checkTrue(
+        step,
+        "提纲已填并收起",
+        await waitForCondition(
+          cdp,
+          `(() => {
+            const panel = document.querySelector('[data-shenlun-outline-question-key="jiangsu-a-2024/q4"]');
+            return panel?.getAttribute("data-shenlun-outline-open") === "false";
+          })()`,
+          15_000,
+        ),
+      );
+      checkTrue(
+        step,
+        "展开作答提纲",
+        await clickSelector(cdp, "[data-shenlun-outline-toggle]"),
+      );
+      checkTrue(
+        step,
+        "模板下拉出现",
+        await waitForCondition(
+          cdp,
+          'document.querySelector("[data-shenlun-outline-template]") !== null',
+          5_000,
+        ),
+      );
+      checkTrue(
+        step,
+        "我的模板可在作答页选择",
+        await evaluate<boolean>(
+          cdp,
+          `[...document.querySelectorAll('[data-shenlun-outline-template] option')].some(
+            (option) => option.textContent?.includes("我的 AB 模板 v1"),
+          )`,
+        ),
+      );
+      check(
+        step,
+        "作答页标题来自模板",
+        await evaluate<string | null>(
+          cdp,
+          `document.querySelector('[data-shenlun-outline-field="title"]')?.value ?? null`,
+        ),
+        "以书香涵养人生 以阅读照亮未来",
+      );
+    }
+
+    // 19. 运行时边界
     {
       const step = makeStep("global", "运行时边界");
       steps.push(step);
