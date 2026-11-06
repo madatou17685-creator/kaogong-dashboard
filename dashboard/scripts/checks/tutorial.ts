@@ -1365,9 +1365,9 @@ export const shuliangGroup = createTutorialGroup({
 });
 
 /**
- * 申论方法论（第 8 教程）：17 条内容检查 + 1 条完整性结构断言。
+ * 申论方法论（第 8 教程）：25 条内容检查（含 M23 带做 / M24 体验 / M25 材料可达性）。
  *
- * SLM-18 只校验页面结构（4 章 / 17 页 / 默认页 / 末页 / 13 道自测），
+ * SLM-18 只校验页面结构（4 章 / 17 页 / 默认页 / 末页 / 19 道自测），
  * 不校验正文措辞；内容未构建时 17 条统一 skip，由本组如实报告。
  */
 
@@ -1494,7 +1494,7 @@ export const shenlunFangfaGroup = createTutorialGroup({
   extraChecks: [
     {
       id: "SLM-18",
-      name: "4 章 17 页 / 默认页 slm-01 / 末页 slm-17 / 16 道自测",
+      name: "4 章 17 页 / 默认页 slm-01 / 末页 slm-17 / 19 道自测",
       run: async (): Promise<CheckResult> => {
         const definition = getTutorialDefinition("shenlun-fangfa");
         if (!definition) {
@@ -1547,8 +1547,8 @@ export const shenlunFangfaGroup = createTutorialGroup({
             (block) => block.type === "example-reveal",
           ).length;
         }
-        if (examples !== 16) {
-          problems.push(`自测 ${examples} 道，期望 16 道`);
+        if (examples !== 19) {
+          problems.push(`自测 ${examples} 道，期望 19 道`);
         }
 
         if (problems.length > 0) {

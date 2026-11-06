@@ -11,6 +11,8 @@
     "./shenlun-fangfa": "./src/shenlun-fangfa/build.ts",
     "./shenlun-fangfa/checklists": "./src/shenlun-fangfa/checklists.ts",
     "./shenlun-fangfa/guided-practice": "./src/shenlun-fangfa/guided-practice.ts",
-    "./shenlun-bank-io": "./src/shenlun-bank-io.ts"
+    "./shenlun-bank-io": "./src/shenlun-bank-io.ts",
+    "./shenlun-essay-drills": "./src/shenlun-essay-drills.ts",
+    "./shenlun-sentences": "./src/shenlun-sentences.ts"
   }
 }

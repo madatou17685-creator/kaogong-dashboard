@@ -156,10 +156,13 @@ const ROUTES: RouteDef[] = [
   { path: "/shenlun", slug: "shenlun" },
   { path: "/shenlun/bank", slug: "shenlun-bank" },
   { path: "/shenlun/q/jiangsu-a-2024/q3", slug: "shenlun-q-2024-q3" },
+  { path: "/shenlun/q/jiangsu-a-2025/q4", slug: "shenlun-q-2025-q4" },
   { path: "/shenlun/papers", slug: "shenlun-papers" },
   { path: "/shenlun/papers/jiangsu-a-2025", slug: "shenlun-paper-2025" },
   { path: "/shenlun/method", slug: "shenlun-method" },
   { path: "/shenlun/method/slm-01", slug: "shenlun-method-slm-01" },
+  { path: "/shenlun/essay", slug: "shenlun-essay" },
+  { path: "/shenlun/sentences", slug: "shenlun-sentences" },
   { path: "/suansuan", slug: "suansuan" },
   {
     path: "/suansuan/drill?mode=type&type=sum&count=3&practice=practice&seed=screenshot",

@@ -14,3 +14,5 @@ export * from "./latex-theme.ts";
 export * from "./verify.ts";
 export * from "./shenlun-build.ts";
 export * from "./shenlun-bank.ts";
+export * from "./shenlun-essay-drills.ts";
+export * from "./shenlun-sentences.ts";

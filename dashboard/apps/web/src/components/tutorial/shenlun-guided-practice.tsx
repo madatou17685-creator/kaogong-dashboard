@@ -715,7 +715,7 @@ function CompletionPanel({
         本节带做完成 · {projection.steps.length}/{projection.steps.length} 步
       </p>
       <p className="mt-1 text-[11px] leading-5 text-muted">
-        带做不计入 16 道自测，也不会生成正式作答记录。完成时间{" "}
+        带做不计入 19 道自测，也不会生成正式作答记录。完成时间{" "}
         {state.completedAt
           ? new Date(state.completedAt).toLocaleString("zh-CN")
           : "—"}

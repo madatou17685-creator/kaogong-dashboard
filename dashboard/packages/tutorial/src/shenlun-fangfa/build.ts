@@ -5,7 +5,7 @@
  *  - buildShenlunFangfaContent：按章展开页序，生成 outline
  *  - validateShenlunFangfaContent：校验结构不变量
  *
- * 本卡只要求「本卡允许 partial」：不校验 17 页 / 4 章 / 13 道自测是否齐全。
+ * 本卡只要求「本卡允许 partial」：不校验 17 页 / 4 章 / 19 道自测是否齐全。
  * M18.5c 起 17 页齐全，完整性由 build.test.ts 与 `tutorial:verify` 计数断言把关。
  */
 import type {

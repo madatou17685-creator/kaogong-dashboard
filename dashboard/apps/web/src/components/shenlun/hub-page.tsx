@@ -574,6 +574,37 @@ export function ShenlunHubPage({
         })}
       </div>
 
+      <section
+        data-shenlun-essay-entry
+        className="rounded-card border border-accent/25 bg-surface px-4 py-3"
+      >
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <div className="min-w-0">
+            <p className="text-[11px] tracking-wide text-accent">大作文专项</p>
+            <p className="mt-1 text-[12px] leading-5 text-muted">
+              6 道江苏 A 真题 · 先列提纲，再对照袁东版范文；另附可搜索句库。
+            </p>
+          </div>
+          <div className="flex flex-wrap gap-2">
+            <Link
+              href="/shenlun/essay"
+              prefetch={false}
+              className="inline-flex min-h-9 items-center gap-1 rounded-[5px] border border-accent/40 bg-accent/10 px-3 text-[11px] font-medium text-accent hover:bg-accent/15"
+            >
+              练提纲
+              <ArrowRight className="size-3" aria-hidden />
+            </Link>
+            <Link
+              href="/shenlun/sentences"
+              prefetch={false}
+              className="inline-flex min-h-9 items-center rounded-[5px] border border-line px-3 text-[11px] text-muted hover:text-ink"
+            >
+              查句库
+            </Link>
+          </div>
+        </div>
+      </section>
+
       {currentPaper ? (
         <section
           data-shenlun-current-paper

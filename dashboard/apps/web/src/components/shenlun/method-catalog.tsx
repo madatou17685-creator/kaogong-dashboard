@@ -27,7 +27,7 @@ const GUIDED_COVERAGE =
  *
  * 三轴并列但不混算：
  *  - 已读：kg:tutorial:v1:shenlun-fangfa（滚动至 85% + 1.5 秒）
- *  - 自测：16 道 example-reveal
+ *  - 自测：19 道 example-reveal
  *  - 真题带做：kg:shenlun-method-guide:v1（本机，7 节全部已接入）
  *
  * 主 CTA 是「继续阅读」；带做是巩固项，不抢主行动。
@@ -196,7 +196,7 @@ export function ShenlunMethodCatalog({
           <KpiCard
             title="自测"
             value={ready ? `${methodProgress?.selfTest.answered ?? 0}` : "—"}
-            unit={`/ ${tutorial?.exampleCount ?? 16} 道`}
+            unit={`/ ${tutorial?.exampleCount ?? 19} 道`}
             caption={
               ready
                 ? `已答 ${methodProgress?.selfTest.answered ?? 0} · 最近答错 ${methodProgress?.selfTest.wrongLatest ?? 0}`
@@ -273,6 +273,40 @@ export function ShenlunMethodCatalog({
           </div>
         </section>
       ) : null}
+
+      <section
+        data-method-essay-entry
+        className="rounded-card border border-accent/25 bg-surface p-4"
+      >
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <div className="min-w-0">
+            <p className="text-[11px] tracking-wide text-accent">大作文专项</p>
+            <h2 className="mt-0.5 text-sm font-semibold text-ink">
+              6 道江苏 A 真题 · 先列提纲，再成文
+            </h2>
+            <p className="mt-1 text-[11px] leading-5 text-muted">
+              方法读完 11–15 节后，用提纲训练检查审题、标题和分论点；句库只查表达。
+            </p>
+          </div>
+          <div className="flex flex-wrap gap-2">
+            <Link
+              href="/shenlun/essay"
+              prefetch={false}
+              className="inline-flex min-h-9 items-center gap-1 rounded-[5px] border border-accent/40 bg-accent/10 px-3 text-[11px] font-medium text-accent hover:bg-accent/15"
+            >
+              练提纲
+              <ArrowRight className="size-3" aria-hidden />
+            </Link>
+            <Link
+              href="/shenlun/sentences"
+              prefetch={false}
+              className="inline-flex min-h-9 items-center rounded-[5px] border border-line px-3 text-[11px] text-muted hover:text-ink"
+            >
+              查句库
+            </Link>
+          </div>
+        </div>
+      </section>
 
       <HubMethodGrid
         tutorial={tutorial}

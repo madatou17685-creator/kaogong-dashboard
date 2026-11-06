@@ -105,11 +105,11 @@ test("块 id：每页内部唯一", () => {
   }
 });
 
-test("自测：16 道、4 选项、答案唯一且在 options 内", () => {
+test("自测：19 道、4 选项、答案唯一且在 options 内", () => {
   const questions = CONTENT.pages.flatMap((page) =>
     page.blocks.filter((block) => block.type === "example-reveal"),
   );
-  assert.equal(questions.length, 16);
+  assert.equal(questions.length, 19);
   for (const question of questions) {
     assert.ok(isBlockOfType(question, "example-reveal"));
     assert.equal(question.source, "本教程自测");
@@ -141,8 +141,11 @@ test("自测：16 道、4 选项、答案唯一且在 options 内", () => {
       "slm-10-q4",
       "slm-11-q1",
       "slm-12-q1",
+      "slm-13-q2",
       "slm-14-q1",
+      "slm-14-q2",
       "slm-15-q1",
+      "slm-15-q2",
       "slm-16-q1",
     ],
   );

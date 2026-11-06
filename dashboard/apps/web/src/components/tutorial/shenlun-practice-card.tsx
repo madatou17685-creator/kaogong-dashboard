@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { findShenlunEssayDrill } from "@kg/tutorial/shenlun-essay-drills";
 import type {
   RawShenlunEssayCriterion,
   RawShenlunPracticeBlock,
@@ -46,6 +47,7 @@ import {
   useShenlunProgress,
   type ShenlunSaveState,
 } from "@/components/tutorial/use-shenlun-progress";
+import { EssayOutlinePanel } from "@/components/shenlun/essay-outline-panel";
 
 /**
  * 申论作答页（M18.2）
@@ -1585,7 +1587,7 @@ export function ShenlunPracticeCard({
             onClick={onToggleFocusMode}
             className={`rounded-[4px] border px-2 py-1 text-[10px] ${
               effectiveFocus
-                ? "border-accent/50 bg-accent/10 text-accent"
+                ? "border-accent/50 bg-surface text-accent"
                 : "border-line text-muted hover:bg-surface hover:text-ink"
             }`}
           >
@@ -1660,6 +1662,13 @@ export function ShenlunPracticeCard({
         <div className="space-y-3">
           {stage === "write" ? (
             <>
+          {isEssay ? (
+            <EssayOutlinePanel
+              questionKey={questionKey}
+              drill={findShenlunEssayDrill(questionKey)}
+              onStartWriting={() => textareaRef.current?.focus()}
+            />
+          ) : null}
           <div className="flex flex-wrap items-center justify-between gap-2">
             <h3 className="text-[11px] font-medium tracking-wide text-subtle">
               我的作答

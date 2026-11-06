@@ -21,6 +21,12 @@
  * 11. Hub 零状态 CTA / 4 章方法摘要 / 无 17 链接 / 1440≤2000、390≤3400
  * 12. 2025 整卷开始 → 刷新 → 继续 → 提交 1 题 → Hub 继续整卷指回 2025
  * 13. 4 题本次会话覆盖 → 完成整卷 → Hub 整卷会话完成 1/5
+ *
+ * 会话 C / M26：
+ * 14. 大作文专项 6 卡 → 填 2025/2024 提纲 → 刷新恢复 → 对照参考
+ * 15. 句库 72 条 → 搜索「压舱石」只剩 1 条
+ * 16. 2024 Q4 作答前提纲自动收起 → 展开回填 → 开始写正文聚焦
+ * 17. 0 console error / 0 4xx-5xx / 0 外部请求
  */
 import { spawn } from "node:child_process";
 import {
@@ -57,6 +63,7 @@ const CHROME =
   "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome";
 const QUESTION_PATH = "/shenlun/q/jiangsu-a-2025/q1";
 const ESSAY_PATH = "/shenlun/q/jiangsu-a-2025/q4";
+const ESSAY_PATH_2024 = "/shenlun/q/jiangsu-a-2024/q4";
 const ANSWER_TEXT =
   "南京以沉浸式展陈吸引年轻游客，西安以街头对诗激活文化基因，山西借游戏热度推出古建线路，自贡以恐龙IP延伸产业链，苏州以文创与科技跨界融合拓宽产业空间，六地共同把文化资源转化为可体验可消费的旅游产品。";
 
@@ -1759,7 +1766,306 @@ async function main(): Promise<void> {
       );
     }
 
-    // 17. 运行时边界
+    // 17. 大作文专项 / 句库 / 作答前提纲（M26）
+    {
+      const step = makeStep("/shenlun/essay", "大作文专项与句库");
+      steps.push(step);
+      await setViewport(cdp, 1440, 1000, 1);
+
+      checkTrue(
+        step,
+        "打开大作文专项",
+        await navigate(cdp, args.base, "/shenlun/essay"),
+      );
+      checkTrue(
+        step,
+        "大作文页就绪",
+        await waitForCondition(
+          cdp,
+          'document.querySelector("[data-shenlun-essay-page]") !== null',
+          10_000,
+        ),
+      );
+      check(
+        step,
+        "6 张江苏 A 真题卡",
+        await evaluate<number>(
+          cdp,
+          'document.querySelectorAll("[data-shenlun-essay-card]").length',
+        ),
+        6,
+      );
+
+      checkTrue(
+        step,
+        "展开 2025 提纲",
+        await clickSelector(cdp, '[data-shenlun-essay-toggle="2025"]'),
+      );
+      checkTrue(
+        step,
+        "提纲表单出现",
+        await waitForCondition(
+          cdp,
+          'document.querySelector(\'[data-shenlun-essay-panel="2025"]\') !== null',
+          5_000,
+        ),
+      );
+      checkTrue(
+        step,
+        "填写 2025 提纲",
+        await evaluate<boolean>(
+          cdp,
+          `(() => {
+            const root = document.querySelector('[data-shenlun-essay-panel="2025"]');
+            if (!root) return false;
+            const setVal = (el, value) => {
+              const proto = el.tagName === 'SELECT'
+                ? HTMLSelectElement.prototype
+                : el.tagName === 'TEXTAREA'
+                  ? HTMLTextAreaElement.prototype
+                  : HTMLInputElement.prototype;
+              Object.getOwnPropertyDescriptor(proto, 'value').set.call(el, value);
+              el.dispatchEvent(new Event(el.tagName === 'SELECT' ? 'change' : 'input', { bubbles: true }));
+            };
+            setVal(root.querySelector('[data-shenlun-essay-field="theme"]'), '单主题多维度');
+            setVal(root.querySelector('[data-shenlun-essay-field="title"]'), '以文化创新创造，激活新质生产力动能');
+            setVal(root.querySelector('[data-shenlun-essay-field="thesis"]'), '唯有激发文化创新创造活力，方能赋能新质生产力、助力奋进新征程。');
+            setVal(root.querySelector('[data-shenlun-essay-field="point-1"]'), '以资源活化固本，让文化创新有根可依。');
+            setVal(root.querySelector('[data-shenlun-essay-field="point-2"]'), '以融合创新强筋，让新质生产力有势可乘。');
+            setVal(root.querySelector('[data-shenlun-essay-field="point-3"]'), '以机制创新聚力，让创造活力有渠可泄。');
+            return true;
+          })()`,
+        ),
+      );
+      checkTrue(
+        step,
+        "提纲已填状态",
+        await waitForCondition(
+          cdp,
+          'document.body.innerText.includes("已填提纲")',
+          5_000,
+        ),
+      );
+
+      checkTrue(
+        step,
+        "刷新大作文专项",
+        await navigate(cdp, args.base, "/shenlun/essay"),
+      );
+      checkTrue(
+        step,
+        "刷新后提纲仍在",
+        await waitForCondition(
+          cdp,
+          'document.body.innerText.includes("已填提纲") && document.querySelector(\'[data-shenlun-essay-kpi="outline"]\')?.innerText.includes("1")',
+          10_000,
+        ),
+      );
+      checkTrue(
+        step,
+        "刷新后重新展开",
+        await clickSelector(cdp, '[data-shenlun-essay-toggle="2025"]'),
+      );
+      checkTrue(
+        step,
+        "重新展开表单",
+        await waitForCondition(
+          cdp,
+          'document.querySelector(\'[data-shenlun-essay-panel="2025"]\') !== null',
+          5_000,
+        ),
+      );
+      checkTrue(
+        step,
+        "对照参考",
+        await clickSelector(cdp, '[data-shenlun-essay-reference-toggle="2025"]'),
+      );
+      checkTrue(
+        step,
+        "参考提纲展开",
+        await waitForCondition(
+          cdp,
+          'document.querySelector(\'[data-shenlun-essay-reference="2025"]\')?.innerText.includes("以文化创新创造") === true',
+          5_000,
+        ),
+      );
+      check(
+        step,
+        "去写全文链接",
+        await evaluate<string | null>(
+          cdp,
+          `document.querySelector('[data-shenlun-essay-write="2025"]')?.getAttribute("href") ?? null`,
+        ),
+        "/shenlun/q/jiangsu-a-2025/q4",
+      );
+
+      checkTrue(
+        step,
+        "展开 2024 提纲",
+        await clickSelector(cdp, '[data-shenlun-essay-toggle="2024"]'),
+      );
+      checkTrue(
+        step,
+        "2024 表单出现",
+        await waitForCondition(
+          cdp,
+          'document.querySelector(\'[data-shenlun-essay-panel="2024"]\') !== null',
+          5_000,
+        ),
+      );
+      checkTrue(
+        step,
+        "填写 2024 提纲",
+        await evaluate<boolean>(
+          cdp,
+          `(() => {
+            const root = document.querySelector('[data-shenlun-essay-panel="2024"]');
+            if (!root) return false;
+            const setVal = (el, value) => {
+              const proto = el.tagName === 'SELECT'
+                ? HTMLSelectElement.prototype
+                : el.tagName === 'TEXTAREA'
+                  ? HTMLTextAreaElement.prototype
+                  : HTMLInputElement.prototype;
+              Object.getOwnPropertyDescriptor(proto, 'value').set.call(el, value);
+              el.dispatchEvent(new Event(el.tagName === 'SELECT' ? 'change' : 'input', { bubbles: true }));
+            };
+            setVal(root.querySelector('[data-shenlun-essay-field="theme"]'), '双主题 AB');
+            setVal(root.querySelector('[data-shenlun-essay-field="title"]'), '以书香涵养人生 以阅读照亮未来');
+            setVal(root.querySelector('[data-shenlun-essay-field="thesis"]'), '诗书满腹方能拓展人生，全民阅读才能引领未来。');
+            setVal(root.querySelector('[data-shenlun-essay-field="point-1"]'), '诗书满腹，拓展人生的宽度与厚度。');
+            setVal(root.querySelector('[data-shenlun-essay-field="point-2"]'), '全民阅读，提升国家的软实力与凝聚力。');
+            setVal(root.querySelector('[data-shenlun-essay-field="point-3"]'), '以个体之读带动全民之读，让书香成为中国式现代化的底色。');
+            return true;
+          })()`,
+        ),
+      );
+      checkTrue(
+        step,
+        "2024 提纲已填",
+        await waitForCondition(
+          cdp,
+          'document.querySelector(\'[data-shenlun-essay-panel="2024"]\') !== null && document.body.innerText.includes("已填提纲")',
+          5_000,
+        ),
+      );
+
+      checkTrue(
+        step,
+        "打开句库",
+        await navigate(cdp, args.base, "/shenlun/sentences"),
+      );
+      checkTrue(
+        step,
+        "句库就绪",
+        await waitForCondition(
+          cdp,
+          'document.querySelector("[data-shenlun-sentence-page]") !== null',
+          10_000,
+        ),
+      );
+      checkTrue(
+        step,
+        "句库 ≥50 条",
+        (await evaluate<number>(
+          cdp,
+          'document.querySelectorAll("[data-shenlun-sentence]").length',
+        )) >= 50,
+      );
+      // 等客户端 hydration 完成，避免原生 setter 触发不到 React onChange。
+      await sleep(800);
+      checkTrue(
+        step,
+        "搜索压舱石",
+        await evaluate<boolean>(
+          cdp,
+          `(() => {
+            const el = document.querySelector('[data-shenlun-sentence-search]');
+            if (!(el instanceof HTMLInputElement)) return false;
+            const setter = Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, 'value').set;
+            setter.call(el, '压舱石');
+            el.dispatchEvent(new Event('input', { bubbles: true }));
+            return true;
+          })()`,
+        ),
+      );
+      checkTrue(
+        step,
+        "搜索结果只剩 1 条",
+        await waitForCondition(
+          cdp,
+          'document.querySelector("[data-shenlun-sentence-count]")?.innerText.includes("1") === true && document.querySelectorAll("[data-shenlun-sentence]").length === 1',
+          5_000,
+        ),
+      );
+
+      checkTrue(
+        step,
+        "打开 2024 Q4",
+        await navigate(cdp, args.base, ESSAY_PATH_2024),
+      );
+      checkTrue(
+        step,
+        "作答前提纲面板出现",
+        await waitForCondition(
+          cdp,
+          'document.querySelector(\'[data-shenlun-outline-question-key="jiangsu-a-2024/q4"]\') !== null',
+          10_000,
+        ),
+      );
+      checkTrue(
+        step,
+        "作答页 hydrate 完成",
+        await waitForCondition(
+          cdp,
+          'document.querySelector(\'[data-shenlun-ready="true"]\') !== null',
+          25_000,
+        ),
+      );
+      checkTrue(
+        step,
+        "共享提纲已填且自动收起",
+        await waitForCondition(
+          cdp,
+          `(() => {
+            const panel = document.querySelector("[data-shenlun-outline]");
+            return panel?.getAttribute("data-shenlun-outline-open") === "false" &&
+              (panel.textContent || "").includes("已列提纲");
+          })()`,
+          15_000,
+        ),
+      );
+      checkTrue(
+        step,
+        "展开作答提纲",
+        await clickSelector(cdp, "[data-shenlun-outline-toggle]"),
+      );
+      checkTrue(
+        step,
+        "共享标题回填",
+        await waitForCondition(
+          cdp,
+          `document.querySelector('[data-shenlun-outline-field="title"]')?.value === '以书香涵养人生 以阅读照亮未来'`,
+          5_000,
+        ),
+      );
+      checkTrue(
+        step,
+        "开始写正文",
+        await clickSelector(cdp, "[data-shenlun-outline-start]"),
+      );
+      checkTrue(
+        step,
+        "焦点进入作答框",
+        await waitForCondition(
+          cdp,
+          `document.activeElement?.getAttribute("aria-label")?.includes("题作答") === true`,
+          5_000,
+        ),
+      );
+    }
+
+    // 18. 运行时边界
     {
       const step = makeStep("global", "运行时边界");
       steps.push(step);

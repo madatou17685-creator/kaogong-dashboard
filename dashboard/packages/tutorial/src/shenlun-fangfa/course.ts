@@ -2,7 +2,7 @@
  * 申论方法论 · 唯一内容源（M18.5a / M18.5b / M18.5c）
  *
  * 结构：章 → 页 → 块。页 id 固定为 slm-01 … slm-17，不随标题变化。
- * 当前进度：4 章 17 页 / 13 道自测，17 页齐全。
+ * 当前进度：4 章 17 页 / 19 道自测，17 页齐全。
  *
  * 内容口径（任务书 §3）：
  *  - 只把 skill 标 ✅ 的条目写成规则
@@ -181,7 +181,7 @@ const SLM01: RawPage = {
           "带做只出现在有真题支撑的方法页：先自己判断一步，再看两级提示、证据和参考中间产物；开放步骤只保存草稿，不自动判分。",
         ),
         plain(
-          "带做进度单独存在本机，不计入 16 道自测，也不会生成正式作答记录。",
+          "带做进度单独存在本机，不计入 19 道自测，也不会生成正式作答记录。",
         ),
         plain(
           "带做完成不等于掌握。每个带做最后都会指向同一道题的独立实战，必须自己从头写一遍，再回作答页逐点自评。",
@@ -2382,7 +2382,7 @@ const SLM12: RawPage = {
   id: "slm-12",
   nodeId: "slm-node-12",
   title: "主题类型：单/双/多与 AB/ABC",
-  subtitle: "单/双/多 · AB 与 ABC · 四种模板",
+  subtitle: "单/双/多 · AB 与 ABC · 特殊 ABC · 四种模板",
   accessLevel: "free",
   accessible: true,
   sectionNav: {
@@ -2390,10 +2390,11 @@ const SLM12: RawPage = {
     items: [
       { id: "slm-12-nav-1", label: "判主题类型", targetBlockId: "slm-12-flow" },
       { id: "slm-12-nav-2", label: "AB 与 ABC", targetBlockId: "slm-12-compare" },
-      { id: "slm-12-nav-3", label: "四种模板", targetBlockId: "slm-12-templates" },
-      { id: "slm-12-nav-4", label: "第 4 段不是总结", targetBlockId: "slm-12-4th" },
-      { id: "slm-12-nav-5", label: "第三层两种问题", targetBlockId: "slm-12-third" },
-      { id: "slm-12-nav-6", label: "Q4 判定演示", targetBlockId: "slm-12-q4" },
+      { id: "slm-12-nav-3", label: "特殊 ABC", targetBlockId: "slm-12-special" },
+      { id: "slm-12-nav-4", label: "四种模板", targetBlockId: "slm-12-templates" },
+      { id: "slm-12-nav-5", label: "第 4 段不是总结", targetBlockId: "slm-12-4th" },
+      { id: "slm-12-nav-6", label: "第三层两种问题", targetBlockId: "slm-12-third" },
+      { id: "slm-12-nav-7", label: "Q4 判定演示", targetBlockId: "slm-12-q4" },
     ],
   },
   blocks: [
@@ -2507,6 +2508,34 @@ const SLM12: RawPage = {
           "它和 ABC 模板 2 是同一组论点的正反两种说法：模板 2 从「要实现 C 必须……」正面写，两路式从「缺了会……」反面写。选一个写透，不要两种混着写。",
         ),
       ],
+    },
+    {
+      id: "slm-12-special",
+      type: "table",
+      title: "特殊 ABC：题干另给一个领域 C",
+      columns: ["题干形态", "怎么判", "例子", "写法"],
+      rows: [
+        [
+          "两个并列对策 + 一个领域",
+          "A、B 是手段，C 是题干指定的落点",
+          "轻车 / 壮马 → 执法工作",
+          "A→C / B→C / A+B→C；C 不能改写成「基层治理」",
+        ],
+        [
+          "递进关系",
+          "题干出现「不仅……而且……」「更要」",
+          "治已病 / 治未病 → 法治建设",
+          "标题用「为基 / 为要」体现递进，不写成平均并列",
+        ],
+        [
+          "两个动作 + 一个目标",
+          "A、B 是做法，C 是目标",
+          "知来处 / 明去处 → 乡村",
+          "C 放标题后半句；三条分论点都要回到 C",
+        ],
+      ],
+      caption:
+        "特殊 ABC 最容易错在把 C 写宽：题干给「执法工作」，就不能写成「基层治理」。判不准时，把题干原词写进总论点，宁窄勿宽。",
     },
     {
       id: "slm-12-4th",
@@ -2632,19 +2661,21 @@ const SLM13: RawPage = {
   id: "slm-13",
   nodeId: "slm-node-13",
   title: "标题、总论点与开头",
-  subtitle: "标题等式 · 影响三法 · 开头 4 步 + 6 种写法",
+  subtitle: "标题等式 · 关键词定位 · 标题三方案 · 开头 4 步 + 6 种写法",
   accessLevel: "free",
   accessible: true,
   sectionNav: {
     title: "本页",
     items: [
       { id: "slm-13-nav-1", label: "标题等式", targetBlockId: "slm-13-eq" },
-      { id: "slm-13-nav-2", label: "影响三法", targetBlockId: "slm-13-parts" },
-      { id: "slm-13-nav-3", label: "「以」字模板", targetBlockId: "slm-13-templates" },
-      { id: "slm-13-nav-4", label: "开头 4 步", targetBlockId: "slm-13-open" },
-      { id: "slm-13-nav-5", label: "6 种写法", targetBlockId: "slm-13-six" },
-      { id: "slm-13-nav-6", label: "真题带做", targetBlockId: "slm-13-guided" },
-      { id: "slm-13-nav-7", label: "Q4 标题开头", targetBlockId: "slm-13-q4" },
+      { id: "slm-13-nav-2", label: "关键词定位", targetBlockId: "slm-13-keywords" },
+      { id: "slm-13-nav-3", label: "影响三法", targetBlockId: "slm-13-parts" },
+      { id: "slm-13-nav-4", label: "万能影响", targetBlockId: "slm-13-universal" },
+      { id: "slm-13-nav-5", label: "标题三方案", targetBlockId: "slm-13-title3" },
+      { id: "slm-13-nav-6", label: "开头 4 步", targetBlockId: "slm-13-open" },
+      { id: "slm-13-nav-7", label: "6 种写法", targetBlockId: "slm-13-six" },
+      { id: "slm-13-nav-8", label: "真题带做", targetBlockId: "slm-13-guided" },
+      { id: "slm-13-nav-9", label: "Q4 标题开头", targetBlockId: "slm-13-q4" },
     ],
   },
   blocks: [
@@ -2663,6 +2694,38 @@ const SLM13: RawPage = {
         plain(
           "双保险：题干关键词没写进标题的，尽量塞进总论点，两处合起来覆盖题干。",
         ),
+      ],
+    },
+    {
+      id: "slm-13-keywords",
+      type: "flow",
+      title: "关键词定位：先找词，再判位置",
+      steps: [
+        {
+          title: "找题干核心词",
+          description:
+            "优先用题干原词；有「就近原则」时，选离主题句最近的词，不自己换成近义词。",
+        },
+        {
+          title: "判对策还是影响",
+          description:
+            "动作、手段、做法 → 对策，放标题前半句；目标、局面、结果 → 影响，放后半句。",
+        },
+        {
+          title: "查题干有没有 C",
+          description:
+            "两个词并列且另给领域或目标，按 ABC 处理；判不出就按单主题多维度写，不硬套。",
+        },
+        {
+          title: "补万能影响",
+          description:
+            "题干没有宏观影响词时，从储备里选一条；能就近提取材料影响时，优先用材料的。",
+        },
+        {
+          title: "回读一遍",
+          description:
+            "标题和总论点连起来读，题干关键词是否都出现；缺一个就补进去，不先改文采。",
+        },
       ],
     },
     {
@@ -2695,6 +2758,33 @@ const SLM13: RawPage = {
       caption: "判断对策还是影响，看落点：偏微观是对策，偏宏观是影响。",
     },
     {
+      id: "slm-13-universal",
+      type: "key-point",
+      title: "题干没有影响词：6 条万能影响",
+      points: [
+        { content: plain("推动高质量发展") },
+        { content: plain("共创美好未来") },
+        { content: plain("构建发展新格局") },
+        { content: plain("谱写发展新篇") },
+        { content: plain("开创事业新局面") },
+        { content: plain("绽放青春新光彩（青年主题优先）") },
+      ],
+    },
+    {
+      id: "slm-13-universal-tip",
+      type: "tip",
+      variant: "tip",
+      title: "万能影响只补后半句",
+      content: [
+        plain(
+          "万能影响不能替代题干主题词，也不能拿来当分论点。它只解决「标题后半句没词可用」这一件事。",
+        ),
+        plain(
+          "材料里已经有现成的影响表述（如「高质量发展」「乡村振兴」）时，优先用材料的，万能影响只兜底。",
+        ),
+      ],
+    },
+    {
       id: "slm-13-dual",
       type: "tip",
       variant: "tip",
@@ -2707,6 +2797,34 @@ const SLM13: RawPage = {
           "检查方法：把标题和总论点连起来读一遍，题干的关键词是否都出现了。",
         ),
       ],
+    },
+    {
+      id: "slm-13-title3",
+      type: "table",
+      title: "标题三方案：先选壳，再填词",
+      columns: ["方案", "句式", "适合", "例"],
+      rows: [
+        [
+          "常规式",
+          "动词 + 主题词 + 影响",
+          "题干动词明确",
+          "以产业振兴为钥，开启乡村全面振兴之门",
+        ],
+        [
+          "万能式",
+          "以 XX 破题 / 为笔 + 影响",
+          "想不出动词",
+          "以成长破题，谱写化解烦恼新篇",
+        ],
+        [
+          "比喻式",
+          "以 XX 为基 / 炬 / 钥 + 影响",
+          "需要形象但不过度",
+          "以科技为炬，照亮公益之路",
+        ],
+      ],
+      caption:
+        "三种只是壳；主题词必须来自题干，不能为了对仗换词。标题花哨但关键词丢了，仍然按跑题风险处理。",
     },
     {
       id: "slm-13-templates",
@@ -2729,6 +2847,21 @@ const SLM13: RawPage = {
       content: [
         plain(
           "「以」字后面直接接主题词，前面不必再找一个动词。模板只解决标题的壳，壳里的主题词仍要来自题干。",
+        ),
+      ],
+    },
+    {
+      id: "slm-13-redline",
+      type: "callout",
+      variant: "warning",
+      title: "标题的三个跑题信号",
+      content: [
+        plain("题干关键词一个都没进标题，也没进总论点。"),
+        plain("对策和影响写反：把目标当手段，或把手段当目标。"),
+        plain("标题只有两个名词并置，读者看不出主张。"),
+        p(
+          t("出现任意一条，", "strong"),
+          t("先回题干重找关键词，不要先改文采。"),
         ),
       ],
     },
@@ -2893,6 +3026,27 @@ const SLM13: RawPage = {
         ),
       ],
     },
+    {
+      id: "slm-13-q2",
+      type: "example-reveal",
+      title: "自测 11 · 题干没有影响词",
+      source: "本教程自测",
+      isRealQuestion: false,
+      wrongNotebookEligible: false,
+      stem: "题干只给了一个主题词，没有给宏观影响词，标题后半句应该怎么写？",
+      options: [
+        { key: "A", text: "空着，只写主题词" },
+        { key: "B", text: "从万能影响储备里选一条，贴住主题" },
+        { key: "C", text: "随便造一个更大的目标" },
+        { key: "D", text: "把主题词再写一遍" },
+      ],
+      answer: "B",
+      analysis: [
+        plain(
+          "万能影响用来补后半句，不能替代主题词；能就近提取材料影响时，优先用材料的。",
+        ),
+      ],
+    },
   ],
 };
 
@@ -2900,19 +3054,20 @@ const SLM14: RawPage = {
   id: "slm-14",
   nodeId: "slm-node-14",
   title: "分论点与论证",
-  subtitle: "来源优先级 · 按文体找角度 · 论证 5 步",
+  subtitle: "找分论点 4 步 · 三句式 · 事例四要素 · 论证 5 步",
   accessLevel: "free",
   accessible: true,
   sectionNav: {
     title: "本页",
     items: [
       { id: "slm-14-nav-1", label: "来源优先级", targetBlockId: "slm-14-source" },
-      { id: "slm-14-nav-2", label: "按文体找角度", targetBlockId: "slm-14-angle" },
-      { id: "slm-14-nav-3", label: "包装词", targetBlockId: "slm-14-pack" },
-      { id: "slm-14-nav-4", label: "论证 5 步", targetBlockId: "slm-14-argue" },
-      { id: "slm-14-nav-5", label: "问题对策型", targetBlockId: "slm-14-fallback" },
-      { id: "slm-14-nav-6", label: "真题带做", targetBlockId: "slm-14-guided" },
-      { id: "slm-14-nav-7", label: "Q4 段落拆解", targetBlockId: "slm-14-q4" },
+      { id: "slm-14-nav-2", label: "找分论点 4 步", targetBlockId: "slm-14-find" },
+      { id: "slm-14-nav-3", label: "3 个例子", targetBlockId: "slm-14-examples" },
+      { id: "slm-14-nav-4", label: "文体与句式", targetBlockId: "slm-14-angle" },
+      { id: "slm-14-nav-5", label: "论证 5 步", targetBlockId: "slm-14-argue" },
+      { id: "slm-14-nav-6", label: "事例四要素", targetBlockId: "slm-14-evidence" },
+      { id: "slm-14-nav-7", label: "真题带做", targetBlockId: "slm-14-guided" },
+      { id: "slm-14-nav-8", label: "Q4 段落拆解", targetBlockId: "slm-14-q4" },
     ],
   },
   blocks: [
@@ -2936,6 +3091,66 @@ const SLM14: RawPage = {
       ],
       caption:
         "题干 > 材料 > 客观题。题干能给全就不用往下找；材料是底座，客观题只补位。",
+    },
+    {
+      id: "slm-14-find",
+      type: "flow",
+      title: "找分论点 4 步：从题干到三条",
+      steps: [
+        {
+          title: "判主题类型",
+          description:
+            "单主题、双主题还是多主题；双主题再判 AB / ABC。类型决定分论点怎么排。",
+        },
+        {
+          title: "拆题干",
+          description:
+            "圈出 A、B、C；对策词和影响词分开；题干原词优先，不急着换近义词。",
+        },
+        {
+          title: "材料定位",
+          description:
+            "首尾段找总括句，段首段尾找高频词，关联词找逻辑，主体（政府/企业/社会/个人）找角度。",
+        },
+        {
+          title: "组合成三条",
+          description:
+            "并列或递进；每条都必须是总论点的必要条件；不重复、不交叉、不平均分配篇幅。",
+        },
+        {
+          title: "回读题干",
+          description:
+            "三条合起来能不能覆盖题干所有关键词；缺一个就补，不靠文采遮过去。",
+        },
+      ],
+    },
+    {
+      id: "slm-14-examples",
+      type: "table",
+      title: "3 个江苏 A 例子：从题干到分论点",
+      columns: ["真题", "主题类型", "题干线索", "3 个分论点"],
+      rows: [
+        [
+          "2022 新职业",
+          "单主题 · 策论文",
+          "政府服务管理；材料给职业名录、职称、社保",
+          "引导职业观念 / 探索职称制度 / 加强社会保障",
+        ],
+        [
+          "2026 品牌与标准",
+          "双主题 ABC",
+          "品牌、标准 → 中国式现代化 / 高质量发展",
+          "品牌建设 / 标准引领 / 政策联动",
+        ],
+        [
+          "2021 重实干",
+          "单主题",
+          "牡丹 / 麦花比喻；青年干部",
+          "为民服务 / 学习提升 / 扎根基层",
+        ],
+      ],
+      caption:
+        "三个例子只示范「怎么找」，不规定必须写这三条；考场以材料和题干为准。完整提纲训练在 /shenlun/essay。",
     },
     {
       id: "slm-14-angle",
@@ -2966,6 +3181,34 @@ const SLM14: RawPage = {
         "包装只统一句式，不改变论点本身；同一篇里不要一会儿两个字、一会儿四个字。",
     },
     {
+      id: "slm-14-polish",
+      type: "table",
+      title: "三种分论点句式：先定文体，再选句式",
+      columns: ["文体", "句式", "例", "注意"],
+      rows: [
+        [
+          "策论文",
+          "总论点 + 对策",
+          "推动农业高质量发展，需在质量兴农上下功夫",
+          "三条分论点必须都是对策",
+        ],
+        [
+          "政论文",
+          "总论点 + 影响",
+          "做好民生小事，有利于增进人民幸福",
+          "三条分论点必须都是影响",
+        ],
+        [
+          "议论文",
+          "总论点 + 对策 + 影响",
+          "推进基层治理现代化，需坚持人民中心，提升治理温度",
+          "题干不限文体时优先",
+        ],
+      ],
+      caption:
+        "常备包装只选一套：二字（着眼 / 考量）、三字（下功夫 / 动真格）、四字（放在心上 / 抓在手上）。同一篇混用两套，句式就散了。",
+    },
+    {
       id: "slm-14-argue",
       type: "flow",
       title: "论证 5 步走",
@@ -2990,6 +3233,36 @@ const SLM14: RawPage = {
         {
           title: "回扣分论点",
           description: "增加句子、改写句子或调换顺序，做到首尾呼应。",
+        },
+      ],
+    },
+    {
+      id: "slm-14-evidence",
+      type: "flow",
+      title: "事例论证四要素：问题 → 主体 → 对策 → 影响",
+      steps: [
+        {
+          title: "问题",
+          description:
+            "这个例子针对什么痛点或背景；没有问题的例子，先补一句，不然读者不知道它为什么出现。",
+        },
+        {
+          title: "主体",
+          description: "谁做的：政府、企业、个人还是组织；一个例子只留一个主体。",
+        },
+        {
+          title: "对策",
+          description: "具体做了什么，动词开头；材料里的专有名词和数字尽量保留。",
+        },
+        {
+          title: "影响",
+          description:
+            "产生了什么效果；从微观个人升到中观组织，再升到宏观国家 / 社会。",
+        },
+        {
+          title: "解释回扣",
+          description:
+            "用「这说明 / 其共性 / 可见」把例子接回分论点；没有这一句，就是只举未证。",
         },
       ],
     },
@@ -3050,6 +3323,23 @@ const SLM14: RawPage = {
         ),
         plain(
           "检验：把材料盖上，这段还能不能看出是在答这道题？看不出来就是没扣材料。",
+        ),
+      ],
+    },
+    {
+      id: "slm-14-objective",
+      type: "tip",
+      variant: "tip",
+      title: "客观题也能当论据：改写三步",
+      content: [
+        plain(
+          "从前面小题的答案里找「主体 + 对策 + 影响」三要素；概括题、公文题里已经写好的要点，可以直接搬。",
+        ),
+        plain(
+          "把要点句改成叙述句，保留材料里的专有名词和数字；不要换成外部案例。",
+        ),
+        plain(
+          "后面补一句「这启示我们……」，接回本节分论点；只搬例子、不接论点，仍然是只举未证。",
         ),
       ],
     },
@@ -3120,7 +3410,7 @@ const SLM14: RawPage = {
     {
       id: "slm-14-q1",
       type: "example-reveal",
-      title: "自测 11 · 分论点来源优先级",
+      title: "自测 12 · 分论点来源优先级",
       source: "本教程自测",
       isRealQuestion: false,
       wrongNotebookEligible: false,
@@ -3138,6 +3428,27 @@ const SLM14: RawPage = {
         ),
       ],
     },
+    {
+      id: "slm-14-q2",
+      type: "example-reveal",
+      title: "自测 13 · 只举未证",
+      source: "本教程自测",
+      isRealQuestion: false,
+      wrongNotebookEligible: false,
+      stem: "下面哪种情况属于「只举未证」？",
+      options: [
+        { key: "A", text: "例子后写「其共性是把资源转化为体验」，再回扣分论点" },
+        { key: "B", text: "例子讲完直接进入下一段" },
+        { key: "C", text: "例子前先写问题，再写主体和对策" },
+        { key: "D", text: "例子后写「这说明」，把效果升到宏观" },
+      ],
+      answer: "B",
+      analysis: [
+        plain(
+          "例子讲完没有解释、没有回扣，读者不知道它证明了什么；至少要有一句「这说明 / 其共性 / 可见」把例子接回分论点。",
+        ),
+      ],
+    },
   ],
 };
 
@@ -3145,18 +3456,19 @@ const SLM15: RawPage = {
   id: "slm-15",
   nodeId: "slm-node-15",
   title: "结尾、范文拆解与进阶档",
-  subtitle: "结尾 3 步 · 范文逐段对应 · 补充段可选",
+  subtitle: "结尾 3 步 + 3 模板 · 范文逐段对应 · 7 天提纲计划",
   accessLevel: "free",
   accessible: true,
   sectionNav: {
     title: "本页",
     items: [
       { id: "slm-15-nav-1", label: "结尾 3 步", targetBlockId: "slm-15-end" },
-      { id: "slm-15-nav-2", label: "预制菜范文", targetBlockId: "slm-15-table" },
-      { id: "slm-15-nav-3", label: "进阶档", targetBlockId: "slm-15-advanced" },
-      { id: "slm-15-nav-4", label: "自检清单", targetBlockId: "slm-15-checklist" },
-      { id: "slm-15-nav-5", label: "Q4 维度映射", targetBlockId: "slm-15-q4-intro" },
-      { id: "slm-15-nav-6", label: "映射边界", targetBlockId: "slm-15-q4-callout" },
+      { id: "slm-15-nav-2", label: "结尾 3 模板", targetBlockId: "slm-15-end3" },
+      { id: "slm-15-nav-3", label: "预制菜范文", targetBlockId: "slm-15-table" },
+      { id: "slm-15-nav-4", label: "进阶档", targetBlockId: "slm-15-advanced" },
+      { id: "slm-15-nav-5", label: "自检 8 问", targetBlockId: "slm-15-checklist" },
+      { id: "slm-15-nav-6", label: "7 天计划", targetBlockId: "slm-15-plan7" },
+      { id: "slm-15-nav-7", label: "Q4 维度映射", targetBlockId: "slm-15-q4-intro" },
     ],
   },
   blocks: [
@@ -3180,6 +3492,34 @@ const SLM15: RawPage = {
             "选一个收住。全段与开头首尾呼应，回到标题里的词。",
         },
       ],
+    },
+    {
+      id: "slm-15-end3",
+      type: "table",
+      title: "结尾 3 模板：三选一，不叠用",
+      columns: ["模板", "结构", "适合", "短例"],
+      rows: [
+        [
+          "名言收束",
+          "名言 + 影响 + 展望",
+          "有贴题名言",
+          "「追风赶月莫停留。」让……在……中行稳致远。",
+        ],
+        [
+          "回扣标题",
+          "回扣标题词 + 影响 + 号召",
+          "标题有明确主题词",
+          "让……真正落地，还需……；唯此，才能……。",
+        ],
+        [
+          "问题对策",
+          "问题 + 对策 + 展望",
+          "没有合适名言",
+          "……仍是短板。唯有……，才能……。",
+        ],
+      ],
+      caption:
+        "结尾三选一，不把三种叠在一起；最后一句回到标题里的词，形成首尾呼应。",
     },
     {
       id: "slm-15-fanwen",
@@ -3351,19 +3691,54 @@ const SLM15: RawPage = {
       id: "slm-15-checklist",
       type: "tip",
       variant: "tip",
-      title: "写完先过一遍自检清单",
+      title: "写完先过一遍：袁东 8 问",
       content: [
-        plain("标题与总论点是不是同一句意思？"),
+        plain("标题、总论点、开头末句是不是同一句意思？"),
+        plain("题干关键词是否都进了标题或总论点？"),
+        plain("主题类型判对了吗（单/双/多，AB/ABC）？"),
+        plain("三个分论点是否都是总论点的必要条件？"),
         plain("三个分论点句式是否统一、包装是否同一套？"),
-        plain("每段结尾有没有回扣本段分论点？"),
-        plain("影响有没有从微观走到中观、宏观？"),
-        plain("全文有没有扣材料，而不只是公知案例？"),
+        plain("每段是否有解释 / 例子 / 回扣，而不是只举未证？"),
+        plain("结尾是否回扣标题，完成「名言 → 影响 → 展望」？"),
+        plain("字数、段落、卷面是否接近要求？"),
+      ],
+    },
+    {
+      id: "slm-15-plan7",
+      type: "flow",
+      title: "7 天提纲训练：只练审题和结构",
+      steps: [
+        {
+          title: "第 1–2 天",
+          description:
+            "2021、2022：只列提纲，15 分钟/题；先写标题、总论点、3 个分论点，不写开头结尾。",
+        },
+        {
+          title: "第 3–4 天",
+          description:
+            "2023、2024：列完对照参考，标出「关键词漏了 / 分论点重复 / 句式不统一」。",
+        },
+        {
+          title: "第 5–6 天",
+          description:
+            "2025、2026：先判主题类型，再列提纲；判不出的回 slm-12 重看 AB/ABC。",
+        },
+        {
+          title: "第 7 天",
+          description:
+            "回看 6 份提纲，归纳 3 个高频问题；选最弱的一篇写成文，再按 5 维自评。",
+        },
+        {
+          title: "之后每周",
+          description:
+            "1 篇完整成文 + 5 维自评；不再每天写全文，把时间留给提纲和复盘。",
+        },
       ],
     },
     {
       id: "slm-15-q1",
       type: "example-reveal",
-      title: "自测 12 · 补充段是否必需",
+      title: "自测 14 · 补充段是否必需",
       source: "本教程自测",
       isRealQuestion: false,
       wrongNotebookEligible: false,
@@ -3378,6 +3753,27 @@ const SLM15: RawPage = {
       analysis: [
         plain(
           "补充段属锦上添花：双主题或含辩证关系时效果最好，但没有它不扣分。判断仍看结构与论证本身。",
+        ),
+      ],
+    },
+    {
+      id: "slm-15-q2",
+      type: "example-reveal",
+      title: "自测 15 · 7 天提纲训练",
+      source: "本教程自测",
+      isRealQuestion: false,
+      wrongNotebookEligible: false,
+      stem: "7 天提纲训练，每天最应该先写哪三项？",
+      options: [
+        { key: "A", text: "标题、总论点、3 个分论点" },
+        { key: "B", text: "开头、结尾、名言" },
+        { key: "C", text: "三个例子、数据、对策" },
+        { key: "D", text: "全文 1000 字" },
+      ],
+      answer: "A",
+      analysis: [
+        plain(
+          "提纲训练只练审题和结构：先定标题、总论点、3 个分论点；例子和成文放到后续。",
         ),
       ],
     },

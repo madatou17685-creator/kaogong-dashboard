@@ -15,6 +15,7 @@ M24 把 Hub 从"目录"收成"总览"，并让整卷成为一次真实会话：
 - 复习入口：方法论目录加待复习 / 笔记 / 收藏，指向 `/tutorials/review?tutorial=shenlun-fangfa`；ReviewCenter 支持 `tutorial` / `tab` query，不传时保持旧的"全部教程"。
 - 2026 参考标签只在 UI 映射，manifest 派生 `answerOrigin`；不改 references 源数据与 28 题 hash。
 - 实测：Hub 1440 1530px / 390 2341px；1024 方法论正文 720px；最终 verify 310/324（同 14 条既有漂移）。
+- M26 在四题型卡下新增一条紧凑「大作文专项」入口：`/shenlun/essay`（6 道江苏 A 提纲 + 3 道跨省例题）与 `/shenlun/sentences`（72 条句库）；不把 6 道题再次铺进 Hub。
 - 详细决策见 `docs/adr/0004-shenlun-paper-session.md`。
 
 ## 0. M22.4 迁移（2026-11-05）
