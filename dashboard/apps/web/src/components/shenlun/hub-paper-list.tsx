@@ -71,7 +71,7 @@ export function ShenlunPaperList({
             >
               <div className="min-w-0">
                 <p className="text-sm font-medium text-ink">
-                  <span className="tabular-nums text-muted">{paper.year}</span>
+                  <span className="num text-muted">{paper.year}</span>
                   <span className="mx-2 text-subtle">·</span>
                   {titleWithoutYear(paper.year, paper.title)}
                 </p>
@@ -96,13 +96,13 @@ export function ShenlunPaperList({
                     />
                   ))}
                 </span>
-                <span className="tabular-nums text-muted">
+                <span className="num text-muted">
                   本卷覆盖 {answered}/{total}
                 </span>
-                <span className="text-[11px] text-subtle">{sessionLabel}</span>
+                <span className="text-xs text-subtle">{sessionLabel}</span>
                 <span
                   className={cn(
-                    "rounded-[4px] border px-1.5 py-0.5",
+                    "rounded-md border px-1.5 py-0.5",
                     paper.complete
                       ? "border-accent/30 text-accent"
                       : "border-line text-subtle",

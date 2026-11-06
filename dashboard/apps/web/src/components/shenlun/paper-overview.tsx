@@ -5,9 +5,11 @@ import { useRouter } from "next/navigation";
 import { useEffect, useMemo, useState } from "react";
 import { ArrowRight, Play, RotateCcw } from "lucide-react";
 import type { ShenlunBankManifest } from "@kg/tutorial";
-import { KpiCard } from "@/components/kpi-card";
 import { Panel } from "@/components/panel";
 import { EmptyState } from "@/components/states";
+import { Badge } from "@/components/ui/badge";
+import { PageHeader } from "@/components/ui/page-header";
+import { Stat, StatRibbon } from "@/components/ui/stat";
 import { ShenlunQuestionList } from "@/components/shenlun/hub-question-list";
 import { useShenlunPaperSessions } from "@/components/shenlun/use-shenlun-paper-session";
 import { useShenlunTargetPaper } from "@/components/shenlun/use-shenlun-target-paper";
@@ -164,79 +166,74 @@ export function ShenlunPaperOverview({
   };
 
   return (
-    <div className="space-y-5">
-      <header className="space-y-2">
+    <div className="space-y-6">
+      <div>
         <Link
           href="/shenlun/papers"
           prefetch={false}
-          className="text-[11px] text-muted hover:text-ink"
+          className="text-2xs text-muted transition-colors hover:text-ink"
         >
           ← 整卷列表
         </Link>
-        <div className="flex flex-wrap items-baseline gap-2">
-          <h1 className="text-xl font-semibold tracking-tight text-ink">
-            {paper.title}
-          </h1>
-          <span
-            className={cn(
-              "rounded-[4px] border px-1.5 py-0.5 text-[10px]",
-              paper.complete
-                ? "border-accent/30 text-accent"
-                : "border-line text-subtle",
-            )}
-          >
-            {paper.complete ? "完整卷" : "部分卷"}
-          </span>
-        </div>
-        {paper.complete ? (
-          <div className="flex flex-wrap items-center gap-2">
-            <button
-              type="button"
-              data-shenlun-set-target
-              disabled={!targetReady || isTarget}
-              onClick={() => setTarget(paper.paperId)}
-              className={cn(
-                "inline-flex min-h-10 items-center rounded-[6px] border px-3 text-[12px]",
-                isTarget
-                  ? "border-accent/40 bg-accent/10 text-accent"
-                  : "border-line bg-surface text-muted hover:text-ink",
-                !targetReady ? "opacity-60" : "",
-              )}
-            >
-              {isTarget
-                ? targetPaperId
-                  ? "已设为目标卷"
-                  : "默认目标卷"
-                : "设为目标卷"}
-            </button>
-            {targetError ? (
-              <span className="text-[10px] text-negative">{targetError}</span>
-            ) : null}
-          </div>
+        <PageHeader
+          className="mt-3"
+          eyebrow="学习 / 申论 / 整卷"
+          title={
+            <span className="flex flex-wrap items-baseline gap-3">
+              {paper.title}
+              <Badge tone={paper.complete ? "accent" : "neutral"}>
+                {paper.complete ? "完整卷" : "部分卷"}
+              </Badge>
+            </span>
+          }
+          description={`收录 ${total} 题${
+            paper.complete
+              ? " · 4 题齐全"
+              : ` · 缺 ${paper.missingQuestionIds
+                  .map((id) => MISSING_LABELS[id] ?? id)
+                  .join("、")}`
+          } · 材料 ${paper.materialCount} 份`}
+          actions={
+            paper.complete ? (
+              <button
+                type="button"
+                data-shenlun-set-target
+                disabled={!targetReady || isTarget}
+                onClick={() => setTarget(paper.paperId)}
+                className={cn(
+                  "inline-flex h-9 items-center rounded-lg border px-3 text-xs transition-colors",
+                  isTarget
+                    ? "border-accent/40 bg-accent/10 text-accent"
+                    : "border-line bg-surface text-muted hover:border-line-strong hover:text-ink",
+                  !targetReady ? "opacity-60" : "",
+                )}
+              >
+                {isTarget
+                  ? targetPaperId
+                    ? "已设为目标卷"
+                    : "默认目标卷"
+                  : "设为目标卷"}
+              </button>
+            ) : undefined
+          }
+        />
+        {targetError ? (
+          <p className="mt-2 text-2xs text-negative">{targetError}</p>
         ) : null}
-        <p className="text-xs text-muted">
-          收录 {total} 题
-          {paper.complete
-            ? " · 4 题齐全"
-            : ` · 缺 ${paper.missingQuestionIds
-                .map((id) => MISSING_LABELS[id] ?? id)
-                .join("、")}`}
-          {" · "}材料 {paper.materialCount} 份
-        </p>
-      </header>
+      </div>
 
-      <div className="grid gap-3 sm:grid-cols-3">
-        <KpiCard
-          title="本卷题目覆盖"
+      <StatRibbon label="本卷指标" columns={3}>
+        <Stat
+          label="本卷题目覆盖"
           value={`${answered}`}
           unit={`/ ${total} 题`}
-          caption="当前版本有 attempt；整卷题也计入题型覆盖"
+          note="当前版本有 attempt；整卷题也计入题型覆盖"
         />
-        <KpiCard
-          title="本次会话覆盖"
+        <Stat
+          label="本次会话覆盖"
           value={activeSession ? `${coverage.covered}` : "—"}
           unit={activeSession ? `/ ${coverage.total} 题` : ""}
-          caption={
+          note={
             activeSession
               ? "只算会话开始后提交的当前版本"
               : completedSession
@@ -244,8 +241,8 @@ export function ShenlunPaperOverview({
                 : "尚未开始整卷会话"
           }
         />
-        <KpiCard
-          title="待改进"
+        <Stat
+          label="待改进"
           value={`${questions.reduce(
             (sum, question) =>
               sum +
@@ -254,9 +251,9 @@ export function ShenlunPaperOverview({
             0,
           )}`}
           unit="条"
-          caption="本题卷最新一稿的 partial + missed"
+          note="本题卷最新一稿的 partial + missed"
         />
-      </div>
+      </StatRibbon>
 
       <section
         data-shenlun-paper-session
@@ -264,18 +261,18 @@ export function ShenlunPaperOverview({
       >
         {!paper.complete ? (
           <div data-shenlun-paper-partial className="space-y-2">
-            <p className="text-[11px] text-accent">部分卷，按题练习</p>
+            <p className="text-2xs text-accent">部分卷，按题练习</p>
             <p className="text-sm text-ink">
               这套卷缺题，不开放整卷会话，也不计入「整卷完成 x/5」。
             </p>
-            <p className="text-[11px] text-muted">
+            <p className="text-2xs text-muted">
               按题目顺序逐题练习；旧 attempt 与复盘记录仍然保留。
             </p>
             {firstQuestionId ? (
               <Link
                 href={`/shenlun/q/${paper.paperId}/${firstQuestionId}`}
                 prefetch={false}
-                className="inline-flex min-h-9 items-center gap-1 rounded-[6px] border border-line bg-surface px-3 text-[11px] text-muted hover:text-ink"
+                className="inline-flex min-h-9 items-center gap-1 rounded-lg border border-line bg-surface px-3 text-2xs text-muted hover:text-ink"
               >
                 从第一题开始
                 <ArrowRight className="size-3" aria-hidden />
@@ -283,17 +280,17 @@ export function ShenlunPaperOverview({
             ) : null}
           </div>
         ) : !sessionReady ? (
-          <p className="text-[11px] text-subtle">正在读取整卷会话…</p>
+          <p className="text-2xs text-subtle">正在读取整卷会话…</p>
         ) : activeSession ? (
           <div data-shenlun-paper-active className="space-y-2">
             <div className="flex flex-wrap items-center justify-between gap-2">
               <div>
-                <p className="text-[11px] text-accent">整卷会话进行中</p>
+                <p className="text-2xs text-accent">整卷会话进行中</p>
                 <p className="mt-0.5 text-sm font-medium text-ink">
                   已用时{" "}
                   <span
                     data-shenlun-paper-elapsed
-                    className="tabular-nums"
+                    className="num"
                   >
                     {formatShenlunPaperElapsed(
                       activeSession.startedAt,
@@ -304,12 +301,12 @@ export function ShenlunPaperOverview({
               </div>
               <p
                 data-shenlun-paper-coverage
-                className="text-[11px] tabular-nums text-muted"
+                className="text-2xs num text-muted"
               >
                 本次会话覆盖 {coverage.covered}/{coverage.total}
               </p>
             </div>
-            <p className="text-[11px] text-muted">
+            <p className="text-2xs text-muted">
               只算本次会话开始后提交、且 questionHash / rubricVersion 与当前一致的作答；旧稿不计入。
             </p>
             <div className="flex flex-wrap items-center gap-2">
@@ -318,7 +315,7 @@ export function ShenlunPaperOverview({
                   type="button"
                   data-shenlun-paper-complete
                   onClick={handleComplete}
-                  className="inline-flex min-h-10 items-center gap-1.5 rounded-[6px] bg-accent px-4 text-sm font-medium text-canvas hover:opacity-90"
+                  className="inline-flex min-h-10 items-center gap-1.5 rounded-lg bg-accent px-4 text-sm font-medium text-canvas hover:opacity-90"
                 >
                   完成整卷
                   <ArrowRight className="size-4" aria-hidden />
@@ -328,7 +325,7 @@ export function ShenlunPaperOverview({
                   type="button"
                   data-shenlun-paper-continue
                   onClick={() => openQuestion(nextQuestionId)}
-                  className="inline-flex min-h-10 items-center gap-1.5 rounded-[6px] bg-accent px-4 text-sm font-medium text-canvas hover:opacity-90"
+                  className="inline-flex min-h-10 items-center gap-1.5 rounded-lg bg-accent px-4 text-sm font-medium text-canvas hover:opacity-90"
                 >
                   继续第 {nextQuestion ? ordinalLabel(nextQuestion.ordinal) : ""} 题
                   <ArrowRight className="size-4" aria-hidden />
@@ -338,37 +335,37 @@ export function ShenlunPaperOverview({
                 type="button"
                 data-shenlun-paper-restart
                 onClick={() => setRestartConfirm(true)}
-                className="inline-flex min-h-9 items-center gap-1 rounded-[6px] border border-line bg-surface px-3 text-[11px] text-muted hover:text-ink"
+                className="inline-flex min-h-9 items-center gap-1 rounded-lg border border-line bg-surface px-3 text-2xs text-muted hover:text-ink"
               >
                 <RotateCcw className="size-3" aria-hidden />
                 重新开始
               </button>
             </div>
             {!canComplete ? (
-              <p className="text-[10px] text-subtle">
+              <p className="text-2xs text-subtle">
                 完成 {coverage.total} 题本次会话后可点「完成整卷」。
               </p>
             ) : null}
             {restartConfirm ? (
               <div
                 data-shenlun-paper-restart-confirm
-                className="rounded-[6px] border border-warning/40 bg-warning/10 px-3 py-2"
+                className="rounded-lg border border-warning/40 bg-warning/10 px-3 py-2"
               >
-                <p className="text-[11px] text-warning">
+                <p className="text-2xs text-warning">
                   已有进行中的会话。重新开始会把计时清零，并从第 1 题开始；已完成记录不受影响。
                 </p>
                 <div className="mt-2 flex flex-wrap gap-2">
                   <button
                     type="button"
                     onClick={handleStart}
-                    className="inline-flex min-h-8 items-center rounded-[4px] bg-warning px-3 text-[11px] font-medium text-canvas"
+                    className="inline-flex min-h-8 items-center rounded-md bg-warning px-3 text-2xs font-medium text-canvas"
                   >
                     确认重新开始
                   </button>
                   <button
                     type="button"
                     onClick={() => setRestartConfirm(false)}
-                    className="inline-flex min-h-8 items-center rounded-[4px] border border-line bg-surface px-3 text-[11px] text-muted hover:text-ink"
+                    className="inline-flex min-h-8 items-center rounded-md border border-line bg-surface px-3 text-2xs text-muted hover:text-ink"
                   >
                     取消
                   </button>
@@ -378,18 +375,18 @@ export function ShenlunPaperOverview({
           </div>
         ) : completedSession ? (
           <div data-shenlun-paper-completed className="space-y-2">
-            <p className="text-[11px] text-positive">整卷完成</p>
+            <p className="text-2xs text-positive">整卷完成</p>
             <p className="text-sm font-medium text-ink">
               已完成 · {formatCompletedAt(completedSession.completedAt)}
             </p>
-            <p className="text-[11px] text-muted">
+            <p className="text-2xs text-muted">
               完成记录只保存在本机；不计分、不自动评分。
             </p>
             <div className="flex flex-wrap items-center gap-2">
               <a
                 href="#shenlun-paper-review"
                 data-shenlun-paper-review-link
-                className="inline-flex min-h-9 items-center gap-1 rounded-[6px] border border-accent/40 bg-surface px-3 text-[11px] font-medium text-accent hover:bg-accent/10"
+                className="inline-flex min-h-9 items-center gap-1 rounded-lg border border-accent/40 bg-surface px-3 text-2xs font-medium text-accent hover:bg-accent/10"
               >
                 查看题目顺序与进度
                 <ArrowRight className="size-3" aria-hidden />
@@ -398,7 +395,7 @@ export function ShenlunPaperOverview({
                 type="button"
                 data-shenlun-paper-restart
                 onClick={handleStart}
-                className="inline-flex min-h-9 items-center gap-1 rounded-[6px] border border-line bg-surface px-3 text-[11px] text-muted hover:text-ink"
+                className="inline-flex min-h-9 items-center gap-1 rounded-lg border border-line bg-surface px-3 text-2xs text-muted hover:text-ink"
               >
                 <RotateCcw className="size-3" aria-hidden />
                 再开一次整卷
@@ -407,11 +404,11 @@ export function ShenlunPaperOverview({
           </div>
         ) : (
           <div className="space-y-2">
-            <p className="text-[11px] text-accent">整卷会话</p>
+            <p className="text-2xs text-accent">整卷会话</p>
             <p className="text-sm font-medium text-ink">
               从第 1 题开始，按 Q1 → Q4 连续练习。
             </p>
-            <p className="text-[11px] text-muted">
+            <p className="text-2xs text-muted">
               开始后计时；刷新或离开后可继续。只有本次会话 4 题都提交过当前版本，才能点「完成整卷」。
             </p>
             <div className="flex flex-wrap items-center gap-2">
@@ -419,7 +416,7 @@ export function ShenlunPaperOverview({
                 type="button"
                 data-shenlun-paper-start
                 onClick={handleStart}
-                className="inline-flex min-h-10 items-center gap-1.5 rounded-[6px] bg-accent px-4 text-sm font-medium text-canvas hover:opacity-90"
+                className="inline-flex min-h-10 items-center gap-1.5 rounded-lg bg-accent px-4 text-sm font-medium text-canvas hover:opacity-90"
               >
                 <Play className="size-4" aria-hidden />
                 开始整卷
@@ -428,7 +425,7 @@ export function ShenlunPaperOverview({
                 <Link
                   href={`/shenlun/q/${paper.paperId}/${nextQuestionId}`}
                   prefetch={false}
-                  className="text-[11px] text-muted underline decoration-line underline-offset-4 hover:text-ink"
+                  className="text-2xs text-muted underline decoration-line underline-offset-4 hover:text-ink"
                 >
                   先只做第 {nextQuestion ? ordinalLabel(nextQuestion.ordinal) : ""} 题
                 </Link>
@@ -437,7 +434,7 @@ export function ShenlunPaperOverview({
           </div>
         )}
         {sessionError ? (
-          <p className="mt-2 text-[10px] text-negative">{sessionError}</p>
+          <p className="mt-2 text-2xs text-negative">{sessionError}</p>
         ) : null}
       </section>
 

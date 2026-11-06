@@ -71,25 +71,25 @@ export function EssayDrillCard({
       <div className="flex flex-wrap items-start justify-between gap-3 p-4">
         <div className="min-w-0">
           <div className="flex flex-wrap items-center gap-2">
-            <span className="text-[11px] tabular-nums text-subtle">
+            <span className="text-xs num text-subtle">
               {question.year}
             </span>
-            <span className="rounded-[3px] border border-line px-1.5 py-0.5 text-[10px] text-muted">
+            <span className="rounded-[3px] border border-line px-1.5 py-0.5 text-2xs text-muted">
               {drill.themeType}
             </span>
             {filled ? (
-              <span className="inline-flex items-center gap-1 rounded-[3px] border border-accent/30 bg-accent/10 px-1.5 py-0.5 text-[10px] text-accent">
+              <span className="inline-flex items-center gap-1 rounded-[3px] border border-accent/30 bg-accent/10 px-1.5 py-0.5 text-2xs text-accent">
                 <Check className="size-2.5" aria-hidden />
                 已填提纲
               </span>
             ) : null}
             {written ? (
-              <span className="rounded-[3px] border border-positive/30 bg-positive/10 px-1.5 py-0.5 text-[10px] text-positive">
+              <span className="rounded-[3px] border border-positive/30 bg-positive/10 px-1.5 py-0.5 text-2xs text-positive">
                 已成文
               </span>
             ) : null}
             {reviewed ? (
-              <span className="rounded-[3px] border border-line px-1.5 py-0.5 text-[10px] text-muted">
+              <span className="rounded-[3px] border border-line px-1.5 py-0.5 text-2xs text-muted">
                 已复盘
               </span>
             ) : null}
@@ -100,7 +100,7 @@ export function EssayDrillCard({
           <p className="mt-1 line-clamp-2 text-[12px] leading-5 text-muted">
             {question.prompt}
           </p>
-          <p className="mt-1 text-[10px] text-subtle">
+          <p className="mt-1 text-2xs text-subtle">
             {question.maxScore} 分 · {question.wordLimitLabel} · 采分点{" "}
             {question.pointLabels.length} 条
           </p>
@@ -111,7 +111,7 @@ export function EssayDrillCard({
           aria-expanded={open}
           aria-controls={panelId}
           data-shenlun-essay-toggle={question.year}
-          className="inline-flex min-h-9 shrink-0 items-center gap-1 rounded-[6px] border border-accent/40 bg-accent/10 px-3 text-[11px] font-medium text-accent hover:bg-accent/15"
+          className="inline-flex min-h-9 shrink-0 items-center gap-1 rounded-lg border border-accent/40 bg-accent/10 px-3 text-xs font-medium text-accent hover:bg-accent/15"
         >
           <PenLine className="size-3" aria-hidden />
           {open ? "收起提纲" : filled ? "改提纲" : "练提纲"}
@@ -129,18 +129,18 @@ export function EssayDrillCard({
           data-shenlun-essay-panel={question.year}
           className="border-t border-line px-4 pb-4 pt-3"
         >
-          <p className="text-[11px] leading-5 text-subtle">
+          <p className="text-xs leading-5 text-subtle">
             先自己写，再对照参考；只保存在本机，不计入作答字数，也不进入题库统计。
           </p>
 
           <div className="mt-3 grid gap-3">
-            <label className="grid gap-1 text-[11px] text-muted">
+            <label className="grid gap-1 text-xs text-muted">
               主题类型
               <select
                 value={themeType}
                 onChange={(event) => patch({ themeType: event.target.value })}
                 data-shenlun-essay-field="theme"
-                className="min-h-10 rounded-[5px] border border-line bg-surface-2 px-2 text-[13px] text-ink outline-none focus:border-accent/60"
+                className="min-h-10 rounded-md border border-line bg-surface-2 px-2 text-[13px] text-ink outline-none focus:border-accent/60"
               >
                 <option value="">未判 / 先不选</option>
                 {SHENLUN_ESSAY_THEME_TYPES.map((type) => (
@@ -151,18 +151,18 @@ export function EssayDrillCard({
               </select>
             </label>
 
-            <label className="grid gap-1 text-[11px] text-muted">
+            <label className="grid gap-1 text-xs text-muted">
               标题
               <input
                 value={title}
                 onChange={(event) => patch({ title: event.target.value })}
                 data-shenlun-essay-field="title"
                 placeholder="用题干关键词，写成「对策 + 影响」"
-                className="min-h-10 rounded-[5px] border border-line bg-surface-2 px-2 text-[13px] text-ink outline-none focus:border-accent/60"
+                className="min-h-10 rounded-md border border-line bg-surface-2 px-2 text-[13px] text-ink outline-none focus:border-accent/60"
               />
             </label>
 
-            <label className="grid gap-1 text-[11px] text-muted">
+            <label className="grid gap-1 text-xs text-muted">
               总论点
               <textarea
                 value={thesis}
@@ -170,14 +170,14 @@ export function EssayDrillCard({
                 data-shenlun-essay-field="thesis"
                 rows={2}
                 placeholder="一句话：谁通过什么，达到什么；与标题同义"
-                className="resize-y rounded-[5px] border border-line bg-surface-2 px-2 py-1.5 text-[13px] leading-6 text-ink outline-none focus:border-accent/60"
+                className="resize-y rounded-md border border-line bg-surface-2 px-2 py-1.5 text-[13px] leading-6 text-ink outline-none focus:border-accent/60"
               />
             </label>
 
             {points.map((point, index) => (
               <label
                 key={index}
-                className="grid gap-1 text-[11px] text-muted"
+                className="grid gap-1 text-xs text-muted"
               >
                 分论点 {index + 1}
                 <input
@@ -193,7 +193,7 @@ export function EssayDrillCard({
                       ? "第一条：从题干或材料来的对策 / 影响"
                       : "与上一条同一句式，不重复"
                   }
-                  className="min-h-10 rounded-[5px] border border-line bg-surface-2 px-2 text-[13px] text-ink outline-none focus:border-accent/60"
+                  className="min-h-10 rounded-md border border-line bg-surface-2 px-2 text-[13px] text-ink outline-none focus:border-accent/60"
                 />
               </label>
             ))}
@@ -204,7 +204,7 @@ export function EssayDrillCard({
               type="button"
               onClick={() => setShowReference((value) => !value)}
               data-shenlun-essay-reference-toggle={question.year}
-              className="inline-flex min-h-9 items-center gap-1 rounded-[5px] border border-line bg-surface-2 px-2.5 text-[11px] text-muted hover:text-ink"
+              className="inline-flex min-h-9 items-center gap-1 rounded-md border border-line bg-surface-2 px-2.5 text-xs text-muted hover:text-ink"
             >
               {showReference ? "收起参考" : "对照参考"}
             </button>
@@ -218,14 +218,14 @@ export function EssayDrillCard({
                     setShowReference(false);
                   }}
                   data-shenlun-essay-clear-confirm={question.year}
-                  className="inline-flex min-h-9 items-center rounded-[5px] border border-negative/40 bg-negative/10 px-2.5 text-[11px] text-negative"
+                  className="inline-flex min-h-9 items-center rounded-md border border-negative/40 bg-negative/10 px-2.5 text-xs text-negative"
                 >
                   确认清空
                 </button>
                 <button
                   type="button"
                   onClick={() => setConfirmClear(false)}
-                  className="inline-flex min-h-9 items-center rounded-[5px] border border-line px-2.5 text-[11px] text-muted"
+                  className="inline-flex min-h-9 items-center rounded-md border border-line px-2.5 text-xs text-muted"
                 >
                   取消
                 </button>
@@ -235,7 +235,7 @@ export function EssayDrillCard({
                 type="button"
                 onClick={() => setConfirmClear(true)}
                 data-shenlun-essay-clear={question.year}
-                className="inline-flex min-h-9 items-center gap-1 rounded-[5px] border border-line px-2.5 text-[11px] text-muted hover:text-ink"
+                className="inline-flex min-h-9 items-center gap-1 rounded-md border border-line px-2.5 text-xs text-muted hover:text-ink"
               >
                 <RotateCcw className="size-3" aria-hidden />
                 清空
@@ -247,7 +247,7 @@ export function EssayDrillCard({
               )}`}
               prefetch={false}
               data-shenlun-essay-template={question.year}
-              className="ml-auto inline-flex min-h-9 items-center gap-1 rounded-[5px] border border-line px-2.5 text-[11px] text-muted hover:text-ink"
+              className="ml-auto inline-flex min-h-9 items-center gap-1 rounded-md border border-line px-2.5 text-xs text-muted hover:text-ink"
             >
               <Wand2 className="size-3" aria-hidden />
               用模板
@@ -256,7 +256,7 @@ export function EssayDrillCard({
               href={`/shenlun/q/${question.paperId}/${question.questionId}`}
               prefetch={false}
               data-shenlun-essay-write={question.year}
-              className="inline-flex min-h-9 items-center gap-1 rounded-[5px] border border-accent/40 bg-accent/10 px-2.5 text-[11px] font-medium text-accent hover:bg-accent/15"
+              className="inline-flex min-h-9 items-center gap-1 rounded-md border border-accent/40 bg-accent/10 px-2.5 text-xs font-medium text-accent hover:bg-accent/15"
             >
               去写全文
               <ArrowRight className="size-3" aria-hidden />
@@ -266,9 +266,9 @@ export function EssayDrillCard({
           {showReference ? (
             <div
               data-shenlun-essay-reference={question.year}
-              className="mt-3 rounded-[6px] border border-accent/25 bg-accent/5 p-3"
+              className="mt-3 rounded-lg border border-accent/25 bg-accent/5 p-3"
             >
-              <p className="text-[10px] tracking-wide text-accent">
+              <p className="text-2xs tracking-wide text-accent">
                 参考提纲 · 袁东版范文 · 非官方评分标准
               </p>
               <p className="mt-2 text-[13px] font-semibold text-ink">
@@ -283,17 +283,17 @@ export function EssayDrillCard({
                     key={point.text}
                     className="text-[12px] leading-6 text-muted"
                   >
-                    <span className="mr-1 tabular-nums text-subtle">
+                    <span className="mr-1 num text-subtle">
                       {index + 1}.
                     </span>
                     {point.text}
                   </li>
                 ))}
               </ol>
-              <p className="mt-2 border-t border-accent/20 pt-2 text-[11px] leading-5 text-subtle">
+              <p className="mt-2 border-t border-accent/20 pt-2 text-xs leading-5 text-subtle">
                 {drill.note}
               </p>
-              <ul className="mt-2 space-y-1 text-[11px] leading-5 text-muted">
+              <ul className="mt-2 space-y-1 text-xs leading-5 text-muted">
                 {drill.checks.map((check) => (
                   <li key={check} className="flex gap-1.5">
                     <span className="text-accent" aria-hidden>
@@ -306,7 +306,7 @@ export function EssayDrillCard({
             </div>
           ) : null}
 
-          <p className="mt-3 text-[10px] leading-5 text-subtle">
+          <p className="mt-3 text-2xs leading-5 text-subtle">
             参考提纲不唯一：只对照「关键词有没有丢、分论点是否同一层」，不要照抄标题。
           </p>
         </div>

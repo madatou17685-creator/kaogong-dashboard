@@ -83,7 +83,7 @@ export function BlueprintForm({ rows, totalQuestions }: BlueprintFormProps) {
           一级合计{" "}
           <span
             className={cn(
-              "font-medium tabular-nums",
+              "font-medium num",
               topSum === totalQuestions ? "text-positive" : "text-negative",
             )}
           >
@@ -95,7 +95,7 @@ export function BlueprintForm({ rows, totalQuestions }: BlueprintFormProps) {
         <button
           type="submit"
           disabled={pending}
-          className="inline-flex items-center gap-1.5 rounded-[6px] bg-accent px-3 py-1.5 text-xs font-medium text-canvas transition-opacity hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-60"
+          className="inline-flex items-center gap-1.5 rounded-lg bg-accent px-3 py-1.5 text-xs font-medium text-canvas transition-opacity hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-60"
         >
           <Save className="size-3.5" aria-hidden />
           {pending ? "保存中…" : "保存蓝图"}
@@ -105,7 +105,7 @@ export function BlueprintForm({ rows, totalQuestions }: BlueprintFormProps) {
       {state.status === "success" ? (
         <p
           role="status"
-          className="flex items-start gap-2 rounded-[6px] border border-positive/30 bg-positive/5 px-3 py-2 text-xs leading-5 text-positive"
+          className="flex items-start gap-2 rounded-lg border border-positive/30 bg-positive/5 px-3 py-2 text-xs leading-5 text-positive"
         >
           <CheckCircle2 className="mt-0.5 size-3.5 shrink-0" aria-hidden />
           {state.message}
@@ -115,7 +115,7 @@ export function BlueprintForm({ rows, totalQuestions }: BlueprintFormProps) {
       {state.status === "error" ? (
         <div
           role="alert"
-          className="rounded-[6px] border border-negative/30 bg-negative/5 px-3 py-2 text-xs leading-5 text-negative"
+          className="rounded-lg border border-negative/30 bg-negative/5 px-3 py-2 text-xs leading-5 text-negative"
         >
           {state.message ?? "保存失败，未写入"}
         </div>
@@ -179,12 +179,12 @@ export function BlueprintForm({ rows, totalQuestions }: BlueprintFormProps) {
                       aria-label={`${row.module} 题量`}
                       aria-invalid={qError !== null}
                       className={cn(
-                        "w-full rounded-[4px] border bg-surface-2 px-2 py-1 text-right tabular-nums text-ink focus:border-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent",
+                        "w-full rounded-md border bg-surface-2 px-2 py-1 text-right num text-ink focus:border-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent",
                         qError ? "border-negative" : "border-line",
                       )}
                     />
                     {qError ? (
-                      <p className="mt-0.5 text-[10px] leading-4 text-negative">
+                      <p className="mt-0.5 text-2xs leading-4 text-negative">
                         {qError}
                       </p>
                     ) : null}
@@ -204,14 +204,14 @@ export function BlueprintForm({ rows, totalQuestions }: BlueprintFormProps) {
                         aria-label={`${row.module} 目标正确率`}
                         aria-invalid={tError !== null}
                         className={cn(
-                          "w-full rounded-[4px] border bg-surface-2 px-2 py-1 text-right tabular-nums text-ink focus:border-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent",
+                          "w-full rounded-md border bg-surface-2 px-2 py-1 text-right num text-ink focus:border-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent",
                           tError ? "border-negative" : "border-line",
                         )}
                       />
                       <span className="shrink-0 text-xs text-subtle">%</span>
                     </div>
                     {tError ? (
-                      <p className="mt-0.5 text-[10px] leading-4 text-negative">
+                      <p className="mt-0.5 text-2xs leading-4 text-negative">
                         {tError}
                       </p>
                     ) : null}

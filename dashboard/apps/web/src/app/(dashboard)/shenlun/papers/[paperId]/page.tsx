@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { io } from "next/cache";
 import { notFound } from "next/navigation";
 import { ShenlunPaperOverview } from "@/components/shenlun/paper-overview";
+import { PageHeader } from "@/components/ui/page-header";
 import { getShenlunBankManifest } from "@/lib/shenlun-bank";
 
 export const instant = false;
@@ -33,9 +34,12 @@ export default async function ShenlunPaperRoute({
   ]);
   if (result.data === null) {
     return (
-      <div className="space-y-4">
-        <h1 className="text-xl font-semibold tracking-tight text-ink">整卷</h1>
-        <p className="text-sm text-muted">{result.error}</p>
+      <div className="space-y-6">
+        <PageHeader
+          eyebrow="学习 / 申论 / 整卷"
+          title="整卷"
+          description={result.error ?? "题库未就绪。"}
+        />
       </div>
     );
   }

@@ -28,7 +28,7 @@ export function BlockNote({ blockId }: { blockId: string }) {
         aria-label={saved ? "编辑块笔记" : "添加块笔记"}
         title={saved ? "编辑笔记" : "添加笔记"}
         className={cn(
-          "relative inline-flex size-7 items-center justify-center rounded-[6px] text-subtle hover:bg-surface-2 hover:text-ink",
+          "relative inline-flex size-7 items-center justify-center rounded-lg text-subtle hover:bg-surface-2 hover:text-ink",
           saved ? "text-accent" : "opacity-60 hover:opacity-100",
         )}
       >
@@ -46,7 +46,7 @@ export function BlockNote({ blockId }: { blockId: string }) {
           className="absolute right-0 top-8 w-[min(18rem,calc(100vw-2rem))] rounded-card border border-line bg-canvas p-2 shadow-none"
           onClick={(event) => event.stopPropagation()}
         >
-          <label className="text-[11px] text-subtle" htmlFor={`note-${blockId}`}>
+          <label className="text-xs text-subtle" htmlFor={`note-${blockId}`}>
             块笔记（仅本地）
           </label>
           <textarea
@@ -55,13 +55,13 @@ export function BlockNote({ blockId }: { blockId: string }) {
             onChange={(event) => setDraft(event.target.value)}
             rows={4}
             placeholder="写下这一块的思路、易错点…"
-            className="mt-1 w-full resize-y rounded-[4px] border border-line bg-surface px-2 py-1.5 text-[13px] leading-6 text-ink placeholder:text-subtle"
+            className="mt-1 w-full resize-y rounded-md border border-line bg-surface px-2 py-1.5 text-[13px] leading-6 text-ink placeholder:text-subtle"
           />
           <div className="mt-1.5 flex justify-end gap-2">
             <button
               type="button"
               onClick={() => setOpen(false)}
-              className="rounded-[4px] px-2 py-1 text-[11px] text-muted hover:text-ink"
+              className="rounded-md px-2 py-1 text-xs text-muted hover:text-ink"
             >
               取消
             </button>
@@ -71,7 +71,7 @@ export function BlockNote({ blockId }: { blockId: string }) {
                 setNote(blockId, draft);
                 setOpen(false);
               }}
-              className="rounded-[4px] border border-accent/30 bg-accent/10 px-2 py-1 text-[11px] text-accent"
+              className="rounded-md border border-accent/30 bg-accent/10 px-2 py-1 text-xs text-accent"
             >
               保存
             </button>

@@ -67,14 +67,14 @@ export function PdfPageBlock({
       <figcaption className="sr-only">{title}</figcaption>
 
       <details className="group">
-        <summary className="flex cursor-pointer list-none flex-wrap items-center justify-between gap-2 px-3 py-2.5 text-[11px] text-subtle hover:text-ink">
+        <summary className="flex cursor-pointer list-none flex-wrap items-center justify-between gap-2 px-3 py-2.5 text-xs text-subtle hover:text-ink">
           <span className="min-w-0">
             {title}
-            <span className="ml-2 text-[10px] text-subtle">
+            <span className="ml-2 text-2xs text-subtle">
               默认折叠 · 点击展开
             </span>
           </span>
-          <span className="inline-flex shrink-0 items-center gap-1 rounded-[4px] border border-line px-1.5 py-0.5 text-[10px] text-muted">
+          <span className="inline-flex shrink-0 items-center gap-1 rounded-md border border-line px-1.5 py-0.5 text-2xs text-muted">
             展开
             <ChevronDown
               className="size-3 transition-transform group-open:rotate-180"
@@ -85,13 +85,13 @@ export function PdfPageBlock({
 
         <div className="border-t border-line p-3">
           <div className="mb-2 flex flex-wrap items-center justify-between gap-2">
-            <p className="text-[11px] text-subtle">
+            <p className="text-xs text-subtle">
               原稿 p.{block.pageNumber}（含手写批注）
             </p>
             <button
               type="button"
               onClick={() => setOpen(true)}
-              className="inline-flex shrink-0 items-center gap-1 rounded-[6px] border border-line px-2 py-1 text-[11px] text-muted hover:bg-surface-2 hover:text-ink"
+              className="inline-flex shrink-0 items-center gap-1 rounded-lg border border-line px-2 py-1 text-xs text-muted hover:bg-surface-2 hover:text-ink"
             >
               <Maximize2 className="size-3" aria-hidden />
               全屏查看
@@ -102,7 +102,7 @@ export function PdfPageBlock({
             type="button"
             onClick={() => setOpen(true)}
             aria-label={`打开原稿第 ${block.pageNumber} 页全屏`}
-            className="block w-full overflow-hidden rounded-[6px] border border-line bg-white text-left"
+            className="block w-full overflow-hidden rounded-lg border border-line bg-white text-left"
           >
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
@@ -122,7 +122,7 @@ export function PdfPageBlock({
           </button>
 
           {caption ? (
-            <div className="mt-2 text-[11px] leading-5 text-muted">{caption}</div>
+            <div className="mt-2 text-xs leading-5 text-muted">{caption}</div>
           ) : null}
         </div>
       </details>

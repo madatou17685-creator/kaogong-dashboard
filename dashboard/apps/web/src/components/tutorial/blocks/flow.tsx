@@ -12,7 +12,7 @@ export function FlowBlock({ block }: { block: RawFlowBlock }) {
         {block.steps.map((step, index) => (
           <li key={index} className="flex gap-3">
             <span
-              className="mt-0.5 flex size-7 shrink-0 items-center justify-center rounded-full border border-line bg-surface-2 text-xs font-medium tabular-nums text-accent"
+              className="mt-0.5 flex size-7 shrink-0 items-center justify-center rounded-full border border-line bg-surface-2 text-xs font-medium num text-accent"
               aria-hidden
             >
               {index + 1}

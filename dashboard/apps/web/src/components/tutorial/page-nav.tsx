@@ -37,7 +37,7 @@ export function PageNav({
           prefetch={false}
           className="group rounded-card border border-line bg-surface px-3 py-2.5 transition-colors hover:bg-surface-2"
         >
-          <span className="flex items-center gap-1 text-[11px] text-subtle">
+          <span className="flex items-center gap-1 text-xs text-subtle">
             <ArrowLeft className="size-3" aria-hidden />
             上一页
           </span>
@@ -46,7 +46,7 @@ export function PageNav({
           </span>
         </Link>
       ) : (
-        <span className="rounded-card border border-line bg-surface px-3 py-2.5 text-[11px] text-subtle">
+        <span className="rounded-card border border-line bg-surface px-3 py-2.5 text-xs text-subtle">
           已是第一页
         </span>
       )}
@@ -57,7 +57,7 @@ export function PageNav({
           prefetch={false}
           className="group rounded-card border border-line bg-surface px-3 py-2.5 text-right transition-colors hover:bg-surface-2"
         >
-          <span className="flex items-center justify-end gap-1 text-[11px] text-subtle">
+          <span className="flex items-center justify-end gap-1 text-xs text-subtle">
             下一页
             <ArrowRight className="size-3" aria-hidden />
           </span>
@@ -66,7 +66,7 @@ export function PageNav({
           </span>
         </Link>
       ) : (
-        <span className="rounded-card border border-line bg-surface px-3 py-2.5 text-right text-[11px] text-subtle">
+        <span className="rounded-card border border-line bg-surface px-3 py-2.5 text-right text-xs text-subtle">
           已是最后一页
         </span>
       )}

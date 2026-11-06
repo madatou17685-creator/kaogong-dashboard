@@ -79,13 +79,13 @@ function AreaTooltip({ active, payload, label }: TooltipContentProps) {
 
   return (
     <div className="rounded-card border border-line bg-surface px-3 py-2 text-xs text-ink">
-      <p className="font-medium tabular-nums">{String(label ?? row.date)}</p>
+      <p className="font-medium num">{String(label ?? row.date)}</p>
       <p className="mt-1 text-muted">
-        题量 <span className="tabular-nums text-ink">{formatInt(row.answered)}</span>
+        题量 <span className="num text-ink">{formatInt(row.answered)}</span>
       </p>
       <p className="text-muted">
         正确率{" "}
-        <span className="tabular-nums text-ink">
+        <span className="num text-ink">
           {row.accuracy === null ? "无作答" : formatPercent(row.accuracy, 1)}
         </span>
       </p>

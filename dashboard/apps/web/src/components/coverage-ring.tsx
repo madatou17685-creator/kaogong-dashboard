@@ -61,10 +61,10 @@ export function CoverageRing({
         </svg>
 
         <div className="absolute inset-0 flex flex-col items-center justify-center">
-          <span className="text-xl font-semibold tabular-nums text-ink">
+          <span className="text-xl font-semibold num text-ink">
             {percent === null ? "—" : `${percent.toFixed(1)}%`}
           </span>
-          <span className="mt-0.5 text-[11px] tabular-nums text-subtle">
+          <span className="mt-0.5 text-xs num text-subtle">
             {covered}/{total}
           </span>
         </div>

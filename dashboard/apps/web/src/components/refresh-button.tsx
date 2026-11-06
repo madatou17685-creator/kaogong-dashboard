@@ -129,7 +129,7 @@ export function RefreshButton() {
         aria-label={pending ? "正在同步" : "立即同步"}
         title={pending ? "正在同步…" : "立即增量同步（约 30 秒）"}
         data-sync-button
-        className="inline-flex size-9 items-center justify-center rounded-card border border-line bg-surface text-muted transition-colors hover:bg-surface-2 hover:text-ink disabled:cursor-wait disabled:opacity-60"
+        className="inline-flex size-10 items-center justify-center rounded-lg border border-line bg-surface text-muted transition-colors hover:border-line-strong hover:bg-surface-2 hover:text-ink disabled:cursor-wait disabled:opacity-60"
       >
         <RefreshCw
           className={cn("size-4", pending && "animate-spin")}
@@ -143,7 +143,7 @@ export function RefreshButton() {
           data-tone={toast.tone}
           role={toast.tone === "negative" ? "alert" : "status"}
           className={cn(
-            "fixed bottom-4 left-4 right-4 z-[60] flex items-start gap-2 rounded-card border px-3 py-2.5 text-xs leading-5 shadow-sm sm:left-auto sm:w-[360px]",
+            "fixed bottom-4 left-4 right-4 z-[60] flex items-start gap-2 rounded-card border px-4 py-3 text-xs leading-5 shadow-none sm:left-auto sm:w-[380px]",
             toast.tone === "positive" &&
               "border-positive/40 bg-surface text-positive",
             toast.tone === "warning" &&
@@ -162,7 +162,7 @@ export function RefreshButton() {
             type="button"
             onClick={() => setToast(null)}
             aria-label="关闭提示"
-            className="shrink-0 rounded-[4px] p-0.5 text-subtle hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+            className="shrink-0 rounded-md p-0.5 text-subtle hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
           >
             <X className="size-3.5" aria-hidden />
           </button>

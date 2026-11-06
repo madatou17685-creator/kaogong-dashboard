@@ -66,7 +66,7 @@ export function SyncBanner({ state }: { state: SyncBannerState | null }) {
       </div>
       {extra ? (
         <p
-          className="mt-1 line-clamp-2 break-all font-mono text-[11px] text-subtle"
+          className="mt-1 line-clamp-2 break-all font-mono text-xs text-subtle"
           title={extra}
         >
           {extra}

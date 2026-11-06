@@ -189,7 +189,7 @@ export function Outline({
         prefetch={false}
         aria-current={active ? "page" : undefined}
         className={cn(
-          "flex items-start gap-2 rounded-[6px] px-2 py-1.5 text-xs leading-5 transition-colors",
+          "flex items-start gap-2 rounded-lg px-2 py-1.5 text-xs leading-5 transition-colors",
           active
             ? "bg-surface-2 text-ink"
             : "text-muted hover:bg-surface-2 hover:text-ink",
@@ -197,7 +197,7 @@ export function Outline({
       >
         <span
           className={cn(
-            "w-6 shrink-0 text-right tabular-nums",
+            "w-6 shrink-0 text-right num",
             active ? "text-accent" : "text-subtle",
           )}
         >
@@ -207,13 +207,13 @@ export function Outline({
           <span className="block break-words">{page.title}</span>
           {(showBadge || !hasHierarchy) && weakest ? (
             <span
-              className="mt-0.5 flex flex-wrap items-center gap-1 text-[10px] leading-4 text-subtle"
+              className="mt-0.5 flex flex-wrap items-center gap-1 text-2xs leading-4 text-subtle"
               title={badgeTitle(badges)}
             >
               <span className="max-w-full truncate text-muted">
                 {weakest.label}
               </span>
-              <span className="tabular-nums">
+              <span className="num">
                 {weakest.accuracy.toFixed(1)}%
               </span>
               {badges.length > 1 ? (
@@ -252,7 +252,7 @@ export function Outline({
     <nav aria-label="教程目录" className={cn("space-y-2", className)}>
       <div className="flex items-baseline justify-between gap-2">
         <h2 className="text-xs font-semibold text-ink">目录</h2>
-        <span className="text-[11px] tabular-nums text-subtle">
+        <span className="text-xs num text-subtle">
           {index.pages.length}/{index.totalOutlinePages} 页
         </span>
       </div>
@@ -286,7 +286,7 @@ export function Outline({
                     aria-expanded={open}
                     onClick={() => toggleGroup(group.id)}
                     className={cn(
-                      "flex w-full items-start gap-1.5 rounded-[6px] px-2 py-1.5 text-left text-[11px] leading-5 transition-colors",
+                      "flex w-full items-start gap-1.5 rounded-lg px-2 py-1.5 text-left text-xs leading-5 transition-colors",
                       containsCurrent
                         ? "text-ink"
                         : "text-muted hover:bg-surface-2 hover:text-ink",
@@ -303,20 +303,20 @@ export function Outline({
                       <span className="block break-words font-medium">
                         {group.title}
                       </span>
-                      <span className="mt-0.5 block text-[10px] tabular-nums text-subtle">
+                      <span className="mt-0.5 block text-2xs num text-subtle">
                         {ready
                           ? `已浏览 ${readCount}/${group.pages.length}`
                           : "已浏览 —"}
                       </span>
                       {weakest ? (
                         <span
-                          className="mt-0.5 flex flex-wrap items-center gap-1 text-[10px] leading-4 text-subtle"
+                          className="mt-0.5 flex flex-wrap items-center gap-1 text-2xs leading-4 text-subtle"
                           title={badgeTitle(group.badges)}
                         >
                           <span className="max-w-full truncate text-muted">
                             {weakest.label}
                           </span>
-                          <span className="tabular-nums">
+                          <span className="num">
                             {weakest.accuracy.toFixed(1)}%
                           </span>
                           {group.badges.length > 1 ? (
@@ -342,7 +342,7 @@ export function Outline({
             ))}
       </ol>
 
-      <details className="border-t border-line pt-2 text-[11px] leading-5 text-subtle">
+      <details className="border-t border-line pt-2 text-xs leading-5 text-subtle">
         <summary className="cursor-pointer select-none text-muted hover:text-ink">
           内容信息
         </summary>

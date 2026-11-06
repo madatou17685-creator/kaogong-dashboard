@@ -40,7 +40,7 @@ function isExamType(sheetType: number | null): boolean {
 function StatusBadge({ session }: { session: SessionDetailRow }) {
   if (session.status !== 1) {
     return (
-      <span className="inline-flex rounded-[4px] border border-line bg-surface-2 px-1.5 py-0.5 text-[11px] text-subtle">
+      <span className="inline-flex rounded-md border border-line bg-surface-2 px-1.5 py-0.5 text-xs text-subtle">
         未完成
       </span>
     );
@@ -49,14 +49,14 @@ function StatusBadge({ session }: { session: SessionDetailRow }) {
   if (isExamType(session.sheetType)) {
     return session.isValid ? (
       <span
-        className="inline-flex rounded-[4px] border border-positive/30 bg-positive/10 px-1.5 py-0.5 text-[11px] text-positive"
+        className="inline-flex rounded-md border border-positive/30 bg-positive/10 px-1.5 py-0.5 text-xs text-positive"
         title="完成度≥90%"
       >
         已完成 · 有效
       </span>
     ) : (
       <span
-        className="inline-flex rounded-[4px] border border-warning/30 bg-warning/10 px-1.5 py-0.5 text-[11px] text-warning"
+        className="inline-flex rounded-md border border-warning/30 bg-warning/10 px-1.5 py-0.5 text-xs text-warning"
         title="完成度<90%，只作参考"
       >
         已完成 · 部分
@@ -65,7 +65,7 @@ function StatusBadge({ session }: { session: SessionDetailRow }) {
   }
 
   return (
-    <span className="inline-flex rounded-[4px] border border-positive/30 bg-positive/10 px-1.5 py-0.5 text-[11px] text-positive">
+    <span className="inline-flex rounded-md border border-positive/30 bg-positive/10 px-1.5 py-0.5 text-xs text-positive">
       已完成
     </span>
   );
@@ -82,11 +82,11 @@ function Metric({
 }) {
   return (
     <div className="rounded-card border border-line bg-surface px-3 py-3">
-      <p className="text-[11px] text-subtle">{label}</p>
-      <p className="mt-1 text-lg font-semibold tabular-nums text-ink">
+      <p className="text-xs text-subtle">{label}</p>
+      <p className="mt-1 text-lg font-semibold num text-ink">
         {value}
       </p>
-      {note ? <p className="mt-0.5 text-[10px] text-subtle">{note}</p> : null}
+      {note ? <p className="mt-0.5 text-2xs text-subtle">{note}</p> : null}
     </div>
   );
 }
@@ -177,18 +177,18 @@ function ChapterTable({
                   {chapter.name ?? `第 ${chapter.ordinal + 1} 节`}
                 </span>
               </td>
-              <td className="px-2 py-2 text-right tabular-nums text-muted sm:px-3">
+              <td className="px-2 py-2 text-right num text-muted sm:px-3">
                 {formatInt(chapter.questionCount)}
               </td>
-              <td className="hidden px-2 py-2 text-right tabular-nums text-ink sm:table-cell sm:px-3">
+              <td className="hidden px-2 py-2 text-right num text-ink sm:table-cell sm:px-3">
                 {formatInt(chapter.correctCount)}
               </td>
-              <td className="px-2 py-2 text-right tabular-nums text-ink sm:px-3">
+              <td className="px-2 py-2 text-right num text-ink sm:px-3">
                 {chapter.accurateScore === null
                   ? "—"
                   : formatScore(chapter.accurateScore, 1)}
               </td>
-              <td className="hidden px-2 py-2 text-right tabular-nums text-muted md:table-cell sm:px-3">
+              <td className="hidden px-2 py-2 text-right num text-muted md:table-cell sm:px-3">
                 {hasTimedChapters && (chapter.elapsedTime ?? 0) > 0
                   ? `${formatInt(chapter.elapsedTime)}s`
                   : "—"}
@@ -198,7 +198,7 @@ function ChapterTable({
         </tbody>
       </table>
       {!hasTimedChapters ? (
-        <p className="border-t border-line px-2 py-2 text-[11px] text-subtle sm:px-3">
+        <p className="border-t border-line px-2 py-2 text-xs text-subtle sm:px-3">
           {isExam
             ? "真题无耗时记录：章节耗时全为 0，显示为「—」。"
             : "该场章节耗时全为 0，显示为「—」。"}
@@ -261,7 +261,7 @@ function AnswerGrid({
   return (
     <div className="space-y-3">
       {isExam ? (
-        <p className="rounded-[6px] border border-line bg-surface-2 px-3 py-2 text-xs leading-5 text-muted">
+        <p className="rounded-lg border border-line bg-surface-2 px-3 py-2 text-xs leading-5 text-muted">
           真题未记录逐题序号，按题目 ID 排列。
         </p>
       ) : (
@@ -277,7 +277,7 @@ function AnswerGrid({
         ))}
       </div>
 
-      <div className="flex flex-wrap items-center gap-x-4 gap-y-2 border-t border-line pt-3 text-[11px] text-muted">
+      <div className="flex flex-wrap items-center gap-x-4 gap-y-2 border-t border-line pt-3 text-xs text-muted">
         <span className="inline-flex items-center gap-1.5">
           <span className="size-2.5 rounded-[2px] bg-positive" aria-hidden />
           正确 {counts.correct}
@@ -290,7 +290,7 @@ function AnswerGrid({
           <span className="size-2.5 rounded-[2px] border border-line bg-surface-2" aria-hidden />
           未作答 {counts.unanswered}
         </span>
-        <span className="tabular-nums text-subtle">
+        <span className="num text-subtle">
           共 {ordered.length} 题
         </span>
       </div>
@@ -325,7 +325,7 @@ function TimeHistogram({ answers }: { answers: readonly SessionAnswerRow[] }) {
             key={bucket.label}
             className="grid grid-cols-[58px_minmax(0,1fr)_42px] items-center gap-2"
           >
-            <span className="text-[11px] tabular-nums text-muted">
+            <span className="text-xs num text-muted">
               {bucket.label}
             </span>
             <div className="h-2 overflow-hidden rounded-full bg-surface-2">
@@ -334,13 +334,13 @@ function TimeHistogram({ answers }: { answers: readonly SessionAnswerRow[] }) {
                 style={{ width: `${(bucket.count / max) * 100}%` }}
               />
             </div>
-            <span className="text-right text-[11px] tabular-nums text-ink">
+            <span className="text-right text-xs num text-ink">
               {bucket.count}
             </span>
           </div>
         ))}
       </div>
-      <p className="text-[11px] leading-4 text-subtle">
+      <p className="text-xs leading-4 text-subtle">
         仅统计 time_sec &gt; 0 的 {times.length} 题；0 与 NULL 不计入。
       </p>
     </div>
@@ -396,7 +396,7 @@ async function SessionDetailContent({
               <span aria-hidden className="text-subtle">
                 ·
               </span>
-              <span className="tabular-nums">
+              <span className="num">
                 {formatDateTime(session.updatedTime)}
               </span>
             </p>

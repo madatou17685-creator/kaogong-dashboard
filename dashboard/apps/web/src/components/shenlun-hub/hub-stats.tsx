@@ -15,58 +15,58 @@ export function HubStats({ summary }: { summary: ShenlunHubSummary }) {
   return (
     <>
       <dl className="mt-5 grid grid-cols-2 gap-3 sm:grid-cols-4">
-        <div className="rounded-[6px] border border-line bg-surface-2 px-3 py-2">
-          <dt className="text-[11px] text-subtle">方法阅读</dt>
-          <dd className="mt-1 text-sm font-semibold tabular-nums text-ink">
+        <div className="rounded-lg border border-line bg-surface-2 px-3 py-2">
+          <dt className="text-xs text-subtle">方法阅读</dt>
+          <dd className="mt-1 text-sm font-semibold num text-ink">
             {summary.methodAvailable
               ? `${summary.methodReadPages}/${summary.methodTotalPages}`
               : "—"}
           </dd>
-          <p className="mt-0.5 text-[10px] text-subtle">本机阅读记录</p>
+          <p className="mt-0.5 text-2xs text-subtle">本机阅读记录</p>
         </div>
-        <div className="rounded-[6px] border border-line bg-surface-2 px-3 py-2">
-          <dt className="text-[11px] text-subtle">真题作答</dt>
+        <div className="rounded-lg border border-line bg-surface-2 px-3 py-2">
+          <dt className="text-xs text-subtle">真题作答</dt>
           <dd
-            className="mt-1 text-sm font-semibold tabular-nums text-ink"
+            className="mt-1 text-sm font-semibold num text-ink"
             data-home-shenlun="answered"
           >
             {summary.shenlunAvailable
               ? `${summary.answeredQuestions}/${summary.totalQuestions}`
               : "—"}
           </dd>
-          <p className="mt-0.5 text-[10px] text-subtle">至少提交一次</p>
+          <p className="mt-0.5 text-2xs text-subtle">至少提交一次</p>
         </div>
-        <div className="rounded-[6px] border border-line bg-surface-2 px-3 py-2">
-          <dt className="text-[11px] text-subtle">完成复盘</dt>
+        <div className="rounded-lg border border-line bg-surface-2 px-3 py-2">
+          <dt className="text-xs text-subtle">完成复盘</dt>
           <dd
-            className="mt-1 text-sm font-semibold tabular-nums text-ink"
+            className="mt-1 text-sm font-semibold num text-ink"
             data-home-shenlun="reviewed"
           >
             {summary.shenlunAvailable
               ? `${summary.reviewedQuestions}/${summary.totalQuestions}`
               : "—"}
           </dd>
-          <p className="mt-0.5 text-[10px] text-subtle">最新一次全部评点</p>
+          <p className="mt-0.5 text-2xs text-subtle">最新一次全部评点</p>
         </div>
-        <div className="rounded-[6px] border border-line bg-surface-2 px-3 py-2">
-          <dt className="text-[11px] text-subtle">待改进</dt>
+        <div className="rounded-lg border border-line bg-surface-2 px-3 py-2">
+          <dt className="text-xs text-subtle">待改进</dt>
           <dd
-            className="mt-1 text-sm font-semibold tabular-nums text-ink"
+            className="mt-1 text-sm font-semibold num text-ink"
             data-home-shenlun="pending"
           >
             {summary.shenlunAvailable ? summary.pendingReviewPoints : "—"}
           </dd>
-          <p className="mt-0.5 text-[10px] text-subtle">
+          <p className="mt-0.5 text-2xs text-subtle">
             最新稿 partial / missed / 待改进
           </p>
         </div>
       </dl>
 
-      <div className="mt-3 flex flex-wrap items-baseline justify-between gap-2 border-t border-line pt-3 text-[11px] text-muted">
+      <div className="mt-3 flex flex-wrap items-baseline justify-between gap-2 border-t border-line pt-3 text-xs text-muted">
         <span>
           待自评{" "}
           <span
-            className="font-medium tabular-nums text-ink"
+            className="font-medium num text-ink"
             data-home-shenlun="unreviewed"
           >
             {summary.shenlunAvailable ? summary.unreviewedPointCount : "—"}
@@ -78,7 +78,7 @@ export function HubStats({ summary }: { summary: ShenlunHubSummary }) {
         <span>
           人工判断覆盖{" "}
           <span
-            className="font-medium tabular-nums text-ink"
+            className="font-medium num text-ink"
             data-home-shenlun="coverage"
           >
             {coverage}
@@ -93,7 +93,7 @@ export function HubStats({ summary }: { summary: ShenlunHubSummary }) {
       {summary.orphanCount > 0 ? (
         <p
           data-home-shenlun="orphans"
-          className="mt-2 rounded-[4px] border border-accent/30 bg-accent/5 px-2 py-1.5 text-[10px] leading-4 text-muted"
+          className="mt-2 rounded-md border border-accent/30 bg-accent/5 px-2 py-1.5 text-2xs leading-4 text-muted"
         >
           本机另有 {summary.orphanCount} 组旧作答不属于当前卷（内容更新后保留，不删除、不计入上方统计）。
           打开全卷复盘可查看。

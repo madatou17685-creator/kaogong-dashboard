@@ -11,10 +11,10 @@ export function HubNextAction({ action }: { action: ShenlunHubNextAction }) {
       data-home-shenlun="next-action"
       data-next-action-kind={action.kind}
       data-next-action-href={action.href}
-      className="mt-5 flex flex-wrap items-center justify-between gap-3 rounded-[6px] border border-accent/30 bg-accent/5 px-3 py-2.5"
+      className="mt-5 flex flex-wrap items-center justify-between gap-3 rounded-lg border border-accent/30 bg-accent/5 px-3 py-2.5"
     >
       <div>
-        <p className="text-[10px] tracking-wide text-accent">下一步</p>
+        <p className="text-2xs tracking-wide text-accent">下一步</p>
         <p className="mt-0.5 text-[12px] font-medium text-ink">
           {action.detail}
         </p>
@@ -22,7 +22,7 @@ export function HubNextAction({ action }: { action: ShenlunHubNextAction }) {
       <Link
         href={action.href}
         prefetch={false}
-        className="inline-flex items-center gap-1 rounded-[4px] border border-accent/40 bg-surface px-2 py-1 text-[10px] text-accent hover:bg-accent/10"
+        className="inline-flex items-center gap-1 rounded-md border border-accent/40 bg-surface px-2 py-1 text-2xs text-accent hover:bg-accent/10"
       >
         {action.label}
         <ChevronRight className="size-3" aria-hidden />

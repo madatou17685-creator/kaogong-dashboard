@@ -23,18 +23,22 @@ export function EmptyState({
     <div
       className={cn(
         "flex flex-col items-center justify-center text-center",
-        compact ? "py-4" : "py-8",
+        compact ? "py-5" : "py-10",
         className,
       )}
     >
-      {icon ? <div className="mb-3 text-subtle">{icon}</div> : null}
+      {icon ? (
+        <div className="mb-4 grid size-10 place-items-center rounded-lg border border-line bg-surface-2 text-subtle">
+          {icon}
+        </div>
+      ) : null}
       <p className="text-sm font-medium text-ink">{title}</p>
       {description ? (
-        <div className="mt-1 max-w-sm text-sm leading-6 text-muted">
+        <div className="mt-1.5 max-w-md text-sm leading-6 text-muted">
           {description}
         </div>
       ) : null}
-      {action ? <div className="mt-4">{action}</div> : null}
+      {action ? <div className="mt-5">{action}</div> : null}
     </div>
   );
 }
@@ -54,12 +58,12 @@ export function Skeleton({
 
   if (variant === "text") {
     return (
-      <div className={cn("space-y-2", className)} aria-hidden>
+      <div className={cn("space-y-2.5", className)} aria-hidden>
         {Array.from({ length: Math.max(1, lines) }).map((_, index) => (
           <div
             key={index}
             className={cn(
-              "h-3 rounded-[3px]",
+              "h-3 rounded-md",
               base,
               index === lines - 1 && lines > 1 ? "w-2/3" : "w-full",
             )}
@@ -80,7 +84,7 @@ export function Skeleton({
 
   return (
     <div
-      className={cn("h-24 w-full rounded-[6px]", base, className)}
+      className={cn("h-24 w-full rounded-lg", base, className)}
       aria-hidden
     />
   );
@@ -104,25 +108,24 @@ export function ErrorState({
   return (
     <div
       className={cn(
-        "rounded-card border border-line bg-surface p-4",
+        "rounded-card border border-negative/30 bg-surface p-5",
         className,
       )}
       role="alert"
     >
       <div className="flex items-start gap-3">
-        <AlertTriangle
-          className="mt-0.5 size-4 shrink-0 text-negative"
-          aria-hidden
-        />
+        <span className="grid size-9 shrink-0 place-items-center rounded-lg bg-negative-soft text-negative">
+          <AlertTriangle className="size-4" aria-hidden />
+        </span>
         <div className="min-w-0">
           <p className="text-sm font-medium text-ink">{title}</p>
           <p className="mt-1 text-sm leading-6 text-muted">{message}</p>
           {detail ? (
-            <p className="mt-2 break-words font-mono text-xs leading-5 text-subtle">
+            <pre className="mt-3 max-h-48 overflow-auto whitespace-pre-wrap break-words rounded-md bg-surface-2 p-3 font-mono text-xs leading-5 text-subtle">
               {detail}
-            </p>
+            </pre>
           ) : null}
-          {retry ? <div className="mt-3">{retry}</div> : null}
+          {retry ? <div className="mt-4">{retry}</div> : null}
         </div>
       </div>
     </div>

@@ -24,11 +24,11 @@ function HourTooltip({ active, payload }: TooltipContentProps) {
   const point = payload[0]?.payload as unknown as TimeOfDayPoint | undefined;
   if (!point) return null;
   return (
-    <div className="rounded-[6px] border border-line bg-surface px-3 py-2 text-xs">
-      <p className="tabular-nums text-ink">
+    <div className="rounded-lg border border-line bg-surface px-3 py-2 text-xs">
+      <p className="num text-ink">
         {String(point.hour).padStart(2, "0")}:00–{String(point.hour).padStart(2, "0")}:59
       </p>
-      <p className="mt-0.5 tabular-nums text-muted">
+      <p className="mt-0.5 num text-muted">
         {formatInt(point.sessions)} 场
       </p>
     </div>

@@ -16,7 +16,7 @@ export function ShenlunMaterialBlock({
     <section className="rounded-card border border-line bg-surface p-4 sm:p-5">
       <header className="flex flex-wrap items-start justify-between gap-2 border-b border-line pb-3">
         <div>
-          <p className="text-[11px] tracking-wide text-subtle">
+          <p className="text-xs tracking-wide text-subtle">
             {block.label} · {block.materialId}
           </p>
           {block.title ? (
@@ -24,7 +24,7 @@ export function ShenlunMaterialBlock({
               {block.title}
             </h2>
           ) : null}
-          <p className="mt-1 text-[11px] leading-5 text-subtle">
+          <p className="mt-1 text-xs leading-5 text-subtle">
             只读原文 · {block.paragraphs.length} 个自然段 · 段落左侧编号为题目证据锚点
           </p>
         </div>
@@ -40,7 +40,7 @@ export function ShenlunMaterialBlock({
           >
             <p className="text-[15px] leading-[1.9] text-ink">
               <span
-                className="mr-2 inline-block select-all align-baseline text-[10px] tabular-nums text-subtle"
+                className="mr-2 inline-block select-all align-baseline text-2xs num text-subtle"
                 title={`段落锚点 ${paragraph.paragraphId}`}
               >
                 {paragraph.paragraphId}
@@ -52,7 +52,7 @@ export function ShenlunMaterialBlock({
       </div>
 
       {block.sourceLabel ? (
-        <footer className="mt-4 border-t border-line pt-2 text-[11px] leading-5 text-subtle">
+        <footer className="mt-4 border-t border-line pt-2 text-xs leading-5 text-subtle">
           来源：{block.sourceLabel}
         </footer>
       ) : null}

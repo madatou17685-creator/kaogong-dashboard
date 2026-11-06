@@ -70,14 +70,14 @@ export function ShenlunQuestionList({
               className="flex flex-col gap-2 px-1 py-3 transition-colors hover:bg-surface-2 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent sm:flex-row sm:items-center sm:justify-between"
             >
               <div className="min-w-0">
-                <p className="text-[11px] text-subtle">
+                <p className="text-xs text-subtle">
                   {question.year} 江苏 A · 第{ordinalLabel(question.ordinal)}题
                   <span className="mx-1.5 text-subtle">/</span>
                   {question.questionType}
                   {question.answerOrigin === "public-analysis" ? (
                     <span
                       data-shenlun-answer-origin="public-analysis"
-                      className="ml-1.5 rounded-[3px] border border-line px-1 py-0.5 text-[10px] text-muted"
+                      className="ml-1.5 rounded-[3px] border border-line px-1 py-0.5 text-2xs text-muted"
                       title="参考答案来自网络公开解析 / 改写参考，非粉笔官方"
                     >
                       公开解析
@@ -89,18 +89,18 @@ export function ShenlunQuestionList({
                 </p>
               </div>
               <div className="flex shrink-0 flex-wrap items-center gap-x-3 gap-y-1 text-[12px] text-muted">
-                <span className="tabular-nums">
+                <span className="num">
                   {question.maxScore ?? "—"} 分
                 </span>
-                <span className="tabular-nums">
+                <span className="num">
                   {question.wordLimitLabel ?? "—"}
                 </span>
-                <span className="tabular-nums">
+                <span className="num">
                   {question.criterionIds.length > 0
                     ? `复盘 ${reviewed}/${totalPoints} 项`
                     : `要点 ${reviewed}/${totalPoints}`}
                 </span>
-                <span className={cn("tabular-nums", badge.className)}>
+                <span className={cn("num", badge.className)}>
                   {badge.text}
                 </span>
               </div>

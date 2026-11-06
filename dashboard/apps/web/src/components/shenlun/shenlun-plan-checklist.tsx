@@ -44,9 +44,9 @@ export function ShenlunPlanChecklist({
   if (!plan.ready) {
     return (
       <section className="rounded-card border border-line bg-surface p-4 sm:p-5">
-        <div className="h-4 w-44 animate-pulse rounded-[4px] bg-surface-2" />
-        <div className="mt-3 h-16 animate-pulse rounded-[4px] bg-surface-2" />
-        <p className="mt-2 text-[11px] text-subtle">正在读取本机计划…</p>
+        <div className="h-4 w-44 animate-pulse rounded-md bg-surface-2" />
+        <div className="mt-3 h-16 animate-pulse rounded-md bg-surface-2" />
+        <p className="mt-2 text-xs text-subtle">正在读取本机计划…</p>
       </section>
     );
   }
@@ -60,20 +60,20 @@ export function ShenlunPlanChecklist({
     >
       <div className="flex flex-wrap items-start justify-between gap-3 border-b border-line pb-3">
         <div className="min-w-0">
-          <p className="text-[11px] tracking-wide text-accent">训练闭环</p>
+          <p className="text-xs tracking-wide text-accent">训练闭环</p>
           <h2 className="mt-1 text-base font-semibold tracking-tight text-ink">
             {title}
           </h2>
-          <p className="mt-1 text-[11px] leading-5 text-subtle">
+          <p className="mt-1 text-xs leading-5 text-subtle">
             已完成{" "}
-            <span className="font-medium tabular-nums text-ink">
+            <span className="font-medium num text-ink">
               {view.completed}
             </span>
-            /<span className="tabular-nums">{total}</span> 项。
+            /<span className="num">{total}</span> 项。
             {currentWeek ? (
               <>
                 {" "}本周{" "}
-                <span className="tabular-nums text-ink">
+                <span className="num text-ink">
                   {currentWeek.completed}/{currentWeek.total}
                 </span>
                 。
@@ -107,31 +107,31 @@ export function ShenlunPlanChecklist({
           <section
             key={week.week}
             data-current-week={isCurrent ? "true" : undefined}
-            className={`min-w-0 rounded-[6px] border bg-surface-2/40 p-3 ${
+            className={`min-w-0 rounded-lg border bg-surface-2/40 p-3 ${
               isCurrent ? "border-accent/40" : "border-line"
             }`}
           >
             <div className="flex flex-wrap items-baseline justify-between gap-2">
-              <h3 className="text-[11px] font-medium text-ink">
+              <h3 className="text-xs font-medium text-ink">
                 第 {week.week} 周 · {week.title}
                 {isCurrent ? (
-                  <span className="ml-1 text-[10px] text-accent">本周</span>
+                  <span className="ml-1 text-2xs text-accent">本周</span>
                 ) : null}
               </h3>
-              <span className="text-[10px] tabular-nums text-subtle">
+              <span className="text-2xs num text-subtle">
                 {week.completed}/{week.total}
               </span>
             </div>
-            <p className="mt-0.5 text-[10px] leading-4 text-subtle">
+            <p className="mt-0.5 text-2xs leading-4 text-subtle">
               {week.note}
             </p>
             <ul className="mt-1.5 space-y-1">
               {week.items.map((item) => (
                 <li
                   key={item.itemId}
-                  className="flex flex-wrap items-start justify-between gap-1.5 rounded-[4px] border border-line bg-surface px-2 py-1.5"
+                  className="flex flex-wrap items-start justify-between gap-1.5 rounded-md border border-line bg-surface px-2 py-1.5"
                 >
-                  <label className="flex min-w-0 flex-1 cursor-pointer items-start gap-1.5 text-[10px] leading-4 text-ink">
+                  <label className="flex min-w-0 flex-1 cursor-pointer items-start gap-1.5 text-2xs leading-4 text-ink">
                     <input
                       type="checkbox"
                       checked={item.completed}
@@ -147,7 +147,7 @@ export function ShenlunPlanChecklist({
                     <span className="min-w-0">
                       <span>{item.label}</span>
                       {item.completed && item.completedAt !== null ? (
-                        <span className="ml-1 text-[9px] text-positive">
+                        <span className="ml-1 text-2xs text-positive">
                           完成于 {formatShenlunHubDateTime(item.completedAt)}
                         </span>
                       ) : null}
@@ -157,14 +157,14 @@ export function ShenlunPlanChecklist({
                     <Link
                       href={`${basePath}/${item.targetPageId}`}
                       prefetch={false}
-                      className="shrink-0 text-[9px] text-accent underline decoration-line underline-offset-2 hover:text-ink"
+                      className="shrink-0 text-2xs text-accent underline decoration-line underline-offset-2 hover:text-ink"
                     >
                       打开方法页
                     </Link>
                   ) : item.href ? (
                     <a
                       href={resolveShenlunPlanHref(item.href, targetPaperId) ?? item.href}
-                      className="shrink-0 text-[9px] text-accent underline decoration-line underline-offset-2 hover:text-ink"
+                      className="shrink-0 text-2xs text-accent underline decoration-line underline-offset-2 hover:text-ink"
                     >
                       打开真题页
                     </a>
@@ -177,7 +177,7 @@ export function ShenlunPlanChecklist({
         })}
       </div>
 
-      <p className="mt-3 border-t border-line pt-2 text-[10px] leading-5 text-subtle">
+      <p className="mt-3 border-t border-line pt-2 text-2xs leading-5 text-subtle">
         计划只记录真实勾选，不计算百分比、掌握度或押题命中率；跨教程项用文字链接，不写入
         cta-panel 目标。
       </p>

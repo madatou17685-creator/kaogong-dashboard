@@ -2,14 +2,17 @@ import type { Metadata } from "next";
 import { io } from "next/cache";
 import Link from "next/link";
 import { Suspense } from "react";
-import { AlertTriangle } from "lucide-react";
+import { AlertTriangle, Info } from "lucide-react";
 import { SpeedScatterChart } from "@/components/charts/speed-scatter-chart";
 import { TimeOfDayChart } from "@/components/charts/time-of-day-chart";
 import { WeekdayRadarChart } from "@/components/charts/weekday-radar-chart";
 import { DbErrorState } from "@/components/db-states";
-import { KpiCard } from "@/components/kpi-card";
 import { Panel } from "@/components/panel";
 import { EmptyState, Skeleton } from "@/components/states";
+import { Badge } from "@/components/ui/badge";
+import { PageHeader } from "@/components/ui/page-header";
+import { Stat, StatRibbon } from "@/components/ui/stat";
+import { TabLink, Tabs } from "@/components/ui/tabs";
 import { cn } from "@/lib/cn";
 import { formatInt, formatPercent } from "@/lib/format";
 import { sheetTypeLabel } from "@/lib/sheet-type";
@@ -24,7 +27,7 @@ import type { SpeedWindow } from "@kg/db";
 import { loadSpeed } from "@/lib/queries/speed-loader";
 
 export const metadata: Metadata = {
-  title: "速度习惯 · 考公仪表盘",
+  title: "速度习惯",
 };
 
 const WINDOW_OPTIONS: ReadonlyArray<{ value: SpeedWindow; label: string }> = [
@@ -43,29 +46,17 @@ const QUADRANT_CLASS: Record<SpeedQuadrant, string> = {
 
 function WindowTabs({ active }: { active: SpeedWindow }) {
   return (
-    <nav
-      className="inline-flex items-center gap-1 rounded-card border border-line bg-surface p-1"
-      aria-label="速度统计窗口"
-    >
-      {WINDOW_OPTIONS.map((option) => {
-        const isActive = option.value === active;
-        return (
-          <Link
-            key={option.value}
-            href={`/speed?window=${option.value}`}
-            aria-current={isActive ? "page" : undefined}
-            className={cn(
-              "rounded-[6px] px-3 py-1.5 text-xs transition-colors",
-              isActive
-                ? "bg-surface-2 text-ink"
-                : "text-muted hover:bg-surface-2 hover:text-ink",
-            )}
-          >
-            {option.label}
-          </Link>
-        );
-      })}
-    </nav>
+    <Tabs label="速度统计窗口">
+      {WINDOW_OPTIONS.map((option) => (
+        <TabLink
+          key={option.value}
+          href={`/speed?window=${option.value}`}
+          active={option.value === active}
+        >
+          {option.label}
+        </TabLink>
+      ))}
+    </Tabs>
   );
 }
 
@@ -106,20 +97,17 @@ async function SpeedContent({
   const result = loadSpeed(raw.window);
 
   const header = (
-    <header className="flex flex-wrap items-start justify-between gap-3">
-      <div>
-        <h1 className="text-xl font-semibold tracking-tight">速度与习惯</h1>
-        <p className="mt-1 text-sm text-muted">
-          秒/卷面题、卷面得分率、学习时段与星期节奏；速度只看智能练习。
-        </p>
-      </div>
-      <WindowTabs active={result.ok ? result.data.window : "last60"} />
-    </header>
+    <PageHeader
+      eyebrow="数据 / 速度习惯"
+      title="速度与习惯"
+      description="秒/卷面题、卷面得分率、学习时段与星期节奏；速度只看智能练习。"
+      actions={<WindowTabs active={result.ok ? result.data.window : "last60"} />}
+    />
   );
 
   if (!result.ok) {
     return (
-      <div className="space-y-4">
+      <div className="space-y-6">
         {header}
         <DbErrorState detail={result.detail} />
       </div>
@@ -169,48 +157,45 @@ async function SpeedContent({
   );
 
   return (
-    <div className="space-y-4">
+    <div className="space-y-6">
       {header}
 
-      <div className="rounded-card border border-line bg-surface-2 px-3 py-2 text-xs leading-5 text-muted">
-        <span className="font-medium text-ink">口径</span>
-        <span className="mx-2 text-subtle">|</span>
-        last60 = 最近 60 套练习；all = 全部 125 套。真题/模考永不计入速度统计。
-        <span className="mx-2 text-subtle">|</span>
-        仅智能练习有逐题耗时；26 场真题/模考 time 恒为 0，已排除；耗时是客户端计时，可能包含中途离开。
+      <div className="flex items-start gap-2 border-l border-accent/40 pl-3 text-xs leading-5 text-muted">
+        <Info className="mt-0.5 size-3.5 shrink-0 text-accent" aria-hidden />
+        <p>
+          <span className="font-medium text-ink">口径</span>
+          <span className="mx-2 text-subtle">|</span>
+          last60 = 最近 60 套练习；all = 全部 125 套。真题/模考永不计入速度统计。
+          <span className="mx-2 text-subtle">|</span>
+          仅智能练习有逐题耗时；26 场真题/模考 time 恒为 0，已排除；耗时是客户端计时，可能包含中途离开。
+        </p>
       </div>
 
       {data.fallback ? (
-        <div className="flex items-start gap-2 rounded-card border border-warning/40 bg-warning/10 px-3 py-2 text-xs text-warning">
+        <div className="flex items-start gap-2 border-l border-warning/50 pl-3 text-xs leading-5 text-warning">
           <AlertTriangle className="mt-0.5 size-3.5 shrink-0" aria-hidden />
           <span>window 参数无效，已回退到 last60。</span>
         </div>
       ) : null}
 
-      <section
-        className="grid gap-3 sm:grid-cols-3"
-        aria-label="速度关键指标"
-      >
-        <KpiCard
-          title="有耗时题数"
+      <StatRibbon label="速度关键指标" columns={3}>
+        <Stat
+          label="有耗时题数"
           value={formatInt(timedTotal)}
           unit="题"
-          valueTitle={`${data.window}：time_sec > 0 的题数`}
-          caption={`${data.window === "last60" ? "最近 60 套" : "全部 125 套"}练习 · time_sec > 0`}
+          note={`${data.window === "last60" ? "最近 60 套" : "全部 125 套"}练习 · time_sec > 0`}
         />
-        <KpiCard
-          title="单题耗时 中位数 / P90"
+        <Stat
+          label="单题耗时 中位数 / P90"
           value={`${secLabel(summary.overall.medianSec)} / ${secLabel(summary.overall.p90Sec)}`}
-          valueTitle="线性插值 P90；分母为正耗时题"
-          caption="中位数 / P90 · 正耗时题"
+          note="中位数 / P90 · 正耗时题"
         />
-        <KpiCard
-          title="慢题占比"
+        <Stat
+          label="慢题占比"
           value={formatPercent(slowRate, 1)}
-          valueTitle={`>${SLOW_QUESTION_SECONDS}s 的单题耗时`}
-          caption={`${formatInt(data.slowCount)} / ${formatInt(timedTotal)} 题 >${SLOW_QUESTION_SECONDS}s`}
+          note={`${formatInt(data.slowCount)} / ${formatInt(timedTotal)} 题 >${SLOW_QUESTION_SECONDS}s`}
         />
-      </section>
+      </StatRibbon>
 
       <Panel
         title="模块速度 × 得分率"
@@ -235,7 +220,7 @@ async function SpeedContent({
               <SpeedScatterChart points={scatterPoints} />
             </div>
             <div className="md:hidden">
-              <div className="grid grid-cols-[minmax(0,1fr)_52px_52px_58px] gap-2 border-b border-line pb-2 text-[10px] text-subtle">
+              <div className="grid grid-cols-[minmax(0,1fr)_52px_52px_58px] gap-2 border-b border-line pb-2 text-2xs text-subtle">
                 <span>模块</span>
                 <span className="text-right">秒/题</span>
                 <span className="text-right">得分率</span>
@@ -250,10 +235,10 @@ async function SpeedContent({
                     <span className="min-w-0 truncate text-ink">
                       {point.name}
                     </span>
-                    <span className="text-right tabular-nums text-muted">
+                    <span className="text-right num text-muted">
                       {point.secondsPerQuestion.toFixed(1)}
                     </span>
-                    <span className="text-right tabular-nums text-muted">
+                    <span className="text-right num text-muted">
                       {point.scoreRatePct.toFixed(1)}%
                     </span>
                     <span
@@ -267,7 +252,7 @@ async function SpeedContent({
                   </li>
                 ))}
               </ul>
-              <p className="mt-2 text-[11px] leading-4 text-subtle">
+              <p className="mt-2 text-2xs leading-4 text-subtle">
                 390 下用清单替代散点；阈值 x&gt;{SPEED_SLOW_SECONDS}s、y&lt;{SPEED_TARGET_PCT}% 为「慢且错」。
               </p>
             </div>
@@ -275,7 +260,7 @@ async function SpeedContent({
         )}
       </Panel>
 
-      <div className="grid gap-4 lg:grid-cols-2">
+      <div className="grid gap-6 lg:grid-cols-2">
         <Panel
           title="时段分布"
           description={
@@ -301,7 +286,7 @@ async function SpeedContent({
                 data={data.timeOfDay}
                 peakHour={peakHour?.hour ?? null}
               />
-              <p className="mt-2 text-xs leading-5 text-subtle">
+              <p className="mt-3 text-2xs leading-5 text-subtle">
                 时段分布：峰值 {peakHour?.hour ?? "—"} 点（
                 {peakHour?.sessions ?? 0} 场）；共{" "}
                 {data.timeOfDay.reduce((sum, row) => sum + row.sessions, 0)} 场，
@@ -332,7 +317,7 @@ async function SpeedContent({
           ) : (
             <>
               <WeekdayRadarChart data={weekdayPoints} />
-              <p className="mt-2 text-xs leading-5 text-subtle">
+              <p className="mt-3 text-2xs leading-5 text-subtle">
                 星期分布：周{WEEKDAY_LABELS[weekdayPeak.dow]}最多（
                 {weekdayPeak.sessions} 场）；共{" "}
                 {data.weekday.reduce((sum, row) => sum + row.sessions, 0)} 场。
@@ -381,7 +366,7 @@ async function SpeedContent({
                       key={column.label}
                       scope="col"
                       className={cn(
-                        "whitespace-nowrap px-2 py-2 text-xs font-medium text-muted sm:px-3",
+                        "whitespace-nowrap border-b border-line px-3 py-2.5 text-xs font-medium tracking-wide text-subtle",
                         column.align,
                       )}
                     >
@@ -394,36 +379,29 @@ async function SpeedContent({
                 {data.slowest.map((row) => (
                   <tr
                     key={`${row.sessionId}-${row.questionId}`}
-                    className="border-b border-line last:border-0"
+                    className="border-b border-line/70 transition-colors last:border-0 hover:bg-surface-2/50"
                   >
-                    <td className="whitespace-nowrap px-2 py-2 text-right font-mono tabular-nums text-ink sm:px-3">
+                    <td className="whitespace-nowrap px-3 py-3 text-right font-mono num text-ink">
                       {slowestTime(row.timeSec)}
                     </td>
-                    <td className="whitespace-nowrap px-2 py-2 sm:px-3">
-                      <span
-                        className={cn(
-                          "inline-flex rounded-[4px] border px-1.5 py-0.5 text-[11px]",
-                          row.correct === 1
-                            ? "border-positive/30 bg-positive/10 text-positive"
-                            : "border-negative/30 bg-negative/10 text-negative",
-                        )}
-                      >
+                    <td className="whitespace-nowrap px-3 py-3">
+                      <Badge tone={row.correct === 1 ? "positive" : "negative"}>
                         {row.correct === 1 ? "正确" : "错误"}
-                      </span>
+                      </Badge>
                     </td>
-                    <td className="px-2 py-2 sm:px-3">
+                    <td className="px-3 py-3">
                       <Link
                         href={`/sessions/${row.sessionId}`}
-                        className="block max-w-[120px] truncate text-xs text-ink hover:text-accent hover:underline sm:max-w-[320px]"
+                        className="block max-w-[120px] truncate text-xs text-ink transition-colors hover:text-accent sm:max-w-[320px]"
                         title={row.sessionName}
                       >
                         {row.sessionName}
                       </Link>
-                      <span className="text-[10px] text-subtle">
+                      <span className="text-2xs text-subtle">
                         {sheetTypeLabel(row.sheetType)}
                       </span>
                     </td>
-                    <td className="whitespace-nowrap px-2 py-2 text-right font-mono text-xs tabular-nums text-muted sm:px-3">
+                    <td className="whitespace-nowrap px-3 py-3 text-right font-mono text-xs num text-muted">
                       {row.questionId}
                     </td>
                   </tr>
@@ -434,7 +412,7 @@ async function SpeedContent({
         )}
       </Panel>
 
-      <footer className="border-t border-line pt-3 text-xs leading-5 text-subtle">
+      <footer className="border-t border-line pt-4 text-2xs leading-5 text-subtle">
         慢题占比阈值 &gt;{SLOW_QUESTION_SECONDS}s；中位数/P90 用线性插值，分母为 time_sec &gt; 0
         的题。真题/模考不参与散点、分位数与 Top10。
       </footer>
@@ -444,16 +422,20 @@ async function SpeedContent({
 
 function SpeedSkeleton() {
   return (
-    <div className="space-y-4">
-      <Skeleton className="h-9" />
+    <div className="space-y-6">
+      <Skeleton className="h-12" />
       <Skeleton className="h-10" />
-      <div className="grid gap-3 sm:grid-cols-3">
+      <div className="grid gap-px overflow-hidden rounded-card border border-line bg-line sm:grid-cols-3">
         {Array.from({ length: 3 }).map((_, index) => (
-          <Skeleton key={index} className="h-[116px]" />
+          <div key={index} className="bg-surface p-5">
+            <Skeleton lines={1} />
+            <Skeleton className="mt-3 h-8" />
+            <Skeleton lines={2} className="mt-2" />
+          </div>
         ))}
       </div>
       <Skeleton className="h-[380px]" />
-      <div className="grid gap-4 lg:grid-cols-2">
+      <div className="grid gap-6 lg:grid-cols-2">
         <Skeleton className="h-[300px]" />
         <Skeleton className="h-[300px]" />
       </div>

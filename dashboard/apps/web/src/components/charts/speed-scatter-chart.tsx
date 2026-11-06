@@ -38,13 +38,13 @@ function ScatterTooltip({ active, payload }: TooltipContentProps) {
   if (!point) return null;
 
   return (
-    <div className="rounded-[6px] border border-line bg-surface px-3 py-2 text-xs shadow-none">
+    <div className="rounded-lg border border-line bg-surface px-3 py-2 text-xs shadow-none">
       <p className="font-medium text-ink">{point.name}</p>
-      <p className="mt-1 tabular-nums text-muted">
+      <p className="mt-1 num text-muted">
         {point.secondsPerQuestion.toFixed(1)}s/题 ·{" "}
         {point.scoreRatePct.toFixed(1)}%
       </p>
-      <p className="mt-0.5 tabular-nums text-subtle">
+      <p className="mt-0.5 num text-subtle">
         {formatInt(point.paperQuestions)} 卷面题 · {point.quadrant}
       </p>
     </div>
@@ -79,13 +79,13 @@ export function SpeedScatterChart({
             y1={SPEED_TARGET_PCT}
             y2={100}
             fill="var(--positive)"
-            fillOpacity={0.05}
+            fillOpacity={0.03}
             stroke="none"
             label={{
               value: "快且准",
               position: "insideTopLeft",
-              fill: "var(--subtle)",
-              fontSize: 10,
+              fill: "var(--muted)",
+              fontSize: 11,
             }}
           />
           <ReferenceArea
@@ -94,13 +94,13 @@ export function SpeedScatterChart({
             y1={SPEED_TARGET_PCT}
             y2={100}
             fill="var(--positive)"
-            fillOpacity={0.08}
+            fillOpacity={0.04}
             stroke="none"
             label={{
               value: "慢且准",
               position: "insideTopRight",
-              fill: "var(--subtle)",
-              fontSize: 10,
+              fill: "var(--muted)",
+              fontSize: 11,
             }}
           />
           <ReferenceArea
@@ -109,13 +109,13 @@ export function SpeedScatterChart({
             y1={0}
             y2={SPEED_TARGET_PCT}
             fill="var(--negative)"
-            fillOpacity={0.04}
+            fillOpacity={0.02}
             stroke="none"
             label={{
               value: "快且错",
               position: "insideBottomLeft",
-              fill: "var(--subtle)",
-              fontSize: 10,
+              fill: "var(--muted)",
+              fontSize: 11,
             }}
           />
           <ReferenceArea
@@ -124,13 +124,13 @@ export function SpeedScatterChart({
             y1={0}
             y2={SPEED_TARGET_PCT}
             fill="var(--negative)"
-            fillOpacity={0.09}
+            fillOpacity={0.04}
             stroke="none"
             label={{
               value: "慢且错",
               position: "insideBottomRight",
-              fill: "var(--subtle)",
-              fontSize: 10,
+              fill: "var(--muted)",
+              fontSize: 11,
             }}
           />
 
@@ -158,8 +158,8 @@ export function SpeedScatterChart({
               value: "秒 / 卷面题",
               position: "insideBottom",
               offset: -16,
-              fill: "var(--subtle)",
-              fontSize: 10,
+              fill: "var(--muted)",
+              fontSize: 11,
             }}
           />
           <YAxis
@@ -175,8 +175,8 @@ export function SpeedScatterChart({
               value: "得分率",
               angle: -90,
               position: "insideLeft",
-              fill: "var(--subtle)",
-              fontSize: 10,
+              fill: "var(--muted)",
+              fontSize: 11,
             }}
           />
           <ZAxis
@@ -215,7 +215,7 @@ export function SpeedScatterChart({
                     y={y + dy}
                     textAnchor="middle"
                     fill="var(--muted)"
-                    fontSize={10}
+                    fontSize={11}
                   >
                     {value}
                   </text>

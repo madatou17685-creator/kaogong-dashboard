@@ -27,7 +27,7 @@ function SkeletonLine({ className = "" }: { className?: string }) {
   return (
     <span
       aria-hidden
-      className={`block animate-pulse rounded-[4px] bg-surface-2 ${className}`}
+      className={`block animate-pulse rounded-md bg-surface-2 ${className}`}
     />
   );
 }
@@ -42,7 +42,7 @@ function HubSkeleton() {
           {Array.from({ length: 4 }, (_, index) => (
             <div
               key={index}
-              className="rounded-[6px] border border-line bg-surface-2 px-3 py-2"
+              className="rounded-lg border border-line bg-surface-2 px-3 py-2"
             >
               <SkeletonLine className="h-2.5 w-14" />
               <SkeletonLine className="mt-2 h-4 w-20" />
@@ -117,7 +117,7 @@ export function ShenlunHubPage({
           教程列表
         </Link>
         <div>
-          <p className="text-[11px] tracking-wide text-accent">学习中心</p>
+          <p className="text-xs tracking-wide text-accent">学习中心</p>
           <h1 className="mt-1 text-xl font-semibold tracking-tight">
             申论学习中心
           </h1>
@@ -155,14 +155,14 @@ export function ShenlunHubPage({
           <section className="rounded-card border border-line bg-surface p-5">
             <div className="flex flex-wrap items-start justify-between gap-3">
               <div>
-                <p className="text-[11px] tracking-wide text-subtle">
+                <p className="text-xs tracking-wide text-subtle">
                   本机进度总览
                 </p>
                 <h2 className="mt-1 text-base font-semibold text-ink">
                   方法阅读 · 真题作答 · 复盘与待改进
                 </h2>
               </div>
-              <span className="inline-flex items-center gap-1 rounded-[4px] border border-line px-2 py-1 text-[10px] text-subtle">
+              <span className="inline-flex items-center gap-1 rounded-md border border-line px-2 py-1 text-2xs text-subtle">
                 <Target className="size-3" aria-hidden />
                 只统计当前版本
               </span>
@@ -170,7 +170,7 @@ export function ShenlunHubPage({
             {snapshot.error ? (
               <p
                 role="alert"
-                className="mt-4 rounded-[4px] border border-negative/40 bg-negative/10 px-2 py-2 text-[11px] leading-5 text-negative"
+                className="mt-4 rounded-md border border-negative/40 bg-negative/10 px-2 py-2 text-xs leading-5 text-negative"
               >
                 {snapshot.error}
               </p>
@@ -226,7 +226,7 @@ export function ShenlunHubPage({
                 <h2 className="text-sm font-semibold text-ink">
                   两个原教程仍然独立可学
                 </h2>
-                <p className="mt-1 text-[11px] leading-5 text-subtle">
+                <p className="mt-1 text-xs leading-5 text-subtle">
                   不要求必须从 hub 进入；直接打开方法论或真题卷也能继续，进度与这里共用。
                 </p>
                 <div className="mt-2 flex flex-wrap gap-2">
@@ -234,7 +234,7 @@ export function ShenlunHubPage({
                     <Link
                       href={methodTutorial.basePath}
                       prefetch={false}
-                      className="inline-flex items-center gap-1 rounded-[4px] border border-line px-2 py-1 text-[10px] text-muted hover:text-ink"
+                      className="inline-flex items-center gap-1 rounded-md border border-line px-2 py-1 text-2xs text-muted hover:text-ink"
                     >
                       打开方法论
                       <ArrowUpRight className="size-3" aria-hidden />
@@ -244,7 +244,7 @@ export function ShenlunHubPage({
                     <Link
                       href={shenlunTutorial.basePath}
                       prefetch={false}
-                      className="inline-flex items-center gap-1 rounded-[4px] border border-line px-2 py-1 text-[10px] text-muted hover:text-ink"
+                      className="inline-flex items-center gap-1 rounded-md border border-line px-2 py-1 text-2xs text-muted hover:text-ink"
                     >
                       打开真题卷
                       <ArrowUpRight className="size-3" aria-hidden />

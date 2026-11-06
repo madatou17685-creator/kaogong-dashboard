@@ -44,15 +44,15 @@ export function HubErrorBook({
     >
       <div className="flex flex-wrap items-baseline justify-between gap-2 border-b border-line pb-3">
         <div>
-          <p className="text-[11px] tracking-wide text-accent">错题本</p>
+          <p className="text-2xs tracking-wide text-accent">错题本</p>
           <h2 className="mt-1 text-base font-semibold tracking-tight text-ink">
             2025 卷 A–H 错因记录
           </h2>
-          <p className="mt-0.5 text-[10px] text-subtle">
+          <p className="mt-0.5 text-2xs text-subtle">
             非跨卷 · 只覆盖 2025 江苏 A，不冒充 28 题全量
           </p>
         </div>
-        <span className="text-[11px] tabular-nums text-muted">
+        <span className="text-2xs num text-muted">
           共 {view.entryCount} 条 · {view.codeCount} 类错因
         </span>
       </div>
@@ -72,7 +72,7 @@ export function HubErrorBook({
               <Link
                 href={slm16Href}
                 prefetch={false}
-                className="inline-flex items-center rounded-[4px] border border-accent/40 bg-surface px-2.5 py-1.5 text-[10px] text-accent hover:bg-accent/10"
+                className="inline-flex items-center rounded-md border border-accent/40 bg-surface px-2.5 py-1.5 text-2xs text-accent hover:bg-accent/10"
               >
                 去 slm-16 记录错因
               </Link>
@@ -82,29 +82,29 @@ export function HubErrorBook({
       ) : (
         <>
           {!compact ? (
-            <div className="mt-2 flex flex-wrap items-center gap-1.5 text-[10px]">
+            <div className="mt-2 flex flex-wrap items-center gap-1.5 text-2xs">
               <span className="text-subtle">按错因汇总：</span>
               {view.groups.map((group) => (
                 <span
                   key={group.errorCode}
                   title={`${group.entryCount} 条记录 / ${group.questionCount} 题 / 累计 ${group.totalOccurrences} 次`}
-                  className="rounded-[3px] border border-line bg-surface-2 px-1.5 py-0.5 text-muted"
+                  className="rounded-md border border-line bg-surface-2 px-1.5 py-0.5 text-muted"
                 >
                   <span className="font-medium text-ink">{group.errorCode}</span>{" "}
                   {group.errorLabel} ·{" "}
-                  <span className="tabular-nums">{group.questionCount}</span> 题 ·{" "}
-                  <span className="tabular-nums">{group.totalOccurrences}</span> 次
+                  <span className="num">{group.questionCount}</span> 题 ·{" "}
+                  <span className="num">{group.totalOccurrences}</span> 次
                 </span>
               ))}
             </div>
           ) : null}
 
-          <div className="mt-2 flex flex-wrap items-center gap-2 text-[10px] text-subtle">
+          <div className="mt-2 flex flex-wrap items-center gap-2 text-2xs text-subtle">
             <span>
-              复发 <span className="tabular-nums text-warning">{view.recurringCount}</span>
+              复发 <span className="num text-warning">{view.recurringCount}</span>
             </span>
             <span>
-              顽固 <span className="tabular-nums text-negative">{view.stubbornCount}</span>
+              顽固 <span className="num text-negative">{view.stubbornCount}</span>
             </span>
             <span>最近 {view.rows.length} 条（按最近时间）</span>
           </div>
@@ -114,27 +114,27 @@ export function HubErrorBook({
               <li
                 key={row.key}
                 data-hub-error-entry={row.key}
-                className="rounded-[5px] border border-line bg-surface-2/50 px-2.5 py-2"
+                className="rounded-md border border-line bg-surface-2/50 px-2.5 py-2"
               >
-                <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-[10px]">
+                <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-2xs">
                   <span className="font-medium text-ink">
                     {row.questionLabel}
                   </span>
-                  <span className="tabular-nums text-muted">
+                  <span className="num text-muted">
                     {row.errorCode}
                   </span>
                   <span className="text-muted">{row.errorLabel}</span>
                   <span
-                    className={`rounded-[3px] border px-1 py-0.5 ${SEVERITY_TONE[row.severity] ?? SEVERITY_TONE.initial}`}
+                    className={`rounded-md border px-1 py-0.5 ${SEVERITY_TONE[row.severity] ?? SEVERITY_TONE.initial}`}
                   >
                     {row.severityLabel} · 第{" "}
-                    <span className="tabular-nums">{row.occurrences}</span> 次
+                    <span className="num">{row.occurrences}</span> 次
                   </span>
                   <span className="text-subtle">
                     最近 {formatShenlunHubDateTime(row.lastAt)}
                   </span>
                 </div>
-                <p className="mt-1 text-[10px] leading-4 text-muted">
+                <p className="mt-1 text-2xs leading-4 text-muted">
                   归因：
                   {row.cause ? SHENLUN_ERROR_CAUSE_LABELS[row.cause] : "未归因"}
                   <span className="mx-1 text-subtle">·</span>
@@ -148,7 +148,7 @@ export function HubErrorBook({
             <Link
               href={slm16Href}
               prefetch={false}
-              className="text-[10px] text-accent underline decoration-line underline-offset-4 hover:text-ink"
+              className="text-2xs text-accent underline decoration-line underline-offset-4 hover:text-ink"
             >
               去 slm-16 新增、修改或撤销错题
             </Link>
@@ -157,7 +157,7 @@ export function HubErrorBook({
       )}
 
       <p
-        className={`mt-2 border-line pt-2 text-[10px] leading-5 text-subtle ${
+        className={`mt-2 border-line pt-2 text-2xs leading-5 text-subtle ${
           compact ? "border-t" : ""
         }`}
       >

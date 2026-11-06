@@ -2,13 +2,17 @@ import type { Metadata } from "next";
 import { io } from "next/cache";
 import { Suspense } from "react";
 import Link from "next/link";
-import { ArrowUpRight, Target } from "lucide-react";
+import { ArrowUpRight, Info, Target } from "lucide-react";
 import { VolumeAccuracyChart } from "@/components/charts/volume-accuracy-chart";
 import { DbErrorState, NoDataGuide, SectionEmpty } from "@/components/db-states";
-import { KpiCard } from "@/components/kpi-card";
 import { Panel } from "@/components/panel";
 import { Skeleton } from "@/components/states";
 import { SyncBanner } from "@/components/sync-banner";
+import { Badge } from "@/components/ui/badge";
+import { ButtonLink } from "@/components/ui/button";
+import { PageHeader } from "@/components/ui/page-header";
+import { SectionHeader } from "@/components/ui/section";
+import { Stat, StatRibbon } from "@/components/ui/stat";
 import { resolveSyncBanner } from "@/lib/sync-banner";
 import {
   EMPTY,
@@ -25,27 +29,28 @@ import { sheetTypeLabel } from "@/lib/sheet-type";
 import { cn } from "@/lib/cn";
 
 export const metadata: Metadata = {
-  title: "总览 · 考公仪表盘",
+  title: "总览",
 };
 
-function PageHeader() {
+function Header() {
   return (
-    <header className="flex flex-wrap items-start justify-between gap-3">
-      <div>
-        <h1 className="text-xl font-semibold tracking-tight">总览</h1>
-        <p className="mt-1 text-sm text-muted">
-          报告口径掌握度 + 单场行为，两个口径分列，不混算。
-        </p>
-      </div>
-      <nav className="flex items-center gap-3 text-xs text-muted">
-        <Link href="/trend" prefetch={false} className="hover:text-ink">
-          趋势
-        </Link>
-        <Link href="/modules" prefetch={false} className="hover:text-ink">
-          模块考点
-        </Link>
-      </nav>
-    </header>
+    <PageHeader
+      eyebrow="数据 / 总览"
+      title="学习总览"
+      description="报告口径掌握度 + 单场行为，两个口径分列，不混算。"
+      actions={
+        <>
+          <ButtonLink href="/trend" variant="secondary" size="sm">
+            趋势
+            <ArrowUpRight className="size-3" aria-hidden />
+          </ButtonLink>
+          <ButtonLink href="/modules" variant="secondary" size="sm">
+            模块考点
+            <ArrowUpRight className="size-3" aria-hidden />
+          </ButtonLink>
+        </>
+      }
+    />
   );
 }
 
@@ -62,14 +67,112 @@ function ScopeNotice({
   outlineBank: number | null;
 }) {
   return (
-    <div className="rounded-card border border-line bg-surface-2 px-3 py-2 text-xs leading-5 text-muted">
-      <span className="font-medium text-ink">口径</span>
-      <span className="mx-2 text-subtle">|</span>
-      报告口径 = {quizName ?? "报告快照缺失"}；折算分按{" "}
-      {blueprintName ?? "蓝图缺失"} {totalQuestions ?? "—"} 题自算；
-      覆盖率分母是题库量（{outlineBank === null ? "—" : formatInt(outlineBank)}），
-      不是考试题量。
+    <div className="flex items-start gap-2 border-l border-accent/40 pl-3 text-xs leading-5 text-muted">
+      <Info className="mt-0.5 size-3.5 shrink-0 text-accent" aria-hidden />
+      <p>
+        <span className="font-medium text-ink">口径</span>
+        <span className="mx-2 text-subtle">|</span>
+        报告口径 = {quizName ?? "报告快照缺失"}；折算分按{" "}
+        {blueprintName ?? "蓝图缺失"} {totalQuestions ?? "—"} 题自算；
+        覆盖率分母是题库量（
+        {outlineBank === null ? "—" : formatInt(outlineBank)}），
+        不是考试题量。
+      </p>
     </div>
+  );
+}
+
+function ScoreBoard({
+  forecast,
+  forecastTitle,
+  quizName,
+  capturedAt,
+  projectionScore,
+  projectionTitle,
+  blueprintName,
+  totalQuestions,
+  digitalLine,
+}: {
+  forecast: number | null;
+  forecastTitle: string;
+  quizName: string | null;
+  capturedAt: number | null;
+  projectionScore: number | null;
+  projectionTitle: string;
+  blueprintName: string | null;
+  totalQuestions: number | null;
+  digitalLine:
+    | {
+        module: string;
+        questionCount: number;
+        n: number | null;
+        accuracy: number | null;
+      }
+    | undefined;
+}) {
+  return (
+    <section
+      aria-label="两个口径的分数"
+      className="grid gap-px overflow-hidden rounded-card border border-line bg-line lg:grid-cols-2"
+    >
+      <div className="flex flex-col justify-between gap-8 bg-surface p-6 lg:p-8">
+        <div className="flex items-start justify-between gap-3">
+          <p className="text-xs text-muted">预测分</p>
+          <Badge tone="neutral">报告原值</Badge>
+        </div>
+        <div>
+          <p
+            className="font-display text-hero text-ink num"
+            title={
+              forecast === null
+                ? forecastTitle
+                : `${forecastTitle}（报告原值，页面四舍五入到 2 位）`
+            }
+          >
+            {formatScore(forecast, 2)}
+          </p>
+          <p className="mt-3 text-xs text-muted">
+            报告口径
+            <span className="mx-1.5 text-subtle">·</span>
+            {quizName ?? "报告快照缺失"}
+          </p>
+          <p className="mt-1 text-2xs text-subtle">
+            快照 {formatDate(capturedAt)}
+          </p>
+        </div>
+      </div>
+
+      <div className="flex flex-col justify-between gap-8 bg-surface p-6 lg:p-8">
+        <div className="flex items-start justify-between gap-3">
+          <p className="text-xs text-muted">江苏 A 折算分</p>
+          <Badge tone="accent">135 题加权</Badge>
+        </div>
+        <div>
+          <p
+            className="font-display text-hero text-ink num"
+            title={projectionTitle}
+          >
+            {formatScore(projectionScore, 2)}
+          </p>
+          <p className="mt-3 text-xs text-muted">
+            {blueprintName ?? "蓝图缺失"}
+            <span className="mx-1.5 text-subtle">·</span>
+            {totalQuestions ?? "—"} 题自算
+          </p>
+          <p className="mt-1 text-2xs text-subtle">
+            {digitalLine === undefined ? (
+              "数字推理无报告数据"
+            ) : (
+              <span className="num">
+                数字推理 {digitalLine.questionCount} 题 · n=
+                {digitalLine.n ?? "—"} ·{" "}
+                {formatPercent(digitalLine.accuracy, 1)}
+              </span>
+            )}
+          </p>
+        </div>
+      </div>
+    </section>
   );
 }
 
@@ -80,8 +183,8 @@ async function OverviewContent() {
 
   if (!result.ok) {
     return (
-      <div className="space-y-4">
-        <PageHeader />
+      <div className="space-y-6">
+        <Header />
         <DbErrorState detail={result.detail} />
       </div>
     );
@@ -96,8 +199,8 @@ async function OverviewContent() {
 
   if (data.snapshot === null && data.coverage === null) {
     return (
-      <div className="space-y-4">
-        <PageHeader />
+      <div className="space-y-6">
+        <Header />
         <SyncBanner state={syncBanner} />
         <NoDataGuide scope="报告快照" />
       </div>
@@ -120,11 +223,15 @@ async function OverviewContent() {
     forecast === null ? "报告快照缺失" : String(forecast);
 
   const projectionScore = projection?.score ?? null;
+  const projectionTitle =
+    projection === null
+      ? "蓝图缺失，无法折算"
+      : `${projection.blueprintName} · 加权正确 ${projection.weightedCorrect.toFixed(4)} / ${projection.totalQuestions} 题`;
   const digitalLine = projection?.lines.find((l) => l.module === "数字推理");
 
   return (
-    <div className="space-y-4">
-      <PageHeader />
+    <div className="space-y-6">
+      <Header />
       <SyncBanner state={syncBanner} />
       <ScopeNotice
         quizName={snapshot?.quizName ?? null}
@@ -133,84 +240,45 @@ async function OverviewContent() {
         outlineBank={coverage?.outlineBank ?? null}
       />
 
-      {/* ── 6 KPI ───────────────────────────────────────────────────── */}
-      <section
-        className="grid gap-3 sm:grid-cols-2 xl:grid-cols-3"
-        aria-label="核心指标"
-      >
-        <KpiCard
-          title="预测分"
-          value={formatScore(forecast, 2)}
-          valueTitle={
-            forecast === null
-              ? forecastTitle
-              : `${forecastTitle}（报告原值，页面四舍五入到 2 位）`
-          }
-          caption={
-            <span>
-              报告口径
-              <span className="mx-1 text-subtle">·</span>
-              {snapshot?.quizName ?? "报告快照缺失"}
-              <span className="mx-1 text-subtle">·</span>
-              快照 {formatDate(snapshot?.capturedAt)}
-            </span>
-          }
-        />
+      <ScoreBoard
+        forecast={forecast}
+        forecastTitle={forecastTitle}
+        quizName={snapshot?.quizName ?? null}
+        capturedAt={snapshot?.capturedAt ?? null}
+        projectionScore={projectionScore}
+        projectionTitle={projectionTitle}
+        blueprintName={projection?.blueprintName ?? null}
+        totalQuestions={projection?.totalQuestions ?? null}
+        digitalLine={digitalLine}
+      />
 
-        <KpiCard
-          title="江苏A折算分"
-          value={formatScore(projectionScore, 2)}
-          valueTitle={
-            projection === null
-              ? "蓝图缺失，无法折算"
-              : `${projection.blueprintName} · 加权正确 ${projection.weightedCorrect.toFixed(4)} / ${projection.totalQuestions} 题`
-          }
-          caption={
-            projection === null ? (
-              "蓝图缺失，无法折算"
-            ) : digitalLine === undefined ? (
-              "数字推理无报告数据"
-            ) : (
-              <span className="tabular-nums">
-                数字推理 {digitalLine.questionCount} 题按报告
-                {digitalLine.n === null ? "" : ` n=${digitalLine.n}`}
-                <span className="mx-1 text-subtle">·</span>
-                {formatPercent(digitalLine.accuracy, 1)}
-              </span>
-            )
-          }
-        />
-
-        <KpiCard
-          title="大纲覆盖率"
+      <StatRibbon label="核心指标" columns={4}>
+        <Stat
+          label="大纲覆盖率"
           value={percentValue(coverage?.coverage, 2)}
           unit="%"
-          valueTitle={
-            coverage
-              ? `${coverage.outlineAnswered} / ${coverage.outlineBank}`
-              : "无报告快照"
+          progress={
+            coverage === null ? undefined : Math.max(0, coverage.coverage * 100)
           }
-          caption={
+          progressLabel="大纲覆盖率"
+          note={
             coverage ? (
-              <span className="tabular-nums">
+              <span className="num">
                 {formatInt(coverage.outlineAnswered)}/
-                {formatInt(coverage.outlineBank)}，占题库比例
-                <span className="mx-1 text-subtle">·</span>
-                另 {formatInt(coverage.outsideOutline)} 题在大纲外
+                {formatInt(coverage.outlineBank)}，占题库比例 · 另{" "}
+                {formatInt(coverage.outsideOutline)} 题在大纲外
               </span>
             ) : (
               "无报告快照"
             )
           }
         />
-
-        <KpiCard
-          title="当前连续"
+        <Stat
+          label="当前连续"
           value={String(habits.streak.current)}
           unit="天"
-          valueTitle={`口径：${habits.streak.basis}；最长 ${habits.streak.longest} 天`}
-          caption={
-            <span className="tabular-nums">
+          note={
+            <span className="num">
               上次作答 {data.lastAnsweredDate ?? EMPTY}
               {data.daysSinceLastAnswered === null
                 ? ""
@@ -220,13 +288,11 @@ async function OverviewContent() {
             </span>
           }
         />
-
-        <KpiCard
-          title="本周题量"
+        <Stat
+          label="本周题量"
           value={formatInt(data.weekAnswered)}
           unit="题"
-          valueTitle={`本周（周一起）${data.weekAnswered} 题；按完成时间归日（Asia/Shanghai）`}
-          caption={
+          note={
             <span>
               本周（周一起）
               <span className="mx-1 text-subtle">·</span>
@@ -234,33 +300,32 @@ async function OverviewContent() {
             </span>
           }
         />
-
-        <KpiCard
-          title="错题负债"
+        <Stat
+          label="错题负债"
           value={percentValue(debt.debtRatio, 1)}
           unit="%"
-          valueTitle={
+          progress={
             debt.debtRatio === null
-              ? "缺报告快照，无法计算"
-              : `${debt.active} / ${debt.reportAnswerCount}`
+              ? undefined
+              : Math.max(0, debt.debtRatio * 100)
           }
-          caption={
-            <span className="tabular-nums">
-              活跃 {formatInt(debt.active)}/
-              {formatInt(debt.reportAnswerCount)}
+          progressLabel="错题负债"
+          note={
+            <span className="num">
+              活跃 {formatInt(debt.active)}/{formatInt(debt.reportAnswerCount)}
               <span className="mx-1 text-subtle">·</span>
               观测账龄（非实际错题年龄）
             </span>
           }
         />
-      </section>
+      </StatRibbon>
 
       {/* ── 近 30 天双轴 ────────────────────────────────────────────── */}
       <Panel
         title="近 30 天题量与正确率"
         description={
           window ? (
-            <span className="tabular-nums">
+            <span className="num">
               {window.start} → {window.end}
               <span className="mx-1 text-subtle">·</span>
               共 {formatInt(window.answered)} 题
@@ -276,14 +341,30 @@ async function OverviewContent() {
       >
         {window ? (
           <>
+            <div className="mb-4 flex flex-wrap items-center gap-4 text-2xs text-subtle">
+              <span className="inline-flex items-center gap-1.5">
+                <span
+                  className="h-2 w-2 rounded-sm bg-accent/40"
+                  aria-hidden
+                />
+                题量
+              </span>
+              <span className="inline-flex items-center gap-1.5">
+                <span
+                  className="h-0.5 w-4 rounded-full bg-accent"
+                  aria-hidden
+                />
+                正确率
+              </span>
+              <span className="ml-auto">无作答日留空，不补 0</span>
+            </div>
             <VolumeAccuracyChart
               data={window.points}
               height={240}
               ariaLabel={`近 30 天日题量与正确率，${window.start} 至 ${window.end}，共 ${window.answered} 题`}
             />
-            <p className="mt-2 text-xs leading-5 text-subtle">
-              柱 = 当日作答数；线 = 当日正确率（correct/answered）；
-              无作答日留空，不补 0。
+            <p className="mt-3 text-2xs leading-5 text-subtle">
+              柱 = 当日作答数；线 = 当日正确率（correct/answered）。
             </p>
           </>
         ) : (
@@ -295,23 +376,23 @@ async function OverviewContent() {
         )}
       </Panel>
 
-      <div className="grid gap-4 xl:grid-cols-2">
+      <div className="grid gap-8 xl:grid-cols-2">
         {/* ── Top5 待修考点 ─────────────────────────────────────────── */}
-        <Panel
-          title="Top5 待修考点"
-          description="按优先级指数降序；指数只用于排序，不是提分预测"
-          className="min-w-0"
-          actions={
-            <Link
-              href="/modules"
-              className="inline-flex items-center gap-1 text-xs text-accent hover:underline"
-            >
-              全部考点
-              <ArrowUpRight className="size-3" aria-hidden />
-            </Link>
-          }
-          bodyClassName="p-0"
-        >
+        <section className="min-w-0" aria-labelledby="top-roi-title">
+          <SectionHeader
+            id="top-roi-title"
+            title="Top5 待修考点"
+            description="按优先级指数降序；指数只用于排序，不是提分预测"
+            actions={
+              <Link
+                href="/modules"
+                className="inline-flex items-center gap-1 text-xs text-accent transition-colors hover:text-accent-strong"
+              >
+                全部考点
+                <ArrowUpRight className="size-3" aria-hidden />
+              </Link>
+            }
+          />
           {topRoi.length === 0 ? (
             <SectionEmpty
               title="暂无可排序考点"
@@ -321,23 +402,23 @@ async function OverviewContent() {
           ) : (
             <ol className="divide-y divide-line">
               {topRoi.map((row) => (
-                <li key={row.keypointId} className="px-4 py-3">
+                <li key={row.keypointId} className="py-4">
                   <div className="flex items-start justify-between gap-3">
-                    <div className="flex min-w-0 items-start gap-2">
-                      <span className="mt-0.5 inline-flex size-5 shrink-0 items-center justify-center rounded-[4px] bg-surface-2 text-[11px] font-medium tabular-nums text-muted">
+                    <div className="flex min-w-0 items-start gap-3">
+                      <span className="mt-0.5 grid size-6 shrink-0 place-items-center rounded-md bg-surface-2 font-mono text-xs num text-muted">
                         {row.rank}
                       </span>
                       <div className="min-w-0">
                         <p className="truncate text-sm font-medium text-ink">
                           {row.name}
                           {row.lowSample ? (
-                            <span className="ml-2 rounded-[3px] bg-surface-2 px-1 py-0.5 text-[10px] font-normal text-subtle">
+                            <Badge tone="warning" className="ml-2">
                               样本不足
-                            </span>
+                            </Badge>
                           ) : null}
                         </p>
                         <p
-                          className="truncate text-xs text-subtle"
+                          className="truncate text-2xs text-subtle"
                           title={row.path}
                         >
                           {row.path}
@@ -345,32 +426,32 @@ async function OverviewContent() {
                       </div>
                     </div>
                     <span
-                      className="shrink-0 font-mono text-[11px] tabular-nums text-subtle"
+                      className="shrink-0 font-mono text-2xs num text-subtle"
                       title="优先级指数：排序用，不是提分预测"
                     >
                       {formatIndex(row.roi)}
                     </span>
                   </div>
 
-                  <div className="mt-2 flex flex-wrap gap-x-4 gap-y-1 pl-7 text-xs text-muted">
+                  <div className="mt-2 flex flex-wrap gap-x-4 gap-y-1 pl-9 text-xs text-muted">
                     <span>
                       缺口{" "}
-                      <span className="tabular-nums text-negative">
+                      <span className="num text-negative">
                         {(row.gap * 100).toFixed(1)}pt
                       </span>
                     </span>
                     <span>
-                      n <span className="tabular-nums text-ink">{row.n}</span>
+                      n <span className="num text-ink">{row.n}</span>
                     </span>
                     <span>
                       正确率{" "}
-                      <span className="tabular-nums text-ink">
+                      <span className="num text-ink">
                         {formatPercent(row.rawAccuracy, 1)}
                       </span>
                     </span>
                     <span>
                       目标{" "}
-                      <span className="tabular-nums text-ink">
+                      <span className="num text-ink">
                         {formatPercent(row.target, 0)}
                       </span>
                     </span>
@@ -379,15 +460,15 @@ async function OverviewContent() {
               ))}
             </ol>
           )}
-        </Panel>
+        </section>
 
         {/* ── 最近 5 场 ─────────────────────────────────────────────── */}
-        <Panel
-          title="最近 5 场"
-          description="按最后更新时间倒序；未完成场次不显示分数"
-          className="min-w-0"
-          bodyClassName="p-0"
-        >
+        <section className="min-w-0" aria-labelledby="recent-sessions-title">
+          <SectionHeader
+            id="recent-sessions-title"
+            title="最近 5 场"
+            description="按最后更新时间倒序；未完成场次不显示分数"
+          />
           {recentSessions.length === 0 ? (
             <SectionEmpty
               title="暂无练习记录"
@@ -407,7 +488,7 @@ async function OverviewContent() {
                 return (
                   <li
                     key={session.exerciseId}
-                    className="flex items-start justify-between gap-3 px-4 py-3"
+                    className="flex items-start justify-between gap-3 py-4"
                   >
                     <div className="min-w-0">
                       <p
@@ -416,16 +497,16 @@ async function OverviewContent() {
                       >
                         {session.name}
                       </p>
-                      <p className="mt-0.5 flex flex-wrap items-center gap-x-2 text-xs text-subtle">
+                      <p className="mt-1 flex flex-wrap items-center gap-x-2 text-2xs text-subtle">
                         <span>{sheetTypeLabel(session.sheetType)}</span>
                         <span aria-hidden>·</span>
-                        <span className="tabular-nums">
+                        <span className="num">
                           {formatDateTime(session.updatedTime)}
                         </span>
                         {done && session.questionCount > 0 ? (
                           <>
                             <span aria-hidden>·</span>
-                            <span className="tabular-nums">
+                            <span className="num">
                               答 {session.answerCount}/{session.questionCount}
                             </span>
                           </>
@@ -434,7 +515,7 @@ async function OverviewContent() {
                     </div>
                     <span
                       className={cn(
-                        "shrink-0 text-sm font-medium tabular-nums",
+                        "shrink-0 text-sm font-medium num",
                         done ? "text-ink" : "text-subtle",
                       )}
                       title={
@@ -452,16 +533,16 @@ async function OverviewContent() {
               })}
             </ul>
           )}
-        </Panel>
+        </section>
       </div>
 
-      <footer className="flex flex-wrap items-center justify-between gap-x-4 gap-y-1 border-t border-line pt-3 text-xs text-subtle">
+      <footer className="flex flex-wrap items-center justify-between gap-x-4 gap-y-1 border-t border-line pt-4 text-2xs text-subtle">
         <span className="inline-flex items-center gap-1">
           <Target className="size-3" aria-hidden />
           活跃日 {habits.activeDays.any}（有记录）/ {habits.activeDays.answered}
           （有作答）
         </span>
-        <span className="tabular-nums">
+        <span className="num">
           报告快照 {formatDateTime(data.reportSnapshotAt)}
           <span className="mx-1">·</span>
           汇总重算 {formatDateTime(data.rollupAt)}
@@ -475,22 +556,28 @@ async function OverviewContent() {
 
 function OverviewSkeleton() {
   return (
-    <div className="space-y-4">
-      <PageHeader />
-      <Skeleton className="h-9" />
-      <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
-        {Array.from({ length: 6 }).map((_, index) => (
-          <div
-            key={index}
-            className="rounded-card border border-line bg-surface p-4"
-          >
-            <Skeleton lines={1} />
-            <Skeleton className="mt-3 h-9" />
+    <div className="space-y-6">
+      <Header />
+      <Skeleton className="h-10" />
+      <div className="grid gap-px overflow-hidden rounded-card border border-line bg-line lg:grid-cols-2">
+        {Array.from({ length: 2 }).map((_, index) => (
+          <div key={index} className="bg-surface p-6 lg:p-8">
+            <Skeleton lines={1} className="w-24" />
+            <Skeleton className="mt-8 h-16 w-44" />
+            <Skeleton lines={2} className="mt-4" />
+          </div>
+        ))}
+      </div>
+      <div className="grid gap-px overflow-hidden rounded-card border border-line bg-line sm:grid-cols-2 xl:grid-cols-4">
+        {Array.from({ length: 4 }).map((_, index) => (
+          <div key={index} className="bg-surface p-5">
+            <Skeleton lines={1} className="w-20" />
+            <Skeleton className="mt-4 h-8 w-28" />
             <Skeleton lines={2} className="mt-3" />
           </div>
         ))}
       </div>
-      <Skeleton className="h-[300px]" />
+      <Skeleton className="h-[320px]" />
     </div>
   );
 }

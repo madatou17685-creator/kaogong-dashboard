@@ -10,7 +10,7 @@ export function UnknownBlock({ block }: { block: RawUnknownBlock }) {
       <summary className="cursor-pointer text-xs text-muted">
         未支持的块：{block.type}（{block.id}）
       </summary>
-      <pre className="mt-3 max-h-96 overflow-auto whitespace-pre-wrap break-words text-[11px] leading-5 text-subtle">
+      <pre className="mt-3 max-h-96 overflow-auto whitespace-pre-wrap break-words text-xs leading-5 text-subtle">
         {JSON.stringify(block, null, 2)}
       </pre>
     </details>

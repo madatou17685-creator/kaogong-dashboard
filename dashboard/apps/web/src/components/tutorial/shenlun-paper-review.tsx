@@ -155,86 +155,86 @@ export function ShenlunPaperReview({
   return (
     <section className="rounded-card border border-line bg-surface p-4 sm:p-5">
       <header className="border-b border-line pb-3">
-        <p className="text-[11px] tracking-wide text-subtle">
+        <p className="text-xs tracking-wide text-subtle">
           全卷复盘 · {block.paperId}
         </p>
         <h2 className="mt-1 text-base font-semibold tracking-tight text-ink">
           {block.paperTitle}
         </h2>
-        <p className="mt-1 text-[11px] leading-5 text-subtle">
+        <p className="mt-1 text-xs leading-5 text-subtle">
           只聚合每题最新一次作答；人工逐点复盘，不计算正确率、AI 分或预测分。
         </p>
       </header>
 
       {!snapshot.ready ? (
-        <p className="mt-4 text-[11px] text-muted">正在读取本机学习记录…</p>
+        <p className="mt-4 text-xs text-muted">正在读取本机学习记录…</p>
       ) : (
         <>
           {snapshot.error ? (
             <p
               role="alert"
-              className="mt-4 rounded-[4px] border border-negative/40 bg-negative/10 px-2 py-2 text-[11px] leading-5 text-negative"
+              className="mt-4 rounded-md border border-negative/40 bg-negative/10 px-2 py-2 text-xs leading-5 text-negative"
             >
               {snapshot.error}
             </p>
           ) : null}
 
           <dl className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-4">
-            <div className="rounded-[6px] border border-line bg-surface-2 px-3 py-2">
-              <dt className="text-[11px] text-subtle">已作答</dt>
+            <div className="rounded-lg border border-line bg-surface-2 px-3 py-2">
+              <dt className="text-xs text-subtle">已作答</dt>
               <dd
-                className="mt-1 text-sm font-semibold tabular-nums text-ink"
+                className="mt-1 text-sm font-semibold num text-ink"
                 data-shenlun-stat="answered"
               >
                 {stats.answeredQuestions}/{stats.totalQuestions}
               </dd>
-              <p className="mt-0.5 text-[10px] text-subtle">至少提交一次</p>
+              <p className="mt-0.5 text-2xs text-subtle">至少提交一次</p>
             </div>
-            <div className="rounded-[6px] border border-line bg-surface-2 px-3 py-2">
-              <dt className="text-[11px] text-subtle">完成复盘</dt>
+            <div className="rounded-lg border border-line bg-surface-2 px-3 py-2">
+              <dt className="text-xs text-subtle">完成复盘</dt>
               <dd
-                className="mt-1 text-sm font-semibold tabular-nums text-ink"
+                className="mt-1 text-sm font-semibold num text-ink"
                 data-shenlun-stat="reviewed"
               >
                 {stats.reviewedQuestions}/{stats.totalQuestions}
               </dd>
-              <p className="mt-0.5 text-[10px] text-subtle">最新一次全部评点</p>
+              <p className="mt-0.5 text-2xs text-subtle">最新一次全部评点</p>
             </div>
-            <div className="rounded-[6px] border border-line bg-surface-2 px-3 py-2">
-              <dt className="text-[11px] text-subtle">待自评项</dt>
+            <div className="rounded-lg border border-line bg-surface-2 px-3 py-2">
+              <dt className="text-xs text-subtle">待自评项</dt>
               <dd
-                className="mt-1 text-sm font-semibold tabular-nums text-ink"
+                className="mt-1 text-sm font-semibold num text-ink"
                 data-shenlun-stat="unreviewed"
               >
                 {stats.unreviewedPointCount}
               </dd>
-              <p className="mt-0.5 text-[10px] text-subtle">
+              <p className="mt-0.5 text-2xs text-subtle">
                 当前版本最新稿尚未评点
               </p>
             </div>
-            <div className="rounded-[6px] border border-line bg-surface-2 px-3 py-2">
-              <dt className="text-[11px] text-subtle">待改进项</dt>
+            <div className="rounded-lg border border-line bg-surface-2 px-3 py-2">
+              <dt className="text-xs text-subtle">待改进项</dt>
               <dd
-                className="mt-1 text-sm font-semibold tabular-nums text-ink"
+                className="mt-1 text-sm font-semibold num text-ink"
                 data-shenlun-stat="pending"
               >
                 {stats.pendingReviewPoints}
               </dd>
-              <p className="mt-0.5 text-[10px] text-subtle">
+              <p className="mt-0.5 text-2xs text-subtle">
                 最新稿 partial / missed / 待改进
               </p>
             </div>
-            <div className="rounded-[6px] border border-line bg-surface-2 px-3 py-2">
-              <dt className="text-[11px] text-subtle">人工判断覆盖</dt>
+            <div className="rounded-lg border border-line bg-surface-2 px-3 py-2">
+              <dt className="text-xs text-subtle">人工判断覆盖</dt>
               <dd
-                className="mt-1 text-sm font-semibold tabular-nums text-ink"
+                className="mt-1 text-sm font-semibold num text-ink"
                 data-shenlun-stat="coverage"
               >
                 {stats.selfCoverage === null
                   ? "—"
                   : `${stats.coveredPointCount}/${stats.reviewedPointCount}`}
               </dd>
-              <p className="mt-0.5 text-[10px] text-subtle">
+              <p className="mt-0.5 text-2xs text-subtle">
                 覆盖 / 已评 · 不是正确率或得分
               </p>
             </div>
@@ -246,7 +246,7 @@ export function ShenlunPaperReview({
                 申论全卷每题最新作答、逐项复盘与相邻稿版本状态
               </caption>
               <thead>
-                <tr className="border-b border-line text-[11px] text-subtle">
+                <tr className="border-b border-line text-xs text-subtle">
                   <th scope="col" className="px-2 py-2 font-medium">
                     题
                   </th>
@@ -291,11 +291,11 @@ export function ShenlunPaperReview({
                       className="border-b border-line/60 last:border-0 align-top"
                     >
                       <td className="px-2 py-2">
-                        <p className="tabular-nums text-muted">
+                        <p className="num text-muted">
                           {row.question.ordinal}
                         </p>
                         <p className="mt-0.5 text-ink">{row.question.title}</p>
-                        <p className="mt-0.5 text-[10px] text-subtle">
+                        <p className="mt-0.5 text-2xs text-subtle">
                           rubric {row.question.rubricVersion} · 内容点{" "}
                           {row.question.points.length} · 篇章维度{" "}
                           {row.question.essayCriteria.length} · 答案{" "}
@@ -305,10 +305,10 @@ export function ShenlunPaperReview({
                       <td className="px-2 py-2 text-muted">
                         {row.latest ? (
                           <>
-                            <span className="tabular-nums">
+                            <span className="num">
                               {formatTutorialTime(row.latest.submittedAt)}
                             </span>
-                            <p className="mt-0.5 text-[10px] text-subtle">
+                            <p className="mt-0.5 text-2xs text-subtle">
                               共 {row.attempts.length} 稿 ·{" "}
                               {row.currentLatest ? "当前版本" : "历史版本"}
                             </p>
@@ -317,17 +317,17 @@ export function ShenlunPaperReview({
                           <span className="text-subtle">未作答</span>
                         )}
                       </td>
-                      <td className="px-2 py-2 tabular-nums text-muted">
+                      <td className="px-2 py-2 num text-muted">
                         {row.latest
                           ? `${row.latest.logicalCharacterCount} 字 / ${row.latest.usedCellCount} 格`
                           : "—"}
                       </td>
-                      <td className="px-2 py-2 tabular-nums text-muted">
+                      <td className="px-2 py-2 num text-muted">
                         {row.latest
                           ? formatDuration(row.latest.durationSeconds)
                           : "—"}
                       </td>
-                      <td className="px-2 py-2 tabular-nums text-muted">
+                      <td className="px-2 py-2 num text-muted">
                         {row.currentLatest
                           ? `${row.state.reviewedPointCount}/${
                               row.question.points.length +
@@ -380,7 +380,7 @@ export function ShenlunPaperReview({
                       <td className="px-2 py-2">
                         {row.currentLatest ? (
                           row.state.reviewedPointCount > 0 ? (
-                            <span className="tabular-nums text-muted">
+                            <span className="num text-muted">
                               {row.state.coveredPointCount}/
                               {row.state.reviewedPointCount}
                             </span>
@@ -391,7 +391,7 @@ export function ShenlunPaperReview({
                           <span className="text-subtle">—</span>
                         )}
                       </td>
-                      <td className="px-2 py-2 text-[11px]">
+                      <td className="px-2 py-2 text-xs">
                         {row.comparison ? (
                           row.comparison.comparable ? (
                             <span className="text-accent">
@@ -431,8 +431,8 @@ export function ShenlunPaperReview({
           </div>
 
           {rows.some((row) => row.unreviewedPointIds.length > 0) ? (
-            <div className="mt-3 rounded-[6px] border border-accent/30 bg-accent/5 p-3">
-              <h3 className="text-[11px] font-medium text-ink">
+            <div className="mt-3 rounded-lg border border-accent/30 bg-accent/5 p-3">
+              <h3 className="text-xs font-medium text-ink">
                 先完成自评（每题当前版本）
               </h3>
               <ul className="mt-2 space-y-1.5">
@@ -442,7 +442,7 @@ export function ShenlunPaperReview({
                       <Link
                         href={`${basePath}/c2-p${row.question.ordinal}#shenlun-point-${pointId}`}
                         prefetch={false}
-                        className="text-[11px] text-muted hover:text-accent"
+                        className="text-xs text-muted hover:text-accent"
                       >
                         第 {row.question.ordinal} 题 ·{" "}
                         {row.labels.get(pointId) ?? pointId} · 未评
@@ -455,8 +455,8 @@ export function ShenlunPaperReview({
           ) : null}
 
           {rows.some((row) => row.pendingPointIds.length > 0) ? (
-            <div className="mt-3 rounded-[6px] border border-line bg-surface-2 p-3">
-              <h3 className="text-[11px] font-medium text-ink">
+            <div className="mt-3 rounded-lg border border-line bg-surface-2 p-3">
+              <h3 className="text-xs font-medium text-ink">
                 待改进条目（每题当前版本最新稿）
               </h3>
               <ul className="mt-2 space-y-1.5">
@@ -470,7 +470,7 @@ export function ShenlunPaperReview({
                         <Link
                           href={`${basePath}/c2-p${row.question.ordinal}#shenlun-point-${pointId}`}
                           prefetch={false}
-                          className="text-[11px] text-muted hover:text-accent"
+                          className="text-xs text-muted hover:text-accent"
                         >
                           第 {row.question.ordinal} 题 ·{" "}
                           {row.labels.get(pointId) ?? pointId} ·{" "}
@@ -489,10 +489,10 @@ export function ShenlunPaperReview({
           ) : null}
 
           {topCauses.length > 0 ? (
-            <div className="mt-3 flex flex-wrap items-baseline gap-x-3 gap-y-1 rounded-[6px] border border-line bg-surface-2 px-3 py-2 text-[10px] text-muted">
+            <div className="mt-3 flex flex-wrap items-baseline gap-x-3 gap-y-1 rounded-lg border border-line bg-surface-2 px-3 py-2 text-2xs text-muted">
               <span className="font-medium text-ink">当前版本高频错因</span>
               {topCauses.map(([cause, count]) => (
-                <span key={cause} className="tabular-nums">
+                <span key={cause} className="num">
                   {CAUSE_LABELS[cause] ?? cause} × {count}
                 </span>
               ))}
@@ -505,12 +505,12 @@ export function ShenlunPaperReview({
           {orphans.length > 0 ? (
             <div
               data-shenlun-orphans
-              className="mt-3 rounded-[6px] border border-accent/30 bg-accent/5 p-3"
+              className="mt-3 rounded-lg border border-accent/30 bg-accent/5 p-3"
             >
-              <h3 className="text-[11px] font-medium text-ink">
+              <h3 className="text-xs font-medium text-ink">
                 本机还有 {orphans.length} 组旧作答不属于当前卷
               </h3>
-              <p className="mt-1 text-[10px] leading-4 text-muted">
+              <p className="mt-1 text-2xs leading-4 text-muted">
                 内容更新或换题后，这些记录仍按原 questionKey 保留在本机；
                 不删除、不并入上方统计，也不参与相邻稿比较。
               </p>
@@ -518,7 +518,7 @@ export function ShenlunPaperReview({
                 {orphans.map((orphan) => (
                   <li
                     key={orphan.questionKey}
-                    className="text-[10px] tabular-nums text-muted"
+                    className="text-2xs num text-muted"
                   >
                     <code className="break-all">{orphan.questionKey}</code> ·{" "}
                     {orphan.attemptCount} 稿 · 最近{" "}
@@ -531,7 +531,7 @@ export function ShenlunPaperReview({
         </>
       )}
 
-      <footer className="mt-4 border-t border-line pt-3 text-[11px] leading-5 text-subtle">
+      <footer className="mt-4 border-t border-line pt-3 text-xs leading-5 text-subtle">
         本题卷共 {block.materialCount} 份材料 / {block.questionCount} 道题 /{" "}
         {block.referenceCount} 份参考答案（同源组 {block.referenceGroups.length}）/{" "}
         {block.rubricPointCount} 个内容点 /{" "}

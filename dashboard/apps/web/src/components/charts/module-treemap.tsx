@@ -122,7 +122,7 @@ export function ModuleTreemap({
         ariaLabel ??
         `六模块题库量 Treemap，合计 ${sum} 题；颜色越深缺口越大`
       }
-      className="relative w-full overflow-hidden rounded-[6px] border border-line"
+      className="relative w-full overflow-hidden rounded-lg border border-line"
       style={{ height }}
     >
       {tiles.map((tile) => {
@@ -147,17 +147,17 @@ export function ModuleTreemap({
             <p
               className={cn(
                 "truncate text-[12px] font-semibold text-ink",
-                showDetails ? undefined : "text-[10px]",
+                showDetails ? undefined : "text-2xs",
               )}
             >
               {tile.datum.name}
             </p>
             {showDetails ? (
               <>
-                <p className="mt-0.5 text-[10px] tabular-nums text-muted">
+                <p className="mt-0.5 text-2xs num text-muted">
                   覆盖 {formatPercent(tile.datum.coverage, 1)}
                 </p>
-                <p className="text-[10px] tabular-nums text-subtle">
+                <p className="text-2xs num text-subtle">
                   {gapPt <= 0 ? "缺口 0 · 达标" : `缺口 ${gapPt.toFixed(1)}pt`}
                 </p>
               </>

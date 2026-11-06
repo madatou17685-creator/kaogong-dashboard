@@ -21,13 +21,13 @@ const SYNC_COMMANDS = [
 
 function CommandList({ commands }: { commands: readonly string[] }) {
   return (
-    <ol className="mx-auto mt-3 w-full max-w-md space-y-1 text-left">
+    <ol className="mx-auto mt-4 w-full max-w-lg overflow-hidden rounded-lg border border-line bg-surface-2 text-left">
       {commands.map((command, index) => (
         <li
           key={command}
-          className="flex items-baseline gap-2 rounded-[6px] bg-surface-2 px-3 py-1.5 font-mono text-[11px] leading-5 text-muted"
+          className="flex items-baseline gap-2 border-b border-line/60 px-3 py-2 font-mono text-xs leading-5 text-muted last:border-b-0"
         >
-          <span className="text-subtle">{index + 1}.</span>
+          <span className="w-4 shrink-0 text-subtle">{index + 1}.</span>
           <code className="break-all">{command}</code>
         </li>
       ))}
@@ -42,11 +42,11 @@ export function DbErrorState({ detail }: { detail?: string }) {
       message="页面没有读库，因为库文件不存在或无法打开。先建库并回填，再刷新本页。"
       detail={detail}
       retry={
-        <div className="flex flex-wrap items-center gap-3">
+        <div className="space-y-3">
           <CommandList commands={SYNC_COMMANDS.slice(0, 2)} />
           <Link
             href="/settings"
-            className="mt-2 inline-flex items-center gap-1 text-xs text-accent hover:underline"
+            className="inline-flex h-9 items-center rounded-lg border border-line bg-surface px-3 text-xs text-ink transition-colors hover:border-line-strong hover:bg-surface-2"
           >
             查看设置与数据口径
           </Link>
@@ -58,7 +58,7 @@ export function DbErrorState({ detail }: { detail?: string }) {
 
 export function NoDataGuide({ scope }: { scope: string }) {
   return (
-    <section className="rounded-card border border-line bg-surface px-4 py-8">
+    <section className="rounded-card border border-line bg-surface px-5 py-10">
       <EmptyState
         icon={<Database className="size-5" aria-hidden />}
         title="还没有学习数据"
@@ -70,9 +70,11 @@ export function NoDataGuide({ scope }: { scope: string }) {
         }
       />
       <CommandList commands={SYNC_COMMANDS} />
-      <p className="mt-4 text-center text-xs text-subtle">
+      <p className="mt-5 text-center text-xs text-subtle">
         只需回填一次；之后用{" "}
-        <code className="font-mono text-muted">npm run sync -- --incremental</code>{" "}
+        <code className="rounded bg-surface-2 px-1.5 py-0.5 font-mono text-muted">
+          npm run sync -- --incremental
+        </code>{" "}
         增量更新。
       </p>
     </section>
@@ -97,7 +99,7 @@ export function SectionEmpty({
         <>
           {description}
           {command ? (
-            <span className="mt-2 flex items-center justify-center gap-1 font-mono text-[11px] text-subtle">
+            <span className="mt-2 flex items-center justify-center gap-1 font-mono text-xs text-subtle">
               <TerminalSquare className="size-3" aria-hidden />
               {command}
             </span>

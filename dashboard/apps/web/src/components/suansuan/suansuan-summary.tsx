@@ -136,7 +136,7 @@ export function SuansuanSummary({
   return (
     <div className="space-y-4" data-suansuan-summary>
       <section className="rounded-card border border-line bg-surface p-4">
-        <p className="text-[11px] tracking-wide text-accent">本组完成</p>
+        <p className="text-xs tracking-wide text-accent">本组完成</p>
         <h1 className="mt-1 text-lg font-semibold text-ink">
           {suansuanConfigLabel(config)}
         </h1>
@@ -147,37 +147,37 @@ export function SuansuanSummary({
         </p>
 
         <dl className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-4">
-          <div className="rounded-[6px] border border-line bg-surface-2 px-3 py-2">
-            <dt className="text-[11px] text-muted">本组正确率</dt>
-            <dd className="mt-1 text-2xl font-semibold tabular-nums text-ink">
+          <div className="rounded-lg border border-line bg-surface-2 px-3 py-2">
+            <dt className="text-xs text-muted">本组正确率</dt>
+            <dd className="mt-1 text-2xl font-semibold num text-ink">
               {accuracyText}
             </dd>
-            <dd className="mt-0.5 text-[10px] text-subtle">
+            <dd className="mt-0.5 text-2xs text-subtle">
               {correct} / {answered}，n={answered}
             </dd>
           </div>
-          <div className="rounded-[6px] border border-line bg-surface-2 px-3 py-2">
-            <dt className="text-[11px] text-muted">未作答</dt>
-            <dd className="mt-1 text-2xl font-semibold tabular-nums text-ink">
+          <div className="rounded-lg border border-line bg-surface-2 px-3 py-2">
+            <dt className="text-xs text-muted">未作答</dt>
+            <dd className="mt-1 text-2xl font-semibold num text-ink">
               {skipped}
             </dd>
-            <dd className="mt-0.5 text-[10px] text-subtle">
+            <dd className="mt-0.5 text-2xs text-subtle">
               共 {session.itemCount} 题；跳过不计作答
             </dd>
           </div>
-          <div className="rounded-[6px] border border-line bg-surface-2 px-3 py-2">
-            <dt className="text-[11px] text-muted">有效用时</dt>
-            <dd className="mt-1 text-2xl font-semibold tabular-nums text-ink">
+          <div className="rounded-lg border border-line bg-surface-2 px-3 py-2">
+            <dt className="text-xs text-muted">有效用时</dt>
+            <dd className="mt-1 text-2xl font-semibold num text-ink">
               {formatSuansuanDuration(activeMs)}
             </dd>
-            <dd className="mt-0.5 text-[10px] text-subtle">暂停与后台不计</dd>
+            <dd className="mt-0.5 text-2xs text-subtle">暂停与后台不计</dd>
           </div>
-          <div className="rounded-[6px] border border-line bg-surface-2 px-3 py-2">
-            <dt className="text-[11px] text-muted">单题中位用时</dt>
-            <dd className="mt-1 text-2xl font-semibold tabular-nums text-ink">
+          <div className="rounded-lg border border-line bg-surface-2 px-3 py-2">
+            <dt className="text-xs text-muted">单题中位用时</dt>
+            <dd className="mt-1 text-2xl font-semibold num text-ink">
               {median === null ? "—" : formatSuansuanDuration(median)}
             </dd>
-            <dd className="mt-0.5 text-[10px] text-subtle">
+            <dd className="mt-0.5 text-2xs text-subtle">
               只取已作答且 &gt;0ms
             </dd>
           </div>
@@ -197,7 +197,7 @@ export function SuansuanSummary({
               按分节统计本组有效用时、错题数与网页优秀/及格标准
             </caption>
             <thead>
-              <tr className="border-b border-line text-left text-[11px] text-muted">
+              <tr className="border-b border-line text-left text-xs text-muted">
                 <th scope="col" className="py-2 pr-2 font-medium">
                   分节
                 </th>
@@ -230,34 +230,34 @@ export function SuansuanSummary({
                   >
                     {SUANSUAN_SECTION_LABELS[row.section]}
                   </th>
-                  <td className="py-2 pr-2 text-right tabular-nums">
+                  <td className="py-2 pr-2 text-right num">
                     {row.stats.count}
                   </td>
-                  <td className="py-2 pr-2 text-right tabular-nums">
+                  <td className="py-2 pr-2 text-right num">
                     {formatSuansuanDuration(row.stats.activeMs)}
                   </td>
-                  <td className="py-2 pr-2 text-right tabular-nums">
+                  <td className="py-2 pr-2 text-right num">
                     {row.wrongCount}
                   </td>
-                  <td className="py-2 pr-2 text-right tabular-nums text-subtle">
+                  <td className="py-2 pr-2 text-right num text-subtle">
                     {row.rubric === null ? (
                       "—"
                     ) : (
                       <>
                         {`${formatSuansuanDuration(row.rubric.web.excellent.seconds * 1000)} / 错≤${row.rubric.web.excellent.maxWrong}`}
-                        <span className="block text-[10px]">
+                        <span className="block text-2xs">
                           {`材料 ${formatSuansuanDuration(row.rubric.material.excellent.seconds * 1000)} +${formatSuansuanDuration((row.rubric.web.excellent.seconds - row.rubric.material.excellent.seconds) * 1000)}`}
                         </span>
                       </>
                     )}
                   </td>
-                  <td className="py-2 pr-2 text-right tabular-nums text-subtle">
+                  <td className="py-2 pr-2 text-right num text-subtle">
                     {row.rubric === null ? (
                       "—"
                     ) : (
                       <>
                         {`${formatSuansuanDuration(row.rubric.web.pass.seconds * 1000)} / 错≤${row.rubric.web.pass.maxWrong}`}
-                        <span className="block text-[10px]">
+                        <span className="block text-2xs">
                           {`材料 ${formatSuansuanDuration(row.rubric.material.pass.seconds * 1000)} +${formatSuansuanDuration((row.rubric.web.pass.seconds - row.rubric.material.pass.seconds) * 1000)}`}
                         </span>
                       </>
@@ -270,7 +270,7 @@ export function SuansuanSummary({
                       <span className={levelTone(row.evaluation.label)}>
                         {row.evaluation.label}
                         {row.evaluation.level === "keep" ? (
-                          <span className="block text-[10px] text-subtle">
+                          <span className="block text-2xs text-subtle">
                             {row.evaluation.detail}
                           </span>
                         ) : null}
@@ -306,17 +306,17 @@ export function SuansuanSummary({
               return (
                 <li
                   key={item.questionId}
-                  className="rounded-[6px] border border-line bg-surface-2 px-3 py-2.5"
+                  className="rounded-lg border border-line bg-surface-2 px-3 py-2.5"
                 >
                   <div className="flex flex-wrap items-start justify-between gap-2">
-                    <p className="font-mono text-sm tabular-nums text-ink">
+                    <p className="font-mono text-sm num text-ink">
                       {describeQuestion(question)}
                     </p>
                     <span
                       className={
                         skippedItem
-                          ? "inline-flex items-center gap-1 text-[11px] text-subtle"
-                          : "inline-flex items-center gap-1 text-[11px] text-negative"
+                          ? "inline-flex items-center gap-1 text-xs text-subtle"
+                          : "inline-flex items-center gap-1 text-xs text-negative"
                       }
                     >
                       {skippedItem ? null : (
@@ -328,20 +328,20 @@ export function SuansuanSummary({
                   <dl className="mt-2 grid gap-1 text-xs sm:grid-cols-2">
                     <div className="flex gap-2">
                       <dt className="shrink-0 text-muted">你的答案</dt>
-                      <dd className="tabular-nums text-ink">
+                      <dd className="num text-ink">
                         {skippedItem ? "未作答" : item.userText || "—"}
                       </dd>
                     </div>
                     <div className="flex gap-2">
                       <dt className="shrink-0 text-muted">参考答案</dt>
-                      <dd className="tabular-nums text-ink">
+                      <dd className="num text-ink">
                         {expectedSuansuanAnswerText(question)}
                       </dd>
                     </div>
                     {allowedRange !== null ? (
                       <div className="flex gap-2">
                         <dt className="shrink-0 text-muted">允许范围</dt>
-                        <dd className="tabular-nums text-muted">
+                        <dd className="num text-muted">
                           {allowedRange}
                         </dd>
                       </div>
@@ -388,7 +388,7 @@ export function SuansuanSummary({
           返回速算首页
         </Link>
       </div>
-      <p className="text-[11px] leading-5 text-subtle">
+      <p className="text-xs leading-5 text-subtle">
         「重练本组错题/未作答」只带本组的答错与未作答题目（最多 50 题），不会读取全局错题本。
       </p>
     </div>

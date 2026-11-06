@@ -30,7 +30,7 @@ export interface QuestionCardProps {
 }
 
 const inputClass =
-  "w-full min-h-11 rounded-[6px] border border-line bg-surface px-3 py-2 text-right text-xl tabular-nums text-ink outline-none focus-visible:border-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent disabled:opacity-60";
+  "w-full min-h-11 rounded-lg border border-line bg-surface px-3 py-2 text-right text-xl num text-ink outline-none focus-visible:border-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent disabled:opacity-60";
 
 function Fraction({
   numerator,
@@ -298,7 +298,7 @@ export function QuestionCard({
               disabled={disabled}
               onClick={() => onCompare("<")}
               aria-pressed={compareValue === "<"}
-              className="min-h-12 rounded-[6px] border border-line bg-surface px-3 py-2 text-base font-medium text-ink hover:border-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent disabled:opacity-60"
+              className="min-h-12 rounded-lg border border-line bg-surface px-3 py-2 text-base font-medium text-ink hover:border-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent disabled:opacity-60"
             >
               小于 <span aria-hidden>&lt;</span>
             </button>
@@ -307,12 +307,12 @@ export function QuestionCard({
               disabled={disabled}
               onClick={() => onCompare(">")}
               aria-pressed={compareValue === ">"}
-              className="min-h-12 rounded-[6px] border border-line bg-surface px-3 py-2 text-base font-medium text-ink hover:border-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent disabled:opacity-60"
+              className="min-h-12 rounded-lg border border-line bg-surface px-3 py-2 text-base font-medium text-ink hover:border-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent disabled:opacity-60"
             >
               大于 <span aria-hidden>&gt;</span>
             </button>
           </div>
-          <p className="mt-2 text-[11px] text-subtle">
+          <p className="mt-2 text-xs text-subtle">
             键盘：&lt; / &gt; 或左右方向键直接提交
           </p>
         </fieldset>
@@ -396,7 +396,7 @@ export function QuestionCard({
           />
         </div>
       </div>
-      <p className="text-[11px] text-subtle">
+      <p className="text-xs text-subtle">
         提示：A、X 分别允许与精确值相差 1% 以内。
       </p>
     </div>

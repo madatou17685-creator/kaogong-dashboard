@@ -126,7 +126,7 @@ export function PdfPageViewer({
       >
         <div className="flex flex-wrap items-center justify-between gap-2 border-b border-white/10 px-3 py-2 text-white">
           <div className="flex items-center gap-2 text-xs">
-            <span className="tabular-nums">
+            <span className="num">
               原稿 p.{current.pageNumber}
               {pages.length > 1 ? ` · ${index + 1}/${pages.length}` : ""}
             </span>
@@ -136,7 +136,7 @@ export function PdfPageViewer({
                   type="button"
                   onClick={() => step(-1)}
                   aria-label="上一张原稿"
-                  className="inline-flex size-7 items-center justify-center rounded-[4px] hover:bg-white/10"
+                  className="inline-flex size-7 items-center justify-center rounded-md hover:bg-white/10"
                 >
                   <ChevronLeft className="size-4" aria-hidden />
                 </button>
@@ -144,7 +144,7 @@ export function PdfPageViewer({
                   type="button"
                   onClick={() => step(1)}
                   aria-label="下一张原稿"
-                  className="inline-flex size-7 items-center justify-center rounded-[4px] hover:bg-white/10"
+                  className="inline-flex size-7 items-center justify-center rounded-md hover:bg-white/10"
                 >
                   <ChevronRight className="size-4" aria-hidden />
                 </button>
@@ -160,7 +160,7 @@ export function PdfPageViewer({
                 onClick={() => setScale(mode.value)}
                 aria-pressed={scale === mode.value}
                 className={cn(
-                  "rounded-[4px] border px-2 py-1 text-[11px]",
+                  "rounded-md border px-2 py-1 text-xs",
                   scale === mode.value
                     ? "border-white/40 bg-white/15 text-white"
                     : "border-white/15 text-white/70 hover:bg-white/10 hover:text-white",
@@ -178,7 +178,7 @@ export function PdfPageViewer({
                   )
                 }
                 aria-label="缩小"
-                className="inline-flex size-7 items-center justify-center rounded-[4px] hover:bg-white/10"
+                className="inline-flex size-7 items-center justify-center rounded-md hover:bg-white/10"
               >
                 <Minus className="size-4" aria-hidden />
               </button>
@@ -190,7 +190,7 @@ export function PdfPageViewer({
                   )
                 }
                 aria-label="放大"
-                className="inline-flex size-7 items-center justify-center rounded-[4px] hover:bg-white/10"
+                className="inline-flex size-7 items-center justify-center rounded-md hover:bg-white/10"
               >
                 <Plus className="size-4" aria-hidden />
               </button>
@@ -200,7 +200,7 @@ export function PdfPageViewer({
               type="button"
               onClick={onClose}
               aria-label="关闭原稿查看器"
-              className="inline-flex size-7 items-center justify-center rounded-[4px] hover:bg-white/10"
+              className="inline-flex size-7 items-center justify-center rounded-md hover:bg-white/10"
             >
               <X className="size-4" aria-hidden />
             </button>

@@ -142,7 +142,7 @@ function MarkerBadge({
         data-marker-id={markerId}
         aria-label={`定位标记 ${markerId}`}
         className={cn(
-          "inline-flex min-w-[1.1rem] cursor-pointer items-center justify-center rounded-[3px] border px-0.5 text-[10px] leading-4 tabular-nums",
+          "inline-flex min-w-[1.1rem] cursor-pointer items-center justify-center rounded-[3px] border px-0.5 text-2xs leading-4 num",
           tone,
           active ? "ring-2 ring-accent/40" : "",
         )}

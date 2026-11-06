@@ -35,8 +35,11 @@ function DrillError({
   showBuild: boolean;
 }) {
   return (
-    <div className="mx-auto w-full max-w-2xl space-y-4">
-      <Link href="/suansuan" className="text-xs text-muted hover:text-ink">
+    <div className="mx-auto w-full max-w-2xl space-y-6">
+      <Link
+        href="/suansuan"
+        className="text-xs text-muted transition-colors hover:text-ink"
+      >
         ← 返回速算首页
       </Link>
       <ErrorState
@@ -46,8 +49,8 @@ function DrillError({
         retry={
           showBuild ? (
             <div className="space-y-2">
-              <p className="text-[11px] text-muted">构建命令</p>
-              <code className="block break-all rounded-[4px] bg-surface-2 px-2.5 py-2 font-mono text-[11px] leading-5 text-muted">
+              <p className="text-2xs text-muted">构建命令</p>
+              <code className="block break-all rounded-md bg-surface-2 px-3 py-2 font-mono text-2xs leading-5 text-muted">
                 {SUANSUAN_BUILD_COMMAND}
               </code>
             </div>

@@ -111,9 +111,9 @@ export function InkSettingsPanel({
         const value = settings[key];
         return (
           <label key={key} className="mb-3 block last:mb-0">
-            <span className="flex items-center justify-between text-[11px] text-muted">
+            <span className="flex items-center justify-between text-xs text-muted">
               <span>{range.label}</span>
-              <span className="font-mono tabular-nums text-ink">
+              <span className="font-mono num text-ink">
                 {formatValue(key, value)}
               </span>
             </span>
@@ -134,14 +134,14 @@ export function InkSettingsPanel({
       })}
 
       <div className="mt-1 flex items-center justify-between border-t border-line pt-2">
-        <span className="text-[10px] leading-relaxed text-subtle">
+        <span className="text-2xs leading-relaxed text-subtle">
           只影响之后写的笔
         </span>
         <button
           type="button"
           onClick={onReset}
           aria-label="恢复默认笔触"
-          className="inline-flex min-h-9 items-center gap-1 rounded-[6px] border border-line bg-surface-2 px-2 text-[11px] text-muted hover:text-ink"
+          className="inline-flex min-h-9 items-center gap-1 rounded-lg border border-line bg-surface-2 px-2 text-xs text-muted hover:text-ink"
         >
           <RotateCcw className="size-3.5" aria-hidden />
           恢复默认

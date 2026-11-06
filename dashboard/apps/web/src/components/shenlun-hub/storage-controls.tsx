@@ -57,7 +57,7 @@ export function HubSaveStatus({
     <span
       aria-live="polite"
       data-shenlun-hub-save-state={state}
-      className={`inline-flex items-center rounded-[4px] border px-1.5 py-0.5 text-[10px] ${tone}`}
+      className={`inline-flex items-center rounded-md border px-1.5 py-0.5 text-2xs ${tone}`}
     >
       {label}
     </span>
@@ -76,21 +76,21 @@ export function HubStorageError({
   return (
     <div
       role="alert"
-      className="mt-3 rounded-[4px] border border-negative/40 bg-negative/10 px-2.5 py-2 text-[11px] leading-5 text-negative"
+      className="mt-3 rounded-md border border-negative/40 bg-negative/10 px-2.5 py-2 text-xs leading-5 text-negative"
     >
       <p>{message}</p>
       <div className="mt-1.5 flex flex-wrap items-center gap-2">
         <button
           type="button"
           onClick={onRetry}
-          className="rounded-[4px] border border-negative/40 px-2 py-0.5 text-[10px] hover:bg-negative/10"
+          className="rounded-md border border-negative/40 px-2 py-0.5 text-2xs hover:bg-negative/10"
         >
           重试保存
         </button>
         <button
           type="button"
           onClick={onDismiss}
-          className="rounded-[4px] border border-line px-2 py-0.5 text-[10px] text-muted hover:text-ink"
+          className="rounded-md border border-line px-2 py-0.5 text-2xs text-muted hover:text-ink"
         >
           收起
         </button>
@@ -119,7 +119,7 @@ export function CopyBackupButton({
           setState(ok ? "copied" : "failed");
         });
       }}
-      className="rounded-[4px] border border-line bg-surface-2 px-2 py-0.5 text-[10px] text-muted hover:text-ink"
+      className="rounded-md border border-line bg-surface-2 px-2 py-0.5 text-2xs text-muted hover:text-ink"
     >
       {state === "copied" ? "已复制" : state === "failed" ? "复制失败" : label}
     </button>

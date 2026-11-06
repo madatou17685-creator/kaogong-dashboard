@@ -3,12 +3,13 @@ import path from "node:path";
 import { io } from "next/cache";
 import { Suspense } from "react";
 import Link from "next/link";
-import { BookOpen, Database, RefreshCw } from "lucide-react";
+import { BookOpen, Database, Info, RefreshCw } from "lucide-react";
 import { BlueprintForm } from "@/components/blueprint-form";
 import { DbErrorState } from "@/components/db-states";
 import { ExamDateForm } from "@/components/exam-date-form";
 import { Panel } from "@/components/panel";
 import { EmptyState, Skeleton } from "@/components/states";
+import { PageHeader } from "@/components/ui/page-header";
 import { cn } from "@/lib/cn";
 import { formatDateTime, formatInt } from "@/lib/format";
 import { getDashboardRoot } from "@/lib/db";
@@ -16,37 +17,47 @@ import { loadSettings } from "@/lib/queries/settings-loader";
 import type { SettingsPageData, SyncRunView } from "@/lib/queries/settings";
 
 export const metadata: Metadata = {
-  title: "设置 · 考公仪表盘",
+  title: "设置",
 };
 
-function PageHeader() {
+function Header() {
   return (
-    <header className="flex flex-wrap items-start justify-between gap-3">
-      <div>
-        <h1 className="text-xl font-semibold tracking-tight">设置</h1>
-        <p className="mt-1 text-sm text-muted">
-          蓝图、考期与同步状态；写库由 collector 执行，页面本身只读。
-        </p>
-      </div>
-      <nav className="flex items-center gap-3 text-xs text-muted">
-        <Link href="/plan" prefetch={false} className="hover:text-ink">
-          计划
-        </Link>
-        <Link href="/overview" prefetch={false} className="hover:text-ink">
-          总览
-        </Link>
-      </nav>
-    </header>
+    <PageHeader
+      eyebrow="系统 / 设置"
+      title="设置"
+      description="蓝图、考期与同步状态；写库由 collector 执行，页面本身只读。"
+      actions={
+        <>
+          <Link
+            href="/plan"
+            prefetch={false}
+            className="inline-flex h-8 items-center rounded-lg border border-line bg-surface px-2.5 text-xs text-muted transition-colors hover:border-line-strong hover:text-ink"
+          >
+            计划
+          </Link>
+          <Link
+            href="/overview"
+            prefetch={false}
+            className="inline-flex h-8 items-center rounded-lg border border-line bg-surface px-2.5 text-xs text-muted transition-colors hover:border-line-strong hover:text-ink"
+          >
+            总览
+          </Link>
+        </>
+      }
+    />
   );
 }
 
 function ScopeNotice() {
   return (
-    <div className="rounded-card border border-line bg-surface-2 px-3 py-2 text-xs leading-5 text-muted">
-      <span className="font-medium text-ink">写路径</span>
-      <span className="mx-2 text-subtle">|</span>
-      Server Action 只做转发；collector 的 settings writer 重新校验后单事务写库。
-      蓝图表只接受白名单 7 行（当前江苏A），模块名/父子关系只读。
+    <div className="flex items-start gap-2 border-l border-accent/40 pl-3 text-xs leading-5 text-muted">
+      <Info className="mt-0.5 size-3.5 shrink-0 text-accent" aria-hidden />
+      <p>
+        <span className="font-medium text-ink">写路径</span>
+        <span className="mx-2 text-subtle">|</span>
+        Server Action 只做转发；collector 的 settings writer 重新校验后单事务写库。
+        蓝图表只接受白名单 7 行（当前江苏A），模块名/父子关系只读。
+      </p>
     </div>
   );
 }
@@ -67,13 +78,13 @@ function RunLine({
   hint?: string;
 }) {
   return (
-    <div className="rounded-card border border-line bg-surface-2 px-3 py-2.5">
+    <div className="rounded-lg bg-surface-2 px-3 py-2.5">
       <div className="flex items-baseline justify-between gap-2">
         <p className="text-xs text-muted">{label}</p>
         {run ? (
           <span
             className={cn(
-              "text-[11px] font-medium tabular-nums",
+              "text-2xs font-medium num",
               runStatusClass(run.status),
             )}
           >
@@ -86,15 +97,15 @@ function RunLine({
           <p className="mt-1 text-sm text-ink">
             <code className="font-mono text-xs">{run.mode}</code>
             <span className="mx-1 text-subtle">·</span>
-            <span className="tabular-nums">
+            <span className="num">
               {formatDateTime(run.finishedAt ?? run.startedAt)}
             </span>
           </p>
-          <p className="mt-1 text-[11px] tabular-nums text-subtle">
+          <p className="mt-1 text-2xs num text-subtle">
             请求 {formatInt(run.requests)} · 失败 {formatInt(run.failed)}
           </p>
           {run.error ? (
-            <p className="mt-1 line-clamp-2 text-[11px] leading-4 text-negative" title={run.error}>
+            <p className="mt-1 line-clamp-2 text-2xs leading-4 text-negative" title={run.error}>
               {run.error}
             </p>
           ) : null}
@@ -102,7 +113,7 @@ function RunLine({
       ) : (
         <p className="mt-1 text-sm text-subtle">—</p>
       )}
-      {hint ? <p className="mt-1 text-[11px] text-subtle">{hint}</p> : null}
+      {hint ? <p className="mt-1 text-2xs text-subtle">{hint}</p> : null}
     </div>
   );
 }
@@ -117,35 +128,35 @@ function SyncStatus({ data }: { data: SettingsPageData }) {
         : "还没有成功同步";
 
   return (
-    <div className="space-y-3">
-      <div className="rounded-card border border-line bg-surface-2 px-3 py-3">
+    <div className="space-y-4">
+      <div className="rounded-lg bg-surface-2 p-4">
         <p className="text-xs text-muted">数据截至</p>
-        <p className="mt-1 text-lg font-semibold tabular-nums text-ink">
+        <p className="mt-1 text-2xl font-semibold tracking-tight num text-ink">
           {formatDateTime(sync.dataAsOf)}
         </p>
-        <p className="mt-1 text-[11px] text-subtle">
+        <p className="mt-1 text-2xs text-subtle">
           {sourceLabel} · 不是汇总重算时间
         </p>
       </div>
 
       {sync.dataAsOf === null ? (
-        <p className="rounded-card border border-warning/30 bg-warning/5 px-3 py-2 text-[11px] leading-5 text-warning">
+        <p className="border-l border-warning/50 pl-3 text-2xs leading-5 text-warning">
           还没有成功同步过数据。首次请按总览页引导跑全量（history → reports →
           details）；之后可用右上角刷新或{" "}
           <code className="font-mono">npm run sync -- --incremental</code>。
         </p>
       ) : null}
 
-      <div className="grid gap-2 sm:grid-cols-2">
-        <div className="rounded-card border border-line bg-surface-2 px-3 py-2.5">
+      <div className="grid gap-3 sm:grid-cols-2">
+        <div className="rounded-lg bg-surface-2 p-4">
           <p className="text-xs text-muted">待处理 report</p>
-          <p className="mt-1 text-xl font-semibold tabular-nums text-ink">
+          <p className="mt-1 text-2xl font-semibold tracking-tight num text-ink">
             {formatInt(sync.pendingReport)}
           </p>
         </div>
-        <div className="rounded-card border border-line bg-surface-2 px-3 py-2.5">
+        <div className="rounded-lg bg-surface-2 p-4">
           <p className="text-xs text-muted">待处理 detail</p>
-          <p className="mt-1 text-xl font-semibold tabular-nums text-ink">
+          <p className="mt-1 text-2xl font-semibold tracking-tight num text-ink">
             {formatInt(sync.pendingDetail)}
           </p>
         </div>
@@ -158,13 +169,13 @@ function SyncStatus({ data }: { data: SettingsPageData }) {
         hint={`dataAsOf 来源：${sourceLabel}`}
       />
 
-      <div className="flex flex-wrap gap-x-4 gap-y-1 text-[11px] tabular-nums text-subtle">
+      <div className="flex flex-wrap gap-x-4 gap-y-1 text-2xs num text-subtle">
         <span>报告快照 {formatDateTime(sync.reportSnapshotAt)}</span>
         <span>汇总重算 {formatDateTime(sync.rollupAt)}</span>
         <span>活跃错题 {formatInt(sync.activeWrong)}</span>
       </div>
 
-      <p className="text-[11px] leading-5 text-subtle">
+      <p className="text-2xs leading-5 text-subtle">
         右上角刷新按钮触发增量同步；本面板只读展示。dataAsOf 取最后一次成功的数据写入，
         <code className="font-mono">rollup</code> 被排除，见 ADR D27。
       </p>
@@ -193,22 +204,22 @@ function LocalDocs() {
   ];
 
   return (
-    <ul className="space-y-2">
+    <ul className="divide-y divide-line overflow-hidden rounded-lg bg-surface-2">
       {docs.map((doc) => (
         <li
           key={doc.file}
-          className="rounded-card border border-line bg-surface-2 px-3 py-2.5"
+          className="p-3"
         >
           <p className="text-xs font-medium text-ink">{doc.label}</p>
           <a
             href={`file://${doc.file}`}
-            className="mt-1 block break-all font-mono text-[11px] leading-5 text-accent hover:underline"
+            className="mt-1 block break-all font-mono text-2xs leading-5 text-accent hover:underline"
             title="本地文件路径；浏览器可能限制 file:// 跳转"
           >
             <span>{path.dirname(doc.file)}{path.sep}</span>
             <span className="whitespace-nowrap">{path.basename(doc.file)}</span>
           </a>
-          <p className="mt-0.5 text-[11px] text-subtle">{doc.note}</p>
+          <p className="mt-0.5 text-2xs text-subtle">{doc.note}</p>
         </li>
       ))}
     </ul>
@@ -221,8 +232,8 @@ async function SettingsContent() {
 
   if (!result.ok) {
     return (
-      <div className="space-y-4">
-        <PageHeader />
+      <div className="space-y-6">
+        <Header />
         <ScopeNotice />
         <DbErrorState detail={result.detail} />
       </div>
@@ -232,16 +243,16 @@ async function SettingsContent() {
   const data = result.data;
   if (data.blueprint.modules.length === 0) {
     return (
-      <div className="space-y-4">
-        <PageHeader />
+      <div className="space-y-6">
+        <Header />
         <ScopeNotice />
-        <section className="rounded-card border border-line bg-surface px-4 py-8">
+        <section className="rounded-card border border-line bg-surface px-5 py-10">
           <EmptyState
             icon={<Database className="size-5" aria-hidden />}
             title="蓝图未初始化"
             description="blueprints 没有 active 行；先跑迁移写入江苏A 135 题种子。"
             action={
-              <code className="rounded-[6px] bg-surface-2 px-3 py-1.5 font-mono text-[11px] text-muted">
+              <code className="rounded-md bg-surface-2 px-3 py-1.5 font-mono text-2xs text-muted">
                 npm run db:migrate
               </code>
             }
@@ -252,16 +263,16 @@ async function SettingsContent() {
   }
 
   return (
-    <div className="space-y-4">
-      <PageHeader />
+    <div className="space-y-6">
+      <Header />
       <ScopeNotice />
 
-      <div className="grid gap-4 xl:grid-cols-[1.6fr_1fr]">
-        <div className="space-y-4">
+      <div className="grid items-start gap-6 xl:grid-cols-[1.6fr_1fr]">
+        <div className="space-y-6">
           <Panel
             title={`${data.blueprint.name} · 蓝图模块`}
             description={
-              <span className="tabular-nums">
+              <span className="num">
                 {data.blueprint.modules.length} 行
                 <span className="mx-1 text-subtle">·</span>
                 一级合计 {data.blueprint.totalQuestions} /{" "}
@@ -287,7 +298,7 @@ async function SettingsContent() {
           </Panel>
         </div>
 
-        <div className="space-y-4">
+        <div className="space-y-6">
           <Panel
             title="同步状态（只读）"
             description="最近 run / dataAsOf / 待处理队列"
@@ -328,15 +339,15 @@ async function SettingsContent() {
 
 function SettingsSkeleton() {
   return (
-    <div className="space-y-4">
-      <PageHeader />
+    <div className="space-y-6">
+      <Skeleton className="h-12" />
       <Skeleton className="h-10" />
-      <div className="grid gap-4 xl:grid-cols-[1.6fr_1fr]">
-        <div className="space-y-4">
+      <div className="grid gap-6 xl:grid-cols-[1.6fr_1fr]">
+        <div className="space-y-6">
           <Skeleton className="h-[460px]" />
           <Skeleton className="h-40" />
         </div>
-        <div className="space-y-4">
+        <div className="space-y-6">
           <Skeleton className="h-80" />
           <Skeleton className="h-56" />
         </div>

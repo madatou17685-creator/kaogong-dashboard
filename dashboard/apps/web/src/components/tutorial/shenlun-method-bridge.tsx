@@ -16,7 +16,7 @@ export function ShenlunMethodBridgeBlock({
 }) {
   return (
     <section className="rounded-[8px] border border-accent/30 bg-accent/5 p-4">
-      <p className="text-[10px] tracking-wide text-accent">方法导入</p>
+      <p className="text-2xs tracking-wide text-accent">方法导入</p>
       <h2 className="mt-1 text-base font-semibold text-ink">{block.title}</h2>
       <p className="mt-2 text-[12px] leading-6 text-muted">
         本题是「{block.questionType}」，对应方法论《{block.methodPageTitle}》。
@@ -27,7 +27,7 @@ export function ShenlunMethodBridgeBlock({
         <Link
           href={tutorialPageHref("shenlun-fangfa", block.methodPageId)}
           prefetch={false}
-          className="inline-flex items-center gap-1 rounded-[6px] border border-line px-2.5 py-1.5 text-[11px] text-muted hover:bg-surface-2 hover:text-ink"
+          className="inline-flex items-center gap-1 rounded-lg border border-line px-2.5 py-1.5 text-xs text-muted hover:bg-surface-2 hover:text-ink"
         >
           <BookOpen className="size-3" aria-hidden />
           打开方法论
@@ -35,7 +35,7 @@ export function ShenlunMethodBridgeBlock({
         <Link
           href={tutorialPageHref("shenlun", block.practicePageId)}
           prefetch={false}
-          className="inline-flex items-center gap-1 rounded-[6px] border border-accent/40 bg-surface px-2.5 py-1.5 text-[11px] font-medium text-accent hover:bg-accent/10"
+          className="inline-flex items-center gap-1 rounded-lg border border-accent/40 bg-surface px-2.5 py-1.5 text-xs font-medium text-accent hover:bg-accent/10"
         >
           {block.ctaLabel}
           <ArrowRight className="size-3" aria-hidden />

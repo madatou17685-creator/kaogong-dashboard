@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { io } from "next/cache";
 import { Suspense } from "react";
 import Link from "next/link";
-import { ExternalLink } from "lucide-react";
+import { ExternalLink, Info } from "lucide-react";
 import { ModuleTreemap } from "@/components/charts/module-treemap";
 import { DataTable, type DataTableColumn } from "@/components/data-table";
 import { DbErrorState, SectionEmpty } from "@/components/db-states";
@@ -13,6 +13,8 @@ import {
 import { ModuleCard } from "@/components/module-card";
 import { Panel } from "@/components/panel";
 import { Skeleton } from "@/components/states";
+import { Badge } from "@/components/ui/badge";
+import { PageHeader } from "@/components/ui/page-header";
 import { cn } from "@/lib/cn";
 import {
   formatIndex,
@@ -24,27 +26,29 @@ import type { KeypointPriorityRow } from "@kg/db";
 import { loadModules } from "@/lib/queries/modules-loader";
 
 export const metadata: Metadata = {
-  title: "模块考点 · 考公仪表盘",
+  title: "模块考点",
 };
 
 function Header() {
   return (
-    <header>
-      <h1 className="text-xl font-semibold tracking-tight">模块与考点</h1>
-      <p className="mt-1 text-sm text-muted">
-        报告口径的掌握度、缺口与优先级；单场卷面得分率只作行为参考。
-      </p>
-    </header>
+    <PageHeader
+      eyebrow="数据 / 模块考点"
+      title="模块与考点"
+      description="报告口径的掌握度、缺口与优先级；单场卷面得分率只作行为参考。"
+    />
   );
 }
 
 function ScopeBar() {
   return (
-    <div className="rounded-card border border-line bg-surface-2 px-3 py-2 text-xs leading-5 text-muted">
-      <span className="font-medium text-ink">口径</span>
-      <span className="mx-2 text-subtle">|</span>
-      模块/考点掌握度用报告口径（已答为分母）；覆盖率分母是题库量；
-      优先级指数只用于排序，不是提分预测。
+    <div className="flex items-start gap-2 border-l border-accent/40 pl-3 text-xs leading-5 text-muted">
+      <Info className="mt-0.5 size-3.5 shrink-0 text-accent" aria-hidden />
+      <p>
+        <span className="font-medium text-ink">口径</span>
+        <span className="mx-2 text-subtle">|</span>
+        模块/考点掌握度用报告口径（已答为分母）；覆盖率分母是题库量；
+        优先级指数只用于排序，不是提分预测。
+      </p>
     </div>
   );
 }
@@ -59,7 +63,7 @@ async function ModulesContent({
 
   if (!result.ok) {
     return (
-      <div className="space-y-4">
+      <div className="space-y-6">
         <Header />
         <ScopeBar />
         <DbErrorState detail={result.detail} />
@@ -83,13 +87,13 @@ async function ModulesContent({
   };
 
   return (
-    <div className="space-y-4">
+    <div className="space-y-6">
       <Header />
       <ScopeBar />
 
       {/* ── 6 张模块卡（报告顺序） ────────────────────────────────── */}
       <section
-        className="grid gap-3 sm:grid-cols-2 xl:grid-cols-3"
+        className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3"
         aria-label="模块掌握度"
       >
         {data.cards.map((card) => (
@@ -131,7 +135,7 @@ async function ModulesContent({
                 height={260}
                 ariaLabel="六模块题库量与缺口 Treemap"
               />
-              <p className="mt-2 text-xs leading-5 text-subtle">
+              <p className="mt-3 text-2xs leading-5 text-subtle">
                 题库量 Treemap：面积 = 六个模块题库量，合计{" "}
                 {data.treemap
                   .reduce((sum, row) => sum + row.questionCount, 0)
@@ -139,18 +143,18 @@ async function ModulesContent({
                 题；颜色越深表示缺口越大。
               </p>
             </div>
-            <ul className="space-y-2 md:hidden">
+            <ul className="divide-y divide-line md:hidden">
               {data.cards.map((card) => {
                 const gap = card.gap;
                 return (
                   <li
                     key={card.module}
-                    className="flex items-center justify-between gap-3 rounded-card border border-line bg-surface-2 px-3 py-2 text-xs"
+                    className="flex items-center justify-between gap-3 py-3 text-xs"
                   >
                     <span className="min-w-0 truncate text-ink">
                       {card.module}
                     </span>
-                    <span className="shrink-0 tabular-nums text-muted">
+                    <span className="shrink-0 num text-muted">
                       覆盖 {formatPercent(card.coverage, 2)} ·{" "}
                       <span
                         className={
@@ -164,7 +168,7 @@ async function ModulesContent({
                 );
               })}
             </ul>
-            <p className="mt-2 text-xs leading-5 text-subtle md:hidden">
+            <p className="mt-2 text-2xs leading-5 text-subtle md:hidden">
               窄屏下 Treemap 压缩后不可读，改为模块清单；桌面端显示图形本身。
             </p>
           </>
@@ -176,12 +180,13 @@ async function ModulesContent({
         <Panel
           title="考点优先级"
           description={
-            <span className="tabular-nums">
+            <span className="num">
               叶子考点 {data.leaves.length} 个
               <span className="mx-1 text-subtle">·</span>
               n&lt;10 共 {data.lowSampleCount} 个（灰标，不剔除）
               <span className="mx-1 text-subtle">·</span>
-              第 {data.params.page}/{data.totalPages} 页 · 每页 {KEYPOINT_PAGE_SIZE} 行
+              第 {data.params.page}/{data.totalPages} 页 · 每页{" "}
+              {KEYPOINT_PAGE_SIZE} 行
             </span>
           }
           className="min-w-0"
@@ -197,7 +202,7 @@ async function ModulesContent({
               pageSize={KEYPOINT_PAGE_SIZE}
               total={data.leaves.length}
               hrefFor={hrefFor}
-              rowClassName="relative hover:bg-surface-2/60"
+              rowClassName="relative"
               minWidthClass="min-w-[480px]"
               caption="考点优先级表：按报告口径的作答正确率与缺口排序"
               empty={
@@ -212,13 +217,13 @@ async function ModulesContent({
         </Panel>
       </div>
 
-      <footer className="flex flex-wrap items-center justify-between gap-2 border-t border-line pt-3 text-xs text-subtle">
+      <footer className="flex flex-wrap items-center justify-between gap-2 border-t border-line pt-4 text-2xs text-subtle">
         <span>
           排序：优先级指数（ROI）降序 · 收缩 k=20 · 先验为最近 n≥30 祖先
         </span>
         <Link
           href="/overview"
-          className="inline-flex items-center gap-1 text-accent hover:underline"
+          className="inline-flex items-center gap-1 text-accent transition-colors hover:text-accent-strong"
         >
           回到总览
           <ExternalLink className="size-3" aria-hidden />
@@ -238,12 +243,12 @@ function buildColumns(): DataTableColumn<KeypointPriorityRow>[] {
           <span className="flex min-w-0 items-center gap-2">
             <span className="truncate text-sm text-ink">{row.name}</span>
             {row.lowSample ? (
-              <span className="shrink-0 rounded-[3px] bg-surface-2 px-1 py-0.5 text-[10px] text-subtle">
+              <Badge tone="neutral" className="shrink-0">
                 样本不足
-              </span>
+              </Badge>
             ) : null}
           </span>
-          <span className="mt-0.5 hidden truncate text-[11px] text-subtle sm:block">
+          <span className="mt-0.5 hidden truncate text-2xs text-subtle sm:block">
             {pathTail(row.path)}
           </span>
         </KeypointRowTrigger>
@@ -257,7 +262,7 @@ function buildColumns(): DataTableColumn<KeypointPriorityRow>[] {
       cell: (row) => (
         <span
           className={cn(
-            "tabular-nums",
+            "num",
             row.lowSample ? "text-subtle" : "text-ink",
           )}
           title={row.lowSample ? "n<10：样本不足，结论仅供参考" : undefined}
@@ -272,7 +277,7 @@ function buildColumns(): DataTableColumn<KeypointPriorityRow>[] {
       align: "right",
       sortable: true,
       cell: (row) => (
-        <span className="tabular-nums text-ink">
+        <span className="num text-ink">
           {formatPercent(row.rawAccuracy, 1)}
         </span>
       ),
@@ -283,7 +288,7 @@ function buildColumns(): DataTableColumn<KeypointPriorityRow>[] {
       align: "right",
       hideBelow: "md",
       cell: (row) => (
-        <span className="tabular-nums text-muted">
+        <span className="num text-muted">
           {formatPercent(row.shrunkAccuracy, 1)}
         </span>
       ),
@@ -296,7 +301,7 @@ function buildColumns(): DataTableColumn<KeypointPriorityRow>[] {
       cell: (row) => (
         <span
           className={cn(
-            "tabular-nums",
+            "num",
             row.gap <= 0 ? "text-positive" : "text-negative",
           )}
         >
@@ -310,7 +315,7 @@ function buildColumns(): DataTableColumn<KeypointPriorityRow>[] {
       align: "right",
       hideBelow: "lg",
       cell: (row) => (
-        <span className="tabular-nums text-muted">
+        <span className="num text-muted">
           {formatPercent(row.coverage, 2)}
         </span>
       ),
@@ -326,7 +331,7 @@ function buildColumns(): DataTableColumn<KeypointPriorityRow>[] {
       sortable: true,
       cell: (row) => (
         <span
-          className="font-mono tabular-nums text-muted"
+          className="font-mono num text-muted"
           title="优先级指数：只用于排序，不是提分预测"
         >
           {formatIndex(row.roi)}
@@ -338,12 +343,12 @@ function buildColumns(): DataTableColumn<KeypointPriorityRow>[] {
 
 function ModulesSkeleton() {
   return (
-    <div className="space-y-4">
-      <Skeleton className="h-9" />
-      <Skeleton className="h-9" />
-      <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
+    <div className="space-y-6">
+      <Skeleton className="h-12" />
+      <Skeleton className="h-10" />
+      <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
         {Array.from({ length: 6 }).map((_, index) => (
-          <Skeleton key={index} className="h-[210px]" />
+          <Skeleton key={index} className="h-[260px]" />
         ))}
       </div>
       <Skeleton className="h-[300px]" />

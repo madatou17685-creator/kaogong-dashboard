@@ -44,7 +44,7 @@ export function Figure({
         )}
       </div>
       {media.caption ? (
-        <figcaption className="mt-2 text-center text-[11px] leading-5 text-muted">
+        <figcaption className="mt-2 text-center text-xs leading-5 text-muted">
           {typeof media.caption === "string" ? (
             media.caption
           ) : (

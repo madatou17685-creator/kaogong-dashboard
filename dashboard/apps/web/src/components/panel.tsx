@@ -2,13 +2,21 @@ import type { ReactNode } from "react";
 import { cn } from "@/lib/cn";
 
 export interface PanelProps {
-  title: string;
+  title?: string;
   description?: ReactNode;
   actions?: ReactNode;
   children: ReactNode;
   className?: string;
   bodyClassName?: string;
+  headerClassName?: string;
+  variant?: "panel" | "well" | "plain";
 }
+
+const VARIANT_CLASS = {
+  panel: "rounded-card border border-line bg-surface",
+  well: "rounded-card bg-surface-2",
+  plain: "",
+} as const;
 
 export function Panel({
   title,
@@ -17,26 +25,36 @@ export function Panel({
   children,
   className,
   bodyClassName,
+  headerClassName,
+  variant = "panel",
 }: PanelProps) {
+  const hasHeader = title !== undefined || description !== undefined || actions !== undefined;
+
   return (
-    <section
-      className={cn(
-        "rounded-card border border-line bg-surface",
-        className,
-      )}
-    >
-      <div className="flex flex-wrap items-start justify-between gap-3 border-b border-line px-4 py-3">
-        <div className="min-w-0">
-          <h2 className="text-sm font-semibold text-ink">{title}</h2>
-          {description ? (
-            <div className="mt-1 text-xs leading-5 text-muted">
-              {description}
-            </div>
-          ) : null}
+    <section className={cn(VARIANT_CLASS[variant], className)}>
+      {hasHeader ? (
+        <div
+          className={cn(
+            "flex flex-wrap items-start justify-between gap-3 border-b border-line px-5 py-4",
+            headerClassName,
+          )}
+        >
+          <div className="min-w-0">
+            {title ? (
+              <h2 className="text-base font-semibold tracking-tight text-ink">
+                {title}
+              </h2>
+            ) : null}
+            {description ? (
+              <div className="mt-1 text-xs leading-5 text-muted">
+                {description}
+              </div>
+            ) : null}
+          </div>
+          {actions ? <div className="shrink-0">{actions}</div> : null}
         </div>
-        {actions ? <div className="shrink-0">{actions}</div> : null}
-      </div>
-      <div className={bodyClassName ?? "p-4"}>{children}</div>
+      ) : null}
+      <div className={bodyClassName ?? "p-5"}>{children}</div>
     </section>
   );
 }

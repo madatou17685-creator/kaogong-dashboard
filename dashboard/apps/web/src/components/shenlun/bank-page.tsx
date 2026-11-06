@@ -3,9 +3,10 @@
 import Link from "next/link";
 import { useMemo } from "react";
 import type { ShenlunBankManifest } from "@kg/tutorial";
-import { KpiCard } from "@/components/kpi-card";
 import { Panel } from "@/components/panel";
 import { EmptyState } from "@/components/states";
+import { PageHeader } from "@/components/ui/page-header";
+import { Stat, StatRibbon } from "@/components/ui/stat";
 import { ShenlunQuestionList } from "@/components/shenlun/hub-question-list";
 import { useShenlunBankProgress } from "@/components/shenlun/use-shenlun-bank-progress";
 import {
@@ -51,9 +52,11 @@ export function ShenlunBankPage({
   if (manifest === null || stats === null) {
     return (
       <div className="space-y-6">
-        <h1 className="text-xl font-semibold tracking-tight text-ink">
-          题型专项
-        </h1>
+        <PageHeader
+          eyebrow="学习 / 申论 / 题型专项"
+          title="题型专项"
+          description="按题型逐题练；题型覆盖（整卷题也计入）。"
+        />
         <Panel title="题库未就绪">
           <EmptyState
             title="还没有可练习的申论题"
@@ -62,7 +65,7 @@ export function ShenlunBankPage({
                 {error ?? "题库未构建。"}
                 <br />
                 运行{" "}
-                <code className="rounded bg-surface-2 px-1 py-0.5 text-[12px] text-ink">
+                <code className="rounded bg-surface-2 px-1 py-0.5 text-xs text-ink">
                   {SHENLUN_BANK_BUILD_COMMAND}
                 </code>
                 ，然后刷新本页。
@@ -103,26 +106,23 @@ export function ShenlunBankPage({
 
   const chipClass = (active: boolean): string =>
     cn(
-      "inline-flex min-h-10 items-center rounded-[4px] border px-2 text-[12px] transition-colors",
+      "inline-flex min-h-10 items-center rounded-md border px-2 text-xs transition-colors",
       active
         ? "border-accent/40 bg-accent/10 text-accent"
         : "border-line text-muted hover:bg-surface-2 hover:text-ink",
     );
 
   return (
-    <div className="space-y-5">
-      <header>
-        <h1 className="text-xl font-semibold tracking-tight text-ink">
-          题型专项
-        </h1>
-        <p className="mt-1 text-sm text-muted">
-          按题型逐题练；题型覆盖（整卷题也计入）。整卷会话在整卷页单独计。
-        </p>
-      </header>
+    <div className="space-y-6">
+      <PageHeader
+        eyebrow="学习 / 申论 / 题型专项"
+        title="题型专项"
+        description="按题型逐题练；题型覆盖（整卷题也计入）。整卷会话在整卷页单独计。"
+      />
 
       <div className="space-y-2">
         <div className="flex flex-wrap items-center gap-1.5">
-          <span className="mr-1 text-[11px] text-subtle">题型</span>
+          <span className="mr-1 text-2xs text-subtle">题型</span>
           <Link href={buildHref(activeType, activeYear, { type: null })} aria-current={activeType === null ? "page" : undefined} className={chipClass(activeType === null)}>
             全部
           </Link>
@@ -139,7 +139,7 @@ export function ShenlunBankPage({
                 className={chipClass(activeType === type)}
               >
                 {type}
-                <span className="ml-1 tabular-nums opacity-60">
+                <span className="ml-1 num opacity-60">
                   {typeCount}
                 </span>
               </Link>
@@ -147,7 +147,7 @@ export function ShenlunBankPage({
           })}
         </div>
         <div className="flex flex-wrap items-center gap-1.5">
-          <span className="mr-1 text-[11px] text-subtle">年份</span>
+          <span className="mr-1 text-2xs text-subtle">年份</span>
           <Link href={buildHref(activeType, activeYear, { year: null })} aria-current={activeYear === null ? "page" : undefined} className={chipClass(activeYear === null)}>
             全部
           </Link>
@@ -164,37 +164,41 @@ export function ShenlunBankPage({
         </div>
       </div>
 
-      <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
-        <KpiCard
-          title="筛选题量"
+      <StatRibbon label="题型专项指标" columns={4}>
+        <Stat
+          className="h-full"
+          label="筛选题量"
           value={`${questions.length}`}
           unit="题"
-          caption="当前题型 / 年份筛选"
+          note="当前题型 / 年份筛选"
         />
-        <KpiCard
-          title="覆盖题目"
+        <Stat
+          className="h-full"
+          label="覆盖题目"
           value={ready ? `${answered}` : "—"}
           unit={`/ ${questions.length} 题`}
-          caption="当前版本有 attempt"
+          note="当前版本有 attempt"
         />
-        <KpiCard
-          title="已复盘"
+        <Stat
+          className="h-full"
+          label="已复盘"
           value={ready ? `${reviewed}` : "—"}
           unit={`/ ${questions.length} 题`}
-          caption="逐点评完的题"
+          note="逐点评完的题"
         />
-        <KpiCard
-          title="待改进"
+        <Stat
+          className="h-full"
+          label="待改进"
           value={ready ? `${weakPoints}` : "—"}
           unit="条"
-          caption={`另有待自评 ${unreviewedPoints} 条`}
+          note={`另有待自评 ${unreviewedPoints} 条`}
         />
-      </div>
+      </StatRibbon>
 
       {!ready ? (
         <section
           data-shenlun-bank-loading
-          className="rounded-card border border-line bg-surface p-4 text-[11px] text-subtle"
+          className="rounded-card border border-line bg-surface p-4 text-2xs text-subtle"
         >
           正在读取本机作答记录…
         </section>

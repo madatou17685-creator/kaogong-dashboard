@@ -117,7 +117,7 @@ export function Heatmap({
               {ticks.map((tick) => (
                 <span
                   key={`${tick.label}-${tick.left}`}
-                  className="absolute top-0 text-[10px] tabular-nums text-subtle"
+                  className="absolute top-0 text-2xs num text-subtle"
                   style={{ left: tick.left }}
                 >
                   {tick.label}

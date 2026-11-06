@@ -7,20 +7,38 @@
  */
 @custom-variant dark (&:where(.dark, .dark *));
 
+/* ── 墨卷台账：颜色令牌 ─────────────────────────────────────────────
+ * 深色是主场景；浅色是同一套墨色的暖纸版本。
+ * 强调色只做三件事：主操作、选中态、主数据系列。
+ */
 :root {
   color-scheme: light;
 
-  --canvas: #fafafa;
+  --canvas: #f6f5f1;
   --surface: #ffffff;
-  --surface-2: #f4f4f5;
-  --line: rgb(0 0 0 / 8%);
-  --ink: #18181b;
-  --muted: #52525b;
+  --surface-2: #efede7;
+  --surface-3: #e6e3db;
+  --line: rgb(23 23 23 / 10%);
+  --line-strong: rgb(23 23 23 / 18%);
+
+  --ink: #171717;
+  --muted: #57534e;
   --subtle: #6b6b73;
-  --accent: #0f766e;
-  --positive: #047857;
-  --negative: #c81e1e;
+
+  --accent: #0c6b63;
+  --accent-strong: #0a5a53;
+  --accent-soft: rgb(12 107 99 / 10%);
+  --accent-ink: #ffffff;
+
+  --positive: #036b4f;
+  --positive-soft: rgb(3 107 79 / 10%);
+  --negative: #b91c1c;
+  --negative-soft: rgb(185 28 28 / 9%);
   --warning: #92400e;
+  --warning-soft: rgb(146 64 14 / 10%);
+
+  --focus: #0f766e;
+  --chart-grid: rgb(23 23 23 / 8%);
 }
 
 .dark {
@@ -28,23 +46,54 @@
 
   --canvas: #0a0a0a;
   --surface: #111111;
-  --surface-2: #161616;
+  --surface-2: #171717;
+  --surface-3: #1e1e1e;
   --line: rgb(255 255 255 / 8%);
-  --ink: #ededed;
-  --muted: #a1a1aa;
+  --line-strong: rgb(255 255 255 / 16%);
+
+  --ink: #f2f2f2;
+  --muted: #a3a3a3;
   --subtle: #82828b;
+
   --accent: #2dd4bf;
+  --accent-strong: #5eead4;
+  --accent-soft: rgb(45 212 191 / 10%);
+  --accent-ink: #042f2e;
+
   --positive: #34d399;
+  --positive-soft: rgb(52 211 153 / 10%);
   --negative: #f87171;
+  --negative-soft: rgb(248 113 113 / 10%);
   --warning: #fbbf24;
+  --warning-soft: rgb(251 191 36 / 10%);
+
+  --focus: #2dd4bf;
+  --chart-grid: rgb(255 255 255 / 8%);
 }
 
 @theme {
   --font-sans:
-    -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC",
-    "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif;
+    "Avenir Next", -apple-system, BlinkMacSystemFont, "Segoe UI",
+    "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC",
+    sans-serif;
+  --font-display:
+    "Songti SC", "STSong", "Noto Serif CJK SC", "Source Han Serif SC",
+    "Iowan Old Style", Georgia, serif;
   --font-mono: "SF Mono", ui-monospace, Menlo, monospace;
+
   --radius-card: 0.75rem;
+  --radius-panel: 1rem;
+
+  --text-2xs: 0.6875rem;
+  --text-2xs--line-height: 1.45;
+
+  --text-display: clamp(1.875rem, 3.2vw, 2.75rem);
+  --text-display--line-height: 1.08;
+  --text-display--letter-spacing: -0.025em;
+
+  --text-hero: clamp(2.75rem, 5.5vw, 4.25rem);
+  --text-hero--line-height: 0.98;
+  --text-hero--letter-spacing: -0.045em;
 }
 
 /*
@@ -56,14 +105,27 @@
   --color-canvas: var(--canvas);
   --color-surface: var(--surface);
   --color-surface-2: var(--surface-2);
+  --color-surface-3: var(--surface-3);
   --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
   --color-ink: var(--ink);
   --color-muted: var(--muted);
   --color-subtle: var(--subtle);
   --color-accent: var(--accent);
+  --color-accent-strong: var(--accent-strong);
+  --color-accent-soft: var(--accent-soft);
+  --color-accent-ink: var(--accent-ink);
   --color-positive: var(--positive);
+  --color-positive-soft: var(--positive-soft);
   --color-negative: var(--negative);
+  --color-negative-soft: var(--negative-soft);
   --color-warning: var(--warning);
+  --color-warning-soft: var(--warning-soft);
+}
+
+html {
+  scroll-padding-top: 5rem;
+  -webkit-tap-highlight-color: transparent;
 }
 
 body {
@@ -71,11 +133,75 @@ body {
   background-color: var(--canvas);
   color: var(--ink);
   font-family: var(--font-sans);
+  font-feature-settings: "kern", "liga", "calt";
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+}
+
+::selection {
+  background: var(--accent-soft);
+  color: var(--ink);
+}
+
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--line-strong) transparent;
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+::-webkit-scrollbar-thumb {
+  border: 3px solid transparent;
+  border-radius: 999px;
+  background: var(--line-strong);
+  background-clip: content-box;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
 }
 
 :where(a, button, input, select, textarea, [tabindex]):focus-visible {
   outline: 2px solid var(--accent);
   outline-offset: 2px;
+}
+
+/* 数字统一等宽对齐：台账里所有会变的数都必须对齐。 */
+.num {
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "tnum";
+}
+
+/* 小标题 / 栏目眉标 */
+.eyebrow {
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  line-height: 1.4;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--subtle);
+}
+
+/* 发丝分隔线 */
+.rule {
+  border-top: 1px solid var(--line);
+}
+
+/* 粗指针设备的最小触控目标 */
+.tap {
+  min-height: 2.75rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }

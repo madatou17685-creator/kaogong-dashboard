@@ -62,7 +62,7 @@ function OriginBadge({ source }: { source: ShenlunBankSource }) {
     <span
       data-shenlun-origin={source.answerOrigin}
       className={cn(
-        "rounded-[4px] border px-1.5 py-0.5 text-[10px]",
+        "rounded-md border px-1.5 py-0.5 text-2xs",
         source.answerOrigin === "public-analysis"
           ? "border-line text-ink"
           : "border-line text-subtle",
@@ -303,17 +303,17 @@ export function HubAnswerWorkspace({
       {sessionReady && (activePaperSession || fromPaper) ? (
         <div
           data-shenlun-paper-session-bar
-          className="mb-3 flex flex-wrap items-center justify-between gap-2 rounded-card border border-accent/30 bg-accent/5 px-3 py-2 text-[11px]"
+          className="mb-3 flex flex-wrap items-center justify-between gap-2 rounded-card border border-accent/30 bg-accent/5 px-3 py-2 text-xs"
         >
           <span className="text-muted">
             {activePaperSession ? (
               <>
                 整卷会话 · 第{" "}
-                <span className="tabular-nums text-ink">
+                <span className="num text-ink">
                   {neighbors.index}/{neighbors.total}
                 </span>{" "}
                 题 · 已用时{" "}
-                <span data-shenlun-paper-elapsed className="tabular-nums text-ink">
+                <span data-shenlun-paper-elapsed className="num text-ink">
                   {formatShenlunPaperElapsed(
                     activePaperSession.startedAt,
                     sessionNow > 0 ? sessionNow : activePaperSession.startedAt,
@@ -327,7 +327,7 @@ export function HubAnswerWorkspace({
           <Link
             href={`/shenlun/papers/${block.paperId}`}
             prefetch={false}
-            className="text-[11px] text-accent underline decoration-line underline-offset-4 hover:text-ink"
+            className="text-xs text-accent underline decoration-line underline-offset-4 hover:text-ink"
           >
             整卷概览
           </Link>
@@ -338,7 +338,7 @@ export function HubAnswerWorkspace({
           <Link
             href={`/shenlun/papers/${block.paperId}`}
             prefetch={false}
-            className="inline-flex items-center gap-1 text-[11px] text-muted hover:text-ink"
+            className="inline-flex items-center gap-1 text-xs text-muted hover:text-ink"
           >
             <ChevronLeft className="size-3" aria-hidden />
             {block.paperTitle}
@@ -348,21 +348,21 @@ export function HubAnswerWorkspace({
               {block.title}
             </h1>
             <div className="mt-1 flex flex-wrap items-center gap-2">
-              <span className="text-[11px] text-muted">
+              <span className="text-xs text-muted">
                 {year} 江苏 A · 第
                 {ORDINALS[block.ordinal - 1] ?? block.ordinal}题
               </span>
-              <span className="text-[11px] text-subtle">
+              <span className="text-xs text-subtle">
                 {block.questionType}
               </span>
-              <span className="tabular-nums text-[11px] text-muted">
+              <span className="num text-xs text-muted">
                 {block.maxScore ?? "—"} 分
               </span>
-              <span className="tabular-nums text-[11px] text-muted">
+              <span className="num text-xs text-muted">
                 {block.wordLimit?.label ?? "—"}
               </span>
               <OriginBadge source={source} />
-              <span className="tabular-nums text-[10px] text-subtle">
+              <span className="num text-2xs text-subtle">
                 {neighbors.index}/{neighbors.total}
               </span>
             </div>
@@ -378,7 +378,7 @@ export function HubAnswerWorkspace({
               aria-haspopup="dialog"
               aria-expanded={open}
               data-shenlun-material-trigger
-              className="inline-flex min-h-9 items-center gap-1 rounded-[6px] border border-line px-2.5 text-[11px] text-muted hover:bg-surface-2 hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+              className="inline-flex min-h-9 items-center gap-1 rounded-lg border border-line px-2.5 text-xs text-muted hover:bg-surface-2 hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
             >
               看材料
             </button>
@@ -387,13 +387,13 @@ export function HubAnswerWorkspace({
             <Link
               href={`/shenlun/q/${block.paperId}/${neighbors.previousQuestionId}${paperLinkSuffix}`}
               prefetch={false}
-              className="inline-flex min-h-9 items-center gap-0.5 rounded-[6px] border border-line px-2.5 text-[11px] text-muted hover:bg-surface-2 hover:text-ink"
+              className="inline-flex min-h-9 items-center gap-0.5 rounded-lg border border-line px-2.5 text-xs text-muted hover:bg-surface-2 hover:text-ink"
             >
               <ChevronLeft className="size-3" aria-hidden />
               上一题
             </Link>
           ) : (
-            <span className="inline-flex min-h-9 items-center rounded-[6px] border border-line px-2.5 text-[11px] text-subtle opacity-50">
+            <span className="inline-flex min-h-9 items-center rounded-lg border border-line px-2.5 text-xs text-subtle opacity-50">
               上一题
             </span>
           )}
@@ -401,13 +401,13 @@ export function HubAnswerWorkspace({
             <Link
               href={`/shenlun/q/${block.paperId}/${neighbors.nextQuestionId}${paperLinkSuffix}`}
               prefetch={false}
-              className="inline-flex min-h-9 items-center gap-0.5 rounded-[6px] border border-line px-2.5 text-[11px] text-muted hover:bg-surface-2 hover:text-ink"
+              className="inline-flex min-h-9 items-center gap-0.5 rounded-lg border border-line px-2.5 text-xs text-muted hover:bg-surface-2 hover:text-ink"
             >
               下一题
               <ChevronRight className="size-3" aria-hidden />
             </Link>
           ) : (
-            <span className="inline-flex min-h-9 items-center rounded-[6px] border border-line px-2.5 text-[11px] text-subtle opacity-50">
+            <span className="inline-flex min-h-9 items-center rounded-lg border border-line px-2.5 text-xs text-subtle opacity-50">
               下一题
             </span>
           )}
@@ -427,7 +427,7 @@ export function HubAnswerWorkspace({
             <div className="sticky top-16 max-h-[calc(100dvh-5rem)] overflow-y-auto rounded-card border border-line bg-surface p-4">
               <div className="mb-3 flex items-center justify-between">
                 <h2 className="text-sm font-semibold text-ink">给定资料</h2>
-                <span className="text-[10px] text-subtle">
+                <span className="text-2xs text-subtle">
                   {block.rubric.reviewMode === "essay"
                     ? `作文题 · 全卷 ${paperMaterials.length} 份`
                     : `本题 ${questionMaterialIds.length} 份 · 全卷 ${paperMaterials.length} 份`}
@@ -465,23 +465,23 @@ export function HubAnswerWorkspace({
               <h2 className="text-sm font-semibold text-ink">
                 参考答案说明（解析）
               </h2>
-              <span className="text-[10px] text-subtle">
+              <span className="text-2xs text-subtle">
                 据参考答案整理，非官方评分标准
               </span>
             </div>
-            <p className="mt-2 text-[11px] leading-5 text-subtle">
+            <p className="mt-2 text-xs leading-5 text-subtle">
               来源：{source.volume} · {source.sourceQuestionLabel} · {year} 年 ·
               答案：{originLabel(source)}
             </p>
             {source.answerOriginNote ? (
-              <p className="mt-1 text-[11px] leading-5 text-muted">
+              <p className="mt-1 text-xs leading-5 text-muted">
                 {source.answerOriginNote}
               </p>
             ) : null}
             {stage === "review" ? (
               answerNote ? (
-                <details className="mt-3 rounded-[6px] border border-line bg-surface-2 px-3 py-2">
-                  <summary className="cursor-pointer select-none text-[11px] text-muted hover:text-ink">
+                <details className="mt-3 rounded-lg border border-line bg-surface-2 px-3 py-2">
+                  <summary className="cursor-pointer select-none text-xs text-muted hover:text-ink">
                     展开参考答案解析与点评
                   </summary>
                   <pre className="mt-2 max-h-[28rem] overflow-y-auto whitespace-pre-wrap font-sans text-[12px] leading-6 text-muted">
@@ -489,12 +489,12 @@ export function HubAnswerWorkspace({
                   </pre>
                 </details>
               ) : (
-                <p className="mt-3 text-[11px] text-subtle">
+                <p className="mt-3 text-xs text-subtle">
                   本题暂无结构点评。
                 </p>
               )
             ) : (
-              <p className="mt-3 text-[11px] text-subtle">
+              <p className="mt-3 text-xs text-subtle">
                 提交后显示参考答案解析与点评。
               </p>
             )}
@@ -515,7 +515,7 @@ export function HubAnswerWorkspace({
               <button
                 type="button"
                 onClick={() => setOpen(true)}
-                className="inline-flex min-h-11 flex-1 items-center justify-center rounded-[6px] border border-line bg-surface-2 px-2 text-[11px] text-muted hover:text-ink"
+                className="inline-flex min-h-11 flex-1 items-center justify-center rounded-lg border border-line bg-surface-2 px-2 text-xs text-muted hover:text-ink"
               >
                 材料
               </button>
@@ -524,13 +524,13 @@ export function HubAnswerWorkspace({
               <Link
                 href={`/shenlun/q/${block.paperId}/${neighbors.previousQuestionId}${paperLinkSuffix}`}
                 prefetch={false}
-                className="inline-flex min-h-11 flex-1 items-center justify-center gap-0.5 rounded-[6px] border border-line bg-surface-2 px-2 text-[11px] text-muted hover:text-ink"
+                className="inline-flex min-h-11 flex-1 items-center justify-center gap-0.5 rounded-lg border border-line bg-surface-2 px-2 text-xs text-muted hover:text-ink"
               >
                 <ChevronLeft className="size-3" aria-hidden />
                 上一题
               </Link>
             ) : (
-              <span className="inline-flex min-h-11 flex-1 items-center justify-center rounded-[6px] border border-line bg-surface-2 px-2 text-[11px] text-subtle opacity-50">
+              <span className="inline-flex min-h-11 flex-1 items-center justify-center rounded-lg border border-line bg-surface-2 px-2 text-xs text-subtle opacity-50">
                 上一题
               </span>
             )}
@@ -538,13 +538,13 @@ export function HubAnswerWorkspace({
               <Link
                 href={`/shenlun/q/${block.paperId}/${neighbors.nextQuestionId}${paperLinkSuffix}`}
                 prefetch={false}
-                className="inline-flex min-h-11 flex-1 items-center justify-center gap-0.5 rounded-[6px] border border-line bg-surface-2 px-2 text-[11px] text-muted hover:text-ink"
+                className="inline-flex min-h-11 flex-1 items-center justify-center gap-0.5 rounded-lg border border-line bg-surface-2 px-2 text-xs text-muted hover:text-ink"
               >
                 下一题
                 <ChevronRight className="size-3" aria-hidden />
               </Link>
             ) : (
-              <span className="inline-flex min-h-11 flex-1 items-center justify-center rounded-[6px] border border-line bg-surface-2 px-2 text-[11px] text-subtle opacity-50">
+              <span className="inline-flex min-h-11 flex-1 items-center justify-center rounded-lg border border-line bg-surface-2 px-2 text-xs text-subtle opacity-50">
                 下一题
               </span>
             )}
@@ -553,14 +553,14 @@ export function HubAnswerWorkspace({
                 <button
                   type="button"
                   onClick={() => focusReviewAction("[data-shenlun-rewrite]")}
-                  className="inline-flex min-h-11 flex-1 items-center justify-center rounded-[6px] border border-accent/40 bg-accent/10 px-2 text-[11px] text-accent"
+                  className="inline-flex min-h-11 flex-1 items-center justify-center rounded-lg border border-accent/40 bg-accent/10 px-2 text-xs text-accent"
                 >
                   改写
                 </button>
                 <button
                   type="button"
                   onClick={() => focusReviewAction("[data-shenlun-retest]")}
-                  className="inline-flex min-h-11 flex-1 items-center justify-center rounded-[6px] border border-line bg-surface-2 px-2 text-[11px] text-muted hover:text-ink"
+                  className="inline-flex min-h-11 flex-1 items-center justify-center rounded-lg border border-line bg-surface-2 px-2 text-xs text-muted hover:text-ink"
                 >
                   重做
                 </button>

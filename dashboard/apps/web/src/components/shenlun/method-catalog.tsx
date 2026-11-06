@@ -5,7 +5,8 @@ import { useEffect, useMemo, useState } from "react";
 import { ArrowLeft, ArrowRight } from "lucide-react";
 import { HubMethodGrid } from "@/components/shenlun-hub/hub-method-grid";
 import { useTutorialLearning } from "@/components/tutorial/use-tutorial-learning";
-import { KpiCard } from "@/components/kpi-card";
+import { PageHeader } from "@/components/ui/page-header";
+import { Stat, StatRibbon } from "@/components/ui/stat";
 import type { TutorialLearningCatalog } from "@/lib/tutorial-learning";
 import { buildShenlunMethodProgress } from "@/lib/shenlun-method-progress";
 import { SHENLUN_GUIDES } from "@kg/tutorial/shenlun-fangfa/guided-practice";
@@ -126,25 +127,23 @@ export function ShenlunMethodCatalog({
   }, [review]);
 
   return (
-    <div className="space-y-5">
-      <header className="space-y-2">
+    <div className="space-y-6">
+      <div>
         <Link
           href="/shenlun"
           prefetch={false}
-          className="inline-flex items-center gap-1 text-[11px] text-muted hover:text-ink"
+          className="inline-flex items-center gap-1 text-2xs text-muted transition-colors hover:text-ink"
         >
           <ArrowLeft className="size-3" aria-hidden />
           申论学习中心
         </Link>
-        <div>
-          <h1 className="text-xl font-semibold tracking-tight text-ink">
-            申论方法论
-          </h1>
-          <p className="mt-1 text-sm text-muted">
-            4 章 17 节 · 小题与大作文 · 阅读、自测与真题带做分别记录。
-          </p>
-        </div>
-      </header>
+        <PageHeader
+          className="mt-3"
+          eyebrow="学习 / 申论 / 方法论"
+          title="申论方法论"
+          description="4 章 17 节 · 小题与大作文 · 阅读、自测与真题带做分别记录。"
+        />
+      </div>
 
       <section
         data-method-continue
@@ -152,11 +151,11 @@ export function ShenlunMethodCatalog({
       >
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div className="min-w-0">
-            <p className="text-[11px] tracking-wide text-accent">继续阅读</p>
+            <p className="text-2xs tracking-wide text-accent">继续阅读</p>
             <p className="mt-1 text-sm font-medium text-ink">
               {ready ? ctaLabel : "正在读取本机进度…"}
             </p>
-            <p className="mt-1 text-[11px] text-muted">
+            <p className="mt-1 text-2xs text-muted">
               阅读是方法主线；自测与带做是巩固项，不阻塞已读进度。
             </p>
           </div>
@@ -165,13 +164,13 @@ export function ShenlunMethodCatalog({
               href={ctaHref}
               prefetch={false}
               data-method-cta
-              className="inline-flex items-center gap-1 rounded-[5px] border border-accent/50 bg-surface px-3 py-1.5 text-[11px] text-accent hover:bg-accent/15"
+              className="inline-flex items-center gap-1 rounded-md border border-accent/50 bg-surface px-3 py-1.5 text-2xs text-accent hover:bg-accent/15"
             >
               {allRead ? "去题库" : "开始阅读"}
               <ArrowRight className="size-3" aria-hidden />
             </Link>
           ) : (
-            <span className="rounded-[5px] border border-line px-3 py-1.5 text-[11px] text-subtle">
+            <span className="rounded-md border border-line px-3 py-1.5 text-2xs text-subtle">
               读取中
             </span>
           )}
@@ -179,43 +178,47 @@ export function ShenlunMethodCatalog({
       </section>
 
       <div
-        className="grid gap-3 sm:grid-cols-3"
         data-method-guided-progress={
           guided ? `${guided.completed}/${guided.total}` : undefined
         }
       >
-        <div data-method-axis="read">
-          <KpiCard
-            title="已读"
-            value={ready ? `${readDone}` : "—"}
-            unit={`/ ${totalPages} 节`}
-            caption="阅读至页内约 85% 并短暂停留后记录"
-          />
-        </div>
-        <div data-method-axis="selftest">
-          <KpiCard
-            title="自测"
-            value={ready ? `${methodProgress?.selfTest.answered ?? 0}` : "—"}
-            unit={`/ ${tutorial?.exampleCount ?? 19} 道`}
-            caption={
-              ready
-                ? `已答 ${methodProgress?.selfTest.answered ?? 0} · 最近答错 ${methodProgress?.selfTest.wrongLatest ?? 0}`
-                : "方法论自测，不作为能力比例"
-            }
-          />
-        </div>
-        <div data-method-axis="guided">
-          <KpiCard
-            title="真题带做"
-            value={guided ? `${guided.completed}` : "—"}
-            unit={`/ ${guided?.total ?? 7} 节`}
-            caption={
-              guided
-                ? `可带做 ${guided.available} 节 · 进行中 ${guided.inProgress}`
-                : "本机带做进度"
-            }
-          />
-        </div>
+        <StatRibbon label="方法论指标" columns={3}>
+          <div data-method-axis="read">
+            <Stat
+              className="h-full"
+              label="已读"
+              value={ready ? `${readDone}` : "—"}
+              unit={`/ ${totalPages} 节`}
+              note="阅读至页内约 85% 并短暂停留后记录"
+            />
+          </div>
+          <div data-method-axis="selftest">
+            <Stat
+              className="h-full"
+              label="自测"
+              value={ready ? `${methodProgress?.selfTest.answered ?? 0}` : "—"}
+              unit={`/ ${tutorial?.exampleCount ?? 19} 道`}
+              note={
+                ready
+                  ? `已答 ${methodProgress?.selfTest.answered ?? 0} · 最近答错 ${methodProgress?.selfTest.wrongLatest ?? 0}`
+                  : "方法论自测，不作为能力比例"
+              }
+            />
+          </div>
+          <div data-method-axis="guided">
+            <Stat
+              className="h-full"
+              label="真题带做"
+              value={guided ? `${guided.completed}` : "—"}
+              unit={`/ ${guided?.total ?? 7} 节`}
+              note={
+                guided
+                  ? `可带做 ${guided.available} 节 · 进行中 ${guided.inProgress}`
+                  : "本机带做进度"
+              }
+            />
+          </div>
+        </StatRibbon>
       </div>
 
       {guided && guided.next ? (
@@ -225,11 +228,11 @@ export function ShenlunMethodCatalog({
         >
           <div className="flex flex-wrap items-center justify-between gap-3">
             <div className="min-w-0">
-              <p className="text-[11px] tracking-wide text-subtle">真题带做</p>
+              <p className="text-2xs tracking-wide text-subtle">真题带做</p>
               <p className="mt-1 text-sm font-medium text-ink">
                 {guided.next.label}：{guided.next.title}
               </p>
-              <p className="mt-1 text-[11px] text-muted">
+              <p className="mt-1 text-2xs text-muted">
                 第 {guided.next.stepIndex + 1} / {guided.next.totalSteps} 步 ·
                 可带做 {guided.available} 节 · 先读对应方法页再带做
               </p>
@@ -237,13 +240,13 @@ export function ShenlunMethodCatalog({
             <Link
               href={`/shenlun/method/${guided.next.methodPageId}#tutorial-block-${guided.next.blockId}`}
               prefetch={false}
-              className="inline-flex items-center gap-1 rounded-[5px] border border-line bg-surface-2 px-3 py-1.5 text-[11px] text-muted hover:text-ink"
+              className="inline-flex items-center gap-1 rounded-md border border-line bg-surface-2 px-3 py-1.5 text-2xs text-muted hover:text-ink"
             >
               {guided.next.label}
               <ArrowRight className="size-3" aria-hidden />
             </Link>
           </div>
-          <p className="mt-2 border-t border-line pt-2 text-[10px] leading-4 text-subtle">
+          <p className="mt-2 border-t border-line pt-2 text-2xs leading-4 text-subtle">
             {GUIDED_COVERAGE}
           </p>
         </section>
@@ -254,18 +257,18 @@ export function ShenlunMethodCatalog({
         >
           <div className="flex flex-wrap items-center justify-between gap-3">
             <div>
-              <p className="text-[11px] tracking-wide text-positive">真题带做</p>
+              <p className="text-2xs tracking-wide text-positive">真题带做</p>
               <p className="mt-1 text-sm font-medium text-ink">
                 7/7 完成 · 去独立实战
               </p>
-              <p className="mt-1 text-[11px] text-muted">
+              <p className="mt-1 text-2xs text-muted">
                 带做不生成正式作答；下一步在题库里独立写一稿。
               </p>
             </div>
             <Link
               href="/shenlun/bank"
               prefetch={false}
-              className="inline-flex items-center gap-1 rounded-[5px] border border-accent/40 bg-surface px-3 py-1.5 text-[11px] text-accent hover:bg-accent/15"
+              className="inline-flex items-center gap-1 rounded-md border border-accent/40 bg-surface px-3 py-1.5 text-2xs text-accent hover:bg-accent/15"
             >
               去题库
               <ArrowRight className="size-3" aria-hidden />
@@ -280,11 +283,11 @@ export function ShenlunMethodCatalog({
       >
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div className="min-w-0">
-            <p className="text-[11px] tracking-wide text-accent">大作文专项</p>
+            <p className="text-2xs tracking-wide text-accent">大作文专项</p>
             <h2 className="mt-0.5 text-sm font-semibold text-ink">
               6 道江苏 A 真题 · 先列提纲，再成文
             </h2>
-            <p className="mt-1 text-[11px] leading-5 text-muted">
+            <p className="mt-1 text-2xs leading-5 text-muted">
               方法读完 11–15 节后，用提纲训练检查审题、标题和分论点；句库只查表达。
             </p>
           </div>
@@ -292,7 +295,7 @@ export function ShenlunMethodCatalog({
             <Link
               href="/shenlun/essay"
               prefetch={false}
-              className="inline-flex min-h-9 items-center gap-1 rounded-[5px] border border-accent/40 bg-accent/10 px-3 text-[11px] font-medium text-accent hover:bg-accent/15"
+              className="inline-flex min-h-9 items-center gap-1 rounded-md border border-accent/40 bg-accent/10 px-3 text-2xs font-medium text-accent hover:bg-accent/15"
             >
               练提纲
               <ArrowRight className="size-3" aria-hidden />
@@ -300,14 +303,14 @@ export function ShenlunMethodCatalog({
             <Link
               href="/shenlun/template"
               prefetch={false}
-              className="inline-flex min-h-9 items-center rounded-[5px] border border-line px-3 text-[11px] text-muted hover:text-ink"
+              className="inline-flex min-h-9 items-center rounded-md border border-line px-3 text-2xs text-muted hover:text-ink"
             >
               模板工坊
             </Link>
             <Link
               href="/shenlun/sentences"
               prefetch={false}
-              className="inline-flex min-h-9 items-center rounded-[5px] border border-line px-3 text-[11px] text-muted hover:text-ink"
+              className="inline-flex min-h-9 items-center rounded-md border border-line px-3 text-2xs text-muted hover:text-ink"
             >
               查句库
             </Link>
@@ -332,25 +335,25 @@ export function ShenlunMethodCatalog({
         <div className="flex flex-wrap items-start justify-between gap-3">
           <div className="min-w-0">
             <h2 className="text-sm font-semibold text-ink">复习入口</h2>
-            <p className="mt-1 text-[11px] leading-5 text-muted">
+            <p className="mt-1 text-2xs leading-5 text-muted">
               待复习自测{" "}
-              <span className="tabular-nums text-ink">
+              <span className="num text-ink">
                 {methodReviewCounts.pending}
               </span>{" "}
               道 · 笔记{" "}
-              <span className="tabular-nums text-ink">
+              <span className="num text-ink">
                 {methodReviewCounts.notes}
               </span>{" "}
               · 收藏{" "}
-              <span className="tabular-nums text-ink">
+              <span className="num text-ink">
                 {methodReviewCounts.favorites}
               </span>{" "}
               · 书签{" "}
-              <span className="tabular-nums text-ink">
+              <span className="num text-ink">
                 {methodReviewCounts.bookmarks}
               </span>
             </p>
-            <p className="mt-1 text-[10px] text-subtle">
+            <p className="mt-1 text-2xs text-subtle">
               自测错题、笔记与收藏只在复习中心汇总；不进入行测错题本。
             </p>
           </div>
@@ -358,21 +361,21 @@ export function ShenlunMethodCatalog({
             <Link
               href="/tutorials/review?tutorial=shenlun-fangfa"
               prefetch={false}
-              className="inline-flex min-h-9 items-center rounded-[5px] border border-accent/40 bg-surface px-3 text-[11px] text-accent hover:bg-accent/10"
+              className="inline-flex min-h-9 items-center rounded-md border border-accent/40 bg-surface px-3 text-2xs text-accent hover:bg-accent/10"
             >
               待复习自测
             </Link>
             <Link
               href="/tutorials/review?tutorial=shenlun-fangfa&tab=note"
               prefetch={false}
-              className="inline-flex min-h-9 items-center rounded-[5px] border border-line bg-surface px-3 text-[11px] text-muted hover:text-ink"
+              className="inline-flex min-h-9 items-center rounded-md border border-line bg-surface px-3 text-2xs text-muted hover:text-ink"
             >
               我的笔记
             </Link>
             <Link
               href="/tutorials/review?tutorial=shenlun-fangfa&tab=favorite"
               prefetch={false}
-              className="inline-flex min-h-9 items-center rounded-[5px] border border-line bg-surface px-3 text-[11px] text-muted hover:text-ink"
+              className="inline-flex min-h-9 items-center rounded-md border border-line bg-surface px-3 text-2xs text-muted hover:text-ink"
             >
               收藏
             </Link>
@@ -380,7 +383,7 @@ export function ShenlunMethodCatalog({
         </div>
       </section>
 
-      <footer className="space-y-1 border-t border-line pt-3 text-[11px] leading-5 text-subtle">
+      <footer className="space-y-1 border-t border-line pt-3 text-2xs leading-5 text-subtle">
         <p>{READ_RULE}</p>
         <p>{GUIDED_COVERAGE}</p>
         <p>阅读、自测与带做进度只存本机浏览器，不写数据库。</p>

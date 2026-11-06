@@ -55,16 +55,16 @@ function PageLink({
     <Link
       href={`${basePath}/${page.pageId}`}
       prefetch={false}
-      className="flex min-w-0 items-start gap-1.5 rounded-[4px] border border-line bg-surface-2 px-2 py-1.5 hover:bg-surface"
+      className="flex min-w-0 items-start gap-1.5 rounded-md border border-line bg-surface-2 px-2 py-1.5 hover:bg-surface"
     >
-      <span className="mt-0.5 w-5 shrink-0 text-right text-[9px] tabular-nums text-subtle">
+      <span className="mt-0.5 w-5 shrink-0 text-right text-2xs num text-subtle">
         {String(page.pageNumber).padStart(2, "0")}
       </span>
       <span className="min-w-0 flex-1">
-        <span className="block text-[9px] tracking-wide text-subtle">
+        <span className="block text-2xs tracking-wide text-subtle">
           {label}
         </span>
-        <span className="block break-words text-[10px] leading-4 text-ink">
+        <span className="block break-words text-2xs leading-4 text-ink">
           {page.title}
         </span>
       </span>
@@ -92,24 +92,24 @@ function QuestionCard({
     <li
       data-hub-paper-question={question.ordinal}
       data-stage={stage}
-      className="rounded-[5px] border border-line bg-surface-2/50 p-2"
+      className="rounded-md border border-line bg-surface-2/50 p-2"
     >
       <div className="flex flex-wrap items-start justify-between gap-2">
         <div className="min-w-0">
-          <p className="text-[10px] font-medium text-ink">
+          <p className="text-2xs font-medium text-ink">
             第 {question.ordinal} 题
             {question.questionId ? (
-              <span className="ml-1 text-[9px] text-subtle">
+              <span className="ml-1 text-2xs text-subtle">
                 {question.questionId}
               </span>
             ) : null}
           </p>
-          <p className="mt-0.5 break-words text-[10px] leading-4 text-muted">
+          <p className="mt-0.5 break-words text-2xs leading-4 text-muted">
             {question.title}
           </p>
         </div>
         <span
-          className={`shrink-0 rounded-[3px] border px-1 py-0.5 text-[9px] tabular-nums ${STAGE_TONES[stage]}`}
+          className={`shrink-0 rounded-[3px] border px-1 py-0.5 text-2xs num ${STAGE_TONES[stage]}`}
         >
           {practice ? stageLabel(practice) : STAGE_LABELS["not-started"]}
         </span>
@@ -118,14 +118,14 @@ function QuestionCard({
         {question.method ? (
           <PageLink page={question.method} basePath={basePath} label="方法导入" />
         ) : (
-          <p className="rounded-[4px] border border-dashed border-line px-2 py-1.5 text-[9px] text-subtle">
+          <p className="rounded-md border border-dashed border-line px-2 py-1.5 text-2xs text-subtle">
             方法导入未导入
           </p>
         )}
         {practice ? (
           <PageLink page={practice} basePath={basePath} label="作答" />
         ) : (
-          <p className="rounded-[4px] border border-dashed border-line px-2 py-1.5 text-[9px] text-subtle">
+          <p className="rounded-md border border-dashed border-line px-2 py-1.5 text-2xs text-subtle">
             作答页未导入
           </p>
         )}
@@ -136,7 +136,7 @@ function QuestionCard({
             label="复盘指引"
           />
         ) : (
-          <p className="rounded-[4px] border border-dashed border-line px-2 py-1.5 text-[9px] text-subtle">
+          <p className="rounded-md border border-dashed border-line px-2 py-1.5 text-2xs text-subtle">
             复盘指引未导入
           </p>
         )}
@@ -185,12 +185,12 @@ export function HubPaperOutline({
     >
       <div className="flex flex-wrap items-baseline justify-between gap-2 border-b border-line pb-3">
         <div>
-          <p className="text-[11px] tracking-wide text-accent">真题卷</p>
+          <p className="text-xs tracking-wide text-accent">真题卷</p>
           <h2 className="mt-1 text-base font-semibold tracking-tight text-ink">
             {view.totalPages} 页 · {view.questionCount} 道真题
           </h2>
         </div>
-        <span className="text-[11px] tabular-nums text-muted">
+        <span className="text-xs num text-muted">
           作答 {answered}/{totalQuestions} · 复盘 {reviewed}/{totalQuestions}
         </span>
       </div>
@@ -199,10 +199,10 @@ export function HubPaperOutline({
         {view.sections.map((section) => (
           <div key={section.title}>
             <div className="flex flex-wrap items-baseline justify-between gap-2">
-              <h3 className="text-[11px] font-medium text-muted">
+              <h3 className="text-xs font-medium text-muted">
                 {section.title}
               </h3>
-              <span className="text-[10px] tabular-nums text-subtle">
+              <span className="text-2xs num text-subtle">
                 {section.pages.length} 页
               </span>
             </div>
@@ -241,7 +241,7 @@ export function HubPaperOutline({
         ))}
       </div>
 
-      <p className="mt-3 border-t border-line pt-2 text-[10px] leading-5 text-subtle">
+      <p className="mt-3 border-t border-line pt-2 text-2xs leading-5 text-subtle">
         {view.totalPages} 页 = 1 导览 + 7 材料 + 4 题 ×（方法导入 + 作答 +
         复盘指引）+ 1 全卷复盘。作答/复盘分母固定为 {view.questionCount}；
         方法导入与复盘指引是支持页，不计题、不改变分母。

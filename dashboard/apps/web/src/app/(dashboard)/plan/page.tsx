@@ -2,12 +2,14 @@ import type { Metadata } from "next";
 import { io } from "next/cache";
 import { Suspense } from "react";
 import Link from "next/link";
-import { AlertTriangle, ArrowUpRight, CalendarDays } from "lucide-react";
+import { AlertTriangle, ArrowUpRight, CalendarDays, Info } from "lucide-react";
 import { DbErrorState, SectionEmpty } from "@/components/db-states";
-import { KpiCard } from "@/components/kpi-card";
 import { Panel } from "@/components/panel";
 import { ScenarioSimulator } from "@/components/scenario-simulator";
 import { EmptyState, Skeleton } from "@/components/states";
+import { Badge } from "@/components/ui/badge";
+import { PageHeader } from "@/components/ui/page-header";
+import { Stat, StatRibbon } from "@/components/ui/stat";
 import { cn } from "@/lib/cn";
 import {
   EMPTY,
@@ -21,37 +23,45 @@ import { loadPlan } from "@/lib/queries/plan-loader";
 import type { PlanPageData, PlanWeekRow } from "@/lib/queries/plan";
 
 export const metadata: Metadata = {
-  title: "计划 · 考公仪表盘",
+  title: "计划",
 };
 
-function PageHeader() {
+function Header() {
   return (
-    <header className="flex flex-wrap items-start justify-between gap-3">
-      <div>
-        <h1 className="text-xl font-semibold tracking-tight">计划</h1>
-        <p className="mt-1 text-sm text-muted">
-          6 周冲刺目标、今日建议与折算分情景模拟。
-        </p>
-      </div>
-      <nav className="flex items-center gap-3 text-xs text-muted">
-        <Link href="/errors" className="hover:text-ink">
-          错题
-        </Link>
-        <Link href="/modules" className="hover:text-ink">
-          模块考点
-        </Link>
-      </nav>
-    </header>
+    <PageHeader
+      eyebrow="数据 / 计划"
+      title="计划"
+      description="6 周冲刺目标、今日建议与折算分情景模拟。"
+      actions={
+        <>
+          <Link
+            href="/errors"
+            className="inline-flex h-8 items-center rounded-lg border border-line bg-surface px-2.5 text-xs text-muted transition-colors hover:border-line-strong hover:text-ink"
+          >
+            错题
+          </Link>
+          <Link
+            href="/modules"
+            className="inline-flex h-8 items-center rounded-lg border border-line bg-surface px-2.5 text-xs text-muted transition-colors hover:border-line-strong hover:text-ink"
+          >
+            模块考点
+          </Link>
+        </>
+      }
+    />
   );
 }
 
 function ScopeNotice() {
   return (
-    <div className="rounded-card border border-line bg-surface-2 px-3 py-2 text-xs leading-5 text-muted">
-      <span className="font-medium text-ink">口径</span>
-      <span className="mx-2 text-subtle">|</span>
-      折算分按 active 蓝图题量自算；模块正确率用报告口径（已答为分母）；
-      周实际作答来自 daily_rollup，套卷数另查 sessions；目标题量为「—」表示计划未给。
+    <div className="flex items-start gap-2 border-l border-accent/40 pl-3 text-xs leading-5 text-muted">
+      <Info className="mt-0.5 size-3.5 shrink-0 text-accent" aria-hidden />
+      <p>
+        <span className="font-medium text-ink">口径</span>
+        <span className="mx-2 text-subtle">|</span>
+        折算分按 active 蓝图题量自算；模块正确率用报告口径（已答为分母）；
+        周实际作答来自 daily_rollup，套卷数另查 sessions；目标题量为「—」表示计划未给。
+      </p>
     </div>
   );
 }
@@ -74,7 +84,7 @@ function WeekStatus({ week }: { week: PlanWeekRow }) {
     <div className="space-y-0.5">
       <span
         className={cn(
-          "inline-flex rounded-[3px] px-1.5 py-0.5 text-[11px]",
+          "inline-flex rounded-[3px] px-1.5 py-0.5 text-2xs",
           danger
             ? "bg-negative/10 text-negative"
             : week.status === "current"
@@ -85,7 +95,7 @@ function WeekStatus({ week }: { week: PlanWeekRow }) {
         {statusLabel(week)}
       </span>
       {week.status === "current" ? (
-        <p className="text-[11px] tabular-nums text-subtle">
+        <p className="text-2xs num text-subtle">
           已过 {week.elapsedDays}/{week.totalDays} 天
         </p>
       ) : null}
@@ -101,17 +111,17 @@ function WeekTable({ weeks }: { weeks: PlanWeekRow[] }) {
           <caption className="sr-only">
             {weeks.length} 周冲刺计划：每周日期、主题、目标与实际套卷、题量与完成场次
           </caption>
-          <thead>
-            <tr className="border-b border-line text-left text-xs text-muted">
-              <th scope="col" className="py-2 pr-3 font-medium">周次</th>
-              <th scope="col" className="py-2 pr-3 font-medium">日期</th>
-              <th scope="col" className="py-2 pr-3 font-medium">主题</th>
-              <th scope="col" className="py-2 pr-3 text-right font-medium">目标套卷</th>
-              <th scope="col" className="py-2 pr-3 text-right font-medium">实际套卷</th>
-              <th scope="col" className="py-2 pr-3 text-right font-medium">目标题量</th>
-              <th scope="col" className="py-2 pr-3 text-right font-medium">实际作答</th>
-              <th scope="col" className="py-2 pr-3 text-right font-medium">完成场次</th>
-              <th scope="col" className="py-2 font-medium">状态</th>
+          <thead className="bg-surface-2">
+            <tr className="border-b border-line text-left">
+              <th scope="col" className="px-3 py-2.5 text-xs font-medium tracking-wide text-subtle">周次</th>
+              <th scope="col" className="px-3 py-2.5 text-xs font-medium tracking-wide text-subtle">日期</th>
+              <th scope="col" className="px-3 py-2.5 text-xs font-medium tracking-wide text-subtle">主题</th>
+              <th scope="col" className="px-3 py-2.5 text-right text-xs font-medium tracking-wide text-subtle">目标套卷</th>
+              <th scope="col" className="px-3 py-2.5 text-right text-xs font-medium tracking-wide text-subtle">实际套卷</th>
+              <th scope="col" className="px-3 py-2.5 text-right text-xs font-medium tracking-wide text-subtle">目标题量</th>
+              <th scope="col" className="px-3 py-2.5 text-right text-xs font-medium tracking-wide text-subtle">实际作答</th>
+              <th scope="col" className="px-3 py-2.5 text-right text-xs font-medium tracking-wide text-subtle">完成场次</th>
+              <th scope="col" className="px-3 py-2.5 text-xs font-medium tracking-wide text-subtle">状态</th>
             </tr>
           </thead>
           <tbody>
@@ -123,29 +133,29 @@ function WeekTable({ weeks }: { weeks: PlanWeekRow[] }) {
                   week.status === "current" && "bg-surface-2/60",
                 )}
               >
-                <td className="py-2.5 pr-3 font-medium tabular-nums text-ink">
+                <td className="px-3 py-3 font-medium num text-ink">
                   W{week.weekNo}
                 </td>
-                <td className="py-2.5 pr-3 text-xs tabular-nums text-muted">
+                <td className="px-3 py-3 text-xs num text-muted">
                   {week.startDate.slice(5)} → {week.endDate.slice(5)}
                 </td>
                 <td
-                  className="max-w-[240px] py-2.5 pr-3 text-xs text-ink"
+                  className="max-w-[240px] px-3 py-3 text-xs text-ink"
                   title={week.theme}
                 >
                   <p className="truncate">{week.theme}</p>
                   {week.note ? (
-                    <p className="truncate text-[11px] text-subtle">
+                    <p className="truncate text-2xs text-subtle">
                       {week.note}
                     </p>
                   ) : null}
                 </td>
-                <td className="py-2.5 pr-3 text-right tabular-nums text-muted">
+                <td className="px-3 py-3 text-right num text-muted">
                   {week.targetSets}
                 </td>
                 <td
                   className={cn(
-                    "py-2.5 pr-3 text-right font-medium tabular-nums",
+                    "px-3 py-3 text-right font-medium num",
                     week.actual.sets < week.targetSets
                       ? "text-negative"
                       : "text-positive",
@@ -154,20 +164,20 @@ function WeekTable({ weeks }: { weeks: PlanWeekRow[] }) {
                   {week.actual.sets}
                 </td>
                 <td
-                  className="py-2.5 pr-3 text-right tabular-nums text-subtle"
+                  className="px-3 py-3 text-right num text-subtle"
                   title="计划未给周题量"
                 >
                   {week.targetQuestions === null
                     ? EMPTY
                     : formatInt(week.targetQuestions)}
                 </td>
-                <td className="py-2.5 pr-3 text-right tabular-nums text-muted">
+                <td className="px-3 py-3 text-right num text-muted">
                   {formatInt(week.actual.answered)}
                 </td>
-                <td className="py-2.5 pr-3 text-right tabular-nums text-muted">
+                <td className="px-3 py-3 text-right num text-muted">
                   {formatInt(week.actual.completed)}
                 </td>
-                <td className="py-2.5">
+                <td className="px-3 py-3">
                   <WeekStatus week={week} />
                 </td>
               </tr>
@@ -176,20 +186,20 @@ function WeekTable({ weeks }: { weeks: PlanWeekRow[] }) {
         </table>
       </div>
 
-      <ul className="space-y-3 md:hidden">
+      <ul className="divide-y divide-line md:hidden">
         {weeks.map((week) => (
           <li
             key={week.weekNo}
             className={cn(
-              "rounded-card border border-line bg-surface-2 px-3 py-3",
-              week.status === "current" && "border-accent/40",
+              "py-3",
+              week.status === "current" && "border-l border-accent/50 pl-3",
             )}
           >
             <div className="flex items-start justify-between gap-2">
               <div className="min-w-0">
                 <p className="text-sm font-medium text-ink">
                   W{week.weekNo}
-                  <span className="ml-2 font-normal tabular-nums text-subtle">
+                  <span className="ml-2 font-normal num text-subtle">
                     {week.startDate.slice(5)} → {week.endDate.slice(5)}
                   </span>
                 </p>
@@ -197,7 +207,7 @@ function WeekTable({ weeks }: { weeks: PlanWeekRow[] }) {
               </div>
               <WeekStatus week={week} />
             </div>
-            <div className="mt-2 flex flex-wrap gap-x-4 gap-y-1 text-xs tabular-nums text-muted">
+            <div className="mt-2 flex flex-wrap gap-x-4 gap-y-1 text-xs num text-muted">
               <span>
                 目标 <span className="text-ink">{week.targetSets}</span> 套
               </span>
@@ -229,7 +239,7 @@ function WeekTable({ weeks }: { weeks: PlanWeekRow[] }) {
               </span>
             </div>
             {week.note ? (
-              <p className="mt-1 text-[11px] text-subtle">{week.note}</p>
+              <p className="mt-1 text-2xs text-subtle">{week.note}</p>
             ) : null}
           </li>
         ))}
@@ -249,40 +259,34 @@ function CountdownCards({ data }: { data: PlanPageData }) {
         : `考期 ${data.examDate} 已过 ${Math.abs(daysLeft ?? 0)} 天`;
 
   return (
-    <section
-      className="grid gap-3 sm:grid-cols-2 xl:grid-cols-3"
-      aria-label="计划核心指标"
-    >
-      <KpiCard
-        title="距考期"
+    <StatRibbon label="计划核心指标" columns={3}>
+      <Stat
+        label="距考期"
         value={daysLeft === null ? EMPTY : String(daysLeft)}
         unit={daysLeft === null ? undefined : "天"}
-        valueTitle={examText}
-        caption={
-          <span className="tabular-nums">
-            {data.examDate ?? "—"}
+        note={
+          <span className="num">
+            {examText}
             <span className="mx-1 text-subtle">·</span>
             今天 {data.today}
             <span className="mx-1 text-subtle">·</span>
-            <Link href="/settings" className="text-accent hover:underline">
+            <Link
+              href="/settings"
+              className="text-accent transition-colors hover:text-accent-strong"
+            >
               设置考期
             </Link>
           </span>
         }
       />
 
-      <KpiCard
-        title="本周套卷"
+      <Stat
+        label="本周套卷"
         value={current ? `${current.actual.sets}/${current.targetSets}` : EMPTY}
         unit={current ? "套" : undefined}
-        valueTitle={
-          current
-            ? `W${current.weekNo} ${current.startDate} → ${current.endDate}；${statusLabel(current)}`
-            : "今天不在任何计划周内"
-        }
-        caption={
+        note={
           current ? (
-            <span className="tabular-nums">
+            <span className="num">
               W{current.weekNo} · {statusLabel(current)}
               <span className="mx-1 text-subtle">·</span>
               已过 {current.elapsedDays}/{current.totalDays} 天
@@ -293,24 +297,26 @@ function CountdownCards({ data }: { data: PlanPageData }) {
         }
       />
 
-      <KpiCard
-        title="待复习错题"
+      <Stat
+        label="待复习错题"
         value={formatInt(data.debt.active)}
         unit="道"
-        valueTitle={`${data.debt.active} 道活跃错题；负债率 ${formatPercent(data.debt.debtRatio, 1)}`}
-        caption={
-          <span className="tabular-nums">
+        note={
+          <span className="num">
             活跃 {formatInt(data.debt.active)} 道
             <span className="mx-1 text-subtle">·</span>
             负债率 {formatPercent(data.debt.debtRatio, 1)}
             <span className="mx-1 text-subtle">·</span>
-            <Link href="/errors" className="text-accent hover:underline">
+            <Link
+              href="/errors"
+              className="text-accent transition-colors hover:text-accent-strong"
+            >
               查看聚类
             </Link>
           </span>
         }
       />
-    </section>
+    </StatRibbon>
   );
 }
 
@@ -330,20 +336,20 @@ function TodayAdvice({ data }: { data: PlanPageData }) {
     <Panel
       title="今日建议"
       description={
-        <span className="tabular-nums">
+        <span className="num">
           今天 {data.today}
           {current ? ` · W${current.weekNo} ${current.theme}` : ""}
         </span>
       }
       className="min-w-0"
     >
-      <div className="grid gap-4 lg:grid-cols-[1.4fr_1fr]">
+      <div className="grid gap-6 lg:grid-cols-[1.4fr_1fr]">
         <div>
           <div className="flex items-center justify-between gap-2">
             <h3 className="text-xs font-medium text-ink">
               Top3 ROI 考点
             </h3>
-            <span className="text-[11px] text-subtle">
+            <span className="text-2xs text-subtle">
               排序指数，不是提分预测
             </span>
           </div>
@@ -359,28 +365,28 @@ function TodayAdvice({ data }: { data: PlanPageData }) {
                 <li key={row.keypointId} className="py-2.5 first:pt-0 last:pb-0">
                   <div className="flex items-start justify-between gap-3">
                     <div className="flex min-w-0 items-start gap-2">
-                      <span className="mt-0.5 inline-flex size-5 shrink-0 items-center justify-center rounded-[4px] bg-surface-2 text-[11px] tabular-nums text-muted">
+                      <span className="mt-0.5 grid size-6 shrink-0 place-items-center rounded-md bg-surface-2 font-mono text-xs num text-muted">
                         {row.rank}
                       </span>
                       <div className="min-w-0">
                         <p className="truncate text-sm text-ink">
                           {row.name}
                           {row.lowSample ? (
-                            <span className="ml-2 rounded-[3px] bg-surface-2 px-1 py-0.5 text-[10px] text-subtle">
+                            <Badge tone="warning" className="ml-2">
                               样本不足
-                            </span>
+                            </Badge>
                           ) : null}
                         </p>
-                        <p className="truncate text-[11px] text-subtle" title={row.path}>
+                        <p className="truncate text-2xs text-subtle" title={row.path}>
                           {row.path}
                         </p>
                       </div>
                     </div>
-                    <span className="shrink-0 font-mono text-[11px] tabular-nums text-subtle">
+                    <span className="shrink-0 font-mono text-2xs num text-subtle">
                       {formatIndex(row.roi)}
                     </span>
                   </div>
-                  <div className="mt-1 flex flex-wrap gap-x-3 gap-y-0.5 pl-7 text-[11px] tabular-nums text-muted">
+                  <div className="mt-1 flex flex-wrap gap-x-3 gap-y-0.5 pl-9 text-2xs num text-muted">
                     <span>n {row.n}</span>
                     <span>当前 {formatPercent(row.rawAccuracy, 1)}</span>
                     <span className="text-negative">
@@ -393,19 +399,19 @@ function TodayAdvice({ data }: { data: PlanPageData }) {
           )}
         </div>
 
-        <div className="space-y-3">
-          <div className="rounded-card border border-line bg-surface-2 px-3 py-3">
+        <div className="divide-y divide-line overflow-hidden rounded-lg bg-surface-2">
+          <div className="p-4">
             <p className="text-xs text-muted">待复习错题</p>
-            <p className="mt-1 text-2xl font-semibold tabular-nums text-ink">
+            <p className="mt-1 text-2xl font-semibold tracking-tight num text-ink">
               {formatInt(data.debt.active)}
               <span className="ml-1 text-sm font-normal text-muted">道</span>
             </p>
-            <p className="mt-1 text-[11px] leading-4 text-subtle">
+            <p className="mt-1 text-2xs leading-4 text-subtle">
               活跃错题；优先从 Top 聚类里选「前后呼应 82」这类可定点爆破的批次。
             </p>
             <Link
               href="/errors"
-              className="mt-2 inline-flex items-center gap-1 text-xs text-accent hover:underline"
+              className="mt-2 inline-flex items-center gap-1 text-xs text-accent transition-colors hover:text-accent-strong"
             >
               打开错题页
               <ArrowUpRight className="size-3" aria-hidden />
@@ -413,7 +419,7 @@ function TodayAdvice({ data }: { data: PlanPageData }) {
           </div>
 
           {incomplete ? (
-            <div className="rounded-card border border-warning/40 bg-warning/5 px-3 py-3">
+            <div className="border-l border-warning/50 p-4">
               <p className="flex items-start gap-2 text-xs font-medium text-ink">
                 <AlertTriangle
                   className="mt-0.5 size-3.5 shrink-0 text-warning"
@@ -424,34 +430,34 @@ function TodayAdvice({ data }: { data: PlanPageData }) {
               <p className="mt-1 line-clamp-2 text-xs leading-5 text-muted" title={incomplete.name}>
                 {incomplete.name}
               </p>
-              <p className="mt-1 text-[11px] tabular-nums text-subtle">
+              <p className="mt-1 text-2xs num text-subtle">
                 最后更新 {formatDateTime(incomplete.updatedTime)}
                 <span className="mx-1">·</span>
                 0 / {incomplete.questionCount > 0 ? incomplete.questionCount : data.totalQuestions} 题
               </p>
               <Link
                 href={`/sessions/${incomplete.exerciseId}`}
-                className="mt-2 inline-flex items-center gap-1 text-xs text-accent hover:underline"
+                className="mt-2 inline-flex items-center gap-1 text-xs text-accent transition-colors hover:text-accent-strong"
               >
                 去完成这套
                 <ArrowUpRight className="size-3" aria-hidden />
               </Link>
             </div>
           ) : (
-            <div className="rounded-card border border-line bg-surface-2 px-3 py-3">
+            <div className="p-4">
               <p className="text-xs text-muted">最近记录</p>
               <p className="mt-1 text-sm text-ink">没有未完成场次</p>
             </div>
           )}
 
-          <div className="rounded-card border border-line bg-surface-2 px-3 py-3">
+          <div className="p-4">
             <p className="text-xs text-muted">断档提示</p>
             <p className="mt-1 text-sm leading-6 text-ink">
               {lastAnswered === null
                 ? "还没有任何作答记录"
                 : `最近作答 ${lastAnswered}（${since ?? EMPTY} 天前）`}
             </p>
-            <p className="mt-1 text-[11px] leading-4 text-subtle">
+            <p className="mt-1 text-2xs leading-4 text-subtle">
               历史最长断档 {data.habits.gaps.anyRecord?.days ?? EMPTY} 天
               {data.habits.gaps.anyRecord
                 ? `（${data.habits.gaps.anyRecord.from} → ${data.habits.gaps.anyRecord.to}）`
@@ -471,8 +477,8 @@ async function PlanContent() {
 
   if (!result.ok) {
     return (
-      <div className="space-y-4">
-        <PageHeader />
+      <div className="space-y-6">
+        <Header />
         <ScopeNotice />
         <DbErrorState detail={result.detail} />
       </div>
@@ -483,16 +489,16 @@ async function PlanContent() {
 
   if (data.weeks.length === 0) {
     return (
-      <div className="space-y-4">
-        <PageHeader />
+      <div className="space-y-6">
+        <Header />
         <ScopeNotice />
-        <section className="rounded-card border border-line bg-surface px-4 py-8">
+        <section className="rounded-card border border-line bg-surface px-5 py-10">
           <EmptyState
             icon={<CalendarDays className="size-5" aria-hidden />}
             title="计划未初始化"
             description="plan_weeks 为空；先跑一次迁移，6 周计划会随 0007 种子写入。"
             action={
-              <code className="rounded-[6px] bg-surface-2 px-3 py-1.5 font-mono text-[11px] text-muted">
+              <code className="rounded-md bg-surface-2 px-3 py-1.5 font-mono text-2xs text-muted">
                 npm run db:migrate
               </code>
             }
@@ -503,15 +509,15 @@ async function PlanContent() {
   }
 
   return (
-    <div className="space-y-4">
-      <PageHeader />
+    <div className="space-y-6">
+      <Header />
       <ScopeNotice />
       <CountdownCards data={data} />
 
       <Panel
         title="6 周冲刺计划"
         description={
-          <span className="tabular-nums">
+          <span className="num">
             目标套卷合计 {data.totalTargetSets} 套
             <span className="mx-1 text-subtle">·</span>
             实际完成 {data.totalActualSets} 套
@@ -522,7 +528,7 @@ async function PlanContent() {
         className="min-w-0"
       >
         <WeekTable weeks={data.weeks} />
-        <p className="mt-3 border-t border-line pt-3 text-xs leading-5 text-subtle">
+        <p className="mt-4 border-t border-line pt-3 text-2xs leading-5 text-subtle">
           实际套卷只算 status=1 且 sheet_type IN (1,2) 的真题/模考；
           实际作答来自 daily_rollup（含专项练习），两者分母不同，分列展示。
           {data.weeks[0]?.note
@@ -554,7 +560,7 @@ async function PlanContent() {
             command="npm run db:migrate"
           />
         )}
-        <p className="mt-3 border-t border-line pt-3 text-xs leading-5 text-subtle">
+        <p className="mt-4 border-t border-line pt-3 text-2xs leading-5 text-subtle">
           公式：Σ(题量 × 正确率) /{" "}
           {data.projection?.totalQuestions ?? data.totalQuestions} × 100。
           正确率来自报告口径；数字推理按报告子节点，数学运算是数量父行减去数字推理后的剩余。
@@ -566,13 +572,17 @@ async function PlanContent() {
 
 function PlanSkeleton() {
   return (
-    <div className="space-y-4">
-      <PageHeader />
+    <div className="space-y-6">
+      <Skeleton className="h-12" />
       <Skeleton className="h-10" />
-      <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
-        <Skeleton className="h-28" />
-        <Skeleton className="h-28" />
-        <Skeleton className="h-28" />
+      <div className="grid gap-px overflow-hidden rounded-card border border-line bg-line sm:grid-cols-3">
+        {Array.from({ length: 3 }).map((_, index) => (
+          <div key={index} className="bg-surface p-5">
+            <Skeleton lines={1} />
+            <Skeleton className="mt-3 h-8" />
+            <Skeleton lines={2} className="mt-2" />
+          </div>
+        ))}
       </div>
       <Skeleton className="h-80" />
       <Skeleton className="h-72" />

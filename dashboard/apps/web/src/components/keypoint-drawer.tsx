@@ -109,7 +109,7 @@ export function KeypointRowTrigger({
       aria-controls="keypoint-drawer"
       onClick={() => ctx?.open(keypointId)}
       className={cn(
-        "block w-full rounded-[4px] px-1 py-0.5 text-left",
+        "block w-full rounded-md px-1 py-0.5 text-left",
         "after:absolute after:inset-0 after:content-['']",
         "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent",
         active ? "bg-surface-2" : undefined,
@@ -256,7 +256,7 @@ function KeypointDrawerPanel({
             >
               {item?.name ?? "考点详情"}
             </h2>
-            <p className="mt-1 break-words text-[11px] leading-4 text-subtle">
+            <p className="mt-1 break-words text-xs leading-4 text-subtle">
               {item?.path ?? "数据未加载"}
             </p>
           </div>
@@ -265,7 +265,7 @@ function KeypointDrawerPanel({
             type="button"
             aria-label="关闭考点详情"
             onClick={() => ctx?.close()}
-            className="shrink-0 rounded-[6px] p-1.5 text-muted hover:bg-surface-2 hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+            className="shrink-0 rounded-lg p-1.5 text-muted hover:bg-surface-2 hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
           >
             <X className="size-4" aria-hidden />
           </button>
@@ -302,32 +302,32 @@ function Stats({ item }: { item: KeypointDrawerItem }) {
         <Stat label="n" hint="报告已答">
           <span
             className={cn(
-              "tabular-nums",
+              "num",
               item.lowSample ? "text-subtle" : "text-ink",
             )}
           >
             {item.n}
           </span>
           {item.lowSample ? (
-            <span className="mt-1 block text-[10px] text-subtle">
+            <span className="mt-1 block text-2xs text-subtle">
               样本不足
             </span>
           ) : null}
         </Stat>
         <Stat label="正确率" hint="已答为分母">
-          <span className="tabular-nums text-ink">
+          <span className="num text-ink">
             {formatPercent(item.rawAccuracy, 1)}
           </span>
         </Stat>
         <Stat label="收缩后" hint={`先验 n≥30 祖先`}>
-          <span className="tabular-nums text-ink">
+          <span className="num text-ink">
             {formatPercent(item.shrunkAccuracy, 1)}
           </span>
         </Stat>
         <Stat label="缺口" hint={`目标 ${formatPercent(item.target, 0)}`}>
           <span
             className={cn(
-              "tabular-nums",
+              "num",
               gapPt <= 0 ? "text-positive" : "text-negative",
             )}
           >
@@ -335,20 +335,20 @@ function Stats({ item }: { item: KeypointDrawerItem }) {
           </span>
         </Stat>
         <Stat label="覆盖" hint={`${item.n} / ${item.q}`}>
-          <span className="tabular-nums text-ink">
+          <span className="num text-ink">
             {formatPercent(item.coverage, 2)}
           </span>
         </Stat>
         <Stat label="优先级指数">
           <span
-            className="font-mono tabular-nums text-muted"
+            className="font-mono num text-muted"
             title="排序指数，不是提分预测"
           >
             {formatIndex(item.roi)}
           </span>
         </Stat>
       </dl>
-      <p className="mt-2 text-[11px] leading-4 text-subtle">
+      <p className="mt-2 text-xs leading-4 text-subtle">
         {item.priorFrom
           ? `收缩先验来自 ${item.priorFrom}（n=${item.priorN ?? "—"}）`
           : "收缩先验为默认 60%（无 n≥30 的祖先）"}
@@ -368,10 +368,10 @@ function Stat({
 }) {
   return (
     <div className="bg-surface-2 px-3 py-2.5">
-      <dt className="text-[10px] text-subtle">{label}</dt>
+      <dt className="text-2xs text-subtle">{label}</dt>
       <dd className="mt-0.5 text-sm font-medium">{children}</dd>
       {hint ? (
-        <p className="mt-0.5 text-[10px] leading-4 text-subtle">{hint}</p>
+        <p className="mt-0.5 text-2xs leading-4 text-subtle">{hint}</p>
       ) : null}
     </div>
   );
@@ -411,21 +411,21 @@ function TrendSection({ trend }: { trend: readonly KeypointTrendPoint[] }) {
                 1,
               )}`}
             />
-            <span className="absolute left-3 top-2 text-[10px] tabular-nums text-subtle">
+            <span className="absolute left-3 top-2 text-2xs num text-subtle">
               {latest.date}
             </span>
-            <span className="absolute bottom-2 right-3 text-[10px] tabular-nums text-subtle">
+            <span className="absolute bottom-2 right-3 text-2xs num text-subtle">
               n={latest.n} · {formatPercent(latest.rawAccuracy, 1)}
             </span>
           </div>
-          <p className="mt-2 text-[11px] leading-4 text-subtle">
+          <p className="mt-2 text-xs leading-4 text-subtle">
             仅 1 个快照，趋势将在后续同步中积累。
           </p>
         </>
       ) : (
         <>
           <TrendLine trend={trend} />
-          <p className="mt-2 text-[11px] leading-4 text-subtle">
+          <p className="mt-2 text-xs leading-4 text-subtle">
             共 {trend.length} 个快照：{trend[0]?.date} → {latest?.date}
           </p>
         </>
@@ -539,7 +539,7 @@ function SiblingsSection({
                 <span className="min-w-0 truncate text-ink">
                   {sibling.name}
                 </span>
-                <span className="shrink-0 tabular-nums text-subtle">
+                <span className="shrink-0 num text-subtle">
                   <span
                     className={
                       sibling.gap <= 0 ? "text-positive" : "text-negative"
@@ -564,11 +564,11 @@ function WrongSection({ item }: { item: KeypointDrawerItem }) {
   return (
     <DrawerSection title="相关错题">
       <div className="rounded-card border border-line bg-surface-2 px-3 py-3">
-        <p className="text-lg font-semibold tabular-nums text-ink">
+        <p className="text-lg font-semibold num text-ink">
           {item.wrongCount}
           <span className="ml-1 text-xs font-normal text-muted">道</span>
         </p>
-        <p className="mt-1 text-[11px] leading-4 text-subtle">
+        <p className="mt-1 text-xs leading-4 text-subtle">
           按 full_path 前缀匹配
           {item.wrongCount === 0 ? "；当前没有活跃错题。" : "。"}
         </p>
@@ -583,7 +583,7 @@ function AdviceSection({ advice }: { advice: string }) {
       <p className="rounded-card border border-accent/25 bg-accent/5 px-3 py-3 text-sm leading-6 text-ink">
         {advice || EMPTY}
       </p>
-      <p className="mt-2 text-[11px] leading-4 text-subtle">
+      <p className="mt-2 text-xs leading-4 text-subtle">
         规则由缺口、样本量与原始正确率生成，不调用模型。
       </p>
     </DrawerSection>

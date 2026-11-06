@@ -24,18 +24,31 @@ import { RefreshButton } from "@/components/refresh-button";
 import { ThemeToggle } from "@/components/theme-toggle";
 import { cn } from "@/lib/cn";
 
-const NAV_ITEMS = [
-  { href: "/overview", label: "总览", icon: LayoutDashboard },
-  { href: "/trend", label: "趋势", icon: TrendingUp },
-  { href: "/modules", label: "模块考点", icon: Layers },
-  { href: "/sessions", label: "套卷", icon: FileText },
-  { href: "/speed", label: "速度习惯", icon: Timer },
-  { href: "/errors", label: "错题", icon: AlertTriangle },
-  { href: "/plan", label: "计划", icon: CalendarCheck },
-  { href: "/tutorials", label: "教程", icon: BookOpen },
-  { href: "/suansuan", label: "速算练习", icon: Calculator },
-  { href: "/shenlun", label: "申论", icon: BookOpenText },
-  { href: "/settings", label: "设置", icon: Settings },
+const NAV_GROUPS = [
+  {
+    label: "数据",
+    items: [
+      { href: "/overview", label: "总览", icon: LayoutDashboard },
+      { href: "/trend", label: "趋势", icon: TrendingUp },
+      { href: "/modules", label: "模块考点", icon: Layers },
+      { href: "/sessions", label: "套卷", icon: FileText },
+      { href: "/speed", label: "速度习惯", icon: Timer },
+      { href: "/errors", label: "错题", icon: AlertTriangle },
+      { href: "/plan", label: "计划", icon: CalendarCheck },
+    ],
+  },
+  {
+    label: "学习",
+    items: [
+      { href: "/tutorials", label: "教程", icon: BookOpen },
+      { href: "/shenlun", label: "申论", icon: BookOpenText },
+      { href: "/suansuan", label: "速算练习", icon: Calculator },
+    ],
+  },
+  {
+    label: "系统",
+    items: [{ href: "/settings", label: "设置", icon: Settings }],
+  },
 ] as const;
 
 const SIDEBAR_STORAGE_KEY = "kg:shell:v1:sidebar";
@@ -48,14 +61,24 @@ function Brand({ collapsed }: { collapsed: boolean }) {
   return (
     <div
       className={cn(
-        "flex h-14 items-center gap-2 border-b border-line",
-        collapsed ? "justify-center px-0" : "px-5",
+        "flex h-16 items-center border-b border-line",
+        collapsed ? "justify-center px-0" : "gap-3 px-5",
       )}
     >
-      <span className="size-2 rounded-full bg-accent" aria-hidden />
+      <span
+        aria-hidden
+        className="grid size-8 shrink-0 place-items-center rounded-lg border border-accent/30 bg-accent-soft font-display text-base font-semibold text-accent"
+      >
+        考
+      </span>
       {collapsed ? null : (
-        <span className="text-sm font-semibold tracking-tight">
-          考公仪表盘
+        <span className="min-w-0">
+          <span className="block truncate text-sm font-semibold tracking-tight text-ink">
+            考公仪表盘
+          </span>
+          <span className="mt-0.5 block text-2xs tracking-wide text-subtle">
+            江苏 A · 本机
+          </span>
         </span>
       )}
     </div>
@@ -64,7 +87,8 @@ function Brand({ collapsed }: { collapsed: boolean }) {
 
 function LocalOnly() {
   return (
-    <p className="border-t border-line px-5 py-4 text-xs text-subtle">
+    <p className="flex items-center gap-2 border-t border-line px-5 py-4 text-2xs text-subtle">
+      <span className="size-1.5 rounded-full bg-positive" aria-hidden />
       仅本机 · 127.0.0.1
     </p>
   );
@@ -82,44 +106,67 @@ function NavItems({
   return (
     <nav
       className={cn(
-        "flex-1 space-y-1 overflow-y-auto",
-        collapsed ? "p-2" : "p-3",
+        "flex-1 overflow-y-auto",
+        collapsed ? "space-y-1 p-2" : "space-y-1 p-3",
       )}
       aria-label="主导航"
     >
-      {NAV_ITEMS.map((item) => {
-        const active = isActive(pathname, item.href);
-        const Icon = item.icon;
+      {NAV_GROUPS.map((group, groupIndex) => (
+        <div key={group.label} className={cn(groupIndex > 0 && "pt-3")}>
+          {collapsed ? (
+            groupIndex > 0 ? (
+              <div className="mx-2 mb-2 h-px bg-line" aria-hidden />
+            ) : null
+          ) : (
+            <p className="px-3 pb-1 text-2xs tracking-[0.16em] text-subtle">
+              {group.label}
+            </p>
+          )}
 
-        return (
-          <Link
-            key={item.href}
-            href={item.href}
-            prefetch={false}
-            onClick={onNavigate}
-            aria-current={active ? "page" : undefined}
-            title={collapsed ? item.label : undefined}
-            className={cn(
-              "relative flex items-center rounded-card py-2 text-sm transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent",
-              collapsed ? "justify-center px-0" : "gap-3 px-3",
-              active
-                ? "bg-surface-2 text-ink"
-                : "text-muted hover:bg-surface-2 hover:text-ink",
-            )}
-          >
-            {active ? (
-              <span
-                className="absolute left-0 top-1/2 h-4 w-0.5 -translate-y-1/2 rounded-full bg-accent"
-                aria-hidden
-              />
-            ) : null}
-            <Icon className="size-4 shrink-0" aria-hidden />
-            <span className={collapsed ? "sr-only" : "truncate"}>
-              {item.label}
-            </span>
-          </Link>
-        );
-      })}
+          <div className="space-y-0.5">
+            {group.items.map((item) => {
+              const active = isActive(pathname, item.href);
+              const Icon = item.icon;
+
+              return (
+                <Link
+                  key={item.href}
+                  href={item.href}
+                  prefetch={false}
+                  onClick={onNavigate}
+                  aria-current={active ? "page" : undefined}
+                  title={collapsed ? item.label : undefined}
+                  className={cn(
+                    "relative flex min-h-11 items-center rounded-lg text-sm transition-colors duration-150",
+                    "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent",
+                    collapsed ? "justify-center px-0" : "gap-3 px-3",
+                    active
+                      ? "bg-surface-2 text-ink"
+                      : "text-muted hover:bg-surface-2/60 hover:text-ink",
+                  )}
+                >
+                  {active ? (
+                    <span
+                      className="absolute left-0 top-1/2 h-5 w-0.5 -translate-y-1/2 rounded-full bg-accent"
+                      aria-hidden
+                    />
+                  ) : null}
+                  <Icon
+                    className={cn(
+                      "size-4 shrink-0",
+                      active ? "text-accent" : "text-subtle",
+                    )}
+                    aria-hidden
+                  />
+                  <span className={collapsed ? "sr-only" : "truncate"}>
+                    {item.label}
+                  </span>
+                </Link>
+              );
+            })}
+          </div>
+        </div>
+      ))}
     </nav>
   );
 }
@@ -271,7 +318,7 @@ export function AppShell({
     <div className="flex min-h-dvh w-full bg-canvas">
       <a
         href="#main-content"
-        className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-[100] focus:rounded-card focus:bg-surface focus:px-4 focus:py-2 focus:text-sm focus:text-ink focus:outline-2 focus:outline-offset-2 focus:outline-accent"
+        className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-[100] focus:rounded-lg focus:bg-surface focus:px-4 focus:py-2 focus:text-sm focus:text-ink focus:outline-2 focus:outline-offset-2 focus:outline-accent"
       >
         跳到主内容
       </a>
@@ -281,7 +328,7 @@ export function AppShell({
         data-shell-chrome
         className={cn(
           "sticky top-0 hidden h-dvh shrink-0 flex-col overflow-hidden border-r border-line bg-canvas transition-[width] duration-150 lg:flex",
-          sidebarCollapsed ? "w-16" : "w-60",
+          sidebarCollapsed ? "w-16" : "w-[236px]",
         )}
       >
         <Brand collapsed={sidebarCollapsed} />
@@ -292,7 +339,7 @@ export function AppShell({
       <div className="flex min-w-0 flex-1 flex-col">
         <header
           data-shell-chrome
-          className="sticky top-0 z-30 flex h-14 items-center gap-3 border-b border-line bg-canvas px-4 lg:px-8"
+          className="sticky top-0 z-30 flex h-14 items-center gap-3 border-b border-line bg-canvas px-4 lg:px-10"
         >
           <button
             ref={menuRef}
@@ -301,7 +348,7 @@ export function AppShell({
             aria-label="打开导航"
             aria-expanded={open}
             aria-controls="mobile-nav"
-            className="inline-flex size-9 shrink-0 items-center justify-center rounded-card border border-line bg-surface text-muted lg:hidden"
+            className="inline-flex size-11 shrink-0 items-center justify-center rounded-lg border border-line bg-surface text-muted transition-colors hover:text-ink lg:hidden"
           >
             <Menu className="size-4" aria-hidden />
           </button>
@@ -316,7 +363,7 @@ export function AppShell({
             title={
               sidebarCollapsed ? "展开侧边栏（[）" : "收起侧边栏（[）"
             }
-            className="hidden size-9 shrink-0 items-center justify-center rounded-card border border-line bg-surface text-muted hover:text-ink lg:inline-flex"
+            className="hidden size-10 shrink-0 items-center justify-center rounded-lg border border-line bg-surface text-muted transition-colors hover:text-ink lg:inline-flex"
           >
             {sidebarCollapsed ? (
               <PanelLeftOpen className="size-4" aria-hidden />
@@ -336,7 +383,7 @@ export function AppShell({
         <main
           id="main-content"
           tabIndex={-1}
-          className="min-w-0 flex-1 px-4 py-6 lg:px-8"
+          className="mx-auto w-full max-w-[1360px] flex-1 px-5 py-6 lg:px-10 lg:py-8"
         >
           {children}
         </main>
@@ -357,11 +404,16 @@ export function AppShell({
             aria-modal="true"
             aria-labelledby="mobile-nav-title"
             tabIndex={-1}
-            className="relative flex h-full w-[min(82vw,280px)] flex-col border-r border-line bg-canvas"
+            className="relative flex h-full w-[min(86vw,300px)] flex-col border-r border-line bg-canvas"
           >
-            <div className="flex h-14 items-center justify-between border-b border-line px-4">
-              <div className="flex items-center gap-2">
-                <span className="size-2 rounded-full bg-accent" aria-hidden />
+            <div className="flex h-16 items-center justify-between border-b border-line px-4">
+              <div className="flex items-center gap-3">
+                <span
+                  aria-hidden
+                  className="grid size-8 place-items-center rounded-lg border border-accent/30 bg-accent-soft font-display text-base font-semibold text-accent"
+                >
+                  考
+                </span>
                 <span id="mobile-nav-title" className="text-sm font-semibold">
                   考公仪表盘
                 </span>
@@ -371,7 +423,7 @@ export function AppShell({
                 type="button"
                 onClick={() => setOpen(false)}
                 aria-label="关闭导航"
-                className="inline-flex size-8 items-center justify-center rounded-card text-muted hover:bg-surface-2 hover:text-ink"
+                className="inline-flex size-11 items-center justify-center rounded-lg text-muted transition-colors hover:bg-surface-2 hover:text-ink"
               >
                 <X className="size-4" aria-hidden />
               </button>

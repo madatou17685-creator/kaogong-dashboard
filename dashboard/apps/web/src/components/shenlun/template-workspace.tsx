@@ -28,6 +28,7 @@ import {
   type ShenlunTemplateGenre,
 } from "@kg/tutorial/shenlun-templates";
 import type { ShenlunEssayDrill } from "@kg/tutorial/shenlun-essay-drills";
+import { PageHeader } from "@/components/ui/page-header";
 import { useShenlunEssayOutline } from "@/components/shenlun/use-shenlun-essay-outline";
 import { useShenlunTemplateStore } from "@/components/shenlun/use-shenlun-template";
 import {
@@ -268,43 +269,39 @@ export function TemplateWorkspace({
   }
 
   return (
-    <div data-shenlun-template-page className="space-y-4">
-      <header className="space-y-2">
+    <div data-shenlun-template-page className="space-y-6">
+      <div>
         <Link
           href="/shenlun"
           prefetch={false}
-          className="inline-flex items-center gap-1 text-[11px] text-muted hover:text-ink"
+          className="inline-flex items-center gap-1 text-2xs text-muted transition-colors hover:text-ink"
         >
           <ArrowRight className="size-3 rotate-180" aria-hidden />
           申论学习中心
         </Link>
-        <div>
-          <h1 className="text-xl font-semibold tracking-tight text-ink">
-            模板工坊
-          </h1>
-          <p className="mt-1 text-sm text-muted">
-            先选骨架，再填槽位；模板只保证不跑题、有话说，分论点论证才决定档次。
-          </p>
-          <p className="mt-1 text-[11px] text-subtle">
-            4 个题型 × 3 种文体；模板不是整篇范文，槽位必须换成题干和材料。
-          </p>
-        </div>
-      </header>
+        <PageHeader
+          className="mt-3"
+          eyebrow="学习 / 申论 / 模板"
+          title="模板工坊"
+          description="先选骨架，再填槽位；模板只保证不跑题、有话说，分论点论证才决定档次。"
+          meta="4 个题型 × 3 种文体；模板不是整篇范文，槽位必须换成题干和材料。"
+        />
+      </div>
 
       <section className="rounded-card border border-line bg-surface p-4">
-        <div className="flex flex-wrap items-center gap-2 text-[11px]">
+        <div className="flex flex-wrap items-center gap-2 text-2xs">
           <span className="text-subtle">学习路径</span>
           <Link
             href="/shenlun/method/slm-11"
             prefetch={false}
-            className="rounded-[4px] border border-line px-2 py-1 text-muted hover:text-ink"
+            className="rounded-md border border-line px-2 py-1 text-muted hover:text-ink"
           >
             方法 11–15
           </Link>
           <span className="text-subtle" aria-hidden>
             →
           </span>
-          <span className="rounded-[4px] border border-accent/40 bg-accent/10 px-2 py-1 text-accent">
+          <span className="rounded-md border border-accent/40 bg-accent/10 px-2 py-1 text-accent">
             模板工坊
           </span>
           <span className="text-subtle" aria-hidden>
@@ -313,20 +310,20 @@ export function TemplateWorkspace({
           <Link
             href="/shenlun/essay"
             prefetch={false}
-            className="rounded-[4px] border border-line px-2 py-1 text-muted hover:text-ink"
+            className="rounded-md border border-line px-2 py-1 text-muted hover:text-ink"
           >
             6 道提纲
           </Link>
           <span className="text-subtle" aria-hidden>
             →
           </span>
-          <span className="rounded-[4px] border border-line px-2 py-1 text-muted">
+          <span className="rounded-md border border-line px-2 py-1 text-muted">
             成文 6 篇
           </span>
           <Link
             href="/shenlun/sentences"
             prefetch={false}
-            className="ml-auto inline-flex items-center gap-1 rounded-[4px] border border-accent/30 bg-accent/10 px-2 py-1 text-accent hover:bg-accent/15"
+            className="ml-auto inline-flex items-center gap-1 rounded-md border border-accent/30 bg-accent/10 px-2 py-1 text-accent hover:bg-accent/15"
           >
             <Search className="size-3" aria-hidden />
             句库
@@ -337,7 +334,7 @@ export function TemplateWorkspace({
       <div className="grid gap-3 xl:grid-cols-[minmax(0,240px)_minmax(0,1fr)_minmax(0,300px)]">
         <aside className="space-y-2">
           <section className="rounded-card border border-line bg-surface p-3">
-            <p className="text-[10px] tracking-wide text-accent">内置骨架</p>
+            <p className="text-2xs tracking-wide text-accent">内置骨架</p>
             <div className="mt-2 space-y-1.5">
               {templates.map((item) => (
                 <button
@@ -347,16 +344,16 @@ export function TemplateWorkspace({
                   data-shenlun-template-option={item.templateId}
                   aria-pressed={item.templateId === templateId}
                   className={cn(
-                    "w-full rounded-[5px] border px-2.5 py-2 text-left",
+                    "w-full rounded-md border px-2.5 py-2 text-left",
                     item.templateId === templateId
                       ? "border-accent/40 bg-accent/10"
                       : "border-line bg-surface-2/50 hover:border-accent/30",
                   )}
                 >
-                  <span className="block text-[12px] font-medium text-ink">
+                  <span className="block text-xs font-medium text-ink">
                     {item.name}
                   </span>
-                  <span className="mt-0.5 block text-[10px] text-muted">
+                  <span className="mt-0.5 block text-2xs text-muted">
                     {item.summary}
                   </span>
                 </button>
@@ -366,23 +363,23 @@ export function TemplateWorkspace({
 
           <section className="rounded-card border border-line bg-surface p-3">
             <div className="flex items-center justify-between gap-2">
-              <p className="text-[10px] tracking-wide text-accent">
+              <p className="text-2xs tracking-wide text-accent">
                 我的模板
-                <span className="ml-1 tabular-nums text-subtle">
+                <span className="ml-1 num text-subtle">
                   {savedTemplates.length}
                 </span>
               </p>
               <button
                 type="button"
                 onClick={newDraft}
-                className="inline-flex min-h-7 items-center gap-1 rounded-[4px] border border-line px-1.5 text-[10px] text-muted hover:text-ink"
+                className="inline-flex min-h-7 items-center gap-1 rounded-md border border-line px-1.5 text-2xs text-muted hover:text-ink"
               >
                 <Plus className="size-3" aria-hidden />
                 新建
               </button>
             </div>
             {savedTemplates.length === 0 ? (
-              <p className="mt-2 text-[10px] leading-4 text-subtle">
+              <p className="mt-2 text-2xs leading-4 text-subtle">
                 还没有保存的模板；填完右侧槽位后点「保存为我的模板」。
               </p>
             ) : (
@@ -391,7 +388,7 @@ export function TemplateWorkspace({
                   <div
                     key={item.id}
                     className={cn(
-                      "rounded-[5px] border px-2 py-1.5",
+                      "rounded-md border px-2 py-1.5",
                       item.id === savedId
                         ? "border-accent/40 bg-accent/10"
                         : "border-line bg-surface-2/50",
@@ -403,10 +400,10 @@ export function TemplateWorkspace({
                       data-shenlun-template-saved={item.id}
                       className="block w-full text-left"
                     >
-                      <span className="block truncate text-[11px] text-ink">
+                      <span className="block truncate text-2xs text-ink">
                         {item.name}
                       </span>
-                      <span className="mt-0.5 block text-[9px] text-subtle">
+                      <span className="mt-0.5 block text-2xs text-subtle">
                         {templates.find(
                           (candidate) => candidate.templateId === item.templateId,
                         )?.themeType ?? item.templateId}{" "}
@@ -423,14 +420,14 @@ export function TemplateWorkspace({
                               setConfirmDelete(null);
                               if (savedId === item.id) setSavedId(null);
                             }}
-                            className="text-[9px] text-negative"
+                            className="text-2xs text-negative"
                           >
                             确认删除
                           </button>
                           <button
                             type="button"
                             onClick={() => setConfirmDelete(null)}
-                            className="text-[9px] text-subtle"
+                            className="text-2xs text-subtle"
                           >
                             取消
                           </button>
@@ -439,7 +436,7 @@ export function TemplateWorkspace({
                         <button
                           type="button"
                           onClick={() => setConfirmDelete(item.id)}
-                          className="inline-flex items-center gap-1 text-[9px] text-subtle hover:text-negative"
+                          className="inline-flex items-center gap-1 text-2xs text-subtle hover:text-negative"
                         >
                           <Trash2 className="size-2.5" aria-hidden />
                           删除
@@ -456,13 +453,13 @@ export function TemplateWorkspace({
         <main className="space-y-3">
           <section className="rounded-card border border-line bg-surface p-4">
             <div className="grid gap-3 sm:grid-cols-2">
-              <label className="grid gap-1 text-[11px] text-muted">
+              <label className="grid gap-1 text-2xs text-muted">
                 练习题
                 <select
                   value={questionKey}
                   onChange={(event) => setQuestionKey(event.target.value)}
                   data-shenlun-template-question
-                  className="min-h-10 rounded-[5px] border border-line bg-surface-2 px-2 text-[12px] text-ink outline-none focus:border-accent/60"
+                  className="min-h-10 rounded-md border border-line bg-surface-2 px-2 text-xs text-ink outline-none focus:border-accent/60"
                 >
                   <option value="">不绑定题目（只练骨架）</option>
                   {questions.map((item) => (
@@ -472,7 +469,7 @@ export function TemplateWorkspace({
                   ))}
                 </select>
               </label>
-              <label className="grid gap-1 text-[11px] text-muted">
+              <label className="grid gap-1 text-2xs text-muted">
                 文体
                 <select
                   value={genre}
@@ -480,7 +477,7 @@ export function TemplateWorkspace({
                     changeGenre(event.target.value as ShenlunTemplateGenre)
                   }
                   data-shenlun-template-genre
-                  className="min-h-10 rounded-[5px] border border-line bg-surface-2 px-2 text-[12px] text-ink outline-none focus:border-accent/60"
+                  className="min-h-10 rounded-md border border-line bg-surface-2 px-2 text-xs text-ink outline-none focus:border-accent/60"
                 >
                   {SHENLUN_TEMPLATE_GENRES.map((item) => (
                     <option key={item} value={item}>
@@ -491,16 +488,16 @@ export function TemplateWorkspace({
               </label>
             </div>
             {question ? (
-              <p className="mt-2 line-clamp-3 text-[11px] leading-5 text-muted">
+              <p className="mt-2 line-clamp-3 text-2xs leading-5 text-muted">
                 {question.prompt}
               </p>
             ) : (
-              <p className="mt-2 text-[11px] leading-5 text-subtle">
+              <p className="mt-2 text-2xs leading-5 text-subtle">
                 不绑定题目时，模板只练骨架；关键词和参考提纲不会出现。
               </p>
             )}
             {drill && suggestedTemplateId ? (
-              <div className="mt-2 flex flex-wrap items-center gap-2 border-t border-line pt-2 text-[10px]">
+              <div className="mt-2 flex flex-wrap items-center gap-2 border-t border-line pt-2 text-2xs">
                 <span className="text-subtle">本题建议</span>
                 <span className="rounded-[3px] border border-accent/30 bg-accent/10 px-1.5 py-0.5 text-accent">
                   {drill.themeType}
@@ -525,14 +522,14 @@ export function TemplateWorkspace({
             <section className="rounded-card border border-line bg-surface p-4">
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <div>
-                  <p className="text-[10px] tracking-wide text-accent">
+                  <p className="text-2xs tracking-wide text-accent">
                     {template.name}
                   </p>
-                  <p className="mt-0.5 text-[11px] text-subtle">
+                  <p className="mt-0.5 text-2xs text-subtle">
                     {template.bestFor}
                   </p>
                 </div>
-                <label className="flex items-center gap-1 text-[10px] text-subtle">
+                <label className="flex items-center gap-1 text-2xs text-subtle">
                   句式主题
                   <select
                     value={themeFilter}
@@ -541,7 +538,7 @@ export function TemplateWorkspace({
                         event.target.value as "全部" | ShenlunSentenceTheme,
                       )
                     }
-                    className="min-h-8 rounded-[4px] border border-line bg-surface-2 px-1.5 text-[10px] text-ink"
+                    className="min-h-8 rounded-md border border-line bg-surface-2 px-1.5 text-2xs text-ink"
                   >
                     <option value="全部">全部</option>
                     {SHENLUN_SENTENCE_THEMES.map((item) => (
@@ -589,8 +586,8 @@ export function TemplateWorkspace({
                   ))}
               </div>
 
-              <details className="mt-3 rounded-[6px] border border-line bg-surface-2/50 px-3 py-2">
-                <summary className="cursor-pointer select-none text-[11px] text-muted">
+              <details className="mt-3 rounded-lg border border-line bg-surface-2/50 px-3 py-2">
+                <summary className="cursor-pointer select-none text-2xs text-muted">
                   开头 / 结尾（可选，先保总论点）
                 </summary>
                 <div className="mt-3 space-y-3">
@@ -621,7 +618,7 @@ export function TemplateWorkspace({
               </details>
             </section>
           ) : (
-            <section className="rounded-card border border-line bg-surface p-5 text-[11px] text-subtle">
+            <section className="rounded-card border border-line bg-surface p-5 text-2xs text-subtle">
               正在读取模板…
             </section>
           )}
@@ -631,7 +628,7 @@ export function TemplateWorkspace({
           <section className="rounded-card border border-line bg-surface p-4">
             <div className="flex items-baseline justify-between gap-2">
               <h2 className="text-sm font-semibold text-ink">实时检查</h2>
-              <span className="text-[10px] tabular-nums text-subtle">
+              <span className="text-2xs num text-subtle">
                 {analysis
                   ? `${analysis.requiredFilled}/${analysis.requiredTotal} 必填`
                   : "—"}
@@ -651,7 +648,7 @@ export function TemplateWorkspace({
             </div>
 
             {drill ? (
-              <div className="mt-3 space-y-1 text-[11px]">
+              <div className="mt-3 space-y-1 text-2xs">
                 <p className="text-subtle">题干关键词</p>
                 {[drill.keywords.a, drill.keywords.b, drill.keywords.c]
                   .filter((item): item is string => Boolean(item))
@@ -676,7 +673,7 @@ export function TemplateWorkspace({
                 {analysis.warnings.map((warning) => (
                   <li
                     key={warning}
-                    className="flex gap-1.5 rounded-[4px] border border-warning/30 bg-warning/10 px-2 py-1.5 text-[10px] leading-4 text-muted"
+                    className="flex gap-1.5 rounded-md border border-warning/30 bg-warning/10 px-2 py-1.5 text-2xs leading-4 text-muted"
                   >
                     <AlertTriangle
                       className="mt-0.5 size-3 shrink-0 text-warning"
@@ -687,12 +684,12 @@ export function TemplateWorkspace({
                 ))}
               </ul>
             ) : analysis ? (
-              <p className="mt-3 rounded-[4px] border border-positive/30 bg-positive/10 px-2 py-1.5 text-[10px] text-positive">
+              <p className="mt-3 rounded-md border border-positive/30 bg-positive/10 px-2 py-1.5 text-2xs text-positive">
                 必填项已填完；下一步对照参考提纲，再套到真题。
               </p>
             ) : null}
 
-            <p className="mt-2 text-[10px] leading-4 text-subtle">
+            <p className="mt-2 text-2xs leading-4 text-subtle">
               只做提示，不评分；「已填」不等于「写得好」。
             </p>
           </section>
@@ -700,25 +697,25 @@ export function TemplateWorkspace({
           {drill ? (
             <section className="rounded-card border border-line bg-surface p-3">
               <details>
-                <summary className="cursor-pointer select-none text-[11px] font-medium text-ink">
+                <summary className="cursor-pointer select-none text-2xs font-medium text-ink">
                   对照参考提纲
                 </summary>
-                <div className="mt-2 space-y-1.5 text-[11px] leading-5 text-muted">
-                  <p className="text-[12px] font-semibold text-ink">
+                <div className="mt-2 space-y-1.5 text-2xs leading-5 text-muted">
+                  <p className="text-xs font-semibold text-ink">
                     {drill.referenceTitle}
                   </p>
                   <p>{drill.referenceThesis}</p>
                   <ol className="space-y-1">
                     {drill.referencePoints.map((point, index) => (
                       <li key={point.text}>
-                        <span className="mr-1 tabular-nums text-subtle">
+                        <span className="mr-1 num text-subtle">
                           {index + 1}.
                         </span>
                         {point.text}
                       </li>
                     ))}
                   </ol>
-                  <p className="text-[10px] text-subtle">
+                  <p className="text-2xs text-subtle">
                     参考提纲不唯一，以题干和材料为准。
                   </p>
                 </div>
@@ -729,21 +726,21 @@ export function TemplateWorkspace({
           <section className="rounded-card border border-line bg-surface p-4">
             <h2 className="text-sm font-semibold text-ink">下一步</h2>
             {confirmApply ? (
-              <div className="mt-2 rounded-[4px] border border-warning/30 bg-warning/10 px-2 py-2 text-[10px] text-muted">
+              <div className="mt-2 rounded-md border border-warning/30 bg-warning/10 px-2 py-2 text-2xs text-muted">
                 本题已有提纲内容，确认替换？
                 <div className="mt-1.5 flex gap-2">
                   <button
                     type="button"
                     onClick={handleApply}
                     data-shenlun-template-confirm-apply
-                    className="rounded-[4px] border border-negative/40 bg-negative/10 px-2 py-1 text-negative"
+                    className="rounded-md border border-negative/40 bg-negative/10 px-2 py-1 text-negative"
                   >
                     确认替换
                   </button>
                   <button
                     type="button"
                     onClick={() => setConfirmApply(false)}
-                    className="rounded-[4px] border border-line px-2 py-1 text-muted"
+                    className="rounded-md border border-line px-2 py-1 text-muted"
                   >
                     取消
                   </button>
@@ -759,7 +756,7 @@ export function TemplateWorkspace({
                 }}
                 disabled={!draft || !questionKey || !outlineStore.ready}
                 data-shenlun-template-apply
-                className="mt-2 inline-flex min-h-9 w-full items-center justify-center gap-1 rounded-[5px] border border-accent/40 bg-surface px-3 text-[11px] font-medium text-accent hover:bg-accent/10 disabled:cursor-not-allowed disabled:opacity-40"
+                className="mt-2 inline-flex min-h-9 w-full items-center justify-center gap-1 rounded-md border border-accent/40 bg-surface px-3 text-2xs font-medium text-accent hover:bg-accent/10 disabled:cursor-not-allowed disabled:opacity-40"
               >
                 <ClipboardCheck className="size-3" aria-hidden />
                 套到本题提纲
@@ -770,7 +767,7 @@ export function TemplateWorkspace({
                 href={`/shenlun/q/${question.paperId}/${question.questionId}`}
                 prefetch={false}
                 data-shenlun-template-write
-                className="mt-2 inline-flex min-h-9 w-full items-center justify-center gap-1 rounded-[5px] border border-line px-3 text-[11px] text-muted hover:text-ink"
+                className="mt-2 inline-flex min-h-9 w-full items-center justify-center gap-1 rounded-md border border-line px-3 text-2xs text-muted hover:text-ink"
               >
                 <FileText className="size-3" aria-hidden />
                 去写全文
@@ -779,21 +776,21 @@ export function TemplateWorkspace({
             {applyMessage ? (
               <p
                 role="status"
-                className="mt-2 rounded-[4px] border border-positive/30 bg-positive/10 px-2 py-1.5 text-[10px] leading-4 text-positive"
+                className="mt-2 rounded-md border border-positive/30 bg-positive/10 px-2 py-1.5 text-2xs leading-4 text-positive"
               >
                 {applyMessage}
               </p>
             ) : null}
 
             <div className="mt-3 border-t border-line pt-3">
-              <label className="grid gap-1 text-[10px] text-muted">
+              <label className="grid gap-1 text-2xs text-muted">
                 模板名称
                 <input
                   value={saveName}
                   onChange={(event) => setSaveName(event.target.value)}
                   data-shenlun-template-name
                   placeholder="例如：我的单主题模板 v1"
-                  className="min-h-9 rounded-[4px] border border-line bg-surface-2 px-2 text-[12px] text-ink outline-none focus:border-accent/60"
+                  className="min-h-9 rounded-md border border-line bg-surface-2 px-2 text-xs text-ink outline-none focus:border-accent/60"
                 />
               </label>
               <button
@@ -801,13 +798,13 @@ export function TemplateWorkspace({
                 onClick={handleSave}
                 disabled={!draft}
                 data-shenlun-template-save
-                className="mt-2 inline-flex min-h-9 w-full items-center justify-center gap-1 rounded-[5px] border border-accent/40 bg-accent/10 px-3 text-[11px] font-medium text-accent hover:bg-accent/15 disabled:opacity-40"
+                className="mt-2 inline-flex min-h-9 w-full items-center justify-center gap-1 rounded-md border border-accent/40 bg-accent/10 px-3 text-2xs font-medium text-accent hover:bg-accent/15 disabled:opacity-40"
               >
                 <Save className="size-3" aria-hidden />
                 {savedId ? "更新我的模板" : "保存为我的模板"}
               </button>
               {overused ? (
-                <div className="mt-2 rounded-[4px] border border-warning/30 bg-warning/10 px-2 py-2 text-[10px] leading-4 text-muted">
+                <div className="mt-2 rounded-md border border-warning/30 bg-warning/10 px-2 py-2 text-2xs leading-4 text-muted">
                   <p className="font-medium text-warning">该脱模板了</p>
                   <p className="mt-1">
                     这个模板已用 {activeSaved?.useCount} 次；下一次闭卷写，只留 8 问自检。
@@ -827,7 +824,7 @@ export function TemplateWorkspace({
           {templateStore.storageError ? (
             <p
               role="alert"
-              className="rounded-[4px] border border-negative/40 bg-negative/10 px-2 py-1.5 text-[10px] text-negative"
+              className="rounded-md border border-negative/40 bg-negative/10 px-2 py-1.5 text-2xs text-negative"
             >
               {templateStore.storageError}
             </p>
@@ -835,7 +832,7 @@ export function TemplateWorkspace({
         </aside>
       </div>
 
-      <section className="rounded-card border border-line bg-surface p-4 text-[11px] leading-5 text-subtle">
+      <section className="rounded-card border border-line bg-surface p-4 text-2xs leading-5 text-subtle">
         <div className="flex flex-wrap items-center gap-2 text-muted">
           <Wand2 className="size-3.5" aria-hidden />
           <span>模板口径</span>
@@ -915,18 +912,18 @@ function TemplateField({
       <div className="flex flex-wrap items-baseline justify-between gap-2">
         <label
           htmlFor={`template-${field.id}`}
-          className="text-[11px] font-medium text-ink"
+          className="text-2xs font-medium text-ink"
         >
           {field.label}
           {field.required ? (
-            <span className="ml-1 text-[9px] text-accent">必填</span>
+            <span className="ml-1 text-2xs text-accent">必填</span>
           ) : null}
         </label>
         <button
           type="button"
           onClick={onToggleSuggestion}
           data-shenlun-template-suggest={field.id}
-          className="inline-flex min-h-7 items-center gap-1 rounded-[4px] border border-line px-1.5 text-[10px] text-muted hover:text-ink"
+          className="inline-flex min-h-7 items-center gap-1 rounded-md border border-line px-1.5 text-2xs text-muted hover:text-ink"
         >
           {suggestionOpen ? (
             <ChevronUp className="size-3" aria-hidden />
@@ -936,7 +933,7 @@ function TemplateField({
           换一句
         </button>
       </div>
-      <p className="mt-0.5 text-[10px] leading-4 text-subtle">{formula}</p>
+      <p className="mt-0.5 text-2xs leading-4 text-subtle">{formula}</p>
       {isLong ? (
         <textarea
           id={`template-${field.id}`}
@@ -945,7 +942,7 @@ function TemplateField({
           data-shenlun-template-field={field.id}
           rows={2}
           placeholder={field.example}
-          className="mt-1 w-full resize-y rounded-[5px] border border-line bg-surface-2 px-2 py-1.5 text-[12px] leading-5 text-ink outline-none focus:border-accent/60"
+          className="mt-1 w-full resize-y rounded-md border border-line bg-surface-2 px-2 py-1.5 text-xs leading-5 text-ink outline-none focus:border-accent/60"
         />
       ) : (
         <input
@@ -954,10 +951,10 @@ function TemplateField({
           onChange={(event) => onChange(event.target.value)}
           data-shenlun-template-field={field.id}
           placeholder={field.example}
-          className="mt-1 min-h-9 w-full rounded-[5px] border border-line bg-surface-2 px-2 text-[12px] text-ink outline-none focus:border-accent/60"
+          className="mt-1 min-h-9 w-full rounded-md border border-line bg-surface-2 px-2 text-xs text-ink outline-none focus:border-accent/60"
         />
       )}
-      <p className="mt-1 text-[10px] leading-4 text-subtle">{field.hint}</p>
+      <p className="mt-1 text-2xs leading-4 text-subtle">{field.hint}</p>
 
       {isPointField(field.id) && onBasisChange ? (
         <input
@@ -965,14 +962,14 @@ function TemplateField({
           onChange={(event) => onBasisChange(event.target.value)}
           data-shenlun-template-basis={field.id}
           placeholder="材料依据（可选）：如 m7-p3 / 材料 7 第 3 段"
-          className="mt-1 min-h-8 w-full rounded-[4px] border border-line bg-surface px-2 text-[10px] text-muted outline-none focus:border-accent/60"
+          className="mt-1 min-h-8 w-full rounded-md border border-line bg-surface px-2 text-2xs text-muted outline-none focus:border-accent/60"
         />
       ) : null}
 
       {suggestionOpen ? (
-        <div className="mt-1.5 space-y-1 rounded-[5px] border border-accent/25 bg-accent/5 p-2">
+        <div className="mt-1.5 space-y-1 rounded-md border border-accent/25 bg-accent/5 p-2">
           {suggestions.length === 0 ? (
-            <p className="text-[10px] text-subtle">
+            <p className="text-2xs text-subtle">
               句库里暂无匹配；直接按公式写，或去句库扩大筛选。
             </p>
           ) : (
@@ -981,10 +978,10 @@ function TemplateField({
                 key={sentence.id}
                 type="button"
                 onClick={() => onPickSuggestion(sentence.text)}
-                className="block w-full rounded-[4px] border border-line bg-surface px-2 py-1.5 text-left text-[11px] leading-5 text-muted hover:border-accent/40 hover:text-ink"
+                className="block w-full rounded-md border border-line bg-surface px-2 py-1.5 text-left text-2xs leading-5 text-muted hover:border-accent/40 hover:text-ink"
               >
                 <span className="block">{sentence.text}</span>
-                <span className="mt-0.5 block text-[9px] text-subtle">
+                <span className="mt-0.5 block text-2xs text-subtle">
                   {sentence.usage}
                 </span>
               </button>

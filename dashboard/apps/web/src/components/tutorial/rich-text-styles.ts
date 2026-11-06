@@ -18,7 +18,7 @@ export const STYLE_CLASSES: Record<string, string> = {
 };
 
 const CONCEPT_BASE =
-  "inline-flex items-baseline rounded-[4px] border border-line border-l-2 bg-surface-2 px-1 text-ink";
+  "inline-flex items-baseline rounded-[4px] border border-line border-l bg-surface-2 px-1 text-ink";
 
 const CONCEPT_TONES: Record<string, string> = {
   "concept-blue": "border-l-accent",

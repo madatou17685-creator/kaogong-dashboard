@@ -110,7 +110,7 @@ export function PageLearningStatus({
 
   if (!ready) {
     return (
-      <p className={cn("text-[11px] text-subtle", className)}>
+      <p className={cn("text-xs text-subtle", className)}>
         正在读取本页进度…
       </p>
     );
@@ -118,32 +118,32 @@ export function PageLearningStatus({
 
   if (summary.total === 0 && !guided) {
     return (
-      <p className={cn("text-[11px] text-subtle", className)}>{emptyLabel}</p>
+      <p className={cn("text-xs text-subtle", className)}>{emptyLabel}</p>
     );
   }
 
   return (
     <div
       className={cn(
-        "flex flex-wrap items-center gap-x-2 gap-y-1 text-[11px] text-muted",
+        "flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-muted",
         className,
       )}
     >
       {summary.total > 0 ? (
         <>
-          <span className="tabular-nums">
+          <span className="num">
             本页当前已答 {summary.answered}/{summary.total}
           </span>
           <span aria-hidden className="text-subtle">
             ·
           </span>
-          <span className="tabular-nums">待答 {summary.pending}</span>
+          <span className="num">待答 {summary.pending}</span>
           <span aria-hidden className="text-subtle">
             ·
           </span>
           <span
             className={cn(
-              "tabular-nums",
+              "num",
               summary.wrong > 0 ? "text-negative" : "",
             )}
           >
@@ -162,7 +162,7 @@ export function PageLearningStatus({
           <span
             data-shenlun-page-guided-status
             className={cn(
-              "tabular-nums",
+              "num",
               guidedProgress.done ? "text-positive" : "",
             )}
           >
@@ -186,7 +186,7 @@ export function PageLearningStatus({
           type="button"
           onClick={jumpToNext}
           className={cn(
-            "inline-flex items-center gap-0.5 rounded-[4px] border border-line px-1.5 py-0.5 text-[10px] text-muted hover:bg-surface-2 hover:text-ink",
+            "inline-flex items-center gap-0.5 rounded-md border border-line px-1.5 py-0.5 text-2xs text-muted hover:bg-surface-2 hover:text-ink",
             compact ? "" : "ml-1",
           )}
         >

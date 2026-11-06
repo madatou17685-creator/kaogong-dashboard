@@ -124,12 +124,12 @@ export function MaterialHighlightBlock({
               onClick={() => focusMarker(control.id)}
               aria-pressed={activeMarker === control.id}
               className={cn(
-                "flex min-w-0 gap-2 rounded-[6px] border px-2.5 py-2 text-left transition-colors hover:bg-surface-2",
+                "flex min-w-0 gap-2 rounded-lg border px-2.5 py-2 text-left transition-colors hover:bg-surface-2",
                 tone,
                 activeMarker === control.id ? "ring-2 ring-accent/30" : "",
               )}
             >
-              <span className="inline-flex size-5 shrink-0 items-center justify-center rounded-[4px] border border-line bg-surface-2 text-[11px] font-medium tabular-nums">
+              <span className="inline-flex size-5 shrink-0 items-center justify-center rounded-md border border-line bg-surface-2 text-xs font-medium num">
                 {control.label}
               </span>
               <span className="min-w-0 flex-1 text-[13px] leading-[1.8] text-ink">
@@ -141,7 +141,7 @@ export function MaterialHighlightBlock({
       </div>
 
       {block.footer ? (
-        <p className="mt-3 border-t border-line pt-2 text-[11px] leading-5 text-muted">
+        <p className="mt-3 border-t border-line pt-2 text-xs leading-5 text-muted">
           <HighlightedRichText tokens={block.footer} />
         </p>
       ) : null}

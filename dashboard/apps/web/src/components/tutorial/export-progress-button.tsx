@@ -54,7 +54,7 @@ export function ExportProgressButton({
     <button
       type="button"
       onClick={exportJson}
-      className="inline-flex items-center gap-1.5 rounded-[6px] border border-line bg-surface px-2.5 py-1.5 text-[11px] text-muted hover:bg-surface-2 hover:text-ink"
+      className="inline-flex items-center gap-1.5 rounded-lg border border-line bg-surface px-2.5 py-1.5 text-xs text-muted hover:bg-surface-2 hover:text-ink"
     >
       <Download className="size-3" aria-hidden />
       {done ? "已导出" : "导出进度 JSON"}

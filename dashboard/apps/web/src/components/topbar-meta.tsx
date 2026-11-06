@@ -58,8 +58,11 @@ function lastRunNote(run: SyncRunSummary | null): string {
 
 export function TopbarMetaSkeleton() {
   return (
-    <span className="inline-flex items-center gap-2" aria-hidden>
-      <span className="h-3 w-24 animate-pulse rounded bg-line sm:w-32" />
+    <span
+      className="inline-flex items-center gap-2 rounded-full border border-line bg-surface px-2.5 py-1"
+      aria-hidden
+    >
+      <span className="h-2.5 w-24 animate-pulse rounded bg-line sm:w-32" />
       <span className="size-1.5 rounded-full bg-line" />
     </span>
   );
@@ -68,7 +71,7 @@ export function TopbarMetaSkeleton() {
 export function TopbarMetaError() {
   return (
     <span
-      className="inline-flex min-w-0 items-center gap-2 text-xs text-negative"
+      className="inline-flex min-w-0 items-center gap-2 rounded-full border border-negative/30 bg-negative-soft px-2.5 py-1 text-2xs text-negative"
       title="数据库不可用"
     >
       <span className="size-1.5 shrink-0 rounded-full bg-negative" aria-hidden />
@@ -97,7 +100,7 @@ export async function TopbarMeta() {
     if (meta.dataAsOf === null) {
       return (
         <span
-          className="inline-flex min-w-0 items-center gap-2 text-xs text-muted"
+          className="inline-flex min-w-0 items-center gap-2 rounded-full border border-line bg-surface px-2.5 py-1 text-2xs text-muted"
           title={`数据截至 —，${tone.title}；${runNote}${errorNote}`}
           aria-label={`数据截至 —，${tone.title}；${runNote}`}
         >
@@ -119,19 +122,19 @@ export async function TopbarMeta() {
 
     return (
       <span
-        className="inline-flex min-w-0 items-center gap-2 text-xs text-muted"
+        className="inline-flex min-w-0 items-center gap-2 rounded-full border border-line bg-surface px-2.5 py-1 text-2xs text-muted"
         title={`${label}，${tone.title}；${runNote}${errorNote}；口径：最后一次成功的数据写入，不含汇总重算`}
         aria-label={`${label}，${tone.title}；${runNote}`}
       >
-        <span className="truncate">
-          <span className="hidden sm:inline">数据截至 {date} </span>
-          <span>{time}</span>
-        </span>
         <span
           className={cn("size-1.5 shrink-0 rounded-full", tone.dot)}
           title={tone.title}
           aria-hidden
         />
+        <span className="truncate">
+          <span className="hidden sm:inline">数据截至 {date} </span>
+          <span>{time}</span>
+        </span>
       </span>
     );
   } catch {

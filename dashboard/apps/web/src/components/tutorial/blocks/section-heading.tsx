@@ -6,7 +6,7 @@ export function SectionHeadingBlock({
   block: RawSectionHeadingBlock;
 }) {
   return (
-    <section className="space-y-1 border-l-2 border-accent pl-3">
+    <section className="space-y-1 border-l border-accent pl-3">
       <h2 className="text-lg font-semibold tracking-tight text-ink">
         {block.title}
       </h2>

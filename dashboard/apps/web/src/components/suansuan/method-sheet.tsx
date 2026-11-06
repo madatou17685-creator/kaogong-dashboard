@@ -17,11 +17,11 @@ export function MethodSheet({
         <details
           key={card.type}
           data-suansuan-method={card.type}
-          className="group rounded-[6px] border border-line bg-surface-2 px-3 py-2 open:border-accent/40"
+          className="group rounded-lg border border-line bg-surface-2 px-3 py-2 open:border-accent/40"
         >
           <summary className="flex min-h-11 cursor-pointer list-none items-center justify-between gap-2 text-sm font-medium text-ink">
             <span>{card.title}</span>
-            <span className="text-[11px] text-subtle">
+            <span className="text-xs text-subtle">
               {card.steps.length} 条要点
             </span>
           </summary>
@@ -35,14 +35,14 @@ export function MethodSheet({
               </li>
             ))}
           </ol>
-          <div className="mt-2 rounded-[4px] border border-line bg-surface px-2.5 py-2 text-xs leading-5">
-            <p className="text-[10px] tracking-wide text-accent">示例</p>
-            <p className="mt-0.5 font-mono tabular-nums text-ink">
+          <div className="mt-2 rounded-md border border-line bg-surface px-2.5 py-2 text-xs leading-5">
+            <p className="text-2xs tracking-wide text-accent">示例</p>
+            <p className="mt-0.5 font-mono num text-ink">
               {card.example.prompt} → {card.example.answer}
             </p>
             <p className="mt-1 text-muted">{card.example.note}</p>
           </div>
-          <p className="mt-2 text-[10px] leading-4 text-subtle">
+          <p className="mt-2 text-2xs leading-4 text-subtle">
             来源：{card.source}
           </p>
         </details>

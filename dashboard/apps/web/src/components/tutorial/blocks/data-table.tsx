@@ -274,7 +274,7 @@ function TableCore({
   };
 
   const numericClass = (index: number): string =>
-    numericColumns[index] ? "tabular-nums" : "";
+    numericColumns[index] ? "num" : "";
 
   const cellClass = (index: number): string =>
     cn(
@@ -297,7 +297,7 @@ function TableCore({
       style={{ maxWidth: clampMaxWidth(table.maxWidth) }}
     >
       {table.caption ? (
-        <p className="text-right text-[11px] leading-5 text-muted">
+        <p className="text-right text-xs leading-5 text-muted">
           {typeof table.caption === "string"
             ? table.caption
             : renderText(normalizeTokens(table.caption))}

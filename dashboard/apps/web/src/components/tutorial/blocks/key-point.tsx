@@ -40,7 +40,7 @@ export function KeyPointBlock({
   const showBullet = block.showBullet !== false;
 
   return (
-    <section className="rounded-card border border-line border-l-2 border-l-accent bg-surface p-4">
+    <section className="rounded-card border border-line border-l border-l-accent bg-surface p-4">
       <BlockHeading>{block.title}</BlockHeading>
 
       {block.points && block.points.length > 0 ? (

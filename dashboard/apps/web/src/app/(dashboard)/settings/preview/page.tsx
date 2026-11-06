@@ -6,10 +6,11 @@ import { Heatmap, type HeatmapDay } from "@/components/heatmap";
 import { KpiCard } from "@/components/kpi-card";
 import { Panel } from "@/components/panel";
 import { EmptyState, ErrorState, Skeleton } from "@/components/states";
+import { PageHeader } from "@/components/ui/page-header";
 import { cn } from "@/lib/cn";
 
 export const metadata: Metadata = {
-  title: "组件预览 · 考公仪表盘",
+  title: "组件预览",
 };
 
 interface Token {
@@ -23,7 +24,7 @@ const TOKENS: Token[] = [
   {
     name: "canvas",
     variable: "--canvas",
-    value: "深 #0A0A0A / 浅 #FAFAFA",
+    value: "深 #0A0A0A / 浅 #F6F5F1",
   },
   {
     name: "surface",
@@ -33,27 +34,37 @@ const TOKENS: Token[] = [
   {
     name: "surface-2",
     variable: "--surface-2",
-    value: "深 #161616 / 浅 #F4F4F5",
+    value: "深 #171717 / 浅 #EFEDE7",
+  },
+  {
+    name: "surface-3",
+    variable: "--surface-3",
+    value: "深 #1E1E1E / 浅 #E6E3DB",
   },
   {
     name: "line",
     variable: "--line",
-    value: "深 white 8% / 浅 black 8%",
+    value: "深 white 8% / 浅 black 10%",
+  },
+  {
+    name: "line-strong",
+    variable: "--line-strong",
+    value: "深 white 16% / 浅 black 18%",
   },
   {
     name: "ink",
     variable: "--ink",
-    value: "深 #EDEDED / 浅 #18181B",
+    value: "深 #F2F2F2 / 浅 #171717",
   },
   {
     name: "muted",
     variable: "--muted",
-    value: "深 #A1A1AA / 浅 #52525B",
+    value: "深 #A3A3A3 / 浅 #57534E",
   },
   {
     name: "subtle",
     variable: "--subtle",
-    value: "深 #82828B / 浅 #6B6B73",
+    value: "深 #7A7A7A / 浅 #78716C",
   },
   {
     name: "accent",
@@ -68,7 +79,7 @@ const TOKENS: Token[] = [
   {
     name: "negative",
     variable: "--negative",
-    value: "深 #F87171 / 浅 #C81E1E",
+    value: "深 #F87171 / 浅 #B91C1C",
   },
   {
     name: "warning",
@@ -84,13 +95,13 @@ const TOKENS: Token[] = [
 ];
 
 const TYPE_SCALE = [
-  { size: "text-xs", label: "12px" },
-  { size: "text-[13px]", label: "13px" },
-  { size: "text-sm", label: "14px" },
-  { size: "text-base", label: "16px" },
-  { size: "text-xl", label: "20px" },
-  { size: "text-[28px]", label: "28px" },
-  { size: "text-4xl", label: "36px" },
+  { size: "text-2xs", label: "11px · 2xs" },
+  { size: "text-xs", label: "12px · xs" },
+  { size: "text-sm", label: "14px · sm" },
+  { size: "text-base", label: "16px · base" },
+  { size: "text-xl", label: "20px · xl" },
+  { size: "text-display", label: "页面标题 · display" },
+  { size: "text-hero", label: "记分牌数字 · hero" },
 ];
 
 const KPI_SPARKLINE = [52, 55, 54, 58, 61, 60, 64, 66, 65, 68] as const;
@@ -168,7 +179,7 @@ const TABLE_COLUMNS: DataTableColumn<PreviewRow>[] = [
     header: "样本量 n",
     align: "right",
     sortable: true,
-    cell: (row) => <span className="tabular-nums">{row.n}</span>,
+    cell: (row) => <span className="num">{row.n}</span>,
   },
   {
     key: "accuracy",
@@ -176,7 +187,7 @@ const TABLE_COLUMNS: DataTableColumn<PreviewRow>[] = [
     align: "right",
     sortable: true,
     cell: (row) => (
-      <span className="tabular-nums">{(row.accuracy * 100).toFixed(1)}%</span>
+      <span className="num">{(row.accuracy * 100).toFixed(1)}%</span>
     ),
   },
   {
@@ -197,7 +208,7 @@ function Swatch({ token }: { token: Token }) {
     <div className="min-w-0 rounded-card border border-line bg-surface p-3">
       <div
         className={cn(
-          "mb-3 h-12 rounded-[6px] border border-line",
+          "mb-3 h-12 rounded-lg border border-line",
           token.composite && "flex items-center bg-surface p-2",
         )}
         style={
@@ -209,7 +220,7 @@ function Swatch({ token }: { token: Token }) {
         ) : null}
       </div>
       <div className="break-words font-mono text-xs text-ink">{token.name}</div>
-      <div className="mt-1 break-words text-[11px] leading-4 text-subtle">
+      <div className="mt-1 break-words text-xs leading-4 text-subtle">
         {token.value}
       </div>
     </div>
@@ -251,21 +262,13 @@ async function PreviewContent({
 
   return (
     <div className="mx-auto max-w-5xl space-y-10">
-      <header className="flex flex-wrap items-start justify-between gap-4">
-        <div>
-          <p className="text-xs font-medium uppercase tracking-[0.18em] text-accent">
-            Design tokens & components
-          </p>
-          <h1 className="mt-2 text-3xl font-semibold tracking-tight">
-            基础组件预览
-          </h1>
-          <p className="mt-2 text-sm text-muted">
-            设计令牌 + T3.6 基础组件；静态 fixture，不读库。
-          </p>
-        </div>
-      </header>
+      <PageHeader
+        eyebrow="系统 / 组件预览"
+        title="基础组件预览"
+        description="设计令牌 + 基础组件；静态 fixture，不读库。"
+      />
 
-      <div className="rounded-card border border-warning/40 bg-warning/10 px-3 py-2 text-xs text-warning">
+      <div className="border-l border-warning/50 pl-3 text-xs leading-5 text-warning">
         示例数据 · 仅组件预览，不是你的学习数据
       </div>
 
@@ -295,7 +298,7 @@ async function PreviewContent({
                 <span className={cn(item.size, "font-medium")}>
                   行测学习数据 · {item.label}
                 </span>
-                <span className="font-mono text-[11px] text-subtle">
+                <span className="font-mono text-xs text-subtle">
                   {item.label}
                 </span>
               </div>
@@ -309,7 +312,7 @@ async function PreviewContent({
         <div className="grid gap-4 md:grid-cols-[minmax(0,1fr)_minmax(0,1.4fr)]">
           <div className="rounded-card border border-line bg-surface p-5">
             <p className="text-xs text-muted">预测分 · 报告口径</p>
-            <p className="mt-2 text-4xl font-semibold tabular-nums tracking-tight">
+            <p className="mt-2 text-4xl font-semibold num tracking-tight">
               68.29
             </p>
             <p className="mt-2 text-xs text-subtle">n=371 · 江苏省考（A类）</p>
@@ -340,7 +343,7 @@ async function PreviewContent({
             </div>
             <div className="rounded-card border border-line bg-surface-2 p-3">
               <p className="text-xs text-muted">错题负债</p>
-              <p className="mt-1 text-2xl font-semibold tabular-nums text-negative">
+              <p className="mt-1 text-2xl font-semibold num text-negative">
                 26.28%
               </p>
             </div>
@@ -493,8 +496,8 @@ async function PreviewContent({
 
       <footer className="flex flex-wrap items-center justify-between gap-2 border-t border-line pt-4">
         <p className="text-xs text-subtle">仅本机 · 127.0.0.1</p>
-        <p className="font-mono text-[11px] text-subtle">
-          radius-card 0.75rem · tabular-nums
+        <p className="font-mono text-xs text-subtle">
+          radius-card 0.75rem · num
         </p>
       </footer>
     </div>

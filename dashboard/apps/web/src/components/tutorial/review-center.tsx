@@ -67,7 +67,7 @@ function reviewItems(
 function ReviewItemCard({ item }: { item: TutorialReviewItem }) {
   const content = (
     <>
-      <div className="flex flex-wrap items-center gap-2 text-[11px] text-subtle">
+      <div className="flex flex-wrap items-center gap-2 text-xs text-subtle">
         <span className="text-muted">{item.tutorialTitle}</span>
         {item.pageTitle ? (
           <>
@@ -85,7 +85,7 @@ function ReviewItemCard({ item }: { item: TutorialReviewItem }) {
           </>
         ) : null}
         {item.kind === "pending" ? (
-          <span className="rounded-[4px] border border-negative/30 bg-negative/5 px-1 text-negative">
+          <span className="rounded-md border border-negative/30 bg-negative/5 px-1 text-negative">
             最近答错
           </span>
         ) : null}
@@ -110,11 +110,11 @@ function ReviewItemCard({ item }: { item: TutorialReviewItem }) {
       </p>
 
       {item.source ? (
-        <p className="mt-0.5 text-[11px] text-muted">{item.source}</p>
+        <p className="mt-0.5 text-xs text-muted">{item.source}</p>
       ) : null}
 
       {item.kind === "pending" ? (
-        <p className="mt-1 text-[11px] tabular-nums text-subtle">
+        <p className="mt-1 text-xs num text-subtle">
           尝试 {item.attemptCount} 次 · 最近作答{" "}
           {formatTutorialTime(item.lastAttemptAt)}
         </p>
@@ -127,7 +127,7 @@ function ReviewItemCard({ item }: { item: TutorialReviewItem }) {
       ) : null}
 
       {item.href ? (
-        <span className="mt-2 inline-flex items-center gap-1 text-[11px] text-accent">
+        <span className="mt-2 inline-flex items-center gap-1 text-xs text-accent">
           回到源位置
           <ChevronRight className="size-3" aria-hidden />
         </span>
@@ -138,9 +138,9 @@ function ReviewItemCard({ item }: { item: TutorialReviewItem }) {
   if (!item.href) {
     return (
       <div className="rounded-card border border-dashed border-line bg-surface p-3">
-        <div className="flex flex-wrap items-center gap-2 text-[11px] text-subtle">
+        <div className="flex flex-wrap items-center gap-2 text-xs text-subtle">
           <span className="text-muted">{item.tutorialTitle}</span>
-          <span className="rounded-[4px] border border-line px-1 text-subtle">
+          <span className="rounded-md border border-line px-1 text-subtle">
             无法定位（保留本地记录）
           </span>
         </div>
@@ -220,7 +220,7 @@ export function ReviewCenter({
         <div className="flex items-center gap-2">
           <label
             htmlFor="review-tutorial-filter"
-            className="text-[11px] text-subtle"
+            className="text-xs text-subtle"
           >
             教程
           </label>
@@ -229,7 +229,7 @@ export function ReviewCenter({
             data-review-tutorial-filter
             value={tutorialFilter}
             onChange={(event) => setTutorialFilter(event.target.value)}
-            className="rounded-[6px] border border-line bg-surface px-2 py-1.5 text-[11px] text-ink focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+            className="rounded-lg border border-line bg-surface px-2 py-1.5 text-xs text-ink focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
           >
             <option value="all">全部教程</option>
             {availableTutorials.map((tutorial) => (
@@ -256,7 +256,7 @@ export function ReviewCenter({
               aria-selected={active}
               onClick={() => setTab(entry.kind)}
               className={cn(
-                "inline-flex items-center gap-1.5 rounded-[6px] px-2.5 py-1.5 text-[11px]",
+                "inline-flex items-center gap-1.5 rounded-lg px-2.5 py-1.5 text-xs",
                 active
                   ? "bg-accent/10 text-accent"
                   : "text-muted hover:bg-surface-2 hover:text-ink",
@@ -265,7 +265,7 @@ export function ReviewCenter({
               {entry.label}
               <span
                 className={cn(
-                  "tabular-nums",
+                  "num",
                   active ? "text-ink" : "text-subtle",
                 )}
               >
@@ -282,14 +282,14 @@ export function ReviewCenter({
         <div className="space-y-2">
           <div className="h-16 animate-pulse rounded-card border border-line bg-surface" />
           <div className="h-16 animate-pulse rounded-card border border-line bg-surface" />
-          <p className="text-[11px] text-subtle">正在读取本机学习记录…</p>
+          <p className="text-xs text-subtle">正在读取本机学习记录…</p>
         </div>
       ) : visibleItems.length === 0 && visibleOrphans.length === 0 ? (
         <section className="rounded-card border border-line bg-surface p-5">
           <p className="text-sm text-muted">{EMPTY_TEXT[tab]}</p>
           <Link
             href="/tutorials"
-            className="mt-3 inline-flex items-center gap-1 text-[11px] text-accent"
+            className="mt-3 inline-flex items-center gap-1 text-xs text-accent"
           >
             <ClipboardList className="size-3" aria-hidden />
             回到教程首页
@@ -306,7 +306,7 @@ export function ReviewCenter({
               <h2 className="text-xs font-semibold text-ink">
                 无法定位（保留本地记录）
               </h2>
-              <p className="text-[11px] leading-5 text-subtle">
+              <p className="text-xs leading-5 text-subtle">
                 这些旧 page/block 已不在当前教程目录中；不会生成死链，也不会自动删除。
               </p>
               {visibleOrphans.map((item) => (
@@ -320,7 +320,7 @@ export function ReviewCenter({
         </div>
       )}
 
-      <p className="border-t border-line pt-3 text-[11px] leading-5 text-subtle">
+      <p className="border-t border-line pt-3 text-xs leading-5 text-subtle">
         <NotebookPen className="mr-1 inline size-3" aria-hidden />
         笔记与批注不会上传；跨设备恢复留到后续版本。
       </p>

@@ -333,7 +333,7 @@ export async function TutorialReaderPage({
       {isLegacyShenlunRoute ? (
         <div
           data-shenlun-legacy-notice
-          className="rounded-card border border-accent/30 bg-accent/5 px-3 py-2 text-[11px] leading-5 text-muted"
+          className="rounded-card border border-accent/30 bg-accent/5 px-3 py-2 text-xs leading-5 text-muted"
         >
           申论已迁移到{" "}
           <Link href="/shenlun" className="text-accent underline decoration-line underline-offset-4">
@@ -374,7 +374,7 @@ export async function TutorialReaderPage({
 
           <div className="tutorial-reader space-y-5" data-reader-scale>
             <header className="space-y-2">
-              <p className="text-[11px] text-subtle">
+              <p className="text-xs text-subtle">
                 {definition.title} · 第 {outlinePosition} /{" "}
                 {index.totalOutlinePages} 页
                 {argumentBlockCount > 0
@@ -395,12 +395,12 @@ export async function TutorialReaderPage({
               </div>
             ) : null}
 
-            <details className="rounded-card border border-line bg-surface px-4 py-3 text-[11px] leading-5 text-subtle">
+            <details className="rounded-card border border-line bg-surface px-4 py-3 text-xs leading-5 text-subtle">
               <summary className="cursor-pointer select-none text-muted hover:text-ink">
                 学习数据与来源
               </summary>
               <div className="mt-2 space-y-1">
-                <p className="tabular-nums">
+                <p className="num">
                   {page.blocks.length} 块 · {questionCountLabel}
                   {argumentBlockCount > 0
                     ? ` · ${argumentBlockCount} 互动`
@@ -415,16 +415,16 @@ export async function TutorialReaderPage({
                   >
                     <span className="text-ink">来源：最新报告快照</span> ·{" "}
                     {definition.moduleName} n=
-                    <span className="tabular-nums">{overall.n}</span> ·{" "}
-                    <span className="tabular-nums text-ink">
+                    <span className="num">{overall.n}</span> ·{" "}
+                    <span className="num text-ink">
                       {overall.accuracy.toFixed(1)}%
                     </span>{" "}
                     · 目标{" "}
-                    <span className="tabular-nums">
+                    <span className="num">
                       {Math.round(overall.target)}%
                     </span>{" "}
                     · 活跃错题{" "}
-                    <span className="tabular-nums text-negative">
+                    <span className="num text-negative">
                       {overall.activeWrong}
                     </span>
                   </p>
@@ -444,12 +444,12 @@ export async function TutorialReaderPage({
                       <span
                         key={badge.path}
                         title={`${badge.path} · 缺口 ${badge.gap?.toFixed(1) ?? "—"}pt`}
-                        className="inline-flex items-center gap-1 rounded-[4px] border border-line bg-surface-2 px-1.5 py-0.5 text-[10px] text-muted"
+                        className="inline-flex items-center gap-1 rounded-md border border-line bg-surface-2 px-1.5 py-0.5 text-2xs text-muted"
                       >
                         <span className="text-ink">
                           {badge.path.split(" > ").at(-1)}
                         </span>
-                        <span className="tabular-nums">
+                        <span className="num">
                           n={badge.n} · {badge.accuracy?.toFixed(1)}% · 目标{" "}
                           {Math.round(badge.target ?? 0)}%
                         </span>
@@ -463,7 +463,7 @@ export async function TutorialReaderPage({
             {sectionNavItems.length > 0 ? (
               <nav
                 aria-label={page.sectionNav?.title ?? "本页导航"}
-                className="flex flex-wrap items-center gap-x-3 gap-y-1 border-y border-line py-2 text-[11px] 2xl:hidden"
+                className="flex flex-wrap items-center gap-x-3 gap-y-1 border-y border-line py-2 text-xs 2xl:hidden"
               >
                 <span className="text-subtle">
                   {page.sectionNav?.title ?? "本页导航"}
@@ -490,7 +490,7 @@ export async function TutorialReaderPage({
               />
             ))}
 
-            <footer className="border-t border-line pt-3 text-[11px] leading-5 text-subtle">
+            <footer className="border-t border-line pt-3 text-xs leading-5 text-subtle">
               内容来源：{definition.sourceLabel}
             </footer>
           </div>

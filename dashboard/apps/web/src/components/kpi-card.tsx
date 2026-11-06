@@ -33,9 +33,14 @@ function DeltaBadge({ delta }: { delta: KpiDelta }) {
   const sign = delta.value > 0 ? "+" : "";
 
   return (
-    <div className={cn("flex items-center gap-1 text-xs", TONE_CLASS[delta.tone])}>
+    <div
+      className={cn(
+        "flex items-center gap-1 text-2xs num",
+        TONE_CLASS[delta.tone],
+      )}
+    >
       <span aria-hidden>{arrow}</span>
-      <span className="tabular-nums">
+      <span>
         {sign}
         {delta.value}
         {delta.suffix ?? ""}
@@ -59,37 +64,37 @@ export function KpiCard({
   return (
     <div
       className={cn(
-        "rounded-card border border-line bg-surface p-4",
+        "flex flex-col rounded-card border border-line bg-surface p-5",
         className,
       )}
     >
-      <p className="text-xs text-muted">{title}</p>
-
-      <div className="mt-2 flex items-start justify-between gap-3">
-        <div className="min-w-0">
-          <p
-            className="flex items-baseline gap-1 text-3xl font-semibold tracking-tight tabular-nums text-ink"
-            title={valueTitle}
-          >
-            <span>{value}</span>
-            {unit ? (
-              <span className="text-sm font-normal text-muted">{unit}</span>
-            ) : null}
-          </p>
-          {delta ? <DeltaBadge delta={delta} /> : null}
-        </div>
-
+      <div className="flex items-start justify-between gap-3">
+        <p className="text-xs text-muted">{title}</p>
         {sparkline && sparkline.length > 0 ? (
-          <Sparkline
-            values={sparkline}
-            label={sparklineLabel}
-            className="mt-1"
-          />
+          <Sparkline values={sparkline} label={sparklineLabel} />
         ) : null}
       </div>
 
+      <p
+        className="mt-3 flex items-baseline gap-1.5 text-3xl font-semibold tracking-tight num text-ink"
+        title={valueTitle}
+      >
+        <span>{value}</span>
+        {unit ? (
+          <span className="text-sm font-normal text-muted">{unit}</span>
+        ) : null}
+      </p>
+
+      {delta ? (
+        <div className="mt-1">
+          <DeltaBadge delta={delta} />
+        </div>
+      ) : null}
+
       {caption ? (
-        <div className="mt-3 text-xs leading-4 text-subtle">{caption}</div>
+        <div className="mt-3 border-t border-line pt-3 text-2xs leading-4 text-subtle">
+          {caption}
+        </div>
       ) : null}
     </div>
   );

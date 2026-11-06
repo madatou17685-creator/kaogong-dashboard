@@ -170,13 +170,13 @@ export function TutorialSearch({
         ref={triggerRef}
         type="button"
         onClick={() => setOpen(true)}
-        className="inline-flex size-11 items-center justify-center gap-1 rounded-[6px] border border-line text-[11px] text-muted hover:bg-surface-2 hover:text-ink xl:size-auto xl:px-2 xl:py-1"
+        className="inline-flex size-11 items-center justify-center gap-1 rounded-lg border border-line text-xs text-muted hover:bg-surface-2 hover:text-ink xl:size-auto xl:px-2 xl:py-1"
         aria-label="搜索教程"
         title="搜索教程（⌘K）"
       >
         <Search className="size-3.5" aria-hidden />
         <span className="hidden xl:inline">搜索</span>
-        <kbd className="hidden rounded border border-line bg-surface-2 px-1 text-[10px] text-subtle xl:inline">
+        <kbd className="hidden rounded border border-line bg-surface-2 px-1 text-2xs text-subtle xl:inline">
           ⌘K
         </kbd>
       </button>
@@ -209,7 +209,7 @@ export function TutorialSearch({
                 type="button"
                 onClick={() => setOpen(false)}
                 aria-label="关闭搜索"
-                className="inline-flex size-7 items-center justify-center rounded-[4px] text-muted hover:bg-surface-2 hover:text-ink"
+                className="inline-flex size-7 items-center justify-center rounded-md text-muted hover:bg-surface-2 hover:text-ink"
               >
                 <X className="size-4" aria-hidden />
               </button>
@@ -219,7 +219,7 @@ export function TutorialSearch({
               {query.trim().length === 0 ? (
                 recent.length > 0 ? (
                   <div className="space-y-1">
-                    <p className="px-2 py-1 text-[11px] text-subtle">
+                    <p className="px-2 py-1 text-xs text-subtle">
                       最近搜索
                     </p>
                     {recent.map((item) => (
@@ -227,7 +227,7 @@ export function TutorialSearch({
                         key={item}
                         type="button"
                         onClick={() => setQuery(item)}
-                        className="flex w-full items-center gap-2 rounded-[6px] px-2 py-1.5 text-left text-sm text-muted hover:bg-surface-2 hover:text-ink"
+                        className="flex w-full items-center gap-2 rounded-lg px-2 py-1.5 text-left text-sm text-muted hover:bg-surface-2 hover:text-ink"
                       >
                         <Clock className="size-3.5 text-subtle" aria-hidden />
                         {item}
@@ -259,7 +259,7 @@ export function TutorialSearch({
                           setOpen(false);
                         }}
                         className={cn(
-                          "block rounded-[6px] px-2 py-2 hover:bg-surface-2",
+                          "block rounded-lg px-2 py-2 hover:bg-surface-2",
                         )}
                       >
                         <p className="text-xs font-medium text-ink">
@@ -271,7 +271,7 @@ export function TutorialSearch({
                             {result.pageId}
                           </span>
                         </p>
-                        <p className="mt-0.5 line-clamp-2 text-[11px] leading-5 text-muted">
+                        <p className="mt-0.5 line-clamp-2 text-xs leading-5 text-muted">
                           {result.snippet}
                         </p>
                       </Link>
@@ -281,7 +281,7 @@ export function TutorialSearch({
               )}
             </div>
 
-            <div className="flex items-center justify-between border-t border-line px-3 py-1.5 text-[10px] text-subtle">
+            <div className="flex items-center justify-between border-t border-line px-3 py-1.5 text-2xs text-subtle">
               <span>中文按 String.includes 匹配，最多 20 条</span>
               <span>Esc 关闭</span>
             </div>

@@ -1,7 +1,8 @@
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
+import { Badge } from "@/components/ui/badge";
 import { cn } from "@/lib/cn";
-import { formatPercent } from "@/lib/format";
+import { formatInt, formatPercent } from "@/lib/format";
 import type { ModuleCardData } from "@/lib/queries/modules";
 
 /**
@@ -22,13 +23,16 @@ export function ModuleCard({
 }) {
   if (!data.present) {
     return (
-      <div className="rounded-card border border-line bg-surface p-4 opacity-60">
-        <p className="text-sm font-medium text-ink">{data.module}</p>
-        <p className="mt-2 text-sm text-muted">报告树无此模块</p>
+      <div className="flex h-full flex-col rounded-card border border-line bg-surface p-5 opacity-60">
+        <div className="flex items-start justify-between gap-3">
+          <p className="text-sm font-medium text-ink">{data.module}</p>
+          <Badge tone="neutral">无报告数据</Badge>
+        </div>
+        <p className="mt-3 text-sm text-muted">报告树无此模块</p>
         {data.paperScoreRate !== null ? (
-          <p className="mt-3 text-[11px] leading-4 text-subtle">
+          <p className="mt-auto pt-4 text-2xs leading-4 text-subtle">
             单场练习卷面得分率（未答计 0，最近 60 套）{" "}
-            <span className="tabular-nums">
+            <span className="num">
               {formatPercent(data.paperScoreRate, 1)}
             </span>
           </p>
@@ -38,46 +42,79 @@ export function ModuleCard({
   }
 
   const gapPt = data.gap * 100;
+  const accuracyPct =
+    data.accuracy === null
+      ? 0
+      : Math.max(0, Math.min(100, data.accuracy * 100));
+  const targetPct = Math.max(0, Math.min(100, data.target * 100));
 
   return (
-    <div className="flex h-full flex-col rounded-card border border-line bg-surface p-4">
-      <div className="flex items-start justify-between gap-2">
+    <div className="group flex h-full flex-col rounded-card border border-line bg-surface p-5 transition-colors duration-150 hover:border-line-strong">
+      <div className="flex items-start justify-between gap-3">
         <div className="min-w-0">
           <p className="truncate text-sm font-medium text-ink">{data.module}</p>
-          <p className="mt-0.5 text-[11px] tabular-nums text-subtle">
-            n={data.n} / 题库 {data.q}
+          <p className="mt-1 text-2xs num text-subtle">
+            n={data.n} · 题库 {formatInt(data.q)}
           </p>
         </div>
-        <span
-          className="shrink-0 rounded-[4px] bg-surface-2 px-1.5 py-0.5 font-mono text-[11px] tabular-nums text-muted"
-          title="优先级指数：只用于排序，不是提分预测"
-        >
-          {data.roi.toFixed(4)}
-        </span>
+        {tutorialHref ? (
+          <Link
+            href={tutorialHref}
+            prefetch={false}
+            className="inline-flex h-7 shrink-0 items-center gap-1 rounded-md border border-line bg-surface px-2 text-2xs text-muted transition-colors hover:border-line-strong hover:text-ink"
+          >
+            去学
+            <ArrowRight className="size-3" aria-hidden />
+          </Link>
+        ) : (
+          <span
+            className="shrink-0 rounded-md bg-surface-2 px-1.5 py-0.5 font-mono text-2xs num text-subtle"
+            title="优先级指数：只用于排序，不是提分预测"
+          >
+            {data.roi.toFixed(4)}
+          </span>
+        )}
       </div>
 
-      {tutorialHref ? (
-        <Link
-          href={tutorialHref}
-          prefetch={false}
-          className="mt-2 inline-flex items-center gap-1 self-start rounded-[4px] border border-accent/30 bg-accent/10 px-1.5 py-0.5 text-[11px] text-accent hover:bg-accent/15"
-        >
-          去学
-          <ArrowRight className="size-3" aria-hidden />
-        </Link>
-      ) : null}
-
-      <div className="mt-3">
-        <p className="flex items-baseline gap-1 text-2xl font-semibold tabular-nums text-ink">
-          {formatPercent(data.accuracy, 1)}
-        </p>
-        <p className="text-[11px] text-subtle">正确率（已答为分母）</p>
+      <div className="mt-5 flex items-baseline justify-between gap-3">
+        <div>
+          <p className="text-[2.5rem] font-semibold leading-none tracking-tight num text-ink">
+            {formatPercent(data.accuracy, 1)}
+          </p>
+          <p className="mt-1.5 text-2xs text-subtle">正确率 · 已答为分母</p>
+        </div>
+        <Badge tone={gapPt <= 0 ? "positive" : "negative"}>
+          {gapPt <= 0 ? "达标" : `缺口 ${gapPt.toFixed(1)}pt`}
+        </Badge>
       </div>
 
-      <dl className="mt-3 grid grid-cols-2 gap-x-3 gap-y-2 text-xs">
+      <div className="mt-5">
+        <div className="relative h-1.5 rounded-full bg-surface-3">
+          <div
+            className="absolute inset-y-0 left-0 rounded-full bg-accent"
+            style={{ width: `${accuracyPct}%` }}
+          />
+          <span
+            className="absolute top-1/2 h-3 w-px -translate-y-1/2 bg-ink/50"
+            style={{ left: `${targetPct}%` }}
+            title={`目标 ${formatPercent(data.target, 0)}`}
+            aria-hidden
+          />
+        </div>
+        <div className="mt-2 flex items-center justify-between text-2xs text-subtle">
+          <span>正确率 vs 目标</span>
+          <span className="num">
+            {data.coverage === null
+              ? "覆盖 —"
+              : `覆盖 ${formatPercent(data.coverage, 2)}`}
+          </span>
+        </div>
+      </div>
+
+      <dl className="mt-4 grid grid-cols-3 gap-3 border-t border-line pt-4 text-xs">
         <div>
           <dt className="text-subtle">目标</dt>
-          <dd className="tabular-nums text-ink">
+          <dd className="mt-0.5 num text-ink">
             {formatPercent(data.target, 0)}
           </dd>
         </div>
@@ -85,22 +122,16 @@ export function ModuleCard({
           <dt className="text-subtle">缺口</dt>
           <dd
             className={cn(
-              "tabular-nums",
+              "mt-0.5 num",
               gapPt <= 0 ? "text-positive" : "text-negative",
             )}
           >
-            {gapPt <= 0 ? "达标" : `${gapPt.toFixed(1)}pt`}
+            {gapPt <= 0 ? "0pt" : `${gapPt.toFixed(1)}pt`}
           </dd>
         </div>
         <div>
-          <dt className="text-subtle">覆盖率</dt>
-          <dd className="tabular-nums text-ink">
-            {formatPercent(data.coverage, 2)}
-          </dd>
-        </div>
-        <div>
-          <dt className="text-subtle">秒/卷面题</dt>
-          <dd className="tabular-nums text-ink">
+          <dt className="text-subtle">秒/题</dt>
+          <dd className="mt-0.5 num text-ink">
             {data.secondsPerPaperQuestion === null
               ? "—"
               : `${data.secondsPerPaperQuestion.toFixed(1)}s`}
@@ -108,13 +139,13 @@ export function ModuleCard({
         </div>
       </dl>
 
-      <p className="mt-auto pt-3 text-[11px] leading-4 text-subtle">
+      <p className="mt-auto pt-3 text-2xs leading-4 text-subtle">
         单场练习卷面得分率（未答计 0，最近 60 套）{" "}
-        <span className="tabular-nums text-muted">
+        <span className="num text-muted">
           {formatPercent(data.paperScoreRate, 1)}
         </span>
         {data.speedPaperQuestions > 0 ? (
-          <span className="tabular-nums"> · n={data.speedPaperQuestions} 卷面题</span>
+          <span className="num"> · n={data.speedPaperQuestions} 卷面题</span>
         ) : null}
       </p>
     </div>

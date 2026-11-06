@@ -68,7 +68,7 @@ export function ShenlunMaterialPanel({
       {showEvidenceLegend && evidenceSet.size > 0 ? (
         <p
           data-shenlun-evidence-legend
-          className="rounded-[4px] border border-accent/30 bg-accent/5 px-2 py-1.5 text-[10px] leading-4 text-muted"
+          className="rounded-md border border-accent/30 bg-accent/5 px-2 py-1.5 text-2xs leading-4 text-muted"
         >
           绿色 = 参考要点对应材料（复盘用）
         </p>
@@ -84,7 +84,7 @@ export function ShenlunMaterialPanel({
       {otherMaterials.length > 0 ? (
         showAll ? (
           <div className="space-y-4 border-t border-line pt-4">
-            <p className="text-[11px] text-subtle">
+            <p className="text-xs text-subtle">
               本卷其他材料（{otherMaterials.length} 份）· 作文题按全卷材料展示
             </p>
             {otherMaterials.map((material) => (
@@ -98,9 +98,9 @@ export function ShenlunMaterialPanel({
         ) : (
           <details
             open={hasOutsideEvidence}
-            className="rounded-[6px] border border-line bg-surface-2"
+            className="rounded-lg border border-line bg-surface-2"
           >
-            <summary className="cursor-pointer select-none px-3 py-2 text-[11px] font-medium text-muted hover:text-ink">
+            <summary className="cursor-pointer select-none px-3 py-2 text-xs font-medium text-muted hover:text-ink">
               本卷其他材料（{otherMaterials.length} 份）
               {hasOutsideEvidence ? " · 本题有证据落在其中" : ""}
             </summary>
@@ -153,7 +153,7 @@ function MaterialSection({
               className={cn(
                 "scroll-mt-24 text-[13px] leading-7 text-muted",
                 isEvidence &&
-                  "rounded-[2px] border-l-2 border-accent bg-accent/5 py-1 pl-2 text-ink",
+                  "rounded-[2px] border-l border-accent bg-accent/5 py-1 pl-2 text-ink",
               )}
             >
               {paragraph.text}

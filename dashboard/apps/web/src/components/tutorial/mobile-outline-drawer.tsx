@@ -99,7 +99,7 @@ export function MobileOutlineDrawer({
         aria-controls="tutorial-outline-drawer"
         aria-label="打开教程目录"
         title="打开教程目录"
-        className={`inline-flex size-11 items-center justify-center rounded-[6px] border border-line bg-surface text-muted hover:bg-surface-2 hover:text-ink ${
+        className={`inline-flex size-11 items-center justify-center rounded-lg border border-line bg-surface text-muted hover:bg-surface-2 hover:text-ink ${
           compactOutline ? "xl:hidden" : "lg:hidden"
         }`}
       >

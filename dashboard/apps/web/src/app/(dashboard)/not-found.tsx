@@ -9,7 +9,7 @@ export default function DashboardNotFound() {
   return (
     <div className="flex min-h-[60vh] items-center justify-center">
       <div className="w-full max-w-md rounded-card border border-line bg-surface px-6 py-10 text-center">
-        <p className="font-mono text-4xl font-semibold tabular-nums text-subtle">
+        <p className="font-mono text-4xl font-semibold num text-subtle">
           404
         </p>
         <h1 className="mt-4 text-xl font-semibold tracking-tight text-ink">

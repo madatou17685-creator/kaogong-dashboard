@@ -92,7 +92,7 @@ export function DataTable<T>({
                     scope="col"
                     aria-sort={column.sortable ? ariaSort : undefined}
                     className={cn(
-                      "whitespace-nowrap px-3 py-2 text-xs font-medium text-muted",
+                      "whitespace-nowrap border-b border-line px-4 py-2.5 text-xs font-medium tracking-wide text-subtle",
                       ALIGN_CLASS[column.align ?? "left"],
                       column.hideBelow
                         ? HIDE_CLASS[column.hideBelow]
@@ -106,10 +106,10 @@ export function DataTable<T>({
                           dir: nextDir,
                           page: 1,
                         })}
-                        className="inline-flex items-center gap-1 hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+                        className="inline-flex items-center gap-1 transition-colors hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
                       >
                         {column.header}
-                        <span aria-hidden>
+                        <span aria-hidden className="text-2xs">
                           {active ? (sort?.dir === "asc" ? "↑" : "↓") : "↕"}
                         </span>
                       </Link>
@@ -127,7 +127,7 @@ export function DataTable<T>({
               <tr>
                 <td
                   colSpan={columns.length}
-                  className="px-3 py-6 text-center text-sm text-muted"
+                  className="px-4 py-8 text-center text-sm text-muted"
                 >
                   {empty ?? "暂无数据"}
                 </td>
@@ -137,7 +137,7 @@ export function DataTable<T>({
                 <tr
                   key={rowKey(row)}
                   className={cn(
-                    "border-b border-line last:border-0",
+                    "border-b border-line/70 transition-colors last:border-0 hover:bg-surface-2/50",
                     rowClassName,
                   )}
                 >
@@ -145,7 +145,7 @@ export function DataTable<T>({
                     <td
                       key={column.key}
                       className={cn(
-                        "px-3 py-2 align-middle text-ink",
+                        "px-4 py-3 align-middle text-ink",
                         ALIGN_CLASS[column.align ?? "left"],
                         column.hideBelow
                           ? HIDE_CLASS[column.hideBelow]
@@ -162,33 +162,33 @@ export function DataTable<T>({
         </table>
       </div>
 
-      <div className="flex flex-wrap items-center justify-between gap-2 border-t border-line px-3 py-2 text-xs text-subtle">
-        <span className="tabular-nums">共 {total} 条</span>
-        <div className="flex items-center gap-3">
+      <div className="flex flex-wrap items-center justify-between gap-2 border-t border-line px-4 py-3 text-xs text-subtle">
+        <span className="num">共 {total} 条</span>
+        <div className="flex items-center gap-2">
           {currentPage > 1 ? (
             <Link
               href={hrefFor({ page: currentPage - 1 })}
-              className="text-muted hover:text-ink"
+              className="inline-flex h-8 items-center rounded-md border border-line bg-surface px-2.5 text-xs text-muted transition-colors hover:border-line-strong hover:text-ink"
             >
               上一页
             </Link>
           ) : (
-            <span className="text-subtle/50" aria-disabled="true">
+            <span className="inline-flex h-8 items-center rounded-md border border-line px-2.5 text-xs text-subtle opacity-40">
               上一页
             </span>
           )}
-          <span className="tabular-nums">
-            第 {currentPage} / {totalPages} 页
+          <span className="num px-1 text-muted">
+            {currentPage} / {totalPages}
           </span>
           {currentPage < totalPages ? (
             <Link
               href={hrefFor({ page: currentPage + 1 })}
-              className="text-muted hover:text-ink"
+              className="inline-flex h-8 items-center rounded-md border border-line bg-surface px-2.5 text-xs text-muted transition-colors hover:border-line-strong hover:text-ink"
             >
               下一页
             </Link>
           ) : (
-            <span className="text-subtle/50" aria-disabled="true">
+            <span className="inline-flex h-8 items-center rounded-md border border-line px-2.5 text-xs text-subtle opacity-40">
               下一页
             </span>
           )}

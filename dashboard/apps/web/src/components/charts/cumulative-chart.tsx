@@ -52,10 +52,10 @@ function CumulativeTooltip({ active, payload, label }: TooltipContentProps) {
 
   return (
     <div className="rounded-card border border-line bg-surface px-3 py-2 text-xs text-ink">
-      <p className="font-medium tabular-nums">{String(label ?? row.date)}</p>
+      <p className="font-medium num">{String(label ?? row.date)}</p>
       <p className="mt-1 text-muted">
         累计作答{" "}
-        <span className="tabular-nums text-ink">
+        <span className="num text-ink">
           {formatInt(row.cumulative)}
         </span>{" "}
         题

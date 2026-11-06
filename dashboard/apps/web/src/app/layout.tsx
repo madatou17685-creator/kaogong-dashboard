@@ -3,8 +3,11 @@ import { ThemeProvider } from "@/components/theme-provider";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "考公仪表盘",
-  description: "本地行测学习数据仪表盘",
+  title: {
+    default: "考公仪表盘",
+    template: "%s · 考公仪表盘",
+  },
+  description: "江苏 A 备考台账：报告口径与单场口径分列的本机学习仪表盘",
 };
 
 export const viewport: Viewport = {

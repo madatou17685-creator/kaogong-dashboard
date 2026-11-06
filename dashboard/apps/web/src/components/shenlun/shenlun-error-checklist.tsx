@@ -67,9 +67,9 @@ export function ShenlunErrorChecklistBlock({
   if (!errors.ready) {
     return (
       <section className="rounded-card border border-line bg-surface p-4 sm:p-5">
-        <div className="h-4 w-40 animate-pulse rounded-[4px] bg-surface-2" />
-        <div className="mt-3 h-20 animate-pulse rounded-[4px] bg-surface-2" />
-        <p className="mt-2 text-[11px] text-subtle">正在读取本机错题记录…</p>
+        <div className="h-4 w-40 animate-pulse rounded-md bg-surface-2" />
+        <div className="mt-3 h-20 animate-pulse rounded-md bg-surface-2" />
+        <p className="mt-2 text-xs text-subtle">正在读取本机错题记录…</p>
       </section>
     );
   }
@@ -81,11 +81,11 @@ export function ShenlunErrorChecklistBlock({
     >
       <div className="flex flex-wrap items-start justify-between gap-3 border-b border-line pb-3">
         <div className="min-w-0">
-          <p className="text-[11px] tracking-wide text-accent">本机训练记录</p>
+          <p className="text-xs tracking-wide text-accent">本机训练记录</p>
           <h2 className="mt-1 text-base font-semibold tracking-tight text-ink">
             {block.title}
           </h2>
-          <p className="mt-1 text-[11px] leading-5 text-subtle">
+          <p className="mt-1 text-xs leading-5 text-subtle">
             只保存在本机浏览器，不进入行测错题本，不计算正确率或预测分。
           </p>
         </div>
@@ -108,7 +108,7 @@ export function ShenlunErrorChecklistBlock({
       ) : null}
 
       <div className="mt-3">
-        <p className="text-[11px] font-medium text-muted">错题属于哪一题</p>
+        <p className="text-xs font-medium text-muted">错题属于哪一题</p>
         <div
           role="group"
           aria-label="错题所属题目"
@@ -122,7 +122,7 @@ export function ShenlunErrorChecklistBlock({
                 type="button"
                 aria-pressed={selected}
                 onClick={() => setQuestionId(question.questionId)}
-                className={`rounded-[4px] border px-2 py-1 text-[10px] ${
+                className={`rounded-md border px-2 py-1 text-2xs ${
                   selected
                     ? "border-accent/50 bg-accent/10 text-accent"
                     : "border-line bg-surface-2 text-muted hover:text-ink"
@@ -133,16 +133,16 @@ export function ShenlunErrorChecklistBlock({
             );
           })}
         </div>
-        <p className="mt-1.5 text-[10px] leading-4 text-subtle">
+        <p className="mt-1.5 text-2xs leading-4 text-subtle">
           本题已记录{" "}
-          <span className="tabular-nums text-ink">{recorded.length}</span> 条 ·
-          复发 <span className="tabular-nums text-warning">{recurring}</span> ·
-          顽固 <span className="tabular-nums text-negative">{stubborn}</span>
+          <span className="num text-ink">{recorded.length}</span> 条 ·
+          复发 <span className="num text-warning">{recurring}</span> ·
+          顽固 <span className="num text-negative">{stubborn}</span>
         </p>
       </div>
 
       {block.retiredCodes.length > 0 ? (
-        <div className="mt-3 rounded-[4px] border border-line bg-surface-2 px-2.5 py-2 text-[10px] leading-5 text-subtle">
+        <div className="mt-3 rounded-md border border-line bg-surface-2 px-2.5 py-2 text-2xs leading-5 text-subtle">
           {block.retiredCodes.map((retired) => (
             <p key={retired.code}>
               <span className="font-medium text-muted">
@@ -158,9 +158,9 @@ export function ShenlunErrorChecklistBlock({
         {block.categories.map((category) => (
           <fieldset
             key={category.code}
-            className="min-w-0 rounded-[6px] border border-line bg-surface-2/40 p-3"
+            className="min-w-0 rounded-lg border border-line bg-surface-2/40 p-3"
           >
-            <legend className="px-1 text-[11px] font-medium text-ink">
+            <legend className="px-1 text-xs font-medium text-ink">
               {category.code} · {category.title}
             </legend>
             <ul className="mt-1 space-y-2">
@@ -178,13 +178,13 @@ export function ShenlunErrorChecklistBlock({
                 return (
                   <li
                     key={item.code}
-                    className={`rounded-[4px] border px-2 py-1.5 ${
+                    className={`rounded-md border px-2 py-1.5 ${
                       checked
                         ? "border-accent/30 bg-surface"
                         : "border-line bg-surface"
                     }`}
                   >
-                    <label className="flex cursor-pointer items-start gap-2 text-[11px] leading-5 text-ink">
+                    <label className="flex cursor-pointer items-start gap-2 text-xs leading-5 text-ink">
                       <input
                         type="checkbox"
                         checked={checked}
@@ -201,7 +201,7 @@ export function ShenlunErrorChecklistBlock({
                         className="mt-1 size-3.5 shrink-0 accent-accent"
                       />
                       <span className="min-w-0 flex-1">
-                        <span className="font-medium tabular-nums text-muted">
+                        <span className="font-medium num text-muted">
                           {item.code}
                         </span>{" "}
                         {item.label}
@@ -210,7 +210,7 @@ export function ShenlunErrorChecklistBlock({
 
                     {entry ? (
                       <div className="mt-1.5 space-y-1.5 border-t border-line pt-1.5">
-                        <div className="flex flex-wrap items-center gap-1.5 text-[10px]">
+                        <div className="flex flex-wrap items-center gap-1.5 text-2xs">
                           <span
                             className={`rounded-[3px] border px-1 py-0.5 ${SEVERITY_TONE[severity] ?? SEVERITY_TONE.initial}`}
                           >
@@ -219,7 +219,7 @@ export function ShenlunErrorChecklistBlock({
                               : severity === "recurring"
                                 ? "复发"
                                 : "顽固"}{" "}
-                            · 第 <span className="tabular-nums">{entry.occurrences}</span> 次
+                            · 第 <span className="num">{entry.occurrences}</span> 次
                           </span>
                           <button
                             type="button"
@@ -241,7 +241,7 @@ export function ShenlunErrorChecklistBlock({
                           </button>
                         </div>
 
-                        <label className="block text-[10px] text-subtle">
+                        <label className="block text-2xs text-subtle">
                           归因
                           <select
                             aria-label={`${item.code} 归因`}
@@ -254,7 +254,7 @@ export function ShenlunErrorChecklistBlock({
                                     : (event.target.value as ShenlunErrorCause),
                               })
                             }
-                            className="mt-0.5 w-full rounded-[3px] border border-line bg-surface-2 px-1.5 py-1 text-[10px] text-ink outline-none focus:border-accent/60"
+                            className="mt-0.5 w-full rounded-[3px] border border-line bg-surface-2 px-1.5 py-1 text-2xs text-ink outline-none focus:border-accent/60"
                           >
                             <option value="">未归因</option>
                             {SHENLUN_ERROR_CAUSES.map((cause) => (
@@ -265,7 +265,7 @@ export function ShenlunErrorChecklistBlock({
                           </select>
                         </label>
 
-                        <label className="block text-[10px] text-subtle">
+                        <label className="block text-2xs text-subtle">
                           备注 / 改进动作
                           <input
                             aria-label={`${item.code} 备注`}
@@ -277,7 +277,7 @@ export function ShenlunErrorChecklistBlock({
                               })
                             }
                             placeholder="例如：每条概括词控制在 4–6 字"
-                            className="mt-0.5 w-full rounded-[3px] border border-line bg-surface-2 px-1.5 py-1 text-[10px] text-ink outline-none focus:border-accent/60"
+                            className="mt-0.5 w-full rounded-[3px] border border-line bg-surface-2 px-1.5 py-1 text-2xs text-ink outline-none focus:border-accent/60"
                           />
                         </label>
                       </div>
@@ -290,7 +290,7 @@ export function ShenlunErrorChecklistBlock({
         ))}
       </div>
 
-      <p className="mt-3 border-t border-line pt-2 text-[10px] leading-5 text-subtle">
+      <p className="mt-3 border-t border-line pt-2 text-2xs leading-5 text-subtle">
         改归因、改备注、切换题号都不会累加次数；只有点「再次出现」才 +1。
         取消勾选或点「撤销本条」会删除该条记录，不保留虚假复发次数。
       </p>

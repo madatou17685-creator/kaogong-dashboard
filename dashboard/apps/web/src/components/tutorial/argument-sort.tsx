@@ -107,7 +107,7 @@ export function ArgumentSortBlock({ block }: { block: RawArgumentSortBlock }) {
   return (
     <section className="rounded-card border border-line bg-surface p-4">
       <header className="space-y-1">
-        <p className="text-[11px] text-subtle">
+        <p className="text-xs text-subtle">
           分类互动 · {block.items.length} 项 / {block.buckets.length} 个桶
         </p>
         {block.title ? (
@@ -135,7 +135,7 @@ export function ArgumentSortBlock({ block }: { block: RawArgumentSortBlock }) {
               )}
             >
               <div className="flex items-start gap-2">
-                <span className="mt-0.5 inline-flex size-5 shrink-0 items-center justify-center rounded-[4px] border border-line bg-surface text-[10px] tabular-nums text-subtle">
+                <span className="mt-0.5 inline-flex size-5 shrink-0 items-center justify-center rounded-md border border-line bg-surface text-2xs num text-subtle">
                   {index + 1}
                 </span>
                 <div className="min-w-0 flex-1 text-[13.5px] leading-[1.8] text-ink">
@@ -166,7 +166,7 @@ export function ArgumentSortBlock({ block }: { block: RawArgumentSortBlock }) {
                     disabled={submitted}
                     aria-pressed={picked === bucket.id}
                     className={cn(
-                      "rounded-[6px] border px-2 py-1 text-[11px] transition-colors disabled:cursor-default",
+                      "rounded-lg border px-2 py-1 text-xs transition-colors disabled:cursor-default",
                       bucketClass(item.id, bucket.id),
                     )}
                   >
@@ -177,14 +177,14 @@ export function ArgumentSortBlock({ block }: { block: RawArgumentSortBlock }) {
 
               {submitted ? (
                 <div className="mt-1.5 space-y-1">
-                  <p className="text-[11px] text-muted">
+                  <p className="text-xs text-muted">
                     正确桶：{bucketLabels.get(item.bucket) ?? item.bucket}
                     {picked && picked !== item.bucket
                       ? ` · 你选的是 ${bucketLabels.get(picked) ?? picked}`
                       : ""}
                   </p>
                   {item.note ? (
-                    <div className="border-l-2 border-line pl-2 text-[12px] leading-5 text-muted">
+                    <div className="border-l border-line pl-2 text-[12px] leading-5 text-muted">
                       <BlockText
                         value={item.note}
                         className="text-[12px] leading-5 text-muted"
@@ -204,7 +204,7 @@ export function ArgumentSortBlock({ block }: { block: RawArgumentSortBlock }) {
             type="button"
             onClick={submit}
             disabled={!ready || !complete}
-            className="inline-flex items-center rounded-[6px] border border-accent/40 bg-accent/10 px-3 py-1.5 text-xs font-medium text-accent disabled:cursor-not-allowed disabled:opacity-40"
+            className="inline-flex items-center rounded-lg border border-accent/40 bg-accent/10 px-3 py-1.5 text-xs font-medium text-accent disabled:cursor-not-allowed disabled:opacity-40"
           >
             提交分类
           </button>
@@ -223,13 +223,13 @@ export function ArgumentSortBlock({ block }: { block: RawArgumentSortBlock }) {
           <button
             type="button"
             onClick={redo}
-            className="inline-flex items-center gap-1 rounded-[6px] border border-line px-2 py-1 text-[11px] text-muted hover:bg-surface-2 hover:text-ink"
+            className="inline-flex items-center gap-1 rounded-lg border border-line px-2 py-1 text-xs text-muted hover:bg-surface-2 hover:text-ink"
           >
             <RotateCcw className="size-3" aria-hidden />
             重做
           </button>
         ) : (
-          <span className="text-[11px] text-subtle" aria-live="polite">
+          <span className="text-xs text-subtle" aria-live="polite">
             已归类 {chosen.size} / {block.items.length} 项
           </span>
         )}
@@ -237,7 +237,7 @@ export function ArgumentSortBlock({ block }: { block: RawArgumentSortBlock }) {
 
       {submitted ? (
         <div className="mt-3 space-y-2 border-t border-line pt-3">
-          <p className="text-[11px] text-subtle">解析</p>
+          <p className="text-xs text-subtle">解析</p>
           <RichParagraphs paragraphs={block.explanation} />
         </div>
       ) : null}

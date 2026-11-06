@@ -184,7 +184,7 @@ function SaveStatus({
   return (
     <span
       data-shenlun-save-state={state}
-      className={`inline-flex items-center gap-1 rounded-[4px] border px-1.5 py-0.5 text-[10px] ${tone}`}
+      className={`inline-flex items-center gap-1 rounded-md border px-1.5 py-0.5 text-2xs ${tone}`}
       aria-live="polite"
     >
       {label}
@@ -207,14 +207,14 @@ function GridPreview({
 
   return (
     <div data-shenlun-grid>
-      <div className="mb-1 flex flex-wrap items-baseline justify-between gap-2 text-[10px] text-subtle">
+      <div className="mb-1 flex flex-wrap items-baseline justify-between gap-2 text-2xs text-subtle">
         <span>
           方格预览 · {columns} 格/行 · 已用{" "}
-          <span className="tabular-nums text-muted">{layout.occupiedCellCount}</span>{" "}
+          <span className="num text-muted">{layout.occupiedCellCount}</span>{" "}
           格
         </span>
         {capacity > 0 ? (
-          <span className="tabular-nums">
+          <span className="num">
             参考容量 {capacity} 格
             {overflow > 0 ? (
               <span
@@ -232,7 +232,7 @@ function GridPreview({
       <div
         role="img"
         aria-label={`方格预览：${layout.occupiedCellCount} 格已用，每行 ${columns} 格`}
-        className="max-h-[380px] overflow-y-auto rounded-[6px] border border-line bg-surface-2 p-1.5"
+        className="max-h-[380px] overflow-y-auto rounded-lg border border-line bg-surface-2 p-1.5"
       >
         {layout.rows.map((row) => (
           <div
@@ -246,7 +246,7 @@ function GridPreview({
               <span
                 key={`${row.index}-${cell.column}`}
                 aria-hidden="true"
-                className={`flex aspect-square items-center justify-center overflow-hidden border text-[9px] leading-none ${
+                className={`flex aspect-square items-center justify-center overflow-hidden border text-2xs leading-none ${
                   cell.empty
                     ? "border-line/60 text-transparent"
                     : cell.overflow
@@ -260,7 +260,7 @@ function GridPreview({
           </div>
         ))}
       </div>
-      <p className="mt-1 text-[10px] leading-4 text-subtle">
+      <p className="mt-1 text-2xs leading-4 text-subtle">
         方格用于篇幅练习；规则包含常见书写约定，不代表当年官方答题纸或阅卷计字标准。
       </p>
     </div>
@@ -275,12 +275,12 @@ function ReferenceCard({
   label?: string;
 }) {
   return (
-    <article className="rounded-[6px] border border-line bg-surface-2 p-3">
+    <article className="rounded-lg border border-line bg-surface-2 p-3">
       <header className="flex flex-wrap items-baseline justify-between gap-2">
         <h4 className="text-[12px] font-medium text-ink">
           {label ?? reference.organization}
         </h4>
-        <span className="text-[10px] text-subtle">
+        <span className="text-2xs text-subtle">
           {reference.sourceKind === "official"
             ? "官方"
             : reference.sourceKind === "institution"
@@ -293,7 +293,7 @@ function ReferenceCard({
           · {reference.referenceId}
         </span>
       </header>
-      <p className="mt-1 text-[10px] text-subtle">
+      <p className="mt-1 text-2xs text-subtle">
         来源：{reference.sourceName}
         {reference.sourceUrl ? (
           <>
@@ -311,12 +311,12 @@ function ReferenceCard({
         ) : null}
       </p>
       {reference.notes ? (
-        <p className="mt-1 text-[10px] leading-4 text-muted">{reference.notes}</p>
+        <p className="mt-1 text-2xs leading-4 text-muted">{reference.notes}</p>
       ) : null}
       <p className="mt-2 whitespace-pre-wrap text-[13px] leading-6 text-ink">
         {reference.answerText}
       </p>
-      <p className="mt-1 text-[10px] tabular-nums text-subtle">
+      <p className="mt-1 text-2xs num text-subtle">
         正文 {reference.answerText.replace(/\s+/gu, "").length} 字
       </p>
     </article>
@@ -379,11 +379,11 @@ function RubricReview({
   return (
     <section
       data-shenlun-rubric
-      className="rounded-[6px] border border-line bg-surface-2 p-3"
+      className="rounded-lg border border-line bg-surface-2 p-3"
     >
       <header className="flex flex-wrap items-baseline justify-between gap-2 border-b border-line pb-2">
         <h3 className="text-sm font-semibold text-ink">逐项复盘</h3>
-        <span className="text-[10px] tabular-nums text-muted" data-shenlun-review-progress>
+        <span className="text-2xs num text-muted" data-shenlun-review-progress>
           已评 {reviewedCount}/{totalCount} 项 ·{" "}
           {complete ? (
             <span className="text-positive">
@@ -397,15 +397,15 @@ function RubricReview({
         </span>
       </header>
 
-      <p className="mt-2 text-[10px] leading-4 text-subtle">
+      <p className="mt-2 text-2xs leading-4 text-subtle">
         先在自己的作答里找对应表达，再判断状态；全文见上方「我的答案」。
         材料证据与相关参考答案按需展开。
       </p>
 
       {block.rubric.points.length > 0 ? (
         <div className="mt-3">
-          <h4 className="text-[11px] font-medium text-ink">内容要点</h4>
-          <p className="mt-0.5 text-[10px] leading-4 text-subtle">
+          <h4 className="text-xs font-medium text-ink">内容要点</h4>
+          <p className="mt-0.5 text-2xs leading-4 text-subtle">
             参考要点（据参考答案拆条，非官方评分标准）。这些是参考内容线索，先找自己的相关表达，再对照证据和答案。
           </p>
           <ol className="mt-2 space-y-4">
@@ -432,8 +432,8 @@ function RubricReview({
 
       {block.rubric.essayCriteria.length > 0 ? (
         <div className="mt-4 border-t border-line pt-3">
-          <h4 className="text-[11px] font-medium text-ink">篇章维度</h4>
-          <p className="mt-0.5 text-[10px] leading-4 text-subtle">
+          <h4 className="text-xs font-medium text-ink">篇章维度</h4>
+          <p className="mt-0.5 text-2xs leading-4 text-subtle">
             参考要点（据参考答案拆条，非官方评分标准）。大作文还检查审题、结构和论证；这里做人工判断，不折算分值。
           </p>
           <ol className="mt-2 space-y-3">
@@ -454,12 +454,12 @@ function RubricReview({
       ) : null}
 
       {readOnly ? (
-        <p className="mt-3 rounded-[4px] border border-accent/30 bg-accent/5 px-2 py-1.5 text-[10px] leading-4 text-muted">
+        <p className="mt-3 rounded-md border border-accent/30 bg-accent/5 px-2 py-1.5 text-2xs leading-4 text-muted">
           内容已更新（questionHash 或 rubricVersion 变化），旧作答的逐项复盘只读；
           请按当前版本提交新稿后再复盘，不用新规则重写历史。
         </p>
       ) : null}
-      <p className="mt-3 border-t border-line pt-2 text-[10px] leading-4 text-subtle">
+      <p className="mt-3 border-t border-line pt-2 text-2xs leading-4 text-subtle">
         全部内容点与篇章维度都有状态后才算完成复盘；只统计人工判断，不计算分数、正确率、AI 分或预测分。
       </p>
     </section>
@@ -515,23 +515,23 @@ function RubricPointRow({
       id={`shenlun-point-${point.pointId}`}
       data-shenlun-point={point.pointId}
       data-shenlun-point-status={review?.status ?? "unreviewed"}
-      className="rounded-[6px] border border-line bg-surface p-3"
+      className="rounded-lg border border-line bg-surface p-3"
     >
       <div className="flex flex-wrap items-baseline justify-between gap-2">
         <h4 className="text-[12px] font-medium text-ink">
           {index + 1}. {point.label}
         </h4>
-        <span className="text-[10px] text-subtle">{point.pointId}</span>
+        <span className="text-2xs text-subtle">{point.pointId}</span>
       </div>
 
       <div className="mt-2 space-y-2">
         {point.note ? (
-          <p className="rounded-[4px] border border-accent/20 bg-accent/5 px-2 py-1.5 text-[10px] leading-4 text-muted">
+          <p className="rounded-md border border-accent/20 bg-accent/5 px-2 py-1.5 text-2xs leading-4 text-muted">
             对照说明：{point.note}
           </p>
         ) : null}
-        <details className="rounded-[4px] border border-line bg-surface-2 px-2 py-1.5">
-          <summary className="cursor-pointer select-none text-[10px] text-muted hover:text-ink">
+        <details className="rounded-md border border-line bg-surface-2 px-2 py-1.5">
+          <summary className="cursor-pointer select-none text-2xs text-muted hover:text-ink">
             材料证据 {point.materialEvidence.length} 条
             {evidenceLabels.length > 0
               ? ` · ${evidenceLabels.join(" / ")}`
@@ -554,10 +554,10 @@ function RubricPointRow({
               return (
                 <li
                   key={`${point.pointId}-evidence-${evidenceIndex}`}
-                  className="rounded-[4px] border border-line bg-surface px-2 py-1.5"
+                  className="rounded-md border border-line bg-surface px-2 py-1.5"
                 >
                   <div className="flex flex-wrap items-baseline justify-between gap-2">
-                    <span className="text-[10px] text-muted">
+                    <span className="text-2xs text-muted">
                       {material?.label ?? evidence.materialId} · 段落{" "}
                       {evidence.paragraphId}
                       {evidence.occurrence !== null
@@ -568,7 +568,7 @@ function RubricPointRow({
                       <button
                         type="button"
                         onClick={() => onLocateMaterial(evidence.paragraphId)}
-                        className="text-[10px] text-accent hover:underline"
+                        className="text-2xs text-accent hover:underline"
                       >
                         定位材料
                       </button>
@@ -576,13 +576,13 @@ function RubricPointRow({
                       <Link
                         href={href}
                         prefetch={false}
-                        className="text-[10px] text-accent hover:underline"
+                        className="text-2xs text-accent hover:underline"
                       >
                         跳到原文
                       </Link>
                     ) : null}
                   </div>
-                  <blockquote className="mt-1 border-l-2 border-accent/40 pl-2 text-[11px] leading-5 text-ink">
+                  <blockquote className="mt-1 border-l border-accent/40 pl-2 text-xs leading-5 text-ink">
                     {evidence.quote}
                   </blockquote>
                 </li>
@@ -599,7 +599,7 @@ function RubricPointRow({
               aria-pressed={review?.status === status}
               disabled={readOnly}
               onClick={() => onReview(point.pointId, { status })}
-              className={`rounded-[4px] border px-2 py-1 text-[10px] disabled:cursor-not-allowed disabled:opacity-50 ${
+              className={`rounded-md border px-2 py-1 text-2xs disabled:cursor-not-allowed disabled:opacity-50 ${
                 review?.status === status
                   ? status === "covered"
                     ? "border-positive/50 bg-positive/15 text-positive"
@@ -614,11 +614,11 @@ function RubricPointRow({
           ))}
         </div>
 
-        <details className="mt-2 rounded-[4px] border border-line bg-surface-2 px-2 py-1.5">
-          <summary className="cursor-pointer select-none text-[10px] text-muted hover:text-ink">
+        <details className="mt-2 rounded-md border border-line bg-surface-2 px-2 py-1.5">
+          <summary className="cursor-pointer select-none text-2xs text-muted hover:text-ink">
             错因与备注
           </summary>
-          <label className="mt-2 flex items-center gap-2 text-[10px] text-subtle">
+          <label className="mt-2 flex items-center gap-2 text-2xs text-subtle">
             错因
             <select
               aria-label={`${point.label} 的错因`}
@@ -629,7 +629,7 @@ function RubricPointRow({
                   cause: (event.target.value || null) as ShenlunErrorCause | null,
                 })
               }
-              className="rounded-[4px] border border-line bg-surface px-1.5 py-1 text-[10px] text-ink disabled:opacity-50"
+              className="rounded-md border border-line bg-surface px-1.5 py-1 text-2xs text-ink disabled:opacity-50"
             >
               <option value="">未填</option>
               {SHENLUN_ERROR_CAUSES.map((cause) => (
@@ -639,7 +639,7 @@ function RubricPointRow({
               ))}
             </select>
           </label>
-          <label className="mt-2 block text-[10px] text-subtle">
+          <label className="mt-2 block text-2xs text-subtle">
             备注
             <textarea
               aria-label={`${point.label} 的复盘备注`}
@@ -647,25 +647,25 @@ function RubricPointRow({
               disabled={!review || readOnly}
               rows={2}
               onChange={(event) => onReview(point.pointId, { note: event.target.value })}
-              className="mt-1 w-full resize-y rounded-[4px] border border-line bg-surface px-2 py-1 text-[11px] leading-5 text-ink disabled:opacity-50"
+              className="mt-1 w-full resize-y rounded-md border border-line bg-surface px-2 py-1 text-xs leading-5 text-ink disabled:opacity-50"
               placeholder={review ? "可选：写下这次为什么覆盖/漏掉" : "先选一个状态再写备注"}
             />
           </label>
         </details>
 
-        <details className="rounded-[4px] border border-line bg-surface-2 px-2 py-1.5">
-          <summary className="cursor-pointer select-none text-[10px] text-muted hover:text-ink">
+        <details className="rounded-md border border-line bg-surface-2 px-2 py-1.5">
+          <summary className="cursor-pointer select-none text-2xs text-muted hover:text-ink">
             相关参考答案 {relatedReferences.length} 份
           </summary>
           <div className="mt-2 space-y-2">
             {relatedReferences.map((reference) => (
               <div key={reference.referenceId}>
-                <p className="text-[10px] text-subtle">
+                <p className="text-2xs text-subtle">
                   {referenceLabel?.(reference.organization) ??
                     reference.organization}{" "}
                   · {reference.referenceId}
                 </p>
-                <p className="mt-1 whitespace-pre-wrap text-[11px] leading-5 text-muted">
+                <p className="mt-1 whitespace-pre-wrap text-xs leading-5 text-muted">
                   {reference.answerText}
                 </p>
               </div>
@@ -712,21 +712,21 @@ function EssayCriterionRow({
       id={`shenlun-point-${criterion.criterionId}`}
       data-shenlun-essay-criterion={criterion.criterionId}
       data-shenlun-essay-rating={review?.rating ?? "unreviewed"}
-      className="rounded-[6px] border border-line bg-surface p-3"
+      className="rounded-lg border border-line bg-surface p-3"
     >
       <div className="flex flex-wrap items-baseline justify-between gap-2">
         <h4 className="text-[12px] font-medium text-ink">
           {index + 1}. {criterion.label}
         </h4>
-        <span className="text-[10px] text-subtle">
+        <span className="text-2xs text-subtle">
           {criterion.criterionId} · 人工维度
         </span>
       </div>
-      <p className="mt-1 text-[11px] leading-5 text-muted">
+      <p className="mt-1 text-xs leading-5 text-muted">
         {criterion.description}
       </p>
 
-      <ul className="mt-2 space-y-1 rounded-[4px] border border-line bg-surface-2 px-2 py-1.5 text-[10px] leading-4 text-muted">
+      <ul className="mt-2 space-y-1 rounded-md border border-line bg-surface-2 px-2 py-1.5 text-2xs leading-4 text-muted">
         {criterion.prompts.map((prompt, promptIndex) => (
           <li key={`${criterion.criterionId}-prompt-${promptIndex}`}>
             自检 {promptIndex + 1}：{prompt}
@@ -734,21 +734,21 @@ function EssayCriterionRow({
         ))}
       </ul>
 
-      <p className="mt-2 rounded-[4px] border border-line bg-surface-2 px-2 py-1.5 text-[10px] leading-4 text-subtle">
+      <p className="mt-2 rounded-md border border-line bg-surface-2 px-2 py-1.5 text-2xs leading-4 text-subtle">
         对照全文见上方「我的答案」，本行只记录维度判断。
       </p>
 
-      <details className="mt-2 rounded-[4px] border border-line bg-surface-2 px-2 py-1.5">
-        <summary className="cursor-pointer select-none text-[10px] text-muted hover:text-ink">
+      <details className="mt-2 rounded-md border border-line bg-surface-2 px-2 py-1.5">
+        <summary className="cursor-pointer select-none text-2xs text-muted hover:text-ink">
           相关范文 {relatedReferences.length} 份
         </summary>
         <div className="mt-2 space-y-2">
           {relatedReferences.map((reference) => (
             <p
               key={reference.referenceId}
-              className="whitespace-pre-wrap text-[11px] leading-5 text-muted"
+              className="whitespace-pre-wrap text-xs leading-5 text-muted"
             >
-              <span className="text-[10px] text-subtle">
+              <span className="text-2xs text-subtle">
                 {referenceLabel?.(reference.organization) ?? reference.organization}{" "}
                 · {reference.referenceId}
               </span>
@@ -767,7 +767,7 @@ function EssayCriterionRow({
             aria-pressed={review?.rating === rating}
             disabled={readOnly}
             onClick={() => onReview(criterion.criterionId, { rating })}
-            className={`rounded-[4px] border px-2 py-1 text-[10px] disabled:cursor-not-allowed disabled:opacity-50 ${
+            className={`rounded-md border px-2 py-1 text-2xs disabled:cursor-not-allowed disabled:opacity-50 ${
               review?.rating === rating
                 ? rating === "strong"
                   ? "border-positive/50 bg-positive/15 text-positive"
@@ -780,7 +780,7 @@ function EssayCriterionRow({
             {ESSAY_RATING_LABELS[rating]}
           </button>
         ))}
-        <label className="ml-1 inline-flex items-center gap-1 text-[10px] text-subtle">
+        <label className="ml-1 inline-flex items-center gap-1 text-2xs text-subtle">
           主要问题
           <select
             aria-label={`${criterion.label} 的错因`}
@@ -791,7 +791,7 @@ function EssayCriterionRow({
                 cause: (event.target.value || null) as ShenlunErrorCause | null,
               })
             }
-            className="rounded-[4px] border border-line bg-surface px-1.5 py-1 text-[10px] text-ink disabled:opacity-50"
+            className="rounded-md border border-line bg-surface px-1.5 py-1 text-2xs text-ink disabled:opacity-50"
           >
             <option value="">未填</option>
             {SHENLUN_ERROR_CAUSES.map((cause) => (
@@ -803,7 +803,7 @@ function EssayCriterionRow({
         </label>
       </div>
 
-      <label className="mt-2 block text-[10px] text-subtle">
+      <label className="mt-2 block text-2xs text-subtle">
         下一稿的具体改法
         <textarea
           aria-label={`${criterion.label} 的复盘备注`}
@@ -813,7 +813,7 @@ function EssayCriterionRow({
           onChange={(event) =>
             onReview(criterion.criterionId, { note: event.target.value })
           }
-          className="mt-1 w-full resize-y rounded-[4px] border border-line bg-surface px-2 py-1 text-[11px] leading-5 text-ink disabled:opacity-50"
+          className="mt-1 w-full resize-y rounded-md border border-line bg-surface px-2 py-1 text-xs leading-5 text-ink disabled:opacity-50"
           placeholder="例如：把第二段改为「观点—解释—材料例证—回扣总论点」"
         />
       </label>
@@ -847,11 +847,11 @@ function AttemptComparison({
   return (
     <section
       data-shenlun-comparison
-      className="rounded-[6px] border border-line bg-surface-2 p-3"
+      className="rounded-lg border border-line bg-surface-2 p-3"
     >
       <header className="flex flex-wrap items-baseline justify-between gap-2 border-b border-line pb-2">
         <h3 className="text-sm font-semibold text-ink">相邻两稿对比</h3>
-        <span className="text-[10px] text-subtle">
+        <span className="text-2xs text-subtle">
           第 {attempts.length - 1} 稿（
           {ATTEMPT_MODE_LABELS[previous.mode ?? "initial"]}）→ 第{" "}
           {attempts.length} 稿（
@@ -861,15 +861,15 @@ function AttemptComparison({
 
       {comparison.comparable ? (
         <>
-          <p className="mt-2 text-[10px] text-muted">
+          <p className="mt-2 text-2xs text-muted">
             同一 questionHash 与 rubricVersion，可比较人工点状态（不计算提分）。
             这里只比较内容点；篇章维度见逐项复盘。
           </p>
           <div className="mt-2 overflow-x-auto">
-            <table className="w-full min-w-[420px] border-collapse text-left text-[11px]">
+            <table className="w-full min-w-[420px] border-collapse text-left text-xs">
               <caption className="sr-only">相邻两稿内容点状态变化</caption>
               <thead>
-                <tr className="border-b border-line text-[10px] text-subtle">
+                <tr className="border-b border-line text-2xs text-subtle">
                   <th scope="col" className="px-2 py-1.5 font-medium">
                     内容点
                   </th>
@@ -912,13 +912,13 @@ function AttemptComparison({
             {[previous, latest].map((attempt, index) => (
               <details
                 key={attempt.attemptId}
-                className="rounded-[4px] border border-line bg-surface px-2 py-1.5"
+                className="rounded-md border border-line bg-surface px-2 py-1.5"
               >
-                <summary className="cursor-pointer select-none text-[10px] text-muted hover:text-ink">
+                <summary className="cursor-pointer select-none text-2xs text-muted hover:text-ink">
                   {index === 0 ? "前稿" : "后稿"}全文 ·{" "}
                   {formatTutorialTime(attempt.submittedAt)}
                 </summary>
-                <p className="mt-1 whitespace-pre-wrap text-[11px] leading-5 text-muted">
+                <p className="mt-1 whitespace-pre-wrap text-xs leading-5 text-muted">
                   {attempt.answerText}
                 </p>
               </details>
@@ -926,7 +926,7 @@ function AttemptComparison({
           </div>
         </>
       ) : (
-        <div className="mt-2 rounded-[4px] border border-accent/30 bg-accent/5 px-2 py-2 text-[11px] leading-5 text-muted">
+        <div className="mt-2 rounded-md border border-accent/30 bg-accent/5 px-2 py-2 text-xs leading-5 text-muted">
           {comparison.reason ?? "版本不同，仅保留历史快照"}
           。两稿的 questionHash 或 rubricVersion 不一致，不做逐点比较，也不重写历史。
         </div>
@@ -944,11 +944,11 @@ function AttemptHistory({
   return (
     <details
       data-shenlun-history
-      className="rounded-[6px] border border-line bg-surface-2 p-3"
+      className="rounded-lg border border-line bg-surface-2 p-3"
     >
-      <summary className="flex cursor-pointer select-none flex-wrap items-baseline justify-between gap-2 text-[11px] text-muted hover:text-ink">
+      <summary className="flex cursor-pointer select-none flex-wrap items-baseline justify-between gap-2 text-xs text-muted hover:text-ink">
         <span className="text-sm font-semibold text-ink">作答历史</span>
-        <span className="text-[10px] text-subtle">
+        <span className="text-2xs text-subtle">
           共 {attempts.length} 稿；改写 / 重做分开标注（展开）
         </span>
       </summary>
@@ -958,9 +958,9 @@ function AttemptHistory({
           return (
             <li
               key={attempt.attemptId}
-              className="rounded-[4px] border border-line bg-surface px-2 py-1.5"
+              className="rounded-md border border-line bg-surface px-2 py-1.5"
             >
-              <div className="flex flex-wrap items-baseline justify-between gap-2 text-[10px]">
+              <div className="flex flex-wrap items-baseline justify-between gap-2 text-2xs">
                 <span className="text-ink">
                   第 {number} 稿 ·{" "}
                   {attempt.mode
@@ -970,7 +970,7 @@ function AttemptHistory({
                     <span className="ml-1 text-accent">· 最新</span>
                   ) : null}
                 </span>
-                <span className="tabular-nums text-subtle">
+                <span className="num text-subtle">
                   {formatTutorialTime(attempt.submittedAt)} ·{" "}
                   {attempt.logicalCharacterCount} 字 · {attempt.usedCellCount} 格 ·{" "}
                   {formatDuration(attempt.durationSeconds)} ·{" "}
@@ -978,10 +978,10 @@ function AttemptHistory({
                 </span>
               </div>
               <details className="mt-1">
-                <summary className="cursor-pointer select-none text-[10px] text-muted hover:text-ink">
+                <summary className="cursor-pointer select-none text-2xs text-muted hover:text-ink">
                   查看全文
                 </summary>
-                <p className="mt-1 whitespace-pre-wrap text-[11px] leading-5 text-muted">
+                <p className="mt-1 whitespace-pre-wrap text-xs leading-5 text-muted">
                   {attempt.answerText}
                 </p>
               </details>
@@ -989,7 +989,7 @@ function AttemptHistory({
           );
         })}
       </ol>
-      <p className="mt-2 border-t border-line pt-2 text-[10px] leading-4 text-subtle">
+      <p className="mt-2 border-t border-line pt-2 text-2xs leading-4 text-subtle">
         每题最多保留 {SHENLUN_ATTEMPT_LIMIT} 份作答
         {attempts.length >= SHENLUN_ATTEMPT_LIMIT
           ? "（已达上限，仅保留最新 20 份）"
@@ -1014,14 +1014,14 @@ function QuestionPanel({
   return (
     <div className="space-y-3">
       <div>
-        <h3 className="text-[11px] font-medium tracking-wide text-subtle">题目</h3>
+        <h3 className="text-xs font-medium tracking-wide text-subtle">题目</h3>
         <p className="mt-1 whitespace-pre-wrap text-[15px] leading-[1.9] text-ink">
           {block.prompt}
         </p>
       </div>
 
       <div>
-        <h3 className="text-[11px] font-medium tracking-wide text-subtle">要求</h3>
+        <h3 className="text-xs font-medium tracking-wide text-subtle">要求</h3>
         <ul className="mt-1 list-disc space-y-1 pl-5 text-[13px] leading-6 text-muted">
           {block.requirements.map((requirement, index) => (
             <li key={`${block.id}-requirement-${index}`}>{requirement}</li>
@@ -1030,7 +1030,7 @@ function QuestionPanel({
       </div>
 
       <div>
-        <h3 className="text-[11px] font-medium tracking-wide text-subtle">
+        <h3 className="text-xs font-medium tracking-wide text-subtle">
           关联材料
         </h3>
         <ul className="mt-1 space-y-2">
@@ -1040,7 +1040,7 @@ function QuestionPanel({
             return (
               <li
                 key={material.materialId}
-                className="rounded-[6px] border border-line bg-surface-2 px-3 py-2"
+                className="rounded-lg border border-line bg-surface-2 px-3 py-2"
               >
                 <div className="flex flex-wrap items-baseline justify-between gap-2">
                   <span className="text-[13px] font-medium text-ink">
@@ -1053,14 +1053,14 @@ function QuestionPanel({
                         type="button"
                         data-shenlun-locate-material={firstParagraphId}
                         onClick={() => onLocateMaterial(firstParagraphId)}
-                        className="text-[11px] text-accent hover:underline"
+                        className="text-xs text-accent hover:underline"
                       >
                         定位材料栏
                       </button>
                     ) : (
                       <a
                         href={`#shenlun-paragraph-${firstParagraphId}`}
-                        className="text-[11px] text-accent hover:underline"
+                        className="text-xs text-accent hover:underline"
                       >
                         定位材料栏
                       </a>
@@ -1071,20 +1071,20 @@ function QuestionPanel({
                         `${basePath}/c2-p${block.ordinal}`,
                       )}`}
                       prefetch={false}
-                      className="text-[11px] text-accent hover:underline"
+                      className="text-xs text-accent hover:underline"
                     >
                       打开材料页
                     </Link>
                   ) : null}
                 </div>
-                <p className="mt-1 text-[11px] text-subtle">
+                <p className="mt-1 text-xs text-subtle">
                   {material.paragraphs.length} 个自然段 ·{" "}
                   {material.paragraphs[0]?.paragraphId ?? "—"} …{" "}
                   {material.paragraphs.at(-1)?.paragraphId ?? "—"}
                 </p>
                 {materialMode === "link" ? (
                   <details className="mt-2 border-t border-line pt-2">
-                    <summary className="cursor-pointer select-none text-[10px] text-muted hover:text-ink">
+                    <summary className="cursor-pointer select-none text-2xs text-muted hover:text-ink">
                       在本页展开材料
                     </summary>
                     <div className="mt-2 max-h-[28rem] space-y-2 overflow-y-auto pr-1">
@@ -1094,7 +1094,7 @@ function QuestionPanel({
                           id={`shenlun-paragraph-${paragraph.paragraphId}`}
                           className="scroll-mt-32 text-[12px] leading-6 text-muted"
                         >
-                          <span className="mr-1 select-all text-[9px] tabular-nums text-subtle">
+                          <span className="mr-1 select-all text-2xs num text-subtle">
                             {paragraph.paragraphId}
                           </span>
                           {paragraph.text}
@@ -1519,14 +1519,14 @@ export function ShenlunPracticeCard({
       className="rounded-card border border-line bg-surface p-4 sm:p-5"
     >
       <header className="border-b border-line pb-3">
-        <p className="text-[11px] tracking-wide text-subtle">
+        <p className="text-xs tracking-wide text-subtle">
           第 {block.ordinal} 题 · {block.questionType} · 原卷题型：
           {block.sourceQuestionType}
         </p>
         <h2 className="mt-1 text-base font-semibold tracking-tight text-ink">
           {block.title}
         </h2>
-        <div className="mt-2 flex flex-wrap items-center gap-x-3 gap-y-1 text-[11px] text-muted">
+        <div className="mt-2 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-muted">
           <span>字数：{block.wordLimit?.label ?? "原卷未注明"}</span>
           <span>
             分值：{block.maxScore === null ? "原卷未注明" : `${block.maxScore} 分`}
@@ -1537,10 +1537,10 @@ export function ShenlunPracticeCard({
             </span>
           ) : (
             <>
-              <span className="tabular-nums" data-shenlun-reference-count>
+              <span className="num" data-shenlun-reference-count>
                 参考答案 {block.references.length} 份 · {sourceLabel}
               </span>
-              <span className="tabular-nums">
+              <span className="num">
                 内容点 {block.rubric.points.length} 个
                 {block.rubric.essayCriteria.length > 0
                   ? ` · 篇章维度 ${block.rubric.essayCriteria.length} 个`
@@ -1552,7 +1552,7 @@ export function ShenlunPracticeCard({
         </div>
       </header>
 
-      <div className="mt-3 flex flex-wrap items-center justify-between gap-2 rounded-[6px] border border-line bg-surface-2 px-3 py-2 text-[11px] leading-5 text-muted">
+      <div className="mt-3 flex flex-wrap items-center justify-between gap-2 rounded-lg border border-line bg-surface-2 px-3 py-2 text-xs leading-5 text-muted">
         <span>
           <span className="font-medium text-ink">
             {stage === "write"
@@ -1574,7 +1574,7 @@ export function ShenlunPracticeCard({
               flush();
               setWritingStage("review");
             }}
-            className="rounded-[4px] border border-line px-2 py-1 text-[10px] text-muted hover:bg-surface hover:text-ink"
+            className="rounded-md border border-line px-2 py-1 text-2xs text-muted hover:bg-surface hover:text-ink"
           >
             返回复盘（保留草稿）
           </button>
@@ -1585,7 +1585,7 @@ export function ShenlunPracticeCard({
             data-shenlun-focus-toggle
             aria-pressed={effectiveFocus}
             onClick={onToggleFocusMode}
-            className={`rounded-[4px] border px-2 py-1 text-[10px] ${
+            className={`rounded-md border px-2 py-1 text-2xs ${
               effectiveFocus
                 ? "border-accent/50 bg-surface text-accent"
                 : "border-line text-muted hover:bg-surface hover:text-ink"
@@ -1602,11 +1602,11 @@ export function ShenlunPracticeCard({
       {stage === "write" &&
       attemptMode !== "initial" &&
       targetPointIds.length > 0 ? (
-        <div className="mt-3 rounded-[6px] border border-accent/30 bg-accent/5 px-3 py-2">
-          <p className="text-[10px] font-medium text-accent">
+        <div className="mt-3 rounded-lg border border-accent/30 bg-accent/5 px-3 py-2">
+          <p className="text-2xs font-medium text-accent">
             本稿要改进的条目（{targetPointIds.length}）
           </p>
-          <ul className="mt-1 list-disc space-y-0.5 pl-4 text-[10px] leading-4 text-muted">
+          <ul className="mt-1 list-disc space-y-0.5 pl-4 text-2xs leading-4 text-muted">
             {targetPointIds.map((pointId) => {
               const point = block.rubric.points.find(
                 (item) => item.pointId === pointId,
@@ -1626,9 +1626,9 @@ export function ShenlunPracticeCard({
         {stage === "write" && effectiveFocus ? (
           <details
             data-shenlun-focus-question
-            className="rounded-[6px] border border-line bg-surface-2 px-3 py-2"
+            className="rounded-lg border border-line bg-surface-2 px-3 py-2"
           >
-            <summary className="cursor-pointer select-none text-[11px] text-muted hover:text-ink">
+            <summary className="cursor-pointer select-none text-xs text-muted hover:text-ink">
               题目 / 材料
             </summary>
             <div className="mt-3">
@@ -1670,7 +1670,7 @@ export function ShenlunPracticeCard({
             />
           ) : null}
           <div className="flex flex-wrap items-center justify-between gap-2">
-            <h3 className="text-[11px] font-medium tracking-wide text-subtle">
+            <h3 className="text-xs font-medium tracking-wide text-subtle">
               我的作答
             </h3>
             <div className="flex items-center gap-2">
@@ -1685,7 +1685,7 @@ export function ShenlunPracticeCard({
                   flush();
                   void copyAnswer();
                 }}
-                className="rounded-[4px] border border-line bg-surface-2 px-2 py-1 text-[10px] text-muted hover:text-ink"
+                className="rounded-md border border-line bg-surface-2 px-2 py-1 text-2xs text-muted hover:text-ink"
               >
                 {copyState === "copied"
                   ? "已复制"
@@ -1705,11 +1705,11 @@ export function ShenlunPracticeCard({
             rows={10}
             spellCheck={false}
             placeholder="在这里作答。支持中文输入法；草稿自动保存在本机浏览器。"
-            className="w-full resize-y rounded-[6px] border border-line bg-surface-2 px-3 py-2 text-[15px] leading-[1.9] text-ink outline-none focus:border-accent/60"
+            className="w-full resize-y rounded-lg border border-line bg-surface-2 px-3 py-2 text-[15px] leading-[1.9] text-ink outline-none focus:border-accent/60"
           />
 
           <dl
-            className={`grid gap-2 text-[10px] ${
+            className={`grid gap-2 text-2xs ${
               answerLayout.statsColumns === 1
                 ? "grid-cols-1"
                 : answerLayout.statsColumns === 2
@@ -1718,32 +1718,32 @@ export function ShenlunPracticeCard({
             }`}
             data-shenlun-stats-columns={answerLayout.statsColumns}
           >
-            <div className="rounded-[4px] border border-line bg-surface-2 px-2 py-1.5">
+            <div className="rounded-md border border-line bg-surface-2 px-2 py-1.5">
               <dt className="text-subtle">正文字符数</dt>
               <dd
-                className="mt-0.5 text-sm font-semibold tabular-nums text-ink"
+                className="mt-0.5 text-sm font-semibold num text-ink"
                 data-shenlun-char-count
               >
                 {logicalChars}
               </dd>
             </div>
-            <div className="rounded-[4px] border border-line bg-surface-2 px-2 py-1.5">
+            <div className="rounded-md border border-line bg-surface-2 px-2 py-1.5">
               <dt className="text-subtle">已用格数</dt>
               <dd
-                className="mt-0.5 text-sm font-semibold tabular-nums text-ink"
+                className="mt-0.5 text-sm font-semibold num text-ink"
                 data-shenlun-cell-count
               >
                 {usedCells}
                 {capacity > 0 ? (
-                  <span className="ml-1 text-[10px] font-normal text-subtle">
+                  <span className="ml-1 text-2xs font-normal text-subtle">
                     / {capacity}
                   </span>
                 ) : null}
               </dd>
             </div>
-            <div className="rounded-[4px] border border-line bg-surface-2 px-2 py-1.5">
+            <div className="rounded-md border border-line bg-surface-2 px-2 py-1.5">
               <dt className="text-subtle">本稿计时（含页面停留）</dt>
-              <dd className="mt-0.5 text-sm font-semibold tabular-nums text-ink">
+              <dd className="mt-0.5 text-sm font-semibold num text-ink">
                 {formatDuration(elapsedSeconds)}
               </dd>
             </div>
@@ -1752,7 +1752,7 @@ export function ShenlunPracticeCard({
           {wordNotice ? (
             <p
               role="status"
-              className="rounded-[4px] border border-accent/30 bg-accent/5 px-2 py-1.5 text-[11px] leading-5 text-muted"
+              className="rounded-md border border-accent/30 bg-accent/5 px-2 py-1.5 text-xs leading-5 text-muted"
             >
               {wordNotice}
             </p>
@@ -1762,21 +1762,21 @@ export function ShenlunPracticeCard({
             <div
               role="alert"
               data-shenlun-storage-error
-              className="rounded-[4px] border border-negative/40 bg-negative/10 px-2 py-2 text-[11px] leading-5 text-negative"
+              className="rounded-md border border-negative/40 bg-negative/10 px-2 py-2 text-xs leading-5 text-negative"
             >
               <p>{storageError}</p>
               <div className="mt-1 flex flex-wrap gap-2">
                 <button
                   type="button"
                   onClick={retrySave}
-                  className="rounded-[4px] border border-negative/40 px-2 py-1 text-[10px] hover:bg-negative/10"
+                  className="rounded-md border border-negative/40 px-2 py-1 text-2xs hover:bg-negative/10"
                 >
                   重试保存
                 </button>
                 <button
                   type="button"
                   onClick={() => void copyAnswer()}
-                  className="rounded-[4px] border border-negative/40 px-2 py-1 text-[10px] hover:bg-negative/10"
+                  className="rounded-md border border-negative/40 px-2 py-1 text-2xs hover:bg-negative/10"
                 >
                   复制答案
                 </button>
@@ -1790,19 +1790,19 @@ export function ShenlunPracticeCard({
               onClick={handleSubmit}
               disabled={!canSubmit}
               data-shenlun-submit
-              className="rounded-[6px] border border-accent/40 bg-accent/10 px-3 py-1.5 text-[11px] font-medium text-accent hover:bg-accent/15 disabled:cursor-not-allowed disabled:opacity-40"
+              className="rounded-lg border border-accent/40 bg-accent/10 px-3 py-1.5 text-xs font-medium text-accent hover:bg-accent/15 disabled:cursor-not-allowed disabled:opacity-40"
             >
               提交答案
             </button>
             {!canSubmit ? (
-              <span className="text-[10px] text-subtle">空答案不能提交</span>
+              <span className="text-2xs text-subtle">空答案不能提交</span>
             ) : (
-              <span className="text-[10px] text-subtle">
+              <span className="text-2xs text-subtle">
                 提交后进入对照自评；改写或重做会另起一稿
               </span>
             )}
             {answered ? (
-              <span className="text-[10px] text-subtle">
+              <span className="text-2xs text-subtle">
                 已提交 {attempts.length} 稿
               </span>
             ) : null}
@@ -1819,7 +1819,7 @@ export function ShenlunPracticeCard({
             <div
               id="shenlun-review-actions"
               data-shenlun-review-actions
-              className="space-y-3 rounded-[6px] border border-line bg-surface-2 p-3"
+              className="space-y-3 rounded-lg border border-line bg-surface-2 p-3"
             >
               <h3 className="text-sm font-semibold text-ink">本轮已提交</h3>
               {draft ? (
@@ -1827,7 +1827,7 @@ export function ShenlunPracticeCard({
                   <button
                     type="button"
                     onClick={resumeDraft}
-                    className="w-full rounded-[6px] border border-accent/40 bg-surface px-3 py-2 text-left text-[11px] text-accent hover:bg-accent/10"
+                    className="w-full rounded-lg border border-accent/40 bg-surface px-3 py-2 text-left text-xs text-accent hover:bg-accent/10"
                   >
                     继续未提交的{ATTEMPT_MODE_LABELS[draft.mode ?? "initial"]}
                     {draft.text.trim().length > 0
@@ -1835,20 +1835,20 @@ export function ShenlunPracticeCard({
                       : " · 空白"}
                   </button>
                   {discardConfirm ? (
-                    <div className="rounded-[4px] border border-negative/40 bg-negative/10 px-2 py-1.5 text-[10px] leading-4 text-muted">
+                    <div className="rounded-md border border-negative/40 bg-negative/10 px-2 py-1.5 text-2xs leading-4 text-muted">
                       <p>放弃这份未提交草稿？已提交的历史稿不会删除。</p>
                       <div className="mt-1 flex gap-2">
                         <button
                           type="button"
                           onClick={discardDraft}
-                          className="rounded-[4px] border border-negative/40 px-2 py-1 text-negative hover:bg-negative/10"
+                          className="rounded-md border border-negative/40 px-2 py-1 text-negative hover:bg-negative/10"
                         >
                           确认放弃
                         </button>
                         <button
                           type="button"
                           onClick={() => setDiscardConfirm(false)}
-                          className="rounded-[4px] px-2 py-1 text-muted hover:text-ink"
+                          className="rounded-md px-2 py-1 text-muted hover:text-ink"
                         >
                           取消
                         </button>
@@ -1858,7 +1858,7 @@ export function ShenlunPracticeCard({
                     <button
                       type="button"
                       onClick={() => setDiscardConfirm(true)}
-                      className="text-[10px] text-subtle underline decoration-line underline-offset-2 hover:text-negative"
+                      className="text-2xs text-subtle underline decoration-line underline-offset-2 hover:text-negative"
                     >
                       放弃草稿并重新选择方式
                     </button>
@@ -1872,12 +1872,12 @@ export function ShenlunPracticeCard({
                       data-shenlun-rewrite
                       onClick={() => beginWriting("revision")}
                       disabled={!hashMatchesLatest || !rubricMatchesLatest}
-                      className="rounded-[6px] border border-accent/40 bg-surface px-3 py-2 text-left disabled:cursor-not-allowed disabled:opacity-40"
+                      className="rounded-lg border border-accent/40 bg-surface px-3 py-2 text-left disabled:cursor-not-allowed disabled:opacity-40"
                     >
-                      <span className="block text-[11px] font-medium text-accent">
+                      <span className="block text-xs font-medium text-accent">
                         针对性改写
                       </span>
-                      <span className="mt-0.5 block text-[10px] leading-4 text-muted">
+                      <span className="mt-0.5 block text-2xs leading-4 text-muted">
                         带入原稿，聚焦 partial / missed / 待改进条目
                       </span>
                     </button>
@@ -1885,17 +1885,17 @@ export function ShenlunPracticeCard({
                       type="button"
                       data-shenlun-retest
                       onClick={() => beginWriting("retest")}
-                      className="rounded-[6px] border border-line bg-surface px-3 py-2 text-left hover:border-accent/40"
+                      className="rounded-lg border border-line bg-surface px-3 py-2 text-left hover:border-accent/40"
                     >
-                      <span className="block text-[11px] font-medium text-ink">
+                      <span className="block text-xs font-medium text-ink">
                         空白闭卷重做
                       </span>
-                      <span className="mt-0.5 block text-[10px] leading-4 text-muted">
+                      <span className="mt-0.5 block text-2xs leading-4 text-muted">
                         新计时、空白开始，提交后才重新展开反馈
                       </span>
                     </button>
                   </div>
-                  <p className="text-[10px] leading-4 text-subtle">
+                  <p className="text-2xs leading-4 text-subtle">
                     改写与重做都会形成新稿，不改历史；两者在历史记录中分开标注，不混称「二稿」。
                   </p>
                 </>
@@ -1909,7 +1909,7 @@ export function ShenlunPracticeCard({
       {stage === "review" && answered && latest ? (
         <div className="mt-4 space-y-4">
           {!hashMatchesLatest || !rubricMatchesLatest ? (
-            <div className="rounded-[6px] border border-accent/30 bg-accent/5 px-3 py-2 text-[11px] leading-5 text-muted">
+            <div className="rounded-lg border border-accent/30 bg-accent/5 px-3 py-2 text-xs leading-5 text-muted">
               题目内容已更新（
               {!hashMatchesLatest ? "questionHash 不同" : ""}
               {!hashMatchesLatest && !rubricMatchesLatest ? "、" : ""}
@@ -1920,7 +1920,7 @@ export function ShenlunPracticeCard({
 
           <section
             data-shenlun-my-answer
-            className="rounded-[6px] border border-accent/30 bg-surface p-3"
+            className="rounded-lg border border-accent/30 bg-surface p-3"
           >
             <h3
               ref={myAnswerRef}
@@ -1932,7 +1932,7 @@ export function ShenlunPracticeCard({
             <p className="mt-2 max-h-80 overflow-y-auto whitespace-pre-wrap text-[13px] leading-6 text-ink">
               {latest.answerText}
             </p>
-            <p className="mt-1 text-[10px] tabular-nums text-subtle">
+            <p className="mt-1 text-2xs num text-subtle">
               最新一稿 · {latest.logicalCharacterCount} 字 ·{" "}
               {formatTutorialTime(latest.submittedAt)}
             </p>
@@ -1941,9 +1941,9 @@ export function ShenlunPracticeCard({
           {reviewProjection ? (
             <div
               data-shenlun-review-summary
-              className="flex flex-wrap items-center gap-x-3 gap-y-1 rounded-[6px] border border-line bg-surface-2 px-3 py-2 text-[11px] text-muted"
+              className="flex flex-wrap items-center gap-x-3 gap-y-1 rounded-lg border border-line bg-surface-2 px-3 py-2 text-xs text-muted"
             >
-              <span className="tabular-nums">
+              <span className="num">
                 本次改进{" "}
                 <span className="font-medium text-ink">
                   {reviewProjection.summary.covered}
@@ -1953,7 +1953,7 @@ export function ShenlunPracticeCard({
               <span aria-hidden className="text-subtle">
                 ·
               </span>
-              <span className="tabular-nums">
+              <span className="num">
                 仍有{" "}
                 <span
                   className={
@@ -1969,7 +1969,7 @@ export function ShenlunPracticeCard({
               <span aria-hidden className="text-subtle">
                 ·
               </span>
-              <span className="tabular-nums">
+              <span className="num">
                 已评 {reviewProjection.summary.reviewed}/
                 {reviewProjection.summary.total} 项
               </span>
@@ -1978,9 +1978,9 @@ export function ShenlunPracticeCard({
 
           <details
             data-shenlun-review-question
-            className="rounded-[6px] border border-line bg-surface-2 px-3 py-2"
+            className="rounded-lg border border-line bg-surface-2 px-3 py-2"
           >
-            <summary className="cursor-pointer select-none text-[11px] text-muted hover:text-ink">
+            <summary className="cursor-pointer select-none text-xs text-muted hover:text-ink">
               题目与材料（复盘对照）
             </summary>
             <div className="mt-3">
@@ -1995,11 +1995,11 @@ export function ShenlunPracticeCard({
 
           <section
             data-shenlun-references
-            className="rounded-[6px] border border-line bg-surface-2 p-3"
+            className="rounded-lg border border-line bg-surface-2 p-3"
           >
             <header className="flex flex-wrap items-baseline justify-between gap-2 border-b border-line pb-2">
               <h3 className="text-sm font-semibold text-ink">参考答案</h3>
-              <span className="text-[10px] text-muted">
+              <span className="text-2xs text-muted">
                 {block.references.length} 份 · {sourceLabel} · 非官方标准答案
               </span>
             </header>
@@ -2014,7 +2014,7 @@ export function ShenlunPracticeCard({
                     setCompareMode(false);
                     setActiveReferenceId(reference.referenceId);
                   }}
-                  className={`rounded-[4px] border px-2 py-1 text-[10px] ${
+                  className={`rounded-md border px-2 py-1 text-2xs ${
                     !compareMode && activeReferenceId === reference.referenceId
                       ? "border-accent/50 bg-accent/15 text-accent"
                       : "border-line bg-surface text-muted hover:text-ink"
@@ -2027,7 +2027,7 @@ export function ShenlunPracticeCard({
                 type="button"
                 aria-pressed={compareMode}
                 onClick={() => setCompareMode((current) => !current)}
-                className={`rounded-[4px] border px-2 py-1 text-[10px] ${
+                className={`rounded-md border px-2 py-1 text-2xs ${
                   compareMode
                     ? "border-accent/50 bg-accent/15 text-accent"
                     : "border-line bg-surface text-muted hover:text-ink"
@@ -2064,7 +2064,7 @@ export function ShenlunPracticeCard({
                   ))
               )}
             </div>
-            <p className="mt-2 border-t border-line pt-2 text-[10px] leading-4 text-subtle">
+            <p className="mt-2 border-t border-line pt-2 text-2xs leading-4 text-subtle">
               同源组内不构成独立机构共识；答案只称「参考答案」，不冒充官方答案。
             </p>
           </section>
@@ -2093,7 +2093,7 @@ export function ShenlunPracticeCard({
         </div>
       ) : null}
 
-      <details className="mt-3 border-t border-line pt-3 text-[11px] leading-5 text-subtle">
+      <details className="mt-3 border-t border-line pt-3 text-xs leading-5 text-subtle">
         <summary className="cursor-pointer select-none text-muted hover:text-ink">
           内容校验信息
         </summary>

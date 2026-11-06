@@ -644,7 +644,7 @@ export function ScratchPad({
       aria-label={open ? "手写草稿" : undefined}
     >
       {open ? (
-        <div className="mb-2 flex flex-wrap items-center justify-between gap-2 rounded-[6px] border border-line bg-surface-2 px-2 py-1">
+        <div className="mb-2 flex flex-wrap items-center justify-between gap-2 rounded-lg border border-line bg-surface-2 px-2 py-1">
           <div
             role="toolbar"
             aria-label="草稿工具"
@@ -722,7 +722,7 @@ export function ScratchPad({
           role="img"
           aria-label={label}
           className={cn(
-            "rounded-[6px] border border-line bg-surface-2 px-4 py-4 text-center text-2xl font-medium tabular-nums text-ink",
+            "rounded-lg border border-line bg-surface-2 px-4 py-4 text-center text-2xl font-medium num text-ink",
             open && "min-h-72 sm:min-h-80",
           )}
         >
@@ -734,7 +734,7 @@ export function ScratchPad({
             ref={surfaceRef}
             data-suansuan-scratch-surface="true"
             data-suansuan-scratch-tool={tool}
-            className="absolute inset-0 overflow-hidden rounded-[6px]"
+            className="absolute inset-0 overflow-hidden rounded-lg"
           >
             {ruledCount > 0 ? (
               <svg

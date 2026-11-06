@@ -1,0 +1,40 @@
+import type { ReactNode } from "react";
+import { cn } from "@/lib/cn";
+
+export function PageHeader({
+  eyebrow,
+  title,
+  description,
+  meta,
+  actions,
+  className,
+}: {
+  eyebrow?: ReactNode;
+  title: ReactNode;
+  description?: ReactNode;
+  meta?: ReactNode;
+  actions?: ReactNode;
+  className?: string;
+}) {
+  return (
+    <header className={cn("border-b border-line pb-6", className)}>
+      <div className="flex flex-wrap items-end justify-between gap-5">
+        <div className="min-w-0 max-w-[72ch]">
+          {eyebrow ? <p className="eyebrow">{eyebrow}</p> : null}
+          <h1 className="mt-2 font-display text-display text-ink">{title}</h1>
+          {description ? (
+            <p className="mt-2 text-sm leading-6 text-muted">{description}</p>
+          ) : null}
+          {meta ? (
+            <div className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-subtle">
+              {meta}
+            </div>
+          ) : null}
+        </div>
+        {actions ? (
+          <div className="flex flex-wrap items-center gap-2">{actions}</div>
+        ) : null}
+      </div>
+    </header>
+  );
+}

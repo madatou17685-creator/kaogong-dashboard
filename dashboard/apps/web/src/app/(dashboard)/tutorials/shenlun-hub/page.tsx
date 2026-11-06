@@ -25,7 +25,7 @@ export default async function ShenlunHubRoute() {
     <div className="space-y-4">
       <div
         data-shenlun-legacy-notice
-        className="rounded-card border border-accent/30 bg-accent/5 px-3 py-2 text-[11px] leading-5 text-muted"
+        className="rounded-card border border-accent/30 bg-accent/5 px-3 py-2 text-xs leading-5 text-muted"
       >
         申论已迁移到{" "}
         <Link href="/shenlun" className="text-accent underline decoration-line underline-offset-4">

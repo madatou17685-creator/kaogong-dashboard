@@ -13,8 +13,9 @@ import type {
   ShenlunEssayCrossExample,
   ShenlunEssayDrill,
 } from "@kg/tutorial/shenlun-essay-drills";
-import { KpiCard } from "@/components/kpi-card";
 import { Panel } from "@/components/panel";
+import { PageHeader } from "@/components/ui/page-header";
+import { Stat, StatRibbon } from "@/components/ui/stat";
 import { EssayDrillCard } from "@/components/shenlun/essay-drill-card";
 import { useShenlunBankProgress } from "@/components/shenlun/use-shenlun-bank-progress";
 import { useShenlunEssayOutline } from "@/components/shenlun/use-shenlun-essay-outline";
@@ -71,43 +72,39 @@ export function ShenlunEssayPage({
   );
 
   return (
-    <div data-shenlun-essay-page className="space-y-4">
-      <header className="space-y-2">
+    <div data-shenlun-essay-page className="space-y-6">
+      <div>
         <Link
           href="/shenlun"
           prefetch={false}
-          className="inline-flex items-center gap-1 text-[11px] text-muted hover:text-ink"
+          className="inline-flex items-center gap-1 text-2xs text-muted transition-colors hover:text-ink"
         >
           <ArrowRight className="size-3 rotate-180" aria-hidden />
           申论学习中心
         </Link>
-        <div>
-          <h1 className="text-xl font-semibold tracking-tight text-ink">
-            大作文专项
-          </h1>
-          <p className="mt-1 text-sm text-muted">
-            6 道江苏 A 真题 · 先用袁东方法列提纲，再进作答页写成文。
-          </p>
-          <p className="mt-1 text-[11px] text-subtle">
-            方法读 slm-11～15；提纲只存本机；不做 AI 评分、不预测分数。
-          </p>
-        </div>
-      </header>
+        <PageHeader
+          className="mt-3"
+          eyebrow="学习 / 申论 / 大作文"
+          title="大作文专项"
+          description="6 道江苏 A 真题 · 先用袁东方法列提纲，再进作答页写成文。"
+          meta="方法读 slm-11～15；提纲只存本机；不做 AI 评分、不预测分数。"
+        />
+      </div>
 
       <section className="rounded-card border border-line bg-surface p-4">
-        <div className="flex flex-wrap items-center gap-2 text-[11px]">
+        <div className="flex flex-wrap items-center gap-2 text-2xs">
           <span className="text-subtle">学习路径</span>
           <Link
             href="/shenlun/method/slm-11"
             prefetch={false}
-            className="rounded-[4px] border border-line px-2 py-1 text-muted hover:text-ink"
+            className="rounded-md border border-line px-2 py-1 text-muted hover:text-ink"
           >
             方法 11–15
           </Link>
           <span className="text-subtle" aria-hidden>
             →
           </span>
-          <span className="rounded-[4px] border border-accent/40 bg-accent/10 px-2 py-1 text-accent">
+          <span className="rounded-md border border-accent/40 bg-accent/10 px-2 py-1 text-accent">
             提纲 6 题
           </span>
           <span className="text-subtle" aria-hidden>
@@ -116,27 +113,27 @@ export function ShenlunEssayPage({
           <Link
             href="/shenlun/bank?type=%E7%BB%BC%E5%90%88%E5%86%99%E4%BD%9C"
             prefetch={false}
-            className="rounded-[4px] border border-line px-2 py-1 text-muted hover:text-ink"
+            className="rounded-md border border-line px-2 py-1 text-muted hover:text-ink"
           >
             成文 6 篇
           </Link>
           <span className="text-subtle" aria-hidden>
             →
           </span>
-          <span className="rounded-[4px] border border-line px-2 py-1 text-muted">
+          <span className="rounded-md border border-line px-2 py-1 text-muted">
             5 维自评
           </span>
           <Link
             href="/shenlun/template"
             prefetch={false}
-            className="rounded-[4px] border border-line px-2 py-1 text-muted hover:text-ink"
+            className="rounded-md border border-line px-2 py-1 text-muted hover:text-ink"
           >
             模板工坊
           </Link>
           <Link
             href="/shenlun/sentences"
             prefetch={false}
-            className="ml-auto inline-flex items-center gap-1 rounded-[4px] border border-accent/30 bg-accent/10 px-2 py-1 text-accent hover:bg-accent/15"
+            className="ml-auto inline-flex items-center gap-1 rounded-md border border-accent/30 bg-accent/10 px-2 py-1 text-accent hover:bg-accent/15"
           >
             <Search className="size-3" aria-hidden />
             句库
@@ -144,39 +141,42 @@ export function ShenlunEssayPage({
         </div>
       </section>
 
-      <div className="grid gap-3 sm:grid-cols-3">
+      <StatRibbon label="大作文专项指标" columns={3}>
         <div data-shenlun-essay-kpi="outline">
-          <KpiCard
-            title="提纲"
+          <Stat
+            className="h-full"
+            label="提纲"
             value={outlineStore.ready ? `${outlineFilled}` : "—"}
             unit="/ 6"
-            caption="本机：五个字段都填完才算已填；不代表正确"
+            note="本机：五个字段都填完才算已填；不代表正确"
           />
         </div>
         <div data-shenlun-essay-kpi="written">
-          <KpiCard
-            title="成文"
+          <Stat
+            className="h-full"
+            label="成文"
             value={progressReady ? `${written}` : "—"}
             unit="/ 6"
-            caption="题库 attempts > 0；与提纲分开计"
+            note="题库 attempts > 0；与提纲分开计"
           />
         </div>
         <div data-shenlun-essay-kpi="reviewed">
-          <KpiCard
-            title="复盘"
+          <Stat
+            className="h-full"
+            label="复盘"
             value={progressReady ? `${reviewed}` : "—"}
             unit="/ 6"
-            caption="5 个篇章维度全部评完才计入"
+            note="5 个篇章维度全部评完才计入"
           />
         </div>
-      </div>
+      </StatRibbon>
 
       <Panel
         title="6 道江苏 A 真题"
         description="先列提纲，再对照参考；参考提纲据题库袁东版范文提炼，非官方评分标准。"
         actions={
           lastUpdated ? (
-            <span className="text-[10px] tabular-nums text-subtle">
+            <span className="text-2xs num text-subtle">
               提纲最近更新{" "}
               {new Date(lastUpdated).toLocaleDateString("zh-CN")}
             </span>
@@ -207,7 +207,7 @@ export function ShenlunEssayPage({
         {outlineStore.storageError ? (
           <p
             role="alert"
-            className="mt-3 rounded-[4px] border border-negative/40 bg-negative/10 px-2 py-1.5 text-[11px] text-negative"
+            className="mt-3 rounded-md border border-negative/40 bg-negative/10 px-2 py-1.5 text-2xs text-negative"
           >
             {outlineStore.storageError}
           </p>
@@ -222,9 +222,9 @@ export function ShenlunEssayPage({
           {SELF_CHECKS.map((check, index) => (
             <li
               key={check}
-              className="flex gap-2 rounded-[4px] border border-line bg-surface-2/50 px-2.5 py-2 text-[12px] leading-5 text-muted"
+              className="flex gap-2 rounded-md border border-line bg-surface-2/50 px-2.5 py-2 text-xs leading-5 text-muted"
             >
-              <span className="tabular-nums text-accent">{index + 1}.</span>
+              <span className="num text-accent">{index + 1}.</span>
               {check}
             </li>
           ))}
@@ -240,15 +240,15 @@ export function ShenlunEssayPage({
             <details
               key={example.id}
               data-shenlun-essay-cross={example.id}
-              className="rounded-[6px] border border-line bg-surface-2/50 px-3 py-2"
+              className="rounded-lg border border-line bg-surface-2/50 px-3 py-2"
             >
-              <summary className="cursor-pointer select-none text-[12px] text-ink">
-                <span className="mr-2 rounded-[3px] border border-line px-1 py-0.5 text-[10px] text-subtle">
+              <summary className="cursor-pointer select-none text-xs text-ink">
+                <span className="mr-2 rounded-[3px] border border-line px-1 py-0.5 text-2xs text-subtle">
                   非江苏 A
                 </span>
                 {example.exam} · {example.themeType}
               </summary>
-              <div className="mt-2 space-y-2 text-[12px] leading-6 text-muted">
+              <div className="mt-2 space-y-2 text-xs leading-6 text-muted">
                 <p>
                   <span className="text-subtle">题干：</span>
                   {example.prompt}
@@ -264,21 +264,21 @@ export function ShenlunEssayPage({
                 <ol className="space-y-1">
                   {example.points.map((point, index) => (
                     <li key={point}>
-                      <span className="mr-1 tabular-nums text-subtle">
+                      <span className="mr-1 num text-subtle">
                         {index + 1}.
                       </span>
                       {point}
                     </li>
                   ))}
                 </ol>
-                <p className="text-[11px] text-subtle">{example.sourceNote}</p>
+                <p className="text-2xs text-subtle">{example.sourceNote}</p>
               </div>
             </details>
           ))}
         </div>
       </Panel>
 
-      <section className="rounded-card border border-line bg-surface p-4 text-[11px] leading-5 text-subtle">
+      <section className="rounded-card border border-line bg-surface p-4 text-2xs leading-5 text-subtle">
         <div className="flex flex-wrap items-center gap-2 text-muted">
           <BookOpen className="size-3.5" aria-hidden />
           <span>口径</span>

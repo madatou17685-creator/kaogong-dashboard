@@ -63,7 +63,7 @@ export function HubMethodGrid({
       return (
         <section className="rounded-card border border-line bg-surface p-5">
           <p className="text-sm font-semibold text-ink">方法论</p>
-          <p className="mt-1 text-[11px] text-subtle">正在读取本机方法进度…</p>
+          <p className="mt-1 text-2xs text-subtle">正在读取本机方法进度…</p>
         </section>
       );
     }
@@ -93,17 +93,17 @@ export function HubMethodGrid({
       >
         <div className="flex flex-wrap items-baseline justify-between gap-2 border-b border-line pb-3">
           <div>
-            <p className="text-[11px] tracking-wide text-accent">方法论</p>
+            <p className="text-2xs tracking-wide text-accent">方法论</p>
             <h2 className="mt-1 text-base font-semibold tracking-tight text-ink">
               {summary.chapters.length} 章 · {pageTotal} 节
             </h2>
           </div>
-          <span className="text-[11px] tabular-nums text-muted">
+          <span className="text-2xs num text-muted">
             阅读 {readDone}/{pageTotal}
           </span>
         </div>
 
-        <div className="mt-3 flex flex-wrap gap-x-3 gap-y-1 text-[12px] tabular-nums text-muted">
+        <div className="mt-3 flex flex-wrap gap-x-3 gap-y-1 text-xs num text-muted">
           <span data-method-axis-summary="read">
             阅读 {summary.read.done}/{summary.read.total}
           </span>
@@ -120,34 +120,34 @@ export function HubMethodGrid({
             <div
               key={chapter.title}
               data-hub-method-chapter
-              className="flex flex-wrap items-center gap-x-2 gap-y-1 rounded-[5px] border border-line bg-surface-2/50 px-2.5 py-1.5"
+              className="flex flex-wrap items-center gap-x-2 gap-y-1 rounded-md border border-line bg-surface-2/50 px-2.5 py-1.5"
             >
-              <span className="min-w-0 flex-1 break-words text-[13px] text-ink">
+              <span className="min-w-0 flex-1 break-words text-sm text-ink">
                 {chapter.title}
               </span>
-              <span className="text-[10px] tabular-nums text-muted">
+              <span className="text-2xs num text-muted">
                 已读 {chapter.readCount}/{chapter.total}
               </span>
               {chapter.selfTestCount > 0 ? (
-                <span className="rounded-[3px] border border-line px-1 py-0.5 text-[10px] text-subtle">
+                <span className="rounded-md border border-line px-1 py-0.5 text-2xs text-subtle">
                   自测 {chapter.selfTestCount}
                 </span>
               ) : null}
               {chapter.guidedAvailable > 0 ? (
                 <span
                   data-guided-summary="available"
-                  className="rounded-[3px] border border-accent/30 px-1 py-0.5 text-[10px] text-accent"
+                  className="rounded-md border border-accent/30 px-1 py-0.5 text-2xs text-accent"
                 >
                   可带做 {chapter.guidedAvailable}
                 </span>
               ) : null}
               {chapter.guidedCompleted > 0 ? (
-                <span className="rounded-[3px] border border-positive/30 bg-positive/10 px-1 py-0.5 text-[10px] text-positive">
+                <span className="rounded-md border border-positive/30 bg-positive/10 px-1 py-0.5 text-2xs text-positive">
                   带做✓ {chapter.guidedCompleted}
                 </span>
               ) : null}
               {chapter.guidedInProgress > 0 ? (
-                <span className="rounded-[3px] border border-accent/40 bg-accent/10 px-1 py-0.5 text-[10px] text-accent">
+                <span className="rounded-md border border-accent/40 bg-accent/10 px-1 py-0.5 text-2xs text-accent">
                   带做中 {chapter.guidedInProgress}
                 </span>
               ) : null}
@@ -155,7 +155,7 @@ export function HubMethodGrid({
           ))}
         </div>
 
-        <p className="mt-2 text-[10px] leading-5 text-subtle">
+        <p className="mt-2 text-2xs leading-5 text-subtle">
           <span data-guide-available={summary.guided.available}>
             {summary.guided.available} 节可带做
           </span>
@@ -168,7 +168,7 @@ export function HubMethodGrid({
             href={ctaHref}
             prefetch={false}
             data-hub-method-cta
-            className="inline-flex min-h-10 items-center gap-1 rounded-[6px] border border-accent/40 bg-accent/10 px-3 text-[12px] font-medium text-accent hover:bg-accent/15"
+            className="inline-flex min-h-10 items-center gap-1 rounded-lg border border-accent/40 bg-accent/10 px-3 text-xs font-medium text-accent hover:bg-accent/15"
           >
             {ctaLabel}
             <ArrowRight className="size-3" aria-hidden />
@@ -176,7 +176,7 @@ export function HubMethodGrid({
           <Link
             href={tutorial.basePath}
             prefetch={false}
-            className="text-[11px] text-muted underline decoration-line underline-offset-4 hover:text-ink"
+            className="text-2xs text-muted underline decoration-line underline-offset-4 hover:text-ink"
           >
             全部 {pageTotal} 节
           </Link>
@@ -208,12 +208,12 @@ export function HubMethodGrid({
     >
       <div className="flex flex-wrap items-baseline justify-between gap-2 border-b border-line pb-3">
         <div>
-          <p className="text-[11px] tracking-wide text-accent">方法论</p>
+          <p className="text-2xs tracking-wide text-accent">方法论</p>
           <h2 className="mt-1 text-base font-semibold tracking-tight text-ink">
             {pageTotal} 节 · 逐节阅读
           </h2>
         </div>
-        <span className="text-[11px] tabular-nums text-muted">
+        <span className="text-2xs num text-muted">
           已读 {readTotal}/{pageTotal}
         </span>
       </div>
@@ -225,7 +225,7 @@ export function HubMethodGrid({
               <h3 className="text-[14px] font-medium text-muted">
                 {section.title}
               </h3>
-              <span className="text-[11px] tabular-nums text-subtle">
+              <span className="text-2xs num text-subtle">
                 {section.readCount}/{section.pages.length}
               </span>
             </div>
@@ -235,24 +235,24 @@ export function HubMethodGrid({
                   <Link
                     href={`${tutorial.basePath}/${page.pageId}`}
                     prefetch={false}
-                    className="flex min-h-10 min-w-0 flex-wrap items-start gap-2 rounded-[5px] border border-line bg-surface-2 px-2 py-1.5 transition-colors hover:bg-surface"
+                    className="flex min-h-10 min-w-0 flex-wrap items-start gap-2 rounded-md border border-line bg-surface-2 px-2 py-1.5 transition-colors hover:bg-surface"
                   >
-                    <span className="mt-0.5 w-5 shrink-0 text-right text-[10px] tabular-nums text-subtle">
+                    <span className="mt-0.5 w-5 shrink-0 text-right text-2xs num text-subtle">
                       {String(page.pageNumber).padStart(2, "0")}
                     </span>
-                    <span className="min-w-0 flex-1 break-words text-[12px] leading-5 text-ink">
+                    <span className="min-w-0 flex-1 break-words text-xs leading-5 text-ink">
                       {page.title}
                     </span>
                     {(selfTestByPage.get(page.pageId) ?? 0) > 0 ? (
                       <span
                         data-method-selftest-badge={selfTestByPage.get(page.pageId)}
-                        className="mt-0.5 shrink-0 rounded-[3px] border border-line px-1 py-0.5 text-[10px] text-subtle"
+                        className="mt-0.5 shrink-0 rounded-md border border-line px-1 py-0.5 text-2xs text-subtle"
                       >
                         自测 {selfTestByPage.get(page.pageId)}
                       </span>
                     ) : null}
                     <span
-                      className={`mt-0.5 shrink-0 rounded-[3px] border px-1 py-0.5 text-[10px] ${
+                      className={`mt-0.5 shrink-0 rounded-md border px-1 py-0.5 text-2xs ${
                         page.read
                           ? "border-positive/30 bg-positive/10 text-positive"
                           : "border-line text-subtle"
@@ -263,7 +263,7 @@ export function HubMethodGrid({
                     {guidedByPageId?.[page.pageId] ? (
                       <span
                         data-guided-flag={guidedByPageId[page.pageId]}
-                        className={`mt-0.5 shrink-0 rounded-[3px] border px-1 py-0.5 text-[10px] ${
+                        className={`mt-0.5 shrink-0 rounded-md border px-1 py-0.5 text-2xs ${
                           guidedByPageId[page.pageId] === "completed"
                             ? "border-positive/30 bg-positive/10 text-positive"
                             : guidedByPageId[page.pageId] === "in-progress"
@@ -284,7 +284,7 @@ export function HubMethodGrid({
         ))}
       </div>
 
-      <p className="mt-3 border-t border-line pt-2 text-[10px] leading-5 text-subtle">
+      <p className="mt-3 border-t border-line pt-2 text-2xs leading-5 text-subtle">
         已读：阅读至页内约 85% 并短暂停留后记录；自测用于方法记忆；带做与独立实战分别记录。
       </p>
     </section>

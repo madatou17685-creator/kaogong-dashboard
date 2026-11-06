@@ -9,6 +9,8 @@ import type {
 } from "@kg/tutorial";
 import { Panel } from "@/components/panel";
 import { EmptyState } from "@/components/states";
+import { ButtonLink } from "@/components/ui/button";
+import { PageHeader } from "@/components/ui/page-header";
 import { HubErrorBook } from "@/components/shenlun-hub/hub-error-book";
 import { HubMethodGrid } from "@/components/shenlun-hub/hub-method-grid";
 import { HubPlanSummary } from "@/components/shenlun-hub/hub-plan-summary";
@@ -355,36 +357,39 @@ export function ShenlunHubPage({
   }, [manifest, stats]);
 
   const header = (
-    <header className="space-y-2">
-      <h1 className="text-xl font-semibold tracking-tight text-ink">申论</h1>
-      <p className="text-sm text-muted">
-        江苏 A 类真题题库 + 方法论 · 一站式作答（材料同屏、自动保存、逐点自评）。
-      </p>
-      {manifest ? (
-        <p className="text-[12px] text-muted">
-          <Link href="/shenlun/bank" prefetch={false} className="hover:text-ink">
-            题库 {manifest.counts.questions} 题
-          </Link>
-          {" · "}
-          <Link
-            href={method.basePath}
-            prefetch={false}
-            className="hover:text-ink"
-          >
-            方法 {methodTutorial?.totalPages ?? 17} 节
-          </Link>
-          {" · "}
-          <Link
-            href="/shenlun/papers"
-            prefetch={false}
-            className="hover:text-ink"
-          >
-            整卷 {manifest.papers.length} 年（{manifest.counts.completePapers} 套完整 +{" "}
-            {manifest.counts.partialPapers} 份部分卷）
-          </Link>
-        </p>
-      ) : null}
-    </header>
+    <PageHeader
+      eyebrow="学习 / 申论"
+      title="申论"
+      description="江苏 A 类真题题库 + 方法论 · 一站式作答（材料同屏、自动保存、逐点自评）。"
+      meta={
+        manifest ? (
+          <>
+            <Link
+              href="/shenlun/bank"
+              prefetch={false}
+              className="text-muted transition-colors hover:text-ink"
+            >
+              题库 {manifest.counts.questions} 题
+            </Link>
+            <Link
+              href={method.basePath}
+              prefetch={false}
+              className="text-muted transition-colors hover:text-ink"
+            >
+              方法 {methodTutorial?.totalPages ?? 17} 节
+            </Link>
+            <Link
+              href="/shenlun/papers"
+              prefetch={false}
+              className="text-muted transition-colors hover:text-ink"
+            >
+              整卷 {manifest.papers.length} 年（{manifest.counts.completePapers} 套完整 +{" "}
+              {manifest.counts.partialPapers} 份部分卷）
+            </Link>
+          </>
+        ) : null
+      }
+    />
   );
 
   if (manifest === null || stats === null) {
@@ -399,7 +404,7 @@ export function ShenlunHubPage({
                 {error ?? "题库未构建。"}
                 <br />
                 在 dashboard/ 下运行{" "}
-                <code className="rounded bg-surface-2 px-1 py-0.5 text-[12px] text-ink">
+                <code className="rounded bg-surface-2 px-1 py-0.5 text-xs text-ink">
                   {SHENLUN_BANK_BUILD_COMMAND}
                 </code>
                 ，然后刷新本页。
@@ -412,13 +417,13 @@ export function ShenlunHubPage({
   }
 
   return (
-    <div className="space-y-4">
+    <div className="space-y-6">
       {header}
 
       {!(sessionReady && targetReady) ? (
         <section
           data-shenlun-session-loading
-          className="rounded-card border border-line bg-surface px-4 py-3 text-[11px] text-subtle"
+          className="rounded-card border border-line bg-surface px-4 py-3 text-2xs text-subtle"
         >
           正在读取整卷会话与目标卷…
         </section>
@@ -428,45 +433,48 @@ export function ShenlunHubPage({
         <section
           data-shenlun-next
           data-shenlun-zero={isZero ? "true" : undefined}
-          className="rounded-card border border-accent/30 bg-accent/5 p-4"
+          className="rounded-card border border-accent/30 bg-accent/5 p-6"
         >
-          <div className="flex flex-wrap items-center justify-between gap-3">
+          <div className="flex flex-col gap-5 lg:flex-row lg:items-end lg:justify-between">
             <div className="min-w-0">
-              <p className="text-[11px] text-accent">
+              <p className="eyebrow text-accent">
                 {isZero ? "从这里开始" : "下一步"}
               </p>
-              <p className="mt-0.5 text-sm font-medium text-ink">
+              <h2 className="mt-2 font-display text-2xl tracking-tight text-ink">
                 {next.label}
-              </p>
-              <p className="mt-1 text-xs text-muted">{next.detail}</p>
+              </h2>
+              <p className="mt-2 text-sm leading-6 text-muted">{next.detail}</p>
             </div>
             {next.href ? (
-              <Link
+              <ButtonLink
                 href={next.href}
                 prefetch={false}
-                className="inline-flex min-h-10 items-center gap-1.5 rounded-[6px] bg-accent px-4 text-sm font-medium text-canvas hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+                variant="primary"
+                size="md"
               >
                 去下一步
                 <ArrowRight className="size-4" aria-hidden />
-              </Link>
+              </ButtonLink>
             ) : null}
           </div>
           {isZero ? (
-            <div className="mt-3 flex flex-wrap gap-2 border-t border-accent/20 pt-2">
-              <Link
+            <div className="mt-5 flex flex-wrap gap-2 border-t border-accent/20 pt-4">
+              <ButtonLink
                 href="/shenlun/q/jiangsu-a-2026/q1"
                 prefetch={false}
-                className="inline-flex min-h-8 items-center rounded-[4px] border border-line bg-surface px-2.5 text-[11px] text-muted hover:text-ink"
+                variant="secondary"
+                size="sm"
               >
                 想直接练：2026 江苏 A 第一题
-              </Link>
-              <Link
+              </ButtonLink>
+              <ButtonLink
                 href="/shenlun/papers/jiangsu-a-2026"
                 prefetch={false}
-                className="inline-flex min-h-8 items-center rounded-[4px] border border-line bg-surface px-2.5 text-[11px] text-muted hover:text-ink"
+                variant="secondary"
+                size="sm"
               >
                 已有目标卷：开始整卷
-              </Link>
+              </ButtonLink>
             </div>
           ) : null}
         </section>
@@ -475,40 +483,51 @@ export function ShenlunHubPage({
       {sessionReady && targetReady && !isZero ? (
         <section
           data-shenlun-compact-progress
-          className="flex flex-wrap items-center gap-x-4 gap-y-1 rounded-card border border-line bg-surface px-4 py-2.5 text-[12px] text-muted"
+          className="grid grid-cols-2 gap-px overflow-hidden rounded-card border border-line bg-line sm:grid-cols-4"
         >
-          <span data-shenlun-kpi="method" className="tabular-nums">
-            方法 {methodProgress?.read.done ?? method.readPages} /{" "}
-            {methodProgress?.read.total ?? method.totalPages} 节
-          </span>
-          <span data-shenlun-kpi="answered" className="tabular-nums">
-            题型覆盖 {stats.answered} / {stats.total} 题
-          </span>
-          <span
-            data-shenlun-kpi="papers"
-            className="tabular-nums"
-            title="整卷会话完成（5 套完整卷）"
-          >
-            整卷会话完成 {stats.paperSessions.completedCount} /{" "}
-            {completePapers.length} 套
-          </span>
-          <span data-shenlun-kpi="weak" className="tabular-nums">
-            待改进 {stats.pendingReviewPoints} 条
-          </span>
+          <div className="bg-surface px-4 py-3">
+            <p className="text-2xs text-subtle">方法阅读</p>
+            <p data-shenlun-kpi="method" className="mt-1 text-lg font-semibold num text-ink">
+              {methodProgress?.read.done ?? method.readPages} /{" "}
+              {methodProgress?.read.total ?? method.totalPages} 节
+            </p>
+          </div>
+          <div className="bg-surface px-4 py-3">
+            <p className="text-2xs text-subtle">题型覆盖</p>
+            <p data-shenlun-kpi="answered" className="mt-1 text-lg font-semibold num text-ink">
+              {stats.answered} / {stats.total} 题
+            </p>
+          </div>
+          <div className="bg-surface px-4 py-3">
+            <p className="text-2xs text-subtle">整卷会话完成</p>
+            <p
+              data-shenlun-kpi="papers"
+              className="mt-1 text-lg font-semibold num text-ink"
+              title="整卷会话完成（5 套完整卷）"
+            >
+              {stats.paperSessions.completedCount} / {completePapers.length} 套
+            </p>
+          </div>
+          <div className="bg-surface px-4 py-3">
+            <p className="text-2xs text-subtle">待改进</p>
+            <p data-shenlun-kpi="weak" className="mt-1 text-lg font-semibold num text-ink">
+              {stats.pendingReviewPoints} 条
+            </p>
+          </div>
         </section>
       ) : null}
 
       <section
         data-shenlun-path={phase}
-        className="rounded-card border border-line bg-surface px-4 py-2.5"
+        className="rounded-lg border border-line bg-surface px-4 py-3"
       >
         <div className="flex flex-wrap items-center gap-2">
-          <span className="mr-1 text-[11px] text-subtle">学习路径</span>
+          <span className="mr-1 text-2xs text-subtle">学习路径</span>
           {PATH_STEPS.map((step, index) => (
             <span key={step.key} className="inline-flex items-center gap-2">
               <span
                 className={cn(
-                  "rounded-[4px] border px-2 py-1 text-[11px]",
+                  "rounded-md border px-2 py-1 text-2xs",
                   step.key === phase
                     ? "border-accent/40 bg-accent/10 text-accent"
                     : "border-line text-muted",
@@ -523,13 +542,13 @@ export function ShenlunHubPage({
               ) : null}
             </span>
           ))}
-          <span className="ml-auto text-[10px] text-subtle">
+          <span className="ml-auto text-2xs text-subtle">
             专项 / 整卷是并行轨道；整卷按会话计
           </span>
         </div>
       </section>
 
-      <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
+      <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
         {TYPE_CARDS.map((type) => {
           const typeStats = stats.byType[type];
           const percent =
@@ -545,28 +564,28 @@ export function ShenlunHubPage({
               href={`/shenlun/bank?type=${encodeURIComponent(type)}`}
               prefetch={false}
               data-shenlun-type={type}
-              className="group rounded-card border border-line bg-surface p-3 transition-colors hover:border-accent/40"
+              className="group rounded-card border border-line bg-surface p-4 transition-colors hover:border-accent/40"
             >
               <div className="flex items-baseline justify-between gap-2">
                 <h2 className="text-sm font-semibold text-ink">{type}</h2>
-                <span className="tabular-nums text-[11px] text-muted">
+                <span className="num text-2xs text-muted">
                   {typeStats.total} 题
                 </span>
               </div>
               <div
                 aria-hidden
-                className="mt-2 h-1.5 overflow-hidden rounded-full bg-surface-2"
+                className="mt-3 h-1 overflow-hidden rounded-full bg-surface-3"
               >
                 <div
                   className="h-full rounded-full bg-accent"
                   style={{ width: `${percent}%` }}
                 />
               </div>
-              <p className="mt-1.5 text-[12px] tabular-nums text-muted">
+              <p className="mt-2 text-2xs num text-muted">
                 覆盖 {typeStats.answered}/{typeStats.total} · 待自评{" "}
                 {typeStats.pending} · 待改进 {typeStats.weak}
               </p>
-              <p className="mt-0.5 text-[11px] text-subtle">
+              <p className="mt-1 text-2xs text-subtle">
                 题型覆盖（整卷题也计入）
               </p>
             </Link>
@@ -576,39 +595,40 @@ export function ShenlunHubPage({
 
       <section
         data-shenlun-essay-entry
-        className="rounded-card border border-accent/25 bg-surface px-4 py-3"
+        className="flex flex-wrap items-center justify-between gap-4 border-l border-accent/40 pl-4"
       >
-        <div className="flex flex-wrap items-center justify-between gap-2">
-          <div className="min-w-0">
-            <p className="text-[11px] tracking-wide text-accent">大作文专项</p>
-            <p className="mt-1 text-[12px] leading-5 text-muted">
-              6 道江苏 A 真题 · 先列提纲，再对照袁东版范文；另附可搜索句库。
-            </p>
-          </div>
-          <div className="flex flex-wrap gap-2">
-            <Link
-              href="/shenlun/essay"
-              prefetch={false}
-              className="inline-flex min-h-9 items-center gap-1 rounded-[5px] border border-accent/40 bg-accent/10 px-3 text-[11px] font-medium text-accent hover:bg-accent/15"
-            >
-              练提纲
-              <ArrowRight className="size-3" aria-hidden />
-            </Link>
-            <Link
-              href="/shenlun/template"
-              prefetch={false}
-              className="inline-flex min-h-9 items-center rounded-[5px] border border-line px-3 text-[11px] text-muted hover:text-ink"
-            >
-              模板工坊
-            </Link>
-            <Link
-              href="/shenlun/sentences"
-              prefetch={false}
-              className="inline-flex min-h-9 items-center rounded-[5px] border border-line px-3 text-[11px] text-muted hover:text-ink"
-            >
-              查句库
-            </Link>
-          </div>
+        <div className="min-w-0">
+          <p className="eyebrow text-accent">大作文专项</p>
+          <p className="mt-1 text-xs leading-5 text-muted">
+            6 道江苏 A 真题 · 先列提纲，再对照袁东版范文；另附可搜索句库。
+          </p>
+        </div>
+        <div className="flex flex-wrap gap-2">
+          <ButtonLink
+            href="/shenlun/essay"
+            prefetch={false}
+            variant="secondary"
+            size="sm"
+          >
+            练提纲
+            <ArrowRight className="size-3" aria-hidden />
+          </ButtonLink>
+          <ButtonLink
+            href="/shenlun/template"
+            prefetch={false}
+            variant="ghost"
+            size="sm"
+          >
+            模板工坊
+          </ButtonLink>
+          <ButtonLink
+            href="/shenlun/sentences"
+            prefetch={false}
+            variant="ghost"
+            size="sm"
+          >
+            查句库
+          </ButtonLink>
         </div>
       </section>
 
@@ -616,17 +636,17 @@ export function ShenlunHubPage({
         <section
           data-shenlun-current-paper
           data-shenlun-paper-id={currentPaper.paperId}
-          className="rounded-card border border-line bg-surface p-4"
+          className="rounded-card border border-line bg-surface p-5"
         >
-          <div className="flex flex-wrap items-start justify-between gap-3 border-b border-line pb-2">
+          <div className="flex flex-wrap items-start justify-between gap-3 border-b border-line pb-4">
             <div className="min-w-0">
-              <p className="text-[11px] tracking-wide text-accent">当前整卷</p>
+              <p className="text-2xs tracking-wide text-accent">当前整卷</p>
               <h2 className="mt-0.5 text-sm font-semibold text-ink">
                 {currentPaper.title}
               </h2>
-              <p className="mt-0.5 text-[12px] text-muted">
+              <p className="mt-0.5 text-xs text-muted">
                 本卷题目覆盖{" "}
-                <span className="tabular-nums text-ink">
+                <span className="num text-ink">
                   {stats.byPaper[currentPaper.paperId]?.answered ?? 0}/
                   {currentQuestions.length}
                 </span>
@@ -644,7 +664,7 @@ export function ShenlunHubPage({
                   href={`/shenlun/papers/${currentPaper.paperId}`}
                   prefetch={false}
                   data-shenlun-paper-cta="continue"
-                  className="inline-flex min-h-9 items-center gap-1 rounded-[6px] border border-accent/40 bg-accent/10 px-3 text-[11px] font-medium text-accent hover:bg-accent/15"
+                  className="inline-flex min-h-9 items-center gap-1 rounded-lg border border-accent/40 bg-accent/10 px-3 text-2xs font-medium text-accent hover:bg-accent/15"
                 >
                   继续整卷
                   <ArrowRight className="size-3" aria-hidden />
@@ -654,7 +674,7 @@ export function ShenlunHubPage({
                   href={`/shenlun/papers/${currentPaper.paperId}#shenlun-paper-review`}
                   prefetch={false}
                   data-shenlun-paper-cta="review"
-                  className="inline-flex min-h-9 items-center gap-1 rounded-[6px] border border-accent/40 bg-accent/10 px-3 text-[11px] font-medium text-accent hover:bg-accent/15"
+                  className="inline-flex min-h-9 items-center gap-1 rounded-lg border border-accent/40 bg-accent/10 px-3 text-2xs font-medium text-accent hover:bg-accent/15"
                 >
                   看题目进度
                   <ArrowRight className="size-3" aria-hidden />
@@ -664,7 +684,7 @@ export function ShenlunHubPage({
                   href={`/shenlun/papers/${currentPaper.paperId}`}
                   prefetch={false}
                   data-shenlun-paper-cta="start"
-                  className="inline-flex min-h-9 items-center gap-1 rounded-[6px] border border-accent/40 bg-accent/10 px-3 text-[11px] font-medium text-accent hover:bg-accent/15"
+                  className="inline-flex min-h-9 items-center gap-1 rounded-lg border border-accent/40 bg-accent/10 px-3 text-2xs font-medium text-accent hover:bg-accent/15"
                 >
                   开始整卷
                   <ArrowRight className="size-3" aria-hidden />
@@ -673,13 +693,13 @@ export function ShenlunHubPage({
               <Link
                 href="/shenlun/papers"
                 prefetch={false}
-                className="text-[11px] text-muted underline decoration-line underline-offset-4 hover:text-ink"
+                className="text-2xs text-muted underline decoration-line underline-offset-4 hover:text-ink"
               >
                 全部整卷
               </Link>
             </div>
           </div>
-          <div className="mt-2 flex flex-wrap gap-2">
+          <div className="mt-4 flex flex-wrap gap-2">
             {currentQuestions.map((question) => {
               const questionId = question.questionKey.split("/")[1] ?? "";
               const state = stats.questionStates[question.questionKey];
@@ -690,7 +710,7 @@ export function ShenlunHubPage({
                     currentActiveSession ? "?from=paper" : ""
                   }`}
                   prefetch={false}
-                  className="inline-flex min-h-10 items-center gap-1.5 rounded-[4px] border border-line bg-surface-2 px-2 text-[12px] text-muted hover:text-ink"
+                  className="inline-flex min-h-11 items-center gap-1.5 rounded-md border border-line bg-surface-2 px-2.5 text-xs text-muted transition-colors hover:text-ink"
                 >
                   <span
                     aria-hidden
@@ -700,7 +720,7 @@ export function ShenlunHubPage({
                     )}
                   />
                   第{ordinalLabel(question.ordinal)}题
-                  <span className="text-[10px] text-subtle">
+                  <span className="text-2xs text-subtle">
                     {question.questionType}
                   </span>
                 </Link>
@@ -711,7 +731,7 @@ export function ShenlunHubPage({
       ) : !(sessionReady && targetReady) ? (
         <section
           data-shenlun-current-paper-loading
-          className="rounded-card border border-line bg-surface p-4 text-[11px] text-subtle"
+          className="rounded-card border border-line bg-surface p-4 text-2xs text-subtle"
         >
           正在读取当前整卷…
         </section>
@@ -725,14 +745,14 @@ export function ShenlunHubPage({
         summary={methodSummary}
       />
 
-      <div className="grid gap-4 lg:grid-cols-3">
+      <div className="grid items-start gap-6 lg:grid-cols-3">
         <section
           data-hub-weak-summary
-          className="rounded-card border border-line bg-surface p-4"
+          className="rounded-card border border-line bg-surface p-5"
         >
-          <div className="flex items-center justify-between border-b border-line pb-2">
+          <div className="flex items-center justify-between border-b border-line pb-3">
             <h2 className="text-sm font-semibold text-ink">待改进 Top 3</h2>
-            <span className="text-[11px] tabular-nums text-muted">
+            <span className="text-2xs num text-muted">
               {stats.pendingReviewPoints} 条
             </span>
           </div>
@@ -745,13 +765,13 @@ export function ShenlunHubPage({
                     <Link
                       href={`/shenlun/q/${question.paperId}/${questionId}`}
                       prefetch={false}
-                      className="flex min-h-10 items-center justify-between gap-2 rounded-[4px] border border-line bg-surface-2/50 px-2 py-1.5 text-[12px] text-muted hover:text-ink"
+                      className="flex min-h-10 items-center justify-between gap-2 rounded-md border border-line bg-surface-2/50 px-2 py-1.5 text-xs text-muted hover:text-ink"
                     >
                       <span className="min-w-0 truncate">
                         {question.year} · 第{ordinalLabel(question.ordinal)}题 ·{" "}
                         {question.questionType}
                       </span>
-                      <span className="shrink-0 tabular-nums text-negative">
+                      <span className="shrink-0 num text-negative">
                         {count} 条
                       </span>
                     </Link>
@@ -760,7 +780,7 @@ export function ShenlunHubPage({
               })}
             </ul>
           ) : (
-            <p className="mt-2 text-[11px] leading-5 text-subtle">
+            <p className="mt-2 text-2xs leading-5 text-subtle">
               暂无待改进。完成一次逐项自评后，这里只显示最新一稿的
               partial / missed。
             </p>
@@ -768,7 +788,7 @@ export function ShenlunHubPage({
           <Link
             href="/shenlun/bank"
             prefetch={false}
-            className="mt-2 inline-flex text-[10px] text-accent underline decoration-line underline-offset-4 hover:text-ink"
+            className="mt-2 inline-flex text-2xs text-accent underline decoration-line underline-offset-4 hover:text-ink"
           >
             去题库逐题复盘
           </Link>
@@ -776,7 +796,7 @@ export function ShenlunHubPage({
 
         <HubPlanSummary basePath={method.basePath} />
 
-        <div className="space-y-3">
+        <div className="space-y-4">
           {errors.storageError ? (
             <HubStorageError
               message={errors.storageError}
@@ -794,7 +814,7 @@ export function ShenlunHubPage({
         </div>
       </div>
 
-      <footer className="flex flex-wrap items-center gap-x-4 gap-y-2 rounded-card border border-line bg-surface px-4 py-2.5 text-[11px] text-subtle">
+      <footer className="flex flex-wrap items-center gap-x-4 gap-y-2 border-t border-line pt-4 text-2xs text-subtle">
         <ClipboardList className="size-3.5" aria-hidden />
         <Link href="/shenlun/bank" prefetch={false} className="hover:text-ink">
           题型题库 28 题

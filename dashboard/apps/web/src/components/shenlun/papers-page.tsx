@@ -4,6 +4,7 @@ import { useMemo } from "react";
 import type { ShenlunBankManifest } from "@kg/tutorial";
 import { Panel } from "@/components/panel";
 import { EmptyState } from "@/components/states";
+import { PageHeader } from "@/components/ui/page-header";
 import { ShenlunPaperList } from "@/components/shenlun/hub-paper-list";
 import { useShenlunBankProgress } from "@/components/shenlun/use-shenlun-bank-progress";
 import { useShenlunPaperSessions } from "@/components/shenlun/use-shenlun-paper-session";
@@ -27,7 +28,11 @@ export function ShenlunPapersPage({
   if (manifest === null || stats === null) {
     return (
       <div className="space-y-6">
-        <h1 className="text-xl font-semibold tracking-tight text-ink">整卷</h1>
+        <PageHeader
+          eyebrow="学习 / 申论 / 整卷"
+          title="整卷"
+          description="从新到旧；完整卷可开始整卷会话，部分卷按题练习。不补造缺题。"
+        />
         <Panel title="题库未就绪">
           <EmptyState
             title="还没有可练习的申论题"
@@ -36,7 +41,7 @@ export function ShenlunPapersPage({
                 {error ?? "题库未构建。"}
                 <br />
                 运行{" "}
-                <code className="rounded bg-surface-2 px-1 py-0.5 text-[12px] text-ink">
+                <code className="rounded bg-surface-2 px-1 py-0.5 text-xs text-ink">
                   {SHENLUN_BANK_BUILD_COMMAND}
                 </code>
                 ，然后刷新本页。
@@ -49,13 +54,12 @@ export function ShenlunPapersPage({
   }
 
   return (
-    <div className="space-y-5">
-      <header>
-        <h1 className="text-xl font-semibold tracking-tight text-ink">整卷</h1>
-        <p className="mt-1 text-sm text-muted">
-          从新到旧；完整卷可开始整卷会话，部分卷按题练习。不补造缺题。
-        </p>
-      </header>
+    <div className="space-y-6">
+      <PageHeader
+        eyebrow="学习 / 申论 / 整卷"
+        title="整卷"
+        description="从新到旧；完整卷可开始整卷会话，部分卷按题练习。不补造缺题。"
+      />
       <Panel
         title="年份"
         description={`${manifest.papers.length} 个年份 · 完整 ${manifest.counts.completePapers} 套 + 部分 ${manifest.counts.partialPapers} 份`}

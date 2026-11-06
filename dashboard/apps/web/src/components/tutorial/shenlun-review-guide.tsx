@@ -20,7 +20,7 @@ export function ShenlunReviewGuideBlock({
 
   return (
     <section className="rounded-[8px] border border-line bg-surface p-4">
-      <p className="text-[10px] tracking-wide text-subtle">复盘指引</p>
+      <p className="text-2xs tracking-wide text-subtle">复盘指引</p>
       <h2 className="mt-1 text-base font-semibold text-ink">{block.title}</h2>
       <p className="mt-2 text-[12px] leading-6 text-muted">
         本题：{block.questionTitle}。先回作答页完成逐点自评，再回方法页对照；
@@ -30,7 +30,7 @@ export function ShenlunReviewGuideBlock({
         <Link
           href={tutorialPageHref("shenlun", block.practicePageId)}
           prefetch={false}
-          className="inline-flex items-center gap-1 rounded-[6px] border border-accent/40 bg-surface px-2.5 py-1.5 text-[11px] font-medium text-accent hover:bg-accent/10"
+          className="inline-flex items-center gap-1 rounded-lg border border-accent/40 bg-surface px-2.5 py-1.5 text-xs font-medium text-accent hover:bg-accent/10"
         >
           <ArrowLeft className="size-3" aria-hidden />
           回本题自评
@@ -40,7 +40,7 @@ export function ShenlunReviewGuideBlock({
             key={pageId}
             href={tutorialPageHref("shenlun-fangfa", pageId)}
             prefetch={false}
-            className="inline-flex items-center gap-1 rounded-[6px] border border-line px-2.5 py-1.5 text-[11px] text-muted hover:bg-surface-2 hover:text-ink"
+            className="inline-flex items-center gap-1 rounded-lg border border-line px-2.5 py-1.5 text-xs text-muted hover:bg-surface-2 hover:text-ink"
           >
             回方法：{block.relatedMethodTitles[pageId] ?? pageId}
           </Link>
@@ -51,7 +51,7 @@ export function ShenlunReviewGuideBlock({
             block.errorNotebookPageId,
           )}
           prefetch={false}
-          className="inline-flex items-center gap-1 rounded-[6px] border border-line px-2.5 py-1.5 text-[11px] text-muted hover:bg-surface-2 hover:text-ink"
+          className="inline-flex items-center gap-1 rounded-lg border border-line px-2.5 py-1.5 text-xs text-muted hover:bg-surface-2 hover:text-ink"
         >
           <ClipboardList className="size-3" aria-hidden />
           {block.errorChecklistCta}

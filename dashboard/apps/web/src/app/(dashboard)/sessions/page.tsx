@@ -2,11 +2,15 @@ import type { Metadata } from "next";
 import { io } from "next/cache";
 import Link from "next/link";
 import { Suspense } from "react";
-import { AlertTriangle } from "lucide-react";
+import { AlertTriangle, Info } from "lucide-react";
 import { DataTable, type DataTableColumn } from "@/components/data-table";
 import { DbErrorState, SectionEmpty } from "@/components/db-states";
 import { Panel } from "@/components/panel";
 import { Skeleton } from "@/components/states";
+import { Badge } from "@/components/ui/badge";
+import { PageHeader } from "@/components/ui/page-header";
+import { Stat, StatRibbon } from "@/components/ui/stat";
+import { TabLink, Tabs } from "@/components/ui/tabs";
 import { cn } from "@/lib/cn";
 import {
   formatDateTime,
@@ -21,7 +25,7 @@ import type { SessionListRow, SessionListParams } from "@kg/db";
 import { loadSessions } from "@/lib/queries/sessions-loader";
 
 export const metadata: Metadata = {
-  title: "套卷 · 考公仪表盘",
+  title: "套卷",
 };
 
 const VIEW_OPTIONS: ReadonlyArray<{ value: SessionView; label: string }> = [
@@ -32,29 +36,17 @@ const VIEW_OPTIONS: ReadonlyArray<{ value: SessionView; label: string }> = [
 
 function ViewTabs({ active }: { active: SessionView }) {
   return (
-    <nav
-      className="inline-flex items-center gap-1 rounded-card border border-line bg-surface p-1"
-      aria-label="套卷视图"
-    >
-      {VIEW_OPTIONS.map((option) => {
-        const isActive = option.value === active;
-        return (
-          <Link
-            key={option.value}
-            href={`/sessions?view=${option.value}&sort=updated&dir=desc&page=1`}
-            aria-current={isActive ? "page" : undefined}
-            className={cn(
-              "rounded-[6px] px-3 py-1.5 text-xs transition-colors",
-              isActive
-                ? "bg-surface-2 text-ink"
-                : "text-muted hover:bg-surface-2 hover:text-ink",
-            )}
-          >
-            {option.label}
-          </Link>
-        );
-      })}
-    </nav>
+    <Tabs label="套卷视图">
+      {VIEW_OPTIONS.map((option) => (
+        <TabLink
+          key={option.value}
+          href={`/sessions?view=${option.value}&sort=updated&dir=desc&page=1`}
+          active={option.value === active}
+        >
+          {option.label}
+        </TabLink>
+      ))}
+    </Tabs>
   );
 }
 
@@ -72,23 +64,16 @@ function OverviewStrip({ overview }: { overview: SessionOverview }) {
   ];
 
   return (
-    <section
-      className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5"
-      aria-label="套卷统计"
-    >
+    <StatRibbon label="套卷统计" columns={5}>
       {items.map((item) => (
-        <div
+        <Stat
           key={item.label}
-          className="rounded-card border border-line bg-surface px-3 py-3"
-        >
-          <p className="text-[11px] text-subtle">{item.label}</p>
-          <p className="mt-1 text-2xl font-semibold tabular-nums text-ink">
-            {formatInt(item.value)}
-          </p>
-          <p className="mt-0.5 text-[10px] text-subtle">{item.note}</p>
-        </div>
+          label={item.label}
+          value={formatInt(item.value)}
+          note={item.note}
+        />
       ))}
-    </section>
+    </StatRibbon>
   );
 }
 
@@ -103,35 +88,6 @@ function scoreText(row: SessionListRow): string {
 function rankPercent(value: number | null): string {
   if (value === null || !Number.isFinite(value)) return "—";
   return `${Number(value.toFixed(1))}%`;
-}
-
-const BADGE_TONE = {
-  positive: "border-positive/30 bg-positive/10 text-positive",
-  warning: "border-warning/30 bg-warning/10 text-warning",
-  muted: "border-line bg-surface-2 text-muted",
-  subtle: "border-line bg-surface-2 text-subtle",
-} as const;
-
-function Badge({
-  tone,
-  title,
-  children,
-}: {
-  tone: keyof typeof BADGE_TONE;
-  title?: string;
-  children: string;
-}) {
-  return (
-    <span
-      title={title}
-      className={cn(
-        "inline-flex rounded-[4px] border px-1.5 py-0.5 text-[11px] leading-4",
-        BADGE_TONE[tone],
-      )}
-    >
-      {children}
-    </span>
-  );
 }
 
 function StatusBadge({ row }: { row: SessionListRow }) {
@@ -149,7 +105,7 @@ function StatusBadge({ row }: { row: SessionListRow }) {
         </Badge>
       );
     }
-    return <Badge tone="muted">完成</Badge>;
+    return <Badge tone="neutral">完成</Badge>;
   }
 
   return row.isAbandoned ? (
@@ -157,7 +113,7 @@ function StatusBadge({ row }: { row: SessionListRow }) {
       弃卷
     </Badge>
   ) : (
-    <Badge tone="subtle" title="status=0">
+    <Badge tone="neutral" title="status=0">
       未完成
     </Badge>
   );
@@ -202,7 +158,7 @@ function buildColumns(): DataTableColumn<SessionListRow>[] {
       cell: (row) => (
         <span
           className={cn(
-            "whitespace-nowrap tabular-nums",
+            "whitespace-nowrap num",
             row.status === 1 ? "text-ink" : "text-subtle",
           )}
           title={
@@ -224,7 +180,7 @@ function buildColumns(): DataTableColumn<SessionListRow>[] {
       hideBelow: "lg",
       cell: (row) => (
         <span
-          className="whitespace-nowrap tabular-nums text-muted"
+          className="whitespace-nowrap num text-muted"
           title="report paper_rank_pct（0–100）"
         >
           {rankPercent(row.paperRankPct)}
@@ -237,7 +193,7 @@ function buildColumns(): DataTableColumn<SessionListRow>[] {
       align: "right",
       sortable: true,
       cell: (row) => (
-        <span className="whitespace-nowrap tabular-nums text-ink">
+        <span className="whitespace-nowrap num text-ink">
           {formatPercent(row.completionRate, 1)}
         </span>
       ),
@@ -249,7 +205,7 @@ function buildColumns(): DataTableColumn<SessionListRow>[] {
       sortable: true,
       hideBelow: "md",
       cell: (row) => (
-        <span className="whitespace-nowrap tabular-nums text-muted">
+        <span className="whitespace-nowrap num text-muted">
           {formatDateTime(row.updatedTime)}
         </span>
       ),
@@ -286,16 +242,13 @@ async function SessionsContent({
 
   if (!result.ok) {
     return (
-      <div className="space-y-4">
-        <header className="flex flex-wrap items-start justify-between gap-3">
-          <div>
-            <h1 className="text-xl font-semibold tracking-tight">套卷</h1>
-            <p className="mt-1 text-sm text-muted">
-              练习、真题/模考的分数与完成度。
-            </p>
-          </div>
-          <ViewTabs active="all" />
-        </header>
+      <div className="space-y-6">
+        <PageHeader
+          eyebrow="数据 / 套卷"
+          title="套卷"
+          description="练习、真题/模考的分数与完成度。"
+          actions={<ViewTabs active="all" />}
+        />
         <DbErrorState detail={result.detail} />
       </div>
     );
@@ -315,29 +268,28 @@ async function SessionsContent({
       : "当前视图没有记录；切换到「全部」或先回填练习历史。";
 
   return (
-    <div className="space-y-4">
-      <header className="flex flex-wrap items-start justify-between gap-3">
-        <div>
-          <h1 className="text-xl font-semibold tracking-tight">套卷</h1>
-          <p className="mt-1 text-sm text-muted">
-            {formatInt(overview.total)} 场记录中的分数、全站百分位与完成度；
-            真题/模考单独成组。
-          </p>
-        </div>
-        <ViewTabs active={params.view} />
-      </header>
+    <div className="space-y-6">
+      <PageHeader
+        eyebrow="数据 / 套卷"
+        title="套卷"
+        description={`${formatInt(overview.total)} 场记录中的分数、全站百分位与完成度；真题/模考单独成组。`}
+        actions={<ViewTabs active={params.view} />}
+      />
 
-      <div className="rounded-card border border-line bg-surface-2 px-3 py-2 text-xs leading-5 text-muted">
-        <span className="font-medium text-ink">口径</span>
-        <span className="mx-2 text-subtle">|</span>
-        完成度 = 已答/卷面题；分数优先显示 score/full_mark，练习场没有满分时
-        显示正确/卷面；全站百分位取 report 的 paper_rank_pct。
+      <div className="flex items-start gap-2 border-l border-accent/40 pl-3 text-xs leading-5 text-muted">
+        <Info className="mt-0.5 size-3.5 shrink-0 text-accent" aria-hidden />
+        <p>
+          <span className="font-medium text-ink">口径</span>
+          <span className="mx-2 text-subtle">|</span>
+          完成度 = 已答/卷面题；分数优先显示 score/full_mark，练习场没有满分时
+          显示正确/卷面；全站百分位取 report 的 paper_rank_pct。
+        </p>
       </div>
 
       <OverviewStrip overview={overview} />
 
       {data.fallback ? (
-        <div className="flex items-start gap-2 rounded-card border border-warning/40 bg-warning/10 px-3 py-2 text-xs text-warning">
+        <div className="flex items-start gap-2 border-l border-warning/50 pl-3 text-xs leading-5 text-warning">
           <AlertTriangle className="mt-0.5 size-3.5 shrink-0" aria-hidden />
           <span>
             view / sort / dir / page 中有非法参数，已回退到合法默认值。
@@ -348,7 +300,7 @@ async function SessionsContent({
       <Panel
         title="场次列表"
         description={
-          <span className="tabular-nums">
+          <span className="num">
             {VIEW_LABEL[params.view]} {formatInt(data.total)} 场
             <span className="mx-1 text-subtle">·</span>
             第 {params.page}/{data.totalPages} 页 · 每页 {SESSION_PAGE_SIZE} 行
@@ -366,7 +318,7 @@ async function SessionsContent({
           pageSize={SESSION_PAGE_SIZE}
           total={data.total}
           hrefFor={(next) => hrefFor(params, next)}
-          rowClassName="hover:bg-surface-2/60"
+          rowClassName=""
           minWidthClass="min-w-[340px] sm:min-w-[560px]"
           caption="套卷列表：名称、类型、状态、分数、全站百分位、完成度与更新时间"
           empty={
@@ -379,7 +331,7 @@ async function SessionsContent({
         />
       </Panel>
 
-      <footer className="flex flex-wrap items-center justify-between gap-2 border-t border-line pt-3 text-xs text-subtle">
+      <footer className="flex flex-wrap items-center justify-between gap-2 border-t border-line pt-4 text-2xs text-subtle">
         <span>
           弃卷：status=0 且最后更新超过 7 天
           <span className="mx-1">·</span>
@@ -387,7 +339,7 @@ async function SessionsContent({
         </span>
         <Link
           href="/overview"
-          className="text-accent hover:underline"
+          className="text-accent transition-colors hover:text-accent-strong"
         >
           回到总览
         </Link>
@@ -398,12 +350,16 @@ async function SessionsContent({
 
 function SessionsSkeleton() {
   return (
-    <div className="space-y-4">
-      <Skeleton className="h-9" />
+    <div className="space-y-6">
+      <Skeleton className="h-12" />
       <Skeleton className="h-10" />
-      <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5">
+      <div className="grid gap-px overflow-hidden rounded-card border border-line bg-line sm:grid-cols-2 xl:grid-cols-5">
         {Array.from({ length: 5 }).map((_, index) => (
-          <Skeleton key={index} className="h-[86px]" />
+          <div key={index} className="bg-surface p-5">
+            <Skeleton lines={1} />
+            <Skeleton className="mt-3 h-8" />
+            <Skeleton lines={1} className="mt-2" />
+          </div>
         ))}
       </div>
       <Skeleton className="h-[520px]" />

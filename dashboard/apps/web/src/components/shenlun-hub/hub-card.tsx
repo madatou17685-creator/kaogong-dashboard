@@ -17,7 +17,7 @@ function SkeletonLine({ className = "" }: { className?: string }) {
   return (
     <span
       aria-hidden
-      className={`block animate-pulse rounded-[4px] bg-surface-2 ${className}`}
+      className={`block animate-pulse rounded-md bg-surface-2 ${className}`}
     />
   );
 }
@@ -28,7 +28,7 @@ function StatSkeleton() {
       {Array.from({ length: 4 }, (_, index) => (
         <div
           key={index}
-          className="rounded-[6px] border border-line bg-surface-2 px-3 py-2"
+          className="rounded-lg border border-line bg-surface-2 px-3 py-2"
         >
           <SkeletonLine className="h-2.5 w-14" />
           <SkeletonLine className="mt-2 h-4 w-20" />
@@ -98,7 +98,7 @@ export function ShenlunHubCard({
     <section className="rounded-card border border-line bg-surface p-5 lg:col-span-2">
       <div className="flex flex-wrap items-start justify-between gap-4">
         <div className="min-w-0">
-          <p className="text-[11px] tracking-wide text-accent">学习中心</p>
+          <p className="text-xs tracking-wide text-accent">学习中心</p>
           <h2 className="mt-1 text-lg font-semibold tracking-tight text-ink">
             申论 · 方法 + 真题
           </h2>
@@ -110,7 +110,7 @@ export function ShenlunHubCard({
         <Link
           href="/tutorials/shenlun-hub"
           prefetch={false}
-          className="inline-flex items-center gap-1 rounded-[6px] border border-accent/40 bg-surface px-2.5 py-1.5 text-[11px] font-medium text-accent hover:bg-accent/10"
+          className="inline-flex items-center gap-1 rounded-lg border border-accent/40 bg-surface px-2.5 py-1.5 text-xs font-medium text-accent hover:bg-accent/10"
         >
           进入申论学习中心
           <ChevronRight className="size-3" aria-hidden />
@@ -144,7 +144,7 @@ export function ShenlunHubCard({
           {snapshot.error ? (
             <p
               role="alert"
-              className="mt-4 rounded-[4px] border border-negative/40 bg-negative/10 px-2 py-2 text-[11px] leading-5 text-negative"
+              className="mt-4 rounded-md border border-negative/40 bg-negative/10 px-2 py-2 text-xs leading-5 text-negative"
             >
               {snapshot.error}
             </p>
@@ -156,7 +156,7 @@ export function ShenlunHubCard({
               <Link
                 href={lastShenlunPage.href}
                 prefetch={false}
-                className="inline-flex items-center gap-1 rounded-[6px] border border-accent/40 bg-surface px-2.5 py-1.5 text-[11px] font-medium text-accent hover:bg-accent/10"
+                className="inline-flex items-center gap-1 rounded-lg border border-accent/40 bg-surface px-2.5 py-1.5 text-xs font-medium text-accent hover:bg-accent/10"
               >
                 {lastShenlunPage.label}
                 <ChevronRight className="size-3" aria-hidden />
@@ -166,7 +166,7 @@ export function ShenlunHubCard({
               <Link
                 href={methodTutorial.basePath}
                 prefetch={false}
-                className="inline-flex items-center gap-1 rounded-[6px] border border-line px-2.5 py-1.5 text-[11px] text-muted hover:bg-surface-2 hover:text-ink"
+                className="inline-flex items-center gap-1 rounded-lg border border-line px-2.5 py-1.5 text-xs text-muted hover:bg-surface-2 hover:text-ink"
               >
                 打开方法论
               </Link>
@@ -175,12 +175,12 @@ export function ShenlunHubCard({
               <Link
                 href={shenlunTutorial.basePath}
                 prefetch={false}
-                className="inline-flex items-center gap-1 rounded-[6px] border border-line px-2.5 py-1.5 text-[11px] text-muted hover:bg-surface-2 hover:text-ink"
+                className="inline-flex items-center gap-1 rounded-lg border border-line px-2.5 py-1.5 text-xs text-muted hover:bg-surface-2 hover:text-ink"
               >
                 打开真题卷
               </Link>
             ) : null}
-            <span className="text-[10px] text-subtle">
+            <span className="text-2xs text-subtle">
               内容页已浏览 {contentPagesRead}/{contentPageCount}（材料 + 作答 +
               导览/复盘） · 材料 {counts?.materialCount ?? 0} · 题目{" "}
               {counts?.questionCount ?? 0} · 参考答案{" "}
@@ -191,7 +191,7 @@ export function ShenlunHubCard({
         </>
       )}
 
-      <details className="mt-4 border-t border-line pt-3 text-[11px] leading-5 text-subtle">
+      <details className="mt-4 border-t border-line pt-3 text-xs leading-5 text-subtle">
         <summary className="cursor-pointer select-none text-muted hover:text-ink">
           内容信息
         </summary>

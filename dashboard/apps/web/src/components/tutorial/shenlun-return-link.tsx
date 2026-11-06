@@ -14,7 +14,7 @@ export function ShenlunReturnLink() {
     <Link
       href={returnTo}
       prefetch={false}
-      className="inline-flex items-center gap-1 text-[11px] text-accent hover:underline"
+      className="inline-flex items-center gap-1 text-xs text-accent hover:underline"
     >
       <ArrowLeft className="size-3" aria-hidden />
       返回本题

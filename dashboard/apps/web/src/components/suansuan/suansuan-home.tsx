@@ -30,9 +30,10 @@ import {
   type SuansuanSession,
   type SuansuanType,
 } from "@kg/suansuan";
-import { KpiCard } from "@/components/kpi-card";
 import { Panel } from "@/components/panel";
 import { EmptyState, ErrorState, Skeleton } from "@/components/states";
+import { PageHeader } from "@/components/ui/page-header";
+import { Stat, StatRibbon } from "@/components/ui/stat";
 import { formatSuansuanDuration } from "@/components/suansuan/duration";
 import { MethodSheet } from "@/components/suansuan/method-sheet";
 import {
@@ -58,8 +59,8 @@ export interface SuansuanHomeProps {
 }
 
 const selectClass =
-  "min-h-11 w-full rounded-[6px] border border-line bg-surface px-2 text-sm text-ink focus-visible:border-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent disabled:opacity-60";
-const labelClass = "text-[11px] font-medium text-muted";
+  "min-h-11 w-full rounded-lg border border-line bg-surface px-3 text-sm text-ink focus-visible:border-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent disabled:opacity-60";
+const labelClass = "text-2xs font-medium text-muted";
 
 function createSeed(): string {
   return `s${Date.now().toString(36)}${Math.random().toString(36).slice(2, 8)}`;
@@ -86,14 +87,18 @@ function sessionModeLabel(session: SuansuanSession): string {
 
 function RubricTable() {
   return (
-    <div className="mt-3 overflow-x-auto">
-      <table className="w-full border-collapse text-xs">
-        <caption className="text-left text-[11px] leading-5 text-muted">
+    <details open className="mt-4 border-t border-line pt-4">
+      <summary className="cursor-pointer select-none text-xs text-muted transition-colors hover:text-ink">
+        查看评分标准（网页 vs 材料）
+      </summary>
+      <div className="mt-3 overflow-x-auto">
+        <table className="w-full border-collapse text-xs">
+        <caption className="text-left text-2xs leading-5 text-muted">
           网页作答 = 材料建议时间（作业 PDF 第 2 页）+ 每题输入补偿（基础/除法
           5s、比较 1s、假设分配 10s）；小字为材料原值与补偿。只有分节题量一致时汇总才评级。
         </caption>
         <thead>
-          <tr className="border-b border-line text-left text-[11px] text-muted">
+          <tr className="border-b border-line text-left text-2xs text-muted">
             <th scope="col" className="py-2 pr-2 font-medium">
               分节
             </th>
@@ -114,30 +119,31 @@ function RubricTable() {
               <th scope="row" className="py-2 pr-2 text-left font-normal text-ink">
                 {row.label}
               </th>
-              <td className="py-2 pr-2 text-right tabular-nums text-muted">
+              <td className="py-2 pr-2 text-right num text-muted">
                 {row.questionCount}
               </td>
-              <td className="py-2 pr-2 text-right tabular-nums text-muted">
+              <td className="py-2 pr-2 text-right num text-muted">
                 {formatSuansuanDuration(row.web.excellent.seconds * 1000)}
-                <span className="block text-[10px]">
+                <span className="block text-2xs">
                   材料 {formatSuansuanDuration(row.material.excellent.seconds * 1000)} +
                   {formatSuansuanDuration((row.web.excellent.seconds - row.material.excellent.seconds) * 1000)}
                 </span>
-                <span className="block text-[10px]">错≤{row.web.excellent.maxWrong}</span>
+                <span className="block text-2xs">错≤{row.web.excellent.maxWrong}</span>
               </td>
-              <td className="py-2 text-right tabular-nums text-muted">
+              <td className="py-2 text-right num text-muted">
                 {formatSuansuanDuration(row.web.pass.seconds * 1000)}
-                <span className="block text-[10px]">
+                <span className="block text-2xs">
                   材料 {formatSuansuanDuration(row.material.pass.seconds * 1000)} +
                   {formatSuansuanDuration((row.web.pass.seconds - row.material.pass.seconds) * 1000)}
                 </span>
-                <span className="block text-[10px]">错≤{row.web.pass.maxWrong}</span>
+                <span className="block text-2xs">错≤{row.web.pass.maxWrong}</span>
               </td>
             </tr>
           ))}
         </tbody>
-      </table>
-    </div>
+        </table>
+      </div>
+    </details>
   );
 }
 
@@ -177,7 +183,7 @@ export function SuansuanHome({
     return (
       <div className="space-y-5" data-suansuan-home data-suansuan-ready="false">
         <header className="space-y-2">
-          <p className="text-[11px] tracking-wide text-accent">速算练习</p>
+          <p className="text-2xs tracking-wide text-accent">速算练习</p>
           <h1 className="text-xl font-semibold tracking-tight">速算练习</h1>
           <p className="text-xs leading-5 text-muted">
             61/62期 · 本机记录 · 个人学习 · 非官方
@@ -193,8 +199,8 @@ export function SuansuanHome({
           detail={error ?? undefined}
           retry={
             <div className="space-y-2">
-              <p className="text-[11px] text-muted">构建命令</p>
-              <code className="block break-all rounded-[4px] bg-surface-2 px-2.5 py-2 font-mono text-[11px] leading-5 text-muted">
+              <p className="text-2xs text-muted">构建命令</p>
+              <code className="block break-all rounded-md bg-surface-2 px-2.5 py-2 font-mono text-2xs leading-5 text-muted">
                 npm run suansuan:build -- --source
                 {` "/Users/faust/Downloads/考公资料/速算练习"`}
               </code>
@@ -277,20 +283,18 @@ export function SuansuanHome({
         : "开始一组";
 
   return (
-    <div className="space-y-5" data-suansuan-home data-suansuan-ready="true">
-      <header className="flex flex-wrap items-start justify-between gap-3">
-        <div className="min-w-0 space-y-1">
-          <p className="text-[11px] tracking-wide text-accent">速算练习</p>
-          <h1 className="text-xl font-semibold tracking-tight">速算练习</h1>
-          <p className="text-xs leading-5 text-muted">
-            61/62期 · {formatInt(index.questionCount)} 题 · 本机记录
-            <span className="ml-1 text-subtle">个人学习 · 非官方</span>
-          </p>
-        </div>
-        <div className="flex items-center gap-2">
-          <SuansuanSaveBadge state={storage.saveState} savedAt={storage.savedAt} />
-        </div>
-      </header>
+    <div className="space-y-6" data-suansuan-home data-suansuan-ready="true">
+      <PageHeader
+        eyebrow="学习 / 速算练习"
+        title="速算练习"
+        description={`61/62期 · ${formatInt(index.questionCount)} 题 · 本机记录 · 个人学习 · 非官方`}
+        actions={
+          <SuansuanSaveBadge
+            state={storage.saveState}
+            savedAt={storage.savedAt}
+          />
+        }
+      />
 
       {storage.storageError !== null ? (
         <SuansuanStorageErrorBanner
@@ -301,18 +305,28 @@ export function SuansuanHome({
         />
       ) : null}
 
-      <Panel
-        title="题库口径"
-        description="来源固定为四海速算提升训练营 61/62 期；练习记录只保存在本机浏览器，不上传。"
+      <details
+        open
+        className="rounded-card border border-line bg-surface px-5 py-4"
       >
-        <dl className="grid gap-x-6 gap-y-2 text-xs sm:grid-cols-2">
+        <summary className="cursor-pointer select-none text-sm font-semibold text-ink">
+          题库口径
+          <span className="ml-2 text-2xs font-normal text-subtle">
+            来源与统计范围
+          </span>
+        </summary>
+        <div className="mt-4 border-t border-line pt-4">
+          <p className="text-xs leading-5 text-muted">
+            来源固定为四海速算提升训练营 61/62 期；练习记录只保存在本机浏览器，不上传。
+          </p>
+          <dl className="mt-3 grid gap-x-6 gap-y-2 text-xs sm:grid-cols-2">
           <div className="flex gap-2">
             <dt className="w-20 shrink-0 text-muted">题库来源</dt>
             <dd className="text-ink">{sourceLabel}</dd>
           </div>
           <div className="flex gap-2">
             <dt className="w-20 shrink-0 text-muted">构建时间</dt>
-            <dd className="tabular-nums text-ink">
+            <dd className="num text-ink">
               {generatedAt === null
                 ? EMPTY
                 : formatDateTime(Date.parse(generatedAt))}
@@ -320,7 +334,7 @@ export function SuansuanHome({
           </div>
           <div className="flex gap-2">
             <dt className="w-20 shrink-0 text-muted">题 / 作答</dt>
-            <dd className="tabular-nums text-ink">
+            <dd className="num text-ink">
               {formatInt(index.questionCount)} 题 /{" "}
               {formatInt(index.responseCount)} 作答
               <span className="ml-1 text-subtle">
@@ -330,7 +344,7 @@ export function SuansuanHome({
           </div>
           <div className="flex gap-2">
             <dt className="w-20 shrink-0 text-muted">答案对照</dt>
-            <dd className="tabular-nums text-ink">
+            <dd className="num text-ink">
               {formatInt(index.keyedCount)} 题有答案 PDF
               <span className="ml-1 text-subtle">
                 （matched {formatInt(matchedCount)} + excluded{" "}
@@ -340,7 +354,7 @@ export function SuansuanHome({
           </div>
           <div className="flex gap-2">
             <dt className="w-20 shrink-0 text-muted">公式计算</dt>
-            <dd className="tabular-nums text-ink">
+            <dd className="num text-ink">
               {formatInt(index.computedOnly.length)} 题
               <span className="ml-1 text-subtle">
                 （62期作业十三缺答案 PDF，改用公式值）
@@ -349,52 +363,48 @@ export function SuansuanHome({
           </div>
           <div className="flex gap-2">
             <dt className="w-20 shrink-0 text-muted">按期</dt>
-            <dd className="tabular-nums text-ink">
+            <dd className="num text-ink">
               61期 {formatInt(index.byCohort["61"].questions)} 题 /{" "}
               {formatInt(index.byCohort["61"].responses)} 作答 · 62期{" "}
               {formatInt(index.byCohort["62"].questions)} 题 /{" "}
               {formatInt(index.byCohort["62"].responses)} 作答
             </dd>
           </div>
-        </dl>
-        <p className="mt-3 text-[11px] leading-5 text-subtle">
-          数字来自 bank index；excluded {index.excluded.length} 条已改用公式值判分，
-          仍保留答案 PDF 页便于追溯。统计口径与粉笔错题不混算。
-        </p>
-      </Panel>
+          </dl>
+          <p className="mt-3 text-2xs leading-5 text-subtle">
+            数字来自 bank index；excluded {index.excluded.length} 条已改用公式值判分，
+            仍保留答案 PDF 页便于追溯。统计口径与粉笔错题不混算。
+          </p>
+        </div>
+      </details>
 
-      <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
+      <StatRibbon label="速算关键指标" columns={4}>
         <div data-suansuan-kpi="today">
-          <KpiCard
-            title="今日已练"
+          <Stat
+            label="今日已练"
             value={formatInt(stats.todayCount)}
             unit="次"
-            caption="按作答次数 · 本地日切"
+            note="按作答次数 · 本地日切"
           />
         </div>
         <div data-suansuan-kpi="accuracy">
-          <KpiCard
-            title="累计正确率"
+          <Stat
+            label="累计正确率"
             value={
               stats.accuracy === null
                 ? EMPTY
                 : (stats.accuracy * 100).toFixed(1)
             }
             unit={stats.accuracy === null ? undefined : "%"}
-            valueTitle={
-              stats.accuracy === null
-                ? "还没有作答记录"
-                : `${stats.correctCount} / ${stats.totalAttempts}`
-            }
-            caption={`全部已作答 · n=${formatInt(stats.totalAttempts)}`}
+            note={`全部已作答 · n=${formatInt(stats.totalAttempts)}`}
           />
         </div>
         <div data-suansuan-kpi="wrong">
-          <KpiCard
-            title="待重练"
+          <Stat
+            label="待重练"
             value={formatInt(stats.wrongCount)}
             unit="题"
-            caption={
+            note={
               stats.unknownWrongCount > 0
                 ? `按最近一次作答 · 另有 ${formatInt(stats.unknownWrongCount)} 题不在当前题库`
                 : "按最近一次作答 · 当前题库内"
@@ -402,18 +412,18 @@ export function SuansuanHome({
           />
         </div>
         <div data-suansuan-kpi="streak">
-          <KpiCard
-            title="连续天数"
+          <Stat
+            label="连续天数"
             value={formatInt(stats.streakDays)}
             unit="天"
-            caption="本机记录 · 从今天/昨天回溯"
+            note="本机记录 · 从今天/昨天回溯"
           />
         </div>
-      </div>
+      </StatRibbon>
 
       <p
         data-suansuan-grading-note="true"
-        className="text-[11px] leading-5 text-subtle"
+        className="text-2xs leading-5 text-subtle"
       >
         {SUANSUAN_GRADING_NOTE}
       </p>
@@ -425,7 +435,7 @@ export function SuansuanHome({
           <button
             type="button"
             onClick={startNextAction}
-            className="inline-flex min-h-11 items-center gap-1.5 rounded-card bg-accent px-3.5 text-sm font-semibold text-canvas hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+            className="inline-flex min-h-11 items-center gap-1.5 rounded-lg border border-accent bg-accent px-4 text-sm font-semibold text-accent-ink transition-colors hover:border-accent-strong hover:bg-accent-strong focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
           >
             {nextActionLabel}
             <ArrowRight className="size-4" aria-hidden />
@@ -439,7 +449,7 @@ export function SuansuanHome({
         >
           {stats.nextAction.reason}
         </p>
-        <p className="mt-1 text-[11px] leading-5 text-subtle">
+        <p className="mt-1 text-2xs leading-5 text-subtle">
           {stats.nextAction.kind === "review"
             ? "错题重练最多 50 题，最近错题优先；重练保持同一批题。"
             : stats.nextAction.kind === "continue"
@@ -461,7 +471,7 @@ export function SuansuanHome({
           title="整套计时"
           description="一整套 47 题 / 62 作答，按分节对照网页标准（材料 + 输入补偿）。"
           actions={
-            <span className="text-[11px] text-subtle">
+            <span className="text-2xs text-subtle">
               题量 {formatInt(selectedAssignment?.questions ?? 0)} · 作答{" "}
               {formatInt(selectedAssignment?.responses ?? 0)}
             </span>
@@ -543,7 +553,7 @@ export function SuansuanHome({
           </button>
           {selectedAssignment !== undefined &&
           selectedAssignment.computedOnly > 0 ? (
-            <p className="mt-2 rounded-[4px] border border-line bg-surface-2 px-2.5 py-2 text-[11px] leading-5 text-muted">
+            <p className="mt-2 rounded-md border border-line bg-surface-2 px-2.5 py-2 text-2xs leading-5 text-muted">
               该套答案 PDF 缺失，{selectedAssignment.computedOnly}{" "}
               题答案由公式计算；判分用公式精确值。
             </p>
@@ -555,7 +565,7 @@ export function SuansuanHome({
           title="单题型专项"
           description="只练一类题；题量不等于分节题量时，汇总不评级。"
           actions={
-            <span className="text-[11px] text-subtle">
+            <span className="text-2xs text-subtle">
               可选题量 {formatInt(typeAvailable)} 题
             </span>
           }
@@ -634,7 +644,7 @@ export function SuansuanHome({
                 )}
               </select>
               {typeCohort === "mixed" ? (
-                <p className="mt-1 text-[10px] leading-4 text-subtle">
+                <p className="mt-1 text-2xs leading-4 text-subtle">
                   混合期数时无法指定作业：同一作业号在 61/62 期是不同题目。
                 </p>
               ) : null}
@@ -703,7 +713,7 @@ export function SuansuanHome({
               </button>
             </div>
           </div>
-          <p className="mt-2 text-[11px] leading-5 text-subtle">
+          <p className="mt-2 text-2xs leading-5 text-subtle">
             可选题量 {formatInt(typeAvailable)} 题；本次最多取{" "}
             {formatInt(Math.min(typeCount, typeAvailable))} 题（「全部」映射
             count=50）。
@@ -715,7 +725,7 @@ export function SuansuanHome({
         title="错题重练"
         description="最近错题优先，最多 50 题；只含当前题库内的题。"
         actions={
-          <span className="text-[11px] text-subtle">
+          <span className="text-2xs text-subtle">
             可重练 {formatInt(reviewIds.length)} 题
           </span>
         }
@@ -739,7 +749,7 @@ export function SuansuanHome({
               />
             )}
             {stats.unknownWrongCount > 0 ? (
-              <p className="mt-1 text-[11px] leading-5 text-negative">
+              <p className="mt-1 text-2xs leading-5 text-negative">
                 题库已更新，{formatInt(stats.unknownWrongCount)} 题不可用。
               </p>
             ) : null}
@@ -774,11 +784,11 @@ export function SuansuanHome({
       >
         <div className="overflow-x-auto">
           <table className="w-full min-w-[560px] border-collapse text-xs">
-            <caption className="border-b border-line px-4 py-2 text-left text-[11px] leading-5 text-muted">
+            <caption className="border-b border-line px-4 py-2 text-left text-2xs leading-5 text-muted">
               整体 n={formatInt(stats.totalAttempts)}（全部已作答）；待重练按最近一次作答判定。
             </caption>
             <thead>
-              <tr className="border-b border-line text-left text-[11px] text-muted">
+              <tr className="border-b border-line text-left text-2xs text-muted">
                 <th scope="col" className="px-4 py-2 font-medium">
                   题型
                 </th>
@@ -807,23 +817,23 @@ export function SuansuanHome({
                     >
                       {SUANSUAN_TYPE_LABELS[item]}
                     </th>
-                    <td className="px-4 py-2 text-right tabular-nums text-muted">
+                    <td className="px-4 py-2 text-right num text-muted">
                       {formatInt(row.attempts)}
                     </td>
-                    <td className="px-4 py-2 text-right tabular-nums text-ink">
+                    <td className="px-4 py-2 text-right num text-ink">
                       {row.accuracy === null
                         ? EMPTY
                         : `${(row.accuracy * 100).toFixed(1)}%`}
-                      <span className="ml-1 text-[10px] text-subtle">
+                      <span className="ml-1 text-2xs text-subtle">
                         n={formatInt(row.attempts)}
                       </span>
                     </td>
-                    <td className="px-4 py-2 text-right tabular-nums text-muted">
+                    <td className="px-4 py-2 text-right num text-muted">
                       {row.medianElapsedMs === null
                         ? EMPTY
                         : formatSuansuanDuration(row.medianElapsedMs)}
                     </td>
-                    <td className="px-4 py-2 text-right tabular-nums text-muted">
+                    <td className="px-4 py-2 text-right num text-muted">
                       {formatInt(row.wrongCount)}
                     </td>
                   </tr>
@@ -849,7 +859,7 @@ export function SuansuanHome({
             <div
               role="group"
               aria-label={`近 14 天活跃：共 ${total14} 次作答，${activeDays} 天有练习`}
-              className="rounded-[6px] border border-line bg-surface-2 px-3 pb-2 pt-3"
+              className="rounded-lg border border-line bg-surface-2 px-3 pb-2 pt-3"
             >
               <ul className="flex h-20 items-end gap-1">
                 {days.map((day) => {
@@ -873,12 +883,12 @@ export function SuansuanHome({
                   );
                 })}
               </ul>
-              <div className="mt-1 flex justify-between text-[10px] tabular-nums text-subtle">
+              <div className="mt-1 flex justify-between text-2xs num text-subtle">
                 <span>{days[0]?.date ?? EMPTY}</span>
                 <span>{days[days.length - 1]?.date ?? EMPTY}</span>
               </div>
             </div>
-            <p className="mt-2 text-[11px] leading-5 text-subtle">
+            <p className="mt-2 text-2xs leading-5 text-subtle">
               今日 {formatInt(stats.todayCount)} 次；条高按 14 天内最大值归一。
             </p>
           </>
@@ -905,7 +915,7 @@ export function SuansuanHome({
                 最近 5 次整组练习：时间、模式、题量、正确数与有效用时
               </caption>
               <thead>
-                <tr className="border-b border-line text-left text-[11px] text-muted">
+                <tr className="border-b border-line text-left text-2xs text-muted">
                   <th scope="col" className="px-4 py-2 font-medium">
                     时间
                   </th>
@@ -926,23 +936,23 @@ export function SuansuanHome({
               <tbody>
                 {recentSessions.map((item) => (
                   <tr key={item.id} className="border-b border-line/60">
-                    <td className="px-4 py-2 tabular-nums text-muted">
+                    <td className="px-4 py-2 num text-muted">
                       {formatDateTime(item.at)}
                     </td>
                     <td className="px-4 py-2 text-ink">
                       {sessionModeLabel(item)}
                     </td>
-                    <td className="px-4 py-2 text-right tabular-nums text-muted">
+                    <td className="px-4 py-2 text-right num text-muted">
                       {formatInt(item.itemCount)}
                     </td>
-                    <td className="px-4 py-2 text-right tabular-nums text-ink">
+                    <td className="px-4 py-2 text-right num text-ink">
                       {formatInt(item.correctCount)}/
                       {formatInt(item.answeredCount)}
-                      <span className="ml-1 text-[10px] text-subtle">
+                      <span className="ml-1 text-2xs text-subtle">
                         n={formatInt(item.answeredCount)}
                       </span>
                     </td>
-                    <td className="px-4 py-2 text-right tabular-nums text-muted">
+                    <td className="px-4 py-2 text-right num text-muted">
                       {formatSuansuanDuration(item.activeMs)}
                     </td>
                   </tr>
@@ -959,18 +969,18 @@ export function SuansuanHome({
         bodyClassName="p-3"
       >
         <MethodSheet cards={SUANSUAN_METHOD_CARDS} />
-        <p className="mt-3 flex items-center gap-1.5 text-[11px] leading-5 text-subtle">
+        <p className="mt-3 flex items-center gap-1.5 text-2xs leading-5 text-subtle">
           <BookOpen className="size-3.5" aria-hidden />
           内容按讲义与笔记改写，未核实的规则不写具体步骤。
         </p>
       </Panel>
 
-      <p className="text-[11px] leading-5 text-subtle">
+      <p className="text-2xs leading-5 text-subtle">
         练习记录只在本机浏览器（kg:suansuan:v1）；建议单标签练习，避免多标签互相覆盖。
         本题库来自第三方训练营材料，仅作个人学习，不对外分发。
       </p>
 
-      <div className="flex flex-wrap items-center gap-3 text-[11px] text-subtle">
+      <div className="flex flex-wrap items-center gap-3 text-2xs text-subtle">
         <Link href="/tutorials/ziliaofenxi" className="hover:text-ink">
           资料分析教程
         </Link>

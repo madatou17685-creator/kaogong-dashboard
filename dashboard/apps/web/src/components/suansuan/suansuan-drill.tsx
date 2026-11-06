@@ -570,7 +570,7 @@ export function SuansuanDrill({
         </Link>
         <div className="flex flex-wrap items-start justify-between gap-2">
           <div className="min-w-0">
-            <p className="text-[11px] tracking-wide text-accent">速算练习</p>
+            <p className="text-xs tracking-wide text-accent">速算练习</p>
             <h1 className="mt-1 text-lg font-semibold tracking-tight text-ink">
               {suansuanConfigLabel(config)}
             </h1>
@@ -583,7 +583,7 @@ export function SuansuanDrill({
             <button
               type="button"
               onClick={onExit}
-              className="inline-flex min-h-11 items-center rounded-[6px] border border-line bg-surface px-3 text-xs text-muted hover:text-ink"
+              className="inline-flex min-h-11 items-center rounded-lg border border-line bg-surface px-3 text-xs text-muted hover:text-ink"
             >
               退出
             </button>
@@ -603,7 +603,7 @@ export function SuansuanDrill({
       {droppedUnknown > 0 ? (
         <p
           role="status"
-          className="rounded-[4px] border border-line bg-surface-2 px-3 py-2 text-[11px] text-muted"
+          className="rounded-md border border-line bg-surface-2 px-3 py-2 text-xs text-muted"
         >
           题库已更新：{droppedUnknown} 道题不在当前题库，已从本组跳过。
         </p>
@@ -622,7 +622,7 @@ export function SuansuanDrill({
             </div>
             <div className="flex gap-2">
               <dt className="w-16 shrink-0 text-muted">题量</dt>
-              <dd className="tabular-nums text-ink">{total} 题</dd>
+              <dd className="num text-ink">{total} 题</dd>
             </div>
             <div className="flex gap-2">
               <dt className="w-16 shrink-0 text-muted">来源</dt>
@@ -648,12 +648,12 @@ export function SuansuanDrill({
 
           <div className="mt-4 overflow-x-auto">
             <table className="w-full border-collapse text-xs">
-              <caption className="text-left text-[11px] leading-5 text-muted">
+              <caption className="text-left text-xs leading-5 text-muted">
                 网页作答 = 材料建议时间（作业 PDF 第 2 页）+ 每题输入补偿（基础/除法
                 5s、比较 1s、假设分配 10s）；小字为材料原值与补偿。只有题量与分节一致时才评级。
               </caption>
               <thead>
-                <tr className="border-b border-line text-left text-[11px] text-muted">
+                <tr className="border-b border-line text-left text-xs text-muted">
                   <th scope="col" className="py-2 pr-2 font-medium">
                     分节
                   </th>
@@ -685,31 +685,31 @@ export function SuansuanDrill({
                       >
                         {SUANSUAN_SECTION_LABELS[row.section]}
                         {highlighted ? (
-                          <span className="ml-1 text-[10px] text-accent">
+                          <span className="ml-1 text-2xs text-accent">
                             本组
                           </span>
                         ) : null}
                       </th>
-                      <td className="py-2 pr-2 text-right tabular-nums">
+                      <td className="py-2 pr-2 text-right num">
                         {row.questionCount}
                       </td>
-                      <td className="py-2 pr-2 text-right tabular-nums">
+                      <td className="py-2 pr-2 text-right num">
                         {formatSuansuanDuration(row.web.excellent.seconds * 1000)}
-                        <span className="block text-[10px] text-subtle">
+                        <span className="block text-2xs text-subtle">
                           材料 {formatSuansuanDuration(row.material.excellent.seconds * 1000)} +
                           {formatSuansuanDuration((row.web.excellent.seconds - row.material.excellent.seconds) * 1000)}
                         </span>
-                        <span className="block text-[10px] text-subtle">
+                        <span className="block text-2xs text-subtle">
                           错≤{row.web.excellent.maxWrong}
                         </span>
                       </td>
-                      <td className="py-2 text-right tabular-nums">
+                      <td className="py-2 text-right num">
                         {formatSuansuanDuration(row.web.pass.seconds * 1000)}
-                        <span className="block text-[10px] text-subtle">
+                        <span className="block text-2xs text-subtle">
                           材料 {formatSuansuanDuration(row.material.pass.seconds * 1000)} +
                           {formatSuansuanDuration((row.web.pass.seconds - row.material.pass.seconds) * 1000)}
                         </span>
-                        <span className="block text-[10px] text-subtle">
+                        <span className="block text-2xs text-subtle">
                           错≤{row.web.pass.maxWrong}
                         </span>
                       </td>
@@ -721,29 +721,29 @@ export function SuansuanDrill({
           </div>
 
           {config.mode === "type" && rubricSection !== null ? (
-            <p className="mt-2 text-[11px] leading-5 text-subtle">
+            <p className="mt-2 text-xs leading-5 text-subtle">
               {suansuanRubricFor(rubricSection, total) === null
                 ? `本组题量（${total}）与材料分节题量不一致：汇总只显示用时与正确率，不评级。`
                 : "本组题量与材料分节一致：汇总会给出分节评级。"}
             </p>
           ) : null}
           {config.mode === "assignment" ? (
-            <p className="mt-2 text-[11px] leading-5 text-subtle">
+            <p className="mt-2 text-xs leading-5 text-subtle">
               整套练习按分节对照网页标准（材料 + 输入补偿）；材料未给「合计」标准，因此不算总评级。
             </p>
           ) : null}
           {config.mode === "review" ? (
-            <p className="mt-2 text-[11px] leading-5 text-subtle">
+            <p className="mt-2 text-xs leading-5 text-subtle">
               错题重练按题型统计；只有题量恰好等于某个分节时才对该分节评级。
             </p>
           ) : null}
           {computedOnlyCount > 0 ? (
-            <p className="mt-2 rounded-[4px] border border-line bg-surface-2 px-2.5 py-2 text-[11px] leading-5 text-muted">
+            <p className="mt-2 rounded-md border border-line bg-surface-2 px-2.5 py-2 text-xs leading-5 text-muted">
               该套答案 PDF 缺失，{computedOnlyCount} 题答案由公式计算；判分用公式精确值。
             </p>
           ) : null}
 
-          <p className="mt-2 text-[11px] leading-5 text-subtle">
+          <p className="mt-2 text-xs leading-5 text-subtle">
             答题时可在题目卡片上手写演算；换题自动清空，仅本机内存。
           </p>
 
@@ -775,7 +775,7 @@ export function SuansuanDrill({
         >
           <div className="flex flex-wrap items-center justify-between gap-2">
             <div className="min-w-0">
-              <p className="text-[11px] text-muted">
+              <p className="text-xs text-muted">
                 {question === undefined
                   ? "—"
                   : SUANSUAN_TYPE_LABELS[question.type]}
@@ -785,14 +785,14 @@ export function SuansuanDrill({
                   </span>
                 )}
               </p>
-              <p className="mt-0.5 text-sm font-medium tabular-nums text-ink">
+              <p className="mt-0.5 text-sm font-medium num text-ink">
                 第 {index + 1} 题，共 {total} 题
               </p>
             </div>
             <div className="flex items-center gap-2">
               <span
                 aria-live="off"
-                className="inline-flex min-w-16 justify-end rounded-[4px] border border-line bg-surface-2 px-2 py-1 text-sm tabular-nums text-ink"
+                className="inline-flex min-w-16 justify-end rounded-md border border-line bg-surface-2 px-2 py-1 text-sm num text-ink"
                 title="有效用时：暂停与切后台不计"
               >
                 {formatSuansuanDuration(elapsedDisplay)}
@@ -801,7 +801,7 @@ export function SuansuanDrill({
                 type="button"
                 onClick={() => pause("manual")}
                 disabled={phase !== "answering"}
-                className="inline-flex min-h-11 items-center gap-1 rounded-[6px] border border-line bg-surface px-3 text-xs text-muted hover:text-ink disabled:opacity-50"
+                className="inline-flex min-h-11 items-center gap-1 rounded-lg border border-line bg-surface px-3 text-xs text-muted hover:text-ink disabled:opacity-50"
               >
                 <Pause className="size-3.5" aria-hidden />
                 暂停
@@ -813,7 +813,7 @@ export function SuansuanDrill({
                   skip();
                 }}
                 disabled={phase !== "answering"}
-                className="inline-flex min-h-11 items-center gap-1 rounded-[6px] border border-line bg-surface px-3 text-xs text-muted hover:text-ink disabled:opacity-50"
+                className="inline-flex min-h-11 items-center gap-1 rounded-lg border border-line bg-surface px-3 text-xs text-muted hover:text-ink disabled:opacity-50"
               >
                 <SkipForward className="size-3.5" aria-hidden />
                 跳过
@@ -864,7 +864,7 @@ export function SuansuanDrill({
           {inputError !== null && phase === "answering" ? (
             <p
               role="alert"
-              className="mt-2 rounded-[4px] border border-negative/40 bg-negative/10 px-2.5 py-2 text-[11px] text-negative"
+              className="mt-2 rounded-md border border-negative/40 bg-negative/10 px-2.5 py-2 text-xs text-negative"
             >
               {inputError}
             </p>
@@ -884,7 +884,7 @@ export function SuansuanDrill({
                 open={scratchOpen}
                 onToggle={() => setScratchOpen((value) => !value)}
               />
-              <p className="text-[11px] text-subtle">
+              <p className="text-xs text-subtle">
                 Enter 提交
                 {question?.type === "assume" ? "；A 输入后 Enter 跳到 X" : ""}
                 {question?.type === "compare" ? "；也可直接按 &lt; / &gt;" : ""}
@@ -903,7 +903,7 @@ export function SuansuanDrill({
                     ? "correct"
                     : "wrong"
               }
-              className={`mt-4 rounded-[6px] border px-3 py-3 ${
+              className={`mt-4 rounded-lg border px-3 py-3 ${
                 feedback.skipped
                   ? "border-line bg-surface-2"
                   : feedback.grade.correct
@@ -936,7 +936,7 @@ export function SuansuanDrill({
               <dl className="mt-2 space-y-1 text-xs leading-5">
                 <div className="flex gap-2">
                   <dt className="shrink-0 text-muted">参考答案</dt>
-                  <dd className="font-mono tabular-nums text-ink">
+                  <dd className="font-mono num text-ink">
                     {feedback.grade.expectedText}
                   </dd>
                 </div>
@@ -964,7 +964,7 @@ export function SuansuanDrill({
                   onToggle={() => setScratchOpen((value) => !value)}
                 />
               </div>
-              <p className="mt-1 text-[11px] text-subtle">Enter 继续</p>
+              <p className="mt-1 text-xs text-subtle">Enter 继续</p>
             </div>
           ) : null}
         </section>
@@ -1037,7 +1037,7 @@ export function SuansuanDrill({
                 </>
               )}
             </div>
-            <p className="mt-3 text-[11px] leading-5 text-subtle">
+            <p className="mt-3 text-xs leading-5 text-subtle">
               已作答记录已立即保存；退出不会写入整组记录。
             </p>
           </div>

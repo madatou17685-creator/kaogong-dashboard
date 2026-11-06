@@ -7,6 +7,7 @@ import {
 } from "@kg/tutorial/shenlun-essay-drills";
 import { ShenlunEssayPage } from "@/components/shenlun/essay-page";
 import { EmptyState } from "@/components/states";
+import { PageHeader } from "@/components/ui/page-header";
 import {
   getShenlunBankManifest,
   getShenlunBankQuestion,
@@ -27,16 +28,13 @@ export default async function ShenlunEssayRoute() {
   const manifest = await getShenlunBankManifest();
   if (manifest.data === null) {
     return (
-      <div className="space-y-4">
-        <header className="space-y-1">
-          <h1 className="text-xl font-semibold tracking-tight text-ink">
-            大作文专项
-          </h1>
-          <p className="text-sm text-muted">
-            6 道江苏 A 大作文真题：先列提纲，再对照袁东版范文。
-          </p>
-        </header>
-        <section className="rounded-card border border-line bg-surface p-5">
+      <div className="space-y-6">
+        <PageHeader
+          eyebrow="学习 / 申论 / 大作文"
+          title="大作文专项"
+          description="6 道江苏 A 大作文真题：先列提纲，再对照袁东版范文。"
+        />
+        <section className="rounded-card border border-line bg-surface px-5 py-10">
           <EmptyState
             icon={<BookOpen className="size-5" aria-hidden />}
             title="题库还没有构建"

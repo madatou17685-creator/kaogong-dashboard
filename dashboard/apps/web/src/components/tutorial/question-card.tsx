@@ -235,7 +235,7 @@ export function QuestionCard({
       >
         <header className="relative z-20 flex flex-wrap items-start justify-between gap-2">
           <div className="min-w-0">
-            <p className="text-[11px] text-subtle">
+            <p className="text-xs text-subtle">
               {block.source ?? "例题"}
               {block.isRealQuestion ? " · 真题" : ""}
             </p>
@@ -250,7 +250,7 @@ export function QuestionCard({
               onClick={() => toggleFavorite(block.id)}
               aria-pressed={favorite}
               aria-label={favorite ? "取消收藏" : "收藏本题"}
-              className="inline-flex size-7 items-center justify-center rounded-[6px] text-subtle hover:bg-surface-2 hover:text-ink"
+              className="inline-flex size-7 items-center justify-center rounded-lg text-subtle hover:bg-surface-2 hover:text-ink"
             >
               <Star
                 className={cn("size-4", favorite ? "fill-warning text-warning" : "")}
@@ -262,7 +262,7 @@ export function QuestionCard({
               type="button"
               onClick={openNote}
               aria-label="本题笔记"
-              className="relative inline-flex size-7 items-center justify-center rounded-[6px] text-subtle hover:bg-surface-2 hover:text-ink"
+              className="relative inline-flex size-7 items-center justify-center rounded-lg text-subtle hover:bg-surface-2 hover:text-ink"
             >
               <NotebookPen className="size-4" aria-hidden />
               {hasNote ? (
@@ -280,7 +280,7 @@ export function QuestionCard({
                 aria-pressed={annotating}
                 aria-label={annotating ? "退出批注" : "批注本题"}
                 className={cn(
-                  "inline-flex size-7 items-center justify-center rounded-[6px]",
+                  "inline-flex size-7 items-center justify-center rounded-lg",
                   annotating
                     ? "bg-accent/15 text-accent"
                     : "text-subtle hover:bg-surface-2 hover:text-ink",
@@ -294,7 +294,7 @@ export function QuestionCard({
               <button
                 type="button"
                 onClick={redo}
-                className="inline-flex items-center gap-1 rounded-[6px] border border-line px-2 py-1 text-[11px] text-muted hover:bg-surface-2 hover:text-ink"
+                className="inline-flex items-center gap-1 rounded-lg border border-line px-2 py-1 text-xs text-muted hover:bg-surface-2 hover:text-ink"
               >
                 <RotateCcw className="size-3" aria-hidden />
                 重做
@@ -304,20 +304,20 @@ export function QuestionCard({
         </header>
 
         {noteOpen ? (
-          <div className="mt-2 rounded-[6px] border border-line bg-surface-2 p-2">
+          <div className="mt-2 rounded-lg border border-line bg-surface-2 p-2">
             <textarea
               value={noteDraft}
               onChange={(event) => setNoteDraft(event.target.value)}
               rows={4}
               aria-label="本题笔记"
               placeholder="写下这道题的思路、易错点…"
-              className="w-full resize-y rounded-[4px] border border-line bg-canvas px-2 py-1.5 text-[13px] leading-6 text-ink placeholder:text-subtle"
+              className="w-full resize-y rounded-md border border-line bg-canvas px-2 py-1.5 text-[13px] leading-6 text-ink placeholder:text-subtle"
             />
             <div className="mt-1.5 flex justify-end gap-2">
               <button
                 type="button"
                 onClick={() => setNoteOpen(false)}
-                className="rounded-[4px] px-2 py-1 text-[11px] text-muted hover:text-ink"
+                className="rounded-md px-2 py-1 text-xs text-muted hover:text-ink"
               >
                 取消
               </button>
@@ -327,7 +327,7 @@ export function QuestionCard({
                   setNote(block.id, noteDraft);
                   setNoteOpen(false);
                 }}
-                className="rounded-[4px] border border-accent/30 bg-accent/10 px-2 py-1 text-[11px] text-accent"
+                className="rounded-md border border-accent/30 bg-accent/10 px-2 py-1 text-xs text-accent"
               >
                 保存笔记
               </button>
@@ -383,7 +383,7 @@ export function QuestionCard({
                 >
                   <span
                     className={cn(
-                      "absolute left-2 top-1 inline-flex size-5 items-center justify-center rounded-[4px] border border-line bg-surface-2 text-[11px] font-medium tabular-nums",
+                      "absolute left-2 top-1 inline-flex size-5 items-center justify-center rounded-md border border-line bg-surface-2 text-xs font-medium num",
                       chosen === option.key ? "text-accent" : "text-muted",
                     )}
                   >
@@ -400,7 +400,7 @@ export function QuestionCard({
                         }}
                         aria-label={`放大选项 ${option.key}`}
                         title={`放大选项 ${option.key}`}
-                        className="inline-flex size-7 items-center justify-center rounded-[4px] text-subtle hover:bg-surface-2 hover:text-ink"
+                        className="inline-flex size-7 items-center justify-center rounded-md text-subtle hover:bg-surface-2 hover:text-ink"
                       >
                         <Maximize2 className="size-3.5" aria-hidden />
                       </button>
@@ -417,7 +417,7 @@ export function QuestionCard({
                         }
                         title={excluded ? "取消排除" : "排除此选项"}
                         className={cn(
-                          "inline-flex size-7 items-center justify-center rounded-[4px] text-subtle",
+                          "inline-flex size-7 items-center justify-center rounded-md text-subtle",
                           excluded
                             ? "bg-negative/10 text-negative"
                             : "hover:bg-surface-2 hover:text-ink",
@@ -468,7 +468,7 @@ export function QuestionCard({
                     option.note.trim().length > 0) ? (
                     <span
                       className={cn(
-                        "mt-1 block border-l-2 pl-2 text-[12px] leading-5",
+                        "mt-1 block border-l pl-2 text-[12px] leading-5",
                         option.noteTone === "positive"
                           ? "border-positive/40 text-positive"
                           : option.noteTone === "negative"
@@ -511,7 +511,7 @@ export function QuestionCard({
                       aria-pressed={chosen === option.key}
                       aria-label={`选择选项 ${option.key}`}
                       className={cn(
-                        "mt-0.5 inline-flex size-5 shrink-0 items-center justify-center rounded-[4px] border border-line bg-surface-2 text-[11px] font-medium tabular-nums disabled:cursor-default",
+                        "mt-0.5 inline-flex size-5 shrink-0 items-center justify-center rounded-md border border-line bg-surface-2 text-xs font-medium num disabled:cursor-default",
                         chosen === option.key ? "text-accent" : "text-muted",
                       )}
                     >
@@ -539,7 +539,7 @@ export function QuestionCard({
                         option.note.trim().length > 0) ? (
                         <span
                           className={cn(
-                            "mt-1 block border-l-2 pl-2 text-[12px] leading-5",
+                            "mt-1 block border-l pl-2 text-[12px] leading-5",
                             option.noteTone === "positive"
                               ? "border-positive/40 text-positive"
                               : option.noteTone === "negative"
@@ -581,7 +581,7 @@ export function QuestionCard({
                         }}
                         aria-label={`放大选项 ${option.key}`}
                         title={`放大选项 ${option.key}`}
-                        className="inline-flex w-7 flex-1 items-center justify-center rounded-[6px] border border-line text-subtle hover:bg-surface-2 hover:text-ink"
+                        className="inline-flex w-7 flex-1 items-center justify-center rounded-lg border border-line text-subtle hover:bg-surface-2 hover:text-ink"
                       >
                         <Maximize2 className="size-3.5" aria-hidden />
                       </button>
@@ -598,7 +598,7 @@ export function QuestionCard({
                         }
                         title={excluded ? "取消排除" : "排除此选项"}
                         className={cn(
-                          "inline-flex w-7 flex-1 items-center justify-center rounded-[6px] border text-subtle",
+                          "inline-flex w-7 flex-1 items-center justify-center rounded-lg border text-subtle",
                           excluded
                             ? "border-negative/40 bg-negative/10 text-negative"
                             : "border-line hover:bg-surface-2 hover:text-ink",
@@ -615,10 +615,10 @@ export function QuestionCard({
         )}
 
         {excludedSummary ? (
-          <p className="mt-1 text-[11px] text-subtle">{excludedSummary}</p>
+          <p className="mt-1 text-xs text-subtle">{excludedSummary}</p>
         ) : null}
         {excludeNotice ? (
-          <p className="mt-1 text-[11px] text-negative" role="status">
+          <p className="mt-1 text-xs text-negative" role="status">
             {excludeNotice}
           </p>
         ) : null}
@@ -629,7 +629,7 @@ export function QuestionCard({
               type="button"
               onClick={submit}
               disabled={!chosen || !ready}
-              className="inline-flex items-center rounded-[6px] border border-accent/40 bg-accent/10 px-3 py-1.5 text-xs font-medium text-accent disabled:cursor-not-allowed disabled:opacity-40"
+              className="inline-flex items-center rounded-lg border border-accent/40 bg-accent/10 px-3 py-1.5 text-xs font-medium text-accent disabled:cursor-not-allowed disabled:opacity-40"
             >
               提交答案
             </button>
@@ -648,7 +648,7 @@ export function QuestionCard({
             <button
               type="button"
               onClick={() => setShowAnalysis((value) => !value)}
-              className="inline-flex items-center gap-1 text-[11px] text-muted hover:text-ink"
+              className="inline-flex items-center gap-1 text-xs text-muted hover:text-ink"
               aria-expanded={showAnalysis}
             >
               {showAnalysis && (!isMethodSelfTest || submitted) ? (
@@ -663,7 +663,7 @@ export function QuestionCard({
 
         {showAnalysis ? (
           <div className="mt-3 space-y-2 border-t border-line pt-3">
-            <p className="text-[11px] text-subtle">解析</p>
+            <p className="text-xs text-subtle">解析</p>
             {!isChoice ? (
               <p className="text-xs text-muted">参考答案：{block.answer}</p>
             ) : null}

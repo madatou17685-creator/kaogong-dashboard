@@ -32,7 +32,7 @@ export function ZoomableImage({
         type="button"
         onClick={() => setOpen(true)}
         aria-label={`放大查看：${media.alt}`}
-        className="block w-full cursor-zoom-in rounded-[4px] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+        className="block w-full cursor-zoom-in rounded-md focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
       >
         <img
           src={src}

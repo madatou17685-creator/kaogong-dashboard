@@ -7,6 +7,7 @@ import {
 import { SHENLUN_TEMPLATES } from "@kg/tutorial/shenlun-templates";
 import { TemplateWorkspace } from "@/components/shenlun/template-workspace";
 import { EmptyState } from "@/components/states";
+import { PageHeader } from "@/components/ui/page-header";
 import {
   getShenlunBankManifest,
   getShenlunBankQuestion,
@@ -35,16 +36,13 @@ export default async function ShenlunTemplateRoute({
 
   if (manifest.data === null) {
     return (
-      <div className="space-y-4">
-        <header className="space-y-1">
-          <h1 className="text-xl font-semibold tracking-tight text-ink">
-            模板工坊
-          </h1>
-          <p className="text-sm text-muted">
-            4 个大作文骨架：先选题型，再填槽位，最后套到真题提纲。
-          </p>
-        </header>
-        <section className="rounded-card border border-line bg-surface p-5">
+      <div className="space-y-6">
+        <PageHeader
+          eyebrow="学习 / 申论 / 模板"
+          title="模板工坊"
+          description="4 个大作文骨架：先选题型，再填槽位，最后套到真题提纲。"
+        />
+        <section className="rounded-card border border-line bg-surface px-5 py-10">
           <EmptyState
             icon={<BookOpen className="size-5" aria-hidden />}
             title="题库还没有构建"
