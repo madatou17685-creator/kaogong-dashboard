@@ -2012,6 +2012,86 @@ export const shenlunFangfaGroup = createTutorialGroup({
         };
       },
     },
+    {
+      id: "SLM-25",
+      name: "带做材料可达性：每步有精读段落或 materialNote；slm-06-s3 五地区可定位",
+      run: async (): Promise<CheckResult> => {
+        const available = SHENLUN_GUIDES.filter(isShenlunGuideAvailable);
+        const problems: string[] = [];
+
+        for (const guide of available) {
+          for (const step of guide.steps) {
+            const hasMaterial = step.focusParagraphIds.length > 0;
+            const hasNote = (step.materialNote ?? "").trim().length > 0;
+            if (!hasMaterial && !hasNote) {
+              problems.push(
+                `${guide.guideId}#${step.stepId} 有题无材且没有 materialNote`,
+              );
+            }
+            if (hasMaterial && hasNote) {
+              problems.push(
+                `${guide.guideId}#${step.stepId} 材料与 materialNote 重复声明`,
+              );
+            }
+          }
+        }
+
+        const sortGuide = available.find(
+          (guide) => guide.guideId === "slm-06-q1-summary",
+        );
+        const sortStep = sortGuide?.steps.find(
+          (step) => step.stepId === "slm-06-s3",
+        );
+        if (!sortGuide || !sortStep) {
+          problems.push("缺少 slm-06-q1-summary#slm-06-s3 排序步骤");
+        } else if (sortStep.focusParagraphIds.length !== 5) {
+          problems.push(
+            `slm-06-s3 精读段落 ${sortStep.focusParagraphIds.length} 段，期望 5 段`,
+          );
+        } else {
+          const { snapshots, problems: bankProblems } =
+            loadGuideBankSnapshots();
+          problems.push(...bankProblems);
+          const snapshot = snapshots.find(
+            (entry) => entry.entry.questionKey === sortGuide.questionKey,
+          );
+          if (!snapshot) {
+            problems.push("slm-06 没有题库快照，无法校验地区段落");
+          } else {
+            const paragraphById = new Map<string, string>();
+            for (const material of snapshot.paper.materials) {
+              for (const paragraph of material.paragraphs) {
+                paragraphById.set(paragraph.paragraphId, paragraph.text);
+              }
+            }
+            const regions = ["南京", "西安", "山西", "自贡", "苏州"];
+            sortStep.focusParagraphIds.forEach((paragraphId, index) => {
+              const text = paragraphById.get(paragraphId);
+              if (text === undefined) {
+                problems.push(`slm-06-s3 引用了不存在的段落 ${paragraphId}`);
+                return;
+              }
+              const region = regions[index];
+              if (region && !text.includes(region)) {
+                problems.push(`slm-06-s3 第 ${index + 1} 段不含「${region}」`);
+              }
+            });
+          }
+        }
+
+        if (problems.length > 0) {
+          return {
+            ok: false,
+            detail: problems.join("；"),
+            repro: "npm run verify -- --only=SLM-25",
+          };
+        }
+        return {
+          ok: true,
+          detail: `${available.length} 节带做全部「有材料或写明不需要材料」；slm-06-s3 五地区首次出现段落可定位`,
+        };
+      },
+    },
   ],
 });
 

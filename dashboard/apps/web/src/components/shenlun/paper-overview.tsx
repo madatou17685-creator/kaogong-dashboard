@@ -391,7 +391,7 @@ export function ShenlunPaperOverview({
                 data-shenlun-paper-review-link
                 className="inline-flex min-h-9 items-center gap-1 rounded-[6px] border border-accent/40 bg-surface px-3 text-[11px] font-medium text-accent hover:bg-accent/10"
               >
-                回整卷复盘
+                查看题目顺序与进度
                 <ArrowRight className="size-3" aria-hidden />
               </a>
               <button
@@ -442,7 +442,7 @@ export function ShenlunPaperOverview({
       </section>
 
       <Panel
-        title={completedSession ? "整卷复盘 · 题目顺序" : "题目顺序"}
+        title={completedSession ? "整卷进度 · 题目顺序" : "题目顺序"}
         description="按卷内题序；部分卷不会补造缺失题"
         bodyClassName="px-4 py-1"
       >

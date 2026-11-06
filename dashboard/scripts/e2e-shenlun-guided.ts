@@ -501,6 +501,14 @@ async function main(): Promise<void> {
         `(document.querySelector('[data-shenlun-guided]')?.textContent ?? "").includes("江宁织造博物馆")`,
       ),
     );
+    checkTrue(
+      entryStep,
+      "常驻「本题材料」入口存在",
+      await evaluate<boolean>(
+        cdp,
+        `!!document.querySelector('[data-guided-all-materials]')`,
+      ),
+    );
     steps.push(entryStep);
 
     // 2. 客观步骤：错 → 解析 → 改对
@@ -618,6 +626,14 @@ async function main(): Promise<void> {
         cdp,
         `document.querySelector('[data-shenlun-guided]')?.getAttribute('data-guided-step') === "3"`,
         5_000,
+      ),
+    );
+    checkTrue(
+      sortStep,
+      "排序步骤展示五地区首次出现段落",
+      await evaluate<boolean>(
+        cdp,
+        `(() => { const t = document.querySelector('[data-guided-materials]')?.textContent ?? ""; return ["南京","西安","山西","自贡","苏州"].every((region) => t.includes(region)); })()`,
       ),
     );
     // 初始顺序：苏州 / 南京 / 自贡 / 西安 / 山西；逐步上移成材料顺序。
@@ -1531,6 +1547,14 @@ async function main(): Promise<void> {
       await evaluate<boolean>(
         cdp,
         `(() => { const t = document.querySelector('[data-shenlun-guided]')?.textContent ?? ""; return t.includes("文化创新赋能新质生产力") && t.includes("1000字左右"); })()`,
+      ),
+    );
+    checkTrue(
+      openingStep,
+      "无材料步骤写明真实原因",
+      await evaluate<boolean>(
+        cdp,
+        `(() => { const t = document.querySelector('[data-guided-material-note]')?.textContent ?? ""; return t.includes("故意不给材料"); })()`,
       ),
     );
     await pickAndSubmit(cdp, ["A", "B", "C"]);

@@ -93,6 +93,8 @@ function QuestionPanel({
       ),
     }))
     .filter((entry) => entry.focusParagraphs.length > 0);
+  const firstMaterialLabel = projection.materials.at(0)?.label ?? "";
+  const lastMaterialLabel = projection.materials.at(-1)?.label ?? "";
 
   return (
     <div className="space-y-3">
@@ -127,8 +129,12 @@ function QuestionPanel({
       </div>
 
       {focusedMaterials.length === 0 ? (
-        <p className="rounded-[6px] border border-dashed border-line px-3 py-2 text-[11px] text-subtle">
-          本步先拆题干，不需要读材料；材料会在阅读与作答步骤按范围出现。
+        <p
+          data-guided-material-note
+          className="rounded-[6px] border border-dashed border-line px-3 py-2 text-[11px] leading-5 text-subtle"
+        >
+          {step.materialNote ??
+            "本步未指定精读段落；可在下方「本题材料」展开全文。"}
         </p>
       ) : (
         <div className="space-y-2" data-guided-materials>
@@ -178,6 +184,39 @@ function QuestionPanel({
           })}
         </div>
       )}
+
+      {projection.materials.length > 0 ? (
+        <details
+          data-guided-all-materials
+          className="rounded-[6px] border border-line bg-surface-2 px-3 py-2"
+        >
+          <summary className="cursor-pointer select-none text-[11px] text-muted hover:text-ink">
+            本题材料 · {projection.materials.length} 份（{firstMaterialLabel} 至{" "}
+            {lastMaterialLabel}）· 展开全文
+          </summary>
+          <div className="mt-2 space-y-3">
+            {projection.materials.map((material) => (
+              <div key={material.materialId}>
+                <p className="text-[11px] font-medium text-muted">
+                  {material.label}
+                  {material.title ? ` · ${material.title}` : ""}
+                </p>
+                <div className="mt-1 space-y-1.5">
+                  {material.paragraphs.map((paragraph) => (
+                    <p
+                      key={paragraph.paragraphId}
+                      data-guided-all-paragraph={paragraph.paragraphId}
+                      className="text-[11px] leading-5 text-muted"
+                    >
+                      {paragraph.text}
+                    </p>
+                  ))}
+                </div>
+              </div>
+            ))}
+          </div>
+        </details>
+      ) : null}
     </div>
   );
 }
@@ -483,7 +522,7 @@ function FeedbackPanels({
               disabled={runtime.hintLevel < 1 || runtime.hintLevel >= 2 || !progress.ready}
               className="rounded-[4px] border border-line px-2 py-1 text-[10px] text-muted hover:text-ink disabled:opacity-40"
             >
-              缩小材料范围
+              再给一步提示
             </button>
           </div>
         </div>

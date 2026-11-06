@@ -1529,16 +1529,24 @@ export function ShenlunPracticeCard({
           <span>
             分值：{block.maxScore === null ? "原卷未注明" : `${block.maxScore} 分`}
           </span>
-          <span className="tabular-nums" data-shenlun-reference-count>
-            参考答案 {block.references.length} 份 · {sourceLabel}
-          </span>
-          <span className="tabular-nums">
-            内容点 {block.rubric.points.length} 个
-            {block.rubric.essayCriteria.length > 0
-              ? ` · 篇章维度 ${block.rubric.essayCriteria.length} 个`
-              : ""}{" "}
-            · rubric {block.rubric.rubricVersion}
-          </span>
+          {stage === "write" ? (
+            <span data-shenlun-rubric-locked>
+              评分细则 · 提交后展开（人工自评，不计分）
+            </span>
+          ) : (
+            <>
+              <span className="tabular-nums" data-shenlun-reference-count>
+                参考答案 {block.references.length} 份 · {sourceLabel}
+              </span>
+              <span className="tabular-nums">
+                内容点 {block.rubric.points.length} 个
+                {block.rubric.essayCriteria.length > 0
+                  ? ` · 篇章维度 ${block.rubric.essayCriteria.length} 个`
+                  : ""}{" "}
+                · rubric {block.rubric.rubricVersion}
+              </span>
+            </>
+          )}
         </div>
       </header>
 

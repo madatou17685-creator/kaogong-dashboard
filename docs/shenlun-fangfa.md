@@ -162,7 +162,7 @@ npm run tutorial:verify -- --tutorial all
 # 8 个底层教程各 17/17（首页显示 7 张卡；hub 不注册）
 
 npm run verify -- --only=SLM
-# 24/24：SLM-01～17 内容检查 + SLM-18 结构 + SLM-19～24（含 7 节带做映射）
+# 25/25：SLM-01～17 内容检查 + SLM-18 结构 + SLM-19～24（含 7 节带做映射）+ SLM-25 材料可达性
 
 npm test
 npm run typecheck
@@ -229,6 +229,10 @@ draft 无判分字段。内容未构建时 SLM 24 条统一 skip，正式验收�
 - 作者态脚本：`dashboard/packages/tutorial/src/shenlun-fangfa/guided-practice.ts`。
   只保存教学脚本与题库引用；题干、材料、参考答案、证据一律由
   `apps/web/src/lib/shenlun-guided.ts` 在服务端按 `questionKey` 投影。
+- 材料可见性：每步由 `focusParagraphIds` 指定精读段落；为空时必须写
+  `materialNote` 说明「本步为何不需要材料」，由 `validateShenlunGuides` 在构建期强制。
+  页面另外常驻一个「本题材料 · N 份」折叠区，可展开本题全部材料，避免任何步骤
+  因漏填段落而变成「有题无材」。
 - 步骤类型：`single / multiple / sort` 客观步骤即时判选项并给选项级解析；
   `draft` 开放步骤只保存草稿、揭示参考中间产物，由学习者自对照，
   不含 `answer / answers / correct / score` 等判分字段。

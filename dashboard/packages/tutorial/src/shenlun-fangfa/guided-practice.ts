@@ -47,6 +47,11 @@ interface ShenlunGuideStepBase {
   sample: string;
   /** 本步需要展示的材料段落；审题步骤可为空 */
   focusParagraphIds: string[];
+  /**
+   * focusParagraphIds 为空时必填：本步为什么不需要材料。
+   * 由 validateShenlunGuides 强制，避免「有题无材」的步骤静默上线。
+   */
+  materialNote?: string;
   relatedPointIds: string[];
   relatedCriterionIds: string[];
 }
@@ -127,6 +132,8 @@ export const SHENLUN_GUIDES: readonly ShenlunGuideDefinition[] = [
         sample:
           "题型：归纳概括题；作答对象：文化创意与地方旅游深度融合的显著成效（单一要素）。",
         focusParagraphIds: [],
+        materialNote:
+          "本步只拆题干：题型和作答对象都写在题干里，材料等到定位段落时再看。",
         relatedPointIds: [],
         relatedCriterionIds: [],
         options: [
@@ -168,6 +175,8 @@ export const SHENLUN_GUIDES: readonly ShenlunGuideDefinition[] = [
         sample:
           "边界：资料 1–4；五个地区；每条落脚成效（做法只作铺垫）；一段话；不超过 250 字。",
         focusParagraphIds: [],
+        materialNote:
+          "本步只圈题干硬约束：范围、形式、字数都写在题干里；资料 5–7 属于同卷其他题，不必打开。",
         relatedPointIds: [],
         relatedCriterionIds: [],
         options: [
@@ -259,6 +268,8 @@ export const SHENLUN_GUIDES: readonly ShenlunGuideDefinition[] = [
         sample:
           "按地区归并成五条，每条用「地区 + 做法 + 成效」写成一句话，落脚在文化或产业效果；不写流程细节、不写原因对策，全文一段、不超过 250 字。",
         focusParagraphIds: [],
+        materialNote:
+          "本步把题干四要素压成一句作答约束，不涉及材料内容。",
         relatedPointIds: ["q1-p1", "q1-p2", "q1-p3", "q1-p4", "q1-p5"],
         relatedCriterionIds: [],
         selfCheck: [
@@ -282,6 +293,8 @@ export const SHENLUN_GUIDES: readonly ShenlunGuideDefinition[] = [
         sample:
           "四要素中间产物：① 动词「归纳概括」→ 归纳概括题；② 名词「显著成效」→ 只答成效；③ 要求「资料 1–4、紧扣资料、全面准确、一段话」→ 范围与形式；④ 分值字数「20 分、不超过 250 字」→ 约 5–6 句。",
         focusParagraphIds: [],
+        materialNote:
+          "本步判断四要素里哪一项决定内容取舍，依据是题干的名词落点，不需要材料。",
         relatedPointIds: ["q1-p1", "q1-p2", "q1-p3", "q1-p4", "q1-p5"],
         relatedCriterionIds: [],
         options: [
@@ -618,7 +631,7 @@ export const SHENLUN_GUIDES: readonly ShenlunGuideDefinition[] = [
         kind: "sort",
         title: "按地区归并，不按领域自创分类",
         instruction:
-          "把五个地区按给定资料的出现顺序排好；这就是本题最稳的归并顺序。",
+          "看本步材料里每个地区第一次出现的位置，把五个地区按出现顺序排好；这就是本题最稳的归并顺序。",
         methodExplanation:
           "材料本身就是按地区组织的，题干也说「一些地区」。按地区归并，顺序跟着材料走，不会把同一地区的做法和成效拆到两个类别里。",
         hints: [
@@ -627,7 +640,7 @@ export const SHENLUN_GUIDES: readonly ShenlunGuideDefinition[] = [
         ],
         sample:
           "南京 → 西安（资料 1）→ 山西（资料 2）→ 自贡（资料 3）→ 苏州（资料 4）。按地区归并，顺序跟着材料走。",
-        focusParagraphIds: [],
+        focusParagraphIds: ["m1-p1", "m1-p6", "m2-p1", "m3-p1", "m4-p1"],
         relatedPointIds: ["q1-p1", "q1-p2", "q1-p3", "q1-p4", "q1-p5"],
         relatedCriterionIds: [],
         items: [
@@ -706,6 +719,8 @@ export const SHENLUN_GUIDES: readonly ShenlunGuideDefinition[] = [
         sample:
           "最终结构：五条按地区并列，每条「地区 + 概括词 + 做法 + 成效」；开头不写总括句，结尾可以一句收束，但不占新采分点。完整参考答案由题库投影，在本步提交后揭示。",
         focusParagraphIds: [],
+        materialNote:
+          "本步比较归并方式，依据是题干「一些地区」和上一步已经读过的材料顺序；需要复查时可展开下方「本题材料」。",
         relatedPointIds: ["q1-p1", "q1-p2", "q1-p3", "q1-p4", "q1-p5"],
         relatedCriterionIds: [],
         options: [
@@ -992,6 +1007,8 @@ export const SHENLUN_GUIDES: readonly ShenlunGuideDefinition[] = [
         sample:
           "简讯骨架：标题 + 导语（时间、地点、事件、与会人员）+ 主体（三个亮点）+ 意义收束；无称谓、无落款。",
         focusParagraphIds: [],
+        materialNote:
+          "本步只判文种格式：题干已给「简讯」，格式由文种决定；大会事实要素在下一步从 m6 里选。",
         relatedPointIds: ["q3-p1"],
         relatedCriterionIds: [],
         options: [
@@ -1257,6 +1274,8 @@ export const SHENLUN_GUIDES: readonly ShenlunGuideDefinition[] = [
         sample:
           "主题类型：单主题（文化创新创造）+ 双落点（新质生产力、奋进新征程）；不是 AB，也不是 ABC。",
         focusParagraphIds: [],
+        materialNote:
+          "本步只拆题干：选项里的数字技术、政策保障是材料论据词，本题故意不给材料，避免把材料分论点当成题干落点。",
         relatedPointIds: ["q4-p1"],
         relatedCriterionIds: ["q4-e1"],
         options: [
@@ -1303,6 +1322,8 @@ export const SHENLUN_GUIDES: readonly ShenlunGuideDefinition[] = [
         sample:
           "参考标题（两版范文，不是唯一答案）：以文化创新创造，激活新质生产力动能；以文化创新之笔，绘新质生产力蓝图。你的标题只要动作清楚、落点准确即可，不必和范文一样。",
         focusParagraphIds: [],
+        materialNote:
+          "本步只拟标题，依据是题干主题与落点；材料里的数字技术、政策保障留给分论点步骤。",
         relatedPointIds: ["q4-p1"],
         relatedCriterionIds: ["q4-e2"],
         selfCheck: [
@@ -1326,6 +1347,8 @@ export const SHENLUN_GUIDES: readonly ShenlunGuideDefinition[] = [
         sample:
           "参考总论点（q4-r2）：新征程上，唯有激发文化创新创造活力，让资源活起来、业态新起来、机制顺起来，方能赋能新质生产力、助力奋进新征程。q4-r1 的「以文化创新赋能，用文化创造助力，方能在奋进新征程中奏响华彩乐章」也成立。",
         focusParagraphIds: [],
+        materialNote:
+          "本步只写总论点，要求在题干范围内与标题同义；不引入材料论据。",
         relatedPointIds: ["q4-p1"],
         relatedCriterionIds: ["q4-e1", "q4-e2"],
         selfCheck: [
@@ -1349,6 +1372,8 @@ export const SHENLUN_GUIDES: readonly ShenlunGuideDefinition[] = [
         sample:
           "开头顺序：名言 → 背景 / 指示 → 影响 → 总论点。q4-r2 用四句完成；也可以把背景和影响合成一句，不必机械凑四句。",
         focusParagraphIds: [],
+        materialNote:
+          "本步排开头成分，四个成分都已写进排序项，属结构练习，不需要材料。",
         relatedPointIds: ["q4-p1"],
         relatedCriterionIds: ["q4-e2"],
         items: [
@@ -1386,6 +1411,8 @@ export const SHENLUN_GUIDES: readonly ShenlunGuideDefinition[] = [
         sample:
           "判断：标题与总论点同义呼应，题干词两处合起来覆盖；开头按「名言 → 背景 / 影响 → 总论点」组织，句数可变。完整参考答案由题库投影，在本步提交后揭示。",
         focusParagraphIds: [],
+        materialNote:
+          "本步判断标题、总论点、开头三者的关系，是方法辨析，不需要材料。",
         relatedPointIds: ["q4-p1"],
         relatedCriterionIds: ["q4-e1", "q4-e2"],
         options: [
@@ -1440,6 +1467,8 @@ export const SHENLUN_GUIDES: readonly ShenlunGuideDefinition[] = [
         sample:
           "参考分论点（q4-r2）：以资源活化固本，让文化创新「有根可依」。另两层是「以融合创新强筋，让新质生产力『有势可乘』」「以机制创新聚力，让创造活力『有渠可泄』」。",
         focusParagraphIds: [],
+        materialNote:
+          "本步只写段首分论点，不选例证；例证留到下一步从材料里挑，避免先看材料再倒推论点。",
         relatedPointIds: ["q4-p1"],
         relatedCriterionIds: ["q4-e3"],
         selfCheck: [
@@ -1717,6 +1746,14 @@ function checkStep(step: ShenlunGuideStep, label: string): string[] {
   }
   if (hasDuplicate(step.focusParagraphIds)) {
     problems.push(`${label} focusParagraphIds 重复`);
+  }
+  if (step.focusParagraphIds.length === 0 && !step.materialNote?.trim()) {
+    problems.push(
+      `${label} 没有材料段落，必须写 materialNote 说明本步为何不需要材料`,
+    );
+  }
+  if (step.focusParagraphIds.length > 0 && step.materialNote?.trim()) {
+    problems.push(`${label} 已有材料段落，不要再写 materialNote`);
   }
   if (hasDuplicate(step.relatedPointIds)) {
     problems.push(`${label} relatedPointIds 重复`);

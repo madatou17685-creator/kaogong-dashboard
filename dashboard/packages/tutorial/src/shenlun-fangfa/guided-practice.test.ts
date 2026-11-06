@@ -130,6 +130,56 @@ test("结构校验通过：步骤数、提示、选项解析、排序答案完�
   }
 });
 
+test("材料可达性：每一步要么有精读段落，要么写明为何不需要材料", () => {
+  for (const guide of SHENLUN_GUIDES.filter(isShenlunGuideAvailable)) {
+    for (const step of guide.steps) {
+      const hasMaterial = step.focusParagraphIds.length > 0;
+      const hasNote = (step.materialNote ?? "").trim().length > 0;
+      assert.notEqual(
+        hasMaterial,
+        hasNote,
+        `${guide.guideId}/${step.stepId} 必须二选一：有材料段落，或有 materialNote`,
+      );
+    }
+  }
+});
+
+test("slm-06 排序步骤能凭材料完成：五段对应五个地区首次出现", () => {
+  const { paper, entry } = loadQ1();
+  const guide = getShenlunGuide("slm-06-q1-summary");
+  assert.ok(guide);
+  const sortStep = guide.steps.find((step) => step.stepId === "slm-06-s3");
+  assert.ok(sortStep);
+  assert.equal(sortStep.kind, "sort");
+  assert.deepEqual(sortStep.focusParagraphIds, [
+    "m1-p1",
+    "m1-p6",
+    "m2-p1",
+    "m3-p1",
+    "m4-p1",
+  ]);
+
+  const built = buildShenlunGuidedProjection(guide, paper, entry);
+  assert.equal(built.error, null);
+  const projection = built.projection;
+  assert.ok(projection);
+  const paragraphById = new Map<string, string>();
+  for (const material of projection.materials) {
+    for (const paragraph of material.paragraphs) {
+      paragraphById.set(paragraph.paragraphId, paragraph.text);
+    }
+  }
+  const focusTexts = sortStep.focusParagraphIds.map(
+    (paragraphId) => paragraphById.get(paragraphId) ?? "",
+  );
+  for (const [index, region] of ["南京", "西安", "山西", "自贡", "苏州"].entries()) {
+    assert.ok(
+      focusTexts[index]?.includes(region),
+      `第 ${index + 1} 段应出现${region}`,
+    );
+  }
+});
+
 test("题库引用校验：7 节 questionKey / paragraphId / pointId 全部命中", () => {
   const snapshots = [
     loadSnapshot("jiangsu-a-2025", "q1"),
@@ -166,6 +216,25 @@ test("错误 paragraphId / pointId 能被校验捕获", () => {
   assert.ok(
     pointProblems.some((problem) => problem.includes("q1-p99")),
     pointProblems.join("；"),
+  );
+});
+
+test("校验能捕获「有题无材」且没有 materialNote 的步骤", () => {
+  const guide = cloneGuide(SHENLUN_GUIDES[0] as ShenlunGuideDefinition);
+  const step = guide.steps.find(
+    (candidate) => candidate.focusParagraphIds.length === 0,
+  );
+  assert.ok(step);
+  step.focusParagraphIds = [];
+  step.materialNote = undefined;
+
+  const problems = validateShenlunGuides([
+    guide,
+    ...SHENLUN_GUIDES.slice(1),
+  ]);
+  assert.ok(
+    problems.some((problem) => problem.includes("materialNote")),
+    problems.join("；"),
   );
 });
 

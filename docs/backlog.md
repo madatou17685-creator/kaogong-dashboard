@@ -508,3 +508,11 @@ T10.6 已把言语互动题从 102 道补到 **142 道**；144 道内容 = **142
 - **2026 标签**：只做 UI 映射 + manifest 派生 `answerOrigin`；references 源数据未改。若以后要改 organization/notes，必须先接受 questionHash 变化并重做旧 attempt。
 - **1024 阅读**：只有 `shenlun-fangfa` 在 1024–1279 收起左目录，其他教程保持 ReaderShell 原行为；若要做全局阅读宽度改造，需另开任务并重跑 TUT/E2E。
 - **明确延期**：M25 per-attempt context 双轨、M20 跨卷复习中心、AI 批改、2026 内容补齐、旧路由 308、导出 Word/PDF、跨设备同步。
+
+## 申论 M24.13 后续（2026-11-06）
+
+- **现代整卷复盘页**：「查看题目顺序与进度」目前只到题目列表；真正的聚合复盘（待自评 / 待改进 / 旧版本 attempt）仍只在 legacy `/tutorials/shenlun/c3-p0`。若要做，需先把 `ShenlunPaperReview` 的数据装配从 `RawShenlunReviewBlock` 解耦。
+- **legacy 作答页材料**：`/tutorials/shenlun/c2-pN` 写作时材料仍在 `<details>` 里默认折叠；现代 `/shenlun/q` 已是 aside/抽屉，后续可把 c2 重定向到现代路由。
+- **带做推进规则**：任意提交（含答错）即可进下一步，completion 按 attempted 计。2026-11-06 确认为「只看过程、不计分」的设计选择，暂不改为必须答对。
+- **带做排序交互**：5 项排序仍用「上移 / 下移」，未做拖拽；如移动端要更快可另开任务。
+- **Hub 硬编码**：`hub-page.tsx` 仍写死「28 题 / 17 节 / 5 套完整卷」，manifest 已有动态值，后续统一。

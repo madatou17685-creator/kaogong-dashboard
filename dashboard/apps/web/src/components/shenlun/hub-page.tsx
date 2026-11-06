@@ -618,7 +618,7 @@ export function ShenlunHubPage({
                   data-shenlun-paper-cta="review"
                   className="inline-flex min-h-9 items-center gap-1 rounded-[6px] border border-accent/40 bg-accent/10 px-3 text-[11px] font-medium text-accent hover:bg-accent/15"
                 >
-                  回整卷复盘
+                  看题目进度
                   <ArrowRight className="size-3" aria-hidden />
                 </Link>
               ) : (

@@ -1434,7 +1434,7 @@ async function main(): Promise<void> {
       );
       check(
         step,
-        "完成后 CTA 为回整卷复盘",
+        "完成后 CTA 为看题目进度",
         await evaluate<string | null>(
           cdp,
           'document.querySelector("[data-shenlun-paper-cta]")?.getAttribute("data-shenlun-paper-cta") ?? null',
