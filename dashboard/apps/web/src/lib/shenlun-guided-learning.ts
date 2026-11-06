@@ -451,12 +451,53 @@ export function revealShenlunGuidedSample(
 // ---------------------------------------------------------------------------
 
 export function isShenlunGuidedStepAttempted(
-  step: ShenlunGuideStep,
+  step: Pick<ShenlunGuideStep, "stepId" | "kind">,
   state: ShenlunGuidedStepState | null | undefined,
 ): boolean {
   if (!state) return false;
   if (step.kind === "draft") return state.draft.trim().length > 0;
   return state.submitted;
+}
+
+/** 页面顶部的「带做 x/y 步」：draft 按正文是否有内容判定。 */
+export function countAttemptedShenlunGuidedSteps(
+  steps: readonly Pick<ShenlunGuideStep, "stepId" | "kind">[],
+  state: ShenlunGuidedGuideState | null | undefined,
+): number {
+  if (!state) return 0;
+  return steps.filter((step) =>
+    isShenlunGuidedStepAttempted(step, state.steps[step.stepId]),
+  ).length;
+}
+
+export interface ShenlunGuidedPageProgress {
+  completed: number;
+  total: number;
+  inProgress: boolean;
+  done: boolean;
+}
+
+/**
+ * 本页带做进度：
+ * - 逐项用 isShenlunGuidedStepAttempted 判定（draft 看内容，不只看 submitted）；
+ * - completedAt 非空时，completed 至少等于 total，避免旧数据/边界状态显示 1/2 已完成。
+ */
+export function summarizeShenlunGuidedPageProgress(
+  steps: readonly Pick<ShenlunGuideStep, "stepId" | "kind">[],
+  state: ShenlunGuidedGuideState | null | undefined,
+): ShenlunGuidedPageProgress {
+  const total = steps.length;
+  if (!state) {
+    return { completed: 0, total, inProgress: false, done: false };
+  }
+  const done = state.completedAt !== null;
+  const attempted = countAttemptedShenlunGuidedSteps(steps, state);
+  return {
+    completed: done ? total : Math.min(attempted, total),
+    total,
+    inProgress: !done,
+    done,
+  };
 }
 
 export function isShenlunGuidedGuideComplete(

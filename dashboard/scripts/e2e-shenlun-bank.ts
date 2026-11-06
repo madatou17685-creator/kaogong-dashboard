@@ -6,10 +6,12 @@
  *     --out=docs/evidence/m22/e2e.json
  *
  * 覆盖：
- *  - /overview 侧栏「申论」→ /shenlun，hub 显示题库计数与下一步
- *  - 单题：材料同屏（inline，不出现「打开材料页」/c1-p* 链接）、证据段落高亮
+ *  - /overview 侧栏「申论」→ /shenlun，hub 显示题库计数与下一步；
+ *    28 题全量列表在 /shenlun/bank 子页校验
+ *  - 单题：材料同屏（inline，不出现「打开材料页」/c1-p* 链接）
+ *  - 写作期不显示证据高亮；提交后由 e2e-shenlun-experience 覆盖恢复
  *  - 输入 → 500ms+ 自动保存 → 提交 → 逐点自评 → 参考对照 → 返回整卷
- *  - 回到 hub 后 KPI 同步（已做 1/4、待自评 4 条）
+ *  - 回到 hub 后 KPI 同步（题型覆盖 1/28、整卷会话 0/5、待自评 4 条）
  *  - 移动端材料抽屉 role=dialog / aria-modal / Esc 关闭 / 焦点回归
  *  - 0 外部请求 / 0 非 GET / 0 页面异常 / 0 console error
  */
@@ -385,30 +387,63 @@ async function main(): Promise<void> {
       const hub = await evaluate<{
         h1: string;
         body: string;
-        questionLinks: number;
+        hasBankEntry: boolean;
         next: string;
       }>(
         cdp,
         `(() => ({
           h1: document.querySelector("h1")?.textContent?.trim() ?? "",
           body: document.body.innerText,
-          questionLinks: new Set(
-            [...document.querySelectorAll('a[href^="/shenlun/q/"]')].map((a) => a.getAttribute("href")),
-          ).size,
+          hasBankEntry: document.querySelector('a[href="/shenlun/bank"]') !== null,
           next: document.querySelector("[data-shenlun-next]")?.textContent?.trim() ?? "",
         }))()`,
       );
       check(step, "hub 标题", hub.h1, "申论");
       checkTrue(step, "hub 含题库计数", hub.body.includes("题库") && hub.body.includes("整卷"));
-      check(step, "题目链接去重数", hub.questionLinks, 28);
+      checkTrue(step, "hub 有题库入口", hub.hasBankEntry);
       checkTrue(step, "题库 28 题", hub.body.includes("28") && hub.body.includes("题库"));
       checkTrue(step, "整卷 10 套", hub.body.includes("10") && hub.body.includes("整卷"));
       checkTrue(step, "下一步卡存在", hub.next.length > 0);
     }
 
-    // 2. 单题：材料同屏 + 证据高亮 + 无材料页链接
+    // 2. 题库子页：28 题全量只在子页
     {
-      const step = makeStep(QUESTION_PATH, "材料同屏");
+      const step = makeStep("/shenlun/bank", "题库 28 题列表");
+      steps.push(step);
+      checkTrue(
+        step,
+        "打开题库",
+        await navigate(cdp, args.base, "/shenlun/bank"),
+      );
+      checkTrue(
+        step,
+        "题目列表就绪",
+        await waitForCondition(
+          cdp,
+          `document.querySelectorAll('a[href^="/shenlun/q/"]').length >= 28`,
+          10_000,
+        ),
+      );
+      const bank = await evaluate<{ unique: number; body: string }>(
+        cdp,
+        `(() => ({
+          unique: new Set(
+            [...document.querySelectorAll('a[href^="/shenlun/q/"]')].map((a) => a.getAttribute("href")),
+          ).size,
+          body: document.body.innerText,
+        }))()`,
+      );
+      check(step, "题目链接去重数", bank.unique, 28);
+      checkTrue(
+        step,
+        "题型覆盖文案",
+        bank.body.includes("题型覆盖") && !bank.body.includes("不并入整卷"),
+      );
+    }
+
+    // 2. 单题：材料同屏 + 写作期不显示证据高亮 + 无材料页链接
+    {
+      const step = makeStep(QUESTION_PATH, "写作期不显示证据高亮");
       steps.push(step);
       checkTrue(
         step,
@@ -447,7 +482,7 @@ async function main(): Promise<void> {
       );
       check(step, "材料栏数量", view.panel, 1);
       checkTrue(step, "材料段落已渲染", view.paragraphs > 0);
-      checkTrue(step, "证据段落高亮", view.evidence > 0);
+      check(step, "写作期证据段落数", view.evidence, 0);
       check(step, "作答框数量", view.textarea, 1);
       check(step, "打开材料页链接", view.openMaterial, 0);
       check(step, "旧 /c1-p* 材料链接", view.legacyMaterialLinks, 0);
@@ -659,8 +694,6 @@ async function main(): Promise<void> {
         papers: string;
         weak: string;
         method: string;
-        body: string;
-        listText: string;
       }>(
         cdp,
         `(() => ({
@@ -668,17 +701,33 @@ async function main(): Promise<void> {
           papers: document.querySelector('[data-shenlun-kpi="papers"]')?.innerText?.replace(/\\s+/g, " ").trim() ?? "",
           weak: document.querySelector('[data-shenlun-kpi="weak"]')?.innerText?.replace(/\\s+/g, " ").trim() ?? "",
           method: document.querySelector('[data-shenlun-kpi="method"]')?.innerText?.replace(/\\s+/g, " ").trim() ?? "",
-          body: document.body.innerText,
-          listText: [...document.querySelectorAll('a[href="/shenlun/q/jiangsu-a-2025/q1"]')]
-            .map((a) => a.textContent ?? "")
-            .join(" "),
         }))()`,
       );
-      checkTrue(step, "专项作答 1/28", kpi.answered.includes("1") && kpi.answered.includes("/ 28 题"));
-      checkTrue(step, "整卷完成 0/5", kpi.papers.includes("0") && kpi.papers.includes("/ 5 套"));
+      checkTrue(step, "题型覆盖 1/28", kpi.answered.includes("1") && kpi.answered.includes("/ 28 题"));
+      checkTrue(step, "整卷会话 0/5", kpi.papers.includes("0") && kpi.papers.includes("/ 5 套"));
       checkTrue(step, "待改进 0 条", kpi.weak.includes("0"));
       checkTrue(step, "方法阅读 0/17", kpi.method.includes("0") && kpi.method.includes("/ 17 节"));
-      checkTrue(step, "题目行待自评 4 点", kpi.listText.includes("待自评 4 点"));
+
+      checkTrue(
+        step,
+        "打开题库",
+        await navigate(cdp, args.base, "/shenlun/bank"),
+      );
+      checkTrue(
+        step,
+        "q1 行就绪",
+        await waitForCondition(
+          cdp,
+          `document.querySelector('a[href="/shenlun/q/${PAPER_ID}/q1"]') !== null`,
+          10_000,
+        ),
+      );
+      const bankQ1 = await evaluate<string>(
+        cdp,
+        `[...document.querySelectorAll('a[href="/shenlun/q/${PAPER_ID}/q1"]')].map((a) => a.textContent ?? "").join(" ")`,
+      );
+      checkTrue(step, "题目行待自评 4 点", bankQ1.includes("待自评 4 点"));
+      checkTrue(step, "题目行要点 1/5", bankQ1.includes("要点 1/5"));
     }
 
     // 6. 移动端材料抽屉

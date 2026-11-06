@@ -335,3 +335,23 @@ E2E 记录作答全程 0 外部请求 / 0 模型请求 / 0 非 GET 请求。
 **方格引擎**：只移植 Murphy3569/shenlun-answer-sheet 固定 commit `08c3a63` 的
 纯 TypeScript 布局文件（MIT），不搬 React 应用、caret 编辑器、PDF/DOCX、字体或新依赖。
 详见 `docs/shenlun-module.md` 与 `packages/tutorial/src/shenlun-layout/README.md`。
+
+## 申论 M24 整卷会话与目标卷（2026-11-06）
+
+```mermaid
+flowchart LR
+  A[/shenlun Hub] --> B[active session]
+  B --> C[最近 completed session]
+  C --> D[target paper]
+  D --> E[默认 2026]
+  A --> F[/shenlun/papers/:id]
+  F --> G[kg:shenlun-paper:v1]
+  G --> H[/shenlun/q/:paper/:q?from=paper]
+  H --> I[kg:shenlun:v1 attempts]
+  I --> J[本次会话覆盖 = submittedAt >= startedAt + 当前 hash/rubric]
+```
+
+- 新 key `kg:shenlun-paper:v1` 只存会话；`kg:shenlun:v1` attempt schema 不变。
+- `kg:shenlun-hub:v1:target` 只存完整卷 paperId；坏数据回退 2026。
+- Hub 的 28 题 / 10 卷 / 17 节 / 20 项计划全部回子页；Hub 不保留隐藏列表。
+- 详细决策见 `docs/adr/0004-shenlun-paper-session.md`。

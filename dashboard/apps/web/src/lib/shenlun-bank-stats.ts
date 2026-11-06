@@ -17,6 +17,7 @@ import {
   type ShenlunQuestionState,
 } from "./shenlun-learning.ts";
 import type { ShenlunBankManifest } from "@kg/tutorial";
+import type { ShenlunPaperSessionV1 } from "./shenlun-paper-session.ts";
 
 export const SHENLUN_BANK_QUESTION_TYPES = [
   "归纳概括",
@@ -47,6 +48,19 @@ export interface ShenlunBankPaperStats {
   missingQuestionIds: string[];
 }
 
+export type ShenlunBankPaperSessionState =
+  | "not-started"
+  | "active"
+  | "completed";
+
+export interface ShenlunBankPaperSessionStats {
+  activeCount: number;
+  completedCount: number;
+  activePaperIds: string[];
+  completedPaperIds: string[];
+  byPaper: Record<string, ShenlunBankPaperSessionState>;
+}
+
 export interface ShenlunBankStats {
   total: number;
   answered: number;
@@ -59,6 +73,8 @@ export interface ShenlunBankStats {
   reviewedPointCount: number;
   byType: Record<ShenlunBankQuestionType, ShenlunBankTypeStats>;
   byPaper: Record<string, ShenlunBankPaperStats>;
+  /** 整卷会话完成独立于题型覆盖；只有完整卷计入 x/5。 */
+  paperSessions: ShenlunBankPaperSessionStats;
   /** questionKey → 逐题状态，供列表渲染 */
   questionStates: Record<string, ShenlunQuestionState>;
 }
@@ -78,6 +94,7 @@ function questionIdOf(questionKey: string): string {
 export function buildShenlunBankStats(
   manifest: ShenlunBankManifest,
   progress: ShenlunProgressV1,
+  paperSessions: ShenlunPaperSessionV1 | null = null,
 ): ShenlunBankStats {
   const byType = Object.fromEntries(
     SHENLUN_BANK_QUESTION_TYPES.map((type) => [type, emptyTypeStats()]),
@@ -166,6 +183,29 @@ export function buildShenlunBankStats(
     }
   }
 
+  const paperSessionByPaper: Record<
+    string,
+    ShenlunBankPaperSessionState
+  > = {};
+  for (const paper of manifest.papers) {
+    paperSessionByPaper[paper.paperId] = "not-started";
+  }
+  const activePaperIds: string[] = [];
+  const completedPaperIds: string[] = [];
+  for (const paper of manifest.papers) {
+    if (!paper.complete) continue;
+    if (paperSessions?.active[paper.paperId]) {
+      activePaperIds.push(paper.paperId);
+      paperSessionByPaper[paper.paperId] = "active";
+    }
+    if (paperSessions?.completed[paper.paperId]) {
+      completedPaperIds.push(paper.paperId);
+      if (paperSessionByPaper[paper.paperId] !== "active") {
+        paperSessionByPaper[paper.paperId] = "completed";
+      }
+    }
+  }
+
   return {
     total: manifest.questions.length,
     answered,
@@ -178,6 +218,13 @@ export function buildShenlunBankStats(
     reviewedPointCount,
     byType,
     byPaper,
+    paperSessions: {
+      activeCount: activePaperIds.length,
+      completedCount: completedPaperIds.length,
+      activePaperIds,
+      completedPaperIds,
+      byPaper: paperSessionByPaper,
+    },
     questionStates,
   };
 }

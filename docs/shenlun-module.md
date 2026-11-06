@@ -4,6 +4,15 @@
 > 路由：`/tutorials/shenlun`、`/tutorials/shenlun/[pageId]`、`/tutorials/shenlun-hub`
 > 内容：本机 `dashboard/content/shenlun/`（gitignored，不提交、不分发）
 
+## 0. M24 更新（2026-11-06）
+
+- 单题页 `hub-answer-workspace`：≥1280 同屏材料；<1280 / 专注模式收进抽屉；移动端 sticky「材料 / 上一题 / 下一题」。
+- 写作期不显示 rubric 证据与 answerNote；提交后才恢复；复盘首屏「我的答案」，要点行不重复全文。
+- 整卷会话 `kg:shenlun-paper:v1`：开始 / 继续 / 完成 / 计时；覆盖只算会话开始后、当前 questionHash/rubricVersion 的 attempt。
+- 单题 h1 改为题干，考试信息放副标题；paper `<title>` 用试卷名，不用 paperId。
+- 2026 参考答案使用显示映射（不改源数据与 hash）；单题页 `referenceYear/answerOrigin` 只在题库单题页传入。
+- 1024 方法论目录收进抽屉只作用于 `shenlun-fangfa`，其他教程仍显示目录；方法论正文 720px。
+
 ## 1. 一句话
 
 一套真实的 2025 江苏省考申论 A 卷，完成**材料阅读 → 独立初稿 → 多参考答案与材料证据对照 → 人工逐项复盘 → 针对薄弱点改写 / 空白闭卷重做 → 相邻稿比较**的闭环；作答只存本机浏览器，不接 AI、不计算正确率、不写数据库。

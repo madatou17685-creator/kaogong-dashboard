@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { io } from "next/cache";
+import Link from "next/link";
 import { ShenlunHubPage } from "@/components/shenlun-hub/hub-page";
 import { buildTutorialLearningCatalog } from "@/lib/tutorial-learning-catalog";
 
@@ -20,5 +21,19 @@ export default async function ShenlunHubRoute() {
     HUB_TUTORIAL_KEYS.has(tutorial.tutorialKey),
   );
 
-  return <ShenlunHubPage catalog={{ tutorials }} />;
+  return (
+    <div className="space-y-4">
+      <div
+        data-shenlun-legacy-notice
+        className="rounded-card border border-accent/30 bg-accent/5 px-3 py-2 text-[11px] leading-5 text-muted"
+      >
+        申论已迁移到{" "}
+        <Link href="/shenlun" className="text-accent underline decoration-line underline-offset-4">
+          /shenlun
+        </Link>
+        ；本旧路由只保留兼容，不再作为主入口。
+      </div>
+      <ShenlunHubPage catalog={{ tutorials }} />
+    </div>
+  );
 }

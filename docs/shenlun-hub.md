@@ -3,7 +3,21 @@
 > 日期：2026-11-02 ｜ 路由：`/tutorials/shenlun-hub` ｜ 状态：M19.1–M19.8 完成
 > 关联：`docs/shenlun-module.md`（真题卷 21 页）、`docs/shenlun-fangfa.md`（方法论 17 页）、`docs/tutorial-module.md` §25
 
-## 0. M22.4 迁移（2026-11-05，最新）
+## 0.1 M24 更新（2026-11-06，最新）
+
+M24 把 Hub 从"目录"收成"总览"，并让整卷成为一次真实会话：
+
+- Hub 只保留：Header 一行计数、下一步、紧凑进度（方法 / 题型覆盖 / 整卷会话 / 待改进）、四题型卡、当前整卷、方法论 4 章摘要、待改进 Top3 + 计划摘要 + 错题摘要。
+- 28 题全量在 `/shenlun/bank`；10 个年份在 `/shenlun/papers`；17 节在 `/shenlun/method`；20 项计划在 `slm-17`。Hub 不再渲染完整列表，也不保留隐藏 DOM。
+- 整卷会话：`kg:shenlun-paper:v1`，开始 / 继续 / 完成 / 计时；只有完整卷开放，部分卷显示「部分卷，按题练习」。
+- 当前整卷链：**active session → 最近 completed session → target → 默认 2026**。target 用 `kg:shenlun-hub:v1:target`，只接受完整卷，坏数据回退 2026。
+- 题型覆盖与会话完成分开：`题型覆盖 x/28` 只算当前版本 attempt；`整卷会话完成 y/5` 只算 completed session。
+- 复习入口：方法论目录加待复习 / 笔记 / 收藏，指向 `/tutorials/review?tutorial=shenlun-fangfa`；ReviewCenter 支持 `tutorial` / `tab` query，不传时保持旧的"全部教程"。
+- 2026 参考标签只在 UI 映射，manifest 派生 `answerOrigin`；不改 references 源数据与 28 题 hash。
+- 实测：Hub 1440 1530px / 390 2341px；1024 方法论正文 720px；最终 verify 310/324（同 14 条既有漂移）。
+- 详细决策见 `docs/adr/0004-shenlun-paper-session.md`。
+
+## 0. M22.4 迁移（2026-11-05）
 
 申论已从「教程聚合页」独立为一级入口，**本节优先于下方 M19 历史描述**：
 

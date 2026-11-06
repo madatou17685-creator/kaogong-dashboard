@@ -176,7 +176,21 @@ export async function TutorialReaderPage({
     (block) => block.type === "shenlun-plan-checklist",
   ).length;
   const isShenlunMethod = tutorialKey === "shenlun-fangfa";
+  const compactOutline = isShenlunMethod;
+  const guidedPageStatus = guided?.projection
+    ? {
+        guideId: guided.projection.guideId,
+        guideVersion: guided.projection.guideVersion,
+        steps: guided.projection.steps.map((step) => ({
+          stepId: step.stepId,
+          kind: step.kind,
+        })),
+      }
+    : null;
   const isShenlun = definition.moduleName === null;
+  const isLegacyShenlunRoute =
+    (tutorialKey === "shenlun" || tutorialKey === "shenlun-fangfa") &&
+    backHref !== "/shenlun";
   const shenlunStatusLabel = isShenlunMethod
     ? "申论方法论 · 阅读与自测，只存本机"
     : isShenlun
@@ -197,7 +211,13 @@ export async function TutorialReaderPage({
                   : "申论试卷 · 按阶段完成初稿、自评与改写"
     : undefined;
   const questionCountLabel = isShenlunMethod
-    ? `${index.totalOutlinePages} 节 · 本页 ${questions} 道自测`
+    ? `${index.totalOutlinePages} 节 · 本页 ${questions} 道自测${
+        guidedPageStatus
+          ? " · 1 节带做"
+          : guided?.planned
+            ? " · 1 节带做（待接入）"
+            : ""
+      }`
     : isShenlun
     ? shenlunPracticeCount > 0
       ? `${shenlunMaterialCount} 份材料 · ${shenlunPracticeCount} 道申论题`
@@ -310,6 +330,19 @@ export async function TutorialReaderPage({
     <div className="space-y-4">
       <BackLink href={backHref} label={backLabel} />
 
+      {isLegacyShenlunRoute ? (
+        <div
+          data-shenlun-legacy-notice
+          className="rounded-card border border-accent/30 bg-accent/5 px-3 py-2 text-[11px] leading-5 text-muted"
+        >
+          申论已迁移到{" "}
+          <Link href="/shenlun" className="text-accent underline decoration-line underline-offset-4">
+            /shenlun
+          </Link>
+          ；本旧路由只保留兼容，不再作为主入口。
+        </div>
+      ) : null}
+
       <TutorialProgressProvider tutorialKey={tutorialKey}>
         <ReaderShell
           index={index}
@@ -321,6 +354,8 @@ export async function TutorialReaderPage({
           sectionNavItems={sectionNavItems}
           interactiveBlocks={interactiveBlocks}
           emptyStatusLabel={shenlunStatusLabel}
+          guided={guidedPageStatus}
+          compactOutline={compactOutline}
         >
           <ReaderToolbar
             tutorialKey={tutorialKey}
@@ -333,6 +368,8 @@ export async function TutorialReaderPage({
             index={index}
             chapterBadges={outlineChapterBadges}
             emptyStatusLabel={shenlunStatusLabel}
+            guided={guidedPageStatus}
+            compactOutline={compactOutline}
           />
 
           <div className="tutorial-reader space-y-5" data-reader-scale>

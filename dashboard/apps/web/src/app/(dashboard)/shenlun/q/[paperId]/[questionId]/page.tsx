@@ -30,11 +30,16 @@ export async function generateMetadata({
 
 export default async function ShenlunQuestionRoute({
   params,
+  searchParams,
 }: {
   params: Promise<{ paperId: string; questionId: string }>;
+  searchParams: Promise<Record<string, string | string[] | undefined>>;
 }) {
   await io();
-  const { paperId, questionId } = await params;
+  const [{ paperId, questionId }, query] = await Promise.all([
+    params,
+    searchParams,
+  ]);
   const [entryResult, paperResult] = await Promise.all([
     getShenlunBankQuestion(paperId, questionId),
     getShenlunBankPaper(paperId),
@@ -79,6 +84,7 @@ export default async function ShenlunQuestionRoute({
       paperMaterials={paper.materials}
       neighbors={neighbors}
       materialMode="inline"
+      fromPaper={query.from === "paper"}
     />
   );
 }

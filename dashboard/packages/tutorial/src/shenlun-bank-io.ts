@@ -54,7 +54,10 @@ function isManifestQuestion(value: unknown): value is ShenlunBankManifestQuestio
     isStringArray(value.pointIds) &&
     isStringArray(value.criterionIds) &&
     typeof value.referenceCount === "number" &&
-    isStringArray(value.materialIds)
+    isStringArray(value.materialIds) &&
+    (value.answerOrigin === undefined ||
+      value.answerOrigin === "fenbi" ||
+      value.answerOrigin === "public-analysis")
   );
 }
 

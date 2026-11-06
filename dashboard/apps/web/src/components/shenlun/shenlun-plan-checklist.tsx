@@ -5,6 +5,8 @@ import type { RawShenlunPlanChecklistBlock } from "@kg/tutorial";
 import type { ShenlunPlanWeekDef } from "@kg/tutorial/shenlun-fangfa/checklists";
 import { buildHubPlanView } from "@/lib/shenlun-hub-view";
 import { useShenlunHubPlan } from "@/components/shenlun-hub/use-shenlun-hub-storage";
+import { useShenlunTargetPaper } from "@/components/shenlun/use-shenlun-target-paper";
+import { resolveShenlunPlanHref } from "@/lib/shenlun-target-paper";
 import {
   CopyBackupButton,
   HubSaveStatus,
@@ -31,8 +33,13 @@ export function ShenlunPlanChecklist({
   compact?: boolean;
 }) {
   const plan = useShenlunHubPlan();
+  const { targetPaperId } = useShenlunTargetPaper();
   const view = buildHubPlanView(weeks, plan.value);
   const total = view.total;
+  const currentWeek =
+    view.weeks.find((week) => week.completed < week.total) ??
+    view.weeks.at(-1) ??
+    null;
 
   if (!plan.ready) {
     return (
@@ -62,8 +69,17 @@ export function ShenlunPlanChecklist({
             <span className="font-medium tabular-nums text-ink">
               {view.completed}
             </span>
-            /<span className="tabular-nums">{total}</span> 项。勾选只存本机；
-            取消勾选会删除完成时间。
+            /<span className="tabular-nums">{total}</span> 项。
+            {currentWeek ? (
+              <>
+                {" "}本周{" "}
+                <span className="tabular-nums text-ink">
+                  {currentWeek.completed}/{currentWeek.total}
+                </span>
+                。
+              </>
+            ) : null}
+            勾选只存本机；取消勾选会删除完成时间。
           </p>
         </div>
         <div className="flex flex-wrap items-center gap-2">
@@ -85,14 +101,22 @@ export function ShenlunPlanChecklist({
       ) : null}
 
       <div className={`mt-3 grid gap-3 ${compact ? "" : "lg:grid-cols-2"}`}>
-        {view.weeks.map((week) => (
+        {view.weeks.map((week) => {
+          const isCurrent = currentWeek?.week === week.week;
+          return (
           <section
             key={week.week}
-            className="min-w-0 rounded-[6px] border border-line bg-surface-2/40 p-3"
+            data-current-week={isCurrent ? "true" : undefined}
+            className={`min-w-0 rounded-[6px] border bg-surface-2/40 p-3 ${
+              isCurrent ? "border-accent/40" : "border-line"
+            }`}
           >
             <div className="flex flex-wrap items-baseline justify-between gap-2">
               <h3 className="text-[11px] font-medium text-ink">
                 第 {week.week} 周 · {week.title}
+                {isCurrent ? (
+                  <span className="ml-1 text-[10px] text-accent">本周</span>
+                ) : null}
               </h3>
               <span className="text-[10px] tabular-nums text-subtle">
                 {week.completed}/{week.total}
@@ -139,7 +163,7 @@ export function ShenlunPlanChecklist({
                     </Link>
                   ) : item.href ? (
                     <a
-                      href={item.href}
+                      href={resolveShenlunPlanHref(item.href, targetPaperId) ?? item.href}
                       className="shrink-0 text-[9px] text-accent underline decoration-line underline-offset-2 hover:text-ink"
                     >
                       打开真题页
@@ -149,7 +173,8 @@ export function ShenlunPlanChecklist({
               ))}
             </ul>
           </section>
-        ))}
+          );
+        })}
       </div>
 
       <p className="mt-3 border-t border-line pt-2 text-[10px] leading-5 text-subtle">

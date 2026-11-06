@@ -42,7 +42,7 @@ export function ShenlunBankPage({
   activeType: string | null;
   activeYear: number | null;
 }) {
-  const { progress } = useShenlunBankProgress();
+  const { ready, progress } = useShenlunBankProgress();
   const stats = useMemo(
     () => (manifest ? buildShenlunBankStats(manifest, progress) : null),
     [manifest, progress],
@@ -103,7 +103,7 @@ export function ShenlunBankPage({
 
   const chipClass = (active: boolean): string =>
     cn(
-      "inline-flex min-h-8 items-center rounded-[4px] border px-2 text-[11px] transition-colors",
+      "inline-flex min-h-10 items-center rounded-[4px] border px-2 text-[12px] transition-colors",
       active
         ? "border-accent/40 bg-accent/10 text-accent"
         : "border-line text-muted hover:bg-surface-2 hover:text-ink",
@@ -116,38 +116,46 @@ export function ShenlunBankPage({
           题型专项
         </h1>
         <p className="mt-1 text-sm text-muted">
-          按题型逐题练。专项数字只算这里筛选出的题，不并入整卷统计。
+          按题型逐题练；题型覆盖（整卷题也计入）。整卷会话在整卷页单独计。
         </p>
       </header>
 
       <div className="space-y-2">
         <div className="flex flex-wrap items-center gap-1.5">
           <span className="mr-1 text-[11px] text-subtle">题型</span>
-          <Link href={buildHref(activeType, activeYear, { type: null })} className={chipClass(activeType === null)}>
+          <Link href={buildHref(activeType, activeYear, { type: null })} aria-current={activeType === null ? "page" : undefined} className={chipClass(activeType === null)}>
             全部
           </Link>
-          {SHENLUN_BANK_QUESTION_TYPES.map((type) => (
-            <Link
-              key={type}
-              href={buildHref(activeType, activeYear, { type })}
-              className={chipClass(activeType === type)}
-            >
-              {type}
-              <span className="ml-1 tabular-nums opacity-60">
-                {manifest.questions.filter((q) => q.questionType === type).length}
-              </span>
-            </Link>
-          ))}
+          {SHENLUN_BANK_QUESTION_TYPES.map((type) => {
+            const typeCount = manifest.questions.filter(
+              (q) => q.questionType === type,
+            ).length;
+            if (typeCount === 0) return null;
+            return (
+              <Link
+                key={type}
+                href={buildHref(activeType, activeYear, { type })}
+                aria-current={activeType === type ? "page" : undefined}
+                className={chipClass(activeType === type)}
+              >
+                {type}
+                <span className="ml-1 tabular-nums opacity-60">
+                  {typeCount}
+                </span>
+              </Link>
+            );
+          })}
         </div>
         <div className="flex flex-wrap items-center gap-1.5">
           <span className="mr-1 text-[11px] text-subtle">年份</span>
-          <Link href={buildHref(activeType, activeYear, { year: null })} className={chipClass(activeYear === null)}>
+          <Link href={buildHref(activeType, activeYear, { year: null })} aria-current={activeYear === null ? "page" : undefined} className={chipClass(activeYear === null)}>
             全部
           </Link>
           {years.map((year) => (
             <Link
               key={year}
               href={buildHref(activeType, activeYear, { year })}
+              aria-current={activeYear === year ? "page" : undefined}
               className={chipClass(activeYear === year)}
             >
               {year}
@@ -164,36 +172,45 @@ export function ShenlunBankPage({
           caption="当前题型 / 年份筛选"
         />
         <KpiCard
-          title="已做"
-          value={`${answered}`}
+          title="覆盖题目"
+          value={ready ? `${answered}` : "—"}
           unit={`/ ${questions.length} 题`}
           caption="当前版本有 attempt"
         />
         <KpiCard
           title="已复盘"
-          value={`${reviewed}`}
+          value={ready ? `${reviewed}` : "—"}
           unit={`/ ${questions.length} 题`}
           caption="逐点评完的题"
         />
         <KpiCard
           title="待改进"
-          value={`${weakPoints}`}
+          value={ready ? `${weakPoints}` : "—"}
           unit="条"
           caption={`另有待自评 ${unreviewedPoints} 条`}
         />
       </div>
 
-      <Panel
-        title="题目"
-        description={`${questions.length} 题 · 专项口径（不并入整卷）`}
-        bodyClassName="px-4 py-1"
-      >
-        <ShenlunQuestionList
-          questions={questions}
-          states={stats.questionStates}
-          emptyText="这个筛选下没有题。"
-        />
-      </Panel>
+      {!ready ? (
+        <section
+          data-shenlun-bank-loading
+          className="rounded-card border border-line bg-surface p-4 text-[11px] text-subtle"
+        >
+          正在读取本机作答记录…
+        </section>
+      ) : (
+        <Panel
+          title="题目"
+          description={`${questions.length} 题 · 题型覆盖（整卷题也计入）`}
+          bodyClassName="px-4 py-1"
+        >
+          <ShenlunQuestionList
+            questions={questions}
+            states={stats.questionStates}
+            emptyText="这个筛选下没有题。"
+          />
+        </Panel>
+      )}
     </div>
   );
 }

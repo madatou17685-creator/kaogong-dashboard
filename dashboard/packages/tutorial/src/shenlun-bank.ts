@@ -695,6 +695,8 @@ export interface ShenlunBankManifestQuestion {
   answerChars: number;
   answerNoteChars: number;
   evidenceCount: number;
+  /** 从 entry.source.answerOrigin 派生；不参与 questionHash。 */
+  answerOrigin?: ShenlunBankAnswerOrigin;
 }
 
 export interface ShenlunBankManifestPaper {
@@ -783,6 +785,7 @@ export function buildShenlunBankManifest(
       ),
       answerNoteChars: entry.answerNote === null ? 0 : countChars(entry.answerNote),
       evidenceCount,
+      answerOrigin: entry.source.answerOrigin,
     };
   });
 

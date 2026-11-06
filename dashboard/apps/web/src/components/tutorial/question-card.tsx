@@ -31,6 +31,7 @@ import {
   normalizeExcludedKeys,
   toggleExcludedKey,
 } from "@/lib/tutorial-learning";
+import { canRevealShenlunSelfTestAnalysis } from "@/lib/shenlun-review-layout";
 import { cn } from "@/lib/cn";
 import { clampMaxWidth } from "@/lib/media";
 
@@ -64,15 +65,16 @@ export function QuestionCard({
   const options = block.options ?? [];
   const optionKeys = options.map((option) => option.key);
   const optionKeySignature = optionKeys.join("|");
+  const isMethodSelfTest = tutorialKey === "shenlun-fangfa";
+  const defaultAnalysisOpen =
+    !isMethodSelfTest && block.defaultShowAnalysis === true;
 
   const [pendingChoice, setPendingChoice] = useState<string | null>(null);
   const [excludedKeys, setExcludedKeys] = useState<string[]>([]);
   const [excludeNotice, setExcludeNotice] = useState<string | null>(null);
   const [noteOpen, setNoteOpen] = useState(false);
   const [noteDraft, setNoteDraft] = useState("");
-  const [showAnalysis, setShowAnalysis] = useState(
-    block.defaultShowAnalysis === true,
-  );
+  const [showAnalysis, setShowAnalysis] = useState(defaultAnalysisOpen);
   const [annotating, setAnnotating] = useState(false);
   const [zoomOption, setZoomOption] = useState<RawQuestionOption | null>(null);
   const zoomTriggerRef = useRef<HTMLButtonElement | null>(null);
@@ -88,6 +90,7 @@ export function QuestionCard({
       setPendingChoice(null);
       setExcludedKeys([]);
       setExcludeNotice(null);
+      setShowAnalysis(defaultAnalysisOpen);
       return;
     }
 
@@ -97,11 +100,11 @@ export function QuestionCard({
       normalizeExcludedKeys(draft?.excludedKeys ?? [], optionKeys),
     );
     setExcludeNotice(null);
-    setShowAnalysis(block.defaultShowAnalysis === true);
+    setShowAnalysis(defaultAnalysisOpen);
   }, [
     ready,
     block.id,
-    block.defaultShowAnalysis,
+    defaultAnalysisOpen,
     saved,
     progress.drafts,
     optionKeySignature,
@@ -113,7 +116,9 @@ export function QuestionCard({
   const correct = saved?.correct ?? false;
   const hasNote = Boolean(progress.notes[block.id]?.text);
   const favorite = progress.favorites.includes(block.id);
-  const canToggleAnalysis = block.showAnalysisToggle !== false;
+  const canToggleAnalysis =
+    block.showAnalysisToggle !== false &&
+    canRevealShenlunSelfTestAnalysis({ submitted, tutorialKey });
 
   const hasOptionText = (text: RawQuestionOption["text"]): boolean => {
     if (text === undefined) return false;
@@ -165,7 +170,8 @@ export function QuestionCard({
       correct: chosen === block.answer,
       at: Date.now(),
     });
-    setShowAnalysis(true);
+    // 方法论自测提交后仍保持解析收起，由用户点「展开解析」。
+    setShowAnalysis(isMethodSelfTest ? false : true);
     setPendingChoice(null);
     setExcludedKeys([]);
     setExcludeNotice(null);
@@ -176,7 +182,7 @@ export function QuestionCard({
     setPendingChoice(null);
     setExcludedKeys([]);
     setExcludeNotice(null);
-    setShowAnalysis(block.defaultShowAnalysis === true);
+    setShowAnalysis(defaultAnalysisOpen);
     setZoomOption(null);
   };
 
@@ -224,6 +230,7 @@ export function QuestionCard({
       <section
         onKeyDown={onKeyDown}
         tabIndex={-1}
+        data-tutorial-question={block.id}
         className="relative rounded-card border border-line bg-surface p-4"
       >
         <header className="relative z-20 flex flex-wrap items-start justify-between gap-2">
@@ -266,20 +273,22 @@ export function QuestionCard({
               ) : null}
             </button>
 
-            <button
-              type="button"
-              onClick={() => setAnnotating((value) => !value)}
-              aria-pressed={annotating}
-              aria-label={annotating ? "退出批注" : "批注本题"}
-              className={cn(
-                "inline-flex size-7 items-center justify-center rounded-[6px]",
-                annotating
-                  ? "bg-accent/15 text-accent"
-                  : "text-subtle hover:bg-surface-2 hover:text-ink",
-              )}
-            >
-              <Pencil className="size-4" aria-hidden />
-            </button>
+            {!isMethodSelfTest ? (
+              <button
+                type="button"
+                onClick={() => setAnnotating((value) => !value)}
+                aria-pressed={annotating}
+                aria-label={annotating ? "退出批注" : "批注本题"}
+                className={cn(
+                  "inline-flex size-7 items-center justify-center rounded-[6px]",
+                  annotating
+                    ? "bg-accent/15 text-accent"
+                    : "text-subtle hover:bg-surface-2 hover:text-ink",
+                )}
+              >
+                <Pencil className="size-4" aria-hidden />
+              </button>
+            ) : null}
 
             {submitted ? (
               <button
@@ -396,7 +405,7 @@ export function QuestionCard({
                         <Maximize2 className="size-3.5" aria-hidden />
                       </button>
                     ) : null}
-                    {!submitted ? (
+                    {!submitted && !isMethodSelfTest ? (
                       <button
                         type="button"
                         onClick={() => toggleExclude(option.key)}
@@ -577,7 +586,7 @@ export function QuestionCard({
                         <Maximize2 className="size-3.5" aria-hidden />
                       </button>
                     ) : null}
-                    {!submitted ? (
+                    {!submitted && !isMethodSelfTest ? (
                       <button
                         type="button"
                         onClick={() => toggleExclude(option.key)}
@@ -642,7 +651,7 @@ export function QuestionCard({
               className="inline-flex items-center gap-1 text-[11px] text-muted hover:text-ink"
               aria-expanded={showAnalysis}
             >
-              {showAnalysis ? (
+              {showAnalysis && (!isMethodSelfTest || submitted) ? (
                 <ChevronUp className="size-3" aria-hidden />
               ) : (
                 <ChevronDown className="size-3" aria-hidden />
@@ -679,11 +688,13 @@ export function QuestionCard({
           />
         ) : null}
 
-        <AnnotationCanvas
-          blockId={block.id}
-          editing={annotating}
-          onExit={() => setAnnotating(false)}
-        />
+        {!isMethodSelfTest ? (
+          <AnnotationCanvas
+            blockId={block.id}
+            editing={annotating}
+            onExit={() => setAnnotating(false)}
+          />
+        ) : null}
       </section>
     </HintHighlightProvider>
   );

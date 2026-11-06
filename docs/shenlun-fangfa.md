@@ -10,6 +10,11 @@
 > `/shenlun/method/[pageId]`（阅读）；旧 `/tutorials/shenlun-fangfa/**` 仍可访问。
 > `registry.ts` 的 basePath 已改为 `/shenlun/method`，`asset-url.ts` 同步。
 > 阅读进度 key 仍是 `kg:tutorial:v1:shenlun-fangfa`，与 basePath 无关；
+>
+> **M24.3 / M24.9 / M24.11 更新（2026-11-06）**：目录显示阅读 / 自测 / 带做三轴；
+> 主 CTA 指向继续阅读；新增待复习 / 笔记 / 收藏入口（支持 `tutorial` / `tab` query）。
+> 1024–1279 仅方法论把左目录收进抽屉（正文 720px），其他教程保持原 ReaderShell 行为；
+> 带做状态同时进入工具栏与右栏 PageLearningStatus。
 > 实机用同一份 localStorage 快照验证 5/17 → 5/17 不变，slm-16/17 勾选仍写原 key。
 
 本教程讲**方法**，与第七个教程《申论 · 2025 江苏 A 卷》的真题练习卷分开：

@@ -42,10 +42,13 @@ export function ShenlunQuestionList({
   questions,
   states,
   emptyText = "没有符合条件的题目。",
+  linkSuffix = "",
 }: {
   questions: readonly ShenlunBankManifestQuestion[];
   states: Record<string, ShenlunQuestionState>;
   emptyText?: string;
+  /** 整卷会话进行中时追加 `?from=paper`；默认保持旧链接。 */
+  linkSuffix?: string;
 }) {
   if (questions.length === 0) {
     return <p className="py-6 text-center text-sm text-muted">{emptyText}</p>;
@@ -62,7 +65,7 @@ export function ShenlunQuestionList({
         return (
           <li key={question.questionKey}>
             <Link
-              href={`/shenlun/q/${question.paperId}/${questionId}`}
+              href={`/shenlun/q/${question.paperId}/${questionId}${linkSuffix}`}
               prefetch={false}
               className="flex flex-col gap-2 px-1 py-3 transition-colors hover:bg-surface-2 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent sm:flex-row sm:items-center sm:justify-between"
             >
@@ -71,12 +74,21 @@ export function ShenlunQuestionList({
                   {question.year} 江苏 A · 第{ordinalLabel(question.ordinal)}题
                   <span className="mx-1.5 text-subtle">/</span>
                   {question.questionType}
+                  {question.answerOrigin === "public-analysis" ? (
+                    <span
+                      data-shenlun-answer-origin="public-analysis"
+                      className="ml-1.5 rounded-[3px] border border-line px-1 py-0.5 text-[10px] text-muted"
+                      title="参考答案来自网络公开解析 / 改写参考，非粉笔官方"
+                    >
+                      公开解析
+                    </span>
+                  ) : null}
                 </p>
                 <p className="mt-0.5 truncate text-sm font-medium text-ink">
                   {question.title}
                 </p>
               </div>
-              <div className="flex shrink-0 flex-wrap items-center gap-x-3 gap-y-1 text-[11px] text-muted">
+              <div className="flex shrink-0 flex-wrap items-center gap-x-3 gap-y-1 text-[12px] text-muted">
                 <span className="tabular-nums">
                   {question.maxScore ?? "—"} 分
                 </span>
@@ -84,7 +96,9 @@ export function ShenlunQuestionList({
                   {question.wordLimitLabel ?? "—"}
                 </span>
                 <span className="tabular-nums">
-                  要点 {reviewed}/{totalPoints}
+                  {question.criterionIds.length > 0
+                    ? `复盘 ${reviewed}/${totalPoints} 项`
+                    : `要点 ${reviewed}/${totalPoints}`}
                 </span>
                 <span className={cn("tabular-nums", badge.className)}>
                   {badge.text}

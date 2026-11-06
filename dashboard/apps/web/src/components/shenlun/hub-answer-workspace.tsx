@@ -1,7 +1,14 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useRef, useState } from "react";
+import {
+  useCallback,
+  useEffect,
+  useMemo,
+  useRef,
+  useState,
+  useSyncExternalStore,
+} from "react";
 import { ChevronLeft, ChevronRight, X } from "lucide-react";
 import type {
   RawShenlunPracticeBlock,
@@ -10,7 +17,15 @@ import type {
 } from "@kg/tutorial";
 import { ShenlunPracticeCard } from "@/components/tutorial/shenlun-practice-card";
 import { ShenlunMaterialPanel } from "@/components/shenlun/hub-material-panel";
+import { useShenlunPaperSessions } from "@/components/shenlun/use-shenlun-paper-session";
+import { formatShenlunPaperElapsed } from "@/lib/shenlun-paper-session";
 import { cn } from "@/lib/cn";
+import {
+  resolveShenlunEvidenceVisibility,
+  type ShenlunStageChange,
+  type ShenlunWritingStage,
+} from "@/lib/shenlun-review-layout";
+import { resolveShenlunMaterialLocate } from "@/lib/shenlun-answer-layout";
 
 export interface ShenlunBankNeighborsView {
   previousQuestionId: string | null;
@@ -20,6 +35,21 @@ export interface ShenlunBankNeighborsView {
 }
 
 const ORDINALS = ["一", "二", "三", "四", "五", "六"];
+const DESKTOP_MATERIAL_QUERY = "(min-width: 1280px)";
+
+function subscribeDesktopMaterial(callback: () => void): () => void {
+  const media = window.matchMedia(DESKTOP_MATERIAL_QUERY);
+  media.addEventListener("change", callback);
+  return () => media.removeEventListener("change", callback);
+}
+
+function getDesktopMaterialSnapshot(): boolean {
+  return window.matchMedia(DESKTOP_MATERIAL_QUERY).matches;
+}
+
+function getDesktopMaterialServerSnapshot(): boolean {
+  return false;
+}
 
 function originLabel(source: ShenlunBankSource): string {
   return source.answerOrigin === "public-analysis"
@@ -44,11 +74,11 @@ function OriginBadge({ source }: { source: ShenlunBankSource }) {
 }
 
 /**
- * 一站式作答页外壳（M22.2）
+ * 一站式作答页外壳（M22.2 / M24.1 / M24.2）
  *
- * 桌面：左侧 sticky 材料栏 + 右侧作答卡。
- * 移动：材料收进底部抽屉（role=dialog / aria-modal / Esc / 焦点回归）。
- * 作答、保存、提交、自评、参考对照全部由 ShenlunPracticeCard 负责，本组件不复制。
+ * 桌面 ≥1280：左侧 sticky 材料栏 + 右侧作答卡。
+ * <1280 或专注模式：材料栏不渲染，材料收进底部抽屉。
+ * 写作期不向材料栏传证据；提交后才高亮，并由 practice card 上报 stage。
  */
 export function HubAnswerWorkspace({
   block,
@@ -58,6 +88,7 @@ export function HubAnswerWorkspace({
   paperMaterials,
   neighbors,
   materialMode = "inline",
+  fromPaper = false,
 }: {
   block: RawShenlunPracticeBlock;
   year: number;
@@ -66,20 +97,66 @@ export function HubAnswerWorkspace({
   paperMaterials: readonly ShenlunMaterial[];
   neighbors: ShenlunBankNeighborsView;
   materialMode?: "link" | "inline";
+  /** 从整卷会话进入；保留 ?from=paper，并显示会话条。 */
+  fromPaper?: boolean;
 }) {
   const [open, setOpen] = useState(false);
+  const isDesktop = useSyncExternalStore(
+    subscribeDesktopMaterial,
+    getDesktopMaterialSnapshot,
+    getDesktopMaterialServerSnapshot,
+  );
+  const isEssay =
+    block.rubric.reviewMode === "essay" || (block.maxScore ?? 0) >= 40;
+  const [focusMode, setFocusMode] = useState(isEssay);
+  const [stage, setStage] = useState<ShenlunWritingStage>("write");
+  const { ready: sessionReady, sessions, touch } = useShenlunPaperSessions();
+  const activePaperSession = sessions.active[block.paperId] ?? null;
+  const inPaperSession = fromPaper || activePaperSession !== null;
+  const paperLinkSuffix = inPaperSession ? "?from=paper" : "";
+  const [sessionNow, setSessionNow] = useState(0);
   const triggerRef = useRef<HTMLButtonElement | null>(null);
   const closeRef = useRef<HTMLButtonElement | null>(null);
   const panelRef = useRef<HTMLDivElement | null>(null);
+  const pendingLocateRef = useRef<string | null>(null);
   const wasOpenRef = useRef(false);
 
   const basePath = `/shenlun/q/${block.paperId}/${block.questionId}`;
-  const evidenceParagraphIds = block.rubric.points.flatMap((point) =>
-    point.materialEvidence.map((evidence) => evidence.paragraphId),
+  const allEvidenceParagraphIds = useMemo(
+    () =>
+      block.rubric.points.flatMap((point) =>
+        point.materialEvidence.map((evidence) => evidence.paragraphId),
+      ),
+    [block.rubric.points],
+  );
+  const visibleEvidenceParagraphIds = useMemo(
+    () =>
+      resolveShenlunEvidenceVisibility({
+        stage,
+        evidenceParagraphIds: allEvidenceParagraphIds,
+      }),
+    [allEvidenceParagraphIds, stage],
   );
   const questionMaterialIds = block.materials.map(
     (material) => material.materialId,
   );
+  const showAside = isDesktop && !focusMode;
+  const showBottomBar = !isDesktop || stage === "review";
+
+  useEffect(() => {
+    if (!activePaperSession) return;
+    setSessionNow(Date.now());
+    const timer = window.setInterval(() => setSessionNow(Date.now()), 1000);
+    return () => window.clearInterval(timer);
+  }, [activePaperSession?.sessionId]);
+
+  useEffect(() => {
+    setFocusMode(isEssay);
+  }, [block.paperId, block.questionId, isEssay]);
+
+  useEffect(() => {
+    if (showAside) setOpen(false);
+  }, [showAside]);
 
   useEffect(() => {
     if (open) {
@@ -144,8 +221,118 @@ export function HubAnswerWorkspace({
     };
   }, [open]);
 
+  const handleStageChange = useCallback((change: ShenlunStageChange) => {
+    setStage(change.stage);
+  }, []);
+
+  const handleSubmitted = useCallback(() => {
+    touch(block.paperId, block.questionId);
+  }, [block.paperId, block.questionId, touch]);
+
+  const scrollToParagraph = useCallback((paragraphId: string) => {
+    if (paragraphId.length === 0) return;
+    const target = document.getElementById(`shenlun-paragraph-${paragraphId}`);
+    if (!target) return;
+    target.scrollIntoView({ behavior: "smooth", block: "center" });
+    if (!target.hasAttribute("tabindex")) {
+      target.setAttribute("tabindex", "-1");
+    }
+    window.requestAnimationFrame(() =>
+      target.focus({ preventScroll: true }),
+    );
+  }, []);
+
+  const handleLocateMaterial = useCallback(
+    (paragraphId: string) => {
+      const resolved = resolveShenlunMaterialLocate({
+        drawerAvailable: !showAside,
+        paragraphId,
+      });
+      if (resolved.kind === "open-drawer") {
+        if (open) {
+          scrollToParagraph(resolved.paragraphId);
+          return;
+        }
+        pendingLocateRef.current = resolved.paragraphId;
+        setOpen(true);
+        return;
+      }
+      scrollToParagraph(resolved.paragraphId);
+    },
+    [open, scrollToParagraph, showAside],
+  );
+
+  useEffect(() => {
+    if (!open) return;
+    const paragraphId = pendingLocateRef.current;
+    if (!paragraphId) return;
+    pendingLocateRef.current = null;
+    const timer = window.setTimeout(
+      () => scrollToParagraph(paragraphId),
+      40,
+    );
+    return () => window.clearTimeout(timer);
+  }, [open, scrollToParagraph]);
+
+  const focusReviewAction = useCallback((selector: string) => {
+    const target = document.querySelector<HTMLButtonElement>(selector);
+    if (!target) {
+      document
+        .getElementById("shenlun-review-actions")
+        ?.scrollIntoView({ behavior: "smooth", block: "start" });
+      return;
+    }
+    target.scrollIntoView({ behavior: "smooth", block: "center" });
+    target.focus({ preventScroll: true });
+  }, []);
+
   return (
-    <div className="pb-10">
+    <div
+      className="pb-10"
+      style={
+        showBottomBar
+          ? {
+              paddingBottom:
+                "calc(6rem + env(safe-area-inset-bottom, 0px))",
+              scrollPaddingBottom:
+                "calc(6rem + env(safe-area-inset-bottom, 0px))",
+            }
+          : undefined
+      }
+    >
+      {sessionReady && (activePaperSession || fromPaper) ? (
+        <div
+          data-shenlun-paper-session-bar
+          className="mb-3 flex flex-wrap items-center justify-between gap-2 rounded-card border border-accent/30 bg-accent/5 px-3 py-2 text-[11px]"
+        >
+          <span className="text-muted">
+            {activePaperSession ? (
+              <>
+                整卷会话 · 第{" "}
+                <span className="tabular-nums text-ink">
+                  {neighbors.index}/{neighbors.total}
+                </span>{" "}
+                题 · 已用时{" "}
+                <span data-shenlun-paper-elapsed className="tabular-nums text-ink">
+                  {formatShenlunPaperElapsed(
+                    activePaperSession.startedAt,
+                    sessionNow > 0 ? sessionNow : activePaperSession.startedAt,
+                  )}
+                </span>
+              </>
+            ) : (
+              "整卷会话 · 未开始"
+            )}
+          </span>
+          <Link
+            href={`/shenlun/papers/${block.paperId}`}
+            prefetch={false}
+            className="text-[11px] text-accent underline decoration-line underline-offset-4 hover:text-ink"
+          >
+            整卷概览
+          </Link>
+        </div>
+      ) : null}
       <div className="flex flex-wrap items-start justify-between gap-3 border-b border-line pb-3">
         <div className="min-w-0">
           <Link
@@ -156,40 +343,49 @@ export function HubAnswerWorkspace({
             <ChevronLeft className="size-3" aria-hidden />
             {block.paperTitle}
           </Link>
-          <div className="mt-1 flex flex-wrap items-center gap-2">
-            <h1 className="text-base font-semibold text-ink">
-              {year} 江苏 A · 第
-              {ORDINALS[block.ordinal - 1] ?? block.ordinal}题
+          <div className="mt-1 min-w-0">
+            <h1 className="break-words text-base font-semibold text-ink">
+              {block.title}
             </h1>
-            <span className="text-[11px] text-subtle">{block.questionType}</span>
-            <span className="tabular-nums text-[11px] text-muted">
-              {block.maxScore ?? "—"} 分
-            </span>
-            <span className="tabular-nums text-[11px] text-muted">
-              {block.wordLimit?.label ?? "—"}
-            </span>
-            <OriginBadge source={source} />
-            <span className="tabular-nums text-[10px] text-subtle">
-              {neighbors.index}/{neighbors.total}
-            </span>
+            <div className="mt-1 flex flex-wrap items-center gap-2">
+              <span className="text-[11px] text-muted">
+                {year} 江苏 A · 第
+                {ORDINALS[block.ordinal - 1] ?? block.ordinal}题
+              </span>
+              <span className="text-[11px] text-subtle">
+                {block.questionType}
+              </span>
+              <span className="tabular-nums text-[11px] text-muted">
+                {block.maxScore ?? "—"} 分
+              </span>
+              <span className="tabular-nums text-[11px] text-muted">
+                {block.wordLimit?.label ?? "—"}
+              </span>
+              <OriginBadge source={source} />
+              <span className="tabular-nums text-[10px] text-subtle">
+                {neighbors.index}/{neighbors.total}
+              </span>
+            </div>
           </div>
         </div>
 
         <div className="flex items-center gap-2">
-          <button
-            ref={triggerRef}
-            type="button"
-            onClick={() => setOpen(true)}
-            aria-haspopup="dialog"
-            aria-expanded={open}
-            data-shenlun-material-trigger
-            className="inline-flex min-h-9 items-center gap-1 rounded-[6px] border border-line px-2.5 text-[11px] text-muted hover:bg-surface-2 hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent lg:hidden"
-          >
-            看材料
-          </button>
+          {!showAside ? (
+            <button
+              ref={triggerRef}
+              type="button"
+              onClick={() => setOpen(true)}
+              aria-haspopup="dialog"
+              aria-expanded={open}
+              data-shenlun-material-trigger
+              className="inline-flex min-h-9 items-center gap-1 rounded-[6px] border border-line px-2.5 text-[11px] text-muted hover:bg-surface-2 hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+            >
+              看材料
+            </button>
+          ) : null}
           {neighbors.previousQuestionId ? (
             <Link
-              href={`/shenlun/q/${block.paperId}/${neighbors.previousQuestionId}`}
+              href={`/shenlun/q/${block.paperId}/${neighbors.previousQuestionId}${paperLinkSuffix}`}
               prefetch={false}
               className="inline-flex min-h-9 items-center gap-0.5 rounded-[6px] border border-line px-2.5 text-[11px] text-muted hover:bg-surface-2 hover:text-ink"
             >
@@ -203,7 +399,7 @@ export function HubAnswerWorkspace({
           )}
           {neighbors.nextQuestionId ? (
             <Link
-              href={`/shenlun/q/${block.paperId}/${neighbors.nextQuestionId}`}
+              href={`/shenlun/q/${block.paperId}/${neighbors.nextQuestionId}${paperLinkSuffix}`}
               prefetch={false}
               className="inline-flex min-h-9 items-center gap-0.5 rounded-[6px] border border-line px-2.5 text-[11px] text-muted hover:bg-surface-2 hover:text-ink"
             >
@@ -218,25 +414,35 @@ export function HubAnswerWorkspace({
         </div>
       </div>
 
-      <div className="mt-4 grid gap-4 lg:grid-cols-[minmax(0,380px)_minmax(0,1fr)]">
-        <aside className="hidden lg:block" aria-label="给定资料">
-          <div className="sticky top-16 max-h-[calc(100dvh-5rem)] overflow-y-auto rounded-card border border-line bg-surface p-4">
-            <div className="mb-3 flex items-center justify-between">
-              <h2 className="text-sm font-semibold text-ink">给定资料</h2>
-              <span className="text-[10px] text-subtle">
-                {block.rubric.reviewMode === "essay"
-                  ? `作文题 · 全卷 ${paperMaterials.length} 份`
-                  : `本题 ${questionMaterialIds.length} 份 · 全卷 ${paperMaterials.length} 份`}
-              </span>
+      <div
+        className={cn(
+          "mt-4 grid gap-4",
+          showAside
+            ? "grid-cols-[minmax(0,380px)_minmax(0,1fr)]"
+            : "grid-cols-1",
+        )}
+      >
+        {showAside ? (
+          <aside aria-label="给定资料">
+            <div className="sticky top-16 max-h-[calc(100dvh-5rem)] overflow-y-auto rounded-card border border-line bg-surface p-4">
+              <div className="mb-3 flex items-center justify-between">
+                <h2 className="text-sm font-semibold text-ink">给定资料</h2>
+                <span className="text-[10px] text-subtle">
+                  {block.rubric.reviewMode === "essay"
+                    ? `作文题 · 全卷 ${paperMaterials.length} 份`
+                    : `本题 ${questionMaterialIds.length} 份 · 全卷 ${paperMaterials.length} 份`}
+                </span>
+              </div>
+              <ShenlunMaterialPanel
+                materials={paperMaterials}
+                questionMaterialIds={questionMaterialIds}
+                evidenceParagraphIds={visibleEvidenceParagraphIds}
+                showAll={block.rubric.reviewMode === "essay"}
+                showEvidenceLegend={stage === "review"}
+              />
             </div>
-            <ShenlunMaterialPanel
-              materials={paperMaterials}
-              questionMaterialIds={questionMaterialIds}
-              evidenceParagraphIds={evidenceParagraphIds}
-              showAll={block.rubric.reviewMode === "essay"}
-            />
-          </div>
-        </aside>
+          </aside>
+        ) : null}
 
         <div className="min-w-0 space-y-4">
           <ShenlunPracticeCard
@@ -244,6 +450,14 @@ export function HubAnswerWorkspace({
             tutorialKey="shenlun"
             basePath={basePath}
             materialMode={materialMode}
+            focusEnabled
+            focusMode={focusMode}
+            onToggleFocusMode={() => setFocusMode((value) => !value)}
+            onStageChange={handleStageChange}
+            onLocateMaterial={handleLocateMaterial}
+            onSubmitted={handleSubmitted}
+            referenceYear={year}
+            answerOrigin={source.answerOrigin}
           />
 
           <section className="rounded-card border border-line bg-surface p-4">
@@ -264,26 +478,100 @@ export function HubAnswerWorkspace({
                 {source.answerOriginNote}
               </p>
             ) : null}
-            {answerNote ? (
-              <details className="mt-3 rounded-[6px] border border-line bg-surface-2 px-3 py-2">
-                <summary className="cursor-pointer select-none text-[11px] text-muted hover:text-ink">
-                  展开参考答案解析与点评
-                </summary>
-                <pre className="mt-2 max-h-[28rem] overflow-y-auto whitespace-pre-wrap font-sans text-[12px] leading-6 text-muted">
-                  {answerNote}
-                </pre>
-              </details>
+            {stage === "review" ? (
+              answerNote ? (
+                <details className="mt-3 rounded-[6px] border border-line bg-surface-2 px-3 py-2">
+                  <summary className="cursor-pointer select-none text-[11px] text-muted hover:text-ink">
+                    展开参考答案解析与点评
+                  </summary>
+                  <pre className="mt-2 max-h-[28rem] overflow-y-auto whitespace-pre-wrap font-sans text-[12px] leading-6 text-muted">
+                    {answerNote}
+                  </pre>
+                </details>
+              ) : (
+                <p className="mt-3 text-[11px] text-subtle">
+                  本题暂无结构点评。
+                </p>
+              )
             ) : (
               <p className="mt-3 text-[11px] text-subtle">
-                本题暂无结构点评。
+                提交后显示参考答案解析与点评。
               </p>
             )}
           </section>
         </div>
       </div>
 
+      {showBottomBar ? (
+        <div
+          data-shenlun-sticky-bar
+          className="fixed inset-x-0 bottom-0 z-40 border-t border-line bg-canvas/95 px-3 pt-2 backdrop-blur"
+          style={{
+            paddingBottom: "calc(env(safe-area-inset-bottom, 0px) + 0.5rem)",
+          }}
+        >
+          <div className="mx-auto flex max-w-3xl items-center gap-2">
+            {stage === "write" ? (
+              <button
+                type="button"
+                onClick={() => setOpen(true)}
+                className="inline-flex min-h-11 flex-1 items-center justify-center rounded-[6px] border border-line bg-surface-2 px-2 text-[11px] text-muted hover:text-ink"
+              >
+                材料
+              </button>
+            ) : null}
+            {neighbors.previousQuestionId ? (
+              <Link
+                href={`/shenlun/q/${block.paperId}/${neighbors.previousQuestionId}${paperLinkSuffix}`}
+                prefetch={false}
+                className="inline-flex min-h-11 flex-1 items-center justify-center gap-0.5 rounded-[6px] border border-line bg-surface-2 px-2 text-[11px] text-muted hover:text-ink"
+              >
+                <ChevronLeft className="size-3" aria-hidden />
+                上一题
+              </Link>
+            ) : (
+              <span className="inline-flex min-h-11 flex-1 items-center justify-center rounded-[6px] border border-line bg-surface-2 px-2 text-[11px] text-subtle opacity-50">
+                上一题
+              </span>
+            )}
+            {neighbors.nextQuestionId ? (
+              <Link
+                href={`/shenlun/q/${block.paperId}/${neighbors.nextQuestionId}${paperLinkSuffix}`}
+                prefetch={false}
+                className="inline-flex min-h-11 flex-1 items-center justify-center gap-0.5 rounded-[6px] border border-line bg-surface-2 px-2 text-[11px] text-muted hover:text-ink"
+              >
+                下一题
+                <ChevronRight className="size-3" aria-hidden />
+              </Link>
+            ) : (
+              <span className="inline-flex min-h-11 flex-1 items-center justify-center rounded-[6px] border border-line bg-surface-2 px-2 text-[11px] text-subtle opacity-50">
+                下一题
+              </span>
+            )}
+            {stage === "review" ? (
+              <>
+                <button
+                  type="button"
+                  onClick={() => focusReviewAction("[data-shenlun-rewrite]")}
+                  className="inline-flex min-h-11 flex-1 items-center justify-center rounded-[6px] border border-accent/40 bg-accent/10 px-2 text-[11px] text-accent"
+                >
+                  改写
+                </button>
+                <button
+                  type="button"
+                  onClick={() => focusReviewAction("[data-shenlun-retest]")}
+                  className="inline-flex min-h-11 flex-1 items-center justify-center rounded-[6px] border border-line bg-surface-2 px-2 text-[11px] text-muted hover:text-ink"
+                >
+                  重做
+                </button>
+              </>
+            ) : null}
+          </div>
+        </div>
+      ) : null}
+
       {open ? (
-        <div className="fixed inset-0 z-50 lg:hidden">
+        <div className="fixed inset-0 z-50">
           <div
             aria-hidden
             onClick={() => setOpen(false)}
@@ -319,8 +607,9 @@ export function HubAnswerWorkspace({
               <ShenlunMaterialPanel
                 materials={paperMaterials}
                 questionMaterialIds={questionMaterialIds}
-                evidenceParagraphIds={evidenceParagraphIds}
+                evidenceParagraphIds={visibleEvidenceParagraphIds}
                 showAll={block.rubric.reviewMode === "essay"}
+                showEvidenceLegend={stage === "review"}
               />
             </div>
           </div>

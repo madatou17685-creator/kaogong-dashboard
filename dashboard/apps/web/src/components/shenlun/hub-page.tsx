@@ -1,41 +1,50 @@
 "use client";
 
 import Link from "next/link";
-import { useMemo } from "react";
-import {
-  ArrowRight,
-  BookOpenText,
-  ClipboardList,
-  FileText,
-  Target,
-} from "lucide-react";
+import { useEffect, useMemo, useState } from "react";
+import { ArrowRight, ClipboardList } from "lucide-react";
 import type {
   ShenlunBankManifest,
   ShenlunBankManifestQuestion,
 } from "@kg/tutorial";
-import { KpiCard } from "@/components/kpi-card";
 import { Panel } from "@/components/panel";
 import { EmptyState } from "@/components/states";
 import { HubErrorBook } from "@/components/shenlun-hub/hub-error-book";
 import { HubMethodGrid } from "@/components/shenlun-hub/hub-method-grid";
-import { HubPlanChecklist } from "@/components/shenlun-hub/hub-plan-checklist";
+import { HubPlanSummary } from "@/components/shenlun-hub/hub-plan-summary";
 import { HubStorageError } from "@/components/shenlun-hub/storage-controls";
 import { useShenlunHubErrors } from "@/components/shenlun-hub/use-shenlun-hub-storage";
-import { ShenlunQuestionList } from "@/components/shenlun/hub-question-list";
-import { ShenlunPaperList } from "@/components/shenlun/hub-paper-list";
 import { useShenlunBankProgress } from "@/components/shenlun/use-shenlun-bank-progress";
+import { useShenlunPaperSessions } from "@/components/shenlun/use-shenlun-paper-session";
+import { useShenlunTargetPaper } from "@/components/shenlun/use-shenlun-target-paper";
 import { useTutorialLearning } from "@/components/tutorial/use-tutorial-learning";
 import { buildShenlunBankStats } from "@/lib/shenlun-bank-stats";
 import {
   buildShenlunBankNextAction,
+  resolveShenlunBankPhase,
   type ShenlunBankMethodProgress,
+  type ShenlunBankPaperProgress,
 } from "@/lib/shenlun-bank-next-action";
+import {
+  getShenlunPaperSessionCoverage,
+} from "@/lib/shenlun-paper-session";
+import { selectShenlunCurrentPaperId } from "@/lib/shenlun-target-paper";
+import { buildShenlunMethodProgress } from "@/lib/shenlun-method-progress";
+import { buildHubMethodSummary } from "@/lib/shenlun-hub-view";
 import { SHENLUN_BANK_BUILD_COMMAND } from "@/lib/shenlun-bank-command";
 import { SHENLUN_ERROR_PAPER_ID } from "@kg/tutorial/shenlun-fangfa/checklists";
+import { SHENLUN_GUIDES } from "@kg/tutorial/shenlun-fangfa/guided-practice";
+import {
+  buildShenlunGuidedCatalog,
+  parseShenlunGuidedStore,
+  SHENLUN_GUIDED_STORAGE_KEY,
+  type ShenlunGuidedCatalogView,
+} from "@/lib/shenlun-guided-learning";
 import type {
   ShenlunCatalogQuestionMeta,
   TutorialLearningCatalog,
 } from "@/lib/tutorial-learning";
+import type { ShenlunTrainingStage } from "@/lib/shenlun-learning";
 import { cn } from "@/lib/cn";
 
 const TYPE_CARDS = [
@@ -52,6 +61,8 @@ const PATH_STEPS = [
   { key: "review", label: "复盘" },
 ] as const;
 
+const ORDINALS = ["一", "二", "三", "四", "五", "六"];
+
 function questionMeta(
   question: ShenlunBankManifestQuestion,
 ): ShenlunCatalogQuestionMeta {
@@ -66,6 +77,19 @@ function questionMeta(
   };
 }
 
+function ordinalLabel(ordinal: number): string {
+  return ORDINALS[ordinal - 1] ?? String(ordinal);
+}
+
+function dotClass(stage: ShenlunTrainingStage | undefined): string {
+  if (!stage || stage === "not-started") return "border-line bg-surface-2";
+  if (stage === "drafting") return "border-warning/50 bg-warning/20";
+  if (stage === "reviewing") return "border-accent/50 bg-accent/20";
+  if (stage === "ready-to-revise") return "border-negative/50 bg-negative/20";
+  if (stage === "reviewed") return "border-positive/50 bg-positive/20";
+  return "border-line bg-surface-2";
+}
+
 export function ShenlunHubPage({
   manifest,
   error,
@@ -76,9 +100,14 @@ export function ShenlunHubPage({
   methodCatalog: TutorialLearningCatalog | null;
 }) {
   const { ready, progress } = useShenlunBankProgress();
+  const { ready: sessionReady, sessions } = useShenlunPaperSessions();
+  const { ready: targetReady, targetPaperId } = useShenlunTargetPaper();
   const stats = useMemo(
-    () => (manifest ? buildShenlunBankStats(manifest, progress) : null),
-    [manifest, progress],
+    () =>
+      manifest
+        ? buildShenlunBankStats(manifest, progress, sessions)
+        : null,
+    [manifest, progress, sessions],
   );
 
   const filteredMethodCatalog = useMemo(
@@ -94,11 +123,84 @@ export function ShenlunHubPage({
     ready: methodReady,
     progressByKey,
     statsByKey,
+    review,
   } = useTutorialLearning(filteredMethodCatalog);
   const methodTutorial = filteredMethodCatalog.tutorials[0] ?? null;
   const methodStats = methodTutorial
     ? (statsByKey[methodTutorial.tutorialKey] ?? null)
     : null;
+  const methodPageProgress = methodTutorial
+    ? (progressByKey[methodTutorial.tutorialKey] ?? null)
+    : null;
+
+  const [guided, setGuided] = useState<ShenlunGuidedCatalogView | null>(null);
+  const [guidedVersion, setGuidedVersion] = useState(0);
+
+  useEffect(() => {
+    const bump = (): void => setGuidedVersion((value) => value + 1);
+    const onStorage = (event: StorageEvent): void => {
+      if (event.key === null || event.key === SHENLUN_GUIDED_STORAGE_KEY) {
+        bump();
+      }
+    };
+    window.addEventListener("focus", bump);
+    window.addEventListener("storage", onStorage);
+    return () => {
+      window.removeEventListener("focus", bump);
+      window.removeEventListener("storage", onStorage);
+    };
+  }, []);
+
+  useEffect(() => {
+    let raw: string | null = null;
+    try {
+      raw = window.localStorage.getItem(SHENLUN_GUIDED_STORAGE_KEY);
+    } catch {
+      raw = null;
+    }
+    setGuided(buildShenlunGuidedCatalog(parseShenlunGuidedStore(raw), SHENLUN_GUIDES));
+  }, [guidedVersion]);
+
+  const methodProgress = useMemo(() => {
+    if (!methodReady || !methodTutorial || !methodStats) return null;
+    return buildShenlunMethodProgress({
+      tutorial: methodTutorial,
+      stats: methodStats,
+      guided,
+      review,
+      readPageIds: methodPageProgress
+        ? Object.keys(methodPageProgress.pages)
+        : undefined,
+    });
+  }, [
+    guided,
+    methodPageProgress,
+    methodReady,
+    methodStats,
+    methodTutorial,
+    review,
+  ]);
+
+  const methodSummary = useMemo(
+    () =>
+      buildHubMethodSummary({
+        tutorial: methodTutorial,
+        progress: methodPageProgress,
+        method: methodProgress,
+        guided,
+      }),
+    [guided, methodPageProgress, methodProgress, methodTutorial],
+  );
+
+  const selfTestPage =
+    methodTutorial?.pages
+      .map((page) => ({
+        page,
+        count: page.blocks.filter((block) => block.type === "example-reveal")
+          .length,
+      }))
+      .filter((entry) => entry.count > 0)
+      .sort((left, right) => right.count - left.count)[0]?.page ?? null;
   const method: ShenlunBankMethodProgress = {
     available: methodTutorial?.available === true,
     totalPages: methodTutorial?.totalPages ?? 17,
@@ -107,24 +209,94 @@ export function ShenlunHubPage({
     defaultPageId: methodTutorial?.defaultPageId ?? "slm-01",
     lastPageId: methodStats?.lastPageId ?? null,
     lastPageNumber: methodStats?.lastPageNumber ?? null,
+    ...(methodProgress
+      ? {
+          selfTest: {
+            answered: methodProgress.selfTest.answered,
+            total: methodProgress.selfTest.total,
+            pageId: selfTestPage?.pageId ?? null,
+            pageNumber: selfTestPage?.pageNumber ?? null,
+          },
+          guided: {
+            completed: methodProgress.guided.completed,
+            total: methodProgress.guided.total,
+            inProgress: methodProgress.guided.inProgress,
+            nextPageId: guided?.next?.methodPageId ?? null,
+          },
+        }
+      : {}),
   };
+
   const completePapers =
     manifest?.papers.filter((paper) => paper.complete) ?? [];
-  const completedPapers = stats
-    ? completePapers.filter((paper) => {
-        const paperStats = stats.byPaper[paper.paperId];
-        return paperStats !== undefined && paperStats.answered >= paperStats.total;
-      }).length
-    : 0;
+  const activePaperSession =
+    Object.values(sessions.active)
+      .filter((session) =>
+        completePapers.some((paper) => paper.paperId === session.paperId),
+      )
+      .sort((left, right) => right.startedAt - left.startedAt)[0] ?? null;
+  const completedPaperSession =
+    Object.values(sessions.completed)
+      .filter((session) =>
+        completePapers.some((paper) => paper.paperId === session.paperId),
+      )
+      .sort((left, right) => right.completedAt - left.completedAt)[0] ?? null;
+  const currentPaperId =
+    sessionReady && targetReady
+      ? selectShenlunCurrentPaperId({
+          activePaperId: activePaperSession?.paperId ?? null,
+          completedPaperId: completedPaperSession?.paperId ?? null,
+          targetPaperId,
+        })
+      : null;
+  const currentPaper =
+    currentPaperId === null
+      ? null
+      : (completePapers.find((paper) => paper.paperId === currentPaperId) ??
+        null);
+  const currentQuestions = useMemo(
+    () =>
+      manifest && currentPaper
+        ? manifest.questions
+            .filter((question) => question.paperId === currentPaper.paperId)
+            .sort((left, right) => left.ordinal - right.ordinal)
+        : [],
+    [currentPaper, manifest],
+  );
+  const currentActiveSession = currentPaper
+    ? (sessions.active[currentPaper.paperId] ?? null)
+    : null;
+  const currentCompletedSession = currentPaper
+    ? (sessions.completed[currentPaper.paperId] ?? null)
+    : null;
+  const currentCoverage = useMemo(
+    () =>
+      currentPaper
+        ? getShenlunPaperSessionCoverage({
+            sessions,
+            paperId: currentPaper.paperId,
+            questions: currentQuestions.map((question) => ({
+              questionKey: question.questionKey,
+              questionHash: question.questionHash,
+              rubricVersion: question.rubricVersion,
+            })),
+            progress,
+          })
+        : null,
+    [currentPaper, currentQuestions, progress, sessions],
+  );
+  const paperInput: ShenlunBankPaperProgress = {
+    activePaperId:
+      sessionReady && currentActiveSession ? (currentPaper?.paperId ?? null) : null,
+    activeQuestionId:
+      currentCoverage?.nextQuestionId ??
+      currentActiveSession?.lastQuestionId ??
+      null,
+    activeCovered: currentCoverage?.covered ?? 0,
+    activeTotal: currentCoverage?.total ?? currentQuestions.length,
+  };
   const methodDone =
     !method.available || method.readPages >= method.totalPages;
-  const phase: (typeof PATH_STEPS)[number]["key"] = !methodDone
-    ? "method"
-    : stats === null || stats.answered < stats.total
-      ? "bank"
-      : completedPapers < completePapers.length
-        ? "paper"
-        : "review";
 
   const errors = useShenlunHubErrors(SHENLUN_ERROR_PAPER_ID);
   const errorQuestions = useMemo(
@@ -136,47 +308,82 @@ export function ShenlunHubPage({
   );
 
   const next =
-    manifest !== null && stats !== null && methodReady
-      ? buildShenlunBankNextAction({ manifest, stats, method })
+    manifest !== null &&
+    stats !== null &&
+    methodReady &&
+    sessionReady &&
+    targetReady
+      ? buildShenlunBankNextAction({
+          manifest,
+          stats,
+          method,
+          paper: paperInput,
+        })
       : null;
+  const phase = next
+    ? resolveShenlunBankPhase(next.kind)
+    : methodDone
+      ? "bank"
+      : "method";
+
+  const isZero =
+    methodReady &&
+    ready &&
+    sessionReady &&
+    stats !== null &&
+    methodProgress !== null &&
+    stats.answered === 0 &&
+    stats.drafting === 0 &&
+    stats.pendingReviewPoints === 0 &&
+    stats.paperSessions.activeCount === 0 &&
+    stats.paperSessions.completedCount === 0 &&
+    methodProgress.read.done === 0 &&
+    methodProgress.selfTest.answered === 0 &&
+    methodProgress.guided.completed === 0 &&
+    methodProgress.guided.inProgress === 0;
+
+  const weakTop = useMemo(() => {
+    if (!manifest || !stats) return [];
+    return manifest.questions
+      .map((question) => ({
+        question,
+        count: stats.questionStates[question.questionKey]?.weakPointIds.length ?? 0,
+      }))
+      .filter((entry) => entry.count > 0)
+      .sort((left, right) => right.count - left.count)
+      .slice(0, 3);
+  }, [manifest, stats]);
 
   const header = (
-    <header className="space-y-3">
-      <div className="flex flex-wrap items-start justify-between gap-3">
-        <div>
-          <h1 className="text-xl font-semibold tracking-tight text-ink">
-            申论
-          </h1>
-          <p className="mt-1 text-sm text-muted">
-            江苏 A 类真题题库 + 方法论 · 一站式作答（材料同屏、自动保存、逐点自评）。
-          </p>
-        </div>
-        {manifest ? (
-          <div className="flex flex-wrap gap-2 text-[11px] text-muted">
-            <span className="rounded-[4px] border border-line px-2 py-1">
-              题库{" "}
-              <span className="tabular-nums text-ink">
-                {manifest.counts.questions}
-              </span>{" "}
-              题
-            </span>
-            <span className="rounded-[4px] border border-line px-2 py-1">
-              方法{" "}
-              <span className="tabular-nums text-ink">
-                {methodTutorial?.totalPages ?? 17}
-              </span>{" "}
-              节
-            </span>
-            <span className="rounded-[4px] border border-line px-2 py-1">
-              整卷{" "}
-              <span className="tabular-nums text-ink">
-                {manifest.counts.papers}
-              </span>{" "}
-              套（完整 {manifest.counts.completePapers}）
-            </span>
-          </div>
-        ) : null}
-      </div>
+    <header className="space-y-2">
+      <h1 className="text-xl font-semibold tracking-tight text-ink">申论</h1>
+      <p className="text-sm text-muted">
+        江苏 A 类真题题库 + 方法论 · 一站式作答（材料同屏、自动保存、逐点自评）。
+      </p>
+      {manifest ? (
+        <p className="text-[12px] text-muted">
+          <Link href="/shenlun/bank" prefetch={false} className="hover:text-ink">
+            题库 {manifest.counts.questions} 题
+          </Link>
+          {" · "}
+          <Link
+            href={method.basePath}
+            prefetch={false}
+            className="hover:text-ink"
+          >
+            方法 {methodTutorial?.totalPages ?? 17} 节
+          </Link>
+          {" · "}
+          <Link
+            href="/shenlun/papers"
+            prefetch={false}
+            className="hover:text-ink"
+          >
+            整卷 {manifest.papers.length} 年（{manifest.counts.completePapers} 套完整 +{" "}
+            {manifest.counts.partialPapers} 份部分卷）
+          </Link>
+        </p>
+      ) : null}
     </header>
   );
 
@@ -205,17 +412,29 @@ export function ShenlunHubPage({
   }
 
   return (
-    <div className="space-y-5">
+    <div className="space-y-4">
       {header}
+
+      {!(sessionReady && targetReady) ? (
+        <section
+          data-shenlun-session-loading
+          className="rounded-card border border-line bg-surface px-4 py-3 text-[11px] text-subtle"
+        >
+          正在读取整卷会话与目标卷…
+        </section>
+      ) : null}
 
       {next ? (
         <section
           data-shenlun-next
+          data-shenlun-zero={isZero ? "true" : undefined}
           className="rounded-card border border-accent/30 bg-accent/5 p-4"
         >
           <div className="flex flex-wrap items-center justify-between gap-3">
             <div className="min-w-0">
-              <p className="text-[11px] text-accent">下一步</p>
+              <p className="text-[11px] text-accent">
+                {isZero ? "从这里开始" : "下一步"}
+              </p>
               <p className="mt-0.5 text-sm font-medium text-ink">
                 {next.label}
               </p>
@@ -232,47 +451,56 @@ export function ShenlunHubPage({
               </Link>
             ) : null}
           </div>
+          {isZero ? (
+            <div className="mt-3 flex flex-wrap gap-2 border-t border-accent/20 pt-2">
+              <Link
+                href="/shenlun/q/jiangsu-a-2026/q1"
+                prefetch={false}
+                className="inline-flex min-h-8 items-center rounded-[4px] border border-line bg-surface px-2.5 text-[11px] text-muted hover:text-ink"
+              >
+                想直接练：2026 江苏 A 第一题
+              </Link>
+              <Link
+                href="/shenlun/papers/jiangsu-a-2026"
+                prefetch={false}
+                className="inline-flex min-h-8 items-center rounded-[4px] border border-line bg-surface px-2.5 text-[11px] text-muted hover:text-ink"
+              >
+                已有目标卷：开始整卷
+              </Link>
+            </div>
+          ) : null}
         </section>
       ) : null}
 
-      <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
-        <div data-shenlun-kpi="method">
-          <KpiCard
-            title="方法阅读"
-            value={methodReady ? `${method.readPages}` : "—"}
-            unit={`/ ${method.totalPages} 节`}
-            caption="本机 kg:tutorial:v1:shenlun-fangfa"
-          />
-        </div>
-        <div data-shenlun-kpi="answered">
-          <KpiCard
-            title="专项作答"
-            value={`${stats.answered}`}
-            unit={`/ ${stats.total} 题`}
-            caption="本机 kg:shenlun:v1 · 当前版本有 attempt"
-          />
-        </div>
-        <div data-shenlun-kpi="papers">
-          <KpiCard
-            title="整卷完成"
-            value={`${completedPapers}`}
-            unit={`/ ${completePapers.length} 套`}
-            caption="只算 4 题齐全的完整卷"
-          />
-        </div>
-        <div data-shenlun-kpi="weak">
-          <KpiCard
-            title="待改进"
-            value={`${stats.pendingReviewPoints}`}
-            unit="条"
-            caption="最新一稿 partial + missed 的要点/维度"
-          />
-        </div>
-      </div>
+      {sessionReady && targetReady && !isZero ? (
+        <section
+          data-shenlun-compact-progress
+          className="flex flex-wrap items-center gap-x-4 gap-y-1 rounded-card border border-line bg-surface px-4 py-2.5 text-[12px] text-muted"
+        >
+          <span data-shenlun-kpi="method" className="tabular-nums">
+            方法 {methodProgress?.read.done ?? method.readPages} /{" "}
+            {methodProgress?.read.total ?? method.totalPages} 节
+          </span>
+          <span data-shenlun-kpi="answered" className="tabular-nums">
+            题型覆盖 {stats.answered} / {stats.total} 题
+          </span>
+          <span
+            data-shenlun-kpi="papers"
+            className="tabular-nums"
+            title="整卷会话完成（5 套完整卷）"
+          >
+            整卷会话完成 {stats.paperSessions.completedCount} /{" "}
+            {completePapers.length} 套
+          </span>
+          <span data-shenlun-kpi="weak" className="tabular-nums">
+            待改进 {stats.pendingReviewPoints} 条
+          </span>
+        </section>
+      ) : null}
 
       <section
         data-shenlun-path={phase}
-        className="rounded-card border border-line bg-surface px-4 py-3"
+        className="rounded-card border border-line bg-surface px-4 py-2.5"
       >
         <div className="flex flex-wrap items-center gap-2">
           <span className="mr-1 text-[11px] text-subtle">学习路径</span>
@@ -296,21 +524,28 @@ export function ShenlunHubPage({
             </span>
           ))}
           <span className="ml-auto text-[10px] text-subtle">
-            不显示能力评分；方法 → 专项 → 整卷 → 复盘
+            专项 / 整卷是并行轨道；整卷按会话计
           </span>
         </div>
       </section>
 
-      <div className="grid gap-3 sm:grid-cols-2">
+      <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
         {TYPE_CARDS.map((type) => {
           const typeStats = stats.byType[type];
+          const percent =
+            typeStats.total > 0
+              ? Math.min(
+                  100,
+                  Math.round((typeStats.answered / typeStats.total) * 100),
+                )
+              : 0;
           return (
             <Link
               key={type}
               href={`/shenlun/bank?type=${encodeURIComponent(type)}`}
               prefetch={false}
               data-shenlun-type={type}
-              className="group rounded-card border border-line bg-surface p-4 transition-colors hover:border-accent/40"
+              className="group rounded-card border border-line bg-surface p-3 transition-colors hover:border-accent/40"
             >
               <div className="flex items-baseline justify-between gap-2">
                 <h2 className="text-sm font-semibold text-ink">{type}</h2>
@@ -318,64 +553,191 @@ export function ShenlunHubPage({
                   {typeStats.total} 题
                 </span>
               </div>
-              <p className="mt-2 text-[11px] tabular-nums text-muted">
-                已做 {typeStats.answered} · 已复盘 {typeStats.reviewed} ·
-                待自评 {typeStats.pending} · 待改进 {typeStats.weak}
+              <div
+                aria-hidden
+                className="mt-2 h-1.5 overflow-hidden rounded-full bg-surface-2"
+              >
+                <div
+                  className="h-full rounded-full bg-accent"
+                  style={{ width: `${percent}%` }}
+                />
+              </div>
+              <p className="mt-1.5 text-[12px] tabular-nums text-muted">
+                覆盖 {typeStats.answered}/{typeStats.total} · 待自评{" "}
+                {typeStats.pending} · 待改进 {typeStats.weak}
               </p>
-              <p className="mt-1 text-[10px] text-subtle">
-                专项口径，不并入整卷
+              <p className="mt-0.5 text-[11px] text-subtle">
+                题型覆盖（整卷题也计入）
               </p>
             </Link>
           );
         })}
       </div>
 
-      <section className="rounded-card border border-line bg-surface">
-        <details>
-          <summary className="cursor-pointer select-none px-4 py-3 text-[11px] text-muted hover:text-ink">
-            全部 {stats.total} 题（展开按题作答）
-          </summary>
-          <div className="border-t border-line px-4 py-1">
-            <ShenlunQuestionList
-              questions={manifest.questions}
-              states={stats.questionStates}
-            />
+      {currentPaper ? (
+        <section
+          data-shenlun-current-paper
+          data-shenlun-paper-id={currentPaper.paperId}
+          className="rounded-card border border-line bg-surface p-4"
+        >
+          <div className="flex flex-wrap items-start justify-between gap-3 border-b border-line pb-2">
+            <div className="min-w-0">
+              <p className="text-[11px] tracking-wide text-accent">当前整卷</p>
+              <h2 className="mt-0.5 text-sm font-semibold text-ink">
+                {currentPaper.title}
+              </h2>
+              <p className="mt-0.5 text-[12px] text-muted">
+                本卷题目覆盖{" "}
+                <span className="tabular-nums text-ink">
+                  {stats.byPaper[currentPaper.paperId]?.answered ?? 0}/
+                  {currentQuestions.length}
+                </span>
+                {" · "}
+                {currentActiveSession && currentCoverage
+                  ? `本次会话覆盖 ${currentCoverage.covered}/${currentCoverage.total}`
+                  : currentCompletedSession
+                    ? "整卷会话已完成"
+                    : "本次会话未开始"}
+              </p>
+            </div>
+            <div className="flex flex-wrap items-center gap-2">
+              {currentActiveSession ? (
+                <Link
+                  href={`/shenlun/papers/${currentPaper.paperId}`}
+                  prefetch={false}
+                  data-shenlun-paper-cta="continue"
+                  className="inline-flex min-h-9 items-center gap-1 rounded-[6px] border border-accent/40 bg-accent/10 px-3 text-[11px] font-medium text-accent hover:bg-accent/15"
+                >
+                  继续整卷
+                  <ArrowRight className="size-3" aria-hidden />
+                </Link>
+              ) : currentCompletedSession ? (
+                <Link
+                  href={`/shenlun/papers/${currentPaper.paperId}#shenlun-paper-review`}
+                  prefetch={false}
+                  data-shenlun-paper-cta="review"
+                  className="inline-flex min-h-9 items-center gap-1 rounded-[6px] border border-accent/40 bg-accent/10 px-3 text-[11px] font-medium text-accent hover:bg-accent/15"
+                >
+                  回整卷复盘
+                  <ArrowRight className="size-3" aria-hidden />
+                </Link>
+              ) : (
+                <Link
+                  href={`/shenlun/papers/${currentPaper.paperId}`}
+                  prefetch={false}
+                  data-shenlun-paper-cta="start"
+                  className="inline-flex min-h-9 items-center gap-1 rounded-[6px] border border-accent/40 bg-accent/10 px-3 text-[11px] font-medium text-accent hover:bg-accent/15"
+                >
+                  开始整卷
+                  <ArrowRight className="size-3" aria-hidden />
+                </Link>
+              )}
+              <Link
+                href="/shenlun/papers"
+                prefetch={false}
+                className="text-[11px] text-muted underline decoration-line underline-offset-4 hover:text-ink"
+              >
+                全部整卷
+              </Link>
+            </div>
           </div>
-        </details>
-      </section>
-
-      <Panel
-        title="整卷"
-        description={`${manifest.papers.length} 个年份 · 完整 ${manifest.counts.completePapers} 套；部分卷如实标注缺题`}
-        bodyClassName="px-4 py-1"
-        actions={
-          <Link
-            href="/shenlun/papers"
-            prefetch={false}
-            className="inline-flex items-center gap-1 text-[11px] text-accent hover:underline"
-          >
-            全部整卷
-            <ArrowRight className="size-3" aria-hidden />
-          </Link>
-        }
-      >
-        <ShenlunPaperList papers={manifest.papers} byPaper={stats.byPaper} />
-      </Panel>
+          <div className="mt-2 flex flex-wrap gap-2">
+            {currentQuestions.map((question) => {
+              const questionId = question.questionKey.split("/")[1] ?? "";
+              const state = stats.questionStates[question.questionKey];
+              return (
+                <Link
+                  key={question.questionKey}
+                  href={`/shenlun/q/${question.paperId}/${questionId}${
+                    currentActiveSession ? "?from=paper" : ""
+                  }`}
+                  prefetch={false}
+                  className="inline-flex min-h-10 items-center gap-1.5 rounded-[4px] border border-line bg-surface-2 px-2 text-[12px] text-muted hover:text-ink"
+                >
+                  <span
+                    aria-hidden
+                    className={cn(
+                      "size-2 rounded-full border",
+                      dotClass(state?.stage),
+                    )}
+                  />
+                  第{ordinalLabel(question.ordinal)}题
+                  <span className="text-[10px] text-subtle">
+                    {question.questionType}
+                  </span>
+                </Link>
+              );
+            })}
+          </div>
+        </section>
+      ) : !(sessionReady && targetReady) ? (
+        <section
+          data-shenlun-current-paper-loading
+          className="rounded-card border border-line bg-surface p-4 text-[11px] text-subtle"
+        >
+          正在读取当前整卷…
+        </section>
+      ) : null}
 
       <HubMethodGrid
         tutorial={methodTutorial}
-        progress={
-          methodTutorial && methodReady
-            ? (progressByKey[methodTutorial.tutorialKey] ?? null)
-            : null
-        }
+        progress={methodPageProgress}
+        guidedByPageId={guided?.byPageId}
+        mode="summary"
+        summary={methodSummary}
       />
 
-      <div className="grid gap-4 lg:grid-cols-2">
-        <HubPlanChecklist
-          methodAvailable={methodTutorial?.available === true}
-          basePath={method.basePath}
-        />
+      <div className="grid gap-4 lg:grid-cols-3">
+        <section
+          data-hub-weak-summary
+          className="rounded-card border border-line bg-surface p-4"
+        >
+          <div className="flex items-center justify-between border-b border-line pb-2">
+            <h2 className="text-sm font-semibold text-ink">待改进 Top 3</h2>
+            <span className="text-[11px] tabular-nums text-muted">
+              {stats.pendingReviewPoints} 条
+            </span>
+          </div>
+          {weakTop.length > 0 ? (
+            <ul className="mt-2 space-y-1.5">
+              {weakTop.map(({ question, count }) => {
+                const questionId = question.questionKey.split("/")[1] ?? "";
+                return (
+                  <li key={question.questionKey}>
+                    <Link
+                      href={`/shenlun/q/${question.paperId}/${questionId}`}
+                      prefetch={false}
+                      className="flex min-h-10 items-center justify-between gap-2 rounded-[4px] border border-line bg-surface-2/50 px-2 py-1.5 text-[12px] text-muted hover:text-ink"
+                    >
+                      <span className="min-w-0 truncate">
+                        {question.year} · 第{ordinalLabel(question.ordinal)}题 ·{" "}
+                        {question.questionType}
+                      </span>
+                      <span className="shrink-0 tabular-nums text-negative">
+                        {count} 条
+                      </span>
+                    </Link>
+                  </li>
+                );
+              })}
+            </ul>
+          ) : (
+            <p className="mt-2 text-[11px] leading-5 text-subtle">
+              暂无待改进。完成一次逐项自评后，这里只显示最新一稿的
+              partial / missed。
+            </p>
+          )}
+          <Link
+            href="/shenlun/bank"
+            prefetch={false}
+            className="mt-2 inline-flex text-[10px] text-accent underline decoration-line underline-offset-4 hover:text-ink"
+          >
+            去题库逐题复盘
+          </Link>
+        </section>
+
+        <HubPlanSummary basePath={method.basePath} />
+
         <div className="space-y-3">
           {errors.storageError ? (
             <HubStorageError
@@ -388,52 +750,32 @@ export function ShenlunHubPage({
             errors={errors.value}
             questions={errorQuestions}
             methodAvailable={methodTutorial?.available === true}
+            limit={3}
+            compact
           />
         </div>
       </div>
 
-      <section className="rounded-card border border-line bg-surface p-4">
-        <div className="flex items-start gap-3">
-          <ClipboardList
-            className="mt-0.5 size-4 shrink-0 text-subtle"
-            aria-hidden
-          />
-          <div className="min-w-0">
-            <h2 className="text-sm font-semibold text-ink">口径与入口</h2>
-            <p className="mt-1 text-[11px] leading-5 text-subtle">
-              专项与整卷分别聚合、分别上屏；方法阅读只代表打开过，
-              不包装成能力比例。旧入口{" "}
-              <code className="text-muted">/tutorials/shenlun*</code> 仍可访问。
-            </p>
-            <div className="mt-2 flex flex-wrap gap-2">
-              <Link
-                href="/shenlun/bank"
-                prefetch={false}
-                className="inline-flex items-center gap-1 rounded-[4px] border border-line px-2 py-1 text-[10px] text-muted hover:text-ink"
-              >
-                <BookOpenText className="size-3" aria-hidden />
-                题型专项
-              </Link>
-              <Link
-                href="/shenlun/papers"
-                prefetch={false}
-                className="inline-flex items-center gap-1 rounded-[4px] border border-line px-2 py-1 text-[10px] text-muted hover:text-ink"
-              >
-                <FileText className="size-3" aria-hidden />
-                整卷列表
-              </Link>
-              <Link
-                href={method.basePath}
-                prefetch={false}
-                className="inline-flex items-center gap-1 rounded-[4px] border border-line px-2 py-1 text-[10px] text-muted hover:text-ink"
-              >
-                <Target className="size-3" aria-hidden />
-                方法论目录
-              </Link>
-            </div>
-          </div>
-        </div>
-      </section>
+      <footer className="flex flex-wrap items-center gap-x-4 gap-y-2 rounded-card border border-line bg-surface px-4 py-2.5 text-[11px] text-subtle">
+        <ClipboardList className="size-3.5" aria-hidden />
+        <Link href="/shenlun/bank" prefetch={false} className="hover:text-ink">
+          题型题库 28 题
+        </Link>
+        <Link href="/shenlun/papers" prefetch={false} className="hover:text-ink">
+          整卷 {manifest.papers.length} 个年份 · {manifest.counts.completePapers} 套完整 +{" "}
+          {manifest.counts.partialPapers} 份部分卷
+        </Link>
+        <Link
+          href={method.basePath}
+          prefetch={false}
+          className="hover:text-ink"
+        >
+          方法论 17 节
+        </Link>
+        <span className="ml-auto">
+          阅读只代表打开过，不包装成能力比例
+        </span>
+      </footer>
 
       {!ready ? (
         <p className="text-xs text-subtle">正在读取本机作答记录…</p>

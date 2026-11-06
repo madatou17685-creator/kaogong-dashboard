@@ -16,11 +16,13 @@ export function MobileOutlineDrawer({
   currentPageId,
   basePath,
   chapterBadges = {},
+  compactOutline = false,
 }: {
   index: TutorialIndex;
   currentPageId: string;
   basePath: string;
   chapterBadges?: Record<string, OutlineChapterBadge[]>;
+  compactOutline?: boolean;
 }) {
   const [open, setOpen] = useState(false);
   const triggerRef = useRef<HTMLButtonElement | null>(null);
@@ -97,13 +99,17 @@ export function MobileOutlineDrawer({
         aria-controls="tutorial-outline-drawer"
         aria-label="打开教程目录"
         title="打开教程目录"
-        className="inline-flex size-11 items-center justify-center rounded-[6px] border border-line bg-surface text-muted hover:bg-surface-2 hover:text-ink lg:hidden"
+        className={`inline-flex size-11 items-center justify-center rounded-[6px] border border-line bg-surface text-muted hover:bg-surface-2 hover:text-ink ${
+          compactOutline ? "xl:hidden" : "lg:hidden"
+        }`}
       >
         <Menu className="size-4" aria-hidden />
       </button>
 
       {open ? (
-        <div className="fixed inset-0 z-50 lg:hidden">
+        <div
+          className={`fixed inset-0 z-50 ${compactOutline ? "xl:hidden" : "lg:hidden"}`}
+        >
           <div
             aria-hidden
             onClick={() => setOpen(false)}

@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import { PageNav } from "@/components/tutorial/page-nav";
 import { PageLearningStatus } from "@/components/tutorial/page-learning-status";
+import type { PageGuidedStatusInput } from "@/components/tutorial/page-learning-status";
 import type { TutorialIndexPage } from "@kg/tutorial";
 import type { TutorialLearningBlock } from "@/lib/tutorial-learning";
 import { cn } from "@/lib/cn";
@@ -27,6 +28,7 @@ export function SectionRail({
   prev,
   next,
   emptyStatusLabel,
+  guided = null,
 }: {
   pageId: string;
   basePath: string;
@@ -35,6 +37,8 @@ export function SectionRail({
   prev: TutorialIndexPage | null;
   next: TutorialIndexPage | null;
   emptyStatusLabel?: string;
+  /** 与 ReaderToolbar 同一份带做状态，避免右栏还显示旧“无互动”。 */
+  guided?: PageGuidedStatusInput | null;
 }) {
   const [activeBlockId, setActiveBlockId] = useState<string | null>(
     sectionNavItems[0]?.targetBlockId ?? null,
@@ -113,6 +117,7 @@ export function SectionRail({
           interactiveBlocks={interactiveBlocks}
           className="mt-1.5"
           emptyLabel={emptyStatusLabel}
+          guided={guided}
         />
       </div>
 

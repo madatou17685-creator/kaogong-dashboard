@@ -249,13 +249,13 @@ lsof -nP -iTCP:3108 -sTCP:LISTEN                                                
 ## 9. 验收
 
 ```bash
-npm test          # 纯函数单测：486/486
-npm run verify    # 数据基线：304/304（RPT 组需要网络 + 有效 cookie；教程/题库内容缺失时 skip）
+npm test          # 纯函数单测：580/580
+npm run verify    # 数据基线：310/324（14 条既有 HIS/M2/M4 数据漂移；RPT 组需要网络 + 有效 cookie）
 npm run typecheck
 npm run build
 ```
 
-分组：`RPT 9 / HIS 8 / SES 11 / ANS 12 / SNP 9 / ERR 4 / INV 5 / RTY 5 / M2 38 / M4 11 / M5 4 / WEB 7 / TUT 17 / YAN 17 / XSL 20 / LUN 19 / TX 22 / SL 22 / SLM 23 / SLN 18 / SLH 5 / M15 5 / SS 14 = 305`。
+分组：`RPT 9 / HIS 8 / SES 11 / ANS 12 / SNP 9 / ERR 4 / INV 5 / RTY 5 / M2 38 / M4 11 / M5 4 / WEB 7 / TUT 17 / YAN 17 / XSL 20 / LUN 19 / TX 22 / SL 22 / SLM 24 / SLN 18 / SLH 5 / SBL 8 / SLX 10 / M15 5 / SS 14 = 324`。
 
 教程单独验收：
 
@@ -287,8 +287,8 @@ npm run verify -- --only='!RTY'
 npm run suansuan:build -- --source "/Users/faust/Downloads/考公资料/速算练习"
 
 # 断言与 E2E（3108 已启动时）
-npm run verify -- --only=SS      # 13/13
-npm run verify                   # 304/304
+npm run verify -- --only=SS      # 14/14
+npm run verify                   # 310/324（14 条既有漂移）
 npm run e2e:suansuan -- --base=http://127.0.0.1:3108 --out=docs/evidence/m20/e2e.json
 
 # 答题区「草稿」：题干卡片上直接手写演算（触控笔/鼠标/手指）；换题清空，只在本组内存（M20.6）

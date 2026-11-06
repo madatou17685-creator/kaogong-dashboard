@@ -5,6 +5,15 @@
 > 适用路由：`/shenlun`、`/shenlun/bank`、`/shenlun/q/[paperId]/[questionId]`、
 > `/shenlun/papers`、`/shenlun/papers/[paperId]`、`/shenlun/method`
 
+## 0. M24 更新（2026-11-06）
+
+- manifest 的 `ShenlunBankManifestQuestion` 新增派生 `answerOrigin`（来自 `entry.source.answerOrigin`），**不参与 questionHash**；28 题 hash 逐题 0 差异。
+- 2026 参考只在 UI 显示映射：`小马哥方法·改写` / `白鹭方法·改写` / `网络公开解析（唐棣）`；不改 references 源 JSON、organization/notes。
+- bank 列表对 `answerOrigin === "public-analysis"` 的题显示「公开解析」chip；题型筛选隐藏 0 题类型（不再显示「提出对策 0」）。
+- 列表口径：`题型覆盖（整卷题也计入）`；作文题显示「复盘 x/y 项」，非作文保留「要点」。
+- 单题页加载期不再闪 0：本地进度未就绪时显示「正在读取本机作答记录…」。
+- 计划第 4 周链接只做渲染映射，跟随目标卷；不改 `SHENLUN_PLAN_WEEKS` 原文。
+
 ## 1. 目录与职责
 
 ```

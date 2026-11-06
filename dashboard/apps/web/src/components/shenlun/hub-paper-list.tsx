@@ -2,7 +2,11 @@
 
 import Link from "next/link";
 import type { ShenlunBankManifestPaper } from "@kg/tutorial";
-import type { ShenlunBankPaperStats } from "@/lib/shenlun-bank-stats";
+import type {
+  ShenlunBankPaperSessionStats,
+  ShenlunBankPaperStats,
+} from "@/lib/shenlun-bank-stats";
+import type { ShenlunQuestionState } from "@/lib/shenlun-learning";
 import { cn } from "@/lib/cn";
 
 const MISSING_LABELS: Record<string, string> = {
@@ -12,12 +16,35 @@ const MISSING_LABELS: Record<string, string> = {
   q4: "第四题",
 };
 
+const SESSION_LABELS = {
+  "not-started": "会话未开始",
+  active: "会话进行中",
+  completed: "会话已完成",
+} as const;
+
+function titleWithoutYear(year: number, title: string): string {
+  return title.replace(new RegExp(`^${year}\\s*年?\\s*`, "u"), "");
+}
+
+function dotClass(stage: ShenlunQuestionState["stage"] | undefined): string {
+  if (!stage || stage === "not-started") return "border-line bg-surface-2";
+  if (stage === "drafting") return "border-warning/50 bg-warning/20";
+  if (stage === "reviewing") return "border-accent/50 bg-accent/20";
+  if (stage === "ready-to-revise") return "border-negative/50 bg-negative/20";
+  if (stage === "reviewed") return "border-positive/50 bg-positive/20";
+  return "border-line bg-surface-2";
+}
+
 export function ShenlunPaperList({
   papers,
   byPaper,
+  sessions,
+  states,
 }: {
   papers: readonly ShenlunBankManifestPaper[];
   byPaper: Record<string, ShenlunBankPaperStats>;
+  sessions?: ShenlunBankPaperSessionStats;
+  states?: Record<string, ShenlunQuestionState>;
 }) {
   return (
     <ul className="divide-y divide-line">
@@ -31,6 +58,10 @@ export function ShenlunPaperList({
             : paper.complete
               ? "完整卷"
               : "部分卷";
+        const sessionState = sessions?.byPaper[paper.paperId] ?? "not-started";
+        const sessionLabel = paper.complete
+          ? SESSION_LABELS[sessionState]
+          : "按题练习";
         return (
           <li key={paper.paperId}>
             <Link
@@ -42,9 +73,9 @@ export function ShenlunPaperList({
                 <p className="text-sm font-medium text-ink">
                   <span className="tabular-nums text-muted">{paper.year}</span>
                   <span className="mx-2 text-subtle">·</span>
-                  {paper.title}
+                  {titleWithoutYear(paper.year, paper.title)}
                 </p>
-                <p className="mt-0.5 text-[11px] text-subtle">
+                <p className="mt-0.5 text-[12px] text-subtle">
                   收录 {paper.questionKeys.length} 题
                   {paper.complete
                     ? ""
@@ -53,10 +84,22 @@ export function ShenlunPaperList({
                         .join("、")}）`}
                 </p>
               </div>
-              <div className="flex shrink-0 items-center gap-3 text-[11px]">
-                <span className="tabular-nums text-muted">
-                  已做 {answered}/{total}
+              <div className="flex shrink-0 flex-wrap items-center gap-x-3 gap-y-1 text-[12px]">
+                <span className="flex items-center gap-1" aria-hidden>
+                  {paper.questionKeys.map((questionKey) => (
+                    <span
+                      key={questionKey}
+                      className={cn(
+                        "size-2 rounded-full border",
+                        dotClass(states?.[questionKey]?.stage),
+                      )}
+                    />
+                  ))}
                 </span>
+                <span className="tabular-nums text-muted">
+                  本卷覆盖 {answered}/{total}
+                </span>
+                <span className="text-[11px] text-subtle">{sessionLabel}</span>
                 <span
                   className={cn(
                     "rounded-[4px] border px-1.5 py-0.5",

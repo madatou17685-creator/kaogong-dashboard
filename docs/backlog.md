@@ -482,3 +482,29 @@ T10.6 已把言语互动题从 102 道补到 **142 道**；144 道内容 = **142
 - **带做与错题/计划自动联动（2026-11-05，M23.7）**：当前带做完成只写 `kg:shenlun-method-guide:v1`，不写错题库、不写 4 周计划、不生成 `attempt`。若要做「带做错步自动进错题」，需先定义错题归因字段与用户授权，不能把 draft 自对照当客观错题。
 - **跨设备同步（2026-11-05，M23.7）**：带做、已读、自测与正式作答均只在本机 localStorage。要做同步需先有账号/服务端存储与冲突合并策略，本轮不做。
 - **AI 批改 / 自动定档（2026-11-05，M23.7）**：带做 draft 不做字符串匹配评分，也不做四类文自动定档、能力正确率或掌握度。AI 批改需另行评估成本、隐私与误导风险，不由 M23 顺手引入。
+
+## 申论 M24 Session A（2026-11-06）
+
+- **复盘高度压缩的取舍**：为把 2025 Q1 复盘从 4280px 降到 **2869px**（1440），`RubricPointRow` 的材料证据与「错因/备注」、整段「作答历史」改为默认折叠，状态按钮常显；篇章维度行的「对照本篇作答」改为指向上方「我的答案」。若后续希望证据默认展开，需要重新评估 ≤3000px 验收或改为两栏布局。
+- **e2e:shenlun-bank 契约反转**：第 2 步由「写作期证据 >0」改为「写作期证据 =0」，保留 material panel/paragraph/desktopAside 检查；这是 M24.2 防泄题的必然结果，不是放宽断言。提交后证据恢复由 `e2e:shenlun-experience` 覆盖。
+- **1024 统计卡为 2 列**：容器宽度不足 680 时按 2 列（≥360）或 1 列（<360），不强行 3 列；验收只要求「不竖排」。
+- **1440 短题单列 698px（经确认偏差，2026-11-06）**：任务书写「短题默认分栏」，但 1440 保留 380px 材料栏后双栏会把 textarea 压回约 341px。经用户确认保留单列 698px；分栏阈值仍 720，仅更宽容器（约 ≥1536）自然分栏。未改任务书验收文字，后续若要并排需重新评估材料栏宽度或断点。
+- **方法论自测解析保持收起**：提交后仍显示「展开解析」，不自动展开；其他教程保持原行为。
+
+## 申论 M24 Session B（2026-11-06）
+
+- **Hub 不保留隐藏 28 题列表**：按用户要求删除 Hub 的 28 题全量/DOM，旧 `e2e-shenlun-bank` 第 1 步改为 Hub 入口 + 新步骤到 `/shenlun/bank` 断言 28 个唯一题目链接；Hub 只保留当前整卷 4 个题号。
+- **旧 e2e Hub 断言迁移**：`e2e-shenlun` 900–1070 / 1529–1583 的 q1 行「已复盘 / 要点 5/5 / 待自评 4 点 / 需重做」迁到 `/shenlun/bank`；Hub 只检查 `data-shenlun-kpi`、`data-shenlun-next`、`data-shenlun-type` 等稳定标记。
+- **下一步优先级更新**：M24.7 按任务书 §5.5 把「未自评/草稿」放在「方法未读」前；旧 `e2e-shenlun` 的「下一步优先方法未读」步骤改为「有草稿时优先继续草稿」，这是产品优先级变更，不是放宽断言。
+- **当前整卷卡**：M24.5 默认最新完整卷 2026；M24.6 起优先 active paper session，没有 active 才回 2026。Hub 的「继续整卷」在 active 时指回当前会话卷（e2e 实测 2025）。
+- **整卷会话覆盖口径**：只算 `submittedAt >= session.startedAt` 且 questionHash/rubricVersion 与当前题库一致的 attempt；stale 旧稿不计入本次会话。整卷完成仍只由用户点击「完成整卷」，不自动交卷/评分。
+- **Session C 已完成（2026-11-06）**：M24.9 目标卷/方法复习入口/错题标签、M24.10 2026 标签与文案收口、M24.11 排版/a11y/1024 阅读宽度、M24.12 最终验收、截图与文档收口均已完成。未 commit。
+- **Session B 补丁（2026-11-06）**：Hub 零状态只在 sessionReady 且 `paperSessions.activeCount/completedCount` 都为 0 时显示；`next`/`currentPaper` 等待 sessionReady，currentPaper 依次取 active session、最近 completed session、默认 2026。e2e 覆盖「开始 2025 不答题回 Hub」与「完成后当前卷仍 2025 + 回整卷复盘」。Hub footer 的「整卷 10 套」与错题本 2025 标签已在 Session C 修复；`method-selftest` 现指向自测最多的页面并显示页码。
+
+## 申论 M24 Session C（2026-11-06）
+
+- **M24 已完成**：M24.1–M24.12 全部落地；SLX 10/10、e2e 172/172、旧 e2e 163/102/162、verify 310/324（同 14 条既有漂移）、responsive 60/60、a11y 122 页 0 失败、screenshots 267/267、28 题 hash 0 差异。
+- **target 常量维护**：`SHENLUN_COMPLETE_PAPER_IDS` 固定 5 套完整卷，SLX-10 会与 manifest 的 complete papers 对照；若以后新增完整卷，必须同步常量与测试。
+- **2026 标签**：只做 UI 映射 + manifest 派生 `answerOrigin`；references 源数据未改。若以后要改 organization/notes，必须先接受 questionHash 变化并重做旧 attempt。
+- **1024 阅读**：只有 `shenlun-fangfa` 在 1024–1279 收起左目录，其他教程保持 ReaderShell 原行为；若要做全局阅读宽度改造，需另开任务并重跑 TUT/E2E。
+- **明确延期**：M25 per-attempt context 双轨、M20 跨卷复习中心、AI 批改、2026 内容补齐、旧路由 308、导出 Word/PDF、跨设备同步。

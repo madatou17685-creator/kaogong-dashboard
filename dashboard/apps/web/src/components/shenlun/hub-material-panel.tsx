@@ -16,12 +16,15 @@ export function ShenlunMaterialPanel({
   questionMaterialIds,
   evidenceParagraphIds,
   showAll = false,
+  showEvidenceLegend = false,
 }: {
   materials: readonly ShenlunMaterial[];
   questionMaterialIds: readonly string[];
   evidenceParagraphIds: readonly string[];
   /** 作文题默认展开全卷材料：legacy 2025 q4 的 materialIds 只有 m7，保持哈希不变 */
   showAll?: boolean;
+  /** 复盘期显示绿色证据图例；写作期传 false */
+  showEvidenceLegend?: boolean;
 }) {
   const evidenceSet = useMemo(
     () => new Set(evidenceParagraphIds),
@@ -62,6 +65,14 @@ export function ShenlunMaterialPanel({
 
   return (
     <div className="space-y-4" data-shenlun-material-panel>
+      {showEvidenceLegend && evidenceSet.size > 0 ? (
+        <p
+          data-shenlun-evidence-legend
+          className="rounded-[4px] border border-accent/30 bg-accent/5 px-2 py-1.5 text-[10px] leading-4 text-muted"
+        >
+          绿色 = 参考要点对应材料（复盘用）
+        </p>
+      ) : null}
       {questionMaterials.map((material) => (
         <MaterialSection
           key={material.materialId}

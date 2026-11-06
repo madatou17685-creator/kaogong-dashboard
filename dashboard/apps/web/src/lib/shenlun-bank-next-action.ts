@@ -19,17 +19,42 @@ export interface ShenlunBankMethodProgress {
   defaultPageId: string | null;
   lastPageId: string | null;
   lastPageNumber: number | null;
+  /** 可选：M24.7 起用于自测/带做分支；旧调用不传时保持旧行为。 */
+  selfTest?: {
+    answered: number;
+    total: number;
+    pageId: string | null;
+    pageNumber?: number | null;
+  };
+  guided?: {
+    completed: number;
+    total: number;
+    inProgress: number;
+    nextPageId: string | null;
+  };
+}
+
+export interface ShenlunBankPaperProgress {
+  activePaperId: string | null;
+  activeQuestionId: string | null;
+  activeCovered: number;
+  activeTotal: number;
 }
 
 export type ShenlunBankNextActionKind =
   | "method-start"
   | "method-continue"
+  | "method-guided"
+  | "method-selftest"
   | "shenlun-draft"
   | "shenlun-review"
   | "shenlun-revise"
   | "shenlun-rework"
   | "shenlun-start"
   | "start-paper"
+  | "paper-start"
+  | "paper-continue"
+  | "coverage-start"
   | "shenlun-retest"
   | "empty";
 
@@ -44,6 +69,8 @@ export interface ShenlunBankNextActionInput {
   manifest: ShenlunBankManifest;
   stats: ShenlunBankStats;
   method: ShenlunBankMethodProgress;
+  /** 可选：传了才启用 M24.7 新优先级；不传保持旧 9 分支。 */
+  paper?: ShenlunBankPaperProgress;
 }
 
 const ORDINALS = ["一", "二", "三", "四", "五", "六"];
@@ -72,6 +99,13 @@ function findQuestion(
 }
 
 export function buildShenlunBankNextAction(
+  input: ShenlunBankNextActionInput,
+): ShenlunBankNextAction {
+  if (!input.paper) return buildLegacyNextAction(input);
+  return buildPaperAwareNextAction(input);
+}
+
+function buildLegacyNextAction(
   input: ShenlunBankNextActionInput,
 ): ShenlunBankNextAction {
   const { manifest, stats, method } = input;
@@ -203,4 +237,210 @@ export function buildShenlunBankNextAction(
     detail: "题库里没有可推荐的动作",
     href: null,
   };
+}
+
+/**
+ * M24.7 新优先级（只有传入 paper 时启用）：
+ *   active paper > 草稿 > 未自评 > 待改进 > 方法未读 > 带做进行中 >
+ *   没有完成过整卷 → 第一套整卷 > 自测未答完 → 自测 >
+ *   完成过整卷但完整卷未全做 → 下一套整卷 > 题型覆盖未完成 → 题库 > 闭卷重做。
+ */
+function buildPaperAwareNextAction(
+  input: ShenlunBankNextActionInput,
+): ShenlunBankNextAction {
+  const { manifest, stats, method, paper } = input;
+  if (!paper) return buildLegacyNextAction(input);
+
+  const completePapers = manifest.papers.filter((item) => item.complete);
+  const completedPaperIds = stats.paperSessions.completedPaperIds;
+  const completedSet = new Set(completedPaperIds);
+  const completedCount = stats.paperSessions.completedCount;
+
+  if (paper.activePaperId) {
+    const active = completePapers.find(
+      (item) => item.paperId === paper.activePaperId,
+    );
+    if (active) {
+      return {
+        kind: "paper-continue",
+        label: "继续整卷",
+        detail: `${active.year} 江苏 A · 本次会话 ${paper.activeCovered}/${paper.activeTotal} 题`,
+        href: `/shenlun/papers/${active.paperId}`,
+      };
+    }
+  }
+
+  const drafting = findQuestion(
+    manifest,
+    stats,
+    (state) => state?.stage === "drafting",
+  );
+  if (drafting) {
+    return {
+      kind: "shenlun-draft",
+      label: "继续草稿",
+      detail: `${questionDetail(drafting)} · 有未提交草稿`,
+      href: questionHref(drafting),
+    };
+  }
+
+  const reviewing = findQuestion(
+    manifest,
+    stats,
+    (state) => state?.stage === "reviewing",
+  );
+  if (reviewing) {
+    return {
+      kind: "shenlun-review",
+      label: "完成自评",
+      detail: `${questionDetail(reviewing)} · 还有未评条目`,
+      href: questionHref(reviewing),
+    };
+  }
+
+  const revise = findQuestion(
+    manifest,
+    stats,
+    (state) => state?.stage === "ready-to-revise",
+  );
+  if (revise) {
+    return {
+      kind: "shenlun-revise",
+      label: "改写薄弱点",
+      detail: `${questionDetail(revise)} · 上一稿有 partial / missed`,
+      href: questionHref(revise),
+    };
+  }
+
+  if (method.available && method.readPages < method.totalPages) {
+    const started = method.readPages > 0;
+    const pageId = started
+      ? (method.lastPageId ?? method.defaultPageId)
+      : method.defaultPageId;
+    return {
+      kind: started ? "method-continue" : "method-start",
+      label: started ? "继续读方法" : "开始读方法",
+      detail: started
+        ? `已读 ${method.readPages}/${method.totalPages} 节；先读完方法，再进题库`
+        : `方法共 ${method.totalPages} 节，从第 1 节开始`,
+      href: pageId ? `${method.basePath}/${pageId}` : null,
+    };
+  }
+
+  if (method.guided && method.guided.inProgress > 0) {
+    return {
+      kind: "method-guided",
+      label: "继续带做",
+      detail: `带做进行中 ${method.guided.completed}/${method.guided.total} 节；先完成本节步骤`,
+      href: method.guided.nextPageId
+        ? `${method.basePath}/${method.guided.nextPageId}`
+        : method.basePath,
+    };
+  }
+
+  if (completePapers.length > 0 && completedCount === 0) {
+    const first = completePapers[0];
+    if (first) {
+      return {
+        kind: "paper-start",
+        label: "开始第 1 套整卷",
+        detail: `${first.year} 江苏 A · ${first.questionKeys.length} 题完整卷；从整卷概览开始`,
+        href: `/shenlun/papers/${first.paperId}`,
+      };
+    }
+  }
+
+  if (
+    method.selfTest &&
+    method.selfTest.answered < method.selfTest.total
+  ) {
+    return {
+      kind: "method-selftest",
+      label: "做方法自测",
+      detail: `已答 ${method.selfTest.answered}/${method.selfTest.total} 道${
+        method.selfTest.pageNumber
+          ? `；先做第 ${method.selfTest.pageNumber} 节自测`
+          : ""
+      }`,
+      href: method.selfTest.pageId
+        ? `${method.basePath}/${method.selfTest.pageId}`
+        : method.basePath,
+    };
+  }
+
+  if (completedCount > 0 && completedCount < completePapers.length) {
+    const nextPaper = completePapers.find(
+      (item) => !completedSet.has(item.paperId),
+    );
+    if (nextPaper) {
+      return {
+        kind: "paper-start",
+        label: "开始下一套整卷",
+        detail: `已完成 ${completedCount}/${completePapers.length} 套；下一套 ${nextPaper.year} 江苏 A`,
+        href: `/shenlun/papers/${nextPaper.paperId}`,
+      };
+    }
+  }
+
+  if (stats.answered < stats.total) {
+    return {
+      kind: "coverage-start",
+      label: "去题库补题型覆盖",
+      detail: `${stats.answered}/${stats.total} 题有当前版本作答；按题型逐题补齐`,
+      href: "/shenlun/bank",
+    };
+  }
+
+  const reviewed = findQuestion(
+    manifest,
+    stats,
+    (state) => state?.stage === "reviewed",
+  );
+  if (reviewed) {
+    return {
+      kind: "shenlun-retest",
+      label: "闭卷重做",
+      detail: `${questionDetail(reviewed)} · 当前版本已复盘`,
+      href: questionHref(reviewed),
+    };
+  }
+
+  return {
+    kind: "empty",
+    label: "暂无动作",
+    detail: "题库里没有可推荐的动作",
+    href: null,
+  };
+}
+
+export type ShenlunBankPhase = "method" | "bank" | "paper" | "review";
+
+/** Hub 阶段条直接从 next-action kind 派生，避免另写一套 if。 */
+export function resolveShenlunBankPhase(
+  kind: ShenlunBankNextActionKind,
+): ShenlunBankPhase {
+  if (
+    kind === "method-start" ||
+    kind === "method-continue" ||
+    kind === "method-guided" ||
+    kind === "method-selftest"
+  ) {
+    return "method";
+  }
+  if (
+    kind === "paper-start" ||
+    kind === "paper-continue" ||
+    kind === "start-paper"
+  ) {
+    return "paper";
+  }
+  if (
+    kind === "shenlun-review" ||
+    kind === "shenlun-revise" ||
+    kind === "shenlun-rework" ||
+    kind === "shenlun-retest"
+  ) {
+    return "review";
+  }
+  return "bank";
 }

@@ -169,12 +169,24 @@ function ReviewItemCard({ item }: { item: TutorialReviewItem }) {
 
 export function ReviewCenter({
   catalog,
+  initialTutorial = null,
+  initialTab = "pending",
 }: {
   catalog: TutorialLearningCatalog;
+  initialTutorial?: string | null;
+  initialTab?: TutorialReviewKind;
 }) {
   const { ready, review } = useTutorialLearning(catalog);
-  const [tab, setTab] = useState<TutorialReviewKind>("pending");
-  const [tutorialFilter, setTutorialFilter] = useState("all");
+  const [tab, setTab] = useState<TutorialReviewKind>(initialTab);
+  const [tutorialFilter, setTutorialFilter] = useState(() =>
+    initialTutorial &&
+    catalog.tutorials.some(
+      (tutorial) =>
+        tutorial.tutorialKey === initialTutorial && tutorial.available,
+    )
+      ? initialTutorial
+      : "all",
+  );
 
   const availableTutorials = useMemo(
     () => catalog.tutorials.filter((tutorial) => tutorial.available),
@@ -214,6 +226,7 @@ export function ReviewCenter({
           </label>
           <select
             id="review-tutorial-filter"
+            data-review-tutorial-filter
             value={tutorialFilter}
             onChange={(event) => setTutorialFilter(event.target.value)}
             className="rounded-[6px] border border-line bg-surface px-2 py-1.5 text-[11px] text-ink focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"

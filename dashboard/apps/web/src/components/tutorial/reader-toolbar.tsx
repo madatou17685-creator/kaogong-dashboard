@@ -15,7 +15,10 @@ import {
   X,
 } from "lucide-react";
 import { MobileOutlineDrawer } from "@/components/tutorial/mobile-outline-drawer";
-import { PageLearningStatus } from "@/components/tutorial/page-learning-status";
+import {
+  PageLearningStatus,
+  type PageGuidedStatusInput,
+} from "@/components/tutorial/page-learning-status";
 import { TutorialSearch } from "@/components/tutorial/search-dialog";
 import { useTutorialProgress } from "@/components/tutorial/use-tutorial-progress";
 import type { OutlineChapterBadge } from "@/components/tutorial/outline";
@@ -60,6 +63,8 @@ export function ReaderToolbar({
   index,
   chapterBadges = {},
   emptyStatusLabel,
+  guided = null,
+  compactOutline = false,
 }: {
   tutorialKey: string;
   basePath: string;
@@ -71,6 +76,9 @@ export function ReaderToolbar({
   index: TutorialIndex;
   chapterBadges?: Record<string, OutlineChapterBadge[]>;
   emptyStatusLabel?: string;
+  guided?: PageGuidedStatusInput | null;
+  /** 仅 shenlun-fangfa：1024–1279 用抽屉目录，工具栏折叠按钮让位。 */
+  compactOutline?: boolean;
 }) {
   const router = useRouter();
   const {
@@ -94,6 +102,8 @@ export function ReaderToolbar({
   const redoTriggerRef = useRef<HTMLButtonElement | null>(null);
   const redoConfirmRef = useRef<HTMLButtonElement | null>(null);
   const questionBlockIds = interactiveBlocks.map((block) => block.id);
+  const isMethodSelfTest = tutorialKey === "shenlun-fangfa";
+  const redoLabel = isMethodSelfTest ? "重做本页自测" : "重做本页题目";
 
   useEffect(() => {
     if (!ready) return;
@@ -398,6 +408,7 @@ export function ReaderToolbar({
             currentPageId={pageId}
             basePath={basePath}
             chapterBadges={chapterBadges}
+            compactOutline={compactOutline}
           />
 
           {zen ? null : (
@@ -410,7 +421,8 @@ export function ReaderToolbar({
               aria-keyshortcuts="o"
               title={outlineCollapsed ? "显示目录（o）" : "隐藏目录（o）"}
               className={cn(
-                "hidden items-center gap-1 rounded-[6px] border px-2 py-1 text-[11px] lg:inline-flex",
+                "hidden items-center gap-1 rounded-[6px] border px-2 py-1 text-[11px]",
+                compactOutline ? "xl:inline-flex" : "lg:inline-flex",
                 outlineCollapsed
                   ? "border-accent/40 bg-accent/10 text-accent"
                   : "border-line text-muted hover:bg-surface-2 hover:text-ink",
@@ -501,7 +513,7 @@ export function ReaderToolbar({
               className="inline-flex items-center gap-1 rounded-[6px] border border-line px-2 py-1 text-[11px] text-muted hover:bg-surface-2 hover:text-ink disabled:cursor-not-allowed disabled:opacity-40"
             >
               <RotateCcw className="size-3" aria-hidden />
-              重做本页题目
+              {redoLabel}
             </button>
           </div>
 
@@ -525,13 +537,14 @@ export function ReaderToolbar({
           interactiveBlocks={interactiveBlocks}
           compact
           emptyLabel={emptyStatusLabel}
+          guided={guided}
         />
       </div>
 
       {redoConfirmOpen ? (
         <div
           role="alertdialog"
-          aria-label="确认重做本页题目"
+          aria-label={`确认${redoLabel}`}
           onKeyDown={(event) => {
             if (event.key === "Escape") {
               event.preventDefault();
@@ -652,7 +665,7 @@ export function ReaderToolbar({
                 disabled={!canRedo}
                 className="flex w-full items-center justify-between rounded-[6px] border border-line px-3 py-2 text-xs text-muted hover:bg-surface-2 hover:text-ink disabled:cursor-not-allowed disabled:opacity-40"
               >
-                <span>重做本页题目</span>
+                <span>{redoLabel}</span>
                 <RotateCcw className="size-4" aria-hidden />
               </button>
               <p className="text-[10px] leading-5 text-subtle">

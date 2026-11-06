@@ -28,6 +28,7 @@ import {
   setShenlunGuidedGuideState,
   setShenlunGuidedSelection,
   submitShenlunGuidedStep,
+  summarizeShenlunGuidedPageProgress,
   SHENLUN_GUIDED_DRAFT_LIMIT,
   SHENLUN_GUIDED_STORAGE_KEY,
   type ShenlunGuidedGuideState,
@@ -227,6 +228,69 @@ test("草稿为空不算尝试，下一步会被拦住", () => {
     ...createShenlunGuidedGuideState(GUIDE, 0),
     steps: { [draft.stepId]: filled },
   }), false);
+});
+
+test("页面带做步数：single + draft 都完成应 2/2，不是 1/2", () => {
+  const steps = [
+    { stepId: "s1", kind: "single" as const },
+    { stepId: "d1", kind: "draft" as const },
+  ];
+  const state: ShenlunGuidedGuideState = {
+    guideId: "fixture-guide",
+    guideVersion: "v1",
+    questionKey: "jiangsu-a-2025/q1",
+    stepIndex: 1,
+    steps: {
+      s1: {
+        ...emptyStepState(),
+        selection: ["A"],
+        submitted: true,
+        correct: true,
+      },
+      d1: {
+        ...emptyStepState(),
+        draft: "这是完成的草稿步骤",
+      },
+    },
+    startedAt: 1,
+    updatedAt: 2,
+    completedAt: 3,
+  };
+  const progress = summarizeShenlunGuidedPageProgress(steps, state);
+  assert.equal(progress.completed, 2);
+  assert.equal(progress.total, 2);
+  assert.equal(progress.done, true);
+
+  const withoutCompletedAt = { ...state, completedAt: null };
+  const inProgress = summarizeShenlunGuidedPageProgress(
+    steps,
+    withoutCompletedAt,
+  );
+  assert.equal(inProgress.completed, 2);
+  assert.equal(inProgress.done, false);
+});
+
+test("页面带做步数：completedAt 非空时 completed 至少等于 total", () => {
+  const steps = [
+    { stepId: "s1", kind: "single" as const },
+    { stepId: "d1", kind: "draft" as const },
+  ];
+  const inconsistent: ShenlunGuidedGuideState = {
+    guideId: "fixture-guide",
+    guideVersion: "v1",
+    questionKey: "jiangsu-a-2025/q1",
+    stepIndex: 1,
+    steps: {
+      s1: emptyStepState(),
+      d1: { ...emptyStepState(), draft: "只完成了 draft" },
+    },
+    startedAt: 1,
+    updatedAt: 2,
+    completedAt: 3,
+  };
+  const progress = summarizeShenlunGuidedPageProgress(steps, inconsistent);
+  assert.equal(progress.completed, 2);
+  assert.equal(progress.total, 2);
 });
 
 test("完成数只统计可带做且版本匹配的 guide", () => {

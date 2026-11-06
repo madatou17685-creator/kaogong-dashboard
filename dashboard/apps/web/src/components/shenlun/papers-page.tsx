@@ -6,6 +6,7 @@ import { Panel } from "@/components/panel";
 import { EmptyState } from "@/components/states";
 import { ShenlunPaperList } from "@/components/shenlun/hub-paper-list";
 import { useShenlunBankProgress } from "@/components/shenlun/use-shenlun-bank-progress";
+import { useShenlunPaperSessions } from "@/components/shenlun/use-shenlun-paper-session";
 import { buildShenlunBankStats } from "@/lib/shenlun-bank-stats";
 import { SHENLUN_BANK_BUILD_COMMAND } from "@/lib/shenlun-bank-command";
 
@@ -17,9 +18,10 @@ export function ShenlunPapersPage({
   error: string | null;
 }) {
   const { progress } = useShenlunBankProgress();
+  const { sessions } = useShenlunPaperSessions();
   const stats = useMemo(
-    () => (manifest ? buildShenlunBankStats(manifest, progress) : null),
-    [manifest, progress],
+    () => (manifest ? buildShenlunBankStats(manifest, progress, sessions) : null),
+    [manifest, progress, sessions],
   );
 
   if (manifest === null || stats === null) {
@@ -51,15 +53,20 @@ export function ShenlunPapersPage({
       <header>
         <h1 className="text-xl font-semibold tracking-tight text-ink">整卷</h1>
         <p className="mt-1 text-sm text-muted">
-          按年份顺序作答。部分卷只标注实际收录的题，不补造缺题。
+          从新到旧；完整卷可开始整卷会话，部分卷按题练习。不补造缺题。
         </p>
       </header>
       <Panel
         title="年份"
-        description={`${manifest.papers.length} 套 · 完整 ${manifest.counts.completePapers} 套`}
+        description={`${manifest.papers.length} 个年份 · 完整 ${manifest.counts.completePapers} 套 + 部分 ${manifest.counts.partialPapers} 份`}
         bodyClassName="px-4 py-1"
       >
-        <ShenlunPaperList papers={manifest.papers} byPaper={stats.byPaper} />
+        <ShenlunPaperList
+          papers={manifest.papers}
+          byPaper={stats.byPaper}
+          sessions={stats.paperSessions}
+          states={stats.questionStates}
+        />
       </Panel>
     </div>
   );

@@ -429,8 +429,9 @@ export function TutorialHome({
     () => ({ ...catalog, tutorials: visibleTutorials }),
     [catalog, visibleTutorials],
   );
-  const { ready, statsByKey, progressByKey, continueTarget, review } =
+  const { ready, statsByKey, progressByKey, continueTarget } =
     useTutorialLearning(visibleCatalog);
+  const { review: fullReview } = useTutorialLearning(catalog);
   const shenlunSnapshot = useShenlunProgressSnapshot();
   const availableCount = visibleTutorials.filter(
     (tutorial) => tutorial.available,
@@ -521,7 +522,7 @@ export function TutorialHome({
             <h2 className="text-sm font-semibold text-ink">复习与回看</h2>
             <p className="mt-1 text-[11px] leading-5 text-subtle">
               {ready
-                ? `待复习 ${review.totalPending} 道 · 收藏 ${review.favorites.length} · 笔记 ${review.notes.length} · 书签 ${review.bookmarks.length}`
+                ? `全部教程：待复习 ${fullReview.totalPending} 道 · 收藏 ${fullReview.favorites.length} · 笔记 ${fullReview.notes.length} · 书签 ${fullReview.bookmarks.length}`
                 : "正在读取本机学习记录…"}
             </p>
           </div>

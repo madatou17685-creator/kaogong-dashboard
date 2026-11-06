@@ -6,6 +6,7 @@ import {
   SectionRail,
   type SectionNavItem,
 } from "@/components/tutorial/section-rail";
+import type { PageGuidedStatusInput } from "@/components/tutorial/page-learning-status";
 import type { TutorialLearningBlock } from "@/lib/tutorial-learning";
 
 /**
@@ -29,6 +30,8 @@ export function ReaderShell({
   sectionNavItems,
   interactiveBlocks,
   emptyStatusLabel,
+  guided = null,
+  compactOutline = false,
   children,
 }: {
   index: TutorialIndex;
@@ -40,15 +43,23 @@ export function ReaderShell({
   sectionNavItems: SectionNavItem[];
   interactiveBlocks: TutorialLearningBlock[];
   emptyStatusLabel?: string;
+  /** 方法论带做投影；右栏本页状态与顶部工具栏共用同一份状态。 */
+  guided?: PageGuidedStatusInput | null;
+  /** 仅 shenlun-fangfa：1024–1279 收进抽屉，1280 起恢复 220px 目录。 */
+  compactOutline?: boolean;
   children: ReactNode;
 }) {
+  const gridClass = compactOutline
+    ? "reader-grid grid min-w-0 gap-6 lg:grid-cols-1 xl:grid-cols-[220px_minmax(0,1fr)] 2xl:grid-cols-[220px_minmax(0,1fr)_180px] 2xl:gap-3"
+    : "reader-grid grid min-w-0 gap-6 lg:grid-cols-[220px_minmax(0,1fr)] 2xl:grid-cols-[220px_minmax(0,1fr)_180px] 2xl:gap-3";
   return (
-    <div className="reader-grid grid min-w-0 gap-6 lg:grid-cols-[220px_minmax(0,1fr)] 2xl:grid-cols-[220px_minmax(0,1fr)_180px] 2xl:gap-3">
+    <div className={gridClass}>
       <aside
         id="tutorial-outline"
         data-reader-chrome
         data-reader-outline
-        className="hidden min-w-0 lg:block"
+        data-compact-outline={compactOutline ? "true" : undefined}
+        className={`min-w-0 ${compactOutline ? "hidden xl:block" : "hidden lg:block"}`}
       >
         <div className="sticky top-16 max-h-[calc(100dvh-5rem)] overflow-y-auto overscroll-contain rounded-card border border-line bg-surface p-3 [scrollbar-gutter:stable]">
           <Outline
@@ -82,6 +93,7 @@ export function ReaderShell({
             sectionNavItems={sectionNavItems}
             interactiveBlocks={interactiveBlocks}
             emptyStatusLabel={emptyStatusLabel}
+            guided={guided}
             prev={prev}
             next={next}
           />

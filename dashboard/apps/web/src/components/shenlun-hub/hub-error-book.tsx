@@ -24,12 +24,17 @@ export function HubErrorBook({
   errors,
   questions,
   methodAvailable,
+  limit = 10,
+  compact = false,
 }: {
   errors: ShenlunHubErrorsV1;
   questions: readonly ShenlunCatalogQuestionMeta[];
   methodAvailable: boolean;
+  /** Hub 摘要只显示最近 N 条；legacy hub 保持 10 条。 */
+  limit?: number;
+  compact?: boolean;
 }) {
-  const view = buildHubErrorView(errors, questions, 10);
+  const view = buildHubErrorView(errors, questions, limit);
   const slm16Href = `${tutorialBasePath("shenlun-fangfa")}/slm-16`;
 
   return (
@@ -41,8 +46,11 @@ export function HubErrorBook({
         <div>
           <p className="text-[11px] tracking-wide text-accent">错题本</p>
           <h2 className="mt-1 text-base font-semibold tracking-tight text-ink">
-            本机 A–H 错因记录
+            2025 卷 A–H 错因记录
           </h2>
+          <p className="mt-0.5 text-[10px] text-subtle">
+            非跨卷 · 只覆盖 2025 江苏 A，不冒充 28 题全量
+          </p>
         </div>
         <span className="text-[11px] tabular-nums text-muted">
           共 {view.entryCount} 条 · {view.codeCount} 类错因
@@ -53,7 +61,7 @@ export function HubErrorBook({
         <EmptyState
           compact
           icon={<AlertTriangle className="size-5" aria-hidden />}
-          title="还没有错题记录"
+          title="还没有 2025 卷错因记录"
           description={
             methodAvailable
               ? "去第 16 节按 A–H 勾选；记录只存本机，不进入行测错题本，也不计算正确率。"
@@ -73,21 +81,23 @@ export function HubErrorBook({
         />
       ) : (
         <>
-          <div className="mt-2 flex flex-wrap items-center gap-1.5 text-[10px]">
-            <span className="text-subtle">按错因汇总：</span>
-            {view.groups.map((group) => (
-              <span
-                key={group.errorCode}
-                title={`${group.entryCount} 条记录 / ${group.questionCount} 题 / 累计 ${group.totalOccurrences} 次`}
-                className="rounded-[3px] border border-line bg-surface-2 px-1.5 py-0.5 text-muted"
-              >
-                <span className="font-medium text-ink">{group.errorCode}</span>{" "}
-                {group.errorLabel} ·{" "}
-                <span className="tabular-nums">{group.questionCount}</span> 题 ·{" "}
-                <span className="tabular-nums">{group.totalOccurrences}</span> 次
-              </span>
-            ))}
-          </div>
+          {!compact ? (
+            <div className="mt-2 flex flex-wrap items-center gap-1.5 text-[10px]">
+              <span className="text-subtle">按错因汇总：</span>
+              {view.groups.map((group) => (
+                <span
+                  key={group.errorCode}
+                  title={`${group.entryCount} 条记录 / ${group.questionCount} 题 / 累计 ${group.totalOccurrences} 次`}
+                  className="rounded-[3px] border border-line bg-surface-2 px-1.5 py-0.5 text-muted"
+                >
+                  <span className="font-medium text-ink">{group.errorCode}</span>{" "}
+                  {group.errorLabel} ·{" "}
+                  <span className="tabular-nums">{group.questionCount}</span> 题 ·{" "}
+                  <span className="tabular-nums">{group.totalOccurrences}</span> 次
+                </span>
+              ))}
+            </div>
+          ) : null}
 
           <div className="mt-2 flex flex-wrap items-center gap-2 text-[10px] text-subtle">
             <span>
@@ -146,9 +156,15 @@ export function HubErrorBook({
         </>
       )}
 
-      <p className="mt-2 text-[10px] leading-5 text-subtle">
-        错题只作本机人工训练记录，不进入行测错题本，不计算正确率或预测分。
-        同一错因换题会另起一条；上方“涉及几题”按 errorCode 汇总，不跨题合并复发次数。
+      <p
+        className={`mt-2 border-line pt-2 text-[10px] leading-5 text-subtle ${
+          compact ? "border-t" : ""
+        }`}
+      >
+        错题只作本机人工训练记录，只覆盖 2025 卷 A–H；不进入行测错题本，不计算正确率或预测分。
+        {compact
+          ? " 同一错因换题会另起一条。"
+          : " 同一错因换题会另起一条；上方“涉及几题”按 errorCode 汇总，不跨题合并复发次数。"}
       </p>
     </section>
   );

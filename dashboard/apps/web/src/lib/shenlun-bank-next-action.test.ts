@@ -118,6 +118,13 @@ function stats(
       综合写作: { total: 0, answered: 0, reviewed: 0, pending: 0, weak: 0 },
     },
     byPaper,
+    paperSessions: {
+      activeCount: 0,
+      completedCount: 0,
+      activePaperIds: [],
+      completedPaperIds: [],
+      byPaper: {},
+    },
     questionStates: states,
   };
 }
@@ -258,4 +265,83 @@ test("empty：没有题库 → 空动作", () => {
   );
   assert.equal(action.kind, "empty");
   assert.equal(action.href, null);
+});
+
+function withPaperSessions(
+  base: ShenlunBankStats,
+  activePaperIds: string[],
+  completedPaperIds: string[],
+): ShenlunBankStats {
+  return {
+    ...base,
+    paperSessions: {
+      activeCount: activePaperIds.length,
+      completedCount: completedPaperIds.length,
+      activePaperIds,
+      completedPaperIds,
+      byPaper: {},
+    },
+  };
+}
+
+const PAPER_DONE = {
+  activePaperId: null,
+  activeQuestionId: null,
+  activeCovered: 0,
+  activeTotal: 4,
+};
+
+test("paper-continue：active paper 优先于草稿/方法", () => {
+  const base = stats({ "test-paper/q1": state("q1", "drafting") });
+  const action = buildShenlunBankNextAction({
+    manifest: MANIFEST,
+    stats: withPaperSessions(base, ["test-paper"], []),
+    method: METHOD_DONE,
+    paper: { ...PAPER_DONE, activePaperId: "test-paper", activeCovered: 1 },
+  });
+  assert.equal(action.kind, "paper-continue");
+  assert.equal(action.href, "/shenlun/papers/test-paper");
+  assert.equal(action.detail.includes("1/4"), true);
+});
+
+test("paper-start：方法完成、没有整卷会话 → 第一套完整卷", () => {
+  const action = buildShenlunBankNextAction({
+    manifest: MANIFEST,
+    stats: withPaperSessions(stats({}), [], []),
+    method: METHOD_DONE,
+    paper: PAPER_DONE,
+  });
+  assert.equal(action.kind, "paper-start");
+  assert.equal(action.href, "/shenlun/papers/test-paper");
+  assert.equal(action.label, "开始第 1 套整卷");
+});
+
+test("method-selftest：完成过整卷但自测未答完 → 自测优先于下一套", () => {
+  const action = buildShenlunBankNextAction({
+    manifest: MANIFEST,
+    stats: withPaperSessions(stats({}), [], ["test-paper"]),
+    method: {
+      ...METHOD_DONE,
+      selfTest: { answered: 3, total: 16, pageId: "slm-10", pageNumber: 10 },
+    },
+    paper: PAPER_DONE,
+  });
+  assert.equal(action.kind, "method-selftest");
+  assert.equal(action.href, "/shenlun/method/slm-10");
+  assert.equal(action.detail.includes("第 10 节自测"), true);
+});
+
+test("coverage-start：整卷与自测都完成、题型覆盖未满 → 题库", () => {
+  const base = stats({});
+  const action = buildShenlunBankNextAction({
+    manifest: MANIFEST,
+    stats: withPaperSessions(base, [], ["test-paper"]),
+    method: {
+      ...METHOD_DONE,
+      selfTest: { answered: 16, total: 16, pageId: "slm-10" },
+    },
+    paper: PAPER_DONE,
+  });
+  assert.equal(action.kind, "coverage-start");
+  assert.equal(action.href, "/shenlun/bank");
 });

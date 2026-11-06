@@ -1,15 +1,23 @@
 "use client";
 
 import Link from "next/link";
-import { useMemo } from "react";
-import { ArrowRight } from "lucide-react";
+import { useRouter } from "next/navigation";
+import { useEffect, useMemo, useState } from "react";
+import { ArrowRight, Play, RotateCcw } from "lucide-react";
 import type { ShenlunBankManifest } from "@kg/tutorial";
 import { KpiCard } from "@/components/kpi-card";
 import { Panel } from "@/components/panel";
 import { EmptyState } from "@/components/states";
 import { ShenlunQuestionList } from "@/components/shenlun/hub-question-list";
+import { useShenlunPaperSessions } from "@/components/shenlun/use-shenlun-paper-session";
+import { useShenlunTargetPaper } from "@/components/shenlun/use-shenlun-target-paper";
 import { useShenlunBankProgress } from "@/components/shenlun/use-shenlun-bank-progress";
 import { buildShenlunBankStats } from "@/lib/shenlun-bank-stats";
+import {
+  formatShenlunPaperElapsed,
+  getShenlunPaperSessionCoverage,
+} from "@/lib/shenlun-paper-session";
+import { DEFAULT_SHENLUN_TARGET_PAPER_ID } from "@/lib/shenlun-target-paper";
 import { cn } from "@/lib/cn";
 
 const MISSING_LABELS: Record<string, string> = {
@@ -19,6 +27,25 @@ const MISSING_LABELS: Record<string, string> = {
   q4: "第四题",
 };
 
+const ORDINALS = ["一", "二", "三", "四", "五", "六"];
+
+function ordinalLabel(ordinal: number): string {
+  return ORDINALS[ordinal - 1] ?? String(ordinal);
+}
+
+function questionIdOf(questionKey: string): string {
+  return questionKey.split("/")[1] ?? "";
+}
+
+function formatCompletedAt(value: number): string {
+  return new Date(value).toLocaleString("zh-CN", {
+    month: "2-digit",
+    day: "2-digit",
+    hour: "2-digit",
+    minute: "2-digit",
+  });
+}
+
 export function ShenlunPaperOverview({
   manifest,
   paperId,
@@ -26,16 +53,59 @@ export function ShenlunPaperOverview({
   manifest: ShenlunBankManifest;
   paperId: string;
 }) {
+  const router = useRouter();
   const { progress } = useShenlunBankProgress();
   const stats = useMemo(
     () => buildShenlunBankStats(manifest, progress),
     [manifest, progress],
   );
+  const {
+    ready: sessionReady,
+    sessions,
+    storageError: sessionError,
+    start,
+    complete,
+  } = useShenlunPaperSessions();
+  const {
+    ready: targetReady,
+    targetPaperId,
+    storageError: targetError,
+    setTarget,
+  } = useShenlunTargetPaper();
+  const [now, setNow] = useState(0);
+  const [restartConfirm, setRestartConfirm] = useState(false);
+
   const paper = manifest.papers.find((item) => item.paperId === paperId);
   const questions = useMemo(
-    () => manifest.questions.filter((question) => question.paperId === paperId),
-    [manifest, paperId],
+    () =>
+      manifest.questions
+        .filter((question) => question.paperId === paperId)
+        .sort((left, right) => left.ordinal - right.ordinal),
+    [manifest.questions, paperId],
   );
+  const activeSession = sessions.active[paperId] ?? null;
+  const completedSession = sessions.completed[paperId] ?? null;
+  const coverage = useMemo(
+    () =>
+      getShenlunPaperSessionCoverage({
+        sessions,
+        paperId,
+        questions: questions.map((question) => ({
+          questionKey: question.questionKey,
+          questionHash: question.questionHash,
+          rubricVersion: question.rubricVersion,
+        })),
+        progress,
+      }),
+    [paperId, progress, questions, sessions],
+  );
+
+  useEffect(() => {
+    if (!activeSession) return;
+    setNow(Date.now());
+    const timer = window.setInterval(() => setNow(Date.now()), 1000);
+    return () => window.clearInterval(timer);
+  }, [activeSession?.sessionId]);
 
   if (!paper) {
     return (
@@ -52,15 +122,46 @@ export function ShenlunPaperOverview({
   }
 
   const paperStats = stats.byPaper[paper.paperId];
-  const nextQuestion =
-    questions.find((question) => {
-      const state = stats.questionStates[question.questionKey];
-      return !state || !state.isCurrentVersion || state.latest === null;
-    }) ?? questions[0];
-  const nextQuestionId = nextQuestion?.questionKey.split("/")[1] ?? "";
+  const total = questions.length;
   const answered = paperStats?.answered ?? 0;
   const reviewed = paperStats?.reviewed ?? 0;
-  const total = questions.length;
+  const effectiveTarget = targetPaperId ?? DEFAULT_SHENLUN_TARGET_PAPER_ID;
+  const isTarget =
+    targetReady && paper.complete && effectiveTarget === paper.paperId;
+  const canComplete =
+    activeSession !== null && coverage.total > 0 && coverage.covered >= coverage.total;
+  const nextQuestionId =
+    coverage.nextQuestionId ??
+    (activeSession?.lastQuestionId &&
+    questions.some(
+      (question) => questionIdOf(question.questionKey) === activeSession.lastQuestionId,
+    )
+      ? activeSession.lastQuestionId
+      : questions[0]
+        ? questionIdOf(questions[0].questionKey)
+        : null);
+  const nextQuestion = questions.find(
+    (question) => questionIdOf(question.questionKey) === nextQuestionId,
+  );
+  const firstQuestionId = questions[0]
+    ? questionIdOf(questions[0].questionKey)
+    : null;
+
+  const openQuestion = (questionId: string): void => {
+    router.push(`/shenlun/q/${paper.paperId}/${questionId}?from=paper`);
+  };
+
+  const handleStart = (): void => {
+    if (!firstQuestionId) return;
+    start(paper.paperId);
+    setRestartConfirm(false);
+    openQuestion(firstQuestionId);
+  };
+
+  const handleComplete = (): void => {
+    if (!canComplete) return;
+    complete(paper.paperId);
+  };
 
   return (
     <div className="space-y-5">
@@ -87,6 +188,32 @@ export function ShenlunPaperOverview({
             {paper.complete ? "完整卷" : "部分卷"}
           </span>
         </div>
+        {paper.complete ? (
+          <div className="flex flex-wrap items-center gap-2">
+            <button
+              type="button"
+              data-shenlun-set-target
+              disabled={!targetReady || isTarget}
+              onClick={() => setTarget(paper.paperId)}
+              className={cn(
+                "inline-flex min-h-10 items-center rounded-[6px] border px-3 text-[12px]",
+                isTarget
+                  ? "border-accent/40 bg-accent/10 text-accent"
+                  : "border-line bg-surface text-muted hover:text-ink",
+                !targetReady ? "opacity-60" : "",
+              )}
+            >
+              {isTarget
+                ? targetPaperId
+                  ? "已设为目标卷"
+                  : "默认目标卷"
+                : "设为目标卷"}
+            </button>
+            {targetError ? (
+              <span className="text-[10px] text-negative">{targetError}</span>
+            ) : null}
+          </div>
+        ) : null}
         <p className="text-xs text-muted">
           收录 {total} 题
           {paper.complete
@@ -100,16 +227,22 @@ export function ShenlunPaperOverview({
 
       <div className="grid gap-3 sm:grid-cols-3">
         <KpiCard
-          title="已做"
+          title="本卷题目覆盖"
           value={`${answered}`}
           unit={`/ ${total} 题`}
-          caption="整卷口径 · 当前版本有 attempt"
+          caption="当前版本有 attempt；整卷题也计入题型覆盖"
         />
         <KpiCard
-          title="已复盘"
-          value={`${reviewed}`}
-          unit={`/ ${total} 题`}
-          caption="整卷口径 · 逐点评完"
+          title="本次会话覆盖"
+          value={activeSession ? `${coverage.covered}` : "—"}
+          unit={activeSession ? `/ ${coverage.total} 题` : ""}
+          caption={
+            activeSession
+              ? "只算会话开始后提交的当前版本"
+              : completedSession
+                ? "本卷已完成一次整卷会话"
+                : "尚未开始整卷会话"
+          }
         />
         <KpiCard
           title="待改进"
@@ -125,36 +258,201 @@ export function ShenlunPaperOverview({
         />
       </div>
 
-      {nextQuestion ? (
-        <Link
-          href={`/shenlun/q/${paper.paperId}/${nextQuestionId}`}
-          prefetch={false}
-          className="flex items-center justify-between rounded-card border border-accent/30 bg-accent/5 px-4 py-3 transition-colors hover:bg-accent/10"
-        >
-          <div>
-            <p className="text-[11px] text-accent">下一步</p>
-            <p className="mt-0.5 text-sm font-medium text-ink">
-              {answered === total
-                ? "闭卷重做"
-                : answered === 0
-                  ? "开始这套卷"
-                  : "继续这套卷"}{" "}
-              · {nextQuestion.title}
+      <section
+        data-shenlun-paper-session
+        className="rounded-card border border-accent/30 bg-accent/5 p-4"
+      >
+        {!paper.complete ? (
+          <div data-shenlun-paper-partial className="space-y-2">
+            <p className="text-[11px] text-accent">部分卷，按题练习</p>
+            <p className="text-sm text-ink">
+              这套卷缺题，不开放整卷会话，也不计入「整卷完成 x/5」。
             </p>
+            <p className="text-[11px] text-muted">
+              按题目顺序逐题练习；旧 attempt 与复盘记录仍然保留。
+            </p>
+            {firstQuestionId ? (
+              <Link
+                href={`/shenlun/q/${paper.paperId}/${firstQuestionId}`}
+                prefetch={false}
+                className="inline-flex min-h-9 items-center gap-1 rounded-[6px] border border-line bg-surface px-3 text-[11px] text-muted hover:text-ink"
+              >
+                从第一题开始
+                <ArrowRight className="size-3" aria-hidden />
+              </Link>
+            ) : null}
           </div>
-          <ArrowRight className="size-4 text-accent" aria-hidden />
-        </Link>
-      ) : null}
+        ) : !sessionReady ? (
+          <p className="text-[11px] text-subtle">正在读取整卷会话…</p>
+        ) : activeSession ? (
+          <div data-shenlun-paper-active className="space-y-2">
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <p className="text-[11px] text-accent">整卷会话进行中</p>
+                <p className="mt-0.5 text-sm font-medium text-ink">
+                  已用时{" "}
+                  <span
+                    data-shenlun-paper-elapsed
+                    className="tabular-nums"
+                  >
+                    {formatShenlunPaperElapsed(
+                      activeSession.startedAt,
+                      now > 0 ? now : activeSession.startedAt,
+                    )}
+                  </span>
+                </p>
+              </div>
+              <p
+                data-shenlun-paper-coverage
+                className="text-[11px] tabular-nums text-muted"
+              >
+                本次会话覆盖 {coverage.covered}/{coverage.total}
+              </p>
+            </div>
+            <p className="text-[11px] text-muted">
+              只算本次会话开始后提交、且 questionHash / rubricVersion 与当前一致的作答；旧稿不计入。
+            </p>
+            <div className="flex flex-wrap items-center gap-2">
+              {canComplete ? (
+                <button
+                  type="button"
+                  data-shenlun-paper-complete
+                  onClick={handleComplete}
+                  className="inline-flex min-h-10 items-center gap-1.5 rounded-[6px] bg-accent px-4 text-sm font-medium text-canvas hover:opacity-90"
+                >
+                  完成整卷
+                  <ArrowRight className="size-4" aria-hidden />
+                </button>
+              ) : nextQuestionId ? (
+                <button
+                  type="button"
+                  data-shenlun-paper-continue
+                  onClick={() => openQuestion(nextQuestionId)}
+                  className="inline-flex min-h-10 items-center gap-1.5 rounded-[6px] bg-accent px-4 text-sm font-medium text-canvas hover:opacity-90"
+                >
+                  继续第 {nextQuestion ? ordinalLabel(nextQuestion.ordinal) : ""} 题
+                  <ArrowRight className="size-4" aria-hidden />
+                </button>
+              ) : null}
+              <button
+                type="button"
+                data-shenlun-paper-restart
+                onClick={() => setRestartConfirm(true)}
+                className="inline-flex min-h-9 items-center gap-1 rounded-[6px] border border-line bg-surface px-3 text-[11px] text-muted hover:text-ink"
+              >
+                <RotateCcw className="size-3" aria-hidden />
+                重新开始
+              </button>
+            </div>
+            {!canComplete ? (
+              <p className="text-[10px] text-subtle">
+                完成 {coverage.total} 题本次会话后可点「完成整卷」。
+              </p>
+            ) : null}
+            {restartConfirm ? (
+              <div
+                data-shenlun-paper-restart-confirm
+                className="rounded-[6px] border border-warning/40 bg-warning/10 px-3 py-2"
+              >
+                <p className="text-[11px] text-warning">
+                  已有进行中的会话。重新开始会把计时清零，并从第 1 题开始；已完成记录不受影响。
+                </p>
+                <div className="mt-2 flex flex-wrap gap-2">
+                  <button
+                    type="button"
+                    onClick={handleStart}
+                    className="inline-flex min-h-8 items-center rounded-[4px] bg-warning px-3 text-[11px] font-medium text-canvas"
+                  >
+                    确认重新开始
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setRestartConfirm(false)}
+                    className="inline-flex min-h-8 items-center rounded-[4px] border border-line bg-surface px-3 text-[11px] text-muted hover:text-ink"
+                  >
+                    取消
+                  </button>
+                </div>
+              </div>
+            ) : null}
+          </div>
+        ) : completedSession ? (
+          <div data-shenlun-paper-completed className="space-y-2">
+            <p className="text-[11px] text-positive">整卷完成</p>
+            <p className="text-sm font-medium text-ink">
+              已完成 · {formatCompletedAt(completedSession.completedAt)}
+            </p>
+            <p className="text-[11px] text-muted">
+              完成记录只保存在本机；不计分、不自动评分。
+            </p>
+            <div className="flex flex-wrap items-center gap-2">
+              <a
+                href="#shenlun-paper-review"
+                data-shenlun-paper-review-link
+                className="inline-flex min-h-9 items-center gap-1 rounded-[6px] border border-accent/40 bg-surface px-3 text-[11px] font-medium text-accent hover:bg-accent/10"
+              >
+                回整卷复盘
+                <ArrowRight className="size-3" aria-hidden />
+              </a>
+              <button
+                type="button"
+                data-shenlun-paper-restart
+                onClick={handleStart}
+                className="inline-flex min-h-9 items-center gap-1 rounded-[6px] border border-line bg-surface px-3 text-[11px] text-muted hover:text-ink"
+              >
+                <RotateCcw className="size-3" aria-hidden />
+                再开一次整卷
+              </button>
+            </div>
+          </div>
+        ) : (
+          <div className="space-y-2">
+            <p className="text-[11px] text-accent">整卷会话</p>
+            <p className="text-sm font-medium text-ink">
+              从第 1 题开始，按 Q1 → Q4 连续练习。
+            </p>
+            <p className="text-[11px] text-muted">
+              开始后计时；刷新或离开后可继续。只有本次会话 4 题都提交过当前版本，才能点「完成整卷」。
+            </p>
+            <div className="flex flex-wrap items-center gap-2">
+              <button
+                type="button"
+                data-shenlun-paper-start
+                onClick={handleStart}
+                className="inline-flex min-h-10 items-center gap-1.5 rounded-[6px] bg-accent px-4 text-sm font-medium text-canvas hover:opacity-90"
+              >
+                <Play className="size-4" aria-hidden />
+                开始整卷
+              </button>
+              {nextQuestionId ? (
+                <Link
+                  href={`/shenlun/q/${paper.paperId}/${nextQuestionId}`}
+                  prefetch={false}
+                  className="text-[11px] text-muted underline decoration-line underline-offset-4 hover:text-ink"
+                >
+                  先只做第 {nextQuestion ? ordinalLabel(nextQuestion.ordinal) : ""} 题
+                </Link>
+              ) : null}
+            </div>
+          </div>
+        )}
+        {sessionError ? (
+          <p className="mt-2 text-[10px] text-negative">{sessionError}</p>
+        ) : null}
+      </section>
 
       <Panel
-        title="题目顺序"
+        title={completedSession ? "整卷复盘 · 题目顺序" : "题目顺序"}
         description="按卷内题序；部分卷不会补造缺失题"
         bodyClassName="px-4 py-1"
       >
-        <ShenlunQuestionList
-          questions={questions}
-          states={stats.questionStates}
-        />
+        <div id="shenlun-paper-review" data-shenlun-paper-review>
+          <ShenlunQuestionList
+            questions={questions}
+            states={stats.questionStates}
+            linkSuffix={activeSession ? "?from=paper" : ""}
+          />
+        </div>
       </Panel>
     </div>
   );

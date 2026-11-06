@@ -26,6 +26,8 @@ import type {
   TutorialLearningTutorial,
   TutorialProgress,
 } from "./tutorial-learning.ts";
+import type { ShenlunGuidedCatalogView } from "./shenlun-guided-learning.ts";
+import type { ShenlunMethodProgress } from "./shenlun-method-progress.ts";
 
 // ---------------------------------------------------------------------------
 // 方法论 17 节
@@ -73,6 +75,103 @@ export function buildHubMethodSections(
 }
 
 // ---------------------------------------------------------------------------
+// 方法论摘要（M24.5：Hub 只显示 4 章 + 三轴，不渲染 17 个链接）
+// ---------------------------------------------------------------------------
+
+export interface HubMethodChapterSummary {
+  title: string;
+  readCount: number;
+  total: number;
+  selfTestCount: number;
+  guidedAvailable: number;
+  guidedCompleted: number;
+  guidedInProgress: number;
+}
+
+export interface HubMethodSummaryView {
+  chapters: HubMethodChapterSummary[];
+  read: { done: number; total: number };
+  selfTest: { answered: number; total: number };
+  guided: { completed: number; total: number; available: number };
+  continuePage: { pageId: string; title: string; pageNumber: number } | null;
+  nextUnread: { pageId: string; title: string; pageNumber: number } | null;
+}
+
+function isGuidedPageAvailable(
+  flag: string | undefined,
+): flag is "available" | "in-progress" | "completed" {
+  return (
+    flag === "available" || flag === "in-progress" || flag === "completed"
+  );
+}
+
+export function buildHubMethodSummary({
+  tutorial,
+  progress,
+  method,
+  guided,
+}: {
+  tutorial: TutorialLearningTutorial | null;
+  progress: TutorialProgress | null;
+  method: ShenlunMethodProgress | null;
+  guided: ShenlunGuidedCatalogView | null;
+}): HubMethodSummaryView | null {
+  if (!tutorial?.available || !method) return null;
+
+  const sections = buildHubMethodSections(tutorial, progress);
+  const selfTestByPage = new Map(
+    tutorial.pages.map((page) => [
+      page.pageId,
+      page.blocks.filter((block) => block.type === "example-reveal").length,
+    ]),
+  );
+
+  const chapters = sections.map((section) => {
+    let selfTestCount = 0;
+    let guidedAvailable = 0;
+    let guidedCompleted = 0;
+    let guidedInProgress = 0;
+    for (const page of section.pages) {
+      selfTestCount += selfTestByPage.get(page.pageId) ?? 0;
+      const flag = guided?.byPageId[page.pageId];
+      if (!isGuidedPageAvailable(flag)) continue;
+      guidedAvailable += 1;
+      if (flag === "completed") guidedCompleted += 1;
+      if (flag === "in-progress") guidedInProgress += 1;
+    }
+    return {
+      title: section.title,
+      readCount: section.readCount,
+      total: section.pages.length,
+      selfTestCount,
+      guidedAvailable,
+      guidedCompleted,
+      guidedInProgress,
+    };
+  });
+
+  const guidedAvailable = guided
+    ? Object.values(guided.byPageId).filter(isGuidedPageAvailable).length
+    : 0;
+
+  return {
+    chapters,
+    read: method.read,
+    selfTest: {
+      answered: method.selfTest.answered,
+      total: method.selfTest.total,
+    },
+    guided: {
+      completed: method.guided.completed,
+      total: method.guided.total,
+      available: guidedAvailable,
+    },
+    continuePage: method.continuePage,
+    nextUnread: method.nextUnread,
+  };
+}
+
+// ---------------------------------------------------------------------------
 // 真题 21 页
 // ---------------------------------------------------------------------------
 
@@ -84,6 +183,25 @@ export type HubPaperPageKind =
   | "review-guide"
   | "review"
   | "other";
+
+function classifyPaperPage(pageId: string): {
+  kind: HubPaperPageKind;
+  ordinal: number | null;
+} {
+  if (pageId === "c0-p0") return { kind: "overview", ordinal: null };
+  if (pageId === "c3-p0") return { kind: "review", ordinal: null };
+  const material = /^c1-p(\d+)$/u.exec(pageId);
+  if (material) return { kind: "material", ordinal: Number(material[1]) };
+  const method = /^m2-p(\d+)$/u.exec(pageId);
+  if (method) return { kind: "method", ordinal: Number(method[1]) };
+  const practice = /^c2-p(\d+)$/u.exec(pageId);
+  if (practice) return { kind: "practice", ordinal: Number(practice[1]) };
+  const reviewGuide = /^r2-p(\d+)$/u.exec(pageId);
+  if (reviewGuide) {
+    return { kind: "review-guide", ordinal: Number(reviewGuide[1]) };
+  }
+  return { kind: "other", ordinal: null };
+}
 
 export interface HubPaperPageView {
   pageId: string;
@@ -119,25 +237,6 @@ export interface HubPaperView {
   questionCount: number;
   supportPageCount: number;
   totalPages: number;
-}
-
-function classifyPaperPage(pageId: string): {
-  kind: HubPaperPageKind;
-  ordinal: number | null;
-} {
-  if (pageId === "c0-p0") return { kind: "overview", ordinal: null };
-  if (pageId === "c3-p0") return { kind: "review", ordinal: null };
-  const material = /^c1-p(\d+)$/u.exec(pageId);
-  if (material) return { kind: "material", ordinal: Number(material[1]) };
-  const method = /^m2-p(\d+)$/u.exec(pageId);
-  if (method) return { kind: "method", ordinal: Number(method[1]) };
-  const practice = /^c2-p(\d+)$/u.exec(pageId);
-  if (practice) return { kind: "practice", ordinal: Number(practice[1]) };
-  const reviewGuide = /^r2-p(\d+)$/u.exec(pageId);
-  if (reviewGuide) {
-    return { kind: "review-guide", ordinal: Number(reviewGuide[1]) };
-  }
-  return { kind: "other", ordinal: null };
 }
 
 export function buildHubPaperView(
