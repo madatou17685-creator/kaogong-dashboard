@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import type {
   ShenlunGuidedProjection,
   ShenlunGuidedStepProjection,
@@ -19,6 +19,14 @@ import {
   type ShenlunGuidedProgress,
   type ShenlunGuidedSaveState,
 } from "@/components/tutorial/use-shenlun-guided-progress";
+import { buildShenlunAnnotationParagraphMeta } from "@/lib/shenlun-annotation";
+import { ShenlunAnnotatedText } from "@/components/shenlun/shenlun-annotation-context";
+import { ShenlunAnnotationHeader } from "@/components/shenlun/shenlun-annotation-header";
+import { ShenlunAnnotationSurface } from "@/components/shenlun/shenlun-annotation-surface";
+import {
+  useShenlunAnnotations,
+  type ShenlunAnnotationController,
+} from "@/components/shenlun/use-shenlun-annotations";
 
 /**
  * 真题分步带做（M23.1 / M23.2）
@@ -80,11 +88,17 @@ function SaveBadge({ progress }: { progress: ShenlunGuidedProgress }) {
 function QuestionPanel({
   projection,
   step,
+  annotationController,
 }: {
   projection: ShenlunGuidedProjection;
   step: ShenlunGuidedStepProjection;
+  annotationController: ShenlunAnnotationController;
 }) {
   const focus = new Set(step.focusParagraphIds);
+  const paragraphMeta = useMemo(
+    () => buildShenlunAnnotationParagraphMeta(projection.materials),
+    [projection.materials],
+  );
   const focusedMaterials = projection.materials
     .map((material) => ({
       material,
@@ -128,7 +142,126 @@ function QuestionPanel({
         </p>
       </div>
 
-      {focusedMaterials.length === 0 ? (
+      {projection.materials.length > 0 ? (
+        <ShenlunAnnotationSurface
+          controller={annotationController}
+          paragraphMeta={paragraphMeta}
+          presentation="auto"
+          className="space-y-3"
+        >
+          <ShenlunAnnotationHeader paragraphMeta={paragraphMeta} />
+          {focusedMaterials.length === 0 ? (
+            <p
+              data-guided-material-note
+              className="rounded-lg border border-dashed border-line px-3 py-2 text-xs leading-5 text-subtle"
+            >
+              {step.materialNote ??
+                "本步未指定精读段落；可在下方「本题材料」展开全文。"}
+            </p>
+          ) : (
+            <div className="space-y-2" data-guided-materials>
+              {focusedMaterials.map(({ material, focusParagraphs }) => {
+                const contextParagraphs = material.paragraphs.filter(
+                  (paragraph) => !focus.has(paragraph.paragraphId),
+                );
+                return (
+                  <div
+                    key={material.materialId}
+                    className="rounded-lg border border-line bg-surface-2 px-3 py-2"
+                  >
+                    <p className="text-xs font-medium text-muted">
+                      {material.label}
+                      {material.title ? ` · ${material.title}` : ""}
+                    </p>
+                    <div className="mt-1 space-y-1.5">
+                      {focusParagraphs.map((paragraph) => (
+                        <p
+                          key={paragraph.paragraphId}
+                          data-guided-paragraph={paragraph.paragraphId}
+                          data-shenlun-annotation-material={material.materialId}
+                          data-shenlun-annotation-paragraph={
+                            paragraph.paragraphId
+                          }
+                          className="border-l border-accent/60 pl-2 text-[12px] leading-6 text-ink"
+                        >
+                          <ShenlunAnnotatedText
+                            paragraphId={paragraph.paragraphId}
+                            text={paragraph.text}
+                          />
+                        </p>
+                      ))}
+                    </div>
+                    {contextParagraphs.length > 0 ? (
+                      <details className="mt-2 border-t border-line pt-1.5">
+                        <summary className="cursor-pointer select-none text-2xs text-subtle hover:text-ink">
+                          展开本步所在完整材料（共 {material.paragraphs.length} 段）
+                        </summary>
+                        <div className="mt-1.5 space-y-1.5">
+                          {contextParagraphs.map((paragraph) => (
+                            <p
+                              key={paragraph.paragraphId}
+                              data-shenlun-annotation-material={
+                                material.materialId
+                              }
+                              data-shenlun-annotation-paragraph={
+                                paragraph.paragraphId
+                              }
+                              className="text-xs leading-5 text-muted"
+                            >
+                              <ShenlunAnnotatedText
+                                paragraphId={paragraph.paragraphId}
+                                text={paragraph.text}
+                              />
+                            </p>
+                          ))}
+                        </div>
+                      </details>
+                    ) : null}
+                  </div>
+                );
+              })}
+            </div>
+          )}
+
+          <details
+            data-guided-all-materials
+            className="rounded-lg border border-line bg-surface-2 px-3 py-2"
+          >
+            <summary className="cursor-pointer select-none text-xs text-muted hover:text-ink">
+              本题材料 · {projection.materials.length} 份（{firstMaterialLabel} 至{" "}
+              {lastMaterialLabel}）· 展开全文
+            </summary>
+            <div className="mt-2 space-y-3">
+              {projection.materials.map((material) => (
+                <div key={material.materialId}>
+                  <p className="text-xs font-medium text-muted">
+                    {material.label}
+                    {material.title ? ` · ${material.title}` : ""}
+                  </p>
+                  <div className="mt-1 space-y-1.5">
+                    {material.paragraphs.map((paragraph) => (
+                      <p
+                        key={paragraph.paragraphId}
+                        data-guided-all-paragraph={paragraph.paragraphId}
+                        data-shenlun-annotation-material={material.materialId}
+                        data-shenlun-annotation-paragraph={
+                          paragraph.paragraphId
+                        }
+                        className="text-xs leading-5 text-muted"
+                      >
+                        <ShenlunAnnotatedText
+                          paragraphId={paragraph.paragraphId}
+                          text={paragraph.text}
+                        />
+                      </p>
+                    ))}
+                  </div>
+                </div>
+              ))}
+            </div>
+          </details>
+        </ShenlunAnnotationSurface>
+      ) : (
         <p
           data-guided-material-note
           className="rounded-lg border border-dashed border-line px-3 py-2 text-xs leading-5 text-subtle"
@@ -136,87 +269,7 @@ function QuestionPanel({
           {step.materialNote ??
             "本步未指定精读段落；可在下方「本题材料」展开全文。"}
         </p>
-      ) : (
-        <div className="space-y-2" data-guided-materials>
-          {focusedMaterials.map(({ material, focusParagraphs }) => {
-            const contextParagraphs = material.paragraphs.filter(
-              (paragraph) => !focus.has(paragraph.paragraphId),
-            );
-            return (
-              <div
-                key={material.materialId}
-                className="rounded-lg border border-line bg-surface-2 px-3 py-2"
-              >
-                <p className="text-xs font-medium text-muted">
-                  {material.label}
-                  {material.title ? ` · ${material.title}` : ""}
-                </p>
-                <div className="mt-1 space-y-1.5">
-                  {focusParagraphs.map((paragraph) => (
-                    <p
-                      key={paragraph.paragraphId}
-                      data-guided-paragraph={paragraph.paragraphId}
-                      className="border-l border-accent/60 pl-2 text-[12px] leading-6 text-ink"
-                    >
-                      {paragraph.text}
-                    </p>
-                  ))}
-                </div>
-                {contextParagraphs.length > 0 ? (
-                  <details className="mt-2 border-t border-line pt-1.5">
-                    <summary className="cursor-pointer select-none text-2xs text-subtle hover:text-ink">
-                      展开本步所在完整材料（共 {material.paragraphs.length} 段）
-                    </summary>
-                    <div className="mt-1.5 space-y-1.5">
-                      {contextParagraphs.map((paragraph) => (
-                        <p
-                          key={paragraph.paragraphId}
-                          className="text-xs leading-5 text-muted"
-                        >
-                          {paragraph.text}
-                        </p>
-                      ))}
-                    </div>
-                  </details>
-                ) : null}
-              </div>
-            );
-          })}
-        </div>
       )}
-
-      {projection.materials.length > 0 ? (
-        <details
-          data-guided-all-materials
-          className="rounded-lg border border-line bg-surface-2 px-3 py-2"
-        >
-          <summary className="cursor-pointer select-none text-xs text-muted hover:text-ink">
-            本题材料 · {projection.materials.length} 份（{firstMaterialLabel} 至{" "}
-            {lastMaterialLabel}）· 展开全文
-          </summary>
-          <div className="mt-2 space-y-3">
-            {projection.materials.map((material) => (
-              <div key={material.materialId}>
-                <p className="text-xs font-medium text-muted">
-                  {material.label}
-                  {material.title ? ` · ${material.title}` : ""}
-                </p>
-                <div className="mt-1 space-y-1.5">
-                  {material.paragraphs.map((paragraph) => (
-                    <p
-                      key={paragraph.paragraphId}
-                      data-guided-all-paragraph={paragraph.paragraphId}
-                      className="text-xs leading-5 text-muted"
-                    >
-                      {paragraph.text}
-                    </p>
-                  ))}
-                </div>
-              </div>
-            ))}
-          </div>
-        </details>
-      ) : null}
     </div>
   );
 }
@@ -762,6 +815,7 @@ export function ShenlunGuidedPractice({
   projection: ShenlunGuidedProjection;
 }) {
   const progress = useShenlunGuidedProgress(projection);
+  const annotationController = useShenlunAnnotations(projection.questionKey);
   const [confirmingReset, setConfirmingReset] = useState(false);
   const sectionRef = useRef<HTMLElement | null>(null);
   const lastIndexRef = useRef(0);
@@ -845,7 +899,11 @@ export function ShenlunGuidedPractice({
       </header>
 
       <div className="mt-3 space-y-3">
-        <QuestionPanel projection={projection} step={step} />
+        <QuestionPanel
+          projection={projection}
+          step={step}
+          annotationController={annotationController}
+        />
 
         <div className="rounded-lg border border-line bg-surface px-3 py-2.5">
           <div className="flex flex-wrap items-baseline justify-between gap-2">

@@ -17,6 +17,7 @@ import type {
 } from "@kg/tutorial";
 import { ShenlunPracticeCard } from "@/components/tutorial/shenlun-practice-card";
 import { ShenlunMaterialPanel } from "@/components/shenlun/hub-material-panel";
+import { useShenlunAnnotations } from "@/components/shenlun/use-shenlun-annotations";
 import { useShenlunPaperSessions } from "@/components/shenlun/use-shenlun-paper-session";
 import { formatShenlunPaperElapsed } from "@/lib/shenlun-paper-session";
 import { cn } from "@/lib/cn";
@@ -111,6 +112,9 @@ export function HubAnswerWorkspace({
   const [focusMode, setFocusMode] = useState(isEssay);
   const [stage, setStage] = useState<ShenlunWritingStage>("write");
   const { ready: sessionReady, sessions, touch } = useShenlunPaperSessions();
+  const annotationController = useShenlunAnnotations(
+    `${block.paperId}/${block.questionId}`,
+  );
   const activePaperSession = sessions.active[block.paperId] ?? null;
   const inPaperSession = fromPaper || activePaperSession !== null;
   const paperLinkSuffix = inPaperSession ? "?from=paper" : "";
@@ -187,7 +191,8 @@ export function HubAnswerWorkspace({
         ),
       ).filter(
         (element) =>
-          element.offsetParent !== null || element === document.activeElement,
+          element.getClientRects().length > 0 ||
+          element === document.activeElement,
       );
       if (focusables.length === 0) {
         event.preventDefault();
@@ -439,6 +444,8 @@ export function HubAnswerWorkspace({
                 evidenceParagraphIds={visibleEvidenceParagraphIds}
                 showAll={block.rubric.reviewMode === "essay"}
                 showEvidenceLegend={stage === "review"}
+                annotationController={annotationController}
+                annotationPresentation="anchored"
               />
             </div>
           </aside>
@@ -610,6 +617,8 @@ export function HubAnswerWorkspace({
                 evidenceParagraphIds={visibleEvidenceParagraphIds}
                 showAll={block.rubric.reviewMode === "essay"}
                 showEvidenceLegend={stage === "review"}
+                annotationController={annotationController}
+                annotationPresentation="bottom"
               />
             </div>
           </div>
