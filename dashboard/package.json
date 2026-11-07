@@ -41,6 +41,7 @@
     "e2e:shenlun-bank": "node --experimental-strip-types scripts/e2e-shenlun-bank.ts",
     "e2e:shenlun-guided": "node --experimental-strip-types scripts/e2e-shenlun-guided.ts",
     "e2e:shenlun-experience": "node --experimental-strip-types scripts/e2e-shenlun-experience.ts",
+    "e2e:shenlun-annotation": "node --experimental-strip-types scripts/e2e-shenlun-annotation.ts",
     "e2e:tuxing": "node --experimental-strip-types scripts/e2e-tuxing.ts",
     "e2e:xingshi": "node --experimental-strip-types scripts/e2e-xingshi.ts",
     "a11y:shots": "node --experimental-strip-types scripts/a11y-shots.ts",

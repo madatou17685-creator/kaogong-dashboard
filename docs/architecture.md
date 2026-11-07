@@ -355,3 +355,15 @@ flowchart LR
 - `kg:shenlun-hub:v1:target` 只存完整卷 paperId；坏数据回退 2026。
 - Hub 的 28 题 / 10 卷 / 17 节 / 20 项计划全部回子页；Hub 不保留隐藏列表。
 - 详细决策见 `docs/adr/0004-shenlun-paper-session.md`。
+
+## 申论 M28 给定资料批注（2026-11-07）
+
+| key | 归属 | 内容 | 写入方 |
+|---|---|---|---|
+| `kg:shenlun-annotation:v1` | 给定资料文字批注 | 按 `questionKey` 分组的字符级批注：`paragraphId + start/end + quote + color + note` | `use-shenlun-annotations` |
+
+- 批注只属于一道题，`paperId/questionId` 不同即不可见；
+- 作答页 aside/抽屉与方法论「真题带做」页共用同一 key 与渲染层；
+- 只存本机，不写 DB、不请求服务端；不进入 KPI/正确率/掌握度；
+- offset 是段落 `text` 的 UTF-16 下标，quote 用于原文变化后的唯一位置恢复；
+- 详细规则见 `docs/shenlun-annotations.md`。

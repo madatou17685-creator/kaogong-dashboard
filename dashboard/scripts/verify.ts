@@ -3,7 +3,7 @@
  * 数据基线校验（任务书 §10）— 编排器
  *
  * 运行：
- *   npm run verify                       全部 336 条（含 8 教程各自的内容检查）
+ *   npm run verify                       全部 340 条（含 8 教程各自的内容检查）
  *   npm run verify -- --only=RPT         只跑报告组
  *   npm run verify -- --only=RPT-03      只跑单条
  *   npm run verify -- --only=!RTY        排除重试组（117 条）
@@ -13,7 +13,7 @@
  * 原则：所有断言来自任务书 §1 的实测值。数字对不上时**先诊断，不改断言**。
  *
  * 分组（对齐原有 check 函数，只搬家不改逻辑）：
- *   RPT 9 / HIS 8 / SES 11 / ANS 12 / SNP 9 / ERR 4 / INV 5 / RTY 5 / M2 38 / M4 11 / M5 4 / WEB 7 / TUT 17 / YAN 17 / XSL 20 / LUN 19 / TX 22 / SL 22 / SLM 25 / SLN 18 / SLH 5 / SBL 8 / SLX 10 / SLE 6 / SLT 5 / M15 5 / SS 14 = 336
+ *   RPT 9 / HIS 8 / SES 11 / ANS 12 / SNP 9 / ERR 4 / INV 5 / RTY 5 / M2 38 / M4 11 / M5 4 / WEB 7 / TUT 17 / YAN 17 / XSL 20 / LUN 19 / TX 22 / SL 22 / SLM 25 / SLN 18 / SLH 5 / SBL 8 / SLX 10 / SLE 6 / SLT 5 / SLA 4 / M15 5 / SS 14 = 340
  */
 import type { Check, CheckGroup, CheckResult } from "./checks/types.ts";
 import { reportGroup } from "./checks/report.ts";
@@ -34,6 +34,7 @@ import { shenlunBankGroup } from "./checks/shenlun-bank.ts";
 import { shenlunExperienceGroup } from "./checks/shenlun-experience.ts";
 import { shenlunEssayGroup } from "./checks/shenlun-essay.ts";
 import { shenlunTemplateGroup } from "./checks/shenlun-template.ts";
+import { shenlunAnnotationGroup } from "./checks/shenlun-annotation.ts";
 import { suansuanGroup } from "./checks/suansuan.ts";
 import {
   lunzhengGroup,
@@ -79,12 +80,13 @@ function parseArgs(argv: string[]): Args {
           "  --only=SLH           只跑申论学习中心组（5 条）",
           "  --only=SBL           只跑申论题库组（8 条）",
           "  --only=SLX           只跑申论体验组（10 条）",
+          "  --only=SLA           只跑申论给定资料批注组（4 条）",
           "  --only=SS            只跑速算练习题库组（14 条）",
           "  --json               机器可读输出（用 npm run --silent，否则 npm banner 污染）",
           "",
           "规则：排除优先于包含；支持组前缀与精确 id 两级匹配。",
           "",
-          "分组：RPT 9 / HIS 8 / SES 11 / ANS 12 / SNP 9 / ERR 4 / INV 5 / RTY 5 / M2 38 / M4 11 / M5 4 / WEB 7 / TUT 17 / YAN 17 / XSL 20 / LUN 19 / TX 22 / SL 22 / SLM 25 / SLN 18 / SLH 5 / SBL 8 / SLX 10 / SLE 6 / SLT 5 / M15 5 / SS 14 = 336",
+          "分组：RPT 9 / HIS 8 / SES 11 / ANS 12 / SNP 9 / ERR 4 / INV 5 / RTY 5 / M2 38 / M4 11 / M5 4 / WEB 7 / TUT 17 / YAN 17 / XSL 20 / LUN 19 / TX 22 / SL 22 / SLM 25 / SLN 18 / SLH 5 / SBL 8 / SLX 10 / SLE 6 / SLT 5 / SLA 4 / M15 5 / SS 14 = 340",
         ].join("\n"),
       );
       process.exit(0);
@@ -189,6 +191,7 @@ async function main(): Promise<void> {
     shenlunExperienceGroup,
     shenlunEssayGroup,
     shenlunTemplateGroup,
+    shenlunAnnotationGroup,
     m15Group,
     suansuanGroup,
   ];
