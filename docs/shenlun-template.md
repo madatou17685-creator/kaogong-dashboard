@@ -102,6 +102,15 @@ kg:shenlun-template:v1
 | `/shenlun/q/.../q4` | 写作提纲面板加「套模板（可选）」，从我的模板下拉套用 |
 | `/shenlun/sentences` | 槽位「换一句」只显示 3–5 条匹配句，不复制整库 |
 | `/shenlun` Hub | 大作文条目下加「模板工坊」入口 |
+| `/shenlun/essay/train` | M29 方法训练的「填模板」Tab 复用同一套草稿与规则检查；点「打开完整模板工坊」回到本页 |
+
+## 5.1 与 M29 方法训练的关系
+
+- 训练页的「填模板」Tab 默认带出本题推荐骨架与文体，7 槽位、实时检查、套到提纲与完整工坊一致；
+- 两边共用 `kg:shenlun-template:v1` 与 `kg:shenlun-essay-outline:v1`，任意一边改完刷新都能看到；
+- `shenlunTemplateIdForThemeType()` 统一主题类型 → 骨架映射，避免两处各写一份；
+- 训练页只做「按题填模板」，完整工坊仍负责保存 / 管理「我的模板」。
+- 详细规则见 [`docs/shenlun-essay-train.md`](shenlun-essay-train.md)。
 
 ## 6. 验证
 

@@ -8,12 +8,8 @@ import {
 import { ShenlunEssayPage } from "@/components/shenlun/essay-page";
 import { EmptyState } from "@/components/states";
 import { PageHeader } from "@/components/ui/page-header";
-import {
-  getShenlunBankManifest,
-  getShenlunBankQuestion,
-} from "@/lib/shenlun-bank";
 import { SHENLUN_BANK_BUILD_COMMAND } from "@/lib/shenlun-bank-command";
-import type { ShenlunEssayQuestionView } from "@/lib/shenlun-essay-view";
+import { loadShenlunEssayQuestionViews } from "@/lib/shenlun-essay-view-server";
 
 export const metadata: Metadata = {
   title: "大作文专项 · 申论 · 考公仪表盘",
@@ -25,8 +21,8 @@ export const instant = false;
 
 export default async function ShenlunEssayRoute() {
   await io();
-  const manifest = await getShenlunBankManifest();
-  if (manifest.data === null) {
+  const { questions, error } = await loadShenlunEssayQuestionViews();
+  if (error) {
     return (
       <div className="space-y-6">
         <PageHeader
@@ -40,7 +36,7 @@ export default async function ShenlunEssayRoute() {
             title="题库还没有构建"
             description={
               <span>
-                {manifest.error ?? "题库未就绪。"}
+                {error}
                 <br />
                 在 dashboard/ 下运行{" "}
                 <code className="rounded bg-surface-2 px-1 py-0.5 text-[12px] text-ink">
@@ -53,39 +49,6 @@ export default async function ShenlunEssayRoute() {
         </section>
       </div>
     );
-  }
-
-  const essayQuestions = manifest.data.questions
-    .filter((question) => question.questionType === "综合写作")
-    .sort((left, right) => right.year - left.year);
-
-  const entries = await Promise.all(
-    essayQuestions.map(async (question) => {
-      const questionId = question.questionKey.split("/")[1] ?? "";
-      const result = await getShenlunBankQuestion(
-        question.paperId,
-        questionId,
-      );
-      return result.data;
-    }),
-  );
-
-  const questions: ShenlunEssayQuestionView[] = [];
-  for (const entry of entries) {
-    if (!entry) continue;
-    questions.push({
-      paperId: entry.paperId,
-      questionId: entry.question.questionId,
-      questionKey: entry.questionKey,
-      year: entry.year,
-      title: entry.question.title,
-      prompt: entry.question.prompt,
-      requirements: entry.question.requirements,
-      wordLimitLabel:
-        entry.question.wordLimit?.label ?? "字数未标注",
-      maxScore: entry.question.maxScore ?? 0,
-      pointLabels: entry.question.rubric.points.map((point) => point.label),
-    });
   }
 
   return (

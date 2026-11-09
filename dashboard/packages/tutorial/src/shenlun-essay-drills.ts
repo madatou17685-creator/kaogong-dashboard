@@ -8,6 +8,7 @@
  *  - 3 道跨省例题单独标注「非江苏 A」，只做方法示例，不进入江苏 A 统计；
  *  - 不做评分、不预测分数。
  */
+import type { ShenlunTemplateGenre } from "./shenlun-templates.ts";
 
 export type ShenlunEssayThemeType =
   | "单主题"
@@ -23,6 +24,54 @@ export const SHENLUN_ESSAY_THEME_TYPES: readonly ShenlunEssayThemeType[] = [
   "双主题 ABC",
   "多主题",
 ];
+
+/** 圈题干的四类角色；null 表示「不圈」。 */
+export type ShenlunEssayRoleKey = "material" | "topic" | "limit" | "task";
+
+export const SHENLUN_ESSAY_ROLE_KEYS: readonly ShenlunEssayRoleKey[] = [
+  "material",
+  "topic",
+  "limit",
+  "task",
+];
+
+export const SHENLUN_ESSAY_ROLE_LABELS: Record<ShenlunEssayRoleKey, string> = {
+  material: "材料范围",
+  topic: "主题词",
+  limit: "限定语",
+  task: "写作任务",
+};
+
+export interface ShenlunEssayChunk {
+  text: string;
+  role: ShenlunEssayRoleKey | null;
+}
+
+export interface ShenlunEssayReferenceSentence {
+  /** 用于训练对照的骨架句 */
+  text: string;
+  /** 必须是 q4-r2 范文原句，测试逐字校验 */
+  quote: string;
+}
+
+export const SHENLUN_ESSAY_SKELETON_OPTIONS = [
+  "三个并列维度（单主题 / 单主题多维度）",
+  "A→B / B→A / A+B（双主题 AB）",
+  "A→C / B→C / A+B→C（双主题 ABC）",
+  "按题干顺序逐个展开（多主题）",
+] as const;
+
+/** 主题类型 → 第 3 步骨架选项下标；与 SHENLUN_ESSAY_SKELETON_OPTIONS 对齐。 */
+export const SHENLUN_ESSAY_SKELETON_BY_THEME: Record<
+  ShenlunEssayThemeType,
+  number
+> = {
+  单主题: 0,
+  单主题多维度: 0,
+  "双主题 AB": 1,
+  "双主题 ABC": 2,
+  多主题: 3,
+};
 
 export interface ShenlunEssayKeywords {
   a: string;
@@ -55,6 +104,15 @@ export interface ShenlunEssayDrill {
   ];
   checks: readonly string[];
   note: string;
+  /** 题干逐字切块；chunks.map(text).join("") 必须等于题库 prompt */
+  chunks: readonly ShenlunEssayChunk[];
+  opening: ShenlunEssayReferenceSentence;
+  ending: ShenlunEssayReferenceSentence;
+  /** 引用 72 句库的 id；测试校验存在性 */
+  phraseIds: readonly string[];
+  /** 推荐文体；题干明确「对策性文章」时必须是策论文 */
+  genre: ShenlunTemplateGenre;
+  genreReason: string;
 }
 
 export interface ShenlunEssayCrossExample {
@@ -104,6 +162,32 @@ export const SHENLUN_ESSAY_DRILLS: readonly ShenlunEssayDrill[] = [
     ],
     checks: CHECKS,
     note: "单主题：把「实干」拆成正心、躬行、坚持三个维度，不硬凑第二个主题词。",
+    chunks: [
+      { text: "请结合你对“给定资料7”", role: "material" },
+      {
+        text: "中“牡丹花大空入目，麦花虽微结成实”这句话内涵的理解，",
+        role: "topic",
+      },
+      {
+        text: "围绕习近平总书记“开学第一课”上对青年干部的要求，",
+        role: "topic",
+      },
+      { text: "联系实际，", role: "limit" },
+      { text: "写一篇文章。", role: "task" },
+      { text: "（40分）", role: null },
+    ],
+    opening: {
+      text: "“牡丹花大空入目，麦花虽微结成实。”牡丹再艳，只饱眼福；麦花虽小，却能结出养人的粮食。",
+      quote: "牡丹再艳，只饱眼福；麦花虽小，却能结出养人的粮食。",
+    },
+    ending: {
+      text: "少一些“牡丹花”式的虚艳，多一些“麦花”式的沉实。",
+      quote: "少一些“牡丹花”式的虚艳，多一些“麦花”式的沉实",
+    },
+    phraseIds: ["title-01", "title-05", "open-10", "point-08", "argue-10", "end-05"],
+    genre: "议论文",
+    genreReason:
+      "题干只要求写一篇文章，没有限定文体；「实干」更适合「为什么 + 怎么办」的议论文。",
   },
   {
     drillId: "2022",
@@ -131,6 +215,33 @@ export const SHENLUN_ESSAY_DRILLS: readonly ShenlunEssayDrill[] = [
     ],
     checks: CHECKS,
     note: "题干要求写对策性文章：三条分论点都落在政府动作上，不写成影响段。",
+    chunks: [
+      { text: "请结合你对“给定资料7”", role: "material" },
+      {
+        text: "中“如何更好地在变局中开新局，成为政府部门执政能力与管理能力的试金石”这句话的理解，",
+        role: "topic",
+      },
+      {
+        text: "围绕“新时代潮涌新职业，新业态呼唤新作为”这一主题，",
+        role: "topic",
+      },
+      { text: "联系实际，", role: "limit" },
+      { text: "写一篇对策性文章。", role: "task" },
+      { text: "（40分）", role: null },
+    ],
+    opening: {
+      text: "“明者因时而变，知者随事而制。”新职业的涌现，是新经济蓬勃生长的注脚，也是治理能力的一次大考。",
+      quote:
+        "新职业的涌现，是新经济蓬勃生长的注脚，也是治理能力的一次大考。",
+    },
+    ending: {
+      text: "以观念引导破冰、以人才评价赋能、以权益保障兜底，新业态必将成为推动高质量发展的澎湃动能。",
+      quote: "以观念引导破冰、以人才评价赋能、以权益保障兜底",
+    },
+    phraseIds: ["title-03", "title-07", "open-05", "point-04", "point-05", "end-09"],
+    genre: "策论文",
+    genreReason:
+      "题干明确要求「对策性文章」，三条分论点都要落到政府动作：引导观念、创新评价、保障权益。",
   },
   {
     drillId: "2023",
@@ -158,6 +269,33 @@ export const SHENLUN_ESSAY_DRILLS: readonly ShenlunEssayDrill[] = [
     ],
     checks: CHECKS,
     note: "双主题 AB：A→B、B→A、A+B 三层；第三层写双向互动，不是总结。",
+    chunks: [
+      { text: "请结合你对“给定资料8”", role: "material" },
+      {
+        text: "中习近平总书记考察殷墟时所作“学习理解中华文明，古为今用”指示精神的理解，",
+        role: "topic",
+      },
+      {
+        text: "围绕“从传统文化中汲取营养，在时代征程上绽放青春”这一主题，",
+        role: "topic",
+      },
+      { text: "联系实际，", role: "limit" },
+      { text: "写一篇文章。", role: "task" },
+      { text: "（40分）", role: null },
+    ],
+    opening: {
+      text: "“问渠那得清如许？为有源头活水来。”中华优秀传统文化，正是当代中国文化自信的源头活水。",
+      quote: "中华优秀传统文化，正是当代中国文化自信的源头活水。",
+    },
+    ending: {
+      text: "从五千年文明中汲取养分，把个人小我融入国家大我，当代青年定能在时代的洪流中绽放最美的青春之花。",
+      quote:
+        "从五千年文明中汲取养分，把个人小我融入国家大我，当代青年定能在时代的洪流中绽放最美的青春之花",
+    },
+    phraseIds: ["title-08", "title-02", "open-08", "point-12", "point-09", "end-07"],
+    genre: "议论文",
+    genreReason:
+      "题干只要求写一篇文章；AB 关系适合「A→B、B→A、A+B」的议论文，不建议写成纯对策。",
   },
   {
     drillId: "2024",
@@ -184,6 +322,29 @@ export const SHENLUN_ESSAY_DRILLS: readonly ShenlunEssayDrill[] = [
     ],
     checks: CHECKS,
     note: "双主题 AB：从个人阅读到全民阅读，再到二者互相带动；不要只写「读书很重要」。",
+    chunks: [
+      { text: "请根据“给定资料8”", role: "material" },
+      { text: "中习近平总书记对全民阅读的要求，", role: "topic" },
+      {
+        text: "围绕“诗书满腹拓展人生，全民阅读引领未来”这一主题，",
+        role: "topic",
+      },
+      { text: "写一篇文章。", role: "task" },
+      { text: "（40分）", role: null },
+    ],
+    opening: {
+      text: "“最是书香能致远，从来善政不离书。”阅读，是个体成长的阶梯，也是民族精神的薪火。",
+      quote: "阅读，是个体成长的阶梯，也是民族精神的薪火。",
+    },
+    ending: {
+      text: "我们必能以书香涵养人生、以阅读照亮未来，为民族复兴注入深沉而持久的精神力量。",
+      quote:
+        "我们必能以书香涵养人生、以阅读照亮未来，为民族复兴注入深沉而持久的精神力量。",
+    },
+    phraseIds: ["title-08", "title-02", "open-08", "point-09", "point-10", "end-11"],
+    genre: "议论文",
+    genreReason:
+      "题干只要求写一篇文章；「人生 / 未来」适合从个人到全民的 AB 议论文。",
   },
   {
     drillId: "2025",
@@ -216,6 +377,33 @@ export const SHENLUN_ESSAY_DRILLS: readonly ShenlunEssayDrill[] = [
     checks: CHECKS,
     note:
       "单主题多维度：题干两个落点并列，不硬套 AB/ABC；三条分论点回答「靠什么创新」。",
+    chunks: [
+      { text: "请根据“给定资料7”", role: "material" },
+      {
+        text: "中习近平总书记“要着力激发全民族文化创新创造活力”的重要指示，",
+        role: "topic",
+      },
+      {
+        text: "围绕“文化创新赋能新质生产力，文化创造助力奋进新征程”这一主题，",
+        role: "topic",
+      },
+      { text: "写一篇文章。", role: "task" },
+      { text: "（40分）", role: null },
+    ],
+    opening: {
+      text: "“惟创新者进，惟创新者强，惟创新者胜。”文化创新创造，既是文化繁荣的生命线，也是动能接续转换的源头水。",
+      quote:
+        "文化创新创造，既是文化繁荣的生命线，也是动能接续转换的源头水。",
+    },
+    ending: {
+      text: "文化创新创造，一头连着中华文明根脉，一头连着中国式现代化未来。",
+      quote:
+        "文化创新创造，一头连着中华文明根脉，一头连着中国式现代化未来。",
+    },
+    phraseIds: ["title-02", "title-04", "open-04", "point-02", "point-12", "end-11"],
+    genre: "议论文",
+    genreReason:
+      "题干只要求写一篇文章；「文化创新赋能」适合「为什么 + 怎么办」的议论文，三条分论点回答「靠什么创新」。",
   },
   {
     drillId: "2026",
@@ -247,6 +435,34 @@ export const SHENLUN_ESSAY_DRILLS: readonly ShenlunEssayDrill[] = [
     ],
     checks: CHECKS,
     note: "双主题 ABC：A→C、B→C、A+B→C；第三层写标准与品牌如何互相支撑，不是重复前两段。",
+    chunks: [
+      { text: "“材料8”", role: "material" },
+      {
+        text: "中习近平总书记关于“品牌”与“标准”的重要指示",
+        role: "topic",
+      },
+      { text: "启人深思，催人奋发。", role: null },
+      {
+        text: "请围绕“中国式现代化”和“高质量发展”这两个核心词，",
+        role: "topic",
+      },
+      { text: "展开联想，联系实际，", role: "limit" },
+      { text: "写一篇文章。", role: "task" },
+      { text: "（40分）", role: null },
+    ],
+    opening: {
+      text: "“工欲善其事，必先利其器。”标准是技术的语言，品牌是市场的名片。",
+      quote: "标准是技术的语言，品牌是市场的名片。",
+    },
+    ending: {
+      text: "标准筑牢根基，品牌扬起风帆，高质量发展这艘巨轮才能行稳致远。",
+      quote:
+        "标准筑牢根基，品牌扬起风帆，高质量发展这艘巨轮才能行稳致远。",
+    },
+    phraseIds: ["title-04", "title-07", "open-02", "point-11", "effect-01", "end-10"],
+    genre: "议论文",
+    genreReason:
+      "题干只要求写一篇文章；ABC 关系适合「A→C、B→C、A+B→C」的议论文，C 必须落在「中国式现代化 / 高质量发展」。",
   },
 ];
 
@@ -320,4 +536,122 @@ export function shenlunEssayDrillByYear(
   year: number,
 ): ShenlunEssayDrill | null {
   return SHENLUN_ESSAY_DRILLS.find((drill) => drill.year === year) ?? null;
+}
+
+export function shenlunEssayThemeIndex(
+  themeType: ShenlunEssayThemeType,
+): number {
+  return SHENLUN_ESSAY_THEME_TYPES.indexOf(themeType);
+}
+
+export function shenlunEssaySkeletonIndex(
+  themeType: ShenlunEssayThemeType,
+): number {
+  return SHENLUN_ESSAY_SKELETON_BY_THEME[themeType];
+}
+
+export function checkShenlunEssayStep1(
+  drill: ShenlunEssayDrill,
+  choice: number,
+): boolean {
+  return choice === shenlunEssayThemeIndex(drill.themeType);
+}
+
+export function checkShenlunEssayStep3(
+  drill: ShenlunEssayDrill,
+  choice: number,
+): boolean {
+  return choice === shenlunEssaySkeletonIndex(drill.themeType);
+}
+
+export interface ShenlunEssayModelRow {
+  role: string;
+  text: string;
+}
+
+/** 上手写对照用的 6 段骨架；标题单独按关键词查。 */
+export function shenlunEssayModelRows(
+  drill: ShenlunEssayDrill,
+): ShenlunEssayModelRow[] {
+  return [
+    { role: "开头", text: drill.opening.text },
+    { role: "总论点", text: drill.referenceThesis },
+    { role: "分论点1", text: drill.referencePoints[0].text },
+    { role: "分论点2", text: drill.referencePoints[1].text },
+    { role: "分论点3", text: drill.referencePoints[2].text },
+    { role: "结尾", text: drill.ending.text },
+  ];
+}
+
+export interface ShenlunEssayRoleResult {
+  key: ShenlunEssayRoleKey;
+  label: string;
+  correct: boolean;
+}
+
+export interface ShenlunEssayChunkResult {
+  index: number;
+  text: string;
+  reference: ShenlunEssayRoleKey | null;
+  mine: ShenlunEssayRoleKey | null;
+  correct: boolean;
+}
+
+export interface ShenlunEssayRolesCheck {
+  correct: boolean;
+  roleResults: ShenlunEssayRoleResult[];
+  chunkResults: ShenlunEssayChunkResult[];
+}
+
+function referenceRoleIndices(
+  drill: ShenlunEssayDrill,
+  key: ShenlunEssayRoleKey,
+): number[] {
+  return drill.chunks.reduce<number[]>((indices, chunk, index) => {
+    if (chunk.role === key) indices.push(index);
+    return indices;
+  }, []);
+}
+
+/** 圈题干判分：角色集合逐项比较，空角色也参与比较。 */
+export function checkShenlunEssayStep2(
+  drill: ShenlunEssayDrill,
+  roles: Partial<Record<ShenlunEssayRoleKey, readonly number[]>>,
+): ShenlunEssayRolesCheck {
+  const mineByChunk = new Map<number, ShenlunEssayRoleKey>();
+  for (const key of SHENLUN_ESSAY_ROLE_KEYS) {
+    for (const index of roles[key] ?? []) {
+      if (!mineByChunk.has(index)) mineByChunk.set(index, key);
+    }
+  }
+  const roleResults = SHENLUN_ESSAY_ROLE_KEYS.map((key) => {
+    const mine = [...new Set(roles[key] ?? [])].sort((left, right) => left - right);
+    const reference = referenceRoleIndices(drill, key).sort(
+      (left, right) => left - right,
+    );
+    return {
+      key,
+      label: SHENLUN_ESSAY_ROLE_LABELS[key],
+      correct:
+        mine.length === reference.length &&
+        mine.every((value, index) => value === reference[index]),
+    };
+  });
+  const chunkResults = drill.chunks.map((chunk, index) => {
+    const mine = mineByChunk.get(index) ?? null;
+    return {
+      index,
+      text: chunk.text,
+      reference: chunk.role,
+      mine,
+      correct: mine === chunk.role,
+    };
+  });
+  return {
+    correct:
+      roleResults.every((result) => result.correct) &&
+      chunkResults.every((result) => result.correct),
+    roleResults,
+    chunkResults,
+  };
 }

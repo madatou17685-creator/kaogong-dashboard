@@ -162,6 +162,10 @@ const ROUTES: RouteDef[] = [
   { path: "/shenlun/method", slug: "shenlun-method" },
   { path: "/shenlun/method/slm-01", slug: "shenlun-method-slm-01" },
   { path: "/shenlun/essay", slug: "shenlun-essay" },
+  {
+    path: "/shenlun/essay/train?question=jiangsu-a-2025/q4",
+    slug: "shenlun-essay-train",
+  },
   { path: "/shenlun/sentences", slug: "shenlun-sentences" },
   { path: "/shenlun/template", slug: "shenlun-template" },
   { path: "/suansuan", slug: "suansuan" },

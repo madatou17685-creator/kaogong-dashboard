@@ -367,3 +367,14 @@ flowchart LR
 - 只存本机，不写 DB、不请求服务端；不进入 KPI/正确率/掌握度；
 - offset 是段落 `text` 的 UTF-16 下标，quote 用于原文变化后的唯一位置恢复；
 - 详细规则见 `docs/shenlun-annotations.md`。
+
+## 申论 M29 大作文方法训练（2026-11-10）
+
+| key | 归属 | 内容 | 写入方 |
+|---|---|---|---|
+| `kg:shenlun-essay-train:v1` | 大作文方法训练 | 按 `questionKey` 分组的三步作答、训练草稿、训练提交与自评 | `use-shenlun-essay-train` |
+
+- 只存本机；不写 `kg:shenlun:v1`、不生成 attempt、不进正确率 / 预测分；
+- 与 `kg:shenlun-essay-outline:v1`（提纲）、`kg:shenlun-template:v1`（模板草稿）并排，互不改 schema；
+- 路由：`/shenlun/essay/train`，服务端只投影题干、分值、字数、采分点标签与给定资料，不带完整范文；
+- 详细规则见 `docs/shenlun-essay-train.md`。

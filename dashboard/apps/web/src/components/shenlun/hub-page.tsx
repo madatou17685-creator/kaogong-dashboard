@@ -600,10 +600,19 @@ export function ShenlunHubPage({
         <div className="min-w-0">
           <p className="eyebrow text-accent">大作文专项</p>
           <p className="mt-1 text-xs leading-5 text-muted">
-            6 道江苏 A 真题 · 先列提纲，再对照袁东版范文；另附可搜索句库。
+            6 道江苏 A 真题 · 先拆题、填模板，再上手写；另附可搜索句库。
           </p>
         </div>
         <div className="flex flex-wrap gap-2">
+          <ButtonLink
+            href="/shenlun/essay/train"
+            prefetch={false}
+            variant="primary"
+            size="sm"
+          >
+            方法训练
+            <ArrowRight className="size-3" aria-hidden />
+          </ButtonLink>
           <ButtonLink
             href="/shenlun/essay"
             prefetch={false}
@@ -611,7 +620,6 @@ export function ShenlunHubPage({
             size="sm"
           >
             练提纲
-            <ArrowRight className="size-3" aria-hidden />
           </ButtonLink>
           <ButtonLink
             href="/shenlun/template"

@@ -16,3 +16,17 @@ export interface ShenlunEssayQuestionView {
   maxScore: number;
   pointLabels: string[];
 }
+
+export interface ShenlunEssayTrainMaterialView {
+  materialId: string;
+  ordinal: number;
+  label: string;
+  title: string | null;
+  paragraphs: Array<{ paragraphId: string; text: string }>;
+}
+
+/** 方法训练页额外带给定资料；仍不带完整范文。 */
+export interface ShenlunEssayTrainQuestionView
+  extends ShenlunEssayQuestionView {
+  materials: ShenlunEssayTrainMaterialView[];
+}

@@ -391,6 +391,20 @@ export function isShenlunTemplateThemeType(
   return (SHENLUN_TEMPLATE_THEME_TYPES as readonly string[]).includes(value);
 }
 
+/** 大作文主题类型（含「单主题多维度」）→ 内置骨架 id；未知返回 null。 */
+export function shenlunTemplateIdForThemeType(
+  themeType: string,
+): string | null {
+  const map: Record<string, string> = {
+    单主题: "single-argument",
+    单主题多维度: "single-argument",
+    "双主题 AB": "dual-ab",
+    "双主题 ABC": "dual-abc",
+    多主题: "multi-argument",
+  };
+  return map[themeType] ?? null;
+}
+
 export function isShenlunTemplateGenre(
   value: string,
 ): value is ShenlunTemplateGenre {

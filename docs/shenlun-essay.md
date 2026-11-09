@@ -1,7 +1,7 @@
 # 申论大作文专项（M26）
 
-> 状态：2026-11-06 已完成（M26）；M27 模板工坊同日完成。
-> 入口：`/shenlun/essay`（提纲训练）、`/shenlun/template`（模板工坊）、`/shenlun/sentences`（句库）。
+> 状态：2026-11-06 已完成（M26）；M27 模板工坊同日完成；M29 方法训练 2026-11-10 完成。
+> 入口：`/shenlun/essay`（提纲训练）、`/shenlun/essay/train`（方法训练）、`/shenlun/template`（模板工坊）、`/shenlun/sentences`（句库）。
 > 数据源：题库 6 篇江苏 A `Q4` + 袁东版范文；不新造题。
 
 ## 1. 目标与边界
@@ -107,6 +107,14 @@ key: kg:shenlun-essay-outline:v1
 - 模板被套用 3 次后提示「该脱模板了」，但不强制。
 
 详细规则见 [`docs/shenlun-template.md`](shenlun-template.md)。
+
+## 6.2 与 M29 方法训练的关系
+
+- 新增 `/shenlun/essay/train`：题目驱动的四段训练（拆题站 / 句库 / 填模板 / 上手写）；
+- 大作文专项的路径条与每张真题卡都加「方法训练」入口，可带 `?question=` 直达；
+- 训练页复用同一份 6 道题、4 个骨架、72 句、提纲存储与模板存储；
+- 训练写作只写 `kg:shenlun-essay-train:v1`，不生成正式 attempt；完整范文与 5 维复盘仍在作答页；
+- 详细规则见 [`docs/shenlun-essay-train.md`](shenlun-essay-train.md)。
 
 ## 7. 验证
 

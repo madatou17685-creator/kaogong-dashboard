@@ -104,7 +104,17 @@ export function ShenlunEssayPage({
           <span className="text-subtle" aria-hidden>
             →
           </span>
-          <span className="rounded-md border border-accent/40 bg-accent/10 px-2 py-1 text-accent">
+          <Link
+            href="/shenlun/essay/train"
+            prefetch={false}
+            className="rounded-md border border-accent/40 bg-accent/10 px-2 py-1 text-accent"
+          >
+            方法训练
+          </Link>
+          <span className="text-subtle" aria-hidden>
+            →
+          </span>
+          <span className="rounded-md border border-line px-2 py-1 text-muted">
             提纲 6 题
           </span>
           <span className="text-subtle" aria-hidden>
