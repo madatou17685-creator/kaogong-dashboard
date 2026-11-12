@@ -305,6 +305,8 @@ interface ContrastFailure {
   fontWeight: number;
   large: boolean;
   threshold: number;
+  /** 是否位于 role="img" 容器内 */
+  roleImg: boolean;
 }
 
 interface TableInfo {
@@ -322,6 +324,10 @@ interface PageAudit {
     minLarge: number | null;
     failures: ContrastFailure[];
     largeFailures: ContrastFailure[];
+    /** role="img" 容器内的可见文本数（图表补盲） */
+    roleImgTexts: number;
+    /** 上述文本中未达阈值的数量 */
+    roleImgFailures: number;
   };
   tabOrder: Array<{
     index: number;
@@ -406,7 +412,6 @@ const AUDIT_SCRIPT = `(() => {
     if (el.closest("[inert]")) return false;
     if (el.closest(".sr-only")) return false;
     if (el.closest("svg")) return false;
-    if (el.closest('[role="img"]')) return false;
     if (el.closest(":disabled")) return false;
     if (el.closest('[aria-disabled="true"]')) return false;
     const style = getComputedStyle(el);
@@ -449,6 +454,7 @@ const AUDIT_SCRIPT = `(() => {
       fontWeight,
       large,
       threshold: large ? 3 : 4.5,
+      roleImg: Boolean(el.closest('[role="img"]')),
     });
   };
 
@@ -484,6 +490,7 @@ const AUDIT_SCRIPT = `(() => {
     .sort((a, b) => a.ratio - b.ratio);
   const normalEntries = entries.filter((entry) => !entry.large);
   const largeEntries = entries.filter((entry) => entry.large);
+  const roleImgEntries = entries.filter((entry) => entry.roleImg);
 
   const images = [...document.querySelectorAll('[role="img"]')];
   const imagesMissing = images.filter(
@@ -492,7 +499,10 @@ const AUDIT_SCRIPT = `(() => {
       !(el.getAttribute("aria-labelledby") || "").trim(),
   );
 
-  const tables = [...document.querySelectorAll("table")];
+  const tables = [...document.querySelectorAll("table")].filter(
+    (table) =>
+      table.getClientRects().length > 0 && !table.closest("[hidden]"),
+  );
   const tableDetails = tables.map((table) => ({
     caption: (table.querySelector(":scope > caption")?.textContent || "").trim().slice(0, 100),
     thCount: table.querySelectorAll("th").length,
@@ -570,6 +580,10 @@ const AUDIT_SCRIPT = `(() => {
         : null,
       failures: failures.slice(0, 60),
       largeFailures: largeFailures.slice(0, 60),
+      roleImgTexts: roleImgEntries.length,
+      roleImgFailures: roleImgEntries.filter(
+        (entry) => entry.ratio < entry.threshold,
+      ).length,
     },
     images: { total: images.length, missingLabel: imagesMissing.length },
     tables: {
@@ -744,6 +758,7 @@ async function main(): Promise<void> {
             `min=${audit.contrast.minNormal ?? "—"} ` +
             `fail=${audit.contrast.failures.length} ` +
             `img=${audit.images.total}/${audit.images.missingLabel} ` +
+            `imgText=${audit.contrast.roleImgTexts}/${audit.contrast.roleImgFailures} ` +
             `table=${audit.tables.total}/${audit.tables.missingCaption}/${audit.tables.missingScope} ` +
             `dupId=${audit.duplicateIds.length} ` +
             `nameless=${audit.namelessControls.length}`,
@@ -780,6 +795,14 @@ async function main(): Promise<void> {
       images: pages.reduce((sum, page) => sum + page.images.total, 0),
       imagesMissingLabel: pages.reduce(
         (sum, page) => sum + page.images.missingLabel,
+        0,
+      ),
+      roleImgTexts: pages.reduce(
+        (sum, page) => sum + page.contrast.roleImgTexts,
+        0,
+      ),
+      roleImgContrastFailures: pages.reduce(
+        (sum, page) => sum + page.contrast.roleImgFailures,
         0,
       ),
       tables: pages.reduce((sum, page) => sum + page.tables.total, 0),

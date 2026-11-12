@@ -116,7 +116,7 @@ export function EssayTrainQuestionPicker({
             {badge ? (
               <span
                 className={cn(
-                  "rounded-[3px] px-1 text-[10px] leading-4",
+                  "rounded-[3px] px-1 text-2xs leading-4",
                   badge === "错" || badge === "需重写"
                     ? "bg-negative/15 text-negative"
                     : badge === "✓" || badge === "已写 ✓"

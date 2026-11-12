@@ -144,24 +144,29 @@ export function ModuleTreemap({
               1,
             )}，缺口 ${gapPt <= 0 ? "0（达标）" : `${gapPt.toFixed(1)}pt`}`}
           >
-            <p
-              className={cn(
-                "truncate text-[12px] font-semibold text-ink",
-                showDetails ? undefined : "text-2xs",
-              )}
+            <div
+              data-treemap-label
+              className="w-fit max-w-full rounded-[4px] bg-surface px-1.5 py-1"
             >
-              {tile.datum.name}
-            </p>
-            {showDetails ? (
-              <>
-                <p className="mt-0.5 text-2xs num text-muted">
-                  覆盖 {formatPercent(tile.datum.coverage, 1)}
-                </p>
-                <p className="text-2xs num text-subtle">
-                  {gapPt <= 0 ? "缺口 0 · 达标" : `缺口 ${gapPt.toFixed(1)}pt`}
-                </p>
-              </>
-            ) : null}
+              <p
+                className={cn(
+                  "truncate text-[12px] font-semibold text-ink",
+                  showDetails ? undefined : "text-2xs",
+                )}
+              >
+                {tile.datum.name}
+              </p>
+              {showDetails ? (
+                <>
+                  <p className="mt-0.5 text-2xs num text-muted">
+                    覆盖 {formatPercent(tile.datum.coverage, 1)}
+                  </p>
+                  <p className="text-2xs num text-subtle">
+                    {gapPt <= 0 ? "缺口 0 · 达标" : `缺口 ${gapPt.toFixed(1)}pt`}
+                  </p>
+                </>
+              ) : null}
+            </div>
           </div>
         );
       })}

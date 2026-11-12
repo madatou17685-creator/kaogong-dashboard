@@ -408,7 +408,7 @@ export function EssayTrainDrillPanel({
                     )}
                   >
                     {role ? (
-                      <span className="mr-1 rounded-[3px] bg-accent/15 px-1 text-[10px] text-accent">
+                      <span className="mr-1 rounded-[3px] bg-accent/15 px-1 text-2xs text-accent">
                         {SHENLUN_ESSAY_ROLE_LABELS[role]}
                       </span>
                     ) : null}
@@ -632,7 +632,7 @@ export function EssayTrainDrillPanel({
                       key={row.role}
                       className="rounded-md border border-line bg-surface px-2 py-1.5"
                     >
-                      <p className="text-[10px] text-accent">{row.role}</p>
+                      <p className="text-2xs text-accent">{row.role}</p>
                       <p className="mt-0.5 text-xs leading-5 text-muted">
                         {row.text}
                       </p>

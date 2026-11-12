@@ -505,5 +505,23 @@ export const webGroup: CheckGroup = {
         return fail(detail, "npm run verify -- --only=WEB-09");
       },
     },
+    {
+      id: "WEB-10",
+      name: "无 text-[10px] 正文/控件文字",
+      run: async () => {
+        const offenders = walkSourceFiles(SRC_DIR).filter(
+          (file) =>
+            file.endsWith(".tsx") &&
+            readFileSync(file, "utf8").includes("text-[10px]"),
+        );
+        if (offenders.length === 0) {
+          return ok("全站 .tsx 无 text-[10px]");
+        }
+        return fail(
+          `命中：${offenders.map(rel).join(", ")}`,
+          "grep -rn 'text-\\[10px\\]' apps/web/src --include='*.tsx'",
+        );
+      },
+    },
   ],
 };
