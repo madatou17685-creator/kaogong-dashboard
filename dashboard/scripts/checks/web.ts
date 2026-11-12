@@ -523,5 +523,42 @@ export const webGroup: CheckGroup = {
         );
       },
     },
+    {
+      id: "WEB-11",
+      name: "速度页与顶栏使用真实窗口/新鲜度数据",
+      run: async () => {
+        const speedFile = path.join(
+          SRC_DIR,
+          "app/(dashboard)/speed/page.tsx",
+        );
+        const topbarFile = path.join(SRC_DIR, "components/topbar-meta.tsx");
+        const freshnessFile = path.join(SRC_DIR, "lib/freshness.ts");
+        const missing = [speedFile, topbarFile, freshnessFile].filter(
+          (file) => !existsSync(file),
+        );
+        if (missing.length > 0) {
+          return fail(
+            `缺失：${missing.map(rel).join(", ")}`,
+            "npm run verify -- --only=WEB-11",
+          );
+        }
+
+        const speed = readFileSync(speedFile, "utf8");
+        const topbar = readFileSync(topbarFile, "utf8");
+        const oldCopy = ["全部 125 套", "26 场真题", "26 场真题/模考"].filter(
+          (needle) => speed.includes(needle),
+        );
+        const speedOk = speed.includes("summary.sessionCount");
+        const topbarOk =
+          topbar.includes("resolveFreshness") &&
+          topbar.includes("tone.statusText");
+
+        const detail =
+          `oldCopy=${oldCopy.length === 0 ? "none" : oldCopy.join(",")}；` +
+          `sessionCount=${speedOk}；freshness=${topbarOk}`;
+        if (oldCopy.length === 0 && speedOk && topbarOk) return ok(detail);
+        return fail(detail, "npm run verify -- --only=WEB-11");
+      },
+    },
   ],
 };

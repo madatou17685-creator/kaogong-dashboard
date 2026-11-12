@@ -32,7 +32,7 @@ export const metadata: Metadata = {
 
 const WINDOW_OPTIONS: ReadonlyArray<{ value: SpeedWindow; label: string }> = [
   { value: "last60", label: "最近 60 套" },
-  { value: "all", label: "全部 125 套" },
+  { value: "all", label: "全部练习" },
 ];
 
 const WEEKDAY_LABELS = ["日", "一", "二", "三", "四", "五", "六"] as const;
@@ -165,9 +165,11 @@ async function SpeedContent({
         <p>
           <span className="font-medium text-ink">口径</span>
           <span className="mx-2 text-subtle">|</span>
-          last60 = 最近 60 套练习；all = 全部 125 套。真题/模考永不计入速度统计。
+          last60 = 最近 60 套练习；all = 全部练习。当前窗口{" "}
+          <span className="num">{formatInt(summary.sessionCount)}</span> 套。
+          真题/模考永不计入速度统计。
           <span className="mx-2 text-subtle">|</span>
-          仅智能练习有逐题耗时；26 场真题/模考 time 恒为 0，已排除；耗时是客户端计时，可能包含中途离开。
+          仅智能练习有逐题耗时；真题/模考 time 恒为 0，已排除；耗时是客户端计时，可能包含中途离开。
         </p>
       </div>
 
@@ -183,7 +185,7 @@ async function SpeedContent({
           label="有耗时题数"
           value={formatInt(timedTotal)}
           unit="题"
-          note={`${data.window === "last60" ? "最近 60 套" : "全部 125 套"}练习 · time_sec > 0`}
+          note={`当前窗口 ${formatInt(summary.sessionCount)} 套练习 · time_sec > 0`}
         />
         <Stat
           label="单题耗时 中位数 / P90"
