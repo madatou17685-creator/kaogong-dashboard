@@ -19,19 +19,57 @@ import {
   parseShenlunPaper,
   resolveShenlunQuote,
   type ShenlunMaterial,
+  type ShenlunPaperExamType,
   type ShenlunQuestion,
   type ShenlunQuestionType,
 } from "./shenlun-build.ts";
 
 export const SHENLUN_BANK_SCHEMA_VERSION = 1 as const;
 
-/** 江苏 A 卷固定 4 题；缺题只标注，不补造 */
-export const SHENLUN_BANK_EXPECTED_QUESTION_IDS = [
-  "q1",
-  "q2",
-  "q3",
-  "q4",
-] as const;
+/** 题库已接入/预留的省份；新增省份必须先在这里登记 meta。 */
+export const SHENLUN_BANK_PROVINCES = ["jiangsu-a", "zhejiang-a"] as const;
+export type ShenlunBankProvince = (typeof SHENLUN_BANK_PROVINCES)[number];
+
+export const SHENLUN_BANK_PROVINCE_META = {
+  "jiangsu-a": {
+    examType: "江苏省考",
+    paperCategory: "A类",
+    label: "江苏 A",
+    shortLabel: "江苏",
+    /** 江苏 A 固定 4 题；缺题只标注，不补造 */
+    expectedQuestionIds: ["q1", "q2", "q3", "q4"],
+    defaultPaperId: "jiangsu-a-2026",
+  },
+  "zhejiang-a": {
+    examType: "浙江省考",
+    paperCategory: "A类",
+    label: "浙江 A",
+    shortLabel: "浙江",
+    /** 浙江 A 固定 3 题；缺题只标注，不补造 */
+    expectedQuestionIds: ["q1", "q2", "q3"],
+    defaultPaperId: "zhejiang-a-2026",
+  },
+} as const satisfies Record<
+  ShenlunBankProvince,
+  {
+    examType: ShenlunPaperExamType;
+    paperCategory: "A类";
+    label: string;
+    shortLabel: string;
+    expectedQuestionIds: readonly string[];
+    defaultPaperId: string;
+  }
+>;
+
+export type ShenlunBankExamType =
+  (typeof SHENLUN_BANK_PROVINCE_META)[ShenlunBankProvince]["examType"];
+
+/** 该省完整卷应有的题号；`complete` 与 `missingQuestionIds` 都按它判定 */
+export function expectedQuestionIds(
+  province: ShenlunBankProvince,
+): readonly string[] {
+  return SHENLUN_BANK_PROVINCE_META[province].expectedQuestionIds;
+}
 
 export const SHENLUN_BANK_ANSWER_ORIGINS = [
   "fenbi",
@@ -40,7 +78,9 @@ export const SHENLUN_BANK_ANSWER_ORIGINS = [
 export type ShenlunBankAnswerOrigin =
   (typeof SHENLUN_BANK_ANSWER_ORIGINS)[number];
 
-export const SHENLUN_BANK_EXAM_TYPE = "江苏省考" as const;
+/** 兼容导出：江苏 A 的卷类型（历史 import 不变） */
+export const SHENLUN_BANK_EXAM_TYPE: ShenlunBankExamType =
+  SHENLUN_BANK_PROVINCE_META["jiangsu-a"].examType;
 export const SHENLUN_BANK_PAPER_CATEGORY = "A类" as const;
 
 // ---------------------------------------------------------------------------
@@ -66,7 +106,9 @@ export interface ShenlunBankQuestion {
   schemaVersion: 1;
   paperId: string;
   year: number;
-  examType: typeof SHENLUN_BANK_EXAM_TYPE;
+  /** 所属省份；题目源可省略，构建时从卷派生 */
+  province: ShenlunBankProvince;
+  examType: ShenlunBankExamType;
   paperCategory: typeof SHENLUN_BANK_PAPER_CATEGORY;
   /** 恒等于 `${paperId}/${question.questionId}`，构建器强制校验 */
   questionKey: string;
@@ -84,11 +126,12 @@ export interface ShenlunBankPaper {
   paperId: string;
   year: number;
   title: string;
+  province: ShenlunBankProvince;
   /** 卷级材料池，materialId = "m1".."mN" */
   materials: ShenlunMaterial[];
   /** 按题序排列的 questionKey */
   questionKeys: string[];
-  /** 4 题齐全才算完整卷 */
+  /** 该省 expectedQuestionIds 齐全才算完整卷 */
   complete: boolean;
   /** 缺哪些题，如 ["q1"] */
   missingQuestionIds: string[];
@@ -103,9 +146,10 @@ export interface ShenlunBankPaperSource {
   paperId: string;
   year: number;
   title: string;
+  province: ShenlunBankProvince;
   /** 卷级材料池（唯一材料来源，单题不重复存） */
   materials: ShenlunMaterial[];
-  /** 本卷实际收录的题号，按题序 */
+  /** 本卷实际收录的题号，按题序；上限 q1..q9，完整度按省判定 */
   questionIds: string[];
   rightsNote: string;
 }
@@ -115,6 +159,8 @@ export interface ShenlunBankQuestionSource {
   paperId: string;
   year: number;
   questionKey: string;
+  /** 可选：若填写，必须与所属卷 province 一致 */
+  province: ShenlunBankProvince | null;
   /** 原始 JSON，由 buildShenlunBankQuestion 校验后才成为 ShenlunQuestion */
   question: unknown;
   answerNote: string | null;
@@ -260,11 +306,18 @@ export function parseShenlunBankPaperSource(
   const year = readInt(errors, raw.year, "year", { min: 2000, max: 2100 });
   const title = readString(errors, raw.title, "title");
   const rightsNote = readString(errors, raw.rightsNote, "rightsNote");
+  const province = readEnum(
+    errors,
+    raw.province,
+    "province",
+    SHENLUN_BANK_PROVINCES,
+  );
+  const provinceMeta = SHENLUN_BANK_PROVINCE_META[province];
   const questionIds = readStringArray(errors, raw.questionIds, "questionIds");
 
   const seenQuestionIds = new Set<string>();
   for (const [index, questionId] of questionIds.entries()) {
-    if (!/^q[1-4]$/u.test(questionId)) {
+    if (!/^q[1-9]$/u.test(questionId)) {
       fail(errors, `questionIds[${index}]`, `非法题号：${questionId}`);
     }
     if (seenQuestionIds.has(questionId)) {
@@ -287,8 +340,8 @@ export function parseShenlunBankPaperSource(
     schemaVersion: 1,
     paperId,
     title,
-    examType: SHENLUN_BANK_EXAM_TYPE,
-    paperCategory: SHENLUN_BANK_PAPER_CATEGORY,
+    examType: provinceMeta.examType,
+    paperCategory: provinceMeta.paperCategory,
     year,
     sourceKind: "recollection",
     sourceName: "题库构建器（本地）",
@@ -314,6 +367,7 @@ export function parseShenlunBankPaperSource(
       paperId,
       year,
       title,
+      province,
       materials: parsed.paper.materials.map((material, index) => ({
         ...material,
         ordinal: originalOrdinals[index] ?? index + 1,
@@ -347,6 +401,10 @@ export function parseShenlunBankQuestionSource(
   const paperId = readString(errors, raw.paperId, "paperId");
   const year = readInt(errors, raw.year, "year", { min: 2000, max: 2100 });
   const questionKey = readString(errors, raw.questionKey, "questionKey");
+  const province =
+    raw.province === undefined || raw.province === null
+      ? null
+      : readEnum(errors, raw.province, "province", SHENLUN_BANK_PROVINCES);
 
   const questionRecord = isRecord(raw.question) ? raw.question : null;
   if (questionRecord === null) {
@@ -366,7 +424,7 @@ export function parseShenlunBankQuestionSource(
     }
     const ordinal = readInt(errors, questionRecord.ordinal, "question.ordinal", {
       min: 1,
-      max: 4,
+      max: 9,
     });
     if (questionId !== `q${ordinal}`) {
       fail(
@@ -428,6 +486,7 @@ export function parseShenlunBankQuestionSource(
       paperId,
       year,
       questionKey,
+      province,
       question: raw.question,
       answerNote,
       source,
@@ -498,6 +557,13 @@ export function buildShenlunBankQuestion(
   if (source.year !== paper.year) {
     fail(errors, `${prefix}year`, `与卷年份 ${paper.year} 不一致`);
   }
+  if (source.province !== null && source.province !== paper.province) {
+    fail(
+      errors,
+      `${prefix}province`,
+      `与卷 ${paper.paperId} 的 ${paper.province} 不一致`,
+    );
+  }
   if (!isRecord(source.question)) {
     fail(errors, `${prefix}question`, "必须是对象");
     return { ok: false, entry: null, errors, evidenceTotal: 0, evidenceHits: 0 };
@@ -513,7 +579,7 @@ export function buildShenlunBankQuestion(
     errors,
     rawQuestion.ordinal,
     `${prefix}question.ordinal`,
-    { min: 1, max: 4 },
+    { min: 1, max: 9 },
   );
   if (source.questionKey !== `${paper.paperId}/${questionId}`) {
     fail(
@@ -568,12 +634,13 @@ export function buildShenlunBankQuestion(
     ...rawQuestion,
     ordinal: 1,
   };
+  const provinceMeta = SHENLUN_BANK_PROVINCE_META[paper.province];
   const syntheticPaper = {
     schemaVersion: 1,
     paperId: paper.paperId,
     title: paper.title,
-    examType: SHENLUN_BANK_EXAM_TYPE,
-    paperCategory: SHENLUN_BANK_PAPER_CATEGORY,
+    examType: provinceMeta.examType,
+    paperCategory: provinceMeta.paperCategory,
     year: paper.year,
     sourceKind: "recollection",
     sourceName: "题库构建器（本地）",
@@ -651,8 +718,9 @@ export function buildShenlunBankQuestion(
       schemaVersion: SHENLUN_BANK_SCHEMA_VERSION,
       paperId: paper.paperId,
       year: paper.year,
-      examType: SHENLUN_BANK_EXAM_TYPE,
-      paperCategory: SHENLUN_BANK_PAPER_CATEGORY,
+      province: paper.province,
+      examType: provinceMeta.examType,
+      paperCategory: provinceMeta.paperCategory,
       questionKey: source.questionKey,
       question,
       materials: expandedMaterials,
@@ -679,6 +747,7 @@ export function computeShenlunBankQuestionHash(
 export interface ShenlunBankManifestQuestion {
   questionKey: string;
   paperId: string;
+  province: ShenlunBankProvince;
   year: number;
   questionType: ShenlunQuestionType;
   ordinal: number;
@@ -701,6 +770,7 @@ export interface ShenlunBankManifestQuestion {
 
 export interface ShenlunBankManifestPaper {
   paperId: string;
+  province: ShenlunBankProvince;
   year: number;
   title: string;
   complete: boolean;
@@ -709,19 +779,26 @@ export interface ShenlunBankManifestPaper {
   materialCount: number;
 }
 
+/** 单省口径计数；`byProvince` 的每一项与顶层 counts 同形 */
+export interface ShenlunBankProvinceCounts {
+  papers: number;
+  questions: number;
+  completePapers: number;
+  partialPapers: number;
+  byQuestionType: Record<string, number>;
+  byYear: Record<string, number>;
+  evidence: { total: number; hits: number; rate: number };
+}
+
+export interface ShenlunBankCounts extends ShenlunBankProvinceCounts {
+  byProvince: Record<ShenlunBankProvince, ShenlunBankProvinceCounts>;
+}
+
 export interface ShenlunBankManifest {
   schemaVersion: 1;
   builtAt: string;
   sourceHash: string;
-  counts: {
-    papers: number;
-    questions: number;
-    completePapers: number;
-    partialPapers: number;
-    byQuestionType: Record<string, number>;
-    byYear: Record<string, number>;
-    evidence: { total: number; hits: number; rate: number };
-  };
+  counts: ShenlunBankCounts;
   papers: ShenlunBankManifestPaper[];
   questions: ShenlunBankManifestQuestion[];
 }
@@ -730,13 +807,43 @@ function countChars(text: string): number {
   return text.replace(/\s+/gu, "").length;
 }
 
+/** 单省计数；manifest 与 slice 共用，避免两套口径 */
+function countShenlunBank(
+  questions: readonly ShenlunBankManifestQuestion[],
+  papers: readonly ShenlunBankManifestPaper[],
+): ShenlunBankProvinceCounts {
+  const byQuestionType: Record<string, number> = {};
+  for (const type of SHENLUN_QUESTION_TYPES) byQuestionType[type] = 0;
+  const byYear: Record<string, number> = {};
+  let evidenceTotal = 0;
+  for (const question of questions) {
+    byQuestionType[question.questionType] =
+      (byQuestionType[question.questionType] ?? 0) + 1;
+    byYear[String(question.year)] = (byYear[String(question.year)] ?? 0) + 1;
+    evidenceTotal += question.evidenceCount;
+  }
+  const completePapers = papers.filter((paper) => paper.complete).length;
+  return {
+    papers: papers.length,
+    questions: questions.length,
+    completePapers,
+    partialPapers: papers.length - completePapers,
+    byQuestionType,
+    byYear,
+    evidence: {
+      total: evidenceTotal,
+      hits: evidenceTotal,
+      rate: evidenceTotal === 0 ? 0 : 1,
+    },
+  };
+}
+
 /** 由已校验的单题与卷生成 manifest；调用方负责传入确定的 builtAt / sourceHash */
 export function buildShenlunBankManifest(
   entries: readonly ShenlunBankQuestion[],
   papers: readonly ShenlunBankPaper[],
   meta: { builtAt: string; sourceHash: string },
 ): ShenlunBankManifest {
-  const paperById = new Map(papers.map((paper) => [paper.paperId, paper]));
   const sortedPapers = [...papers].sort(
     (a, b) => b.year - a.year || a.paperId.localeCompare(b.paperId),
   );
@@ -746,24 +853,16 @@ export function buildShenlunBankManifest(
     return a.question.ordinal - b.question.ordinal;
   });
 
-  const byQuestionType: Record<string, number> = {};
-  for (const type of SHENLUN_QUESTION_TYPES) byQuestionType[type] = 0;
-  const byYear: Record<string, number> = {};
-  let evidenceTotal = 0;
-
   const questions: ShenlunBankManifestQuestion[] = sortedEntries.map((entry) => {
     const question = entry.question;
     const evidenceCount = question.rubric.points.reduce(
       (sum, point) => sum + point.materialEvidence.length,
       0,
     );
-    evidenceTotal += evidenceCount;
-    byQuestionType[question.questionType] =
-      (byQuestionType[question.questionType] ?? 0) + 1;
-    byYear[String(entry.year)] = (byYear[String(entry.year)] ?? 0) + 1;
     return {
       questionKey: entry.questionKey,
       paperId: entry.paperId,
+      province: entry.province,
       year: entry.year,
       questionType: question.questionType,
       ordinal: question.ordinal,
@@ -791,6 +890,7 @@ export function buildShenlunBankManifest(
 
   const manifestPapers: ShenlunBankManifestPaper[] = sortedPapers.map((paper) => ({
     paperId: paper.paperId,
+    province: paper.province,
     year: paper.year,
     title: paper.title,
     complete: paper.complete,
@@ -799,24 +899,23 @@ export function buildShenlunBankManifest(
     materialCount: paper.materials.length,
   }));
 
-  const completePapers = manifestPapers.filter((paper) => paper.complete).length;
+  const byProvince = Object.fromEntries(
+    SHENLUN_BANK_PROVINCES.map((province) => [
+      province,
+      countShenlunBank(
+        questions.filter((question) => question.province === province),
+        manifestPapers.filter((paper) => paper.province === province),
+      ),
+    ]),
+  ) as Record<ShenlunBankProvince, ShenlunBankProvinceCounts>;
 
   return {
     schemaVersion: SHENLUN_BANK_SCHEMA_VERSION,
     builtAt: meta.builtAt,
     sourceHash: meta.sourceHash,
     counts: {
-      papers: manifestPapers.length,
-      questions: questions.length,
-      completePapers,
-      partialPapers: manifestPapers.length - completePapers,
-      byQuestionType,
-      byYear,
-      evidence: {
-        total: evidenceTotal,
-        hits: evidenceTotal,
-        rate: evidenceTotal === 0 ? 0 : 1,
-      },
+      ...countShenlunBank(questions, manifestPapers),
+      byProvince,
     },
     papers: manifestPapers,
     questions,
@@ -824,8 +923,34 @@ export function buildShenlunBankManifest(
 }
 
 /**
+ * 按省切片：`papers` / `questions` 只保留该省，顶层 `counts` 是该省口径。
+ *
+ * `counts.byProvince` 保留切片前的两省完整快照（而不是把另一省清零），
+ * 便于调用方同时展示对比；但页面统计只能读顶层 `counts`，不得用
+ * `byProvince` 冒充当前省口径。返回新对象，不修改传入的 manifest。
+ */
+export function sliceShenlunBankManifest(
+  manifest: ShenlunBankManifest,
+  province: ShenlunBankProvince,
+): ShenlunBankManifest {
+  const papers = manifest.papers.filter((paper) => paper.province === province);
+  const questions = manifest.questions.filter(
+    (question) => question.province === province,
+  );
+  return {
+    ...manifest,
+    counts: {
+      ...countShenlunBank(questions, papers),
+      byProvince: manifest.counts.byProvince,
+    },
+    papers,
+    questions,
+  };
+}
+
+/**
  * 把单题按卷题序组装成 `ShenlunBankPaper`。
- * `questionIds` 是作者态收录清单；缺失题按 q1..q4 差集如实标注。
+ * `questionIds` 是作者态收录清单；缺失题按该省 expectedQuestionIds 差集如实标注。
  */
 export function buildShenlunBankPaper(
   paper: ShenlunBankPaperSource,
@@ -846,13 +971,14 @@ export function buildShenlunBankPaper(
       return entry.questionKey;
     });
   const present = new Set(paper.questionIds);
-  const missingQuestionIds = SHENLUN_BANK_EXPECTED_QUESTION_IDS.filter(
+  const missingQuestionIds = expectedQuestionIds(paper.province).filter(
     (questionId) => !present.has(questionId),
   );
   return {
     paperId: paper.paperId,
     year: paper.year,
     title: paper.title,
+    province: paper.province,
     materials: paper.materials,
     questionKeys,
     complete: missingQuestionIds.length === 0,

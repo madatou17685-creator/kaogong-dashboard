@@ -19,6 +19,7 @@ function question(
   return {
     questionKey,
     paperId: "test-paper",
+    province: "jiangsu-a",
     year: 2025,
     questionType,
     ordinal,
@@ -50,10 +51,31 @@ const MANIFEST: ShenlunBankManifest = {
     byQuestionType: {},
     byYear: { "2025": 2 },
     evidence: { total: 0, hits: 0, rate: 0 },
+    byProvince: {
+      "jiangsu-a": {
+        papers: 1,
+        questions: 2,
+        completePapers: 1,
+        partialPapers: 0,
+        byQuestionType: {},
+        byYear: { "2025": 2 },
+        evidence: { total: 0, hits: 0, rate: 0 },
+      },
+      "zhejiang-a": {
+        papers: 0,
+        questions: 0,
+        completePapers: 0,
+        partialPapers: 0,
+        byQuestionType: {},
+        byYear: {},
+        evidence: { total: 0, hits: 0, rate: 0 },
+      },
+    },
   },
   papers: [
     {
       paperId: "test-paper",
+      province: "jiangsu-a",
       year: 2025,
       title: "TEST 卷",
       complete: true,

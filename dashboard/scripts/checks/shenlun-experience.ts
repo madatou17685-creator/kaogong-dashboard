@@ -857,6 +857,7 @@ function paperQuestion(
   return {
     questionKey,
     paperId: "test-paper",
+    province: "jiangsu-a",
     year: 2025,
     questionType: ordinal === 4 ? "综合写作" : "归纳概括",
     ordinal,
@@ -892,10 +893,31 @@ function paperManifest(): ShenlunBankManifest {
       byQuestionType: {},
       byYear: { "2025": 4 },
       evidence: { total: 0, hits: 0, rate: 0 },
+      byProvince: {
+        "jiangsu-a": {
+          papers: 1,
+          questions: 4,
+          completePapers: 1,
+          partialPapers: 0,
+          byQuestionType: {},
+          byYear: { "2025": 4 },
+          evidence: { total: 0, hits: 0, rate: 0 },
+        },
+        "zhejiang-a": {
+          papers: 0,
+          questions: 0,
+          completePapers: 0,
+          partialPapers: 0,
+          byQuestionType: {},
+          byYear: {},
+          evidence: { total: 0, hits: 0, rate: 0 },
+        },
+      },
     },
     papers: [
       {
         paperId: "test-paper",
+        province: "jiangsu-a",
         year: 2025,
         title: "TEST 完整卷",
         complete: true,

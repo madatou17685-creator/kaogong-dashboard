@@ -15,13 +15,18 @@
  * SBL-06 无占位
  * SBL-07 旧路由兼容
  * SBL-08 内容规则
+ * SBL-09 省份契约与江苏零回归
  */
 import { existsSync, readFileSync, readdirSync } from "node:fs";
 import path from "node:path";
 import {
+  SHENLUN_BANK_PROVINCES,
+  SHENLUN_BANK_PROVINCE_META,
   computeShenlunQuestionHash,
   parseShenlunPaper,
   type ShenlunBankManifest,
+  type ShenlunBankProvince,
+  type ShenlunBankProvinceCounts,
   type ShenlunBankQuestion,
   type ShenlunQuestion,
 } from "@kg/tutorial";
@@ -533,6 +538,124 @@ const SBL_08 = (): CheckResult => {
   };
 };
 
+const SBL_09 = (): CheckResult => {
+  const data = manifest();
+  if (data === null) {
+    return {
+      ok: false,
+      detail: "缺少 manifest",
+      repro: "npm run shenlun:bank:build",
+    };
+  }
+  const problems: string[] = [];
+  const provinces = SHENLUN_BANK_PROVINCES as readonly string[];
+  const isProvince = (value: unknown): value is ShenlunBankProvince =>
+    typeof value === "string" && provinces.includes(value);
+
+  for (const paper of data.papers) {
+    if (!isProvince(paper.province)) {
+      problems.push(`${paper.paperId} province 非法：${String(paper.province)}`);
+    }
+  }
+  for (const question of data.questions) {
+    if (!isProvince(question.province)) {
+      problems.push(
+        `${question.questionKey} province 非法：${String(question.province)}`,
+      );
+      continue;
+    }
+    const entry = readQuestion(question.questionKey);
+    if (entry === null) {
+      problems.push(`${question.questionKey} 缺单题`);
+      continue;
+    }
+    if (entry.province !== question.province) {
+      problems.push(
+        `${question.questionKey} 单题 province=${entry.province} 与 manifest 不一致`,
+      );
+    }
+    if (
+      question.province === "jiangsu-a" &&
+      entry.examType !== SHENLUN_BANK_PROVINCE_META["jiangsu-a"].examType
+    ) {
+      problems.push(
+        `${question.questionKey} examType=${entry.examType}，期望江苏省考`,
+      );
+    }
+  }
+
+  const byProvince = (data.counts.byProvince ?? {}) as Partial<
+    Record<string, ShenlunBankProvinceCounts>
+  >;
+  const jiangsu = byProvince["jiangsu-a"];
+  const zhejiang = byProvince["zhejiang-a"];
+  if (jiangsu === undefined || zhejiang === undefined) {
+    problems.push("counts.byProvince 缺少 jiangsu-a / zhejiang-a");
+  } else {
+    if (jiangsu.papers !== 10) problems.push(`江苏卷 ${jiangsu.papers}，期望 10`);
+    if (jiangsu.questions !== 28) {
+      problems.push(`江苏题 ${jiangsu.questions}，期望 28`);
+    }
+    if (jiangsu.completePapers !== 5) {
+      problems.push(`江苏完整卷 ${jiangsu.completePapers}，期望 5`);
+    }
+    if (jiangsu.partialPapers !== 5) {
+      problems.push(`江苏部分卷 ${jiangsu.partialPapers}，期望 5`);
+    }
+    if (
+      zhejiang.papers !== 0 ||
+      zhejiang.questions !== 0 ||
+      zhejiang.completePapers !== 0 ||
+      zhejiang.partialPapers !== 0
+    ) {
+      problems.push(
+        `浙江尚未接入，期望 0/0/0/0，实际 ${zhejiang.papers}/${zhejiang.questions}/${zhejiang.completePapers}/${zhejiang.partialPapers}`,
+      );
+    }
+    for (const key of [
+      "papers",
+      "questions",
+      "completePapers",
+      "partialPapers",
+    ] as const) {
+      if (data.counts[key] !== jiangsu[key] + zhejiang[key]) {
+        problems.push(
+          `${key} 合计 ${data.counts[key]} ≠ 两省之和 ${jiangsu[key] + zhejiang[key]}`,
+        );
+      }
+    }
+    if (
+      data.counts.evidence.total !==
+      jiangsu.evidence.total + zhejiang.evidence.total
+    ) {
+      problems.push("evidence 合计 ≠ 两省之和");
+    }
+  }
+
+  const jiangsuPapers = data.papers.filter(
+    (paper) => paper.province === "jiangsu-a",
+  ).length;
+  const zhejiangPapers = data.papers.filter(
+    (paper) => paper.province === "zhejiang-a",
+  ).length;
+  if (jiangsuPapers !== data.papers.length || zhejiangPapers !== 0) {
+    problems.push(
+      `内容仍应全为江苏：jiangsu-a ${jiangsuPapers} / zhejiang-a ${zhejiangPapers}`,
+    );
+  }
+
+  return {
+    ok: problems.length === 0,
+    detail:
+      problems.length === 0
+        ? "province 全覆盖合法；江苏 10 卷/28 题/完整 5/部分 5 且 examType=江苏省考；浙江 0；两省合计=全量"
+        : problems.slice(0, 8).join("；"),
+    ...(problems.length > 0
+      ? { repro: "npm run shenlun:bank:build && npm run verify -- --only=SBL-09" }
+      : {}),
+  };
+};
+
 export const shenlunBankGroup: CheckGroup = {
   prefix: "SBL",
   label: "申论题库",
@@ -545,5 +668,6 @@ export const shenlunBankGroup: CheckGroup = {
     { id: "SBL-06", name: "无占位内容", run: async () => SBL_06() },
     { id: "SBL-07", name: "旧路由兼容", run: async () => SBL_07() },
     { id: "SBL-08", name: "内容规则", run: async () => SBL_08() },
+    { id: "SBL-09", name: "省份契约与江苏零回归", run: async () => SBL_09() },
   ],
 };

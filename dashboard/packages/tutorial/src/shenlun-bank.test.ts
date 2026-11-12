@@ -2,14 +2,18 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { existsSync, readFileSync } from "node:fs";
 import {
+  SHENLUN_BANK_PROVINCE_META,
   buildShenlunBankManifest,
   buildShenlunBankPaper,
   buildShenlunBankQuestion,
   computeShenlunBankQuestionHash,
+  expectedQuestionIds,
   parseShenlunBankPaperSource,
   parseShenlunBankQuestionSource,
+  sliceShenlunBankManifest,
   validateShenlunBankEntries,
   type ShenlunBankPaperSource,
+  type ShenlunBankProvince,
   type ShenlunBankQuestion,
   type ShenlunBankQuestionSource,
 } from "./shenlun-bank.ts";
@@ -146,6 +150,7 @@ function fixture(): Fixture {
     paperId: parsedPaper.paper.paperId,
     year: parsedPaper.paper.year,
     title: parsedPaper.paper.title,
+    province: "jiangsu-a",
     materials: parsedPaper.paper.materials,
     questionIds: parsedPaper.paper.questions.map((question) => question.questionId),
     rightsNote: parsedPaper.paper.rightsNote,
@@ -163,6 +168,7 @@ function questionSource(question: ShenlunQuestion): ShenlunBankQuestionSource {
     paperId: "test-bank-2025",
     year: 2025,
     questionKey: "test-bank-2025/q1",
+    province: null,
     question,
     answerNote: "TEST 解析",
     source: {
@@ -175,6 +181,27 @@ function questionSource(question: ShenlunQuestion): ShenlunBankQuestionSource {
   };
 }
 
+function cloneEntry(
+  entry: ShenlunBankQuestion,
+  paperId: string,
+  province: ShenlunBankProvince,
+  ordinal: number,
+): ShenlunBankQuestion {
+  return {
+    ...entry,
+    paperId,
+    province,
+    examType: SHENLUN_BANK_PROVINCE_META[province].examType,
+    paperCategory: SHENLUN_BANK_PROVINCE_META[province].paperCategory,
+    questionKey: `${paperId}/q${ordinal}`,
+    question: {
+      ...entry.question,
+      questionId: `q${ordinal}`,
+      ordinal,
+    },
+  };
+}
+
 test("parseShenlunBankPaperSource：接受合法卷，拒绝非法题号", () => {
   const { paperSource } = fixture();
   assert.equal(paperSource.questionIds.join(","), "q1");
@@ -184,24 +211,76 @@ test("parseShenlunBankPaperSource：接受合法卷，拒绝非法题号", () =>
     paperId: "p",
     year: 2025,
     title: "t",
+    province: "jiangsu-a",
     materials: [],
-    questionIds: ["q5"],
+    questionIds: ["q10"],
     rightsNote: "r",
   });
   assert.equal(badId.ok, false);
-  assert.match(badId.errors.join("\n"), /非法题号：q5/u);
+  assert.match(badId.errors.join("\n"), /非法题号：q10/u);
 
   const duplicate = parseShenlunBankPaperSource({
     schemaVersion: 1,
     paperId: "p",
     year: 2025,
     title: "t",
+    province: "jiangsu-a",
     materials: [],
     questionIds: ["q1", "q1"],
     rightsNote: "r",
   });
   assert.equal(duplicate.ok, false);
   assert.match(duplicate.errors.join("\n"), /重复题号：q1/u);
+});
+
+test("parseShenlunBankPaperSource：province 必填且必须是登记省份", () => {
+  const { paperSource } = fixture();
+  const base = {
+    schemaVersion: 1,
+    paperId: paperSource.paperId,
+    year: paperSource.year,
+    title: paperSource.title,
+    materials: paperSource.materials,
+    questionIds: paperSource.questionIds,
+    rightsNote: paperSource.rightsNote,
+  };
+  assert.equal(paperSource.province, "jiangsu-a");
+
+  const missing = parseShenlunBankPaperSource(base);
+  assert.equal(missing.ok, false);
+  assert.match(missing.errors.join("\n"), /province/u);
+
+  const invalid = parseShenlunBankPaperSource({
+    ...base,
+    province: "guangdong-a",
+  });
+  assert.equal(invalid.ok, false);
+  assert.match(invalid.errors.join("\n"), /province/u);
+});
+
+test("expectedQuestionIds：江苏 q1–q4，浙江 q1–q3", () => {
+  assert.deepEqual(expectedQuestionIds("jiangsu-a"), ["q1", "q2", "q3", "q4"]);
+  assert.deepEqual(expectedQuestionIds("zhejiang-a"), ["q1", "q2", "q3"]);
+});
+
+test("parseShenlunBankPaperSource：题号上限放宽到 q9，q10 仍非法", () => {
+  const { paperSource } = fixture();
+  const base = {
+    schemaVersion: 1,
+    paperId: paperSource.paperId,
+    year: paperSource.year,
+    title: paperSource.title,
+    province: paperSource.province,
+    materials: paperSource.materials,
+    rightsNote: paperSource.rightsNote,
+  };
+  const q9 = parseShenlunBankPaperSource({ ...base, questionIds: ["q9"] });
+  assert.equal(q9.ok, true, q9.errors.join("；"));
+  assert.deepEqual(q9.paper?.questionIds, ["q9"]);
+
+  const q10 = parseShenlunBankPaperSource({ ...base, questionIds: ["q10"] });
+  assert.equal(q10.ok, false);
+  assert.match(q10.errors.join("\n"), /非法题号：q10/u);
 });
 
 test("buildShenlunBankQuestion：材料快照按 materialIds，证据可用卷内其他材料", () => {
@@ -228,6 +307,15 @@ test("buildShenlunBankQuestion：questionKey 不符直接失败", () => {
   const built = buildShenlunBankQuestion(source, paperSource);
   assert.equal(built.ok, false);
   assert.match(built.errors.join("\n"), /questionKey/u);
+});
+
+test("buildShenlunBankQuestion：题源 province 与卷不一致直接失败", () => {
+  const { paperSource, question } = fixture();
+  const source = questionSource(question);
+  source.province = "zhejiang-a";
+  const built = buildShenlunBankQuestion(source, paperSource);
+  assert.equal(built.ok, false);
+  assert.match(built.errors.join("\n"), /province/u);
 });
 
 test("buildShenlunBankQuestion：quote 未命中直接失败，不静默删除", () => {
@@ -289,6 +377,121 @@ test("buildShenlunBankManifest：缺题如实标注，不补造", () => {
   assert.equal(manifest.questions[0]?.questionHash, computeShenlunQuestionHash(question));
 });
 
+test("buildShenlunBankPaper：浙江 3 题齐全即完整，江苏仍按 4 题判定", () => {
+  const { paperSource, question } = fixture();
+  const built = buildShenlunBankQuestion(questionSource(question), paperSource);
+  assert.ok(built.entry);
+  const entry = built.entry;
+
+  const jiangsu = buildShenlunBankPaper(paperSource, [entry]);
+  assert.equal(jiangsu.complete, false);
+  assert.deepEqual(jiangsu.missingQuestionIds, ["q2", "q3", "q4"]);
+
+  const zhejiangSource: ShenlunBankPaperSource = {
+    schemaVersion: 1,
+    paperId: "zhejiang-a-2026",
+    year: 2026,
+    title: "TEST 浙江卷",
+    province: "zhejiang-a",
+    materials: paperSource.materials,
+    questionIds: ["q1", "q2", "q3"],
+    rightsNote: paperSource.rightsNote,
+  };
+  const zhejiangEntries = [1, 2, 3].map((ordinal) =>
+    cloneEntry(entry, "zhejiang-a-2026", "zhejiang-a", ordinal),
+  );
+  const zhejiang = buildShenlunBankPaper(zhejiangSource, zhejiangEntries);
+  assert.equal(zhejiang.complete, true);
+  assert.deepEqual(zhejiang.missingQuestionIds, []);
+  assert.equal(zhejiang.province, "zhejiang-a");
+  assert.deepEqual(zhejiang.questionKeys, [
+    "zhejiang-a-2026/q1",
+    "zhejiang-a-2026/q2",
+    "zhejiang-a-2026/q3",
+  ]);
+});
+
+test("manifest byProvince 与 slice：两省不混算，切片不回写原 manifest", () => {
+  const { paperSource, question } = fixture();
+  const built = buildShenlunBankQuestion(questionSource(question), paperSource);
+  assert.ok(built.entry);
+  const entry = built.entry;
+  const jiangsuPaper = buildShenlunBankPaper(paperSource, [entry]);
+
+  const zhejiangSource: ShenlunBankPaperSource = {
+    schemaVersion: 1,
+    paperId: "zhejiang-a-2026",
+    year: 2026,
+    title: "TEST 浙江卷",
+    province: "zhejiang-a",
+    materials: paperSource.materials,
+    questionIds: ["q1", "q2", "q3"],
+    rightsNote: paperSource.rightsNote,
+  };
+  const zhejiangEntries = [1, 2, 3].map((ordinal) =>
+    cloneEntry(entry, "zhejiang-a-2026", "zhejiang-a", ordinal),
+  );
+  const zhejiangPaper = buildShenlunBankPaper(zhejiangSource, zhejiangEntries);
+
+  const manifest = buildShenlunBankManifest(
+    [entry, ...zhejiangEntries],
+    [jiangsuPaper, zhejiangPaper],
+    { builtAt: "2026-11-12T00:00:00.000Z", sourceHash: "test" },
+  );
+
+  const jiangsuCounts = manifest.counts.byProvince["jiangsu-a"];
+  const zhejiangCounts = manifest.counts.byProvince["zhejiang-a"];
+  assert.equal(jiangsuCounts.papers, 1);
+  assert.equal(jiangsuCounts.questions, 1);
+  assert.equal(jiangsuCounts.completePapers, 0);
+  assert.equal(jiangsuCounts.partialPapers, 1);
+  assert.equal(zhejiangCounts.papers, 1);
+  assert.equal(zhejiangCounts.questions, 3);
+  assert.equal(zhejiangCounts.completePapers, 1);
+  assert.equal(zhejiangCounts.partialPapers, 0);
+  assert.equal(manifest.counts.questions, 4);
+  assert.equal(manifest.counts.evidence.total, 8);
+  for (const key of ["papers", "questions", "completePapers", "partialPapers"] as const) {
+    assert.equal(
+      manifest.counts[key],
+      jiangsuCounts[key] + zhejiangCounts[key],
+      `${key} 合计应等于两省之和`,
+    );
+  }
+
+  const snapshot = JSON.stringify(manifest);
+  const zhejiangSlice = sliceShenlunBankManifest(manifest, "zhejiang-a");
+  assert.equal(JSON.stringify(manifest), snapshot, "切片不应修改原 manifest");
+  assert.deepEqual(
+    zhejiangSlice.papers.map((paper) => paper.paperId),
+    ["zhejiang-a-2026"],
+  );
+  assert.deepEqual(
+    zhejiangSlice.questions.map((entry) => entry.questionKey),
+    ["zhejiang-a-2026/q1", "zhejiang-a-2026/q2", "zhejiang-a-2026/q3"],
+  );
+  assert.equal(zhejiangSlice.counts.papers, 1);
+  assert.equal(zhejiangSlice.counts.questions, 3);
+  assert.equal(zhejiangSlice.counts.completePapers, 1);
+  assert.equal(zhejiangSlice.counts.partialPapers, 0);
+  assert.deepEqual(zhejiangSlice.counts.byProvince, manifest.counts.byProvince);
+  assert.equal(
+    zhejiangSlice.counts.byProvince["jiangsu-a"].questions,
+    1,
+    "另一省应保留原快照，不能被清零",
+  );
+
+  const jiangsuSlice = sliceShenlunBankManifest(manifest, "jiangsu-a");
+  assert.deepEqual(jiangsuSlice.counts, {
+    ...jiangsuCounts,
+    byProvince: manifest.counts.byProvince,
+  });
+  assert.deepEqual(
+    jiangsuSlice.questions.map((entry) => entry.questionKey),
+    ["test-bank-2025/q1"],
+  );
+});
+
 test("validateShenlunBankEntries：同卷 referenceId/pointId 重复被抓出", () => {
   const { paperSource, question } = fixture();
   const built = buildShenlunBankQuestion(questionSource(question), paperSource);
@@ -318,6 +521,7 @@ test(
       paperId: parsed.paper.paperId,
       year: parsed.paper.year,
       title: parsed.paper.title,
+      province: "jiangsu-a",
       materials: parsed.paper.materials,
       questionIds: parsed.paper.questions.map(
         (question) => question.questionId,
@@ -332,6 +536,7 @@ test(
           paperId: paperSource.paperId,
           year: paperSource.year,
           questionKey: `${paperSource.paperId}/${question.questionId}`,
+          province: null,
           question,
           answerNote: null,
           source: {

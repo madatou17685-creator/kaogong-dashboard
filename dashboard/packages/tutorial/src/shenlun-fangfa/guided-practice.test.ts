@@ -49,6 +49,7 @@ function loadSnapshot(paperId: string, questionId: string) {
     paperId: paperParsed.paper.paperId,
     year: paperParsed.paper.year,
     title: paperParsed.paper.title,
+    province: paperParsed.paper.province,
     materials: paperParsed.paper.materials,
     questionKeys: [built.entry.questionKey],
     complete: false,

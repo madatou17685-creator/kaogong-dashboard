@@ -34,8 +34,10 @@ import {
   parseShenlunBankQuestionSource,
   parseShenlunPaper,
   validateShenlunBankEntries,
+  SHENLUN_BANK_PROVINCES,
   type ShenlunBankPaper,
   type ShenlunBankPaperSource,
+  type ShenlunBankProvince,
   type ShenlunBankQuestion,
   type ShenlunQuestion,
 } from "@kg/tutorial";
@@ -98,6 +100,7 @@ interface IndexEntry {
   paperId: string;
   year: number;
   title: string;
+  province: ShenlunBankProvince;
   questionIds: string[];
   materialIds: string[];
 }
@@ -109,7 +112,7 @@ function readIndex(file: string): IndexEntry[] {
   if (!Array.isArray(raw.papers)) throw new Error("index.json.papers 必须是数组");
   return raw.papers.map((item, index) => {
     if (!isRecord(item)) throw new Error(`index.json.papers[${index}] 必须是对象`);
-    const { paperId, year, title, questionIds, materialIds } = item;
+    const { paperId, year, title, province, questionIds, materialIds } = item;
     if (typeof paperId !== "string" || paperId.length === 0) {
       throw new Error(`index.json.papers[${index}].paperId 非法`);
     }
@@ -119,13 +122,28 @@ function readIndex(file: string): IndexEntry[] {
     if (typeof title !== "string" || title.length === 0) {
       throw new Error(`index.json.papers[${index}].title 非法`);
     }
+    if (
+      typeof province !== "string" ||
+      !(SHENLUN_BANK_PROVINCES as readonly string[]).includes(province)
+    ) {
+      throw new Error(
+        `index.json.papers[${index}].province 非法：${String(province)}`,
+      );
+    }
     if (!Array.isArray(questionIds) || !questionIds.every((v) => typeof v === "string")) {
       throw new Error(`index.json.papers[${index}].questionIds 非法`);
     }
     if (!Array.isArray(materialIds) || !materialIds.every((v) => typeof v === "string")) {
       throw new Error(`index.json.papers[${index}].materialIds 非法`);
     }
-    return { paperId, year, title, questionIds: questionIds as string[], materialIds: materialIds as string[] };
+    return {
+      paperId,
+      year,
+      title,
+      province: province as ShenlunBankProvince,
+      questionIds: questionIds as string[],
+      materialIds: materialIds as string[],
+    };
   });
 }
 
@@ -239,6 +257,11 @@ function main(): void {
     if (paper.title !== item.title) {
       errors.push(`${item.paperId}: index.title 与卷 title 不一致`);
     }
+    if (paper.province !== item.province) {
+      errors.push(
+        `${item.paperId}: index.province=${item.province} 与卷 province=${paper.province} 不一致`,
+      );
+    }
     if (paper.materials.map((m) => m.materialId).join(",") !== item.materialIds.join(",")) {
       errors.push(`${item.paperId}: index.materialIds 与卷材料池不一致`);
     }
@@ -347,6 +370,12 @@ function main(): void {
     sourceHash,
   });
 
+  console.log(
+    `[bank] 省份：${SHENLUN_BANK_PROVINCES.map((province) => {
+      const counts = manifest.counts.byProvince[province];
+      return `${province} ${counts.papers} 卷 / ${counts.questions} 题 / 完整 ${counts.completePapers}`;
+    }).join("；")}`,
+  );
   console.log(
     `[bank] 卷 ${manifest.counts.papers}（完整 ${manifest.counts.completePapers} / 部分 ${manifest.counts.partialPapers}）；题 ${manifest.counts.questions}`,
   );

@@ -3,6 +3,7 @@
   "papers": [
     {
       "paperId": "jiangsu-a-2026",
+      "province": "jiangsu-a",
       "year": 2026,
       "title": "2026 年江苏省考申论 A 卷",
       "questionIds": [
@@ -24,6 +25,7 @@
     },
     {
       "paperId": "jiangsu-a-2025",
+      "province": "jiangsu-a",
       "year": 2025,
       "title": "2025 年江苏省考申论 A 卷",
       "questionIds": [
@@ -44,6 +46,7 @@
     },
     {
       "paperId": "jiangsu-a-2024",
+      "province": "jiangsu-a",
       "year": 2024,
       "title": "2024 年江苏省考申论 A 卷",
       "questionIds": [
@@ -65,6 +68,7 @@
     },
     {
       "paperId": "jiangsu-a-2023",
+      "province": "jiangsu-a",
       "year": 2023,
       "title": "2023 年江苏省考申论 A 卷",
       "questionIds": [
@@ -86,6 +90,7 @@
     },
     {
       "paperId": "jiangsu-a-2022",
+      "province": "jiangsu-a",
       "year": 2022,
       "title": "2022 年江苏省考申论 A 卷",
       "questionIds": [
@@ -106,6 +111,7 @@
     },
     {
       "paperId": "jiangsu-a-2021",
+      "province": "jiangsu-a",
       "year": 2021,
       "title": "2021 年江苏省考申论 A 卷",
       "questionIds": [
@@ -125,6 +131,7 @@
     },
     {
       "paperId": "jiangsu-a-2020",
+      "province": "jiangsu-a",
       "year": 2020,
       "title": "2020 年江苏省考申论 A 卷",
       "questionIds": [
@@ -138,6 +145,7 @@
     },
     {
       "paperId": "jiangsu-a-2019",
+      "province": "jiangsu-a",
       "year": 2019,
       "title": "2019 年江苏省考申论 A 卷",
       "questionIds": [
@@ -149,6 +157,7 @@
     },
     {
       "paperId": "jiangsu-a-2018",
+      "province": "jiangsu-a",
       "year": 2018,
       "title": "2018 年江苏省考申论 A 卷",
       "questionIds": [
@@ -160,6 +169,7 @@
     },
     {
       "paperId": "jiangsu-a-2017",
+      "province": "jiangsu-a",
       "year": 2017,
       "title": "2017 年江苏省考申论 A 卷",
       "questionIds": [

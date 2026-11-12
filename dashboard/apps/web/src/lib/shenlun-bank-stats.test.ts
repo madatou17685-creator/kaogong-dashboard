@@ -15,6 +15,7 @@ function question(
   const questionId = overrides.questionKey.split("/")[1] ?? "q1";
   return {
     paperId: "test-paper",
+    province: "jiangsu-a",
     year: 2025,
     questionType: "归纳概括",
     ordinal: Number(questionId.slice(1)),
@@ -68,10 +69,31 @@ function manifest(): ShenlunBankManifest {
       byQuestionType: {},
       byYear: { "2025": 3 },
       evidence: { total: 0, hits: 0, rate: 0 },
+      byProvince: {
+        "jiangsu-a": {
+          papers: 2,
+          questions: 3,
+          completePapers: 1,
+          partialPapers: 1,
+          byQuestionType: {},
+          byYear: { "2025": 3 },
+          evidence: { total: 0, hits: 0, rate: 0 },
+        },
+        "zhejiang-a": {
+          papers: 0,
+          questions: 0,
+          completePapers: 0,
+          partialPapers: 0,
+          byQuestionType: {},
+          byYear: {},
+          evidence: { total: 0, hits: 0, rate: 0 },
+        },
+      },
     },
     papers: [
       {
         paperId: "test-paper",
+        province: "jiangsu-a",
         year: 2025,
         title: "TEST 卷",
         complete: true,
@@ -81,6 +103,7 @@ function manifest(): ShenlunBankManifest {
       },
       {
         paperId: "partial-paper",
+        province: "jiangsu-a",
         year: 2025,
         title: "TEST 部分卷",
         complete: false,

@@ -144,11 +144,15 @@ export interface ShenlunQuestion {
   };
 }
 
+/** 已接入/预留的省级申论卷类型；新增省份先加到这里，再补 authoring 源。 */
+export const SHENLUN_PAPER_EXAM_TYPES = ["江苏省考", "浙江省考"] as const;
+export type ShenlunPaperExamType = (typeof SHENLUN_PAPER_EXAM_TYPES)[number];
+
 export interface ShenlunPaper {
   schemaVersion: 1;
   paperId: string;
   title: string;
-  examType: "江苏省考";
+  examType: ShenlunPaperExamType;
   paperCategory: "A类";
   year: number;
   sourceKind: ShenlunSourceKind;
@@ -679,7 +683,12 @@ export function parseShenlunPaper(raw: unknown): ShenlunParseResult {
     fail(errors, "paperId", "必须是稳定的小写 ASCII（a-z / 0-9 / -）");
   }
   const title = readString(errors, raw.title, "title");
-  const examType = readEnum(errors, raw.examType, "examType", ["江苏省考"] as const);
+  const examType = readEnum(
+    errors,
+    raw.examType,
+    "examType",
+    SHENLUN_PAPER_EXAM_TYPES,
+  );
   const paperCategory = readEnum(errors, raw.paperCategory, "paperCategory", [
     "A类",
   ] as const);

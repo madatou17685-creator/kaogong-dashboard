@@ -15,8 +15,10 @@ import type {
   ShenlunBankManifestPaper,
   ShenlunBankManifestQuestion,
   ShenlunBankPaper,
+  ShenlunBankProvince,
   ShenlunBankQuestion,
 } from "./shenlun-bank.ts";
+import { SHENLUN_BANK_PROVINCES } from "./shenlun-bank.ts";
 
 const DASHBOARD_ROOT = process.env.KG_DASHBOARD_ROOT
   ? path.resolve(process.env.KG_DASHBOARD_ROOT)
@@ -30,7 +32,7 @@ export interface ShenlunBankReadResult<T> {
 }
 
 const PAPER_ID_PATTERN = /^[a-z0-9-]+$/u;
-const QUESTION_ID_PATTERN = /^q[1-4]$/u;
+const QUESTION_ID_PATTERN = /^q[1-9]$/u;
 
 function isRecord(value: unknown): value is Record<string, unknown> {
   return typeof value === "object" && value !== null && !Array.isArray(value);
@@ -40,11 +42,19 @@ function isStringArray(value: unknown): value is string[] {
   return Array.isArray(value) && value.every((item) => typeof item === "string");
 }
 
+function isProvince(value: unknown): value is ShenlunBankProvince {
+  return (
+    typeof value === "string" &&
+    (SHENLUN_BANK_PROVINCES as readonly string[]).includes(value)
+  );
+}
+
 function isManifestQuestion(value: unknown): value is ShenlunBankManifestQuestion {
   if (!isRecord(value)) return false;
   return (
     typeof value.questionKey === "string" &&
     typeof value.paperId === "string" &&
+    isProvince(value.province) &&
     typeof value.year === "number" &&
     typeof value.questionType === "string" &&
     typeof value.ordinal === "number" &&
@@ -65,6 +75,7 @@ function isManifestPaper(value: unknown): value is ShenlunBankManifestPaper {
   if (!isRecord(value)) return false;
   return (
     typeof value.paperId === "string" &&
+    isProvince(value.province) &&
     typeof value.year === "number" &&
     typeof value.title === "string" &&
     typeof value.complete === "boolean" &&
@@ -93,6 +104,7 @@ function isQuestion(value: unknown): value is ShenlunBankQuestion {
   if (!isRecord(value)) return false;
   if (value.schemaVersion !== 1) return false;
   if (typeof value.paperId !== "string") return false;
+  if (!isProvince(value.province)) return false;
   if (typeof value.year !== "number") return false;
   if (typeof value.questionKey !== "string") return false;
   if (!isRecord(value.question)) return false;
@@ -106,6 +118,7 @@ function isPaper(value: unknown): value is ShenlunBankPaper {
   if (!isRecord(value)) return false;
   return (
     typeof value.paperId === "string" &&
+    isProvince(value.province) &&
     typeof value.year === "number" &&
     typeof value.title === "string" &&
     Array.isArray(value.materials) &&
