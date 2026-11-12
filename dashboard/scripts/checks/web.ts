@@ -560,5 +560,57 @@ export const webGroup: CheckGroup = {
         return fail(detail, "npm run verify -- --only=WEB-11");
       },
     },
+    {
+      id: "WEB-12",
+      name: "设置文案与根级中文 404",
+      run: async () => {
+        const root404File = path.join(SRC_DIR, "app/not-found.tsx");
+        const shared404File = path.join(
+          SRC_DIR,
+          "components/not-found-content.tsx",
+        );
+        const examFile = path.join(SRC_DIR, "components/exam-date-form.tsx");
+        const settingsFile = path.join(
+          SRC_DIR,
+          "app/(dashboard)/settings/page.tsx",
+        );
+        const files = [root404File, shared404File, examFile, settingsFile];
+        const missing = files.filter((file) => !existsSync(file));
+        if (missing.length > 0) {
+          return fail(
+            `缺失：${missing.map(rel).join(", ")}`,
+            "npm run verify -- --only=WEB-12",
+          );
+        }
+
+        const root404 = readFileSync(root404File, "utf8");
+        const shared404 = readFileSync(shared404File, "utf8");
+        const exam = readFileSync(examFile, "utf8");
+        const settings = readFileSync(settingsFile, "utf8");
+        const examText = exam.replace(/\s+/g, " ");
+        const settingsText = settings.replace(/\s+/g, " ");
+
+        const root404Ok =
+          root404.includes("NotFoundContent") &&
+          shared404.includes("页面不存在") &&
+          shared404.includes('href="/overview"') &&
+          shared404.includes('href="/sessions"') &&
+          shared404.includes("tap-control") &&
+          !shared404.includes("This page could not be found");
+        const settingsOk =
+          examText.includes("6 周静态计划") &&
+          !examText.includes("7 周") &&
+          !settingsText.includes("等 M5") &&
+          !settingsText.includes("本轮不做") &&
+          settingsText.includes("功能边界");
+
+        const detail =
+          `root404=${root404Ok}；settings=${settingsOk}；` +
+          `exam6Weeks=${examText.includes("6 周静态计划")}；` +
+          `settingsBoundary=${settingsText.includes("功能边界")}`;
+        if (root404Ok && settingsOk) return ok(detail);
+        return fail(detail, "npm run verify -- --only=WEB-12");
+      },
+    },
   ],
 };

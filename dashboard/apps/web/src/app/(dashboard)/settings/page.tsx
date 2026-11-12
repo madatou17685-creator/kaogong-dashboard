@@ -316,7 +316,7 @@ async function SettingsContent() {
           </Panel>
 
           <Panel
-            title="本轮不做"
+            title="功能边界"
             description="备份与恢复用 CLI（npm run backup / npm run restore），不在设置页提供按钮；恢复前先停 web。"
             className="min-w-0"
           >
@@ -327,7 +327,7 @@ async function SettingsContent() {
               </li>
               <li className="flex items-start gap-2">
                 <BookOpen className="mt-0.5 size-3.5 shrink-0 text-subtle" aria-hidden />
-                不提供导出 JSON；需要时从 SQLite 直接导出，或等 M5。
+                不提供导出 JSON；需要时从 SQLite 直接导出。
               </li>
             </ul>
           </Panel>

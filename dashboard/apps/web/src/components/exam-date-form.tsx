@@ -46,8 +46,8 @@ export function ExamDateForm({ examDate }: ExamDateFormProps) {
       </div>
 
       <p className="text-xs leading-5 text-subtle">
-        留空表示「考期未设置」；计划页倒计时会立即更新。改考期不会自动移动 7
-        周计划，周次是静态种子。
+        留空表示「考期未设置」；计划页倒计时会立即更新。改考期不会自动移动 6
+        周静态计划，周次是静态种子。
       </p>
 
       {state.status === "success" ? (
