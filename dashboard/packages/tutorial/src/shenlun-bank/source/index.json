@@ -184,6 +184,113 @@
         "m6",
         "m7"
       ]
+    },
+    {
+      "paperId": "zhejiang-a-2021",
+      "province": "zhejiang-a",
+      "year": 2021,
+      "title": "2021 年浙江省考申论 A 卷",
+      "questionIds": [
+        "q1",
+        "q2",
+        "q3"
+      ],
+      "materialIds": [
+        "m1",
+        "m2",
+        "m3",
+        "m4",
+        "m5",
+        "m6",
+        "m7",
+        "m8",
+        "m9"
+      ]
+    },
+    {
+      "paperId": "zhejiang-a-2023",
+      "province": "zhejiang-a",
+      "year": 2023,
+      "title": "2023 年浙江省考申论 A 卷",
+      "questionIds": [
+        "q1",
+        "q2",
+        "q3"
+      ],
+      "materialIds": [
+        "m1",
+        "m2",
+        "m3",
+        "m4",
+        "m5",
+        "m6",
+        "m7"
+      ]
+    },
+    {
+      "paperId": "zhejiang-a-2024",
+      "province": "zhejiang-a",
+      "year": 2024,
+      "title": "2024 年浙江省考申论 A 卷",
+      "questionIds": [
+        "q1",
+        "q2",
+        "q3"
+      ],
+      "materialIds": [
+        "m1",
+        "m2",
+        "m3",
+        "m4",
+        "m5",
+        "m6",
+        "m7"
+      ]
+    },
+    {
+      "paperId": "zhejiang-a-2025",
+      "province": "zhejiang-a",
+      "year": 2025,
+      "title": "2025 年浙江省考申论 A 卷",
+      "questionIds": [
+        "q1",
+        "q2",
+        "q3"
+      ],
+      "materialIds": [
+        "m1",
+        "m2",
+        "m3",
+        "m4",
+        "m5",
+        "m6",
+        "m7",
+        "m8",
+        "m9",
+        "m10"
+      ]
+    },
+    {
+      "paperId": "zhejiang-a-2026",
+      "province": "zhejiang-a",
+      "year": 2026,
+      "title": "2026 年浙江省考申论 A 卷",
+      "questionIds": [
+        "q1",
+        "q2",
+        "q3"
+      ],
+      "materialIds": [
+        "m1",
+        "m2",
+        "m3",
+        "m4",
+        "m5",
+        "m6",
+        "m7",
+        "m8",
+        "m9"
+      ]
     }
   ]
 }

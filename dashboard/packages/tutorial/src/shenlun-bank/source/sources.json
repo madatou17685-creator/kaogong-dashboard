@@ -39,5 +39,102 @@
       "notes": "2026–2021；2026 起无粉笔官方答案"
     }
   ],
-  "rightsNote": "四册 docx 为本地整理的江苏省考 A 类申论真题分类；粉笔题库参考答案已登录账号导出；2026 年四题参考答案来自网络公开解析（唐棣讲申论，2026-11），非粉笔官方；仅个人本地学习，不公开、不分发。"
+  "rightsNote": "四册 docx 为本地整理的江苏省考 A 类申论真题分类；粉笔题库参考答案已登录账号导出；2026 年四题参考答案来自网络公开解析（唐棣讲申论，2026-11），非粉笔官方；仅个人本地学习，不公开、不分发。",
+  "provinces": {
+    "jiangsu-a": {
+      "sourceDirectory": "/Users/faust/Documents/zcode-all/1/江苏A申论真题分类/",
+      "exportedAt": "2026-11-04",
+      "volumes": [
+        {
+          "volume": "00_目录与说明",
+          "title": "目录与说明",
+          "file": "00_目录与说明.docx",
+          "questionCount": 0,
+          "notes": "总说明 + 分册题目一览 + 使用建议"
+        },
+        {
+          "volume": "01_归纳概括题",
+          "title": "归纳概括题专项",
+          "file": "01_归纳概括题.docx",
+          "questionCount": 5,
+          "notes": "2026–2022；扉页「共 4 题」是笔误，实际 5 题"
+        },
+        {
+          "volume": "02_综合分析题",
+          "title": "综合分析题专项",
+          "file": "02_综合分析题.docx",
+          "questionCount": 8,
+          "notes": "2026–2019"
+        },
+        {
+          "volume": "03_公文写作题",
+          "title": "公文写作题专项",
+          "file": "03_公文写作题.docx",
+          "questionCount": 9,
+          "notes": "2026–2020、2018、2017；2017 的公文是第一题"
+        },
+        {
+          "volume": "04_作文题",
+          "title": "作文题专项",
+          "file": "04_作文题.docx",
+          "questionCount": 6,
+          "notes": "2026–2021；2026 起无粉笔官方答案"
+        }
+      ],
+      "rightsNote": "四册 docx 为本地整理的江苏省考 A 类申论真题分类；粉笔题库参考答案已登录账号导出；2026 年四题参考答案来自网络公开解析（唐棣讲申论，2026-11），非粉笔官方；仅个人本地学习，不公开、不分发。"
+    },
+    "zhejiang-a": {
+      "sourceDirectory": "/Users/faust/Downloads/考公资料/浙江省考申论A类_近五年",
+      "exportedAt": "2026-11-12",
+      "rawFiles": [
+        {
+          "year": 2021,
+          "file": "2021_102329.json",
+          "materials": 9,
+          "paragraphs": 32,
+          "questions": 3
+        },
+        {
+          "year": 2023,
+          "file": "2023_209063.json",
+          "materials": 7,
+          "paragraphs": 54,
+          "questions": 3
+        },
+        {
+          "year": 2024,
+          "file": "2024_4508683.json",
+          "materials": 7,
+          "paragraphs": 46,
+          "questions": 3
+        },
+        {
+          "year": 2025,
+          "file": "2025_6758563.json",
+          "materials": 10,
+          "paragraphs": 39,
+          "questions": 3
+        },
+        {
+          "year": 2026,
+          "file": "2026_5254748.json",
+          "materials": 9,
+          "paragraphs": 44,
+          "questions": 3
+        }
+      ],
+      "years": [
+        2021,
+        2023,
+        2024,
+        2025,
+        2026
+      ],
+      "missingYears": [
+        2022
+      ],
+      "rightsNote": "题干、作答要求与给定资料据粉笔题库导出；参考答案与解析来自粉笔题库（已登录账号导出）；仅个人本地学习，不公开、不分发。",
+      "notes": "2022 年 A 卷粉笔题库无收录，以 2021 补足五套；2024 年第 3 题粉笔未提供「规范词积累」，如实缺省；2025/2026 第 3 题参考答案含「参考答案一/二」，均按同源答案保留。"
+    }
+  }
 }

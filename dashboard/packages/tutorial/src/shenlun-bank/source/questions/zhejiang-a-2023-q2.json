@@ -1,0 +1,188 @@
+{
+  "schemaVersion": 1,
+  "paperId": "zhejiang-a-2023",
+  "year": 2023,
+  "questionKey": "zhejiang-a-2023/q2",
+  "province": "zhejiang-a",
+  "question": {
+    "questionId": "q2",
+    "ordinal": 2,
+    "questionType": "公文写作",
+    "sourceQuestionType": "公文写作",
+    "title": "公文写作：为《N市日报》新闻报道配发短评",
+    "prompt": "“资料7”是《N市日报》拟刊发的一篇新闻报道，请你围绕这篇报道写一则短评，与该报道一同刊发。（30分）",
+    "requirements": [
+      "题目自拟，观点鲜明；",
+      "论述深刻，结构完整；",
+      "不超过600字。"
+    ],
+    "wordLimit": {
+      "min": null,
+      "max": 600,
+      "label": "不超过600字"
+    },
+    "maxScore": 30,
+    "materialIds": [
+      "m7"
+    ],
+    "references": [
+      {
+        "referenceId": "q2-r1",
+        "organization": "粉笔题库",
+        "answerText": "设计与乡村共振 作品与发展同频\nN市推出的“我在枫湖做毕设”活动，将设计作品与乡村文化、产业、空间等深度融合，由大学生和村民共同推进作品的落地与转化。该活动不仅拓展了毕设的思路，提升学生实践能力，还推动了高校教学科研工作与地方发展需求紧密结合，产生了深远的文化、经济和社会价值。\n活动助力了乡村文化传播与创新发展。从湖头村的桌游文创品到百草园景观设计，学生们从乡村汲取灵感，设计作品时将传统文化和现代潮流相结合，激活文化活力，宣扬传统文化。\n活动增长了学生的实践经验。由村民、高校、企业导师作为导师团，评分标准涵盖商业价值、方案落地等，多维度考量不仅考虑到学术研究的深度，更考验学生的实操能力。\n活动满足了当地的实际需求。学生们充分考虑村民的现实需求，设计可行性高、实用性强的作品，如对村庄进行适老化改造、为儿童打造娱乐空间等，为村民和村庄带来帮助。\n值得欣慰的是，这次活动也吸引了商业资本的目光。通过学生们的努力，他们的设计撬动了市场，企业将设计作品进行融合利用，开发新产品，赋予其更高的商业价值。\n论文写在大地，设计做在乡村，将作品与时代、社会和乡村紧密联系，也为乡村振兴和社会发展创造了更多的机会和活力！",
+        "sourceName": "2023年浙江省公考《申论》题（A卷）_答案与解析",
+        "sourceUrl": null,
+        "sourceKind": "institution",
+        "independence": "same-source",
+        "referenceGroup": "fenbi",
+        "reviewed": true,
+        "notes": null
+      }
+    ],
+    "rubric": {
+      "rubricVersion": "2026-11-12.1",
+      "reviewMode": "coverage",
+      "points": [
+        {
+          "pointId": "q2-p1",
+          "label": "格式：自拟标题，正文先交代评论对象并表态，再分条展开、结尾总结",
+          "materialEvidence": [
+            {
+              "materialId": "m7",
+              "paragraphId": "m7-p1",
+              "quote": "论文写在大地",
+              "occurrence": null
+            }
+          ],
+          "referenceIds": [
+            "q2-r1"
+          ],
+          "note": "据参考答案人工拆条，非官方评分标准。"
+        },
+        {
+          "pointId": "q2-p2",
+          "label": "活动概况与评价：设计作品与乡村文化、产业、空间融合，大学生与村民共同推进落地",
+          "materialEvidence": [
+            {
+              "materialId": "m7",
+              "paragraphId": "m7-p4",
+              "quote": "邀请设计院校以N市乡村为画板，设计毕业作品，并由大学生和村民共同推进作品的落地与转化",
+              "occurrence": null
+            }
+          ],
+          "referenceIds": [
+            "q2-r1"
+          ],
+          "note": "据参考答案人工拆条，非官方评分标准。"
+        },
+        {
+          "pointId": "q2-p3",
+          "label": "助力乡村文化传播与创新发展：从乡村汲取灵感，传统文化与年轻表达结合",
+          "materialEvidence": [
+            {
+              "materialId": "m7",
+              "paragraphId": "m7-p3",
+              "quote": "用年轻人的语言讲述中国传统文化",
+              "occurrence": null
+            },
+            {
+              "materialId": "m7",
+              "paragraphId": "m7-p2",
+              "quote": "将湖头村养生文化编入游戏",
+              "occurrence": null
+            }
+          ],
+          "referenceIds": [
+            "q2-r1"
+          ],
+          "note": "据参考答案人工拆条，非官方评分标准。"
+        },
+        {
+          "pointId": "q2-p4",
+          "label": "增长学生实践经验：村民、高校、企业导师团评分，多维度考量实操能力",
+          "materialEvidence": [
+            {
+              "materialId": "m7",
+              "paragraphId": "m7-p5",
+              "quote": "由村民导师、高校导师、企业导师组成的导师团来评分",
+              "occurrence": null
+            },
+            {
+              "materialId": "m7",
+              "paragraphId": "m7-p5",
+              "quote": "延伸到商业价值、方案落地等多维度考量",
+              "occurrence": null
+            }
+          ],
+          "referenceIds": [
+            "q2-r1"
+          ],
+          "note": "据参考答案人工拆条，非官方评分标准。"
+        },
+        {
+          "pointId": "q2-p5",
+          "label": "满足当地实际需求：适老化改造、儿童娱乐空间等设计为村民和村庄带来帮助",
+          "materialEvidence": [
+            {
+              "materialId": "m7",
+              "paragraphId": "m7-p6",
+              "quote": "比如适老化的改造、小孩的娱乐空间等",
+              "occurrence": null
+            }
+          ],
+          "referenceIds": [
+            "q2-r1"
+          ],
+          "note": "据参考答案人工拆条，非官方评分标准。"
+        },
+        {
+          "pointId": "q2-p6",
+          "label": "吸引商业资本：企业导师抢设计，与文具产品结合，提升商业价值",
+          "materialEvidence": [
+            {
+              "materialId": "m7",
+              "paragraphId": "m7-p7",
+              "quote": "让企业导师老褚下场抢设计",
+              "occurrence": null
+            },
+            {
+              "materialId": "m7",
+              "paragraphId": "m7-p7",
+              "quote": "打算将这款毕业设计作品与文具产品进行结合",
+              "occurrence": null
+            }
+          ],
+          "referenceIds": [
+            "q2-r1"
+          ],
+          "note": "据参考答案人工拆条，非官方评分标准。"
+        },
+        {
+          "pointId": "q2-p7",
+          "label": "结尾总结：论文写在大地、设计做在乡村，让教学科研与地方发展需求结合",
+          "materialEvidence": [
+            {
+              "materialId": "m7",
+              "paragraphId": "m7-p9",
+              "quote": "让教学科研工作与地方发展需求相结合",
+              "occurrence": null
+            }
+          ],
+          "referenceIds": [
+            "q2-r1"
+          ],
+          "note": "据参考答案人工拆条，非官方评分标准。"
+        }
+      ],
+      "essayCriteria": []
+    }
+  },
+  "answerNote": "参考答案说明：（1）格式方面，本参考答案写到了“标题”“正文”两个部分。（2）正文部分，一方面从内容上来看，围绕着“毕设与乡村发展”这一主题，本参考答案的开头先介绍了评论的对象，并且进行了表态；接着主体部分从“活动助力了乡村文化传播与创新发展”“活动增长了学生的实践经验”“活动满足了当地的实际需求”和“活动也吸引了商业资本的目光”四个方面展开；最后结尾部分进行了总结呼吁。另一方面，形式上，本参考答案做到了分段、分层撰写，整体上条理较为清晰。",
+  "source": {
+    "volume": "浙江A真题",
+    "sourceQuestionLabel": "第2题",
+    "answerOrigin": "fenbi",
+    "answerOriginNote": null
+  },
+  "rightsNote": "题干、作答要求与给定资料据粉笔题库导出；参考答案与解析来自粉笔题库（已登录账号导出）；仅个人本地学习，不公开、不分发。"
+}

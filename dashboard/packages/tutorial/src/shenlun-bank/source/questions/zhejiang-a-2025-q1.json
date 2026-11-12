@@ -1,0 +1,183 @@
+{
+  "schemaVersion": 1,
+  "paperId": "zhejiang-a-2025",
+  "year": 2025,
+  "questionKey": "zhejiang-a-2025/q1",
+  "province": "zhejiang-a",
+  "question": {
+    "questionId": "q1",
+    "ordinal": 1,
+    "questionType": "公文写作",
+    "sourceQuestionType": "公文写作",
+    "title": "公文写作：以旧换新献策约稿",
+    "prompt": "《J县晚报》拟编辑一期《以旧换新，我来献策》专版，社区干部小赵参与了“居民家庭耐用品以旧换新专题调研”工作，被约稿。假如你是小赵，根据资料2、3，完成这篇约稿。（20分）",
+    "requirements": [
+      "对策全面，针对性强；",
+      "结构完整，条理清晰，语言流畅；",
+      "字数不超过350字。"
+    ],
+    "wordLimit": {
+      "min": null,
+      "max": 350,
+      "label": "不超过350字"
+    },
+    "maxScore": 20,
+    "materialIds": [
+      "m2",
+      "m3"
+    ],
+    "references": [
+      {
+        "referenceId": "q1-r1",
+        "organization": "粉笔题库",
+        "answerText": "为以旧换新加码 让民生实惠落地\n据了解，以旧换新政策落地过程中，存在居民知晓程度低，参与意愿弱，满意度不高等问题。对此献策如下：\n一、加强宣传推广。开展多渠道宣传，重点说明补贴力度、线上线下参与方式等内容，增进群众了解。二、更新活动产品。根据居民需求，提供款式新、功能好、功能便捷的新品，提升群众生活品质。三、提高补贴力度。适度提升折扣比例，降低活动参与门槛，激发群众参与意愿。四、优化服务流程。让活动参与方式更简单方便，购物、补贴发放、回收款项等一站式完成。五、健全回收体系。建立投诉渠道，杜绝压价回收；公布统一的回收价格标准；增加回收点数量，实现就近回收。\n总之，要切实推进以旧换新行动，促消费、惠民生，实现居民生活品质提升和社会经济结构优化升级双赢。",
+        "sourceName": "2025年浙江省公考《申论》题（A卷）_答案与解析",
+        "sourceUrl": null,
+        "sourceKind": "institution",
+        "independence": "same-source",
+        "referenceGroup": "fenbi",
+        "reviewed": true,
+        "notes": null
+      }
+    ],
+    "rubric": {
+      "rubricVersion": "2026-11-12.1",
+      "reviewMode": "coverage",
+      "points": [
+        {
+          "pointId": "q1-p1",
+          "label": "格式：标题＋正文，开头交代调研发现的问题，分条提出对策，结尾回扣主题",
+          "materialEvidence": [
+            {
+              "materialId": "m3",
+              "paragraphId": "m3-p1",
+              "quote": "开展了“居民家庭耐用品以旧换新专题调研”",
+              "occurrence": null
+            }
+          ],
+          "referenceIds": [
+            "q1-r1"
+          ],
+          "note": "据参考答案人工拆条，非官方评分标准。"
+        },
+        {
+          "pointId": "q1-p2",
+          "label": "加强宣传推广：针对知晓度低，多渠道说明补贴力度和参与方式",
+          "materialEvidence": [
+            {
+              "materialId": "m3",
+              "paragraphId": "m3-p2",
+              "quote": "没听说过、不了解的占18.1%",
+              "occurrence": null
+            }
+          ],
+          "referenceIds": [
+            "q1-r1"
+          ],
+          "note": "据参考答案人工拆条，非官方评分标准。"
+        },
+        {
+          "pointId": "q1-p3",
+          "label": "更新活动产品：提供款式新、功能好的新品，回应“老款买不到心仪新款”",
+          "materialEvidence": [
+            {
+              "materialId": "m3",
+              "paragraphId": "m3-p4",
+              "quote": "活动产品很多是老款、无法买到心仪的新款",
+              "occurrence": null
+            },
+            {
+              "materialId": "m3",
+              "paragraphId": "m3-p3",
+              "quote": "第三是新品比旧品功能提升明显",
+              "occurrence": null
+            }
+          ],
+          "referenceIds": [
+            "q1-r1"
+          ],
+          "note": "据参考答案人工拆条，非官方评分标准。"
+        },
+        {
+          "pointId": "q1-p4",
+          "label": "提高补贴力度：提升折扣比例、降低参与门槛，激发参与意愿",
+          "materialEvidence": [
+            {
+              "materialId": "m3",
+              "paragraphId": "m3-p4",
+              "quote": "补贴力度小且使用门槛高",
+              "occurrence": null
+            },
+            {
+              "materialId": "m2",
+              "paragraphId": "m2-p3",
+              "quote": "以“真金白银”的补贴和折扣为主要卖点",
+              "occurrence": null
+            }
+          ],
+          "referenceIds": [
+            "q1-r1"
+          ],
+          "note": "据参考答案人工拆条，非官方评分标准。"
+        },
+        {
+          "pointId": "q1-p5",
+          "label": "优化服务流程：让购物、补贴发放、回收款项一站式完成",
+          "materialEvidence": [
+            {
+              "materialId": "m3",
+              "paragraphId": "m3-p3",
+              "quote": "其次是服务流程简单方便",
+              "occurrence": null
+            }
+          ],
+          "referenceIds": [
+            "q1-r1"
+          ],
+          "note": "据参考答案人工拆条，非官方评分标准。"
+        },
+        {
+          "pointId": "q1-p6",
+          "label": "健全回收体系：畅通投诉、统一价格标准、增加回收点实现就近回收",
+          "materialEvidence": [
+            {
+              "materialId": "m3",
+              "paragraphId": "m3-p4",
+              "quote": "58.8%反映压价回收，44.3%反映回收价格不透明，25.2%反映回收点距离远而上门回收不合算",
+              "occurrence": null
+            }
+          ],
+          "referenceIds": [
+            "q1-r1"
+          ],
+          "note": "据参考答案人工拆条，非官方评分标准。"
+        },
+        {
+          "pointId": "q1-p7",
+          "label": "结尾：以旧换新促消费、惠民生，实现生活品质提升与结构优化双赢",
+          "materialEvidence": [
+            {
+              "materialId": "m2",
+              "paragraphId": "m2-p1",
+              "quote": "消费提质，可以实现居民生活品质提升和社会经济结构优化升级双赢",
+              "occurrence": null
+            }
+          ],
+          "referenceIds": [
+            "q1-r1"
+          ],
+          "note": "据参考答案人工拆条，非官方评分标准。"
+        }
+      ],
+      "essayCriteria": []
+    }
+  },
+  "answerNote": "参考答案说明：（1）格式方面，本参考答案写到了“标题”“正文”两个部分。（2）正文部分，一方面从内容上来看，围绕“以旧换新”这一主题，本参考答案先在开头简单介绍了当前以旧换新活动存在的总体问题，接着主体部分从“加强宣传推广”“更新活动产品”“提高补贴力度”“优化服务流程”“健全回收体系”五个方面提出了对策，最后结尾对主题进行了升华。另一方面，形式上，本参考答案做到了分段、分条撰写，整体上条理较为清晰。",
+  "source": {
+    "volume": "浙江A真题",
+    "sourceQuestionLabel": "第1题",
+    "answerOrigin": "fenbi",
+    "answerOriginNote": null
+  },
+  "rightsNote": "题干、作答要求与给定资料据粉笔题库导出；参考答案与解析来自粉笔题库（已登录账号导出）；仅个人本地学习，不公开、不分发。"
+}

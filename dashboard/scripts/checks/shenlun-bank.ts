@@ -15,7 +15,9 @@
  * SBL-06 无占位
  * SBL-07 旧路由兼容
  * SBL-08 内容规则
- * SBL-09 省份契约与江苏零回归
+ * SBL-09 省份契约与两省基数
+ * SBL-10 浙江内容基线
+ * SBL-11 全量与证据
  */
 import { existsSync, readFileSync, readdirSync } from "node:fs";
 import path from "node:path";
@@ -24,6 +26,7 @@ import {
   SHENLUN_BANK_PROVINCE_META,
   computeShenlunQuestionHash,
   parseShenlunPaper,
+  sliceShenlunBankManifest,
   type ShenlunBankManifest,
   type ShenlunBankProvince,
   type ShenlunBankProvinceCounts,
@@ -95,14 +98,15 @@ const SBL_01 = (): CheckResult => {
     };
   }
   const problems: string[] = [];
-  if (data.counts.questions !== 28) {
-    problems.push(`题量 ${data.counts.questions}，期望 28`);
+  const jiangsu = sliceShenlunBankManifest(data, "jiangsu-a");
+  if (jiangsu.counts.questions !== 28) {
+    problems.push(`江苏题量 ${jiangsu.counts.questions}，期望 28`);
   }
-  if (data.counts.papers !== 10) {
-    problems.push(`卷数 ${data.counts.papers}，期望 10`);
+  if (jiangsu.counts.papers !== 10) {
+    problems.push(`江苏卷数 ${jiangsu.counts.papers}，期望 10`);
   }
-  if (data.counts.completePapers !== 5) {
-    problems.push(`完整卷 ${data.counts.completePapers}，期望 5`);
+  if (jiangsu.counts.completePapers !== 5) {
+    problems.push(`江苏完整卷 ${jiangsu.counts.completePapers}，期望 5`);
   }
   const expectedTypes: Record<string, number> = {
     归纳概括: 5,
@@ -111,13 +115,13 @@ const SBL_01 = (): CheckResult => {
     综合写作: 6,
   };
   for (const [type, expected] of Object.entries(expectedTypes)) {
-    const actual = data.counts.byQuestionType[type] ?? 0;
+    const actual = jiangsu.counts.byQuestionType[type] ?? 0;
     if (actual !== expected) {
-      problems.push(`${type} ${actual}，期望 ${expected}`);
+      problems.push(`江苏${type} ${actual}，期望 ${expected}`);
     }
   }
   const keys = new Set<string>();
-  for (const question of data.questions) {
+  for (const question of jiangsu.questions) {
     const questionId = question.questionKey.split("/")[1] ?? "";
     if (question.questionKey !== `${question.paperId}/${questionId}`) {
       problems.push(`${question.questionKey} 与 paperId/questionId 不一致`);
@@ -141,11 +145,17 @@ const SBL_01 = (): CheckResult => {
       problems.push(`${question.questionKey} paperId 不一致`);
     }
   }
-  if (listFiles(QUESTION_DIR, ".json").length !== 28) {
-    problems.push(`questions 目录 ${listFiles(QUESTION_DIR, ".json").length} 个文件，期望 28`);
+  const jiangsuQuestionFiles = listFiles(QUESTION_DIR, ".json").filter((file) =>
+    path.basename(path.dirname(file)).startsWith("jiangsu-a-"),
+  );
+  if (jiangsuQuestionFiles.length !== 28) {
+    problems.push(`江苏 questions 目录 ${jiangsuQuestionFiles.length} 个文件，期望 28`);
   }
-  if (listFiles(PAPER_DIR, ".json").length !== 10) {
-    problems.push(`papers 目录 ${listFiles(PAPER_DIR, ".json").length} 个文件，期望 10`);
+  const jiangsuPaperFiles = listFiles(PAPER_DIR, ".json").filter((file) =>
+    path.basename(file).startsWith("jiangsu-a-"),
+  );
+  if (jiangsuPaperFiles.length !== 10) {
+    problems.push(`江苏 papers 目录 ${jiangsuPaperFiles.length} 个文件，期望 10`);
   }
   if (keys.size !== 28) {
     problems.push(`questionKey 唯一数 ${keys.size}，期望 28`);
@@ -293,7 +303,7 @@ const SBL_04 = (): CheckResult => {
     ok: problems.length === 0,
     detail:
       problems.length === 0
-        ? "作答页 materialMode=inline；28 题 materials 与 materialIds 一一对应；无 /c1-p 链接"
+        ? `作答页 materialMode=inline；${data.questions.length} 题 materials 与 materialIds 一一对应；无 /c1-p 链接`
         : problems.slice(0, 8).join("；"),
     ...(problems.length > 0
       ? { repro: "npm run verify -- --only=SBL-04" }
@@ -459,12 +469,13 @@ const SBL_08 = (): CheckResult => {
     };
   }
   const problems: string[] = [];
+  const jiangsu = sliceShenlunBankManifest(data, "jiangsu-a");
   let publicCount = 0;
   let newFormatCount = 0;
   let essayCount = 0;
   let partialCount = 0;
 
-  for (const question of data.questions) {
+  for (const question of jiangsu.questions) {
     const entry = readQuestion(question.questionKey);
     if (entry === null) {
       problems.push(`${question.questionKey} 缺单题`);
@@ -511,7 +522,7 @@ const SBL_08 = (): CheckResult => {
     }
   }
 
-  for (const paper of data.papers) {
+  for (const paper of jiangsu.papers) {
     if (paper.complete) continue;
     partialCount += 1;
     if (paper.missingQuestionIds.length === 0) {
@@ -530,7 +541,7 @@ const SBL_08 = (): CheckResult => {
     ok: problems.length === 0,
     detail:
       problems.length === 0
-        ? `2026 4 题来源标注；公文 8 新格式点 + 2025 q3 遗留例外；作文 6×5 维度；部分卷 5 份缺题清单非空`
+        ? `江苏 2026 4 题来源标注；公文 8 新格式点 + 2025 q3 遗留例外；作文 6×5 维度；部分卷 5 份缺题清单非空`
         : problems.slice(0, 8).join("；"),
     ...(problems.length > 0
       ? { repro: "npm run verify -- --only=SBL-08" }
@@ -574,12 +585,11 @@ const SBL_09 = (): CheckResult => {
         `${question.questionKey} 单题 province=${entry.province} 与 manifest 不一致`,
       );
     }
-    if (
-      question.province === "jiangsu-a" &&
-      entry.examType !== SHENLUN_BANK_PROVINCE_META["jiangsu-a"].examType
-    ) {
+    const expectedExamType =
+      SHENLUN_BANK_PROVINCE_META[question.province].examType;
+    if (entry.examType !== expectedExamType) {
       problems.push(
-        `${question.questionKey} examType=${entry.examType}，期望江苏省考`,
+        `${question.questionKey} examType=${entry.examType}，期望${expectedExamType}`,
       );
     }
   }
@@ -592,25 +602,23 @@ const SBL_09 = (): CheckResult => {
   if (jiangsu === undefined || zhejiang === undefined) {
     problems.push("counts.byProvince 缺少 jiangsu-a / zhejiang-a");
   } else {
-    if (jiangsu.papers !== 10) problems.push(`江苏卷 ${jiangsu.papers}，期望 10`);
-    if (jiangsu.questions !== 28) {
-      problems.push(`江苏题 ${jiangsu.questions}，期望 28`);
-    }
-    if (jiangsu.completePapers !== 5) {
-      problems.push(`江苏完整卷 ${jiangsu.completePapers}，期望 5`);
-    }
-    if (jiangsu.partialPapers !== 5) {
-      problems.push(`江苏部分卷 ${jiangsu.partialPapers}，期望 5`);
-    }
-    if (
-      zhejiang.papers !== 0 ||
-      zhejiang.questions !== 0 ||
-      zhejiang.completePapers !== 0 ||
-      zhejiang.partialPapers !== 0
-    ) {
-      problems.push(
-        `浙江尚未接入，期望 0/0/0/0，实际 ${zhejiang.papers}/${zhejiang.questions}/${zhejiang.completePapers}/${zhejiang.partialPapers}`,
-      );
+    const expected: Array<[string, ShenlunBankProvinceCounts, number, number, number, number]> = [
+      ["江苏", jiangsu, 10, 28, 5, 5],
+      ["浙江", zhejiang, 5, 15, 5, 0],
+    ];
+    for (const [label, counts, papers, questions, complete, partial] of expected) {
+      if (counts.papers !== papers) {
+        problems.push(`${label}卷 ${counts.papers}，期望 ${papers}`);
+      }
+      if (counts.questions !== questions) {
+        problems.push(`${label}题 ${counts.questions}，期望 ${questions}`);
+      }
+      if (counts.completePapers !== complete) {
+        problems.push(`${label}完整卷 ${counts.completePapers}，期望 ${complete}`);
+      }
+      if (counts.partialPapers !== partial) {
+        problems.push(`${label}部分卷 ${counts.partialPapers}，期望 ${partial}`);
+      }
     }
     for (const key of [
       "papers",
@@ -632,26 +640,224 @@ const SBL_09 = (): CheckResult => {
     }
   }
 
-  const jiangsuPapers = data.papers.filter(
-    (paper) => paper.province === "jiangsu-a",
-  ).length;
-  const zhejiangPapers = data.papers.filter(
-    (paper) => paper.province === "zhejiang-a",
-  ).length;
-  if (jiangsuPapers !== data.papers.length || zhejiangPapers !== 0) {
-    problems.push(
-      `内容仍应全为江苏：jiangsu-a ${jiangsuPapers} / zhejiang-a ${zhejiangPapers}`,
+  return {
+    ok: problems.length === 0,
+    detail:
+      problems.length === 0
+        ? "两省 province/examType 全覆盖；江苏 10 卷/28 题/完整 5/部分 5；浙江 5 卷/15 题/完整 5/部分 0；两省合计=全量"
+        : problems.slice(0, 8).join("；"),
+    ...(problems.length > 0
+      ? { repro: "npm run shenlun:bank:build && npm run verify -- --only=SBL-09" }
+      : {}),
+  };
+};
+
+const SBL_10 = (): CheckResult => {
+  const data = manifest();
+  if (data === null) {
+    return {
+      ok: false,
+      detail: "缺少 manifest",
+      repro: "npm run shenlun:bank:build",
+    };
+  }
+  const problems: string[] = [];
+  const zhejiang = sliceShenlunBankManifest(data, "zhejiang-a");
+  if (zhejiang.counts.papers !== 5) {
+    problems.push(`浙江卷 ${zhejiang.counts.papers}，期望 5`);
+  }
+  if (zhejiang.counts.questions !== 15) {
+    problems.push(`浙江题 ${zhejiang.counts.questions}，期望 15`);
+  }
+  if (zhejiang.counts.completePapers !== 5) {
+    problems.push(`浙江完整卷 ${zhejiang.counts.completePapers}，期望 5`);
+  }
+  if (zhejiang.counts.partialPapers !== 0) {
+    problems.push(`浙江部分卷 ${zhejiang.counts.partialPapers}，期望 0`);
+  }
+  const expectedTypes: Record<string, number> = {
+    归纳概括: 1,
+    综合分析: 1,
+    公文写作: 8,
+    综合写作: 5,
+  };
+  for (const [type, expected] of Object.entries(expectedTypes)) {
+    const actual = zhejiang.counts.byQuestionType[type] ?? 0;
+    if (actual !== expected) {
+      problems.push(`浙江${type} ${actual}，期望 ${expected}`);
+    }
+  }
+  const years = [...new Set(zhejiang.papers.map((paper) => paper.year))].sort(
+    (a, b) => a - b,
+  );
+  const expectedYears = [2021, 2023, 2024, 2025, 2026];
+  if (years.join(",") !== expectedYears.join(",")) {
+    problems.push(`浙江年份 ${years.join("/")}，期望 ${expectedYears.join("/")}`);
+  }
+  if (years.includes(2022)) problems.push("浙江不应出现 2022 卷");
+
+  for (const paper of zhejiang.papers) {
+    if (!paper.complete) problems.push(`${paper.paperId} 不是完整卷`);
+    if (paper.missingQuestionIds.length > 0) {
+      problems.push(`${paper.paperId} 缺题清单非空`);
+    }
+    const expectedKeys = ["q1", "q2", "q3"].map(
+      (questionId) => `${paper.paperId}/${questionId}`,
     );
+    if (paper.questionKeys.join(",") !== expectedKeys.join(",")) {
+      problems.push(`${paper.paperId} 题号不是 q1/q2/q3`);
+    }
+  }
+
+  for (const question of zhejiang.questions) {
+    const entry = readQuestion(question.questionKey);
+    if (entry === null) {
+      problems.push(`${question.questionKey} 缺单题`);
+      continue;
+    }
+    if (entry.province !== "zhejiang-a") {
+      problems.push(`${question.questionKey} province=${entry.province}`);
+    }
+    if (entry.examType !== "浙江省考") {
+      problems.push(`${question.questionKey} examType=${entry.examType}`);
+    }
+    if (entry.source.answerOrigin !== "fenbi") {
+      problems.push(`${question.questionKey} answerOrigin≠fenbi`);
+    }
+    if (question.maxScore === null || question.maxScore <= 0) {
+      problems.push(`${question.questionKey} 分值缺失`);
+    }
+    if (question.wordLimitLabel === null) {
+      problems.push(`${question.questionKey} 字数口径缺失`);
+    }
+    if (question.materialIds.length === 0) {
+      problems.push(`${question.questionKey} 材料范围为空`);
+    }
+    if (question.referenceCount < 1) {
+      problems.push(`${question.questionKey} 缺少参考答案`);
+    }
+    if (question.questionType === "综合写作") {
+      if (question.ordinal !== 3) {
+        problems.push(`${question.questionKey} 作文不在 q3`);
+      }
+      if (question.maxScore !== 50) {
+        problems.push(`${question.questionKey} 作文分值 ${question.maxScore}，期望 50`);
+      }
+      const expectedCriteria = [1, 2, 3, 4, 5].map(
+        (index) => `${question.questionKey.split("/")[1]}-e${index}`,
+      );
+      if (question.criterionIds.join(",") !== expectedCriteria.join(",")) {
+        problems.push(`${question.questionKey} essayCriteria 不是 5 维`);
+      }
+      if (
+        (question.year === 2025 || question.year === 2026) &&
+        question.referenceCount !== 2
+      ) {
+        problems.push(
+          `${question.questionKey} 参考答案 ${question.referenceCount}，期望 2`,
+        );
+      }
+    }
   }
 
   return {
     ok: problems.length === 0,
     detail:
       problems.length === 0
-        ? "province 全覆盖合法；江苏 10 卷/28 题/完整 5/部分 5 且 examType=江苏省考；浙江 0；两省合计=全量"
+        ? "浙江 5 卷/15 题/完整 5/部分 0；题型 1/1/8/5；年份 2021、2023–2026（无 2022）；作文 q3/50 分/5 维"
         : problems.slice(0, 8).join("；"),
     ...(problems.length > 0
-      ? { repro: "npm run shenlun:bank:build && npm run verify -- --only=SBL-09" }
+      ? { repro: "npm run shenlun:bank:build && npm run verify -- --only=SBL-10" }
+      : {}),
+  };
+};
+
+const SBL_11 = (): CheckResult => {
+  const data = manifest();
+  if (data === null) {
+    return {
+      ok: false,
+      detail: "缺少 manifest",
+      repro: "npm run shenlun:bank:build",
+    };
+  }
+  const problems: string[] = [];
+  if (data.counts.papers !== 15) {
+    problems.push(`全量卷 ${data.counts.papers}，期望 15`);
+  }
+  if (data.counts.questions !== 43) {
+    problems.push(`全量题 ${data.counts.questions}，期望 43`);
+  }
+  if (data.counts.completePapers !== 10) {
+    problems.push(`全量完整卷 ${data.counts.completePapers}，期望 10`);
+  }
+  if (data.counts.partialPapers !== 5) {
+    problems.push(`全量部分卷 ${data.counts.partialPapers}，期望 5`);
+  }
+
+  const keys = new Set<string>();
+  for (const question of data.questions) {
+    const questionId = question.questionKey.split("/")[1] ?? "";
+    if (question.questionKey !== `${question.paperId}/${questionId}`) {
+      problems.push(`${question.questionKey} 与 paperId/questionId 不一致`);
+    }
+    if (keys.has(question.questionKey)) {
+      problems.push(`questionKey 重复：${question.questionKey}`);
+    }
+    keys.add(question.questionKey);
+  }
+  if (keys.size !== data.questions.length) {
+    problems.push(`questionKey 唯一数 ${keys.size} ≠ ${data.questions.length}`);
+  }
+
+  const raw = readJson<unknown>(SOURCE_PAPER);
+  if (raw === null) {
+    problems.push("缺少 source/paper.json");
+  } else {
+    const parsed = parseShenlunPaper(raw);
+    if (!parsed.ok || parsed.paper === null) {
+      problems.push("source/paper.json 校验失败");
+    } else {
+      for (const question of parsed.paper.questions) {
+        const questionKey = `${parsed.paper.paperId}/${question.questionId}`;
+        const expected = computeShenlunQuestionHash(question);
+        const manifestQuestion = data.questions.find(
+          (item) => item.questionKey === questionKey,
+        );
+        if (manifestQuestion === undefined) {
+          problems.push(`${questionKey} 不在 manifest`);
+        } else if (manifestQuestion.questionHash !== expected) {
+          problems.push(`${questionKey} manifest hash 与 paper.json 不一致`);
+        }
+        const entry = readQuestion(questionKey);
+        if (entry === null) {
+          problems.push(`${questionKey} 缺单题`);
+        } else if (computeShenlunQuestionHash(entry.question) !== expected) {
+          problems.push(`${questionKey} 单题 hash 与 paper.json 不一致`);
+        }
+      }
+    }
+  }
+
+  const evidence = data.counts.evidence;
+  if (evidence.total === 0) {
+    problems.push("证据总数为 0");
+  }
+  if (evidence.hits !== evidence.total) {
+    problems.push(`证据命中 ${evidence.hits}/${evidence.total}`);
+  }
+  if (evidence.rate !== 1) {
+    problems.push(`证据命中率 ${evidence.rate}，期望 1`);
+  }
+
+  return {
+    ok: problems.length === 0,
+    detail:
+      problems.length === 0
+        ? `全量 15 卷/43 题/10 完整/5 部分；江苏 2025 四题 hash 与 paper.json 一致；证据 ${evidence.hits}/${evidence.total}`
+        : problems.slice(0, 8).join("；"),
+    ...(problems.length > 0
+      ? { repro: "npm run shenlun:bank:build && npm run verify -- --only=SBL-11" }
       : {}),
   };
 };
@@ -668,6 +874,8 @@ export const shenlunBankGroup: CheckGroup = {
     { id: "SBL-06", name: "无占位内容", run: async () => SBL_06() },
     { id: "SBL-07", name: "旧路由兼容", run: async () => SBL_07() },
     { id: "SBL-08", name: "内容规则", run: async () => SBL_08() },
-    { id: "SBL-09", name: "省份契约与江苏零回归", run: async () => SBL_09() },
+    { id: "SBL-09", name: "省份契约与两省基数", run: async () => SBL_09() },
+    { id: "SBL-10", name: "浙江内容基线", run: async () => SBL_10() },
+    { id: "SBL-11", name: "全量与证据", run: async () => SBL_11() },
   ],
 };

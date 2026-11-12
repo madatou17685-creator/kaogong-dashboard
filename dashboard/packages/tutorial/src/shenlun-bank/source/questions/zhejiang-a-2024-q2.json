@@ -1,0 +1,149 @@
+{
+  "schemaVersion": 1,
+  "paperId": "zhejiang-a-2024",
+  "year": 2024,
+  "questionKey": "zhejiang-a-2024/q2",
+  "province": "zhejiang-a",
+  "question": {
+    "questionId": "q2",
+    "ordinal": 2,
+    "questionType": "公文写作",
+    "sourceQuestionType": "公文写作",
+    "title": "公文写作：数字乡村建设公众号文章",
+    "prompt": "资料3、资料4是世界互联网大会乌镇峰会上数字乡村引领建设成果展的相关报道，现在某地宣传部门想在公众号上推介这方面的信息，请你以“一起来见证Z省数字与乡村的精彩蝶变”为题，为该公众号写一篇文章。（30分）",
+    "requirements": [
+      "内容全面，重点突出，语言有感染力，可持续性强，字数不超过600字。"
+    ],
+    "wordLimit": {
+      "min": null,
+      "max": 600,
+      "label": "不超过600字"
+    },
+    "maxScore": 30,
+    "materialIds": [
+      "m3",
+      "m4"
+    ],
+    "references": [
+      {
+        "referenceId": "q2-r1",
+        "organization": "粉笔题库",
+        "answerText": "一起来见证Z省数字与乡村的精彩蝶变\nZ省“乡村大脑”聚焦农业高质高效、乡村宜居宜业、农民富裕富足，提升农业智能、乡村智治、农民智富等三大领域能力，推动了全省数字乡村建设跑出加速度。\n数字变革，农业提质增效。将一批智能化设施设备运用在种植、畜牧、渔业三个领域，如自动嫁接机器人、“虫脸识别”机器等设备的应用，打造了智慧大田；畜舍巡检机器人的应用，打造了智慧猪舍；智能鱼类疫苗自动注射机的应用，打造了智慧水塘……\n智慧治理，乡村宜居宜业。数字科技不断向乡村下沉，集成落地一批数智综合服务，让农民群众充分享受数字红利，其中的政务服务涵盖贴身“关键小事”，普惠金融人人共享，健康生活触手可及，电商服务方便快捷，乡村迸发出新活力、新生机。\n科技赋能，农民富裕富足。将数字科技运用在销售端，打造农业农村领域专用的“Z农码”，为全省涉农的人、物、组织等建立统一的数字身份，让产品的整个生长过程可视化，让消费过程更安心，从而提高农产品售价，大大提升农户收益。\n汇聚新动能，以智向未来，Z省将持续探索，加码数字赋能乡村蝶变，为实现乡村振兴，贡献Z省智慧。",
+        "sourceName": "2024年浙江省公考《申论》题（A卷）_答案与解析",
+        "sourceUrl": null,
+        "sourceKind": "institution",
+        "independence": "same-source",
+        "referenceGroup": "fenbi",
+        "reviewed": true,
+        "notes": null
+      }
+    ],
+    "rubric": {
+      "rubricVersion": "2026-11-12.1",
+      "reviewMode": "coverage",
+      "points": [
+        {
+          "pointId": "q2-p1",
+          "label": "格式：使用给定标题，正文开头交代 Z 省数字乡村建设宗旨",
+          "materialEvidence": [
+            {
+              "materialId": "m3",
+              "paragraphId": "m3-p1",
+              "quote": "共建数字乡村引领区",
+              "occurrence": null
+            }
+          ],
+          "referenceIds": [
+            "q2-r1"
+          ],
+          "note": "据参考答案人工拆条，非官方评分标准。"
+        },
+        {
+          "pointId": "q2-p2",
+          "label": "数字变革，农业提质增效：智能设施用于种植、畜牧、渔业",
+          "materialEvidence": [
+            {
+              "materialId": "m4",
+              "paragraphId": "m4-p4",
+              "quote": "每小时可以嫁接400株，是人工嫁接的两倍以上",
+              "occurrence": null
+            },
+            {
+              "materialId": "m3",
+              "paragraphId": "m3-p4",
+              "quote": "智慧种植、智慧畜牧、智慧渔业三个领域",
+              "occurrence": null
+            }
+          ],
+          "referenceIds": [
+            "q2-r1"
+          ],
+          "note": "据参考答案人工拆条，非官方评分标准。"
+        },
+        {
+          "pointId": "q2-p3",
+          "label": "智慧治理，乡村宜居宜业：数智生活馆集成政务、金融、健康、电商服务",
+          "materialEvidence": [
+            {
+              "materialId": "m3",
+              "paragraphId": "m3-p5",
+              "quote": "集成落地一批政务、金融、电商、健康、生活等数智综合服务",
+              "occurrence": null
+            }
+          ],
+          "referenceIds": [
+            "q2-r1"
+          ],
+          "note": "据参考答案人工拆条，非官方评分标准。"
+        },
+        {
+          "pointId": "q2-p4",
+          "label": "科技赋能，农民富裕富足：以“Z农码”实现生产全过程可视化，提升农产品价值",
+          "materialEvidence": [
+            {
+              "materialId": "m4",
+              "paragraphId": "m4-p11",
+              "quote": "通过扫码能够看到我们生产的全过程",
+              "occurrence": null
+            },
+            {
+              "materialId": "m4",
+              "paragraphId": "m4-p11",
+              "quote": "这样好东西就能卖出好价格",
+              "occurrence": null
+            }
+          ],
+          "referenceIds": [
+            "q2-r1"
+          ],
+          "note": "据参考答案人工拆条，非官方评分标准。"
+        },
+        {
+          "pointId": "q2-p5",
+          "label": "结尾：数字科技持续下沉，乡村迸发新活力，继续贡献 Z 省智慧",
+          "materialEvidence": [
+            {
+              "materialId": "m4",
+              "paragraphId": "m4-p13",
+              "quote": "随着数字科技不断向乡村下沉",
+              "occurrence": null
+            }
+          ],
+          "referenceIds": [
+            "q2-r1"
+          ],
+          "note": "据参考答案人工拆条，非官方评分标准。"
+        }
+      ],
+      "essayCriteria": []
+    }
+  },
+  "answerNote": "参考答案说明：（1）格式方面，本参考答案写到了“标题”“正文”两个部分。（2）正文部分：一方面从内容来看，围绕着“Z省数字与乡村”这一主题，开头部分介绍了Z省数字乡村建设的宗旨；主体部分分别写到了“数字变革，农业提质增效”“智慧治理，乡村宜居宜业”“科技赋能，农民富裕富足”这三个方面的内容；结尾部分对Z省的数字乡村发展进行了总结、展望；另一方面从形式来看，本参考答案做到了分段、分条撰写，各条要点在内容上各自独立，没有交叉。",
+  "source": {
+    "volume": "浙江A真题",
+    "sourceQuestionLabel": "第2题",
+    "answerOrigin": "fenbi",
+    "answerOriginNote": null
+  },
+  "rightsNote": "题干、作答要求与给定资料据粉笔题库导出；参考答案与解析来自粉笔题库（已登录账号导出）；仅个人本地学习，不公开、不分发。"
+}

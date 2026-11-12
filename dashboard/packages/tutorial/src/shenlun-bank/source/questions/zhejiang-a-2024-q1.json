@@ -1,0 +1,154 @@
+{
+  "schemaVersion": 1,
+  "paperId": "zhejiang-a-2024",
+  "year": 2024,
+  "questionKey": "zhejiang-a-2024/q1",
+  "province": "zhejiang-a",
+  "question": {
+    "questionId": "q1",
+    "ordinal": 1,
+    "questionType": "公文写作",
+    "sourceQuestionType": "公文写作",
+    "title": "公文写作：关于杭州亚运的微评论",
+    "prompt": "根据“给定资料1”这篇新闻报道，写一则微评论。（20分）",
+    "requirements": [
+      "观点鲜明，论述深刻，逻辑清晰，语言流畅；字数不超过200字。"
+    ],
+    "wordLimit": {
+      "min": null,
+      "max": 200,
+      "label": "不超过200字"
+    },
+    "maxScore": 20,
+    "materialIds": [
+      "m1"
+    ],
+    "references": [
+      {
+        "referenceId": "q1-r1",
+        "organization": "粉笔题库",
+        "answerText": "举办智能亚运 彰显数字动能\nZ省让科技走进亚运，走进城市，激发出无限活力。\n开幕式——无限延伸科技想象力。数实互动，让观众亲身参与火炬点燃；节目结合科技，打造惊艳视效。赛场内——利用科技开展服务。数字指挥平台全面掌控赛场状况；低轨卫星和无人机器服务于各种场景。赛场外——科技推动城市现代化。打造数字生活街，展示美好科技生活；提升基础设施，助力城市跃级。\nZ省拥抱科技，未来可期！",
+        "sourceName": "2024年浙江省公考《申论》题（A卷）_答案与解析",
+        "sourceUrl": null,
+        "sourceKind": "institution",
+        "independence": "same-source",
+        "referenceGroup": "fenbi",
+        "reviewed": true,
+        "notes": null
+      }
+    ],
+    "rubric": {
+      "rubricVersion": "2026-11-12.1",
+      "reviewMode": "coverage",
+      "points": [
+        {
+          "pointId": "q1-p1",
+          "label": "格式：自拟标题，正文先概括新闻报道并给出评价",
+          "materialEvidence": [
+            {
+              "materialId": "m1",
+              "paragraphId": "m1-p1",
+              "quote": "以元宇宙数实互动方式参与火炬接力的一亿多名“数字火炬手”",
+              "occurrence": null
+            }
+          ],
+          "referenceIds": [
+            "q1-r1"
+          ],
+          "note": "据参考答案人工拆条，非官方评分标准。"
+        },
+        {
+          "pointId": "q1-p2",
+          "label": "开幕式：数实互动与 AR 让观众参与火炬点燃，科技想象力无限延伸",
+          "materialEvidence": [
+            {
+              "materialId": "m1",
+              "paragraphId": "m1-p2",
+              "quote": "亚运会史上首次场内外观众同屏互动助力点燃火炬",
+              "occurrence": null
+            },
+            {
+              "materialId": "m1",
+              "paragraphId": "m1-p3",
+              "quote": "科技的想象力被无限延伸",
+              "occurrence": null
+            }
+          ],
+          "referenceIds": [
+            "q1-r1"
+          ],
+          "note": "据参考答案人工拆条，非官方评分标准。"
+        },
+        {
+          "pointId": "q1-p3",
+          "label": "赛场内：数字指挥平台、低轨卫星与智能机器人提升办赛和服务水平",
+          "materialEvidence": [
+            {
+              "materialId": "m1",
+              "paragraphId": "m1-p4",
+              "quote": "数字指挥平台能发挥“一屏观全局、一键决千里”的作用",
+              "occurrence": null
+            },
+            {
+              "materialId": "m1",
+              "paragraphId": "m1-p5",
+              "quote": "智能服务机器人可以充当“导游”",
+              "occurrence": null
+            }
+          ],
+          "referenceIds": [
+            "q1-r1"
+          ],
+          "note": "据参考答案人工拆条，非官方评分标准。"
+        },
+        {
+          "pointId": "q1-p4",
+          "label": "赛场外：数字生活街与基础设施升级，科技助力城市跃级",
+          "materialEvidence": [
+            {
+              "materialId": "m1",
+              "paragraphId": "m1-p6",
+              "quote": "在“5G数字生活体验厅”里VR看亚运比赛",
+              "occurrence": null
+            },
+            {
+              "materialId": "m1",
+              "paragraphId": "m1-p7",
+              "quote": "科技助力城市跃级",
+              "occurrence": null
+            }
+          ],
+          "referenceIds": [
+            "q1-r1"
+          ],
+          "note": "据参考答案人工拆条，非官方评分标准。"
+        },
+        {
+          "pointId": "q1-p5",
+          "label": "结尾：Z 省拥抱科技，城市治理与算力持续升级，未来可期",
+          "materialEvidence": [
+            {
+              "materialId": "m1",
+              "paragraphId": "m1-p7",
+              "quote": "H市“城市大脑”进一步升级",
+              "occurrence": null
+            }
+          ],
+          "referenceIds": [
+            "q1-r1"
+          ],
+          "note": "据参考答案人工拆条，非官方评分标准。"
+        }
+      ],
+      "essayCriteria": []
+    }
+  },
+  "answerNote": "参考答案说明：（1）格式方面，本参考答案写到了“标题”“正文”两个部分。（2）正文分别按照开头（对新闻报道内容进行概括，并做出评价）、主体（分别从科技对“开幕式”“赛场内”和“赛场外”三方面进行评价）、结尾（进行总结、展望）的结构展开。（3）各条答案要点之间在内容上相互并列，没有交叉。",
+  "source": {
+    "volume": "浙江A真题",
+    "sourceQuestionLabel": "第1题",
+    "answerOrigin": "fenbi",
+    "answerOriginNote": null
+  },
+  "rightsNote": "题干、作答要求与给定资料据粉笔题库导出；参考答案与解析来自粉笔题库（已登录账号导出）；仅个人本地学习，不公开、不分发。"
+}

@@ -1,0 +1,160 @@
+{
+  "schemaVersion": 1,
+  "paperId": "zhejiang-a-2026",
+  "year": 2026,
+  "questionKey": "zhejiang-a-2026/q1",
+  "province": "zhejiang-a",
+  "question": {
+    "questionId": "q1",
+    "ordinal": 1,
+    "questionType": "公文写作",
+    "sourceQuestionType": "公文写作",
+    "title": "公文写作：浙江电力蝶变简报",
+    "prompt": "根据资料3，以“‘缺电大省’不再缺电 电力结构面貌一新”为题，写一份简报，梳理浙江电力蝶变轨迹，介绍现今浙江电力结构概况。（20分）",
+    "requirements": [
+      "内容全面、准确；结构合理，条理清晰，语言流畅；字数不超过350字。"
+    ],
+    "wordLimit": {
+      "min": null,
+      "max": 350,
+      "label": "不超过350字"
+    },
+    "maxScore": 20,
+    "materialIds": [
+      "m3"
+    ],
+    "references": [
+      {
+        "referenceId": "q1-r1",
+        "organization": "粉笔题库",
+        "answerText": "“缺电大省”不再缺电 电力结构面貌一新\n本世纪初，浙江是拉闸限电范围最大、缺电最严重的省份之一，一次能源自给率长期低于10%，经济发展受限。在习近平科学思想指引下，浙江出台一系列政策，实施“风光倍增计划”，优化电源结构，支撑能源绿色低碳转型。\n一方面，推动电从“远方来”。建设北仑发电厂输煤码头，承接外省和海运煤炭，年供应量突破6000万吨，打通电厂“口粮通道”；建成“浙北-福州”“白鹤滩-浙江”等外电入浙大通道，与7省（自治区）签订长期协议外购电量1920亿千瓦时。另一方面，谋划电从“身边来”“创新来”。近10年，核电、水电、光伏等项目陆续投产发电。截至今年10月底，全省总装机1.74亿千瓦。其中光伏6183万千瓦，水电731万千瓦，抽蓄988万千瓦，风电655万千瓦，核电920万千瓦，煤电5773万千瓦。",
+        "sourceName": "2026年浙江省公考《申论》题（A卷）_答案与解析",
+        "sourceUrl": null,
+        "sourceKind": "institution",
+        "independence": "same-source",
+        "referenceGroup": "fenbi",
+        "reviewed": true,
+        "notes": null
+      }
+    ],
+    "rubric": {
+      "rubricVersion": "2026-11-12.1",
+      "reviewMode": "coverage",
+      "points": [
+        {
+          "pointId": "q1-p1",
+          "label": "格式：使用给定标题，正文按“蝶变轨迹＋现今结构概况”组织",
+          "materialEvidence": [
+            {
+              "materialId": "m3",
+              "paragraphId": "m3-p1",
+              "quote": "时光回溯到本世纪初",
+              "occurrence": null
+            }
+          ],
+          "referenceIds": [
+            "q1-r1"
+          ],
+          "note": "据参考答案人工拆条，非官方评分标准。"
+        },
+        {
+          "pointId": "q1-p2",
+          "label": "蝶变起点：本世纪初严重缺电、一次能源自给率低，浙江以政策与“风光倍增”优化电源结构",
+          "materialEvidence": [
+            {
+              "materialId": "m3",
+              "paragraphId": "m3-p1",
+              "quote": "一次能源自给率长期低于10%",
+              "occurrence": null
+            },
+            {
+              "materialId": "m3",
+              "paragraphId": "m3-p2",
+              "quote": "实施“风光倍增计划”，优化电源结构",
+              "occurrence": null
+            }
+          ],
+          "referenceIds": [
+            "q1-r1"
+          ],
+          "note": "据参考答案人工拆条，非官方评分标准。"
+        },
+        {
+          "pointId": "q1-p3",
+          "label": "电从“远方来”：建输煤码头形成“海上煤田”，建成特高压外电入浙通道并长期外购电量",
+          "materialEvidence": [
+            {
+              "materialId": "m3",
+              "paragraphId": "m3-p3",
+              "quote": "年供应量突破6000万吨，彻底打通了电厂的“口粮通道”",
+              "occurrence": null
+            },
+            {
+              "materialId": "m3",
+              "paragraphId": "m3-p4",
+              "quote": "签订长期协议外购电量1920亿千瓦时",
+              "occurrence": null
+            }
+          ],
+          "referenceIds": [
+            "q1-r1"
+          ],
+          "note": "据参考答案人工拆条，非官方评分标准。"
+        },
+        {
+          "pointId": "q1-p4",
+          "label": "电从“身边来”“创新来”：核电、水电、光伏、抽蓄、风电等项目陆续投产",
+          "materialEvidence": [
+            {
+              "materialId": "m3",
+              "paragraphId": "m3-p5",
+              "quote": "截至今年10月底，浙江省内电源总装机达1.74亿千瓦",
+              "occurrence": null
+            },
+            {
+              "materialId": "m3",
+              "paragraphId": "m3-p5",
+              "quote": "象山长大涂光伏电站、华电玉环1号海上风电等新能源项目陆续投产发电",
+              "occurrence": null
+            }
+          ],
+          "referenceIds": [
+            "q1-r1"
+          ],
+          "note": "据参考答案人工拆条，非官方评分标准。"
+        },
+        {
+          "pointId": "q1-p5",
+          "label": "现今结构概况：光伏、水电、抽蓄、风电、核电、煤电多元并存的装机结构",
+          "materialEvidence": [
+            {
+              "materialId": "m3",
+              "paragraphId": "m3-p5",
+              "quote": "全省光伏装机达6183万千瓦",
+              "occurrence": null
+            },
+            {
+              "materialId": "m3",
+              "paragraphId": "m3-p6",
+              "quote": "截至10月底，全省煤电总装机达5773万千瓦",
+              "occurrence": null
+            }
+          ],
+          "referenceIds": [
+            "q1-r1"
+          ],
+          "note": "据参考答案人工拆条，非官方评分标准。"
+        }
+      ],
+      "essayCriteria": []
+    }
+  },
+  "answerNote": "参考答案说明：（1）格式方面，本参考答案写到了“标题”“正文”两部分。（2）内容方面，围绕着“电力结构”这一主题，本参考答案开头部分介绍了浙江电力蝶变轨迹；接着主体部分从“推动电从‘远方来’”和“谋划电从‘身边来’‘创新来’”两个方面介绍了浙江电力结构概况。形式方面，本参考答案做到了分段、分条撰写，整体上条理较为清晰。",
+  "source": {
+    "volume": "浙江A真题",
+    "sourceQuestionLabel": "第1题",
+    "answerOrigin": "fenbi",
+    "answerOriginNote": null
+  },
+  "rightsNote": "题干、作答要求与给定资料据粉笔题库导出；参考答案与解析来自粉笔题库（已登录账号导出）；仅个人本地学习，不公开、不分发。"
+}

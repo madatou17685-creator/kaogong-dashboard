@@ -787,8 +787,15 @@ function validateShenlunPaper(paper: ShenlunPaper): string[] {
       }
     }
 
-    if (question.references.length < 2) {
-      fail(errors, `${path}.references`, "每题至少需要 2 份参考答案");
+    // 江苏 A 保持「每题至少 2 份参考答案」；浙江 A 真实资料多为 1 份粉笔答案，
+    // 不复制、不伪造第二份，按省放宽为 1 份。历史江苏断言不削弱。
+    const minimumReferences = paper.examType === "浙江省考" ? 1 : 2;
+    if (question.references.length < minimumReferences) {
+      fail(
+        errors,
+        `${path}.references`,
+        `每题至少需要 ${minimumReferences} 份参考答案`,
+      );
     }
     const localReferenceIds = new Set<string>();
     question.references.forEach((reference, referenceIndex) => {

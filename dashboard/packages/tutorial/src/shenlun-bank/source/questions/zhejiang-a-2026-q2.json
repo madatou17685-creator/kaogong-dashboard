@@ -1,0 +1,179 @@
+{
+  "schemaVersion": 1,
+  "paperId": "zhejiang-a-2026",
+  "year": 2026,
+  "questionKey": "zhejiang-a-2026/q2",
+  "province": "zhejiang-a",
+  "question": {
+    "questionId": "q2",
+    "ordinal": 2,
+    "questionType": "公文写作",
+    "sourceQuestionType": "公文写作",
+    "title": "公文写作：中国电力“扬帆出海”短评",
+    "prompt": "根据资料8、9，围绕“中国电力‘扬帆出海’”话题，写一则短评。（30分）",
+    "requirements": [
+      "题目自拟，观点鲜明，论述深刻；",
+      "结构完整，条理清晰，语言流畅；",
+      "字数不超过600字。"
+    ],
+    "wordLimit": {
+      "min": null,
+      "max": 600,
+      "label": "不超过600字"
+    },
+    "maxScore": 30,
+    "materialIds": [
+      "m8",
+      "m9"
+    ],
+    "references": [
+      {
+        "referenceId": "q2-r1",
+        "organization": "粉笔题库",
+        "answerText": "电力“扬帆出海” 点亮“一带一路”\n中国电力行业凭借独特的竞争优势，正加速“扬帆出海”，践行着习近平总书记提出的人类命运共同体理念和共建“一带一路”倡议，为世界铺就共同繁荣之路。\n中国电力“扬帆出海”，为人类点亮民生福祉。国家电网负责的巴西美丽山水电特高压直流送出项目，把北部的电能输送到南部，满足经济中心用电需求，2200万人受益；南方电网控股的秘鲁“万家灯火”工程，解决当地社区照明问题的同时，还便利经营、改善治安、丰富生活。\n中国电力“扬帆出海”，为世界创造发展机遇。中企承建的苏里南微电网光伏项目，提供稳定供电，在改善当地生活环境的同时推动旅游业发展；中资在柬埔寨的电力基础设施投入，缓解柬各地电力紧缺问题，提升电力供应水平，降低用电成本，打破电力对经济发展的制约。\n中国电力“扬帆出海”，为全球驱动绿色转型。中国电建总承包的卡塔尔阿尔卡萨光伏电站，为“碳平衡”世界杯贡献绿色电能，大幅提升可再生能源在卡塔尔能源消耗中的比重，深远影响卡塔尔的能源结构。\n中国电力“扬帆出海”，与伙伴共享技术经验。中方团队参与的莱索托马费腾光伏电站项目，让当地居民获得工作和技能，输出严谨细致的管理方法，让当地有能力独立运营并维护电站；“一带一路”电力及能源高级研讨项目，邀请各国人士前来学习交流，打造合作新平台。\n中国电力出海，为人类命运共同体画卷添上重彩！",
+        "sourceName": "2026年浙江省公考《申论》题（A卷）_答案与解析",
+        "sourceUrl": null,
+        "sourceKind": "institution",
+        "independence": "same-source",
+        "referenceGroup": "fenbi",
+        "reviewed": true,
+        "notes": null
+      }
+    ],
+    "rubric": {
+      "rubricVersion": "2026-11-12.1",
+      "reviewMode": "coverage",
+      "points": [
+        {
+          "pointId": "q2-p1",
+          "label": "格式：自拟标题，正文先介绍中国电力出海概况并给出总体评价",
+          "materialEvidence": [
+            {
+              "materialId": "m8",
+              "paragraphId": "m8-p2",
+              "quote": "中国电力行业在技术创新、产业链、供应链体系等方面形成了独特的竞争优势",
+              "occurrence": null
+            }
+          ],
+          "referenceIds": [
+            "q2-r1"
+          ],
+          "note": "据参考答案人工拆条，非官方评分标准。"
+        },
+        {
+          "pointId": "q2-p2",
+          "label": "为人类点亮民生福祉：巴西美丽山特高压输电、秘鲁“万家灯火”工程改善用电与生活",
+          "materialEvidence": [
+            {
+              "materialId": "m8",
+              "paragraphId": "m8-p3",
+              "quote": "受益人口达2200万人",
+              "occurrence": null
+            },
+            {
+              "materialId": "m8",
+              "paragraphId": "m8-p4",
+              "quote": "秘鲁BL公司的“万家灯火”工程已初见成果",
+              "occurrence": null
+            }
+          ],
+          "referenceIds": [
+            "q2-r1"
+          ],
+          "note": "据参考答案人工拆条，非官方评分标准。"
+        },
+        {
+          "pointId": "q2-p3",
+          "label": "为世界创造发展机遇：苏里南微电网光伏带动旅游，柬埔寨电力设施缓解紧缺",
+          "materialEvidence": [
+            {
+              "materialId": "m8",
+              "paragraphId": "m8-p5",
+              "quote": "自从有了稳定供电，来的游客越来越多",
+              "occurrence": null
+            },
+            {
+              "materialId": "m8",
+              "paragraphId": "m8-p6",
+              "quote": "电力已不再是制约柬埔寨经济发展的因素",
+              "occurrence": null
+            }
+          ],
+          "referenceIds": [
+            "q2-r1"
+          ],
+          "note": "据参考答案人工拆条，非官方评分标准。"
+        },
+        {
+          "pointId": "q2-p4",
+          "label": "为全球驱动绿色转型：卡塔尔阿尔卡萨光伏电站支撑“碳平衡”世界杯",
+          "materialEvidence": [
+            {
+              "materialId": "m8",
+              "paragraphId": "m8-p7",
+              "quote": "为卡塔尔“碳平衡”世界杯贡献源源不断的绿色电能",
+              "occurrence": null
+            },
+            {
+              "materialId": "m8",
+              "paragraphId": "m8-p7",
+              "quote": "大幅提升可再生能源在卡塔尔能源消耗中的比重",
+              "occurrence": null
+            }
+          ],
+          "referenceIds": [
+            "q2-r1"
+          ],
+          "note": "据参考答案人工拆条，非官方评分标准。"
+        },
+        {
+          "pointId": "q2-p5",
+          "label": "与伙伴共享技术经验：莱索托光伏项目培训本土工程师，“一带一路”研讨项目搭建交流平台",
+          "materialEvidence": [
+            {
+              "materialId": "m9",
+              "paragraphId": "m9-p4",
+              "quote": "培训本土光伏工程师，帮助他们未来可以独立运营并维护光伏电站",
+              "occurrence": null
+            },
+            {
+              "materialId": "m9",
+              "paragraphId": "m9-p6",
+              "quote": "打造了国际能源电力合作新平台",
+              "occurrence": null
+            }
+          ],
+          "referenceIds": [
+            "q2-r1"
+          ],
+          "note": "据参考答案人工拆条，非官方评分标准。"
+        },
+        {
+          "pointId": "q2-p6",
+          "label": "结尾：中国电力出海为人类命运共同体画卷添彩",
+          "materialEvidence": [
+            {
+              "materialId": "m8",
+              "paragraphId": "m8-p1",
+              "quote": "为世界各国铺就共同发展繁荣之路",
+              "occurrence": null
+            }
+          ],
+          "referenceIds": [
+            "q2-r1"
+          ],
+          "note": "据参考答案人工拆条，非官方评分标准。"
+        }
+      ],
+      "essayCriteria": []
+    }
+  },
+  "answerNote": "参考答案说明：（1）格式方面，本参考答案写到了“标题”“正文”两个部分。（2）正文部分：一方面从内容来看，围绕“中国电力‘扬帆出海’”这一主题，本参考答案的开头部分先介绍了中国电力出海的概况及总体评价；接着，主体部分从“为人类点亮民生福祉”“为世界创造发展机遇”“为全球驱动绿色转型”“与伙伴共享技术经验”这四个方面介绍了中国电力出海的典型案例及成效；最后，结尾部分进行了简单总结。另一方面从形式来看，本参考答案做到了分段、分层撰写，整体上条理较为清晰。",
+  "source": {
+    "volume": "浙江A真题",
+    "sourceQuestionLabel": "第2题",
+    "answerOrigin": "fenbi",
+    "answerOriginNote": null
+  },
+  "rightsNote": "题干、作答要求与给定资料据粉笔题库导出；参考答案与解析来自粉笔题库（已登录账号导出）；仅个人本地学习，不公开、不分发。"
+}

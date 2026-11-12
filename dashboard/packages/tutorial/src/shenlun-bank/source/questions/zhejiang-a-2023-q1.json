@@ -1,0 +1,156 @@
+{
+  "schemaVersion": 1,
+  "paperId": "zhejiang-a-2023",
+  "year": 2023,
+  "questionKey": "zhejiang-a-2023/q1",
+  "province": "zhejiang-a",
+  "question": {
+    "questionId": "q1",
+    "ordinal": 1,
+    "questionType": "公文写作",
+    "sourceQuestionType": "公文写作",
+    "title": "公文写作：座谈会结束前对应届毕业生的发言",
+    "prompt": "假如你是“资料2”中A市团市委工作人员，负责主持这次线上座谈会。在座谈会结束前，需要对在线参加座谈会的应届毕业生做一个简短的发言，你会说些什么？把你要说的话写下来。（20分）",
+    "requirements": [
+      "紧扣资料，提炼准确，导向正确，条理清晰；",
+      "言简意赅，感染力强，符合线上座谈会情境；",
+      "不超过350字。"
+    ],
+    "wordLimit": {
+      "min": null,
+      "max": 350,
+      "label": "不超过350字"
+    },
+    "maxScore": 20,
+    "materialIds": [
+      "m2"
+    ],
+    "references": [
+      {
+        "referenceId": "q1-r1",
+        "organization": "粉笔题库",
+        "answerText": "感谢同学们的分享，会议接近尾声，从各位的发言中我们获益良多。青年人择业就业，首先要树牢“风向标”，可以选择扎根基层实现梦想与价值。乡村提供了广阔的平台，机遇良多，回到乡村不仅能发挥自身的专业所长，还能了解党和国家的政策，更能助力乡村振兴。其次要打造“制高点”，涵养心态与视野坚决不躺平。面对激烈的社会竞争，我们要清醒、冷静、客观地思考，找准定位、明确规划、找准赛道，并且专心致志朝着自己的目标努力，实现良好心态和事业进步的良性循环。最后，还要铸就“铁肩膀”，担当作为不负时代与韶华。作为新时代的新青年，要自觉担起时代重任，接过前辈手中的接力棒，秉持目标和初心，找到自己心仪的奋斗方向，并不断地为之努力，从而在实现人生追求的同时为国家发展作出贡献！希望大家以梦为马，不负韶华！谢谢大家！",
+        "sourceName": "2023年浙江省公考《申论》题（A卷）_答案与解析",
+        "sourceUrl": null,
+        "sourceKind": "institution",
+        "independence": "same-source",
+        "referenceGroup": "fenbi",
+        "reviewed": true,
+        "notes": null
+      }
+    ],
+    "rubric": {
+      "rubricVersion": "2026-11-12.1",
+      "reviewMode": "coverage",
+      "points": [
+        {
+          "pointId": "q1-p1",
+          "label": "格式：有开场称谓与感谢、结尾号召和致谢，符合线上座谈会发言情境",
+          "materialEvidence": [
+            {
+              "materialId": "m2",
+              "paragraphId": "m2-p1",
+              "quote": "学长学姐讲述自己就业故事与心得的线上座谈会",
+              "occurrence": null
+            }
+          ],
+          "referenceIds": [
+            "q1-r1"
+          ],
+          "note": "据参考答案人工拆条，非官方评分标准。"
+        },
+        {
+          "pointId": "q1-p2",
+          "label": "树牢“风向标”：扎根基层也能实现梦想与价值，乡村提供平台、发挥专业所长",
+          "materialEvidence": [
+            {
+              "materialId": "m2",
+              "paragraphId": "m2-p7",
+              "quote": "年轻人的理想，在小地方一样能实现",
+              "occurrence": null
+            },
+            {
+              "materialId": "m2",
+              "paragraphId": "m2-p3",
+              "quote": "通过我擅长的专业，比如说平面设计，来促进乡村振兴",
+              "occurrence": null
+            }
+          ],
+          "referenceIds": [
+            "q1-r1"
+          ],
+          "note": "据参考答案人工拆条，非官方评分标准。"
+        },
+        {
+          "pointId": "q1-p3",
+          "label": "打造“制高点”：面对内卷保持清醒冷静，找准定位、规划与赛道，拒绝躺平",
+          "materialEvidence": [
+            {
+              "materialId": "m2",
+              "paragraphId": "m2-p11",
+              "quote": "时刻保持一个清醒、冷静、客观的大脑，去找准自己的定位，明确自己的规划，找准自己的赛道",
+              "occurrence": null
+            },
+            {
+              "materialId": "m2",
+              "paragraphId": "m2-p14",
+              "quote": "长时间躺平的话，会让我们丧失斗志和激情",
+              "occurrence": null
+            }
+          ],
+          "referenceIds": [
+            "q1-r1"
+          ],
+          "note": "据参考答案人工拆条，非官方评分标准。"
+        },
+        {
+          "pointId": "q1-p4",
+          "label": "铸就“铁肩膀”：自觉担当时代责任，接过前辈接力棒接续奋斗",
+          "materialEvidence": [
+            {
+              "materialId": "m2",
+              "paragraphId": "m2-p19",
+              "quote": "我们这一代青年人肩负了这个时代、这个国家赋予我们的责任和期待",
+              "occurrence": null
+            },
+            {
+              "materialId": "m2",
+              "paragraphId": "m2-p20",
+              "quote": "接过前辈手中的接力棒，继续为这片土地发展贡献自己的力量",
+              "occurrence": null
+            }
+          ],
+          "referenceIds": [
+            "q1-r1"
+          ],
+          "note": "据参考答案人工拆条，非官方评分标准。"
+        },
+        {
+          "pointId": "q1-p5",
+          "label": "结尾号召：秉持目标和初心继续前行，以梦为马、不负韶华",
+          "materialEvidence": [
+            {
+              "materialId": "m2",
+              "paragraphId": "m2-p21",
+              "quote": "秉持自己的目标和初心，然后继续往前走",
+              "occurrence": null
+            }
+          ],
+          "referenceIds": [
+            "q1-r1"
+          ],
+          "note": "据参考答案人工拆条，非官方评分标准。"
+        }
+      ],
+      "essayCriteria": []
+    }
+  },
+  "answerNote": "参考答案说明：（1）正文分别按照开头（主要写到了对座谈的同学们的感谢，并告知座谈会已接近尾声，引出下文）、主体（主要写到了“树牢‘风向标’”“打造‘制高点’”“铸就‘铁肩膀’”这三个方面的内容）、结尾（酌情添加结束语，对应届毕业生发起号召，并致谢）的结构展开。（2）为了体现公文题的逻辑性，还加上了“首先”“其次”“最后”等连接词承接上下文。",
+  "source": {
+    "volume": "浙江A真题",
+    "sourceQuestionLabel": "第1题",
+    "answerOrigin": "fenbi",
+    "answerOriginNote": null
+  },
+  "rightsNote": "题干、作答要求与给定资料据粉笔题库导出；参考答案与解析来自粉笔题库（已登录账号导出）；仅个人本地学习，不公开、不分发。"
+}

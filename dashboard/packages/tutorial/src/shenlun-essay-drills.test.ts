@@ -28,7 +28,11 @@ const manifest = readShenlunBankManifest();
 function essayQuestionKeys(): string[] {
   assert.ok(manifest.data, manifest.error ?? "题库 manifest 未构建");
   return manifest.data.questions
-    .filter((question) => question.questionType === "综合写作")
+    .filter(
+      (question) =>
+        question.province === "jiangsu-a" &&
+        question.questionType === "综合写作",
+    )
     .map((question) => question.questionKey)
     .sort();
 }

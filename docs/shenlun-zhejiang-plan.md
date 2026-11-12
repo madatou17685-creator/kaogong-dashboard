@@ -338,47 +338,57 @@ npm run build
 
 ### M30.2 浙江 5 卷 15 题接入
 
+> 状态：完成（2026-11-12）
+> 已完成：5 卷 / 15 题 / 材料 42 份 215 段入库；题干、要求、分值、字数、材料范围、参考答案逐题对照 raw 与 `完整版.md`；2025/2026 Q3 保留参考答案一/二；采分点 85 个、证据 139 条全部命中；SBL 11/11；江苏 28/10/5/5 与 2025 四题 hash 不变。
+> 遗留问题：① `demonstrate`（作答解析）与 `zstz`（规范词）本卡只用于人工拆条，未入库、未上屏，已记 backlog；② `docs/shenlun-bank.md` 仍写 SBL 8 条与 q1–q4，留 M32.5 统一更新；③ 旧 UI/E2E 仍按江苏旧数字，M31 再按省适配。
+
 **目的**：把真实浙江资料转为与江苏同标准的作者态 JSON，构建进题库。
 
 **新增文件**
 
-- `scripts/import-zhejiang-bank.ts`：一次性导入器，只读外部目录。
+- `scripts/import-zhejiang-bank.ts`：一次性导入器，只读外部目录；默认 dry-run；空 rubric 骨架只写 `--out-dir` 临时目录。
+- `scripts/import-zhejiang-bank.test.ts`：导入器纯函数测试（10 条，不依赖外部资料目录）。
 - `packages/tutorial/src/shenlun-bank/source/papers/zhejiang-a-{2021,2023,2024,2025,2026}.json`
 - `packages/tutorial/src/shenlun-bank/source/questions/zhejiang-a-YYYY-q{1,2,3}.json`（15 份）
-- `packages/tutorial/src/shenlun-bank/source/sources.json`：按省分组，记录浙江来源与权利说明。
-- `source/index.json`：追加 5 条浙江记录。
+- `packages/tutorial/src/shenlun-bank/source/sources.json`：新增 `provinces` 分组，记录浙江来源、raw 文件清单、2022 缺卷与权利说明。
+- `source/index.json`：追加 5 条浙江记录（最后写入，15 题完整后才登记）。
 
 **导入器输入/输出契约**
 
 ```text
-输入：--source-dir "/Users/faust/Downloads/考公资料/浙江省考申论A类_近五年"
-      --out-dir    "packages/tutorial/src/shenlun-bank/source"
-      --dry-run（默认只打印，不写盘）
-输出：papers/*.json、questions/*.json、index.json 的浙江片段、审计报告
+输入：--source-dir "<浙江资料目录>"
+      --dry-run（默认）：打印逐卷/逐题审计表，并与已入库题逐项比对 raw
+      --write --out-dir "<临时目录>"：生成 papers + questions 骨架（rubric 为空）
+      --write（无 --out-dir）：校验 15 题已完整后，写 papers / sources / index 到正式 source
+输出：papers/*.json、questions/*.json（staging）、index.json 的浙江片段、sources.provinces、审计报告
 ```
+
+**正式 source 的门槛**：`--write` 正式模式先逐题校验 rubric ≥3 点、每点证据非空、作文 5 维、prompt/requirements/wordLimit/maxScore/materialIds/references 与 raw 一致；任一失败即中止，index 不写。空骨架只允许落在显式 `--out-dir`。
 
 **导入规则**
 
 1. 材料：解析 `materials[].content` 的富文本 AST；取 `children[].name === "p"` 的文本节点为自然段；`materialId = m1..mN`，`paragraphId = mX-pY`；`ordinal` 保持原资料序号；`label = 给定资料 N`；`title` 可 null。
 2. 题干：`solutions[].content` 提取纯文本，去掉粉笔加粗/下划线标记；与 `完整版.md` 对照。
 3. 要求：`accessories[0]` 与 md「要求」段合并成 `requirements[]`。
-4. 字数：`wordCount` 为上限；大作文 1000–1200 用 `min/max`；`label` 保留原文（如「不超过350字」「1000-1200字」）。
+4. 字数：**以题干与作答要求原文为准**；`accessories[0].wordCount` 只作交叉审计线索（实测普遍为原文上限 +10，大作文为 1300 vs 1000–1200），不得直接当上限。`不超过N字` → `max`；`N~M字` / `N-M字` → `min/max`；`label` 保留原文写法（2021 为 `1000~1200字`，其余年份为 `1000-1200字`）。
 5. 分值：`score` → `maxScore`。
-6. 材料范围：`accessories[0].materialIndexes` + 题干「根据资料X」共同确定 `materialIds`；作文用全卷材料池。
-7. 参考答案：`solutionAccessories[label=reference]` → `references[0]`，`organization = 粉笔题库`，`sourceKind = institution`，`independence = same-source`，`referenceGroup = fenbi`，`reviewed = true`，`sourceName = <年份>年浙江省公考《申论》题（A卷）_答案与解析`，`sourceUrl = null`。
-8. 解析/规范词：`demonstrate` 与 `zstz` 写入源文件 `answerNote` 的附录或独立字段（不强行上屏）；2024 Q3 无规范词，如实缺省。
+6. 材料范围：`accessories[0].materialIndexes` 是材料 `id`（不是 globalId），映射到卷内 ordinal 后生成 `m1..mN`；再用题干「根据资料X」交叉校验；作文用全卷材料池。
+7. 参考答案：`solutionAccessories[label=reference]` 只取答案正文。小题「参考答案说明」→ `answerNote`，不混入 `answerText`；作文截掉「文章分析」；2025/2026 Q3 含「参考答案一/二」时拆成 `q3-r1` / `q3-r2`，签名档不入库。全部 `organization = 粉笔题库`、`sourceKind = institution`、`independence = same-source`、`referenceGroup = fenbi`、`reviewed = true`、`sourceUrl = null`，`notes` 区分一/二。
+8. 解析/规范词：`demonstrate`（作答解析）与 `zstz`（规范词）本卡只用于人工复核与拆采分点，**不写入 answerNote、不新增 schema 字段、不上屏**；2024 Q3 无规范词，如实缺省。后续是否上屏记 backlog。
 9. `source`：`volume = "浙江A真题"`，`sourceQuestionLabel = 第N题`，`answerOrigin = "fenbi"`，`answerOriginNote = null`。
 10. `rightsNote`：「粉笔题库（已登录账号导出）参考答案与解析；仅个人本地学习，不公开、不分发。」
 
 **人工复核清单（15 题逐题打勾）**
 
-- [ ] 2021 q1 / q2 / q3
-- [ ] 2023 q1 / q2 / q3
-- [ ] 2024 q1 / q2 / q3
-- [ ] 2025 q1 / q2 / q3
-- [ ] 2026 q1 / q2 / q3
+- [x] 2021 q1 / q2 / q3
+- [x] 2023 q1 / q2 / q3
+- [x] 2024 q1 / q2 / q3
+- [x] 2025 q1 / q2 / q3
+- [x] 2026 q1 / q2 / q3
 
 每题必须确认：题干逐字、要求、字数、分值、材料范围、参考答案完整、题型分类、采分点与证据。
+
+> 复核结果（2026-11-12）：15/15 已逐题对照 raw 与 `完整版.md`；题干、要求、分值、字数、材料范围一致，未发现实质差异。
 
 **采分点标准（与江苏一致）**
 
@@ -392,17 +402,21 @@ npm run build
 **新增校验**
 
 - `scripts/checks/shenlun-bank.ts`：
-  - SBL-01/04/06/08 的全局计数改为**按省分组**；江苏原断言数值不变。
-  - SBL-08 的「2026 必须 public-analysis」只保留江苏；浙江 2026 为 `fenbi`。
-  - 新增 SBL-10：浙江 5 卷 / 15 题 / 5 完整 / 0 部分；题型 1/1/8/5；年份恰为 2021、2023–2026；每卷 3 题；无 2022；全部 `examType = 浙江省考`。
-  - 新增 SBL-11：全局 = 两省之和（15 卷 / 43 题 / 10 完整 / 5 部分）；questionKey 跨省无重复；证据命中率 100%。
-- `scripts/verify.ts`：注册新检查，更新分组计数与总基线说明。
+  - SBL-01 改用江苏切片：28 题 / 10 卷 / 5 完整 / 5 部分，题型 5/8/9/6。
+  - SBL-02 不变；SBL-04/06 覆盖全量 43 题。
+  - SBL-08 的江苏特殊规则（2026 public-analysis 4 题、8 个新公文格式点、作文 6、部分卷 5）只在江苏切片执行；浙江 2026 为 `fenbi`，归 SBL-10。
+  - SBL-09 改为两省非零：province/examType 全覆盖；江苏 10/28/5/5；浙江 5/15/5/0；两省之和 = 全量。
+  - 新增 SBL-10：浙江 5 卷 / 15 题 / 5 完整 / 0 部分；题型 1/1/8/5；年份恰为 2021、2023–2026；每卷 3 题；无 2022；全部 `examType = 浙江省考`、`answerOrigin = fenbi`；作文 q3/50 分/5 维。
+  - 新增 SBL-11：全量 15 卷 / 43 题 / 10 完整 / 5 部分；questionKey 跨省无重复；江苏 2025 四题 hash 与 `source/paper.json` 一致；证据总数动态打印且 100% 命中。
+- `scripts/verify.ts`：注册 SBL-10/11；SBL 9→11，总数 341→343。
 
 **验证**
 
 ```bash
 cd "/Users/faust/Documents/考公必胜！/dashboard"
-node --experimental-strip-types scripts/import-zhejiang-bank.ts --dry-run
+node --experimental-strip-types scripts/import-zhejiang-bank.ts \
+  --source-dir "/Users/faust/Downloads/考公资料/浙江省考申论A类_近五年" --dry-run
+node --test scripts/import-zhejiang-bank.test.ts
 npm run shenlun:bank:build -- --dry-run
 npm run shenlun:bank:build
 npm run verify -- --only=SBL
@@ -413,10 +427,10 @@ npm run build
 
 **通过标准**
 
-- 构建器 0 错误；浙江 15 题证据 100% 命中；无 TODO/待补充/空材料/空答案。
-- SBL 全绿（含新增两条）。
-- 江苏 questionHash 不变。
-- `git status` 只包含源 JSON、导入器、校验、文档；不含外部资料、PDF/DOCX。
+- 构建器 0 错误；浙江 5 卷 / 15 题 / 5 完整 / 0 部分；题型 1/1/8/5；证据 139/139；全量 291/291。
+- 全量 15 卷 / 43 题 / 10 完整 / 5 部分；江苏 28/10/5/5 与四题 hash 不变。
+- SBL 11/11；无 TODO/待补充/空材料/空答案。
+- `git status` 只包含源 JSON、导入器、校验、文档；不含外部资料、PDF/DOCX、临时骨架。
 
 **提交**：`feat(m30.2): import zhejiang a shenlun bank`
 
@@ -647,7 +661,8 @@ npm run e2e:shenlun-zhejiang
 | 年份 | 2017–2026 | 2021、2023–2026 | — |
 
 - 江苏 2025 四题 hash 必须保持：`727c4ba9bf21`、`a2e6f2224cb9`、`cf982044bdcd`、`3d66ce574492`。
-- 浙江证据命中率必须 100%；证据总数在导入后补记到这里。
+- 浙江证据命中率 100%；实测 **139/139**（2021 29、2023 26、2024 24、2025 30、2026 30）。
+- 全量证据 **291/291**（江苏 152 + 浙江 139）。
 - 浙江作文 5 题 × 5 篇章维度 = 25；江苏作文 6 × 5 = 30。
 
 ---

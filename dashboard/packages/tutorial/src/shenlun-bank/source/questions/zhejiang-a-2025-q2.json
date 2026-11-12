@@ -1,0 +1,179 @@
+{
+  "schemaVersion": 1,
+  "paperId": "zhejiang-a-2025",
+  "year": 2025,
+  "questionKey": "zhejiang-a-2025/q2",
+  "province": "zhejiang-a",
+  "question": {
+    "questionId": "q2",
+    "ordinal": 2,
+    "questionType": "公文写作",
+    "sourceQuestionType": "公文写作",
+    "title": "公文写作：服务型制造的浙江实践短评",
+    "prompt": "根据资料4、5，聚焦“服务型制造的浙江实践”话题，写一则短评。（30分）",
+    "requirements": [
+      "题目自拟，观点鲜明，论述深刻；",
+      "结构完整，条理清晰，语言流畅；",
+      "字数不超过600字。"
+    ],
+    "wordLimit": {
+      "min": null,
+      "max": 600,
+      "label": "不超过600字"
+    },
+    "maxScore": 30,
+    "materialIds": [
+      "m4",
+      "m5"
+    ],
+    "references": [
+      {
+        "referenceId": "q2-r1",
+        "organization": "粉笔题库",
+        "answerText": "服务型制造：浙江制造业高质量发展的密钥\n近年来，浙江从单一制造转型服务型制造，创新服务用户、服务产业链的运营模式。不但取得了服务型制造区域发展指数和国家级示范城市数量全国“双第一”，同时国家级服务型制造示范名单的企业入选数量，浙江也连续4年保持全国第一，真正实现了制造业高质量发展。\n客制化转型，实现逆势增长。XA电梯为客户提供定制化功能开发设计服务，从卖硬件向卖安全智能楼宇交通方案转型，实现销售收入连年攀升，服务收入占比增加，价值链从以制造为中心向以服务为中心转变。\n聚焦中式烹饪，提高生活品质。LB家电成立烹饪学院，与餐饮界权威展开烹饪探索，建设烹饪曲线数据库，借助人工智能掌握烹饪节奏，推动行业智能升级，促进技术创新成果落地，持续收获大量用户。\n延伸产业链条，巩固市场地位。HY集团向产业链上游开拓工程总承包业务，向产业链下游开拓气体销售业务，提供更加贴心、完善的服务，满足客户需求的同时，也倒逼自己不断升级技术，始终保持竞争力。\n打造共享平台，打通行业痛点。YQ科技打造钢板切割智能共享平台，汇集各类订单，精准分配至加盟设备，实现共享切割、同时切割、集中套料，提升材料利用率、设备稼动率，缩减交货周期和成本，惠及产业链上下游。\n当服务基因融入制造血脉，传统产业便能焕发新生。",
+        "sourceName": "2025年浙江省公考《申论》题（A卷）_答案与解析",
+        "sourceUrl": null,
+        "sourceKind": "institution",
+        "independence": "same-source",
+        "referenceGroup": "fenbi",
+        "reviewed": true,
+        "notes": null
+      }
+    ],
+    "rubric": {
+      "rubricVersion": "2026-11-12.1",
+      "reviewMode": "coverage",
+      "points": [
+        {
+          "pointId": "q2-p1",
+          "label": "格式：自拟标题，正文先介绍浙江服务型制造成绩并给出评价",
+          "materialEvidence": [
+            {
+              "materialId": "m4",
+              "paragraphId": "m4-p2",
+              "quote": "服务型制造区域发展指数和国家级服务型制造示范城市数量全国“双第一”",
+              "occurrence": null
+            }
+          ],
+          "referenceIds": [
+            "q2-r1"
+          ],
+          "note": "据参考答案人工拆条，非官方评分标准。"
+        },
+        {
+          "pointId": "q2-p2",
+          "label": "客制化转型：XA 电梯提供定制化方案，从卖硬件转向卖服务，实现逆势增长",
+          "materialEvidence": [
+            {
+              "materialId": "m4",
+              "paragraphId": "m4-p3",
+              "quote": "向卖安全智能楼宇交通方案的企业转型",
+              "occurrence": null
+            },
+            {
+              "materialId": "m4",
+              "paragraphId": "m4-p3",
+              "quote": "服务收入占比更是超过40%",
+              "occurrence": null
+            }
+          ],
+          "referenceIds": [
+            "q2-r1"
+          ],
+          "note": "据参考答案人工拆条，非官方评分标准。"
+        },
+        {
+          "pointId": "q2-p3",
+          "label": "聚焦中式烹饪：LB 家电建烹饪学院和曲线数据库，以 AI 推动厨电智能升级",
+          "materialEvidence": [
+            {
+              "materialId": "m4",
+              "paragraphId": "m4-p4",
+              "quote": "成立行业唯一的中式烹饪学院",
+              "occurrence": null
+            },
+            {
+              "materialId": "m4",
+              "paragraphId": "m4-p4",
+              "quote": "通过人工智能精准追踪时间和温度两大核心指标",
+              "occurrence": null
+            }
+          ],
+          "referenceIds": [
+            "q2-r1"
+          ],
+          "note": "据参考答案人工拆条，非官方评分标准。"
+        },
+        {
+          "pointId": "q2-p4",
+          "label": "延伸产业链条：HY 集团向工程总承包和气体销售延伸，以服务巩固市场地位",
+          "materialEvidence": [
+            {
+              "materialId": "m5",
+              "paragraphId": "m5-p2",
+              "quote": "向产业链上游开拓工程总承包业务，向产业链下游开拓气体销售业务",
+              "occurrence": null
+            },
+            {
+              "materialId": "m5",
+              "paragraphId": "m5-p2",
+              "quote": "通过为用户提供更加贴心、完善的服务，进一步巩固了公司在国内外市场的地位",
+              "occurrence": null
+            }
+          ],
+          "referenceIds": [
+            "q2-r1"
+          ],
+          "note": "据参考答案人工拆条，非官方评分标准。"
+        },
+        {
+          "pointId": "q2-p5",
+          "label": "打造共享平台：YQ 科技汇集订单、精准分单、集中套料，惠及产业链上下游",
+          "materialEvidence": [
+            {
+              "materialId": "m5",
+              "paragraphId": "m5-p5",
+              "quote": "YQ打造钢板切割智能共享平台，就是为了打通这一行业“痛点”",
+              "occurrence": null
+            },
+            {
+              "materialId": "m5",
+              "paragraphId": "m5-p6",
+              "quote": "钢板的利用率比行业平均水平提高了12%",
+              "occurrence": null
+            }
+          ],
+          "referenceIds": [
+            "q2-r1"
+          ],
+          "note": "据参考答案人工拆条，非官方评分标准。"
+        },
+        {
+          "pointId": "q2-p6",
+          "label": "结尾：服务基因融入制造，传统产业焕发新生",
+          "materialEvidence": [
+            {
+              "materialId": "m4",
+              "paragraphId": "m4-p2",
+              "quote": "已成为浙江制造业高质量发展的重要路径",
+              "occurrence": null
+            }
+          ],
+          "referenceIds": [
+            "q2-r1"
+          ],
+          "note": "据参考答案人工拆条，非官方评分标准。"
+        }
+      ],
+      "essayCriteria": []
+    }
+  },
+  "answerNote": "参考答案说明：（1）格式方面，本参考答案写到了“标题”“正文”两个部分。（2）正文部分，一方面从内容上来看，围绕着“服务型制造的浙江实践”这一主题，本参考答案的开头先介绍了浙江实践服务型制造所取得的成绩，并给出评价；主体部分从“客制化转型，实现逆势增长”“聚焦中式烹饪，提高生活品质”“延伸产业链条，巩固市场地位”“打造共享平台，打通行业痛点”这四个方面介绍了浙江实践服务型制造的具体案例；结尾部分进行了总结。另一方面，形式上，本参考答案做到了分段、分条撰写，整体上条理较为清晰。",
+  "source": {
+    "volume": "浙江A真题",
+    "sourceQuestionLabel": "第2题",
+    "answerOrigin": "fenbi",
+    "answerOriginNote": null
+  },
+  "rightsNote": "题干、作答要求与给定资料据粉笔题库导出；参考答案与解析来自粉笔题库（已登录账号导出）；仅个人本地学习，不公开、不分发。"
+}

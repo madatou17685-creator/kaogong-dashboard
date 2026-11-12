@@ -1,0 +1,180 @@
+{
+  "schemaVersion": 1,
+  "paperId": "zhejiang-a-2021",
+  "year": 2021,
+  "questionKey": "zhejiang-a-2021/q2",
+  "province": "zhejiang-a",
+  "question": {
+    "questionId": "q2",
+    "ordinal": 2,
+    "questionType": "综合分析",
+    "sourceQuestionType": "综合分析",
+    "title": "综合分析：对新型举国体制的理解",
+    "prompt": "结合资料7、8、9，谈谈你对新型举国体制的理解。（30分）",
+    "requirements": [
+      "理解正确，观点鲜明；",
+      "分析深刻，逻辑清晰；",
+      "字数不超过500字。"
+    ],
+    "wordLimit": {
+      "min": null,
+      "max": 500,
+      "label": "不超过500字"
+    },
+    "maxScore": 30,
+    "materialIds": [
+      "m7",
+      "m8",
+      "m9"
+    ],
+    "references": [
+      {
+        "referenceId": "q2-r1",
+        "organization": "粉笔题库",
+        "answerText": "一、新型举国体制是面向国家重大需求，通过政府力量和市场力量协同发力，凝聚和集成国家战略科技力量、社会资源共同攻克重大科技难题的组织模式和运行机制。其在我国攻克关键核心技术、建设科技强国进程中有重要作用。\n二、具体体现为：1.促进应急科研攻关，将制度优势转化为治理效能。迅速组织多领域顶级专家，成立科研攻关组，相互协同，产学研紧密配合，在短时间内取得进展。如：抗击新冠肺炎疫情阻击战。2.构建全域创新体系，提升创新效能。催生新型研发机构，政府、高校、社会力量、民营企业等均可牵头建设实验室；突破学科界限、按需组织顶尖科研力量协同攻关；探索高效的成果转化模式，加快产业化进程，支撑创新型产业集群发展。如：建立“浙江省实验室”。3.聚焦复杂、技术跨度大的系统工程，攻坚克难。聚焦目标，坚持系统观念、系统方法；汇聚全国的众多单位、科技工作者，团结协作，取得重大科技成就。如：嫦娥五号任务成功。\n三、因此，未来要用好和完善新型举国体制的独特优势，在应急科研攻关、构建全域创新体系、重大科研系统工程等领域，取得更大的成就。",
+        "sourceName": "2021年浙江省公考《申论》题（A卷）_答案与解析",
+        "sourceUrl": null,
+        "sourceKind": "institution",
+        "independence": "same-source",
+        "referenceGroup": "fenbi",
+        "reviewed": true,
+        "notes": null
+      }
+    ],
+    "rubric": {
+      "rubricVersion": "2026-11-12.1",
+      "reviewMode": "coverage",
+      "points": [
+        {
+          "pointId": "q2-p1",
+          "label": "总括：新型举国体制是政府与市场协同发力、凝聚国家战略科技力量和社会资源攻克重大科技难题的组织模式和运行机制",
+          "materialEvidence": [
+            {
+              "materialId": "m7",
+              "paragraphId": "m7-p3",
+              "quote": "通过政府力量和市场力量协同发力",
+              "occurrence": null
+            }
+          ],
+          "referenceIds": [
+            "q2-r1"
+          ],
+          "note": "据参考答案人工拆条，非官方评分标准。"
+        },
+        {
+          "pointId": "q2-p2",
+          "label": "应急科研攻关：迅速组织多领域专家、产学研协同，把制度优势转化为治理效能",
+          "materialEvidence": [
+            {
+              "materialId": "m7",
+              "paragraphId": "m7-p4",
+              "quote": "科技部门迅速组织由多个领域顶级专家组成的科研攻关组",
+              "occurrence": null
+            },
+            {
+              "materialId": "m7",
+              "paragraphId": "m7-p4",
+              "quote": "将制度优势转化为治理效能",
+              "occurrence": null
+            }
+          ],
+          "referenceIds": [
+            "q2-r1"
+          ],
+          "note": "据参考答案人工拆条，非官方评分标准。"
+        },
+        {
+          "pointId": "q2-p3",
+          "label": "构建全域创新体系：催生多元主体参与的新型研发机构",
+          "materialEvidence": [
+            {
+              "materialId": "m8",
+              "paragraphId": "m8-p2",
+              "quote": "是构建社会主义市场经济条件下关键核心技术攻关新型举国体制的一次生动实践",
+              "occurrence": null
+            },
+            {
+              "materialId": "m8",
+              "paragraphId": "m8-p3",
+              "quote": "混合所有制事业单位性质的新型研发机构",
+              "occurrence": null
+            }
+          ],
+          "referenceIds": [
+            "q2-r1"
+          ],
+          "note": "据参考答案人工拆条，非官方评分标准。"
+        },
+        {
+          "pointId": "q2-p4",
+          "label": "协同攻关与成果转化：突破学科界限组织顶尖力量，探索高效转化模式",
+          "materialEvidence": [
+            {
+              "materialId": "m8",
+              "paragraphId": "m8-p4",
+              "quote": "突破学科界限、按需组织顶尖科研力量协同攻关",
+              "occurrence": null
+            },
+            {
+              "materialId": "m8",
+              "paragraphId": "m8-p5",
+              "quote": "探索高效的成果转化模式",
+              "occurrence": null
+            }
+          ],
+          "referenceIds": [
+            "q2-r1"
+          ],
+          "note": "据参考答案人工拆条，非官方评分标准。"
+        },
+        {
+          "pointId": "q2-p5",
+          "label": "重大系统工程：聚焦复杂度高、技术跨度大的任务，汇聚全国力量团结协作",
+          "materialEvidence": [
+            {
+              "materialId": "m9",
+              "paragraphId": "m9-p1",
+              "quote": "嫦娥五号任务作为我国复杂度最高、技术跨度最大的航天系统工程",
+              "occurrence": null
+            },
+            {
+              "materialId": "m9",
+              "paragraphId": "m9-p3",
+              "quote": "汇聚全国数千家单位、数万名科技工作者",
+              "occurrence": null
+            }
+          ],
+          "referenceIds": [
+            "q2-r1"
+          ],
+          "note": "据参考答案人工拆条，非官方评分标准。"
+        },
+        {
+          "pointId": "q2-p6",
+          "label": "总结：未来要继续用好和完善新型举国体制的独特优势",
+          "materialEvidence": [
+            {
+              "materialId": "m7",
+              "paragraphId": "m7-p4",
+              "quote": "都更加需要我们不断用好和完善新型举国体制这个独特优势",
+              "occurrence": null
+            }
+          ],
+          "referenceIds": [
+            "q2-r1"
+          ],
+          "note": "据参考答案人工拆条，非官方评分标准。"
+        }
+      ],
+      "essayCriteria": []
+    }
+  },
+  "answerNote": "参考答案说明：思路方面，本参考答案按照词句解释题“总体释义+展开解释+总结”的一般答题思路展开。内容方面，本参考答案首先解释了“新型举国体制”的含义，并结合题干要求做出表态；然后展开解释分别从“抗击新冠疫情”“浙江省实验室”“嫦娥五号任务”三个不同典型事例中得出了“新型举国体制”的具体作用；最后，针对未来“新型举国体制”如何更好发展给出了建议。词句表达方面，本参考答案加上了“因此”等连接词来承接上下文。",
+  "source": {
+    "volume": "浙江A真题",
+    "sourceQuestionLabel": "第2题",
+    "answerOrigin": "fenbi",
+    "answerOriginNote": null
+  },
+  "rightsNote": "题干、作答要求与给定资料据粉笔题库导出；参考答案与解析来自粉笔题库（已登录账号导出）；仅个人本地学习，不公开、不分发。"
+}
