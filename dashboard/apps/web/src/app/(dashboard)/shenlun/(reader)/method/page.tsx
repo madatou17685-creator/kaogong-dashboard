@@ -4,7 +4,7 @@ import { ShenlunMethodCatalog } from "@/components/shenlun/method-catalog";
 import { buildTutorialLearningCatalog } from "@/lib/tutorial-learning-catalog";
 
 export const metadata: Metadata = {
-  title: "申论方法论 · 考公仪表盘",
+  title: "申论方法论",
   description: "申论方法论 4 章 17 节：通用方法、小题、大作文与训练闭环。",
 };
 

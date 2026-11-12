@@ -2,6 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import {
   clampAccuracy,
+  normalizeScoreDelta,
   scenarioDelta,
   scenarioScoreWith,
   scoreScenario,
@@ -109,4 +110,16 @@ test("scenario: 空数组返回 0，不产生 NaN", () => {
   const result = scoreScenario([]);
   assert.equal(result.score, 0);
   assert.equal(result.totalQuestions, 0);
+});
+
+test("scenario: 浮点尾差归零，初始显示 0.00", () => {
+  assert.equal(normalizeScoreDelta(-0.004), 0);
+  assert.equal(normalizeScoreDelta(0.004), 0);
+  assert.equal(normalizeScoreDelta(-0.0000001), 0);
+});
+
+test("scenario: 真实变化保留正负", () => {
+  assert.ok(normalizeScoreDelta(-0.006) < 0);
+  assert.ok(normalizeScoreDelta(0.006) > 0);
+  assert.equal(normalizeScoreDelta(Number.NaN), 0);
 });

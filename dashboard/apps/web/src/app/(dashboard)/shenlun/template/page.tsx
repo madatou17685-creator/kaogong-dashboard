@@ -23,7 +23,7 @@ export async function generateMetadata({
   const params = await searchParams;
   const province = readShenlunProvince(params.province);
   return {
-    title: "模板工坊 · 申论 · 考公仪表盘",
+    title: "模板工坊 · 申论",
     description: `4 个大作文骨架：单主题 / 双主题 AB / 双主题 ABC / 多主题；按题型填槽位，再套到${shenlunProvinceLabel(province)} 真题提纲。`,
   };
 }

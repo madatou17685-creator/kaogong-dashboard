@@ -5,7 +5,7 @@ import { ShenlunHubPage } from "@/components/shenlun-hub/hub-page";
 import { buildTutorialLearningCatalog } from "@/lib/tutorial-learning-catalog";
 
 export const metadata: Metadata = {
-  title: "申论学习中心 · 考公仪表盘",
+  title: "申论学习中心",
 };
 
 // 本机内容在请求时读取，不做静态预渲染。

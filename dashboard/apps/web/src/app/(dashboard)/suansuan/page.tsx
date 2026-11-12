@@ -4,7 +4,7 @@ import { SuansuanHome } from "@/components/suansuan/suansuan-home";
 import { getSuansuanData } from "@/lib/suansuan";
 
 export const metadata: Metadata = {
-  title: "速算练习 · 考公仪表盘",
+  title: "速算练习",
   description:
     "四海速算提升训练营 61/62 期的本机练习：整套计时、单题型专项、错题重练。",
 };

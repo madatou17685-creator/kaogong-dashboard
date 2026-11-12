@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { TutorialReaderPage } from "@/components/tutorial/tutorial-reader-page";
 
 export const metadata: Metadata = {
-  title: "资料分析（小P）· 教程 · 考公仪表盘",
+  title: "资料分析（小P）· 教程",
 };
 
 // 动态 pageId 无法在构建期得知；允许该段阻塞在服务端渲染。

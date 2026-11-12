@@ -10,7 +10,7 @@ import {
 } from "@/lib/shenlun-province";
 
 export const metadata: Metadata = {
-  title: "题型专项 · 申论 · 考公仪表盘",
+  title: "题型专项 · 申论",
 };
 
 export const instant = false;

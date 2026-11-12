@@ -612,5 +612,51 @@ export const webGroup: CheckGroup = {
         return fail(detail, "npm run verify -- --only=WEB-12");
       },
     },
+    {
+      id: "WEB-13",
+      name: "子页面 metadata 不重复产品名",
+      run: async () => {
+        const appDir = path.join(SRC_DIR, "app");
+        const layoutFile = path.join(appDir, "layout.tsx");
+        const files = walkSourceFiles(appDir).filter(
+          (file) => file.endsWith(".tsx") && file !== layoutFile,
+        );
+        const offenders: string[] = [];
+        for (const file of files) {
+          const source = readFileSync(file, "utf8");
+          const blocks: string[] = [];
+
+          const metaIndex = source.indexOf("export const metadata");
+          if (metaIndex >= 0) {
+            const end = source.indexOf("};", metaIndex);
+            if (end > metaIndex) blocks.push(source.slice(metaIndex, end + 2));
+          }
+
+          const genIndex = source.indexOf("generateMetadata");
+          if (genIndex >= 0) {
+            const start = source.lastIndexOf("export", genIndex);
+            const end = source.indexOf("export default", genIndex);
+            blocks.push(
+              source.slice(
+                start >= 0 ? start : genIndex,
+                end > genIndex ? end : source.length,
+              ),
+            );
+          }
+
+          if (blocks.some((block) => block.includes("考公仪表盘"))) {
+            offenders.push(rel(file));
+          }
+        }
+
+        if (offenders.length === 0) {
+          return ok("子页面 metadata 均只保留页面级 title；产品名由根 layout 模板追加");
+        }
+        return fail(
+          `命中：${offenders.join(", ")}`,
+          "npm run verify -- --only=WEB-13",
+        );
+      },
+    },
   ],
 };

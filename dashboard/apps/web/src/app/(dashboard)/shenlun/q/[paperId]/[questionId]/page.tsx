@@ -24,8 +24,8 @@ export async function generateMetadata({
   const result = await getShenlunBankQuestion(paperId, questionId);
   return {
     title: result.data
-      ? `${result.data.question.title} · 申论 · 考公仪表盘`
-      : "申论作答 · 考公仪表盘",
+      ? `${result.data.question.title} · 申论`
+      : "申论作答",
   };
 }
 

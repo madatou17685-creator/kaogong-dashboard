@@ -88,6 +88,12 @@ export function scenarioDelta(
   return scenarioScoreWith(lines, key, accuracy) - scoreScenario(lines).score;
 }
 
+/** 纯函数：把浮点尾差归零；真实变化保留正负 */
+export function normalizeScoreDelta(delta: number): number {
+  if (!Number.isFinite(delta)) return 0;
+  return Math.abs(delta) < 0.005 ? 0 : delta;
+}
+
 /** 纯函数：把 0-1 格式化成 2 位百分比字符串（只做展示，不做口径计算） */
 export function formatAccuracyPercent(accuracy: number, digits = 2): string {
   return `${(clampAccuracy(accuracy) * 100).toFixed(digits)}%`;

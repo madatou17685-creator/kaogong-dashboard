@@ -6,7 +6,7 @@ import { EmptyState } from "@/components/states";
 import { getTutorialIndex } from "@/lib/tutorial";
 
 export const metadata: Metadata = {
-  title: "资料分析（小P）· 教程 · 考公仪表盘",
+  title: "资料分析（小P）· 教程",
 };
 
 // 默认页由本地快照决定，必须在请求时读取。

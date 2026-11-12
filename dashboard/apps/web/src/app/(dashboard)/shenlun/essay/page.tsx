@@ -27,7 +27,7 @@ export async function generateMetadata({
   const count = shenlunEssayDrillsByProvince(province).length;
   const label = shenlunProvinceLabel(province);
   return {
-    title: "大作文专项 · 申论 · 考公仪表盘",
+    title: "大作文专项 · 申论",
     description: `${count} 道${label} 大作文真题：袁东方法、提纲训练、成文与自评${
       province === "jiangsu-a" ? "；另附 3 道跨省例题" : ""
     }。`,

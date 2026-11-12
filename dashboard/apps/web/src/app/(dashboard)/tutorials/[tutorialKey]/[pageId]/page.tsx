@@ -14,8 +14,8 @@ export async function generateMetadata({
   const definition = getTutorialDefinition(tutorialKey);
   return {
     title: definition
-      ? `${definition.title} · ${pageId} · 考公仪表盘`
-      : "教程 · 考公仪表盘",
+      ? `${definition.title} · ${pageId}`
+      : "教程",
   };
 }
 

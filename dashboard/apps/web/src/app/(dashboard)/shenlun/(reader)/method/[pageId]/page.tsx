@@ -14,8 +14,8 @@ export async function generateMetadata({
   const page = getTutorialPage("shenlun-fangfa", pageId);
   return {
     title: page
-      ? `${page.title} · 申论方法论 · 考公仪表盘`
-      : "申论方法论 · 考公仪表盘",
+      ? `${page.title} · 申论方法论`
+      : "申论方法论",
   };
 }
 

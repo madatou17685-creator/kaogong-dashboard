@@ -5,7 +5,7 @@ import { buildTutorialLearningCatalog } from "@/lib/tutorial-learning-catalog";
 import type { TutorialReviewKind } from "@/lib/tutorial-learning";
 
 export const metadata: Metadata = {
-  title: "教程复习中心 · 考公仪表盘",
+  title: "教程复习中心",
 };
 
 export const instant = false;

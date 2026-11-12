@@ -17,8 +17,8 @@ export async function generateMetadata({
   const paper = result.data?.papers.find((item) => item.paperId === paperId);
   return {
     title: paper
-      ? `${paper.title} · 申论整卷 · 考公仪表盘`
-      : "申论整卷 · 考公仪表盘",
+      ? `${paper.title} · 申论整卷`
+      : "申论整卷",
   };
 }
 

@@ -22,7 +22,7 @@ import type {
 import { loadSessionDetail } from "@/lib/queries/session-detail-loader";
 
 export const metadata: Metadata = {
-  title: "套卷详情 · 考公仪表盘",
+  title: "套卷详情",
 };
 
 // 动态 id 无法在构建期得知；允许该段阻塞在服务端渲染。

@@ -10,7 +10,7 @@ import {
 import { buildTutorialLearningCatalog } from "@/lib/tutorial-learning-catalog";
 
 export const metadata: Metadata = {
-  title: "申论 · 考公仪表盘",
+  title: "申论",
   description: "江苏 / 浙江 A 类申论真题题库：题型专项、整卷、一站式作答。",
 };
 

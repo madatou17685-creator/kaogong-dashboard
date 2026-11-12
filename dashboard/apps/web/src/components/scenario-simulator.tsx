@@ -6,6 +6,7 @@ import { cn } from "@/lib/cn";
 import { formatScore } from "@/lib/format";
 import {
   formatAccuracyPercent,
+  normalizeScoreDelta,
   scoreScenario,
 } from "@/lib/projection-scenario";
 import type { ScenarioLine } from "@/lib/projection-scenario";
@@ -46,7 +47,7 @@ export function ScenarioSimulator({
     return scoreScenario(next);
   }, [lines, values]);
 
-  const delta = simulated.score - currentScore;
+  const delta = normalizeScoreDelta(simulated.score - currentScore);
   const totalQuestions = simulated.totalQuestions;
 
   const update = (index: number, value: number): void => {

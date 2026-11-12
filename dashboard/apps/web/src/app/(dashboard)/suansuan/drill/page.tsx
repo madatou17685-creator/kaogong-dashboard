@@ -14,7 +14,7 @@ import {
 } from "@/lib/suansuan";
 
 export const metadata: Metadata = {
-  title: "速算练习 · 答题 · 考公仪表盘",
+  title: "速算练习 · 答题",
 };
 
 export const instant = false;

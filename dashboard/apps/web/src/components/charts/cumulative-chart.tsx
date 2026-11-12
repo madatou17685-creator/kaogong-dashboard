@@ -10,6 +10,7 @@ import {
   YAxis,
 } from "recharts";
 import type { TooltipContentProps } from "recharts";
+import { buildCumulativeTicks } from "@/lib/cumulative-ticks";
 import { formatInt } from "@/lib/format";
 
 /**
@@ -31,19 +32,6 @@ export interface CumulativeChartProps {
 
 const AXIS_TICK = { fill: "var(--subtle)", fontSize: 11 } as const;
 const GRID_STROKE = "var(--line)";
-
-function tickDates(dates: readonly string[]): string[] {
-  if (dates.length <= 1) return [...dates];
-  const step = Math.max(1, Math.ceil(dates.length / 7));
-  const out: string[] = [];
-  for (let i = 0; i < dates.length; i += step) {
-    const d = dates[i];
-    if (d) out.push(d);
-  }
-  const last = dates[dates.length - 1];
-  if (last && out[out.length - 1] !== last) out.push(last);
-  return out;
-}
 
 function CumulativeTooltip({ active, payload, label }: TooltipContentProps) {
   if (!active || !payload || payload.length === 0) return null;
@@ -94,7 +82,7 @@ export function CumulativeChart({
 
           <XAxis
             dataKey="date"
-            ticks={tickDates(dates)}
+            ticks={buildCumulativeTicks(dates)}
             tickFormatter={(value) => String(value).slice(2, 7)}
             tick={AXIS_TICK}
             tickLine={false}

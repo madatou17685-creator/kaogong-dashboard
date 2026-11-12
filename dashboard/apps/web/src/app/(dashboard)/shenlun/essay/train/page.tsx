@@ -23,7 +23,7 @@ export async function generateMetadata({
   const province = readShenlunProvince(params.province);
   const count = shenlunEssayDrillsByProvince(province).length;
   return {
-    title: "大作文方法训练 · 申论 · 考公仪表盘",
+    title: "大作文方法训练 · 申论",
     description: `${count} 道${shenlunProvinceLabel(province)} 大作文：判主题类型、圈题干、定骨架、填模板、上手写；本地对照自评，不评分。`,
   };
 }
