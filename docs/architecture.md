@@ -378,3 +378,51 @@ flowchart LR
 - 与 `kg:shenlun-essay-outline:v1`（提纲）、`kg:shenlun-template:v1`（模板草稿）并排，互不改 schema；
 - 路由：`/shenlun/essay/train`，服务端只投影题干、分值、字数、采分点标签与给定资料，不带完整范文；
 - 详细规则见 `docs/shenlun-essay-train.md`。
+
+## 申论 M30–M32 多省题库与视图（2026-11-12）
+
+```mermaid
+flowchart LR
+  A[content/shenlun/bank/manifest.json<br/>两省合计 43 题] --> B[sliceShenlunBankManifest<br/>province]
+  B --> C[buildShenlunBankStats<br/>当前省 28 / 15]
+  B --> D[当前省 papers / questions]
+  D --> E[Hub / bank / papers / q]
+  D --> F[essay drills<br/>江苏 6 Q4 / 浙江 5 Q3]
+  C --> G[localStorage<br/>paperId / questionKey 隔离]
+```
+
+- 单一题库 + `province`；江苏默认、浙江显式 `?province=zhejiang-a`；非法回退江苏。
+- `complete` 按省期望题号判定（江苏 q1–q4、浙江 q1–q3）；全量 43 只作运维口径。
+- 详情页由 `paper.province` / `question.province` 决定文案，不依赖 query。
+- 浙江 2022 缺卷；浙江参考统一「粉笔参考答案」，不冒充袁东范文。
+- 浙江考情卡在 `packages/tutorial/src/shenlun-province-guide.ts`，Hub 只在浙江渲染。
+- 决策与代价见 `docs/adr/0005-shenlun-multi-province.md`；题库契约见 `docs/shenlun-bank.md`。
+
+### 申论相关 localStorage key（M30–M32 后）
+
+| key | 归属 | 隔离依据 | 说明 |
+|---|---|---|---|
+| `kg:shenlun:v1` | 作答 / 自评 | `questionKey` | 两省不混算；最多 20 attempt/题 |
+| `kg:shenlun-paper:v1` | 整卷会话 | `paperId` | 浙江会话不进入江苏 `x/5` |
+| `kg:shenlun-hub:v1:errors` | 错题 | `paperId/questionId/errorCode` | Hub 按当前卷 paperId 过滤 |
+| `kg:shenlun-annotation:v1` | 材料批注 | `questionKey` | 仅本题可见 |
+| `kg:shenlun-essay-outline:v1` | 作文提纲 | `questionKey` | 浙江 Q3 与江苏 Q4 独立 |
+| `kg:shenlun-essay-train:v1` | 三步训练 | `questionKey` | 江苏 6 / 浙江 5 分母 |
+| `kg:shenlun-template:v1` | 模板草稿/我的模板 | `templateId + questionKey` | 同年不同题不串 |
+| `kg:shenlun-hub:v1:target` | 江苏目标卷 | 江苏完整卷 | 旧 key + 旧 payload 兼容 |
+| `kg:shenlun-hub:v1:target:zhejiang-a` | 浙江目标卷 | 浙江完整卷 | 独立 key，不写江苏 |
+| `kg:shenlun-hub:v1:plan` | 4 周计划 | 江苏 | 浙江暂不使用 |
+
+### 新增脚本与数据位置
+
+- `scripts/import-zhejiang-bank.ts`：浙江 5 卷 raw 导入器；默认 dry-run，`--write` 才写盘；
+  只读外部资料目录，不复制 raw/PDF/DOCX。
+- `scripts/e2e-shenlun-zhejiang.ts`：`e2e:shenlun-zhejiang`，覆盖切省、统计隔离、
+  目标卷隔离、错题隔离、浙江作文/训练/模板、批注冒烟与运行时边界。
+- `packages/tutorial/src/shenlun-province-guide.ts`：浙江考情事实卡；
+  数字由单测对照 manifest，不在 UI 另维护。
+- `packages/tutorial/src/shenlun-essay-drills.ts`：两省作文 drills；
+  江苏 6 Q4、浙江 5 Q3，`shenlunEssayDrillByYear(year, province)` 必传省份。
+
+**不变量**：旧 M24 的 `kg:shenlun-hub:v1:target` 语义仍只属江苏；
+新浙江 key 不迁移旧数据；两省统计、目标卷、训练/模板记录都不混算。

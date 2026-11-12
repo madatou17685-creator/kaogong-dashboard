@@ -1,7 +1,7 @@
 # 申论浙江省考 A 类接入任务书
 
 > 版本：v1.0（2026-11-12）  
-> 状态：进行中（M30.1 / M30.2 / M31 / M32 完成，M32.5 待执行）
+> 状态：已完成（M30.1 / M30.2 / M31 / M32 / M32.5，2026-11-12）
 > 任务编号：M30–M32  
 > 适用仓库：`/Users/faust/Documents/考公必胜！`  
 > 代码根：`/Users/faust/Documents/考公必胜！/dashboard`  
@@ -581,6 +581,12 @@ npm run e2e:shenlun-zhejiang
 
 ### M32.5 文档、回归与收尾
 
+> 状态：完成（2026-11-12）
+> 已完成：`docs/shenlun-bank.md` 改为双省契约 + SBL 11 + 浙江导入器真实参数；`docs/shenlun-module.md` 增加双省模块与已知限制；新增 `docs/adr/0005-shenlun-multi-province.md`；`docs/architecture.md` 增加 M30–M32 架构与 key 表；`dashboard/README.md` 更新 685 tests / 311/355 / 分组 / 双省命令；本任务书标记完成并补最终交付摘要；`docs/progress.md` 追加 M32.5；`docs/backlog.md` 保留后续事项；`学习仪表盘-任务书.md` 只追加 M30–M32 完成索引。
+> 最终数字：SBL 11/11、SLX 11/11、SLE 7/7、SET 9/9、SLT 6/6；SLA 4/4、SLN 18/18、SLM 25/25、SLH 5/5；`npm test` 685/685；typecheck 0；build 通过；全量 verify 311/355（44 条既有 RPT/HIS/SES/ANS/M2/M4 漂移）；五组 E2E bank 102/102、experience 224/224、essay-train 74/74、annotation 102/102、zhejiang 252/252；江苏 152/152、浙江 139/139、全量 291/291；江苏 2025 四题 hash 不变；连续构建 manifest 字节一致。
+> 证据：`dashboard/docs/evidence/m32/README.md`（复现命令）；同目录含 `final-verify.json`、`final-tests.txt`、`final-typecheck.txt`、`final-build.txt`、五组 E2E JSON、`final-responsive.json`、`final-a11y.json`、`final-data-baseline.txt`。
+> 遗留：浙江错题录入、浙江 4 周计划、浙江独立方法论/带做、demonstrate/zstz 上屏、2022 缺卷、作文切题 URL 同步、2025 四维范文与三段训练兼容，均见 `docs/backlog.md`，不冒充已实现。
+
 **文档**
 
 - 新增 `docs/adr/0005-shenlun-multi-province.md`：记录「一个题库 + province 维度、两省统计不混算、默认江苏、2022 缺卷」的决策与代价。
@@ -620,6 +626,22 @@ npm run e2e:shenlun-zhejiang
 - 无新增 any；无范围外改动。
 
 **提交**：`docs(m32.5): record zhejiang rollout and verification`
+
+### 最终交付摘要（2026-11-12）
+
+| 任务卡 | 提交 | 结果 |
+|---|---|---|
+| M30.1 数据契约多省化 | `f1e80ef` | province 进入 schema；江苏 0 回归 |
+| M30.2 浙江 5 卷 15 题 | `a51eae6` | 浙江 5/15/5/0；证据 139/139 |
+| M31 省份视图与进度隔离 | `8347ca7` | SLX 11/11；浙江 E2E 起步 |
+| M32 浙江作文与考情卡 | `7226b70` | SLE 7 / SET 9 / SLT 6；浙江 E2E 252/252 |
+| M32.5 文档与最终回归 | 本次 `docs(m32.5)` | 全量 311/355；证据入 `docs/evidence/m32/` |
+
+- 学习口径：江苏 28 题 / 10 卷 / 5 完整 / 5 部分；浙江 15 题 / 5 卷 / 5 完整 / 0 部分。
+- 全量运维口径：43 题 / 15 卷 / 10 完整 / 5 部分；不得作为学习分母。
+- 证据：江苏 152/152、浙江 139/139、全量 291/291。
+- 江苏 2025 四题 hash：`727c4ba9bf21`、`a2e6f2224cb9`、`cf982044bdcd`、`3d66ce574492`。
+- 未完成事项全部在 `docs/backlog.md`，不在本任务书内标记为已实现。
 
 ---
 

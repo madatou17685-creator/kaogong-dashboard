@@ -355,3 +355,99 @@ M29 在 M26/M27 的内容之上加一层「题目驱动的四段训练」，不�
 
 已知限制：只有 6 道江苏 A；参考提纲与开头/结尾骨架是人工提炼；不做语义判断；
 不跨设备同步；无模板版本历史。详细规则见 `docs/shenlun-essay-train.md`。
+
+## 16. M30–M32：江苏 / 浙江双省模块
+
+> 日期：2026-11-12 ｜ 状态：首期双省视图完成
+> 任务书：`docs/shenlun-zhejiang-plan.md`
+> 说明：第 1–15 节保留 M18–M29 的历史口径（2025 江苏单卷 + 江苏题库）；
+> 本节只描述 M30–M32 之后**实际存在**的双省行为，不改写历史教程。
+
+### 16.1 路由与功能
+
+| 路由 | 功能 | 省份来源 |
+|---|---|---|
+| `/shenlun` | 学习中心：当前省 KPI、题型卡、当前整卷、下一步、错题本、方法论、考情卡（浙江） | `?province=`，缺省江苏 |
+| `/shenlun/bank` | 当前省题型专项；type/year 筛选保留省份 | 同上 |
+| `/shenlun/papers` | 当前省整卷列表；完整卷可开整卷会话 | 同上 |
+| `/shenlun/papers/[paperId]` | 卷概览、会话、目标卷、题目顺序 | 由 paper 的 province 决定 |
+| `/shenlun/q/[paperId]/[questionId]` | 单题作答、材料同屏、自评、批注 | 由 question 的 province 决定 |
+| `/shenlun/essay` | 当前省作文提纲训练 | `?province=` + drills |
+| `/shenlun/essay/train` | 当前省三步拆题 / 句库 / 填模板 / 上手写 | `?province=` + `?question=` |
+| `/shenlun/template` | 当前省模板工坊 | `?province=` + `?question=` |
+
+### 16.2 省份 URL 规则
+
+- 不带 `province` = 江苏（旧 URL、旧链接、旧文案、旧进度保持不变）。
+- 浙江显式 `?province=zhejiang-a`。
+- 非法值、重复参数、数组参数一律回退江苏。
+- 切省链接会裁剪目标省不存在的 `type` / `year`；例如江苏 `?year=2022` 切浙江时去掉 year。
+- 详情页不依赖 query：`paper.province` / `entry.province` 决定省份标签、统计和目标卷。
+
+### 16.3 统计与目标卷
+
+- 所有题库统计先 `sliceShenlunBankManifest(full, province)`，再 `buildShenlunBankStats`。
+- 学习分母：江苏 28、浙江 15；全量 43 只作运维口径，任何页面不得显示为学习分母。
+- 完整卷：江苏 5 套、浙江 5 套；`complete` 按省期望题号判定（江苏 q1–q4、浙江 q1–q3）。
+- 目标卷 key：
+  - 江苏：`kg:shenlun-hub:v1:target`（旧 key、旧 payload 兼容）；
+  - 浙江：`kg:shenlun-hub:v1:target:zhejiang-a`。
+- currentPaper 链：active → 最近 completed → target → 当前省默认卷；
+  四层都只接受当前省完整卷，跨省/部分卷/未知 id 跳过。
+
+### 16.4 作文专项
+
+- 江苏 6 道 Q4（`jiangsu-a-2021..2026/q4`），参考来源仍为「袁东版范文」。
+- 浙江 5 道 Q3（`zhejiang-a-2021/2023/2024/2025/2026/q3`），参考来源统一「粉笔参考答案」。
+- 江苏保留 3 道跨省例题；浙江不渲染跨省例题，也不把两省合成 11 道。
+- `?question=` 必须属于当前省且有 drill；跨省/非法 question 回退当前省最新默认题
+  （江苏 `jiangsu-a-2026/q4`、浙江 `zhejiang-a-2026/q3`）。
+- 训练/模板/正式作答互链保留 `province` 与合法 `question`。
+- 已知限制：训练/模板页切换题目只改客户端状态，不同步 URL；刷新回当前 URL 的题或
+  当前省最新默认题，训练记录按 questionKey 恢复。
+
+### 16.5 方法论与带做
+
+- 方法论 17 节两省共用，不复制第二套教程，不新增第二套阅读进度。
+- 阅读 / 自测 / 带做沿用原存储；浙江视图明确标注「真题带做示例为江苏卷」。
+- 浙江独立方法论/带做仍属后续，不在首期实现。
+
+### 16.6 浙江考情卡
+
+- 只在浙江 Hub 渲染；江苏 Hub 不显示。
+- 事实：5 卷 / 15 题 / 每卷 3 题 / 总分 100 / 分值 20-30-50 /
+  年份 2021、2023–2026 / 2022 缺卷 / 题型 1/1/8/5 / Q3 50 分 1000–1200 字。
+- 材料份数随卷变化（当前 7–10 份），不写死。
+- 「短评/微评论 4 题」按标题逐题统计，样本 n=15，不是官方题型分类。
+- 复习顺序标为「建议（非官方备考要求）」。
+- 数字由 `shenlun-province-guide.test.ts` 对照 manifest，不在卡片另维护一套。
+
+### 16.7 错题本与 4 周计划
+
+- 错题本按 paperId 隔离：江苏只读 `jiangsu-a-2025`，浙江只读 `zhejiang-a-2026`。
+- 江苏 2025 可录入（slm-16 仍绑定江苏 2025 A–H）。
+- 浙江当前只读，不提供会写错卷的录入入口；空态/页脚明确「浙江卷错因录入待补」。
+- 江苏 4 周计划保持原样；浙江不渲染江苏计划，显示「浙江 4 周计划待补」。
+
+### 16.8 本机存储隔离
+
+| key | 隔离依据 | 说明 |
+|---|---|---|
+| `kg:shenlun:v1` | `questionKey` | 作答草稿 / attempt / 自评；两省不混算 |
+| `kg:shenlun-paper:v1` | `paperId` | 整卷会话；浙江会话不进入江苏统计 |
+| `kg:shenlun-hub:v1:errors` | `paperId/questionId/errorCode` | 错题；Hub 按 paperId 过滤后展示 |
+| `kg:shenlun-annotation:v1` | `questionKey` | 材料批注；仅本题可见 |
+| `kg:shenlun-essay-outline:v1` | `questionKey` | 作文提纲；浙江 Q3 与江苏 Q4 独立 |
+| `kg:shenlun-essay-train:v1` | `questionKey` | 三步训练；江苏 6 / 浙江 5 分母 |
+| `kg:shenlun-template:v1` | `templateId + questionKey` | 模板草稿 / 我的模板 |
+| `kg:shenlun-hub:v1:target` | 江苏 | 旧 key 兼容 |
+| `kg:shenlun-hub:v1:target:zhejiang-a` | 浙江 | 独立 key |
+| `kg:shenlun-hub:v1:plan` | 江苏 4 周计划 | 浙江暂不使用 |
+
+### 16.9 首期已知限制
+
+- 浙江错题录入入口、浙江 4 周计划、独立浙江方法论/带做未实现。
+- `demonstrate` / `zstz` 未上屏。
+- 2022 浙江卷不补造。
+- 浙江 2025 作文训练只取四维范文前三维，第四维供成文替换。
+- 全量 43 题只允许运维口径；页面不出现 43 分母。

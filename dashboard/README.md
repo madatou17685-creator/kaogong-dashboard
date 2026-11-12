@@ -246,16 +246,53 @@ lsof -nP -iTCP:3108 -sTCP:LISTEN                                                
 | 迁移 checksum 冲突 | 已应用的迁移被改过 | 不要改历史迁移；新增 `000N_*.sql`。本地可重建库后重灌 |
 | `npm run verify` 的 RPT 组失败 | 网络 / cookie | 先 `curl /api/health` 与 `npm run sync -- --status`，再按报错重跑 |
 
+## 8.5 申论双省题库（M30–M32）
+
+- 一个题库 + `province` 维度：`jiangsu-a` / `zhejiang-a`；江苏默认，浙江显式 `?province=zhejiang-a`。
+- 学习分母只取当前省切片：江苏 28 题 / 10 卷 / 5 完整；浙江 15 题 / 5 卷 / 5 完整；
+  全量 43 题仅运维口径，页面不显示 43 分母。
+- 构建/导入：
+
+```bash
+npm run shenlun:bank:build -- --dry-run
+npm run shenlun:bank:build
+node --experimental-strip-types scripts/import-zhejiang-bank.ts \
+  --source-dir "/Users/faust/Downloads/考公资料/浙江省考申论A类_近五年"   # 默认 dry-run
+```
+
+- 关键存储：江苏目标卷 `kg:shenlun-hub:v1:target`；浙江
+  `kg:shenlun-hub:v1:target:zhejiang-a`；作答/整卷/错题/批注/提纲/训练/模板均按
+  `paperId` / `questionKey` 隔离，不迁移旧数据。
+- 大作文：江苏 6 道 Q4（袁东版范文），浙江 5 道 Q3（粉笔参考答案）；
+  浙江考情卡只在浙江 Hub 渲染。
+- 验证：
+
+```bash
+npm run verify -- --only=SBL   # 11/11
+npm run verify -- --only=SLX   # 11/11
+npm run verify -- --only=SLE   # 7/7
+npm run verify -- --only=SET   # 9/9
+npm run verify -- --only=SLT   # 6/6
+npm run e2e:shenlun-bank
+npm run e2e:shenlun-experience
+npm run e2e:shenlun-essay-train
+npm run e2e:shenlun-annotation
+npm run e2e:shenlun-zhejiang
+```
+
+- 文档：[题库契约](../docs/shenlun-bank.md) · [模块说明](../docs/shenlun-module.md) ·
+  [多省 ADR](../docs/adr/0005-shenlun-multi-province.md) · [浙江任务书](../docs/shenlun-zhejiang-plan.md)。
+
 ## 9. 验收
 
 ```bash
-npm test          # 纯函数单测：580/580
-npm run verify    # 数据基线：310/324（14 条既有 HIS/M2/M4 数据漂移；RPT 组需要网络 + 有效 cookie）
+npm test          # 纯函数单测：685/685
+npm run verify    # 数据基线：311/355（44 条既有 RPT/HIS/SES/ANS/M2/M4 数据漂移；RPT 组需要网络 + 有效 cookie）
 npm run typecheck
 npm run build
 ```
 
-分组：`RPT 9 / HIS 8 / SES 11 / ANS 12 / SNP 9 / ERR 4 / INV 5 / RTY 5 / M2 38 / M4 11 / M5 4 / WEB 7 / TUT 17 / YAN 17 / XSL 20 / LUN 19 / TX 22 / SL 22 / SLM 24 / SLN 18 / SLH 5 / SBL 8 / SLX 10 / M15 5 / SS 14 = 324`。
+分组：`RPT 9 / HIS 8 / SES 11 / ANS 12 / SNP 9 / ERR 4 / INV 5 / RTY 5 / M2 38 / M4 11 / M5 4 / WEB 7 / TUT 17 / YAN 17 / XSL 20 / LUN 19 / TX 22 / SL 22 / SLM 25 / SLN 18 / SLH 5 / SBL 11 / SLX 11 / SLE 7 / SET 9 / SLT 6 / SLA 4 / M15 5 / SS 14 = 355`。
 
 教程单独验收：
 
@@ -288,7 +325,7 @@ npm run suansuan:build -- --source "/Users/faust/Downloads/考公资料/速算�
 
 # 断言与 E2E（3108 已启动时）
 npm run verify -- --only=SS      # 14/14
-npm run verify                   # 310/324（14 条既有漂移）
+npm run verify                   # 311/355（44 条既有 RPT/HIS/SES/ANS/M2/M4 漂移）
 npm run e2e:suansuan -- --base=http://127.0.0.1:3108 --out=docs/evidence/m20/e2e.json
 
 # 答题区「草稿」：题干卡片上直接手写演算（触控笔/鼠标/手指）；换题清空，只在本组内存（M20.6）
@@ -308,7 +345,9 @@ apps/web         Next.js 仪表盘（只读）
 deploy/launchd   launchd plist 模板
 deploy/install.sh / uninstall.sh
 scripts/verify.ts 数据基线校验
+scripts/import-zhejiang-bank.ts 浙江题库 raw 导入器（默认 dry-run）
 scripts/e2e-suansuan.ts 速算练习 CDP E2E
+scripts/e2e-shenlun-zhejiang.ts 申论双省 CDP E2E
 content/         教程内容（资料分析 / 言语 / 形式逻辑 / 论证逻辑 / 图形推理 / 数量关系）；速算题库生成物（均 gitignore）
 data/fenbi.db    SQLite（gitignore）
 backups/         备份（gitignore）
