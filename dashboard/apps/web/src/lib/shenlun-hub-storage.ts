@@ -72,6 +72,23 @@ export function shenlunHubPlanKey(week: number, itemId: string): string {
   return `w${week}/${itemId}`;
 }
 
+/**
+ * 按卷过滤错因记录（M31）。
+ *
+ * key 为 `${paperId}/${questionId}/${errorCode}`；只保留精确 paperId，
+ * 防止浙江视图读到江苏记录，反之亦然。返回新对象，不改原 store。
+ */
+export function filterShenlunHubErrorsByPaper(
+  errors: ShenlunHubErrorsV1,
+  paperId: string,
+): ShenlunHubErrorsV1 {
+  const prefix = `${paperId}/`;
+  const entries = Object.fromEntries(
+    Object.entries(errors.entries).filter(([key]) => key.startsWith(prefix)),
+  );
+  return { schemaVersion: errors.schemaVersion, entries };
+}
+
 function isRecord(value: unknown): value is Record<string, unknown> {
   return typeof value === "object" && value !== null && !Array.isArray(value);
 }

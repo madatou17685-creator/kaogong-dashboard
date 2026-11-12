@@ -6,6 +6,7 @@ import { ArrowRight, ClipboardList } from "lucide-react";
 import type {
   ShenlunBankManifest,
   ShenlunBankManifestQuestion,
+  ShenlunBankProvince,
 } from "@kg/tutorial";
 import { Panel } from "@/components/panel";
 import { EmptyState } from "@/components/states";
@@ -16,6 +17,7 @@ import { HubMethodGrid } from "@/components/shenlun-hub/hub-method-grid";
 import { HubPlanSummary } from "@/components/shenlun-hub/hub-plan-summary";
 import { HubStorageError } from "@/components/shenlun-hub/storage-controls";
 import { useShenlunHubErrors } from "@/components/shenlun-hub/use-shenlun-hub-storage";
+import { ShenlunProvinceSwitch } from "@/components/shenlun/province-switch";
 import { useShenlunBankProgress } from "@/components/shenlun/use-shenlun-bank-progress";
 import { useShenlunPaperSessions } from "@/components/shenlun/use-shenlun-paper-session";
 import { useShenlunTargetPaper } from "@/components/shenlun/use-shenlun-target-paper";
@@ -30,9 +32,16 @@ import {
 import {
   getShenlunPaperSessionCoverage,
 } from "@/lib/shenlun-paper-session";
+import {
+  buildProvinceHref,
+  shenlunProvinceDefaultPaperId,
+  shenlunProvinceLabel,
+  type ShenlunProvinceSwitchOption,
+} from "@/lib/shenlun-province";
 import { selectShenlunCurrentPaperId } from "@/lib/shenlun-target-paper";
 import { buildShenlunMethodProgress } from "@/lib/shenlun-method-progress";
 import { buildHubMethodSummary } from "@/lib/shenlun-hub-view";
+import { filterShenlunHubErrorsByPaper } from "@/lib/shenlun-hub-storage";
 import { SHENLUN_BANK_BUILD_COMMAND } from "@/lib/shenlun-bank-command";
 import { SHENLUN_ERROR_PAPER_ID } from "@kg/tutorial/shenlun-fangfa/checklists";
 import { SHENLUN_GUIDES } from "@kg/tutorial/shenlun-fangfa/guided-practice";
@@ -95,15 +104,29 @@ function dotClass(stage: ShenlunTrainingStage | undefined): string {
 export function ShenlunHubPage({
   manifest,
   error,
+  province,
+  provinceOptions,
   methodCatalog,
 }: {
   manifest: ShenlunBankManifest | null;
   error: string | null;
+  province: ShenlunBankProvince;
+  provinceOptions: readonly ShenlunProvinceSwitchOption[];
   methodCatalog: TutorialLearningCatalog | null;
 }) {
   const { ready, progress } = useShenlunBankProgress();
   const { ready: sessionReady, sessions } = useShenlunPaperSessions();
-  const { ready: targetReady, targetPaperId } = useShenlunTargetPaper();
+  const completePaperIds = useMemo(
+    () =>
+      manifest?.papers
+        .filter((paper) => paper.complete)
+        .map((paper) => paper.paperId) ?? [],
+    [manifest],
+  );
+  const { ready: targetReady, targetPaperId } = useShenlunTargetPaper({
+    province,
+    completePaperIds,
+  });
   const stats = useMemo(
     () =>
       manifest
@@ -249,6 +272,7 @@ export function ShenlunHubPage({
           activePaperId: activePaperSession?.paperId ?? null,
           completedPaperId: completedPaperSession?.paperId ?? null,
           targetPaperId,
+          context: { province, completePaperIds },
         })
       : null;
   const currentPaper =
@@ -300,13 +324,23 @@ export function ShenlunHubPage({
   const methodDone =
     !method.available || method.readPages >= method.totalPages;
 
-  const errors = useShenlunHubErrors(SHENLUN_ERROR_PAPER_ID);
+  const errorPaperId =
+    province === "jiangsu-a"
+      ? SHENLUN_ERROR_PAPER_ID
+      : shenlunProvinceDefaultPaperId(province);
+  const errorPaper =
+    manifest?.papers.find((paper) => paper.paperId === errorPaperId) ?? null;
+  const errors = useShenlunHubErrors(errorPaperId);
+  const provinceErrors = useMemo(
+    () => filterShenlunHubErrorsByPaper(errors.value, errorPaperId),
+    [errorPaperId, errors.value],
+  );
   const errorQuestions = useMemo(
     () =>
       manifest?.questions
-        .filter((question) => question.paperId === SHENLUN_ERROR_PAPER_ID)
+        .filter((question) => question.paperId === errorPaperId)
         .map(questionMeta) ?? [],
-    [manifest],
+    [errorPaperId, manifest],
   );
 
   const next =
@@ -360,12 +394,12 @@ export function ShenlunHubPage({
     <PageHeader
       eyebrow="学习 / 申论"
       title="申论"
-      description="江苏 A 类真题题库 + 方法论 · 一站式作答（材料同屏、自动保存、逐点自评）。"
+      description={`${shenlunProvinceLabel(province)} 类真题题库 + 方法论 · 一站式作答（材料同屏、自动保存、逐点自评）。`}
       meta={
         manifest ? (
           <>
             <Link
-              href="/shenlun/bank"
+              href={buildProvinceHref("/shenlun/bank", province)}
               prefetch={false}
               className="text-muted transition-colors hover:text-ink"
             >
@@ -379,7 +413,7 @@ export function ShenlunHubPage({
               方法 {methodTutorial?.totalPages ?? 17} 节
             </Link>
             <Link
-              href="/shenlun/papers"
+              href={buildProvinceHref("/shenlun/papers", province)}
               prefetch={false}
               className="text-muted transition-colors hover:text-ink"
             >
@@ -396,6 +430,7 @@ export function ShenlunHubPage({
     return (
       <div className="space-y-6">
         {header}
+        <ShenlunProvinceSwitch province={province} options={provinceOptions} />
         <Panel title="题库未就绪">
           <EmptyState
             title="还没有可练习的申论题"
@@ -416,9 +451,14 @@ export function ShenlunHubPage({
     );
   }
 
+  const defaultPaperId = shenlunProvinceDefaultPaperId(province);
+  const defaultPaper =
+    manifest.papers.find((paper) => paper.paperId === defaultPaperId) ?? null;
+
   return (
     <div className="space-y-6">
       {header}
+      <ShenlunProvinceSwitch province={province} options={provinceOptions} />
 
       {!(sessionReady && targetReady) ? (
         <section
@@ -460,15 +500,16 @@ export function ShenlunHubPage({
           {isZero ? (
             <div className="mt-5 flex flex-wrap gap-2 border-t border-accent/20 pt-4">
               <ButtonLink
-                href="/shenlun/q/jiangsu-a-2026/q1"
+                href={`/shenlun/q/${defaultPaperId}/q1`}
                 prefetch={false}
                 variant="secondary"
                 size="sm"
               >
-                想直接练：2026 江苏 A 第一题
+                想直接练：{defaultPaper?.year ?? ""}{" "}
+                {shenlunProvinceLabel(province)} 第一题
               </ButtonLink>
               <ButtonLink
-                href="/shenlun/papers/jiangsu-a-2026"
+                href={`/shenlun/papers/${defaultPaperId}`}
                 prefetch={false}
                 variant="secondary"
                 size="sm"
@@ -503,7 +544,7 @@ export function ShenlunHubPage({
             <p
               data-shenlun-kpi="papers"
               className="mt-1 text-lg font-semibold num text-ink"
-              title="整卷会话完成（5 套完整卷）"
+              title={`整卷会话完成（${completePapers.length} 套完整卷）`}
             >
               {stats.paperSessions.completedCount} / {completePapers.length} 套
             </p>
@@ -561,7 +602,7 @@ export function ShenlunHubPage({
           return (
             <Link
               key={type}
-              href={`/shenlun/bank?type=${encodeURIComponent(type)}`}
+              href={buildProvinceHref("/shenlun/bank", province, { type })}
               prefetch={false}
               data-shenlun-type={type}
               className="group rounded-card border border-line bg-surface p-4 transition-colors hover:border-accent/40"
@@ -600,7 +641,9 @@ export function ShenlunHubPage({
         <div className="min-w-0">
           <p className="eyebrow text-accent">大作文专项</p>
           <p className="mt-1 text-xs leading-5 text-muted">
-            6 道江苏 A 真题 · 先拆题、填模板，再上手写；另附可搜索句库。
+            {province === "jiangsu-a"
+              ? "6 道江苏 A 真题 · 先拆题、填模板，再上手写；另附可搜索句库。"
+              : "江苏 A 6 道真题 · 浙江大作文专项待补（当前入口仍为江苏内容）。"}
           </p>
         </div>
         <div className="flex flex-wrap gap-2">
@@ -699,7 +742,7 @@ export function ShenlunHubPage({
                 </Link>
               )}
               <Link
-                href="/shenlun/papers"
+                href={buildProvinceHref("/shenlun/papers", province)}
                 prefetch={false}
                 className="text-2xs text-muted underline decoration-line underline-offset-4 hover:text-ink"
               >
@@ -743,6 +786,15 @@ export function ShenlunHubPage({
         >
           正在读取当前整卷…
         </section>
+      ) : null}
+
+      {province !== "jiangsu-a" ? (
+        <p
+          data-shenlun-method-shared
+          className="rounded-lg border border-line bg-surface px-4 py-3 text-2xs leading-5 text-muted"
+        >
+          方法论两省共用，真题带做示例为江苏卷；阅读、自测、带做继续使用原有存储，不复制第二套教程。
+        </p>
       ) : null}
 
       <HubMethodGrid
@@ -794,7 +846,7 @@ export function ShenlunHubPage({
             </p>
           )}
           <Link
-            href="/shenlun/bank"
+            href={buildProvinceHref("/shenlun/bank", province)}
             prefetch={false}
             className="mt-2 inline-flex text-2xs text-accent underline decoration-line underline-offset-4 hover:text-ink"
           >
@@ -802,7 +854,21 @@ export function ShenlunHubPage({
           </Link>
         </section>
 
-        <HubPlanSummary basePath={method.basePath} />
+        {province === "jiangsu-a" ? (
+          <HubPlanSummary basePath={method.basePath} />
+        ) : (
+          <section
+            data-hub-plan-pending
+            className="rounded-card border border-line bg-surface p-4"
+          >
+            <h2 className="text-sm font-semibold text-ink">4 周计划</h2>
+            <p className="mt-2 text-xs text-muted">浙江 4 周计划待补。</p>
+            <p className="mt-1 text-2xs leading-5 text-subtle">
+              当前不渲染江苏计划，也不会把江苏第 4 周链接映射到浙江卷；
+              方法论阅读与带做进度仍与江苏共用。
+            </p>
+          </section>
+        )}
 
         <div className="space-y-4">
           {errors.storageError ? (
@@ -813,21 +879,34 @@ export function ShenlunHubPage({
             />
           ) : null}
           <HubErrorBook
-            errors={errors.value}
+            errors={provinceErrors}
             questions={errorQuestions}
             methodAvailable={methodTutorial?.available === true}
             limit={3}
             compact
+            paperYear={errorPaper?.year ?? 2025}
+            paperLabel={shenlunProvinceLabel(province)}
+            totalQuestions={manifest.counts.questions}
+            errorCodeRange={province === "jiangsu-a" ? "A–H" : null}
+            entryAvailable={province === "jiangsu-a"}
           />
         </div>
       </div>
 
       <footer className="flex flex-wrap items-center gap-x-4 gap-y-2 border-t border-line pt-4 text-2xs text-subtle">
         <ClipboardList className="size-3.5" aria-hidden />
-        <Link href="/shenlun/bank" prefetch={false} className="hover:text-ink">
-          题型题库 28 题
+        <Link
+          href={buildProvinceHref("/shenlun/bank", province)}
+          prefetch={false}
+          className="hover:text-ink"
+        >
+          题型题库 {manifest.counts.questions} 题
         </Link>
-        <Link href="/shenlun/papers" prefetch={false} className="hover:text-ink">
+        <Link
+          href={buildProvinceHref("/shenlun/papers", province)}
+          prefetch={false}
+          className="hover:text-ink"
+        >
           整卷 {manifest.papers.length} 个年份 · {manifest.counts.completePapers} 套完整 +{" "}
           {manifest.counts.partialPapers} 份部分卷
         </Link>
@@ -836,7 +915,7 @@ export function ShenlunHubPage({
           prefetch={false}
           className="hover:text-ink"
         >
-          方法论 17 节
+          方法论 {methodTutorial?.totalPages ?? 17} 节
         </Link>
         <span className="ml-auto">
           阅读只代表打开过，不包装成能力比例

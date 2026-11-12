@@ -1,7 +1,10 @@
 "use client";
 
 import Link from "next/link";
-import type { ShenlunBankManifestQuestion } from "@kg/tutorial";
+import {
+  SHENLUN_BANK_PROVINCE_META,
+  type ShenlunBankManifestQuestion,
+} from "@kg/tutorial/shenlun-bank";
 import type { ShenlunQuestionState } from "@/lib/shenlun-learning";
 import { cn } from "@/lib/cn";
 
@@ -71,7 +74,9 @@ export function ShenlunQuestionList({
             >
               <div className="min-w-0">
                 <p className="text-xs text-subtle">
-                  {question.year} 江苏 A · 第{ordinalLabel(question.ordinal)}题
+                  {question.year}{" "}
+                  {SHENLUN_BANK_PROVINCE_META[question.province].label} · 第
+                  {ordinalLabel(question.ordinal)}题
                   <span className="mx-1.5 text-subtle">/</span>
                   {question.questionType}
                   {question.answerOrigin === "public-analysis" ? (

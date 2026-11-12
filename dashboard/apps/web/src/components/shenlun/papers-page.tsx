@@ -1,22 +1,28 @@
 "use client";
 
 import { useMemo } from "react";
-import type { ShenlunBankManifest } from "@kg/tutorial";
+import type { ShenlunBankManifest, ShenlunBankProvince } from "@kg/tutorial";
 import { Panel } from "@/components/panel";
 import { EmptyState } from "@/components/states";
 import { PageHeader } from "@/components/ui/page-header";
 import { ShenlunPaperList } from "@/components/shenlun/hub-paper-list";
+import { ShenlunProvinceSwitch } from "@/components/shenlun/province-switch";
 import { useShenlunBankProgress } from "@/components/shenlun/use-shenlun-bank-progress";
 import { useShenlunPaperSessions } from "@/components/shenlun/use-shenlun-paper-session";
 import { buildShenlunBankStats } from "@/lib/shenlun-bank-stats";
 import { SHENLUN_BANK_BUILD_COMMAND } from "@/lib/shenlun-bank-command";
+import type { ShenlunProvinceSwitchOption } from "@/lib/shenlun-province";
 
 export function ShenlunPapersPage({
   manifest,
   error,
+  province,
+  provinceOptions,
 }: {
   manifest: ShenlunBankManifest | null;
   error: string | null;
+  province: ShenlunBankProvince;
+  provinceOptions: readonly ShenlunProvinceSwitchOption[];
 }) {
   const { progress } = useShenlunBankProgress();
   const { sessions } = useShenlunPaperSessions();
@@ -60,6 +66,7 @@ export function ShenlunPapersPage({
         title="整卷"
         description="从新到旧；完整卷可开始整卷会话，部分卷按题练习。不补造缺题。"
       />
+      <ShenlunProvinceSwitch province={province} options={provinceOptions} />
       <Panel
         title="年份"
         description={`${manifest.papers.length} 个年份 · 完整 ${manifest.counts.completePapers} 套 + 部分 ${manifest.counts.partialPapers} 份`}

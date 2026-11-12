@@ -20,7 +20,10 @@ import {
   resolveShenlunEvidenceVisibility,
 } from "../../apps/web/src/lib/shenlun-review-layout.ts";
 import { buildShenlunMethodProgress } from "../../apps/web/src/lib/shenlun-method-progress.ts";
-import { buildHubMethodSummary } from "../../apps/web/src/lib/shenlun-hub-view.ts";
+import {
+  buildHubErrorBookCopy,
+  buildHubMethodSummary,
+} from "../../apps/web/src/lib/shenlun-hub-view.ts";
 import { buildShenlunBankStats } from "../../apps/web/src/lib/shenlun-bank-stats.ts";
 import {
   buildShenlunBankNextAction,
@@ -41,9 +44,23 @@ import { SHENLUN_GUIDES } from "@kg/tutorial/shenlun-fangfa/guided-practice";
 import {
   selectShenlunCurrentPaperId,
   SHENLUN_COMPLETE_PAPER_IDS,
+  buildShenlunTargetPaperContext,
   parseShenlunTargetPaper,
   resolveShenlunPlanHref,
+  resolveShenlunTargetPaperWrite,
+  serializeShenlunTargetPaper,
+  shenlunTargetPaperKey,
 } from "../../apps/web/src/lib/shenlun-target-paper.ts";
+import {
+  buildProvinceHref,
+  buildProvinceSwitchHref,
+  buildShenlunProvinceOptions,
+  buildShenlunProvinceSwitchOptions,
+  completePaperIdsOf,
+  readShenlunProvince,
+  sliceManifestForProvince,
+} from "../../apps/web/src/lib/shenlun-province.ts";
+import { filterShenlunHubErrorsByPaper } from "../../apps/web/src/lib/shenlun-hub-storage.ts";
 import {
   resolveShenlunReferenceLabel,
   resolveShenlunReferenceSourceLabel,
@@ -639,6 +656,11 @@ export const shenlunExperienceGroup: CheckGroup = {
       name: "2026 标签、目标卷与文案契约",
       run: async () => slx10(),
     },
+    {
+      id: "SLX-11",
+      name: "省份切换、切片统计与进度隔离",
+      run: async () => slx11(),
+    },
   ],
 };
 
@@ -1164,23 +1186,58 @@ const slx10 = (): CheckResult => {
     return result(["题库 manifest 不可读"], "", "npm run shenlun:bank:build");
   }
   const manifest = JSON.parse(manifestText) as {
-    papers: Array<{ paperId: string; complete: boolean }>;
+    papers: Array<{ paperId: string; complete: boolean; province: string }>;
     questions: Array<{
       questionKey: string;
       year: number;
       answerOrigin?: string;
     }>;
   };
-  const completeIds = manifest.papers
-    .filter((paper) => paper.complete)
-    .map((paper) => paper.paperId)
-    .sort();
+  const sorted = (ids: string[]): string[] => [...ids].sort();
+  const completePapers = manifest.papers.filter((paper) => paper.complete);
+  const completeIds = sorted(completePapers.map((paper) => paper.paperId));
+  const jiangsuComplete = sorted(
+    completePapers
+      .filter((paper) => paper.province === "jiangsu-a")
+      .map((paper) => paper.paperId),
+  );
+  const zhejiangComplete = sorted(
+    completePapers
+      .filter((paper) => paper.province === "zhejiang-a")
+      .map((paper) => paper.paperId),
+  );
   if (
-    JSON.stringify(completeIds) !==
-    JSON.stringify([...SHENLUN_COMPLETE_PAPER_IDS].sort())
+    JSON.stringify(jiangsuComplete) !==
+    JSON.stringify(sorted([...SHENLUN_COMPLETE_PAPER_IDS]))
   ) {
     problems.push(
-      `完整卷常量与 manifest 不一致：${completeIds.join(",")}`,
+      `江苏完整卷与既有 5 套不一致：${jiangsuComplete.join(",")}`,
+    );
+  }
+  const expectedZhejiang = sorted([
+    "zhejiang-a-2026",
+    "zhejiang-a-2025",
+    "zhejiang-a-2024",
+    "zhejiang-a-2023",
+    "zhejiang-a-2021",
+  ]);
+  if (JSON.stringify(zhejiangComplete) !== JSON.stringify(expectedZhejiang)) {
+    problems.push(
+      `浙江完整卷与预期 5 套不一致：${zhejiangComplete.join(",")}`,
+    );
+  }
+  if (jiangsuComplete.length !== 5 || zhejiangComplete.length !== 5) {
+    problems.push(
+      `完整卷数量应为 5+5，实际 ${jiangsuComplete.length}+${zhejiangComplete.length}`,
+    );
+  }
+  if (new Set(completeIds).size !== completeIds.length) {
+    problems.push(`完整卷 paperId 有重复：${completeIds.join(",")}`);
+  }
+  const union = sorted([...jiangsuComplete, ...zhejiangComplete]);
+  if (JSON.stringify(union) !== JSON.stringify(completeIds)) {
+    problems.push(
+      `两省完整卷并集 != manifest 全部完整卷：${union.join(",")} vs ${completeIds.join(",")}`,
     );
   }
   const public2026 = manifest.questions.filter(
@@ -1335,8 +1392,52 @@ const slx10 = (): CheckResult => {
   if (hub !== null && hub.includes("整卷 10 套")) {
     problems.push("Hub footer 仍写「整卷 10 套」");
   }
-  if (errorBook === null || !errorBook.includes("2025 卷 A–H") || !errorBook.includes("非跨卷")) {
-    problems.push("错题本未标注 2025 Only / 非跨卷");
+  const jiangsuErrorCopy = buildHubErrorBookCopy({
+    paperYear: 2025,
+    paperLabel: "江苏 A",
+    totalQuestions: 28,
+    errorCodeRange: "A–H",
+    entryAvailable: true,
+    methodAvailable: true,
+  });
+  if (
+    jiangsuErrorCopy.title !== "2025 卷 A–H 错因记录" ||
+    jiangsuErrorCopy.subtitle !==
+      "非跨卷 · 只覆盖 2025 江苏 A，不冒充 28 题全量" ||
+    jiangsuErrorCopy.footer !==
+      "错题只作本机人工训练记录，只覆盖 2025 卷 A–H；不进入行测错题本，不计算正确率或预测分。"
+  ) {
+    problems.push("江苏错题本默认文案被改动");
+  }
+  const zhejiangErrorCopy = buildHubErrorBookCopy({
+    paperYear: 2026,
+    paperLabel: "浙江 A",
+    totalQuestions: 15,
+    errorCodeRange: null,
+    entryAvailable: false,
+    methodAvailable: true,
+  });
+  if (
+    zhejiangErrorCopy.title.includes("A–H") ||
+    !zhejiangErrorCopy.subtitle.includes("2026 浙江 A")
+  ) {
+    problems.push("浙江错题本文案伪造 A–H 或省份");
+  }
+  if (
+    errorBook === null ||
+    !errorBook.includes("buildHubErrorBookCopy") ||
+    !errorBook.includes("paperYear") ||
+    !errorBook.includes("entryAvailable")
+  ) {
+    problems.push("错题本未按当前卷/省份参数化");
+  }
+  if (
+    hub === null ||
+    !hub.includes("filterShenlunHubErrorsByPaper") ||
+    !hub.includes("errorCodeRange") ||
+    !hub.includes("entryAvailable")
+  ) {
+    problems.push("Hub 错题本未按 paperId 隔离或未传省份参数");
   }
   if (bank === null || !bank.includes("aria-current")) {
     problems.push("bank 筛选 chip 缺少 aria-current");
@@ -1372,3 +1473,390 @@ const slx10 = (): CheckResult => {
   );
 };
 
+
+// ---------------------------------------------------------------------------
+// SLX-11：省份切换、切片统计与进度隔离（M31）
+// ---------------------------------------------------------------------------
+
+const slx11 = (): CheckResult => {
+  const problems: string[] = [];
+  const manifestText = readText("content/shenlun/bank/manifest.json");
+  if (manifestText === null) {
+    return result(["题库 manifest 不可读"], "", "npm run shenlun:bank:build");
+  }
+  const full = JSON.parse(manifestText) as ShenlunBankManifest;
+  const jiangsu = sliceManifestForProvince(full, "jiangsu-a");
+  const zhejiang = sliceManifestForProvince(full, "zhejiang-a");
+
+  // 1. URL 解析与旧链接
+  if (
+    readShenlunProvince(undefined) !== "jiangsu-a" ||
+    readShenlunProvince(null) !== "jiangsu-a" ||
+    readShenlunProvince("") !== "jiangsu-a" ||
+    readShenlunProvince("beijing-a") !== "jiangsu-a" ||
+    readShenlunProvince(["zhejiang-a"]) !== "jiangsu-a" ||
+    readShenlunProvince(["zhejiang-a", "jiangsu-a"]) !== "jiangsu-a" ||
+    readShenlunProvince("zhejiang-a") !== "zhejiang-a"
+  ) {
+    problems.push("province 解析未按默认/非法/数组回退江苏");
+  }
+  if (buildProvinceHref("/shenlun/bank", "jiangsu-a") !== "/shenlun/bank") {
+    problems.push("江苏无参链接被改动");
+  }
+
+  // 2. 切省链接：目标省不存在的 year / type 必须丢弃
+  const switchHref = buildProvinceSwitchHref(
+    full,
+    "/shenlun/bank",
+    "zhejiang-a",
+    { type: "提出对策", year: 2022 },
+  );
+  if (switchHref !== "/shenlun/bank?province=zhejiang-a") {
+    problems.push(`江苏 2022/提出对策 切浙江得到 ${switchHref}`);
+  }
+  const keepHref = buildProvinceSwitchHref(
+    full,
+    "/shenlun/bank",
+    "zhejiang-a",
+    { type: "公文写作", year: 2026 },
+  );
+  if (
+    keepHref !==
+    "/shenlun/bank?province=zhejiang-a&type=%E5%85%AC%E6%96%87%E5%86%99%E4%BD%9C&year=2026"
+  ) {
+    problems.push(`浙江保留合法 type/year 失败：${keepHref}`);
+  }
+  const options = buildShenlunProvinceSwitchOptions(
+    full,
+    "jiangsu-a",
+    "/shenlun/bank",
+    { year: 2022 },
+  );
+  if (
+    options.find((option) => option.province === "zhejiang-a")?.href !==
+    "/shenlun/bank?province=zhejiang-a"
+  ) {
+    problems.push("切省选项未裁剪目标省 year");
+  }
+
+  // 3. 两省切片计数 / 年份 / 题型 / 完整卷
+  if (
+    jiangsu.counts.questions !== 28 ||
+    jiangsu.counts.papers !== 10 ||
+    jiangsu.counts.completePapers !== 5
+  ) {
+    problems.push(
+      `江苏切片=${jiangsu.counts.questions}/${jiangsu.counts.papers}/${jiangsu.counts.completePapers}`,
+    );
+  }
+  if (
+    zhejiang.counts.questions !== 15 ||
+    zhejiang.counts.papers !== 5 ||
+    zhejiang.counts.completePapers !== 5
+  ) {
+    problems.push(
+      `浙江切片=${zhejiang.counts.questions}/${zhejiang.counts.papers}/${zhejiang.counts.completePapers}`,
+    );
+  }
+  const zhejiangYears = [...new Set(zhejiang.papers.map((paper) => paper.year))].sort(
+    (a, b) => b - a,
+  );
+  if (JSON.stringify(zhejiangYears) !== JSON.stringify([2026, 2025, 2024, 2023, 2021])) {
+    problems.push(`浙江年份=${zhejiangYears.join(",")}`);
+  }
+  const zhejiangTypes = zhejiang.counts.byQuestionType;
+  for (const [type, expected] of [
+    ["归纳概括", 1],
+    ["综合分析", 1],
+    ["提出对策", 0],
+    ["公文写作", 8],
+    ["综合写作", 5],
+  ] as const) {
+    if (zhejiangTypes[type] !== expected) {
+      problems.push(`浙江 ${type}=${zhejiangTypes[type]}，期望 ${expected}`);
+    }
+  }
+  if (zhejiang.papers.some((paper) => paper.questionKeys.length !== 3)) {
+    problems.push("浙江存在非 3 题卷");
+  }
+  if (jiangsu.questions.some((q) => q.province !== "jiangsu-a")) {
+    problems.push("江苏切片混入他省题");
+  }
+  if (zhejiang.questions.some((q) => q.province !== "zhejiang-a")) {
+    problems.push("浙江切片混入他省题");
+  }
+  const provinceOptions = buildShenlunProvinceOptions(full);
+  if (
+    provinceOptions[0]?.questions !== 28 ||
+    provinceOptions[0]?.completePapers !== 5 ||
+    provinceOptions[1]?.questions !== 15 ||
+    provinceOptions[1]?.completePapers !== 5
+  ) {
+    problems.push("切省选项未显示两省真实题量");
+  }
+
+  // 4. 统计隔离：浙江作答 / 会话不改变江苏
+  const zhejiangQ1 = zhejiang.questions.find(
+    (q) => q.questionKey === "zhejiang-a-2026/q1",
+  );
+  if (!zhejiangQ1) {
+    problems.push("缺少 zhejiang-a-2026/q1");
+  } else {
+    const progress = emptyShenlunProgress();
+    progress.attempts["zhejiang-a-2026/q1"] = [
+      {
+        ...attempt,
+        attemptId: "zj-a1",
+        questionKey: "zhejiang-a-2026/q1",
+        questionHash: zhejiangQ1.questionHash,
+        rubricVersion: zhejiangQ1.rubricVersion,
+        submittedAt: 900,
+      },
+    ];
+    const sessions = completePaperSession(
+      startPaperSession(emptyShenlunPaperSessions(), "zhejiang-a-2026", 100),
+      "zhejiang-a-2026",
+      200,
+    );
+    const zjStats = buildShenlunBankStats(zhejiang, progress, sessions);
+    const jsStats = buildShenlunBankStats(jiangsu, progress, sessions);
+    if (zjStats.total !== 15 || zjStats.answered !== 1) {
+      problems.push(`浙江 stats total/answered=${zjStats.total}/${zjStats.answered}`);
+    }
+    if (jsStats.total !== 28 || jsStats.answered !== 0) {
+      problems.push(`江苏 stats total/answered=${jsStats.total}/${jsStats.answered}`);
+    }
+    if (zjStats.paperSessions.completedCount !== 1) {
+      problems.push("浙江整卷会话未计入浙江 stats");
+    }
+    if (jsStats.paperSessions.completedCount !== 0) {
+      problems.push("浙江整卷会话串入江苏 stats");
+    }
+    const next = buildShenlunBankNextAction({
+      manifest: zhejiang,
+      stats: zjStats,
+      method: paperMethod,
+    });
+    if (next.href?.includes("jiangsu-a")) {
+      problems.push(`浙江下一步指向江苏：${next.href}`);
+    }
+    if (next.detail.includes("江苏")) {
+      problems.push(`浙江下一步文案含江苏：${next.detail}`);
+    }
+  }
+
+  // 5. 目标卷按省 key / 上下文 / 坏数据
+  const jsContext = buildShenlunTargetPaperContext(full, "jiangsu-a");
+  const zjContext = buildShenlunTargetPaperContext(full, "zhejiang-a");
+  if (
+    JSON.stringify(completePaperIdsOf(full, "jiangsu-a").sort()) !==
+    JSON.stringify([...SHENLUN_COMPLETE_PAPER_IDS].sort())
+  ) {
+    problems.push("江苏目标卷上下文与既有 5 套不一致");
+  }
+  if (
+    JSON.stringify(completePaperIdsOf(full, "zhejiang-a").sort()) !==
+    JSON.stringify([
+      "zhejiang-a-2021",
+      "zhejiang-a-2023",
+      "zhejiang-a-2024",
+      "zhejiang-a-2025",
+      "zhejiang-a-2026",
+    ])
+  ) {
+    problems.push("浙江目标卷上下文与 manifest 不一致");
+  }
+  if (
+    shenlunTargetPaperKey("jiangsu-a") !== "kg:shenlun-hub:v1:target" ||
+    shenlunTargetPaperKey("zhejiang-a") !==
+      "kg:shenlun-hub:v1:target:zhejiang-a"
+  ) {
+    problems.push("目标卷存储 key 未按省隔离");
+  }
+  if (
+    parseShenlunTargetPaper(
+      serializeShenlunTargetPaper("zhejiang-a-2026"),
+      jsContext,
+    ) !== null ||
+    parseShenlunTargetPaper(
+      serializeShenlunTargetPaper("jiangsu-a-2025"),
+      zjContext,
+    ) !== null
+  ) {
+    problems.push("目标卷 parse 接受了他省卷");
+  }
+  if (
+    parseShenlunTargetPaper(
+      serializeShenlunTargetPaper("zhejiang-a-2026"),
+      zjContext,
+    ) !== "zhejiang-a-2026"
+  ) {
+    problems.push("浙江目标卷 parse 失败");
+  }
+  if (
+    selectShenlunCurrentPaperId({
+      activePaperId: "jiangsu-a-2025",
+      completedPaperId: null,
+      targetPaperId: null,
+      context: zjContext,
+    }) !== "zhejiang-a-2026"
+  ) {
+    problems.push("浙江上下文未跳过江苏 active");
+  }
+  if (
+    resolveShenlunTargetPaperWrite("zhejiang-a-2026", jsContext) !== null ||
+    resolveShenlunTargetPaperWrite("jiangsu-a-2025", zjContext) !== null
+  ) {
+    problems.push("目标卷写入未拒绝他省卷");
+  }
+  const zjWrite = resolveShenlunTargetPaperWrite("zhejiang-a-2026", zjContext);
+  if (
+    zjWrite?.key !== "kg:shenlun-hub:v1:target:zhejiang-a" ||
+    zjWrite?.paperId !== "zhejiang-a-2026"
+  ) {
+    problems.push("浙江目标卷写入 key 不正确");
+  }
+
+  // 6. 计划链接只在江苏上下文映射
+  if (
+    resolveShenlunPlanHref("/shenlun/q/jiangsu-a-2025/q4", "zhejiang-a-2026") !==
+    "/shenlun/q/jiangsu-a-2026/q4"
+  ) {
+    problems.push("浙江 target 被映射成浙江 q4");
+  }
+  if (
+    resolveShenlunPlanHref("/shenlun/q/jiangsu-a-2025/q4", "jiangsu-a-2025") !==
+    "/shenlun/q/jiangsu-a-2025/q4"
+  ) {
+    problems.push("江苏计划第 4 周未跟随目标卷");
+  }
+
+  // 7. 错题按 paperId 隔离
+  const errorStore = {
+    schemaVersion: 1 as const,
+    entries: {
+      "jiangsu-a-2025/q1/A1": {
+        errorCode: "A1",
+        cause: null,
+        note: "",
+        occurrences: 1,
+        firstAt: 1,
+        lastAt: 1,
+      },
+      "zhejiang-a-2026/q1/A1": {
+        errorCode: "A1",
+        cause: null,
+        note: "",
+        occurrences: 1,
+        firstAt: 2,
+        lastAt: 2,
+      },
+    },
+  };
+  if (
+    Object.keys(
+      filterShenlunHubErrorsByPaper(errorStore, "zhejiang-a-2026").entries,
+    ).join(",") !== "zhejiang-a-2026/q1/A1"
+  ) {
+    problems.push("浙江错题本混入江苏记录");
+  }
+
+  // 8. 源码契约：路由/组件确实使用省份切片与切省控件
+  const sources: Array<[string, string, string[]]> = [
+    [
+      "shenlun page",
+      "apps/web/src/app/(dashboard)/shenlun/page.tsx",
+      ["readShenlunProvince", "sliceManifestForProvince"],
+    ],
+    [
+      "bank page",
+      "apps/web/src/app/(dashboard)/shenlun/bank/page.tsx",
+      ["readShenlunProvince", "buildShenlunProvinceSwitchOptions"],
+    ],
+    [
+      "papers page",
+      "apps/web/src/app/(dashboard)/shenlun/papers/page.tsx",
+      ["readShenlunProvince", "sliceManifestForProvince"],
+    ],
+    [
+      "hub",
+      "apps/web/src/components/shenlun/hub-page.tsx",
+      [
+        "ShenlunProvinceSwitch",
+        "shenlunProvinceDefaultPaperId",
+        "filterShenlunHubErrorsByPaper",
+        "浙江 4 周计划待补",
+      ],
+    ],
+    [
+      "bank component",
+      "apps/web/src/components/shenlun/bank-page.tsx",
+      ["buildProvinceHref", "ShenlunProvinceSwitch"],
+    ],
+    [
+      "paper overview",
+      "apps/web/src/components/shenlun/paper-overview.tsx",
+      ["sliceManifestForProvince", "completePaperCount"],
+    ],
+    [
+      "question list",
+      "apps/web/src/components/shenlun/hub-question-list.tsx",
+      ["SHENLUN_BANK_PROVINCE_META[question.province]"],
+    ],
+    [
+      "answer workspace",
+      "apps/web/src/components/shenlun/hub-answer-workspace.tsx",
+      ["provinceLabel"],
+    ],
+    [
+      "next action",
+      "apps/web/src/lib/shenlun-bank-next-action.ts",
+      ["provinceLabel(question.province)", "provinceLabel(paper.province)"],
+    ],
+    [
+      "target hook",
+      "apps/web/src/components/shenlun/use-shenlun-target-paper.ts",
+      ["state.key === key", "shenlunTargetPaperKey(current.province)"],
+    ],
+    [
+      "target lib",
+      "apps/web/src/lib/shenlun-target-paper.ts",
+      ["context.province", "resolveShenlunTargetPaperWrite"],
+    ],
+    [
+      "province switch",
+      "apps/web/src/components/shenlun/province-switch.tsx",
+      ["data-province-option"],
+    ],
+  ];
+  for (const [label, file, needles] of sources) {
+    const source = readText(file);
+    if (source === null) {
+      problems.push(`${label} 不可读`);
+      continue;
+    }
+    for (const needle of needles) {
+      if (!source.includes(needle)) {
+        problems.push(`${label} 缺少 ${needle}`);
+      }
+    }
+  }
+  const nextActionSource = readText(
+    "apps/web/src/lib/shenlun-bank-next-action.ts",
+  );
+  if (nextActionSource?.includes("江苏 A")) {
+    problems.push("next-action 仍有写死「江苏 A」");
+  }
+  const overviewSource = readText(
+    "apps/web/src/components/shenlun/paper-overview.tsx",
+  );
+  if (overviewSource?.includes("4 题齐全")) {
+    problems.push("paper-overview 仍写死「4 题齐全」");
+  }
+
+  return result(
+    problems,
+    "province 解析/回退；切省裁剪 type/year；江苏 28/10/5、浙江 15/5/5 且年份题型正确；统计与会话隔离；目标卷按省 key/上下文/写入；计划不生成浙江 q4；错题按 paperId 隔离",
+    "npm run verify -- --only=SLX-11",
+  );
+};

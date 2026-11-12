@@ -50,7 +50,11 @@ function essayQuestionKeys(): string[] {
   const manifest = readShenlunBankManifest();
   if (manifest.data === null) return [];
   return manifest.data.questions
-    .filter((question) => question.questionType === "综合写作")
+    .filter(
+      (question) =>
+        question.province === "jiangsu-a" &&
+        question.questionType === "综合写作",
+    )
     .map((question) => question.questionKey)
     .sort();
 }

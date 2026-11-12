@@ -1,7 +1,7 @@
 # 申论浙江省考 A 类接入任务书
 
 > 版本：v1.0（2026-11-12）  
-> 状态：待执行  
+> 状态：进行中（M30.1 / M30.2 / M31 完成，M32 待执行）
 > 任务编号：M30–M32  
 > 适用仓库：`/Users/faust/Documents/考公必胜！`  
 > 代码根：`/Users/faust/Documents/考公必胜！/dashboard`  
@@ -437,6 +437,10 @@ npm run build
 ---
 
 ### M31 省份视图与进度隔离
+
+> 状态：完成（2026-11-12）
+> 已完成：新增 `shenlun-province.ts`（URL 解析/回退、切片、切省链接裁剪、各省真实计数）与 `province-switch.tsx`；5 个路由读 `?province=`，江苏省略参数、浙江显式 `zhejiang-a`；Hub/bank/papers/paper-overview/单题按省切片，浙江年份 2021、2023–2026、题型 1/1/8/5、整卷 5×3，不出现 43 分母；目标卷按省 key（江苏旧 key 不变，浙江 `kg:shenlun-hub:v1:target:zhejiang-a`），完整卷集合由切片 manifest 派生；active/completed/target 跨省一律跳过；错题本按 paperId 只读隔离，浙江标注「错题录入待补」；4 周计划浙江不渲染并注明待补；方法论共用；SLX-10 按省修正、新增 SLX-11，SLX 11/11；新增 `e2e:shenlun-zhejiang` 129/129。
+> 遗留问题：① 浙江错题本只读，录入入口仍绑定江苏 2025 A–H，留 M32 评估；② 浙江大作文专项/考情卡属 M32，Hub 入口已明确标注「浙江大作文专项待补」；③ `docs/shenlun-bank.md` 的 SBL 8 条/q1–q4 仍留 M32.5。
 
 **目的**：让用户能切省学习，且两省统计/进度/目标卷互不污染。
 

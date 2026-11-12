@@ -2,22 +2,44 @@ import type { Metadata } from "next";
 import { io } from "next/cache";
 import { ShenlunHubPage } from "@/components/shenlun/hub-page";
 import { getShenlunBankManifest } from "@/lib/shenlun-bank";
+import {
+  buildShenlunProvinceSwitchOptions,
+  readShenlunProvince,
+  sliceManifestForProvince,
+} from "@/lib/shenlun-province";
 import { buildTutorialLearningCatalog } from "@/lib/tutorial-learning-catalog";
 
 export const metadata: Metadata = {
   title: "申论 · 考公仪表盘",
-  description: "江苏 A 类申论真题题库：题型专项、整卷、一站式作答。",
+  description: "江苏 / 浙江 A 类申论真题题库：题型专项、整卷、一站式作答。",
 };
 
 // 题库与个人进度都在本机，按请求读取，不做静态预渲染。
 export const instant = false;
 
-export default async function ShenlunRoute() {
+export default async function ShenlunRoute({
+  searchParams,
+}: {
+  searchParams: Promise<Record<string, string | string[] | undefined>>;
+}) {
   await io();
-  const [result, catalog] = await Promise.all([
+  const [params, result, catalog] = await Promise.all([
+    searchParams,
     getShenlunBankManifest(),
     buildTutorialLearningCatalog(),
   ]);
+  const province = readShenlunProvince(params.province);
+  const fullManifest = result.data;
+  const manifest = fullManifest
+    ? sliceManifestForProvince(fullManifest, province)
+    : null;
+  const provinceOptions = fullManifest
+    ? buildShenlunProvinceSwitchOptions(
+        fullManifest,
+        province,
+        "/shenlun",
+      )
+    : [];
   const methodCatalog = {
     tutorials: catalog.tutorials.filter(
       (tutorial) => tutorial.tutorialKey === "shenlun-fangfa",
@@ -25,8 +47,10 @@ export default async function ShenlunRoute() {
   };
   return (
     <ShenlunHubPage
-      manifest={result.data}
+      manifest={manifest}
       error={result.error}
+      province={province}
+      provinceOptions={provinceOptions}
       methodCatalog={methodCatalog}
     />
   );

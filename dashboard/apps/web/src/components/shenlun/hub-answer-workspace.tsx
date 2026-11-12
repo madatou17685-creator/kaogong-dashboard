@@ -84,6 +84,7 @@ function OriginBadge({ source }: { source: ShenlunBankSource }) {
 export function HubAnswerWorkspace({
   block,
   year,
+  provinceLabel,
   source,
   answerNote,
   paperMaterials,
@@ -93,6 +94,8 @@ export function HubAnswerWorkspace({
 }: {
   block: RawShenlunPracticeBlock;
   year: number;
+  /** 当前题所属省份标签，如「江苏 A」「浙江 A」。 */
+  provinceLabel: string;
   source: ShenlunBankSource;
   answerNote: string | null;
   paperMaterials: readonly ShenlunMaterial[];
@@ -354,7 +357,7 @@ export function HubAnswerWorkspace({
             </h1>
             <div className="mt-1 flex flex-wrap items-center gap-2">
               <span className="text-xs text-muted">
-                {year} 江苏 A · 第
+                {year} {provinceLabel} · 第
                 {ORDINALS[block.ordinal - 1] ?? block.ordinal}题
               </span>
               <span className="text-xs text-subtle">

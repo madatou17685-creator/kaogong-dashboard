@@ -522,3 +522,47 @@ export function buildHubPlanView(
     total: weeks.reduce((sum, week) => sum + week.items.length, 0),
   };
 }
+
+// ---------------------------------------------------------------------------
+// 错题本文案（M31 按省参数化；江苏默认值逐字保持不变）
+// ---------------------------------------------------------------------------
+
+export interface HubErrorBookCopy {
+  title: string;
+  subtitle: string;
+  emptyTitle: string;
+  emptyDescription: string;
+  footer: string;
+}
+
+/**
+ * 错题本标题 / 说明 / 空态 / 页脚。
+ *
+ * `errorCodeRange` 只有江苏 2025 卷 A–H 口径才传；浙江卷传 null，
+ * 不伪造 A–H 编码。`entryAvailable=false` 时说明录入入口尚未接入本省，
+ * 避免把用户带到会写错卷的页面。
+ */
+export function buildHubErrorBookCopy(input: {
+  paperYear: number;
+  paperLabel: string;
+  totalQuestions: number;
+  errorCodeRange?: string | null;
+  entryAvailable?: boolean;
+  methodAvailable?: boolean;
+}): HubErrorBookCopy {
+  const range = input.errorCodeRange ?? null;
+  const scope = range ? `${input.paperYear} 卷 ${range}` : `${input.paperYear} 卷`;
+  const title = range ? `${scope} 错因记录` : `${input.paperYear} 卷错因记录`;
+  const entryAvailable = input.entryAvailable !== false;
+  return {
+    title,
+    subtitle: `非跨卷 · 只覆盖 ${input.paperYear} ${input.paperLabel}，不冒充 ${input.totalQuestions} 题全量`,
+    emptyTitle: `还没有 ${title}`,
+    emptyDescription: entryAvailable
+      ? input.methodAvailable
+        ? `去第 16 节按 ${range ?? ""} 勾选；记录只存本机，不进入行测错题本，也不计算正确率。`
+        : "方法论尚未导入；先运行 npm run tutorial:build:shenlun-fangfa，再记录错因。"
+      : `${input.paperLabel} 卷错因录入待补；当前只显示本卷记录，不混入其他省份。`,
+    footer: `错题只作本机人工训练记录，只覆盖 ${scope}；不进入行测错题本，不计算正确率或预测分。`,
+  };
+}

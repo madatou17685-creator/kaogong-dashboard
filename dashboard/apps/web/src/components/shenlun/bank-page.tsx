@@ -2,44 +2,51 @@
 
 import Link from "next/link";
 import { useMemo } from "react";
-import type { ShenlunBankManifest } from "@kg/tutorial";
+import type { ShenlunBankManifest, ShenlunBankProvince } from "@kg/tutorial";
 import { Panel } from "@/components/panel";
 import { EmptyState } from "@/components/states";
 import { PageHeader } from "@/components/ui/page-header";
 import { Stat, StatRibbon } from "@/components/ui/stat";
 import { ShenlunQuestionList } from "@/components/shenlun/hub-question-list";
+import { ShenlunProvinceSwitch } from "@/components/shenlun/province-switch";
 import { useShenlunBankProgress } from "@/components/shenlun/use-shenlun-bank-progress";
 import {
   SHENLUN_BANK_QUESTION_TYPES,
   buildShenlunBankStats,
 } from "@/lib/shenlun-bank-stats";
 import { SHENLUN_BANK_BUILD_COMMAND } from "@/lib/shenlun-bank-command";
+import {
+  buildProvinceHref,
+  type ShenlunProvinceSwitchOption,
+} from "@/lib/shenlun-province";
 import { cn } from "@/lib/cn";
 
 function buildHref(
+  province: ShenlunBankProvince,
   type: string | null,
   year: number | null,
   next: { type?: string | null; year?: number | null },
 ): string {
-  const params = new URLSearchParams();
   const nextType = next.type === undefined ? type : next.type;
   const nextYear = next.year === undefined ? year : next.year;
-  if (nextType) params.set("type", nextType);
-  if (nextYear !== null && nextYear !== undefined) {
-    params.set("year", String(nextYear));
-  }
-  const query = params.toString();
-  return query.length > 0 ? `/shenlun/bank?${query}` : "/shenlun/bank";
+  return buildProvinceHref("/shenlun/bank", province, {
+    type: nextType,
+    year: nextYear,
+  });
 }
 
 export function ShenlunBankPage({
   manifest,
   error,
+  province,
+  provinceOptions,
   activeType,
   activeYear,
 }: {
   manifest: ShenlunBankManifest | null;
   error: string | null;
+  province: ShenlunBankProvince;
+  provinceOptions: readonly ShenlunProvinceSwitchOption[];
   activeType: string | null;
   activeYear: number | null;
 }) {
@@ -120,10 +127,12 @@ export function ShenlunBankPage({
         description="按题型逐题练；题型覆盖（整卷题也计入）。整卷会话在整卷页单独计。"
       />
 
+      <ShenlunProvinceSwitch province={province} options={provinceOptions} />
+
       <div className="space-y-2">
         <div className="flex flex-wrap items-center gap-1.5">
           <span className="mr-1 text-2xs text-subtle">题型</span>
-          <Link href={buildHref(activeType, activeYear, { type: null })} aria-current={activeType === null ? "page" : undefined} className={chipClass(activeType === null)}>
+          <Link href={buildHref(province, activeType, activeYear, { type: null })} aria-current={activeType === null ? "page" : undefined} data-shenlun-type-chip="all" className={chipClass(activeType === null)}>
             全部
           </Link>
           {SHENLUN_BANK_QUESTION_TYPES.map((type) => {
@@ -134,8 +143,9 @@ export function ShenlunBankPage({
             return (
               <Link
                 key={type}
-                href={buildHref(activeType, activeYear, { type })}
+                href={buildHref(province, activeType, activeYear, { type })}
                 aria-current={activeType === type ? "page" : undefined}
+                data-shenlun-type-chip={type}
                 className={chipClass(activeType === type)}
               >
                 {type}
@@ -148,14 +158,15 @@ export function ShenlunBankPage({
         </div>
         <div className="flex flex-wrap items-center gap-1.5">
           <span className="mr-1 text-2xs text-subtle">年份</span>
-          <Link href={buildHref(activeType, activeYear, { year: null })} aria-current={activeYear === null ? "page" : undefined} className={chipClass(activeYear === null)}>
+          <Link href={buildHref(province, activeType, activeYear, { year: null })} aria-current={activeYear === null ? "page" : undefined} data-shenlun-year-chip="all" className={chipClass(activeYear === null)}>
             全部
           </Link>
           {years.map((year) => (
             <Link
               key={year}
-              href={buildHref(activeType, activeYear, { year })}
+              href={buildHref(province, activeType, activeYear, { year })}
               aria-current={activeYear === year ? "page" : undefined}
+              data-shenlun-year-chip={year}
               className={chipClass(activeYear === year)}
             >
               {year}

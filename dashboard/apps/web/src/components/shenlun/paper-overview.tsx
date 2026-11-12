@@ -4,7 +4,10 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useMemo, useState } from "react";
 import { ArrowRight, Play, RotateCcw } from "lucide-react";
-import type { ShenlunBankManifest } from "@kg/tutorial";
+import {
+  SHENLUN_BANK_PROVINCE_META,
+  type ShenlunBankManifest,
+} from "@kg/tutorial/shenlun-bank";
 import { Panel } from "@/components/panel";
 import { EmptyState } from "@/components/states";
 import { Badge } from "@/components/ui/badge";
@@ -19,20 +22,23 @@ import {
   formatShenlunPaperElapsed,
   getShenlunPaperSessionCoverage,
 } from "@/lib/shenlun-paper-session";
-import { DEFAULT_SHENLUN_TARGET_PAPER_ID } from "@/lib/shenlun-target-paper";
+import {
+  buildProvinceHref,
+  sliceManifestForProvince,
+} from "@/lib/shenlun-province";
 import { cn } from "@/lib/cn";
 
-const MISSING_LABELS: Record<string, string> = {
-  q1: "第一题",
-  q2: "第二题",
-  q3: "第三题",
-  q4: "第四题",
-};
-
-const ORDINALS = ["一", "二", "三", "四", "五", "六"];
+const ORDINALS = ["一", "二", "三", "四", "五", "六", "七", "八", "九"];
 
 function ordinalLabel(ordinal: number): string {
   return ORDINALS[ordinal - 1] ?? String(ordinal);
+}
+
+function missingQuestionLabel(questionId: string): string {
+  const ordinal = Number(questionId.slice(1));
+  return Number.isInteger(ordinal) && ordinal > 0
+    ? `第${ordinalLabel(ordinal)}题`
+    : questionId;
 }
 
 function questionIdOf(questionKey: string): string {
@@ -57,9 +63,22 @@ export function ShenlunPaperOverview({
 }) {
   const router = useRouter();
   const { progress } = useShenlunBankProgress();
+  const paper = manifest.papers.find((item) => item.paperId === paperId);
+  const province = paper?.province ?? "jiangsu-a";
+  const provinceManifest = useMemo(
+    () => sliceManifestForProvince(manifest, province),
+    [manifest, province],
+  );
+  const completePaperIds = useMemo(
+    () =>
+      provinceManifest.papers
+        .filter((item) => item.complete)
+        .map((item) => item.paperId),
+    [provinceManifest],
+  );
   const stats = useMemo(
-    () => buildShenlunBankStats(manifest, progress),
-    [manifest, progress],
+    () => buildShenlunBankStats(provinceManifest, progress),
+    [provinceManifest, progress],
   );
   const {
     ready: sessionReady,
@@ -73,17 +92,16 @@ export function ShenlunPaperOverview({
     targetPaperId,
     storageError: targetError,
     setTarget,
-  } = useShenlunTargetPaper();
+  } = useShenlunTargetPaper({ province, completePaperIds });
   const [now, setNow] = useState(0);
   const [restartConfirm, setRestartConfirm] = useState(false);
 
-  const paper = manifest.papers.find((item) => item.paperId === paperId);
   const questions = useMemo(
     () =>
-      manifest.questions
+      provinceManifest.questions
         .filter((question) => question.paperId === paperId)
         .sort((left, right) => left.ordinal - right.ordinal),
-    [manifest.questions, paperId],
+    [paperId, provinceManifest.questions],
   );
   const activeSession = sessions.active[paperId] ?? null;
   const completedSession = sessions.completed[paperId] ?? null;
@@ -127,7 +145,11 @@ export function ShenlunPaperOverview({
   const total = questions.length;
   const answered = paperStats?.answered ?? 0;
   const reviewed = paperStats?.reviewed ?? 0;
-  const effectiveTarget = targetPaperId ?? DEFAULT_SHENLUN_TARGET_PAPER_ID;
+  const completePaperCount = provinceManifest.papers.filter(
+    (item) => item.complete,
+  ).length;
+  const effectiveTarget =
+    targetPaperId ?? SHENLUN_BANK_PROVINCE_META[province].defaultPaperId;
   const isTarget =
     targetReady && paper.complete && effectiveTarget === paper.paperId;
   const canComplete =
@@ -169,7 +191,7 @@ export function ShenlunPaperOverview({
     <div className="space-y-6">
       <div>
         <Link
-          href="/shenlun/papers"
+          href={buildProvinceHref("/shenlun/papers", province)}
           prefetch={false}
           className="text-2xs text-muted transition-colors hover:text-ink"
         >
@@ -188,9 +210,9 @@ export function ShenlunPaperOverview({
           }
           description={`收录 ${total} 题${
             paper.complete
-              ? " · 4 题齐全"
+              ? ` · ${total} 题齐全`
               : ` · 缺 ${paper.missingQuestionIds
-                  .map((id) => MISSING_LABELS[id] ?? id)
+                  .map(missingQuestionLabel)
                   .join("、")}`
           } · 材料 ${paper.materialCount} 份`}
           actions={
@@ -263,7 +285,8 @@ export function ShenlunPaperOverview({
           <div data-shenlun-paper-partial className="space-y-2">
             <p className="text-2xs text-accent">部分卷，按题练习</p>
             <p className="text-sm text-ink">
-              这套卷缺题，不开放整卷会话，也不计入「整卷完成 x/5」。
+              这套卷缺题，不开放整卷会话，也不计入「整卷完成 x/
+              {completePaperCount}」。
             </p>
             <p className="text-2xs text-muted">
               按题目顺序逐题练习；旧 attempt 与复盘记录仍然保留。
@@ -406,10 +429,10 @@ export function ShenlunPaperOverview({
           <div className="space-y-2">
             <p className="text-2xs text-accent">整卷会话</p>
             <p className="text-sm font-medium text-ink">
-              从第 1 题开始，按 Q1 → Q4 连续练习。
+              从第 1 题开始，按 Q1 → Q{total} 连续练习。
             </p>
             <p className="text-2xs text-muted">
-              开始后计时；刷新或离开后可继续。只有本次会话 4 题都提交过当前版本，才能点「完成整卷」。
+              开始后计时；刷新或离开后可继续。只有本次会话 {coverage.total} 题都提交过当前版本，才能点「完成整卷」。
             </p>
             <div className="flex flex-wrap items-center gap-2">
               <button

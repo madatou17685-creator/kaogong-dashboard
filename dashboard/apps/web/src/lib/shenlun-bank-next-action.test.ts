@@ -367,3 +367,57 @@ test("coverage-start：整卷与自测都完成、题型覆盖未满 → 题库"
   assert.equal(action.kind, "coverage-start");
   assert.equal(action.href, "/shenlun/bank");
 });
+
+test("浙江切片：推荐题目与文案只来自浙江，不跨省", () => {
+  const zhejiangQuestion: ShenlunBankManifestQuestion = {
+    ...question("zhejiang-a-2026/q1", 1),
+    paperId: "zhejiang-a-2026",
+    province: "zhejiang-a",
+    year: 2026,
+  };
+  const zhejiangManifest: ShenlunBankManifest = {
+    ...MANIFEST,
+    counts: {
+      ...MANIFEST.counts,
+      papers: 1,
+      questions: 1,
+      completePapers: 1,
+      partialPapers: 0,
+      byYear: { "2026": 1 },
+      byProvince: {
+        "jiangsu-a": MANIFEST.counts.byProvince["jiangsu-a"]!,
+        "zhejiang-a": {
+          papers: 1,
+          questions: 1,
+          completePapers: 1,
+          partialPapers: 0,
+          byQuestionType: {},
+          byYear: { "2026": 1 },
+          evidence: { total: 0, hits: 0, rate: 0 },
+        },
+      },
+    },
+    papers: [
+      {
+        paperId: "zhejiang-a-2026",
+        province: "zhejiang-a",
+        year: 2026,
+        title: "2026 浙江 A 卷",
+        complete: true,
+        missingQuestionIds: [],
+        questionKeys: ["zhejiang-a-2026/q1"],
+        materialCount: 1,
+      },
+    ],
+    questions: [zhejiangQuestion],
+  };
+  const action = buildShenlunBankNextAction({
+    manifest: zhejiangManifest,
+    stats: stats({}),
+    method: METHOD_DONE,
+  });
+  assert.equal(action.kind, "shenlun-start");
+  assert.equal(action.href, "/shenlun/q/zhejiang-a-2026/q1");
+  assert.equal(action.detail.includes("2026 浙江 A"), true);
+  assert.equal(action.detail.includes("江苏 A"), false);
+});

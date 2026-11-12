@@ -7,6 +7,7 @@ import {
   countShenlunHubPlanCompleted,
   emptyShenlunHubErrors,
   emptyShenlunHubPlan,
+  filterShenlunHubErrorsByPaper,
   getShenlunHubErrorSeverity,
   isShenlunHubPlanItemComplete,
   parseShenlunHubErrors,
@@ -406,4 +407,43 @@ test("plan：按周与总计完成数", () => {
   assert.equal(countShenlunHubPlanCompleted(plan, 1), 2);
   assert.equal(countShenlunHubPlanCompleted(plan, 2), 1);
   assert.equal(countShenlunHubPlanCompleted(plan, 3), 0);
+});
+
+test("errors：按 paperId 精确过滤，两省互不串记录", () => {
+  let store = emptyShenlunHubErrors();
+  store = recordShenlunHubError(
+    store,
+    shenlunHubErrorKey("jiangsu-a-2025", "q1", "A1"),
+    { errorCode: "A1" },
+    100,
+  );
+  store = recordShenlunHubError(
+    store,
+    shenlunHubErrorKey("zhejiang-a-2026", "q1", "A1"),
+    { errorCode: "A1" },
+    200,
+  );
+  store = recordShenlunHubError(
+    store,
+    shenlunHubErrorKey("zhejiang-a-2026", "q2", "C4"),
+    { errorCode: "C4" },
+    300,
+  );
+
+  assert.deepEqual(
+    Object.keys(
+      filterShenlunHubErrorsByPaper(store, "zhejiang-a-2026").entries,
+    ).sort(),
+    ["zhejiang-a-2026/q1/A1", "zhejiang-a-2026/q2/C4"],
+  );
+  assert.deepEqual(
+    Object.keys(filterShenlunHubErrorsByPaper(store, "jiangsu-a-2025").entries),
+    ["jiangsu-a-2025/q1/A1"],
+  );
+  assert.deepEqual(
+    filterShenlunHubErrorsByPaper(store, "zhejiang-a-2025").entries,
+    {},
+    "同省不同年份也不得混入",
+  );
+  assert.equal(Object.keys(store.entries).length, 3, "过滤不修改原 store");
 });

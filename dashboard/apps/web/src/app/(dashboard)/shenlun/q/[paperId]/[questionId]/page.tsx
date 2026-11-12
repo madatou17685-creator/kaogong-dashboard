@@ -11,6 +11,7 @@ import {
   getShenlunBankPaper,
   getShenlunBankQuestion,
 } from "@/lib/shenlun-bank";
+import { shenlunProvinceLabel } from "@/lib/shenlun-province";
 
 export const instant = false;
 
@@ -79,6 +80,7 @@ export default async function ShenlunQuestionRoute({
     <HubAnswerWorkspace
       block={block}
       year={entry.year}
+      provinceLabel={shenlunProvinceLabel(entry.province)}
       source={entry.source}
       answerNote={entry.answerNote}
       paperMaterials={paper.materials}

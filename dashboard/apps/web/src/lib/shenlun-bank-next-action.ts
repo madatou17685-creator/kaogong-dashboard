@@ -8,7 +8,12 @@
  * 只读 manifest / bankStats / method progress，不读 localStorage、不写文件；
  * 组件只渲染返回的 label/detail/href，不另写分支。
  */
-import type { ShenlunBankManifest, ShenlunBankManifestQuestion } from "@kg/tutorial";
+import {
+  SHENLUN_BANK_PROVINCE_META,
+  type ShenlunBankManifest,
+  type ShenlunBankManifestQuestion,
+  type ShenlunBankProvince,
+} from "@kg/tutorial/shenlun-bank";
 import type { ShenlunBankStats } from "./shenlun-bank-stats.ts";
 
 export interface ShenlunBankMethodProgress {
@@ -79,13 +84,17 @@ function ordinalLabel(ordinal: number): string {
   return ORDINALS[ordinal - 1] ?? String(ordinal);
 }
 
+function provinceLabel(province: ShenlunBankProvince): string {
+  return SHENLUN_BANK_PROVINCE_META[province].label;
+}
+
 function questionHref(question: ShenlunBankManifestQuestion): string {
   const questionId = question.questionKey.split("/")[1] ?? "";
   return `/shenlun/q/${question.paperId}/${questionId}`;
 }
 
 function questionDetail(question: ShenlunBankManifestQuestion): string {
-  return `${question.year} 江苏 A · 第${ordinalLabel(question.ordinal)}题 · ${question.questionType}`;
+  return `${question.year} ${provinceLabel(question.province)} · 第${ordinalLabel(question.ordinal)}题 · ${question.questionType}`;
 }
 
 function findQuestion(
@@ -196,7 +205,7 @@ function buildLegacyNextAction(
     return {
       kind: "start-paper",
       label: "开始下一卷",
-      detail: `${paper.year} 江苏 A · 已做 ${stats.byPaper[paper.paperId]?.answered ?? 0}/${paper.questionKeys.length} 题`,
+      detail: `${paper.year} ${provinceLabel(paper.province)} · 已做 ${stats.byPaper[paper.paperId]?.answered ?? 0}/${paper.questionKeys.length} 题`,
       href: `/shenlun/papers/${paper.paperId}`,
     };
   }
@@ -264,7 +273,7 @@ function buildPaperAwareNextAction(
       return {
         kind: "paper-continue",
         label: "继续整卷",
-        detail: `${active.year} 江苏 A · 本次会话 ${paper.activeCovered}/${paper.activeTotal} 题`,
+        detail: `${active.year} ${provinceLabel(active.province)} · 本次会话 ${paper.activeCovered}/${paper.activeTotal} 题`,
         href: `/shenlun/papers/${active.paperId}`,
       };
     }
@@ -344,7 +353,7 @@ function buildPaperAwareNextAction(
       return {
         kind: "paper-start",
         label: "开始第 1 套整卷",
-        detail: `${first.year} 江苏 A · ${first.questionKeys.length} 题完整卷；从整卷概览开始`,
+        detail: `${first.year} ${provinceLabel(first.province)} · ${first.questionKeys.length} 题完整卷；从整卷概览开始`,
         href: `/shenlun/papers/${first.paperId}`,
       };
     }
@@ -376,7 +385,7 @@ function buildPaperAwareNextAction(
       return {
         kind: "paper-start",
         label: "开始下一套整卷",
-        detail: `已完成 ${completedCount}/${completePapers.length} 套；下一套 ${nextPaper.year} 江苏 A`,
+        detail: `已完成 ${completedCount}/${completePapers.length} 套；下一套 ${nextPaper.year} ${provinceLabel(nextPaper.province)}`,
         href: `/shenlun/papers/${nextPaper.paperId}`,
       };
     }
