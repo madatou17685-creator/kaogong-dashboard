@@ -272,7 +272,7 @@ function CountdownCards({ data }: { data: PlanPageData }) {
             <span className="mx-1 text-subtle">·</span>
             <Link
               href="/settings"
-              className="text-accent transition-colors hover:text-accent-strong"
+              className="tap-inline text-accent transition-colors hover:text-accent-strong"
             >
               设置考期
             </Link>
@@ -309,7 +309,7 @@ function CountdownCards({ data }: { data: PlanPageData }) {
             <span className="mx-1 text-subtle">·</span>
             <Link
               href="/errors"
-              className="text-accent transition-colors hover:text-accent-strong"
+              className="tap-inline text-accent transition-colors hover:text-accent-strong"
             >
               查看聚类
             </Link>
@@ -411,7 +411,7 @@ function TodayAdvice({ data }: { data: PlanPageData }) {
             </p>
             <Link
               href="/errors"
-              className="mt-2 inline-flex items-center gap-1 text-xs text-accent transition-colors hover:text-accent-strong"
+              className="tap-control mt-2 inline-flex items-center gap-1 text-xs text-accent transition-colors hover:text-accent-strong"
             >
               打开错题页
               <ArrowUpRight className="size-3" aria-hidden />
@@ -437,7 +437,7 @@ function TodayAdvice({ data }: { data: PlanPageData }) {
               </p>
               <Link
                 href={`/sessions/${incomplete.exerciseId}`}
-                className="mt-2 inline-flex items-center gap-1 text-xs text-accent transition-colors hover:text-accent-strong"
+                className="tap-control mt-2 inline-flex items-center gap-1 text-xs text-accent transition-colors hover:text-accent-strong"
               >
                 去完成这套
                 <ArrowUpRight className="size-3" aria-hidden />

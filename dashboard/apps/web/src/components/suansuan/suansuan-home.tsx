@@ -981,10 +981,10 @@ export function SuansuanHome({
       </p>
 
       <div className="flex flex-wrap items-center gap-3 text-2xs text-subtle">
-        <Link href="/tutorials/ziliaofenxi" className="hover:text-ink">
+        <Link href="/tutorials/ziliaofenxi" className="tap-control inline-flex items-center hover:text-ink">
           资料分析教程
         </Link>
-        <Link href="/tutorials" className="hover:text-ink">
+        <Link href="/tutorials" className="tap-control inline-flex items-center hover:text-ink">
           返回教程列表
         </Link>
       </div>

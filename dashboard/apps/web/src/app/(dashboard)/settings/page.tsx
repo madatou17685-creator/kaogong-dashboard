@@ -213,7 +213,7 @@ function LocalDocs() {
           <p className="text-xs font-medium text-ink">{doc.label}</p>
           <a
             href={`file://${doc.file}`}
-            className="mt-1 block break-all font-mono text-2xs leading-5 text-accent hover:underline"
+            className="tap-control mt-1 block break-all font-mono text-2xs leading-5 text-accent hover:underline"
             title="本地文件路径；浏览器可能限制 file:// 跳转"
           >
             <span>{path.dirname(doc.file)}{path.sep}</span>

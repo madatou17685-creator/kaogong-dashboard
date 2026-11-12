@@ -223,7 +223,7 @@ async function ModulesContent({
         </span>
         <Link
           href="/overview"
-          className="inline-flex items-center gap-1 text-accent transition-colors hover:text-accent-strong"
+          className="tap-control inline-flex items-center gap-1 text-accent transition-colors hover:text-accent-strong"
         >
           回到总览
           <ExternalLink className="size-3" aria-hidden />

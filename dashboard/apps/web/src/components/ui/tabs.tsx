@@ -41,7 +41,7 @@ export function TabLink({
       prefetch={false}
       aria-current={active ? "page" : undefined}
       className={cn(
-        "inline-flex h-8 items-center rounded-md px-3 text-xs transition-colors duration-150",
+        "tap-control inline-flex h-8 items-center rounded-md px-3 text-xs transition-colors duration-150",
         active
           ? "bg-ink text-canvas"
           : "text-muted hover:bg-surface-2 hover:text-ink",

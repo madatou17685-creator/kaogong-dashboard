@@ -34,6 +34,7 @@
     "tutorial:build": "node --experimental-strip-types scripts/tutorial-build.ts",
     "tutorial:verify": "node --experimental-strip-types scripts/verify-tutorial.ts",
     "a11y": "node --experimental-strip-types scripts/a11y.ts",
+    "a11y:touch": "node --experimental-strip-types scripts/check-touch-targets.ts",
     "e2e:lunzheng": "node --experimental-strip-types scripts/e2e-lunzheng.ts",
     "e2e:tutorial-learning": "node --experimental-strip-types scripts/e2e-tutorial-learning.ts",
     "e2e:shuliang": "node --experimental-strip-types scripts/e2e-shuliang.ts",

@@ -128,7 +128,7 @@ function buildColumns(): DataTableColumn<SessionListRow>[] {
         <Link
           href={`/sessions/${row.exerciseId}`}
           title={row.name}
-          className="block max-w-[160px] truncate text-sm text-ink hover:text-accent hover:underline sm:max-w-[280px]"
+          className="tap-control block max-w-[160px] truncate text-sm text-ink hover:text-accent hover:underline sm:max-w-[280px]"
         >
           {row.name}
         </Link>
@@ -339,7 +339,7 @@ async function SessionsContent({
         </span>
         <Link
           href="/overview"
-          className="text-accent transition-colors hover:text-accent-strong"
+          className="tap-control inline-flex items-center text-accent transition-colors hover:text-accent-strong"
         >
           回到总览
         </Link>

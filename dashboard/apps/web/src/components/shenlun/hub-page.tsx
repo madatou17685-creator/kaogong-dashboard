@@ -406,21 +406,21 @@ export function ShenlunHubPage({
             <Link
               href={buildProvinceHref("/shenlun/bank", province)}
               prefetch={false}
-              className="text-muted transition-colors hover:text-ink"
+              className="tap-control inline-flex items-center text-muted transition-colors hover:text-ink"
             >
               题库 {manifest.counts.questions} 题
             </Link>
             <Link
               href={method.basePath}
               prefetch={false}
-              className="text-muted transition-colors hover:text-ink"
+              className="tap-control inline-flex items-center text-muted transition-colors hover:text-ink"
             >
               方法 {methodTutorial?.totalPages ?? 17} 节
             </Link>
             <Link
               href={buildProvinceHref("/shenlun/papers", province)}
               prefetch={false}
-              className="text-muted transition-colors hover:text-ink"
+              className="tap-control inline-flex items-center text-muted transition-colors hover:text-ink"
             >
               整卷 {manifest.papers.length} 年（{manifest.counts.completePapers} 套完整 +{" "}
               {manifest.counts.partialPapers} 份部分卷）
@@ -721,7 +721,7 @@ export function ShenlunHubPage({
                   href={`/shenlun/papers/${currentPaper.paperId}`}
                   prefetch={false}
                   data-shenlun-paper-cta="continue"
-                  className="inline-flex min-h-9 items-center gap-1 rounded-lg border border-accent/40 bg-accent/10 px-3 text-2xs font-medium text-accent hover:bg-accent/15"
+                  className="tap-control inline-flex min-h-9 items-center gap-1 rounded-lg border border-accent/40 bg-accent/10 px-3 text-2xs font-medium text-accent hover:bg-accent/15"
                 >
                   继续整卷
                   <ArrowRight className="size-3" aria-hidden />
@@ -731,7 +731,7 @@ export function ShenlunHubPage({
                   href={`/shenlun/papers/${currentPaper.paperId}#shenlun-paper-review`}
                   prefetch={false}
                   data-shenlun-paper-cta="review"
-                  className="inline-flex min-h-9 items-center gap-1 rounded-lg border border-accent/40 bg-accent/10 px-3 text-2xs font-medium text-accent hover:bg-accent/15"
+                  className="tap-control inline-flex min-h-9 items-center gap-1 rounded-lg border border-accent/40 bg-accent/10 px-3 text-2xs font-medium text-accent hover:bg-accent/15"
                 >
                   看题目进度
                   <ArrowRight className="size-3" aria-hidden />
@@ -741,7 +741,7 @@ export function ShenlunHubPage({
                   href={`/shenlun/papers/${currentPaper.paperId}`}
                   prefetch={false}
                   data-shenlun-paper-cta="start"
-                  className="inline-flex min-h-9 items-center gap-1 rounded-lg border border-accent/40 bg-accent/10 px-3 text-2xs font-medium text-accent hover:bg-accent/15"
+                  className="tap-control inline-flex min-h-9 items-center gap-1 rounded-lg border border-accent/40 bg-accent/10 px-3 text-2xs font-medium text-accent hover:bg-accent/15"
                 >
                   开始整卷
                   <ArrowRight className="size-3" aria-hidden />
@@ -750,7 +750,7 @@ export function ShenlunHubPage({
               <Link
                 href={buildProvinceHref("/shenlun/papers", province)}
                 prefetch={false}
-                className="text-2xs text-muted underline decoration-line underline-offset-4 hover:text-ink"
+                className="tap-control inline-flex items-center text-2xs text-muted underline decoration-line underline-offset-4 hover:text-ink"
               >
                 全部整卷
               </Link>
@@ -854,7 +854,7 @@ export function ShenlunHubPage({
           <Link
             href={buildProvinceHref("/shenlun/bank", province)}
             prefetch={false}
-            className="mt-2 inline-flex text-2xs text-accent underline decoration-line underline-offset-4 hover:text-ink"
+            className="tap-control mt-2 inline-flex text-2xs text-accent underline decoration-line underline-offset-4 hover:text-ink"
           >
             去题库逐题复盘
           </Link>
@@ -904,14 +904,14 @@ export function ShenlunHubPage({
         <Link
           href={buildProvinceHref("/shenlun/bank", province)}
           prefetch={false}
-          className="hover:text-ink"
+          className="tap-control inline-flex items-center hover:text-ink"
         >
           题型题库 {manifest.counts.questions} 题
         </Link>
         <Link
           href={buildProvinceHref("/shenlun/papers", province)}
           prefetch={false}
-          className="hover:text-ink"
+          className="tap-control inline-flex items-center hover:text-ink"
         >
           整卷 {manifest.papers.length} 个年份 · {manifest.counts.completePapers} 套完整 +{" "}
           {manifest.counts.partialPapers} 份部分卷
@@ -919,7 +919,7 @@ export function ShenlunHubPage({
         <Link
           href={method.basePath}
           prefetch={false}
-          className="hover:text-ink"
+          className="tap-control inline-flex items-center hover:text-ink"
         >
           方法论 {methodTutorial?.totalPages ?? 17} 节
         </Link>

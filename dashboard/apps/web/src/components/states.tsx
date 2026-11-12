@@ -38,7 +38,11 @@ export function EmptyState({
           {description}
         </div>
       ) : null}
-      {action ? <div className="mt-5">{action}</div> : null}
+      {action ? (
+        <div data-tap-actions className="mt-5">
+          {action}
+        </div>
+      ) : null}
     </div>
   );
 }

@@ -106,7 +106,7 @@ export function DataTable<T>({
                           dir: nextDir,
                           page: 1,
                         })}
-                        className="inline-flex items-center gap-1 transition-colors hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+                        className="tap-control inline-flex items-center gap-1 transition-colors hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
                       >
                         {column.header}
                         <span aria-hidden className="text-2xs">
@@ -168,7 +168,7 @@ export function DataTable<T>({
           {currentPage > 1 ? (
             <Link
               href={hrefFor({ page: currentPage - 1 })}
-              className="inline-flex h-8 items-center rounded-md border border-line bg-surface px-2.5 text-xs text-muted transition-colors hover:border-line-strong hover:text-ink"
+              className="tap-control inline-flex h-8 items-center rounded-md border border-line bg-surface px-2.5 text-xs text-muted transition-colors hover:border-line-strong hover:text-ink"
             >
               上一页
             </Link>
@@ -183,7 +183,7 @@ export function DataTable<T>({
           {currentPage < totalPages ? (
             <Link
               href={hrefFor({ page: currentPage + 1 })}
-              className="inline-flex h-8 items-center rounded-md border border-line bg-surface px-2.5 text-xs text-muted transition-colors hover:border-line-strong hover:text-ink"
+              className="tap-control inline-flex h-8 items-center rounded-md border border-line bg-surface px-2.5 text-xs text-muted transition-colors hover:border-line-strong hover:text-ink"
             >
               下一页
             </Link>

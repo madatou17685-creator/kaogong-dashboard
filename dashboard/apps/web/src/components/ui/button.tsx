@@ -34,6 +34,7 @@ export function buttonStyles({
 } = {}): string {
   return cn(
     "inline-flex shrink-0 items-center justify-center gap-1.5 rounded-lg border font-medium transition-colors duration-150",
+    "tap-control",
     "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent",
     "disabled:pointer-events-none disabled:opacity-50",
     VARIANT_CLASS[variant],

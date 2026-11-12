@@ -394,7 +394,7 @@ async function SpeedContent({
                     <td className="px-3 py-3">
                       <Link
                         href={`/sessions/${row.sessionId}`}
-                        className="block max-w-[120px] truncate text-xs text-ink transition-colors hover:text-accent sm:max-w-[320px]"
+                        className="tap-control block max-w-[120px] truncate text-xs text-ink transition-colors hover:text-accent sm:max-w-[320px]"
                         title={row.sessionName}
                       >
                         {row.sessionName}

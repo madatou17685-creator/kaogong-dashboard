@@ -195,6 +195,78 @@ body {
   min-height: 2.75rem;
 }
 
+/* RF-05：coarse pointer 下的命中区。
+ * 不使用全局 a 选择器；独立链接显式 .tap-control，正文链接显式 .tap-inline。 */
+@media (pointer: coarse) {
+  button,
+  [role="button"],
+  input,
+  select,
+  textarea,
+  summary,
+  .tap,
+  .tap-control {
+    min-block-size: 2.75rem;
+  }
+
+  button,
+  [role="button"],
+  .tap,
+  .tap-control {
+    min-inline-size: 2.75rem;
+  }
+
+  /* PageHeader / SectionHeader 等显式容器的直接子操作链接 */
+  [data-tap-actions] > a[href],
+  [data-tap-actions] > button,
+  [data-province-switch] > a[href],
+  [data-hub-plan-summary] > a[href] {
+    min-block-size: 2.75rem;
+    min-inline-size: 2.75rem;
+  }
+
+  input[type="range"] {
+    min-block-size: 2.75rem;
+    background: transparent;
+  }
+
+  input[type="range"]::-webkit-slider-runnable-track {
+    block-size: 0.5rem;
+    border-radius: 999px;
+    background: var(--surface-3);
+  }
+
+  input[type="range"]::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    inline-size: 1rem;
+    block-size: 1rem;
+    margin-block-start: -0.25rem;
+    border-radius: 999px;
+    background: var(--accent);
+  }
+
+  input[type="range"]::-moz-range-track {
+    block-size: 0.5rem;
+    border-radius: 999px;
+    background: var(--surface-3);
+  }
+
+  input[type="range"]::-moz-range-thumb {
+    inline-size: 1rem;
+    block-size: 1rem;
+    border: 0;
+    border-radius: 999px;
+    background: var(--accent);
+  }
+
+  /* 正文内联链接：只扩透明 padding，不改 display / 字号 / 行高 */
+  .tap-inline {
+    padding-block: 0.9375rem;
+    margin-block: -0.9375rem;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,

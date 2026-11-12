@@ -1,0 +1,486 @@
+#!/usr/bin/env node
+/**
+ * RF-05 粗指针触控目标检查。
+ *
+ * 用法：
+ *   npm run a11y:touch -- --base=http://127.0.0.1:3107 \
+ *     --out=docs/evidence/review-2026-11-13/rf-05/touch-targets.json
+ *
+ * 390×844、移动端 + 触摸模拟；只读，不写业务数据。
+ * 独立控件按 getBoundingClientRect；.tap-inline 额外做 44×44 中心命中测试。
+ * 排除 sr-only skip link、disabled、aria-disabled、hidden 与不可见元素。
+ */
+import { spawn } from "node:child_process";
+import {
+  existsSync,
+  mkdirSync,
+  mkdtempSync,
+  readFileSync,
+  rmSync,
+  writeFileSync,
+} from "node:fs";
+import os from "node:os";
+import path from "node:path";
+import { PROJECT_ROOT } from "@kg/db";
+
+const ROUTES = [
+  { path: "/overview", slug: "overview" },
+  { path: "/trend", slug: "trend" },
+  { path: "/modules", slug: "modules" },
+  { path: "/sessions", slug: "sessions" },
+  { path: "/speed", slug: "speed" },
+  { path: "/errors", slug: "errors" },
+  { path: "/plan", slug: "plan" },
+  { path: "/settings", slug: "settings" },
+  { path: "/tutorials", slug: "tutorials" },
+  { path: "/shenlun", slug: "shenlun" },
+  { path: "/suansuan", slug: "suansuan" },
+] as const;
+
+const CHROME =
+  process.env.CHROME_BIN ??
+  "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome";
+const OUT_DEFAULT =
+  "docs/evidence/review-2026-11-13/rf-05/touch-targets.json";
+const VIEWPORT = { width: 390, height: 844, dpr: 2 } as const;
+
+interface Args {
+  base: string;
+  out: string;
+  only?: string;
+}
+
+function parseArgs(argv: string[]): Args {
+  let base = "http://127.0.0.1:3107";
+  let out = OUT_DEFAULT;
+  let only: string | undefined;
+
+  for (let i = 0; i < argv.length; i += 1) {
+    const arg = argv[i];
+    if (arg === undefined) continue;
+    const take = (prefix: string): string | undefined =>
+      arg.startsWith(`${prefix}=`) ? arg.slice(prefix.length + 1) : undefined;
+
+    const baseValue = take("--base");
+    const outValue = take("--out");
+    const onlyValue = take("--only");
+
+    if (baseValue) base = baseValue.replace(/\/+$/, "");
+    else if (outValue) out = outValue;
+    else if (onlyValue) only = onlyValue;
+    else if (arg === "--help" || arg === "-h") {
+      console.log(
+        [
+          "用法：npm run a11y:touch -- [--base=<url>] [--out=<json>] [--only=<slug>]",
+          "",
+          "  --base    默认 http://127.0.0.1:3107",
+          `  --out     默认 ${OUT_DEFAULT}`,
+          "  --only    只跑一条路由（调试用）",
+          "",
+          "规则：390×844、pointer: coarse；独立控件 ≥44×44；",
+          ".tap-inline 用真实 padding box + 44×44 中心命中测试。",
+        ].join("\n"),
+      );
+      process.exit(0);
+    } else {
+      throw new Error(`未知参数：${arg}`);
+    }
+  }
+
+  if (!base.startsWith("http://") && !base.startsWith("https://")) {
+    throw new Error(`--base 不是合法 URL：${base}`);
+  }
+
+  return { base, out, only };
+}
+
+const sleep = (ms: number): Promise<void> =>
+  new Promise((resolve) => setTimeout(resolve, ms));
+
+class Cdp {
+  private ws: WebSocket;
+  private nextId = 1;
+  private pending = new Map<
+    number,
+    { resolve: (value: unknown) => void; reject: (error: Error) => void }
+  >();
+  private listeners = new Map<string, Set<(params: unknown) => void>>();
+
+  constructor(ws: WebSocket) {
+    this.ws = ws;
+    ws.addEventListener("message", (event) => {
+      const message = JSON.parse(event.data) as {
+        id?: number;
+        method?: string;
+        params?: unknown;
+        result?: unknown;
+        error?: unknown;
+      };
+
+      if (typeof message.id === "number") {
+        const pending = this.pending.get(message.id);
+        if (!pending) return;
+        this.pending.delete(message.id);
+        if (message.error) {
+          pending.reject(new Error(JSON.stringify(message.error)));
+        } else {
+          pending.resolve(message.result);
+        }
+        return;
+      }
+
+      if (message.method) {
+        const handlers = this.listeners.get(message.method);
+        if (handlers) for (const handler of handlers) handler(message.params);
+      }
+    });
+  }
+
+  send<T = unknown>(method: string, params: Record<string, unknown> = {}): Promise<T> {
+    const id = this.nextId;
+    this.nextId += 1;
+    return new Promise<T>((resolve, reject) => {
+      this.pending.set(id, {
+        resolve: (value) => resolve(value as T),
+        reject,
+      });
+      this.ws.send(JSON.stringify({ id, method, params }));
+    });
+  }
+
+  on(method: string, handler: (params: unknown) => void): () => void {
+    const handlers = this.listeners.get(method) ?? new Set();
+    handlers.add(handler);
+    this.listeners.set(method, handlers);
+    return () => handlers.delete(handler);
+  }
+}
+
+async function waitForEvent(
+  cdp: Cdp,
+  method: string,
+  timeoutMs: number,
+): Promise<void> {
+  await new Promise<void>((resolve, reject) => {
+    const timer = setTimeout(() => {
+      off();
+      reject(new Error(`等待 ${method} 超时（${timeoutMs}ms）`));
+    }, timeoutMs);
+    const off = cdp.on(method, () => {
+      clearTimeout(timer);
+      off();
+      resolve();
+    });
+  });
+}
+
+async function evaluate<T>(cdp: Cdp, expression: string): Promise<T> {
+  const result = await cdp.send<{
+    result?: { value?: T };
+    exceptionDetails?: unknown;
+  }>("Runtime.evaluate", {
+    expression,
+    returnByValue: true,
+    awaitPromise: true,
+  });
+  if (result.exceptionDetails) {
+    throw new Error(JSON.stringify(result.exceptionDetails));
+  }
+  return result.result?.value as T;
+}
+
+async function waitForChrome(userDataDir: string): Promise<number> {
+  const portFile = path.join(userDataDir, "DevToolsActivePort");
+  for (let i = 0; i < 150; i += 1) {
+    if (existsSync(portFile)) {
+      const text = readFileSync(portFile, "utf8").trim().split("\n");
+      const port = Number(text[0]);
+      if (Number.isInteger(port) && port > 0) return port;
+    }
+    await sleep(100);
+  }
+  throw new Error("Chrome 没有写出 DevToolsActivePort");
+}
+
+interface TouchFailure {
+  tag: string;
+  type: string | null;
+  text: string;
+  ariaLabel: string | null;
+  className: string;
+  width: number;
+  height: number;
+  tapControl: boolean;
+  tapInline: boolean;
+  tap: boolean;
+  hitTest: "pass" | "fail" | "not-needed";
+  disabled: boolean;
+}
+
+interface PageAudit {
+  route: string;
+  slug: string;
+  pointerCoarse: boolean;
+  scrollWidth: number;
+  innerWidth: number;
+  visibleControls: number;
+  failures: TouchFailure[];
+}
+
+const AUDIT_SCRIPT = `(() => {
+  const isVisible = (el) => {
+    if (el.closest(".sr-only")) return false;
+    if (el.closest("[hidden]")) return false;
+    if (el.closest('[aria-hidden="true"]')) return false;
+    if (el.closest(":disabled")) return false;
+    if (el.getAttribute("aria-disabled") === "true") return false;
+    const style = getComputedStyle(el);
+    if (style.display === "none" || style.visibility === "hidden") return false;
+    if (style.pointerEvents === "none") return false;
+    const rect = el.getBoundingClientRect();
+    return rect.width > 0 && rect.height > 0;
+  };
+
+  const textOf = (el) =>
+    (el.innerText || el.textContent || "").trim().replace(/\\s+/g, " ").slice(0, 80);
+  const classOf = (el) => {
+    if (typeof el.className === "string") return el.className.slice(0, 200);
+    if (el.className && typeof el.className.baseVal === "string") {
+      return el.className.baseVal.slice(0, 200);
+    }
+    return "";
+  };
+
+  const selector = [
+    "a[href]",
+    "button",
+    "input:not([type='hidden'])",
+    "select",
+    "textarea",
+    "summary",
+    "[role='button']",
+    "[role='link']",
+    "[role='tab']",
+    "[role='checkbox']",
+    "[role='radio']",
+    "[role='switch']",
+    "[role='slider']",
+  ].join(",");
+
+  const elements = [...document.querySelectorAll(selector)];
+  const controls = elements.filter(isVisible);
+  const failures = [];
+
+  for (const el of controls) {
+    if (el.matches("a[href='#main-content']")) continue;
+
+    const tapControl = el.classList.contains("tap-control") || el.classList.contains("tap");
+    const tapInline = el.classList.contains("tap-inline");
+    const tap = el.classList.contains("tap");
+
+    let rect = el.getBoundingClientRect();
+    if (tapInline && (rect.top < 0 || rect.bottom > innerHeight)) {
+      el.scrollIntoView({ block: "center", inline: "nearest" });
+      rect = el.getBoundingClientRect();
+    }
+
+    let hitTest = "not-needed";
+    if (tapInline) {
+      hitTest = "pass";
+      const centerX = rect.left + rect.width / 2;
+      const centerY = rect.top + rect.height / 2;
+      const points = [
+        [centerX, centerY],
+        [centerX - 20, centerY - 20],
+        [centerX + 20, centerY - 20],
+        [centerX - 20, centerY + 20],
+        [centerX + 20, centerY + 20],
+      ];
+      for (const [x, y] of points) {
+        if (x < 0 || y < 0 || x > innerWidth || y > innerHeight) {
+          hitTest = "fail";
+          break;
+        }
+        const hit = document.elementFromPoint(x, y);
+        if (!(hit === el || (hit && el.contains(hit)))) {
+          hitTest = "fail";
+          break;
+        }
+      }
+    }
+
+    const tooSmall = rect.width < 44 || rect.height < 44;
+    if (!tooSmall && hitTest !== "fail") continue;
+
+    failures.push({
+      tag: el.tagName.toLowerCase(),
+      type: el.getAttribute("type"),
+      text: textOf(el),
+      ariaLabel: el.getAttribute("aria-label"),
+      className: classOf(el),
+      width: Math.round(rect.width * 10) / 10,
+      height: Math.round(rect.height * 10) / 10,
+      tapControl,
+      tapInline,
+      tap,
+      hitTest,
+      disabled: el.disabled === true || el.getAttribute("aria-disabled") === "true",
+    });
+  }
+
+  return {
+    pointerCoarse: matchMedia("(pointer: coarse)").matches,
+    scrollWidth: document.documentElement.scrollWidth,
+    innerWidth: window.innerWidth,
+    visibleControls: controls.length,
+    failures,
+  };
+})()`;
+
+async function main(): Promise<void> {
+  const args = parseArgs(process.argv.slice(2));
+  const routes = args.only
+    ? ROUTES.filter((route) => route.slug === args.only)
+    : ROUTES;
+  if (routes.length === 0) throw new Error(`--only=${args.only} 没有匹配到路由`);
+  if (!existsSync(CHROME)) {
+    throw new Error(`找不到 Chrome：${CHROME}（可用 CHROME_BIN 覆盖）`);
+  }
+
+  const outFile = path.isAbsolute(args.out)
+    ? args.out
+    : path.join(PROJECT_ROOT, args.out);
+  mkdirSync(path.dirname(outFile), { recursive: true });
+
+  const userDataDir = mkdtempSync(path.join(os.tmpdir(), "kg-touch-"));
+  const chrome = spawn(
+    CHROME,
+    [
+      "--headless=new",
+      "--disable-gpu",
+      "--hide-scrollbars",
+      "--no-first-run",
+      "--no-default-browser-check",
+      "--remote-debugging-port=0",
+      `--user-data-dir=${userDataDir}`,
+      "about:blank",
+    ],
+    { stdio: "ignore" },
+  );
+
+  const pages: PageAudit[] = [];
+  let ws: WebSocket | null = null;
+
+  try {
+    const port = await waitForChrome(userDataDir);
+    const target = await fetch(
+      `http://127.0.0.1:${port}/json/new?${encodeURIComponent("about:blank")}`,
+      { method: "PUT" },
+    ).then((response) => response.json() as Promise<{ webSocketDebuggerUrl: string; id: string }>);
+
+    ws = new WebSocket(target.webSocketDebuggerUrl);
+    await new Promise<void>((resolve, reject) => {
+      ws?.addEventListener("open", () => resolve(), { once: true });
+      ws?.addEventListener("error", () => reject(new Error("CDP WebSocket 失败")), {
+        once: true,
+      });
+    });
+    const cdp = new Cdp(ws);
+
+    await cdp.send("Page.enable");
+    await cdp.send("Runtime.enable");
+    await cdp.send("Page.bringToFront");
+    await cdp.send("Emulation.setDeviceMetricsOverride", {
+      width: VIEWPORT.width,
+      height: VIEWPORT.height,
+      deviceScaleFactor: VIEWPORT.dpr,
+      mobile: true,
+    });
+    await cdp.send("Emulation.setTouchEmulationEnabled", {
+      enabled: true,
+      maxTouchPoints: 5,
+    });
+
+    for (const route of routes) {
+      const loaded = waitForEvent(cdp, "Page.loadEventFired", 20_000);
+      await cdp.send("Page.navigate", { url: `${args.base}${route.path}` });
+      await loaded;
+      await evaluate(cdp, "document.fonts.ready.then(() => true)");
+      await sleep(900);
+
+      const audit = await evaluate<Omit<PageAudit, "route" | "slug">>(
+        cdp,
+        AUDIT_SCRIPT,
+      );
+      if (!audit.pointerCoarse) {
+        throw new Error(
+          `390 模拟下 pointer: coarse 未生效（${route.path}）；检查 Chrome 触摸模拟`,
+        );
+      }
+
+      const page: PageAudit = { route: route.path, slug: route.slug, ...audit };
+      pages.push(page);
+
+      const mark = audit.failures.length === 0 ? "✓" : "✗";
+      console.log(
+        `${mark} 390 ${route.path.padEnd(18)} ` +
+          `controls=${audit.visibleControls} ` +
+          `fail=${audit.failures.length} ` +
+          `scroll=${audit.scrollWidth}/${audit.innerWidth}`,
+      );
+      for (const failure of audit.failures.slice(0, 8)) {
+        console.log(
+          `    ${failure.tag}${failure.type ? `[${failure.type}]` : ""} ` +
+            `${failure.width}x${failure.height} ` +
+            `hit=${failure.hitTest} ` +
+            `tapControl=${failure.tapControl} tapInline=${failure.tapInline} ` +
+            `"${failure.text}"`,
+        );
+      }
+    }
+
+    const failures = pages.reduce((sum, page) => sum + page.failures.length, 0);
+    const summary = {
+      pages: pages.length,
+      visibleControls: pages.reduce(
+        (sum, page) => sum + page.visibleControls,
+        0,
+      ),
+      failures,
+      pointerCoarse: pages.every((page) => page.pointerCoarse),
+      routes: routes.map((route) => route.path),
+      viewport: VIEWPORT,
+    };
+
+    const payload = {
+      generatedAt: new Date().toISOString(),
+      base: args.base,
+      summary,
+      pages,
+    };
+    writeFileSync(outFile, `${JSON.stringify(payload, null, 2)}\n`);
+
+    console.log("");
+    console.log(`summary: ${JSON.stringify(summary)}`);
+    console.log(`json: ${path.relative(PROJECT_ROOT, outFile)}`);
+    if (failures > 0) process.exitCode = 1;
+
+    await fetch(`http://127.0.0.1:${port}/json/close/${target.id}`).catch(
+      () => undefined,
+    );
+  } finally {
+    ws?.close();
+    chrome.kill("SIGKILL");
+    await sleep(200);
+    rmSync(userDataDir, { recursive: true, force: true });
+  }
+}
+
+try {
+  await main();
+} catch (error) {
+  console.error(
+    `✗ touch failed: ${error instanceof Error ? error.message : String(error)}`,
+  );
+  process.exitCode = 1;
+}

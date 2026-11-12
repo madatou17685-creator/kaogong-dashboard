@@ -61,7 +61,7 @@ export function ModuleCard({
           <Link
             href={tutorialHref}
             prefetch={false}
-            className="inline-flex h-7 shrink-0 items-center gap-1 rounded-md border border-line bg-surface px-2 text-2xs text-muted transition-colors hover:border-line-strong hover:text-ink"
+            className="tap-control inline-flex h-7 shrink-0 items-center gap-1 rounded-md border border-line bg-surface px-2 text-2xs text-muted transition-colors hover:border-line-strong hover:text-ink"
           >
             去学
             <ArrowRight className="size-3" aria-hidden />

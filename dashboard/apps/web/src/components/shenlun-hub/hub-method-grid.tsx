@@ -168,7 +168,7 @@ export function HubMethodGrid({
             href={ctaHref}
             prefetch={false}
             data-hub-method-cta
-            className="inline-flex min-h-10 items-center gap-1 rounded-lg border border-accent/40 bg-accent/10 px-3 text-xs font-medium text-accent hover:bg-accent/15"
+            className="tap-control inline-flex min-h-10 items-center gap-1 rounded-lg border border-accent/40 bg-accent/10 px-3 text-xs font-medium text-accent hover:bg-accent/15"
           >
             {ctaLabel}
             <ArrowRight className="size-3" aria-hidden />
@@ -176,7 +176,7 @@ export function HubMethodGrid({
           <Link
             href={tutorial.basePath}
             prefetch={false}
-            className="text-2xs text-muted underline decoration-line underline-offset-4 hover:text-ink"
+            className="tap-control inline-flex items-center text-2xs text-muted underline decoration-line underline-offset-4 hover:text-ink"
           >
             全部 {pageTotal} 节
           </Link>

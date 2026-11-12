@@ -32,7 +32,11 @@ export function SectionHeader({
           </div>
         ) : null}
       </div>
-      {actions ? <div className="shrink-0">{actions}</div> : null}
+      {actions ? (
+        <div data-tap-actions className="shrink-0">
+          {actions}
+        </div>
+      ) : null}
     </div>
   );
 }
