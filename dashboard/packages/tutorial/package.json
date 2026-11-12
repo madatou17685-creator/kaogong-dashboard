@@ -14,6 +14,7 @@
     "./shenlun-bank-io": "./src/shenlun-bank-io.ts",
     "./shenlun-bank": "./src/shenlun-bank.ts",
     "./shenlun-essay-drills": "./src/shenlun-essay-drills.ts",
+    "./shenlun-province-guide": "./src/shenlun-province-guide.ts",
     "./shenlun-sentences": "./src/shenlun-sentences.ts",
     "./shenlun-templates": "./src/shenlun-templates.ts"
   }

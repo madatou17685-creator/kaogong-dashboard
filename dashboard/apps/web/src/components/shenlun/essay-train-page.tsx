@@ -11,6 +11,7 @@ import {
   Search,
 } from "lucide-react";
 import type { ShenlunEssayDrill } from "@kg/tutorial/shenlun-essay-drills";
+import type { ShenlunBankProvince } from "@kg/tutorial/shenlun-bank";
 import { PageHeader } from "@/components/ui/page-header";
 import { EssayTrainDrillPanel } from "@/components/shenlun/essay-train-drill-panel";
 import { EssayTrainPhrasePanel } from "@/components/shenlun/essay-train-phrase-panel";
@@ -20,6 +21,11 @@ import { EssayTrainWritePanel } from "@/components/shenlun/essay-train-write-pan
 import { useShenlunEssayTrain } from "@/components/shenlun/use-shenlun-essay-train";
 import { buildShenlunEssayTrainStats } from "@/lib/shenlun-essay-train";
 import type { ShenlunEssayTrainQuestionView } from "@/lib/shenlun-essay-view";
+import {
+  buildProvinceHref,
+  shenlunProvinceLabel,
+} from "@/lib/shenlun-province";
+import { SHENLUN_BANK_BUILD_COMMAND } from "@/lib/shenlun-bank-command";
 import { cn } from "@/lib/cn";
 
 const TABS = [
@@ -32,14 +38,17 @@ const TABS = [
 type TabId = (typeof TABS)[number]["id"];
 
 export function EssayTrainPage({
+  province,
   questions,
   drills,
   initialQuestionKey,
 }: {
+  province: ShenlunBankProvince;
   questions: readonly ShenlunEssayTrainQuestionView[];
   drills: readonly ShenlunEssayDrill[];
   initialQuestionKey: string | null;
 }) {
+  const label = shenlunProvinceLabel(province);
   const train = useShenlunEssayTrain();
   const [tab, setTab] = useState<TabId>("drill");
   const [questionKey, setQuestionKey] = useState(
@@ -76,7 +85,7 @@ export function EssayTrainPage({
     <div data-shenlun-essay-train-page className="space-y-6">
       <div>
         <Link
-          href="/shenlun/essay"
+          href={buildProvinceHref("/shenlun/essay", province)}
           prefetch={false}
           className="inline-flex items-center gap-1 text-2xs text-muted transition-colors hover:text-ink"
         >
@@ -87,10 +96,10 @@ export function EssayTrainPage({
           className="mt-3"
           eyebrow="学习 / 申论 / 大作文 / 方法训练"
           title="大作文方法训练"
-          description="6 道江苏 A 真题：判主题类型 → 圈题干 → 定骨架 → 填模板 → 上手写；只练方法，不评分。"
+          description={`${drills.length} 道${label} 真题：判主题类型 → 圈题干 → 定骨架 → 填模板 → 上手写；只练方法，不评分。`}
           meta={
             <>
-              <span>6 道真题 · 4 个骨架 · 72 句</span>
+              <span>{drills.length} 道真题 · 4 个骨架 · 72 句</span>
               <span>训练进度只存本机</span>
               <span>不进题库 attempt / 正确率 / 预测分</span>
             </>
@@ -118,7 +127,9 @@ export function EssayTrainPage({
             →
           </span>
           <Link
-            href="/shenlun/template"
+            href={buildProvinceHref("/shenlun/template", province, {
+              question: questionKey || null,
+            })}
             prefetch={false}
             className="rounded-md border border-line px-2 py-1 text-muted hover:text-ink"
           >
@@ -127,13 +138,18 @@ export function EssayTrainPage({
           <span className="text-subtle" aria-hidden>
             →
           </span>
-          <Link
-            href="/shenlun/q/jiangsu-a-2025/q4"
-            prefetch={false}
-            className="rounded-md border border-line px-2 py-1 text-muted hover:text-ink"
-          >
-            正式作答
-          </Link>
+          {question ? (
+            <Link
+              href={buildProvinceHref(
+                `/shenlun/q/${question.paperId}/${question.questionId}`,
+                province,
+              )}
+              prefetch={false}
+              className="rounded-md border border-line px-2 py-1 text-muted hover:text-ink"
+            >
+              正式作答
+            </Link>
+          ) : null}
           <Link
             href="/shenlun/sentences"
             prefetch={false}
@@ -226,8 +242,15 @@ export function EssayTrainPage({
 
       {!question || !drill ? (
         <section className="rounded-card border border-line bg-surface p-5 text-sm text-muted">
-          没有可训练的题；先确认题库已构建。{" "}
-          <Link href="/shenlun/essay" className="text-accent hover:text-ink">
+          {label} 还没有可训练的大作文题；先确认题库已构建（
+          <code className="rounded bg-surface-2 px-1 py-0.5 text-xs text-ink">
+            {SHENLUN_BANK_BUILD_COMMAND}
+          </code>
+          ）。{" "}
+          <Link
+            href={buildProvinceHref("/shenlun/essay", province)}
+            className="text-accent hover:text-ink"
+          >
             回大作文专项
           </Link>
         </section>
@@ -262,8 +285,8 @@ export function EssayTrainPage({
                   <span>口径</span>
                 </div>
                 <p className="mt-1.5">
-                  句库是表达参考，不是评分标准；同一篇不超过 3 句。关联真题由 6
-                  道训练题的本题句反查，跨省例题不计入。
+                  句库是表达参考，不是评分标准；同一篇不超过 3 句。关联真题由{" "}
+                  {drills.length} 道训练题的本题句反查，跨省例题不计入。
                 </p>
               </section>
             </div>

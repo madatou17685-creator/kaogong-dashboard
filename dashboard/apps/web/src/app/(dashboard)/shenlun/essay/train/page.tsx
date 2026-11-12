@@ -1,20 +1,32 @@
 import type { Metadata } from "next";
 import { io } from "next/cache";
 import { BookOpen } from "lucide-react";
-import { SHENLUN_ESSAY_DRILLS } from "@kg/tutorial/shenlun-essay-drills";
+import { shenlunEssayDrillsByProvince } from "@kg/tutorial/shenlun-essay-drills";
 import { EssayTrainPage } from "@/components/shenlun/essay-train-page";
 import { EmptyState } from "@/components/states";
 import { PageHeader } from "@/components/ui/page-header";
 import { SHENLUN_BANK_BUILD_COMMAND } from "@/lib/shenlun-bank-command";
 import { loadShenlunEssayTrainQuestionViews } from "@/lib/shenlun-essay-view-server";
-
-export const metadata: Metadata = {
-  title: "大作文方法训练 · 申论 · 考公仪表盘",
-  description:
-    "6 道江苏 A 大作文：判主题类型、圈题干、定骨架、填模板、上手写；本地对照自评，不评分。",
-};
+import {
+  readShenlunProvince,
+  shenlunProvinceLabel,
+} from "@/lib/shenlun-province";
 
 export const instant = false;
+
+export async function generateMetadata({
+  searchParams,
+}: {
+  searchParams: Promise<Record<string, string | string[] | undefined>>;
+}): Promise<Metadata> {
+  const params = await searchParams;
+  const province = readShenlunProvince(params.province);
+  const count = shenlunEssayDrillsByProvince(province).length;
+  return {
+    title: "大作文方法训练 · 申论 · 考公仪表盘",
+    description: `${count} 道${shenlunProvinceLabel(province)} 大作文：判主题类型、圈题干、定骨架、填模板、上手写；本地对照自评，不评分。`,
+  };
+}
 
 export default async function ShenlunEssayTrainRoute({
   searchParams,
@@ -22,10 +34,10 @@ export default async function ShenlunEssayTrainRoute({
   searchParams: Promise<Record<string, string | string[] | undefined>>;
 }) {
   await io();
-  const [params, loaded] = await Promise.all([
-    searchParams,
-    loadShenlunEssayTrainQuestionViews(),
-  ]);
+  const params = await searchParams;
+  const province = readShenlunProvince(params.province);
+  const loaded = await loadShenlunEssayTrainQuestionViews(province);
+  const drills = shenlunEssayDrillsByProvince(province);
   const { questions, error } = loaded;
   if (error) {
     return (
@@ -56,17 +68,23 @@ export default async function ShenlunEssayTrainRoute({
     );
   }
 
+  const drillKeys = new Set(drills.map((drill) => drill.questionKey));
   const initialQuestionParam = params.question;
   const initialQuestionKey =
     typeof initialQuestionParam === "string" &&
-    questions.some((question) => question.questionKey === initialQuestionParam)
+    questions.some(
+      (question) =>
+        question.questionKey === initialQuestionParam &&
+        drillKeys.has(question.questionKey),
+    )
       ? initialQuestionParam
       : null;
 
   return (
     <EssayTrainPage
+      province={province}
       questions={questions}
-      drills={SHENLUN_ESSAY_DRILLS}
+      drills={drills}
       initialQuestionKey={initialQuestionKey}
     />
   );

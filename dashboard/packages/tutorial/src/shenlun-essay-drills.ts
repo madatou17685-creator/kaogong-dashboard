@@ -1,13 +1,15 @@
 /**
- * 申论大作文 · 提纲训练数据（M26）
+ * 申论大作文 · 提纲训练数据（M26 / M32）
  *
  * 口径：
- *  - 6 道江苏 A 真题只引用题库现有 Q4，不新造题；
- *  - 参考标题 / 总论点 / 分论点从题库里的袁东版范文提炼，
- *    每个分论点带一句原文锚点，构建 / 测试时校验能在 answerText 中找到；
- *  - 3 道跨省例题单独标注「非江苏 A」，只做方法示例，不进入江苏 A 统计；
+ *  - 江苏 6 道 A 真题只引用题库现有 Q4；浙江 5 道 A 真题只引用题库 Q3；
+ *  - 参考标题 / 总论点 / 分论点从题库参考答案提炼：
+ *      江苏为袁东版范文，浙江为粉笔参考答案；
+ *  - 每个分论点带一句原文锚点，构建 / 测试时校验能在 answerText 中找到；
+ *  - 3 道跨省例题仍是江苏视图的方法示例，只读，不进入任何一省训练统计；
  *  - 不做评分、不预测分数。
  */
+import type { ShenlunBankProvince } from "./shenlun-bank.ts";
 import type { ShenlunTemplateGenre } from "./shenlun-templates.ts";
 
 export type ShenlunEssayThemeType =
@@ -50,7 +52,7 @@ export interface ShenlunEssayChunk {
 export interface ShenlunEssayReferenceSentence {
   /** 用于训练对照的骨架句 */
   text: string;
-  /** 必须是 q4-r2 范文原句，测试逐字校验 */
+  /** 必须是本题参考答案原句，测试逐字校验 */
   quote: string;
 }
 
@@ -82,13 +84,14 @@ export interface ShenlunEssayKeywords {
 export interface ShenlunEssayReferencePoint {
   /** 提炼后的分论点句 */
   text: string;
-  /** 能在袁东版范文中逐字找到的锚点 */
+  /** 能在本题参考答案中逐字找到的锚点 */
   quote: string;
 }
 
 export interface ShenlunEssayDrill {
-  /** 稳定 id，用年份即可 */
+  /** 全库唯一；江苏沿用 2021..2026，浙江用 zj-年份 */
   drillId: string;
+  province: ShenlunBankProvince;
   questionKey: string;
   year: number;
   themeType: ShenlunEssayThemeType;
@@ -138,6 +141,7 @@ const CHECKS = [
 export const SHENLUN_ESSAY_DRILLS: readonly ShenlunEssayDrill[] = [
   {
     drillId: "2021",
+    province: "jiangsu-a",
     questionKey: "jiangsu-a-2021/q4",
     year: 2021,
     themeType: "单主题",
@@ -191,6 +195,7 @@ export const SHENLUN_ESSAY_DRILLS: readonly ShenlunEssayDrill[] = [
   },
   {
     drillId: "2022",
+    province: "jiangsu-a",
     questionKey: "jiangsu-a-2022/q4",
     year: 2022,
     themeType: "单主题",
@@ -245,6 +250,7 @@ export const SHENLUN_ESSAY_DRILLS: readonly ShenlunEssayDrill[] = [
   },
   {
     drillId: "2023",
+    province: "jiangsu-a",
     questionKey: "jiangsu-a-2023/q4",
     year: 2023,
     themeType: "双主题 AB",
@@ -299,6 +305,7 @@ export const SHENLUN_ESSAY_DRILLS: readonly ShenlunEssayDrill[] = [
   },
   {
     drillId: "2024",
+    province: "jiangsu-a",
     questionKey: "jiangsu-a-2024/q4",
     year: 2024,
     themeType: "双主题 AB",
@@ -348,6 +355,7 @@ export const SHENLUN_ESSAY_DRILLS: readonly ShenlunEssayDrill[] = [
   },
   {
     drillId: "2025",
+    province: "jiangsu-a",
     questionKey: "jiangsu-a-2025/q4",
     year: 2025,
     themeType: "单主题多维度",
@@ -407,6 +415,7 @@ export const SHENLUN_ESSAY_DRILLS: readonly ShenlunEssayDrill[] = [
   },
   {
     drillId: "2026",
+    province: "jiangsu-a",
     questionKey: "jiangsu-a-2026/q4",
     year: 2026,
     themeType: "双主题 ABC",
@@ -463,6 +472,327 @@ export const SHENLUN_ESSAY_DRILLS: readonly ShenlunEssayDrill[] = [
     genre: "议论文",
     genreReason:
       "题干只要求写一篇文章；ABC 关系适合「A→C、B→C、A+B→C」的议论文，C 必须落在「中国式现代化 / 高质量发展」。",
+  },
+  {
+    drillId: "zj-2021",
+    province: "zhejiang-a",
+    questionKey: "zhejiang-a-2021/q3",
+    year: 2021,
+    themeType: "多主题",
+    keywords: { a: "梦想", b: "创新", c: "实干" },
+    referenceId: "q3-r1",
+    referenceTitle: "统揽伟大事业  御风阔步前行",
+    referenceThesis:
+      "梦想、创新、实干统一于伟大事业：以梦想定向、以创新破局、以实干落地，才能驱动中国发展。",
+    referencePoints: [
+      {
+        text: "以梦想引航，把科技强国梦想融入现代化建设。",
+        quote: "以梦引航，心怀梦想，揣梦前行",
+      },
+      {
+        text: "以创新破局，完善机制、加强基础研究、推动产业升级。",
+        quote: "坚持创新，完善机制，加强基础研究",
+      },
+      {
+        text: "以实干落地，科技工作者团结协作、攻坚克难。",
+        quote: "大道至简，实干为先",
+      },
+    ],
+    checks: [
+      "标题是否同时接住「梦想 / 创新 / 实干」三个主题词？",
+      "总论点是否说明三者统一于伟大事业，而不是只写其中一个？",
+      "三条分论点是否按题干顺序逐项展开？",
+      "每条分论点是否有材料支撑，并回扣科技强国 / 伟大事业？",
+      "结尾是否回扣三者与「追梦人」？",
+    ],
+    note:
+      "多主题：题干三个主题词并列，三条分论点按「梦想→创新→实干」顺序逐项回应，不能只展开其中一个。",
+    chunks: [
+      { text: "习近平总书记曾指出，", role: null },
+      {
+        text: "伟大事业都始于梦想，伟大事业都基于创新，伟大事业都成于实干。",
+        role: "topic",
+      },
+      { text: "结合给定资料，", role: "material" },
+      { text: "以“梦想、创新、实干”为话题，", role: "topic" },
+      { text: "自选角度，", role: "limit" },
+      { text: "自拟题目，", role: "limit" },
+      { text: "写一篇议论性文章。", role: "task" },
+      { text: "（50分）", role: null },
+    ],
+    opening: {
+      text: "“梦想是激发活力的源泉，只要有梦想，就会有力量。”梦想定向，创新破局，实干落地。",
+      quote: "梦想是激发活力的源泉，只要有梦想，就会有力量。",
+    },
+    ending: {
+      text: "我们都在努力奔跑，我们都是追梦人；以梦想、创新、实干共同推进伟大事业。",
+      quote: "我们都在努力奔跑，我们都是追梦人。",
+    },
+    phraseIds: ["title-05", "title-01", "open-10", "point-02", "point-08", "argue-10", "end-01"],
+    genre: "议论文",
+    genreReason:
+      "题干只要求写议论性文章；三个主题词适合按题干顺序逐项展开的议论文，不需要写成对策文。",
+  },
+  {
+    drillId: "zj-2023",
+    province: "zhejiang-a",
+    questionKey: "zhejiang-a-2023/q3",
+    year: 2023,
+    themeType: "单主题多维度",
+    keywords: {
+      a: "择业观",
+      b: "个人需要与社会需要",
+      c: "高质量就业",
+    },
+    referenceId: "q3-r1",
+    referenceTitle: "平实之心促择业 凝心聚力稳就业",
+    referenceThesis:
+      "个人需要与社会需要并非对立；青年择业应在尊重自由的同时兼顾社会价值，并以教育适配与政策保障托底。",
+    referencePoints: [
+      {
+        text: "尊重择业自由，同时兼顾社会价值。",
+        quote: "尊重择业自由的同时应兼顾社会价值。",
+      },
+      {
+        text: "就业教育与时俱进，满足教育与现实的适配。",
+        quote: "就业教育应与时俱进，满足教育与现实的适配。",
+      },
+      {
+        text: "加强就业优先战略引领，为青年就业护航。",
+        quote: "加强就业优先战略引领，充分保障高质量就业。",
+      },
+    ],
+    checks: [
+      "标题是否同时回应「择业」与「就业」两个落点？",
+      "总论点是否避免把「收入稳定」与「基层成就感」写成非此即彼？",
+      "三条分论点是否分别落到择业观、就业教育、就业政策？",
+      "每条分论点是否有材料支撑，并回扣青年就业？",
+      "结尾是否回扣「选出精彩、赢得未来」？",
+    ],
+    note:
+      "单主题多维度：题干两组现象只是引子，参考范文从择业观、就业教育、就业政策三个维度展开，不制造「收入稳定 vs 基层成就感」的虚假对立。",
+    chunks: [
+      { text: "关于就业，", role: null },
+      {
+        text: "一方面，把“收入”“舒适”“稳定”等因素作为评价工作好坏首要标准的大学生比例有所提高；",
+        role: "topic",
+      },
+      {
+        text: "另一方面，也有越来越多的大学毕业生选择去基层“吃苦”，而这些年轻人在谈感受时，多用“成就感”“开心”“骄傲”“满足”“值得”这样的词。",
+        role: "topic",
+      },
+      { text: "对此，你有怎样的思考？", role: null },
+      { text: "结合给定资料，", role: "material" },
+      { text: "联系实际，", role: "limit" },
+      { text: "自选角度，", role: "limit" },
+      { text: "自拟题目，", role: "limit" },
+      { text: "写一篇议论性文章。", role: "task" },
+      { text: "（50分）", role: null },
+    ],
+    opening: {
+      text: "“个人需要”与“社会需要”在择业中并非对立面，青年应在理性规划中兼顾个人价值与社会价值。",
+      quote: "“个人需要”与“社会需要”在择业中并非对立面",
+    },
+    ending: {
+      text: "在好政策与优质教育的托举下，每个年轻人都能选出精彩，赢得未来。",
+      quote: "每个年轻人都能选出精彩，赢得未来",
+    },
+    phraseIds: ["title-07", "title-08", "open-05", "point-09", "point-10", "argue-04", "end-09"],
+    genre: "议论文",
+    genreReason:
+      "题干只要求写议论性文章；「择业观—就业教育—就业政策」适合「为什么 + 怎么办」的议论文，不宜写成单一对策文。",
+  },
+  {
+    drillId: "zj-2024",
+    province: "zhejiang-a",
+    questionKey: "zhejiang-a-2024/q3",
+    year: 2024,
+    themeType: "单主题多维度",
+    keywords: { a: "科技", b: "造福社会", c: "服务人民" },
+    referenceId: "q3-r1",
+    referenceTitle: "科技造福社会",
+    referenceThesis:
+      "科技既要推动产业升级，也要改善民生，最终以自主创新和场景落地回应人民需要、造福社会。",
+    referencePoints: [
+      {
+        text: "科技赋能产业升级，提升竞争力与经济效益。",
+        quote:
+          "我们要将科技应用于各类产业，推动产业升级，提升竞争力及经济效益",
+      },
+      {
+        text: "科技改善民生，提升公共服务与生活品质。",
+        quote: "我们还要将科技用于改善民生，提升公共服务和生活品质",
+      },
+      {
+        text: "回应人民需要，加强自主创新并推动技术落地。",
+        quote:
+          "科技最重要的是回应人民的需要和呼唤，既要不断加强自主创新，也要推动技术落地，丰富应用场景。",
+      },
+    ],
+    checks: [
+      "标题是否直接点明「科技造福社会」这一主旨？",
+      "总论点是否同时覆盖产业升级与改善民生，而不是只写技术本身？",
+      "三条分论点是否分别落到产业、民生、自主创新与落地？",
+      "每条分论点是否有材料支撑，并回扣「服务人民」？",
+      "结尾是否回扣科技强国与为民导向？",
+    ],
+    note:
+      "单主题多维度：题干只要求围绕资料主旨，参考范文主旨是「科技造福社会」；不把大作文窄化成数字乡村单一话题。",
+    chunks: [
+      { text: "结合给定资料，", role: "material" },
+      { text: "围绕资料主旨，", role: "topic" },
+      { text: "联系实际，", role: "limit" },
+      { text: "自选角度，", role: "limit" },
+      { text: "自拟题目，", role: "limit" },
+      { text: "写一篇议论性文章。", role: "task" },
+      { text: "（50分）", role: null },
+    ],
+    opening: {
+      text: "“科学研究既要追求知识和真理，也要服务于经济社会发展和广大人民群众。”科技的价值，最终要落到人民的美好生活上。",
+      quote:
+        "科学研究既要追求知识和真理，也要服务于经济社会发展和广大人民群众。",
+    },
+    ending: {
+      text: "科技兴则民族兴，科技强则国家强；坚持为民导向，科技必将赢得光明的未来。",
+      quote: "科技兴则民族兴，科技强则国家强。",
+    },
+    phraseIds: ["title-04", "open-04", "point-12", "point-07", "argue-06", "end-11"],
+    genre: "议论文",
+    genreReason:
+      "题干只要求写议论性文章；「科技造福社会」适合从产业、民生、创新三个维度展开的议论文。",
+  },
+  {
+    drillId: "zj-2025",
+    province: "zhejiang-a",
+    questionKey: "zhejiang-a-2025/q3",
+    year: 2025,
+    themeType: "单主题多维度",
+    keywords: {
+      a: "生产性服务业",
+      b: "新质生产力",
+      c: "高质量发展",
+    },
+    referenceId: "q3-r2",
+    referenceTitle: "善筑服务之基 厚植科创之能",
+    referenceThesis:
+      "做强多层次生产性服务业，推动服务体系与科创产业深度耦合，是培育壮大新质生产力、推动高质量发展的必由之路。",
+    referencePoints: [
+      {
+        text: "做强研发设计与运营运维服务，筑牢创新起点与产业底盘。",
+        quote:
+          "做强研发设计与运营运维服务，为新质生产力筑牢创新起点与产业底盘。",
+      },
+      {
+        text: "做强专业技术服务，打通科技成果转化通道。",
+        quote: "做强专业技术服务，打通科技成果向现实生产力转化通道。",
+      },
+      {
+        text: "做强产业金融服务，为新质生产力注入资本活水。",
+        quote:
+          "做强适配科创发展的产业金融服务，为新质生产力注入资本活水。",
+      },
+    ],
+    checks: [
+      "标题是否同时出现「生产性服务业」与「新质生产力」？",
+      "总论点是否把生产性服务业落到新质生产力 / 高质量发展，而不是泛谈服务业？",
+      "三条分论点是否分别落到研发运维、专业技术、产业金融？",
+      "每条分论点是否有材料支撑，并回扣新质生产力？",
+      "结尾是否回扣「全链条协同」与两业融合？",
+    ],
+    note:
+      "单主题多维度：q3-r2 完整范文含研发设计与运营运维、专业技术、产业金融、物流供应链四个维度；训练按三段结构只取前三维，第四维可在成文时替换或补充，不能据此认为原范文只有三点。",
+    chunks: [
+      { text: "结合给定资料，", role: "material" },
+      {
+        text: "围绕“做强生产性服务业，赋能新质生产力发展”话题，",
+        role: "topic",
+      },
+      { text: "自选角度，", role: "limit" },
+      { text: "自拟题目，", role: "limit" },
+      { text: "写一篇议论性文章。", role: "task" },
+      { text: "（50分）", role: null },
+    ],
+    opening: {
+      text: "“积力之所举，则无不胜也；众智之所为，则无不成也。”做强生产性服务业，需要全链条协同。",
+      quote: "“积力之所举，则无不胜也；众智之所为，则无不成也。”",
+    },
+    ending: {
+      text: "以研发运维夯实根基，以技术服务破除堵点，以金融服务提供支撑，以物流服务畅通链条。",
+      quote:
+        "以研发运维夯实根基，以技术服务破除堵点，以金融服务提供支撑，以物流服务畅通链条",
+    },
+    phraseIds: ["title-03", "title-02", "open-02", "point-11", "point-12", "effect-01", "end-10"],
+    genre: "议论文",
+    genreReason:
+      "题干只要求写议论性文章；参考范文按服务维度并列展开，适合「为什么 + 怎么办」的议论文，C 落点写新质生产力与高质量发展。",
+  },
+  {
+    drillId: "zj-2026",
+    province: "zhejiang-a",
+    questionKey: "zhejiang-a-2026/q3",
+    year: 2026,
+    themeType: "单主题多维度",
+    keywords: {
+      a: "电力自由",
+      b: "产业竞争优势",
+      c: "新质生产力",
+    },
+    referenceId: "q3-r1",
+    referenceTitle: "以“电力自由”筑牢产业竞争新优势",
+    referenceThesis:
+      "“电力自由”通过低价稳定的要素供给、充沛高质量的升级支撑和成熟技术的全球输出，把电力优势转化为产业竞争优势。",
+    referencePoints: [
+      {
+        text: "低价、稳定的电力供应为实体经济降本增效。",
+        quote:
+          "“电力自由”带来的产业竞争优势，体现在低价、稳定的电力供应，为实体经济直接降本增效，增强市场竞争力。",
+      },
+      {
+        text: "充沛、高质量的电力供应护航产业结构升级和新质生产力。",
+        quote:
+          "“电力自由”带来的产业竞争优势，体现在充沛、高质量的电力供应，护航产业结构升级和发展新质生产力，激活创新动能。",
+      },
+      {
+        text: "成熟电力技术体系助力绿电产品出口，形成全球供应链优势。",
+        quote:
+          "“电力自由”带来的产业竞争优势，体现在成熟的电力技术体系，助力绿电认证产品出口，并转化为中国电力供应链全球布局的竞争优势。",
+      },
+    ],
+    checks: [
+      "标题是否同时出现「电力自由」与「产业竞争优势」？",
+      "总论点是否写出「电力自由 → 产业竞争优势」的因果链，而不是罗列浙江电力成绩？",
+      "三条分论点是否分别落到低价稳定、高质量供给、技术体系与全球竞争？",
+      "每条分论点是否有材料支撑，并回扣产业竞争优势？",
+      "结尾是否回扣「稳、优、绿、智」与新质生产力？",
+    ],
+    note:
+      "单主题多维度：q3-r1 用「低价稳定→降本增效」「高质量→产业升级」「技术体系→全球竞争」三层回应因果链；q3-r2 保留为第二参考，偏重自主 / 自由 / 自觉的辩证关系。",
+    chunks: [
+      { text: "结合给定资料，", role: "material" },
+      {
+        text: "围绕“‘电力自由’带来产业竞争优势”话题，",
+        role: "topic",
+      },
+      { text: "联系实际，", role: "limit" },
+      { text: "自选角度，", role: "limit" },
+      { text: "自拟题目，", role: "limit" },
+      { text: "写一篇议论性文章。", role: "task" },
+      { text: "（50分）", role: null },
+    ],
+    opening: {
+      text: "在高质量发展成为时代主题的当下，“电力自由”已成为塑造区域乃至国家产业核心竞争力的关键所在。",
+      quote:
+        "在高质量发展成为时代主题的当下，“电力自由”已成为塑造区域乃至国家产业核心竞争力的关键所在。",
+    },
+    ending: {
+      text: "持续巩固和深化涵盖稳、优、绿、智的“电力自由”，是赋能新质生产力、塑造发展新动能的关键所在。",
+      quote:
+        "持续巩固和深化涵盖稳、优、绿、智的“电力自由”，是赋能新质生产力、塑造发展新动能的关键所在。",
+    },
+    phraseIds: ["title-01", "title-03", "open-02", "point-11", "point-12", "effect-09", "end-10"],
+    genre: "议论文",
+    genreReason:
+      "题干只要求写议论性文章；「电力自由→产业竞争优势」适合按三条竞争维度展开的议论文，C 落点写新质生产力。",
   },
 ];
 
@@ -534,8 +864,27 @@ export function findShenlunEssayDrill(
 
 export function shenlunEssayDrillByYear(
   year: number,
+  province: ShenlunBankProvince,
 ): ShenlunEssayDrill | null {
-  return SHENLUN_ESSAY_DRILLS.find((drill) => drill.year === year) ?? null;
+  return (
+    SHENLUN_ESSAY_DRILLS.find(
+      (drill) => drill.year === year && drill.province === province,
+    ) ?? null
+  );
+}
+
+/** 当前省训练题；江苏 6 道 Q4、浙江 5 道 Q3。 */
+export function shenlunEssayDrillsByProvince(
+  province: ShenlunBankProvince,
+): ShenlunEssayDrill[] {
+  return SHENLUN_ESSAY_DRILLS.filter((drill) => drill.province === province);
+}
+
+/** 参考提纲来源标签：江苏沿用袁东版范文，浙江为粉笔参考答案。 */
+export function shenlunEssayReferenceSourceLabel(
+  province: ShenlunBankProvince,
+): string {
+  return province === "jiangsu-a" ? "袁东版范文" : "粉笔参考答案";
 }
 
 export function shenlunEssayThemeIndex(

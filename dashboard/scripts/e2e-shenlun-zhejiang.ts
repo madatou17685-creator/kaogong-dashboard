@@ -58,6 +58,9 @@ const TARGET_JS_KEY = "kg:shenlun-hub:v1:target";
 const TARGET_ZJ_KEY = "kg:shenlun-hub:v1:target:zhejiang-a";
 const ERRORS_KEY = "kg:shenlun-hub:v1:errors";
 const ANNOTATION_KEY = "kg:shenlun-annotation:v1";
+const TRAIN_KEY = "kg:shenlun-essay-train:v1";
+const TEMPLATE_KEY = "kg:shenlun-template:v1";
+const OUTLINE_KEY = "kg:shenlun-essay-outline:v1";
 const ZJ_Q1 = "/shenlun/q/zhejiang-a-2026/q1";
 const ZJ_Q2 = "/shenlun/q/zhejiang-a-2026/q2";
 const ANNOTATION_QUOTE = "工厂“停三开四”成为常态";
@@ -272,6 +275,43 @@ async function clickSelector(cdp: Cdp, selector: string): Promise<boolean> {
       const el = document.querySelector(${JSON.stringify(selector)});
       if (!(el instanceof HTMLElement)) return false;
       el.click();
+      return true;
+    })()`,
+  );
+}
+
+async function setFieldValue(
+  cdp: Cdp,
+  selector: string,
+  value: string,
+): Promise<boolean> {
+  return evaluate<boolean>(
+    cdp,
+    `(() => {
+      const el = document.querySelector(${JSON.stringify(selector)});
+      if (!(el instanceof HTMLInputElement || el instanceof HTMLTextAreaElement)) return false;
+      const proto = el instanceof HTMLTextAreaElement
+        ? HTMLTextAreaElement.prototype
+        : HTMLInputElement.prototype;
+      const setter = Object.getOwnPropertyDescriptor(proto, "value")?.set;
+      if (!setter) return false;
+      setter.call(el, ${JSON.stringify(value)});
+      el.dispatchEvent(new Event("input", { bubbles: true }));
+      el.dispatchEvent(new Event("change", { bubbles: true }));
+      return true;
+    })()`,
+  );
+}
+
+async function clickButtonText(cdp: Cdp, text: string): Promise<boolean> {
+  return evaluate<boolean>(
+    cdp,
+    `(() => {
+      const button = [...document.querySelectorAll("button")].find(
+        (item) => (item.textContent ?? "").trim().includes(${JSON.stringify(text)}),
+      );
+      if (!(button instanceof HTMLElement)) return false;
+      button.click();
       return true;
     })()`,
   );
@@ -496,6 +536,12 @@ async function main(): Promise<void> {
       checkTrue(step, "整卷 10 年 / 5 完整 / 5 部分", hub.body.includes("整卷10年（5套完整+5份部分卷）"));
       checkTrue(step, "浙江选项显示 15 题 / 5 套完整", hub.zjText.includes("15题") && hub.zjText.includes("5套完整"));
       check(step, "不出现 43 题分母", hub.body.includes("43题"), false);
+      check(
+        step,
+        "江苏不显示浙江考情卡",
+        await evaluate<number>(cdp, 'document.querySelectorAll("[data-shenlun-province-guide]").length'),
+        0,
+      );
     }
 
     // 2. 点击切到浙江
@@ -516,7 +562,7 @@ async function main(): Promise<void> {
       checkTrue(step, "浙江标题", body.includes("浙江A类真题题库"));
       checkTrue(step, "题库 15 题", body.includes("题库15题"));
       checkTrue(step, "整卷 5 年 / 5 完整 / 0 部分", body.includes("整卷5年（5套完整+0份部分卷）"));
-      check(step, "无 2022", body.includes("2022"), false);
+      checkTrue(step, "2022 缺卷说明", body.includes("2022年浙江A卷粉笔题库未收录"));
       check(step, "无 43 题分母", body.includes("43题"), false);
       checkTrue(
         step,
@@ -529,7 +575,31 @@ async function main(): Promise<void> {
         "方法论共用说明",
         await evaluate<boolean>(cdp, 'document.querySelector("[data-shenlun-method-shared]") !== null'),
       );
-      checkTrue(step, "大作文入口明确待补", body.includes("浙江大作文专项待补"));
+      checkTrue(
+        step,
+        "考情卡就绪",
+        await evaluate<boolean>(cdp, 'document.querySelector(\'[data-shenlun-province-guide="zhejiang-a"]\') !== null'),
+      );
+      for (const text of [
+        "浙江A考情",
+        "5卷",
+        "15题",
+        "每卷3题·总分100",
+        "年份：2021、2023、2024、2025、2026",
+        "分值结构：20/30/50",
+        "归纳概括1",
+        "综合分析1",
+        "公文写作8",
+        "综合写作5",
+        "Q3·50分·1000–1200字",
+        "复习建议（非官方备考要求）",
+        "公文/短评题库",
+        "2022年浙江A卷粉笔题库未收录",
+      ]) {
+        checkTrue(step, `考情卡含「${text}」`, body.includes(text));
+      }
+      checkTrue(step, "大作文入口 5 道浙江 A", body.includes("5道浙江A真题"));
+      check(step, "不再显示浙江专项待补", body.includes("浙江大作文专项待补"), false);
     }
 
     // 3. 浙江题库
@@ -601,6 +671,500 @@ async function main(): Promise<void> {
       check(step, "每卷 3 题", papers.rows.filter((row) => row.includes("收录3题")).length, 5);
       checkTrue(step, "5 个年份 / 5 完整", papers.body.includes("5个年份·完整5套+部分0份"));
       check(step, "无 2022", papers.body.includes("2022"), false);
+    }
+
+    // 5. 浙江作文页：5 张 Q3 卡、无江苏与跨省例题
+    {
+      const step = makeStep(
+        "/shenlun/essay?province=zhejiang-a",
+        "5 张浙江 Q3 卡 / 无江苏与跨省例题",
+      );
+      steps.push(step);
+      checkTrue(
+        step,
+        "打开浙江作文页",
+        await navigate(cdp, args.base, "/shenlun/essay?province=zhejiang-a"),
+      );
+      checkTrue(
+        step,
+        "作文页就绪",
+        await waitForCondition(
+          cdp,
+          'document.querySelector("[data-shenlun-essay-page]") !== null',
+          10_000,
+        ),
+      );
+      checkTrue(step, "展开第一张卡", await clickSelector(cdp, "[data-shenlun-essay-toggle]"));
+      checkTrue(
+        step,
+        "训练链接出现",
+        await waitForCondition(
+          cdp,
+          'document.querySelector("[data-shenlun-essay-train-link]") !== null',
+          5_000,
+        ),
+      );
+      const essay = await evaluate<{
+        count: number;
+        ids: string[];
+        keys: string[];
+        cross: number;
+        trainHref: string | null;
+        body: string;
+      }>(
+        cdp,
+        `(() => ({
+          count: document.querySelectorAll("[data-shenlun-essay-card]").length,
+          ids: [...document.querySelectorAll("[data-shenlun-essay-card]")].map((el) => el.getAttribute("data-shenlun-essay-question-id") ?? ""),
+          keys: [...document.querySelectorAll("[data-shenlun-essay-card]")].map((el) => el.getAttribute("data-shenlun-essay-question-key") ?? ""),
+          cross: document.querySelectorAll("[data-shenlun-essay-cross]").length,
+          trainHref: document.querySelector("[data-shenlun-essay-train-link]")?.getAttribute("href") ?? null,
+          body: document.body.innerText.replace(/\\s+/gu, ""),
+        }))()`,
+      );
+      check(step, "作文卡数量", essay.count, 5);
+      check(step, "全部是 Q3", essay.ids, ["q3", "q3", "q3", "q3", "q3"]);
+      check(step, "全部是浙江题", essay.keys.every((key) => key.startsWith("zhejiang-a-")), true);
+      check(step, "跨省例题数量", essay.cross, 0);
+      checkTrue(step, "标题 5 道浙江 A", essay.body.includes("5道浙江A真题"));
+      check(step, "不出现 6 道江苏 A", essay.body.includes("6道江苏A"), false);
+      checkTrue(
+        step,
+        "训练链接保留 province + question",
+        (essay.trainHref ?? "").includes("province=zhejiang-a") &&
+          (essay.trainHref ?? "").includes("question=zhejiang-a-2026%2Fq3"),
+      );
+      const kpi = await evaluate<string>(
+        cdp,
+        `(document.querySelector('[data-shenlun-essay-kpi="outline"]')?.textContent ?? "").replace(/\\s+/gu, "")`,
+      );
+      checkTrue(step, "提纲分母 /5", kpi.includes("/5"));
+    }
+
+    // 6. 浙江三步训练 + 刷新恢复
+    {
+      const step = makeStep(
+        "/shenlun/essay/train?province=zhejiang-a&question=zhejiang-a-2026/q3",
+        "三步判定 / 5 道分母 / 刷新恢复",
+      );
+      steps.push(step);
+      checkTrue(
+        step,
+        "打开浙江训练",
+        await navigate(
+          cdp,
+          args.base,
+          "/shenlun/essay/train?province=zhejiang-a&question=zhejiang-a-2026/q3",
+        ),
+      );
+      checkTrue(
+        step,
+        "训练页就绪",
+        await waitForCondition(
+          cdp,
+          'document.querySelector("[data-shenlun-essay-train-page]") !== null',
+          10_000,
+        ),
+      );
+      let body = await normalizedBody(cdp);
+      checkTrue(step, "默认落到 2026 Q3", body.includes("2026年·浙江AQ3"));
+      checkTrue(step, "分母 5", body.includes("已完成0/5"));
+      // 等客户端 hydration 完成，避免 SSR 按钮存在但事件未挂载。
+      await sleep(800);
+
+      checkTrue(step, "第 1 步选单主题多维度", await clickSelector(cdp, '[data-shenlun-essay-step1="1"]'));
+      checkTrue(
+        step,
+        "第 1 步判对",
+        await waitForCondition(cdp, 'document.body.innerText.includes("判对了")', 5_000),
+      );
+      checkTrue(step, "进入第 2 步", await clickButtonText(cdp, "下一步 · 圈题干"));
+      checkTrue(
+        step,
+        "圈选界面出现",
+        await waitForCondition(cdp, 'document.querySelector(\'[data-shenlun-essay-role="material"]\') !== null', 5_000),
+      );
+      for (const [role, chunks] of [
+        ["material", [0]],
+        ["topic", [1]],
+        ["limit", [2, 3, 4]],
+        ["task", [5]],
+      ] as const) {
+        checkTrue(step, `选角色 ${role}`, await clickSelector(cdp, `[data-shenlun-essay-role="${role}"]`));
+        for (const index of chunks) {
+          checkTrue(
+            step,
+            `圈 chunk ${index}`,
+            await clickSelector(cdp, `[data-shenlun-essay-chunk="${index}"]`),
+          );
+        }
+      }
+      checkTrue(step, "检查圈选", await clickButtonText(cdp, "检查圈选"));
+      checkTrue(
+        step,
+        "圈选判对",
+        await waitForCondition(cdp, 'document.body.innerText.includes("判对了")', 5_000),
+      );
+      checkTrue(step, "进入第 3 步", await clickButtonText(cdp, "下一步 · 定骨架"));
+      checkTrue(
+        step,
+        "第 3 步选单主题多维度骨架",
+        await clickSelector(cdp, '[data-shenlun-essay-step3="0"]'),
+      );
+      checkTrue(step, "看拆题总结", await clickButtonText(cdp, "看拆题总结"));
+      checkTrue(
+        step,
+        "总结出现参考标题",
+        await waitForCondition(
+          cdp,
+          `document.body.innerText.includes("以“电力自由”筑牢产业竞争新优势")`,
+          5_000,
+        ),
+      );
+      body = await normalizedBody(cdp);
+      for (const text of [
+        "低价稳定的要素供给",
+        "低价、稳定的电力供应为实体经济降本增效。",
+        "充沛、高质量的电力供应护航产业结构升级和新质生产力。",
+        "持续巩固和深化涵盖稳、优、绿、智的“电力自由”",
+      ]) {
+        checkTrue(step, `训练总结含「${text}」`, body.includes(text));
+      }
+      checkTrue(
+        step,
+        "统计 1/5",
+        await waitForCondition(cdp, 'document.body.innerText.replace(/\\s+/gu, "").includes("已完成1/5")', 5_000),
+      );
+      const trainStore = await readStorage<{
+        entries?: Record<string, { step1?: { passed?: boolean }; step2?: { passed?: boolean }; step3?: { passed?: boolean } }>;
+      }>(cdp, TRAIN_KEY);
+      const zjEntry = trainStore?.entries?.["zhejiang-a-2026/q3"];
+      check(step, "三步已记录", [zjEntry?.step1?.passed, zjEntry?.step2?.passed, zjEntry?.step3?.passed], [true, true, true]);
+      const progressBefore = await readStorage<{ attempts?: Record<string, unknown[]> }>(cdp, PROGRESS_KEY);
+      check(step, "训练不生成正式 attempt", progressBefore?.attempts?.["zhejiang-a-2026/q3"] ?? null, null);
+
+      await reload(cdp);
+      checkTrue(
+        step,
+        "刷新后统计仍 1/5",
+        await waitForCondition(cdp, 'document.body.innerText.replace(/\\s+/gu, "").includes("已完成1/5")', 10_000),
+      );
+      body = await normalizedBody(cdp);
+      checkTrue(step, "刷新后仍选中 2026 Q3", body.includes("2026年·浙江AQ3"));
+    }
+
+    // 7. 非法 / 跨省 question 回退
+    {
+      const step = makeStep("/shenlun/essay/train", "非法 / 跨省 question 回退默认题");
+      steps.push(step);
+      checkTrue(
+        step,
+        "浙江带江苏 question",
+        await navigate(
+          cdp,
+          args.base,
+          "/shenlun/essay/train?province=zhejiang-a&question=jiangsu-a-2025/q4",
+        ),
+      );
+      checkTrue(
+        step,
+        "浙江回退 2026 Q3",
+        await waitForCondition(
+          cdp,
+          `document.querySelector('[data-shenlun-essay-train-question="zhejiang-a-2026/q3"]')?.getAttribute("aria-pressed") === "true"`,
+          10_000,
+        ),
+      );
+      checkTrue(
+        step,
+        "江苏带浙江 question",
+        await navigate(
+          cdp,
+          args.base,
+          "/shenlun/essay/train?question=zhejiang-a-2026/q3",
+        ),
+      );
+      checkTrue(
+        step,
+        "江苏回退 2026 Q4",
+        await waitForCondition(
+          cdp,
+          `document.querySelector('[data-shenlun-essay-train-question="jiangsu-a-2026/q4"]')?.getAttribute("aria-pressed") === "true"`,
+          10_000,
+        ),
+      );
+      const body = await normalizedBody(cdp);
+      checkTrue(step, "江苏分母 6", body.includes("已完成0/6"));
+      check(step, "江苏不出现浙江题", body.includes("zhejiang-a-2026/q3"), false);
+    }
+
+    // 8. 浙江模板：填槽 / 套提纲 / 刷新恢复
+    {
+      const step = makeStep(
+        "/shenlun/template?province=zhejiang-a&question=zhejiang-a-2026/q3",
+        "模板深链 / 填槽 / 套提纲 / 隔离",
+      );
+      steps.push(step);
+      checkTrue(
+        step,
+        "打开浙江模板",
+        await navigate(
+          cdp,
+          args.base,
+          "/shenlun/template?province=zhejiang-a&question=zhejiang-a-2026/q3",
+        ),
+      );
+      checkTrue(
+        step,
+        "模板页就绪",
+        await waitForCondition(cdp, 'document.querySelector("[data-shenlun-template-page]") !== null', 10_000),
+      );
+      checkTrue(
+        step,
+        "深链选中 2026 Q3",
+        await waitForCondition(
+          cdp,
+          `document.querySelector("[data-shenlun-template-question]")?.value === "zhejiang-a-2026/q3"`,
+          10_000,
+        ),
+      );
+      checkTrue(
+        step,
+        "模板槽位就绪",
+        await waitForCondition(
+          cdp,
+          'document.querySelector(\'[data-shenlun-template-field="title"]\') !== null',
+          10_000,
+        ),
+      );
+      const title = "以电力自由筑牢产业优势";
+      const thesis = "电力自由通过稳定供给与技术输出，把要素优势转化为产业竞争优势。";
+      const points = [
+        "以低价稳定电力为实体经济降本增效。",
+        "以高质量电力护航产业升级与新质生产力。",
+        "以成熟电力技术体系赢得全球竞争主动。",
+      ];
+      checkTrue(step, "填标题", await setFieldValue(cdp, '[data-shenlun-template-field="title"]', title));
+      checkTrue(step, "填总论点", await setFieldValue(cdp, '[data-shenlun-template-field="thesis"]', thesis));
+      for (let index = 0; index < points.length; index += 1) {
+        checkTrue(
+          step,
+          `填分论点 ${index + 1}`,
+          await setFieldValue(
+            cdp,
+            `[data-shenlun-template-field="point-${index + 1}"]`,
+            points[index]!,
+          ),
+        );
+      }
+      checkTrue(step, "点套到提纲", await clickSelector(cdp, "[data-shenlun-template-apply]"));
+      checkTrue(
+        step,
+        "套提纲成功",
+        await waitForCondition(cdp, 'document.body.innerText.includes("已套到本题提纲")', 5_000),
+      );
+      const outlineStore = await readStorage<{
+        outlines?: Record<string, { title?: string; thesis?: string; points?: string[] }>;
+      }>(cdp, OUTLINE_KEY);
+      check(step, "浙江提纲标题", outlineStore?.outlines?.["zhejiang-a-2026/q3"]?.title, title);
+      check(step, "江苏 2025 Q4 无提纲", outlineStore?.outlines?.["jiangsu-a-2025/q4"] ?? null, null);
+      check(step, "浙江 2025 Q3 无提纲", outlineStore?.outlines?.["zhejiang-a-2025/q3"] ?? null, null);
+      const templateStore = await readStorage<{
+        drafts?: Record<string, { values?: Record<string, string> }>;
+      }>(cdp, TEMPLATE_KEY);
+      const draftKey = Object.keys(templateStore?.drafts ?? {}).find((key) =>
+        key.includes("zhejiang-a-2026/q3"),
+      );
+      check(step, "模板 draft 已保存", Boolean(draftKey), true);
+      checkTrue(
+        step,
+        "模板 draft 含标题",
+        templateStore?.drafts?.[draftKey ?? ""]?.values?.title === title,
+      );
+      checkTrue(
+        step,
+        "链接保留 province + question",
+        await evaluate<boolean>(
+          cdp,
+          `[...document.querySelectorAll("a")].some((a) => {
+            const href = a.getAttribute("href") ?? "";
+            return href.includes("province=zhejiang-a") && href.includes("question=zhejiang-a-2026%2Fq3");
+          })`,
+        ),
+      );
+      await reload(cdp);
+      checkTrue(
+        step,
+        "刷新后模板恢复",
+        await waitForCondition(
+          cdp,
+          `document.querySelector('[data-shenlun-template-field="title"]')?.value === ${JSON.stringify(title)}`,
+          10_000,
+        ),
+      );
+
+      checkTrue(
+        step,
+        "浙江模板带江苏 question",
+        await navigate(
+          cdp,
+          args.base,
+          "/shenlun/template?province=zhejiang-a&question=jiangsu-a-2025/q4",
+        ),
+      );
+      checkTrue(
+        step,
+        "浙江模板回退 Q3",
+        await waitForCondition(
+          cdp,
+          `document.querySelector("[data-shenlun-template-question]")?.value === "zhejiang-a-2026/q3"`,
+          10_000,
+        ),
+      );
+      checkTrue(
+        step,
+        "江苏模板带浙江 question",
+        await navigate(
+          cdp,
+          args.base,
+          "/shenlun/template?question=zhejiang-a-2026/q3",
+        ),
+      );
+      checkTrue(
+        step,
+        "江苏模板回退 Q4",
+        await waitForCondition(
+          cdp,
+          `document.querySelector("[data-shenlun-template-question]")?.value === "jiangsu-a-2026/q4"`,
+          10_000,
+        ),
+      );
+      const jiangsuTitle = await evaluate<string>(
+        cdp,
+        `document.querySelector('[data-shenlun-template-field="title"]')?.value ?? ""`,
+      );
+      check(step, "江苏未串入浙江模板", jiangsuTitle, "");
+    }
+
+    // 9. 训练页进入浙江正式作答
+    {
+      const step = makeStep(
+        "/shenlun/q/zhejiang-a-2026/q3",
+        "训练入口进入正式作答且不生成 attempt",
+      );
+      steps.push(step);
+      checkTrue(
+        step,
+        "回浙江训练",
+        await navigate(
+          cdp,
+          args.base,
+          "/shenlun/essay/train?province=zhejiang-a&question=zhejiang-a-2026/q3",
+        ),
+      );
+      checkTrue(
+        step,
+        "切到上手写",
+        await waitForCondition(cdp, 'document.querySelector(\'[data-shenlun-essay-train-tab="write"]\') !== null', 10_000) &&
+          (await clickSelector(cdp, '[data-shenlun-essay-train-tab="write"]')),
+      );
+      checkTrue(
+        step,
+        "正式作答入口就绪",
+        await waitForCondition(cdp, 'document.querySelector("[data-shenlun-essay-train-formal]") !== null', 5_000),
+      );
+      checkTrue(step, "点正式作答", await clickSelector(cdp, "[data-shenlun-essay-train-formal]"));
+      checkTrue(
+        step,
+        "进入浙江 Q3 作答页",
+        await waitForCondition(
+          cdp,
+          'location.pathname === "/shenlun/q/zhejiang-a-2026/q3"',
+          10_000,
+        ),
+      );
+      const body = await normalizedBody(cdp);
+      checkTrue(step, "显示浙江 A", body.includes("浙江A"));
+      checkTrue(step, "显示第三题", body.includes("第三题"));
+      checkTrue(step, "50 分", body.includes("50分"));
+      checkTrue(step, "1000-1200 字", body.includes("1000-1200字"));
+      const progress = await readStorage<{ attempts?: Record<string, unknown[]> }>(cdp, PROGRESS_KEY);
+      check(step, "仍无正式 attempt", progress?.attempts?.["zhejiang-a-2026/q3"] ?? null, null);
+    }
+
+    // 10. 两省训练 / 模板隔离
+    {
+      const step = makeStep("/shenlun/essay/train", "江苏 6 / 浙江 5 统计隔离");
+      steps.push(step);
+      checkTrue(step, "打开江苏训练", await navigate(cdp, args.base, "/shenlun/essay/train"));
+      checkTrue(
+        step,
+        "江苏分母 6 且未完成",
+        await waitForCondition(cdp, 'document.body.innerText.replace(/\\s+/gu, "").includes("已完成0/6")', 10_000),
+      );
+      check(
+        step,
+        "江苏不出现浙江训练题",
+        await evaluate<number>(
+          cdp,
+          `document.querySelectorAll('[data-shenlun-essay-train-question^="zhejiang-a-"]').length`,
+        ),
+        0,
+      );
+      const trainStore = await readStorage<{ entries?: Record<string, unknown> }>(cdp, TRAIN_KEY);
+      check(step, "浙江 2026 Q3 记录仍在", Boolean(trainStore?.entries?.["zhejiang-a-2026/q3"]), true);
+      check(step, "江苏 2025 Q4 无记录", trainStore?.entries?.["jiangsu-a-2025/q4"] ?? null, null);
+      check(step, "浙江 2025 Q3 无记录", trainStore?.entries?.["zhejiang-a-2025/q3"] ?? null, null);
+      const outlineStore = await readStorage<{ outlines?: Record<string, unknown> }>(cdp, OUTLINE_KEY);
+      check(step, "浙江提纲保留", Boolean(outlineStore?.outlines?.["zhejiang-a-2026/q3"]), true);
+      check(step, "江苏 2025 Q4 提纲未生成", outlineStore?.outlines?.["jiangsu-a-2025/q4"] ?? null, null);
+
+      checkTrue(step, "打开江苏作文页", await navigate(cdp, args.base, "/shenlun/essay"));
+      checkTrue(
+        step,
+        "江苏作文卡就绪",
+        await waitForCondition(cdp, 'document.querySelector("[data-shenlun-essay-page]") !== null', 10_000),
+      );
+      const jiangsuEssay = await evaluate<{
+        count: number;
+        keys: string[];
+        cross: number;
+      }>(
+        cdp,
+        `(() => ({
+          count: document.querySelectorAll("[data-shenlun-essay-card]").length,
+          keys: [...document.querySelectorAll("[data-shenlun-essay-card]")].map((el) => el.getAttribute("data-shenlun-essay-question-key") ?? ""),
+          cross: document.querySelectorAll("[data-shenlun-essay-cross]").length,
+        }))()`,
+      );
+      check(step, "江苏作文 6 道", jiangsuEssay.count, 6);
+      check(step, "江苏全部江苏题", jiangsuEssay.keys.every((key) => key.startsWith("jiangsu-a-")), true);
+      check(step, "江苏 3 道跨省例题", jiangsuEssay.cross, 3);
+    }
+
+    // 11. 作文页移动端冒烟
+    {
+      const step = makeStep("global", "390 作文三页无横向溢出");
+      steps.push(step);
+      await setViewport(cdp, 390, 844, 2);
+      for (const [path, marker] of [
+        ["/shenlun/essay?province=zhejiang-a", "[data-shenlun-essay-page]"],
+        ["/shenlun/essay/train?province=zhejiang-a&question=zhejiang-a-2026/q3", "[data-shenlun-essay-train-page]"],
+        ["/shenlun/template?province=zhejiang-a&question=zhejiang-a-2026/q3", "[data-shenlun-template-page]"],
+      ] as const) {
+        checkTrue(step, `${path} 打开`, await navigate(cdp, args.base, path));
+        checkTrue(
+          step,
+          `${path} 标记就绪`,
+          await waitForCondition(cdp, `document.querySelector('${marker}') !== null`, 10_000),
+        );
+        const width = await evaluate<{ scroll: number; inner: number }>(
+          cdp,
+          `({ scroll: document.documentElement.scrollWidth, inner: window.innerWidth })`,
+        );
+        checkTrue(step, `${path} 无横向溢出`, width.scroll <= width.inner);
+      }
+      await setViewport(cdp, 1440, 900, 1);
     }
 
     // 5. 浙江单题内容

@@ -1,7 +1,7 @@
 import "server-only";
 
 import { cache } from "react";
-import type { ShenlunBankQuestion } from "@kg/tutorial";
+import type { ShenlunBankProvince, ShenlunBankQuestion } from "@kg/tutorial";
 import {
   getShenlunBankManifest,
   getShenlunBankQuestion,
@@ -12,14 +12,15 @@ import type {
 } from "./shenlun-essay-view.ts";
 
 /**
- * 大作文题的 server → client 投影（M29）
+ * 大作文题的 server → client 投影（M29 / M32）
  *
+ * - 先按省过滤 manifest 综合写作题，再加载对应单题视图；
  * - 只带题干、字数、分值、采分点标签与（训练页可选的）给定资料；
  * - 不带 references 的完整范文正文，避免写作前泄露；
  * - /shenlun/essay、/shenlun/essay/train、/shenlun/template 共用。
  */
 
-async function loadEssayEntries(): Promise<{
+async function loadEssayEntries(province: ShenlunBankProvince): Promise<{
   entries: ShenlunBankQuestion[];
   error: string | null;
 }> {
@@ -28,7 +29,11 @@ async function loadEssayEntries(): Promise<{
     return { entries: [], error: manifest.error ?? "题库未就绪。" };
   }
   const essayQuestions = manifest.data.questions
-    .filter((question) => question.questionType === "综合写作")
+    .filter(
+      (question) =>
+        question.province === province &&
+        question.questionType === "综合写作",
+    )
     .sort((left, right) => right.year - left.year);
   const results = await Promise.all(
     essayQuestions.map(async (question) => {
@@ -38,7 +43,9 @@ async function loadEssayEntries(): Promise<{
     }),
   );
   return {
-    entries: results.filter((entry): entry is ShenlunBankQuestion => entry !== null),
+    entries: results.filter(
+      (entry): entry is ShenlunBankQuestion => entry !== null,
+    ),
     error: null,
   };
 }
@@ -59,21 +66,25 @@ function toBaseView(entry: ShenlunBankQuestion): ShenlunEssayQuestionView {
 }
 
 export const loadShenlunEssayQuestionViews = cache(
-  async (): Promise<{
+  async (
+    province: ShenlunBankProvince,
+  ): Promise<{
     questions: ShenlunEssayQuestionView[];
     error: string | null;
   }> => {
-    const { entries, error } = await loadEssayEntries();
+    const { entries, error } = await loadEssayEntries(province);
     return { questions: entries.map(toBaseView), error };
   },
 );
 
 export const loadShenlunEssayTrainQuestionViews = cache(
-  async (): Promise<{
+  async (
+    province: ShenlunBankProvince,
+  ): Promise<{
     questions: ShenlunEssayTrainQuestionView[];
     error: string | null;
   }> => {
-    const { entries, error } = await loadEssayEntries();
+    const { entries, error } = await loadEssayEntries(province);
     return {
       questions: entries.map((entry) => ({
         ...toBaseView(entry),

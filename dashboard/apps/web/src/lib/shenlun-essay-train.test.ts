@@ -3,6 +3,7 @@ import assert from "node:assert/strict";
 import {
   SHENLUN_ESSAY_DRILLS,
   findShenlunEssayDrill,
+  shenlunEssayDrillsByProvince,
   shenlunEssaySkeletonIndex,
   shenlunEssayThemeIndex,
   type ShenlunEssayRoleKey,
@@ -29,10 +30,22 @@ if (!drill) throw new Error("缺少 2025 训练题");
 const drillFixture = drill;
 const questionKey = drillFixture.questionKey;
 
-function referenceRoles(): Partial<Record<ShenlunEssayRoleKey, number[]>> {
+function passAllStepsFor(
+  target: typeof drillFixture,
+  store = createEmptyShenlunEssayTrainStore(),
+  now = 1000,
+) {
+  let next = recordShenlunEssayTrainStep(
+    store,
+    target.questionKey,
+    "step1",
+    { choice: shenlunEssayThemeIndex(target.themeType) },
+    true,
+    now,
+  );
   const roles: Partial<Record<ShenlunEssayRoleKey, number[]>> = {};
   for (const key of ["material", "topic", "limit", "task"] as const) {
-    roles[key] = drillFixture.chunks.reduce<number[]>(
+    roles[key] = target.chunks.reduce<number[]>(
       (indices, chunk, index) => {
         if (chunk.role === key) indices.push(index);
         return indices;
@@ -40,35 +53,27 @@ function referenceRoles(): Partial<Record<ShenlunEssayRoleKey, number[]>> {
       [],
     );
   }
-  return roles;
-}
-
-function passAllSteps(store = createEmptyShenlunEssayTrainStore(), now = 1000) {
-  let next = recordShenlunEssayTrainStep(
-    store,
-    questionKey,
-    "step1",
-    { choice: shenlunEssayThemeIndex(drillFixture.themeType) },
-    true,
-    now,
-  );
   next = recordShenlunEssayTrainStep(
     next,
-    questionKey,
+    target.questionKey,
     "step2",
-    { roles: referenceRoles() },
+    { roles },
     true,
     now + 1,
   );
   next = recordShenlunEssayTrainStep(
     next,
-    questionKey,
+    target.questionKey,
     "step3",
-    { choice: shenlunEssaySkeletonIndex(drillFixture.themeType) },
+    { choice: shenlunEssaySkeletonIndex(target.themeType) },
     true,
     now + 2,
   );
   return next;
+}
+
+function passAllSteps(store = createEmptyShenlunEssayTrainStore(), now = 1000) {
+  return passAllStepsFor(drillFixture, store, now);
 }
 
 test("坏数据回退空态，schema 不匹配也回退", () => {
@@ -197,7 +202,10 @@ test("空文本不生成提交", () => {
 
 test("统计按主题类型分组，未开始不计入已写", () => {
   const store = passAllSteps();
-  const stats = buildShenlunEssayTrainStats(store, SHENLUN_ESSAY_DRILLS);
+  const stats = buildShenlunEssayTrainStats(
+    store,
+    shenlunEssayDrillsByProvince("jiangsu-a"),
+  );
   assert.equal(stats.total, 6);
   assert.equal(stats.done, 1);
   assert.equal(stats.written, 0);
@@ -243,4 +251,40 @@ test("序列化往返保真", () => {
     serializeShenlunEssayTrainStore(store),
   );
   assert.deepEqual(parsed, store);
+});
+
+test("两省训练统计与存储隔离：浙江记录不进江苏分母", () => {
+  const jiangsuDrills = shenlunEssayDrillsByProvince("jiangsu-a");
+  const zhejiangDrills = shenlunEssayDrillsByProvince("zhejiang-a");
+  assert.equal(jiangsuDrills.length, 6);
+  assert.equal(zhejiangDrills.length, 5);
+
+  const zhejiangDrill = findShenlunEssayDrill("zhejiang-a-2026/q3");
+  assert.ok(zhejiangDrill);
+  let store = passAllStepsFor(zhejiangDrill);
+  store = submitShenlunEssayTrainAttempt(
+    store,
+    zhejiangDrill.questionKey,
+    "浙江训练作文。",
+    { id: "zj-1", now: 2000 },
+  ).store;
+
+  const zhejiangStats = buildShenlunEssayTrainStats(store, zhejiangDrills);
+  const jiangsuStats = buildShenlunEssayTrainStats(store, jiangsuDrills);
+  assert.equal(zhejiangStats.total, 5);
+  assert.equal(zhejiangStats.done, 1);
+  assert.equal(zhejiangStats.written, 1);
+  assert.equal(jiangsuStats.total, 6);
+  assert.equal(jiangsuStats.done, 0);
+  assert.equal(jiangsuStats.written, 0);
+  assert.ok(readShenlunEssayTrainEntry(store, "zhejiang-a-2026/q3"));
+  assert.equal(
+    readShenlunEssayTrainEntry(store, "jiangsu-a-2025/q4"),
+    null,
+  );
+  assert.equal(
+    readShenlunEssayTrainEntry(store, "zhejiang-a-2025/q3"),
+    null,
+    "浙江 2026 Q3 不得串到 2025 Q3",
+  );
 });

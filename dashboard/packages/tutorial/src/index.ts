@@ -15,5 +15,6 @@ export * from "./verify.ts";
 export * from "./shenlun-build.ts";
 export * from "./shenlun-bank.ts";
 export * from "./shenlun-essay-drills.ts";
+export * from "./shenlun-province-guide.ts";
 export * from "./shenlun-sentences.ts";
 export * from "./shenlun-templates.ts";

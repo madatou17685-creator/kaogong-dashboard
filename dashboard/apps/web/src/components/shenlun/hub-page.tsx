@@ -8,6 +8,8 @@ import type {
   ShenlunBankManifestQuestion,
   ShenlunBankProvince,
 } from "@kg/tutorial";
+import { shenlunEssayDrillsByProvince } from "@kg/tutorial/shenlun-essay-drills";
+import { getShenlunProvinceGuide } from "@kg/tutorial/shenlun-province-guide";
 import { Panel } from "@/components/panel";
 import { EmptyState } from "@/components/states";
 import { ButtonLink } from "@/components/ui/button";
@@ -17,6 +19,7 @@ import { HubMethodGrid } from "@/components/shenlun-hub/hub-method-grid";
 import { HubPlanSummary } from "@/components/shenlun-hub/hub-plan-summary";
 import { HubStorageError } from "@/components/shenlun-hub/storage-controls";
 import { useShenlunHubErrors } from "@/components/shenlun-hub/use-shenlun-hub-storage";
+import { ShenlunProvinceGuideCard } from "@/components/shenlun/province-guide-card";
 import { ShenlunProvinceSwitch } from "@/components/shenlun/province-switch";
 import { useShenlunBankProgress } from "@/components/shenlun/use-shenlun-bank-progress";
 import { useShenlunPaperSessions } from "@/components/shenlun/use-shenlun-paper-session";
@@ -114,6 +117,8 @@ export function ShenlunHubPage({
   provinceOptions: readonly ShenlunProvinceSwitchOption[];
   methodCatalog: TutorialLearningCatalog | null;
 }) {
+  const provinceGuide = getShenlunProvinceGuide(province);
+  const essayCount = shenlunEssayDrillsByProvince(province).length;
   const { ready, progress } = useShenlunBankProgress();
   const { ready: sessionReady, sessions } = useShenlunPaperSessions();
   const completePaperIds = useMemo(
@@ -459,6 +464,7 @@ export function ShenlunHubPage({
     <div className="space-y-6">
       {header}
       <ShenlunProvinceSwitch province={province} options={provinceOptions} />
+      {provinceGuide ? <ShenlunProvinceGuideCard guide={provinceGuide} /> : null}
 
       {!(sessionReady && targetReady) ? (
         <section
@@ -641,14 +647,13 @@ export function ShenlunHubPage({
         <div className="min-w-0">
           <p className="eyebrow text-accent">大作文专项</p>
           <p className="mt-1 text-xs leading-5 text-muted">
-            {province === "jiangsu-a"
-              ? "6 道江苏 A 真题 · 先拆题、填模板，再上手写；另附可搜索句库。"
-              : "江苏 A 6 道真题 · 浙江大作文专项待补（当前入口仍为江苏内容）。"}
+            {essayCount} 道{shenlunProvinceLabel(province)} 真题 · 先拆题、填模板，再上手写；
+            {province === "jiangsu-a" ? "另附可搜索句库。" : "句库两省共用。"}
           </p>
         </div>
         <div className="flex flex-wrap gap-2">
           <ButtonLink
-            href="/shenlun/essay/train"
+            href={buildProvinceHref("/shenlun/essay/train", province)}
             prefetch={false}
             variant="primary"
             size="sm"
@@ -657,7 +662,7 @@ export function ShenlunHubPage({
             <ArrowRight className="size-3" aria-hidden />
           </ButtonLink>
           <ButtonLink
-            href="/shenlun/essay"
+            href={buildProvinceHref("/shenlun/essay", province)}
             prefetch={false}
             variant="secondary"
             size="sm"
@@ -665,7 +670,7 @@ export function ShenlunHubPage({
             练提纲
           </ButtonLink>
           <ButtonLink
-            href="/shenlun/template"
+            href={buildProvinceHref("/shenlun/template", province)}
             prefetch={false}
             variant="ghost"
             size="sm"

@@ -1,0 +1,112 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import { getShenlunProvinceGuide } from "./shenlun-province-guide.ts";
+import { readShenlunBankManifest } from "./shenlun-bank-io.ts";
+
+const manifest = readShenlunBankManifest();
+const zhejiang = getShenlunProvinceGuide("zhejiang-a");
+
+test("浙江考情卡存在，江苏不渲染考情卡", () => {
+  assert.ok(manifest.data, manifest.error ?? "题库 manifest 未构建");
+  assert.ok(zhejiang, "浙江考情卡未定义");
+  assert.equal(getShenlunProvinceGuide("jiangsu-a"), null);
+});
+
+test("年份 / 卷数 / 题量 / 每卷题数与真实 manifest 一致", () => {
+  assert.ok(manifest.data && zhejiang);
+  const papers = manifest.data.papers.filter(
+    (paper) => paper.province === "zhejiang-a",
+  );
+  const questions = manifest.data.questions.filter(
+    (question) => question.province === "zhejiang-a",
+  );
+  assert.deepEqual(
+    [...new Set(papers.map((paper) => paper.year))].sort((a, b) => a - b),
+    [...zhejiang.years].sort((a, b) => a - b),
+  );
+  assert.equal(zhejiang.papers, papers.length);
+  assert.equal(zhejiang.questions, questions.length);
+  assert.equal(zhejiang.questionsPerPaper, 3);
+  assert.equal(
+    papers.every(
+      (paper) => paper.questionKeys.length === zhejiang.questionsPerPaper,
+    ),
+    true,
+  );
+  assert.deepEqual(zhejiang.missingYears, [2022]);
+  assert.equal(papers.some((paper) => paper.year === 2022), false);
+  assert.ok(zhejiang.missingYearNote.includes("不补造"));
+});
+
+test("分值结构 20 / 30 / 50，每卷合计 100", () => {
+  assert.ok(manifest.data && zhejiang);
+  for (const paper of manifest.data.papers.filter(
+    (item) => item.province === "zhejiang-a",
+  )) {
+    const scores = paper.questionKeys.map((key) => {
+      const question = manifest.data?.questions.find(
+        (item) => item.questionKey === key,
+      );
+      return question?.maxScore ?? 0;
+    });
+    assert.deepEqual(
+      scores,
+      [...zhejiang.scoreSplit],
+      `${paper.paperId} 分值不是 20/30/50`,
+    );
+    assert.equal(
+      scores.reduce((sum, score) => sum + score, 0),
+      zhejiang.totalScore,
+    );
+  }
+});
+
+test("题型分布与短评统计和真实 manifest 一致", () => {
+  assert.ok(manifest.data && zhejiang);
+  const counts = manifest.data.counts.byProvince["zhejiang-a"].byQuestionType;
+  const actual = zhejiang.questionTypes.map((item) => ({
+    type: item.type,
+    count: counts[item.type] ?? 0,
+  }));
+  assert.deepEqual(actual, [...zhejiang.questionTypes]);
+  assert.equal(
+    zhejiang.questionTypes.reduce((sum, item) => sum + item.count, 0),
+    zhejiang.questions,
+  );
+  const titles = manifest.data.questions
+    .filter((question) => question.province === "zhejiang-a")
+    .map((question) => question.title);
+  const shortReview = titles.filter(
+    (title) => title.includes("短评") || title.includes("微评论"),
+  ).length;
+  assert.equal(zhejiang.shortReview.count, shortReview);
+  assert.equal(zhejiang.shortReview.sampleSize, zhejiang.questions);
+  assert.ok(zhejiang.shortReview.note.includes("n=15"));
+});
+
+test("材料份数随卷变化，不写死固定值", () => {
+  assert.ok(manifest.data && zhejiang);
+  const counts = manifest.data.papers
+    .filter((paper) => paper.province === "zhejiang-a")
+    .map((paper) => paper.materialCount);
+  assert.equal(Math.min(...counts), zhejiang.materialRange.min);
+  assert.equal(Math.max(...counts), zhejiang.materialRange.max);
+  assert.ok(zhejiang.materialRange.note.includes("随卷变化"));
+});
+
+test("大作文 Q3 / 50 分 / 1000–1200 字，复习建议不是官方要求", () => {
+  assert.ok(manifest.data && zhejiang);
+  const essay = manifest.data.questions.find(
+    (question) => question.questionKey === "zhejiang-a-2026/q3",
+  );
+  assert.ok(essay);
+  assert.equal(essay.questionType, "综合写作");
+  assert.equal(essay.maxScore, zhejiang.essay.score);
+  assert.equal(essay.wordLimitLabel, "1000-1200字");
+  assert.equal(zhejiang.essay.questionId, "q3");
+  assert.equal(zhejiang.essay.ordinal, 3);
+  assert.ok(zhejiang.essay.wordLimitNote.includes("1000~1200字"));
+  assert.ok(zhejiang.reviewSteps.length > 0);
+  assert.ok(zhejiang.dataNote.includes("n=15"));
+  assert.ok(zhejiang.comparison.some((item) => item.includes("江苏")));
+});

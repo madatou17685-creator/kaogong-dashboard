@@ -14,10 +14,12 @@ import {
 } from "lucide-react";
 import {
   SHENLUN_ESSAY_THEME_TYPES,
+  shenlunEssayReferenceSourceLabel,
   type ShenlunEssayDrill,
 } from "@kg/tutorial/shenlun-essay-drills";
 import type { ShenlunEssayQuestionView } from "@/lib/shenlun-essay-view";
 import type { ShenlunEssayOutline } from "@/lib/shenlun-essay-outline";
+import { buildProvinceHref } from "@/lib/shenlun-province";
 import { cn } from "@/lib/cn";
 
 function themeLabel(value: string): string {
@@ -67,6 +69,8 @@ export function EssayDrillCard({
   return (
     <article
       data-shenlun-essay-card={question.year}
+      data-shenlun-essay-question-key={question.questionKey}
+      data-shenlun-essay-question-id={question.questionId}
       className="rounded-card border border-line bg-surface"
     >
       <div className="flex flex-wrap items-start justify-between gap-3 p-4">
@@ -243,9 +247,9 @@ export function EssayDrillCard({
               </button>
             )}
             <Link
-              href={`/shenlun/essay/train?question=${encodeURIComponent(
-                question.questionKey,
-              )}`}
+              href={buildProvinceHref("/shenlun/essay/train", drill.province, {
+                question: question.questionKey,
+              })}
               prefetch={false}
               data-shenlun-essay-train-link={question.year}
               className="ml-auto inline-flex min-h-9 items-center gap-1 rounded-md border border-accent/40 bg-accent/10 px-2.5 text-xs font-medium text-accent hover:bg-accent/15"
@@ -254,9 +258,9 @@ export function EssayDrillCard({
               方法训练
             </Link>
             <Link
-              href={`/shenlun/template?question=${encodeURIComponent(
-                question.questionKey,
-              )}`}
+              href={buildProvinceHref("/shenlun/template", drill.province, {
+                question: question.questionKey,
+              })}
               prefetch={false}
               data-shenlun-essay-template={question.year}
               className="inline-flex min-h-9 items-center gap-1 rounded-md border border-line px-2.5 text-xs text-muted hover:text-ink"
@@ -265,7 +269,10 @@ export function EssayDrillCard({
               用模板
             </Link>
             <Link
-              href={`/shenlun/q/${question.paperId}/${question.questionId}`}
+              href={buildProvinceHref(
+                `/shenlun/q/${question.paperId}/${question.questionId}`,
+                drill.province,
+              )}
               prefetch={false}
               data-shenlun-essay-write={question.year}
               className="inline-flex min-h-9 items-center gap-1 rounded-md border border-accent/40 bg-accent/10 px-2.5 text-xs font-medium text-accent hover:bg-accent/15"
@@ -281,7 +288,8 @@ export function EssayDrillCard({
               className="mt-3 rounded-lg border border-accent/25 bg-accent/5 p-3"
             >
               <p className="text-2xs tracking-wide text-accent">
-                参考提纲 · 袁东版范文 · 非官方评分标准
+                参考提纲 · {shenlunEssayReferenceSourceLabel(drill.province)} ·
+                非官方评分标准
               </p>
               <p className="mt-2 text-[13px] font-semibold text-ink">
                 {drill.referenceTitle}

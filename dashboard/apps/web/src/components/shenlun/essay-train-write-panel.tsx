@@ -16,6 +16,10 @@ import {
   shenlunEssayModelRows,
   type ShenlunEssayDrill,
 } from "@kg/tutorial/shenlun-essay-drills";
+import {
+  buildProvinceHref,
+  shenlunProvinceLabel,
+} from "@/lib/shenlun-province";
 import { EssayTrainQuestionPicker } from "@/components/shenlun/essay-train-question-picker";
 import { useShenlunEssayOutline } from "@/components/shenlun/use-shenlun-essay-outline";
 import { isShenlunEssayOutlineFilled } from "@/lib/shenlun-essay-outline";
@@ -218,7 +222,7 @@ export function EssayTrainWritePanel({
         />
         <div className="mt-4 border-t border-line pt-3">
           <p className="text-2xs text-subtle">
-            {question.year} 年 · 江苏 A Q4 · 上手写
+            {question.year} 年 · {shenlunProvinceLabel(drill.province)} {question.questionId.toUpperCase()} · 上手写
           </p>
           <h2 className="mt-1 text-lg font-semibold tracking-tight text-ink">
             {gated ? "先学方法，再动笔" : view === "compare" && latest ? "对照：我的作答 vs 6 段骨架" : "写这道题"}
@@ -355,7 +359,11 @@ export function EssayTrainWritePanel({
                 清空重写
               </button>
               <Link
-                href={`/shenlun/q/${question.paperId}/${question.questionId}`}
+                href={buildProvinceHref(
+                `/shenlun/q/${question.paperId}/${question.questionId}`,
+                drill.province,
+              )}
+              data-shenlun-essay-train-formal
                 prefetch={false}
                 className="inline-flex min-h-9 items-center gap-1 rounded-md border border-line px-3 text-xs text-muted hover:text-ink"
               >
@@ -507,7 +515,11 @@ export function EssayTrainWritePanel({
                 从空白重写
               </button>
               <Link
-                href={`/shenlun/q/${question.paperId}/${question.questionId}`}
+                href={buildProvinceHref(
+                `/shenlun/q/${question.paperId}/${question.questionId}`,
+                drill.province,
+              )}
+              data-shenlun-essay-train-formal
                 prefetch={false}
                 className="inline-flex min-h-9 items-center gap-1 rounded-md border border-line px-3 text-xs text-muted hover:text-ink"
               >

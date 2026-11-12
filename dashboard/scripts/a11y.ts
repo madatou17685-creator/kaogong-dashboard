@@ -53,6 +53,19 @@ const ROUTES = [
     path: "/shenlun/essay/train?question=jiangsu-a-2025/q4",
     slug: "shenlun-essay-train",
   },
+  { path: "/shenlun?province=zhejiang-a", slug: "shenlun-zhejiang" },
+  {
+    path: "/shenlun/essay?province=zhejiang-a",
+    slug: "shenlun-essay-zhejiang",
+  },
+  {
+    path: "/shenlun/essay/train?province=zhejiang-a&question=zhejiang-a-2026/q3",
+    slug: "shenlun-essay-train-zhejiang",
+  },
+  {
+    path: "/shenlun/template?province=zhejiang-a&question=zhejiang-a-2026/q3",
+    slug: "shenlun-template-zhejiang",
+  },
   { path: "/shenlun/sentences", slug: "shenlun-sentences" },
   { path: "/shenlun/template", slug: "shenlun-template" },
   { path: "/suansuan", slug: "suansuan" },

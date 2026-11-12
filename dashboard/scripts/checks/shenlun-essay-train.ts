@@ -25,6 +25,7 @@ import {
   SHENLUN_ESSAY_CROSS_EXAMPLES,
   SHENLUN_ESSAY_DRILLS,
   SHENLUN_ESSAY_ROLE_KEYS,
+  shenlunEssayDrillsByProvince,
   SHENLUN_ESSAY_SKELETON_OPTIONS,
   SHENLUN_ESSAY_THEME_TYPES,
   checkShenlunEssayStep1,
@@ -93,10 +94,11 @@ export const shenlunEssayTrainGroup: CheckGroup = {
       run: async (): Promise<CheckResult> => {
         const problems: string[] = [];
         const sentenceIds = new Set(SHENLUN_SENTENCES.map((item) => item.id));
-        if (SHENLUN_ESSAY_DRILLS.length !== 6) {
-          problems.push(`训练题 ${SHENLUN_ESSAY_DRILLS.length} 道，期望 6`);
+        const jiangsuDrills = shenlunEssayDrillsByProvince("jiangsu-a");
+        if (jiangsuDrills.length !== 6) {
+          problems.push(`江苏训练题 ${jiangsuDrills.length} 道，期望 6`);
         }
-        for (const drill of SHENLUN_ESSAY_DRILLS) {
+        for (const drill of jiangsuDrills) {
           const [paperId, questionId] = drill.questionKey.split("/");
           if (!paperId || !questionId) {
             problems.push(`${drill.questionKey} 不是合法 questionKey`);
@@ -198,7 +200,7 @@ export const shenlunEssayTrainGroup: CheckGroup = {
           }
         }
         const genre2022 = SHENLUN_ESSAY_DRILLS.find(
-          (drill) => drill.year === 2022,
+          (drill) => drill.province === "jiangsu-a" && drill.year === 2022,
         )?.genre;
         if (genre2022 !== "策论文") {
           problems.push(`2022 应推荐策论文，实际 ${String(genre2022)}`);
@@ -254,7 +256,7 @@ export const shenlunEssayTrainGroup: CheckGroup = {
       run: async (): Promise<CheckResult> => {
         const problems: string[] = [];
         const drill = SHENLUN_ESSAY_DRILLS.find(
-          (item) => item.year === 2025,
+          (item) => item.province === "jiangsu-a" && item.year === 2025,
         );
         if (!drill) {
           return fail("缺少 2025 训练题", "npm run verify -- --only=SET-04");
@@ -302,7 +304,8 @@ export const shenlunEssayTrainGroup: CheckGroup = {
         if (entry?.step1?.passed !== true) {
           problems.push("再错一次把 passed 降级");
         }
-        const stats = buildShenlunEssayTrainStats(store, SHENLUN_ESSAY_DRILLS);
+        const jiangsuDrills = shenlunEssayDrillsByProvince("jiangsu-a");
+        const stats = buildShenlunEssayTrainStats(store, jiangsuDrills);
         if (stats.wrongCount !== 1) {
           problems.push("最近一次答错未进错题");
         }
@@ -320,7 +323,7 @@ export const shenlunEssayTrainGroup: CheckGroup = {
           attemptId: "a-11",
         });
         if (
-          buildShenlunEssayTrainStats(store, SHENLUN_ESSAY_DRILLS).redoCount !== 1
+          buildShenlunEssayTrainStats(store, jiangsuDrills).redoCount !== 1
         ) {
           problems.push("自评需复习未进待重写");
         }
@@ -388,26 +391,29 @@ export const shenlunEssayTrainGroup: CheckGroup = {
       run: async (): Promise<CheckResult> => {
         const problems: string[] = [];
         const hub = readText("apps/web/src/components/shenlun/hub-page.tsx");
-        if (!hub?.includes('href="/shenlun/essay/train"')) {
-          problems.push("Hub 缺方法训练入口");
+        if (!hub?.includes('buildProvinceHref("/shenlun/essay/train", province)')) {
+          problems.push("Hub 缺按省方法训练入口");
         }
         const essayPage = readText(
           "apps/web/src/components/shenlun/essay-page.tsx",
         );
-        if (!essayPage?.includes('href="/shenlun/essay/train"')) {
-          problems.push("大作文专项缺方法训练入口");
+        if (!essayPage?.includes('buildProvinceHref("/shenlun/essay/train", province)')) {
+          problems.push("大作文专项缺按省方法训练入口");
         }
         const essayCard = readText(
           "apps/web/src/components/shenlun/essay-drill-card.tsx",
         );
-        if (!essayCard?.includes("/shenlun/essay/train?question=")) {
-          problems.push("真题卡缺带题号的方法训练入口");
+        if (
+          !essayCard?.includes('buildProvinceHref("/shenlun/essay/train", drill.province') ||
+          !essayCard?.includes("question: question.questionKey")
+        ) {
+          problems.push("真题卡缺按省带题号的方法训练入口");
         }
         const template = readText(
           "apps/web/src/components/shenlun/template-workspace.tsx",
         );
-        if (!template?.includes('href="/shenlun/essay/train"')) {
-          problems.push("模板工坊缺方法训练入口");
+        if (!template?.includes('buildProvinceHref("/shenlun/essay/train", province')) {
+          problems.push("模板工坊缺按省方法训练入口");
         }
         return problems.length > 0
           ? fail(problems.join("；"), "npm run verify -- --only=SET-06")
@@ -445,8 +451,9 @@ export const shenlunEssayTrainGroup: CheckGroup = {
       name: "统计只覆盖 6 道江苏 A，不混入跨省例题",
       run: async (): Promise<CheckResult> => {
         const problems: string[] = [];
-        if (SHENLUN_ESSAY_DRILLS.length !== 6) {
-          problems.push(`训练题 ${SHENLUN_ESSAY_DRILLS.length} 道`);
+        const jiangsuDrills = shenlunEssayDrillsByProvince("jiangsu-a");
+        if (jiangsuDrills.length !== 6) {
+          problems.push(`江苏训练题 ${jiangsuDrills.length} 道`);
         }
         if (SHENLUN_ESSAY_CROSS_EXAMPLES.length !== 3) {
           problems.push(`跨省例题 ${SHENLUN_ESSAY_CROSS_EXAMPLES.length} 道`);
@@ -460,7 +467,7 @@ export const shenlunEssayTrainGroup: CheckGroup = {
         }
         const stats = buildShenlunEssayTrainStats(
           createEmptyShenlunEssayTrainStore(),
-          SHENLUN_ESSAY_DRILLS,
+          jiangsuDrills,
         );
         if (stats.total !== 6) {
           problems.push(`统计 total=${stats.total}，期望 6`);
@@ -468,6 +475,71 @@ export const shenlunEssayTrainGroup: CheckGroup = {
         return problems.length > 0
           ? fail(problems.join("；"), "npm run verify -- --only=SET-08")
           : pass("6 道江苏 A · 跨省例题只读 · 统计口径分离");
+      },
+    },
+    {
+      id: "SET-09",
+      name: "江苏 6 / 浙江 5 统计与存储隔离",
+      run: async (): Promise<CheckResult> => {
+        const problems: string[] = [];
+        const jiangsuDrills = shenlunEssayDrillsByProvince("jiangsu-a");
+        const zhejiangDrills = shenlunEssayDrillsByProvince("zhejiang-a");
+        if (jiangsuDrills.length !== 6) {
+          problems.push(`江苏训练题 ${jiangsuDrills.length} 道，期望 6`);
+        }
+        if (zhejiangDrills.length !== 5) {
+          problems.push(`浙江训练题 ${zhejiangDrills.length} 道，期望 5`);
+        }
+        if (
+          zhejiangDrills.some((drill) =>
+            SHENLUN_ESSAY_CROSS_EXAMPLES.some(
+              (example) => example.id === drill.drillId,
+            ),
+          )
+        ) {
+          problems.push("跨省例题进入浙江训练");
+        }
+        if (new Set([...jiangsuDrills, ...zhejiangDrills].map((d) => d.questionKey)).size !== 11) {
+          problems.push("两省训练 questionKey 不唯一");
+        }
+
+        const zhejiangDrill = zhejiangDrills.find(
+          (drill) => drill.questionKey === "zhejiang-a-2026/q3",
+        );
+        if (!zhejiangDrill) {
+          problems.push("缺少 zhejiang-a-2026/q3 训练");
+        } else {
+          let store = createEmptyShenlunEssayTrainStore();
+          const correctTheme = shenlunEssayThemeIndex(zhejiangDrill.themeType);
+          store = recordShenlunEssayTrainStep(
+            store,
+            zhejiangDrill.questionKey,
+            "step1",
+            { choice: correctTheme },
+            true,
+            10,
+          );
+          const zjStats = buildShenlunEssayTrainStats(store, zhejiangDrills);
+          const jsStats = buildShenlunEssayTrainStats(store, jiangsuDrills);
+          if (zjStats.total !== 5 || zjStats.done !== 0) {
+            problems.push(`浙江 step1 后 total/done=${zjStats.total}/${zjStats.done}`);
+          }
+          if (jsStats.total !== 6 || jsStats.done !== 0) {
+            problems.push(`江苏被浙江记录污染：total/done=${jsStats.total}/${jsStats.done}`);
+          }
+          if (
+            readShenlunEssayTrainEntry(store, "jiangsu-a-2025/q4") !== null ||
+            readShenlunEssayTrainEntry(store, "zhejiang-a-2025/q3") !== null
+          ) {
+            problems.push("浙江 2026 记录串到同年其他题");
+          }
+        }
+        if (SHENLUN_ESSAY_CROSS_EXAMPLES.length !== 3) {
+          problems.push("跨省例题应为 3 道只读");
+        }
+        return problems.length > 0
+          ? fail(problems.join("；"), "npm run verify -- --only=SET-09")
+          : pass("江苏 6 / 浙江 5 · 训练记录按 questionKey 隔离 · 跨省例题不进入统计");
       },
     },
   ],

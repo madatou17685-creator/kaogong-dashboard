@@ -31,6 +31,7 @@ import {
   shenlunTemplatePointIndex,
 } from "@/components/shenlun/template-field";
 import type { ShenlunEssayDrill } from "@kg/tutorial/shenlun-essay-drills";
+import type { ShenlunBankProvince } from "@kg/tutorial/shenlun-bank";
 import { PageHeader } from "@/components/ui/page-header";
 import { useShenlunEssayOutline } from "@/components/shenlun/use-shenlun-essay-outline";
 import { useShenlunTemplateStore } from "@/components/shenlun/use-shenlun-template";
@@ -43,6 +44,11 @@ import {
   type ShenlunTemplateDraft,
 } from "@/lib/shenlun-template";
 import type { ShenlunEssayQuestionView } from "@/lib/shenlun-essay-view";
+import {
+  buildProvinceHref,
+  shenlunProvinceLabel,
+} from "@/lib/shenlun-province";
+import { SHENLUN_BANK_BUILD_COMMAND } from "@/lib/shenlun-bank-command";
 import { cn } from "@/lib/cn";
 
 function savedToDraft(saved: ShenlunSavedTemplate): ShenlunTemplateDraft {
@@ -57,16 +63,20 @@ function savedToDraft(saved: ShenlunSavedTemplate): ShenlunTemplateDraft {
 }
 
 export function TemplateWorkspace({
+  province,
   questions,
   drills,
   templates,
   initialQuestionKey,
 }: {
+  province: ShenlunBankProvince;
   questions: ShenlunEssayQuestionView[];
   drills: readonly ShenlunEssayDrill[];
   templates: readonly ShenlunTemplate[];
   initialQuestionKey: string | null;
 }) {
+  const label = shenlunProvinceLabel(province);
+  const essayTotal = questions.length;
   const templateStore = useShenlunTemplateStore();
   const outlineStore = useShenlunEssayOutline();
   const [templateId, setTemplateId] = useState(
@@ -258,7 +268,7 @@ export function TemplateWorkspace({
     <div data-shenlun-template-page className="space-y-6">
       <div>
         <Link
-          href="/shenlun"
+          href={buildProvinceHref("/shenlun", province)}
           prefetch={false}
           className="inline-flex items-center gap-1 text-2xs text-muted transition-colors hover:text-ink"
         >
@@ -274,6 +284,19 @@ export function TemplateWorkspace({
         />
       </div>
 
+      {questions.length === 0 ? (
+        <section
+          data-shenlun-template-empty
+          className="rounded-card border border-line bg-surface p-4 text-sm text-muted"
+        >
+          {label} 题库还没有可套用的大作文题；先运行{" "}
+          <code className="rounded bg-surface-2 px-1 py-0.5 text-xs text-ink">
+            {SHENLUN_BANK_BUILD_COMMAND}
+          </code>
+          ，再刷新本页。当前不会加载另一省的作文题。
+        </section>
+      ) : null}
+
       <section className="rounded-card border border-line bg-surface p-4">
         <div className="flex flex-wrap items-center gap-2 text-2xs">
           <span className="text-subtle">学习路径</span>
@@ -288,7 +311,9 @@ export function TemplateWorkspace({
             →
           </span>
           <Link
-            href="/shenlun/essay/train"
+            href={buildProvinceHref("/shenlun/essay/train", province, {
+              question: questionKey || null,
+            })}
             prefetch={false}
             className="rounded-md border border-line px-2 py-1 text-muted hover:text-ink"
           >
@@ -304,17 +329,19 @@ export function TemplateWorkspace({
             →
           </span>
           <Link
-            href="/shenlun/essay"
+            href={buildProvinceHref("/shenlun/essay", province, {
+              question: questionKey || null,
+            })}
             prefetch={false}
             className="rounded-md border border-line px-2 py-1 text-muted hover:text-ink"
           >
-            6 道提纲
+            {essayTotal} 道提纲
           </Link>
           <span className="text-subtle" aria-hidden>
             →
           </span>
           <span className="rounded-md border border-line px-2 py-1 text-muted">
-            成文 6 篇
+            成文 {essayTotal} 篇
           </span>
           <Link
             href="/shenlun/sentences"
@@ -810,11 +837,13 @@ export function TemplateWorkspace({
                     这个模板已用 {activeSaved?.useCount} 次；下一次闭卷写，只留 8 问自检。
                   </p>
                   <Link
-                    href="/shenlun/essay"
+                    href={buildProvinceHref("/shenlun/essay", province, {
+                      question: questionKey || null,
+                    })}
                     prefetch={false}
                     className="mt-1 inline-flex text-accent hover:text-ink"
                   >
-                    去 6 道提纲闭卷练 →
+                    去 {essayTotal} 道提纲闭卷练 →
                   </Link>
                 </div>
               ) : null}
@@ -846,11 +875,13 @@ export function TemplateWorkspace({
         </p>
         <div className="mt-2 flex flex-wrap gap-3">
           <Link
-            href="/shenlun/essay"
+            href={buildProvinceHref("/shenlun/essay", province, {
+              question: questionKey || null,
+            })}
             prefetch={false}
             className="text-accent hover:text-ink"
           >
-            6 道江苏 A 提纲
+            {essayTotal} 道{label} 提纲
           </Link>
           <Link
             href="/shenlun/method/slm-14"

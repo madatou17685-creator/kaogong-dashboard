@@ -34,7 +34,12 @@ import {
   parseShenlunTemplateStore,
   saveShenlunTemplate,
   serializeShenlunTemplateStore,
+  shenlunTemplateDraftKey,
+  shenlunTemplateDraftToOutline,
+  upsertShenlunTemplateDraft,
 } from "../../apps/web/src/lib/shenlun-template.ts";
+import { buildProvinceHref } from "../../apps/web/src/lib/shenlun-province.ts";
+import { findShenlunEssayDrill } from "@kg/tutorial/shenlun-essay-drills";
 import type { CheckGroup, CheckResult } from "./types.ts";
 
 const ROOT = process.cwd();
@@ -231,12 +236,15 @@ export const shenlunTemplateGroup: CheckGroup = {
         const essayCard = readText(
           "apps/web/src/components/shenlun/essay-drill-card.tsx",
         );
-        if (!essayCard?.includes("/shenlun/template?question=")) {
-          problems.push("大作文专项卡未接「用模板」入口");
+        if (
+          !essayCard?.includes('buildProvinceHref("/shenlun/template", drill.province') ||
+          !essayCard?.includes("question: question.questionKey")
+        ) {
+          problems.push("大作文专项卡未接按省带题号的「用模板」入口");
         }
         const hub = readText("apps/web/src/components/shenlun/hub-page.tsx");
-        if (!hub?.includes('href="/shenlun/template"')) {
-          problems.push("Hub 未接模板工坊入口");
+        if (!hub?.includes('buildProvinceHref("/shenlun/template", province)')) {
+          problems.push("Hub 未接按省模板工坊入口");
         }
         const method = readText(
           "apps/web/src/components/shenlun/method-catalog.tsx",
@@ -253,6 +261,102 @@ export const shenlunTemplateGroup: CheckGroup = {
         return problems.length > 0
           ? { ok: false, detail: problems.join("；"), repro: "npm run verify -- --only=SLT-05" }
           : { ok: true, detail: "1 路由 + 3 组件 + 4 个入口全部接入" };
+      },
+    },
+    {
+      id: "SLT-06",
+      name: "浙江 Q3 模板深链、省份过滤与存储隔离",
+      run: async (): Promise<CheckResult> => {
+        const problems: string[] = [];
+        const zhejiangKey = "zhejiang-a-2026/q3";
+        const jiangsuKey = "jiangsu-a-2025/q4";
+        const zhejiangDrill = findShenlunEssayDrill(zhejiangKey);
+        if (!zhejiangDrill) {
+          problems.push("缺少浙江 2026 Q3 drill");
+        }
+        if (
+          buildProvinceHref("/shenlun/template", "zhejiang-a", {
+            question: zhejiangKey,
+          }) !==
+          "/shenlun/template?province=zhejiang-a&question=zhejiang-a-2026%2Fq3"
+        ) {
+          problems.push("浙江模板深链未同时保留 province 与 question");
+        }
+        if (
+          buildProvinceHref("/shenlun/template", "jiangsu-a", {
+            question: jiangsuKey,
+          }) !== "/shenlun/template?question=jiangsu-a-2025%2Fq4"
+        ) {
+          problems.push("江苏模板深链被改写");
+        }
+        const route = readText(
+          "apps/web/src/app/(dashboard)/shenlun/template/page.tsx",
+        );
+        if (
+          !route?.includes("readShenlunProvince") ||
+          !route?.includes("shenlunEssayDrillsByProvince") ||
+          !route?.includes("loadShenlunEssayQuestionViews(province)") ||
+          !route?.includes("drillKeys.has")
+        ) {
+          problems.push("模板路由未按省过滤或未校验 question");
+        }
+        const workspace = readText(
+          "apps/web/src/components/shenlun/template-workspace.tsx",
+        );
+        if (
+          !workspace?.includes("buildProvinceHref") ||
+          !workspace?.includes("question: questionKey || null")
+        ) {
+          problems.push("模板工坊链接未保留 province + question");
+        }
+
+        const template = SHENLUN_TEMPLATES[0];
+        if (!template) {
+          problems.push("缺少内置模板");
+        } else {
+          let store = createEmptyShenlunTemplateStore();
+          const zhejiangDraft = {
+            ...createShenlunTemplateDraft(template, zhejiangKey, 1),
+            values: { title: "浙江电力自由标题" },
+          };
+          store = upsertShenlunTemplateDraft(store, zhejiangDraft, 2);
+          const zjDraftKey = shenlunTemplateDraftKey(
+            template.templateId,
+            zhejiangKey,
+          );
+          const jsDraftKey = shenlunTemplateDraftKey(
+            template.templateId,
+            jiangsuKey,
+          );
+          if (!store.drafts[zjDraftKey] || store.drafts[jsDraftKey]) {
+            problems.push("浙江模板 draft 串到江苏同年题");
+          }
+          const jiangsuDraft = {
+            ...createShenlunTemplateDraft(template, jiangsuKey, 3),
+            values: { title: "江苏书香标题" },
+          };
+          store = upsertShenlunTemplateDraft(store, jiangsuDraft, 4);
+          if (
+            store.drafts[zjDraftKey]?.values.title !== "浙江电力自由标题" ||
+            store.drafts[jsDraftKey]?.values.title !== "江苏书香标题"
+          ) {
+            problems.push("两省模板 draft 互相覆盖");
+          }
+          const outline = shenlunTemplateDraftToOutline(
+            template,
+            store.drafts[zjDraftKey]!,
+          );
+          if (outline.title.trim().length === 0) {
+            problems.push("浙江模板无法套到提纲");
+          }
+        }
+        return problems.length > 0
+          ? { ok: false, detail: problems.join("；"), repro: "npm run verify -- --only=SLT-06" }
+          : {
+              ok: true,
+              detail:
+                "浙江 Q3 深链保留 province/question；路由按省过滤；模板 draft 按 questionKey 隔离且可套提纲",
+            };
       },
     },
   ],

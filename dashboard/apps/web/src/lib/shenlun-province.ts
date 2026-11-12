@@ -100,6 +100,8 @@ export function buildShenlunProvinceOptions(
 export interface ShenlunProvinceHrefQuery {
   type?: string | null;
   year?: number | null;
+  /** 大作文训练/模板深链；必须由调用方保证是当前省合法 questionKey。 */
+  question?: string | null;
 }
 
 /**
@@ -119,6 +121,7 @@ export function buildProvinceHref(
   if (query.year !== null && query.year !== undefined) {
     params.set("year", String(query.year));
   }
+  if (query.question) params.set("question", query.question);
   const search = params.toString();
   return search.length > 0 ? `${path}?${search}` : path;
 }

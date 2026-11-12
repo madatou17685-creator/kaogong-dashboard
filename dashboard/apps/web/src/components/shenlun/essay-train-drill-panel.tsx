@@ -23,7 +23,9 @@ import {
   shenlunEssayThemeIndex,
   type ShenlunEssayDrill,
   type ShenlunEssayRoleKey,
+  shenlunEssayReferenceSourceLabel,
 } from "@kg/tutorial/shenlun-essay-drills";
+import { shenlunProvinceLabel } from "@/lib/shenlun-province";
 import { SHENLUN_SENTENCES } from "@kg/tutorial/shenlun-sentences";
 import { EssayTrainQuestionPicker } from "@/components/shenlun/essay-train-question-picker";
 import type { ShenlunEssayTrainEntry, ShenlunEssayTrainStoreV1 } from "@/lib/shenlun-essay-train";
@@ -234,7 +236,7 @@ export function EssayTrainDrillPanel({
         />
         <div className="mt-4 flex flex-wrap items-end justify-between gap-3 border-t border-line pt-3">
           <div>
-            <p className="text-2xs text-subtle">{question.year} 年 · 江苏 A Q4</p>
+            <p className="text-2xs text-subtle">{question.year} 年 · {shenlunProvinceLabel(drill.province)} {question.questionId.toUpperCase()}</p>
             <h2 className="mt-1 text-lg font-semibold tracking-tight text-ink">
               {stepTitle}
             </h2>
@@ -599,7 +601,7 @@ export function EssayTrainDrillPanel({
                   ))}
                 </ol>
                 <p className="mt-2 text-2xs text-subtle">
-                  参考提纲据题库袁东版范文提炼，不唯一，以题干和材料为准。
+                  参考提纲据题库{shenlunEssayReferenceSourceLabel(drill.province)}提炼，不唯一，以题干和材料为准。
                 </p>
               </section>
 

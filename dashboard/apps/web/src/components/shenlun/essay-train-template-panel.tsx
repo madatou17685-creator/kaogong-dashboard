@@ -22,6 +22,7 @@ import {
   type ShenlunSentenceTheme,
 } from "@kg/tutorial/shenlun-sentences";
 import type { ShenlunEssayDrill } from "@kg/tutorial/shenlun-essay-drills";
+import { shenlunProvinceLabel } from "@/lib/shenlun-province";
 import { EssayTrainQuestionPicker } from "@/components/shenlun/essay-train-question-picker";
 import { TemplateField } from "@/components/shenlun/template-field";
 import { useShenlunEssayOutline } from "@/components/shenlun/use-shenlun-essay-outline";
@@ -211,7 +212,7 @@ export function EssayTrainTemplatePanel({
         />
         <div className="mt-4 border-t border-line pt-3">
           <p className="text-2xs text-subtle">
-            {question.year} 年 · 江苏 A Q4 · 填模板
+            {question.year} 年 · {shenlunProvinceLabel(drill.province)} {question.questionId.toUpperCase()} · 填模板
           </p>
           <div className="mt-1 flex flex-wrap items-end justify-between gap-2">
             <h2 className="text-lg font-semibold tracking-tight text-ink">
