@@ -3,9 +3,11 @@ import { io } from "next/cache";
 import { Suspense } from "react";
 import Link from "next/link";
 import { ArrowUpRight, Info, Target } from "lucide-react";
+import type { ProjectionResult } from "@kg/db";
 import { VolumeAccuracyChart } from "@/components/charts/volume-accuracy-chart";
 import { DbErrorState, NoDataGuide, SectionEmpty } from "@/components/db-states";
 import { Panel } from "@/components/panel";
+import { ScoreComposition } from "@/components/score-composition";
 import { Skeleton } from "@/components/states";
 import { SyncBanner } from "@/components/sync-banner";
 import { TodayActionPanel } from "@/components/today-action";
@@ -26,6 +28,7 @@ import {
   percentValue,
 } from "@/lib/format";
 import { loadOverview } from "@/lib/queries/overview-loader";
+import { formatReportSample } from "@/lib/score-provenance";
 import { sheetTypeLabel } from "@/lib/sheet-type";
 import { pickTodayAction } from "@/lib/today-action";
 import { cn } from "@/lib/cn";
@@ -89,28 +92,27 @@ function ScoreBoard({
   forecastTitle,
   quizName,
   capturedAt,
+  reportSample,
   projectionScore,
   projectionTitle,
   blueprintName,
   totalQuestions,
-  digitalLine,
+  projection,
 }: {
   forecast: number | null;
   forecastTitle: string;
   quizName: string | null;
   capturedAt: number | null;
+  reportSample: {
+    exerciseCount: number | null;
+    answerCount: number | null;
+    correctCount: number | null;
+  } | null;
   projectionScore: number | null;
   projectionTitle: string;
   blueprintName: string | null;
   totalQuestions: number | null;
-  digitalLine:
-    | {
-        module: string;
-        questionCount: number;
-        n: number | null;
-        accuracy: number | null;
-      }
-    | undefined;
+  projection: ProjectionResult | null;
 }) {
   return (
     <section
@@ -138,7 +140,11 @@ function ScoreBoard({
             <span className="mx-1.5 text-subtle">·</span>
             {quizName ?? "报告快照缺失"}
           </p>
-          <p className="mt-1 text-2xs text-subtle">
+          <p className="mt-1 text-2xs num text-subtle">
+            {reportSample === null
+              ? "报告快照缺失"
+              : formatReportSample(reportSample)}
+            <span className="mx-1">·</span>
             快照 {formatDate(capturedAt)}
           </p>
         </div>
@@ -147,7 +153,7 @@ function ScoreBoard({
       <div className="flex flex-col justify-between gap-8 bg-surface p-6 lg:p-8">
         <div className="flex items-start justify-between gap-3">
           <p className="text-xs text-muted">江苏 A 折算分</p>
-          <Badge tone="accent">135 题加权</Badge>
+          <Badge tone="accent">{formatInt(totalQuestions)} 题加权</Badge>
         </div>
         <div>
           <p
@@ -161,17 +167,7 @@ function ScoreBoard({
             <span className="mx-1.5 text-subtle">·</span>
             {totalQuestions ?? "—"} 题自算
           </p>
-          <p className="mt-1 text-2xs text-subtle">
-            {digitalLine === undefined ? (
-              "数字推理无报告数据"
-            ) : (
-              <span className="num">
-                数字推理 {digitalLine.questionCount} 题 · n=
-                {digitalLine.n ?? "—"} ·{" "}
-                {formatPercent(digitalLine.accuracy, 1)}
-              </span>
-            )}
-          </p>
+          {projection ? <ScoreComposition projection={projection} /> : null}
         </div>
       </div>
     </section>
@@ -230,8 +226,15 @@ async function OverviewContent() {
     projection === null
       ? "蓝图缺失，无法折算"
       : `${projection.blueprintName} · 加权正确 ${projection.weightedCorrect.toFixed(4)} / ${projection.totalQuestions} 题`;
-  const digitalLine = projection?.lines.find((l) => l.module === "数字推理");
   const todayAction = pickTodayAction({ topRoi, latestIncomplete });
+  const reportSample =
+    snapshot === null
+      ? null
+      : {
+          exerciseCount: snapshot.exerciseCount,
+          answerCount: snapshot.answerCount,
+          correctCount: snapshot.correctCount,
+        };
 
   return (
     <div className="space-y-6">
@@ -249,11 +252,12 @@ async function OverviewContent() {
         forecastTitle={forecastTitle}
         quizName={snapshot?.quizName ?? null}
         capturedAt={snapshot?.capturedAt ?? null}
+        reportSample={reportSample}
         projectionScore={projectionScore}
         projectionTitle={projectionTitle}
         blueprintName={projection?.blueprintName ?? null}
         totalQuestions={projection?.totalQuestions ?? null}
-        digitalLine={digitalLine}
+        projection={projection}
       />
 
       <StatRibbon label="核心指标" columns={4}>

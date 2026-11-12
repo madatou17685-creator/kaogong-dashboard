@@ -34,6 +34,9 @@ export interface OverviewData {
     forecastScore: number | null;
     quizName: string | null;
     capturedAt: number;
+    answerCount: number | null;
+    correctCount: number | null;
+    exerciseCount: number | null;
   } | null;
   projection: ProjectionResult | null;
   coverage: CoverageTotals | null;
@@ -124,6 +127,9 @@ export function readOverview(
           forecastScore: snapshot.forecast_score,
           quizName: snapshot.quiz_name,
           capturedAt: snapshot.captured_at,
+          answerCount: snapshot.answer_count,
+          correctCount: snapshot.correct_count,
+          exerciseCount: snapshot.exercise_count,
         }
       : null,
     projection,

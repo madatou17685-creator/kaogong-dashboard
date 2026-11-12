@@ -461,5 +461,49 @@ export const webGroup: CheckGroup = {
         return fail(detail, "npm run verify -- --only=WEB-08");
       },
     },
+    {
+      id: "WEB-09",
+      name: "总览双分来源与构成使用动态数据",
+      run: async () => {
+        const overviewFile = path.join(
+          SRC_DIR,
+          "app/(dashboard)/overview/page.tsx",
+        );
+        const compositionFile = path.join(
+          SRC_DIR,
+          "components/score-composition.tsx",
+        );
+        if (!existsSync(overviewFile) || !existsSync(compositionFile)) {
+          return fail(
+            `缺失：${[overviewFile, compositionFile]
+              .filter((file) => !existsSync(file))
+              .map(rel)
+              .join(", ")}`,
+            "npm run verify -- --only=WEB-09",
+          );
+        }
+
+        const overview = readFileSync(overviewFile, "utf8");
+        const composition = readFileSync(compositionFile, "utf8");
+        const usesFormatter = overview.includes("formatReportSample");
+        const usesComposition = overview.includes("<ScoreComposition");
+        const hardcoded = ["3,230", "2,305", "225 场", "135 题加权"].filter(
+          (needle) => overview.includes(needle),
+        );
+        const compositionOk =
+          composition.includes("data-score-composition") &&
+          composition.includes("projection.lines.map") &&
+          composition.includes("子项 n=");
+
+        const detail =
+          `usesFormatter=${usesFormatter}；usesComposition=${usesComposition}；` +
+          `hardcoded=${hardcoded.length === 0 ? "none" : hardcoded.join(",")}；` +
+          `composition=${compositionOk}`;
+        if (usesFormatter && usesComposition && hardcoded.length === 0 && compositionOk) {
+          return ok(detail);
+        }
+        return fail(detail, "npm run verify -- --only=WEB-09");
+      },
+    },
   ],
 };
