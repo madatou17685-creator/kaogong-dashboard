@@ -154,6 +154,7 @@ const ROUTES: RouteDef[] = [
     seed: "shenlun",
   },
   { path: "/shenlun", slug: "shenlun" },
+  { path: "/shenlun?province=zhejiang-a", slug: "shenlun-zhejiang" },
   { path: "/shenlun/bank", slug: "shenlun-bank" },
   { path: "/shenlun/q/jiangsu-a-2024/q3", slug: "shenlun-q-2024-q3" },
   { path: "/shenlun/q/jiangsu-a-2025/q4", slug: "shenlun-q-2025-q4" },

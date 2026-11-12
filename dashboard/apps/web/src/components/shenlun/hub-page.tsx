@@ -464,7 +464,6 @@ export function ShenlunHubPage({
     <div className="space-y-6">
       {header}
       <ShenlunProvinceSwitch province={province} options={provinceOptions} />
-      {provinceGuide ? <ShenlunProvinceGuideCard guide={provinceGuide} /> : null}
 
       {!(sessionReady && targetReady) ? (
         <section
@@ -526,6 +525,8 @@ export function ShenlunHubPage({
           ) : null}
         </section>
       ) : null}
+
+      {provinceGuide ? <ShenlunProvinceGuideCard guide={provinceGuide} /> : null}
 
       {sessionReady && targetReady && !isZero ? (
         <section

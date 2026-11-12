@@ -23,6 +23,7 @@ import type {
   WrongDebtSummary,
 } from "@kg/db";
 import { readTopbarMeta } from "./meta";
+import { readLatestIncompleteSession } from "./incomplete-session";
 import type { SyncRunSummary } from "@/lib/sync-types";
 
 /** 总览「近 30 天」图的固定窗口长度 */
@@ -56,6 +57,8 @@ export interface OverviewData {
     accuracy: number | null;
   } | null;
   topRoi: KeypointPriorityRow[];
+  /** Top1 缺失时总览「今天先做」的回退场次 */
+  latestIncomplete: RecentSessionRow | null;
   recentSessions: RecentSessionRow[];
   /** 最新报告快照时间（页脚） */
   reportSnapshotAt: number | null;
@@ -144,6 +147,7 @@ export function readOverview(
             accuracy: window.summary.accuracy,
           },
     topRoi: getTopRoi(db, 5),
+    latestIncomplete: readLatestIncompleteSession(db),
     recentSessions: getRecentSessions(db, 5),
     reportSnapshotAt: meta.reportSnapshotAt,
     rollupAt: meta.rollupAt,

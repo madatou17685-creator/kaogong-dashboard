@@ -407,5 +407,59 @@ export const webGroup: CheckGroup = {
         );
       },
     },
+    {
+      id: "WEB-08",
+      name: "总览/计划/浙江申论行动链顺序与 Top5 可行动",
+      run: async () => {
+        const overviewFile = path.join(
+          SRC_DIR,
+          "app/(dashboard)/overview/page.tsx",
+        );
+        const planFile = path.join(SRC_DIR, "app/(dashboard)/plan/page.tsx");
+        const hubFile = path.join(SRC_DIR, "components/shenlun/hub-page.tsx");
+        const files = [overviewFile, planFile, hubFile];
+        const missing = files.filter((file) => !existsSync(file));
+        if (missing.length > 0) {
+          return fail(
+            `缺失：${missing.map(rel).join(", ")}`,
+            "ls 'apps/web/src/app/(dashboard)/overview/page.tsx'",
+          );
+        }
+
+        const overview = readFileSync(overviewFile, "utf8");
+        const plan = readFileSync(planFile, "utf8");
+        const hub = readFileSync(hubFile, "utf8");
+
+        const todayIndex = overview.indexOf("<TodayActionPanel");
+        const chartIndex = overview.indexOf('title="近 30 天题量与正确率"');
+        const overviewOrder = todayIndex >= 0 && todayIndex < chartIndex;
+
+        const topStart = overview.indexOf("{topRoi.map");
+        const topEnd = overview.indexOf("</ol>", topStart);
+        const topBlock =
+          topStart >= 0 && topEnd > topStart
+            ? overview.slice(topStart, topEnd)
+            : "";
+        const topLink =
+          topBlock.includes("<Link") &&
+          topBlock.includes('href="/modules#keypoints"');
+
+        const planTodayIndex = plan.indexOf("data-plan-today");
+        const planTableIndex = plan.indexOf('title="6 周冲刺计划"');
+        const planOrder = planTodayIndex >= 0 && planTodayIndex < planTableIndex;
+
+        const hubNextIndex = hub.indexOf("data-shenlun-next");
+        const hubGuideIndex = hub.indexOf("<ShenlunProvinceGuideCard");
+        const hubOrder = hubNextIndex >= 0 && hubNextIndex < hubGuideIndex;
+
+        const okAll = overviewOrder && topLink && planOrder && hubOrder;
+        const detail =
+          `overviewOrder=${overviewOrder}；topLink=${topLink}；` +
+          `planOrder=${planOrder}；hubOrder=${hubOrder}`;
+
+        if (okAll) return ok(detail);
+        return fail(detail, "npm run verify -- --only=WEB-08");
+      },
+    },
   ],
 };

@@ -514,6 +514,10 @@ async function PlanContent() {
       <ScopeNotice />
       <CountdownCards data={data} />
 
+      <div data-plan-today>
+        <TodayAdvice data={data} />
+      </div>
+
       <Panel
         title="6 周冲刺计划"
         description={
@@ -536,8 +540,6 @@ async function PlanContent() {
             : "开卷未作答不计完成。"}
         </p>
       </Panel>
-
-      <TodayAdvice data={data} />
 
       <Panel
         title="情景模拟器"

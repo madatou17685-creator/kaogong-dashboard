@@ -4,7 +4,6 @@ import type { DatabaseSync } from "node:sqlite";
 import {
   getHabits,
   getProjection,
-  getRecentSessions,
   getTopRoi,
   getWrongDebt,
   loadActiveBlueprint,
@@ -19,6 +18,7 @@ import type {
   ActiveBlueprint,
 } from "@kg/db";
 import type { CachedPlanWeek } from "@/lib/queries/cached-reference";
+import { readLatestIncompleteSession } from "@/lib/queries/incomplete-session";
 import type { ScenarioLine, ScenarioSource } from "@/lib/projection-scenario";
 
 const DAY_MS = 86_400_000;
@@ -261,44 +261,7 @@ export function readPlan(
     projection = null;
   }
 
-  const recent = getRecentSessions(db, 10);
-  const jiangsuIncomplete = db
-    .prepare(
-      `SELECT exercise_id, name, sheet_type, status, updated_time,
-              score, correct_count, question_count, answer_count
-         FROM sessions
-        WHERE status = 0
-          AND name LIKE '%江苏%'
-          AND updated_time IS NOT NULL
-        ORDER BY updated_time DESC, exercise_id DESC
-        LIMIT 1`,
-    )
-    .get() as unknown as
-    | {
-        exercise_id: number;
-        name: string;
-        sheet_type: number | null;
-        status: number | null;
-        updated_time: number;
-        score: number;
-        correct_count: number;
-        question_count: number;
-        answer_count: number;
-      }
-    | undefined;
-  const latestIncomplete: RecentSessionRow | null = jiangsuIncomplete
-    ? {
-        exerciseId: jiangsuIncomplete.exercise_id,
-        name: jiangsuIncomplete.name,
-        sheetType: jiangsuIncomplete.sheet_type,
-        status: jiangsuIncomplete.status,
-        updatedTime: jiangsuIncomplete.updated_time,
-        score: jiangsuIncomplete.score,
-        correctCount: jiangsuIncomplete.correct_count,
-        questionCount: jiangsuIncomplete.question_count,
-        answerCount: jiangsuIncomplete.answer_count,
-      }
-    : (recent.find((session) => session.status === 0) ?? null);
+  const latestIncomplete = readLatestIncompleteSession(db);
 
   return {
     today,
