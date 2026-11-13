@@ -12,6 +12,11 @@ import type {
   ShenlunEssayRating,
   ShenlunPointStatus,
 } from "./shenlun-learning.ts";
+import {
+  resolveShenlunPointEvidence,
+  shenlunEvidenceNeedsQuote,
+  type ShenlunEvidenceState,
+} from "./shenlun-evidence.ts";
 
 export type ShenlunWritingStage = "write" | "review";
 
@@ -40,6 +45,10 @@ export interface ShenlunReviewPointRow {
   status: ShenlunPointStatus | null;
   cause: ShenlunErrorCause | null;
   note: string;
+  /** 自评绑定的本稿原句；未绑定为 null（旧记录不补造） */
+  userQuote: string | null;
+  /** bound = 原句逐字命中本稿；invalid = 绑过但本稿找不到 */
+  evidence: ShenlunEvidenceState;
 }
 
 export interface ShenlunReviewCriterionRow {
@@ -55,6 +64,8 @@ export interface ShenlunReviewSummary {
   covered: number;
   partial: number;
   missed: number;
+  /** covered / partial 中尚未绑定有效原句的条目；不改 covered / weak 口径 */
+  unverified: number;
   criterionTotal: number;
   criterionReviewed: number;
   needsWork: number;
@@ -86,11 +97,17 @@ export function projectShenlunReview(
 ): ShenlunReviewProjection {
   const pointRows: ShenlunReviewPointRow[] = input.points.map((point) => {
     const review = input.attempt.reviews[point.pointId];
+    const evidence = resolveShenlunPointEvidence(
+      review,
+      input.attempt.answerText,
+    );
     return {
       pointId: point.pointId,
       status: review?.status ?? null,
       cause: review?.cause ?? null,
       note: review?.note ?? "",
+      userQuote: evidence.quote,
+      evidence: evidence.state,
     };
   });
   const criterionRows: ShenlunReviewCriterionRow[] = input.criteria.map(
@@ -115,6 +132,10 @@ export function projectShenlunReview(
   const criterionReviewed = criterionRows.filter(
     (row) => row.rating !== null,
   ).length;
+  const unverified = pointRows.filter(
+    (row) =>
+      shenlunEvidenceNeedsQuote(row.status) && row.evidence !== "bound",
+  ).length;
 
   return {
     ownAnswer: input.attempt.answerText,
@@ -124,6 +145,7 @@ export function projectShenlunReview(
       covered,
       partial,
       missed,
+      unverified,
       criterionTotal: criterionRows.length,
       criterionReviewed,
       needsWork,

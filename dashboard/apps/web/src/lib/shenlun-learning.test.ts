@@ -516,20 +516,222 @@ test("同版本二稿只比较 pointId 的状态变化", () => {
     "TEST-q1-p2",
   ]);
   assert.equal(comparison.comparable, true);
-  assert.deepEqual(comparison.points, [
-    {
-      pointId: "TEST-q1-p1",
-      before: "partial",
-      after: "covered",
-      changed: true,
+  assert.deepEqual(
+    comparison.points.map((point) => ({
+      pointId: point.pointId,
+      before: point.before,
+      after: point.after,
+      changed: point.changed,
+    })),
+    [
+      {
+        pointId: "TEST-q1-p1",
+        before: "partial",
+        after: "covered",
+        changed: true,
+      },
+      {
+        pointId: "TEST-q1-p2",
+        before: "missed",
+        after: "missed",
+        changed: false,
+      },
+    ],
+  );
+  assert.deepEqual(comparison.summary, {
+    improved: 1,
+    regressed: 0,
+    kept: 1,
+    newlyReviewed: 0,
+    unreviewed: 0,
+    total: 2,
+  });
+});
+
+test("二稿摘要：首次判断不算退步，档位下降才记退步", () => {
+  const before = attempt({
+    attemptId: "TEST-a1",
+    reviews: {
+      "TEST-q1-p1": review("covered"),
     },
-    {
-      pointId: "TEST-q1-p2",
-      before: "missed",
-      after: "missed",
-      changed: false,
+  });
+  const after = attempt({
+    attemptId: "TEST-a2",
+    submittedAt: 3_000,
+    reviews: {
+      // covered → partial：退步
+      "TEST-q1-p1": review("partial"),
+      // 前稿 null → missed：首次判断，不算退步
+      "TEST-q1-p2": { status: "missed", cause: null, note: "", updatedAt: 3 },
     },
+  });
+  const comparison = compareShenlunAttempts(before, after, [
+    "TEST-q1-p1",
+    "TEST-q1-p2",
+    "TEST-q1-p3",
   ]);
+  const byId = new Map(
+    comparison.points.map((point) => [point.pointId, point.kind]),
+  );
+  assert.equal(byId.get("TEST-q1-p1"), "regressed");
+  assert.equal(byId.get("TEST-q1-p2"), "newly-reviewed");
+  // 两稿都没评 → unreviewed，不进退步
+  assert.equal(byId.get("TEST-q1-p3"), "unreviewed");
+  assert.equal(comparison.summary.regressed, 1);
+  assert.equal(comparison.summary.newlyReviewed, 1);
+  assert.equal(comparison.summary.unreviewed, 1);
+  assert.equal(comparison.summary.total, 3);
+
+  // 前稿先评过、后稿没评：标 unreviewed，不当退步
+  const droppedReview = compareShenlunAttempts(
+    attempt({
+      attemptId: "TEST-a3",
+      reviews: { "TEST-q1-p1": review("covered") },
+    }),
+    attempt({ attemptId: "TEST-a4", submittedAt: 3_000 }),
+    ["TEST-q1-p1"],
+  );
+  assert.equal(droppedReview.points[0]?.kind, "unreviewed");
+  assert.equal(droppedReview.summary.regressed, 0);
+});
+
+test("二稿摘要带出原句与上一稿改法，不可比时为空", () => {
+  const before = attempt({
+    attemptId: "TEST-a1",
+    reviews: {
+      "TEST-q1-p1": {
+        status: "partial",
+        cause: "expression",
+        note: "第二段补材料例证",
+        userQuote: "TEST answer",
+        updatedAt: 3,
+      },
+    },
+  });
+  const after = attempt({
+    attemptId: "TEST-a2",
+    submittedAt: 3_000,
+    reviews: {
+      "TEST-q1-p1": {
+        status: "covered",
+        cause: null,
+        note: "",
+        userQuote: "TEST answer",
+        updatedAt: 4,
+      },
+    },
+  });
+  const comparison = compareShenlunAttempts(before, after, ["TEST-q1-p1"]);
+  assert.equal(comparison.points[0]?.beforeQuote, "TEST answer");
+  assert.equal(comparison.points[0]?.afterQuote, "TEST answer");
+  assert.equal(comparison.points[0]?.beforeNote, "第二段补材料例证");
+  assert.equal(comparison.points[0]?.kind, "improved");
+
+  const incomparable = compareShenlunAttempts(
+    before,
+    attempt({
+      attemptId: "TEST-a3",
+      submittedAt: 3_000,
+      questionHash: "TEST-hash-v2",
+    }),
+    ["TEST-q1-p1"],
+  );
+  assert.equal(incomparable.comparable, false);
+  assert.equal(incomparable.points.length, 0);
+  assert.deepEqual(incomparable.summary, {
+    improved: 0,
+    regressed: 0,
+    kept: 0,
+    newlyReviewed: 0,
+    unreviewed: 0,
+    total: 0,
+  });
+});
+
+test("userQuote 增量解析：旧记录不补造空串，坏类型丢弃", () => {
+  const old = parseShenlunProgress(
+    JSON.stringify({
+      schemaVersion: 1,
+      drafts: {},
+      attempts: {
+        [Q1]: [
+          {
+            attemptId: "TEST-a1",
+            questionHash: "TEST-hash-v1",
+            rubricVersion: "TEST-rubric-v1",
+            answerText: "TEST answer",
+            logicalCharacterCount: 10,
+            usedCellCount: 12,
+            startedAt: 1_000,
+            submittedAt: 2_000,
+            durationSeconds: 1,
+            reviews: {
+              "TEST-q1-p1": {
+                status: "covered",
+                cause: null,
+                note: "",
+                updatedAt: 3,
+              },
+            },
+            reviewCompletedAt: null,
+          },
+        ],
+      },
+    }),
+  );
+  const oldReview = old.attempts[Q1]?.[0]?.reviews["TEST-q1-p1"];
+  assert.equal(oldReview?.status, "covered");
+  assert.equal(
+    Object.prototype.hasOwnProperty.call(oldReview, "userQuote"),
+    false,
+    "旧记录不得补造 userQuote",
+  );
+
+  const withQuote = parseShenlunProgress(
+    JSON.stringify({
+      schemaVersion: 1,
+      drafts: {},
+      attempts: {
+        [Q1]: [
+          {
+            attemptId: "TEST-a2",
+            questionHash: "TEST-hash-v1",
+            rubricVersion: "TEST-rubric-v1",
+            answerText: "TEST answer",
+            logicalCharacterCount: 10,
+            usedCellCount: 12,
+            startedAt: 1_000,
+            submittedAt: 2_000,
+            durationSeconds: 1,
+            reviews: {
+              "TEST-q1-p1": {
+                status: "covered",
+                cause: null,
+                note: "",
+                userQuote: "TEST answer",
+                updatedAt: 3,
+              },
+              "TEST-q1-p2": {
+                status: "covered",
+                cause: null,
+                note: "",
+                userQuote: "   ",
+                updatedAt: 3,
+              },
+            },
+            reviewCompletedAt: null,
+          },
+        ],
+      },
+    }),
+  );
+  const reviews = withQuote.attempts[Q1]?.[0]?.reviews;
+  assert.equal(reviews?.["TEST-q1-p1"]?.userQuote, "TEST answer");
+  assert.equal(
+    Object.prototype.hasOwnProperty.call(reviews?.["TEST-q1-p2"], "userQuote"),
+    false,
+    "空白原句视为未绑定",
+  );
 });
 
 test("不同 paper 的 attempt 不串题", () => {

@@ -66,6 +66,11 @@ export interface ShenlunPointReview {
   status: ShenlunPointStatus;
   cause: ShenlunErrorCause | null;
   note: string;
+  /**
+   * 自评时绑定的本稿原句（SLE-1）。缺省 = 未绑定，旧记录不补造空串；
+   * 只作证据展示，不参与 covered / partial 计数。
+   */
+  userQuote?: string;
   updatedAt: number;
 }
 
@@ -172,17 +177,49 @@ export interface ShenlunNextAction {
   count: number;
 }
 
+/**
+ * 两稿之间单个内容点的变化类型（SLE-2）。
+ * 只排状态先后，不换算分数：
+ *  - improved：状态档位上升（partial → covered）
+ *  - regressed：档位下降（covered → partial / missed）
+ *  - kept：两稿同档
+ *  - newly-reviewed：前稿未评、后稿评了（首次判断，不算退步）
+ *  - unreviewed：后稿未评，无法判定（含两稿都未评）
+ */
+export type ShenlunPointChangeKind =
+  | "improved"
+  | "regressed"
+  | "kept"
+  | "newly-reviewed"
+  | "unreviewed";
+
 export interface ShenlunPointChange {
   pointId: string;
   before: ShenlunPointStatus | null;
   after: ShenlunPointStatus | null;
+  /** 两稿自评时绑定的原句；未绑定为 null */
+  beforeQuote: string | null;
+  afterQuote: string | null;
+  /** 前稿写下的改法，用于自查有没有落实 */
+  beforeNote: string;
+  kind: ShenlunPointChangeKind;
   changed: boolean;
+}
+
+export interface ShenlunAttemptComparisonSummary {
+  improved: number;
+  regressed: number;
+  kept: number;
+  newlyReviewed: number;
+  unreviewed: number;
+  total: number;
 }
 
 export interface ShenlunAttemptComparison {
   comparable: boolean;
   reason: string | null;
   points: ShenlunPointChange[];
+  summary: ShenlunAttemptComparisonSummary;
 }
 
 /** 内容更新后仍留在本机的旧 attempt：只提示，不删除、不计入当前卷统计 */
@@ -268,10 +305,15 @@ export function countShenlunLogicalCharacters(text: string): number {
 
 function parsePointReview(value: unknown): ShenlunPointReview | null {
   if (!isRecord(value) || !isPointStatus(value.status)) return null;
+  const userQuote =
+    typeof value.userQuote === "string" && value.userQuote.trim().length > 0
+      ? value.userQuote
+      : undefined;
   return {
     status: value.status,
     cause: isErrorCause(value.cause) ? value.cause : null,
     note: typeof value.note === "string" ? value.note : "",
+    ...(userQuote === undefined ? {} : { userQuote }),
     updatedAt: finiteNumber(value.updatedAt) ?? 0,
   };
 }
@@ -830,6 +872,36 @@ export function listShenlunOrphanAttempts(
   );
 }
 
+/** 状态档位只用于判方向；不参与任何分数换算 */
+const SHENLUN_POINT_RANK: Record<ShenlunPointStatus, number> = {
+  covered: 3,
+  partial: 2,
+  missed: 1,
+};
+
+function classifyShenlunPointChange(
+  before: ShenlunPointStatus | null,
+  after: ShenlunPointStatus | null,
+): ShenlunPointChangeKind {
+  if (after === null) return "unreviewed";
+  if (before === null) return "newly-reviewed";
+  const delta = SHENLUN_POINT_RANK[after] - SHENLUN_POINT_RANK[before];
+  if (delta > 0) return "improved";
+  if (delta < 0) return "regressed";
+  return "kept";
+}
+
+function emptyShenlunComparisonSummary(): ShenlunAttemptComparisonSummary {
+  return {
+    improved: 0,
+    regressed: 0,
+    kept: 0,
+    newlyReviewed: 0,
+    unreviewed: 0,
+    total: 0,
+  };
+}
+
 export function compareShenlunAttempts(
   before: ShenlunAttempt,
   after: ShenlunAttempt,
@@ -840,20 +912,44 @@ export function compareShenlunAttempts(
       comparable: false,
       reason: "版本不同，仅保留历史快照",
       points: [],
+      summary: emptyShenlunComparisonSummary(),
     };
   }
-  return {
-    comparable: true,
-    reason: null,
-    points: pointIds.map((pointId) => {
-      const beforeStatus = before.reviews[pointId]?.status ?? null;
-      const afterStatus = after.reviews[pointId]?.status ?? null;
-      return {
-        pointId,
-        before: beforeStatus,
-        after: afterStatus,
-        changed: beforeStatus !== afterStatus,
-      };
-    }),
-  };
+  const summary = emptyShenlunComparisonSummary();
+  const points = pointIds.map((pointId) => {
+    const beforeReview = before.reviews[pointId];
+    const afterReview = after.reviews[pointId];
+    const beforeStatus = beforeReview?.status ?? null;
+    const afterStatus = afterReview?.status ?? null;
+    const kind = classifyShenlunPointChange(beforeStatus, afterStatus);
+    switch (kind) {
+      case "improved":
+        summary.improved += 1;
+        break;
+      case "regressed":
+        summary.regressed += 1;
+        break;
+      case "kept":
+        summary.kept += 1;
+        break;
+      case "newly-reviewed":
+        summary.newlyReviewed += 1;
+        break;
+      case "unreviewed":
+        summary.unreviewed += 1;
+        break;
+    }
+    return {
+      pointId,
+      before: beforeStatus,
+      after: afterStatus,
+      beforeQuote: beforeReview?.userQuote ?? null,
+      afterQuote: afterReview?.userQuote ?? null,
+      beforeNote: beforeReview?.note ?? "",
+      kind,
+      changed: beforeStatus !== afterStatus,
+    };
+  });
+  summary.total = points.length;
+  return { comparable: true, reason: null, points, summary };
 }

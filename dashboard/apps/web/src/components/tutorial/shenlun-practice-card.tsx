@@ -26,8 +26,14 @@ import {
   type ShenlunErrorCause,
   type ShenlunEssayRating,
   type ShenlunEssayReview,
+  type ShenlunPointChangeKind,
+  type ShenlunPointReview,
   type ShenlunPointStatus,
 } from "@/lib/shenlun-learning";
+import {
+  resolveShenlunPointEvidence,
+  splitShenlunAnswerSentences,
+} from "@/lib/shenlun-evidence";
 import { formatTutorialTime } from "@/lib/tutorial-learning";
 import {
   resolveShenlunAnswerLayout,
@@ -87,6 +93,18 @@ const ATTEMPT_MODE_LABELS: Record<ShenlunAttemptMode, string> = {
   initial: "初稿",
   revision: "看反馈后改写",
   retest: "闭卷重做",
+};
+
+/** 只描述状态先后，不含分数；tone 用于文字 + 颜色双编码 */
+const CHANGE_KIND_LABELS: Record<
+  ShenlunPointChangeKind,
+  { label: string; tone: string }
+> = {
+  improved: { label: "提升", tone: "text-positive" },
+  regressed: { label: "退步", tone: "text-negative" },
+  kept: { label: "保持", tone: "text-muted" },
+  "newly-reviewed": { label: "新评", tone: "text-accent" },
+  unreviewed: { label: "未评", tone: "text-subtle" },
 };
 
 function suggestedWordCount(label: string | null): number | null {
@@ -326,6 +344,7 @@ function ReferenceCard({
 function RubricReview({
   block,
   attempt,
+  answerText,
   pointIds,
   criterionIds,
   basePath,
@@ -338,6 +357,8 @@ function RubricReview({
 }: {
   block: RawShenlunPracticeBlock;
   attempt: ShenlunAttempt;
+  /** 复盘投影里的唯一一份全文；要点行只用它切句，不各自携带 answerText */
+  answerText: string;
   pointIds: string[];
   criterionIds: string[];
   basePath: string;
@@ -346,7 +367,12 @@ function RubricReview({
   referenceLabel?: (organization: string) => string;
   onReview: (
     pointId: string,
-    patch: { status?: ShenlunPointStatus; cause?: ShenlunErrorCause | null; note?: string },
+    patch: {
+      status?: ShenlunPointStatus;
+      cause?: ShenlunErrorCause | null;
+      note?: string;
+      userQuote?: string | null;
+    },
   ) => void;
   onEssayReview: (
     criterionId: string,
@@ -415,6 +441,7 @@ function RubricReview({
                 point={point}
                 index={index}
                 attempt={attempt}
+                answerText={answerText}
                 basePath={basePath}
                 materialMode={materialMode}
                 returnTo={`${basePath}/c2-p${block.ordinal}`}
@@ -466,10 +493,109 @@ function RubricReview({
   );
 }
 
+/**
+ * 原句证据绑定（SLE-1）
+ *
+ * 只从本稿答案里选句，不提供自由输入：按钮文案就是答案原文切片，
+ * 因此绑定的原句一定能通过逐字校验；校验失败只可能来自旧数据或手改存储。
+ */
+function PointQuotePicker({
+  pointLabel,
+  answerText,
+  review,
+  readOnly,
+  onBind,
+}: {
+  pointLabel: string;
+  answerText: string;
+  review: ShenlunPointReview | undefined;
+  readOnly: boolean;
+  onBind: (quote: string | null) => void;
+}) {
+  const evidence = resolveShenlunPointEvidence(review, answerText);
+  const sentences = useMemo(
+    () => splitShenlunAnswerSentences(answerText),
+    [answerText],
+  );
+
+  return (
+    <div data-shenlun-quote-picker>
+      {evidence.state === "invalid" ? (
+        <p className="rounded-md border border-negative/40 bg-negative/10 px-2 py-1 text-2xs leading-4 text-negative">
+          这条原句不在本稿中，请重新绑定或取消。
+        </p>
+      ) : null}
+      <details className="mt-1 rounded-md border border-line bg-surface-2 px-2 py-1.5">
+        <summary className="cursor-pointer select-none text-2xs text-muted hover:text-ink">
+          原句证据{" "}
+          {evidence.state === "bound"
+            ? "· 已绑定"
+            : evidence.state === "invalid"
+              ? "· 校验失败"
+              : "· 未绑定（可选）"}
+        </summary>
+        {evidence.quote ? (
+          <div className="mt-1.5 rounded-md border border-accent/30 bg-accent/5 px-2 py-1.5">
+            <p className="whitespace-pre-wrap text-xs leading-5 text-ink">
+              「{evidence.quote}」
+            </p>
+            {readOnly ? null : (
+              <button
+                type="button"
+                onClick={() => onBind(null)}
+                className="tap-control mt-1 min-h-10 text-2xs text-accent hover:underline"
+              >
+                取消绑定
+              </button>
+            )}
+          </div>
+        ) : null}
+        {readOnly ? null : sentences.length > 0 ? (
+          <ul
+            aria-label={`${pointLabel} 的候选原句`}
+            className="mt-1.5 max-h-48 space-y-1 overflow-auto pr-1"
+          >
+            {sentences.map((sentence, index) => {
+              const active = sentence === evidence.quote;
+              return (
+                <li key={`${pointLabel}-quote-${index}`}>
+                  <button
+                    type="button"
+                    aria-pressed={active}
+                    onClick={() => onBind(active ? null : sentence)}
+                    className={`tap-control flex min-h-10 w-full items-start gap-1.5 rounded-md border px-2 py-1 text-left text-2xs leading-4 ${
+                      active
+                        ? "border-accent/50 bg-accent/15 text-ink"
+                        : "border-line bg-surface text-muted hover:text-ink"
+                    }`}
+                  >
+                    <span className="num shrink-0 text-subtle">
+                      {index + 1}.
+                    </span>
+                    <span className="min-w-0 flex-1">{sentence}</span>
+                  </button>
+                </li>
+              );
+            })}
+          </ul>
+        ) : (
+          <p className="mt-1.5 text-2xs leading-4 text-subtle">
+            本稿没有可选句子（未写完整句或单句少于 4 字）。
+          </p>
+        )}
+        <p className="mt-1.5 border-t border-line pt-1 text-2xs leading-4 text-subtle">
+          原句只存本机，用于证明「你哪句话覆盖了这个点」；不绑定不会改变覆盖计数。
+        </p>
+      </details>
+    </div>
+  );
+}
+
 function RubricPointRow({
   point,
   index,
   attempt,
+  answerText,
   basePath,
   materialMode,
   returnTo,
@@ -483,6 +609,8 @@ function RubricPointRow({
   point: RawShenlunRubricPoint;
   index: number;
   attempt: ShenlunAttempt;
+  /** 由 RubricReview 传入的复盘投影全文，仅用于切出候选原句 */
+  answerText: string;
   basePath: string;
   materialMode: "link" | "inline";
   returnTo: string;
@@ -492,11 +620,18 @@ function RubricPointRow({
   referenceLabel?: (organization: string) => string;
   onReview: (
     pointId: string,
-    patch: { status?: ShenlunPointStatus; cause?: ShenlunErrorCause | null; note?: string },
+    patch: {
+      status?: ShenlunPointStatus;
+      cause?: ShenlunErrorCause | null;
+      note?: string;
+      userQuote?: string | null;
+    },
   ) => void;
   onLocateMaterial?: (paragraphId: string) => void;
 }) {
   const review = attempt.reviews[point.pointId];
+  const evidence = resolveShenlunPointEvidence(review, answerText);
+  const needsQuote = review?.status === "covered" || review?.status === "partial";
   const relatedReferences = point.referenceIds.flatMap((referenceId) => {
     const reference = referenceById.get(referenceId);
     return reference ? [reference] : [];
@@ -521,7 +656,18 @@ function RubricPointRow({
         <h4 className="text-[12px] font-medium text-ink">
           {index + 1}. {point.label}
         </h4>
-        <span className="text-2xs text-subtle">{point.pointId}</span>
+        <div className="flex shrink-0 items-center gap-1.5">
+          {needsQuote && evidence.state !== "bound" ? (
+            <span
+              data-shenlun-unverified
+              title="已选覆盖/部分覆盖，但还没绑定本稿原句；不计入覆盖失败"
+              className="rounded-md border border-line bg-surface-2 px-1.5 py-0.5 text-2xs text-subtle"
+            >
+              未验证
+            </span>
+          ) : null}
+          <span className="text-2xs text-subtle">{point.pointId}</span>
+        </div>
       </div>
 
       <div className="mt-2 space-y-2">
@@ -613,6 +759,16 @@ function RubricPointRow({
             </button>
           ))}
         </div>
+
+        {needsQuote ? (
+          <PointQuotePicker
+            pointLabel={point.label}
+            answerText={answerText}
+            review={review}
+            readOnly={readOnly}
+            onBind={(userQuote) => onReview(point.pointId, { userQuote })}
+          />
+        ) : null}
 
         <details className="mt-2 rounded-md border border-line bg-surface-2 px-2 py-1.5">
           <summary className="cursor-pointer select-none text-2xs text-muted hover:text-ink">
@@ -843,6 +999,9 @@ function AttemptComparison({
       (criterion) => [criterion.criterionId, criterion.label] as const,
     ),
   ]);
+  const notedRows = comparison.comparable
+    ? comparison.points.filter((change) => change.beforeNote.trim().length > 0)
+    : [];
 
   return (
     <section
@@ -863,10 +1022,33 @@ function AttemptComparison({
         <>
           <p className="mt-2 text-2xs text-muted">
             同一 questionHash 与 rubricVersion，可比较人工点状态（不计算提分）。
-            这里只比较内容点；篇章维度见逐项复盘。
+            这里只比较内容点；篇章维度见逐项复盘。原句为自评时手动绑定，
+            未绑定不代表未覆盖。
           </p>
+          <div
+            data-shenlun-comparison-summary
+            className="mt-2 flex flex-wrap items-center gap-x-3 gap-y-1 rounded-md border border-line bg-surface px-2 py-1.5 text-2xs"
+          >
+            {(
+              [
+                ["improved", comparison.summary.improved],
+                ["kept", comparison.summary.kept],
+                ["regressed", comparison.summary.regressed],
+                ["newly-reviewed", comparison.summary.newlyReviewed],
+                ["unreviewed", comparison.summary.unreviewed],
+              ] as const
+            ).map(([kind, count]) => (
+              <span key={kind} className="num">
+                <span className={CHANGE_KIND_LABELS[kind].tone}>
+                  {CHANGE_KIND_LABELS[kind].label}
+                </span>{" "}
+                {count}
+              </span>
+            ))}
+            <span className="ml-auto text-subtle">共 {comparison.summary.total} 点</span>
+          </div>
           <div className="mt-2 overflow-x-auto">
-            <table className="w-full min-w-[420px] border-collapse text-left text-xs">
+            <table className="w-full min-w-[560px] border-collapse text-left text-xs">
               <caption className="sr-only">相邻两稿内容点状态变化</caption>
               <thead>
                 <tr className="border-b border-line text-2xs text-subtle">
@@ -878,6 +1060,9 @@ function AttemptComparison({
                   </th>
                   <th scope="col" className="px-2 py-1.5 font-medium">
                     后稿
+                  </th>
+                  <th scope="col" className="px-2 py-1.5 font-medium">
+                    后稿原句
                   </th>
                   <th scope="col" className="px-2 py-1.5 font-medium">
                     变化
@@ -896,18 +1081,58 @@ function AttemptComparison({
                     <td className="px-2 py-1.5 text-muted">
                       {change.after ? STATUS_LABELS[change.after] : "未评"}
                     </td>
-                    <td className="px-2 py-1.5">
-                      {change.changed ? (
-                        <span className="text-accent">有变化</span>
+                    <td className="max-w-[240px] px-2 py-1.5 text-muted">
+                      {change.afterQuote ? (
+                        <span
+                          className="block truncate"
+                          title={change.afterQuote}
+                        >
+                          「{change.afterQuote}」
+                        </span>
+                      ) : change.after === "covered" ||
+                        change.after === "partial" ? (
+                        <span className="text-subtle">未验证</span>
                       ) : (
-                        <span className="text-subtle">不变</span>
+                        <span aria-hidden className="text-subtle">
+                          —
+                        </span>
                       )}
+                    </td>
+                    <td className="px-2 py-1.5">
+                      <span className={CHANGE_KIND_LABELS[change.kind].tone}>
+                        {CHANGE_KIND_LABELS[change.kind].label}
+                      </span>
                     </td>
                   </tr>
                 ))}
               </tbody>
             </table>
           </div>
+          {notedRows.length > 0 ? (
+            <details
+              data-shenlun-comparison-notes
+              className="mt-2 rounded-md border border-line bg-surface px-2 py-1.5"
+            >
+              <summary className="cursor-pointer select-none text-2xs text-muted hover:text-ink">
+                上一稿写下的改法 {notedRows.length} 条（自查有没有落实）
+              </summary>
+              <ul className="mt-1.5 space-y-1.5">
+                {notedRows.map((change) => (
+                  <li
+                    key={`note-${change.pointId}`}
+                    className="rounded-md border border-line bg-surface-2 px-2 py-1.5"
+                  >
+                    <p className="text-2xs text-ink">
+                      {labelById.get(change.pointId) ?? change.pointId}
+                    </p>
+                    <p className="mt-0.5 whitespace-pre-wrap text-2xs leading-4 text-muted">
+                      {change.beforeNote}
+                    </p>
+                  </li>
+                ))}
+              </ul>
+            </details>
+          ) : null}
           <div className="mt-2 grid gap-2 md:grid-cols-2">
             {[previous, latest].map((attempt, index) => (
               <details
@@ -1449,12 +1674,24 @@ export function ShenlunPracticeCard({
 
   const handleReview = (
     pointId: string,
-    patch: { status?: ShenlunPointStatus; cause?: ShenlunErrorCause | null; note?: string },
+    patch: {
+      status?: ShenlunPointStatus;
+      cause?: ShenlunErrorCause | null;
+      note?: string;
+      userQuote?: string | null;
+    },
   ): void => {
     if (!latest || !hashMatchesLatest || !rubricMatchesLatest) return;
     const current = latest.reviews[pointId];
     const status = patch.status ?? current?.status;
     if (!status) return;
+    // 「未覆盖」下原句没有意义，切到 missed 时一并清掉，避免二稿对比误读
+    const userQuote =
+      status === "missed"
+        ? undefined
+        : patch.userQuote !== undefined
+          ? (patch.userQuote ?? undefined)
+          : current?.userQuote;
     reviewPoint(
       latest.attemptId,
       pointId,
@@ -1462,6 +1699,7 @@ export function ShenlunPracticeCard({
         status,
         cause: patch.cause !== undefined ? patch.cause : (current?.cause ?? null),
         note: patch.note !== undefined ? patch.note : (current?.note ?? ""),
+        ...(userQuote ? { userQuote } : {}),
         updatedAt: Date.now(),
       },
       pointIds,
@@ -1973,6 +2211,23 @@ export function ShenlunPracticeCard({
                 已评 {reviewProjection.summary.reviewed}/
                 {reviewProjection.summary.total} 项
               </span>
+              {reviewProjection.summary.unverified > 0 ? (
+                <>
+                  <span aria-hidden className="text-subtle">
+                    ·
+                  </span>
+                  <span
+                    className="num"
+                    title="covered / partial 中尚未绑定本稿原句的条目；不改变覆盖计数"
+                  >
+                    未验证{" "}
+                    <span className="font-medium text-ink">
+                      {reviewProjection.summary.unverified}
+                    </span>{" "}
+                    点
+                  </span>
+                </>
+              ) : null}
             </div>
           ) : null}
 
@@ -2072,6 +2327,7 @@ export function ShenlunPracticeCard({
           <RubricReview
             block={block}
             attempt={latest}
+            answerText={reviewProjection?.ownAnswer ?? latest.answerText}
             pointIds={pointIds}
             criterionIds={criterionIds}
             basePath={basePath}

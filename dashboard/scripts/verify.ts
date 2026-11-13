@@ -36,6 +36,7 @@ import { shenlunEssayGroup } from "./checks/shenlun-essay.ts";
 import { shenlunEssayTrainGroup } from "./checks/shenlun-essay-train.ts";
 import { shenlunTemplateGroup } from "./checks/shenlun-template.ts";
 import { shenlunAnnotationGroup } from "./checks/shenlun-annotation.ts";
+import { shenlunEvidenceGroup } from "./checks/shenlun-evidence.ts";
 import { suansuanGroup } from "./checks/suansuan.ts";
 import {
   lunzhengGroup,
@@ -194,6 +195,7 @@ async function main(): Promise<void> {
     shenlunEssayTrainGroup,
     shenlunTemplateGroup,
     shenlunAnnotationGroup,
+    shenlunEvidenceGroup,
     m15Group,
     suansuanGroup,
   ];

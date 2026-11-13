@@ -141,6 +141,17 @@ interface ShenlunProgressV1 {
       mode?: "initial" | "revision" | "retest";
       targetPointIds?: string[];
       basedOnAttemptId?: string | null;
+      reviews?: Record<
+        string,
+        {
+          status: "covered" | "partial" | "missed";
+          cause: ShenlunErrorCause | null;
+          note: string;
+          /** SLE-1：自评绑定的本稿原句；缺省 = 未绑定，旧记录不补造 */
+          userQuote?: string;
+          updatedAt: number;
+        }
+      >;
       essayReviews?: Record<
         string,
         {
@@ -157,6 +168,25 @@ interface ShenlunProgressV1 {
 
 `questionKey = "${paperId}/${questionId}"`。新增字段均为向后兼容的可选字段；
 旧 attempt / 草稿缺少 `mode` 时显示「旧记录（模式未标）」，不补造改写或重做历史。
+
+**原句证据（SLE-1）**：`reviews[pointId].userQuote` 记录「本稿哪句话覆盖了这个点」。
+
+- 只从本稿答案的句子列表里点选，不提供自由输入；存储值就是答案原文切片。
+- 校验口径：NFKC 全半角归一 + 去空白后逐字 `includes`；**不删标点、不做同义改写**。
+- 可选字段：缺省/空白视为「未绑定」，旧记录不补造空串。
+- **不参与覆盖口径**：`covered` / `partial` / `weak` / 待改进 KPI 一个都不改；
+  未绑定的 covered/partial 只在自评行与复盘汇总里标「未验证」。
+- `status` 切到 `missed` 时清空 `userQuote`（未覆盖时不保留原句，避免二稿对比误读）。
+- 原句校验失败（`invalid`）只提示重绑，不静默丢弃、不自动改写。
+
+**二稿摘要（SLE-2）**：`compareShenlunAttempts` 在原有逐点状态之外返回 `summary`。
+
+- 档位只用于判方向：`covered=3 / partial=2 / missed=1 / null=0`。
+- `newly-reviewed` = 前稿未评、后稿评了（首次判断，**不算退步**）；
+  `unreviewed` = 后稿未评（含两稿都未评），同样不计退步。
+- `improved` / `regressed` / `kept` 只在两稿都评过时成立。
+- 摘要不换算分数、不计算提分；`hash` 或 `rubricVersion` 不同时 `comparable=false`、
+  `points` 与 `summary` 全空，只保留历史快照。
 
 - 草稿 500ms 防抖写入；`pagehide` / `visibilitychange(hidden)` / 组件卸载前 flush。
 - 提交后追加**不可变 attempt** 并清草稿；重做新增 attempt，不覆盖旧稿。
@@ -188,6 +218,9 @@ interface ShenlunProgressV1 {
 | 正文字符数 | 布局引擎 `countLogicalChars`（不含换行） |
 | 已用格数 | 当前 profile 的视觉格数，不声称官方阅卷计字 |
 | 参考答案数 | 原始份数；同源组数另列，不称独立机构数 |
+
+「未验证」（SLE-1）= 选了 `covered` / `partial` 但没绑定有效原句的条目数。它只出现在
+自评行、复盘汇总与二稿对比，**不是仪表盘 KPI**，也不改上表任何一行的分子分母。
 
 **禁止出现**：申论正确率、最近答对、AI 分、预测分、与行测预测分合成总分。
 申论的 `partial / missed / needs-work` 不进入 `/tutorials/review` 的选择题 `correct=false` 口径。
