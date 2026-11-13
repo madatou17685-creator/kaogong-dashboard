@@ -60,6 +60,9 @@ export function BlueprintForm({ rows, totalQuestions }: BlueprintFormProps) {
   );
 
   const topRows = rows.filter((row) => row.parentModule === null);
+  const showNote = rows.some(
+    (row) => row.note !== null && row.note.trim() !== "",
+  );
   const topSum = topRows.reduce((sum, row) => {
     const index = rows.indexOf(row);
     const value = Number(values[index]?.questionCount ?? "");
@@ -139,9 +142,11 @@ export function BlueprintForm({ rows, totalQuestions }: BlueprintFormProps) {
               <th scope="col" className="w-20 py-2 text-right font-medium sm:w-24">
                 目标（模块级）
               </th>
-              <th scope="col" className="hidden w-56 py-2 pl-3 font-medium sm:table-cell">
-                说明
-              </th>
+              {showNote ? (
+                <th scope="col" className="hidden w-56 py-2 pl-3 font-medium sm:table-cell">
+                  说明
+                </th>
+              ) : null}
             </tr>
           </thead>
           <tbody>
@@ -216,12 +221,14 @@ export function BlueprintForm({ rows, totalQuestions }: BlueprintFormProps) {
                       </p>
                     ) : null}
                   </td>
-                  <td
-                    className="hidden py-2 pl-3 text-xs leading-5 text-subtle sm:table-cell"
-                    title={row.note ?? undefined}
-                  >
-                    {row.note ?? "—"}
-                  </td>
+                  {showNote ? (
+                    <td
+                      className="hidden py-2 pl-3 text-xs leading-5 text-subtle sm:table-cell"
+                      title={row.note ?? undefined}
+                    >
+                      {row.note ?? "—"}
+                    </td>
+                  ) : null}
                 </tr>
               );
             })}

@@ -43,6 +43,7 @@ function DrillError({
         ← 返回速算首页
       </Link>
       <ErrorState
+        titleAs="h1"
         title={title}
         message={message}
         detail={detail}

@@ -8,6 +8,7 @@ import { Panel } from "@/components/panel";
 import { EmptyState } from "@/components/states";
 import { cn } from "@/lib/cn";
 import {
+  EMPTY,
   formatDateTime,
   formatInt,
   formatPercent,
@@ -116,9 +117,11 @@ function UnfinishedEmpty() {
 function ChapterTable({
   chapters,
   isExam,
+  hasReportScore,
 }: {
   chapters: readonly SessionChapterRow[];
   isExam: boolean;
+  hasReportScore: boolean;
 }) {
   const hasTimedChapters = chapters.some(
     (chapter) => (chapter.elapsedTime ?? 0) > 0,
@@ -184,8 +187,8 @@ function ChapterTable({
                 {formatInt(chapter.correctCount)}
               </td>
               <td className="px-2 py-2 text-right num text-ink sm:px-3">
-                {chapter.accurateScore === null
-                  ? "—"
+                {!hasReportScore || chapter.accurateScore === null
+                  ? EMPTY
                   : formatScore(chapter.accurateScore, 1)}
               </td>
               <td className="hidden px-2 py-2 text-right num text-muted md:table-cell sm:px-3">
@@ -459,7 +462,9 @@ async function SessionDetailContent({
         title="章节"
         description={
           completed
-            ? `${chapters.length} 章 · 得分用 accurate_score（章节和为报告总分）`
+            ? session.fullMark > 0
+              ? `${chapters.length} 章 · 得分用 accurate_score（章节和为报告总分）`
+              : `${chapters.length} 章 · full_mark=0，报告未给章节分；顶部显示正确/卷面`
             : "未完成场次没有章节数据"
         }
         className="min-w-0"
@@ -474,7 +479,11 @@ async function SessionDetailContent({
             <EmptyState compact title="暂无章节数据" />
           </div>
         ) : (
-          <ChapterTable chapters={chapters} isExam={isExam} />
+          <ChapterTable
+            chapters={chapters}
+            isExam={isExam}
+            hasReportScore={session.fullMark > 0}
+          />
         )}
       </Panel>
 

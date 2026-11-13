@@ -100,6 +100,8 @@ export interface ErrorStateProps {
   detail?: string;
   retry?: ReactNode;
   className?: string;
+  /** 标题语义层级；默认 p，错误页可传 h1 避免整页缺一级标题。 */
+  titleAs?: "p" | "h1" | "h2" | "h3";
 }
 
 export function ErrorState({
@@ -108,7 +110,10 @@ export function ErrorState({
   detail,
   retry,
   className,
+  titleAs = "p",
 }: ErrorStateProps) {
+  const Title = titleAs;
+
   return (
     <div
       className={cn(
@@ -122,7 +127,7 @@ export function ErrorState({
           <AlertTriangle className="size-4" aria-hidden />
         </span>
         <div className="min-w-0">
-          <p className="text-sm font-medium text-ink">{title}</p>
+          <Title className="text-sm font-medium text-ink">{title}</Title>
           <p className="mt-1 text-sm leading-6 text-muted">{message}</p>
           {detail ? (
             <pre className="mt-3 max-h-48 overflow-auto whitespace-pre-wrap break-words rounded-md bg-surface-2 p-3 font-mono text-xs leading-5 text-subtle">

@@ -255,10 +255,14 @@ export function TutorialHome({
                   ? "（上次页面已不在目录，已回到默认页）"
                   : ""}
               </p>
-              <p className="mt-1 inline-flex items-center gap-1.5 text-2xs text-subtle">
-                <Clock3 className="size-3" aria-hidden />
-                {formatTutorialTime(continueTarget.lastVisitedAt)}
-              </p>
+              {continueTarget.lastVisitedAt !== null &&
+              Number.isFinite(continueTarget.lastVisitedAt) &&
+              continueTarget.lastVisitedAt > 0 ? (
+                <p className="mt-1 inline-flex items-center gap-1.5 text-2xs text-subtle">
+                  <Clock3 className="size-3" aria-hidden />
+                  {formatTutorialTime(continueTarget.lastVisitedAt)}
+                </p>
+              ) : null}
             </div>
             <ButtonLink
               href={`${
