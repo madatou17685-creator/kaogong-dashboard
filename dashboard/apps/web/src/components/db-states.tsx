@@ -56,6 +56,23 @@ export function DbErrorState({ detail }: { detail?: string }) {
   );
 }
 
+export function BlueprintMissingState() {
+  return (
+    <section className="rounded-card border border-line bg-surface px-5 py-10">
+      <EmptyState
+        icon={<Database className="size-5" aria-hidden />}
+        title="蓝图未初始化"
+        description="blueprints 没有 active 行；先跑迁移写入江苏A 135 题种子。"
+        action={
+          <code className="rounded-md bg-surface-2 px-3 py-1.5 font-mono text-2xs text-muted">
+            npm run db:migrate
+          </code>
+        }
+      />
+    </section>
+  );
+}
+
 export function NoDataGuide({ scope }: { scope: string }) {
   return (
     <section className="rounded-card border border-line bg-surface px-5 py-10">

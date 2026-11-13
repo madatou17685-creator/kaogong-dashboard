@@ -378,6 +378,44 @@ export function SuansuanHome({
         </div>
       </details>
 
+      <Panel
+        title="下一步"
+        description="由本机记录与待重练状态推导，不预测分数。"
+        actions={
+          <button
+            type="button"
+            onClick={startNextAction}
+            className="inline-flex min-h-11 items-center gap-1.5 rounded-lg border border-accent bg-accent px-4 text-sm font-semibold text-accent-ink transition-colors hover:border-accent-strong hover:bg-accent-strong focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+          >
+            {nextActionLabel}
+            <ArrowRight className="size-4" aria-hidden />
+          </button>
+        }
+      >
+        <p
+          className="text-sm leading-6 text-ink"
+          data-next-action-kind={stats.nextAction.kind}
+          data-next-action-href={stats.nextAction.href}
+        >
+          {stats.nextAction.reason}
+        </p>
+        <p className="mt-1 text-2xs leading-5 text-subtle">
+          {stats.nextAction.kind === "review"
+            ? "错题重练最多 50 题，最近错题优先；重练保持同一批题。"
+            : stats.nextAction.kind === "continue"
+              ? "继续上次配置时会换一个新种子，避免题目顺序完全相同。"
+              : "从求和开始建立基线；有足够样本后按正确率最低的题型推荐，并显示依据。"}
+        </p>
+        {stats.totalAttempts === 0 ? (
+          <EmptyState
+            compact
+            icon={<Calculator className="size-4" aria-hidden />}
+            title="还没有练习记录"
+            description="从一套或一个题型开始；记录只保存在本机。"
+          />
+        ) : null}
+      </Panel>
+
       <StatRibbon label="速算关键指标" columns={4}>
         <div data-suansuan-kpi="today">
           <Stat
@@ -427,44 +465,6 @@ export function SuansuanHome({
       >
         {SUANSUAN_GRADING_NOTE}
       </p>
-
-      <Panel
-        title="下一步"
-        description="由本机记录与待重练状态推导，不预测分数。"
-        actions={
-          <button
-            type="button"
-            onClick={startNextAction}
-            className="inline-flex min-h-11 items-center gap-1.5 rounded-lg border border-accent bg-accent px-4 text-sm font-semibold text-accent-ink transition-colors hover:border-accent-strong hover:bg-accent-strong focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
-          >
-            {nextActionLabel}
-            <ArrowRight className="size-4" aria-hidden />
-          </button>
-        }
-      >
-        <p
-          className="text-sm leading-6 text-ink"
-          data-next-action-kind={stats.nextAction.kind}
-          data-next-action-href={stats.nextAction.href}
-        >
-          {stats.nextAction.reason}
-        </p>
-        <p className="mt-1 text-2xs leading-5 text-subtle">
-          {stats.nextAction.kind === "review"
-            ? "错题重练最多 50 题，最近错题优先；重练保持同一批题。"
-            : stats.nextAction.kind === "continue"
-              ? "继续上次配置时会换一个新种子，避免题目顺序完全相同。"
-              : "从求和开始建立基线；有足够样本后按正确率最低的题型推荐，并显示依据。"}
-        </p>
-        {stats.totalAttempts === 0 ? (
-          <EmptyState
-            compact
-            icon={<Calculator className="size-4" aria-hidden />}
-            title="还没有练习记录"
-            description="从一套或一个题型开始；记录只保存在本机。"
-          />
-        ) : null}
-      </Panel>
 
       <div className="grid gap-4 lg:grid-cols-2">
         <Panel

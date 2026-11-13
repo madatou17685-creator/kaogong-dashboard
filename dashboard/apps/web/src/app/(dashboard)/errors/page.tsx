@@ -12,6 +12,7 @@ import { cn } from "@/lib/cn";
 import { EMPTY, formatInt, formatPercent } from "@/lib/format";
 import { loadErrorsPage } from "@/lib/queries/errors-loader";
 import type { ErrorsPageData } from "@/lib/queries/errors";
+import { formatTopCluster } from "@/lib/top-cluster";
 
 export const metadata: Metadata = {
   title: "错题",
@@ -341,6 +342,7 @@ async function ErrorsContent() {
 
   const data = result.data;
   const { debt } = data;
+  const topCluster = data.clusters[0] ?? null;
 
   if (debt.active === 0) {
     return (
@@ -414,7 +416,7 @@ async function ErrorsContent() {
           <span>
             按接口叶子考点统计；一题可进多个聚类
             <span className="mx-1 text-subtle">·</span>
-            Top1 对应关系-前后呼应 82 题
+            {topCluster ? formatTopCluster(topCluster) : "聚类标签未同步"}
           </span>
         }
         className="min-w-0"

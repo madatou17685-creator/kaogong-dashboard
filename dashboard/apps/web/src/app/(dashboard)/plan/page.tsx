@@ -3,7 +3,11 @@ import { io } from "next/cache";
 import { Suspense } from "react";
 import Link from "next/link";
 import { AlertTriangle, ArrowUpRight, CalendarDays, Info } from "lucide-react";
-import { DbErrorState, SectionEmpty } from "@/components/db-states";
+import {
+  BlueprintMissingState,
+  DbErrorState,
+  SectionEmpty,
+} from "@/components/db-states";
 import { Panel } from "@/components/panel";
 import { ScenarioSimulator } from "@/components/scenario-simulator";
 import { EmptyState, Skeleton } from "@/components/states";
@@ -21,6 +25,7 @@ import {
 } from "@/lib/format";
 import { loadPlan } from "@/lib/queries/plan-loader";
 import type { PlanPageData, PlanWeekRow } from "@/lib/queries/plan";
+import { pickTopCluster } from "@/lib/top-cluster";
 
 export const metadata: Metadata = {
   title: "计划",
@@ -97,6 +102,9 @@ function WeekStatus({ week }: { week: PlanWeekRow }) {
       {week.status === "current" ? (
         <p className="text-2xs num text-subtle">
           已过 {week.elapsedDays}/{week.totalDays} 天
+          {week.expectedSets !== null
+            ? ` · 目标进度 ${week.expectedSets}/${week.targetSets} 套`
+            : ""}
         </p>
       ) : null}
     </div>
@@ -156,9 +164,15 @@ function WeekTable({ weeks }: { weeks: PlanWeekRow[] }) {
                 <td
                   className={cn(
                     "px-3 py-3 text-right font-medium num",
-                    week.actual.sets < week.targetSets
-                      ? "text-negative"
-                      : "text-positive",
+                    week.status === "current"
+                      ? week.behind
+                        ? "text-negative"
+                        : "text-ink"
+                      : week.status === "past"
+                        ? week.actual.sets < week.targetSets
+                          ? "text-negative"
+                          : "text-positive"
+                        : "text-subtle",
                   )}
                 >
                   {week.actual.sets}
@@ -215,9 +229,15 @@ function WeekTable({ weeks }: { weeks: PlanWeekRow[] }) {
                 实际{" "}
                 <span
                   className={
-                    week.actual.sets < week.targetSets
-                      ? "text-negative"
-                      : "text-positive"
+                    week.status === "current"
+                      ? week.behind
+                        ? "text-negative"
+                        : "text-ink"
+                      : week.status === "past"
+                        ? week.actual.sets < week.targetSets
+                          ? "text-negative"
+                          : "text-positive"
+                        : "text-subtle"
                   }
                 >
                   {week.actual.sets}
@@ -290,6 +310,9 @@ function CountdownCards({ data }: { data: PlanPageData }) {
               W{current.weekNo} · {statusLabel(current)}
               <span className="mx-1 text-subtle">·</span>
               已过 {current.elapsedDays}/{current.totalDays} 天
+              {current.expectedSets !== null
+                ? ` · 目标进度 ${current.expectedSets}/${current.targetSets} 套`
+                : ""}
             </span>
           ) : (
             "今天不在任何计划周内"
@@ -323,6 +346,7 @@ function CountdownCards({ data }: { data: PlanPageData }) {
 function TodayAdvice({ data }: { data: PlanPageData }) {
   const current = data.weeks.find((week) => week.status === "current");
   const incomplete = data.latestIncomplete;
+  const topCluster = pickTopCluster(data.clusters);
   const lastAnswered = data.habits.streak.lastAnsweredDate;
   const since = data.habits.streak.daysSinceLastAnswered;
   const resumeHint =
@@ -407,7 +431,9 @@ function TodayAdvice({ data }: { data: PlanPageData }) {
               <span className="ml-1 text-sm font-normal text-muted">道</span>
             </p>
             <p className="mt-1 text-2xs leading-4 text-subtle">
-              活跃错题；优先从 Top 聚类里选「前后呼应 82」这类可定点爆破的批次。
+              {topCluster
+                ? `活跃错题；优先从 Top 聚类「${topCluster.leafName}（${formatInt(topCluster.n)} 题）」这类可定点爆破的批次里选。`
+                : "活跃错题；先从错题页挑一个高杠杆聚类，再决定批次。"}
             </p>
             <Link
               href="/errors"
@@ -480,7 +506,11 @@ async function PlanContent() {
       <div className="space-y-6">
         <Header />
         <ScopeNotice />
-        <DbErrorState detail={result.detail} />
+        {result.kind === "blueprint-missing" ? (
+          <BlueprintMissingState />
+        ) : (
+          <DbErrorState detail={result.detail} />
+        )}
       </div>
     );
   }
@@ -535,6 +565,7 @@ async function PlanContent() {
         <p className="mt-4 border-t border-line pt-3 text-2xs leading-5 text-subtle">
           实际套卷只算 status=1 且 sheet_type IN (1,2) 的真题/模考；
           实际作答来自 daily_rollup（含专项练习），两者分母不同，分列展示。
+          「落后」按已完成天数折算（不含今天），不以周末目标提前判定。
           {data.weeks[0]?.note
             ? `W1 目标卷：${data.weeks[0].note}；开卷未作答不计完成。`
             : "开卷未作答不计完成。"}

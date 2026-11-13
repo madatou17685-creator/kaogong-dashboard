@@ -63,6 +63,34 @@ interface BlueprintModuleDbRow {
 }
 
 /**
+ * active 蓝图缺失：数据未初始化，不是数据库打不开。
+ *
+ * 用 code + name 双标识，避免 RSC/打包边界上 instanceof 失效；
+ * 页面层据此渲染「蓝图未初始化」而不是「数据库不可用」。
+ */
+export class NoActiveBlueprintError extends Error {
+  readonly code = "NO_ACTIVE_BLUEPRINT";
+
+  constructor(message = "未找到 active 蓝图；先跑 npm run db:migrate") {
+    super(message);
+    this.name = "NoActiveBlueprintError";
+  }
+}
+
+/**
+ * active 蓝图是否存在。
+ *
+ * 页面 loader 先查这个再读重查询：蓝图缺失是「数据未初始化」，
+ * 不应该以异常形式穿过 RSC/Suspense 边界（会让已流出的空态不 reveal）。
+ */
+export function hasActiveBlueprint(db: DatabaseSync): boolean {
+  const row = db
+    .prepare("SELECT 1 AS ok FROM blueprints WHERE is_active = 1 LIMIT 1")
+    .get() as { ok: number } | undefined;
+  return row !== undefined;
+}
+
+/**
  * 读取唯一 active 蓝图，并校验父子题量。
  *
  * 放在 priority.ts 是因为 ROI 的 effective_q 由它计算；
@@ -78,7 +106,7 @@ export function loadActiveBlueprint(db: DatabaseSync): ActiveBlueprint {
     .get() as unknown as BlueprintHeadRow | undefined;
 
   if (!head) {
-    throw new Error("未找到 active 蓝图；先跑 npm run db:migrate");
+    throw new NoActiveBlueprintError();
   }
 
   const rows = db

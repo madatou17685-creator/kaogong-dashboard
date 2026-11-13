@@ -1,13 +1,19 @@
 import "server-only";
 
+import { hasActiveBlueprint } from "@kg/db";
 import { withReader } from "@/lib/db";
 import { getCachedBlueprint, getCachedPlanWeeks } from "@/lib/queries/cached-reference";
+import type { LoadFailure } from "@/lib/queries/load-failure";
+import {
+  blueprintMissingFailure,
+  toLoadFailure,
+} from "@/lib/queries/load-failure";
 import type { PlanPageData } from "@/lib/queries/plan";
 import { readPlan } from "@/lib/queries/plan";
 
 export type PlanResult =
   | { ok: true; data: PlanPageData }
-  | { ok: false; detail: string };
+  | LoadFailure;
 
 /**
  * 计划页取数。
@@ -22,20 +28,18 @@ export async function loadPlan(today?: string): Promise<PlanResult> {
       getCachedPlanWeeks().catch(() => null),
     ]);
 
-    return {
-      ok: true,
-      data: withReader((db) =>
-        readPlan(db, {
-          today,
-          ...(blueprint ? { blueprint } : {}),
-          ...(weeks ? { weeks } : {}),
-        }),
-      ),
-    };
+    const data = withReader((db) => {
+      if (!hasActiveBlueprint(db)) return null;
+      return readPlan(db, {
+        today,
+        ...(blueprint ? { blueprint } : {}),
+        ...(weeks ? { weeks } : {}),
+      });
+    });
+    if (data === null) return blueprintMissingFailure();
+
+    return { ok: true, data };
   } catch (error) {
-    return {
-      ok: false,
-      detail: error instanceof Error ? error.message : String(error),
-    };
+    return toLoadFailure(error);
   }
 }

@@ -5,6 +5,7 @@ import {
   getHabits,
   getProjection,
   getTopRoi,
+  getWrongClusters,
   getWrongDebt,
   loadActiveBlueprint,
   todayShanghai,
@@ -14,11 +15,16 @@ import type {
   KeypointPriorityRow,
   ProjectionResult,
   RecentSessionRow,
+  WrongClusterRow,
   WrongDebtSummary,
   ActiveBlueprint,
 } from "@kg/db";
 import type { CachedPlanWeek } from "@/lib/queries/cached-reference";
 import { readLatestIncompleteSession } from "@/lib/queries/incomplete-session";
+import {
+  expectedSetsForWeek,
+  isWeekBehind,
+} from "@/lib/plan-progress";
 import type { ScenarioLine, ScenarioSource } from "@/lib/projection-scenario";
 
 const DAY_MS = 86_400_000;
@@ -56,7 +62,9 @@ export interface PlanWeekRow {
   totalDays: number;
   /** 当前周已过的天数（含今天）；非当前周为 0 或 totalDays */
   elapsedDays: number;
-  /** 当前周实际套卷 < 目标套卷 */
+  /** 当前周按已完成天数折算的应完成套卷；非当前周为 null */
+  expectedSets: number | null;
+  /** 当前周实际套卷 < 按进度折算的应完成套卷 */
   behind: boolean;
 }
 
@@ -71,6 +79,8 @@ export interface PlanPageData {
   totalTargetSets: number;
   totalActualSets: number;
   topRoi: KeypointPriorityRow[];
+  /** 错题叶子聚类 Top1，用于「待复习错题」的定点建议；不是负债总数 */
+  clusters: WrongClusterRow[];
   debt: WrongDebtSummary;
   habits: HabitSummary;
   projection: ProjectionResult | null;
@@ -237,6 +247,12 @@ export function readPlan(
       sets: Number(sets?.sets ?? 0),
       setQuestions: Number(sets?.setQuestions ?? 0),
     };
+    const expectedSets = expectedSetsForWeek({
+      status,
+      targetSets: row.target_sets,
+      elapsedDays,
+      totalDays,
+    });
 
     return {
       weekNo: row.week_no,
@@ -250,7 +266,12 @@ export function readPlan(
       status,
       totalDays,
       elapsedDays,
-      behind: status === "current" && actual.sets < row.target_sets,
+      expectedSets,
+      behind: isWeekBehind({
+        status,
+        actualSets: actual.sets,
+        expectedSets,
+      }),
     };
   });
 
@@ -272,6 +293,7 @@ export function readPlan(
     totalTargetSets: weeks.reduce((sum, week) => sum + week.targetSets, 0),
     totalActualSets: weeks.reduce((sum, week) => sum + week.actual.sets, 0),
     topRoi: getTopRoi(db, 3),
+    clusters: getWrongClusters(db, 1),
     debt: getWrongDebt(db, now),
     habits: getHabits(db, { asOf: today }),
     projection,

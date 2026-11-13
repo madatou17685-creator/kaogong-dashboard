@@ -6,6 +6,8 @@ import type { DatabaseSync } from "node:sqlite";
 import { openReader } from "@kg/db";
 
 export class DbUnavailableError extends Error {
+  readonly code = "DB_UNAVAILABLE";
+
   constructor(message: string, options?: ErrorOptions) {
     super(message, options);
     this.name = "DbUnavailableError";

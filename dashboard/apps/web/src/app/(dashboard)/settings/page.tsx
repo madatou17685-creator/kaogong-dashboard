@@ -5,7 +5,10 @@ import { Suspense } from "react";
 import Link from "next/link";
 import { BookOpen, Database, Info, RefreshCw } from "lucide-react";
 import { BlueprintForm } from "@/components/blueprint-form";
-import { DbErrorState } from "@/components/db-states";
+import {
+  BlueprintMissingState,
+  DbErrorState,
+} from "@/components/db-states";
 import { ExamDateForm } from "@/components/exam-date-form";
 import { Panel } from "@/components/panel";
 import { EmptyState, Skeleton } from "@/components/states";
@@ -235,7 +238,11 @@ async function SettingsContent() {
       <div className="space-y-6">
         <Header />
         <ScopeNotice />
-        <DbErrorState detail={result.detail} />
+        {result.kind === "blueprint-missing" ? (
+          <BlueprintMissingState />
+        ) : (
+          <DbErrorState detail={result.detail} />
+        )}
       </div>
     );
   }

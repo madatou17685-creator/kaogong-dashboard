@@ -658,5 +658,135 @@ export const webGroup: CheckGroup = {
         );
       },
     },
+    {
+      id: "WEB-14",
+      name: "产品页不写死错题聚类瞬时值",
+      run: async () => {
+        const planFile = path.join(SRC_DIR, "app/(dashboard)/plan/page.tsx");
+        const errorsFile = path.join(
+          SRC_DIR,
+          "app/(dashboard)/errors/page.tsx",
+        );
+        const missing = [planFile, errorsFile].filter(
+          (file) => !existsSync(file),
+        );
+        if (missing.length > 0) {
+          return fail(
+            `缺失：${missing.map(rel).join(", ")}`,
+            "npm run verify -- --only=WEB-14",
+          );
+        }
+
+        const plan = readFileSync(planFile, "utf8");
+        const errors = readFileSync(errorsFile, "utf8");
+        const hardcoded =
+          plan.includes("前后呼应 82") || errors.includes("前后呼应 82");
+        const planDynamic =
+          plan.includes("pickTopCluster") &&
+          plan.includes("topCluster.leafName") &&
+          plan.includes("topCluster.n");
+        const errorsDynamic =
+          errors.includes("formatTopCluster") &&
+          errors.includes("data.clusters[0]");
+
+        const detail =
+          `hardcoded=${hardcoded}；planDynamic=${planDynamic}；` +
+          `errorsDynamic=${errorsDynamic}`;
+        if (!hardcoded && planDynamic && errorsDynamic) return ok(detail);
+        return fail(detail, "npm run verify -- --only=WEB-14");
+      },
+    },
+    {
+      id: "WEB-15",
+      name: "390 行动块前移（总览紧凑行 / 速算下一步先于 KPI）",
+      run: async () => {
+        const overviewFile = path.join(
+          SRC_DIR,
+          "app/(dashboard)/overview/page.tsx",
+        );
+        const suansuanFile = path.join(
+          SRC_DIR,
+          "components/suansuan/suansuan-home.tsx",
+        );
+        const missing = [overviewFile, suansuanFile].filter(
+          (file) => !existsSync(file),
+        );
+        if (missing.length > 0) {
+          return fail(
+            `缺失：${missing.map(rel).join(", ")}`,
+            "npm run verify -- --only=WEB-15",
+          );
+        }
+
+        const overview = readFileSync(overviewFile, "utf8");
+        const suansuan = readFileSync(suansuanFile, "utf8");
+        const compactAction =
+          overview.includes("data-today-action-compact") &&
+          overview.includes("sm:hidden") &&
+          overview.includes("todayAction={todayAction}");
+
+        const detailsIndex = suansuan.indexOf("题库口径");
+        const nextIndex = suansuan.indexOf('title="下一步"');
+        const kpiIndex = suansuan.indexOf('label="速算关键指标"');
+        const suansuanOrder =
+          detailsIndex >= 0 &&
+          nextIndex > detailsIndex &&
+          kpiIndex > nextIndex;
+
+        const detail =
+          `compactAction=${compactAction}；` +
+          `details<next<kpi=${suansuanOrder}`;
+        if (compactAction && suansuanOrder) return ok(detail);
+        return fail(detail, "npm run verify -- --only=WEB-15");
+      },
+    },
+    {
+      id: "WEB-16",
+      name: "蓝图缺失走专用空态而不是数据库不可用",
+      run: async () => {
+        const priorityFile = path.join(
+          PROJECT_ROOT,
+          "packages/db/src/queries/priority.ts",
+        );
+        const failureFile = path.join(
+          SRC_DIR,
+          "lib/queries/load-failure.ts",
+        );
+        const pageFiles = [
+          "app/(dashboard)/overview/page.tsx",
+          "app/(dashboard)/plan/page.tsx",
+          "app/(dashboard)/modules/page.tsx",
+          "app/(dashboard)/settings/page.tsx",
+        ].map((file) => path.join(SRC_DIR, file));
+        const missing = [priorityFile, failureFile, ...pageFiles].filter(
+          (file) => !existsSync(file),
+        );
+        if (missing.length > 0) {
+          return fail(
+            `缺失：${missing.map(rel).join(", ")}`,
+            "npm run verify -- --only=WEB-16",
+          );
+        }
+
+        const priority = readFileSync(priorityFile, "utf8");
+        const failure = readFileSync(failureFile, "utf8");
+        const pages = pageFiles.map((file) => readFileSync(file, "utf8"));
+        const typedError =
+          priority.includes("class NoActiveBlueprintError") &&
+          priority.includes("throw new NoActiveBlueprintError");
+        const classified =
+          failure.includes("NO_ACTIVE_BLUEPRINT") &&
+          failure.includes("blueprint-missing");
+        const rendered = pages.every((source) =>
+          source.includes("BlueprintMissingState"),
+        );
+
+        const detail =
+          `typedError=${typedError}；classified=${classified}；` +
+          `pages=${rendered}`;
+        if (typedError && classified && rendered) return ok(detail);
+        return fail(detail, "npm run verify -- --only=WEB-16");
+      },
+    },
   ],
 };

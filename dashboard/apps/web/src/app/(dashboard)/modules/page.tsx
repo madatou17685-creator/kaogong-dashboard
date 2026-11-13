@@ -5,7 +5,11 @@ import Link from "next/link";
 import { ExternalLink, Info } from "lucide-react";
 import { ModuleTreemap } from "@/components/charts/module-treemap";
 import { DataTable, type DataTableColumn } from "@/components/data-table";
-import { DbErrorState, SectionEmpty } from "@/components/db-states";
+import {
+  BlueprintMissingState,
+  DbErrorState,
+  SectionEmpty,
+} from "@/components/db-states";
 import {
   KeypointDrawerProvider,
   KeypointRowTrigger,
@@ -66,7 +70,11 @@ async function ModulesContent({
       <div className="space-y-6">
         <Header />
         <ScopeBar />
-        <DbErrorState detail={result.detail} />
+        {result.kind === "blueprint-missing" ? (
+          <BlueprintMissingState />
+        ) : (
+          <DbErrorState detail={result.detail} />
+        )}
       </div>
     );
   }

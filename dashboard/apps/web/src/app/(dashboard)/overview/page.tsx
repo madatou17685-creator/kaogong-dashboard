@@ -5,7 +5,12 @@ import Link from "next/link";
 import { ArrowUpRight, Info, Target } from "lucide-react";
 import type { ProjectionResult } from "@kg/db";
 import { VolumeAccuracyChart } from "@/components/charts/volume-accuracy-chart";
-import { DbErrorState, NoDataGuide, SectionEmpty } from "@/components/db-states";
+import {
+  BlueprintMissingState,
+  DbErrorState,
+  NoDataGuide,
+  SectionEmpty,
+} from "@/components/db-states";
 import { Panel } from "@/components/panel";
 import { ScoreComposition } from "@/components/score-composition";
 import { Skeleton } from "@/components/states";
@@ -31,6 +36,7 @@ import { loadOverview } from "@/lib/queries/overview-loader";
 import { formatReportSample } from "@/lib/score-provenance";
 import { sheetTypeLabel } from "@/lib/sheet-type";
 import { pickTodayAction } from "@/lib/today-action";
+import type { TodayAction } from "@/lib/today-action";
 import { cn } from "@/lib/cn";
 
 export const metadata: Metadata = {
@@ -98,6 +104,7 @@ function ScoreBoard({
   blueprintName,
   totalQuestions,
   projection,
+  todayAction,
 }: {
   forecast: number | null;
   forecastTitle: string;
@@ -113,6 +120,7 @@ function ScoreBoard({
   blueprintName: string | null;
   totalQuestions: number | null;
   projection: ProjectionResult | null;
+  todayAction: TodayAction | null;
 }) {
   return (
     <section
@@ -170,6 +178,24 @@ function ScoreBoard({
           {projection ? <ScoreComposition projection={projection} /> : null}
         </div>
       </div>
+
+      {todayAction ? (
+        <Link
+          href={todayAction.href}
+          data-today-action-compact={todayAction.kind}
+          className="flex items-center justify-between gap-3 bg-surface p-5 sm:hidden"
+        >
+          <span className="min-w-0">
+            <span className="block text-2xs text-accent">今天先做</span>
+            <span className="mt-0.5 block truncate text-sm font-medium text-ink">
+              {todayAction.title}
+            </span>
+          </span>
+          <span className="shrink-0 text-xs text-accent">
+            {todayAction.cta} →
+          </span>
+        </Link>
+      ) : null}
     </section>
   );
 }
@@ -183,7 +209,11 @@ async function OverviewContent() {
     return (
       <div className="space-y-6">
         <Header />
-        <DbErrorState detail={result.detail} />
+        {result.kind === "blueprint-missing" ? (
+          <BlueprintMissingState />
+        ) : (
+          <DbErrorState detail={result.detail} />
+        )}
       </div>
     );
   }
@@ -258,6 +288,7 @@ async function OverviewContent() {
         blueprintName={projection?.blueprintName ?? null}
         totalQuestions={projection?.totalQuestions ?? null}
         projection={projection}
+        todayAction={todayAction}
       />
 
       <StatRibbon label="核心指标" columns={4}>
@@ -328,7 +359,11 @@ async function OverviewContent() {
         />
       </StatRibbon>
 
-      {todayAction ? <TodayActionPanel action={todayAction} /> : null}
+      {todayAction ? (
+        <div className="hidden sm:block">
+          <TodayActionPanel action={todayAction} />
+        </div>
+      ) : null}
 
       {/* ── 近 30 天双轴 ────────────────────────────────────────────── */}
       <Panel
