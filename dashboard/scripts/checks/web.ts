@@ -788,5 +788,107 @@ export const webGroup: CheckGroup = {
         return fail(detail, "npm run verify -- --only=WEB-16");
       },
     },
+    {
+      id: "WEB-17",
+      name: "模块考点锚点在内容挂载后主动落位",
+      run: async () => {
+        const revealFile = path.join(SRC_DIR, "components/hash-reveal.tsx");
+        const modulesFile = path.join(
+          SRC_DIR,
+          "app/(dashboard)/modules/page.tsx",
+        );
+        const missing = [revealFile, modulesFile].filter(
+          (file) => !existsSync(file),
+        );
+        if (missing.length > 0) {
+          return fail(
+            `缺失：${missing.map(rel).join(", ")}`,
+            "npm run verify -- --only=WEB-17",
+          );
+        }
+
+        const reveal = readFileSync(revealFile, "utf8");
+        const modules = readFileSync(modulesFile, "utf8");
+        const component =
+          reveal.includes('"use client"') &&
+          reveal.includes("scrollIntoView") &&
+          reveal.includes("hashchange");
+        const mounted =
+          modules.includes("<HashReveal") &&
+          modules.includes('id="keypoints"');
+        const noDoubleOffset = !modules.includes(
+          'id="keypoints" className="scroll-mt-20"',
+        );
+
+        const detail =
+          `component=${component}；mounted=${mounted}；` +
+          `noDoubleOffset=${noDoubleOffset}`;
+        if (component && mounted && noDoubleOffset) return ok(detail);
+        return fail(detail, "npm run verify -- --only=WEB-17");
+      },
+    },
+    {
+      id: "WEB-18",
+      name: "P3 空值与语义收尾",
+      run: async () => {
+        const files = {
+          states: path.join(SRC_DIR, "components/states.tsx"),
+          drill: path.join(
+            SRC_DIR,
+            "app/(dashboard)/suansuan/drill/page.tsx",
+          ),
+          blueprint: path.join(SRC_DIR, "components/blueprint-form.tsx"),
+          tutorial: path.join(
+            SRC_DIR,
+            "components/tutorial/tutorial-home.tsx",
+          ),
+          session: path.join(
+            SRC_DIR,
+            "app/(dashboard)/sessions/[id]/page.tsx",
+          ),
+          touch: path.join(PROJECT_ROOT, "scripts/check-touch-targets.ts"),
+        };
+        const missing = Object.values(files).filter(
+          (file) => !existsSync(file),
+        );
+        if (missing.length > 0) {
+          return fail(
+            `缺失：${missing.map(rel).join(", ")}`,
+            "npm run verify -- --only=WEB-18",
+          );
+        }
+
+        const states = readFileSync(files.states, "utf8");
+        const drill = readFileSync(files.drill, "utf8");
+        const blueprint = readFileSync(files.blueprint, "utf8");
+        const tutorial = readFileSync(files.tutorial, "utf8");
+        const session = readFileSync(files.session, "utf8");
+        const touch = readFileSync(files.touch, "utf8");
+
+        const errorHeading =
+          states.includes("titleAs") && drill.includes('titleAs="h1"');
+        const noteColumn = blueprint.includes("showNote");
+        const clockRow = tutorial.includes(
+          "continueTarget.lastVisitedAt !== null",
+        );
+        const scoreCell = session.includes("hasReportScore");
+        const touchRoute = touch.includes("shenlun-q-2026-q1");
+
+        const detail =
+          `errorHeading=${errorHeading}；noteColumn=${noteColumn}；` +
+          `clockRow=${clockRow}；scoreCell=${scoreCell}；` +
+          `touchRoute=${touchRoute}`;
+        if (
+          errorHeading &&
+          noteColumn &&
+          clockRow &&
+          scoreCell &&
+          touchRoute
+        ) {
+          return ok(detail);
+        }
+        return fail(detail, "npm run verify -- --only=WEB-18");
+      },
+    },
   ],
 };
