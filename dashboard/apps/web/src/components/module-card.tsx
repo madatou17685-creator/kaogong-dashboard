@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, ChevronRight } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { cn } from "@/lib/cn";
 import { formatInt, formatPercent } from "@/lib/format";
@@ -13,12 +13,19 @@ import type { ModuleCardData } from "@/lib/queries/modules";
  *
  * 副行才是单场口径（最近 60 套的卷面得分率 correct / question_count），
  * 永远不能换算成缺口/分数。
+ *
+ * MOD-01：有 href 时整张卡是一个 <Link>；「去学」是同一容器内的绝对定位
+ * 兄弟链接，不嵌套 <a>，也不再用伪元素覆盖层（覆盖层会让点击命中测试
+ * 和自动化点击不稳定）。
  */
 export function ModuleCard({
   data,
+  href,
   tutorialHref,
 }: {
   data: ModuleCardData;
+  /** 模块详情页链接；缺省时卡片不可点（详情页自身、报告缺模块） */
+  href?: string;
   tutorialHref?: string;
 }) {
   if (!data.present) {
@@ -48,24 +55,26 @@ export function ModuleCard({
       : Math.max(0, Math.min(100, data.accuracy * 100));
   const targetPct = Math.max(0, Math.min(100, data.target * 100));
 
-  return (
-    <div className="group flex h-full flex-col rounded-card border border-line bg-surface p-5 transition-colors duration-150 hover:border-line-strong">
+  const content = (
+    <>
       <div className="flex items-start justify-between gap-3">
         <div className="min-w-0">
-          <p className="truncate text-sm font-medium text-ink">{data.module}</p>
+          <p className="flex items-center gap-1 text-sm font-medium text-ink">
+            <span className="truncate">{data.module}</span>
+            {href ? (
+              <ChevronRight
+                className="size-3.5 shrink-0 text-subtle transition-colors group-hover:text-accent"
+                aria-hidden
+              />
+            ) : null}
+          </p>
           <p className="mt-1 text-2xs num text-subtle">
             n={data.n} · 题库 {formatInt(data.q)}
           </p>
         </div>
         {tutorialHref ? (
-          <Link
-            href={tutorialHref}
-            prefetch={false}
-            className="tap-control inline-flex h-7 shrink-0 items-center gap-1 rounded-md border border-line bg-surface px-2 text-2xs text-muted transition-colors hover:border-line-strong hover:text-ink"
-          >
-            去学
-            <ArrowRight className="size-3" aria-hidden />
-          </Link>
+          // 给绝对定位的「去学」留出与旧按钮相同的空间
+          <span className="h-7 w-14 shrink-0" aria-hidden />
         ) : (
           <span
             className="shrink-0 rounded-md bg-surface-2 px-1.5 py-0.5 font-mono text-2xs num text-subtle"
@@ -139,15 +148,59 @@ export function ModuleCard({
         </div>
       </dl>
 
-      <p className="mt-auto pt-3 text-2xs leading-4 text-subtle">
-        单场练习卷面得分率（未答计 0，最近 60 套）{" "}
-        <span className="num text-muted">
-          {formatPercent(data.paperScoreRate, 1)}
-        </span>
-        {data.speedPaperQuestions > 0 ? (
-          <span className="num"> · n={data.speedPaperQuestions} 卷面题</span>
+      <div className="mt-auto flex flex-wrap items-end justify-between gap-2 pt-3">
+        <p className="text-2xs leading-4 text-subtle">
+          单场练习卷面得分率（未答计 0，最近 60 套）{" "}
+          <span className="num text-muted">
+            {formatPercent(data.paperScoreRate, 1)}
+          </span>
+          {data.speedPaperQuestions > 0 ? (
+            <span className="num">
+              {" "}
+              · n={data.speedPaperQuestions} 卷面题
+            </span>
+          ) : null}
+        </p>
+        {href ? (
+          <span className="shrink-0 text-2xs font-medium text-accent">
+            考点 {data.keypointCount} →
+          </span>
         ) : null}
-      </p>
+      </div>
+    </>
+  );
+
+  const shellClass =
+    "flex h-full flex-col rounded-card border border-line bg-surface p-5 transition-colors duration-150";
+
+  return (
+    <div className="group relative h-full">
+      {href ? (
+        <Link
+          href={href}
+          prefetch={false}
+          aria-label={`查看${data.module}的考点明细`}
+          className={cn(
+            shellClass,
+            "hover:border-line-strong focus-visible:border-accent/50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent",
+          )}
+        >
+          {content}
+        </Link>
+      ) : (
+        <div className={shellClass}>{content}</div>
+      )}
+
+      {tutorialHref ? (
+        <Link
+          href={tutorialHref}
+          prefetch={false}
+          className="tap-control absolute right-5 top-5 z-10 inline-flex h-7 items-center gap-1 rounded-md border border-line bg-surface px-2 text-2xs text-muted transition-colors hover:border-line-strong hover:text-ink"
+        >
+          去学
+          <ArrowRight className="size-3" aria-hidden />
+        </Link>
+      ) : null}
     </div>
   );
 }

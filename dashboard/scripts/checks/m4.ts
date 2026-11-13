@@ -17,6 +17,9 @@ import {
   getTopRoi,
   getWrongDebt,
   getModulePriority,
+  getModuleKeypointDetail,
+  getCoverageTree,
+  isWithinPath,
   getSpeedSummary,
   getCoverageTotals,
   getLatestSnapshot,
@@ -740,6 +743,114 @@ export const m4Group: CheckGroup = {
 
           if (pass) return ok(detail);
           return fail(detail, "npm run verify -- --only=M4-11");
+        }),
+    },
+    {
+      id: "M4-12",
+      name: "模块详情：二级分支 / 叶子 / 未接触按模块过滤",
+      run: () =>
+        withDb((db) => {
+          const moduleName = "判断推理";
+          const moduleDetail = getModuleKeypointDetail(db, moduleName);
+          const priority = getModulePriority(db).find(
+            (row) => row.module === moduleName,
+          );
+          if (!moduleDetail || !priority) {
+            return fail(
+              "判断推理详情为空",
+              "npm run verify -- --only=M4-12",
+            );
+          }
+
+          const tree = getCoverageTree(db);
+          const moduleLeaves = tree.filter(
+            (node) => node.module === moduleName && node.isLeaf,
+          );
+          const branchLeafSum = moduleDetail.branches.reduce(
+            (sum, branch) => sum + branch.leafCount,
+            0,
+          );
+          const branchAnsweredSum = moduleDetail.branches.reduce(
+            (sum, branch) => sum + branch.answeredLeafCount,
+            0,
+          );
+          const branchUnseenSum = moduleDetail.branches.reduce(
+            (sum, branch) => sum + branch.unseenLeafCount,
+            0,
+          );
+          const firstBranch = moduleDetail.branches[0];
+          const firstBranchLeaves = firstBranch
+            ? moduleDetail.leaves.filter((row) =>
+                isWithinPath(row.path, firstBranch.path),
+              )
+            : [];
+          const branchOrder = moduleDetail.branches.map(
+            (branch) => branch.name,
+          );
+
+          const checks: Array<[string, boolean, string]> = [
+            [
+              "模块 n/q 与模块卡同源",
+              moduleDetail.priority.n === priority.n &&
+                moduleDetail.priority.q === priority.q &&
+                moduleDetail.node?.n === priority.n &&
+                moduleDetail.node?.q === priority.q,
+              `${moduleDetail.priority.n}/${moduleDetail.priority.q}`,
+            ],
+            [
+              "二级分支 4 个（缺口降序）",
+              moduleDetail.branches.length === 4 &&
+                branchOrder.join("/") ===
+                  "定义判断/逻辑判断/图形推理/类比推理",
+              branchOrder.join("/"),
+            ],
+            [
+              "叶子 71 / 未接触 6",
+              moduleDetail.leaves.length === 71 &&
+                moduleDetail.unseen.length === 6,
+              `${moduleDetail.leaves.length}/${moduleDetail.unseen.length}`,
+            ],
+            [
+              "叶子全部属于本模块且 n>0",
+              moduleDetail.leaves.every(
+                (row) => row.module === moduleName && row.n > 0,
+              ),
+              `${moduleDetail.leaves.length}`,
+            ],
+            [
+              "未接触全部属于本模块且 n=0",
+              moduleDetail.unseen.every(
+                (row) => row.module === moduleName && row.n === 0,
+              ),
+              `${moduleDetail.unseen.length}`,
+            ],
+            [
+              "叶子归属是树分区（可计数）",
+              branchLeafSum === moduleLeaves.length &&
+                branchAnsweredSum === moduleDetail.leaves.length &&
+                branchUnseenSum === moduleDetail.unseen.length,
+              `${branchLeafSum}/${branchAnsweredSum}/${branchUnseenSum} vs ${moduleLeaves.length}`,
+            ],
+            [
+              "二级分支 path 过滤计数一致",
+              firstBranch !== undefined &&
+                firstBranchLeaves.length === firstBranch.answeredLeafCount,
+              `${firstBranch?.name ?? "-"}:${firstBranchLeaves.length}/${firstBranch?.answeredLeafCount ?? "-"}`,
+            ],
+            [
+              "未知模块返回 null",
+              getModuleKeypointDetail(db, "不存在") === null,
+              "null",
+            ],
+          ];
+
+          const bad = checks.filter(([, pass]) => !pass);
+          const detail = checks
+            .map(([name, pass, value]) => `${name}=${value}${pass ? "" : "✗"}`)
+            .join("；");
+
+          if (bad.length === 0) return ok(detail);
+          return fail(detail, "npm run verify -- --only=M4-12");
         }),
     },
   ],

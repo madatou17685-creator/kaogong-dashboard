@@ -14,6 +14,7 @@ import type {
   KeypointListParams,
   KeypointPriorityRow,
   ModulePriorityRow,
+  ModuleSpeedRow,
   SortDir,
 } from "@kg/db";
 import type { TreemapDatum } from "@/components/charts/module-treemap";
@@ -40,6 +41,8 @@ export interface ModuleCardData {
   roi: number;
   /** 该模块是否在报告树里 */
   present: boolean;
+  /** 该模块 n>0 的叶子考点数（详情页入口提示） */
+  keypointCount: number;
 }
 
 export interface ModulesPageData {
@@ -56,6 +59,52 @@ export interface ModulesPageData {
 }
 
 const REQUESTED_ORDER = REPORT_MODULE_ORDER;
+
+/**
+ * 模块卡数据映射（MOD-01 抽出，总览页与模块详情页共用）。
+ *
+ * 报告行缺失时保留单场速度，但 present=false；页面据此显示「无报告数据」
+ * 而不是把单场口径伪装成报告口径。
+ */
+export function moduleCardFrom(
+  module: string,
+  report: ModulePriorityRow | undefined,
+  fast: ModuleSpeedRow | undefined,
+  keypointCount: number,
+): ModuleCardData {
+  if (!report || report.missing) {
+    return {
+      module,
+      n: 0,
+      q: 0,
+      accuracy: null,
+      target: 0,
+      gap: 0,
+      coverage: null,
+      secondsPerPaperQuestion: fast?.secondsPerPaperQuestion ?? null,
+      paperScoreRate: fast?.paperScoreRate ?? null,
+      speedPaperQuestions: fast?.paperQuestions ?? 0,
+      roi: 0,
+      present: false,
+      keypointCount,
+    };
+  }
+  return {
+    module,
+    n: report.n,
+    q: report.q,
+    accuracy: report.rawAccuracy,
+    target: report.target,
+    gap: report.gap,
+    coverage: report.coverage,
+    secondsPerPaperQuestion: fast?.secondsPerPaperQuestion ?? null,
+    paperScoreRate: fast?.paperScoreRate ?? null,
+    speedPaperQuestions: fast?.paperQuestions ?? 0,
+    roi: report.roi,
+    present: true,
+    keypointCount,
+  };
+}
 
 /**
  * 模块与考点页取数（T4.3）。
@@ -83,41 +132,22 @@ export function readModules(
 
   const speed = getSpeedSummary(db, "last60");
   const speedByModule = new Map(speed.modules.map((row) => [row.module, row]));
+  const leafCountByModule = new Map<string, number>();
+  for (const row of leaves) {
+    leafCountByModule.set(
+      row.module,
+      (leafCountByModule.get(row.module) ?? 0) + 1,
+    );
+  }
 
-  const cards: ModuleCardData[] = REQUESTED_ORDER.map((module) => {
-    const report = byModule.get(module);
-    const fast = speedByModule.get(module);
-    if (!report || report.missing) {
-      return {
-        module,
-        n: 0,
-        q: 0,
-        accuracy: null,
-        target: 0,
-        gap: 0,
-        coverage: null,
-        secondsPerPaperQuestion: fast?.secondsPerPaperQuestion ?? null,
-        paperScoreRate: fast?.paperScoreRate ?? null,
-        speedPaperQuestions: fast?.paperQuestions ?? 0,
-        roi: 0,
-        present: false,
-      };
-    }
-    return {
+  const cards: ModuleCardData[] = REQUESTED_ORDER.map((module) =>
+    moduleCardFrom(
       module,
-      n: report.n,
-      q: report.q,
-      accuracy: report.rawAccuracy,
-      target: report.target,
-      gap: report.gap,
-      coverage: report.coverage,
-      secondsPerPaperQuestion: fast?.secondsPerPaperQuestion ?? null,
-      paperScoreRate: fast?.paperScoreRate ?? null,
-      speedPaperQuestions: fast?.paperQuestions ?? 0,
-      roi: report.roi,
-      present: true,
-    };
-  });
+      byModule.get(module),
+      speedByModule.get(module),
+      leafCountByModule.get(module) ?? 0,
+    ),
+  );
 
   // Treemap 只取 depth=0 六模块；面积用大纲题库量 q。
   const treemap: TreemapDatum[] = cards

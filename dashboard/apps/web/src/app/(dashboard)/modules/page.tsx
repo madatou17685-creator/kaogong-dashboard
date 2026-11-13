@@ -5,29 +5,21 @@ import Link from "next/link";
 import { ExternalLink, Info } from "lucide-react";
 import { ModuleTreemap } from "@/components/charts/module-treemap";
 import { HashReveal } from "@/components/hash-reveal";
-import { DataTable, type DataTableColumn } from "@/components/data-table";
+import { DataTable } from "@/components/data-table";
 import {
   BlueprintMissingState,
   DbErrorState,
   SectionEmpty,
 } from "@/components/db-states";
-import {
-  KeypointDrawerProvider,
-  KeypointRowTrigger,
-} from "@/components/keypoint-drawer";
+import { KeypointDrawerProvider } from "@/components/keypoint-drawer";
+import { buildKeypointColumns } from "@/components/keypoint-table-columns";
 import { ModuleCard } from "@/components/module-card";
 import { Panel } from "@/components/panel";
 import { Skeleton } from "@/components/states";
-import { Badge } from "@/components/ui/badge";
 import { PageHeader } from "@/components/ui/page-header";
-import { cn } from "@/lib/cn";
-import {
-  formatIndex,
-  formatPercent,
-  pathTail,
-} from "@/lib/format";
+import { formatPercent } from "@/lib/format";
+import { moduleHref } from "@/lib/module-routes";
 import { KEYPOINT_PAGE_SIZE } from "@kg/db";
-import type { KeypointPriorityRow } from "@kg/db";
 import { loadModules } from "@/lib/queries/modules-loader";
 
 export const metadata: Metadata = {
@@ -109,6 +101,7 @@ async function ModulesContent({
           <ModuleCard
             key={card.module}
             data={card}
+            href={card.present ? moduleHref(card.module) : undefined}
             tutorialHref={
               card.module === "资料分析" ? "/tutorials/ziliaofenxi" : undefined
             }
@@ -207,7 +200,7 @@ async function ModulesContent({
         >
           <KeypointDrawerProvider items={data.drawerItems}>
             <DataTable
-              columns={buildColumns()}
+              columns={buildKeypointColumns()}
               rows={data.pageRows}
               rowKey={(row) => row.keypointId}
               sort={{ key: data.params.sort, dir: data.params.dir }}
@@ -244,114 +237,6 @@ async function ModulesContent({
       </footer>
     </div>
   );
-}
-
-function buildColumns(): DataTableColumn<KeypointPriorityRow>[] {
-  return [
-    {
-      key: "keypoint",
-      header: "考点",
-      cell: (row) => (
-        <KeypointRowTrigger keypointId={row.keypointId} name={row.name}>
-          <span className="flex min-w-0 items-center gap-2">
-            <span className="truncate text-sm text-ink">{row.name}</span>
-            {row.lowSample ? (
-              <Badge tone="neutral" className="shrink-0">
-                样本不足
-              </Badge>
-            ) : null}
-          </span>
-          <span className="mt-0.5 hidden truncate text-2xs text-subtle sm:block">
-            {pathTail(row.path)}
-          </span>
-        </KeypointRowTrigger>
-      ),
-    },
-    {
-      key: "n",
-      header: "n",
-      align: "right",
-      sortable: true,
-      cell: (row) => (
-        <span
-          className={cn(
-            "num",
-            row.lowSample ? "text-subtle" : "text-ink",
-          )}
-          title={row.lowSample ? "n<10：样本不足，结论仅供参考" : undefined}
-        >
-          {row.n}
-        </span>
-      ),
-    },
-    {
-      key: "accuracy",
-      header: "正确率（已答）",
-      align: "right",
-      sortable: true,
-      cell: (row) => (
-        <span className="num text-ink">
-          {formatPercent(row.rawAccuracy, 1)}
-        </span>
-      ),
-    },
-    {
-      key: "shrunk",
-      header: "收缩后",
-      align: "right",
-      hideBelow: "md",
-      cell: (row) => (
-        <span className="num text-muted">
-          {formatPercent(row.shrunkAccuracy, 1)}
-        </span>
-      ),
-    },
-    {
-      key: "gap",
-      header: "缺口",
-      align: "right",
-      sortable: true,
-      cell: (row) => (
-        <span
-          className={cn(
-            "num",
-            row.gap <= 0 ? "text-positive" : "text-negative",
-          )}
-        >
-          {row.gap <= 0 ? "达标" : `${(row.gap * 100).toFixed(1)}pt`}
-        </span>
-      ),
-    },
-    {
-      key: "coverage",
-      header: "覆盖",
-      align: "right",
-      hideBelow: "lg",
-      cell: (row) => (
-        <span className="num text-muted">
-          {formatPercent(row.coverage, 2)}
-        </span>
-      ),
-    },
-    {
-      key: "roi",
-      header: (
-        <span title="优先级指数：只用于排序，不是提分预测">
-          优先级指数
-        </span>
-      ),
-      align: "right",
-      sortable: true,
-      cell: (row) => (
-        <span
-          className="font-mono num text-muted"
-          title="优先级指数：只用于排序，不是提分预测"
-        >
-          {formatIndex(row.roi)}
-        </span>
-      ),
-    },
-  ];
 }
 
 function ModulesSkeleton() {

@@ -170,12 +170,13 @@ export const webGroup: CheckGroup = {
     },
     {
       id: "WEB-06",
-      name: "9 个页面 + health 路由存在",
+      name: "关键页面 + health 路由存在",
       run: async () => {
         const required = [
           "src/app/(dashboard)/overview/page.tsx",
           "src/app/(dashboard)/trend/page.tsx",
           "src/app/(dashboard)/modules/page.tsx",
+          "src/app/(dashboard)/modules/[module]/page.tsx",
           "src/app/(dashboard)/sessions/page.tsx",
           "src/app/(dashboard)/speed/page.tsx",
           "src/app/(dashboard)/errors/page.tsx",
@@ -888,6 +889,58 @@ export const webGroup: CheckGroup = {
           return ok(detail);
         }
         return fail(detail, "npm run verify -- --only=WEB-18");
+      },
+    },
+    {
+      id: "WEB-19",
+      name: "模块卡可点 + 模块详情页入口",
+      run: async () => {
+        const files = {
+          detail: path.join(
+            WEB_DIR,
+            "src/app/(dashboard)/modules/[module]/page.tsx",
+          ),
+          card: path.join(WEB_DIR, "src/components/module-card.tsx"),
+          list: path.join(WEB_DIR, "src/app/(dashboard)/modules/page.tsx"),
+        };
+        const missing = Object.values(files).filter((file) => !existsSync(file));
+        if (missing.length > 0) {
+          return fail(
+            `缺失：${missing.map(rel).join(", ")}`,
+            `ls -l ${missing.map((file) => `'${rel(file)}'`).join(" ")}`,
+          );
+        }
+
+        const detailSrc = readFileSync(files.detail, "utf8");
+        const cardSrc = readFileSync(files.card, "utf8");
+        const listSrc = readFileSync(files.list, "utf8");
+
+        const checks: Array<[string, boolean]> = [
+          ["详情页 notFound", detailSrc.includes("notFound(")],
+          [
+            "详情页抽屉",
+            detailSrc.includes("KeypointDrawerProvider"),
+          ],
+          ["详情页 metadata", detailSrc.includes("generateMetadata")],
+          ["详情页阻塞动态段", detailSrc.includes("instant = false")],
+          [
+            "整卡是链接",
+            cardSrc.includes("aria-label={`查看${data.module}的考点明细`}") &&
+              !cardSrc.includes("after:inset-0"),
+          ],
+          [
+            "去学是兄弟链接",
+            cardSrc.includes("absolute right-5 top-5") &&
+              cardSrc.includes("z-10"),
+          ],
+          ["总览使用 moduleHref", listSrc.includes("moduleHref(")],
+        ];
+        const detail = checks
+          .map(([name, pass]) => `${name}=${pass}`)
+          .join("；");
+
+        if (checks.every(([, pass]) => pass)) return ok(detail);
+        return fail(detail, "npm run verify -- --only=WEB-19");
       },
     },
   ],

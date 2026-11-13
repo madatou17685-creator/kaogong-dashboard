@@ -31,6 +31,8 @@ export interface DataTableProps<T> {
   rowClassName?: string;
   /** 表格最小宽度类；窄屏列少的表可以调小 */
   minWidthClass?: string;
+  /** 静态小表（二级构成、未接触考点）隐藏分页脚 */
+  hideFooter?: boolean;
 }
 
 const ALIGN_CLASS = {
@@ -59,6 +61,7 @@ export function DataTable<T>({
   className,
   rowClassName,
   minWidthClass = "min-w-[560px]",
+  hideFooter = false,
 }: DataTableProps<T>) {
   const pageSizeSafe = Math.max(1, pageSize);
   const totalPages = Math.max(1, Math.ceil(total / pageSizeSafe));
@@ -162,38 +165,40 @@ export function DataTable<T>({
         </table>
       </div>
 
-      <div className="flex flex-wrap items-center justify-between gap-2 border-t border-line px-4 py-3 text-xs text-subtle">
-        <span className="num">共 {total} 条</span>
-        <div className="flex items-center gap-2">
-          {currentPage > 1 ? (
-            <Link
-              href={hrefFor({ page: currentPage - 1 })}
-              className="tap-control inline-flex h-8 items-center rounded-md border border-line bg-surface px-2.5 text-xs text-muted transition-colors hover:border-line-strong hover:text-ink"
-            >
-              上一页
-            </Link>
-          ) : (
-            <span className="inline-flex h-8 items-center rounded-md border border-line px-2.5 text-xs text-subtle opacity-40">
-              上一页
+      {hideFooter ? null : (
+        <div className="flex flex-wrap items-center justify-between gap-2 border-t border-line px-4 py-3 text-xs text-subtle">
+          <span className="num">共 {total} 条</span>
+          <div className="flex items-center gap-2">
+            {currentPage > 1 ? (
+              <Link
+                href={hrefFor({ page: currentPage - 1 })}
+                className="tap-control inline-flex h-8 items-center rounded-md border border-line bg-surface px-2.5 text-xs text-muted transition-colors hover:border-line-strong hover:text-ink"
+              >
+                上一页
+              </Link>
+            ) : (
+              <span className="inline-flex h-8 items-center rounded-md border border-line px-2.5 text-xs text-subtle opacity-40">
+                上一页
+              </span>
+            )}
+            <span className="num px-1 text-muted">
+              {currentPage} / {totalPages}
             </span>
-          )}
-          <span className="num px-1 text-muted">
-            {currentPage} / {totalPages}
-          </span>
-          {currentPage < totalPages ? (
-            <Link
-              href={hrefFor({ page: currentPage + 1 })}
-              className="tap-control inline-flex h-8 items-center rounded-md border border-line bg-surface px-2.5 text-xs text-muted transition-colors hover:border-line-strong hover:text-ink"
-            >
-              下一页
-            </Link>
-          ) : (
-            <span className="inline-flex h-8 items-center rounded-md border border-line px-2.5 text-xs text-subtle opacity-40">
-              下一页
-            </span>
-          )}
+            {currentPage < totalPages ? (
+              <Link
+                href={hrefFor({ page: currentPage + 1 })}
+                className="tap-control inline-flex h-8 items-center rounded-md border border-line bg-surface px-2.5 text-xs text-muted transition-colors hover:border-line-strong hover:text-ink"
+              >
+                下一页
+              </Link>
+            ) : (
+              <span className="inline-flex h-8 items-center rounded-md border border-line px-2.5 text-xs text-subtle opacity-40">
+                下一页
+              </span>
+            )}
+          </div>
         </div>
-      </div>
+      )}
     </div>
   );
 }
