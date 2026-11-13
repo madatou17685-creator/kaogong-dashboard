@@ -4,6 +4,7 @@ import { Suspense } from "react";
 import Link from "next/link";
 import { ExternalLink, Info } from "lucide-react";
 import { ModuleTreemap } from "@/components/charts/module-treemap";
+import { HashReveal } from "@/components/hash-reveal";
 import { DataTable, type DataTableColumn } from "@/components/data-table";
 import {
   BlueprintMissingState,
@@ -184,7 +185,11 @@ async function ModulesContent({
       </Panel>
 
       {/* ── 考点表 ────────────────────────────────────────────────── */}
-      <div id="keypoints" className="scroll-mt-20">
+      <div id="keypoints">
+        <HashReveal
+          key={`${data.params.page}-${data.params.sort}-${data.params.dir}`}
+          id="keypoints"
+        />
         <Panel
           title="考点优先级"
           description={
