@@ -335,7 +335,7 @@ export function HubAnswerWorkspace({
           <Link
             href={`/shenlun/papers/${block.paperId}`}
             prefetch={false}
-            className="text-xs text-accent underline decoration-line underline-offset-4 hover:text-ink"
+            className="tap-control inline-flex items-center text-xs text-accent underline decoration-line underline-offset-4 hover:text-ink"
           >
             整卷概览
           </Link>
@@ -346,7 +346,7 @@ export function HubAnswerWorkspace({
           <Link
             href={`/shenlun/papers/${block.paperId}`}
             prefetch={false}
-            className="inline-flex items-center gap-1 text-xs text-muted hover:text-ink"
+            className="tap-control inline-flex items-center gap-1 text-xs text-muted hover:text-ink"
           >
             <ChevronLeft className="size-3" aria-hidden />
             {block.paperTitle}
@@ -395,7 +395,7 @@ export function HubAnswerWorkspace({
             <Link
               href={`/shenlun/q/${block.paperId}/${neighbors.previousQuestionId}${paperLinkSuffix}`}
               prefetch={false}
-              className="inline-flex min-h-9 items-center gap-0.5 rounded-lg border border-line px-2.5 text-xs text-muted hover:bg-surface-2 hover:text-ink"
+              className="tap-control inline-flex min-h-9 items-center gap-0.5 rounded-lg border border-line px-2.5 text-xs text-muted hover:bg-surface-2 hover:text-ink"
             >
               <ChevronLeft className="size-3" aria-hidden />
               上一题
@@ -409,7 +409,7 @@ export function HubAnswerWorkspace({
             <Link
               href={`/shenlun/q/${block.paperId}/${neighbors.nextQuestionId}${paperLinkSuffix}`}
               prefetch={false}
-              className="inline-flex min-h-9 items-center gap-0.5 rounded-lg border border-line px-2.5 text-xs text-muted hover:bg-surface-2 hover:text-ink"
+              className="tap-control inline-flex min-h-9 items-center gap-0.5 rounded-lg border border-line px-2.5 text-xs text-muted hover:bg-surface-2 hover:text-ink"
             >
               下一题
               <ChevronRight className="size-3" aria-hidden />

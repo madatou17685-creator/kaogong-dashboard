@@ -34,6 +34,7 @@ const ROUTES = [
   { path: "/settings", slug: "settings" },
   { path: "/tutorials", slug: "tutorials" },
   { path: "/shenlun", slug: "shenlun" },
+  { path: "/shenlun/q/jiangsu-a-2026/q1", slug: "shenlun-q-2026-q1" },
   { path: "/suansuan", slug: "suansuan" },
 ] as const;
 
