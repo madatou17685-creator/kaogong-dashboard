@@ -130,27 +130,48 @@
     {
       "id": "shuliang-c13-p1-b5",
       "type": "formula",
-      "title": "余数问题三句口诀",
+      "title": "余数问题四式（各配一例）",
       "items": [
         {
           "label": "余同取余",
-          "formula": "N = a \\bmod m, N = a \\bmod n"
-        },
-        {
-          "label": "和同加和",
-          "formula": "N = m + n + a"
-        },
-        {
-          "label": "差同减差",
-          "formula": "N = \\text{lcm}(m,n) - d"
-        },
-        {
-          "label": "缺同",
-          "formula": "N + 1 = \\text{lcm}(m,n) \\times k",
+          "formula": "N = \\operatorname{lcm}(m,n)\\times k + a",
           "note": [
             [
               {
-                "text": "余数都比除数少 1 时，N+1 是公倍数。"
+                "text": "例：N 除以 4 余 1、除以 6 余 1，lcm=12，N=12k+1（1、13、25…）。"
+              }
+            ]
+          ]
+        },
+        {
+          "label": "和同加和",
+          "formula": "N = \\operatorname{lcm}(m,n)\\times k + S,\\quad S=m+a=n+b",
+          "note": [
+            [
+              {
+                "text": "例：N 除以 5 余 1、除以 4 余 2，S=5+1=4+2=6，lcm=20，N=20k+6（6、26、46…）。"
+              }
+            ]
+          ]
+        },
+        {
+          "label": "差同减差",
+          "formula": "N = \\operatorname{lcm}(m,n)\\times k - d,\\quad d=m-a=n-b",
+          "note": [
+            [
+              {
+                "text": "例：N 除以 5 余 2、除以 4 余 1，d=5−2=4−1=3，lcm=20，N=20k−3（17、37、57…）。"
+              }
+            ]
+          ]
+        },
+        {
+          "label": "缺同",
+          "formula": "N + 1 = \\operatorname{lcm}(m,n)\\times k",
+          "note": [
+            [
+              {
+                "text": "例：N 除以 5 余 4、除以 4 余 3，余数都比除数少 1，N+1=20k，N=20k−1（19、39、59…）。"
               }
             ]
           ]

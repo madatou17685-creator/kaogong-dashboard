@@ -343,6 +343,7 @@
       {
         "titleNumber": 2,
         "layout": "text-options",
+        "stemBlockIndex": 0,
         "optionsText": {
           "A": "①③⑤，②④⑥",
           "B": "①②⑤，③④⑥",
@@ -353,6 +354,7 @@
       {
         "titleNumber": 3,
         "layout": "text-options",
+        "stemBlockIndex": 1,
         "optionsText": {
           "A": "①②⑥，③④⑤",
           "B": "①③④，②⑤⑥",
@@ -363,6 +365,7 @@
       {
         "titleNumber": 4,
         "layout": "text-options",
+        "stemBlockIndex": 2,
         "optionsText": {
           "A": "①②③，④⑤⑥",
           "B": "①②⑤，③④⑥",
@@ -492,6 +495,7 @@
       {
         "titleNumber": 9,
         "layout": "text-options",
+        "stemBlockIndex": 0,
         "optionsText": {
           "A": "①②④，③⑤⑥",
           "B": "①③⑤，②④⑥",
@@ -502,6 +506,7 @@
       {
         "titleNumber": 10,
         "layout": "text-options",
+        "stemBlockIndex": 1,
         "optionsText": {
           "A": "①②⑥，③④⑤",
           "B": "①②⑤，③④⑥",
