@@ -1,6 +1,6 @@
 import katex from "katex";
 import type { RawFormulaBlock } from "@kg/tutorial";
-import { adaptLatexForDark } from "@kg/tutorial";
+import { applyFormulaColorVars } from "@kg/tutorial";
 import { BlockHeading } from "@/components/tutorial/blocks/heading";
 import { RichParagraph } from "@/components/tutorial/rich-text";
 
@@ -28,12 +28,14 @@ export function FormulaBlock({ block }: { block: RawFormulaBlock }) {
             className="mt-1 overflow-x-auto text-ink"
             // KaTeX 输出的是受控 HTML；latex 来自本地只读快照
             dangerouslySetInnerHTML={{
-              __html: katex.renderToString(adaptLatexForDark(item.formula), {
-                throwOnError: false,
-                strict: false,
-                trust: true,
-                displayMode: true,
-              }),
+              __html: applyFormulaColorVars(
+                katex.renderToString(item.formula, {
+                  throwOnError: false,
+                  strict: false,
+                  trust: true,
+                  displayMode: true,
+                }),
+              ),
             }}
           />
 

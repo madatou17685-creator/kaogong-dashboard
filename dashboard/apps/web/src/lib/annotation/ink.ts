@@ -18,6 +18,19 @@ import type { InkPixel } from "./ink-canvas.ts";
 export const INK_REFERENCE_WIDTH = 1000;
 
 export const INK_DEFAULT_COLOR = "#2DD4BF";
+
+export function normalizeInkColor(value: string): string | null {
+  const trimmed = value.trim();
+  if (/^#[0-9a-f]{6}$/i.test(trimmed)) return trimmed;
+  const match = /^rgba?\(\s*([\d.]+)[,\s]+([\d.]+)[,\s]+([\d.]+)/i.exec(trimmed);
+  if (!match) return null;
+  const channel = (raw: string | undefined): string => {
+    const value = Math.max(0, Math.min(255, Math.round(Number(raw))));
+    return value.toString(16).padStart(2, "0");
+  };
+  return `#${channel(match[1])}${channel(match[2])}${channel(match[3])}`;
+}
+
 /** 旧数据缺 width 时的兜底 */
 export const INK_DEFAULT_WIDTH = 0.004;
 

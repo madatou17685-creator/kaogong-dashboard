@@ -1,69 +1,71 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 import {
+  FORMULA_COLOR_VARS,
   adaptLatexForDark,
-  relativeLuminance,
+  applyFormulaColorVars,
+  extractFormulaColors,
+  formulaColorVar,
 } from "./latex-theme.ts";
 
-test("已知语义色按令牌替换", () => {
+test("已知语义色映射到 CSS 变量", () => {
+  assert.equal(formulaColorVar("#047857"), "var(--formula-positive)");
+  assert.equal(formulaColorVar("#34D399"), "var(--formula-positive)");
+  assert.equal(formulaColorVar("#075985"), "var(--formula-base)");
+  assert.equal(formulaColorVar("#92400E"), "var(--formula-delta)");
+  assert.equal(formulaColorVar("#B91C1C"), "var(--formula-negative)");
+  assert.equal(formulaColorVar("#C81E1E"), "var(--formula-negative)");
+  assert.equal(formulaColorVar("#BE123C"), "var(--formula-negative)");
+  assert.equal(formulaColorVar("#7E22CE"), "var(--formula-base)");
+});
+
+test("未知颜色回退 --ink，不再 HSL 提亮", () => {
+  assert.equal(formulaColorVar("#123456"), "var(--ink)");
+  assert.equal(formulaColorVar("#f8fafc"), "var(--ink)");
+});
+
+test("映射表大小写不敏感，且值只能是 var(...)", () => {
+  assert.equal(formulaColorVar("#be123c"), formulaColorVar("#BE123C"));
+  for (const value of Object.values(FORMULA_COLOR_VARS)) {
+    assert.match(value, /^var\(--formula-[a-z]+\)$/);
+  }
+});
+
+test("渲染后的 color:#hex 与 mathcolor 都替换为变量", () => {
+  const html = [
+    '<span style="color:#047857">A</span>',
+    '<mstyle mathcolor="#BE123C">B</mstyle>',
+    '<span style="color: #7E22CE">C</span>',
+  ].join("");
   assert.equal(
-    adaptLatexForDark("\\textcolor{#047857}{现期}"),
-    "\\textcolor{#34D399}{现期}",
-  );
-  assert.equal(
-    adaptLatexForDark("\\textcolor{#075985}{基期}"),
-    "\\textcolor{#2DD4BF}{基期}",
-  );
-  assert.equal(
-    adaptLatexForDark("\\textcolor{#92400e}{增量}"),
-    "\\textcolor{#FBBF24}{增量}",
-  );
-  assert.equal(
-    adaptLatexForDark("\\textcolor{#B91C1C}{下降}"),
-    "\\textcolor{#F87171}{下降}",
-  );
-  assert.equal(
-    adaptLatexForDark("\\textcolor{#c81e1e}{下降小写}"),
-    "\\textcolor{#F87171}{下降小写}",
+    applyFormulaColorVars(html),
+    [
+      '<span style="color:var(--formula-positive)">A</span>',
+      '<mstyle mathcolor="var(--formula-negative)">B</mstyle>',
+      '<span style="color: var(--formula-base)">C</span>',
+    ].join(""),
   );
 });
 
-test("未知深色提升到 70% 亮度并保持色相", () => {
-  const original = "#123456";
-  const adapted = adaptLatexForDark(`\\textcolor{${original}}{x}`);
-  const match = /^\\textcolor\{(#[0-9A-F]{6})\}/.exec(adapted);
-  assert.ok(match?.[1], adapted);
-
-  const lifted = match[1];
-  assert.equal(lifted.length, 7);
-  assert.ok(relativeLuminance(lifted) > relativeLuminance(original));
-
-  // 色相保持：蓝色通道仍最大，且结果足够亮
-  const r = Number.parseInt(lifted.slice(1, 3), 16);
-  const g = Number.parseInt(lifted.slice(3, 5), 16);
-  const b = Number.parseInt(lifted.slice(5, 7), 16);
-  assert.ok(b > r && b > g, `${lifted} 应保持蓝色色相`);
-});
-
-test("已够亮的未知色原样保留（仅规范为大写）", () => {
-  assert.equal(
-    adaptLatexForDark("\\textcolor{#f8fafc}{浅}"),
-    "\\textcolor{#F8FAFC}{浅}",
-  );
-});
-
-test("同一公式里的多个颜色都被替换，其余文本不动", () => {
-  const input =
-    "\\frac{\\textcolor{#075985}{B}}{\\textcolor{#047857}{C}}=1+\\textcolor{#c81e1e}{r}";
-  const output = adaptLatexForDark(input);
+test("同一段 HTML 里的未知色回退 --ink，其他文本不动", () => {
+  const html =
+    '<span style="color:#075985">B</span>=1+<span style="color:#c81e1e">r</span><span style="color:#123456">x</span>';
+  const output = applyFormulaColorVars(html);
   assert.equal(
     output,
-    "\\frac{\\textcolor{#2DD4BF}{B}}{\\textcolor{#34D399}{C}}=1+\\textcolor{#F87171}{r}",
+    '<span style="color:var(--formula-base)">B</span>=1+<span style="color:var(--formula-negative)">r</span><span style="color:var(--ink)">x</span>',
   );
-  assert.ok(!/#075985|#047857|#c81e1e/i.test(output));
+  assert.ok(!/#075985|#c81e1e|#123456/i.test(output));
+});
+
+test("兼容函数不再改 LaTeX 源；颜色在渲染后处理", () => {
+  const latex = "\\textcolor{#047857}{现期}";
+  assert.equal(adaptLatexForDark(latex), latex);
+  assert.deepEqual(extractFormulaColors(latex), ["#047857"]);
 });
 
 test("没有颜色时原样返回", () => {
   const latex = "\\text{基期值}=\\frac{\\text{现期值}}{1+r}";
   assert.equal(adaptLatexForDark(latex), latex);
+  assert.equal(applyFormulaColorVars(latex), latex);
 });

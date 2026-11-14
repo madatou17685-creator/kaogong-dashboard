@@ -1,5 +1,5 @@
 import type { RawAnalysisSupplement, RawRichParagraph } from "@kg/tutorial";
-import { Figure } from "@/components/tutorial/figure";
+import { AnalysisSupplementMedia } from "@/components/tutorial/analysis-supplement-media";
 import { HighlightedParagraph, HighlightedRichText } from "@/components/tutorial/hint-highlight-context";
 
 /**
@@ -19,11 +19,9 @@ function isParagraphs(
 function SupplementBody({
   supplement,
   tutorialKey,
-  zoomable,
 }: {
   supplement: RawAnalysisSupplement;
   tutorialKey?: string;
-  zoomable: boolean;
 }) {
   const media = supplement.embeddedMedia ?? supplement.media;
   const title =
@@ -57,7 +55,7 @@ function SupplementBody({
       <div className="space-y-2 overflow-hidden">
         {title}
         <div className="float-right mb-2 ml-3 w-[45%] max-w-[260px]">
-          <Figure media={media} tutorialKey={tutorialKey} zoomable={zoomable} />
+          <AnalysisSupplementMedia media={media} tutorialKey={tutorialKey} />
         </div>
         {lines}
         <div className="clear-both" />
@@ -71,11 +69,7 @@ function SupplementBody({
       <div className="grid gap-3 md:grid-cols-[minmax(0,260px)_minmax(0,1fr)]">
         <div className={mediaFirst ? "" : "md:order-2"}>
           {media ? (
-            <Figure
-              media={media}
-              tutorialKey={tutorialKey}
-              zoomable={zoomable}
-            />
+            <AnalysisSupplementMedia media={media} tutorialKey={tutorialKey} />
           ) : null}
         </div>
         <div className={mediaFirst ? "" : "md:order-1"}>
@@ -91,12 +85,9 @@ function SupplementBody({
       {title}
       {lines}
       {media ? (
-        <Figure
-          media={media}
-          className="mt-2"
-          tutorialKey={tutorialKey}
-          zoomable={zoomable}
-        />
+        <div className="mt-2">
+          <AnalysisSupplementMedia media={media} tutorialKey={tutorialKey} />
+        </div>
       ) : null}
     </div>
   );
@@ -105,11 +96,9 @@ function SupplementBody({
 export function AnalysisSupplements({
   supplements,
   tutorialKey,
-  zoomable = false,
 }: {
   supplements?: RawAnalysisSupplement[];
   tutorialKey?: string;
-  zoomable?: boolean;
 }) {
   if (!supplements || supplements.length === 0) return null;
 
@@ -120,11 +109,7 @@ export function AnalysisSupplements({
           key={supplement.id ?? index}
           className="rounded-lg border border-line bg-surface-2 px-3 py-2.5"
         >
-          <SupplementBody
-            supplement={supplement}
-            tutorialKey={tutorialKey}
-            zoomable={zoomable}
-          />
+          <SupplementBody supplement={supplement} tutorialKey={tutorialKey} />
         </div>
       ))}
     </div>

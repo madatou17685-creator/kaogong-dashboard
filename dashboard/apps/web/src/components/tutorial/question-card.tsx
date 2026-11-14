@@ -9,12 +9,9 @@ import {
   ChevronDown,
   ChevronUp,
   Eye,
-  Maximize2,
+  MoreHorizontal,
   NotebookPen,
-  Pencil,
-  RotateCcw,
   Star,
-  Tag,
   X,
 } from "lucide-react";
 import { DataTable } from "@/components/tutorial/blocks/data-table";
@@ -30,6 +27,10 @@ import { useTutorialProgress } from "@/components/tutorial/use-tutorial-progress
 import { useReaderUiPreferences } from "@/components/tutorial/reader-ui-preferences";
 import { RichParagraph } from "@/components/tutorial/rich-text";
 import { AnalysisSupplements } from "@/components/tutorial/analysis-supplements";
+import {
+  QuestionActionsMenu,
+  isMenuKeyEvent,
+} from "@/components/tutorial/question-actions-menu";
 import {
   formatDurationMs,
   normalizeExcludedKeys,
@@ -98,6 +99,8 @@ export function QuestionCard({
   const hydratedRef = useRef<string | null>(null);
   /** 第一次选择/排除/键盘选择时开始；提交后清空，重做重新计时 */
   const startedAtRef = useRef<number | null>(null);
+  /** 本次提交后不要被 hydration effect 把解析重新收起 */
+  const justSubmittedRef = useRef(false);
 
   const savedTags = progress.errorTags[block.id]?.tags ?? [];
   const savedTagSignature = savedTags.join("|");
@@ -117,7 +120,12 @@ export function QuestionCard({
       setPendingChoice(null);
       setExcludedKeys([]);
       setExcludeNotice(null);
-      setShowAnalysis(defaultAnalysisOpen);
+      // 刚提交时保留 submit() 的“自动展开解析”；只有重新挂载/外部恢复才回到默认。
+      if (justSubmittedRef.current) {
+        justSubmittedRef.current = false;
+      } else {
+        setShowAnalysis(defaultAnalysisOpen);
+      }
       return;
     }
 
@@ -216,6 +224,7 @@ export function QuestionCard({
             Math.max(1, now - startedAt),
             TUTORIAL_MAX_DURATION_MS,
           );
+    justSubmittedRef.current = true;
     setAnswer(block.id, {
       choice: chosen,
       correct: chosen === block.answer,
@@ -234,6 +243,7 @@ export function QuestionCard({
   };
 
   const redo = () => {
+    justSubmittedRef.current = false;
     clearAnswer(block.id);
     startedAtRef.current = null;
     setHintRevealed(false);
@@ -275,6 +285,8 @@ export function QuestionCard({
     if (annotating || submitted || !ready) return;
     const target = event.target as HTMLElement;
     if (target.tagName === "INPUT" || target.tagName === "TEXTAREA") return;
+    // 菜单内按 A–E 不触发选项选择。
+    if (isMenuKeyEvent(event)) return;
     const key = event.key.toUpperCase();
     if (!optionKeys.includes(key)) return;
     event.preventDefault();
@@ -285,6 +297,38 @@ export function QuestionCard({
     excludedKeys.length > 0
       ? `已排除 ${excludedKeys.join("、")}（仅本地状态，不参与判分）`
       : null;
+
+  const menuProps = {
+    hasNote,
+    // M35.3 确认：答错或已有错因都显示，保证答对后仍可修改/清空。
+    showErrorItem:
+      canRecordErrorTags && submitted && (!correct || savedTags.length > 0),
+    savedTagsCount: savedTags.length,
+    canAnnotate: !isMethodSelfTest,
+    annotating,
+    submitted,
+    excludeOptions:
+      !submitted && isChoice
+        ? options.map((option) => ({
+            key: option.key,
+            excluded: excludedKeys.includes(option.key),
+          }))
+        : [],
+    onOpenNote: openNote,
+    onToggleErrorPanel: () => {
+      setTagDraft(savedTags);
+      if (showErrorPanel) {
+        setErrorPanelOpen(false);
+        setErrorPanelDismissed(true);
+      } else {
+        setErrorPanelDismissed(false);
+        setErrorPanelOpen(true);
+      }
+    },
+    onToggleAnnotate: () => setAnnotating((value) => !value),
+    onRedo: redo,
+    onToggleExclude: toggleExclude,
+  };
 
   return (
     <HintHighlightProvider>
@@ -302,19 +346,15 @@ export function QuestionCard({
             </p>
             {block.title ? (
               titleHidden ? (
-                <div
-                  data-question-hint-hidden
-                  className="mt-0.5 flex flex-wrap items-center gap-1.5 text-xs"
-                >
-                  <span className="text-subtle">提示已隐藏</span>
+                <div data-question-hint-hidden className="mt-0.5">
                   <button
                     type="button"
                     data-question-hint-toggle
                     onClick={() => setHintRevealed(true)}
-                    className="inline-flex items-center gap-1 rounded-md border border-line px-1.5 py-0.5 text-2xs text-muted hover:bg-surface-2 hover:text-ink"
+                    className="inline-flex items-center gap-1.5 rounded-md border border-line bg-surface-2 px-2 py-1 text-2xs text-muted hover:text-ink"
                   >
                     <Eye className="size-3" aria-hidden />
-                    显示提示
+                    提示已隐藏 · 显示
                   </button>
                 </div>
               ) : (
@@ -342,75 +382,17 @@ export function QuestionCard({
               />
             </button>
 
-            <button
-              type="button"
-              onClick={openNote}
-              aria-label="本题笔记"
-              className="relative inline-flex size-7 items-center justify-center rounded-lg text-subtle hover:bg-surface-2 hover:text-ink"
-            >
-              <NotebookPen className="size-4" aria-hidden />
-              {hasNote ? (
-                <span
-                  className="absolute right-1 top-1 size-1.5 rounded-full bg-accent"
-                  aria-hidden
-                />
-              ) : null}
-            </button>
-
-            {submitted && canRecordErrorTags ? (
-              <button
-                type="button"
-                onClick={() => {
-                  setTagDraft(savedTags);
-                  if (showErrorPanel) {
-                    setErrorPanelOpen(false);
-                    setErrorPanelDismissed(true);
-                  } else {
-                    setErrorPanelDismissed(false);
-                    setErrorPanelOpen(true);
-                  }
-                }}
-                aria-pressed={showErrorPanel}
-                aria-label={savedTags.length > 0 ? "修改错因" : "记录错因"}
-                className="relative inline-flex size-7 items-center justify-center rounded-lg text-subtle hover:bg-surface-2 hover:text-ink"
-              >
-                <Tag className="size-4" aria-hidden />
-                {savedTags.length > 0 ? (
-                  <span
-                    className="absolute right-1 top-1 size-1.5 rounded-full bg-negative"
-                    aria-hidden
-                  />
-                ) : null}
-              </button>
-            ) : null}
-
-            {!isMethodSelfTest ? (
-              <button
-                type="button"
-                onClick={() => setAnnotating((value) => !value)}
-                aria-pressed={annotating}
-                aria-label={annotating ? "退出批注" : "批注本题"}
-                className={cn(
-                  "inline-flex size-7 items-center justify-center rounded-lg",
-                  annotating
-                    ? "bg-accent/15 text-accent"
-                    : "text-subtle hover:bg-surface-2 hover:text-ink",
-                )}
-              >
-                <Pencil className="size-4" aria-hidden />
-              </button>
-            ) : null}
-
-            {submitted ? (
-              <button
-                type="button"
-                onClick={redo}
-                className="inline-flex items-center gap-1 rounded-lg border border-line px-2 py-1 text-xs text-muted hover:bg-surface-2 hover:text-ink"
-              >
-                <RotateCcw className="size-3" aria-hidden />
-                重做
-              </button>
-            ) : null}
+            <QuestionActionsMenu
+              {...menuProps}
+              triggerContent={
+                <MoreHorizontal className="size-4" aria-hidden />
+              }
+              triggerLabel="更多题目操作"
+              triggerClassName={cn(
+                "inline-flex size-7 items-center justify-center rounded-lg text-subtle hover:bg-surface-2 hover:text-ink",
+                showErrorPanel ? "text-accent" : "",
+              )}
+            />
           </div>
         </header>
 
@@ -482,72 +464,63 @@ export function QuestionCard({
               return (
                 <div
                   key={option.key}
-                  onClick={(event) => {
-                    if ((event.target as HTMLElement).closest("button")) return;
-                    choose(option.key);
-                  }}
                   className={cn(
-                    "relative min-w-0 rounded-card border p-2 pt-7 transition-colors",
+                    "group/option relative min-w-0 rounded-card border p-2 pt-12 transition-colors",
                     optionClass(option.key),
-                    submitted ? "cursor-default" : "cursor-pointer",
+                    submitted ? "cursor-default" : "",
                   )}
                 >
-                  <span
-                    className={cn(
-                      "absolute left-2 top-1 inline-flex size-5 items-center justify-center rounded-md border border-line bg-surface-2 text-xs font-medium num",
-                      chosen === option.key ? "text-accent" : "text-muted",
-                    )}
-                  >
-                    {option.key}
-                  </span>
-
-                  <div className="absolute right-1 top-1 flex items-center gap-0.5">
-                    {option.media ? (
-                      <button
-                        type="button"
-                        onClick={(event) => {
-                          zoomTriggerRef.current = event.currentTarget;
-                          setZoomOption(option);
-                        }}
-                        aria-label={`放大选项 ${option.key}`}
-                        title={`放大选项 ${option.key}`}
-                        className="inline-flex size-7 items-center justify-center rounded-md text-subtle hover:bg-surface-2 hover:text-ink"
-                      >
-                        <Maximize2 className="size-3.5" aria-hidden />
-                      </button>
-                    ) : null}
-                    {!submitted && !isMethodSelfTest ? (
-                      <button
-                        type="button"
-                        onClick={() => toggleExclude(option.key)}
-                        aria-pressed={excluded}
-                        aria-label={
-                          excluded
-                            ? `取消排除选项 ${option.key}`
-                            : `排除选项 ${option.key}`
-                        }
-                        title={excluded ? "取消排除" : "排除此选项"}
-                        className={cn(
-                          "inline-flex size-7 items-center justify-center rounded-md text-subtle",
-                          excluded
-                            ? "bg-negative/10 text-negative"
-                            : "hover:bg-surface-2 hover:text-ink",
-                        )}
-                      >
-                        <Ban className="size-3.5" aria-hidden />
-                      </button>
-                    ) : null}
-                  </div>
-
                   <button
                     type="button"
                     onClick={() => choose(option.key)}
                     disabled={submitted || excluded}
                     aria-pressed={chosen === option.key}
                     aria-label={`选择选项 ${option.key}`}
-                    className="block w-full cursor-pointer disabled:cursor-default"
+                    className="absolute left-0 top-0 z-10 inline-flex size-11 items-start justify-start p-2 disabled:cursor-default"
                   >
-                    <span className="block rounded-xl border border-line bg-[#F8FAFC] p-1.5">
+                    <span
+                      className={cn(
+                        "inline-flex size-6 items-center justify-center rounded-md border border-line bg-surface-2 text-xs font-medium num",
+                        chosen === option.key ? "text-accent" : "text-muted",
+                      )}
+                    >
+                      {option.key}
+                    </span>
+                  </button>
+
+                  {!submitted && !isMethodSelfTest ? (
+                    <button
+                      type="button"
+                      onClick={() => toggleExclude(option.key)}
+                      aria-pressed={excluded}
+                      aria-label={
+                        excluded
+                          ? `取消排除选项 ${option.key}`
+                          : `排除选项 ${option.key}`
+                      }
+                      title={excluded ? "取消排除" : "排除此选项"}
+                      className={cn(
+                        "absolute right-1 top-1 z-10 hidden size-9 items-center justify-center rounded-md opacity-0 transition-opacity group-hover/option:opacity-100 group-focus-within/option:opacity-100 focus-visible:opacity-100 lg:inline-flex",
+                        excluded
+                          ? "bg-negative/10 text-negative opacity-100"
+                          : "text-subtle hover:bg-surface-2 hover:text-ink",
+                      )}
+                    >
+                      <Ban className="size-3.5" aria-hidden />
+                    </button>
+                  ) : null}
+
+                  <button
+                    type="button"
+                    data-option-image
+                    onClick={(event) => {
+                      zoomTriggerRef.current = event.currentTarget;
+                      setZoomOption(option);
+                    }}
+                    aria-label={`放大查看选项 ${option.key}`}
+                    className="block w-full cursor-zoom-in"
+                  >
+                    <span className="block rounded-card border border-line bg-media-paper p-1.5">
                       <img
                         src={toAssetUrl(option.media!.src, tutorialKey)}
                         alt={option.media!.alt}
@@ -603,14 +576,17 @@ export function QuestionCard({
             {options.map((option) => {
               const excluded = excludedKeys.includes(option.key);
               return (
-                <div key={option.key} className="flex items-stretch gap-1.5">
+                <div
+                  key={option.key}
+                  className="group/option relative flex min-h-11 items-stretch gap-1.5"
+                >
                   <div
                     onClick={(event) => {
                       if ((event.target as HTMLElement).closest("button")) return;
                       choose(option.key);
                     }}
                     className={cn(
-                      "flex min-w-0 flex-1 gap-2 rounded-card border px-2.5 py-2 text-left transition-colors",
+                      "flex min-w-0 flex-1 items-start gap-1 rounded-card border px-2 py-2 text-left transition-colors",
                       optionClass(option.key),
                       submitted ? "cursor-default" : "cursor-pointer",
                     )}
@@ -621,19 +597,32 @@ export function QuestionCard({
                       disabled={submitted || excluded}
                       aria-pressed={chosen === option.key}
                       aria-label={`选择选项 ${option.key}`}
-                      className={cn(
-                        "mt-0.5 inline-flex size-5 shrink-0 items-center justify-center rounded-md border border-line bg-surface-2 text-xs font-medium num disabled:cursor-default",
-                        chosen === option.key ? "text-accent" : "text-muted",
-                      )}
+                      className="inline-flex size-11 shrink-0 items-start justify-start p-1 disabled:cursor-default"
                     >
-                      {option.key}
+                      <span
+                        className={cn(
+                          "inline-flex size-6 items-center justify-center rounded-md border border-line bg-surface-2 text-xs font-medium num",
+                          chosen === option.key ? "text-accent" : "text-muted",
+                        )}
+                      >
+                        {option.key}
+                      </span>
                     </button>
                     <span className="min-w-0 flex-1 text-[13.5px] leading-[1.8] text-ink">
                       {option.text && option.text.length > 0 ? (
                         <HighlightedRichText tokens={option.text} />
                       ) : null}
                       {option.media ? (
-                        <span className="mt-1 block max-w-full rounded-xl border border-line bg-[#F8FAFC] p-1.5">
+                        <button
+                          type="button"
+                          data-option-image
+                          onClick={(event) => {
+                            zoomTriggerRef.current = event.currentTarget;
+                            setZoomOption(option);
+                          }}
+                          aria-label={`放大查看选项 ${option.key}`}
+                          className="mt-1 block max-w-full cursor-zoom-in rounded-card border border-line bg-media-paper p-1.5 text-left"
+                        >
                           <img
                             src={toAssetUrl(option.media.src, tutorialKey)}
                             alt={option.media.alt}
@@ -642,7 +631,7 @@ export function QuestionCard({
                             className="mx-auto block h-auto max-w-full"
                             style={{ maxWidth: clampMaxWidth(option.media.maxWidth) }}
                           />
-                        </span>
+                        </button>
                       ) : null}
                       {submitted &&
                       option.note &&
@@ -668,7 +657,7 @@ export function QuestionCard({
                     </span>
                     {submitted && option.key === block.answer ? (
                       <Check
-                        className="mt-0.5 size-4 shrink-0 text-positive"
+                        className="mt-2 size-4 shrink-0 text-positive"
                         aria-hidden
                       />
                     ) : null}
@@ -676,49 +665,33 @@ export function QuestionCard({
                     option.key === chosen &&
                     option.key !== block.answer ? (
                       <X
-                        className="mt-0.5 size-4 shrink-0 text-negative"
+                        className="mt-2 size-4 shrink-0 text-negative"
                         aria-hidden
                       />
                     ) : null}
                   </div>
 
-                  <div className="flex flex-col gap-1">
-                    {option.media ? (
-                      <button
-                        type="button"
-                        onClick={(event) => {
-                          zoomTriggerRef.current = event.currentTarget;
-                          setZoomOption(option);
-                        }}
-                        aria-label={`放大选项 ${option.key}`}
-                        title={`放大选项 ${option.key}`}
-                        className="inline-flex w-7 flex-1 items-center justify-center rounded-lg border border-line text-subtle hover:bg-surface-2 hover:text-ink"
-                      >
-                        <Maximize2 className="size-3.5" aria-hidden />
-                      </button>
-                    ) : null}
-                    {!submitted && !isMethodSelfTest ? (
-                      <button
-                        type="button"
-                        onClick={() => toggleExclude(option.key)}
-                        aria-pressed={excluded}
-                        aria-label={
-                          excluded
-                            ? `取消排除选项 ${option.key}`
-                            : `排除选项 ${option.key}`
-                        }
-                        title={excluded ? "取消排除" : "排除此选项"}
-                        className={cn(
-                          "inline-flex w-7 flex-1 items-center justify-center rounded-lg border text-subtle",
-                          excluded
-                            ? "border-negative/40 bg-negative/10 text-negative"
-                            : "border-line hover:bg-surface-2 hover:text-ink",
-                        )}
-                      >
-                        <Ban className="size-3.5" aria-hidden />
-                      </button>
-                    ) : null}
-                  </div>
+                  {!submitted && !isMethodSelfTest ? (
+                    <button
+                      type="button"
+                      onClick={() => toggleExclude(option.key)}
+                      aria-pressed={excluded}
+                      aria-label={
+                        excluded
+                          ? `取消排除选项 ${option.key}`
+                          : `排除选项 ${option.key}`
+                      }
+                      title={excluded ? "取消排除" : "排除此选项"}
+                      className={cn(
+                        "hidden shrink-0 items-center justify-center self-center rounded-lg border p-1.5 opacity-0 transition-opacity group-hover/option:opacity-100 group-focus-within/option:opacity-100 focus-visible:opacity-100 lg:inline-flex",
+                        excluded
+                          ? "border-negative/40 bg-negative/10 text-negative opacity-100"
+                          : "border-line text-subtle hover:bg-surface-2 hover:text-ink",
+                      )}
+                    >
+                      <Ban className="size-3.5" aria-hidden />
+                    </button>
+                  ) : null}
                 </div>
               );
             })}
@@ -734,7 +707,10 @@ export function QuestionCard({
           </p>
         ) : null}
 
-        <div className="mt-3 flex flex-wrap items-center gap-2">
+        <div
+          data-question-actions
+          className="question-actions mt-3 flex flex-wrap items-center gap-2"
+        >
           {!submitted && isChoice ? (
             <button
               type="button"
@@ -765,6 +741,7 @@ export function QuestionCard({
           {block.analysis.length > 0 && canToggleAnalysis ? (
             <button
               type="button"
+              data-analysis-toggle
               onClick={() => setShowAnalysis((value) => !value)}
               className="inline-flex items-center gap-1 text-xs text-muted hover:text-ink"
               aria-expanded={showAnalysis}
@@ -777,6 +754,32 @@ export function QuestionCard({
               {showAnalysis ? "收起解析" : "展开解析"}
             </button>
           ) : null}
+
+          <div className="ml-auto flex items-center gap-1 lg:hidden">
+            <button
+              type="button"
+              onClick={openNote}
+              aria-label="本题笔记"
+              className="inline-flex h-11 items-center gap-1 rounded-lg border border-line px-2 text-xs text-muted hover:bg-surface-2 hover:text-ink"
+            >
+              <NotebookPen className="size-4" aria-hidden />
+              笔记
+              {hasNote ? (
+                <span className="size-1.5 rounded-full bg-accent" aria-hidden />
+              ) : null}
+            </button>
+            <QuestionActionsMenu
+              {...menuProps}
+              triggerContent={
+                <>
+                  <MoreHorizontal className="size-4" aria-hidden />
+                  更多
+                </>
+              }
+              triggerLabel="更多题目操作"
+              triggerClassName="inline-flex h-11 items-center gap-1 rounded-lg border border-line px-2 text-xs text-muted hover:bg-surface-2 hover:text-ink"
+            />
+          </div>
         </div>
 
         {showErrorPanel ? (
@@ -862,7 +865,6 @@ export function QuestionCard({
             <AnalysisSupplements
               supplements={block.analysisSupplements}
               tutorialKey={tutorialKey}
-              zoomable={zoomable}
             />
           </div>
         ) : null}

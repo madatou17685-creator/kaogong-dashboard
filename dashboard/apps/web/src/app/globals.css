@@ -39,6 +39,16 @@
 
   --focus: #0f766e;
   --chart-grid: rgb(23 23 23 / 8%);
+
+  /* 教程内容介质与语义 token（M35.3）
+   * media-paper 是线稿/PDF/图片底，两主题同值；table-stripe 深色单独覆盖。 */
+  --media-paper: #f8fafc;
+  --table-stripe: rgb(23 23 23 / 3%);
+  --annotation-ink: var(--accent);
+  --formula-positive: var(--positive);
+  --formula-base: var(--accent);
+  --formula-delta: var(--warning);
+  --formula-negative: var(--negative);
 }
 
 .dark {
@@ -69,6 +79,9 @@
 
   --focus: #2dd4bf;
   --chart-grid: rgb(255 255 255 / 8%);
+
+  /* media-paper 两主题同值，不覆盖。 */
+  --table-stripe: rgb(255 255 255 / 3%);
 }
 
 @theme {
@@ -121,6 +134,13 @@
   --color-negative-soft: var(--negative-soft);
   --color-warning: var(--warning);
   --color-warning-soft: var(--warning-soft);
+  --color-media-paper: var(--media-paper);
+  --color-table-stripe: var(--table-stripe);
+  --color-annotation-ink: var(--annotation-ink);
+  --color-formula-positive: var(--formula-positive);
+  --color-formula-base: var(--formula-base);
+  --color-formula-delta: var(--formula-delta);
+  --color-formula-negative: var(--formula-negative);
 }
 
 html {

@@ -218,7 +218,7 @@ export function PdfPageViewer({
               alt={current.alt}
               width={current.width}
               height={current.height}
-              className="block h-auto w-full bg-white"
+              className="block h-auto w-full bg-media-paper"
               style={
                 current.width && current.height
                   ? { aspectRatio: `${current.width} / ${current.height}` }

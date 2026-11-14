@@ -20,7 +20,7 @@ import { normalizeTokens, tokenClass } from "@/components/tutorial/rich-text-sty
 function TokenMedia({ token }: { token: RawRichToken }) {
   if (!token.media) return null;
   return (
-    <span className="my-1 inline-block max-w-full rounded-xl border border-line bg-[#F8FAFC] p-1.5 align-middle">
+    <span className="my-1 inline-block max-w-full rounded-card border border-line bg-media-paper p-1.5 align-middle">
       {/* 本地哈希图片；不做 next/image 二次优化（任务书 §8.6） */}
       <img
         src={toAssetUrl(token.media.src)}

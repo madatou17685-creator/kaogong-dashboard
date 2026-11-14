@@ -99,7 +99,7 @@ function HeaderCell({
   sticky: boolean;
 }) {
   const base = cn(
-    "border-b border-line bg-surface-2 px-2 py-2 text-xs font-medium text-muted",
+    "border-b border-line bg-surface-2 px-2 py-3 text-xs leading-5 font-medium text-muted lg:py-2",
     sticky ? "sticky top-0 z-10" : "",
   );
 
@@ -199,7 +199,7 @@ export function BodyRows({
               colSpan={span > 1 ? span : undefined}
               rowSpan={object?.rowSpan}
               className={cn(
-                "border-b border-line px-2 py-2 align-top text-ink",
+                "border-b border-line px-2 py-3 align-top text-ink lg:py-2",
                 cellClass(classIndex),
                 object?.noWrap ? "whitespace-nowrap" : "",
               )}
@@ -221,7 +221,7 @@ export function BodyRows({
         }
 
         return (
-          <tr key={rowIndex} className="odd:bg-white/[0.02]">
+          <tr key={rowIndex} className="odd:bg-table-stripe">
             {cells}
           </tr>
         );
@@ -314,7 +314,7 @@ function TableCore({
 
       <div className="w-full overflow-x-auto rounded-card border border-line">
         <table
-          className="w-full table-fixed border-collapse text-[13px]"
+          className="w-full table-fixed border-collapse text-[13.5px]"
           style={minWidth ? { minWidth } : undefined}
         >
           <caption className="sr-only">
@@ -358,7 +358,7 @@ function TableCore({
                     key={`column-${index}`}
                     scope="col"
                     className={cn(
-                      "sticky top-0 z-10 border-b border-line bg-surface-2 px-2 py-2 text-xs font-medium text-muted",
+                      "sticky top-0 z-10 border-b border-line bg-surface-2 px-2 py-3 text-xs leading-5 font-medium text-muted lg:py-2",
                       alignFor(index),
                       numericClass(index),
                       noWrapColumns.has(index)

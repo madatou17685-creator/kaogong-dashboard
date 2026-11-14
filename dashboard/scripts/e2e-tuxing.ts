@@ -294,8 +294,21 @@ window.__kgE2E = {
     button.click();
     return true;
   },
-  redoQuestion: function (index) {
-    var button = this.btn(this.questions()[index], "重做");
+  openQuestionMenu: async function (index) {
+    var card = this.questions()[index];
+    var trigger = card ? card.querySelector('[data-question-menu-trigger]') : null;
+    if (!trigger) return false;
+    trigger.click();
+    await new Promise(function (resolve) { setTimeout(resolve, 120); });
+    return true;
+  },
+  redoQuestion: async function (index) {
+    var card = this.questions()[index];
+    var button = this.btn(card, "重做");
+    if (!button) {
+      await this.openQuestionMenu(index);
+      button = this.btn(card, "重做");
+    }
     if (!button) return false;
     button.click();
     return true;
@@ -311,7 +324,7 @@ window.__kgE2E = {
     var card = this.questions()[index];
     if (!card) return null;
     var text = card.innerText || "";
-    var toggle = card.querySelector("button[aria-expanded]");
+    var toggle = card.querySelector("button[data-analysis-toggle]");
     var analysis = this.analysisBox(card);
     var paragraphs = analysis
       ? Array.prototype.slice.call(analysis.children).filter(function (el) {
@@ -319,7 +332,7 @@ window.__kgE2E = {
         }).length
       : null;
     return {
-      title: (card.querySelector("p.text-xs") || {}).textContent || "",
+      title: (card.querySelector("[data-question-title]") || {}).textContent || "",
       correct: text.indexOf("回答正确") >= 0,
       wrong: text.indexOf("回答错误") >= 0,
       answerLine: (text.match(/正确答案 [A-E]/) || [])[0] || null,
@@ -330,7 +343,7 @@ window.__kgE2E = {
       ).map(function (b) { return b.getAttribute("aria-label"); }),
       hasSubmit: Boolean(this.btn(card, "提交答案")),
       expanded: toggle ? toggle.getAttribute("aria-expanded") : null,
-      optionImages: card.querySelectorAll('[aria-label^="选择选项 "] img').length,
+      optionImages: card.querySelectorAll('[data-option-image] img').length,
       stemZoomButtons: card.querySelectorAll('button[aria-label^="放大查看："]').length,
     };
   },
@@ -339,27 +352,32 @@ window.__kgE2E = {
   },
   openAnalysisCount: function () {
     return this.questions().filter(function (card) {
-      var toggle = card.querySelector("button[aria-expanded]");
+      var toggle = card.querySelector("button[data-analysis-toggle]");
       return toggle && toggle.getAttribute("aria-expanded") === "true";
     }).length;
   },
-  pageRedo: function () {
+  pageRedo: async function () {
     var toolbar = document.querySelector("[data-reader-toolbar]");
     var button = this.btn(toolbar, "重做本页题目");
-    if (!button) return Promise.resolve(false);
+    if (!button) {
+      // M35.2 起重做收进「更多」面板；先打开面板再点。
+      var more = toolbar ? toolbar.querySelector("[data-more-trigger]") : null;
+      if (!more) return false;
+      more.click();
+      await new Promise(function (resolve) { setTimeout(resolve, 180); });
+      button = this.btn(toolbar, "重做本页题目");
+    }
+    if (!button) return false;
     button.click();
-    return new Promise(function (resolve) {
-      setTimeout(function () {
-        var dialog = document.querySelector('[role="alertdialog"]');
-        var confirm = dialog
-          ? Array.prototype.slice.call(dialog.querySelectorAll("button")).find(function (item) {
-              return (item.textContent || "").trim() === "确认重做";
-            })
-          : null;
-        if (confirm) confirm.click();
-        resolve(true);
-      }, 50);
-    });
+    await new Promise(function (resolve) { setTimeout(resolve, 50); });
+    var dialog = document.querySelector('[role="alertdialog"]');
+    var confirm = dialog
+      ? Array.prototype.slice.call(dialog.querySelectorAll("button")).find(function (item) {
+          return (item.textContent || "").trim() === "确认重做";
+        })
+      : null;
+    if (confirm) confirm.click();
+    return true;
   },
   openStemZoom: function (index) {
     var card = this.questions()[index];
@@ -441,9 +459,13 @@ window.__kgE2E = {
   annotationToolbar: function () {
     return document.querySelector('[role="toolbar"][aria-label="批注工具"]');
   },
-  enterAnnotation: function (index) {
+  enterAnnotation: async function (index) {
     var card = this.questions()[index];
     var button = card ? card.querySelector('[aria-label="批注本题"]') : null;
+    if (!button) {
+      await this.openQuestionMenu(index);
+      button = card ? card.querySelector('[aria-label="批注本题"]') : null;
+    }
     if (!button) return false;
     button.click();
     return true;
@@ -484,7 +506,12 @@ window.__kgE2E = {
   toolbarButtons: function () {
     var bar = this.annotationToolbar();
     if (!bar) return [];
-    return Array.prototype.slice.call(bar.querySelectorAll('button')).map(function (button) {
+    return Array.prototype.slice.call(bar.querySelectorAll('button'))
+      .filter(function (button) {
+        // 笔触设置是 M20.8 的额外控件，不占 7 个核心批注动作。
+        return button.getAttribute('aria-label') !== '笔触设置';
+      })
+      .map(function (button) {
       var r = button.getBoundingClientRect();
       return {
         label: button.getAttribute('aria-label'),
@@ -614,7 +641,7 @@ window.__kgE2E = {
   },
   expandAnalysis: function (index) {
     var card = this.questions()[index];
-    var toggle = card ? card.querySelector('button[aria-expanded]') : null;
+    var toggle = card ? card.querySelector('button[data-analysis-toggle]') : null;
     if (!toggle) return false;
     toggle.click();
     return true;

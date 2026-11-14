@@ -30,7 +30,7 @@ export function Figure({
       className={cn("mx-auto w-full", className)}
       style={{ maxWidth: clampMaxWidth(media.maxWidth) }}
     >
-      <div className="rounded-xl border border-line bg-[#F8FAFC] p-2">
+      <div className="rounded-card border border-line bg-media-paper p-2">
         {zoomable ? (
           <ZoomableImage media={media} tutorialKey={tutorialKey} />
         ) : (

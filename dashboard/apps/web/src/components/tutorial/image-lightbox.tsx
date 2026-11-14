@@ -152,7 +152,7 @@ export function ImageLightbox({
         <X className="size-5" aria-hidden />
       </button>
       <div
-        className="overflow-hidden rounded-lg border border-white/10 bg-[#F8FAFC]"
+        className="overflow-hidden rounded-lg border border-white/10 bg-media-paper"
         style={
           rendered
             ? { width: rendered.width, height: rendered.height }

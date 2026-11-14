@@ -84,7 +84,7 @@ function markerLabel(markerId: string): string {
 function TokenMedia({ token }: { token: RawRichToken }) {
   if (!token.media) return null;
   return (
-    <span className="my-1 inline-block max-w-full rounded-xl border border-line bg-[#F8FAFC] p-1.5 align-middle">
+    <span className="my-1 inline-block max-w-full rounded-card border border-line bg-media-paper p-1.5 align-middle">
       <img
         src={toAssetUrl(token.media.src)}
         alt={token.media.alt}

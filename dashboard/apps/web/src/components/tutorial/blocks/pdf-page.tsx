@@ -102,7 +102,7 @@ export function PdfPageBlock({
             type="button"
             onClick={() => setOpen(true)}
             aria-label={`打开原稿第 ${block.pageNumber} 页全屏`}
-            className="block w-full overflow-hidden rounded-lg border border-line bg-white text-left"
+            className="block w-full overflow-hidden rounded-lg border border-line bg-media-paper text-left"
           >
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
