@@ -30,7 +30,7 @@
       },
       {
         "id": "nav-next",
-        "label": "下一讲",
+        "label": "下一节",
         "targetBlockId": "yanyu-c1-p1-b6"
       }
     ]
@@ -333,7 +333,7 @@
     {
       "id": "yanyu-c1-p1-b6",
       "type": "cta-panel",
-      "title": "下一讲：找重点",
+      "title": "下一节：找重点",
       "content": [
         [
           {

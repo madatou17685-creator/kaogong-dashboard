@@ -300,7 +300,9 @@
         ]
       ],
       "answerVerified": true,
-      "answerSource": "highlight+logic"
+      "answerSource": "highlight+logic",
+      "reviewOf": "lunzheng-c2-p1-q029",
+      "title": "复习题：饥饿与饿怒（支持）"
     },
     {
       "id": "lunzheng-c3-p29-q226",

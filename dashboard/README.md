@@ -286,19 +286,21 @@ npm run e2e:shenlun-zhejiang
 ## 9. 验收
 
 ```bash
-npm test          # 纯函数单测：685/685
-npm run verify    # 数据基线：311/355（44 条既有 RPT/HIS/SES/ANS/M2/M4 数据漂移；RPT 组需要网络 + 有效 cookie）
+npm test          # 纯函数单测：732/732
+npm run verify    # 数据基线：364/408（44 条既有 RPT/HIS/SES/ANS/M2/M4 数据漂移；0 条教程内容失败；RPT 组需要网络 + 有效 cookie）
 npm run typecheck
 npm run build
 ```
 
-分组：`RPT 9 / HIS 8 / SES 11 / ANS 12 / SNP 9 / ERR 4 / INV 5 / RTY 5 / M2 38 / M4 11 / M5 4 / WEB 7 / TUT 17 / YAN 17 / XSL 20 / LUN 19 / TX 22 / SL 22 / SLM 25 / SLN 18 / SLH 5 / SBL 11 / SLX 11 / SLE 7 / SET 9 / SLT 6 / SLA 4 / M15 5 / SS 14 = 355`。
+分组：`RPT 9 / HIS 8 / SES 11 / ANS 12 / SNP 9 / ERR 4 / INV 5 / RTY 5 / M2 38 / M4 12 / M5 4 / WEB 19 / TUT 22 / YAN 22 / XSL 25 / LUN 24 / TX 27 / SL 27 / SLM 30 / SLN 18 / SLH 5 / SBL 11 / SLX 11 / SLE 7 / SET 9 / SLT 6 / SLA 4 / SLQ 5 / M15 5 / SS 14 = 408`。
 
 教程单独验收：
 
 ```bash
-npm run tutorial:verify -- --tutorial all   # 六教程各 17/17
-# 资料分析 42 页 / 297 题；言语 29 页 / 142 题；形式逻辑 34 页 / 154 题
+npm run tutorial:verify -- --tutorial all   # 8 教程 × 22 条内容检查（M33.1 起）
+# 当前全绿：ziliaofenxi / yanyu / xingshi / lunzheng / tuxing / shuliang / shenlun / shenlun-fangfa
+# M33.3/M33.4 已关闭：LUN-20 / TX-20 / TX-21 归零
+# 资料分析 42 页 / 297 题；言语 29 页 / 141 题（c1-p2-q05 断题降级，见 M33 证据）；形式逻辑 34 页 / 154 题
 # 论证逻辑 78/78 页 / 356 题 / 200 原稿 / 12+12 互动
 # 图形推理 36/36 页 / 161 题 / 725 图（723 唯一）
 # 数量关系 48/48 页 / 178 题 / 144 原稿（M17.5 完成）

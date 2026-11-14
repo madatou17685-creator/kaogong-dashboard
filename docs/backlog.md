@@ -606,3 +606,20 @@ T10.6 已把言语互动题从 102 道补到 **142 道**；144 道内容 = **142
 - **模块详情取数合并**：`getModuleKeypointDetail` 目前复用 `getLeafPriority` / `getUnseenKeypoints` / `getModulePriority`，一次请求会多次读报告树（371 节点，实测无感知）。若模块节点数大幅增长，再抽一次读取共用。 
 
 
+
+## 教程内容可信度 M33 后续（2026-11-14，M33.1–M33.4 完成后）
+
+- **选项 note 回填**：资料分析 1,160 个选项 note 覆盖 0/1160，TUT 只做 warning；M34 逐题补，不自动截取解析冒充提示。
+- **短解析**：资料分析 14 道 <80 字；言语 130、形式 45、数量 1、申论方法论 19。M34 补，不把 warning 升级成 fail，避免误伤短题。
+- **来源待考 276 题**：已降 `isRealQuestion=false` + `source=练习题·来源待考`；若后续拿到原稿/讲义页，可逐条恢复 true 并回写年份/考试/题号。CSV 保留原 source。
+- **14 个“真题”标题已改“练习”**：拿到可核对来源后再改回；不得仅凭标题恢复 true。
+- **c4-p2 百化分表 aaa/a/9**：已确认是“三个相同数字”的记号，不是占位符，保留；若未来重排表格，需保留说明文字。
+- **TUT-19 扫描范围**：只扫题干/选项/解析/表格单元格，prose/key-point 里的“占位”字样不检查；若要扩大，先补误报白名单（如“占位置”）。
+- **M33.3 / M33.4 已关闭（2026-11-14）**：tuxing 2 组错图已重裁，TX-20/21 归零；lunzheng 7 组重复已 `reviewOf` + 复习题标题，LUN-20 归零；8 页章末 CTA 已补，TUT-14 通过。证据见 `dashboard/docs/evidence/m33/content-qa.md` §8–§9。
+- **极涡题待补互动**：`yanyu-c4-p2` 原稿 p.24 附题只有题干/四选项，A 旁手写 X、B/C/D 无勾选、无答案页；当前为静态 callout，`yanyu-c4-p2-q04` 保留。拿到印稿/答案页/老师批注后再补 `example-reveal`。
+- **隐私计算题待补互动**：`yanyu-c5-p2` 原稿 p.29 旁注只有题干/四选项、无材料；当前为静态 callout，`yanyu-c5-p2-q04` 保留。拿到完整材料后再补。
+- **数字文化资源题待补互动**：`yanyu-c6-p1` 原稿 p.35 例5 只印 B/D，A/C 缺失；当前为静态 callout，`yanyu-c6-p1-q05` 保留。拿到完整四选项后再补。
+- **言语题数口径**：M33.4 后 yanyu 为 **141**（`c1-p2-q05` 断题降级 −1；极涡未 +1）。任务书原写 142，按用户确认以实际 141 为准；若三题后续补齐，再按实际回写。
+- **补丁层维护**：资料分析每次 import --all 后自动重放 41 页/301 条；新增修复必须进 content-patches，不直接改 pages。
+- **c14-q3 数据年份**：`ziliaofenxi-c14#ziliaofenxi-c14-q3` 的 source 只有“2018比2016”，是数据年份不是考试年份；TUT-22 收紧后已降 `isRealQuestion=false` + `练习题·来源待考`。后续拿到原稿/真实考试来源再恢复，不能仅凭数据年份当真题。
+- **首次审计 CSV 事故（已恢复）**：第二次 `--emit-patches` 曾覆盖修复前 CSV；已从 `dashboard/.zcode-site/stage/content/ziliaofenxi/pages`（M33 前部署快照）重建 297/297 行 old/new 对照，0 丢失，301 patch targets 全部命中。脚本已改为 emit 不写 CSV，并加回归测试 `scripts/audit-ziliaofenxi-source.test.ts`；不再需要 re-import。

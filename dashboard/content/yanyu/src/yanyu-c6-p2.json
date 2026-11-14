@@ -25,7 +25,7 @@
       },
       {
         "id": "nav-next",
-        "label": "下一讲",
+        "label": "下一节",
         "targetBlockId": "yanyu-c6-p2-b5"
       }
     ]
@@ -310,7 +310,7 @@
     {
       "id": "yanyu-c6-p2-b5",
       "type": "cta-panel",
-      "title": "下一讲：接语选择练习",
+      "title": "下一节：接语选择练习",
       "content": [
         [
           {

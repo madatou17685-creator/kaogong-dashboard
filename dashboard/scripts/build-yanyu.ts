@@ -73,7 +73,7 @@ const PLAN: BuildPlanChapter[] = [
     title: "第 2 箭 · 中心理解（二）",
     pages: [
       { id: "yanyu-c2-p1", title: "首句提示与标题填入" },
-      { id: "yanyu-c2-p2", title: "解释说明与细节判断引入" },
+      { id: "yanyu-c2-p2", title: "标题填入与例子（解释说明）" },
       { id: "yanyu-c2-p3", title: "中心理解综合练习" },
     ],
   },
@@ -88,7 +88,7 @@ const PLAN: BuildPlanChapter[] = [
     title: "第 4 箭 · 转折与因果",
     pages: [
       { id: "yanyu-c4-p1", title: "转折之后是重点" },
-      { id: "yanyu-c4-p2", title: "因果文段与倒装因果" },
+      { id: "yanyu-c4-p2", title: "因果文段：结论之后是重点" },
     ],
   },
   {
@@ -104,7 +104,7 @@ const PLAN: BuildPlanChapter[] = [
     pages: [
       { id: "yanyu-c6-p1", title: "横线位置与话题一致" },
       { id: "yanyu-c6-p2", title: "衔接与接语选择" },
-      { id: "yanyu-c6-p3", title: "语句填空综合练习" },
+      { id: "yanyu-c6-p3", title: "接语选择练习" },
     ],
   },
   {
@@ -147,7 +147,7 @@ const PLAN: BuildPlanChapter[] = [
     title: "第 12 箭 · 选项设置 / 总复习",
     pages: [
       { id: "yanyu-c12-p1", title: "干扰项设置与选项共性" },
-      { id: "yanyu-c12-p2", title: "十二箭总复习" },
+      { id: "yanyu-c12-p2", title: "选项设置练习与十二箭总结" },
     ],
   },
 ];

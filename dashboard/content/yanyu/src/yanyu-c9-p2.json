@@ -30,7 +30,7 @@
       },
       {
         "id": "nav-next",
-        "label": "下一讲",
+        "label": "下一节",
         "targetBlockId": "yanyu-c9-p2-b6"
       }
     ]
@@ -658,11 +658,15 @@
       "content": [
         [
           {
-            "text": "第 10–12 箭将在后续批次继续；当前已完成第 1–9 箭。"
+            "text": "第 9 箭已完成。下一箭进入第 10 箭：文段整体理解与逻辑填空。"
           }
         ]
       ],
       "actions": [
+        {
+          "label": "下一箭：文段整体理解",
+          "targetPageId": "yanyu-c10-p1"
+        },
         {
           "label": "回到第 9 箭开头",
           "targetPageId": "yanyu-c9-p1"

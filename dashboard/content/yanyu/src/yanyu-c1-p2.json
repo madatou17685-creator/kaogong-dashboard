@@ -30,7 +30,7 @@
       },
       {
         "id": "nav-next",
-        "label": "下一讲",
+        "label": "下一节",
         "targetBlockId": "yanyu-c1-p2-b5"
       }
     ]
@@ -364,57 +364,35 @@
     },
     {
       "id": "yanyu-c1-p2-q05",
-      "type": "example-reveal",
-      "source": "残破古物（未编号，p.4）",
-      "title": "“废墟”何以是美的",
-      "isRealQuestion": true,
-      "wrongNotebookEligible": false,
-      "stem": "一般来说，残破的物体总是不美的。但偏偏有那么些古建筑、雕塑乃至日用品的残体被认为是美的，又该如何解释呢？可能因为\n\n最适合做这段文字标题的是：",
-      "options": [
-        {
-          "key": "A",
-          "text": [
-            {
-              "text": "如何欣赏古建筑"
-            }
-          ]
-        },
-        {
-          "key": "B",
-          "text": [
-            {
-              "text": "“废墟”何以是美的"
-            }
-          ]
-        },
-        {
-          "key": "C",
-          "text": [
-            {
-              "text": "何为建筑的残缺之美"
-            }
-          ]
-        },
-        {
-          "key": "D",
-          "text": [
-            {
-              "text": "“世界遗产”的评选标准"
-            }
-          ]
-        }
-      ],
-      "answer": "B",
-      "answerVerified": true,
-      "analysis": [
+      "type": "prose",
+      "title": "原稿残题：“废墟”何以是美的（不作答）",
+      "paragraphs": [
         [
           {
-            "text": "文段围绕“残体为什么被认为是美的”发问，B 直接回应“废墟何以是美的”；A 只讲古建筑，C 只讲建筑残缺，D 落到“世界遗产”评选，均偏离核心问题。"
+            "text": "原稿 p.4 在“可能因为”处截断：",
+            "style": "strong"
+          },
+          {
+            "text": "“一般来说，残破的物体总是不美的。但偏偏有那么些古建筑、雕塑乃至日用品的残体被认为是美的，又该如何解释呢？可能因为”——后面没有材料，直接接“最适合做这段文字标题的是：”和四个选项。"
+          }
+        ],
+        [
+          {
+            "text": "四个选项：",
+            "style": "strong"
+          },
+          {
+            "text": "A. 如何欣赏古建筑；B. “废墟”何以是美的；C. 何为建筑的残缺之美；D. “世界遗产”的评选标准。"
+          }
+        ],
+        [
+          {
+            "text": "原稿本身不完整，无法恢复缺失材料；为避免让用户作答半道题，本块降级为阅读说明，不计入例题数。若后续拿到完整原页或原题，可恢复为 example-reveal（block id 不变）。"
           }
         ]
       ],
-      "showAnalysisToggle": true,
-      "defaultShowAnalysis": false
+      "needsReview": true,
+      "reviewNote": "原稿 p.4 在“可能因为”处截断，无法恢复；已降级 prose"
     },
     {
       "id": "yanyu-c1-p2-pdf-01",
@@ -471,7 +449,7 @@
     {
       "id": "yanyu-c1-p2-b5",
       "type": "cta-panel",
-      "title": "下一讲：同义替换与选项排除",
+      "title": "下一节：同义替换与选项排除",
       "content": [
         [
           {

@@ -30,7 +30,7 @@
       },
       {
         "id": "nav-next",
-        "label": "下一讲",
+        "label": "下一节",
         "targetBlockId": "yanyu-c5-p2-b5"
       }
     ]
@@ -127,6 +127,32 @@
           }
         ]
       ]
+    },
+    {
+      "id": "yanyu-c5-p2-note-privacy",
+      "type": "callout",
+      "variant": "note",
+      "title": "原稿旁注：“隐私计算”题（材料缺失，不作答）",
+      "content": [
+        [
+          {
+            "text": "原稿 p.29 左侧旁注只保留了题干与选项：",
+            "style": "strong"
+          }
+        ],
+        [
+          {
+            "text": "“这段文字未谈论隐私计算的：A. 应用前景；B. 技术保障；C. 发展难题；D. 发展方向。”"
+          }
+        ],
+        [
+          {
+            "text": "旁注没有给出材料正文，也没有标注答案；无法还原完整题目。为避免编造材料/选项，本块只作原稿记录，不计入例题。若后续找到完整材料，可补为 example-reveal（block id 可用 yanyu-c5-p2-q04）。"
+          }
+        ]
+      ],
+      "needsReview": true,
+      "reviewNote": "原稿旁注只有题干/选项，无材料正文"
     },
     {
       "id": "yanyu-c5-p2-q01",
@@ -438,7 +464,7 @@
     {
       "id": "yanyu-c5-p2-b6",
       "type": "cta-panel",
-      "title": "下一讲：细节练习与总结",
+      "title": "下一节：细节练习与总结",
       "content": [
         [
           {

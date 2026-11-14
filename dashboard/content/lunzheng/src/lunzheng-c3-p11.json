@@ -320,7 +320,9 @@
         ]
       ],
       "answerVerified": true,
-      "answerSource": "highlight+logic"
+      "answerSource": "highlight+logic",
+      "reviewOf": "lunzheng-c2-p4-q049",
+      "title": "复习题：猫狗谁更聪明（假设）"
     },
     {
       "id": "lunzheng-c3-p11-q129",

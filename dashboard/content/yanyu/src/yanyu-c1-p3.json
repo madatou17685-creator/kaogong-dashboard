@@ -447,11 +447,15 @@
       "content": [
         [
           {
-            "text": "回到第 1 页复习“3 步走”，或等待第 2 箭：中心理解（二）。"
+            "text": "第 1 箭已完成。下一箭进入第 2 箭：首句提示、标题填入与例子。"
           }
         ]
       ],
       "actions": [
+        {
+          "label": "下一箭：首句与标题",
+          "targetPageId": "yanyu-c2-p1"
+        },
         {
           "label": "回到第 1 页",
           "targetPageId": "yanyu-c1-p1"

@@ -1184,3 +1184,23 @@ npm run typecheck && npm run build
 - 已知限制：旧 `/tutorials/shenlun*` 不作显式重定向；计划第 1–4 题/复盘已指向
   `/shenlun/q/jiangsu-a-2025/qN` 与 `/shenlun/papers/jiangsu-a-2025`；`ShenlunHubCard`
   等旧组件待旧 hub 下线后清理。
+
+## 27. M33 内容可信度修复后的计数（2026-11-14）
+
+M33.3/M33.4 只修内容与导航，不改页面 id、路由、存储 key；逐条证据见
+`dashboard/docs/evidence/m33/content-qa.md` §8–§9。
+
+| 教程 | 页 | 块 | 题 | 变化 |
+|---|---:|---:|---:|---|
+| `ziliaofenxi` | 42 | — | 297 | 不变（M33.2 补丁层） |
+| `yanyu` | 29 | 370 | **141** | −1：`c1-p2-q05` 原稿断在“可能因为”，降级 prose |
+| `xingshi` | 34 | 349 | 154 | +1 覆盖声明 callout；题数不变 |
+| `lunzheng` | 78 | 843 | 356 | +8 章末 CTA；7 组重复加 reviewOf；题数不变 |
+| `tuxing` | 36 | 427 | 161 | 2 组错图重裁；题数不变 |
+| `shuliang` | 48 | 747 | 178 | 余数/周期/行程修正；题数不变 |
+
+- `npm run tutorial:verify -- --tutorial all`：8 教程全部 **22/22**。
+- `npm run verify`：**364/408**；44 条失败均为既有 RPT/HIS/SES/ANS/M2/M4 数据漂移。
+- 极涡（`yanyu-c4-p2`）、隐私计算（`yanyu-c5-p2`）、数字文化资源（`yanyu-c6-p1`）
+  因原稿缺答案/材料/选项，当前为静态说明；block id `yanyu-c4-p2-q04` /
+  `yanyu-c5-p2-q04` / `yanyu-c6-p1-q05` 保留，待拿到完整原稿后再补互动。
