@@ -74,7 +74,7 @@
 
 ## 5. 已知限制
 
-- `/tutorials/ziliaofenxi` 仍是 PPR 下 200 + 客户端跳转（用户确认不改 307）。
+- `/tutorials/ziliaofenxi` 已是课程详情页（M35.1）；旧阅读路由 `/tutorials/ziliaofenxi/[pageId]` 保留。
 - `hintTerms` 3556 与任务书 3553 的 +3 差异未回改；图片 61 是引用数。
 - 1440 正文 860px（1280 732px、1536 808px）；右栏 ≥1536 才出现，正文上限 860px。
 - 搜索索引签名同时校验 manifest.fetchedAt / 页数 / 文件数 / mtime；重抓后无需重启 web。纯函数测试见 `apps/web/src/lib/search-signature.test.ts`。
@@ -1284,4 +1284,72 @@ npm run e2e:tutorial-learning -- --base=http://127.0.0.1:3109 \
 
 证据：`dashboard/docs/evidence/m34/{timing-answer-index.md,search-import.md,
 migration.md,e2e-m34.json,a11y-m34.json,responsive-*.json,verify-full-m34.txt}`。
+
+---
+
+## 29. 信息架构与视觉升级（M35.1–M35.2）
+
+本节只改「看得懂、扫得快、点得准」，不改教程内容、答案、解析、page/block/question id
+与 `TutorialProgress` schema。
+
+### 29.1 首页（`/tutorials`）
+
+- 6 门行测按 `moduleName` 固定分组：资料分析（1）、言语理解与表达（1）、
+  判断推理（3：形式/论证/图推）、数量关系（1）；组内 `xl` 两列，以下单列。
+- 状态 Badge 优先级：`未导入 > 未开始 > 待复习 > 已学完 > 进行中`。
+- 未开始卡只显示 Badge 与课程结构（`N 组 · X 页 · Y 例题 · Z 考点`），
+  不显示 `已读 0/0`、`已答 0/0`、构建命令；构建命令只进页面底部唯一
+  「内容信息」`<details>`。
+- 首页只调用一次 `useTutorialLearning`，读全量 catalog；卡片与 footer 只消费
+  6 门行测。footer 的待复习/已排期/收藏/笔记/书签通过 `visibleKeys` 过滤，
+  **申论不计入**（`countReviewItemsForKeys` 单测锁定）。
+- `estimatedMinutes` 只从 registry 读取；当前 6 门均为 null，UI 不显示、不占位、
+  不写「—」，禁止按页数推算。字段保留为未来数据契约。
+- 搜索入口复用 `TutorialSearch`，首页默认 `scope=all`，范围选择只显示「全部教程」。
+
+### 29.2 课程详情（`/tutorials/[tutorialKey]`）
+
+- 从 redirect 改为详情页：`PageHeader` + 双进度 + 正确率（n>0 才显示）
+  + 章节目录 + 页行 + 来源折叠。
+- `N 组` = `index.toc` 顶层且至少含一个已导入页的组数；当前口径：
+  资料 14、言语 12、形式 7、论证 11、图推 7、数量 13。UI 统一写「组」，
+  不混用「章/讲/箭」。`Z 考点` 取 registry 唯一路径数，不查 DB。
+- 页行显示页码、页标题、已读点、书签星标、例题数；上次学习页高亮「上次」。
+- `/tutorials/ziliaofenxi` 由动态详情页承接（200、非 redirect）；
+  `/tutorials/ziliaofenxi/[pageId]` 仍是阅读页。
+- 未知 key 调 `notFound()`；Next 16 PPR 下是 **404 UI**，HTTP 状态可能 200，
+  与 `/modules/abc` 一致，不为状态码改渲染模式。
+
+### 29.3 阅读器（M35.2）
+
+- xl+ 工具条主动作只留：目录、搜索、书签、更多。「更多」面板全断点可用，
+  包含字号、禅模式、隐藏提示、重做本页、键盘快捷键说明；保留焦点锁、Esc、
+  触发点恢复。工具条不再显示 `已浏览 x/y`、`本页 %` 与 compact 学习状态；
+  底部 0.5px 阅读进度条保留。
+- 本页用时移到答题卡头部（`data-page-duration`），2xl 右栏 `SectionRail`
+  继续显示完整学习状态；同一断点不重复出现两份导航。
+- 块笔记：`BlockRenderer` 包裹层 `group`；按钮默认透明，
+  `group-hover` / `group-focus-within` 显示，`data-saved="true"` 常显；
+  `@media (hover:none)` 常显且 44×44。section-heading 与有标题的 prose
+  把按钮放进标题行右端，不再压标题文本；存储 key 与笔记结构不变。
+- 键盘 `o/z/+/-/←/→/Esc` 保留；移动端不依赖快捷键。
+
+### 29.4 验证（本机真实输出）
+
+```bash
+npm run tutorial:verify -- --tutorial all   # 8 教程各 22/22
+npm run verify -- --only=YAN                # 24/24
+npm test                                    # 784/784
+npm run typecheck && npm run build
+npm run verify                              # 366/410，仍为 44 条既有数据漂移
+npm run e2e:tutorial-learning -- --base=http://127.0.0.1:3109 \
+  --out=docs/evidence/m35/e2e-learning.json # 185/185 · 14/14
+npm run e2e:tutorial-m34 -- --base=http://127.0.0.1:3109 \
+  --out=docs/evidence/m35/e2e-m34.json      # 63/63 · 6/6
+npm run a11y -- --base=http://127.0.0.1:3109 \
+  --out=docs/evidence/m35/a11y-reader.json  # 148 页 · 0 失败
+```
+
+响应式：首页/详情 `12/12`（390/768/1024/1440）；三个阅读页
+`15/15`（390/768/1024/1440/1536）。证据：`dashboard/docs/evidence/m35/`。
 

@@ -286,7 +286,7 @@ npm run e2e:shenlun-zhejiang
 ## 9. 验收
 
 ```bash
-npm test          # 纯函数单测：772/772
+npm test          # 纯函数单测：784/784
 npm run verify    # 数据基线：366/410（44 条既有 RPT/HIS/SES/ANS/M2/M4 数据漂移；0 条教程内容失败；RPT 组需要网络 + 有效 cookie）
 npm run typecheck
 npm run build
@@ -299,14 +299,17 @@ npm run build
 ```bash
 npm run tutorial:verify -- --tutorial all   # 8 教程 × 22 条内容检查（M33.1 起；各 22/22）
 npm run verify -- --only=YAN                 # YAN 24/24（22 内容 + YAN-23/24 项目检查）
-# M34 学习闭环 E2E（用临时 3109；3108 不重启）
-npm run e2e:tutorial-m34 -- --base=http://127.0.0.1:3109 --out=docs/evidence/m34/e2e-m34.json
-npm run e2e:tutorial-learning -- --base=http://127.0.0.1:3109 --out=docs/evidence/m34/e2e-learning-regression.json
-npm run check:tutorial-responsive -- --base http://127.0.0.1:3109 --tutorial tuxing --pages tuxing-c2-p5 --viewports 390,768,1024,1440
-npm run a11y -- --base=http://127.0.0.1:3109 --out=docs/evidence/m34/a11y-m34.json
+# M34/M35 学习闭环与信息架构 E2E（用临时 3109；3108 不自动重启）
+npm run e2e:tutorial-m34 -- --base=http://127.0.0.1:3109 --out=docs/evidence/m35/e2e-m34.json
+npm run e2e:tutorial-learning -- --base=http://127.0.0.1:3109 --out=docs/evidence/m35/e2e-learning.json
+npm run check:tutorial-responsive -- --base=http://127.0.0.1:3109 --path /tutorials,/tutorials/yanyu,/tutorials/xingshi --viewports 390,768,1024,1440
+npm run check:tutorial-responsive -- --base=http://127.0.0.1:3109 --path /tutorials/yanyu/yanyu-c1-p1,/tutorials/xingshi/xingshi-c3-p3,/tutorials/ziliaofenxi/ziliaofenxi-c1-p3 --viewports 390,768,1024,1440,1536
+npm run a11y -- --base=http://127.0.0.1:3109 --out=docs/evidence/m35/a11y-reader.json
+npm run screenshots -- --base=http://127.0.0.1:3109 --only=tutorials,tutorials-ziliaofenxi-detail,tutorials-yanyu-detail,tutorials-xingshi-detail,tutorials-c1-p3 --viewports=390,768,1024,1440 --out=docs/evidence/m35/screenshots
 # 当前全绿：ziliaofenxi / yanyu / xingshi / lunzheng / tuxing / shuliang / shenlun / shenlun-fangfa
 # M33.3/M33.4 已关闭：LUN-20 / TX-20 / TX-21 归零
-# M34.3/M34.4：计时/答题卡/隐藏提示/考点练习；全局搜索/进度导入（e2e:tutorial-m34 62/62）
+# M34.3/M34.4：计时/答题卡/隐藏提示/考点练习；全局搜索/进度导入（e2e:tutorial-m34 63/63）
+# M35.1/M35.2：详情页/分组课程卡/工具栏/块笔记（e2e:tutorial-learning 185/185；a11y 148 页 0 失败）
 # 资料分析 42 页 / 297 题；言语 29 页 / 141 题（c1-p2-q05 断题降级，见 M33 证据）；形式逻辑 34 页 / 154 题
 # 论证逻辑 78/78 页 / 356 题 / 200 原稿 / 12+12 互动
 # 图形推理 36/36 页 / 161 题 / 725 图（723 唯一）

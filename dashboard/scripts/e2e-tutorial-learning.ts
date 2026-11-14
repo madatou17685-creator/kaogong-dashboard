@@ -78,6 +78,16 @@ const CHROME =
   "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome";
 const YANYU_KEY = "kg:tutorial:v1:yanyu";
 const TUXING_KEY = "kg:tutorial:v1:tuxing";
+const ALL_TUTORIAL_KEYS = [
+  "kg:tutorial:v1:ziliaofenxi",
+  "kg:tutorial:v1:yanyu",
+  "kg:tutorial:v1:xingshi",
+  "kg:tutorial:v1:lunzheng",
+  "kg:tutorial:v1:tuxing",
+  "kg:tutorial:v1:shuliang",
+  "kg:tutorial:v1:shenlun",
+  "kg:tutorial:v1:shenlun-fangfa",
+];
 const TEXT_PAGE = "/tutorials/tuxing/tuxing-c2-p5";
 const IMAGE_PAGE = "/tutorials/tuxing/tuxing-c1-p3";
 const MIGRATION_PAGE = "/tutorials/yanyu/yanyu-c3-p1";
@@ -243,7 +253,12 @@ async function navigate(
   cdp: Cdp,
   base: string,
   pagePath: string,
-  options: { reader?: boolean; review?: boolean } = {},
+  options: {
+    reader?: boolean;
+    review?: boolean;
+    detail?: boolean;
+    notFound?: boolean;
+  } = {},
 ): Promise<void> {
   const loaded = waitForEvent(cdp, "Page.loadEventFired", 20_000);
   const suffix = pagePath.includes("#") ? "" : "?e2e=1";
@@ -260,6 +275,18 @@ async function navigate(
     await waitForCondition(
       cdp,
       "document.body.innerText.includes('复习中心') && document.querySelectorAll('.animate-pulse').length === 0",
+      10_000,
+    );
+  } else if (options.detail === true) {
+    await waitForCondition(
+      cdp,
+      "document.querySelector('[data-tutorial-course-detail]') !== null && document.querySelectorAll('.animate-pulse').length === 0",
+      10_000,
+    );
+  } else if (options.notFound === true) {
+    await waitForCondition(
+      cdp,
+      "document.body.innerText.includes('页面不存在')",
       10_000,
     );
   } else if (options.reader !== false) {
@@ -403,10 +430,21 @@ window.__kgM15 = {
   dialogOpen: function () {
     return document.querySelector('[role="dialog"][aria-modal="true"]') !== null;
   },
-  pageRedo: function () {
-    var button = Array.prototype.slice.call(document.querySelectorAll("button")).find(function (item) {
-      return (item.textContent || "").trim() === "重做本页题目";
-    });
+  pageRedo: async function () {
+    var find = function () {
+      return Array.prototype.slice.call(document.querySelectorAll("button")).find(function (item) {
+        return (item.textContent || "").trim() === "重做本页题目";
+      }) || null;
+    };
+    var button = find();
+    if (!button) {
+      // M35.2 起重做收进「更多」面板；先打开面板再点。
+      var more = document.querySelector('[data-more-trigger]');
+      if (!more) return false;
+      more.click();
+      await new Promise(function (resolve) { setTimeout(resolve, 180); });
+      button = find();
+    }
     if (!button) return false;
     button.click();
     return true;
@@ -1639,6 +1677,371 @@ async function runHomeResponsive(
   }
 }
 
+async function runM35InformationArchitecture(
+  cdp: Cdp,
+  base: string,
+  steps: Step[],
+): Promise<void> {
+  const step = makeStep(
+    "M35.1–M35.2 信息架构与阅读器",
+    "course-detail-toolbar-block-note",
+  );
+  await setViewport(cdp, 1440, 900, 1);
+  for (const key of ALL_TUTORIAL_KEYS) await clearProgress(cdp, key);
+
+  await navigate(cdp, base, "/tutorials", { reader: false });
+  await injectHelpers(cdp);
+  const groupTitles = await evaluate<string[]>(
+    cdp,
+    `Array.from(document.querySelectorAll('[data-course-group]')).map((el) => el.getAttribute('data-course-group'))`,
+  );
+  check(step, "首页按 moduleName 分 4 组", groupTitles, [
+    "资料分析",
+    "言语理解与表达",
+    "判断推理",
+    "数量关系",
+  ]);
+  const cardKeys = await evaluate<string[]>(
+    cdp,
+    `Array.from(document.querySelectorAll('[data-course-card]')).map((el) => el.getAttribute('data-course-card'))`,
+  );
+  check(step, "首页 6 张课程卡", cardKeys.length, 6);
+  const statuses = await evaluate<string[]>(
+    cdp,
+    `Array.from(document.querySelectorAll('[data-course-card] [data-course-status]')).map((el) => (el.textContent || '').trim())`,
+  );
+  check(step, "清空后 6 张卡均为未开始", statuses, [
+    "未开始",
+    "未开始",
+    "未开始",
+    "未开始",
+    "未开始",
+    "未开始",
+  ]);
+  const cardText = await evaluate<string>(
+    cdp,
+    `document.querySelector('[data-course-card]')?.innerText ?? ''`,
+  );
+  checkTrue(
+    step,
+    "未开始卡不显示四个 0",
+    !cardText.includes("已读 0/0") && !cardText.includes("已答 0/0"),
+  );
+  checkTrue(step, "卡片主体无构建命令", !cardText.includes("npm run tutorial"));
+  checkTrue(
+    step,
+    "卡片保留课程结构",
+    cardText.includes("42 页") && cardText.includes("297 例题"),
+  );
+  checkTrue(
+    step,
+    "首页有搜索入口",
+    await evaluate<boolean>(
+      cdp,
+      `document.querySelector('[aria-label="搜索教程"]') !== null`,
+    ),
+  );
+  await evaluate(cdp, `window.__kgM15.clickLabel("搜索教程")`);
+  await waitForCondition(
+    cdp,
+    `document.querySelector('[role="dialog"][aria-label="搜索教程"]') !== null`,
+    5_000,
+  );
+  const scopes = await evaluate<string[]>(
+    cdp,
+    `Array.from(document.querySelectorAll('[data-search-scope]')).map((el) => el.getAttribute('data-search-scope'))`,
+  );
+  check(step, "首页搜索默认只有全部教程", scopes, ["all"]);
+  await evaluate(cdp, `window.__kgM15.pressKey("Escape")`);
+  await waitForCondition(
+    cdp,
+    `document.querySelector('[role="dialog"][aria-label="搜索教程"]') === null`,
+    5_000,
+  );
+
+  const now = Date.now();
+  await setProgress(cdp, YANYU_KEY, {
+    schemaVersion: 3,
+    lastPageId: "yanyu-c1-p1",
+    lastVisitedAt: now,
+    pages: { "yanyu-c1-p1": { readAt: now, percent: 100 } },
+    answers: { "yanyu-c1-p1-q01": { choice: "A", correct: false, at: now } },
+    attempts: {
+      "yanyu-c1-p1-q01": [
+        { attempt: 1, choice: "A", correct: false, at: now },
+      ],
+    },
+    bookmarks: ["yanyu-c1-p1"],
+    favorites: [],
+    notes: {},
+    annotations: {},
+    errorTags: {},
+  });
+  // 申论方法论的到期错题不能进首页 footer（fullReview 读全量，footer 只算 6 门行测）。
+  await setProgress(cdp, "kg:tutorial:v1:shenlun-fangfa", {
+    schemaVersion: 3,
+    attempts: {
+      "slm-02-q1": [{ attempt: 1, choice: "A", correct: false, at: now }],
+    },
+  });
+  await reload(cdp, { reader: false });
+  const yanyuStatus = await evaluate<string | null>(
+    cdp,
+    `(() => {
+      const card = document.querySelector('[data-course-card="yanyu"]');
+      return card
+        ? (card.querySelector('[data-course-status]')?.textContent || '').trim()
+        : null;
+    })()`,
+  );
+  check(step, "到期复习 → 待复习 Badge", yanyuStatus, "待复习");
+  const footerText = await evaluate<string>(
+    cdp,
+    `document.querySelector('[data-tutorial-review-footer]')?.innerText ?? ''`,
+  );
+  checkTrue(step, "footer 待复习只统计行测", footerText.includes("待复习 1 道"));
+  checkTrue(step, "footer 不含申论数字", !footerText.includes("申论"));
+
+  await navigate(cdp, base, "/tutorials/yanyu", { detail: true });
+  await waitForCondition(
+    cdp,
+    `document.querySelector('[data-course-page-row]') !== null`,
+    5_000,
+  );
+  check(
+    step,
+    "言语入口是详情页",
+    await evaluate<string>(cdp, "location.pathname"),
+    "/tutorials/yanyu",
+  );
+  const yanyuChapters = await evaluate<number>(
+    cdp,
+    `document.querySelectorAll('[data-course-chapter]').length`,
+  );
+  check(step, "言语详情 12 组", yanyuChapters, 12);
+  const yanyuPageHref = await evaluate<string | null>(
+    cdp,
+    `document.querySelector('[data-course-page-row]')?.getAttribute('href') ?? null`,
+  );
+  checkTrue(
+    step,
+    "页行指向阅读路由",
+    (yanyuPageHref ?? "").startsWith("/tutorials/yanyu/"),
+  );
+  checkTrue(
+    step,
+    "详情显示双进度",
+    await evaluate<boolean>(
+      cdp,
+      `(() => {
+        const el = document.querySelector('[data-course-progress]');
+        return Boolean(
+          el && el.innerText.includes('阅读进度') && el.innerText.includes('练习进度'),
+        );
+      })()`,
+    ),
+  );
+  checkTrue(
+    step,
+    "详情显示来源折叠",
+    await evaluate<boolean>(
+      cdp,
+      `document.body.innerText.includes('内容信息与来源')`,
+    ),
+  );
+  checkTrue(
+    step,
+    "无时长数据时不显示约 N 分钟",
+    await evaluate<boolean>(
+      cdp,
+      `!document.querySelector('[data-tutorial-course-detail]')?.innerText.includes('约 ')`,
+    ),
+  );
+
+  await navigate(cdp, base, "/tutorials/ziliaofenxi", { detail: true });
+  check(
+    step,
+    "资料分析旧入口是详情页",
+    await evaluate<string>(cdp, "location.pathname"),
+    "/tutorials/ziliaofenxi",
+  );
+  checkTrue(
+    step,
+    "资料分析详情有章节",
+    await evaluate<boolean>(
+      cdp,
+      `document.querySelectorAll('[data-course-chapter]').length > 0`,
+    ),
+  );
+  await navigate(cdp, base, "/tutorials/ziliaofenxi/ziliaofenxi-c7-p3");
+  check(
+    step,
+    "资料分析阅读页仍可用",
+    await evaluate<string>(cdp, "location.pathname"),
+    "/tutorials/ziliaofenxi/ziliaofenxi-c7-p3",
+  );
+  checkTrue(
+    step,
+    "资料分析阅读页有工具条",
+    await evaluate<boolean>(
+      cdp,
+      `document.querySelector('[data-reader-toolbar]') !== null`,
+    ),
+  );
+
+  await navigate(cdp, base, "/tutorials/unknown-key", { notFound: true });
+  checkTrue(
+    step,
+    "未知 key 显示 404 UI",
+    await evaluate<boolean>(
+      cdp,
+      `document.body.innerText.includes('页面不存在')`,
+    ),
+  );
+
+  await navigate(cdp, base, "/tutorials/yanyu/yanyu-c1-p1");
+  await injectHelpers(cdp);
+  const actionCount = await evaluate<number>(
+    cdp,
+    `Array.from(document.querySelectorAll('[data-toolbar-actions] button')).filter((el) => {
+      const rect = el.getBoundingClientRect();
+      const style = getComputedStyle(el);
+      return (
+        rect.width > 0 &&
+        rect.height > 0 &&
+        style.display !== 'none' &&
+        style.visibility !== 'hidden'
+      );
+    }).length`,
+  );
+  check(step, "1440 工具条主动作 4 个", actionCount, 4);
+  const toolbarText = await evaluate<string>(
+    cdp,
+    `document.querySelector('[data-reader-toolbar]')?.innerText ?? ''`,
+  );
+  checkTrue(
+    step,
+    "工具条不再显示已浏览/本页 %",
+    !toolbarText.includes("已浏览") && !toolbarText.includes("本页 "),
+  );
+  await evaluate(cdp, `window.__kgM15.clickLabel("更多阅读设置")`);
+  await waitForCondition(
+    cdp,
+    `document.getElementById('tutorial-more-panel') !== null`,
+    5_000,
+  );
+  const moreText = await evaluate<string>(
+    cdp,
+    `document.getElementById('tutorial-more-panel')?.innerText ?? ''`,
+  );
+  checkTrue(
+    step,
+    "更多面板含字号/禅/隐藏提示/重做/快捷键",
+    ["正文字号", "禅模式", "隐藏题目提示", "重做本页题目", "键盘快捷键"].every(
+      (text) => moreText.includes(text),
+    ),
+  );
+  await evaluate(cdp, `window.__kgM15.pressKey("Escape")`);
+  await waitForCondition(
+    cdp,
+    `document.getElementById('tutorial-more-panel') === null`,
+    5_000,
+  );
+  const navCountExpression = `Array.from(document.querySelectorAll('[aria-label="上一页与下一页"]')).filter((el) => {
+    const rect = el.getBoundingClientRect();
+    return rect.width > 0 && rect.height > 0;
+  }).length`;
+  check(
+    step,
+    "1440 只有一份上下页导航",
+    await evaluate<number>(cdp, navCountExpression),
+    1,
+  );
+
+  await setViewport(cdp, 1536, 900, 1);
+  await navigate(cdp, base, "/tutorials/yanyu/yanyu-c1-p1");
+  await injectHelpers(cdp);
+  check(
+    step,
+    "1536 只有一份上下页导航",
+    await evaluate<number>(cdp, navCountExpression),
+    1,
+  );
+  const rail = await evaluate<{ width: number } | null>(
+    cdp,
+    `window.__kgM15.visibleSize('[data-section-rail]')`,
+  );
+  checkTrue(step, "1536 右栏可见", (rail?.width ?? 0) > 0);
+
+  await setViewport(cdp, 1440, 900, 1);
+  await navigate(cdp, base, "/tutorials/ziliaofenxi/ziliaofenxi-c9");
+  const defaultOpacity = await evaluate<string>(
+    cdp,
+    `getComputedStyle(document.querySelector('[data-block-note-trigger]')).opacity`,
+  );
+  check(step, "块笔记默认透明", defaultOpacity, "0");
+  const focusOpacity = await evaluate<string>(
+    cdp,
+    `(() => {
+      const button = document.querySelector('[data-block-note-trigger]');
+      if (!button) return Promise.resolve('missing');
+      button.focus();
+      return new Promise((resolve) =>
+        setTimeout(() => resolve(getComputedStyle(button).opacity), 250),
+      );
+    })()`,
+  );
+  check(step, "块笔记 focus-within 后显示", focusOpacity, "1");
+
+  const noteNow = Date.now();
+  await setProgress(cdp, "kg:tutorial:v1:ziliaofenxi", {
+    schemaVersion: 3,
+    notes: {
+      "ziliaofenxi-c9-focus": { text: "E2E 块笔记", updatedAt: noteNow },
+    },
+  });
+  await reload(cdp);
+  const savedOpacity = await evaluate<string>(
+    cdp,
+    `(() => {
+      const el = document.querySelector('[data-block-note-trigger][data-saved="true"]');
+      return el ? getComputedStyle(el).opacity : 'missing';
+    })()`,
+  );
+  check(step, "已保存块笔记常显", savedOpacity, "1");
+
+  await setViewport(cdp, 390, 844, 2);
+  await cdp.send("Emulation.setDeviceMetricsOverride", {
+    width: 390,
+    height: 844,
+    deviceScaleFactor: 2,
+    mobile: true,
+  });
+  await cdp.send("Emulation.setTouchEmulationEnabled", {
+    enabled: true,
+    maxTouchPoints: 5,
+  });
+  await navigate(cdp, base, "/tutorials/ziliaofenxi/ziliaofenxi-c9");
+  await injectHelpers(cdp);
+  const pointerCoarse = await evaluate<boolean>(
+    cdp,
+    `matchMedia('(pointer: coarse)').matches && matchMedia('(hover: none)').matches`,
+  );
+  checkTrue(step, "390 触控模拟生效", pointerCoarse);
+  const noteSize = await evaluate<{ width: number; height: number } | null>(
+    cdp,
+    `window.__kgM15.visibleSize('[data-block-note-trigger]')`,
+  );
+  checkTrue(
+    step,
+    "390 块笔记触控 ≥44px",
+    (noteSize?.width ?? 0) >= 44 && (noteSize?.height ?? 0) >= 44,
+  );
+  await cdp.send("Emulation.setTouchEmulationEnabled", { enabled: false });
+
+  steps.push(step);
+}
+
 async function main(): Promise<void> {
   const args = parseArgs(process.argv.slice(2));
   if (!existsSync(CHROME)) {
@@ -1705,6 +2108,7 @@ async function main(): Promise<void> {
     await runMobileChrome(cdp, args.base, steps);
     await runReviewResponsive(cdp, args.base, steps);
     await runHomeResponsive(cdp, args.base, steps);
+    await runM35InformationArchitecture(cdp, args.base, steps);
 
     const assertions = steps.flatMap((step) => step.assertions);
     const failed = assertions.filter((assertion) => !assertion.pass);

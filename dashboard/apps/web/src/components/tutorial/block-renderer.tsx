@@ -212,17 +212,32 @@ export function BlockRenderer({
   zoomable?: boolean;
   guided?: GuidedBlockData | null;
 }) {
+  const hasNote = NOTE_BLOCK_TYPES.has(block.type);
+  const isSectionHeading = isBlockOfType(block, "section-heading");
+  const isProse = isBlockOfType(block, "prose");
+  const proseTitle =
+    isProse && typeof block.title === "string" && block.title.trim().length > 0;
+  // 标题类块把笔记按钮放进标题行右端；其他块仍放右上角。
+  const inlineNote = isSectionHeading || proseTitle;
+  const note = hasNote ? (
+    <BlockNote blockId={block.id} inline={inlineNote} />
+  ) : null;
+
   return (
     <div
       id={`tutorial-block-${block.id}`}
       data-block-type={block.type}
       data-tutorial-key={tutorialKey}
-      className="relative scroll-mt-40"
+      className="group relative scroll-mt-40"
     >
-      {NOTE_BLOCK_TYPES.has(block.type) ? (
-        <BlockNote blockId={block.id} />
-      ) : null}
-      {renderBlock(block, tutorialKey, zoomable, pdfPageGroup, guided)}
+      {hasNote && !inlineNote ? note : null}
+      {isSectionHeading ? (
+        <SectionHeadingBlock block={block} action={note} />
+      ) : isProse ? (
+        <ProseBlock block={block} action={proseTitle ? note : undefined} />
+      ) : (
+        renderBlock(block, tutorialKey, zoomable, pdfPageGroup, guided)
+      )}
     </div>
   );
 }

@@ -550,7 +550,19 @@ async function runHiddenHints(
   );
   checkTrue(step, "默认显示题目标题", visibleBefore);
 
-  await click(cdp, '[data-hide-hints-toggle="desktop"]');
+  await click(cdp, '[data-more-trigger]');
+  await sleep(150);
+  checkTrue(
+    step,
+    "更多面板含隐藏提示开关",
+    await evaluate<boolean>(
+      cdp,
+      `document.querySelector('[data-hide-hints-toggle]') !== null`,
+    ),
+  );
+  await click(cdp, '[data-hide-hints-toggle]');
+  await sleep(200);
+  await click(cdp, '[aria-label="关闭更多设置"]');
   await sleep(200);
   const hiddenState = await evaluate<{
     hidden: boolean;

@@ -17,10 +17,6 @@ import {
   X,
 } from "lucide-react";
 import { MobileOutlineDrawer } from "@/components/tutorial/mobile-outline-drawer";
-import {
-  PageLearningStatus,
-  type PageGuidedStatusInput,
-} from "@/components/tutorial/page-learning-status";
 import { useReaderUiPreferences } from "@/components/tutorial/reader-ui-preferences";
 import { TutorialSearch } from "@/components/tutorial/search-dialog";
 import { useTutorialProgress } from "@/components/tutorial/use-tutorial-progress";
@@ -45,41 +41,34 @@ function focusablesIn(root: HTMLElement | null): HTMLElement[] {
 }
 
 /**
- * 阅读器顶部工具条（T9.8–T9.13 / T10.1 / M15.4）
+ * 阅读器顶部工具条（T9.8–T9.13 / T10.1 / M15.4 / M35.2）
  *
  * - 当前页滚动进度条；85% + 1.5s 标记已浏览
- * - 字号四档（0.9/1/1.1/1.2），CSS 变量 --reader-scale
- * - 禅模式（隐藏全局侧栏/顶栏 + 阅读页目录/页内导航）
- * - 移动端主操作：目录、页码/进度、搜索、书签、更多
- * - 字号/禅/整页重做进入“更多”面板；面板有 Tab 焦点锁与焦点恢复
+ * - xl+ 主动作只留：目录、搜索、书签、更多
+ * - 「更多」面板全断点可用：字号、禅模式、隐藏提示、重做、快捷键说明
+ * - 不再在工具条重复 compact 学习状态与本页百分比
+ * - 面板有 Tab 焦点锁与焦点恢复
  * - 键盘：←/→ 翻页、z 禅模式、+/- 字号、Esc 退出禅/批注/搜索
- * - 有 modal dialog 打开时（搜索/原稿查看器/更多面板）不抢任何快捷键
  */
 export function ReaderToolbar({
   tutorialKey,
   basePath,
   pageId,
   interactiveBlocks,
-  totalPages,
   prevPageId,
   nextPageId,
   index,
   chapterBadges = {},
-  emptyStatusLabel,
-  guided = null,
   compactOutline = false,
 }: {
   tutorialKey: string;
   basePath: string;
   pageId: string;
   interactiveBlocks: TutorialLearningBlock[];
-  totalPages: number;
   prevPageId: string | null;
   nextPageId: string | null;
   index: TutorialIndex;
   chapterBadges?: Record<string, OutlineChapterBadge[]>;
-  emptyStatusLabel?: string;
-  guided?: PageGuidedStatusInput | null;
   /** 仅 shenlun-fangfa：1024–1279 用抽屉目录，工具栏折叠按钮让位。 */
   compactOutline?: boolean;
 }) {
@@ -97,7 +86,6 @@ export function ReaderToolbar({
   const [redoConfirmOpen, setRedoConfirmOpen] = useState(false);
   const moreTriggerRef = useRef<HTMLButtonElement | null>(null);
   const morePanelRef = useRef<HTMLDivElement | null>(null);
-  const redoTriggerRef = useRef<HTMLButtonElement | null>(null);
   const redoConfirmRef = useRef<HTMLButtonElement | null>(null);
   const questionBlockIds = interactiveBlocks.map((block) => block.id);
   const isMethodSelfTest = tutorialKey === "shenlun-fangfa";
@@ -345,8 +333,6 @@ export function ReaderToolbar({
     return () => window.removeEventListener("keydown", onKeyDown);
   }, [basePath, nextPageId, prevPageId, router, stepFont, zen]);
 
-  const readCount = Object.keys(progress.pages).length;
-  const pageRead = Boolean(progress.pages[pageId]);
   const bookmarked = progress.bookmarks.includes(pageId);
   const scalePercent = Math.round(fontScale * 100);
   const canDecrease = fontScale > FONT_SCALES[0];
@@ -363,11 +349,7 @@ export function ReaderToolbar({
   const closeRedoConfirm = () => {
     setRedoConfirmOpen(false);
     window.requestAnimationFrame(() => {
-      if (window.matchMedia("(min-width: 1280px)").matches) {
-        redoTriggerRef.current?.focus();
-      } else {
-        moreTriggerRef.current?.focus();
-      }
+      moreTriggerRef.current?.focus();
     });
   };
 
@@ -375,11 +357,7 @@ export function ReaderToolbar({
     clearAnswers(questionBlockIds);
     setRedoConfirmOpen(false);
     window.requestAnimationFrame(() => {
-      if (window.matchMedia("(min-width: 1280px)").matches) {
-        redoTriggerRef.current?.focus();
-      } else {
-        moreTriggerRef.current?.focus();
-      }
+      moreTriggerRef.current?.focus();
     });
   };
 
@@ -388,19 +366,11 @@ export function ReaderToolbar({
       data-reader-toolbar
       className="sticky top-16 z-20 rounded-card border border-line bg-canvas px-2 py-2 sm:px-3"
     >
-      <div className="flex items-center justify-between gap-1.5">
-        <div className="flex min-w-0 items-center gap-1.5 text-xs text-subtle">
-          <span className="num">
-            {ready ? `已浏览 ${readCount}/${totalPages}` : "已浏览 —"}
-          </span>
-          <span aria-hidden>·</span>
-          <span className="num">本页 {scrollPercent}%</span>
-          {pageRead ? (
-            <span className="hidden text-positive sm:inline">已浏览</span>
-          ) : null}
-        </div>
-
-        <div className="flex shrink-0 items-center gap-1">
+      <div className="flex items-center justify-end gap-1.5">
+        <div
+          data-toolbar-actions
+          className="flex shrink-0 items-center gap-1"
+        >
           <MobileOutlineDrawer
             index={index}
             currentPageId={pageId}
@@ -431,7 +401,7 @@ export function ReaderToolbar({
             </button>
           )}
 
-          <TutorialSearch tutorialKey={tutorialKey} basePath={basePath} />
+          <TutorialSearch tutorialKey={tutorialKey} />
 
           <button
             type="button"
@@ -455,110 +425,21 @@ export function ReaderToolbar({
             </span>
           </button>
 
-          <div className="hidden items-center gap-1 xl:flex">
-            <div
-              className="inline-flex items-center rounded-lg border border-line text-xs text-muted"
-              aria-label="正文字号"
-            >
-              <button
-                type="button"
-                onClick={() => stepFont(-1)}
-                disabled={!canDecrease}
-                aria-label="缩小字号"
-                className="inline-flex size-7 items-center justify-center rounded-l-[5px] hover:bg-surface-2 hover:text-ink disabled:cursor-not-allowed disabled:opacity-40"
-              >
-                <Minus className="size-3" aria-hidden />
-              </button>
-              <span className="min-w-9 text-center num text-subtle">
-                {scalePercent}%
-              </span>
-              <button
-                type="button"
-                onClick={() => stepFont(1)}
-                disabled={!canIncrease}
-                aria-label="放大字号"
-                className="inline-flex size-7 items-center justify-center rounded-r-[5px] hover:bg-surface-2 hover:text-ink disabled:cursor-not-allowed disabled:opacity-40"
-              >
-                <Plus className="size-3" aria-hidden />
-              </button>
-            </div>
-
-            <button
-              type="button"
-              onClick={() => setZen((value) => !value)}
-              aria-pressed={zen}
-              aria-label={zen ? "退出禅模式" : "禅模式"}
-              className={cn(
-                "inline-flex items-center gap-1 rounded-lg border px-2 py-1 text-xs",
-                zen
-                  ? "border-accent/40 bg-accent/10 text-accent"
-                  : "border-line text-muted hover:bg-surface-2 hover:text-ink",
-              )}
-            >
-              {zen ? (
-                <Minimize2 className="size-3" aria-hidden />
-              ) : (
-                <Maximize2 className="size-3" aria-hidden />
-              )}
-              {zen ? "退出禅模式" : "禅模式"}
-            </button>
-
-            <button
-              type="button"
-              data-hide-hints-toggle="desktop"
-              onClick={() => setHideQuestionHints(!hideQuestionHints)}
-              aria-pressed={hideQuestionHints}
-              aria-label="隐藏题目提示"
-              title="开启后，未提交的题卡隐藏标题提示；提交后恢复"
-              className={cn(
-                "inline-flex items-center gap-1 rounded-lg border px-2 py-1 text-xs",
-                hideQuestionHints
-                  ? "border-accent/40 bg-accent/10 text-accent"
-                  : "border-line text-muted hover:bg-surface-2 hover:text-ink",
-              )}
-            >
-              {hideQuestionHints ? (
-                <EyeOff className="size-3" aria-hidden />
-              ) : (
-                <Eye className="size-3" aria-hidden />
-              )}
-              隐藏提示
-            </button>
-
-            <button
-              ref={redoTriggerRef}
-              type="button"
-              onClick={() => setRedoConfirmOpen(true)}
-              disabled={!canRedo}
-              className="inline-flex items-center gap-1 rounded-lg border border-line px-2 py-1 text-xs text-muted hover:bg-surface-2 hover:text-ink disabled:cursor-not-allowed disabled:opacity-40"
-            >
-              <RotateCcw className="size-3" aria-hidden />
-              {redoLabel}
-            </button>
-          </div>
-
           <button
             ref={moreTriggerRef}
             type="button"
+            data-more-trigger
             onClick={() => setMoreOpen((value) => !value)}
             aria-expanded={moreOpen}
             aria-controls="tutorial-more-panel"
             aria-label="更多阅读设置"
             title="更多阅读设置"
-            className="inline-flex size-11 items-center justify-center rounded-lg border border-line text-muted hover:bg-surface-2 hover:text-ink xl:hidden"
+            className="inline-flex size-11 items-center justify-center gap-1 rounded-lg border border-line text-muted hover:bg-surface-2 hover:text-ink xl:size-auto xl:px-2 xl:py-1"
           >
             <MoreHorizontal className="size-4" aria-hidden />
+            <span className="hidden xl:inline">更多</span>
           </button>
         </div>
-      </div>
-
-      <div className="mt-1.5">
-        <PageLearningStatus
-          interactiveBlocks={interactiveBlocks}
-          compact
-          emptyLabel={emptyStatusLabel}
-          guided={guided}
-        />
       </div>
 
       {redoConfirmOpen ? (
@@ -600,7 +481,7 @@ export function ReaderToolbar({
       ) : null}
 
       {moreOpen ? (
-        <div className="fixed inset-0 z-[55] xl:hidden">
+        <div className="fixed inset-0 z-[55]">
           <div
             aria-hidden
             onClick={() => setMoreOpen(false)}
@@ -612,7 +493,7 @@ export function ReaderToolbar({
             role="dialog"
             aria-modal="true"
             aria-label="更多阅读设置"
-            className="absolute inset-x-2 top-20 max-h-[70vh] overflow-y-auto rounded-card border border-line bg-canvas p-3"
+            className="absolute inset-x-2 top-20 max-h-[70vh] overflow-y-auto rounded-card border border-line bg-canvas p-3 xl:inset-x-auto xl:right-4 xl:w-[22rem]"
           >
             <div className="flex items-center justify-between">
               <p className="text-xs font-semibold text-ink">更多阅读设置</p>
@@ -678,9 +559,11 @@ export function ReaderToolbar({
 
               <button
                 type="button"
-                data-hide-hints-toggle="mobile"
+                data-hide-hints-toggle
                 onClick={() => setHideQuestionHints(!hideQuestionHints)}
                 aria-pressed={hideQuestionHints}
+                aria-label="隐藏题目提示"
+                title="开启后，未提交的题卡隐藏标题提示；提交后恢复"
                 className={cn(
                   "flex w-full items-center justify-between rounded-lg border px-3 py-2 text-xs",
                   hideQuestionHints
@@ -714,6 +597,52 @@ export function ReaderToolbar({
               <p className="text-2xs leading-5 text-subtle">
                 重做只清当前作答与草稿；历史答题、笔记、收藏和批注保留。
               </p>
+
+              <div className="border-t border-line pt-2">
+                <p className="text-xs font-semibold text-ink">键盘快捷键</p>
+                <dl className="mt-1.5 grid grid-cols-2 gap-x-3 gap-y-1 text-2xs text-subtle">
+                  <div className="flex items-center justify-between gap-2">
+                    <dt>显示/隐藏目录</dt>
+                    <dd>
+                      <kbd className="rounded border border-line bg-surface-2 px-1">
+                        o
+                      </kbd>
+                    </dd>
+                  </div>
+                  <div className="flex items-center justify-between gap-2">
+                    <dt>禅模式</dt>
+                    <dd>
+                      <kbd className="rounded border border-line bg-surface-2 px-1">
+                        z
+                      </kbd>
+                    </dd>
+                  </div>
+                  <div className="flex items-center justify-between gap-2">
+                    <dt>放大/缩小字号</dt>
+                    <dd>
+                      <kbd className="rounded border border-line bg-surface-2 px-1">
+                        + / −
+                      </kbd>
+                    </dd>
+                  </div>
+                  <div className="flex items-center justify-between gap-2">
+                    <dt>上一页/下一页</dt>
+                    <dd>
+                      <kbd className="rounded border border-line bg-surface-2 px-1">
+                        ← / →
+                      </kbd>
+                    </dd>
+                  </div>
+                  <div className="flex items-center justify-between gap-2">
+                    <dt>关闭面板/退出禅</dt>
+                    <dd>
+                      <kbd className="rounded border border-line bg-surface-2 px-1">
+                        Esc
+                      </kbd>
+                    </dd>
+                  </div>
+                </dl>
+              </div>
             </div>
           </div>
         </div>

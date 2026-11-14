@@ -634,3 +634,10 @@ T10.6 已把言语互动题从 102 道补到 **142 道**；144 道内容 = **142
 - **导入合并的首次答案**：`firstAttemptUntraceable` 能阻止“截断后重编号”冒充首答，但不能恢复真正首答；旧数据仍只能显示“首答可追溯 x/y 题”。
 - **全局搜索索引**：`scope=all` 串行扫 6 个教程，结果上限 30；内容量再增长时可考虑预建倒排/分词索引，当前不引依赖。
 - **导入备份位置**：备份由浏览器下载到默认下载目录，文件名 `tutorial-progress-backup-YYYYMMDD-HHmmss.json`；不做服务端归档、不做自动清理。
+
+## 教程信息架构 M35 后续（2026-11-14，M35.1–M35.2 完成后）
+
+- **`estimatedMinutes` 待填真实时长**：字段已加 optional 数据契约，6 门教程当前全为 null，UI 不显示；拿到课程时长/讲义建议时长后再填，禁止按页数或题量推算。
+- **详情页章行最弱考点 badge（M35.1 可选项未做）**：需要复用 `loadTutorialContext` 查报告快照；DB 不可用时不显示。当前详情页只显示 registry 的 `Z 考点`，不引入报告口径；留 M35.3/M36 或另开任务。
+- **`check-tutorial-responsive` 的 404 正则误伤**：脚本用 `/Application error|Internal Server Error|404|This page could not be found/` 匹配整页文本，`ziliaofenxi-c9` 正文含数字“404”会被判失败；本轮改用 c1-p3 做响应式代表页，c9 仍由 E2E 块笔记步覆盖。M35.4 建议改为检查 `document.title`/错误页标题，而不是任意正文子串。
+- **全量阅读页响应式**：本轮只跑 3 个代表页 × 5 档（15/15）；M35.4 再按任务书跑 `--tutorial all --pages all`，避免把全量耗时混进会话 A。

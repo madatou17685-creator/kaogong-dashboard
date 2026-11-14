@@ -366,13 +366,10 @@ export async function TutorialReaderPage({
             basePath={definition.basePath}
             pageId={pageId}
             interactiveBlocks={interactiveBlocks}
-            totalPages={index.totalOutlinePages}
             prevPageId={prev?.id ?? null}
             nextPageId={next?.id ?? null}
             index={index}
             chapterBadges={outlineChapterBadges}
-            emptyStatusLabel={shenlunStatusLabel}
-            guided={guidedPageStatus}
             compactOutline={compactOutline}
           />
 

@@ -62,3 +62,24 @@ html[data-zen="true"] .reader-grid {
 html[data-zen="true"] [data-reader-toolbar] {
   top: 0;
 }
+
+/* 块笔记（M35.2）：默认透明；hover / focus-within / 已保存才显示。
+   触控设备没有 hover，常显并保证 44px 命中区。 */
+.block-note-trigger {
+  opacity: 0;
+  transition: opacity 120ms ease;
+}
+
+.tutorial-reader .group:hover .block-note-trigger,
+.tutorial-reader .group:focus-within .block-note-trigger,
+.block-note-trigger[data-saved="true"] {
+  opacity: 1;
+}
+
+@media (hover: none) {
+  .block-note-trigger {
+    width: 2.75rem;
+    height: 2.75rem;
+    opacity: 1;
+  }
+}

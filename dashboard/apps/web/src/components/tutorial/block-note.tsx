@@ -5,8 +5,20 @@ import { NotebookPen } from "lucide-react";
 import { useTutorialProgress } from "@/components/tutorial/use-tutorial-progress";
 import { cn } from "@/lib/cn";
 
-/** 通用块级笔记（T9.10）：纯文本，存 progress.notes[blockId] */
-export function BlockNote({ blockId }: { blockId: string }) {
+/**
+ * 通用块级笔记（T9.10 / M35.2）：纯文本，存 progress.notes[blockId]
+ *
+ * 默认透明，block 包裹层的 group-hover / group-focus-within 才显示；
+ * 已保存常显。@media (hover:none) 由 reader.css 常显并放大到 44px。
+ * inline 用于 section-heading / 有标题的 prose：按钮放在标题行右端，不压正文。
+ */
+export function BlockNote({
+  blockId,
+  inline = false,
+}: {
+  blockId: string;
+  inline?: boolean;
+}) {
   const { progress, setNote } = useTutorialProgress();
   const [open, setOpen] = useState(false);
   const [draft, setDraft] = useState("");
@@ -18,9 +30,14 @@ export function BlockNote({ blockId }: { blockId: string }) {
   };
 
   return (
-    <div className="absolute right-1 top-1 z-20">
+    <div
+      data-block-note
+      className={cn("z-20", inline ? "relative shrink-0" : "absolute right-1 top-1")}
+    >
       <button
         type="button"
+        data-block-note-trigger
+        data-saved={saved ? "true" : "false"}
         onClick={(event) => {
           event.stopPropagation();
           openPanel();
@@ -28,8 +45,8 @@ export function BlockNote({ blockId }: { blockId: string }) {
         aria-label={saved ? "编辑块笔记" : "添加块笔记"}
         title={saved ? "编辑笔记" : "添加笔记"}
         className={cn(
-          "relative inline-flex size-7 items-center justify-center rounded-lg text-subtle hover:bg-surface-2 hover:text-ink",
-          saved ? "text-accent" : "opacity-60 hover:opacity-100",
+          "block-note-trigger relative inline-flex size-8 items-center justify-center rounded-lg text-subtle hover:bg-surface-2 hover:text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/50",
+          saved ? "text-accent" : "",
         )}
       >
         <NotebookPen className="size-3.5" aria-hidden />
@@ -43,7 +60,7 @@ export function BlockNote({ blockId }: { blockId: string }) {
 
       {open ? (
         <div
-          className="absolute right-0 top-8 w-[min(18rem,calc(100vw-2rem))] rounded-card border border-line bg-canvas p-2 shadow-none"
+          className="absolute right-0 top-full z-30 mt-1 w-[min(18rem,calc(100vw-2rem))] rounded-card border border-line bg-canvas p-2 shadow-none"
           onClick={(event) => event.stopPropagation()}
         >
           <label className="text-xs text-subtle" htmlFor={`note-${blockId}`}>

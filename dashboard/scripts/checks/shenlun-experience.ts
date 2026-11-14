@@ -730,12 +730,22 @@ const slx07 = (): CheckResult => {
   if (reader === null) {
     problems.push("tutorial-reader-page 不可读");
   } else {
+    // M35.2：工具条删除 compact 学习状态，guided 只经 ReaderShell → SectionRail。
     const passed = reader.split("guided={guidedPageStatus}").length - 1;
-    if (passed < 2) {
+    if (passed !== 1) {
       problems.push(
-        `TutorialReaderPage 只给 ${passed} 处传 guidedPageStatus，期望 toolbar + shell`,
+        `TutorialReaderPage 给 ${passed} 处传 guidedPageStatus，期望只给 shell 传 1 处`,
       );
     }
+  }
+
+  const toolbar = readText(
+    "apps/web/src/components/tutorial/reader-toolbar.tsx",
+  );
+  if (toolbar === null) {
+    problems.push("reader-toolbar 不可读");
+  } else if (toolbar.includes("PageLearningStatus")) {
+    problems.push("工具条仍渲染 PageLearningStatus（M35.2 已删除）");
   }
 
   const status = readText(

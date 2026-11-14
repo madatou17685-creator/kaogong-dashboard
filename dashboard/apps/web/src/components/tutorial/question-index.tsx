@@ -4,6 +4,8 @@ import { useMemo, useState } from "react";
 import { ChevronDown, Star } from "lucide-react";
 import { useTutorialProgress } from "@/components/tutorial/use-tutorial-progress";
 import {
+  formatDurationMs,
+  summarizePageLearning,
   summarizePageQuestions,
   type QuestionIndexStatus,
   type TutorialLearningBlock,
@@ -47,6 +49,10 @@ export function QuestionIndex({
   const { ready, progress } = useTutorialProgress();
   const summary = useMemo(
     () => summarizePageQuestions(blocks, progress),
+    [blocks, progress],
+  );
+  const learning = useMemo(
+    () => summarizePageLearning(blocks, progress),
     [blocks, progress],
   );
   const [filter, setFilter] = useState<QuestionFilter>("all");
@@ -97,6 +103,14 @@ export function QuestionIndex({
             <>
               <span className="mx-1.5 text-subtle">·</span>
               <span className="num text-negative">错 {summary.wrong}</span>
+            </>
+          ) : null}
+          {learning.timedAttempts > 0 ? (
+            <>
+              <span className="mx-1.5 text-subtle">·</span>
+              <span className="num" data-page-duration>
+                本页用时 {formatDurationMs(learning.totalDurationMs)}
+              </span>
             </>
           ) : null}
           {interactionCount > 0 ? (
