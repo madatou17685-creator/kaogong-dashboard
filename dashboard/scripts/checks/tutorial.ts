@@ -50,6 +50,7 @@ import {
   setAnswerInProgress,
   setDraftInProgress,
   summarizePageLearning,
+  summarizePageQuestions,
   toggleExcludedKey,
   type TutorialLearningCatalog,
 } from "../../apps/web/src/lib/tutorial-learning.ts";
@@ -2361,6 +2362,7 @@ export const m15Group: CheckGroup = {
             choice: "A",
             correct: index % 2 === 1,
             at: index,
+            ...(index === 25 ? { durationMs: 42_000 } : {}),
           });
         }
         const attempts = progress.attempts["m15-q1"] ?? [];
@@ -2372,6 +2374,9 @@ export const m15Group: CheckGroup = {
         }
         if (attempts[attempts.length - 1]?.attempt !== 25) {
           problems.push("最新 attempt 序号不是 25");
+        }
+        if (attempts[attempts.length - 1]?.durationMs !== 42_000) {
+          problems.push("durationMs 未写入 attempts");
         }
         if (redone.answers["m15-q1"] !== undefined) {
           problems.push("重做后 answers 未清");
@@ -2389,7 +2394,7 @@ export const m15Group: CheckGroup = {
         return {
           ok: true,
           detail:
-            "25 次提交保留第 1 条 + 最近 19 条（序号 1,7–25）；重做只清 answers，attempts 仍 20 条",
+            "25 次提交保留第 1 条 + 最近 19 条（序号 1,7–25），durationMs 随第 25 条写入；重做只清 answers，attempts 仍 20 条",
         };
       },
     },
@@ -2522,15 +2527,36 @@ export const m15Group: CheckGroup = {
           choice: "A",
           correct: false,
           at: 40,
+          durationMs: 12_000,
         });
         pageProgress = setAnswerInProgress(pageProgress, "m15-arg", {
           choice: "[[a,premise]]",
           correct: true,
           at: 41,
         });
+        pageProgress = { ...pageProgress, favorites: ["m15-q2"] };
         const page = summarizePageLearning(
           tutorial.pages[0]?.blocks ?? [],
           pageProgress,
+        );
+        const questionIndex = summarizePageQuestions(
+          tutorial.pages[0]?.blocks ?? [],
+          pageProgress,
+        );
+        const untraceableProgress = parseProgress(
+          JSON.stringify({
+            schemaVersion: 3,
+            attempts: {
+              "m15-q1": [
+                { choice: "A", correct: true, at: 1, attempt: 7 },
+              ],
+            },
+          }),
+        );
+        const untraceableStats = buildTutorialStats(
+          tutorial,
+          untraceableProgress,
+          now,
         );
         const problems: string[] = [];
         if (stats.answeredExamples !== 2) {
@@ -2561,6 +2587,32 @@ export const m15Group: CheckGroup = {
         if (page.answered !== 2 || page.nextBlockId !== "m15-q2") {
           problems.push("本页状态/下一未答不匹配");
         }
+        if (
+          page.exampleTotal !== 2 ||
+          page.exampleAnswered !== 1 ||
+          page.exampleWrong !== 1
+        ) {
+          problems.push("答题卡 example 口径不匹配");
+        }
+        if (page.timedAttempts !== 1 || page.totalDurationMs !== 12_000) {
+          problems.push("本页累计用时/计时条目不匹配");
+        }
+        if (
+          questionIndex.total !== 2 ||
+          questionIndex.items[0]?.status !== "wrong" ||
+          questionIndex.items[1]?.status !== "unanswered"
+        ) {
+          problems.push("答题卡状态（当前 answers）不匹配");
+        }
+        if (questionIndex.items[1]?.favorite !== true) {
+          problems.push("答题卡收藏标记丢失");
+        }
+        if (
+          untraceableStats.firstAttemptSamples !== 0 ||
+          untraceableStats.firstAttemptAccuracy !== null
+        ) {
+          problems.push("首答不可追溯的 block 仍计入首答 n");
+        }
         if (problems.length > 0) {
           return {
             ok: false,
@@ -2571,7 +2623,7 @@ export const m15Group: CheckGroup = {
         return {
           ok: true,
           detail:
-            "待复习 1 + orphan 1；已排期 2（q2/arg）；首答/最近答对率均 0.5；收藏/笔记/书签各 1；argument 不进例题分母；本页下一未答=m15-q2",
+            "待复习 1 + orphan 1；已排期 2（q2/arg）；首答/最近答对率均 0.5；收藏/笔记/书签各 1；argument 不进例题分母；本页下一未答=m15-q2；答题卡 2 题（错 1 / 未做 1）+ 本页用时 12 秒；首答截断的 block 不计入首答 n",
         };
       },
     },

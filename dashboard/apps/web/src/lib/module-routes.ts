@@ -24,3 +24,14 @@ export function resolveModuleName(raw: string): string | null {
 export function moduleHref(module: string): string {
   return `/modules/${encodeURIComponent(module)}`;
 }
+
+/**
+ * 教程考点 → 模块详情（M34.3）。
+ *
+ * path 是 `keypoint_catalog.path`（`A > B > C`）；模块页只做现有只读 leaves
+ * 的精确/前缀过滤，不新增 DB 查询。锚点固定在考点明细区。
+ */
+export function moduleKeypointHref(module: string, path: string): string {
+  const query = new URLSearchParams({ path });
+  return `${moduleHref(module)}?${query.toString()}#keypoints`;
+}

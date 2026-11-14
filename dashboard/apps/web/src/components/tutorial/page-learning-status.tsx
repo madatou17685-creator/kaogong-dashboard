@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import { ChevronDown } from "lucide-react";
 import { useTutorialProgress } from "@/components/tutorial/use-tutorial-progress";
 import {
+  formatDurationMs,
   summarizePageLearning,
   type TutorialLearningBlock,
 } from "@/lib/tutorial-learning";
@@ -149,6 +150,16 @@ export function PageLearningStatus({
           >
             最近答错 {summary.wrong}
           </span>
+          {summary.totalDurationMs > 0 ? (
+            <>
+              <span aria-hidden className="text-subtle">
+                ·
+              </span>
+              <span className="num" data-page-duration>
+                本页用时 {formatDurationMs(summary.totalDurationMs)}
+              </span>
+            </>
+          ) : null}
         </>
       ) : null}
 

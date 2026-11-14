@@ -4,7 +4,9 @@ import { notFound } from "next/navigation";
 import { ArrowLeft } from "lucide-react";
 import { EmptyState } from "@/components/states";
 import { BlockRenderer } from "@/components/tutorial/block-renderer";
+import { QuestionIndex } from "@/components/tutorial/question-index";
 import { ReaderShell } from "@/components/tutorial/reader-shell";
+import { ReaderUiPreferencesProvider } from "@/components/tutorial/reader-ui-preferences";
 import type { OutlineChapterBadge } from "@/components/tutorial/outline";
 import { ReaderToolbar } from "@/components/tutorial/reader-toolbar";
 import { RichParagraph } from "@/components/tutorial/rich-text";
@@ -25,6 +27,7 @@ import {
   getTutorialPage,
 } from "@/lib/tutorial";
 import { loadTutorialContext } from "@/lib/queries/tutorial-context";
+import { moduleKeypointHref } from "@/lib/module-routes";
 
 /**
  * 共享教程阅读页（T10.1）
@@ -344,7 +347,8 @@ export async function TutorialReaderPage({
       ) : null}
 
       <TutorialProgressProvider tutorialKey={tutorialKey}>
-        <ReaderShell
+        <ReaderUiPreferencesProvider tutorialKey={tutorialKey}>
+          <ReaderShell
           index={index}
           currentPageId={pageId}
           basePath={definition.basePath}
@@ -388,6 +392,8 @@ export async function TutorialReaderPage({
                 <p className="text-sm leading-6 text-muted">{page.subtitle}</p>
               ) : null}
             </header>
+
+            <QuestionIndex blocks={interactiveBlocks} />
 
             {page.intro && page.intro.length > 0 ? (
               <div className="rounded-card border border-line bg-surface px-4 py-3">
@@ -453,6 +459,19 @@ export async function TutorialReaderPage({
                           n={badge.n} · {badge.accuracy?.toFixed(1)}% · 目标{" "}
                           {Math.round(badge.target ?? 0)}%
                         </span>
+                        {definition.moduleName ? (
+                          <Link
+                            href={moduleKeypointHref(
+                              definition.moduleName,
+                              badge.path,
+                            )}
+                            prefetch={false}
+                            data-keypoint-practice
+                            className="ml-0.5 text-accent hover:underline"
+                          >
+                            练这个考点
+                          </Link>
+                        ) : null}
                       </span>
                     ))}
                   </div>
@@ -495,6 +514,7 @@ export async function TutorialReaderPage({
             </footer>
           </div>
         </ReaderShell>
+        </ReaderUiPreferencesProvider>
       </TutorialProgressProvider>
     </div>
   );

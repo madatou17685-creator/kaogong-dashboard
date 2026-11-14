@@ -4,6 +4,8 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import type { TutorialIndex } from "@kg/tutorial";
 import {
+  Eye,
+  EyeOff,
   ListTree,
   Maximize2,
   Minimize2,
@@ -19,6 +21,7 @@ import {
   PageLearningStatus,
   type PageGuidedStatusInput,
 } from "@/components/tutorial/page-learning-status";
+import { useReaderUiPreferences } from "@/components/tutorial/reader-ui-preferences";
 import { TutorialSearch } from "@/components/tutorial/search-dialog";
 import { useTutorialProgress } from "@/components/tutorial/use-tutorial-progress";
 import type { OutlineChapterBadge } from "@/components/tutorial/outline";
@@ -81,14 +84,9 @@ export function ReaderToolbar({
   compactOutline?: boolean;
 }) {
   const router = useRouter();
-  const {
-    ready,
-    progress,
-    setLastPage,
-    markPageRead,
-    toggleBookmark,
-    clearAnswers,
-  } = useTutorialProgress();
+  const { ready, progress, setLastPage, markPageRead, toggleBookmark, clearAnswers } =
+    useTutorialProgress();
+  const { hideQuestionHints, setHideQuestionHints } = useReaderUiPreferences();
   const [scrollPercent, setScrollPercent] = useState(0);
   const [fontScale, setFontScale] = useState<number>(1);
   const [uiReady, setUiReady] = useState(false);
@@ -506,6 +504,28 @@ export function ReaderToolbar({
             </button>
 
             <button
+              type="button"
+              data-hide-hints-toggle="desktop"
+              onClick={() => setHideQuestionHints(!hideQuestionHints)}
+              aria-pressed={hideQuestionHints}
+              aria-label="隐藏题目提示"
+              title="开启后，未提交的题卡隐藏标题提示；提交后恢复"
+              className={cn(
+                "inline-flex items-center gap-1 rounded-lg border px-2 py-1 text-xs",
+                hideQuestionHints
+                  ? "border-accent/40 bg-accent/10 text-accent"
+                  : "border-line text-muted hover:bg-surface-2 hover:text-ink",
+              )}
+            >
+              {hideQuestionHints ? (
+                <EyeOff className="size-3" aria-hidden />
+              ) : (
+                <Eye className="size-3" aria-hidden />
+              )}
+              隐藏提示
+            </button>
+
+            <button
               ref={redoTriggerRef}
               type="button"
               onClick={() => setRedoConfirmOpen(true)}
@@ -655,6 +675,29 @@ export function ReaderToolbar({
                   <Maximize2 className="size-4" aria-hidden />
                 )}
               </button>
+
+              <button
+                type="button"
+                data-hide-hints-toggle="mobile"
+                onClick={() => setHideQuestionHints(!hideQuestionHints)}
+                aria-pressed={hideQuestionHints}
+                className={cn(
+                  "flex w-full items-center justify-between rounded-lg border px-3 py-2 text-xs",
+                  hideQuestionHints
+                    ? "border-accent/40 bg-accent/10 text-accent"
+                    : "border-line text-muted hover:bg-surface-2 hover:text-ink",
+                )}
+              >
+                <span>隐藏题目提示</span>
+                {hideQuestionHints ? (
+                  <EyeOff className="size-4" aria-hidden />
+                ) : (
+                  <Eye className="size-4" aria-hidden />
+                )}
+              </button>
+              <p className="text-2xs leading-5 text-subtle">
+                开启后，未提交的题卡隐藏标题提示；提交后恢复。可单题点「显示提示」临时展开。
+              </p>
 
               <button
                 type="button"

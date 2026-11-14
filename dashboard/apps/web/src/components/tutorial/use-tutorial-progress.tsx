@@ -21,7 +21,7 @@ import {
   setAnswerInProgress,
   setDraftInProgress,
   setErrorTagsInProgress,
-  type TutorialAnswer,
+  type TutorialAnswerInput,
   type TutorialDraft,
   type TutorialErrorTag,
   type TutorialProgress,
@@ -71,7 +71,7 @@ interface TutorialProgressValue {
   progress: TutorialProgress;
   setLastPage: (pageId: string) => void;
   markPageRead: (pageId: string, percent?: number) => void;
-  setAnswer: (blockId: string, answer: TutorialAnswer) => void;
+  setAnswer: (blockId: string, answer: TutorialAnswerInput) => void;
   setDraft: (
     blockId: string,
     draft: Pick<TutorialDraft, "choice" | "excludedKeys">,
@@ -130,9 +130,12 @@ export function TutorialProgressProvider({
     setProgress((prev) => markPageReadInProgress(prev, pageId, percent));
   }, []);
 
-  const setAnswer = useCallback((blockId: string, answer: TutorialAnswer) => {
-    setProgress((prev) => setAnswerInProgress(prev, blockId, answer));
-  }, []);
+  const setAnswer = useCallback(
+    (blockId: string, answer: TutorialAnswerInput) => {
+      setProgress((prev) => setAnswerInProgress(prev, blockId, answer));
+    },
+    [],
+  );
 
   const setDraft = useCallback(
     (

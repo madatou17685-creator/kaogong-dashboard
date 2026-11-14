@@ -7,6 +7,7 @@ import {
   clearAnswersInProgress,
   clearErrorTagsInProgress,
   emptyProgress,
+  formatDurationMs,
   formatReviewDueLabel,
   formatReviewScheduledLabel,
   isReviewDue,
@@ -19,6 +20,7 @@ import {
   setDraftInProgress,
   setErrorTagsInProgress,
   summarizePageLearning,
+  summarizePageQuestions,
   toggleExcludedKey,
   type TutorialLearningCatalog,
 } from "./tutorial-learning.ts";
@@ -696,4 +698,166 @@ test("formatTutorialTime：无时间不伪造", async () => {
   assert.equal(formatTutorialTime(null), "—");
   assert.equal(formatTutorialTime(0), "—");
   assert.notEqual(formatTutorialTime(1_700_000_000_000), "—");
+});
+
+test("计时：durationMs 写入 attempts，answers 不带；坏值丢弃", () => {
+  let progress = setAnswerInProgress(emptyProgress(), "alpha-q1", {
+    choice: "A",
+    correct: true,
+    at: 1,
+    durationMs: 42_500,
+  });
+  const attempt = progress.attempts["alpha-q1"]?.[0];
+  assert.equal(attempt?.durationMs, 42_500);
+  assert.deepEqual(progress.answers["alpha-q1"], {
+    choice: "A",
+    correct: true,
+    at: 1,
+  });
+  assert.equal("durationMs" in (progress.answers["alpha-q1"] ?? {}), false);
+
+  progress = setAnswerInProgress(progress, "alpha-q1", {
+    choice: "B",
+    correct: false,
+    at: 2,
+    durationMs: 0,
+  });
+  assert.equal(progress.attempts["alpha-q1"]?.[1]?.durationMs, undefined);
+
+  progress = setAnswerInProgress(progress, "alpha-q1", {
+    choice: "B",
+    correct: false,
+    at: 3,
+    durationMs: 30 * 60 * 1000 + 1,
+  });
+  assert.equal(progress.attempts["alpha-q1"]?.[2]?.durationMs, undefined);
+});
+
+test("首答标记：attempt 序号 > 1 时 parseProgress 记 firstAttemptUntraceable", () => {
+  const progress = parseProgress(
+    JSON.stringify({
+      schemaVersion: 3,
+      attempts: {
+        "alpha-q1": [
+          { choice: "A", correct: true, at: 10, attempt: 7 },
+          { choice: "A", correct: true, at: 11, attempt: 8 },
+        ],
+        "alpha-q2": [
+          { choice: "B", correct: true, at: 12, attempt: 1 },
+        ],
+      },
+    }),
+  );
+  assert.deepEqual(progress.firstAttemptUntraceable, { "alpha-q1": true });
+
+  const stats = buildTutorialStats(CATALOG.tutorials[0]!, progress, NOW);
+  assert.equal(stats.answeredExamples, 2);
+  assert.equal(stats.firstAttemptSamples, 1);
+  assert.equal(stats.firstAttemptCorrectExamples, 1);
+  assert.equal(stats.firstAttemptAccuracy, 1);
+});
+
+test("首答标记：显式标记即使 attempt=1 也排除出首答 n", () => {
+  const progress = parseProgress(
+    JSON.stringify({
+      schemaVersion: 3,
+      attempts: {
+        "alpha-q1": [{ choice: "A", correct: true, at: 10, attempt: 1 }],
+      },
+      firstAttemptUntraceable: { "alpha-q1": true, "alpha-q2": false },
+    }),
+  );
+  assert.deepEqual(progress.firstAttemptUntraceable, { "alpha-q1": true });
+  const stats = buildTutorialStats(CATALOG.tutorials[0]!, progress, NOW);
+  assert.equal(stats.firstAttemptSamples, 0);
+  assert.equal(stats.firstAttemptAccuracy, null);
+});
+
+test("本页状态：example 口径与累计用时", () => {
+  let progress = setAnswerInProgress(emptyProgress(), "alpha-q1", {
+    choice: "A",
+    correct: false,
+    at: 1,
+    durationMs: 12_000,
+  });
+  progress = setAnswerInProgress(progress, "alpha-q1", {
+    choice: "B",
+    correct: true,
+    at: 2,
+    durationMs: 30_000,
+  });
+  progress = setAnswerInProgress(progress, "alpha-arg", {
+    choice: "x",
+    correct: true,
+    at: 3,
+  });
+  const summary = summarizePageLearning(
+    CATALOG.tutorials[0]!.pages[0]!.blocks,
+    progress,
+  );
+  // 互动口径保持不变：q1 + arg
+  assert.equal(summary.total, 3);
+  assert.equal(summary.answered, 2);
+  // example 口径：只有 q1；错误按当前 answers，不按最近 attempt
+  assert.equal(summary.exampleTotal, 2);
+  assert.equal(summary.exampleAnswered, 1);
+  assert.equal(summary.exampleWrong, 0);
+  assert.equal(summary.timedAttempts, 2);
+  assert.equal(summary.totalDurationMs, 42_000);
+});
+
+test("答题卡：只列 example；当前 answers 决定状态；收藏独立标记", () => {
+  let progress = setAnswerInProgress(emptyProgress(), "alpha-q1", {
+    choice: "A",
+    correct: false,
+    at: 1,
+  });
+  progress = setAnswerInProgress(progress, "alpha-q2", {
+    choice: "B",
+    correct: true,
+    at: 2,
+  });
+  progress = setAnswerInProgress(progress, "alpha-arg", {
+    choice: "x",
+    correct: true,
+    at: 3,
+  });
+  progress = {
+    ...progress,
+    favorites: ["alpha-q2"],
+  };
+  const summary = summarizePageQuestions(
+    CATALOG.tutorials[0]!.pages[0]!.blocks,
+    progress,
+  );
+  assert.equal(summary.total, 2);
+  assert.equal(summary.answered, 2);
+  assert.equal(summary.wrong, 1);
+  assert.equal(summary.unanswered, 0);
+  assert.deepEqual(
+    summary.items.map((item) => [item.blockId, item.status, item.favorite]),
+    [
+      ["alpha-q1", "wrong", false],
+      ["alpha-q2", "correct", true],
+    ],
+  );
+
+  // 重做 q1 后回到未做；q2 不受影响
+  const redone = clearAnswerInProgress(progress, "alpha-q1");
+  const afterRedo = summarizePageQuestions(
+    CATALOG.tutorials[0]!.pages[0]!.blocks,
+    redone,
+  );
+  assert.equal(afterRedo.wrong, 0);
+  assert.equal(afterRedo.unanswered, 1);
+  assert.equal(afterRedo.items[0]?.status, "unanswered");
+});
+
+test("用时文案：秒/分/无值", () => {
+  assert.equal(formatDurationMs(null), "—");
+  assert.equal(formatDurationMs(0), "—");
+  assert.equal(formatDurationMs(500), "1 秒");
+  assert.equal(formatDurationMs(42_000), "42 秒");
+  assert.equal(formatDurationMs(372_000), "6 分 12 秒");
+  assert.equal(formatDurationMs(360_000), "6 分");
 });

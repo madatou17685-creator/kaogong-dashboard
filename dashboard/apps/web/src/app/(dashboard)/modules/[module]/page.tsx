@@ -210,7 +210,11 @@ async function ModuleDetailContent({
       {/* ── 考点明细 ─────────────────────────────────────────────── */}
       <div id="keypoints">
         <HashReveal
-          key={`${moduleName}-${data.params.page}-${data.params.sort}-${data.params.dir}-${data.params.branchId ?? "all"}`}
+          key={`${moduleName}-${data.params.page}-${data.params.sort}-${
+            data.params.dir
+          }-${data.params.branchId ?? "all"}-${
+            data.pathFilter?.path ?? "no-path"
+          }`}
           id="keypoints"
         />
         <Panel
@@ -223,12 +227,35 @@ async function ModuleDetailContent({
               <span className="mx-1 text-subtle">·</span>
               第 {data.params.page}/{data.totalPages} 页 · 每页{" "}
               {KEYPOINT_PAGE_SIZE} 行
+              {data.pathFilter ? (
+                <>
+                  <span className="mx-1 text-subtle">·</span>
+                  path 筛选 {data.pathFilter.matched} 个叶子
+                </>
+              ) : null}
             </span>
           }
           actions={
-            data.activeBranch ? (
+            data.activeBranch || data.pathFilter ? (
               <div className="flex flex-wrap items-center gap-2 text-xs">
-                <Badge tone="accent">当前：{data.activeBranch.name}</Badge>
+                {data.activeBranch ? (
+                  <Badge tone="accent">当前：{data.activeBranch.name}</Badge>
+                ) : null}
+                {data.pathFilter ? (
+                  <Badge
+                    tone={
+                      data.pathFilter.mode === "fallback"
+                        ? "warning"
+                        : "accent"
+                    }
+                    className="max-w-full"
+                    title={data.pathFilter.path}
+                  >
+                    <span className="truncate">
+                      来自教程：{data.pathFilter.path}
+                    </span>
+                  </Badge>
+                ) : null}
                 <Link
                   href={clearBranchHref}
                   prefetch={false}
@@ -242,6 +269,15 @@ async function ModuleDetailContent({
           className="min-w-0"
           bodyClassName="p-0"
         >
+          {data.pathFilter?.mode === "fallback" ? (
+            <p
+              data-path-fallback
+              className="border-b border-line bg-warning-soft px-5 py-2 text-2xs leading-5 text-warning"
+            >
+              教程路径未在报告树中找到（{data.pathFilter.path}
+              ），已回退显示全部考点；可清除筛选继续浏览。报告口径与加总规则未改变。
+            </p>
+          ) : null}
           <KeypointDrawerProvider items={data.drawerItems}>
             <DataTable
               columns={buildKeypointColumns()}

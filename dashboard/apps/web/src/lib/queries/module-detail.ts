@@ -20,6 +20,10 @@ import type {
 } from "@kg/db";
 import type { KeypointDrawerItem } from "@/lib/keypoint-drawer";
 import { buildKeypointDrawerItems } from "@/lib/queries/keypoint-drawer";
+import {
+  filterKeypointRowsByPath,
+  type ModulePathMatchMode,
+} from "@/lib/module-path-filter";
 import type { LoadFailure } from "@/lib/queries/load-failure";
 import {
   blueprintMissingFailure,
@@ -37,6 +41,9 @@ export interface ModuleUnseenRow extends UnseenKeypointRow {
 export interface ModuleDetailParams extends KeypointListParams {
   /** 当前筛选的二级考点 id；null = 全部 */
   branchId: number | null;
+  /** 教程考点路径筛选；null = 无 */
+  path: string | null;
+  pathMode: Exclude<ModulePathMatchMode, "none"> | null;
 }
 
 export interface ModuleDetailPageData {
@@ -54,6 +61,12 @@ export interface ModuleDetailPageData {
   params: ModuleDetailParams;
   totalPages: number;
   lowSampleCount: number;
+  /** 教程 path 筛选结果；无 path 时为 null */
+  pathFilter: {
+    path: string;
+    mode: Exclude<ModulePathMatchMode, "none">;
+    matched: number;
+  } | null;
   /** 报告快照毫秒时间戳；页面用 formatDate 上屏 */
   snapshotCapturedAt: number | null;
 }
@@ -86,6 +99,7 @@ export function readModuleDetail(
     dir?: string | string[];
     page?: string | string[];
     branch?: string | string[];
+    path?: string | string[];
   },
 ): ModuleDetailPageData {
   const detail = getModuleKeypointDetail(db, moduleName);
@@ -95,7 +109,13 @@ export function readModuleDetail(
 
   const listParams = parseKeypointListParams(rawParams);
   const rawBranch = firstParam(rawParams.branch);
-  const parsedBranchId = parseBranchId(rawBranch);
+  const pathResult = filterKeypointRowsByPath(
+    detail.leaves,
+    firstParam(rawParams.path),
+  );
+  const hasPath = pathResult.path !== null;
+  // path 优先于 branch：两者同时存在时不叠加二级筛选，避免空表。
+  const parsedBranchId = hasPath ? null : parseBranchId(rawBranch);
   const activeBranch =
     parsedBranchId === null
       ? null
@@ -103,11 +123,13 @@ export function readModuleDetail(
           (branch) => branch.keypointId === parsedBranchId,
         ) ?? null);
   const branchFallback =
-    rawBranch !== undefined && activeBranch === null;
+    !hasPath && rawBranch !== undefined && activeBranch === null;
 
-  const visibleLeaves = activeBranch
-    ? detail.leaves.filter((row) => isWithinPath(row.path, activeBranch.path))
-    : detail.leaves;
+  const visibleLeaves = hasPath
+    ? pathResult.rows
+    : activeBranch
+      ? detail.leaves.filter((row) => isWithinPath(row.path, activeBranch.path))
+      : detail.leaves;
   const sorted = sortKeypointRows(
     visibleLeaves,
     listParams.sort,
@@ -131,6 +153,10 @@ export function readModuleDetail(
   });
 
   const snapshot = getLatestSnapshot(db);
+  const pathMode =
+    pathResult.path === null
+      ? null
+      : (pathResult.mode as Exclude<ModulePathMatchMode, "none">);
 
   return {
     module: detail,
@@ -152,10 +178,20 @@ export function readModuleDetail(
       dir: listParams.dir,
       page: paginated.page,
       branchId: activeBranch?.keypointId ?? null,
+      path: pathResult.path,
+      pathMode,
       fallback: listParams.fallback || branchFallback,
     },
     totalPages: paginated.totalPages,
     lowSampleCount: visibleLeaves.filter((row) => row.lowSample).length,
+    pathFilter:
+      pathResult.path === null
+        ? null
+        : {
+            path: pathResult.path,
+            mode: pathMode!,
+            matched: pathResult.rows.length,
+          },
     snapshotCapturedAt: snapshot?.captured_at ?? null,
   };
 }

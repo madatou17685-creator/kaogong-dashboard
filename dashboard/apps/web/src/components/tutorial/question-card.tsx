@@ -8,6 +8,7 @@ import {
   Check,
   ChevronDown,
   ChevronUp,
+  Eye,
   Maximize2,
   NotebookPen,
   Pencil,
@@ -26,12 +27,15 @@ import {
 } from "@/components/tutorial/hint-highlight-context";
 import { ImageLightbox } from "@/components/tutorial/image-lightbox";
 import { useTutorialProgress } from "@/components/tutorial/use-tutorial-progress";
+import { useReaderUiPreferences } from "@/components/tutorial/reader-ui-preferences";
 import { RichParagraph } from "@/components/tutorial/rich-text";
 import { AnalysisSupplements } from "@/components/tutorial/analysis-supplements";
 import {
+  formatDurationMs,
   normalizeExcludedKeys,
   toggleExcludedKey,
   TUTORIAL_ERROR_TAGS,
+  TUTORIAL_MAX_DURATION_MS,
   type TutorialErrorTag,
 } from "@/lib/tutorial-learning";
 import { canRevealShenlunSelfTestAnalysis } from "@/lib/shenlun-review-layout";
@@ -65,6 +69,7 @@ export function QuestionCard({
     setErrorTags,
     clearErrorTags,
   } = useTutorialProgress();
+  const { hideQuestionHints } = useReaderUiPreferences();
 
   const saved = progress.answers[block.id];
   const options = block.options ?? [];
@@ -88,8 +93,11 @@ export function QuestionCard({
   const [errorPanelOpen, setErrorPanelOpen] = useState(false);
   const [errorPanelDismissed, setErrorPanelDismissed] = useState(false);
   const [tagDraft, setTagDraft] = useState<TutorialErrorTag[]>([]);
+  const [hintRevealed, setHintRevealed] = useState(false);
   const zoomTriggerRef = useRef<HTMLButtonElement | null>(null);
   const hydratedRef = useRef<string | null>(null);
+  /** 第一次选择/排除/键盘选择时开始；提交后清空，重做重新计时 */
+  const startedAtRef = useRef<number | null>(null);
 
   const savedTags = progress.errorTags[block.id]?.tags ?? [];
   const savedTagSignature = savedTags.join("|");
@@ -142,6 +150,15 @@ export function QuestionCard({
     canRecordErrorTags &&
     submitted &&
     (errorPanelOpen || (!correct && !errorPanelDismissed));
+  const latestAttempt = progress.attempts[block.id]?.at(-1) ?? null;
+  // 隐藏提示默认关闭；开启后只影响未提交的 title，提交后恢复。
+  const titleHidden = hideQuestionHints && !submitted && !hintRevealed;
+
+  /** 第一次真实交互开始计时；未交互不启动 */
+  const beginTiming = () => {
+    if (startedAtRef.current !== null || submitted || !ready) return;
+    startedAtRef.current = Date.now();
+  };
 
   const hasOptionText = (text: RawQuestionOption["text"]): boolean => {
     if (text === undefined) return false;
@@ -163,6 +180,7 @@ export function QuestionCard({
   const choose = (key: string) => {
     if (!ready || submitted || !isChoice) return;
     if (excludedKeys.includes(key)) return;
+    beginTiming();
     setPendingChoice(key);
     setExcludeNotice(null);
     persistDraft(key, excludedKeys);
@@ -170,6 +188,7 @@ export function QuestionCard({
 
   const toggleExclude = (key: string) => {
     if (!ready || submitted) return;
+    beginTiming();
     const result = toggleExcludedKey(excludedKeys, key, optionKeys);
     if (result.blocked) {
       setExcludeNotice("至少保留一个可选项，不能把全部选项都排除。");
@@ -188,11 +207,22 @@ export function QuestionCard({
   const submit = () => {
     if (submitted || !isChoice || !chosen) return;
     if (excludedKeys.includes(chosen)) return;
+    const startedAt = startedAtRef.current;
+    const now = Date.now();
+    const durationMs =
+      startedAt === null
+        ? undefined
+        : Math.min(
+            Math.max(1, now - startedAt),
+            TUTORIAL_MAX_DURATION_MS,
+          );
     setAnswer(block.id, {
       choice: chosen,
       correct: chosen === block.answer,
-      at: Date.now(),
+      at: now,
+      ...(durationMs === undefined ? {} : { durationMs }),
     });
+    startedAtRef.current = null;
     // 方法论自测提交后仍保持解析收起，由用户点「展开解析」。
     setShowAnalysis(isMethodSelfTest ? false : true);
     setPendingChoice(null);
@@ -205,6 +235,8 @@ export function QuestionCard({
 
   const redo = () => {
     clearAnswer(block.id);
+    startedAtRef.current = null;
+    setHintRevealed(false);
     setPendingChoice(null);
     setExcludedKeys([]);
     setExcludeNotice(null);
@@ -269,7 +301,30 @@ export function QuestionCard({
               {block.isRealQuestion ? " · 真题" : ""}
             </p>
             {block.title ? (
-              <p className="mt-0.5 text-xs text-muted">{block.title}</p>
+              titleHidden ? (
+                <div
+                  data-question-hint-hidden
+                  className="mt-0.5 flex flex-wrap items-center gap-1.5 text-xs"
+                >
+                  <span className="text-subtle">提示已隐藏</span>
+                  <button
+                    type="button"
+                    data-question-hint-toggle
+                    onClick={() => setHintRevealed(true)}
+                    className="inline-flex items-center gap-1 rounded-md border border-line px-1.5 py-0.5 text-2xs text-muted hover:bg-surface-2 hover:text-ink"
+                  >
+                    <Eye className="size-3" aria-hidden />
+                    显示提示
+                  </button>
+                </div>
+              ) : (
+                <p
+                  data-question-title
+                  className="mt-0.5 text-xs text-muted"
+                >
+                  {block.title}
+                </p>
+              )
             ) : null}
           </div>
 
@@ -691,12 +746,19 @@ export function QuestionCard({
             </button>
           ) : submitted ? (
             <p
+              data-question-result
               className={cn(
                 "text-xs font-medium",
                 correct ? "text-positive" : "text-negative",
               )}
             >
               {correct ? "回答正确" : "回答错误"} · 正确答案 {block.answer}
+              <span
+                data-question-duration
+                className="ml-2 font-normal text-subtle"
+              >
+                用时 {formatDurationMs(latestAttempt?.durationMs)}
+              </span>
             </p>
           ) : null}
 

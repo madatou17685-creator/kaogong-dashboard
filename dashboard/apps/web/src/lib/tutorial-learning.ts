@@ -74,6 +74,15 @@ export interface TutorialProgress {
   annotations: Record<string, TutorialAnnotation>;
   /** 错因标签：每个 block 只保留最近一次；不影响正确率 */
   errorTags: Record<string, TutorialErrorTagEntry>;
+  /**
+   * 旧数据首答已被截断的 block（M34.4 导入合并用）。
+   *
+   * 只允许由 parseProgress 检测 `attempts[0].attempt > 1` 或导入合并
+   * 从较旧数据带出；不手工伪造。合并后即使重编号为 attempt=1，
+   * buildTutorialStats 仍把这些 block 排除出 firstAttemptSamples。
+   * v3 可选字段，不改 schemaVersion。
+   */
+  firstAttemptUntraceable?: Record<string, true>;
 }
 
 export function emptyProgress(): TutorialProgress {
@@ -90,6 +99,7 @@ export function emptyProgress(): TutorialProgress {
     notes: {},
     annotations: {},
     errorTags: {},
+    firstAttemptUntraceable: {},
   };
 }
 
@@ -161,6 +171,13 @@ function keepFirstAndRecent(
 ): TutorialAttempt[] {
   if (attempts.length <= TUTORIAL_ATTEMPT_LIMIT) return [...attempts];
   return [attempts[0]!, ...attempts.slice(-(TUTORIAL_ATTEMPT_LIMIT - 1))];
+}
+
+/** 供导入合并复用：raw 输入应先按 at 升序；结果保留第 1 条 + 最近 19 条 */
+export function trimTutorialAttempts(
+  attempts: readonly TutorialAttempt[],
+): TutorialAttempt[] {
+  return keepFirstAndRecent(attempts);
 }
 
 function parseDraft(value: unknown): TutorialDraft | null {
@@ -249,6 +266,37 @@ function parseDrafts(value: unknown): TutorialProgress["drafts"] {
   return drafts;
 }
 
+/** 只接受显式 true 的 block 标记；其他值一律丢弃 */
+function parseUntraceableMarks(
+  value: unknown,
+): Record<string, true> {
+  const marks: Record<string, true> = {};
+  if (!isRecord(value)) return marks;
+  for (const [blockId, flag] of Object.entries(value)) {
+    if (flag === true) marks[blockId] = true;
+  }
+  return marks;
+}
+
+/**
+ * 首答不可追溯的 block：
+ *   - 旧 v2 数据已被截断到最近 20 条，`attempts[0].attempt > 1`；
+ *   - 或进度里已有 firstAttemptUntraceable 标记（导入合并保留）。
+ *
+ * 注意：合并导入会重编号 attempt=1..n；因此导入前必须先读标记，
+ * 不能只靠 attempt 序号判断。
+ */
+function collectUntraceableMarks(
+  attempts: TutorialProgress["attempts"],
+  stored: unknown,
+): Record<string, true> {
+  const marks = parseUntraceableMarks(stored);
+  for (const [blockId, list] of Object.entries(attempts)) {
+    if (list[0] !== undefined && list[0].attempt > 1) marks[blockId] = true;
+  }
+  return marks;
+}
+
 function parseNotes(value: unknown): TutorialProgress["notes"] {
   const notes: TutorialProgress["notes"] = {};
   if (!isRecord(value)) return notes;
@@ -316,6 +364,10 @@ export function parseProgress(raw: string | null): TutorialProgress {
       ? (parsed.annotations as TutorialProgress["annotations"])
       : base.annotations,
     errorTags: parseErrorTags(parsed.errorTags),
+    firstAttemptUntraceable: collectUntraceableMarks(
+      attempts,
+      parsed.firstAttemptUntraceable,
+    ),
   };
 }
 
@@ -352,24 +404,33 @@ export function markPageReadInProgress(
   };
 }
 
+/** 提交入口：answers 只存 choice/correct/at；durationMs 只进 attempts */
+export interface TutorialAnswerInput extends TutorialAnswer {
+  durationMs?: number;
+}
+
 export function setAnswerInProgress(
   progress: TutorialProgress,
   blockId: string,
-  answer: TutorialAnswer,
+  answer: TutorialAnswerInput,
 ): TutorialProgress {
   const existing = progress.attempts[blockId] ?? [];
   const lastAttempt = existing[existing.length - 1];
   const nextAttempt = (lastAttempt?.attempt ?? 0) + 1;
-  const attemptsForBlock = keepFirstAndRecent([
-    ...existing,
-    { ...answer, attempt: nextAttempt },
-  ]);
+  const { durationMs, ...answerFields } = answer;
+  const parsedDuration = parseDurationMs(durationMs);
+  const attempt: TutorialAttempt = {
+    ...answerFields,
+    attempt: nextAttempt,
+    ...(parsedDuration === undefined ? {} : { durationMs: parsedDuration }),
+  };
+  const attemptsForBlock = keepFirstAndRecent([...existing, attempt]);
   const drafts = { ...progress.drafts };
   delete drafts[blockId];
 
   return {
     ...progress,
-    answers: { ...progress.answers, [blockId]: answer },
+    answers: { ...progress.answers, [blockId]: answerFields },
     attempts: { ...progress.attempts, [blockId]: attemptsForBlock },
     drafts,
   };
@@ -764,6 +825,7 @@ export function buildTutorialStats(
     (block) => (progress.attempts[block.id]?.length ?? 0) > 0,
   ).length;
   const firstTrackedExamples = exampleBlocks.filter((block) => {
+    if (progress.firstAttemptUntraceable?.[block.id] === true) return false;
     const first = progress.attempts[block.id]?.[0];
     return first !== undefined && first.attempt === 1;
   });
@@ -1209,6 +1271,14 @@ export interface PageLearningSummary {
   pending: number;
   wrong: number;
   nextBlockId: string | null;
+  /** 只统计 example-reveal；与页内答题卡同一口径 */
+  exampleTotal: number;
+  exampleAnswered: number;
+  exampleWrong: number;
+  /** 本页所有互动块中有 durationMs 的 attempt 数 */
+  timedAttempts: number;
+  /** 本页所有互动块 attempt.durationMs 之和；0 表示没有计过时 */
+  totalDurationMs: number;
 }
 
 export function summarizePageLearning(
@@ -1218,12 +1288,31 @@ export function summarizePageLearning(
   const interactive = blocks.filter((block) =>
     isInteractiveBlockType(block.type),
   );
+  const examples = interactive.filter(
+    (block) => block.type === "example-reveal",
+  );
   const answered = interactive.filter(
     (block) => block.id in progress.answers,
   ).length;
   const wrong = interactive.filter(
     (block) => latestAttempt(progress, block.id)?.correct === false,
   ).length;
+  const exampleAnswered = examples.filter(
+    (block) => block.id in progress.answers,
+  ).length;
+  // 答题卡“错误”按当前提交，不按历史最近一次：整页重做后回到“未做”。
+  const exampleWrong = examples.filter(
+    (block) => progress.answers[block.id]?.correct === false,
+  ).length;
+  let timedAttempts = 0;
+  let totalDurationMs = 0;
+  for (const block of interactive) {
+    for (const attempt of progress.attempts[block.id] ?? []) {
+      if (attempt.durationMs === undefined) continue;
+      timedAttempts += 1;
+      totalDurationMs += attempt.durationMs;
+    }
+  }
   return {
     total: interactive.length,
     answered,
@@ -1231,7 +1320,80 @@ export function summarizePageLearning(
     wrong,
     nextBlockId:
       interactive.find((block) => !(block.id in progress.answers))?.id ?? null,
+    exampleTotal: examples.length,
+    exampleAnswered,
+    exampleWrong,
+    timedAttempts,
+    totalDurationMs,
   };
+}
+
+export type QuestionIndexStatus = "unanswered" | "correct" | "wrong";
+
+export interface PageQuestionIndexItem {
+  blockId: string;
+  title: string | null;
+  /** 页内例题序号，从 1 开始；按当前页面块顺序 */
+  ordinal: number;
+  status: QuestionIndexStatus;
+  favorite: boolean;
+}
+
+export interface PageQuestionIndexSummary {
+  total: number;
+  answered: number;
+  unanswered: number;
+  wrong: number;
+  items: PageQuestionIndexItem[];
+}
+
+/**
+ * 页内答题卡（M34.3）。
+ *
+ * 只列 `example-reveal`；argument-structure / argument-sort 只作为互动块
+ * 单独计数，不混进题目卡。状态取当前 `answers`：
+ *   - 无当前提交 → unanswered（整页重做后也回到未做）；
+ *   - 当前提交正确 → correct；否则 wrong。
+ * 错题筛选与复习中心（最近 attempt）是两套语义，UI 文案分别标注。
+ */
+export function summarizePageQuestions(
+  blocks: readonly TutorialLearningBlock[],
+  progress: TutorialProgress,
+): PageQuestionIndexSummary {
+  const examples = blocks.filter(
+    (block) => block.type === "example-reveal",
+  );
+  const items = examples.map((block, index) => {
+    const answer = progress.answers[block.id];
+    const status: QuestionIndexStatus =
+      answer === undefined ? "unanswered" : answer.correct ? "correct" : "wrong";
+    return {
+      blockId: block.id,
+      title: block.title ?? null,
+      ordinal: index + 1,
+      status,
+      favorite: progress.favorites.includes(block.id),
+    };
+  });
+  return {
+    total: items.length,
+    answered: items.filter((item) => item.status !== "unanswered").length,
+    unanswered: items.filter((item) => item.status === "unanswered").length,
+    wrong: items.filter((item) => item.status === "wrong").length,
+    items,
+  };
+}
+
+/** 用时文案：42 秒 / 6 分 12 秒 / —；非法或非正数不伪造 */
+export function formatDurationMs(ms: number | null | undefined): string {
+  if (ms === null || ms === undefined || !Number.isFinite(ms) || ms <= 0) {
+    return "—";
+  }
+  const seconds = Math.max(1, Math.round(ms / 1000));
+  if (seconds < 60) return `${seconds} 秒`;
+  const minutes = Math.floor(seconds / 60);
+  const rest = seconds % 60;
+  return rest === 0 ? `${minutes} 分` : `${minutes} 分 ${rest} 秒`;
 }
 
 /** Asia/Shanghai，固定格式；无时间返回 —，不伪造时间 */
