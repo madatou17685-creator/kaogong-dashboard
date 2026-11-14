@@ -1,5 +1,5 @@
 /**
- * 教程学习数据（M15.1）
+ * 教程学习数据（M15.1 / M34.1）
  *
  * 本文件是**客户端安全的纯函数层**：不 import `server-only`、`node:fs`，
  * 也不读取 localStorage。`node --test` 与 `scripts/checks/tutorial.ts`
@@ -7,12 +7,31 @@
  *
  * 存储 key 仍由 `use-tutorial-progress.tsx` 负责：
  *   kg:tutorial:v1:{tutorialKey}
- * 内部 schema v2 只是数据形状，不改变 key。
+ * 内部 schema v3 只是数据形状，不改变 key：
+ *   - v1/v2 迁移只补 `attempts` / `errorTags`，其余字段原样保留；
+ *   - `attempts` 每块最多 20 条，但保留「第 1 条 + 最近 19 条」，
+ *     保证首答正确率读到的 attempts[0] 是真正首答（旧数据已被 v2
+ *     截断成最近 20 条的，首答不可恢复，统计用 firstAttemptSamples 排除）。
  */
 import type { TutorialAnnotation } from "./annotation/ink.ts";
 
-export const TUTORIAL_PROGRESS_SCHEMA_VERSION = 2;
+export const TUTORIAL_PROGRESS_SCHEMA_VERSION = 3;
 export const TUTORIAL_ATTEMPT_LIMIT = 20;
+/** 单题最长计时 30 分钟；超出视为异常时长，不入库 */
+export const TUTORIAL_MAX_DURATION_MS = 30 * 60 * 1000;
+/** 复习调度：连续正确 1 / 2 / ≥3 次后的间隔 */
+export const TUTORIAL_REVIEW_INTERVAL_DAYS = [3, 7, 14] as const;
+const DAY_MS = 24 * 60 * 60 * 1000;
+
+export const TUTORIAL_ERROR_TAGS = [
+  "不会",
+  "方法不熟",
+  "审题",
+  "计算",
+  "粗心",
+] as const;
+export type TutorialErrorTag = (typeof TUTORIAL_ERROR_TAGS)[number];
+const ERROR_TAG_SET: ReadonlySet<string> = new Set(TUTORIAL_ERROR_TAGS);
 
 export interface TutorialAnswer {
   choice: string;
@@ -23,6 +42,8 @@ export interface TutorialAnswer {
 export interface TutorialAttempt extends TutorialAnswer {
   /** 同一 block 的提交序号，从 1 开始 */
   attempt: number;
+  /** M34.3 起记录；旧数据可缺省 */
+  durationMs?: number;
 }
 
 export interface TutorialDraft {
@@ -31,8 +52,13 @@ export interface TutorialDraft {
   updatedAt: number;
 }
 
+export interface TutorialErrorTagEntry {
+  tags: TutorialErrorTag[];
+  updatedAt: number;
+}
+
 export interface TutorialProgress {
-  schemaVersion: 2;
+  schemaVersion: 3;
   lastPageId: string | null;
   lastVisitedAt: number | null;
   pages: Record<string, { readAt: number; percent: number }>;
@@ -46,6 +72,8 @@ export interface TutorialProgress {
   favorites: string[];
   notes: Record<string, { text: string; updatedAt: number }>;
   annotations: Record<string, TutorialAnnotation>;
+  /** 错因标签：每个 block 只保留最近一次；不影响正确率 */
+  errorTags: Record<string, TutorialErrorTagEntry>;
 }
 
 export function emptyProgress(): TutorialProgress {
@@ -61,6 +89,7 @@ export function emptyProgress(): TutorialProgress {
     favorites: [],
     notes: {},
     annotations: {},
+    errorTags: {},
   };
 }
 
@@ -103,7 +132,35 @@ function parseAttempt(value: unknown): TutorialAttempt | null {
   if (attempt === null || !Number.isInteger(attempt) || attempt < 1) {
     return null;
   }
-  return { ...answer, attempt };
+  const durationMs = parseDurationMs(value.durationMs);
+  return {
+    ...answer,
+    attempt,
+    ...(durationMs === undefined ? {} : { durationMs }),
+  };
+}
+
+/** 只接受 (0, 30min] 的有限时长；0 / 负数 / 超长 / 非数字一律丢弃 */
+function parseDurationMs(value: unknown): number | undefined {
+  const duration = finiteNumber(value);
+  if (duration === null || duration <= 0 || duration > TUTORIAL_MAX_DURATION_MS) {
+    return undefined;
+  }
+  return Math.round(duration);
+}
+
+/**
+ * 保留第 1 条 + 最近 19 条。
+ *
+ * 不能直接 `slice(-20)`：那会把真正首答丢掉，首答正确率变成
+ * “保留窗口内最早一条”。旧 v2 数据若已被截断，attempt 序号不从 1
+ * 开始的块由 firstAttemptSamples 排除，不冒充首答。
+ */
+function keepFirstAndRecent(
+  attempts: readonly TutorialAttempt[],
+): TutorialAttempt[] {
+  if (attempts.length <= TUTORIAL_ATTEMPT_LIMIT) return [...attempts];
+  return [attempts[0]!, ...attempts.slice(-(TUTORIAL_ATTEMPT_LIMIT - 1))];
 }
 
 function parseDraft(value: unknown): TutorialDraft | null {
@@ -150,12 +207,36 @@ function parseAttempts(value: unknown): TutorialProgress["attempts"] {
       const attempt = parseAttempt(item);
       if (attempt) byNumber.set(attempt.attempt, attempt);
     }
-    const list = [...byNumber.values()]
-      .sort((a, b) => a.attempt - b.attempt || a.at - b.at)
-      .slice(-TUTORIAL_ATTEMPT_LIMIT);
+    const list = keepFirstAndRecent(
+      [...byNumber.values()].sort(
+        (a, b) => a.attempt - b.attempt || a.at - b.at,
+      ),
+    );
     if (list.length > 0) attempts[blockId] = list;
   }
   return attempts;
+}
+
+function parseErrorTags(value: unknown): TutorialProgress["errorTags"] {
+  const errorTags: TutorialProgress["errorTags"] = {};
+  if (!isRecord(value)) return errorTags;
+  for (const [blockId, entry] of Object.entries(value)) {
+    if (!isRecord(entry)) continue;
+    const tags: TutorialErrorTag[] = [];
+    if (Array.isArray(entry.tags)) {
+      for (const tag of entry.tags) {
+        if (typeof tag !== "string" || !ERROR_TAG_SET.has(tag)) continue;
+        const typed = tag as TutorialErrorTag;
+        if (!tags.includes(typed)) tags.push(typed);
+      }
+    }
+    // 空标签等于没记；未知标签全部丢弃后不保留空壳
+    if (tags.length === 0) continue;
+    const updatedAt = finiteNumber(entry.updatedAt);
+    if (updatedAt === null) continue;
+    errorTags[blockId] = { tags, updatedAt };
+  }
+  return errorTags;
 }
 
 function parseDrafts(value: unknown): TutorialProgress["drafts"] {
@@ -184,9 +265,9 @@ function parseNotes(value: unknown): TutorialProgress["notes"] {
 /**
  * 读取并迁移进度。
  *
- * - 没有 `schemaVersion`（或不是 2）按 v1 读取；
- * - v1 的 answers 只在对应 block 没有 attempts 时补 1 条 attempt；
- * - 已经 `schemaVersion: 2` 的数据不重复补；
+ * - 无 `schemaVersion`（v1）→ 补 attempts，再补 `errorTags: {}`；
+ * - `schemaVersion: 2` → 只补 `errorTags: {}`，其余字段原样；
+ * - `schemaVersion: 3` → 逐项校验；
  * - 坏 JSON / 坏字段逐项回退，不整包清空其他有效字段。
  */
 export function parseProgress(raw: string | null): TutorialProgress {
@@ -199,8 +280,11 @@ export function parseProgress(raw: string | null): TutorialProgress {
   }
   if (!isRecord(parsed)) return emptyProgress();
 
-  const isV2 =
-    parsed.schemaVersion === 2 || parsed.schemaVersion === "2";
+  const version =
+    typeof parsed.schemaVersion === "string"
+      ? Number(parsed.schemaVersion)
+      : parsed.schemaVersion;
+  const hasAttemptHistory = version === 2 || version === 3;
   const base = emptyProgress();
   const lastPageId =
     typeof parsed.lastPageId === "string" ? parsed.lastPageId : null;
@@ -210,7 +294,7 @@ export function parseProgress(raw: string | null): TutorialProgress {
   const attempts = parseAttempts(parsed.attempts);
   const drafts = parseDrafts(parsed.drafts);
 
-  if (!isV2) {
+  if (!hasAttemptHistory) {
     for (const [blockId, answer] of Object.entries(answers)) {
       if ((attempts[blockId]?.length ?? 0) > 0) continue;
       attempts[blockId] = [{ ...answer, attempt: 1 }];
@@ -231,6 +315,7 @@ export function parseProgress(raw: string | null): TutorialProgress {
     annotations: isRecord(parsed.annotations)
       ? (parsed.annotations as TutorialProgress["annotations"])
       : base.annotations,
+    errorTags: parseErrorTags(parsed.errorTags),
   };
 }
 
@@ -275,10 +360,10 @@ export function setAnswerInProgress(
   const existing = progress.attempts[blockId] ?? [];
   const lastAttempt = existing[existing.length - 1];
   const nextAttempt = (lastAttempt?.attempt ?? 0) + 1;
-  const attemptsForBlock = [
+  const attemptsForBlock = keepFirstAndRecent([
     ...existing,
     { ...answer, attempt: nextAttempt },
-  ].slice(-TUTORIAL_ATTEMPT_LIMIT);
+  ]);
   const drafts = { ...progress.drafts };
   delete drafts[blockId];
 
@@ -288,6 +373,47 @@ export function setAnswerInProgress(
     attempts: { ...progress.attempts, [blockId]: attemptsForBlock },
     drafts,
   };
+}
+
+function normalizeErrorTags(
+  tags: readonly TutorialErrorTag[],
+): TutorialErrorTag[] {
+  const normalized: TutorialErrorTag[] = [];
+  for (const tag of tags) {
+    if (!ERROR_TAG_SET.has(tag) || normalized.includes(tag)) continue;
+    normalized.push(tag);
+  }
+  return normalized;
+}
+
+/** 写入/覆盖某题的错因；空标签等同清空，不写空壳 */
+export function setErrorTagsInProgress(
+  progress: TutorialProgress,
+  blockId: string,
+  tags: readonly TutorialErrorTag[],
+  at: number = Date.now(),
+): TutorialProgress {
+  const normalized = normalizeErrorTags(tags);
+  if (normalized.length === 0) {
+    return clearErrorTagsInProgress(progress, blockId);
+  }
+  return {
+    ...progress,
+    errorTags: {
+      ...progress.errorTags,
+      [blockId]: { tags: normalized, updatedAt: at },
+    },
+  };
+}
+
+export function clearErrorTagsInProgress(
+  progress: TutorialProgress,
+  blockId: string,
+): TutorialProgress {
+  if (!(blockId in progress.errorTags)) return progress;
+  const errorTags = { ...progress.errorTags };
+  delete errorTags[blockId];
+  return { ...progress, errorTags };
 }
 
 export function clearAnswerInProgress(
@@ -435,6 +561,8 @@ export interface TutorialLearningTutorial {
   subtitle: string | null;
   basePath: string;
   defaultPageId: string | null;
+  /** 行测报告模块名；申论教程为 null，表示不走 due/scheduled 复习调度 */
+  moduleName?: string | null;
   totalPages: number;
   importedPages: number;
   exampleCount: number;
@@ -499,6 +627,44 @@ export function latestAttempt(
   return list[list.length - 1] ?? null;
 }
 
+/**
+ * 复习到期时间（纯函数）。
+ *
+ * - 无 attempts → null（不进复习队列）；
+ * - 最近一次错误 → dueAt = 最近一次 at（立即到期）；
+ * - 最近一次正确 → 从末尾数连续正确 streak：
+ *     streak=1 → at + 3 天；streak=2 → at + 7 天；streak≥3 → at + 14 天。
+ *
+ * `now` 不进来：到期判断由 isReviewDue 负责，测试可固定时间。
+ */
+export function reviewDueAt(
+  attempts: readonly TutorialAttempt[],
+): number | null {
+  if (attempts.length === 0) return null;
+  const last = attempts[attempts.length - 1];
+  if (!last) return null;
+  if (!last.correct) return last.at;
+
+  let streak = 1;
+  for (let index = attempts.length - 2; index >= 0; index -= 1) {
+    if (attempts[index]?.correct !== true) break;
+    streak += 1;
+    if (streak >= 3) break;
+  }
+  const days =
+    streak >= 3
+      ? TUTORIAL_REVIEW_INTERVAL_DAYS[2]
+      : streak === 2
+        ? TUTORIAL_REVIEW_INTERVAL_DAYS[1]
+        : TUTORIAL_REVIEW_INTERVAL_DAYS[0];
+  return last.at + days * DAY_MS;
+}
+
+/** 到期判断：dueAt ≤ now；null/非有限值不算到期 */
+export function isReviewDue(dueAt: number | null, now: number): boolean {
+  return dueAt !== null && Number.isFinite(dueAt) && dueAt <= now;
+}
+
 export interface ContinuePage {
   pageId: string;
   pageTitle: string;
@@ -537,14 +703,28 @@ export function resolveContinuePage(
 
 export interface TutorialLearningStats {
   readPages: number;
+  /** progress.pages 中已不在当前教程 outline 的 pageId 数；不上屏 */
+  orphanReadPages: number;
   /** 至少有一次 attempt 的唯一 example-reveal 数 */
   answeredExamples: number;
+  /** 真正首答正确的 example-reveal 数（attempts[0].attempt === 1） */
+  firstAttemptCorrectExamples: number;
+  /** 首答可追溯的例题数；旧 v2 数据被截断到最近 20 条时可能小于已答数 */
+  firstAttemptSamples: number;
   /** 最近一次 attempt 为正确的 example-reveal 数 */
   latestCorrectExamples: number;
-  /** 0–1；n=0 时 null，不伪造 0% */
+  /** 首答正确率；n=0 时 null，不伪造 0% */
+  firstAttemptAccuracy: number | null;
+  /** 最近答对率（旧 accuracy 的正名） */
+  recentAccuracy: number | null;
+  /** 最近答对率的兼容别名；新 UI 不直接使用 */
   accuracy: number | null;
-  /** 最近一次 attempt 为错误的互动块数（含结构/分类） */
+  /** 复习到期（dueAt ≤ now）的互动块数 */
   reviewCount: number;
+  /** 未来才到期的互动块数 */
+  scheduledReviewCount: number;
+  /** 最近一次 attempt 为错误的互动块数（旧口径；申论方法论页使用） */
+  latestWrongCount: number;
   lastPageId: string | null;
   lastPageTitle: string | null;
   lastPageNumber: number | null;
@@ -571,24 +751,55 @@ function maxPageReadAt(
 export function buildTutorialStats(
   tutorial: TutorialLearningTutorial,
   progress: TutorialProgress,
+  now: number = Date.now(),
 ): TutorialLearningStats {
   const blocks = flattenTutorialBlocks(tutorial);
   const exampleBlocks = blocks.filter(
     (block) => block.type === "example-reveal",
   );
+  const interactiveBlocks = blocks.filter((block) =>
+    isInteractiveBlockType(block.type),
+  );
   const answeredExamples = exampleBlocks.filter(
     (block) => (progress.attempts[block.id]?.length ?? 0) > 0,
   ).length;
+  const firstTrackedExamples = exampleBlocks.filter((block) => {
+    const first = progress.attempts[block.id]?.[0];
+    return first !== undefined && first.attempt === 1;
+  });
+  const firstAttemptCorrectExamples = firstTrackedExamples.filter(
+    (block) => progress.attempts[block.id]?.[0]?.correct === true,
+  ).length;
+  const firstAttemptSamples = firstTrackedExamples.length;
   const latestCorrectExamples = exampleBlocks.filter(
     (block) => latestAttempt(progress, block.id)?.correct === true,
   ).length;
-  const reviewCount = blocks.filter(
-    (block) =>
-      isInteractiveBlockType(block.type) &&
-      latestAttempt(progress, block.id)?.correct === false,
+  const latestWrongCount = interactiveBlocks.filter(
+    (block) => latestAttempt(progress, block.id)?.correct === false,
   ).length;
+  // 申论教程（moduleName === null）不接入 due/scheduled 调度，保持“最近答错”旧口径。
+  const usesReviewSchedule = tutorial.moduleName !== null;
+  let reviewCount = 0;
+  let scheduledReviewCount = 0;
+  if (usesReviewSchedule) {
+    for (const block of interactiveBlocks) {
+      const dueAt = reviewDueAt(progress.attempts[block.id] ?? []);
+      if (dueAt === null) continue;
+      if (isReviewDue(dueAt, now)) reviewCount += 1;
+      else scheduledReviewCount += 1;
+    }
+  } else {
+    reviewCount = latestWrongCount;
+  }
   const continued = resolveContinuePage(tutorial, progress);
-  const readPages = Object.keys(progress.pages).length;
+  // 只统计当前 outline 里的 pageId；已删除页的孤儿键不计入已读。
+  const catalogPageIds = new Set(tutorial.pages.map((page) => page.pageId));
+  let readPages = 0;
+  let orphanReadPages = 0;
+  for (const pageId of Object.keys(progress.pages)) {
+    if (catalogPageIds.has(pageId)) readPages += 1;
+    else orphanReadPages += 1;
+  }
   const lastVisitedAt =
     progress.lastVisitedAt ?? maxPageReadAt(tutorial, progress);
   const hasPageActivity = Boolean(
@@ -603,14 +814,26 @@ export function buildTutorialStats(
       progress.favorites.length > 0 ||
       Object.keys(progress.notes).length > 0,
   );
+  const recentAccuracy =
+    answeredExamples > 0 ? latestCorrectExamples / answeredExamples : null;
+  const firstAttemptAccuracy =
+    firstAttemptSamples > 0
+      ? firstAttemptCorrectExamples / firstAttemptSamples
+      : null;
 
   return {
     readPages,
+    orphanReadPages,
     answeredExamples,
+    firstAttemptCorrectExamples,
+    firstAttemptSamples,
     latestCorrectExamples,
-    accuracy:
-      answeredExamples > 0 ? latestCorrectExamples / answeredExamples : null,
+    firstAttemptAccuracy,
+    recentAccuracy,
+    accuracy: recentAccuracy,
     reviewCount,
+    scheduledReviewCount,
+    latestWrongCount,
     lastPageId: continued?.pageId ?? null,
     lastPageTitle: continued?.pageTitle ?? null,
     lastPageNumber: continued?.pageNumber ?? null,
@@ -684,6 +907,7 @@ export function selectContinueTarget(
 
 export type TutorialReviewKind =
   | "pending"
+  | "scheduled"
   | "favorite"
   | "note"
   | "bookmark";
@@ -701,6 +925,10 @@ export interface TutorialReviewItem {
   source: string | null;
   attemptCount: number;
   lastAttemptAt: number | null;
+  /** pending = 到期时间；scheduled = 下次到期时间；其他类型为 null */
+  dueAt: number | null;
+  /** 最近一次错因；没记过为空数组 */
+  errorTags: TutorialErrorTag[];
   noteText: string | null;
   updatedAt: number | null;
   href: string | null;
@@ -709,11 +937,19 @@ export interface TutorialReviewItem {
 }
 
 export interface TutorialReviewCollection {
+  /** 到期（dueAt ≤ now） */
+  due: TutorialReviewItem[];
+  /** 未来才到期 */
+  scheduled: TutorialReviewItem[];
+  /** 兼容别名，等同 due */
   pending: TutorialReviewItem[];
   favorites: TutorialReviewItem[];
   notes: TutorialReviewItem[];
   bookmarks: TutorialReviewItem[];
   orphan: TutorialReviewItem[];
+  totalDue: number;
+  totalScheduled: number;
+  /** 兼容别名，等同 totalDue */
   totalPending: number;
 }
 
@@ -736,6 +972,8 @@ function orphanItem(
     source: null,
     attemptCount: 0,
     lastAttemptAt: null,
+    dueAt: null,
+    errorTags: [],
     noteText: null,
     updatedAt: null,
     href: null,
@@ -744,16 +982,30 @@ function orphanItem(
   };
 }
 
+function sortByDueAt(items: TutorialReviewItem[]): TutorialReviewItem[] {
+  return items.sort(
+    (left, right) =>
+      (left.dueAt ?? 0) - (right.dueAt ?? 0) ||
+      left.tutorialKey.localeCompare(right.tutorialKey) ||
+      (left.blockId ?? "").localeCompare(right.blockId ?? ""),
+  );
+}
+
 export function buildReviewCollection(
   catalog: TutorialLearningCatalog,
   progressByKey: Record<string, TutorialProgress>,
+  now: number = Date.now(),
 ): TutorialReviewCollection {
   const collection: TutorialReviewCollection = {
+    due: [],
+    scheduled: [],
     pending: [],
     favorites: [],
     notes: [],
     bookmarks: [],
     orphan: [],
+    totalDue: 0,
+    totalScheduled: 0,
     totalPending: 0,
   };
 
@@ -763,28 +1015,66 @@ export function buildReviewCollection(
     const blocks = flattenTutorialBlocks(tutorial);
     const blockById = new Map(blocks.map((block) => [block.id, block]));
     const pageById = new Map(tutorial.pages.map((page) => [page.pageId, page]));
+    // 申论教程不接入 due/scheduled；保持“最近答错”旧口径。
+    const usesReviewSchedule = tutorial.moduleName !== null;
 
-    const pendingBlockIds = new Set<string>();
+    // 旧进度里可能有已删除的 block；仍保留在 orphan，不静默删除。
+    // 行测只展示到期的 orphan；申论展示最近答错的 orphan。
+    for (const blockId of Object.keys(progress.attempts)) {
+      if (blockById.has(blockId)) continue;
+      if (usesReviewSchedule) {
+        const dueAt = reviewDueAt(progress.attempts[blockId] ?? []);
+        if (!isReviewDue(dueAt, now)) continue;
+        collection.orphan.push(
+          orphanItem("pending", tutorial, blockId, {
+            dueAt,
+            errorTags: [...(progress.errorTags[blockId]?.tags ?? [])],
+          }),
+        );
+      } else {
+        if (latestAttempt(progress, blockId)?.correct !== false) continue;
+        collection.orphan.push(
+          orphanItem("pending", tutorial, blockId, {
+            errorTags: [...(progress.errorTags[blockId]?.tags ?? [])],
+          }),
+        );
+      }
+    }
+
     for (const block of blocks) {
       if (!isInteractiveBlockType(block.type)) continue;
-      if (latestAttempt(progress, block.id)?.correct === false) {
-        pendingBlockIds.add(block.id);
+      const attempts = progress.attempts[block.id] ?? [];
+      const latest = latestAttempt(progress, block.id);
+      if (usesReviewSchedule) {
+        const dueAt = reviewDueAt(attempts);
+        if (dueAt === null) continue;
+        const due = isReviewDue(dueAt, now);
+        const item: TutorialReviewItem = {
+          kind: due ? "pending" : "scheduled",
+          tutorialKey: tutorial.tutorialKey,
+          tutorialTitle: tutorial.title,
+          pageId: block.pageId,
+          pageTitle: block.pageTitle,
+          pageNumber: block.pageNumber,
+          blockId: block.id,
+          blockTitle: block.title ?? block.id,
+          blockType: block.type,
+          source: block.source ?? null,
+          attemptCount: attempts.length,
+          lastAttemptAt: latest?.at ?? null,
+          dueAt,
+          errorTags: [...(progress.errorTags[block.id]?.tags ?? [])],
+          noteText: null,
+          updatedAt: null,
+          href: `${block.basePath}/${block.pageId}#tutorial-block-${block.id}`,
+          orphanId: null,
+        };
+        if (due) collection.due.push(item);
+        else collection.scheduled.push(item);
+        continue;
       }
-    }
-    // 旧进度里可能有已删除的 block；仍保留在 orphan，不静默删除。
-    for (const blockId of Object.keys(progress.attempts)) {
-      if (latestAttempt(progress, blockId)?.correct !== false) continue;
-      if (!blockById.has(blockId)) {
-        collection.orphan.push(orphanItem("pending", tutorial, blockId));
-      }
-    }
-
-    for (const blockId of pendingBlockIds) {
-      const block = blockById.get(blockId);
-      if (!block) continue;
-      const attempts = progress.attempts[blockId] ?? [];
-      const latest = latestAttempt(progress, blockId);
-      collection.pending.push({
+      if (latest?.correct !== false) continue;
+      collection.due.push({
         kind: "pending",
         tutorialKey: tutorial.tutorialKey,
         tutorialTitle: tutorial.title,
@@ -796,7 +1086,9 @@ export function buildReviewCollection(
         blockType: block.type,
         source: block.source ?? null,
         attemptCount: attempts.length,
-        lastAttemptAt: latest?.at ?? null,
+        lastAttemptAt: latest.at,
+        dueAt: null,
+        errorTags: [...(progress.errorTags[block.id]?.tags ?? [])],
         noteText: null,
         updatedAt: null,
         href: `${block.basePath}/${block.pageId}#tutorial-block-${block.id}`,
@@ -825,6 +1117,8 @@ export function buildReviewCollection(
         source: block.source ?? null,
         attemptCount: attempts.length,
         lastAttemptAt: latest?.at ?? null,
+        dueAt: null,
+        errorTags: [...(progress.errorTags[block.id]?.tags ?? [])],
         noteText: null,
         updatedAt: null,
         href: `${block.basePath}/${block.pageId}#tutorial-block-${block.id}`,
@@ -856,6 +1150,8 @@ export function buildReviewCollection(
         source: block.source ?? null,
         attemptCount: (progress.attempts[block.id] ?? []).length,
         lastAttemptAt: latestAttempt(progress, block.id)?.at ?? null,
+        dueAt: null,
+        errorTags: [...(progress.errorTags[block.id]?.tags ?? [])],
         noteText: note.text,
         updatedAt: note.updatedAt,
         href: `${block.basePath}/${block.pageId}#tutorial-block-${block.id}`,
@@ -882,6 +1178,8 @@ export function buildReviewCollection(
         source: null,
         attemptCount: 0,
         lastAttemptAt: null,
+        dueAt: null,
+        errorTags: [],
         noteText: null,
         updatedAt: null,
         href: `${tutorial.basePath}/${page.pageId}`,
@@ -890,9 +1188,14 @@ export function buildReviewCollection(
     }
   }
 
-  collection.totalPending = collection.pending.length + collection.orphan.filter(
-    (item) => item.kind === "pending",
-  ).length;
+  sortByDueAt(collection.due);
+  sortByDueAt(collection.scheduled);
+  collection.pending = collection.due;
+  collection.totalDue =
+    collection.due.length +
+    collection.orphan.filter((item) => item.kind === "pending").length;
+  collection.totalScheduled = collection.scheduled.length;
+  collection.totalPending = collection.totalDue;
   return collection;
 }
 
@@ -950,4 +1253,45 @@ export function formatTutorialTime(timestamp: number | null): string {
   const pick = (type: Intl.DateTimeFormatPartTypes): string =>
     parts.find((part) => part.type === type)?.value ?? "";
   return `${pick("year")}-${pick("month")}-${pick("day")} ${pick("hour")}:${pick("minute")}`;
+}
+
+/** Asia/Shanghai 自然日序号；用于“今天/已逾期 N 天”，不按本地时区截断 */
+function shanghaiDayIndex(timestamp: number): number | null {
+  if (!Number.isFinite(timestamp) || timestamp <= 0) return null;
+  const date = new Date(timestamp);
+  if (Number.isNaN(date.getTime())) return null;
+  const parts = new Intl.DateTimeFormat("en-CA", {
+    timeZone: "Asia/Shanghai",
+    year: "numeric",
+    month: "2-digit",
+    day: "2-digit",
+  }).formatToParts(date);
+  const pick = (type: Intl.DateTimeFormatPartTypes): number =>
+    Number(parts.find((part) => part.type === type)?.value ?? "0");
+  const year = pick("year");
+  const month = pick("month");
+  const day = pick("day");
+  if (year <= 0 || month <= 0 || day <= 0) return null;
+  return Math.floor(Date.UTC(year, month - 1, day) / DAY_MS);
+}
+
+/** 到期文案：今天 / 已逾期 N 天 */
+export function formatReviewDueLabel(dueAt: number, now: number): string {
+  const dueDay = shanghaiDayIndex(dueAt);
+  const nowDay = shanghaiDayIndex(now);
+  if (dueDay === null || nowDay === null) return "到期：时间未知";
+  const overdueDays = nowDay - dueDay;
+  return overdueDays <= 0 ? "到期：今天" : `到期：已逾期 ${overdueDays} 天`;
+}
+
+/** 已排期文案：今天 / N 天后 */
+export function formatReviewScheduledLabel(
+  dueAt: number,
+  now: number,
+): string {
+  const dueDay = shanghaiDayIndex(dueAt);
+  const nowDay = shanghaiDayIndex(now);
+  if (dueDay === null || nowDay === null) return "下次：时间未知";
+  const days = dueDay - nowDay;
+  return days <= 0 ? "下次：今天" : `下次：${days} 天后`;
 }

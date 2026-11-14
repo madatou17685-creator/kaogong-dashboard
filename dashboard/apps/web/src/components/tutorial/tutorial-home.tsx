@@ -23,6 +23,10 @@ function SkeletonLine({ className = "" }: { className?: string }) {
   );
 }
 
+function formatRate(value: number | null): string {
+  return value === null ? "—" : `${(value * 100).toFixed(1)}%`;
+}
+
 function TutorialRow({
   tutorial,
   stats,
@@ -42,13 +46,20 @@ function TutorialRow({
     stats?.hasPageActivity && stats.lastPageNumber
       ? stats.lastPageFallback
         ? "回到默认页"
-        : `继续第 ${stats.lastPageNumber} 页`
+        : `继续上次第 ${stats.lastPageNumber} 页`
       : "开始学习";
   const showFirstPage =
     canStart && firstPage !== undefined && firstPage.pageId !== primaryPageId;
   const readPct =
     tutorial.importedPages > 0
       ? Math.min(100, ((stats?.readPages ?? 0) / tutorial.importedPages) * 100)
+      : 0;
+  const answeredPct =
+    tutorial.exampleCount > 0
+      ? Math.min(
+          100,
+          ((stats?.answeredExamples ?? 0) / tutorial.exampleCount) * 100,
+        )
       : 0;
 
   return (
@@ -84,6 +95,7 @@ function TutorialRow({
             ) : (
               <>
                 <div className="mt-3 flex items-center gap-3">
+                  <span className="w-8 shrink-0 text-2xs text-subtle">阅读</span>
                   <div className="h-1 flex-1 overflow-hidden rounded-full bg-surface-3">
                     <div
                       className="h-full rounded-full bg-accent"
@@ -91,36 +103,66 @@ function TutorialRow({
                     />
                   </div>
                   <span className="shrink-0 text-2xs num text-subtle">
-                    {stats.readPages}/{tutorial.importedPages} 页
+                    已读 {stats.readPages}/{tutorial.importedPages} 页
                   </span>
                 </div>
+                <div className="mt-2 flex items-center gap-3">
+                  <span className="w-8 shrink-0 text-2xs text-subtle">练习</span>
+                  <div className="h-1 flex-1 overflow-hidden rounded-full bg-surface-3">
+                    <div
+                      className="h-full rounded-full bg-positive/70"
+                      style={{ width: `${answeredPct}%` }}
+                    />
+                  </div>
+                  <span className="shrink-0 text-2xs num text-subtle">
+                    已答 {stats.answeredExamples}/{tutorial.exampleCount} 题
+                  </span>
+                </div>
+                <p className="mt-1 text-2xs text-subtle">
+                  已导入 {tutorial.importedPages}/{tutorial.totalPages} 页 ·
+                  未导入页不计入未读
+                </p>
+
                 <div className="mt-3 flex flex-wrap gap-x-6 gap-y-1 text-2xs text-muted">
                   <span>
-                    教程已答{" "}
-                    <span className="num text-ink">{stats.answeredExamples}</span>
-                  </span>
-                  <span>
-                    最近答对{" "}
+                    首答正确率{" "}
                     <span className="num text-ink">
-                      {stats.latestCorrectExamples}
-                    </span>
-                  </span>
-                  <span>
-                    待复习{" "}
-                    <span className="num text-ink">{stats.reviewCount}</span>
-                  </span>
-                  <span>
-                    正确率{" "}
-                    <span className="num text-ink">
-                      {stats.accuracy === null
-                        ? "—"
-                        : `${(stats.accuracy * 100).toFixed(1)}%`}
+                      {formatRate(stats.firstAttemptAccuracy)}
                     </span>
                     <span className="ml-1 text-subtle">
-                      本机教程作答 · n={stats.answeredExamples}
+                      n={stats.firstAttemptSamples}
                     </span>
                   </span>
+                  <span>
+                    最近答对率{" "}
+                    <span className="num text-ink">
+                      {formatRate(stats.recentAccuracy)}
+                    </span>
+                    <span className="ml-1 text-subtle">
+                      n={stats.answeredExamples}
+                    </span>
+                  </span>
+                  <span>
+                    今天待复习{" "}
+                    <span className="num text-ink">{stats.reviewCount}</span> 题
+                  </span>
+                  <span className="text-subtle">
+                    已排期{" "}
+                    <span className="num text-ink">
+                      {stats.scheduledReviewCount}
+                    </span>{" "}
+                    题
+                  </span>
                 </div>
+                <p className="mt-1 text-2xs text-subtle">
+                  本机教程作答；首答与最近答对分开计数，n=0 显示 —。
+                </p>
+                {stats.firstAttemptSamples !== stats.answeredExamples ? (
+                  <p className="mt-1 text-2xs text-subtle">
+                    首答可追溯 {stats.firstAttemptSamples}/
+                    {stats.answeredExamples} 题：旧记录曾被截断，其余题不计入首答率。
+                  </p>
+                ) : null}
               </>
             )}
           </div>
@@ -326,7 +368,9 @@ export function TutorialHome({
           <h2 className="text-sm font-semibold text-ink">复习与回看</h2>
           <p className="mt-1 text-2xs leading-5 text-subtle">
             {ready
-              ? `全部教程：待复习 ${fullReview.totalPending} 道 · 收藏 ${fullReview.favorites.length} · 笔记 ${fullReview.notes.length} · 书签 ${fullReview.bookmarks.length}`
+              ? fullReview.totalDue === 0
+                ? `今天没有到期复习 · 已排期 ${fullReview.totalScheduled} 道 · 收藏 ${fullReview.favorites.length} · 笔记 ${fullReview.notes.length} · 书签 ${fullReview.bookmarks.length}`
+                : `今天待复习 ${fullReview.totalDue} 道 · 已排期 ${fullReview.totalScheduled} 道 · 收藏 ${fullReview.favorites.length} · 笔记 ${fullReview.notes.length} · 书签 ${fullReview.bookmarks.length}`
               : "正在读取本机学习记录…"}
           </p>
         </div>

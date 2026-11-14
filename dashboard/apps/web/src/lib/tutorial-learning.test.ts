@@ -5,17 +5,26 @@ import {
   buildTutorialStats,
   clearAnswerInProgress,
   clearAnswersInProgress,
+  clearErrorTagsInProgress,
   emptyProgress,
+  formatReviewDueLabel,
+  formatReviewScheduledLabel,
+  isReviewDue,
   latestAttempt,
   parseProgress,
   resolveContinuePage,
+  reviewDueAt,
   selectContinueTarget,
   setAnswerInProgress,
   setDraftInProgress,
+  setErrorTagsInProgress,
   summarizePageLearning,
   toggleExcludedKey,
   type TutorialLearningCatalog,
 } from "./tutorial-learning.ts";
+
+const NOW = 1_700_000_000_000;
+const DAY_MS = 24 * 60 * 60 * 1000;
 
 const CATALOG: TutorialLearningCatalog = {
   tutorials: [
@@ -115,18 +124,19 @@ const V1 = {
   },
 };
 
-test("迁移：空数据返回 v2 空态", () => {
+test("迁移：空数据返回 v3 空态（errorTags 为空对象）", () => {
   const progress = parseProgress(null);
-  assert.equal(progress.schemaVersion, 2);
+  assert.equal(progress.schemaVersion, 3);
   assert.equal(progress.lastPageId, null);
   assert.equal(progress.lastVisitedAt, null);
   assert.deepEqual(progress.attempts, {});
   assert.deepEqual(progress.drafts, {});
+  assert.deepEqual(progress.errorTags, {});
 });
 
-test("迁移：完整 v1 数据保留所有已知字段", () => {
+test("迁移：完整 v1 数据保留所有已知字段并补 errorTags", () => {
   const progress = parseProgress(JSON.stringify(V1));
-  assert.equal(progress.schemaVersion, 2);
+  assert.equal(progress.schemaVersion, 3);
   assert.equal(progress.lastPageId, "alpha-c1-p2");
   assert.deepEqual(progress.pages, V1.pages);
   assert.deepEqual(progress.answers, V1.answers);
@@ -134,7 +144,39 @@ test("迁移：完整 v1 数据保留所有已知字段", () => {
   assert.deepEqual(progress.favorites, V1.favorites);
   assert.deepEqual(progress.notes, V1.notes);
   assert.deepEqual(progress.annotations, V1.annotations);
+  assert.deepEqual(progress.errorTags, {});
   assert.equal(progress.drafts ? Object.keys(progress.drafts).length : -1, 0);
+});
+
+test("迁移：v2 数据无损升级到 v3", () => {
+  const v2 = {
+    schemaVersion: 2,
+    lastPageId: "alpha-c1-p2",
+    lastVisitedAt: 99,
+    pages: { "alpha-c1-p1": { readAt: 100, percent: 80 } },
+    answers: { "alpha-q1": { choice: "A", correct: false, at: 10 } },
+    attempts: {
+      "alpha-q1": [
+        { choice: "A", correct: false, at: 10, attempt: 1 },
+        { choice: "B", correct: true, at: 20, attempt: 2, durationMs: 12_000 },
+      ],
+    },
+    drafts: {},
+    bookmarks: ["alpha-c1-p1"],
+    favorites: ["alpha-q1"],
+    notes: { "alpha-arg": { text: "保留", updatedAt: 5 } },
+    annotations: {},
+  };
+  const progress = parseProgress(JSON.stringify(v2));
+  assert.equal(progress.schemaVersion, 3);
+  assert.equal(progress.lastVisitedAt, 99);
+  assert.deepEqual(progress.pages, v2.pages);
+  assert.deepEqual(progress.answers, v2.answers);
+  assert.deepEqual(progress.attempts, v2.attempts);
+  assert.deepEqual(progress.bookmarks, v2.bookmarks);
+  assert.deepEqual(progress.favorites, v2.favorites);
+  assert.deepEqual(progress.notes, v2.notes);
+  assert.deepEqual(progress.errorTags, {});
 });
 
 test("迁移：v1 answers 恰好补 1 条 attempt，保留 choice/correct/at", () => {
@@ -147,22 +189,25 @@ test("迁移：v1 answers 恰好补 1 条 attempt，保留 choice/correct/at", (
   assert.equal(progress.attempts["alpha-q2"]?.length, 1);
 });
 
-test("迁移：已 v2 不重复补 attempts", () => {
-  const progress = parseProgress(
-    JSON.stringify({
-      schemaVersion: 2,
-      lastPageId: null,
-      answers: {
-        "alpha-q1": { choice: "A", correct: false, at: 10 },
-      },
-      attempts: {},
-    }),
-  );
-  assert.deepEqual(progress.attempts, {});
+test("迁移：已 v2/v3 不重复补 attempts", () => {
+  for (const schemaVersion of [2, 3]) {
+    const progress = parseProgress(
+      JSON.stringify({
+        schemaVersion,
+        lastPageId: null,
+        answers: {
+          "alpha-q1": { choice: "A", correct: false, at: 10 },
+        },
+        attempts: {},
+      }),
+    );
+    assert.equal(progress.schemaVersion, 3);
+    assert.deepEqual(progress.attempts, {}, `v${schemaVersion}`);
+  }
 });
 
 test("迁移：坏 JSON 返回空态；坏字段不连带清空其他字段", () => {
-  assert.equal(parseProgress("{bad").schemaVersion, 2);
+  assert.equal(parseProgress("{bad").schemaVersion, 3);
   const progress = parseProgress(
     JSON.stringify({
       answers: { bad: { choice: 3 } },
@@ -175,6 +220,72 @@ test("迁移：坏 JSON 返回空态；坏字段不连带清空其他字段", ()
     "alpha-arg": { text: "保留", updatedAt: 1 },
   });
   assert.deepEqual(progress.favorites, ["alpha-q1"]);
+});
+
+test("v3：durationMs 只保留 (0, 30min]，坏值丢弃", () => {
+  const progress = parseProgress(
+    JSON.stringify({
+      schemaVersion: 3,
+      attempts: {
+        "alpha-q1": [
+          { choice: "A", correct: false, at: 1, attempt: 1, durationMs: 42_000 },
+          { choice: "B", correct: true, at: 2, attempt: 2, durationMs: 0 },
+          { choice: "B", correct: true, at: 3, attempt: 3, durationMs: -5 },
+          {
+            choice: "B",
+            correct: true,
+            at: 4,
+            attempt: 4,
+            durationMs: 30 * 60 * 1000 + 1,
+          },
+          { choice: "B", correct: true, at: 5, attempt: 5, durationMs: "12" },
+        ],
+      },
+    }),
+  );
+  const attempts = progress.attempts["alpha-q1"] ?? [];
+  assert.equal(attempts[0]?.durationMs, 42_000);
+  for (const attempt of attempts.slice(1)) {
+    assert.equal(attempt.durationMs, undefined);
+  }
+});
+
+test("v3：errorTags 只收白名单、去重；坏 updatedAt/空标签丢弃", () => {
+  const progress = parseProgress(
+    JSON.stringify({
+      schemaVersion: 3,
+      errorTags: {
+        "alpha-q1": {
+          tags: ["不会", "不会", "未知", "审题"],
+          updatedAt: 10,
+        },
+        "alpha-q2": { tags: ["未知"], updatedAt: 11 },
+        "alpha-q3": { tags: ["计算"], updatedAt: "later" },
+        "alpha-arg": { tags: ["粗心"] },
+      },
+    }),
+  );
+  assert.deepEqual(progress.errorTags, {
+    "alpha-q1": { tags: ["不会", "审题"], updatedAt: 10 },
+  });
+});
+
+test("v3：attempts 保留第 1 条 + 最近 19 条，首答不丢", () => {
+  const raw = Array.from({ length: 25 }, (_, index) => ({
+    choice: "A",
+    correct: index !== 0,
+    at: 1000 + index,
+    attempt: index + 1,
+  }));
+  const progress = parseProgress(
+    JSON.stringify({ schemaVersion: 3, attempts: { "alpha-q1": raw } }),
+  );
+  const attempts = progress.attempts["alpha-q1"] ?? [];
+  assert.equal(attempts.length, 20);
+  assert.equal(attempts[0]?.attempt, 1);
+  assert.equal(attempts[0]?.correct, false);
+  assert.equal(attempts[1]?.attempt, 7);
+  assert.equal(attempts[attempts.length - 1]?.attempt, 25);
 });
 
 test("重做：只清 answers/drafts，attempts 保留", () => {
@@ -200,7 +311,7 @@ test("重做：只清 answers/drafts，attempts 保留", () => {
   assert.equal(cleared.attempts["alpha-q1"]?.length, 1);
 });
 
-test("attempts：同一 block 最多保留最近 20 条，序号继续递增", () => {
+test("attempts：保留第 1 条 + 最近 19 条，序号继续递增", () => {
   let progress = emptyProgress();
   for (let index = 1; index <= 25; index += 1) {
     progress = setAnswerInProgress(progress, "alpha-q1", {
@@ -211,7 +322,8 @@ test("attempts：同一 block 最多保留最近 20 条，序号继续递增", (
   }
   const attempts = progress.attempts["alpha-q1"] ?? [];
   assert.equal(attempts.length, 20);
-  assert.equal(attempts[0]?.attempt, 6);
+  assert.equal(attempts[0]?.attempt, 1);
+  assert.equal(attempts[1]?.attempt, 7);
   assert.equal(attempts[attempts.length - 1]?.attempt, 25);
   assert.equal(latestAttempt(progress, "alpha-q1")?.correct, true);
 });
@@ -271,35 +383,172 @@ test("续学：选择最近访问教程；无记录时第一套可用教程", ()
   assert.equal(first?.isContinue, false);
 });
 
-test("统计：argument 块进入待复习，但不进例题正确率分母", () => {
+test("统计：argument 块进入到期队列，但不进例题正确率分母", () => {
   let progress = setAnswerInProgress(emptyProgress(), "alpha-q1", {
     choice: "A",
     correct: false,
-    at: 1,
+    at: NOW - 3000,
   });
   progress = setAnswerInProgress(progress, "alpha-arg", {
     choice: "[[a,premise]]",
     correct: true,
-    at: 2,
+    at: NOW - 2000,
   });
-  const stats = buildTutorialStats(CATALOG.tutorials[0]!, progress);
+  const stats = buildTutorialStats(CATALOG.tutorials[0]!, progress, NOW);
   assert.equal(stats.answeredExamples, 1);
+  assert.equal(stats.firstAttemptCorrectExamples, 0);
+  assert.equal(stats.firstAttemptSamples, 1);
+  assert.equal(stats.firstAttemptAccuracy, 0);
   assert.equal(stats.latestCorrectExamples, 0);
+  assert.equal(stats.recentAccuracy, 0);
   assert.equal(stats.accuracy, 0);
+  // q1 错误立即到期；arg 正确 streak=1 → NOW+3d，未到期
   assert.equal(stats.reviewCount, 1);
+  assert.equal(stats.scheduledReviewCount, 1);
+  assert.equal(stats.latestWrongCount, 1);
 
   const onlyArgument = setAnswerInProgress(emptyProgress(), "alpha-arg", {
     choice: "[[a,premise]]",
     correct: false,
-    at: 3,
+    at: NOW - 1000,
   });
   const argumentStats = buildTutorialStats(
     CATALOG.tutorials[0]!,
     onlyArgument,
+    NOW,
   );
   assert.equal(argumentStats.answeredExamples, 0);
+  assert.equal(argumentStats.firstAttemptAccuracy, null);
   assert.equal(argumentStats.accuracy, null);
   assert.equal(argumentStats.reviewCount, 1);
+  assert.equal(argumentStats.scheduledReviewCount, 0);
+});
+
+test("统计：首答正确率与最近答对率分开；首答丢失时不计入 n", () => {
+  let progress = emptyProgress();
+  // q1 首答错、最近一次对
+  progress = setAnswerInProgress(progress, "alpha-q1", {
+    choice: "A",
+    correct: false,
+    at: NOW - 5000,
+  });
+  progress = setAnswerInProgress(progress, "alpha-q1", {
+    choice: "B",
+    correct: true,
+    at: NOW - 4000,
+  });
+  // q2 首答对
+  progress = setAnswerInProgress(progress, "alpha-q2", {
+    choice: "C",
+    correct: true,
+    at: NOW - 3000,
+  });
+  let stats = buildTutorialStats(CATALOG.tutorials[0]!, progress, NOW);
+  assert.equal(stats.answeredExamples, 2);
+  assert.equal(stats.firstAttemptCorrectExamples, 1);
+  assert.equal(stats.firstAttemptSamples, 2);
+  assert.equal(stats.firstAttemptAccuracy, 0.5);
+  assert.equal(stats.latestCorrectExamples, 2);
+  assert.equal(stats.recentAccuracy, 1);
+
+  // 模拟旧 v2 已被截断的块：attempt 序号从 7 开始，首答不可追溯
+  progress.attempts["alpha-q3"] = [
+    { choice: "A", correct: true, at: NOW - 2000, attempt: 7 },
+  ];
+  stats = buildTutorialStats(CATALOG.tutorials[0]!, progress, NOW);
+  assert.equal(stats.answeredExamples, 3);
+  assert.equal(stats.firstAttemptSamples, 2);
+  assert.equal(stats.firstAttemptCorrectExamples, 1);
+  assert.equal(stats.firstAttemptAccuracy, 0.5);
+});
+
+test("统计：孤儿 page 不计入 readPages", () => {
+  const progress = emptyProgress();
+  progress.pages["alpha-c1-p1"] = { readAt: NOW, percent: 100 };
+  progress.pages["deleted-page"] = { readAt: NOW, percent: 100 };
+  const stats = buildTutorialStats(CATALOG.tutorials[0]!, progress, NOW);
+  assert.equal(stats.readPages, 1);
+  assert.equal(stats.orphanReadPages, 1);
+});
+
+test("调度：无 attempts→null；错误立即到期；正确 3/7/14 天", () => {
+  assert.equal(reviewDueAt([]), null);
+  assert.equal(
+    reviewDueAt([{ choice: "A", correct: false, at: NOW, attempt: 1 }]),
+    NOW,
+  );
+  assert.equal(
+    reviewDueAt([{ choice: "A", correct: true, at: NOW, attempt: 1 }]),
+    NOW + 3 * DAY_MS,
+  );
+  assert.equal(
+    reviewDueAt([
+      { choice: "A", correct: true, at: NOW - DAY_MS, attempt: 1 },
+      { choice: "A", correct: true, at: NOW, attempt: 2 },
+    ]),
+    NOW + 7 * DAY_MS,
+  );
+  assert.equal(
+    reviewDueAt([
+      { choice: "A", correct: true, at: NOW - 2 * DAY_MS, attempt: 1 },
+      { choice: "A", correct: true, at: NOW - DAY_MS, attempt: 2 },
+      { choice: "A", correct: true, at: NOW, attempt: 3 },
+    ]),
+    NOW + 14 * DAY_MS,
+  );
+  assert.equal(
+    reviewDueAt([
+      { choice: "A", correct: false, at: NOW - 3 * DAY_MS, attempt: 1 },
+      { choice: "A", correct: true, at: NOW, attempt: 2 },
+    ]),
+    NOW + 3 * DAY_MS,
+  );
+});
+
+test("调度：isReviewDue 边界 = dueAt ≤ now", () => {
+  assert.equal(isReviewDue(null, NOW), false);
+  assert.equal(isReviewDue(NOW + 1, NOW), false);
+  assert.equal(isReviewDue(NOW, NOW), true);
+  assert.equal(isReviewDue(NOW - 1, NOW), true);
+  assert.equal(isReviewDue(Number.NaN, NOW), false);
+});
+
+test("错因：写入选白名单/去重；空标签清空；不影响 attempts 与正确率", () => {
+  let progress = setAnswerInProgress(emptyProgress(), "alpha-q1", {
+    choice: "A",
+    correct: false,
+    at: NOW - 1000,
+  });
+  progress = setErrorTagsInProgress(
+    progress,
+    "alpha-q1",
+    ["不会", "不会", "审题"],
+    NOW,
+  );
+  assert.deepEqual(progress.errorTags["alpha-q1"], {
+    tags: ["不会", "审题"],
+    updatedAt: NOW,
+  });
+  const stats = buildTutorialStats(CATALOG.tutorials[0]!, progress, NOW);
+  assert.equal(stats.answeredExamples, 1);
+  assert.equal(stats.firstAttemptAccuracy, 0);
+  assert.equal(progress.attempts["alpha-q1"]?.length, 1);
+  assert.equal(progress.answers["alpha-q1"]?.correct, false);
+
+  const cleared = clearErrorTagsInProgress(progress, "alpha-q1");
+  assert.equal(cleared.errorTags["alpha-q1"], undefined);
+
+  const emptied = setErrorTagsInProgress(progress, "alpha-q1", [], NOW);
+  assert.equal(emptied.errorTags["alpha-q1"], undefined);
+});
+
+test("到期文案：Asia/Shanghai 今天/逾期/下次", () => {
+  assert.equal(formatReviewDueLabel(NOW, NOW), "到期：今天");
+  assert.equal(
+    formatReviewDueLabel(NOW - 2 * DAY_MS, NOW),
+    "到期：已逾期 2 天",
+  );
+  assert.equal(formatReviewScheduledLabel(NOW + 3 * DAY_MS, NOW), "下次：3 天后");
 });
 
 test("本页状态：已答/待答/最近答错/下一未答", () => {
@@ -324,24 +573,122 @@ test("本页状态：已答/待答/最近答错/下一未答", () => {
   assert.equal(summary.nextBlockId, "alpha-q2");
 });
 
-test("复习：待复习/收藏/笔记/书签深链与 orphan", () => {
+test("复习：待复习/已排期/收藏/笔记/书签深链与 orphan", () => {
   const progress = parseProgress(JSON.stringify(V1));
-  progress.attempts["deleted-q"] = [
-    { choice: "A", correct: false, at: 9, attempt: 1 },
+  progress.attempts["alpha-q1"] = [
+    { choice: "A", correct: false, at: NOW - 3000, attempt: 1 },
   ];
-  const review = buildReviewCollection(CATALOG, { alpha: progress });
+  progress.attempts["alpha-q2"] = [
+    { choice: "B", correct: true, at: NOW - 2000, attempt: 1 },
+  ];
+  progress.attempts["deleted-q"] = [
+    { choice: "A", correct: false, at: NOW - 1000, attempt: 1 },
+  ];
+  const review = buildReviewCollection(CATALOG, { alpha: progress }, NOW);
+  assert.equal(review.due.length, 1);
   assert.equal(review.pending.length, 1);
+  assert.equal(review.pending, review.due);
   assert.equal(
     review.pending[0]?.href,
     "/tutorials/alpha/alpha-c1-p1#tutorial-block-alpha-q1",
   );
+  assert.equal(review.pending[0]?.dueAt, NOW - 3000);
+  assert.deepEqual(review.pending[0]?.errorTags, []);
+  assert.equal(review.scheduled.length, 1);
+  assert.equal(review.scheduled[0]?.blockId, "alpha-q2");
+  assert.equal(review.scheduled[0]?.dueAt, NOW - 2000 + 3 * DAY_MS);
   assert.equal(review.favorites.length, 1);
   assert.equal(review.notes.length, 1);
   assert.equal(review.bookmarks.length, 1);
   assert.equal(review.orphan.length, 1);
   assert.equal(review.orphan[0]?.orphanId, "deleted-q");
   assert.equal(review.orphan[0]?.href, null);
+  assert.equal(review.totalDue, 2);
+  assert.equal(review.totalScheduled, 1);
   assert.equal(review.totalPending, 2);
+});
+
+test("复习：错因随条目带出，且不改变到期判断", () => {
+  let progress = setAnswerInProgress(emptyProgress(), "alpha-q1", {
+    choice: "A",
+    correct: false,
+    at: NOW - 1000,
+  });
+  const before = buildReviewCollection(CATALOG, { alpha: progress }, NOW);
+  progress = setErrorTagsInProgress(progress, "alpha-q1", ["计算"], NOW);
+  const after = buildReviewCollection(CATALOG, { alpha: progress }, NOW);
+  assert.deepEqual(after.pending[0]?.errorTags, ["计算"]);
+  assert.equal(after.pending[0]?.dueAt, before.pending[0]?.dueAt);
+  assert.equal(after.totalDue, before.totalDue);
+});
+
+test("复习：已超期的正确题进入待复习；未来到期进入已排期", () => {
+  let progress = setAnswerInProgress(emptyProgress(), "alpha-q1", {
+    choice: "A",
+    correct: true,
+    at: NOW - 4 * DAY_MS,
+  });
+  let review = buildReviewCollection(CATALOG, { alpha: progress }, NOW);
+  assert.equal(review.due.length, 1);
+  assert.equal(review.scheduled.length, 0);
+
+  progress = setAnswerInProgress(progress, "alpha-q1", {
+    choice: "A",
+    correct: true,
+    at: NOW,
+  });
+  review = buildReviewCollection(CATALOG, { alpha: progress }, NOW);
+  assert.equal(review.due.length, 0);
+  assert.equal(review.scheduled.length, 1);
+  assert.equal(review.scheduled[0]?.dueAt, NOW + 7 * DAY_MS);
+});
+
+test("申论教程（moduleName=null）不走 due/scheduled，只看最近答错", () => {
+  const shenlunCatalog: TutorialLearningCatalog = {
+    tutorials: [
+      {
+        ...CATALOG.tutorials[0]!,
+        tutorialKey: "shenlun-method",
+        moduleName: null,
+      },
+    ],
+  };
+  let progress = setAnswerInProgress(emptyProgress(), "alpha-q1", {
+    choice: "A",
+    correct: true,
+    at: NOW - 10 * DAY_MS,
+  });
+  let stats = buildTutorialStats(
+    shenlunCatalog.tutorials[0]!,
+    progress,
+    NOW,
+  );
+  let review = buildReviewCollection(
+    shenlunCatalog,
+    { "shenlun-method": progress },
+    NOW,
+  );
+  assert.equal(stats.reviewCount, 0);
+  assert.equal(stats.scheduledReviewCount, 0);
+  assert.equal(review.due.length, 0);
+  assert.equal(review.scheduled.length, 0);
+
+  progress = setAnswerInProgress(progress, "alpha-q1", {
+    choice: "B",
+    correct: false,
+    at: NOW - 1000,
+  });
+  stats = buildTutorialStats(shenlunCatalog.tutorials[0]!, progress, NOW);
+  review = buildReviewCollection(
+    shenlunCatalog,
+    { "shenlun-method": progress },
+    NOW,
+  );
+  assert.equal(stats.reviewCount, 1);
+  assert.equal(stats.scheduledReviewCount, 0);
+  assert.equal(review.due.length, 1);
+  assert.equal(review.due[0]?.dueAt, null);
+  assert.equal(review.scheduled.length, 0);
 });
 
 test("formatTutorialTime：无时间不伪造", async () => {

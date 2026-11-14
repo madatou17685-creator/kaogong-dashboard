@@ -200,12 +200,138 @@ export const tutorialGroup = createTutorialGroup({
   primarySkips: true,
 });
 
+/** 允许没有考点映射的页面：必须是总结/复盘页，并在 YAN-24 detail 里列出理由 */
+const YANYU_UNMAPPED_SUMMARY_PAGES: Record<string, string> = {
+  "yanyu-c12-p2": "十二箭总结/复盘页",
+};
+
 /** 张弓言语十二箭（T10.1 起） */
 export const yanyuGroup = createTutorialGroup({
   key: "yanyu",
   prefix: "YAN",
   label: "言语",
   hint: "npm run tutorial:build -- --tutorial yanyu --all",
+  extraChecks: [
+    {
+      id: "YAN-23",
+      name: "考点路径都在 keypoint_catalog",
+      run: async (): Promise<CheckResult> => {
+        const definition = getTutorialDefinition("yanyu");
+        if (!definition) {
+          return { ok: false, detail: "registry 里没有 yanyu" };
+        }
+        const paths = [...new Set(Object.values(definition.keypoints).flat())];
+        if (paths.length === 0) {
+          return { ok: false, detail: "yanyu-keypoints.ts 没有任何映射" };
+        }
+        const opened = await openReadOnlyDb();
+        if (!opened.db) {
+          return {
+            ok: true,
+            skipped: true,
+            detail: `skip: 只读库不可用（${opened.error ?? "unknown"}）`,
+          };
+        }
+        try {
+          const placeholders = paths.map(() => "?").join(", ");
+          const rows = opened.db
+            .prepare(
+              `SELECT path FROM keypoint_catalog WHERE path IN (${placeholders})`,
+            )
+            .all(...paths) as unknown as Array<{ path: string }>;
+          const known = new Set(rows.map((row) => row.path));
+          const missing = paths.filter((item) => !known.has(item));
+          if (missing.length > 0) {
+            return {
+              ok: false,
+              detail: `keypoint_catalog 缺少：${missing.join("；")}`,
+              repro: `sqlite3 data/fenbi.db "SELECT path FROM keypoint_catalog WHERE path IN ('${missing.join("','")}')"`,
+            };
+          }
+          return {
+            ok: true,
+            detail: `${paths.length} 条路径全部存在（${paths
+              .map((item) => item.split(" > ").at(-1))
+              .join("、")}）`,
+          };
+        } finally {
+          opened.db.close();
+        }
+      },
+    },
+    {
+      id: "YAN-24",
+      name: "至少 27/29 页有映射，未映射只允许总结页",
+      run: async (): Promise<CheckResult> => {
+        const definition = getTutorialDefinition("yanyu");
+        if (!definition) {
+          return { ok: false, detail: "registry 里没有 yanyu" };
+        }
+        const index = loadTutorialIndex(tutorialContentDir(definition));
+        if (!index || index.pages.length === 0) {
+          return {
+            ok: true,
+            skipped: true,
+            detail: "skip: 言语内容未导入",
+          };
+        }
+        const pageIds = index.pages.map((page) => page.id);
+        const knownPages = new Set(pageIds);
+        const problems: string[] = [];
+
+        const unknown = Object.keys(definition.keypoints).filter(
+          (pageId) => !knownPages.has(pageId),
+        );
+        if (unknown.length > 0) {
+          problems.push(`映射引用了不存在的页面：${unknown.join("、")}`);
+        }
+        const emptyPaths = Object.entries(definition.keypoints)
+          .filter(([, paths]) => paths.length === 0)
+          .map(([pageId]) => pageId);
+        if (emptyPaths.length > 0) {
+          problems.push(`映射为空数组：${emptyPaths.join("、")}`);
+        }
+
+        const mapped = pageIds.filter(
+          (pageId) => (definition.keypoints[pageId]?.length ?? 0) > 0,
+        );
+        const unmapped = pageIds.filter(
+          (pageId) => (definition.keypoints[pageId]?.length ?? 0) === 0,
+        );
+        const notSummary = unmapped.filter(
+          (pageId) => !(pageId in YANYU_UNMAPPED_SUMMARY_PAGES),
+        );
+        if (notSummary.length > 0) {
+          problems.push(
+            `未映射页不是总结/复盘页：${notSummary.join("、")}`,
+          );
+        }
+        if (mapped.length < 27) {
+          problems.push(`有映射的页 ${mapped.length}/${pageIds.length}，期望 ≥27`);
+        }
+        if (problems.length > 0) {
+          return {
+            ok: false,
+            detail: problems.join("；"),
+            repro: "npm run tutorial:verify -- --tutorial yanyu",
+          };
+        }
+        const unmappedText =
+          unmapped.length > 0
+            ? unmapped
+                .map(
+                  (pageId) =>
+                    `${pageId}（${YANYU_UNMAPPED_SUMMARY_PAGES[pageId]}）`,
+                )
+                .join("、")
+            : "无";
+        return {
+          ok: true,
+          detail: `${mapped.length}/${pageIds.length} 页有考点映射；未映射：${unmappedText}`,
+        };
+      },
+    },
+  ],
 });
 
 /**
@@ -2187,7 +2313,7 @@ export const m15Group: CheckGroup = {
       run: async (): Promise<CheckResult> => {
         const progress = parseProgress(JSON.stringify(M15_V1));
         const problems: string[] = [];
-        if (progress.schemaVersion !== 2) problems.push("schemaVersion != 2");
+        if (progress.schemaVersion !== 3) problems.push("schemaVersion != 3");
         if (progress.lastPageId !== "m15-p2") problems.push("lastPageId 丢失");
         if (progress.pages["m15-p1"]?.percent !== 100) {
           problems.push("pages 丢失");
@@ -2241,6 +2367,9 @@ export const m15Group: CheckGroup = {
         const redone = clearAnswerInProgress(progress, "m15-q1");
         const problems: string[] = [];
         if (attempts.length !== 20) problems.push(`attempts=${attempts.length}`);
+        if (attempts[0]?.attempt !== 1) {
+          problems.push("首答 attempt 未保留");
+        }
         if (attempts[attempts.length - 1]?.attempt !== 25) {
           problems.push("最新 attempt 序号不是 25");
         }
@@ -2260,7 +2389,7 @@ export const m15Group: CheckGroup = {
         return {
           ok: true,
           detail:
-            "25 次提交只保留最近 20 条（序号 6–25）；重做只清 answers，attempts 仍 20 条",
+            "25 次提交保留第 1 条 + 最近 19 条（序号 1,7–25）；重做只清 answers，attempts 仍 20 条",
         };
       },
     },
@@ -2371,16 +2500,24 @@ export const m15Group: CheckGroup = {
           return { ok: false, detail: "M15 fixture 缺少教程" };
         }
         let progress = parseProgress(JSON.stringify(M15_V1));
+        const now = Date.now();
+        // M34：待复习改为 due 调度；把 1970 时间戳改成 now 相对，断言值不变。
+        progress.attempts["m15-q1"] = [
+          { choice: "A", correct: false, at: now - 3000, attempt: 1 },
+        ];
+        progress.attempts["m15-q2"] = [
+          { choice: "B", correct: true, at: now - 2000, attempt: 1 },
+        ];
         progress = setAnswerInProgress(progress, "m15-arg", {
           choice: "[[a,premise]]",
           correct: true,
-          at: 30,
+          at: now - 1000,
         });
         progress.attempts["deleted-q"] = [
-          { choice: "A", correct: false, at: 31, attempt: 1 },
+          { choice: "A", correct: false, at: now - 500, attempt: 1 },
         ];
-        const stats = buildTutorialStats(tutorial, progress);
-        const review = buildReviewCollection(catalog, { m15: progress });
+        const stats = buildTutorialStats(tutorial, progress, now);
+        const review = buildReviewCollection(catalog, { m15: progress }, now);
         let pageProgress = setAnswerInProgress(emptyProgress(), "m15-q1", {
           choice: "A",
           correct: false,
@@ -2399,19 +2536,28 @@ export const m15Group: CheckGroup = {
         if (stats.answeredExamples !== 2) {
           problems.push(`例题已答=${stats.answeredExamples}`);
         }
+        if (stats.firstAttemptAccuracy !== 0.5) {
+          problems.push(`首答正确率=${stats.firstAttemptAccuracy}`);
+        }
         if (stats.latestCorrectExamples !== 1) {
           problems.push(`最近答对=${stats.latestCorrectExamples}`);
         }
-        if (stats.accuracy !== 0.5) problems.push(`正确率=${stats.accuracy}`);
+        if (stats.accuracy !== 0.5) problems.push(`最近答对率=${stats.accuracy}`);
         if (stats.reviewCount !== 1) problems.push(`待复习=${stats.reviewCount}`);
-        if (review.pending.length !== 1) problems.push("待复习列表不匹配");
+        if (stats.scheduledReviewCount !== 2) {
+          problems.push(`已排期=${stats.scheduledReviewCount}`);
+        }
+        if (review.due.length !== 1) problems.push("待复习列表不匹配");
+        if (review.scheduled.length !== 2) problems.push("已排期列表不匹配");
         if (review.favorites.length !== 1) problems.push("收藏列表不匹配");
         if (review.notes.length !== 1) problems.push("笔记列表不匹配");
         if (review.bookmarks.length !== 1) problems.push("书签列表不匹配");
         if (review.orphan.length !== 1 || review.orphan[0]?.href !== null) {
           problems.push("orphan 未单独保留或生成了死链");
         }
-        if (review.totalPending !== 2) problems.push("待复习总数不匹配");
+        if (review.totalDue !== 2) problems.push("待复习总数不匹配");
+        if (review.totalScheduled !== 2) problems.push("已排期总数不匹配");
+        if (review.totalPending !== 2) problems.push("兼容 totalPending 不匹配");
         if (page.answered !== 2 || page.nextBlockId !== "m15-q2") {
           problems.push("本页状态/下一未答不匹配");
         }
@@ -2425,7 +2571,7 @@ export const m15Group: CheckGroup = {
         return {
           ok: true,
           detail:
-            "待复习 1 + orphan 1；收藏/笔记/书签各 1；argument 不进例题分母；本页下一未答=m15-q2",
+            "待复习 1 + orphan 1；已排期 2（q2/arg）；首答/最近答对率均 0.5；收藏/笔记/书签各 1；argument 不进例题分母；本页下一未答=m15-q2",
         };
       },
     },

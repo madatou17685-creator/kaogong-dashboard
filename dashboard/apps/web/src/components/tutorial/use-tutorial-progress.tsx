@@ -13,14 +13,17 @@ import type { TutorialAnnotation, TutorialStroke } from "@/lib/annotation/ink";
 import {
   clearAnswerInProgress,
   clearAnswersInProgress,
+  clearErrorTagsInProgress,
   emptyProgress,
   markPageReadInProgress,
   parseProgress,
   recordPageVisit,
   setAnswerInProgress,
   setDraftInProgress,
+  setErrorTagsInProgress,
   type TutorialAnswer,
   type TutorialDraft,
+  type TutorialErrorTag,
   type TutorialProgress,
 } from "@/lib/tutorial-learning";
 
@@ -29,15 +32,17 @@ export type {
   TutorialAnswer,
   TutorialAttempt,
   TutorialDraft,
+  TutorialErrorTag,
   TutorialProgress,
 } from "@/lib/tutorial-learning";
 
 /**
- * 教程进度（T9.8 / T10.1 / M15.1）
+ * 教程进度（T9.8 / T10.1 / M15.1 / M34.1）
  *
  * localStorage key: kg:tutorial:v1:{tutorialKey}
  * 资料分析仍是 kg:tutorial:v1:ziliaofenxi，旧进度可读。
- * 内部 schema v2：answers 是当前状态，attempts 是历史；重做不清历史。
+ * 内部 schema v3：answers 是当前状态，attempts 是历史（首条 + 最近 19 条），
+ * errorTags 是错因；重做不清历史/错因。
  * 只存个人学习状态，不写数据库、不上传。
  */
 
@@ -76,6 +81,9 @@ interface TutorialProgressValue {
   toggleBookmark: (pageId: string) => void;
   toggleFavorite: (blockId: string) => void;
   setNote: (blockId: string, text: string) => void;
+  /** 写入/覆盖错因；空数组等同清空 */
+  setErrorTags: (blockId: string, tags: readonly TutorialErrorTag[]) => void;
+  clearErrorTags: (blockId: string) => void;
   setAnnotation: (
     blockId: string,
     strokes: TutorialStroke[],
@@ -174,6 +182,17 @@ export function TutorialProgressProvider({
     });
   }, []);
 
+  const setErrorTags = useCallback(
+    (blockId: string, tags: readonly TutorialErrorTag[]) => {
+      setProgress((prev) => setErrorTagsInProgress(prev, blockId, tags));
+    },
+    [],
+  );
+
+  const clearErrorTags = useCallback((blockId: string) => {
+    setProgress((prev) => clearErrorTagsInProgress(prev, blockId));
+  }, []);
+
   const setAnnotation = useCallback(
     (blockId: string, strokes: TutorialStroke[], aspect?: number) => {
       setProgress((prev) => {
@@ -214,6 +233,8 @@ export function TutorialProgressProvider({
       toggleBookmark,
       toggleFavorite,
       setNote,
+      setErrorTags,
+      clearErrorTags,
       setAnnotation,
       exportProgress,
     }),
@@ -229,6 +250,8 @@ export function TutorialProgressProvider({
       toggleBookmark,
       toggleFavorite,
       setNote,
+      setErrorTags,
+      clearErrorTags,
       setAnnotation,
       exportProgress,
     ],
