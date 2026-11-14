@@ -1,0 +1,77 @@
+{
+  "pageId": "ziliaofenxi-c15-p1",
+  "patches": [
+    {
+      "blockId": "ziliaofenxi-c15-p1-example-same-growth",
+      "set": {
+        "isRealQuestion": false,
+        "source": "练习题·来源待考",
+        "title": "例题：分子分母增速相同"
+      }
+    },
+    {
+      "blockId": "ziliaofenxi-c15-p1-example-sales-zero-volume-ten",
+      "set": {
+        "isRealQuestion": false,
+        "source": "练习题·来源待考",
+        "title": "例题：销售额不增、销量增长"
+      }
+    },
+    {
+      "blockId": "ziliaofenxi-c15-p1-example-sales-ten-volume-twenty-one",
+      "set": {
+        "isRealQuestion": false,
+        "source": "练习题·来源待考",
+        "title": "例题：销量增速更高"
+      }
+    },
+    {
+      "blockId": "ziliaofenxi-c15-p1-example-sales-high-volume-low",
+      "set": {
+        "isRealQuestion": false,
+        "source": "练习题·来源待考",
+        "title": "例题：销售额增速更高"
+      }
+    },
+    {
+      "blockId": "ziliaofenxi-c15-p1-q-west-house-price",
+      "set": {
+        "isRealQuestion": false,
+        "source": "练习题·来源待考",
+        "title": "练习：西部地区商品房销售价格"
+      }
+    },
+    {
+      "blockId": "ziliaofenxi-c15-p1-q-vocational-school",
+      "set": {
+        "isRealQuestion": false,
+        "source": "练习题·来源待考",
+        "title": "练习：民办中职平均在校生"
+      }
+    },
+    {
+      "blockId": "ziliaofenxi-c15-p1-q-shenzhen-autumn-share",
+      "set": {
+        "isRealQuestion": true,
+        "source": "真题·2014深圳",
+        "title": "真题：深圳秋粮占比"
+      }
+    },
+    {
+      "blockId": "ziliaofenxi-c15-p1-q-medicine-mom",
+      "set": {
+        "isRealQuestion": false,
+        "source": "练习题·来源待考",
+        "title": "练习：基期环比增速"
+      }
+    },
+    {
+      "blockId": "ziliaofenxi-c15-p1-q-iron-ore-q4-trend",
+      "set": {
+        "isRealQuestion": false,
+        "source": "练习题·来源待考",
+        "title": "练习：铁矿石环比趋势"
+      }
+    }
+  ]
+}

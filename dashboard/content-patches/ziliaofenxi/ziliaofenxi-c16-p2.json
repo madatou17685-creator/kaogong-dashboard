@@ -1,0 +1,61 @@
+{
+  "pageId": "ziliaofenxi-c16-p2",
+  "patches": [
+    {
+      "blockId": "c16-p2-q1",
+      "set": {
+        "isRealQuestion": true,
+        "source": "真题·2021上海",
+        "title": "例题：城镇化率混合"
+      }
+    },
+    {
+      "blockId": "c16-p2-q2",
+      "set": {
+        "isRealQuestion": false,
+        "source": "练习题·来源待考",
+        "title": "例题：儿童日平均使用电子产品用时"
+      }
+    },
+    {
+      "blockId": "c16-p2-income-ratio",
+      "set": {
+        "isRealQuestion": false,
+        "source": "练习题·来源待考",
+        "title": "例题：城镇居民与农村居民人数比"
+      }
+    },
+    {
+      "blockId": "c16-p2-complete-support-rate",
+      "set": {
+        "isRealQuestion": true,
+        "source": "真题·2016江苏",
+        "title": "例题：受访女性市民人数占比"
+      }
+    },
+    {
+      "blockId": "c16-p2-phone-base-ratio",
+      "set": {
+        "isRealQuestion": false,
+        "source": "练习题·来源待考",
+        "title": "例题：手机市场出货量基期比"
+      }
+    },
+    {
+      "blockId": "c16-p2-q3",
+      "set": {
+        "isRealQuestion": true,
+        "source": "真题·2015江苏",
+        "title": "例题：全国城镇居民人数占比"
+      }
+    },
+    {
+      "blockId": "c16-p2-medicine-quarter-growth",
+      "set": {
+        "isRealQuestion": false,
+        "source": "练习题·来源待考",
+        "title": "例题：中式成药第四季度出口金额增速"
+      }
+    }
+  ]
+}

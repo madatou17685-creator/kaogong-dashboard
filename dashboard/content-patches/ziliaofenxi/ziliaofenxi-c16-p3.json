@@ -1,0 +1,21 @@
+{
+  "pageId": "ziliaofenxi-c16-p3",
+  "patches": [
+    {
+      "blockId": "c16-p3-xinjiang-intro-example",
+      "set": {
+        "isRealQuestion": false,
+        "source": "练习题·来源待考",
+        "title": "例题：新疆外贸进出口总值"
+      }
+    },
+    {
+      "blockId": "c16-p3-complete-meat-example",
+      "set": {
+        "isRealQuestion": true,
+        "source": "真题·2024江苏泰州",
+        "title": "例题：牛羊禽肉产量增速"
+      }
+    }
+  ]
+}

@@ -1,0 +1,45 @@
+{
+  "pageId": "ziliaofenxi-c15-p2",
+  "patches": [
+    {
+      "blockId": "ziliaofenxi-c15-p2-example",
+      "set": {
+        "isRealQuestion": false,
+        "source": "练习题·来源待考",
+        "title": "例题：补正后比较大小"
+      }
+    },
+    {
+      "blockId": "ziliaofenxi-c15-p2-example-4800-reversal",
+      "set": {
+        "isRealQuestion": false,
+        "source": "练习题·来源待考",
+        "title": "例题：补正后反超"
+      }
+    },
+    {
+      "blockId": "ziliaofenxi-c15-p2-q-culture-highest",
+      "set": {
+        "isRealQuestion": false,
+        "source": "练习题·来源待考",
+        "title": "练习：2017年上半年营业收入最高行业"
+      }
+    },
+    {
+      "blockId": "ziliaofenxi-c15-p2-q-books-export-rank",
+      "set": {
+        "isRealQuestion": false,
+        "source": "练习题·来源待考",
+        "title": "练习：2010年图书出口额排序"
+      }
+    },
+    {
+      "blockId": "ziliaofenxi-c15-p2-q-jiangsu-export-rank",
+      "set": {
+        "isRealQuestion": false,
+        "source": "练习题·来源待考",
+        "title": "练习：2012年江苏出口额排序"
+      }
+    }
+  ]
+}

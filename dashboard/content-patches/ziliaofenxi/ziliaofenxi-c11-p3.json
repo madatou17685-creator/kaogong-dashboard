@@ -1,0 +1,54 @@
+{
+  "pageId": "ziliaofenxi-c11-p3",
+  "patches": [
+    {
+      "blockId": "ziliaofenxi-c11-p3-q-education",
+      "set": {
+        "isRealQuestion": false,
+        "source": "练习题·来源待考"
+      }
+    },
+    {
+      "blockId": "ziliaofenxi-c11-p3-q-northeast-investment",
+      "set": {
+        "isRealQuestion": false,
+        "source": "练习题·来源待考"
+      }
+    },
+    {
+      "blockId": "ziliaofenxi-c11-p3-q-land-turnover",
+      "set": {
+        "isRealQuestion": false,
+        "source": "练习题·来源待考"
+      }
+    },
+    {
+      "blockId": "ziliaofenxi-c11-p3-q-passenger-distance",
+      "set": {
+        "isRealQuestion": false,
+        "source": "练习题·来源待考"
+      }
+    },
+    {
+      "blockId": "ziliaofenxi-c11-p3-q-profit-interval",
+      "set": {
+        "isRealQuestion": false,
+        "source": "练习题·来源待考"
+      }
+    },
+    {
+      "blockId": "ziliaofenxi-c11-p3-q-profit-person",
+      "set": {
+        "isRealQuestion": false,
+        "source": "练习题·来源待考"
+      }
+    },
+    {
+      "blockId": "ziliaofenxi-c11-p3-q-express-income",
+      "set": {
+        "isRealQuestion": false,
+        "source": "练习题·来源待考"
+      }
+    }
+  ]
+}

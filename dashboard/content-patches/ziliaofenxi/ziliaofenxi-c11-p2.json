@@ -1,0 +1,56 @@
+{
+  "pageId": "ziliaofenxi-c11-p2",
+  "patches": [
+    {
+      "blockId": "ziliaofenxi-c11-p2-formula",
+      "set": {
+        "items": [
+          {
+            "label": "公式",
+            "formula": "\\text{平均数增长率}=\\frac{\\text{分子增速}-\\text{分母增速}}{1+\\text{分母增速}}",
+            "note": [
+              {
+                "text": "设平均数 A = B ÷ C。B 的增速是 r₁，C 的增速是 r₂，则 A 的倍数变化为 (1+r₁) ÷ (1+r₂)，减 1 后得到公式。"
+              }
+            ]
+          },
+          {
+            "label": "由累积关系反拆",
+            "formula": "\\begin{aligned}r_1&=r+r_2+r\\times r_2\\\\(1+r_2)r&=r_1-r_2\\\\r&=\\frac{r_1-r_2}{1+r_2}\\end{aligned}",
+            "note": [
+              {
+                "text": "总增速 r₁ 由“另一部分增速 r”和分母增速 r₂ 累积而来，移项得到 (1+r₂)r = r₁-r₂。"
+              }
+            ]
+          },
+          {
+            "label": "计算模型（文字类比）",
+            "formula": "\\text{平均数增长率}=\\frac{\\Delta}{1+r_2},\\quad \\Delta=r_1-r_2",
+            "note": [
+              {
+                "text": "把 r₁-r₂ 当作增量 Δ，把 1+r₂ 当作基期倍数：平均数增长率 = 增量 ÷ 基期倍数。"
+              },
+              {
+                "text": "数值例：r₁=8%、r₂=5% 时，(8%-5%)/(1+5%)≈2.86%。"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "blockId": "ziliaofenxi-c11-p2-q-real-estate-split",
+      "set": {
+        "isRealQuestion": false,
+        "source": "练习题·来源待考"
+      }
+    },
+    {
+      "blockId": "ziliaofenxi-c11-p2-q-cotton",
+      "set": {
+        "isRealQuestion": false,
+        "source": "练习题·来源待考"
+      }
+    }
+  ]
+}

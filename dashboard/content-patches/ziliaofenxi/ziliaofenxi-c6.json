@@ -1,0 +1,182 @@
+{
+  "pageId": "ziliaofenxi-c6",
+  "patches": [
+    {
+      "blockId": "c6-q1-multiply",
+      "set": {
+        "isRealQuestion": false,
+        "source": "练习题·来源待考"
+      }
+    },
+    {
+      "blockId": "c6-q2-divide",
+      "set": {
+        "isRealQuestion": false,
+        "source": "练习题·来源待考"
+      }
+    },
+    {
+      "blockId": "c6-q3-magnitude",
+      "set": {
+        "isRealQuestion": false,
+        "source": "练习题·来源待考"
+      }
+    },
+    {
+      "blockId": "c6-q4-one-seventh",
+      "set": {
+        "isRealQuestion": false,
+        "source": "练习题·来源待考"
+      }
+    },
+    {
+      "blockId": "c6-q5-quarter",
+      "set": {
+        "isRealQuestion": false,
+        "source": "练习题·来源待考"
+      }
+    },
+    {
+      "blockId": "c6-q6-one-sixth",
+      "set": {
+        "isRealQuestion": false,
+        "source": "练习题·来源待考"
+      }
+    },
+    {
+      "blockId": "c6-q7-range",
+      "set": {
+        "isRealQuestion": false,
+        "source": "练习题·来源待考"
+      }
+    },
+    {
+      "blockId": "c6-q8-keep-three-digits",
+      "set": {
+        "isRealQuestion": false,
+        "source": "练习题·来源待考"
+      }
+    },
+    {
+      "blockId": "c6-q9-near-three-times",
+      "set": {
+        "isRealQuestion": false,
+        "source": "练习题·来源待考"
+      }
+    },
+    {
+      "blockId": "c6-q10-one-ninth",
+      "set": {
+        "isRealQuestion": false,
+        "source": "练习题·来源待考"
+      }
+    },
+    {
+      "blockId": "c6-q11-two-ninths",
+      "set": {
+        "isRealQuestion": false,
+        "source": "练习题·来源待考"
+      }
+    },
+    {
+      "blockId": "c6-q12-near-one",
+      "set": {
+        "isRealQuestion": false,
+        "source": "练习题·来源待考"
+      }
+    },
+    {
+      "blockId": "c6-q13-rebalance-product",
+      "set": {
+        "isRealQuestion": false,
+        "source": "练习题·来源待考"
+      }
+    },
+    {
+      "blockId": "c6-q14-tight-options",
+      "set": {
+        "isRealQuestion": false,
+        "source": "练习题·来源待考"
+      }
+    },
+    {
+      "blockId": "c6-q15-after-adjustment",
+      "set": {
+        "isRealQuestion": false,
+        "source": "练习题·来源待考"
+      }
+    },
+    {
+      "blockId": "c6-q16-trade-sum",
+      "set": {
+        "isRealQuestion": false,
+        "source": "练习题·来源待考"
+      }
+    },
+    {
+      "blockId": "c6-q17-quarter-average",
+      "set": {
+        "isRealQuestion": false,
+        "source": "练习题·来源待考"
+      }
+    },
+    {
+      "blockId": "c6-q18-liabilities",
+      "set": {
+        "isRealQuestion": false,
+        "source": "练习题·来源待考"
+      }
+    },
+    {
+      "blockId": "c6-q19-iron-average",
+      "set": {
+        "isRealQuestion": false,
+        "source": "练习题·来源待考"
+      }
+    },
+    {
+      "blockId": "c6-q20-income-mean-vs-median",
+      "set": {
+        "isRealQuestion": false,
+        "source": "练习题·来源待考"
+      }
+    },
+    {
+      "blockId": "c6-q21-contract-average-growth",
+      "set": {
+        "isRealQuestion": false,
+        "source": "练习题·来源待考"
+      }
+    },
+    {
+      "blockId": "c6-q22-cross-border-gap",
+      "set": {
+        "isRealQuestion": false,
+        "source": "练习题·来源待考",
+        "sharedMedia": true
+      }
+    },
+    {
+      "blockId": "c6-q23-b2c-growth",
+      "set": {
+        "isRealQuestion": false,
+        "source": "练习题·来源待考",
+        "sharedMedia": true
+      }
+    },
+    {
+      "blockId": "c6-q24-procurement",
+      "set": {
+        "isRealQuestion": false,
+        "source": "练习题·来源待考"
+      }
+    },
+    {
+      "blockId": "c6-q25-industry-gap",
+      "set": {
+        "isRealQuestion": false,
+        "source": "练习题·来源待考"
+      }
+    }
+  ]
+}

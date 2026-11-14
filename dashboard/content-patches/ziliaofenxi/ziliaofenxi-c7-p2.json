@@ -1,0 +1,82 @@
+{
+  "pageId": "ziliaofenxi-c7-p2",
+  "patches": [
+    {
+      "blockId": "ziliaofenxi-c7-p2-q1",
+      "set": {
+        "isRealQuestion": false,
+        "source": "练习题·来源待考"
+      }
+    },
+    {
+      "blockId": "ziliaofenxi-c7-p2-q2",
+      "set": {
+        "isRealQuestion": false,
+        "source": "练习题·来源待考"
+      }
+    },
+    {
+      "blockId": "ziliaofenxi-c7-p2-q3",
+      "set": {
+        "isRealQuestion": false,
+        "source": "练习题·来源待考"
+      }
+    },
+    {
+      "blockId": "ziliaofenxi-c7-p2-q4",
+      "set": {
+        "isRealQuestion": false,
+        "source": "练习题·来源待考"
+      }
+    },
+    {
+      "blockId": "ziliaofenxi-c7-p2-practice-1",
+      "set": {
+        "isRealQuestion": false,
+        "source": "练习 1：现期869.5，增速4.8%"
+      }
+    },
+    {
+      "blockId": "ziliaofenxi-c7-p2-practice-2",
+      "set": {
+        "isRealQuestion": false,
+        "source": "练习 2：现期2953，增速-0.6%"
+      }
+    },
+    {
+      "blockId": "ziliaofenxi-c7-p2-practice-3",
+      "set": {
+        "isRealQuestion": false,
+        "source": "练习 3：现期1583，增速-2%"
+      }
+    },
+    {
+      "blockId": "ziliaofenxi-c7-p2-practice-4",
+      "set": {
+        "isRealQuestion": false,
+        "source": "练习 4：现期1774，增速4.2%"
+      }
+    },
+    {
+      "blockId": "ziliaofenxi-c7-p2-practice-5",
+      "set": {
+        "isRealQuestion": false,
+        "source": "练习 5：现期9813，增速-4.3%"
+      }
+    },
+    {
+      "blockId": "ziliaofenxi-c7-p2-practice-6",
+      "set": {
+        "isRealQuestion": false,
+        "source": "练习 6：现期6116，增速-8.4%"
+      }
+    },
+    {
+      "blockId": "ziliaofenxi-c7-p2-practice-7",
+      "set": {
+        "isRealQuestion": false,
+        "source": "练习 7：现期6586，增速4.9%"
+      }
+    }
+  ]
+}

@@ -1,0 +1,206 @@
+{
+  "pageId": "ziliaofenxi-c17",
+  "patches": [
+    {
+      "blockId": "ziliaofenxi-c17-q01",
+      "set": {
+        "isRealQuestion": false,
+        "source": "练习题·来源待考",
+        "title": "第1题：基期平均数，先算现期比再补增速差"
+      }
+    },
+    {
+      "blockId": "ziliaofenxi-c17-q02",
+      "set": {
+        "isRealQuestion": false,
+        "source": "练习题·来源待考",
+        "title": "第2题：基期比，307补到333后转乘3"
+      }
+    },
+    {
+      "blockId": "ziliaofenxi-c17-q03",
+      "set": {
+        "isRealQuestion": false,
+        "source": "练习题·来源待考",
+        "title": "第3题：基期单价，合并两段小幅调整"
+      }
+    },
+    {
+      "blockId": "ziliaofenxi-c17-q04",
+      "set": {
+        "isRealQuestion": false,
+        "source": "练习题·来源待考",
+        "title": "第4题：基期比较，现期最小且增速最高可直接判断"
+      }
+    },
+    {
+      "blockId": "ziliaofenxi-c17-q05",
+      "set": {
+        "isRealQuestion": false,
+        "source": "练习题·来源待考",
+        "title": "第5题：基期比较，只核验可能追上的对象"
+      }
+    },
+    {
+      "blockId": "ziliaofenxi-c17-q06",
+      "set": {
+        "isRealQuestion": false,
+        "source": "练习题·来源待考",
+        "title": "第6题：四项基期排序，先定首尾再精比中间"
+      }
+    },
+    {
+      "blockId": "ziliaofenxi-c17-q07",
+      "set": {
+        "isRealQuestion": false,
+        "source": "练习题·来源待考",
+        "title": "第7题：基期比较，先用现期与增速直接排除"
+      }
+    },
+    {
+      "blockId": "ziliaofenxi-c17-q08",
+      "set": {
+        "isRealQuestion": false,
+        "source": "练习题·来源待考",
+        "title": "第8题：增量比较，现期优势与增速优势相互校验"
+      }
+    },
+    {
+      "blockId": "ziliaofenxi-c17-q09",
+      "set": {
+        "isRealQuestion": false,
+        "source": "练习题·来源待考",
+        "title": "第9题：负增长基期比，分母影响不能忽略"
+      }
+    },
+    {
+      "blockId": "ziliaofenxi-c17-q10",
+      "set": {
+        "isRealQuestion": false,
+        "source": "练习题·来源待考",
+        "title": "复习题：第10题：增量倍数，现期比乘增速比后还要补基期误差",
+        "reviewOf": "ziliaofenxi-c15-p3-q-education-medical"
+      }
+    },
+    {
+      "blockId": "ziliaofenxi-c17-q11",
+      "set": {
+        "isRealQuestion": false,
+        "source": "练习题·来源待考",
+        "title": "第11题：增量倍数，差距大时要补正"
+      }
+    },
+    {
+      "blockId": "ziliaofenxi-c17-q12",
+      "set": {
+        "isRealQuestion": false,
+        "source": "练习题·来源待考",
+        "title": "第12题：基期比，低增速一侧退补更好算"
+      }
+    },
+    {
+      "blockId": "ziliaofenxi-c17-q13",
+      "set": {
+        "isRealQuestion": false,
+        "source": "练习题·来源待考",
+        "title": "第13题：基期差，先减再加更直观"
+      }
+    },
+    {
+      "blockId": "ziliaofenxi-c17-q14",
+      "set": {
+        "isRealQuestion": false,
+        "source": "练习题·来源待考",
+        "title": "第14题：基期顺逆差，先看出口减进口"
+      }
+    },
+    {
+      "blockId": "ziliaofenxi-c17-q15",
+      "set": {
+        "isRealQuestion": false,
+        "source": "练习题·来源待考",
+        "title": "第15题：一季度减三月，拉平做基期差"
+      }
+    },
+    {
+      "blockId": "ziliaofenxi-c17-q16",
+      "set": {
+        "isRealQuestion": false,
+        "source": "练习题·来源待考",
+        "title": "第16题：增量比较，先看现期倍数与增速倍数"
+      }
+    },
+    {
+      "blockId": "ziliaofenxi-c17-q17",
+      "set": {
+        "isRealQuestion": false,
+        "source": "练习题·来源待考",
+        "title": "第17题：增量比较，倍数关系决定胜负"
+      }
+    },
+    {
+      "blockId": "ziliaofenxi-c17-q18",
+      "set": {
+        "isRealQuestion": false,
+        "source": "练习题·来源待考",
+        "title": "第18题：平均数增量比较，看现期单价和平均数增速"
+      }
+    },
+    {
+      "blockId": "ziliaofenxi-c17-q19",
+      "set": {
+        "isRealQuestion": false,
+        "source": "练习题·来源待考",
+        "title": "第19题：基期比，现期比接近 1 时直接补差"
+      }
+    },
+    {
+      "blockId": "ziliaofenxi-c17-q20",
+      "set": {
+        "isRealQuestion": false,
+        "source": "练习题·来源待考",
+        "title": "第20题：基期倍数，先补到整位再除"
+      }
+    },
+    {
+      "blockId": "ziliaofenxi-c17-q21",
+      "set": {
+        "isRealQuestion": false,
+        "source": "练习题·来源待考",
+        "title": "第21题：基期差，拉平后统一退回"
+      }
+    },
+    {
+      "blockId": "ziliaofenxi-c17-q22",
+      "set": {
+        "isRealQuestion": false,
+        "source": "练习题·来源待考",
+        "title": "第22题：增速差过大，优先退增量求基期差"
+      }
+    },
+    {
+      "blockId": "ziliaofenxi-c17-q23",
+      "set": {
+        "isRealQuestion": false,
+        "source": "练习题·来源待考",
+        "title": "第23题：增速接近，拉平后求基期差"
+      }
+    },
+    {
+      "blockId": "ziliaofenxi-c17-q24",
+      "set": {
+        "isRealQuestion": false,
+        "source": "练习题·来源待考",
+        "title": "第24题：基期和，拉平后相加并统一退回"
+      }
+    },
+    {
+      "blockId": "ziliaofenxi-c17-q25",
+      "set": {
+        "isRealQuestion": false,
+        "source": "练习题·来源待考",
+        "title": "第25题：基期顺差，先认准与2019年相比的增速"
+      }
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "pageId": "ziliaofenxi-c3-p1",
+  "patches": [
+    {
+      "blockId": "c3-p1-q-coal",
+      "set": {
+        "isRealQuestion": false,
+        "source": "练习题·来源待考"
+      }
+    },
+    {
+      "blockId": "c3-p1-q-payment",
+      "set": {
+        "isRealQuestion": false,
+        "source": "练习题·来源待考"
+      }
+    }
+  ]
+}

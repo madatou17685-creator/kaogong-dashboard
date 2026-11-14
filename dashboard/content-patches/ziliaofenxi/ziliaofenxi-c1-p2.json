@@ -1,0 +1,12 @@
+{
+  "pageId": "ziliaofenxi-c1-p2",
+  "patches": [
+    {
+      "blockId": "ziliaofenxi-c1-p2-b6",
+      "set": {
+        "isRealQuestion": false,
+        "source": "练习题·来源待考"
+      }
+    }
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "pageId": "ziliaofenxi-c19-p5",
+  "patches": [
+    {
+      "blockId": "c19-p5-express-growth",
+      "set": {
+        "isRealQuestion": false,
+        "source": "练习题·来源待考",
+        "title": "练习：快递业务量同比增速最快"
+      }
+    },
+    {
+      "blockId": "c19-p5-planting-growth",
+      "set": {
+        "isRealQuestion": false,
+        "source": "练习题·来源待考",
+        "title": "练习：种植面积同比增速最快"
+      }
+    },
+    {
+      "blockId": "c19-p5-social-donation",
+      "set": {
+        "isRealQuestion": true,
+        "source": "真题·2017新疆",
+        "title": "真题：社会组织捐款占总捐款比重最高"
+      }
+    }
+  ]
+}

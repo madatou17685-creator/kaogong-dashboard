@@ -1,0 +1,54 @@
+{
+  "pageId": "ziliaofenxi-c1-p3",
+  "patches": [
+    {
+      "blockId": "ziliaofenxi-c1-p3-q1-rd-increment",
+      "set": {
+        "isRealQuestion": false,
+        "source": "练习题·来源待考"
+      }
+    },
+    {
+      "blockId": "ziliaofenxi-c1-p3-q2-bond-increment",
+      "set": {
+        "isRealQuestion": false,
+        "source": "练习题·来源待考"
+      }
+    },
+    {
+      "blockId": "ziliaofenxi-c1-p3-q3-hotline-q2-increment",
+      "set": {
+        "isRealQuestion": false,
+        "source": "练习题·来源待考"
+      }
+    },
+    {
+      "blockId": "ziliaofenxi-c1-p3-q4-book-change-amount",
+      "set": {
+        "isRealQuestion": false,
+        "source": "练习题·来源待考"
+      }
+    },
+    {
+      "blockId": "ziliaofenxi-c1-p3-q5-basic-research-growth-rate",
+      "set": {
+        "isRealQuestion": false,
+        "source": "练习题·来源待考"
+      }
+    },
+    {
+      "blockId": "ziliaofenxi-c1-p3-q6-ic-import-mom-growth-rate",
+      "set": {
+        "isRealQuestion": false,
+        "source": "练习题·来源待考"
+      }
+    },
+    {
+      "blockId": "ziliaofenxi-c1-p3-q7-hotline-q1-mom-growth-rate",
+      "set": {
+        "isRealQuestion": false,
+        "source": "练习题·来源待考"
+      }
+    }
+  ]
+}

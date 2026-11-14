@@ -1,0 +1,374 @@
+{
+  "pageId": "ziliaofenxi-c4-p2",
+  "patches": [
+    {
+      "blockId": "c4-p2-fraction-table",
+      "set": {
+        "rows": [
+          [
+            "333",
+            [
+              {
+                "text": "",
+                "fraction": {
+                  "numerator": "1",
+                  "denominator": "3"
+                }
+              }
+            ],
+            "111",
+            [
+              {
+                "text": "",
+                "fraction": {
+                  "numerator": "1",
+                  "denominator": "9"
+                }
+              }
+            ]
+          ],
+          [
+            "25",
+            [
+              {
+                "text": "",
+                "fraction": {
+                  "numerator": "1",
+                  "denominator": "4"
+                }
+              }
+            ],
+            "9",
+            [
+              {
+                "text": "",
+                "fraction": {
+                  "numerator": "1",
+                  "denominator": "11"
+                }
+              }
+            ]
+          ],
+          [
+            "2",
+            [
+              {
+                "text": "",
+                "fraction": {
+                  "numerator": "1",
+                  "denominator": "5"
+                }
+              }
+            ],
+            "aaa",
+            [
+              {
+                "text": "",
+                "fraction": {
+                  "numerator": "a",
+                  "denominator": "9"
+                }
+              }
+            ]
+          ],
+          [
+            "167",
+            [
+              {
+                "text": "",
+                "fraction": {
+                  "numerator": "1",
+                  "denominator": "6"
+                }
+              }
+            ],
+            "667",
+            [
+              {
+                "text": "",
+                "fraction": {
+                  "numerator": "2",
+                  "denominator": "3"
+                }
+              }
+            ]
+          ],
+          [
+            "143",
+            [
+              {
+                "text": "",
+                "fraction": {
+                  "numerator": "1",
+                  "denominator": "7"
+                }
+              }
+            ],
+            "366",
+            [
+              {
+                "text": "",
+                "fraction": {
+                  "numerator": "11",
+                  "denominator": "30"
+                }
+              }
+            ]
+          ],
+          [
+            "125",
+            [
+              {
+                "text": "",
+                "fraction": {
+                  "numerator": "1",
+                  "denominator": "8"
+                }
+              }
+            ],
+            "286",
+            [
+              {
+                "text": "",
+                "fraction": {
+                  "numerator": "2",
+                  "denominator": "7"
+                }
+              }
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "blockId": "c4-p2-fraction-examples",
+      "set": {
+        "items": [
+          {
+            "id": "c4-p2-fraction-example-nearest",
+            "title": "先练找最近的百化分",
+            "summary": "247 → 250；317 → 333；357 → 366；118 → 125",
+            "content": [
+              [
+                {
+                  "text": "247 → 250，对应 25 ↔ 1/4；317 → 333，对应 1/3。"
+                }
+              ],
+              [
+                {
+                  "text": "357 → 366，对应 11/3000；118 → 125，对应 1/8。"
+                }
+              ],
+              [
+                {
+                  "text": "注意：优先选离原分母最近的关系；如果需要移动超过约 10%，宁可直接凑整。",
+                  "style": "strong"
+                }
+              ]
+            ]
+          },
+          {
+            "id": "c4-p2-fraction-example-645-122",
+            "title": "基础变形：645 ÷ 122",
+            "summary": "122 → 125，645 → 660，化为 660 ÷ 125 = 5.28",
+            "content": [
+              [
+                {
+                  "text": "122 离 125 最近，分母增加 3，不到 3%；645 约是 122 的 5 倍多，分子同方向增加约 15，凑成 660。"
+                }
+              ],
+              [
+                {
+                  "text": ""
+                },
+                {
+                  "text": "",
+                  "fraction": {
+                    "numerator": [
+                      {
+                        "text": "645",
+                        "style": "color-green"
+                      }
+                    ],
+                    "denominator": [
+                      {
+                        "text": "122",
+                        "style": "color-blue"
+                      }
+                    ]
+                  }
+                },
+                {
+                  "text": " ≈ "
+                },
+                {
+                  "text": "",
+                  "fraction": {
+                    "numerator": [
+                      {
+                        "text": "660",
+                        "style": "color-green"
+                      }
+                    ],
+                    "denominator": [
+                      {
+                        "text": "125",
+                        "style": "color-blue"
+                      }
+                    ]
+                  }
+                },
+                {
+                  "text": " = 5.28。"
+                }
+              ],
+              [
+                {
+                  "text": "125 按有效数字对应 1/8，因此除以 125 可转成乘以 8，再按原式恢复小数点。"
+                }
+              ],
+              [
+                {
+                  "text": "注意：分子只需凑到好算，不必追求 661 或 663；估算已经足以区分选项时就停止计算。",
+                  "style": "strong"
+                }
+              ]
+            ]
+          },
+          {
+            "id": "c4-p2-fraction-example-passenger",
+            "title": "实际落地：客运平均运送距离",
+            "summary": "151 → 143，177 → 167，化除为乘后再恢复量级",
+            "content": [
+              [
+                {
+                  "text": "平均运送距离按有效数字可看作 177 ÷ 151；151 附近最近的百化分是 143。"
+                }
+              ],
+              [
+                {
+                  "text": "分母 151 → 143，减少 8；分子同方向由 177 象征性减到 167。"
+                }
+              ],
+              [
+                {
+                  "text": ""
+                },
+                {
+                  "text": "",
+                  "fraction": {
+                    "numerator": [
+                      {
+                        "text": "167",
+                        "style": "color-green"
+                      }
+                    ],
+                    "denominator": [
+                      {
+                        "text": "143",
+                        "style": "color-blue"
+                      }
+                    ]
+                  }
+                },
+                {
+                  "text": " 中，143 对应 1/7；有效数字转为 167 × 7 = 1169。结合原式单位和量级，结果约为 117 公里。"
+                }
+              ],
+              [
+                {
+                  "text": "注意：百化分只负责简化有效数字，最终必须回到原式判断小数点、单位和量级。",
+                  "style": "strong"
+                }
+              ]
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "blockId": "c4-p2-q-software-growth",
+      "set": {
+        "isRealQuestion": false,
+        "source": "练习题·来源待考"
+      }
+    },
+    {
+      "blockId": "c4-p2-q-tourism-decline",
+      "set": {
+        "isRealQuestion": false,
+        "source": "练习题·来源待考"
+      }
+    },
+    {
+      "blockId": "c4-p2-q-ecommerce-base",
+      "set": {
+        "isRealQuestion": false,
+        "source": "练习题·来源待考"
+      }
+    },
+    {
+      "blockId": "c4-p2-q-consumption-shares",
+      "set": {
+        "isRealQuestion": false,
+        "source": "练习题·来源待考"
+      }
+    },
+    {
+      "blockId": "c4-p2-q-sports-venues",
+      "set": {
+        "isRealQuestion": false,
+        "source": "练习题·来源待考"
+      }
+    },
+    {
+      "blockId": "c4-p2-q-legal-aid",
+      "set": {
+        "isRealQuestion": false,
+        "source": "练习题·来源待考"
+      }
+    },
+    {
+      "blockId": "c4-p2-q-software-workers",
+      "set": {
+        "isRealQuestion": false,
+        "source": "练习题·来源待考"
+      }
+    },
+    {
+      "blockId": "c4-p2-q-tobacco-price",
+      "set": {
+        "isRealQuestion": false,
+        "source": "练习题·来源待考"
+      }
+    },
+    {
+      "blockId": "c4-p2-q-passenger-distance",
+      "set": {
+        "isRealQuestion": false,
+        "source": "练习题·来源待考"
+      }
+    },
+    {
+      "blockId": "c4-p2-q-retail-base",
+      "set": {
+        "isRealQuestion": false,
+        "source": "练习题·来源待考"
+      }
+    },
+    {
+      "blockId": "c4-p2-q-v-city-base",
+      "set": {
+        "isRealQuestion": false,
+        "source": "练习题·来源待考"
+      }
+    },
+    {
+      "blockId": "c4-p2-q-v-city-increase",
+      "set": {
+        "isRealQuestion": false,
+        "source": "变式题：交通运输业增加值增长量"
+      }
+    }
+  ]
+}

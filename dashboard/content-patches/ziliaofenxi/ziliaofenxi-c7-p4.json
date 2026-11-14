@@ -1,0 +1,19 @@
+{
+  "pageId": "ziliaofenxi-c7-p4",
+  "patches": [
+    {
+      "blockId": "ziliaofenxi-c7-p4-q1",
+      "set": {
+        "isRealQuestion": false,
+        "source": "练习题·来源待考"
+      }
+    },
+    {
+      "blockId": "ziliaofenxi-c7-p4-q2",
+      "set": {
+        "isRealQuestion": false,
+        "source": "练习题·来源待考"
+      }
+    }
+  ]
+}

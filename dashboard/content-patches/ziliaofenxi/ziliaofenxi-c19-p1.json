@@ -1,0 +1,121 @@
+{
+  "pageId": "ziliaofenxi-c19-p1",
+  "patches": [
+    {
+      "blockId": "c19-p1-basic-different-side",
+      "set": {
+        "isRealQuestion": false,
+        "source": "讲义练习·分数比较",
+        "title": "练习：分子分母不同边",
+        "options": [
+          {
+            "key": "A",
+            "text": [
+              {
+                "text": "左边更大"
+              }
+            ]
+          },
+          {
+            "key": "B",
+            "text": [
+              {
+                "text": "右边更大"
+              }
+            ]
+          }
+        ],
+        "answer": "A"
+      }
+    },
+    {
+      "blockId": "c19-p1-population-sex-ratio",
+      "set": {
+        "isRealQuestion": true,
+        "source": "真题·2018吉林",
+        "title": "真题：2019—2021年人口男女性别比排序"
+      }
+    },
+    {
+      "blockId": "c19-p1-direct-153-397",
+      "set": {
+        "isRealQuestion": false,
+        "source": "讲义练习·分数比较",
+        "title": "练习：靠近常用整数直接估算",
+        "options": [
+          {
+            "key": "A",
+            "text": [
+              {
+                "text": "左边更大"
+              }
+            ]
+          },
+          {
+            "key": "B",
+            "text": [
+              {
+                "text": "右边更大"
+              }
+            ]
+          }
+        ],
+        "answer": "B"
+      }
+    },
+    {
+      "blockId": "c19-p1-direct-simple-fractions",
+      "set": {
+        "isRealQuestion": false,
+        "source": "讲义练习·分数比较",
+        "title": "练习：化成简单分数",
+        "options": [
+          {
+            "key": "A",
+            "text": [
+              {
+                "text": "左边更大"
+              }
+            ]
+          },
+          {
+            "key": "B",
+            "text": [
+              {
+                "text": "右边更大"
+              }
+            ]
+          }
+        ],
+        "answer": "A"
+      }
+    },
+    {
+      "blockId": "c19-p1-direct-513-36",
+      "set": {
+        "isRealQuestion": false,
+        "source": "讲义练习·分数比较",
+        "title": "例题：直接计算比较",
+        "options": [
+          {
+            "key": "A",
+            "text": [
+              {
+                "text": "左边更大"
+              }
+            ]
+          },
+          {
+            "key": "B",
+            "text": [
+              {
+                "text": "右边更大"
+              }
+            ]
+          }
+        ],
+        "answer": "A"
+      }
+    }
+  ]
+}

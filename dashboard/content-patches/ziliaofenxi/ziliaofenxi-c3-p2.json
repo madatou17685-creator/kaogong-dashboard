@@ -1,0 +1,27 @@
+{
+  "pageId": "ziliaofenxi-c3-p2",
+  "patches": [
+    {
+      "blockId": "c3-p2-q-59082-1",
+      "set": {
+        "isRealQuestion": false,
+        "source": "练习题·来源待考"
+      }
+    },
+    {
+      "blockId": "c3-p2-q-59082-2",
+      "set": {
+        "isRealQuestion": false,
+        "source": "练习题·来源待考",
+        "variantOf": "c3-p2-q-59082-1"
+      }
+    },
+    {
+      "blockId": "c3-p2-q-14774-1",
+      "set": {
+        "isRealQuestion": false,
+        "source": "练习题·来源待考"
+      }
+    }
+  ]
+}

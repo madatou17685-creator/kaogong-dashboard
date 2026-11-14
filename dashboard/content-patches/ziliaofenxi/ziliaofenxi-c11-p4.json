@@ -1,0 +1,33 @@
+{
+  "pageId": "ziliaofenxi-c11-p4",
+  "patches": [
+    {
+      "blockId": "ziliaofenxi-c11-p4-q-grain-yield",
+      "set": {
+        "isRealQuestion": false,
+        "source": "练习题·来源待考"
+      }
+    },
+    {
+      "blockId": "ziliaofenxi-c11-p4-q-culture-share",
+      "set": {
+        "isRealQuestion": false,
+        "source": "练习题·来源待考"
+      }
+    },
+    {
+      "blockId": "ziliaofenxi-c11-p4-q-tourism-mom",
+      "set": {
+        "isRealQuestion": false,
+        "source": "练习题·来源待考"
+      }
+    },
+    {
+      "blockId": "ziliaofenxi-c11-p4-q-pv-mom",
+      "set": {
+        "isRealQuestion": false,
+        "source": "练习题·来源待考"
+      }
+    }
+  ]
+}
