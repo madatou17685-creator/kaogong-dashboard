@@ -55,9 +55,9 @@ import {
 } from "../../apps/web/src/lib/tutorial-learning.ts";
 
 /**
- * TUT / YAN / XSL 组：教程内容（T9.13 / T10.1 / M11.1）
+ * TUT / YAN / XSL 组：教程内容（T9.13 / T10.1 / M11.1 / M33.1）
  *
- * - 复用 packages/tutorial/src/verify.ts 的 17 条内容检查
+ * - 复用 packages/tutorial/src/verify.ts 的 22 条内容检查
  * - 内容未导入时输出 skip，不视为失败
  * - KaTeX 校验器由这里注入（内容包不硬依赖 katex）
  * - XSL 多一条「考点路径都在 keypoint_catalog」的结构断言（XSL-18）
@@ -81,6 +81,11 @@ const DEFINITIONS: Array<{ id: string; name: string }> = [
   { id: "15", name: "material marker/control 双向匹配" },
   { id: "16", name: "未知块数量为 0" },
   { id: "17", name: "manifest.missingAssets 为空" },
+  { id: "18", name: "选择题必须有选项" },
+  { id: "19", name: "题干/选项/解析/表格无占位符" },
+  { id: "20", name: "重复题干必须 reviewOf/variantOf" },
+  { id: "21", name: "同图复用必须 sharedMedia/reviewOf" },
+  { id: "22", name: "isRealQuestion=true 来源可追溯" },
 ];
 
 function checkFormula(latex: string): string | null {

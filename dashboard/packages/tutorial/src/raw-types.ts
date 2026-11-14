@@ -323,6 +323,16 @@ export interface RawExampleRevealBlock extends RawBlockBase {
   title?: string;
   isRealQuestion?: boolean;
   wrongNotebookEligible?: boolean;
+  /** 复习题：指向同教程内首次出现的 blockId（TUT-20 用；不改原题） */
+  reviewOf?: string;
+  /** 同页变体：指向同页原 blockId（精算/定性、不同选项集等） */
+  variantOf?: string;
+  /** 内容待人工复核；必须同时写 reviewNote 说明原因 */
+  needsReview?: boolean;
+  /** needsReview 的原因；为空时校验会提示 */
+  reviewNote?: string;
+  /** 同一材料图被多道非重复题复用；TUT-21 白名单，需逐条写理由 */
+  sharedMedia?: boolean;
   stem: string | RawRichParagraph;
   stemTable?: RawTableData;
   stemMedia?: RawMedia;

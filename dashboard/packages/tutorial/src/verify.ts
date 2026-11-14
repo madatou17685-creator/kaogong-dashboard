@@ -16,7 +16,12 @@ import {
   readOutline,
 } from "./loader.ts";
 import { aggregateTutorialCounts } from "./stats.ts";
-import type { RawBlock, RawPage, TutorialCounts } from "./raw-types.ts";
+import type {
+  RawBlock,
+  RawExampleRevealBlock,
+  RawPage,
+  TutorialCounts,
+} from "./raw-types.ts";
 import { isBlockOfType } from "./raw-types.ts";
 
 export interface TutorialVerifyCheck {
@@ -189,6 +194,135 @@ function checkBlockIds(page: RawPage): string[] {
     seen.add(block.id);
   }
   return duplicates.map((id) => `${page.id}#${id} 块 id 重复`);
+}
+
+// ---------------------------------------------------------------------------
+// 内容检查（TUT-18..22）
+// ---------------------------------------------------------------------------
+
+interface QuestionRef {
+  pageId: string;
+  block: RawExampleRevealBlock;
+}
+
+/** 只取可见文字，不展开 fraction（TUT-19 扫描字面占位符用） */
+function textOf(value: unknown): string {
+  if (typeof value === "string") return value;
+  if (Array.isArray(value)) return value.map(textOf).join("");
+  if (!isRecord(value)) return "";
+  if (typeof value.text === "string") return value.text;
+  if (value.content !== undefined) return textOf(value.content);
+  return "";
+}
+
+/** 取文字并展开 fraction（TUT-20 归一化题干用） */
+function richTextOf(value: unknown): string {
+  if (typeof value === "string") return value;
+  if (Array.isArray(value)) return value.map(richTextOf).join("");
+  if (!isRecord(value)) return "";
+  if (isRecord(value.fraction)) {
+    return `(${richTextOf(value.fraction.numerator)}/${richTextOf(value.fraction.denominator)})`;
+  }
+  if (typeof value.text === "string") return value.text;
+  if (value.content !== undefined) return richTextOf(value.content);
+  return "";
+}
+
+function tableTextOf(value: unknown): string {
+  if (Array.isArray(value)) return value.map(tableTextOf).join("|");
+  if (!isRecord(value)) return "";
+  const parts: string[] = [];
+  for (const key of ["columns", "headerRows", "rows"] as const) {
+    if (value[key] !== undefined) parts.push(tableTextOf(value[key]));
+  }
+  if (Array.isArray(value.sections)) {
+    for (const section of value.sections) parts.push(tableTextOf(section));
+  }
+  return parts.length > 0 ? parts.join("|") : richTextOf(value);
+}
+
+function normalizeStem(block: RawExampleRevealBlock): string {
+  const table = block.stemTable ? tableTextOf(block.stemTable) : "";
+  return `${richTextOf(block.stem)}|${table}`.replace(/\s+/gu, "");
+}
+
+function tableUnits(
+  table: unknown,
+  label: string,
+): Array<{ label: string; text: string }> {
+  const units: Array<{ label: string; text: string }> = [];
+  if (!isRecord(table)) return units;
+
+  for (const key of ["rows", "headerRows"] as const) {
+    const rows = table[key];
+    if (!Array.isArray(rows)) continue;
+    for (const [index, row] of rows.entries()) {
+      units.push({ label: `${label}.${key}[${index + 1}]`, text: textOf(row) });
+    }
+  }
+
+  if (Array.isArray(table.sections)) {
+    for (const [index, section] of table.sections.entries()) {
+      units.push(...tableUnits(section, `${label}.sections[${index + 1}]`));
+    }
+  }
+
+  return units;
+}
+
+function questionUnits(
+  page: RawPage,
+  block: RawExampleRevealBlock,
+): Array<{ label: string; text: string }> {
+  const units: Array<{ label: string; text: string }> = [
+    { label: `${page.id}#${block.id}.stem`, text: textOf(block.stem) },
+  ];
+
+  if (block.stemTable) {
+    units.push(
+      ...tableUnits(block.stemTable, `${page.id}#${block.id}.stemTable`),
+    );
+  }
+
+  for (const option of block.options ?? []) {
+    units.push({
+      label: `${page.id}#${block.id}.option.${option.key}`,
+      text: `${textOf(option.text)} ${textOf(option.note)}`,
+    });
+  }
+
+  units.push({
+    label: `${page.id}#${block.id}.analysis`,
+    text: textOf(block.analysis),
+  });
+
+  return units;
+}
+
+const PLACEHOLDER_HARD = /aa\.a%|\bTODO\b|\bFIXME\b|占位/u;
+const PLACEHOLDER_SOFT = /a\/9|a\/\(9\+a\)/u;
+const YEAR_PATTERN = /(?:19|20)\d{2}/u;
+/** 【24山西】【20江苏】这类 2 位年份 + 中文考试/地区标签 */
+const SHORT_YEAR_PATTERN = /[【\[（(]\s*\d{2}\s*[\u4e00-\u9fa5]/u;
+/** 单独出现即可视为考试来源的关键词 */
+const EXAM_PATTERN =
+  /国考|省考|联考|事业单位|事业编|事业|选调|管综|多省|军队文职|公安|法检/u;
+/** 与 4 位年份同现才算来源的地区/考试标签；单独地区名不算 */
+const REGION_PATTERN =
+  /水利部|国家|北京|上海|天津|重庆|河北|河南|山东|山西|江苏|浙江|安徽|福建|江西|湖北|湖南|广东|广西|海南|四川|贵州|云南|陕西|甘肃|青海|宁夏|新疆|西藏|内蒙古|辽宁|吉林|黑龙江|深圳|广州/u;
+const LOCATOR_PATTERN = /原稿|讲义|笔记|印\s*\d|p\.?\s*\d|pp\.?\s*\d/iu;
+
+/**
+ * TUT-22：
+ *  - 2 位年份 + 中文标签（【24山西】）→ 可追溯
+ *  - 考试关键词（国考/省考/联考/事业/选调…）→ 可追溯
+ *  - 4 位年份必须与考试/地区标签同现（2018吉林、2023山东）→ 可追溯
+ *  - 只有 4 位年份（2018比2016）→ 不可追溯，避免数据年份冒充考试来源
+ */
+function isSourceTraceable(source: string): boolean {
+  if (SHORT_YEAR_PATTERN.test(source)) return true;
+  if (EXAM_PATTERN.test(source)) return true;
+  return YEAR_PATTERN.test(source) && REGION_PATTERN.test(source);
 }
 
 export interface TutorialVerifyOptions {
@@ -533,6 +667,242 @@ export function verifyTutorial(
       ? "manifest.missingAssets 为空"
       : `manifest.missingAssets ${missingAssets} 个`,
   );
+
+  const questions: QuestionRef[] = [];
+  for (const page of pages) {
+    for (const block of page.blocks) {
+      if (isBlockOfType(block, "example-reveal")) {
+        questions.push({ pageId: page.id, block });
+      }
+    }
+  }
+
+  // TUT-18：选择题必须有选项（无选项题不能进 example-reveal）
+  const noOptionQuestions = questions.filter(
+    (question) => (question.block.options?.length ?? 0) === 0,
+  );
+  add(
+    "TUT-18",
+    noOptionQuestions.length === 0,
+    noOptionQuestions.length === 0
+      ? `${questions.length}/${questions.length} 道 example-reveal 都有选项`
+      : `${noOptionQuestions.length} 道无选项：${noOptionQuestions
+          .slice(0, 13)
+          .map((question) => `${question.pageId}#${question.block.id}`)
+          .join("；")}`,
+  );
+
+  // TUT-19：题干/选项/解析/表格单元格不得出现占位符
+  const placeholderProblems: string[] = [];
+  const softPlaceholderUnits: string[] = [];
+  for (const page of pages) {
+    const units: Array<{ label: string; text: string }> = [];
+    for (const block of page.blocks) {
+      if (block.type === "table") {
+        units.push(...tableUnits(block, `${page.id}#${block.id}`));
+      } else if (isBlockOfType(block, "example-reveal")) {
+        units.push(...questionUnits(page, block));
+      }
+    }
+    for (const unit of units) {
+      if (PLACEHOLDER_HARD.test(unit.text)) {
+        placeholderProblems.push(unit.label);
+      } else if (PLACEHOLDER_SOFT.test(unit.text)) {
+        softPlaceholderUnits.push(unit.label);
+      }
+    }
+  }
+  for (const label of softPlaceholderUnits.slice(0, 5)) {
+    warnings.push(`TUT-19 疑似占位（a/9 类）：${label}`);
+  }
+  if (softPlaceholderUnits.length > 5) {
+    warnings.push(
+      `TUT-19 另有 ${softPlaceholderUnits.length - 5} 处 a/9 类疑似占位`,
+    );
+  }
+  add(
+    "TUT-19",
+    placeholderProblems.length === 0,
+    placeholderProblems.length === 0
+      ? "题干/选项/解析/表格单元格 0 处占位符"
+      : `命中占位符：${placeholderProblems.slice(0, 10).join("；")}`,
+  );
+
+  // TUT-20：归一化题干 + stemMedia.src 相同的重复题必须 reviewOf/variantOf
+  const duplicateGroups = new Map<string, QuestionRef[]>();
+  for (const question of questions) {
+    const key = `${normalizeStem(question.block)}|${question.block.stemMedia?.src ?? ""}`;
+    const group = duplicateGroups.get(key);
+    if (group) group.push(question);
+    else duplicateGroups.set(key, [question]);
+  }
+
+  const duplicateQuestionProblems: string[] = [];
+  let duplicateGroupCount = 0;
+  let duplicateQuestionCount = 0;
+  for (const group of duplicateGroups.values()) {
+    if (group.length < 2) continue;
+    duplicateGroupCount += 1;
+    duplicateQuestionCount += group.length;
+    const groupIds = new Set(group.map((question) => question.block.id));
+    const marked = group.filter(
+      (question) => question.block.reviewOf || question.block.variantOf,
+    );
+    const unmarked = group.filter(
+      (question) => !question.block.reviewOf && !question.block.variantOf,
+    );
+
+    if (unmarked.length > 1) {
+      duplicateQuestionProblems.push(
+        `${group
+          .map((question) => `${question.pageId}#${question.block.id}`)
+          .join(" = ")} 有 ${unmarked.length} 道未标记`,
+      );
+    }
+
+    for (const question of marked) {
+      const marker = question.block.reviewOf ?? question.block.variantOf;
+      if (!marker || !groupIds.has(marker)) {
+        duplicateQuestionProblems.push(
+          `${question.pageId}#${question.block.id} ${question.block.reviewOf ? "reviewOf" : "variantOf"}=${marker ?? "空"} 未命中同组 block`,
+        );
+      }
+    }
+  }
+
+  add(
+    "TUT-20",
+    duplicateQuestionProblems.length === 0,
+    duplicateQuestionProblems.length === 0
+      ? `0 组未标记重复（${duplicateGroupCount} 组 / ${duplicateQuestionCount} 道已标记或保留原题）`
+      : duplicateQuestionProblems.slice(0, 8).join("；"),
+  );
+
+  // TUT-21：同一 stemMedia.src 被多题复用，必须 sharedMedia 或重复标记解释
+  const mediaGroups = new Map<string, QuestionRef[]>();
+  for (const question of questions) {
+    const src = question.block.stemMedia?.src;
+    if (!src) continue;
+    const group = mediaGroups.get(src);
+    if (group) group.push(question);
+    else mediaGroups.set(src, [question]);
+  }
+
+  const mediaProblems: string[] = [];
+  let mediaGroupCount = 0;
+  for (const [src, group] of mediaGroups.entries()) {
+    if (group.length < 2) continue;
+    mediaGroupCount += 1;
+    const linked = group.filter(
+      (question) => question.block.reviewOf || question.block.variantOf,
+    );
+    const unmarked = group.filter(
+      (question) =>
+        question.block.sharedMedia !== true &&
+        !question.block.reviewOf &&
+        !question.block.variantOf,
+    );
+    let explained = unmarked.length === 0;
+    const original = unmarked.length === 1 ? unmarked[0] : undefined;
+    if (!explained && linked.length > 0 && original) {
+      explained = linked.every(
+        (question) =>
+          (question.block.reviewOf ?? question.block.variantOf) ===
+          original.block.id,
+      );
+    }
+    if (!explained) {
+      mediaProblems.push(
+        `${src} → ${group
+          .map((question) => `${question.pageId}#${question.block.id}`)
+          .join("、")}`,
+      );
+    }
+  }
+
+  add(
+    "TUT-21",
+    mediaProblems.length === 0,
+    mediaProblems.length === 0
+      ? `0 组未解释同图（${mediaGroupCount} 组复用已解释）`
+      : `未解释同图：${mediaProblems.slice(0, 6).join("；")}`,
+  );
+
+  // TUT-22：isRealQuestion=true 的来源必须含 2/4 位年份、考试关键词或原稿定位
+  const sourceProblems: string[] = [];
+  let realQuestionCount = 0;
+  let traceableSourceCount = 0;
+  let locatorOnlyCount = 0;
+  for (const question of questions) {
+    if (question.block.isRealQuestion !== true) continue;
+    realQuestionCount += 1;
+    const source =
+      typeof question.block.source === "string"
+        ? question.block.source.trim()
+        : "";
+    if (source.length === 0) {
+      sourceProblems.push(`${question.pageId}#${question.block.id} source 为空`);
+      continue;
+    }
+    if (isSourceTraceable(source)) {
+      traceableSourceCount += 1;
+      continue;
+    }
+    if (LOCATOR_PATTERN.test(source)) {
+      locatorOnlyCount += 1;
+      warnings.push(
+        `TUT-22 仅定位暂无年份：${question.pageId}#${question.block.id} source=${source}`,
+      );
+      continue;
+    }
+    sourceProblems.push(
+      `${question.pageId}#${question.block.id} source 不可追溯：${source}`,
+    );
+  }
+
+  add(
+    "TUT-22",
+    sourceProblems.length === 0,
+    sourceProblems.length === 0
+      ? `${realQuestionCount} 道 isRealQuestion=true：${traceableSourceCount} 有年份+考试/地区或考试关键词，${locatorOnlyCount} 仅定位（warning）`
+      : `${sourceProblems.length} 条来源不可追溯：${sourceProblems
+          .slice(0, 10)
+          .join("；")}`,
+  );
+
+  // 非阻塞提示：短解析与选项 note 覆盖率（M34 处理，不计入 22 条）
+  let shortAnalysisCount = 0;
+  const shortAnalysisExamples: string[] = [];
+  let optionCount = 0;
+  let optionNoteCount = 0;
+  for (const question of questions) {
+    const analysisLength = textOf(question.block.analysis).replace(/\s+/gu, "")
+      .length;
+    if (analysisLength < 80) {
+      shortAnalysisCount += 1;
+      if (shortAnalysisExamples.length < 5) {
+        shortAnalysisExamples.push(
+          `${question.pageId}#${question.block.id}`,
+        );
+      }
+    }
+    for (const option of question.block.options ?? []) {
+      optionCount += 1;
+      if (textOf(option.note).trim().length > 0) optionNoteCount += 1;
+    }
+  }
+  if (shortAnalysisCount > 0) {
+    warnings.push(
+      `解析 < 80 字：${shortAnalysisCount} 道（示例 ${shortAnalysisExamples.join("、")}；M34 补）`,
+    );
+  }
+  if (optionCount > 0) {
+    warnings.push(
+      `选项 note 覆盖率：${optionNoteCount}/${optionCount}（${Math.round(
+        (optionNoteCount / optionCount) * 100,
+      )}%；M34 补）`,
+    );
+  }
 
   const partial = pages.length < outline.pages.length;
   if (partial) {

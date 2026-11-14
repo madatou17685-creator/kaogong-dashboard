@@ -32,6 +32,7 @@
     "tutorial:render": "node --experimental-strip-types scripts/render-yanyu.ts",
     "crawl:tutorial": "node --experimental-strip-types scripts/crawl-yanyu.ts",
     "tutorial:build": "node --experimental-strip-types scripts/tutorial-build.ts",
+    "tutorial:patch": "node --experimental-strip-types scripts/apply-content-patches.ts",
     "tutorial:verify": "node --experimental-strip-types scripts/verify-tutorial.ts",
     "a11y": "node --experimental-strip-types scripts/a11y.ts",
     "a11y:touch": "node --experimental-strip-types scripts/check-touch-targets.ts",

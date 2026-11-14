@@ -37,6 +37,7 @@ import {
   aggregateTutorialCounts,
   collectPageStats,
 } from "../packages/tutorial/src/stats.ts";
+import { applyContentPatches } from "./apply-content-patches.ts";
 
 // ---------------------------------------------------------------------------
 // 常量
@@ -166,22 +167,30 @@ interface Args {
   all: boolean;
   force: boolean;
   dryRun: boolean;
+  noPatch: boolean;
 }
 
 const HELP = [
-  "用法：npm run tutorial:import -- [--page <id>]... [--all] [--force] [--dry-run]",
+  "用法：npm run tutorial:import -- [--page <id>]... [--all] [--force] [--dry-run] [--no-patch]",
   "",
   "  --page <id>   抓取单页，可重复",
   "  --all         抓取 outline 中全部可访问页面",
   "  --force       已存在的页面 / 资源也重新抓取",
   "  --dry-run     只打印计划，不发任何请求",
+  "  --no-patch    不应用 content-patches（仅调试；正常导入必须打补丁）",
   "",
   "凭据：dashboard/.secrets/shanganla-auth.json（accessToken + expires）",
   "输出：dashboard/content/ziliaofenxi/（已 gitignore）",
 ].join("\n");
 
 function parseArgs(argv: string[]): Args {
-  const args: Args = { pages: [], all: false, force: false, dryRun: false };
+  const args: Args = {
+    pages: [],
+    all: false,
+    force: false,
+    dryRun: false,
+    noPatch: false,
+  };
   for (let i = 0; i < argv.length; i += 1) {
     const arg = argv[i];
     if (arg === undefined) continue;
@@ -198,6 +207,8 @@ function parseArgs(argv: string[]): Args {
       args.force = true;
     } else if (arg === "--dry-run") {
       args.dryRun = true;
+    } else if (arg === "--no-patch") {
+      args.noPatch = true;
     } else if (arg === "--help" || arg === "-h") {
       log(HELP);
       process.exit(0);
@@ -637,6 +648,22 @@ async function main(): Promise<void> {
     log(
       `✓ ${pageId}：${stats.blocks} 块 / ${stats.questions} 题 / ${stats.tables} 表 / ${stats.formulas} 公式 / ${stats.imageSrcs.size} 图`,
     );
+  }
+
+  // 3.5) 内容补丁：必须在复算 counts / hashes 之前，保证 manifest 反映补丁后的页面
+  if (!args.noPatch) {
+    log("");
+    log("→ 应用内容补丁（content-patches/ziliaofenxi）");
+    const patchResult = applyContentPatches({
+      key: "ziliaofenxi",
+      log,
+    });
+    log(
+      `✓ 补丁：${patchResult.files} 个文件 / ${patchResult.patches} 条；写入 ${patchResult.written ? patchResult.files : 0} 个页面`,
+    );
+  } else {
+    log("");
+    log("! --no-patch：跳过内容补丁（仅调试，页面可能是未修复版本）");
   }
 
   // 4) manifest：以磁盘上实际存在的页面为准，不写死 42
