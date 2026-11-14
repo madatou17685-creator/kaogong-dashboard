@@ -6,13 +6,14 @@
  *   npm run e2e:tutorial-learning -- --base=http://127.0.0.1:3108 \
  *     --out=docs/evidence/m15/e2e.json
  *
- * 当前覆盖 M15.1 + M15.2：
- *  - v1 → v2 迁移、刷新不重复补 attempts；
- *  - 首页真实续学、失效 page 回退默认页；
+ * 当前覆盖 M15.1 + M15.2 + M34.1 + M34.2：
+ *  - v1/v2 → v3 迁移、刷新不重复补 attempts；首答 attempt 1 保留；
+ *  - 首页真实续学、失效 page 回退默认页、阅读/练习双进度与首答/最近答对；
  *  - 文字选项多项排除、draft 刷新恢复；
  *  - 图片选项排除、独立放大/Esc/焦点恢复；
  *  - 答错 → 重做 → 答对，attempts 保留；
  *  - 整页重做只清当前 answers/drafts，不动 attempts/notes/favorites/annotations；
+ *  - 答错记错因 → 待复习到期 → 答对 → 已排期 +3 天；
  *  - 首页 390/1440 无横向溢出。
  */
 import { spawn } from "node:child_process";
@@ -69,6 +70,7 @@ interface ProgressShape {
   favorites?: string[];
   notes?: Record<string, { text: string; updatedAt: number }>;
   annotations?: Record<string, unknown>;
+  errorTags?: Record<string, { tags: string[]; updatedAt: number }>;
 }
 
 const CHROME =
@@ -548,7 +550,8 @@ async function runMigrationAndHome(
   });
   await reload(cdp);
   const migrated = await readProgress(cdp, YANYU_KEY);
-  check(step, "迁移后 schemaVersion", migrated?.schemaVersion, 2);
+  check(step, "迁移后 schemaVersion", migrated?.schemaVersion, 3);
+  check(step, "迁移后 errorTags", migrated?.errorTags, {});
   check(step, "迁移后 attempts 条数", migrated?.attempts?.["yanyu-c1-p1-q01"]?.length, 1);
   check(step, "迁移后 attempt 序号", migrated?.attempts?.["yanyu-c1-p1-q01"]?.[0]?.attempt, 1);
   check(step, "pages 保留", migrated?.pages?.["yanyu-c1-p1"]?.percent, 100);
@@ -575,7 +578,8 @@ async function runMigrationAndHome(
   );
   checkTrue(step, "首页续学使用 lastPageId", home.hrefs.includes("/tutorials/yanyu/yanyu-c3-p1"));
   checkTrue(step, "首页显示第 7 页", home.text.includes("第 7 页"));
-  checkTrue(step, "正确率显示本机来源与 n", home.text.includes("本机教程作答 · n=1"));
+  checkTrue(step, "首页阅读/练习双进度", home.text.includes("已读 1/29 页") && home.text.includes("已答 1/141 题"));
+  checkTrue(step, "首页首答/最近答对都有 n", home.text.includes("首答正确率") && home.text.includes("最近答对率"));
 
   await setProgress(cdp, YANYU_KEY, {
     ...(again ?? {}),
@@ -592,6 +596,82 @@ async function runMigrationAndHome(
   checkTrue(step, "失效 page 回退默认页", fallback.hrefs.includes("/tutorials/yanyu/yanyu-c1-p1"));
   checkTrue(step, "失效 page 有提示", fallback.text.includes("上次页面已不在目录"));
   steps.push(step);
+
+  const attemptsStep = makeStep("M34.1 迁移", "v2-attempts-first-preserved");
+  const baseTime = Date.now() - 10_000;
+  const manyAttempts = Array.from({ length: 25 }, (_, index) => ({
+    choice: "A",
+    correct: index !== 0,
+    at: baseTime + index,
+    attempt: index + 1,
+  }));
+  // q02 模拟旧 v2 已被截断：attempt 从 7 开始，首答不可追溯；最近一次答错。
+  const truncatedAttempts = [
+    { choice: "B", correct: false, at: baseTime + 100, attempt: 7 },
+  ];
+  await setProgress(cdp, YANYU_KEY, {
+    schemaVersion: 2,
+    lastPageId: "yanyu-c1-p1",
+    lastVisitedAt: baseTime,
+    pages: { "yanyu-c1-p1": { readAt: baseTime, percent: 100 } },
+    answers: {
+      "yanyu-c1-p1-q01": { choice: "A", correct: true, at: baseTime + 24 },
+      "yanyu-c1-p1-q02": { choice: "B", correct: false, at: baseTime + 100 },
+    },
+    attempts: {
+      "yanyu-c1-p1-q01": manyAttempts,
+      "yanyu-c1-p1-q02": truncatedAttempts,
+    },
+    drafts: {},
+    bookmarks: [],
+    favorites: [],
+    notes: {},
+    annotations: {},
+  });
+  // /tutorials 只读 localStorage，不会回写迁移结果；先进 yanyu 阅读器让 Provider 写回 v3。
+  await navigate(cdp, base, "/tutorials/yanyu/yanyu-c1-p1");
+  await sleep(500);
+  const trimmed = await readProgress(cdp, YANYU_KEY);
+  check(attemptsStep, "v2→v3 schemaVersion", trimmed?.schemaVersion, 3);
+  check(attemptsStep, "v2→v3 errorTags", trimmed?.errorTags, {});
+  check(attemptsStep, "attempts 条数 20", trimmed?.attempts?.["yanyu-c1-p1-q01"]?.length, 20);
+  check(
+    attemptsStep,
+    "保留真正首答 attempt=1",
+    trimmed?.attempts?.["yanyu-c1-p1-q01"]?.[0]?.attempt,
+    1,
+  );
+  check(
+    attemptsStep,
+    "第 2 条从 attempt=7 开始",
+    trimmed?.attempts?.["yanyu-c1-p1-q01"]?.[1]?.attempt,
+    7,
+  );
+  await navigate(cdp, base, "/tutorials", { reader: false });
+  const trimmedHome = (
+    await evaluate<string>(cdp, "document.body.innerText")
+  ).replace(/\s+/g, " ");
+  checkTrue(
+    attemptsStep,
+    "首答正确率取真正首答（0%）",
+    trimmedHome.includes("首答正确率 0.0%"),
+  );
+  checkTrue(
+    attemptsStep,
+    "最近答对率 = 1/2（50%）",
+    trimmedHome.includes("最近答对率 50.0%"),
+  );
+  checkTrue(
+    attemptsStep,
+    "首答 n=firstAttemptSamples(1)",
+    /首答正确率 0\.0%\s*n=1/.test(trimmedHome),
+  );
+  checkTrue(
+    attemptsStep,
+    "最近答对 n=answeredExamples(2)",
+    /最近答对率 50\.0%\s*n=2/.test(trimmedHome),
+  );
+  steps.push(attemptsStep);
 }
 
 async function runTextExclude(
@@ -1087,7 +1167,7 @@ async function runReviewCenter(
   checkTrue(
     step,
     "答对后待复习空态",
-    reviewText.includes("没有待复习"),
+    reviewText.includes("今天没有到期复习"),
   );
 
   const current = await readProgress(cdp, TUXING_KEY);
@@ -1117,6 +1197,178 @@ async function runReviewCenter(
     "orphan 不生成 page 死链",
     await evaluate<string | null>(cdp, `window.__kgM15.reviewLink("deleted-page")`),
     null,
+  );
+  steps.push(step);
+}
+
+async function runScheduleAndErrorTags(
+  cdp: Cdp,
+  base: string,
+  steps: Step[],
+): Promise<void> {
+  const step = makeStep("M34.2 复习调度与错因", "wrong-tags-due-correct-scheduled");
+  await navigate(cdp, base, TEXT_PAGE);
+  await clearProgress(cdp, TUXING_KEY);
+  await clearProgress(cdp, YANYU_KEY);
+  await reload(cdp);
+  await injectHelpers(cdp);
+
+  await evaluate(cdp, "window.__kgM15.choose(0, 'B')");
+  await evaluate(cdp, "window.__kgM15.submit(0)");
+  await waitForCondition(
+    cdp,
+    `window.__kgM15.bodyText().includes("这道题错在哪")`,
+    5_000,
+  );
+  checkTrue(
+    step,
+    "答错后显示错因面板",
+    await evaluate<boolean>(
+      cdp,
+      `window.__kgM15.bodyText().includes("这道题错在哪")`,
+    ),
+  );
+  check(
+    step,
+    "5 个错因 chips",
+    await evaluate<number>(
+      cdp,
+      `Array.from(document.querySelectorAll('button')).filter(function (button) {
+        return ["不会", "方法不熟", "审题", "计算", "粗心"].indexOf((button.textContent || "").trim()) >= 0;
+      }).length`,
+    ),
+    5,
+  );
+  await evaluate(cdp, `window.__kgM15.clickText("不会")`);
+  await evaluate(cdp, `window.__kgM15.clickText("计算")`);
+  await evaluate(cdp, `window.__kgM15.clickText("保存错因")`);
+
+  let progress = await readProgress(cdp, TUXING_KEY);
+  check(step, "保存后 schemaVersion", progress?.schemaVersion, 3);
+  check(
+    step,
+    "errorTags 写入",
+    progress?.errorTags?.["tuxing-c2-p5-q01"]?.tags,
+    ["不会", "计算"],
+  );
+  checkTrue(
+    step,
+    "errorTags.updatedAt 有效",
+    (progress?.errorTags?.["tuxing-c2-p5-q01"]?.updatedAt ?? 0) > 0,
+  );
+  check(
+    step,
+    "错因不改 answers.correct",
+    progress?.answers?.["tuxing-c2-p5-q01"]?.correct,
+    false,
+  );
+  check(
+    step,
+    "错因不改 attempts 条数",
+    progress?.attempts?.["tuxing-c2-p5-q01"]?.length,
+    1,
+  );
+
+  await navigate(cdp, base, "/tutorials/review", { review: true });
+  await injectHelpers(cdp);
+  check(
+    step,
+    "待复习计数 1",
+    await evaluate<number | null>(cdp, `window.__kgM15.reviewTabCount("待复习")`),
+    1,
+  );
+  const dueText = (
+    await evaluate<string>(cdp, "window.__kgM15.bodyText()")
+  ).replace(/\s+/g, " ");
+  checkTrue(step, "到期文案=今天", dueText.includes("到期：今天"));
+  checkTrue(
+    step,
+    "错因标签在复习中心可见",
+    dueText.includes("不会") && dueText.includes("计算"),
+  );
+
+  await evaluate(cdp, `window.__kgM15.reviewTab("已排期")`);
+  await waitForCondition(
+    cdp,
+    `window.__kgM15.bodyText().includes("没有已排期的题")`,
+    5_000,
+  );
+  checkTrue(
+    step,
+    "已排期空态",
+    await evaluate<boolean>(
+      cdp,
+      `window.__kgM15.bodyText().includes("没有已排期的题")`,
+    ),
+  );
+
+  await navigate(cdp, base, TEXT_PAGE);
+  await injectHelpers(cdp);
+  await evaluate(cdp, "window.__kgM15.redo(0)");
+  await evaluate(cdp, "window.__kgM15.choose(0, 'A')");
+  await evaluate(cdp, "window.__kgM15.submit(0)");
+  progress = await readProgress(cdp, TUXING_KEY);
+  check(
+    step,
+    "答对后 errorTags 不自动清除",
+    progress?.errorTags?.["tuxing-c2-p5-q01"]?.tags,
+    ["不会", "计算"],
+  );
+  check(
+    step,
+    "答对后 attempts=2",
+    progress?.attempts?.["tuxing-c2-p5-q01"]?.length,
+    2,
+  );
+  check(
+    step,
+    "最新一次答对",
+    progress?.attempts?.["tuxing-c2-p5-q01"]?.[1]?.correct,
+    true,
+  );
+
+  await navigate(cdp, base, "/tutorials/review", { review: true });
+  await injectHelpers(cdp);
+  check(
+    step,
+    "待复习清空",
+    await evaluate<number | null>(cdp, `window.__kgM15.reviewTabCount("待复习")`),
+    0,
+  );
+  await evaluate(cdp, `window.__kgM15.reviewTab("已排期")`);
+  await waitForCondition(
+    cdp,
+    `window.__kgM15.bodyText().includes("下次：3 天后")`,
+    5_000,
+  );
+  check(
+    step,
+    "已排期计数 1",
+    await evaluate<number | null>(cdp, `window.__kgM15.reviewTabCount("已排期")`),
+    1,
+  );
+  const scheduledText = (
+    await evaluate<string>(cdp, "window.__kgM15.bodyText()")
+  ).replace(/\s+/g, " ");
+  checkTrue(step, "已排期文案 +3 天", scheduledText.includes("下次：3 天后"));
+  checkTrue(
+    step,
+    "已排期仍显示错因",
+    !scheduledText.includes("未记错因") && scheduledText.includes("不会"),
+  );
+
+  await navigate(cdp, base, "/tutorials", { reader: false });
+  const homeText = (
+    await evaluate<string>(cdp, "document.body.innerText")
+  ).replace(/\s+/g, " ");
+  checkTrue(step, "首页今天没有到期复习", homeText.includes("今天没有到期复习"));
+  checkTrue(step, "首页已排期 1 道", homeText.includes("已排期 1 道"));
+  checkTrue(step, "首页行内待复习 0 题", homeText.includes("今天待复习 0 题"));
+  checkTrue(
+    step,
+    "首页首答 0% / 最近 100%",
+    homeText.includes("首答正确率 0.0%") &&
+      homeText.includes("最近答对率 100.0%"),
   );
   steps.push(step);
 }
@@ -1448,6 +1700,7 @@ async function main(): Promise<void> {
     await runImageExcludeZoom(cdp, args.base, steps);
     await runAttemptsAndPageRedo(cdp, args.base, steps);
     await runReviewCenter(cdp, args.base, steps);
+    await runScheduleAndErrorTags(cdp, args.base, steps);
     await runLongPageRail(cdp, args.base, steps);
     await runMobileChrome(cdp, args.base, steps);
     await runReviewResponsive(cdp, args.base, steps);

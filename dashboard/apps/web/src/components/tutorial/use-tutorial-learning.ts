@@ -84,11 +84,15 @@ export function useTutorialLearning(
   const review = useMemo(() => {
     if (!ready) {
       return {
+        due: [],
+        scheduled: [],
         pending: [],
         favorites: [],
         notes: [],
         bookmarks: [],
         orphan: [],
+        totalDue: 0,
+        totalScheduled: 0,
         totalPending: 0,
       };
     }

@@ -13,6 +13,7 @@ import {
   Pencil,
   RotateCcw,
   Star,
+  Tag,
   X,
 } from "lucide-react";
 import { DataTable } from "@/components/tutorial/blocks/data-table";
@@ -30,6 +31,8 @@ import { AnalysisSupplements } from "@/components/tutorial/analysis-supplements"
 import {
   normalizeExcludedKeys,
   toggleExcludedKey,
+  TUTORIAL_ERROR_TAGS,
+  type TutorialErrorTag,
 } from "@/lib/tutorial-learning";
 import { canRevealShenlunSelfTestAnalysis } from "@/lib/shenlun-review-layout";
 import { cn } from "@/lib/cn";
@@ -59,6 +62,8 @@ export function QuestionCard({
     clearAnswer,
     toggleFavorite,
     setNote,
+    setErrorTags,
+    clearErrorTags,
   } = useTutorialProgress();
 
   const saved = progress.answers[block.id];
@@ -66,6 +71,9 @@ export function QuestionCard({
   const optionKeys = options.map((option) => option.key);
   const optionKeySignature = optionKeys.join("|");
   const isMethodSelfTest = tutorialKey === "shenlun-fangfa";
+  // M34 错因是行测学习闭环；申论（moduleName=null）不写、不显示错因。
+  const canRecordErrorTags =
+    tutorialKey !== "shenlun" && tutorialKey !== "shenlun-fangfa";
   const defaultAnalysisOpen =
     !isMethodSelfTest && block.defaultShowAnalysis === true;
 
@@ -77,8 +85,19 @@ export function QuestionCard({
   const [showAnalysis, setShowAnalysis] = useState(defaultAnalysisOpen);
   const [annotating, setAnnotating] = useState(false);
   const [zoomOption, setZoomOption] = useState<RawQuestionOption | null>(null);
+  const [errorPanelOpen, setErrorPanelOpen] = useState(false);
+  const [errorPanelDismissed, setErrorPanelDismissed] = useState(false);
+  const [tagDraft, setTagDraft] = useState<TutorialErrorTag[]>([]);
   const zoomTriggerRef = useRef<HTMLButtonElement | null>(null);
   const hydratedRef = useRef<string | null>(null);
+
+  const savedTags = progress.errorTags[block.id]?.tags ?? [];
+  const savedTagSignature = savedTags.join("|");
+
+  useEffect(() => {
+    if (!ready) return;
+    setTagDraft(progress.errorTags[block.id]?.tags ?? []);
+  }, [ready, block.id, savedTagSignature]);
 
   useEffect(() => {
     if (!ready) return;
@@ -119,6 +138,10 @@ export function QuestionCard({
   const canToggleAnalysis =
     block.showAnalysisToggle !== false &&
     canRevealShenlunSelfTestAnalysis({ submitted, tutorialKey });
+  const showErrorPanel =
+    canRecordErrorTags &&
+    submitted &&
+    (errorPanelOpen || (!correct && !errorPanelDismissed));
 
   const hasOptionText = (text: RawQuestionOption["text"]): boolean => {
     if (text === undefined) return false;
@@ -175,6 +198,9 @@ export function QuestionCard({
     setPendingChoice(null);
     setExcludedKeys([]);
     setExcludeNotice(null);
+    setTagDraft(savedTags);
+    setErrorPanelDismissed(false);
+    setErrorPanelOpen(false);
   };
 
   const redo = () => {
@@ -184,6 +210,9 @@ export function QuestionCard({
     setExcludeNotice(null);
     setShowAnalysis(defaultAnalysisOpen);
     setZoomOption(null);
+    setTagDraft(savedTags);
+    setErrorPanelDismissed(false);
+    setErrorPanelOpen(false);
   };
 
   const openNote = () => {
@@ -272,6 +301,33 @@ export function QuestionCard({
                 />
               ) : null}
             </button>
+
+            {submitted && canRecordErrorTags ? (
+              <button
+                type="button"
+                onClick={() => {
+                  setTagDraft(savedTags);
+                  if (showErrorPanel) {
+                    setErrorPanelOpen(false);
+                    setErrorPanelDismissed(true);
+                  } else {
+                    setErrorPanelDismissed(false);
+                    setErrorPanelOpen(true);
+                  }
+                }}
+                aria-pressed={showErrorPanel}
+                aria-label={savedTags.length > 0 ? "修改错因" : "记录错因"}
+                className="relative inline-flex size-7 items-center justify-center rounded-lg text-subtle hover:bg-surface-2 hover:text-ink"
+              >
+                <Tag className="size-4" aria-hidden />
+                {savedTags.length > 0 ? (
+                  <span
+                    className="absolute right-1 top-1 size-1.5 rounded-full bg-negative"
+                    aria-hidden
+                  />
+                ) : null}
+              </button>
+            ) : null}
 
             {!isMethodSelfTest ? (
               <button
@@ -660,6 +716,77 @@ export function QuestionCard({
             </button>
           ) : null}
         </div>
+
+        {showErrorPanel ? (
+          <div className="mt-3 rounded-lg border border-line bg-surface-2 p-2">
+            <p className="text-xs text-muted">
+              这道题错在哪？可多选，只用于复习上下文，不影响正确率和复习排期。
+            </p>
+            <div className="mt-1.5 flex flex-wrap gap-1.5">
+              {TUTORIAL_ERROR_TAGS.map((tag) => {
+                const active = tagDraft.includes(tag);
+                return (
+                  <button
+                    key={tag}
+                    type="button"
+                    aria-pressed={active}
+                    onClick={() =>
+                      setTagDraft((current) =>
+                        active
+                          ? current.filter((item) => item !== tag)
+                          : [...current, tag],
+                      )
+                    }
+                    className={cn(
+                      "rounded-md border px-2 py-1 text-xs",
+                      active
+                        ? "border-accent/40 bg-accent/10 text-accent"
+                        : "border-line bg-surface text-muted hover:text-ink",
+                    )}
+                  >
+                    {tag}
+                  </button>
+                );
+              })}
+            </div>
+            <div className="mt-2 flex flex-wrap items-center justify-end gap-2">
+              <button
+                type="button"
+                onClick={() => {
+                  setErrorPanelDismissed(true);
+                  setErrorPanelOpen(false);
+                }}
+                className="rounded-md px-2 py-1 text-xs text-muted hover:text-ink"
+              >
+                跳过
+              </button>
+              {savedTags.length > 0 ? (
+                <button
+                  type="button"
+                  onClick={() => {
+                    clearErrorTags(block.id);
+                    setTagDraft([]);
+                    setErrorPanelOpen(false);
+                  }}
+                  className="rounded-md px-2 py-1 text-xs text-negative hover:bg-negative/10"
+                >
+                  清空错因
+                </button>
+              ) : null}
+              <button
+                type="button"
+                onClick={() => {
+                  setErrorTags(block.id, tagDraft);
+                  setErrorPanelOpen(false);
+                  setErrorPanelDismissed(true);
+                }}
+                className="rounded-md border border-accent/30 bg-accent/10 px-2 py-1 text-xs text-accent"
+              >
+                保存错因
+              </button>
+            </div>
+          </div>
+        ) : null}
 
         {showAnalysis ? (
           <div className="mt-3 space-y-2 border-t border-line pt-3">

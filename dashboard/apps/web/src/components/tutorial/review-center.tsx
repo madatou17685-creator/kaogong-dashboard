@@ -12,6 +12,8 @@ import {
 } from "lucide-react";
 import { useTutorialLearning } from "@/components/tutorial/use-tutorial-learning";
 import {
+  formatReviewDueLabel,
+  formatReviewScheduledLabel,
   formatTutorialTime,
   type TutorialLearningCatalog,
   type TutorialReviewCollection,
@@ -22,13 +24,16 @@ import { cn } from "@/lib/cn";
 
 const TABS: Array<{ kind: TutorialReviewKind; label: string }> = [
   { kind: "pending", label: "待复习" },
+  { kind: "scheduled", label: "已排期" },
   { kind: "favorite", label: "收藏题目" },
   { kind: "note", label: "我的笔记" },
   { kind: "bookmark", label: "页面书签" },
 ];
 
 const EMPTY_TEXT: Record<TutorialReviewKind, string> = {
-  pending: "没有待复习：最近一次作答为正确的题不会出现在这里。",
+  pending:
+    "今天没有到期复习：答错的题会立即到期，答对后按 3/7/14 天排期。",
+  scheduled: "没有已排期的题：答对后才会进入下次复习日期。",
   favorite: "还没有收藏题目。在题卡右上角点星标即可收藏。",
   note: "还没有笔记。题卡右上角的笔记按钮和普通内容块都可以写。",
   bookmark: "还没有页面书签。阅读页工具条的「书签」会出现在这里。",
@@ -58,13 +63,30 @@ function reviewItems(
   kind: TutorialReviewKind,
   review: TutorialReviewCollection,
 ): TutorialReviewItem[] {
-  if (kind === "pending") return review.pending;
+  if (kind === "pending") return review.due;
+  if (kind === "scheduled") return review.scheduled;
   if (kind === "favorite") return review.favorites;
   if (kind === "note") return review.notes;
   return review.bookmarks;
 }
 
-function ReviewItemCard({ item }: { item: TutorialReviewItem }) {
+function ReviewItemCard({
+  item,
+  now,
+}: {
+  item: TutorialReviewItem;
+  now: number;
+}) {
+  const isDue = item.kind === "pending";
+  const isScheduled = item.kind === "scheduled";
+  const dueLabel =
+    item.dueAt === null
+      ? null
+      : isDue
+        ? formatReviewDueLabel(item.dueAt, now)
+        : isScheduled
+          ? formatReviewScheduledLabel(item.dueAt, now)
+          : null;
   const content = (
     <>
       <div className="flex flex-wrap items-center gap-2 text-xs text-subtle">
@@ -84,9 +106,14 @@ function ReviewItemCard({ item }: { item: TutorialReviewItem }) {
             <span>{typeLabel(item.blockType)}</span>
           </>
         ) : null}
-        {item.kind === "pending" ? (
+        {isDue ? (
           <span className="rounded-md border border-negative/30 bg-negative/5 px-1 text-negative">
-            最近答错
+            {dueLabel ?? "最近答错"}
+          </span>
+        ) : null}
+        {isScheduled ? (
+          <span className="rounded-md border border-line bg-surface-2 px-1 text-muted">
+            {dueLabel ?? "已排期"}
           </span>
         ) : null}
         {item.kind === "favorite" ? (
@@ -113,10 +140,28 @@ function ReviewItemCard({ item }: { item: TutorialReviewItem }) {
         <p className="mt-0.5 text-xs text-muted">{item.source}</p>
       ) : null}
 
-      {item.kind === "pending" ? (
+      {isDue || isScheduled ? (
         <p className="mt-1 text-xs num text-subtle">
           尝试 {item.attemptCount} 次 · 最近作答{" "}
           {formatTutorialTime(item.lastAttemptAt)}
+        </p>
+      ) : null}
+
+      {isDue || isScheduled ? (
+        <p className="mt-1 flex flex-wrap items-center gap-1 text-2xs">
+          <span className="text-subtle">错因</span>
+          {item.errorTags.length > 0 ? (
+            item.errorTags.map((tag) => (
+              <span
+                key={tag}
+                className="rounded-md border border-accent/30 bg-accent/5 px-1 text-accent"
+              >
+                {tag}
+              </span>
+            ))
+          ) : (
+            <span className="text-subtle">未记错因</span>
+          )}
         </p>
       ) : null}
 
@@ -178,6 +223,7 @@ export function ReviewCenter({
 }) {
   const { ready, review } = useTutorialLearning(catalog);
   const [tab, setTab] = useState<TutorialReviewKind>(initialTab);
+  const [now] = useState(() => Date.now());
   const [tutorialFilter, setTutorialFilter] = useState(() =>
     initialTutorial &&
     catalog.tutorials.some(
@@ -214,7 +260,8 @@ export function ReviewCenter({
           </Link>
           <h1 className="text-xl font-semibold tracking-tight">复习中心</h1>
           <p className="text-xs leading-5 text-muted">
-            待复习按每道题最近一次作答判定；收藏、笔记和书签只读本机进度，不上传。
+            待复习按到期时间排序：答错立即到期，答对后 3/7/14 天再复习；
+            收藏、笔记和书签只读本机进度，不上传。
           </p>
         </div>
         <div className="flex items-center gap-2">
@@ -298,7 +345,11 @@ export function ReviewCenter({
       ) : (
         <div className="space-y-2">
           {visibleItems.map((item) => (
-            <ReviewItemCard key={`${item.kind}-${item.tutorialKey}-${item.blockId ?? item.pageId}`} item={item} />
+            <ReviewItemCard
+              key={`${item.kind}-${item.tutorialKey}-${item.blockId ?? item.pageId}`}
+              item={item}
+              now={now}
+            />
           ))}
 
           {visibleOrphans.length > 0 ? (
@@ -313,6 +364,7 @@ export function ReviewCenter({
                 <ReviewItemCard
                   key={`orphan-${item.kind}-${item.tutorialKey}-${item.orphanId}`}
                   item={item}
+                  now={now}
                 />
               ))}
             </section>
@@ -323,6 +375,14 @@ export function ReviewCenter({
       <p className="border-t border-line pt-3 text-xs leading-5 text-subtle">
         <NotebookPen className="mr-1 inline size-3" aria-hidden />
         笔记与批注不会上传；跨设备恢复留到后续版本。
+      </p>
+
+      <p className="text-xs leading-5 text-subtle">
+        教程错题只进本机复习队列，不写入粉笔错题库。需要看粉笔错题时，可
+        <Link href="/errors" className="ml-1 text-accent hover:underline">
+          打开错题本（只读）
+        </Link>
+        。
       </p>
     </div>
   );

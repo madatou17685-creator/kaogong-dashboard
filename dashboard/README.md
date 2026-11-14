@@ -286,18 +286,19 @@ npm run e2e:shenlun-zhejiang
 ## 9. 验收
 
 ```bash
-npm test          # 纯函数单测：732/732
-npm run verify    # 数据基线：364/408（44 条既有 RPT/HIS/SES/ANS/M2/M4 数据漂移；0 条教程内容失败；RPT 组需要网络 + 有效 cookie）
+npm test          # 纯函数单测：745/745
+npm run verify    # 数据基线：366/410（44 条既有 RPT/HIS/SES/ANS/M2/M4 数据漂移；0 条教程内容失败；RPT 组需要网络 + 有效 cookie）
 npm run typecheck
 npm run build
 ```
 
-分组：`RPT 9 / HIS 8 / SES 11 / ANS 12 / SNP 9 / ERR 4 / INV 5 / RTY 5 / M2 38 / M4 12 / M5 4 / WEB 19 / TUT 22 / YAN 22 / XSL 25 / LUN 24 / TX 27 / SL 27 / SLM 30 / SLN 18 / SLH 5 / SBL 11 / SLX 11 / SLE 7 / SET 9 / SLT 6 / SLA 4 / SLQ 5 / M15 5 / SS 14 = 408`。
+分组：`RPT 9 / HIS 8 / SES 11 / ANS 12 / SNP 9 / ERR 4 / INV 5 / RTY 5 / M2 38 / M4 12 / M5 4 / WEB 19 / TUT 22 / YAN 24 / XSL 25 / LUN 24 / TX 27 / SL 27 / SLM 30 / SLN 18 / SLH 5 / SBL 11 / SLX 11 / SLE 7 / SET 9 / SLT 6 / SLA 4 / SLQ 5 / M15 5 / SS 14 = 410`。
 
-教程单独验收：
+教程单独验收（两轨）：
 
 ```bash
-npm run tutorial:verify -- --tutorial all   # 8 教程 × 22 条内容检查（M33.1 起）
+npm run tutorial:verify -- --tutorial all   # 8 教程 × 22 条内容检查（M33.1 起；各 22/22）
+npm run verify -- --only=YAN                 # YAN 24/24（22 内容 + YAN-23/24 项目检查）
 # 当前全绿：ziliaofenxi / yanyu / xingshi / lunzheng / tuxing / shuliang / shenlun / shenlun-fangfa
 # M33.3/M33.4 已关闭：LUN-20 / TX-20 / TX-21 归零
 # 资料分析 42 页 / 297 题；言语 29 页 / 141 题（c1-p2-q05 断题降级，见 M33 证据）；形式逻辑 34 页 / 154 题

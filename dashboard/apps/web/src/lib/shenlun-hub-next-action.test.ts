@@ -110,10 +110,17 @@ function methodTutorialStats(
 ): TutorialLearningStats {
   return {
     readPages: 17,
+    orphanReadPages: 0,
     answeredExamples: 0,
+    firstAttemptCorrectExamples: 0,
+    firstAttemptSamples: 0,
     latestCorrectExamples: 0,
+    firstAttemptAccuracy: null,
+    recentAccuracy: null,
     accuracy: null,
     reviewCount: 0,
+    scheduledReviewCount: 0,
+    latestWrongCount: 0,
     lastPageId: "slm-17",
     lastPageTitle: "结尾、范文拆解与进阶档",
     lastPageNumber: 17,

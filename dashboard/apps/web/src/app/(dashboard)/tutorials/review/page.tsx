@@ -12,6 +12,7 @@ export const instant = false;
 
 const REVIEW_TABS: readonly TutorialReviewKind[] = [
   "pending",
+  "scheduled",
   "favorite",
   "note",
   "bookmark",

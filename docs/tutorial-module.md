@@ -717,19 +717,23 @@ inventory `tuxing-p084-q01` = 教程块 `tuxing-c6-p2-q08`，`_noStemAllowed`。
 
 ## 21. 教程学习体验升级（M15.1–M15.4，2026-10-29）
 
-### 21.1 本地进度 schema v2（key 不变）
+### 21.1 本地进度 schema v2 → v3（key 不变）
 
 - 存储 key 仍为 `kg:tutorial:v1:{tutorialKey}`；UI key 仍为 `kg:tutorial:v1:{tutorialKey}:ui`。`v1` 只是稳定键名，不因内部 schema 升级而变化。
 - 内部新增 `schemaVersion: 2`、`lastVisitedAt`、`attempts`、`drafts`；`answers` 仍是当前已提交状态。重做只清 `answers` / `drafts`，`attempts` 最多保留最近 20 条。
 - 旧数据迁移：没有 `schemaVersion`（或不是 2）时按 v1 读取；`answers` 每个 block 补一条 `attempt: 1`，保留原 `choice/correct/at`；已 v2 不重复补。`pages/bookmarks/favorites/notes/annotations` 原样保留；坏 JSON/坏字段逐项回退，不整包清空。
-- 纯函数在 `apps/web/src/lib/tutorial-learning.ts`，单测 `tutorial-learning.test.ts` 覆盖空数据、完整 v1、只迁移一次、重做保留、20 条上限、损坏 JSON、续学回退、复习 orphan。
+- **M34.1 起 schema v3**：新增 `errorTags`（5 标签，缺省为空）与可选 `durationMs`（只收 `(0,30min]`）；v1/v2 读入后统一返回 v3，其余字段原样。`attempts` 截断改为“第 1 条 + 最近 19 条”，`firstAttemptSamples` 标记首答是否可追溯（旧 v2 已被截断到最近 20 条的块不冒充首答）。
+- **M34.2 起调度**：`reviewDueAt`（错→立即；对 streak 1/2/≥3→+3/7/14 天）、`isReviewDue(dueAt ≤ now)`；复习集合拆 `due` / `scheduled`，`pending` 保留兼容。错因不参与正确率与调度。
+- 纯函数在 `apps/web/src/lib/tutorial-learning.ts`，单测 `tutorial-learning.test.ts` 覆盖空数据、v1/v2→v3、durationMs、首答保留、调度边界、错因容错、重做保留、损坏 JSON、续学回退、复习 orphan。
 
 ### 21.2 教程首页成为学习中心
 
 - `app/(dashboard)/tutorials/page.tsx` 只做 RSC：`buildTutorialLearningCatalog()` 从真实 index + pages 投影轻量目录（页序、章组、block id/type/title/source），不传题干、答案、解析、OCR。
 - `TutorialHome` 客户端读取多教程 localStorage：ready 前显示 skeleton，不先显示假 0。首屏顺序为标题说明 → 继续学习主卡 → 教程卡片 → 复习与回看/导出 → 内容信息折叠区。
 - 续学：有效 `lastPageId` 直达；失效回退 `defaultPageId` 并提示；无记录时第一套可用教程显示“开始学习”。旧数据没有 `lastVisitedAt` 时用 `pages.readAt` 作为次级依据。
-- 指标口径：已浏览=`pages` 键数；教程已答=至少一次 attempt 的唯一 `example-reveal`；最近答对=每道例题最近一条 attempt 为正确；最近作答正确率=最近答对/教程已答，旁边固定写“本机教程作答 · n=…”，n=0 显示 `—`；待复习=最近一条 attempt 为错误的互动块（含结构/分类）。argument blocks 不进例题正确率分母。
+- 指标口径（M34.1）：已读页=`pages` 键数，分母 `importedPages`；已答例题=至少一次 attempt 的唯一 `example-reveal`；首答正确率=首条 attempt 正确 / `firstAttemptSamples`；最近答对率=最近一条 attempt 正确 / 已答；两者都显示 n，n=0 显示 `—`；待复习=dueAt ≤ now 的互动块，已排期=dueAt > now；`accuracy` 仅作最近答对率的兼容别名。argument blocks 不进例题正确率分母。
+- 首页（M34.2）：阅读条与练习条分开；`今天待复习 N 题` + 次级 `已排期 M 题`；按钮为“继续上次第 N 页”。复习中心 Tabs：待复习 / 已排期 / 收藏题目 / 我的笔记 / 页面书签；每条显示到期/下次文案与错因，没有错因显示“未记错因”。
+- 申论方法论页的“最近答错”用 `latestWrongCount`（旧口径），不跟随 due 调度；只有 6 个行测教程走 due/scheduled。
 
 ### 21.3 答题、草稿与复习中心
 

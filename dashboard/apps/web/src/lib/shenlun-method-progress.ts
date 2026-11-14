@@ -93,7 +93,7 @@ export function buildShenlunMethodProgress(
     selfTest: {
       answered: clamp(stats.answeredExamples, 0, tutorial.exampleCount),
       total: tutorial.exampleCount,
-      wrongLatest: clamp(stats.reviewCount, 0, tutorial.exampleCount),
+      wrongLatest: clamp(stats.latestWrongCount, 0, tutorial.exampleCount),
     },
     guided: guided
       ? {

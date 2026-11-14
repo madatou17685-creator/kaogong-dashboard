@@ -37,10 +37,17 @@ function tutorial(): TutorialLearningTutorial {
 function stats(overrides: Partial<TutorialLearningStats> = {}): TutorialLearningStats {
   return {
     readPages: 3,
+    orphanReadPages: 0,
     answeredExamples: 4,
+    firstAttemptCorrectExamples: 3,
+    firstAttemptSamples: 4,
     latestCorrectExamples: 3,
+    firstAttemptAccuracy: 0.75,
+    recentAccuracy: 0.75,
     accuracy: 0.75,
     reviewCount: 1,
+    scheduledReviewCount: 0,
+    latestWrongCount: 1,
     lastPageId: "slm-03",
     lastPageTitle: "第 3 节",
     lastPageNumber: 3,
@@ -66,6 +73,8 @@ function reviewItem(tutorialKey: string, blockId: string): TutorialReviewItem {
     source: null,
     attemptCount: 1,
     lastAttemptAt: 3,
+    dueAt: 3,
+    errorTags: [],
     noteText: null,
     updatedAt: null,
     href: null,
@@ -74,16 +83,21 @@ function reviewItem(tutorialKey: string, blockId: string): TutorialReviewItem {
 }
 
 function review(): TutorialReviewCollection {
+  const pending = [
+    reviewItem("shenlun-fangfa", "a"),
+    reviewItem("xingshi", "b"),
+  ];
   return {
-    pending: [
-      reviewItem("shenlun-fangfa", "a"),
-      reviewItem("xingshi", "b"),
-    ],
+    due: pending,
+    scheduled: [],
+    pending,
     favorites: [],
     notes: [],
     bookmarks: [],
     orphan: [],
-    totalPending: 2,
+    totalDue: pending.length,
+    totalScheduled: 0,
+    totalPending: pending.length,
   };
 }
 
@@ -128,9 +142,15 @@ test("method progress: 0 状态从 slm-01 开始，读完无 next", () => {
     stats: stats({
       readPages: 0,
       answeredExamples: 0,
+      firstAttemptCorrectExamples: 0,
+      firstAttemptSamples: 0,
       latestCorrectExamples: 0,
+      firstAttemptAccuracy: null,
+      recentAccuracy: null,
       accuracy: null,
       reviewCount: 0,
+      scheduledReviewCount: 0,
+      latestWrongCount: 0,
       lastPageId: null,
       lastPageTitle: null,
       lastPageNumber: null,
@@ -140,11 +160,15 @@ test("method progress: 0 状态从 slm-01 开始，读完无 next", () => {
     }),
     guided: null,
     review: {
+      due: [],
+      scheduled: [],
       pending: [],
       favorites: [],
       notes: [],
       bookmarks: [],
       orphan: [],
+      totalDue: 0,
+      totalScheduled: 0,
       totalPending: 0,
     },
     readPageIds: [],
