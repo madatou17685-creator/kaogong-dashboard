@@ -1,0 +1,432 @@
+"use client";
+
+import { useEffect, useMemo, useState } from "react";
+import Link from "next/link";
+import { ChevronRight, ClipboardList, Star } from "lucide-react";
+import { ButtonLink } from "@/components/ui/button";
+import { PageHeader } from "@/components/ui/page-header";
+import { Progress } from "@/components/ui/progress";
+import { SectionHeader } from "@/components/ui/section";
+import { useTutorialLearning } from "@/components/tutorial/use-tutorial-learning";
+import {
+  formatTutorialTime,
+  type TutorialLearningCatalog,
+  type TutorialLearningStats,
+  type TutorialLearningTutorial,
+  type TutorialProgress,
+} from "@/lib/tutorial-learning";
+import {
+  buildTutorialOutlineGroups,
+  type TutorialOutlineGroup,
+} from "@/lib/tutorial-outline-groups";
+import { formatEstimatedMinutes } from "@/lib/tutorial-course-status";
+import { cn } from "@/lib/cn";
+import type { TutorialIndex } from "@kg/tutorial";
+
+function formatRate(value: number | null): string {
+  return value === null ? "—" : `${(value * 100).toFixed(1)}%`;
+}
+
+function CourseChapter({
+  group,
+  open,
+  onToggle,
+  tutorial,
+  pageNumbers,
+  exampleCounts,
+  stats,
+  progress,
+}: {
+  group: TutorialOutlineGroup;
+  open: boolean;
+  onToggle: () => void;
+  tutorial: TutorialLearningTutorial;
+  pageNumbers: Map<string, number>;
+  exampleCounts: Map<string, number>;
+  stats: TutorialLearningStats | null;
+  progress: TutorialProgress | null;
+}) {
+  const numbers = group.pages
+    .map((page) => pageNumbers.get(page.id))
+    .filter((value): value is number => typeof value === "number");
+  const first = numbers[0];
+  const last = numbers[numbers.length - 1];
+  const range =
+    first === undefined
+      ? "—"
+      : last === undefined || last === first
+        ? `第 ${first} 页`
+        : `第 ${first}–${last} 页`;
+  const readCount = progress
+    ? group.pages.filter((page) => Boolean(progress.pages[page.id])).length
+    : 0;
+  const exampleCount = group.pages.reduce(
+    (sum, page) => sum + (exampleCounts.get(page.id) ?? 0),
+    0,
+  );
+
+  return (
+    <div data-course-chapter={group.id}>
+      <button
+        type="button"
+        onClick={onToggle}
+        aria-expanded={open}
+        className={cn(
+          "flex w-full items-start gap-2 px-4 py-3 text-left transition-colors hover:bg-surface-2/60",
+          open ? "text-ink" : "text-muted",
+        )}
+      >
+        <ChevronRight
+          className={cn(
+            "mt-1 size-3 shrink-0 text-subtle transition-transform",
+            open ? "rotate-90" : "",
+          )}
+          aria-hidden
+        />
+        <span className="min-w-0 flex-1">
+          <span className="block break-words text-sm font-medium">
+            {group.title}
+          </span>
+          <span className="mt-0.5 block text-2xs num text-subtle">
+            {range} · 已读 {readCount}/{group.pages.length} ·{" "}
+            {exampleCount} 例题
+          </span>
+        </span>
+      </button>
+
+      {open ? (
+        <ol className="border-t border-line px-2 py-1">
+          {group.pages.map((page) => {
+            const pageNumber = pageNumbers.get(page.id);
+            const read = progress ? Boolean(progress.pages[page.id]) : false;
+            const bookmarked = progress
+              ? progress.bookmarks.includes(page.id)
+              : false;
+            const isLast = stats?.lastPageId === page.id;
+            const examples = exampleCounts.get(page.id) ?? 0;
+            return (
+              <li key={page.id}>
+                <Link
+                  href={`${tutorial.basePath}/${page.id}`}
+                  prefetch={false}
+                  data-course-page-row={page.id}
+                  data-last-page={isLast ? "true" : undefined}
+                  className={cn(
+                    "flex items-start gap-2 rounded-lg px-2 py-1.5 text-xs leading-5 transition-colors",
+                    isLast
+                      ? "bg-accent/10 text-ink"
+                      : "text-muted hover:bg-surface-2 hover:text-ink",
+                  )}
+                >
+                  <span
+                    className={cn(
+                      "w-7 shrink-0 text-right num",
+                      isLast ? "text-accent" : "text-subtle",
+                    )}
+                  >
+                    {pageNumber ?? "—"}
+                  </span>
+                  <span className="min-w-0 flex-1 break-words">
+                    {page.title}
+                  </span>
+                  {isLast ? (
+                    <span className="shrink-0 text-2xs text-accent">上次</span>
+                  ) : null}
+                  <span
+                    className={cn(
+                      "shrink-0 text-2xs num",
+                      isLast ? "text-muted" : "text-subtle",
+                    )}
+                  >
+                    {examples > 0 ? `${examples} 题` : ""}
+                  </span>
+                  {bookmarked ? (
+                    <Star
+                      className="mt-1 size-3 shrink-0 fill-warning text-warning"
+                      aria-label="已书签"
+                    />
+                  ) : null}
+                  <span
+                    className={cn(
+                      "mt-1.5 size-1.5 shrink-0 rounded-full",
+                      read ? "bg-positive" : "bg-transparent",
+                    )}
+                    title={read ? "已浏览" : undefined}
+                    aria-label={read ? "已浏览" : undefined}
+                  />
+                </Link>
+              </li>
+            );
+          })}
+        </ol>
+      ) : null}
+    </div>
+  );
+}
+
+export function TutorialCourseDetail({
+  tutorial,
+  index,
+  sourceLabel,
+  reviewHref = null,
+}: {
+  tutorial: TutorialLearningTutorial;
+  index: TutorialIndex;
+  sourceLabel: string;
+  reviewHref?: string | null;
+}) {
+  const singleCatalog = useMemo<TutorialLearningCatalog>(
+    () => ({ tutorials: [tutorial] }),
+    [tutorial],
+  );
+  const { ready, statsByKey, progressByKey } =
+    useTutorialLearning(singleCatalog);
+  const stats = statsByKey[tutorial.tutorialKey] ?? null;
+  const progress = progressByKey[tutorial.tutorialKey] ?? null;
+
+  const groups = useMemo(
+    () => buildTutorialOutlineGroups(index),
+    [index],
+  );
+  const pageNumbers = useMemo(
+    () =>
+      new Map(
+        index.outlinePages.map((page, position) => [page.id, position + 1]),
+      ),
+    [index.outlinePages],
+  );
+  const exampleCounts = useMemo(() => {
+    const map = new Map<string, number>();
+    for (const page of tutorial.pages) {
+      map.set(
+        page.pageId,
+        page.blocks.filter((block) => block.type === "example-reveal").length,
+      );
+    }
+    return map;
+  }, [tutorial.pages]);
+
+  const [openGroups, setOpenGroups] = useState<Set<string>>(new Set());
+  useEffect(() => {
+    if (!ready) return;
+    const lastPageId = stats?.lastPageId ?? null;
+    const targetGroup =
+      (lastPageId
+        ? groups.find((group) =>
+            group.pages.some((page) => page.id === lastPageId),
+          )
+        : null) ?? groups[0];
+    if (!targetGroup) return;
+    setOpenGroups((previous) => {
+      if (previous.size > 0) return previous;
+      return new Set([targetGroup.id]);
+    });
+  }, [ready, stats?.lastPageId, groups]);
+
+  const firstPageId = tutorial.pages[0]?.pageId ?? null;
+  const targetPageId =
+    stats?.lastPageId ?? tutorial.defaultPageId ?? firstPageId;
+  const primaryLabel =
+    stats?.hasPageActivity && stats.lastPageNumber
+      ? stats.lastPageFallback
+        ? "回到默认页"
+        : `继续上次第 ${stats.lastPageNumber} 页`
+      : "开始学习";
+
+  const metaParts = [
+    `${groups.length} 组`,
+    `${tutorial.totalPages} 页`,
+    `${tutorial.exampleCount} 例题`,
+    `${tutorial.keypointCount ?? 0} 考点`,
+  ];
+  const estimate = formatEstimatedMinutes(tutorial.estimatedMinutes);
+  if (estimate) metaParts.push(estimate);
+
+  const toggleGroup = (groupId: string) => {
+    setOpenGroups((previous) => {
+      const next = new Set(previous);
+      if (next.has(groupId)) next.delete(groupId);
+      else next.add(groupId);
+      return next;
+    });
+  };
+
+  return (
+    <div data-tutorial-course-detail className="space-y-8">
+      <PageHeader
+        eyebrow={tutorial.moduleName ?? "学习 / 教程"}
+        title={tutorial.title}
+        description={tutorial.subtitle}
+        meta={<span>{metaParts.join(" · ")}</span>}
+        actions={
+          <>
+            {ready && targetPageId ? (
+              <ButtonLink
+                href={`${tutorial.basePath}/${targetPageId}`}
+                prefetch={false}
+                variant="primary"
+                size="md"
+              >
+                {primaryLabel}
+                <ChevronRight className="size-4" aria-hidden />
+              </ButtonLink>
+            ) : (
+              <span className="text-xs text-subtle">正在读取学习记录…</span>
+            )}
+            {reviewHref ? (
+              <ButtonLink
+                href={reviewHref}
+                prefetch={false}
+                variant="secondary"
+                size="sm"
+              >
+                <ClipboardList className="size-3.5" aria-hidden />
+                复习中心
+              </ButtonLink>
+            ) : null}
+          </>
+        }
+      />
+
+      <section
+        data-course-progress
+        className="grid gap-4 sm:grid-cols-2"
+      >
+        <div className="rounded-card border border-line bg-surface p-5">
+          <p className="text-xs text-subtle">阅读进度</p>
+          <p className="mt-2 font-display text-2xl tracking-tight text-ink num">
+            {stats?.readPages ?? 0}
+            <span className="text-base text-subtle">
+              /{tutorial.importedPages}
+            </span>
+            <span className="ml-1 text-sm text-muted">页</span>
+          </p>
+          <Progress
+            value={
+              tutorial.importedPages > 0
+                ? Math.min(
+                    100,
+                    ((stats?.readPages ?? 0) / tutorial.importedPages) * 100,
+                  )
+                : 0
+            }
+            label="已读页数"
+            className="mt-3"
+          />
+          <p className="mt-2 text-2xs text-subtle">
+            已导入 {tutorial.importedPages}/{tutorial.totalPages} 页
+          </p>
+        </div>
+        <div className="rounded-card border border-line bg-surface p-5">
+          <p className="text-xs text-subtle">练习进度</p>
+          <p className="mt-2 font-display text-2xl tracking-tight text-ink num">
+            {stats?.answeredExamples ?? 0}
+            <span className="text-base text-subtle">
+              /{tutorial.exampleCount}
+            </span>
+            <span className="ml-1 text-sm text-muted">题</span>
+          </p>
+          <Progress
+            value={
+              tutorial.exampleCount > 0
+                ? Math.min(
+                    100,
+                    ((stats?.answeredExamples ?? 0) / tutorial.exampleCount) *
+                      100,
+                  )
+                : 0
+            }
+            tone="positive"
+            label="已答例题数"
+            className="mt-3"
+          />
+          <p className="mt-2 text-2xs text-subtle">
+            已答口径按历史 attempt；重做不回退
+          </p>
+        </div>
+      </section>
+
+      {ready && stats ? (
+        <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-2xs text-subtle">
+          {stats.firstAttemptSamples > 0 ? (
+            <span>
+              首答正确率{" "}
+              <span className="num text-ink">
+                {formatRate(stats.firstAttemptAccuracy)}
+              </span>{" "}
+              <span className="num">n={stats.firstAttemptSamples}</span>
+            </span>
+          ) : null}
+          {stats.answeredExamples > 0 ? (
+            <span>
+              最近答对率{" "}
+              <span className="num text-ink">
+                {formatRate(stats.recentAccuracy)}
+              </span>{" "}
+              <span className="num">n={stats.answeredExamples}</span>
+            </span>
+          ) : null}
+          {stats.reviewCount > 0 ? (
+            <span className="text-warning">
+              待复习 <span className="num">{stats.reviewCount}</span> 题 ·
+              已排期 <span className="num">{stats.scheduledReviewCount}</span>{" "}
+              题
+            </span>
+          ) : null}
+          {stats.firstAttemptSamples === 0 &&
+          stats.answeredExamples === 0 ? (
+            <span>还没有作答记录；完成例题后这里显示正确率。</span>
+          ) : null}
+        </div>
+      ) : null}
+
+      <section aria-label="章节目录" className="space-y-3">
+        <SectionHeader
+          title="章节目录"
+          description={`${groups.length} 组 · ${index.pages.length} 页已导入`}
+        />
+        {groups.length === 0 ? (
+          <p className="text-xs text-subtle">当前没有可显示的页面。</p>
+        ) : (
+          <div className="divide-y divide-line overflow-hidden rounded-card border border-line bg-surface">
+            {groups.map((group) => (
+              <CourseChapter
+                key={group.id}
+                group={group}
+                open={openGroups.has(group.id)}
+                onToggle={() => toggleGroup(group.id)}
+                tutorial={tutorial}
+                pageNumbers={pageNumbers}
+                exampleCounts={exampleCounts}
+                stats={stats}
+                progress={progress}
+              />
+            ))}
+          </div>
+        )}
+      </section>
+
+      <details className="rounded-card border border-line bg-surface px-5 py-4 text-2xs leading-5 text-subtle">
+        <summary className="cursor-pointer select-none text-muted transition-colors hover:text-ink">
+          内容信息与来源
+        </summary>
+        <div className="mt-2 space-y-1">
+          <p>来源：{sourceLabel}</p>
+          <p className="num">
+            已导入 {tutorial.importedPages}/{tutorial.totalPages} 页 · 例题{" "}
+            {tutorial.exampleCount} · 考点 {tutorial.keypointCount ?? 0}
+          </p>
+          <p>
+            构建时间{" "}
+            {tutorial.fetchedAt
+              ? formatTutorialTime(Date.parse(tutorial.fetchedAt))
+              : "—"}
+          </p>
+          <p>
+            维护命令 <code className="text-muted">{tutorial.buildCommand}</code>
+          </p>
+        </div>
+      </details>
+    </div>
+  );
+}

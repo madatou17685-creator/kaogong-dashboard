@@ -27,8 +27,8 @@ const FILTER_OPTIONS: Array<{ id: ResultFilter; label: string }> = [
   { id: "scan", label: "原稿" },
 ];
 
-function recentKey(tutorialKey: string, scope: SearchScope): string {
-  return scope === "all"
+function recentKey(tutorialKey: string | null, scope: SearchScope): string {
+  return scope === "all" || !tutorialKey
     ? `${RECENT_KEY_BASE}:all`
     : `${RECENT_KEY_BASE}:${tutorialKey}`;
 }
@@ -86,17 +86,21 @@ function matchLabel(match: TutorialSearchHit["match"]): string {
   return "正文";
 }
 
-/** 教程搜索：顶部按钮 + Ctrl/Cmd+K（T9.10 / T10.1 / M34.4） */
+/** 教程搜索：顶部按钮 + Ctrl/Cmd+K（T9.10 / T10.1 / M34.4 / M35.1） */
 export function TutorialSearch({
-  tutorialKey,
-  basePath,
+  tutorialKey = null,
+  defaultScope = "current",
 }: {
-  tutorialKey: string;
-  basePath: string;
+  /** 阅读页传当前教程；首页不传，范围固定/默认「全部教程」。 */
+  tutorialKey?: string | null;
+  /** 首页传 "all"；阅读页默认 "current"。 */
+  defaultScope?: SearchScope;
 }) {
   const [open, setOpen] = useState(false);
   const [query, setQuery] = useState("");
-  const [scope, setScope] = useState<SearchScope>("current");
+  const [scope, setScope] = useState<SearchScope>(
+    tutorialKey ? defaultScope : "all",
+  );
   const [filter, setFilter] = useState<ResultFilter>("all");
   const [results, setResults] = useState<TutorialSearchHit[]>([]);
   const [loading, setLoading] = useState(false);
@@ -105,6 +109,9 @@ export function TutorialSearch({
   const inputRef = useRef<HTMLInputElement | null>(null);
   const triggerRef = useRef<HTMLButtonElement | null>(null);
   const dialogRef = useRef<HTMLDivElement | null>(null);
+  const scopeOptions = tutorialKey
+    ? SCOPE_OPTIONS
+    : SCOPE_OPTIONS.filter((option) => option.id === "all");
 
   useEffect(() => {
     const onKeyDown = (event: KeyboardEvent) => {
@@ -192,7 +199,7 @@ export function TutorialSearch({
     setError(null);
     const timer = setTimeout(() => {
       const params = new URLSearchParams({ q: value });
-      if (scope === "all") params.set("scope", "all");
+      if (scope === "all" || !tutorialKey) params.set("scope", "all");
       else params.set("key", tutorialKey);
       fetch(`/api/tutorials/search?${params.toString()}`, {
         signal: controller.signal,
@@ -338,7 +345,7 @@ export function TutorialSearch({
                 value={query}
                 onChange={(event) => setQuery(event.target.value)}
                 placeholder={
-                  scope === "all"
+                  scope === "all" || !tutorialKey
                     ? "搜索 6 个行测教程，例如「比重」"
                     : "搜索标题与正文，例如「比重」"
                 }
@@ -357,7 +364,7 @@ export function TutorialSearch({
 
             <div className="flex flex-wrap items-center gap-1.5 border-b border-line px-3 py-2">
               <span className="text-2xs text-subtle">范围</span>
-              {SCOPE_OPTIONS.map((option) => (
+              {scopeOptions.map((option) => (
                 <button
                   key={option.id}
                   type="button"

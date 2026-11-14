@@ -1,10 +1,12 @@
 import type { Metadata } from "next";
 import { connection } from "next/server";
-import { notFound, redirect } from "next/navigation";
+import { notFound } from "next/navigation";
 import { BookOpen } from "lucide-react";
 import { EmptyState } from "@/components/states";
+import { TutorialCourseDetail } from "@/components/tutorial/tutorial-course-detail";
 import { getTutorialDefinition } from "@kg/tutorial";
 import { getTutorialIndex } from "@/lib/tutorial";
+import { buildTutorialLearningCatalog } from "@/lib/tutorial-learning-catalog";
 
 export const instant = false;
 
@@ -19,11 +21,18 @@ export async function generateMetadata({
     title: definition
       ? `${definition.title} · 教程`
       : "教程",
+    description: definition?.subtitle ?? undefined,
   };
 }
 
-/** /tutorials/[tutorialKey] → 跳到默认页；未知 key → 404 */
-export default async function TutorialEntryPage({
+/**
+ * /tutorials/[tutorialKey]：课程详情页（M35.1）
+ *
+ * 未知 key → notFound()（Next 16 PPR 下为 404 UI，HTTP 可能 200）；
+ * 无内容 → EmptyState + 构建命令；有内容 → 章节/页行/双进度/来源折叠。
+ * 阅读路由仍由 /tutorials/[tutorialKey]/[pageId] 承担。
+ */
+export default async function TutorialCoursePage({
   params,
 }: {
   params: Promise<{ tutorialKey: string }>;
@@ -35,8 +44,12 @@ export default async function TutorialEntryPage({
   if (!definition) notFound();
 
   const index = getTutorialIndex(tutorialKey);
+  const catalog = await buildTutorialLearningCatalog();
+  const tutorial =
+    catalog.tutorials.find((entry) => entry.tutorialKey === tutorialKey) ??
+    null;
 
-  if (!index || index.pages.length === 0) {
+  if (!index || index.pages.length === 0 || !tutorial) {
     return (
       <section className="rounded-card border border-line bg-surface p-5">
         <EmptyState
@@ -46,9 +59,10 @@ export default async function TutorialEntryPage({
             <span>
               运行{" "}
               <code className="text-muted">
-                {tutorialKey === "ziliaofenxi"
-                  ? "npm run tutorial:import -- --all"
-                  : `npm run tutorial:build -- --tutorial ${tutorialKey} --all`}
+                {tutorial?.buildCommand ??
+                  (tutorialKey === "ziliaofenxi"
+                    ? "npm run tutorial:import -- --all"
+                    : `npm run tutorial:build -- --tutorial ${tutorialKey} --all`)}
               </code>{" "}
               后再回到本页。
             </span>
@@ -58,5 +72,12 @@ export default async function TutorialEntryPage({
     );
   }
 
-  redirect(`${definition.basePath}/${index.defaultPageId}`);
+  return (
+    <TutorialCourseDetail
+      tutorial={tutorial}
+      index={index}
+      sourceLabel={definition.sourceLabel}
+      reviewHref="/tutorials/review"
+    />
+  );
 }

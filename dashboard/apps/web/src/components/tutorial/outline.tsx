@@ -4,46 +4,16 @@ import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { ChevronRight, Star } from "lucide-react";
 import { cn } from "@/lib/cn";
-import type {
-  RawTocNode,
-  TutorialIndex,
-  TutorialIndexPage,
-} from "@kg/tutorial";
+import type { TutorialIndex, TutorialIndexPage } from "@kg/tutorial";
+import {
+  buildTutorialOutlineGroups,
+  type OutlineChapterBadge,
+} from "@/lib/tutorial-outline-groups";
 import { useTutorialProgress } from "@/components/tutorial/use-tutorial-progress";
 
-export interface OutlineChapterBadge {
-  path: string;
-  label: string;
-  n: number;
-  accuracy: number;
-  target: number | null;
-}
-
-interface OutlineGroup {
-  id: string;
-  title: string;
-  pages: TutorialIndexPage[];
-  badges: OutlineChapterBadge[];
-}
-
-function collectPageIds(node: RawTocNode, into: string[] = []): string[] {
-  if (node.pageId) into.push(node.pageId);
-  for (const child of node.children ?? []) collectPageIds(child, into);
-  return into;
-}
+export type { OutlineChapterBadge } from "@/lib/tutorial-outline-groups";
 
 /** 同一考点在一组里只保留最弱的一条，避免「中心理解题 78.4%」重复三遍。 */
-function dedupeBadges(badges: OutlineChapterBadge[]): OutlineChapterBadge[] {
-  const byPath = new Map<string, OutlineChapterBadge>();
-  for (const badge of badges) {
-    const current = byPath.get(badge.path);
-    if (!current || badge.accuracy < current.accuracy) {
-      byPath.set(badge.path, badge);
-    }
-  }
-  return [...byPath.values()].sort((a, b) => a.accuracy - b.accuracy);
-}
-
 function badgeTitle(badges: OutlineChapterBadge[]): string {
   return badges
     .map(
@@ -51,47 +21,6 @@ function badgeTitle(badges: OutlineChapterBadge[]): string {
         `${badge.path} n=${badge.n} ${badge.accuracy.toFixed(1)}% 目标 ${badge.target ?? "—"}%`,
     )
     .join("；");
-}
-
-function buildGroups(
-  index: TutorialIndex,
-  chapterBadges: Record<string, OutlineChapterBadge[]>,
-): OutlineGroup[] {
-  const pageById = new Map(index.pages.map((page) => [page.id, page]));
-  const covered = new Set<string>();
-  const groups: OutlineGroup[] = [];
-
-  for (const node of index.toc) {
-    const pages: TutorialIndexPage[] = [];
-    for (const id of new Set(collectPageIds(node))) {
-      const page = pageById.get(id);
-      if (page && !covered.has(page.id)) pages.push(page);
-    }
-    if (pages.length === 0) continue;
-    for (const page of pages) covered.add(page.id);
-    groups.push({
-      id: node.id,
-      title: node.title,
-      pages,
-      badges: dedupeBadges(
-        pages.flatMap((page) => chapterBadges[page.id] ?? []),
-      ),
-    });
-  }
-
-  const ungrouped = index.pages.filter((page) => !covered.has(page.id));
-  if (ungrouped.length > 0) {
-    groups.push({
-      id: "__ungrouped",
-      title: "其他页面",
-      pages: ungrouped,
-      badges: dedupeBadges(
-        ungrouped.flatMap((page) => chapterBadges[page.id] ?? []),
-      ),
-    });
-  }
-
-  return groups;
 }
 
 /**
@@ -126,7 +55,9 @@ export function Outline({
   const hasHierarchy = index.toc.some(
     (node) => (node.children?.length ?? 0) > 0,
   );
-  const groups = hasHierarchy ? buildGroups(index, chapterBadges) : [];
+  const groups = hasHierarchy
+    ? buildTutorialOutlineGroups(index, chapterBadges)
+    : [];
   const currentGroupId =
     groups.find((group) =>
       group.pages.some((page) => page.id === currentPageId),

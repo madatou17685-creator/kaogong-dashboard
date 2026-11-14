@@ -8,6 +8,7 @@ import {
   type RawTocNode,
 } from "@kg/tutorial";
 import { getTutorialIndex, getTutorialPage } from "@/lib/tutorial";
+import { buildTutorialOutlineGroups } from "@/lib/tutorial-outline-groups";
 import type {
   ShenlunCatalogCounts,
   TutorialLearningBlock,
@@ -106,6 +107,10 @@ function buildCommand(tutorialKey: string): string {
 function buildTutorial(
   definition: ReturnType<typeof listTutorialDefinitions>[number],
 ): TutorialLearningTutorial {
+  const keypointCount = new Set(
+    Object.values(definition.keypoints).flat(),
+  ).size;
+  const estimatedMinutes = definition.estimatedMinutes ?? null;
   const index = getTutorialIndex(definition.key);
   if (!index || index.pages.length === 0) {
     return {
@@ -114,6 +119,9 @@ function buildTutorial(
       subtitle: definition.subtitle,
       basePath: definition.basePath,
       moduleName: definition.moduleName,
+      chapterCount: 0,
+      keypointCount,
+      estimatedMinutes,
       defaultPageId: null,
       totalPages: index?.totalOutlinePages ?? 0,
       importedPages: 0,
@@ -197,6 +205,9 @@ function buildTutorial(
     subtitle: definition.subtitle,
     basePath: definition.basePath,
     moduleName: definition.moduleName,
+    chapterCount: buildTutorialOutlineGroups(index).length,
+    keypointCount,
+    estimatedMinutes,
     defaultPageId: index.defaultPageId,
     totalPages: index.totalOutlinePages,
     importedPages: index.pages.length,

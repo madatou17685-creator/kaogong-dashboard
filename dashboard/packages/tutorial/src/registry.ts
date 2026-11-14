@@ -45,6 +45,11 @@ export interface TutorialDefinition {
   title: string;
   subtitle: string | null;
   /**
+   * 预计学习时长（分钟）。只接受有可靠来源的值；
+   * 没有就省略，UI 不显示，禁止按页数/题量推算。
+   */
+  estimatedMinutes?: number;
+  /**
    * 报告口径模块名（keypoint_catalog.path / wrong_questions.module）。
    * 申论没有对应的行测报告树，必须为 null；不得伪造「申论」节点。
    */

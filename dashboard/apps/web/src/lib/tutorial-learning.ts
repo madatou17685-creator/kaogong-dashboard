@@ -624,6 +624,12 @@ export interface TutorialLearningTutorial {
   defaultPageId: string | null;
   /** 行测报告模块名；申论教程为 null，表示不走 due/scheduled 复习调度 */
   moduleName?: string | null;
+  /** 详情页/首页「N 组」：站方 toc 顶层且至少含一个已导入页的组数（M35.1） */
+  chapterCount?: number;
+  /** registry 映射的唯一考点路径数；不查 DB（M35.1） */
+  keypointCount?: number;
+  /** 预计学习时长（分钟）；null/省略不显示，不推算（M35.1） */
+  estimatedMinutes?: number | null;
   totalPages: number;
   importedPages: number;
   exampleCount: number;
