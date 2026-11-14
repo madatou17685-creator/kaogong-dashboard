@@ -1208,3 +1208,80 @@ M33.3/M33.4 只修内容与导航，不改页面 id、路由、存储 key；逐�
 - 极涡（`yanyu-c4-p2`）、隐私计算（`yanyu-c5-p2`）、数字文化资源（`yanyu-c6-p1`）
   因原稿缺答案/材料/选项，当前为静态说明；block id `yanyu-c4-p2-q04` /
   `yanyu-c5-p2-q04` / `yanyu-c6-p1-q05` 保留，待拿到完整原稿后再补互动。
+
+## 28. 学习闭环 M34.3–M34.4（2026-11-14）
+
+### 28.1 计时
+
+- 题卡首次选择/排除/键盘选择开始计时；提交写
+  `durationMs = min(max(1, Δ), 30min)` 到 `attempts`；`answers` 不带时长。
+- 提交后显示“用时 42 秒”；旧 attempt 显示“用时 —”；本页状态显示“本页用时”。
+- 重做清空 `startedAt`，下次交互重新计时；刷新未提交的计时从头开始。
+- 不做建议用时/超时判罚；`parseAttempts` 只收 `(0, 30min]`。
+
+### 28.2 答题卡
+
+- 新组件 `components/tutorial/question-index.tsx`，位于页头标题下。
+- 只列 `example-reveal`；argument-structure / argument-sort 只显示
+  “另有 M 个互动块”，不混入题目卡。
+- 状态按当前 `answers`：未做（重做后也回到未做）/ 正确 / 错误；收藏单独星标。
+- 筛选全部/未做/错题；计数与 `summarizePageLearning` 的
+  `exampleTotal/exampleAnswered/exampleWrong` 同口径。
+- 点击 chip 滚动到 `#tutorial-block-{blockId}` 并聚焦；390 默认折叠。
+
+### 28.3 隐藏提示
+
+- 工具栏桌面端 + 移动“更多”面板各一个开关；持久化 `hideQuestionHints` 到
+  `kg:tutorial:v1:{key}:ui`，写回保留 `fontScale` 等字段。
+- 默认关闭；开启且未提交时隐藏 `block.title`（所有教程），显示“显示提示”按钮
+  （单题临时展开）；提交后恢复。题干/选项/解析不动。
+- 纯函数在 `lib/tutorial-ui-preferences.ts`。
+
+### 28.4 考点练习与模块 path
+
+- `moduleKeypointHref(module, path)` → `/modules/{module}?path=...#keypoints`；
+  阅读页 badge 旁显示“练这个考点”。
+- `lib/module-path-filter.ts`：精确 → `path > ` 前缀 → 无匹配回退全部；
+  无匹配页面显示“教程路径未在报告树中找到”。
+- `path` 优先于 `branch`；切换 branch/排序/分页/清除时丢掉 `path`。
+- 只过滤现有只读 leaves，不新增 DB 查询/迁移；未接触考点区不参与过滤。
+
+### 28.5 全局搜索
+
+- `/api/tutorials/search` 新增 `scope=all`：只搜 `moduleName !== null` 的 6 个
+  行测教程；保留 `key` 单教程行为，两者都不传仍默认 `ziliaofenxi`。
+- 结果字段加 `tutorialTitle/basePath/blockType/match`；排序
+  标题 > 正文 > 解析 > 扫描；同页同 block 去重。
+- 弹窗支持范围切换、全部/讲义/题目/原稿筛选、教程→页面→命中分组、
+  `<mark>` 高亮、错误与空态分开、最近 5 条按 scope 存。
+
+### 28.6 进度导入
+
+- 新纯函数 `lib/tutorial-progress-import.ts` + 组件
+  `import-progress-button.tsx`；首页“导入进度 JSON”与导出并列。
+- 信封 `schemaVersion:1`；坏 JSON/坏信封/条目非对象直接失败，不写 localStorage；
+  未知 key 忽略并列出；`shenlun` 字段保留但不应用。
+- 合并：时间戳较新者胜（相同取本地）、收藏/书签并集、attempts 按 at 去重
+  → 保留第 1 条 + 最近 19 条 → 重编号。
+- 确认前先下载 `tutorial-progress-backup-YYYYMMDD-HHmmss.json`，再写回并刷新。
+- `firstAttemptUntraceable`：可选 v3 字段，parse 检测 `attempts[0].attempt > 1`，
+  merge 两侧 union，`firstAttemptSamples` 排除；导入重编号不会把“不可追溯”
+  洗成首答。
+
+### 28.7 验证
+
+```bash
+npm run tutorial:verify -- --tutorial all   # 8 教程各 22/22
+npm run verify -- --only=YAN                # 24/24
+npm test                                    # 772/772
+npm run typecheck && npm run build
+npm run verify                              # 366/410，44 条既有漂移
+npm run e2e:tutorial-m34 -- --base=http://127.0.0.1:3109 \
+  --out=docs/evidence/m34/e2e-m34.json      # 62/62 · 6/6
+npm run e2e:tutorial-learning -- --base=http://127.0.0.1:3109 \
+  --out=docs/evidence/m34/e2e-learning-regression.json  # 152/152
+```
+
+证据：`dashboard/docs/evidence/m34/{timing-answer-index.md,search-import.md,
+migration.md,e2e-m34.json,a11y-m34.json,responsive-*.json,verify-full-m34.txt}`。
+

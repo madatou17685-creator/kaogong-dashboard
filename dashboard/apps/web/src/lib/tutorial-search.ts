@@ -11,6 +11,11 @@ import {
 } from "@kg/tutorial";
 import type { RawBlock, RawPage } from "@kg/tutorial";
 import { buildSearchSignature } from "@/lib/search-signature";
+import {
+  dedupeAndRankSearchHits,
+  type TutorialSearchHit,
+  type TutorialSearchMatch,
+} from "@/lib/tutorial-search-core";
 
 /**
  * 教程全文搜索（T9.10 / T10.1）
@@ -20,21 +25,16 @@ import { buildSearchSignature } from "@/lib/search-signature";
  * T10.2 起 `pdf-page.ocrText` 也会进索引，source = "scan"。
  */
 
-export interface TutorialSearchResult {
-  tutorialKey: string;
-  pageId: string;
-  pageTitle: string;
-  blockId: string;
-  snippet: string;
-  source: "note" | "scan";
-}
+export type TutorialSearchResult = TutorialSearchHit;
 
 interface SearchDoc {
   pageId: string;
   pageTitle: string;
   blockId: string;
+  blockType: string | null;
   text: string;
   source: "note" | "scan";
+  match: TutorialSearchMatch;
 }
 
 const EXCLUDED_KEYS = new Set([
@@ -72,25 +72,43 @@ const EXCLUDED_KEYS = new Set([
   "referenceIds",
 ]);
 
-function collectText(value: unknown, out: string[], key?: string): void {
-  if (key && EXCLUDED_KEYS.has(key)) return;
+const ANALYSIS_KEYS = new Set(["analysis", "analysisSupplements"]);
+
+function collectText(
+  value: unknown,
+  out: string[],
+  key?: string,
+  skip?: ReadonlySet<string>,
+): void {
+  if (key && (EXCLUDED_KEYS.has(key) || skip?.has(key))) return;
   if (typeof value === "string") {
-    if (!key || !EXCLUDED_KEYS.has(key)) out.push(value);
+    if (!key || (!EXCLUDED_KEYS.has(key) && !skip?.has(key))) out.push(value);
     return;
   }
   if (Array.isArray(value)) {
-    for (const item of value) collectText(item, out, key);
+    for (const item of value) collectText(item, out, key, skip);
     return;
   }
   if (typeof value !== "object" || value === null) return;
   for (const [childKey, child] of Object.entries(value)) {
-    collectText(child, out, childKey);
+    collectText(child, out, childKey, skip);
   }
 }
 
-function blockText(block: RawBlock): string {
+function collectBlockText(
+  block: RawBlock,
+  skip?: ReadonlySet<string>,
+): string {
   const parts: string[] = [];
-  collectText(block, parts);
+  collectText(block, parts, undefined, skip);
+  return parts.join(" ").replace(/\s+/g, " ").trim();
+}
+
+function analysisText(block: RawBlock): string {
+  if (block.type !== "example-reveal") return "";
+  const parts: string[] = [];
+  collectText(block.analysis, parts);
+  collectText(block.analysisSupplements, parts);
   return parts.join(" ").replace(/\s+/g, " ").trim();
 }
 
@@ -157,8 +175,10 @@ export function getSearchIndex(contentDir: string): SearchDoc[] {
       pageId: page.id,
       pageTitle: page.title,
       blockId: page.blocks[0]?.id ?? "",
+      blockType: null,
       text: pageText(page),
       source: "note",
+      match: "title",
     });
 
     for (const block of page.blocks) {
@@ -174,22 +194,40 @@ export function getSearchIndex(contentDir: string): SearchDoc[] {
             pageId: page.id,
             pageTitle: page.title,
             blockId: block.id,
+            blockType: block.type,
             text: ocrText,
             source: "scan",
+            match: "scan",
           });
         }
         continue;
       }
 
-      const text = blockText(block);
-      if (text.length === 0) continue;
-      docs.push({
-        pageId: page.id,
-        pageTitle: page.title,
-        blockId: block.id,
-        text,
-        source: "note",
-      });
+      // 题干/选项与解析分开建 doc：题目命中优先于“解析里碰巧出现关键词”。
+      const text = collectBlockText(block, ANALYSIS_KEYS);
+      if (text.length > 0) {
+        docs.push({
+          pageId: page.id,
+          pageTitle: page.title,
+          blockId: block.id,
+          blockType: block.type,
+          text,
+          source: "note",
+          match: "stem",
+        });
+      }
+      const analysis = analysisText(block);
+      if (analysis.length > 0) {
+        docs.push({
+          pageId: page.id,
+          pageTitle: page.title,
+          blockId: block.id,
+          blockType: block.type,
+          text: analysis,
+          source: "note",
+          match: "analysis",
+        });
+      }
     }
   }
 
@@ -235,15 +273,43 @@ export function searchTutorial({
 
     results.push({
       tutorialKey,
+      tutorialTitle: definition.title,
+      basePath: definition.basePath,
       pageId: doc.pageId,
       pageTitle: doc.pageTitle,
       blockId: doc.blockId,
+      blockType: doc.blockType,
       snippet: makeSnippet(doc.text, index, needle.length),
       source: doc.source,
+      match: doc.match,
     });
 
     if (results.length >= limit) break;
   }
 
   return results;
+}
+
+/**
+ * 跨教程搜索（M34.4）。
+ *
+ * - 每个教程复用 searchTutorial 的按目录缓存；
+ * - 结果去重（同教程同页同 block）后按“标题 > 正文 > 解析 > 扫描”稳定排序；
+ * - 只搜传入的 tutorialKeys；`scope=all` 的 6 个行测 key 由调用方决定。
+ */
+export function searchTutorials({
+  tutorialKeys,
+  query,
+  limit = 30,
+}: {
+  tutorialKeys: readonly string[];
+  query: string;
+  limit?: number;
+}): TutorialSearchResult[] {
+  if (query.trim().length === 0 || tutorialKeys.length === 0) return [];
+  const hits: TutorialSearchResult[] = [];
+  for (const tutorialKey of tutorialKeys) {
+    hits.push(...searchTutorial({ tutorialKey, query, limit }));
+  }
+  return dedupeAndRankSearchHits(hits, limit);
 }

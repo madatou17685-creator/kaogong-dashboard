@@ -1,28 +1,42 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { Clock, Search, X } from "lucide-react";
+import {
+  classifySearchHit,
+  type TutorialSearchFilter,
+  type TutorialSearchHit,
+} from "@/lib/tutorial-search-core";
 import { cn } from "@/lib/cn";
 
 const RECENT_KEY_BASE = "kg:tutorial:search:recent:v1";
 
-interface Result {
-  pageId: string;
-  pageTitle: string;
-  blockId: string;
-  snippet: string;
-  source?: "note" | "scan";
+type SearchScope = "current" | "all";
+type ResultFilter = "all" | TutorialSearchFilter;
+
+const SCOPE_OPTIONS: Array<{ id: SearchScope; label: string }> = [
+  { id: "current", label: "当前教程" },
+  { id: "all", label: "全部教程" },
+];
+
+const FILTER_OPTIONS: Array<{ id: ResultFilter; label: string }> = [
+  { id: "all", label: "全部" },
+  { id: "note", label: "讲义" },
+  { id: "question", label: "题目" },
+  { id: "scan", label: "原稿" },
+];
+
+function recentKey(tutorialKey: string, scope: SearchScope): string {
+  return scope === "all"
+    ? `${RECENT_KEY_BASE}:all`
+    : `${RECENT_KEY_BASE}:${tutorialKey}`;
 }
 
-function recentKey(tutorialKey: string): string {
-  return `${RECENT_KEY_BASE}:${tutorialKey}`;
-}
-
-function readRecent(tutorialKey: string): string[] {
+function readRecent(storageKey: string): string[] {
   try {
     const parsed: unknown = JSON.parse(
-      window.localStorage.getItem(recentKey(tutorialKey)) ?? "[]",
+      window.localStorage.getItem(storageKey) ?? "[]",
     );
     return Array.isArray(parsed)
       ? parsed.filter((item): item is string => typeof item === "string").slice(0, 5)
@@ -32,7 +46,47 @@ function readRecent(tutorialKey: string): string[] {
   }
 }
 
-/** 教程搜索：顶部按钮 + Ctrl/Cmd+K（T9.10 / T10.1） */
+function Highlighted({
+  text,
+  query,
+}: {
+  text: string;
+  query: string;
+}) {
+  const needle = query.trim();
+  if (needle.length === 0) return <>{text}</>;
+  const haystack = text.toLocaleLowerCase();
+  const lowerNeedle = needle.toLocaleLowerCase();
+  const parts: ReactNode[] = [];
+  let cursor = 0;
+  let index = haystack.indexOf(lowerNeedle);
+  let key = 0;
+  while (index !== -1) {
+    if (index > cursor) parts.push(text.slice(cursor, index));
+    parts.push(
+      <mark
+        key={`mark-${key}`}
+        className="rounded-sm bg-accent/20 px-0.5 text-ink"
+      >
+        {text.slice(index, index + needle.length)}
+      </mark>,
+    );
+    key += 1;
+    cursor = index + needle.length;
+    index = haystack.indexOf(lowerNeedle, cursor);
+  }
+  if (cursor < text.length) parts.push(text.slice(cursor));
+  return <>{parts}</>;
+}
+
+function matchLabel(match: TutorialSearchHit["match"]): string {
+  if (match === "title") return "标题";
+  if (match === "analysis") return "解析";
+  if (match === "scan") return "原稿";
+  return "正文";
+}
+
+/** 教程搜索：顶部按钮 + Ctrl/Cmd+K（T9.10 / T10.1 / M34.4） */
 export function TutorialSearch({
   tutorialKey,
   basePath,
@@ -42,8 +96,11 @@ export function TutorialSearch({
 }) {
   const [open, setOpen] = useState(false);
   const [query, setQuery] = useState("");
-  const [results, setResults] = useState<Result[]>([]);
+  const [scope, setScope] = useState<SearchScope>("current");
+  const [filter, setFilter] = useState<ResultFilter>("all");
+  const [results, setResults] = useState<TutorialSearchHit[]>([]);
   const [loading, setLoading] = useState(false);
+  const [error, setError] = useState<string | null>(null);
   const [recent, setRecent] = useState<string[]>([]);
   const inputRef = useRef<HTMLInputElement | null>(null);
   const triggerRef = useRef<HTMLButtonElement | null>(null);
@@ -62,7 +119,7 @@ export function TutorialSearch({
 
   useEffect(() => {
     if (!open) return;
-    setRecent(readRecent(tutorialKey));
+    setRecent(readRecent(recentKey(tutorialKey, scope)));
     const activeElement = document.activeElement;
     const previous =
       activeElement instanceof HTMLElement && activeElement !== document.body
@@ -118,32 +175,46 @@ export function TutorialSearch({
       document.body.style.overflow = previousOverflow;
       previous?.focus();
     };
-  }, [open, tutorialKey]);
+  }, [open, tutorialKey, scope]);
 
   useEffect(() => {
     if (!open) return;
     const value = query.trim();
     if (value.length === 0) {
       setResults([]);
+      setError(null);
       setLoading(false);
       return;
     }
 
     const controller = new AbortController();
     setLoading(true);
+    setError(null);
     const timer = setTimeout(() => {
-      fetch(
-        `/api/tutorials/search?key=${encodeURIComponent(tutorialKey)}&q=${encodeURIComponent(value)}`,
-        { signal: controller.signal },
-      )
-        .then((response) => response.json() as Promise<{ results: Result[] }>)
+      const params = new URLSearchParams({ q: value });
+      if (scope === "all") params.set("scope", "all");
+      else params.set("key", tutorialKey);
+      fetch(`/api/tutorials/search?${params.toString()}`, {
+        signal: controller.signal,
+      })
+        .then(async (response) => {
+          if (!response.ok) {
+            throw new Error(`搜索接口返回 ${response.status}`);
+          }
+          return response.json() as Promise<{ results?: TutorialSearchHit[] }>;
+        })
         .then((data) => {
           setResults(Array.isArray(data.results) ? data.results : []);
           setLoading(false);
         })
-        .catch((error: unknown) => {
-          if (error instanceof DOMException && error.name === "AbortError") return;
+        .catch((caught: unknown) => {
+          if (caught instanceof DOMException && caught.name === "AbortError") {
+            return;
+          }
           setResults([]);
+          setError(
+            caught instanceof Error ? caught.message : "搜索失败，请稍后重试",
+          );
           setLoading(false);
         });
     }, 180);
@@ -152,17 +223,82 @@ export function TutorialSearch({
       controller.abort();
       clearTimeout(timer);
     };
-  }, [query, open, tutorialKey]);
+  }, [query, open, tutorialKey, scope]);
 
   const remember = (value: string) => {
     const next = [value, ...recent.filter((item) => item !== value)].slice(0, 5);
     setRecent(next);
     try {
-      window.localStorage.setItem(recentKey(tutorialKey), JSON.stringify(next));
+      window.localStorage.setItem(
+        recentKey(tutorialKey, scope),
+        JSON.stringify(next),
+      );
     } catch {
       // 忽略 localStorage 不可用
     }
   };
+
+  const counts = useMemo(() => {
+    const base: Record<ResultFilter, number> = {
+      all: results.length,
+      note: 0,
+      question: 0,
+      scan: 0,
+    };
+    for (const result of results) {
+      base[classifySearchHit(result)] += 1;
+    }
+    return base;
+  }, [results]);
+
+  const filtered = useMemo(
+    () =>
+      results.filter(
+        (result) => filter === "all" || classifySearchHit(result) === filter,
+      ),
+    [filter, results],
+  );
+
+  const groups = useMemo(() => {
+    const byTutorial = new Map<
+      string,
+      {
+        tutorialKey: string;
+        tutorialTitle: string;
+        basePath: string;
+        pages: Map<
+          string,
+          { pageId: string; pageTitle: string; hits: TutorialSearchHit[] }
+        >;
+      }
+    >();
+    for (const hit of filtered) {
+      let tutorial = byTutorial.get(hit.tutorialKey);
+      if (!tutorial) {
+        tutorial = {
+          tutorialKey: hit.tutorialKey,
+          tutorialTitle: hit.tutorialTitle,
+          basePath: hit.basePath,
+          pages: new Map(),
+        };
+        byTutorial.set(hit.tutorialKey, tutorial);
+      }
+      let page = tutorial.pages.get(hit.pageId);
+      if (!page) {
+        page = { pageId: hit.pageId, pageTitle: hit.pageTitle, hits: [] };
+        tutorial.pages.set(hit.pageId, page);
+      }
+      page.hits.push(hit);
+    }
+    return [...byTutorial.values()].map((tutorial) => ({
+      ...tutorial,
+      pages: [...tutorial.pages.values()],
+      total: [...tutorial.pages.values()].reduce(
+        (sum, page) => sum + page.hits.length,
+        0,
+      ),
+    }));
+  }, [filtered]);
 
   return (
     <>
@@ -201,7 +337,11 @@ export function TutorialSearch({
                 ref={inputRef}
                 value={query}
                 onChange={(event) => setQuery(event.target.value)}
-                placeholder="搜索标题与正文，例如「比重」"
+                placeholder={
+                  scope === "all"
+                    ? "搜索 6 个行测教程，例如「比重」"
+                    : "搜索标题与正文，例如「比重」"
+                }
                 aria-label="搜索关键词"
                 className="min-w-0 flex-1 bg-transparent px-1 py-1 text-sm text-ink placeholder:text-subtle focus:outline-none"
               />
@@ -215,13 +355,54 @@ export function TutorialSearch({
               </button>
             </div>
 
-            <div className="max-h-[60vh] overflow-y-auto p-2">
+            <div className="flex flex-wrap items-center gap-1.5 border-b border-line px-3 py-2">
+              <span className="text-2xs text-subtle">范围</span>
+              {SCOPE_OPTIONS.map((option) => (
+                <button
+                  key={option.id}
+                  type="button"
+                  data-search-scope={option.id}
+                  onClick={() => setScope(option.id)}
+                  aria-pressed={scope === option.id}
+                  className={cn(
+                    "rounded-md border px-2 py-1 text-2xs",
+                    scope === option.id
+                      ? "border-accent/40 bg-accent/10 text-accent"
+                      : "border-line text-muted hover:bg-surface-2 hover:text-ink",
+                  )}
+                >
+                  {option.label}
+                </button>
+              ))}
+              <span className="mx-1 text-subtle" aria-hidden>
+                |
+              </span>
+              <span className="text-2xs text-subtle">筛选</span>
+              {FILTER_OPTIONS.map((option) => (
+                <button
+                  key={option.id}
+                  type="button"
+                  data-search-filter={option.id}
+                  onClick={() => setFilter(option.id)}
+                  aria-pressed={filter === option.id}
+                  className={cn(
+                    "rounded-md border px-2 py-1 text-2xs",
+                    filter === option.id
+                      ? "border-accent/40 bg-accent/10 text-accent"
+                      : "border-line text-muted hover:bg-surface-2 hover:text-ink",
+                  )}
+                >
+                  {option.label}
+                  <span className="ml-1 num">{counts[option.id]}</span>
+                </button>
+              ))}
+            </div>
+
+            <div className="max-h-[56vh] overflow-y-auto p-2">
               {query.trim().length === 0 ? (
                 recent.length > 0 ? (
                   <div className="space-y-1">
-                    <p className="px-2 py-1 text-xs text-subtle">
-                      最近搜索
-                    </p>
+                    <p className="px-2 py-1 text-xs text-subtle">最近搜索</p>
                     {recent.map((item) => (
                       <button
                         key={item}
@@ -243,46 +424,83 @@ export function TutorialSearch({
                 <p className="px-2 py-6 text-center text-xs text-subtle">
                   搜索中…
                 </p>
+              ) : error ? (
+                <div
+                  data-search-error
+                  className="px-2 py-6 text-center text-xs text-negative"
+                  role="status"
+                >
+                  {error}；请检查本地服务后重试。
+                </div>
               ) : results.length === 0 ? (
                 <p className="px-2 py-6 text-center text-xs text-subtle">
                   没有找到「{query.trim()}」
                 </p>
+              ) : filtered.length === 0 ? (
+                <p className="px-2 py-6 text-center text-xs text-subtle">
+                  当前筛选下没有结果，可切回「全部」。
+                </p>
               ) : (
-                <ul className="space-y-1">
-                  {results.map((result) => (
-                    <li key={`${result.pageId}-${result.blockId}`}>
-                      <Link
-                        href={`${basePath}/${result.pageId}#tutorial-block-${result.blockId}`}
-                        prefetch={false}
-                        onClick={() => {
-                          remember(query.trim());
-                          setOpen(false);
-                        }}
-                        className={cn(
-                          "block rounded-lg px-2 py-2 hover:bg-surface-2",
-                        )}
-                      >
-                        <p className="text-xs font-medium text-ink">
-                          {result.pageTitle}
-                          <span className="ml-2 font-normal text-subtle">
-                            {result.source === "scan" ? "原稿" : "讲义"}
-                          </span>
-                          <span className="ml-2 font-normal text-subtle">
-                            {result.pageId}
-                          </span>
-                        </p>
-                        <p className="mt-0.5 line-clamp-2 text-xs leading-5 text-muted">
-                          {result.snippet}
-                        </p>
-                      </Link>
-                    </li>
+                <div className="space-y-3">
+                  {groups.map((group) => (
+                    <section
+                      key={group.tutorialKey}
+                      data-search-group={group.tutorialKey}
+                    >
+                      <p className="flex items-baseline gap-2 px-2 py-1 text-xs font-medium text-ink">
+                        {group.tutorialTitle}
+                        <span className="num text-2xs font-normal text-subtle">
+                          {group.total} 条
+                        </span>
+                      </p>
+                      {group.pages.map((page) => (
+                        <div key={page.pageId} className="mt-1">
+                          <p className="flex flex-wrap items-baseline gap-2 px-3 py-0.5 text-2xs text-subtle">
+                            <span className="text-muted">{page.pageTitle}</span>
+                            <span>{page.pageId}</span>
+                          </p>
+                          <ul>
+                            {page.hits.map((hit) => (
+                              <li key={`${hit.pageId}-${hit.blockId}-${hit.match}`}>
+                                <Link
+                                  href={`${hit.basePath}/${hit.pageId}#tutorial-block-${hit.blockId}`}
+                                  prefetch={false}
+                                  onClick={() => {
+                                    remember(query.trim());
+                                    setOpen(false);
+                                  }}
+                                  className="block rounded-lg px-2 py-2 hover:bg-surface-2"
+                                >
+                                  <p className="flex flex-wrap items-center gap-2 text-2xs text-subtle">
+                                    <span className="rounded border border-line bg-surface-2 px-1 py-0.5">
+                                      {hit.source === "scan" ? "原稿" : "讲义"}
+                                    </span>
+                                    <span>{matchLabel(hit.match)}命中</span>
+                                    {hit.blockType ? (
+                                      <span>{hit.blockType}</span>
+                                    ) : null}
+                                  </p>
+                                  <p className="mt-1 line-clamp-2 text-xs leading-5 text-muted">
+                                    <Highlighted text={hit.snippet} query={query} />
+                                  </p>
+                                </Link>
+                              </li>
+                            ))}
+                          </ul>
+                        </div>
+                      ))}
+                    </section>
                   ))}
-                </ul>
+                </div>
               )}
             </div>
 
             <div className="flex items-center justify-between border-t border-line px-3 py-1.5 text-2xs text-subtle">
-              <span>中文按 String.includes 匹配，最多 20 条</span>
+              <span>
+                {scope === "all"
+                  ? "6 个行测教程 · 标题 > 正文 > 解析 > 原稿 · 最多 30 条"
+                  : "当前教程 · 最多 20 条"}
+              </span>
               <span>Esc 关闭</span>
             </div>
           </div>

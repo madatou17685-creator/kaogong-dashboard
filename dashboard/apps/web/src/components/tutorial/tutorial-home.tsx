@@ -4,6 +4,7 @@ import { useMemo } from "react";
 import { BookOpen, ChevronRight, ClipboardList, Clock3 } from "lucide-react";
 import { EmptyState } from "@/components/states";
 import { ExportProgressButton } from "@/components/tutorial/export-progress-button";
+import { ImportProgressButton } from "@/components/tutorial/import-progress-button";
 import { useTutorialLearning } from "@/components/tutorial/use-tutorial-learning";
 import { ButtonLink } from "@/components/ui/button";
 import { PageHeader } from "@/components/ui/page-header";
@@ -386,6 +387,12 @@ export function TutorialHome({
               打开复习中心
             </ButtonLink>
           ) : null}
+          <ImportProgressButton
+            tutorials={visibleTutorials.map((tutorial) => ({
+              key: tutorial.tutorialKey,
+              title: tutorial.title,
+            }))}
+          />
           <ExportProgressButton
             tutorialKeys={visibleTutorials.map(
               (tutorial) => tutorial.tutorialKey,

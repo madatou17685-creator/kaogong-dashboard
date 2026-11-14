@@ -623,3 +623,14 @@ T10.6 已把言语互动题从 102 道补到 **142 道**；144 道内容 = **142
 - **补丁层维护**：资料分析每次 import --all 后自动重放 41 页/301 条；新增修复必须进 content-patches，不直接改 pages。
 - **c14-q3 数据年份**：`ziliaofenxi-c14#ziliaofenxi-c14-q3` 的 source 只有“2018比2016”，是数据年份不是考试年份；TUT-22 收紧后已降 `isRealQuestion=false` + `练习题·来源待考`。后续拿到原稿/真实考试来源再恢复，不能仅凭数据年份当真题。
 - **首次审计 CSV 事故（已恢复）**：第二次 `--emit-patches` 曾覆盖修复前 CSV；已从 `dashboard/.zcode-site/stage/content/ziliaofenxi/pages`（M33 前部署快照）重建 297/297 行 old/new 对照，0 丢失，301 patch targets 全部命中。脚本已改为 emit 不写 CSV，并加回归测试 `scripts/audit-ziliaofenxi-source.test.ts`；不再需要 re-import。
+
+## 教程学习闭环 M34 后续（2026-11-14，M34.1–M34.4 完成后）
+
+- **跨 Tab 同步（M34.4 P2 未做）**：`use-tutorial-learning` 已有 `storage`/`focus` 重读，但同一 key 同时写仍是最后写入覆盖；要做需先定义“检测到其他标签页更新 → 提示刷新/合并”，不自动覆盖。导入合并只解决离线 JSON，不解决并发写。
+- **3108 重启约束（2026-11-14 已修复一次）**：`npm run build` 替换 `.next` 后，旧 next-server 会引用已删除的 CSS chunk（500）。2026-11-14 20:14 CST 已用 `launchctl kickstart -k` 单独重启 web agent（87718→10148），验证 200。以后重启仍需先确认；**重启后不要再 build**，如需 build 先停 3108 或接受再重启一次。见 `dashboard/docs/evidence/m34/restart-3108.md`。
+- **模块 path 过滤的未接触考点**：当前只过滤已答 leaves（任务书要求），未接触考点区仍显示全量；若希望 path 也过滤未接触区，需要明确“只有 n=0 的 path 是否回退”的产品语义，不能直接套用 leaves 规则。
+- **计时刷新边界**：`startedAt` 只在组件内存；刷新/切页后未提交的计时从头开始（不把离开页面的时间算入）。若要做“离开页面暂停/累计”，需要把 startedAt 持久化到 draft（会动 schema），另开任务。
+- **答题卡与复习中心语义**：答题卡“错题”=当前 answers 错误（重做回未做）；复习中心=最近 attempt。若未来要统一，必须先改文案与统计口径，不能悄悄混用。
+- **导入合并的首次答案**：`firstAttemptUntraceable` 能阻止“截断后重编号”冒充首答，但不能恢复真正首答；旧数据仍只能显示“首答可追溯 x/y 题”。
+- **全局搜索索引**：`scope=all` 串行扫 6 个教程，结果上限 30；内容量再增长时可考虑预建倒排/分词索引，当前不引依赖。
+- **导入备份位置**：备份由浏览器下载到默认下载目录，文件名 `tutorial-progress-backup-YYYYMMDD-HHmmss.json`；不做服务端归档、不做自动清理。
