@@ -15,7 +15,7 @@ export function ShenlunMethodBridgeBlock({
   block: RawShenlunMethodBridgeBlock;
 }) {
   return (
-    <section className="rounded-[8px] border border-accent/30 bg-accent/5 p-4">
+    <section className="rounded-lg border border-accent/30 bg-accent/5 p-4">
       <p className="text-2xs tracking-wide text-accent">方法导入</p>
       <h2 className="mt-1 text-base font-semibold text-ink">{block.title}</h2>
       <p className="mt-2 text-[12px] leading-6 text-muted">

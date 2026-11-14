@@ -2,6 +2,7 @@ import type { ReactNode } from "react";
 import type { TutorialIndex, TutorialIndexPage } from "@kg/tutorial";
 import { Outline, type OutlineChapterBadge } from "@/components/tutorial/outline";
 import { PageNav } from "@/components/tutorial/page-nav";
+import { ReaderMobileBar } from "@/components/tutorial/reader-mobile-bar";
 import {
   SectionRail,
   type SectionNavItem,
@@ -72,7 +73,7 @@ export function ReaderShell({
       </aside>
 
       <div className="min-w-0">
-        <div className="mx-auto w-full max-w-[860px]">
+        <div className="reader-mobile-pad mx-auto w-full max-w-[860px]">
           <article className="min-w-0 space-y-5">{children}</article>
 
           <PageNav
@@ -99,6 +100,17 @@ export function ReaderShell({
           />
         </div>
       </aside>
+
+      <ReaderMobileBar
+        index={index}
+        currentPageId={currentPageId}
+        basePath={basePath}
+        prevPageId={prev?.id ?? null}
+        nextPageId={next?.id ?? null}
+        chapterBadges={chapterBadges}
+        interactiveBlocks={interactiveBlocks}
+        compactOutline={compactOutline}
+      />
     </div>
   );
 }

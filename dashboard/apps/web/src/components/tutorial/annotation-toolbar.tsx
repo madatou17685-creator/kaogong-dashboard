@@ -23,7 +23,7 @@ import { cn } from "@/lib/cn";
 export type AnnotationTool = "brush" | "eraser" | "hand";
 
 const BASE_BUTTON =
-  "inline-flex size-11 shrink-0 items-center justify-center rounded-[8px] transition-colors";
+  "inline-flex size-11 shrink-0 items-center justify-center rounded-lg transition-colors";
 const ACTIVE_BUTTON = "bg-accent/15 text-accent";
 const INACTIVE_BUTTON = "text-muted hover:bg-surface-2 hover:text-ink";
 
@@ -151,7 +151,7 @@ export function AnnotationToolbar({
           type="button"
           onClick={onExit}
           aria-label="退出批注"
-          className="inline-flex h-11 shrink-0 items-center gap-1.5 rounded-[8px] bg-surface-2 px-3 text-[13px] text-ink transition-colors hover:bg-accent/10 hover:text-accent"
+          className="inline-flex h-11 shrink-0 items-center gap-1.5 rounded-lg bg-surface-2 px-3 text-[13px] text-ink transition-colors hover:bg-accent/10 hover:text-accent"
         >
           <Check className="size-4" aria-hidden />
           完成

@@ -35,7 +35,7 @@ export function CtaPanelBlock({
               key={`${action.targetPageId}-${action.label}`}
               href={`${basePath}/${action.targetPageId}`}
               prefetch={false}
-              className="inline-flex items-center rounded-lg border border-accent/30 bg-accent/10 px-3 py-1.5 text-xs font-medium text-accent transition-colors hover:bg-accent/15"
+              className="tap-control inline-flex items-center rounded-lg border border-accent/30 bg-accent/10 px-3 py-1.5 text-xs font-medium text-accent transition-colors hover:bg-accent/15"
             >
               {action.label}
             </Link>

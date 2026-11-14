@@ -253,7 +253,7 @@ export function ReviewCenter({
         <div className="space-y-1">
           <Link
             href="/tutorials"
-            className="inline-flex items-center gap-1 text-xs text-muted hover:text-ink"
+            className="tap-control inline-flex items-center gap-1 text-xs text-muted hover:text-ink"
           >
             <ArrowLeft className="size-3.5" aria-hidden />
             教程列表
@@ -336,7 +336,7 @@ export function ReviewCenter({
           <p className="text-sm text-muted">{EMPTY_TEXT[tab]}</p>
           <Link
             href="/tutorials"
-            className="mt-3 inline-flex items-center gap-1 text-xs text-accent"
+            className="tap-control mt-3 inline-flex items-center gap-1 text-xs text-accent"
           >
             <ClipboardList className="size-3" aria-hidden />
             回到教程首页
@@ -379,7 +379,7 @@ export function ReviewCenter({
 
       <p className="text-xs leading-5 text-subtle">
         教程错题只进本机复习队列，不写入粉笔错题库。需要看粉笔错题时，可
-        <Link href="/errors" className="ml-1 text-accent hover:underline">
+        <Link href="/errors" className="tap-control ml-1 inline-flex items-center text-accent hover:underline">
           打开错题本（只读）
         </Link>
         。

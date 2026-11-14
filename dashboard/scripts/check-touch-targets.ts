@@ -33,6 +33,13 @@ const ROUTES = [
   { path: "/plan", slug: "plan" },
   { path: "/settings", slug: "settings" },
   { path: "/tutorials", slug: "tutorials" },
+  { path: "/tutorials/review", slug: "tutorials-review" },
+  { path: "/tutorials/ziliaofenxi", slug: "tutorials-detail" },
+  {
+    path: "/tutorials/ziliaofenxi/ziliaofenxi-c7-p3",
+    slug: "tutorials-reading",
+  },
+  { path: "/tutorials/tuxing/tuxing-c1-p3", slug: "tutorials-tuxing-reading" },
   { path: "/shenlun", slug: "shenlun" },
   { path: "/shenlun/q/jiangsu-a-2026/q1", slug: "shenlun-q-2026-q1" },
   { path: "/suansuan", slug: "suansuan" },

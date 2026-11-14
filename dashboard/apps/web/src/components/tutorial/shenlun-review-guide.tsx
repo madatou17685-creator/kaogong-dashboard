@@ -19,7 +19,7 @@ export function ShenlunReviewGuideBlock({
   );
 
   return (
-    <section className="rounded-[8px] border border-line bg-surface p-4">
+    <section className="rounded-lg border border-line bg-surface p-4">
       <p className="text-2xs tracking-wide text-subtle">复盘指引</p>
       <h2 className="mt-1 text-base font-semibold text-ink">{block.title}</h2>
       <p className="mt-2 text-[12px] leading-6 text-muted">

@@ -112,7 +112,7 @@ function CourseChapter({
                   data-course-page-row={page.id}
                   data-last-page={isLast ? "true" : undefined}
                   className={cn(
-                    "flex items-start gap-2 rounded-lg px-2 py-1.5 text-xs leading-5 transition-colors",
+                    "tap-control flex items-start gap-2 rounded-lg px-2 py-1.5 text-xs leading-5 transition-colors",
                     isLast
                       ? "bg-accent/10 text-ink"
                       : "text-muted hover:bg-surface-2 hover:text-ink",

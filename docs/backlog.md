@@ -639,5 +639,14 @@ T10.6 已把言语互动题从 102 道补到 **142 道**；144 道内容 = **142
 
 - **`estimatedMinutes` 待填真实时长**：字段已加 optional 数据契约，6 门教程当前全为 null，UI 不显示；拿到课程时长/讲义建议时长后再填，禁止按页数或题量推算。
 - **详情页章行最弱考点 badge（M35.1 可选项未做）**：需要复用 `loadTutorialContext` 查报告快照；DB 不可用时不显示。当前详情页只显示 registry 的 `Z 考点`，不引入报告口径；留 M35.3/M36 或另开任务。
-- **`check-tutorial-responsive` 的 404 正则误伤**：脚本用 `/Application error|Internal Server Error|404|This page could not be found/` 匹配整页文本，`ziliaofenxi-c9` 正文含数字“404”会被判失败；本轮改用 c1-p3 做响应式代表页，c9 仍由 E2E 块笔记步覆盖。M35.4 建议改为检查 `document.title`/错误页标题，而不是任意正文子串。
-- **全量阅读页响应式**：本轮只跑 3 个代表页 × 5 档（15/15）；M35.4 再按任务书跑 `--tutorial all --pages all`，避免把全量耗时混进会话 A。
+- **`check-tutorial-responsive` 的 404 正则误伤（M35.4 已修）**：原脚本用整页文本匹配裸“404”，`ziliaofenxi-c9` 正文含数字“404”会误判；M35.4 改为 `document.title` + 错误页专属文案（Application error / Internal Server Error / This page could not be found），c9 已重新进入全量响应式。
+- **全量阅读页响应式（M35.4 已跑）**：`--tutorial all` 明确为 6 个行测教程（不含 shenlun / shenlun-fangfa），按 390/768/1024/1440/1536 五档跑全量；申论走 `/shenlun` 自己的检查。
+
+## 教程视觉 M35.3–M35.4 后续（2026-11-14，完成后）
+
+- **题卡菜单「复制题目/原稿链接」未做**：任务书写为可选；当前菜单只有笔记/错因/批注/重做/排除选项。若要做，应复制站点绝对 URL + block 锚点，不读剪贴板权限。
+- **图片选项放大无缩放级别**：点图打开 `ImageLightbox` 仍按 fit/最多 4 倍显示，不提供 100/150/200；题干图保留 `ZoomableImage` 的缩放能力。若需要，可把灯箱扩展为双指/按钮缩放，但要先测 390 下不误触。
+- **公式未知色统一 `var(--ink)`**：语义映射只保留 positive/base/delta/negative 四类；内容若出现新的语义色，需要在 `FORMULA_COLOR_VARS` 与 `globals.css` 同时登记，不能临时写 hex。
+- **`e2e:tuxing` 的核心批注工具栏计数**：`笔触设置` 是 M20.8 的额外控件，E2E helper 显式排除后再断言 7 个核心动作；新增工具栏控件时不要直接把计数改成 8，先判断它是否属于核心动作。
+- **移动端排除只走菜单**：按确认不做长按（避免与滚动/选择冲突）；桌面 hover/focus 排除图标仍在，E2E 在 390 只断言排除状态不点隐藏按钮。
+- **阅读底栏固定元素的截图**：`screenshots.ts` 是全页截图，fixed 底栏会落在整页底部；390 的真实底栏/贴底行由 `check-touch-targets`、E2E 与临时 CDP 量测（bar 65px、4×48、sticky bottom 64px）覆盖，不靠全页截图判断。

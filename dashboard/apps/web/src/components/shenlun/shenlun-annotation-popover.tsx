@@ -178,7 +178,7 @@ export function ShenlunAnnotationPopover({
       aria-label={mode === "edit" ? "编辑批注" : "添加批注"}
       data-shenlun-annotation-ui
       data-shenlun-annotation-popover={mode}
-      className="fixed z-[70] rounded-xl border border-line bg-surface p-3 shadow-lg"
+      className="fixed z-[70] rounded-card border border-line-strong bg-surface p-3"
       style={position}
     >
       <div className="flex items-start justify-between gap-3">

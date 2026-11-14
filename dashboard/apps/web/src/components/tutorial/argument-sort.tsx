@@ -126,7 +126,7 @@ export function ArgumentSortBlock({ block }: { block: RawArgumentSortBlock }) {
             <div
               key={item.id}
               className={cn(
-                "rounded-[8px] border px-3 py-2.5",
+                "rounded-lg border px-3 py-2.5",
                 submitted
                   ? itemCorrect
                     ? "border-positive/40 bg-positive/5"

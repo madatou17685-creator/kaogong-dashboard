@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 import { Menu, X } from "lucide-react";
 import type { TutorialIndex } from "@kg/tutorial";
 import { Outline, type OutlineChapterBadge } from "@/components/tutorial/outline";
@@ -17,12 +17,19 @@ export function MobileOutlineDrawer({
   basePath,
   chapterBadges = {},
   compactOutline = false,
+  triggerContent,
+  triggerLabel = "打开教程目录",
+  triggerClassName,
 }: {
   index: TutorialIndex;
   currentPageId: string;
   basePath: string;
   chapterBadges?: Record<string, OutlineChapterBadge[]>;
   compactOutline?: boolean;
+  /** 移动底栏可替换图标/文案；默认保持工具条原样。 */
+  triggerContent?: ReactNode;
+  triggerLabel?: string;
+  triggerClassName?: string;
 }) {
   const [open, setOpen] = useState(false);
   const triggerRef = useRef<HTMLButtonElement | null>(null);
@@ -97,13 +104,16 @@ export function MobileOutlineDrawer({
         onClick={() => setOpen(true)}
         aria-expanded={open}
         aria-controls="tutorial-outline-drawer"
-        aria-label="打开教程目录"
-        title="打开教程目录"
-        className={`inline-flex size-11 items-center justify-center rounded-lg border border-line bg-surface text-muted hover:bg-surface-2 hover:text-ink ${
-          compactOutline ? "xl:hidden" : "lg:hidden"
-        }`}
+        aria-label={triggerLabel}
+        title={triggerLabel}
+        className={
+          triggerClassName ??
+          `inline-flex size-11 items-center justify-center rounded-lg border border-line bg-surface text-muted hover:bg-surface-2 hover:text-ink ${
+            compactOutline ? "xl:hidden" : "lg:hidden"
+          }`
+        }
       >
-        <Menu className="size-4" aria-hidden />
+        {triggerContent ?? <Menu className="size-4" aria-hidden />}
       </button>
 
       {open ? (

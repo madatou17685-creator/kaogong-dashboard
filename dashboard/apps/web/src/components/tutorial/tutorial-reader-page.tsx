@@ -46,7 +46,7 @@ function BackLink({
   return (
     <Link
       href={href}
-      className="inline-flex items-center gap-1 text-xs text-muted hover:text-ink"
+      className="tap-control inline-flex items-center gap-1 text-xs text-muted hover:text-ink"
     >
       <ArrowLeft className="size-3.5" aria-hidden />
       {label}
@@ -464,7 +464,7 @@ export async function TutorialReaderPage({
                             )}
                             prefetch={false}
                             data-keypoint-practice
-                            className="ml-0.5 text-accent hover:underline"
+                            className="tap-control ml-0.5 inline-flex items-center text-accent hover:underline"
                           >
                             练这个考点
                           </Link>
@@ -488,7 +488,7 @@ export async function TutorialReaderPage({
                   <a
                     key={item.id}
                     href={`#tutorial-block-${item.targetBlockId}`}
-                    className="text-muted underline decoration-line underline-offset-4 hover:text-accent"
+                    className="tap-control inline-flex items-center text-muted underline decoration-line underline-offset-4 hover:text-accent"
                   >
                     {item.label}
                   </a>

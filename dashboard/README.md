@@ -286,7 +286,7 @@ npm run e2e:shenlun-zhejiang
 ## 9. 验收
 
 ```bash
-npm test          # 纯函数单测：784/784
+npm test          # 纯函数单测：786/786
 npm run verify    # 数据基线：366/410（44 条既有 RPT/HIS/SES/ANS/M2/M4 数据漂移；0 条教程内容失败；RPT 组需要网络 + 有效 cookie）
 npm run typecheck
 npm run build
@@ -309,7 +309,14 @@ npm run screenshots -- --base=http://127.0.0.1:3109 --only=tutorials,tutorials-z
 # 当前全绿：ziliaofenxi / yanyu / xingshi / lunzheng / tuxing / shuliang / shenlun / shenlun-fangfa
 # M33.3/M33.4 已关闭：LUN-20 / TX-20 / TX-21 归零
 # M34.3/M34.4：计时/答题卡/隐藏提示/考点练习；全局搜索/进度导入（e2e:tutorial-m34 63/63）
-# M35.1/M35.2：详情页/分组课程卡/工具栏/块笔记（e2e:tutorial-learning 185/185；a11y 148 页 0 失败）
+# M35.1/M35.2：详情页/分组课程卡/工具栏/块笔记（e2e:tutorial-learning 185/185）
+# M35.3/M35.4：题卡菜单/图片选项/解析图/视觉 token/移动底栏/题卡 sticky 行
+npm run e2e:tuxing -- --base=http://127.0.0.1:3109 --out=docs/evidence/m35/e2e-tuxing.json   # 234/234
+npm run check:tutorial-responsive -- --base=http://127.0.0.1:3109 --tutorial all --pages all --viewports 390,768,1024,1440,1536  # 1335/1335
+npm run a11y -- --base=http://127.0.0.1:3109 --out=docs/evidence/m35/a11y.json               # 154 页 0 失败
+npm run a11y:touch -- --base=http://127.0.0.1:3109 --out=docs/evidence/m35/a11y-touch.json    # 16 路由 / 462 控件 0 失败
+npm run screenshots -- --base=http://127.0.0.1:3109 --viewports=390,768,1024,1280,1440,1536 --out=docs/evidence/m35/after-screenshots  # 606/606
+node --experimental-strip-types scripts/check-tutorial-visual-tokens.ts                        # token gate 0 命中
 # 资料分析 42 页 / 297 题；言语 29 页 / 141 题（c1-p2-q05 断题降级，见 M33 证据）；形式逻辑 34 页 / 154 题
 # 论证逻辑 78/78 页 / 356 题 / 200 原稿 / 12+12 互动
 # 图形推理 36/36 页 / 161 题 / 725 图（723 唯一）

@@ -16,6 +16,7 @@ import {
   eraserWidth,
   inkSignature,
   isEraseStroke,
+  normalizeInkColor,
   prepareStrokes,
   resolveAspect,
   strokeDotDiameter,
@@ -73,6 +74,15 @@ import { cn } from "@/lib/cn";
 
 type DrawingTool = "brush" | "eraser";
 
+/** 批注默认墨色读取 `--annotation-ink`（M35.3）；读不到时回退默认青绿。 */
+function annotationInkColor(): string {
+  if (typeof document === "undefined") return INK_DEFAULT_COLOR;
+  const value = getComputedStyle(document.documentElement)
+    .getPropertyValue("--annotation-ink")
+    .trim();
+  return normalizeInkColor(value) ?? INK_DEFAULT_COLOR;
+}
+
 interface ActiveGesture {
   pointerId: number;
   tool: DrawingTool;
@@ -94,6 +104,9 @@ interface ActiveGesture {
  * 之后所有 pointerdown 都被忽略，批注就再也写不进去了。
  */
 const INK_GESTURE_STALE_MS = 1200;
+
+/** 可能同时有多张题卡处于编辑态；全部退出后才恢复底栏。 */
+const activeAnnotationEditors = new Set<string>();
 
 function aspectFromRect(rect: DOMRect): number | undefined {
   if (rect.width > 0 && rect.height > 0) return rect.height / rect.width;
@@ -137,6 +150,20 @@ export function AnnotationCanvas({
     update: updateInkSettings,
     reset: resetInkSettings,
   } = useInkSettings();
+
+  // 批注编辑时隐藏移动底栏与题卡 sticky 操作行（M35.4）。
+  useEffect(() => {
+    if (!editing) return;
+    activeAnnotationEditors.add(blockId);
+    // 与 editLayer 的 data-annotation-editing 区分，避免 E2E/DOM 选择器串台。
+    document.documentElement.dataset.annotationActive = "true";
+    return () => {
+      activeAnnotationEditors.delete(blockId);
+      if (activeAnnotationEditors.size === 0) {
+        delete document.documentElement.dataset.annotationActive;
+      }
+    };
+  }, [blockId, editing]);
 
   const containerRef = useRef<HTMLDivElement | null>(null);
   const editLayerRef = useRef<HTMLDivElement | null>(null);
@@ -502,7 +529,7 @@ export function AnnotationCanvas({
     const isErase = tool === "eraser";
     const stroke: TutorialStroke = {
       points: [[point.x / canvas.width, point.y / canvas.width]],
-      color: INK_DEFAULT_COLOR,
+      color: annotationInkColor(),
       // 落笔时换算：之后调参数不影响这一笔
       width: isErase
         ? eraserWidth(rect.width)

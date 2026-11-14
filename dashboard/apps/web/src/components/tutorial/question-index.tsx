@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { ChevronDown, Star } from "lucide-react";
 import { useTutorialProgress } from "@/components/tutorial/use-tutorial-progress";
 import {
@@ -58,6 +58,20 @@ export function QuestionIndex({
   const [filter, setFilter] = useState<QuestionFilter>("all");
   const [open, setOpen] = useState(false);
 
+  useEffect(() => {
+    const openFromBar = () => {
+      setOpen(true);
+      window.requestAnimationFrame(() => {
+        document
+          .getElementById("tutorial-question-index")
+          ?.scrollIntoView({ behavior: "smooth", block: "start" });
+      });
+    };
+    window.addEventListener("kg:open-question-index", openFromBar);
+    return () =>
+      window.removeEventListener("kg:open-question-index", openFromBar);
+  }, []);
+
   const interactionCount = blocks.filter(
     (block) =>
       block.type === "argument-structure" || block.type === "argument-sort",
@@ -88,9 +102,10 @@ export function QuestionIndex({
 
   return (
     <section
+      id="tutorial-question-index"
       data-question-index
       aria-label="本页答题卡"
-      className="rounded-card border border-line bg-surface px-3 py-2.5"
+      className="scroll-mt-40 rounded-card border border-line bg-surface px-3 py-2.5"
     >
       <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1">
         <p className="text-xs text-muted">

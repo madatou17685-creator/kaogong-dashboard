@@ -116,7 +116,7 @@ function parseArgs(argv: string[]): Args {
       args.out = path.isAbsolute(value) ? value : path.join(ROOT, value);
     } else if (arg === "--help" || arg === "-h") {
       console.log(
-        "用法：npm run check:tutorial-responsive -- [--tutorial tuxing] [--pages all|id,id] [--path /tutorials/shenlun-hub] [--viewports 390,768,1440] [--out path] [--base url]",
+        "用法：npm run check:tutorial-responsive -- [--tutorial tuxing|all（6 个行测）] [--pages all|id,id] [--path /tutorials/shenlun-hub] [--viewports 390,768,1440] [--out path] [--base url]",
       );
       process.exit(0);
     } else {
@@ -132,6 +132,16 @@ function parseArgs(argv: string[]): Args {
   return args;
 }
 
+/** M35.4：`--tutorial all` 只指 6 个行测教程；申论走 /shenlun 自己的检查。 */
+const ALL_TUTORIAL_KEYS = [
+  "ziliaofenxi",
+  "yanyu",
+  "xingshi",
+  "lunzheng",
+  "tuxing",
+  "shuliang",
+] as const;
+
 function outlinePageIds(tutorial: string): string[] {
   const file = path.join(ROOT, "content", tutorial, "outline.json");
   const outline = JSON.parse(readFileSync(file, "utf8")) as {
@@ -140,12 +150,13 @@ function outlinePageIds(tutorial: string): string[] {
   const ids: string[] = [];
   const walk = (nodes: Array<{ id?: string; pageId?: string; children?: unknown[] }>): void => {
     for (const node of nodes) {
-      const id = node.pageId ?? node.id;
-      // 兼容 `c1-p0` / `tuxing-c1-p3`、申论方法论的 `slm-01`，
-      // 以及 M19 真题卷辅助页 `m2-p1` / `r2-p1`。
+      // 只认 pageId：顶层章节点也有 id，但没有 pageId，不能当页面测。
+      const id = node.pageId;
+      // 兼容 `c1-p0` / `tuxing-c1-p3`、资料分析单页章 `ziliaofenxi-c2`、
+      // 申论方法论的 `slm-01`，以及 M19 真题卷辅助页 `m2-p1` / `r2-p1`。
       if (
         id &&
-        /^(?:(?:[a-z]+-)?c\d+-p\d+|c\d+-p\d+|m2-p\d+|r2-p\d+|slm-\d{2})$/u.test(
+        /^(?:(?:[a-z]+-)?c\d+(?:-p\d+)?|c\d+-p\d+|m2-p\d+|r2-p\d+|slm-\d{2})$/u.test(
           id,
         )
       ) {
@@ -268,6 +279,16 @@ const MEASURE = `(() => {
   const images = [...document.querySelectorAll("article img")];
   const broken = images.filter((img) => img.complete && img.naturalWidth === 0);
   const bodyText = document.body?.innerText ?? "";
+  // M35.4：不再用正文里的裸“404”（资料分析数据会误伤），改用标题/错误页专属文案。
+  const title = document.title ?? "";
+  const strongError =
+    /Application error|Internal Server Error|This page could not be found/i.test(
+      bodyText,
+    );
+  const titleError =
+    /(^|[\s:：-])(404|not found|application error|internal server error)([\s:：-]|$)/i.test(
+      title,
+    );
   return {
     innerWidth,
     scrollWidth: doc.scrollWidth,
@@ -277,8 +298,8 @@ const MEASURE = `(() => {
     brokenImages: broken.length,
     hasArticle: document.querySelector("article") !== null,
     errorText:
-      /Application error|Internal Server Error|404|This page could not be found/.test(bodyText)
-        ? bodyText.slice(0, 200)
+      strongError || titleError
+        ? (title + " " + bodyText.slice(0, 160)).trim()
         : null,
   };
 })()`;
@@ -297,7 +318,7 @@ async function loadAndSettle(cdp: Cdp, url: string): Promise<void> {
       const step = Math.max(400, window.innerHeight - 120);
       for (let y = 0; y <= document.documentElement.scrollHeight; y += step) {
         window.scrollTo(0, y);
-        await new Promise((r) => setTimeout(r, 40));
+        await new Promise((r) => setTimeout(r, 20));
       }
       window.scrollTo(0, 0);
       await Promise.all(
@@ -311,17 +332,23 @@ async function loadAndSettle(cdp: Cdp, url: string): Promise<void> {
               }),
         ),
       );
-      await new Promise((r) => setTimeout(r, 120));
+      await new Promise((r) => setTimeout(r, 80));
     })()`,
   );
 }
 
 async function main(): Promise<void> {
   const args = parseArgs(process.argv.slice(2));
-  const pages =
-    args.paths ??
-    (args.pages === "all" ? outlinePageIds(args.tutorial) : args.pages);
-  if (pages.length === 0) throw new Error("没有可检查的页面");
+  const tutorialKeys =
+    args.tutorial === "all" ? [...ALL_TUTORIAL_KEYS] : [args.tutorial];
+  const targets = args.paths
+    ? args.paths.map((path) => ({ tutorial: "custom", page: path }))
+    : tutorialKeys.flatMap((tutorial) => {
+        const pages =
+          args.pages === "all" ? outlinePageIds(tutorial) : args.pages;
+        return pages.map((page) => ({ tutorial, page }));
+      });
+  if (targets.length === 0) throw new Error("没有可检查的页面");
 
   const userDataDir = path.join(os.tmpdir(), `kg-responsive-${process.pid}`);
   rmSync(userDataDir, { recursive: true, force: true });
@@ -360,10 +387,11 @@ async function main(): Promise<void> {
         deviceScaleFactor: viewport.dpr,
         mobile: viewport.width < 600,
       });
-      for (const page of pages) {
+      for (const target of targets) {
+        const { page } = target;
         const url = args.paths
           ? `${args.base}${page.startsWith("/") ? page : `/${page}`}`
-          : `${args.base}/tutorials/${args.tutorial}/${page}`;
+          : `${args.base}/tutorials/${target.tutorial}/${page}`;
         await loadAndSettle(cdp, url);
         const measured = await evaluate<{
           innerWidth: number;
@@ -387,7 +415,11 @@ async function main(): Promise<void> {
         const detail = pass
           ? ""
           : ` scroll=${measured.scrollWidth}/${measured.innerWidth} offenders=${measured.offenders.length} broken=${measured.brokenImages} article=${measured.hasArticle} error=${measured.errorText ?? "-"}`;
-        console.log(`${status} ${String(width).padStart(4)} ${page}${detail}`);
+        console.log(
+          `${status} ${String(width).padStart(4)} ${
+            args.paths ? "" : `${target.tutorial}/`
+          }${page}${detail}`,
+        );
       }
     }
 
@@ -408,7 +440,7 @@ async function main(): Promise<void> {
         base: args.base,
         tutorial: args.paths ? "custom" : args.tutorial,
         viewports: args.viewports,
-        pages: pages.length,
+        pages: targets.length,
         total: rows.length,
         failed: failed.length,
         rows,

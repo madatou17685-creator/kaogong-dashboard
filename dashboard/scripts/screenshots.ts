@@ -150,6 +150,9 @@ const ROUTES: RouteDef[] = [
   { path: "/tutorials/ziliaofenxi", slug: "tutorials-ziliaofenxi-detail" },
   { path: "/tutorials/yanyu", slug: "tutorials-yanyu-detail" },
   { path: "/tutorials/xingshi", slug: "tutorials-xingshi-detail" },
+  { path: "/tutorials/lunzheng", slug: "tutorials-lunzheng-detail" },
+  { path: "/tutorials/tuxing", slug: "tutorials-tuxing-detail" },
+  { path: "/tutorials/shuliang", slug: "tutorials-shuliang-detail" },
   { path: "/tutorials/shenlun", slug: "tutorials-shenlun" },
   {
     path: "/tutorials/shenlun-hub",

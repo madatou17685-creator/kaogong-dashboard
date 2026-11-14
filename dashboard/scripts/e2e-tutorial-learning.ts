@@ -398,8 +398,16 @@ window.__kgM15 = {
     button.click();
     return true;
   },
-  redo: function (index) {
-    var button = this.button(this.card(index), "重做");
+  redo: async function (index) {
+    var card = this.card(index);
+    var button = this.button(card, "重做");
+    if (!button) {
+      var menu = card ? card.querySelector('[data-question-menu-trigger]') : null;
+      if (!menu) return false;
+      menu.click();
+      await new Promise(function (resolve) { setTimeout(resolve, 120); });
+      button = this.button(card, "重做");
+    }
     if (!button) return false;
     button.click();
     return true;
@@ -421,7 +429,7 @@ window.__kgM15 = {
   },
   zoom: function (index, key) {
     var card = this.card(index);
-    var button = card ? card.querySelector('[aria-label="放大选项 ' + key + '"]') : null;
+    var button = card ? card.querySelector('[aria-label="放大查看选项 ' + key + '"]') : null;
     if (!button) return false;
     button.focus();
     button.click();
@@ -764,7 +772,7 @@ async function runImageExcludeZoom(
     await waitForCondition(
       cdp,
       `(() => {
-        const img = document.querySelector('[aria-label="选择选项 C"] img');
+        const img = document.querySelector('[aria-label="放大查看选项 C"] img');
         return Boolean(img && img.complete && img.naturalWidth > 0);
       })()`,
       5_000,
@@ -772,7 +780,7 @@ async function runImageExcludeZoom(
     const thumbnail = await evaluate<Rect | null>(
       cdp,
       `(() => {
-        const img = document.querySelector('[aria-label="选择选项 C"] img');
+        const img = document.querySelector('[aria-label="放大查看选项 C"] img');
         if (!img) return null;
         const r = img.getBoundingClientRect();
         return { width: r.width, height: r.height, left: r.left, top: r.top, right: r.right, bottom: r.bottom };
@@ -883,7 +891,7 @@ async function runImageExcludeZoom(
       step,
       `${viewportWidth} 关闭后焦点恢复`,
       await evaluate(cdp, `window.__kgM15.activeLabel()`),
-      "放大选项 C",
+      "放大查看选项 C",
     );
 
     const stemOpened = await evaluate<boolean>(
@@ -970,7 +978,7 @@ async function runImageExcludeZoom(
     step,
     "Esc 后焦点回放大按钮",
     await evaluate(cdp, "window.__kgM15.activeLabel()"),
-    "放大选项 C",
+    "放大查看选项 C",
   );
   await reload(cdp);
   await injectHelpers(cdp);

@@ -172,7 +172,7 @@ function TutorialCourseCard({
             <Link
               href={tutorial.basePath}
               prefetch={false}
-              className="transition-colors hover:text-accent"
+              className="tap-control inline-flex items-center transition-colors hover:text-accent"
             >
               {tutorial.title}
             </Link>

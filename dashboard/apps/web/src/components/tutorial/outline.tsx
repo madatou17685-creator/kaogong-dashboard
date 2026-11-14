@@ -120,7 +120,7 @@ export function Outline({
         prefetch={false}
         aria-current={active ? "page" : undefined}
         className={cn(
-          "flex items-start gap-2 rounded-lg px-2 py-1.5 text-xs leading-5 transition-colors",
+          "tap-control flex items-start gap-2 rounded-lg px-2 py-1.5 text-xs leading-5 transition-colors",
           active
             ? "bg-surface-2 text-ink"
             : "text-muted hover:bg-surface-2 hover:text-ink",

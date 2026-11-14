@@ -83,3 +83,32 @@ html[data-zen="true"] [data-reader-toolbar] {
     opacity: 1;
   }
 }
+
+/* 移动阅读底栏（M35.4）：<lg 固定底部 4×48px。
+   正文/PageNav 预留高度，避免最后一块被遮；题卡操作行在底栏之上 sticky。 */
+@media (max-width: 1023.98px) {
+  .reader-mobile-pad {
+    padding-bottom: calc(4rem + env(safe-area-inset-bottom) + 1.5rem);
+  }
+
+  .question-actions {
+    position: sticky;
+    bottom: calc(4rem + env(safe-area-inset-bottom));
+    z-index: 20;
+    margin-inline: -1rem;
+    padding: 0.5rem 1rem;
+    border-top: 1px solid var(--line);
+    background: var(--surface);
+  }
+}
+
+/* 批注编辑时只留 AnnotationToolbar：两套底栏都隐藏。 */
+html[data-annotation-active="true"] [data-reader-mobile-bar],
+html[data-annotation-active="true"] [data-question-actions] {
+  display: none !important;
+}
+
+/* 禅模式隐藏移动阅读底栏；题卡操作仍保留。 */
+html[data-zen="true"] [data-reader-mobile-bar] {
+  display: none !important;
+}

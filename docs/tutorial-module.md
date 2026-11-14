@@ -1353,3 +1353,75 @@ npm run a11y -- --base=http://127.0.0.1:3109 \
 响应式：首页/详情 `12/12`（390/768/1024/1440）；三个阅读页
 `15/15`（390/768/1024/1440/1536）。证据：`dashboard/docs/evidence/m35/`。
 
+---
+
+## 30. 题卡密度、视觉 token 与移动端（M35.3–M35.4）
+
+### 30.1 题卡头部与菜单
+
+- 头部只留 **收藏 + 更多**；笔记、错因、批注、重做、排除选项进 `QuestionActionsMenu`。
+- 错因菜单项在「答错或已有错因」时显示（M34 允许答对后修改/清空，不能藏掉）；
+  申论（`shenlun`/`shenlun-fangfa`）不显示错因。
+- 菜单 `aria-haspopup="menu"` / `aria-expanded`；打开焦点进第一项，Esc 关闭并回触发点，
+  Tab 焦点锁；菜单项 44px 命中区。
+- 图片选项：图片按钮只开 `ImageLightbox`（`data-option-image`），key 按钮只选中；
+  桌面 hover/focus 显示排除图标，移动端走菜单「排除 A / 取消排除 A」，不做长按。
+- 提交后操作区只留「回答正确/错误 · 正确答案 X · 用时 xx 秒」+「展开/收起解析」；
+  错因面板仍只在答错时自动展开；选项 note、解析正文、判分/attempts/调度未动。
+- 隐藏提示在未提交时显示 chip「提示已隐藏 · 显示」，提交后恢复标题。
+
+### 30.2 视觉 token 与公式
+
+- `globals.css` 新增并映射 `@theme`：`--media-paper`、`--table-stripe`、
+  `--annotation-ink`、`--formula-positive/base/delta/negative`。
+- figure/rich-text/question-card/image-lightbox/hint-highlight 的 `bg-[#F8FAFC]` →
+  `bg-media-paper`；PDF `bg-white` → `bg-media-paper`；表格斑马纹 → `odd:bg-table-stripe`；
+  教程组件 `rounded-xl`/`rounded-[8px]` → `rounded-card`/`rounded-lg`；
+  申论批注 popover 去掉 `shadow-lg`，改用 `border-line-strong` 层级。
+- 批注新笔画默认色读取 `--annotation-ink`；旧笔画保存的 hex 不变，`INK_DEFAULT_COLOR` 兜底。
+- 公式：KaTeX 不接受 `\textcolor{var(...)}`（实测 ParseError），因此先按原 hex 渲染，
+  再把 `mathcolor="#hex"` 与 `color:#hex` 后处理成 `var(--formula-*)`；未知色回退 `var(--ink)`。
+  `adaptLatexForDark` 保留为校验兼容的直通函数，HSL 提亮已移除。TUT-10 仍通过。
+- 表格：表头 12px/`leading-5`，正文 13.5px；桌面 `py-2`（约 36px），移动端 `py-3`（≥44px）；
+  列合并/表头逻辑不变。
+
+### 30.3 移动底栏与题卡 sticky 行
+
+- 新增 `ReaderMobileBar`（<lg）：固定底部 4 个 48px——目录、答题卡（未答/错计数）、
+  上一页、下一页；`env(safe-area-inset-bottom)` 由外层 padding 处理。
+- `.reader-mobile-pad` 给正文/PageNav 预留 `4rem + safe-area + 1.5rem`，避免最后一块被遮。
+- 题卡操作行 <lg 变 `position: sticky; bottom: calc(4rem + env(safe-area-inset-bottom))`，
+  在阅读底栏之上；桌面恢复 static。移动端行内新增「笔记 / 更多」，与头部菜单共用同一组操作。
+- 答题卡按钮派发 `kg:open-question-index`，`QuestionIndex` 展开筛选并滚动到答题卡。
+- 批注编辑时 `html[data-annotation-active="true"]`，CSS 同时隐藏移动底栏与题卡操作行，
+  只留 `AnnotationToolbar`；禅模式隐藏移动底栏。属性名与 editLayer 的
+  `data-annotation-editing` 区分，避免 E2E/DOM 选择器串台。
+
+### 30.4 验证
+
+```bash
+npm run tutorial:verify -- --tutorial all   # 8 教程各 22/22
+npm run verify -- --only=YAN                # 24/24
+npm test                                    # 786/786
+npm run typecheck && npm run build
+npm run e2e:tuxing -- --base=http://127.0.0.1:3109 \
+  --out=docs/evidence/m35/e2e-tuxing.json    # 234/234 · 28/28
+npm run e2e:tutorial-learning -- --base=http://127.0.0.1:3109 \
+  --out=docs/evidence/m35/e2e-learning.json # 185/185 · 14/14
+npm run e2e:tutorial-m34 -- --base=http://127.0.0.1:3109 \
+  --out=docs/evidence/m35/e2e-m34.json      # 63/63 · 6/6
+node --experimental-strip-types scripts/check-tutorial-visual-tokens.ts  # 0 命中
+```
+
+本机实测：e2e:tuxing **234/234 · 28/28**、e2e:tutorial-learning **185/185 · 14/14**、
+e2e:tutorial-m34 **63/63 · 6/6**；全量响应式 6 教程 **267 页 ×5 档 = 1335/1335**；
+详情/review **40/40**、module path **5/5**；screenshots 六档 **606/606**；
+a11y **154 页 0 失败**；touch **16 路由 / 462 控件 0 失败**；token gate **0 命中**；
+`npm run verify` **366/410**（44 条既有 RPT/HIS/SES/ANS/M2/M4 漂移，失败 ID 与基线一致）；
+`npm test` **786/786**；typecheck 0；build 通过。
+
+证据：`dashboard/docs/evidence/m35/{e2e-tuxing.json,e2e-learning.json,e2e-m34.json,
+a11y.json,a11y-touch.json,responsive.json,responsive-detail-review.json,
+responsive-module-path.json,token-gate.txt,verify-full.txt,screenshots.txt,after-screenshots/}`。
+`check-tutorial-responsive --tutorial all` 只指 6 个行测教程；申论走 `/shenlun` 自己的检查。
+
