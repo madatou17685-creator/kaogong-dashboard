@@ -37,13 +37,12 @@ import { AuthError } from "@kg/fenbi";
 import { syncDetail } from "./syncDetail.ts";
 import { syncHistory } from "./syncHistory.ts";
 import { syncSession } from "./syncSession.ts";
+import { LOCK_STALE_MS, findRunningWrite } from "./run-lock.ts";
 
 /** 默认预算：report 与 detail 各 40 场（详见 README / ADR） */
 const DEFAULT_BUDGET = 40;
 /** 增量 history 最多翻 3 页（90 条） */
 const DEFAULT_MAX_PAGES = 3;
-/** 僵尸运行判定：超过 10 分钟还在 running 视为上次崩溃 */
-const STALE_RUN_MS = 10 * 60 * 1000;
 
 export interface SyncIncrementalOptions {
   /** 每类（report / detail）最多处理几场，默认 40 */
@@ -96,49 +95,12 @@ export interface SyncIncrementalResult {
 }
 
 /**
- * 检查是否有**更早开始的**增量还在跑。
- *
- * 为什么用 sync_runs 而不是文件锁：
- *  - 文件锁在 kill -9 后残留，要人工删
- *  - sync_runs 天然持久化，且有 10 分钟超时兜底
- *  - 单机单进程场景，不需要数据库级别的排他锁（会阻塞 web 读）
- *
- * ⚠️ 两个关键点：
- *
- * 1. **必须用 `id < ?` 而不是 `id != ?`**
- *    并发场景：A 先插入 id=10，B 后插入 id=11。
- *      - 用 `id != self`：A 看到 11 → 跳过；B 看到 10 → 跳过
- *        → 两个都跳过，这一轮完全没跑，日志还谎称「上一轮仍在运行」
- *      - 用 `id < self`：A（id=10）查 id<10 → 空 → 继续 ✓
- *                        B（id=11）查 id<11 → 看到 10 → 跳过 ✓
- *        → 先到先得，正确
- *
- * 2. **`selfRunId ?? -1` 的语义**：没传时用 -1，`id < -1` 恒为空，
- *    等价于「不启用互斥检查」（测试/单次调用场景）。
- */
-function findRunningIncremental(
-  db: DatabaseSync,
-  now: number,
-  selfRunId: number | null,
-): number | null {
-  const row = db
-    .prepare(
-      `SELECT id, started_at FROM sync_runs
-        WHERE mode = 'incremental' AND status = 'running'
-          AND started_at > ?
-          AND id < ?
-        ORDER BY id DESC LIMIT 1`,
-    )
-    .get(now - STALE_RUN_MS, selfRunId ?? -1) as unknown as
-    | { id: number; started_at: number }
-    | undefined;
-  return row ? row.id : null;
-}
-
-/**
  * 执行一次增量同步。
  *
  * 调用方负责：创建 `sync_runs` 记录、关闭 db。
+ *
+ * 互斥检查（M37.4）：与所有写命令共用 `findRunningWrite`（任意 mode），
+ * 判定为 `id < selfRunId` + 心跳新鲜度，详见 run-lock.ts 的注释。
  */
 export async function syncIncremental(
   db: DatabaseSync,
@@ -177,7 +139,12 @@ export async function syncIncremental(
   };
 
   // ── 并发防护：上一轮还在跑就跳过（排除本次运行自己）────────────────
-  const runningId = findRunningIncremental(db, now, options.selfRunId ?? null);
+  const runningId = findRunningWrite(
+    db,
+    now,
+    options.selfRunId ?? null,
+    LOCK_STALE_MS,
+  );
   if (runningId !== null) {
     result.ok = false;
     result.status = "locked";

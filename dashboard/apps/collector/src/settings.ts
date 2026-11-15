@@ -30,6 +30,13 @@ import type {
   BlueprintEditError,
   BlueprintEditInput,
 } from "@kg/db";
+import {
+  beginRun,
+  findRunningWrite,
+  finishRun,
+  LOCK_STALE_MS,
+  withHeartbeat,
+} from "./run-lock.ts";
 
 interface RawPayload {
   action?: unknown;
@@ -205,9 +212,9 @@ function updateExamDate(
   };
 }
 
-function emit(result: WriterOk | WriterFail): void {
+function emit(result: WriterOk | WriterFail, exitCode?: number): void {
   process.stdout.write(`${JSON.stringify(result)}\n`);
-  process.exitCode = result.ok ? 0 : 1;
+  process.exitCode = exitCode ?? (result.ok ? 0 : 1);
 }
 
 async function main(): Promise<void> {
@@ -226,15 +233,52 @@ async function main(): Promise<void> {
 
   const db = openWriter();
   try {
-    if (payload.action === "updateBlueprint") {
-      emit(updateBlueprint(db, payload));
+    // settings 也是写命令：与采集共用同一把锁。
+    // web 端是同步等待子进程的（10s 超时），所以**不排队**：
+    // 拿不到锁就用结构化错误快速返回，退出码 0，让 web 显示「稍后再试」。
+    const runId = beginRun(db, "settings");
+    const blockedBy = findRunningWrite(db, Date.now(), runId, LOCK_STALE_MS);
+    if (blockedBy !== null) {
+      const message = `上一轮写任务仍在运行（sync_runs.id=${blockedBy}），本次跳过`;
+      finishRun(db, runId, "locked", 0, 0, message);
+      emit(fail("采集正在进行，请稍后再试"), 0);
       return;
     }
-    if (payload.action === "updateExamDate") {
-      emit(updateExamDate(db, payload));
-      return;
+
+    let result: WriterOk | WriterFail;
+    try {
+      result = await withHeartbeat(db, runId, async () => {
+        if (payload.action === "updateBlueprint") {
+          return updateBlueprint(db, payload);
+        }
+        if (payload.action === "updateExamDate") {
+          return updateExamDate(db, payload);
+        }
+        return fail(`未知 action：${String(payload.action)}`);
+      });
+    } catch (e) {
+      finishRun(
+        db,
+        runId,
+        "failed",
+        0,
+        1,
+        e instanceof Error ? e.message : String(e),
+      );
+      throw e;
     }
-    emit(fail(`未知 action：${String(payload.action)}`));
+
+    finishRun(
+      db,
+      runId,
+      result.ok ? "ok" : "failed",
+      0,
+      result.ok ? 0 : 1,
+      result.ok
+        ? null
+        : result.errors.map((item) => item.message).join("；").slice(0, 500),
+    );
+    emit(result);
   } finally {
     db.close();
   }

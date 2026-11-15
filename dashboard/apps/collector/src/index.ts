@@ -21,7 +21,6 @@ import {
   openReader,
   openWriter,
   recomputeDailyRollup,
-  withTransaction,
 } from "@kg/db";
 import { friendlyError } from "@kg/fenbi";
 import { printHistoryStats, syncHistory } from "./syncHistory.ts";
@@ -36,6 +35,14 @@ import { syncErrors } from "./syncErrors.ts";
 import type { SyncErrorsResult } from "./syncErrors.ts";
 import { formatIncrementalResult, syncIncremental } from "./syncIncremental.ts";
 import type { SyncIncrementalResult } from "./syncIncremental.ts";
+import {
+  LOCK_STALE_MS,
+  beginRun,
+  findRunningWrite,
+  finishRun,
+  runWithLock,
+  withHeartbeat,
+} from "./run-lock.ts";
 
 interface Args {
   history: boolean;
@@ -144,6 +151,11 @@ function parseArgs(argv: string[]): Args {
           "",
           "日常用 --incremental；--reports 只补「从没拉过」的，不刷新过期数据。",
           "常驻用 --watch；它隐含 --incremental，不支持 --json，也不与单次采集命令混用。",
+          "",
+          "退出码",
+          "  0 = ok / 被锁跳过（--incremental / --watch；JSON 里 status=\"locked\"）",
+          "  1 = failed / auth_error",
+          "  2 = locked（单发写命令：--history/--reports/--details/--report-snapshot/--errors/--rollup）",
         ].join("\n"),
       );
       process.exit(0);
@@ -154,30 +166,6 @@ function parseArgs(argv: string[]): Args {
   // --ids 隐含对应命令：给了 --details 就走明细，否则默认 --reports
   if (args.ids && !args.reports && !args.details && !args.history) args.reports = true;
   return args;
-}
-
-function beginRun(db: DatabaseSync, mode: string): number {
-  const res = db
-    .prepare("INSERT INTO sync_runs (mode, started_at, status) VALUES (?, ?, 'running')")
-    .run(mode, Date.now());
-  return Number(res.lastInsertRowid);
-}
-
-function finishRun(
-  db: DatabaseSync,
-  id: number,
-  status: string,
-  requests: number,
-  failed: number,
-  error: string | null,
-): void {
-  withTransaction(db, () => {
-    db.prepare(
-      `UPDATE sync_runs
-          SET finished_at = ?, status = ?, requests = ?, failed = ?, error = ?
-        WHERE id = ?`,
-    ).run(Date.now(), status, requests, failed, error, id);
-  });
 }
 
 /**
@@ -689,15 +677,19 @@ async function runIncrementalOnce(
   }
 
   try {
-    db = openWriter();
-    runId = beginRun(db, "incremental");
+    const writer = openWriter();
+    db = writer;
+    const currentRunId = beginRun(writer, "incremental");
+    runId = currentRunId;
 
     console.log("增量同步（history → reports → details，可反复重入）");
-    result = await syncIncremental(db, {
-      budget: options.budget,
-      verbose: options.verbose,
-      selfRunId: runId,
-    });
+    result = await withHeartbeat(writer, currentRunId, () =>
+      syncIncremental(writer, {
+        budget: options.budget,
+        verbose: options.verbose,
+        selfRunId: currentRunId,
+      }),
+    );
 
     // locked 没有任何写入；其余状态（ok/partial/auth_error/failed）都可能有写入。
     if (result.status !== "locked") needsRollup = true;
@@ -827,6 +819,8 @@ async function runWatch(options: {
   let stopSignal: NodeJS.Signals | null = null;
   let inRound = false;
   let wakeSleep: (() => void) | null = null;
+  /** 信号在「本轮结束」与「sleep 安装 wakeSleep」之间到达时的暂存位 */
+  let wakePending = false;
   let rounds = 0;
 
   const sleep = (ms: number): Promise<void> =>
@@ -840,10 +834,16 @@ async function runWatch(options: {
         wakeSleep = null;
         resolve();
       };
+      // 先检查暂存位：信号早于 wakeSleep 安装时立即醒来，不丢唤醒
+      if (wakePending) {
+        wakePending = false;
+        wakeSleep();
+      }
     });
 
   const wakeSignal = (): void => {
-    wakeSleep?.();
+    if (wakeSleep !== null) wakeSleep();
+    else wakePending = true;
   };
 
   const onSignal = (signal: NodeJS.Signals): void => {
@@ -986,18 +986,31 @@ async function main(): Promise<void> {
   const db = openWriter();
   // --rollup 单独使用时也要在 finally 里重算；采集命令成功后置 true。
   let needsRollup = args.rollup;
+  const explicitRollup = args.rollup;
   try {
     // --history 与 --reports 可同时执行：先建/更新 sessions，再拉 report
     if (args.history) {
       const runId = beginRun(db, "history");
+      const blockedBy = findRunningWrite(db, Date.now(), runId, LOCK_STALE_MS);
+      if (blockedBy !== null) {
+        const message = `上一轮写任务仍在运行（sync_runs.id=${blockedBy}），本次跳过`;
+        console.log(message);
+        finishRun(db, runId, "locked", 0, 0, message);
+        // locked 是「一条业务数据都没写」，绝不能触发 finally 里的 rollup 重算
+        needsRollup = false;
+        process.exitCode = 2;
+        return;
+      }
       let result: SyncHistoryResult | null = null;
 
       try {
         console.log("拉取练习历史（每页 30 条，游标翻页直到 cursor=null）");
-        result = await syncHistory(db, {
-          startCursor: args.cursor,
-          verbose: args.verbose || Boolean(args.cursor),
-        });
+        result = await withHeartbeat(db, runId, () =>
+          syncHistory(db, {
+            startCursor: args.cursor,
+            verbose: args.verbose || Boolean(args.cursor),
+          }),
+        );
         needsRollup = true;
 
         if (!result.ok) {
@@ -1038,6 +1051,15 @@ async function main(): Promise<void> {
     }
     if (args.reports) {
       const runId = beginRun(db, "session_report");
+      const blockedBy = findRunningWrite(db, Date.now(), runId, LOCK_STALE_MS);
+      if (blockedBy !== null) {
+        const message = `上一轮写任务仍在运行（sync_runs.id=${blockedBy}），本次跳过`;
+        console.log(message);
+        finishRun(db, runId, "locked", 0, 0, message);
+        needsRollup = false;
+        process.exitCode = 2;
+        return;
+      }
     let result: SyncSessionResult | null = null;
 
     try {
@@ -1050,11 +1072,13 @@ async function main(): Promise<void> {
         console.log("拉取待补 report 的会话（断点判据：report_fetched_at IS NULL）");
       }
 
-      result = await syncSession(db, {
-        ids,
-        force: args.force,
-        verbose: args.verbose,
-      });
+      result = await withHeartbeat(db, runId, () =>
+        syncSession(db, {
+          ids,
+          force: args.force,
+          verbose: args.verbose,
+        }),
+      );
       needsRollup = true;
 
       printSessionResult(result);
@@ -1091,6 +1115,20 @@ async function main(): Promise<void> {
 
     // ── T1.5 逐题明细 ──────────────────────────────────────────────────
     const detailRunId = beginRun(db, "session_detail");
+    const detailBlockedBy = findRunningWrite(
+      db,
+      Date.now(),
+      detailRunId,
+      LOCK_STALE_MS,
+    );
+    if (detailBlockedBy !== null) {
+      const message = `上一轮写任务仍在运行（sync_runs.id=${detailBlockedBy}），本次跳过`;
+      console.log(message);
+      finishRun(db, detailRunId, "locked", 0, 0, message);
+      needsRollup = false;
+      process.exitCode = 2;
+      return;
+    }
     let detailResult: SyncDetailResult | null = null;
 
     try {
@@ -1103,11 +1141,13 @@ async function main(): Promise<void> {
         console.log("补逐题明细（断点判据：detail_fetched_at IS NULL；真题永久排除）");
       }
 
-      detailResult = await syncDetail(db, {
-        ids,
-        force: args.force,
-        verbose: args.verbose,
-      });
+      detailResult = await withHeartbeat(db, detailRunId, () =>
+        syncDetail(db, {
+          ids,
+          force: args.force,
+          verbose: args.verbose,
+        }),
+      );
       needsRollup = true;
 
       console.log(
@@ -1163,10 +1203,26 @@ async function main(): Promise<void> {
     // ── T1.6 报告快照 ──────────────────────────────────────────────────
     if (args.reportSnapshot) {
       const snapRunId = beginRun(db, "report_snapshot");
+      const snapBlockedBy = findRunningWrite(
+        db,
+        Date.now(),
+        snapRunId,
+        LOCK_STALE_MS,
+      );
+      if (snapBlockedBy !== null) {
+        const message = `上一轮写任务仍在运行（sync_runs.id=${snapBlockedBy}），本次跳过`;
+        console.log(message);
+        finishRun(db, snapRunId, "locked", 0, 0, message);
+        needsRollup = false;
+        process.exitCode = 2;
+        return;
+      }
       let snapResult: SyncReportResult | null = null;
       try {
         console.log("拉取用户报告，写快照 + 考点树（append-only）");
-        snapResult = await syncReport(db, { verbose: args.verbose });
+        snapResult = await withHeartbeat(db, snapRunId, () =>
+          syncReport(db, { verbose: args.verbose }),
+        );
 
         if (!snapResult.ok) {
           console.error(`✗ ${snapResult.error ?? "快照写入失败"}`);
@@ -1203,10 +1259,26 @@ async function main(): Promise<void> {
     // ── T1.7 错题清单 ──────────────────────────────────────────────────
     if (args.errors) {
       const errRunId = beginRun(db, "wrong_questions");
+      const errBlockedBy = findRunningWrite(
+        db,
+        Date.now(),
+        errRunId,
+        LOCK_STALE_MS,
+      );
+      if (errBlockedBy !== null) {
+        const message = `上一轮写任务仍在运行（sync_runs.id=${errBlockedBy}），本次跳过`;
+        console.log(message);
+        finishRun(db, errRunId, "locked", 0, 0, message);
+        needsRollup = false;
+        process.exitCode = 2;
+        return;
+      }
       let errResult: SyncErrorsResult | null = null;
       try {
         console.log("同步错题清单（父子重复按 questionId 去重；空树视为失败）");
-        errResult = await syncErrors(db, { verbose: args.verbose });
+        errResult = await withHeartbeat(db, errRunId, () =>
+          syncErrors(db, { verbose: args.verbose }),
+        );
 
         if (!errResult.ok) {
           console.error(`✗ ${errResult.error ?? "错题同步失败"}`);
@@ -1238,7 +1310,26 @@ async function main(): Promise<void> {
       }
     }
   } finally {
-    if (needsRollup) recomputeRollupAfterWrite(db);
+    if (needsRollup) {
+      // 先复位：只有成功拿到锁的分支才允许重算。
+      // locked 分支已在上面把它置 false；这里是双保险，防止将来插分支时漏掉。
+      needsRollup = false;
+      if (explicitRollup) {
+        // 显式 --rollup 是独立写命令：与采集共用同一把锁，拿不到就完全不写。
+        // 成功/失败行由 recomputeRollupAfterWrite 自己记（失败另有一条 failed 行）。
+        const outcome = runWithLock(db, "rollup", () =>
+          recomputeRollupAfterWrite(db),
+        );
+        if (!outcome.ok) {
+          console.log(outcome.message ?? "daily_rollup 重算已跳过");
+          if (process.exitCode !== 1) process.exitCode = 2;
+        }
+      } else {
+        // 隐式 rollup（采集成功后触发）：写锁已由本次采集的 run 承担；
+        // 沿用原行为，不额外记成功行，避免 --incremental 每天多 288 条噪音。
+        recomputeRollupAfterWrite(db);
+      }
+    }
     db.close();
   }
 }

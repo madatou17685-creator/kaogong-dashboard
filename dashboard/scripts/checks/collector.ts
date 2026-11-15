@@ -1,5 +1,5 @@
 /**
- * COL — 采集完整性闸门（M36，6 条）
+ * COL — 采集完整性闸门（M36 6 条 + M37 6 条，共 12 条）
  *
  * 全部是**行为断言**：要么查库，要么真的调用一次纯函数/写函数看它是否拒绝，
  * 不写 `source.includes("...")` 这类字符串检查。
@@ -8,11 +8,24 @@
  */
 import { DatabaseSync } from "node:sqlite";
 import {
+  beginRun,
+  findRunningWrite,
+  heartbeatRun,
+} from "../../apps/collector/src/run-lock.ts";
+import {
   guardReportTree,
   guardWrongTree,
   inspectReportTree,
   parseHistoryPage,
 } from "../../apps/collector/src/payload-guards.ts";
+import { openTestDb } from "../../packages/db/src/testing.ts";
+import {
+  getCoverageTotals,
+  getSpeedSummary,
+  getTutorialContext,
+  listPendingDetails,
+  listPendingReports,
+} from "../../packages/db/src/index.ts";
 import { openReadOnlyDb, sqlCmd } from "./types.ts";
 import type { CheckGroup } from "./types.ts";
 
@@ -173,6 +186,229 @@ export const collectorGroup: CheckGroup = {
             : `失败：${reason}`,
           repro: reproOf("COL-06"),
         };
+      },
+    },
+    {
+      id: "COL-07",
+      name: "absent 冷却 24h 边界（1h 排除 / 25h 放行）",
+      run: async () => {
+        const now = 1_900_000_000_000;
+        const hour = 3_600_000;
+        const day = 24 * hour;
+
+        const reportDb = openTestDb();
+        const detailDb = openTestDb();
+        try {
+          const seed = (
+            db: DatabaseSync,
+            id: number,
+            statusField: "report" | "detail",
+            lastTriedAt: number,
+          ): void => {
+            db.prepare(
+              `INSERT INTO sessions (exercise_id, name, sheet_type, status, updated_time)
+               VALUES (?, ?, 3, 1, ?)`,
+            ).run(id, `s${id}`, now - day);
+            db.prepare(
+              `UPDATE sessions
+                  SET ${statusField}_status = 'absent',
+                      ${statusField}_attempts = 0,
+                      ${statusField}_last_tried_at = ?
+                WHERE exercise_id = ?`,
+            ).run(lastTriedAt, id);
+          };
+
+          seed(reportDb, 1, "report", now - hour);
+          seed(reportDb, 2, "report", now - (day + hour));
+          seed(detailDb, 1, "detail", now - hour);
+          seed(detailDb, 2, "detail", now - (day + hour));
+
+          const reportIds = listPendingReports(reportDb, { now }).map(
+            (r) => r.exercise_id,
+          );
+          const detailIds = listPendingDetails(detailDb, { now }).map(
+            (r) => r.exercise_id,
+          );
+          const ok =
+            reportIds.length === 1 &&
+            reportIds[0] === 2 &&
+            detailIds.length === 1 &&
+            detailIds[0] === 2;
+          return {
+            ok,
+            detail:
+              `report=[${reportIds.join(",")}] detail=[${detailIds.join(",")}]` +
+              `（期望都只有 25h 的 id=2）`,
+            repro: reproOf("COL-07"),
+          };
+        } finally {
+          reportDb.close();
+          detailDb.close();
+        }
+      },
+    },
+    {
+      id: "COL-08",
+      name: "updated_time 相同时按 exercise_id DESC",
+      run: async () => {
+        const now = 1_900_000_000_000;
+        const db = openTestDb();
+        try {
+          const insert = db.prepare(
+            `INSERT INTO sessions
+               (exercise_id, name, sheet_type, status, updated_time,
+                question_count, answer_count, correct_count, elapsed_time)
+             VALUES (?, ?, 3, 1, ?, 1, 1, 1, 60)`,
+          );
+          insert.run(10, "a", now);
+          insert.run(20, "b", now);
+          db.prepare(
+            `INSERT INTO answers (session_id, question_id, correct, answer_status, time_sec)
+             VALUES (?, ?, 1, 1, 10)`,
+          ).run(10, 101);
+          db.prepare(
+            `INSERT INTO answers (session_id, question_id, correct, answer_status, time_sec)
+             VALUES (?, ?, 1, 1, 10)`,
+          ).run(20, 201);
+
+          const speedIds = getSpeedSummary(db, "all").sessions.map(
+            (s) => s.exerciseId,
+          );
+          const pendingIds = listPendingReports(db, { now }).map(
+            (r) => r.exercise_id,
+          );
+          const ok =
+            speedIds.length === 2 &&
+            speedIds[0] === 20 &&
+            speedIds[1] === 10 &&
+            pendingIds.length === 2 &&
+            pendingIds[0] === 20 &&
+            pendingIds[1] === 10;
+          return {
+            ok,
+            detail: `speed=[${speedIds.join(",")}] pending=[${pendingIds.join(",")}]（期望 20,10）`,
+            repro: reproOf("COL-08"),
+          };
+        } finally {
+          db.close();
+        }
+      },
+    },
+    {
+      id: "COL-09",
+      name: "tutorial overall 无正确率时返回 null",
+      run: async () => {
+        const db = openTestDb();
+        try {
+          db.prepare(
+            `INSERT INTO report_snapshots (id, captured_at, answer_count, correct_count)
+             VALUES (1, ?, NULL, NULL)`,
+          ).run(1_900_000_000_000);
+          db.prepare(
+            `INSERT INTO keypoint_stats
+               (snapshot_id, keypoint_id, path, answer_count, correct_count,
+                question_count, correct_ratio, target_ratio)
+             VALUES (1, 1, '资料分析', NULL, NULL, NULL, NULL, NULL)`,
+          ).run();
+
+          const overall = getTutorialContext(db, []).overall;
+          const ok =
+            overall !== null &&
+            overall.accuracy === null &&
+            overall.gap === null &&
+            overall.n === null &&
+            overall.correct === null;
+          return {
+            ok,
+            detail:
+              overall === null
+                ? "overall=null（不应为 null）"
+                : `accuracy=${String(overall.accuracy)} gap=${String(overall.gap)} ` +
+                  `n=${String(overall.n)} correct=${String(overall.correct)}（期望全 null）`,
+            repro: reproOf("COL-09"),
+          };
+        } finally {
+          db.close();
+        }
+      },
+    },
+    {
+      id: "COL-10",
+      name: "有快照但无大纲数据时 coverage 为 null",
+      run: async () => {
+        const db = openTestDb();
+        try {
+          db.prepare(
+            `INSERT INTO report_snapshots (captured_at, answer_count, correct_count)
+             VALUES (?, 10, 5)`,
+          ).run(1_900_000_000_000);
+
+          const totals = getCoverageTotals(db);
+          const ok =
+            totals !== null &&
+            totals.coverage === null &&
+            totals.outlineBank === 0 &&
+            totals.outlineAnswered === 0;
+          return {
+            ok,
+            detail:
+              totals === null
+                ? "无快照（不应为 null）"
+                : `coverage=${String(totals.coverage)} bank=${totals.outlineBank} ` +
+                  `answered=${totals.outlineAnswered}（期望 coverage=null / bank=0）`,
+            repro: reproOf("COL-10"),
+          };
+        } finally {
+          db.close();
+        }
+      },
+    },
+    {
+      id: "COL-11",
+      name: "sync_runs 有 heartbeat_at 列",
+      run: async () => {
+        const { db, error } = await openReadOnlyDb();
+        if (!db) return { ok: false, detail: error ?? "库不可读" };
+        try {
+          const cols = (
+            db.prepare("PRAGMA table_info(sync_runs)").all() as unknown as Array<{
+              name: string;
+            }>
+          ).map((c) => c.name);
+          const ok = cols.includes("heartbeat_at");
+          return {
+            ok,
+            detail: `${ok ? "已存在" : "缺失"}；列：${cols.join(", ")}（先跑 npm run db:migrate）`,
+            repro: sqlCmd("PRAGMA table_info(sync_runs)"),
+          };
+        } finally {
+          db.close();
+        }
+      },
+    },
+    {
+      id: "COL-12",
+      name: "运行锁：新鲜心跳拦截 / 过期放行",
+      run: async () => {
+        const now = 1_900_000_000_000;
+        const db = openTestDb();
+        try {
+          const blocker = beginRun(db, "incremental", now);
+          const self = beginRun(db, "history", now);
+          const fresh = findRunningWrite(db, now, self);
+          // 心跳推到 4 分钟前 → 视为进程已被杀，应放行
+          heartbeatRun(db, blocker, now - 4 * 60 * 1000);
+          const stale = findRunningWrite(db, now, self);
+          const ok = fresh === blocker && stale === null;
+          return {
+            ok,
+            detail: `fresh=${String(fresh)} stale=${String(stale)} ` +
+              `（期望 fresh=${blocker}, stale=null）`,
+            repro: reproOf("COL-12"),
+          };
+        } finally {
+          db.close();
+        }
       },
     },
   ],
