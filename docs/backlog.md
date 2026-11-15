@@ -655,3 +655,4 @@ T10.6 已把言语互动题从 102 道补到 **142 道**；144 道内容 = **142
 
 - **`sync_runs` 异常状态未统一进 web 横幅白名单**：`apps/web/src/lib/sync-banner.ts` 的 `FAILED_SYNC_STATUSES` 只有 `failed / auth_error / cursor_stuck`；`too_many_pages` / `empty_page` / `duplicate_exercise`（M36 前就有）与 M36.3 新增的 `bad_page` 都不在名单里。这些状态会让横幅落到「数据过期」黄色而非红色。收口方向：在 web 侧改成「非 ok / partial / locked / running 一律红色」，或把白名单改为黑名单；M36 不动 `apps/web`，留给 M37/M38 与 `skipped` 语义一起处理。
 - **错题闸门缺少「合法收缩」逃生口**：`guardWrongTree` 的 `apiCount === flatCount` 是硬相等，`apiCount` 为 null 时按「不低于库内活跃数 50%」判定，没有类似 `KG_ALLOW_TREE_SHRINK` 的放行开关。若粉笔改变 `allCount` 口径（例如含收藏/笔记、按父子重复计数）或用户大规模清理错题本，闸门会持续 `failed` 并阻断写入。届时需人工评估：先只读比对 `allCount` 与 `flattenWrongTree` 的唯一题数，再决定是加显式 env 放行、还是调整口径；**禁止**为了提高通过率直接把相等改成容差。
+- **`inspectReportTree` 不把「缺数字 id 的节点」计为异常**：这类节点不计入 `flatCount`，闸门可能放行，随后在 `insertSnapshot` 绑定时抛 SQLite 类型错误并整体回滚 —— 数据不会静默写坏，但错误信息不可读。后续可给 `ReportTreeStats` 加 `missingId` 计数，在事务前直接失败并给出可读原因。

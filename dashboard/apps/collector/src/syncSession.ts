@@ -26,6 +26,7 @@ import {
 import type { ApplyReportResult, PendingReportRow, ReportPayload } from "@kg/db";
 import { InvalidReportError } from "@kg/db";
 import { AuthError, getExerciseReport } from "@kg/fenbi";
+import { guardReportPayload } from "./payload-guards.ts";
 
 export type ReportOutcome = "ok" | "absent" | "invalid" | "error" | "skipped_incomplete";
 
@@ -237,11 +238,13 @@ export async function syncSession(
 
     // ── 2. 分类 ─────────────────────────────────────────────────────────
     if (report === null) {
-      // absent：HTTP 200 + 空 body。不重试，attempts 不加。
-      withTransaction(db, () => markReportFailure(db, id, "absent", "HTTP 200 空 body"));
+      // absent：接口**显式**返回 {code:1, data:null}。HTTP 200 空 body 已在
+      // http.ts 归为 retryable，走上面的 error 分支，不会到这里。
+      // 不重试，attempts 不加。
+      withTransaction(db, () => markReportFailure(db, id, "absent", "接口显式返回 data:null"));
       result.absentCount += 1;
-      result.failures.push({ exerciseId: id, outcome: "absent", message: "HTTP 200 空 body" });
-      if (options.verbose) console.log(`  · ${id}: absent（空 body，不重试）`);
+      result.failures.push({ exerciseId: id, outcome: "absent", message: "接口显式返回 data:null" });
+      if (options.verbose) console.log(`  · ${id}: absent（data:null，不重试）`);
       continue;
     }
 
@@ -251,6 +254,16 @@ export async function syncSession(
       result.invalidCount += 1;
       result.failures.push({ exerciseId: id, outcome: "invalid", message: validation.reason });
       if (options.verbose) console.log(`  ✗ ${id}: invalid — ${validation.reason}`);
+      continue;
+    }
+
+    // ── 元素级完整性（M36.4）：`[null]` 这类残缺载荷不得写库、不得标 fetched ──
+    const shape = guardReportPayload(report);
+    if (!shape.ok) {
+      withTransaction(db, () => markReportFailure(db, id, "invalid", shape.reason));
+      result.invalidCount += 1;
+      result.failures.push({ exerciseId: id, outcome: "invalid", message: shape.reason });
+      if (options.verbose) console.log(`  ✗ ${id}: invalid — ${shape.reason}`);
       continue;
     }
 

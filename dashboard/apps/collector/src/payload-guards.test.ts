@@ -8,6 +8,8 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { flattenReportTree } from "@kg/db";
 import {
+  guardDetailPayload,
+  guardReportPayload,
   guardReportTree,
   guardWrongTree,
   inspectReportTree,
@@ -304,4 +306,163 @@ test("parseHistoryPage: null / 字符串 / 数组 page → 失败", () => {
     assert.equal(parsed.ok, false, `应失败：${JSON.stringify(bad)}`);
     assert.match(parsed.ok ? "" : parsed.reason, /history 响应不是对象/);
   }
+});
+
+// ---------------------------------------------------------------------------
+// M36.4 单场 report 元素级完整性
+// ---------------------------------------------------------------------------
+
+function reportPayload(over: Record<string, unknown> = {}): Record<string, unknown> {
+  return {
+    exerciseId: 1,
+    questionCount: 15,
+    answerCount: 15,
+    chapters: [{ name: "一、言语理解", questionCount: 15 }],
+    keypoints: [
+      { id: 100, name: "言语理解与表达", keypoints: [{ id: 101, name: "逻辑填空" }] },
+    ],
+    ...over,
+  };
+}
+
+test("guardReportPayload: 合法 report → 通过", () => {
+  assert.deepEqual(guardReportPayload(reportPayload()), { ok: true });
+});
+
+test("guardReportPayload: chapters: [null] → 失败", () => {
+  const verdict = guardReportPayload(reportPayload({ chapters: [null] }));
+  assert.equal(verdict.ok, false);
+  assert.match(verdict.ok ? "" : verdict.reason, /chapters\[0\] 不是对象/);
+});
+
+test("guardReportPayload: keypoints: [null] → 失败", () => {
+  const verdict = guardReportPayload(reportPayload({ keypoints: [null] }));
+  assert.equal(verdict.ok, false);
+  assert.match(verdict.ok ? "" : verdict.reason, /keypoints\[0\] 不是对象/);
+});
+
+test("guardReportPayload: chapters 为空但 questionCount>0 → 失败", () => {
+  const verdict = guardReportPayload(reportPayload({ chapters: [] }));
+  assert.equal(verdict.ok, false);
+  assert.match(verdict.ok ? "" : verdict.reason, /chapters 为空/);
+});
+
+test("guardReportPayload: chapter.name 缺失 → 通过（走 keypoints 兜底）", () => {
+  const verdict = guardReportPayload(
+    reportPayload({ chapters: [{ questionCount: 15 }] }),
+  );
+  assert.deepEqual(verdict, { ok: true });
+});
+
+test("guardReportPayload: chapter.name === null → 通过（实测 127/265 靠兜底）", () => {
+  const verdict = guardReportPayload(
+    reportPayload({ chapters: [{ name: null, questionCount: 15 }] }),
+  );
+  assert.deepEqual(verdict, { ok: true });
+});
+
+test("guardReportPayload: chapter.name 是数字 → 失败", () => {
+  const verdict = guardReportPayload(
+    reportPayload({ chapters: [{ name: 123, questionCount: 15 }] }),
+  );
+  assert.equal(verdict.ok, false);
+  assert.match(verdict.ok ? "" : verdict.reason, /chapters\[0\]\.name 类型非法/);
+});
+
+test("guardReportPayload: 内层 keypoint 为 null → 失败（递归校验）", () => {
+  const verdict = guardReportPayload(
+    reportPayload({ keypoints: [{ id: 1, name: "判断推理", keypoints: [null] }] }),
+  );
+  assert.equal(verdict.ok, false);
+  assert.match(verdict.ok ? "" : verdict.reason, /keypoints\[0\]\.keypoints\[0\] 不是对象/);
+});
+
+test("guardReportPayload: keypoint.name 不是字符串 → 失败", () => {
+  const verdict = guardReportPayload(
+    reportPayload({ keypoints: [{ id: 1, name: null }] }),
+  );
+  assert.equal(verdict.ok, false);
+  assert.match(verdict.ok ? "" : verdict.reason, /name 不是字符串/);
+});
+
+test("guardReportPayload: keypoint.id 不是数字 → 失败", () => {
+  const verdict = guardReportPayload(
+    reportPayload({ keypoints: [{ id: "1", name: "政治理论" }] }),
+  );
+  assert.equal(verdict.ok, false);
+  assert.match(verdict.ok ? "" : verdict.reason, /id 不是数字/);
+});
+
+// ---------------------------------------------------------------------------
+// M36.4 单场 detail 完整性（预授权规则）
+// ---------------------------------------------------------------------------
+
+const ua = (n: number): Record<string, { answer: { choice: string } }> =>
+  Object.fromEntries(
+    Array.from({ length: n }, (_, i) => [
+      String(1000 + i),
+      { answer: { choice: "A" } },
+    ]),
+  );
+
+test("guardDetailPayload: answerCount=0 且 entries=[] → 通过", () => {
+  assert.deepEqual(
+    guardDetailPayload({ id: 1, userAnswers: {} }, { answerCount: 0, existingRows: 15 }),
+    { ok: true },
+  );
+});
+
+test("guardDetailPayload: answerCount=0 且骨架有行 → 仍通过（Q2：existingRows 不参与判定）", () => {
+  assert.deepEqual(
+    guardDetailPayload({ id: 1, userAnswers: null }, { answerCount: 0, existingRows: 5 }),
+    { ok: true },
+  );
+});
+
+test("guardDetailPayload: answerCount=100 但 entries=[] → 失败", () => {
+  const verdict = guardDetailPayload(
+    { id: 1, userAnswers: {} },
+    { answerCount: 100, existingRows: 100 },
+  );
+  assert.equal(verdict.ok, false);
+  assert.match(verdict.ok ? "" : verdict.reason, /明细为空但 answer_count=100/);
+  assert.match(verdict.ok ? "" : verdict.reason, /骨架 100 行/);
+});
+
+test("guardDetailPayload: answerCount=100 / entries=10 → 失败", () => {
+  const verdict = guardDetailPayload(
+    { id: 1, userAnswers: ua(10) },
+    { answerCount: 100, existingRows: 100 },
+  );
+  assert.equal(verdict.ok, false);
+  assert.match(verdict.ok ? "" : verdict.reason, /明细条数 10 < answer_count=100/);
+});
+
+test("guardDetailPayload: answerCount=100 / entries=100 → 通过", () => {
+  assert.deepEqual(
+    guardDetailPayload({ id: 1, userAnswers: ua(100) }, { answerCount: 100, existingRows: 100 }),
+    { ok: true },
+  );
+});
+
+test("guardDetailPayload: entries > answerCount → 通过（空作答记录，调用方只告警）", () => {
+  assert.deepEqual(
+    guardDetailPayload({ id: 1, userAnswers: ua(4) }, { answerCount: 2, existingRows: 10 }),
+    { ok: true },
+  );
+});
+
+test("guardDetailPayload: userAnswers 是数组 → 失败", () => {
+  const verdict = guardDetailPayload(
+    { id: 1, userAnswers: [] },
+    { answerCount: 1, existingRows: 1 },
+  );
+  assert.equal(verdict.ok, false);
+  assert.match(verdict.ok ? "" : verdict.reason, /userAnswers 不是对象/);
+});
+
+test("guardDetailPayload: detail 不是对象 → 失败", () => {
+  const verdict = guardDetailPayload(null, { answerCount: 1, existingRows: 1 });
+  assert.equal(verdict.ok, false);
+  assert.match(verdict.ok ? "" : verdict.reason, /detail 不是对象/);
 });

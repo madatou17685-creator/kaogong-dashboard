@@ -223,3 +223,133 @@ export function parseHistoryPage(page: unknown): HistoryPageParse {
   }
   return { ok: true, items, nextCursor: cursor };
 }
+
+// ---------------------------------------------------------------------------
+// M36.4 单场 report / detail 元素级完整性
+// ---------------------------------------------------------------------------
+
+/**
+ * 单场 report 的元素级完整性。
+ *
+ * 背景：`validateReport` 只查 `chapters` / `keypoints` 是数组，`[null]` 也能过；
+ * `applyReport` 再用 `if (!c) continue` 静默跳过，最后仍写 `report_fetched_at`。
+ *
+ * 口径（与真实数据对齐，勿收紧）：
+ *  - `chapters[i].name` **允许 null / 缺失**：实测 127/265 章节靠
+ *    `keypoints[i].name` 兜底（实拉 1594820283 等三场 `name === null`）。
+ *    只拦「存在且既不是 string 也不是 null」的类型异常。
+ *  - `keypoints` **递归**校验（内层节点也写 `session_keypoints`）：
+ *    非 null 对象 + `id` 是 number + `name` 是 string（实测 4795/4795 有 name）。
+ *  - `chapter.name` 为 null 且 keypoints 为空 **不失败** —— 那是命名兜底问题，
+ *    不是本闸门的职责。
+ */
+export function guardReportPayload(report: unknown): GuardResult {
+  if (!isRecord(report)) {
+    return { ok: false, reason: `report 不是对象（实际 ${describe(report)}）` };
+  }
+
+  const chapters = report.chapters;
+  if (!Array.isArray(chapters)) {
+    return { ok: false, reason: `chapters 不是数组（实际 ${describe(chapters)}）` };
+  }
+  for (let i = 0; i < chapters.length; i += 1) {
+    const chapter = chapters[i];
+    if (!isRecord(chapter)) {
+      return { ok: false, reason: `chapters[${i}] 不是对象（实际 ${describe(chapter)}）` };
+    }
+    const name = chapter.name;
+    if (name !== undefined && name !== null && typeof name !== "string") {
+      return {
+        ok: false,
+        reason: `chapters[${i}].name 类型非法（实际 ${describe(name)}，期望 string / null）`,
+      };
+    }
+  }
+
+  const keypoints = report.keypoints;
+  if (!Array.isArray(keypoints)) {
+    return { ok: false, reason: `keypoints 不是数组（实际 ${describe(keypoints)}）` };
+  }
+  const badKeypoint = inspectKeypointNodes(keypoints, "keypoints");
+  if (badKeypoint !== null) return badKeypoint;
+
+  const questionCount = report.questionCount;
+  if (typeof questionCount === "number" && questionCount > 0 && chapters.length === 0) {
+    return { ok: false, reason: `questionCount=${questionCount} 但 chapters 为空` };
+  }
+
+  return { ok: true };
+}
+
+/** 递归校验考点树元素；返回 null 表示全部合法 */
+function inspectKeypointNodes(
+  list: readonly unknown[],
+  path: string,
+): { ok: false; reason: string } | null {
+  for (let i = 0; i < list.length; i += 1) {
+    const node = list[i];
+    const at = `${path}[${i}]`;
+    if (!isRecord(node)) {
+      return { ok: false, reason: `${at} 不是对象（实际 ${describe(node)}）` };
+    }
+    if (typeof node.id !== "number" || !Number.isFinite(node.id)) {
+      return { ok: false, reason: `${at}.id 不是数字（实际 ${describe(node.id)}）` };
+    }
+    if (typeof node.name !== "string") {
+      return { ok: false, reason: `${at}.name 不是字符串（实际 ${describe(node.name)}）` };
+    }
+    const children = node.keypoints;
+    if (Array.isArray(children) && children.length > 0) {
+      const nested = inspectKeypointNodes(children, `${at}.keypoints`);
+      if (nested !== null) return nested;
+    }
+  }
+  return null;
+}
+
+/**
+ * 单场 detail 的完整性判定（预授权规则，2026-11-15 探测吻合后落地）。
+ *
+ * 顺序不可调换：
+ *  1. `answerCount === 0` → 通过
+ *     —— 实测 6+ 场「一题未答」的合法练习 `userAnswers = {}`，骨架有 5–15 行。
+ *        若先判 `existingRows > 0 && entries === 0`，这些场次会被永久标 invalid。
+ *  2. `entries === 0 && answerCount > 0` → 失败
+ *  3. `entries < answerCount` → 失败
+ *  4. 其余 → 通过（`entries > answerCount` 合法：实测存在 `choice: ""` 的空作答记录，
+ *     调用方只打 warning，按 entries 计）
+ *
+ * `existingRows` 只进错误文案，不参与判定（Q2 决议）。
+ */
+export function guardDetailPayload(
+  detail: unknown,
+  expected: { answerCount: number; existingRows: number },
+): GuardResult {
+  if (!isRecord(detail)) {
+    return { ok: false, reason: `detail 不是对象（实际 ${describe(detail)}）` };
+  }
+
+  const userAnswers = detail.userAnswers;
+  let entries: number;
+  if (userAnswers === null || userAnswers === undefined) {
+    entries = 0;
+  } else if (isRecord(userAnswers)) {
+    entries = Object.keys(userAnswers).length;
+  } else {
+    return {
+      ok: false,
+      reason: `userAnswers 不是对象（实际 ${describe(userAnswers)}）`,
+    };
+  }
+
+  if (expected.answerCount === 0) return { ok: true };
+
+  const context = `answer_count=${expected.answerCount} answers 骨架 ${expected.existingRows} 行`;
+  if (entries === 0) {
+    return { ok: false, reason: `明细为空但 ${context}` };
+  }
+  if (entries < expected.answerCount) {
+    return { ok: false, reason: `明细条数 ${entries} < ${context}` };
+  }
+  return { ok: true };
+}

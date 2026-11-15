@@ -361,9 +361,12 @@ export interface ExerciseReport {
  * 单场报告（含章节 / 考点 / 逐题）
  *
  * 返回 Promise<ExerciseReport | null>：
- *  - `status=0` 的未完成会话、伪造的 exerciseId 都会返回 **HTTP 200 + 空 body**，
- *    运行时值是 `undefined`。这里在源头归一化为 `null`，让调用方只需判断一种形态。
- *  - 业务上 `null` 表示「这一场还没有报告」，**不是**错误，不应重试。
+ *  - `null` 只表示接口**显式**返回 `{ code: 1, data: null }`（`.then(v => v ?? null)`）。
+ *  - **HTTP 200 + 空 body / 非 JSON 已不再是 `null`**：M36.4 起 `http.ts` 把它归为
+ *    `retryable`，重试 3 次后抛 `FenbiApiError`，走调用方的 error 分支。
+ *  - 「未完成会话（`status=0`）不重试」这个业务事实不变，但保证点已从本函数
+ *    移到调用方：`syncSession` 在发请求**之前**就按 `status=0` 跳过（`skipped_incomplete`），
+ *    所以不会把 200 空 body 当成一场「失败」。
  */
 export function getExerciseReport(exerciseId: number): Promise<ExerciseReport | null> {
   return fenbiGet<ExerciseReport | null>(

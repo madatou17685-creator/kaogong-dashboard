@@ -46,6 +46,7 @@ import {
 } from "@kg/db";
 import type { ApplyDetailResult, DetailAnswerEntry, PendingDetailRow } from "@kg/db";
 import { AuthError, getExerciseDetail } from "@kg/fenbi";
+import { guardDetailPayload } from "./payload-guards.ts";
 
 export type DetailOutcome = "ok" | "absent" | "invalid" | "error" | "skipped";
 
@@ -129,12 +130,20 @@ export function flattenUserAnswers(
   return Object.values(userAnswers);
 }
 
-/** 该场是否已有骨架行（阶段 1 是否跑过） */
-function hasSkeletonRows(db: DatabaseSync, exerciseId: number): boolean {
+/** 该场的 `answer_count` 与 `answers` 骨架行数（单次查询；0 行 = 阶段 1 未跑） */
+function readDetailContext(
+  db: DatabaseSync,
+  exerciseId: number,
+): { answerCount: number; existingRows: number } {
   const row = db
-    .prepare("SELECT 1 AS hit FROM answers WHERE session_id = ? LIMIT 1")
-    .get(exerciseId) as { hit: number } | undefined;
-  return row !== undefined;
+    .prepare(
+      `SELECT s.answer_count AS ac,
+              (SELECT COUNT(*) FROM answers a WHERE a.session_id = s.exercise_id) AS n
+         FROM sessions s
+        WHERE s.exercise_id = ?`,
+    )
+    .get(exerciseId) as { ac: number | null; n: number } | undefined;
+  return { answerCount: row?.ac ?? 0, existingRows: row?.n ?? 0 };
 }
 
 /**
@@ -229,7 +238,8 @@ export async function syncDetail(
     // 骨架缺失说明 T1.4 没跑或该场被清过。这是**前置条件未满足**，
     // 不是接口返回结构坏了，所以单独计 skipped、**不写 detail_status**
     // （避免污染失败计数、也避免这张卷子在补好骨架前被标成 invalid 挡住重试）。
-    if (!hasSkeletonRows(db, id)) {
+    const context = readDetailContext(db, id);
+    if (context.existingRows === 0) {
       result.skippedCount += 1;
       result.missingSkeletonCount += 1;
       result.failures.push({
@@ -245,9 +255,11 @@ export async function syncDetail(
     try {
       const detail = await getExerciseDetail(id);
       if (!detail) {
-        withTransaction(db, () => markDetailFailure(db, id, "absent", "HTTP 200 空 body"));
+        // absent：接口**显式**返回 {code:1, data:null}。HTTP 200 空 body 已在
+        // http.ts 归为 retryable，走下面的 catch → error 分支。
+        withTransaction(db, () => markDetailFailure(db, id, "absent", "接口返回 data:null"));
         result.absentCount += 1;
-        result.failures.push({ exerciseId: id, outcome: "absent", message: "空 body" });
+        result.failures.push({ exerciseId: id, outcome: "absent", message: "接口返回 data:null" });
         continue;
       }
 
@@ -265,6 +277,23 @@ export async function syncDetail(
       }
 
       const entries = flattenUserAnswers(payload.userAnswers);
+
+      // ── 完整性闸门（M36.4）：条目数对不上 answer_count 时整场 invalid ──────
+      // 规则顺序见 guardDetailPayload：answerCount=0 先放行（合法空练习），
+      // 其余情况 entries 为空或少于 answer_count 都拒绝写库、不写 detail_fetched_at。
+      const shape = guardDetailPayload(payload, context);
+      if (!shape.ok) {
+        withTransaction(db, () => markDetailFailure(db, id, "invalid", shape.reason));
+        result.invalidCount += 1;
+        result.failures.push({ exerciseId: id, outcome: "invalid", message: shape.reason });
+        if (options.verbose) console.log(`  ✗ ${id}: invalid — ${shape.reason}`);
+        continue;
+      }
+      if (context.answerCount > 0 && entries.length > context.answerCount) {
+        console.warn(
+          `⚠ ${id}: userAnswers 条数 ${entries.length} > answer_count ${context.answerCount}（含空作答记录），按 ${entries.length} 计`,
+        );
+      }
 
       const applied: ApplyDetailResult = withTransaction(db, () => {
         const r = applyDetailAnswers(db, id, entries);

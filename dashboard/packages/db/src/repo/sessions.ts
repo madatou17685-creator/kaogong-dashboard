@@ -417,7 +417,14 @@ export function applyReport(
   const insertChapter = db.prepare(INSERT_CHAPTER_SQL);
   for (let i = 0; i < chapters.length; i += 1) {
     const c = chapters[i];
-    if (!c) continue;
+    // 防御第二层（M36.4）：调用方（syncSession）已用 guardReportPayload 拦过元素形状。
+    // 这里再拦一次，避免将来有人绕过 validator 直接调 repo 时静默少写章节。
+    if (!c) {
+      throw new InvalidReportError(
+        report.exerciseId,
+        `session_chapters[${i}] 为 null（残缺 report，拒绝写入）`,
+      );
+    }
 
     let name: string | null;
     let nameSource: "chapter" | "keypoint" | "missing";
@@ -460,7 +467,13 @@ export function applyReport(
   ): void => {
     for (let i = 0; i < nodes.length; i += 1) {
       const n = nodes[i];
-      if (!n) continue;
+      // 同上：元素级残缺一律抛错，不静默跳过（否则 keypoint_stats 少行且仍标 ok）
+      if (!n) {
+        throw new InvalidReportError(
+          report.exerciseId,
+          `session_keypoints${pathPrefix === "" ? "" : `（${pathPrefix}）`}[${i}] 为 null（残缺 report，拒绝写入）`,
+        );
+      }
       const path = pathPrefix === "" ? n.name : `${pathPrefix} > ${n.name}`;
       insertKeypoint.run(
         report.exerciseId,
@@ -512,8 +525,9 @@ export function applyReport(
  * 只写运维字段，不动任何业务字段 —— 保证「单场一个事务」的完整性：
  * 失败时该场次的 chapters/keypoints 一行都不会被碰。
  *
- * absent 不增加 attempts：它不是故障，重试没有意义（status=0 的会话、
- * 伪造 exerciseId 都返回 HTTP 200 + 空 body）。
+ * absent 不增加 attempts：它不是故障，重试没有意义。
+ * 注意 M36.4 之后 absent 只表示接口**显式**返回 `{code:1, data:null}`；
+ * HTTP 200 + 空 body 已被 http.ts 归为可重试异常（走 error）。
  */
 export function markReportFailure(
   db: DatabaseSync,

@@ -34,7 +34,7 @@ export type MetricSource = (typeof METRIC_SOURCE)[keyof typeof METRIC_SOURCE];
 /** 单场 report 的采集结果分类 */
 export const REPORT_STATUS = {
   OK: "ok",
-  ABSENT: "absent", // HTTP 200 + 空 body（status=0 的会话 / 伪造 id）
+  ABSENT: "absent", // 接口显式返回 {code:1, data:null}（M36.4 起 200 空 body 归 retryable）
   INVALID: "invalid", // 有 data 但结构不合法
   ERROR: "error", // 网络 / 429 / 5xx（重试后仍失败）
 } as const;

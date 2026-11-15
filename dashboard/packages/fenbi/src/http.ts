@@ -206,7 +206,59 @@ async function attemptOnce(url: URL, cookie: string): Promise<AttemptResult> {
     };
   }
 
-  const text = await res.text();
+  // ── body 读取必须纳入分类（M36.4）─────────────────────────────────────
+  // 断连 / 读流超时发生在 res.text() 而不是 fetch()：
+  // 旧实现把它放在 try 外，这类失败会直接冒泡成未分类异常（不重试、也不算失败计数）。
+  let text: string;
+  try {
+    text = await res.text();
+  } catch (e) {
+    const name = e instanceof Error ? e.name : "";
+    const reason =
+      name === "TimeoutError" || name === "AbortError"
+        ? `读取响应超时（${TIMEOUT_MS}ms）`
+        : e instanceof Error
+          ? e.message
+          : String(e);
+    const durationMs = Date.now() - startedAt;
+
+    // 非 2xx 时保留原有的状态分类：401/453 仍然直接 AuthError（绝不重试）
+    if (!res.ok) {
+      if (res.status === 401 || res.status === 453) {
+        return {
+          outcome: {
+            kind: "fatal",
+            error: new AuthError(`登录已失效（HTTP ${res.status}，响应体读取失败）`),
+            status: res.status,
+          },
+          status: res.status,
+          durationMs,
+          error: `AuthError: HTTP ${res.status}`,
+        };
+      }
+      if (!isRetryableStatus(res.status)) {
+        return {
+          outcome: {
+            kind: "fatal",
+            error: new FenbiApiError(`HTTP ${res.status}（响应体读取失败：${reason}）`, undefined, res.status),
+            status: res.status,
+          },
+          status: res.status,
+          durationMs,
+          error: `HTTP ${res.status}（响应体读取失败）`,
+        };
+      }
+    }
+
+    const err = new FenbiApiError(`读取响应失败（${url.host}）：${reason}`, undefined, res.status);
+    return {
+      outcome: { kind: "retryable", error: err, status: res.status },
+      status: res.status,
+      durationMs,
+      error: err.message,
+    };
+  }
+
   let json: unknown;
   try {
     json = JSON.parse(text);
@@ -297,6 +349,27 @@ async function attemptOnce(url: URL, cookie: string): Promise<AttemptResult> {
       status: res.status,
       durationMs,
       error: msg,
+    };
+  }
+
+  // ── HTTP 200 但 body 不是 JSON（M36.4）───────────────────────────────
+  // 风控 / 网关异常会回 200 + HTML。旧实现把 JSON.parse 失败吞成 undefined，
+  // 再以 `{kind:"ok", payload: undefined}` 返回，调用方（getExerciseReport 的
+  // `?? null`）会把它判成 absent 并永久排除 —— 数据静默停更。
+  // 这里归类为 retryable：重试 3 次仍失败则抛 FenbiApiError，走 error 分支。
+  // 默认没有白名单：实测能被 collector 触达的端点不存在「合法空 body」，
+  // getExerciseReport 的 200 空 body 只出现在 status=0，而 syncSession 在此之前已跳过。
+  if (json === undefined) {
+    const err = new FenbiApiError(
+      `HTTP 200 但响应不是 JSON（body ${text.length} 字节）`,
+      undefined,
+      res.status,
+    );
+    return {
+      outcome: { kind: "retryable", error: err, status: res.status },
+      status: res.status,
+      durationMs,
+      error: err.message,
     };
   }
 
