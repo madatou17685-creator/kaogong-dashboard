@@ -87,15 +87,19 @@ export const errorsGroup: CheckGroup = {
             db
               .prepare(
                 `SELECT COUNT(*) AS n FROM wrong_questions
-                  WHERE full_path NOT LIKE module || ' > %' AND full_path != module`,
+                  WHERE module IS NULL
+                     OR full_path IS NULL
+                     OR (full_path NOT LIKE module || ' > %' AND full_path != module)`,
               )
               .get() as { n: number }
           ).n;
+          // M39: NULL 盲区。原谓词在 module/full_path 为 NULL 时得到 NULL，
+          // NOT LIKE 不会把该行计入；显式补 IS NULL 分支。
           return {
             ok: n === 0,
-            detail: `不以 module 开头的行：${n}`,
+            detail: `module/full_path 为 NULL 或不一致的行：${n}`,
             repro: sqlCmd(
-              "SELECT question_id, module, full_path FROM wrong_questions WHERE full_path NOT LIKE module || ' > %' AND full_path != module LIMIT 5",
+              "SELECT question_id, module, full_path FROM wrong_questions WHERE module IS NULL OR full_path IS NULL OR (full_path NOT LIKE module || ' > %' AND full_path != module) LIMIT 5",
             ),
           };
         } finally {

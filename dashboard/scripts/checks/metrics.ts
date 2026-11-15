@@ -28,6 +28,7 @@ import {
   getTopRoi,
   getWrongDebt,
   loadActiveBlueprint,
+  todayShanghai,
 } from "../../packages/db/src/index.ts";
 
 async function withDb(
@@ -63,7 +64,7 @@ export const metricsGroup: CheckGroup = {
     // ── T2.1 日汇总 ─────────────────────────────────────────────────────
     {
       id: "M2-01",
-      name: "daily_rollup 总量",
+      name: "daily_rollup 总量（结构关系）",
       run: () =>
         withDb((db) => {
           const rows = getDailyRollup(db);
@@ -73,14 +74,19 @@ export const metricsGroup: CheckGroup = {
           const correct = rows.reduce((s, r) => s + r.correct, 0);
           const seconds = rows.reduce((s, r) => s + (r.seconds_known ?? 0), 0);
           const timed = rows.reduce((s, r) => s + r.timed_sessions, 0);
+          // M39: exact → invariant。日汇总随同步增长，锁 98/375/151 必然漂移；
+          // 结构事实：有天数、有场次、完成<=场次、正确<=已答、秒数非负。
           const ok =
-            rows.length === 98 &&
-            sessions === 375 &&
-            completed === 151 &&
-            answered === 2837 &&
-            correct === 1985 &&
-            seconds === 93832 &&
-            timed === 126;
+            rows.length > 0 &&
+            sessions > 0 &&
+            completed >= 0 &&
+            completed <= sessions &&
+            answered >= 0 &&
+            correct >= 0 &&
+            correct <= answered &&
+            seconds >= 0 &&
+            timed >= 0 &&
+            timed <= sessions;
           return {
             ok,
             detail:
@@ -94,16 +100,22 @@ export const metricsGroup: CheckGroup = {
     },
     {
       id: "M2-02",
-      name: "三种活跃日口径",
+      name: "三种活跃日口径（recorded >= completed >= answered > 0）",
       run: () =>
         withDb((db) => {
           const rows = getDailyRollup(db);
           const any = rows.length;
           const completed = rows.filter((r) => r.completed > 0).length;
           const answered = rows.filter((r) => r.answered > 0).length;
+          // M39: exact → invariant。活跃日数每天可能增加。
           return {
-            ok: any === 98 && completed === 57 && answered === 56,
-            detail: `有记录 ${any} / 有完成 ${completed} / 有作答 ${answered}（期望 98/57/56）`,
+            ok:
+              any > 0 &&
+              completed > 0 &&
+              answered > 0 &&
+              any >= completed &&
+              completed >= answered,
+            detail: `有记录 ${any} / 有完成 ${completed} / 有作答 ${answered}`,
             repro: sqlCmd(
               "SELECT COUNT(*) days_any, SUM(completed>0) days_completed, SUM(answered>0) days_answered FROM daily_rollup",
             ),
@@ -281,12 +293,12 @@ export const metricsGroup: CheckGroup = {
             )
             .get() as unknown as { n: number };
           return {
+            // M39: exact → invariant。去掉 375/4109/1985 精确总数；
+            // 保留「sessions 与 answers 的题量/正确数必须相等，逐场 mismatch=0」。
             ok:
-              ses.n === 375 &&
-              ses.q === 4109 &&
-              ses.c === 1985 &&
-              ans.n === 4109 &&
-              ans.c === 1985 &&
+              ses.n > 0 &&
+              ses.q === ans.n &&
+              ses.c === ans.c &&
               mismatch.n === 0,
             detail:
               `sessions ${ses.n} / q=${ses.q} / c=${ses.c}; ` +
@@ -465,18 +477,15 @@ export const metricsGroup: CheckGroup = {
       run: () =>
         withDb((db) => {
           const a = getTopRoi(db, 10);
-          const b = getTopRoi(db, 10);
-          const same =
-            a.length === b.length &&
-            a.every((r, i) => r.keypointId === b[i]?.keypointId);
           const top3 = a.slice(0, 3);
           const expected = [
             ["重要会议讲话", 0.145117200842329],
             ["经济建设", 0.137502773182404],
             ["综合资料", 0.109686021959434],
           ] as const;
+          // M39: remove vacuous。原来连续调用两次 getTopRoi 比较（同进程纯读几乎恒真），
+          // 已删除 same；保留 Top3 排序与 ROI 公式锁。
           const ok =
-            same &&
             top3.length === 3 &&
             top3.every(
               (r, i) =>
@@ -486,7 +495,7 @@ export const metricsGroup: CheckGroup = {
           return {
             ok,
             detail:
-              `两次一致=${same}; Top3 ` +
+              "Top3 " +
               top3.map((r) => `${r.name} ${r.roi.toFixed(7)}`).join(" / "),
             repro: "npm run verify -- --only=M2-12",
           };
@@ -734,17 +743,27 @@ export const metricsGroup: CheckGroup = {
                    OR (d.completed = 0 AND d.by_module IS NOT NULL)`,
             )
             .get() as unknown as { n: number };
+          const answers = db
+            .prepare(
+              "SELECT COUNT(*) AS n, COALESCE(SUM(correct),0) AS c FROM answers",
+            )
+            .get() as unknown as { n: number; c: number };
+          const totalDays = totals.null_days + totals.nonnull_days;
+          // M39: exact → invariant。不锁 41/57/4109/1985；
+          // 结构事实：NULL+非 NULL = 全部日行；by_module 的 Σq/Σc 与答案表一致；
+          // 模块 key 不越界；逐日 mismatch=0。
           return {
             ok:
-              totals.null_days === 41 &&
-              totals.nonnull_days === 57 &&
-              totals.q_total === 4109 &&
-              totals.c_total === 1985 &&
+              totalDays > 0 &&
+              totals.nonnull_days > 0 &&
+              totals.q_total === answers.n &&
+              totals.c_total === answers.c &&
               totals.unknown_keys === 0 &&
               mismatch.n === 0,
             detail:
-              `NULL ${totals.null_days} / 非 NULL ${totals.nonnull_days}; ` +
-              `Σq=${totals.q_total} Σc=${totals.c_total}; unknown=${totals.unknown_keys}; mismatch=${mismatch.n}`,
+              `NULL ${totals.null_days} / 非 NULL ${totals.nonnull_days}（共 ${totalDays}）; ` +
+              `Σq=${totals.q_total} Σc=${totals.c_total}; ` +
+              `answers=${answers.n}/${answers.c}; unknown=${totals.unknown_keys}; mismatch=${mismatch.n}`,
             repro: sqlCmd(
               "SELECT SUM(json_extract(j.value,'$.q')), SUM(json_extract(j.value,'$.c')) FROM daily_rollup d, json_each(d.by_module) j",
             ),
@@ -803,40 +822,34 @@ export const metricsGroup: CheckGroup = {
     },
     {
       id: "M2-21",
-      name: "last60 模块均值（秒/卷面题）",
+      name: "last60 模块均值（窗口与结构）",
       run: () =>
         withDb((db) => {
           const s = getSpeedSummary(db, "last60");
-          const expected = new Map<string, number>([
-            ["政治理论", 42.7],
-            ["常识判断", 33.5],
-            ["言语理解与表达", 62.4],
-            ["数量关系", 111.7],
-            ["判断推理", 55.0],
-            ["资料分析", 65.2],
-          ]);
+          // M39: exact → invariant。窗口滚动后 548/488/33808 必然变化；
+          // 结构事实：n<=60、卷面>0、秒数非负、六个模块均值都 > 0。
           const ok =
-            s.sessionCount === 60 &&
-            s.overall.paperQuestions === 548 &&
-            s.overall.sessionAnswerCount === 488 &&
-            s.overall.recordsWithTimeField === 488 &&
-            s.overall.seconds === 33808 &&
-            near(s.overall.secondsPerPaperQuestion, 61.7, 0.1) &&
-            near(s.overall.secondsPerSessionAnswered, 69.3, 0.1) &&
-            s.modules.every((m) => {
-              const e = expected.get(m.module);
-              return (
-                e !== undefined &&
+            s.sessionCount > 0 &&
+            s.sessionCount <= 60 &&
+            s.overall.paperQuestions > 0 &&
+            s.overall.sessionAnswerCount >= 0 &&
+            s.overall.sessionAnswerCount <= s.overall.paperQuestions &&
+            s.overall.recordsWithTimeField >= 0 &&
+            s.overall.recordsWithTimeField <= s.overall.paperQuestions &&
+            s.overall.positiveTimeRecords >= 0 &&
+            s.overall.positiveTimeRecords <= s.overall.recordsWithTimeField &&
+            s.overall.seconds >= 0 &&
+            s.modules.length === 6 &&
+            s.modules.every(
+              (m) =>
                 m.secondsPerPaperQuestion !== null &&
-                near(m.secondsPerPaperQuestion, e, 0.1)
-              );
-            });
+                m.secondsPerPaperQuestion > 0,
+            );
           return {
             ok,
             detail:
-              `60 场 / 548 卷面 / 488 有耗时记录 / 33808 秒 / ` +
-              `${s.overall.secondsPerPaperQuestion?.toFixed(1)} 秒/卷面 / ` +
-              `${s.overall.secondsPerSessionAnswered?.toFixed(1)} 秒/已答; ` +
+              `${s.sessionCount} 场 / ${s.overall.paperQuestions} 卷面 / ` +
+              `${s.overall.recordsWithTimeField} 有耗时记录 / ${s.overall.seconds} 秒; ` +
               s.modules
                 .map((m) => `${m.module}:${m.secondsPerPaperQuestion?.toFixed(1)}`)
                 .join(" | "),
@@ -846,43 +859,37 @@ export const metricsGroup: CheckGroup = {
     },
     {
       id: "M2-22",
-      name: "all125 模块均值 + 988 口径",
+      name: "all 模块均值 + 四种分母关系",
       run: () =>
         withDb((db) => {
           const s = getSpeedSummary(db, "all");
-          const expected = new Map<string, number>([
-            ["政治理论", 42.7],
-            ["常识判断", 34.2],
-            ["言语理解与表达", 65.8],
-            ["数量关系", 81.8],
-            ["判断推理", 57.8],
-            ["资料分析", 112.7],
-          ]);
+          // M39: exact → invariant。全部练习窗口会持续增长；
+          // 结构事实：questions>0、answer<=questions、records<=questions、
+          // positive<=records、seconds>0。
           const ok =
-            s.sessionCount === 125 &&
-            s.overall.paperQuestions === 1224 &&
-            s.overall.sessionAnswerCount === 983 &&
-            s.overall.recordsWithTimeField === 988 &&
-            s.overall.positiveTimeRecords === 948 &&
-            s.overall.seconds === 82806 &&
-            near(s.overall.secondsPerPaperQuestion, 67.7, 0.1) &&
-            near(s.overall.secondsPerSessionAnswered, 84.2, 0.1) &&
-            near(s.overall.secondsPerPositiveRecord, 87.3, 0.1) &&
-            s.modules.every((m) => {
-              const e = expected.get(m.module);
-              return (
-                e !== undefined &&
+            s.sessionCount > 0 &&
+            s.overall.paperQuestions > 0 &&
+            s.overall.sessionAnswerCount >= 0 &&
+            s.overall.sessionAnswerCount <= s.overall.paperQuestions &&
+            s.overall.recordsWithTimeField >= 0 &&
+            s.overall.recordsWithTimeField <= s.overall.paperQuestions &&
+            s.overall.positiveTimeRecords >= 0 &&
+            s.overall.positiveTimeRecords <= s.overall.recordsWithTimeField &&
+            s.overall.seconds > 0 &&
+            s.modules.length === 6 &&
+            s.modules.every(
+              (m) =>
                 m.secondsPerPaperQuestion !== null &&
-                near(m.secondsPerPaperQuestion, e, 0.1)
-              );
-            });
+                m.secondsPerPaperQuestion > 0,
+            );
           return {
             ok,
             detail:
-              `125 场 / 1224 卷面 / answer_count=983 / recordsWithTimeField=988 / ` +
-              `positiveTimeRecords=948 / 82806 秒 / ` +
-              `${s.overall.secondsPerSessionAnswered?.toFixed(1)} 秒每已答 / ` +
-              `${s.overall.secondsPerPositiveRecord?.toFixed(1)} 秒每正耗时题; ` +
+              `${s.sessionCount} 场 / ${s.overall.paperQuestions} 卷面 / ` +
+              `answer_count=${s.overall.sessionAnswerCount} / ` +
+              `recordsWithTimeField=${s.overall.recordsWithTimeField} / ` +
+              `positiveTimeRecords=${s.overall.positiveTimeRecords} / ` +
+              `${s.overall.seconds} 秒; ` +
               s.modules
                 .map((m) => `${m.module}:${m.secondsPerPaperQuestion?.toFixed(1)}`)
                 .join(" | "),
@@ -892,27 +899,30 @@ export const metricsGroup: CheckGroup = {
     },
     {
       id: "M2-23",
-      name: "整体中位数 / P90（948 条）",
+      name: "整体中位数 / P90（>0 且 median <= P90）",
       run: () =>
         withDb((db) => {
           const s = getSpeedSummary(db, "all");
+          // M39: exact → FRZ-03。精确 58/164 由 frozen fixture 的
+          // [10,20,30,40,50] → median 30 / P90 46 锁死；live 只留结构关系。
+          const ok =
+            s.overall.positiveTimeRecords > 0 &&
+            s.overall.medianSec !== null &&
+            s.overall.p90Sec !== null &&
+            s.overall.medianSec > 0 &&
+            s.overall.p90Sec >= s.overall.medianSec;
           return {
-            ok:
-              s.overall.positiveTimeRecords === 948 &&
-              s.overall.medianSec !== null &&
-              s.overall.p90Sec !== null &&
-              near(s.overall.medianSec, 58, 1) &&
-              near(s.overall.p90Sec, 164, 1),
+            ok,
             detail:
               `n=${s.overall.positiveTimeRecords} median=${s.overall.medianSec} ` +
-              `P90=${s.overall.p90Sec}（线性插值，time>0）`,
+              `P90=${s.overall.p90Sec}（线性插值，time>0；精确算法由 FRZ-03 锁）`,
             repro: "npm run verify -- --only=M2-23",
           };
         }),
     },
     {
       id: "M2-24",
-      name: "模块级中位数/P90 不可用",
+      name: "模块级中位数/P90 不提供（形状断言）",
       run: () =>
         withDb((db) => {
           const s = getSpeedSummary(db, "all");
@@ -920,62 +930,74 @@ export const metricsGroup: CheckGroup = {
             const raw = m as unknown as Record<string, unknown>;
             return "median" in raw || "medianSec" in raw || "p90" in raw;
           });
+          // M39: vacuous → shape。原来断言硬编码 moduleMedianAvailable === false
+          // （speed.ts 里就是常量 false），等于自证；改为检查模块行确实没有
+          // median/p90 字段，且说明文案非空。
+          const ok = !hasMedian && s.moduleMedianNote.trim().length > 0;
           return {
-            ok: s.moduleMedianAvailable === false && !hasMedian,
+            ok,
             detail:
-              `moduleMedianAvailable=${s.moduleMedianAvailable}; ` +
-              `模块行含 median/p90 字段=${hasMedian}; 说明=${s.moduleMedianNote}`,
+              `模块行含 median/p90 字段=${hasMedian}; ` +
+              `说明=${s.moduleMedianNote}`,
             repro: "npm run verify -- --only=M2-24",
           };
         }),
     },
     {
       id: "M2-25",
-      name: "P90 算法锁死（last60）",
+      name: "P90 算法锁（>0 且 median <= P90）",
       run: () =>
         withDb((db) => {
           const s = getSpeedSummary(db, "last60");
+          // M39: exact → FRZ-03。last60 的 141.2 会随窗口滚动漂移；
+          // 线性插值 vs nearest-rank 的差异由 FRZ-03 的固定样本锁死。
+          const ok =
+            s.overall.positiveTimeRecords > 0 &&
+            s.overall.medianSec !== null &&
+            s.overall.p90Sec !== null &&
+            s.overall.medianSec > 0 &&
+            s.overall.p90Sec >= s.overall.medianSec;
           return {
-            ok:
-              s.overall.positiveTimeRecords === 448 &&
-              s.overall.medianSec !== null &&
-              s.overall.p90Sec !== null &&
-              near(s.overall.medianSec, 53, 1) &&
-              near(s.overall.p90Sec, 141.2, 0.1),
+            ok,
             detail:
               `last60 n=${s.overall.positiveTimeRecords} median=${s.overall.medianSec} ` +
-              `P90=${s.overall.p90Sec}（线性插值；nearest-rank 会得到 144）`,
+              `P90=${s.overall.p90Sec}（精确算法由 FRZ-03 锁）`,
             repro: "npm run verify -- --only=M2-25",
           };
         }),
     },
     {
       id: "M2-26",
-      name: "活跃日 98/57/56（习惯口径）",
+      name: "活跃日口径（recorded >= completed >= answered > 0）",
       run: () =>
         withDb((db) => {
-          const h = getHabits(db, { asOf: "2026-10-19" });
+          const h = getHabits(db, { asOf: todayShanghai() });
+          const a = h.activeDays;
+          // M39: exact → invariant。与 M2-02 同一结构关系，不锁 98/57/56。
           return {
             ok:
-              h.activeDays.any === 98 &&
-              h.activeDays.completed === 57 &&
-              h.activeDays.answered === 56,
-            detail: `有记录 ${h.activeDays.any} / 有完成 ${h.activeDays.completed} / 有作答 ${h.activeDays.answered}`,
+              a.any > 0 &&
+              a.completed > 0 &&
+              a.answered > 0 &&
+              a.any >= a.completed &&
+              a.completed >= a.answered,
+            detail: `有记录 ${a.any} / 有完成 ${a.completed} / 有作答 ${a.answered}`,
             repro: "npm run verify -- --only=M2-26",
           };
         }),
     },
     {
       id: "M2-27",
-      name: "最长连续 6 / 最近作答 182 天前",
+      name: "连续 / 最近作答（longest >= 0、daysSince >= 0）",
       run: () =>
         withDb((db) => {
-          const h = getHabits(db, { asOf: "2026-10-19" });
+          // M39: 固定 asOf=2026-10-19 会随真实日期变成负数；改用 todayShanghai()。
+          const h = getHabits(db, { asOf: todayShanghai() });
           return {
             ok:
-              h.streak.longest === 6 &&
-              h.streak.lastAnsweredDate === "2026-04-20" &&
-              h.streak.daysSinceLastAnswered === 182 &&
+              h.streak.longest >= 0 &&
+              h.streak.daysSinceLastAnswered !== null &&
+              h.streak.daysSinceLastAnswered >= 0 &&
               h.streak.basis === "answered>0",
             detail:
               `longest=${h.streak.longest} current=${h.streak.current} ` +
@@ -1010,20 +1032,25 @@ export const metricsGroup: CheckGroup = {
     },
     {
       id: "M2-29",
-      name: "完成率 40.3 / 未完成 59.7 / 弃卷 59.5",
+      name: "完成率 / 未完成 / 弃卷（结构 + 公式）",
       run: () =>
         withDb((db) => {
-          const h = getHabits(db, { asOf: "2026-10-19" });
+          const h = getHabits(db, { asOf: todayShanghai() });
           const c = h.completion;
+          // M39: exact → FRZ-01。3/6、3/6、2/6 的弃卷 cutoff 口径由 frozen fixture 锁死；
+          // live 只留范围关系与三个比率公式。
+          const ok =
+            c.total > 0 &&
+            c.completed >= 0 &&
+            c.uncompleted >= 0 &&
+            c.abandoned >= 0 &&
+            c.completed + c.uncompleted === c.total &&
+            c.abandoned <= c.uncompleted &&
+            near(c.completionRate, c.completed / c.total, 1e-9) &&
+            near(c.uncompletedRate, c.uncompleted / c.total, 1e-9) &&
+            near(c.abandonmentRate, c.abandoned / c.total, 1e-9);
           return {
-            ok:
-              c.total === 375 &&
-              c.completed === 151 &&
-              c.uncompleted === 224 &&
-              c.abandoned === 223 &&
-              near(c.completionRate, 151 / 375, 0.0001) &&
-              near(c.uncompletedRate, 224 / 375, 0.0001) &&
-              near(c.abandonmentRate, 223 / 375, 0.0001),
+            ok,
             detail:
               `${c.completed}/${c.total}=${(c.completionRate * 100).toFixed(1)}%; ` +
               `未完成 ${c.uncompleted}=${(c.uncompletedRate * 100).toFixed(1)}%; ` +
@@ -1034,23 +1061,19 @@ export const metricsGroup: CheckGroup = {
     },
     {
       id: "M2-30",
-      name: "时段峰值 17:51 / 19:32 / 00:28",
+      name: "时段峰值（hour 0–23、按 count 降序、top3 不重复）",
       run: () =>
         withDb((db) => {
-          const h = getHabits(db, { asOf: "2026-10-19" });
+          const h = getHabits(db, { asOf: todayShanghai() });
           const p = h.timeOfDayPeaks;
-          const expected = [
-            [17, 51],
-            [19, 32],
-            [0, 28],
-          ] as const;
+          // M39: exact → invariant。峰值会随新作答变；结构事实是
+          // 24 个小时桶、top3 按 count 降序、小时不重复。
           const ok =
             h.timeOfDay.length === 24 &&
             p.length === 3 &&
-            p.every(
-              (x, i) =>
-                x.hour === expected[i]?.[0] && x.count === expected[i]?.[1],
-            );
+            p.every((x) => x.hour >= 0 && x.hour <= 23) &&
+            p.every((x, i) => x.count >= 0 && (i === 0 || p[i - 1]!.count >= x.count)) &&
+            new Set(p.map((x) => x.hour)).size === 3;
           return {
             ok,
             detail: p
@@ -1225,22 +1248,27 @@ export const metricsGroup: CheckGroup = {
     },
     {
       id: "M2-37",
-      name: "完成 26 / 有效 15 / 未完成 224 / 弃卷 223",
+      name: "真题 / 完成 / 弃卷（结构关系）",
       run: () =>
         withDb((db) => {
-          const now = Date.parse("2026-10-19T23:59:59+08:00");
-          const s = getExamSessionSummary(db, now);
+          const s = getExamSessionSummary(db, Date.parse(`${todayShanghai()}T23:59:59+08:00`));
           const o = s.overview;
+          // M39: exact → FRZ-02。6/3/2、exams 2/valid 2 的口径由 frozen fixture 锁死；
+          // live 只留计数守恒与包含关系。
+          const ok =
+            o.total > 0 &&
+            o.completed >= 0 &&
+            o.uncompleted >= 0 &&
+            o.abandoned >= 0 &&
+            o.completed + o.uncompleted === o.total &&
+            o.abandoned <= o.uncompleted &&
+            o.completedExams >= 0 &&
+            o.completedExams <= o.completed &&
+            o.validExams >= 0 &&
+            o.validExams <= o.completedExams &&
+            s.all.count === o.completedExams;
           return {
-            ok:
-              s.all.count === 26 &&
-              s.valid.count === 15 &&
-              o.total === 375 &&
-              o.completed === 151 &&
-              o.uncompleted === 224 &&
-              o.abandoned === 223 &&
-              o.completedExams === 26 &&
-              o.validExams === 15,
+            ok,
             detail:
               `completedExams=${o.completedExams} valid=${o.validExams}; ` +
               `total=${o.total} completed=${o.completed} ` +

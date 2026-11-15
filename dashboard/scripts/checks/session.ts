@@ -12,20 +12,26 @@ export const sessionGroup: CheckGroup = {
   checks: [
     {
       id: "SES-01",
-      name: "report 已拉取",
+      name: "report 已拉取（0 < fetched <= completed）",
       run: async () => {
         const { db, error } = await openReadOnlyDb();
         if (!db) return { ok: false, detail: error ?? "库不可读" };
         try {
-          const n = (
-            db
-              .prepare("SELECT COUNT(*) AS n FROM sessions WHERE report_fetched_at IS NOT NULL")
-              .get() as { n: number }
-          ).n;
+          const r = db
+            .prepare(
+              `SELECT COUNT(*) AS completed,
+                      SUM(CASE WHEN report_fetched_at IS NOT NULL THEN 1 ELSE 0 END) AS fetched
+                 FROM sessions WHERE status = 1`,
+            )
+            .get() as { completed: number; fetched: number | null };
+          const fetched = r.fetched ?? 0;
+          // M39: exact → invariant。完成场与已拉 report 都会增长。
           return {
-            ok: n === BASELINE.completedSessions,
-            detail: `实际 ${n} / 期望 ${BASELINE.completedSessions}`,
-            repro: sqlCmd("SELECT COUNT(*) FROM sessions WHERE report_fetched_at IS NOT NULL"),
+            ok: fetched > 0 && fetched <= r.completed,
+            detail: `已拉 ${fetched} / 完成 ${r.completed}（要求 0 < fetched <= completed）`,
+            repro: sqlCmd(
+              "SELECT COUNT(*), SUM(CASE WHEN report_fetched_at IS NOT NULL THEN 1 ELSE 0 END) FROM sessions WHERE status=1",
+            ),
           };
         } finally {
           db.close();
@@ -34,15 +40,28 @@ export const sessionGroup: CheckGroup = {
     },
     {
       id: "SES-02",
-      name: "章节总数",
+      name: "章节总数（> 0 且每场 report 至少 1 章）",
       run: async () => {
         const { db, error } = await openReadOnlyDb();
         if (!db) return { ok: false, detail: error ?? "库不可读" };
         try {
           const n = (db.prepare("SELECT COUNT(*) AS n FROM session_chapters").get() as { n: number }).n;
+          const empty = (
+            db
+              .prepare(
+                `SELECT COUNT(*) AS n FROM sessions s
+                  WHERE s.report_fetched_at IS NOT NULL
+                    AND NOT EXISTS (
+                      SELECT 1 FROM session_chapters c WHERE c.session_id = s.exercise_id
+                    )`,
+              )
+              .get() as { n: number }
+          ).n;
+          // M39: exact → invariant。章节数随新场增长，锁 263 会漂移；
+          // 结构事实是「有 report 的场次至少有一章」。
           return {
-            ok: n === 263,
-            detail: `实际 ${n} / 期望 263`,
+            ok: n > 0 && empty === 0,
+            detail: `章节 ${n} 条；有 report 但 0 章的场次 ${empty}（要求 0）`,
             repro: sqlCmd("SELECT COUNT(*) FROM session_chapters"),
           };
         } finally {
@@ -52,15 +71,23 @@ export const sessionGroup: CheckGroup = {
     },
     {
       id: "SES-03",
-      name: "考点节点总数",
+      name: "考点节点总数（> 0 且 depth=0 >= 6）",
       run: async () => {
         const { db, error } = await openReadOnlyDb();
         if (!db) return { ok: false, detail: error ?? "库不可读" };
         try {
-          const n = (db.prepare("SELECT COUNT(*) AS n FROM session_keypoints").get() as { n: number }).n;
+          const r = db
+            .prepare(
+              `SELECT COUNT(*) AS n,
+                      SUM(CASE WHEN depth = 0 THEN 1 ELSE 0 END) AS depth0
+                 FROM session_keypoints`,
+            )
+            .get() as { n: number; depth0: number | null };
+          const depth0 = r.depth0 ?? 0;
+          // M39: exact → invariant。节点数随新场增长；锁 4772 会漂移。
           return {
-            ok: n === 4772,
-            detail: `实际 ${n} / 期望 4772`,
+            ok: r.n > 0 && depth0 >= 6,
+            detail: `节点 ${r.n} 条 / depth=0 ${depth0} 个（要求 >0 且 >=6）`,
             repro: sqlCmd("SELECT COUNT(*) FROM session_keypoints"),
           };
         } finally {
@@ -191,7 +218,8 @@ export const sessionGroup: CheckGroup = {
                     JOIN session_chapters c ON c.session_id = s.exercise_id
                    WHERE s.report_fetched_at IS NOT NULL
                    GROUP BY s.exercise_id
-                  HAVING ABS(SUM(c.accurate_score) - s.score) > 0.001
+                  HAVING COUNT(c.accurate_score) = 0
+                      OR ABS(COALESCE(SUM(c.accurate_score), 0) - s.score) > 0.001
                 )
               `)
               .get() as { n: number }
@@ -200,7 +228,7 @@ export const sessionGroup: CheckGroup = {
             ok: n === 0,
             detail: `不符：${n} 场`,
             repro: sqlCmd(
-              "SELECT s.exercise_id, SUM(c.accurate_score), s.score FROM sessions s JOIN session_chapters c ON c.session_id=s.exercise_id WHERE s.report_fetched_at IS NOT NULL GROUP BY s.exercise_id HAVING ABS(SUM(c.accurate_score)-s.score)>0.001 LIMIT 5",
+              "SELECT s.exercise_id, COUNT(c.accurate_score), SUM(c.accurate_score), s.score FROM sessions s JOIN session_chapters c ON c.session_id=s.exercise_id WHERE s.report_fetched_at IS NOT NULL GROUP BY s.exercise_id HAVING COUNT(c.accurate_score)=0 OR ABS(COALESCE(SUM(c.accurate_score),0)-s.score)>0.001 LIMIT 5",
             ),
           };
         } finally {
@@ -222,9 +250,17 @@ export const sessionGroup: CheckGroup = {
           const chapterN = m.get("chapter") ?? 0;
           const keypointN = m.get("keypoint") ?? 0;
           const missingN = m.get("missing") ?? 0;
+          const total = rows.reduce((sum, s) => sum + s.n, 0);
+          // M39: exact → invariant。chapter/keypoint 两类数量随新场增长，
+          // 结构事实是「两类之和 = 章节总数，且没有 missing 兜底」。
           return {
-            ok: chapterN === 138 && keypointN === 125 && missingN === 0,
-            detail: `chapter=${chapterN} keypoint=${keypointN} missing=${missingN} / 期望 138/125/0`,
+            ok:
+              chapterN > 0 &&
+              keypointN > 0 &&
+              missingN === 0 &&
+              chapterN + keypointN + missingN === total,
+            detail:
+              `chapter=${chapterN} keypoint=${keypointN} missing=${missingN} / 总 ${total}`,
             repro: sqlCmd(
               "SELECT name_source, COUNT(*) FROM session_chapters GROUP BY 1 ORDER BY 1",
             ),

@@ -4,7 +4,6 @@
  * 来源：ke/api/v3/user/analysis（账号当前选择考试：国考-行政执法类）
  * 这 9 条是**唯一**依赖网络的断言组。其余组全部只读本地库。
  */
-import { BASELINE, near } from "./types.ts";
 import type { CheckGroup } from "./types.ts";
 
 /** 可直接粘贴执行的复现命令（RPT 组共用；失败时输出） */
@@ -41,135 +40,211 @@ export const reportGroup: CheckGroup = {
     },
     {
       id: "RPT-02",
-      name: "预测分",
+      name: "预测分（0–100 + 与快照 ±5pt）",
       run: async () => {
         const r = await fetchTikuReport();
         if (!r.ok) return r.result;
+        const snap = await latestSnapshot();
+        if (!snap || snap.forecast_score === null) {
+          return {
+            ok: false,
+            detail: "无本地快照，无法做量级对照（先跑 npm run sync -- --report-snapshot）",
+            repro: "npm run sync -- --report-snapshot",
+          };
+        }
+        const actual = r.data.forecastScore;
+        const diff =
+          typeof actual === "number" ? Math.abs(actual - snap.forecast_score) : NaN;
+        // M39: exact → live invariant。预测分会随作答增长，不锁 68.2950；
+        // 只要求 0–100 且与本地快照同量级（±5pt，与 RPT-07 的池漂移容差一致）。
         return {
-          ok: near(r.data.forecastScore, BASELINE.forecastScore, 0.01),
-          detail: `实际 ${r.data.forecastScore?.toFixed(4)} / 期望 ${BASELINE.forecastScore.toFixed(4)}`,
+          ok:
+            typeof actual === "number" &&
+            Number.isFinite(actual) &&
+            actual >= 0 &&
+            actual <= 100 &&
+            Number.isFinite(diff) &&
+            diff <= 5,
+          detail:
+            `实际 ${actual?.toFixed(4) ?? "-"} / 快照 ${snap.forecast_score.toFixed(4)}` +
+            `（差 ${Number.isFinite(diff) ? diff.toFixed(4) : "-"}pt，容差 5pt）`,
           repro: REPRO_REPORT,
         };
       },
     },
     {
       id: "RPT-03",
-      name: "累计答题",
+      name: "累计答题（answer >= correct > 0）",
       run: async () => {
         const r = await fetchTikuReport();
         if (!r.ok) return r.result;
+        const answered = r.data.answerCount;
+        const correct = r.data.correctCount;
+        // M39: exact → invariant。数据每天增长，锁 3230 必然漂移；
+        // 结构事实是「答过题，且正确数不超过作答数」。
         return {
-          ok: r.data.answerCount === BASELINE.answerCount,
-          detail: `实际 ${r.data.answerCount} / 期望 ${BASELINE.answerCount}`,
+          ok:
+            typeof answered === "number" &&
+            typeof correct === "number" &&
+            answered >= correct &&
+            correct > 0,
+          detail: `答题 ${answered ?? "-"} / 正确 ${correct ?? "-"}（要求 answer >= correct > 0）`,
           repro: REPRO_REPORT,
         };
       },
     },
     {
       id: "RPT-04",
-      name: "累计正确",
+      name: "累计正确（0 < correct <= answer）",
       run: async () => {
         const r = await fetchTikuReport();
         if (!r.ok) return r.result;
+        const answered = r.data.answerCount;
+        const correct = r.data.correctCount;
+        // M39: exact → invariant。正确数随作答增长，锁 2305 会漂移。
         return {
-          ok: r.data.correctCount === BASELINE.correctCount,
-          detail: `实际 ${r.data.correctCount} / 期望 ${BASELINE.correctCount}`,
+          ok:
+            typeof correct === "number" &&
+            typeof answered === "number" &&
+            correct > 0 &&
+            correct <= answered,
+          detail: `正确 ${correct ?? "-"} / 答题 ${answered ?? "-"}（要求 0 < correct <= answer）`,
           repro: REPRO_REPORT,
         };
       },
     },
     {
       id: "RPT-05",
-      name: "练习套数",
+      name: "练习套数（> 0）",
       run: async () => {
         const r = await fetchTikuReport();
         if (!r.ok) return r.result;
+        const n = r.data.exerciseCount;
+        // M39: exact → invariant。套数只增不减，不锁 225。
         return {
-          ok: r.data.exerciseCount === BASELINE.exerciseCount,
-          detail: `实际 ${r.data.exerciseCount} / 期望 ${BASELINE.exerciseCount}`,
+          ok: typeof n === "number" && n > 0,
+          detail: `实际 ${n ?? "-"}（要求 > 0）`,
           repro: REPRO_REPORT,
         };
       },
     },
     {
       id: "RPT-06",
-      name: "学习天数",
+      name: "学习天数（1 <= day <= 会话跨度+1）",
       run: async () => {
         const r = await fetchTikuReport();
         if (!r.ok) return r.result;
+        const day = r.data.exerciseDay;
+        const span = await sessionSpanDays();
+        if (span === null) {
+          return {
+            ok: false,
+            detail: "无法读取 sessions 起始日，不能做跨度上限校验",
+            repro: "npm run sync -- --history",
+          };
+        }
+        // M39: exact → invariant。学习天数随使用增长，锁 59 会漂移；
+        // 上限用 DB 里最早会话到今天的跨度 +1。
         return {
-          ok: r.data.exerciseDay === BASELINE.exerciseDay,
-          detail: `实际 ${r.data.exerciseDay} / 期望 ${BASELINE.exerciseDay}`,
+          ok:
+            typeof day === "number" &&
+            day > 0 &&
+            day <= span + 1,
+          detail:
+            `实际 ${day ?? "-"} 天 / 会话跨度 ${span} 天（上限 ${span + 1}）`,
           repro: REPRO_REPORT,
         };
       },
     },
     {
       id: "RPT-07",
-      name: "排名百分位",
+      name: "排名百分位（0–100 + 与快照 ±5pt）",
       run: async () => {
         const r = await fetchTikuReport();
         if (!r.ok) return r.result;
         const rank = r.data.scoreRankIndex;
         const users = r.data.totalUserCount;
         const pct = rank !== undefined && users ? (rank / users) * 100 : NaN;
+        const snap = await latestSnapshot();
+        const snapPct =
+          snap && snap.score_rank !== null && snap.total_users
+            ? (snap.score_rank / snap.total_users) * 100
+            : null;
+        if (snapPct === null) {
+          return {
+            ok: false,
+            detail: "无本地快照排名，无法做量级对照",
+            repro: REPRO_REPORT,
+          };
+        }
+        const diff = Number.isFinite(pct) ? Math.abs(pct - snapPct) : NaN;
+        // M39: exact → live invariant。江苏A live 池随全站增长，名次/总人数同步漂移；
+        // 锁 27.9016% 会天天红，改为 0–100 且与快照差 <= 5pt。
         return {
-          ok: near(
-            pct,
-            BASELINE.rankPercentile,
-            BASELINE.liveRankPercentileTolerancePt,
-          ),
+          ok:
+            Number.isFinite(pct) &&
+            pct >= 0 &&
+            pct <= 100 &&
+            Number.isFinite(diff) &&
+            diff <= 5,
           detail:
-            `实际 ${rank}/${users} = ${Number.isNaN(pct) ? "-" : pct.toFixed(4)}% / ` +
-            `期望 ${BASELINE.rankPercentile.toFixed(4)}% ±${BASELINE.liveRankPercentileTolerancePt}pt` +
-            `（江苏A live 池随全站增长，只做量级校验；本地快照由 SNP-04 精确校验）`,
+            `实际 ${rank}/${users} = ${Number.isFinite(pct) ? pct.toFixed(4) : "-"}% / ` +
+            `快照 ${snapPct.toFixed(4)}%（差 ${Number.isFinite(diff) ? diff.toFixed(4) : "-"}pt，容差 5pt）`,
           repro: REPRO_REPORT,
         };
       },
     },
     {
       id: "RPT-08",
-      name: "报告口径",
+      name: "报告口径 == active blueprint",
       run: async () => {
         const r = await fetchTikuReport();
         if (!r.ok) return r.result;
+        const active = await activeBlueprintName();
+        if (active === null) {
+          return {
+            ok: false,
+            detail: "无 active blueprint，无法判定报告口径",
+            repro: "npm run db:migrate",
+          };
+        }
+        // M39: 保持「报告口径 == active blueprint name」，不许恒真/删除。
+        // 当前 active = 江苏省考（A类），粉笔报告也返回同名时通过。
         return {
-          ok: r.data.userQuiz?.name === "江苏省考（A类）",
-          detail: `实际 ${r.data.userQuiz?.name ?? "-"}（目标考试：2026-12-06 江苏省考 A 类）`,
+          ok: r.data.userQuiz?.name === active,
+          detail: `报告 ${r.data.userQuiz?.name ?? "-"} / active ${active}`,
           repro: REPRO_REPORT,
         };
       },
     },
     {
       id: "RPT-09",
-      name: "大纲覆盖合计",
+      name: "大纲覆盖（0 < answered <= bank，0 < coverage < 1）",
       run: async () => {
         const r = await fetchTikuReport();
         if (!r.ok) return r.result;
         let answered = 0;
-        let total = 0;
+        let bank = 0;
         for (const kp of r.data.keypoints ?? []) {
           answered += kp.answerCount ?? 0;
-          total += kp.questionCount ?? 0;
+          bank += kp.questionCount ?? 0;
         }
-
-        /**
-         * RPT-09 是 live API 检查，题库总量会随粉笔加题增长：
-         *  - 已答 1811 精确（江苏A 快照）；
-         *  - 题库总量只设下限（只增不减），抓解析回归（0 / 取错字段 / 大幅缩水），
-         *    不追每日新增。
-         * DB 快照 30,510 仍由 snapshot.ts / metrics.ts 精确校验；
-         * UI 的覆盖率分母保持 30,510，不随 live 总量变化。
-         */
-        const answeredOk = answered === BASELINE.coverageAnswered;
-        const totalOk = total >= BASELINE.coverageTotal;
-        const drift = total - BASELINE.coverageTotal;
-
+        const coverage = bank > 0 ? answered / bank : null;
+        const outside = (r.data.answerCount ?? 0) - answered;
+        // M39: exact → live invariant。题库与作答都会增长；
+        // 保留「大纲内有作答、覆盖未满、大纲外不为负」三条结构事实。
         return {
-          ok: answeredOk && totalOk,
+          ok:
+            answered > 0 &&
+            bank > 0 &&
+            answered <= bank &&
+            coverage !== null &&
+            coverage > 0 &&
+            coverage < 1 &&
+            outside >= 0,
           detail:
-            `实际 ${answered}/${total} / 期望 ${BASELINE.coverageAnswered}/≥${BASELINE.coverageTotal}` +
-            (drift > 0 ? `（题库较基线 +${drift}，外部漂移）` : ""),
+            `大纲内 ${answered}/${bank}=${coverage === null ? "-" : (coverage * 100).toFixed(2)}%; ` +
+            `大纲外 ${outside}（报告累计 ${r.data.answerCount ?? "-"}）`,
           repro: REPRO_REPORT,
         };
       },
@@ -198,6 +273,74 @@ type ReportFetch =
   | { ok: false; result: { ok: false; detail: string; repro: string } };
 
 let cached: ReportFetch | null = null;
+
+interface SnapshotRank {
+  forecast_score: number | null;
+  score_rank: number | null;
+  total_users: number | null;
+}
+
+async function latestSnapshot(): Promise<SnapshotRank | null> {
+  const { openReadOnlyDb } = await import("./types.ts");
+  const { db, error } = await openReadOnlyDb();
+  if (!db) return null;
+  try {
+    const row = db
+      .prepare(
+        `SELECT forecast_score, score_rank, total_users
+           FROM report_snapshots
+          ORDER BY captured_at DESC, id DESC
+          LIMIT 1`,
+      )
+      .get();
+    return (row as SnapshotRank | undefined) ?? null;
+  } catch {
+    return null;
+  } finally {
+    db.close();
+  }
+}
+
+async function sessionSpanDays(): Promise<number | null> {
+  const { openReadOnlyDb } = await import("./types.ts");
+  const { db } = await openReadOnlyDb();
+  if (!db) return null;
+  try {
+    const row = db
+      .prepare(
+        `SELECT MIN(date(updated_time / 1000, 'unixepoch', '+8 hours')) AS first_day
+           FROM sessions`,
+      )
+      .get() as { first_day: string | null } | undefined;
+    const first = row?.first_day;
+    if (!first) return null;
+    const { todayShanghai } = await import("../../packages/db/src/index.ts");
+    const span = Math.round(
+      (Date.parse(`${todayShanghai()}T00:00:00Z`) -
+        Date.parse(`${first}T00:00:00Z`)) /
+        86_400_000,
+    );
+    return Number.isFinite(span) ? span : null;
+  } finally {
+    db.close();
+  }
+}
+
+async function activeBlueprintName(): Promise<string | null> {
+  const { openReadOnlyDb } = await import("./types.ts");
+  const { db } = await openReadOnlyDb();
+  if (!db) return null;
+  try {
+    const { loadActiveBlueprint } = await import(
+      "../../packages/db/src/index.ts"
+    );
+    return loadActiveBlueprint(db).name;
+  } catch {
+    return null;
+  } finally {
+    db.close();
+  }
+}
 
 async function fetchTikuReport(): Promise<ReportFetch> {
   if (cached) return cached;

@@ -4,9 +4,11 @@
  * M5-01 只测同步横幅的纯函数，不读库：三态、24h 边界、红色优先。
  * 后续卡会在这里追加 M5-02（防抖）、M5-03（备份）、M5-04（无障碍）。
  */
-import { existsSync, readFileSync, readdirSync } from "node:fs";
+import { mkdtempSync, readFileSync, readdirSync, rmSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
 import path from "node:path";
 import { PROJECT_ROOT } from "@kg/db";
+import { KEEP, selectBackupsToDelete } from "../backup.ts";
 import { resolveSyncBanner } from "../../apps/web/src/lib/sync-banner.ts";
 import type { SyncRunSummary } from "../../apps/web/src/lib/sync-types.ts";
 import type { CheckGroup, CheckResult } from "./types.ts";
@@ -302,15 +304,36 @@ export const m5Group: CheckGroup = {
         const pkg = JSON.parse(readSource("package.json")) as {
           scripts?: Record<string, string>;
         };
-
-        const backupDir = path.join(PROJECT_ROOT, "backups");
-        const existing = existsSync(backupDir)
-          ? readdirSync(backupDir).filter((file) => file.endsWith(".db"))
-          : [];
-        const badNames = existing.filter(
-          (file) => !/^fenbi-\d{8}-\d{6}\.db$/.test(file),
-        );
         const restoreScript = pkg.scripts?.restore ?? "";
+
+        // M39: vacuous → behavior。原实现只看真实 backups/ 目录，
+        // 目录为空时 existing.length <= 14 恒真。改为在 /tmp 建 15 个
+        // fake .db，直接调用 selectBackupsToDelete，断言只删最旧 1 个。
+        const backupDir = mkdtempSync(path.join(tmpdir(), "kg-backup-"));
+        let pruneOk = false;
+        let pruneDetail = "";
+        try {
+          for (let i = 1; i <= 15; i += 1) {
+            const day = String(i).padStart(2, "0");
+            writeFileSync(
+              path.join(backupDir, `fenbi-202601${day}-000000.db`),
+              "",
+            );
+          }
+          const files = readdirSync(backupDir).filter((file) =>
+            file.endsWith(".db"),
+          );
+          const deleted = selectBackupsToDelete(files, KEEP);
+          pruneOk =
+            files.length === 15 &&
+            deleted.length === 1 &&
+            deleted[0] === "fenbi-20260101-000000.db";
+          pruneDetail =
+            `${files.length} 个 → 删 ${deleted.length}（${deleted.join(",") || "-"}）` +
+            `，保留 ${files.length - deleted.length} / KEEP=${KEEP}`;
+        } finally {
+          rmSync(backupDir, { recursive: true, force: true });
+        }
 
         const rows: Array<[string, boolean, string]> = [
           [
@@ -344,11 +367,7 @@ export const m5Group: CheckGroup = {
             restoreScript.includes("scripts/restore.ts"),
             restoreScript || "(missing)",
           ],
-          [
-            "backups ≤14 且命名匹配",
-            existing.length <= 14 && badNames.length === 0,
-            `${existing.length} 个${badNames.length ? `，异常 ${badNames.join(",")}` : ""}`,
-          ],
+          ["保留 14 份（临时目录 15 个 fake .db）", pruneOk, pruneDetail],
         ];
 
         const bad = rows.filter(([, pass]) => !pass);
