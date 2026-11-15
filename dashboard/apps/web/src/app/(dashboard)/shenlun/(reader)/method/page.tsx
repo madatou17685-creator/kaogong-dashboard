@@ -12,7 +12,7 @@ export const instant = false;
 
 export default async function ShenlunMethodRoute() {
   await io();
-  const catalog = await buildTutorialLearningCatalog();
+  const catalog = await buildTutorialLearningCatalog(["shenlun-fangfa"]);
   const methodCatalog = {
     tutorials: catalog.tutorials.filter(
       (tutorial) => tutorial.tutorialKey === "shenlun-fangfa",

@@ -12,8 +12,10 @@
 import {
   SHENLUN_BANK_PROVINCE_META,
   sliceShenlunBankManifest,
-  type ShenlunBankManifest,
-  type ShenlunBankProvince,
+} from "@kg/tutorial/shenlun-bank-meta";
+import type {
+  ShenlunBankManifest,
+  ShenlunBankProvince,
 } from "@kg/tutorial/shenlun-bank";
 
 export const SHENLUN_TARGET_PAPER_KEY = "kg:shenlun-hub:v1:target";

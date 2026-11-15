@@ -71,9 +71,14 @@ html[data-zen="true"] [data-reader-toolbar] {
 }
 
 .tutorial-reader .group:hover .block-note-trigger,
-.tutorial-reader .group:focus-within .block-note-trigger,
+.tutorial-reader .group:focus-within .block-note-trigger {
+  opacity: 1;
+}
+
+/* 已保存是静态状态，不做 120ms 淡入：避免首屏 hydration 后读到中间 opacity。 */
 .block-note-trigger[data-saved="true"] {
   opacity: 1;
+  transition: none;
 }
 
 @media (hover: none) {

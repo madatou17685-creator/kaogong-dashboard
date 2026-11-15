@@ -1,12 +1,17 @@
 import "server-only";
 
-import { cache } from "react";
 import {
   isBlockOfType,
   listTutorialDefinitions,
+  tutorialContentDir,
   type RawBlock,
   type RawTocNode,
 } from "@kg/tutorial";
+import {
+  createTutorialCatalogCache,
+  readTutorialCatalogVersion,
+  selectTutorialDefinitions,
+} from "@/lib/tutorial-catalog-version";
 import { getTutorialIndex, getTutorialPage } from "@/lib/tutorial";
 import { buildTutorialOutlineGroups } from "@/lib/tutorial-outline-groups";
 import type {
@@ -222,8 +227,33 @@ function buildTutorial(
   };
 }
 
-export const buildTutorialLearningCatalog = cache(
-  async (): Promise<TutorialLearningCatalog> => ({
-    tutorials: listTutorialDefinitions().map(buildTutorial),
+const getCachedCatalog = createTutorialCatalogCache<TutorialLearningCatalog>({
+  build: (definitions) => ({
+    tutorials: definitions.map(buildTutorial),
   }),
-);
+  versionOf: (definitions) =>
+    definitions
+      .map(
+        (definition) =>
+          `${definition.key}:${readTutorialCatalogVersion(
+            tutorialContentDir(definition),
+          )}`,
+      )
+      .join("|"),
+});
+
+/**
+ * 教程学习目录入口（M38.2）。
+ *
+ * 不传 keys → 全量（首页/复习中心）；传 keys → 只构建这些教程。
+ * 模块级缓存按 key 集合 + 内容版本键命中，进程重启清空。
+ */
+export async function buildTutorialLearningCatalog(
+  keys?: readonly string[],
+): Promise<TutorialLearningCatalog> {
+  const definitions = selectTutorialDefinitions(
+    listTutorialDefinitions(),
+    keys,
+  );
+  return getCachedCatalog(definitions);
+}

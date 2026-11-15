@@ -26,7 +26,7 @@ export default async function ShenlunRoute({
   const [params, result, catalog] = await Promise.all([
     searchParams,
     getShenlunBankManifest(),
-    buildTutorialLearningCatalog(),
+    buildTutorialLearningCatalog(["shenlun-fangfa"]),
   ]);
   const province = readShenlunProvince(params.province);
   const fullManifest = result.data;

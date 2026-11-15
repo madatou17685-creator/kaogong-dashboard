@@ -12,24 +12,20 @@ import { FlowBlock } from "@/components/tutorial/blocks/flow";
 import { FormulaBlock } from "@/components/tutorial/blocks/formula";
 import { KeyPointBlock } from "@/components/tutorial/blocks/key-point";
 import { MediaBlock } from "@/components/tutorial/blocks/media";
-import { PdfPageBlock } from "@/components/tutorial/blocks/pdf-page";
 import type { PdfPageEntry } from "@/components/tutorial/pdf-page-viewer";
 import { ProseBlock } from "@/components/tutorial/blocks/prose";
 import { SectionHeadingBlock } from "@/components/tutorial/blocks/section-heading";
 import { TipBlock } from "@/components/tutorial/blocks/tip";
 import { UnknownBlock } from "@/components/tutorial/blocks/unknown";
-import { MaterialHighlightBlock } from "@/components/tutorial/material-highlight";
-import { QuestionCard } from "@/components/tutorial/question-card";
+import {
+  GuidedPracticeBlock,
+  HeavyBlock,
+} from "@/components/tutorial/heavy-block";
 import { ShenlunMaterialBlock } from "@/components/tutorial/shenlun-material";
 import { ShenlunMethodBridgeBlock } from "@/components/tutorial/shenlun-method-bridge";
-import { ShenlunPaperReview } from "@/components/tutorial/shenlun-paper-review";
-import { ShenlunPracticeCard } from "@/components/tutorial/shenlun-practice-card";
-import { ShenlunGuidedPractice } from "@/components/tutorial/shenlun-guided-practice";
 import { ShenlunReviewGuideBlock } from "@/components/tutorial/shenlun-review-guide";
 import { ShenlunErrorChecklistBlock } from "@/components/shenlun/shenlun-error-checklist";
 import { ShenlunPlanChecklistBlock } from "@/components/shenlun/shenlun-plan-checklist";
-import { ArgumentStructureBlock } from "@/components/tutorial/argument-structure";
-import { ArgumentSortBlock } from "@/components/tutorial/argument-sort";
 import { BlockNote } from "@/components/tutorial/block-note";
 
 /**
@@ -103,24 +99,24 @@ function renderBlock(
   }
   if (isBlockOfType(block, "pdf-page")) {
     return (
-      <PdfPageBlock
+      <HeavyBlock
         block={block}
         tutorialKey={tutorialKey}
-        group={pdfPageGroup}
+        pdfPageGroup={pdfPageGroup}
       />
     );
   }
   if (isBlockOfType(block, "example-reveal")) {
-    return <QuestionCard block={block} tutorialKey={tutorialKey} />;
+    return <HeavyBlock block={block} tutorialKey={tutorialKey} />;
   }
   if (isBlockOfType(block, "argument-structure")) {
-    return <ArgumentStructureBlock block={block} />;
+    return <HeavyBlock block={block} tutorialKey={tutorialKey} />;
   }
   if (isBlockOfType(block, "argument-sort")) {
-    return <ArgumentSortBlock block={block} />;
+    return <HeavyBlock block={block} tutorialKey={tutorialKey} />;
   }
   if (isBlockOfType(block, "material-highlight")) {
-    return <MaterialHighlightBlock block={block} />;
+    return <HeavyBlock block={block} tutorialKey={tutorialKey} />;
   }
   if (isBlockOfType(block, "shenlun-material")) {
     return <ShenlunMaterialBlock block={block} />;
@@ -143,14 +139,14 @@ function renderBlock(
     );
   }
   if (isBlockOfType(block, "shenlun-practice")) {
-    return <ShenlunPracticeCard block={block} tutorialKey={tutorialKey} />;
+    return <HeavyBlock block={block} tutorialKey={tutorialKey} />;
   }
   if (isBlockOfType(block, "shenlun-review")) {
-    return <ShenlunPaperReview block={block} tutorialKey={tutorialKey} />;
+    return <HeavyBlock block={block} tutorialKey={tutorialKey} />;
   }
   if (isBlockOfType(block, "shenlun-guided")) {
     if (guided?.projection) {
-      return <ShenlunGuidedPractice projection={guided.projection} />;
+      return <GuidedPracticeBlock projection={guided.projection} />;
     }
     return (
       <section className="rounded-card border border-line bg-surface p-5">

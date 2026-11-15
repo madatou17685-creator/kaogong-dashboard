@@ -4,10 +4,8 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useMemo, useState } from "react";
 import { ArrowRight, Play, RotateCcw } from "lucide-react";
-import {
-  SHENLUN_BANK_PROVINCE_META,
-  type ShenlunBankManifest,
-} from "@kg/tutorial/shenlun-bank";
+import { SHENLUN_BANK_PROVINCE_META } from "@kg/tutorial/shenlun-bank-meta";
+import type { ShenlunBankManifest } from "@kg/tutorial/shenlun-bank";
 import { Panel } from "@/components/panel";
 import { EmptyState } from "@/components/states";
 import { Badge } from "@/components/ui/badge";

@@ -44,7 +44,7 @@ export default async function TutorialCoursePage({
   if (!definition) notFound();
 
   const index = getTutorialIndex(tutorialKey);
-  const catalog = await buildTutorialLearningCatalog();
+  const catalog = await buildTutorialLearningCatalog([tutorialKey]);
   const tutorial =
     catalog.tutorials.find((entry) => entry.tutorialKey === tutorialKey) ??
     null;

@@ -14,8 +14,10 @@ import {
   SHENLUN_BANK_PROVINCES,
   SHENLUN_BANK_PROVINCE_META,
   sliceShenlunBankManifest,
-  type ShenlunBankManifest,
-  type ShenlunBankProvince,
+} from "@kg/tutorial/shenlun-bank-meta";
+import type {
+  ShenlunBankManifest,
+  ShenlunBankProvince,
 } from "@kg/tutorial/shenlun-bank";
 
 export const DEFAULT_SHENLUN_PROVINCE: ShenlunBankProvince = "jiangsu-a";

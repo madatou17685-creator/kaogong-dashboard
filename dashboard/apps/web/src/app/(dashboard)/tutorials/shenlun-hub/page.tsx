@@ -16,7 +16,10 @@ const HUB_TUTORIAL_KEYS = new Set(["shenlun", "shenlun-fangfa"]);
 /** 聚合页：不是第 9 个教程，不注册 TUTORIAL_REGISTRY，也不伪造 moduleName */
 export default async function ShenlunHubRoute() {
   await io();
-  const catalog = await buildTutorialLearningCatalog();
+  const catalog = await buildTutorialLearningCatalog([
+    "shenlun",
+    "shenlun-fangfa",
+  ]);
   const tutorials = catalog.tutorials.filter((tutorial) =>
     HUB_TUTORIAL_KEYS.has(tutorial.tutorialKey),
   );

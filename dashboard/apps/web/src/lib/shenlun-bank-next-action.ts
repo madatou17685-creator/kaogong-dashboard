@@ -8,11 +8,11 @@
  * 只读 manifest / bankStats / method progress，不读 localStorage、不写文件；
  * 组件只渲染返回的 label/detail/href，不另写分支。
  */
-import {
-  SHENLUN_BANK_PROVINCE_META,
-  type ShenlunBankManifest,
-  type ShenlunBankManifestQuestion,
-  type ShenlunBankProvince,
+import { SHENLUN_BANK_PROVINCE_META } from "@kg/tutorial/shenlun-bank-meta";
+import type {
+  ShenlunBankManifest,
+  ShenlunBankManifestQuestion,
+  ShenlunBankProvince,
 } from "@kg/tutorial/shenlun-bank";
 import type { ShenlunBankStats } from "./shenlun-bank-stats.ts";
 

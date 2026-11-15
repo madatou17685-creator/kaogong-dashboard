@@ -32,14 +32,15 @@ import type {
 // 输入契约
 // ---------------------------------------------------------------------------
 
-export const SHENLUN_QUESTION_TYPES = [
-  "归纳概括",
-  "综合分析",
-  "提出对策",
-  "公文写作",
-  "综合写作",
-] as const;
-export type ShenlunQuestionType = (typeof SHENLUN_QUESTION_TYPES)[number];
+import {
+  SHENLUN_QUESTION_TYPES,
+  type ShenlunQuestionType,
+} from "./shenlun-question-types.ts";
+
+export {
+  SHENLUN_QUESTION_TYPES,
+  type ShenlunQuestionType,
+} from "./shenlun-question-types.ts";
 
 export const SHENLUN_SOURCE_KINDS = [
   "official",

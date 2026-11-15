@@ -13,56 +13,32 @@
  *    由构建器做往返保真断言（questionHash 相等）。
  */
 import {
-  SHENLUN_QUESTION_TYPES,
   computeShenlunQuestionHash,
   findShenlunPlaceholders,
   parseShenlunPaper,
   resolveShenlunQuote,
   type ShenlunMaterial,
-  type ShenlunPaperExamType,
   type ShenlunQuestion,
-  type ShenlunQuestionType,
 } from "./shenlun-build.ts";
+import {
+  SHENLUN_BANK_ANSWER_ORIGINS,
+  SHENLUN_BANK_PROVINCES,
+  SHENLUN_BANK_PROVINCE_META,
+  countChars,
+  countShenlunBank,
+  type ShenlunBankAnswerOrigin,
+  type ShenlunBankCounts,
+  type ShenlunBankExamType,
+  type ShenlunBankManifest,
+  type ShenlunBankManifestPaper,
+  type ShenlunBankManifestQuestion,
+  type ShenlunBankProvince,
+  type ShenlunBankProvinceCounts,
+} from "./shenlun-bank-meta.ts";
+
+export * from "./shenlun-bank-meta.ts";
 
 export const SHENLUN_BANK_SCHEMA_VERSION = 1 as const;
-
-/** 题库已接入/预留的省份；新增省份必须先在这里登记 meta。 */
-export const SHENLUN_BANK_PROVINCES = ["jiangsu-a", "zhejiang-a"] as const;
-export type ShenlunBankProvince = (typeof SHENLUN_BANK_PROVINCES)[number];
-
-export const SHENLUN_BANK_PROVINCE_META = {
-  "jiangsu-a": {
-    examType: "江苏省考",
-    paperCategory: "A类",
-    label: "江苏 A",
-    shortLabel: "江苏",
-    /** 江苏 A 固定 4 题；缺题只标注，不补造 */
-    expectedQuestionIds: ["q1", "q2", "q3", "q4"],
-    defaultPaperId: "jiangsu-a-2026",
-  },
-  "zhejiang-a": {
-    examType: "浙江省考",
-    paperCategory: "A类",
-    label: "浙江 A",
-    shortLabel: "浙江",
-    /** 浙江 A 固定 3 题；缺题只标注，不补造 */
-    expectedQuestionIds: ["q1", "q2", "q3"],
-    defaultPaperId: "zhejiang-a-2026",
-  },
-} as const satisfies Record<
-  ShenlunBankProvince,
-  {
-    examType: ShenlunPaperExamType;
-    paperCategory: "A类";
-    label: string;
-    shortLabel: string;
-    expectedQuestionIds: readonly string[];
-    defaultPaperId: string;
-  }
->;
-
-export type ShenlunBankExamType =
-  (typeof SHENLUN_BANK_PROVINCE_META)[ShenlunBankProvince]["examType"];
 
 /** 该省完整卷应有的题号；`complete` 与 `missingQuestionIds` 都按它判定 */
 export function expectedQuestionIds(
@@ -70,13 +46,6 @@ export function expectedQuestionIds(
 ): readonly string[] {
   return SHENLUN_BANK_PROVINCE_META[province].expectedQuestionIds;
 }
-
-export const SHENLUN_BANK_ANSWER_ORIGINS = [
-  "fenbi",
-  "public-analysis",
-] as const;
-export type ShenlunBankAnswerOrigin =
-  (typeof SHENLUN_BANK_ANSWER_ORIGINS)[number];
 
 /** 兼容导出：江苏 A 的卷类型（历史 import 不变） */
 export const SHENLUN_BANK_EXAM_TYPE: ShenlunBankExamType =
@@ -744,100 +713,6 @@ export function computeShenlunBankQuestionHash(
 // manifest
 // ---------------------------------------------------------------------------
 
-export interface ShenlunBankManifestQuestion {
-  questionKey: string;
-  paperId: string;
-  province: ShenlunBankProvince;
-  year: number;
-  questionType: ShenlunQuestionType;
-  ordinal: number;
-  title: string;
-  questionHash: string;
-  rubricVersion: string;
-  pointIds: string[];
-  criterionIds: string[];
-  referenceCount: number;
-  materialIds: string[];
-  maxScore: number | null;
-  wordLimitLabel: string | null;
-  promptChars: number;
-  answerChars: number;
-  answerNoteChars: number;
-  evidenceCount: number;
-  /** 从 entry.source.answerOrigin 派生；不参与 questionHash。 */
-  answerOrigin?: ShenlunBankAnswerOrigin;
-}
-
-export interface ShenlunBankManifestPaper {
-  paperId: string;
-  province: ShenlunBankProvince;
-  year: number;
-  title: string;
-  complete: boolean;
-  missingQuestionIds: string[];
-  questionKeys: string[];
-  materialCount: number;
-}
-
-/** 单省口径计数；`byProvince` 的每一项与顶层 counts 同形 */
-export interface ShenlunBankProvinceCounts {
-  papers: number;
-  questions: number;
-  completePapers: number;
-  partialPapers: number;
-  byQuestionType: Record<string, number>;
-  byYear: Record<string, number>;
-  evidence: { total: number; hits: number; rate: number };
-}
-
-export interface ShenlunBankCounts extends ShenlunBankProvinceCounts {
-  byProvince: Record<ShenlunBankProvince, ShenlunBankProvinceCounts>;
-}
-
-export interface ShenlunBankManifest {
-  schemaVersion: 1;
-  builtAt: string;
-  sourceHash: string;
-  counts: ShenlunBankCounts;
-  papers: ShenlunBankManifestPaper[];
-  questions: ShenlunBankManifestQuestion[];
-}
-
-function countChars(text: string): number {
-  return text.replace(/\s+/gu, "").length;
-}
-
-/** 单省计数；manifest 与 slice 共用，避免两套口径 */
-function countShenlunBank(
-  questions: readonly ShenlunBankManifestQuestion[],
-  papers: readonly ShenlunBankManifestPaper[],
-): ShenlunBankProvinceCounts {
-  const byQuestionType: Record<string, number> = {};
-  for (const type of SHENLUN_QUESTION_TYPES) byQuestionType[type] = 0;
-  const byYear: Record<string, number> = {};
-  let evidenceTotal = 0;
-  for (const question of questions) {
-    byQuestionType[question.questionType] =
-      (byQuestionType[question.questionType] ?? 0) + 1;
-    byYear[String(question.year)] = (byYear[String(question.year)] ?? 0) + 1;
-    evidenceTotal += question.evidenceCount;
-  }
-  const completePapers = papers.filter((paper) => paper.complete).length;
-  return {
-    papers: papers.length,
-    questions: questions.length,
-    completePapers,
-    partialPapers: papers.length - completePapers,
-    byQuestionType,
-    byYear,
-    evidence: {
-      total: evidenceTotal,
-      hits: evidenceTotal,
-      rate: evidenceTotal === 0 ? 0 : 1,
-    },
-  };
-}
-
 /** 由已校验的单题与卷生成 manifest；调用方负责传入确定的 builtAt / sourceHash */
 export function buildShenlunBankManifest(
   entries: readonly ShenlunBankQuestion[],
@@ -918,32 +793,6 @@ export function buildShenlunBankManifest(
       byProvince,
     },
     papers: manifestPapers,
-    questions,
-  };
-}
-
-/**
- * 按省切片：`papers` / `questions` 只保留该省，顶层 `counts` 是该省口径。
- *
- * `counts.byProvince` 保留切片前的两省完整快照（而不是把另一省清零），
- * 便于调用方同时展示对比；但页面统计只能读顶层 `counts`，不得用
- * `byProvince` 冒充当前省口径。返回新对象，不修改传入的 manifest。
- */
-export function sliceShenlunBankManifest(
-  manifest: ShenlunBankManifest,
-  province: ShenlunBankProvince,
-): ShenlunBankManifest {
-  const papers = manifest.papers.filter((paper) => paper.province === province);
-  const questions = manifest.questions.filter(
-    (question) => question.province === province,
-  );
-  return {
-    ...manifest,
-    counts: {
-      ...countShenlunBank(questions, papers),
-      byProvince: manifest.counts.byProvince,
-    },
-    papers,
     questions,
   };
 }

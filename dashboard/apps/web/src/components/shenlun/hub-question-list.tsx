@@ -1,10 +1,8 @@
 "use client";
 
 import Link from "next/link";
-import {
-  SHENLUN_BANK_PROVINCE_META,
-  type ShenlunBankManifestQuestion,
-} from "@kg/tutorial/shenlun-bank";
+import { SHENLUN_BANK_PROVINCE_META } from "@kg/tutorial/shenlun-bank-meta";
+import type { ShenlunBankManifestQuestion } from "@kg/tutorial/shenlun-bank";
 import type { ShenlunQuestionState } from "@/lib/shenlun-learning";
 import { cn } from "@/lib/cn";
 
