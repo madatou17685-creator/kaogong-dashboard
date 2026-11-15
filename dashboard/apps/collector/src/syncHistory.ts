@@ -14,18 +14,28 @@
  *  4. 页数 > MAX_PAGES：兜底，防死循环
  *
  * 不做 cursor 持久化：全量 13 页约 2 秒，upsert 幂等，重跑即续跑。
+ *
+ * M36.3：每页先过 `parseHistoryPage` —— `cursor` 必须存在且为 string / null，
+ *        `historyItems` 必须是数组。结构异常 → `status = 'bad_page'`，本轮一页都不写。
+ *        `cursor: 0` / `""` / 缺字段一律中断，绝不当成「翻到底」。
  */
 import type { DatabaseSync } from "node:sqlite";
 import { getHistory } from "@kg/fenbi";
 import { sheetTypeBreakdown, upsertHistoryRows, withTransaction } from "@kg/db";
 import type { HistoryItem } from "@kg/db";
+import { parseHistoryPage } from "./payload-guards.ts";
 
 /** 实测 limit=50 会报「参数不合法」，30 是服务端上限 */
 const PAGE_SIZE = 30;
 /** 375 条 ≈ 13 页，留 4 倍余量 */
 const MAX_PAGES = 50;
 
-export type AbortReason = "cursor_stuck" | "empty_page" | "duplicate_exercise" | "too_many_pages";
+export type AbortReason =
+  | "cursor_stuck"
+  | "empty_page"
+  | "bad_page"
+  | "duplicate_exercise"
+  | "too_many_pages";
 
 export interface CursorParts {
   exerciseId: number;
@@ -85,7 +95,14 @@ export interface SyncHistoryOptions {
 
 export interface SyncHistoryResult {
   ok: boolean;
-  status: "ok" | "cursor_stuck" | "empty_page" | "duplicate_exercise" | "too_many_pages" | "invalid_cursor";
+  status:
+    | "ok"
+    | "cursor_stuck"
+    | "empty_page"
+    | "bad_page"
+    | "duplicate_exercise"
+    | "too_many_pages"
+    | "invalid_cursor";
   /** 发出的请求数（等价于页数） */
   requests: number;
   /** 接口返回的原始条数 */
@@ -99,11 +116,6 @@ export interface SyncHistoryResult {
   lastPageAt: number | null;
   /** 中止时的可读原因 */
   error: string | null;
-}
-
-interface FetchPage {
-  cursor?: string | null;
-  historyItems?: HistoryItem[];
 }
 
 /** 拉全量历史（不写库）。失败时抛错，由调用方记 sync_runs。 */
@@ -176,10 +188,19 @@ export async function fetchAllHistory(
     const page = (await getHistory({
       limit: PAGE_SIZE,
       cursor: cursor ?? undefined,
-    })) as FetchPage;
+    })) as unknown;
     pages += 1;
 
-    const pageItems = page.historyItems ?? [];
+    // ── 响应结构校验（M36.3）：cursor 三态 + historyItems 必须是数组 ──────
+    // 旧实现用 `page.historyItems ?? []` 与 `page.cursor ?? null`：
+    // 漏字段会被当成「翻到底」，字符串会被按字符迭代，一页就「成功」结束。
+    const parsed = parseHistoryPage(page);
+    if (!parsed.ok) {
+      return abort("bad_page", `第 ${pages} 页结构异常：${parsed.reason}`);
+    }
+    const pageItems = parsed.items as readonly HistoryItem[];
+    const nextCursor = parsed.nextCursor;
+
     for (const it of pageItems) items.push(it);
     if (pageItems[0]?.updatedTime) {
       if (firstPageAt === null) firstPageAt = pageItems[0].updatedTime;
@@ -188,12 +209,11 @@ export async function fetchAllHistory(
 
     if (options.verbose) {
       console.log(
-        `  page ${String(pages).padStart(2)}  items=${String(pageItems.length).padStart(2)}  cursor=${JSON.stringify(page.cursor)}`,
+        `  page ${String(pages).padStart(2)}  items=${String(pageItems.length).padStart(2)}  cursor=${JSON.stringify(nextCursor)}`,
       );
     }
 
     // 保险 3：空页但 cursor 非空 → 接口异常
-    const nextCursor = page.cursor ?? null;
     if (pageItems.length === 0 && nextCursor !== null) {
       return abort("empty_page", `第 ${pages} 页为空但 cursor=${JSON.stringify(nextCursor)} 非空`);
     }
@@ -206,8 +226,15 @@ export async function fetchAllHistory(
     }
     for (const it of pageItems) seen.add(it.exerciseId);
 
-    // 保险 0：正常结束
-    if (nextCursor === null) break;
+    // 保险 0：正常结束（软告警，不阻断）
+    if (nextCursor === null) {
+      if (pageItems.length === PAGE_SIZE) {
+        console.warn(
+          `⚠ 第 ${pages} 页刚好 ${PAGE_SIZE} 条且 cursor=null：可能是截断，也可能是恰好整除`,
+        );
+      }
+      break;
+    }
 
     // 增量模式：已进入库里旧数据区 → 停（用 < 而非 <=，避免同毫秒漏数据）
     if (newestInDb !== null && pageItems.length > 0) {

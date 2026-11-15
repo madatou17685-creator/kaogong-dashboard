@@ -11,6 +11,7 @@ import {
   guardReportTree,
   guardWrongTree,
   inspectReportTree,
+  parseHistoryPage,
 } from "./payload-guards.ts";
 
 // ---------------------------------------------------------------------------
@@ -229,4 +230,78 @@ test("guardWrongTree: tagCount=0 → 失败", () => {
   });
   assert.equal(verdict.ok, false);
   assert.match(verdict.ok ? "" : verdict.reason, /多标签成员/);
+});
+
+// ---------------------------------------------------------------------------
+// M36.3 history cursor 三态
+// ---------------------------------------------------------------------------
+
+test("parseHistoryPage: cursor=null 是合法结束", () => {
+  assert.deepEqual(parseHistoryPage({ historyItems: [], cursor: null }), {
+    ok: true,
+    items: [],
+    nextCursor: null,
+  });
+});
+
+test("parseHistoryPage: 满页 + cursor=null 是合法末页（软告警不得判失败）", () => {
+  const items = Array.from({ length: 30 }, (_, i) => ({ exerciseId: i + 1 }));
+  const parsed = parseHistoryPage({ historyItems: items, cursor: null });
+  assert.equal(parsed.ok, true);
+  assert.equal(parsed.ok ? parsed.nextCursor : "x", null);
+  assert.equal(parsed.ok ? parsed.items.length : -1, 30);
+});
+
+test("parseHistoryPage: 缺 cursor 字段 → 失败（不能当翻到底）", () => {
+  const parsed = parseHistoryPage({ historyItems: [] });
+  assert.equal(parsed.ok, false);
+  assert.match(parsed.ok ? "" : parsed.reason, /cursor 字段缺失/);
+});
+
+test("parseHistoryPage: cursor=undefined → 失败", () => {
+  const parsed = parseHistoryPage({ historyItems: [], cursor: undefined });
+  assert.equal(parsed.ok, false);
+  assert.match(parsed.ok ? "" : parsed.reason, /cursor 字段缺失/);
+});
+
+test("parseHistoryPage: historyItems 不是数组 → 失败", () => {
+  const parsed = parseHistoryPage({ historyItems: "x", cursor: null });
+  assert.equal(parsed.ok, false);
+  assert.match(parsed.ok ? "" : parsed.reason, /historyItems 不是数组/);
+});
+
+test("parseHistoryPage: cursor=123 → 失败且文案带实际值", () => {
+  const parsed = parseHistoryPage({ historyItems: [], cursor: 123 });
+  assert.equal(parsed.ok, false);
+  assert.match(parsed.ok ? "" : parsed.reason, /cursor 类型非法（实际值 123/);
+});
+
+test("parseHistoryPage: cursor=0 必须失败（falsy 不等于合法结束）", () => {
+  const parsed = parseHistoryPage({ historyItems: [], cursor: 0 });
+  assert.equal(parsed.ok, false);
+  assert.match(parsed.ok ? "" : parsed.reason, /实际值 0/);
+});
+
+test("parseHistoryPage: cursor=\"\" → 失败且文案带空串字面量", () => {
+  const parsed = parseHistoryPage({ historyItems: [], cursor: "" });
+  assert.equal(parsed.ok, false);
+  assert.match(parsed.ok ? "" : parsed.reason, /实际值 ""/);
+});
+
+test("parseHistoryPage: 字符串 cursor → 继续翻页", () => {
+  const parsed = parseHistoryPage({
+    historyItems: [{ exerciseId: 1 }],
+    cursor: "3915493329_49",
+  });
+  assert.equal(parsed.ok, true);
+  assert.equal(parsed.ok ? parsed.nextCursor : null, "3915493329_49");
+  assert.equal(parsed.ok ? parsed.items.length : -1, 1);
+});
+
+test("parseHistoryPage: null / 字符串 / 数组 page → 失败", () => {
+  for (const bad of [null, "x", [], 42, undefined]) {
+    const parsed = parseHistoryPage(bad);
+    assert.equal(parsed.ok, false, `应失败：${JSON.stringify(bad)}`);
+    assert.match(parsed.ok ? "" : parsed.reason, /history 响应不是对象/);
+  }
 });

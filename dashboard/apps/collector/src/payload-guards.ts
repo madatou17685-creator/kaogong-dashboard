@@ -25,6 +25,13 @@ function isRecord(value: unknown): value is Record<string, unknown> {
   return typeof value === "object" && value !== null && !Array.isArray(value);
 }
 
+/** 失败文案里的「实际值」摘要：null / array / typeof，避免 JSON.stringify 大对象 */
+function describe(value: unknown): string {
+  if (value === null) return "null";
+  if (Array.isArray(value)) return "array";
+  return typeof value;
+}
+
 // ---------------------------------------------------------------------------
 // M36.1 报告树（getReport().tikuReport.keypoints）
 // ---------------------------------------------------------------------------
@@ -196,11 +203,11 @@ export type HistoryPageParse =
  */
 export function parseHistoryPage(page: unknown): HistoryPageParse {
   if (!isRecord(page)) {
-    return { ok: false, reason: "history 响应不是对象" };
+    return { ok: false, reason: `history 响应不是对象（实际 ${describe(page)}）` };
   }
   const items = page.historyItems;
   if (!Array.isArray(items)) {
-    return { ok: false, reason: "historyItems 不是数组" };
+    return { ok: false, reason: `historyItems 不是数组（实际 ${describe(items)}）` };
   }
   if (!("cursor" in page) || page.cursor === undefined) {
     return { ok: false, reason: "cursor 字段缺失（undefined），疑似接口异常" };
@@ -209,11 +216,10 @@ export function parseHistoryPage(page: unknown): HistoryPageParse {
   if (cursor === null) {
     return { ok: true, items, nextCursor: null };
   }
+  // 注意：0 / "" / false 都是 falsy，绝不能用 `??` 或真假判断放过（cursor: 0 必须失败）
   if (typeof cursor !== "string" || cursor === "") {
-    return {
-      ok: false,
-      reason: `cursor 类型非法（${cursor === "" ? "空字符串" : typeof cursor}）`,
-    };
+    const shown = JSON.stringify(cursor) ?? String(cursor);
+    return { ok: false, reason: `cursor 类型非法（实际值 ${shown}，期望 string 或 null）` };
   }
   return { ok: true, items, nextCursor: cursor };
 }

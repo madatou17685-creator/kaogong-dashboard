@@ -11,6 +11,7 @@ import {
   guardReportTree,
   guardWrongTree,
   inspectReportTree,
+  parseHistoryPage,
 } from "../../apps/collector/src/payload-guards.ts";
 import { openReadOnlyDb, sqlCmd } from "./types.ts";
 import type { CheckGroup } from "./types.ts";
@@ -134,6 +135,21 @@ export const collectorGroup: CheckGroup = {
             verdict.ok ? "通过（不应通过）" : `失败：${reason}`
           }`,
           repro: reproOf("COL-04"),
+        };
+      },
+    },
+    {
+      id: "COL-05",
+      name: "缺 cursor 的 history 必须失败",
+      run: async () => {
+        // 行为断言：真的调一次纯函数，不看源码字符串。
+        const parsed = parseHistoryPage({ historyItems: [] });
+        return {
+          ok: !parsed.ok && parsed.reason.includes("cursor 字段缺失"),
+          detail: parsed.ok
+            ? "通过（不应通过：漏字段被当成翻到底）"
+            : `失败：${parsed.reason}`,
+          repro: reproOf("COL-05"),
         };
       },
     },

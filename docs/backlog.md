@@ -650,3 +650,8 @@ T10.6 已把言语互动题从 102 道补到 **142 道**；144 道内容 = **142
 - **`e2e:tuxing` 的核心批注工具栏计数**：`笔触设置` 是 M20.8 的额外控件，E2E helper 显式排除后再断言 7 个核心动作；新增工具栏控件时不要直接把计数改成 8，先判断它是否属于核心动作。
 - **移动端排除只走菜单**：按确认不做长按（避免与滚动/选择冲突）；桌面 hover/focus 排除图标仍在，E2E 在 390 只断言排除状态不点隐藏按钮。
 - **阅读底栏固定元素的截图**：`screenshots.ts` 是全页截图，fixed 底栏会落在整页底部；390 的真实底栏/贴底行由 `check-touch-targets`、E2E 与临时 CDP 量测（bar 65px、4×48、sticky bottom 64px）覆盖，不靠全页截图判断。
+
+## 采集完整性 M36 收口项（2026-11-15，M36.1–M36.3 完成后）
+
+- **`sync_runs` 异常状态未统一进 web 横幅白名单**：`apps/web/src/lib/sync-banner.ts` 的 `FAILED_SYNC_STATUSES` 只有 `failed / auth_error / cursor_stuck`；`too_many_pages` / `empty_page` / `duplicate_exercise`（M36 前就有）与 M36.3 新增的 `bad_page` 都不在名单里。这些状态会让横幅落到「数据过期」黄色而非红色。收口方向：在 web 侧改成「非 ok / partial / locked / running 一律红色」，或把白名单改为黑名单；M36 不动 `apps/web`，留给 M37/M38 与 `skipped` 语义一起处理。
+- **错题闸门缺少「合法收缩」逃生口**：`guardWrongTree` 的 `apiCount === flatCount` 是硬相等，`apiCount` 为 null 时按「不低于库内活跃数 50%」判定，没有类似 `KG_ALLOW_TREE_SHRINK` 的放行开关。若粉笔改变 `allCount` 口径（例如含收藏/笔记、按父子重复计数）或用户大规模清理错题本，闸门会持续 `failed` 并阻断写入。届时需人工评估：先只读比对 `allCount` 与 `flattenWrongTree` 的唯一题数，再决定是加显式 env 放行、还是调整口径；**禁止**为了提高通过率直接把相等改成容差。
