@@ -3,7 +3,7 @@ import { io } from "next/cache";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLeft } from "lucide-react";
-import { DbErrorState } from "@/components/db-states";
+import { LoadErrorState } from "@/components/load-error-state";
 import { Panel } from "@/components/panel";
 import { EmptyState } from "@/components/states";
 import { cn } from "@/lib/cn";
@@ -368,7 +368,7 @@ async function SessionDetailContent({
     return (
       <div className="space-y-4">
         <BackLink />
-        <DbErrorState detail={result.detail} />
+        <LoadErrorState failure={result} />
       </div>
     );
   }

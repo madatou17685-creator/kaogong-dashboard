@@ -26,9 +26,12 @@ interface SyncApiResponse {
 const REASON_LABEL: Record<string, string> = {
   forbidden: "来源校验失败",
   busy: "同步正在进行",
+  locked: "同步正在进行",
   timeout: "同步超时",
   collector_failed: "采集器失败",
   db_unavailable: "数据库不可用",
+  auth_error: "登录已失效",
+  failed: "同步失败",
 };
 
 function reasonText(reason: string | undefined, error: string | undefined, status: number): string {
@@ -72,13 +75,13 @@ export function RefreshButton() {
         body = null;
       }
 
-      if (response.status === 429) {
+      if (response.status === 409 || response.status === 429) {
         const retryAfterMs =
           typeof body?.retryAfterMs === "number" ? body.retryAfterMs : 5_000;
         setToast({
           tone: "warning",
           text:
-            retryAfterMs <= 10_000
+            response.status === 409 || retryAfterMs <= 10_000
               ? "同步正在进行"
               : `刚刚同步过，还需 ${Math.ceil(retryAfterMs / 1000)} 秒`,
         });
@@ -132,9 +135,17 @@ export function RefreshButton() {
         className="inline-flex size-10 items-center justify-center rounded-lg border border-line bg-surface text-muted transition-colors hover:border-line-strong hover:bg-surface-2 hover:text-ink disabled:cursor-wait disabled:opacity-60"
       >
         <RefreshCw
-          className={cn("size-4", pending && "animate-spin")}
+          className={cn(
+            "size-4",
+            pending && "animate-spin motion-reduce:hidden",
+          )}
           aria-hidden
         />
+        {pending ? (
+          <span className="hidden whitespace-nowrap text-2xs motion-reduce:inline">
+            同步中
+          </span>
+        ) : null}
       </button>
 
       {toast ? (

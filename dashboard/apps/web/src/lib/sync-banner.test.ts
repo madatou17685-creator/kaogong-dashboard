@@ -46,6 +46,23 @@ test("banner: auth_error / cursor_stuck 也走红色", () => {
   }
 });
 
+test("banner: bad_page / too_many_pages / empty_page / duplicate_exercise 也走红色", () => {
+  for (const status of [
+    "bad_page",
+    "too_many_pages",
+    "empty_page",
+    "duplicate_exercise",
+  ]) {
+    const state = resolveSyncBanner({
+      lastRun: run(status),
+      dataAsOf: NOW - HOUR,
+      now: NOW,
+    });
+    assert.equal(state?.tone, "negative", status);
+    assert.equal(state?.reason, "failed", status);
+  }
+});
+
 test("banner: partial → 黄色（即使数据还很新）", () => {
   const state = resolveSyncBanner({
     lastRun: run("partial"),

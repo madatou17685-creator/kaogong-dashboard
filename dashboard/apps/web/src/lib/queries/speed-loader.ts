@@ -3,10 +3,9 @@ import "server-only";
 import { withReader } from "@/lib/db";
 import type { SpeedPageData } from "@/lib/queries/speed";
 import { readSpeed } from "@/lib/queries/speed";
+import { toLoadFailure, type LoadFailure } from "@/lib/queries/load-failure";
 
-export type SpeedResult =
-  | { ok: true; data: SpeedPageData }
-  | { ok: false; detail: string };
+export type SpeedResult = { ok: true; data: SpeedPageData } | LoadFailure;
 
 export function loadSpeed(
   rawWindow: string | string[] | undefined,
@@ -14,9 +13,6 @@ export function loadSpeed(
   try {
     return { ok: true, data: withReader((db) => readSpeed(db, rawWindow)) };
   } catch (error) {
-    return {
-      ok: false,
-      detail: error instanceof Error ? error.message : String(error),
-    };
+    return toLoadFailure(error);
   }
 }

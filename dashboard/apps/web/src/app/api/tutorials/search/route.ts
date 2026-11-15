@@ -15,29 +15,39 @@ import { selectGlobalTutorialKeys } from "@/lib/tutorial-search-core";
 const GLOBAL_TUTORIAL_KEYS = selectGlobalTutorialKeys(TUTORIAL_REGISTRY);
 
 export async function GET(request: Request): Promise<Response> {
-  const url = new URL(request.url);
-  const query = (url.searchParams.get("q") ?? "").trim();
-  const scope = url.searchParams.get("scope") === "all" ? "all" : "key";
-  const key = (url.searchParams.get("key") ?? "ziliaofenxi").trim();
+  try {
+    const url = new URL(request.url);
+    const query = (url.searchParams.get("q") ?? "").trim();
+    const scope = url.searchParams.get("scope") === "all" ? "all" : "key";
+    const key = (url.searchParams.get("key") ?? "ziliaofenxi").trim();
 
-  if (query.length === 0) {
+    if (query.length === 0) {
+      return Response.json(
+        { query, scope, key: scope === "all" ? null : key, results: [] },
+        { headers: { "Cache-Control": "no-store" } },
+      );
+    }
+
+    const results =
+      scope === "all"
+        ? searchTutorials({
+            tutorialKeys: GLOBAL_TUTORIAL_KEYS,
+            query,
+            limit: 30,
+          })
+        : searchTutorial({ tutorialKey: key, query });
+
     return Response.json(
-      { query, scope, key: scope === "all" ? null : key, results: [] },
+      { query, scope, key: scope === "all" ? null : key, results },
       { headers: { "Cache-Control": "no-store" } },
     );
+  } catch (error) {
+    return Response.json(
+      {
+        results: [],
+        error: error instanceof Error ? error.message : String(error),
+      },
+      { status: 500, headers: { "Cache-Control": "no-store" } },
+    );
   }
-
-  const results =
-    scope === "all"
-      ? searchTutorials({
-          tutorialKeys: GLOBAL_TUTORIAL_KEYS,
-          query,
-          limit: 30,
-        })
-      : searchTutorial({ tutorialKey: key, query });
-
-  return Response.json(
-    { query, scope, key: scope === "all" ? null : key, results },
-    { headers: { "Cache-Control": "no-store" } },
-  );
 }

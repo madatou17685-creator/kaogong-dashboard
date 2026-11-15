@@ -4,7 +4,8 @@ import Link from "next/link";
 import { Suspense } from "react";
 import { AlertTriangle, Info } from "lucide-react";
 import { DataTable, type DataTableColumn } from "@/components/data-table";
-import { DbErrorState, SectionEmpty } from "@/components/db-states";
+import { SectionEmpty } from "@/components/db-states";
+import { LoadErrorState } from "@/components/load-error-state";
 import { Panel } from "@/components/panel";
 import { Skeleton } from "@/components/states";
 import { Badge } from "@/components/ui/badge";
@@ -249,7 +250,7 @@ async function SessionsContent({
           description="练习、真题/模考的分数与完成度。"
           actions={<ViewTabs active="all" />}
         />
-        <DbErrorState detail={result.detail} />
+        <LoadErrorState failure={result} />
       </div>
     );
   }

@@ -7,11 +7,17 @@ const DAY_MS = 24 * 60 * 60 * 1000;
  *
  * `partial` 不在这里：它表示「有数据写入，但部分场次失败」，用黄色提示；
  * `locked` 是被防抖挡掉的重复请求，不算失败；`running` 交给按钮转圈表达。
+ *
+ * M38.3：把 collector 的载荷异常状态也计入红色，避免横幅落到「数据过期」。
  */
 export const FAILED_SYNC_STATUSES = [
   "failed",
   "auth_error",
   "cursor_stuck",
+  "bad_page",
+  "too_many_pages",
+  "empty_page",
+  "duplicate_exercise",
 ] as const;
 
 export type SyncBannerState =

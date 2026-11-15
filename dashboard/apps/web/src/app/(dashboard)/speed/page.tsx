@@ -6,7 +6,7 @@ import { AlertTriangle, Info } from "lucide-react";
 import { SpeedScatterChart } from "@/components/charts/speed-scatter-chart";
 import { TimeOfDayChart } from "@/components/charts/time-of-day-chart";
 import { WeekdayRadarChart } from "@/components/charts/weekday-radar-chart";
-import { DbErrorState } from "@/components/db-states";
+import { LoadErrorState } from "@/components/load-error-state";
 import { Panel } from "@/components/panel";
 import { EmptyState, Skeleton } from "@/components/states";
 import { Badge } from "@/components/ui/badge";
@@ -109,7 +109,7 @@ async function SpeedContent({
     return (
       <div className="space-y-6">
         {header}
-        <DbErrorState detail={result.detail} />
+        <LoadErrorState failure={result} />
       </div>
     );
   }

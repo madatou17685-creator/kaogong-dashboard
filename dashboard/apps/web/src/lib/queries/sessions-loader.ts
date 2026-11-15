@@ -3,10 +3,11 @@ import "server-only";
 import { withReader } from "@/lib/db";
 import type { SessionsPageData } from "@/lib/queries/sessions";
 import { readSessions } from "@/lib/queries/sessions";
+import { toLoadFailure, type LoadFailure } from "@/lib/queries/load-failure";
 
 export type SessionsResult =
   | { ok: true; data: SessionsPageData }
-  | { ok: false; detail: string };
+  | LoadFailure;
 
 export function loadSessions(rawParams: {
   view?: string | string[];
@@ -17,9 +18,6 @@ export function loadSessions(rawParams: {
   try {
     return { ok: true, data: withReader((db) => readSessions(db, rawParams)) };
   } catch (error) {
-    return {
-      ok: false,
-      detail: error instanceof Error ? error.message : String(error),
-    };
+    return toLoadFailure(error);
   }
 }

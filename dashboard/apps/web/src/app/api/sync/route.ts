@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
 import { DbUnavailableError } from "@/lib/db";
 import { runManualSync } from "@/lib/manual-sync";
-import { retryAfterSeconds } from "@/lib/sync-guard";
+import { syncResultToHttp } from "@/lib/sync-http";
 
 // Next 16 的 cacheComponents 禁止 route segment config `runtime` / `dynamic`；
 // Route Handler 默认就是 Node.js runtime，POST 也不会被静态化，
@@ -48,57 +48,13 @@ export async function POST(request: Request): Promise<NextResponse> {
 
   try {
     const result = await runManualSync();
-
-    if (result.kind === "busy") {
-      return json(
-        {
-          ok: false,
-          reason: "busy",
-          retryAfterMs: result.retryAfterMs,
-          ...(result.runningRunId !== undefined
-            ? { runningRunId: result.runningRunId }
-            : {}),
-          error: result.message,
-        },
-        429,
-        { "Retry-After": String(retryAfterSeconds(result.retryAfterMs)) },
-      );
-    }
-
-    if (result.kind === "timeout") {
-      return json(
-        {
-          ok: false,
-          reason: "timeout",
-          error: result.message,
-          durationMs: result.durationMs,
-        },
-        504,
-      );
-    }
-
-    if (result.kind === "collector_failed") {
-      return json(
-        {
-          ok: false,
-          reason: "collector_failed",
-          error: result.message,
-          ...(result.detail ? { detail: result.detail } : {}),
-        },
-        500,
-      );
-    }
-
+    const mapped = syncResultToHttp(result);
     return json(
-      {
-        ok: result.ok,
-        status: result.status,
-        requests: result.requests,
-        failed: result.failed,
-        durationMs: result.durationMs,
-        error: result.ok ? null : result.error,
-      },
-      200,
+      mapped.body,
+      mapped.status,
+      mapped.retryAfterSeconds !== undefined
+        ? { "Retry-After": String(mapped.retryAfterSeconds) }
+        : undefined,
     );
   } catch (error) {
     if (error instanceof DbUnavailableError) {

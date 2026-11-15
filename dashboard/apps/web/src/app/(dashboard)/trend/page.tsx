@@ -5,7 +5,8 @@ import { AlertTriangle, CalendarRange, Info } from "lucide-react";
 import { CumulativeChart } from "@/components/charts/cumulative-chart";
 import { DailyAreaChart } from "@/components/charts/daily-area-chart";
 import { MonthlyBarChart } from "@/components/charts/monthly-bar-chart";
-import { DbErrorState, NoDataGuide, SectionEmpty } from "@/components/db-states";
+import { NoDataGuide, SectionEmpty } from "@/components/db-states";
+import { LoadErrorState } from "@/components/load-error-state";
 import { Heatmap } from "@/components/heatmap";
 import { Panel } from "@/components/panel";
 import { Skeleton } from "@/components/states";
@@ -100,7 +101,7 @@ async function TrendContent({
     return (
       <div className="space-y-6">
         {header}
-        <DbErrorState detail={result.detail} />
+        <LoadErrorState failure={result} />
       </div>
     );
   }

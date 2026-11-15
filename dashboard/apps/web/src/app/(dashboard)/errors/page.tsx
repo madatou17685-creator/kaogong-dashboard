@@ -3,7 +3,8 @@ import { io } from "next/cache";
 import { Suspense } from "react";
 import Link from "next/link";
 import { AlertTriangle, Info, Tags } from "lucide-react";
-import { DbErrorState, SectionEmpty } from "@/components/db-states";
+import { SectionEmpty } from "@/components/db-states";
+import { LoadErrorState } from "@/components/load-error-state";
 import { Panel } from "@/components/panel";
 import { EmptyState, Skeleton } from "@/components/states";
 import { PageHeader } from "@/components/ui/page-header";
@@ -335,7 +336,7 @@ async function ErrorsContent() {
       <div className="space-y-6">
         <Header />
         <ScopeNotice />
-        <DbErrorState detail={result.detail} />
+        <LoadErrorState failure={result} />
       </div>
     );
   }

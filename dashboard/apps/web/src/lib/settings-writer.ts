@@ -161,6 +161,10 @@ export function runSettingsWriter(
       );
     });
 
+    child.stdin.on("error", (error) => {
+      // 子进程提前退出时 stdin 可能 EPIPE；settle 一次，避免未处理错误。
+      finish(failure(`写入设置失败：${error.message}`));
+    });
     child.stdin.end(JSON.stringify(payload));
   });
 }

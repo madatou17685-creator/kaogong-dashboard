@@ -4,7 +4,7 @@
  * 顺序在调用方（manual-sync.ts）里严格执行：
  *   a. inFlight
  *   b. 60s 模块时间戳
- *   c. 查 sync_runs（running 10 分钟 / recent completed 60 秒）
+ *   c. 查 sync_runs（running 3 分钟 / recent completed 60 秒）
  *   d. 置位
  *   e. spawn
  *
@@ -12,8 +12,17 @@
  * recentRun: null 做本地判定，再查库后做一次远程判定，确保不会在
  * 查库期间被第二个请求穿透。
  */
+import type { DatabaseSync } from "node:sqlite";
+
 export const SYNC_DEBOUNCE_MS = 60_000;
-export const SYNC_STALE_RUN_MS = 10 * 60_000;
+
+/**
+ * running 的僵尸窗口。
+ *
+ * 必须与 `apps/collector/src/run-lock.ts` 的 `LOCK_STALE_MS` 保持同步：
+ * collector 每 30s 续 heartbeat，3 分钟没心跳才视为僵尸。
+ */
+export const SYNC_STALE_RUN_MS = 3 * 60_000;
 
 /** running 时给客户端的重试建议 */
 const RUNNING_RETRY_MS = 5_000;
@@ -22,6 +31,42 @@ export interface SyncGuardRun {
   id: number;
   status: string;
   startedAt: number;
+  /** collector 的心跳；旧行可能为 null，回退到 startedAt */
+  heartbeatAt?: number | null;
+}
+
+export function readRecentIncrementalRunFromDb(
+  db: DatabaseSync,
+  now: number,
+): SyncGuardRun | null {
+  const row = db
+    .prepare(
+      `SELECT id, status, started_at, heartbeat_at
+         FROM sync_runs
+        WHERE mode = 'incremental'
+          AND (
+            (status = 'running' AND COALESCE(heartbeat_at, started_at) > ?)
+            OR started_at > ?
+          )
+        ORDER BY id DESC LIMIT 1`,
+    )
+    .get(now - SYNC_STALE_RUN_MS, now - SYNC_DEBOUNCE_MS) as
+    | {
+        id: number;
+        status: string;
+        started_at: number;
+        heartbeat_at: number | null;
+      }
+    | undefined;
+
+  return row
+    ? {
+        id: row.id,
+        status: row.status,
+        startedAt: row.started_at,
+        heartbeatAt: row.heartbeat_at,
+      }
+    : null;
 }
 
 export type SyncGuardDecision =
@@ -67,19 +112,28 @@ export function evaluateSyncGuard(input: {
   }
 
   if (recentRun !== null) {
-    const age = now - recentRun.startedAt;
+    const heartbeatAt = recentRun.heartbeatAt ?? null;
+    const startedAge = now - recentRun.startedAt;
+    // running 用「最后一次心跳」判僵尸；completed 仍用 started_at 做 60s 防抖。
+    const activeAt =
+      recentRun.status === "running" &&
+      heartbeatAt !== null &&
+      heartbeatAt > recentRun.startedAt
+        ? heartbeatAt
+        : recentRun.startedAt;
+    const activeAge = now - activeAt;
     const running =
-      recentRun.status === "running" && age <= SYNC_STALE_RUN_MS;
+      recentRun.status === "running" && activeAge <= SYNC_STALE_RUN_MS;
 
-    // 查询本身已经按「running 10 分钟内 / 任意 run 60 秒内」过滤；
+    // 查询本身已经按「running 3 分钟内 / 任意 run 60 秒内」过滤；
     // 这里再判一次，防止调用方误传一条不匹配的行。
-    if (running || age < SYNC_DEBOUNCE_MS) {
+    if (running || startedAge < SYNC_DEBOUNCE_MS) {
       return {
         ok: false,
         reason: "busy",
         retryAfterMs: running
           ? RUNNING_RETRY_MS
-          : Math.max(0, SYNC_DEBOUNCE_MS - age),
+          : Math.max(0, SYNC_DEBOUNCE_MS - startedAge),
         ...(running ? { runningRunId: recentRun.id } : {}),
         message: running ? "同步正在进行" : "刚刚同步过，请稍后再试",
       };

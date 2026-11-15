@@ -6,8 +6,7 @@ import { PROJECT_ROOT } from "@kg/db";
 import { withReader } from "@/lib/db";
 import {
   evaluateSyncGuard,
-  SYNC_DEBOUNCE_MS,
-  SYNC_STALE_RUN_MS,
+  readRecentIncrementalRunFromDb,
 } from "@/lib/sync-guard";
 import type { SyncGuardRun } from "@/lib/sync-guard";
 
@@ -31,6 +30,8 @@ export type ManualSyncResult =
     }
   | {
       kind: "busy";
+      /** locked = collector 自己的互斥锁；busy = web 侧防抖/在跑 */
+      reason: "busy" | "locked";
       retryAfterMs: number;
       runningRunId?: number;
       message: string;
@@ -48,26 +49,7 @@ interface CollectorJson {
 }
 
 function readRecentIncrementalRun(now: number): SyncGuardRun | null {
-  return withReader((db) => {
-    const row = db
-      .prepare(
-        `SELECT id, status, started_at
-           FROM sync_runs
-          WHERE mode = 'incremental'
-            AND (
-              (status = 'running' AND started_at > ?)
-              OR started_at > ?
-            )
-          ORDER BY id DESC LIMIT 1`,
-      )
-      .get(now - SYNC_STALE_RUN_MS, now - SYNC_DEBOUNCE_MS) as
-      | { id: number; status: string; started_at: number }
-      | undefined;
-
-    return row
-      ? { id: row.id, status: row.status, startedAt: row.started_at }
-      : null;
-  });
+  return withReader((db) => readRecentIncrementalRunFromDb(db, now));
 }
 
 /**
@@ -193,6 +175,7 @@ function spawnCollector(): Promise<ManualSyncResult> {
       if (parsed.status === "locked") {
         finish({
           kind: "busy",
+          reason: "locked",
           retryAfterMs: 5_000,
           message: "同步正在进行",
         });
@@ -223,7 +206,7 @@ function spawnCollector(): Promise<ManualSyncResult> {
  * 严格按 a→e 执行，任何一步挡住都立即返回，不排队：
  *   a. inFlight
  *   b. 60s 模块时间戳
- *   c. sync_runs（running 10 分钟 / recent completed 60 秒）
+ *   c. sync_runs（running 3 分钟无心跳视为僵尸 / recent completed 60 秒）
  *   d. 置 lastStartedAt / inFlight
  *   e. spawn collector
  */
@@ -231,6 +214,7 @@ export async function runManualSync(): Promise<ManualSyncResult> {
   if (inFlight) {
     return {
       kind: "busy",
+      reason: "busy",
       retryAfterMs: 5_000,
       message: "同步正在进行",
     };
@@ -248,6 +232,7 @@ export async function runManualSync(): Promise<ManualSyncResult> {
   if (!local.ok) {
     return {
       kind: "busy",
+      reason: "busy",
       retryAfterMs: local.retryAfterMs,
       ...(local.runningRunId !== undefined
         ? { runningRunId: local.runningRunId }
@@ -256,7 +241,7 @@ export async function runManualSync(): Promise<ManualSyncResult> {
     };
   }
 
-  // c：一条 SQL 同时覆盖 running（10 分钟僵尸窗口）与 recent completed（60 秒）
+  // c：一条 SQL 同时覆盖 running（3 分钟心跳窗口）与 recent completed（60 秒）
   const recentRun = readRecentIncrementalRun(now);
   const remote = evaluateSyncGuard({
     now,
@@ -267,6 +252,7 @@ export async function runManualSync(): Promise<ManualSyncResult> {
   if (!remote.ok) {
     return {
       kind: "busy",
+      reason: "busy",
       retryAfterMs: remote.retryAfterMs,
       ...(remote.runningRunId !== undefined
         ? { runningRunId: remote.runningRunId }
