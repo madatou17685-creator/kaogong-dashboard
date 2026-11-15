@@ -23,6 +23,7 @@ import {
 } from "node:fs";
 import path from "node:path";
 import { PROJECT_ROOT } from "@kg/db";
+import { TUTORIAL_PROGRESS_SCHEMA_VERSION } from "../apps/web/src/lib/tutorial-learning.ts";
 
 interface Args {
   base: string;
@@ -291,9 +292,18 @@ window.__kgq = {
     button.click();
     return true;
   },
-  redo: function (index) {
+  redo: async function (index) {
     var card = this.card(index);
+    if (!card) return false;
     var button = this.button(card, "重做");
+    if (!button) {
+      // M39.4：M35.3 起重做收进 question-actions-menu，先开菜单再点。
+      var trigger = card.querySelector("[data-question-menu-trigger]");
+      if (!trigger) return false;
+      trigger.click();
+      await new Promise(function (resolve) { setTimeout(resolve, 120); });
+      button = this.button(card, "重做");
+    }
     if (!button) return false;
     button.click();
     return true;
@@ -511,7 +521,7 @@ async function runStorage(cdp: Cdp, steps: Step[]): Promise<void> {
   steps.push(step);
   const progress = await readProgress(cdp);
   checkTrue(step, "存在 shuliang 进度", progress !== null);
-  check(step, "schemaVersion", progress?.schemaVersion, 2);
+  check(step, "schemaVersion", progress?.schemaVersion, TUTORIAL_PROGRESS_SCHEMA_VERSION);
   check(step, "lastPageId", progress?.lastPageId, "shuliang-c13-p4");
 }
 

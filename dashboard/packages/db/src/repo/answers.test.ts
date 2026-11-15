@@ -10,6 +10,7 @@ import assert from "node:assert/strict";
 import { openTestDb } from "../testing.ts";
 import {
   DETAIL_ABSENT_RETRY_MS,
+  applyDetailAnswers,
   listPendingDetails,
   markDetailFetched,
 } from "./answers.ts";
@@ -141,6 +142,104 @@ test("listPendingDetails: updated_time 相同时按 exercise_id DESC", () => {
 
     const ids = listPendingDetails(db, { now: NOW }).map((r) => r.exercise_id);
     assert.deepEqual(ids, [20, 10]);
+  } finally {
+    db.close();
+  }
+});
+
+function seedAnswer(
+  db: ReturnType<typeof openTestDb>,
+  sessionId: number,
+  questionId: number,
+  timeSec: number | null,
+  choice = "A",
+): void {
+  db.prepare(
+    `INSERT INTO answers (session_id, question_id, choice, correct, answer_status, time_sec)
+     VALUES (?, ?, ?, 1, 1, ?)`,
+  ).run(sessionId, questionId, choice, timeSec);
+}
+
+test("applyDetailAnswers: 只更新已存在行，orphan 计数且不新增行", () => {
+  const db = openTestDb();
+  try {
+    seedSession(db, { id: 1 });
+    seedAnswer(db, 1, 101, 5, "A");
+    seedAnswer(db, 1, 102, 7, "B");
+
+    const result = applyDetailAnswers(db, 1, [
+      {
+        questionId: 101,
+        answer: { choice: "C" },
+        questionIndex: 2,
+        time: 10,
+        flag: 1,
+      },
+      { questionId: 999, time: 30 },
+    ]);
+
+    assert.deepEqual(result, { updated: 1, orphanEntries: 1, timedRows: 1 });
+    const rows = db
+      .prepare(
+        `SELECT question_id, question_index, choice, time_sec, flag
+           FROM answers WHERE session_id = 1 ORDER BY question_id`,
+      )
+      .all() as unknown as Array<{
+      question_id: number;
+      question_index: number | null;
+      choice: string | null;
+      time_sec: number | null;
+      flag: number;
+    }>;
+    assert.equal(rows.length, 2);
+    assert.deepEqual({ ...rows[0] }, {
+      question_id: 101,
+      question_index: 2,
+      choice: "C",
+      time_sec: 10,
+      flag: 1,
+    });
+    assert.deepEqual({ ...rows[1] }, {
+      question_id: 102,
+      question_index: null,
+      choice: "B",
+      time_sec: 7,
+      flag: 0,
+    });
+    const orphan = db
+      .prepare("SELECT COUNT(*) AS n FROM answers WHERE question_id = 999")
+      .get() as { n: number };
+    assert.equal(orphan.n, 0);
+  } finally {
+    db.close();
+  }
+});
+
+test("applyDetailAnswers: 空 entries 不改变已有行", () => {
+  const db = openTestDb();
+  try {
+    seedSession(db, { id: 1 });
+    seedAnswer(db, 1, 101, 30);
+
+    const result = applyDetailAnswers(db, 1, []);
+    assert.deepEqual(result, { updated: 0, orphanEntries: 0, timedRows: 0 });
+
+    const row = db
+      .prepare(
+        "SELECT question_index, choice, time_sec, flag FROM answers WHERE session_id = 1 AND question_id = 101",
+      )
+      .get() as {
+      question_index: number | null;
+      choice: string | null;
+      time_sec: number | null;
+      flag: number;
+    };
+    assert.deepEqual({ ...row }, {
+      question_index: null,
+      choice: "A",
+      time_sec: 30,
+      flag: 0,
+    });
   } finally {
     db.close();
   }

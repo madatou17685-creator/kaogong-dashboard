@@ -408,6 +408,9 @@ async function main(): Promise<void> {
     });
     const cdp = new Cdp(ws);
     await cdp.send("Page.enable");
+    // M39.4：隐藏 target 的同一修复（见 e2e-lunzheng）。
+    await cdp.send("Emulation.setFocusEmulationEnabled", { enabled: true });
+    await cdp.send("Page.setWebLifecycleState", { state: "active" });
     await cdp.send("Runtime.enable");
     await cdp.send("Network.enable");
 

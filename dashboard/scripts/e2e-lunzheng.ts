@@ -1048,6 +1048,10 @@ async function main(): Promise<void> {
     const cdp = new Cdp(ws);
 
     await cdp.send("Page.enable");
+    // M39.4：/json/new 开出的第二个 tab 默认 visibilityState=hidden，
+    // 浏览器节流会让动态 import/hydration 不跑；显式激活并启用焦点模拟。
+    await cdp.send("Emulation.setFocusEmulationEnabled", { enabled: true });
+    await cdp.send("Page.setWebLifecycleState", { state: "active" });
     await cdp.send("Runtime.enable");
     await cdp.send("Emulation.setDeviceMetricsOverride", {
       width: VIEWPORT.width,

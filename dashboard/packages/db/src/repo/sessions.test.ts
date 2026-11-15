@@ -11,6 +11,7 @@ import {
   REPORT_ABSENT_RETRY_MS,
   applyReport,
   listPendingReports,
+  upsertHistoryRows,
 } from "./sessions.ts";
 
 /** 固定基准时间；所有相对时间都从它算，测试可复现 */
@@ -131,6 +132,83 @@ test("listPendingReports: updated_time 相同时按 exercise_id DESC", () => {
 
     const ids = listPendingReports(db, { now: NOW }).map((r) => r.exercise_id);
     assert.deepEqual(ids, [20, 10]);
+  } finally {
+    db.close();
+  }
+});
+
+test("upsertHistoryRows: 同页重复 exerciseId 去重；0→1 清失败标记", () => {
+  const db = openTestDb();
+  try {
+    const base = {
+      exerciseId: 1,
+      exerciseKey: "key-1",
+      sheetName: "第一场",
+      sheetType: 3,
+      status: 0,
+      updatedTime: NOW - 86_400_000,
+      questionCount: 10,
+    };
+
+    const first = upsertHistoryRows(db, [
+      base,
+      { ...base, sheetName: "重复行（应丢弃）" },
+    ]);
+    assert.deepEqual(first, {
+      received: 2,
+      inserted: 1,
+      updated: 0,
+      deduped: 1,
+    });
+    const kept = db
+      .prepare("SELECT name, status FROM sessions WHERE exercise_id = 1")
+      .get() as { name: string; status: number };
+    assert.equal(kept.name, "第一场");
+    assert.equal(kept.status, 0);
+
+    // 模拟上一轮采集留下的失败标记
+    db.prepare(
+      `UPDATE sessions
+          SET report_status = 'absent', report_attempts = 3,
+              report_last_tried_at = ?, detail_status = 'error',
+              detail_attempts = 2, detail_last_tried_at = ?
+        WHERE exercise_id = 1`,
+    ).run(NOW - 60_000, NOW - 60_000);
+
+    const second = upsertHistoryRows(db, [
+      { ...base, sheetName: "第一场（已完成）", status: 1 },
+    ]);
+    assert.deepEqual(second, {
+      received: 1,
+      inserted: 0,
+      updated: 1,
+      deduped: 0,
+    });
+
+    const healed = db
+      .prepare(
+        `SELECT status, report_status, report_attempts, report_last_tried_at,
+                detail_status, detail_attempts, detail_last_tried_at
+           FROM sessions WHERE exercise_id = 1`,
+      )
+      .get() as unknown as {
+      status: number;
+      report_status: string | null;
+      report_attempts: number;
+      report_last_tried_at: number | null;
+      detail_status: string | null;
+      detail_attempts: number;
+      detail_last_tried_at: number | null;
+    };
+    assert.deepEqual({ ...healed }, {
+      status: 1,
+      report_status: null,
+      report_attempts: 0,
+      report_last_tried_at: null,
+      detail_status: null,
+      detail_attempts: 0,
+      detail_last_tried_at: null,
+    });
   } finally {
     db.close();
   }
