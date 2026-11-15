@@ -13,15 +13,23 @@ export interface CheckResult {
   detail: string;
   /** 失败时的可复现命令（只在 !ok 时输出） */
   repro?: string;
-  /** 因前置内容缺失而跳过；不计失败，也不计 passed */
+  /** 因前置内容缺失而跳过；默认不计通过，需 --allow-skip=<组> 显式放行 */
   skipped?: boolean;
 }
+
+/** 断言模式（M39.1）：
+ *  - live：读生产库/实时接口，只断言不变量，默认；
+ *  - frozen：只在 verify 创建的合成 fixture 库上跑，锁公式与口径。
+ */
+export type CheckMode = "frozen" | "live";
 
 /** 一条断言 */
 export interface Check {
   /** 形如 RPT-01。一旦分配永不复用 */
   id: string;
   name: string;
+  /** 默认 live；frozen 只在 fixture 库上跑 */
+  mode?: CheckMode;
   run: () => Promise<CheckResult>;
 }
 

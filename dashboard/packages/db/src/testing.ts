@@ -15,3 +15,17 @@ export function openTestDb(): DatabaseSync {
   applyMigrations(db, { quiet: true });
   return db;
 }
+
+/**
+ * 打开一个已应用全部迁移的文件库（M39.1 frozen fixture 用）。
+ *
+ * 与 openTestDb 的区别只有存储位置：verify 需要把 DB_PATH 指向文件，
+ * 让生产读取路径（openReader）真正走一遍只读打开。调用方负责 close()。
+ */
+export function openFileTestDb(file: string): DatabaseSync {
+  const db = new DatabaseSync(file, {
+    enableForeignKeyConstraints: true,
+  });
+  applyMigrations(db, { quiet: true });
+  return db;
+}
