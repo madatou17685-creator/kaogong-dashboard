@@ -857,3 +857,32 @@ dataAsOf = MAX(sync_runs.finished_at)
 `packages/db/src/queries/projection.ts`、`apps/web/src/lib/queries/{overview,plan}.ts`、
 `scripts/checks/{report,snapshot,m4,metrics,types}.ts`。
 **参考**：ADR [D1](#d1)、[D2](#d2)、[D29](#d29)、[D30](#d30)。
+
+---
+
+<a id="d32"></a>
+
+## D32. M39 验收基线重置：exact → frozen/live
+
+> 日期：2026-11-16。本决策只改**验收体系**，不改任何产品口径、查询公式或 schema。
+
+**背景**：M38 结束时 verify 仍是 44 条「精确值」红（RPT-08 在用户把粉笔报告切回江苏A后自愈，实际为 43 条）。这些断言混了三类东西：数据增长（sessions/answers/题量）、报告口径（live 池与快照）、冻结日期/ID（asOf、exerciseId、today）。结果是「真回归」和「数据每天增长」无法区分。
+
+**决定**：
+
+1. **live 只断言不变量**：数量只锁 `>0`、排序/包含关系、范围（0–100、0–1）、守恒（分组和 = 总数、模块和 = 窗口合计）、逐场对账（mismatch=0）。数据增长不再让 live 变红。
+2. **精确公式/口径进 frozen**：新增 `scripts/checks/frozen.ts` 的 FRZ-01..05，只在 `verify --mode=frozen` 创建的 `/tmp/kg-verify-frozen-<pid>.db` 上跑；fixture 是 `scripts/fixtures/frozen-seed.sql`，期望值全部手推：
+   - FRZ-01 完成/未完成/弃卷 = 3/6、3/6、2/6（弃卷 cutoff 按 7 天）。
+   - FRZ-02 total/completed/uncompleted/abandoned = 6/3/3/2；exams/valid = 2/2。
+   - FRZ-03 `[10,20,30,40,50]` → median 30、P90 46（线性插值 `idx=3.6`）。
+   - FRZ-04 14 天 ×（10 answered / 7 correct / 600s）= 140/98/8400。
+   - FRZ-05 错题负债 = active 3 / snapshot.answer_count 30 = 10%。
+3. **mode 元数据**：`Check.mode?: "frozen" | "live"`，默认 live；`verify --mode=all|frozen|live`，默认 all，先按 mode 再按 `--only` 过滤。JSON 每行带 `mode`，summary 分 `frozen` / `live`。
+4. **RPT-08 不降级**：保持「`report.userQuiz.name === loadActiveBlueprint().name`」。当前 active = 江苏省考（A类），报告也是同名。禁止改成恒真或删除。
+5. **快照有意不刷新**：本地最新 `report_snapshots` 仍是 2026-10-30 江苏A（3230/2305/68.2950），live 报告已到 3245/2318/69.0076。RPT-02/07 只做 0–100 + 与快照 ±5pt 的量级校验；快照精确值仍由 SNP 组锁。若未来刷新快照，SNP/M2/M4 的旧精确值必须按 M39 规则统一转 invariant/frozen，不能直接改期望值。
+6. **skipped 默认失败**：`ok = failed===0 && 未放行 skipped===0`；只有 `--allow-skip=TUT,YAN` 才放行对应组前缀。门禁不再把「内容缺失」当通过。
+7. **门禁退出条件**：a11y 合并全部计数（含 largeFailures / 缺 alt / 缺 caption/scope / 重复 id / 无名控件）；screenshots 的 pass 追加错误文本与阅读器 article；perf 用 `PERF_BUDGET`（TTFB 800ms / LCP 3000ms / reader 900KB），默认 `--gate`。
+
+**影响**：verify 从 386/429（43 failed）变为 **434/434（0 failed / 0 skipped）**。live 断言的价值从「记住昨天的数字」变成「发现结构/一致性回归」；公式与口径由 frozen fixture 以可手推的固定样本锁死。
+
+**不做**：不刷新 report snapshot；不改任何查询/产品行为；不改 schema；不把 RPT-08 改成恒真。
