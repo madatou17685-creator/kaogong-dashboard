@@ -9,6 +9,7 @@
 import { DatabaseSync } from "node:sqlite";
 import {
   guardReportTree,
+  guardWrongTree,
   inspectReportTree,
 } from "../../apps/collector/src/payload-guards.ts";
 import { openReadOnlyDb, sqlCmd } from "./types.ts";
@@ -133,6 +134,28 @@ export const collectorGroup: CheckGroup = {
             verdict.ok ? "通过（不应通过）" : `失败：${reason}`
           }`,
           repro: reproOf("COL-04"),
+        };
+      },
+    },
+    {
+      id: "COL-06",
+      name: "错题树交叉校验必须失败",
+      run: async () => {
+        // 848 唯一题 vs 接口 849：一旦放行，未出现的那 1 道会被 miss+1，
+        // 连续两天就 cleared_at（错题生命周期不可逆）。
+        const verdict = guardWrongTree({
+          flatCount: 848,
+          tagCount: 3451,
+          apiCount: 849,
+          previousActiveCount: 849,
+        });
+        const reason = verdict.ok ? "" : verdict.reason;
+        return {
+          ok: !verdict.ok && reason.includes("不一致") && reason.includes("apiCount=849"),
+          detail: verdict.ok
+            ? "通过（不应通过）"
+            : `失败：${reason}`,
+          repro: reproOf("COL-06"),
         };
       },
     },

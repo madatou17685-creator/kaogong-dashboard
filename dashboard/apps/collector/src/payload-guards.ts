@@ -47,6 +47,13 @@ export interface ReportTreeStats {
  * 提前在这里判成「不可解析」，比在事务里崩掉更可读。
  */
 export function inspectReportTree(nodes: readonly unknown[]): ReportTreeStats {
+  // 非数组输入（接口偶尔会回对象 / 字符串）不抛错，按「一个节点都解析不出来」处理。
+  // 调用方的契约是「拿 stats 去 guard」，而不是「先 try/catch 再 guard」；
+  // 类型上已经要求数组，这里是运行期兜底。
+  if (!Array.isArray(nodes)) {
+    return { flatCount: 0, depth0Count: 0, duplicateIds: 0 };
+  }
+
   const ids = new Set<number>();
   let flatCount = 0;
   let duplicateIds = 0;
@@ -138,17 +145,25 @@ export interface WrongTreeStats {
  * 两者都拿不到（库为空且计数失败）才放行（首次导入）。
  */
 export function guardWrongTree(stats: WrongTreeStats): GuardResult {
+  const ctx =
+    `apiCount=${stats.apiCount === null ? "null" : stats.apiCount}` +
+    ` flatCount=${stats.flatCount}` +
+    ` previousActiveCount=${stats.previousActiveCount}`;
+
   if (stats.flatCount <= 0) {
-    return { ok: false, reason: "错题树非空但没有任何可解析的 questionId" };
+    return { ok: false, reason: `错题树非空但没有任何可解析的 questionId（${ctx}）` };
   }
   if (stats.tagCount <= 0) {
-    return { ok: false, reason: "错题树没有任何多标签成员，疑似部分树" };
+    return {
+      ok: false,
+      reason: `错题树没有任何多标签成员，疑似部分树（tagCount=0 ${ctx}）`,
+    };
   }
   if (stats.apiCount !== null) {
     if (stats.apiCount !== stats.flatCount) {
       return {
         ok: false,
-        reason: `接口总数 ${stats.apiCount} 与解析出的唯一题数 ${stats.flatCount} 不一致`,
+        reason: `接口总数与解析出的唯一题数不一致（${ctx}）`,
       };
     }
     return { ok: true };
@@ -159,7 +174,7 @@ export function guardWrongTree(stats: WrongTreeStats): GuardResult {
   ) {
     return {
       ok: false,
-      reason: `计数接口不可用，且唯一题数从 ${stats.previousActiveCount} 降到 ${stats.flatCount}（<50%）`,
+      reason: `计数接口不可用（apiCount=null），且唯一题数腰斩（${ctx}，阈值 ${stats.previousActiveCount * SHRINK_RATIO}）`,
     };
   }
   return { ok: true };

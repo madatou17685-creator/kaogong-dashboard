@@ -9,6 +9,7 @@ import assert from "node:assert/strict";
 import { flattenReportTree } from "@kg/db";
 import {
   guardReportTree,
+  guardWrongTree,
   inspectReportTree,
 } from "./payload-guards.ts";
 
@@ -131,6 +132,14 @@ test("guardReportTree: 6 个一级节点但子节点全为 null → 收缩规则
   assert.match(verdict.ok ? "" : verdict.reason, /从 371 降到 6/);
 });
 
+test("inspectReportTree: 非数组输入不抛错，按 0 节点处理", () => {
+  // 接口偶尔回对象 / 字符串。契约是「拿 stats 去 guard」，不是「先 try/catch」。
+  for (const bad of [{}, "x", 42, true] as const) {
+    const stats = inspectReportTree(bad as never);
+    assert.deepEqual(stats, { flatCount: 0, depth0Count: 0, duplicateIds: 0 });
+  }
+});
+
 test("inspectReportTree.flatCount 与 flattenReportTree 的产出一致", () => {
   const tree = sixModules();
   const stats = inspectReportTree(tree);
@@ -138,4 +147,86 @@ test("inspectReportTree.flatCount 与 flattenReportTree 的产出一致", () => 
     tree as unknown as Parameters<typeof flattenReportTree>[0],
   );
   assert.equal(stats.flatCount, flat.length);
+});
+
+// ---------------------------------------------------------------------------
+// M36.2 错题树
+// ---------------------------------------------------------------------------
+
+test("guardWrongTree: apiCount 与唯一题数相等 → 通过", () => {
+  assert.deepEqual(
+    guardWrongTree({ flatCount: 849, tagCount: 3451, apiCount: 849, previousActiveCount: 849 }),
+    { ok: true },
+  );
+});
+
+test("guardWrongTree: apiCount=849 / flat=848 → 失败且三个数都在文案里", () => {
+  const verdict = guardWrongTree({
+    flatCount: 848,
+    tagCount: 3451,
+    apiCount: 849,
+    previousActiveCount: 849,
+  });
+  assert.equal(verdict.ok, false);
+  const reason = verdict.ok ? "" : verdict.reason;
+  assert.match(reason, /不一致/);
+  assert.match(reason, /apiCount=849/);
+  assert.match(reason, /flatCount=848/);
+  assert.match(reason, /previousActiveCount=849/);
+});
+
+test("guardWrongTree: apiCount=null 且库内 849 → 解析出 100 必须失败", () => {
+  const verdict = guardWrongTree({
+    flatCount: 100,
+    tagCount: 400,
+    apiCount: null,
+    previousActiveCount: 849,
+  });
+  assert.equal(verdict.ok, false);
+  const reason = verdict.ok ? "" : verdict.reason;
+  assert.match(reason, /apiCount=null/);
+  assert.match(reason, /flatCount=100/);
+  assert.match(reason, /previousActiveCount=849/);
+});
+
+test("guardWrongTree: apiCount=null / flat=0 → 失败", () => {
+  const verdict = guardWrongTree({
+    flatCount: 0,
+    tagCount: 0,
+    apiCount: null,
+    previousActiveCount: 0,
+  });
+  assert.equal(verdict.ok, false);
+});
+
+test("guardWrongTree: apiCount=null / 空库 / flat=1 → 通过（首次导入）", () => {
+  assert.deepEqual(
+    guardWrongTree({ flatCount: 1, tagCount: 1, apiCount: null, previousActiveCount: 0 }),
+    { ok: true },
+  );
+});
+
+test("guardWrongTree: apiCount=null / 库内 849 / flat=425（恰好 50%）→ 通过", () => {
+  assert.deepEqual(
+    guardWrongTree({ flatCount: 425, tagCount: 1700, apiCount: null, previousActiveCount: 849 }),
+    { ok: true },
+  );
+});
+
+test("guardWrongTree: apiCount=null / 库内 849 / flat=424 → 失败", () => {
+  assert.equal(
+    guardWrongTree({ flatCount: 424, tagCount: 1700, apiCount: null, previousActiveCount: 849 }).ok,
+    false,
+  );
+});
+
+test("guardWrongTree: tagCount=0 → 失败", () => {
+  const verdict = guardWrongTree({
+    flatCount: 849,
+    tagCount: 0,
+    apiCount: 849,
+    previousActiveCount: 849,
+  });
+  assert.equal(verdict.ok, false);
+  assert.match(verdict.ok ? "" : verdict.reason, /多标签成员/);
 });
