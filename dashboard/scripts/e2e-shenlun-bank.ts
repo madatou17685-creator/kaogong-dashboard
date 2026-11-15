@@ -173,6 +173,60 @@ async function waitForCondition(
   return false;
 }
 
+/**
+ * 内容就绪等待（M38.3 loading 骨架之后）：
+ * 轮询稳定选择器，超时打印 url / selector / 已等待时长后返回 false。
+ */
+async function waitForSelector(
+  cdp: Cdp,
+  selector: string,
+  label: string,
+  timeoutMs = 10_000,
+): Promise<boolean> {
+  return waitForExpression(
+    cdp,
+    `!!document.querySelector(${JSON.stringify(selector)})`,
+    `${label} selector=${selector}`,
+    timeoutMs,
+  );
+}
+
+/** 等元素出现且可见（offsetParent 非空），用于移动端抽屉触发按钮。 */
+async function waitForVisibleSelector(
+  cdp: Cdp,
+  selector: string,
+  label: string,
+  timeoutMs = 10_000,
+): Promise<boolean> {
+  return waitForExpression(
+    cdp,
+    `(() => {
+      const el = document.querySelector(${JSON.stringify(selector)});
+      return el instanceof HTMLElement && el.offsetParent !== null;
+    })()`,
+    `${label} selector=${selector} visible`,
+    timeoutMs,
+  );
+}
+
+async function waitForExpression(
+  cdp: Cdp,
+  expression: string,
+  label: string,
+  timeoutMs: number,
+): Promise<boolean> {
+  const start = Date.now();
+  while (Date.now() - start < timeoutMs) {
+    if (await evaluate<boolean>(cdp, expression)) return true;
+    await sleep(100);
+  }
+  const url = await evaluate<string>(cdp, "location.href");
+  console.error(
+    `[wait] timeout ${label}: url=${url} waited=${Date.now() - start}ms`,
+  );
+  return false;
+}
+
 async function waitForChrome(userDataDir: string): Promise<number> {
   const portFile = path.join(userDataDir, "DevToolsActivePort");
   for (let i = 0; i < 150; i += 1) {
@@ -736,6 +790,11 @@ async function main(): Promise<void> {
       steps.push(step);
       await setViewport(cdp, 390, 844, 2);
       checkTrue(step, "打开单题", await navigate(cdp, args.base, QUESTION_PATH));
+      await waitForVisibleSelector(
+        cdp,
+        "[data-shenlun-material-trigger]",
+        "移动端材料触发按钮",
+      );
       const triggerVisible = await evaluate<boolean>(
         cdp,
         `(() => {
@@ -871,6 +930,11 @@ async function main(): Promise<void> {
         `new Set([...document.querySelectorAll('a[href^="/shenlun/papers/"]')].map((a) => a.getAttribute("href"))).size`,
       );
       check(step, "整卷数", paperCount, 10);
+      await waitForSelector(
+        cdp,
+        'a[href="/shenlun/papers/jiangsu-a-2024"]',
+        "整卷列表 2024 卷",
+      );
       checkTrue(
         step,
         "打开 2024 卷",
@@ -884,6 +948,11 @@ async function main(): Promise<void> {
           `location.pathname === "/shenlun/papers/jiangsu-a-2024"`,
           10_000,
         ),
+      );
+      await waitForSelector(
+        cdp,
+        'a[href="/shenlun/q/jiangsu-a-2024/q3"]',
+        "2024 卷题目列表",
       );
       checkTrue(
         step,

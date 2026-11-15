@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { scrollIntoViewSafe } from "@/lib/motion";
 import { ChevronDown } from "lucide-react";
 import { useTutorialProgress } from "@/components/tutorial/use-tutorial-progress";
 import {
@@ -102,7 +103,7 @@ export function PageLearningStatus({
       `tutorial-block-${summary.nextBlockId}`,
     );
     if (!target) return;
-    target.scrollIntoView({ behavior: "smooth", block: "start" });
+    scrollIntoViewSafe(target, { block: "start" });
     if (!target.hasAttribute("tabindex")) {
       target.setAttribute("tabindex", "-1");
     }

@@ -77,7 +77,7 @@ export function PdfPageBlock({
           <span className="inline-flex shrink-0 items-center gap-1 rounded-md border border-line px-1.5 py-0.5 text-2xs text-muted">
             展开
             <ChevronDown
-              className="size-3 transition-transform group-open:rotate-180"
+              className="size-3 transition-transform motion-reduce:transition-none group-open:rotate-180"
               aria-hidden
             />
           </span>

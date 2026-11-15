@@ -13,7 +13,7 @@ export function AccordionBlock({ block }: { block: RawAccordionBlock }) {
           className="group rounded-card border border-line bg-surface px-4 py-3"
         >
           <summary className="cursor-pointer list-none text-sm font-medium text-ink">
-            <span className="mr-2 inline-block text-accent transition-transform group-open:rotate-90">
+            <span className="mr-2 inline-block text-accent transition-transform motion-reduce:transition-none group-open:rotate-90">
               ›
             </span>
             {item.title}

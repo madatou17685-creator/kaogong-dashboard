@@ -327,7 +327,7 @@ export function AppShell({
         id="desktop-sidebar"
         data-shell-chrome
         className={cn(
-          "sticky top-0 hidden h-dvh shrink-0 flex-col overflow-hidden border-r border-line bg-canvas transition-[width] duration-150 lg:flex",
+          "sticky top-0 hidden h-dvh shrink-0 flex-col overflow-hidden border-r border-line bg-canvas transition-[width] duration-150 motion-reduce:transition-none lg:flex",
           sidebarCollapsed ? "w-16" : "w-[236px]",
         )}
       >

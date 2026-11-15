@@ -437,7 +437,7 @@ window.__kgE2E = {
     return true;
   },
   dialog: function () {
-    var el = document.querySelector('[role="dialog"][aria-modal="true"]');
+    var el = document.querySelector('dialog[open][data-pdf-viewer]');
     return el
       ? { open: true, label: el.getAttribute("aria-label") }
       : { open: false, label: null };
@@ -474,6 +474,27 @@ function checkTrue(step: Step, name: string, actual: boolean): void {
   if (actual !== true) step.pass = false;
 }
 
+async function waitForInteractiveBlocks(
+  cdp: Cdp,
+  label: string,
+): Promise<boolean> {
+  const expression = `(() => {
+    const structure = document.querySelectorAll('[data-block-type="argument-structure"] [role="group"]').length;
+    const sort = document.querySelectorAll('[data-block-type="argument-sort"] [role="group"]').length;
+    return structure > 0 && sort > 0;
+  })()`;
+  const start = Date.now();
+  while (Date.now() - start < 10_000) {
+    if (await evaluate<boolean>(cdp, expression)) return true;
+    await sleep(100);
+  }
+  const url = await evaluate<string>(cdp, "location.href");
+  console.error(
+    `[wait] timeout ${label}: url=${url} selector=[data-block-type] role=group waited=${Date.now() - start}ms`,
+  );
+  return false;
+}
+
 async function navigate(cdp: Cdp, base: string, pagePath: string): Promise<void> {
   const loaded = waitForEvent(cdp, "Page.loadEventFired", 20_000);
   await cdp.send("Page.navigate", { url: `${base}${pagePath}?e2e=1` });
@@ -484,7 +505,7 @@ async function navigate(cdp: Cdp, base: string, pagePath: string): Promise<void>
     "document.querySelector('[data-reader-toolbar]') !== null",
     10_000,
   );
-  await sleep(600);
+  await waitForInteractiveBlocks(cdp, `navigate ${pagePath}`);
 }
 
 async function reload(cdp: Cdp): Promise<void> {
@@ -497,7 +518,7 @@ async function reload(cdp: Cdp): Promise<void> {
     "document.querySelector('[data-reader-toolbar]') !== null",
     10_000,
   );
-  await sleep(700);
+  await waitForInteractiveBlocks(cdp, "reload");
 }
 
 async function clearProgress(cdp: Cdp): Promise<void> {

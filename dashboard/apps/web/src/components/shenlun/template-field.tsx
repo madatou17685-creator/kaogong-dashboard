@@ -95,7 +95,7 @@ export function TemplateField({
           data-shenlun-template-field={field.id}
           rows={2}
           placeholder={field.example}
-          className="mt-1 w-full resize-y rounded-md border border-line bg-surface-2 px-2 py-1.5 text-xs leading-5 text-ink outline-none focus:border-accent/60"
+          className="mt-1 w-full resize-y rounded-md border border-line bg-surface-2 px-2 py-1.5 text-xs leading-5 text-ink focus:border-accent/60"
         />
       ) : (
         <input
@@ -104,7 +104,7 @@ export function TemplateField({
           onChange={(event) => onChange(event.target.value)}
           data-shenlun-template-field={field.id}
           placeholder={field.example}
-          className="mt-1 min-h-9 w-full rounded-md border border-line bg-surface-2 px-2 text-xs text-ink outline-none focus:border-accent/60"
+          className="mt-1 min-h-9 w-full rounded-md border border-line bg-surface-2 px-2 text-xs text-ink focus:border-accent/60"
         />
       )}
       <p className="mt-1 text-2xs leading-4 text-subtle">{field.hint}</p>
@@ -115,7 +115,7 @@ export function TemplateField({
           onChange={(event) => onBasisChange(event.target.value)}
           data-shenlun-template-basis={field.id}
           placeholder="材料依据（可选）：如 m7-p3 / 材料 7 第 3 段"
-          className="mt-1 min-h-8 w-full rounded-md border border-line bg-surface px-2 text-2xs text-muted outline-none focus:border-accent/60"
+          className="mt-1 min-h-8 w-full rounded-md border border-line bg-surface px-2 text-2xs text-muted focus:border-accent/60"
         />
       ) : null}
 

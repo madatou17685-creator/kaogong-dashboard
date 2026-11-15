@@ -243,7 +243,7 @@ function KeypointDrawerPanel({
         className={cn(
           "fixed inset-y-0 right-0 z-50 flex h-dvh w-[min(92vw,480px)] flex-col",
           "border-l border-line bg-surface",
-          "transition-transform duration-200 ease-out",
+          "transition-transform duration-200 ease-out motion-reduce:transition-none",
           isOpen ? "translate-x-0" : "translate-x-full",
         )}
       >

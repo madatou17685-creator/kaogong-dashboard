@@ -30,7 +30,7 @@ export interface QuestionCardProps {
 }
 
 const inputClass =
-  "w-full min-h-11 rounded-lg border border-line bg-surface px-3 py-2 text-right text-xl num text-ink outline-none focus-visible:border-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent disabled:opacity-60";
+  "w-full min-h-11 rounded-lg border border-line bg-surface px-3 py-2 text-right text-xl num text-ink focus-visible:border-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent disabled:opacity-60";
 
 function Fraction({
   numerator,

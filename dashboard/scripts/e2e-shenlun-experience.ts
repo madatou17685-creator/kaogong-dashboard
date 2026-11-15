@@ -192,6 +192,32 @@ async function waitForCondition(
   return false;
 }
 
+/** 内容就绪等待：轮询稳定选择器，超时打印 url / selector / 已等待时长。 */
+async function waitForSelector(
+  cdp: Cdp,
+  selector: string,
+  label: string,
+  timeoutMs = 10_000,
+): Promise<boolean> {
+  const start = Date.now();
+  while (Date.now() - start < timeoutMs) {
+    if (
+      await evaluate<boolean>(
+        cdp,
+        `!!document.querySelector(${JSON.stringify(selector)})`,
+      )
+    ) {
+      return true;
+    }
+    await sleep(100);
+  }
+  const url = await evaluate<string>(cdp, "location.href");
+  console.error(
+    `[wait] timeout ${label}: url=${url} selector=${selector} waited=${Date.now() - start}ms`,
+  );
+  return false;
+}
+
 async function waitForChrome(userDataDir: string): Promise<number> {
   const portFile = path.join(userDataDir, "DevToolsActivePort");
   for (let i = 0; i < 150; i += 1) {
@@ -879,6 +905,11 @@ async function main(): Promise<void> {
           'document.querySelector("[data-tutorial-question]") !== null',
           10_000,
         ),
+      );
+      await waitForSelector(
+        cdp,
+        '[data-shenlun-ready="true"]',
+        "slm-10 自测卡就绪",
       );
       checkTrue(
         step,
@@ -1681,7 +1712,7 @@ async function main(): Promise<void> {
           cdp,
           `(() => {
             const select = document.querySelector("[data-review-tutorial-filter]");
-            const active = document.querySelector('[role="tab"][aria-selected="true"]');
+            const active = document.querySelector('[data-review-tab][aria-pressed="true"]');
             return select instanceof HTMLSelectElement &&
               select.value === "shenlun-fangfa" &&
               (active?.textContent || "").includes("我的笔记");

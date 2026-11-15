@@ -234,7 +234,7 @@ export function EssayTrainTemplatePanel({
               value={templateId}
               onChange={(event) => selectTemplate(event.target.value)}
               data-shenlun-essay-train-template
-              className="min-h-10 rounded-md border border-line bg-surface-2 px-2 text-xs text-ink outline-none focus:border-accent/60"
+              className="min-h-10 rounded-md border border-line bg-surface-2 px-2 text-xs text-ink focus:border-accent/60"
             >
               {SHENLUN_TEMPLATES.map((item) => (
                 <option key={item.templateId} value={item.templateId}>

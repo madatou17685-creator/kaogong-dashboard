@@ -13,15 +13,18 @@ export function Progress({
   tone?: "accent" | "positive" | "warning";
   className?: string;
 }) {
-  const pct = Math.max(0, Math.min(100, (value / max) * 100));
+  const safeMax = Number.isFinite(max) && max > 0 ? max : 100;
+  const safeValue = Number.isFinite(value) ? value : 0;
+  const clamped = Math.max(0, Math.min(safeMax, safeValue));
+  const pct = (clamped / safeMax) * 100;
 
   return (
     <div
       role="progressbar"
       aria-label={label}
-      aria-valuenow={value}
+      aria-valuenow={clamped}
       aria-valuemin={0}
-      aria-valuemax={max}
+      aria-valuemax={safeMax}
       className={cn(
         "h-1 w-full overflow-hidden rounded-full bg-surface-3",
         className,
@@ -29,7 +32,7 @@ export function Progress({
     >
       <div
         className={cn(
-          "h-full rounded-full transition-[width] duration-300",
+          "h-full rounded-full transition-[width] duration-300 motion-reduce:transition-none",
           tone === "accent" && "bg-accent",
           tone === "positive" && "bg-positive",
           tone === "warning" && "bg-warning",

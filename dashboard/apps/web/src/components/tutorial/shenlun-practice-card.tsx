@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { scrollIntoViewSafe } from "@/lib/motion";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { findShenlunEssayDrill } from "@kg/tutorial/shenlun-essay-drills";
 import type {
@@ -1535,7 +1536,7 @@ export function ShenlunPracticeCard({
     const frame = window.requestAnimationFrame(() => {
       const heading = myAnswerRef.current;
       if (!heading) return;
-      heading.scrollIntoView({ behavior: "smooth", block: "start" });
+      scrollIntoViewSafe(heading, { block: "start" });
       heading.focus({ preventScroll: true });
     });
     return () => window.cancelAnimationFrame(frame);
@@ -1943,7 +1944,7 @@ export function ShenlunPracticeCard({
             rows={10}
             spellCheck={false}
             placeholder="在这里作答。支持中文输入法；草稿自动保存在本机浏览器。"
-            className="w-full resize-y rounded-lg border border-line bg-surface-2 px-3 py-2 text-[15px] leading-[1.9] text-ink outline-none focus:border-accent/60"
+            className="w-full resize-y rounded-lg border border-line bg-surface-2 px-3 py-2 text-[15px] leading-[1.9] text-ink focus:border-accent/60"
           />
 
           <dl
@@ -2163,7 +2164,7 @@ export function ShenlunPracticeCard({
             <h3
               ref={myAnswerRef}
               tabIndex={-1}
-              className="rounded-[2px] text-sm font-semibold text-ink outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+              className="rounded-[2px] text-sm font-semibold text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
             >
               我的答案
             </h3>

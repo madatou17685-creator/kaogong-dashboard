@@ -657,7 +657,7 @@ export function ReaderToolbar({
         aria-valuenow={scrollPercent}
       >
         <div
-          className="h-full bg-accent transition-[width] duration-150"
+          className="h-full bg-accent transition-[width] duration-150 motion-reduce:transition-none"
           style={{ width: `${scrollPercent}%` }}
         />
       </div>

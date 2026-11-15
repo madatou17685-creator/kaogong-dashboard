@@ -289,7 +289,7 @@ export function ReviewCenter({
       </div>
 
       <div
-        role="tablist"
+        role="group"
         aria-label="复习分类"
         className="flex flex-wrap gap-1 border-b border-line pb-2"
       >
@@ -299,8 +299,9 @@ export function ReviewCenter({
             <button
               key={entry.kind}
               type="button"
-              role="tab"
-              aria-selected={active}
+              data-review-tab={entry.kind}
+              data-active={active ? "true" : "false"}
+              aria-pressed={active}
               onClick={() => setTab(entry.kind)}
               className={cn(
                 "inline-flex items-center gap-1.5 rounded-lg px-2.5 py-1.5 text-xs",

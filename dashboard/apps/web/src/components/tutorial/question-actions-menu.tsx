@@ -75,7 +75,9 @@ export function QuestionActionsMenu({
     const panel = panelRef.current;
     if (!panel) return [];
     return Array.from(
-      panel.querySelectorAll<HTMLElement>('[role="menuitem"]:not([disabled])'),
+      panel.querySelectorAll<HTMLElement>(
+        '[role="menuitem"]:not([disabled]), [role="menuitemcheckbox"]:not([disabled])',
+      ),
     );
   };
 
@@ -90,6 +92,31 @@ export function QuestionActionsMenu({
         window.requestAnimationFrame(() => {
           triggerRef.current?.focus();
         });
+        return;
+      }
+      if (
+        event.key === "ArrowDown" ||
+        event.key === "ArrowUp" ||
+        event.key === "Home" ||
+        event.key === "End"
+      ) {
+        const items = focusables();
+        if (items.length === 0) return;
+        event.preventDefault();
+        const index = items.indexOf(document.activeElement as HTMLElement);
+        const next =
+          event.key === "Home"
+            ? 0
+            : event.key === "End"
+              ? items.length - 1
+              : event.key === "ArrowDown"
+                ? index < 0
+                  ? 0
+                  : (index + 1) % items.length
+                : index < 0
+                  ? items.length - 1
+                  : (index - 1 + items.length) % items.length;
+        items[next]?.focus();
         return;
       }
       if (event.key !== "Tab") return;
@@ -133,7 +160,7 @@ export function QuestionActionsMenu({
   };
 
   const itemClass =
-    "flex min-h-11 w-full items-center gap-2 rounded-lg px-2 py-2 text-left text-xs text-muted hover:bg-surface-2 hover:text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/50";
+    "flex min-h-11 w-full items-center gap-2 rounded-lg px-2 py-2 text-left text-xs text-muted hover:bg-surface-2 hover:text-ink";
 
   return (
     <div className="relative">
@@ -202,9 +229,9 @@ export function QuestionActionsMenu({
             {canAnnotate ? (
               <button
                 type="button"
-                role="menuitem"
+                role="menuitemcheckbox"
                 aria-label={annotating ? "退出批注" : "批注本题"}
-                aria-pressed={annotating}
+                aria-checked={annotating}
                 onClick={() => run(onToggleAnnotate)}
                 className={itemClass}
               >
@@ -233,13 +260,13 @@ export function QuestionActionsMenu({
                   <button
                     key={option.key}
                     type="button"
-                    role="menuitem"
+                    role="menuitemcheckbox"
                     aria-label={
                       option.excluded
                         ? `取消排除选项 ${option.key}`
                         : `排除选项 ${option.key}`
                     }
-                    aria-pressed={option.excluded}
+                    aria-checked={option.excluded}
                     onClick={() => run(() => onToggleExclude(option.key))}
                     className={cn(
                       itemClass,

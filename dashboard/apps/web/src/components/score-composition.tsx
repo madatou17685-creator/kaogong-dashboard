@@ -40,7 +40,7 @@ export function ScoreComposition({
           <span className="num">{formatInt(projection.totalQuestions)}</span> 题
         </span>
         <ChevronDown
-          className="size-3.5 shrink-0 transition-transform group-open:rotate-180"
+          className="size-3.5 shrink-0 transition-transform motion-reduce:transition-none group-open:rotate-180"
           aria-hidden
         />
       </summary>

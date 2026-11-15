@@ -225,7 +225,7 @@ export function Outline({
                   >
                     <ChevronRight
                       className={cn(
-                        "mt-1 size-3 shrink-0 text-subtle transition-transform",
+                        "mt-1 size-3 shrink-0 text-subtle transition-transform motion-reduce:transition-none",
                         open ? "rotate-90" : "",
                       )}
                       aria-hidden

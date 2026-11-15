@@ -145,7 +145,7 @@ export function EssayOutlinePanel({
               value={themeType}
               onChange={(event) => update({ themeType: event.target.value })}
               data-shenlun-outline-field="theme"
-              className="min-h-9 rounded-md border border-line bg-surface px-2 text-[12px] text-ink outline-none focus:border-accent/60"
+              className="min-h-9 rounded-md border border-line bg-surface px-2 text-[12px] text-ink focus:border-accent/60"
             >
               <option value="">未判 / 先不选</option>
               {SHENLUN_ESSAY_THEME_TYPES.map((type) => (
@@ -163,7 +163,7 @@ export function EssayOutlinePanel({
               onChange={(event) => update({ title: event.target.value })}
               data-shenlun-outline-field="title"
               placeholder="对策 + 影响；题干关键词别丢"
-              className="min-h-9 rounded-md border border-line bg-surface px-2 text-[12px] text-ink outline-none focus:border-accent/60"
+              className="min-h-9 rounded-md border border-line bg-surface px-2 text-[12px] text-ink focus:border-accent/60"
             />
           </label>
 
@@ -175,7 +175,7 @@ export function EssayOutlinePanel({
               data-shenlun-outline-field="thesis"
               rows={2}
               placeholder="一句话：谁通过什么，达到什么；与标题同义"
-              className="resize-y rounded-md border border-line bg-surface px-2 py-1.5 text-[12px] leading-5 text-ink outline-none focus:border-accent/60"
+              className="resize-y rounded-md border border-line bg-surface px-2 py-1.5 text-[12px] leading-5 text-ink focus:border-accent/60"
             />
           </label>
 
@@ -198,7 +198,7 @@ export function EssayOutlinePanel({
                     ? "第一条：从题干或材料来的对策 / 影响"
                     : "与上一条同一句式，不重复"
                 }
-                className="min-h-9 rounded-md border border-line bg-surface px-2 text-[12px] text-ink outline-none focus:border-accent/60"
+                className="min-h-9 rounded-md border border-line bg-surface px-2 text-[12px] text-ink focus:border-accent/60"
               />
             </label>
           ))}

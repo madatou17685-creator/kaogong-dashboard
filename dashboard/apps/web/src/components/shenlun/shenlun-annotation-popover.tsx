@@ -77,6 +77,7 @@ export function ShenlunAnnotationPopover({
   const noteInputId = useId();
   const panelRef = useRef<HTMLDivElement | null>(null);
   const textareaRef = useRef<HTMLTextAreaElement | null>(null);
+  const returnFocusRef = useRef<HTMLElement | null>(null);
   const [color, setColor] = useState<ShenlunAnnotationColor>(
     annotation?.color ?? "accent",
   );
@@ -91,6 +92,17 @@ export function ShenlunAnnotationPopover({
   const noteVisible = mode === "edit" || noteMode;
   const title =
     mode === "edit" ? "编辑批注" : noteMode ? "写批注" : "标记这句";
+
+  useEffect(() => {
+    returnFocusRef.current =
+      document.activeElement instanceof HTMLElement
+        ? document.activeElement
+        : null;
+    return () => {
+      const target = returnFocusRef.current;
+      if (target?.isConnected) target.focus({ preventScroll: true });
+    };
+  }, []);
 
   useEffect(() => {
     if (!noteVisible) return;
@@ -160,11 +172,6 @@ export function ShenlunAnnotationPopover({
   const onTextareaKeyDown = (
     event: KeyboardEvent<HTMLTextAreaElement>,
   ): void => {
-    if (event.key === "Escape") {
-      event.preventDefault();
-      onClose();
-      return;
-    }
     if ((event.metaKey || event.ctrlKey) && event.key === "Enter") {
       event.preventDefault();
       submit();
@@ -180,6 +187,12 @@ export function ShenlunAnnotationPopover({
       data-shenlun-annotation-popover={mode}
       className="fixed z-[70] rounded-card border border-line-strong bg-surface p-3"
       style={position}
+      onKeyDown={(event) => {
+        if (event.key === "Escape") {
+          event.preventDefault();
+          onClose();
+        }
+      }}
     >
       <div className="flex items-start justify-between gap-3">
         <p className="text-xs font-medium text-ink">{title}</p>

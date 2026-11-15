@@ -24,11 +24,14 @@ const SCALE_MODES: Array<{ value: ScaleMode; label: string }> = [
 ];
 
 /**
- * 原稿全屏查看器（T10.2）
+ * 原稿全屏查看器（T10.2 / M38.4）
+ *
+ * 原生 <dialog> + showModal()：浏览器负责 inert、焦点包含、top layer、
+ * Esc（cancel）与关闭后焦点回到触发元素；不再手写 role/aria-modal/焦点陷阱。
  *
  * - 适应宽度 / 100 / 150 / 200
- * - Esc 关闭、←/→ 切换本页原稿、Tab 焦点锁、body 滚动锁
- * - 带 role="dialog" aria-modal="true"，阅读器工具栏检测到后不再抢翻页键
+ * - Esc 关闭、←/→ 切换本页原稿
+ * - closedby="any" 支持点遮罩关闭，不支持时保留 onClick fallback
  */
 export function PdfPageViewer({
   pages,
@@ -43,8 +46,10 @@ export function PdfPageViewer({
 }) {
   const [index, setIndex] = useState(initialIndex);
   const [scale, setScale] = useState<ScaleMode>("fit");
-  const dialogRef = useRef<HTMLDivElement | null>(null);
+  const dialogRef = useRef<HTMLDialogElement | null>(null);
   const closeRef = useRef<HTMLButtonElement | null>(null);
+  const triggerRef = useRef<HTMLElement | null>(null);
+  const closingRef = useRef(false);
 
   const current = pages[index] ?? pages[0];
 
@@ -58,46 +63,37 @@ export function PdfPageViewer({
     [pages.length],
   );
 
+  const stepRef = useRef(step);
+  const onCloseRef = useRef(onClose);
   useEffect(() => {
-    closeRef.current?.focus();
+    stepRef.current = step;
+  }, [step]);
+  useEffect(() => {
+    onCloseRef.current = onClose;
+  }, [onClose]);
+
+  useEffect(() => {
+    const dialog = dialogRef.current;
+    if (!dialog) return;
+
+    triggerRef.current =
+      document.activeElement instanceof HTMLElement
+        ? document.activeElement
+        : null;
     const previousOverflow = document.body.style.overflow;
     document.body.style.overflow = "hidden";
+    if (!dialog.open) dialog.showModal();
+    closeRef.current?.focus();
 
     const onKeyDown = (event: KeyboardEvent) => {
-      if (event.key === "Escape") {
-        event.preventDefault();
-        onClose();
-        return;
-      }
       if (event.key === "ArrowLeft") {
         event.preventDefault();
-        step(-1);
+        stepRef.current(-1);
         return;
       }
       if (event.key === "ArrowRight") {
         event.preventDefault();
-        step(1);
-        return;
-      }
-      if (event.key === "Tab") {
-        const dialog = dialogRef.current;
-        if (!dialog) return;
-        const focusable = Array.from(
-          dialog.querySelectorAll<HTMLElement>(
-            'button:not([disabled]), [href], input, [tabindex]:not([tabindex="-1"])',
-          ),
-        ).filter((element) => element.offsetParent !== null);
-        if (focusable.length === 0) return;
-        const first = focusable[0];
-        const last = focusable[focusable.length - 1];
-        if (!first || !last) return;
-        if (event.shiftKey && document.activeElement === first) {
-          event.preventDefault();
-          last.focus();
-        } else if (!event.shiftKey && document.activeElement === last) {
-          event.preventDefault();
-          first.focus();
-        }
+        stepRef.current(1);
       }
     };
 
@@ -105,8 +101,12 @@ export function PdfPageViewer({
     return () => {
       document.removeEventListener("keydown", onKeyDown);
       document.body.style.overflow = previousOverflow;
+      closingRef.current = true;
+      if (dialog.open) dialog.close();
+      const trigger = triggerRef.current;
+      if (trigger?.isConnected) trigger.focus({ preventScroll: true });
     };
-  }, [onClose, step]);
+  }, []);
 
   if (!current) return null;
 
@@ -116,14 +116,26 @@ export function PdfPageViewer({
       : `${Math.round(((Number(scale) || 100) / 100) * 100)}%`;
 
   return (
-    <div className="fixed inset-0 z-[70] flex flex-col bg-black/90">
-      <div
-        ref={dialogRef}
-        role="dialog"
-        aria-modal="true"
-        aria-label={`原稿第 ${current.pageNumber} 页`}
-        className="flex min-h-0 flex-1 flex-col"
-      >
+    <dialog
+      ref={dialogRef}
+      closedby="any"
+      aria-label={`原稿第 ${current.pageNumber} 页`}
+      data-pdf-viewer
+      onCancel={(event) => {
+        event.preventDefault();
+        onCloseRef.current();
+      }}
+      onClose={() => {
+        if (closingRef.current) return;
+        onCloseRef.current();
+      }}
+      onClick={(event) => {
+        // closedby 不支持时的兜底：点 dialog 自身（遮罩区）关闭。
+        if (event.target === event.currentTarget) onCloseRef.current();
+      }}
+      className="m-0 h-dvh max-h-none w-[100vw] max-w-none border-0 bg-black/90 p-0 text-white backdrop:bg-black/80"
+    >
+      <div className="flex h-full min-h-0 flex-col">
         <div className="flex flex-wrap items-center justify-between gap-2 border-b border-white/10 px-3 py-2 text-white">
           <div className="flex items-center gap-2 text-xs">
             <span className="num">
@@ -228,6 +240,6 @@ export function PdfPageViewer({
           </div>
         </div>
       </div>
-    </div>
+    </dialog>
   );
 }

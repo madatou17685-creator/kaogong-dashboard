@@ -482,7 +482,7 @@ export function TemplateWorkspace({
                   value={questionKey}
                   onChange={(event) => setQuestionKey(event.target.value)}
                   data-shenlun-template-question
-                  className="min-h-10 rounded-md border border-line bg-surface-2 px-2 text-xs text-ink outline-none focus:border-accent/60"
+                  className="min-h-10 rounded-md border border-line bg-surface-2 px-2 text-xs text-ink focus:border-accent/60"
                 >
                   <option value="">不绑定题目（只练骨架）</option>
                   {questions.map((item) => (
@@ -500,7 +500,7 @@ export function TemplateWorkspace({
                     changeGenre(event.target.value as ShenlunTemplateGenre)
                   }
                   data-shenlun-template-genre
-                  className="min-h-10 rounded-md border border-line bg-surface-2 px-2 text-xs text-ink outline-none focus:border-accent/60"
+                  className="min-h-10 rounded-md border border-line bg-surface-2 px-2 text-xs text-ink focus:border-accent/60"
                 >
                   {SHENLUN_TEMPLATE_GENRES.map((item) => (
                     <option key={item} value={item}>
@@ -817,7 +817,7 @@ export function TemplateWorkspace({
                   onChange={(event) => setSaveName(event.target.value)}
                   data-shenlun-template-name
                   placeholder="例如：我的单主题模板 v1"
-                  className="min-h-9 rounded-md border border-line bg-surface-2 px-2 text-xs text-ink outline-none focus:border-accent/60"
+                  className="min-h-9 rounded-md border border-line bg-surface-2 px-2 text-xs text-ink focus:border-accent/60"
                 />
               </label>
               <button

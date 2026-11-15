@@ -319,7 +319,7 @@ export function EssayTrainWritePanel({
                 rows={14}
                 spellCheck={false}
                 placeholder="按骨架写整篇：开头 → 分论点 1 → 分论点 2 → 分论点 3 → 结尾……"
-                className="w-full resize-y rounded-md border border-line bg-surface-2 px-3 py-2 text-sm leading-7 text-ink outline-none placeholder:text-subtle focus:border-accent/60"
+                className="w-full resize-y rounded-md border border-line bg-surface-2 px-3 py-2 text-sm leading-7 text-ink placeholder:text-subtle focus:border-accent/60"
               />
             </label>
             <div className="mt-2 flex flex-wrap items-center justify-between gap-2 text-2xs text-subtle">

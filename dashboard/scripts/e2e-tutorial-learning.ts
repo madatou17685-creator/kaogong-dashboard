@@ -470,7 +470,7 @@ window.__kgM15 = {
   },
   bodyText: function () { return document.body.innerText; },
   reviewTab: function (label) {
-    var button = Array.prototype.slice.call(document.querySelectorAll('[role="tab"]')).find(function (item) {
+    var button = Array.prototype.slice.call(document.querySelectorAll('[data-review-tab]')).find(function (item) {
       return (item.textContent || "").trim().indexOf(label) === 0;
     });
     if (!button) return false;
@@ -478,7 +478,7 @@ window.__kgM15 = {
     return true;
   },
   reviewTabCount: function (label) {
-    var button = Array.prototype.slice.call(document.querySelectorAll('[role="tab"]')).find(function (item) {
+    var button = Array.prototype.slice.call(document.querySelectorAll('[data-review-tab]')).find(function (item) {
       return (item.textContent || "").trim().indexOf(label) === 0;
     });
     if (!button) return null;

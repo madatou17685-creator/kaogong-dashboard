@@ -9,6 +9,7 @@ import {
   useSyncExternalStore,
   type ReactNode,
 } from "react";
+import { scrollIntoViewSafe } from "@/lib/motion";
 import {
   resolveShenlunAnnotationRange,
   SHENLUN_ANNOTATION_MAX_QUOTE,
@@ -239,7 +240,7 @@ export function ShenlunAnnotationSurface({
         node = node.parentElement;
       }
       window.requestAnimationFrame(() => {
-        paragraph.scrollIntoView({ behavior: "smooth", block: "center" });
+        scrollIntoViewSafe(paragraph, { block: "center" });
         if (!paragraph.hasAttribute("tabindex")) {
           paragraph.setAttribute("tabindex", "-1");
         }

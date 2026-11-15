@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { scrollIntoViewSafe } from "@/lib/motion";
 import {
   useCallback,
   useEffect,
@@ -241,7 +242,7 @@ export function HubAnswerWorkspace({
     if (paragraphId.length === 0) return;
     const target = document.getElementById(`shenlun-paragraph-${paragraphId}`);
     if (!target) return;
-    target.scrollIntoView({ behavior: "smooth", block: "center" });
+    scrollIntoViewSafe(target, { block: "center" });
     if (!target.hasAttribute("tabindex")) {
       target.setAttribute("tabindex", "-1");
     }
@@ -285,12 +286,12 @@ export function HubAnswerWorkspace({
   const focusReviewAction = useCallback((selector: string) => {
     const target = document.querySelector<HTMLButtonElement>(selector);
     if (!target) {
-      document
-        .getElementById("shenlun-review-actions")
-        ?.scrollIntoView({ behavior: "smooth", block: "start" });
+      scrollIntoViewSafe(document.getElementById("shenlun-review-actions"), {
+        block: "start",
+      });
       return;
     }
-    target.scrollIntoView({ behavior: "smooth", block: "center" });
+    scrollIntoViewSafe(target, { block: "center" });
     target.focus({ preventScroll: true });
   }, []);
 

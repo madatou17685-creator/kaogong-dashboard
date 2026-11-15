@@ -202,6 +202,7 @@ export function SuansuanDrill({
   const sessionIdRef = useRef("");
   const resumeAtRef = useRef(0);
   const totalActiveRef = useRef(0);
+  const pauseDialogRef = useRef<HTMLDialogElement | null>(null);
   const questionActiveRef = useRef(0);
   const runningRef = useRef(false);
   const finishedRef = useRef(false);
@@ -408,6 +409,18 @@ export function SuansuanDrill({
     return () => clearInterval(timer);
   }, [phase]);
 
+  // 暂停弹窗：原生 dialog 负责 inert / 焦点包含 / Esc；这里只做 showModal 与初始焦点。
+  useEffect(() => {
+    if (phase !== "paused") return;
+    const dialog = pauseDialogRef.current;
+    if (!dialog || dialog.open) return;
+    dialog.showModal();
+    dialog.querySelector<HTMLElement>("[data-pause-primary]")?.focus();
+    return () => {
+      if (dialog.open) dialog.close();
+    };
+  }, [phase]);
+
   // 每题自动聚焦
   useEffect(() => {
     if (phase !== "answering" || question === undefined) return;
@@ -452,9 +465,6 @@ export function SuansuanDrill({
         if (phase === "answering") {
           event.preventDefault();
           pause("manual");
-        } else if (phase === "paused") {
-          event.preventDefault();
-          resume();
         }
         return;
       }
@@ -971,77 +981,88 @@ export function SuansuanDrill({
       ) : null}
 
       {phase === "paused" ? (
-        <div
-          role="dialog"
-          aria-modal="true"
+        <dialog
+          ref={pauseDialogRef}
           aria-labelledby="suansuan-pause-title"
           data-suansuan-phase="paused"
-          className="fixed inset-0 z-50 flex items-center justify-center bg-canvas/95 px-4"
+          onCancel={(event) => {
+            event.preventDefault();
+            if (exitConfirm) {
+              setExitConfirm(false);
+              return;
+            }
+            resume();
+          }}
+          className="m-0 h-dvh max-h-none w-[100vw] max-w-none border-0 bg-canvas/95 p-0 backdrop:bg-transparent"
         >
-          <div className="w-full max-w-sm rounded-card border border-line bg-surface p-5">
-            <h2
-              id="suansuan-pause-title"
-              className="text-base font-semibold text-ink"
-            >
-              {exitConfirm ? "确认退出本组？" : "已暂停"}
-            </h2>
-            {exitConfirm ? (
-              <p className="mt-2 text-sm leading-6 text-muted">
-                已作答记录会保留，但本组不计入整组记录（未完成）。确认退出后回到速算首页。
-              </p>
-            ) : (
-              <p className="mt-2 text-sm leading-6 text-muted">
-                {pauseReason === "auto"
-                  ? "页面切到后台，已自动暂停。回到本页后计时仍然暂停，点「继续」恢复。"
-                  : "计时已冻结，题目已遮住。点「继续」恢复计时。"}
-              </p>
-            )}
-            <div className="mt-4 flex flex-wrap gap-3">
+          <div className="flex h-full items-center justify-center px-4">
+            <div className="w-full max-w-sm rounded-card border border-line bg-surface p-5">
+              <h2
+                id="suansuan-pause-title"
+                className="text-base font-semibold text-ink"
+              >
+                {exitConfirm ? "确认退出本组？" : "已暂停"}
+              </h2>
               {exitConfirm ? (
-                <>
-                  <button
-                    type="button"
-                    onClick={() => router.push("/suansuan")}
-                    className="inline-flex min-h-11 items-center rounded-card border border-negative/40 bg-negative/10 px-4 text-sm font-medium text-negative hover:bg-negative/15"
-                  >
-                    确认退出
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => {
-                      setExitConfirm(false);
-                      resume();
-                    }}
-                    className="inline-flex min-h-11 items-center rounded-card bg-accent px-4 text-sm font-semibold text-canvas hover:opacity-90"
-                  >
-                    继续练习
-                  </button>
-                </>
+                <p className="mt-2 text-sm leading-6 text-muted">
+                  已作答记录会保留，但本组不计入整组记录（未完成）。确认退出后回到速算首页。
+                </p>
               ) : (
-                <>
-                  <button
-                    type="button"
-                    onClick={resume}
-                    className="inline-flex min-h-11 items-center gap-2 rounded-card bg-accent px-4 text-sm font-semibold text-canvas hover:opacity-90"
-                  >
-                    <Play className="size-4" aria-hidden />
-                    继续
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => setExitConfirm(true)}
-                    className="inline-flex min-h-11 items-center rounded-card border border-line bg-surface px-4 text-sm text-muted hover:text-ink"
-                  >
-                    退出本组
-                  </button>
-                </>
+                <p className="mt-2 text-sm leading-6 text-muted">
+                  {pauseReason === "auto"
+                    ? "页面切到后台，已自动暂停。回到本页后计时仍然暂停，点「继续」恢复。"
+                    : "计时已冻结，题目已遮住。点「继续」恢复计时。"}
+                </p>
               )}
+              <div className="mt-4 flex flex-wrap gap-3">
+                {exitConfirm ? (
+                  <>
+                    <button
+                      type="button"
+                      onClick={() => router.push("/suansuan")}
+                      className="inline-flex min-h-11 items-center rounded-card border border-negative/40 bg-negative/10 px-4 text-sm font-medium text-negative hover:bg-negative/15"
+                    >
+                      确认退出
+                    </button>
+                    <button
+                      type="button"
+                      data-pause-primary
+                      onClick={() => {
+                        setExitConfirm(false);
+                        resume();
+                      }}
+                      className="inline-flex min-h-11 items-center rounded-card bg-accent px-4 text-sm font-semibold text-canvas hover:opacity-90"
+                    >
+                      继续练习
+                    </button>
+                  </>
+                ) : (
+                  <>
+                    <button
+                      type="button"
+                      data-pause-primary
+                      onClick={resume}
+                      className="inline-flex min-h-11 items-center gap-2 rounded-card bg-accent px-4 text-sm font-semibold text-canvas hover:opacity-90"
+                    >
+                      <Play className="size-4" aria-hidden />
+                      继续
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => setExitConfirm(true)}
+                      className="inline-flex min-h-11 items-center rounded-card border border-line bg-surface px-4 text-sm text-muted hover:text-ink"
+                    >
+                      退出本组
+                    </button>
+                  </>
+                )}
+              </div>
+              <p className="mt-3 text-xs leading-5 text-subtle">
+                已作答记录已立即保存；退出不会写入整组记录。
+              </p>
             </div>
-            <p className="mt-3 text-xs leading-5 text-subtle">
-              已作答记录已立即保存；退出不会写入整组记录。
-            </p>
           </div>
-        </div>
+        </dialog>
       ) : null}
 
       {phase === "finished" && session !== null ? (

@@ -172,9 +172,8 @@ export function EssayTrainPage({
             <button
               key={item.id}
               type="button"
-              role="tab"
               id={`essay-train-tab-${item.id}`}
-              aria-selected={active}
+              aria-current={active ? "page" : undefined}
               aria-controls={`essay-train-panel-${item.id}`}
               onClick={() => setTab(item.id)}
               data-shenlun-essay-train-tab={item.id}
@@ -256,7 +255,7 @@ export function EssayTrainPage({
         </section>
       ) : (
         <div
-          role="tabpanel"
+          role="region"
           id={`essay-train-panel-${tab}`}
           aria-labelledby={`essay-train-tab-${tab}`}
         >

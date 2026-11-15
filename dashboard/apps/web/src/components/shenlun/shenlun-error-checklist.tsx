@@ -254,7 +254,7 @@ export function ShenlunErrorChecklistBlock({
                                     : (event.target.value as ShenlunErrorCause),
                               })
                             }
-                            className="mt-0.5 w-full rounded-[3px] border border-line bg-surface-2 px-1.5 py-1 text-2xs text-ink outline-none focus:border-accent/60"
+                            className="mt-0.5 w-full rounded-[3px] border border-line bg-surface-2 px-1.5 py-1 text-2xs text-ink focus:border-accent/60"
                           >
                             <option value="">未归因</option>
                             {SHENLUN_ERROR_CAUSES.map((cause) => (
@@ -277,7 +277,7 @@ export function ShenlunErrorChecklistBlock({
                               })
                             }
                             placeholder="例如：每条概括词控制在 4–6 字"
-                            className="mt-0.5 w-full rounded-[3px] border border-line bg-surface-2 px-1.5 py-1 text-2xs text-ink outline-none focus:border-accent/60"
+                            className="mt-0.5 w-full rounded-[3px] border border-line bg-surface-2 px-1.5 py-1 text-2xs text-ink focus:border-accent/60"
                           />
                         </label>
                       </div>

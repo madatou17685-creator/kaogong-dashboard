@@ -111,7 +111,7 @@ export function EssayTrainPhrasePanel({
             onChange={(event) => setQuery(event.target.value)}
             type="search"
             placeholder="搜索句子、用法或主题，如：创新"
-            className="min-h-9 w-full rounded-md border border-line bg-surface-2 pl-7 pr-7 text-xs text-ink outline-none placeholder:text-subtle focus:border-accent/60"
+            className="min-h-9 w-full rounded-md border border-line bg-surface-2 pl-7 pr-7 text-xs text-ink placeholder:text-subtle focus:border-accent/60"
           />
           {query ? (
             <button

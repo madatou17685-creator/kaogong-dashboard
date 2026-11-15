@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { NotebookPen } from "lucide-react";
 import { useTutorialProgress } from "@/components/tutorial/use-tutorial-progress";
 import { cn } from "@/lib/cn";
@@ -23,6 +23,17 @@ export function BlockNote({
   const [open, setOpen] = useState(false);
   const [draft, setDraft] = useState("");
   const saved = progress.notes[blockId]?.text ?? "";
+  const triggerRef = useRef<HTMLButtonElement | null>(null);
+  const textareaRef = useRef<HTMLTextAreaElement | null>(null);
+
+  useEffect(() => {
+    if (open) textareaRef.current?.focus();
+  }, [open]);
+
+  const closePanel = () => {
+    setOpen(false);
+    window.requestAnimationFrame(() => triggerRef.current?.focus());
+  };
 
   const openPanel = () => {
     setDraft(saved);
@@ -35,6 +46,7 @@ export function BlockNote({
       className={cn("z-20", inline ? "relative shrink-0" : "absolute right-1 top-1")}
     >
       <button
+        ref={triggerRef}
         type="button"
         data-block-note-trigger
         data-saved={saved ? "true" : "false"}
@@ -45,7 +57,7 @@ export function BlockNote({
         aria-label={saved ? "编辑块笔记" : "添加块笔记"}
         title={saved ? "编辑笔记" : "添加笔记"}
         className={cn(
-          "block-note-trigger relative inline-flex size-8 items-center justify-center rounded-lg text-subtle hover:bg-surface-2 hover:text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/50",
+          "block-note-trigger relative inline-flex size-8 items-center justify-center rounded-lg text-subtle hover:bg-surface-2 hover:text-ink",
           saved ? "text-accent" : "",
         )}
       >
@@ -62,11 +74,18 @@ export function BlockNote({
         <div
           className="absolute right-0 top-full z-30 mt-1 w-[min(18rem,calc(100vw-2rem))] rounded-card border border-line bg-canvas p-2 shadow-none"
           onClick={(event) => event.stopPropagation()}
+          onKeyDown={(event) => {
+            if (event.key === "Escape") {
+              event.preventDefault();
+              closePanel();
+            }
+          }}
         >
           <label className="text-xs text-subtle" htmlFor={`note-${blockId}`}>
             块笔记（仅本地）
           </label>
           <textarea
+            ref={textareaRef}
             id={`note-${blockId}`}
             value={draft}
             onChange={(event) => setDraft(event.target.value)}
@@ -77,7 +96,7 @@ export function BlockNote({
           <div className="mt-1.5 flex justify-end gap-2">
             <button
               type="button"
-              onClick={() => setOpen(false)}
+              onClick={closePanel}
               className="rounded-md px-2 py-1 text-xs text-muted hover:text-ink"
             >
               取消
@@ -86,7 +105,7 @@ export function BlockNote({
               type="button"
               onClick={() => {
                 setNote(blockId, draft);
-                setOpen(false);
+                closePanel();
               }}
               className="rounded-md border border-accent/30 bg-accent/10 px-2 py-1 text-xs text-accent"
             >

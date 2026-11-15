@@ -398,7 +398,7 @@ async function runPdfAndCta(cdp: Cdp, base: string, steps: Step[]): Promise<void
   );
   await waitForCondition(
     cdp,
-    "document.querySelector('[role=\"dialog\"][aria-modal=\"true\"]') !== null",
+    "document.querySelector('dialog[open][data-pdf-viewer]') !== null",
     5_000,
   );
   checkTrue(
@@ -406,7 +406,7 @@ async function runPdfAndCta(cdp: Cdp, base: string, steps: Step[]): Promise<void
     "灯箱已打开",
     await evaluate<boolean>(
       cdp,
-      "document.querySelector('[role=\"dialog\"][aria-modal=\"true\"]') !== null",
+      "document.querySelector('dialog[open][data-pdf-viewer]') !== null",
     ),
   );
   checkTrue(
@@ -414,7 +414,7 @@ async function runPdfAndCta(cdp: Cdp, base: string, steps: Step[]): Promise<void
     "灯箱标题含原稿",
     await evaluate<boolean>(
       cdp,
-      "(() => { var d=document.querySelector('[role=\"dialog\"][aria-modal=\"true\"]'); return Boolean(d && (d.getAttribute('aria-label')||'').includes('原稿')); })()",
+      "(() => { var d=document.querySelector('dialog[open][data-pdf-viewer]'); return Boolean(d && (d.getAttribute('aria-label')||'').includes('原稿')); })()",
     ),
   );
   checkTrue(
@@ -431,7 +431,7 @@ async function runPdfAndCta(cdp: Cdp, base: string, steps: Step[]): Promise<void
   );
   await waitForCondition(
     cdp,
-    "document.querySelector('[role=\"dialog\"][aria-modal=\"true\"]') === null",
+    "document.querySelector('dialog[open][data-pdf-viewer]') === null",
     5_000,
   );
   checkTrue(
@@ -439,7 +439,7 @@ async function runPdfAndCta(cdp: Cdp, base: string, steps: Step[]): Promise<void
     "灯箱已关闭",
     await evaluate<boolean>(
       cdp,
-      "document.querySelector('[role=\"dialog\"][aria-modal=\"true\"]') === null",
+      "document.querySelector('dialog[open][data-pdf-viewer]') === null",
     ),
   );
 

@@ -350,7 +350,7 @@ export function TutorialSearch({
                     : "搜索标题与正文，例如「比重」"
                 }
                 aria-label="搜索关键词"
-                className="min-w-0 flex-1 bg-transparent px-1 py-1 text-sm text-ink placeholder:text-subtle focus:outline-none"
+                className="min-w-0 flex-1 bg-transparent px-1 py-1 text-sm text-ink placeholder:text-subtle "
               />
               <button
                 type="button"

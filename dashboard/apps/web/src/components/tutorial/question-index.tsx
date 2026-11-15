@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useState } from "react";
+import { scrollIntoViewSafe } from "@/lib/motion";
 import { ChevronDown, Star } from "lucide-react";
 import { useTutorialProgress } from "@/components/tutorial/use-tutorial-progress";
 import {
@@ -62,9 +63,9 @@ export function QuestionIndex({
     const openFromBar = () => {
       setOpen(true);
       window.requestAnimationFrame(() => {
-        document
-          .getElementById("tutorial-question-index")
-          ?.scrollIntoView({ behavior: "smooth", block: "start" });
+        scrollIntoViewSafe(document.getElementById("tutorial-question-index"), {
+          block: "start",
+        });
       });
     };
     window.addEventListener("kg:open-question-index", openFromBar);
@@ -93,7 +94,7 @@ export function QuestionIndex({
   const jump = (blockId: string) => {
     const target = document.getElementById(`tutorial-block-${blockId}`);
     if (!target) return;
-    target.scrollIntoView({ behavior: "smooth", block: "start" });
+    scrollIntoViewSafe(target, { block: "start" });
     if (!target.hasAttribute("tabindex")) {
       target.setAttribute("tabindex", "-1");
     }
@@ -144,7 +145,7 @@ export function QuestionIndex({
         >
           {open ? "收起" : "展开"}
           <ChevronDown
-            className={cn("size-3 transition-transform", open ? "rotate-180" : "")}
+            className={cn("size-3 transition-transform motion-reduce:transition-none", open ? "rotate-180" : "")}
             aria-hidden
           />
         </button>

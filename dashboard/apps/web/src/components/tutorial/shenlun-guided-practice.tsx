@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { scrollIntoViewSafe } from "@/lib/motion";
 import { useEffect, useMemo, useRef, useState } from "react";
 import type {
   ShenlunGuidedProjection,
@@ -827,7 +828,7 @@ export function ShenlunGuidedPractice({
   useEffect(() => {
     if (lastIndexRef.current === state.stepIndex) return;
     lastIndexRef.current = state.stepIndex;
-    sectionRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
+    scrollIntoViewSafe(sectionRef.current, { block: "start" });
   }, [state.stepIndex]);
 
   if (!step) {
@@ -879,7 +880,7 @@ export function ShenlunGuidedPractice({
           className="mt-2 h-1 overflow-hidden rounded-full bg-surface-2"
         >
           <div
-            className="h-full bg-accent transition-[width]"
+            className="h-full bg-accent transition-[width] motion-reduce:transition-none"
             style={{
               width: `${((state.stepIndex + 1) / projection.steps.length) * 100}%`,
             }}
@@ -993,10 +994,7 @@ export function ShenlunGuidedPractice({
                   progress.reset();
                   setConfirmingReset(false);
                   lastIndexRef.current = 0;
-                  sectionRef.current?.scrollIntoView({
-                    behavior: "smooth",
-                    block: "start",
-                  });
+                  scrollIntoViewSafe(sectionRef.current, { block: "start" });
                 }}
                 className="rounded-md border border-negative/50 px-3 py-1 text-xs text-negative hover:bg-negative/10"
               >

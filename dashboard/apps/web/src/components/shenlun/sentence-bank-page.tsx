@@ -93,7 +93,7 @@ export function SentenceBankPage() {
             onChange={(event) => setQuery(event.target.value)}
             data-shenlun-sentence-search
             placeholder="搜句子、用法或主题，例如：压舱石 / 民生 / 只举未证"
-            className="min-w-0 flex-1 bg-transparent text-[13px] text-ink outline-none placeholder:text-subtle"
+            className="min-w-0 flex-1 bg-transparent text-[13px] text-ink placeholder:text-subtle"
           />
           {query ? (
             <button

@@ -311,6 +311,15 @@ async function loadAndSettle(cdp: Cdp, url: string): Promise<void> {
     if (ready === "complete") break;
     await sleep(100);
   }
+  // PPR / loading 骨架之后，正文 article 可能晚于 load 事件；等内容挂载再测。
+  for (let i = 0; i < 100; i += 1) {
+    const hasArticle = await evaluate<boolean>(
+      cdp,
+      'document.querySelector("article") !== null',
+    ).catch(() => false);
+    if (hasArticle) break;
+    await sleep(100);
+  }
   // 滚动一遍触发 lazy 图片，再回到顶部，等待所有图片 decode 完成或超时。
   await evaluate(
     cdp,

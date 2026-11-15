@@ -1240,7 +1240,7 @@ async function runTimedAndPause(
     "暂停态有 dialog",
     await evaluate<boolean>(
       cdp,
-      `(() => { var el = document.querySelector('[data-suansuan-phase="paused"]'); return el !== null && el.getAttribute("role") === "dialog" && el.getAttribute("aria-modal") === "true"; })()`,
+      `(() => { var el = document.querySelector('[data-suansuan-phase="paused"]'); return el !== null && el.tagName === "DIALOG" && el.open === true; })()`,
     ),
   );
   await sleep(1200);

@@ -29,6 +29,7 @@ import { metricsGroup } from "./checks/metrics.ts";
 import { m4Group } from "./checks/m4.ts";
 import { m5Group } from "./checks/m5.ts";
 import { webGroup } from "./checks/web.ts";
+import { uiGroup } from "./checks/ui.ts";
 import { shenlunGroup } from "./checks/shenlun.ts";
 import { shenlunHubGroup } from "./checks/shenlun-hub.ts";
 import { shenlunBankGroup } from "./checks/shenlun-bank.ts";
@@ -85,6 +86,7 @@ function parseArgs(argv: string[]): Args {
           "  --only=SLX           只跑申论体验组（11 条）",
           "  --only=SLA           只跑申论给定资料批注组（4 条）",
           "  --only=COL           只跑采集载荷完整性闸门组（6 条）",
+          "  --only=UI            只跑前端不变量组（7 条）",
           "  --only=SS            只跑速算练习题库组（14 条）",
           "  --json               机器可读输出（用 npm run --silent，否则 npm banner 污染）",
           "",
@@ -183,6 +185,7 @@ async function main(): Promise<void> {
     m4Group,
     m5Group,
     webGroup,
+    uiGroup,
     tutorialGroup,
     yanyuGroup,
     xingshiGroup,
