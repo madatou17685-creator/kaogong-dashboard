@@ -253,6 +253,14 @@ export function upsertKeypointCatalog(
   db: DatabaseSync,
   flat: readonly FlatKeypoint[],
 ): UpsertCatalogResult {
+  // 防御第二层（M36.1）：空输入永远到不了下面的 `DELETE ... NOT IN ()`。
+  // SQLite 允许空 IN 列表，`NOT IN ()` 恒真 —— 那会把整张 catalog 清空，
+  // 而本次快照会被当成「当前大纲」。调用方（syncReport）已有形状闸门，
+  // 这里再拦一次，避免将来有人绕过 validator 直接调 repo。
+  if (flat.length === 0) {
+    throw new Error("upsertKeypointCatalog: flat 为空，拒绝执行（空快照不得清空 keypoint_catalog）");
+  }
+
   const stmt = db.prepare(UPSERT_CATALOG_SQL);
   for (const k of flat) {
     stmt.run(

@@ -1,0 +1,204 @@
+/**
+ * 采集载荷完整性闸门（M36）
+ *
+ * 背景：粉笔在风控 / 灰度 / 服务端异常时会返回「HTTP 200 + 结构不完整」的响应 ——
+ * 树少一层、节点为 null、cursor 字段消失、明细只回一部分。旧实现只拦「完全为空」，
+ * 残缺响应会被当成完整快照写库，随后 `*_fetched_at` 被置位，增量再也不会重拉。
+ *
+ * 本文件只做**纯判定**：
+ *  - 零 IO、零运行期 import（不碰库、不读 env、不打印）
+ *  - 调用方负责把判定结果翻译成 ok:false / invalid / throw
+ *
+ * 为什么单独成文件：collector 与 scripts/verify.ts 共用同一套判定，
+ * 单测可以不启库、不联网。
+ */
+
+export type GuardResult = { ok: true } | { ok: false; reason: string };
+
+/** 报告树一级模块数的下限（江苏A 口径：371 节点 / depth0=6，见 ADR D31） */
+const MIN_DEPTH0 = 6;
+
+/** 收缩闸门阈值：新节点数不得低于上次 catalog 的 50% */
+const SHRINK_RATIO = 0.5;
+
+function isRecord(value: unknown): value is Record<string, unknown> {
+  return typeof value === "object" && value !== null && !Array.isArray(value);
+}
+
+// ---------------------------------------------------------------------------
+// M36.1 报告树（getReport().tikuReport.keypoints）
+// ---------------------------------------------------------------------------
+
+export interface ReportTreeStats {
+  /** 可解析节点数（有数字 id 的非 null 对象；与 flattenReportTree 的产出一致） */
+  flatCount: number;
+  /** 一级数组里「非 null 且是对象」的元素个数（null / 原始值不计） */
+  depth0Count: number;
+  /** 重复出现的 keypointId 个数（= 节点数 − 唯一 id 数，>0 即异常） */
+  duplicateIds: number;
+}
+
+/**
+ * 统计报告树形状。遍历语义与 `flattenReportTree` 保持一致：
+ * 子节点字段名是 `keypoints`（错题树是 `children`），只有 `keypoints` 是非空数组时才下钻。
+ *
+ * 与 `flattenReportTree` 的唯一差别：没有数字 `id` 的节点**不计入 flatCount**。
+ * 那种节点会让下游 `INSERT keypoint_catalog(keypoint_id, ...)` 绑到 undefined 而抛错，
+ * 提前在这里判成「不可解析」，比在事务里崩掉更可读。
+ */
+export function inspectReportTree(nodes: readonly unknown[]): ReportTreeStats {
+  const ids = new Set<number>();
+  let flatCount = 0;
+  let duplicateIds = 0;
+  let depth0Count = 0;
+
+  for (const node of nodes) {
+    if (isRecord(node)) depth0Count += 1;
+  }
+
+  const walk = (list: readonly unknown[]): void => {
+    for (const raw of list) {
+      if (!isRecord(raw)) continue;
+      const id = raw.id;
+      if (typeof id === "number" && Number.isFinite(id)) {
+        flatCount += 1;
+        if (ids.has(id)) duplicateIds += 1;
+        else ids.add(id);
+      }
+      const children = raw.keypoints;
+      if (Array.isArray(children) && children.length > 0) walk(children);
+    }
+  };
+  walk(nodes);
+
+  return { flatCount, depth0Count, duplicateIds };
+}
+
+/**
+ * 报告树闸门。五条判定按顺序求值，命中即失败：
+ *  1. `flatCount > 0`                     —— 非空树但一个节点都解析不出来
+ *  2. `depth0Count >= 6`                  —— 一级模块缺失（部分树）
+ *  3. `duplicateIds === 0`                —— keypointId 重复
+ *  4. `previousCatalogCount === 0`        —— 空库首灌，跳过收缩规则
+ *  5. `flatCount >= 上次 * 50%` 或 allowShrink —— 节点数腰斩
+ *
+ * `allowShrink` 只放开第 5 条，其余四条不可绕过（逃生口语义收窄）。
+ */
+export function guardReportTree(
+  stats: ReportTreeStats,
+  previousCatalogCount: number,
+  opts: { allowShrink?: boolean } = {},
+): GuardResult {
+  if (stats.flatCount <= 0) {
+    return { ok: false, reason: "报告树非空但没有可解析节点" };
+  }
+  if (stats.depth0Count < MIN_DEPTH0) {
+    return {
+      ok: false,
+      reason: `一级节点只有 ${stats.depth0Count} 个（期望 >= ${MIN_DEPTH0}），疑似部分树`,
+    };
+  }
+  if (stats.duplicateIds > 0) {
+    return { ok: false, reason: `keypointId 重复 ${stats.duplicateIds} 个` };
+  }
+  if (previousCatalogCount > 0 && !opts.allowShrink) {
+    const floor = previousCatalogCount * SHRINK_RATIO;
+    if (stats.flatCount < floor) {
+      return {
+        ok: false,
+        reason: `节点数从 ${previousCatalogCount} 降到 ${stats.flatCount}（<50%），疑似部分树`,
+      };
+    }
+  }
+  return { ok: true };
+}
+
+// ---------------------------------------------------------------------------
+// M36.2 错题树（getWrongTree()）
+// ---------------------------------------------------------------------------
+
+export interface WrongTreeStats {
+  /** 去重后的唯一题数（flattenWrongTree 的产出长度） */
+  flatCount: number;
+  /** 多标签成员数（flattenWrongTags 的产出长度，含父节点） */
+  tagCount: number;
+  /** 计数接口给的错题总数；null 表示计数接口不可用 */
+  apiCount: number | null;
+  /** 库内当前活跃错题数（cleared_at IS NULL），事务前读取 */
+  previousActiveCount: number;
+}
+
+/**
+ * 错题树闸门。
+ *
+ * 关键决策：`apiCount` 不一致从「warning」升级为**失败** —— 部分树会让未出现的题
+ * `miss_count + 1`，连续两日就写 `cleared_at`，且没有恢复路径。
+ *
+ * `apiCount` 拿不到时不直接放行，退化为「与库内活跃错题数比较」的收缩闸门；
+ * 两者都拿不到（库为空且计数失败）才放行（首次导入）。
+ */
+export function guardWrongTree(stats: WrongTreeStats): GuardResult {
+  if (stats.flatCount <= 0) {
+    return { ok: false, reason: "错题树非空但没有任何可解析的 questionId" };
+  }
+  if (stats.tagCount <= 0) {
+    return { ok: false, reason: "错题树没有任何多标签成员，疑似部分树" };
+  }
+  if (stats.apiCount !== null) {
+    if (stats.apiCount !== stats.flatCount) {
+      return {
+        ok: false,
+        reason: `接口总数 ${stats.apiCount} 与解析出的唯一题数 ${stats.flatCount} 不一致`,
+      };
+    }
+    return { ok: true };
+  }
+  if (
+    stats.previousActiveCount > 0 &&
+    stats.flatCount < stats.previousActiveCount * SHRINK_RATIO
+  ) {
+    return {
+      ok: false,
+      reason: `计数接口不可用，且唯一题数从 ${stats.previousActiveCount} 降到 ${stats.flatCount}（<50%）`,
+    };
+  }
+  return { ok: true };
+}
+
+// ---------------------------------------------------------------------------
+// M36.3 history（combine/exercise/getExerciseBriefHistory）
+// ---------------------------------------------------------------------------
+
+export type HistoryPageParse =
+  | { ok: true; items: unknown[]; nextCursor: string | null }
+  | { ok: false; reason: string };
+
+/**
+ * 解析一页 history，严格区分 cursor 的三态（string / null / undefined）。
+ *
+ * 正常结束是 JSON 字面 `null`；`undefined`（字段缺失）说明接口异常，
+ * 必须中止 —— 旧实现用 `?? null` 把两者合并，漏字段被当成「翻到底」。
+ */
+export function parseHistoryPage(page: unknown): HistoryPageParse {
+  if (!isRecord(page)) {
+    return { ok: false, reason: "history 响应不是对象" };
+  }
+  const items = page.historyItems;
+  if (!Array.isArray(items)) {
+    return { ok: false, reason: "historyItems 不是数组" };
+  }
+  if (!("cursor" in page) || page.cursor === undefined) {
+    return { ok: false, reason: "cursor 字段缺失（undefined），疑似接口异常" };
+  }
+  const cursor = page.cursor;
+  if (cursor === null) {
+    return { ok: true, items, nextCursor: null };
+  }
+  if (typeof cursor !== "string" || cursor === "") {
+    return {
+      ok: false,
+      reason: `cursor 类型非法（${cursor === "" ? "空字符串" : typeof cursor}）`,
+    };
+  }
+  return { ok: true, items, nextCursor: cursor };
+}
