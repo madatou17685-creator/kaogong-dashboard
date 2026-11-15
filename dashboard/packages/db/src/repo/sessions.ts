@@ -298,6 +298,9 @@ export function checkAlignment(
   return { aligned: mismatches.length === 0, mismatches };
 }
 
+/** absent 冷却：接口显式返回 data:null 后，隔 24h 再试一次（不是永久放弃） */
+export const REPORT_ABSENT_RETRY_MS = 24 * 60 * 60 * 1000;
+
 const UPDATE_SESSIONS_SQL = `
   UPDATE sessions SET
     difficulty        = ?,
@@ -317,6 +320,7 @@ const UPDATE_SESSIONS_SQL = `
     paper_highest     = ?,
     report_fetched_at = ?,
     report_status     = 'ok',
+    report_attempts   = 0,
     report_last_tried_at = ?,
     report_last_error = NULL
   WHERE exercise_id = ?
@@ -568,6 +572,10 @@ export interface PendingReportRow {
  *
  * **只兜「fetched_at 在未来」，不做「太旧就重拉」** —— 后者会让每场每轮都重拉。
  *
+ * absent 冷却（M37.2）：显式 `data:null` 不再永久排除，`last_tried_at` 超过
+ * `REPORT_ABSENT_RETRY_MS`（24h）后允许再试一次；现有 1h `retryAfterMs`
+ * 仍然对 error/invalid 生效，两层条件是「且」不是「或」。
+ *
  * now 由调用方传入并**在每次运行开始时算一次**，避免长跑时判定漂移。
  */
 export function listPendingReports(
@@ -586,13 +594,14 @@ export function listPendingReports(
   const now = options.now ?? Date.now();
   const limit = options.limit ?? -1; // -1 = 不限（SQLite 语义）
   const clockGuard = now + 86_400_000;
+  const absentCutoff = now - REPORT_ABSENT_RETRY_MS;
 
   if (options.force) {
     return db
       .prepare(
         `SELECT exercise_id, name, status FROM sessions
           WHERE status = 1
-          ORDER BY updated_time DESC
+          ORDER BY updated_time DESC, exercise_id DESC
           LIMIT ?`,
       )
       .all(limit) as unknown as PendingReportRow[];
@@ -606,13 +615,18 @@ export function listPendingReports(
             AND (report_fetched_at IS NULL
                  OR updated_time > report_fetched_at
                  OR report_fetched_at > ?)
-            AND (report_status IS NULL OR report_status NOT IN ('absent'))
+            AND (
+              report_status IS NULL
+              OR report_status NOT IN ('absent')
+              OR (report_status = 'absent'
+                  AND (report_last_tried_at IS NULL OR report_last_tried_at < ?))
+            )
             AND report_attempts < ?
             AND (report_last_tried_at IS NULL OR report_last_tried_at < ?)
-          ORDER BY updated_time DESC
+          ORDER BY updated_time DESC, exercise_id DESC
           LIMIT ?`,
       )
-      .all(clockGuard, maxAttempts, now - retryAfterMs, limit) as unknown as PendingReportRow[];
+      .all(clockGuard, absentCutoff, maxAttempts, now - retryAfterMs, limit) as unknown as PendingReportRow[];
   }
 
   return db
@@ -620,13 +634,18 @@ export function listPendingReports(
       `SELECT exercise_id, name, status FROM sessions
         WHERE status = 1
           AND report_fetched_at IS NULL
-          AND (report_status IS NULL OR report_status NOT IN ('absent'))
+          AND (
+            report_status IS NULL
+            OR report_status NOT IN ('absent')
+            OR (report_status = 'absent'
+                AND (report_last_tried_at IS NULL OR report_last_tried_at < ?))
+          )
           AND report_attempts < ?
           AND (report_last_tried_at IS NULL OR report_last_tried_at < ?)
-        ORDER BY updated_time DESC
+        ORDER BY updated_time DESC, exercise_id DESC
         LIMIT ?`,
     )
-    .all(maxAttempts, now - retryAfterMs, limit) as unknown as PendingReportRow[];
+    .all(absentCutoff, maxAttempts, now - retryAfterMs, limit) as unknown as PendingReportRow[];
 }
 
 /** 统计 report 采集状态（--status 与验收共用） */

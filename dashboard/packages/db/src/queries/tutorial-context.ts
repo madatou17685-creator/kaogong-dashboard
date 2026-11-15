@@ -12,11 +12,13 @@ import type { DatabaseSync } from "node:sqlite";
 export interface TutorialOverallContext {
   snapshotId: number;
   capturedAt: number;
-  n: number;
-  correct: number;
-  accuracy: number;
-  target: number;
-  gap: number;
+  /** keypoint_stats.answer_count 可空；无数据时为 null（不是 0） */
+  n: number | null;
+  correct: number | null;
+  accuracy: number | null;
+  target: number | null;
+  /** target 或 accuracy 任一为 null 时为 null，禁止 NaN */
+  gap: number | null;
   activeWrong: number;
 }
 
@@ -38,10 +40,10 @@ export interface TutorialContext {
 interface OverallRow {
   snapshot_id: number;
   captured_at: number;
-  answer_count: number;
-  correct_count: number;
-  correct_ratio: number;
-  target_ratio: number;
+  answer_count: number | null;
+  correct_count: number | null;
+  correct_ratio: number | null;
+  target_ratio: number | null;
 }
 
 interface KeypointRow {
@@ -93,7 +95,10 @@ export function getTutorialContext(
         correct: row.correct_count,
         accuracy: row.correct_ratio,
         target: row.target_ratio,
-        gap: Math.max(0, row.target_ratio - row.correct_ratio),
+        gap:
+          row.target_ratio === null || row.correct_ratio === null
+            ? null
+            : Math.max(0, row.target_ratio - row.correct_ratio),
         activeWrong: wrong?.c ?? 0,
       };
     }

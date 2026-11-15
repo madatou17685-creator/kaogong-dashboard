@@ -176,6 +176,28 @@ function toUtcMs(date: string): number {
   return Date.parse(`${date}T00:00:00Z`);
 }
 
+/**
+ * asOf（YYYY-MM-DD，上海）当天 23:59:59.999 的绝对毫秒。
+ *
+ * 只用于「按日期字符串算距 asOf 的窗口」（弃卷 cutoff）。
+ * **不要**用它替换 toUtcMs：addDays / dayDiff / fromUtcMs 做的是日历加减，
+ * 换成 +08:00 会让整条日期链漂移。
+ */
+function endOfDayShanghai(date: string): number {
+  assertDate(date);
+  return Date.parse(`${date}T23:59:59.999+08:00`);
+}
+
+/**
+ * 弃卷 cutoff（ADR D9）：asOf 当天上海日末往前 7 天。
+ *
+ * 旧实现 `toUtcMs(asOf) + DAY_MS - 1 - 7*DAY_MS` 把上海日期按 UTC 零点解析，
+ * cutoff 落在 asOf-6 07:59:59.999 上海，比正确边界晚 8 小时 → 多算弃卷。
+ */
+export function abandonedCutoff(asOf: string): number {
+  return endOfDayShanghai(asOf) - 7 * DAY_MS;
+}
+
 function fromUtcMs(ms: number): string {
   return new Date(ms).toISOString().slice(0, 10);
 }
@@ -306,8 +328,8 @@ export function getHabits(
   const daysSinceLastAnswered =
     lastAnsweredDate === null ? null : dayDiff(lastAnsweredDate, asOf);
 
-  const cutoff = toUtcMs(asOf) + DAY_MS - 1 - 7 * DAY_MS;
-  const completion = db
+  const cutoff = abandonedCutoff(asOf);
+  const completionRow = db
     .prepare(
       `SELECT COUNT(*) AS total,
               SUM(CASE WHEN status = 1 THEN 1 ELSE 0 END) AS completed,
@@ -317,9 +339,16 @@ export function getHabits(
     )
     .get(cutoff) as unknown as {
     total: number;
-    completed: number;
-    uncompleted: number;
-    abandoned: number;
+    completed: number | null;
+    uncompleted: number | null;
+    abandoned: number | null;
+  };
+  // SUM 在空表返回 NULL；计数器归一化为 0，避免空库把「无数据」显示成 NaN
+  const completion = {
+    total: Number(completionRow.total ?? 0),
+    completed: Number(completionRow.completed ?? 0),
+    uncompleted: Number(completionRow.uncompleted ?? 0),
+    abandoned: Number(completionRow.abandoned ?? 0),
   };
 
   const timeOfDay: TimeOfDayBucket[] = getTimeOfDay(db).map((row) => ({

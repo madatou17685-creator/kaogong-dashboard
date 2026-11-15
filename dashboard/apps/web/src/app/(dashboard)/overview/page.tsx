@@ -297,7 +297,9 @@ async function OverviewContent() {
           value={percentValue(coverage?.coverage, 2)}
           unit="%"
           progress={
-            coverage === null ? undefined : Math.max(0, coverage.coverage * 100)
+            coverage === null || coverage.coverage === null
+              ? undefined
+              : Math.max(0, coverage.coverage * 100)
           }
           progressLabel="大纲覆盖率"
           note={

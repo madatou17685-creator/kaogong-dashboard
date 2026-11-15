@@ -24,6 +24,9 @@
  */
 import type { DatabaseSync } from "node:sqlite";
 
+/** absent 冷却：接口显式返回 data:null 后，隔 24h 再试一次（not_applicable 仍永久排除） */
+export const DETAIL_ABSENT_RETRY_MS = 24 * 60 * 60 * 1000;
+
 /**
  * report.answers 单条（接口原样）。
  *
@@ -266,6 +269,9 @@ export interface PendingDetailRow {
  *     detail 最多也只跑这 5 场」自动成立，不需要额外联动逻辑。
  *  2. `updated_time > detail_fetched_at` / `detail_fetched_at > now + 1d`
  *     —— 重做补拉 + 时钟异常兜底（与 report 对称）。
+ *
+ * absent 冷却（M37.2）：`absent` 在 `last_tried_at` 超过 24h 后允许重试；
+ * `not_applicable` **保持永久排除**（真题本来就不适用，重试没有意义）。
  */
 export function listPendingDetails(
   db: DatabaseSync,
@@ -283,6 +289,7 @@ export function listPendingDetails(
   const now = options.now ?? Date.now();
   const limit = options.limit ?? -1;
   const clockGuard = now + 86_400_000;
+  const absentCutoff = now - DETAIL_ABSENT_RETRY_MS;
 
   if (options.force) {
     return db
@@ -290,7 +297,7 @@ export function listPendingDetails(
         `SELECT exercise_id, name, sheet_type, status FROM sessions
           WHERE status = 1
             AND sheet_type NOT IN (1, 2)
-          ORDER BY updated_time DESC
+          ORDER BY updated_time DESC, exercise_id DESC
           LIMIT ?`,
       )
       .all(limit) as unknown as PendingDetailRow[];
@@ -306,13 +313,18 @@ export function listPendingDetails(
             AND (detail_fetched_at IS NULL
                  OR updated_time > detail_fetched_at
                  OR detail_fetched_at > ?)
-            AND (detail_status IS NULL OR detail_status NOT IN ('absent', 'not_applicable'))
+            AND (
+              detail_status IS NULL
+              OR detail_status NOT IN ('absent', 'not_applicable')
+              OR (detail_status = 'absent'
+                  AND (detail_last_tried_at IS NULL OR detail_last_tried_at < ?))
+            )
             AND detail_attempts < ?
             AND (detail_last_tried_at IS NULL OR detail_last_tried_at < ?)
-          ORDER BY updated_time DESC
+          ORDER BY updated_time DESC, exercise_id DESC
           LIMIT ?`,
       )
-      .all(clockGuard, maxAttempts, now - retryAfterMs, limit) as unknown as PendingDetailRow[];
+      .all(clockGuard, absentCutoff, maxAttempts, now - retryAfterMs, limit) as unknown as PendingDetailRow[];
   }
 
   return db
@@ -321,13 +333,18 @@ export function listPendingDetails(
         WHERE status = 1
           AND sheet_type NOT IN (1, 2)
           AND detail_fetched_at IS NULL
-          AND (detail_status IS NULL OR detail_status NOT IN ('absent', 'not_applicable'))
+          AND (
+            detail_status IS NULL
+            OR detail_status NOT IN ('absent', 'not_applicable')
+            OR (detail_status = 'absent'
+                AND (detail_last_tried_at IS NULL OR detail_last_tried_at < ?))
+          )
           AND detail_attempts < ?
           AND (detail_last_tried_at IS NULL OR detail_last_tried_at < ?)
-        ORDER BY updated_time DESC
+        ORDER BY updated_time DESC, exercise_id DESC
         LIMIT ?`,
     )
-    .all(maxAttempts, now - retryAfterMs, limit) as unknown as PendingDetailRow[];
+    .all(absentCutoff, maxAttempts, now - retryAfterMs, limit) as unknown as PendingDetailRow[];
 }
 
 /**
@@ -386,6 +403,7 @@ export function markDetailFetched(
     `UPDATE sessions SET
        detail_fetched_at    = ?,
        detail_status        = 'ok',
+       detail_attempts      = 0,
        detail_last_tried_at = ?,
        detail_last_error    = NULL
      WHERE exercise_id = ?`,

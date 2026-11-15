@@ -2,10 +2,12 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { DatabaseSync } from "node:sqlite";
 import {
+  abandonedCutoff,
   computeGaps,
   computeStreaks,
   fillHourDistribution,
   fillWeekdayDistribution,
+  getHabits,
   getTimeOfDay,
   getWeekday,
 } from "./habits.ts";
@@ -125,5 +127,55 @@ test("getTimeOfDay/getWeekday: updated_time 按 Asia/Shanghai 归小时/星期",
   assert.equal(weekdays.length, 7);
   assert.equal(weekdays[0]?.sessions, 1);
   assert.equal(weekdays[1]?.sessions, 2);
+  db.close();
+});
+
+test("abandonedCutoff: asOf 上海日末往前 7 天，不是 UTC 零点", () => {
+  const expected = Date.parse("2026-10-12T23:59:59.999+08:00");
+  assert.equal(abandonedCutoff("2026-10-19"), expected);
+  // 旧实现：toUtcMs(asOf) + DAY - 1 - 7*DAY = 上海 10-13 07:59:59.999，晚 8 小时
+  assert.notEqual(
+    abandonedCutoff("2026-10-19"),
+    Date.parse("2026-10-19T00:00:00Z") + 86_400_000 - 1 - 7 * 86_400_000,
+  );
+});
+
+test("弃卷边界：cutoff±1、上海凌晨盲区不多算、status=1 不计", () => {
+  const db = new DatabaseSync(":memory:");
+  db.exec(`
+    CREATE TABLE sessions (
+      exercise_id INTEGER PRIMARY KEY,
+      status INTEGER,
+      updated_time INTEGER
+    );
+    CREATE TABLE daily_rollup (
+      date TEXT PRIMARY KEY,
+      sessions INTEGER NOT NULL DEFAULT 0,
+      completed INTEGER NOT NULL DEFAULT 0,
+      answered INTEGER NOT NULL DEFAULT 0,
+      correct INTEGER NOT NULL DEFAULT 0,
+      minutes REAL NOT NULL DEFAULT 0,
+      by_module TEXT,
+      recomputed_at INTEGER NOT NULL DEFAULT 0,
+      seconds_known INTEGER NOT NULL DEFAULT 0,
+      timed_sessions INTEGER NOT NULL DEFAULT 0
+    );
+  `);
+  const cutoff = abandonedCutoff("2026-10-19");
+  const insert = db.prepare(
+    "INSERT INTO sessions (exercise_id, status, updated_time) VALUES (?, ?, ?)",
+  );
+  insert.run(1, 0, cutoff + 1); // 仍在 7 天内 → 不弃卷
+  insert.run(2, 0, cutoff - 1); // 超过 7 天 → 弃卷
+  // 上海 10-13 04:00 落在 [新 cutoff, 旧 cutoff) 的 8 小时盲区：
+  // 修复后不弃卷；旧实现会把它误算成弃卷（边界多算，不是漏算）。
+  insert.run(3, 0, Date.parse("2026-10-13T04:00:00+08:00"));
+  insert.run(4, 1, cutoff - 100 * 86_400_000); // 已完成，再老也不计入弃卷
+
+  const c = getHabits(db, { asOf: "2026-10-19" }).completion;
+  assert.equal(c.total, 4);
+  assert.equal(c.completed, 1);
+  assert.equal(c.uncompleted, 3);
+  assert.equal(c.abandoned, 1);
   db.close();
 });

@@ -1156,11 +1156,15 @@ export const metricsGroup: CheckGroup = {
               near(st.stdDev ?? 0, 3.92446310553, 0.01) &&
               st.minScore === 57 &&
               st.maxScore === 73.3 &&
-              near(st.avgPercentile, 60.66, 0.1),
+              st.avgPercentile !== null &&
+              near(st.avgPercentile, 60.66, 0.1) &&
+              st.percentileN === s.valid.count,
             detail:
               `valid ${s.valid.count}: mean=${st?.meanScore.toFixed(2)} ` +
               `sd=${st?.stdDev?.toFixed(2)} min=${st?.minScore} ` +
-              `max=${st?.maxScore} pct=${st?.avgPercentile.toFixed(1)}`,
+              `max=${st?.maxScore} ` +
+              `pct=${st?.avgPercentile === null || st === null ? "-" : st.avgPercentile.toFixed(1)} ` +
+              `pctN=${st?.percentileN ?? "-"}/${st?.count ?? "-"}`,
             repro: "npm run verify -- --only=M2-34",
           };
         }),
@@ -1180,14 +1184,18 @@ export const metricsGroup: CheckGroup = {
               near(st.meanScore, 14.2, 0.01) &&
               st.minScore === 0 &&
               st.maxScore === 33 &&
+              st.avgPercentile !== null &&
               near(st.avgPercentile, 0.21818181818, 0.1) &&
+              st.percentileN === s.partial.count &&
               st.stdDev === null &&
               s.valid.count + s.partial.count === s.all.count &&
               s.all.stats === null,
             detail:
               `partial ${s.partial.count}: mean=${st?.meanScore.toFixed(2)} ` +
               `min=${st?.minScore} max=${st?.maxScore} ` +
-              `pct=${st?.avgPercentile.toFixed(1)} sd=${st?.stdDev ?? "null"}; ` +
+              `pct=${st?.avgPercentile === null || st === null ? "-" : st.avgPercentile.toFixed(1)} ` +
+              `pctN=${st?.percentileN ?? "-"}/${st?.count ?? "-"} ` +
+              `sd=${st?.stdDev ?? "null"}; ` +
               `all.stats=${s.all.stats === null ? "null" : "present"}`,
             repro: "npm run verify -- --only=M2-35",
           };

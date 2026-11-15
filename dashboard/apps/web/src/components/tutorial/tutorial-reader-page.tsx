@@ -411,14 +411,14 @@ export async function TutorialReaderPage({
                   · 快照 {formatFetchedAt(index.fetchedAt)}
                 </p>
 
-                {overall ? (
+                {overall && overall.accuracy !== null && overall.target !== null ? (
                   <p
                     className="text-muted"
-                    title={`缺口 ${overall.gap.toFixed(1)}pt · 快照 ${new Date(overall.capturedAt).toISOString()}`}
+                    title={`缺口 ${overall.gap === null ? "—" : overall.gap.toFixed(1)}pt · 快照 ${new Date(overall.capturedAt).toISOString()}`}
                   >
                     <span className="text-ink">来源：最新报告快照</span> ·{" "}
                     {definition.moduleName} n=
-                    <span className="num">{overall.n}</span> ·{" "}
+                    <span className="num">{overall.n ?? "—"}</span> ·{" "}
                     <span className="num text-ink">
                       {overall.accuracy.toFixed(1)}%
                     </span>{" "}
@@ -430,6 +430,10 @@ export async function TutorialReaderPage({
                     <span className="num text-negative">
                       {overall.activeWrong}
                     </span>
+                  </p>
+                ) : overall ? (
+                  <p className="text-muted">
+                    暂无报告数据（最新快照未含{definition.moduleName}正确率，不显示假数字）。
                   </p>
                 ) : definition.moduleName ? (
                   <p className="text-muted">

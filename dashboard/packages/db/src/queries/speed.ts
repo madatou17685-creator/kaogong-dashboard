@@ -119,7 +119,7 @@ export function getSlowAnswerCount(
            FROM sessions
           WHERE status = 1
             AND sheet_type IN (${PRACTICE_TYPES})
-          ORDER BY updated_time DESC ${limit}
+          ORDER BY updated_time DESC, exercise_id DESC ${limit}
        )
        SELECT COUNT(*) AS count
          FROM answers
@@ -221,7 +221,7 @@ function targetSessions(db: DatabaseSync, window: SpeedWindow): SessionRow[] {
          FROM sessions
         WHERE status = 1
           AND sheet_type IN (${PRACTICE_TYPES})
-        ORDER BY updated_time DESC${limit}`,
+        ORDER BY updated_time DESC, exercise_id DESC${limit}`,
     )
     .all() as unknown as SessionRow[];
 }

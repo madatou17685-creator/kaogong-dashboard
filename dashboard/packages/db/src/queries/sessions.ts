@@ -50,7 +50,10 @@ export interface ExamStats {
   stdDev: number | null;
   minScore: number;
   maxScore: number;
-  avgPercentile: number;
+  /** paper_rank_pct 有值的行才算；一条都没有时为 null（不是 0） */
+  avgPercentile: number | null;
+  /** 参与 avgPercentile 的行数；与 count 的差 = 缺 paper_rank_pct 的场次 */
+  percentileN: number;
   percentileSource: "paper_rank_pct";
 }
 
@@ -180,7 +183,9 @@ function statsFor(
     stdDev: withStdDev ? populationStdDev(scores) : null,
     minScore: Math.min(...scores),
     maxScore: Math.max(...scores),
-    avgPercentile: mean(percentiles),
+    // 无百分位数据时返回 null；用 0 会把「缺数据」伪装成「第 0 百分位」
+    avgPercentile: percentiles.length === 0 ? null : mean(percentiles),
+    percentileN: percentiles.length,
     percentileSource: "paper_rank_pct",
   };
 }
@@ -220,9 +225,9 @@ export function getExamSessionSummary(
     )
     .get(now - ABANDONED_AFTER_DAYS * 86_400_000) as unknown as {
     total: number;
-    completed: number;
-    uncompleted: number;
-    abandoned: number;
+    completed: number | null;
+    uncompleted: number | null;
+    abandoned: number | null;
   };
 
   const validStats = statsFor(validRows, true);
@@ -249,13 +254,23 @@ export function getExamSessionSummary(
       note: "26 套已标记完成；不提供均值，避免 43.05 被误用",
     },
     overview: {
-      total: overviewRow.total,
-      completed: overviewRow.completed,
-      uncompleted: overviewRow.uncompleted,
-      abandoned: overviewRow.abandoned,
-      completionRate: ratio(overviewRow.completed, overviewRow.total),
-      uncompletedRate: ratio(overviewRow.uncompleted, overviewRow.total),
-      abandonmentRate: ratio(overviewRow.abandoned, overviewRow.total),
+      // SUM 在空表返回 NULL；计数器归一化为 0，与 total 的口径一致
+      total: Number(overviewRow.total ?? 0),
+      completed: Number(overviewRow.completed ?? 0),
+      uncompleted: Number(overviewRow.uncompleted ?? 0),
+      abandoned: Number(overviewRow.abandoned ?? 0),
+      completionRate: ratio(
+        Number(overviewRow.completed ?? 0),
+        Number(overviewRow.total ?? 0),
+      ),
+      uncompletedRate: ratio(
+        Number(overviewRow.uncompleted ?? 0),
+        Number(overviewRow.total ?? 0),
+      ),
+      abandonmentRate: ratio(
+        Number(overviewRow.abandoned ?? 0),
+        Number(overviewRow.total ?? 0),
+      ),
       abandonedAfterDays: 7,
       completedExams: rows.length,
       validExams: validRows.length,

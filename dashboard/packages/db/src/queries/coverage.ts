@@ -118,8 +118,8 @@ export interface CoverageTotals {
   outlineAnswered: number;
   /** 六模块 question_count 之和（28,663） */
   outlineBank: number;
-  /** 1,699 / 28,663 = 5.93% */
-  coverage: number;
+  /** 1,699 / 30,510 = 5.94%；outlineBank=0 时为 null（不伪造 0%） */
+  coverage: number | null;
   /** 报告累计答题中落在大纲外的部分（1,531） */
   outsideOutline: number;
 }
@@ -289,7 +289,7 @@ export function getCoverageTotals(db: DatabaseSync): CoverageTotals | null {
     reportCorrectCount: numberOrZero(snapshot.correct_count),
     outlineAnswered: totals.answered,
     outlineBank: totals.bank,
-    coverage: totals.coverage ?? 0,
+    coverage: totals.coverage,
     outsideOutline: Math.max(0, reportAnswerCount - totals.answered),
   };
 }

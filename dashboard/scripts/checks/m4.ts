@@ -113,7 +113,9 @@ export const m4Group: CheckGroup = {
             ],
             [
               "覆盖率 5.94%",
-              coverage !== null && near(coverage.coverage * 100, 5.94, 0.01),
+              coverage !== null &&
+                coverage.coverage !== null &&
+                near(coverage.coverage * 100, 5.94, 0.01),
               pct(coverage?.coverage),
             ],
             [

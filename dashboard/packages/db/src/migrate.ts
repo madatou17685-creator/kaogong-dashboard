@@ -14,11 +14,11 @@
  *  - PRAGMA 不放 SQL 文件（WAL 不能在事务内切），见 db.ts openWriter()
  */
 import { createHash } from "node:crypto";
-import { readdirSync, readFileSync } from "node:fs";
+import { existsSync, readdirSync, readFileSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import type { DatabaseSync } from "node:sqlite";
-import { dbPath, openWriter, withTransaction } from "./db.ts";
+import { dbPath, openReader, openWriter, withTransaction } from "./db.ts";
 
 const MIGRATIONS_DIR = path.join(
   path.dirname(fileURLToPath(import.meta.url)),
@@ -80,57 +80,116 @@ function tableNames(db: DatabaseSync): string[] {
   return rows.map((r) => r.name);
 }
 
-function main(): void {
-  const statusOnly = process.argv.includes("--status");
+function tableExists(db: DatabaseSync, name: string): boolean {
+  const row = db
+    .prepare("SELECT 1 AS hit FROM sqlite_master WHERE type='table' AND name = ?")
+    .get(name);
+  return row !== undefined;
+}
+
+export interface ApplyMigrationsOptions {
+  /** 只打印 skip/todo，不建 ledger、不执行任何迁移（--status 用） */
+  dryRun?: boolean;
+  /** 测试用：不打印逐条 skip/apply/todo */
+  quiet?: boolean;
+}
+
+export interface ApplyMigrationsResult {
+  ran: number;
+  skipped: number;
+  total: number;
+}
+
+/**
+ * 应用未执行的迁移。
+ *
+ * 供 CLI 与 `testing.ts` 复用；`openTestDb()` 用 `quiet` 避免测试输出噪音。
+ * `dryRun` 只读：不调用 ensureLedger，因此在没有 schema_migrations 的库上
+ * 也能安全地打印 todo 清单。
+ */
+export function applyMigrations(
+  db: DatabaseSync,
+  options: ApplyMigrationsOptions = {},
+): ApplyMigrationsResult {
+  const log = options.quiet
+    ? (): void => {}
+    : (message: string): void => console.log(message);
   const migrations = loadMigrations();
-  const db = openWriter();
-  console.log(`db: ${dbPath()}`);
+  if (!options.dryRun) ensureLedger(db);
+  const applied = tableExists(db, "schema_migrations")
+    ? appliedMap(db)
+    : new Map<string, AppliedRow>();
 
-  try {
-    ensureLedger(db);
-    const applied = appliedMap(db);
-
-    let ran = 0;
-    for (const m of migrations) {
-      const prev = applied.get(m.id);
-      if (prev) {
-        if (prev.checksum !== m.checksum) {
-          throw new Error(
-            `迁移 ${m.id} 内容已变更（checksum ${prev.checksum} → ${m.checksum}）。` +
-              `已应用的迁移不允许修改；请新增一个迁移文件。`,
-          );
-        }
-        console.log(`skip  ${m.id}  (applied ${new Date(prev.applied_at).toISOString()})`);
-        continue;
+  let ran = 0;
+  for (const m of migrations) {
+    const prev = applied.get(m.id);
+    if (prev) {
+      if (prev.checksum !== m.checksum) {
+        throw new Error(
+          `迁移 ${m.id} 内容已变更（checksum ${prev.checksum} → ${m.checksum}）。` +
+            `已应用的迁移不允许修改；请新增一个迁移文件。`,
+        );
       }
-
-      if (statusOnly) {
-        console.log(`todo  ${m.id}`);
-        continue;
-      }
-
-      withTransaction(db, () => {
-        db.exec(m.sql);
-        db.prepare(
-          "INSERT INTO schema_migrations (id, checksum, applied_at) VALUES (?, ?, ?)",
-        ).run(m.id, m.checksum, Date.now());
-      });
-      ran += 1;
-      console.log(`apply ${m.id}  ✓`);
+      log(`skip  ${m.id}  (applied ${new Date(prev.applied_at).toISOString()})`);
+      continue;
     }
 
-    console.log(
-      `${ran} applied, ${migrations.length - ran} skipped, ${migrations.length} total`,
-    );
+    if (options.dryRun) {
+      log(`todo  ${m.id}`);
+      continue;
+    }
+
+    withTransaction(db, () => {
+      db.exec(m.sql);
+      db.prepare(
+        "INSERT INTO schema_migrations (id, checksum, applied_at) VALUES (?, ?, ?)",
+      ).run(m.id, m.checksum, Date.now());
+    });
+    ran += 1;
+    log(`apply ${m.id}  ✓`);
+  }
+
+  return { ran, skipped: migrations.length - ran, total: migrations.length };
+}
+
+function main(): void {
+  const statusOnly = process.argv.includes("--status");
+  const file = dbPath();
+
+  if (statusOnly && !existsSync(file)) {
+    console.error(`✗ 数据库不存在：${file}`);
+    console.error("  先跑 npm run db:migrate");
+    process.exitCode = 1;
+    return;
+  }
+
+  // --status 纯只读：openReader 不建文件、不建 ledger、不执行任何迁移
+  const db = statusOnly ? openReader(file) : openWriter(file);
+  console.log(`db: ${file}`);
+
+  try {
+    if (statusOnly && !tableExists(db, "schema_migrations")) {
+      console.log("尚未迁移（schema_migrations 不存在；只读检查不创建任何表）");
+    }
+    const { ran, skipped, total } = applyMigrations(db, { dryRun: statusOnly });
+    console.log(`${ran} applied, ${skipped} skipped, ${total} total`);
     console.log(`tables (${tableNames(db).length}): ${tableNames(db).join(", ")}`);
   } finally {
     db.close();
   }
 }
 
-try {
-  main();
-} catch (e) {
-  console.error(`✗ migrate failed: ${e instanceof Error ? e.message : String(e)}`);
-  process.exitCode = 1;
+// 入口守卫：被 `import` 时不得执行迁移（testing.ts / verify / 单测都会 import 本文件）。
+// 只有直接 `node .../migrate.ts` 运行时才走 CLI。
+const invokedDirectly =
+  process.argv[1] !== undefined &&
+  path.resolve(process.argv[1]) === fileURLToPath(import.meta.url);
+
+if (invokedDirectly) {
+  try {
+    main();
+  } catch (e) {
+    console.error(`✗ migrate failed: ${e instanceof Error ? e.message : String(e)}`);
+    process.exitCode = 1;
+  }
 }
