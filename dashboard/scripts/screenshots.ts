@@ -91,6 +91,9 @@ interface Measurement {
   breakpoints: { md: boolean; lg: boolean; xl: boolean };
   bodyErrorText: string | null;
   badTokens: string[];
+  /** 阅读器路由必须同时满足：有 .reader-grid 且有 <article> */
+  readerGrid: boolean;
+  articlePresent: boolean;
   reader: {
     columns: string;
     articleWidth: number;
@@ -129,6 +132,23 @@ const OPTIONAL_VIEWPORTS: Viewport[] = [
 ];
 
 const ALL_VIEWPORTS = [...VIEWPORTS, ...OPTIONAL_VIEWPORTS];
+
+/**
+ * 教程/方法论阅读页：必须有 .reader-grid 与 <article>。
+ * 用路径判断，不依赖页面是否恰好渲染出 reader 对象（那会把「缺 article」
+ * 和「不是阅读页」混为一谈）。
+ */
+function isReaderRoute(routePath: string): boolean {
+  const clean = routePath.split("?")[0] ?? routePath;
+  const parts = clean.split("/").filter(Boolean);
+  if (parts[0] === "tutorials" && parts.length >= 3 && parts[1] !== "review") {
+    return true;
+  }
+  if (parts[0] === "shenlun" && parts[1] === "method" && parts.length >= 3) {
+    return true;
+  }
+  return false;
+}
 
 const ROUTES: RouteDef[] = [
   { path: "/overview", slug: "overview" },
@@ -601,6 +621,8 @@ const MEASURE_SCRIPT = `(() => {
     },
     bodyErrorText: errorText,
     badTokens,
+    readerGrid: Boolean(readerGrid),
+    articlePresent: Boolean(readerArticle),
     reader: readerGrid && readerArticle ? {
       columns: getComputedStyle(readerGrid).gridTemplateColumns,
       articleWidth: Math.round(readerArticle.getBoundingClientRect().width * 10) / 10,
@@ -933,18 +955,24 @@ async function main(): Promise<void> {
         results.push(row);
 
         const offenderCount = measurement.offenders.length;
-        const mark =
+        const articleOk =
+          !isReaderRoute(route.path) || measurement.articlePresent;
+        // M39.3：pass 不再只看横向溢出；错误页文本与阅读器缺 article 都算失败。
+        const rowPass =
           measurement.pass &&
           offenderCount === 0 &&
-          measurement.badTokens.length === 0
-            ? "✓"
-            : "✗";
+          measurement.badTokens.length === 0 &&
+          measurement.bodyErrorText === null &&
+          articleOk;
+        const mark = rowPass ? "✓" : "✗";
         console.log(
           `${mark} ${String(viewport.width).padStart(4)} ${route.path.padEnd(24)} ` +
             `scroll=${measurement.scrollWidth}/${measurement.innerWidth} ` +
             `offenders=${offenderCount} ` +
             `containers=${measurement.scrollContainers.length}` +
             ` bad=${measurement.badTokens.join("|") || "-"}` +
+            ` err=${measurement.bodyErrorText ? "FAIL" : "ok"}` +
+            ` article=${articleOk ? "ok" : "FAIL"}` +
             (drawer ? ` drawer=${drawer.pass ? "ok" : "FAIL"}` : ""),
         );
       }
@@ -955,7 +983,9 @@ async function main(): Promise<void> {
       (row) =>
         row.pass &&
         row.offenders.length === 0 &&
-        row.badTokens.length === 0,
+        row.badTokens.length === 0 &&
+        row.bodyErrorText === null &&
+        (!isReaderRoute(row.route) || row.articlePresent),
     ).length;
     const payload = {
       generatedAt: new Date().toISOString(),

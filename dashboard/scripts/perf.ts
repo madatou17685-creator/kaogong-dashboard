@@ -24,6 +24,8 @@ interface Args {
   base: string;
   label: string;
   runs: number;
+  /** M39.3：默认开启预算门禁；--no-gate 只采样不阻断 */
+  gate: boolean;
 }
 
 interface LcpSample {
@@ -44,10 +46,21 @@ const CHROME =
   process.env.CHROME_BIN ??
   "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome";
 
+/** M39.3 首屏预算（常量，不引外部配置）。 */
+const PERF_BUDGET = {
+  ttfbMs: 800,
+  lcpMs: 3000,
+  readerScriptBytes: 900 * 1024,
+} as const;
+
+/** 阅读器预算用的代表页（prose 页，M38.1 起按块懒加载）。 */
+const READER_PATH = "/tutorials/ziliaofenxi/ziliaofenxi-c1-p3";
+
 function parseArgs(argv: string[]): Args {
   let base = "http://127.0.0.1:3112";
   let label = "baseline";
   let runs = 5;
+  let gate = true;
 
   for (let i = 0; i < argv.length; i += 1) {
     const arg = argv[i];
@@ -65,8 +78,12 @@ function parseArgs(argv: string[]): Args {
       label = value;
       i += 1;
     } else if (arg.startsWith("--runs=")) runs = Number(arg.slice("--runs=".length));
+    else if (arg === "--gate") gate = true;
+    else if (arg === "--no-gate") gate = false;
     else if (arg === "--help" || arg === "-h") {
-      console.log("用法：npm run perf -- --base=http://127.0.0.1:3112 --label=baseline [--runs=5]");
+      console.log(
+        "用法：npm run perf -- --base=http://127.0.0.1:3112 --label=baseline [--runs=5] [--gate|--no-gate]",
+      );
       process.exit(0);
     } else {
       throw new Error(`未知参数：${arg}`);
@@ -74,7 +91,7 @@ function parseArgs(argv: string[]): Args {
   }
 
   if (!Number.isInteger(runs) || runs < 1) throw new Error("--runs 必须是正整数");
-  return { base: base.replace(/\/+$/, ""), label, runs };
+  return { base: base.replace(/\/+$/, ""), label, runs, gate };
 }
 
 const sleep = (ms: number): Promise<void> =>
@@ -437,6 +454,47 @@ async function main(): Promise<void> {
     const overview = await measurePage(cdp, `${args.base}/overview`, args.runs);
     const trend = await measurePage(cdp, `${args.base}/trend`, args.runs);
     const settings = await measurePage(cdp, `${args.base}/settings`, args.runs);
+    const reader = await measurePage(cdp, `${args.base}${READER_PATH}`, args.runs);
+
+    const gateChecks: Array<{
+      name: string;
+      actual: number | null;
+      budget: number;
+    }> = [
+      {
+        name: "ttfb.overview.medianMs",
+        actual: ttfbOverview.medianMs,
+        budget: PERF_BUDGET.ttfbMs,
+      },
+      {
+        name: "ttfb.trend.medianMs",
+        actual: ttfbTrend.medianMs,
+        budget: PERF_BUDGET.ttfbMs,
+      },
+      {
+        name: "lcp.overview.coldMs",
+        actual: overview.cold?.ms ?? null,
+        budget: PERF_BUDGET.lcpMs,
+      },
+      {
+        name: "lcp.trend.coldMs",
+        actual: trend.cold?.ms ?? null,
+        budget: PERF_BUDGET.lcpMs,
+      },
+      {
+        name: "lcp.reader.coldMs",
+        actual: reader.cold?.ms ?? null,
+        budget: PERF_BUDGET.lcpMs,
+      },
+      {
+        name: "reader.totalScriptBytes",
+        actual: reader.totalScriptBytes,
+        budget: PERF_BUDGET.readerScriptBytes,
+      },
+    ];
+    const gateFailed = gateChecks.filter(
+      (check) => check.actual === null || check.actual > check.budget,
+    );
 
     const result = {
       generatedAt: new Date().toISOString(),
@@ -451,6 +509,13 @@ async function main(): Promise<void> {
         trend,
         settings,
       },
+      reader: {
+        path: READER_PATH,
+        cold: reader.cold,
+        warm: reader.warm,
+        totalScriptBytes: reader.totalScriptBytes,
+        scripts: reader.scripts.map((script) => script.url),
+      },
       chartChunks: {
         settingsHasRecharts: settings.recharts.length > 0,
         overviewHasRecharts: overview.recharts.length > 0,
@@ -458,6 +523,14 @@ async function main(): Promise<void> {
         settingsScripts: settings.scripts.map((script) => script.url),
         overviewRecharts: overview.recharts,
         trendRecharts: trend.recharts,
+      },
+      gate: {
+        enabled: args.gate,
+        budget: PERF_BUDGET,
+        checks: gateChecks.map((check) => ({
+          ...check,
+          ok: check.actual !== null && check.actual <= check.budget,
+        })),
       },
     };
 
@@ -474,6 +547,19 @@ async function main(): Promise<void> {
     writeFileSync(file, `${JSON.stringify(existing, null, 2)}\n`);
 
     console.log(JSON.stringify(result, null, 2));
+    console.log("");
+    for (const check of gateChecks) {
+      const ok = check.actual !== null && check.actual <= check.budget;
+      console.log(
+        `${ok ? "✓" : "✗"} ${check.name.padEnd(28)} ` +
+          `${check.actual === null ? "-" : check.actual.toFixed(1)} / ${check.budget}`,
+      );
+    }
+    console.log(
+      `gate: ${gateChecks.length - gateFailed.length}/${gateChecks.length} passed` +
+        (args.gate ? "" : "（--no-gate，仅采样）"),
+    );
+    if (args.gate && gateFailed.length > 0) process.exitCode = 1;
     console.log(`\nperf.json: ${path.relative(PROJECT_ROOT, file)}`);
     ws.close();
     await fetch(`http://127.0.0.1:${port}/json/close/${target.id}`).catch(

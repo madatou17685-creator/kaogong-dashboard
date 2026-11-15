@@ -782,6 +782,10 @@ async function main(): Promise<void> {
     const summary = {
       pages: pages.length,
       contrastFailures: failures.length,
+      largeContrastFailures: pages.reduce(
+        (sum, page) => sum + page.contrast.largeFailures.length,
+        0,
+      ),
       minNormal:
         pages.length === 0
           ? null
@@ -858,7 +862,24 @@ async function main(): Promise<void> {
     console.log("");
     console.log(`summary: ${JSON.stringify(summary)}`);
     console.log(`json: ${path.relative(PROJECT_ROOT, outFile)}`);
-    if (failures.length > 0) process.exitCode = 1;
+    // M39.3：退出条件覆盖所有真实失败项，不只普通字号对比度。
+    // roleImgTexts / roleImgContrastFailures 仍只作信息，不单独 gate。
+    const gate = {
+      contrastFailures: summary.contrastFailures,
+      largeContrastFailures: summary.largeContrastFailures,
+      imagesMissingLabel: summary.imagesMissingLabel,
+      tablesMissingCaption: summary.tablesMissingCaption,
+      tablesMissingScope: summary.tablesMissingScope,
+      duplicateIds: summary.duplicateIds,
+      namelessControls: summary.namelessControls,
+    };
+    const gateTotal = Object.values(gate).reduce((sum, n) => sum + n, 0);
+    console.log(
+      `gate: ${Object.entries(gate)
+        .map(([name, n]) => `${name}=${n}`)
+        .join(" ")}`,
+    );
+    if (gateTotal > 0) process.exitCode = 1;
 
     await fetch(`http://127.0.0.1:${port}/json/close/${target.id}`).catch(
       () => undefined,
