@@ -678,3 +678,8 @@ T10.6 已把言语互动题从 102 道补到 **142 道**；144 道内容 = **142
 ## 阅读器遮罩叠层剩余项（2026-11-16，目录/搜索/更多均已 portal）
 
 - **跨断点打开状态未收口**：抽屉打开时若视口跨过 `lg`/`xl`，overlay 的 `lg:hidden`/`xl:hidden` 会把它隐藏，但 `open` 状态、body 滚动锁与 Tab 焦点锁仍在。收口方向：在 `matchMedia` 变化时 `setOpen(false)`，并补一条 E2E 断点切换断言。
+
+## 学习首页 E2E 既有失败（2026-11-17，M40.4 发现）
+
+- **`e2e:shenlun-zhejiang` 241/252**：失败集中在 `/shenlun/papers?province=zhejiang-a` 的「5 个年份 / 5 完整」、`/shenlun/essay?province=zhejiang-a` 的训练链接、`/shenlun/essay/train` 的默认题/分母（浙江 5、江苏 6）、`/shenlun/q/zhejiang-a-2026/q3` 的正式作答入口。相关页面/组件不在 M40.4 diff 内，前两次运行在 242–243 间波动，属既有旧断言/数据文案漂移与偶发；未在本卡改断言或顺手修。
+- **`e2e:shenlun-bank` 首次 101/102**：失败项为 `/shenlun/q/jiangsu-a-2026/q1` 的「2026 题干可见」；立即重跑 **102/102**，判断为 hydration/取文时序偶发。若再次出现，先检查该页题干文本与 `navigate` 等待条件。

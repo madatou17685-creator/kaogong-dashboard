@@ -351,7 +351,7 @@ npm run e2e:shenlun-zhejiang -- --base=http://127.0.0.1:<临时端口>
 - **申论 Hub**：`data-shenlun-next` 改为共享 NextActionCard（省份/题库/方法 meta，零状态保留两个真实快捷入口）；省份切换改为真实链接的 catalog tab；进度四格保留 `data-shenlun-kpi` 原值与“题型覆盖”文案；学习路径改为非按钮式状态文字；题型卡改为目录条目 + `Progress`；大作文入口降为 secondary/ghost；当前整卷、目标卷、考情卡、待改进、计划、错题本、复习入口全部保留。江苏/浙江仍各自使用真实 manifest 切片。
 - **验证**：`npm run typecheck` 0；`npm test` **880/880**；`npm run build` 通过（清 `.next`）；`verify --only=WEB` **19/19**。截图 390/768/1440 × 5 路由 **15/15**，另补 1440/390 浅色 10 张，全部无横向溢出。a11y tutorials/detail/review/shenlun/shenlun-zhejiang 各浅/深 **0 失败**（min 4.86 / 5.02 / 5.32）。触控 **16 路由 / 462 控件 / 0 失败**。键盘 Tab 可到达教程与申论主 CTA，焦点环为 2px solid；省份 tab 在 tab order 内。`impeccable detect` **3 advisory / 0 非 advisory**。
 - **E2E**：`e2e:tutorial-learning` **200/200 · 14 步**；`e2e:shenlun-bank` **102/102 · 13 步**（首次 101/102 的“2026 题干可见”为偶发，重跑通过）；`e2e:shenlun-zhejiang` **241/252 · 21 步**，失败集中在 papers 年份文案、essay 训练链接、essay/train 默认题/分母、q3 正式作答入口；这些页面/组件不在本卡 diff 内，且前两次运行在 242–243 间波动，判定为既有/数据漂移与偶发，不在本卡改断言或修业务。
-- **运行态**：build 后 3108 CSS chunk 再次 500；本卡未自动重启 3108，验证走 3112；是否恢复正式服务待用户单独确认。
+- **运行态**：build 后 3108 CSS chunk 再次 500；验证走 3112。用户确认后执行 `launchctl kickstart -k gui/$(id -u)/com.kaogong.dashboard.web`，3108 CSS chunk `0v01dujktim9r.css` **200**（含 `#7a5a16`，无 `#2dd4bf`）；`/tutorials`、`/tutorials/ziliaofenxi`、`/shenlun`、`/shenlun?province=zhejiang-a` 均 200；PID 7975；重启后未再 build。证据 `docs/evidence/m40/learning-homes/3108-after-restart/`。
 - **偏差**：新增两个表现组件；未改 `lib/tutorial-learning.ts`、`lib/shenlun-bank-next-action.ts`、路由、指标口径、数据库、采集、cookie、旧 MCP、学习记录；阅读器未动。
 
 ---
