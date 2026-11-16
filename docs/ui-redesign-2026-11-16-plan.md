@@ -283,7 +283,7 @@ npm run a11y -- --base=http://127.0.0.1:<临时端口> --only=overview
 - **共享样式修正**：为今日卡片新增 `--today-surface/--today-ink/--today-muted`；把 `.num/.eyebrow/.catalog-no/.catalog-tab` 放进 `@layer components`，让 `text-*` 工具类真正覆盖 `.eyebrow` 的颜色（首轮浅色 a11y 1.43 的原因）。
 - **断言维护**：`WEB-08` 改为检查 `<ScoreBoard>` 在图表之前且 `score-board.tsx` 含 `<TodayActionPanel>`；`WEB-09` 改读 `score-board.tsx`，仍检查 `formatReportSample`、`<ScoreComposition>`、动态 `projection.lines.map`、`子项 n=`、无硬编码数字；`WEB-15` 改为检查移动端 `data-today-action-compact` + `lg:hidden` + `<TodayActionPanel action={todayAction}`。未放宽覆盖。
 - **验证**：`npm run typecheck` 0；`npm test` **880/880**；`npm run build` 通过（`rm -rf apps/web/.next` 后）；`npm run verify -- --only=WEB` **19/19**；3112 截图 390/768/1024/1440 **4/4**，另补 1440/390 折算展开态、1440/390 浅色；a11y overview **0 失败**、minNormal **5.32**；tutorials/shenlun/settings **0 失败**、min 4.86；overview 触控 **13 控件 / 0 失败**；detect **2 advisory / 0 非 advisory**（DESIGN.md 旧色板/圆角，M40.5 处理）。
-- **运行态**：build 后 3108 CSS chunk 再次 **500**；本卡未重启 3108，验证全部走 3112；是否恢复正式服务待用户单独确认。
+- **运行态**：build 后 3108 CSS chunk 再次 **500**；验证全部走 3112。用户确认后执行 `launchctl kickstart -k gui/$(id -u)/com.kaogong.dashboard.web`，3108 CSS chunk `3rki1qjjqeq2h.css` **200**（含 `#1d4e63`，无 `#2dd4bf`），`/overview`、`/tutorials`、`/shenlun`、`/settings` 均 200；PID 3521；重启后未再 build。证据 `docs/evidence/m40/overview/3108-after-restart/`。
 - **偏差**：新增 `score-board.tsx` 客户端组件（首屏交互所需）；`WEB-08/09/15` 因组件拆分更新读取路径与选择器，语义未减弱；未改业务路由、指标口径、数据库、采集、cookie、旧 MCP、学习记录。
 
 ---
