@@ -410,7 +410,6 @@ export function TutorialCourseDetail({
 
       <section aria-label="章节目录" className="space-y-3">
         <SectionHeader
-          eyebrow="TOC / 章节目录"
           title="章节目录"
           description={`${groups.length} 组 · ${index.pages.length} 页已导入`}
         />

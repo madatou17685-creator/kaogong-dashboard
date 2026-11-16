@@ -16,8 +16,6 @@ export function TodayActionPanel({ action }: { action: TodayAction }) {
         今日
       </span>
 
-      <p className="eyebrow pr-12 text-today-muted">{action.eyebrow}</p>
-
       <Link
         href={action.href}
         className="group mt-3 flex min-h-0 flex-1 flex-col rounded-[2px] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-mark"

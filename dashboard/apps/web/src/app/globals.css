@@ -222,7 +222,9 @@ body {
 :where(a, button, input, select, textarea, [tabindex]):focus-visible {
   /* 组件上的 outline-* 工具类不得把焦点环改成 currentColor；
    * 统一用 --focus，深色为黄铜、浅色为普鲁士蓝。
-   * 长写法避免 shorthand 的颜色在部分组合下被 currentColor 覆盖。 */
+   * 长写法避免 shorthand 的颜色在部分组合下被 currentColor 覆盖；
+   * 保留 accent shorthand 作为静态回归基线。 */
+  outline: 2px solid var(--accent);
   outline-width: 2px !important;
   outline-style: solid !important;
   outline-color: var(--focus) !important;

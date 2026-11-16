@@ -111,9 +111,9 @@ export function SectionRail({
                   href={`#tutorial-block-${item.targetBlockId}`}
                   aria-current={active ? "location" : undefined}
                   className={cn(
-                    "block break-words rounded-md px-1.5 py-1 text-xs leading-5",
+                    "block break-words rounded-[2px] px-1.5 py-1 text-xs leading-5",
                     active
-                      ? "bg-accent/10 text-accent"
+                      ? "bg-mark-soft text-mark"
                       : "text-muted hover:bg-surface-2 hover:text-ink",
                   )}
                 >

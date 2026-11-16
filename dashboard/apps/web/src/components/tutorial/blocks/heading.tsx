@@ -1,7 +1,7 @@
 import type { ReactNode } from "react";
 import { cn } from "@/lib/cn";
 
-/** 块级标题：统一字号与层级，避免每个块各写一套 */
+/** 块级标题：讲义层级用宋体；正文仍是系统无衬线。 */
 export function BlockHeading({
   children,
   className,
@@ -12,7 +12,7 @@ export function BlockHeading({
   return (
     <h2
       className={cn(
-        "text-base font-semibold tracking-tight text-ink",
+        "font-display text-base tracking-tight text-ink",
         className,
       )}
     >

@@ -23,7 +23,14 @@ export function PageHeader({
     <header className={cn("border-b border-line pb-6", className)}>
       <div className="flex flex-wrap items-end justify-between gap-5">
         <div className="min-w-0 max-w-[72ch]">
-          {eyebrow ? <p className="eyebrow">{eyebrow}</p> : null}
+          {eyebrow ? (
+            <nav
+              aria-label="当前位置"
+              className="text-2xs leading-4 text-subtle"
+            >
+              {eyebrow}
+            </nav>
+          ) : null}
           <h1 className="mt-2 font-display text-display text-ink">{title}</h1>
           {description ? (
             <p className="mt-2 text-sm leading-6 text-muted">{description}</p>

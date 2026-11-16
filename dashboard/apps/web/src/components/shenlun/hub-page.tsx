@@ -482,7 +482,7 @@ export function ShenlunHubPage({
           data-shenlun-zero={isZero ? "true" : undefined}
         >
           <NextActionCard
-            eyebrow={isZero ? "从这里开始" : "下一步"}
+            eyebrow={isZero ? undefined : "下一步"}
             title={next.label}
             detail={next.detail}
             meta={

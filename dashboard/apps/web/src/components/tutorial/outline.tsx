@@ -120,16 +120,16 @@ export function Outline({
         prefetch={false}
         aria-current={active ? "page" : undefined}
         className={cn(
-          "tap-control flex items-start gap-2 rounded-lg px-2 py-1.5 text-xs leading-5 transition-colors",
+          "tap-control flex items-start gap-2 rounded-[2px] px-2 py-1.5 text-xs leading-5 transition-colors",
           active
-            ? "bg-surface-2 text-ink"
+            ? "bg-mark-soft text-ink"
             : "text-muted hover:bg-surface-2 hover:text-ink",
         )}
       >
         <span
           className={cn(
             "w-6 shrink-0 text-right num",
-            active ? "text-accent" : "text-subtle",
+            active ? "text-mark" : "text-subtle",
           )}
         >
           {outlinePosition.get(page.id) ?? "—"}
@@ -217,7 +217,7 @@ export function Outline({
                     aria-expanded={open}
                     onClick={() => toggleGroup(group.id)}
                     className={cn(
-                      "flex w-full items-start gap-1.5 rounded-lg px-2 py-1.5 text-left text-xs leading-5 transition-colors",
+                      "flex w-full items-start gap-1.5 rounded-[2px] px-2 py-1.5 text-left text-xs leading-5 transition-colors",
                       containsCurrent
                         ? "text-ink"
                         : "text-muted hover:bg-surface-2 hover:text-ink",

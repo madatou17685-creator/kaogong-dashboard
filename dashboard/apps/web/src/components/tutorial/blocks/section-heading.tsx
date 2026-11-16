@@ -12,7 +12,7 @@ export function SectionHeadingBlock({
   return (
     <section className="flex items-start justify-between gap-2 border-l border-accent pl-3">
       <div className="min-w-0 space-y-1">
-        <h2 className="text-lg font-semibold tracking-tight text-ink">
+        <h2 className="font-display text-lg tracking-tight text-ink">
           {block.title}
         </h2>
         {block.subtitle ? (

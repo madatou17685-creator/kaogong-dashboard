@@ -23,6 +23,7 @@ import { TutorialSearch } from "@/components/tutorial/search-dialog";
 import { useTutorialProgress } from "@/components/tutorial/use-tutorial-progress";
 import type { OutlineChapterBadge } from "@/components/tutorial/outline";
 import type { TutorialLearningBlock } from "@/lib/tutorial-learning";
+import { tutorialCourseCode } from "@/lib/tutorial-course-status";
 import { cn } from "@/lib/cn";
 
 const FONT_SCALES = [0.9, 1, 1.1, 1.2] as const;
@@ -53,6 +54,7 @@ function focusablesIn(root: HTMLElement | null): HTMLElement[] {
  */
 export function ReaderToolbar({
   tutorialKey,
+  tutorialTitle,
   basePath,
   pageId,
   interactiveBlocks,
@@ -63,6 +65,8 @@ export function ReaderToolbar({
   compactOutline = false,
 }: {
   tutorialKey: string;
+  /** 工具栏左侧目录行使用；不参与任何学习记录。 */
+  tutorialTitle: string;
   basePath: string;
   pageId: string;
   interactiveBlocks: TutorialLearningBlock[];
@@ -335,6 +339,14 @@ export function ReaderToolbar({
   }, [basePath, nextPageId, prevPageId, router, stepFont, zen]);
 
   const bookmarked = progress.bookmarks.includes(pageId);
+  const pageNumber =
+    index.outlinePages.findIndex((page) => page.id === pageId) + 1;
+  const folio = `${tutorialTitle} · 第 ${
+    pageNumber > 0 ? pageNumber : "—"
+  } / ${index.totalOutlinePages} 页`;
+  const shortFolio = `${tutorialCourseCode(tutorialKey)} · ${
+    pageNumber > 0 ? pageNumber : "—"
+  }/${index.totalOutlinePages}`;
   const scalePercent = Math.round(fontScale * 100);
   const canDecrease = fontScale > FONT_SCALES[0];
   const canIncrease = fontScale < FONT_SCALES[FONT_SCALES.length - 1];
@@ -367,7 +379,11 @@ export function ReaderToolbar({
       data-reader-toolbar
       className="sticky top-16 z-20 rounded-card border border-line bg-canvas px-2 py-2 sm:px-3"
     >
-      <div className="flex items-center justify-end gap-1.5">
+      <div className="flex items-center justify-between gap-2">
+        <p className="catalog-no min-w-0 truncate text-2xs" title={folio}>
+          <span className="sm:hidden">{shortFolio}</span>
+          <span className="hidden sm:inline">{folio}</span>
+        </p>
         <div
           data-toolbar-actions
           className="flex shrink-0 items-center gap-1"
@@ -390,10 +406,10 @@ export function ReaderToolbar({
               aria-keyshortcuts="o"
               title={outlineCollapsed ? "显示目录（o）" : "隐藏目录（o）"}
               className={cn(
-                "hidden items-center gap-1 rounded-lg border px-2 py-1 text-xs",
+                "hidden items-center gap-1 rounded-control border px-2 py-1 text-xs",
                 compactOutline ? "xl:inline-flex" : "lg:inline-flex",
                 outlineCollapsed
-                  ? "border-accent/40 bg-accent/10 text-accent"
+                  ? "border-mark/40 bg-mark-soft text-mark"
                   : "border-line text-muted hover:bg-surface-2 hover:text-ink",
               )}
             >
@@ -411,7 +427,7 @@ export function ReaderToolbar({
             aria-label={bookmarked ? "取消书签" : "加入书签"}
             title={bookmarked ? "取消书签" : "加入书签"}
             className={cn(
-              "inline-flex size-11 items-center justify-center gap-1 rounded-lg border text-xs xl:size-auto xl:px-2 xl:py-1",
+              "inline-flex size-11 items-center justify-center gap-1 rounded-control border text-xs xl:size-auto xl:px-2 xl:py-1",
               bookmarked
                 ? "border-warning/40 bg-warning/10 text-warning"
                 : "border-line text-muted hover:bg-surface-2 hover:text-ink",
@@ -435,7 +451,12 @@ export function ReaderToolbar({
             aria-controls="tutorial-more-panel"
             aria-label="更多阅读设置"
             title="更多阅读设置"
-            className="inline-flex size-11 items-center justify-center gap-1 rounded-lg border border-line text-muted hover:bg-surface-2 hover:text-ink xl:size-auto xl:px-2 xl:py-1"
+            className={cn(
+              "inline-flex size-11 items-center justify-center gap-1 rounded-control border text-muted hover:bg-surface-2 hover:text-ink xl:size-auto xl:px-2 xl:py-1",
+              moreOpen
+                ? "border-mark/40 bg-mark-soft text-mark"
+                : "border-line",
+            )}
           >
             <MoreHorizontal className="size-4" aria-hidden />
             <span className="hidden xl:inline">更多</span>
@@ -453,7 +474,7 @@ export function ReaderToolbar({
               closeRedoConfirm();
             }
           }}
-          className="mt-2 rounded-lg border border-line bg-surface-2 p-2.5"
+          className="mt-2 rounded-control border border-line bg-surface-2 p-2.5"
         >
           <p className="text-xs leading-5 text-muted">
             只清空本页当前作答与草稿；历史答题、笔记、收藏和批注都会保留。
@@ -465,7 +486,7 @@ export function ReaderToolbar({
             <button
               type="button"
               onClick={closeRedoConfirm}
-              className="rounded-md px-2 py-1 text-xs text-muted hover:text-ink"
+              className="rounded-[2px] px-2 py-1 text-xs text-muted hover:text-ink"
             >
               取消
             </button>
@@ -473,7 +494,7 @@ export function ReaderToolbar({
               ref={redoConfirmRef}
               type="button"
               onClick={confirmRedo}
-              className="rounded-md border border-negative/40 bg-negative/10 px-2 py-1 text-xs text-negative"
+              className="rounded-[2px] border border-negative/40 bg-negative/10 px-2 py-1 text-xs text-negative"
             >
               确认重做
             </button>
@@ -503,7 +524,7 @@ export function ReaderToolbar({
                     type="button"
                     onClick={() => setMoreOpen(false)}
                     aria-label="关闭更多设置"
-                    className="inline-flex size-11 items-center justify-center rounded-lg text-muted hover:bg-surface-2 hover:text-ink"
+                    className="inline-flex size-11 items-center justify-center rounded-control text-muted hover:bg-surface-2 hover:text-ink"
                   >
                     <X className="size-4" aria-hidden />
                   </button>
@@ -513,7 +534,7 @@ export function ReaderToolbar({
                   <div className="flex items-center justify-between gap-2">
                     <span className="text-xs text-muted">正文字号</span>
                     <div
-                      className="inline-flex items-center rounded-lg border border-line text-xs text-muted"
+                      className="inline-flex items-center rounded-control border border-line text-xs text-muted"
                       aria-label="正文字号"
                     >
                       <button
@@ -545,9 +566,9 @@ export function ReaderToolbar({
                     onClick={() => setZen((value) => !value)}
                     aria-pressed={zen}
                     className={cn(
-                      "flex w-full items-center justify-between rounded-lg border px-3 py-2 text-xs",
+                      "flex w-full items-center justify-between rounded-control border px-3 py-2 text-xs",
                       zen
-                        ? "border-accent/40 bg-accent/10 text-accent"
+                        ? "border-mark/40 bg-mark-soft text-mark"
                         : "border-line text-muted hover:bg-surface-2 hover:text-ink",
                     )}
                   >
@@ -567,9 +588,9 @@ export function ReaderToolbar({
                     aria-label="隐藏题目提示"
                     title="开启后，未提交的题卡隐藏标题提示；提交后恢复"
                     className={cn(
-                      "flex w-full items-center justify-between rounded-lg border px-3 py-2 text-xs",
+                      "flex w-full items-center justify-between rounded-control border px-3 py-2 text-xs",
                       hideQuestionHints
-                        ? "border-accent/40 bg-accent/10 text-accent"
+                        ? "border-mark/40 bg-mark-soft text-mark"
                         : "border-line text-muted hover:bg-surface-2 hover:text-ink",
                     )}
                   >
@@ -591,7 +612,7 @@ export function ReaderToolbar({
                       setRedoConfirmOpen(true);
                     }}
                     disabled={!canRedo}
-                    className="flex w-full items-center justify-between rounded-lg border border-line px-3 py-2 text-xs text-muted hover:bg-surface-2 hover:text-ink disabled:cursor-not-allowed disabled:opacity-40"
+                    className="flex w-full items-center justify-between rounded-control border border-line px-3 py-2 text-xs text-muted hover:bg-surface-2 hover:text-ink disabled:cursor-not-allowed disabled:opacity-40"
                   >
                     <span>{redoLabel}</span>
                     <RotateCcw className="size-4" aria-hidden />
@@ -661,7 +682,7 @@ export function ReaderToolbar({
         aria-valuenow={scrollPercent}
       >
         <div
-          className="h-full bg-accent transition-[width] duration-150 motion-reduce:transition-none"
+          className="h-full bg-mark transition-[width] duration-150 motion-reduce:transition-none"
           style={{ width: `${scrollPercent}%` }}
         />
       </div>

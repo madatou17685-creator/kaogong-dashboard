@@ -460,7 +460,7 @@ export function TutorialHome({
                 className="space-y-3"
               >
                 <SectionHeader
-                  eyebrow={`${String(groupIndex + 1).padStart(2, "0")} / 课程目录`}
+                  eyebrow={String(groupIndex + 1).padStart(2, "0")}
                   title={group.moduleName}
                   description={`${group.tutorials.length} 门课程`}
                 />

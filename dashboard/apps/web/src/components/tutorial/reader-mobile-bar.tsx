@@ -57,7 +57,7 @@ export function ReaderMobileBar({
       : `答题卡，未答 ${summary.unanswered} 题，错 ${summary.wrong} 题`;
 
   const itemClass =
-    "inline-flex h-12 min-w-0 flex-col items-center justify-center gap-0.5 rounded-md text-muted hover:bg-surface-2 hover:text-ink disabled:cursor-not-allowed disabled:opacity-40";
+    "inline-flex h-12 min-w-0 flex-col items-center justify-center gap-0.5 rounded-[2px] text-muted hover:bg-surface-2 hover:text-ink disabled:cursor-not-allowed disabled:opacity-40";
   const labelClass = "text-2xs leading-none";
   const countClass = "num text-2xs leading-none text-subtle";
 
@@ -66,7 +66,7 @@ export function ReaderMobileBar({
       data-reader-mobile-bar
       data-reader-chrome
       aria-label="阅读页底部操作"
-      className="fixed inset-x-0 bottom-0 z-30 border-t border-line bg-canvas/95 backdrop-blur lg:hidden"
+      className="fixed inset-x-0 bottom-0 z-30 border-t border-line bg-surface lg:hidden"
       style={{ paddingBottom: "env(safe-area-inset-bottom)" }}
     >
       <div className="grid h-16 grid-cols-4 items-center gap-1 px-2">

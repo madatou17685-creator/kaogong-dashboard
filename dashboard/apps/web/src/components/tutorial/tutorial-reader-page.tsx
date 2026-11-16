@@ -283,8 +283,6 @@ export async function TutorialReaderPage({
       height: block.height,
     }));
   const { prev, next } = getPageNeighbours(index, pageId);
-  const outlinePosition =
-    index.outlinePages.findIndex((entry) => entry.id === pageId) + 1;
 
   const keypointPaths = resolveTutorialKeypointPaths(tutorialKey, pageId);
   const allOutlinePaths = [
@@ -363,6 +361,7 @@ export async function TutorialReaderPage({
         >
           <ReaderToolbar
             tutorialKey={tutorialKey}
+            tutorialTitle={definition.title}
             basePath={definition.basePath}
             pageId={pageId}
             interactiveBlocks={interactiveBlocks}
@@ -375,14 +374,7 @@ export async function TutorialReaderPage({
 
           <div className="tutorial-reader space-y-5" data-reader-scale>
             <header className="space-y-2">
-              <p className="text-xs text-subtle">
-                {definition.title} · 第 {outlinePosition} /{" "}
-                {index.totalOutlinePages} 页
-                {argumentBlockCount > 0
-                  ? ` · ${argumentBlockCount} 互动`
-                  : ""}
-              </p>
-              <h1 className="break-words text-xl font-semibold tracking-tight">
+              <h1 className="break-words font-display text-xl tracking-tight">
                 {page.title}
               </h1>
               {page.subtitle ? (
@@ -451,7 +443,7 @@ export async function TutorialReaderPage({
                       <span
                         key={badge.path}
                         title={`${badge.path} · 缺口 ${badge.gap?.toFixed(1) ?? "—"}pt`}
-                        className="inline-flex items-center gap-1 rounded-md border border-line bg-surface-2 px-1.5 py-0.5 text-2xs text-muted"
+                        className="inline-flex items-center gap-1 rounded-[2px] border border-line bg-surface-2 px-1.5 py-0.5 text-2xs text-muted"
                       >
                         <span className="text-ink">
                           {badge.path.split(" > ").at(-1)}
