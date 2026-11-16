@@ -683,3 +683,11 @@ T10.6 已把言语互动题从 102 道补到 **142 道**；144 道内容 = **142
 
 - **`e2e:shenlun-zhejiang` 241/252**：失败集中在 `/shenlun/papers?province=zhejiang-a` 的「5 个年份 / 5 完整」、`/shenlun/essay?province=zhejiang-a` 的训练链接、`/shenlun/essay/train` 的默认题/分母（浙江 5、江苏 6）、`/shenlun/q/zhejiang-a-2026/q3` 的正式作答入口。相关页面/组件不在 M40.4 diff 内，前两次运行在 242–243 间波动，属既有旧断言/数据文案漂移与偶发；未在本卡改断言或顺手修。
 - **`e2e:shenlun-bank` 首次 101/102**：失败项为 `/shenlun/q/jiangsu-a-2026/q1` 的「2026 题干可见」；立即重跑 **102/102**，判断为 hydration/取文时序偶发。若再次出现，先检查该页题干文本与 `navigate` 等待条件。
+- **M40.5 复跑仍是 241/252**：同一组 11 条失败；DOM 探针确认 papers 年份文本在加载后存在、essay 训练链接位于默认收起的 5 张卡内、essay/train 默认题与 0/5 分母存在、q3 页面处于「还差两步才能写」门禁态。判定为旧测试的可见性/折叠状态/门禁前置与数据文案漂移，不是阅读器视觉回归；未改断言。
+
+## 阅读器与最终审查遗留（2026-11-17，M40.5）
+
+- **`e2e:tuxing` 193/234**：唯一失败步骤 `tuxing-c3-p2 / page-level-redo` 的 41 条断言连锁失败。根因是测试 helper 只在 `[data-reader-toolbar]` 内找「重做本页题目」，而 BUG-02 已把更多菜单 Portal 到 body；属旧定位器，不是 M40.5 视觉改动。修法：改为查询 `#tutorial-more-panel` 或 `document` 中的按钮；不要改业务断言。
+- **<2xl 页内小节导航没有 current-section mark**：当前 `SectionRail` 只在 2xl 三栏布局显示并维护 scrollspy；1024–1535 不显示。最终审查将其记为 known limit，不作为 M40.5 新修正；若未来要在中屏显示，需要新增断点与 scrollspy 验证。
+- **动效未进入最终截图证据**：`prefers-reduced-motion` 与进度条宽度过渡由代码与既有 E2E 覆盖，但完成审查的截图包没有动效帧；不把静态截图当作动效证明。
+- **detector 的 1 条 advisory 是测试夹具**：`tutorial-learning.test.ts:120` 的 `#2DD4BF` 是批注迁移测试的任意旧颜色字符串，不是产品 UI；保留并以误报记录，不把它加进设计系统。

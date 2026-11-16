@@ -32,7 +32,7 @@ web
 - 每个数字旁必须能追溯「来源 + 样本量 n」；样本不足要显式标注。
 - 库为空时显示空态与引导，不允许 mock 数据进页面。
 - 技术栈固定：Node 24 + TypeScript、Next.js 16 App Router、React 19、Tailwind v4、SQLite（`node:sqlite`）。
-- 视觉基调固定：近黑 `#0A0A0A` / 卡片 `#111` / 边框白 8% / 单一青绿强调色 `#2DD4BF`；无渐变、无重阴影、KPI 使用 tabular-nums、圆角 12px。
+- 视觉基调由 `DESIGN.md` 定义：讲义与索引卡；深色阅览室 `#101612` / 卡片 `#18201A`，浅色马尼拉纸 `#F1EBDD` / 卡纸 `#FBF7ED`；accent 普鲁士蓝 / 目录蓝用于链接与主数据，mark 黄铜只用于今天 / 选中 / 当前路径；无渐变、无重阴影、无玻璃拟态、KPI 使用 tabular-nums、卡片 2px、控件 6px。
 - 不新增依赖；字体使用系统字体栈，不下载 Web Font。
 
 ## Brand Commitments

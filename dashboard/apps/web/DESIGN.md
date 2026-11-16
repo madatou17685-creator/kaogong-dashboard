@@ -1,29 +1,53 @@
 ---
 name: 考公仪表盘
-description: 江苏 A 备考台账：报告口径与单场口径分列的本机学习仪表盘
+description: 江苏 A 备考讲义档案：报告口径与单场口径分列的本机学习仪表盘
 colors:
-  canvas-dark: "#0a0a0a"
-  surface-dark: "#111111"
-  surface-2-dark: "#171717"
-  surface-3-dark: "#1e1e1e"
-  ink-dark: "#f2f2f2"
-  muted-dark: "#a3a3a3"
-  subtle-dark: "#82828b"
-  accent-dark: "#2dd4bf"
-  canvas-light: "#f6f5f1"
-  surface-light: "#ffffff"
-  surface-2-light: "#efede7"
-  surface-3-light: "#e6e3db"
-  ink-light: "#171717"
-  muted-light: "#57534e"
-  subtle-light: "#6b6b73"
-  accent-light: "#0c6b63"
-  positive-dark: "#34d399"
-  negative-dark: "#f87171"
-  warning-dark: "#fbbf24"
-  positive-light: "#036b4f"
-  negative-light: "#b91c1c"
-  warning-light: "#92400e"
+  canvas-light: "#F1EBDD"
+  surface-light: "#FBF7ED"
+  surface-2-light: "#E9E1D1"
+  surface-3-light: "#DED3BE"
+  shell-light: "#E9E1D1"
+  ink-light: "#1C1A16"
+  muted-light: "#5E594E"
+  subtle-light: "#665F52"
+  accent-light: "#1D4E63"
+  accent-strong-light: "#163D4E"
+  accent-ink-light: "#FFFFFF"
+  mark-light: "#7A5A16"
+  mark-strong-light: "#5F450F"
+  mark-ink-light: "#FFFFFF"
+  today-surface-light: "#1D4E63"
+  today-ink-light: "#FBF7ED"
+  today-muted-light: "#D6E2E6"
+  positive-light: "#2C6B4F"
+  negative-light: "#A33B2B"
+  warning-light: "#7A5312"
+  line-light: "rgb(28 26 22 / 14%)"
+  line-strong-light: "rgb(28 26 22 / 24%)"
+  focus-light: "#1D4E63"
+  canvas-dark: "#101612"
+  surface-dark: "#18201A"
+  surface-2-dark: "#202A22"
+  surface-3-dark: "#2A352C"
+  shell-dark: "#0B100D"
+  ink-dark: "#EDE7D8"
+  muted-dark: "#B7B0A0"
+  subtle-dark: "#9A9384"
+  accent-dark: "#8FB6C6"
+  accent-strong-dark: "#B3D1DD"
+  accent-ink-dark: "#0C1A20"
+  mark-dark: "#D6B25E"
+  mark-strong-dark: "#E7C97C"
+  mark-ink-dark: "#1A1508"
+  today-surface-dark: "#0B100D"
+  today-ink-dark: "#EDE7D8"
+  today-muted-dark: "#B7B0A0"
+  positive-dark: "#7FC8A2"
+  negative-dark: "#E3917F"
+  warning-dark: "#E0B45C"
+  line-dark: "rgb(237 231 216 / 12%)"
+  line-strong-dark: "rgb(237 231 216 / 22%)"
+  focus-dark: "#D6B25E"
 typography:
   display:
     fontFamily: "Songti SC, STSong, Noto Serif CJK SC, Source Han Serif SC, Iowan Old Style, Georgia, serif"
@@ -37,6 +61,12 @@ typography:
     fontWeight: 400
     lineHeight: 0.98
     letterSpacing: "-0.045em"
+  display-card:
+    fontFamily: "Songti SC, STSong, Noto Serif CJK SC, Source Han Serif SC, Iowan Old Style, Georgia, serif"
+    fontSize: "1.75rem"
+    fontWeight: 400
+    lineHeight: 1.15
+    letterSpacing: "-0.02em"
   title:
     fontFamily: "Avenir Next, -apple-system, BlinkMacSystemFont, Segoe UI, PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif"
     fontSize: "1rem"
@@ -52,19 +82,14 @@ typography:
     fontSize: "0.75rem"
     fontWeight: 400
     lineHeight: 1.5
-  reading-sm:
-    fontFamily: "Avenir Next, -apple-system, BlinkMacSystemFont, Segoe UI, PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif"
-    fontSize: "0.8125rem"
-    fontWeight: 400
-    lineHeight: 1.7
   reading:
     fontFamily: "Avenir Next, -apple-system, BlinkMacSystemFont, Segoe UI, PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif"
     fontSize: "0.9375rem"
     fontWeight: 400
     lineHeight: 1.85
-  reading-xs:
+  reading-sm:
     fontFamily: "Avenir Next, -apple-system, BlinkMacSystemFont, Segoe UI, PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif"
-    fontSize: "0.84375rem"
+    fontSize: "0.8125rem"
     fontWeight: 400
     lineHeight: 1.7
   metric:
@@ -78,11 +103,10 @@ typography:
     fontSize: "0.6875rem"
     fontWeight: 400
     lineHeight: 1.4
-    letterSpacing: "0.18em"
+    letterSpacing: "0.12em"
 rounded:
-  sm: "6px"
-  md: "8px"
-  card: "12px"
+  card: "2px"
+  control: "6px"
   pill: "999px"
 spacing:
   xs: "4px"
@@ -93,69 +117,101 @@ spacing:
 components:
   button-primary:
     backgroundColor: "{colors.accent-dark}"
-    textColor: "{colors.canvas-dark}"
-    rounded: "{rounded.md}"
+    textColor: "{colors.accent-ink-dark}"
+    rounded: "{rounded.control}"
+    padding: "0 16px"
+    height: "40px"
+  button-mark:
+    backgroundColor: "{colors.mark-dark}"
+    textColor: "{colors.mark-ink-dark}"
+    rounded: "{rounded.control}"
     padding: "0 16px"
     height: "40px"
   button-secondary:
     backgroundColor: "{colors.surface-dark}"
     textColor: "{colors.ink-dark}"
-    rounded: "{rounded.md}"
+    rounded: "{rounded.control}"
     padding: "0 16px"
     height: "40px"
   card:
     backgroundColor: "{colors.surface-dark}"
     rounded: "{rounded.card}"
     padding: "20px"
+  today-card:
+    backgroundColor: "{colors.today-surface-dark}"
+    textColor: "{colors.today-ink-dark}"
+    rounded: "{rounded.card}"
+    padding: "20px"
+  reader-toolbar:
+    backgroundColor: "{colors.surface-dark}"
+    textColor: "{colors.ink-dark}"
+    rounded: "{rounded.card}"
+    padding: "8px"
 ---
 
 # Design System: 考公仪表盘
 
 ## Overview
 
-**Creative North Star: "墨卷台账 / The Ink Ledger"**
+**Creative North Star: "讲义与索引卡 / Reading Room Catalogue"**
 
-这套界面不是通用 SaaS 仪表盘，而是一本会算账的备考台账：近黑的墨色地面、暖纸色的浅色主题、单一青绿荧光笔，以及像账本一样精确的发丝分隔线。信息密度高，但呼吸感来自结构而不是留白堆叠：先看记分牌，再看数据条，最后才是明细。
+这套界面不是通用 SaaS 仪表盘，而是一份可检索的个人备考讲义档案：两个口径是指标卡，续学是索引卡，复习是归还记录，今天要做的事是唯一被黄铜标记的条目。深色是夜间阅览室（绿黑地面、骨白文字、阅读灯黄铜），浅色是日间讲义（马尼拉纸、墨黑文字、普鲁士蓝链接）。
 
-视觉权威来自三件事：**宋体标题的编辑感**、**记分牌式的大数字**、**发丝线而不是卡片墙**。圆角卡片只留给真正独立的对象（hero、图表、可交互模块）；其余内容用间距、对齐和 1px 分隔线组织。所有数字使用等宽数字，所有口径都保留来源与样本量 n。
+视觉权威来自结构而不是装饰：宋体只承担章节与页眉层级，正文始终是系统无衬线；SF Mono 只做索书号、样本量 n 与时间戳；黄铜只标记“今天 / 选中 / 当前路径”，普通链接与阅读状态继续使用 accent、positive、negative、warning。卡片是 2px 直角的纸卡，控件是 6px，分隔线是 1px 装订线；没有渐变、重阴影、玻璃拟态或发光。
 
 **Key Characteristics:**
 
-- 深色是主场景，浅色是同一套墨色的暖纸版本。
-- 单一青绿只做三件事：主操作、选中态、主数据系列。
-- 页面标题用宋体，正文用系统无衬线，小标签用等宽。
-- 12px 卡片、8px 控件、1px 边框；无渐变、无重阴影、无玻璃拟态。
-- 11px 是正文辅助信息的下限；触控目标 ≥ 44px。
+- 深色是夜间阅览室，浅色是同一世界的日间讲义；不是反相皮肤。
+- 一个 primary：accent 负责链接与主数据系列；mark 只负责今天 / 选中 / 当前路径。
+- 宋体标题、系统无衬线正文、等宽目录编号与 n。
+- 2px 卡片、6px 控件、1px 装订线；无渐变、无重阴影、无玻璃拟态。
+- 11px 是辅助信息下限；粗指针 ≥44×44px。
+
+**The One Mark Rule.** 黄铜只出现在“今天 / 选中 / 当前路径”；不要给每个链接、边框、徽章和图标都上黄铜。它的稀缺性就是重点。
+
+**The Two Ledgers Rule.** 报告口径与单场口径是两本账，永不混算；视觉上也不允许合并成同一个记分牌。
+
+**The Reader Is A Handout Rule.** 阅读器正文保持系统无衬线，只有章节标题、页面标题和内容块标题使用宋体；阅读器的目录、工具栏和底栏是讲义索引，不是第二个仪表盘。
 
 ## Colors
 
-深色是墨，浅色是纸；两者共用同一套语义角色，切换时只换值，不换含义。
+深色是墨绿阅览室，浅色是马尼拉纸讲义；两者共用同一套语义角色，切换只换值。
 
 ### Primary
 
-- **Highlighter Teal（深色 #2DD4BF / 浅色 #0C6B63）**: 主按钮、选中态、主数据系列、关键链接。它是荧光笔，不是装饰色；一屏只允许少数几处。
+- **Catalogue Blue（深色 #8FB6C6 / 浅色 #1D4E63）**: 普通链接、主数据系列、普通主按钮。它承担“可读性”，不承担“今天”。
+- **Catalogue Blue Strong（深色 #B3D1DD / 浅色 #163D4E）**: hover 与强调数据点。
+
+### Secondary
+
+- **Reading Lamp Brass（深色 #D6B25E / 浅色 #7A5A16）**: 只用于今天条目、选中态、当前路径、当前页/当前小节、阅读进度。它是阅读灯，不是装饰色。
+
+### Tertiary
+
+- **Today Surface（深色 #0B100D / 浅色 #1D4E63）**: 今日条目的深色底；深色下比 canvas 更深，浅色下是唯一的深色块。
+- **Today Ink / Muted（深色 #EDE7D8 / #B7B0A0；浅色 #FBF7ED / #D6E2E6）**: 今日条目的标题与说明。
 
 ### Neutral
 
-- **Ink（深色 #F2F2F2 / 浅色 #171717）**: 主文字、标题、关键数字。
-- **Muted（深色 #A3A3A3 / 浅色 #57534E）**: 正文说明、次要标签。
-- **Subtle（深色 #82828B / 浅色 #6B6B73）**: 元数据、脚注、路径；必须保持 4.5:1 对比度。
-- **Canvas（深色 #0A0A0A / 浅色 #F6F5F1）**: 页面底色。
-- **Surface（深色 #111111 / 浅色 #FFFFFF）**: 卡片、面板、输入框。
-- **Surface 2 / 3（深色 #171717 / #1E1E1E；浅色 #EFEDE7 / #E6E3DB）**: 内嵌区块、进度条轨道、分段控件。
-- **Line（白 8% / 黑 10%）**: 发丝分隔线；**Line Strong（白 16% / 黑 18%）**: hover 与强调边框。
+- **Ink（深色 #EDE7D8 / 浅色 #1C1A16）**: 主文字、标题、关键数字。
+- **Muted（深色 #B7B0A0 / 浅色 #5E594E）**: 正文说明、次要标签。
+- **Subtle（深色 #9A9384 / 浅色 #665F52）**: 元数据、脚注、路径；保持 4.5:1。
+- **Canvas（深色 #101612 / 浅色 #F1EBDD）**: 页面底色。
+- **Surface（深色 #18201A / 浅色 #FBF7ED）**: 卡片、面板、阅读器纸面。
+- **Surface 2 / 3（深色 #202A22 / #2A352C；浅色 #E9E1D1 / #DED3BE）**: 内嵌区块、轨道、分段控件。
+- **Shell（深色 #0B100D / 浅色 #E9E1D1）**: 侧栏与移动抽屉。
+- **Line（深色骨白 12% / 浅色墨 14%；Strong 22% / 24%）**: 发丝分隔线；阅读器题卡与工具栏边界用 strong。
+- **Focus（深色 #D6B25E / 浅色 #1D4E63）**: 全站 `:focus-visible` 的 2px 外轮廓。
 
 ### Semantic
 
-- **Positive（深色 #34D399 / 浅色 #036B4F）**: 达标、正确、正向变化。
-- **Negative（深色 #F87171 / 浅色 #B91C1C）**: 缺口、错误、负向变化。
-- **Warning（深色 #FBBF24 / 浅色 #92400E）**: 样本不足、回退、待处理。
+- **Positive（深色 #7FC8A2 / 浅色 #2C6B4F）**: 正确、已读、达标。
+- **Negative（深色 #E3917F / 浅色 #A33B2B）**: 缺口、错误、负向变化。
+- **Warning（深色 #E0B45C / 浅色 #7A5312）**: 样本不足、待复习、书签、回退。
 
-### Named Rules
+**The Paper Is Warm Rule.** 浅色主题使用马尼拉纸底（#F1EBDD），卡片才是更亮的纸（#FBF7ED）；不使用纯白页面。
 
-**The One Highlighter Rule.** 青绿只出现在主操作、选中态和主数据系列；不要给每个边框、徽章和图标都上色。它的稀缺性就是重点。
-
-**The Paper Is Warm Rule.** 浅色主题使用暖纸底（#F6F5F1），不使用纯白页面；白只留给卡片和输入框。
+**The Two Accents Rule.** accent 是链接与数据；mark 是今天与当前。二者不能互换，也不能同时铺满一屏。
 
 ## Typography
 
@@ -163,67 +219,101 @@ components:
 **Body Font:** Avenir Next（回退 -apple-system / PingFang SC / Noto Sans CJK SC）
 **Label/Mono Font:** SF Mono（回退 ui-monospace / Menlo）
 
-**Character:** 宋体标题像书页和账本封面，系统无衬线承担高密度阅读，等宽只用于样本量、路径和指数。三者分工明确，不靠字重堆叠制造层级。
+**Character:** 宋体是讲义封面与章节标题，系统无衬线承担正文、表格和控件，等宽只用于索书号、样本量、路径与时间。层级靠字号、间距和留白，不靠把每个标题加粗。
 
 ### Hierarchy
 
-- **Display**（400，clamp 30–44px，1.08）：页面标题；每页只有一个。
-- **Hero**（400，clamp 44–68px，0.98）：总览的两个记分牌数字；只用于真正的头条数字。
-- **Title**（600，16px，1.4）：区块标题、卡片标题。
+- **Display**（400，clamp 30–44px，1.08）：页面标题；每页只有一个，使用宋体。
+- **Display Card**（400，28px，1.15）：索引卡/今日卡标题；宋体，比页面标题低一级。
+- **Hero**（400，clamp 44–68px，0.98）：总览的两个指标分数；只用于真正的头条数字。
+- **Title**（600，16px，1.4）：区块标题、卡片标题；正文 UI 使用无衬线。阅读器章节标题例外，使用宋体。
 - **Body**（400，14px，1.6）：正文与列表；最大行宽约 72ch。
 - **Caption**（400，12px，1.5）：紧凑说明、表格辅助信息。
-- **Reading**（400，15px，1.85）：教程阅读器正文；13px / 13.5px 用于阅读器内的次级信息。
-- **Metric**（600，40px，1，tabular-nums）：模块卡主数字、KPI 大数。
-- **Label**（400，11px，1.4，字距 0.18em）：eyebrow、路径、n=、时间戳。
-- **Numeric**（600，30–40px，tabular-nums）：KPI、模块正确率、覆盖率。
+- **Reading**（400，15px，1.85）：教程阅读器正文；13px / 13.5px 用于阅读器内的次级信息。**阅读器正文永远是无衬线。**
+- **Metric**（600，40px，1，tabular-nums）：指标卡主数字、KPI。
+- **Label / Catalogue**（400，11px，1.4，字距 0.12em）：索书号、n、路径、时间戳；使用 SF Mono。
+- **Reading Headings**（宋体，16–24px，1.3）：页面标题、section heading、prose/table/callout 的块标题；不把正文改成宋体。
+
+**The Serif Is Structural Rule.** 宋体只标记“这是一份讲义的哪一页/哪一节”；正文、表格、按钮、状态和阅读器段落保持系统无衬线。
 
 ## Layout
 
-- 内容最大宽度 **1360px**，桌面主区左右留白 40px；侧栏 236px（收起 64px）。
-- 页面结构固定为：PageHeader → 口径提示 → 记分牌/数据条 → 图表/列表 → 页脚元数据。
+- 内容最大宽度 **1360px**；桌面主区左右留白 40px；侧栏 236px（收起 64px）。
+- 总览：12 列评分行 = 报告卡 4 + 折算卡 4 + 今日条目 4；折算构成在评分行下方全宽展开，不拉伸评分卡。手机先今日条目，再双分。
+- 教程：续学索引卡 + 4 个模块分组；`sm:grid-cols-2`，单课与奇数分组最后一张跨两列并在内部两栏排布。
+- 申论：省份切换 → 下一步索引卡 → 真实进度 → 学习路径 → 考情卡（浙江）→ 题型目录 → 大作文 → 当前整卷 → 方法论 → 待改进/计划/错题本。
+- 阅读器：≥1536 目录 220px / 正文 max 860px / 页内导航 180px；1024–1535 目录 + 正文；<1024 单栏 + 移动底栏。正文行宽不随宽屏无限拉长。
 - 间距采用 4px 基数：区块 24–32px，卡片内 20px，列表行 12–16px。
-- 数据条使用 `gap-px` + 背景色形成发丝分隔线；移动端 4/5 项指标排成 2 列。
-- 移动端：侧栏收进抽屉；页面标题 30px；主操作按钮可全宽；表格允许横向滚动但不允许页面横向溢出。
+- 移动端：侧栏收进抽屉；页面标题 30px；主操作可全宽；不横向溢出。
 
 ## Elevation & Depth
 
-**扁平 + 色调分层。** 全站不使用投影、渐变、玻璃拟态或发光边缘。层级通过 canvas → surface → surface-2 → surface-3 的明度差和 1px 发丝线表达。弹层（搜索、抽屉、原稿查看器）只用边框和背景色，不使用阴影。
+**扁平 + 色调分层。** 全站不使用投影、渐变、玻璃拟态或发光。层级通过 canvas → shell → surface → surface-2 → surface-3 的明度差和 1px 发丝线表达；阅读器工具栏、移动底栏和更多面板都用实色背景 + 1px 边框，不使用 `backdrop-blur`。
+
+**The Flat-By-Default Rule.** 表面在静止状态是平的；焦点用 2px `--focus` 外轮廓表达，不用阴影或发光。
 
 ## Shapes
 
-- 卡片 12px（`rounded-card`），按钮/输入框 8px（`rounded-lg`），小徽章 6px（`rounded-md`）。
-- 边框统一 1px；强调用左侧 1px 青绿规则线，不用 2px 粗侧条。
-- 进度条 4px 高，轨道 surface-3，填充 accent。
+- 卡片 2px（`rounded-card`），按钮/输入框 6px（`rounded-control`），徽章 2px，胶囊 999px。
+- 边框统一 1px；左侧装订线 1px accent；今日/索引卡左侧标记 1px mark，不用 2px 粗色条。
+- 进度条 4px 高，轨道 surface-3，填充 accent 或 mark；阅读器顶部滚动进度 2px。
 - 图标 16px；触控按钮 40px，移动端主操作 44px。
+- 目录 tab、索书号与编号只在真实导航或真实识别处出现；不可点击的装饰不画成按钮。
 
 ## Components
 
-- **PageHeader**：eyebrow + 宋体标题 + 14px 描述 + 右侧操作；底部 1px 分隔线。每页只有一个。
-- **StatRibbon / Stat**：一个连续面板，`gap-px` 形成分隔线；标签 12px muted，数字 30px semibold tabular，备注 11px subtle。
-- **Button**：primary（实心青绿 + accent-ink 文字）、secondary（surface + line）、ghost、danger；高度 32/40/44。
-- **Badge**：neutral / accent / positive / negative / warning；11px，1px 边框，不使用大面积填充。
-- **Tabs**：分段控件；选中项用 `bg-ink text-canvas` 反色，而不是浅色块。
-- **Panel**：12px 卡片；header 16px 标题 + 12px 描述；body 20px；仅在图表和独立模块使用。
-- **DataTable**：11px 表头、14px 行、44px 行高、hover surface-2/50；分页用 32px 按钮。
-- **ModuleCard**：模块名 + 40px 正确率 + 目标缺口条 + 3 个内联指标 + 单场脚注。
-- **ReaderToolbar**：sticky 工具条；字号/禅模式/目录/搜索/书签；触控按钮 44px。
+### PageHeader
+- 位置行是无衬线的 `nav[aria-label="当前位置"]`（11px subtle），不是 tracked mono kicker；标题用宋体 Display；描述 14px muted；底部 1px 分隔线。每页只有一个。
+- 可选 `catalog` 行用 mono 展示卷/期、快照编号、样本量、截止时间。
+
+### NextActionCard
+- 浅色纸卡，2px 直角，左侧 1px 黄铜装订线；目录编号（如 `01`）+ 状态 Badge（继续学习/开始学习/下一步/从这里开始）；宋体标题；一句真实 detail；可选 mono meta；唯一 mark CTA。
+- 教程与申论共用，但不合并业务分支；状态、数据、副操作由各自页面提供。
+
+### TodayActionCard
+- 深色 today-surface 纸卡（浅色为普鲁士蓝，深色为阅览室黑）；右上“今日”章；宋体标题；一句事实 detail；唯一 mark CTA。它是一屏唯一的深色/黄铜重音。
+- 不写提分承诺；原因只用 `pickTodayAction` 的既有缺口/n/正确率。
+
+### Score / Stat
+- 指标卡：catalog-no（RPT-01 / PRJ-02）、label、大数字（tabular-nums）、来源与 n、快照日期；各卡等高但不靠空白撑高。
+- StatRibbon 用 `gap-px` 形成 1px 分隔；标签 12px muted，数字 30px semibold tabular，备注 11px subtle。
+
+### Buttons
+- **Primary:** accent 实色 + accent-ink，6px，40px。
+- **Mark:** 黄铜实色 + mark-ink，仅今日/当前 CTA。
+- **Secondary:** surface + line；Ghost 透明；Danger negative-soft。
+- Focus：2px `--focus` 外轮廓；粗指针 `.tap-control` 保证 44px。
+
+### Badge / Tabs / Progress
+- Badge：2px 直角，1px 语义边框，soft 填充；neutral / accent / mark / positive / negative / warning。
+- Tabs：6px 容器，2px 选项；选中用 mark（当前选择），不用反色大块。
+- Progress：4px 轨道；accent 普通数据，mark 当前路径，positive/warning 语义状态。
+
+### Reader
+- `ReaderShell`：目录卡 2px、正文 max 860px、右栏 180px；目录/正文/页内导航的断点与行为不变。
+- `ReaderToolbar`：左侧 mono folio（移动端短码，sm+ 全名），右侧目录/搜索/书签/更多；active 用 mark，书签 warning；更多面板 2px、实色、Portal、焦点锁、Esc、焦点回归。
+- `Outline` / `SectionRail`：当前页/当前小节用 mark-soft + mark；已读 positive，书签 warning；滚动定位、scrollspy、抑制逻辑不变。
+- `ReaderMobileBar`：实色 surface，4×48px，safe-area；目录/答题卡/上一页/下一页；批注编辑与禅模式隐藏规则不变。
+- 阅读正文：无衬线 15px/1.85，字号缩放 `--reader-scale`；页面标题、SectionHeading、BlockHeading 使用宋体；阅读器内联导航仍是普通 accent 链接。
 
 ## Do's and Don'ts
 
-**Do**
+### Do:
 
-- 先给结论，再给口径：大数字在前，来源与 n 在后。
-- 用发丝线和间距分组；只有真正独立的对象才用卡片。
-- 保持两个口径分列；任何视觉简化都不能让它们看起来像同一个数。
-- 使用 tabular-nums；数字必须能纵向对齐。
-- 保持 4.5:1 对比度；11px 是辅助信息的下限。
-- 在粗指针设备上给足 44px 触控目标。
+- **Do** 先给结论，再给口径：大数字在前，来源与 n 在后。
+- **Do** 保持两个口径分列；任何视觉简化都不能让它们看起来像同一个数。
+- **Do** 用 1px 装订线和间距分组；只有真正独立的对象才用 2px 卡片。
+- **Do** 使用 tabular-nums；数字必须能纵向对齐。
+- **Do** 保持 4.5:1 对比度；11px 是辅助信息下限。
+- **Do** 在粗指针设备上给足 44px 触控目标。
+- **Do** 让阅读器正文保持无衬线；宋体只做章节/页面层级。
 
-**Don't**
+### Don't:
 
-- 不要使用渐变、重阴影、玻璃拟态、发光边缘。
-- 不要给每个卡片加圆角边框，形成“卡片汤”。
-- 不要用 10px 或更小的正文/控件文字。
-- 不要把青绿同时用作链接、边框、徽章和按钮；主操作必须唯一。
-- 不要用假数据、假进度或未经证实的提分承诺。
-- 不要把报告口径和单场口径混算，也不要把覆盖率分母写成考试题量。
+- **Don't** 使用渐变、重阴影、玻璃拟态、发光边缘或 `backdrop-blur`。
+- **Don't** 给每个卡片加圆角边框，形成“卡片汤”。
+- **Don't** 使用 10px 或更小的正文/控件文字。
+- **Don't** 把 accent 与 mark 同时铺满一屏；黄铜只做今天/选中/当前。
+- **Don't** 用假数据、假进度或未经证实的提分承诺。
+- **Don't** 把报告口径和单场口径混算，也不要把覆盖率分母写成考试题量。
+- **Don't** 把目录 tab、索书号或编号画成不可点击的假控件。

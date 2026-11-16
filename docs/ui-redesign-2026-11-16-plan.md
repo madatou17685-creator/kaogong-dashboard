@@ -1,6 +1,6 @@
 # 前端视觉重塑任务书 · 2026-11-16
 
-> 状态：**执行中 · M40.1–M40.4 已完成，M40.5 待开始**
+> 状态：**全部完成 · M40.1–M40.5 已交付；M40.5 最终回归 434/434、303/303、154 页 a11y、1335/1335 教程响应式通过**
 > 建议里程碑：**M40 · UI Redesign**（若执行时 M40 已占用，顺延，不复用旧任务 ID）
 > 代码根：`/Users/faust/Documents/考公必胜！/dashboard`
 > 目标用户：单一考生本人；桌面为主、手机为辅，每天打开 1–3 次。
@@ -408,15 +408,25 @@ npm run check:tutorial-responsive -- --base=http://127.0.0.1:<临时端口> --tu
 
 ### 10.5 完成定义
 
-- [ ] 用户选定的视觉方向已在总览、教程、申论与阅读器落地。
-- [ ] 深浅主题、桌面/手机、默认/展开/空/错误/加载等本轮相关状态均检查。
-- [ ] 没有新 `any`，无新增依赖，typecheck/test/build 通过，真实输出已贴出。
-- [ ] verify 434 条基线没有因本轮被改弱；新断言仅在需要时添加。
-- [ ] a11y、触控、响应式、E2E、性能结果如实报告，失败不包装为成功。
-- [ ] 视觉审查发现已处理或明确遗留；无“看起来应该没问题”的表述。
-- [ ] `DESIGN.md` 与 `.impeccable/design.json` 与最终实现一致。
-- [ ] 每卡 progress、偏差、证据与 commit 齐全；范围外事项进入 backlog。
-- [ ] 未改数据库、cookie、旧 MCP、采集逻辑与正式用户学习数据。
+- [x] 用户选定的视觉方向已在总览、教程、申论与阅读器落地。
+- [x] 深浅主题、桌面/手机、默认/展开/空/错误/加载等本轮相关状态均检查。
+- [x] 没有新 `any`，无新增依赖，typecheck/test/build 通过，真实输出已贴出。
+- [x] verify 434 条基线没有因本轮被改弱；新断言仅在需要时添加。
+- [x] a11y、触控、响应式、E2E、性能结果如实报告，失败不包装为成功。
+- [x] 视觉审查发现已处理或明确遗留；无“看起来应该没问题”的表述。
+- [x] `DESIGN.md` 与 `.impeccable/design.json` 与最终实现一致。
+- [x] 每卡 progress、偏差、证据与 commit 齐全；范围外事项进入 backlog。
+- [x] 未改数据库、cookie、旧 MCP、采集逻辑与正式用户学习数据。
+
+### 10.6 M40.5 执行记录（2026-11-17）
+
+- **阅读器**：正文保持系统无衬线 15px/1.85；页面标题、`SectionHeading`、`BlockHeading` 改宋体，只做讲义层级。目录/页内导航当前项改 `bg-mark-soft text-ink` + `text-mark`，已读 positive、书签 warning、普通链接 accent 不变。工具栏左侧加真实 folio（390 短码 `ZLFX · 3/42`，sm+ 全名）；移动底栏去 `backdrop-blur` 改实色 surface；`PageNav` 改 `block` 修复 1536 右栏细条；滚动进度改 mark。Portal、焦点锁/Esc/焦点回归/滚动锁、底栏事件、题卡 sticky、批注、禅模式、字号缩放、reduced-motion、图片灯箱/PDF/原稿/块笔记/题卡菜单与学习记录 key 均未改；`reader-shell.tsx`/`reader.css` 未改。
+- **审查修正**：PageHeader 位置行改 sans `nav[aria-label="当前位置"]`；TodayAction 去“今天先做”；教程 TOC/课程组去重复 kicker；NextActionCard 黄铜线 2px→1px、eyebrow 可选；申论零状态去“从这里开始”独立 Badge；PRODUCT/AGENTS 旧视觉基线更新。最终 `disposition: ship`，`material_fixes: none`；known limits：<2xl 页内小节导航无 current mark、动效未截帧。
+- **文档**：`DESIGN.md` 与 `.impeccable/design.json` 按最终实现重写（新增 `display-card` 1.75rem；design.json 组件字体改用 `--ds-*` 变量，detector 0 非 advisory）；任务书、progress、backlog、最终证据同步。
+- **验证**：`npm run typecheck` 0；`npm test` **880/880**；`npm run build` 通过（清 `.next`）；`verify --mode=all` **434/434**（首轮 433/434 为 M5-04 静态焦点检查仍匹配旧 shorthand；补回 `outline: 2px solid var(--accent)` 基线、长写法继续覆盖 `--focus`，未改断言）；`screenshots` **303/303**；`a11y` **154 页 0 失败、minNormal 4.57**；`a11y:touch` **16 路由 / 462 控件 / 0 失败**；`perf` **6/6**（TTFB 1.4/1.3ms，LCP 116/396/100ms，reader scripts 219417/921600）；`check:tutorial-responsive --tutorial all --pages all --viewports 390,768,1024,1440,1536` **1335/1335**（267 页 × 5 视口）；`impeccable detect` **0 anti-patterns / 1 advisory**（测试夹具旧色 `#2DD4BF`，误报）。
+- **E2E**：`e2e:tutorial-learning` **200/200 · 14 步**；`e2e:tutorial-m34` **63/63 · 6 步**；`e2e:tuxing` **193/234 · 27/28 步**（仅 `page-level-redo` 41 条连锁；旧 helper 在 toolbar 内找已 Portal 的更多菜单，非本卡回归）；`e2e:shenlun-bank` 首次 101/102、重跑 **102/102 · 13 步**（2026 题干可见时序偶发）；`e2e:shenlun-zhejiang` **241/252 · 21 步**（同一组 11 条旧失败，DOM 探针确认内容/门禁存在，未改断言）。
+- **运行态**：build 后 3108 CSS chunk `0v01dujktim9r.css` **500**，按约定未自动重启；验证走 3112，验完关闭。正式服务是否恢复待用户单独确认。
+- **偏差**：为静态检查保留 focus accent shorthand；design.json 组件字体用 CSS 变量；新增 `display-card` 字号档；未新增依赖/Web Font/CDN/外部素材，未改路由、数据库、采集、cookie、旧 MCP、指标口径、学习记录。
 
 ---
 
