@@ -1,4 +1,3 @@
-import { ChevronDown } from "lucide-react";
 import type {
   ProjectionLine,
   ProjectionResult,
@@ -30,56 +29,64 @@ export function ScoreComposition({
   projection: ProjectionResult;
 }) {
   return (
-    <details
+    <section
       data-score-composition
-      className="group mt-4 border-t border-line pt-3"
+      data-score-composition-panel
+      aria-label="折算分构成"
+      className="rounded-card border border-line bg-surface"
     >
-      <summary className="flex cursor-pointer list-none items-center justify-between gap-2 rounded-md text-xs text-accent transition-colors hover:text-accent-strong focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent [&::-webkit-details-marker]:hidden">
-        <span>
-          查看构成 · {projection.lines.length} 行 /{" "}
-          <span className="num">{formatInt(projection.totalQuestions)}</span> 题
-        </span>
-        <ChevronDown
-          className="size-3.5 shrink-0 transition-transform motion-reduce:transition-none group-open:rotate-180"
-          aria-hidden
-        />
-      </summary>
+      <header className="flex flex-wrap items-end justify-between gap-3 border-b border-line px-5 py-4">
+        <div className="min-w-0">
+          <p className="catalog-no">PRJ-02 / 折算分构成</p>
+          <h2 className="mt-1 text-base font-semibold tracking-tight text-ink">
+            折算分构成
+          </h2>
+          <p className="mt-1 text-xs leading-5 text-muted">
+            {projection.lines.length} 行 /{" "}
+            <span className="num">{formatInt(projection.totalQuestions)}</span>{" "}
+            题 · 各模块 n 不同，不合计为总分样本
+          </p>
+        </div>
+        <p className="catalog-no shrink-0">
+          来源：蓝图加权 + 报告模块正确率
+        </p>
+      </header>
 
-      <ul className="mt-3 divide-y divide-line" aria-label="折算分构成">
+      <ul className="divide-y divide-line" aria-label="折算分构成明细">
         {projection.lines.map((line) => (
           <li
             key={`${line.parentModule ?? ""}:${line.module}`}
             data-score-line={line.module}
-            className="py-2.5"
+            className="grid gap-1.5 px-5 py-3 sm:grid-cols-[minmax(0,1fr)_auto_auto_auto] sm:items-baseline sm:gap-4"
           >
-            <div className="flex items-baseline justify-between gap-2">
-              <span className="min-w-0 text-xs text-ink">
+            <div className="min-w-0">
+              <p className="break-words text-sm text-ink">
                 {line.module}
                 {line.residual ? "（剩余）" : ""}
-              </span>
-              <span className="shrink-0 text-2xs num text-muted">
-                {formatInt(line.questionCount)} 题
-              </span>
-            </div>
-            <div className="mt-1 flex flex-wrap gap-x-3 gap-y-0.5 text-2xs text-subtle">
-              <span className="num">{sampleLabel(line)}</span>
-              <span className="num">
-                正确率 {formatPercent(line.accuracy, 1)}
-              </span>
-              <span>来源 {SOURCE_LABEL[line.source]}</span>
-            </div>
-            {line.note ? (
-              <p className="mt-1 text-2xs leading-4 text-subtle">
-                {line.note}
               </p>
-            ) : null}
+              {line.note ? (
+                <p className="mt-0.5 break-words text-2xs leading-4 text-subtle">
+                  {line.note}
+                </p>
+              ) : null}
+            </div>
+            <span className="text-2xs num text-muted">
+              {formatInt(line.questionCount)} 题
+            </span>
+            <span className="text-2xs num text-subtle">
+              {sampleLabel(line)}
+            </span>
+            <span className="text-2xs num text-subtle">
+              正确率 {formatPercent(line.accuracy, 1)} · 来源{" "}
+              {SOURCE_LABEL[line.source]}
+            </span>
           </li>
         ))}
       </ul>
 
-      <p className="mt-2 border-t border-line pt-2 text-2xs leading-4 text-subtle">
+      <p className="border-t border-line px-5 py-3 text-2xs leading-4 text-subtle">
         各模块报告 n 不同，不合计为总分样本；数字推理为数量关系子项。
       </p>
-    </details>
+    </section>
   );
 }

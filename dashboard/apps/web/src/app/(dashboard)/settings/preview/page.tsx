@@ -82,6 +82,21 @@ const TOKENS: Token[] = [
     value: "深 #D6B25E / 浅 #7A5A16",
   },
   {
+    name: "today-surface",
+    variable: "--today-surface",
+    value: "深 #0B100D / 浅 #1D4E63",
+  },
+  {
+    name: "today-ink",
+    variable: "--today-ink",
+    value: "深 #EDE7D8 / 浅 #FBF7ED",
+  },
+  {
+    name: "today-muted",
+    variable: "--today-muted",
+    value: "深 #B7B0A0 / 浅 #D6E2E6",
+  },
+  {
     name: "positive",
     variable: "--positive",
     value: "深 #7FC8A2 / 浅 #2C6B4F",

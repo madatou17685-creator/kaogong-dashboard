@@ -3,7 +3,6 @@ import { io } from "next/cache";
 import { Suspense } from "react";
 import Link from "next/link";
 import { ArrowUpRight, Info, Target } from "lucide-react";
-import type { ProjectionResult } from "@kg/db";
 import { VolumeAccuracyChart } from "@/components/charts/volume-accuracy-chart";
 import {
   BlueprintMissingState,
@@ -12,7 +11,7 @@ import {
   SectionEmpty,
 } from "@/components/db-states";
 import { Panel } from "@/components/panel";
-import { ScoreComposition } from "@/components/score-composition";
+import { ScoreBoard } from "@/components/score-board";
 import { Skeleton } from "@/components/states";
 import { SyncBanner } from "@/components/sync-banner";
 import { TodayActionPanel } from "@/components/today-action";
@@ -24,7 +23,6 @@ import { Stat, StatRibbon } from "@/components/ui/stat";
 import { resolveSyncBanner } from "@/lib/sync-banner";
 import {
   EMPTY,
-  formatDate,
   formatDateTime,
   formatIndex,
   formatInt,
@@ -33,10 +31,8 @@ import {
   percentValue,
 } from "@/lib/format";
 import { loadOverview } from "@/lib/queries/overview-loader";
-import { formatReportSample } from "@/lib/score-provenance";
 import { sheetTypeLabel } from "@/lib/sheet-type";
 import { pickTodayAction } from "@/lib/today-action";
-import type { TodayAction } from "@/lib/today-action";
 import { cn } from "@/lib/cn";
 
 export const metadata: Metadata = {
@@ -90,113 +86,6 @@ function ScopeNotice({
         不是考试题量。
       </p>
     </div>
-  );
-}
-
-function ScoreBoard({
-  forecast,
-  forecastTitle,
-  quizName,
-  capturedAt,
-  reportSample,
-  projectionScore,
-  projectionTitle,
-  blueprintName,
-  totalQuestions,
-  projection,
-  todayAction,
-}: {
-  forecast: number | null;
-  forecastTitle: string;
-  quizName: string | null;
-  capturedAt: number | null;
-  reportSample: {
-    exerciseCount: number | null;
-    answerCount: number | null;
-    correctCount: number | null;
-  } | null;
-  projectionScore: number | null;
-  projectionTitle: string;
-  blueprintName: string | null;
-  totalQuestions: number | null;
-  projection: ProjectionResult | null;
-  todayAction: TodayAction | null;
-}) {
-  return (
-    <section
-      aria-label="两个口径的分数"
-      className="grid gap-px overflow-hidden rounded-card border border-line bg-line lg:grid-cols-2"
-    >
-      <div className="flex flex-col justify-between gap-8 bg-surface p-6 lg:p-8">
-        <div className="flex items-start justify-between gap-3">
-          <p className="text-xs text-muted">预测分</p>
-          <Badge tone="neutral">报告原值</Badge>
-        </div>
-        <div>
-          <p
-            className="font-display text-hero text-ink num"
-            title={
-              forecast === null
-                ? forecastTitle
-                : `${forecastTitle}（报告原值，页面四舍五入到 2 位）`
-            }
-          >
-            {formatScore(forecast, 2)}
-          </p>
-          <p className="mt-3 text-xs text-muted">
-            报告口径
-            <span className="mx-1.5 text-subtle">·</span>
-            {quizName ?? "报告快照缺失"}
-          </p>
-          <p className="mt-1 text-2xs num text-subtle">
-            {reportSample === null
-              ? "报告快照缺失"
-              : formatReportSample(reportSample)}
-            <span className="mx-1">·</span>
-            快照 {formatDate(capturedAt)}
-          </p>
-        </div>
-      </div>
-
-      <div className="flex flex-col justify-between gap-8 bg-surface p-6 lg:p-8">
-        <div className="flex items-start justify-between gap-3">
-          <p className="text-xs text-muted">江苏 A 折算分</p>
-          <Badge tone="accent">{formatInt(totalQuestions)} 题加权</Badge>
-        </div>
-        <div>
-          <p
-            className="font-display text-hero text-ink num"
-            title={projectionTitle}
-          >
-            {formatScore(projectionScore, 2)}
-          </p>
-          <p className="mt-3 text-xs text-muted">
-            {blueprintName ?? "蓝图缺失"}
-            <span className="mx-1.5 text-subtle">·</span>
-            {totalQuestions ?? "—"} 题自算
-          </p>
-          {projection ? <ScoreComposition projection={projection} /> : null}
-        </div>
-      </div>
-
-      {todayAction ? (
-        <Link
-          href={todayAction.href}
-          data-today-action-compact={todayAction.kind}
-          className="flex items-center justify-between gap-3 bg-surface p-5 sm:hidden"
-        >
-          <span className="min-w-0">
-            <span className="block text-2xs text-accent">今天先做</span>
-            <span className="mt-0.5 block truncate text-sm font-medium text-ink">
-              {todayAction.title}
-            </span>
-          </span>
-          <span className="shrink-0 text-xs text-accent">
-            {todayAction.cta} →
-          </span>
-        </Link>
-      ) : null}
-    </section>
   );
 }
 
@@ -276,6 +165,15 @@ async function OverviewContent() {
         totalQuestions={projection?.totalQuestions ?? null}
         outlineBank={coverage?.outlineBank ?? null}
       />
+
+      {todayAction ? (
+        <div
+          data-today-action-compact={todayAction.kind}
+          className="lg:hidden"
+        >
+          <TodayActionPanel action={todayAction} />
+        </div>
+      ) : null}
 
       <ScoreBoard
         forecast={forecast}
@@ -360,12 +258,6 @@ async function OverviewContent() {
           }
         />
       </StatRibbon>
-
-      {todayAction ? (
-        <div className="hidden sm:block">
-          <TodayActionPanel action={todayAction} />
-        </div>
-      ) : null}
 
       {/* ── 近 30 天双轴 ────────────────────────────────────────────── */}
       <Panel
@@ -611,11 +503,14 @@ function OverviewSkeleton() {
     <div className="space-y-6">
       <Header />
       <Skeleton className="h-10" />
-      <div className="grid gap-px overflow-hidden rounded-card border border-line bg-line lg:grid-cols-2">
-        {Array.from({ length: 2 }).map((_, index) => (
-          <div key={index} className="bg-surface p-6 lg:p-8">
+      <div className="grid gap-4 lg:grid-cols-3">
+        {Array.from({ length: 3 }).map((_, index) => (
+          <div
+            key={index}
+            className="rounded-card border border-line bg-surface p-5"
+          >
             <Skeleton lines={1} className="w-24" />
-            <Skeleton className="mt-8 h-16 w-44" />
+            <Skeleton className="mt-8 h-14 w-40" />
             <Skeleton lines={2} className="mt-4" />
           </div>
         ))}

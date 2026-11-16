@@ -38,6 +38,10 @@
   --mark-soft: rgb(122 90 22 / 12%);
   --mark-ink: #ffffff;
 
+  --today-surface: #1d4e63;
+  --today-ink: #fbf7ed;
+  --today-muted: #d6e2e6;
+
   --positive: #2c6b4f;
   --positive-soft: rgb(44 107 79 / 10%);
   --negative: #a33b2b;
@@ -85,6 +89,10 @@
   --mark-strong: #e7c97c;
   --mark-soft: rgb(214 178 94 / 14%);
   --mark-ink: #1a1508;
+
+  --today-surface: #0b100d;
+  --today-ink: #ede7d8;
+  --today-muted: #b7b0a0;
 
   --positive: #7fc8a2;
   --positive-soft: rgb(127 200 162 / 12%);
@@ -152,6 +160,9 @@
   --color-mark-strong: var(--mark-strong);
   --color-mark-soft: var(--mark-soft);
   --color-mark-ink: var(--mark-ink);
+  --color-today-surface: var(--today-surface);
+  --color-today-ink: var(--today-ink);
+  --color-today-muted: var(--today-muted);
   --color-positive: var(--positive);
   --color-positive-soft: var(--positive-soft);
   --color-negative: var(--negative);
@@ -213,58 +224,61 @@ body {
   outline-offset: 2px;
 }
 
-/* 数字统一等宽对齐：台账里所有会变的数都必须对齐。 */
-.num {
-  font-variant-numeric: tabular-nums;
-  font-feature-settings: "tnum";
-}
+/* 自定义排版类放在 components 层：
+ * Tailwind 的 text-* / border-* 工具类在 utilities 层，可以覆盖它们。 */
+@layer components {
+  /* 数字统一等宽对齐：台账里所有会变的数都必须对齐。 */
+  .num {
+    font-variant-numeric: tabular-nums;
+    font-feature-settings: "tnum";
+  }
 
-/* 小标题 / 栏目眉标
- * 用 :where() 保持零特异性，让 text-* 工具类可以覆盖颜色。 */
-:where(.eyebrow) {
-  font-family: var(--font-mono);
-  font-size: 0.6875rem;
-  line-height: 1.4;
-  letter-spacing: 0.18em;
-  text-transform: uppercase;
-  color: var(--subtle);
-}
+  /* 小标题 / 栏目眉标 */
+  :where(.eyebrow) {
+    font-family: var(--font-mono);
+    font-size: 0.6875rem;
+    line-height: 1.4;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--subtle);
+  }
 
-/* 索书号 / 样本量 / 目录编号：只做元数据，不承担正文 */
-:where(.catalog-no) {
-  font-family: var(--font-mono);
-  font-size: 0.6875rem;
-  line-height: 1.4;
-  letter-spacing: 0.1em;
-  color: var(--subtle);
-  font-variant-numeric: tabular-nums;
-}
+  /* 索书号 / 样本量 / 目录编号：只做元数据，不承担正文 */
+  :where(.catalog-no) {
+    font-family: var(--font-mono);
+    font-size: 0.6875rem;
+    line-height: 1.4;
+    letter-spacing: 0.1em;
+    color: var(--subtle);
+    font-variant-numeric: tabular-nums;
+  }
 
-/* 索引 tab：真实跳转/筛选的视觉标记，不是装饰。 */
-.catalog-tab {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.375rem;
-  border: 1px solid var(--line);
-  border-radius: 2px;
-  background: var(--surface);
-  padding: 0.25rem 0.5rem;
-  font-family: var(--font-mono);
-  font-size: 0.6875rem;
-  line-height: 1.4;
-  letter-spacing: 0.08em;
-  color: var(--muted);
-  transition:
-    border-color 150ms ease,
-    background-color 150ms ease,
-    color 150ms ease;
-}
+  /* 索引 tab：真实跳转/筛选的视觉标记，不是装饰。 */
+  .catalog-tab {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.375rem;
+    border: 1px solid var(--line);
+    border-radius: 2px;
+    background: var(--surface);
+    padding: 0.25rem 0.5rem;
+    font-family: var(--font-mono);
+    font-size: 0.6875rem;
+    line-height: 1.4;
+    letter-spacing: 0.08em;
+    color: var(--muted);
+    transition:
+      border-color 150ms ease,
+      background-color 150ms ease,
+      color 150ms ease;
+  }
 
-.catalog-tab[data-active="true"],
-.catalog-tab:hover {
-  border-color: var(--mark);
-  background: var(--mark-soft);
-  color: var(--mark);
+  .catalog-tab[data-active="true"],
+  .catalog-tab:hover {
+    border-color: var(--mark);
+    background: var(--mark-soft);
+    color: var(--mark);
+  }
 }
 
 /* 发丝分隔线 */

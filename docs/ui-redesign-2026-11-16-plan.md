@@ -1,6 +1,6 @@
 # 前端视觉重塑任务书 · 2026-11-16
 
-> 状态：**执行中 · M40.1–M40.2 已完成，M40.3 待开始**
+> 状态：**执行中 · M40.1–M40.3 已完成，M40.4 待开始**
 > 建议里程碑：**M40 · UI Redesign**（若执行时 M40 已占用，顺延，不复用旧任务 ID）
 > 代码根：`/Users/faust/Documents/考公必胜！/dashboard`
 > 目标用户：单一考生本人；桌面为主、手机为辅，每天打开 1–3 次。
@@ -273,6 +273,18 @@ npm run a11y -- --base=http://127.0.0.1:<临时端口> --only=overview
 先读 `scripts/a11y.ts` 的真实参数，若不支持 `--only`，改用其支持的过滤参数或说明全量留到 M40.5；不要编造命令成功。用项目已有 CDP 工具补拍折算展开态。真实库不可写；空态/错误态只用临时副本或既有只读测试机制。
 
 若新增布局状态断言，放进合适的 `scripts/checks/*.ts`，使用稳定语义选择器；不用 CSS 色值、截图像素或某一时刻的真实数字做产品断言。
+
+### 8.6 M40.3 执行记录（2026-11-17）
+
+- **首屏结构**：`overview/page.tsx` 只保留页面级区块；新增 `components/score-board.tsx` 客户端组件承载“两张指标卡 + 今日条目”的 12 列首屏。桌面 `report(4) / projection(4) / today(4)` 同排；手机在 `ScoreBoard` 之前渲染同一 `TodayActionPanel`（`lg:hidden`），顺序为今日条目 → 报告分 → 折算分。今日卡片使用新 `--today-*` 语义 token：浅色普鲁士蓝底 + 纸色标题，深色阅览室黑底 + 骨白标题；黄铜 tab/CTA 是唯一重音。
+- **折算构成**：`score-composition.tsx` 从原生 `<details>` 改为展示型面板；按钮在折算卡底部，面板在 12 列评分行**下方全宽展开**。展开不再拉伸左卡或今日卡，7 行模块 / 题量 / n / 正确率 / 来源 / note 全部保留；数字推理子项与“不合计为总分样本”说明保留。
+- **来源与口径**：报告卡保留报告原值、225 场 / 3,230 题 / 2,305 对、快照日期；折算卡保留 135 题加权、各模块 n 不同、来源说明；今日行动只使用 `pickTodayAction` 的既有 detail，不新增提分承诺。
+- **保留**：同步横幅、四项核心指标、近 30 天图（空图表如实留空）、Top5、最近 5 场、空库/蓝图缺失/DB 错误/同步异常分支、`loadOverview()` 与 `pickTodayAction()`；未改 loader 或推荐策略。
+- **共享样式修正**：为今日卡片新增 `--today-surface/--today-ink/--today-muted`；把 `.num/.eyebrow/.catalog-no/.catalog-tab` 放进 `@layer components`，让 `text-*` 工具类真正覆盖 `.eyebrow` 的颜色（首轮浅色 a11y 1.43 的原因）。
+- **断言维护**：`WEB-08` 改为检查 `<ScoreBoard>` 在图表之前且 `score-board.tsx` 含 `<TodayActionPanel>`；`WEB-09` 改读 `score-board.tsx`，仍检查 `formatReportSample`、`<ScoreComposition>`、动态 `projection.lines.map`、`子项 n=`、无硬编码数字；`WEB-15` 改为检查移动端 `data-today-action-compact` + `lg:hidden` + `<TodayActionPanel action={todayAction}`。未放宽覆盖。
+- **验证**：`npm run typecheck` 0；`npm test` **880/880**；`npm run build` 通过（`rm -rf apps/web/.next` 后）；`npm run verify -- --only=WEB` **19/19**；3112 截图 390/768/1024/1440 **4/4**，另补 1440/390 折算展开态、1440/390 浅色；a11y overview **0 失败**、minNormal **5.32**；tutorials/shenlun/settings **0 失败**、min 4.86；overview 触控 **13 控件 / 0 失败**；detect **2 advisory / 0 非 advisory**（DESIGN.md 旧色板/圆角，M40.5 处理）。
+- **运行态**：build 后 3108 CSS chunk 再次 **500**；本卡未重启 3108，验证全部走 3112；是否恢复正式服务待用户单独确认。
+- **偏差**：新增 `score-board.tsx` 客户端组件（首屏交互所需）；`WEB-08/09/15` 因组件拆分更新读取路径与选择器，语义未减弱；未改业务路由、指标口径、数据库、采集、cookie、旧 MCP、学习记录。
 
 ---
 

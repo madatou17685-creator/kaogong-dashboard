@@ -418,7 +418,11 @@ export const webGroup: CheckGroup = {
         );
         const planFile = path.join(SRC_DIR, "app/(dashboard)/plan/page.tsx");
         const hubFile = path.join(SRC_DIR, "components/shenlun/hub-page.tsx");
-        const files = [overviewFile, planFile, hubFile];
+        const scoreBoardFile = path.join(
+          SRC_DIR,
+          "components/score-board.tsx",
+        );
+        const files = [overviewFile, planFile, hubFile, scoreBoardFile];
         const missing = files.filter((file) => !existsSync(file));
         if (missing.length > 0) {
           return fail(
@@ -430,10 +434,14 @@ export const webGroup: CheckGroup = {
         const overview = readFileSync(overviewFile, "utf8");
         const plan = readFileSync(planFile, "utf8");
         const hub = readFileSync(hubFile, "utf8");
+        const scoreBoard = readFileSync(scoreBoardFile, "utf8");
 
-        const todayIndex = overview.indexOf("<TodayActionPanel");
+        const boardIndex = overview.indexOf("<ScoreBoard");
         const chartIndex = overview.indexOf('title="近 30 天题量与正确率"');
-        const overviewOrder = todayIndex >= 0 && todayIndex < chartIndex;
+        const overviewOrder =
+          boardIndex >= 0 &&
+          boardIndex < chartIndex &&
+          scoreBoard.includes("<TodayActionPanel");
 
         const topStart = overview.indexOf("{topRoi.map");
         const topEnd = overview.indexOf("</ol>", topStart);
@@ -474,9 +482,17 @@ export const webGroup: CheckGroup = {
           SRC_DIR,
           "components/score-composition.tsx",
         );
-        if (!existsSync(overviewFile) || !existsSync(compositionFile)) {
+        const scoreBoardFile = path.join(
+          SRC_DIR,
+          "components/score-board.tsx",
+        );
+        if (
+          !existsSync(overviewFile) ||
+          !existsSync(compositionFile) ||
+          !existsSync(scoreBoardFile)
+        ) {
           return fail(
-            `缺失：${[overviewFile, compositionFile]
+            `缺失：${[overviewFile, compositionFile, scoreBoardFile]
               .filter((file) => !existsSync(file))
               .map(rel)
               .join(", ")}`,
@@ -486,10 +502,13 @@ export const webGroup: CheckGroup = {
 
         const overview = readFileSync(overviewFile, "utf8");
         const composition = readFileSync(compositionFile, "utf8");
-        const usesFormatter = overview.includes("formatReportSample");
-        const usesComposition = overview.includes("<ScoreComposition");
+        const scoreBoard = readFileSync(scoreBoardFile, "utf8");
+        const sources = `${overview}\n${scoreBoard}`;
+        const usesFormatter = scoreBoard.includes("formatReportSample");
+        const usesComposition = scoreBoard.includes("<ScoreComposition");
+        const boardWired = overview.includes("<ScoreBoard");
         const hardcoded = ["3,230", "2,305", "225 场", "135 题加权"].filter(
-          (needle) => overview.includes(needle),
+          (needle) => sources.includes(needle),
         );
         const compositionOk =
           composition.includes("data-score-composition") &&
@@ -498,9 +517,16 @@ export const webGroup: CheckGroup = {
 
         const detail =
           `usesFormatter=${usesFormatter}；usesComposition=${usesComposition}；` +
+          `boardWired=${boardWired}；` +
           `hardcoded=${hardcoded.length === 0 ? "none" : hardcoded.join(",")}；` +
           `composition=${compositionOk}`;
-        if (usesFormatter && usesComposition && hardcoded.length === 0 && compositionOk) {
+        if (
+          usesFormatter &&
+          usesComposition &&
+          boardWired &&
+          hardcoded.length === 0 &&
+          compositionOk
+        ) {
           return ok(detail);
         }
         return fail(detail, "npm run verify -- --only=WEB-09");
@@ -699,7 +725,7 @@ export const webGroup: CheckGroup = {
     },
     {
       id: "WEB-15",
-      name: "390 行动块前移（总览紧凑行 / 速算下一步先于 KPI）",
+      name: "390 今日条目先于双分（总览）/ 速算下一步先于 KPI",
       run: async () => {
         const overviewFile = path.join(
           SRC_DIR,
@@ -723,8 +749,8 @@ export const webGroup: CheckGroup = {
         const suansuan = readFileSync(suansuanFile, "utf8");
         const compactAction =
           overview.includes("data-today-action-compact") &&
-          overview.includes("sm:hidden") &&
-          overview.includes("todayAction={todayAction}");
+          overview.includes("lg:hidden") &&
+          overview.includes("<TodayActionPanel action={todayAction}");
 
         const detailsIndex = suansuan.indexOf("题库口径");
         const nextIndex = suansuan.indexOf('title="下一步"');
