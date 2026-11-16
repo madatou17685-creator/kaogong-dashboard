@@ -223,7 +223,7 @@ npm run build
 - **必要扩展**：同步更新 `states.tsx`、`theme-toggle.tsx`、`refresh-button.tsx`、`app/global-error.tsx`、`settings/preview/page.tsx` 的圆角/token 列表，避免全站出现旧色或旧 token 预览。未重排 `overview` / `tutorial-home` / `hub-page` 的布局与业务。
 - **对比度修正**：首轮浅色 a11y 在 `text-subtle` on `bg-surface-2` 为 4.25，且 `.eyebrow` 的 `color` 覆盖了 `text-accent`。将浅色 `--subtle` 调为 `#665F52`（surface-2 4.86），并把 `.eyebrow` / `.catalog-no` 改为 `:where()` 零特异性，允许 `text-*` 覆盖。
 - **验证**：`npm run typecheck` 0；`npm test` **880/880**；`npm run build` 通过（需先 `rm -rf apps/web/.next` 清掉 Turbopack 旧 CSS 缓存，否则构建会复用旧 token）；临时 3112 截图 **18/18**（overview/modules/tutorials/shenlun/settings/reader × 390/768/1440），另补 1440 浅色 overview/tutorials/shenlun、折算展开态；受影响页 trend/sessions/speed/errors/plan/suansuan 1440 深浅主题截图 12 张；a11y 代表性 6 路由 **0 失败**、minNormal **4.86**；a11y:touch **16 路由 / 462 控件 0 失败**；`impeccable detect` **8 条 advisory / 0 非 advisory**，全部来自 DESIGN.md 尚未重写的旧色板/圆角，M40.5 处理。
-- **运行态**：build 后 3108 的 CSS chunk 返回 500，页面 HTML 仍 200；按约定**未自动重启** 3108，验证全部走 3112。是否重启 3108 待用户单独确认。
+- **运行态**：build 后 3108 的 CSS chunk 返回 500，页面 HTML 仍 200；验证全部走 3112。用户确认后于 2026-11-17 00:46 CST 执行 `launchctl kickstart -k gui/$(id -u)/com.kaogong.dashboard.web`，3108 CSS chunk 200，`/overview`、`/tutorials`、`/shenlun`、`/settings` 均 200；新 CSS 含 `#101612`、无 `#2dd4bf`；重启后未再 build。证据 `docs/evidence/m40/shell/3108-after-restart/`。
 - **偏差**：本卡额外修改了 `states/theme-toggle/refresh-button/global-error/settings-preview`，均属共享 token 一致性所需；未新增依赖、Web Font、CDN 或外部素材；未改路由、指标口径、数据库、采集、cookie、旧 MCP、学习记录。
 
 ---
