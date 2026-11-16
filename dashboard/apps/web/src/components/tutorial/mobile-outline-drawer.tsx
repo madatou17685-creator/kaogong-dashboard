@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState, type ReactNode } from "react";
+import { createPortal } from "react-dom";
 import { Menu, X } from "lucide-react";
 import type { TutorialIndex } from "@kg/tutorial";
 import { Outline, type OutlineChapterBadge } from "@/components/tutorial/outline";
@@ -116,46 +117,52 @@ export function MobileOutlineDrawer({
         {triggerContent ?? <Menu className="size-4" aria-hidden />}
       </button>
 
-      {open ? (
-        <div
-          className={`fixed inset-0 z-50 ${compactOutline ? "xl:hidden" : "lg:hidden"}`}
-        >
-          <div
-            aria-hidden
-            onClick={() => setOpen(false)}
-            className="absolute inset-0 bg-black/60"
-          />
-          <aside
-            ref={dialogRef}
-            id="tutorial-outline-drawer"
-            role="dialog"
-            aria-modal="true"
-            aria-label="教程目录"
-            className="relative flex h-full w-[min(84vw,320px)] flex-col border-r border-line bg-canvas"
-          >
-            <div className="flex h-12 items-center justify-between border-b border-line px-3">
-              <span className="text-xs font-semibold text-ink">教程目录</span>
-              <button
-                ref={closeRef}
-                type="button"
+      {open
+        ? createPortal(
+            <div
+              data-outline-overlay
+              className={`fixed inset-0 z-50 ${compactOutline ? "xl:hidden" : "lg:hidden"}`}
+            >
+              <div
+                aria-hidden
                 onClick={() => setOpen(false)}
-                aria-label="关闭目录"
-                className="inline-flex size-11 items-center justify-center rounded-card text-muted hover:bg-surface-2 hover:text-ink"
-              >
-                <X className="size-4" aria-hidden />
-              </button>
-            </div>
-            <div className="min-h-0 flex-1 overflow-y-auto p-3">
-              <Outline
-                index={index}
-                currentPageId={currentPageId}
-                basePath={basePath}
-                chapterBadges={chapterBadges}
+                className="absolute inset-0 bg-black/60"
               />
-            </div>
-          </aside>
-        </div>
-      ) : null}
+              <aside
+                ref={dialogRef}
+                id="tutorial-outline-drawer"
+                role="dialog"
+                aria-modal="true"
+                aria-label="教程目录"
+                className="relative flex h-full w-[min(84vw,320px)] flex-col border-r border-line bg-canvas"
+              >
+                <div className="flex h-12 items-center justify-between border-b border-line px-3">
+                  <span className="text-xs font-semibold text-ink">
+                    教程目录
+                  </span>
+                  <button
+                    ref={closeRef}
+                    type="button"
+                    onClick={() => setOpen(false)}
+                    aria-label="关闭目录"
+                    className="inline-flex size-11 items-center justify-center rounded-card text-muted hover:bg-surface-2 hover:text-ink"
+                  >
+                    <X className="size-4" aria-hidden />
+                  </button>
+                </div>
+                <div className="min-h-0 flex-1 overflow-y-auto p-3">
+                  <Outline
+                    index={index}
+                    currentPageId={currentPageId}
+                    basePath={basePath}
+                    chapterBadges={chapterBadges}
+                  />
+                </div>
+              </aside>
+            </div>,
+            document.body,
+          )
+        : null}
     </>
   );
 }

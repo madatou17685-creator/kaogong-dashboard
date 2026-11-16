@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
+import { createPortal } from "react-dom";
 import { Clock, Search, X } from "lucide-react";
 import {
   classifySearchHit,
@@ -324,195 +325,198 @@ export function TutorialSearch({
         </kbd>
       </button>
 
-      {open ? (
-        <div className="fixed inset-0 z-[60] flex items-start justify-center px-4 pt-[12vh]">
-          <div
-            aria-hidden
-            onClick={() => setOpen(false)}
-            className="absolute inset-0 bg-black/70"
-          />
-          <div
-            ref={dialogRef}
-            role="dialog"
-            aria-modal="true"
-            aria-label="搜索教程"
-            className="relative w-full max-w-xl overflow-hidden rounded-card border border-line bg-canvas"
-          >
-            <div className="flex items-center gap-2 border-b border-line px-3 py-2">
-              <Search className="size-4 text-subtle" aria-hidden />
-              <input
-                ref={inputRef}
-                value={query}
-                onChange={(event) => setQuery(event.target.value)}
-                placeholder={
-                  scope === "all" || !tutorialKey
-                    ? "搜索 6 个行测教程，例如「比重」"
-                    : "搜索标题与正文，例如「比重」"
-                }
-                aria-label="搜索关键词"
-                className="min-w-0 flex-1 bg-transparent px-1 py-1 text-sm text-ink placeholder:text-subtle "
-              />
-              <button
-                type="button"
+      {open
+        ? createPortal(
+            <div data-search-overlay className="fixed inset-0 z-[60] flex items-start justify-center px-4 pt-[12vh]">
+              <div
+                aria-hidden
                 onClick={() => setOpen(false)}
-                aria-label="关闭搜索"
-                className="inline-flex size-7 items-center justify-center rounded-md text-muted hover:bg-surface-2 hover:text-ink"
+                className="absolute inset-0 bg-black/70"
+              />
+              <div
+                ref={dialogRef}
+                role="dialog"
+                aria-modal="true"
+                aria-label="搜索教程"
+                className="relative w-full max-w-xl overflow-hidden rounded-card border border-line bg-canvas"
               >
-                <X className="size-4" aria-hidden />
-              </button>
-            </div>
-
-            <div className="flex flex-wrap items-center gap-1.5 border-b border-line px-3 py-2">
-              <span className="text-2xs text-subtle">范围</span>
-              {scopeOptions.map((option) => (
-                <button
-                  key={option.id}
-                  type="button"
-                  data-search-scope={option.id}
-                  onClick={() => setScope(option.id)}
-                  aria-pressed={scope === option.id}
-                  className={cn(
-                    "rounded-md border px-2 py-1 text-2xs",
-                    scope === option.id
-                      ? "border-accent/40 bg-accent/10 text-accent"
-                      : "border-line text-muted hover:bg-surface-2 hover:text-ink",
-                  )}
-                >
-                  {option.label}
-                </button>
-              ))}
-              <span className="mx-1 text-subtle" aria-hidden>
-                |
-              </span>
-              <span className="text-2xs text-subtle">筛选</span>
-              {FILTER_OPTIONS.map((option) => (
-                <button
-                  key={option.id}
-                  type="button"
-                  data-search-filter={option.id}
-                  onClick={() => setFilter(option.id)}
-                  aria-pressed={filter === option.id}
-                  className={cn(
-                    "rounded-md border px-2 py-1 text-2xs",
-                    filter === option.id
-                      ? "border-accent/40 bg-accent/10 text-accent"
-                      : "border-line text-muted hover:bg-surface-2 hover:text-ink",
-                  )}
-                >
-                  {option.label}
-                  <span className="ml-1 num">{counts[option.id]}</span>
-                </button>
-              ))}
-            </div>
-
-            <div className="max-h-[56vh] overflow-y-auto p-2">
-              {query.trim().length === 0 ? (
-                recent.length > 0 ? (
-                  <div className="space-y-1">
-                    <p className="px-2 py-1 text-xs text-subtle">最近搜索</p>
-                    {recent.map((item) => (
-                      <button
-                        key={item}
-                        type="button"
-                        onClick={() => setQuery(item)}
-                        className="flex w-full items-center gap-2 rounded-lg px-2 py-1.5 text-left text-sm text-muted hover:bg-surface-2 hover:text-ink"
-                      >
-                        <Clock className="size-3.5 text-subtle" aria-hidden />
-                        {item}
-                      </button>
-                    ))}
-                  </div>
-                ) : (
-                  <p className="px-2 py-6 text-center text-xs text-subtle">
-                    输入关键词开始搜索；支持 Ctrl/Cmd + K
-                  </p>
-                )
-              ) : loading ? (
-                <p className="px-2 py-6 text-center text-xs text-subtle">
-                  搜索中…
-                </p>
-              ) : error ? (
-                <div
-                  data-search-error
-                  className="px-2 py-6 text-center text-xs text-negative"
-                  role="status"
-                >
-                  {error}；请检查本地服务后重试。
+                <div className="flex items-center gap-2 border-b border-line px-3 py-2">
+                  <Search className="size-4 text-subtle" aria-hidden />
+                  <input
+                    ref={inputRef}
+                    value={query}
+                    onChange={(event) => setQuery(event.target.value)}
+                    placeholder={
+                      scope === "all" || !tutorialKey
+                        ? "搜索 6 个行测教程，例如「比重」"
+                        : "搜索标题与正文，例如「比重」"
+                    }
+                    aria-label="搜索关键词"
+                    className="min-w-0 flex-1 bg-transparent px-1 py-1 text-sm text-ink placeholder:text-subtle "
+                  />
+                  <button
+                    type="button"
+                    onClick={() => setOpen(false)}
+                    aria-label="关闭搜索"
+                    className="inline-flex size-7 items-center justify-center rounded-md text-muted hover:bg-surface-2 hover:text-ink"
+                  >
+                    <X className="size-4" aria-hidden />
+                  </button>
                 </div>
-              ) : results.length === 0 ? (
-                <p className="px-2 py-6 text-center text-xs text-subtle">
-                  没有找到「{query.trim()}」
-                </p>
-              ) : filtered.length === 0 ? (
-                <p className="px-2 py-6 text-center text-xs text-subtle">
-                  当前筛选下没有结果，可切回「全部」。
-                </p>
-              ) : (
-                <div className="space-y-3">
-                  {groups.map((group) => (
-                    <section
-                      key={group.tutorialKey}
-                      data-search-group={group.tutorialKey}
+
+                <div className="flex flex-wrap items-center gap-1.5 border-b border-line px-3 py-2">
+                  <span className="text-2xs text-subtle">范围</span>
+                  {scopeOptions.map((option) => (
+                    <button
+                      key={option.id}
+                      type="button"
+                      data-search-scope={option.id}
+                      onClick={() => setScope(option.id)}
+                      aria-pressed={scope === option.id}
+                      className={cn(
+                        "rounded-md border px-2 py-1 text-2xs",
+                        scope === option.id
+                          ? "border-accent/40 bg-accent/10 text-accent"
+                          : "border-line text-muted hover:bg-surface-2 hover:text-ink",
+                      )}
                     >
-                      <p className="flex items-baseline gap-2 px-2 py-1 text-xs font-medium text-ink">
-                        {group.tutorialTitle}
-                        <span className="num text-2xs font-normal text-subtle">
-                          {group.total} 条
-                        </span>
-                      </p>
-                      {group.pages.map((page) => (
-                        <div key={page.pageId} className="mt-1">
-                          <p className="flex flex-wrap items-baseline gap-2 px-3 py-0.5 text-2xs text-subtle">
-                            <span className="text-muted">{page.pageTitle}</span>
-                            <span>{page.pageId}</span>
-                          </p>
-                          <ul>
-                            {page.hits.map((hit) => (
-                              <li key={`${hit.pageId}-${hit.blockId}-${hit.match}`}>
-                                <Link
-                                  href={`${hit.basePath}/${hit.pageId}#tutorial-block-${hit.blockId}`}
-                                  prefetch={false}
-                                  onClick={() => {
-                                    remember(query.trim());
-                                    setOpen(false);
-                                  }}
-                                  className="block rounded-lg px-2 py-2 hover:bg-surface-2"
-                                >
-                                  <p className="flex flex-wrap items-center gap-2 text-2xs text-subtle">
-                                    <span className="rounded border border-line bg-surface-2 px-1 py-0.5">
-                                      {hit.source === "scan" ? "原稿" : "讲义"}
-                                    </span>
-                                    <span>{matchLabel(hit.match)}命中</span>
-                                    {hit.blockType ? (
-                                      <span>{hit.blockType}</span>
-                                    ) : null}
-                                  </p>
-                                  <p className="mt-1 line-clamp-2 text-xs leading-5 text-muted">
-                                    <Highlighted text={hit.snippet} query={query} />
-                                  </p>
-                                </Link>
-                              </li>
-                            ))}
-                          </ul>
-                        </div>
-                      ))}
-                    </section>
+                      {option.label}
+                    </button>
+                  ))}
+                  <span className="mx-1 text-subtle" aria-hidden>
+                    |
+                  </span>
+                  <span className="text-2xs text-subtle">筛选</span>
+                  {FILTER_OPTIONS.map((option) => (
+                    <button
+                      key={option.id}
+                      type="button"
+                      data-search-filter={option.id}
+                      onClick={() => setFilter(option.id)}
+                      aria-pressed={filter === option.id}
+                      className={cn(
+                        "rounded-md border px-2 py-1 text-2xs",
+                        filter === option.id
+                          ? "border-accent/40 bg-accent/10 text-accent"
+                          : "border-line text-muted hover:bg-surface-2 hover:text-ink",
+                      )}
+                    >
+                      {option.label}
+                      <span className="ml-1 num">{counts[option.id]}</span>
+                    </button>
                   ))}
                 </div>
-              )}
-            </div>
 
-            <div className="flex items-center justify-between border-t border-line px-3 py-1.5 text-2xs text-subtle">
-              <span>
-                {scope === "all"
-                  ? "6 个行测教程 · 标题 > 正文 > 解析 > 原稿 · 最多 30 条"
-                  : "当前教程 · 最多 20 条"}
-              </span>
-              <span>Esc 关闭</span>
-            </div>
-          </div>
-        </div>
-      ) : null}
+                <div className="max-h-[56vh] overflow-y-auto p-2">
+                  {query.trim().length === 0 ? (
+                    recent.length > 0 ? (
+                      <div className="space-y-1">
+                        <p className="px-2 py-1 text-xs text-subtle">最近搜索</p>
+                        {recent.map((item) => (
+                          <button
+                            key={item}
+                            type="button"
+                            onClick={() => setQuery(item)}
+                            className="flex w-full items-center gap-2 rounded-lg px-2 py-1.5 text-left text-sm text-muted hover:bg-surface-2 hover:text-ink"
+                          >
+                            <Clock className="size-3.5 text-subtle" aria-hidden />
+                            {item}
+                          </button>
+                        ))}
+                      </div>
+                    ) : (
+                      <p className="px-2 py-6 text-center text-xs text-subtle">
+                        输入关键词开始搜索；支持 Ctrl/Cmd + K
+                      </p>
+                    )
+                  ) : loading ? (
+                    <p className="px-2 py-6 text-center text-xs text-subtle">
+                      搜索中…
+                    </p>
+                  ) : error ? (
+                    <div
+                      data-search-error
+                      className="px-2 py-6 text-center text-xs text-negative"
+                      role="status"
+                    >
+                      {error}；请检查本地服务后重试。
+                    </div>
+                  ) : results.length === 0 ? (
+                    <p className="px-2 py-6 text-center text-xs text-subtle">
+                      没有找到「{query.trim()}」
+                    </p>
+                  ) : filtered.length === 0 ? (
+                    <p className="px-2 py-6 text-center text-xs text-subtle">
+                      当前筛选下没有结果，可切回「全部」。
+                    </p>
+                  ) : (
+                    <div className="space-y-3">
+                      {groups.map((group) => (
+                        <section
+                          key={group.tutorialKey}
+                          data-search-group={group.tutorialKey}
+                        >
+                          <p className="flex items-baseline gap-2 px-2 py-1 text-xs font-medium text-ink">
+                            {group.tutorialTitle}
+                            <span className="num text-2xs font-normal text-subtle">
+                              {group.total} 条
+                            </span>
+                          </p>
+                          {group.pages.map((page) => (
+                            <div key={page.pageId} className="mt-1">
+                              <p className="flex flex-wrap items-baseline gap-2 px-3 py-0.5 text-2xs text-subtle">
+                                <span className="text-muted">{page.pageTitle}</span>
+                                <span>{page.pageId}</span>
+                              </p>
+                              <ul>
+                                {page.hits.map((hit) => (
+                                  <li key={`${hit.pageId}-${hit.blockId}-${hit.match}`}>
+                                    <Link
+                                      href={`${hit.basePath}/${hit.pageId}#tutorial-block-${hit.blockId}`}
+                                      prefetch={false}
+                                      onClick={() => {
+                                        remember(query.trim());
+                                        setOpen(false);
+                                      }}
+                                      className="block rounded-lg px-2 py-2 hover:bg-surface-2"
+                                    >
+                                      <p className="flex flex-wrap items-center gap-2 text-2xs text-subtle">
+                                        <span className="rounded border border-line bg-surface-2 px-1 py-0.5">
+                                          {hit.source === "scan" ? "原稿" : "讲义"}
+                                        </span>
+                                        <span>{matchLabel(hit.match)}命中</span>
+                                        {hit.blockType ? (
+                                          <span>{hit.blockType}</span>
+                                        ) : null}
+                                      </p>
+                                      <p className="mt-1 line-clamp-2 text-xs leading-5 text-muted">
+                                        <Highlighted text={hit.snippet} query={query} />
+                                      </p>
+                                    </Link>
+                                  </li>
+                                ))}
+                              </ul>
+                            </div>
+                          ))}
+                        </section>
+                      ))}
+                    </div>
+                  )}
+                </div>
+
+                <div className="flex items-center justify-between border-t border-line px-3 py-1.5 text-2xs text-subtle">
+                  <span>
+                    {scope === "all"
+                      ? "6 个行测教程 · 标题 > 正文 > 解析 > 原稿 · 最多 30 条"
+                      : "当前教程 · 最多 20 条"}
+                  </span>
+                  <span>Esc 关闭</span>
+                </div>
+              </div>
+            </div>,
+            document.body,
+          )
+        : null}
     </>
   );
 }

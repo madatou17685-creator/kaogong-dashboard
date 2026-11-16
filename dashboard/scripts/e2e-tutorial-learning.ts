@@ -1585,6 +1585,38 @@ async function runMobileChrome(
     await evaluate<boolean>(cdp, `window.__kgM15.activeInside("#tutorial-more-panel")`),
   );
 
+  const moreLayer = await evaluate<{
+    topOwner: string;
+    bottomOwner: string;
+    panelOwner: string;
+  }>(
+    cdp,
+    `(() => {
+      const panel = document.getElementById("tutorial-more-panel");
+      const owner = (x, y) => {
+        const el = document.elementFromPoint(x, y);
+        if (!el) return "none";
+        if (panel && panel.contains(el)) return "panel";
+        if (el.closest("[data-more-overlay]")) return "overlay";
+        if (el.closest("[data-reader-mobile-bar]")) return "bottom-bar";
+        if (el.closest("[data-shell-chrome]")) return "shell-chrome";
+        if (el.closest("[data-question-actions]")) return "question-actions";
+        return "content";
+      };
+      const rect = panel ? panel.getBoundingClientRect() : null;
+      return {
+        topOwner: owner(window.innerWidth - 10, 10),
+        bottomOwner: owner(window.innerWidth - 10, window.innerHeight - 10),
+        panelOwner: rect
+          ? owner(Math.round(window.innerWidth / 2), Math.round(rect.top + 60))
+          : "no-panel",
+      };
+    })()`,
+  );
+  check(step, "更多遮罩盖住顶栏", moreLayer.topOwner, "overlay");
+  check(step, "更多遮罩盖住底栏", moreLayer.bottomOwner, "overlay");
+  check(step, "更多面板位于遮罩之上", moreLayer.panelOwner, "panel");
+
   const tabbed = await evaluate<string | null>(
     cdp,
     `(() => {
@@ -1610,6 +1642,39 @@ async function runMobileChrome(
     await evaluate<string | null>(cdp, `document.activeElement?.getAttribute("aria-label") ?? null`),
     "搜索关键词",
   );
+
+  const searchLayer = await evaluate<{
+    topOwner: string;
+    bottomOwner: string;
+    panelOwner: string;
+  }>(
+    cdp,
+    `(() => {
+      const panel = document.querySelector('[role="dialog"][aria-label="搜索教程"]');
+      const owner = (x, y) => {
+        const el = document.elementFromPoint(x, y);
+        if (!el) return "none";
+        if (panel && panel.contains(el)) return "panel";
+        if (el.closest("[data-search-overlay]")) return "overlay";
+        if (el.closest("[data-reader-mobile-bar]")) return "bottom-bar";
+        if (el.closest("[data-shell-chrome]")) return "shell-chrome";
+        if (el.closest("[data-question-actions]")) return "question-actions";
+        return "content";
+      };
+      const rect = panel ? panel.getBoundingClientRect() : null;
+      return {
+        topOwner: owner(window.innerWidth - 10, 10),
+        bottomOwner: owner(window.innerWidth - 10, window.innerHeight - 10),
+        panelOwner: rect
+          ? owner(Math.round(window.innerWidth / 2), Math.round(rect.top + 60))
+          : "no-panel",
+      };
+    })()`,
+  );
+  check(step, "搜索遮罩盖住顶栏", searchLayer.topOwner, "overlay");
+  check(step, "搜索遮罩盖住底栏", searchLayer.bottomOwner, "overlay");
+  check(step, "搜索面板位于遮罩之上", searchLayer.panelOwner, "panel");
+
   await evaluate(cdp, `window.__kgM15.pressKey("Escape")`);
   await waitForCondition(cdp, `window.__kgM15.dialogLabel() === null`, 5_000);
   check(step, "搜索关闭后焦点恢复", await evaluate(cdp, `window.__kgM15.activeLabel()`), "搜索教程");
@@ -1621,9 +1686,86 @@ async function runMobileChrome(
     "目录打开焦点进入",
     await evaluate<boolean>(cdp, `window.__kgM15.activeInside("#tutorial-outline-drawer")`),
   );
+
+  const drawerLayer = await evaluate<{
+    topOwner: string;
+    bottomOwner: string;
+    middleOwner: string;
+    height: number;
+    top: number;
+    viewport: number;
+  }>(
+    cdp,
+    `(() => {
+      const owner = (x, y) => {
+        const el = document.elementFromPoint(x, y);
+        if (!el) return "none";
+        if (el.closest("#tutorial-outline-drawer")) return "drawer";
+        if (el.closest("[data-outline-overlay]")) return "overlay";
+        if (el.closest("[data-reader-mobile-bar]")) return "bottom-bar";
+        if (el.closest("[data-shell-chrome]")) return "shell-chrome";
+        if (el.closest("[data-question-actions]")) return "question-actions";
+        return "content";
+      };
+      const aside = document.getElementById("tutorial-outline-drawer");
+      const rect = aside ? aside.getBoundingClientRect() : null;
+      return {
+        topOwner: owner(window.innerWidth - 10, 10),
+        bottomOwner: owner(window.innerWidth - 10, window.innerHeight - 10),
+        middleOwner: owner(160, Math.round(window.innerHeight / 2)),
+        height: rect ? Math.round(rect.height) : 0,
+        top: rect ? Math.round(rect.top) : -1,
+        viewport: window.innerHeight,
+      };
+    })()`,
+  );
+  check(step, "目录遮罩盖住顶栏", drawerLayer.topOwner, "overlay");
+  check(step, "目录遮罩盖住底栏", drawerLayer.bottomOwner, "overlay");
+  check(step, "目录面板位于遮罩之上", drawerLayer.middleOwner, "drawer");
+  check(step, "目录全屏高度", drawerLayer.height, drawerLayer.viewport);
+  check(step, "目录贴顶", drawerLayer.top, 0);
+
   await evaluate(cdp, `window.__kgM15.pressKey("Escape")`);
   await waitForCondition(cdp, `window.__kgM15.dialogLabel() === null`, 5_000);
   check(step, "目录关闭后焦点恢复", await evaluate(cdp, `window.__kgM15.activeLabel()`), "打开教程目录");
+
+  checkTrue(
+    step,
+    "底栏目录可打开",
+    await evaluate<boolean>(
+      cdp,
+      `(() => {
+        const trigger = document.querySelector('[data-reader-mobile-bar] [aria-label="打开教程目录"]');
+        if (!(trigger instanceof HTMLElement)) return false;
+        trigger.focus();
+        trigger.click();
+        return true;
+      })()`,
+    ),
+  );
+  await waitForCondition(cdp, `window.__kgM15.dialogLabel() === "教程目录"`, 5_000);
+  const bottomDrawer = await evaluate<{ height: number; top: number; viewport: number }>(
+    cdp,
+    `(() => {
+      const aside = document.getElementById("tutorial-outline-drawer");
+      const rect = aside ? aside.getBoundingClientRect() : null;
+      return {
+        height: rect ? Math.round(rect.height) : 0,
+        top: rect ? Math.round(rect.top) : -1,
+        viewport: window.innerHeight,
+      };
+    })()`,
+  );
+  check(step, "底栏目录全屏高度", bottomDrawer.height, bottomDrawer.viewport);
+  check(step, "底栏目录贴顶", bottomDrawer.top, 0);
+  await evaluate(cdp, `window.__kgM15.pressKey("Escape")`);
+  await waitForCondition(cdp, `window.__kgM15.dialogLabel() === null`, 5_000);
+  check(
+    step,
+    "底栏目录关闭后焦点恢复",
+    await evaluate(cdp, `window.__kgM15.activeLabel()`),
+    "打开教程目录",
+  );
 
   await setViewport(cdp, 768, 1024, 1);
   await navigate(cdp, base, "/tutorials/ziliaofenxi/ziliaofenxi-c9");

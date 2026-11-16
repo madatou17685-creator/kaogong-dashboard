@@ -674,3 +674,7 @@ T10.6 已把言语互动题从 102 道补到 **142 道**；144 道内容 = **142
 - **a11y:touch 默认端口 3107 未启动**：本轮用 `--base=http://127.0.0.1:3108` 跑出 16 路由 / 462 控件 0 失败。若以后把 3107 作为默认门禁，需先确认该端口有服务，否则 Chrome 的代理错误页会被误计为触控失败。
 - **perf 预算用 3108 采样**：3112 未启动；`PERF_BUDGET` 常量在 `scripts/perf.ts`，reader 代表页为 `/tutorials/ziliaofenxi/ziliaofenxi-c1-p3`。若以后换 fresh 实例，复跑两次再判断，避免机器负载误判。
 - **M39.1 未补 24 条 mode/fixture 单测**：按用户确认，本轮只做 5 条 FRZ + `--mode` 冒烟；若以后要防 mode 过滤回归，可把 `filterGroupsByMode` / fixture 生命周期抽成可 import 的纯函数再补测试。
+
+## 阅读器遮罩叠层剩余项（2026-11-16，目录/搜索/更多均已 portal）
+
+- **跨断点打开状态未收口**：抽屉打开时若视口跨过 `lg`/`xl`，overlay 的 `lg:hidden`/`xl:hidden` 会把它隐藏，但 `open` 状态、body 滚动锁与 Tab 焦点锁仍在。收口方向：在 `matchMedia` 变化时 `setOpen(false)`，并补一条 E2E 断点切换断言。

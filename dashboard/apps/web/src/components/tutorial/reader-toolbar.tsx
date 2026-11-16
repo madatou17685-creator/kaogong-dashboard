@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
+import { createPortal } from "react-dom";
 import { useRouter } from "next/navigation";
 import type { TutorialIndex } from "@kg/tutorial";
 import {
@@ -480,173 +481,176 @@ export function ReaderToolbar({
         </div>
       ) : null}
 
-      {moreOpen ? (
-        <div className="fixed inset-0 z-[55]">
-          <div
-            aria-hidden
-            onClick={() => setMoreOpen(false)}
-            className="absolute inset-0 bg-black/50"
-          />
-          <div
-            ref={morePanelRef}
-            id="tutorial-more-panel"
-            role="dialog"
-            aria-modal="true"
-            aria-label="更多阅读设置"
-            className="absolute inset-x-2 top-20 max-h-[70vh] overflow-y-auto rounded-card border border-line bg-canvas p-3 xl:inset-x-auto xl:right-4 xl:w-[22rem]"
-          >
-            <div className="flex items-center justify-between">
-              <p className="text-xs font-semibold text-ink">更多阅读设置</p>
-              <button
-                type="button"
+      {moreOpen
+        ? createPortal(
+            <div data-more-overlay className="fixed inset-0 z-[55]">
+              <div
+                aria-hidden
                 onClick={() => setMoreOpen(false)}
-                aria-label="关闭更多设置"
-                className="inline-flex size-11 items-center justify-center rounded-lg text-muted hover:bg-surface-2 hover:text-ink"
+                className="absolute inset-0 bg-black/50"
+              />
+              <div
+                ref={morePanelRef}
+                id="tutorial-more-panel"
+                role="dialog"
+                aria-modal="true"
+                aria-label="更多阅读设置"
+                className="absolute inset-x-2 top-20 max-h-[70vh] overflow-y-auto rounded-card border border-line bg-canvas p-3 xl:inset-x-auto xl:right-4 xl:w-[22rem]"
               >
-                <X className="size-4" aria-hidden />
-              </button>
-            </div>
-
-            <div className="mt-3 space-y-3">
-              <div className="flex items-center justify-between gap-2">
-                <span className="text-xs text-muted">正文字号</span>
-                <div
-                  className="inline-flex items-center rounded-lg border border-line text-xs text-muted"
-                  aria-label="正文字号"
-                >
+                <div className="flex items-center justify-between">
+                  <p className="text-xs font-semibold text-ink">更多阅读设置</p>
                   <button
                     type="button"
-                    onClick={() => stepFont(-1)}
-                    disabled={!canDecrease}
-                    aria-label="缩小字号"
-                    className="inline-flex size-11 items-center justify-center rounded-l-[5px] hover:bg-surface-2 hover:text-ink disabled:cursor-not-allowed disabled:opacity-40"
+                    onClick={() => setMoreOpen(false)}
+                    aria-label="关闭更多设置"
+                    className="inline-flex size-11 items-center justify-center rounded-lg text-muted hover:bg-surface-2 hover:text-ink"
                   >
-                    <Minus className="size-3.5" aria-hidden />
-                  </button>
-                  <span className="min-w-10 text-center num text-subtle">
-                    {scalePercent}%
-                  </span>
-                  <button
-                    type="button"
-                    onClick={() => stepFont(1)}
-                    disabled={!canIncrease}
-                    aria-label="放大字号"
-                    className="inline-flex size-11 items-center justify-center rounded-r-[5px] hover:bg-surface-2 hover:text-ink disabled:cursor-not-allowed disabled:opacity-40"
-                  >
-                    <Plus className="size-3.5" aria-hidden />
+                    <X className="size-4" aria-hidden />
                   </button>
                 </div>
+
+                <div className="mt-3 space-y-3">
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="text-xs text-muted">正文字号</span>
+                    <div
+                      className="inline-flex items-center rounded-lg border border-line text-xs text-muted"
+                      aria-label="正文字号"
+                    >
+                      <button
+                        type="button"
+                        onClick={() => stepFont(-1)}
+                        disabled={!canDecrease}
+                        aria-label="缩小字号"
+                        className="inline-flex size-11 items-center justify-center rounded-l-[5px] hover:bg-surface-2 hover:text-ink disabled:cursor-not-allowed disabled:opacity-40"
+                      >
+                        <Minus className="size-3.5" aria-hidden />
+                      </button>
+                      <span className="min-w-10 text-center num text-subtle">
+                        {scalePercent}%
+                      </span>
+                      <button
+                        type="button"
+                        onClick={() => stepFont(1)}
+                        disabled={!canIncrease}
+                        aria-label="放大字号"
+                        className="inline-flex size-11 items-center justify-center rounded-r-[5px] hover:bg-surface-2 hover:text-ink disabled:cursor-not-allowed disabled:opacity-40"
+                      >
+                        <Plus className="size-3.5" aria-hidden />
+                      </button>
+                    </div>
+                  </div>
+
+                  <button
+                    type="button"
+                    onClick={() => setZen((value) => !value)}
+                    aria-pressed={zen}
+                    className={cn(
+                      "flex w-full items-center justify-between rounded-lg border px-3 py-2 text-xs",
+                      zen
+                        ? "border-accent/40 bg-accent/10 text-accent"
+                        : "border-line text-muted hover:bg-surface-2 hover:text-ink",
+                    )}
+                  >
+                    <span>禅模式</span>
+                    {zen ? (
+                      <Minimize2 className="size-4" aria-hidden />
+                    ) : (
+                      <Maximize2 className="size-4" aria-hidden />
+                    )}
+                  </button>
+
+                  <button
+                    type="button"
+                    data-hide-hints-toggle
+                    onClick={() => setHideQuestionHints(!hideQuestionHints)}
+                    aria-pressed={hideQuestionHints}
+                    aria-label="隐藏题目提示"
+                    title="开启后，未提交的题卡隐藏标题提示；提交后恢复"
+                    className={cn(
+                      "flex w-full items-center justify-between rounded-lg border px-3 py-2 text-xs",
+                      hideQuestionHints
+                        ? "border-accent/40 bg-accent/10 text-accent"
+                        : "border-line text-muted hover:bg-surface-2 hover:text-ink",
+                    )}
+                  >
+                    <span>隐藏题目提示</span>
+                    {hideQuestionHints ? (
+                      <EyeOff className="size-4" aria-hidden />
+                    ) : (
+                      <Eye className="size-4" aria-hidden />
+                    )}
+                  </button>
+                  <p className="text-2xs leading-5 text-subtle">
+                    开启后，未提交的题卡隐藏标题提示；提交后恢复。可单题点「显示提示」临时展开。
+                  </p>
+
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setMoreOpen(false);
+                      setRedoConfirmOpen(true);
+                    }}
+                    disabled={!canRedo}
+                    className="flex w-full items-center justify-between rounded-lg border border-line px-3 py-2 text-xs text-muted hover:bg-surface-2 hover:text-ink disabled:cursor-not-allowed disabled:opacity-40"
+                  >
+                    <span>{redoLabel}</span>
+                    <RotateCcw className="size-4" aria-hidden />
+                  </button>
+                  <p className="text-2xs leading-5 text-subtle">
+                    重做只清当前作答与草稿；历史答题、笔记、收藏和批注保留。
+                  </p>
+
+                  <div className="border-t border-line pt-2">
+                    <p className="text-xs font-semibold text-ink">键盘快捷键</p>
+                    <dl className="mt-1.5 grid grid-cols-2 gap-x-3 gap-y-1 text-2xs text-subtle">
+                      <div className="flex items-center justify-between gap-2">
+                        <dt>显示/隐藏目录</dt>
+                        <dd>
+                          <kbd className="rounded border border-line bg-surface-2 px-1">
+                            o
+                          </kbd>
+                        </dd>
+                      </div>
+                      <div className="flex items-center justify-between gap-2">
+                        <dt>禅模式</dt>
+                        <dd>
+                          <kbd className="rounded border border-line bg-surface-2 px-1">
+                            z
+                          </kbd>
+                        </dd>
+                      </div>
+                      <div className="flex items-center justify-between gap-2">
+                        <dt>放大/缩小字号</dt>
+                        <dd>
+                          <kbd className="rounded border border-line bg-surface-2 px-1">
+                            + / −
+                          </kbd>
+                        </dd>
+                      </div>
+                      <div className="flex items-center justify-between gap-2">
+                        <dt>上一页/下一页</dt>
+                        <dd>
+                          <kbd className="rounded border border-line bg-surface-2 px-1">
+                            ← / →
+                          </kbd>
+                        </dd>
+                      </div>
+                      <div className="flex items-center justify-between gap-2">
+                        <dt>关闭面板/退出禅</dt>
+                        <dd>
+                          <kbd className="rounded border border-line bg-surface-2 px-1">
+                            Esc
+                          </kbd>
+                        </dd>
+                      </div>
+                    </dl>
+                  </div>
+                </div>
               </div>
-
-              <button
-                type="button"
-                onClick={() => setZen((value) => !value)}
-                aria-pressed={zen}
-                className={cn(
-                  "flex w-full items-center justify-between rounded-lg border px-3 py-2 text-xs",
-                  zen
-                    ? "border-accent/40 bg-accent/10 text-accent"
-                    : "border-line text-muted hover:bg-surface-2 hover:text-ink",
-                )}
-              >
-                <span>禅模式</span>
-                {zen ? (
-                  <Minimize2 className="size-4" aria-hidden />
-                ) : (
-                  <Maximize2 className="size-4" aria-hidden />
-                )}
-              </button>
-
-              <button
-                type="button"
-                data-hide-hints-toggle
-                onClick={() => setHideQuestionHints(!hideQuestionHints)}
-                aria-pressed={hideQuestionHints}
-                aria-label="隐藏题目提示"
-                title="开启后，未提交的题卡隐藏标题提示；提交后恢复"
-                className={cn(
-                  "flex w-full items-center justify-between rounded-lg border px-3 py-2 text-xs",
-                  hideQuestionHints
-                    ? "border-accent/40 bg-accent/10 text-accent"
-                    : "border-line text-muted hover:bg-surface-2 hover:text-ink",
-                )}
-              >
-                <span>隐藏题目提示</span>
-                {hideQuestionHints ? (
-                  <EyeOff className="size-4" aria-hidden />
-                ) : (
-                  <Eye className="size-4" aria-hidden />
-                )}
-              </button>
-              <p className="text-2xs leading-5 text-subtle">
-                开启后，未提交的题卡隐藏标题提示；提交后恢复。可单题点「显示提示」临时展开。
-              </p>
-
-              <button
-                type="button"
-                onClick={() => {
-                  setMoreOpen(false);
-                  setRedoConfirmOpen(true);
-                }}
-                disabled={!canRedo}
-                className="flex w-full items-center justify-between rounded-lg border border-line px-3 py-2 text-xs text-muted hover:bg-surface-2 hover:text-ink disabled:cursor-not-allowed disabled:opacity-40"
-              >
-                <span>{redoLabel}</span>
-                <RotateCcw className="size-4" aria-hidden />
-              </button>
-              <p className="text-2xs leading-5 text-subtle">
-                重做只清当前作答与草稿；历史答题、笔记、收藏和批注保留。
-              </p>
-
-              <div className="border-t border-line pt-2">
-                <p className="text-xs font-semibold text-ink">键盘快捷键</p>
-                <dl className="mt-1.5 grid grid-cols-2 gap-x-3 gap-y-1 text-2xs text-subtle">
-                  <div className="flex items-center justify-between gap-2">
-                    <dt>显示/隐藏目录</dt>
-                    <dd>
-                      <kbd className="rounded border border-line bg-surface-2 px-1">
-                        o
-                      </kbd>
-                    </dd>
-                  </div>
-                  <div className="flex items-center justify-between gap-2">
-                    <dt>禅模式</dt>
-                    <dd>
-                      <kbd className="rounded border border-line bg-surface-2 px-1">
-                        z
-                      </kbd>
-                    </dd>
-                  </div>
-                  <div className="flex items-center justify-between gap-2">
-                    <dt>放大/缩小字号</dt>
-                    <dd>
-                      <kbd className="rounded border border-line bg-surface-2 px-1">
-                        + / −
-                      </kbd>
-                    </dd>
-                  </div>
-                  <div className="flex items-center justify-between gap-2">
-                    <dt>上一页/下一页</dt>
-                    <dd>
-                      <kbd className="rounded border border-line bg-surface-2 px-1">
-                        ← / →
-                      </kbd>
-                    </dd>
-                  </div>
-                  <div className="flex items-center justify-between gap-2">
-                    <dt>关闭面板/退出禅</dt>
-                    <dd>
-                      <kbd className="rounded border border-line bg-surface-2 px-1">
-                        Esc
-                      </kbd>
-                    </dd>
-                  </div>
-                </dl>
-              </div>
-            </div>
-          </div>
-        </div>
-      ) : null}
+            </div>,
+            document.body,
+          )
+        : null}
 
       <div
         className="mt-1.5 h-0.5 overflow-hidden rounded-full bg-surface-2"
