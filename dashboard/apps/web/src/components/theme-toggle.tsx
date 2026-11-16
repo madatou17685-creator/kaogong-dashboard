@@ -26,7 +26,7 @@ export function ThemeToggle() {
       title={isDark ? "切换到浅色" : "切换到深色"}
       onClick={() => setTheme(isDark ? "light" : "dark")}
       className={cn(
-        "inline-flex size-10 items-center justify-center rounded-lg border border-line",
+        "inline-flex size-10 items-center justify-center rounded-control border border-line",
         "bg-surface text-muted transition-colors hover:border-line-strong hover:bg-surface-2 hover:text-ink",
         "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent",
       )}

@@ -3,6 +3,8 @@ import { cn } from "@/lib/cn";
 
 export interface PanelProps {
   title?: string;
+  /** 目录词/编号；等宽小字，放在标题上方 */
+  eyebrow?: ReactNode;
   description?: ReactNode;
   actions?: ReactNode;
   children: ReactNode;
@@ -20,6 +22,7 @@ const VARIANT_CLASS = {
 
 export function Panel({
   title,
+  eyebrow,
   description,
   actions,
   children,
@@ -28,7 +31,11 @@ export function Panel({
   headerClassName,
   variant = "panel",
 }: PanelProps) {
-  const hasHeader = title !== undefined || description !== undefined || actions !== undefined;
+  const hasHeader =
+    title !== undefined ||
+    eyebrow !== undefined ||
+    description !== undefined ||
+    actions !== undefined;
 
   return (
     <section className={cn(VARIANT_CLASS[variant], className)}>
@@ -40,6 +47,7 @@ export function Panel({
           )}
         >
           <div className="min-w-0">
+            {eyebrow ? <p className="catalog-no mb-1">{eyebrow}</p> : null}
             {title ? (
               <h2 className="text-base font-semibold tracking-tight text-ink">
                 {title}

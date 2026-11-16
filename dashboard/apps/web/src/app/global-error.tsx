@@ -19,8 +19,8 @@ export default function GlobalError({
         style={{
           margin: 0,
           minHeight: "100dvh",
-          background: "#0a0a0a",
-          color: "#f2f2f2",
+          background: "#101612",
+          color: "#ede7d8",
           fontFamily:
             '"Avenir Next", -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif',
         }}
@@ -35,7 +35,7 @@ export default function GlobalError({
           <h1 style={{ margin: 0, fontSize: 24, lineHeight: 1.3 }}>
             页面出错了
           </h1>
-          <p style={{ marginTop: 12, color: "#a3a3a3", lineHeight: 1.7 }}>
+          <p style={{ marginTop: 12, color: "#b7b0a0", lineHeight: 1.7 }}>
             应用根布局渲染失败。可以重试；如果持续失败，先回总览或重启本机服务。
           </p>
           {error.digest ? (
@@ -43,10 +43,10 @@ export default function GlobalError({
               style={{
                 marginTop: 16,
                 overflow: "auto",
-                borderRadius: 8,
-                background: "#171717",
+                borderRadius: 2,
+                background: "#18201a",
                 padding: 12,
-                color: "#82828b",
+                color: "#9a9384",
                 fontSize: 12,
               }}
             >
@@ -59,10 +59,10 @@ export default function GlobalError({
               onClick={() => reset()}
               style={{
                 minHeight: 36,
-                borderRadius: 8,
+                borderRadius: 6,
                 border: "1px solid transparent",
-                background: "#2dd4bf",
-                color: "#042f2e",
+                background: "#d6b25e",
+                color: "#1a1508",
                 padding: "0 12px",
                 fontSize: 13,
                 fontWeight: 600,
@@ -77,9 +77,9 @@ export default function GlobalError({
                 minHeight: 36,
                 display: "inline-flex",
                 alignItems: "center",
-                borderRadius: 8,
-                border: "1px solid rgb(255 255 255 / 16%)",
-                color: "#f2f2f2",
+                borderRadius: 6,
+                border: "1px solid rgb(237 231 216 / 22%)",
+                color: "#ede7d8",
                 padding: "0 12px",
                 fontSize: 13,
                 textDecoration: "none",

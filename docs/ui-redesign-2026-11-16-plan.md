@@ -1,6 +1,6 @@
 # 前端视觉重塑任务书 · 2026-11-16
 
-> 状态：**执行中 · M40.1 已完成，M40.2 待开始**
+> 状态：**执行中 · M40.1–M40.2 已完成，M40.3 待开始**
 > 建议里程碑：**M40 · UI Redesign**（若执行时 M40 已占用，顺延，不复用旧任务 ID）
 > 代码根：`/Users/faust/Documents/考公必胜！/dashboard`
 > 目标用户：单一考生本人；桌面为主、手机为辅，每天打开 1–3 次。
@@ -215,6 +215,16 @@ npm run build
 使用临时端口（建议 3112，若占用则选择其他未使用端口）运行生产构建；检查 `/overview`、`/modules`、`/tutorials`、`/shenlun`、`/settings`、一个阅读页的深浅主题。保留真实截图/结果。
 
 本卡必须记录“其他页面受共享样式影响”的核对结果；不能只截总览。
+
+### 7.5 M40.2 执行记录（2026-11-17）
+
+- **token**：`globals.css` 已替换为「讲义与索引卡」：浅色马尼拉纸 / 卡纸 / 墨 / 普鲁士蓝 / 黄铜，深色夜间阅览室 / 骨白 / 目录蓝 / 黄铜；新增 `--shell`、`--mark*`、`--radius-control`，`--radius-card` 2px。保留 `--media-paper`、`--table-stripe`、`--annotation-ink`、`--formula-*`。
+- **共享组件**：AppShell（绿黑/马尼拉纸侧栏、黄铜选中标记）、PageHeader（可选 catalog 行）、SectionHeader（可选 eyebrow）、Panel（可选 eyebrow、2px 卡片）、Stat、Button（新增 `mark` variant）、Badge（新增 `mark` tone）、Tabs（选中态 mark）、Progress（新增 `mark` tone）。AppShell 的折叠 localStorage、`[` 快捷键、移动焦点锁/Esc、跳转正文均保留。
+- **必要扩展**：同步更新 `states.tsx`、`theme-toggle.tsx`、`refresh-button.tsx`、`app/global-error.tsx`、`settings/preview/page.tsx` 的圆角/token 列表，避免全站出现旧色或旧 token 预览。未重排 `overview` / `tutorial-home` / `hub-page` 的布局与业务。
+- **对比度修正**：首轮浅色 a11y 在 `text-subtle` on `bg-surface-2` 为 4.25，且 `.eyebrow` 的 `color` 覆盖了 `text-accent`。将浅色 `--subtle` 调为 `#665F52`（surface-2 4.86），并把 `.eyebrow` / `.catalog-no` 改为 `:where()` 零特异性，允许 `text-*` 覆盖。
+- **验证**：`npm run typecheck` 0；`npm test` **880/880**；`npm run build` 通过（需先 `rm -rf apps/web/.next` 清掉 Turbopack 旧 CSS 缓存，否则构建会复用旧 token）；临时 3112 截图 **18/18**（overview/modules/tutorials/shenlun/settings/reader × 390/768/1440），另补 1440 浅色 overview/tutorials/shenlun、折算展开态；受影响页 trend/sessions/speed/errors/plan/suansuan 1440 深浅主题截图 12 张；a11y 代表性 6 路由 **0 失败**、minNormal **4.86**；a11y:touch **16 路由 / 462 控件 0 失败**；`impeccable detect` **8 条 advisory / 0 非 advisory**，全部来自 DESIGN.md 尚未重写的旧色板/圆角，M40.5 处理。
+- **运行态**：build 后 3108 的 CSS chunk 返回 500，页面 HTML 仍 200；按约定**未自动重启** 3108，验证全部走 3112。是否重启 3108 待用户单独确认。
+- **偏差**：本卡额外修改了 `states/theme-toggle/refresh-button/global-error/settings-preview`，均属共享 token 一致性所需；未新增依赖、Web Font、CDN 或外部素材；未改路由、指标口径、数据库、采集、cookie、旧 MCP、学习记录。
 
 ---
 

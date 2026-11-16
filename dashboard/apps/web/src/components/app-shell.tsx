@@ -67,16 +67,16 @@ function Brand({ collapsed }: { collapsed: boolean }) {
     >
       <span
         aria-hidden
-        className="grid size-8 shrink-0 place-items-center rounded-lg border border-accent/30 bg-accent-soft font-display text-base font-semibold text-accent"
+        className="grid size-8 shrink-0 place-items-center rounded-control border border-mark/40 bg-mark-soft font-display text-base font-semibold text-mark"
       >
         考
       </span>
       {collapsed ? null : (
         <span className="min-w-0">
-          <span className="block truncate text-sm font-semibold tracking-tight text-ink">
+          <span className="block truncate text-sm font-semibold tracking-tight text-shell-ink">
             考公仪表盘
           </span>
-          <span className="mt-0.5 block text-2xs tracking-wide text-subtle">
+          <span className="mt-0.5 block text-2xs tracking-wide text-shell-muted">
             江苏 A · 本机
           </span>
         </span>
@@ -87,9 +87,9 @@ function Brand({ collapsed }: { collapsed: boolean }) {
 
 function LocalOnly() {
   return (
-    <p className="flex items-center gap-2 border-t border-line px-5 py-4 text-2xs text-subtle">
+    <p className="flex items-center gap-2 border-t border-line px-5 py-4 text-2xs text-shell-muted">
       <span className="size-1.5 rounded-full bg-positive" aria-hidden />
-      仅本机 · 127.0.0.1
+      卷 2026 · 仅本机
     </p>
   );
 }
@@ -118,7 +118,7 @@ function NavItems({
               <div className="mx-2 mb-2 h-px bg-line" aria-hidden />
             ) : null
           ) : (
-            <p className="px-3 pb-1 text-2xs tracking-[0.16em] text-subtle">
+            <p className="px-3 pb-1 font-mono text-2xs tracking-[0.16em] text-shell-muted">
               {group.label}
             </p>
           )}
@@ -137,24 +137,24 @@ function NavItems({
                   aria-current={active ? "page" : undefined}
                   title={collapsed ? item.label : undefined}
                   className={cn(
-                    "relative flex min-h-11 items-center rounded-lg text-sm transition-colors duration-150",
-                    "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent",
+                    "relative flex min-h-11 items-center rounded-control text-sm transition-colors duration-150",
+                    "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-mark",
                     collapsed ? "justify-center px-0" : "gap-3 px-3",
                     active
-                      ? "bg-surface-2 text-ink"
-                      : "text-muted hover:bg-surface-2/60 hover:text-ink",
+                      ? "bg-mark-soft text-shell-ink"
+                      : "text-shell-muted hover:bg-mark-soft/60 hover:text-shell-ink",
                   )}
                 >
                   {active ? (
                     <span
-                      className="absolute left-0 top-1/2 h-5 w-0.5 -translate-y-1/2 rounded-full bg-accent"
+                      className="absolute left-0 top-1/2 h-5 w-0.5 -translate-y-1/2 rounded-full bg-mark"
                       aria-hidden
                     />
                   ) : null}
                   <Icon
                     className={cn(
                       "size-4 shrink-0",
-                      active ? "text-accent" : "text-subtle",
+                      active ? "text-mark" : "text-shell-muted",
                     )}
                     aria-hidden
                   />
@@ -318,7 +318,7 @@ export function AppShell({
     <div className="flex min-h-dvh w-full bg-canvas">
       <a
         href="#main-content"
-        className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-[100] focus:rounded-lg focus:bg-surface focus:px-4 focus:py-2 focus:text-sm focus:text-ink focus:outline-2 focus:outline-offset-2 focus:outline-accent"
+        className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-[100] focus:rounded-control focus:bg-surface focus:px-4 focus:py-2 focus:text-sm focus:text-ink focus:outline-2 focus:outline-offset-2 focus:outline-accent"
       >
         跳到主内容
       </a>
@@ -327,7 +327,7 @@ export function AppShell({
         id="desktop-sidebar"
         data-shell-chrome
         className={cn(
-          "sticky top-0 hidden h-dvh shrink-0 flex-col overflow-hidden border-r border-line bg-canvas transition-[width] duration-150 motion-reduce:transition-none lg:flex",
+          "sticky top-0 hidden h-dvh shrink-0 flex-col overflow-hidden border-r border-line bg-shell transition-[width] duration-150 motion-reduce:transition-none lg:flex",
           sidebarCollapsed ? "w-16" : "w-[236px]",
         )}
       >
@@ -348,7 +348,7 @@ export function AppShell({
             aria-label="打开导航"
             aria-expanded={open}
             aria-controls="mobile-nav"
-            className="inline-flex size-11 shrink-0 items-center justify-center rounded-lg border border-line bg-surface text-muted transition-colors hover:text-ink lg:hidden"
+            className="inline-flex size-11 shrink-0 items-center justify-center rounded-control border border-line bg-surface text-muted transition-colors hover:text-ink lg:hidden"
           >
             <Menu className="size-4" aria-hidden />
           </button>
@@ -363,7 +363,7 @@ export function AppShell({
             title={
               sidebarCollapsed ? "展开侧边栏（[）" : "收起侧边栏（[）"
             }
-            className="hidden size-10 shrink-0 items-center justify-center rounded-lg border border-line bg-surface text-muted transition-colors hover:text-ink lg:inline-flex"
+            className="hidden size-10 shrink-0 items-center justify-center rounded-control border border-line bg-surface text-muted transition-colors hover:text-ink lg:inline-flex"
           >
             {sidebarCollapsed ? (
               <PanelLeftOpen className="size-4" aria-hidden />
@@ -404,17 +404,20 @@ export function AppShell({
             aria-modal="true"
             aria-labelledby="mobile-nav-title"
             tabIndex={-1}
-            className="relative flex h-full w-[min(86vw,300px)] flex-col border-r border-line bg-canvas"
+            className="relative flex h-full w-[min(86vw,300px)] flex-col border-r border-line bg-shell"
           >
             <div className="flex h-16 items-center justify-between border-b border-line px-4">
               <div className="flex items-center gap-3">
                 <span
                   aria-hidden
-                  className="grid size-8 place-items-center rounded-lg border border-accent/30 bg-accent-soft font-display text-base font-semibold text-accent"
+                  className="grid size-8 place-items-center rounded-control border border-mark/40 bg-mark-soft font-display text-base font-semibold text-mark"
                 >
                   考
                 </span>
-                <span id="mobile-nav-title" className="text-sm font-semibold">
+                <span
+                  id="mobile-nav-title"
+                  className="text-sm font-semibold text-shell-ink"
+                >
                   考公仪表盘
                 </span>
               </div>
@@ -423,7 +426,7 @@ export function AppShell({
                 type="button"
                 onClick={() => setOpen(false)}
                 aria-label="关闭导航"
-                className="inline-flex size-11 items-center justify-center rounded-lg text-muted transition-colors hover:bg-surface-2 hover:text-ink"
+                className="inline-flex size-11 items-center justify-center rounded-control text-shell-muted transition-colors hover:bg-mark-soft hover:text-shell-ink"
               >
                 <X className="size-4" aria-hidden />
               </button>

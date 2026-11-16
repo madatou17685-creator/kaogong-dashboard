@@ -5,6 +5,7 @@ export function PageHeader({
   eyebrow,
   title,
   description,
+  catalog,
   meta,
   actions,
   className,
@@ -12,6 +13,8 @@ export function PageHeader({
   eyebrow?: ReactNode;
   title: ReactNode;
   description?: ReactNode;
+  /** 卷/期、快照编号或截止时间；等宽元数据，不抢标题 */
+  catalog?: ReactNode;
   meta?: ReactNode;
   actions?: ReactNode;
   className?: string;
@@ -24,6 +27,11 @@ export function PageHeader({
           <h1 className="mt-2 font-display text-display text-ink">{title}</h1>
           {description ? (
             <p className="mt-2 text-sm leading-6 text-muted">{description}</p>
+          ) : null}
+          {catalog ? (
+            <div className="catalog-no mt-3 flex flex-wrap items-center gap-x-4 gap-y-1">
+              {catalog}
+            </div>
           ) : null}
           {meta ? (
             <div className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-subtle">

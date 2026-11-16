@@ -2,12 +2,18 @@ import Link from "next/link";
 import type { ComponentProps, ReactNode } from "react";
 import { cn } from "@/lib/cn";
 
-export type ButtonVariant = "primary" | "secondary" | "ghost" | "danger";
+export type ButtonVariant =
+  | "primary"
+  | "mark"
+  | "secondary"
+  | "ghost"
+  | "danger";
 export type ButtonSize = "sm" | "md" | "lg" | "icon";
 
 const VARIANT_CLASS: Record<ButtonVariant, string> = {
   primary:
     "border-accent bg-accent text-accent-ink hover:border-accent-strong hover:bg-accent-strong",
+  mark: "border-mark bg-mark text-mark-ink hover:border-mark-strong hover:bg-mark-strong",
   secondary:
     "border-line bg-surface text-ink hover:border-line-strong hover:bg-surface-2",
   ghost:
@@ -33,7 +39,7 @@ export function buttonStyles({
   className?: string;
 } = {}): string {
   return cn(
-    "inline-flex shrink-0 items-center justify-center gap-1.5 rounded-lg border font-medium transition-colors duration-150",
+    "inline-flex shrink-0 items-center justify-center gap-1.5 rounded-control border font-medium transition-colors duration-150",
     "tap-control",
     "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent",
     "disabled:pointer-events-none disabled:opacity-50",

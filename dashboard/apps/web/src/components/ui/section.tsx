@@ -3,12 +3,15 @@ import { cn } from "@/lib/cn";
 
 export function SectionHeader({
   title,
+  eyebrow,
   description,
   actions,
   className,
   id,
 }: {
   title: ReactNode;
+  /** 区块编号/目录词；等宽小字，放在标题上方 */
+  eyebrow?: ReactNode;
   description?: ReactNode;
   actions?: ReactNode;
   className?: string;
@@ -23,6 +26,7 @@ export function SectionHeader({
       )}
     >
       <div className="min-w-0">
+        {eyebrow ? <p className="catalog-no mb-1">{eyebrow}</p> : null}
         <h2 className="text-base font-semibold tracking-tight text-ink">
           {title}
         </h2>

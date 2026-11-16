@@ -24,67 +24,77 @@ const TOKENS: Token[] = [
   {
     name: "canvas",
     variable: "--canvas",
-    value: "深 #0A0A0A / 浅 #F6F5F1",
+    value: "深 #101612 / 浅 #F1EBDD",
   },
   {
     name: "surface",
     variable: "--surface",
-    value: "深 #111111 / 浅 #FFFFFF",
+    value: "深 #18201A / 浅 #FBF7ED",
   },
   {
     name: "surface-2",
     variable: "--surface-2",
-    value: "深 #171717 / 浅 #EFEDE7",
+    value: "深 #202A22 / 浅 #E9E1D1",
   },
   {
     name: "surface-3",
     variable: "--surface-3",
-    value: "深 #1E1E1E / 浅 #E6E3DB",
+    value: "深 #2A352C / 浅 #DED3BE",
+  },
+  {
+    name: "shell",
+    variable: "--shell",
+    value: "深 #0B100D / 浅 #E9E1D1",
   },
   {
     name: "line",
     variable: "--line",
-    value: "深 white 8% / 浅 black 10%",
+    value: "深 white 12% / 浅 black 14%",
   },
   {
     name: "line-strong",
     variable: "--line-strong",
-    value: "深 white 16% / 浅 black 18%",
+    value: "深 white 22% / 浅 black 24%",
   },
   {
     name: "ink",
     variable: "--ink",
-    value: "深 #F2F2F2 / 浅 #171717",
+    value: "深 #EDE7D8 / 浅 #1C1A16",
   },
   {
     name: "muted",
     variable: "--muted",
-    value: "深 #A3A3A3 / 浅 #57534E",
+    value: "深 #B7B0A0 / 浅 #5E594E",
   },
   {
     name: "subtle",
     variable: "--subtle",
-    value: "深 #7A7A7A / 浅 #78716C",
+    value: "深 #9A9384 / 浅 #665F52",
   },
   {
     name: "accent",
     variable: "--accent",
-    value: "深 #2DD4BF / 浅 #0F766E",
+    value: "深 #8FB6C6 / 浅 #1D4E63",
+  },
+  {
+    name: "mark",
+    variable: "--mark",
+    value: "深 #D6B25E / 浅 #7A5A16",
   },
   {
     name: "positive",
     variable: "--positive",
-    value: "深 #34D399 / 浅 #047857",
+    value: "深 #7FC8A2 / 浅 #2C6B4F",
   },
   {
     name: "negative",
     variable: "--negative",
-    value: "深 #F87171 / 浅 #B91C1C",
+    value: "深 #E3917F / 浅 #A33B2B",
   },
   {
     name: "warning",
     variable: "--warning",
-    value: "深 #FBBF24 / 浅 #92400E",
+    value: "深 #E0B45C / 浅 #7A5312",
   },
   {
     name: "line on surface",
@@ -208,7 +218,7 @@ function Swatch({ token }: { token: Token }) {
     <div className="min-w-0 rounded-card border border-line bg-surface p-3">
       <div
         className={cn(
-          "mb-3 h-12 rounded-lg border border-line",
+          "mb-3 h-12 rounded-[2px] border border-line",
           token.composite && "flex items-center bg-surface p-2",
         )}
         style={
@@ -324,19 +334,19 @@ async function PreviewContent({
             <div>
               <p className="text-sm font-medium">按钮</p>
               <p className="mt-1 text-xs text-subtle">
-                主按钮用 accent；次按钮用边框 + surface。
+                主按钮用 accent；今日/选中用 mark；次按钮用边框 + surface。
               </p>
             </div>
             <div className="flex flex-wrap gap-3">
               <button
                 type="button"
-                className="rounded-card bg-accent px-4 py-2 text-sm font-medium text-canvas transition-opacity hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+                className="rounded-control bg-accent px-4 py-2 text-sm font-medium text-accent-ink transition-opacity hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
               >
                 开始练习
               </button>
               <button
                 type="button"
-                className="rounded-card border border-line bg-surface-2 px-4 py-2 text-sm font-medium text-ink transition-colors hover:bg-surface focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+                className="rounded-control border border-line bg-surface-2 px-4 py-2 text-sm font-medium text-ink transition-colors hover:bg-surface focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
               >
                 查看详情
               </button>
@@ -497,7 +507,7 @@ async function PreviewContent({
       <footer className="flex flex-wrap items-center justify-between gap-2 border-t border-line pt-4">
         <p className="text-xs text-subtle">仅本机 · 127.0.0.1</p>
         <p className="font-mono text-xs text-subtle">
-          radius-card 0.75rem · num
+          radius-card 0.125rem · radius-control 0.375rem · num
         </p>
       </footer>
     </div>

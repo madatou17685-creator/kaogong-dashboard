@@ -10,7 +10,7 @@ export function Progress({
   value: number;
   max?: number;
   label?: string;
-  tone?: "accent" | "positive" | "warning";
+  tone?: "accent" | "mark" | "positive" | "warning";
   className?: string;
 }) {
   const safeMax = Number.isFinite(max) && max > 0 ? max : 100;
@@ -34,6 +34,7 @@ export function Progress({
         className={cn(
           "h-full rounded-full transition-[width] duration-300 motion-reduce:transition-none",
           tone === "accent" && "bg-accent",
+          tone === "mark" && "bg-mark",
           tone === "positive" && "bg-positive",
           tone === "warning" && "bg-warning",
         )}

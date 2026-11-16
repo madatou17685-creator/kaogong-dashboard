@@ -28,7 +28,7 @@ export function EmptyState({
       )}
     >
       {icon ? (
-        <div className="mb-4 grid size-10 place-items-center rounded-lg border border-line bg-surface-2 text-subtle">
+        <div className="mb-4 grid size-10 place-items-center rounded-control border border-line bg-surface-2 text-subtle">
           {icon}
         </div>
       ) : null}
@@ -88,7 +88,7 @@ export function Skeleton({
 
   return (
     <div
-      className={cn("h-24 w-full rounded-lg", base, className)}
+      className={cn("h-24 w-full rounded-control", base, className)}
       aria-hidden
     />
   );
@@ -123,7 +123,7 @@ export function ErrorState({
       role="alert"
     >
       <div className="flex items-start gap-3">
-        <span className="grid size-9 shrink-0 place-items-center rounded-lg bg-negative-soft text-negative">
+        <span className="grid size-9 shrink-0 place-items-center rounded-control bg-negative-soft text-negative">
           <AlertTriangle className="size-4" aria-hidden />
         </span>
         <div className="min-w-0">
