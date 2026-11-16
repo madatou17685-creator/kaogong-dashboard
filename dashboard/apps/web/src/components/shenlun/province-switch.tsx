@@ -34,11 +34,10 @@ export function ShenlunProvinceSwitch({
           prefetch={false}
           aria-current={option.active ? "page" : undefined}
           data-province-option={option.province}
+          data-active={option.active ? "true" : undefined}
           className={cn(
-            "inline-flex min-h-10 items-center gap-1.5 rounded-md border px-2.5 text-xs transition-colors",
-            option.active
-              ? "border-accent/40 bg-accent/10 text-accent"
-              : "border-line text-muted hover:bg-surface-2 hover:text-ink",
+            "catalog-tab tap-control inline-flex min-h-10 items-center gap-1.5 px-2.5 text-xs",
+            option.active && "font-medium",
           )}
         >
           <span className="font-medium">{option.label}</span>

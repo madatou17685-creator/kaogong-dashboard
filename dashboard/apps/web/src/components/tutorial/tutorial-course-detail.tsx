@@ -3,6 +3,7 @@
 import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import { ChevronRight, ClipboardList, Star } from "lucide-react";
+import { CourseStatusBadge } from "@/components/tutorial/course-status-badge";
 import { ButtonLink } from "@/components/ui/button";
 import { PageHeader } from "@/components/ui/page-header";
 import { Progress } from "@/components/ui/progress";
@@ -19,7 +20,11 @@ import {
   buildTutorialOutlineGroups,
   type TutorialOutlineGroup,
 } from "@/lib/tutorial-outline-groups";
-import { formatEstimatedMinutes } from "@/lib/tutorial-course-status";
+import {
+  formatEstimatedMinutes,
+  resolveTutorialCourseStatus,
+  tutorialCourseCode,
+} from "@/lib/tutorial-course-status";
 import { cn } from "@/lib/cn";
 import type { TutorialIndex } from "@kg/tutorial";
 
@@ -112,16 +117,16 @@ function CourseChapter({
                   data-course-page-row={page.id}
                   data-last-page={isLast ? "true" : undefined}
                   className={cn(
-                    "tap-control flex items-start gap-2 rounded-lg px-2 py-1.5 text-xs leading-5 transition-colors",
+                    "tap-control flex items-start gap-2 rounded-[2px] px-2 py-1.5 text-xs leading-5 transition-colors",
                     isLast
-                      ? "bg-accent/10 text-ink"
+                      ? "bg-mark-soft text-ink"
                       : "text-muted hover:bg-surface-2 hover:text-ink",
                   )}
                 >
                   <span
                     className={cn(
                       "w-7 shrink-0 text-right num",
-                      isLast ? "text-accent" : "text-subtle",
+                      isLast ? "text-mark" : "text-subtle",
                     )}
                   >
                     {pageNumber ?? "—"}
@@ -130,7 +135,7 @@ function CourseChapter({
                     {page.title}
                   </span>
                   {isLast ? (
-                    <span className="shrink-0 text-2xs text-accent">上次</span>
+                    <span className="shrink-0 text-2xs text-mark">上次</span>
                   ) : null}
                   <span
                     className={cn(
@@ -183,6 +188,16 @@ export function TutorialCourseDetail({
     useTutorialLearning(singleCatalog);
   const stats = statsByKey[tutorial.tutorialKey] ?? null;
   const progress = progressByKey[tutorial.tutorialKey] ?? null;
+  const status = stats
+    ? resolveTutorialCourseStatus({
+        available: tutorial.available,
+        importedPages: tutorial.importedPages,
+        exampleCount: tutorial.exampleCount,
+        readPages: stats.readPages,
+        answeredExamples: stats.answeredExamples,
+        dueReviews: stats.reviewCount,
+      })
+    : null;
 
   const groups = useMemo(
     () => buildTutorialOutlineGroups(index),
@@ -257,6 +272,19 @@ export function TutorialCourseDetail({
         eyebrow={tutorial.moduleName ?? "学习 / 教程"}
         title={tutorial.title}
         description={tutorial.subtitle}
+        catalog={
+          <>
+            <span>课程代码 {tutorialCourseCode(tutorial.tutorialKey)}</span>
+            <span>
+              已导入 {tutorial.importedPages}/{tutorial.totalPages} 页
+            </span>
+            {status ? (
+              <CourseStatusBadge status={status} />
+            ) : (
+              <span>正在读取学习记录…</span>
+            )}
+          </>
+        }
         meta={<span>{metaParts.join(" · ")}</span>}
         actions={
           <>
@@ -264,7 +292,7 @@ export function TutorialCourseDetail({
               <ButtonLink
                 href={`${tutorial.basePath}/${targetPageId}`}
                 prefetch={false}
-                variant="primary"
+                variant="mark"
                 size="md"
               >
                 {primaryLabel}
@@ -293,7 +321,7 @@ export function TutorialCourseDetail({
         className="grid gap-4 sm:grid-cols-2"
       >
         <div className="rounded-card border border-line bg-surface p-5">
-          <p className="text-xs text-subtle">阅读进度</p>
+          <p className="catalog-no">READ / 阅读进度</p>
           <p className="mt-2 font-display text-2xl tracking-tight text-ink num">
             {stats?.readPages ?? 0}
             <span className="text-base text-subtle">
@@ -318,7 +346,7 @@ export function TutorialCourseDetail({
           </p>
         </div>
         <div className="rounded-card border border-line bg-surface p-5">
-          <p className="text-xs text-subtle">练习进度</p>
+          <p className="catalog-no">PRACTICE / 练习进度</p>
           <p className="mt-2 font-display text-2xl tracking-tight text-ink num">
             {stats?.answeredExamples ?? 0}
             <span className="text-base text-subtle">
@@ -382,6 +410,7 @@ export function TutorialCourseDetail({
 
       <section aria-label="章节目录" className="space-y-3">
         <SectionHeader
+          eyebrow="TOC / 章节目录"
           title="章节目录"
           description={`${groups.length} 组 · ${index.pages.length} 页已导入`}
         />

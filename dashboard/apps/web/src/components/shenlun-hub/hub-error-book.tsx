@@ -70,7 +70,7 @@ export function HubErrorBook({
     >
       <div className="flex flex-wrap items-baseline justify-between gap-2 border-b border-line pb-3">
         <div>
-          <p className="text-2xs tracking-wide text-accent">错题本</p>
+          <p className="catalog-no text-accent">错题本</p>
           <h2 className="mt-1 text-base font-semibold tracking-tight text-ink">
             {copy.title}
           </h2>
@@ -92,7 +92,7 @@ export function HubErrorBook({
               <Link
                 href={slm16Href}
                 prefetch={false}
-                className="inline-flex items-center rounded-md border border-accent/40 bg-surface px-2.5 py-1.5 text-2xs text-accent hover:bg-accent/10"
+                className="inline-flex items-center rounded-[2px] border border-accent/40 bg-surface px-2.5 py-1.5 text-2xs text-accent hover:bg-accent/10"
               >
                 去 slm-16 记录错因
               </Link>
@@ -108,7 +108,7 @@ export function HubErrorBook({
                 <span
                   key={group.errorCode}
                   title={`${group.entryCount} 条记录 / ${group.questionCount} 题 / 累计 ${group.totalOccurrences} 次`}
-                  className="rounded-md border border-line bg-surface-2 px-1.5 py-0.5 text-muted"
+                  className="rounded-[2px] border border-line bg-surface-2 px-1.5 py-0.5 text-muted"
                 >
                   <span className="font-medium text-ink">{group.errorCode}</span>{" "}
                   {group.errorLabel} ·{" "}
@@ -134,7 +134,7 @@ export function HubErrorBook({
               <li
                 key={row.key}
                 data-hub-error-entry={row.key}
-                className="rounded-md border border-line bg-surface-2/50 px-2.5 py-2"
+                className="rounded-[2px] border border-line bg-surface-2/50 px-2.5 py-2"
               >
                 <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-2xs">
                   <span className="font-medium text-ink">
@@ -145,7 +145,7 @@ export function HubErrorBook({
                   </span>
                   <span className="text-muted">{row.errorLabel}</span>
                   <span
-                    className={`rounded-md border px-1 py-0.5 ${SEVERITY_TONE[row.severity] ?? SEVERITY_TONE.initial}`}
+                    className={`rounded-[2px] border px-1 py-0.5 ${SEVERITY_TONE[row.severity] ?? SEVERITY_TONE.initial}`}
                   >
                     {row.severityLabel} · 第{" "}
                     <span className="num">{row.occurrences}</span> 次

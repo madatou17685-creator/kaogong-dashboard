@@ -30,7 +30,7 @@ export function ShenlunProvinceGuideCard({
     >
       <div className="flex flex-wrap items-start justify-between gap-3 border-b border-line pb-3">
         <div className="min-w-0">
-          <p className="inline-flex items-center gap-1 text-2xs tracking-wide text-accent">
+          <p className="inline-flex items-center gap-1 catalog-no text-accent">
             <MapPinned className="size-3.5" aria-hidden />
             考情卡
           </p>
@@ -40,13 +40,13 @@ export function ShenlunProvinceGuideCard({
           <p className="mt-1 text-2xs leading-5 text-subtle">{guide.dataNote}</p>
         </div>
         <div className="flex flex-wrap gap-2 text-2xs">
-          <span className="rounded-md border border-line bg-surface-2 px-2 py-1 text-muted">
+          <span className="rounded-[2px] border border-line bg-surface-2 px-2 py-1 text-muted">
             <b className="num text-ink">{guide.papers}</b> 卷
           </span>
-          <span className="rounded-md border border-line bg-surface-2 px-2 py-1 text-muted">
+          <span className="rounded-[2px] border border-line bg-surface-2 px-2 py-1 text-muted">
             <b className="num text-ink">{guide.questions}</b> 题
           </span>
-          <span className="rounded-md border border-line bg-surface-2 px-2 py-1 text-muted">
+          <span className="rounded-[2px] border border-line bg-surface-2 px-2 py-1 text-muted">
             每卷 <b className="num text-ink">{guide.questionsPerPaper}</b> 题 · 总分{" "}
             <b className="num text-ink">{guide.totalScore}</b>
           </span>
@@ -90,7 +90,7 @@ export function ShenlunProvinceGuideCard({
             {guide.questionTypes.map((item) => (
               <span
                 key={item.type}
-                className="rounded-md border border-line bg-surface-2 px-1.5 py-0.5 text-muted"
+                className="rounded-[2px] border border-line bg-surface-2 px-1.5 py-0.5 text-muted"
               >
                 {item.type} <b className="num text-ink">{item.count}</b>
               </span>
@@ -111,14 +111,14 @@ export function ShenlunProvinceGuideCard({
         </div>
       </div>
 
-      <div className="mt-3 rounded-lg border border-line bg-surface-2/50 px-3 py-2">
+      <div className="mt-3 rounded-control border border-line bg-surface-2/50 px-3 py-2">
         <p className="text-2xs text-subtle">
           复习建议（非官方备考要求）
         </p>
         <p className="mt-1 flex flex-wrap items-center gap-1.5 text-2xs text-muted">
           {guide.reviewSteps.map((step, index) => (
             <span key={step} className="inline-flex items-center gap-1.5">
-              <span className="rounded-md border border-line bg-surface px-1.5 py-0.5">
+              <span className="rounded-[2px] border border-line bg-surface px-1.5 py-0.5">
                 {step}
               </span>
               {index < guide.reviewSteps.length - 1 ? (
@@ -135,7 +135,7 @@ export function ShenlunProvinceGuideCard({
         <Link
           href={writingBank}
           prefetch={false}
-          className="inline-flex min-h-9 items-center gap-1 rounded-md border border-accent/40 bg-accent/10 px-2.5 text-accent hover:bg-accent/15"
+          className="tap-control inline-flex min-h-9 items-center gap-1 rounded-[2px] border border-accent/40 bg-accent/10 px-2.5 text-accent hover:bg-accent/15"
         >
           公文 / 短评题库
           <ArrowRight className="size-3" aria-hidden />
@@ -143,14 +143,14 @@ export function ShenlunProvinceGuideCard({
         <Link
           href={papers}
           prefetch={false}
-          className="inline-flex min-h-9 items-center gap-1 rounded-md border border-line px-2.5 text-muted hover:text-ink"
+          className="tap-control inline-flex min-h-9 items-center gap-1 rounded-[2px] border border-line px-2.5 text-muted hover:text-ink"
         >
           整卷作答
         </Link>
         <Link
           href={essay}
           prefetch={false}
-          className="inline-flex min-h-9 items-center gap-1 rounded-md border border-line px-2.5 text-muted hover:text-ink"
+          className="tap-control inline-flex min-h-9 items-center gap-1 rounded-[2px] border border-line px-2.5 text-muted hover:text-ink"
         >
           {guide.essay.questionId.toUpperCase()} 大作文专项
         </Link>

@@ -1,0 +1,85 @@
+import type { ReactNode } from "react";
+import { ArrowRight } from "lucide-react";
+import { ButtonLink } from "@/components/ui/button";
+import { cn } from "@/lib/cn";
+
+/**
+ * 学习首页共用的「下一步索引卡」。
+ *
+ * 只负责表现：浅色纸卡 + 左侧黄铜规则 + 一个主 CTA。
+ * 教程的续学与申论的下一步共用它，但标题、状态、数据和副操作由各自页面提供。
+ */
+export function NextActionCard({
+  index,
+  eyebrow,
+  title,
+  detail,
+  meta,
+  href,
+  cta,
+  secondary,
+  className,
+}: {
+  /** 目录编号/阅读顺序；只作为静态标签，不渲染成可点击控件。 */
+  index?: string;
+  eyebrow: ReactNode;
+  title: ReactNode;
+  detail: ReactNode;
+  meta?: ReactNode;
+  href?: string | null;
+  cta: string;
+  secondary?: ReactNode;
+  className?: string;
+}) {
+  return (
+    <section
+      data-learning-next-action
+      className={cn(
+        "relative overflow-hidden rounded-card border border-line bg-surface p-5 sm:p-6",
+        className,
+      )}
+    >
+      <span
+        aria-hidden
+        className="absolute inset-y-5 left-0 w-0.5 bg-mark"
+      />
+      <div className="grid gap-5 lg:grid-cols-[minmax(0,1fr)_auto] lg:items-end">
+        <div className="min-w-0">
+          <div className="flex flex-wrap items-center gap-2">
+            {index ? <span className="catalog-no text-mark">{index}</span> : null}
+            {index ? (
+              <span aria-hidden className="h-px w-6 bg-mark/60" />
+            ) : null}
+            <span className="eyebrow text-muted">{eyebrow}</span>
+          </div>
+          <h2 className="mt-3 break-words font-display text-2xl tracking-tight text-ink sm:text-[1.75rem]">
+            {title}
+          </h2>
+          <p className="mt-2 max-w-[72ch] text-sm leading-6 text-muted">
+            {detail}
+          </p>
+          {meta ? (
+            <div className="catalog-no mt-2 flex flex-wrap gap-x-4 gap-y-1">
+              {meta}
+            </div>
+          ) : null}
+        </div>
+
+        <div className="flex flex-wrap items-center gap-2 lg:justify-end">
+          {href ? (
+            <ButtonLink
+              href={href}
+              prefetch={false}
+              variant="mark"
+              size="md"
+            >
+              {cta}
+              <ArrowRight className="size-4" aria-hidden />
+            </ButtonLink>
+          ) : null}
+          {secondary}
+        </div>
+      </div>
+    </section>
+  );
+}

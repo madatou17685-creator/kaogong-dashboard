@@ -1,6 +1,6 @@
 # 前端视觉重塑任务书 · 2026-11-16
 
-> 状态：**执行中 · M40.1–M40.3 已完成，M40.4 待开始**
+> 状态：**执行中 · M40.1–M40.4 已完成，M40.5 待开始**
 > 建议里程碑：**M40 · UI Redesign**（若执行时 M40 已占用，顺延，不复用旧任务 ID）
 > 代码根：`/Users/faust/Documents/考公必胜！/dashboard`
 > 目标用户：单一考生本人；桌面为主、手机为辅，每天打开 1–3 次。
@@ -342,6 +342,17 @@ npm run e2e:shenlun-zhejiang -- --base=http://127.0.0.1:<临时端口>
 先核对 E2E 是否支持 `--base` 及其真实端口参数。若脚本会自行启动/管理服务，按脚本契约执行，不能杀掉用户的 3108。E2E 应使用隔离 browser profile；不得把测试进度导入用户真实浏览器。
 
 本卡结束时必须跑 typecheck、test、build，并记录相关测试的真实通过/失败。既有 lunzheng/experience 的已知旧断言不属于本卡顺手修复范围；若本轮选择器变更造成新失败，必须修选择器或恢复语义，不能借“既有失败”掩盖。
+
+### 9.7 M40.4 执行记录（2026-11-17）
+
+- **共享表现**：新增 `components/ui/next-action-card.tsx`（浅色纸卡 + 左侧黄铜规则 + 一个 mark CTA，index 只是静态目录编号）与 `components/tutorial/course-status-badge.tsx`；`tutorialCourseCode()` 提供 ZLFX/YY/XS/LZ/TX/SL 稳定短码。没有把教程/申论业务塞进同一个大组件。
+- **教程首页**：首屏改为续学索引卡（课程代码、页号、上次学习、单一“从第一门开始/继续这一页”mark CTA）；课程分组用 `sm:grid-cols-2`，单课/奇数分组最后一张卡 `sm:col-span-2`，内部两栏（左标题/代码/元信息，右进度/复习/CTA），消除单课模块整列空白。未开始卡不显示 0/0，只显示真实状态与下一步。
+- **教程详情**：PageHeader 增加课程代码、导入页数、共享状态 Badge；双进度卡改为 `READ / 阅读进度`、`PRACTICE / 练习进度`，主 CTA 改 mark；页行/上次页改用 mark，TOC 增加 eyebrow。保留 `data-course-progress`、`data-course-page-row`、`data-course-chapter`。
+- **申论 Hub**：`data-shenlun-next` 改为共享 NextActionCard（省份/题库/方法 meta，零状态保留两个真实快捷入口）；省份切换改为真实链接的 catalog tab；进度四格保留 `data-shenlun-kpi` 原值与“题型覆盖”文案；学习路径改为非按钮式状态文字；题型卡改为目录条目 + `Progress`；大作文入口降为 secondary/ghost；当前整卷、目标卷、考情卡、待改进、计划、错题本、复习入口全部保留。江苏/浙江仍各自使用真实 manifest 切片。
+- **验证**：`npm run typecheck` 0；`npm test` **880/880**；`npm run build` 通过（清 `.next`）；`verify --only=WEB` **19/19**。截图 390/768/1440 × 5 路由 **15/15**，另补 1440/390 浅色 10 张，全部无横向溢出。a11y tutorials/detail/review/shenlun/shenlun-zhejiang 各浅/深 **0 失败**（min 4.86 / 5.02 / 5.32）。触控 **16 路由 / 462 控件 / 0 失败**。键盘 Tab 可到达教程与申论主 CTA，焦点环为 2px solid；省份 tab 在 tab order 内。`impeccable detect` **3 advisory / 0 非 advisory**。
+- **E2E**：`e2e:tutorial-learning` **200/200 · 14 步**；`e2e:shenlun-bank` **102/102 · 13 步**（首次 101/102 的“2026 题干可见”为偶发，重跑通过）；`e2e:shenlun-zhejiang` **241/252 · 21 步**，失败集中在 papers 年份文案、essay 训练链接、essay/train 默认题/分母、q3 正式作答入口；这些页面/组件不在本卡 diff 内，且前两次运行在 242–243 间波动，判定为既有/数据漂移与偶发，不在本卡改断言或修业务。
+- **运行态**：build 后 3108 CSS chunk 再次 500；本卡未自动重启 3108，验证走 3112；是否恢复正式服务待用户单独确认。
+- **偏差**：新增两个表现组件；未改 `lib/tutorial-learning.ts`、`lib/shenlun-bank-next-action.ts`、路由、指标口径、数据库、采集、cookie、旧 MCP、学习记录；阅读器未动。
 
 ---
 

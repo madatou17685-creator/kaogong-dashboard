@@ -7,6 +7,23 @@
  * 状态只做展示，不改变任何学习统计公式。
  */
 
+/** 课程目录编号：稳定、短、只用于识别；不承担业务含义。 */
+const TUTORIAL_COURSE_CODES: Record<string, string> = {
+  ziliaofenxi: "ZLFX",
+  yanyu: "YY",
+  xingshi: "XS",
+  lunzheng: "LZ",
+  tuxing: "TX",
+  shuliang: "SL",
+};
+
+export function tutorialCourseCode(tutorialKey: string): string {
+  return (
+    TUTORIAL_COURSE_CODES[tutorialKey] ??
+    tutorialKey.slice(0, 4).toUpperCase()
+  );
+}
+
 export type TutorialCourseStatus =
   | "unimported"
   | "not-started"

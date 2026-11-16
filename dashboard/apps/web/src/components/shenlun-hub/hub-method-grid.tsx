@@ -93,7 +93,7 @@ export function HubMethodGrid({
       >
         <div className="flex flex-wrap items-baseline justify-between gap-2 border-b border-line pb-3">
           <div>
-            <p className="text-2xs tracking-wide text-accent">方法论</p>
+            <p className="catalog-no text-accent">方法论</p>
             <h2 className="mt-1 text-base font-semibold tracking-tight text-ink">
               {summary.chapters.length} 章 · {pageTotal} 节
             </h2>
@@ -115,12 +115,12 @@ export function HubMethodGrid({
           </span>
         </div>
 
-        <div className="mt-3 space-y-1.5">
+        <div className="mt-3">
           {summary.chapters.map((chapter) => (
             <div
               key={chapter.title}
               data-hub-method-chapter
-              className="flex flex-wrap items-center gap-x-2 gap-y-1 rounded-md border border-line bg-surface-2/50 px-2.5 py-1.5"
+              className="flex flex-wrap items-center gap-x-2 gap-y-1 border-b border-line py-2 last:border-0"
             >
               <span className="min-w-0 flex-1 break-words text-sm text-ink">
                 {chapter.title}
@@ -129,25 +129,25 @@ export function HubMethodGrid({
                 已读 {chapter.readCount}/{chapter.total}
               </span>
               {chapter.selfTestCount > 0 ? (
-                <span className="rounded-md border border-line px-1 py-0.5 text-2xs text-subtle">
+                <span className="rounded-[2px] border border-line px-1 py-0.5 text-2xs text-subtle">
                   自测 {chapter.selfTestCount}
                 </span>
               ) : null}
               {chapter.guidedAvailable > 0 ? (
                 <span
                   data-guided-summary="available"
-                  className="rounded-md border border-accent/30 px-1 py-0.5 text-2xs text-accent"
+                  className="rounded-[2px] border border-accent/30 px-1 py-0.5 text-2xs text-accent"
                 >
                   可带做 {chapter.guidedAvailable}
                 </span>
               ) : null}
               {chapter.guidedCompleted > 0 ? (
-                <span className="rounded-md border border-positive/30 bg-positive/10 px-1 py-0.5 text-2xs text-positive">
+                <span className="rounded-[2px] border border-positive/30 bg-positive/10 px-1 py-0.5 text-2xs text-positive">
                   带做✓ {chapter.guidedCompleted}
                 </span>
               ) : null}
               {chapter.guidedInProgress > 0 ? (
-                <span className="rounded-md border border-accent/40 bg-accent/10 px-1 py-0.5 text-2xs text-accent">
+                <span className="rounded-[2px] border border-accent/40 bg-accent/10 px-1 py-0.5 text-2xs text-accent">
                   带做中 {chapter.guidedInProgress}
                 </span>
               ) : null}
@@ -168,7 +168,7 @@ export function HubMethodGrid({
             href={ctaHref}
             prefetch={false}
             data-hub-method-cta
-            className="tap-control inline-flex min-h-10 items-center gap-1 rounded-lg border border-accent/40 bg-accent/10 px-3 text-xs font-medium text-accent hover:bg-accent/15"
+            className="tap-control inline-flex min-h-10 items-center gap-1 rounded-control border border-accent/40 bg-accent/10 px-3 text-xs font-medium text-accent hover:bg-accent/15"
           >
             {ctaLabel}
             <ArrowRight className="size-3" aria-hidden />
@@ -208,7 +208,7 @@ export function HubMethodGrid({
     >
       <div className="flex flex-wrap items-baseline justify-between gap-2 border-b border-line pb-3">
         <div>
-          <p className="text-2xs tracking-wide text-accent">方法论</p>
+          <p className="catalog-no text-accent">方法论</p>
           <h2 className="mt-1 text-base font-semibold tracking-tight text-ink">
             {pageTotal} 节 · 逐节阅读
           </h2>
@@ -235,7 +235,7 @@ export function HubMethodGrid({
                   <Link
                     href={`${tutorial.basePath}/${page.pageId}`}
                     prefetch={false}
-                    className="flex min-h-10 min-w-0 flex-wrap items-start gap-2 rounded-md border border-line bg-surface-2 px-2 py-1.5 transition-colors hover:bg-surface"
+                    className="flex min-h-10 min-w-0 flex-wrap items-start gap-2 rounded-[2px] border border-line bg-surface-2 px-2 py-1.5 transition-colors hover:bg-surface"
                   >
                     <span className="mt-0.5 w-5 shrink-0 text-right text-2xs num text-subtle">
                       {String(page.pageNumber).padStart(2, "0")}
@@ -246,13 +246,13 @@ export function HubMethodGrid({
                     {(selfTestByPage.get(page.pageId) ?? 0) > 0 ? (
                       <span
                         data-method-selftest-badge={selfTestByPage.get(page.pageId)}
-                        className="mt-0.5 shrink-0 rounded-md border border-line px-1 py-0.5 text-2xs text-subtle"
+                        className="mt-0.5 shrink-0 rounded-[2px] border border-line px-1 py-0.5 text-2xs text-subtle"
                       >
                         自测 {selfTestByPage.get(page.pageId)}
                       </span>
                     ) : null}
                     <span
-                      className={`mt-0.5 shrink-0 rounded-md border px-1 py-0.5 text-2xs ${
+                      className={`mt-0.5 shrink-0 rounded-[2px] border px-1 py-0.5 text-2xs ${
                         page.read
                           ? "border-positive/30 bg-positive/10 text-positive"
                           : "border-line text-subtle"
@@ -263,7 +263,7 @@ export function HubMethodGrid({
                     {guidedByPageId?.[page.pageId] ? (
                       <span
                         data-guided-flag={guidedByPageId[page.pageId]}
-                        className={`mt-0.5 shrink-0 rounded-md border px-1 py-0.5 text-2xs ${
+                        className={`mt-0.5 shrink-0 rounded-[2px] border px-1 py-0.5 text-2xs ${
                           guidedByPageId[page.pageId] === "completed"
                             ? "border-positive/30 bg-positive/10 text-positive"
                             : guidedByPageId[page.pageId] === "in-progress"

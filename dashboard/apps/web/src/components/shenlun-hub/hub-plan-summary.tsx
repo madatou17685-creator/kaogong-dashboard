@@ -18,8 +18,8 @@ export function HubPlanSummary({ basePath }: { basePath: string }) {
   if (!plan.ready) {
     return (
       <section className="rounded-card border border-line bg-surface p-4">
-        <div className="h-4 w-32 animate-pulse rounded-md bg-surface-2" />
-        <div className="mt-3 h-10 animate-pulse rounded-md bg-surface-2" />
+        <div className="h-4 w-32 animate-pulse rounded-[2px] bg-surface-2" />
+        <div className="mt-3 h-10 animate-pulse rounded-[2px] bg-surface-2" />
         <p className="mt-2 text-2xs text-subtle">正在读取本机计划…</p>
       </section>
     );
