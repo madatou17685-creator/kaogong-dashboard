@@ -1907,3 +1907,48 @@ npm run build                                通过
 - 形式逻辑还剩第 6–8 章 16 页未做。
 - 剩余合计 **16 页**（全部为形式逻辑）；下一批建议 `xingshi-c6 (8)` 整章推进，或 `xingshi-c6-p1..p4 + xingshi-c7-p1..p4 = 8` 跨章推进。
 - 每批只追加对应 `content-enhancements/{xingshi,lunzheng}/manifest.json`，`XSL-23` / `LUN-23` 自动扩大范围。
+
+## 45. 教程精读第十一批：形式逻辑第 6–8 章收尾（M57，2026-11-18）
+
+> 编号说明：M55/M56 已被并发的言语/数量批次占用，本批改用 M57；证据目录为
+> `dashboard/docs/evidence/m57-tutorial-enhancement/`。
+
+### 45.1 范围与计数
+
+| 教程 | 页 | 章节 | 来源对照 | 分步推演 | 构建产物 |
+|---|---:|---|---:|---:|---|
+| 形式逻辑 | 8 | 第 6 章 p1–p8（真话假话） | 8 | 8 | 34/34 页；**462 块**；154 题；80 原稿 |
+| 形式逻辑 | 5 | 第 7 章 p1–p5（一一对应） | 5 | 5 | 同上 |
+| 形式逻辑 | 3 | 第 8 章 p1–p3（文氏图） | 3 | 3 | 同上 |
+
+- 新增 16 个 `table`、3 个章末 `card-grid`、1 个新 `cta-panel`。
+- 第 6 章：矛盾、同真、不能同假、代入验证、名次职业猜测、AEIO 六种与综合。
+- 第 7 章：一一对应三考点、推理型条件、直言型条件、综合。
+- 第 8 章：文氏图规则、集合推理陷阱、补前提/互斥/数量比较；p3 加全册完成 CTA。
+- **形式逻辑 34/34 页、论证逻辑 78/78 页全部完成**；两门课精读增强收束。
+- 短摘录 ≤80 字，标 PDF 页码；`sourceBlockId` 只指向本页实际存在的 `pdf-page`。
+
+### 45.2 校验与证据
+
+```text
+tutorial:build --tutorial xingshi --all      应用内容增强 34 页；34/34 页 / 462 块 / 154 题
+tutorial:verify --tutorial all               8 教程各 22/22
+XSL-23                                       34 页增强 / 35 来源对照 / 36 分步推演 / 5 归类互动
+LUN-23                                       74 页增强 / 74 来源对照 / 74 分步推演 / 12 归类互动
+verify --only=XSL                            26/26
+e2e:tutorial-enhancement                     647/647 断言 / 150/150 步
+screenshots（4 页 × 3 视口）                  12/12
+a11y xingshi-c6-p2 / c8-p3                   0 失败 / minNormal 4.86
+npm run typecheck                            0
+npm run build                                通过
+```
+
+全量 `npm run verify` 为 **450/451**，唯一失败是既有 `RPT-07` live 排名漂移（22.5794% vs 快照 27.9016%，差 5.3222pt，容差 5pt）；未改断言。
+
+证据：`dashboard/docs/evidence/m57-tutorial-enhancement/{e2e.json,responsive.json,a11y-*.json,390,768,1440}/`。
+
+### 45.3 后续
+
+- 两门课按页精读已全部完成，不再按页排批。
+- 后续转入 backlog：独立章末自测模式、多源对照（需用户提供其他来源）、笔记/批注搜索、来源对照全文评估。
+- 新增内容前先跑 `tutorial:build`、`tutorial:verify --tutorial all`、`verify --only=XSL,LUN`、`e2e:tutorial-enhancement`。
