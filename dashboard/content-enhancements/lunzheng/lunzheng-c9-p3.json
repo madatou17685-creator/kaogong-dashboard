@@ -1,0 +1,404 @@
+{
+  "pageId": "lunzheng-c9-p3",
+  "operations": [
+    {
+      "op": "pageUpdate",
+      "set": {
+        "intro": [
+          {
+            "text": "结论推出综合练习：机理题看下游效应是否被复制，法条题看必要条件是否满足，时间线题看题干给出的时间范围。"
+          }
+        ]
+      }
+    },
+    {
+      "op": "update",
+      "blockId": "lunzheng-c9-p3-b2",
+      "set": {
+        "paragraphs": [
+          [
+            {
+              "text": "机理题看下游效应是否被复制：抗 ASGR1 抗体复制了基因敲除对信号通路的影响，就能推出激活 AMPK。"
+            }
+          ],
+          [
+            {
+              "text": "法条题看必要条件是否满足：合法延时要求工会和劳动者同意，没违法就说明条件满足。"
+            }
+          ],
+          [
+            {
+              "text": "时间线题看题干给出的时间范围：只说大灭绝前 1000 万年衰落，不能推 4000 万年各时期都下降。"
+            }
+          ],
+          [
+            {
+              "text": "如果一个选项需要补充题干没有的前提才能成立，它就不是“可以推出”。"
+            }
+          ]
+        ]
+      }
+    },
+    {
+      "op": "insertAfter",
+      "blockId": "lunzheng-c9-p3-b3",
+      "blocks": [
+        {
+          "id": "lunzheng-c9-p3-sc01",
+          "type": "source-compare",
+          "title": "原稿的“严格推出”",
+          "quotes": [
+            {
+              "sourceName": "薛睿",
+              "sourceKind": "primary",
+              "page": 192,
+              "text": "题干中未提及 AMPK 激动剂。",
+              "note": "机理题不能偷换实验手段。"
+            },
+            {
+              "sourceName": "薛睿",
+              "sourceKind": "primary",
+              "page": 192,
+              "text": "题干说的是“一般”。",
+              "note": "“一般不超过一小时”不能推“一定”。"
+            }
+          ],
+          "ourReading": [
+            [
+              {
+                "text": "机理题要区分“基因敲除”和“抗体”：题干说抗体复制了下游影响，才能推出抗体激活 AMPK。"
+              }
+            ],
+            [
+              {
+                "text": "法条题要区分“一般”和“一定”：一般不超过一小时，存在例外，不能推出必然不超过。"
+              }
+            ]
+          ],
+          "difference": [
+            [
+              {
+                "text": "本站把结论推出综合拆成“机理—法条—时间线”三类，并配 3 道真题；原稿用 ASGR1、工时、恐龙示范。"
+              }
+            ]
+          ],
+          "sourceBlockId": "lunzheng-c9-p3-pdf-01"
+        },
+        {
+          "id": "lunzheng-c9-p3-table01",
+          "type": "table",
+          "title": "三类结论推出",
+          "columns": [
+            "题型",
+            "可推出",
+            "不可推出"
+          ],
+          "rows": [
+            [
+              {
+                "content": "机理"
+              },
+              {
+                "content": "抗体复制下游效应→激活 AMPK"
+              },
+              {
+                "content": "AMPK 激动剂→胆固醇排出"
+              }
+            ],
+            [
+              {
+                "content": "法条"
+              },
+              {
+                "content": "合法延时→工会同意"
+              },
+              {
+                "content": "“一般”推出“一定不超过”"
+              }
+            ],
+            [
+              {
+                "content": "时间线"
+              },
+              {
+                "content": "大灭绝前 1000 万年已衰落"
+              },
+              {
+                "content": "4000 万年各时期都下降"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "op": "insertAfter",
+      "blockId": "lunzheng-c9-p3-q369",
+      "blocks": [
+        {
+          "id": "lunzheng-c9-p3-sd01",
+          "type": "step-drill",
+          "title": "跟做：结论推出综合（3 步）",
+          "intro": [
+            [
+              {
+                "text": "先判断题型，再回题干找对应依据；多走一步的选项不选。"
+              }
+            ]
+          ],
+          "steps": [
+            {
+              "id": "s1",
+              "prompt": "q367：抗 ASGR1 抗体复制基因敲除的下游影响，降低胆固醇和甘油三酯。可以得出？",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "使用 AMPK 激动剂可导致胆固醇排出。",
+                  "note": "题干未提激动剂。"
+                },
+                {
+                  "key": "B",
+                  "text": "ASGR1 基因会导致胆固醇升高。",
+                  "note": "不能反推。"
+                },
+                {
+                  "key": "C",
+                  "text": "使用抗 ASGR1 抗体可激活 AMPK 信号通路。",
+                  "note": "复制下游效应。"
+                },
+                {
+                  "key": "D",
+                  "text": "胆固醇降低将伴随甘油三酯降低。",
+                  "note": "同时降低≠普遍伴随。"
+                }
+              ],
+              "answer": "C",
+              "explanation": [
+                [
+                  {
+                    "text": "题干说抗体复制了基因敲除对下游信号通路的影响，而基因敲除激活 AMPK，所以 C 可推出。"
+                  }
+                ]
+              ]
+            },
+            {
+              "id": "s2",
+              "prompt": "q368：法律规定经工会和劳动者同意可延时，一般每日不超过一小时；某国企员工延时但未违法。可以推知？",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "该企业员工延时一定不超过一小时。",
+                  "note": "“一般”≠“一定”。"
+                },
+                {
+                  "key": "B",
+                  "text": "该企业所有员工都同意延时。",
+                  "note": "未说所有。"
+                },
+                {
+                  "key": "C",
+                  "text": "该企业工会同意延时。",
+                  "note": "合法条件。"
+                },
+                {
+                  "key": "D",
+                  "text": "该企业属于不受工时限制的特殊行业。",
+                  "note": "未提。"
+                }
+              ],
+              "answer": "C",
+              "explanation": [
+                [
+                  {
+                    "text": "合法延时要求取得工会和劳动者同意；既然未违法，工会同意这一条件应满足。"
+                  }
+                ]
+              ]
+            },
+            {
+              "id": "s3",
+              "prompt": "q369：恐龙多样性从 7600 万年前下降，大灭绝前约 1000 万年食草/食肉恐龙都在衰落。可以推出？",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "在小行星撞击并最终使恐龙灭绝前，恐龙已处境不佳。",
+                  "note": "大灭绝前已衰落。"
+                },
+                {
+                  "key": "B",
+                  "text": "最后 1000 万年六大恐龙新物种形成速度下降、灭绝速度急剧上升。",
+                  "note": "“急剧”“新物种速度”未给。"
+                },
+                {
+                  "key": "C",
+                  "text": "最后 4000 万年各时期六大恐龙多样性都下降。",
+                  "note": "扩大时间范围。"
+                },
+                {
+                  "key": "D",
+                  "text": "恐龙灭绝速度超过新物种速度，所以尤其容易灭绝。",
+                  "note": "未比较速度。"
+                }
+              ],
+              "answer": "A",
+              "explanation": [
+                [
+                  {
+                    "text": "题干明确说大灭绝前 1000 万年食草、食肉恐龙都在衰落，A 是同义概括。"
+                  }
+                ]
+              ]
+            }
+          ],
+          "summary": [
+            [
+              {
+                "text": "结论推出综合：机理看下游、法条看条件、时间线看范围；多走一步就不选。"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "lunzheng-c9-p3-map01",
+          "type": "card-grid",
+          "title": "第 9 章结论推出地图",
+          "columns": 2,
+          "cards": [
+            {
+              "id": "map-strict",
+              "title": "严格收敛",
+              "points": [
+                [
+                  {
+                    "text": "只用题干信息"
+                  }
+                ],
+                [
+                  {
+                    "text": "不脑补、不发挥"
+                  }
+                ]
+              ]
+            },
+            {
+              "id": "map-range",
+              "title": "范围词",
+              "points": [
+                [
+                  {
+                    "text": "有些≠所有"
+                  }
+                ],
+                [
+                  {
+                    "text": "一般≠一定"
+                  }
+                ]
+              ]
+            },
+            {
+              "id": "map-causal",
+              "title": "相关≠因果",
+              "points": [
+                [
+                  {
+                    "text": "A 与 B 有关"
+                  }
+                ],
+                [
+                  {
+                    "text": "不能推 A 导致 B"
+                  }
+                ]
+              ]
+            },
+            {
+              "id": "map-animal",
+              "title": "动物≠人类",
+              "points": [
+                [
+                  {
+                    "text": "小鼠实验"
+                  }
+                ],
+                [
+                  {
+                    "text": "不能推人类治疗"
+                  }
+                ]
+              ]
+            },
+            {
+              "id": "map-compare",
+              "title": "未提比较",
+              "points": [
+                [
+                  {
+                    "text": "题干没比高低"
+                  }
+                ],
+                [
+                  {
+                    "text": "选项不能替它比"
+                  }
+                ]
+              ]
+            },
+            {
+              "id": "map-absolute",
+              "title": "绝对词",
+              "points": [
+                [
+                  {
+                    "text": "都/一定/唯一/关键"
+                  }
+                ],
+                [
+                  {
+                    "text": "回题干找依据"
+                  }
+                ]
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "op": "navInsert",
+      "after": "s3",
+      "item": {
+        "id": "lunzheng-c9-p3-nav-sc",
+        "label": "来源对照",
+        "targetBlockId": "lunzheng-c9-p3-sc01"
+      }
+    },
+    {
+      "op": "navInsert",
+      "after": "lunzheng-c9-p3-nav-sc",
+      "item": {
+        "id": "lunzheng-c9-p3-nav-table",
+        "label": "三类推出",
+        "targetBlockId": "lunzheng-c9-p3-table01"
+      }
+    },
+    {
+      "op": "navInsert",
+      "after": "s6",
+      "item": {
+        "id": "lunzheng-c9-p3-nav-drill",
+        "label": "推出综合",
+        "targetBlockId": "lunzheng-c9-p3-sd01"
+      }
+    },
+    {
+      "op": "navInsert",
+      "after": "lunzheng-c9-p3-nav-drill",
+      "item": {
+        "id": "lunzheng-c9-p3-nav-map",
+        "label": "第 9 章地图",
+        "targetBlockId": "lunzheng-c9-p3-map01"
+      }
+    }
+  ]
+}
