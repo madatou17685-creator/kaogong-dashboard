@@ -318,7 +318,7 @@ npm run a11y -- --base=http://127.0.0.1:3109 --out=docs/evidence/m35/a11y.json  
 npm run a11y:touch -- --base=http://127.0.0.1:3109 --out=docs/evidence/m35/a11y-touch.json    # 16 路由 / 462 控件 0 失败
 npm run screenshots -- --base=http://127.0.0.1:3109 --viewports=390,768,1024,1280,1440,1536 --out=docs/evidence/m35/after-screenshots  # 606/606
 node --experimental-strip-types scripts/check-tutorial-visual-tokens.ts                        # token gate 0 命中
-# 资料分析 42 页 / 297 题；言语 29 页 / 141 题 / 556 块（第 1–12 箭 29 页全部精读增强，见 M44 / M52 / M55 证据；c1-p2-q05 断题降级）；形式逻辑 34 页 / 154 题
+# 资料分析 42 页 / 297 题；言语 29 页 / 141 题 / 556 块（第 1–12 箭 29 页全部精读增强，141 题选项 note 100%，见 M44 / M52 / M55 / M59 证据；c1-p2-q05 断题降级）；形式逻辑 34 页 / 154 题
 # 论证逻辑 78/78 页 / 356 题 / 200 原稿 / 12+12 互动
 # 图形推理 36/36 页 / 161 题 / 725 图（723 唯一）
 # 数量关系 48/48 页 / 202 题 / 144 原稿 / 801 块（M56 深化：来源覆盖 62.2%，训练场 e2e:shuliang-drills 18/18）

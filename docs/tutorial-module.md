@@ -2233,3 +2233,61 @@ npm run build                                通过
 - 不再追求 100% 逐题分步；剩余题保留原题卡。
 - 下一步优先做“独立章末自测 / 错题重练入口”，让未拆步骤的题也能被随机练到。
 - 多源对照仍需用户提供其他老师/教材材料。
+
+## 资料分析全量精读（M56-ZLX）
+
+- 42/42 页均已接入 `content-enhancements/ziliaofenxi/`：每页 1 个 `source-compare`、1 张方法边界表、1 组 `step-drill`、1–2 道 `calc-input`、2–3 道代表题完整选项 note、4 个 navInsert。
+- 总量：42 来源对照（118 条逐字引用）、42 分步推演、81 道估算填空（41 页）、128 题完整选项诊断、498/1160 条选项 note（43%）、0 道短解析；块 582→769，题仍 297。
+- `ZLX-06` 已从硬编码 4 页改为全页覆盖：每页 ≥1 来源对照、≥1 分步推演；题量允许时 ≥2 题完整选项 note；calc-input 总量 ≥70 道、覆盖 ≥35 页。
+- 质量修复：c16-p4 估算题干补 1—2 月累计数据；c1-p5 短 note 扩写；165 个步骤选项轮转，0 组分步全选 A；c19/c6 共 14 道短解析扩写。
+- 验证：`tutorial:verify ziliaofenxi` 22/22；`verify --only=ZLX` 7/7；`tutorial:verify --tutorial all` 8 教程各 22/22；`npm test` 915/915；typecheck 0；build 通过；UI 7/7；token gate 0；responsive 108/108。
+- 证据：`dashboard/docs/evidence/m56-zlx-full/`。
+
+## 47. 言语 141 题轻量统一 + 39 题深挖（M59，2026-11-18）
+
+### 47.1 优先级怎么排
+
+用最新报告快照 `report_snapshots.id=2` 的 `keypoint_stats` 与 141 题的解析长度、选项 note 缺口、`hintTerms`/“考场路径”缺失做加权排序。最弱考点：
+
+| 考点 | 正确率 | n |
+|---|---:|---:|
+| 逻辑填空 > 语境分析 > 关联关系-并列关系 | 60.5% | 38 |
+| 逻辑填空 > 混搭填空 | 72.7% | 110 |
+| 片段阅读 > 中心理解题 > 关联词-因果 | 77.3% | 22 |
+| 逻辑填空 > 语境分析 > 对应关系-前后呼应 | 72.2% | 212 |
+| 语句表达 > 语句排序题 | 69.2% | 26 |
+
+### 47.2 轻量统一层（141/141）
+
+- 每题解析末尾追加一行 `考点：<页面考点叶子>`，由 `yanyu-keypoints.ts` 页面映射生成，不新增事实。
+- 每题每个选项都有 note：**558/558（100%）**；24+15 道题为新写，其余沿用原 note。
+- 141 题解析现在均 ≥3 段；解析 <80 字从 75 降到 **31**。
+
+### 47.3 深挖层（39 题）
+
+- 前 24 题：按优先级表补“考场路径 + 干扰项诊断 + 4 个选项错因”。
+- 后续 15 题：补齐剩余 60 个空 note，并补同样两层解析。
+- 最终题级覆盖：考点行 141/141、选项 note 558/558、考场路径 88/141、解析 ≥3 段 141/141、hintTerms 59/141。
+
+### 47.4 校验与证据
+
+```text
+tutorial:build --tutorial yanyu --all   29 页 / 556 块 / 141 题 / 76 原稿
+tutorial:verify --tutorial yanyu        22/22
+verify --only=YAN                       26/26
+npm test                                915/915
+npm run typecheck                       0
+npm run build                           通过
+check:tutorial-responsive（29 页 × 5 视口） 145/145
+screenshots（c10-p2 × 3 视口）           3/3
+a11y c10-p2                             0 失败 / minNormal 4.86
+全量 npm run verify                      450/451（仅 RPT-07 live 排名漂移）
+```
+
+证据：`dashboard/docs/evidence/m59-yanyu-question-pass/`。
+
+### 47.5 仍未做
+
+- 31 道题解析仍不足 80 字；多为简单题或选项 note 已足够解释，未强行注水。
+- `hintTerms` 仍为 59/141；剩余题需逐题判断高亮词，不适合脚本批量生成。
+- 4 道原稿残缺题保持静态：`c1-p2-q05`、`c4-p2-note-jixuan`、`c5-p2-note-privacy`、`c6-p1-note-digital-culture`。
