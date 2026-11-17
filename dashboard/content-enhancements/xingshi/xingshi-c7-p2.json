@@ -1,0 +1,364 @@
+{
+  "pageId": "xingshi-c7-p2",
+  "operations": [
+    {
+      "op": "pageUpdate",
+      "set": {
+        "intro": [
+          {
+            "text": "推理型条件：题干是逻辑箭头，先翻译，再用逆否和唯一性落位。"
+          }
+        ]
+      }
+    },
+    {
+      "op": "update",
+      "blockId": "xingshi-c7-p2-b2",
+      "set": {
+        "paragraphs": [
+          [
+            {
+              "text": "先把每条条件翻译成箭头；出现“如果…那么”“只有…才”时，注意前后件方向。"
+            }
+          ],
+          [
+            {
+              "text": "能用逆否就用逆否：A→B 等价于 非B→非A。"
+            }
+          ],
+          [
+            {
+              "text": "把已知事实代进箭头，能推出确定项就落位；落位后立刻划掉同行同列。"
+            }
+          ],
+          [
+            {
+              "text": "“当且仅当”是双向箭头，正反都要用。"
+            }
+          ]
+        ]
+      }
+    },
+    {
+      "op": "insertAfter",
+      "blockId": "xingshi-c7-p2-b2",
+      "blocks": [
+        {
+          "id": "xingshi-c7-p2-sc01",
+          "type": "source-compare",
+          "title": "原稿的“推理型条件”",
+          "quotes": [
+            {
+              "sourceName": "薛睿",
+              "sourceKind": "primary",
+              "page": 66,
+              "text": "题干的条件是逻辑箭头的推理（考察代入事实真和推矛盾）。",
+              "note": "先翻译，再代入。"
+            },
+            {
+              "sourceName": "薛睿",
+              "sourceKind": "primary",
+              "page": 67,
+              "text": "根据以上信息，以下哪项一定为真？",
+              "note": "用确定项收口。"
+            }
+          ],
+          "ourReading": [
+            [
+              {
+                "text": "推理型条件的解法固定：翻译箭头→找确定事实→逆否/串联→落位。"
+              }
+            ],
+            [
+              {
+                "text": "每落位一个元素，就划掉它所在的行和列，避免重复使用。"
+              }
+            ]
+          ],
+          "difference": [
+            [
+              {
+                "text": "本站把推理型条件拆成“翻译—代入—收口”三步，并配 5 道真题；原稿用茶叶、矿物、滑雪示范。"
+              }
+            ]
+          ],
+          "sourceBlockId": "xingshi-c7-p2-pdf-01"
+        },
+        {
+          "id": "xingshi-c7-p2-table01",
+          "type": "table",
+          "title": "推理条件三查",
+          "columns": [
+            "检查",
+            "问什么",
+            "本题例子"
+          ],
+          "rows": [
+            [
+              {
+                "content": "方向"
+              },
+              {
+                "content": "A→B 还是 B→A"
+              },
+              {
+                "content": "白茶3→绿茶5"
+              }
+            ],
+            [
+              {
+                "content": "逆否"
+              },
+              {
+                "content": "非B→非A"
+              },
+              {
+                "content": "绿茶非5→白茶非3"
+              }
+            ],
+            [
+              {
+                "content": "双向"
+              },
+              {
+                "content": "当且仅当"
+              },
+              {
+                "content": "红茶1/2 ↔ 黑茶5"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "op": "insertAfter",
+      "blockId": "xingshi-c7-p2-q05",
+      "blocks": [
+        {
+          "id": "xingshi-c7-p2-sd01",
+          "type": "step-drill",
+          "title": "跟做：推理型条件（5 步）",
+          "intro": [
+            [
+              {
+                "text": "先翻译，再代事实；每步只推一个确定项。"
+              }
+            ]
+          ],
+          "steps": [
+            {
+              "id": "s1",
+              "prompt": "q01：白茶在 3 号，则黑茶在哪？条件：黄在 2/4；白3→绿5；红1/2 ↔ 黑5。",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "1 号。",
+                  "note": "黑不在5→红不在1/2→红4→黄2→黑1。"
+                },
+                {
+                  "key": "B",
+                  "text": "2 号。",
+                  "note": "2 号黄。"
+                },
+                {
+                  "key": "C",
+                  "text": "4 号。",
+                  "note": "4 号红。"
+                },
+                {
+                  "key": "D",
+                  "text": "5 号。",
+                  "note": "5 号绿。"
+                }
+              ],
+              "answer": "A",
+              "explanation": [
+                [
+                  {
+                    "text": "白3→绿5，黑不能在5；双向条件得红不在1/2，红只能4；黄2；黑1。A。"
+                  }
+                ]
+              ]
+            },
+            {
+              "id": "s2",
+              "prompt": "q02：绿茶在 2 号，白茶不在 1 号，则黑茶在哪？",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "1 号。",
+                  "note": "白5、黄4、红3、黑1。"
+                },
+                {
+                  "key": "B",
+                  "text": "3 号。",
+                  "note": "3 号红。"
+                },
+                {
+                  "key": "C",
+                  "text": "4 号。",
+                  "note": "4 号黄。"
+                },
+                {
+                  "key": "D",
+                  "text": "5 号。",
+                  "note": "5 号白。"
+                }
+              ],
+              "answer": "A",
+              "explanation": [
+                [
+                  {
+                    "text": "绿2→白不能3；白不在1→白5；黄4；黑不在5→红不在1/2→红3；黑1。A。"
+                  }
+                ]
+              ]
+            },
+            {
+              "id": "s3",
+              "prompt": "q03：黑茶在 5 号，黄茶不在 4 号，则绿茶在哪？",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "1 号。",
+                  "note": "1 号红。"
+                },
+                {
+                  "key": "B",
+                  "text": "2 号。",
+                  "note": "2 号黄。"
+                },
+                {
+                  "key": "C",
+                  "text": "3 号。",
+                  "note": "白4、绿3。"
+                },
+                {
+                  "key": "D",
+                  "text": "4 号。",
+                  "note": "4 号白。"
+                }
+              ],
+              "answer": "C",
+              "explanation": [
+                [
+                  {
+                    "text": "黑5→红1/2；黄非4→黄2；红1；白3会推绿5冲突，所以白4、绿3。C。"
+                  }
+                ]
+              ]
+            },
+            {
+              "id": "s4",
+              "prompt": "q04：要推出“三号柜赤铁矿”，需要补充哪项？①一赤→二非黑；②三赤或一赤；③二非黑→四非绿；④五方铅→四绿。",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "二号柜不放黑云母。",
+                  "note": "只到四号不绿。"
+                },
+                {
+                  "key": "B",
+                  "text": "一号柜不放黄铜矿。",
+                  "note": "接不上。"
+                },
+                {
+                  "key": "C",
+                  "text": "五号柜放方铅矿。",
+                  "note": "五方铅→四绿→二黑→一非赤→三赤。"
+                },
+                {
+                  "key": "D",
+                  "text": "四号柜不放绿泥石。",
+                  "note": "无法推二号。"
+                }
+              ],
+              "answer": "C",
+              "explanation": [
+                [
+                  {
+                    "text": "五方铅→四绿→逆否③二黑→逆否①一非赤→②三赤。C。"
+                  }
+                ]
+              ]
+            },
+            {
+              "id": "s5",
+              "prompt": "q05：矿物柜。①一号黑或黄铜；②二、四为赤、黑各一；③二赤→五黑。一定为真？",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "五号不绿。",
+                  "note": "无法确定。"
+                },
+                {
+                  "key": "B",
+                  "text": "三号黄铜。",
+                  "note": "无法确定。"
+                },
+                {
+                  "key": "C",
+                  "text": "二号不黑。",
+                  "note": "与事实相反。"
+                },
+                {
+                  "key": "D",
+                  "text": "一号黄铜。",
+                  "note": "二号黑、四号赤→一号黄铜。"
+                },
+                {
+                  "key": "E",
+                  "text": "四号黑。",
+                  "note": "四号赤。"
+                }
+              ],
+              "answer": "D",
+              "explanation": [
+                [
+                  {
+                    "text": "假设二赤→五黑，但四也要黑，冲突；所以二黑、四赤；一号不能黑→一号黄铜。D。"
+                  }
+                ]
+              ]
+            }
+          ],
+          "summary": [
+            [
+              {
+                "text": "推理型条件：翻译→代事实→逆否/串联→落位划行列。"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "op": "navInsert",
+      "after": "xingshi-c7-p2-nav-how",
+      "item": {
+        "id": "xingshi-c7-p2-nav-sc",
+        "label": "来源对照",
+        "targetBlockId": "xingshi-c7-p2-sc01"
+      }
+    },
+    {
+      "op": "navInsert",
+      "after": "xingshi-c7-p2-nav-sc",
+      "item": {
+        "id": "xingshi-c7-p2-nav-table",
+        "label": "推理三查",
+        "targetBlockId": "xingshi-c7-p2-table01"
+      }
+    },
+    {
+      "op": "navInsert",
+      "after": "xingshi-c7-p2-nav-q5",
+      "item": {
+        "id": "xingshi-c7-p2-nav-drill",
+        "label": "推理推演",
+        "targetBlockId": "xingshi-c7-p2-sd01"
+      }
+    }
+  ]
+}

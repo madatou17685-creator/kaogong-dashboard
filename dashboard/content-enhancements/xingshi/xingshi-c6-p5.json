@@ -1,0 +1,325 @@
+{
+  "pageId": "xingshi-c6-p5",
+  "operations": [
+    {
+      "op": "pageUpdate",
+      "set": {
+        "intro": [
+          {
+            "text": "代入验证：当选项给出完整情况，直接把选项代进题干数真话/假话；数量刚好符合，就是答案。"
+          }
+        ]
+      }
+    },
+    {
+      "op": "update",
+      "blockId": "xingshi-c6-p5-b2",
+      "set": {
+        "paragraphs": [
+          [
+            {
+              "text": "代入验证不是重新推理，而是“数数”：选项给出一组完整事实，逐句判断真假，数是否等于题干要求的真/假数量。"
+            }
+          ],
+          [
+            {
+              "text": "先数有没有矛盾句，再用题干名额排除明显不符的选项，最后只对剩余选项逐项代入。"
+            }
+          ],
+          [
+            {
+              "text": "注意“最多/至少一人说假”这类数量条件：教练说假，就要找“至少两人说假”的情况。"
+            }
+          ],
+          [
+            {
+              "text": "代入时不要漏句：每个选项都要把全部条件过一遍。"
+            }
+          ]
+        ]
+      }
+    },
+    {
+      "op": "insertAfter",
+      "blockId": "xingshi-c6-p5-b2",
+      "blocks": [
+        {
+          "id": "xingshi-c6-p5-sc01",
+          "type": "source-compare",
+          "title": "原稿的“代入验证”",
+          "quotes": [
+            {
+              "sourceName": "薛睿",
+              "sourceKind": "primary",
+              "page": 54,
+              "text": "代入选项验证真话、假话的数量。",
+              "note": "选项给完整情况时直接数。"
+            },
+            {
+              "sourceName": "薛睿",
+              "sourceKind": "primary",
+              "page": 55,
+              "text": "获得 2 个奖项的人说了假话，而其他人均说了真话。",
+              "note": "把规则代进每个选项。"
+            }
+          ],
+          "ourReading": [
+            [
+              {
+                "text": "代入验证的关键是“数量吻合”：不是看选项顺眼，而是数出来刚好符合题干。"
+              }
+            ],
+            [
+              {
+                "text": "带规则的题先把规则翻译成“谁说真/谁说假”，再逐项代入。"
+              }
+            ]
+          ],
+          "difference": [
+            [
+              {
+                "text": "本站把代入验证拆成“读规则—代选项—数数量”三步，并配 4 道真题；原稿用世界杯、背后数字、获奖总数、实习部门示范。"
+              }
+            ]
+          ],
+          "sourceBlockId": "xingshi-c6-p5-pdf-01"
+        },
+        {
+          "id": "xingshi-c6-p5-table01",
+          "type": "table",
+          "title": "代入三查",
+          "columns": [
+            "步骤",
+            "做什么",
+            "本题例子"
+          ],
+          "rows": [
+            [
+              {
+                "content": "读规则"
+              },
+              {
+                "content": "题干要求几句真/假"
+              },
+              {
+                "content": "只有一句假 / 2 个奖项者说假"
+              }
+            ],
+            [
+              {
+                "content": "代选项"
+              },
+              {
+                "content": "把选项当完整事实"
+              },
+              {
+                "content": "逐句判真假"
+              }
+            ],
+            [
+              {
+                "content": "数数量"
+              },
+              {
+                "content": "真/假数量刚好符合"
+              },
+              {
+                "content": "不符就排除"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "op": "insertAfter",
+      "blockId": "xingshi-c6-p5-q04",
+      "blocks": [
+        {
+          "id": "xingshi-c6-p5-sd01",
+          "type": "step-drill",
+          "title": "跟做：代入验证（4 步）",
+          "intro": [
+            [
+              {
+                "text": "每题先读规则，再把选项代进去数真假。"
+              }
+            ]
+          ],
+          "steps": [
+            {
+              "id": "s1",
+              "prompt": "q01：四句预测只有一句假。甲：冠军欧洲；乙：法国冠军；丙：冠军南美；丁：阿根廷不进四强。可以推出？",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "甲说假话。",
+                  "note": "甲丙矛盾，假的是丙。"
+                },
+                {
+                  "key": "B",
+                  "text": "冠军不是法国。",
+                  "note": "乙真→法国。"
+                },
+                {
+                  "key": "C",
+                  "text": "冠军不是南美国家。",
+                  "note": "甲丙矛盾，乙丁真→法国→丙假。"
+                },
+                {
+                  "key": "D",
+                  "text": "阿根廷会进四强。",
+                  "note": "丁真表示不进。"
+                }
+              ],
+              "answer": "C",
+              "explanation": [
+                [
+                  {
+                    "text": "甲丙矛盾占唯一假；乙丁真→法国冠军（欧洲）→甲真丙假，所以冠军不是南美。C。"
+                  }
+                ]
+              ]
+            },
+            {
+              "id": "s2",
+              "prompt": "q02：教练说“最多一人说假”是假。甲：B>C；乙：A<C；丙：A<B。哪个大小顺序可能？",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "A>B>C。",
+                  "note": "乙丙都假，至少两人假。"
+                },
+                {
+                  "key": "B",
+                  "text": "C>B>A。",
+                  "note": "只有一人假。"
+                },
+                {
+                  "key": "C",
+                  "text": "B>C>A。",
+                  "note": "三句都真。"
+                },
+                {
+                  "key": "D",
+                  "text": "B>A>C。",
+                  "note": "一人假。"
+                }
+              ],
+              "answer": "A",
+              "explanation": [
+                [
+                  {
+                    "text": "教练的话为假=至少两人说假；A 中乙、丙都假，符合。"
+                  }
+                ]
+              ]
+            },
+            {
+              "id": "s3",
+              "prompt": "q03：4 人至少 1 个奖，总数 10；获 2 个奖的人说假话。甲乙丙丁获奖数可能是？",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "2、3、2、3。",
+                  "note": "甲 2 个却说真。"
+                },
+                {
+                  "key": "B",
+                  "text": "2、4、1、3。",
+                  "note": "甲 2 个说真。"
+                },
+                {
+                  "key": "C",
+                  "text": "2、2、2、4。",
+                  "note": "甲乙丙都说假，丁说真。"
+                },
+                {
+                  "key": "D",
+                  "text": "2、2、3、3。",
+                  "note": "甲 2 个说真。"
+                }
+              ],
+              "answer": "C",
+              "explanation": [
+                [
+                  {
+                    "text": "C 中甲乙丙都是 2 个且三句话都不成立，丁 4 个说真，符合规则。"
+                  }
+                ]
+              ]
+            },
+            {
+              "id": "s4",
+              "prompt": "q04：三个猜测只有一个对。（1）甲人事；（2）乙非财务；（3）丙非人事。甲乙丙依次是？",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "人事、财务、办公室。",
+                  "note": "（1）（3）真。"
+                },
+                {
+                  "key": "B",
+                  "text": "办公室、财务、人事。",
+                  "note": "全假。"
+                },
+                {
+                  "key": "C",
+                  "text": "财务、办公室、人事。",
+                  "note": "（1）假（2）真（3）假。"
+                },
+                {
+                  "key": "D",
+                  "text": "人事、办公室、财务。",
+                  "note": "全真。"
+                }
+              ],
+              "answer": "C",
+              "explanation": [
+                [
+                  {
+                    "text": "只有 C 是 1 真 2 假：甲财务、（1）假；乙办公室、（2）真；丙人事、（3）假。"
+                  }
+                ]
+              ]
+            }
+          ],
+          "summary": [
+            [
+              {
+                "text": "代入验证：读规则、代选项、数真假；数量刚好才是答案。"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "op": "navInsert",
+      "after": "xingshi-c6-p5-nav-how",
+      "item": {
+        "id": "xingshi-c6-p5-nav-sc",
+        "label": "来源对照",
+        "targetBlockId": "xingshi-c6-p5-sc01"
+      }
+    },
+    {
+      "op": "navInsert",
+      "after": "xingshi-c6-p5-nav-sc",
+      "item": {
+        "id": "xingshi-c6-p5-nav-table",
+        "label": "代入三查",
+        "targetBlockId": "xingshi-c6-p5-table01"
+      }
+    },
+    {
+      "op": "navInsert",
+      "after": "xingshi-c6-p5-nav-q4",
+      "item": {
+        "id": "xingshi-c6-p5-nav-drill",
+        "label": "代入推演",
+        "targetBlockId": "xingshi-c6-p5-sd01"
+      }
+    }
+  ]
+}

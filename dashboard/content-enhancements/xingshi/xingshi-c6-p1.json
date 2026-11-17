@@ -1,0 +1,325 @@
+{
+  "pageId": "xingshi-c6-p1",
+  "operations": [
+    {
+      "op": "pageUpdate",
+      "set": {
+        "intro": [
+          {
+            "text": "真话假话题的题干只给“几句真、几句假”，事实真要靠关系推理找。先找矛盾占名额，再看同真、不能同假，最后代入验证。"
+          }
+        ]
+      }
+    },
+    {
+      "op": "update",
+      "blockId": "xingshi-c6-p1-b2",
+      "set": {
+        "paragraphs": [
+          [
+            {
+              "text": "第 2 章题干给事实真，可以直接代入；第 6 章只给“几句真、几句假”，事实真要靠关系推理找出来。"
+            }
+          ],
+          [
+            {
+              "text": "解题顺序：① 找矛盾（必一真一假）；② 找同真（若①真则②真）；③ 找不能同假（至少一真）；④ 用真话假话的名额排除，最后代入验证。"
+            }
+          ],
+          [
+            {
+              "text": "矛盾关系先占掉一真一假的名额；同真关系用来排除“唯一真名额”被前者占用；不能同假用来排除“唯一假名额”被两者同时占用。"
+            }
+          ],
+          [
+            {
+              "text": "选项给出完整情况时，直接代入数真话；不要凭感觉猜谁真谁假。"
+            }
+          ]
+        ]
+      }
+    },
+    {
+      "op": "insertAfter",
+      "blockId": "xingshi-c6-p1-b5",
+      "blocks": [
+        {
+          "id": "xingshi-c6-p1-sc01",
+          "type": "source-compare",
+          "title": "原稿的题干特征",
+          "quotes": [
+            {
+              "sourceName": "薛睿",
+              "sourceKind": "primary",
+              "page": 44,
+              "text": "给出数个条件，然后指出上述条件中只有 1 句真话。",
+              "note": "真话假话题的入口。"
+            },
+            {
+              "sourceName": "薛睿",
+              "sourceKind": "primary",
+              "page": 44,
+              "text": "①、②矛盾关系，那么分别占据 1 句真话和一句假话的名额。",
+              "note": "矛盾先锁名额。"
+            }
+          ],
+          "ourReading": [
+            [
+              {
+                "text": "真话假话不是“逐句猜真假”，而是“先分配真话/假话名额”：矛盾占 1 真 1 假，同真和不能同假再排除。"
+              }
+            ],
+            [
+              {
+                "text": "最后一定要用选项或事实代入数一遍，确认真话数量刚好符合题干。"
+              }
+            ]
+          ],
+          "difference": [
+            [
+              {
+                "text": "本站把第 6 章总结成“矛盾—同真—不能同假—代入”四步，并配 3 个公式练习；原稿用夫妻、性别、获奖范例示范。"
+              }
+            ]
+          ],
+          "sourceBlockId": "xingshi-c6-p1-pdf-01"
+        },
+        {
+          "id": "xingshi-c6-p1-table01",
+          "type": "table",
+          "title": "三组关系",
+          "columns": [
+            "关系",
+            "形式",
+            "名额作用"
+          ],
+          "rows": [
+            [
+              {
+                "content": "矛盾"
+              },
+              {
+                "content": "A 与 非A"
+              },
+              {
+                "content": "必一真一假，先占名额"
+              }
+            ],
+            [
+              {
+                "content": "同真"
+              },
+              {
+                "content": "①→②"
+              },
+              {
+                "content": "若只剩一个真名额，①不能真"
+              }
+            ],
+            [
+              {
+                "content": "不能同假"
+              },
+              {
+                "content": "① 或 ②"
+              },
+              {
+                "content": "至少一真，若只剩一个假名额则不能同时假"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "op": "insertAfter",
+      "blockId": "xingshi-c6-p1-b6",
+      "blocks": [
+        {
+          "id": "xingshi-c6-p1-sd01",
+          "type": "step-drill",
+          "title": "跟做：真话假话四步（4 步）",
+          "intro": [
+            [
+              {
+                "text": "每步只做一件事：找矛盾、看同真、看不能同假、代入验证。"
+              }
+            ]
+          ],
+          "steps": [
+            {
+              "id": "s1",
+              "prompt": "题干说“三句话只有一句真”，其中①与②矛盾。第一步能推出什么？",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "①一定真，②一定假。",
+                  "note": "谁真谁假还不知道。"
+                },
+                {
+                  "key": "B",
+                  "text": "①②占掉一真一假，③一定是假。",
+                  "note": "唯一真名额已被①②占用。"
+                },
+                {
+                  "key": "C",
+                  "text": "①②都假。",
+                  "note": "矛盾不能同假。"
+                },
+                {
+                  "key": "D",
+                  "text": "③一定真。",
+                  "note": "没有依据。"
+                }
+              ],
+              "answer": "B",
+              "explanation": [
+                [
+                  {
+                    "text": "矛盾必一真一假，已经用掉唯一真话名额，所以第三句只能是假。"
+                  }
+                ]
+              ]
+            },
+            {
+              "id": "s2",
+              "prompt": "题干说“只有一句真”，且①为真会推出②为真。能推出什么？",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "①一定真。",
+                  "note": "若①真则②也真，两句真。"
+                },
+                {
+                  "key": "B",
+                  "text": "①不能真，只能假。",
+                  "note": "同真关系占用两个真名额。"
+                },
+                {
+                  "key": "C",
+                  "text": "②一定假。",
+                  "note": "①假时②可真。"
+                },
+                {
+                  "key": "D",
+                  "text": "①②都真。",
+                  "note": "与只有一句真冲突。"
+                }
+              ],
+              "answer": "B",
+              "explanation": [
+                [
+                  {
+                    "text": "若①真，则②也真，至少两句真；题干只允许一句真，所以①不能真。"
+                  }
+                ]
+              ]
+            },
+            {
+              "id": "s3",
+              "prompt": "题干说“只有一句假”，且①、②不能同假。能推出什么？",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "①②至少一真，不能同时假。",
+                  "note": "不能同假。"
+                },
+                {
+                  "key": "B",
+                  "text": "①②都假。",
+                  "note": "与不能同假冲突。"
+                },
+                {
+                  "key": "C",
+                  "text": "①一定真。",
+                  "note": "不一定。"
+                },
+                {
+                  "key": "D",
+                  "text": "②一定假。",
+                  "note": "不一定。"
+                }
+              ],
+              "answer": "A",
+              "explanation": [
+                [
+                  {
+                    "text": "“不能同假”就是至少一真；若只剩一个假名额，这两句更不能同时占掉。"
+                  }
+                ]
+              ]
+            },
+            {
+              "id": "s4",
+              "prompt": "选项给出完整情况时，最稳的验证方法是什么？",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "只检查第一句话。",
+                  "note": "可能漏掉其他真话。"
+                },
+                {
+                  "key": "B",
+                  "text": "凭语感判断谁像真话。",
+                  "note": "不可靠。"
+                },
+                {
+                  "key": "C",
+                  "text": "把选项代入每句话，数真话/假话数量。",
+                  "note": "数量必须刚好符合题干。"
+                },
+                {
+                  "key": "D",
+                  "text": "只看矛盾的两句话。",
+                  "note": "还要看第三句。"
+                }
+              ],
+              "answer": "C",
+              "explanation": [
+                [
+                  {
+                    "text": "真话假话题最终要落到“数量刚好”：逐句代入数真假，才能确认选项满足题干。"
+                  }
+                ]
+              ]
+            }
+          ],
+          "summary": [
+            [
+              {
+                "text": "矛盾锁名额，同真排除唯一真，不能同假排除唯一假，最后代入数数量。"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "op": "navInsert",
+      "after": "xingshi-c6-p1-nav-relations",
+      "item": {
+        "id": "xingshi-c6-p1-nav-sc",
+        "label": "来源对照",
+        "targetBlockId": "xingshi-c6-p1-sc01"
+      }
+    },
+    {
+      "op": "navInsert",
+      "after": "xingshi-c6-p1-nav-sc",
+      "item": {
+        "id": "xingshi-c6-p1-nav-table",
+        "label": "三组关系",
+        "targetBlockId": "xingshi-c6-p1-table01"
+      }
+    },
+    {
+      "op": "navInsert",
+      "after": "xingshi-c6-p1-nav-examples",
+      "item": {
+        "id": "xingshi-c6-p1-nav-drill",
+        "label": "四步推演",
+        "targetBlockId": "xingshi-c6-p1-sd01"
+      }
+    }
+  ]
+}

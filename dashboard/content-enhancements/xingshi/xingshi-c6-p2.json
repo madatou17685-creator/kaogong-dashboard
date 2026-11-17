@@ -1,0 +1,359 @@
+{
+  "pageId": "xingshi-c6-p2",
+  "operations": [
+    {
+      "op": "pageUpdate",
+      "set": {
+        "intro": [
+          {
+            "text": "矛盾关系：题干给出几句判断并指出只有一句真/假时，先找互相矛盾的两句——它们必一真一假，先占掉名额。"
+          }
+        ]
+      }
+    },
+    {
+      "op": "update",
+      "blockId": "xingshi-c6-p2-b2",
+      "set": {
+        "paragraphs": [
+          [
+            {
+              "text": "矛盾关系先占名额：A 与 非A 必一真一假；找到后，其他句子的真假就能被反推。"
+            }
+          ],
+          [
+            {
+              "text": "常见矛盾：A 与 非A；“A 或 B”与“非A 且 非B”；“A→B”与“A 且 非B”。"
+            }
+          ],
+          [
+            {
+              "text": "注意“所有都”与“有的不”是矛盾；“所有都不”与“有的”是矛盾；单称命题与全称命题不是矛盾。"
+            }
+          ],
+          [
+            {
+              "text": "找到矛盾后，先数题干允许几句真/假，再把剩余句子的真假锁死。"
+            }
+          ]
+        ]
+      }
+    },
+    {
+      "op": "insertAfter",
+      "blockId": "xingshi-c6-p2-b2",
+      "blocks": [
+        {
+          "id": "xingshi-c6-p2-sc01",
+          "type": "source-compare",
+          "title": "原稿的常见矛盾",
+          "quotes": [
+            {
+              "sourceName": "薛睿",
+              "sourceKind": "primary",
+              "page": 46,
+              "text": "A or B 和 非A and 非B 矛盾。",
+              "note": "或命题与“两个都否定”矛盾。"
+            },
+            {
+              "sourceName": "薛睿",
+              "sourceKind": "primary",
+              "page": 46,
+              "text": "A→B（非A or B）和 A and 非B 矛盾。",
+              "note": "箭头为假就是前真后假。"
+            }
+          ],
+          "ourReading": [
+            [
+              {
+                "text": "矛盾的用途是“锁名额”：不用知道谁真谁假，只要知道两者必占一真一假。"
+              }
+            ],
+            [
+              {
+                "text": "箭头命题的矛盾是“前件真且后件假”，不是“前件假且后件真”。"
+              }
+            ]
+          ],
+          "difference": [
+            [
+              {
+                "text": "本站把矛盾关系拆成“找矛盾—锁名额—反推其余”三步，并配 5 道真题；原稿用书法、竞赛、数控、商场、球迷示范。"
+              }
+            ]
+          ],
+          "sourceBlockId": "xingshi-c6-p2-pdf-01"
+        },
+        {
+          "id": "xingshi-c6-p2-table01",
+          "type": "table",
+          "title": "矛盾三型",
+          "columns": [
+            "原命题",
+            "矛盾命题",
+            "记忆"
+          ],
+          "rows": [
+            [
+              {
+                "content": "A"
+              },
+              {
+                "content": "非A"
+              },
+              {
+                "content": "直接否定"
+              }
+            ],
+            [
+              {
+                "content": "A 或 B"
+              },
+              {
+                "content": "非A 且 非B"
+              },
+              {
+                "content": "或命题全假"
+              }
+            ],
+            [
+              {
+                "content": "A→B"
+              },
+              {
+                "content": "A 且 非B"
+              },
+              {
+                "content": "前真后假"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "op": "insertAfter",
+      "blockId": "xingshi-c6-p2-q05",
+      "blocks": [
+        {
+          "id": "xingshi-c6-p2-sd01",
+          "type": "step-drill",
+          "title": "跟做：矛盾关系（5 步）",
+          "intro": [
+            [
+              {
+                "text": "先找矛盾占名额，再用剩余真话/假话反推事实。"
+              }
+            ]
+          ],
+          "steps": [
+            {
+              "id": "s1",
+              "prompt": "q01：三句判断两项错误。（1）张魏→李汉；（2）张不秦且不魏；（3）张秦或张魏。可以推出？",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "张魏，李汉。",
+                  "note": "若李汉，（1）真，两真。"
+                },
+                {
+                  "key": "B",
+                  "text": "张不魏，李汉。",
+                  "note": "李汉使（1）真。"
+                },
+                {
+                  "key": "C",
+                  "text": "张魏，李不汉。",
+                  "note": "（1）假、（2）假、（3）真。"
+                },
+                {
+                  "key": "D",
+                  "text": "张不魏，李不汉。",
+                  "note": "难凑两假。"
+                }
+              ],
+              "answer": "C",
+              "explanation": [
+                [
+                  {
+                    "text": "张魏时（2）假、（3）真；要两假，（1）也必须假，即李不汉。C。"
+                  }
+                ]
+              ]
+            },
+            {
+              "id": "s2",
+              "prompt": "q02：五人预测只有 1 真。（1）陈李都获奖；（2）陈李至多 1 人获奖。可以推出？",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "陈李都未获奖。",
+                  "note": "与结论相反。"
+                },
+                {
+                  "key": "B",
+                  "text": "陈刘都获奖。",
+                  "note": "刘未获奖。"
+                },
+                {
+                  "key": "C",
+                  "text": "李刘都未获奖。",
+                  "note": "李获奖。"
+                },
+                {
+                  "key": "D",
+                  "text": "陈李都获奖。",
+                  "note": "（1）（2）矛盾，唯一真在二者。"
+                }
+              ],
+              "answer": "D",
+              "explanation": [
+                [
+                  {
+                    "text": "（1）（2）矛盾，占唯一真；其余（3）（4）（5）都假，推出陈李都获奖、刘未获奖。"
+                  }
+                ]
+              ]
+            },
+            {
+              "id": "s3",
+              "prompt": "q03：五人只有一人回答与结果相符。小周说郑冠军；小吴说冠军在吴/周/钱；小郑说自己无缘冠军；小钱说自己连季军都拿不到；小王说自己不是亚军。亚军是谁？",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "小王。",
+                  "note": "郑冠军、王亚军、钱季军。"
+                },
+                {
+                  "key": "B",
+                  "text": "小吴。",
+                  "note": "会有多人真。"
+                },
+                {
+                  "key": "C",
+                  "text": "小郑。",
+                  "note": "小周与小郑都真。"
+                },
+                {
+                  "key": "D",
+                  "text": "小钱。",
+                  "note": "小钱的话会真。"
+                }
+              ],
+              "answer": "A",
+              "explanation": [
+                [
+                  {
+                    "text": "设郑冠军，则小周真；要让其余都假，小王必须是亚军（“我不是亚军”为假）。A。"
+                  }
+                ]
+              ]
+            },
+            {
+              "id": "s4",
+              "prompt": "q04：①丁购物；②甲购物→乙电影；③丁不购物→丙电影；④甲乙都购物。只有一项真。可以推出？",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "乙购物，甲电影。",
+                  "note": "②真，难凑一真。"
+                },
+                {
+                  "key": "B",
+                  "text": "丙购物，乙电影。",
+                  "note": "②真，①③难都假。"
+                },
+                {
+                  "key": "C",
+                  "text": "丙购物，丁电影。",
+                  "note": "①③都假，④真唯一。"
+                },
+                {
+                  "key": "D",
+                  "text": "甲乙都电影。",
+                  "note": "②真且①或③真。"
+                }
+              ],
+              "answer": "C",
+              "explanation": [
+                [
+                  {
+                    "text": "①若真则③自动真，矛盾；所以丁电影、③前件真；要只有一真，③假→丙购物。C。"
+                  }
+                ]
+              ]
+            },
+            {
+              "id": "s5",
+              "prompt": "q05：四位球迷只有一位预测正确。方：甲不进→乙不进；白：乙不进；夏：乙进且甲不进；邓：都不能进。哪项一定真？",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "白某正确。",
+                  "note": "只有甲乙都进时方真、白假。"
+                },
+                {
+                  "key": "B",
+                  "text": "邓某正确。",
+                  "note": "邓真时白也真。"
+                },
+                {
+                  "key": "C",
+                  "text": "如果甲进，那么方某正确。",
+                  "note": "两种情况都成立。"
+                },
+                {
+                  "key": "D",
+                  "text": "如果甲不进，那么方某正确。",
+                  "note": "第二种情况不成立。"
+                }
+              ],
+              "answer": "C",
+              "explanation": [
+                [
+                  {
+                    "text": "枚举后只有“甲乙都进”或“甲不进乙进”符合一真；共同点是乙进。C 在两种情况下都成立。"
+                  }
+                ]
+              ]
+            }
+          ],
+          "summary": [
+            [
+              {
+                "text": "矛盾先锁一真一假，再反推其余；箭头矛盾是“前真后假”，或命题矛盾是“两个都假”。"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "op": "navInsert",
+      "after": "xingshi-c6-p2-nav-how",
+      "item": {
+        "id": "xingshi-c6-p2-nav-sc",
+        "label": "来源对照",
+        "targetBlockId": "xingshi-c6-p2-sc01"
+      }
+    },
+    {
+      "op": "navInsert",
+      "after": "xingshi-c6-p2-nav-sc",
+      "item": {
+        "id": "xingshi-c6-p2-nav-table",
+        "label": "矛盾三型",
+        "targetBlockId": "xingshi-c6-p2-table01"
+      }
+    },
+    {
+      "op": "navInsert",
+      "after": "xingshi-c6-p2-nav-q5",
+      "item": {
+        "id": "xingshi-c6-p2-nav-drill",
+        "label": "矛盾推演",
+        "targetBlockId": "xingshi-c6-p2-sd01"
+      }
+    }
+  ]
+}

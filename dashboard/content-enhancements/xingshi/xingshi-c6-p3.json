@@ -1,0 +1,325 @@
+{
+  "pageId": "xingshi-c6-p3",
+  "operations": [
+    {
+      "op": "pageUpdate",
+      "set": {
+        "intro": [
+          {
+            "text": "同真关系：如果①为真会推出②也为真，而题干只允许一句真，那么①一定不能为真。"
+          }
+        ]
+      }
+    },
+    {
+      "op": "update",
+      "blockId": "xingshi-c6-p3-b2",
+      "set": {
+        "paragraphs": [
+          [
+            {
+              "text": "若第一句为真，第二句也为真，与题干“只有一句真”矛盾，说明第一句一定为假。"
+            }
+          ],
+          [
+            {
+              "text": "常见同真：A 真 → “A 或 B”真；非A 真 → “A→B”真；B 真 → “A→B”真。"
+            }
+          ],
+          [
+            {
+              "text": "如果只有一个冠军，“A 队夺冠”为真就等于“其他队都不夺冠”，两者同真。"
+            }
+          ],
+          [
+            {
+              "text": "同真关系用来排除“唯一真名额”：不是找谁真，而是先排除那个“一真就带出第二真”的选项。"
+            }
+          ]
+        ]
+      }
+    },
+    {
+      "op": "insertAfter",
+      "blockId": "xingshi-c6-p3-b2",
+      "blocks": [
+        {
+          "id": "xingshi-c6-p3-sc01",
+          "type": "source-compare",
+          "title": "原稿的“同真关系”",
+          "quotes": [
+            {
+              "sourceName": "薛睿",
+              "sourceKind": "primary",
+              "page": 49,
+              "text": "若第一句为真，第二句也为真，说明第一句为真会产生矛盾，一定为假。",
+              "note": "同真关系排除唯一真。"
+            },
+            {
+              "sourceName": "薛睿",
+              "sourceKind": "primary",
+              "page": 50,
+              "text": "如果（1）真，那么（2）真，可知第 1 句一定为假。",
+              "note": "一句真会带出两句真。"
+            }
+          ],
+          "ourReading": [
+            [
+              {
+                "text": "同真关系不是“支持”，而是“名额冲突”：①真会让真话数量超标，所以①只能假。"
+              }
+            ],
+            [
+              {
+                "text": "常见同真链条要背熟：A 真→A 或 B 真；非A 真→A→B 真；B 真→A→B 真。"
+              }
+            ]
+          ],
+          "difference": [
+            [
+              {
+                "text": "本站把同真关系拆成“找同真—占名额—反推”三步，并配 4 道真题；原稿用邀请、夏令营、欧洲杯、投标示范。"
+              }
+            ]
+          ],
+          "sourceBlockId": "xingshi-c6-p3-pdf-01"
+        },
+        {
+          "id": "xingshi-c6-p3-table01",
+          "type": "table",
+          "title": "同真三型",
+          "columns": [
+            "已知真",
+            "同真命题",
+            "名额效果"
+          ],
+          "rows": [
+            [
+              {
+                "content": "A"
+              },
+              {
+                "content": "A 或 B"
+              },
+              {
+                "content": "A 真则或命题也真"
+              }
+            ],
+            [
+              {
+                "content": "非A"
+              },
+              {
+                "content": "A→B"
+              },
+              {
+                "content": "前件假，箭头自动真"
+              }
+            ],
+            [
+              {
+                "content": "B"
+              },
+              {
+                "content": "A→B"
+              },
+              {
+                "content": "后件真，箭头自动真"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "op": "insertAfter",
+      "blockId": "xingshi-c6-p3-q04",
+      "blocks": [
+        {
+          "id": "xingshi-c6-p3-sd01",
+          "type": "step-drill",
+          "title": "跟做：同真关系（4 步）",
+          "intro": [
+            [
+              {
+                "text": "先找“一真带出第二真”的组合，再排除那个不能真的句子。"
+              }
+            ]
+          ],
+          "steps": [
+            {
+              "id": "s1",
+              "prompt": "q01：四条消息两真两假。（1）至少邀甲或乙；（2）不邀甲；（3）邀甲；（4）邀乙。可以推出？",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "邀甲，不邀乙。",
+                  "note": "（2）假（3）真（1）真（4）假。"
+                },
+                {
+                  "key": "B",
+                  "text": "邀乙，不邀甲。",
+                  "note": "（1）（4）真，至少 3 真。"
+                },
+                {
+                  "key": "C",
+                  "text": "甲乙都邀。",
+                  "note": "3 真。"
+                },
+                {
+                  "key": "D",
+                  "text": "甲乙都不邀。",
+                  "note": "3 真。"
+                }
+              ],
+              "answer": "A",
+              "explanation": [
+                [
+                  {
+                    "text": "（2）（3）矛盾占一真一假；（1）（4）也须一真一假。若邀乙，（1）（4）都真，所以乙不邀、（4）假、（1）真→甲邀。A。"
+                  }
+                ]
+              ]
+            },
+            {
+              "id": "s2",
+              "prompt": "q02：四位妈妈两真两假。吴：陈不去→林不去；李：陈去；郑：陈或林至少一人去；张：林去且陈不去。谁猜对？",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "李和郑。",
+                  "note": "陈林都去时三真。"
+                },
+                {
+                  "key": "B",
+                  "text": "吴和张。",
+                  "note": "陈去林不去时张假。"
+                },
+                {
+                  "key": "C",
+                  "text": "吴和李。",
+                  "note": "三真。"
+                },
+                {
+                  "key": "D",
+                  "text": "郑和张。",
+                  "note": "陈不去、林去：郑张真，吴李假。"
+                }
+              ],
+              "answer": "D",
+              "explanation": [
+                [
+                  {
+                    "text": "枚举四种情况，只有“陈不去、林去”是两真两假：郑真、张真，吴假、李假。D。"
+                  }
+                ]
+              ]
+            },
+            {
+              "id": "s3",
+              "prompt": "q03：四人预测两真两假。赵：甲进→乙进；钱：甲进；孙：甲进且乙不进；李：甲不进→乙进。可以推出？",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "甲乙都进。",
+                  "note": "三真。"
+                },
+                {
+                  "key": "B",
+                  "text": "甲乙都不进。",
+                  "note": "只有赵真。"
+                },
+                {
+                  "key": "C",
+                  "text": "甲进乙不进。",
+                  "note": "三真。"
+                },
+                {
+                  "key": "D",
+                  "text": "甲不进乙进。",
+                  "note": "赵李真、钱孙假。"
+                }
+              ],
+              "answer": "D",
+              "explanation": [
+                [
+                  {
+                    "text": "枚举后只有“甲不进、乙进”恰好两真两假：赵真（前件假）、李真，钱假、孙假。D。"
+                  }
+                ]
+              ]
+            },
+            {
+              "id": "s4",
+              "prompt": "q04：六校投标，只有一位专家正确。（1）中标不是甲就是乙；（2）中标不是丙；（3）戊己都未中。哪三所一定未中？",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "甲、戊、己。",
+                  "note": "戊或己可能中。"
+                },
+                {
+                  "key": "B",
+                  "text": "丙、戊、己。",
+                  "note": "丙可能中。"
+                },
+                {
+                  "key": "C",
+                  "text": "甲、乙、丁。",
+                  "note": "中标只能是丙/戊/己。"
+                },
+                {
+                  "key": "D",
+                  "text": "甲、丙、丁。",
+                  "note": "丙可能中。"
+                }
+              ],
+              "answer": "C",
+              "explanation": [
+                [
+                  {
+                    "text": "逐一假设中标者，只有丙/戊/己能让三句恰好一真；所以甲、乙、丁都未中。C。"
+                  }
+                ]
+              ]
+            }
+          ],
+          "summary": [
+            [
+              {
+                "text": "同真关系：①真会带出②真，则①不能真；用它锁死唯一真名额。"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "op": "navInsert",
+      "after": "xingshi-c6-p3-nav-sort",
+      "item": {
+        "id": "xingshi-c6-p3-nav-sc",
+        "label": "来源对照",
+        "targetBlockId": "xingshi-c6-p3-sc01"
+      }
+    },
+    {
+      "op": "navInsert",
+      "after": "xingshi-c6-p3-nav-sc",
+      "item": {
+        "id": "xingshi-c6-p3-nav-table",
+        "label": "同真三型",
+        "targetBlockId": "xingshi-c6-p3-table01"
+      }
+    },
+    {
+      "op": "navInsert",
+      "after": "xingshi-c6-p3-nav-q4",
+      "item": {
+        "id": "xingshi-c6-p3-nav-drill",
+        "label": "同真推演",
+        "targetBlockId": "xingshi-c6-p3-sd01"
+      }
+    }
+  ]
+}

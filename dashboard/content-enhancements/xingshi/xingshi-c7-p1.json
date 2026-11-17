@@ -1,0 +1,325 @@
+{
+  "pageId": "xingshi-c7-p1",
+  "operations": [
+    {
+      "op": "pageUpdate",
+      "set": {
+        "intro": [
+          {
+            "text": "一一对应：人物、位置、属性各出现一次。三条铁律——一山不容二虎、一人不能分饰两角、最后一个位置给最后一个人。"
+          }
+        ]
+      }
+    },
+    {
+      "op": "update",
+      "blockId": "xingshi-c7-p1-b2",
+      "set": {
+        "paragraphs": [
+          [
+            {
+              "text": "一山不容二虎：某个位置被占用后，其他元素不能再进这个位置。"
+            }
+          ],
+          [
+            {
+              "text": "一人不能分饰两角：某个元素已有归宿，就不能再分配到其他位置。"
+            }
+          ],
+          [
+            {
+              "text": "最后一个位置给最后一个人：排除到只剩一个，直接落位。"
+            }
+          ],
+          [
+            {
+              "text": "一一对应题先列“人物×属性”表，边读条件边划掉不可能，最后用唯一性收口。"
+            }
+          ]
+        ]
+      }
+    },
+    {
+      "op": "insertAfter",
+      "blockId": "xingshi-c7-p1-b2",
+      "blocks": [
+        {
+          "id": "xingshi-c7-p1-sc01",
+          "type": "source-compare",
+          "title": "原稿的三条铁律",
+          "quotes": [
+            {
+              "sourceName": "薛睿",
+              "sourceKind": "primary",
+              "page": 64,
+              "text": "考点一：一山不容二虎。",
+              "note": "位置被占用，其他元素不能再进。"
+            },
+            {
+              "sourceName": "薛睿",
+              "sourceKind": "primary",
+              "page": 64,
+              "text": "考点二：一人不能分饰两角。",
+              "note": "元素有归宿，不能再分配。"
+            }
+          ],
+          "ourReading": [
+            [
+              {
+                "text": "一一对应不是“排列组合”，而是“排除法”：每确定一个，就划掉一行一列。"
+              }
+            ],
+            [
+              {
+                "text": "三个考点其实是一件事：占位、排他、收口。"
+              }
+            ]
+          ],
+          "difference": [
+            [
+              {
+                "text": "本站把一一对应拆成“列表—划掉—收口”三步，并配 1 道真题 + 3 个方法练习；原稿用五地块、五矿物、四岗位示范。"
+              }
+            ]
+          ],
+          "sourceBlockId": "xingshi-c7-p1-pdf-01"
+        },
+        {
+          "id": "xingshi-c7-p1-table01",
+          "type": "table",
+          "title": "一一对应三考点",
+          "columns": [
+            "考点",
+            "规则",
+            "动作"
+          ],
+          "rows": [
+            [
+              {
+                "content": "一山不容二虎"
+              },
+              {
+                "content": "位置唯一"
+              },
+              {
+                "content": "占了就划掉该列"
+              }
+            ],
+            [
+              {
+                "content": "一人不能分饰两角"
+              },
+              {
+                "content": "元素唯一"
+              },
+              {
+                "content": "定了就划掉该行"
+              }
+            ],
+            [
+              {
+                "content": "最后位置"
+              },
+              {
+                "content": "排除到只剩一个"
+              },
+              {
+                "content": "直接落位"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "op": "insertAfter",
+      "blockId": "xingshi-c7-p1-q01",
+      "blocks": [
+        {
+          "id": "xingshi-c7-p1-sd01",
+          "type": "step-drill",
+          "title": "跟做：一一对应（4 步）",
+          "intro": [
+            [
+              {
+                "text": "先列表划掉不可能，再用唯一性收口。"
+              }
+            ]
+          ],
+          "steps": [
+            {
+              "id": "s1",
+              "prompt": "q01：5 地块种 5 作物。1 号红薯；3 号若大豆/高粱/花生则 1 号玉米；4 号若高粱/花生则 2 或 5 号红薯。可以推出？",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "2 号高粱。",
+                  "note": "无法确定。"
+                },
+                {
+                  "key": "B",
+                  "text": "3 号花生。",
+                  "note": "3 号不能花生。"
+                },
+                {
+                  "key": "C",
+                  "text": "4 号大豆。",
+                  "note": "4 号排除高粱/花生，只能大豆。"
+                },
+                {
+                  "key": "D",
+                  "text": "5 号玉米。",
+                  "note": "玉米在 3 号。"
+                }
+              ],
+              "answer": "C",
+              "explanation": [
+                [
+                  {
+                    "text": "1 号红薯，3 号不能大豆/高粱/花生（否则 1 号玉米），只能玉米；4 号不能高粱/花生，只能大豆。C。"
+                  }
+                ]
+              ]
+            },
+            {
+              "id": "s2",
+              "prompt": "5 个位置给 5 人，已知 A=2、B=1。能推出什么？",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "C 只能去 3/4/5。",
+                  "note": "1、2 已占。"
+                },
+                {
+                  "key": "B",
+                  "text": "C=1。",
+                  "note": "1 已被 B 占。"
+                },
+                {
+                  "key": "C",
+                  "text": "C=2。",
+                  "note": "2 已被 A 占。"
+                },
+                {
+                  "key": "D",
+                  "text": "无法推出。",
+                  "note": "可以排除。"
+                }
+              ],
+              "answer": "A",
+              "explanation": [
+                [
+                  {
+                    "text": "1、2 已占，C 不能再进，只能去 3/4/5。"
+                  }
+                ]
+              ]
+            },
+            {
+              "id": "s3",
+              "prompt": "A 排 2 或 3，C 排 1 或 2，B≠1→A=4。若 B≠1，能推出？",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "A=4。",
+                  "note": "条件直接给出。"
+                },
+                {
+                  "key": "B",
+                  "text": "A=2。",
+                  "note": "与 A=4 冲突。"
+                },
+                {
+                  "key": "C",
+                  "text": "C=1。",
+                  "note": "不一定。"
+                },
+                {
+                  "key": "D",
+                  "text": "B=1。",
+                  "note": "与假设相反。"
+                }
+              ],
+              "answer": "A",
+              "explanation": [
+                [
+                  {
+                    "text": "B≠1 触发箭头，直接得 A=4。"
+                  }
+                ]
+              ]
+            },
+            {
+              "id": "s4",
+              "prompt": "3 个元素对 3 个位置，A 已占 1、B 已占 2。最后一个位置给谁？",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "A。",
+                  "note": "已占 1。"
+                },
+                {
+                  "key": "B",
+                  "text": "B。",
+                  "note": "已占 2。"
+                },
+                {
+                  "key": "C",
+                  "text": "C。",
+                  "note": "只剩 C 和位置 3。"
+                },
+                {
+                  "key": "D",
+                  "text": "无法确定。",
+                  "note": "可以确定。"
+                }
+              ],
+              "answer": "C",
+              "explanation": [
+                [
+                  {
+                    "text": "位置 1、2 已占，元素只剩 C，位置只剩 3，直接落位。"
+                  }
+                ]
+              ]
+            }
+          ],
+          "summary": [
+            [
+              {
+                "text": "一一对应：占位划列、定元素划行、最后唯一收口。"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "op": "navInsert",
+      "after": "xingshi-c7-p1-nav-points",
+      "item": {
+        "id": "xingshi-c7-p1-nav-sc",
+        "label": "来源对照",
+        "targetBlockId": "xingshi-c7-p1-sc01"
+      }
+    },
+    {
+      "op": "navInsert",
+      "after": "xingshi-c7-p1-nav-sc",
+      "item": {
+        "id": "xingshi-c7-p1-nav-table",
+        "label": "三考点",
+        "targetBlockId": "xingshi-c7-p1-table01"
+      }
+    },
+    {
+      "op": "navInsert",
+      "after": "xingshi-c7-p1-nav-q1",
+      "item": {
+        "id": "xingshi-c7-p1-nav-drill2",
+        "label": "一一对应",
+        "targetBlockId": "xingshi-c7-p1-sd01"
+      }
+    }
+  ]
+}

@@ -1,0 +1,359 @@
+{
+  "pageId": "xingshi-c6-p8",
+  "operations": [
+    {
+      "op": "pageUpdate",
+      "set": {
+        "intro": [
+          {
+            "text": "AEIO 与真话假话综合：先找矛盾（AO/IE）占一真一假，再找上反对/下反对占至少一假/一真，最后用唯一真/假名额反推。"
+          }
+        ]
+      }
+    },
+    {
+      "op": "update",
+      "blockId": "xingshi-c6-p8-b2",
+      "set": {
+        "paragraphs": [
+          [
+            {
+              "text": "综合题先扫 AEIO：AO/IE 矛盾占一真一假；AE 至少一假；IO 至少一真。"
+            }
+          ],
+          [
+            {
+              "text": "题干说“只有一真”时，先排除会带出第二真的句子；说“只有一假”时，先排除会带出第二假的组合。"
+            }
+          ],
+          [
+            {
+              "text": "单称命题与全称命题不是矛盾；单称假只能推出“有的不”，不能推出“所有都”。"
+            }
+          ],
+          [
+            {
+              "text": "最后用选项或事实代入数真假，确认数量刚好。"
+            }
+          ]
+        ]
+      }
+    },
+    {
+      "op": "insertAfter",
+      "blockId": "xingshi-c6-p8-b2",
+      "blocks": [
+        {
+          "id": "xingshi-c6-p8-sc01",
+          "type": "source-compare",
+          "title": "原稿的“AEIO 综合”",
+          "quotes": [
+            {
+              "sourceName": "薛睿",
+              "sourceKind": "primary",
+              "page": 60,
+              "text": "AO、IE 在一起，一定包含一句真话一句假话。",
+              "note": "矛盾先锁名额。"
+            },
+            {
+              "sourceName": "薛睿",
+              "sourceKind": "primary",
+              "page": 63,
+              "text": "若只有一个人说对了，先找 IO 或 AO/IE 占名额。",
+              "note": "AEIO 是名额表。"
+            }
+          ],
+          "ourReading": [
+            [
+              {
+                "text": "AEIO 综合不是新方法，而是把“矛盾/反对/差等”直接当名额用。"
+              }
+            ],
+            [
+              {
+                "text": "先锁名额，再用唯一真/假反推事实；不要逐句猜。"
+              }
+            ]
+          ],
+          "difference": [
+            [
+              {
+                "text": "本站把 AEIO 综合拆成“扫对当—锁名额—反推事实”三步，并配 5 道真题；原稿用捐赠、瓷器、游泳、英语、作业等示范。"
+              }
+            ]
+          ],
+          "sourceBlockId": "xingshi-c6-p8-pdf-01"
+        },
+        {
+          "id": "xingshi-c6-p8-table01",
+          "type": "table",
+          "title": "AEIO 综合三步",
+          "columns": [
+            "步骤",
+            "做什么",
+            "本题例子"
+          ],
+          "rows": [
+            [
+              {
+                "content": "扫对当"
+              },
+              {
+                "content": "找矛盾/上反对/下反对"
+              },
+              {
+                "content": "“都没捐”与“确有捐赠”矛盾"
+              }
+            ],
+            [
+              {
+                "content": "锁名额"
+              },
+              {
+                "content": "占一真一假/至少一真/至少一假"
+              },
+              {
+                "content": "矛盾占掉两真两假的一半"
+              }
+            ],
+            [
+              {
+                "content": "反推"
+              },
+              {
+                "content": "用唯一真/假推出事实"
+              },
+              {
+                "content": "（2）假→丁捐赠"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "op": "insertAfter",
+      "blockId": "xingshi-c6-p8-q05",
+      "blocks": [
+        {
+          "id": "xingshi-c6-p8-sd01",
+          "type": "step-drill",
+          "title": "跟做：AEIO 综合（5 步）",
+          "intro": [
+            [
+              {
+                "text": "先扫对当关系，再锁名额，最后反推事实。"
+              }
+            ]
+          ],
+          "steps": [
+            {
+              "id": "s1",
+              "prompt": "q01：四句两真两假。（1）四家都没捐；（2）丁没捐；（3）乙丁至少一家没捐；（4）确有企业捐。可以推出？",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "甲没捐。",
+                  "note": "无法确定。"
+                },
+                {
+                  "key": "B",
+                  "text": "乙捐了。",
+                  "note": "无法确定。"
+                },
+                {
+                  "key": "C",
+                  "text": "丙没捐。",
+                  "note": "无法确定。"
+                },
+                {
+                  "key": "D",
+                  "text": "丁捐了。",
+                  "note": "（2）假推出。"
+                }
+              ],
+              "answer": "D",
+              "explanation": [
+                [
+                  {
+                    "text": "（1）（4）矛盾占一真一假；（2）（3）也一真一假；若（2）真则（3）真，故（2）假，丁捐了。D。"
+                  }
+                ]
+              ]
+            },
+            {
+              "id": "s2",
+              "prompt": "q02：四句两真两假。①都买瓷器；②王买白瓷；③有的没买；④郑没买青瓷→王买白瓷。一定为真？",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "王没买瓷器。",
+                  "note": "与①不冲突。"
+                },
+                {
+                  "key": "B",
+                  "text": "郑买了青瓷。",
+                  "note": "②假④真→前件假→郑买青瓷。"
+                },
+                {
+                  "key": "C",
+                  "text": "王买了白瓷。",
+                  "note": "与②假冲突。"
+                },
+                {
+                  "key": "D",
+                  "text": "至少一人没买青瓷。",
+                  "note": "无法推出。"
+                }
+              ],
+              "answer": "B",
+              "explanation": [
+                [
+                  {
+                    "text": "①③矛盾占一真一假；②④也一真一假。②真会带出④真，所以②假、④真；④真且后件假→前件假→郑买青瓷。B。"
+                  }
+                ]
+              ]
+            },
+            {
+              "id": "s3",
+              "prompt": "q03：只有一位教练正确。张：没人达标；孙：有人达标；王：省冠军或国家队达标。可以推出？",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "没人达标。",
+                  "note": "只是张真的一种情况。"
+                },
+                {
+                  "key": "B",
+                  "text": "全队达标。",
+                  "note": "与一真不符。"
+                },
+                {
+                  "key": "C",
+                  "text": "省冠军达标。",
+                  "note": "会使王孙都真。"
+                },
+                {
+                  "key": "D",
+                  "text": "国家队未达标。",
+                  "note": "王假→两者都未达标。"
+                }
+              ],
+              "answer": "D",
+              "explanation": [
+                [
+                  {
+                    "text": "张孙矛盾占唯一真；王必假→省冠军和国家队都未达标。D。"
+                  }
+                ]
+              ]
+            },
+            {
+              "id": "s4",
+              "prompt": "q04：只有一人断定属实。甲：所有都没及格；乙：课代表没及格；丙：并非都没及格；丁：有的没及格。属实的是？",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "甲。",
+                  "note": "甲丙矛盾，甲假。"
+                },
+                {
+                  "key": "B",
+                  "text": "乙。",
+                  "note": "乙真则丁真。"
+                },
+                {
+                  "key": "C",
+                  "text": "丙。",
+                  "note": "丙真、甲假，乙丁假。"
+                },
+                {
+                  "key": "D",
+                  "text": "无法判断。",
+                  "note": "可以确定。"
+                }
+              ],
+              "answer": "C",
+              "explanation": [
+                [
+                  {
+                    "text": "甲丙矛盾占唯一真；乙丁都假→所有人都及格→丙真、甲假。C。"
+                  }
+                ]
+              ]
+            },
+            {
+              "id": "s5",
+              "prompt": "q05：只有一人说的不对。甲：所有人都写完；乙：小李写完→小赵没写完；丙：小李写完；丁：有人没写完。可以推出？",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "甲不对，小赵没写完。",
+                  "note": "甲丁矛盾；乙丙真。"
+                },
+                {
+                  "key": "B",
+                  "text": "乙不对，小李写完。",
+                  "note": "与乙真冲突。"
+                },
+                {
+                  "key": "C",
+                  "text": "丙不对，小赵没写完。",
+                  "note": "丙假与乙真冲突。"
+                },
+                {
+                  "key": "D",
+                  "text": "丁不对，小赵写完。",
+                  "note": "会有两人不对。"
+                }
+              ],
+              "answer": "A",
+              "explanation": [
+                [
+                  {
+                    "text": "甲丁矛盾占唯一假；乙丙真→小李写完、小赵没写完→丁真、甲假。A。"
+                  }
+                ]
+              ]
+            }
+          ],
+          "summary": [
+            [
+              {
+                "text": "AEIO 综合：先矛盾/反对锁名额，再用唯一真/假反推；最后代入数数量。"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "op": "navInsert",
+      "after": "xingshi-c6-p8-nav-how",
+      "item": {
+        "id": "xingshi-c6-p8-nav-sc",
+        "label": "来源对照",
+        "targetBlockId": "xingshi-c6-p8-sc01"
+      }
+    },
+    {
+      "op": "navInsert",
+      "after": "xingshi-c6-p8-nav-sc",
+      "item": {
+        "id": "xingshi-c6-p8-nav-table",
+        "label": "综合三步",
+        "targetBlockId": "xingshi-c6-p8-table01"
+      }
+    },
+    {
+      "op": "navInsert",
+      "after": "xingshi-c6-p8-nav-q5",
+      "item": {
+        "id": "xingshi-c6-p8-nav-drill",
+        "label": "AEIO 综合",
+        "targetBlockId": "xingshi-c6-p8-sd01"
+      }
+    }
+  ]
+}

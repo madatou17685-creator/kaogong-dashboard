@@ -1,0 +1,296 @@
+{
+  "pageId": "xingshi-c8-p2",
+  "operations": [
+    {
+      "op": "pageUpdate",
+      "set": {
+        "intro": [
+          {
+            "text": "集合推理练习：先看全称箭头，再看“有的”存在句；从“有的是”不能推“有的不是”，从“有的不是”不能推“有的不是反过来”。"
+          }
+        ]
+      }
+    },
+    {
+      "op": "update",
+      "blockId": "xingshi-c8-p2-b2",
+      "set": {
+        "paragraphs": [
+          [
+            {
+              "text": "有些 A 不是 B，不能推出有些 B 不是 A：它可能包含三种情况，考生常只想到一种。"
+            }
+          ],
+          [
+            {
+              "text": "从有些 A 是 B，不能推出有些 A 不是 B：这个“有些”可能包含全集。"
+            }
+          ],
+          [
+            {
+              "text": "“大部分/少部分”只是存在量词：少部分常绿只能推出“存在常绿”，不能推出“大部分非常绿”。"
+            }
+          ],
+          [
+            {
+              "text": "遇到补前提题，要补“所有”而不是“有些”：有些接不上有些。"
+            }
+          ]
+        ]
+      }
+    },
+    {
+      "op": "insertAfter",
+      "blockId": "xingshi-c8-p2-b2",
+      "blocks": [
+        {
+          "id": "xingshi-c8-p2-sc01",
+          "type": "source-compare",
+          "title": "原稿的两个误区",
+          "quotes": [
+            {
+              "sourceName": "薛睿",
+              "sourceKind": "primary",
+              "page": 76,
+              "text": "有些 A 不是 B，不能推出有些 B 不是 A。",
+              "note": "方向不能随便反。"
+            },
+            {
+              "sourceName": "薛睿",
+              "sourceKind": "primary",
+              "page": 76,
+              "text": "从有些 A 是 B，不能推出有些 A 不是 B。",
+              "note": "“有些”可能包含全集。"
+            }
+          ],
+          "ourReading": [
+            [
+              {
+                "text": "集合推理的陷阱都在“有些”：它只保证存在，不保证排除，也不保证比例。"
+              }
+            ],
+            [
+              {
+                "text": "补前提时，要把“有些”升级成“所有”，才能把两个集合接起来。"
+              }
+            ]
+          ],
+          "difference": [
+            [
+              {
+                "text": "本站把集合陷阱拆成“方向—补集—比例”三查，并配 3 道真题；原稿用讲习班、树木、运动会示范。"
+              }
+            ]
+          ],
+          "sourceBlockId": "xingshi-c8-p2-pdf-01"
+        },
+        {
+          "id": "xingshi-c8-p2-table01",
+          "type": "table",
+          "title": "集合推理三陷阱",
+          "columns": [
+            "陷阱",
+            "错误推理",
+            "正确做法"
+          ],
+          "rows": [
+            [
+              {
+                "content": "方向"
+              },
+              {
+                "content": "有的 A 非 B → 有的 B 非 A"
+              },
+              {
+                "content": "不能反推"
+              }
+            ],
+            [
+              {
+                "content": "补集"
+              },
+              {
+                "content": "有的 A 是 B → 有的 A 非 B"
+              },
+              {
+                "content": "不能推"
+              }
+            ],
+            [
+              {
+                "content": "比例"
+              },
+              {
+                "content": "少部分常绿 → 大部分非常绿"
+              },
+              {
+                "content": "只能推存在"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "op": "insertAfter",
+      "blockId": "xingshi-c8-p2-q03",
+      "blocks": [
+        {
+          "id": "xingshi-c8-p2-sd01",
+          "type": "step-drill",
+          "title": "跟做：集合推理（3 步）",
+          "intro": [
+            [
+              {
+                "text": "先翻译全称，再看“有的”能不能接上。"
+              }
+            ]
+          ],
+          "steps": [
+            {
+              "id": "s1",
+              "prompt": "q01：有些讲习班学生获奖；中文三年级都参加讲习班；中文一年级都没参加。可以推出？",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "有些获奖者是三年级。",
+                  "note": "无必然交集。"
+                },
+                {
+                  "key": "B",
+                  "text": "有些三年级获奖。",
+                  "note": "无必然交集。"
+                },
+                {
+                  "key": "C",
+                  "text": "有些获奖者不是一年级。",
+                  "note": "获奖者在讲习班，一年级都不在。"
+                },
+                {
+                  "key": "D",
+                  "text": "有些一年级获奖。",
+                  "note": "一年级不在讲习班。"
+                }
+              ],
+              "answer": "C",
+              "explanation": [
+                [
+                  {
+                    "text": "获奖者一定在讲习班；一年级都不在讲习班，所以获奖者不是一年级。C。"
+                  }
+                ]
+              ]
+            },
+            {
+              "id": "s2",
+              "prompt": "q02：针叶→常绿；阔叶→非常绿；果树少部分常绿。可以推出？",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "针叶有些是果树。",
+                  "note": "交集不必然。"
+                },
+                {
+                  "key": "B",
+                  "text": "阔叶有些不是果树。",
+                  "note": "无法确定。"
+                },
+                {
+                  "key": "C",
+                  "text": "有些针叶不是果树。",
+                  "note": "不必然。"
+                },
+                {
+                  "key": "D",
+                  "text": "有些果树不是阔叶。",
+                  "note": "常绿果树→非阔叶。"
+                },
+                {
+                  "key": "E",
+                  "text": "有些阔叶是观赏。",
+                  "note": "观赏只给针叶。"
+                }
+              ],
+              "answer": "D",
+              "explanation": [
+                [
+                  {
+                    "text": "果树少部分常绿=存在常绿果树；阔叶都非常绿，所以这些果树不是阔叶。D。"
+                  }
+                ]
+              ]
+            },
+            {
+              "id": "s3",
+              "prompt": "q03：甲科室都参加短跑；一些年轻成员参加长跑。要推出“一些短跑成员是长期长跑者”，需补什么？",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "没参加长跑的不是长期长跑者。",
+                  "note": "方向相反。"
+                },
+                {
+                  "key": "B",
+                  "text": "一些没参加长跑的不是长期长跑者。",
+                  "note": "无关。"
+                },
+                {
+                  "key": "C",
+                  "text": "一些参加长跑的是长期长跑者。",
+                  "note": "只覆盖一些。"
+                },
+                {
+                  "key": "D",
+                  "text": "所有参加长跑的都是长期长跑者。",
+                  "note": "长跑→长期，接上短跑成员。"
+                }
+              ],
+              "answer": "D",
+              "explanation": [
+                [
+                  {
+                    "text": "甲科室成员既短跑又长跑；若所有长跑者都是长期长跑者，这部分短跑成员就是长期长跑者。D。"
+                  }
+                ]
+              ]
+            }
+          ],
+          "summary": [
+            [
+              {
+                "text": "集合推理：全称顺推/逆否，特称只保存在；补前提要补“所有”。"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "op": "navInsert",
+      "after": "xingshi-c8-p2-nav-traps",
+      "item": {
+        "id": "xingshi-c8-p2-nav-sc",
+        "label": "来源对照",
+        "targetBlockId": "xingshi-c8-p2-sc01"
+      }
+    },
+    {
+      "op": "navInsert",
+      "after": "xingshi-c8-p2-nav-sc",
+      "item": {
+        "id": "xingshi-c8-p2-nav-table",
+        "label": "三陷阱",
+        "targetBlockId": "xingshi-c8-p2-table01"
+      }
+    },
+    {
+      "op": "navInsert",
+      "after": "xingshi-c8-p2-nav-q3",
+      "item": {
+        "id": "xingshi-c8-p2-nav-drill",
+        "label": "集合推演",
+        "targetBlockId": "xingshi-c8-p2-sd01"
+      }
+    }
+  ]
+}
