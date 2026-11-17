@@ -1359,7 +1359,9 @@ npm run a11y -- --base=http://127.0.0.1:3109 \
 
 ### 30.1 题卡头部与菜单
 
-- 头部只留 **收藏 + 更多**；笔记、错因、批注、重做、排除选项进 `QuestionActionsMenu`。
+- 头部保留 **收藏 + 批注 + 更多**；批注是 ⭐ 右侧的铅笔快捷 toggle（`data-question-annotate`，
+  `aria-pressed`，方法自测不渲染），笔记、错因、重做、排除选项进 `QuestionActionsMenu`。
+  批注编辑层 `z-10`、header `z-20`，批注中仍可从头部点铅笔退出。
 - 错因菜单项在「答错或已有错因」时显示（M34 允许答对后修改/清空，不能藏掉）；
   申论（`shenlun`/`shenlun-fangfa`）不显示错因。
 - 菜单 `aria-haspopup="menu"` / `aria-expanded`；打开焦点进第一项，Esc 关闭并回触发点，

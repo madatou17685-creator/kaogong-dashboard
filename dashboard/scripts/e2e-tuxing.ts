@@ -461,14 +461,23 @@ window.__kgE2E = {
   },
   enterAnnotation: async function (index) {
     var card = this.questions()[index];
-    var button = card ? card.querySelector('[aria-label="批注本题"]') : null;
-    if (!button) {
-      await this.openQuestionMenu(index);
-      button = card ? card.querySelector('[aria-label="批注本题"]') : null;
-    }
+    var button = card ? card.querySelector("[data-question-annotate]") : null;
     if (!button) return false;
     button.click();
     return true;
+  },
+  annotationQuickEntry: function (index) {
+    var card = this.questions()[index];
+    var header = card ? card.querySelector("header") : null;
+    return {
+      inHeader: header ? header.querySelectorAll("[data-question-annotate]").length : 0,
+      inCard: card ? card.querySelectorAll('[aria-label="批注本题"]').length : 0,
+    };
+  },
+  annotationQuickPressed: function (index) {
+    var card = this.questions()[index];
+    var button = card ? card.querySelector("[data-question-annotate]") : null;
+    return button ? button.getAttribute("aria-pressed") : null;
   },
   clickToolbar: function (label) {
     var bar = this.annotationToolbar();
@@ -909,12 +918,24 @@ async function runAnnotation(
 
   const draw = makeStep(page, "annotation-draw-pen");
   check(draw, "初始 strokes", (await readStrokes()).length, 0);
+  const quickEntry = await evaluate<{ inHeader: number; inCard: number } | null>(
+    cdp,
+    "window.__kgE2E.annotationQuickEntry(0)",
+  );
+  check(draw, "批注快捷入口在题卡头部", quickEntry?.inHeader ?? 0, 1);
+  check(draw, "题卡内唯一批注入口", quickEntry?.inCard ?? 0, 1);
   checkTrue(
     draw,
     "进入批注",
     await evaluate<boolean>(cdp, "window.__kgE2E.enterAnnotation(0)"),
   );
   await sleep(450);
+  check(
+    draw,
+    "头部批注按钮 aria-pressed",
+    await evaluate<string | null>(cdp, "window.__kgE2E.annotationQuickPressed(0)"),
+    "true",
+  );
   checkTrue(
     draw,
     "data-annotation-editing",

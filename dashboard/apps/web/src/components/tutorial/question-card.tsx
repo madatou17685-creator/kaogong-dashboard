@@ -11,6 +11,7 @@ import {
   Eye,
   MoreHorizontal,
   NotebookPen,
+  Pencil,
   Star,
   X,
 } from "lucide-react";
@@ -304,8 +305,6 @@ export function QuestionCard({
     showErrorItem:
       canRecordErrorTags && submitted && (!correct || savedTags.length > 0),
     savedTagsCount: savedTags.length,
-    canAnnotate: !isMethodSelfTest,
-    annotating,
     submitted,
     excludeOptions:
       !submitted && isChoice
@@ -325,7 +324,6 @@ export function QuestionCard({
         setErrorPanelOpen(true);
       }
     },
-    onToggleAnnotate: () => setAnnotating((value) => !value),
     onRedo: redo,
     onToggleExclude: toggleExclude,
   };
@@ -381,6 +379,25 @@ export function QuestionCard({
                 aria-hidden
               />
             </button>
+
+            {!isMethodSelfTest ? (
+              <button
+                type="button"
+                data-question-annotate
+                onClick={() => setAnnotating((value) => !value)}
+                aria-pressed={annotating}
+                aria-label="批注本题"
+                title={annotating ? "退出批注" : "批注本题"}
+                className={cn(
+                  "inline-flex size-7 items-center justify-center rounded-lg",
+                  annotating
+                    ? "bg-accent/10 text-accent hover:bg-accent/15"
+                    : "text-subtle hover:bg-surface-2 hover:text-ink",
+                )}
+              >
+                <Pencil className="size-4" aria-hidden />
+              </button>
+            ) : null}
 
             <QuestionActionsMenu
               {...menuProps}

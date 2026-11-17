@@ -11,7 +11,6 @@ import {
 import {
   Ban,
   NotebookPen,
-  Pencil,
   RotateCcw,
   Tag,
 } from "lucide-react";
@@ -20,7 +19,7 @@ import { cn } from "@/lib/cn";
 /**
  * 题卡操作菜单（M35.3）
  *
- * 头部只留收藏 + 更多；笔记、错因、批注、重做、排除选项都进菜单。
+ * 头部保留收藏 + 批注快捷 toggle + 更多；笔记、错因、重做、排除选项都进菜单。
  * - aria-haspopup="menu" / aria-expanded
  * - 打开后焦点进第一项；Esc 关闭；Tab 焦点锁；关闭后焦点回触发按钮
  * - 菜单项 44px 命中区；移动端底部 sticky 行复用同一个组件
@@ -39,13 +38,10 @@ export function QuestionActionsMenu({
   hasNote = false,
   showErrorItem = false,
   savedTagsCount = 0,
-  canAnnotate = false,
-  annotating = false,
   submitted = false,
   excludeOptions = [],
   onOpenNote,
   onToggleErrorPanel,
-  onToggleAnnotate,
   onRedo,
   onToggleExclude,
 }: {
@@ -56,13 +52,10 @@ export function QuestionActionsMenu({
   hasNote?: boolean;
   showErrorItem?: boolean;
   savedTagsCount?: number;
-  canAnnotate?: boolean;
-  annotating?: boolean;
   submitted?: boolean;
   excludeOptions?: QuestionMenuExcludeOption[];
   onOpenNote: () => void;
   onToggleErrorPanel: () => void;
-  onToggleAnnotate: () => void;
   onRedo: () => void;
   onToggleExclude: (key: string) => void;
 }) {
@@ -223,20 +216,6 @@ export function QuestionActionsMenu({
                 {savedTagsCount > 0 ? (
                   <span className="size-1.5 rounded-full bg-negative" aria-hidden />
                 ) : null}
-              </button>
-            ) : null}
-
-            {canAnnotate ? (
-              <button
-                type="button"
-                role="menuitemcheckbox"
-                aria-label={annotating ? "退出批注" : "批注本题"}
-                aria-checked={annotating}
-                onClick={() => run(onToggleAnnotate)}
-                className={itemClass}
-              >
-                <Pencil className="size-4 shrink-0" aria-hidden />
-                <span className="flex-1">{annotating ? "退出批注" : "批注"}</span>
               </button>
             ) : null}
 
