@@ -157,6 +157,7 @@ function main(): void {
     pageNumbers: pdfPageSet(sourcePages),
     idHint: "xingshi-c{章}-p{页}（章 2–8）",
     tutorialKey: "xingshi",
+    enhancementsDir: path.join(ROOT, "content-enhancements", "xingshi"),
   };
 
   try {

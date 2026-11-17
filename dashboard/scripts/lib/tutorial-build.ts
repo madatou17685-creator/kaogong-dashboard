@@ -25,14 +25,25 @@ import {
   validateArgumentSortBlock,
   validateArgumentStructureBlock,
 } from "@kg/tutorial/argument-blocks";
+import {
+  validateSourceCompareBlock,
+  validateStepDrillBlock,
+} from "@kg/tutorial/interactive-blocks";
 import type {
   RawBlock,
   RawOutline,
   RawPage,
+  RawSourceCompareBlock,
+  RawStepDrillBlock,
   RawTocNode,
   TutorialCounts,
   TutorialManifest,
 } from "@kg/tutorial";
+import {
+  applyEnhancementsToPage,
+  readEnhancementFiles,
+} from "./tutorial-enhancements.ts";
+import type { EnhancementFile } from "./tutorial-enhancements.ts";
 
 /**
  * 选项串题检查：选项正文里若再次出现 A.–E. 标记，说明上/下一题的选项
@@ -107,6 +118,11 @@ export interface TutorialBuildConfig {
   idHint: string;
   /** 教程 key，用于报错与 skip 文案 */
   tutorialKey: string;
+  /**
+   * 构建时内容增强层目录（M41）。
+   * 不存在或未配置时零影响；只对 src/ 已存在的页面生效。
+   */
+  enhancementsDir?: string;
 }
 
 export interface BuildOptions {
@@ -264,6 +280,39 @@ export function validatePage(
     if (block.type === "argument-sort") {
       problems.push(
         ...validateArgumentSortBlock(block).map(
+          (problem) => `${page.id}#${block.id} ${problem}`,
+        ),
+      );
+      continue;
+    }
+
+    if (block.type === "source-compare") {
+      const compare = block as unknown as RawSourceCompareBlock;
+      problems.push(
+        ...validateSourceCompareBlock(compare, {
+          pageNumbers: config.pageNumbers,
+        }).map((problem) => `${page.id}#${block.id} ${problem}`),
+      );
+      if (compare.sourceBlockId !== undefined) {
+        const target = page.blocks.find(
+          (candidate) => candidate.id === compare.sourceBlockId,
+        );
+        if (!target) {
+          problems.push(
+            `${page.id}#${block.id} sourceBlockId 不存在：${compare.sourceBlockId}`,
+          );
+        } else if (target.type !== "pdf-page") {
+          problems.push(
+            `${page.id}#${block.id} sourceBlockId 必须指向 pdf-page：${compare.sourceBlockId}`,
+          );
+        }
+      }
+      continue;
+    }
+
+    if (block.type === "step-drill") {
+      problems.push(
+        ...validateStepDrillBlock(block as unknown as RawStepDrillBlock).map(
           (problem) => `${page.id}#${block.id} ${problem}`,
         ),
       );
@@ -433,8 +482,25 @@ export function runTutorialBuild(
     throw new Error(`src/ 下没有作者稿；先写 ${srcDir}`);
   }
 
+  const enhancements: Map<string, EnhancementFile> = config.enhancementsDir
+    ? readEnhancementFiles(config.enhancementsDir)
+    : new Map();
+  for (const pageId of enhancements.keys()) {
+    if (!planIds.has(pageId)) {
+      throw new Error(
+        `增强文件 ${pageId} 不在 ${config.tutorialKey} 的 ${planPages.length} 页计划内`,
+      );
+    }
+    if (!available.includes(pageId)) {
+      throw new Error(
+        `增强文件 ${pageId} 缺少 src/ 作者稿；增强层不能单独创建页面`,
+      );
+    }
+  }
+
   const problems: string[] = [];
   const built: RawPage[] = [];
+  let enhancedCount = 0;
 
   for (const target of targets) {
     if (!/^[a-z0-9-]+$/u.test(target)) throw new Error(`非法页面 id：${target}`);
@@ -446,9 +512,18 @@ export function runTutorialBuild(
     if (!existsSync(filePath)) {
       throw new Error(`作者稿不存在：${filePath}`);
     }
-    const raw = readJson<AuthoredPage>(filePath);
+    const authored = readJson<AuthoredPage>(filePath);
+    const enhancement = enhancements.get(target);
+    const raw = enhancement
+      ? applyEnhancementsToPage(authored, enhancement)
+      : authored;
+    if (enhancement) enhancedCount += 1;
     problems.push(...validatePage(raw, fileName, config, config.contentDir));
     built.push(stripAuthorFields(raw));
+  }
+
+  if (enhancedCount > 0) {
+    console.log(`[build] 应用内容增强 ${enhancedCount} 页`);
   }
 
   if (problems.length > 0) {

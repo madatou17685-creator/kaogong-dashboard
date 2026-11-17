@@ -222,6 +222,7 @@ function main(): void {
     pageNumbers: pdfPageSet(sourcePages),
     idHint: "lunzheng-c{章}-p{页}（章 0–10）",
     tutorialKey: "lunzheng",
+    enhancementsDir: path.join(ROOT, "content-enhancements", "lunzheng"),
   };
 
   try {
