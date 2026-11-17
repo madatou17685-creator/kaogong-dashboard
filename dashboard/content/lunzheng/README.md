@@ -176,6 +176,19 @@
 - 页头显示「M 互动」；`TUT-16` 未知块 0；`LUN-19` 校验 12 组结构拆解 + 12 组分类互动。
 - E2E 实测：**12 组结构拆解 + 12 组分类互动 + 选择题**全部覆盖 page-level redo（提交 → 反馈 → 页头「重做本页题目」→ `aria-pressed` 全 0、计数 0、解析收起、localStorage 答案清空）与单块「重做」；c4-p1 / c5-p1 × 390/768/1440 = **6/6**，c6-p1 / c7-p1 / c10-p1 × 390/768/1440 = **9/9**，全部无横向溢出；c5-p2 的 pre2000 静态 accordion 与 c5-p9 的【例题】均正常渲染。
 
+## 精读样章（M41，2026-11-17）
+
+第 2 章 7 页（`lunzheng-c2-p1..p7`）已加「来源对照 + 分步推演」：
+
+- 覆盖层：`dashboard/content-enhancements/lunzheng/`（manifest + 7 个页面文件），构建时在内存应用，不改 `gen-c*.mjs`。
+- 新增块：`source-compare` 7 个、`step-drill` 7 组、`table` 6 个（含补桥/必要充分/四类不同/三条路径），`argument-sort` 从 12 组增至 14 组，章末加 `card-grid` 方法地图。
+- 交互：找重复项、补桥方向、选项择优、必要/充分、指出不同、章末混合自测都改成逐步小问；分步草稿存 `drafts[blockId].payload`，完成后进入复习排期。
+- 校验：`npm run tutorial:build -- --tutorial lunzheng --all` → 78/78 页 / **867 块** / 356 题 / 200 原稿；`LUN-23` → **7 页增强 / 7 来源对照 / 7 分步推演**；`tutorial:verify` 22/22。
+- 阅读功能：2xl 右栏「本页原稿」页码、题卡「原稿 p.N」回源、工具栏「速查」抽屉（结构/二句式/削弱/加强/因果/问法）。
+- 证据：`dashboard/docs/evidence/m41-tutorial-enhancement/`（E2E 37/37、响应式 12/12、a11y 0 失败）。
+
+全量 `npm run verify` **435/436**；仅 `RPT-07` 排名百分位 live 漂移 5.3222pt（容差 5pt）与本轮内容无关，未改断言。
+
 ## 目录
 
 - `source/` 源 PDF 只读副本（不提交）

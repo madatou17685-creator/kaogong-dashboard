@@ -89,6 +89,19 @@
 - 进度写入 `kg:tutorial:v1:xingshi` 的 `answers`；每块可单块「重做」，页头「重做本页题目」清空本页全部互动与选择题。
 - E2E：`npm run e2e:xingshi`，5 页 × 5 步 = 25 步 / 273 断言，覆盖分类全对、错一单块重做、选择题错答→note/解析→单块重做、page-level redo。
 
+## 精读样章（M41，2026-11-17）
+
+第 2 章 6 页（`xingshi-c2-p1..p6`）已加「来源对照 + 分步推演」：
+
+- 覆盖层：`dashboard/content-enhancements/xingshi/`（manifest + 6 个页面文件），构建时在内存应用，不改 `gen-c*.mjs`。
+- 新增块：`source-compare` 7 个、`step-drill` 8 组；`table` 从 1 增至 3（翻译规则、补条件三步），章末加 `card-grid` 方法地图与 `cta-panel`。
+- 交互：例题 2 六问、例题 3 十问、顺推/逆推方向、补条件、章末混合自测都改成逐步小问；分步草稿存 `drafts[blockId].payload`，完成后进入复习排期。
+- 校验：`npm run tutorial:build -- --tutorial xingshi --all` → 34/34 页 / **368 块** / 154 题 / 80 原稿；`XSL-23` → **6 页增强 / 7 来源对照 / 8 分步推演**；`tutorial:verify` 22/22。
+- 阅读功能：2xl 右栏「本页原稿」页码、题卡「原稿 p.N」回源、工具栏「速查」抽屉（翻译/有效推理/矛盾/文氏图）。
+- 证据：`dashboard/docs/evidence/m41-tutorial-enhancement/`（E2E 37/37、响应式 12/12、a11y 0 失败）。
+
+全量 `npm run verify` **435/436**；仅 `RPT-07` 排名百分位 live 漂移 5.3222pt（容差 5pt）与本轮内容无关，未改断言。
+
 ## 目录
 
 - `source/` 源 PDF 只读副本（不提交）

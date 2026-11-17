@@ -1,0 +1,381 @@
+{
+  "pageId": "xingshi-c2-p5",
+  "operations": [
+    {
+      "op": "pageUpdate",
+      "set": {
+        "intro": [
+          {
+            "text": "本页只讲一件事：逻辑不能逆推。学完你能一眼分辨「否后可以退」和「否前、肯后都要停」，不再把「没中奖」当成「没送房」。"
+          }
+        ]
+      }
+    },
+    {
+      "op": "update",
+      "blockId": "xingshi-c2-p5-b2",
+      "set": {
+        "points": [
+          {
+            "content": [
+              {
+                "text": "肯定前件 → 肯定后件：可以用。"
+              }
+            ]
+          },
+          {
+            "content": [
+              {
+                "text": "否定后件 → 否定前件：可以用（逆否）。"
+              }
+            ]
+          },
+          {
+            "content": [
+              {
+                "text": "否定前件、肯定后件：一律推不出确定结论。"
+              }
+            ]
+          },
+          {
+            "content": [
+              {
+                "text": "「除非 A，否则 B」写成 非A → B；「只有 A 才 B」写成 B → A，方向别写反。"
+              }
+            ]
+          },
+          {
+            "content": [
+              {
+                "text": "只有「后件假」能逆否；后件真（肯后）和前件假（否前）都不能退。"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "op": "insertAfter",
+      "blockId": "xingshi-c2-p5-b2",
+      "blocks": [
+        {
+          "id": "xingshi-c2-p5-sc01",
+          "type": "source-compare",
+          "title": "原稿用两个范例划出边界",
+          "quotes": [
+            {
+              "sourceName": "薛睿",
+              "sourceKind": "primary",
+              "page": 11,
+              "text": "【范例1】已知A→B 为真，现在已知非A，能推出什么？",
+              "note": "原稿先给一个否前的例子，答案是无法确定。"
+            },
+            {
+              "sourceName": "薛睿",
+              "sourceKind": "primary",
+              "page": 12,
+              "text": "肯定后件，无法推出任何结论",
+              "note": "原稿手写批注：肯后也无效。"
+            }
+          ],
+          "ourReading": [
+            [
+              {
+                "text": "范例1：A → B，已知非A。前件为假，条件句仍为真，但 B 可以真也可以假，所以无法确定。"
+              }
+            ],
+            [
+              {
+                "text": "肯后：A → B，已知 B。后件为真，A 也可以真也可以假，同样无法确定。两个方向都不能退，只有「非B」才能逆否出「非A」。"
+              }
+            ]
+          ],
+          "difference": [
+            [
+              {
+                "text": "本站把「否前」「肯后」并列成两个停点，并配了 6 步判断练习；原稿用范例 1 和 p12 的手写批注分别示范。"
+              }
+            ]
+          ],
+          "sourceBlockId": "xingshi-c2-p5-pdf-01"
+        },
+        {
+          "id": "xingshi-c2-p5-tip01",
+          "type": "tip",
+          "variant": "warning",
+          "title": "肯后也无效：别把「买了钻戒」当成「中奖」",
+          "content": [
+            [
+              {
+                "text": "条件 A → B，已知 B。后件为真，不能推出前件 A。原稿 p12 手写批注写得很直接：肯定后件，无法推出任何结论。"
+              }
+            ],
+            [
+              {
+                "text": "做题时看到「已知 B，问 A」，先停一下：这是肯后，不是逆否。只有「已知 非B，问 非A」才是逆否。"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "op": "insertAfter",
+      "blockId": "xingshi-c2-p5-tip01",
+      "blocks": [
+        {
+          "id": "xingshi-c2-p5-sd01",
+          "type": "step-drill",
+          "title": "判断方向：6 步只练「停不停」",
+          "intro": [
+            [
+              {
+                "text": "每一步只判断：已知事实能不能顺着条件走。能走就写结论，不能走就选「无法确定」。"
+              }
+            ]
+          ],
+          "steps": [
+            {
+              "id": "s1",
+              "prompt": "条件：A → B。已知非A。能推出什么？",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "B 真。",
+                  "note": "否前不能推出后件。"
+                },
+                {
+                  "key": "B",
+                  "text": "非B。",
+                  "note": "否前也不能推出否定后件。"
+                },
+                {
+                  "key": "C",
+                  "text": "B 的真假无法确定。",
+                  "note": "否前，停。"
+                },
+                {
+                  "key": "D",
+                  "text": "A 真。",
+                  "note": "与已知非A 矛盾。"
+                }
+              ],
+              "answer": "C",
+              "explanation": [
+                [
+                  {
+                    "text": "已知非A 是否定前件。前件为假，B 可以真也可以假，无法确定。"
+                  }
+                ]
+              ]
+            },
+            {
+              "id": "s2",
+              "prompt": "条件：A → B。已知 B。能推出什么？",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "A 真。",
+                  "note": "肯定后件，不能推出前件。"
+                },
+                {
+                  "key": "B",
+                  "text": "非A。",
+                  "note": "肯后也不能推出否定前件。"
+                },
+                {
+                  "key": "C",
+                  "text": "A 的真假无法确定。",
+                  "note": "肯后，停。"
+                },
+                {
+                  "key": "D",
+                  "text": "非B。",
+                  "note": "与已知 B 矛盾。"
+                }
+              ],
+              "answer": "C",
+              "explanation": [
+                [
+                  {
+                    "text": "已知 B 是肯定后件。A 可以真也可以假，无法确定。"
+                  }
+                ]
+              ]
+            },
+            {
+              "id": "s3",
+              "prompt": "条件：A → B。已知非B。能推出什么？",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "非A。",
+                  "note": "否定后件，逆否得非A。"
+                },
+                {
+                  "key": "B",
+                  "text": "A。",
+                  "note": "与逆否结论相反。"
+                },
+                {
+                  "key": "C",
+                  "text": "无法确定。",
+                  "note": "否后可以退。"
+                },
+                {
+                  "key": "D",
+                  "text": "非B。",
+                  "note": "这是已知事实。"
+                }
+              ],
+              "answer": "A",
+              "explanation": [
+                [
+                  {
+                    "text": "已知非B 是否定后件。否定后件必否定前件，得到 非A。"
+                  }
+                ]
+              ]
+            },
+            {
+              "id": "s4",
+              "prompt": "条件：A 或 B → C。已知 C。能推出什么？",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "A 真。",
+                  "note": "肯定后件，不能推前件。"
+                },
+                {
+                  "key": "B",
+                  "text": "A 或 B 为真。",
+                  "note": "同样不能反推前件。"
+                },
+                {
+                  "key": "C",
+                  "text": "前件 A 或 B 的真假无法确定。",
+                  "note": "肯后，停。"
+                },
+                {
+                  "key": "D",
+                  "text": "非C。",
+                  "note": "与已知 C 矛盾。"
+                }
+              ],
+              "answer": "C",
+              "explanation": [
+                [
+                  {
+                    "text": "C 是后件。后件为真，前件「A 或 B」可以真也可以假，不能反推。"
+                  }
+                ]
+              ]
+            },
+            {
+              "id": "s5",
+              "prompt": "条件：A 或 B → C。已知非C。能推出什么？",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "非A 且 非B。",
+                  "note": "否定后件，逆否得「非（A 或 B）」= 非A 且 非B。"
+                },
+                {
+                  "key": "B",
+                  "text": "非A 或 非B。",
+                  "note": "「或」的否定是「且」，写反了。"
+                },
+                {
+                  "key": "C",
+                  "text": "A 真。",
+                  "note": "与逆否结论相反。"
+                },
+                {
+                  "key": "D",
+                  "text": "无法确定。",
+                  "note": "否后可以退。"
+                }
+              ],
+              "answer": "A",
+              "explanation": [
+                [
+                  {
+                    "text": "非C 否定后件，逆否得到「非（A 或 B）」。根据德摩根，等于「非A 且 非B」。"
+                  }
+                ]
+              ]
+            },
+            {
+              "id": "s6",
+              "prompt": "条件：A → B。已知非A。以下哪项正确？",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "能推出非B。",
+                  "note": "否前不能推出否定后件。"
+                },
+                {
+                  "key": "B",
+                  "text": "能推出 B。",
+                  "note": "否前也不能推出后件。"
+                },
+                {
+                  "key": "C",
+                  "text": "B 的真假无法确定。",
+                  "note": "否前，停。"
+                },
+                {
+                  "key": "D",
+                  "text": "A 为真。",
+                  "note": "与已知非A 矛盾。"
+                }
+              ],
+              "answer": "C",
+              "explanation": [
+                [
+                  {
+                    "text": "这是本题第 1 步的重复检查：否前只能停，B 的真假不确定。别把「非A」误当成「非B」。"
+                  }
+                ]
+              ]
+            }
+          ],
+          "summary": [
+            [
+              {
+                "text": "能走的方向只有两个：肯前（顺推）、否后（逆否）。否前、肯后都停；停的时候不要硬写结论。"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "op": "navInsert",
+      "after": "xingshi-c2-p5-nav-rule",
+      "item": {
+        "id": "xingshi-c2-p5-nav-sc",
+        "label": "来源对照",
+        "targetBlockId": "xingshi-c2-p5-sc01"
+      }
+    },
+    {
+      "op": "navInsert",
+      "after": "xingshi-c2-p5-nav-sc",
+      "item": {
+        "id": "xingshi-c2-p5-nav-tip",
+        "label": "肯后也无效",
+        "targetBlockId": "xingshi-c2-p5-tip01"
+      }
+    },
+    {
+      "op": "navInsert",
+      "after": "xingshi-c2-p5-nav-tip",
+      "item": {
+        "id": "xingshi-c2-p5-nav-direction",
+        "label": "方向判断",
+        "targetBlockId": "xingshi-c2-p5-sd01"
+      }
+    }
+  ]
+}

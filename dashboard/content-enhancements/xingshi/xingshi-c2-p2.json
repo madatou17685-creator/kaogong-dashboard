@@ -1,0 +1,333 @@
+{
+  "pageId": "xingshi-c2-p2",
+  "operations": [
+    {
+      "op": "pageUpdate",
+      "set": {
+        "intro": [
+          {
+            "text": "本页把「顺推」和「逆否」拆成两条固定动作。学完你能判断：一个事实该顺着箭头往后推、从后件往回逆否，还是根本推不出。"
+          }
+        ]
+      }
+    },
+    {
+      "op": "update",
+      "blockId": "xingshi-c2-p2-b2",
+      "set": {
+        "paragraphs": [
+          [
+            {
+              "text": "顺推：事实真落在某条链的前件 → 前件真，后件必真，一路往后推。"
+            }
+          ],
+          [
+            {
+              "text": "逆否：事实真否定某条链的后件 → 后件假，前件必假，一路往前推。"
+            }
+          ],
+          [
+            {
+              "text": "接链：上一句的后件正好是下一句的前件时，两句合成一条链；中间只要断一次，后面就都推不出来。"
+            }
+          ],
+          [
+            {
+              "text": "逆否经常不是一步结束：否后可能得到「非郭或非吴」这样的「或」命题，还要用另一个事实真「吴未参加」做否一推一，才能得到「郭参加」。"
+            }
+          ]
+        ]
+      }
+    },
+    {
+      "op": "insertAfter",
+      "blockId": "xingshi-c2-p2-b2",
+      "blocks": [
+        {
+          "id": "xingshi-c2-p2-sc01",
+          "type": "source-compare",
+          "title": "原稿手写：否后之后还要继续推",
+          "quotes": [
+            {
+              "sourceName": "薛睿",
+              "sourceKind": "primary",
+              "page": 4,
+              "text": "否后推：非郭或非吴，吴未参加",
+              "note": "原稿手写批注。否后得到「或」命题，不是终点。"
+            }
+          ],
+          "ourReading": [
+            [
+              {
+                "text": "条件「郭斌和吴芳都参加 → 施文参加」。已知施文不参加，否定后件，得到「非郭或非吴」。再结合「吴未参加」，否一推一，得到「郭参加」。"
+              }
+            ],
+            [
+              {
+                "text": "这一步是本章最容易漏的地方：逆否只负责把「后件假」翻成「前件假」，翻出来是「或」时，还要继续用事实真把「或」变成确定项。"
+              }
+            ]
+          ],
+          "difference": [
+            [
+              {
+                "text": "本站把「否后得到或命题」单独写成一步，并配了 4 步跟做；原稿用这道 2023 陕西题的手写批注示范。"
+              }
+            ]
+          ],
+          "sourceBlockId": "xingshi-c2-p2-pdf-01"
+        },
+        {
+          "id": "xingshi-c2-p2-compare01",
+          "type": "compare",
+          "title": "顺推 vs 逆否：两条路只选一条",
+          "leftTitle": "顺推",
+          "rightTitle": "逆否",
+          "leftItems": [
+            {
+              "content": [
+                {
+                  "text": "事实落在前件：A 真 → B 真。"
+                }
+              ]
+            },
+            {
+              "content": [
+                {
+                  "text": "只沿箭头往后，不回头。"
+                }
+              ]
+            },
+            {
+              "content": [
+                {
+                  "text": "例：A → B → C，A 真 ⇒ B、C 都真。"
+                }
+              ]
+            }
+          ],
+          "rightItems": [
+            {
+              "content": [
+                {
+                  "text": "事实否定后件：非C → 非B → 非A。"
+                }
+              ]
+            },
+            {
+              "content": [
+                {
+                  "text": "从链尾往回，每一步都逆否。"
+                }
+              ]
+            },
+            {
+              "content": [
+                {
+                  "text": "得到「或」时，还要用事实真否一推一。"
+                }
+              ]
+            },
+            {
+              "content": [
+                {
+                  "text": "例：非C ⇒ 非B、非A。"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "op": "insertAfter",
+      "blockId": "xingshi-c2-p2-q03",
+      "blocks": [
+        {
+          "id": "xingshi-c2-p2-sd01",
+          "type": "step-drill",
+          "title": "跟做：六节目终审（4 步）",
+          "intro": [
+            [
+              {
+                "text": "先用 2016 国考这道题走一遍「逆否 + 否一推一」，再自己做 q04。条件：①A 或 B；②非C 或 非D → 非A；③非C → 非F；④B → E；已知非E。"
+              }
+            ]
+          ],
+          "steps": [
+            {
+              "id": "s1",
+              "prompt": "已知非E，由条件④「B → E」能推出什么？",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "非B。",
+                  "note": "否定后件，逆否得非B。"
+                },
+                {
+                  "key": "B",
+                  "text": "B。",
+                  "note": "与条件④矛盾。"
+                },
+                {
+                  "key": "C",
+                  "text": "非E。",
+                  "note": "这是已知事实，不是新结论。"
+                },
+                {
+                  "key": "D",
+                  "text": "无法确定。",
+                  "note": "否后可以逆否。"
+                }
+              ],
+              "answer": "A",
+              "explanation": [
+                [
+                  {
+                    "text": "④ B → E。已知非E，否定后件，逆否得到非B。"
+                  }
+                ]
+              ]
+            },
+            {
+              "id": "s2",
+              "prompt": "已知非B，且条件①「A 或 B 至少上一个」，能推出什么？",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "A。",
+                  "note": "否一推一：B 假，则 A 真。"
+                },
+                {
+                  "key": "B",
+                  "text": "非A。",
+                  "note": "与条件①矛盾。"
+                },
+                {
+                  "key": "C",
+                  "text": "C。",
+                  "note": "C 还要看条件②。"
+                },
+                {
+                  "key": "D",
+                  "text": "无法确定。",
+                  "note": "「或」可以用否一推一。"
+                }
+              ],
+              "answer": "A",
+              "explanation": [
+                [
+                  {
+                    "text": "① A 或 B。已知非B，否定一支，另一支必真，得到 A。"
+                  }
+                ]
+              ]
+            },
+            {
+              "id": "s3",
+              "prompt": "已知 A，且条件②「非C 或 非D → 非A」，能推出什么？",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "C 且 D。",
+                  "note": "②的逆否：A → C 且 D。"
+                },
+                {
+                  "key": "B",
+                  "text": "非C。",
+                  "note": "与逆否结论相反。"
+                },
+                {
+                  "key": "C",
+                  "text": "非D。",
+                  "note": "与逆否结论相反。"
+                },
+                {
+                  "key": "D",
+                  "text": "无法确定。",
+                  "note": "否定后件可以逆否。"
+                }
+              ],
+              "answer": "A",
+              "explanation": [
+                [
+                  {
+                    "text": "② 非C 或 非D → 非A。已知 A，即「非A」为假，否定后件，逆否得到「非（非C 或 非D）」，也就是 C 且 D。"
+                  }
+                ]
+              ]
+            },
+            {
+              "id": "s4",
+              "prompt": "已知 C 通过，且条件③「非C → 非F」，能推出什么？",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "F 不通过。",
+                  "note": "C 通过，条件③的前件为假，推不出 F。"
+                },
+                {
+                  "key": "B",
+                  "text": "F 通过。",
+                  "note": "也没有条件推出 F 通过。"
+                },
+                {
+                  "key": "C",
+                  "text": "F 是否通过无法确定。",
+                  "note": "前件假，后件真假都可能。"
+                },
+                {
+                  "key": "D",
+                  "text": "A 不通过。",
+                  "note": "A 已经确定为通过。"
+                }
+              ],
+              "answer": "C",
+              "explanation": [
+                [
+                  {
+                    "text": "③ 非C → 非F。已知 C，前件「非C」为假；否前推不出后件，所以 F 是否通过无法确定。这正是 q04 的 A 项。"
+                  }
+                ]
+              ]
+            }
+          ],
+          "summary": [
+            [
+              {
+                "text": "这条链的正确顺序：非E → 非B → A → C 且 D；到③时前件为假，F 只能不确定。逆否和否一推一要交替使用。"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "op": "navInsert",
+      "after": "xingshi-c2-p2-nav-how",
+      "item": {
+        "id": "xingshi-c2-p2-nav-sc",
+        "label": "来源对照",
+        "targetBlockId": "xingshi-c2-p2-sc01"
+      }
+    },
+    {
+      "op": "navInsert",
+      "after": "xingshi-c2-p2-nav-sc",
+      "item": {
+        "id": "xingshi-c2-p2-nav-compare",
+        "label": "顺推 vs 逆否",
+        "targetBlockId": "xingshi-c2-p2-compare01"
+      }
+    },
+    {
+      "op": "navInsert",
+      "after": "xingshi-c2-p2-nav-q3",
+      "item": {
+        "id": "xingshi-c2-p2-nav-drill",
+        "label": "跟做推演",
+        "targetBlockId": "xingshi-c2-p2-sd01"
+      }
+    }
+  ]
+}

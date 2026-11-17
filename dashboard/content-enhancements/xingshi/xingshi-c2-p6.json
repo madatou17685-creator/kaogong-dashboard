@@ -1,0 +1,469 @@
+{
+  "pageId": "xingshi-c2-p6",
+  "operations": [
+    {
+      "op": "pageUpdate",
+      "set": {
+        "intro": [
+          {
+            "text": "本章最后一页：把翻译、顺推、逆否、两个事实真、补条件串成一张方法地图，再用 5 步混合自测检查自己是否真的会判断方向。"
+          }
+        ]
+      }
+    },
+    {
+      "op": "update",
+      "blockId": "xingshi-c2-p6-b2",
+      "set": {
+        "paragraphs": [
+          [
+            {
+              "text": "① 把每个「如果 / 只有 / 除非 / 或者」都写成箭头，标清前件、后件。"
+            }
+          ],
+          [
+            {
+              "text": "② 找出事实真，判断它是肯定前件、否定后件，还是否定前件。"
+            }
+          ],
+          [
+            {
+              "text": "③ 只有「肯定前件」和「否定后件」能往下走；其余情况只保留能推出的部分。"
+            }
+          ],
+          [
+            {
+              "text": "④ 选项里出现「有的」「所有」等量词时，回到原文核对范围，别把局部结论放大。"
+            }
+          ],
+          [
+            {
+              "text": "⑤ 选项里出现「一定」「必然」时，先检查它是不是从后件反推前件，或者从否定前件硬推后件；这两种都是假确定。"
+            }
+          ]
+        ]
+      }
+    },
+    {
+      "op": "insertAfter",
+      "blockId": "xingshi-c2-p6-b2",
+      "blocks": [
+        {
+          "id": "xingshi-c2-p6-sc01",
+          "type": "source-compare",
+          "title": "原稿用「灵芝」收束否前无效",
+          "quotes": [
+            {
+              "sourceName": "薛睿",
+              "sourceKind": "primary",
+              "page": 13,
+              "text": "只有在湿度高且光线昏暗的山林里才会有野生灵芝生长。紫金山林区没有野生灵芝生长。",
+              "note": "原稿用这道题示范：没有灵芝是否定前件，不能推出湿度/光线。"
+            }
+          ],
+          "ourReading": [
+            [
+              {
+                "text": "条件：灵芝 → 湿度高 且 光线昏暗。紫金山没有灵芝，是否定前件；只能停，不能推出「湿度不高」或「光线不昏暗」。"
+              }
+            ],
+            [
+              {
+                "text": "同理，2018 北京「抹香鲸」、2008 管综「垃圾桶」都在考这个边界：否前不能反推，肯后也不能反推。"
+              }
+            ]
+          ],
+          "difference": [
+            [
+              {
+                "text": "本站把这类题放进章末自测，并用一张方法地图把「能走 / 不能走」并排；原稿的批注只写「否定前件，无法推出任何结论」。"
+              }
+            ]
+          ],
+          "sourceBlockId": "xingshi-c2-p6-pdf-01"
+        }
+      ]
+    },
+    {
+      "op": "insertAfter",
+      "blockId": "xingshi-c2-p6-b7",
+      "blocks": [
+        {
+          "id": "xingshi-c2-p6-sd01",
+          "type": "step-drill",
+          "title": "章末自测：5 步混合",
+          "intro": [
+            [
+              {
+                "text": "5 步分别考翻译、逆否、否前、否后和补条件。先自己判断，再看解析；有任何一步不确定，回到对应页重读。"
+              }
+            ]
+          ],
+          "steps": [
+            {
+              "id": "s1",
+              "prompt": "「只有 A，才 B」翻译成箭头是什么？",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "A → B。",
+                  "note": "这是「如果 A 就 B」的方向。"
+                },
+                {
+                  "key": "B",
+                  "text": "B → A。",
+                  "note": "「只有 A 才 B」是后推前。"
+                },
+                {
+                  "key": "C",
+                  "text": "非A → B。",
+                  "note": "这是「除非 A 否则 B」。"
+                },
+                {
+                  "key": "D",
+                  "text": "非B → A。",
+                  "note": "方向反了。"
+                }
+              ],
+              "answer": "B",
+              "explanation": [
+                [
+                  {
+                    "text": "「只有 A，才 B」= B 成立必须有 A，即 B → A。"
+                  }
+                ]
+              ]
+            },
+            {
+              "id": "s2",
+              "prompt": "条件：A → B。已知非B。能推出什么？",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "非A。",
+                  "note": "否后必否前。"
+                },
+                {
+                  "key": "B",
+                  "text": "A。",
+                  "note": "与逆否结论相反。"
+                },
+                {
+                  "key": "C",
+                  "text": "无法确定。",
+                  "note": "否后可以逆否。"
+                },
+                {
+                  "key": "D",
+                  "text": "非B。",
+                  "note": "这是已知事实。"
+                }
+              ],
+              "answer": "A",
+              "explanation": [
+                [
+                  {
+                    "text": "非B 否定后件，逆否得到 非A。"
+                  }
+                ]
+              ]
+            },
+            {
+              "id": "s3",
+              "prompt": "条件：A → B。已知非A。能推出什么？",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "非B。",
+                  "note": "否前不能推出否定后件。"
+                },
+                {
+                  "key": "B",
+                  "text": "B。",
+                  "note": "否前也不能推出后件。"
+                },
+                {
+                  "key": "C",
+                  "text": "B 的真假无法确定。",
+                  "note": "否前，停。"
+                },
+                {
+                  "key": "D",
+                  "text": "A。",
+                  "note": "与已知非A 矛盾。"
+                }
+              ],
+              "answer": "C",
+              "explanation": [
+                [
+                  {
+                    "text": "已知非A 是否定前件，B 可以真也可以假，无法确定。"
+                  }
+                ]
+              ]
+            },
+            {
+              "id": "s4",
+              "prompt": "条件：A 或 B → C。已知非C。能推出什么？",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "非A 且 非B。",
+                  "note": "否后逆否得「非（A 或 B）」。"
+                },
+                {
+                  "key": "B",
+                  "text": "非A 或 非B。",
+                  "note": "「或」的否定是「且」。"
+                },
+                {
+                  "key": "C",
+                  "text": "A 真。",
+                  "note": "与逆否结论相反。"
+                },
+                {
+                  "key": "D",
+                  "text": "无法确定。",
+                  "note": "否后可以退。"
+                }
+              ],
+              "answer": "A",
+              "explanation": [
+                [
+                  {
+                    "text": "非C 否定后件，逆否得 非（A 或 B），根据德摩根等于 非A 且 非B。"
+                  }
+                ]
+              ]
+            },
+            {
+              "id": "s5",
+              "prompt": "条件：A → B。要推出 B，需要补什么？",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "A。",
+                  "note": "补前件，肯前得后件。"
+                },
+                {
+                  "key": "B",
+                  "text": "非A。",
+                  "note": "否前推不出 B。"
+                },
+                {
+                  "key": "C",
+                  "text": "非B。",
+                  "note": "与结论相反。"
+                },
+                {
+                  "key": "D",
+                  "text": "什么都不用补。",
+                  "note": "没有 A 真，不能推出 B。"
+                }
+              ],
+              "answer": "A",
+              "explanation": [
+                [
+                  {
+                    "text": "A → B，要得 B，最直接的缺口是 A；补上 A 后肯前，B 必然成立。"
+                  }
+                ]
+              ]
+            }
+          ],
+          "summary": [
+            [
+              {
+                "text": "5 步都做对，说明你已经能区分「能走」和「不能走」。如果错了，按错题号回看：s1 → c2-p1，s2/s3 → c2-p2/p5，s4 → c2-p5，s5 → c2-p4。"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "xingshi-c2-p6-map01",
+          "type": "card-grid",
+          "title": "第 2 章方法地图",
+          "columns": 2,
+          "cards": [
+            {
+              "id": "map-translate",
+              "title": "条件翻译",
+              "points": [
+                [
+                  {
+                    "text": "如果/只要/所有 → 前推后"
+                  }
+                ],
+                [
+                  {
+                    "text": "只有/除非 → 后推前"
+                  }
+                ],
+                [
+                  {
+                    "text": "或 → 否一推一"
+                  }
+                ],
+                [
+                  {
+                    "text": "对应页：c2-p1"
+                  }
+                ]
+              ]
+            },
+            {
+              "id": "map-forward",
+              "title": "顺推",
+              "points": [
+                [
+                  {
+                    "text": "肯前必肯后"
+                  }
+                ],
+                [
+                  {
+                    "text": "只沿箭头往后"
+                  }
+                ],
+                [
+                  {
+                    "text": "对应页：c2-p2"
+                  }
+                ]
+              ]
+            },
+            {
+              "id": "map-contrapositive",
+              "title": "逆否",
+              "points": [
+                [
+                  {
+                    "text": "否后必否前"
+                  }
+                ],
+                [
+                  {
+                    "text": "得到「或」时继续否一推一"
+                  }
+                ],
+                [
+                  {
+                    "text": "对应页：c2-p2"
+                  }
+                ]
+              ]
+            },
+            {
+              "id": "map-two-facts",
+              "title": "两个事实真",
+              "points": [
+                [
+                  {
+                    "text": "先代一个，写出中间结论"
+                  }
+                ],
+                [
+                  {
+                    "text": "再代第二个，处理「或」"
+                  }
+                ],
+                [
+                  {
+                    "text": "对应页：c2-p3"
+                  }
+                ]
+              ]
+            },
+            {
+              "id": "map-fill",
+              "title": "补条件",
+              "points": [
+                [
+                  {
+                    "text": "从结论倒推缺口"
+                  }
+                ],
+                [
+                  {
+                    "text": "只补半个结论的不选"
+                  }
+                ],
+                [
+                  {
+                    "text": "对应页：c2-p4"
+                  }
+                ]
+              ]
+            },
+            {
+              "id": "map-stop",
+              "title": "不能逆推",
+              "points": [
+                [
+                  {
+                    "text": "否前、肯后都停"
+                  }
+                ],
+                [
+                  {
+                    "text": "看到「一定」先查方向"
+                  }
+                ],
+                [
+                  {
+                    "text": "对应页：c2-p5"
+                  }
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "id": "xingshi-c2-p6-cta01",
+          "type": "cta-panel",
+          "title": "下一章：判断逻辑真假",
+          "content": [
+            [
+              {
+                "text": "第 3 章把「真假」单独拿出来：题干给几个命题，问只有一真 / 只有一假。先带走的工具仍然是本页的翻译与逆否；下一章再加「矛盾关系」和「代入验证」。"
+              }
+            ]
+          ],
+          "actions": [
+            {
+              "label": "进入第 3 章",
+              "targetPageId": "xingshi-c3-p1"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "op": "navInsert",
+      "after": "xingshi-c2-p6-nav-steps",
+      "item": {
+        "id": "xingshi-c2-p6-nav-sc",
+        "label": "来源对照",
+        "targetBlockId": "xingshi-c2-p6-sc01"
+      }
+    },
+    {
+      "op": "navInsert",
+      "after": "xingshi-c2-p6-nav-summary",
+      "item": {
+        "id": "xingshi-c2-p6-nav-drill",
+        "label": "章末自测",
+        "targetBlockId": "xingshi-c2-p6-sd01"
+      }
+    },
+    {
+      "op": "navInsert",
+      "after": "xingshi-c2-p6-nav-drill",
+      "item": {
+        "id": "xingshi-c2-p6-nav-map",
+        "label": "方法地图",
+        "targetBlockId": "xingshi-c2-p6-map01"
+      }
+    }
+  ]
+}
