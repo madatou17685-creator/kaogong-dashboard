@@ -1626,7 +1626,7 @@ npm run build                     通过
 7. 部分页加 `argument-sort`：把选项归入“正确答案 / 一定不能选 / 基本不能选 / 可次选”或“好对策 / 形式对策 / 问题项 / 例子背景”。
 8. 章末 `card-grid` + 原有 `cta-panel`；页末 `callout`“只记一句话”。
 
-题目层只做三件事：`source` 追加 `· 原稿 p.N`（启用现有 `SourceJump`）、代表题加 `hintTerms`、代表题 `analysis` 追加“考场路径”。不改答案与选项批注。
+题目层只做三件事：`source` 追加 `· 原稿 p.N`（启用现有 `SourceJump`）、代表题加 `hintTerms`、代表题 `analysis` 追加“考场路径”。不改答案与选项批注。题卡展示时会把 `· 原稿 p.N` 后缀去掉，页码只由回源按钮显示，避免与按钮重复。
 
 ### 34.3 速查与角色集
 
@@ -1703,4 +1703,43 @@ npm run build                                通过
 - 论证逻辑第 3 章还剩 p31–p34（4 页）；第 4–10 章 33 页未做。
 - 形式逻辑还剩第 5–8 章 19 页未做。
 - 剩余合计 **56 页**（形式逻辑 19、论证逻辑 37）；下一批建议 `lunzheng-c3-p31..p34 (4) + lunzheng-c4 (5) = 9` 先收第 3 章并进入第 4 章，或 `xingshi-c5..c6 (9)` 先推形式逻辑。
+- 每批只追加对应 `content-enhancements/{xingshi,lunzheng}/manifest.json`，`XSL-23` / `LUN-23` 自动扩大范围。
+
+## 36. 教程精读第五批：论证逻辑第 3 章收章 + 第 4 章（M46，2026-11-18）
+
+### 36.1 范围与计数
+
+| 教程 | 页 | 章节 | 来源对照 | 分步推演 | 构建产物 |
+|---|---:|---|---:|---:|---|
+| 论证逻辑 | 4 | 第 3 章 p31–p34（直接举例子三 → 直接反驳结论 → 直接反驳论据一/二） | 4 | 4 | 78/78 页；**991 块**；356 题；200 原稿 |
+| 论证逻辑 | 5 | 第 4 章 p1–p5（由果推因总论 → 提问方式 → 典型题一/二 → 综合练习） | 5 | 5 | 同上 |
+
+- 新增 9 个 `table`、2 个章末 `card-grid`、1 个新 `cta-panel`；第 3 章 p34 加「第 3 章因果削弱方法地图」+ 第 4 章 CTA；第 4 章 p5 加「第 4 章由果推因方法地图」。
+- 第 3 章收章：建立联系、引入他因、前真后假、直接举例、反驳结论、反驳论据六种方法收束到一张地图。
+- 第 4 章收章：由果推因的“另一个真实发生的原因”、对比实验查起点、相关→因果、选非题、数据比较基数、概率结论、反向因果。
+- 短摘录 ≤80 字，标 PDF 页码；`sourceBlockId` 只指向本页实际存在的 `pdf-page`。
+
+### 36.2 校验与证据
+
+```text
+tutorial:build --tutorial lunzheng --all     应用内容增强 46 页；78/78 页 / 991 块 / 356 题
+tutorial:verify --tutorial all               8 教程各 22/22
+LUN-23                                       46 页增强 / 46 来源对照 / 46 分步推演 / 6 归类互动
+verify --only=XSL,LUN,UI                     58/58
+e2e:tutorial-enhancement                     283/283 断言 / 66/66 步
+screenshots（4 页 × 3 视口）                  12/12
+a11y lunzheng-c4-p1 / c4-p5                  0 失败 / minNormal 4.86
+npm run typecheck                            0
+npm run build                                通过
+```
+
+本卡运行 `npm test` 为 **902/902**、全量 `npm run verify` 为 **436/437**；其中 2 条测试与 1 条 YAN 检查来自工作区另一会话未提交的 yanyu 改动，**未纳入 M46 提交**；唯一失败仍是 `RPT-07` live 排名漂移（22.5794% vs 快照 27.9016%，差 5.3222pt，容差 5pt），未改断言。
+
+证据：`dashboard/docs/evidence/m46-tutorial-enhancement/{e2e.json,responsive.json,a11y-*.json,390,768,1440}/`。
+
+### 36.3 后续
+
+- 论证逻辑第 3 章、第 4 章均已收章；还剩第 5–10 章 28 页。
+- 形式逻辑还剩第 5–8 章 19 页未做。
+- 剩余合计 **47 页**（形式逻辑 19、论证逻辑 28）；下一批建议 `lunzheng-c5 (10)` 一次收掉第 5 章，或 `xingshi-c5 (4) + lunzheng-c5-p1..p5 (5) = 9` 两门课并行推进。
 - 每批只追加对应 `content-enhancements/{xingshi,lunzheng}/manifest.json`，`XSL-23` / `LUN-23` 自动扩大范围。
