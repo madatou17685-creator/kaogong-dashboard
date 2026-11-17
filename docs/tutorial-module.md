@@ -1743,3 +1743,41 @@ npm run build                                通过
 - 形式逻辑还剩第 5–8 章 19 页未做。
 - 剩余合计 **47 页**（形式逻辑 19、论证逻辑 28）；下一批建议 `lunzheng-c5 (10)` 一次收掉第 5 章，或 `xingshi-c5 (4) + lunzheng-c5-p1..p5 (5) = 9` 两门课并行推进。
 - 每批只追加对应 `content-enhancements/{xingshi,lunzheng}/manifest.json`，`XSL-23` / `LUN-23` 自动扩大范围。
+
+## 37. 教程精读第六批：论证逻辑第 5 章（M47，2026-11-18）
+
+### 37.1 范围与计数
+
+| 教程 | 页 | 章节 | 来源对照 | 分步推演 | 构建产物 |
+|---|---:|---|---:|---:|---|
+| 论证逻辑 | 10 | 第 5 章 p1–p10（五个秒杀模型总论 → 第三者 → 起点相同 → 反事实 → 因果倒置 → 幸存者偏差 → 综合） | 10 | 10 | 78/78 页；**1022 块**；356 题；200 原稿 |
+
+- 新增 10 个 `table`、1 个章末 `card-grid`；p10 加「第 5 章秒杀思路地图」，本章收章。
+- 五个模型：第三者建立联系（A→C→B）、比较前起点相同、反事实「如果没有」、因果倒置、幸存者偏差。
+- 力度排序：倒置 > 共同原因 > 普通他因；支持：机制 > 相关 > 类比。
+- 短摘录 ≤80 字，标 PDF 页码；`sourceBlockId` 只指向本页实际存在的 `pdf-page`。
+
+### 37.2 校验与证据
+
+```text
+tutorial:build --tutorial lunzheng --all     应用内容增强 56 页；78/78 页 / 1022 块 / 356 题
+tutorial:verify --tutorial all               8 教程各 22/22
+LUN-23                                       56 页增强 / 56 来源对照 / 56 分步推演 / 7 归类互动
+verify --only=XSL,LUN,UI                     58/58
+e2e:tutorial-enhancement                     335/335 断言 / 78/78 步
+screenshots（4 页 × 3 视口）                  12/12
+a11y lunzheng-c5-p1 / c5-p10                 0 失败 / minNormal 4.86
+npm run typecheck                            0
+npm test                                     910/910（含并发 yanyu 新增 8 条）
+```
+
+**并发工作区说明**：收尾时另一会话正在扩展 yanyu 的 `calc-input` 块，一度使 `block-renderer.tsx(179,24)` 类型检查失败；对方在 01:13 修复后，本卡重跑 `npm run build` 已通过。全量 `npm run verify` 为 **441/444**：`RPT-07` 为既有 live 排名漂移；`UI-01`（并发新增 `calc-input.tsx` 的 `outline-none`）与 `UI-06`（并发修改 `pdf-page.tsx` 的 `behavior: "smooth"`）均来自未提交的 yanyu 改动，未纳入本卡提交。本卡 `verify --only=XSL,LUN,UI` 为 **58/58**。
+
+证据：`dashboard/docs/evidence/m47-tutorial-enhancement/{e2e.json,responsive.json,a11y-*.json,390,768,1440}/`。
+
+### 37.3 后续
+
+- 论证逻辑第 3–5 章均已收章；还剩第 6–10 章 18 页。
+- 形式逻辑还剩第 5–8 章 19 页未做。
+- 剩余合计 **37 页**（形式逻辑 19、论证逻辑 18）；下一批建议 `lunzheng-c6 (3) + lunzheng-c7 (5) = 8` 连收两章，或 `xingshi-c5 (4) + lunzheng-c6 (3) = 7` 两门课并行推进。
+- 每批只追加对应 `content-enhancements/{xingshi,lunzheng}/manifest.json`，`XSL-23` / `LUN-23` 自动扩大范围。
