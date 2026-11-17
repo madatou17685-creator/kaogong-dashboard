@@ -127,6 +127,8 @@ const ROUTES = [
   { path: "/tutorials/lunzheng/lunzheng-c4-p5", slug: "tutorials-lunzheng-c4-p5" },
   { path: "/tutorials/lunzheng/lunzheng-c5-p1", slug: "tutorials-lunzheng-c5-p1" },
   { path: "/tutorials/lunzheng/lunzheng-c5-p10", slug: "tutorials-lunzheng-c5-p10" },
+  { path: "/tutorials/lunzheng/lunzheng-c6-p1", slug: "tutorials-lunzheng-c6-p1" },
+  { path: "/tutorials/lunzheng/lunzheng-c7-p5", slug: "tutorials-lunzheng-c7-p5" },
   { path: "/tutorials/lunzheng/lunzheng-c10-p1", slug: "tutorials-lunzheng-c10-p1" },
   { path: "/tutorials/yanyu/yanyu-c1-p1", slug: "tutorials-yanyu-c1-p1" },
   { path: "/tutorials/yanyu/yanyu-c3-p2", slug: "tutorials-yanyu-c3-p2" },
