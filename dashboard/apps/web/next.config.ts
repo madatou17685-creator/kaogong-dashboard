@@ -14,6 +14,9 @@ const nextConfig: NextConfig = {
     : undefined,
   cacheComponents: true,
   partialPrefetching: true,
+  experimental: {
+    agentUpgrade: "security",
+  },
   turbopack: {
     rules: {
       "*.css": {
