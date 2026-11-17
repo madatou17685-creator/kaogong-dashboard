@@ -1,0 +1,438 @@
+{
+  "pageId": "lunzheng-c5-p10",
+  "operations": [
+    {
+      "op": "pageUpdate",
+      "set": {
+        "intro": [
+          {
+            "text": "秒杀思路综合（二）：支持题最稳的是补机制，削弱题先查样本与因果方向；本章收束成一张五模型地图。"
+          }
+        ]
+      }
+    },
+    {
+      "op": "update",
+      "blockId": "lunzheng-c5-p10-b2",
+      "set": {
+        "paragraphs": [
+          [
+            {
+              "text": "支持题最稳的是补机制：A 通过什么生理、行为或经济环节导致 B。只有相关性或类比，力度都弱一层。"
+            }
+          ],
+          [
+            {
+              "text": "削弱题如果涉及调查数据，先查样本代表性；如果涉及因果，先查方向。两者都能解释结果时，选更直接切断结论的那个。"
+            }
+          ],
+          [
+            {
+              "text": "幸存者偏差看被遗漏的样本：名山大川的道观只是留下来的那一部分。"
+            }
+          ],
+          [
+            {
+              "text": "综合题先定问法，再定模型；别一上来就套“他因”，先看桥、起点、方向、样本。"
+            }
+          ]
+        ]
+      }
+    },
+    {
+      "op": "insertAfter",
+      "blockId": "lunzheng-c5-p10-b3",
+      "blocks": [
+        {
+          "id": "lunzheng-c5-p10-sc01",
+          "type": "source-compare",
+          "title": "原稿的“支持力度”",
+          "quotes": [
+            {
+              "sourceName": "薛睿",
+              "sourceKind": "primary",
+              "page": 162,
+              "text": "支持：建立联系或前假后假。",
+              "note": "机制和对照都比类比强。"
+            },
+            {
+              "sourceName": "薛睿",
+              "sourceKind": "primary",
+              "page": 165,
+              "text": "只有有肺的鱼才能上岸到达陆地，并在陆地上存活下来。",
+              "note": "肺是陆地生活的前提。"
+            }
+          ],
+          "ourReading": [
+            [
+              {
+                "text": "支持力度可以排成：机制 > 相关 > 类比；能说清“通过什么环节”的选项最稳。"
+              }
+            ],
+            [
+              {
+                "text": "“只有有肺才能上岸”是必要条件式支持：把肺变成陆地生活的前提，直接托住解释。"
+              }
+            ]
+          ],
+          "difference": [
+            [
+              {
+                "text": "本站把第 5 章收束成一张地图，并配 4 道综合真题；原稿按模型分节示范。"
+              }
+            ]
+          ],
+          "sourceBlockId": "lunzheng-c5-p10-pdf-01"
+        },
+        {
+          "id": "lunzheng-c5-p10-table01",
+          "type": "table",
+          "title": "支持力度排序",
+          "columns": [
+            "力度",
+            "形式",
+            "本题例子"
+          ],
+          "rows": [
+            [
+              {
+                "content": "最强"
+              },
+              {
+                "content": "补机制"
+              },
+              {
+                "content": "应激→神经内分泌→疼痛抑制减弱"
+              }
+            ],
+            [
+              {
+                "content": "很强"
+              },
+              {
+                "content": "必要条件/前假后假"
+              },
+              {
+                "content": "只有有肺才能上岸"
+              }
+            ],
+            [
+              {
+                "content": "较弱"
+              },
+              {
+                "content": "相关、类比、个例"
+              },
+              {
+                "content": "焦虑者应激高、吸烟类比"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "op": "insertAfter",
+      "blockId": "lunzheng-c5-p10-q316",
+      "blocks": [
+        {
+          "id": "lunzheng-c5-p10-sd01",
+          "type": "step-drill",
+          "title": "跟做：综合二（4 步）",
+          "intro": [
+            [
+              {
+                "text": "先定问法：支持找机制，削弱找样本/方向；再比较力度。"
+              }
+            ]
+          ],
+          "steps": [
+            {
+              "id": "s1",
+              "prompt": "q309：长期应激与疼痛慢性化正相关，哪项最能支持？",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "焦虑倾向者应激高、疼痛慢性化率也高。",
+                  "note": "相关支持。"
+                },
+                {
+                  "key": "B",
+                  "text": "长期应激影响神经内分泌，削弱疼痛抑制系统。",
+                  "note": "补机制。"
+                },
+                {
+                  "key": "C",
+                  "text": "吸烟对疼痛感知的影响与应激相似。",
+                  "note": "类比。"
+                },
+                {
+                  "key": "D",
+                  "text": "缓解应激可降低疼痛慢性化发生率 50%。",
+                  "note": "干预证据。"
+                }
+              ],
+              "answer": "B",
+              "explanation": [
+                [
+                  {
+                    "text": "B 直接补出“应激→神经内分泌→疼痛抑制减弱”的机制，比相关、类比更稳。"
+                  }
+                ]
+              ]
+            },
+            {
+              "id": "s2",
+              "prompt": "q310：为别人花钱比例越大越幸福，结论“应该给别人花更多钱”。哪项最能反驳？",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "推荐的商品被认可也会幸福。",
+                  "note": "补充他因。"
+                },
+                {
+                  "key": "B",
+                  "text": "为他人买的商品不被喜欢会沮丧。",
+                  "note": "风险。"
+                },
+                {
+                  "key": "C",
+                  "text": "购物快乐短暂，困难不会消失。",
+                  "note": "力度弱。"
+                },
+                {
+                  "key": "D",
+                  "text": "与他人关系好的人更幸福，也更愿意为他人花钱。",
+                  "note": "因果倒置。"
+                }
+              ],
+              "answer": "D",
+              "explanation": [
+                [
+                  {
+                    "text": "D 说关系好/幸福的人更愿意为他人花钱，不是花钱带来幸福，方向对调。"
+                  }
+                ]
+              ]
+            },
+            {
+              "id": "s3",
+              "prompt": "q315：小陈看到的名山大川道观都风景绝美，推测古代道观选址都在绝美之处。哪项最能质疑？",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "其他宗教建筑也风景如画。",
+                  "note": "不否定道观。"
+                },
+                {
+                  "key": "B",
+                  "text": "许多道观周边风景后来被破坏。",
+                  "note": "后来变化。"
+                },
+                {
+                  "key": "C",
+                  "text": "景色一般的道观多在城镇，历经战乱改建，基本消失。",
+                  "note": "幸存者偏差。"
+                },
+                {
+                  "key": "D",
+                  "text": "道士追求精神净土。",
+                  "note": "与选址无关。"
+                }
+              ],
+              "answer": "C",
+              "explanation": [
+                [
+                  {
+                    "text": "C 指出普通道观已经消失，留存样本只剩风景绝美的，直接说明幸存者偏差。"
+                  }
+                ]
+              ]
+            },
+            {
+              "id": "s4",
+              "prompt": "q316：解释认为人类没有鳃是因为肺对陆地生活有优势。哪项最能支持？",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "只有有肺的鱼才能上岸到达陆地，并在陆地上存活。",
+                  "note": "肺是前提。"
+                },
+                {
+                  "key": "B",
+                  "text": "人类胚胎有类似鳃的咽弓。",
+                  "note": "发育痕迹。"
+                },
+                {
+                  "key": "C",
+                  "text": "鳃表面积大，氧气容易进入血液。",
+                  "note": "强调鳃优点。"
+                },
+                {
+                  "key": "D",
+                  "text": "鳃供氧少，不适合体型较大的动物。",
+                  "note": "支持但较弱。"
+                }
+              ],
+              "answer": "A",
+              "explanation": [
+                [
+                  {
+                    "text": "A 把肺设为上岸和陆地存活的前提，直接支持“肺有显著优势”的解释。"
+                  }
+                ]
+              ]
+            }
+          ],
+          "summary": [
+            [
+              {
+                "text": "支持补机制，削弱查样本/方向；本章五模型：桥、起点、反事实、倒置、幸存者。"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "lunzheng-c5-p10-map01",
+          "type": "card-grid",
+          "title": "第 5 章秒杀思路地图",
+          "columns": 2,
+          "cards": [
+            {
+              "id": "map-bridge",
+              "title": "第三者",
+              "points": [
+                [
+                  {
+                    "text": "A→C→B"
+                  }
+                ],
+                [
+                  {
+                    "text": "把反对者的 C 接回 A"
+                  }
+                ]
+              ]
+            },
+            {
+              "id": "map-baseline",
+              "title": "起点相同",
+              "points": [
+                [
+                  {
+                    "text": "实验前两组一样吗"
+                  }
+                ],
+                [
+                  {
+                    "text": "样本、指标、条件也要查"
+                  }
+                ]
+              ]
+            },
+            {
+              "id": "map-counterfactual",
+              "title": "反事实",
+              "points": [
+                [
+                  {
+                    "text": "没有 A 会更差吗"
+                  }
+                ],
+                [
+                  {
+                    "text": "无 A 也一样/更好则削弱"
+                  }
+                ]
+              ]
+            },
+            {
+              "id": "map-reverse",
+              "title": "因果倒置",
+              "points": [
+                [
+                  {
+                    "text": "是 A→B 还是 B→A"
+                  }
+                ],
+                [
+                  {
+                    "text": "假设题排除反向因果"
+                  }
+                ]
+              ]
+            },
+            {
+              "id": "map-survivor",
+              "title": "幸存者偏差",
+              "points": [
+                [
+                  {
+                    "text": "样本从哪个入口来"
+                  }
+                ],
+                [
+                  {
+                    "text": "被漏掉的人可能相反"
+                  }
+                ]
+              ]
+            },
+            {
+              "id": "map-strength",
+              "title": "力度排序",
+              "points": [
+                [
+                  {
+                    "text": "倒置 > 共同原因 > 他因"
+                  }
+                ],
+                [
+                  {
+                    "text": "机制 > 相关 > 类比"
+                  }
+                ]
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "op": "navInsert",
+      "after": "s3",
+      "item": {
+        "id": "lunzheng-c5-p10-nav-sc",
+        "label": "来源对照",
+        "targetBlockId": "lunzheng-c5-p10-sc01"
+      }
+    },
+    {
+      "op": "navInsert",
+      "after": "lunzheng-c5-p10-nav-sc",
+      "item": {
+        "id": "lunzheng-c5-p10-nav-table",
+        "label": "支持力度",
+        "targetBlockId": "lunzheng-c5-p10-table01"
+      }
+    },
+    {
+      "op": "navInsert",
+      "after": "s6",
+      "item": {
+        "id": "lunzheng-c5-p10-nav-drill",
+        "label": "综合推演",
+        "targetBlockId": "lunzheng-c5-p10-sd01"
+      }
+    },
+    {
+      "op": "navInsert",
+      "after": "lunzheng-c5-p10-nav-drill",
+      "item": {
+        "id": "lunzheng-c5-p10-nav-map",
+        "label": "第 5 章地图",
+        "targetBlockId": "lunzheng-c5-p10-map01"
+      }
+    }
+  ]
+}
