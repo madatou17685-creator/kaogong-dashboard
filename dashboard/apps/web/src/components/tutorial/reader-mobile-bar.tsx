@@ -50,11 +50,16 @@ export function ReaderMobileBar({
     [interactiveBlocks, progress],
   );
 
+  const practiceTotal = summary.total + summary.interactionTotal;
+  const practiceUnanswered =
+    summary.unanswered + (summary.interactionTotal - summary.interactionAnswered);
+  const practiceWrong = summary.wrong + summary.interactionWrong;
+
   const indexLabel = !ready
     ? "答题卡"
-    : summary.total === 0
+    : practiceTotal === 0
       ? "答题卡，无题"
-      : `答题卡，未答 ${summary.unanswered} 题，错 ${summary.wrong} 题`;
+      : `答题卡，未答 ${practiceUnanswered} 题，错 ${practiceWrong} 题`;
 
   const itemClass =
     "inline-flex h-12 min-w-0 flex-col items-center justify-center gap-0.5 rounded-[2px] text-muted hover:bg-surface-2 hover:text-ink disabled:cursor-not-allowed disabled:opacity-40";
@@ -93,15 +98,15 @@ export function ReaderMobileBar({
             window.dispatchEvent(new CustomEvent("kg:open-question-index"));
           }}
           aria-label={indexLabel}
-          disabled={!ready || summary.total === 0}
+          disabled={!ready || practiceTotal === 0}
           className={itemClass}
         >
           <ListChecks className="size-4" aria-hidden />
           <span className={labelClass}>答题卡</span>
-          {ready && summary.total > 0 ? (
+          {ready && practiceTotal > 0 ? (
             <span className={countClass}>
-              未答 <span className="num">{summary.unanswered}</span> · 错{" "}
-              <span className="num">{summary.wrong}</span>
+              未答 <span className="num">{practiceUnanswered}</span> · 错{" "}
+              <span className="num">{practiceWrong}</span>
             </span>
           ) : null}
         </button>

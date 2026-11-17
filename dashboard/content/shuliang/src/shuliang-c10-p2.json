@@ -13,7 +13,7 @@
     ],
     [
       {
-        "text": "这一页用报纸、协管员名额、三位密码三道题，练「至少 1 份」「至少 9 份」「每位 ≤9」三种限制。"
+        "text": "这一页用 10 道题：报纸、协管员名额、三位密码，再加蛋糕、资料、运动员名额、优秀员工和苹果，最后加登机口概率和圆桌加座两道综合题，练「至少 1」「至少 k」「至多 k」三种限制。"
       }
     ]
   ],
@@ -44,6 +44,41 @@
         "id": "shuliang-c10-p2-nav-q3",
         "label": "例 1 密码",
         "targetBlockId": "shuliang-c10-p2-q03"
+      },
+      {
+        "id": "shuliang-c10-p2-nav-q4",
+        "label": "例 2 蛋糕",
+        "targetBlockId": "shuliang-c10-p2-q04"
+      },
+      {
+        "id": "shuliang-c10-p2-nav-q5",
+        "label": "例 2 30 份资料",
+        "targetBlockId": "shuliang-c10-p2-q05"
+      },
+      {
+        "id": "shuliang-c10-p2-nav-q6",
+        "label": "例 3 运动员名额",
+        "targetBlockId": "shuliang-c10-p2-q06"
+      },
+      {
+        "id": "shuliang-c10-p2-nav-q7",
+        "label": "例 4 优秀员工",
+        "targetBlockId": "shuliang-c10-p2-q07"
+      },
+      {
+        "id": "shuliang-c10-p2-nav-q8",
+        "label": "例 5 苹果",
+        "targetBlockId": "shuliang-c10-p2-q08"
+      },
+      {
+        "id": "shuliang-c10-p2-nav-q9",
+        "label": "综合 登机口",
+        "targetBlockId": "shuliang-c10-p2-q09"
+      },
+      {
+        "id": "shuliang-c10-p2-nav-q10",
+        "label": "综合 圆桌加座",
+        "targetBlockId": "shuliang-c10-p2-q10"
       },
       {
         "id": "shuliang-c10-p2-nav-pdf",
@@ -220,7 +255,7 @@
       "id": "shuliang-c10-p2-b7",
       "type": "section-heading",
       "title": "二、例题：先转化，再隔板",
-      "subtitle": "报纸、协管员名额、三位密码"
+      "subtitle": "报纸、蛋糕、资料、名额、苹果"
     },
     {
       "id": "shuliang-c10-p2-q01",
@@ -285,6 +320,77 @@
         [
           {
             "text": "易错点：不能把报纸当不同；隔板只能插在相邻两份之间，不能放两端。"
+          }
+        ]
+      ],
+      "showAnalysisToggle": true,
+      "defaultShowAnalysis": false
+    },
+    {
+      "id": "shuliang-c10-p2-q04",
+      "type": "example-reveal",
+      "source": "例 2 · 原稿 p.104",
+      "title": "7 块蛋糕分 4 人：隔板法",
+      "isRealQuestion": true,
+      "wrongNotebookEligible": false,
+      "stem": "张阿姨将一个蛋糕平均分成 7 块，分给 4 个小朋友，要求每个小朋友至少分得 1 块小蛋糕，一共有（ ）种分配方法。",
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "14 种"
+            }
+          ],
+          "note": "用 C(7,4)=35 后又除以 2.5。",
+          "noteTone": "negative"
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "18 种"
+            }
+          ],
+          "note": "把 7 块当成不同蛋糕做排列。",
+          "noteTone": "negative"
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "20 种"
+            }
+          ]
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "22 种"
+            }
+          ],
+          "note": "用 C(7,2)=21 再减 1。",
+          "noteTone": "negative"
+        }
+      ],
+      "answer": "C",
+      "answerVerified": true,
+      "answerSource": "解析原文+复算",
+      "analysis": [
+        [
+          {
+            "text": "破题点：7 块蛋糕相同，4 个小朋友不同，每人至少 1 块 → 同素分堆，插 3 块隔板。"
+          }
+        ],
+        [
+          {
+            "text": "列式：7 块之间有 6 个空，选 3 个插板 → C(6,3)=20。"
+          }
+        ],
+        [
+          {
+            "text": "易错点：蛋糕相同，不能按 7! 排列；两端不能插板，否则有人分不到。"
           }
         ]
       ],
@@ -361,6 +467,290 @@
       "defaultShowAnalysis": false
     },
     {
+      "id": "shuliang-c10-p2-q05",
+      "type": "example-reveal",
+      "source": "例 2 · 原稿 p.105",
+      "title": "每部门至少 9 份：先发 8 再隔板",
+      "isRealQuestion": true,
+      "wrongNotebookEligible": false,
+      "stem": "单位复印了 30 份学习资料发放给 3 个部门，每个部门至少发放 9 份材料。问共有多少种不同的发放方法？",
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "7 种"
+            }
+          ],
+          "note": "用 30−9×3=3 后直接取 C(3,2)=3。",
+          "noteTone": "negative"
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "9 种"
+            }
+          ],
+          "note": "把剩下 6 份按 3 个部门平均分。",
+          "noteTone": "negative"
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "10 种"
+            }
+          ]
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "12 种"
+            }
+          ],
+          "note": "用 C(6,3)=20 后又除以 2。",
+          "noteTone": "negative"
+        }
+      ],
+      "answer": "C",
+      "answerVerified": true,
+      "answerSource": "解析原文+复算",
+      "analysis": [
+        [
+          {
+            "text": "破题点：每部门至少 9 份，先每个部门发 8 份，剩 6 份；问题变成 6 份分 3 个部门、每部门至少 1 份。"
+          }
+        ],
+        [
+          {
+            "text": "列式：30−3×8=6；C(6−1,3−1)=C(5,2)=10。"
+          }
+        ],
+        [
+          {
+            "text": "易错点：先发 8 份不是 9 份，否则剩下的 3 份无法保证每部门再得 1 份；隔板数是「份数−1 选 部门数−1」。"
+          }
+        ]
+      ],
+      "showAnalysisToggle": true,
+      "defaultShowAnalysis": false
+    },
+    {
+      "id": "shuliang-c10-p2-q06",
+      "type": "example-reveal",
+      "source": "例 3 · 原稿 p.105",
+      "title": "名额可分 0：借 1 再隔板",
+      "isRealQuestion": true,
+      "wrongNotebookEligible": false,
+      "stem": "有 5 个运动员名额，分给 4 个班，有多少种分配方案？",
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "24 种"
+            }
+          ],
+          "note": "用 4! 当答案。",
+          "noteTone": "negative"
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "28 种"
+            }
+          ],
+          "note": "用 C(8,2)=28。",
+          "noteTone": "negative"
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "48 种"
+            }
+          ],
+          "note": "用 C(8,3)=56 后又除以 1.17。",
+          "noteTone": "negative"
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "56 种"
+            }
+          ]
+        }
+      ],
+      "answer": "D",
+      "answerVerified": true,
+      "answerSource": "解析原文+复算",
+      "analysis": [
+        [
+          {
+            "text": "破题点：名额相同，4 个班可分 0 个；先向每个班「借」1 个，变成 9 个名额、每班至少 1 个。"
+          }
+        ],
+        [
+          {
+            "text": "列式：5+4=9；C(9−1,4−1)=C(8,3)=56。"
+          }
+        ],
+        [
+          {
+            "text": "易错点：至少 0 个要先借再还，不能直接套「至少 1」而不解释；名额相同，不排序。"
+          }
+        ]
+      ],
+      "showAnalysisToggle": true,
+      "defaultShowAnalysis": false
+    },
+    {
+      "id": "shuliang-c10-p2-q07",
+      "type": "example-reveal",
+      "source": "例 4 · 原稿 p.105",
+      "title": "比例定名额：先求总数再隔板",
+      "isRealQuestion": true,
+      "wrongNotebookEligible": false,
+      "stem": "某公司从甲、乙、丙部门中评选优秀员工，已知甲部门的优秀员工人数分别是乙、丙部门的 2 倍和 3 倍，且乙部门的优秀员工数量比丙部门多 2 人。若重新分配评优名额，总名额不变且甲部门至少会分得 4 个名额，则共有多少种分配方法？",
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "190 种"
+            }
+          ]
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "210 种"
+            }
+          ],
+          "note": "用 C(21,2)=210，忘了甲先发 3 个。",
+          "noteTone": "negative"
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "231 种"
+            }
+          ],
+          "note": "用 C(22,2)=231，没有处理甲至少 4 个。",
+          "noteTone": "negative"
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "235 种"
+            }
+          ],
+          "note": "用 C(22,2)+4=235。",
+          "noteTone": "negative"
+        }
+      ],
+      "answer": "A",
+      "answerVerified": true,
+      "answerSource": "解析原文+复算",
+      "analysis": [
+        [
+          {
+            "text": "破题点：先由比例和差求三部门原名额，总数不变；甲至少 4 个，先给甲 3 个，再从乙、丙各借 1 个，转化为每部门至少 1 个的隔板。"
+          }
+        ],
+        [
+          {
+            "text": "列式：甲乙丙=6:3:2，乙比丙多 2 → 乙=6、丙=4、甲=12，总 22；甲先发 3，借 2 → 21 个名额分 3 部门至少 1 → C(20,2)=190。"
+          }
+        ],
+        [
+          {
+            "text": "易错点：甲至少 4 个，先发 3 个而不是 4 个；借来的 2 个要加回总数。"
+          }
+        ]
+      ],
+      "showAnalysisToggle": true,
+      "defaultShowAnalysis": false
+    },
+    {
+      "id": "shuliang-c10-p2-q08",
+      "type": "example-reveal",
+      "source": "例 5 · 原稿 p.105",
+      "title": "每人最多 8 个：先预发再还",
+      "isRealQuestion": true,
+      "wrongNotebookEligible": false,
+      "stem": "有 20 颗苹果，打算全部分发给 A、B、C 三人，每人最多拿 8 个，则有（ ）种分发方式。",
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "3 种"
+            }
+          ],
+          "note": "用 20−8×3= -4 后取了绝对值。",
+          "noteTone": "negative"
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "15 种"
+            }
+          ]
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "21 种"
+            }
+          ],
+          "note": "用 C(7,2)=21，忘了每人至少还 1 个。",
+          "noteTone": "negative"
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "36 种"
+            }
+          ],
+          "note": "用 C(9,2)=36。",
+          "noteTone": "negative"
+        }
+      ],
+      "answer": "B",
+      "answerVerified": true,
+      "answerSource": "解析原文+复算",
+      "analysis": [
+        [
+          {
+            "text": "破题点：「每人最多 8 个」反过来是「先每人预发 9 个，再还回 7 个」，每人至少还 1 个。"
+          }
+        ],
+        [
+          {
+            "text": "列式：3×9−20=7；C(7−1,3−1)=C(6,2)=15。"
+          }
+        ],
+        [
+          {
+            "text": "易错点：预发 9 个不是 8 个；还回的 7 个分给 3 人，每人至少 1 个。"
+          }
+        ]
+      ],
+      "showAnalysisToggle": true,
+      "defaultShowAnalysis": false
+    },
+    {
       "id": "shuliang-c10-p2-q03",
       "type": "example-reveal",
       "source": "例 1 · 原稿 p.106",
@@ -430,6 +820,148 @@
       "defaultShowAnalysis": false
     },
     {
+      "id": "shuliang-c10-p2-q09",
+      "type": "example-reveal",
+      "source": "例 1 · 原稿 p.103",
+      "title": "12 个登机口：距离不超过 200 米",
+      "isRealQuestion": true,
+      "wrongNotebookEligible": false,
+      "stem": "甲到飞机场坐飞机，飞机场的十二个登机口排成一条直线，相邻两个登机口之间相距 50 米。甲在登机口等待时被告知登机口更改了，那么甲走到新登机口的距离不超过 200 米的概率是：",
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "1/4"
+            }
+          ],
+          "note": "把 3 个间隔当成 200 米。",
+          "noteTone": "negative"
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "4/11"
+            }
+          ],
+          "note": "只算了单侧。",
+          "noteTone": "negative"
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "8/11"
+            }
+          ],
+          "note": "把反面概率当成正面。",
+          "noteTone": "negative"
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "19/33"
+            }
+          ]
+        }
+      ],
+      "answer": "D",
+      "answerVerified": true,
+      "answerSource": "解析原文+复算",
+      "analysis": [
+        [
+          {
+            "text": "破题点：12 个登机口排成直线，相邻 50 米，距离不超过 200 米 ⇔ 两个登机口之间最多隔 3 个登机口（编号差 ≤4）。"
+          }
+        ],
+        [
+          {
+            "text": "列式：总情况 12×11=132（有序）；正面：编号差 1、2、3、4 的无序对数分别 11、10、9、8，共 38 对，×2=76；概率 76/132=19/33。"
+          }
+        ],
+        [
+          {
+            "text": "易错点：200 米是 4 个间隔，不是 3 个；总情况用有序对，分子也要用有序对。"
+          }
+        ]
+      ],
+      "showAnalysisToggle": true,
+      "defaultShowAnalysis": false
+    },
+    {
+      "id": "shuliang-c10-p2-q10",
+      "type": "example-reveal",
+      "source": "例 2 · 原稿 p.103",
+      "title": "圆桌加座：3 人互不相邻",
+      "isRealQuestion": true,
+      "wrongNotebookEligible": false,
+      "stem": "办公室 8 名员工围着一张圆桌就座准备用餐，此时又有 3 名加完班的员工在已就座的员工中间加座并参加用餐。已知加座后，3 名加完班的员工彼此都不相邻，且 8 名已就座的员工最多与 1 名加完班员工相邻。问有多少种不同加座方式？",
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "336 种"
+            }
+          ],
+          "note": "8×C(8,3)×? 多乘了。",
+          "noteTone": "negative"
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "96 种"
+            }
+          ]
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "48 种"
+            }
+          ],
+          "note": "只算了 6×8。",
+          "noteTone": "negative"
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "30 种"
+            }
+          ],
+          "note": "把 3 人当相同，没排序。",
+          "noteTone": "negative"
+        }
+      ],
+      "answer": "B",
+      "answerVerified": true,
+      "answerSource": "解析原文+复算",
+      "analysis": [
+        [
+          {
+            "text": "破题点：8 名已就座员工围成圆，形成 8 个空位；3 名加班员工插入后互不相邻，且每个已就座员工最多挨 1 名加班员工，等价于任意两名加班员工之间至少隔 2 名已就座员工。"
+          }
+        ],
+        [
+          {
+            "text": "列式：先固定甲的位置，有 8 个空；乙、丙要在甲两侧各至少隔 2 人，等价于在 4 个可选位置中选 2 个并排序：C(4,2)×2!=12；共 8×12=96。"
+          }
+        ],
+        [
+          {
+            "text": "易错点：3 名加班员工是不同的，选完位置还要排序；空位是 8 个，不是 11 个。"
+          }
+        ]
+      ],
+      "showAnalysisToggle": true,
+      "defaultShowAnalysis": false
+    },
+    {
       "id": "shuliang-c10-p2-b8",
       "type": "key-point",
       "title": "本页方法清单",
@@ -471,7 +1003,7 @@
         ],
         [
           {
-            "text": "密码每位只能 1–9，必须排除 ≥10 的情况；105 不是最终答案。"
+            "text": "密码每位只能 1–9，必须排除 ≥10 的情况；105 不是最终答案。至少 k 先发 k−1 个；名额可分 0 先借 1 个；至多 k 先预发 k+1 个再还。"
           }
         ]
       ]

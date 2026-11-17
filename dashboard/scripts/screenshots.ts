@@ -271,7 +271,6 @@ const ROUTES: RouteDef[] = [
   { path: "/tutorials/lunzheng/lunzheng-c9-p3", slug: "tutorials-lunzheng-c9-p3" },
   { path: "/tutorials/lunzheng/lunzheng-c0-p1", slug: "tutorials-lunzheng-c0-p1" },
   { path: "/tutorials/lunzheng/lunzheng-c1-p2", slug: "tutorials-lunzheng-c1-p2" },
-  { path: "/tutorials/xingshi/xingshi-c2-p1", slug: "tutorials-xingshi-c2-p1" },
   { path: "/tutorials/lunzheng/lunzheng-c10-p1", slug: "tutorials-lunzheng-c10-p1" },
   { path: "/tutorials/lunzheng/lunzheng-c10-p4", slug: "tutorials-lunzheng-c10-p4" },
   { path: "/tutorials/xingshi/xingshi-c5-p1", slug: "tutorials-xingshi-c5-p1" },

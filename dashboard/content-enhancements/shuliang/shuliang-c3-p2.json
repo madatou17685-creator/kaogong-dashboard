@@ -1,0 +1,77 @@
+{
+  "pageId": "shuliang-c3-p2",
+  "operations": [
+    {
+      "op": "update",
+      "blockId": "shuliang-c3-p2-b3",
+      "set": {
+        "items": [
+          {
+            "label": "条件",
+            "formula": "a + b = m（m 为常数）",
+            "note": "和定积最的前提是「两个数之和固定」；三个数之和固定时不能用这个二次式。"
+          },
+          {
+            "label": "最大值",
+            "formula": "ab \\le \\left(\\frac{m}{2}\\right)^2",
+            "note": "ab≤(m/2)^2，只有 a=b 时取等；先确认 a、b 可以相等。"
+          },
+          {
+            "label": "取等",
+            "formula": "a = b = \\frac{m}{2}",
+            "note": "取等条件写进答案；题目要求整数时，取最接近的两个整数。"
+          },
+          {
+            "label": "矩形",
+            "formula": "周长固定，正方形面积最大；面积固定，正方形周长最小",
+            "note": "周长固定→正方形面积最大；面积固定→正方形周长最小；只适用于矩形。"
+          }
+        ]
+      }
+    },
+    {
+      "op": "insertAfter",
+      "blockId": "shuliang-c3-p2-b3",
+      "blocks": [
+        {
+          "id": "shuliang-c3-p2-sc02",
+          "type": "source-compare",
+          "title": "原稿这道题怎么问",
+          "quotes": [
+            {
+              "sourceName": "小P",
+              "sourceKind": "primary",
+              "page": 25,
+              "text": "供应商供应产品 A 单价为 120 元，成本为 80 元，零售商提出向供应商购买 40 个产品，并表示如果供应商每降价 2 元，将多购买 4……",
+              "note": "题干节选；本站把它拆成破题点、列式、易错点。"
+            }
+          ],
+          "ourReading": [
+            [
+              {
+                "text": "本站把「和定积最：利润最大化与面积」整理成方法卡 + 例题：先判断模型，再按步骤列式；例题的破题点、列式、易错点分开写。"
+              }
+            ]
+          ],
+          "difference": [
+            [
+              {
+                "text": "原稿按页讲方法与例题；本站把判定信号和第一步单独提出来，并给每道例题补了选项批注与易错点。"
+              }
+            ]
+          ],
+          "sourceBlockId": "shuliang-c3-p2-pdf-01"
+        }
+      ]
+    },
+    {
+      "op": "navInsert",
+      "after": "shuliang-c3-p2-nav-model",
+      "item": {
+        "id": "shuliang-c3-p2-nav-source",
+        "label": "来源对照",
+        "targetBlockId": "shuliang-c3-p2-sc02"
+      }
+    }
+  ]
+}

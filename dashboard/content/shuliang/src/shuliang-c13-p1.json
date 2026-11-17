@@ -13,7 +13,7 @@
     ],
     [
       {
-        "text": "这一页用 5 天周期、门卫/消防、缺同余三道题，练完整周期、最小公倍数和余数转化。"
+        "text": "这一页用 6 道题：5 天周期、门卫/消防、3/5/7 排、缺同余、三位数、救生衣，练完整周期、最小公倍数和余数转化。"
       }
     ]
   ],
@@ -41,9 +41,24 @@
         "targetBlockId": "shuliang-c13-p1-q02"
       },
       {
+        "id": "shuliang-c13-p1-nav-q4",
+        "label": "例 2 3/5/7 排",
+        "targetBlockId": "shuliang-c13-p1-q04"
+      },
+      {
         "id": "shuliang-c13-p1-nav-q3",
         "label": "例 1 缺同余",
         "targetBlockId": "shuliang-c13-p1-q03"
+      },
+      {
+        "id": "shuliang-c13-p1-nav-q5",
+        "label": "例 2 三位数",
+        "targetBlockId": "shuliang-c13-p1-q05"
+      },
+      {
+        "id": "shuliang-c13-p1-nav-q6",
+        "label": "例 3 救生衣",
+        "targetBlockId": "shuliang-c13-p1-q06"
       },
       {
         "id": "shuliang-c13-p1-nav-pdf",
@@ -130,48 +145,27 @@
     {
       "id": "shuliang-c13-p1-b5",
       "type": "formula",
-      "title": "余数问题四式（各配一例）",
+      "title": "余数问题三句口诀",
       "items": [
         {
           "label": "余同取余",
-          "formula": "N = \\operatorname{lcm}(m,n)\\times k + a",
-          "note": [
-            [
-              {
-                "text": "例：N 除以 4 余 1、除以 6 余 1，lcm=12，N=12k+1（1、13、25…）。"
-              }
-            ]
-          ]
+          "formula": "N = a \\bmod m, N = a \\bmod n"
         },
         {
           "label": "和同加和",
-          "formula": "N = \\operatorname{lcm}(m,n)\\times k + S,\\quad S=m+a=n+b",
-          "note": [
-            [
-              {
-                "text": "例：N 除以 5 余 1、除以 4 余 2，S=5+1=4+2=6，lcm=20，N=20k+6（6、26、46…）。"
-              }
-            ]
-          ]
+          "formula": "N = m + n + a"
         },
         {
           "label": "差同减差",
-          "formula": "N = \\operatorname{lcm}(m,n)\\times k - d,\\quad d=m-a=n-b",
-          "note": [
-            [
-              {
-                "text": "例：N 除以 5 余 2、除以 4 余 1，d=5−2=4−1=3，lcm=20，N=20k−3（17、37、57…）。"
-              }
-            ]
-          ]
+          "formula": "N = \\text{lcm}(m,n) - d"
         },
         {
           "label": "缺同",
-          "formula": "N + 1 = \\operatorname{lcm}(m,n)\\times k",
+          "formula": "N + 1 = \\text{lcm}(m,n) \\times k",
           "note": [
             [
               {
-                "text": "例：N 除以 5 余 4、除以 4 余 3，余数都比除数少 1，N+1=20k，N=20k−1（19、39、59…）。"
+                "text": "余数都比除数少 1 时，N+1 是公倍数。"
               }
             ]
           ]
@@ -341,6 +335,77 @@
       "defaultShowAnalysis": false
     },
     {
+      "id": "shuliang-c13-p1-q04",
+      "type": "example-reveal",
+      "source": "例 2 · 原稿 p.133",
+      "title": "多周期：3/5/7 排人数",
+      "isRealQuestion": true,
+      "wrongNotebookEligible": false,
+      "stem": "学生在操场上列队做操，只知人数在 90–110 之间。如果排成 3 排则不多不少；排成 5 排则少 2 人；排成 7 排则少 4 人；则学生人数是多少？",
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "102 人"
+            }
+          ],
+          "note": "只满足 3 的倍数。",
+          "noteTone": "negative"
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "98 人"
+            }
+          ],
+          "note": "只满足 7 排少 4。",
+          "noteTone": "negative"
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "104 人"
+            }
+          ],
+          "note": "把 5 排少 2 当成多 2。",
+          "noteTone": "negative"
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "108 人"
+            }
+          ]
+        }
+      ],
+      "answer": "D",
+      "answerVerified": true,
+      "answerSource": "解析原文+复算",
+      "analysis": [
+        [
+          {
+            "text": "破题点：3 排刚好 → N 是 3 的倍数；5 排少 2 → N=5a−2=5(a−1)+3；7 排少 4 → N=7b−4=7(b−1)+3。后两个都是「余 3」。"
+          }
+        ],
+        [
+          {
+            "text": "列式：N≡3 (mod 5) 且 N≡3 (mod 7) → N≡3 (mod 35)；90–110 内只有 35×3+3=108。"
+          }
+        ],
+        [
+          {
+            "text": "易错点：「少 2 人」写成 5a+2 就错了，应是 5a−2；两个条件要同时满足。"
+          }
+        ]
+      ],
+      "showAnalysisToggle": true,
+      "defaultShowAnalysis": false
+    },
+    {
       "id": "shuliang-c13-p1-q03",
       "type": "example-reveal",
       "source": "例 1 · 原稿 p.134",
@@ -403,6 +468,148 @@
         [
           {
             "text": "易错点：是 N+1 为公倍数，不是 N；区间端点要检查。"
+          }
+        ]
+      ],
+      "showAnalysisToggle": true,
+      "defaultShowAnalysis": false
+    },
+    {
+      "id": "shuliang-c13-p1-q05",
+      "type": "example-reveal",
+      "source": "例 2 · 原稿 p.134",
+      "title": "和同加和：三位数个数",
+      "isRealQuestion": true,
+      "wrongNotebookEligible": false,
+      "stem": "一个三位数除以 9 余 6，除以 5 余 1，除以 4 余 2，这样的三位数共有（）",
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "5 个"
+            }
+          ]
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "6 个"
+            }
+          ],
+          "note": "把 999÷180 的余数当个数。",
+          "noteTone": "negative"
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "7 个"
+            }
+          ],
+          "note": "把 180 的倍数多算一个。",
+          "noteTone": "negative"
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "8 个"
+            }
+          ],
+          "note": "忽略三位数上限。",
+          "noteTone": "negative"
+        }
+      ],
+      "answer": "A",
+      "answerVerified": true,
+      "answerSource": "解析原文+复算",
+      "analysis": [
+        [
+          {
+            "text": "破题点：除以 5 余 1、除以 4 余 2，5+1=4+2=6，属于「和同加和」，所以这个数除以 20 余 6。"
+          }
+        ],
+        [
+          {
+            "text": "列式：又除以 9 余 6，余同取余 → 这个数除以 180 余 6，即 180n+6；三位数从 186 到 906，共 5 个。"
+          }
+        ],
+        [
+          {
+            "text": "易错点：和同加和只对 5、4 两个条件成立；还要与 9 的条件合并成 180 的周期。"
+          }
+        ]
+      ],
+      "showAnalysisToggle": true,
+      "defaultShowAnalysis": false
+    },
+    {
+      "id": "shuliang-c13-p1-q06",
+      "type": "example-reveal",
+      "source": "例 3 · 原稿 p.134",
+      "title": "盈亏：救生衣总数",
+      "isRealQuestion": true,
+      "wrongNotebookEligible": false,
+      "stem": "某地政府为了关爱渔民打渔安全，专门采购了一批救生衣打算发放给当地渔民，如果每名渔民发放 2 件，则多出 13 件；如果每名渔民发放 3 件，则还少 5 名渔民的量，请问这批救生衣一共多少件？",
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "69 件"
+            }
+          ]
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "57 件"
+            }
+          ],
+          "note": "把「少 5 名」当成少 5 件。",
+          "noteTone": "negative"
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "71 件"
+            }
+          ],
+          "note": "13+15=28 人后算成 28×3−13。",
+          "noteTone": "negative"
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "66 件"
+            }
+          ],
+          "note": "把 13+15 当成 28 件。",
+          "noteTone": "negative"
+        }
+      ],
+      "answer": "A",
+      "answerVerified": true,
+      "answerSource": "解析原文+复算",
+      "analysis": [
+        [
+          {
+            "text": "破题点：两次分配一盈一亏，用盈亏公式；注意「少 5 名渔民的量」= 少 5×3=15 件。"
+          }
+        ],
+        [
+          {
+            "text": "列式：每人多发 1 件，总共多发 13+15=28 件，所以 28 名渔民；救生衣 =28×2+13=69。"
+          }
+        ],
+        [
+          {
+            "text": "易错点：「少 5 名」不是「少 5 件」；盈+亏要相加，不是相减。"
           }
         ]
       ],

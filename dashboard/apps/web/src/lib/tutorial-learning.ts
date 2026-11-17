@@ -610,7 +610,8 @@ export type TutorialInteractiveBlockType =
   | "example-reveal"
   | "argument-structure"
   | "argument-sort"
-  | "step-drill";
+  | "step-drill"
+  | "calc-input";
 
 export interface TutorialLearningBlock {
   id: string;
@@ -652,6 +653,17 @@ export interface ShenlunCatalogCounts {
   questions: ShenlunCatalogQuestionMeta[];
 }
 
+export interface TutorialCoverageSummary {
+  totals: import("@kg/tutorial").TutorialCoverageTotals;
+  chapters: import("@kg/tutorial").TutorialCoverageChapter[];
+  needsReview: Array<{
+    printedPage: number;
+    label: string;
+    title: string;
+    reason?: string;
+  }>;
+}
+
 export interface TutorialLearningTutorial {
   tutorialKey: string;
   title: string;
@@ -676,6 +688,8 @@ export interface TutorialLearningTutorial {
   pages: TutorialLearningPage[];
   /** 仅申论教程有值；旧教程保持 undefined，统计形状不变 */
   shenlunCounts?: ShenlunCatalogCounts | null;
+  /** 原稿覆盖（M56.1）；只有生成了 coverage.json 的教程有值 */
+  coverage?: TutorialCoverageSummary | null;
 }
 
 export interface TutorialLearningCatalog {
@@ -689,7 +703,8 @@ export function isInteractiveBlockType(
     type === "example-reveal" ||
     type === "argument-structure" ||
     type === "argument-sort" ||
-    type === "step-drill"
+    type === "step-drill" ||
+    type === "calc-input"
   );
 }
 
@@ -1041,6 +1056,14 @@ export interface TutorialReviewItem {
   orphanId: string | null;
 }
 
+/** 复习中心错因筛选：all 原样返回；其他标签按 errorTags 精确匹配 */
+export function filterReviewItemsByErrorTag<
+  T extends Pick<TutorialReviewItem, "errorTags">,
+>(items: readonly T[], tag: TutorialErrorTag | "all"): T[] {
+  if (tag === "all") return [...items];
+  return items.filter((item) => item.errorTags.includes(tag));
+}
+
 export interface TutorialReviewCollection {
   /** 到期（dueAt ≤ now） */
   due: TutorialReviewItem[];
@@ -1382,12 +1405,36 @@ export interface PageQuestionIndexItem {
   favorite: boolean;
 }
 
+export interface PageInteractionIndexItem {
+  blockId: string;
+  title: string | null;
+  blockType: TutorialInteractiveBlockType;
+  /** 答题卡短标签：推演 / 估算 / 结构 / 归类 */
+  label: string;
+  /** 同类型内序号，从 1 开始 */
+  ordinal: number;
+  status: QuestionIndexStatus;
+  favorite: boolean;
+}
+
 export interface PageQuestionIndexSummary {
   total: number;
   answered: number;
   unanswered: number;
   wrong: number;
   items: PageQuestionIndexItem[];
+  interactions: PageInteractionIndexItem[];
+  interactionTotal: number;
+  interactionAnswered: number;
+  interactionWrong: number;
+}
+
+function interactionLabel(type: TutorialInteractiveBlockType): string {
+  if (type === "step-drill") return "推演";
+  if (type === "calc-input") return "估算";
+  if (type === "argument-structure") return "结构";
+  if (type === "argument-sort") return "归类";
+  return "互动";
 }
 
 /**
@@ -1418,12 +1465,40 @@ export function summarizePageQuestions(
       favorite: progress.favorites.includes(block.id),
     };
   });
+  const interactions: PageInteractionIndexItem[] = [];
+  const ordinalByType = new Map<TutorialInteractiveBlockType, number>();
+  for (const block of blocks) {
+    const type = block.type;
+    if (!isInteractiveBlockType(type) || type === "example-reveal") continue;
+    const answer = progress.answers[block.id];
+    const status: QuestionIndexStatus =
+      answer === undefined ? "unanswered" : answer.correct ? "correct" : "wrong";
+    const ordinal = (ordinalByType.get(type) ?? 0) + 1;
+    ordinalByType.set(type, ordinal);
+    interactions.push({
+      blockId: block.id,
+      title: block.title ?? null,
+      blockType: type,
+      label: interactionLabel(type),
+      ordinal,
+      status,
+      favorite: progress.favorites.includes(block.id),
+    });
+  }
+
   return {
     total: items.length,
     answered: items.filter((item) => item.status !== "unanswered").length,
     unanswered: items.filter((item) => item.status === "unanswered").length,
     wrong: items.filter((item) => item.status === "wrong").length,
     items,
+    interactions,
+    interactionTotal: interactions.length,
+    interactionAnswered: interactions.filter(
+      (item) => item.status !== "unanswered",
+    ).length,
+    interactionWrong: interactions.filter((item) => item.status === "wrong")
+      .length,
   };
 }
 

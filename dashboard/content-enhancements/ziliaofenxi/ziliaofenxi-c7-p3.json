@@ -1,0 +1,690 @@
+{
+  "pageId": "ziliaofenxi-c7-p3",
+  "operations": [
+    {
+      "op": "pageUpdate",
+      "set": {
+        "intro": [
+          [
+            {
+              "text": "本节解决「增速接近常用分数时，怎么用份数快速估增量」。先修：百化分、增长率。学完你能：① 看到 12.3% 立刻想到 1/8；② 用现期÷(n+1) 估增量；③ 用「r 比 1/n 大还是小」决定上修/下修。预计 10 分钟。"
+            }
+          ]
+        ]
+      }
+    },
+    {
+      "op": "insertAfter",
+      "blockId": "ziliaofenxi-c7-p3-method-summary",
+      "blocks": [
+        {
+          "id": "ziliaofenxi-c7-p3-sc1",
+          "type": "source-compare",
+          "title": "讲义为什么把份数法放在速算章",
+          "leftTitle": "讲义原文",
+          "rightTitle": "本站拆解",
+          "quotes": [
+            {
+              "sourceName": "小P 讲义",
+              "sourceKind": "primary",
+              "locator": "本页 · 本节重点第 1 条",
+              "text": "当变化幅度超过 10%，且接近常见百分数时，优先用份数思想。",
+              "note": "份数法的适用门槛：r 要够大，且要靠近常用分数。"
+            },
+            {
+              "sourceName": "小P 讲义",
+              "sourceKind": "primary",
+              "locator": "本页 · 方法总结第 3 条",
+              "text": "实际 r 比 1/n 大，按 1/n 算出的增量偏小；实际 r 比 1/n 小，按 1/n 算出的增量偏大。",
+              "note": "误差方向只由 r 与 1/n 的大小决定。"
+            },
+            {
+              "sourceName": "小P 讲义",
+              "sourceKind": "primary",
+              "locator": "本页 · 本节重点第 4 条",
+              "text": "份数法追求快速定位，误差通过增速偏大或偏小来修正。",
+              "note": "份数法不是精算，目标是锁定选项。"
+            }
+          ],
+          "ourReading": [
+            [
+              {
+                "text": "份数法的本质是把「现期 = 基期×(1+r)」拆成 n+1 份：基期 n 份，增量 1 份。r=1/n 时，增量 = 现期÷(n+1)。"
+              }
+            ],
+            [
+              {
+                "text": "r 不正好等于 1/n 时，先按最近的 1/n 定基准，再看实际 r 偏大还是偏小：偏大→增量比基准大→上修；偏小→下修。修正幅度不用精算，只要把结果推进唯一选项区间。"
+              }
+            ]
+          ],
+          "difference": [
+            [
+              {
+                "text": "讲义把误差修正列成 6 步（含精修式和基期补差值）；实战只需要「定基准 → 判方向 → 轻修」三步。选项间距小于 1% 时，才回到精修式或直除。"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "op": "insertAfter",
+      "blockId": "ziliaofenxi-c7-p3-sc1",
+      "blocks": [
+        {
+          "id": "ziliaofenxi-c7-p3-method-boundary",
+          "type": "table",
+          "title": "份数、化除为乘、直除怎么选",
+          "columns": [
+            "情形",
+            "首选",
+            "为什么",
+            "注意"
+          ],
+          "rows": [
+            [
+              "r < 5%",
+              "化除为乘",
+              "r² 很小，口算最快",
+              "份数反而绕"
+            ],
+            [
+              "r 接近 1/2–1/11",
+              "份数",
+              "现期÷(n+1) 一步出",
+              "先背常用表"
+            ],
+            [
+              "r 不接近常用分数",
+              "直除/截位",
+              "份数误差大",
+              "不要硬套"
+            ],
+            [
+              "选项间距 < 1%",
+              "精修式/直除",
+              "轻修不够",
+              "回到精确计算"
+            ],
+            [
+              "求基期",
+              "先估增量，再现期−增量",
+              "比直接除直观",
+              "注意增量方向"
+            ],
+            [
+              "下降 r≈1/n",
+              "现期÷(n−1)",
+              "现期是 n−1 份",
+              "减少量看绝对值"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "op": "insertAfter",
+      "blockId": "ziliaofenxi-c7-p3-fraction-table",
+      "blocks": [
+        {
+          "id": "ziliaofenxi-c7-p3-sd1",
+          "type": "step-drill",
+          "title": "跟做：12.3% 的科技经费增量",
+          "intro": [
+            [
+              {
+                "text": "先按最近的 1/n 定基准，再判 r 偏大还是偏小，最后轻修到选项。"
+              }
+            ]
+          ],
+          "steps": [
+            {
+              "id": "s1",
+              "prompt": "12.3% 最接近哪个分数？",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "1/7=14.3%",
+                  "note": "差 2 个百分点。",
+                  "noteTone": "negative"
+                },
+                {
+                  "key": "B",
+                  "text": "1/8=12.5%",
+                  "note": "只差 0.2 个百分点。",
+                  "noteTone": "positive"
+                },
+                {
+                  "key": "C",
+                  "text": "1/9=11.1%",
+                  "note": "差 1.2 个百分点。",
+                  "noteTone": "negative"
+                },
+                {
+                  "key": "D",
+                  "text": "1/10=10%",
+                  "note": "差 2.3 个百分点。",
+                  "noteTone": "negative"
+                }
+              ],
+              "answer": "B",
+              "explanation": [
+                [
+                  {
+                    "text": "12.3% 离 12.5% 最近，所以取 n=8。"
+                  }
+                ]
+              ]
+            },
+            {
+              "id": "s2",
+              "prompt": "按 1/8 算，现期是几份？",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "8 份",
+                  "note": "8 份是基期。",
+                  "noteTone": "negative"
+                },
+                {
+                  "key": "B",
+                  "text": "7 份",
+                  "note": "这是下降时的份数。",
+                  "noteTone": "negative"
+                },
+                {
+                  "key": "C",
+                  "text": "9 份",
+                  "note": "基期 8 份 + 增量 1 份 = 现期 9 份。",
+                  "noteTone": "positive"
+                },
+                {
+                  "key": "D",
+                  "text": "10 份",
+                  "note": "份数算错了。",
+                  "noteTone": "negative"
+                }
+              ],
+              "answer": "C",
+              "explanation": [
+                [
+                  {
+                    "text": "r=1/8 时，基期 8 份、增量 1 份、现期 9 份。"
+                  }
+                ]
+              ]
+            },
+            {
+              "id": "s3",
+              "prompt": "基准增量 = 17606.1 ÷ 9 ≈ ?",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "1761",
+                  "note": "这是除以 10。",
+                  "noteTone": "negative"
+                },
+                {
+                  "key": "B",
+                  "text": "2201",
+                  "note": "这是除以 8。",
+                  "noteTone": "negative"
+                },
+                {
+                  "key": "C",
+                  "text": "1565",
+                  "note": "这是除以 11.25。",
+                  "noteTone": "negative"
+                },
+                {
+                  "key": "D",
+                  "text": "1956",
+                  "note": "17606.1÷9≈1956.2。",
+                  "noteTone": "positive"
+                }
+              ],
+              "answer": "D",
+              "explanation": [
+                [
+                  {
+                    "text": "17606.1÷9≈1956.2。"
+                  }
+                ]
+              ]
+            },
+            {
+              "id": "s4",
+              "prompt": "实际 12.3% 比 12.5% 大还是小？",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "小",
+                  "note": "12.3% 比 12.5% 小 0.2 个百分点。",
+                  "noteTone": "positive"
+                },
+                {
+                  "key": "B",
+                  "text": "大",
+                  "note": "12.3 < 12.5。",
+                  "noteTone": "negative"
+                },
+                {
+                  "key": "C",
+                  "text": "相等",
+                  "note": "不相等。",
+                  "noteTone": "negative"
+                },
+                {
+                  "key": "D",
+                  "text": "无法判断",
+                  "note": "可以直接比较。",
+                  "noteTone": "negative"
+                }
+              ],
+              "answer": "A",
+              "explanation": [
+                [
+                  {
+                    "text": "12.3% < 12.5%，实际增速比基准小。"
+                  }
+                ]
+              ]
+            },
+            {
+              "id": "s5",
+              "prompt": "所以真实增量比 1956 大还是小？",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "大",
+                  "note": "方向反了。",
+                  "noteTone": "negative"
+                },
+                {
+                  "key": "B",
+                  "text": "小",
+                  "note": "增速偏小，增量也偏小，要下修。",
+                  "noteTone": "positive"
+                },
+                {
+                  "key": "C",
+                  "text": "相等",
+                  "note": "不相等。",
+                  "noteTone": "negative"
+                },
+                {
+                  "key": "D",
+                  "text": "无法判断",
+                  "note": "方向可以判断。",
+                  "noteTone": "negative"
+                }
+              ],
+              "answer": "B",
+              "explanation": [
+                [
+                  {
+                    "text": "r 偏小 → 增量偏小 → 从 1956 往下修。"
+                  }
+                ]
+              ]
+            },
+            {
+              "id": "s6",
+              "prompt": "下修后最接近哪个选项？",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "1766",
+                  "note": "这是按 10% 算的。",
+                  "noteTone": "negative"
+                },
+                {
+                  "key": "B",
+                  "text": "1557",
+                  "note": "量级不对。",
+                  "noteTone": "negative"
+                },
+                {
+                  "key": "C",
+                  "text": "1928",
+                  "note": "比 1956 低约 1.4%，符合 0.2 个百分点的差距。",
+                  "noteTone": "positive"
+                },
+                {
+                  "key": "D",
+                  "text": "1302",
+                  "note": "量级不对。",
+                  "noteTone": "negative"
+                }
+              ],
+              "answer": "C",
+              "explanation": [
+                [
+                  {
+                    "text": "1956 向下轻修约 1.4%，得 1928 左右。"
+                  }
+                ]
+              ]
+            }
+          ],
+          "summary": [
+            [
+              {
+                "text": "份数三步：定 1/n → 现期÷(n+1) → 按 r 与 1/n 的大小上修/下修。"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "op": "insertAfter",
+      "blockId": "ziliaofenxi-c7-p3-sd1",
+      "blocks": [
+        {
+          "id": "ziliaofenxi-c7-p3-ci1",
+          "type": "calc-input",
+          "title": "估算：科技经费增量",
+          "prompt": "2017 年我国科技经费投入总量 17606.1 亿元，比上年增长 12.3%。增长量约为多少亿元？",
+          "unit": "亿元",
+          "answerValue": 1928.4,
+          "tolerance": 30,
+          "hint": "12.3% 接近 1/8，先除 9。",
+          "explanation": [
+            [
+              {
+                "text": "17606.1÷9≈1956.2；12.3%<12.5%，向下轻修约 1.4%，得 1928 左右。"
+              }
+            ]
+          ],
+          "source": "练习题·来源待考"
+        }
+      ]
+    },
+    {
+      "op": "insertAfter",
+      "blockId": "ziliaofenxi-c7-p3-q6",
+      "blocks": [
+        {
+          "id": "ziliaofenxi-c7-p3-ci2",
+          "type": "calc-input",
+          "title": "估算：PM2.5 的基期浓度",
+          "prompt": "2021 年全国地级及以上城市 PM2.5 年均浓度 30 微克/立方米，比 2015 年下降 34.8%。2015 年约为多少微克/立方米？",
+          "unit": "微克/立方米",
+          "answerValue": 46,
+          "tolerance": 1,
+          "hint": "下降 34.8% 接近 1/3，先看现期是几份。",
+          "explanation": [
+            [
+              {
+                "text": "30÷(1−0.348)=30÷0.652≈46.0。"
+              }
+            ]
+          ],
+          "source": "练习题·来源待考"
+        }
+      ]
+    },
+    {
+      "op": "update",
+      "blockId": "ziliaofenxi-c7-p3-q1",
+      "set": {
+        "options": [
+          {
+            "key": "A",
+            "text": "1302",
+            "note": "低于区间下限：12.3% 在 1/9 与 1/8 之间，增量应在 17606/10≈1761 到 17606/9≈1956 之间。",
+            "noteTone": "negative"
+          },
+          {
+            "key": "B",
+            "text": "1557",
+            "note": "低于 1761，量级不对。",
+            "noteTone": "negative"
+          },
+          {
+            "key": "C",
+            "text": "1766",
+            "note": "≈17606×10%，是把 12.3% 当成 10% 直接乘现期，漏了 1+r 的修正。",
+            "noteTone": "negative"
+          },
+          {
+            "key": "D",
+            "text": "1928",
+            "note": "落在 1761–1956 区间内，且 12.3%<12.5%，比 1956 略低。",
+            "noteTone": "positive"
+          }
+        ]
+      }
+    },
+    {
+      "op": "update",
+      "blockId": "ziliaofenxi-c7-p3-q2",
+      "set": {
+        "options": [
+          {
+            "key": "A",
+            "text": "0.11亿元",
+            "note": "低于区间下限 2.3/10=0.23。",
+            "noteTone": "negative"
+          },
+          {
+            "key": "B",
+            "text": "0.15亿元",
+            "note": "同样低于 0.23。",
+            "noteTone": "negative"
+          },
+          {
+            "key": "C",
+            "text": "0.24亿元",
+            "note": "11.6% 略大于 11.1%，基准 2.3/10=0.23，向上轻修得 0.239。",
+            "noteTone": "positive"
+          },
+          {
+            "key": "D",
+            "text": "0.34亿元",
+            "note": "高于区间上限 2.3/9≈0.256，补过头。",
+            "noteTone": "negative"
+          }
+        ]
+      }
+    },
+    {
+      "op": "update",
+      "blockId": "ziliaofenxi-c7-p3-q3",
+      "set": {
+        "options": [
+          {
+            "key": "A",
+            "text": "3.2万家",
+            "note": "12.8% 接近 1/8，基准 27.9/9=3.1；实际略大，上修到 3.17。",
+            "noteTone": "positive"
+          },
+          {
+            "key": "B",
+            "text": "3.4万家",
+            "note": "比 3.17 高约 7%，修正过头。",
+            "noteTone": "negative"
+          },
+          {
+            "key": "C",
+            "text": "3.6万家",
+            "note": "高约 14%，相当于把 12.8% 当成 1/6 左右。",
+            "noteTone": "negative"
+          },
+          {
+            "key": "D",
+            "text": "3.8万家",
+            "note": "高约 20%，量级不对。",
+            "noteTone": "negative"
+          }
+        ]
+      }
+    },
+    {
+      "op": "navInsert",
+      "after": "ziliaofenxi-c7-p3-nav-1",
+      "item": {
+        "id": "ziliaofenxi-c7-p3-nav-sc1",
+        "label": "来源对照",
+        "targetBlockId": "ziliaofenxi-c7-p3-sc1"
+      }
+    },
+    {
+      "op": "navInsert",
+      "after": "ziliaofenxi-c7-p3-nav-sc1",
+      "item": {
+        "id": "ziliaofenxi-c7-p3-nav-mb",
+        "label": "方法怎么选",
+        "targetBlockId": "ziliaofenxi-c7-p3-method-boundary"
+      }
+    },
+    {
+      "op": "navInsert",
+      "after": "ziliaofenxi-c7-p3-nav-2",
+      "item": {
+        "id": "ziliaofenxi-c7-p3-nav-sd1",
+        "label": "跟做",
+        "targetBlockId": "ziliaofenxi-c7-p3-sd1"
+      }
+    },
+    {
+      "op": "navInsert",
+      "after": "ziliaofenxi-c7-p3-nav-sd1",
+      "item": {
+        "id": "ziliaofenxi-c7-p3-nav-ci1",
+        "label": "估算填空",
+        "targetBlockId": "ziliaofenxi-c7-p3-ci1"
+      }
+    },
+    {
+      "op": "update",
+      "blockId": "ziliaofenxi-c7-p3-q4",
+      "set": {
+        "options": [
+          {
+            "key": "A",
+            "text": "5.3",
+            "note": "约为 80.1×6.6%，把 15.4% 低估了。",
+            "noteTone": "negative"
+          },
+          {
+            "key": "B",
+            "text": "10.7",
+            "note": "80.1×15.4%÷1.154≈10.7。",
+            "noteTone": "positive"
+          },
+          {
+            "key": "C",
+            "text": "12.3",
+            "note": "12.3 是直接乘 80.1×15.4% 的结果，正增长未扣修正。",
+            "noteTone": "negative"
+          },
+          {
+            "key": "D",
+            "text": "23.0",
+            "note": "约为 80.1×28.7%，把增速放大近一倍。",
+            "noteTone": "negative"
+          }
+        ]
+      }
+    },
+    {
+      "op": "update",
+      "blockId": "ziliaofenxi-c7-p3-q5",
+      "set": {
+        "options": [
+          {
+            "key": "A",
+            "text": "82903",
+            "note": "对应增量 15157，相当于增速 18.3%，高估。",
+            "noteTone": "negative"
+          },
+          {
+            "key": "B",
+            "text": "84607",
+            "note": "98060÷1.159≈84607。",
+            "noteTone": "positive"
+          },
+          {
+            "key": "C",
+            "text": "89668",
+            "note": "对应增量 8392，增速约 9.36%，低估。",
+            "noteTone": "negative"
+          },
+          {
+            "key": "D",
+            "text": "92306",
+            "note": "对应增量 5754，增速约 6.2%，严重低估。",
+            "noteTone": "negative"
+          }
+        ]
+      }
+    },
+    {
+      "op": "update",
+      "blockId": "ziliaofenxi-c7-p3-q6",
+      "set": {
+        "options": [
+          {
+            "key": "A",
+            "text": "38微克/立方米",
+            "note": "对应下降约 21%，把 34.8% 低估了。",
+            "noteTone": "negative"
+          },
+          {
+            "key": "B",
+            "text": "42微克/立方米",
+            "note": "对应下降约 28.6%，仍偏低。",
+            "noteTone": "negative"
+          },
+          {
+            "key": "C",
+            "text": "46微克/立方米",
+            "note": "30÷(1−0.348)=30÷0.652≈46.0。",
+            "noteTone": "positive"
+          },
+          {
+            "key": "D",
+            "text": "49微克/立方米",
+            "note": "对应下降约 38.8%，高估。",
+            "noteTone": "negative"
+          }
+        ]
+      }
+    },
+    {
+      "op": "update",
+      "blockId": "ziliaofenxi-c7-p3-q7",
+      "set": {
+        "options": [
+          {
+            "key": "A",
+            "text": "2812",
+            "note": "对应增速约 17.9%，高估。",
+            "noteTone": "negative"
+          },
+          {
+            "key": "B",
+            "text": "2643",
+            "note": "2643 是 18500÷7 的基准值；16%<16.7%，未下修。",
+            "noteTone": "negative"
+          },
+          {
+            "key": "C",
+            "text": "2552",
+            "note": "18506×16%÷1.16≈2552.6。",
+            "noteTone": "positive"
+          },
+          {
+            "key": "D",
+            "text": "2313",
+            "note": "对应增速约 14.3%，低估。",
+            "noteTone": "negative"
+          }
+        ]
+      }
+    }
+  ]
+}

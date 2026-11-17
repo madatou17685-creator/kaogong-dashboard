@@ -1,0 +1,135 @@
+{
+  "pageId": "shuliang-c1-p1",
+  "operations": [
+    {
+      "op": "insertAfter",
+      "blockId": "shuliang-c1-p1-b3",
+      "blocks": [
+        {
+          "id": "shuliang-c1-p1-sc01",
+          "type": "source-compare",
+          "title": "原稿怎么定义方程",
+          "quotes": [
+            {
+              "sourceName": "小P",
+              "sourceKind": "primary",
+              "page": 1,
+              "text": "方程是指具有未知数的等式；关键点：等式、等量关系。",
+              "note": "原稿把「等式」和「等量关系」拆成两个关键点。"
+            }
+          ],
+          "ourReading": [
+            [
+              {
+                "text": "本页把它落成两步：先找题干里「谁和谁相等」，再决定设几个未知数。等量关系只有两类：各模块公式（利润、工程、行程、浓度），以及题目人为设定（相同、倍数、多多少）。"
+              }
+            ],
+            [
+              {
+                "text": "公式型等量关系直接从公式里取；设置型等量关系先找「不同场景下什么没变」，例如两种安排下总工程量相同。"
+              }
+            ]
+          ],
+          "difference": [
+            [
+              {
+                "text": "原稿用一页讲定义和公式；本站把「知二求一」单独做成方法卡，并在 4 道例题里逐题标出破题点、列式与易错点。"
+              }
+            ]
+          ],
+          "sourceBlockId": "shuliang-c1-p1-pdf-01"
+        }
+      ]
+    },
+    {
+      "op": "navInsert",
+      "after": "shuliang-c1-p1-nav-formula",
+      "item": {
+        "id": "shuliang-c1-p1-nav-source",
+        "label": "来源对照",
+        "targetBlockId": "shuliang-c1-p1-sc01"
+      }
+    },
+    {
+      "op": "update",
+      "blockId": "shuliang-c1-p1-b3",
+      "set": {
+        "items": [
+          {
+            "label": "利润",
+            "formula": "总利润 = 总收入 - 总成本",
+            "note": "整批利润用「总收入−总成本」；有运费、损耗时先算实际可售数量，再算收入。"
+          },
+          {
+            "label": "工程",
+            "formula": "工程量 = 效率 \\times 时间",
+            "note": "总量、效率、时间知二求一；合作时效率相加，但先确认是否同时开工。"
+          },
+          {
+            "label": "行程",
+            "formula": "路程 = 速度 \\times 时间",
+            "note": "路程、速度、时间知二求一；单位不统一时先换成同一套。"
+          },
+          {
+            "label": "浓度",
+            "formula": "溶质 = 溶液 \\times 浓度",
+            "note": "溶质=溶液×浓度；加水/蒸发时溶质不变，加盐时溶质和溶液都变。"
+          }
+        ]
+      }
+    },
+    {
+      "op": "insertAfter",
+      "blockId": "shuliang-c1-p1-sc01",
+      "blocks": [
+        {
+          "id": "shuliang-c1-p1-recognize",
+          "type": "table",
+          "title": "识别信号：第 1 讲",
+          "columns": [
+            "题干信号",
+            "对应模型",
+            "第一步",
+            "本讲入口"
+          ],
+          "rows": [
+            [
+              "两种方案/两个场景，总量相同",
+              "方程：找不变量",
+              "先列「什么没变」",
+              "方程思维总论"
+            ],
+            [
+              "两类对象、两个总量（头/脚）",
+              "鸡兔同笼·盈亏法",
+              "先假设全是同一类",
+              "鸡兔同笼"
+            ],
+            [
+              "未知数多于方程，要求整数",
+              "普通不定方程",
+              "先看整除/奇偶",
+              "不定方程"
+            ],
+            [
+              "问几个量的组合值，不分别求",
+              "不定方程组·赋零法",
+              "令一个未知数为 0",
+              "非整数型不定方程"
+            ]
+          ],
+          "caption": "先根据题干信号判定模型，再回到对应页；不要一上来就设未知数。"
+        }
+      ]
+    },
+    {
+      "op": "navInsert",
+      "after": "shuliang-c1-p1-nav-source",
+      "item": {
+        "id": "shuliang-c1-p1-nav-recognize",
+        "label": "识别信号",
+        "targetBlockId": "shuliang-c1-p1-recognize"
+      }
+    }
+  ]
+}

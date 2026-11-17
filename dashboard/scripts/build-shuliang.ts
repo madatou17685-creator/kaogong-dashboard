@@ -12,8 +12,14 @@
  * 目录一次写全 48 页（任务书 §5.2）；本轮只导入第 1–4 讲 15 页，
  * 教程卡如实显示「已导入 X / 48」。
  */
+import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import type {
+  TutorialCoverage,
+  TutorialCoverageChapter,
+  TutorialCoveragePage,
+} from "@kg/tutorial";
 import {
   BuildFailedError,
   printedPageSet,
@@ -22,6 +28,7 @@ import {
 } from "./lib/tutorial-build.ts";
 import type {
   BuildPlanChapter,
+  SourcePagesFile,
   TutorialBuildConfig,
 } from "./lib/tutorial-build.ts";
 
@@ -177,6 +184,216 @@ const PLAN: BuildPlanChapter[] = [
   },
 ];
 
+interface InventoryExample {
+  label: string;
+  title: string;
+  id: string | null;
+  selected: boolean;
+  status: string;
+  reason?: string;
+}
+
+interface InventoryFile {
+  selection: { uniqueExamples: number };
+  pageAudit: Array<{
+    printedPage: number;
+    chapter: number;
+    examples: InventoryExample[];
+  }>;
+  questions: Array<{ id: string; tutorialBlockId: string }>;
+}
+
+/**
+ * 生成 coverage.json（M56.1）。
+ *
+ * 口径：
+ *  - 逐页以 source-pages.json 的 1–144 印刷页为准；
+ *  - pageId 由已构建页面的 pdf-page.pageNumber 反查，一页只能归属一个教程页；
+ *  - imported 只数 verified；deferred 只数 catalogued；needs-review / duplicate 单列。
+ */
+function writeCoverage(sourcePages: SourcePagesFile): void {
+  const inventoryPath = path.join(CONTENT_DIR, "question-inventory.json");
+  if (!existsSync(inventoryPath)) {
+    throw new Error("coverage: 缺少 question-inventory.json");
+  }
+  const inventory = JSON.parse(
+    readFileSync(inventoryPath, "utf8"),
+  ) as InventoryFile;
+  const blockIdByInventoryId = new Map(
+    inventory.questions.map((question) => [
+      question.id,
+      question.tutorialBlockId,
+    ]),
+  );
+
+  const pagesById = new Map<
+    string,
+    { blocks: Array<{ type: string; pageNumber?: number }> }
+  >();
+  for (const chapter of PLAN) {
+    for (const page of chapter.pages) {
+      const file = path.join(CONTENT_DIR, "pages", `${page.id}.json`);
+      if (!existsSync(file)) {
+        throw new Error(`coverage: 页面未构建 ${page.id}`);
+      }
+      pagesById.set(
+        page.id,
+        JSON.parse(readFileSync(file, "utf8")) as {
+          blocks: Array<{ type: string; pageNumber?: number }>;
+        },
+      );
+    }
+  }
+
+  const pageIdByPrinted = new Map<number, string>();
+  for (const [pageId, page] of pagesById) {
+    for (const block of page.blocks) {
+      if (block.type !== "pdf-page" || typeof block.pageNumber !== "number") {
+        continue;
+      }
+      if (pageIdByPrinted.has(block.pageNumber)) {
+        throw new Error(
+          `coverage: 原稿 p.${block.pageNumber} 被多个教程页引用`,
+        );
+      }
+      pageIdByPrinted.set(block.pageNumber, pageId);
+    }
+  }
+
+  const auditByPrinted = new Map(
+    inventory.pageAudit.map((entry) => [entry.printedPage, entry]),
+  );
+  const ordered = sourcePages.pages
+    .map((entry) => {
+      if (
+        typeof entry.printedPage !== "number" ||
+        !Number.isInteger(entry.printedPage)
+      ) {
+        throw new Error("coverage: source-pages.json 存在非整数 printedPage");
+      }
+      if (typeof entry.chapter !== "number") {
+        throw new Error(
+          `coverage: p.${entry.printedPage} 缺少 chapter`,
+        );
+      }
+      if (typeof entry.topic !== "string" || entry.topic.trim().length === 0) {
+        throw new Error(
+          `coverage: p.${entry.printedPage} 缺少 topic`,
+        );
+      }
+      return {
+        printedPage: entry.printedPage,
+        chapter: entry.chapter,
+        topic: entry.topic,
+      };
+    })
+    .sort((a, b) => a.printedPage - b.printedPage);
+
+  const pages: TutorialCoveragePage[] = ordered.map((entry) => {
+    const audit = auditByPrinted.get(entry.printedPage);
+    if (!audit) {
+      throw new Error(`coverage: pageAudit 缺少 p.${entry.printedPage}`);
+    }
+    const pageId = pageIdByPrinted.get(entry.printedPage);
+    if (!pageId) {
+      throw new Error(`coverage: 原稿 p.${entry.printedPage} 没有归属页面`);
+    }
+    const items = audit.examples.map((example) => {
+      if (example.selected) {
+        const blockId = example.id
+          ? blockIdByInventoryId.get(example.id)
+          : undefined;
+        if (!blockId) {
+          throw new Error(
+            `coverage: ${example.id ?? example.title} 缺少 tutorialBlockId`,
+          );
+        }
+        return {
+          label: example.label,
+          title: example.title,
+          status: "verified" as const,
+          blockId,
+        };
+      }
+      return {
+        label: example.label,
+        title: example.title,
+        status:
+          example.status as TutorialCoveragePage["items"][number]["status"],
+        ...(example.reason ? { reason: example.reason } : {}),
+      };
+    });
+    return {
+      printedPage: entry.printedPage,
+      chapter: entry.chapter,
+      topic: entry.topic,
+      pageId,
+      examples: items.length,
+      imported: items.filter((item) => item.status === "verified").length,
+      deferred: items.filter((item) => item.status === "catalogued").length,
+      items,
+    };
+  });
+
+  const chapterNumbers = [
+    ...new Set(ordered.map((entry) => entry.chapter)),
+  ].sort((a, b) => a - b);
+  const chapters: TutorialCoverageChapter[] = chapterNumbers.map((chapter) => {
+    const chapterPages = pages.filter((page) => page.chapter === chapter);
+    return {
+      chapter,
+      topic: chapterPages[0]?.topic ?? "",
+      fromPage: Math.min(...chapterPages.map((page) => page.printedPage)),
+      toPage: Math.max(...chapterPages.map((page) => page.printedPage)),
+      examples: chapterPages.reduce((sum, page) => sum + page.examples, 0),
+      imported: chapterPages.reduce((sum, page) => sum + page.imported, 0),
+      deferred: chapterPages.reduce((sum, page) => sum + page.deferred, 0),
+    };
+  });
+
+  const imported = pages.reduce((sum, page) => sum + page.imported, 0);
+  const totals: TutorialCoverage["totals"] = {
+    records: pages.reduce((sum, page) => sum + page.examples, 0),
+    uniqueExamples: inventory.selection.uniqueExamples,
+    imported,
+    deferred: pages.reduce((sum, page) => sum + page.deferred, 0),
+    needsReview: pages.reduce(
+      (sum, page) =>
+        sum +
+        page.items.filter((item) => item.status === "needs-review").length,
+      0,
+    ),
+    duplicate: pages.reduce(
+      (sum, page) =>
+        sum + page.items.filter((item) => item.status === "duplicate").length,
+      0,
+    ),
+    coveragePct:
+      inventory.selection.uniqueExamples > 0
+        ? Math.round(
+            (imported / inventory.selection.uniqueExamples) * 1000,
+          ) / 10
+        : 0,
+  };
+
+  const coverage: TutorialCoverage = {
+    tutorialKey: "shuliang",
+    generatedAt: new Date().toISOString(),
+    printedPages: pages.length,
+    totals,
+    chapters,
+    pages,
+  };
+  writeFileSync(
+    path.join(CONTENT_DIR, "coverage.json"),
+    `${JSON.stringify(coverage, null, 2)}\n`,
+    "utf8",
+  );
+  console.log(
+    `[coverage] ${pages.length} 页 / ${totals.records} 条记录 / 导入 ${totals.imported} / 未导入 ${totals.deferred} / 覆盖率 ${totals.coveragePct}%`,
+  );
+}
+
 function main(): void {
   const args = parseArgs(process.argv.slice(2));
   const sourcePages = readSourcePages(CONTENT_DIR);
@@ -200,10 +417,12 @@ function main(): void {
     pageNumbers: printedPageSet(sourcePages),
     idHint: "shuliang-c{讲}-p{页}（讲 1–13）",
     tutorialKey: "shuliang",
+    enhancementsDir: path.join(ROOT, "content-enhancements", "shuliang"),
   };
 
   try {
     runTutorialBuild(config, args);
+    if (args.all && !args.dryRun) writeCoverage(sourcePages);
   } catch (error) {
     if (error instanceof BuildFailedError) {
       console.error("构建失败，作者稿未通过质量门禁：");

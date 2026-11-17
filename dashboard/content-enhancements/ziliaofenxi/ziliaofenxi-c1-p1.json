@@ -1,0 +1,326 @@
+{
+  "pageId": "ziliaofenxi-c1-p1",
+  "operations": [
+    {
+      "op": "insertAfter",
+      "blockId": "ziliaofenxi-c1-p1-b1",
+      "blocks": [
+        {
+          "id": "ziliaofenxi-c1-p1-provenance",
+          "type": "callout",
+          "variant": "info",
+          "title": "先看清这 297 道题的来源分层",
+          "content": [
+            [
+              {
+                "text": "本教程共 297 道练习：20 道带可核对年份/考区（如「真题·2018吉林」「真题·2022国考」），13 道标为「讲义练习·分数比较」，9 道保留讲义里的具体练习名，其余 255 道原稿没有给年份或考区，统一标为「练习题·来源待考」。"
+              }
+            ],
+            [
+              {
+                "text": "「来源待考」不等于题目来路不明，而是原稿没给可核对的真题标签。用它练方法和速算没问题，但不要把年份、考区当成真题记忆；遇到标了「真题·年份考区」的题，再按真题复盘。"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "op": "insertAfter",
+      "blockId": "ziliaofenxi-c1-p1-b2",
+      "blocks": [
+        {
+          "id": "ziliaofenxi-c1-p1-sc1",
+          "type": "source-compare",
+          "title": "讲义把资料分析拆成两种能力",
+          "leftTitle": "讲义原文",
+          "rightTitle": "本站拆解",
+          "quotes": [
+            {
+              "sourceName": "小P 讲义",
+              "sourceKind": "primary",
+              "locator": "本页 · 考查什么第 1 段",
+              "text": "资料分析主要测查对文字、数字、图表等统计性资料的综合理解能力和分析加工能力。",
+              "note": "两种能力不是并列口号，而是有先后：先理解，再加工。"
+            },
+            {
+              "sourceName": "小P 讲义",
+              "sourceKind": "primary",
+              "locator": "本页 · 考查什么第 2 段",
+              "text": "题目的本质不是单纯考算术，而是要求先理解题目和材料，再对数据进行分析、加工，得到题目所需结果。",
+              "note": "这句话解释了为什么速算不能替代读题。"
+            },
+            {
+              "sourceName": "小P 讲义",
+              "sourceKind": "primary",
+              "locator": "本页 · 本节要点第 1 条",
+              "text": "资料分析不是先把材料通读完再做题，而是围绕题目要求去定位数据。",
+              "note": "阅读顺序：题干 → 材料定位，不是材料通读。"
+            }
+          ],
+          "ourReading": [
+            [
+              {
+                "text": "把这三句话连起来，就是资料分析的固定动作：先看题干问什么，再带着时间、主体、定语回材料找数据，最后判断数据关系并选择够用的计算精度。"
+              }
+            ],
+            [
+              {
+                "text": "所以「读不懂题」和「算得慢」是两类问题：前者要先补名词和问法，后者才轮到速算。方向错了，算得越快错得越远。"
+              }
+            ]
+          ],
+          "difference": [
+            [
+              {
+                "text": "讲义把两种能力分开讲；本站把它落成一个可执行顺序：题干问法 → 时间/主体/定语 → 数据关系 → 按选项精度计算。后面的 1.2–1.5 都在补这个顺序里的概念和公式。"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "ziliaofenxi-c1-p1-mb",
+          "type": "table",
+          "title": "先做 / 后做 / 放弃",
+          "columns": [
+            "情形",
+            "策略",
+            "为什么",
+            "注意"
+          ],
+          "rows": [
+            [
+              "题干短、时间主体清楚",
+              "先做",
+              "定位成本低，容易拿分",
+              "先把问法看准"
+            ],
+            [
+              "材料长但题干明确",
+              "先做",
+              "只需要局部数据，不必通读",
+              "用关键词回材料"
+            ],
+            [
+              "计算量大、选项又密",
+              "后做",
+              "先拿容易题，避免卡住",
+              "标记后回头"
+            ],
+            [
+              "题干问法看不懂",
+              "先回概念",
+              "硬算只会放大方向错误",
+              "回看 1.2–1.4"
+            ],
+            [
+              "时间不够",
+              "放弃精算",
+              "估算到能区分选项即可",
+              "不要为空题纠结"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "op": "insertAfter",
+      "blockId": "ziliaofenxi-c1-p1-b3",
+      "blocks": [
+        {
+          "id": "ziliaofenxi-c1-p1-sd1",
+          "type": "step-drill",
+          "title": "跟做：先题干，再材料",
+          "intro": [
+            [
+              {
+                "text": "资料分析的第一步不是算，而是定位。用四步把一道题拆开。"
+              }
+            ]
+          ],
+          "steps": [
+            {
+              "id": "s1",
+              "prompt": "拿到一道资料分析题，先看哪里？",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "整段材料",
+                  "note": "通读材料太慢，而且会抓不住重点。"
+                },
+                {
+                  "key": "B",
+                  "text": "题干问法",
+                  "note": "先确认问的是量、率、百分点还是特殊名词。"
+                },
+                {
+                  "key": "C",
+                  "text": "选项数字",
+                  "note": "选项用于最后定精度，不是第一步。"
+                },
+                {
+                  "key": "D",
+                  "text": "计算器",
+                  "note": "资料分析考试不允许计算器。"
+                }
+              ],
+              "answer": "B",
+              "explanation": [
+                [
+                  {
+                    "text": "先看题干问法，才能决定回材料找什么数据、用什么公式。"
+                  }
+                ]
+              ]
+            },
+            {
+              "id": "s2",
+              "prompt": "回材料定位时，优先找哪三样？",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "所有数字",
+                  "note": "数字太多，先找错会浪费 time。"
+                },
+                {
+                  "key": "B",
+                  "text": "第一段",
+                  "note": "第一段不一定包含题目要的数据。"
+                },
+                {
+                  "key": "C",
+                  "text": "时间、主体、定语",
+                  "note": "这三样决定你找的是哪一行、哪一列。"
+                },
+                {
+                  "key": "D",
+                  "text": "图表标题",
+                  "note": "标题只是入口，不能替代定位。"
+                }
+              ],
+              "answer": "C",
+              "explanation": [
+                [
+                  {
+                    "text": "时间、主体、定语是定位的三把钥匙；三样对上，数据才找得准。"
+                  }
+                ]
+              ]
+            },
+            {
+              "id": "s3",
+              "prompt": "数据找到后，先判断什么？",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "单位换算",
+                  "note": "单位要检查，但先判断关系。"
+                },
+                {
+                  "key": "B",
+                  "text": "小数位数",
+                  "note": "精度由选项决定，不是先算到几位。"
+                },
+                {
+                  "key": "C",
+                  "text": "选项顺序",
+                  "note": "选项顺序没有信息量。"
+                },
+                {
+                  "key": "D",
+                  "text": "数据关系",
+                  "note": "加减、乘除、比例、比较，决定用哪个公式。"
+                }
+              ],
+              "answer": "D",
+              "explanation": [
+                [
+                  {
+                    "text": "先判断数据关系，再选公式；关系判断错，公式一定用错。"
+                  }
+                ]
+              ]
+            },
+            {
+              "id": "s4",
+              "prompt": "选项差距较大时，计算应该做到什么程度？",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "估算到能区分选项",
+                  "note": "资料分析追求的是选对，不是算到精确小数。"
+                },
+                {
+                  "key": "B",
+                  "text": "精确到小数点后两位",
+                  "note": "多数题不需要，浪费时间。"
+                },
+                {
+                  "key": "C",
+                  "text": "直接放弃",
+                  "note": "能估算就不要放弃。"
+                },
+                {
+                  "key": "D",
+                  "text": "猜一个",
+                  "note": "估算比猜更可靠。"
+                }
+              ],
+              "answer": "A",
+              "explanation": [
+                [
+                  {
+                    "text": "选项差距大时，估算到能锁定唯一选项即可；只有选项很密才需要精算。"
+                  }
+                ]
+              ]
+            }
+          ],
+          "summary": [
+            [
+              {
+                "text": "先题干 → 再时间/主体/定语 → 再数据关系 → 最后按选项精度计算。"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "op": "navInsert",
+      "after": "ziliaofenxi-c1-p1-nav-1",
+      "item": {
+        "id": "ziliaofenxi-c1-p1-nav-provenance",
+        "label": "来源说明",
+        "targetBlockId": "ziliaofenxi-c1-p1-provenance"
+      }
+    },
+    {
+      "op": "navInsert",
+      "after": "ziliaofenxi-c1-p1-nav-provenance",
+      "item": {
+        "id": "ziliaofenxi-c1-p1-nav-sc1",
+        "label": "来源对照",
+        "targetBlockId": "ziliaofenxi-c1-p1-sc1"
+      }
+    },
+    {
+      "op": "navInsert",
+      "after": "ziliaofenxi-c1-p1-nav-sc1",
+      "item": {
+        "id": "ziliaofenxi-c1-p1-nav-mb",
+        "label": "先做后做",
+        "targetBlockId": "ziliaofenxi-c1-p1-mb"
+      }
+    },
+    {
+      "op": "navInsert",
+      "after": "ziliaofenxi-c1-p1-nav-3",
+      "item": {
+        "id": "ziliaofenxi-c1-p1-nav-sd1",
+        "label": "跟做",
+        "targetBlockId": "ziliaofenxi-c1-p1-sd1"
+      }
+    }
+  ]
+}

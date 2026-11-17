@@ -1,0 +1,98 @@
+{
+  "pageId": "shuliang-c6-p2",
+  "operations": [
+    {
+      "op": "update",
+      "blockId": "shuliang-c6-p2-b3",
+      "set": {
+        "items": [
+          {
+            "label": "两段等路程",
+            "formula": "v_{\\text{平均}} = \\frac{2v_1v_2}{v_1 + v_2}",
+            "note": "只在两段路程相等时用；不等路程要用总路程÷总时间。"
+          },
+          {
+            "label": "总路程",
+            "formula": "s_{\\text{总}} = v_{\\text{平均}} \\times t_{\\text{总}}",
+            "note": "总路程=平均速度×总时间；时间要加总，不能只取一段。"
+          },
+          {
+            "label": "上下坡合看",
+            "formula": "v_{\\text{上下坡}} = \\frac{2 \\times v_{\\text{上}} \\times v_{\\text{下}}}{v_{\\text{上}} + v_{\\text{下}}}",
+            "note": [
+              [
+                {
+                  "text": "往返时上坡总路程=下坡总路程，才能合看。"
+                }
+              ]
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "op": "update",
+      "blockId": "shuliang-c6-p2-b7",
+      "set": {
+        "items": [
+          {
+            "label": "平均速度",
+            "formula": "\\bar{v} = \\frac{v_0 + v_t}{2}",
+            "note": "匀变速直线运动可用 (v0+vt)/2；非匀变速不适用。"
+          },
+          {
+            "label": "路程",
+            "formula": "s = \\bar{v} \\times t = \\frac{v_0 + v_t}{2} \\times t",
+            "note": "s=平均速度×t；先确认加速度恒定。"
+          },
+          {
+            "label": "匀加速+匀减速",
+            "formula": "\\bar{v}_{\\text{全程}} = \\frac{v_{\\max}}{2}",
+            "note": [
+              [
+                {
+                  "text": "从 0 加速到 vmax，再减速到 0，两段平均都是 vmax/2。"
+                }
+              ]
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "op": "insertAfter",
+      "blockId": "shuliang-c6-p2-b3",
+      "blocks": [
+        {
+          "id": "shuliang-c6-p2-sc02",
+          "type": "source-compare",
+          "title": "原稿这道题怎么问",
+          "quotes": [
+            {
+              "sourceName": "小P",
+              "sourceKind": "primary",
+              "page": 52,
+              "text": "小明从家到学校去上学，先上坡后下坡。到学校后，小明发现没带物理课本，立刻回家拿书，往返共用 36 分钟，假设小明上坡速度为 80 米/分钟，……",
+              "note": "题干节选；本站把它拆成破题点、列式、易错点。"
+            }
+          ],
+          "ourReading": [
+            [
+              {
+                "text": "本站把「等路程平均速度与匀变速」整理成方法卡 + 例题：先判断模型，再按步骤列式；例题的破题点、列式、易错点分开写。"
+              }
+            ]
+          ],
+          "difference": [
+            [
+              {
+                "text": "原稿按页讲方法与例题；本站把判定信号和第一步单独提出来，并给每道例题补了选项批注与易错点。"
+              }
+            ]
+          ],
+          "sourceBlockId": "shuliang-c6-p2-pdf-01"
+        }
+      ]
+    }
+  ]
+}

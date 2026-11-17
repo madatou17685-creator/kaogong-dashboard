@@ -38,6 +38,7 @@ import {
   collectPageStats,
 } from "../packages/tutorial/src/stats.ts";
 import { applyContentPatches } from "./apply-content-patches.ts";
+import { applyTutorialEnhancements } from "./apply-tutorial-enhancements.ts";
 
 // ---------------------------------------------------------------------------
 // 常量
@@ -661,9 +662,21 @@ async function main(): Promise<void> {
     log(
       `✓ 补丁：${patchResult.files} 个文件 / ${patchResult.patches} 条；写入 ${patchResult.written ? patchResult.files : 0} 个页面`,
     );
+
+    // 3.6) 内容增强：同样必须在复算 counts / hashes 之前，保证 manifest 反映增强后的页面
+    log("");
+    log("→ 应用内容增强（content-enhancements/ziliaofenxi）");
+    const enhancementResult = applyTutorialEnhancements({
+      key: "ziliaofenxi",
+      log,
+    });
+    log(
+      `✓ 增强：${enhancementResult.files} 个文件 / ${enhancementResult.pages} 页变更 / ` +
+        `${enhancementResult.insertedBlocks} 个插入块 / ${enhancementResult.insertedNavItems} 个导航项`,
+    );
   } else {
     log("");
-    log("! --no-patch：跳过内容补丁（仅调试，页面可能是未修复版本）");
+    log("! --no-patch：跳过内容补丁与内容增强（仅调试，页面可能是未修复版本）");
   }
 
   // 4) manifest：以磁盘上实际存在的页面为准，不写死 42

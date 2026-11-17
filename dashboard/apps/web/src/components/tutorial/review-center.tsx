@@ -12,9 +12,12 @@ import {
 } from "lucide-react";
 import { useTutorialLearning } from "@/components/tutorial/use-tutorial-learning";
 import {
+  TUTORIAL_ERROR_TAGS,
+  filterReviewItemsByErrorTag,
   formatReviewDueLabel,
   formatReviewScheduledLabel,
   formatTutorialTime,
+  type TutorialErrorTag,
   type TutorialLearningCatalog,
   type TutorialReviewCollection,
   type TutorialReviewItem,
@@ -43,6 +46,8 @@ function typeLabel(type: string | null): string {
   if (type === "example-reveal") return "例题";
   if (type === "argument-structure") return "结构拆解";
   if (type === "argument-sort") return "分类互动";
+  if (type === "step-drill") return "分步推演";
+  if (type === "calc-input") return "估算填空";
   return type ?? "互动块";
 }
 
@@ -223,6 +228,7 @@ export function ReviewCenter({
 }) {
   const { ready, review } = useTutorialLearning(catalog);
   const [tab, setTab] = useState<TutorialReviewKind>(initialTab);
+  const [errorTag, setErrorTag] = useState<TutorialErrorTag | "all">("all");
   const [now] = useState(() => Date.now());
   const [tutorialFilter, setTutorialFilter] = useState(() =>
     initialTutorial &&
@@ -242,10 +248,30 @@ export function ReviewCenter({
   const matchesFilter = (item: TutorialReviewItem): boolean =>
     tutorialFilter === "all" || item.tutorialKey === tutorialFilter;
 
-  const visibleItems = reviewItems(tab, review).filter(matchesFilter);
-  const visibleOrphans = review.orphan.filter(
+  const tabItems = reviewItems(tab, review).filter(matchesFilter);
+  const tabOrphans = review.orphan.filter(
     (item) => item.kind === tab && matchesFilter(item),
   );
+  const showErrorFilter = tab === "pending" || tab === "scheduled";
+  const activeErrorTag = showErrorFilter ? errorTag : "all";
+  const visibleItems = filterReviewItemsByErrorTag(tabItems, activeErrorTag);
+  const visibleOrphans = filterReviewItemsByErrorTag(
+    tabOrphans,
+    activeErrorTag,
+  );
+
+  const tagCounts = new Map<TutorialErrorTag, number>();
+  for (const tag of TUTORIAL_ERROR_TAGS) tagCounts.set(tag, 0);
+  if (showErrorFilter) {
+    for (const item of [...tabItems, ...tabOrphans]) {
+      for (const tag of item.errorTags) {
+        if (tagCounts.has(tag)) tagCounts.set(tag, (tagCounts.get(tag) ?? 0) + 1);
+      }
+    }
+  }
+  const tabItemCount = tabItems.length + tabOrphans.length;
+  const filteredEmpty =
+    tabItemCount > 0 && visibleItems.length + visibleOrphans.length === 0;
 
   return (
     <div className="space-y-4">
@@ -326,12 +352,73 @@ export function ReviewCenter({
         })}
       </div>
 
+      {ready && showErrorFilter ? (
+        <div
+          role="group"
+          aria-label="错因筛选"
+          className="flex flex-wrap items-center gap-1.5"
+        >
+          <span className="text-2xs text-subtle">错因</span>
+          <button
+            type="button"
+            data-review-error-tag="all"
+            aria-pressed={errorTag === "all"}
+            onClick={() => setErrorTag("all")}
+            className={cn(
+              "rounded-md border px-2 py-1 text-2xs",
+              errorTag === "all"
+                ? "border-accent/40 bg-accent/10 text-accent"
+                : "border-line bg-surface-2 text-muted hover:text-ink",
+            )}
+          >
+            全部
+            <span className="ml-1 num">{tabItemCount}</span>
+          </button>
+          {TUTORIAL_ERROR_TAGS.map((tag) => {
+            const count = tagCounts.get(tag) ?? 0;
+            return (
+              <button
+                key={tag}
+                type="button"
+                data-review-error-tag={tag}
+                aria-pressed={errorTag === tag}
+                disabled={count === 0}
+                onClick={() => setErrorTag(tag)}
+                className={cn(
+                  "rounded-md border px-2 py-1 text-2xs",
+                  errorTag === tag
+                    ? "border-accent/40 bg-accent/10 text-accent"
+                    : "border-line bg-surface-2 text-muted hover:text-ink",
+                  count === 0 ? "opacity-50" : "",
+                )}
+              >
+                {tag}
+                <span className="ml-1 num">{count}</span>
+              </button>
+            );
+          })}
+        </div>
+      ) : null}
+
       {!ready ? (
         <div className="space-y-2">
           <div className="h-16 animate-pulse rounded-card border border-line bg-surface" />
           <div className="h-16 animate-pulse rounded-card border border-line bg-surface" />
           <p className="text-xs text-subtle">正在读取本机学习记录…</p>
         </div>
+      ) : filteredEmpty ? (
+        <section className="rounded-card border border-line bg-surface p-5">
+          <p className="text-sm text-muted">
+            当前错因筛选下没有条目。
+          </p>
+          <button
+            type="button"
+            onClick={() => setErrorTag("all")}
+            className="tap-control mt-3 inline-flex items-center gap-1 text-xs text-accent"
+          >
+            清除错因筛选
+          </button>
+        </section>
       ) : visibleItems.length === 0 && visibleOrphans.length === 0 ? (
         <section className="rounded-card border border-line bg-surface p-5">
           <p className="text-sm text-muted">{EMPTY_TEXT[tab]}</p>

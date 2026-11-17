@@ -13,7 +13,7 @@
     ],
     [
       {
-        "text": "这一页用蛋糕、100 名学生、75 人分3 队三道题，练「总量固定 + 互不相同 + 整数」的构造。"
+        "text": "这一页用 9 道题：蛋糕、100 名学生、75 人分 3 队、400 个玩具、20 人考试、96 名志愿者、唱歌跳舞、两道题、物理化学，练「总量固定 + 互不相同 + 整数」的构造。"
       }
     ]
   ],
@@ -36,6 +36,16 @@
         "targetBlockId": "shuliang-c8-p2-q01"
       },
       {
+        "id": "shuliang-c8-p2-nav-q4",
+        "label": "例 2 400 个玩具",
+        "targetBlockId": "shuliang-c8-p2-q04"
+      },
+      {
+        "id": "shuliang-c8-p2-nav-q5",
+        "label": "例 3 20 人考试",
+        "targetBlockId": "shuliang-c8-p2-q05"
+      },
+      {
         "id": "shuliang-c8-p2-nav-q2",
         "label": "例 1 100 名学生",
         "targetBlockId": "shuliang-c8-p2-q02"
@@ -44,6 +54,26 @@
         "id": "shuliang-c8-p2-nav-q3",
         "label": "例 2 75 人",
         "targetBlockId": "shuliang-c8-p2-q03"
+      },
+      {
+        "id": "shuliang-c8-p2-nav-q6",
+        "label": "例 3 96 名志愿者",
+        "targetBlockId": "shuliang-c8-p2-q06"
+      },
+      {
+        "id": "shuliang-c8-p2-nav-q7",
+        "label": "例 1 唱歌跳舞",
+        "targetBlockId": "shuliang-c8-p2-q07"
+      },
+      {
+        "id": "shuliang-c8-p2-nav-q8",
+        "label": "例 2 两道题",
+        "targetBlockId": "shuliang-c8-p2-q08"
+      },
+      {
+        "id": "shuliang-c8-p2-nav-q9",
+        "label": "例 3 物理化学",
+        "targetBlockId": "shuliang-c8-p2-q09"
       },
       {
         "id": "shuliang-c8-p2-nav-pdf",
@@ -225,6 +255,148 @@
       "defaultShowAnalysis": false
     },
     {
+      "id": "shuliang-c8-p2-q04",
+      "type": "example-reveal",
+      "source": "例 2 · 原稿 p.75",
+      "title": "400 个玩具：人数最大值至少",
+      "isRealQuestion": true,
+      "wrongNotebookEligible": false,
+      "stem": "将 400 个玩具分给若干个小朋友，每个小朋友分得玩具数量大于等于 1，小于等于 11，则得到相同玩具个数的小朋友人数最大值至少为（）。",
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "6 人"
+            }
+          ],
+          "note": "只铺了 6 层。",
+          "noteTone": "negative"
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "7 人"
+            }
+          ]
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "8 人"
+            }
+          ],
+          "note": "6+2。",
+          "noteTone": "negative"
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "9 人"
+            }
+          ],
+          "note": "把 11 个抽屉当成 10 个。",
+          "noteTone": "negative"
+        }
+      ],
+      "answer": "B",
+      "answerVerified": true,
+      "answerSource": "解析原文+复算",
+      "analysis": [
+        [
+          {
+            "text": "破题点：按玩具个数 1–11 分成 11 个抽屉；要让人数最多的抽屉尽量小，就先每层尽量铺满。"
+          }
+        ],
+        [
+          {
+            "text": "列式：铺满一层 1+2+…+11=66 个；400=66×6+4，铺 6 层后还剩 4 个，必须再开第 7 层，所以至少 7 人。"
+          }
+        ],
+        [
+          {
+            "text": "易错点：剩下 4 个不能塞进已有 6 层而不增加人数；余数不为 0 就要 +1 层。"
+          }
+        ]
+      ],
+      "showAnalysisToggle": true,
+      "defaultShowAnalysis": false
+    },
+    {
+      "id": "shuliang-c8-p2-q05",
+      "type": "example-reveal",
+      "source": "例 3 · 原稿 p.75",
+      "title": "第 10 名最低分",
+      "isRealQuestion": true,
+      "wrongNotebookEligible": false,
+      "stem": "某机关 20 人参加百分制的普法考试，及格线为 60 分，20 人的平均成绩为 88 分，及格率为 95%。所有人得分均为整数，且彼此得分不同。问成绩排名第十的人最低考了多少分：",
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "88 分"
+            }
+          ],
+          "note": "把 88.2 向下取整。",
+          "noteTone": "negative"
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "89 分"
+            }
+          ]
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "90 分"
+            }
+          ],
+          "note": "把第 10 名当第 9 名。",
+          "noteTone": "negative"
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "91 分"
+            }
+          ],
+          "note": "前 9 名少算 1 分。",
+          "noteTone": "negative"
+        }
+      ],
+      "answer": "B",
+      "answerVerified": true,
+      "answerSource": "解析原文+复算",
+      "analysis": [
+        [
+          {
+            "text": "破题点：平均分 88 → 总分 1760；及格率 95% → 20 人里只有 1 人低于 60 分。要让第 10 名最低，前 9 名和其他人都尽量高。"
+          }
+        ],
+        [
+          {
+            "text": "列式：前 9 名 100、99、…、92，共 864；设第 10 名为 a，第 11–19 名为 a−1、…、a−9，第 20 名 59。864+10a−45+59=1760 → 10a=882 → a=88.2，取整数最低 89。"
+          }
+        ],
+        [
+          {
+            "text": "易错点：第 20 名最高只能 59（低于 60）；a 是整数，88.2 要向上取整。"
+          }
+        ]
+      ],
+      "showAnalysisToggle": true,
+      "defaultShowAnalysis": false
+    },
+    {
       "id": "shuliang-c8-p2-q02",
       "type": "example-reveal",
       "source": "例 1 · 原稿 p.76",
@@ -356,6 +528,290 @@
         [
           {
             "text": "易错点：人数必须是整数；a 要向下取整，b 不能小于 2a。"
+          }
+        ]
+      ],
+      "showAnalysisToggle": true,
+      "defaultShowAnalysis": false
+    },
+    {
+      "id": "shuliang-c8-p2-q06",
+      "type": "example-reveal",
+      "source": "例 3 · 原稿 p.76",
+      "title": "96 名志愿者：D 班最多",
+      "isRealQuestion": true,
+      "wrongNotebookEligible": false,
+      "stem": "某年级从 A、B、C、D 四个班招募 96 名志愿者，其中 A 班志愿者人数占总数 1/3，B 班志愿者人数比 C 班多 4 人，D 班志愿者人数比其他三个班都少。问 D 班最多能有多少名志愿者？",
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "18 人"
+            }
+          ]
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "19 人"
+            }
+          ],
+          "note": "C=20 时 D=19，但 B+C+D 不等于 64。",
+          "noteTone": "negative"
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "20 人"
+            }
+          ],
+          "note": "直接把 64÷3 取整。",
+          "noteTone": "negative"
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "21 人"
+            }
+          ],
+          "note": "让 D 与 C 相等，违反「都少」。",
+          "noteTone": "negative"
+        }
+      ],
+      "answer": "A",
+      "answerVerified": true,
+      "answerSource": "解析原文+复算",
+      "analysis": [
+        [
+          {
+            "text": "破题点：A=96×1/3=32，所以 B+C+D=64；D 最少，设 C=a、B=a+4、D=a−n（n≥1）。"
+          }
+        ],
+        [
+          {
+            "text": "列式：3a+4−n=64 → 3a=60+n；D=64−2a，要让 D 最大就要 a 最小。n≥1 且 60+n 能被 3 整除，最小 n=3、a=21，D=64−42=18。"
+          }
+        ],
+        [
+          {
+            "text": "易错点：D 必须严格小于 C，n≥1；a=20 时 B+C+D=63，不等于 64。"
+          }
+        ]
+      ],
+      "showAnalysisToggle": true,
+      "defaultShowAnalysis": false
+    },
+    {
+      "id": "shuliang-c8-p2-q07",
+      "type": "example-reveal",
+      "source": "例 1 · 原稿 p.77",
+      "title": "双集合：唱歌跳舞都爱",
+      "isRealQuestion": true,
+      "wrongNotebookEligible": false,
+      "stem": "某班有 54 名学生，其中有 24 名同学喜欢唱歌，有 32 名同学喜欢跳舞，唱歌、跳舞都不喜欢的有 7 名同学，那么既喜欢唱歌也喜欢跳舞的同学有多少人？",
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "9 人"
+            }
+          ]
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "23 人"
+            }
+          ],
+          "note": "24+32−33。",
+          "noteTone": "negative"
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "28 人"
+            }
+          ],
+          "note": "24+32−28。",
+          "noteTone": "negative"
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "13 人"
+            }
+          ],
+          "note": "32−19。",
+          "noteTone": "negative"
+        }
+      ],
+      "answer": "A",
+      "answerVerified": true,
+      "answerSource": "解析原文+复算",
+      "analysis": [
+        [
+          {
+            "text": "破题点：先去掉「都不喜欢」的 7 人，剩下 47 人至少喜欢一项；再用两集合容斥求交集。"
+          }
+        ],
+        [
+          {
+            "text": "列式：A∪B=54−7=47；A∩B=A+B−A∪B=24+32−47=9。"
+          }
+        ],
+        [
+          {
+            "text": "易错点：都不喜欢的 7 人不在 A、B 任何一个集合里，先减掉；交集不是 24+32−54。"
+          }
+        ]
+      ],
+      "showAnalysisToggle": true,
+      "defaultShowAnalysis": false
+    },
+    {
+      "id": "shuliang-c8-p2-q08",
+      "type": "example-reveal",
+      "source": "例 2 · 原稿 p.77",
+      "title": "只做对第二题",
+      "isRealQuestion": true,
+      "wrongNotebookEligible": false,
+      "stem": "某班共有 46 人参加了一次数学测验，其中 35 人做对了第一题，28 人做对了第二题，有 3 人都做错了这两道题，那么该班有多少人只做对了第二题？",
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "8 人"
+            }
+          ]
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "11 人"
+            }
+          ],
+          "note": "28−17。",
+          "noteTone": "negative"
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "15 人"
+            }
+          ],
+          "note": "35−20。",
+          "noteTone": "negative"
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "18 人"
+            }
+          ],
+          "note": "46−28。",
+          "noteTone": "negative"
+        }
+      ],
+      "answer": "A",
+      "answerVerified": true,
+      "answerSource": "解析原文+复算",
+      "analysis": [
+        [
+          {
+            "text": "破题点：先去掉两题都错的 3 人，剩下 43 人至少做对一题；再求两题都对的人数。"
+          }
+        ],
+        [
+          {
+            "text": "列式：A∪B=46−3=43；A∩B=35+28−43=20；只做对第二题 =28−20=8。"
+          }
+        ],
+        [
+          {
+            "text": "易错点：问的是「只做对第二题」，不是「做对第二题」；要减掉交集。"
+          }
+        ]
+      ],
+      "showAnalysisToggle": true,
+      "defaultShowAnalysis": false
+    },
+    {
+      "id": "shuliang-c8-p2-q09",
+      "type": "example-reveal",
+      "source": "例 3 · 原稿 pp.77–78",
+      "title": "双集合：物化都及格",
+      "isRealQuestion": true,
+      "wrongNotebookEligible": false,
+      "stem": "某班期末考试结束后统计，物理、化学均不及格的人数占全班的 14%，物理及格人数比化学及格人数多 10 人，且化学及格的人数占全班人数 60%。已知全班人数不超过 70 人，问物理及格人中化学也及格的有多少人？",
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "25 人"
+            }
+          ],
+          "note": "40+30−45。",
+          "noteTone": "negative"
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "26 人"
+            }
+          ],
+          "note": "40+30−44。",
+          "noteTone": "negative"
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "27 人"
+            }
+          ]
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "28 人"
+            }
+          ],
+          "note": "40+30−42。",
+          "noteTone": "negative"
+        }
+      ],
+      "answer": "C",
+      "answerVerified": true,
+      "answerSource": "解析原文+复算",
+      "analysis": [
+        [
+          {
+            "text": "破题点：14%=7/50，所以全班人数是 50 的倍数；又不超过 70，只能是 50。"
+          }
+        ],
+        [
+          {
+            "text": "列式：物化都不及格 7 人，至少一科及格 43 人；化学及格 30 人，物理及格 40 人；两科都及格 =40+30−43=27。"
+          }
+        ],
+        [
+          {
+            "text": "易错点：14% 要化成 7/50 才能确定总人数；问的是「物理及格中化学也及格」，就是交集。"
           }
         ]
       ],

@@ -1,0 +1,566 @@
+{
+  "pageId": "ziliaofenxi-c1-p3",
+  "operations": [
+    {
+      "op": "pageUpdate",
+      "set": {
+        "intro": [
+          [
+            {
+              "text": "本节解决「材料很长时，怎么用题目反查数据」的做题顺序。先修：基期、现期、增量。学完你能：① 用主体、定语、时间、指标四个抓手定位；② 在累计表里拆出单月或单季；③ 遇到间接数据先用整体减部分。预计 12 分钟。"
+            }
+          ]
+        ]
+      }
+    },
+    {
+      "op": "insertAfter",
+      "blockId": "ziliaofenxi-c1-p3-b1",
+      "blocks": [
+        {
+          "id": "ziliaofenxi-c1-p3-sc1",
+          "type": "source-compare",
+          "title": "先题后文不是速读，是建索引",
+          "leftTitle": "讲义原文",
+          "rightTitle": "本站拆解",
+          "quotes": [
+            {
+              "sourceName": "小P 讲义",
+              "sourceKind": "primary",
+              "locator": "本页 · 资料分析的基本做题模式第 1 步",
+              "text": "先明确题目问什么：主体、时间、指标、单位、问法。",
+              "note": "五个条件就是回材料找数的索引。"
+            },
+            {
+              "sourceName": "小P 讲义",
+              "sourceKind": "primary",
+              "locator": "本页 · 文字材料找数的三个抓手第 1 条",
+              "text": "先找数字：数字通常是定位锚点。找到数字后，再看数字前后的主体和限制条件。",
+              "note": "先看到数字，再核对其修饰语。"
+            },
+            {
+              "sourceName": "小P 讲义",
+              "sourceKind": "primary",
+              "locator": "本页 · 变化量：只看变化幅度第 1 条",
+              "text": "变化量是增量的绝对值，以基期、现期中的高者减去低者得到。",
+              "note": "变化量只看幅度，不看方向。"
+            }
+          ],
+          "ourReading": [
+            [
+              {
+                "text": "先题后文的本质是「用题目建索引」：主体、定语、时间、指标四个条件同时命中的数字才是目标数据。材料不需要通读，只需要按索引跳读；这一步决定了后面计算有没有用对数。"
+              }
+            ],
+            [
+              {
+                "text": "定位到数据后还要判断关系：直接给出的做加减，间接给出的用整体减部分，累计表则用后一个累计减前一个累计。关系判断错了，计算再准也是错的。"
+              }
+            ]
+          ],
+          "difference": [
+            [
+              {
+                "text": "讲义把流程画成单向四步，实战中是来回迭代的：找不到数就回到题干检查定语，而不是重读材料；累计表要先拆单期再比较；图形题要先看图例，避免把柱高当增速。"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "op": "insertAfter",
+      "blockId": "ziliaofenxi-c1-p3-sc1",
+      "blocks": [
+        {
+          "id": "ziliaofenxi-c1-p3-method-boundary",
+          "type": "table",
+          "title": "不同材料的定位与拆数边界",
+          "columns": [
+            "情形",
+            "首选",
+            "为什么",
+            "注意"
+          ],
+          "rows": [
+            [
+              "文字材料",
+              "数字加定语定位",
+              "数字是锚点",
+              "主语不能换"
+            ],
+            [
+              "表格材料",
+              "先看表头和累计口径",
+              "累计要拆单期",
+              "行列表头一起看"
+            ],
+            [
+              "图形材料",
+              "先看图例和坐标轴",
+              "柱线可能对应不同指标",
+              "斜率不等于增速"
+            ],
+            [
+              "求单月或单季",
+              "后累计减前累计",
+              "累计值才可相减",
+              "不能把各行相加"
+            ],
+            [
+              "求整体或占比",
+              "部分÷占比",
+              "用 A 与非 A 补数",
+              "占比口径要一致"
+            ],
+            [
+              "问变化量",
+              "高低者相减取绝对值",
+              "只看幅度不看方向",
+              "不要与增量混淆"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "op": "insertAfter",
+      "blockId": "ziliaofenxi-c1-p3-q1-rd-increment",
+      "blocks": [
+        {
+          "id": "ziliaofenxi-c1-p3-sd1",
+          "type": "step-drill",
+          "title": "跟做：2024 年 R&D 经费增量差",
+          "intro": [
+            [
+              {
+                "text": "先取全国行、再取 2022—2024 三年，分别算两个同比增量，最后比较高低和差距。"
+              }
+            ]
+          ],
+          "steps": [
+            {
+              "id": "s1",
+              "prompt": "2024 年全国 R&D 经费同比增量等于？",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "33357.1−30782.9=2574.2",
+                  "note": "这是 2023 年增量。",
+                  "noteTone": "negative"
+                },
+                {
+                  "key": "B",
+                  "text": "36326.8−30782.9=5543.9",
+                  "note": "这是两年累计增量，不是同比增量。",
+                  "noteTone": "negative"
+                },
+                {
+                  "key": "C",
+                  "text": "36326.8−36326.8=0",
+                  "note": "自己减自己没有意义。",
+                  "noteTone": "negative"
+                },
+                {
+                  "key": "D",
+                  "text": "36326.8−33357.1=2969.7",
+                  "note": "现期减基期，数据取全国行。",
+                  "noteTone": "positive"
+                }
+              ],
+              "answer": "D",
+              "explanation": [
+                [
+                  {
+                    "text": "2024 年 36326.8，基期 2023 年 33357.1，增量 36326.8−33357.1=2969.7 亿元。"
+                  }
+                ]
+              ]
+            },
+            {
+              "id": "s2",
+              "prompt": "2023 年全国 R&D 经费同比增量等于？",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "2574.2",
+                  "note": "33357.1−30782.9=2574.2。",
+                  "noteTone": "positive"
+                },
+                {
+                  "key": "B",
+                  "text": "2969.7",
+                  "note": "这是 2024 年增量。",
+                  "noteTone": "negative"
+                },
+                {
+                  "key": "C",
+                  "text": "5543.9",
+                  "note": "这是两年累计增量。",
+                  "noteTone": "negative"
+                },
+                {
+                  "key": "D",
+                  "text": "395.5",
+                  "note": "这是两个增量的差。",
+                  "noteTone": "negative"
+                }
+              ],
+              "answer": "A",
+              "explanation": [
+                [
+                  {
+                    "text": "33357.1−30782.9=2574.2 亿元。"
+                  }
+                ]
+              ]
+            },
+            {
+              "id": "s3",
+              "prompt": "两年增量相差多少？",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "2574.2 亿元",
+                  "note": "这是 2023 年增量本身。",
+                  "noteTone": "negative"
+                },
+                {
+                  "key": "B",
+                  "text": "395.5 亿元",
+                  "note": "2969.7−2574.2=395.5。",
+                  "noteTone": "positive"
+                },
+                {
+                  "key": "C",
+                  "text": "2969.7 亿元",
+                  "note": "这是 2024 年增量本身。",
+                  "noteTone": "negative"
+                },
+                {
+                  "key": "D",
+                  "text": "5543.9 亿元",
+                  "note": "这是两年累计增量。",
+                  "noteTone": "negative"
+                }
+              ],
+              "answer": "B",
+              "explanation": [
+                [
+                  {
+                    "text": "2969.7−2574.2=395.5 亿元。"
+                  }
+                ]
+              ]
+            },
+            {
+              "id": "s4",
+              "prompt": "2024 年增量比 2023 年高还是低？",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "低",
+                  "note": "方向说反了。",
+                  "noteTone": "negative"
+                },
+                {
+                  "key": "B",
+                  "text": "相等",
+                  "note": "两个增量不同。",
+                  "noteTone": "negative"
+                },
+                {
+                  "key": "C",
+                  "text": "高",
+                  "note": "2969.7 大于 2574.2。",
+                  "noteTone": "positive"
+                },
+                {
+                  "key": "D",
+                  "text": "无法判断",
+                  "note": "两个增量都已算出。",
+                  "noteTone": "negative"
+                }
+              ],
+              "answer": "C",
+              "explanation": [
+                [
+                  {
+                    "text": "2969.7>2574.2，2024 年增量更高。"
+                  }
+                ]
+              ]
+            },
+            {
+              "id": "s5",
+              "prompt": "高出的部分属于哪一档？",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "不到 200 亿元",
+                  "note": "395.5 已经超过 200。",
+                  "noteTone": "negative"
+                },
+                {
+                  "key": "B",
+                  "text": "正好 200 亿元",
+                  "note": "不是 200。",
+                  "noteTone": "negative"
+                },
+                {
+                  "key": "C",
+                  "text": "无法判断",
+                  "note": "差值已经算出。",
+                  "noteTone": "negative"
+                },
+                {
+                  "key": "D",
+                  "text": "200 亿元以上",
+                  "note": "395.5 大于 200。",
+                  "noteTone": "positive"
+                }
+              ],
+              "answer": "D",
+              "explanation": [
+                [
+                  {
+                    "text": "高出 395.5 亿元，属于 200 亿元以上，对应原题 D。"
+                  }
+                ]
+              ]
+            }
+          ],
+          "summary": [
+            [
+              {
+                "text": "增量比较四步：锁定主体行 → 取现期和基期 → 分别做差 → 比较差值，不要拿累计增量代替同比增量。"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "op": "insertAfter",
+      "blockId": "ziliaofenxi-c1-p3-sd1",
+      "blocks": [
+        {
+          "id": "ziliaofenxi-c1-p3-ci1",
+          "type": "calc-input",
+          "title": "估算：2024 年 R&D 经费增量",
+          "prompt": "2024 年全国 R&D 经费 36326.8 亿元，2023 年为 33357.1 亿元。2024 年同比增量约为多少亿元？",
+          "unit": "亿元",
+          "answerValue": 2969.7,
+          "tolerance": 20,
+          "hint": "直接用 2024 年减 2023 年。",
+          "explanation": [
+            [
+              {
+                "text": "36326.8−33357.1=2969.7 亿元。"
+              }
+            ]
+          ],
+          "source": "估算练习·据本页数据"
+        },
+        {
+          "id": "ziliaofenxi-c1-p3-ci2",
+          "type": "calc-input",
+          "title": "估算：2025 年 6 月地方债环比增量",
+          "prompt": "2025 年 6 月地方政府债券投资者总持有额 516550.47 亿元，5 月为 510036.49 亿元。6 月环比增量约为多少亿元？",
+          "unit": "亿元",
+          "answerValue": 6513.98,
+          "tolerance": 20,
+          "hint": "取合计行，用 6 月减 5 月。",
+          "explanation": [
+            [
+              {
+                "text": "516550.47−510036.49=6513.98 亿元。"
+              }
+            ]
+          ],
+          "source": "估算练习·据本页数据"
+        }
+      ]
+    },
+    {
+      "op": "update",
+      "blockId": "ziliaofenxi-c1-p3-q1-rd-increment",
+      "set": {
+        "options": [
+          {
+            "key": "A",
+            "text": [
+              {
+                "text": "低不到 200 亿元"
+              }
+            ],
+            "note": "2024 年增量比 2023 年高，不是低。",
+            "noteTone": "negative"
+          },
+          {
+            "key": "B",
+            "text": [
+              {
+                "text": "低 200 亿元以上"
+              }
+            ],
+            "note": "方向说反：2024 年更高，不是更低。",
+            "noteTone": "negative"
+          },
+          {
+            "key": "C",
+            "text": [
+              {
+                "text": "高不到 200 亿元"
+              }
+            ],
+            "note": "高出的 395.5 亿元超过 200 亿元，不只是不到 200。",
+            "noteTone": "negative"
+          },
+          {
+            "key": "D",
+            "text": [
+              {
+                "text": "高 200 亿元以上"
+              }
+            ],
+            "note": "2969.7−2574.2=395.5 亿元，2024 年更高且高出 200 亿元以上。",
+            "noteTone": "positive"
+          }
+        ]
+      }
+    },
+    {
+      "op": "update",
+      "blockId": "ziliaofenxi-c1-p3-q2-bond-increment",
+      "set": {
+        "options": [
+          {
+            "key": "A",
+            "text": [
+              {
+                "text": "5514 亿元"
+              }
+            ],
+            "note": "6 月合计 516550.47，5 月 510036.49，差 6513.98，不是 5514。",
+            "noteTone": "negative"
+          },
+          {
+            "key": "B",
+            "text": [
+              {
+                "text": "6124 亿元"
+              }
+            ],
+            "note": "比正确值少约 390 亿元。",
+            "noteTone": "negative"
+          },
+          {
+            "key": "C",
+            "text": [
+              {
+                "text": "6514 亿元"
+              }
+            ],
+            "note": "516550.47−510036.49=6513.98，约 6514 亿元。",
+            "noteTone": "positive"
+          },
+          {
+            "key": "D",
+            "text": [
+              {
+                "text": "7124 亿元"
+              }
+            ],
+            "note": "比正确值多约 610 亿元。",
+            "noteTone": "negative"
+          }
+        ]
+      }
+    },
+    {
+      "op": "update",
+      "blockId": "ziliaofenxi-c1-p3-q5-basic-research-growth-rate",
+      "set": {
+        "options": [
+          {
+            "key": "A",
+            "text": [
+              {
+                "text": "14.2%"
+              }
+            ],
+            "note": "2021 年 1696，2020 年 1467，增量 229，229/1467≈15.6%，不是 14.2%。",
+            "noteTone": "negative"
+          },
+          {
+            "key": "B",
+            "text": [
+              {
+                "text": "15.6%"
+              }
+            ],
+            "note": "229/1467≈15.6%，与选项一致。",
+            "noteTone": "positive"
+          },
+          {
+            "key": "C",
+            "text": [
+              {
+                "text": "6.09%"
+              }
+            ],
+            "note": "6.09% 是图中基础研究经费占 R&D 经费的比重，不是同比增速。",
+            "noteTone": "negative"
+          },
+          {
+            "key": "D",
+            "text": [
+              {
+                "text": "8%"
+              }
+            ],
+            "note": "8% 低于实际增速 15.6%。",
+            "noteTone": "negative"
+          }
+        ]
+      }
+    },
+    {
+      "op": "navInsert",
+      "after": "ziliaofenxi-c1-p3-nav-1",
+      "item": {
+        "id": "ziliaofenxi-c1-p3-nav-sc1",
+        "label": "来源对照",
+        "targetBlockId": "ziliaofenxi-c1-p3-sc1"
+      }
+    },
+    {
+      "op": "navInsert",
+      "after": "ziliaofenxi-c1-p3-nav-sc1",
+      "item": {
+        "id": "ziliaofenxi-c1-p3-nav-mb",
+        "label": "方法怎么选",
+        "targetBlockId": "ziliaofenxi-c1-p3-method-boundary"
+      }
+    },
+    {
+      "op": "navInsert",
+      "after": "ziliaofenxi-c1-p3-nav-3c",
+      "item": {
+        "id": "ziliaofenxi-c1-p3-nav-sd1",
+        "label": "跟做",
+        "targetBlockId": "ziliaofenxi-c1-p3-sd1"
+      }
+    },
+    {
+      "op": "navInsert",
+      "after": "ziliaofenxi-c1-p3-nav-sd1",
+      "item": {
+        "id": "ziliaofenxi-c1-p3-nav-ci1",
+        "label": "估算填空",
+        "targetBlockId": "ziliaofenxi-c1-p3-ci1"
+      }
+    }
+  ]
+}

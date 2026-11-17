@@ -1,0 +1,143 @@
+{
+  "pageId": "shuliang-c8-p1",
+  "operations": [
+    {
+      "op": "insertAfter",
+      "blockId": "shuliang-c8-p1-b2",
+      "blocks": [
+        {
+          "id": "shuliang-c8-p1-sc01",
+          "type": "source-compare",
+          "title": "原稿怎么讲抽屉原理",
+          "quotes": [
+            {
+              "sourceName": "小P",
+              "sourceKind": "primary",
+              "page": 72,
+              "text": "抽屉原理是最不利问题的底层逻辑，也就是遇到这种问题如何处理。",
+              "note": "先有抽屉，才有「至少」。"
+            },
+            {
+              "sourceName": "小P",
+              "sourceKind": "primary",
+              "page": 72,
+              "text": "最不利思想：最多需要 n+1 个物品放入 n 个抽屉，就可以保证至少有 1 个抽屉里的东西不少于 2 个。",
+              "note": "「保证」= 考虑最倒霉的情况。"
+            }
+          ],
+          "ourReading": [
+            [
+              {
+                "text": "本站把最不利构造固定成三步：先明确抽屉是什么（颜色、身高、经销商、组），再算每个抽屉最多放多少而不触发条件，最后把「不触发」的总数 +1。"
+              }
+            ],
+            [
+              {
+                "text": "看到「至少拿几个才能保证」，不要算运气好的情况；要让每个抽屉都尽量不到目标数，最后一个物品无论放哪都会触发。"
+              }
+            ]
+          ],
+          "difference": [
+            [
+              {
+                "text": "原稿用反证法解释抽屉原理；本站保留反证，但把「抽屉是谁」「不触发总数」做成可执行的三步，并在例题里逐题标出最不利情形。"
+              }
+            ]
+          ],
+          "sourceBlockId": "shuliang-c8-p1-pdf-01"
+        }
+      ]
+    },
+    {
+      "op": "navInsert",
+      "after": "shuliang-c8-p1-nav-drawer",
+      "item": {
+        "id": "shuliang-c8-p1-nav-source",
+        "label": "来源对照",
+        "targetBlockId": "shuliang-c8-p1-sc01"
+      }
+    },
+    {
+      "op": "update",
+      "blockId": "shuliang-c8-p1-b2",
+      "set": {
+        "items": [
+          {
+            "label": "基本",
+            "formula": "n + 1 \\text{ 个物品放入 } n \\text{ 个抽屉} \\Rightarrow \\text{至少 1 个抽屉} \\ge 2",
+            "note": "n+1 个物品进 n 个抽屉，至少一个抽屉≥2；「保证」= 最不利+1。"
+          },
+          {
+            "label": "推广",
+            "formula": "mn + 1 \\text{ 个物品放入 } n \\text{ 个抽屉} \\Rightarrow \\text{至少 1 个抽屉} \\ge m+1",
+            "note": "mn+1 个物品进 n 个抽屉，至少一个抽屉≥m+1；先算不触发条件的最大总数。"
+          },
+          {
+            "label": "反向",
+            "formula": "N = m \\times n + 1",
+            "note": [
+              [
+                {
+                  "text": "已知「至少 m+1」，反推抽屉数或物品数。"
+                }
+              ]
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "op": "insertAfter",
+      "blockId": "shuliang-c8-p1-sc01",
+      "blocks": [
+        {
+          "id": "shuliang-c8-p1-recognize",
+          "type": "table",
+          "title": "识别信号：第 8 讲",
+          "columns": [
+            "题干信号",
+            "对应模型",
+            "第一步",
+            "本讲入口"
+          ],
+          "rows": [
+            [
+              "至少拿几个才能保证",
+              "最不利构造",
+              "不触发总数+1",
+              "抽屉原理与最不利构造"
+            ],
+            [
+              "平均分/最大最小/排名",
+              "构造数列",
+              "其他项取极端",
+              "构造数列"
+            ],
+            [
+              "至少参加一项/都不",
+              "多集合反向构造",
+              "容斥",
+              "多集合反向构造"
+            ],
+            [
+              "至少几人四项都会",
+              "多集合反向",
+              "找最短板",
+              "非典型最值"
+            ]
+          ],
+          "caption": "先根据题干信号判定模型，再回到对应页；不要一上来就设未知数。"
+        }
+      ]
+    },
+    {
+      "op": "navInsert",
+      "after": "shuliang-c8-p1-nav-source",
+      "item": {
+        "id": "shuliang-c8-p1-nav-recognize",
+        "label": "识别信号",
+        "targetBlockId": "shuliang-c8-p1-recognize"
+      }
+    }
+  ]
+}

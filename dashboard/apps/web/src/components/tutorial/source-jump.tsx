@@ -49,6 +49,12 @@ export function SourceJump({ source }: { source?: string }) {
           return;
         }
         scrollIntoViewSafe(target, { block: "start" });
+        // 同页 PdfPageBlock 监听该事件，展开 <details> 并打开全屏查看器
+        document.dispatchEvent(
+          new CustomEvent("kg:open-pdf-page", {
+            detail: { pageNumber: page },
+          }),
+        );
       }}
       className="inline-flex items-center gap-1 rounded-control border border-line bg-surface px-1.5 py-0.5 text-2xs text-muted transition-colors hover:border-mark/40 hover:bg-mark-soft hover:text-mark"
       title={`跳到原稿 p.${page}`}

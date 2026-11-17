@@ -1,0 +1,72 @@
+{
+  "pageId": "shuliang-c4-p2",
+  "operations": [
+    {
+      "op": "update",
+      "blockId": "shuliang-c4-p2-b3",
+      "set": {
+        "items": [
+          {
+            "label": "效率",
+            "formula": "效率 = \\frac{工程量}{时间}",
+            "note": "效率=工程量÷时间；合作时效率和=各人效率之和。"
+          },
+          {
+            "label": "合作",
+            "formula": "合作时间 = \\frac{剩余工程量}{两人效率和}",
+            "note": "合作时间=剩余工程量÷效率和；先算各自单独做了多少。"
+          },
+          {
+            "label": "总时间",
+            "formula": "总时间 = 先完成者单独做的时间 + 合作收尾时间",
+            "note": "总时间=先完成者单独做的时间+合作收尾时间；不要漏掉先做的那段。"
+          }
+        ]
+      }
+    },
+    {
+      "op": "insertAfter",
+      "blockId": "shuliang-c4-p2-b3",
+      "blocks": [
+        {
+          "id": "shuliang-c4-p2-sc02",
+          "type": "source-compare",
+          "title": "原稿这道题怎么问",
+          "quotes": [
+            {
+              "sourceName": "小P",
+              "sourceKind": "primary",
+              "page": 32,
+              "text": "有甲乙两个工程队负责某小区主干道维修及墙面粉刷，主干道维修，如果两个工程队合作，30 天完成，若乙工程队单独进行，105 天完成；粉刷墙面，……",
+              "note": "题干节选；本站把它拆成破题点、列式、易错点。"
+            }
+          ],
+          "ourReading": [
+            [
+              {
+                "text": "本站把「统筹规划：分工合作与相对优势」整理成方法卡 + 例题：先判断模型，再按步骤列式；例题的破题点、列式、易错点分开写。"
+              }
+            ]
+          ],
+          "difference": [
+            [
+              {
+                "text": "原稿按页讲方法与例题；本站把判定信号和第一步单独提出来，并给每道例题补了选项批注与易错点。"
+              }
+            ]
+          ],
+          "sourceBlockId": "shuliang-c4-p2-pdf-01"
+        }
+      ]
+    },
+    {
+      "op": "navInsert",
+      "after": "shuliang-c4-p2-nav-compare",
+      "item": {
+        "id": "shuliang-c4-p2-nav-source",
+        "label": "来源对照",
+        "targetBlockId": "shuliang-c4-p2-sc02"
+      }
+    }
+  ]
+}

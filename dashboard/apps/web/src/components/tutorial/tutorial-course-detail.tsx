@@ -2,7 +2,7 @@
 
 import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
-import { ChevronRight, ClipboardList, Star } from "lucide-react";
+import { ChevronRight, ClipboardList, Star, Target } from "lucide-react";
 import { CourseStatusBadge } from "@/components/tutorial/course-status-badge";
 import { ButtonLink } from "@/components/ui/button";
 import { PageHeader } from "@/components/ui/page-header";
@@ -173,11 +173,13 @@ export function TutorialCourseDetail({
   tutorial,
   index,
   sourceLabel,
+  sourceNote = null,
   reviewHref = null,
 }: {
   tutorial: TutorialLearningTutorial;
   index: TutorialIndex;
   sourceLabel: string;
+  sourceNote?: string | null;
   reviewHref?: string | null;
 }) {
   const singleCatalog = useMemo<TutorialLearningCatalog>(
@@ -312,6 +314,17 @@ export function TutorialCourseDetail({
                 复习中心
               </ButtonLink>
             ) : null}
+            {tutorial.tutorialKey === "shuliang" ? (
+              <ButtonLink
+                href={`${tutorial.basePath}/drills`}
+                prefetch={false}
+                variant="secondary"
+                size="sm"
+              >
+                <Target className="size-3.5" aria-hidden />
+                训练场
+              </ButtonLink>
+            ) : null}
           </>
         }
       />
@@ -440,10 +453,88 @@ export function TutorialCourseDetail({
         </summary>
         <div className="mt-2 space-y-1">
           <p>来源：{sourceLabel}</p>
+          {sourceNote ? <p>来源口径：{sourceNote}</p> : null}
           <p className="num">
             已导入 {tutorial.importedPages}/{tutorial.totalPages} 页 · 例题{" "}
             {tutorial.exampleCount} · 考点 {tutorial.keypointCount ?? 0}
           </p>
+          {tutorial.coverage ? (
+            <div
+              data-coverage-summary
+              className="mt-2 space-y-1 border-t border-line pt-2"
+            >
+              <p className="num">
+                原稿覆盖：已导入 {tutorial.coverage.totals.imported}/
+                {tutorial.coverage.totals.uniqueExamples} 个不同例（
+                {tutorial.coverage.totals.coveragePct}%）· 未导入{" "}
+                {tutorial.coverage.totals.deferred}
+                {tutorial.coverage.totals.needsReview > 0
+                  ? ` · 待复核 ${tutorial.coverage.totals.needsReview}`
+                  : ""}
+                {tutorial.coverage.totals.duplicate > 0
+                  ? ` · 重复 ${tutorial.coverage.totals.duplicate}`
+                  : ""}
+              </p>
+              <details>
+                <summary className="cursor-pointer select-none text-muted hover:text-ink">
+                  逐讲覆盖（{tutorial.coverage.chapters.length} 讲）
+                </summary>
+                <div className="mt-2 overflow-x-auto">
+                  <table className="w-full min-w-[28rem] border-collapse text-left text-2xs">
+                    <thead className="text-subtle">
+                      <tr className="border-b border-line">
+                        <th className="py-1 pr-2 font-medium">讲</th>
+                        <th className="py-1 pr-2 font-medium">原稿页</th>
+                        <th className="py-1 pr-2 text-right font-medium">
+                          例题
+                        </th>
+                        <th className="py-1 pr-2 text-right font-medium">
+                          已导入
+                        </th>
+                        <th className="py-1 text-right font-medium">未导入</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      {tutorial.coverage.chapters.map((chapter) => (
+                        <tr
+                          key={chapter.chapter}
+                          className="border-b border-line/60 last:border-0"
+                        >
+                          <td className="py-1 pr-2 text-ink">
+                            第 {chapter.chapter} 讲 · {chapter.topic}
+                          </td>
+                          <td className="py-1 pr-2 num">
+                            p.{chapter.fromPage}–{chapter.toPage}
+                          </td>
+                          <td className="py-1 pr-2 text-right num">
+                            {chapter.examples}
+                          </td>
+                          <td className="py-1 pr-2 text-right num">
+                            {chapter.imported}
+                          </td>
+                          <td className="py-1 text-right num">
+                            {chapter.deferred}
+                          </td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+              </details>
+              {tutorial.coverage.needsReview.length > 0 ? (
+                <ul className="space-y-1 text-warning">
+                  {tutorial.coverage.needsReview.map((item) => (
+                    <li
+                      key={`${item.printedPage}-${item.label}-${item.title}`}
+                    >
+                      待复核 p.{item.printedPage} {item.label} · {item.title}
+                      {item.reason ? `：${item.reason}` : ""}
+                    </li>
+                  ))}
+                </ul>
+              ) : null}
+            </div>
+          ) : null}
           <p>
             构建时间{" "}
             {tutorial.fetchedAt

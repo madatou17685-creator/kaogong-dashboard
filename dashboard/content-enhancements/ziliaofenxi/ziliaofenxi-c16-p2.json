@@ -1,0 +1,561 @@
+{
+  "pageId": "ziliaofenxi-c16-p2",
+  "operations": [
+    {
+      "op": "pageUpdate",
+      "set": {
+        "intro": [
+          [
+            {
+              "text": "本节解决「不只增速能混合：城镇化率、人均值、支持率、日均值怎么混」。先修：7.1 混合定量三步。学完你能：① 先写定义式找出真正的分母；② 用距离比反推人数比或分母比；③ 识别「增速不能混人数比」这类口径错误。预计 12 分钟。"
+            }
+          ],
+          [
+            {
+              "text": "其他混合最容易错在机械找基期。只有增速的分母是基期；城镇化率看常住人口，人均值看人数，支持率看调查人数，日均值看天数。先认分母，再谈距离。"
+            }
+          ]
+        ]
+      }
+    },
+    {
+      "op": "insertAfter",
+      "blockId": "c16-p2-core",
+      "blocks": [
+        {
+          "id": "ziliaofenxi-c16-p2-sc1",
+          "type": "source-compare",
+          "title": "讲义为什么强调「先找当前分式的分母」",
+          "leftTitle": "讲义原文",
+          "rightTitle": "本站拆解",
+          "quotes": [
+            {
+              "sourceName": "小P 讲义",
+              "sourceKind": "primary",
+              "locator": "本页 · 本节重点第 1 条",
+              "text": "城镇化率、日均用时、人均收入、支持率都可以混合。",
+              "note": "可混合的不是增速，而是分式本身。"
+            },
+            {
+              "sourceName": "小P 讲义",
+              "sourceKind": "primary",
+              "locator": "本页 · 本节重点第 2 条",
+              "text": "不要一看到混合就找基期，要看当前分式的分母是什么。",
+              "note": "分母认错，距离比一定反。"
+            },
+            {
+              "sourceName": "小P 讲义",
+              "sourceKind": "primary",
+              "locator": "本页 · 收入增速提醒第 3 条",
+              "text": "只有分子、分母口径能相加的分式，才能按混合距离反推分母；口径不能相加时，要回到定义式判断。",
+              "note": "人均收入的增速是「分式的分式」，不能直接混人数比。"
+            }
+          ],
+          "ourReading": [
+            [
+              {
+                "text": "任何形如「分子总量÷分母总量」的指标都能混合，条件是分子、分母都能按对象相加。城镇化率的分子是城镇人口、分母是常住人口；人均收入的分子是总收入、分母是人数；支持率的分子是支持人数、分母是调查人数。"
+              }
+            ],
+            [
+              {
+                "text": "混合点把两端距离分成与分母成反比的两段。若题目问「人数占比」，就用水平值（人均收入、人均支出）构造距离，再把距离比取反；若题目问「支持人数占比」，还要再乘一次支持率，不能把人数占比直接当答案。"
+              }
+            ]
+          ],
+          "difference": [
+            [
+              {
+                "text": "讲义把「恩格尔系数」也列进可反推人数比的口径，但它要两步：先由系数距离得消费支出比，再除以人均支出比。实战中它只适合做交叉验证，不适合作为主路线。"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "op": "insertAfter",
+      "blockId": "ziliaofenxi-c16-p2-sc1",
+      "blocks": [
+        {
+          "id": "ziliaofenxi-c16-p2-mb",
+          "type": "table",
+          "title": "其他混合：分母是谁、能不能反推",
+          "columns": [
+            "情形",
+            "首选",
+            "为什么",
+            "注意"
+          ],
+          "rows": [
+            [
+              "出现率、比重、人均、日均",
+              "先写定义式找分母",
+              "分母不一定是基期",
+              "别一律找基期"
+            ],
+            [
+              "问人数比",
+              "用水平值（人均收入/支出）反推",
+              "距离比与人数比相反",
+              "不能用增速混合"
+            ],
+            [
+              "恩格尔系数口径",
+              "先得消费支出比",
+              "再除人均支出比",
+              "两步走，别一步到位"
+            ],
+            [
+              "支持率问「支持人数占比」",
+              "人数占比×支持率÷总体支持率",
+              "58%≠59%",
+              "别把人数占比当答案"
+            ],
+            [
+              "日均值",
+              "按天数（2:5）加权",
+              "分母是天数",
+              "不能两个日均值简单平均"
+            ],
+            [
+              "多对象、选项精度高",
+              "直接算基期或增量",
+              "层层混合误差会累积",
+              "如 2% 对 ±6% 的选项"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "op": "insertAfter",
+      "blockId": "c16-p2-q1",
+      "blocks": [
+        {
+          "id": "ziliaofenxi-c16-p2-sd1",
+          "type": "step-drill",
+          "title": "跟做：2021 上海城镇化率（真题复盘）",
+          "intro": [
+            [
+              {
+                "text": "这题的关键不是算得快，而是一开始就认出分母是常住人口，而不是基期人口。"
+              }
+            ]
+          ],
+          "steps": [
+            {
+              "id": "s1",
+              "prompt": "城镇化率这个分式，分母是什么？",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "常住人口",
+                  "note": "城镇化率=城镇常住人口÷常住人口。",
+                  "noteTone": "positive"
+                },
+                {
+                  "key": "B",
+                  "text": "基期人口",
+                  "note": "城镇化率不是增速，分母不是基期。",
+                  "noteTone": "negative"
+                },
+                {
+                  "key": "C",
+                  "text": "城镇人口",
+                  "note": "城镇人口是分子。",
+                  "noteTone": "negative"
+                },
+                {
+                  "key": "D",
+                  "text": "户籍人口",
+                  "note": "材料给的是常住人口口径。",
+                  "noteTone": "negative"
+                }
+              ],
+              "answer": "A",
+              "explanation": [
+                [
+                  {
+                    "text": "分母是常住人口：珠三角 6447 万人、其他地区 5074 万人、全省 11521 万人。"
+                  }
+                ]
+              ]
+            },
+            {
+              "id": "s2",
+              "prompt": "除珠三角九市外，其他地区常住人口约为多少？",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "6447 万人",
+                  "note": "这是珠三角人口。",
+                  "noteTone": "negative"
+                },
+                {
+                  "key": "B",
+                  "text": "5074 万人",
+                  "note": "11521−6447=5074。",
+                  "noteTone": "positive"
+                },
+                {
+                  "key": "C",
+                  "text": "11521 万人",
+                  "note": "这是全省人口。",
+                  "noteTone": "negative"
+                },
+                {
+                  "key": "D",
+                  "text": "175 万人",
+                  "note": "这是人口增量。",
+                  "noteTone": "negative"
+                }
+              ],
+              "answer": "B",
+              "explanation": [
+                [
+                  {
+                    "text": "11521−6447=5074 万人。"
+                  }
+                ]
+              ]
+            },
+            {
+              "id": "s3",
+              "prompt": "珠三角与其他地区的人口比约为？",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "1:1",
+                  "note": "6447 与 5074 不等。",
+                  "noteTone": "negative"
+                },
+                {
+                  "key": "B",
+                  "text": "2:1",
+                  "note": "高估，6447 不到 5074 的两倍。",
+                  "noteTone": "negative"
+                },
+                {
+                  "key": "C",
+                  "text": "1.27:1",
+                  "note": "6447÷5074≈1.27。",
+                  "noteTone": "positive"
+                },
+                {
+                  "key": "D",
+                  "text": "1:2",
+                  "note": "方向反了。",
+                  "noteTone": "negative"
+                }
+              ],
+              "answer": "C",
+              "explanation": [
+                [
+                  {
+                    "text": "6447:5074≈1.27:1，全省城镇化率更靠近珠三角的 86.28%。"
+                  }
+                ]
+              ]
+            },
+            {
+              "id": "s4",
+              "prompt": "珠三角九市到全省的距离是多少个百分点？",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "0.70",
+                  "note": "这是全省同比提高的百分点。",
+                  "noteTone": "negative"
+                },
+                {
+                  "key": "B",
+                  "text": "18.2",
+                  "note": "这是其他地区到全省的距离量级。",
+                  "noteTone": "negative"
+                },
+                {
+                  "key": "C",
+                  "text": "86.28",
+                  "note": "这是珠三角城镇化率本身。",
+                  "noteTone": "negative"
+                },
+                {
+                  "key": "D",
+                  "text": "14.88",
+                  "note": "86.28%−71.4%=14.88 个百分点。",
+                  "noteTone": "positive"
+                }
+              ],
+              "answer": "D",
+              "explanation": [
+                [
+                  {
+                    "text": "86.28%−71.4%=14.88 个百分点。"
+                  }
+                ]
+              ]
+            },
+            {
+              "id": "s5",
+              "prompt": "按距离反比，其他地区到全省的距离约为？",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "18.9",
+                  "note": "14.88×6447÷5074≈18.9。",
+                  "noteTone": "positive"
+                },
+                {
+                  "key": "B",
+                  "text": "14.88",
+                  "note": "这是珠三角端的距离。",
+                  "noteTone": "negative"
+                },
+                {
+                  "key": "C",
+                  "text": "0.70",
+                  "note": "这是同比变化，不是距离。",
+                  "noteTone": "negative"
+                },
+                {
+                  "key": "D",
+                  "text": "25.0",
+                  "note": "高估，超过两端总距离。",
+                  "noteTone": "negative"
+                }
+              ],
+              "answer": "A",
+              "explanation": [
+                [
+                  {
+                    "text": "其他地区人口少，离混合点更远：14.88×1.27≈18.9 个百分点。"
+                  }
+                ]
+              ]
+            },
+            {
+              "id": "s6",
+              "prompt": "其他地区城镇化率约为？",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "40%",
+                  "note": "低于实际值约 12 个点。",
+                  "noteTone": "negative"
+                },
+                {
+                  "key": "B",
+                  "text": "52.5%",
+                  "note": "71.4%−18.9%≈52.5%。",
+                  "noteTone": "positive"
+                },
+                {
+                  "key": "C",
+                  "text": "45%",
+                  "note": "低于实际值约 7 个点。",
+                  "noteTone": "negative"
+                },
+                {
+                  "key": "D",
+                  "text": "60%",
+                  "note": "高于实际值约 7 个点。",
+                  "noteTone": "negative"
+                }
+              ],
+              "answer": "B",
+              "explanation": [
+                [
+                  {
+                    "text": "71.4%−18.9%≈52.5%，落在 50%–60% 之间，选择 C。"
+                  }
+                ]
+              ]
+            }
+          ],
+          "summary": [
+            [
+              {
+                "text": "城镇化率混合：分母是常住人口；人口少的一侧离混合点更远，所以其他地区城镇化率被拉低到 52.5%。"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "op": "insertAfter",
+      "blockId": "ziliaofenxi-c16-p2-sd1",
+      "blocks": [
+        {
+          "id": "ziliaofenxi-c16-p2-ci1",
+          "type": "calc-input",
+          "title": "估算：2019 年底其他地区城镇化率",
+          "prompt": "2019 年底广东省常住人口 11521 万人，城镇化率 71.4%；珠三角九市常住人口 6447 万人，城镇化率 86.28%。其他地区城镇化率约为多少？",
+          "unit": "%",
+          "answerValue": 52.5,
+          "tolerance": 0.8,
+          "hint": "先算其他地区人口，再用「到全省的距离与人口成反比」。",
+          "explanation": [
+            [
+              {
+                "text": "其他地区人口=11521−6447=5074 万人；珠三角到全省距离 14.88 个百分点；其他地区距离=14.88×6447÷5074≈18.9 个百分点；城镇化率≈71.4−18.9=52.5%。"
+              }
+            ]
+          ],
+          "source": "本页真题·2021 上海（数值取自题干）"
+        },
+        {
+          "id": "ziliaofenxi-c16-p2-ci2",
+          "type": "calc-input",
+          "title": "估算：儿童日平均使用电子产品用时",
+          "prompt": "A 市儿童休息日日平均使用电子产品 108.2 分钟，工作日 88.4 分钟。按一周 2 天休息日、5 天工作日计算，日平均用时约为多少分钟？",
+          "unit": "分钟",
+          "answerValue": 94.1,
+          "tolerance": 1.5,
+          "hint": "分母是天数，按 2:5 加权，不是两个数简单平均。",
+          "explanation": [
+            [
+              {
+                "text": "(2×108.2+5×88.4)÷7=658.4÷7≈94.06 分钟。离工作日 88.4 更近，因为工作日有 5 天。"
+              }
+            ]
+          ],
+          "source": "本页练习·来源待考"
+        }
+      ]
+    },
+    {
+      "op": "update",
+      "blockId": "c16-p2-q1",
+      "set": {
+        "options": [
+          {
+            "key": "A",
+            "text": "小于40%",
+            "note": "低于 52.5%，把其他地区人口权重估得过大。",
+            "noteTone": "negative"
+          },
+          {
+            "key": "B",
+            "text": "在40%至50%之间",
+            "note": "接近但不含 52.5%，距离估成 21 个点以上才会落在这里。",
+            "noteTone": "negative"
+          },
+          {
+            "key": "C",
+            "text": "在50%至60%之间",
+            "note": "71.4%−14.88%×6447÷5074≈52.5%。",
+            "noteTone": "positive"
+          },
+          {
+            "key": "D",
+            "text": "大于60%",
+            "note": "其他地区人口更少、离整体更远，应低于 71.4% 更多，不可能高于 60%。",
+            "noteTone": "negative"
+          }
+        ]
+      }
+    },
+    {
+      "op": "update",
+      "blockId": "c16-p2-complete-support-rate",
+      "set": {
+        "options": [
+          {
+            "key": "A",
+            "text": "36.7%",
+            "note": "把距离比 1.8:2.5 直接当人数比，方向反了。",
+            "noteTone": "negative"
+          },
+          {
+            "key": "B",
+            "text": "41.9%",
+            "note": "41.9%≈18/43，是把女性:男性取成 18:25 的结果。",
+            "noteTone": "negative"
+          },
+          {
+            "key": "C",
+            "text": "58.1%",
+            "note": "女性:男性=2.5:1.8=25:18，女性占 25/43≈58.1%。",
+            "noteTone": "positive"
+          },
+          {
+            "key": "D",
+            "text": "63.3%",
+            "note": "高估；63.3% 对应约 1.72:1，与 25:18 不符。",
+            "noteTone": "negative"
+          }
+        ]
+      }
+    },
+    {
+      "op": "update",
+      "blockId": "c16-p2-q3",
+      "set": {
+        "options": [
+          {
+            "key": "A",
+            "text": "36.4%",
+            "note": "低于距离比 97:87 应得比例，也无法由 87:97 反推得到。",
+            "noteTone": "negative"
+          },
+          {
+            "key": "B",
+            "text": "42.1%",
+            "note": "对应约 0.73:1，与距离比 87:97 不符。",
+            "noteTone": "negative"
+          },
+          {
+            "key": "C",
+            "text": "52.7%",
+            "note": "97÷(97+87)=97/184≈52.7%。",
+            "noteTone": "positive"
+          },
+          {
+            "key": "D",
+            "text": "69.9%",
+            "note": "对应约 2.3:1，距离比不支持。",
+            "noteTone": "negative"
+          }
+        ]
+      }
+    },
+    {
+      "op": "navInsert",
+      "after": "ziliaofenxi-c16-p2-nav-1",
+      "item": {
+        "id": "ziliaofenxi-c16-p2-nav-sc1",
+        "label": "来源对照",
+        "targetBlockId": "ziliaofenxi-c16-p2-sc1"
+      }
+    },
+    {
+      "op": "navInsert",
+      "after": "ziliaofenxi-c16-p2-nav-sc1",
+      "item": {
+        "id": "ziliaofenxi-c16-p2-nav-mb",
+        "label": "方法怎么选",
+        "targetBlockId": "ziliaofenxi-c16-p2-mb"
+      }
+    },
+    {
+      "op": "navInsert",
+      "after": "ziliaofenxi-c16-p2-nav-3",
+      "item": {
+        "id": "ziliaofenxi-c16-p2-nav-sd1",
+        "label": "跟做",
+        "targetBlockId": "ziliaofenxi-c16-p2-sd1"
+      }
+    },
+    {
+      "op": "navInsert",
+      "after": "ziliaofenxi-c16-p2-nav-sd1",
+      "item": {
+        "id": "ziliaofenxi-c16-p2-nav-ci1",
+        "label": "估算填空",
+        "targetBlockId": "ziliaofenxi-c16-p2-ci1"
+      }
+    }
+  ]
+}

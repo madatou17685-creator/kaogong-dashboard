@@ -13,7 +13,7 @@
     ],
     [
       {
-        "text": "这一页用三车间距、环形同向和不同起点相向三道题，练「先定相对路程，再定相对速度」。"
+        "text": "这一页用 7 道题，从三车间距、环形反向、A/B 相遇，到套圈、环形同向、不同起点相向和背向第 4 次，练「先定相对路程，再定相对速度」。"
       }
     ]
   ],
@@ -31,9 +31,24 @@
         "targetBlockId": "shuliang-c5-p2-b4"
       },
       {
+        "id": "shuliang-c5-p2-nav-q4",
+        "label": "例 1 环形反向",
+        "targetBlockId": "shuliang-c5-p2-q04"
+      },
+      {
+        "id": "shuliang-c5-p2-nav-q5",
+        "label": "例 2 A/B 相遇",
+        "targetBlockId": "shuliang-c5-p2-q05"
+      },
+      {
         "id": "shuliang-c5-p2-nav-q1",
         "label": "例 3 三车间距",
         "targetBlockId": "shuliang-c5-p2-q01"
+      },
+      {
+        "id": "shuliang-c5-p2-nav-q6",
+        "label": "例 1 套圈",
+        "targetBlockId": "shuliang-c5-p2-q06"
       },
       {
         "id": "shuliang-c5-p2-nav-q2",
@@ -44,6 +59,11 @@
         "id": "shuliang-c5-p2-nav-q3",
         "label": "例 2 不同起点",
         "targetBlockId": "shuliang-c5-p2-q03"
+      },
+      {
+        "id": "shuliang-c5-p2-nav-q7",
+        "label": "例 3 背向第 4 次",
+        "targetBlockId": "shuliang-c5-p2-q07"
       },
       {
         "id": "shuliang-c5-p2-nav-pdf",
@@ -181,7 +201,149 @@
       "id": "shuliang-c5-p2-b7",
       "type": "section-heading",
       "title": "二、例题：多主体先定参照",
-      "subtitle": "三车间距、环形同向、不同起点相向"
+      "subtitle": "三车间距、环形反向、套圈、背向第 4 次"
+    },
+    {
+      "id": "shuliang-c5-p2-q04",
+      "type": "example-reveal",
+      "source": "例 1 · 原稿 p.42",
+      "title": "环形反向：两次相遇求甲乙距离",
+      "isRealQuestion": true,
+      "wrongNotebookEligible": false,
+      "stem": "甲、乙、丙三人从 400 米环形跑道的同一起点同时匀速跑步，已知甲、乙两人绕跑道逆时针方向跑，丙绕跑道顺时针方向跑。起步 40 秒后丙与甲第一次相遇，又过了 10 秒后丙与乙第一次相遇，此时甲、乙相距多远？",
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "100 米"
+            }
+          ]
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "50 米"
+            }
+          ],
+          "note": "把第二次相遇的 10 秒当成总时间，用 10×2=20 后又乘 2.5。",
+          "noteTone": "negative"
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "20 米"
+            }
+          ],
+          "note": "用 10 秒×2 m/s，只算了第二次相遇后的 10 秒。",
+          "noteTone": "negative"
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "无法计算"
+            }
+          ],
+          "note": "三人速度虽然未知，但可由两次相遇时间反推相对速度。",
+          "noteTone": "negative"
+        }
+      ],
+      "answer": "A",
+      "answerVerified": true,
+      "answerSource": "解析原文+复算",
+      "analysis": [
+        [
+          {
+            "text": "破题点：丙与甲、丙与乙都是反向而行，相对速度=速度和；两次相遇时间分别给出 40 秒、40+10=50 秒，可反推相对速度，再作差得甲、乙的相对速度。"
+          }
+        ],
+        [
+          {
+            "text": "列式：v丙+v甲=400÷40=10 m/s，v丙+v乙=400÷50=8 m/s；两式相减得 v甲−v乙=2 m/s；从出发到第二次相遇共 50 秒，甲、乙距离=2×50=100 米。"
+          }
+        ],
+        [
+          {
+            "text": "易错点：第二次相遇是「又过了 10 秒」，总时间是 50 秒，不是 10 秒；甲、乙同向，距离用速度差，不是速度和。"
+          }
+        ]
+      ],
+      "showAnalysisToggle": true,
+      "defaultShowAnalysis": false
+    },
+    {
+      "id": "shuliang-c5-p2-q05",
+      "type": "example-reveal",
+      "source": "例 2 · 原稿 p.42",
+      "title": "相向相遇：速度比转路程比",
+      "isRealQuestion": true,
+      "wrongNotebookEligible": false,
+      "stem": "甲、乙两车分别从 A、B 两地同时相向开出，甲车的速度是 50 千米/小时，乙车的速度是 40 千米/小时。当甲车行驶到 A、B 两地距离的 1/3 处时，再前行 50 千米与乙车相遇。那么 A、B 两地的路程是多少千米？",
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "210 千米"
+            }
+          ],
+          "note": "把 1/3 处当成相遇点，漏掉再前行的 50 千米。",
+          "noteTone": "negative"
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "215 千米"
+            }
+          ],
+          "note": "速度比 5:4 用对，但解方程时只给甲加了 50 千米。",
+          "noteTone": "negative"
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "220 千米"
+            }
+          ],
+          "note": "接近正确值，差在 1/3 处的 50 千米没有同时影响乙的路程。",
+          "noteTone": "negative"
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "225 千米"
+            }
+          ]
+        }
+      ],
+      "answer": "D",
+      "answerVerified": true,
+      "answerSource": "解析原文+复算",
+      "analysis": [
+        [
+          {
+            "text": "破题点：同时出发到相遇，时间相同，路程比=速度比=5:4；甲走的路程是全程的 1/3 再加 50 千米，乙走的是剩下的部分。"
+          }
+        ],
+        [
+          {
+            "text": "列式：设全程 L，甲走 L/3+50，乙走 2L/3−50；两者比 5:4，即 4(L/3+50)=5(2L/3−50)，解得 L=225 千米。"
+          }
+        ],
+        [
+          {
+            "text": "易错点：1/3 处不是相遇点；甲、乙的路程都要按「相遇时的总路程」算，不能只给甲加 50。"
+          }
+        ]
+      ],
+      "showAnalysisToggle": true,
+      "defaultShowAnalysis": false
     },
     {
       "id": "shuliang-c5-p2-q01",
@@ -246,6 +408,77 @@
         [
           {
             "text": "易错点：问的是「再过」多少分钟，要减掉已经过的 1.5 分钟。"
+          }
+        ]
+      ],
+      "showAnalysisToggle": true,
+      "defaultShowAnalysis": false
+    },
+    {
+      "id": "shuliang-c5-p2-q06",
+      "type": "example-reveal",
+      "source": "例 1 · 原稿 p.43",
+      "title": "环形同向：套圈次数比",
+      "isRealQuestion": true,
+      "wrongNotebookEligible": false,
+      "stem": "师范大学体育场的环形跑道长 400 米，王鹏、李华、周可从同一地点同时同向出发，围绕跑道分别慢跑、快跑和轮滑。已知三人的速度分别是 2 米/秒、6 米/秒和 8 米/秒，问李华第 4 次超越王鹏时，周可已经超越了王鹏多少次？",
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "6 次"
+            }
+          ]
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "7 次"
+            }
+          ],
+          "note": "用周可速度 8 除以李华 6，再把 1.33 倍乘 4 后取整。",
+          "noteTone": "negative"
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "8 次"
+            }
+          ],
+          "note": "把「超越次数」当成「圈数」，多算了一圈。",
+          "noteTone": "negative"
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "9 次"
+            }
+          ],
+          "note": "把周可相对王鹏的速度当成 8 m/s，忘了减去王鹏的 2 m/s。",
+          "noteTone": "negative"
+        }
+      ],
+      "answer": "A",
+      "answerVerified": true,
+      "answerSource": "解析原文+复算",
+      "analysis": [
+        [
+          {
+            "text": "破题点：同向追及，每次超越多跑一圈；先算李华第 4 次超越王鹏的时刻，再看同一时刻周可超越王鹏几次。"
+          }
+        ],
+        [
+          {
+            "text": "列式：李华相对王鹏 6−2=4 m/s，每次 400÷4=100 秒，第 4 次在 400 秒；周可相对王鹏 8−2=6 m/s，每次 400÷6 秒，400 秒内超越 400÷(400/6)=6 次。"
+          }
+        ],
+        [
+          {
+            "text": "易错点：问的是「周可超越王鹏多少次」，不是周可跑了几圈；相对速度都要减去王鹏的 2 m/s。"
           }
         ]
       ],
@@ -391,6 +624,77 @@
       "defaultShowAnalysis": false
     },
     {
+      "id": "shuliang-c5-p2-q07",
+      "type": "example-reveal",
+      "source": "例 3 · 原稿 pp.44–45",
+      "title": "环形背向：第 4 次相遇后还差多少秒",
+      "isRealQuestion": true,
+      "wrongNotebookEligible": false,
+      "stem": "在 400 米环形跑道上，甲、乙两人同时从起点背向练习跑步。已知甲每秒跑 5 米，乙每秒跑 3 米。当他们第 4 次相遇时，甲还需要跑多少秒才返回起点？",
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "40 秒"
+            }
+          ]
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "45 秒"
+            }
+          ],
+          "note": "把甲已跑的路程算成 1200 米，少算了一次相遇。",
+          "noteTone": "negative"
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "50 秒"
+            }
+          ],
+          "note": "直接用一次相遇的 50 秒，没有乘 4。",
+          "noteTone": "negative"
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "55 秒"
+            }
+          ],
+          "note": "用剩余 200 米除以乙的速度 3 m/s。",
+          "noteTone": "negative"
+        }
+      ],
+      "answer": "A",
+      "answerVerified": true,
+      "answerSource": "解析原文+复算",
+      "analysis": [
+        [
+          {
+            "text": "破题点：背向而行，相对速度=速度和；先算每次相遇时间，再算第 4 次相遇时甲跑了多少、离起点还差多少。"
+          }
+        ],
+        [
+          {
+            "text": "列式：相对速度 5+3=8 m/s，每次相遇 400÷8=50 秒，第 4 次在 200 秒；甲跑 5×200=1000 米，离起点还差 400×3−1000=200 米，需 200÷5=40 秒。"
+          }
+        ],
+        [
+          {
+            "text": "易错点：第 4 次相遇时甲跑了 2 圈半（1000 米），不是刚好 3 圈；剩余路程要用甲自己的速度算。"
+          }
+        ]
+      ],
+      "showAnalysisToggle": true,
+      "defaultShowAnalysis": false
+    },
+    {
       "id": "shuliang-c5-p2-b8",
       "type": "tip",
       "variant": "warning",
@@ -403,7 +707,7 @@
         ],
         [
           {
-            "text": "不同起点相向，第一次只合走半圈；相遇次数要向下取整，不能四舍五入。"
+            "text": "不同起点相向，第一次只合走半圈；相遇次数要向下取整，不能四舍五入。环形反向先求两次相遇的相对速度再作差；背向第 4 次要算总时间 200 秒，不是 50 秒。"
           }
         ]
       ]

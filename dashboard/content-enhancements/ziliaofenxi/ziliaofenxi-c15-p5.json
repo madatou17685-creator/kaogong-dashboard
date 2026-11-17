@@ -1,0 +1,561 @@
+{
+  "pageId": "ziliaofenxi-c15-p5",
+  "operations": [
+    {
+      "op": "pageUpdate",
+      "set": {
+        "intro": [
+          [
+            {
+              "text": "本节解决「基期和、基期差的两条快路怎么选」。先修：基期比值补正、增量估算。学完你能：① 增速接近时拉平后统一除；② 增量好估时用退增量；③ 记住基期差=现期差−前项增量+后项增量。预计 12 分钟。"
+            }
+          ],
+          [
+            {
+              "text": "基期和差有两个易错点：拉平后得到的只是「同增速口径的现期和差」，还必须再除一次共同增速；退增量做差时，后项增量要加回来。方向错一次，答案就从 A 档跳到 D 档。"
+            }
+          ]
+        ]
+      }
+    },
+    {
+      "op": "insertAfter",
+      "blockId": "ziliaofenxi-c15-p5-core",
+      "blocks": [
+        {
+          "id": "ziliaofenxi-c15-p5-sc1",
+          "type": "source-compare",
+          "title": "讲义为什么把「拉平」和「退增量」并列",
+          "leftTitle": "讲义原文",
+          "rightTitle": "本站拆解",
+          "quotes": [
+            {
+              "sourceName": "小P 讲义",
+              "sourceKind": "primary",
+              "locator": "本页 · 本节重点第 1 条",
+              "text": "基期和差不是简单的基期比。拉平后得到的中间差值，还要统一除以共同增速。",
+              "note": "拉平法的最后一步最容易被漏掉。"
+            },
+            {
+              "sourceName": "小P 讲义",
+              "sourceKind": "primary",
+              "locator": "本页 · 本节重点第 2 条",
+              "text": "另一条路是退增量：先看现期和差，再把两个对象各自增量退掉。",
+              "note": "退增量从现期和差出发，方向与拉平相反。"
+            },
+            {
+              "sourceName": "小P 讲义",
+              "sourceKind": "primary",
+              "locator": "本页 · 取其善者而从之第 4 条",
+              "text": "拉平法中间得到的是统一增速后的现期和差，不是基期和差。",
+              "note": "中间值不是答案，最后还要统一除。"
+            }
+          ],
+          "ourReading": [
+            [
+              {
+                "text": "拉平法把两个对象补到同一增速 r，此时「补后现期和差」=(1+r)×「基期和差」，所以最后必须除以 1+r。中间那个和差通常比答案大 5%–15%，直接选它会系统性偏大。"
+              }
+            ],
+            [
+              {
+                "text": "退增量法从恒等式出发：基期差=(A−Δa)−(B−Δb)=现期差−Δa+Δb。做差时后项括号取反，所以 B 的增量要加回来；求基期和时两项都退回，两个增量都减。符号是这条路的唯一风险。"
+              }
+            ]
+          ],
+          "difference": [
+            [
+              {
+                "text": "讲义把「直接算基期」保留为第三种方法；实战可以把它当兜底：两条快路都不顺、或选项间距小于 1% 时，直接除两个基期反而最稳，不要为了套方法而硬凑。"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "op": "insertAfter",
+      "blockId": "ziliaofenxi-c15-p5-sc1",
+      "blocks": [
+        {
+          "id": "ziliaofenxi-c15-p5-mb",
+          "type": "table",
+          "title": "基期和差：拉平、退增量、直接算怎么选",
+          "columns": [
+            "情形",
+            "首选",
+            "为什么",
+            "注意"
+          ],
+          "rows": [
+            [
+              "两增速接近（差 3 个点内）",
+              "拉平统一除",
+              "补正量小，误差低",
+              "做完和差必须再除 1+r"
+            ],
+            [
+              "增速差大但增量好估",
+              "退增量",
+              "乘法比除法顺",
+              "基期差=现期差−前增量+后增量"
+            ],
+            [
+              "求基期和",
+              "退增量",
+              "两项都退回基期",
+              "两个增量都要减"
+            ],
+            [
+              "出现 1/n 型增速",
+              "份数法估增量",
+              "一步出增量",
+              "下降时用 n−1 份"
+            ],
+            [
+              "选项差距大",
+              "估到档位再微调",
+              "不必算满",
+              "别把中间差当答案"
+            ],
+            [
+              "两种快法都不顺",
+              "直接算两个基期",
+              "不硬凑方法",
+              "注意分母 1+r"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "op": "insertAfter",
+      "blockId": "ziliaofenxi-c15-p5-q-rail-1-9",
+      "blocks": [
+        {
+          "id": "ziliaofenxi-c15-p5-sd1",
+          "type": "step-drill",
+          "title": "跟做：2018 广州铁路货物发送量基期差（真题复盘）",
+          "intro": [
+            [
+              {
+                "text": "这题两条路都能走：拉平统一除，或退增量错位相减。跟做时重点看「中间差」和「基期差」的区别。"
+              }
+            ]
+          ],
+          "steps": [
+            {
+              "id": "s1",
+              "prompt": "2016 年 1—9 月货运量应怎么得到？",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "1—10 月基期 + 10 月基期",
+                  "note": "1—10 月已包含 10 月，应相减。",
+                  "noteTone": "negative"
+                },
+                {
+                  "key": "B",
+                  "text": "1—10 月现期 − 10 月现期",
+                  "note": "这是现期差，没有退增速。",
+                  "noteTone": "negative"
+                },
+                {
+                  "key": "C",
+                  "text": "1—10 月基期 − 10 月基期",
+                  "note": "累计减去当月，得到 1—9 月。",
+                  "noteTone": "positive"
+                },
+                {
+                  "key": "D",
+                  "text": "1—10 月现期 ÷ 10 月现期",
+                  "note": "这是倍数，不是差值。",
+                  "noteTone": "negative"
+                }
+              ],
+              "answer": "C",
+              "explanation": [
+                [
+                  {
+                    "text": "1—9 月=1—10 月累计−10 月本月，且两边都要取基期，所以是基期差。"
+                  }
+                ]
+              ]
+            },
+            {
+              "id": "s2",
+              "prompt": "两个增速中，谁更低？",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "累计 13.5%",
+                  "note": "累计增速更高。",
+                  "noteTone": "negative"
+                },
+                {
+                  "key": "B",
+                  "text": "两者相同",
+                  "note": "13.5%≠4.8%。",
+                  "noteTone": "negative"
+                },
+                {
+                  "key": "C",
+                  "text": "无法判断",
+                  "note": "两个增速都已给出。",
+                  "noteTone": "negative"
+                },
+                {
+                  "key": "D",
+                  "text": "10 月 4.8%",
+                  "note": "10 月增速更低，是补正对象。",
+                  "noteTone": "positive"
+                }
+              ],
+              "answer": "D",
+              "explanation": [
+                [
+                  {
+                    "text": "10 月增速 4.8% 低于累计 13.5%，所以 10 月是低增速一侧。"
+                  }
+                ]
+              ]
+            },
+            {
+              "id": "s3",
+              "prompt": "用退增量法，现期差 307705−32199 等于？",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "275506",
+                  "note": "307705−32199=275506。",
+                  "noteTone": "positive"
+                },
+                {
+                  "key": "B",
+                  "text": "307705",
+                  "note": "这是累计现期本身。",
+                  "noteTone": "negative"
+                },
+                {
+                  "key": "C",
+                  "text": "32199",
+                  "note": "这是 10 月现期本身。",
+                  "noteTone": "negative"
+                },
+                {
+                  "key": "D",
+                  "text": "339904",
+                  "note": "做成了加法。",
+                  "noteTone": "negative"
+                }
+              ],
+              "answer": "A",
+              "explanation": [
+                [
+                  {
+                    "text": "307705−32199=275506 万吨，这是现期差，还不是基期差。"
+                  }
+                ]
+              ]
+            },
+            {
+              "id": "s4",
+              "prompt": "累计增量约多少万吨？",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "1500",
+                  "note": "这是 10 月的增量量级。",
+                  "noteTone": "negative"
+                },
+                {
+                  "key": "B",
+                  "text": "37500",
+                  "note": "13.5% 接近 1/7.4，307705÷8.4≈36600，约 3.7 万。",
+                  "noteTone": "positive"
+                },
+                {
+                  "key": "C",
+                  "text": "80000",
+                  "note": "高估一倍以上。",
+                  "noteTone": "negative"
+                },
+                {
+                  "key": "D",
+                  "text": "307705",
+                  "note": "把现期量当增量了。",
+                  "noteTone": "negative"
+                }
+              ],
+              "answer": "B",
+              "explanation": [
+                [
+                  {
+                    "text": "13.5%≈1/7.4，现期约 8.4 份，增量≈307705÷8.4≈36600，取 37500 量级。"
+                  }
+                ]
+              ]
+            },
+            {
+              "id": "s5",
+              "prompt": "10 月增量约多少万吨？",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "32199",
+                  "note": "把现期当增量了。",
+                  "noteTone": "negative"
+                },
+                {
+                  "key": "B",
+                  "text": "37500",
+                  "note": "这是累计增量。",
+                  "noteTone": "negative"
+                },
+                {
+                  "key": "C",
+                  "text": "1500",
+                  "note": "4.8% 接近 5%，32199×5%≈1610。",
+                  "noteTone": "positive"
+                },
+                {
+                  "key": "D",
+                  "text": "5400",
+                  "note": "高估约 3 倍。",
+                  "noteTone": "negative"
+                }
+              ],
+              "answer": "C",
+              "explanation": [
+                [
+                  {
+                    "text": "32199×4.8%÷1.048≈1475，约 1500 万吨。"
+                  }
+                ]
+              ]
+            },
+            {
+              "id": "s6",
+              "prompt": "基期差≈275506−37500+1500，最接近哪个选项？",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "215129",
+                  "note": "低约 10%，把累计增量多减了一次。",
+                  "noteTone": "negative"
+                },
+                {
+                  "key": "B",
+                  "text": "234836",
+                  "note": "低约 2.3%，10 月增量要估到 4 万以上才会到这里。",
+                  "noteTone": "negative"
+                },
+                {
+                  "key": "C",
+                  "text": "275506",
+                  "note": "这是现期差，没有退任何增量。",
+                  "noteTone": "negative"
+                },
+                {
+                  "key": "D",
+                  "text": "240381",
+                  "note": "275506−37500+1500≈239506，最接近 240381。",
+                  "noteTone": "positive"
+                }
+              ],
+              "answer": "D",
+              "explanation": [
+                [
+                  {
+                    "text": "现期差 275506，减累计增量约 37500、加 10 月增量约 1500，得约 239500，落在 240381 一档。"
+                  }
+                ]
+              ]
+            }
+          ],
+          "summary": [
+            [
+              {
+                "text": "基期差=现期差−前项增量+后项增量。做差时后项增量要加回来，这是本题最容易错的一步。"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "op": "insertAfter",
+      "blockId": "ziliaofenxi-c15-p5-sd1",
+      "blocks": [
+        {
+          "id": "ziliaofenxi-c15-p5-ci1",
+          "type": "calc-input",
+          "title": "估算：2012 年汽车商品进出口逆差",
+          "prompt": "2013 年 1—11 月汽车商品进口 745.63 亿美元、增长 3.2%；出口 713.09 亿美元、增长 5.2%。2012 年同期逆差约为多少亿美元？",
+          "unit": "亿美元",
+          "answerValue": 44.7,
+          "tolerance": 1.5,
+          "hint": "先分别求进口、出口的基期，再取「进口−出口」。",
+          "explanation": [
+            [
+              {
+                "text": "进口基期=745.63÷1.032≈722.51，出口基期=713.09÷1.052≈677.84，逆差=722.51−677.84≈44.67 亿美元。"
+              }
+            ]
+          ],
+          "source": "本页练习·来源待考"
+        },
+        {
+          "id": "ziliaofenxi-c15-p5-ci2",
+          "type": "calc-input",
+          "title": "估算：2016 年 1—9 月铁路货物发送量",
+          "prompt": "2017 年 1—10 月全国铁路货物发送量 307705 万吨、增长 13.5%；10 月本月 32199 万吨、增长 4.8%。2016 年 1—9 月累计约为多少万吨？",
+          "unit": "万吨",
+          "answerValue": 240381.5,
+          "tolerance": 1200,
+          "hint": "这是基期差：累计的基期减去 10 月的基期。",
+          "explanation": [
+            [
+              {
+                "text": "307705÷1.135≈271105.7；32199÷1.048≈30724.2；两者相减≈240381.5 万吨。"
+              }
+            ]
+          ],
+          "source": "本页真题·2018 广州（数值取自题干）"
+        }
+      ]
+    },
+    {
+      "op": "update",
+      "blockId": "ziliaofenxi-c15-p5-q-auto-trade",
+      "set": {
+        "options": [
+          {
+            "key": "A",
+            "text": "顺差32.5亿美元",
+            "note": "现期就是逆差 32.5 亿美元，问的是基期；且方向也错。",
+            "noteTone": "negative"
+          },
+          {
+            "key": "B",
+            "text": "顺差44.7亿美元",
+            "note": "数值对但方向错：进口基期 722.5 大于出口基期 677.8，仍是逆差。",
+            "noteTone": "negative"
+          },
+          {
+            "key": "C",
+            "text": "逆差32.5亿美元",
+            "note": "这是现期差，没有再退两边增量。",
+            "noteTone": "negative"
+          },
+          {
+            "key": "D",
+            "text": "逆差44.7亿美元",
+            "note": "745.63÷1.032−713.09÷1.052≈44.67，方向为逆差。",
+            "noteTone": "positive"
+          }
+        ]
+      }
+    },
+    {
+      "op": "update",
+      "blockId": "ziliaofenxi-c15-p5-q-rail-1-9",
+      "set": {
+        "options": [
+          {
+            "key": "A",
+            "text": "215129",
+            "note": "低约 10%，把 13.5% 的累计增量多减了一次。",
+            "noteTone": "negative"
+          },
+          {
+            "key": "B",
+            "text": "234836",
+            "note": "低约 2.3%，只有把 10 月增量估到 4 万以上才会到这里。",
+            "noteTone": "negative"
+          },
+          {
+            "key": "C",
+            "text": "240381",
+            "note": "271105.7−30724.2≈240381.5，落在本项。",
+            "noteTone": "positive"
+          },
+          {
+            "key": "D",
+            "text": "275506",
+            "note": "这是现期差 307705−32199，没有退任何增量。",
+            "noteTone": "negative"
+          }
+        ]
+      }
+    },
+    {
+      "op": "update",
+      "blockId": "ziliaofenxi-c15-p5-q-futures-zhengzhou-dalian",
+      "set": {
+        "options": [
+          {
+            "key": "A",
+            "text": "多不到0.5亿手",
+            "note": "方向反了：郑州基期 491.2 小于大连 508.5。",
+            "noteTone": "negative"
+          },
+          {
+            "key": "B",
+            "text": "少不到0.5亿手",
+            "note": "491.23−508.52≈-17.3 百万手，即少 0.17 亿手。",
+            "noteTone": "positive"
+          },
+          {
+            "key": "C",
+            "text": "多0.5亿手以上",
+            "note": "方向和量级都错。",
+            "noteTone": "negative"
+          },
+          {
+            "key": "D",
+            "text": "少0.5亿手以上",
+            "note": "只少 0.17 亿手，不到 0.5 亿手。",
+            "noteTone": "negative"
+          }
+        ]
+      }
+    },
+    {
+      "op": "navInsert",
+      "after": "ziliaofenxi-c15-p5-nav-1",
+      "item": {
+        "id": "ziliaofenxi-c15-p5-nav-sc1",
+        "label": "来源对照",
+        "targetBlockId": "ziliaofenxi-c15-p5-sc1"
+      }
+    },
+    {
+      "op": "navInsert",
+      "after": "ziliaofenxi-c15-p5-nav-sc1",
+      "item": {
+        "id": "ziliaofenxi-c15-p5-nav-mb",
+        "label": "方法怎么选",
+        "targetBlockId": "ziliaofenxi-c15-p5-mb"
+      }
+    },
+    {
+      "op": "navInsert",
+      "after": "ziliaofenxi-c15-p5-nav-extra-9",
+      "item": {
+        "id": "ziliaofenxi-c15-p5-nav-sd1",
+        "label": "跟做",
+        "targetBlockId": "ziliaofenxi-c15-p5-sd1"
+      }
+    },
+    {
+      "op": "navInsert",
+      "after": "ziliaofenxi-c15-p5-nav-sd1",
+      "item": {
+        "id": "ziliaofenxi-c15-p5-nav-ci1",
+        "label": "估算填空",
+        "targetBlockId": "ziliaofenxi-c15-p5-ci1"
+      }
+    }
+  ]
+}

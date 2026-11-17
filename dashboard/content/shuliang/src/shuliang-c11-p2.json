@@ -13,7 +13,7 @@
     ],
     [
       {
-        "text": "这一页用手机错位、四面墙涂色、五区域涂色三道题，练错位与环形涂色。"
+        "text": "这一页用 4 道题：手机错位、四面墙涂色、五区域涂色，再加 5 个圆 3 色涂色，练错位与环形/非环形涂色。"
       }
     ]
   ],
@@ -44,6 +44,11 @@
         "id": "shuliang-c11-p2-nav-q3",
         "label": "例 2 五区域",
         "targetBlockId": "shuliang-c11-p2-q03"
+      },
+      {
+        "id": "shuliang-c11-p2-nav-q4",
+        "label": "例 1 5 个圆",
+        "targetBlockId": "shuliang-c11-p2-q04"
       },
       {
         "id": "shuliang-c11-p2-nav-pdf",
@@ -369,6 +374,77 @@
         [
           {
             "text": "易错点：E 只与 D、B 相邻，不与 A 相邻；不要把五个区域当成一个简单环。"
+          }
+        ]
+      ],
+      "showAnalysisToggle": true,
+      "defaultShowAnalysis": false
+    },
+    {
+      "id": "shuliang-c11-p2-q04",
+      "type": "example-reveal",
+      "source": "例 1 · 原稿 p.112",
+      "title": "5 个圆相连：3 色涂色",
+      "isRealQuestion": true,
+      "wrongNotebookEligible": false,
+      "stem": "如上图所示，五个圆相连，现在用三种不同颜色分别给每个圆涂色，要求相连接的两个圆不能涂同种颜色，共有不同的涂色方法：",
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "36 种"
+            }
+          ]
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "72 种"
+            }
+          ],
+          "note": "把 36 乘了 2。",
+          "noteTone": "negative"
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "144 种"
+            }
+          ],
+          "note": "按 4 种颜色算成 144。",
+          "noteTone": "negative"
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "32 种"
+            }
+          ],
+          "note": "把环形公式算成 32。",
+          "noteTone": "negative"
+        }
+      ],
+      "answer": "A",
+      "answerVerified": true,
+      "answerSource": "解析原文+复算",
+      "analysis": [
+        [
+          {
+            "text": "破题点：图中不是所有圆两两相邻，不能直接套环形公式；先把与 T 相邻的部分单独看，剩下的是一个扇形/环形结构。"
+          }
+        ],
+        [
+          {
+            "text": "列式：与 T 相邻的扇形部分按环形公式：(3−1)^4+(3−1)(−1)^4=16+2=18；T 有 2 种选择（不能与相邻圆同色），18×2=36。"
+          }
+        ],
+        [
+          {
+            "text": "易错点：题目给的是 3 种颜色，不是 4 种；五个圆不是简单环形，不能直接用 (n−1)!。"
           }
         ]
       ],

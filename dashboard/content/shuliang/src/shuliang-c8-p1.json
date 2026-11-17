@@ -13,7 +13,7 @@
     ],
     [
       {
-        "text": "这一页用同色球、6 个同色、经销商分配三道题，练「最不利」和「容量不足要取 min」。"
+        "text": "这一页用 9 道题：同色球、6 个同色、分组、身高、经销商、29 份文件、号码差、年龄、得分，练「最不利」和「逆向抽屉」。"
       }
     ]
   ],
@@ -41,9 +41,39 @@
         "targetBlockId": "shuliang-c8-p1-q02"
       },
       {
+        "id": "shuliang-c8-p1-nav-q4",
+        "label": "例 2 分组",
+        "targetBlockId": "shuliang-c8-p1-q04"
+      },
+      {
+        "id": "shuliang-c8-p1-nav-q5",
+        "label": "例 3 身高",
+        "targetBlockId": "shuliang-c8-p1-q05"
+      },
+      {
         "id": "shuliang-c8-p1-nav-q3",
         "label": "例 4 经销商",
         "targetBlockId": "shuliang-c8-p1-q03"
+      },
+      {
+        "id": "shuliang-c8-p1-nav-q6",
+        "label": "例 1 29 份文件",
+        "targetBlockId": "shuliang-c8-p1-q06"
+      },
+      {
+        "id": "shuliang-c8-p1-nav-q7",
+        "label": "例 2 号码差",
+        "targetBlockId": "shuliang-c8-p1-q07"
+      },
+      {
+        "id": "shuliang-c8-p1-nav-q8",
+        "label": "例 3 年龄",
+        "targetBlockId": "shuliang-c8-p1-q08"
+      },
+      {
+        "id": "shuliang-c8-p1-nav-q9",
+        "label": "例 4 得分",
+        "targetBlockId": "shuliang-c8-p1-q09"
       },
       {
         "id": "shuliang-c8-p1-nav-pdf",
@@ -294,6 +324,148 @@
       "defaultShowAnalysis": false
     },
     {
+      "id": "shuliang-c8-p1-q04",
+      "type": "example-reveal",
+      "source": "例 2 · 原稿 p.73",
+      "title": "抽屉：4 组至少 3 人",
+      "isRealQuestion": true,
+      "wrongNotebookEligible": false,
+      "stem": "将若干男生任意分成 4 组，总会至少有一组的男生多于 2 人，那么男生至少有多少人？",
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "5 人"
+            }
+          ],
+          "note": "4 组各 1 人，只有 4 人。",
+          "noteTone": "negative"
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "8 人"
+            }
+          ],
+          "note": "4×2=8，忘了再加 1。",
+          "noteTone": "negative"
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "9 人"
+            }
+          ]
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "13 人"
+            }
+          ],
+          "note": "把 4×3+1 当成了答案。",
+          "noteTone": "negative"
+        }
+      ],
+      "answer": "C",
+      "answerVerified": true,
+      "answerSource": "解析原文+复算",
+      "analysis": [
+        [
+          {
+            "text": "破题点：「多于 2 人」= 至少 3 人；先让每组都不到 3 人，最多每组 2 人。"
+          }
+        ],
+        [
+          {
+            "text": "列式：4 组每组最多 2 人，共 8 人；再放 1 人，无论进哪组都会出现 3 人，所以至少 4×2+1=9 人。"
+          }
+        ],
+        [
+          {
+            "text": "易错点：「多于 2」不是「不少于 2」；+1 不能漏。"
+          }
+        ]
+      ],
+      "showAnalysisToggle": true,
+      "defaultShowAnalysis": false
+    },
+    {
+      "id": "shuliang-c8-p1-q05",
+      "type": "example-reveal",
+      "source": "例 3 · 原稿 p.73",
+      "title": "身高抽屉：5 人同高",
+      "isRealQuestion": true,
+      "wrongNotebookEligible": false,
+      "stem": "某中学一年级学生身高（按整数厘米计算），最矮是 148 厘米，最高的是 170 厘米。如果任意从这些学生中选出若干人，那么，至少要选出多少人才能保证有 5 人身高相同？",
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "89 人"
+            }
+          ],
+          "note": "23×4−3。",
+          "noteTone": "negative"
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "92 人"
+            }
+          ],
+          "note": "23×4，忘了 +1。",
+          "noteTone": "negative"
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "93 人"
+            }
+          ]
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "97 人"
+            }
+          ],
+          "note": "把 5 人当成 5 个抽屉。",
+          "noteTone": "negative"
+        }
+      ],
+      "answer": "C",
+      "answerVerified": true,
+      "answerSource": "解析原文+复算",
+      "analysis": [
+        [
+          {
+            "text": "破题点：身高按整数厘米，148 到 170 一共有 23 个取值，每个取值是一个抽屉。"
+          }
+        ],
+        [
+          {
+            "text": "列式：不触发「5 人同高」时，每个身高最多 4 人，共 23×4=92 人；再选 1 人必出现 5 人同高，所以 93 人。"
+          }
+        ],
+        [
+          {
+            "text": "易错点：身高组数是 170−148+1=23，不是 22；+1 不能漏。"
+          }
+        ]
+      ],
+      "showAnalysisToggle": true,
+      "defaultShowAnalysis": false
+    },
+    {
       "id": "shuliang-c8-p1-q03",
       "type": "example-reveal",
       "source": "例 4 · 原稿 pp.73–74",
@@ -363,6 +535,290 @@
       "defaultShowAnalysis": false
     },
     {
+      "id": "shuliang-c8-p1-q06",
+      "type": "example-reveal",
+      "source": "例 1 · 原稿 p.74",
+      "title": "逆向抽屉：29 份文件",
+      "isRealQuestion": true,
+      "wrongNotebookEligible": false,
+      "stem": "现有 29 份待整理文件，部门经理将待整理的文件分给员工，如果其中至少有一人分到至少 4 份文件，那么这个部门最多有多少名员工？",
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "9 人"
+            }
+          ]
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "8 人"
+            }
+          ],
+          "note": "29÷4 向下取整。",
+          "noteTone": "negative"
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "7 人"
+            }
+          ],
+          "note": "29÷4−1。",
+          "noteTone": "negative"
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "6 人"
+            }
+          ],
+          "note": "29÷5 向下取整。",
+          "noteTone": "negative"
+        }
+      ],
+      "answer": "A",
+      "answerVerified": true,
+      "answerSource": "解析原文+复算",
+      "analysis": [
+        [
+          {
+            "text": "破题点：问「最多几名员工」，就让每名员工都不到 4 份，最多 3 份。"
+          }
+        ],
+        [
+          {
+            "text": "列式：设员工 x 人，则 3x+1≤29 → 3x≤28 → x≤9.33，x 最大为 9。"
+          }
+        ],
+        [
+          {
+            "text": "易错点：29 份不是 3x，必须留 1 份保证有人到 4 份；x 取整数向下。"
+          }
+        ]
+      ],
+      "showAnalysisToggle": true,
+      "defaultShowAnalysis": false
+    },
+    {
+      "id": "shuliang-c8-p1-q07",
+      "type": "example-reveal",
+      "source": "例 2 · 原稿 p.74",
+      "title": "同余抽屉：差是 13 的倍数",
+      "isRealQuestion": true,
+      "wrongNotebookEligible": false,
+      "stem": "有 20 位运动员参加长跑，他们的参赛号码分别是 1，2，3，……，20，至少要从中选出多少个参赛号码，才能保证至少有两个号码的差是 13 的倍数？",
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "13 个"
+            }
+          ],
+          "note": "只算了 13 个抽屉。",
+          "noteTone": "negative"
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "14 个"
+            }
+          ]
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "15 个"
+            }
+          ],
+          "note": "13+2。",
+          "noteTone": "negative"
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "12 个"
+            }
+          ],
+          "note": "20−8。",
+          "noteTone": "negative"
+        }
+      ],
+      "answer": "B",
+      "answerVerified": true,
+      "answerSource": "解析原文+复算",
+      "analysis": [
+        [
+          {
+            "text": "破题点：两数差是 13 的倍数 ⇔ 两数除以 13 同余；按余数构造抽屉。"
+          }
+        ],
+        [
+          {
+            "text": "列式：1–20 分成 13 组：{1,14}、{2,15}、…、{7,20}，以及 {8}、{9}、{10}、{11}、{12}、{13}；13 个抽屉各取 1 个共 13 个，再取 1 个必同组，所以 14 个。"
+          }
+        ],
+        [
+          {
+            "text": "易错点：单元素组也算抽屉；不是按 13 的倍数分组。"
+          }
+        ]
+      ],
+      "showAnalysisToggle": true,
+      "defaultShowAnalysis": false
+    },
+    {
+      "id": "shuliang-c8-p1-q08",
+      "type": "example-reveal",
+      "source": "例 3 · 原稿 p.74",
+      "title": "构造数列：最大年龄",
+      "isRealQuestion": true,
+      "wrongNotebookEligible": false,
+      "stem": "5 个人平均年龄为 29，且没有小于 24 岁的，那么年龄最大的人至多为多少岁？",
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "46 岁"
+            }
+          ],
+          "note": "145−99。",
+          "noteTone": "negative"
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "48 岁"
+            }
+          ],
+          "note": "145−97。",
+          "noteTone": "negative"
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "50 岁"
+            }
+          ],
+          "note": "29×5−24×3。",
+          "noteTone": "negative"
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "49 岁"
+            }
+          ]
+        }
+      ],
+      "answer": "D",
+      "answerVerified": true,
+      "answerSource": "解析原文+复算",
+      "analysis": [
+        [
+          {
+            "text": "破题点：总量固定，要让最大的人尽量大，就让其他 4 人尽量小。"
+          }
+        ],
+        [
+          {
+            "text": "列式：总年龄 29×5=145；其他 4 人最小都是 24，共 96；最大 =145−96=49。"
+          }
+        ],
+        [
+          {
+            "text": "易错点：其他 4 人不是 1 岁，题干给了下限 24；最大的人也要 ≥24，49 满足。"
+          }
+        ]
+      ],
+      "showAnalysisToggle": true,
+      "defaultShowAnalysis": false
+    },
+    {
+      "id": "shuliang-c8-p1-q09",
+      "type": "example-reveal",
+      "source": "例 4 · 原稿 p.74",
+      "title": "构造数列：最低分最低",
+      "isRealQuestion": true,
+      "wrongNotebookEligible": false,
+      "stem": "5 名学生参加某学科竞赛，共得 91 分，已知每人得分各不相同且均为整数，且最高是 21 分，则最低分最低为：",
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "14 分"
+            }
+          ],
+          "note": "78−64。",
+          "noteTone": "negative"
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "16 分"
+            }
+          ],
+          "note": "91−75。",
+          "noteTone": "negative"
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "13 分"
+            }
+          ]
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "15 分"
+            }
+          ],
+          "note": "91−76。",
+          "noteTone": "negative"
+        }
+      ],
+      "answer": "C",
+      "answerVerified": true,
+      "answerSource": "解析原文+复算",
+      "analysis": [
+        [
+          {
+            "text": "破题点：总分固定，要让最低分最低，就让其他 4 人尽量高；最高 21，且分数互不相同。"
+          }
+        ],
+        [
+          {
+            "text": "列式：其他 4 人最高为 21、20、19、18，共 78；最低分 =91−78=13。"
+          }
+        ],
+        [
+          {
+            "text": "易错点：4 个高分必须互不相同，不能都取 21；最低分也要是非负整数。"
+          }
+        ]
+      ],
+      "showAnalysisToggle": true,
+      "defaultShowAnalysis": false
+    },
+    {
       "id": "shuliang-c8-p1-b7",
       "type": "tip",
       "variant": "warning",
@@ -375,7 +831,7 @@
         ],
         [
           {
-            "text": "容量不足时取 min；经销商题先留 1 箱，再用 10000÷200。"
+            "text": "容量不足时取 min；经销商题先留 1 箱，再用 10000÷200。逆向抽屉是「3x+1≤总数」；同余抽屉按余数分组；构造数列让其他项尽量极端。"
           }
         ]
       ]

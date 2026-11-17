@@ -1,0 +1,96 @@
+{
+  "pageId": "shuliang-c12-p3",
+  "operations": [
+    {
+      "op": "update",
+      "blockId": "shuliang-c12-p3-b2",
+      "set": {
+        "items": [
+          {
+            "label": "条件概率",
+            "formula": "P(B|A) = \\frac{P(AB)}{P(A)}",
+            "note": "P(B|A)=P(AB)/P(A)；分母是已知条件 A 的概率，不是总数。"
+          },
+          {
+            "label": "并集",
+            "formula": "P(A \\cup B) = P(A) + P(B) - P(A \\cap B)",
+            "note": "P(A∪B)=P(A)+P(B)−P(A∩B)；互斥时交集为 0。"
+          },
+          {
+            "label": "反面",
+            "formula": "P(\\text{至少一个}) = 1 - P(\\text{一个都没有})",
+            "note": "P(至少一个)=1−P(一个都没有)；独立事件才可直接乘。"
+          }
+        ]
+      }
+    },
+    {
+      "op": "update",
+      "blockId": "shuliang-c12-p3-b4",
+      "set": {
+        "items": [
+          {
+            "label": "定义",
+            "formula": "P = \\frac{\\text{满足条件的面积}}{\\text{总面积}}",
+            "note": "几何概率=满足条件的面积÷总面积；先确认点在区域内均匀分布。"
+          },
+          {
+            "label": "等待问题",
+            "formula": "|x-y| \\le t",
+            "note": [
+              [
+                {
+                  "text": "两人到达时间之差不超过 t，画正方形与两条平行线。"
+                }
+              ]
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "op": "insertAfter",
+      "blockId": "shuliang-c12-p3-b2",
+      "blocks": [
+        {
+          "id": "shuliang-c12-p3-sc02",
+          "type": "source-compare",
+          "title": "原稿这道题怎么问",
+          "quotes": [
+            {
+              "sourceName": "小P",
+              "sourceKind": "primary",
+              "page": 125,
+              "text": "根据历年气象资料，某地四月份吹东风的概率是 9/30，下雨的概率是 11/30，既吹东风又下雨的概率是 8/30。则在吹东风的条件下下雨的概……",
+              "note": "题干节选；本站把它拆成破题点、列式、易错点。"
+            }
+          ],
+          "ourReading": [
+            [
+              {
+                "text": "本站把「给概率求概率与几何概率」整理成方法卡 + 例题：先判断模型，再按步骤列式；例题的破题点、列式、易错点分开写。"
+              }
+            ]
+          ],
+          "difference": [
+            [
+              {
+                "text": "原稿按页讲方法与例题；本站把判定信号和第一步单独提出来，并给每道例题补了选项批注与易错点。"
+              }
+            ]
+          ],
+          "sourceBlockId": "shuliang-c12-p3-pdf-01"
+        }
+      ]
+    },
+    {
+      "op": "navInsert",
+      "after": "shuliang-c12-p3-nav-conditional",
+      "item": {
+        "id": "shuliang-c12-p3-nav-source",
+        "label": "来源对照",
+        "targetBlockId": "shuliang-c12-p3-sc02"
+      }
+    }
+  ]
+}

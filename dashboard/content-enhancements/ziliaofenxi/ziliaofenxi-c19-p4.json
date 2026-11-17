@@ -1,0 +1,518 @@
+{
+  "pageId": "ziliaofenxi-c19-p4",
+  "operations": [
+    {
+      "op": "pageUpdate",
+      "set": {
+        "intro": [
+          [
+            {
+              "text": "本节解决「相邻年份增速谁高谁低」的比较题，不靠逐年精算。先修：增速=增量÷基期、同比口径。学完你能：① 用增量倍数快速判断增速方向；② 识别增量下降即增速下降；③ 避开把柱状图斜率当增速的陷阱。预计 8 分钟。"
+            }
+          ]
+        ]
+      }
+    },
+    {
+      "op": "insertAfter",
+      "blockId": "c19-p4-core",
+      "blocks": [
+        {
+          "id": "ziliaofenxi-c19-p4-sc1",
+          "type": "source-compare",
+          "title": "相邻年份的增速判据",
+          "leftTitle": "讲义原文",
+          "rightTitle": "本站拆解",
+          "quotes": [
+            {
+              "sourceName": "小P 讲义",
+              "sourceKind": "primary",
+              "locator": "本页 · 相邻年份增速比较第 1 条",
+              "text": "增速等于增量与基期之比。",
+              "note": "一切比较都回到这个定义。"
+            },
+            {
+              "sourceName": "小P 讲义",
+              "sourceKind": "primary",
+              "locator": "本页 · 相邻年份增速比较第 2 条",
+              "text": "若后一年的增量没有等比例扩大，增速必然下降；若增量本身下降，更可直接排除。这个判断只适用于相邻年份。",
+              "note": "前一句给判据，后一句给适用边界。"
+            },
+            {
+              "sourceName": "小P 讲义",
+              "sourceKind": "primary",
+              "locator": "本页 · 相邻年份增速比较第 3 条",
+              "text": "柱状图的斜率只反映柱高差，即增量，不等于增速。",
+              "note": "分母不同，斜率不能直接当增速。"
+            }
+          ],
+          "ourReading": [
+            [
+              {
+                "text": "设上年增速为 r1，则 B2=B1(1+r1)。要让 r2=Δ2/B2 不低于 r1，必须 Δ2≥Δ1(1+r1)，也就是增量至少要按上年增速同步扩大。增量下降时，分母还变大，增速必然下降。"
+              }
+            ],
+            [
+              {
+                "text": "这条判据只对相邻年份成立，因为只有相邻年的基期才恰好是 B1(1+r1)。隔年比较要逐年算增速；增速有正负时先看符号，负增长的「增量扩大」要换成降幅口径理解。"
+              }
+            ]
+          ],
+          "difference": [
+            [
+              {
+                "text": "讲义强调「增量要等比例增长」，实战可以再简化成两步：先看增量是否下降，下降直接判增速下降；再看增量倍数是否超过 1+r1，超过直接判上升。只有卡在两者之间才需要直除。"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "op": "insertAfter",
+      "blockId": "ziliaofenxi-c19-p4-sc1",
+      "blocks": [
+        {
+          "id": "ziliaofenxi-c19-p4-method-boundary",
+          "type": "table",
+          "title": "增速比较的适用边界",
+          "columns": [
+            "情形",
+            "首选",
+            "为什么",
+            "注意"
+          ],
+          "rows": [
+            [
+              "相邻年份、增量下降",
+              "直接判增速下降",
+              "分母还按上年增速变大",
+              "只限相邻年份"
+            ],
+            [
+              "相邻年份、增量增幅不低于上年增速",
+              "直接判增速上升",
+              "增量跑赢基期扩张",
+              "比较倍数而非差值"
+            ],
+            [
+              "增量增幅略低于上年增速",
+              "直除两位",
+              "落在临界带",
+              "不要目测"
+            ],
+            [
+              "隔年比较",
+              "分别算增速",
+              "基期经过复利，不能套用",
+              "中间年份不能跳过"
+            ],
+            [
+              "增速为负",
+              "先看正负与绝对值",
+              "负增长的增量扩大含义不同",
+              "用降幅口径"
+            ],
+            [
+              "只给柱状图",
+              "读柱高差再除基期",
+              "斜率只是增量",
+              "斜率不等于增速"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "op": "insertAfter",
+      "blockId": "c19-p4-news-publishing",
+      "blocks": [
+        {
+          "id": "ziliaofenxi-c19-p4-sd1",
+          "type": "step-drill",
+          "title": "跟做：新闻出版 2015→2016",
+          "intro": [
+            [
+              {
+                "text": "先算两年增量，再看增量扩大比例有没有超过上年增速，最后同时判断增量与增速。"
+              }
+            ]
+          ],
+          "steps": [
+            {
+              "id": "s1",
+              "prompt": "2015 年新闻出版产业营业收入同比增量约为？",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "1940 亿元",
+                  "note": "这是 2016 年增量。",
+                  "noteTone": "negative"
+                },
+                {
+                  "key": "B",
+                  "text": "1690 亿元",
+                  "note": "21655.9−19967.1=1688.8。",
+                  "noteTone": "positive"
+                },
+                {
+                  "key": "C",
+                  "text": "21656 亿元",
+                  "note": "这是 2015 年现期值。",
+                  "noteTone": "negative"
+                },
+                {
+                  "key": "D",
+                  "text": "19967 亿元",
+                  "note": "这是 2014 年基期值。",
+                  "noteTone": "negative"
+                }
+              ],
+              "answer": "B",
+              "explanation": [
+                [
+                  {
+                    "text": "21655.9−19967.1=1688.8，约为 1690 亿元。"
+                  }
+                ]
+              ]
+            },
+            {
+              "id": "s2",
+              "prompt": "2016 年新闻出版产业营业收入同比增量约为？",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "1690 亿元",
+                  "note": "这是 2015 年增量。",
+                  "noteTone": "negative"
+                },
+                {
+                  "key": "B",
+                  "text": "23596 亿元",
+                  "note": "这是 2016 年现期值。",
+                  "noteTone": "negative"
+                },
+                {
+                  "key": "C",
+                  "text": "1940 亿元",
+                  "note": "23595.8−21655.9=1939.9。",
+                  "noteTone": "positive"
+                },
+                {
+                  "key": "D",
+                  "text": "21656 亿元",
+                  "note": "这是 2015 年现期值。",
+                  "noteTone": "negative"
+                }
+              ],
+              "answer": "C",
+              "explanation": [
+                [
+                  {
+                    "text": "23595.8−21655.9=1939.9，约为 1940 亿元。"
+                  }
+                ]
+              ]
+            },
+            {
+              "id": "s3",
+              "prompt": "2016 年增量比 2015 年提高还是减少？",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "减少",
+                  "note": "增量并未减少。",
+                  "noteTone": "negative"
+                },
+                {
+                  "key": "B",
+                  "text": "不变",
+                  "note": "两年增量不同。",
+                  "noteTone": "negative"
+                },
+                {
+                  "key": "C",
+                  "text": "无法判断",
+                  "note": "两个增量都已算出。",
+                  "noteTone": "negative"
+                },
+                {
+                  "key": "D",
+                  "text": "提高",
+                  "note": "1940 大于 1690。",
+                  "noteTone": "positive"
+                }
+              ],
+              "answer": "D",
+              "explanation": [
+                [
+                  {
+                    "text": "1940−1690=250，增量提高约 250 亿元。"
+                  }
+                ]
+              ]
+            },
+            {
+              "id": "s4",
+              "prompt": "2015 年增速约为 8.5%，2016 年增量扩大了约 14.9%。2016 年增速怎么变？",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "上升",
+                  "note": "增量扩大 14.9%，超过上年增速 8.5%。",
+                  "noteTone": "positive"
+                },
+                {
+                  "key": "B",
+                  "text": "下降",
+                  "note": "增量跑赢了基期扩张。",
+                  "noteTone": "negative"
+                },
+                {
+                  "key": "C",
+                  "text": "不变",
+                  "note": "增量倍数不等于 1+r。",
+                  "noteTone": "negative"
+                },
+                {
+                  "key": "D",
+                  "text": "无法判断",
+                  "note": "比较 14.9% 与 8.5% 即可。",
+                  "noteTone": "negative"
+                }
+              ],
+              "answer": "A",
+              "explanation": [
+                [
+                  {
+                    "text": "要维持 8.5% 的增速，增量只需扩大 8.5%；实际扩大 14.9%，所以增速上升。"
+                  }
+                ]
+              ]
+            },
+            {
+              "id": "s5",
+              "prompt": "因此 2016 年与 2015 年相比，增量和增速的变化是？",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "增量减少、增速变大",
+                  "note": "增量是提高的。",
+                  "noteTone": "negative"
+                },
+                {
+                  "key": "B",
+                  "text": "增量提高、增速变大",
+                  "note": "1940>1690，且 8.96%>8.46%。",
+                  "noteTone": "positive"
+                },
+                {
+                  "key": "C",
+                  "text": "增量提高、增速变小",
+                  "note": "增速也是变大的。",
+                  "noteTone": "negative"
+                },
+                {
+                  "key": "D",
+                  "text": "增量减少、增速变小",
+                  "note": "两项都说反了。",
+                  "noteTone": "negative"
+                }
+              ],
+              "answer": "B",
+              "explanation": [
+                [
+                  {
+                    "text": "2016 年增量约 1940 亿元，高于 2015 年的约 1690 亿元；2016 年增速约 8.96%，也高于 2015 年的约 8.46%，选 B。"
+                  }
+                ]
+              ]
+            }
+          ],
+          "summary": [
+            [
+              {
+                "text": "相邻年份看增速：增量下降直接判降；增量扩大比例超过上年增速则增速上升；卡在中间才直除。"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "op": "insertAfter",
+      "blockId": "ziliaofenxi-c19-p4-sd1",
+      "blocks": [
+        {
+          "id": "ziliaofenxi-c19-p4-ci1",
+          "type": "calc-input",
+          "title": "估算：2016 年新闻出版增量",
+          "prompt": "2015 年新闻出版产业营业收入 21655.9 亿元，2016 年为 23595.8 亿元。2016 年同比增量约为多少亿元？",
+          "unit": "亿元",
+          "answerValue": 1939.9,
+          "tolerance": 20,
+          "hint": "直接用 2016 年减 2015 年。",
+          "explanation": [
+            [
+              {
+                "text": "23595.8−21655.9=1939.9，约为 1940 亿元。"
+              }
+            ]
+          ],
+          "source": "估算练习·据本页数据"
+        },
+        {
+          "id": "ziliaofenxi-c19-p4-ci2",
+          "type": "calc-input",
+          "title": "估算：2016 年新闻出版增速",
+          "prompt": "2016 年新闻出版产业营业收入 23595.8 亿元，同比增量约 1939.9 亿元。2016 年同比增速约为多少？",
+          "unit": "%",
+          "answerValue": 8.96,
+          "tolerance": 0.4,
+          "hint": "增速等于增量除以上年值 21655.9。",
+          "explanation": [
+            [
+              {
+                "text": "1939.9÷21655.9≈0.0896，即约 8.96%。"
+              }
+            ]
+          ],
+          "source": "估算练习·据本页数据"
+        }
+      ]
+    },
+    {
+      "op": "update",
+      "blockId": "c19-p4-news-publishing",
+      "set": {
+        "options": [
+          {
+            "key": "A",
+            "text": "增量提高、增速变大",
+            "note": "2016 年增量约 1940 亿元，高于 2015 年的约 1690 亿元；增量扩大 14.9%，超过 2015 年增速 8.5%，增速也变大。",
+            "noteTone": "positive"
+          },
+          {
+            "key": "B",
+            "text": "增量减少、增速变大",
+            "note": "增量并未减少，2016 年增量高于 2015 年。",
+            "noteTone": "negative"
+          },
+          {
+            "key": "C",
+            "text": "增量提高、增速变小",
+            "note": "增量扩大比例 14.9% 超过 2015 年增速 8.5%，2016 年增速是上升的。",
+            "noteTone": "negative"
+          },
+          {
+            "key": "D",
+            "text": "增量减少、增速变小",
+            "note": "增量提高而非减少，增速也变大。",
+            "noteTone": "negative"
+          }
+        ]
+      }
+    },
+    {
+      "op": "update",
+      "blockId": "c19-p4-digital-economy",
+      "set": {
+        "options": [
+          {
+            "key": "A",
+            "text": "2018年",
+            "note": "2018 年增速 4.1/27.2≈15.1%，低于 2021 年的 16.1%。",
+            "noteTone": "negative"
+          },
+          {
+            "key": "B",
+            "text": "2019年",
+            "note": "2019 年增量 4.5 只比 4.1 多约 10%，没跟上 2018 年 15.1% 的基期扩张，增速降到约 14.4%。",
+            "noteTone": "negative"
+          },
+          {
+            "key": "C",
+            "text": "2020年",
+            "note": "2020 年增量 3.4 小于 2019 年的 4.5，增速继续下降。",
+            "noteTone": "negative"
+          },
+          {
+            "key": "D",
+            "text": "2021年",
+            "note": "2021 年增速 6.3/39.2≈16.1%，高于 2018 年的约 15.1%。",
+            "noteTone": "positive"
+          }
+        ]
+      }
+    },
+    {
+      "op": "update",
+      "blockId": "c19-p4-fujian-industry",
+      "set": {
+        "options": [
+          {
+            "key": "A",
+            "text": "2015年",
+            "note": "2015 年增量约 548，小于 2014 年的约 971，增量下降，增速最低。",
+            "noteTone": "negative"
+          },
+          {
+            "key": "B",
+            "text": "2014年",
+            "note": "2014 年增速 971/9455≈10.3%，低于 2012 年的 11.3%。",
+            "noteTone": "negative"
+          },
+          {
+            "key": "C",
+            "text": "2013年",
+            "note": "2013 年增量 914 只比 866 多约 5.5%，没跟上 2012 年 11.3% 的基期扩张，增速降到约 10.7%。",
+            "noteTone": "negative"
+          },
+          {
+            "key": "D",
+            "text": "2012年",
+            "note": "2012 年增速 866/7675≈11.3%，高于 2014 年的约 10.3%。",
+            "noteTone": "positive"
+          }
+        ]
+      }
+    },
+    {
+      "op": "navInsert",
+      "after": "c19-p4-nav-1",
+      "item": {
+        "id": "ziliaofenxi-c19-p4-nav-sc1",
+        "label": "来源对照",
+        "targetBlockId": "ziliaofenxi-c19-p4-sc1"
+      }
+    },
+    {
+      "op": "navInsert",
+      "after": "ziliaofenxi-c19-p4-nav-sc1",
+      "item": {
+        "id": "ziliaofenxi-c19-p4-nav-mb",
+        "label": "方法怎么选",
+        "targetBlockId": "ziliaofenxi-c19-p4-method-boundary"
+      }
+    },
+    {
+      "op": "navInsert",
+      "after": "c19-p4-nav-2",
+      "item": {
+        "id": "ziliaofenxi-c19-p4-nav-sd1",
+        "label": "跟做",
+        "targetBlockId": "ziliaofenxi-c19-p4-sd1"
+      }
+    },
+    {
+      "op": "navInsert",
+      "after": "ziliaofenxi-c19-p4-nav-sd1",
+      "item": {
+        "id": "ziliaofenxi-c19-p4-nav-ci1",
+        "label": "估算填空",
+        "targetBlockId": "ziliaofenxi-c19-p4-ci1"
+      }
+    }
+  ]
+}

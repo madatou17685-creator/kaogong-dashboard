@@ -1,0 +1,563 @@
+{
+  "pageId": "ziliaofenxi-c11-p4",
+  "operations": [
+    {
+      "op": "pageUpdate",
+      "set": {
+        "intro": [
+          [
+            {
+              "text": "本节解决「不算比值，只比分子分母增速就能判断升降」。先修：5.2 平均数增长率、5.3 百分点还原。学完你能：① 把单产、均价、人均写成分式；② 用部分与总体增速判断比重升降；③ 把环比化成「本月÷上月」；④ 用方向直接排除选项。预计 12 分钟。"
+            }
+          ]
+        ]
+      }
+    },
+    {
+      "op": "insertAfter",
+      "blockId": "ziliaofenxi-c11-p4-formula",
+      "blocks": [
+        {
+          "id": "ziliaofenxi-c11-p4-sc1",
+          "type": "source-compare",
+          "title": "判断题为什么可以不算数值",
+          "leftTitle": "讲义原文",
+          "rightTitle": "本站拆解",
+          "quotes": [
+            {
+              "sourceName": "小P 讲义",
+              "sourceKind": "primary",
+              "locator": "本页 · 本节重点第 1 条",
+              "text": "分子增速大于分母增速，比值提高；分子增速小于分母增速，比值降低。",
+              "note": "比值升降的符号只由差值决定。"
+            },
+            {
+              "sourceName": "小P 讲义",
+              "sourceKind": "primary",
+              "locator": "本页 · 比值变化公式第 1 条注释",
+              "text": "这就是平均数增长率公式。多数判断题只需要比较分子、分母增速大小。",
+              "note": "能判方向就不必算 (r₁−r₂)/(1+r₂)。"
+            },
+            {
+              "sourceName": "小P 讲义",
+              "sourceKind": "primary",
+              "locator": "本页 · 环比特殊考法第 2 条",
+              "text": "当月同比增速 > 上月同比增速：当月环比倍数同比提高，环比增速同比提高。",
+              "note": "环比倍数写成 本月/上月 后，就回到普通比值题。"
+            }
+          ],
+          "ourReading": [
+            [
+              {
+                "text": "比值 R=A/B 的增速仍是 (rA−rB)/(1+rB)，但判断题只问升降，不需要这个数值。符号完全由 rA−rB 决定：分子涨得快，R 升；分母涨得快，R 降；两者相等，R 不变。分母的 1+rB 只影响幅度，不影响方向。"
+              }
+            ],
+            [
+              {
+                "text": "比重是「部分/总体」，环比是「本月/上月」。把分母找对之后，所有比值题都归为同一句：比两个增速。比重的总体增速是分母；环比的「上月」是分母。容易错的是把「高于上年」理解成增速更高，其实题目问的是比重、单产或均价本身更高。"
+              }
+            ]
+          ],
+          "difference": [
+            [
+              {
+                "text": "讲义把环比单列成「特殊考法」；实战只需把环比倍数写成 本月/上月，它立刻变成普通比值题，不必另记一套结论。真正需要算数值的只有「变化百分之几」，那时才回到 (r₁−r₂)/(1+r₂)。"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "op": "insertAfter",
+      "blockId": "ziliaofenxi-c11-p4-sc1",
+      "blocks": [
+        {
+          "id": "ziliaofenxi-c11-p4-mb",
+          "type": "table",
+          "title": "乘积、平均数、间隔、比值变化：先看运算关系",
+          "gridLines": "both",
+          "columns": [
+            "情形",
+            "首选",
+            "为什么",
+            "注意"
+          ],
+          "rows": [
+            [
+              "单产、均价、人均（A=B÷C）",
+              "比 rB 与 rC",
+              "比值升降只看差值",
+              "分母别找反"
+            ],
+            [
+              "部分占总体比重",
+              "比部分增速与总体增速",
+              "比重就是部分÷总体",
+              "总体增速是分母"
+            ],
+            [
+              "本月环比与上年同期比",
+              "比本月同比与上月同比",
+              "环比倍数=本月÷上月",
+              "不是比本月与去年本月"
+            ],
+            [
+              "问具体变化百分之几",
+              "(r₁−r₂)/(1+r₂)",
+              "判断题的升级版",
+              "分母为负会放大绝对值"
+            ],
+            [
+              "金额=量×价",
+              "乘积增长率 r₁+r₂+r₁r₂",
+              "两因子是相乘关系",
+              "先看运算关系再套公式"
+            ],
+            [
+              "只问高于/低于上年",
+              "只判方向，不算数值",
+              "符号由差值决定",
+              "「高于」指比值本身更高"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "op": "insertAfter",
+      "blockId": "ziliaofenxi-c11-p4-q-grain-yield",
+      "blocks": [
+        {
+          "id": "ziliaofenxi-c11-p4-sd1",
+          "type": "step-drill",
+          "title": "跟做：玉米、稻谷亩产谁更高",
+          "intro": [
+            [
+              {
+                "text": "亩产 = 每亩产值 ÷ 平均价格。分别比两个作物的分子、分母增速，不必算出亩产。"
+              }
+            ]
+          ],
+          "steps": [
+            {
+              "id": "s1",
+              "prompt": "亩产应该怎么写成分式？",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "平均交易价格 ÷ 每亩产值",
+                  "note": "分子分母颠倒。",
+                  "noteTone": "negative"
+                },
+                {
+                  "key": "B",
+                  "text": "每亩产值 ÷ 平均交易价格",
+                  "note": "题干已给出这个关系。",
+                  "noteTone": "positive"
+                },
+                {
+                  "key": "C",
+                  "text": "每亩产值 × 平均交易价格",
+                  "note": "亩产不是产值乘价格。",
+                  "noteTone": "negative"
+                },
+                {
+                  "key": "D",
+                  "text": "每亩产值 − 平均交易价格",
+                  "note": "减法不能得到亩产。",
+                  "noteTone": "negative"
+                }
+              ],
+              "answer": "B",
+              "explanation": [
+                [
+                  {
+                    "text": "亩产 = 每亩产值 ÷ 平均交易价格，题干括号里也提示了这个关系。"
+                  }
+                ]
+              ]
+            },
+            {
+              "id": "s2",
+              "prompt": "玉米的分子、分母增速分别是多少？",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "28.6% 与 33.4%",
+                  "note": "分子分母颠倒。",
+                  "noteTone": "negative"
+                },
+                {
+                  "key": "B",
+                  "text": "33.4% 与 8.9%",
+                  "note": "把稻谷的产值增速当成了玉米价格增速。",
+                  "noteTone": "negative"
+                },
+                {
+                  "key": "C",
+                  "text": "33.4% 与 28.6%",
+                  "note": "产值增速 33.4% 是分子，价格增速 28.6% 是分母。",
+                  "noteTone": "positive"
+                },
+                {
+                  "key": "D",
+                  "text": "28.6% 与 8.7%",
+                  "note": "两个都是价格增速，漏了产值。",
+                  "noteTone": "negative"
+                }
+              ],
+              "answer": "C",
+              "explanation": [
+                [
+                  {
+                    "text": "玉米每亩产值增长 33.4%，平均价格增长 28.6%，所以分子 33.4%、分母 28.6%。"
+                  }
+                ]
+              ]
+            },
+            {
+              "id": "s3",
+              "prompt": "玉米亩产是提高还是降低？",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "降低",
+                  "note": "分子增速更大，不应降低。",
+                  "noteTone": "negative"
+                },
+                {
+                  "key": "B",
+                  "text": "不变",
+                  "note": "两个增速不相等。",
+                  "noteTone": "negative"
+                },
+                {
+                  "key": "C",
+                  "text": "无法判断",
+                  "note": "只看差值就能判断。",
+                  "noteTone": "negative"
+                },
+                {
+                  "key": "D",
+                  "text": "提高",
+                  "note": "33.4%>28.6%，分子涨得更快。",
+                  "noteTone": "positive"
+                }
+              ],
+              "answer": "D",
+              "explanation": [
+                [
+                  {
+                    "text": "玉米 33.4%>28.6%，分子增速大于分母增速，亩产提高。"
+                  }
+                ]
+              ]
+            },
+            {
+              "id": "s4",
+              "prompt": "稻谷的分子、分母增速分别是多少？",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "8.9% 与 8.7%",
+                  "note": "产值增速 8.9% 是分子，价格增速 8.7% 是分母。",
+                  "noteTone": "positive"
+                },
+                {
+                  "key": "B",
+                  "text": "8.7% 与 8.9%",
+                  "note": "分子分母颠倒。",
+                  "noteTone": "negative"
+                },
+                {
+                  "key": "C",
+                  "text": "8.9% 与 28.6%",
+                  "note": "把玉米价格增速串进来了。",
+                  "noteTone": "negative"
+                },
+                {
+                  "key": "D",
+                  "text": "33.4% 与 8.7%",
+                  "note": "把玉米产值增速串进来了。",
+                  "noteTone": "negative"
+                }
+              ],
+              "answer": "A",
+              "explanation": [
+                [
+                  {
+                    "text": "稻谷每亩产值增长 8.9%，平均价格增长 8.7%。"
+                  }
+                ]
+              ]
+            },
+            {
+              "id": "s5",
+              "prompt": "稻谷亩产是提高还是降低？",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "降低",
+                  "note": "分子增速略大，不是降低。",
+                  "noteTone": "negative"
+                },
+                {
+                  "key": "B",
+                  "text": "提高",
+                  "note": "8.9%>8.7%，虽然只差 0.2 个百分点，方向仍是提高。",
+                  "noteTone": "positive"
+                },
+                {
+                  "key": "C",
+                  "text": "不变",
+                  "note": "8.9% 与 8.7% 不相等。",
+                  "noteTone": "negative"
+                },
+                {
+                  "key": "D",
+                  "text": "无法判断",
+                  "note": "差值虽小，但符号明确。",
+                  "noteTone": "negative"
+                }
+              ],
+              "answer": "B",
+              "explanation": [
+                [
+                  {
+                    "text": "稻谷 8.9%>8.7%，分子增速大于分母增速，亩产提高。"
+                  }
+                ]
+              ]
+            },
+            {
+              "id": "s6",
+              "prompt": "最终应该选哪个？",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "仅稻谷亩产高于上年",
+                  "note": "玉米也高于上年，漏了一个。",
+                  "noteTone": "negative"
+                },
+                {
+                  "key": "B",
+                  "text": "仅玉米亩产高于上年",
+                  "note": "稻谷也高于上年，漏了一个。",
+                  "noteTone": "negative"
+                },
+                {
+                  "key": "C",
+                  "text": "两者亩产均高于上年",
+                  "note": "玉米 33.4>28.6、稻谷 8.9>8.7，两者都提高。",
+                  "noteTone": "positive"
+                },
+                {
+                  "key": "D",
+                  "text": "两者亩产均低于上年",
+                  "note": "两个差值都为正，方向反了。",
+                  "noteTone": "negative"
+                }
+              ],
+              "answer": "C",
+              "explanation": [
+                [
+                  {
+                    "text": "玉米和稻谷的分子增速都大于分母增速，所以两者亩产均高于上年。"
+                  }
+                ]
+              ]
+            }
+          ],
+          "summary": [
+            [
+              {
+                "text": "比值判断两步：写对分式 → 比分子分母增速；差值正就提高，负就降低。"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "op": "insertAfter",
+      "blockId": "ziliaofenxi-c11-p4-sd1",
+      "blocks": [
+        {
+          "id": "ziliaofenxi-c11-p4-ci1",
+          "type": "calc-input",
+          "title": "估算：玉米亩产增速",
+          "prompt": "2020 年 H 省玉米每亩产值比上年增长 33.4%，平均交易价格比上年上涨 28.6%。玉米亩产比上年约增长百分之几？",
+          "unit": "%",
+          "answerValue": 3.73,
+          "tolerance": 0.4,
+          "hint": "亩产=每亩产值÷价格，先做差，再除以 1+价格增速。",
+          "explanation": [
+            [
+              {
+                "text": "(33.4%−28.6%)÷(1+28.6%) = 4.8%÷1.286≈3.73%，方向为提高。"
+              }
+            ]
+          ],
+          "source": "练习题·来源待考"
+        }
+      ]
+    },
+    {
+      "op": "insertAfter",
+      "blockId": "ziliaofenxi-c11-p4-q-culture-share",
+      "blocks": [
+        {
+          "id": "ziliaofenxi-c11-p4-ci2",
+          "type": "calc-input",
+          "title": "估算：稻谷亩产增速",
+          "prompt": "2020 年 H 省稻谷每亩产值比上年增长 8.9%，平均交易价格比上年上涨 8.7%。稻谷亩产比上年约增长百分之几？",
+          "unit": "%",
+          "answerValue": 0.18,
+          "tolerance": 0.06,
+          "hint": "两个增速只差 0.2 个百分点，除以 1.087 后会更小。",
+          "explanation": [
+            [
+              {
+                "text": "(8.9%−8.7%)÷(1+8.7%) = 0.2%÷1.087≈0.184%，约 0.18%，方向为提高。"
+              }
+            ]
+          ],
+          "source": "练习题·来源待考"
+        }
+      ]
+    },
+    {
+      "op": "update",
+      "blockId": "ziliaofenxi-c11-p4-q-grain-yield",
+      "set": {
+        "options": [
+          {
+            "key": "A",
+            "text": "仅稻谷亩产高于上年水平",
+            "note": "稻谷 8.9%>8.7% 确实提高，但玉米 33.4%>28.6% 也提高，漏掉了玉米。",
+            "noteTone": "negative"
+          },
+          {
+            "key": "B",
+            "text": "仅玉米亩产高于上年水平",
+            "note": "玉米提高成立，但稻谷的分子增速也大于分母增速，漏掉了稻谷。",
+            "noteTone": "negative"
+          },
+          {
+            "key": "C",
+            "text": "两者亩产均高于上年水平",
+            "note": "玉米 33.4>28.6、稻谷 8.9>8.7，两个差值都为正，亩产均提高。",
+            "noteTone": "positive"
+          },
+          {
+            "key": "D",
+            "text": "两者亩产均低于上年水平",
+            "note": "两个分子增速都大于分母增速，方向应为提高，不是降低。",
+            "noteTone": "negative"
+          }
+        ]
+      }
+    },
+    {
+      "op": "update",
+      "blockId": "ziliaofenxi-c11-p4-q-culture-share",
+      "set": {
+        "options": [
+          {
+            "key": "A",
+            "text": "3",
+            "note": "3 个只数了 24.0%、30.1%、35.3% 三个最明显的，漏掉 22.1% 和 22.0%。",
+            "noteTone": "negative"
+          },
+          {
+            "key": "B",
+            "text": "4",
+            "note": "4 个相当于在 22.1% 与 22.0% 中只算了一个。",
+            "noteTone": "negative"
+          },
+          {
+            "key": "C",
+            "text": "5",
+            "note": "高于总体 21.8% 的是 22.1、24.0、30.1、35.3、22.0，共 5 个。",
+            "noteTone": "positive"
+          },
+          {
+            "key": "D",
+            "text": "6",
+            "note": "6 个把 18.6% 或 18.3% 也算了进去，二者都低于总体增速。",
+            "noteTone": "negative"
+          }
+        ]
+      }
+    },
+    {
+      "op": "update",
+      "blockId": "ziliaofenxi-c11-p4-q-tourism-mom",
+      "set": {
+        "options": [
+          {
+            "key": "A",
+            "text": "2",
+            "note": "2 个只数了 11 月、12 月两个负增速月份，漏了 5、6、7、9 月。",
+            "noteTone": "negative"
+          },
+          {
+            "key": "B",
+            "text": "3",
+            "note": "3 个只数了 7 月零增速和 11、12 月，漏掉 5、6、9 月。",
+            "noteTone": "negative"
+          },
+          {
+            "key": "C",
+            "text": "5",
+            "note": "5 个漏了 12 月：−8.6% 也低于 11 月的 −0.3%，同样符合条件。",
+            "noteTone": "negative"
+          },
+          {
+            "key": "D",
+            "text": "6",
+            "note": "5、6、7、9、11、12 月本月同比都低于上月同比，共 6 个月。",
+            "noteTone": "positive"
+          }
+        ]
+      }
+    },
+    {
+      "op": "navInsert",
+      "after": "ziliaofenxi-c11-p4-nav-1",
+      "item": {
+        "id": "ziliaofenxi-c11-p4-nav-sc1",
+        "label": "来源对照",
+        "targetBlockId": "ziliaofenxi-c11-p4-sc1"
+      }
+    },
+    {
+      "op": "navInsert",
+      "after": "ziliaofenxi-c11-p4-nav-sc1",
+      "item": {
+        "id": "ziliaofenxi-c11-p4-nav-mb",
+        "label": "方法怎么选",
+        "targetBlockId": "ziliaofenxi-c11-p4-mb"
+      }
+    },
+    {
+      "op": "navInsert",
+      "after": "ziliaofenxi-c11-p4-nav-mb",
+      "item": {
+        "id": "ziliaofenxi-c11-p4-nav-sd1",
+        "label": "跟做",
+        "targetBlockId": "ziliaofenxi-c11-p4-sd1"
+      }
+    },
+    {
+      "op": "navInsert",
+      "after": "ziliaofenxi-c11-p4-nav-sd1",
+      "item": {
+        "id": "ziliaofenxi-c11-p4-nav-ci1",
+        "label": "估算填空",
+        "targetBlockId": "ziliaofenxi-c11-p4-ci1"
+      }
+    }
+  ]
+}

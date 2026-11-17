@@ -13,7 +13,7 @@
     ],
     [
       {
-        "text": "这一页先用两道原稿例题练顺逆水，再用「以水为参照系」处理掉物、追帽子这类综合题。"
+        "text": "这一页用 6 道原稿例题：顺逆水、漂流、往返、两次航行和帽子落水，既练四个速度，也练「以水为参照系」。"
       }
     ]
   ],
@@ -34,6 +34,26 @@
         "id": "shuliang-c5-p4-nav-q1",
         "label": "例 1 顺逆水",
         "targetBlockId": "shuliang-c5-p4-q01"
+      },
+      {
+        "id": "shuliang-c5-p4-nav-q3",
+        "label": "例 2 漂流",
+        "targetBlockId": "shuliang-c5-p4-q03"
+      },
+      {
+        "id": "shuliang-c5-p4-nav-q4",
+        "label": "例 1 客船",
+        "targetBlockId": "shuliang-c5-p4-q04"
+      },
+      {
+        "id": "shuliang-c5-p4-nav-q5",
+        "label": "例 2 轮船",
+        "targetBlockId": "shuliang-c5-p4-q05"
+      },
+      {
+        "id": "shuliang-c5-p4-nav-q6",
+        "label": "例 4 帽子",
+        "targetBlockId": "shuliang-c5-p4-q06"
       },
       {
         "id": "shuliang-c5-p4-nav-q2",
@@ -128,7 +148,7 @@
       "id": "shuliang-c5-p4-b5",
       "type": "section-heading",
       "title": "二、例题：先求船速水速，再选题型",
-      "subtitle": "顺逆水求时间、工具包落水"
+      "subtitle": "顺逆水、漂流、往返、帽子落水"
     },
     {
       "id": "shuliang-c5-p4-q01",
@@ -193,6 +213,290 @@
         [
           {
             "text": "易错点：船速是顺、逆水的算术平均，水速是差的一半；不要直接把 20 或 10 当船速。"
+          }
+        ]
+      ],
+      "showAnalysisToggle": true,
+      "defaultShowAnalysis": false
+    },
+    {
+      "id": "shuliang-c5-p4-q03",
+      "type": "example-reveal",
+      "source": "例 2 · 原稿 p.47",
+      "title": "往返时间求漂流：速度比转水速",
+      "isRealQuestion": true,
+      "wrongNotebookEligible": false,
+      "stem": "一艘船从 A 地行驶到 B 地需要 5 天，而该船从 B 地行驶到 A 地需要 7 天。假设水流速度不变，那么船从 A 地漂流到 B 地需要多少天？（漂流即船速为 0 状态）",
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "40 天"
+            }
+          ],
+          "note": "把时间比 5:7 相乘后算成 35，又多乘了一次。",
+          "noteTone": "negative"
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "35 天"
+            }
+          ]
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "12 天"
+            }
+          ],
+          "note": "用往返时间差 7−5=2 天当漂流时间。",
+          "noteTone": "negative"
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "2 天"
+            }
+          ],
+          "note": "把往返时间差 2 天直接当答案，漏掉速度比。",
+          "noteTone": "negative"
+        }
+      ],
+      "answer": "B",
+      "answerVerified": true,
+      "answerSource": "解析原文+复算",
+      "analysis": [
+        [
+          {
+            "text": "破题点：往返路程相同，时间与速度成反比；先由时间比得顺、逆速度比，再拆出船速和水速。"
+          }
+        ],
+        [
+          {
+            "text": "列式：时间比 5:7，速度比 7:5；设 v顺=7 份、v逆=5 份，则 v船=6 份、v水=1 份；路程=7×5=35 份，漂流时间=35÷1=35 天。"
+          }
+        ],
+        [
+          {
+            "text": "易错点：漂流速度就是水速，不是船速；路程用「顺水速度×顺水时间」或「逆水速度×逆水时间」，两者相等。"
+          }
+        ]
+      ],
+      "showAnalysisToggle": true,
+      "defaultShowAnalysis": false
+    },
+    {
+      "id": "shuliang-c5-p4-q04",
+      "type": "example-reveal",
+      "source": "例 1 · 原稿 p.48",
+      "title": "往返时间比 1.5：船速是中间项",
+      "isRealQuestion": true,
+      "wrongNotebookEligible": false,
+      "stem": "一条客船往返于甲、乙两个沿海城市之间，由甲市到乙市是顺水航行，由乙市到甲市是逆水航行。已知船在静水中的速度是每小时 25 海里。由甲市到乙市用了 8 小时，由乙市到甲市所用的时间是由甲市到乙市所用时间的 1.5 倍，则甲、乙两个城市相距多少海里？",
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "240 海里"
+            }
+          ]
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "260 海里"
+            }
+          ],
+          "note": "把 25 当成顺水速度，直接乘 8 后又加了 20。",
+          "noteTone": "negative"
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "270 海里"
+            }
+          ],
+          "note": "把 25 当成逆水速度，用 25×8 再乘 1.35。",
+          "noteTone": "negative"
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "280 海里"
+            }
+          ],
+          "note": "用时间比 1.5 直接乘 25×8，得到 300 后再减 20。",
+          "noteTone": "negative"
+        }
+      ],
+      "answer": "A",
+      "answerVerified": true,
+      "answerSource": "解析原文+复算",
+      "analysis": [
+        [
+          {
+            "text": "破题点：往返路程相同，时间比 1:1.5=2:3，速度比 3:2；船速是顺、逆速度的等差中项，可把三者写成 6:5:4。"
+          }
+        ],
+        [
+          {
+            "text": "列式：v顺:v船:v逆=6:5:4，v船=25 → v顺=30；路程=30×8=240 海里。"
+          }
+        ],
+        [
+          {
+            "text": "易错点：时间比是 2:3 不是 1.5:1 的顺序；船速 25 是中间项，不是顺水速度。"
+          }
+        ]
+      ],
+      "showAnalysisToggle": true,
+      "defaultShowAnalysis": false
+    },
+    {
+      "id": "shuliang-c5-p4-q05",
+      "type": "example-reveal",
+      "source": "例 2 · 原稿 p.48",
+      "title": "两次航行同时间：剔除重复部分",
+      "isRealQuestion": true,
+      "wrongNotebookEligible": false,
+      "stem": "一艘轮船先顺水航行 40 千米，再逆水航行 24 千米，共用了 8 小时。若该船先逆水航行 20 千米，再顺水航行 60 千米，也用了 8 小时。则在静水中这艘船每小时航行（ ）千米。",
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "11 千米"
+            }
+          ],
+          "note": "把 40+20 和 24+4 直接相加，没有先剔除相同部分。",
+          "noteTone": "negative"
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "12 千米"
+            }
+          ]
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "13 千米"
+            }
+          ],
+          "note": "把速度比 5:1 当成 5:2，算出船速 13。",
+          "noteTone": "negative"
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "14 千米"
+            }
+          ],
+          "note": "用 40÷8+24÷8 得 8，再与速度比相加。",
+          "noteTone": "negative"
+        }
+      ],
+      "answer": "B",
+      "answerVerified": true,
+      "answerSource": "解析原文+复算",
+      "analysis": [
+        [
+          {
+            "text": "破题点：两次航行时间相同，先剔除两次都有的部分；剩下的「20 千米顺水」与「4 千米逆水」用时相同，得到顺、逆速度比。"
+          }
+        ],
+        [
+          {
+            "text": "列式：20 千米顺水=4 千米逆水 → v顺:v逆=5:1；设 v逆=v，v顺=5v；40/(5v)+24/v=8 → 8/v+24/v=32/v=8 → v=4，v船=12 千米/小时。"
+          }
+        ],
+        [
+          {
+            "text": "易错点：剔除的是「相同部分」，不是把两段路程直接相加；顺、逆速度比是 5:1，船速是 3 份中的中间值。"
+          }
+        ]
+      ],
+      "showAnalysisToggle": true,
+      "defaultShowAnalysis": false
+    },
+    {
+      "id": "shuliang-c5-p4-q06",
+      "type": "example-reveal",
+      "source": "例 4 · 原稿 p.48",
+      "title": "帽子落水：先远离再追回",
+      "isRealQuestion": true,
+      "wrongNotebookEligible": false,
+      "stem": "小李驾驶小船从下游逆流而上前往上游露营，在某个位置帽子掉到了河中，过了 10 分钟小李才发现，立刻掉头去追。已知小船在静水中船速为 8 米/秒，水流速度为 3 米/秒。问多久小李可以追上帽子？",
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "8 分钟"
+            }
+          ],
+          "note": "用静水船速 8 m/s 直接除以前 10 分钟的距离，漏掉水速。",
+          "noteTone": "negative"
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "10 分钟"
+            }
+          ]
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "12 分钟"
+            }
+          ],
+          "note": "把前 10 分钟的距离只按船速 5 m/s 算。",
+          "noteTone": "negative"
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "15 分钟"
+            }
+          ],
+          "note": "用顺水速度 11 减去水速 3 后，又乘了 10 分钟。",
+          "noteTone": "negative"
+        }
+      ],
+      "answer": "B",
+      "answerVerified": true,
+      "answerSource": "解析原文+复算",
+      "analysis": [
+        [
+          {
+            "text": "破题点：帽子随水漂流，速度=水速；小李逆流时与帽子反向，相对速度=船速+水速（5+3=8）；掉头后顺流追，相对速度=顺水速度−水速=船速=8。"
+          }
+        ],
+        [
+          {
+            "text": "列式：前 10 分钟相距 (5+3)×600=4800 米；掉头后相对速度 11−3=8 m/s，追及时间 4800÷8=600 秒=10 分钟。"
+          }
+        ],
+        [
+          {
+            "text": "易错点：前 10 分钟的相对速度是 8 m/s，不是 5 m/s；掉头后帽子仍在漂流，相对速度仍是 8 m/s。"
           }
         ]
       ],
@@ -281,7 +585,7 @@
         ],
         [
           {
-            "text": "掉物题工具包漂流的时间包括「离开的 10 分钟 + 回来的 10 分钟」，共 20 分钟。"
+            "text": "掉物题工具包漂流的时间包括「离开的 10 分钟 + 回来的 10 分钟」，共 20 分钟。漂流题先由往返时间比求速度比，再用「水速=差的一半」求漂流时间。"
           }
         ]
       ]

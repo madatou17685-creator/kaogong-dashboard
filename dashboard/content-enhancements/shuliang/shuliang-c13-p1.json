@@ -1,0 +1,267 @@
+{
+  "pageId": "shuliang-c13-p1",
+  "operations": [
+    {
+      "op": "insertAfter",
+      "blockId": "shuliang-c13-p1-b2",
+      "blocks": [
+        {
+          "id": "shuliang-c13-p1-sc01",
+          "type": "source-compare",
+          "title": "原稿怎么讲周期",
+          "quotes": [
+            {
+              "sourceName": "小P",
+              "sourceKind": "primary",
+              "page": 132,
+              "text": "周期：每次都循环出现的事物就是一个周期。",
+              "note": "先定周期长度 T，再谈余数。"
+            },
+            {
+              "sourceName": "小P",
+              "sourceKind": "primary",
+              "page": 132,
+              "text": "我们重点关注完整周期个数，与余数时间内个数。",
+              "note": "先除完整周期，再看余数。"
+            }
+          ],
+          "ourReading": [
+            [
+              {
+                "text": "本站把周期题固定成两步：先算完整周期数，再看余数；余数为 0 时取周期最后一天，不是第 0 天。"
+              }
+            ],
+            [
+              {
+                "text": "多个周期同时发生，周期是最小公倍数；「每隔 n 天」= 每 n+1 天，别把间隔当天数。"
+              }
+            ]
+          ],
+          "difference": [
+            [
+              {
+                "text": "原稿用 5 天学习周期、健身/骑车公倍数两个例子；本站补了日期、星期、方阵三类变体，并把余数四式各配一例。"
+              }
+            ]
+          ],
+          "sourceBlockId": "shuliang-c13-p1-pdf-01"
+        }
+      ]
+    },
+    {
+      "op": "navInsert",
+      "after": "shuliang-c13-p1-nav-cycle",
+      "item": {
+        "id": "shuliang-c13-p1-nav-source",
+        "label": "来源对照",
+        "targetBlockId": "shuliang-c13-p1-sc01"
+      }
+    },
+    {
+      "op": "update",
+      "blockId": "shuliang-c13-p1-b2",
+      "set": {
+        "items": [
+          {
+            "label": "周期数",
+            "formula": "\\text{完整周期数} = \\left\\lfloor \\frac{\\text{总天数}}{T} \\right\\rfloor",
+            "note": "完整周期数=⌊总天数/T⌋；余数为 0 时取周期最后一天。"
+          },
+          {
+            "label": "余数",
+            "formula": "r = \\text{总天数} \\bmod T",
+            "note": [
+              [
+                {
+                  "text": "余数 r 对应周期中的第 r 天。"
+                }
+              ]
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "op": "insertAfter",
+      "blockId": "shuliang-c13-p1-sc01",
+      "blocks": [
+        {
+          "id": "shuliang-c13-p1-recognize",
+          "type": "table",
+          "title": "识别信号：第 13 讲",
+          "columns": [
+            "题干信号",
+            "对应模型",
+            "第一步",
+            "本讲入口"
+          ],
+          "rows": [
+            [
+              "每隔几天/循环出现",
+              "周期余数",
+              "总天数÷T",
+              "周期与余数"
+            ],
+            [
+              "星期几/日期/闰年",
+              "日期星期",
+              "跨天数 mod 7",
+              "日期与星期问题"
+            ],
+            [
+              "两个周期同时/至少一项",
+              "周期容斥",
+              "最小公倍数",
+              "周期容斥与交替工作"
+            ],
+            [
+              "轮流做/交替工作",
+              "交替工作",
+              "一个周期工程量",
+              "周期容斥与交替工作"
+            ],
+            [
+              "方阵/每边人数",
+              "方阵",
+              "n² / 4(n−1)",
+              "方阵与规律型周期"
+            ]
+          ],
+          "caption": "先根据题干信号判定模型，再回到对应页；不要一上来就设未知数。"
+        }
+      ]
+    },
+    {
+      "op": "navInsert",
+      "after": "shuliang-c13-p1-nav-source",
+      "item": {
+        "id": "shuliang-c13-p1-nav-recognize",
+        "label": "识别信号",
+        "targetBlockId": "shuliang-c13-p1-recognize"
+      }
+    },
+    {
+      "op": "insertAfter",
+      "blockId": "shuliang-c13-p1-recognize",
+      "blocks": [
+        {
+          "id": "shuliang-c13-p1-compare01",
+          "type": "compare",
+          "title": "周期余数 vs 星期日期",
+          "leftTitle": "周期余数 · 除 T 看余数",
+          "rightTitle": "星期日期 · 跨天数 mod 7",
+          "leftItems": [
+            {
+              "content": [
+                [
+                  {
+                    "text": "每个周期内对象个数固定。"
+                  }
+                ]
+              ]
+            },
+            {
+              "content": [
+                [
+                  {
+                    "text": "余数为 0 时取周期最后一天。"
+                  }
+                ]
+              ]
+            },
+            {
+              "content": [
+                [
+                  {
+                    "text": "多个周期同时发生，用最小公倍数。"
+                  }
+                ]
+              ]
+            }
+          ],
+          "rightItems": [
+            {
+              "content": [
+                [
+                  {
+                    "text": "星期每 7 天循环一次。"
+                  }
+                ]
+              ]
+            },
+            {
+              "content": [
+                [
+                  {
+                    "text": "跨月/跨年先算总天数，再 mod 7。"
+                  }
+                ]
+              ]
+            },
+            {
+              "content": [
+                [
+                  {
+                    "text": "闰年 2 月 29 天，别漏。"
+                  }
+                ]
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "op": "update",
+      "blockId": "shuliang-c13-p1-b5",
+      "set": {
+        "items": [
+          {
+            "label": "余同取余",
+            "formula": "N = a \\bmod m, N = a \\bmod n",
+            "note": [
+              [
+                {
+                  "text": "同余数相同（余数都是 a）时，N=lcm(m,n)·k+a；先写最小公倍数，再加余数。"
+                }
+              ]
+            ]
+          },
+          {
+            "label": "和同加和",
+            "formula": "N = m + n + a",
+            "note": [
+              [
+                {
+                  "text": "两组除法的「除数+余数」相同（m+a=n+b=S）时，N=lcm·k+S；先找和，再加。"
+                }
+              ]
+            ]
+          },
+          {
+            "label": "差同减差",
+            "formula": "N = \\text{lcm}(m,n) - d",
+            "note": [
+              [
+                {
+                  "text": "两组除法的「除数−余数」相同（m−a=n−b=d）时，N=lcm·k−d；先找差，再减。"
+                }
+              ]
+            ]
+          },
+          {
+            "label": "缺同",
+            "formula": "N + 1 = \\text{lcm}(m,n) \\times k",
+            "note": [
+              [
+                {
+                  "text": "余数都比除数少 1 时，N+1 是公倍数。"
+                }
+              ]
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

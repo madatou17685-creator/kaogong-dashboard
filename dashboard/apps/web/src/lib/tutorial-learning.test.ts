@@ -7,6 +7,7 @@ import {
   clearAnswersInProgress,
   clearErrorTagsInProgress,
   emptyProgress,
+  filterReviewItemsByErrorTag,
   formatDurationMs,
   formatReviewDueLabel,
   formatReviewScheduledLabel,
@@ -22,6 +23,7 @@ import {
   summarizePageLearning,
   summarizePageQuestions,
   toggleExcludedKey,
+  type TutorialErrorTag,
   type TutorialLearningCatalog,
 } from "./tutorial-learning.ts";
 
@@ -873,6 +875,18 @@ test("答题卡：只列 example；当前 answers 决定状态；收藏独立标
       ["alpha-q2", "correct", true],
     ],
   );
+  assert.equal(summary.interactionTotal, 1);
+  assert.equal(summary.interactionAnswered, 1);
+  assert.equal(summary.interactionWrong, 0);
+  assert.deepEqual(
+    summary.interactions.map((item) => [
+      item.blockId,
+      item.status,
+      item.label,
+      item.ordinal,
+    ]),
+    [["alpha-arg", "correct", "结构", 1]],
+  );
 
   // 重做 q1 后回到未做；q2 不受影响
   const redone = clearAnswerInProgress(progress, "alpha-q1");
@@ -883,6 +897,23 @@ test("答题卡：只列 example；当前 answers 决定状态；收藏独立标
   assert.equal(afterRedo.wrong, 0);
   assert.equal(afterRedo.unanswered, 1);
   assert.equal(afterRedo.items[0]?.status, "unanswered");
+});
+
+test("复习中心错因筛选：all 原样，标签精确匹配", () => {
+  const items: Array<{ id: string; errorTags: TutorialErrorTag[] }> = [
+    { id: "a", errorTags: ["计算"] },
+    { id: "b", errorTags: ["审题", "计算"] },
+    { id: "c", errorTags: [] },
+  ];
+  assert.deepEqual(
+    filterReviewItemsByErrorTag(items, "all").map((item) => item.id),
+    ["a", "b", "c"],
+  );
+  assert.deepEqual(
+    filterReviewItemsByErrorTag(items, "计算").map((item) => item.id),
+    ["a", "b"],
+  );
+  assert.deepEqual(filterReviewItemsByErrorTag(items, "粗心"), []);
 });
 
 test("用时文案：秒/分/无值", () => {

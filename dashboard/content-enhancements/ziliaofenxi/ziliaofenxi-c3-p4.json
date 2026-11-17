@@ -1,0 +1,571 @@
+{
+  "pageId": "ziliaofenxi-c3-p4",
+  "operations": [
+    {
+      "op": "pageUpdate",
+      "set": {
+        "intro": [
+          [
+            {
+              "text": "本节解决「乘除运算里，误差按什么比例传递」。先修：截位误差、加减误差方向。学完你能：① 用比例而不是绝对差判断误差大小；② 让两个因数一升一降对冲；③ 判断分子分母同向或反向时结果被放大还是压小。预计 12 分钟。"
+            }
+          ]
+        ]
+      }
+    },
+    {
+      "op": "insertAfter",
+      "blockId": "c3-p4-ratio",
+      "blocks": [
+        {
+          "id": "ziliaofenxi-c3-p4-sc1",
+          "type": "source-compare",
+          "title": "为什么绝对差会骗人",
+          "leftTitle": "讲义原文",
+          "rightTitle": "本站拆解",
+          "quotes": [
+            {
+              "sourceName": "小P 讲义",
+              "sourceKind": "primary",
+              "locator": "本页 · 乘除误差重点看占比第 1 条",
+              "text": "在乘除运算中，误差不只看差了多少，更要看差值占原始数据的百分比。",
+              "note": "先看比例误差，再看绝对差。"
+            },
+            {
+              "sourceName": "小P 讲义",
+              "sourceKind": "primary",
+              "locator": "本页 · 乘除误差重点看占比第 2 条",
+              "text": "从绝对差距看，1、2、3、4 的间隔小于 1000、1002、1004、1006；但从比例差距看，前者差距更大。",
+              "note": "绝对间隔和比例间隔不是一回事。"
+            },
+            {
+              "sourceName": "小P 讲义",
+              "sourceKind": "primary",
+              "locator": "本页 · 乘除误差重点看占比第 3 条",
+              "text": "1552 / 1546 的结果非常接近 1。若选项是 1、2、3、4，容易判断；若选项是 1000、1002、1004、1006，反而要更注意比例精度。",
+              "note": "同一结果换一种选项口径，精度要求就变了。"
+            }
+          ],
+          "ourReading": [
+            [
+              {
+                "text": "乘除误差按比例相乘：两个因数各偏 1%，积大约偏 2%；一个偏 +1%、一个偏 −1%，积几乎不变。所以凑整时最好让两个因数反向偏。"
+              }
+            ],
+            [
+              {
+                "text": "除法看分子分母的相对变化：同向变，比例稳定；反向变，结果被放大或压小。50225/731 里分子缩约 0.5%、分母缩约 4%，净效果是结果偏大约 3.5%。"
+              }
+            ]
+          ],
+          "difference": [
+            [
+              {
+                "text": "讲义用 1552/1546 说明「绝对差小不等于比例差小」；本站补了操作顺序：先估两个因数的比例误差，再看方向是相加还是抵消，最后才决定修多少。"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "op": "insertAfter",
+      "blockId": "ziliaofenxi-c3-p4-sc1",
+      "blocks": [
+        {
+          "id": "ziliaofenxi-c3-p4-mb",
+          "type": "table",
+          "title": "乘除误差怎么控",
+          "columns": [
+            "情形",
+            "首选",
+            "为什么",
+            "注意"
+          ],
+          "rows": [
+            [
+              "两因数同向变大",
+              "改一个向下",
+              "避免误差相加",
+              "调整比例尽量接近"
+            ],
+            [
+              "两因数反向变化",
+              "直接乘",
+              "误差自然抵消",
+              "看剩余比例误差"
+            ],
+            [
+              "分子分母同向变",
+              "可放心截位",
+              "比例相对稳定",
+              "同向幅度要接近"
+            ],
+            [
+              "分子分母反向变",
+              "少截位或精算",
+              "结果被放大或压小",
+              "先判方向再算"
+            ],
+            [
+              "选项差距大",
+              "截两位",
+              "比例误差小于间距",
+              "快速过"
+            ],
+            [
+              "选项差距小",
+              "截三位或直除",
+              "两位误差可能跨选项",
+              "不要省这一步"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "op": "insertAfter",
+      "blockId": "c3-p4-q-retail",
+      "blocks": [
+        {
+          "id": "ziliaofenxi-c3-p4-sd1",
+          "type": "step-drill",
+          "title": "跟做：9.1% 的基期还原",
+          "intro": [
+            [
+              {
+                "text": "先列基期式，再把 109 看成 110，最后按分母放大的比例补回。"
+              }
+            ]
+          ],
+          "steps": [
+            {
+              "id": "s1",
+              "prompt": "求 2017 年社会消费品零售总额，第一步列式是？",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "2613.2×(1+9.1%)",
+                  "note": "这是求现期，方向反了。",
+                  "noteTone": "negative"
+                },
+                {
+                  "key": "B",
+                  "text": "2613.2×9.1%",
+                  "note": "这是求增量。",
+                  "noteTone": "negative"
+                },
+                {
+                  "key": "C",
+                  "text": "2613.2÷(1+9.1%)",
+                  "note": "已知现期和增速，求基期用除法。",
+                  "noteTone": "positive"
+                },
+                {
+                  "key": "D",
+                  "text": "2613.2÷9.1%",
+                  "note": "分母应是 1.091，不是 0.091。",
+                  "noteTone": "negative"
+                }
+              ],
+              "answer": "C",
+              "explanation": [
+                [
+                  {
+                    "text": "基期=现期÷(1+r)=2613.2÷1.091。"
+                  }
+                ]
+              ]
+            },
+            {
+              "id": "s2",
+              "prompt": "把 2613.2÷1.091 缩成好算的式子，最合适的是？",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "261÷110",
+                  "note": "这是下一步的近似，不是原式等价变形。",
+                  "noteTone": "negative"
+                },
+                {
+                  "key": "B",
+                  "text": "2613÷109",
+                  "note": "分子只缩小 1 倍，量级不对。",
+                  "noteTone": "negative"
+                },
+                {
+                  "key": "C",
+                  "text": "261÷1.09",
+                  "note": "分母没同步缩成整数。",
+                  "noteTone": "negative"
+                },
+                {
+                  "key": "D",
+                  "text": "261÷109",
+                  "note": "分子分母同时缩小约 10 倍，比例不变。",
+                  "noteTone": "positive"
+                }
+              ],
+              "answer": "D",
+              "explanation": [
+                [
+                  {
+                    "text": "2613.2÷1.091 与 261÷109 比例相同。"
+                  }
+                ]
+              ]
+            },
+            {
+              "id": "s3",
+              "prompt": "把 109 看成 110，261÷110 约等于？",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "2372",
+                  "note": "261÷110≈2.372，放回三位整数为 2372。",
+                  "noteTone": "positive"
+                },
+                {
+                  "key": "B",
+                  "text": "237.2",
+                  "note": "少一位。",
+                  "noteTone": "negative"
+                },
+                {
+                  "key": "C",
+                  "text": "23720",
+                  "note": "多一位。",
+                  "noteTone": "negative"
+                },
+                {
+                  "key": "D",
+                  "text": "2472",
+                  "note": "高了约 4%。",
+                  "noteTone": "negative"
+                }
+              ],
+              "answer": "A",
+              "explanation": [
+                [
+                  {
+                    "text": "261÷110≈2.372，按原数量级为 2372。"
+                  }
+                ]
+              ]
+            },
+            {
+              "id": "s4",
+              "prompt": "分母从 109 看成 110，结果偏大还是偏小？",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "偏大",
+                  "note": "方向反了。",
+                  "noteTone": "negative"
+                },
+                {
+                  "key": "B",
+                  "text": "偏小",
+                  "note": "分母变大，商变小，要往上补。",
+                  "noteTone": "positive"
+                },
+                {
+                  "key": "C",
+                  "text": "不变",
+                  "note": "分母变了，商一定变。",
+                  "noteTone": "negative"
+                },
+                {
+                  "key": "D",
+                  "text": "无法判断",
+                  "note": "可以判断。",
+                  "noteTone": "negative"
+                }
+              ],
+              "answer": "B",
+              "explanation": [
+                [
+                  {
+                    "text": "分母 109→110 放大约 0.9%，商相应偏小约 0.9%。"
+                  }
+                ]
+              ]
+            },
+            {
+              "id": "s5",
+              "prompt": "要补回约 1%，2372 应调到？",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "2347",
+                  "note": "这是继续往下扣，方向反了。",
+                  "noteTone": "negative"
+                },
+                {
+                  "key": "B",
+                  "text": "2613",
+                  "note": "这是现期本身，没有除 1.091。",
+                  "noteTone": "negative"
+                },
+                {
+                  "key": "C",
+                  "text": "2395",
+                  "note": "2372 的 1% 约 23.7，补回后约 2395，与 2395.2 吻合。",
+                  "noteTone": "positive"
+                },
+                {
+                  "key": "D",
+                  "text": "2875",
+                  "note": "这是把 9.1% 乘上去，方向反了。",
+                  "noteTone": "negative"
+                }
+              ],
+              "answer": "C",
+              "explanation": [
+                [
+                  {
+                    "text": "2372 的 1% 约 23.7，补回后约 2395，与 2395.2 吻合。"
+                  }
+                ]
+              ]
+            }
+          ],
+          "summary": [
+            [
+              {
+                "text": "基期先写成现期÷(1+r)，再缩成好算比例；分母放大就让结果偏小，最后按同一比例补回。"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "op": "insertAfter",
+      "blockId": "c3-p4-q-1781",
+      "blocks": [
+        {
+          "id": "ziliaofenxi-c3-p4-ci1",
+          "type": "calc-input",
+          "title": "估算：1781×3%",
+          "prompt": "1781 × 3% = 多少？",
+          "answerValue": 53.43,
+          "tolerance": 0.1,
+          "hint": "先把 1781 看成 1800，再按多算的约 1% 回调。",
+          "explanation": [
+            [
+              {
+                "text": "1781×3%=53.43；1800×3%=54，1781 比 1800 少约 1%，回调约 0.54，得 53.46，精确 53.43。"
+              }
+            ]
+          ],
+          "source": "练习题·来源待考"
+        }
+      ]
+    },
+    {
+      "op": "insertAfter",
+      "blockId": "ziliaofenxi-c3-p4-sd1",
+      "blocks": [
+        {
+          "id": "ziliaofenxi-c3-p4-ci2",
+          "type": "calc-input",
+          "title": "估算：2017 年社会消费品零售总额",
+          "prompt": "2018 全年实现社会消费品零售总额 2613.2 亿元，增长 9.1%。2017 年该市社会消费品零售总额约为多少亿元？",
+          "unit": "亿元",
+          "answerValue": 2395.2,
+          "tolerance": 2,
+          "hint": "把 261/109 的分母看成 110，再补回约 1%。",
+          "explanation": [
+            [
+              {
+                "text": "2613.2÷1.091≈2395.2；261÷110≈2372.7，分母放大 1/109≈0.9%，补回约 22 得 2395。"
+              }
+            ]
+          ],
+          "source": "练习题·来源待考"
+        }
+      ]
+    },
+    {
+      "op": "update",
+      "blockId": "c3-p4-q-1781",
+      "set": {
+        "options": [
+          {
+            "key": "A",
+            "text": [
+              {
+                "text": "51.6"
+              }
+            ],
+            "note": "约等于 1781×2.9%，把 3% 低估了。",
+            "noteTone": "negative"
+          },
+          {
+            "key": "B",
+            "text": [
+              {
+                "text": "52.1"
+              }
+            ],
+            "note": "约等于 1781×2.93%，仍然偏低。",
+            "noteTone": "negative"
+          },
+          {
+            "key": "C",
+            "text": [
+              {
+                "text": "53.4"
+              }
+            ],
+            "note": "1781×3%=53.43，取 53.4。",
+            "noteTone": "positive"
+          },
+          {
+            "key": "D",
+            "text": [
+              {
+                "text": "54.6"
+              }
+            ],
+            "note": "1800×3%=54 后还往上加，方向反了；实际应回调。",
+            "noteTone": "negative"
+          }
+        ]
+      }
+    },
+    {
+      "op": "update",
+      "blockId": "c3-p4-q-25733",
+      "set": {
+        "options": [
+          {
+            "key": "A",
+            "text": [
+              {
+                "text": "1884"
+              }
+            ],
+            "note": "约等于 25733×7.32%，把 7.8% 低估了。",
+            "noteTone": "negative"
+          },
+          {
+            "key": "B",
+            "text": [
+              {
+                "text": "2007"
+              }
+            ],
+            "note": "25733×7.8%=2007.17。",
+            "noteTone": "positive"
+          },
+          {
+            "key": "C",
+            "text": [
+              {
+                "text": "2140"
+              }
+            ],
+            "note": "约等于 25733×8.32%，把 7.8% 高估了。",
+            "noteTone": "negative"
+          },
+          {
+            "key": "D",
+            "text": [
+              {
+                "text": "2280"
+              }
+            ],
+            "note": "约等于 25733×8.86%，接近按 9% 算。",
+            "noteTone": "negative"
+          }
+        ]
+      }
+    },
+    {
+      "op": "update",
+      "blockId": "c3-p4-q-retail",
+      "set": {
+        "options": [
+          {
+            "key": "A",
+            "text": [
+              {
+                "text": "2613.2"
+              }
+            ],
+            "note": "现期本身，没有除以 1.091。",
+            "noteTone": "negative"
+          },
+          {
+            "key": "B",
+            "text": [
+              {
+                "text": "2395.2"
+              }
+            ],
+            "note": "2613.2÷1.091≈2395.2。",
+            "noteTone": "positive"
+          },
+          {
+            "key": "C",
+            "text": [
+              {
+                "text": "2378.8"
+              }
+            ],
+            "note": "约等于 2613.2÷1.0985，分母放大后没有补回约 1%。",
+            "noteTone": "negative"
+          },
+          {
+            "key": "D",
+            "text": [
+              {
+                "text": "2874.8"
+              }
+            ],
+            "note": "把 9.1% 当成乘 1.1，方向反了。",
+            "noteTone": "negative"
+          }
+        ]
+      }
+    },
+    {
+      "op": "navInsert",
+      "after": "c3-p4-nav-1",
+      "item": {
+        "id": "ziliaofenxi-c3-p4-nav-sc1",
+        "label": "来源对照",
+        "targetBlockId": "ziliaofenxi-c3-p4-sc1"
+      }
+    },
+    {
+      "op": "navInsert",
+      "after": "ziliaofenxi-c3-p4-nav-sc1",
+      "item": {
+        "id": "ziliaofenxi-c3-p4-nav-mb",
+        "label": "方法怎么选",
+        "targetBlockId": "ziliaofenxi-c3-p4-mb"
+      }
+    },
+    {
+      "op": "navInsert",
+      "after": "c3-p4-nav-4",
+      "item": {
+        "id": "ziliaofenxi-c3-p4-nav-sd1",
+        "label": "跟做",
+        "targetBlockId": "ziliaofenxi-c3-p4-sd1"
+      }
+    },
+    {
+      "op": "navInsert",
+      "after": "ziliaofenxi-c3-p4-nav-sd1",
+      "item": {
+        "id": "ziliaofenxi-c3-p4-nav-ci1",
+        "label": "估算填空",
+        "targetBlockId": "ziliaofenxi-c3-p4-ci1"
+      }
+    }
+  ]
+}

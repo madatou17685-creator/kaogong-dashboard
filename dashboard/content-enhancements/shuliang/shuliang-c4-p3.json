@@ -1,0 +1,67 @@
+{
+  "pageId": "shuliang-c4-p3",
+  "operations": [
+    {
+      "op": "update",
+      "blockId": "shuliang-c4-p3-b3",
+      "set": {
+        "items": [
+          {
+            "label": "核心",
+            "formula": "假设某个变量不变，构造一个新情况，使两种情况可直接比较",
+            "note": "假设某个变量不变，构造一个可比的新情况；假设必须合理，不能改变题目总量。"
+          },
+          {
+            "label": "常见",
+            "formula": "效率不同 → 假设效率相同；人数变化 → 假设人数不变",
+            "note": "效率不同→假设效率相同；人数变化→假设人数不变；先找「谁变了、谁没变」。"
+          }
+        ]
+      }
+    },
+    {
+      "op": "insertAfter",
+      "blockId": "shuliang-c4-p3-b3",
+      "blocks": [
+        {
+          "id": "shuliang-c4-p3-sc02",
+          "type": "source-compare",
+          "title": "原稿这道题怎么问",
+          "quotes": [
+            {
+              "sourceName": "小P",
+              "sourceKind": "primary",
+              "page": 34,
+              "text": "一批传统手工匠人需在预定时间内完成一笔糖人订单，他们捏糖人的速度都相同，有两种工期安排方案供选择。方案一：若干名匠人先开工，经过三分之一的预……",
+              "note": "题干节选；本站把它拆成破题点、列式、易错点。"
+            }
+          ],
+          "ourReading": [
+            [
+              {
+                "text": "本站把「消除变化与整体思维」整理成方法卡 + 例题：先判断模型，再按步骤列式；例题的破题点、列式、易错点分开写。"
+              }
+            ]
+          ],
+          "difference": [
+            [
+              {
+                "text": "原稿按页讲方法与例题；本站把判定信号和第一步单独提出来，并给每道例题补了选项批注与易错点。"
+              }
+            ]
+          ],
+          "sourceBlockId": "shuliang-c4-p3-pdf-01"
+        }
+      ]
+    },
+    {
+      "op": "navInsert",
+      "after": "shuliang-c4-p3-nav-eliminate",
+      "item": {
+        "id": "shuliang-c4-p3-nav-source",
+        "label": "来源对照",
+        "targetBlockId": "shuliang-c4-p3-sc02"
+      }
+    }
+  ]
+}

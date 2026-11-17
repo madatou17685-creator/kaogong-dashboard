@@ -1,0 +1,148 @@
+{
+  "pageId": "shuliang-c5-p1",
+  "operations": [
+    {
+      "op": "insertAfter",
+      "blockId": "shuliang-c5-p1-b4",
+      "blocks": [
+        {
+          "id": "shuliang-c5-p1-sc01",
+          "type": "source-compare",
+          "title": "原稿怎么定义相对速度",
+          "quotes": [
+            {
+              "sourceName": "小P",
+              "sourceKind": "primary",
+              "page": 40,
+              "text": "当运动方向相同时（同向而行），相对速度 = V1 − V2；当运动方向相反时（相向而行），相对速度 = V1 + V2。",
+              "note": "同向相减、相向相加，是行程题的公共底座。"
+            },
+            {
+              "sourceName": "小P",
+              "sourceKind": "primary",
+              "page": 40,
+              "text": "距离 = 相对速度 × 时间。",
+              "note": "先把「相对谁、相对多远」定下来，再代公式。"
+            }
+          ],
+          "ourReading": [
+            [
+              {
+                "text": "本站把相对运动单独做成方法卡：同向相减、相向相加；相对路程 = 相对速度 × 时间。做题前先画方向，再判断是追及还是相遇。"
+              }
+            ],
+            [
+              {
+                "text": "基础行程只有一个公式「路程 = 速度 × 时间」，题目一般给两个量；单位不统一是最大失分点，先把千米/小时、米/秒、分钟换成同一套。"
+              }
+            ]
+          ],
+          "difference": [
+            [
+              {
+                "text": "原稿用「人在地面坐着」的例子解释参照系；本站保留这个直觉，但把「同向/相向」压成两行判定信号，并补了错车、追及、环形三类例题。"
+              }
+            ]
+          ],
+          "sourceBlockId": "shuliang-c5-p1-pdf-01"
+        }
+      ]
+    },
+    {
+      "op": "navInsert",
+      "after": "shuliang-c5-p1-nav-relative",
+      "item": {
+        "id": "shuliang-c5-p1-nav-source",
+        "label": "来源对照",
+        "targetBlockId": "shuliang-c5-p1-sc01"
+      }
+    },
+    {
+      "op": "update",
+      "blockId": "shuliang-c5-p1-b3",
+      "set": {
+        "items": [
+          {
+            "label": "基本式",
+            "formula": "s = v \\times t",
+            "note": "s=v×t；三个量知二求一，先统一单位（1 m/s=3.6 km/h）。"
+          },
+          {
+            "label": "求时间",
+            "formula": "t = \\frac{s}{v}",
+            "note": "t=s/v；相遇/追及用相对路程÷相对速度。"
+          },
+          {
+            "label": "求速度",
+            "formula": "v = \\frac{s}{t}",
+            "note": "v=s/t；平均速度=总路程÷总时间，不是两段速度的平均。"
+          },
+          {
+            "label": "单位换算",
+            "formula": "1\\ \\text{m/s} = 3.6\\ \\text{km/h}",
+            "note": [
+              [
+                {
+                  "text": "把千米/小时换成米/秒要除以 3.6；反过来乘 3.6。"
+                }
+              ]
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "op": "insertAfter",
+      "blockId": "shuliang-c5-p1-sc01",
+      "blocks": [
+        {
+          "id": "shuliang-c5-p1-recognize",
+          "type": "table",
+          "title": "识别信号：第 5 讲",
+          "columns": [
+            "题干信号",
+            "对应模型",
+            "第一步",
+            "本讲入口"
+          ],
+          "rows": [
+            [
+              "路程/速度/时间，知二求一",
+              "基础行程",
+              "先统一单位",
+              "基础行程与相对运动"
+            ],
+            [
+              "相向/同向，相遇/追上",
+              "相遇追及",
+              "相对速度",
+              "相遇与追及"
+            ],
+            [
+              "环形跑道/同起点/套圈",
+              "环形运动",
+              "路程差=一圈",
+              "环形运动"
+            ],
+            [
+              "顺水/逆水/漂流",
+              "流水行船",
+              "顺=船+水，逆=船−水",
+              "流水行船与综合"
+            ]
+          ],
+          "caption": "先根据题干信号判定模型，再回到对应页；不要一上来就设未知数。"
+        }
+      ]
+    },
+    {
+      "op": "navInsert",
+      "after": "shuliang-c5-p1-nav-source",
+      "item": {
+        "id": "shuliang-c5-p1-nav-recognize",
+        "label": "识别信号",
+        "targetBlockId": "shuliang-c5-p1-recognize"
+      }
+    }
+  ]
+}

@@ -1795,26 +1795,11 @@ export const shuliangGroup = createTutorialGroup({
     },
     {
       id: "SL-23",
-      name: "精读增强：13 讲来源对照",
+      name: "精读增强：47 页来源对照",
       run: async (): Promise<CheckResult> =>
         checkEnhancementLayer("shuliang", {
           requireStepDrill: false,
           pageNumberMode: "printed",
-          sourceComparePages: [
-            "shuliang-c1-p1",
-            "shuliang-c2-p1",
-            "shuliang-c3-p1",
-            "shuliang-c4-p1",
-            "shuliang-c5-p1",
-            "shuliang-c6-p1",
-            "shuliang-c7-p1",
-            "shuliang-c8-p1",
-            "shuliang-c9-p1",
-            "shuliang-c10-p1",
-            "shuliang-c11-p1",
-            "shuliang-c12-p1",
-            "shuliang-c13-p1",
-          ],
         }),
     },
     {
@@ -3423,14 +3408,6 @@ export const m15Group: CheckGroup = {
 // ZLX：资料分析内容增强（M42）
 // ---------------------------------------------------------------------------
 
-/** 首批精读样板页；ZLX-06 只强制这四页的覆盖度 */
-const ZLX_PAGES = [
-  "ziliaofenxi-c7-p1",
-  "ziliaofenxi-c7-p2",
-  "ziliaofenxi-c7-p3",
-  "ziliaofenxi-c7-p4",
-] as const;
-
 const ZLX_SHORT_ANALYSIS_CHARS = 80;
 
 interface ZlxPageContext {
@@ -3767,32 +3744,26 @@ export const ziliaofenxiEnhancementGroup: CheckGroup = {
     },
     {
       id: "ZLX-06",
-      name: "样板页覆盖：来源对照 / 分步推演 / 估算填空 / 选项诊断",
+      name: "全页覆盖：来源对照 / 分步推演 / 估算填空 / 选项诊断",
       run: () =>
         zlxRun((ctx) => {
           const problems: string[] = [];
           let compares = 0;
           let drills = 0;
           let calcs = 0;
+          let calcPages = 0;
           let notedQuestions = 0;
-          for (const pageId of ZLX_PAGES) {
-            const entry = ctx.pages.get(pageId);
-            if (!entry) {
-              problems.push(`${pageId}: 缺少增强文件`);
-              continue;
-            }
+          for (const [pageId, entry] of ctx.pages) {
             const authored = zlxAuthoredBlocks(entry.page);
             compares += authored.compares.length;
             drills += authored.drills.length;
             calcs += authored.calcs.length;
+            if (authored.calcs.length > 0) calcPages += 1;
             if (authored.compares.length === 0) {
               problems.push(`${pageId}: 缺少 source-compare`);
             }
             if (authored.drills.length === 0) {
               problems.push(`${pageId}: 缺少 step-drill`);
-            }
-            if (authored.calcs.length < 2) {
-              problems.push(`${pageId}: calc-input 少于 2 道`);
             }
             const questions = entry.page.blocks.filter((block) =>
               isBlockOfType(block, "example-reveal"),
@@ -3803,11 +3774,17 @@ export const ziliaofenxiEnhancementGroup: CheckGroup = {
                 question.options!.every((option) => hasOptionNote(option)),
             );
             notedQuestions += noted.length;
-            if (noted.length < 2) {
-              problems.push(`${pageId}: 完整选项诊断少于 2 题`);
+            const requiredNotes = Math.min(2, questions.length);
+            if (noted.length < requiredNotes) {
+              problems.push(
+                `${pageId}: 完整选项诊断 ${noted.length}/${requiredNotes} 题`,
+              );
             }
             for (const question of questions) {
-              const analysis = richTextToPlain(question.analysis);
+              const analysis = richTextToPlain(question.analysis).replace(
+                /\s+/gu,
+                "",
+              );
               if (analysis.length < ZLX_SHORT_ANALYSIS_CHARS) {
                 problems.push(
                   `${pageId}#${question.id}: 解析 ${analysis.length} 字 < ${ZLX_SHORT_ANALYSIS_CHARS}`,
@@ -3825,6 +3802,12 @@ export const ziliaofenxiEnhancementGroup: CheckGroup = {
               }
             }
           }
+          if (calcPages < 35) {
+            problems.push(`calc-input 覆盖 ${calcPages} 页，期望 ≥35 页`);
+          }
+          if (calcs < 70) {
+            problems.push(`calc-input 共 ${calcs} 道，期望 ≥70 道`);
+          }
           return problems.length > 0
             ? {
                 ok: false,
@@ -3832,7 +3815,7 @@ export const ziliaofenxiEnhancementGroup: CheckGroup = {
               }
             : {
                 ok: true,
-                detail: `4 页：${compares} 个来源对照 / ${drills} 组分步推演 / ${calcs} 道估算填空 / ${notedQuestions} 题完整选项诊断`,
+                detail: `${ctx.pages.size} 页：${compares} 个来源对照 / ${drills} 组分步推演 / ${calcs} 道估算填空（${calcPages} 页）/ ${notedQuestions} 题完整选项诊断`,
               };
         }),
     },

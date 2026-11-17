@@ -13,7 +13,7 @@
     ],
     [
       {
-        "text": "这一页用公交车、两班学生两道题，把两类综合题的「不变量」讲清楚。"
+        "text": "这一页用公交车、错过班车、步行比、两班学生四道题，把两类综合题的「不变量」讲清楚。"
       }
     ]
   ],
@@ -36,6 +36,11 @@
         "targetBlockId": "shuliang-c6-p4-q01"
       },
       {
+        "id": "shuliang-c6-p4-nav-q3",
+        "label": "例 1 错过班车",
+        "targetBlockId": "shuliang-c6-p4-q03"
+      },
+      {
         "id": "shuliang-c6-p4-nav-seat",
         "label": "一车两班",
         "targetBlockId": "shuliang-c6-p4-b6"
@@ -44,6 +49,11 @@
         "id": "shuliang-c6-p4-nav-q2",
         "label": "例 1 两班学生",
         "targetBlockId": "shuliang-c6-p4-q02"
+      },
+      {
+        "id": "shuliang-c6-p4-nav-q4",
+        "label": "例 1 步行比",
+        "targetBlockId": "shuliang-c6-p4-q04"
       },
       {
         "id": "shuliang-c6-p4-nav-pdf",
@@ -295,6 +305,77 @@
       "defaultShowAnalysis": false
     },
     {
+      "id": "shuliang-c6-p4-q03",
+      "type": "example-reveal",
+      "source": "例 1 · 原稿 p.59",
+      "title": "错过班车：出租车往返相遇",
+      "isRealQuestion": true,
+      "wrongNotebookEligible": false,
+      "stem": "小张家距离工厂 15 千米，乘坐班车 20 分钟可到工厂。一天，他错过班车，改乘出租车上班。出租车出发时间比班车晚 4 分钟，送小张到工厂后出租车马上原路返回，在距离工厂 1.875 千米处与班车相遇。如果班车和出租车都是匀速运动且不计上下车时间，那么小张比班车早多少分钟到达工厂？",
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "3 分钟"
+            }
+          ],
+          "note": "只算了出租车回程的 1.5 分钟。",
+          "noteTone": "negative"
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "4 分钟"
+            }
+          ]
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "5 分钟"
+            }
+          ],
+          "note": "把班车剩余 2.5 分钟当成答案。",
+          "noteTone": "negative"
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "6 分钟"
+            }
+          ],
+          "note": "把出租车 13.5 分钟直接当时间差。",
+          "noteTone": "negative"
+        }
+      ],
+      "answer": "B",
+      "answerVerified": true,
+      "answerSource": "解析原文+复算",
+      "analysis": [
+        [
+          {
+            "text": "破题点：班车和出租车都匀速；先由相遇点距工厂 1.875 千米求这段占全程的比例，再算班车还剩几分钟、出租车往返各用几分钟。"
+          }
+        ],
+        [
+          {
+            "text": "列式：1.875/15=1/8；班车还剩 20×1/8=2.5 分钟；出租车从出发到相遇走了 9/8 全程，用时 20−4−2.5=13.5 分钟；回程 1/8 用 13.5÷9=1.5 分钟；小张比班车早 1.5+2.5=4 分钟。"
+          }
+        ],
+        [
+          {
+            "text": "易错点：出租车比班车晚出发 4 分钟，算出租车行驶时间要减 4；回程 1/8 是 1.5 分钟，不是 2.5 分钟。"
+          }
+        ]
+      ],
+      "showAnalysisToggle": true,
+      "defaultShowAnalysis": false
+    },
+    {
       "id": "shuliang-c6-p4-q02",
       "type": "example-reveal",
       "source": "例 1 · 原稿 p.60",
@@ -357,6 +438,77 @@
         [
           {
             "text": "易错点：汽车回头路程是 3x，不是 2x；总路程由「甲走 x + 车回头 3x + 乙走 x」组成。"
+          }
+        ]
+      ],
+      "showAnalysisToggle": true,
+      "defaultShowAnalysis": false
+    },
+    {
+      "id": "shuliang-c6-p4-q04",
+      "type": "example-reveal",
+      "source": "例 1 · 原稿 p.61",
+      "title": "两班最短时间：步行路程比",
+      "isRealQuestion": true,
+      "wrongNotebookEligible": false,
+      "stem": "甲班和乙班学生同时从学校出发去某个公园，甲班步行的速度是每小时 4 千米，乙班的速度是每小时 3 千米。学校有一辆汽车，它的速度是每小时 48 千米，这辆汽车恰好能坐一个班的学生。为了使两班学生在最短的时间内到达，那么甲班学生与乙班学生需要步行的距离比是多少？",
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "4:3"
+            }
+          ],
+          "note": "直接用 4:3 当步行比。",
+          "noteTone": "negative"
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "12:7"
+            }
+          ],
+          "note": "把车速与甲速的 12:1 当成 12:7。",
+          "noteTone": "negative"
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "15:11"
+            }
+          ]
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "21:17"
+            }
+          ],
+          "note": "把回头路程 5.5 份当成 7 份。",
+          "noteTone": "negative"
+        }
+      ],
+      "answer": "C",
+      "answerVerified": true,
+      "answerSource": "解析原文+复算",
+      "analysis": [
+        [
+          {
+            "text": "破题点：最短时间意味着两班同时到达；先载甲班，甲下车步行，车回头接乙，最后同时到公园。"
+          }
+        ],
+        [
+          {
+            "text": "列式：v车:v甲=48:4=12:1；设甲步行 1 份，车回头路程=(12−1)/2=5.5 份；设乙步行 a 份，车从折返点到接乙再回头共走 a+5.5+5.5=a+11 份，且 v车:v乙=16:1，所以 (a+11):a=16:1，解得 a=11/15；甲乙步行比=1:11/15=15:11。"
+          }
+        ],
+        [
+          {
+            "text": "易错点：车回头路程是 (v车/v甲−1)/2，不是 v车/v甲；乙的 a 份要用「车走 a+11 份」列比例。"
           }
         ]
       ],

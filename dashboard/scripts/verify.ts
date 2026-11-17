@@ -16,7 +16,7 @@
  * 原则：live 断言只锁结构/一致性/范围；精确公式与口径由 frozen fixture 锁。
  *
  * 分组：
- *   FRZ 5 / RPT 9 / HIS 8 / SES 11 / ANS 12 / SNP 9 / ERR 4 / INV 5 / COL 12 / RTY 5 / M2 38 / M4 12 / M5 4 / WEB 19 / UI 7 / TUT 22 / YAN 24 / XSL 26 / LUN 25 / TX 27 / SL 27 / SLM 30 / SLN 18 / SLH 5 / SBL 11 / SLX 11 / SLE 7 / SET 9 / SLT 6 / SLA 4 / SLQ 5 / M15 5 / SS 14 = 436
+ *   FRZ 5 / RPT 9 / HIS 8 / SES 11 / ANS 12 / SNP 9 / ERR 4 / INV 5 / COL 12 / RTY 5 / M2 38 / M4 12 / M5 4 / WEB 19 / UI 7 / TUT 22 / YAN 24 / XSL 26 / LUN 25 / TX 27 / SL 27 / SLM 30 / SLN 18 / SLH 5 / SBL 11 / SLX 11 / SLE 7 / SET 9 / SLT 6 / SLA 4 / SLQ 5 / M15 5 / SS 14 / ZLX 7 = 443
  */
 import { readFileSync, rmSync } from "node:fs";
 import path from "node:path";
@@ -57,6 +57,7 @@ import {
   tuxingGroup,
   xingshiGroup,
   yanyuGroup,
+  ziliaofenxiEnhancementGroup,
 } from "./checks/tutorial.ts";
 
 // ---------------------------------------------------------------------------
@@ -299,6 +300,7 @@ async function main(): Promise<void> {
     shenlunEvidenceGroup,
     m15Group,
     suansuanGroup,
+    ziliaofenxiEnhancementGroup,
   ];
 
   // 先按 mode 过滤，再按 --only 过滤（任务书 §4.1）。

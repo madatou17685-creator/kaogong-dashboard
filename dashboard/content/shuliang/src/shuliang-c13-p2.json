@@ -13,7 +13,7 @@
     ],
     [
       {
-        "text": "这一页用 4 月星期、图书馆、骑行活动三道题，练「多出的几天」和「跨月余数」。"
+        "text": "这一页用 9 道题：2 月星期天、摄影馆、办公室浇水、4 月星期、图书馆、骑行、闰年生日、2024 活动、1–100 倍数，练「多出的几天」和「跨月余数」。"
       }
     ]
   ],
@@ -31,6 +31,21 @@
         "targetBlockId": "shuliang-c13-p2-b3"
       },
       {
+        "id": "shuliang-c13-p2-nav-q5",
+        "label": "例 1 2 月星期天",
+        "targetBlockId": "shuliang-c13-p2-q05"
+      },
+      {
+        "id": "shuliang-c13-p2-nav-q6",
+        "label": "例 2 摄影馆",
+        "targetBlockId": "shuliang-c13-p2-q06"
+      },
+      {
+        "id": "shuliang-c13-p2-nav-q7",
+        "label": "例 3 办公室浇水",
+        "targetBlockId": "shuliang-c13-p2-q07"
+      },
+      {
         "id": "shuliang-c13-p2-nav-q1",
         "label": "例 1 4 月",
         "targetBlockId": "shuliang-c13-p2-q01"
@@ -44,6 +59,21 @@
         "id": "shuliang-c13-p2-nav-q3",
         "label": "例 3 骑行",
         "targetBlockId": "shuliang-c13-p2-q03"
+      },
+      {
+        "id": "shuliang-c13-p2-nav-q8",
+        "label": "例 4 闰年生日",
+        "targetBlockId": "shuliang-c13-p2-q08"
+      },
+      {
+        "id": "shuliang-c13-p2-nav-q9",
+        "label": "例 1 2024 活动",
+        "targetBlockId": "shuliang-c13-p2-q09"
+      },
+      {
+        "id": "shuliang-c13-p2-nav-q10",
+        "label": "例 2 1–100 倍数",
+        "targetBlockId": "shuliang-c13-p2-q10"
       },
       {
         "id": "shuliang-c13-p2-nav-pdf",
@@ -159,9 +189,222 @@
       "subtitle": "4 月星期、图书馆、骑行"
     },
     {
-      "id": "shuliang-c13-p2-q01",
+      "id": "shuliang-c13-p2-q05",
       "type": "example-reveal",
       "source": "例 1 · 原稿 p.136",
+      "title": "2 月五个星期天：下一年五一",
+      "isRealQuestion": true,
+      "wrongNotebookEligible": false,
+      "stem": "某年份的 2 月有五个星期天，问下一年的五一劳动节是星期几：",
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "星期一"
+            }
+          ],
+          "note": "把 427 天当成 426 天。",
+          "noteTone": "negative"
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "星期三"
+            }
+          ],
+          "note": "少算 2 月 29 日。",
+          "noteTone": "negative"
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "星期五"
+            }
+          ],
+          "note": "把 2 月 29 日当周六。",
+          "noteTone": "negative"
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "星期日"
+            }
+          ]
+        }
+      ],
+      "answer": "D",
+      "answerVerified": true,
+      "answerSource": "解析原文+复算",
+      "analysis": [
+        [
+          {
+            "text": "破题点：2 月有 5 个星期天，前 28 天只有 4 个，所以第 5 个星期天只能是 2 月 29 日。"
+          }
+        ],
+        [
+          {
+            "text": "列式：从 2 月 29 日到下一年 5 月 1 日：365+31+30+1=427 天；427÷7=61 周，余 0，所以还是星期日。"
+          }
+        ],
+        [
+          {
+            "text": "易错点：下一年是平年，2 月只有 28 天；427 要含 2 月 29 日本身。"
+          }
+        ]
+      ],
+      "showAnalysisToggle": true,
+      "defaultShowAnalysis": false
+    },
+    {
+      "id": "shuliang-c13-p2-q06",
+      "type": "example-reveal",
+      "source": "例 2 · 原稿 p.136",
+      "title": "每隔 n 天：摄影馆再遇",
+      "isRealQuestion": true,
+      "wrongNotebookEligible": false,
+      "stem": "甲、乙、丙三人都报名去摄影馆学习摄影技术，甲每隔 4 天去一次，乙每隔 5 天去一次，丙每隔 6 天去一次，三人在星期四第一次相遇，下次相遇的日期为：",
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "星期一"
+            }
+          ],
+          "note": "把 210 天当成 209 天。",
+          "noteTone": "negative"
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "星期三"
+            }
+          ],
+          "note": "用 4、5、6 的最小公倍数 60。",
+          "noteTone": "negative"
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "星期四"
+            }
+          ]
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "星期五"
+            }
+          ],
+          "note": "少算丙的 7 天周期。",
+          "noteTone": "negative"
+        }
+      ],
+      "answer": "C",
+      "answerVerified": true,
+      "answerSource": "解析原文+复算",
+      "analysis": [
+        [
+          {
+            "text": "破题点：「每隔 n 天」= 每 n+1 天，所以甲、乙、丙的周期分别是 5、6、7 天。"
+          }
+        ],
+        [
+          {
+            "text": "列式：LCM(5,6,7)=210；210÷7=30 周，余 0，所以下次相遇仍是星期四。"
+          }
+        ],
+        [
+          {
+            "text": "易错点：每隔 4 天不是每 4 天，而是每 5 天；周期要全部换成「每几天」。"
+          }
+        ]
+      ],
+      "showAnalysisToggle": true,
+      "defaultShowAnalysis": false
+    },
+    {
+      "id": "shuliang-c13-p2-q07",
+      "type": "example-reveal",
+      "source": "例 3 · 原稿 p.136",
+      "title": "工作日轮流：下一次浇水",
+      "isRealQuestion": true,
+      "wrongNotebookEligible": false,
+      "stem": "为维护办公环境，某办公室四人在工作日每天轮流打扫卫生，每周一打扫卫生的人给植物浇水。7 月 5 日周五轮到小玲打扫卫生，下一次小玲给植物浇水是哪天？",
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "7 月 15 日"
+            }
+          ],
+          "note": "只推了 2 个工作日。",
+          "noteTone": "negative"
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "7 月 22 日"
+            }
+          ],
+          "note": "只推了 3 个工作日。",
+          "noteTone": "negative"
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "7 月 29 日"
+            }
+          ]
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "8 月 5 日"
+            }
+          ],
+          "note": "多推了一周。",
+          "noteTone": "negative"
+        }
+      ],
+      "answer": "C",
+      "answerVerified": true,
+      "answerSource": "解析原文+复算",
+      "analysis": [
+        [
+          {
+            "text": "破题点：4 个工作日一轮，只有周一浇水；小玲从周五轮到周一，需要 4 轮（周五→下周一→…），每轮 4 个工作日。"
+          }
+        ],
+        [
+          {
+            "text": "列式：4 轮 ×4=16 个工作日；16 个工作日 = 2 个周末 + 3 周 + 1 天 = 24 个自然日；7 月 5 日 +24 天 = 7 月 29 日。"
+          }
+        ],
+        [
+          {
+            "text": "易错点：周末不算工作日；从周五到周一是 4 个工作日，不是 1 天。"
+          }
+        ]
+      ],
+      "showAnalysisToggle": true,
+      "defaultShowAnalysis": false
+    },
+    {
+      "id": "shuliang-c13-p2-q01",
+      "type": "example-reveal",
+      "source": "例 1 · 原稿 p.137",
       "title": "4 月 5 个星期二：五一星期几",
       "isRealQuestion": true,
       "wrongNotebookEligible": false,
@@ -359,6 +602,219 @@
         [
           {
             "text": "易错点：两个月的余数要合起来看；最后一次是 12 月 31 日，不是 30 日。"
+          }
+        ]
+      ],
+      "showAnalysisToggle": true,
+      "defaultShowAnalysis": false
+    },
+    {
+      "id": "shuliang-c13-p2-q08",
+      "type": "example-reveal",
+      "source": "例 4 · 原稿 p.137",
+      "title": "闰年生日：六一星期几",
+      "isRealQuestion": true,
+      "wrongNotebookEligible": false,
+      "stem": "张先生在某个闰年中的生日是某个月的第四个也是最后一个星期五，他生日的前一个和后一个月正好也只有 4 个星期五。问当年的六一儿童节是星期几：",
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "星期一"
+            }
+          ]
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "星期三"
+            }
+          ],
+          "note": "把 4 月 30 日当周三。",
+          "noteTone": "negative"
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "星期五"
+            }
+          ],
+          "note": "把 5 月 31 日当周六。",
+          "noteTone": "negative"
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "星期日"
+            }
+          ],
+          "note": "把 6 月 1 日当周日。",
+          "noteTone": "negative"
+        }
+      ],
+      "answer": "A",
+      "answerVerified": true,
+      "answerSource": "解析原文+复算",
+      "analysis": [
+        [
+          {
+            "text": "破题点：连续 3 个月一共只有 12 个星期五，说明每个月恰好 4 个；三个月总天数最多 90 天，闰年里只有 2+3+4 月 =29+31+30=90 天。"
+          }
+        ],
+        [
+          {
+            "text": "列式：最后 6 天不能有星期五，所以 4 月 30 日是星期四；5 月 31 日是 31=4×7+3 天后，即星期日；6 月 1 日是星期一。"
+          }
+        ],
+        [
+          {
+            "text": "易错点：闰年 2 月 29 天是确定月份的关键；最后 6 天不能有周五，不是前 6 天。"
+          }
+        ]
+      ],
+      "showAnalysisToggle": true,
+      "defaultShowAnalysis": false
+    },
+    {
+      "id": "shuliang-c13-p2-q09",
+      "type": "example-reveal",
+      "source": "例 1 · 原稿 p.138",
+      "title": "2024 年：5 次活动的月份",
+      "isRealQuestion": true,
+      "wrongNotebookEligible": false,
+      "stem": "单位每周三组织篮球活动。已知 2024 年 1 月 1 日是周一，那么 2024 年组织 5 次活动的月份有几个？",
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "1 个"
+            }
+          ],
+          "note": "把 52 次当成 12 个月各 4 次。",
+          "noteTone": "negative"
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "2 个"
+            }
+          ],
+          "note": "只算了下半年。",
+          "noteTone": "negative"
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "3 个"
+            }
+          ],
+          "note": "把 52 次分成 4×12+3。",
+          "noteTone": "negative"
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "4 个"
+            }
+          ]
+        }
+      ],
+      "answer": "D",
+      "answerVerified": true,
+      "answerSource": "解析原文+复算",
+      "analysis": [
+        [
+          {
+            "text": "破题点：2024 是闰年 366 天；先算全年有多少个周三，再按每月 4 次为基准看多出几次。"
+          }
+        ],
+        [
+          {
+            "text": "列式：366=52×7+2，最后 2 天是周一周二，不含周三，所以 52 个周三；52=4×12+4，多出的 4 次分到 4 个月，所以 4 个月有 5 次。"
+          }
+        ],
+        [
+          {
+            "text": "易错点：2024 是闰年 366 天，不是 365；余数 2 天不含周三。"
+          }
+        ]
+      ],
+      "showAnalysisToggle": true,
+      "defaultShowAnalysis": false
+    },
+    {
+      "id": "shuliang-c13-p2-q10",
+      "type": "example-reveal",
+      "source": "例 2 · 原稿 p.138",
+      "title": "1–100：既不是 3 也不是 4 的倍数",
+      "isRealQuestion": true,
+      "wrongNotebookEligible": false,
+      "stem": "在自然数 1 到 100 中，既不是 3 又不是 4 倍数的个数有多少个？",
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "25 个"
+            }
+          ],
+          "note": "只算了 4 的倍数。",
+          "noteTone": "negative"
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "33 个"
+            }
+          ],
+          "note": "只算了 3 的倍数。",
+          "noteTone": "negative"
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "42 个"
+            }
+          ],
+          "note": "把交集当成 16。",
+          "noteTone": "negative"
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "50 个"
+            }
+          ]
+        }
+      ],
+      "answer": "D",
+      "answerVerified": true,
+      "answerSource": "解析原文+复算",
+      "analysis": [
+        [
+          {
+            "text": "破题点：先求「是 3 或 4 的倍数」的个数，再用 100 减。"
+          }
+        ],
+        [
+          {
+            "text": "列式：3 的倍数 33 个，4 的倍数 25 个，12 的倍数 8 个；并集 33+25−8=50；都不是 =100−50=50。"
+          }
+        ],
+        [
+          {
+            "text": "易错点：交集是 12 的倍数 8 个，不是 3×4=12；最后要用总数减并集。"
           }
         ]
       ],

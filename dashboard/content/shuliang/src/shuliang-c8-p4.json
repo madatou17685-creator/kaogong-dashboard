@@ -13,7 +13,7 @@
     ],
     [
       {
-        "text": "这一页用杂志、奶粉合格率、烙饼三道题，收束第 8 讲。"
+        "text": "这一页用 9 道题：杂志、45 人四题、100 人运动会、奶粉合格率、球衣九折、特困生、正月初七、电话调查、烙饼，收束第 8 讲。"
       }
     ]
   ],
@@ -41,9 +41,39 @@
         "targetBlockId": "shuliang-c8-p4-q01"
       },
       {
+        "id": "shuliang-c8-p4-nav-q4",
+        "label": "例 2 45 人四题",
+        "targetBlockId": "shuliang-c8-p4-q04"
+      },
+      {
+        "id": "shuliang-c8-p4-nav-q5",
+        "label": "例 3 100 人运动会",
+        "targetBlockId": "shuliang-c8-p4-q05"
+      },
+      {
         "id": "shuliang-c8-p4-nav-q2",
         "label": "例 5 奶粉",
         "targetBlockId": "shuliang-c8-p4-q02"
+      },
+      {
+        "id": "shuliang-c8-p4-nav-q6",
+        "label": "例 1 球衣九折",
+        "targetBlockId": "shuliang-c8-p4-q06"
+      },
+      {
+        "id": "shuliang-c8-p4-nav-q7",
+        "label": "例 2 特困生",
+        "targetBlockId": "shuliang-c8-p4-q07"
+      },
+      {
+        "id": "shuliang-c8-p4-nav-q8",
+        "label": "例 1 正月初七",
+        "targetBlockId": "shuliang-c8-p4-q08"
+      },
+      {
+        "id": "shuliang-c8-p4-nav-q9",
+        "label": "例 2 电话调查",
+        "targetBlockId": "shuliang-c8-p4-q09"
       },
       {
         "id": "shuliang-c8-p4-nav-q3",
@@ -261,6 +291,148 @@
       "defaultShowAnalysis": false
     },
     {
+      "id": "shuliang-c8-p4-q04",
+      "type": "example-reveal",
+      "source": "例 2 · 原稿 p.82",
+      "title": "四题都答对至少几人",
+      "isRealQuestion": true,
+      "wrongNotebookEligible": false,
+      "stem": "某班有 45 人参加一次数学比赛，结果有 35 人答对第一题，有 27 人答对第二题，有 41 人答对第三题，有 38 人答对第四题，则这个班四道题都答对的至少有（）人",
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "5 人"
+            }
+          ],
+          "note": "141−45×3−1。",
+          "noteTone": "negative"
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "6 人"
+            }
+          ]
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "7 人"
+            }
+          ],
+          "note": "141−45×3+1。",
+          "noteTone": "negative"
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "8 人"
+            }
+          ],
+          "note": "141−45×2。",
+          "noteTone": "negative"
+        }
+      ],
+      "answer": "B",
+      "answerVerified": true,
+      "answerSource": "解析原文+复算",
+      "analysis": [
+        [
+          {
+            "text": "破题点：总人次超过「每人 3 题」的部分，必须由四题都对的人贡献。"
+          }
+        ],
+        [
+          {
+            "text": "列式：总人次 35+27+41+38=141；每人先铺 3 题，45×3=135；多出 141−135=6 人次，只能铺到第四层，所以至少 6 人四题都对。"
+          }
+        ],
+        [
+          {
+            "text": "易错点：不是 141−45×4；多出的人次每人最多贡献 1 次第四题。"
+          }
+        ]
+      ],
+      "showAnalysisToggle": true,
+      "defaultShowAnalysis": false
+    },
+    {
+      "id": "shuliang-c8-p4-q05",
+      "type": "example-reveal",
+      "source": "例 3 · 原稿 p.82",
+      "title": "至少参加两项",
+      "isRealQuestion": true,
+      "wrongNotebookEligible": false,
+      "stem": "有 100 人参加运动会的三个比赛项目，每人至少参加一项，其中未参加跳远的有 50 人，未参加跳高的有 60 人，未参加赛跑的有 70 人，问至少有多少人参加了不止一个项目？",
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "7 人"
+            }
+          ],
+          "note": "20÷3。",
+          "noteTone": "negative"
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "10 人"
+            }
+          ]
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "15 人"
+            }
+          ],
+          "note": "30÷2。",
+          "noteTone": "negative"
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "20 人"
+            }
+          ],
+          "note": "把多出的 20 人次直接当人数。",
+          "noteTone": "negative"
+        }
+      ],
+      "answer": "B",
+      "answerVerified": true,
+      "answerSource": "解析原文+复算",
+      "analysis": [
+        [
+          {
+            "text": "破题点：先由「未参加」反求参加人次，再让多出的人次尽量集中在少数人身上。"
+          }
+        ],
+        [
+          {
+            "text": "列式：参加人次 =(100−50)+(100−60)+(100−70)=50+40+30=120；比 100 人多 20 人次；参加 3 项的人可多贡献 2 人次，所以至少 20÷2=10 人。"
+          }
+        ],
+        [
+          {
+            "text": "易错点：多出的 20 人次不是 20 人；要让人数最少，就让每人多贡献 2 人次。"
+          }
+        ]
+      ],
+      "showAnalysisToggle": true,
+      "defaultShowAnalysis": false
+    },
+    {
       "id": "shuliang-c8-p4-q02",
       "type": "example-reveal",
       "source": "例 5 · 原稿 pp.82–83",
@@ -323,6 +495,290 @@
         [
           {
             "text": "易错点：五层最多只有 57 个（受最小占比限制），不能按 180÷3=60 算。"
+          }
+        ]
+      ],
+      "showAnalysisToggle": true,
+      "defaultShowAnalysis": false
+    },
+    {
+      "id": "shuliang-c8-p4-q06",
+      "type": "example-reveal",
+      "source": "例 1 · 原稿 p.83",
+      "title": "球衣九折：原销量至少",
+      "isRealQuestion": true,
+      "wrongNotebookEligible": false,
+      "stem": "某商店决定改变销售策略，将球衣打九折出售，结果销售数量比原来增加了 50 件，但是销售收入减少了 200 元，则原来销售数量至少有（ ）件。",
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "301 件"
+            }
+          ],
+          "note": "450−149。",
+          "noteTone": "negative"
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "351 件"
+            }
+          ],
+          "note": "450−99。",
+          "noteTone": "negative"
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "401 件"
+            }
+          ],
+          "note": "450−49。",
+          "noteTone": "negative"
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "451 件"
+            }
+          ]
+        }
+      ],
+      "answer": "D",
+      "answerVerified": true,
+      "answerSource": "解析原文+复算",
+      "analysis": [
+        [
+          {
+            "text": "破题点：收入 = 售价 × 销量；设原售价 x、原销量 y，打九折后销量 y+50、收入少 200。"
+          }
+        ],
+        [
+          {
+            "text": "列式：xy−0.9x(y+50)=200 → 0.1xy−45x=200 → y=450+2000/x；x>0，所以 y>450；y 为整数，最小 451。"
+          }
+        ],
+        [
+          {
+            "text": "易错点：减少的是收入 200 元，不是利润；y 必须大于 450，不能取 450。"
+          }
+        ]
+      ],
+      "showAnalysisToggle": true,
+      "defaultShowAnalysis": false
+    },
+    {
+      "id": "shuliang-c8-p4-q07",
+      "type": "example-reveal",
+      "source": "例 2 · 原稿 p.83",
+      "title": "三个特困生：平方和最小",
+      "isRealQuestion": true,
+      "wrongNotebookEligible": false,
+      "stem": "希望中学为三个特困学生发放课外读本。甲发到的读本数与乙发到的读本数的 2 倍之和比丙发到的读本数多 6 本；甲发到的读本数与丙发到的读本数的 2 倍之和比乙发到的读本数多 3 本，则三个学生发到的读本数的平方和最小值为：",
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "14"
+            }
+          ]
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "28"
+            }
+          ],
+          "note": "c=2 时 26。",
+          "noteTone": "negative"
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "24"
+            }
+          ],
+          "note": "把 c=0 当成最小值。",
+          "noteTone": "negative"
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "20"
+            }
+          ],
+          "note": "c=3 时 26。",
+          "noteTone": "negative"
+        }
+      ],
+      "answer": "A",
+      "answerVerified": true,
+      "answerSource": "解析原文+复算",
+      "analysis": [
+        [
+          {
+            "text": "破题点：两个等式三个未知数，是不定方程；先把 b、a 都用 c 表示，再把平方和配方。"
+          }
+        ],
+        [
+          {
+            "text": "列式：a+2b=c+6，a+2c=b+3 → b=c+1，a=4−c；平方和 =(4−c)²+(c+1)²+c²=3(c−1)²+14，c=1 时最小 14。"
+          }
+        ],
+        [
+          {
+            "text": "易错点：c 必须是非负整数，但配方后最小值在 c=1；不要分别求 a、b、c 的具体值。"
+          }
+        ]
+      ],
+      "showAnalysisToggle": true,
+      "defaultShowAnalysis": false
+    },
+    {
+      "id": "shuliang-c8-p4-q08",
+      "type": "example-reveal",
+      "source": "例 1 · 原稿 p.84",
+      "title": "正月初七至少多少人",
+      "isRealQuestion": true,
+      "wrongNotebookEligible": false,
+      "stem": "已知正月初六从某火车站乘车出行旅客人数恰好是正月初五的 8.5 倍，且恰好比正月初七少 9%，则正月初七从该火车站乘车出行的旅客人数至少是：",
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "850 人"
+            }
+          ],
+          "note": "只取 850 的倍数，忘了初六人数必须是整数。",
+          "noteTone": "negative"
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "1300 人"
+            }
+          ],
+          "note": "850+450。",
+          "noteTone": "negative"
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "1700 人"
+            }
+          ]
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "3400 人"
+            }
+          ],
+          "note": "850×4。",
+          "noteTone": "negative"
+        }
+      ],
+      "answer": "C",
+      "answerVerified": true,
+      "answerSource": "解析原文+复算",
+      "analysis": [
+        [
+          {
+            "text": "破题点：8.5=17/2，9%=91/100；把三个量写成比例，再用整数条件求最小公倍数。"
+          }
+        ],
+        [
+          {
+            "text": "列式：设初五 a、初六 b、初七 c；b=17a/2，b=91c/100 → c=850a/91。a 必须是 91 的倍数，设 a=91k；b=17×91k/2 要为整数，k 必须为偶数；c=850k，最小 k=2 → c=1700。"
+          }
+        ],
+        [
+          {
+            "text": "易错点：c=850 时 b 不是整数；8.5 要化成分数 17/2，9% 要化成 91/100。"
+          }
+        ]
+      ],
+      "showAnalysisToggle": true,
+      "defaultShowAnalysis": false
+    },
+    {
+      "id": "shuliang-c8-p4-q09",
+      "type": "example-reveal",
+      "source": "例 2 · 原稿 p.84",
+      "title": "电话调查：最短时间",
+      "isRealQuestion": true,
+      "wrongNotebookEligible": false,
+      "stem": "甲、乙两人对 100 个家庭进行电话调查。若甲、乙完成对 1 个家庭的调查需要的时间分别是 12 分钟和 20 分钟，则他们完成这次电话调查需要的时间至少是：",
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "12 小时 28 分钟"
+            }
+          ],
+          "note": "最后 4 家按 2+2 分。",
+          "noteTone": "negative"
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "12 小时 32 分钟"
+            }
+          ],
+          "note": "最后 4 家按 3+1 但少算 4 分钟。",
+          "noteTone": "negative"
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "12 小时 36 分钟"
+            }
+          ]
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "12 小时 40 分钟"
+            }
+          ],
+          "note": "最后 4 家按 4+0 分。",
+          "noteTone": "negative"
+        }
+      ],
+      "answer": "C",
+      "answerVerified": true,
+      "answerSource": "解析原文+复算",
+      "analysis": [
+        [
+          {
+            "text": "破题点：一个家庭只能由一个人调查，不能两人同时做；要让总时间最短，就按效率比分配，并让最后剩下的小量也尽量均衡。"
+          }
+        ],
+        [
+          {
+            "text": "列式：甲乙时间比 12:20=3:5，效率比 5:3；96 家按 5:3 分，甲 60 家、乙 36 家，甲用 60×12=720 分钟=12 小时；剩 4 家，甲 3 家、乙 1 家，甲用 36 分钟、乙用 20 分钟，总 12 小时 36 分钟。"
+          }
+        ],
+        [
+          {
+            "text": "易错点：不能把 100 家直接按 8 份除尽；最后 4 家要让甲多做（甲快），而不是平均 2+2。"
           }
         ]
       ],

@@ -178,14 +178,18 @@ function buildP2() {
     accessible: true,
     intro: rt(
       "分组分配的核心只有一句：分给「有名字的人/部门」要乘排列，分成「没有名字的堆」要除以堆数的阶乘。",
-      "这一页用平均分书、5 名新员工、4 名实习生三道题，把「定向分配」和「平均分堆」分开。",
+      "这一页用 7 道题：平均分书、6 本书 2+4、厨师选料、5 名新员工、4 名实习生、5 人分 3 天、5 户分 3 干部，把「定向分配」「平均分堆」「空白人」分开。",
     ),
     sectionNav: sectionNav(p, [
       ["name", "有名字 vs 没名字", block(p, 2)],
       ["average", "平均分堆", block(p, 4)],
       ["q1", "例 2 平均分书", `${p}-q01`],
+      ["q4", "例 1 2+4 两堆", `${p}-q04`],
+      ["q5", "例 2 主料辅料", `${p}-q05`],
       ["q2", "例 1 5 名新员工", `${p}-q02`],
       ["q3", "例 2 4 名实习生", `${p}-q03`],
+      ["q6", "例 2 5 人分 3 天", `${p}-q06`],
+      ["q7", "例 3 5 户分 3 干部", `${p}-q07`],
       ["pdf", "原稿 pp.90–92", `${p}-pdf-01`],
     ]),
     blocks: [
@@ -259,8 +263,12 @@ function buildP2() {
         subtitle: "平均分书、5 名新员工、4 名实习生",
       },
       inventoryQuestion("shuliang-c9-p2-q01"),
+      inventoryQuestion("shuliang-c9-p2-q04"),
+      inventoryQuestion("shuliang-c9-p2-q05"),
       inventoryQuestion("shuliang-c9-p2-q02"),
       inventoryQuestion("shuliang-c9-p2-q03"),
+      inventoryQuestion("shuliang-c9-p2-q06"),
+      inventoryQuestion("shuliang-c9-p2-q07"),
       {
         id: block(p, 7),
         type: "key-point",
@@ -457,12 +465,14 @@ function buildP4() {
     accessible: true,
     intro: rt(
       "环形排列与线形排列只差一个「旋转」：n 个人围成一圈，旋转后相同，所以方案数是 (n−1)!。",
-      "这一页用杯子、5 人圆桌、5 对夫妇三道题，练环形排列、捆绑与反面的综合。",
+      "这一页用 5 道题：杯子、10 名管理者、4 名医生、5 人圆桌、5 对夫妇，练环形排列、捆绑与反面。",
     ),
     sectionNav: sectionNav(p, [
       ["circle", "环形排列", block(p, 2)],
       ["bundle", "环形+捆绑", block(p, 4)],
       ["q1", "例 2 杯子", `${p}-q01`],
+      ["q4", "例 1 10 名管理者", `${p}-q04`],
+      ["q5", "例 2 4 名医生", `${p}-q05`],
       ["q2", "例 1 圆桌", `${p}-q02`],
       ["q3", "例 1 五对夫妇", `${p}-q03`],
       ["pdf", "原稿 pp.96–98", `${p}-pdf-01`],
@@ -534,6 +544,8 @@ function buildP4() {
         subtitle: "杯子、5 人圆桌、5 对夫妇",
       },
       inventoryQuestion("shuliang-c9-p4-q01"),
+      inventoryQuestion("shuliang-c9-p4-q04"),
+      inventoryQuestion("shuliang-c9-p4-q05"),
       inventoryQuestion("shuliang-c9-p4-q02"),
       inventoryQuestion("shuliang-c9-p4-q03"),
       {

@@ -77,6 +77,7 @@ export default async function TutorialCoursePage({
       tutorial={tutorial}
       index={index}
       sourceLabel={definition.sourceLabel}
+      sourceNote={definition.sourceNote ?? null}
       reviewHref="/tutorials/review"
     />
   );

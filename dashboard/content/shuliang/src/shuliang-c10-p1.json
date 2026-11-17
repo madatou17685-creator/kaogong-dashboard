@@ -13,7 +13,7 @@
     ],
     [
       {
-        "text": "这一页用学习环节、老人小孩、停车位三道题，练「先排普通、再插特殊」和「车位题先排空位」。"
+        "text": "这一页用 6 道题：学习环节、老人小孩、停车位，再加 8 个车位、球衣号码和毛巾编号，练「先排普通、再插特殊」和「反面数不相邻」。"
       }
     ]
   ],
@@ -44,6 +44,21 @@
         "id": "shuliang-c10-p1-nav-q3",
         "label": "例 3 停车位",
         "targetBlockId": "shuliang-c10-p1-q03"
+      },
+      {
+        "id": "shuliang-c10-p1-nav-q4",
+        "label": "例 2 8 个车位",
+        "targetBlockId": "shuliang-c10-p1-q04"
+      },
+      {
+        "id": "shuliang-c10-p1-nav-q5",
+        "label": "例 3 球衣号码",
+        "targetBlockId": "shuliang-c10-p1-q05"
+      },
+      {
+        "id": "shuliang-c10-p1-nav-q6",
+        "label": "例 1 毛巾编号",
+        "targetBlockId": "shuliang-c10-p1-q06"
       },
       {
         "id": "shuliang-c10-p1-nav-pdf",
@@ -213,7 +228,7 @@
       "id": "shuliang-c10-p1-b7",
       "type": "section-heading",
       "title": "二、例题：先排普通，再插特殊",
-      "subtitle": "学习环节、老人小孩、停车位"
+      "subtitle": "学习环节、停车位、球衣、毛巾"
     },
     {
       "id": "shuliang-c10-p1-q01",
@@ -423,6 +438,219 @@
       "defaultShowAnalysis": false
     },
     {
+      "id": "shuliang-c10-p1-q04",
+      "type": "example-reveal",
+      "source": "例 2 · 原稿 p.101",
+      "title": "车位不相邻：先排车再插空位",
+      "isRealQuestion": true,
+      "wrongNotebookEligible": false,
+      "stem": "小区内有一排相邻的 8 个车位，现有 4 辆车随机停进车位，恰好没有连续空位的停车方式共有多少种？",
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "48 种"
+            }
+          ],
+          "note": "只算了 4 个空位的组合 C(5,4)=5，再乘错 9.6。",
+          "noteTone": "negative"
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "120 种"
+            }
+          ]
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "360 种"
+            }
+          ],
+          "note": "把 4 辆车全排列 A(4,4)=24 后乘了 15。",
+          "noteTone": "negative"
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "1440 种"
+            }
+          ],
+          "note": "用 8 个车位的全排列除以 2。",
+          "noteTone": "negative"
+        }
+      ],
+      "answer": "B",
+      "answerVerified": true,
+      "answerSource": "解析原文+复算",
+      "analysis": [
+        [
+          {
+            "text": "破题点：「没有连续空位」= 4 个空位互不相邻；先排 4 辆车，车与车之间及两端共 5 个空，选 4 个放空位。"
+          }
+        ],
+        [
+          {
+            "text": "列式：C(5,4)×A(4,4)=5×24=120。"
+          }
+        ],
+        [
+          {
+            "text": "易错点：空位是相同的，不用排列；5 个空包括最左、最右。"
+          }
+        ]
+      ],
+      "showAnalysisToggle": true,
+      "defaultShowAnalysis": false
+    },
+    {
+      "id": "shuliang-c10-p1-q05",
+      "type": "example-reveal",
+      "source": "例 3 · 原稿 p.101",
+      "title": "至少两人相邻：反面数不相邻",
+      "isRealQuestion": true,
+      "wrongNotebookEligible": false,
+      "stem": "某篮球队 12 个人的球衣号码是从 4 到 15 的自然数，如从中任意选出 3 个人参加三对三篮球赛，则选出的人中至少有两人球衣号码是相邻自然数的情况为多少？",
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "90 种"
+            }
+          ],
+          "note": "把反面 C(10,3)=120 当成了答案。",
+          "noteTone": "negative"
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "100 种"
+            }
+          ]
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "120 种"
+            }
+          ],
+          "note": "只算了反面数，没有用总数减。",
+          "noteTone": "negative"
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "130 种"
+            }
+          ],
+          "note": "把总数 C(12,3)=220 减成了 90。",
+          "noteTone": "negative"
+        }
+      ],
+      "answer": "B",
+      "answerVerified": true,
+      "answerSource": "解析原文+复算",
+      "analysis": [
+        [
+          {
+            "text": "破题点：「至少两人相邻」正面分类多，反面是「3 人号码都不相邻」，用总数减反面。"
+          }
+        ],
+        [
+          {
+            "text": "列式：总数 C(12,3)=220；12 个号码选 3 个不相邻，相当于 9 个「隔板」中选 3 个空 → C(10,3)=120；答案 220−120=100。"
+          }
+        ],
+        [
+          {
+            "text": "易错点：反面是「都不相邻」，不是「只有一对相邻」；12 个号码的插空数是 10。"
+          }
+        ]
+      ],
+      "showAnalysisToggle": true,
+      "defaultShowAnalysis": false
+    },
+    {
+      "id": "shuliang-c10-p1-q06",
+      "type": "example-reveal",
+      "source": "例 1 · 原稿 p.102",
+      "title": "编号差至少 3：有序挑选",
+      "isRealQuestion": true,
+      "wrongNotebookEligible": false,
+      "stem": "某对新婚夫妻买了一套“月月骄”系列毛巾礼盒，内装 12 条，分别编号为 1–12 的毛巾。一天夫妻二人从礼盒中各选一条毛巾自用，若所选数字大小至少相差 3 的情形共有（ ）种。",
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "56 种"
+            }
+          ],
+          "note": "只算了无序组合 C(12,2)=66 再减 10。",
+          "noteTone": "negative"
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "72 种"
+            }
+          ],
+          "note": "把 90 又除以 1.25。",
+          "noteTone": "negative"
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "90 种"
+            }
+          ]
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "111 种"
+            }
+          ],
+          "note": "用 12×11−21=111，忘了两人选的是不同毛巾。",
+          "noteTone": "negative"
+        }
+      ],
+      "answer": "C",
+      "answerVerified": true,
+      "answerSource": "解析原文+复算",
+      "analysis": [
+        [
+          {
+            "text": "破题点：两人各选一条，顺序有意义；先算无序的「差至少 3」对数，再乘 2。"
+          }
+        ],
+        [
+          {
+            "text": "列式：全部 C(12,2)=66；差 1 有 11 对，差 2 有 10 对；满足 66−21=45 对，夫妻交换再乘 2 → 90。"
+          }
+        ],
+        [
+          {
+            "text": "易错点：两人不同，选 (a,b) 与 (b,a) 是两种；差至少 3 是「至少隔 2 个数」。"
+          }
+        ]
+      ],
+      "showAnalysisToggle": true,
+      "defaultShowAnalysis": false
+    },
+    {
       "id": "shuliang-c10-p1-b8",
       "type": "key-point",
       "title": "本页方法清单",
@@ -464,7 +692,7 @@
         ],
         [
           {
-            "text": "停车位题车不同，插入要排序；若用组合还要乘 3!。"
+            "text": "停车位题车不同，插入要排序；若用组合还要乘 3!。球衣号码「至少两人相邻」先算反面「都不相邻」；毛巾题两人各选一条，最后要乘 2。"
           }
         ]
       ]

@@ -53,6 +53,20 @@
 | 12 | 概率问题 | 117–131 | 15 |
 | 13 | 周期问题 | 132–144 | 13 |
 
+## 当前结果（M56 最终）
+
+- 已导入 **48 / 48 页**（13 讲；c1-p0～c13-p4）。
+- 内容块 **904** / 互动例题 **271** / 原稿 `pdf-page` **144**（pp.1–144 各一次）/ 公式 60 / 表 16。
+- `question-inventory.json`：pp.1–144 共 **325 条记录 / 323 个不同例**（271 导入 + 49 保留 + 3 needs-review；另 2 条重复：p39 轨道检修、p92 4 名实习生）。
+- 来源覆盖 **271 / 323 = 83.9%**；第 1–5、7、8、10–13 讲均 ≥ 78%，剩余主要在第 12 讲（14/29）。
+- **3 条 needs-review**：p2 夜光灯、p82「50 人报名」、p135 实习生分配——印刷解析与复算冲突，按规则不猜、不导入。
+- **3 个 0 导入页**：p39（重复）、p99（原稿为方法示例，无选项）、p135（needs-review）；其余页面均有互动题。
+- M56.1：47 个有原稿的页面各 1 个 `source-compare`（原稿怎么说 / 本站怎么讲 / 差异）；构建生成 `coverage.json`，阅读页与课程页显示逐页覆盖。导学页无原稿，不硬造对照。
+- M56.2：167 条公式全部有 note；13 讲各 1 张「识别信号」表；新增 4 个方法对照。
+- M56.3：训练场 `/tutorials/shuliang/drills`（识别 / 限时 / 回炉 / 记录），独立存储 `kg:tutorial-drill:v1:shuliang`，不计入页内正确率。
+- M56.4：pp.42–48、63–68、101–105 增补 24 题；M56.5：p73–p84、p103–p144 等再补 69 题。逐题核对见 `dashboard/docs/evidence/m56/import-wave.md` 与 `import-wave-2.md`。
+- 验收：`tutorial:verify shuliang` 22/22；`verify --only=SL` 33/33；`e2e:shuliang-drills` 18/18；responsive 240/240。
+
 ## 目录
 
 - `source/`：17 个源 PDF 只读副本（不提交）
@@ -64,6 +78,8 @@
 - `question-inventory.json`：pp.1–144 题目总表
 - `src/`：作者稿（`git add -f`）
 - `pages/`、`outline.json`、`manifest.json`：构建产物（不提交）
+- `coverage.json`：逐页来源覆盖（构建产物，不提交）
+- 内容增强层：`dashboard/content-enhancements/shuliang/`（M56；`git add -f`）
 
 ## 重跑
 
@@ -75,7 +91,7 @@ npm run tutorial:audit:shuliang -- --from 1 --to 39
 
 当前：144 页 / 0 缺失 / 0 OCR 空页。
 
-## 当前结果（M17.5 最终）
+## M17.5 历史（178 题基线）
 
 - 已导入 **48 / 48 页**（13 讲；c1-p0～c13-p4）。
 - 内容块 **747** / 互动例题 **178** / 原稿 `pdf-page` **144**（pp.1–144 各一次）/ 公式 60 / 表 3 / 图 144。

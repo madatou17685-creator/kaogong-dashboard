@@ -1,0 +1,472 @@
+{
+  "pageId": "ziliaofenxi-c18",
+  "operations": [
+    {
+      "op": "pageUpdate",
+      "set": {
+        "intro": [
+          [
+            {
+              "text": "本页是「混合定量」课后作业解析，共 20 题，建议 35–40 分钟完成。做题前先回看第七课混合定量、其他混合、混合与拉平、多对象拉平、基期和差拉平。"
+            }
+          ],
+          [
+            {
+              "text": "做完你应该能先判整体/部分、均值/分式、累计/单月、基期和差四类结构，再用定性区间排除，只有选项接近时才定量。"
+            }
+          ]
+        ]
+      }
+    },
+    {
+      "op": "insertAfter",
+      "blockId": "ziliaofenxi-c18-flow",
+      "blocks": [
+        {
+          "id": "ziliaofenxi-c18-sc1",
+          "type": "source-compare",
+          "title": "混合定量：先判结构，再决定定性还是定量",
+          "leftTitle": "本页方法原文",
+          "rightTitle": "本站拆解",
+          "quotes": [
+            {
+              "sourceName": "小P 讲义",
+              "sourceKind": "primary",
+              "locator": "本页 · 练习六方法总览第 1 条",
+              "text": "增速混合：整体由两个或多个部分相加而成时，整体增速一定夹在各部分增速之间，并更靠近基期量更大的部分。",
+              "note": "先看区间，再看靠近哪一侧，很多题不用精算。"
+            },
+            {
+              "sourceName": "小P 讲义",
+              "sourceKind": "primary",
+              "locator": "本页 · 练习六方法总览第 3 条",
+              "text": "累计拆月：用累计现期相减得到单月现期；基期也要先按增速还原后相减，再求单月增速。",
+              "note": "现期拆完只是第一步，基期也要同步拆。"
+            }
+          ],
+          "ourReading": [
+            [
+              {
+                "text": "本页 20 题分四类：增速混合、均值混合、累计拆月、基期和差。先判结构：整体 = 部分相加，还是平均数 = 总量 ÷ 人数，还是累计 = 单月相加。"
+              }
+            ],
+            [
+              {
+                "text": "结构判对后先用定性区间排除：整体增速夹在部分增速之间、更靠近基期量大的部分；均值混合的距离比与人数反比。选项接近时才用现期比近似基期比，或还原基期后精算。"
+              }
+            ]
+          ],
+          "difference": [
+            [
+              {
+                "text": "正课第七课分讲混合定量、其他混合、混合与拉平、多对象拉平、基期和差；本页作业把四类混排，重点练结构识别和「先定性、后定量」的停手时机。"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "op": "insertAfter",
+      "blockId": "ziliaofenxi-c18-sc1",
+      "blocks": [
+        {
+          "id": "ziliaofenxi-c18-mb",
+          "type": "table",
+          "title": "混合定量四类结构的边界",
+          "columns": [
+            "情形",
+            "首选",
+            "为什么",
+            "注意"
+          ],
+          "rows": [
+            [
+              "整体 = 两个部分相加",
+              "整体增速夹在部分增速之间",
+              "更靠近基期量大的部分",
+              "部分增速相同则整体等于该增速"
+            ],
+            [
+              "人均、平均、比重等分式",
+              "距离比与分母量反比",
+              "用混合均值定位",
+              "不要把分式增速当人数比例"
+            ],
+            [
+              "累计值求单月",
+              "累计现期相减得单月现期",
+              "基期也要先还原再相减",
+              "不能直接用累计增速套单月"
+            ],
+            [
+              "基期和差",
+              "增速接近先拉平，差距大分别还原",
+              "差值方向要一致",
+              "选项近时再精算"
+            ],
+            [
+              "选项差距大",
+              "定性排除后立即停",
+              "不必算出精确值",
+              "只有临界时才补定量"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "op": "insertAfter",
+      "blockId": "ziliaofenxi-c18-q03",
+      "blocks": [
+        {
+          "id": "ziliaofenxi-c18-sd1",
+          "type": "step-drill",
+          "title": "跟做：2023 年 1-5 月汽车产量增速",
+          "intro": [
+            [
+              {
+                "text": "先拆结构，再用混合增速和基期量距离反推。"
+              }
+            ]
+          ],
+          "steps": [
+            {
+              "id": "s1",
+              "prompt": "1-6 月产量可以拆成哪两部分？",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "1-4 月 + 5 月",
+                  "note": "漏掉了 6 月。",
+                  "noteTone": "negative"
+                },
+                {
+                  "key": "B",
+                  "text": "一季度 + 二季度",
+                  "note": "这是另一种拆法，但题干给的是累计到 6 月和 6 月单月。",
+                  "noteTone": "negative"
+                },
+                {
+                  "key": "C",
+                  "text": "1-6 月 + 6 月",
+                  "note": "6 月被重复计算。",
+                  "noteTone": "negative"
+                },
+                {
+                  "key": "D",
+                  "text": "1-5 月 + 6 月",
+                  "note": "累计到 6 月，减去 6 月就是 1-5 月。",
+                  "noteTone": "positive"
+                }
+              ],
+              "answer": "D",
+              "explanation": [
+                [
+                  {
+                    "text": "1-6 月是累计量，去掉 6 月单月，剩下就是 1-5 月。"
+                  }
+                ]
+              ]
+            },
+            {
+              "id": "s2",
+              "prompt": "6 月增速 2.5%，1-6 月增速 9.3%，1-5 月增速应该？",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "高于 9.3%",
+                  "note": "整体增速夹在两部分之间，另一部分必须更高。",
+                  "noteTone": "positive"
+                },
+                {
+                  "key": "B",
+                  "text": "低于 2.5%",
+                  "note": "这样整体不可能被拉到 9.3%。",
+                  "noteTone": "negative"
+                },
+                {
+                  "key": "C",
+                  "text": "在 2.5% 到 9.3% 之间",
+                  "note": "整体已经在 9.3%，1-5 月不能低于它。",
+                  "noteTone": "negative"
+                },
+                {
+                  "key": "D",
+                  "text": "等于 9.3%",
+                  "note": "只有两部分增速相同才相等。",
+                  "noteTone": "negative"
+                }
+              ],
+              "answer": "A",
+              "explanation": [
+                [
+                  {
+                    "text": "整体增速 9.3% 夹在 2.5% 和 1-5 月增速之间，所以 1-5 月增速必须高于 9.3%。"
+                  }
+                ]
+              ]
+            },
+            {
+              "id": "s3",
+              "prompt": "1-5 月基期量约为 6 月的多少倍？",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "约 1 倍",
+                  "note": "两部分体量并不相等。",
+                  "noteTone": "negative"
+                },
+                {
+                  "key": "B",
+                  "text": "约 3.9 倍",
+                  "note": "现期比约 5.2，按增速还原后约 3.9。",
+                  "noteTone": "positive"
+                },
+                {
+                  "key": "C",
+                  "text": "约 5.2 倍",
+                  "note": "这是现期比，没有扣增速差。",
+                  "noteTone": "negative"
+                },
+                {
+                  "key": "D",
+                  "text": "约 0.26 倍",
+                  "note": "把比例倒过来了。",
+                  "noteTone": "negative"
+                }
+              ],
+              "answer": "B",
+              "explanation": [
+                [
+                  {
+                    "text": "1-5 月现期约 1068.7 万辆，6 月 256.1 万辆；按各自增速还原后，基期比约 3.9∶1。"
+                  }
+                ]
+              ]
+            },
+            {
+              "id": "s4",
+              "prompt": "整体增速 9.3% 离 6 月 2.5% 差 6.8 个点，1-5 月增速约为？",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "15.3%",
+                  "note": "离 9.3% 太远，要求两部分体量接近。",
+                  "noteTone": "negative"
+                },
+                {
+                  "key": "B",
+                  "text": "6.2%",
+                  "note": "低于整体增速，不可能。",
+                  "noteTone": "negative"
+                },
+                {
+                  "key": "C",
+                  "text": "11.1%",
+                  "note": "9.3% + 6.8% ÷ 3.9 ≈ 11.0%。",
+                  "noteTone": "positive"
+                },
+                {
+                  "key": "D",
+                  "text": "18.8%",
+                  "note": "方向对但幅度过大。",
+                  "noteTone": "negative"
+                }
+              ],
+              "answer": "C",
+              "explanation": [
+                [
+                  {
+                    "text": "距离与基期量成反比：1-5 月体量约为 6 月的 3.9 倍，所以 1-5 月与整体的距离约为 6.8% ÷ 3.9 ≈ 1.7%，增速约 9.3% + 1.7% = 11.0%。"
+                  }
+                ]
+              ]
+            }
+          ],
+          "summary": [
+            [
+              {
+                "text": "累计拆月：先拆现期，再定增速区间，最后按基期量距离反推；1-5 月体量大，整体增速离它更近。"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "op": "insertAfter",
+      "blockId": "ziliaofenxi-c18-sd1",
+      "blocks": [
+        {
+          "id": "ziliaofenxi-c18-ci1",
+          "type": "calc-input",
+          "title": "估算填空：2021 年跨境电商交易规模增速",
+          "prompt": "2021 年出口跨境电商交易规模 11 万亿元，同比增长 13.4%；进口 3.2 万亿元，同比增长 14.3%。整体交易规模同比增长百分之多少？",
+          "unit": "%",
+          "answerValue": 13.6,
+          "tolerance": 0.4,
+          "hint": "整体增速夹在两部分之间，靠近体量大的出口。",
+          "explanation": [
+            [
+              {
+                "text": "整体 =（11 + 3.2）÷（11 ÷ 1.134 + 3.2 ÷ 1.143）- 1 ≈ 13.6%；定性判断也应落在 13.4%~14.3% 且靠近 13.4%。"
+              }
+            ]
+          ],
+          "source": "本页作业题"
+        },
+        {
+          "id": "ziliaofenxi-c18-ci2",
+          "type": "calc-input",
+          "title": "估算填空：2023 年 1-5 月汽车产量增速",
+          "prompt": "2023 年 6 月汽车产量 256.1 万辆，同比增长 2.5%；1-6 月产量 1324.8 万辆，同比增长 9.3%。2023 年 1-5 月产量同比增长百分之多少？",
+          "unit": "%",
+          "answerValue": 11.1,
+          "tolerance": 0.6,
+          "hint": "先拆出 1-5 月现期，再按基期量距离反推。",
+          "explanation": [
+            [
+              {
+                "text": "1-5 月现期 = 1324.8 - 256.1 = 1068.7；基期 = 1324.8 ÷ 1.093 - 256.1 ÷ 1.025 ≈ 962.2；增速 ≈ 1068.7 ÷ 962.2 - 1 ≈ 11.1%。"
+              }
+            ]
+          ],
+          "source": "本页作业题"
+        }
+      ]
+    },
+    {
+      "op": "update",
+      "blockId": "ziliaofenxi-c18-q01",
+      "set": {
+        "options": [
+          {
+            "key": "A",
+            "text": "12.8%",
+            "note": "低于出口增速 13.4%，不可能是加权结果。",
+            "noteTone": "negative"
+          },
+          {
+            "key": "B",
+            "text": "13.4%",
+            "note": "等于出口增速；只有进口权重为 0 时才可能。",
+            "noteTone": "negative"
+          },
+          {
+            "key": "C",
+            "text": "13.6%",
+            "note": "落在 13.4%~14.3% 且靠近出口（11 > 3.2），正确。",
+            "noteTone": "positive"
+          },
+          {
+            "key": "D",
+            "text": "14.3%",
+            "note": "等于进口增速；出口权重大，整体不可能到 14.3%。",
+            "noteTone": "negative"
+          }
+        ]
+      }
+    },
+    {
+      "op": "update",
+      "blockId": "ziliaofenxi-c18-q02",
+      "set": {
+        "options": [
+          {
+            "key": "A",
+            "text": "2∶3",
+            "note": "城镇∶农村 = 0.67，会让均值更靠近农村，方向反了。",
+            "noteTone": "negative"
+          },
+          {
+            "key": "B",
+            "text": "3∶2",
+            "note": "1.5 接近但偏大；79∶58 ≈ 1.36。",
+            "noteTone": "negative"
+          },
+          {
+            "key": "C",
+            "text": "3∶4",
+            "note": "0.75，仍把人数多的放在农村，方向反了。",
+            "noteTone": "negative"
+          },
+          {
+            "key": "D",
+            "text": "4∶3",
+            "note": "距离比 58∶79，人数比取反为 79∶58 ≈ 4∶3，正确。",
+            "noteTone": "positive"
+          }
+        ]
+      }
+    },
+    {
+      "op": "update",
+      "blockId": "ziliaofenxi-c18-q03",
+      "set": {
+        "options": [
+          {
+            "key": "A",
+            "text": "6.2%",
+            "note": "低于整体 9.3%；若 1-5 月只有 6.2%，整体不可能被拉到 9.3%。",
+            "noteTone": "negative"
+          },
+          {
+            "key": "B",
+            "text": "11.1%",
+            "note": "9.3% +（9.3% - 2.5%）÷ 3.9 ≈ 11.0%，正确。",
+            "noteTone": "positive"
+          },
+          {
+            "key": "C",
+            "text": "15.3%",
+            "note": "离 9.3% 太远，要求 1-5 月与 6 月体量接近，与实际 3.9∶1 不符。",
+            "noteTone": "negative"
+          },
+          {
+            "key": "D",
+            "text": "18.8%",
+            "note": "更远，方向对但幅度过大。",
+            "noteTone": "negative"
+          }
+        ]
+      }
+    },
+    {
+      "op": "navInsert",
+      "after": "ziliaofenxi-c18-nav-method",
+      "item": {
+        "id": "ziliaofenxi-c18-nav-sc1",
+        "label": "来源对照",
+        "targetBlockId": "ziliaofenxi-c18-sc1"
+      }
+    },
+    {
+      "op": "navInsert",
+      "after": "ziliaofenxi-c18-nav-sc1",
+      "item": {
+        "id": "ziliaofenxi-c18-nav-mb",
+        "label": "方法怎么选",
+        "targetBlockId": "ziliaofenxi-c18-mb"
+      }
+    },
+    {
+      "op": "navInsert",
+      "after": "ziliaofenxi-c18-nav-q1",
+      "item": {
+        "id": "ziliaofenxi-c18-nav-sd1",
+        "label": "跟做",
+        "targetBlockId": "ziliaofenxi-c18-sd1"
+      }
+    },
+    {
+      "op": "navInsert",
+      "after": "ziliaofenxi-c18-nav-sd1",
+      "item": {
+        "id": "ziliaofenxi-c18-nav-ci1",
+        "label": "估算填空",
+        "targetBlockId": "ziliaofenxi-c18-ci1"
+      }
+    }
+  ]
+}

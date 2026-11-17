@@ -1,0 +1,614 @@
+{
+  "pageId": "ziliaofenxi-c7-p1",
+  "operations": [
+    {
+      "op": "pageUpdate",
+      "set": {
+        "intro": [
+          [
+            {
+              "text": "本节解决「小增速下怎么快速算增量、基期」。先修：现期、基期、增长率三者的关系。学完你能：① 判断 |r| ≤ 10% 时什么时候用化除为乘；② 用「现期×r − 现期×r²」估增量；③ 按正负方向把结果修到唯一选项。预计 10 分钟。"
+            }
+          ]
+        ]
+      }
+    },
+    {
+      "op": "insertAfter",
+      "blockId": "ziliaofenxi-c7-p1-method-summary",
+      "blocks": [
+        {
+          "id": "ziliaofenxi-c7-p1-method-boundary",
+          "type": "table",
+          "title": "三种方法怎么选",
+          "columns": [
+            "情形",
+            "首选",
+            "为什么",
+            "注意"
+          ],
+          "rows": [
+            [
+              "|r| ≤ 5%",
+              "化除为乘",
+              "r² ≤ 0.25%，扣减很小",
+              "选项很密时仍要算修正"
+            ],
+            [
+              "5% < |r| ≤ 10%",
+              "化除为乘 + 修正",
+              "r² 约 0.25%–1%",
+              "先乘 r，再扣/补 r²"
+            ],
+            [
+              "|r| > 10%",
+              "份数 / 直除",
+              "近似误差开始变大",
+              "不要硬套化除为乘"
+            ],
+            [
+              "求基期",
+              "先估增量，再现期−增量",
+              "低增速下比直接除快",
+              "注意增量方向"
+            ],
+            [
+              "选项间距 < 1%",
+              "直除 / 截位",
+              "口算近似不够",
+              "放弃捷径，保正确率"
+            ],
+            [
+              "负增长",
+              "按 |r| 算减少量，再加回",
+              "现期直接乘会偏小",
+              "最后保留正负号"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "op": "insertAfter",
+      "blockId": "ziliaofenxi-c7-p1-method-boundary",
+      "blocks": [
+        {
+          "id": "ziliaofenxi-c7-p1-sc1",
+          "type": "source-compare",
+          "title": "讲义为什么敢把除法改成乘法",
+          "leftTitle": "讲义原文",
+          "rightTitle": "本站拆解",
+          "quotes": [
+            {
+              "sourceName": "小P 讲义",
+              "sourceKind": "primary",
+              "locator": "本页 · 本节重点第 2 条",
+              "text": "当变化幅度不超过 10% 时，可以用现期量直接乘变化率快速估算增量。",
+              "note": "讲义先划适用边界：只在小增速下用。"
+            },
+            {
+              "sourceName": "小P 讲义",
+              "sourceKind": "primary",
+              "locator": "本页 · 本节重点第 3 条",
+              "text": "正增长用现期量直接乘会偏大，负增长用现期量直接乘会偏小，最后按变化率方向修正。",
+              "note": "误差方向不是背结论，而是从「现期比基期大/小」推出来的。"
+            },
+            {
+              "sourceName": "小P 讲义",
+              "sourceKind": "primary",
+              "locator": "本页 · 方法总结第 1 条",
+              "text": "增量 = 现期量 × r ÷ (1 + r)，把 1 ÷ (1 + r) 近似看成 1 - r，可得增量 ≈ 现期量 × r × (1 - r)。",
+              "note": "这就是化除为乘的完整来源。"
+            }
+          ],
+          "ourReading": [
+            [
+              {
+                "text": "为什么能这样近似：1/(1+r) = 1 - r + r² - …。当 |r| ≤ 10% 时，r² ≤ 1%，乘到现期上通常小于选项间距，所以只保留 1-r 就够。"
+              }
+            ],
+            [
+              {
+                "text": "考场动作只有三步：先算现期×r，再减去现期×r²（正增长）或加上（负增长），最后看修正后的数落在哪个选项区间。不要乘完就选。"
+              }
+            ]
+          ],
+          "difference": [
+            [
+              {
+                "text": "讲义在方法总结里给了完整公式；本站把它拆成「先乘、再扣 r²、最后看选项」三步。如果选项间距小于 1%，不要硬修，回到直除或截位。"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "op": "insertAfter",
+      "blockId": "ziliaofenxi-c7-p1-route",
+      "blocks": [
+        {
+          "id": "ziliaofenxi-c7-p1-sd1",
+          "type": "step-drill",
+          "title": "跟做：0.9% 的粮食增量",
+          "intro": [
+            [
+              {
+                "text": "先别急着算 66949×0.9%，按四步走：判方法 → 先乘 → 扣 r² → 落选项。"
+              }
+            ]
+          ],
+          "steps": [
+            {
+              "id": "s1",
+              "prompt": "题目问 2020 年粮食产量比上年增加多少，r=0.9%。第一步先判断用什么方法。",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "份数思想",
+                  "note": "0.9% 不接近常用分数，份数反而绕。",
+                  "noteTone": "negative"
+                },
+                {
+                  "key": "B",
+                  "text": "直除",
+                  "note": "可以但慢，选项间距够大。",
+                  "noteTone": "neutral"
+                },
+                {
+                  "key": "C",
+                  "text": "间隔增长率",
+                  "note": "只有一个增速，不涉及间隔。",
+                  "noteTone": "negative"
+                },
+                {
+                  "key": "D",
+                  "text": "化除为乘",
+                  "note": "|r|≤10%，且问增量，最合适。",
+                  "noteTone": "positive"
+                }
+              ],
+              "answer": "D",
+              "explanation": [
+                [
+                  {
+                    "text": "|r|=0.9%≤10%，问增长量，优先化除为乘：增量≈现期×r−现期×r²。"
+                  }
+                ]
+              ]
+            },
+            {
+              "id": "s2",
+              "prompt": "先算「现期×r」：66949×0.9% 最接近哪个数？",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "600",
+                  "note": "66949×0.009=602.5。",
+                  "noteTone": "positive"
+                },
+                {
+                  "key": "B",
+                  "text": "6000",
+                  "note": "小数点错一位。",
+                  "noteTone": "negative"
+                },
+                {
+                  "key": "C",
+                  "text": "60",
+                  "note": "小数点错一位。",
+                  "noteTone": "negative"
+                },
+                {
+                  "key": "D",
+                  "text": "660",
+                  "note": "把 0.9% 当成约 1%。",
+                  "noteTone": "negative"
+                }
+              ],
+              "answer": "A",
+              "explanation": [
+                [
+                  {
+                    "text": "66949×0.009=602.5，约 600。"
+                  }
+                ]
+              ]
+            },
+            {
+              "id": "s3",
+              "prompt": "再算要扣掉的「现期×r²」：66949×0.009×0.009 最接近？",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "54",
+                  "note": "小数点错一位。",
+                  "noteTone": "negative"
+                },
+                {
+                  "key": "B",
+                  "text": "5.4",
+                  "note": "66949×0.000081≈5.42。",
+                  "noteTone": "positive"
+                },
+                {
+                  "key": "C",
+                  "text": "0.54",
+                  "note": "小数点错一位。",
+                  "noteTone": "negative"
+                },
+                {
+                  "key": "D",
+                  "text": "540",
+                  "note": "把 r² 当成 r。",
+                  "noteTone": "negative"
+                }
+              ],
+              "answer": "B",
+              "explanation": [
+                [
+                  {
+                    "text": "66949×0.000081≈5.42。"
+                  }
+                ]
+              ]
+            },
+            {
+              "id": "s4",
+              "prompt": "修正后 602.5−5.4≈597.1，应该选哪个？",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "623",
+                  "note": "没扣 r² 还往上加。",
+                  "noteTone": "negative"
+                },
+                {
+                  "key": "B",
+                  "text": "386",
+                  "note": "量级不对。",
+                  "noteTone": "negative"
+                },
+                {
+                  "key": "C",
+                  "text": "597",
+                  "note": "与修正值吻合。",
+                  "noteTone": "positive"
+                },
+                {
+                  "key": "D",
+                  "text": "119",
+                  "note": "量级不对。",
+                  "noteTone": "negative"
+                }
+              ],
+              "answer": "C",
+              "explanation": [
+                [
+                  {
+                    "text": "597 与修正值吻合；623 是没扣 r² 还往上加，386 和 119 量级不对。"
+                  }
+                ]
+              ]
+            }
+          ],
+          "summary": [
+            [
+              {
+                "text": "小增速三步：先乘 r，再扣 r²，最后落选项；负增长把「扣」改成「补」。"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "op": "insertAfter",
+      "blockId": "ziliaofenxi-c7-p1-q1",
+      "blocks": [
+        {
+          "id": "ziliaofenxi-c7-p1-ci1",
+          "type": "calc-input",
+          "title": "估算：粮食增长量",
+          "prompt": "2020 年全国粮食总产量 66949 万吨，同比增长 0.9%。用化除为乘估算增长量。",
+          "unit": "万吨",
+          "answerValue": 597.2,
+          "tolerance": 8,
+          "hint": "先算 66949×0.9%，再扣掉 r² 部分。",
+          "explanation": [
+            [
+              {
+                "text": "66949×0.009=602.5；r² 部分 66949×0.000081≈5.4；602.5−5.4≈597.1。"
+              }
+            ]
+          ],
+          "source": "练习题·来源待考"
+        }
+      ]
+    },
+    {
+      "op": "insertAfter",
+      "blockId": "ziliaofenxi-c7-p1-q4",
+      "blocks": [
+        {
+          "id": "ziliaofenxi-c7-p1-ci2",
+          "type": "calc-input",
+          "title": "估算：学前教育在园幼儿增量",
+          "prompt": "2017 年全国学前教育在园幼儿 4600.1 万人，同比增长 4.2%。增长量约为多少万人？",
+          "unit": "万人",
+          "answerValue": 185.4,
+          "tolerance": 6,
+          "hint": "4.2% 不超过 10%，先乘再扣 r²。",
+          "explanation": [
+            [
+              {
+                "text": "4600.1×4.2%=193.2；r² 部分约 8.1；193.2−8.1≈185.1，精确值约 185.4。"
+              }
+            ]
+          ],
+          "source": "练习题·来源待考"
+        }
+      ]
+    },
+    {
+      "op": "update",
+      "blockId": "ziliaofenxi-c7-p1-q1",
+      "set": {
+        "options": [
+          {
+            "key": "A",
+            "text": "119万吨",
+            "note": "只有 597 的 1/5，量级不对；66949×0.9% 至少 600 左右。",
+            "noteTone": "negative"
+          },
+          {
+            "key": "B",
+            "text": "386万吨",
+            "note": "约为 66949×0.58%，把 0.9% 低估了。",
+            "noteTone": "negative"
+          },
+          {
+            "key": "C",
+            "text": "597万吨",
+            "note": "66949×0.9%≈602.5，扣 r²≈5.4，得 597。",
+            "noteTone": "positive"
+          },
+          {
+            "key": "D",
+            "text": "623万吨",
+            "note": "≈66949×0.93%，把增速放大后又往上加；正增长直接乘偏大，不应再加。",
+            "noteTone": "negative"
+          }
+        ]
+      }
+    },
+    {
+      "op": "update",
+      "blockId": "ziliaofenxi-c7-p1-q2",
+      "set": {
+        "options": [
+          {
+            "key": "A",
+            "text": "171万吨",
+            "note": "25733×0.7%=180.1；负增长要补 r²，171 反而更小，方向反了。",
+            "noteTone": "negative"
+          },
+          {
+            "key": "B",
+            "text": "178万吨",
+            "note": "低于 180.1，仍然没有补 r²。",
+            "noteTone": "negative"
+          },
+          {
+            "key": "C",
+            "text": "181万吨",
+            "note": "180.1+1.3≈181.4，与选项 181 吻合。",
+            "noteTone": "positive"
+          },
+          {
+            "key": "D",
+            "text": "188万吨",
+            "note": "补过头，约多 4%，超过 r² 量级。",
+            "noteTone": "negative"
+          }
+        ]
+      }
+    },
+    {
+      "op": "update",
+      "blockId": "ziliaofenxi-c7-p1-q3",
+      "set": {
+        "options": [
+          {
+            "key": "A",
+            "text": "61亿元",
+            "note": "2091×4%=83.6，扣 r²≈3.3 后约 80.3；61 明显偏低。",
+            "noteTone": "negative"
+          },
+          {
+            "key": "B",
+            "text": "80亿元",
+            "note": "83.6−3.3≈80.3。",
+            "noteTone": "positive"
+          },
+          {
+            "key": "C",
+            "text": "84亿元",
+            "note": "这是直接乘 2091×4%=83.6，没有扣正增长的 r²。",
+            "noteTone": "negative"
+          },
+          {
+            "key": "D",
+            "text": "100亿元",
+            "note": "相当于把增速放大到约 4.8%，偏高。",
+            "noteTone": "negative"
+          }
+        ]
+      }
+    },
+    {
+      "op": "navInsert",
+      "after": "ziliaofenxi-c7-p1-nav-1",
+      "item": {
+        "id": "ziliaofenxi-c7-p1-nav-sc1",
+        "label": "来源对照",
+        "targetBlockId": "ziliaofenxi-c7-p1-sc1"
+      }
+    },
+    {
+      "op": "navInsert",
+      "after": "ziliaofenxi-c7-p1-nav-sc1",
+      "item": {
+        "id": "ziliaofenxi-c7-p1-nav-mb",
+        "label": "方法怎么选",
+        "targetBlockId": "ziliaofenxi-c7-p1-method-boundary"
+      }
+    },
+    {
+      "op": "navInsert",
+      "after": "ziliaofenxi-c7-p1-nav-3",
+      "item": {
+        "id": "ziliaofenxi-c7-p1-nav-sd1",
+        "label": "跟做",
+        "targetBlockId": "ziliaofenxi-c7-p1-sd1"
+      }
+    },
+    {
+      "op": "navInsert",
+      "after": "ziliaofenxi-c7-p1-nav-sd1",
+      "item": {
+        "id": "ziliaofenxi-c7-p1-nav-ci1",
+        "label": "估算填空",
+        "targetBlockId": "ziliaofenxi-c7-p1-ci1"
+      }
+    },
+    {
+      "op": "update",
+      "blockId": "ziliaofenxi-c7-p1-q4",
+      "set": {
+        "options": [
+          {
+            "key": "A",
+            "text": "138",
+            "note": "4600×3%=138；把 4.2% 当成了 3%，低估约三成。",
+            "noteTone": "negative"
+          },
+          {
+            "key": "B",
+            "text": "185",
+            "note": "4600.1×4.2%=193.2；扣 r²≈8.1 得 185.1。",
+            "noteTone": "positive"
+          },
+          {
+            "key": "C",
+            "text": "193",
+            "note": "193.2 是直接乘的结果，正增长偏大，未扣 r²。",
+            "noteTone": "negative"
+          },
+          {
+            "key": "D",
+            "text": "230",
+            "note": "≈4600×5%，把增速放大到 5% 左右。",
+            "noteTone": "negative"
+          }
+        ]
+      }
+    },
+    {
+      "op": "update",
+      "blockId": "ziliaofenxi-c7-p1-q5",
+      "set": {
+        "options": [
+          {
+            "key": "A",
+            "text": "184.31",
+            "note": "190.5−6.19=184.31，把增量估成 6.19（约 3.25%），偏大。",
+            "noteTone": "negative"
+          },
+          {
+            "key": "B",
+            "text": "185.16",
+            "note": "190.5−5.34=185.16，增量 5.34，比正确 5.19 大 0.15。",
+            "noteTone": "negative"
+          },
+          {
+            "key": "C",
+            "text": "185.31",
+            "note": "190.5−5.19=185.31；增量≈190.5×2.8%−r²≈5.19。",
+            "noteTone": "positive"
+          },
+          {
+            "key": "D",
+            "text": "186.15",
+            "note": "190.5−4.35=186.15，增量只估了 4.35，低估。",
+            "noteTone": "negative"
+          }
+        ]
+      }
+    },
+    {
+      "op": "update",
+      "blockId": "ziliaofenxi-c7-p1-q6",
+      "set": {
+        "options": [
+          {
+            "key": "A",
+            "text": "15.2",
+            "note": "比 16.8 低约 1.6，相当于把增速压到 4% 以下。",
+            "noteTone": "negative"
+          },
+          {
+            "key": "B",
+            "text": "16.0",
+            "note": "400×4%=16，扣 r² 后应略高于 16。",
+            "noteTone": "negative"
+          },
+          {
+            "key": "C",
+            "text": "16.8",
+            "note": "398×4.4%=17.51；扣 r²≈0.77 得 16.74。",
+            "noteTone": "positive"
+          },
+          {
+            "key": "D",
+            "text": "17.6",
+            "note": "17.6 是直接乘（约 400×4.4%），正增长偏大未修正。",
+            "noteTone": "negative"
+          }
+        ]
+      }
+    },
+    {
+      "op": "update",
+      "blockId": "ziliaofenxi-c7-p1-q7",
+      "set": {
+        "options": [
+          {
+            "key": "A",
+            "text": "152.7",
+            "note": "1643.5×8.5%÷(1−8.5%)≈152.7；负增长减少量要用 1−r 还原。",
+            "noteTone": "positive"
+          },
+          {
+            "key": "B",
+            "text": "161.2",
+            "note": "≈1643.5×9.8%，把 8.5% 高估了。",
+            "noteTone": "negative"
+          },
+          {
+            "key": "C",
+            "text": "158.9",
+            "note": "≈1643.5×9.67%，同样高估。",
+            "noteTone": "negative"
+          },
+          {
+            "key": "D",
+            "text": "163.5",
+            "note": "≈1643.5×9.95%，接近按 10% 算。",
+            "noteTone": "negative"
+          }
+        ]
+      }
+    }
+  ]
+}

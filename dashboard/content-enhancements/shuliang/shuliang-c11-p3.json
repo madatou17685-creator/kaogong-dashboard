@@ -1,0 +1,49 @@
+{
+  "pageId": "shuliang-c11-p3",
+  "operations": [
+    {
+      "op": "insertAfter",
+      "blockId": "shuliang-c11-p3-b2",
+      "blocks": [
+        {
+          "id": "shuliang-c11-p3-sc02",
+          "type": "source-compare",
+          "title": "原稿这道题怎么问",
+          "quotes": [
+            {
+              "sourceName": "小P",
+              "sourceKind": "primary",
+              "page": 113,
+              "text": "一个楼梯共有 9 级台阶，每步可以迈一级或二级台阶，问走完这个楼梯共有多少种不同的走法？",
+              "note": "题干节选；本站把它拆成破题点、列式、易错点。"
+            }
+          ],
+          "ourReading": [
+            [
+              {
+                "text": "本站把「涂色、递推与最短路径」整理成方法卡 + 例题：先判断模型，再按步骤列式；例题的破题点、列式、易错点分开写。"
+              }
+            ]
+          ],
+          "difference": [
+            [
+              {
+                "text": "原稿按页讲方法与例题；本站把判定信号和第一步单独提出来，并给每道例题补了选项批注与易错点。"
+              }
+            ]
+          ],
+          "sourceBlockId": "shuliang-c11-p3-pdf-01"
+        }
+      ]
+    },
+    {
+      "op": "navInsert",
+      "after": "shuliang-c11-p3-nav-recur",
+      "item": {
+        "id": "shuliang-c11-p3-nav-source",
+        "label": "来源对照",
+        "targetBlockId": "shuliang-c11-p3-sc02"
+      }
+    }
+  ]
+}

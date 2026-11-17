@@ -1,6 +1,7 @@
 import "server-only";
 
 import {
+  getTutorialCoverage,
   isBlockOfType,
   listTutorialDefinitions,
   tutorialContentDir,
@@ -77,6 +78,12 @@ function blockMeta(block: RawBlock): {
   if (!title && isBlockOfType(block, "argument-sort")) {
     title = "分类互动";
   }
+  if (!title && isBlockOfType(block, "step-drill")) {
+    title = "分步推演";
+  }
+  if (!title && isBlockOfType(block, "calc-input")) {
+    title = "估算填空";
+  }
   if (!title && isBlockOfType(block, "shenlun-material")) {
     title = block.label;
   }
@@ -88,7 +95,8 @@ function blockMeta(block: RawBlock): {
   }
 
   const source =
-    isBlockOfType(block, "example-reveal") &&
+    (isBlockOfType(block, "example-reveal") ||
+      isBlockOfType(block, "calc-input")) &&
     typeof block.source === "string" &&
     block.source.trim().length > 0
       ? block.source
@@ -116,6 +124,23 @@ function buildTutorial(
     Object.values(definition.keypoints).flat(),
   ).size;
   const estimatedMinutes = definition.estimatedMinutes ?? null;
+  const coverage = getTutorialCoverage(definition.key);
+  const coverageSummary = coverage
+    ? {
+        totals: coverage.totals,
+        chapters: coverage.chapters,
+        needsReview: coverage.pages.flatMap((page) =>
+          page.items
+            .filter((item) => item.status === "needs-review")
+            .map((item) => ({
+              printedPage: page.printedPage,
+              label: item.label,
+              title: item.title,
+              ...(item.reason ? { reason: item.reason } : {}),
+            })),
+        ),
+      }
+    : null;
   const index = getTutorialIndex(definition.key);
   if (!index || index.pages.length === 0) {
     return {
@@ -136,6 +161,7 @@ function buildTutorial(
       buildCommand: buildCommand(definition.key),
       available: false,
       pages: [],
+      coverage: coverageSummary,
     };
   }
 
@@ -223,6 +249,7 @@ function buildTutorial(
     buildCommand: buildCommand(definition.key),
     available: true,
     pages,
+    coverage: coverageSummary,
     ...(shenlunCounts ? { shenlunCounts } : {}),
   };
 }

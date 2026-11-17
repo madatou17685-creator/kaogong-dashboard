@@ -1,0 +1,203 @@
+{
+  "pageId": "shuliang-c4-p1",
+  "operations": [
+    {
+      "op": "insertAfter",
+      "blockId": "shuliang-c4-p1-b4",
+      "blocks": [
+        {
+          "id": "shuliang-c4-p1-sc01",
+          "type": "source-compare",
+          "title": "原稿的四步牛吃草",
+          "quotes": [
+            {
+              "sourceName": "小P",
+              "sourceKind": "primary",
+              "page": 30,
+              "text": "初始量 = 净消耗量 × 时间；牛吃草问题初始量恒定，净消耗量与时间成反比关系。",
+              "note": "牛吃草、检票口、水池进出水共用这一条。"
+            },
+            {
+              "sourceName": "小P",
+              "sourceKind": "primary",
+              "page": 30,
+              "text": "①时间比得净效率比 ②净效率比与差得净效率 ③净效率得初始量 ④计算新效率下时间",
+              "note": "原稿把四步写成一个方框，本站逐字保留顺序。"
+            }
+          ],
+          "ourReading": [
+            [
+              {
+                "text": "本站把这四步做成方法卡，并在每道例题的「破题点」里先写「时间比→净效率比」。识别信号是：题里同时出现「原来的量」「持续增长/减少」「两种消耗方案」。"
+              }
+            ],
+            [
+              {
+                "text": "牛吃草、检票口、水池、自动扶梯是同一个模型换场景：先找净效率，再用初始量不变列式；不要一上来设牛的头数当未知数。"
+              }
+            ]
+          ],
+          "difference": [
+            [
+              {
+                "text": "原稿的四步是文字方框；本站把每一步对应到具体算式，并补了「草在减少」「自动扶梯」两种变体，说明符号方向和总速度的加法关系。"
+              }
+            ]
+          ],
+          "sourceBlockId": "shuliang-c4-p1-pdf-01"
+        }
+      ]
+    },
+    {
+      "op": "navInsert",
+      "after": "shuliang-c4-p1-nav-steps",
+      "item": {
+        "id": "shuliang-c4-p1-nav-source",
+        "label": "来源对照",
+        "targetBlockId": "shuliang-c4-p1-sc01"
+      }
+    },
+    {
+      "op": "update",
+      "blockId": "shuliang-c4-p1-b3",
+      "set": {
+        "items": [
+          {
+            "label": "初始量",
+            "formula": "初始量 = 净消耗量 \\times 时间",
+            "note": "初始量=净消耗量×时间；牛吃草、检票口、水池都用它。"
+          },
+          {
+            "label": "反比",
+            "formula": "初始量固定，净消耗量与时间成反比",
+            "note": "初始量固定时，净消耗量与时间成反比；先求净效率，再求初始量。"
+          }
+        ]
+      }
+    },
+    {
+      "op": "insertAfter",
+      "blockId": "shuliang-c4-p1-sc01",
+      "blocks": [
+        {
+          "id": "shuliang-c4-p1-recognize",
+          "type": "table",
+          "title": "识别信号：第 4 讲",
+          "columns": [
+            "题干信号",
+            "对应模型",
+            "第一步",
+            "本讲入口"
+          ],
+          "rows": [
+            [
+              "原有量 + 持续增长/减少 + 两种消耗",
+              "牛吃草",
+              "时间比→净效率比",
+              "牛吃草"
+            ],
+            [
+              "谁先做/谁更擅长/分工合作",
+              "统筹分工",
+              "比较相对优势",
+              "统筹规划"
+            ],
+            [
+              "效率或人数变化，总量不变",
+              "消除变化",
+              "假设不变，构造可比情况",
+              "消除变化与整体思维"
+            ],
+            [
+              "合作超时/效率增减",
+              "效率增减",
+              "列三种情况的总量等式",
+              "效率增减、合作超时"
+            ]
+          ],
+          "caption": "先根据题干信号判定模型，再回到对应页；不要一上来就设未知数。"
+        }
+      ]
+    },
+    {
+      "op": "navInsert",
+      "after": "shuliang-c4-p1-nav-source",
+      "item": {
+        "id": "shuliang-c4-p1-nav-recognize",
+        "label": "识别信号",
+        "targetBlockId": "shuliang-c4-p1-recognize"
+      }
+    },
+    {
+      "op": "insertAfter",
+      "blockId": "shuliang-c4-p1-recognize",
+      "blocks": [
+        {
+          "id": "shuliang-c4-p1-compare01",
+          "type": "compare",
+          "title": "牛吃草 vs 一般工程",
+          "leftTitle": "牛吃草 · 有初始量",
+          "rightTitle": "一般工程 · 只有总量",
+          "leftItems": [
+            {
+              "content": [
+                [
+                  {
+                    "text": "原有量 + 持续增长/减少 + 两种消耗方案。"
+                  }
+                ]
+              ]
+            },
+            {
+              "content": [
+                [
+                  {
+                    "text": "净效率 = 消耗速度 − 增长（草减少时改成 +）。"
+                  }
+                ]
+              ]
+            },
+            {
+              "content": [
+                [
+                  {
+                    "text": "先求净效率比，再求初始量。"
+                  }
+                ]
+              ]
+            }
+          ],
+          "rightItems": [
+            {
+              "content": [
+                [
+                  {
+                    "text": "总量固定，只有效率 × 时间。"
+                  }
+                ]
+              ]
+            },
+            {
+              "content": [
+                [
+                  {
+                    "text": "合作时效率相加，不需要净效率。"
+                  }
+                ]
+              ]
+            },
+            {
+              "content": [
+                [
+                  {
+                    "text": "先求效率或时间，再求总量。"
+                  }
+                ]
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

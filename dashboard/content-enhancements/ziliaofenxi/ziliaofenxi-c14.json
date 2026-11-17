@@ -1,0 +1,472 @@
+{
+  "pageId": "ziliaofenxi-c14",
+  "operations": [
+    {
+      "op": "pageUpdate",
+      "set": {
+        "intro": [
+          [
+            {
+              "text": "本页是「增速的累积与拆分」课后作业，共 15 题，建议 30 分钟完成。做题前先回看第五课 5.1 乘积增长率、5.2 平均数增长率、5.3 间隔增长率、5.4 比值变化关系。"
+            }
+          ],
+          [
+            {
+              "text": "做完你应该能先判乘积、平均数、间隔三类，再用「主干 + 小尾巴」估算；选项近时知道小尾巴该不该补。"
+            }
+          ]
+        ]
+      }
+    },
+    {
+      "op": "insertAfter",
+      "blockId": "ziliaofenxi-c14-b2",
+      "blocks": [
+        {
+          "id": "ziliaofenxi-c14-sc1",
+          "type": "source-compare",
+          "title": "三类增速公式，作业里先判再算",
+          "leftTitle": "本页方法原文",
+          "rightTitle": "本站拆解",
+          "quotes": [
+            {
+              "sourceName": "小P 讲义",
+              "sourceKind": "primary",
+              "locator": "本页 · 学习重点第 2 条",
+              "text": "乘积增长率：两个因素共同作用时，用 r₁+r₂+r₁×r₂；拆分时先做差，再处理分母。",
+              "note": "总量等于两个因素相乘，才用乘积增长率。"
+            },
+            {
+              "sourceName": "小P 讲义",
+              "sourceKind": "primary",
+              "locator": "本页 · 学习重点第 3 条",
+              "text": "平均数增长率：先找分子增速和分母增速，重点看增速差，再判断是否需要除以 1+分母增速。",
+              "note": "平均数先做增速差，再处理分母。"
+            }
+          ],
+          "ourReading": [
+            [
+              {
+                "text": "本页 15 题混合了乘积增长率、间隔增长率、平均数增长率。先看题目对象：总量 = 两个因素相乘 → 乘积；跨两年 → 间隔；人均、户均、单价 → 平均数增长率。"
+              }
+            ],
+            [
+              {
+                "text": "三类都先算主干：乘积和间隔先加两个增速，平均数先做增速差；小尾巴 r₁×r₂ 或分母 1+分母增速只在选项接近时补。作业页练的是「先判类型，再决定要不要补小尾巴」。"
+              }
+            ]
+          ],
+          "difference": [
+            [
+              {
+                "text": "正课 5.1–5.4 分别推导乘积、平均数、间隔和比值变化；本页作业把它们混排，重点练题型识别和精度取舍，不新增公式。"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "op": "insertAfter",
+      "blockId": "ziliaofenxi-c14-sc1",
+      "blocks": [
+        {
+          "id": "ziliaofenxi-c14-mb",
+          "type": "table",
+          "title": "累积与拆分题的方法边界",
+          "columns": [
+            "情形",
+            "首选",
+            "为什么",
+            "注意"
+          ],
+          "rows": [
+            [
+              "总量 = 两个因素相乘",
+              "乘积增长率 r₁+r₂+r₁r₂",
+              "两个因素增速共同作用",
+              "小尾巴符号随正负变化"
+            ],
+            [
+              "跨两年求总增速",
+              "间隔增长率，公式同乘积",
+              "中间年份只做桥梁",
+              "两段都正，小尾巴为正"
+            ],
+            [
+              "人均、户均、单价等平均数",
+              "平均数增长率 =（r分子 - r分母）÷（1+r分母）",
+              "分母是人数、户数等基数",
+              "不要用分子增速直接减"
+            ],
+            [
+              "问「是几倍」「增长几倍」",
+              "倍数 = 1 + 增长率",
+              "增长 1.2 倍即增长 120%",
+              "倍数与百分数先统一"
+            ],
+            [
+              "降幅收窄或扩大",
+              "先还原上一期增速",
+              "收窄 1.6 个百分点表示上年降幅更大",
+              "负增长时注意符号"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "op": "insertAfter",
+      "blockId": "ziliaofenxi-c14-q3",
+      "blocks": [
+        {
+          "id": "ziliaofenxi-c14-sd1",
+          "type": "step-drill",
+          "title": "跟做：户均注册资本增速",
+          "intro": [
+            [
+              {
+                "text": "先认平均数，再做增速差，最后处理分母。"
+              }
+            ]
+          ],
+          "steps": [
+            {
+              "id": "s1",
+              "prompt": "户均注册资本属于哪类增长率？",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "乘积增长率",
+                  "note": "户均不是两个因素相乘，而是注册资本除以户数。",
+                  "noteTone": "negative"
+                },
+                {
+                  "key": "B",
+                  "text": "间隔增长率",
+                  "note": "题目只隔一年，不是跨两年。",
+                  "noteTone": "negative"
+                },
+                {
+                  "key": "C",
+                  "text": "普通增长率",
+                  "note": "普通增长率只有一个量，没有分子分母。",
+                  "noteTone": "negative"
+                },
+                {
+                  "key": "D",
+                  "text": "平均数增长率",
+                  "note": "户均 = 注册资本 ÷ 企业户数，是平均数。",
+                  "noteTone": "positive"
+                }
+              ],
+              "answer": "D",
+              "explanation": [
+                [
+                  {
+                    "text": "户均注册资本 = 注册资本 ÷ 企业户数，分子是注册资本，分母是企业户数，属于平均数增长率。"
+                  }
+                ]
+              ]
+            },
+            {
+              "id": "s2",
+              "prompt": "分子、分母的增速分别是？",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "23.87% 和 5.76%",
+                  "note": "注册资本是分子，企业户数是分母。",
+                  "noteTone": "positive"
+                },
+                {
+                  "key": "B",
+                  "text": "5.76% 和 23.87%",
+                  "note": "分子分母放反了。",
+                  "noteTone": "negative"
+                },
+                {
+                  "key": "C",
+                  "text": "1796.39 和 3.84",
+                  "note": "这是现期值，不是增速。",
+                  "noteTone": "negative"
+                },
+                {
+                  "key": "D",
+                  "text": "23.87% 和 0",
+                  "note": "分母增速漏掉了。",
+                  "noteTone": "negative"
+                }
+              ],
+              "answer": "A",
+              "explanation": [
+                [
+                  {
+                    "text": "注册资本同比增长 23.87%，企业户数同比增长 5.76%。"
+                  }
+                ]
+              ]
+            },
+            {
+              "id": "s3",
+              "prompt": "增速差约为多少？",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "29.63 个百分点",
+                  "note": "这是相加，不是做差。",
+                  "noteTone": "negative"
+                },
+                {
+                  "key": "B",
+                  "text": "18.11 个百分点",
+                  "note": "23.87% - 5.76% = 18.11%。",
+                  "noteTone": "positive"
+                },
+                {
+                  "key": "C",
+                  "text": "12.35 个百分点",
+                  "note": "减法算错了。",
+                  "noteTone": "negative"
+                },
+                {
+                  "key": "D",
+                  "text": "6.0 个百分点",
+                  "note": "量级不对。",
+                  "noteTone": "negative"
+                }
+              ],
+              "answer": "B",
+              "explanation": [
+                [
+                  {
+                    "text": "23.87% - 5.76% = 18.11%，这是平均数增长率的主干。"
+                  }
+                ]
+              ]
+            },
+            {
+              "id": "s4",
+              "prompt": "18.11% ÷ 1.0576 最接近？",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "18.1%",
+                  "note": "没有除以 1+分母增速。",
+                  "noteTone": "negative"
+                },
+                {
+                  "key": "B",
+                  "text": "19.1%",
+                  "note": "方向反了，分母大于 1 应使结果变小。",
+                  "noteTone": "negative"
+                },
+                {
+                  "key": "C",
+                  "text": "17.1%",
+                  "note": "18.11% × 0.9455 ≈ 17.1%。",
+                  "noteTone": "positive"
+                },
+                {
+                  "key": "D",
+                  "text": "12%",
+                  "note": "扣减过头。",
+                  "noteTone": "negative"
+                }
+              ],
+              "answer": "C",
+              "explanation": [
+                [
+                  {
+                    "text": "1 ÷ 1.0576 ≈ 0.9455，18.11% × 0.9455 ≈ 17.1%。"
+                  }
+                ]
+              ]
+            }
+          ],
+          "summary": [
+            [
+              {
+                "text": "平均数增长率：先做增速差，再除以 1+分母增速；分母增速小，结果只比增速差低约 1 个百分点。"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "op": "insertAfter",
+      "blockId": "ziliaofenxi-c14-sd1",
+      "blocks": [
+        {
+          "id": "ziliaofenxi-c14-ci1",
+          "type": "calc-input",
+          "title": "估算填空：户均注册资本增速",
+          "prompt": "2014 年外商投资企业注册资本同比增长 23.87%，企业户数同比增长 5.76%。户均注册资本约比上年增长百分之多少？",
+          "unit": "%",
+          "answerValue": 17.1,
+          "tolerance": 0.8,
+          "hint": "先做增速差，再除以 1+分母增速。",
+          "explanation": [
+            [
+              {
+                "text": "(23.87% - 5.76%) ÷ (1 + 5.76%) = 18.11% ÷ 1.0576 ≈ 17.1%。"
+              }
+            ]
+          ],
+          "source": "本页作业题"
+        },
+        {
+          "id": "ziliaofenxi-c14-ci2",
+          "type": "calc-input",
+          "title": "估算填空：2018 年比 2016 年的增幅",
+          "prompt": "2017 年社会消费品零售总额同比增长 10.4%，2018 年同比增长 9.5%。2018 年比 2016 年增长百分之多少？",
+          "unit": "%",
+          "answerValue": 20.9,
+          "tolerance": 0.5,
+          "hint": "两段增速相加后，别忘小尾巴。",
+          "explanation": [
+            [
+              {
+                "text": "10.4% + 9.5% + 10.4% × 9.5% ≈ 19.9% + 1.0% = 20.9%。"
+              }
+            ]
+          ],
+          "source": "本页作业题"
+        }
+      ]
+    },
+    {
+      "op": "update",
+      "blockId": "ziliaofenxi-c14-q1",
+      "set": {
+        "options": [
+          {
+            "key": "A",
+            "text": "12%",
+            "note": "出口量 2.8% + 均价约 8.9% + 小尾巴约 0.25% ≈ 12%，正确。",
+            "noteTone": "positive"
+          },
+          {
+            "key": "B",
+            "text": "16%",
+            "note": "把均价增速估成 13% 以上，或漏掉小尾巴后继续放大；主干 11.7% 已接近 12%。",
+            "noteTone": "negative"
+          },
+          {
+            "key": "C",
+            "text": "20%",
+            "note": "接近把均价增速看成 17%，高估近一倍。",
+            "noteTone": "negative"
+          },
+          {
+            "key": "D",
+            "text": "24%",
+            "note": "接近把出口量增速也放大，量级不对。",
+            "noteTone": "negative"
+          }
+        ]
+      }
+    },
+    {
+      "op": "update",
+      "blockId": "ziliaofenxi-c14-q2",
+      "set": {
+        "options": [
+          {
+            "key": "A",
+            "text": "17%",
+            "note": "18.11% ÷ 1.0576 ≈ 17.1%，正确。",
+            "noteTone": "positive"
+          },
+          {
+            "key": "B",
+            "text": "12%",
+            "note": "把增速差又除以 1.5，分母修正做过头。",
+            "noteTone": "negative"
+          },
+          {
+            "key": "C",
+            "text": "8%",
+            "note": "只保留了增速差的一小部分。",
+            "noteTone": "negative"
+          },
+          {
+            "key": "D",
+            "text": "4%",
+            "note": "接近把 5.76% 当答案，混淆了分母增速。",
+            "noteTone": "negative"
+          }
+        ]
+      }
+    },
+    {
+      "op": "update",
+      "blockId": "ziliaofenxi-c14-q3",
+      "set": {
+        "options": [
+          {
+            "key": "A",
+            "text": "20.9%",
+            "note": "10.4% + 9.5% + 10.4% × 9.5% ≈ 20.9%，正确。",
+            "noteTone": "positive"
+          },
+          {
+            "key": "B",
+            "text": "19.9%",
+            "note": "只加了主干，漏掉约 1% 的小尾巴。",
+            "noteTone": "negative"
+          },
+          {
+            "key": "C",
+            "text": "10.4%",
+            "note": "只取了 2017 年一段增速。",
+            "noteTone": "negative"
+          },
+          {
+            "key": "D",
+            "text": "9.5%",
+            "note": "只取了 2018 年一段增速。",
+            "noteTone": "negative"
+          }
+        ]
+      }
+    },
+    {
+      "op": "navInsert",
+      "after": "ziliaofenxi-c14-nav-2",
+      "item": {
+        "id": "ziliaofenxi-c14-nav-sc1",
+        "label": "来源对照",
+        "targetBlockId": "ziliaofenxi-c14-sc1"
+      }
+    },
+    {
+      "op": "navInsert",
+      "after": "ziliaofenxi-c14-nav-sc1",
+      "item": {
+        "id": "ziliaofenxi-c14-nav-mb",
+        "label": "方法怎么选",
+        "targetBlockId": "ziliaofenxi-c14-mb"
+      }
+    },
+    {
+      "op": "navInsert",
+      "after": "ziliaofenxi-c14-nav-3",
+      "item": {
+        "id": "ziliaofenxi-c14-nav-sd1",
+        "label": "跟做",
+        "targetBlockId": "ziliaofenxi-c14-sd1"
+      }
+    },
+    {
+      "op": "navInsert",
+      "after": "ziliaofenxi-c14-nav-sd1",
+      "item": {
+        "id": "ziliaofenxi-c14-nav-ci1",
+        "label": "估算填空",
+        "targetBlockId": "ziliaofenxi-c14-ci1"
+      }
+    }
+  ]
+}

@@ -1,0 +1,49 @@
+{
+  "pageId": "shuliang-c5-p3",
+  "operations": [
+    {
+      "op": "insertAfter",
+      "blockId": "shuliang-c5-p3-b2",
+      "blocks": [
+        {
+          "id": "shuliang-c5-p3-sc02",
+          "type": "source-compare",
+          "title": "原稿这道题怎么问",
+          "quotes": [
+            {
+              "sourceName": "小P",
+              "sourceKind": "primary",
+              "page": 45,
+              "text": "货车 A 由甲城开往乙城，货车 B 由乙城开往甲城，它们同时出发并以各自恒定的速度行驶，在途中第一次相遇时，它们离甲城为 35 千米。相遇后……",
+              "note": "题干节选；本站把它拆成破题点、列式、易错点。"
+            }
+          ],
+          "ourReading": [
+            [
+              {
+                "text": "本站把「环形运动：同起点、不同起点与套圈」整理成方法卡 + 例题：先判断模型，再按步骤列式；例题的破题点、列式、易错点分开写。"
+              }
+            ]
+          ],
+          "difference": [
+            [
+              {
+                "text": "原稿按页讲方法与例题；本站把判定信号和第一步单独提出来，并给每道例题补了选项批注与易错点。"
+              }
+            ]
+          ],
+          "sourceBlockId": "shuliang-c5-p3-pdf-01"
+        }
+      ]
+    },
+    {
+      "op": "navInsert",
+      "after": "shuliang-c5-p3-nav-period",
+      "item": {
+        "id": "shuliang-c5-p3-nav-source",
+        "label": "来源对照",
+        "targetBlockId": "shuliang-c5-p3-sc02"
+      }
+    }
+  ]
+}

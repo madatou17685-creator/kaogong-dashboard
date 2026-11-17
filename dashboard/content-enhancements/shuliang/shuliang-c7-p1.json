@@ -1,0 +1,143 @@
+{
+  "pageId": "shuliang-c7-p1",
+  "operations": [
+    {
+      "op": "insertAfter",
+      "blockId": "shuliang-c7-p1-b4",
+      "blocks": [
+        {
+          "id": "shuliang-c7-p1-sc01",
+          "type": "source-compare",
+          "title": "原稿怎么抓「谁不变」",
+          "quotes": [
+            {
+              "sourceName": "小P",
+              "sourceKind": "primary",
+              "page": 62,
+              "text": "当溶质恒定时，溶液和浓度成反比，溶液越多，浓度越低，溶液越少，浓度越高。",
+              "note": "蒸发、加水都只改变溶液，不改变溶质。"
+            },
+            {
+              "sourceName": "小P",
+              "sourceKind": "primary",
+              "page": 62,
+              "text": "单纯把水蒸发掉或者加水，这个过程溶质的质量是不变的。",
+              "note": "先问「不变量是谁」，再列比例。"
+            }
+          ],
+          "ourReading": [
+            [
+              {
+                "text": "本站把「谁不变」做成第一问：蒸发水、加水，溶质不变；加盐，溶质和溶液都变；倒出溶液，溶质和溶液按比例一起减少。"
+              }
+            ],
+            [
+              {
+                "text": "溶质不变时，浓度与溶液质量成反比；两次蒸发水量相同，浓度比 = 溶液质量的反比。先定不变量，再决定用比例还是方程。"
+              }
+            ]
+          ],
+          "difference": [
+            [
+              {
+                "text": "原稿用「杀虫剂稀释」「等量蒸发」两个例子；本站补了加盐、倒出、反复操作三类变体，并把「浓度三式」和「三条结论」分开，避免公式和结论混用。"
+              }
+            ]
+          ],
+          "sourceBlockId": "shuliang-c7-p1-pdf-01"
+        }
+      ]
+    },
+    {
+      "op": "navInsert",
+      "after": "shuliang-c7-p1-nav-invariant",
+      "item": {
+        "id": "shuliang-c7-p1-nav-source",
+        "label": "来源对照",
+        "targetBlockId": "shuliang-c7-p1-sc01"
+      }
+    },
+    {
+      "op": "update",
+      "blockId": "shuliang-c7-p1-b2",
+      "set": {
+        "items": [
+          {
+            "label": "浓度",
+            "formula": "c = \\frac{m_{\\text{溶质}}}{m_{\\text{溶液}}}",
+            "note": "浓度=溶质÷溶液；溶液=溶质+溶剂，不是只看水的质量。"
+          },
+          {
+            "label": "溶质",
+            "formula": "m_{\\text{溶质}} = m_{\\text{溶液}} \\times c",
+            "note": "溶质=溶液×浓度；加水/蒸发时溶质不变，用它列等式。"
+          },
+          {
+            "label": "溶液",
+            "formula": "m_{\\text{溶液}} = m_{\\text{溶质}} + m_{\\text{溶剂}}",
+            "note": [
+              [
+                {
+                  "text": "加水、蒸发水只改变溶剂，不改变溶质。"
+                }
+              ]
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "op": "insertAfter",
+      "blockId": "shuliang-c7-p1-sc01",
+      "blocks": [
+        {
+          "id": "shuliang-c7-p1-recognize",
+          "type": "table",
+          "title": "识别信号：第 7 讲",
+          "columns": [
+            "题干信号",
+            "对应模型",
+            "第一步",
+            "本讲入口"
+          ],
+          "rows": [
+            [
+              "浓度/溶质/溶液，蒸发或加水",
+              "浓度三要素",
+              "先找不变量",
+              "浓度三要素与蒸发加水"
+            ],
+            [
+              "两种溶液混合/十字交叉",
+              "溶液混合",
+              "溶质守恒",
+              "溶液混合"
+            ],
+            [
+              "倒出再加满/反复操作",
+              "反复操作",
+              "每次乘 (V−a)/V",
+              "反复操作与综合"
+            ],
+            [
+              "加盐/加溶质",
+              "溶质和溶液都变",
+              "设加盐量列等式",
+              "反复操作与综合"
+            ]
+          ],
+          "caption": "先根据题干信号判定模型，再回到对应页；不要一上来就设未知数。"
+        }
+      ]
+    },
+    {
+      "op": "navInsert",
+      "after": "shuliang-c7-p1-nav-source",
+      "item": {
+        "id": "shuliang-c7-p1-nav-recognize",
+        "label": "识别信号",
+        "targetBlockId": "shuliang-c7-p1-recognize"
+      }
+    }
+  ]
+}

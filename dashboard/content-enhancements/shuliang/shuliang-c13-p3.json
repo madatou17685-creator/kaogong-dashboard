@@ -1,0 +1,95 @@
+{
+  "pageId": "shuliang-c13-p3",
+  "operations": [
+    {
+      "op": "update",
+      "blockId": "shuliang-c13-p3-b2",
+      "set": {
+        "items": [
+          {
+            "label": "两个周期",
+            "formula": "\\frac{N}{a} + \\frac{N}{b} - \\frac{N}{\\text{lcm}(a,b)}",
+            "note": "两周期并集=N/a+N/b−N/lcm(a,b)；先求最小公倍数。"
+          },
+          {
+            "label": "三个周期",
+            "formula": "\\sum \\frac{N}{a} - \\sum \\frac{N}{\\text{lcm}(a,b)} + \\frac{N}{\\text{lcm}(a,b,c)}",
+            "note": "三集合容斥：单项和−两两交集+三交集；别漏加回三交集。"
+          },
+          {
+            "label": "剩余",
+            "formula": "N - \\text{并集}",
+            "note": "剩余=N−并集；问「至少一项」之外的量时用。"
+          }
+        ]
+      }
+    },
+    {
+      "op": "update",
+      "blockId": "shuliang-c13-p3-b4",
+      "set": {
+        "items": [
+          {
+            "label": "一个周期",
+            "formula": "\\text{甲效率} \\times t_1 + \\text{乙效率} \\times t_2",
+            "note": "一个周期工程量=甲效率×t1+乙效率×t2；先画出一个周期的分工。"
+          },
+          {
+            "label": "周期数",
+            "formula": "\\left\\lfloor \\frac{\\text{总工程量}}{\\text{周期工程量}} \\right\\rfloor",
+            "note": "周期数=⌊总工程量/周期工程量⌋；余下部分再按顺序做。"
+          },
+          {
+            "label": "剩余",
+            "formula": "\\text{总工程量} - \\text{周期数} \\times \\text{周期工程量}",
+            "note": "剩余=总工程量−周期数×周期工程量；最后一段可能不满一个周期。"
+          }
+        ]
+      }
+    },
+    {
+      "op": "insertAfter",
+      "blockId": "shuliang-c13-p3-b2",
+      "blocks": [
+        {
+          "id": "shuliang-c13-p3-sc02",
+          "type": "source-compare",
+          "title": "原稿这道题怎么问",
+          "quotes": [
+            {
+              "sourceName": "小P",
+              "sourceKind": "primary",
+              "page": 139,
+              "text": "某校组织新生入学抽查检测，学生编号为 1、2、3……1200，然后将编号为 2 的倍数的同学删除，再将编号为 3 的倍数的同学删除，最后将编……",
+              "note": "题干节选；本站把它拆成破题点、列式、易错点。"
+            }
+          ],
+          "ourReading": [
+            [
+              {
+                "text": "本站把「周期容斥与交替工作」整理成方法卡 + 例题：先判断模型，再按步骤列式；例题的破题点、列式、易错点分开写。"
+              }
+            ]
+          ],
+          "difference": [
+            [
+              {
+                "text": "原稿按页讲方法与例题；本站把判定信号和第一步单独提出来，并给每道例题补了选项批注与易错点。"
+              }
+            ]
+          ],
+          "sourceBlockId": "shuliang-c13-p3-pdf-01"
+        }
+      ]
+    },
+    {
+      "op": "navInsert",
+      "after": "shuliang-c13-p3-nav-inclusion",
+      "item": {
+        "id": "shuliang-c13-p3-nav-source",
+        "label": "来源对照",
+        "targetBlockId": "shuliang-c13-p3-sc02"
+      }
+    }
+  ]
+}

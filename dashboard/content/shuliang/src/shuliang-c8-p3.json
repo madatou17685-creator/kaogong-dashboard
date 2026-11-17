@@ -13,7 +13,7 @@
     ],
     [
       {
-        "text": "这一页先用三集合容斥把「总人数、总人次、重复」理清，再用反向构造求「至少」。"
+        "text": "这一页用 10 道题：两门兴趣、语文数学、48 名游客、乒乓球、问卷、三门选修、26 人岗位、72 人项目、三个基地、65 人认证，先把「总人数、总人次、重复」理清，再用反向构造求「至少」。"
       }
     ]
   ],
@@ -36,9 +36,49 @@
         "targetBlockId": "shuliang-c8-p3-b6"
       },
       {
+        "id": "shuliang-c8-p3-nav-q3",
+        "label": "例 1 两门兴趣",
+        "targetBlockId": "shuliang-c8-p3-q03"
+      },
+      {
+        "id": "shuliang-c8-p3-nav-q4",
+        "label": "例 2 语文数学",
+        "targetBlockId": "shuliang-c8-p3-q04"
+      },
+      {
+        "id": "shuliang-c8-p3-nav-q5",
+        "label": "例 1 48 名游客",
+        "targetBlockId": "shuliang-c8-p3-q05"
+      },
+      {
         "id": "shuliang-c8-p3-nav-q1",
         "label": "例 1 乒乓球",
         "targetBlockId": "shuliang-c8-p3-q01"
+      },
+      {
+        "id": "shuliang-c8-p3-nav-q6",
+        "label": "例 2 问卷",
+        "targetBlockId": "shuliang-c8-p3-q06"
+      },
+      {
+        "id": "shuliang-c8-p3-nav-q7",
+        "label": "例 3 三门选修",
+        "targetBlockId": "shuliang-c8-p3-q07"
+      },
+      {
+        "id": "shuliang-c8-p3-nav-q8",
+        "label": "例 4 26 人岗位",
+        "targetBlockId": "shuliang-c8-p3-q08"
+      },
+      {
+        "id": "shuliang-c8-p3-nav-q9",
+        "label": "例 5 72 人项目",
+        "targetBlockId": "shuliang-c8-p3-q09"
+      },
+      {
+        "id": "shuliang-c8-p3-nav-q10",
+        "label": "例 1 三个基地",
+        "targetBlockId": "shuliang-c8-p3-q10"
       },
       {
         "id": "shuliang-c8-p3-nav-q2",
@@ -181,6 +221,219 @@
       "subtitle": "乒乓球/篮球/排球、三项认证"
     },
     {
+      "id": "shuliang-c8-p3-q03",
+      "type": "example-reveal",
+      "source": "例 1 · 原稿 p.78",
+      "title": "两门兴趣：全班最少",
+      "isRealQuestion": true,
+      "wrongNotebookEligible": false,
+      "stem": "某高中开设 2 门兴趣课程，同学们可自由报名参加，其中三年一班的同学中，参加 A 课程的同学共 19 人，参加 B 课程的同学 26 人，另有 11 位同学未参加兴趣课程，请问三年一班最少有多少位同学？",
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "37 人"
+            }
+          ]
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "34 人"
+            }
+          ],
+          "note": "19+26−11。",
+          "noteTone": "negative"
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "45 人"
+            }
+          ],
+          "note": "19+26，忘了加都不参加的 11 人。",
+          "noteTone": "negative"
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "56 人"
+            }
+          ],
+          "note": "45+11，把 A∪B 当成 45。",
+          "noteTone": "negative"
+        }
+      ],
+      "answer": "A",
+      "answerVerified": true,
+      "answerSource": "解析原文+复算",
+      "analysis": [
+        [
+          {
+            "text": "破题点：全班 = 参加 A 或 B 的人 + 都不参加的人；要让全班最少，就让 A∪B 最少。"
+          }
+        ],
+        [
+          {
+            "text": "列式：A∪B=A+B−A∩B=45−A∩B；A∩B 最多为 19（A 全部包含在 B 里），所以 A∪B 最少 26；全班最少 26+11=37。"
+          }
+        ],
+        [
+          {
+            "text": "易错点：A∩B 不能超过较小的集合 A=19；都不参加的 11 人不能漏。"
+          }
+        ]
+      ],
+      "showAnalysisToggle": true,
+      "defaultShowAnalysis": false
+    },
+    {
+      "id": "shuliang-c8-p3-q04",
+      "type": "example-reveal",
+      "source": "例 2 · 原稿 pp.78–79",
+      "title": "只有语文及格最多",
+      "isRealQuestion": true,
+      "wrongNotebookEligible": false,
+      "stem": "某班级 55 名同学参加语文、数学二门课的考试。已知语文 51 人及格，数学 48 人及格，则只有语文一门课程及格的人数最多有（）人。",
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "3 人"
+            }
+          ],
+          "note": "51−48。",
+          "noteTone": "negative"
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "4 人"
+            }
+          ],
+          "note": "55−51。",
+          "noteTone": "negative"
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "7 人"
+            }
+          ]
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "8 人"
+            }
+          ],
+          "note": "51−43。",
+          "noteTone": "negative"
+        }
+      ],
+      "answer": "C",
+      "answerVerified": true,
+      "answerSource": "解析原文+复算",
+      "analysis": [
+        [
+          {
+            "text": "破题点：只有语文及格 = 语文及格 − 两科都及格；要让这个数最大，就让两科都及格的人最少。"
+          }
+        ],
+        [
+          {
+            "text": "列式：A∩B=51+48−A∪B=99−A∪B；A∪B 最多 55，所以交集最少 44；只有语文 =51−44=7。"
+          }
+        ],
+        [
+          {
+            "text": "易错点：交集最少不是 0，因为两科人数之和超过全班；A∪B 最多是全班 55。"
+          }
+        ]
+      ],
+      "showAnalysisToggle": true,
+      "defaultShowAnalysis": false
+    },
+    {
+      "id": "shuliang-c8-p3-q05",
+      "type": "example-reveal",
+      "source": "例 1 · 原稿 p.79",
+      "title": "三景点：门票张数",
+      "isRealQuestion": true,
+      "wrongNotebookEligible": false,
+      "stem": "某旅行团共有 48 名游客，都报名参观了三个景点中的至少一个。其中，只参观了一个景点的人数与至少参观了两个景点的人数相同，是参观了三个景点的人数的 4 倍。则需要为这些游客购买多少张景点门票？",
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "48 张"
+            }
+          ],
+          "note": "只算人数。",
+          "noteTone": "negative"
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "72 张"
+            }
+          ],
+          "note": "按每人 1.5 张。",
+          "noteTone": "negative"
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "78 张"
+            }
+          ]
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "84 张"
+            }
+          ],
+          "note": "把三层多算一次。",
+          "noteTone": "negative"
+        }
+      ],
+      "answer": "C",
+      "answerVerified": true,
+      "answerSource": "解析原文+复算",
+      "analysis": [
+        [
+          {
+            "text": "破题点：门票张数 = 总人次 = 只去 1 个 + 2×只去 2 个 + 3×去 3 个；先由人数关系求三层人数。"
+          }
+        ],
+        [
+          {
+            "text": "列式：设只去 1 个 a、只去 2 个 b、去 3 个 c；a=b+c，a=4c，a+b+c=48 → 4c+3c+c=48 → c=6、b=18、a=24；门票 =24+18×2+6×3=78。"
+          }
+        ],
+        [
+          {
+            "text": "易错点：a 是「只去一个」的人数，不是「至少去一个」；总人次不是 48。"
+          }
+        ]
+      ],
+      "showAnalysisToggle": true,
+      "defaultShowAnalysis": false
+    },
+    {
       "id": "shuliang-c8-p3-q01",
       "type": "example-reveal",
       "source": "例 1 · 原稿 p.80",
@@ -243,6 +496,361 @@
         [
           {
             "text": "易错点：三种都会的人在总人次里算了 3 次，要减 2 次；「都不会」的 6 人要加回。"
+          }
+        ]
+      ],
+      "showAnalysisToggle": true,
+      "defaultShowAnalysis": false
+    },
+    {
+      "id": "shuliang-c8-p3-q06",
+      "type": "example-reveal",
+      "source": "例 2 · 原稿 p.80",
+      "title": "问卷回收率：先算人次再除 90%",
+      "isRealQuestion": true,
+      "wrongNotebookEligible": false,
+      "stem": "某高校做有关碎片化学习的问卷调查，问卷回收率为 90%，在调查对象中有 180 人会利用网络课程进行学习，200 人利用书本进行学习，100 人利用移动设备进行碎片化学习，同时使用三种方式学习的有 50 人，同时使用两种方式学习的有 20 人，不存在三种方式学习都不用的人。那么，这次共发放了多少份问卷？",
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "370 份"
+            }
+          ],
+          "note": "360+10。",
+          "noteTone": "negative"
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "380 份"
+            }
+          ],
+          "note": "360+20。",
+          "noteTone": "negative"
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "390 份"
+            }
+          ],
+          "note": "360+30。",
+          "noteTone": "negative"
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "400 份"
+            }
+          ]
+        }
+      ],
+      "answer": "D",
+      "answerVerified": true,
+      "answerSource": "解析原文+复算",
+      "analysis": [
+        [
+          {
+            "text": "破题点：先求「回收到的问卷数」= 总人次减去重复统计；再除以回收率 90%。"
+          }
+        ],
+        [
+          {
+            "text": "列式：总人次 180+200+100=480；两种方式重复 20 人次、三种方式重复 50×2=100 人次；回收问卷 480−20−100=360；发放 360÷90%=400。"
+          }
+        ],
+        [
+          {
+            "text": "易错点：三种方式在总人次里被算了 3 次，要减去 2 次；回收率是 90%，发放量要除以 0.9。"
+          }
+        ]
+      ],
+      "showAnalysisToggle": true,
+      "defaultShowAnalysis": false
+    },
+    {
+      "id": "shuliang-c8-p3-q07",
+      "type": "example-reveal",
+      "source": "例 3 · 原稿 p.80",
+      "title": "三门选修：均未选",
+      "isRealQuestion": true,
+      "wrongNotebookEligible": false,
+      "stem": "某专业有学生 50 人，现开设有甲、乙、丙三门选修课。有 40 人选修甲课程，36 人选修乙课程，30 人选修丙课程，兼选甲、乙两门课程的有 28 人，兼选甲、丙两门课程的有 26 人，兼选乙、丙两门课程的有 24 人，甲、乙、丙三门课程均选的有 20 人。问三门课程均未选的有多少人？",
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "1 人"
+            }
+          ],
+          "note": "48+1。",
+          "noteTone": "negative"
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "2 人"
+            }
+          ]
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "3 人"
+            }
+          ],
+          "note": "48+3。",
+          "noteTone": "negative"
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "4 人"
+            }
+          ],
+          "note": "50−46。",
+          "noteTone": "negative"
+        }
+      ],
+      "answer": "B",
+      "answerVerified": true,
+      "answerSource": "解析原文+复算",
+      "analysis": [
+        [
+          {
+            "text": "破题点：三集合容斥：A∪B∪C=A+B+C−两两交集+三交集。"
+          }
+        ],
+        [
+          {
+            "text": "列式：40+36+30−28−26−24+20=48；均未选 =50−48=2。"
+          }
+        ],
+        [
+          {
+            "text": "易错点：两两交集减了三次，三交集要被多减一次，最后要加回来；不是减三交集。"
+          }
+        ]
+      ],
+      "showAnalysisToggle": true,
+      "defaultShowAnalysis": false
+    },
+    {
+      "id": "shuliang-c8-p3-q08",
+      "type": "example-reveal",
+      "source": "例 4 · 原稿 p.80",
+      "title": "反向容斥：不能胜任",
+      "isRealQuestion": true,
+      "wrongNotebookEligible": false,
+      "stem": "某单位 26 人需要安排在 A、B、C 三种不同工作岗位上，发现不能胜任 A 岗位的有 3 人，不能胜任 B 岗位的有 2 人，不能胜任 C 岗位的有 1 人，其中，不能胜任两个及以上岗位的 2 人，三个岗位都不能胜任的 1 人，该单位多少人能够胜任所有岗位工作？",
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "21 人"
+            }
+          ],
+          "note": "26−5。",
+          "noteTone": "negative"
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "22 人"
+            }
+          ],
+          "note": "26−4。",
+          "noteTone": "negative"
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "23 人"
+            }
+          ]
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "24 人"
+            }
+          ],
+          "note": "26−2。",
+          "noteTone": "negative"
+        }
+      ],
+      "answer": "C",
+      "answerVerified": true,
+      "answerSource": "解析原文+复算",
+      "analysis": [
+        [
+          {
+            "text": "破题点：把「不能胜任」看成三个集合，先求不能胜任至少一个岗位的人数，再用总人数减。"
+          }
+        ],
+        [
+          {
+            "text": "列式：不能胜任至少一个 =3+2+1−2−1=3；能胜任所有 =26−3=23。"
+          }
+        ],
+        [
+          {
+            "text": "易错点：「不能胜任两个及以上」已经包含「三个都不能」，不能再减一次；三集合容斥要加回三交集。"
+          }
+        ]
+      ],
+      "showAnalysisToggle": true,
+      "defaultShowAnalysis": false
+    },
+    {
+      "id": "shuliang-c8-p3-q09",
+      "type": "example-reveal",
+      "source": "例 5 · 原稿 pp.80–81",
+      "title": "仅参加一个项目",
+      "isRealQuestion": true,
+      "wrongNotebookEligible": false,
+      "stem": "某单位举办设有 A、B、C 三个项目的趣味运动会，每位员工三个项目都可以报名参加。经统计，共有 72 名员工报名，其中参加 A、B、C 三个项目人数分别为 26、32、38，三个项目都参加的有 4 人，则仅参加一个项目的员工人数是？",
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "48 人"
+            }
+          ],
+          "note": "72−16−4−4。",
+          "noteTone": "negative"
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "40 人"
+            }
+          ],
+          "note": "96−72+16。",
+          "noteTone": "negative"
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "52 人"
+            }
+          ]
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "44 人"
+            }
+          ],
+          "note": "72−24−4。",
+          "noteTone": "negative"
+        }
+      ],
+      "answer": "C",
+      "answerVerified": true,
+      "answerSource": "解析原文+复算",
+      "analysis": [
+        [
+          {
+            "text": "破题点：总人次比总人数多出来的人次，来自只参加 2 项（多 1）和参加 3 项（多 2）的人。"
+          }
+        ],
+        [
+          {
+            "text": "列式：总人次 26+32+38=96；多出 96−72=24 人次；设仅参加 2 项 x 人，则 x+4×2=24 → x=16；仅参加 1 项 =72−16−4=52。"
+          }
+        ],
+        [
+          {
+            "text": "易错点：三项目都参加的人多算了 2 人次，不是 1 人次；x 是仅参加 2 项的人数。"
+          }
+        ]
+      ],
+      "showAnalysisToggle": true,
+      "defaultShowAnalysis": false
+    },
+    {
+      "id": "shuliang-c8-p3-q10",
+      "type": "example-reveal",
+      "source": "例 1 · 原稿 p.81",
+      "title": "三个基地：x 与 y 的关系",
+      "isRealQuestion": true,
+      "wrongNotebookEligible": false,
+      "stem": "单位组织职工前往甲、乙、丙三个爱国主义教育基地学习，要求每名职工至少去 1 个基地。已知有 48 人去了甲基地，有 42 人未去乙基地，去丙基地的人中，去 1 个、2 个、3 个基地的人数比为 3:2:1。如仅去 2 个基地和去 3 个基地的职工分别有 x 人和 y 人，则 x 和 y 的关系为：",
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "x=4y+6"
+            }
+          ]
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "x=4y−6"
+            }
+          ],
+          "note": "作差方向反了。",
+          "noteTone": "negative"
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "x=3y+6"
+            }
+          ],
+          "note": "把 only 丙 当成 2y。",
+          "noteTone": "negative"
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "x=3y−6"
+            }
+          ],
+          "note": "两边都算错。",
+          "noteTone": "negative"
+        }
+      ],
+      "answer": "A",
+      "answerVerified": true,
+      "answerSource": "解析原文+复算",
+      "analysis": [
+        [
+          {
+            "text": "破题点：去丙的人按 1:2:3 分，去 3 个的是 y，所以只去丙 3y、只去甲丙/乙丙共 2y；仅去 2 个共 x，所以只去甲乙 x−2y。"
+          }
+        ],
+        [
+          {
+            "text": "列式：48=只甲+只甲乙+只甲丙+y；42（未去乙）=只甲+只甲丙+只丙；两式相减：(x−2y)+y−3y=6 → x=4y+6。"
+          }
+        ],
+        [
+          {
+            "text": "易错点：「42 人未去乙」不是「42 人去了乙」；只去丙的人也要算进 42 人里。"
           }
         ]
       ],
@@ -331,7 +939,7 @@
         ],
         [
           {
-            "text": "「没有甲」包含都没有的人；等式两边要逐项对齐，不能只减 6。"
+            "text": "「没有甲」包含都没有的人；等式两边要逐项对齐，不能只减 6。两集合最值先让交集最大/最小；三集合按层铺，别直接用总人次÷人数。"
           }
         ]
       ]

@@ -1,0 +1,49 @@
+{
+  "pageId": "shuliang-c9-p4",
+  "operations": [
+    {
+      "op": "insertAfter",
+      "blockId": "shuliang-c9-p4-b2",
+      "blocks": [
+        {
+          "id": "shuliang-c9-p4-sc02",
+          "type": "source-compare",
+          "title": "原稿这道题怎么问",
+          "quotes": [
+            {
+              "sourceName": "小P",
+              "sourceKind": "primary",
+              "page": 96,
+              "text": "某公司推出 4 款杯子，分别为陶瓷杯、玻璃杯、木质杯和不锈钢杯，现将 4 个杯子放进橱柜排成一排展示，要求玻璃杯不能放在两端，木质杯和不锈钢……",
+              "note": "题干节选；本站把它拆成破题点、列式、易错点。"
+            }
+          ],
+          "ourReading": [
+            [
+              {
+                "text": "本站把「环形排列与综合」整理成方法卡 + 例题：先判断模型，再按步骤列式；例题的破题点、列式、易错点分开写。"
+              }
+            ]
+          ],
+          "difference": [
+            [
+              {
+                "text": "原稿按页讲方法与例题；本站把判定信号和第一步单独提出来，并给每道例题补了选项批注与易错点。"
+              }
+            ]
+          ],
+          "sourceBlockId": "shuliang-c9-p4-pdf-01"
+        }
+      ]
+    },
+    {
+      "op": "navInsert",
+      "after": "shuliang-c9-p4-nav-circle",
+      "item": {
+        "id": "shuliang-c9-p4-nav-source",
+        "label": "来源对照",
+        "targetBlockId": "shuliang-c9-p4-sc02"
+      }
+    }
+  ]
+}

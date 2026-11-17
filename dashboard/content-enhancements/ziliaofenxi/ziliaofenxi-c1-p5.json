@@ -1,0 +1,518 @@
+{
+  "pageId": "ziliaofenxi-c1-p5",
+  "operations": [
+    {
+      "op": "pageUpdate",
+      "set": {
+        "intro": [
+          [
+            {
+              "text": "本节把「已知现期和增速，求基期或增量」的公式串成一条路径。先修：1.2 的四个基本量、1.4 的口径区分。学完你能：① 用 现期÷(1+r) 还原基期；② 用 现期−基期 求增量；③ 说清乘法写法与减法写法为什么等价。预计 10 分钟。"
+            }
+          ]
+        ]
+      }
+    },
+    {
+      "op": "insertAfter",
+      "blockId": "ziliaofenxi-c1-p5-b1",
+      "blocks": [
+        {
+          "id": "ziliaofenxi-c1-p5-sc1",
+          "type": "source-compare",
+          "title": "两个增量公式为什么等价",
+          "leftTitle": "讲义原文",
+          "rightTitle": "本站拆解",
+          "quotes": [
+            {
+              "sourceName": "小P 讲义",
+              "sourceKind": "primary",
+              "locator": "本页 · 基期、增量与增速的基础公式第 1 条",
+              "text": "已知现期值和增长率时，先用 1 + r 还原基期值。",
+              "note": "知道现期和 r，第一步永远是还原基期。"
+            },
+            {
+              "sourceName": "小P 讲义",
+              "sourceKind": "primary",
+              "locator": "本页 · 基期、增量与增速的基础公式第 2 条",
+              "text": "这是严谨、完整、常用的基本路径。",
+              "note": "先除后减是基础阶段的主路径。"
+            },
+            {
+              "sourceName": "小P 讲义",
+              "sourceKind": "primary",
+              "locator": "本页 · 两个增量公式没有误差第 1 条",
+              "text": "增长量 = 现期值 - 现期值 ÷ (1 + r)",
+              "note": "减法写法与乘法写法来自同一组关系。"
+            }
+          ],
+          "ourReading": [
+            [
+              {
+                "text": "由 现期=基期×(1+r) 得 基期=现期÷(1+r)，再代入 增量=现期−基期，就得到 增量=现期−现期÷(1+r)。把 基期=现期÷(1+r) 代进 增量=基期×r，又得到 增量=现期÷(1+r)×r，两式完全等价。"
+              }
+            ],
+            [
+              {
+                "text": "考场上按已知量选路径：给现期和 r 求增量，先除再减；给现期和增量求基期，直接减；给基期和 r 求现期，直接乘。只有 r 很小时才用 现期×r 近似增量，选项接近时必须回到精确式。"
+              }
+            ]
+          ],
+          "difference": [
+            [
+              {
+                "text": "讲义把四个公式并列，容易让人以为要背四套；实战只需记住一条主链：现期÷(1+r)→基期→现期−基期→增量。乘法写法是后续速算章的推导起点，基础阶段先把主链走稳。"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "op": "insertAfter",
+      "blockId": "ziliaofenxi-c1-p5-sc1",
+      "blocks": [
+        {
+          "id": "ziliaofenxi-c1-p5-method-boundary",
+          "type": "table",
+          "title": "四个公式怎么选",
+          "columns": [
+            "情形",
+            "首选",
+            "为什么",
+            "注意"
+          ],
+          "rows": [
+            [
+              "给现期和 r，求基期",
+              "现期÷(1+r)",
+              "一步除法",
+              "r 先化成小数"
+            ],
+            [
+              "给现期和 r，求增量",
+              "现期−现期÷(1+r)",
+              "先基期后减法",
+              "不要直接用现期乘 r"
+            ],
+            [
+              "给现期和增量，求基期",
+              "现期−增量",
+              "减法最快",
+              "注意增量正负"
+            ],
+            [
+              "给基期和 r，求现期",
+              "基期×(1+r)",
+              "直接乘",
+              "增长率带百分号"
+            ],
+            [
+              "r 很小，估增量",
+              "现期×r 近似",
+              "误差是 r² 量级",
+              "选项接近要精算"
+            ],
+            [
+              "求增长率",
+              "增量÷基期",
+              "分母是基期",
+              "不是增量÷现期"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "op": "insertAfter",
+      "blockId": "ziliaofenxi-c1-p5-b4",
+      "blocks": [
+        {
+          "id": "ziliaofenxi-c1-p5-sd1",
+          "type": "step-drill",
+          "title": "跟做：黄金矿产金同比增量",
+          "intro": [
+            [
+              {
+                "text": "按主链走：先还原基期，再用现期减基期，最后用乘法写法交叉验证。"
+              }
+            ]
+          ],
+          "steps": [
+            {
+              "id": "s1",
+              "prompt": "已知现期 368.364 吨、增长率 4.96%，求增量第一步是？",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "直接 368.364×4.96%",
+                  "note": "这是把现期当基期，增量会偏大。",
+                  "noteTone": "negative"
+                },
+                {
+                  "key": "B",
+                  "text": "先求基期 368.364÷1.0496",
+                  "note": "现期除以 1+r 还原基期。",
+                  "noteTone": "positive"
+                },
+                {
+                  "key": "C",
+                  "text": "368.364+4.96%",
+                  "note": "百分数不能直接加到数量上。",
+                  "noteTone": "negative"
+                },
+                {
+                  "key": "D",
+                  "text": "368.364×1.0496",
+                  "note": "这是把现期再放大，方向错了。",
+                  "noteTone": "negative"
+                }
+              ],
+              "answer": "B",
+              "explanation": [
+                [
+                  {
+                    "text": "已知现期和增长率，先算基期=现期÷(1+r)=368.364÷1.0496。"
+                  }
+                ]
+              ]
+            },
+            {
+              "id": "s2",
+              "prompt": "基期约为多少吨？",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "368.4 吨",
+                  "note": "这是现期值。",
+                  "noteTone": "negative"
+                },
+                {
+                  "key": "B",
+                  "text": "386.6 吨",
+                  "note": "这是把现期乘 1.0496。",
+                  "noteTone": "negative"
+                },
+                {
+                  "key": "C",
+                  "text": "351.0 吨",
+                  "note": "368.364÷1.0496≈350.96。",
+                  "noteTone": "positive"
+                },
+                {
+                  "key": "D",
+                  "text": "333.3 吨",
+                  "note": "量级不对。",
+                  "noteTone": "negative"
+                }
+              ],
+              "answer": "C",
+              "explanation": [
+                [
+                  {
+                    "text": "368.364÷1.0496≈350.96，约为 351.0 吨。"
+                  }
+                ]
+              ]
+            },
+            {
+              "id": "s3",
+              "prompt": "同比增量约为多少吨？",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "25.6 吨",
+                  "note": "这是把现期直接乘 7% 左右的高估值。",
+                  "noteTone": "negative"
+                },
+                {
+                  "key": "B",
+                  "text": "20.1 吨",
+                  "note": "高于精确值。",
+                  "noteTone": "negative"
+                },
+                {
+                  "key": "C",
+                  "text": "18.9 吨",
+                  "note": "仍高于精确值。",
+                  "noteTone": "negative"
+                },
+                {
+                  "key": "D",
+                  "text": "17.4 吨",
+                  "note": "368.364−350.96≈17.4。",
+                  "noteTone": "positive"
+                }
+              ],
+              "answer": "D",
+              "explanation": [
+                [
+                  {
+                    "text": "368.364−350.96≈17.4 吨。"
+                  }
+                ]
+              ]
+            },
+            {
+              "id": "s4",
+              "prompt": "用乘法写法验证：350.96×4.96% 约为？",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "17.4 吨",
+                  "note": "350.96×0.0496≈17.41。",
+                  "noteTone": "positive"
+                },
+                {
+                  "key": "B",
+                  "text": "25.6 吨",
+                  "note": "高估。",
+                  "noteTone": "negative"
+                },
+                {
+                  "key": "C",
+                  "text": "20.1 吨",
+                  "note": "高估。",
+                  "noteTone": "negative"
+                },
+                {
+                  "key": "D",
+                  "text": "14.8 吨",
+                  "note": "低估。",
+                  "noteTone": "negative"
+                }
+              ],
+              "answer": "A",
+              "explanation": [
+                [
+                  {
+                    "text": "基期×增长率=350.96×0.0496≈17.41，与减法写法一致。"
+                  }
+                ]
+              ]
+            },
+            {
+              "id": "s5",
+              "prompt": "因此最接近的选项是？",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "18.9 吨",
+                  "note": "高于计算值。",
+                  "noteTone": "negative"
+                },
+                {
+                  "key": "B",
+                  "text": "17.4 吨",
+                  "note": "与计算值一致，对应原题 D。",
+                  "noteTone": "positive"
+                },
+                {
+                  "key": "C",
+                  "text": "20.1 吨",
+                  "note": "高于计算值。",
+                  "noteTone": "negative"
+                },
+                {
+                  "key": "D",
+                  "text": "25.6 吨",
+                  "note": "明显高估。",
+                  "noteTone": "negative"
+                }
+              ],
+              "answer": "B",
+              "explanation": [
+                [
+                  {
+                    "text": "精确计算约 17.4 吨，选 17.4，对应原题 D。"
+                  }
+                ]
+              ]
+            }
+          ],
+          "summary": [
+            [
+              {
+                "text": "主链：现期÷(1+r) 得基期 → 现期−基期 得增量；乘法写法只用来交叉验证。"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "op": "insertAfter",
+      "blockId": "ziliaofenxi-c1-p5-sd1",
+      "blocks": [
+        {
+          "id": "ziliaofenxi-c1-p5-ci1",
+          "type": "calc-input",
+          "title": "估算：黄金矿产金同比增量",
+          "prompt": "2014 年黄金矿产金产量 368.364 吨，比 2013 年增长 4.96%。2014 年同比增量约为多少吨？",
+          "unit": "吨",
+          "answerValue": 17.4,
+          "tolerance": 0.5,
+          "hint": "先算 368.364÷1.0496，再用现期减基期。",
+          "explanation": [
+            [
+              {
+                "text": "基期 368.364÷1.0496≈350.96，增量 368.364−350.96≈17.4 吨。"
+              }
+            ]
+          ],
+          "source": "估算练习·据本页数据"
+        },
+        {
+          "id": "ziliaofenxi-c1-p5-ci2",
+          "type": "calc-input",
+          "title": "估算：两类电梯环比增量倍数",
+          "prompt": "2025 年 8 月，电梯更新改造采购规模 56108.32 万元、环比增长 51.92%；加装电梯采购规模 9538.15 万元、环比增长 30.72%。前者环比增量约为后者的多少倍？",
+          "unit": "倍",
+          "answerValue": 8.56,
+          "tolerance": 0.2,
+          "hint": "分别用 现期−现期÷(1+增长率) 求两个增量，再相除。",
+          "explanation": [
+            [
+              {
+                "text": "更新改造增量 56108.32−56108.32÷1.5192≈19175.5 万元；加装电梯增量 9538.15−9538.15÷1.3072≈2241.4 万元；19175.5÷2241.4≈8.56。"
+              }
+            ]
+          ],
+          "source": "估算练习·据本页数据"
+        }
+      ]
+    },
+    {
+      "op": "update",
+      "blockId": "ziliaofenxi-c1-p5-b4",
+      "set": {
+        "options": [
+          {
+            "key": "A",
+            "text": [
+              {
+                "text": "25.6"
+              }
+            ],
+            "note": "25.6 接近把现期直接乘 7%，高估了增量。",
+            "noteTone": "negative"
+          },
+          {
+            "key": "B",
+            "text": [
+              {
+                "text": "20.1"
+              }
+            ],
+            "note": "20.1 高于精确值 17.4。",
+            "noteTone": "negative"
+          },
+          {
+            "key": "C",
+            "text": [
+              {
+                "text": "18.9"
+              }
+            ],
+            "note": "18.9 也高于精确值 17.4。",
+            "noteTone": "negative"
+          },
+          {
+            "key": "D",
+            "text": [
+              {
+                "text": "17.4"
+              }
+            ],
+            "note": "368.364−368.364÷1.0496≈17.4 吨。",
+            "noteTone": "positive"
+          }
+        ]
+      }
+    },
+    {
+      "op": "update",
+      "blockId": "ziliaofenxi-c1-p5-b5",
+      "set": {
+        "options": [
+          {
+            "key": "A",
+            "text": [
+              {
+                "text": "4.4"
+              }
+            ],
+            "note": "4.4 约为实际倍数的一半。",
+            "noteTone": "negative"
+          },
+          {
+            "key": "B",
+            "text": [
+              {
+                "text": "5.9"
+              }
+            ],
+            "note": "5.9 明显低于 8.55，约为正确答案的 0.69，偏小。",
+            "noteTone": "negative"
+          },
+          {
+            "key": "C",
+            "text": [
+              {
+                "text": "7.3"
+              }
+            ],
+            "note": "7.3 偏小，仍不到 8。",
+            "noteTone": "negative"
+          },
+          {
+            "key": "D",
+            "text": [
+              {
+                "text": "8.6"
+              }
+            ],
+            "note": "19175÷2242≈8.55，最接近 8.6。",
+            "noteTone": "positive"
+          }
+        ]
+      }
+    },
+    {
+      "op": "navInsert",
+      "after": "ziliaofenxi-c1-p5-nav-1",
+      "item": {
+        "id": "ziliaofenxi-c1-p5-nav-sc1",
+        "label": "来源对照",
+        "targetBlockId": "ziliaofenxi-c1-p5-sc1"
+      }
+    },
+    {
+      "op": "navInsert",
+      "after": "ziliaofenxi-c1-p5-nav-sc1",
+      "item": {
+        "id": "ziliaofenxi-c1-p5-nav-mb",
+        "label": "方法怎么选",
+        "targetBlockId": "ziliaofenxi-c1-p5-method-boundary"
+      }
+    },
+    {
+      "op": "navInsert",
+      "after": "ziliaofenxi-c1-p5-nav-3",
+      "item": {
+        "id": "ziliaofenxi-c1-p5-nav-sd1",
+        "label": "跟做",
+        "targetBlockId": "ziliaofenxi-c1-p5-sd1"
+      }
+    },
+    {
+      "op": "navInsert",
+      "after": "ziliaofenxi-c1-p5-nav-sd1",
+      "item": {
+        "id": "ziliaofenxi-c1-p5-nav-ci1",
+        "label": "估算填空",
+        "targetBlockId": "ziliaofenxi-c1-p5-ci1"
+      }
+    }
+  ]
+}

@@ -1,0 +1,114 @@
+{
+  "pageId": "shuliang-c9-p1",
+  "operations": [
+    {
+      "op": "insertAfter",
+      "blockId": "shuliang-c9-p1-b3",
+      "blocks": [
+        {
+          "id": "shuliang-c9-p1-sc01",
+          "type": "source-compare",
+          "title": "原稿怎么分「分类」和「分步」",
+          "quotes": [
+            {
+              "sourceName": "小P",
+              "sourceKind": "primary",
+              "page": 86,
+              "text": "当分类没有重复、没有遗漏时，完成这件事情的方法总数等于每一类方法数之和。",
+              "note": "分类相加：每类都能独立完成这件事。"
+            },
+            {
+              "sourceName": "小P",
+              "sourceKind": "primary",
+              "page": 86,
+              "text": "各步骤不重叠、不遗漏、正好完成这件事时，完成这件事情的方法总数等于各步骤的完成方法数之积。",
+              "note": "分步相乘：每一步都不能少。"
+            }
+          ],
+          "ourReading": [
+            [
+              {
+                "text": "本站把计数规则压成两句：分类相加、分步相乘。判断标准不是「题目里有几个动作」，而是「每一类能不能独立完成这件事」。"
+              }
+            ],
+            [
+              {
+                "text": "挑出来还要排序用 A，只挑不排用 C；分母、分子口径要一致，不能一个用 C、一个用 A。"
+              }
+            ]
+          ],
+          "difference": [
+            [
+              {
+                "text": "原稿用南京—杭州—苏州的出行例子；本站保留例子，但把「分类 vs 分步」「A vs C」做成对照，并在例题里用同一模型三种限制串联。"
+              }
+            ]
+          ],
+          "sourceBlockId": "shuliang-c9-p1-pdf-01"
+        }
+      ]
+    },
+    {
+      "op": "navInsert",
+      "after": "shuliang-c9-p1-nav-mul",
+      "item": {
+        "id": "shuliang-c9-p1-nav-source",
+        "label": "来源对照",
+        "targetBlockId": "shuliang-c9-p1-sc01"
+      }
+    },
+    {
+      "op": "insertAfter",
+      "blockId": "shuliang-c9-p1-sc01",
+      "blocks": [
+        {
+          "id": "shuliang-c9-p1-recognize",
+          "type": "table",
+          "title": "识别信号：第 9 讲",
+          "columns": [
+            "题干信号",
+            "对应模型",
+            "第一步",
+            "本讲入口"
+          ],
+          "rows": [
+            [
+              "分类/分步，有多少种",
+              "加法/乘法原理",
+              "判断能否独立完成",
+              "计数规则"
+            ],
+            [
+              "分堆/分组/平均分",
+              "分组分配",
+              "先定名额",
+              "分组分配与平均分堆"
+            ],
+            [
+              "必须相邻/不能相邻",
+              "捆绑/插空",
+              "先排普通",
+              "捆绑法与反面思想"
+            ],
+            [
+              "围成一圈/圆桌",
+              "环形排列",
+              "(n−1)!",
+              "环形排列与综合"
+            ]
+          ],
+          "caption": "先根据题干信号判定模型，再回到对应页；不要一上来就设未知数。"
+        }
+      ]
+    },
+    {
+      "op": "navInsert",
+      "after": "shuliang-c9-p1-nav-source",
+      "item": {
+        "id": "shuliang-c9-p1-nav-recognize",
+        "label": "识别信号",
+        "targetBlockId": "shuliang-c9-p1-recognize"
+      }
+    }
+  ]
+}

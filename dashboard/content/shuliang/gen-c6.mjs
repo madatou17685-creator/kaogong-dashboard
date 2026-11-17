@@ -205,13 +205,14 @@ function buildP2() {
     accessible: true,
     intro: rt(
       "等路程平均速度的题，表面是行程，本质是「总路程÷总时间」；匀变速的题，表面是速度变化，本质是 v-t 图面积。",
-      "这一页先用上下坡、146 公里两道题练调和平均，再用 20 公里/20 分钟练「匀加速+匀减速，全程平均=最大速度的一半」。",
+      "这一页先用上下坡、146 公里、往返时间差三道题练调和平均，再用 20 公里/20 分钟练「匀加速+匀减速，全程平均=最大速度的一半」。",
     ),
     sectionNav: sectionNav(p, [
       ["range", "识别等路程", block(p, 2)],
       ["uphill", "上下坡", block(p, 4)],
       ["q1", "例 1 往返 36 分钟", `${p}-q01`],
       ["q2", "例 3 146 公里", `${p}-q02`],
+      ["q4", "例 1 往返时间差", `${p}-q04`],
       ["uniform", "匀变速", block(p, 6)],
       ["q3", "例 1 最大速度", `${p}-q03`],
     ]),
@@ -324,6 +325,7 @@ function buildP2() {
       },
       inventoryQuestion("shuliang-c6-p2-q01"),
       inventoryQuestion("shuliang-c6-p2-q02"),
+      inventoryQuestion("shuliang-c6-p2-q04"),
       inventoryQuestion("shuliang-c6-p2-q03"),
       {
         id: block(p, 9),
@@ -363,12 +365,16 @@ function buildP3() {
     intro: rt(
       "钟面问题就是环形追及：分针每分钟 6°、时针每分钟 0.5°，相对速度 5.5°/分钟。夹角、垂直、重合都能用这一个速度差解决。",
       "间歇运动则相反：运动不均匀，不能直接套平均速度，适合代入选项、按「同时休息」的节点验证。",
+      "这一页用直角次数、锯木头、走走停停和夫妻健步走四道题，把「钟面追及」和「间歇代入」各练两遍。",
     ),
     sectionNav: sectionNav(p, [
       ["clock", "钟面速度", block(p, 2)],
       ["angle", "夹角与垂直", block(p, 4)],
       ["q1", "例 2 11:40", `${p}-q01`],
       ["q2", "例 3 再次垂直", `${p}-q02`],
+      ["q4", "例 1 12 小时直角", `${p}-q04`],
+      ["q5", "例 2 锯木头", `${p}-q05`],
+      ["q6", "例 3 湖边走停", `${p}-q06`],
       ["stop", "间歇运动", block(p, 7)],
       ["q3", "例 1 夫妻健步走", `${p}-q03`],
     ]),
@@ -485,6 +491,9 @@ function buildP3() {
       },
       inventoryQuestion("shuliang-c6-p3-q01"),
       inventoryQuestion("shuliang-c6-p3-q02"),
+      inventoryQuestion("shuliang-c6-p3-q04"),
+      inventoryQuestion("shuliang-c6-p3-q05"),
+      inventoryQuestion("shuliang-c6-p3-q06"),
       inventoryQuestion("shuliang-c6-p3-q03"),
       {
         id: block(p, 10),
@@ -523,14 +532,16 @@ function buildP4() {
     accessible: true,
     intro: rt(
       "发车间隔题的核心是「车距=车速×发车间隔」，相遇间隔再用相对速度换算；换乘题的核心是「同时到达，才没有浪费时间」。",
-      "这一页用公交车、两班学生两道题，把两类综合题的「不变量」讲清楚。",
+      "这一页用公交车、错过班车、步行比、两班学生四道题，把两类综合题的「不变量」讲清楚。",
     ),
     sectionNav: sectionNav(p, [
       ["depart", "发车间隔", block(p, 2)],
       ["count", "相遇车数", block(p, 4)],
       ["q1", "例 1 公交车", `${p}-q01`],
+      ["q3", "例 1 错过班车", `${p}-q03`],
       ["seat", "一车两班", block(p, 6)],
       ["q2", "例 1 两班学生", `${p}-q02`],
+      ["q4", "例 1 步行比", `${p}-q04`],
       ["pdf", "原稿 pp.58–61", `${p}-pdf-01`],
     ]),
     blocks: [
@@ -653,7 +664,9 @@ function buildP4() {
         subtitle: "6:16 公交车、24 千米两班学生",
       },
       inventoryQuestion("shuliang-c6-p4-q01"),
+      inventoryQuestion("shuliang-c6-p4-q03"),
       inventoryQuestion("shuliang-c6-p4-q02"),
+      inventoryQuestion("shuliang-c6-p4-q04"),
       {
         id: block(p, 10),
         type: "tip",

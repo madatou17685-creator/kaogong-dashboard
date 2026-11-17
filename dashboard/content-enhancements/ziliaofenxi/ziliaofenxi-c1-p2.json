@@ -1,0 +1,452 @@
+{
+  "pageId": "ziliaofenxi-c1-p2",
+  "operations": [
+    {
+      "op": "pageUpdate",
+      "set": {
+        "intro": [
+          [
+            {
+              "text": "本节把基期、现期、增量、同比、环比这几个词对齐到同一条时间轴上。先修：无，属于第一章概念起点。学完你能：① 看到题目先锁定基期和现期；② 分清同比与环比的基期；③ 用「现期−基期」处理正负增量。预计 10 分钟。"
+            }
+          ]
+        ]
+      }
+    },
+    {
+      "op": "insertAfter",
+      "blockId": "ziliaofenxi-c1-p2-b1",
+      "blocks": [
+        {
+          "id": "ziliaofenxi-c1-p2-sc1",
+          "type": "source-compare",
+          "title": "四个基本量其实是一条等式",
+          "leftTitle": "讲义原文",
+          "rightTitle": "本站拆解",
+          "quotes": [
+            {
+              "sourceName": "小P 讲义",
+              "sourceKind": "primary",
+              "locator": "本页 · 基期值与现期值第 1 条",
+              "text": "基期值：特定对象在以前某个时间点下的数值。它是被拿来比较的旧值。",
+              "note": "基期是「被比较的旧值」，不是任意上一年。"
+            },
+            {
+              "sourceName": "小P 讲义",
+              "sourceKind": "primary",
+              "locator": "本页 · 基期值与现期值第 3 条",
+              "text": "研究同一个对象的变化，必须保证对象一致。",
+              "note": "对象一致是基期、现期可减的前提。"
+            },
+            {
+              "sourceName": "小P 讲义",
+              "sourceKind": "primary",
+              "locator": "本页 · 环比常见时间跨度第 4 条",
+              "text": "全年通常直接使用同比表述。若全年往前推一年，实际与同比一致。",
+              "note": "年度数据里同比与环比往往重合。"
+            }
+          ],
+          "ourReading": [
+            [
+              {
+                "text": "基期、现期、增量、增速不是四个孤立名词，而是同一条等式：现期=基期+增量，增速=增量÷基期。只要知道其中两个量，另外两个就能推出来；同比、环比只是换了一个基期。"
+              }
+            ],
+            [
+              {
+                "text": "「增长量」带符号，正表示增加、负表示减少；它与后面说的「变化量」（取绝对值）不是一回事。读题时先锁定对象和时间，再决定基期是上年同期还是上一个连续周期。"
+              }
+            ]
+          ],
+          "difference": [
+            [
+              {
+                "text": "讲义逐条定义概念，实战应把定义压缩成一个动作：先在题干圈出时间和对象，再回材料找同一口径的两个数。概念题失分通常不是不会算，而是主体或时间换了却没有发现。"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "op": "insertAfter",
+      "blockId": "ziliaofenxi-c1-p2-sc1",
+      "blocks": [
+        {
+          "id": "ziliaofenxi-c1-p2-method-boundary",
+          "type": "table",
+          "title": "同比、环比与增量的口径边界",
+          "columns": [
+            "情形",
+            "首选",
+            "为什么",
+            "注意"
+          ],
+          "rows": [
+            [
+              "出现「同比」",
+              "找上年同期",
+              "消除季节因素",
+              "不是上一年全年"
+            ],
+            [
+              "出现「环比」",
+              "找上一个连续周期",
+              "看短期变化",
+              "月、季、半年要对应"
+            ],
+            [
+              "全年数据",
+              "按同比处理",
+              "年度无季节错位",
+              "先确认题干表述"
+            ],
+            [
+              "增量正负",
+              "现期−基期",
+              "可为负，表示减少",
+              "不要默认取绝对值"
+            ],
+            [
+              "只给现期和增速",
+              "先求基期",
+              "不能直接用现期乘增速",
+              "见 1.5 的公式"
+            ],
+            [
+              "对象范围不一致",
+              "先统一口径",
+              "人均、总额不能混",
+              "主体和定语一起看"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "op": "insertAfter",
+      "blockId": "ziliaofenxi-c1-p2-b6",
+      "blocks": [
+        {
+          "id": "ziliaofenxi-c1-p2-sd1",
+          "type": "step-drill",
+          "title": "跟做：2012—2015 固定资产投资增量",
+          "intro": [
+            [
+              {
+                "text": "逐年用「本年−上年」求增量，再比较四个差值，不要看柱子的斜率。"
+              }
+            ]
+          ],
+          "steps": [
+            {
+              "id": "s1",
+              "prompt": "同比增长量的算法是？",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "上年值−本年值",
+                  "note": "方向反了，会得到负的增量。",
+                  "noteTone": "negative"
+                },
+                {
+                  "key": "B",
+                  "text": "本年值÷上年值",
+                  "note": "这是倍数，不是增量。",
+                  "noteTone": "negative"
+                },
+                {
+                  "key": "C",
+                  "text": "本年值−上年值",
+                  "note": "现期减基期，得到带符号的增量。",
+                  "noteTone": "positive"
+                },
+                {
+                  "key": "D",
+                  "text": "上年值÷本年值",
+                  "note": "既不是增量也不是增速。",
+                  "noteTone": "negative"
+                }
+              ],
+              "answer": "C",
+              "explanation": [
+                [
+                  {
+                    "text": "增长量=现期值−基期值，也就是本年值减上年值。"
+                  }
+                ]
+              ]
+            },
+            {
+              "id": "s2",
+              "prompt": "2012 年同比增量约为？",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "7.0 万",
+                  "note": "这是 2013 年增量。",
+                  "noteTone": "negative"
+                },
+                {
+                  "key": "B",
+                  "text": "6.8 万",
+                  "note": "这是 2014 年增量。",
+                  "noteTone": "negative"
+                },
+                {
+                  "key": "C",
+                  "text": "5.0 万",
+                  "note": "这是 2015 年增量。",
+                  "noteTone": "negative"
+                },
+                {
+                  "key": "D",
+                  "text": "6.3 万",
+                  "note": "374600−311400=63200，约 6.3 万。",
+                  "noteTone": "positive"
+                }
+              ],
+              "answer": "D",
+              "explanation": [
+                [
+                  {
+                    "text": "374600−311400=63200，约 6.3 万。"
+                  }
+                ]
+              ]
+            },
+            {
+              "id": "s3",
+              "prompt": "2013 年同比增量约为？",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "7.0 万",
+                  "note": "444000−374000=70000。",
+                  "noteTone": "positive"
+                },
+                {
+                  "key": "B",
+                  "text": "6.3 万",
+                  "note": "这是 2012 年增量。",
+                  "noteTone": "negative"
+                },
+                {
+                  "key": "C",
+                  "text": "6.8 万",
+                  "note": "这是 2014 年增量。",
+                  "noteTone": "negative"
+                },
+                {
+                  "key": "D",
+                  "text": "5.0 万",
+                  "note": "这是 2015 年增量。",
+                  "noteTone": "negative"
+                }
+              ],
+              "answer": "A",
+              "explanation": [
+                [
+                  {
+                    "text": "444000−374000=70000，约 7.0 万。"
+                  }
+                ]
+              ]
+            },
+            {
+              "id": "s4",
+              "prompt": "2014 年同比增量约为？",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "7.0 万",
+                  "note": "这是 2013 年增量。",
+                  "noteTone": "negative"
+                },
+                {
+                  "key": "B",
+                  "text": "6.8 万",
+                  "note": "512000−444000=68000。",
+                  "noteTone": "positive"
+                },
+                {
+                  "key": "C",
+                  "text": "6.3 万",
+                  "note": "这是 2012 年增量。",
+                  "noteTone": "negative"
+                },
+                {
+                  "key": "D",
+                  "text": "5.0 万",
+                  "note": "这是 2015 年增量。",
+                  "noteTone": "negative"
+                }
+              ],
+              "answer": "B",
+              "explanation": [
+                [
+                  {
+                    "text": "512000−444000=68000，约 6.8 万。"
+                  }
+                ]
+              ]
+            },
+            {
+              "id": "s5",
+              "prompt": "四个年份中，同比增量最大的是？",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "2012 年",
+                  "note": "增量约 6.3 万。",
+                  "noteTone": "negative"
+                },
+                {
+                  "key": "B",
+                  "text": "2014 年",
+                  "note": "增量约 6.8 万。",
+                  "noteTone": "negative"
+                },
+                {
+                  "key": "C",
+                  "text": "2013 年",
+                  "note": "增量约 7.0 万，四项最大。",
+                  "noteTone": "positive"
+                },
+                {
+                  "key": "D",
+                  "text": "2015 年",
+                  "note": "增量约 5.0 万，最小。",
+                  "noteTone": "negative"
+                }
+              ],
+              "answer": "C",
+              "explanation": [
+                [
+                  {
+                    "text": "四个增量约为 6.3 万、7.0 万、6.8 万、5.0 万，2013 年最大。注意原题选项顺序不同，原题选 C。"
+                  }
+                ]
+              ]
+            }
+          ],
+          "summary": [
+            [
+              {
+                "text": "同比增量逐年做差；柱高差才是增量，柱子的斜率不能代替增速。"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "op": "insertAfter",
+      "blockId": "ziliaofenxi-c1-p2-sd1",
+      "blocks": [
+        {
+          "id": "ziliaofenxi-c1-p2-ci1",
+          "type": "calc-input",
+          "title": "估算：2013 年固定资产投资增量",
+          "prompt": "2013 年我国社会固定资产投资 444000 亿元，2012 年为 374000 亿元。2013 年同比增量约为多少亿元？",
+          "unit": "亿元",
+          "answerValue": 70000,
+          "tolerance": 3000,
+          "hint": "直接用 2013 年减 2012 年。",
+          "explanation": [
+            [
+              {
+                "text": "444000−374000=70000，即约 7.0 万亿元。"
+              }
+            ]
+          ],
+          "source": "估算练习·据本页数据"
+        }
+      ]
+    },
+    {
+      "op": "update",
+      "blockId": "ziliaofenxi-c1-p2-b6",
+      "set": {
+        "options": [
+          {
+            "key": "A",
+            "text": [
+              {
+                "text": "2012 年"
+              }
+            ],
+            "note": "2012 年增量约 6.3 万，小于 2013 年的约 7.0 万。",
+            "noteTone": "negative"
+          },
+          {
+            "key": "B",
+            "text": [
+              {
+                "text": "2014 年"
+              }
+            ],
+            "note": "2014 年增量约 6.8 万，小于 2013 年。",
+            "noteTone": "negative"
+          },
+          {
+            "key": "C",
+            "text": [
+              {
+                "text": "2013 年"
+              }
+            ],
+            "note": "2013 年增量 444000−374000=70000，约 7.0 万，四项最大。",
+            "noteTone": "positive"
+          },
+          {
+            "key": "D",
+            "text": [
+              {
+                "text": "2015 年"
+              }
+            ],
+            "note": "2015 年增量约 5.0 万，四项最小。",
+            "noteTone": "negative"
+          }
+        ]
+      }
+    },
+    {
+      "op": "navInsert",
+      "after": "ziliaofenxi-c1-p2-nav-1",
+      "item": {
+        "id": "ziliaofenxi-c1-p2-nav-sc1",
+        "label": "来源对照",
+        "targetBlockId": "ziliaofenxi-c1-p2-sc1"
+      }
+    },
+    {
+      "op": "navInsert",
+      "after": "ziliaofenxi-c1-p2-nav-sc1",
+      "item": {
+        "id": "ziliaofenxi-c1-p2-nav-mb",
+        "label": "方法怎么选",
+        "targetBlockId": "ziliaofenxi-c1-p2-method-boundary"
+      }
+    },
+    {
+      "op": "navInsert",
+      "after": "ziliaofenxi-c1-p2-nav-4",
+      "item": {
+        "id": "ziliaofenxi-c1-p2-nav-sd1",
+        "label": "跟做",
+        "targetBlockId": "ziliaofenxi-c1-p2-sd1"
+      }
+    },
+    {
+      "op": "navInsert",
+      "after": "ziliaofenxi-c1-p2-nav-sd1",
+      "item": {
+        "id": "ziliaofenxi-c1-p2-nav-ci1",
+        "label": "估算填空",
+        "targetBlockId": "ziliaofenxi-c1-p2-ci1"
+      }
+    }
+  ]
+}

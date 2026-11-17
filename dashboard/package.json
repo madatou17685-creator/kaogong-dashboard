@@ -33,6 +33,7 @@
     "crawl:tutorial": "node --experimental-strip-types scripts/crawl-yanyu.ts",
     "tutorial:build": "node --experimental-strip-types scripts/tutorial-build.ts",
     "tutorial:patch": "node --experimental-strip-types scripts/apply-content-patches.ts",
+    "tutorial:enhance": "node --experimental-strip-types scripts/apply-tutorial-enhancements.ts",
     "tutorial:verify": "node --experimental-strip-types scripts/verify-tutorial.ts",
     "a11y": "node --experimental-strip-types scripts/a11y.ts",
     "a11y:touch": "node --experimental-strip-types scripts/check-touch-targets.ts",
@@ -64,7 +65,8 @@
     "suansuan:build": "node --experimental-strip-types scripts/build-suansuan.ts",
     "shenlun:bank:build": "node --experimental-strip-types scripts/build-shenlun-bank.ts",
     "e2e:suansuan": "node --experimental-strip-types scripts/e2e-suansuan.ts",
-    "check:tutorial-responsive": "node --experimental-strip-types scripts/check-tutorial-responsive.ts"
+    "check:tutorial-responsive": "node --experimental-strip-types scripts/check-tutorial-responsive.ts",
+    "e2e:shuliang-drills": "node --experimental-strip-types scripts/e2e-shuliang-drills.ts"
   },
   "devDependencies": {
     "sharp": "0.35.5"

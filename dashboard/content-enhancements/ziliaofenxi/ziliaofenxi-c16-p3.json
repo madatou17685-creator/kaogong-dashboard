@@ -1,0 +1,529 @@
+{
+  "pageId": "ziliaofenxi-c16-p3",
+  "operations": [
+    {
+      "op": "pageUpdate",
+      "set": {
+        "intro": [
+          [
+            {
+              "text": "本节解决「混合题什么时候才需要拉平增长率」。先修：7.1 混合定量、6.x 基期比补正。学完你能：① 按定性→现期比→代入→拉平的顺序选方法；② 只给整体和一部分时，拉平后再作差求另一部分增速；③ 判断拉平是否值得。预计 10 分钟。"
+            }
+          ],
+          [
+            {
+              "text": "拉平不是混合题的第一步，而是最后一道保险。90% 以上的混合题靠范围、现期比或代入就能解决；只有选项很近、增速差很大、现期比明显不稳时，才值得把整体或部分拉到同一增速。"
+            }
+          ]
+        ]
+      }
+    },
+    {
+      "op": "insertAfter",
+      "blockId": "c16-p3-core",
+      "blocks": [
+        {
+          "id": "ziliaofenxi-c16-p3-sc1",
+          "type": "source-compare",
+          "title": "讲义为什么把拉平叫「保险杠」",
+          "leftTitle": "讲义原文",
+          "rightTitle": "本站拆解",
+          "quotes": [
+            {
+              "sourceName": "小P 讲义",
+              "sourceKind": "primary",
+              "locator": "本页 · 本节重点第 1 条",
+              "text": "拉平的作用是统一增速，使现期量比例可以代表基期量比例。",
+              "note": "拉平的唯一目的就是恢复基期比例。"
+            },
+            {
+              "sourceName": "小P 讲义",
+              "sourceKind": "primary",
+              "locator": "本页 · 本节重点第 2 条",
+              "text": "拉平适合选项接近、增速差大、现期比不稳的题。",
+              "note": "三个条件同时成立才值得拉平。"
+            },
+            {
+              "sourceName": "小P 讲义",
+              "sourceKind": "primary",
+              "locator": "本页 · 90% 以上混合题不需要拉平第 4 条",
+              "text": "一上来就拉平会浪费时间，也容易把简单题做复杂。",
+              "note": "拉平是兜底，不是起手式。"
+            }
+          ],
+          "ourReading": [
+            [
+              {
+                "text": "拉平的数学作用是把两个对象乘以同一个系数，使「现期比」与「基期比」只差一个可抵消的常数。它不改变对象之间的真实关系，只改变你看到的比例，所以拉平后仍要按原公式还原。"
+              }
+            ],
+            [
+              {
+                "text": "只给整体和一部分时，另一部分无法直接算。此时先把整体拉到已知部分的增速，作差得到同口径的另一部分，再用距离反比或直接除求它的增速。中间得到的「同口径差」不是基期差，不能再除一次。"
+              }
+            ]
+          ],
+          "difference": [
+            [
+              {
+                "text": "讲义把拉平放在「需要精算」一档；实战还可以用代入法替代：剩两个选项时，带一个中间值算距离比，若要求的分母比与现期量级明显不符，就直接排除，往往比拉平更快。"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "op": "insertAfter",
+      "blockId": "ziliaofenxi-c16-p3-sc1",
+      "blocks": [
+        {
+          "id": "ziliaofenxi-c16-p3-mb",
+          "type": "table",
+          "title": "混合与拉平：四档方法的选择边界",
+          "columns": [
+            "情形",
+            "首选",
+            "为什么",
+            "注意"
+          ],
+          "rows": [
+            [
+              "选项已被范围排掉",
+              "定性",
+              "不必计算",
+              "先看混合值落在哪两端之间"
+            ],
+            [
+              "增速差小、选项距离大",
+              "现期比近似",
+              "误差不足以翻盘",
+              "近似后仍要核对选项"
+            ],
+            [
+              "剩两个选项、比例悬殊",
+              "代入验证",
+              "带一个值即可排除",
+              "看要求的分母比是否合理"
+            ],
+            [
+              "增速差大、选项接近",
+              "拉平增长率",
+              "需要更可靠的基期比",
+              "三条件同时成立才用"
+            ],
+            [
+              "只给整体和一部分",
+              "拉平整体到部分增速再作差",
+              "另一部分无法直接算",
+              "中间差不是基期差"
+            ],
+            [
+              "对象多、精度要求高",
+              "直接算增量或基期",
+              "层层混合误差会累积",
+              "别为了套方法硬拉"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "op": "insertAfter",
+      "blockId": "c16-p3-xinjiang-intro-example",
+      "blocks": [
+        {
+          "id": "ziliaofenxi-c16-p3-sd1",
+          "type": "step-drill",
+          "title": "跟做：新疆外贸进口增速（拉平复盘）",
+          "intro": [
+            [
+              {
+                "text": "这题只给整体和出口，求进口增速。先拉平整体，再作差，最后用距离反比或直接除。"
+              }
+            ]
+          ],
+          "steps": [
+            {
+              "id": "s1",
+              "prompt": "进口现期值是多少？",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "120 亿元",
+                  "note": "这是拉平后的同口径进口量。",
+                  "noteTone": "negative"
+                },
+                {
+                  "key": "B",
+                  "text": "96 亿元",
+                  "note": "680.7−584.7=96。",
+                  "noteTone": "positive"
+                },
+                {
+                  "key": "C",
+                  "text": "584.7 亿元",
+                  "note": "这是出口现期。",
+                  "noteTone": "negative"
+                },
+                {
+                  "key": "D",
+                  "text": "680.7 亿元",
+                  "note": "这是进出口总值。",
+                  "noteTone": "negative"
+                }
+              ],
+              "answer": "B",
+              "explanation": [
+                [
+                  {
+                    "text": "进口=总值−出口=680.7−584.7=96 亿元。"
+                  }
+                ]
+              ]
+            },
+            {
+              "id": "s2",
+              "prompt": "能否直接用 96:584.7 当作出口与进口的基期比？",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "能，因为都是现期值",
+                  "note": "现期比只有在增速相同时才等于基期比。",
+                  "noteTone": "negative"
+                },
+                {
+                  "key": "B",
+                  "text": "能，只要选项差距大",
+                  "note": "选项差距大只能容忍误差，不能消除口径差。",
+                  "noteTone": "negative"
+                },
+                {
+                  "key": "C",
+                  "text": "不能，出口 86.9% 与总值 80.3% 增速不同",
+                  "note": "现期比与基期比不一致，需要先拉平。",
+                  "noteTone": "positive"
+                },
+                {
+                  "key": "D",
+                  "text": "不能，因为缺少进口增速",
+                  "note": "进口增速正是要求的量。",
+                  "noteTone": "negative"
+                }
+              ],
+              "answer": "C",
+              "explanation": [
+                [
+                  {
+                    "text": "整体与出口增速不同，96 与 584.7 的现期比不能直接代表基期比，要先把整体拉到出口增速。"
+                  }
+                ]
+              ]
+            },
+            {
+              "id": "s3",
+              "prompt": "把整体 80.3% 拉到出口 86.9%，补正率约为？",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "6.6%",
+                  "note": "这是两个增速的百分点差。",
+                  "noteTone": "negative"
+                },
+                {
+                  "key": "B",
+                  "text": "8.2%",
+                  "note": "把 6.6% 又多除了 0.8。",
+                  "noteTone": "negative"
+                },
+                {
+                  "key": "C",
+                  "text": "86.9%",
+                  "note": "这是出口原增速。",
+                  "noteTone": "negative"
+                },
+                {
+                  "key": "D",
+                  "text": "3.7%",
+                  "note": "(86.9%−80.3%)÷1.803≈3.66%。",
+                  "noteTone": "positive"
+                }
+              ],
+              "answer": "D",
+              "explanation": [
+                [
+                  {
+                    "text": "补正率=(86.9%−80.3%)/(1+80.3%)=6.6%/1.803≈3.66%，约 3.7%。"
+                  }
+                ]
+              ]
+            },
+            {
+              "id": "s4",
+              "prompt": "整体补约 3.7% 后约 705 亿元，同口径进口约为？",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "120 亿元",
+                  "note": "705−584.7≈120。",
+                  "noteTone": "positive"
+                },
+                {
+                  "key": "B",
+                  "text": "96 亿元",
+                  "note": "这是未拉平的现期进口。",
+                  "noteTone": "negative"
+                },
+                {
+                  "key": "C",
+                  "text": "312.9 亿元",
+                  "note": "这是出口基期。",
+                  "noteTone": "negative"
+                },
+                {
+                  "key": "D",
+                  "text": "377.5 亿元",
+                  "note": "这是总值基期。",
+                  "noteTone": "negative"
+                }
+              ],
+              "answer": "A",
+              "explanation": [
+                [
+                  {
+                    "text": "680.7×1.0366≈705，705−584.7≈120 亿元。"
+                  }
+                ]
+              ]
+            },
+            {
+              "id": "s5",
+              "prompt": "同口径下出口:进口的基期比约为？",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "1:1",
+                  "note": "584.7 与 120 相差近 5 倍。",
+                  "noteTone": "negative"
+                },
+                {
+                  "key": "B",
+                  "text": "4.9:1",
+                  "note": "584.7:120≈4.87:1。",
+                  "noteTone": "positive"
+                },
+                {
+                  "key": "C",
+                  "text": "2:1",
+                  "note": "低估出口占比。",
+                  "noteTone": "negative"
+                },
+                {
+                  "key": "D",
+                  "text": "10:1",
+                  "note": "高估约一倍。",
+                  "noteTone": "negative"
+                }
+              ],
+              "answer": "B",
+              "explanation": [
+                [
+                  {
+                    "text": "584.7÷120≈4.87，约 4.9:1。"
+                  }
+                ]
+              ]
+            },
+            {
+              "id": "s6",
+              "prompt": "进口增速约为？",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "26%",
+                  "note": "把 96 当基期直接算会得到 25%，漏了还原。",
+                  "noteTone": "negative"
+                },
+                {
+                  "key": "B",
+                  "text": "32%",
+                  "note": "同样没有还原进口基期。",
+                  "noteTone": "negative"
+                },
+                {
+                  "key": "C",
+                  "text": "48%",
+                  "note": "96÷64.7−1≈48.4%。",
+                  "noteTone": "positive"
+                },
+                {
+                  "key": "D",
+                  "text": "56%",
+                  "note": "高估，要求进口基期约 61.5。",
+                  "noteTone": "negative"
+                }
+              ],
+              "answer": "C",
+              "explanation": [
+                [
+                  {
+                    "text": "总值基期 680.7÷1.803≈377.5，出口基期 584.7÷1.869≈312.8，进口基期≈64.7；进口增速≈(96−64.7)÷64.7≈48.4%。"
+                  }
+                ]
+              ]
+            }
+          ],
+          "summary": [
+            [
+              {
+                "text": "只给整体和一部分：拉平整体 → 作差得另一部分同口径量 → 用基期比反推进口增速。中间差不是最终答案。"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "op": "insertAfter",
+      "blockId": "ziliaofenxi-c16-p3-sd1",
+      "blocks": [
+        {
+          "id": "ziliaofenxi-c16-p3-ci1",
+          "type": "calc-input",
+          "title": "估算：2023 年一季度新疆进口增速",
+          "prompt": "2023 年一季度新疆外贸进出口总值 680.7 亿元、增长 80.3%，其中出口 584.7 亿元、增长 86.9%。进口同比增速约为多少？",
+          "unit": "%",
+          "answerValue": 48.4,
+          "tolerance": 1.5,
+          "hint": "先求总值基期和出口基期，相减得进口基期。",
+          "explanation": [
+            [
+              {
+                "text": "总值基期=680.7÷1.803≈377.5，出口基期=584.7÷1.869≈312.8，进口基期≈64.7；进口现期=680.7−584.7=96；增速≈(96−64.7)÷64.7≈48.4%。"
+              }
+            ]
+          ],
+          "source": "本页练习·来源待考"
+        },
+        {
+          "id": "ziliaofenxi-c16-p3-ci2",
+          "type": "calc-input",
+          "title": "估算：2023 年牛羊禽肉产量增速",
+          "prompt": "2023 年猪牛羊禽肉产量 2.4 万吨、增长 31.5%，其中猪肉 2.2 万吨、增长 40.0%。牛羊禽肉产量同比增速约为多少？",
+          "unit": "%",
+          "answerValue": -21.2,
+          "tolerance": 0.9,
+          "hint": "牛羊禽肉现期只有 0.2 万吨，先求两部分基期再相减。",
+          "explanation": [
+            [
+              {
+                "text": "总量基期=2.4÷1.315≈1.825，猪肉基期=2.2÷1.4≈1.571，牛羊禽肉基期≈0.254；现期=0.2；增速≈(0.2−0.254)÷0.254≈-21.2%。"
+              }
+            ]
+          ],
+          "source": "本页真题·2024 江苏泰州（数值取自题干）"
+        }
+      ]
+    },
+    {
+      "op": "update",
+      "blockId": "c16-p3-xinjiang-intro-example",
+      "set": {
+        "options": [
+          {
+            "key": "A",
+            "text": "26%",
+            "note": "把进口现期 96 当基期直接估，漏了还原进口基期。",
+            "noteTone": "negative"
+          },
+          {
+            "key": "B",
+            "text": "32%",
+            "note": "同样没有还原进口基期 64.7 亿元。",
+            "noteTone": "negative"
+          },
+          {
+            "key": "C",
+            "text": "48%",
+            "note": "(96−64.7)÷64.7≈48.4%，落在本项。",
+            "noteTone": "positive"
+          },
+          {
+            "key": "D",
+            "text": "56%",
+            "note": "高估；若为 56%，进口基期应约 61.5 亿元。",
+            "noteTone": "negative"
+          }
+        ]
+      }
+    },
+    {
+      "op": "update",
+      "blockId": "c16-p3-complete-meat-example",
+      "set": {
+        "options": [
+          {
+            "key": "A",
+            "text": "增长了21.3%",
+            "note": "牛羊禽肉现期 0.2 小于基期 0.254，方向应为下降。",
+            "noteTone": "negative"
+          },
+          {
+            "key": "B",
+            "text": "下降了21.3%",
+            "note": "0.2÷0.2537−1≈-21.2%，最接近本项。",
+            "noteTone": "positive"
+          },
+          {
+            "key": "C",
+            "text": "增长了27.0%",
+            "note": "方向错，27% 是猪肉与整体增速差的量级。",
+            "noteTone": "negative"
+          },
+          {
+            "key": "D",
+            "text": "下降了27.0%",
+            "note": "降幅高估，实际约 21.2%。",
+            "noteTone": "negative"
+          }
+        ]
+      }
+    },
+    {
+      "op": "navInsert",
+      "after": "ziliaofenxi-c16-p3-nav-1",
+      "item": {
+        "id": "ziliaofenxi-c16-p3-nav-sc1",
+        "label": "来源对照",
+        "targetBlockId": "ziliaofenxi-c16-p3-sc1"
+      }
+    },
+    {
+      "op": "navInsert",
+      "after": "ziliaofenxi-c16-p3-nav-sc1",
+      "item": {
+        "id": "ziliaofenxi-c16-p3-nav-mb",
+        "label": "方法怎么选",
+        "targetBlockId": "ziliaofenxi-c16-p3-mb"
+      }
+    },
+    {
+      "op": "navInsert",
+      "after": "ziliaofenxi-c16-p3-nav-3",
+      "item": {
+        "id": "ziliaofenxi-c16-p3-nav-sd1",
+        "label": "跟做",
+        "targetBlockId": "ziliaofenxi-c16-p3-sd1"
+      }
+    },
+    {
+      "op": "navInsert",
+      "after": "ziliaofenxi-c16-p3-nav-sd1",
+      "item": {
+        "id": "ziliaofenxi-c16-p3-nav-ci1",
+        "label": "估算填空",
+        "targetBlockId": "ziliaofenxi-c16-p3-ci1"
+      }
+    }
+  ]
+}

@@ -13,7 +13,7 @@
     ],
     [
       {
-        "text": "这一页用 7 人排队、8 人合唱、11 人翻译三道题，练「选位置」和「按单面手分类」。"
+        "text": "这一页用 7 道题：7 人排队、8 人合唱、11 人翻译，再加礼物、圆桌握手、足球亚军、篮球队四道循环赛题，练「选位置」「按单面手分类」和握手定理。"
       }
     ]
   ],
@@ -44,6 +44,26 @@
         "id": "shuliang-c11-p1-nav-q3",
         "label": "例 1 翻译",
         "targetBlockId": "shuliang-c11-p1-q03"
+      },
+      {
+        "id": "shuliang-c11-p1-nav-q4",
+        "label": "例 1 互送礼物",
+        "targetBlockId": "shuliang-c11-p1-q04"
+      },
+      {
+        "id": "shuliang-c11-p1-nav-q5",
+        "label": "例 2 圆桌握手",
+        "targetBlockId": "shuliang-c11-p1-q05"
+      },
+      {
+        "id": "shuliang-c11-p1-nav-q6",
+        "label": "例 3 足球亚军",
+        "targetBlockId": "shuliang-c11-p1-q06"
+      },
+      {
+        "id": "shuliang-c11-p1-nav-q7",
+        "label": "例 4 篮球队",
+        "targetBlockId": "shuliang-c11-p1-q07"
       },
       {
         "id": "shuliang-c11-p1-nav-pdf",
@@ -365,6 +385,290 @@
         [
           {
             "text": "易错点：双语人员只能去一个岗位；分类要不重不漏。"
+          }
+        ]
+      ],
+      "showAnalysisToggle": true,
+      "defaultShowAnalysis": false
+    },
+    {
+      "id": "shuliang-c11-p1-q04",
+      "type": "example-reveal",
+      "source": "例 1 · 原稿 p.109",
+      "title": "互送礼物 90 件：不除 2",
+      "isRealQuestion": true,
+      "wrongNotebookEligible": false,
+      "stem": "在一次同学聚会中，每两名同学之间都互送了一件礼物，所有同学共送了 90 件礼物，共有（）名同学参加了这次聚会。",
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "45 人"
+            }
+          ],
+          "note": "把 90 当成握手次数又除了 2。",
+          "noteTone": "negative"
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "30 人"
+            }
+          ],
+          "note": "n(n−1)=90 解成 30。",
+          "noteTone": "negative"
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "9 人"
+            }
+          ],
+          "note": "把 90 开方。",
+          "noteTone": "negative"
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "10 人"
+            }
+          ]
+        }
+      ],
+      "answer": "D",
+      "answerVerified": true,
+      "answerSource": "解析原文+复算",
+      "analysis": [
+        [
+          {
+            "text": "破题点：互送礼物有方向，A 送 B 与 B 送 A 是两件，所以用 n(n−1)，不除 2。"
+          }
+        ],
+        [
+          {
+            "text": "列式：n(n−1)=90 → n=10。"
+          }
+        ],
+        [
+          {
+            "text": "易错点：握手要除 2，送礼不除 2；每人送 n−1 件，共 n(n−1) 件。"
+          }
+        ]
+      ],
+      "showAnalysisToggle": true,
+      "defaultShowAnalysis": false
+    },
+    {
+      "id": "shuliang-c11-p1-q05",
+      "type": "example-reveal",
+      "source": "例 2 · 原稿 p.109",
+      "title": "圆桌不相邻握手 170 次",
+      "isRealQuestion": true,
+      "wrongNotebookEligible": false,
+      "stem": "某公司举办新年联欢会，游戏节目上要求所有人排开并围成一个圆，且每人需与其不相邻的人之间彼此握手。若此游戏中共握手 170 次，则参加联欢会共有（）人。",
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "17 人"
+            }
+          ],
+          "note": "把 n(n−3)=170 直接开方。",
+          "noteTone": "negative"
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "20 人"
+            }
+          ]
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "34 人"
+            }
+          ],
+          "note": "忘了除 2。",
+          "noteTone": "negative"
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "40 人"
+            }
+          ],
+          "note": "把 n−2 当成 n−3。",
+          "noteTone": "negative"
+        }
+      ],
+      "answer": "B",
+      "answerVerified": true,
+      "answerSource": "解析原文+复算",
+      "analysis": [
+        [
+          {
+            "text": "破题点：圆桌上每人有两个相邻的人，能握手的是 n−3 人；每两人握一次，握手次数要除 2。"
+          }
+        ],
+        [
+          {
+            "text": "列式：n(n−3)/2=170 → n(n−3)=340；代入选项，20×17=340，所以 n=20。"
+          }
+        ],
+        [
+          {
+            "text": "易错点：不相邻是 n−3，不是 n−2；握手是两两配对，要除 2。"
+          }
+        ]
+      ],
+      "showAnalysisToggle": true,
+      "defaultShowAnalysis": false
+    },
+    {
+      "id": "shuliang-c11-p1-q06",
+      "type": "example-reveal",
+      "source": "例 3 · 原稿 p.109",
+      "title": "5 队单循环 25 分：亚军几分",
+      "isRealQuestion": true,
+      "wrongNotebookEligible": false,
+      "stem": "有 5 支足球队进行单循环比赛，每场比赛胜者得 3 分，负者不得分，平局双方各得 1 分。比赛结束后，若 5 支球队的总得分为 25 分，冠军得 12 分，则亚军得（ ）。",
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "5 分"
+            }
+          ]
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "6 分"
+            }
+          ],
+          "note": "把冠军的 4 场胜负算成平局。",
+          "noteTone": "negative"
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "7 分"
+            }
+          ],
+          "note": "多算了一场平局。",
+          "noteTone": "negative"
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "8 分"
+            }
+          ],
+          "note": "把亚军当成全胜。",
+          "noteTone": "negative"
+        }
+      ],
+      "answer": "A",
+      "answerVerified": true,
+      "answerSource": "解析原文+复算",
+      "analysis": [
+        [
+          {
+            "text": "破题点：5 队单循环共 C(5,2)=10 场；先由总分判断胜负局与平局各几场，再排冠军与其余四队的得分。"
+          }
+        ],
+        [
+          {
+            "text": "列式：全平 10×2=20 分，实际 25 分，多 5 分 → 5 场胜负局、5 场平局。冠军 12 分 =4 场全胜，且这 4 场都是胜负局；其余 4 队之间 6 场中只有 1 场胜负、5 场平局。亚军 = 胜者 3 分 + 2 场平局 2 分 =5 分。"
+          }
+        ],
+        [
+          {
+            "text": "易错点：冠军 4 场全胜已经用掉 4 场胜负局；其余 4 队之间只剩 1 场胜负局，不是 5 场。"
+          }
+        ]
+      ],
+      "showAnalysisToggle": true,
+      "defaultShowAnalysis": false
+    },
+    {
+      "id": "shuliang-c11-p1-q07",
+      "type": "example-reveal",
+      "source": "例 4 · 原稿 pp.109–110",
+      "title": "A/B/C/D 篮球队：D 赛几场",
+      "isRealQuestion": true,
+      "wrongNotebookEligible": false,
+      "stem": "A、B、C、D 四支球队开展篮球比赛，每两个队之间都要比赛 1 场，已知 A 队已比赛了 3 场，B 队已比赛了 2 场，C 队已比赛了 1 场，D 队已比赛了几场？",
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "3 场"
+            }
+          ],
+          "note": "把 D 当成和 A/B/C 都比过。",
+          "noteTone": "negative"
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "2 场"
+            }
+          ]
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "1 场"
+            }
+          ],
+          "note": "只看到 C 只比 1 场。",
+          "noteTone": "negative"
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "0 场"
+            }
+          ],
+          "note": "以为 D 没比赛。",
+          "noteTone": "negative"
+        }
+      ],
+      "answer": "B",
+      "answerVerified": true,
+      "answerSource": "解析原文+复算",
+      "analysis": [
+        [
+          {
+            "text": "破题点：A 赛 3 场 → A 与 B、C、D 都赛过；C 只赛 1 场 → C 只与 A 赛过，没与 B、D 赛；B 赛 2 场 → B 与 A、D 赛过。"
+          }
+        ],
+        [
+          {
+            "text": "列式：D 已与 A、B 赛过，共 2 场。"
+          }
+        ],
+        [
+          {
+            "text": "易错点：C 的 1 场就是与 A，不能再算给 B/D；每场比赛同时给两队各记 1 场。"
           }
         ]
       ],

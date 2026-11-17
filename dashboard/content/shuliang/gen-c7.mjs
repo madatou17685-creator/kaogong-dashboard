@@ -33,14 +33,20 @@ function buildP1() {
     accessible: true,
     intro: rt(
       "浓度问题只有三个量：溶质、溶液、浓度。浓度=溶质÷溶液；蒸发或加水时溶质不变，所以浓度与溶液质量成反比。",
-      "这一页用杀虫剂、等量蒸发、水母盐渍三道题，把「不变量是溶质」这件事练熟。",
+      "这一页用 9 道题：杀虫剂、等量蒸发、水母盐渍，再加等量加水、加盐、海水养殖和两次混合，把「不变量是谁」这件事练熟。",
     ),
     sectionNav: sectionNav(p, [
       ["three", "三要素", block(p, 2)],
       ["invariant", "溶质不变", block(p, 4)],
       ["q1", "例 1 杀虫剂", `${p}-q01`],
       ["q2", "例 2 等量蒸发", `${p}-q02`],
+      ["q4", "例 1 等量加水", `${p}-q04`],
+      ["q5", "例 2 反推原浓度", `${p}-q05`],
       ["q3", "例 3 水母", `${p}-q03`],
+      ["q6", "例 1 海水养殖", `${p}-q06`],
+      ["q7", "例 2 加盐", `${p}-q07`],
+      ["q8", "例 1 蜂蜜水", `${p}-q08`],
+      ["q9", "例 2 两次混合", `${p}-q09`],
       ["pdf", "原稿 pp.62–65", `${p}-pdf-01`],
     ]),
     blocks: [
@@ -136,11 +142,17 @@ function buildP1() {
         id: block(p, 7),
         type: "section-heading",
         title: "二、例题：先找不变量，再列比例",
-        subtitle: "杀虫剂稀释、等量蒸发、水母盐渍",
+        subtitle: "杀虫剂、等量蒸发、加水、加盐、混合",
       },
       inventoryQuestion("shuliang-c7-p1-q01"),
       inventoryQuestion("shuliang-c7-p1-q02"),
+      inventoryQuestion("shuliang-c7-p1-q04"),
+      inventoryQuestion("shuliang-c7-p1-q05"),
       inventoryQuestion("shuliang-c7-p1-q03"),
+      inventoryQuestion("shuliang-c7-p1-q06"),
+      inventoryQuestion("shuliang-c7-p1-q07"),
+      inventoryQuestion("shuliang-c7-p1-q08"),
+      inventoryQuestion("shuliang-c7-p1-q09"),
       {
         id: block(p, 8),
         type: "tip",
@@ -148,7 +160,7 @@ function buildP1() {
         title: "本页易错点",
         content: rt(
           "杀虫剂不能直接用 240÷5；要先按溶质守恒把一桶稀释成 40 公斤。",
-          "等量蒸发浓度不是等差数列；10%→12% 对应溶液 6:5，下一次是 5:4，浓度 15%。水母题不变量是干物质 2 公斤。",
+          "等量蒸发浓度不是等差数列；10%→12% 对应溶液 6:5，下一次是 5:4，浓度 15%。水母题不变量是干物质 2 公斤。等量加水用调和平均数；加盐时溶质和溶液都变；两次混合先算取出量，再算剩余量。",
         ),
       },
       pdfPage(p, 1, 62, "原稿 p.62：浓度三要素、杀虫剂、等量蒸发"),
@@ -179,7 +191,7 @@ function buildP2() {
     accessible: true,
     intro: rt(
       "两种溶液混合，本质是加权平均：浓度距离与质量成反比。画一条线段，把两个浓度放在两端，混合浓度落在中间，距离比就是质量的反比。",
-      "这一页用「蒸发后补 12%」「60/90/水」「三杯混合」三道题，练线段混合和「总溶质守恒」。",
+      "这一页用 5 道题：「蒸发后补 12%」「60/90/水」「三杯混合」，再加消毒液倒出和酒精加海水，练线段混合、总溶质守恒和重复操作。",
     ),
     sectionNav: sectionNav(p, [
       ["line", "线段混合", block(p, 2)],
@@ -187,6 +199,8 @@ function buildP2() {
       ["q1", "例 2 蒸发后补液", `${p}-q01`],
       ["q2", "例 3 硫酸加水", `${p}-q02`],
       ["q3", "例 2 三杯混合", `${p}-q03`],
+      ["q4", "例 1 消毒液", `${p}-q04`],
+      ["q5", "例 2 酒精加海水", `${p}-q05`],
       ["pdf", "原稿 pp.66–68", `${p}-pdf-01`],
     ]),
     blocks: [
@@ -269,11 +283,13 @@ function buildP2() {
         id: block(p, 6),
         type: "section-heading",
         title: "二、例题：先拆过程，再抓总溶质",
-        subtitle: "蒸发后补液、硫酸加水、三杯混合",
+        subtitle: "蒸发后补液、硫酸加水、三杯混合、重复操作",
       },
       inventoryQuestion("shuliang-c7-p2-q01"),
       inventoryQuestion("shuliang-c7-p2-q02"),
       inventoryQuestion("shuliang-c7-p2-q03"),
+      inventoryQuestion("shuliang-c7-p2-q04"),
+      inventoryQuestion("shuliang-c7-p2-q05"),
       {
         id: block(p, 7),
         type: "tip",
@@ -281,7 +297,7 @@ function buildP2() {
         title: "本页易错点",
         content: rt(
           "蒸发后补的是 1 份 12% 溶液，不是 1 份水；混合后总份数是 3，不是 2。",
-          "硫酸题 90% 溶液不是 50 克；三杯混合不用分别求倒入量，整体溶质守恒更快。",
+          "硫酸题 90% 溶液不是 50 克；三杯混合不用分别求倒入量，整体溶质守恒更快。消毒液每次倒出 2/5、剩余 3/5，浓度乘两次 3/5；酒精加海水每次溶液总量不变，浓度折半。",
         ),
       },
       pdfPage(p, 1, 66, "原稿 p.66：线段混合、白糖、24%→36%"),
@@ -312,6 +328,7 @@ function buildP3() {
     intro: rt(
       "反复倒出、再加满，是浓度问题里最像「等比数列」的一类：每次倒出固定比例，浓度就乘同一个系数。",
       "交换相等则相反：交换后两桶浓度相同，说明每桶内两种原溶液的比例相同，按总量比分配即可。",
+      "这一页还用农场增产、工程效率、高铁两段速度、男女生占比四道题，练「混合增速/效率/速度」的线段法。",
     ),
     sectionNav: sectionNav(p, [
       ["repeat", "反复倒出", block(p, 2)],
@@ -319,6 +336,10 @@ function buildP3() {
       ["q1", "例 3 70% 盐水", `${p}-q01`],
       ["exchange", "交换相等", block(p, 6)],
       ["q2", "例 1 甲乙交换", `${p}-q02`],
+      ["q3", "例 1 农场增产", `${p}-q03`],
+      ["q4", "例 2 工程效率", `${p}-q04`],
+      ["q5", "例 3 高铁两段", `${p}-q05`],
+      ["q6", "例 1 男女占比", `${p}-q06`],
       ["pdf", "原稿 pp.69–71", `${p}-pdf-01`],
     ]),
     blocks: [
@@ -427,6 +448,10 @@ function buildP3() {
       },
       inventoryQuestion("shuliang-c7-p3-q01"),
       inventoryQuestion("shuliang-c7-p3-q02"),
+      inventoryQuestion("shuliang-c7-p3-q03"),
+      inventoryQuestion("shuliang-c7-p3-q04"),
+      inventoryQuestion("shuliang-c7-p3-q05"),
+      inventoryQuestion("shuliang-c7-p3-q06"),
       {
         id: block(p, 9),
         type: "tip",

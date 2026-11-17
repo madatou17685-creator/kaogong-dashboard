@@ -1,0 +1,561 @@
+{
+  "pageId": "ziliaofenxi-c16-p1",
+  "operations": [
+    {
+      "op": "pageUpdate",
+      "set": {
+        "intro": [
+          [
+            {
+              "text": "本节解决「混合定量：先定性、再用分母反比定量」。先修：增长率、比重、平均数。学完你能：① 先判断混合值落在哪两个数之间、靠近谁；② 用分母反比拆距离；③ 增速差不大时用现期比近似基期比，并检查选项距离。预计 15 分钟。"
+            }
+          ],
+          [
+            {
+              "text": "混合题的顺序是「范围 → 靠近谁 → 距离比」。范围能排除选项时就不要算；只剩两个选项且一远一近时，代入验证往往比拉平更快。拉平是最后一步，不是第一步。"
+            }
+          ]
+        ]
+      }
+    },
+    {
+      "op": "insertAfter",
+      "blockId": "c16-p1-core",
+      "blocks": [
+        {
+          "id": "ziliaofenxi-c16-p1-sc1",
+          "type": "source-compare",
+          "title": "讲义的三步走与「现期比没有固定标准」",
+          "leftTitle": "讲义原文",
+          "rightTitle": "本站拆解",
+          "quotes": [
+            {
+              "sourceName": "小P 讲义",
+              "sourceKind": "primary",
+              "locator": "本页 · 本节重点第 1 段",
+              "text": "①混合后位于两部分之间；②靠近分母大的一侧。",
+              "note": "第 1、2 步都是定性，先不算数。"
+            },
+            {
+              "sourceName": "小P 讲义",
+              "sourceKind": "primary",
+              "locator": "本页 · 本节重点第 3 段",
+              "text": "是否能用现期比代替基期比没有固定标准，要同时看选项间距和近似误差是否会改变选项判断。",
+              "note": "20 个百分点只是初学者的经验线，不是硬阈值。"
+            },
+            {
+              "sourceName": "小P 讲义",
+              "sourceKind": "primary",
+              "locator": "本页 · 误差提醒第 2 条",
+              "text": "如果选项只有2.1%和2.2%，哪怕基期比只偏1%，也可能选错。",
+              "note": "选项越近，近似越危险。"
+            }
+          ],
+          "ourReading": [
+            [
+              {
+                "text": "混合的本质是加权平均，权重是分母。增速的分母是基期，所以「靠近谁」看基期，不看现期；比重、人均值、支持率的分母分别是总体、人数、调查人数。分母认错，距离比就会反。"
+              }
+            ],
+            [
+              {
+                "text": "距离比 = 另一侧分母 : 本侧分母。设混合值 C 在 A、B 之间，则 (C−A):(B−C)=B的分母:A的分母。题干给的现期比只有在增速差小、且选项间距足够大时才能代替基期比；否则要先用补正率把低增速一侧拉平。"
+              }
+            ]
+          ],
+          "difference": [
+            [
+              {
+                "text": "讲义给了「定性→定量→看选项→控误差」四步，实战可以压成三句：范围能选就不算；剩两个选项先代入；代入的比例不合理再拉平。多数题走到第二步就结束了。"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "op": "insertAfter",
+      "blockId": "ziliaofenxi-c16-p1-sc1",
+      "blocks": [
+        {
+          "id": "ziliaofenxi-c16-p1-mb",
+          "type": "table",
+          "title": "混合定量：定性、现期比、拉平、直接算的边界",
+          "columns": [
+            "情形",
+            "首选",
+            "为什么",
+            "注意"
+          ],
+          "rows": [
+            [
+              "两部分增速已知、求整体",
+              "先定性范围",
+              "混合值必在两端之间",
+              "区间内只剩一个选项就直接选"
+            ],
+            [
+              "区间内还有多个选项",
+              "分母反比拆距离",
+              "增速的分母是基期",
+              "别拿现期量直接当权重"
+            ],
+            [
+              "增速差小于 20 点、选项间距大",
+              "现期比近似基期比",
+              "少算两步基期",
+              "近似后要检查选项距离"
+            ],
+            [
+              "增速差大于 30 点",
+              "代入或拉平",
+              "现期比与基期比可能明显偏离",
+              "别直接近似"
+            ],
+            [
+              "给整体与一部分、求另一部分",
+              "整体必在中间",
+              "反推另一侧范围",
+              "注意「高于/低于」的方向"
+            ],
+            [
+              "累计增速比较",
+              "本月累计与上月累计比",
+              "当月增速在累计之外",
+              "3 月要跟 2 月累计比"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "op": "insertAfter",
+      "blockId": "c16-p1-source-q1-cross-border",
+      "blocks": [
+        {
+          "id": "ziliaofenxi-c16-p1-sd1",
+          "type": "step-drill",
+          "title": "跟做：2023 山东跨境电商增速（真题复盘）",
+          "intro": [
+            [
+              {
+                "text": "这题先定性只能排除 A、B、D 中的两个，剩 C 后还要用分母反比确认它为什么不是 13.5%。"
+              }
+            ]
+          ],
+          "steps": [
+            {
+              "id": "s1",
+              "prompt": "跨境电商交易规模增速，应由哪两部分的增速混合得到？",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "出口与总额",
+                  "note": "总额是混合结果，不能再当一部分。",
+                  "noteTone": "negative"
+                },
+                {
+                  "key": "B",
+                  "text": "进口与总额",
+                  "note": "总额是混合结果。",
+                  "noteTone": "negative"
+                },
+                {
+                  "key": "C",
+                  "text": "上半年与下半年",
+                  "note": "题干给的是出口/进口，不是时间分段。",
+                  "noteTone": "negative"
+                },
+                {
+                  "key": "D",
+                  "text": "出口与进口",
+                  "note": "交易规模=出口+进口，两者增速混合得整体。",
+                  "noteTone": "positive"
+                }
+              ],
+              "answer": "D",
+              "explanation": [
+                [
+                  {
+                    "text": "出口 11 万亿元与进口 3.2 万亿元相加得到总额 14.2 万亿元，三者增速构成混合关系。"
+                  }
+                ]
+              ]
+            },
+            {
+              "id": "s2",
+              "prompt": "仅凭定性，整体增速应在什么范围？",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "13.4%～14.3%",
+                  "note": "整体必在出口 13.4% 与进口 14.3% 之间。",
+                  "noteTone": "positive"
+                },
+                {
+                  "key": "B",
+                  "text": "低于 13.4%",
+                  "note": "低于出口端，越界。",
+                  "noteTone": "negative"
+                },
+                {
+                  "key": "C",
+                  "text": "高于 14.3%",
+                  "note": "高于进口端，越界。",
+                  "noteTone": "negative"
+                },
+                {
+                  "key": "D",
+                  "text": "无法确定",
+                  "note": "两端增速已知，范围可定。",
+                  "noteTone": "negative"
+                }
+              ],
+              "answer": "A",
+              "explanation": [
+                [
+                  {
+                    "text": "混合值位于 13.4% 与 14.3% 之间，四个选项中只有 13.6% 落在区间内。"
+                  }
+                ]
+              ]
+            },
+            {
+              "id": "s3",
+              "prompt": "增速混合时，距离反比里的「分母」是什么？",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "现期量",
+                  "note": "现期量不是增速的分母。",
+                  "noteTone": "negative"
+                },
+                {
+                  "key": "B",
+                  "text": "基期量",
+                  "note": "增速=增量/基期，分母是基期。",
+                  "noteTone": "positive"
+                },
+                {
+                  "key": "C",
+                  "text": "增量",
+                  "note": "增量是分子。",
+                  "noteTone": "negative"
+                },
+                {
+                  "key": "D",
+                  "text": "增速本身",
+                  "note": "增速是被平均的对象。",
+                  "noteTone": "negative"
+                }
+              ],
+              "answer": "B",
+              "explanation": [
+                [
+                  {
+                    "text": "增速的分母是基期，所以距离比对应基期反比，而不是现期反比。"
+                  }
+                ]
+              ]
+            },
+            {
+              "id": "s4",
+              "prompt": "出口与进口的基期比约为？",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "1:1",
+                  "note": "出口 11 万亿元远大于进口 3.2 万亿元。",
+                  "noteTone": "negative"
+                },
+                {
+                  "key": "B",
+                  "text": "3:10",
+                  "note": "把进出口方向弄反了。",
+                  "noteTone": "negative"
+                },
+                {
+                  "key": "C",
+                  "text": "10:3",
+                  "note": "11÷1.134≈9.7，3.2÷1.143≈2.8，约 10:3。",
+                  "noteTone": "positive"
+                },
+                {
+                  "key": "D",
+                  "text": "2:1",
+                  "note": "低估了出口占比。",
+                  "noteTone": "negative"
+                }
+              ],
+              "answer": "C",
+              "explanation": [
+                [
+                  {
+                    "text": "出口基期≈9.70，进口基期≈2.80，基期比≈3.46:1，约 10:3。"
+                  }
+                ]
+              ]
+            },
+            {
+              "id": "s5",
+              "prompt": "混合点（到出口的距离）:（到进口的距离）约为？",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "10:3",
+                  "note": "把方向弄反了。",
+                  "noteTone": "negative"
+                },
+                {
+                  "key": "B",
+                  "text": "1:1",
+                  "note": "两端基期不等，不会在中点。",
+                  "noteTone": "negative"
+                },
+                {
+                  "key": "C",
+                  "text": "5:2",
+                  "note": "这是现期收入比，不是距离比。",
+                  "noteTone": "negative"
+                },
+                {
+                  "key": "D",
+                  "text": "3:10",
+                  "note": "距离比=另一侧分母比=进口:出口≈3:10。",
+                  "noteTone": "positive"
+                }
+              ],
+              "answer": "D",
+              "explanation": [
+                [
+                  {
+                    "text": "距离比与分母比相反：出口基期大，混合点更靠近出口，距离比约 3:10。"
+                  }
+                ]
+              ]
+            },
+            {
+              "id": "s6",
+              "prompt": "两端总距离 0.9 个百分点，按 3:10 分配，混合增速约为？",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "13.6%",
+                  "note": "13.4%+0.9%×3/13≈13.61%。",
+                  "noteTone": "positive"
+                },
+                {
+                  "key": "B",
+                  "text": "13.4%",
+                  "note": "等于出口端，说明进口权重为零。",
+                  "noteTone": "negative"
+                },
+                {
+                  "key": "C",
+                  "text": "14.0%",
+                  "note": "偏高，对应距离比约 2:3。",
+                  "noteTone": "negative"
+                },
+                {
+                  "key": "D",
+                  "text": "14.3%",
+                  "note": "等于进口端，说明出口权重为零。",
+                  "noteTone": "negative"
+                }
+              ],
+              "answer": "A",
+              "explanation": [
+                [
+                  {
+                    "text": "0.9%÷13≈0.069%，出口端距离 3 份约 0.21%，13.4%+0.21%≈13.6%。"
+                  }
+                ]
+              ]
+            }
+          ],
+          "summary": [
+            [
+              {
+                "text": "混合三步：定范围 → 看靠近谁（分母大的一侧）→ 按分母反比分距离。增速题的分母是基期。"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "op": "insertAfter",
+      "blockId": "ziliaofenxi-c16-p1-sd1",
+      "blocks": [
+        {
+          "id": "ziliaofenxi-c16-p1-ci1",
+          "type": "calc-input",
+          "title": "估算：2021 年数据及互联网业务总收入增速",
+          "prompt": "2021 年固定数据及互联网业务收入 2601 亿元、增长 9.8%；移动数据及互联网业务收入 6409 亿元、增长 3.3%。两项合计收入的同比增长率约为多少？",
+          "unit": "%",
+          "answerValue": 5.1,
+          "tolerance": 0.25,
+          "hint": "先分别求两项基期，再用「现期和−基期和」除以基期和。",
+          "explanation": [
+            [
+              {
+                "text": "固定基期=2601÷1.098≈2368.9，移动基期=6409÷1.033≈6204.3，合计基期≈8573.2；合计现期 9010，增量 436.8；增速≈436.8÷8573.2≈5.1%。"
+              }
+            ]
+          ],
+          "source": "本页练习·来源待考"
+        },
+        {
+          "id": "ziliaofenxi-c16-p1-ci2",
+          "type": "calc-input",
+          "title": "估算：2016 年参保女性人数比 2011 年增长几倍",
+          "prompt": "2016 年参加城镇职工基本医疗保险的女性 1.4 亿人、比 2011 年增长 21.5%；参加城镇居民基本医疗保险的女性 1.9 亿人、比 2011 年增长 1.5 倍。两者合计比 2011 年增长约多少倍？",
+          "unit": "倍",
+          "answerValue": 0.73,
+          "tolerance": 0.06,
+          "hint": "「增长 1.5 倍」是增速 150%，不是增长到 1.5 倍。",
+          "explanation": [
+            [
+              {
+                "text": "职工基期=1.4÷1.215≈1.152 亿人，居民基期=1.9÷2.5=0.76 亿人，合计基期≈1.912 亿人；现期合计 3.3 亿人，增量 1.388 亿人，增长≈1.388÷1.912≈0.73 倍。"
+              }
+            ]
+          ],
+          "source": "本页真题·2021 北京（数值取自题干）"
+        }
+      ]
+    },
+    {
+      "op": "update",
+      "blockId": "c16-p1-source-q1-cross-border",
+      "set": {
+        "options": [
+          {
+            "key": "A",
+            "text": "12.8%",
+            "note": "低于出口端 13.4%，越出混合区间。",
+            "noteTone": "negative"
+          },
+          {
+            "key": "B",
+            "text": "13.4%",
+            "note": "等于出口端；进口增速更高且有权重，混合值必被拉高。",
+            "noteTone": "negative"
+          },
+          {
+            "key": "C",
+            "text": "13.6%",
+            "note": "13.4%+0.9%×3/13≈13.61%，落在本项。",
+            "noteTone": "positive"
+          },
+          {
+            "key": "D",
+            "text": "14.3%",
+            "note": "等于进口端；出口基期约 9.7 万亿元，权重更大，混合值更靠近 13.4%。",
+            "noteTone": "negative"
+          }
+        ]
+      }
+    },
+    {
+      "op": "update",
+      "blockId": "c16-p1-source-q2-science-quarter",
+      "set": {
+        "options": [
+          {
+            "key": "A",
+            "text": "小于8.6%",
+            "note": "低于一季度，越出混合区间。",
+            "noteTone": "negative"
+          },
+          {
+            "key": "B",
+            "text": "等于8.6%",
+            "note": "若二季度也是 8.6%，上半年应等于 8.6%，与 10.0% 矛盾。",
+            "noteTone": "negative"
+          },
+          {
+            "key": "C",
+            "text": "大于8.6%且小于等于10%",
+            "note": "二季度在上半年 10.0% 的另一侧，不能低于 10%。",
+            "noteTone": "negative"
+          },
+          {
+            "key": "D",
+            "text": "大于10%",
+            "note": "上半年 10.0% 介于一季度 8.6% 与二季度之间，故二季度必大于 10%。",
+            "noteTone": "positive"
+          }
+        ]
+      }
+    },
+    {
+      "op": "update",
+      "blockId": "c16-p1-q3",
+      "set": {
+        "options": [
+          {
+            "key": "A",
+            "text": "增长9%",
+            "note": "其余省市现期 521 亿元，五省市 10706 亿元约为其 20.5 倍；14.8%−0.3%×20.5≈8.6%，最接近 9%。",
+            "noteTone": "positive"
+          },
+          {
+            "key": "B",
+            "text": "增长19%",
+            "note": "高于东部整体 14.8%，与五省市增速更高矛盾。",
+            "noteTone": "negative"
+          },
+          {
+            "key": "C",
+            "text": "减少9%",
+            "note": "若为 -9%，两端距离比约 80:1，要求基期比 80:1，与现期 20:1 不符。",
+            "noteTone": "negative"
+          },
+          {
+            "key": "D",
+            "text": "减少19%",
+            "note": "距离更远，比例更不合理。",
+            "noteTone": "negative"
+          }
+        ]
+      }
+    },
+    {
+      "op": "navInsert",
+      "after": "ziliaofenxi-c16-p1-nav-1",
+      "item": {
+        "id": "ziliaofenxi-c16-p1-nav-sc1",
+        "label": "来源对照",
+        "targetBlockId": "ziliaofenxi-c16-p1-sc1"
+      }
+    },
+    {
+      "op": "navInsert",
+      "after": "ziliaofenxi-c16-p1-nav-sc1",
+      "item": {
+        "id": "ziliaofenxi-c16-p1-nav-mb",
+        "label": "方法怎么选",
+        "targetBlockId": "ziliaofenxi-c16-p1-mb"
+      }
+    },
+    {
+      "op": "navInsert",
+      "after": "ziliaofenxi-c16-p1-nav-source-examples",
+      "item": {
+        "id": "ziliaofenxi-c16-p1-nav-sd1",
+        "label": "跟做",
+        "targetBlockId": "ziliaofenxi-c16-p1-sd1"
+      }
+    },
+    {
+      "op": "navInsert",
+      "after": "ziliaofenxi-c16-p1-nav-sd1",
+      "item": {
+        "id": "ziliaofenxi-c16-p1-nav-ci1",
+        "label": "估算填空",
+        "targetBlockId": "ziliaofenxi-c16-p1-ci1"
+      }
+    }
+  ]
+}

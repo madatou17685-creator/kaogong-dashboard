@@ -73,23 +73,28 @@ export function QuestionIndex({
       window.removeEventListener("kg:open-question-index", openFromBar);
   }, []);
 
-  const interactionCount = blocks.filter(
-    (block) =>
-      block.type === "argument-structure" || block.type === "argument-sort",
-  ).length;
+  const practiceTotal = summary.total + summary.interactionTotal;
+  const practiceAnswered = summary.answered + summary.interactionAnswered;
+  const practiceUnanswered =
+    summary.unanswered + (summary.interactionTotal - summary.interactionAnswered);
+  const practiceWrong = summary.wrong + summary.interactionWrong;
 
-  if (!ready || summary.total === 0) return null;
+  if (!ready || practiceTotal === 0) return null;
 
   const counts: Record<QuestionFilter, number> = {
-    all: summary.total,
-    unanswered: summary.unanswered,
-    wrong: summary.wrong,
+    all: practiceTotal,
+    unanswered: practiceUnanswered,
+    wrong: practiceWrong,
   };
-  const visible = summary.items.filter((item) => {
-    if (filter === "unanswered") return item.status === "unanswered";
-    if (filter === "wrong") return item.status === "wrong";
+  const matchesFilter = (status: QuestionIndexStatus): boolean => {
+    if (filter === "unanswered") return status === "unanswered";
+    if (filter === "wrong") return status === "wrong";
     return true;
-  });
+  };
+  const visible = summary.items.filter((item) => matchesFilter(item.status));
+  const visibleInteractions = summary.interactions.filter((item) =>
+    matchesFilter(item.status),
+  );
 
   const jump = (blockId: string) => {
     const target = document.getElementById(`tutorial-block-${blockId}`);
@@ -113,12 +118,24 @@ export function QuestionIndex({
           <span className="font-medium text-ink">答题卡</span>
           <span className="mx-1.5 text-subtle">·</span>
           <span className="num">
-            已答 {summary.answered}/{summary.total} 题
+            已答 {practiceAnswered}/{practiceTotal}
           </span>
-          {summary.wrong > 0 ? (
+          <span className="mx-1.5 text-subtle">·</span>
+          <span className="num">
+            例题 {summary.answered}/{summary.total}
+          </span>
+          {summary.interactionTotal > 0 ? (
             <>
               <span className="mx-1.5 text-subtle">·</span>
-              <span className="num text-negative">错 {summary.wrong}</span>
+              <span className="num">
+                互动 {summary.interactionAnswered}/{summary.interactionTotal}
+              </span>
+            </>
+          ) : null}
+          {practiceWrong > 0 ? (
+            <>
+              <span className="mx-1.5 text-subtle">·</span>
+              <span className="num text-negative">错 {practiceWrong}</span>
             </>
           ) : null}
           {learning.timedAttempts > 0 ? (
@@ -127,12 +144,6 @@ export function QuestionIndex({
               <span className="num" data-page-duration>
                 本页用时 {formatDurationMs(learning.totalDurationMs)}
               </span>
-            </>
-          ) : null}
-          {interactionCount > 0 ? (
-            <>
-              <span className="mx-1.5 text-subtle">·</span>
-              <span className="num">另有 {interactionCount} 个互动块</span>
             </>
           ) : null}
         </p>
@@ -179,45 +190,89 @@ export function QuestionIndex({
           })}
         </div>
 
-        {visible.length === 0 ? (
+        {visible.length === 0 && visibleInteractions.length === 0 ? (
           <p className="mt-2 text-2xs text-subtle">
             {filter === "wrong"
               ? "当前没有错题；历史答题记录仍保留在复习中心。"
               : "没有符合条件的题目。"}
           </p>
         ) : (
-          <ol className="mt-2 grid grid-cols-[repeat(auto-fill,minmax(2.25rem,1fr))] gap-1.5">
-            {visible.map((item) => (
-              <li key={item.blockId}>
-                <button
-                  type="button"
-                  onClick={() => jump(item.blockId)}
-                  data-question-index-item={item.status}
-                  data-block-id={item.blockId}
-                  title={item.title ?? item.blockId}
-                  aria-label={`第 ${item.ordinal} 题，${
-                    item.status === "correct"
-                      ? "已答对"
-                      : item.status === "wrong"
-                        ? "已答错"
-                        : "未做"
-                  }`}
-                  className={cn(
-                    "relative inline-flex h-8 w-full items-center justify-center rounded-md border text-xs font-medium num",
-                    statusClass(item.status),
-                  )}
-                >
-                  {item.ordinal}
-                  {item.favorite ? (
-                    <Star
-                      className="absolute -right-0.5 -top-0.5 size-3 fill-warning text-warning"
-                      aria-hidden
-                    />
-                  ) : null}
-                </button>
-              </li>
-            ))}
-          </ol>
+          <>
+            {visible.length > 0 ? (
+              <ol className="mt-2 grid grid-cols-[repeat(auto-fill,minmax(2.25rem,1fr))] gap-1.5">
+                {visible.map((item) => (
+                  <li key={item.blockId}>
+                    <button
+                      type="button"
+                      onClick={() => jump(item.blockId)}
+                      data-question-index-item={item.status}
+                      data-block-id={item.blockId}
+                      title={item.title ?? item.blockId}
+                      aria-label={`第 ${item.ordinal} 题，${
+                        item.status === "correct"
+                          ? "已答对"
+                          : item.status === "wrong"
+                            ? "已答错"
+                            : "未做"
+                      }`}
+                      className={cn(
+                        "relative inline-flex h-8 w-full items-center justify-center rounded-md border text-xs font-medium num",
+                        statusClass(item.status),
+                      )}
+                    >
+                      {item.ordinal}
+                      {item.favorite ? (
+                        <Star
+                          className="absolute -right-0.5 -top-0.5 size-3 fill-warning text-warning"
+                          aria-hidden
+                        />
+                      ) : null}
+                    </button>
+                  </li>
+                ))}
+              </ol>
+            ) : null}
+
+            {visibleInteractions.length > 0 ? (
+              <div className="mt-3">
+                <p className="text-2xs text-subtle">互动</p>
+                <ol className="mt-1.5 flex flex-wrap gap-1.5">
+                  {visibleInteractions.map((item) => (
+                    <li key={item.blockId}>
+                      <button
+                        type="button"
+                        onClick={() => jump(item.blockId)}
+                        data-question-index-item={item.status}
+                        data-interaction-kind={item.blockType}
+                        data-block-id={item.blockId}
+                        title={item.title ?? item.blockId}
+                        aria-label={`${item.label} ${item.ordinal}，${
+                          item.status === "correct"
+                            ? "已答对"
+                            : item.status === "wrong"
+                              ? "已答错"
+                              : "未做"
+                        }`}
+                        className={cn(
+                          "relative inline-flex h-8 items-center justify-center rounded-md border px-2 text-2xs font-medium",
+                          statusClass(item.status),
+                        )}
+                      >
+                        {item.label}
+                        {item.ordinal}
+                        {item.favorite ? (
+                          <Star
+                            className="absolute -right-0.5 -top-0.5 size-3 fill-warning text-warning"
+                            aria-hidden
+                          />
+                        ) : null}
+                      </button>
+                    </li>
+                  ))}
+                </ol>
+              </div>
+            ) : null}
+          </>
         )}
       </div>
     </section>

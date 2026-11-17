@@ -1,0 +1,78 @@
+{
+  "pageId": "shuliang-c12-p4",
+  "operations": [
+    {
+      "op": "update",
+      "blockId": "shuliang-c12-p4-b2",
+      "set": {
+        "items": [
+          {
+            "label": "正向",
+            "formula": "P = \\frac{\\text{满足条件}}{\\text{总数}}",
+            "note": "P=满足条件÷总数；先数清总情况，再数目标情况。"
+          },
+          {
+            "label": "反向",
+            "formula": "\\text{满足条件} = \\text{总数} \\times P",
+            "note": "满足条件=总数×P；已知概率反求个数时用，注意取整。"
+          },
+          {
+            "label": "适用",
+            "formula": "\\text{等概率}",
+            "note": [
+              [
+                {
+                  "text": "每个结果等可能时，才能用概率反推情况数。"
+                }
+              ]
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "op": "insertAfter",
+      "blockId": "shuliang-c12-p4-b2",
+      "blocks": [
+        {
+          "id": "shuliang-c12-p4-sc02",
+          "type": "source-compare",
+          "title": "原稿这道题怎么问",
+          "quotes": [
+            {
+              "sourceName": "小P",
+              "sourceKind": "primary",
+              "page": 128,
+              "text": "冬奥会短道速滑比赛，有 3 个国家 4 名运动员参加比赛，其中 2 名中国运动员，已知中国运动员始终处于领滑位置，则运动员的排序共有：",
+              "note": "题干节选；本站把它拆成破题点、列式、易错点。"
+            }
+          ],
+          "ourReading": [
+            [
+              {
+                "text": "本站把「概率与排列组合、倒推」整理成方法卡 + 例题：先判断模型，再按步骤列式；例题的破题点、列式、易错点分开写。"
+              }
+            ]
+          ],
+          "difference": [
+            [
+              {
+                "text": "原稿按页讲方法与例题；本站把判定信号和第一步单独提出来，并给每道例题补了选项批注与易错点。"
+              }
+            ]
+          ],
+          "sourceBlockId": "shuliang-c12-p4-pdf-01"
+        }
+      ]
+    },
+    {
+      "op": "navInsert",
+      "after": "shuliang-c12-p4-nav-total",
+      "item": {
+        "id": "shuliang-c12-p4-nav-source",
+        "label": "来源对照",
+        "targetBlockId": "shuliang-c12-p4-sc02"
+      }
+    }
+  ]
+}

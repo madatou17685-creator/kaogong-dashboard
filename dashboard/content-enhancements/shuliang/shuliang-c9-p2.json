@@ -1,0 +1,75 @@
+{
+  "pageId": "shuliang-c9-p2",
+  "operations": [
+    {
+      "op": "update",
+      "blockId": "shuliang-c9-p2-b3",
+      "set": {
+        "items": [
+          {
+            "label": "定向分配",
+            "formula": "C_m^{n_1} \\times C_{m-n_1}^{n_2} \\times \\cdots",
+            "note": "定向分配按名额逐个选；C(m,n1)×C(m−n1,n2)…，不要漏掉已选走的。"
+          },
+          {
+            "label": "平均分堆",
+            "formula": "\\frac{C_m^{n} \\times C_{m-n}^{n} \\times \\cdots}{k!}",
+            "note": [
+              [
+                {
+                  "text": "k 是堆数；每堆数量相同才要除 k!。"
+                }
+              ]
+            ]
+          },
+          {
+            "label": "先分组再分配",
+            "formula": "\\text{分组数} \\times k!",
+            "note": [
+              [
+                {
+                  "text": "分给 k 个有名字的对象，再乘 k!。"
+                }
+              ]
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "op": "insertAfter",
+      "blockId": "shuliang-c9-p2-b3",
+      "blocks": [
+        {
+          "id": "shuliang-c9-p2-sc02",
+          "type": "source-compare",
+          "title": "原稿这道题怎么问",
+          "quotes": [
+            {
+              "sourceName": "小P",
+              "sourceKind": "primary",
+              "page": 90,
+              "text": "将六本不同的书分为两堆，每堆都是 3 本，有几种方案？",
+              "note": "题干节选；本站把它拆成破题点、列式、易错点。"
+            }
+          ],
+          "ourReading": [
+            [
+              {
+                "text": "本站把「分组分配与平均分堆」整理成方法卡 + 例题：先判断模型，再按步骤列式；例题的破题点、列式、易错点分开写。"
+              }
+            ]
+          ],
+          "difference": [
+            [
+              {
+                "text": "原稿按页讲方法与例题；本站把判定信号和第一步单独提出来，并给每道例题补了选项批注与易错点。"
+              }
+            ]
+          ],
+          "sourceBlockId": "shuliang-c9-p2-pdf-01"
+        }
+      ]
+    }
+  ]
+}

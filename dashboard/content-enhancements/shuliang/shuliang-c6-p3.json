@@ -1,0 +1,83 @@
+{
+  "pageId": "shuliang-c6-p3",
+  "operations": [
+    {
+      "op": "update",
+      "blockId": "shuliang-c6-p3-b2",
+      "set": {
+        "items": [
+          {
+            "label": "分针",
+            "formula": "v_{\\text{分}} = 6^\\circ/\\text{min}",
+            "note": "分针每分钟 6°；一圈 60 分钟。"
+          },
+          {
+            "label": "时针",
+            "formula": "v_{\\text{时}} = 0.5^\\circ/\\text{min}",
+            "note": "时针每分钟 0.5°；一小时 30°。"
+          },
+          {
+            "label": "相对速度",
+            "formula": "v_{\\text{相对}} = 5.5^\\circ/\\text{min}",
+            "note": "分针追时针，相对速度 5.5°/min；夹角问题先算路程差。"
+          },
+          {
+            "label": "H 点 M 分夹角",
+            "formula": "\\theta = \\left| 30H - 5.5M \\right|",
+            "note": [
+              [
+                {
+                  "text": "结果大于 180° 时，取 360°−θ 的较小夹角。"
+                }
+              ]
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "op": "insertAfter",
+      "blockId": "shuliang-c6-p3-b2",
+      "blocks": [
+        {
+          "id": "shuliang-c6-p3-sc02",
+          "type": "source-compare",
+          "title": "原稿这道题怎么问",
+          "quotes": [
+            {
+              "sourceName": "小P",
+              "sourceKind": "primary",
+              "page": 55,
+              "text": "上午 11 点 40 分，钟表的时针和分针的夹角为（ ）度。",
+              "note": "题干节选；本站把它拆成破题点、列式、易错点。"
+            }
+          ],
+          "ourReading": [
+            [
+              {
+                "text": "本站把「钟面问题与间歇运动」整理成方法卡 + 例题：先判断模型，再按步骤列式；例题的破题点、列式、易错点分开写。"
+              }
+            ]
+          ],
+          "difference": [
+            [
+              {
+                "text": "原稿按页讲方法与例题；本站把判定信号和第一步单独提出来，并给每道例题补了选项批注与易错点。"
+              }
+            ]
+          ],
+          "sourceBlockId": "shuliang-c6-p3-pdf-01"
+        }
+      ]
+    },
+    {
+      "op": "navInsert",
+      "after": "shuliang-c6-p3-nav-clock",
+      "item": {
+        "id": "shuliang-c6-p3-nav-source",
+        "label": "来源对照",
+        "targetBlockId": "shuliang-c6-p3-sc02"
+      }
+    }
+  ]
+}

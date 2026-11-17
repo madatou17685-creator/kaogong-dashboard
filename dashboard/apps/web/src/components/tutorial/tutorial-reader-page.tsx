@@ -16,11 +16,13 @@ import type { ShenlunGuidedProjection } from "@kg/tutorial/shenlun-fangfa/guided
 import {
   countQuestions,
   getPageNeighbours,
+  getTutorialCoverage,
   getTutorialDefinition,
   isBlockOfType,
   resolveTutorialKeypointPaths,
 } from "@kg/tutorial";
 import type { PdfPageEntry } from "@/components/tutorial/pdf-page-viewer";
+import { SourceJump } from "@/components/tutorial/source-jump";
 import {
   formatFetchedAt,
   getTutorialIndex,
@@ -257,7 +259,8 @@ export async function TutorialReaderPage({
       if (
         block.type === "argument-structure" ||
         block.type === "argument-sort" ||
-        block.type === "step-drill"
+        block.type === "step-drill" ||
+        block.type === "calc-input"
       ) {
         return [
           {
@@ -283,6 +286,35 @@ export async function TutorialReaderPage({
       width: block.width,
       height: block.height,
     }));
+  const coverage = getTutorialCoverage(tutorialKey);
+  const currentPrintedPages = new Set(
+    pdfPageGroup.map((entry) => entry.pageNumber),
+  );
+  const pageCoverage = coverage
+    ? coverage.pages.filter((entry) =>
+        currentPrintedPages.has(entry.printedPage),
+      )
+    : [];
+  const coverageExamples = pageCoverage.reduce(
+    (sum, entry) => sum + entry.examples,
+    0,
+  );
+  const coverageImported = pageCoverage.reduce(
+    (sum, entry) => sum + entry.imported,
+    0,
+  );
+  const coverageDeferred = pageCoverage.reduce(
+    (sum, entry) => sum + entry.deferred,
+    0,
+  );
+  const uncoveredItems = pageCoverage.flatMap((entry) =>
+    entry.items
+      .filter((item) => item.status !== "verified")
+      .map((item) => ({ ...item, printedPage: entry.printedPage })),
+  );
+  const coverageNeedsReview = uncoveredItems.filter(
+    (item) => item.status === "needs-review",
+  ).length;
   const { prev, next } = getPageNeighbours(index, pageId);
 
   const keypointPaths = resolveTutorialKeypointPaths(tutorialKey, pageId);
@@ -407,6 +439,59 @@ export async function TutorialReaderPage({
                     : ""}{" "}
                   · 快照 {formatFetchedAt(index.fetchedAt)}
                 </p>
+
+                {pageCoverage.length > 0 ? (
+                  <div
+                    data-source-coverage
+                    className="space-y-1 border-t border-line pt-2"
+                  >
+                    <p className="num">
+                      本页原稿{" "}
+                      {pageCoverage
+                        .map((entry) => `p.${entry.printedPage}`)
+                        .join("、")}{" "}
+                      · 共 {coverageExamples} 例 · 已导入{" "}
+                      <span className="text-ink">{coverageImported}</span>
+                      {coverageDeferred > 0
+                        ? ` · 未导入 ${coverageDeferred}`
+                        : ""}
+                      {coverageNeedsReview > 0
+                        ? ` · 待复核 ${coverageNeedsReview}`
+                        : ""}
+                    </p>
+                    {uncoveredItems.length > 0 ? (
+                      <details>
+                        <summary className="cursor-pointer select-none text-muted hover:text-ink">
+                          未导入 / 待复核 {uncoveredItems.length} 例（保留原稿页）
+                        </summary>
+                        <ul className="mt-1 space-y-1">
+                          {uncoveredItems.map((item) => (
+                            <li
+                              key={`${item.printedPage}-${item.label}-${item.title}`}
+                              className="flex flex-wrap items-baseline gap-x-1"
+                            >
+                              <span className="num text-ink">
+                                p.{item.printedPage} {item.label}
+                              </span>
+                              <span className="text-muted">{item.title}</span>
+                              <span className="text-subtle">
+                                （
+                                {item.reason ??
+                                  (item.status === "needs-review"
+                                    ? "印刷解析与复算冲突，待复核"
+                                    : "未导入")}
+                                ）
+                              </span>
+                              <SourceJump
+                                source={`原稿 p.${item.printedPage}`}
+                              />
+                            </li>
+                          ))}
+                        </ul>
+                      </details>
+                    ) : null}
+                  </div>
+                ) : null}
 
                 {overall && overall.accuracy !== null && overall.target !== null ? (
                   <p

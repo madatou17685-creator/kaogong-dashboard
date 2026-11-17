@@ -1,0 +1,137 @@
+{
+  "pageId": "shuliang-c3-p1",
+  "operations": [
+    {
+      "op": "insertAfter",
+      "blockId": "shuliang-c3-p1-b3",
+      "blocks": [
+        {
+          "id": "shuliang-c3-p1-sc01",
+          "type": "source-compare",
+          "title": "原稿怎么把百分数变份数",
+          "quotes": [
+            {
+              "sourceName": "小P",
+              "sourceKind": "primary",
+              "page": 23,
+              "text": "折扣：打8折意味着原价比售价等于5:4。原价是5份，售价是4份。",
+              "note": "打几折就把原价设成 10 份，售价按折扣减份数。"
+            },
+            {
+              "sourceName": "小P",
+              "sourceKind": "primary",
+              "page": 23,
+              "text": "利润率：20%利润率：成本比利润比售价=5:1:6，成本是5份，利润是1份，售价是6份。",
+              "note": "利润率的分母是成本，不是售价。"
+            }
+          ],
+          "ourReading": [
+            [
+              {
+                "text": "本站把份数法固定成两个动作：看到折扣，把原价设为 10 份（或 5 份），售价按折扣减份数；看到利润率，把成本设为分母份数，利润为分子份数，售价为两者之和。"
+              }
+            ],
+            [
+              {
+                "text": "题目给「贵多少元」「少赚多少元」时，先算差几份，再对应到具体钱数；不要把百分数直接当钱数加减。"
+              }
+            ]
+          ],
+          "difference": [
+            [
+              {
+                "text": "原稿用「份数思想」一页带过；本站把折扣、利润率、售价三个公式单列，并在 4 道例题里分别练「折扣差」「成本降」「利润减半」。"
+              }
+            ]
+          ],
+          "sourceBlockId": "shuliang-c3-p1-pdf-01"
+        }
+      ]
+    },
+    {
+      "op": "navInsert",
+      "after": "shuliang-c3-p1-nav-discount",
+      "item": {
+        "id": "shuliang-c3-p1-nav-source",
+        "label": "来源对照",
+        "targetBlockId": "shuliang-c3-p1-sc01"
+      }
+    },
+    {
+      "op": "update",
+      "blockId": "shuliang-c3-p1-b3",
+      "set": {
+        "items": [
+          {
+            "label": "利润",
+            "formula": "利润 = 售价 - 成本",
+            "note": "利润=售价−成本；售价是折后价，不是原价。"
+          },
+          {
+            "label": "利润率",
+            "formula": "利润率 = \\frac{利润}{成本}",
+            "note": "利润率的分母是成本，不是售价；20% 利润率对应成本:利润:售价=5:1:6。"
+          },
+          {
+            "label": "售价",
+            "formula": "售价 = 成本 \\times (1 + 利润率)",
+            "note": "售价=成本×(1+利润率)；打折时再乘折扣，不要漏。"
+          }
+        ]
+      }
+    },
+    {
+      "op": "insertAfter",
+      "blockId": "shuliang-c3-p1-sc01",
+      "blocks": [
+        {
+          "id": "shuliang-c3-p1-recognize",
+          "type": "table",
+          "title": "识别信号：第 3 讲",
+          "columns": [
+            "题干信号",
+            "对应模型",
+            "第一步",
+            "本讲入口"
+          ],
+          "rows": [
+            [
+              "打折/利润率/成本",
+              "份数思想",
+              "百分数化份数",
+              "份数思想"
+            ],
+            [
+              "利润最大/面积最大",
+              "和定积最",
+              "和固定，取相等",
+              "和定积最"
+            ],
+            [
+              "两种方案，怎么安排最省",
+              "统筹规划",
+              "比较单位成本",
+              "统筹规划与股份变化"
+            ],
+            [
+              "股份/比例变化",
+              "比例守恒",
+              "找不变量",
+              "统筹规划与股份变化"
+            ]
+          ],
+          "caption": "先根据题干信号判定模型，再回到对应页；不要一上来就设未知数。"
+        }
+      ]
+    },
+    {
+      "op": "navInsert",
+      "after": "shuliang-c3-p1-nav-source",
+      "item": {
+        "id": "shuliang-c3-p1-nav-recognize",
+        "label": "识别信号",
+        "targetBlockId": "shuliang-c3-p1-recognize"
+      }
+    }
+  ]
+}

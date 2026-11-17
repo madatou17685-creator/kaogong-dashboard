@@ -74,6 +74,14 @@ const EXCLUDED_KEYS = new Set([
 
 const ANALYSIS_KEYS = new Set(["analysis", "analysisSupplements"]);
 
+/** 互动块的答案/解析不进入全文索引，避免搜索旁路提前看到答案 */
+const INTERACTIVE_SKIP_KEYS = new Set([
+  "answer",
+  "explanation",
+  "answerValue",
+  "tolerance",
+]);
+
 function collectText(
   value: unknown,
   out: string[],
@@ -204,7 +212,11 @@ export function getSearchIndex(contentDir: string): SearchDoc[] {
       }
 
       // 题干/选项与解析分开建 doc：题目命中优先于“解析里碰巧出现关键词”。
-      const text = collectBlockText(block, ANALYSIS_KEYS);
+      const skipKeys =
+        block.type === "step-drill" || block.type === "calc-input"
+          ? INTERACTIVE_SKIP_KEYS
+          : ANALYSIS_KEYS;
+      const text = collectBlockText(block, skipKeys);
       if (text.length > 0) {
         docs.push({
           pageId: page.id,

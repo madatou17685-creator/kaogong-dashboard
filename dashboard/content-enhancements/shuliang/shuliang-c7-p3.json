@@ -1,0 +1,108 @@
+{
+  "pageId": "shuliang-c7-p3",
+  "operations": [
+    {
+      "op": "update",
+      "blockId": "shuliang-c7-p3-b2",
+      "set": {
+        "items": [
+          {
+            "label": "一次",
+            "formula": "c_1 = c_0 \\times \\frac{V - a}{V}",
+            "note": [
+              [
+                {
+                  "text": "倒出 a、加满水，溶质剩下原来的 (V−a)/V。"
+                }
+              ]
+            ]
+          },
+          {
+            "label": "n 次",
+            "formula": "c_n = c_0 \\times \\left(\\frac{V - a}{V}\\right)^n",
+            "note": "每次倒出 a、再加满水，浓度乘 (V−a)/V；倒出的是溶液，溶质按比例减少。"
+          },
+          {
+            "label": "补的是溶液",
+            "formula": "c_n = c_0 \\times r^n + c_{\\text{补}} \\times (1 - r^n)",
+            "note": [
+              [
+                {
+                  "text": "补 20% 盐水时，先把 20% 作为基准减掉，最后再加回。"
+                }
+              ]
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "op": "update",
+      "blockId": "shuliang-c7-p3-b7",
+      "set": {
+        "items": [
+          {
+            "label": "比例",
+            "formula": "\\text{甲} : \\text{乙} = m_{\\text{甲}} : m_{\\text{乙}}",
+            "note": "甲:乙=溶质质量比；先算各自溶质，再比，不要直接比浓度。"
+          },
+          {
+            "label": "交换量",
+            "formula": "x = m_{\\text{甲}} \\times \\frac{m_{\\text{乙}}}{m_{\\text{甲}} + m_{\\text{乙}}}",
+            "note": [
+              [
+                {
+                  "text": "只算甲桶需要多少乙溶液；两桶交换量相同。"
+                }
+              ]
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "op": "insertAfter",
+      "blockId": "shuliang-c7-p3-b2",
+      "blocks": [
+        {
+          "id": "shuliang-c7-p3-sc02",
+          "type": "source-compare",
+          "title": "原稿这道题怎么问",
+          "quotes": [
+            {
+              "sourceName": "小P",
+              "sourceKind": "primary",
+              "page": 69,
+              "text": "现有浓度为 70% 的盐水 100 克。从中倒出 40 克，再加入 40 克浓度为 20% 的盐水，如此操作共 5 次后，问盐水的浓度在以下……",
+              "note": "题干节选；本站把它拆成破题点、列式、易错点。"
+            }
+          ],
+          "ourReading": [
+            [
+              {
+                "text": "本站把「反复操作与交换相等」整理成方法卡 + 例题：先判断模型，再按步骤列式；例题的破题点、列式、易错点分开写。"
+              }
+            ]
+          ],
+          "difference": [
+            [
+              {
+                "text": "原稿按页讲方法与例题；本站把判定信号和第一步单独提出来，并给每道例题补了选项批注与易错点。"
+              }
+            ]
+          ],
+          "sourceBlockId": "shuliang-c7-p3-pdf-01"
+        }
+      ]
+    },
+    {
+      "op": "navInsert",
+      "after": "shuliang-c7-p3-nav-repeat",
+      "item": {
+        "id": "shuliang-c7-p3-nav-source",
+        "label": "来源对照",
+        "targetBlockId": "shuliang-c7-p3-sc02"
+      }
+    }
+  ]
+}

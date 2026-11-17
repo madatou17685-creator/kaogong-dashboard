@@ -13,7 +13,7 @@
     ],
     [
       {
-        "text": "这一页用方阵、无人机、首尾周期三道题，收束第 13 讲与整套教程。"
+        "text": "这一页用 9 道题：方阵、加一行、鲜花彩旗、中空方阵、无人机、500 人报数、首尾周期、贴标签、100 本书，收束第 13 讲与整套教程。"
       }
     ]
   ],
@@ -36,14 +36,44 @@
         "targetBlockId": "shuliang-c13-p4-q01"
       },
       {
+        "id": "shuliang-c13-p4-nav-q4",
+        "label": "例 2 加一行",
+        "targetBlockId": "shuliang-c13-p4-q04"
+      },
+      {
+        "id": "shuliang-c13-p4-nav-q5",
+        "label": "例 3 鲜花彩旗",
+        "targetBlockId": "shuliang-c13-p4-q05"
+      },
+      {
+        "id": "shuliang-c13-p4-nav-q6",
+        "label": "例 4 中空方阵",
+        "targetBlockId": "shuliang-c13-p4-q06"
+      },
+      {
         "id": "shuliang-c13-p4-nav-q2",
         "label": "例 2 无人机",
         "targetBlockId": "shuliang-c13-p4-q02"
       },
       {
+        "id": "shuliang-c13-p4-nav-q7",
+        "label": "例 1 500 人报数",
+        "targetBlockId": "shuliang-c13-p4-q07"
+      },
+      {
         "id": "shuliang-c13-p4-nav-q3",
         "label": "例 3 首尾周期",
         "targetBlockId": "shuliang-c13-p4-q03"
+      },
+      {
+        "id": "shuliang-c13-p4-nav-q8",
+        "label": "例 1 贴标签",
+        "targetBlockId": "shuliang-c13-p4-q08"
+      },
+      {
+        "id": "shuliang-c13-p4-nav-q9",
+        "label": "例 2 100 本书",
+        "targetBlockId": "shuliang-c13-p4-q09"
       }
     ]
   },
@@ -114,11 +144,11 @@
         },
         {
           "label": "循环节",
-          "formula": "\\text{第 } N \\text{ 项} = \\text{第 } ((N-1) \\bmod T)+1 \\text{ 项}",
+          "formula": "\\text{第 } N \\text{ 项} = \\text{第 } (N \\bmod T) \\text{ 项}",
           "note": [
             [
               {
-                "text": "T=5 时：第 5 项 = 第 ((5−1) mod 5)+1 = 第 1 项；第 6 项 = 第 ((6−1) mod 5)+1 = 第 2 项。先枚举前几项，找到与前面重复的位置。"
+                "text": "先枚举前几项，找到与前面重复的位置。"
               }
             ]
           ]
@@ -219,6 +249,219 @@
       "defaultShowAnalysis": false
     },
     {
+      "id": "shuliang-c13-p4-q04",
+      "type": "example-reveal",
+      "source": "例 2 · 原稿 p.142",
+      "title": "方阵加一行一列：新总数",
+      "isRealQuestion": true,
+      "wrongNotebookEligible": false,
+      "stem": "小明用石子摆了一个实心方阵，若再给方阵加上一行一列要多用 17 颗石子，则新添加后的方阵总共有（）颗石子。",
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "49 颗"
+            }
+          ],
+          "note": "把 17 当成 7²。",
+          "noteTone": "negative"
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "64 颗"
+            }
+          ],
+          "note": "只算原方阵 8²。",
+          "noteTone": "negative"
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "81 颗"
+            }
+          ]
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "100 颗"
+            }
+          ],
+          "note": "把新方阵当成 10²。",
+          "noteTone": "negative"
+        }
+      ],
+      "answer": "C",
+      "answerVerified": true,
+      "answerSource": "解析原文+复算",
+      "analysis": [
+        [
+          {
+            "text": "破题点：原方阵边长 n，加一行一列需要 n+n+1=2n+1 颗（交点只算一次）。"
+          }
+        ],
+        [
+          {
+            "text": "列式：2n+1=17 → n=8；新方阵=(8+1)²=81，或 8²+17=81。"
+          }
+        ],
+        [
+          {
+            "text": "易错点：一行一列的交点重复算了 1 颗，要加 1 不是减 1；问的是新方阵总数。"
+          }
+        ]
+      ],
+      "showAnalysisToggle": true,
+      "defaultShowAnalysis": false
+    },
+    {
+      "id": "shuliang-c13-p4-q05",
+      "type": "example-reveal",
+      "source": "例 3 · 原稿 p.142",
+      "title": "鲜花与彩旗：合成新方阵",
+      "isRealQuestion": true,
+      "wrongNotebookEligible": false,
+      "stem": "某次运动会需组织长宽相等的方阵。组织方安排了一个鲜花方阵和一个彩旗方阵，两个方阵分别入场完毕后又合成一个方阵，鲜花方阵的人恰好组成新方阵最外圈。已知彩旗方阵比鲜花方阵多 28 人，则新方阵的总人数为（）。",
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "100 人"
+            }
+          ]
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "144 人"
+            }
+          ],
+          "note": "把 n=10 当成答案。",
+          "noteTone": "negative"
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "196 人"
+            }
+          ],
+          "note": "把 n=12 当成答案。",
+          "noteTone": "negative"
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "256 人"
+            }
+          ],
+          "note": "把 n=14 当成答案。",
+          "noteTone": "negative"
+        }
+      ],
+      "answer": "A",
+      "answerVerified": true,
+      "answerSource": "解析原文+复算",
+      "analysis": [
+        [
+          {
+            "text": "破题点：新方阵边长比彩旗方阵多 2（外圈一层），鲜花方阵人数 = 彩旗方阵人数 −28。"
+          }
+        ],
+        [
+          {
+            "text": "列式：设彩旗方阵边长 n，则 (n+2)²=n²+(n²−28) → n²−4n−32=0 → n=8；新方阵=(8+2)²=100。"
+          }
+        ],
+        [
+          {
+            "text": "易错点：新方阵边长是 n+2，不是 n+1；鲜花方阵人数不是 28，而是比彩旗少 28。"
+          }
+        ]
+      ],
+      "showAnalysisToggle": true,
+      "defaultShowAnalysis": false
+    },
+    {
+      "id": "shuliang-c13-p4-q06",
+      "type": "example-reveal",
+      "source": "例 4 · 原稿 p.142",
+      "title": "中空方阵：总人数",
+      "isRealQuestion": true,
+      "wrongNotebookEligible": false,
+      "stem": "有一队士兵排成若干层的中空方阵，外层人数共有 60 人，中间一层共 44 人，则该方阵士兵的总人数是：",
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "156 人"
+            }
+          ],
+          "note": "只加了 3 层。",
+          "noteTone": "negative"
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "210 人"
+            }
+          ],
+          "note": "按 44×4 算。",
+          "noteTone": "negative"
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "220 人"
+            }
+          ]
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "280 人"
+            }
+          ],
+          "note": "多算了一层 60。",
+          "noteTone": "negative"
+        }
+      ],
+      "answer": "C",
+      "answerVerified": true,
+      "answerSource": "解析原文+复算",
+      "analysis": [
+        [
+          {
+            "text": "破题点：中空方阵相邻两层人数差 8；外层 60、中间 44，说明从外到内是 60、52、44、36、28 五层（44 在正中）。"
+          }
+        ],
+        [
+          {
+            "text": "列式：总人数 =60+52+44+36+28=44×5=220。"
+          }
+        ],
+        [
+          {
+            "text": "易错点：中间层 44 说明层数是奇数 5 层，不是 4 层；相邻层差是 8。"
+          }
+        ]
+      ],
+      "showAnalysisToggle": true,
+      "defaultShowAnalysis": false
+    },
+    {
       "id": "shuliang-c13-p4-q02",
       "type": "example-reveal",
       "source": "例 2 · 原稿 p.143",
@@ -288,6 +531,77 @@
       "defaultShowAnalysis": false
     },
     {
+      "id": "shuliang-c13-p4-q07",
+      "type": "example-reveal",
+      "source": "例 1 · 原稿 p.143",
+      "title": "500 人报数：最后一个报几",
+      "isRealQuestion": true,
+      "wrongNotebookEligible": false,
+      "stem": "500 个同学从前往后排成一列，按下面的规则报数：如果某个同学报数是一位数，后面的同学就要报出这个数与 7 的和；如果某个同学报的数是两位数，后面的同学就要报出这个数的个位数与 4 的和。现在让第一位同学报 1，问：最后一个同学报的是几？",
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "8"
+            }
+          ],
+          "note": "把周期起点当成第 1 位。",
+          "noteTone": "negative"
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "9"
+            }
+          ],
+          "note": "余数 4 对应的数。",
+          "noteTone": "negative"
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "10"
+            }
+          ]
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "11"
+            }
+          ],
+          "note": "余数 6 对应的数。",
+          "noteTone": "negative"
+        }
+      ],
+      "answer": "C",
+      "answerVerified": true,
+      "answerSource": "解析原文+复算",
+      "analysis": [
+        [
+          {
+            "text": "破题点：先按规则枚举，找到第一次重复的数，确定周期起点和长度。"
+          }
+        ],
+        [
+          {
+            "text": "列式：1、8、15、9、16、10、4、11、5、12、6、13、7、14、8…从第 2 位的 8 开始循环，周期 13；除去第 1 位，499÷13=38…5，第 5 个是 10。"
+          }
+        ],
+        [
+          {
+            "text": "易错点：周期从第 2 位开始，不是第 1 位；余数 5 是周期内第 5 个数 10。"
+          }
+        ]
+      ],
+      "showAnalysisToggle": true,
+      "defaultShowAnalysis": false
+    },
+    {
       "id": "shuliang-c13-p4-q03",
       "type": "example-reveal",
       "source": "例 3 · 原稿 p.144",
@@ -350,6 +664,148 @@
         [
           {
             "text": "易错点：每隔 6 个是周期 7，不是 6；首尾两段不能算入。"
+          }
+        ]
+      ],
+      "showAnalysisToggle": true,
+      "defaultShowAnalysis": false
+    },
+    {
+      "id": "shuliang-c13-p4-q08",
+      "type": "example-reveal",
+      "source": "例 1 · 原稿 p.144",
+      "title": "首尾贴标签：最少多少件",
+      "isRealQuestion": true,
+      "wrongNotebookEligible": false,
+      "stem": "产品出货前需要在仓库堆放成一排贴标签。小王从左侧第一个开始贴黄色标签，之后每隔 2 件产品贴一个黄色标签；小李从右侧第一个开始贴红色标签，之后每隔 3 件产品贴一个红色标签。最终这批产品有 11 件产品两种标签都有，则这批产品最少有多少件？",
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "132 件"
+            }
+          ],
+          "note": "11×12。",
+          "noteTone": "negative"
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "66 件"
+            }
+          ],
+          "note": "11×6。",
+          "noteTone": "negative"
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "120 件"
+            }
+          ],
+          "note": "10×12。",
+          "noteTone": "negative"
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "121 件"
+            }
+          ]
+        }
+      ],
+      "answer": "D",
+      "answerVerified": true,
+      "answerSource": "解析原文+复算",
+      "analysis": [
+        [
+          {
+            "text": "破题点：黄色每 3 件一次、红色每 4 件一次，同时有双标签的周期是 LCM(3,4)=12。"
+          }
+        ],
+        [
+          {
+            "text": "列式：要让双标签最少，先让第一件同时有双标签，再安排 10 个完整周期（10×12）后第 11 次出现；总数 =10×12+1=121。"
+          }
+        ],
+        [
+          {
+            "text": "易错点：11 次重叠不是 11×12；第一次在开头，后面 10 个周期。"
+          }
+        ]
+      ],
+      "showAnalysisToggle": true,
+      "defaultShowAnalysis": false
+    },
+    {
+      "id": "shuliang-c13-p4-q09",
+      "type": "example-reveal",
+      "source": "例 2 · 原稿 p.144",
+      "title": "100 本书：没被标识几本",
+      "isRealQuestion": true,
+      "wrongNotebookEligible": false,
+      "stem": "100 本书叠放起来，先从上往下数一遍，数到 6 的倍数在该书上做一个标识，一直数完。再从下往上数一遍，每数到 7 的倍数在该书上做一个标识，一直数完。问没被标识的书一共有多少本？",
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "70 本"
+            }
+          ],
+          "note": "把重叠数算成 0。",
+          "noteTone": "negative"
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "71 本"
+            }
+          ],
+          "note": "把重叠数算成 1。",
+          "noteTone": "negative"
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "72 本"
+            }
+          ]
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "73 本"
+            }
+          ],
+          "note": "把 7 的倍数算成 13 个。",
+          "noteTone": "negative"
+        }
+      ],
+      "answer": "C",
+      "answerVerified": true,
+      "answerSource": "解析原文+复算",
+      "analysis": [
+        [
+          {
+            "text": "破题点：先分别数出 6 的倍数、7 的倍数，再减去重复标识的书（同时满足两个条件）。"
+          }
+        ],
+        [
+          {
+            "text": "列式：6 的倍数 16 本；从下往上 7 的倍数对应从上往下 100−7+1=94 开始，即 3+7k，共 14 本；重复标识满足 6a=7b+3，第一个是 24，之后每 42 一个，共 24、66 两本；标识 16+14−2=28；未标识 100−28=72。"
+          }
+        ],
+        [
+          {
+            "text": "易错点：从下往上的 7 的倍数不是 7、14…；重复标识是 24、66，不是所有 42 的倍数。"
           }
         ]
       ],

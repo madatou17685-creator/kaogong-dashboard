@@ -1,0 +1,143 @@
+{
+  "pageId": "shuliang-c2-p1",
+  "operations": [
+    {
+      "op": "insertAfter",
+      "blockId": "shuliang-c2-p1-b3",
+      "blocks": [
+        {
+          "id": "shuliang-c2-p1-sc01",
+          "type": "source-compare",
+          "title": "原稿怎么讲和差",
+          "quotes": [
+            {
+              "sourceName": "小P",
+              "sourceKind": "primary",
+              "page": 12,
+              "text": "四组关系中知道两组即可计算出 x 和 y 的具体值，这也是出题人常用的出题思路。",
+              "note": "四组关系：和、差、积、比。"
+            },
+            {
+              "sourceName": "小P",
+              "sourceKind": "primary",
+              "page": 12,
+              "text": "和差关系的快速计算思维：以 m 和 n 的平均值 x 为基准，正负波动 y 得到 m 和 n。",
+              "note": "原稿把和差公式解释成「平均值 ± 半差」。"
+            }
+          ],
+          "ourReading": [
+            [
+              {
+                "text": "本站把这句话拆成公式卡：较大数 = (m+n)/2，较小数 = (m−n)/2；先判断题目给的是「和+差」还是「差+倍数」，再决定套公式还是先化份数。"
+              }
+            ],
+            [
+              {
+                "text": "和差题最常见的失分点是「只给差值和倍数」：先用份数把差值对应到份数，再求各自的值；奇偶特性只用来排除选项，不代替计算。"
+              }
+            ]
+          ],
+          "difference": [
+            [
+              {
+                "text": "原稿用年龄、图书两个例子；本站补了奇偶特性卡，并把「和差」与「和差倍比」的边界写进方法卡，避免看到倍数就套和差公式。"
+              }
+            ]
+          ],
+          "sourceBlockId": "shuliang-c2-p1-pdf-01"
+        }
+      ]
+    },
+    {
+      "op": "navInsert",
+      "after": "shuliang-c2-p1-nav-formula",
+      "item": {
+        "id": "shuliang-c2-p1-nav-source",
+        "label": "来源对照",
+        "targetBlockId": "shuliang-c2-p1-sc01"
+      }
+    },
+    {
+      "op": "update",
+      "blockId": "shuliang-c2-p1-b3",
+      "set": {
+        "items": [
+          {
+            "label": "较大数",
+            "formula": "x = \\frac{m+n}{2}",
+            "note": "已知和 m 与差 n 时直接用；如果只给倍数和差，先化份数，不要硬套。"
+          },
+          {
+            "label": "较小数",
+            "formula": "y = \\frac{m-n}{2}",
+            "note": "m、n 要同口径；年龄题注意「几年前/几年后」先统一到同一年。"
+          },
+          {
+            "label": "记忆",
+            "formula": "以平均值为基准，正负波动半个差",
+            "note": [
+              [
+                {
+                  "text": "m 是和，n 是差；不理解就举两个具体数字验算。"
+                }
+              ]
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "op": "insertAfter",
+      "blockId": "shuliang-c2-p1-sc01",
+      "blocks": [
+        {
+          "id": "shuliang-c2-p1-recognize",
+          "type": "table",
+          "title": "识别信号：第 2 讲",
+          "columns": [
+            "题干信号",
+            "对应模型",
+            "第一步",
+            "本讲入口"
+          ],
+          "rows": [
+            [
+              "给和、给差，求两个数",
+              "和差公式",
+              "(和+差)÷2",
+              "和差关系"
+            ],
+            [
+              "甲是乙的几倍/多几",
+              "倍数化份数",
+              "设乙为 1 份",
+              "和差关系"
+            ],
+            [
+              "效率/时间/速度成比例",
+              "正比反比",
+              "先判断谁不变",
+              "正比与反比"
+            ],
+            [
+              "三个量比例不统一",
+              "比例统一/通分",
+              "找中间量搭桥",
+              "比例转化与通分"
+            ]
+          ],
+          "caption": "先根据题干信号判定模型，再回到对应页；不要一上来就设未知数。"
+        }
+      ]
+    },
+    {
+      "op": "navInsert",
+      "after": "shuliang-c2-p1-nav-source",
+      "item": {
+        "id": "shuliang-c2-p1-nav-recognize",
+        "label": "识别信号",
+        "targetBlockId": "shuliang-c2-p1-recognize"
+      }
+    }
+  ]
+}

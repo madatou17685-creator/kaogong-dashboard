@@ -71,7 +71,9 @@ export function classifySearchHit(
   if (
     hit.blockType === "example-reveal" ||
     hit.blockType === "argument-structure" ||
-    hit.blockType === "argument-sort"
+    hit.blockType === "argument-sort" ||
+    hit.blockType === "step-drill" ||
+    hit.blockType === "calc-input"
   ) {
     return "question";
   }

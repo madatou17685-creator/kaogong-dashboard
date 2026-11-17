@@ -1,0 +1,578 @@
+{
+  "pageId": "ziliaofenxi-c1-p4",
+  "operations": [
+    {
+      "op": "pageUpdate",
+      "set": {
+        "intro": [
+          [
+            {
+              "text": "本节把百分点、降幅、变化量、变化幅度四个容易混的口径分开。先修：增速、比重的含义。学完你能：① 看到「百分点」就做百分数相减；② 判断哪些对象能参加降幅比较；③ 区分变化量（绝对量）与变化幅度（比例）。预计 10 分钟。"
+            }
+          ]
+        ]
+      }
+    },
+    {
+      "op": "insertAfter",
+      "blockId": "ziliaofenxi-c1-p4-b0",
+      "blocks": [
+        {
+          "id": "ziliaofenxi-c1-p4-sc1",
+          "type": "source-compare",
+          "title": "百分点与三个「幅度」的分界",
+          "leftTitle": "讲义原文",
+          "rightTitle": "本站拆解",
+          "quotes": [
+            {
+              "sourceName": "小P 讲义",
+              "sourceKind": "primary",
+              "locator": "本页 · 百分点第 1 条",
+              "text": "百分点一般用于描述百分号数据的增量，用来和常规增速的“xx%”作区分。",
+              "note": "百分点描述的是两个百分数的差。"
+            },
+            {
+              "sourceName": "小P 讲义",
+              "sourceKind": "primary",
+              "locator": "本页 · 降幅、变化量、变化幅度表第 1 行",
+              "text": "只有下降对象才有降幅，增加对象不能参与“降幅最大”比较。",
+              "note": "降幅有方向前提：必须先确认在下降。"
+            },
+            {
+              "sourceName": "小P 讲义",
+              "sourceKind": "primary",
+              "locator": "本页 · 是否取绝对值第 2 条",
+              "text": "变化幅度：看增速的绝对值。",
+              "note": "变化幅度是比例，不是绝对量。"
+            }
+          ],
+          "ourReading": [
+            [
+              {
+                "text": "百分点只用于「两个百分数相减」：25% 到 30% 是提高 5 个百分点，不是提高 5%。如果再对 5 个百分点求增速，得到的是另一个量，题目通常不问。"
+              }
+            ],
+            [
+              {
+                "text": "降幅、变化量、变化幅度的区别在分母和绝对值：降幅=|减少量|÷基期，只对下降对象定义；变化量=|现期−基期|，是绝对量；变化幅度=|增量|÷基期，是比例。三者不能互相替代。"
+              }
+            ]
+          ],
+          "difference": [
+            [
+              {
+                "text": "讲义用表格并列四个口径，实战要先看主语：主语是「增速」时用百分点描述差值，主语是「对象」时看变化量或变化幅度。出现「降幅收窄/扩大」时，说的是降幅本身在变小或变大，不是减少量在变。"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "op": "insertAfter",
+      "blockId": "ziliaofenxi-c1-p4-sc1",
+      "blocks": [
+        {
+          "id": "ziliaofenxi-c1-p4-method-boundary",
+          "type": "table",
+          "title": "四个口径怎么分",
+          "columns": [
+            "情形",
+            "首选",
+            "为什么",
+            "注意"
+          ],
+          "rows": [
+            [
+              "两个百分数相减",
+              "用百分点",
+              "单位是「个」不是「%」",
+              "不再除基期"
+            ],
+            [
+              "增速由正转负或由负转正",
+              "先看方向",
+              "符号变化优先",
+              "用百分点描述差距"
+            ],
+            [
+              "降幅比较",
+              "只比下降对象",
+              "降幅=减少量÷基期",
+              "增长项不参与"
+            ],
+            [
+              "变化量比较",
+              "|现期−基期|",
+              "看绝对量",
+              "不看方向"
+            ],
+            [
+              "变化幅度比较",
+              "|增量|÷基期",
+              "看比例",
+              "分母是基期"
+            ],
+            [
+              "涨跌幅度",
+              "保留正负",
+              "与变化幅度不同",
+              "看题干用词"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "op": "insertAfter",
+      "blockId": "ziliaofenxi-c1-p4-q2-power-decline-rate",
+      "blocks": [
+        {
+          "id": "ziliaofenxi-c1-p4-sd1",
+          "type": "step-drill",
+          "title": "跟做：四类发电设备降幅",
+          "intro": [
+            [
+              {
+                "text": "先还原基期，再用减少量除以基期；四个对象都下降，才能一起比较降幅。"
+              }
+            ]
+          ],
+          "steps": [
+            {
+              "id": "s1",
+              "prompt": "降幅的正确算法是？",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "减少量÷基期，基期=现期+减少量",
+                  "note": "降幅是下降时的增速绝对值。",
+                  "noteTone": "positive"
+                },
+                {
+                  "key": "B",
+                  "text": "减少量÷现期",
+                  "note": "分母应是基期，不是现期。",
+                  "noteTone": "negative"
+                },
+                {
+                  "key": "C",
+                  "text": "现期÷减少量",
+                  "note": "倒过来了。",
+                  "noteTone": "negative"
+                },
+                {
+                  "key": "D",
+                  "text": "减少量×基期",
+                  "note": "量纲不对。",
+                  "noteTone": "negative"
+                }
+              ],
+              "answer": "A",
+              "explanation": [
+                [
+                  {
+                    "text": "降幅=|减少量|÷基期，而基期=现期+减少量。"
+                  }
+                ]
+              ]
+            },
+            {
+              "id": "s2",
+              "prompt": "水电的基期与降幅约为？",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "3133 小时，9.1%",
+                  "note": "3133 是现期，不是基期。",
+                  "noteTone": "negative"
+                },
+                {
+                  "key": "B",
+                  "text": "3418 小时，8.3%",
+                  "note": "3133+285=3418，285/3418≈8.34%。",
+                  "noteTone": "positive"
+                },
+                {
+                  "key": "C",
+                  "text": "3418 小时，9.1%",
+                  "note": "降幅没有 9.1% 这么高。",
+                  "noteTone": "negative"
+                },
+                {
+                  "key": "D",
+                  "text": "3133 小时，8.3%",
+                  "note": "分母用错成现期。",
+                  "noteTone": "negative"
+                }
+              ],
+              "answer": "B",
+              "explanation": [
+                [
+                  {
+                    "text": "基期 3133+285=3418，降幅 285/3418≈8.34%。"
+                  }
+                ]
+              ]
+            },
+            {
+              "id": "s3",
+              "prompt": "常规水电的降幅约为？",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "8.3%",
+                  "note": "这是水电的降幅。",
+                  "noteTone": "negative"
+                },
+                {
+                  "key": "B",
+                  "text": "4.0%",
+                  "note": "这是并网太阳能的降幅。",
+                  "noteTone": "negative"
+                },
+                {
+                  "key": "C",
+                  "text": "7.5%",
+                  "note": "278/(3423+278)=278/3701≈7.51%。",
+                  "noteTone": "positive"
+                },
+                {
+                  "key": "D",
+                  "text": "0.5%",
+                  "note": "这是抽水蓄能的降幅。",
+                  "noteTone": "negative"
+                }
+              ],
+              "answer": "C",
+              "explanation": [
+                [
+                  {
+                    "text": "278/3701≈7.51%。"
+                  }
+                ]
+              ]
+            },
+            {
+              "id": "s4",
+              "prompt": "抽水蓄能与并网太阳能的降幅分别约为？",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "4.0% 与 0.5%",
+                  "note": "两个对象的值写反了。",
+                  "noteTone": "negative"
+                },
+                {
+                  "key": "B",
+                  "text": "7.5% 与 8.3%",
+                  "note": "这是常规水电与水电。",
+                  "noteTone": "negative"
+                },
+                {
+                  "key": "C",
+                  "text": "8.3% 与 7.5%",
+                  "note": "对象和顺序都不对。",
+                  "noteTone": "negative"
+                },
+                {
+                  "key": "D",
+                  "text": "0.5% 与 4.0%",
+                  "note": "6/1181≈0.51%，54/1340≈4.03%。",
+                  "noteTone": "positive"
+                }
+              ],
+              "answer": "D",
+              "explanation": [
+                [
+                  {
+                    "text": "抽水蓄能 6/1181≈0.51%；并网太阳能 54/1340≈4.03%。"
+                  }
+                ]
+              ]
+            },
+            {
+              "id": "s5",
+              "prompt": "四项中降幅最大的是？",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "水电",
+                  "note": "降幅约 8.34%，四项最大。",
+                  "noteTone": "positive"
+                },
+                {
+                  "key": "B",
+                  "text": "常规水电",
+                  "note": "降幅约 7.51%，小于水电。",
+                  "noteTone": "negative"
+                },
+                {
+                  "key": "C",
+                  "text": "抽水蓄能",
+                  "note": "降幅约 0.51%，最小。",
+                  "noteTone": "negative"
+                },
+                {
+                  "key": "D",
+                  "text": "并网太阳能发电",
+                  "note": "降幅约 4.03%，小于水电。",
+                  "noteTone": "negative"
+                }
+              ],
+              "answer": "A",
+              "explanation": [
+                [
+                  {
+                    "text": "四项降幅约为 8.34%、7.51%、0.51%、4.03%，水电最大，选 A。"
+                  }
+                ]
+              ]
+            }
+          ],
+          "summary": [
+            [
+              {
+                "text": "降幅三步：确认只比下降对象 → 现期加回减少量得基期 → 减少量除以基期。"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "op": "insertAfter",
+      "blockId": "ziliaofenxi-c1-p4-sd1",
+      "blocks": [
+        {
+          "id": "ziliaofenxi-c1-p4-ci1",
+          "type": "calc-input",
+          "title": "估算：2023 年成交总额增速",
+          "prompt": "2023 年全国亿元以上商品交易市场成交总额 398 亿元，2022 年为 338 亿元。2023 年同比增速约为多少？",
+          "unit": "%",
+          "answerValue": 17.8,
+          "tolerance": 0.5,
+          "hint": "先算 398−338，再除以 338。",
+          "explanation": [
+            [
+              {
+                "text": "增量 60，增速 60/338≈0.1775，即约 17.8%。"
+              }
+            ]
+          ],
+          "source": "估算练习·据本页数据"
+        },
+        {
+          "id": "ziliaofenxi-c1-p4-ci2",
+          "type": "calc-input",
+          "title": "估算：水电利用小时降幅",
+          "prompt": "2023 年水电利用小时 3133 小时，同比降低 285 小时。水电利用小时同比降幅约为多少？",
+          "unit": "%",
+          "answerValue": 8.3,
+          "tolerance": 0.4,
+          "hint": "基期 = 3133 + 285。",
+          "explanation": [
+            [
+              {
+                "text": "基期 3133+285=3418，降幅 285/3418≈0.0834，即约 8.3%。"
+              }
+            ]
+          ],
+          "source": "估算练习·据本页数据"
+        }
+      ]
+    },
+    {
+      "op": "update",
+      "blockId": "ziliaofenxi-c1-p4-q1-market-percentage-point",
+      "set": {
+        "options": [
+          {
+            "key": "A",
+            "text": [
+              {
+                "text": "提高不到 10 个百分点"
+              }
+            ],
+            "note": "2023 年增速 60/338≈17.8%，2019 年增速 39/399≈9.8%，差约 8 个百分点。",
+            "noteTone": "positive"
+          },
+          {
+            "key": "B",
+            "text": [
+              {
+                "text": "提高超过 10 个百分点"
+              }
+            ],
+            "note": "差约 8 个百分点，不到 10 个百分点。",
+            "noteTone": "negative"
+          },
+          {
+            "key": "C",
+            "text": [
+              {
+                "text": "降低不到 10 个百分点"
+              }
+            ],
+            "note": "2023 年增速高于 2019 年，是提高不是降低。",
+            "noteTone": "negative"
+          },
+          {
+            "key": "D",
+            "text": [
+              {
+                "text": "降低超过 10 个百分点"
+              }
+            ],
+            "note": "方向反了，幅度也不到 10 个百分点。",
+            "noteTone": "negative"
+          }
+        ]
+      }
+    },
+    {
+      "op": "update",
+      "blockId": "ziliaofenxi-c1-p4-q2-power-decline-rate",
+      "set": {
+        "options": [
+          {
+            "key": "A",
+            "text": [
+              {
+                "text": "水电",
+                "hintTerms": [
+                  "水电"
+                ]
+              }
+            ],
+            "note": "水电降幅 285/3418≈8.34%，四项最大。",
+            "noteTone": "positive"
+          },
+          {
+            "key": "B",
+            "text": [
+              {
+                "text": "常规水电",
+                "hintTerms": [
+                  "常规水电"
+                ]
+              }
+            ],
+            "note": "常规水电 278/3701≈7.51%，小于水电。",
+            "noteTone": "negative"
+          },
+          {
+            "key": "C",
+            "text": [
+              {
+                "text": "抽水蓄能",
+                "hintTerms": [
+                  "抽水蓄能"
+                ]
+              }
+            ],
+            "note": "抽水蓄能 6/1181≈0.51%，四项最小。",
+            "noteTone": "negative"
+          },
+          {
+            "key": "D",
+            "text": [
+              {
+                "text": "并网太阳能发电",
+                "hintTerms": [
+                  "并网太阳能发电"
+                ]
+              }
+            ],
+            "note": "并网太阳能 54/1340≈4.03%，小于水电。",
+            "noteTone": "negative"
+          }
+        ]
+      }
+    },
+    {
+      "op": "update",
+      "blockId": "ziliaofenxi-c1-p4-q3-job-change-rate",
+      "set": {
+        "options": [
+          {
+            "key": "A",
+            "text": [
+              {
+                "text": "2 级岗"
+              }
+            ],
+            "note": "2 级岗变化量 20，基期 80，变化幅度 20/80=25%，远大于 4 级岗。",
+            "noteTone": "negative"
+          },
+          {
+            "key": "B",
+            "text": [
+              {
+                "text": "3 级岗"
+              }
+            ],
+            "note": "3 级岗 20/160=12.5%。",
+            "noteTone": "negative"
+          },
+          {
+            "key": "C",
+            "text": [
+              {
+                "text": "4 级岗"
+              }
+            ],
+            "note": "4 级岗 10/320=3.125%，四项最小。",
+            "noteTone": "positive"
+          },
+          {
+            "key": "D",
+            "text": [
+              {
+                "text": "5 级岗"
+              }
+            ],
+            "note": "5 级岗 200/600≈33.3%，四项最大。",
+            "noteTone": "negative"
+          }
+        ]
+      }
+    },
+    {
+      "op": "navInsert",
+      "after": "ziliaofenxi-c1-p4-nav-0",
+      "item": {
+        "id": "ziliaofenxi-c1-p4-nav-sc1",
+        "label": "来源对照",
+        "targetBlockId": "ziliaofenxi-c1-p4-sc1"
+      }
+    },
+    {
+      "op": "navInsert",
+      "after": "ziliaofenxi-c1-p4-nav-sc1",
+      "item": {
+        "id": "ziliaofenxi-c1-p4-nav-mb",
+        "label": "方法怎么选",
+        "targetBlockId": "ziliaofenxi-c1-p4-method-boundary"
+      }
+    },
+    {
+      "op": "navInsert",
+      "after": "ziliaofenxi-c1-p4-nav-4",
+      "item": {
+        "id": "ziliaofenxi-c1-p4-nav-sd1",
+        "label": "跟做",
+        "targetBlockId": "ziliaofenxi-c1-p4-sd1"
+      }
+    },
+    {
+      "op": "navInsert",
+      "after": "ziliaofenxi-c1-p4-nav-sd1",
+      "item": {
+        "id": "ziliaofenxi-c1-p4-nav-ci1",
+        "label": "估算填空",
+        "targetBlockId": "ziliaofenxi-c1-p4-ci1"
+      }
+    }
+  ]
+}

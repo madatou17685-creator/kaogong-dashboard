@@ -13,7 +13,7 @@
     ],
     [
       {
-        "text": "这一页用「蒸发后补 12%」「60/90/水」「三杯混合」三道题，练线段混合和「总溶质守恒」。"
+        "text": "这一页用 5 道题：「蒸发后补 12%」「60/90/水」「三杯混合」，再加消毒液倒出和酒精加海水，练线段混合、总溶质守恒和重复操作。"
       }
     ]
   ],
@@ -44,6 +44,16 @@
         "id": "shuliang-c7-p2-nav-q3",
         "label": "例 2 三杯混合",
         "targetBlockId": "shuliang-c7-p2-q03"
+      },
+      {
+        "id": "shuliang-c7-p2-nav-q4",
+        "label": "例 1 消毒液",
+        "targetBlockId": "shuliang-c7-p2-q04"
+      },
+      {
+        "id": "shuliang-c7-p2-nav-q5",
+        "label": "例 2 酒精加海水",
+        "targetBlockId": "shuliang-c7-p2-q05"
       },
       {
         "id": "shuliang-c7-p2-nav-pdf",
@@ -160,7 +170,7 @@
       "id": "shuliang-c7-p2-b6",
       "type": "section-heading",
       "title": "二、例题：先拆过程，再抓总溶质",
-      "subtitle": "蒸发后补液、硫酸加水、三杯混合"
+      "subtitle": "蒸发后补液、硫酸加水、三杯混合、重复操作"
     },
     {
       "id": "shuliang-c7-p2-q01",
@@ -370,6 +380,148 @@
       "defaultShowAnalysis": false
     },
     {
+      "id": "shuliang-c7-p2-q04",
+      "type": "example-reveal",
+      "source": "例 1 · 原稿 p.68",
+      "title": "倒出再加满：每次乘剩余比例",
+      "isRealQuestion": true,
+      "wrongNotebookEligible": false,
+      "stem": "从一瓶浓度为 20% 的消毒液中倒出 2/5 后，加满清水，再倒出 2/5，又加满清水，此时消毒液的浓度为：",
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "7.2%"
+            }
+          ]
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "3.2%"
+            }
+          ],
+          "note": "把 (3/5)^2 算成 0.16 后再乘 20%。",
+          "noteTone": "negative"
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "5.0%"
+            }
+          ],
+          "note": "只操作了一次，用 20%×1/4。",
+          "noteTone": "negative"
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "4.8%"
+            }
+          ],
+          "note": "把 2/5 当成 1/5，算成 20%×0.24。",
+          "noteTone": "negative"
+        }
+      ],
+      "answer": "A",
+      "answerVerified": true,
+      "answerSource": "解析原文+复算",
+      "analysis": [
+        [
+          {
+            "text": "破题点：每次倒出 2/5，剩余 3/5，再加满水，溶质按 3/5 保留；浓度每次乘 3/5。"
+          }
+        ],
+        [
+          {
+            "text": "列式：20%×(3/5)×(3/5)=20%×9/25=7.2%。"
+          }
+        ],
+        [
+          {
+            "text": "易错点：倒出的是溶液，溶质和溶液一起按比例减少；两次操作要乘两次 3/5。"
+          }
+        ]
+      ],
+      "showAnalysisToggle": true,
+      "defaultShowAnalysis": false
+    },
+    {
+      "id": "shuliang-c7-p2-q05",
+      "type": "example-reveal",
+      "source": "例 2 · 原稿 p.68",
+      "title": "倒出一半再加满：浓度折半三次",
+      "isRealQuestion": true,
+      "wrongNotebookEligible": false,
+      "stem": "从装有 120 克浓度 80% 酒精溶液的烧杯中倒出 60 克酒精溶液后再加入 60 克海水并使之混合均匀，接着重复以上步骤两次，最终烧杯中酒精溶液浓度为（ ）。",
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "5%"
+            }
+          ],
+          "note": "把三次折半算成四次，得到 5%。",
+          "noteTone": "negative"
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "10%"
+            }
+          ]
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "15%"
+            }
+          ],
+          "note": "只折半两次，80%×1/4=20% 后又取 15%。",
+          "noteTone": "negative"
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "17.5%"
+            }
+          ],
+          "note": "用 80%−3×20%=20% 的线性递减。",
+          "noteTone": "negative"
+        }
+      ],
+      "answer": "B",
+      "answerVerified": true,
+      "answerSource": "解析原文+复算",
+      "analysis": [
+        [
+          {
+            "text": "破题点：每次倒出 60 克、加 60 克海水，溶液总量不变，酒精溶质减半；浓度每次乘 1/2。"
+          }
+        ],
+        [
+          {
+            "text": "列式：80%×(1/2)^3=80%×1/8=10%。"
+          }
+        ],
+        [
+          {
+            "text": "易错点：海水不含酒精，加入的是 0% 溶液；溶液总量始终 120 克，不是每次增加。"
+          }
+        ]
+      ],
+      "showAnalysisToggle": true,
+      "defaultShowAnalysis": false
+    },
+    {
       "id": "shuliang-c7-p2-b7",
       "type": "tip",
       "variant": "warning",
@@ -382,7 +534,7 @@
         ],
         [
           {
-            "text": "硫酸题 90% 溶液不是 50 克；三杯混合不用分别求倒入量，整体溶质守恒更快。"
+            "text": "硫酸题 90% 溶液不是 50 克；三杯混合不用分别求倒入量，整体溶质守恒更快。消毒液每次倒出 2/5、剩余 3/5，浓度乘两次 3/5；酒精加海水每次溶液总量不变，浓度折半。"
           }
         ]
       ]

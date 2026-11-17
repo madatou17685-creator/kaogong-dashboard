@@ -1,0 +1,226 @@
+{
+  "pageId": "shuliang-c12-p1",
+  "operations": [
+    {
+      "op": "insertAfter",
+      "blockId": "shuliang-c12-p1-b2",
+      "blocks": [
+        {
+          "id": "shuliang-c12-p1-sc01",
+          "type": "source-compare",
+          "title": "原稿怎么定义古典概率",
+          "quotes": [
+            {
+              "sourceName": "小P",
+              "sourceKind": "primary",
+              "page": 117,
+              "text": "古典概率指在所有可能结果等可能的情况下，事件A发生概率 = 构成事件A的结果数 / 已定事实下的全部结果数。",
+              "note": "前提是「等可能」，否则不能用这个公式。"
+            },
+            {
+              "sourceName": "小P",
+              "sourceKind": "primary",
+              "page": 117,
+              "text": "扔两枚硬币从结果来看，有3种：2正、2反、1正1反；但此时1正1反与2正、2反的概率并不相等。",
+              "note": "数情况前先确认每种情况是否等可能。"
+            }
+          ],
+          "ourReading": [
+            [
+              {
+                "text": "本站把古典概率写成「分子÷分母」，但先做两件事：判断有没有顺序，确认每种情况是否等可能。分母用组合，分子也要用组合。"
+              }
+            ],
+            [
+              {
+                "text": "至少/至多先算反面：至少一位女的反面是全是男；反面情况少时，1−反面最快。"
+              }
+            ]
+          ],
+          "difference": [
+            [
+              {
+                "text": "原稿用抛硬币说明「3 种结果不等于等可能」；本站把这个坑单独做成易错点，并在例题里固定「分母、分子口径一致」的检查。"
+              }
+            ]
+          ],
+          "sourceBlockId": "shuliang-c12-p1-pdf-01"
+        }
+      ]
+    },
+    {
+      "op": "navInsert",
+      "after": "shuliang-c12-p1-nav-formula",
+      "item": {
+        "id": "shuliang-c12-p1-nav-source",
+        "label": "来源对照",
+        "targetBlockId": "shuliang-c12-p1-sc01"
+      }
+    },
+    {
+      "op": "update",
+      "blockId": "shuliang-c12-p1-b2",
+      "set": {
+        "items": [
+          {
+            "label": "定义",
+            "formula": "P(A) = \\frac{\\text{满足条件的情况数}}{\\text{总情况数}}",
+            "note": "P=满足条件数÷总情况数；前提是每种情况等可能，分母分子口径一致。"
+          },
+          {
+            "label": "分母",
+            "formula": "\\text{总情况数}",
+            "note": [
+              [
+                {
+                  "text": "通常用组合 C，只有涉及顺序时才用 A。"
+                }
+              ]
+            ]
+          },
+          {
+            "label": "分子",
+            "formula": "\\text{满足条件的情况数}",
+            "note": [
+              [
+                {
+                  "text": "按题目条件分类，分类相加。"
+                }
+              ]
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "op": "insertAfter",
+      "blockId": "shuliang-c12-p1-sc01",
+      "blocks": [
+        {
+          "id": "shuliang-c12-p1-recognize",
+          "type": "table",
+          "title": "识别信号：第 12 讲",
+          "columns": [
+            "题干信号",
+            "对应模型",
+            "第一步",
+            "本讲入口"
+          ],
+          "rows": [
+            [
+              "任取/随机，求概率",
+              "古典概率",
+              "分子÷分母",
+              "古典概率"
+            ],
+            [
+              "已知 A 发生/条件概率",
+              "条件概率",
+              "P(AB)/P(A)",
+              "条件概率与独立事件"
+            ],
+            [
+              "至少/至多",
+              "反面",
+              "1−反面",
+              "古典概率"
+            ],
+            [
+              "几何区域/面积",
+              "几何概率",
+              "面积比",
+              "给概率求概率与几何概率"
+            ],
+            [
+              "先排列组合再求概率",
+              "概率+计数",
+              "先数情况",
+              "概率与排列组合、倒推"
+            ]
+          ],
+          "caption": "先根据题干信号判定模型，再回到对应页；不要一上来就设未知数。"
+        }
+      ]
+    },
+    {
+      "op": "navInsert",
+      "after": "shuliang-c12-p1-nav-source",
+      "item": {
+        "id": "shuliang-c12-p1-nav-recognize",
+        "label": "识别信号",
+        "targetBlockId": "shuliang-c12-p1-recognize"
+      }
+    },
+    {
+      "op": "insertAfter",
+      "blockId": "shuliang-c12-p1-recognize",
+      "blocks": [
+        {
+          "id": "shuliang-c12-p1-compare01",
+          "type": "compare",
+          "title": "给情况求概率 vs 给概率求概率",
+          "leftTitle": "给情况 · 数情况",
+          "rightTitle": "给概率 · 用公式",
+          "leftItems": [
+            {
+              "content": [
+                [
+                  {
+                    "text": "题干给具体对象和数量，问概率。"
+                  }
+                ]
+              ]
+            },
+            {
+              "content": [
+                [
+                  {
+                    "text": "分母 = 总情况数，分子 = 满足条件数。"
+                  }
+                ]
+              ]
+            },
+            {
+              "content": [
+                [
+                  {
+                    "text": "先判断有没有顺序，分母分子口径一致。"
+                  }
+                ]
+              ]
+            }
+          ],
+          "rightItems": [
+            {
+              "content": [
+                [
+                  {
+                    "text": "题干直接给概率或独立事件。"
+                  }
+                ]
+              ]
+            },
+            {
+              "content": [
+                [
+                  {
+                    "text": "互斥相加，独立相乘。"
+                  }
+                ]
+              ]
+            },
+            {
+              "content": [
+                [
+                  {
+                    "text": "至少/至多先算反面。"
+                  }
+                ]
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

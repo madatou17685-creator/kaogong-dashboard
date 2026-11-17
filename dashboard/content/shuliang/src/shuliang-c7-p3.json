@@ -15,6 +15,11 @@
       {
         "text": "交换相等则相反：交换后两桶浓度相同，说明每桶内两种原溶液的比例相同，按总量比分配即可。"
       }
+    ],
+    [
+      {
+        "text": "这一页还用农场增产、工程效率、高铁两段速度、男女生占比四道题，练「混合增速/效率/速度」的线段法。"
+      }
     ]
   ],
   "sectionNav": {
@@ -44,6 +49,26 @@
         "id": "shuliang-c7-p3-nav-q2",
         "label": "例 1 甲乙交换",
         "targetBlockId": "shuliang-c7-p3-q02"
+      },
+      {
+        "id": "shuliang-c7-p3-nav-q3",
+        "label": "例 1 农场增产",
+        "targetBlockId": "shuliang-c7-p3-q03"
+      },
+      {
+        "id": "shuliang-c7-p3-nav-q4",
+        "label": "例 2 工程效率",
+        "targetBlockId": "shuliang-c7-p3-q04"
+      },
+      {
+        "id": "shuliang-c7-p3-nav-q5",
+        "label": "例 3 高铁两段",
+        "targetBlockId": "shuliang-c7-p3-q05"
+      },
+      {
+        "id": "shuliang-c7-p3-nav-q6",
+        "label": "例 1 男女占比",
+        "targetBlockId": "shuliang-c7-p3-q06"
       },
       {
         "id": "shuliang-c7-p3-nav-pdf",
@@ -322,6 +347,290 @@
         [
           {
             "text": "易错点：交换的是「溶液」不是溶质；两桶交换量相同。"
+          }
+        ]
+      ],
+      "showAnalysisToggle": true,
+      "defaultShowAnalysis": false
+    },
+    {
+      "id": "shuliang-c7-p3-q03",
+      "type": "example-reveal",
+      "source": "例 1 · 原稿 p.70",
+      "title": "混合增速：距离比转基期比",
+      "isRealQuestion": true,
+      "wrongNotebookEligible": false,
+      "stem": "由于改良了种植技术，农场 2017 年种植 A 和 B 两种作物，产量分别增加了 10% 和 25%。已知 2017 年两种作物总产量增加了 18%，问 2017 年 A 和 B 两种作物的产量之比是？",
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "7:8"
+            }
+          ],
+          "note": "把基期比 7:8 当成现期比。",
+          "noteTone": "negative"
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "8:7"
+            }
+          ],
+          "note": "把距离比 8:7 当成基期比。",
+          "noteTone": "negative"
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "176:175"
+            }
+          ],
+          "note": "把 77:100 约成 176:175 后取反。",
+          "noteTone": "negative"
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "77:100"
+            }
+          ]
+        }
+      ],
+      "answer": "D",
+      "answerVerified": true,
+      "answerSource": "解析原文+复算",
+      "analysis": [
+        [
+          {
+            "text": "破题点：总增速 18% 是 A、B 增速的加权平均；增速距离比 = 基期产量反比，先求基期比，再乘各自增速得现期比。"
+          }
+        ],
+        [
+          {
+            "text": "列式：A 的距离 25−18=7，B 的距离 18−10=8，基期比 7:8；现期比 7×1.1 : 8×1.25 = 7.7:10 = 77:100。"
+          }
+        ],
+        [
+          {
+            "text": "易错点：问的是 2017 年（现期）产量比，不是基期比；增速距离比是基期的反比。"
+          }
+        ]
+      ],
+      "showAnalysisToggle": true,
+      "defaultShowAnalysis": false
+    },
+    {
+      "id": "shuliang-c7-p3-q04",
+      "type": "example-reveal",
+      "source": "例 2 · 原稿 p.70",
+      "title": "效率变化与工期：线段法求效率比",
+      "isRealQuestion": true,
+      "wrongNotebookEligible": false,
+      "stem": "甲、乙两个工程队需要在规定的工期内完成某项工程。若甲、乙两队合作，则恰好能按期完成；若甲的效率提高 1/3，乙效率提高 1/2，则用原定工期 5/7 即可完成；若乙效率降低 1/4，则需要推迟 2 天才能完成。那么，该工程原定工期为（ ）。",
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "10 天"
+            }
+          ],
+          "note": "把 1 份=2 天当成 5 份。",
+          "noteTone": "negative"
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "12 天"
+            }
+          ],
+          "note": "把总效率比 10:9 当成 9:10。",
+          "noteTone": "negative"
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "16 天"
+            }
+          ],
+          "note": "用 2 天×8 份。",
+          "noteTone": "negative"
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "18 天"
+            }
+          ]
+        }
+      ],
+      "answer": "D",
+      "answerVerified": true,
+      "answerSource": "解析原文+复算",
+      "analysis": [
+        [
+          {
+            "text": "破题点：工程量不变，效率与时间成反比；先由「工期变 5/7」得总效率提高 2/5，再用线段法拆出甲乙效率比。"
+          }
+        ],
+        [
+          {
+            "text": "列式：总效率新/旧=7/5。设甲乙基期效率 a、b，则 a/3+b/2=(2/5)(a+b)，乘 30 得 10a+15b=12a+12b → 3b=2a → a:b=3:2。取 a=3、b=2，总效率 5；乙降低 1/4 后为 1.5，总效率 4.5，时间比 5:4.5=10:9；推迟 2 天对应 1 份，原定 9 份=18 天。"
+          }
+        ],
+        [
+          {
+            "text": "易错点：总效率提高是 2/5（因为时间变 5/7），不是 7/5；乙降低 1/4 后总效率是 4.5 份。"
+          }
+        ]
+      ],
+      "showAnalysisToggle": true,
+      "defaultShowAnalysis": false
+    },
+    {
+      "id": "shuliang-c7-p3-q05",
+      "type": "example-reveal",
+      "source": "例 3 · 原稿 p.70",
+      "title": "两段速度：鸡兔同笼求前段",
+      "isRealQuestion": true,
+      "wrongNotebookEligible": false,
+      "stem": "某高铁从甲地出发向相距 1500 千米的乙地行驶，其中前一段路以 180 千米/小时的平均速度行驶，后一段路以 260 千米/小时的平均速度行驶，7 个小时恰好走完全程。则前一段路共行驶了（ ）千米。",
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "540 千米"
+            }
+          ],
+          "note": "用 3 小时×180。",
+          "noteTone": "negative"
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "630 千米"
+            }
+          ],
+          "note": "用 3.5 小时×180。",
+          "noteTone": "negative"
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "720 千米"
+            }
+          ]
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "810 千米"
+            }
+          ],
+          "note": "用 4.5 小时×180。",
+          "noteTone": "negative"
+        }
+      ],
+      "answer": "C",
+      "answerVerified": true,
+      "answerSource": "解析原文+复算",
+      "analysis": [
+        [
+          {
+            "text": "破题点：两段路程相加 1500，时间相加 7；可以列方程，也可以用鸡兔同笼假设全是 180。"
+          }
+        ],
+        [
+          {
+            "text": "列式：假设 7 小时全按 180 行驶，走 7×180=1260 千米，比实际少 240 千米；每把 1 小时换成 260 多走 80 千米，所以后段 240÷80=3 小时，前段 4 小时；前段路程 4×180=720 千米。"
+          }
+        ],
+        [
+          {
+            "text": "易错点：240÷80=3 是后段用时，不是前段；前段用时 7−3=4 小时。"
+          }
+        ]
+      ],
+      "showAnalysisToggle": true,
+      "defaultShowAnalysis": false
+    },
+    {
+      "id": "shuliang-c7-p3-q06",
+      "type": "example-reveal",
+      "source": "例 1 · 原稿 p.71",
+      "title": "人数占比混合：线段比求总人数",
+      "isRealQuestion": true,
+      "wrongNotebookEligible": false,
+      "stem": "某高校艺术学院分音乐系和美术系两个系别，已知学院男生人数占总人数的 30%，且音乐系男女生人数之比为 1:3，美术系男女生人数之比为 2:3。问音乐系和美术系的总人数比为多少？",
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "2:1"
+            }
+          ]
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "3:2"
+            }
+          ],
+          "note": "把距离比 1:2 当成人数比。",
+          "noteTone": "negative"
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "2:3"
+            }
+          ],
+          "note": "把人数比取反。",
+          "noteTone": "negative"
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "1:2"
+            }
+          ],
+          "note": "把 25% 和 40% 直接相减。",
+          "noteTone": "negative"
+        }
+      ],
+      "answer": "A",
+      "answerVerified": true,
+      "answerSource": "解析原文+复算",
+      "analysis": [
+        [
+          {
+            "text": "破题点：男生的整体占比是两系男生占比的加权平均；先算两系男生占比，再用线段距离比 = 总人数反比。"
+          }
+        ],
+        [
+          {
+            "text": "列式：音乐系男生 1/(1+3)=25%，美术系 2/(2+3)=40%；整体 30%，距离 5% 和 10%，总人数比 10:5=2:1。"
+          }
+        ],
+        [
+          {
+            "text": "易错点：距离比是总人数的反比，不是正比；音乐系 1:3 的男生占比是 1/4，不是 1/3。"
           }
         ]
       ],

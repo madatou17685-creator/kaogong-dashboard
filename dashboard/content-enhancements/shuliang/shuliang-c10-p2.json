@@ -1,0 +1,49 @@
+{
+  "pageId": "shuliang-c10-p2",
+  "operations": [
+    {
+      "op": "insertAfter",
+      "blockId": "shuliang-c10-p2-b2",
+      "blocks": [
+        {
+          "id": "shuliang-c10-p2-sc02",
+          "type": "source-compare",
+          "title": "原稿这道题怎么问",
+          "quotes": [
+            {
+              "sourceName": "小P",
+              "sourceKind": "primary",
+              "page": 103,
+              "text": "某小学三年级有 4 个班，学校给他们订了 6 份相同的报纸，把这 6 份报纸分入这 4 班，每个班至少分 1 份报纸的方法有（ ）种。",
+              "note": "题干节选；本站把它拆成破题点、列式、易错点。"
+            }
+          ],
+          "ourReading": [
+            [
+              {
+                "text": "本站把「同素分堆与隔板法」整理成方法卡 + 例题：先判断模型，再按步骤列式；例题的破题点、列式、易错点分开写。"
+              }
+            ]
+          ],
+          "difference": [
+            [
+              {
+                "text": "原稿按页讲方法与例题；本站把判定信号和第一步单独提出来，并给每道例题补了选项批注与易错点。"
+              }
+            ]
+          ],
+          "sourceBlockId": "shuliang-c10-p2-pdf-01"
+        }
+      ]
+    },
+    {
+      "op": "navInsert",
+      "after": "shuliang-c10-p2-nav-model",
+      "item": {
+        "id": "shuliang-c10-p2-nav-source",
+        "label": "来源对照",
+        "targetBlockId": "shuliang-c10-p2-sc02"
+      }
+    }
+  ]
+}

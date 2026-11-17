@@ -1,0 +1,77 @@
+{
+  "pageId": "shuliang-c2-p2",
+  "operations": [
+    {
+      "op": "update",
+      "blockId": "shuliang-c2-p2-b3",
+      "set": {
+        "items": [
+          {
+            "label": "总价",
+            "formula": "总价 = 单价 \\times 数量",
+            "note": "单价×数量=总价；三者知二求一，先统一单位。"
+          },
+          {
+            "label": "工程",
+            "formula": "工程量 = 效率 \\times 时间",
+            "note": "工程量=效率×时间；正比反比只在「总量相同」时成立。"
+          },
+          {
+            "label": "行程",
+            "formula": "路程 = 速度 \\times 时间",
+            "note": "路程=速度×时间；平均速度不是速度的算术平均（除等路程外）。"
+          },
+          {
+            "label": "利润",
+            "formula": "总利润 = 单件利润 \\times 销量",
+            "note": "总利润=单件利润×销量；有折扣时先算实际售价，再算单件利润。"
+          }
+        ]
+      }
+    },
+    {
+      "op": "insertAfter",
+      "blockId": "shuliang-c2-p2-b3",
+      "blocks": [
+        {
+          "id": "shuliang-c2-p2-sc02",
+          "type": "source-compare",
+          "title": "原稿这道题怎么问",
+          "quotes": [
+            {
+              "sourceName": "小P",
+              "sourceKind": "primary",
+              "page": 15,
+              "text": "某项工程计划 300 天完成，开工 100 天后，由于施工人员减少，工作效率下降 20%，问完成该工程比原计划推迟多少天。",
+              "note": "题干节选；本站把它拆成破题点、列式、易错点。"
+            }
+          ],
+          "ourReading": [
+            [
+              {
+                "text": "本站把「正比与反比：效率、时间、速度」整理成方法卡 + 例题：先判断模型，再按步骤列式；例题的破题点、列式、易错点分开写。"
+              }
+            ]
+          ],
+          "difference": [
+            [
+              {
+                "text": "原稿按页讲方法与例题；本站把判定信号和第一步单独提出来，并给每道例题补了选项批注与易错点。"
+              }
+            ]
+          ],
+          "sourceBlockId": "shuliang-c2-p2-pdf-01"
+        }
+      ]
+    },
+    {
+      "op": "navInsert",
+      "after": "shuliang-c2-p2-nav-model",
+      "item": {
+        "id": "shuliang-c2-p2-nav-source",
+        "label": "来源对照",
+        "targetBlockId": "shuliang-c2-p2-sc02"
+      }
+    }
+  ]
+}

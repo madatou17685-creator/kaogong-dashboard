@@ -13,7 +13,7 @@
     ],
     [
       {
-        "text": "这一页用杀虫剂、等量蒸发、水母盐渍三道题，把「不变量是溶质」这件事练熟。"
+        "text": "这一页用 9 道题：杀虫剂、等量蒸发、水母盐渍，再加等量加水、加盐、海水养殖和两次混合，把「不变量是谁」这件事练熟。"
       }
     ]
   ],
@@ -41,9 +41,39 @@
         "targetBlockId": "shuliang-c7-p1-q02"
       },
       {
+        "id": "shuliang-c7-p1-nav-q4",
+        "label": "例 1 等量加水",
+        "targetBlockId": "shuliang-c7-p1-q04"
+      },
+      {
+        "id": "shuliang-c7-p1-nav-q5",
+        "label": "例 2 反推原浓度",
+        "targetBlockId": "shuliang-c7-p1-q05"
+      },
+      {
         "id": "shuliang-c7-p1-nav-q3",
         "label": "例 3 水母",
         "targetBlockId": "shuliang-c7-p1-q03"
+      },
+      {
+        "id": "shuliang-c7-p1-nav-q6",
+        "label": "例 1 海水养殖",
+        "targetBlockId": "shuliang-c7-p1-q06"
+      },
+      {
+        "id": "shuliang-c7-p1-nav-q7",
+        "label": "例 2 加盐",
+        "targetBlockId": "shuliang-c7-p1-q07"
+      },
+      {
+        "id": "shuliang-c7-p1-nav-q8",
+        "label": "例 1 蜂蜜水",
+        "targetBlockId": "shuliang-c7-p1-q08"
+      },
+      {
+        "id": "shuliang-c7-p1-nav-q9",
+        "label": "例 2 两次混合",
+        "targetBlockId": "shuliang-c7-p1-q09"
       },
       {
         "id": "shuliang-c7-p1-nav-pdf",
@@ -206,7 +236,7 @@
       "id": "shuliang-c7-p1-b7",
       "type": "section-heading",
       "title": "二、例题：先找不变量，再列比例",
-      "subtitle": "杀虫剂稀释、等量蒸发、水母盐渍"
+      "subtitle": "杀虫剂、等量蒸发、加水、加盐、混合"
     },
     {
       "id": "shuliang-c7-p1-q01",
@@ -347,6 +377,148 @@
       "defaultShowAnalysis": false
     },
     {
+      "id": "shuliang-c7-p1-q04",
+      "type": "example-reveal",
+      "source": "例 1 · 原稿 p.63",
+      "title": "等量加水：调和平均数",
+      "isRealQuestion": true,
+      "wrongNotebookEligible": false,
+      "stem": "某种溶液的浓度为 20%，加入水后溶液的浓度变为 15%，如果再加入同样多的水，则溶液浓度变为：",
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "13%"
+            }
+          ],
+          "note": "把 20 和 15 的差 5 直接减到 15 上。",
+          "noteTone": "negative"
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "12.5%"
+            }
+          ],
+          "note": "把 20 和 15 做算术平均后再减 3.75。",
+          "noteTone": "negative"
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "12%"
+            }
+          ]
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "10%"
+            }
+          ],
+          "note": "把 20% 直接除以 2。",
+          "noteTone": "negative"
+        }
+      ],
+      "answer": "C",
+      "answerVerified": true,
+      "answerSource": "解析原文+复算",
+      "analysis": [
+        [
+          {
+            "text": "破题点：每次加同样多的水，溶质不变；三次浓度构成连续调和平均数，20 和 12 的中间项是 15。"
+          }
+        ],
+        [
+          {
+            "text": "列式：设溶质 60，原溶液 300；加水 x 后 60/(300+x)=15% → x=100；再加 100，浓度 60/500=12%。"
+          }
+        ],
+        [
+          {
+            "text": "易错点：加水量相同，不是浓度每次减 5 个百分点；溶质始终不变。"
+          }
+        ]
+      ],
+      "showAnalysisToggle": true,
+      "defaultShowAnalysis": false
+    },
+    {
+      "id": "shuliang-c7-p1-q05",
+      "type": "example-reveal",
+      "source": "例 2 · 原稿 p.63",
+      "title": "等量加水：反推原浓度",
+      "isRealQuestion": true,
+      "wrongNotebookEligible": false,
+      "stem": "一份溶液，加入一定量的水后，浓度降到 3%，再加入同样多的水，浓度降为 2%，该溶液未加水时浓度是：",
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "6%"
+            }
+          ]
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "4%"
+            }
+          ],
+          "note": "把 3% 和 2% 相加再除以 1.25。",
+          "noteTone": "negative"
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "5%"
+            }
+          ],
+          "note": "用 3%+2% 直接当原浓度。",
+          "noteTone": "negative"
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "4.5%"
+            }
+          ],
+          "note": "把 3% 和 2% 做算术平均。",
+          "noteTone": "negative"
+        }
+      ],
+      "answer": "A",
+      "answerVerified": true,
+      "answerSource": "解析原文+复算",
+      "analysis": [
+        [
+          {
+            "text": "破题点：两次加水量相同，溶质不变；2、3、6 构成调和平均数组，原浓度是 6%。"
+          }
+        ],
+        [
+          {
+            "text": "列式：设溶质 6，第一次后溶液 200，第二次后 300 → 每次加水 100，原溶液 100，原浓度 6/100=6%。"
+          }
+        ],
+        [
+          {
+            "text": "易错点：原浓度比 3% 高，不是 3% 和 2% 的平均；加水量相同，溶液质量成等差数列。"
+          }
+        ]
+      ],
+      "showAnalysisToggle": true,
+      "defaultShowAnalysis": false
+    },
+    {
       "id": "shuliang-c7-p1-q03",
       "type": "example-reveal",
       "source": "例 3 · 原稿 pp.63–64",
@@ -416,6 +588,290 @@
       "defaultShowAnalysis": false
     },
     {
+      "id": "shuliang-c7-p1-q06",
+      "type": "example-reveal",
+      "source": "例 1 · 原稿 p.64",
+      "title": "三天蒸发：浓度比转溶液比",
+      "isRealQuestion": true,
+      "wrongNotebookEligible": false,
+      "stem": "某模拟海洋养殖场有一批海鱼，其池塘具有一定的盐度，且不大于该品种鱼的最适盐度 3.5%。已知每天太阳蒸发掉相同的水量，若不采取任何措施则在第三天结束时，池塘盐度将首次达到该品种鱼可承受的最大盐度限值 5%。为了维持初始盐度不变，每天补充等体积的淡水，问每天可能补充的水量体积最少是原水量的（ ）。",
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "5%"
+            }
+          ],
+          "note": "把三天的 3 份水平均成 3%，忘了原水量是 10 份。",
+          "noteTone": "negative"
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "10%"
+            }
+          ]
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "15%"
+            }
+          ],
+          "note": "把浓度比 7:10 直接当成溶液比。",
+          "noteTone": "negative"
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "20%"
+            }
+          ],
+          "note": "用 5%−3.5%=1.5% 再乘 3 天。",
+          "noteTone": "negative"
+        }
+      ],
+      "answer": "B",
+      "answerVerified": true,
+      "answerSource": "解析原文+复算",
+      "analysis": [
+        [
+          {
+            "text": "破题点：蒸发时溶质不变，浓度与溶液成反比；三天从 3.5% 到 5%，先求溶液比，再求每天减少的份数。"
+          }
+        ],
+        [
+          {
+            "text": "列式：浓度比 3.5:5=7:10，溶液比 10:7；三天减少 3 份，每天 1 份；原水量 10 份，每天补充 1/10=10%。"
+          }
+        ],
+        [
+          {
+            "text": "易错点：3.5% 是初始浓度上限，按 3.5% 计算；减少的是溶液（水），不是浓度。"
+          }
+        ]
+      ],
+      "showAnalysisToggle": true,
+      "defaultShowAnalysis": false
+    },
+    {
+      "id": "shuliang-c7-p1-q07",
+      "type": "example-reveal",
+      "source": "例 2 · 原稿 p.64",
+      "title": "加盐：溶质和溶液都变",
+      "isRealQuestion": true,
+      "wrongNotebookEligible": false,
+      "stem": "含盐 10% 的盐水 50 千克，要使浓度提高到 20%，需加盐多少千克？",
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "5 千克"
+            }
+          ],
+          "note": "用 50×10%=5，直接把 5 千克当成答案。",
+          "noteTone": "negative"
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "5.5 千克"
+            }
+          ],
+          "note": "把 50 千克溶液直接乘 11%。",
+          "noteTone": "negative"
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "6 千克"
+            }
+          ],
+          "note": "用 50×12% 估算。",
+          "noteTone": "negative"
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "6.25 千克"
+            }
+          ]
+        }
+      ],
+      "answer": "D",
+      "answerVerified": true,
+      "answerSource": "解析原文+复算",
+      "analysis": [
+        [
+          {
+            "text": "破题点：加盐时溶质增加 x，溶液也增加 x；抓住「加盐后溶质÷溶液=20%」。"
+          }
+        ],
+        [
+          {
+            "text": "列式：(50×10%+x)/(50+x)=20% → 5+x=10+0.2x → 0.8x=5 → x=6.25 千克。"
+          }
+        ],
+        [
+          {
+            "text": "易错点：分母要加 x，不能只用原来的 50 千克；加盐不是加水，溶质和溶液都变。"
+          }
+        ]
+      ],
+      "showAnalysisToggle": true,
+      "defaultShowAnalysis": false
+    },
+    {
+      "id": "shuliang-c7-p1-q08",
+      "type": "example-reveal",
+      "source": "例 1 · 原稿 p.65",
+      "title": "等质量混合：浓度取平均",
+      "isRealQuestion": true,
+      "wrongNotebookEligible": false,
+      "stem": "两个相同玻璃杯都装满蜂蜜水，蜂蜜与水的比例分别为 1:7 和 1:9，则这两杯蜂蜜水混合后的浓度为（ ）。",
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "11.1%"
+            }
+          ],
+          "note": "把 1:7 直接当成 1/8 后四舍五入成 11.1%。",
+          "noteTone": "negative"
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "11.25%"
+            }
+          ]
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "12.5%"
+            }
+          ],
+          "note": "只取了第一杯的浓度 12.5%。",
+          "noteTone": "negative"
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "12.7%"
+            }
+          ],
+          "note": "把两杯浓度相加后除以 2 再四舍五入。",
+          "noteTone": "negative"
+        }
+      ],
+      "answer": "B",
+      "answerVerified": true,
+      "answerSource": "解析原文+复算",
+      "analysis": [
+        [
+          {
+            "text": "破题点：两杯玻璃杯相同且都装满，溶液质量相同；混合后浓度就是两杯浓度的算术平均。"
+          }
+        ],
+        [
+          {
+            "text": "列式：1:7 → 1/(1+7)=12.5%，1:9 → 1/(1+9)=10%；混合浓度=(12.5%+10%)/2=11.25%。"
+          }
+        ],
+        [
+          {
+            "text": "易错点：1:7 的浓度是 1/8，不是 1/7；两杯质量相同才能直接平均。"
+          }
+        ]
+      ],
+      "showAnalysisToggle": true,
+      "defaultShowAnalysis": false
+    },
+    {
+      "id": "shuliang-c7-p1-q09",
+      "type": "example-reveal",
+      "source": "例 2 · 原稿 p.65",
+      "title": "两次混合：线段比与剩余量",
+      "isRealQuestion": true,
+      "wrongNotebookEligible": false,
+      "stem": "有两瓶质量为 1 千克的酒精溶液，浓度分别为 70% 和 45%，先从两瓶中各取部分混合成 1 千克的酒精溶液，测得浓度恰好为 50%，再将这两瓶中剩下的溶液混合，则所得酒精浓度是：",
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "50%"
+            }
+          ],
+          "note": "把第一次混合的 50% 当成最终浓度。",
+          "noteTone": "negative"
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "55%"
+            }
+          ],
+          "note": "把剩余质量比 4:1 当成了浓度比。",
+          "noteTone": "negative"
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "60%"
+            }
+          ],
+          "note": "用 70% 和 45% 的算术平均 57.5% 再加 2.5%。",
+          "noteTone": "negative"
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "65%"
+            }
+          ]
+        }
+      ],
+      "answer": "D",
+      "answerVerified": true,
+      "answerSource": "解析原文+复算",
+      "analysis": [
+        [
+          {
+            "text": "破题点：第一次混合用线段比求两种溶液各取多少；剩下的质量比与取出量相反，再按线段比求第二次浓度。"
+          }
+        ],
+        [
+          {
+            "text": "列式：70%−50%=20%，50%−45%=5%，质量比 20:5=4:1 → 70% 取 0.2 kg、45% 取 0.8 kg；剩余 0.8 kg 的 70% 与 0.2 kg 的 45%，质量比 4:1，浓度距离 25% 按 1:4 分 → 70%−5%=65%。"
+          }
+        ],
+        [
+          {
+            "text": "易错点：取出量与剩余量是相反的；第二次混合的质量比是 0.8:0.2=4:1，不是 1:4。"
+          }
+        ]
+      ],
+      "showAnalysisToggle": true,
+      "defaultShowAnalysis": false
+    },
+    {
       "id": "shuliang-c7-p1-b8",
       "type": "tip",
       "variant": "warning",
@@ -428,7 +884,7 @@
         ],
         [
           {
-            "text": "等量蒸发浓度不是等差数列；10%→12% 对应溶液 6:5，下一次是 5:4，浓度 15%。水母题不变量是干物质 2 公斤。"
+            "text": "等量蒸发浓度不是等差数列；10%→12% 对应溶液 6:5，下一次是 5:4，浓度 15%。水母题不变量是干物质 2 公斤。等量加水用调和平均数；加盐时溶质和溶液都变；两次混合先算取出量，再算剩余量。"
           }
         ]
       ]

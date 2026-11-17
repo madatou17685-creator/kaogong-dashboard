@@ -13,7 +13,7 @@
     ],
     [
       {
-        "text": "这一页用杯子、5 人圆桌、5 对夫妇三道题，练环形排列、捆绑与反面的综合。"
+        "text": "这一页用 5 道题：杯子、10 名管理者、4 名医生、5 人圆桌、5 对夫妇，练环形排列、捆绑与反面。"
       }
     ]
   ],
@@ -34,6 +34,16 @@
         "id": "shuliang-c9-p4-nav-q1",
         "label": "例 2 杯子",
         "targetBlockId": "shuliang-c9-p4-q01"
+      },
+      {
+        "id": "shuliang-c9-p4-nav-q4",
+        "label": "例 1 10 名管理者",
+        "targetBlockId": "shuliang-c9-p4-q04"
+      },
+      {
+        "id": "shuliang-c9-p4-nav-q5",
+        "label": "例 2 4 名医生",
+        "targetBlockId": "shuliang-c9-p4-q05"
       },
       {
         "id": "shuliang-c9-p4-nav-q2",
@@ -221,6 +231,148 @@
         [
           {
             "text": "易错点：木质杯和不锈钢杯不能相邻，陶瓷杯没有限制；不要漏掉两种玻璃杯位置。"
+          }
+        ]
+      ],
+      "showAnalysisToggle": true,
+      "defaultShowAnalysis": false
+    },
+    {
+      "id": "shuliang-c9-p4-q04",
+      "type": "example-reveal",
+      "source": "例 1 · 原稿 p.96",
+      "title": "10 人选 3：两种经验都有人",
+      "isRealQuestion": true,
+      "wrongNotebookEligible": false,
+      "stem": "某企业从 10 名高级管理人员中选出 3 人参加国际会议。在 10 名高级管理人员中，有一线生产经验的有 6 人，有研发经验的有 5 人，另有 2 人既无一线生产经验也无研发经验。如果要求选出的人中，具备一线生产经验的人和具备研发经验的人都必须有，问有多少种不同的选择方式？",
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "96 种"
+            }
+          ],
+          "note": "120−24。",
+          "noteTone": "negative"
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "100 种"
+            }
+          ],
+          "note": "120−20。",
+          "noteTone": "negative"
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "106 种"
+            }
+          ]
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "112 种"
+            }
+          ],
+          "note": "120−8。",
+          "noteTone": "negative"
+        }
+      ],
+      "answer": "C",
+      "answerVerified": true,
+      "answerSource": "解析原文+复算",
+      "analysis": [
+        [
+          {
+            "text": "破题点：正面分类麻烦，用反面：总情况 − 没有生产经验 − 没有研发经验 + 两者都没有。"
+          }
+        ],
+        [
+          {
+            "text": "列式：6+5−(10−2)=3 人两种经验都有；只有生产 3 人、只有研发 2 人、都没有 2 人。总 C(10,3)=120；没有生产 C(4,3)=4；没有研发 C(5,3)=10；交集 C(2,3)=0；120−4−10+0=106。"
+          }
+        ],
+        [
+          {
+            "text": "易错点：6+5=11 超过 10，说明有 3 人两种经验都有；两种都没有的 2 人不能选。"
+          }
+        ]
+      ],
+      "showAnalysisToggle": true,
+      "defaultShowAnalysis": false
+    },
+    {
+      "id": "shuliang-c9-p4-q05",
+      "type": "example-reveal",
+      "source": "例 2 · 原稿 pp.96–97",
+      "title": "4 医生 4 社区：假言命题反面",
+      "isRealQuestion": true,
+      "wrongNotebookEligible": false,
+      "stem": "某三甲医院派甲乙丙丁四名医生到 A、B、C、D 四个社区义诊，每个医生只负责一个社区。已知甲不去 A 社区，且如果丙去 C 社区，那么丁去 D 社区，则不同的派法共有：",
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "15 种"
+            }
+          ]
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "18 种"
+            }
+          ],
+          "note": "24−6。",
+          "noteTone": "negative"
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "21 种"
+            }
+          ],
+          "note": "24−4+1。",
+          "noteTone": "negative"
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "24 种"
+            }
+          ],
+          "note": "没有排除任何条件。",
+          "noteTone": "negative"
+        }
+      ],
+      "answer": "A",
+      "answerVerified": true,
+      "answerSource": "解析原文+复算",
+      "analysis": [
+        [
+          {
+            "text": "破题点：两个条件都从反面减：甲去 A；丙去 C 且丁不去 D。反面有重叠，要加回。"
+          }
+        ],
+        [
+          {
+            "text": "列式：总 4!=24；甲去 A 有 3!=6；丙去 C 丁不去 D 有 C(2,1)×2!=4（丁在 A/B 中选，剩余两人排列）；两者同时 1 种；24−6−4+1=15。"
+          }
+        ],
+        [
+          {
+            "text": "易错点：「如果丙去 C，那么丁去 D」的反面是「丙去 C 且丁不去 D」，不是「丙不去 C」；交集要加回。"
           }
         ]
       ],

@@ -10,6 +10,15 @@ function QuoteText({ value }: { value: string | RawRichParagraph }) {
   return <RichText tokens={value} />;
 }
 
+function quoteLocator(quote: {
+  page?: number;
+  locator?: string;
+}): string {
+  if (quote.locator && quote.locator.trim().length > 0) return quote.locator;
+  if (quote.page !== undefined) return `原稿 p.${quote.page}`;
+  return "原稿";
+}
+
 /**
  * 来源对照（M41）
  *
@@ -33,14 +42,16 @@ export function SourceCompareBlock({
       <div className="grid gap-3 md:grid-cols-2">
         <div className="min-w-0 rounded-card border border-line bg-surface p-4">
           <div className="flex items-center justify-between gap-2">
-            <h3 className="text-sm font-semibold text-ink">原稿怎么说</h3>
+            <h3 className="text-sm font-semibold text-ink">
+              {block.leftTitle ?? "原稿怎么说"}
+            </h3>
             <span className="catalog-no text-2xs text-mark">来源对照</span>
           </div>
 
           <div className="mt-3 space-y-3">
             {block.quotes.map((quote, index) => (
               <blockquote
-                key={`${quote.sourceName}-${quote.page}-${index}`}
+                key={`${quote.sourceName}-${quoteLocator(quote)}-${index}`}
                 className="border-l-2 border-mark/40 bg-mark-soft/30 px-3 py-2"
               >
                 <p className="text-[13.5px] leading-[1.9] text-ink">
@@ -54,7 +65,8 @@ export function SourceCompareBlock({
                 <p className="mt-1.5 catalog-no text-2xs text-subtle">
                   {quote.sourceName}
                   {quote.sourceKind === "secondary" ? " · 对照来源" : ""}
-                  {" · "}原稿 p.{quote.page}
+                  {" · "}
+                  {quoteLocator(quote)}
                 </p>
               </blockquote>
             ))}
@@ -62,7 +74,9 @@ export function SourceCompareBlock({
         </div>
 
         <div className="min-w-0 rounded-card border border-line bg-surface p-4">
-          <h3 className="text-sm font-semibold text-ink">本站怎么讲</h3>
+          <h3 className="text-sm font-semibold text-ink">
+            {block.rightTitle ?? "本站怎么讲"}
+          </h3>
           <div className="mt-2">
             <RichParagraphs paragraphs={block.ourReading} compact />
           </div>

@@ -1,0 +1,67 @@
+{
+  "pageId": "shuliang-c3-p3",
+  "operations": [
+    {
+      "op": "update",
+      "blockId": "shuliang-c3-p3-b3",
+      "set": {
+        "items": [
+          {
+            "label": "单位成本",
+            "formula": "单位成本 = \\frac{总费用}{载重/产量}",
+            "note": "单位成本=总费用÷载重/产量；比较两种方案时统一到同一单位。"
+          },
+          {
+            "label": "补差价",
+            "formula": "总费用 = 基准方案费用 + 改动数量 \\times 单位差价",
+            "note": "总费用=基准方案+改动数量×单位差价；先选一个基准方案，避免重复计算。"
+          }
+        ]
+      }
+    },
+    {
+      "op": "insertAfter",
+      "blockId": "shuliang-c3-p3-b3",
+      "blocks": [
+        {
+          "id": "shuliang-c3-p3-sc02",
+          "type": "source-compare",
+          "title": "原稿这道题怎么问",
+          "quotes": [
+            {
+              "sourceName": "小P",
+              "sourceKind": "primary",
+              "page": 27,
+              "text": "原油 A 每吨的价格为 0.3 万元，可提炼苯乙烯 0.5 吨，提炼过程中每吨原油产生的废气量为 0.4 吨；原油 B 每吨的价格为 0.4……",
+              "note": "题干节选；本站把它拆成破题点、列式、易错点。"
+            }
+          ],
+          "ourReading": [
+            [
+              {
+                "text": "本站把「统筹规划与股份变化」整理成方法卡 + 例题：先判断模型，再按步骤列式；例题的破题点、列式、易错点分开写。"
+              }
+            ]
+          ],
+          "difference": [
+            [
+              {
+                "text": "原稿按页讲方法与例题；本站把判定信号和第一步单独提出来，并给每道例题补了选项批注与易错点。"
+              }
+            ]
+          ],
+          "sourceBlockId": "shuliang-c3-p3-pdf-01"
+        }
+      ]
+    },
+    {
+      "op": "navInsert",
+      "after": "shuliang-c3-p3-nav-advantage",
+      "item": {
+        "id": "shuliang-c3-p3-nav-source",
+        "label": "来源对照",
+        "targetBlockId": "shuliang-c3-p3-sc02"
+      }
+    }
+  ]
+}

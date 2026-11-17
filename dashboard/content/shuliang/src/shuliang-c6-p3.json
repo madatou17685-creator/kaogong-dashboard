@@ -15,6 +15,11 @@
       {
         "text": "间歇运动则相反：运动不均匀，不能直接套平均速度，适合代入选项、按「同时休息」的节点验证。"
       }
+    ],
+    [
+      {
+        "text": "这一页用直角次数、锯木头、走走停停和夫妻健步走四道题，把「钟面追及」和「间歇代入」各练两遍。"
+      }
     ]
   ],
   "sectionNav": {
@@ -39,6 +44,21 @@
         "id": "shuliang-c6-p3-nav-q2",
         "label": "例 3 再次垂直",
         "targetBlockId": "shuliang-c6-p3-q02"
+      },
+      {
+        "id": "shuliang-c6-p3-nav-q4",
+        "label": "例 1 12 小时直角",
+        "targetBlockId": "shuliang-c6-p3-q04"
+      },
+      {
+        "id": "shuliang-c6-p3-nav-q5",
+        "label": "例 2 锯木头",
+        "targetBlockId": "shuliang-c6-p3-q05"
+      },
+      {
+        "id": "shuliang-c6-p3-nav-q6",
+        "label": "例 3 湖边走停",
+        "targetBlockId": "shuliang-c6-p3-q06"
       },
       {
         "id": "shuliang-c6-p3-nav-stop",
@@ -343,6 +363,219 @@
         [
           {
             "text": "易错点：垂直有两种状态（领先 90° 或 270°）；「再次」要取下一个状态。"
+          }
+        ]
+      ],
+      "showAnalysisToggle": true,
+      "defaultShowAnalysis": false
+    },
+    {
+      "id": "shuliang-c6-p3-q04",
+      "type": "example-reveal",
+      "source": "例 1 · 原稿 p.56",
+      "title": "12 小时直角次数",
+      "isRealQuestion": true,
+      "wrongNotebookEligible": false,
+      "stem": "自中午 12 点以后，12 小时内时针与分针会有（ ）次呈直角？",
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "23 次"
+            }
+          ],
+          "note": "把 12 小时当成 12 次后又加了 11 次。",
+          "noteTone": "negative"
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "22 次"
+            }
+          ]
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "12 次"
+            }
+          ],
+          "note": "按每小时 1 次估算。",
+          "noteTone": "negative"
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "11 次"
+            }
+          ],
+          "note": "只算了重合次数，没有算直角。",
+          "noteTone": "negative"
+        }
+      ],
+      "answer": "B",
+      "answerVerified": true,
+      "answerSource": "解析原文+复算",
+      "analysis": [
+        [
+          {
+            "text": "破题点：12 点整两针重合；从一次直角到下一次直角，分针要多追 180°。"
+          }
+        ],
+        [
+          {
+            "text": "列式：分针与时针的相对速度 6−0.5=5.5°/分钟；每次间隔 180÷5.5=360/11 分钟；12 小时=720 分钟；720÷(360/11)=22 次。"
+          }
+        ],
+        [
+          {
+            "text": "易错点：直角有「分针领先 90°」和「落后 90°」两种，间隔是 180° 不是 90°；12 点整不是直角。"
+          }
+        ]
+      ],
+      "showAnalysisToggle": true,
+      "defaultShowAnalysis": false
+    },
+    {
+      "id": "shuliang-c6-p3-q05",
+      "type": "example-reveal",
+      "source": "例 2 · 原稿 p.56",
+      "title": "锯木头与时针重合",
+      "isRealQuestion": true,
+      "wrongNotebookEligible": false,
+      "stem": "某伐木工 6:00 开始工作，将 1 根长木头锯成 6 段，锯完时发现时针、分针第一次重合。若该伐木工工作效率不变，现需将 11 根长木头均锯成 5 段，且 8:00 开始连续工作，则他将这些长木头锯完时的时间是：",
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "11:30"
+            }
+          ],
+          "note": "把 44 刀当成 44 分钟后直接加到 8:00。",
+          "noteTone": "negative"
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "12:48"
+            }
+          ]
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "13:00"
+            }
+          ],
+          "note": "把 288 分钟按 5 小时算。",
+          "noteTone": "negative"
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "13:15"
+            }
+          ],
+          "note": "把 11 根锯 5 段当成 55 刀。",
+          "noteTone": "negative"
+        }
+      ],
+      "answer": "B",
+      "answerVerified": true,
+      "answerSource": "解析原文+复算",
+      "analysis": [
+        [
+          {
+            "text": "破题点：6:00 时两针相差 180°，第一次重合分针要多追 180°；先求锯 1 根（5 刀）的时间，再按刀数算 11 根。"
+          }
+        ],
+        [
+          {
+            "text": "列式：180÷5.5=360/11 分钟，这是 5 刀的总时间，所以每刀 72/11 分钟；11 根锯成 5 段要 11×4=44 刀，共用 44×72/11=288 分钟；8:00+288 分钟=12:48。"
+          }
+        ],
+        [
+          {
+            "text": "易错点：锯成 6 段是 5 刀，不是 6 刀；锯成 5 段是 4 刀，11 根共 44 刀；时间加在 8:00 上。"
+          }
+        ]
+      ],
+      "showAnalysisToggle": true,
+      "defaultShowAnalysis": false
+    },
+    {
+      "id": "shuliang-c6-p3-q06",
+      "type": "example-reveal",
+      "source": "例 3 · 原稿 pp.56–57",
+      "title": "走走停停：代入选项验证",
+      "isRealQuestion": true,
+      "wrongNotebookEligible": false,
+      "stem": "甲、乙从湖边同一地点同时出发沿相反方向绕行。已知湖的周长为 20 千米，甲、乙的速度分别为 4 km/h 和 6 km/h。若甲每走 1 小时后休息 5 分钟，乙每走 50 分钟后休息 10 分钟，那么两人从出发到再次相遇需用多少分钟（ ）。",
+      "options": [
+        {
+          "key": "A",
+          "text": [
+            {
+              "text": "128 分钟"
+            }
+          ],
+          "note": "按两人都走满 2 小时估算。",
+          "noteTone": "negative"
+        },
+        {
+          "key": "B",
+          "text": [
+            {
+              "text": "136 分钟"
+            }
+          ]
+        },
+        {
+          "key": "C",
+          "text": [
+            {
+              "text": "138 分钟"
+            }
+          ],
+          "note": "把 138 分钟当成验证结果，实际已超过一圈。",
+          "noteTone": "negative"
+        },
+        {
+          "key": "D",
+          "text": [
+            {
+              "text": "145 分钟"
+            }
+          ],
+          "note": "把 20 千米按 10 km/h 算成 120 分钟后又加了 25 分钟。",
+          "noteTone": "negative"
+        }
+      ],
+      "answer": "B",
+      "answerVerified": true,
+      "answerSource": "解析原文+复算",
+      "analysis": [
+        [
+          {
+            "text": "破题点：两人走走停停，运动不均匀，正面列式麻烦；把选项代入，算该时刻两人各自走了多少分钟、合走多少千米。"
+          }
+        ],
+        [
+          {
+            "text": "列式：136 分钟时，甲走 60+60+6=126 分钟，路程 4×126/60=8.4 千米；乙走 50+50+16=116 分钟，路程 6×116/60=11.6 千米；合计 8.4+11.6=20 千米，正好一圈。"
+          }
+        ],
+        [
+          {
+            "text": "易错点：休息时间不算走路；甲每 65 分钟一个周期、乙每 60 分钟一个周期，不能直接用 20÷10=2 小时。"
           }
         ]
       ],

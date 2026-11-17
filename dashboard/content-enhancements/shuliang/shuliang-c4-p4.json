@@ -1,0 +1,67 @@
+{
+  "pageId": "shuliang-c4-p4",
+  "operations": [
+    {
+      "op": "update",
+      "blockId": "shuliang-c4-p4-b3",
+      "set": {
+        "items": [
+          {
+            "label": "不变量",
+            "formula": "总工程量 = 效率 \\times 时间（三种情况相等）",
+            "note": "三种情况总工程量相等；先列等式，再消元。"
+          },
+          {
+            "label": "赋值",
+            "formula": "令其中一个效率 = 1，另一个设为 a",
+            "note": "令一个效率=1 只是设份数；赋值后所有时间/工程量都要按同一比例换算。"
+          }
+        ]
+      }
+    },
+    {
+      "op": "insertAfter",
+      "blockId": "shuliang-c4-p4-b3",
+      "blocks": [
+        {
+          "id": "shuliang-c4-p4-sc02",
+          "type": "source-compare",
+          "title": "原稿这道题怎么问",
+          "quotes": [
+            {
+              "sourceName": "小P",
+              "sourceKind": "primary",
+              "page": 36,
+              "text": "甲、乙两企业合作完成某订单需要 x 天。如果甲企业产能增加 50% 而乙企业不变，可提前 2 天完成；如果乙企业产能增加 300% 而甲企业……",
+              "note": "题干节选；本站把它拆成破题点、列式、易错点。"
+            }
+          ],
+          "ourReading": [
+            [
+              {
+                "text": "本站把「效率增减、合作超时与代入验证」整理成方法卡 + 例题：先判断模型，再按步骤列式；例题的破题点、列式、易错点分开写。"
+              }
+            ]
+          ],
+          "difference": [
+            [
+              {
+                "text": "原稿按页讲方法与例题；本站把判定信号和第一步单独提出来，并给每道例题补了选项批注与易错点。"
+              }
+            ]
+          ],
+          "sourceBlockId": "shuliang-c4-p4-pdf-01"
+        }
+      ]
+    },
+    {
+      "op": "navInsert",
+      "after": "shuliang-c4-p4-nav-change",
+      "item": {
+        "id": "shuliang-c4-p4-nav-source",
+        "label": "来源对照",
+        "targetBlockId": "shuliang-c4-p4-sc02"
+      }
+    }
+  ]
+}

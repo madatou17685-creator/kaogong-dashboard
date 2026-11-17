@@ -1,0 +1,524 @@
+{
+  "pageId": "ziliaofenxi-c19-p5",
+  "operations": [
+    {
+      "op": "pageUpdate",
+      "set": {
+        "intro": [
+          [
+            {
+              "text": "本节解决「部分占整体的比重」与「部分比非部分」两套比值之间的排序互换。先修：比重、增长率、A 与非 A 补数。学完你能：① 把 A/(A+B) 的排序转成 A/B 的排序；② 把增速排序转成增量/现期的排序；③ 处理一正一负的混合情形。预计 8 分钟。"
+            }
+          ]
+        ]
+      }
+    },
+    {
+      "op": "insertAfter",
+      "blockId": "c19-p5-core",
+      "blocks": [
+        {
+          "id": "ziliaofenxi-c19-p5-sc1",
+          "type": "source-compare",
+          "title": "A 与非 A 为什么可以换着比",
+          "leftTitle": "讲义原文",
+          "rightTitle": "本站拆解",
+          "quotes": [
+            {
+              "sourceName": "小P 讲义",
+              "sourceKind": "primary",
+              "locator": "本页 · A 与非 A 型分式第 3 条",
+              "text": "这一结论只用于比较大小，不表示两个比值数值相等。比较增速时，变化方向必须一致；一正一负应先按正负判断。",
+              "note": "保序不等价，且正负混合时要先分侧。"
+            },
+            {
+              "sourceName": "小P 讲义",
+              "sourceKind": "primary",
+              "locator": "本页 · 第八课分式比较大小总结第 3 张卡",
+              "text": "部分与整体在比较比值大小上存在一致性",
+              "note": "这是整节的核心结论。"
+            }
+          ],
+          "ourReading": [
+            [
+              {
+                "text": "A/(A+B)=1/(1+B/A)，右边随 A/B 增大而增大，所以「部分占整体」的排序与「部分比非部分」的排序完全一致。增速同理：Δ/现期=Δ/(基期+Δ)=r/(1+r)，它随 r 单调递增，因此比 Δ/现期 就等于比增速。"
+              }
+            ],
+            [
+              {
+                "text": "这两个变换都只保序、不改数值。它们省掉的是加总或减基期的一步，特别适合选项只问「谁最高/谁最低」的排序题。若两部分一正一负，先按正负排，再在同号内部用变换比较。"
+              }
+            ]
+          ],
+          "difference": [
+            [
+              {
+                "text": "讲义给出的是结论，实战要记住适用条件：A 与非 A 必须来自同一整体，增速比较必须在同号内进行。跨口径或跨正负直接套「排序一致」会出错，这时应回到原始定义分别计算。"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "op": "insertAfter",
+      "blockId": "ziliaofenxi-c19-p5-sc1",
+      "blocks": [
+        {
+          "id": "ziliaofenxi-c19-p5-method-boundary",
+          "type": "table",
+          "title": "A 与非 A 变换的适用边界",
+          "columns": [
+            "情形",
+            "首选",
+            "为什么",
+            "注意"
+          ],
+          "rows": [
+            [
+              "占比排序 A/(A+B)",
+              "改比 A/B",
+              "少一次加法且保序",
+              "非 A 不能为 0"
+            ],
+            [
+              "正增长业务增速排序",
+              "改比 增量/现期",
+              "Δ/现期=r/(1+r)，随 r 递增",
+              "现期=基期+增量"
+            ],
+            [
+              "一正一负",
+              "先按正负排",
+              "单调变换只保同号内顺序",
+              "负增长直接靠后"
+            ],
+            [
+              "两个部分都下降",
+              "比 |增量|/现期 或降幅",
+              "降幅大者增速低",
+              "不要丢掉负号"
+            ],
+            [
+              "比重大小非常接近",
+              "直除两位",
+              "变换后仍然接近",
+              "不能只目测"
+            ],
+            [
+              "整体口径不同",
+              "先统一整体",
+              "A+B 必须同口径",
+              "不能跨口径比较"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "op": "insertAfter",
+      "blockId": "c19-p5-express-growth",
+      "blocks": [
+        {
+          "id": "ziliaofenxi-c19-p5-sd1",
+          "type": "step-drill",
+          "title": "跟做：快递三项业务增速",
+          "intro": [
+            [
+              {
+                "text": "把「增量/基期」换成「增量/现期」，只比较三个小数，就能排出增速高低。"
+              }
+            ]
+          ],
+          "steps": [
+            {
+              "id": "s1",
+              "prompt": "三项业务增量都为正，比较增速可以转成比较？",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "现期÷增量",
+                  "note": "这是倒过来的比值，排序会反。",
+                  "noteTone": "negative"
+                },
+                {
+                  "key": "B",
+                  "text": "基期÷现期",
+                  "note": "没有利用增量信息。",
+                  "noteTone": "negative"
+                },
+                {
+                  "key": "C",
+                  "text": "增量÷现期",
+                  "note": "Δ/现期=r/(1+r)，随 r 单调递增。",
+                  "noteTone": "positive"
+                },
+                {
+                  "key": "D",
+                  "text": "现期÷基期",
+                  "note": "这等于 1+r，需要先算基期，反而更慢。",
+                  "noteTone": "negative"
+                }
+              ],
+              "answer": "C",
+              "explanation": [
+                [
+                  {
+                    "text": "现期=基期+增量，所以 Δ/现期=Δ/(基期+Δ)=r/(1+r)，它随 r 增大而增大，可以代替 Δ/基期 比较增速。"
+                  }
+                ]
+              ]
+            },
+            {
+              "id": "s2",
+              "prompt": "国际/港澳台业务 2.6/21 约为？",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "24.7%",
+                  "note": "这是异地的值。",
+                  "noteTone": "negative"
+                },
+                {
+                  "key": "B",
+                  "text": "13.7%",
+                  "note": "这是同城的值。",
+                  "noteTone": "negative"
+                },
+                {
+                  "key": "C",
+                  "text": "8.1%",
+                  "note": "量级偏小。",
+                  "noteTone": "negative"
+                },
+                {
+                  "key": "D",
+                  "text": "12.4%",
+                  "note": "2.6÷21≈0.1238。",
+                  "noteTone": "positive"
+                }
+              ],
+              "answer": "D",
+              "explanation": [
+                [
+                  {
+                    "text": "2.6÷21≈0.1238，即约 12.4%。"
+                  }
+                ]
+              ]
+            },
+            {
+              "id": "s3",
+              "prompt": "同城业务 19.4/141.1 约为？",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "13.7%",
+                  "note": "19.4÷141.1≈0.1375。",
+                  "noteTone": "positive"
+                },
+                {
+                  "key": "B",
+                  "text": "12.4%",
+                  "note": "这是国际/港澳台的值。",
+                  "noteTone": "negative"
+                },
+                {
+                  "key": "C",
+                  "text": "24.7%",
+                  "note": "这是异地的值。",
+                  "noteTone": "negative"
+                },
+                {
+                  "key": "D",
+                  "text": "16.2%",
+                  "note": "高估了。",
+                  "noteTone": "negative"
+                }
+              ],
+              "answer": "A",
+              "explanation": [
+                [
+                  {
+                    "text": "19.4÷141.1≈0.1375，即约 13.7%。"
+                  }
+                ]
+              ]
+            },
+            {
+              "id": "s4",
+              "prompt": "异地业务 227.2/920.8 约为？",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "13.7%",
+                  "note": "这是同城的值。",
+                  "noteTone": "negative"
+                },
+                {
+                  "key": "B",
+                  "text": "24.7%",
+                  "note": "227.2÷920.8≈0.2467。",
+                  "noteTone": "positive"
+                },
+                {
+                  "key": "C",
+                  "text": "12.4%",
+                  "note": "这是国际/港澳台的值。",
+                  "noteTone": "negative"
+                },
+                {
+                  "key": "D",
+                  "text": "32.8%",
+                  "note": "这是用增量除以基期算出的真实增速，不是 Δ/现期。",
+                  "noteTone": "negative"
+                }
+              ],
+              "answer": "B",
+              "explanation": [
+                [
+                  {
+                    "text": "227.2÷920.8≈0.2467，即约 24.7%。"
+                  }
+                ]
+              ]
+            },
+            {
+              "id": "s5",
+              "prompt": "哪项业务量同比增速最快？",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "国际/港澳台",
+                  "note": "Δ/现期约 12.4%，最低。",
+                  "noteTone": "negative"
+                },
+                {
+                  "key": "B",
+                  "text": "同城",
+                  "note": "Δ/现期约 13.7%，居中。",
+                  "noteTone": "negative"
+                },
+                {
+                  "key": "C",
+                  "text": "异地",
+                  "note": "Δ/现期约 24.7%，三项最高。",
+                  "noteTone": "positive"
+                },
+                {
+                  "key": "D",
+                  "text": "无法判断",
+                  "note": "三项增量都为正，可以直接比较。",
+                  "noteTone": "negative"
+                }
+              ],
+              "answer": "C",
+              "explanation": [
+                [
+                  {
+                    "text": "三项 Δ/现期 约为 12.4%、13.7%、24.7%，异地最大，所以异地增速最快，选 C。"
+                  }
+                ]
+              ]
+            }
+          ],
+          "summary": [
+            [
+              {
+                "text": "增速排序三步：确认增量同号 → 改比 增量/现期 → 按小数排序，必要时再换回增速。"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "op": "insertAfter",
+      "blockId": "ziliaofenxi-c19-p5-sd1",
+      "blocks": [
+        {
+          "id": "ziliaofenxi-c19-p5-ci1",
+          "type": "calc-input",
+          "title": "估算：异地快递业务增速",
+          "prompt": "2021 年异地快递业务量 920.8 亿件，比上年增加 227.2 亿件。同比增速约为多少？",
+          "unit": "%",
+          "answerValue": 32.8,
+          "tolerance": 0.5,
+          "hint": "基期 = 现期 − 增量 = 920.8 − 227.2。",
+          "explanation": [
+            [
+              {
+                "text": "基期 920.8−227.2=693.6，增速 227.2÷693.6≈0.3276，即约 32.8%。"
+              }
+            ]
+          ],
+          "source": "估算练习·据本页数据"
+        },
+        {
+          "id": "ziliaofenxi-c19-p5-ci2",
+          "type": "calc-input",
+          "title": "估算：2015 年社会组织捐款占比",
+          "prompt": "2015 年社会捐赠款合计 654.5 亿元，其中社会组织接收 610.3 亿元。社会组织接收额占总捐款的比重约为多少？",
+          "unit": "%",
+          "answerValue": 93.2,
+          "tolerance": 0.5,
+          "hint": "用 610.3 除以 654.5，再乘 100。",
+          "explanation": [
+            [
+              {
+                "text": "610.3÷654.5≈0.9325，即约 93.2%。"
+              }
+            ]
+          ],
+          "source": "估算练习·据本页数据"
+        }
+      ]
+    },
+    {
+      "op": "update",
+      "blockId": "c19-p5-express-growth",
+      "set": {
+        "analysis": [
+          [
+            {
+              "text": "现期=基期+增量，所以增量/现期=增量/(基期+增量)=r/(1+r)，它随 r 单调递增；比较增量/现期的排序即可代替增量/基期的排序。国际/港澳台为 2.6/21≈12.4%，同城为 19.4/141.1≈13.7%，异地为 227.2/920.8≈24.7%，异地最大，因此异地增速最快，选 C。"
+            }
+          ]
+        ]
+      }
+    },
+    {
+      "op": "update",
+      "blockId": "c19-p5-express-growth",
+      "set": {
+        "options": [
+          {
+            "key": "A",
+            "text": "国际/港澳台",
+            "note": "2.6/21≈12.4%，低于异地。",
+            "noteTone": "negative"
+          },
+          {
+            "key": "B",
+            "text": "同城",
+            "note": "19.4/141.1≈13.7%，低于异地。",
+            "noteTone": "negative"
+          },
+          {
+            "key": "C",
+            "text": "异地",
+            "note": "227.2/920.8≈24.7%，三项最高。",
+            "noteTone": "positive"
+          },
+          {
+            "key": "D",
+            "text": "无法判断",
+            "note": "三项增量都为正，增速可以比较。",
+            "noteTone": "negative"
+          }
+        ]
+      }
+    },
+    {
+      "op": "update",
+      "blockId": "c19-p5-planting-growth",
+      "set": {
+        "options": [
+          {
+            "key": "A",
+            "text": "稻谷",
+            "note": "38/3008≈1.26%，低于油料的 1.52%。",
+            "noteTone": "negative"
+          },
+          {
+            "key": "B",
+            "text": "小麦",
+            "note": "小麦减少 35 万公顷，增速为负。",
+            "noteTone": "negative"
+          },
+          {
+            "key": "C",
+            "text": "油料",
+            "note": "20/1313≈1.52%，高于稻谷的 1.26%。",
+            "noteTone": "positive"
+          },
+          {
+            "key": "D",
+            "text": "糖料",
+            "note": "糖料减少 4 万公顷，增速为负。",
+            "noteTone": "negative"
+          }
+        ]
+      }
+    },
+    {
+      "op": "update",
+      "blockId": "c19-p5-social-donation",
+      "set": {
+        "options": [
+          {
+            "key": "A",
+            "text": "2012年",
+            "note": "470.8/101.7≈4.63，低于 2015 年的 13.81。",
+            "noteTone": "negative"
+          },
+          {
+            "key": "B",
+            "text": "2013年",
+            "note": "458.8/107.6≈4.26，低于 2015 年。",
+            "noteTone": "negative"
+          },
+          {
+            "key": "C",
+            "text": "2014年",
+            "note": "524.9/79.6≈6.59，仍低于 2015 年。",
+            "noteTone": "negative"
+          },
+          {
+            "key": "D",
+            "text": "2015年",
+            "note": "610.3/44.2≈13.81，四项最大，比重最高。",
+            "noteTone": "positive"
+          }
+        ]
+      }
+    },
+    {
+      "op": "navInsert",
+      "after": "c19-p5-nav-1",
+      "item": {
+        "id": "ziliaofenxi-c19-p5-nav-sc1",
+        "label": "来源对照",
+        "targetBlockId": "ziliaofenxi-c19-p5-sc1"
+      }
+    },
+    {
+      "op": "navInsert",
+      "after": "ziliaofenxi-c19-p5-nav-sc1",
+      "item": {
+        "id": "ziliaofenxi-c19-p5-nav-mb",
+        "label": "方法怎么选",
+        "targetBlockId": "ziliaofenxi-c19-p5-method-boundary"
+      }
+    },
+    {
+      "op": "navInsert",
+      "after": "c19-p5-nav-2",
+      "item": {
+        "id": "ziliaofenxi-c19-p5-nav-sd1",
+        "label": "跟做",
+        "targetBlockId": "ziliaofenxi-c19-p5-sd1"
+      }
+    },
+    {
+      "op": "navInsert",
+      "after": "ziliaofenxi-c19-p5-nav-sd1",
+      "item": {
+        "id": "ziliaofenxi-c19-p5-nav-ci1",
+        "label": "估算填空",
+        "targetBlockId": "ziliaofenxi-c19-p5-ci1"
+      }
+    }
+  ]
+}

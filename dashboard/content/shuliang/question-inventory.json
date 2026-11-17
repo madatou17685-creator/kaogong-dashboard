@@ -1,19 +1,19 @@
 {
   "scope": "full",
   "source": "数量关系（小P）13 讲",
-  "generatedAt": "2026-10-31T13:56:41.871Z",
+  "generatedAt": "2026-11-17T19:09:33.250Z",
   "coveredPrintedPages": {
     "from": 1,
     "to": 144
   },
   "selection": {
-    "imported": 178,
-    "deferred": 147,
-    "needsReview": 2,
-    "duplicateEntries": 1,
-    "uniqueExamples": 325,
-    "records": 326,
-    "rule": "pp.1–144 共 326 条记录 / 325 个不同例（178 导入 + 147 保留，其中 2 条 needs-review；另 1 条重复）。"
+    "imported": 271,
+    "deferred": 52,
+    "needsReview": 3,
+    "duplicateEntries": 2,
+    "uniqueExamples": 323,
+    "records": 325,
+    "rule": "pp.1–144 共 325 条记录 / 323 个不同例（271 导入 + 52 保留，其中 3 条 needs-review；另 2 条重复）。"
   },
   "pageAudit": [
     {
@@ -942,19 +942,17 @@
       "examples": [
         {
           "label": "例 1",
-          "title": "甲乙丙 400 米环形跑道",
-          "id": null,
-          "selected": false,
-          "status": "catalogued",
-          "reason": "M17.3 未选入互动；原稿 p.42，保留原稿页。"
+          "title": "环形反向：两次相遇求甲乙距离",
+          "id": "shuliang-p042-q04",
+          "selected": true,
+          "status": "verified"
         },
         {
           "label": "例 2",
-          "title": "甲乙两车 50/40，AB 距离 225",
-          "id": null,
-          "selected": false,
-          "status": "catalogued",
-          "reason": "M17.3 未选入互动；原稿 p.42，保留原稿页。"
+          "title": "相向相遇：速度比转路程比",
+          "id": "shuliang-p042-q05",
+          "selected": true,
+          "status": "verified"
         },
         {
           "label": "例 3",
@@ -972,11 +970,10 @@
       "examples": [
         {
           "label": "例 1",
-          "title": "王鹏/李华/周可套圈",
-          "id": null,
-          "selected": false,
-          "status": "catalogued",
-          "reason": "M17.3 未选入互动；原稿 p.43，保留原稿页。"
+          "title": "环形同向：套圈次数比",
+          "id": "shuliang-p043-q01",
+          "selected": true,
+          "status": "verified"
         }
       ]
     },
@@ -1001,11 +998,10 @@
         },
         {
           "label": "例 3",
-          "title": "甲乙背向第 4 次相遇",
-          "id": null,
-          "selected": false,
-          "status": "catalogued",
-          "reason": "M17.3 未选入互动；跨 pp.44–45，保留原稿页。"
+          "title": "环形背向：第 4 次相遇后还差多少秒",
+          "id": "shuliang-p044-q03",
+          "selected": true,
+          "status": "verified"
         }
       ]
     },
@@ -1074,11 +1070,10 @@
         },
         {
           "label": "例 2",
-          "title": "A/B 往返 5 天/7 天漂流",
-          "id": null,
-          "selected": false,
-          "status": "catalogued",
-          "reason": "M17.3 未选入互动；原稿 p.47，保留原稿页。"
+          "title": "往返时间求漂流：速度比转水速",
+          "id": "shuliang-p047-q02",
+          "selected": true,
+          "status": "verified"
         }
       ]
     },
@@ -1089,19 +1084,17 @@
       "examples": [
         {
           "label": "例 1",
-          "title": "客船顺水 8 小时、逆水 1.5 倍",
-          "id": null,
-          "selected": false,
-          "status": "catalogued",
-          "reason": "M17.3 未选入互动；原稿 p.48，保留原稿页。"
+          "title": "往返时间比 1.5：船速是中间项",
+          "id": "shuliang-p048-q01",
+          "selected": true,
+          "status": "verified"
         },
         {
           "label": "例 2",
-          "title": "轮船顺 40 逆 24 与顺 60 逆 20",
-          "id": null,
-          "selected": false,
-          "status": "catalogued",
-          "reason": "M17.3 未选入互动；原稿 p.48，保留原稿页。"
+          "title": "两次航行同时间：剔除重复部分",
+          "id": "shuliang-p048-q02",
+          "selected": true,
+          "status": "verified"
         },
         {
           "label": "例 3",
@@ -1113,11 +1106,10 @@
         },
         {
           "label": "例 4",
-          "title": "帽子落水：10 分钟后追",
-          "id": null,
-          "selected": false,
-          "status": "catalogued",
-          "reason": "M17.3 未选入互动；跨 pp.48–49，保留原稿页。"
+          "title": "帽子落水：先远离再追回",
+          "id": "shuliang-p048-q04",
+          "selected": true,
+          "status": "verified"
         }
       ]
     },
@@ -1206,11 +1198,10 @@
       "examples": [
         {
           "label": "例 1",
-          "title": "平路 1/3，甲乙往返差 40 分钟",
-          "id": null,
-          "selected": false,
-          "status": "catalogued",
-          "reason": "M17.3 未选入互动；原稿 p.53，保留原稿页。"
+          "title": "往返上下坡：甲乙时间差",
+          "id": "shuliang-p053-q01",
+          "selected": true,
+          "status": "verified"
         }
       ]
     },
@@ -1280,27 +1271,24 @@
       "examples": [
         {
           "label": "例 1",
-          "title": "12 小时内直角次数",
-          "id": null,
-          "selected": false,
-          "status": "catalogued",
-          "reason": "M17.3 未选入互动；原稿 p.56，保留原稿页。"
+          "title": "12 小时直角次数",
+          "id": "shuliang-p056-q01",
+          "selected": true,
+          "status": "verified"
         },
         {
           "label": "例 2",
-          "title": "木工锯木头与时针重合",
-          "id": null,
-          "selected": false,
-          "status": "catalogued",
-          "reason": "M17.3 未选入互动；原稿 p.56，保留原稿页。"
+          "title": "锯木头与时针重合",
+          "id": "shuliang-p056-q02",
+          "selected": true,
+          "status": "verified"
         },
         {
           "label": "例 3",
-          "title": "甲乙环湖走走停停",
-          "id": null,
-          "selected": false,
-          "status": "catalogued",
-          "reason": "M17.3 未选入互动；跨 pp.56–57，保留原稿页。"
+          "title": "走走停停：代入选项验证",
+          "id": "shuliang-p056-q03",
+          "selected": true,
+          "status": "verified"
         }
       ]
     },
@@ -1355,11 +1343,10 @@
       "examples": [
         {
           "label": "例 1",
-          "title": "错过班车改乘出租车",
-          "id": null,
-          "selected": false,
-          "status": "catalogued",
-          "reason": "M17.3 未选入互动；原稿 p.59，保留原稿页。"
+          "title": "错过班车：出租车往返相遇",
+          "id": "shuliang-p059-q01",
+          "selected": true,
+          "status": "verified"
         }
       ]
     },
@@ -1400,11 +1387,10 @@
       "examples": [
         {
           "label": "例 1",
-          "title": "甲 4 km/h、乙 3 km/h 步行比",
-          "id": null,
-          "selected": false,
-          "status": "catalogued",
-          "reason": "M17.3 未选入互动；原稿 p.61，保留原稿页。"
+          "title": "两班最短时间：步行路程比",
+          "id": "shuliang-p061-q01",
+          "selected": true,
+          "status": "verified"
         }
       ]
     },
@@ -1436,19 +1422,17 @@
       "examples": [
         {
           "label": "例 1",
-          "title": "20% 加水变 15% 再加水",
-          "id": null,
-          "selected": false,
-          "status": "catalogued",
-          "reason": "M17.3 未选入互动；原稿 p.63，保留原稿页。"
+          "title": "等量加水：调和平均数",
+          "id": "shuliang-p063-q04",
+          "selected": true,
+          "status": "verified"
         },
         {
           "label": "例 2",
-          "title": "加水变 3% 再加水变 2%",
-          "id": null,
-          "selected": false,
-          "status": "catalogued",
-          "reason": "M17.3 未选入互动；原稿 p.63，保留原稿页。"
+          "title": "等量加水：反推原浓度",
+          "id": "shuliang-p063-q05",
+          "selected": true,
+          "status": "verified"
         },
         {
           "label": "例 3",
@@ -1466,19 +1450,17 @@
       "examples": [
         {
           "label": "例 1",
-          "title": "海水养殖场盐度 3.5%→5%",
-          "id": null,
-          "selected": false,
-          "status": "catalogued",
-          "reason": "M17.3 未选入互动；原稿 p.64，保留原稿页。"
+          "title": "三天蒸发：浓度比转溶液比",
+          "id": "shuliang-p064-q01",
+          "selected": true,
+          "status": "verified"
         },
         {
           "label": "例 2",
-          "title": "10% 盐水 50 kg 加盐到 20%",
-          "id": null,
-          "selected": false,
-          "status": "catalogued",
-          "reason": "M17.3 未选入互动；原稿 p.64，保留原稿页。"
+          "title": "加盐：溶质和溶液都变",
+          "id": "shuliang-p064-q02",
+          "selected": true,
+          "status": "verified"
         }
       ]
     },
@@ -1489,19 +1471,17 @@
       "examples": [
         {
           "label": "例 1",
-          "title": "两杯蜂蜜水 1:7 与 1:9",
-          "id": null,
-          "selected": false,
-          "status": "catalogued",
-          "reason": "M17.3 未选入互动；原稿 p.65，保留原稿页。"
+          "title": "等质量混合：浓度取平均",
+          "id": "shuliang-p065-q01",
+          "selected": true,
+          "status": "verified"
         },
         {
           "label": "例 2",
-          "title": "70%/45% 各取部分混合",
-          "id": null,
-          "selected": false,
-          "status": "catalogued",
-          "reason": "M17.3 未选入互动；原稿 p.65，保留原稿页。"
+          "title": "两次混合：线段比与剩余量",
+          "id": "shuliang-p065-q02",
+          "selected": true,
+          "status": "verified"
         }
       ]
     },
@@ -1563,19 +1543,17 @@
       "examples": [
         {
           "label": "例 1",
-          "title": "消毒液倒 2/5 再加水两次",
-          "id": null,
-          "selected": false,
-          "status": "catalogued",
-          "reason": "M17.3 未选入互动；原稿 p.68，保留原稿页。"
+          "title": "倒出再加满：每次乘剩余比例",
+          "id": "shuliang-p068-q01",
+          "selected": true,
+          "status": "verified"
         },
         {
           "label": "例 2",
-          "title": "120 g 80% 酒精加海水三次",
-          "id": null,
-          "selected": false,
-          "status": "catalogued",
-          "reason": "M17.3 未选入互动；原稿 p.68，保留原稿页。"
+          "title": "倒出一半再加满：浓度折半三次",
+          "id": "shuliang-p068-q02",
+          "selected": true,
+          "status": "verified"
         },
         {
           "label": "例 3",
@@ -1615,27 +1593,24 @@
       "examples": [
         {
           "label": "例 1",
-          "title": "农场 A/B 增产 10%/25%",
-          "id": null,
-          "selected": false,
-          "status": "catalogued",
-          "reason": "M17.3 未选入互动；原稿 p.70，保留原稿页。"
+          "title": "混合增速：距离比转基期比",
+          "id": "shuliang-p070-q01",
+          "selected": true,
+          "status": "verified"
         },
         {
           "label": "例 2",
-          "title": "甲乙效率提高/降低与工期",
-          "id": null,
-          "selected": false,
-          "status": "catalogued",
-          "reason": "M17.3 未选入互动；原稿 p.70，保留原稿页。"
+          "title": "效率变化与工期：线段法求效率比",
+          "id": "shuliang-p070-q02",
+          "selected": true,
+          "status": "verified"
         },
         {
           "label": "例 3",
-          "title": "高铁 1500 km 两段速度",
-          "id": null,
-          "selected": false,
-          "status": "catalogued",
-          "reason": "M17.3 未选入互动；原稿 p.70，保留原稿页。"
+          "title": "两段速度：鸡兔同笼求前段",
+          "id": "shuliang-p070-q03",
+          "selected": true,
+          "status": "verified"
         }
       ]
     },
@@ -1646,11 +1621,10 @@
       "examples": [
         {
           "label": "例 1",
-          "title": "音乐系/美术系男女生比例",
-          "id": null,
-          "selected": false,
-          "status": "catalogued",
-          "reason": "M17.3 未选入互动；原稿 p.71，保留原稿页。"
+          "title": "人数占比混合：线段比求总人数",
+          "id": "shuliang-p071-q01",
+          "selected": true,
+          "status": "verified"
         }
       ]
     },
@@ -1682,19 +1656,17 @@
         },
         {
           "label": "例 2",
-          "title": "男生分 4 组，至少一组 >2 人",
-          "id": null,
-          "selected": false,
-          "status": "catalogued",
-          "reason": "M17.3 未选入互动；原稿 p.73，保留原稿页。"
+          "title": "抽屉：4 组至少 3 人",
+          "id": "shuliang-p073-q05",
+          "selected": true,
+          "status": "verified"
         },
         {
           "label": "例 3",
-          "title": "身高 148–170，5 人同高",
-          "id": null,
-          "selected": false,
-          "status": "catalogued",
-          "reason": "M17.3 未选入互动；原稿 p.73，保留原稿页。"
+          "title": "身高抽屉：5 人同高",
+          "id": "shuliang-p073-q06",
+          "selected": true,
+          "status": "verified"
         },
         {
           "label": "例 4",
@@ -1712,35 +1684,31 @@
       "examples": [
         {
           "label": "例 1",
-          "title": "29 份文件，至少一人 ≥4 份",
-          "id": null,
-          "selected": false,
-          "status": "catalogued",
-          "reason": "M17.3 未选入互动；原稿 p.74，保留原稿页。"
+          "title": "逆向抽屉：29 份文件",
+          "id": "shuliang-p074-q01",
+          "selected": true,
+          "status": "verified"
         },
         {
           "label": "例 2",
-          "title": "1–20 号码，差为 13 的倍数",
-          "id": null,
-          "selected": false,
-          "status": "catalogued",
-          "reason": "M17.3 未选入互动；原稿 p.74，保留原稿页。"
+          "title": "同余抽屉：差是 13 的倍数",
+          "id": "shuliang-p074-q02",
+          "selected": true,
+          "status": "verified"
         },
         {
           "label": "例 3",
-          "title": "5 人平均 29 岁，最大年龄",
-          "id": null,
-          "selected": false,
-          "status": "catalogued",
-          "reason": "M17.3 未选入互动；原稿 p.74，保留原稿页。"
+          "title": "构造数列：最大年龄",
+          "id": "shuliang-p074-q03",
+          "selected": true,
+          "status": "verified"
         },
         {
           "label": "例 4",
-          "title": "5 人共 91 分，最低分最低",
-          "id": null,
-          "selected": false,
-          "status": "catalogued",
-          "reason": "M17.3 未选入互动；跨 pp.74–75，保留原稿页。"
+          "title": "构造数列：最低分最低",
+          "id": "shuliang-p074-q04",
+          "selected": true,
+          "status": "verified"
         }
       ]
     },
@@ -1758,19 +1726,17 @@
         },
         {
           "label": "例 2",
-          "title": "400 个玩具，相同个数人数",
-          "id": null,
-          "selected": false,
-          "status": "catalogued",
-          "reason": "M17.3 未选入互动；原稿 p.75，保留原稿页。"
+          "title": "400 个玩具：人数最大值至少",
+          "id": "shuliang-p075-q02",
+          "selected": true,
+          "status": "verified"
         },
         {
           "label": "例 3",
-          "title": "20 人考试，第 10 名最低",
-          "id": null,
-          "selected": false,
-          "status": "catalogued",
-          "reason": "M17.3 未选入互动；原稿 p.75，保留原稿页。"
+          "title": "第 10 名最低分",
+          "id": "shuliang-p075-q03",
+          "selected": true,
+          "status": "verified"
         }
       ]
     },
@@ -1795,11 +1761,10 @@
         },
         {
           "label": "例 3",
-          "title": "96 名志愿者，D 班最多",
-          "id": null,
-          "selected": false,
-          "status": "catalogued",
-          "reason": "M17.3 未选入互动；跨 pp.76–77，保留原稿页。"
+          "title": "96 名志愿者：D 班最多",
+          "id": "shuliang-p076-q03",
+          "selected": true,
+          "status": "verified"
         }
       ]
     },
@@ -1810,27 +1775,24 @@
       "examples": [
         {
           "label": "例 1",
-          "title": "54 人唱歌/跳舞都不喜欢 7 人",
-          "id": null,
-          "selected": false,
-          "status": "catalogued",
-          "reason": "M17.3 未选入互动；原稿 p.77，保留原稿页。"
+          "title": "双集合：唱歌跳舞都爱",
+          "id": "shuliang-p077-q01",
+          "selected": true,
+          "status": "verified"
         },
         {
           "label": "例 2",
-          "title": "46 人两题，只对第二题",
-          "id": null,
-          "selected": false,
-          "status": "catalogued",
-          "reason": "M17.3 未选入互动；原稿 p.77，保留原稿页。"
+          "title": "只做对第二题",
+          "id": "shuliang-p077-q02",
+          "selected": true,
+          "status": "verified"
         },
         {
           "label": "例 3",
-          "title": "物理/化学及格率与人数",
-          "id": null,
-          "selected": false,
-          "status": "catalogued",
-          "reason": "M17.3 未选入互动；跨 pp.77–78，保留原稿页。"
+          "title": "双集合：物化都及格",
+          "id": "shuliang-p077-q03",
+          "selected": true,
+          "status": "verified"
         }
       ]
     },
@@ -1841,19 +1803,17 @@
       "examples": [
         {
           "label": "例 1",
-          "title": "两门兴趣课程，最少多少人",
-          "id": null,
-          "selected": false,
-          "status": "catalogued",
-          "reason": "M17.3 未选入互动；原稿 p.78，保留原稿页。"
+          "title": "两门兴趣：全班最少",
+          "id": "shuliang-p078-q01",
+          "selected": true,
+          "status": "verified"
         },
         {
           "label": "例 2",
-          "title": "语文 51、数学 48，只语文最多",
-          "id": null,
-          "selected": false,
-          "status": "catalogued",
-          "reason": "M17.3 未选入互动；跨 pp.78–79，保留原稿页。"
+          "title": "只有语文及格最多",
+          "id": "shuliang-p078-q02",
+          "selected": true,
+          "status": "verified"
         }
       ]
     },
@@ -1864,11 +1824,10 @@
       "examples": [
         {
           "label": "例 1",
-          "title": "48 名游客，三景点门票",
-          "id": null,
-          "selected": false,
-          "status": "catalogued",
-          "reason": "M17.3 未选入互动；原稿 p.79，保留原稿页。"
+          "title": "三景点：门票张数",
+          "id": "shuliang-p079-q01",
+          "selected": true,
+          "status": "verified"
         }
       ]
     },
@@ -1886,35 +1845,31 @@
         },
         {
           "label": "例 2",
-          "title": "90% 回收率，问卷发放量",
-          "id": null,
-          "selected": false,
-          "status": "catalogued",
-          "reason": "M17.3 未选入互动；原稿 p.80，保留原稿页。"
+          "title": "问卷回收率：先算人次再除 90%",
+          "id": "shuliang-p080-q02",
+          "selected": true,
+          "status": "verified"
         },
         {
           "label": "例 3",
-          "title": "50 人选修甲乙丙，均未选",
-          "id": null,
-          "selected": false,
-          "status": "catalogued",
-          "reason": "M17.3 未选入互动；原稿 p.80，保留原稿页。"
+          "title": "三门选修：均未选",
+          "id": "shuliang-p080-q03",
+          "selected": true,
+          "status": "verified"
         },
         {
           "label": "例 4",
-          "title": "26 人不能胜任 A/B/C",
-          "id": null,
-          "selected": false,
-          "status": "catalogued",
-          "reason": "M17.3 未选入互动；原稿 p.80，保留原稿页。"
+          "title": "反向容斥：不能胜任",
+          "id": "shuliang-p080-q04",
+          "selected": true,
+          "status": "verified"
         },
         {
           "label": "例 5",
-          "title": "72 人参加 A/B/C 项目",
-          "id": null,
-          "selected": false,
-          "status": "catalogued",
-          "reason": "M17.3 未选入互动；跨 pp.80–81，保留原稿页。"
+          "title": "仅参加一个项目",
+          "id": "shuliang-p080-q05",
+          "selected": true,
+          "status": "verified"
         }
       ]
     },
@@ -1925,11 +1880,10 @@
       "examples": [
         {
           "label": "例 1",
-          "title": "三个教育基地，x 与 y 关系",
-          "id": null,
-          "selected": false,
-          "status": "catalogued",
-          "reason": "M17.3 未选入互动；原稿 p.81，保留原稿页。"
+          "title": "三个基地：x 与 y 的关系",
+          "id": "shuliang-p081-q04",
+          "selected": true,
+          "status": "verified"
         },
         {
           "label": "例 3",
@@ -1954,27 +1908,25 @@
         },
         {
           "label": "例 2",
-          "title": "45 人四题全对至少几人",
-          "id": null,
-          "selected": false,
-          "status": "catalogued",
-          "reason": "M17.3 未选入互动；原稿 p.82，保留原稿页。"
+          "title": "四题都答对至少几人",
+          "id": "shuliang-p082-q02",
+          "selected": true,
+          "status": "verified"
         },
         {
           "label": "例 3",
-          "title": "100 人运动会，至少参加两项",
-          "id": null,
-          "selected": false,
-          "status": "catalogued",
-          "reason": "M17.3 未选入互动；原稿 p.82，保留原稿页。"
+          "title": "至少参加两项",
+          "id": "shuliang-p082-q03",
+          "selected": true,
+          "status": "verified"
         },
         {
           "label": "例 4",
           "title": "50 人报名 100/200/400 米",
           "id": null,
           "selected": false,
-          "status": "catalogued",
-          "reason": "M17.3 未选入互动；原稿 p.82，保留原稿页。"
+          "status": "needs-review",
+          "reason": "印刷解析写「选择 B」，但复算 73÷2=36.5→37 人参赛，50−37=13，应选 C；解析与复算冲突，按规则不猜、不导入。"
         },
         {
           "label": "例 5",
@@ -1992,19 +1944,17 @@
       "examples": [
         {
           "label": "例 1",
-          "title": "球衣九折，原销量至少",
-          "id": null,
-          "selected": false,
-          "status": "catalogued",
-          "reason": "M17.3 未选入互动；原稿 p.83，保留原稿页。"
+          "title": "球衣九折：原销量至少",
+          "id": "shuliang-p083-q01",
+          "selected": true,
+          "status": "verified"
         },
         {
           "label": "例 2",
-          "title": "三个特困生读本平方和",
-          "id": null,
-          "selected": false,
-          "status": "catalogued",
-          "reason": "M17.3 未选入互动；原稿 p.83，保留原稿页。"
+          "title": "三个特困生：平方和最小",
+          "id": "shuliang-p083-q02",
+          "selected": true,
+          "status": "verified"
         }
       ]
     },
@@ -2015,19 +1965,17 @@
       "examples": [
         {
           "label": "例 1",
-          "title": "正月初五/六/七人数",
-          "id": null,
-          "selected": false,
-          "status": "catalogued",
-          "reason": "M17.3 未选入互动；原稿 p.84，保留原稿页。"
+          "title": "正月初七至少多少人",
+          "id": "shuliang-p084-q04",
+          "selected": true,
+          "status": "verified"
         },
         {
           "label": "例 2",
-          "title": "100 个家庭电话调查",
-          "id": null,
-          "selected": false,
-          "status": "catalogued",
-          "reason": "M17.3 未选入互动；原稿 p.84，保留原稿页。"
+          "title": "电话调查：最短时间",
+          "id": "shuliang-p084-q05",
+          "selected": true,
+          "status": "verified"
         },
         {
           "label": "例 3",
@@ -2147,19 +2095,17 @@
       "examples": [
         {
           "label": "例 1",
-          "title": "6 本书分 2+4 两堆",
-          "id": null,
-          "selected": false,
-          "status": "catalogued",
-          "reason": "M17.4 未选入互动；原稿 p.90，保留原稿页。"
+          "title": "6 本书分 2+4：两堆不排序",
+          "id": "shuliang-p090-q01",
+          "selected": true,
+          "status": "verified"
         },
         {
           "label": "例 2",
-          "title": "厨师 6 种主料 8 种辅料",
-          "id": null,
-          "selected": false,
-          "status": "catalogued",
-          "reason": "M17.4 未选入互动；原稿 p.90，保留原稿页。"
+          "title": "主料辅料：分步相乘",
+          "id": "shuliang-p090-q02",
+          "selected": true,
+          "status": "verified"
         }
       ]
     },
@@ -2195,31 +2141,29 @@
     {
       "printedPage": 92,
       "chapter": 9,
-      "exampleCount": 3,
+      "exampleCount": 2,
       "examples": [
         {
           "label": "例 1",
           "title": "4 名实习生含建筑师/结构师",
           "id": null,
           "selected": false,
-          "status": "catalogued",
-          "reason": "M17.4 未选入互动；原稿 p.92，保留原稿页。"
+          "status": "duplicate",
+          "reason": "与 shuliang-c9-p2-q03 同题（原稿 pp.91–92 已导入），不重复计数。"
         },
         {
           "label": "例 2",
-          "title": "5 人分到 3 天，每天至少 1 人",
-          "id": null,
-          "selected": false,
-          "status": "catalogued",
-          "reason": "M17.4 未选入互动；原稿 p.92，保留原稿页。"
+          "title": "5 人分 3 天：2+2+1",
+          "id": "shuliang-p092-q02",
+          "selected": true,
+          "status": "verified"
         },
         {
           "label": "例 3",
-          "title": "5 个贫困户 3 名干部，每户最多 2 人",
-          "id": null,
-          "selected": false,
-          "status": "catalogued",
-          "reason": "M17.4 未选入互动；原稿 p.92，保留原稿页。"
+          "title": "5 户分 3 干部：空白人思维",
+          "id": "shuliang-p092-q03",
+          "selected": true,
+          "status": "verified"
         }
       ]
     },
@@ -2303,19 +2247,17 @@
       "examples": [
         {
           "label": "例 1",
-          "title": "10 名管理者选 3 人",
-          "id": null,
-          "selected": false,
-          "status": "catalogued",
-          "reason": "M17.4 未选入互动；原稿 p.96，保留原稿页。"
+          "title": "10 人选 3：两种经验都有人",
+          "id": "shuliang-p096-q01",
+          "selected": true,
+          "status": "verified"
         },
         {
           "label": "例 2",
-          "title": "4 名医生分 4 个社区",
-          "id": null,
-          "selected": false,
-          "status": "catalogued",
-          "reason": "M17.4 未选入互动；原稿 p.96–97，保留原稿页。"
+          "title": "4 医生 4 社区：假言命题反面",
+          "id": "shuliang-p096-q02",
+          "selected": true,
+          "status": "verified"
         }
       ]
     },
@@ -2421,19 +2363,17 @@
       "examples": [
         {
           "label": "例 2",
-          "title": "8 个车位停 4 辆车不相邻",
-          "id": null,
-          "selected": false,
-          "status": "catalogued",
-          "reason": "M17.4 未选入互动；原稿 p.101，保留原稿页。"
+          "title": "车位不相邻：先排车再插空位",
+          "id": "shuliang-p101-q01",
+          "selected": true,
+          "status": "verified"
         },
         {
           "label": "例 3",
-          "title": "12 个球衣号码选 3 个至少两个相邻",
-          "id": null,
-          "selected": false,
-          "status": "catalogued",
-          "reason": "M17.4 未选入互动；原稿 p.101，保留原稿页。"
+          "title": "至少两人相邻：反面数不相邻",
+          "id": "shuliang-p101-q02",
+          "selected": true,
+          "status": "verified"
         }
       ]
     },
@@ -2444,11 +2384,10 @@
       "examples": [
         {
           "label": "例 1",
-          "title": "12 条毛巾选 2 条编号差至少 3",
-          "id": null,
-          "selected": false,
-          "status": "catalogued",
-          "reason": "M17.4 未选入互动；原稿 p.102，保留原稿页。"
+          "title": "编号差至少 3：有序挑选",
+          "id": "shuliang-p102-q01",
+          "selected": true,
+          "status": "verified"
         }
       ]
     },
@@ -2459,19 +2398,17 @@
       "examples": [
         {
           "label": "例 1",
-          "title": "机场登机口概率",
-          "id": null,
-          "selected": false,
-          "status": "catalogued",
-          "reason": "M17.4 未选入互动；原稿 p.103，保留原稿页。"
+          "title": "12 个登机口：距离不超过 200 米",
+          "id": "shuliang-p103-q01",
+          "selected": true,
+          "status": "verified"
         },
         {
           "label": "例 2",
-          "title": "8 名员工圆桌加 3 人至多 1 人相邻",
-          "id": null,
-          "selected": false,
-          "status": "catalogued",
-          "reason": "M17.4 未选入互动；原稿 p.103，保留原稿页。"
+          "title": "圆桌加座：3 人互不相邻",
+          "id": "shuliang-p103-q02",
+          "selected": true,
+          "status": "verified"
         }
       ]
     },
@@ -2489,11 +2426,10 @@
         },
         {
           "label": "例 2",
-          "title": "7 块蛋糕分 4 个小朋友",
-          "id": null,
-          "selected": false,
-          "status": "catalogued",
-          "reason": "M17.4 未选入互动；原稿 p.104，保留原稿页。"
+          "title": "7 块蛋糕分 4 人：隔板法",
+          "id": "shuliang-p104-q02",
+          "selected": true,
+          "status": "verified"
         }
       ]
     },
@@ -2511,35 +2447,31 @@
         },
         {
           "label": "例 2",
-          "title": "30 份资料分 3 个部门至少 9 份",
-          "id": null,
-          "selected": false,
-          "status": "catalogued",
-          "reason": "M17.4 未选入互动；原稿 p.105，保留原稿页。"
+          "title": "每部门至少 9 份：先发 8 再隔板",
+          "id": "shuliang-p105-q02",
+          "selected": true,
+          "status": "verified"
         },
         {
           "label": "例 3",
-          "title": "5 个运动员名额分 4 个班",
-          "id": null,
-          "selected": false,
-          "status": "catalogued",
-          "reason": "M17.4 未选入互动；原稿 p.105，保留原稿页。"
+          "title": "名额可分 0：借 1 再隔板",
+          "id": "shuliang-p105-q03",
+          "selected": true,
+          "status": "verified"
         },
         {
           "label": "例 4",
-          "title": "优秀员工名额 6:3:2",
-          "id": null,
-          "selected": false,
-          "status": "catalogued",
-          "reason": "M17.4 未选入互动；原稿 p.105，保留原稿页。"
+          "title": "比例定名额：先求总数再隔板",
+          "id": "shuliang-p105-q04",
+          "selected": true,
+          "status": "verified"
         },
         {
           "label": "例 5",
-          "title": "20 个苹果分 A/B/C 每人最多 8 个",
-          "id": null,
-          "selected": false,
-          "status": "catalogued",
-          "reason": "M17.4 未选入互动；原稿 p.105，保留原稿页。"
+          "title": "每人最多 8 个：先预发再还",
+          "id": "shuliang-p105-q05",
+          "selected": true,
+          "status": "verified"
         }
       ]
     },
@@ -2623,35 +2555,31 @@
       "examples": [
         {
           "label": "例 1",
-          "title": "聚会互送礼物 90 件",
-          "id": null,
-          "selected": false,
-          "status": "catalogued",
-          "reason": "M17.4 未选入互动；原稿 p.109，保留原稿页。"
+          "title": "互送礼物 90 件：不除 2",
+          "id": "shuliang-p109-q01",
+          "selected": true,
+          "status": "verified"
         },
         {
           "label": "例 2",
           "title": "圆桌不相邻握手 170 次",
-          "id": null,
-          "selected": false,
-          "status": "catalogued",
-          "reason": "M17.4 未选入互动；原稿 p.109，保留原稿页。"
+          "id": "shuliang-p109-q02",
+          "selected": true,
+          "status": "verified"
         },
         {
           "label": "例 3",
-          "title": "5 支足球队单循环 25 分",
-          "id": null,
-          "selected": false,
-          "status": "catalogued",
-          "reason": "M17.4 未选入互动；原稿 p.109，保留原稿页。"
+          "title": "5 队单循环 25 分：亚军几分",
+          "id": "shuliang-p109-q03",
+          "selected": true,
+          "status": "verified"
         },
         {
           "label": "例 4",
-          "title": "A/B/C/D 篮球队比赛场次",
-          "id": null,
-          "selected": false,
-          "status": "catalogued",
-          "reason": "M17.4 未选入互动；原稿 p.109–110，保留原稿页。"
+          "title": "A/B/C/D 篮球队：D 赛几场",
+          "id": "shuliang-p109-q04",
+          "selected": true,
+          "status": "verified"
         }
       ]
     },
@@ -2713,11 +2641,10 @@
       "examples": [
         {
           "label": "例 1",
-          "title": "5 个圆相连用 3 种颜色",
-          "id": null,
-          "selected": false,
-          "status": "catalogued",
-          "reason": "M17.4 未选入互动；原稿 p.112，保留原稿页。"
+          "title": "5 个圆相连：3 色涂色",
+          "id": "shuliang-p112-q01",
+          "selected": true,
+          "status": "verified"
         }
       ]
     },
@@ -2771,19 +2698,17 @@
       "examples": [
         {
           "label": "例 1",
-          "title": "小赵向西 4 步向南 3 步",
-          "id": null,
-          "selected": false,
-          "status": "catalogued",
-          "reason": "M17.4 未选入互动；原稿 p.115，保留原稿页。"
+          "title": "向西 4 步向南 3 步：最短路径",
+          "id": "shuliang-p115-q01",
+          "selected": true,
+          "status": "verified"
         },
         {
           "label": "例 2",
-          "title": "电缆经过丙地的最短路径",
-          "id": null,
-          "selected": false,
-          "status": "catalogued",
-          "reason": "M17.4 未选入互动；原稿 p.115–116，保留原稿页。"
+          "title": "电缆经过丙地：分段最短路径",
+          "id": "shuliang-p115-q02",
+          "selected": true,
+          "status": "verified"
         }
       ]
     },
@@ -3141,11 +3066,10 @@
         },
         {
           "label": "例 2",
-          "title": "学生 90–110 人，3/5/7 排",
-          "id": null,
-          "selected": false,
-          "status": "catalogued",
-          "reason": "M17.4 未选入互动；原稿 p.133–134，保留原稿页。"
+          "title": "多周期：3/5/7 排人数",
+          "id": "shuliang-p133-q02",
+          "selected": true,
+          "status": "verified"
         }
       ]
     },
@@ -3163,19 +3087,17 @@
         },
         {
           "label": "例 2",
-          "title": "三位数除 9/5/4 的余数",
-          "id": null,
-          "selected": false,
-          "status": "catalogued",
-          "reason": "M17.4 未选入互动；原稿 p.134，保留原稿页。"
+          "title": "和同加和：三位数个数",
+          "id": "shuliang-p134-q02",
+          "selected": true,
+          "status": "verified"
         },
         {
           "label": "例 3",
-          "title": "救生衣每人 2 件多 13 件",
-          "id": null,
-          "selected": false,
-          "status": "catalogued",
-          "reason": "M17.4 未选入互动；原稿 p.134，保留原稿页。"
+          "title": "盈亏：救生衣总数",
+          "id": "shuliang-p134-q03",
+          "selected": true,
+          "status": "verified"
         }
       ]
     },
@@ -3197,38 +3119,28 @@
     {
       "printedPage": 136,
       "chapter": 13,
-      "exampleCount": 4,
+      "exampleCount": 3,
       "examples": [
         {
           "label": "例 1",
-          "title": "4 月 5 个星期二：五一星期几",
+          "title": "2 月五个星期天：下一年五一",
           "id": "shuliang-p136-q01",
           "selected": true,
           "status": "verified"
         },
         {
-          "label": "例 1",
-          "title": "2 月有五个星期天，下一年五一",
-          "id": null,
-          "selected": false,
-          "status": "catalogued",
-          "reason": "M17.4 未选入互动；原稿 p.136，保留原稿页。"
-        },
-        {
           "label": "例 2",
-          "title": "甲乙丙每 5/6/7 天去摄影馆",
-          "id": null,
-          "selected": false,
-          "status": "catalogued",
-          "reason": "M17.4 未选入互动；原稿 p.136，保留原稿页。"
+          "title": "每隔 n 天：摄影馆再遇",
+          "id": "shuliang-p136-q02",
+          "selected": true,
+          "status": "verified"
         },
         {
           "label": "例 3",
-          "title": "办公室 4 人打扫、每 7 天浇水",
-          "id": null,
-          "selected": false,
-          "status": "catalogued",
-          "reason": "M17.4 未选入互动；原稿 p.136，保留原稿页。"
+          "title": "工作日轮流：下一次浇水",
+          "id": "shuliang-p136-q03",
+          "selected": true,
+          "status": "verified"
         }
       ]
     },
@@ -3239,11 +3151,10 @@
       "examples": [
         {
           "label": "例 1",
-          "title": "4 月 5 个星期二、4 个星期三",
-          "id": null,
-          "selected": false,
-          "status": "catalogued",
-          "reason": "M17.4 未选入互动；原稿 p.137，保留原稿页。"
+          "title": "4 月 5 个星期二：五一星期几",
+          "id": "shuliang-p137-q03",
+          "selected": true,
+          "status": "verified"
         },
         {
           "label": "例 2",
@@ -3261,11 +3172,10 @@
         },
         {
           "label": "例 4",
-          "title": "闰年生日第四个星期五，六一星期几",
-          "id": null,
-          "selected": false,
-          "status": "catalogued",
-          "reason": "M17.4 未选入互动；原稿 p.137，保留原稿页。"
+          "title": "闰年生日：六一星期几",
+          "id": "shuliang-p137-q04",
+          "selected": true,
+          "status": "verified"
         }
       ]
     },
@@ -3276,19 +3186,17 @@
       "examples": [
         {
           "label": "例 1",
-          "title": "2024 年每周三活动，5 次的月份",
-          "id": null,
-          "selected": false,
-          "status": "catalogued",
-          "reason": "M17.4 未选入互动；原稿 p.138，保留原稿页。"
+          "title": "2024 年：5 次活动的月份",
+          "id": "shuliang-p138-q01",
+          "selected": true,
+          "status": "verified"
         },
         {
           "label": "例 2",
-          "title": "1–100 既不是 3 也不是 4 的倍数",
-          "id": null,
-          "selected": false,
-          "status": "catalogued",
-          "reason": "M17.4 未选入互动；原稿 p.138，保留原稿页。"
+          "title": "1–100：既不是 3 也不是 4 的倍数",
+          "id": "shuliang-p138-q02",
+          "selected": true,
+          "status": "verified"
         }
       ]
     },
@@ -3299,11 +3207,10 @@
       "examples": [
         {
           "label": "例 1",
-          "title": "机房每 2/4/7 天巡检，3 月休息日",
-          "id": null,
-          "selected": false,
-          "status": "catalogued",
-          "reason": "M17.4 未选入互动；原稿 p.139，保留原稿页。"
+          "title": "机房巡检：3 月休息几天",
+          "id": "shuliang-p139-q02",
+          "selected": true,
+          "status": "verified"
         },
         {
           "label": "例 2",
@@ -3328,11 +3235,10 @@
         },
         {
           "label": "例 2",
-          "title": "甲乙/乙甲轮流，乙单独 6.05 小时",
-          "id": null,
-          "selected": false,
-          "status": "catalogued",
-          "reason": "M17.4 未选入互动；原稿 p.140，保留原稿页。"
+          "title": "交替工作：甲 16 小时、乙 12 小时",
+          "id": "shuliang-p140-q02",
+          "selected": true,
+          "status": "verified"
         }
       ]
     },
@@ -3343,11 +3249,10 @@
       "examples": [
         {
           "label": "例 1",
-          "title": "药品检测 9:5，56 个差异",
-          "id": null,
-          "selected": false,
-          "status": "catalogued",
-          "reason": "M17.4 未选入互动；原稿 p.141，保留原稿页。"
+          "title": "药品检测：交替顺序差 56",
+          "id": "shuliang-p141-q02",
+          "selected": true,
+          "status": "verified"
         },
         {
           "label": "例 2",
@@ -3372,27 +3277,24 @@
         },
         {
           "label": "例 2",
-          "title": "方阵加一行一列多用 17 颗",
-          "id": null,
-          "selected": false,
-          "status": "catalogued",
-          "reason": "M17.4 未选入互动；原稿 p.142，保留原稿页。"
+          "title": "方阵加一行一列：新总数",
+          "id": "shuliang-p142-q02",
+          "selected": true,
+          "status": "verified"
         },
         {
           "label": "例 3",
-          "title": "鲜花方阵与彩旗方阵",
-          "id": null,
-          "selected": false,
-          "status": "catalogued",
-          "reason": "M17.4 未选入互动；原稿 p.142，保留原稿页。"
+          "title": "鲜花与彩旗：合成新方阵",
+          "id": "shuliang-p142-q03",
+          "selected": true,
+          "status": "verified"
         },
         {
           "label": "例 4",
-          "title": "中空方阵外 60 中间 44",
-          "id": null,
-          "selected": false,
-          "status": "catalogued",
-          "reason": "M17.4 未选入互动；原稿 p.142–143，保留原稿页。"
+          "title": "中空方阵：总人数",
+          "id": "shuliang-p142-q04",
+          "selected": true,
+          "status": "verified"
         }
       ]
     },
@@ -3403,11 +3305,10 @@
       "examples": [
         {
           "label": "例 1",
-          "title": "500 名学生报数，最后一位",
-          "id": null,
-          "selected": false,
-          "status": "catalogued",
-          "reason": "M17.4 未选入互动；原稿 p.143，保留原稿页。"
+          "title": "500 人报数：最后一个报几",
+          "id": "shuliang-p143-q02",
+          "selected": true,
+          "status": "verified"
         },
         {
           "label": "例 2",
@@ -3425,19 +3326,17 @@
       "examples": [
         {
           "label": "例 1",
-          "title": "产品贴黄/红标签，11 件都有",
-          "id": null,
-          "selected": false,
-          "status": "catalogued",
-          "reason": "M17.4 未选入互动；原稿 p.144，保留原稿页。"
+          "title": "首尾贴标签：最少多少件",
+          "id": "shuliang-p144-q02",
+          "selected": true,
+          "status": "verified"
         },
         {
           "label": "例 2",
-          "title": "100 本书从前往后/后往前标记",
-          "id": null,
-          "selected": false,
-          "status": "catalogued",
-          "reason": "M17.4 未选入互动；原稿 p.144，保留原稿页。"
+          "title": "100 本书：没被标识几本",
+          "id": "shuliang-p144-q03",
+          "selected": true,
+          "status": "verified"
         },
         {
           "label": "例 3",
@@ -8842,11 +8741,11 @@
       "note": ""
     },
     {
-      "id": "shuliang-p136-q01",
+      "id": "shuliang-p137-q03",
       "chapter": 13,
-      "printedPage": 136,
+      "printedPage": 137,
       "sourcePages": [
-        136
+        137
       ],
       "sourceLabel": "例 1",
       "tutorialBlockId": "shuliang-c13-p2-q01",
@@ -10601,6 +10500,3827 @@
       "status": "verified",
       "selected": true,
       "note": ""
+    },
+    {
+      "id": "shuliang-p042-q04",
+      "chapter": 5,
+      "printedPage": 42,
+      "sourcePages": [
+        42
+      ],
+      "sourceLabel": "例 1",
+      "tutorialBlockId": "shuliang-c5-p2-q04",
+      "title": "环形反向：两次相遇求甲乙距离",
+      "stem": "甲、乙、丙三人从 400 米环形跑道的同一起点同时匀速跑步，已知甲、乙两人绕跑道逆时针方向跑，丙绕跑道顺时针方向跑。起步 40 秒后丙与甲第一次相遇，又过了 10 秒后丙与乙第一次相遇，此时甲、乙相距多远？",
+      "options": [
+        {
+          "key": "A",
+          "text": "100 米"
+        },
+        {
+          "key": "B",
+          "text": "50 米"
+        },
+        {
+          "key": "C",
+          "text": "20 米"
+        },
+        {
+          "key": "D",
+          "text": "无法计算"
+        }
+      ],
+      "answer": "A",
+      "answerSource": "解析原文+复算",
+      "analysis": "破题点：丙与甲、丙与乙都是反向而行，相对速度=速度和；两次相遇时间分别给出 40 秒、40+10=50 秒，可反推相对速度，再作差得甲、乙的相对速度。\n列式：v丙+v甲=400÷40=10 m/s，v丙+v乙=400÷50=8 m/s；两式相减得 v甲−v乙=2 m/s；从出发到第二次相遇共 50 秒，甲、乙距离=2×50=100 米。\n易错点：第二次相遇是「又过了 10 秒」，总时间是 50 秒，不是 10 秒；甲、乙同向，距离用速度差，不是速度和。",
+      "optionNotes": {
+        "B": "把第二次相遇的 10 秒当成总时间，用 10×2=20 后又乘 2.5。",
+        "C": "用 10 秒×2 m/s，只算了第二次相遇后的 10 秒。",
+        "D": "三人速度虽然未知，但可由两次相遇时间反推相对速度。"
+      },
+      "status": "verified",
+      "selected": true,
+      "note": ""
+    },
+    {
+      "id": "shuliang-p042-q05",
+      "chapter": 5,
+      "printedPage": 42,
+      "sourcePages": [
+        42
+      ],
+      "sourceLabel": "例 2",
+      "tutorialBlockId": "shuliang-c5-p2-q05",
+      "title": "相向相遇：速度比转路程比",
+      "stem": "甲、乙两车分别从 A、B 两地同时相向开出，甲车的速度是 50 千米/小时，乙车的速度是 40 千米/小时。当甲车行驶到 A、B 两地距离的 1/3 处时，再前行 50 千米与乙车相遇。那么 A、B 两地的路程是多少千米？",
+      "options": [
+        {
+          "key": "A",
+          "text": "210 千米"
+        },
+        {
+          "key": "B",
+          "text": "215 千米"
+        },
+        {
+          "key": "C",
+          "text": "220 千米"
+        },
+        {
+          "key": "D",
+          "text": "225 千米"
+        }
+      ],
+      "answer": "D",
+      "answerSource": "解析原文+复算",
+      "analysis": "破题点：同时出发到相遇，时间相同，路程比=速度比=5:4；甲走的路程是全程的 1/3 再加 50 千米，乙走的是剩下的部分。\n列式：设全程 L，甲走 L/3+50，乙走 2L/3−50；两者比 5:4，即 4(L/3+50)=5(2L/3−50)，解得 L=225 千米。\n易错点：1/3 处不是相遇点；甲、乙的路程都要按「相遇时的总路程」算，不能只给甲加 50。",
+      "optionNotes": {
+        "A": "把 1/3 处当成相遇点，漏掉再前行的 50 千米。",
+        "B": "速度比 5:4 用对，但解方程时只给甲加了 50 千米。",
+        "C": "接近正确值，差在 1/3 处的 50 千米没有同时影响乙的路程。"
+      },
+      "status": "verified",
+      "selected": true,
+      "note": ""
+    },
+    {
+      "id": "shuliang-p043-q01",
+      "chapter": 5,
+      "printedPage": 43,
+      "sourcePages": [
+        43
+      ],
+      "sourceLabel": "例 1",
+      "tutorialBlockId": "shuliang-c5-p2-q06",
+      "title": "环形同向：套圈次数比",
+      "stem": "师范大学体育场的环形跑道长 400 米，王鹏、李华、周可从同一地点同时同向出发，围绕跑道分别慢跑、快跑和轮滑。已知三人的速度分别是 2 米/秒、6 米/秒和 8 米/秒，问李华第 4 次超越王鹏时，周可已经超越了王鹏多少次？",
+      "options": [
+        {
+          "key": "A",
+          "text": "6 次"
+        },
+        {
+          "key": "B",
+          "text": "7 次"
+        },
+        {
+          "key": "C",
+          "text": "8 次"
+        },
+        {
+          "key": "D",
+          "text": "9 次"
+        }
+      ],
+      "answer": "A",
+      "answerSource": "解析原文+复算",
+      "analysis": "破题点：同向追及，每次超越多跑一圈；先算李华第 4 次超越王鹏的时刻，再看同一时刻周可超越王鹏几次。\n列式：李华相对王鹏 6−2=4 m/s，每次 400÷4=100 秒，第 4 次在 400 秒；周可相对王鹏 8−2=6 m/s，每次 400÷6 秒，400 秒内超越 400÷(400/6)=6 次。\n易错点：问的是「周可超越王鹏多少次」，不是周可跑了几圈；相对速度都要减去王鹏的 2 m/s。",
+      "optionNotes": {
+        "B": "用周可速度 8 除以李华 6，再把 1.33 倍乘 4 后取整。",
+        "C": "把「超越次数」当成「圈数」，多算了一圈。",
+        "D": "把周可相对王鹏的速度当成 8 m/s，忘了减去王鹏的 2 m/s。"
+      },
+      "status": "verified",
+      "selected": true,
+      "note": ""
+    },
+    {
+      "id": "shuliang-p044-q03",
+      "chapter": 5,
+      "printedPage": 44,
+      "sourcePages": [
+        44,
+        45
+      ],
+      "sourceLabel": "例 3",
+      "tutorialBlockId": "shuliang-c5-p2-q07",
+      "title": "环形背向：第 4 次相遇后还差多少秒",
+      "stem": "在 400 米环形跑道上，甲、乙两人同时从起点背向练习跑步。已知甲每秒跑 5 米，乙每秒跑 3 米。当他们第 4 次相遇时，甲还需要跑多少秒才返回起点？",
+      "options": [
+        {
+          "key": "A",
+          "text": "40 秒"
+        },
+        {
+          "key": "B",
+          "text": "45 秒"
+        },
+        {
+          "key": "C",
+          "text": "50 秒"
+        },
+        {
+          "key": "D",
+          "text": "55 秒"
+        }
+      ],
+      "answer": "A",
+      "answerSource": "解析原文+复算",
+      "analysis": "破题点：背向而行，相对速度=速度和；先算每次相遇时间，再算第 4 次相遇时甲跑了多少、离起点还差多少。\n列式：相对速度 5+3=8 m/s，每次相遇 400÷8=50 秒，第 4 次在 200 秒；甲跑 5×200=1000 米，离起点还差 400×3−1000=200 米，需 200÷5=40 秒。\n易错点：第 4 次相遇时甲跑了 2 圈半（1000 米），不是刚好 3 圈；剩余路程要用甲自己的速度算。",
+      "optionNotes": {
+        "B": "把甲已跑的路程算成 1200 米，少算了一次相遇。",
+        "C": "直接用一次相遇的 50 秒，没有乘 4。",
+        "D": "用剩余 200 米除以乙的速度 3 m/s。"
+      },
+      "status": "verified",
+      "selected": true,
+      "note": ""
+    },
+    {
+      "id": "shuliang-p047-q02",
+      "chapter": 5,
+      "printedPage": 47,
+      "sourcePages": [
+        47
+      ],
+      "sourceLabel": "例 2",
+      "tutorialBlockId": "shuliang-c5-p4-q03",
+      "title": "往返时间求漂流：速度比转水速",
+      "stem": "一艘船从 A 地行驶到 B 地需要 5 天，而该船从 B 地行驶到 A 地需要 7 天。假设水流速度不变，那么船从 A 地漂流到 B 地需要多少天？（漂流即船速为 0 状态）",
+      "options": [
+        {
+          "key": "A",
+          "text": "40 天"
+        },
+        {
+          "key": "B",
+          "text": "35 天"
+        },
+        {
+          "key": "C",
+          "text": "12 天"
+        },
+        {
+          "key": "D",
+          "text": "2 天"
+        }
+      ],
+      "answer": "B",
+      "answerSource": "解析原文+复算",
+      "analysis": "破题点：往返路程相同，时间与速度成反比；先由时间比得顺、逆速度比，再拆出船速和水速。\n列式：时间比 5:7，速度比 7:5；设 v顺=7 份、v逆=5 份，则 v船=6 份、v水=1 份；路程=7×5=35 份，漂流时间=35÷1=35 天。\n易错点：漂流速度就是水速，不是船速；路程用「顺水速度×顺水时间」或「逆水速度×逆水时间」，两者相等。",
+      "optionNotes": {
+        "A": "把时间比 5:7 相乘后算成 35，又多乘了一次。",
+        "C": "用往返时间差 7−5=2 天当漂流时间。",
+        "D": "把往返时间差 2 天直接当答案，漏掉速度比。"
+      },
+      "status": "verified",
+      "selected": true,
+      "note": ""
+    },
+    {
+      "id": "shuliang-p048-q01",
+      "chapter": 5,
+      "printedPage": 48,
+      "sourcePages": [
+        48
+      ],
+      "sourceLabel": "例 1",
+      "tutorialBlockId": "shuliang-c5-p4-q04",
+      "title": "往返时间比 1.5：船速是中间项",
+      "stem": "一条客船往返于甲、乙两个沿海城市之间，由甲市到乙市是顺水航行，由乙市到甲市是逆水航行。已知船在静水中的速度是每小时 25 海里。由甲市到乙市用了 8 小时，由乙市到甲市所用的时间是由甲市到乙市所用时间的 1.5 倍，则甲、乙两个城市相距多少海里？",
+      "options": [
+        {
+          "key": "A",
+          "text": "240 海里"
+        },
+        {
+          "key": "B",
+          "text": "260 海里"
+        },
+        {
+          "key": "C",
+          "text": "270 海里"
+        },
+        {
+          "key": "D",
+          "text": "280 海里"
+        }
+      ],
+      "answer": "A",
+      "answerSource": "解析原文+复算",
+      "analysis": "破题点：往返路程相同，时间比 1:1.5=2:3，速度比 3:2；船速是顺、逆速度的等差中项，可把三者写成 6:5:4。\n列式：v顺:v船:v逆=6:5:4，v船=25 → v顺=30；路程=30×8=240 海里。\n易错点：时间比是 2:3 不是 1.5:1 的顺序；船速 25 是中间项，不是顺水速度。",
+      "optionNotes": {
+        "B": "把 25 当成顺水速度，直接乘 8 后又加了 20。",
+        "C": "把 25 当成逆水速度，用 25×8 再乘 1.35。",
+        "D": "用时间比 1.5 直接乘 25×8，得到 300 后再减 20。"
+      },
+      "status": "verified",
+      "selected": true,
+      "note": ""
+    },
+    {
+      "id": "shuliang-p048-q02",
+      "chapter": 5,
+      "printedPage": 48,
+      "sourcePages": [
+        48
+      ],
+      "sourceLabel": "例 2",
+      "tutorialBlockId": "shuliang-c5-p4-q05",
+      "title": "两次航行同时间：剔除重复部分",
+      "stem": "一艘轮船先顺水航行 40 千米，再逆水航行 24 千米，共用了 8 小时。若该船先逆水航行 20 千米，再顺水航行 60 千米，也用了 8 小时。则在静水中这艘船每小时航行（ ）千米。",
+      "options": [
+        {
+          "key": "A",
+          "text": "11 千米"
+        },
+        {
+          "key": "B",
+          "text": "12 千米"
+        },
+        {
+          "key": "C",
+          "text": "13 千米"
+        },
+        {
+          "key": "D",
+          "text": "14 千米"
+        }
+      ],
+      "answer": "B",
+      "answerSource": "解析原文+复算",
+      "analysis": "破题点：两次航行时间相同，先剔除两次都有的部分；剩下的「20 千米顺水」与「4 千米逆水」用时相同，得到顺、逆速度比。\n列式：20 千米顺水=4 千米逆水 → v顺:v逆=5:1；设 v逆=v，v顺=5v；40/(5v)+24/v=8 → 8/v+24/v=32/v=8 → v=4，v船=12 千米/小时。\n易错点：剔除的是「相同部分」，不是把两段路程直接相加；顺、逆速度比是 5:1，船速是 3 份中的中间值。",
+      "optionNotes": {
+        "A": "把 40+20 和 24+4 直接相加，没有先剔除相同部分。",
+        "C": "把速度比 5:1 当成 5:2，算出船速 13。",
+        "D": "用 40÷8+24÷8 得 8，再与速度比相加。"
+      },
+      "status": "verified",
+      "selected": true,
+      "note": ""
+    },
+    {
+      "id": "shuliang-p048-q04",
+      "chapter": 5,
+      "printedPage": 48,
+      "sourcePages": [
+        48
+      ],
+      "sourceLabel": "例 4",
+      "tutorialBlockId": "shuliang-c5-p4-q06",
+      "title": "帽子落水：先远离再追回",
+      "stem": "小李驾驶小船从下游逆流而上前往上游露营，在某个位置帽子掉到了河中，过了 10 分钟小李才发现，立刻掉头去追。已知小船在静水中船速为 8 米/秒，水流速度为 3 米/秒。问多久小李可以追上帽子？",
+      "options": [
+        {
+          "key": "A",
+          "text": "8 分钟"
+        },
+        {
+          "key": "B",
+          "text": "10 分钟"
+        },
+        {
+          "key": "C",
+          "text": "12 分钟"
+        },
+        {
+          "key": "D",
+          "text": "15 分钟"
+        }
+      ],
+      "answer": "B",
+      "answerSource": "解析原文+复算",
+      "analysis": "破题点：帽子随水漂流，速度=水速；小李逆流时与帽子反向，相对速度=船速+水速（5+3=8）；掉头后顺流追，相对速度=顺水速度−水速=船速=8。\n列式：前 10 分钟相距 (5+3)×600=4800 米；掉头后相对速度 11−3=8 m/s，追及时间 4800÷8=600 秒=10 分钟。\n易错点：前 10 分钟的相对速度是 8 m/s，不是 5 m/s；掉头后帽子仍在漂流，相对速度仍是 8 m/s。",
+      "optionNotes": {
+        "A": "用静水船速 8 m/s 直接除以前 10 分钟的距离，漏掉水速。",
+        "C": "把前 10 分钟的距离只按船速 5 m/s 算。",
+        "D": "用顺水速度 11 减去水速 3 后，又乘了 10 分钟。"
+      },
+      "status": "verified",
+      "selected": true,
+      "note": ""
+    },
+    {
+      "id": "shuliang-p063-q04",
+      "chapter": 7,
+      "printedPage": 63,
+      "sourcePages": [
+        63
+      ],
+      "sourceLabel": "例 1",
+      "tutorialBlockId": "shuliang-c7-p1-q04",
+      "title": "等量加水：调和平均数",
+      "stem": "某种溶液的浓度为 20%，加入水后溶液的浓度变为 15%，如果再加入同样多的水，则溶液浓度变为：",
+      "options": [
+        {
+          "key": "A",
+          "text": "13%"
+        },
+        {
+          "key": "B",
+          "text": "12.5%"
+        },
+        {
+          "key": "C",
+          "text": "12%"
+        },
+        {
+          "key": "D",
+          "text": "10%"
+        }
+      ],
+      "answer": "C",
+      "answerSource": "解析原文+复算",
+      "analysis": "破题点：每次加同样多的水，溶质不变；三次浓度构成连续调和平均数，20 和 12 的中间项是 15。\n列式：设溶质 60，原溶液 300；加水 x 后 60/(300+x)=15% → x=100；再加 100，浓度 60/500=12%。\n易错点：加水量相同，不是浓度每次减 5 个百分点；溶质始终不变。",
+      "optionNotes": {
+        "A": "把 20 和 15 的差 5 直接减到 15 上。",
+        "B": "把 20 和 15 做算术平均后再减 3.75。",
+        "D": "把 20% 直接除以 2。"
+      },
+      "status": "verified",
+      "selected": true,
+      "note": ""
+    },
+    {
+      "id": "shuliang-p063-q05",
+      "chapter": 7,
+      "printedPage": 63,
+      "sourcePages": [
+        63
+      ],
+      "sourceLabel": "例 2",
+      "tutorialBlockId": "shuliang-c7-p1-q05",
+      "title": "等量加水：反推原浓度",
+      "stem": "一份溶液，加入一定量的水后，浓度降到 3%，再加入同样多的水，浓度降为 2%，该溶液未加水时浓度是：",
+      "options": [
+        {
+          "key": "A",
+          "text": "6%"
+        },
+        {
+          "key": "B",
+          "text": "4%"
+        },
+        {
+          "key": "C",
+          "text": "5%"
+        },
+        {
+          "key": "D",
+          "text": "4.5%"
+        }
+      ],
+      "answer": "A",
+      "answerSource": "解析原文+复算",
+      "analysis": "破题点：两次加水量相同，溶质不变；2、3、6 构成调和平均数组，原浓度是 6%。\n列式：设溶质 6，第一次后溶液 200，第二次后 300 → 每次加水 100，原溶液 100，原浓度 6/100=6%。\n易错点：原浓度比 3% 高，不是 3% 和 2% 的平均；加水量相同，溶液质量成等差数列。",
+      "optionNotes": {
+        "B": "把 3% 和 2% 相加再除以 1.25。",
+        "C": "用 3%+2% 直接当原浓度。",
+        "D": "把 3% 和 2% 做算术平均。"
+      },
+      "status": "verified",
+      "selected": true,
+      "note": ""
+    },
+    {
+      "id": "shuliang-p064-q01",
+      "chapter": 7,
+      "printedPage": 64,
+      "sourcePages": [
+        64
+      ],
+      "sourceLabel": "例 1",
+      "tutorialBlockId": "shuliang-c7-p1-q06",
+      "title": "三天蒸发：浓度比转溶液比",
+      "stem": "某模拟海洋养殖场有一批海鱼，其池塘具有一定的盐度，且不大于该品种鱼的最适盐度 3.5%。已知每天太阳蒸发掉相同的水量，若不采取任何措施则在第三天结束时，池塘盐度将首次达到该品种鱼可承受的最大盐度限值 5%。为了维持初始盐度不变，每天补充等体积的淡水，问每天可能补充的水量体积最少是原水量的（ ）。",
+      "options": [
+        {
+          "key": "A",
+          "text": "5%"
+        },
+        {
+          "key": "B",
+          "text": "10%"
+        },
+        {
+          "key": "C",
+          "text": "15%"
+        },
+        {
+          "key": "D",
+          "text": "20%"
+        }
+      ],
+      "answer": "B",
+      "answerSource": "解析原文+复算",
+      "analysis": "破题点：蒸发时溶质不变，浓度与溶液成反比；三天从 3.5% 到 5%，先求溶液比，再求每天减少的份数。\n列式：浓度比 3.5:5=7:10，溶液比 10:7；三天减少 3 份，每天 1 份；原水量 10 份，每天补充 1/10=10%。\n易错点：3.5% 是初始浓度上限，按 3.5% 计算；减少的是溶液（水），不是浓度。",
+      "optionNotes": {
+        "A": "把三天的 3 份水平均成 3%，忘了原水量是 10 份。",
+        "C": "把浓度比 7:10 直接当成溶液比。",
+        "D": "用 5%−3.5%=1.5% 再乘 3 天。"
+      },
+      "status": "verified",
+      "selected": true,
+      "note": ""
+    },
+    {
+      "id": "shuliang-p064-q02",
+      "chapter": 7,
+      "printedPage": 64,
+      "sourcePages": [
+        64
+      ],
+      "sourceLabel": "例 2",
+      "tutorialBlockId": "shuliang-c7-p1-q07",
+      "title": "加盐：溶质和溶液都变",
+      "stem": "含盐 10% 的盐水 50 千克，要使浓度提高到 20%，需加盐多少千克？",
+      "options": [
+        {
+          "key": "A",
+          "text": "5 千克"
+        },
+        {
+          "key": "B",
+          "text": "5.5 千克"
+        },
+        {
+          "key": "C",
+          "text": "6 千克"
+        },
+        {
+          "key": "D",
+          "text": "6.25 千克"
+        }
+      ],
+      "answer": "D",
+      "answerSource": "解析原文+复算",
+      "analysis": "破题点：加盐时溶质增加 x，溶液也增加 x；抓住「加盐后溶质÷溶液=20%」。\n列式：(50×10%+x)/(50+x)=20% → 5+x=10+0.2x → 0.8x=5 → x=6.25 千克。\n易错点：分母要加 x，不能只用原来的 50 千克；加盐不是加水，溶质和溶液都变。",
+      "optionNotes": {
+        "A": "用 50×10%=5，直接把 5 千克当成答案。",
+        "B": "把 50 千克溶液直接乘 11%。",
+        "C": "用 50×12% 估算。"
+      },
+      "status": "verified",
+      "selected": true,
+      "note": ""
+    },
+    {
+      "id": "shuliang-p065-q01",
+      "chapter": 7,
+      "printedPage": 65,
+      "sourcePages": [
+        65
+      ],
+      "sourceLabel": "例 1",
+      "tutorialBlockId": "shuliang-c7-p1-q08",
+      "title": "等质量混合：浓度取平均",
+      "stem": "两个相同玻璃杯都装满蜂蜜水，蜂蜜与水的比例分别为 1:7 和 1:9，则这两杯蜂蜜水混合后的浓度为（ ）。",
+      "options": [
+        {
+          "key": "A",
+          "text": "11.1%"
+        },
+        {
+          "key": "B",
+          "text": "11.25%"
+        },
+        {
+          "key": "C",
+          "text": "12.5%"
+        },
+        {
+          "key": "D",
+          "text": "12.7%"
+        }
+      ],
+      "answer": "B",
+      "answerSource": "解析原文+复算",
+      "analysis": "破题点：两杯玻璃杯相同且都装满，溶液质量相同；混合后浓度就是两杯浓度的算术平均。\n列式：1:7 → 1/(1+7)=12.5%，1:9 → 1/(1+9)=10%；混合浓度=(12.5%+10%)/2=11.25%。\n易错点：1:7 的浓度是 1/8，不是 1/7；两杯质量相同才能直接平均。",
+      "optionNotes": {
+        "A": "把 1:7 直接当成 1/8 后四舍五入成 11.1%。",
+        "C": "只取了第一杯的浓度 12.5%。",
+        "D": "把两杯浓度相加后除以 2 再四舍五入。"
+      },
+      "status": "verified",
+      "selected": true,
+      "note": ""
+    },
+    {
+      "id": "shuliang-p065-q02",
+      "chapter": 7,
+      "printedPage": 65,
+      "sourcePages": [
+        65
+      ],
+      "sourceLabel": "例 2",
+      "tutorialBlockId": "shuliang-c7-p1-q09",
+      "title": "两次混合：线段比与剩余量",
+      "stem": "有两瓶质量为 1 千克的酒精溶液，浓度分别为 70% 和 45%，先从两瓶中各取部分混合成 1 千克的酒精溶液，测得浓度恰好为 50%，再将这两瓶中剩下的溶液混合，则所得酒精浓度是：",
+      "options": [
+        {
+          "key": "A",
+          "text": "50%"
+        },
+        {
+          "key": "B",
+          "text": "55%"
+        },
+        {
+          "key": "C",
+          "text": "60%"
+        },
+        {
+          "key": "D",
+          "text": "65%"
+        }
+      ],
+      "answer": "D",
+      "answerSource": "解析原文+复算",
+      "analysis": "破题点：第一次混合用线段比求两种溶液各取多少；剩下的质量比与取出量相反，再按线段比求第二次浓度。\n列式：70%−50%=20%，50%−45%=5%，质量比 20:5=4:1 → 70% 取 0.2 kg、45% 取 0.8 kg；剩余 0.8 kg 的 70% 与 0.2 kg 的 45%，质量比 4:1，浓度距离 25% 按 1:4 分 → 70%−5%=65%。\n易错点：取出量与剩余量是相反的；第二次混合的质量比是 0.8:0.2=4:1，不是 1:4。",
+      "optionNotes": {
+        "A": "把第一次混合的 50% 当成最终浓度。",
+        "B": "把剩余质量比 4:1 当成了浓度比。",
+        "C": "用 70% 和 45% 的算术平均 57.5% 再加 2.5%。"
+      },
+      "status": "verified",
+      "selected": true,
+      "note": ""
+    },
+    {
+      "id": "shuliang-p068-q01",
+      "chapter": 7,
+      "printedPage": 68,
+      "sourcePages": [
+        68
+      ],
+      "sourceLabel": "例 1",
+      "tutorialBlockId": "shuliang-c7-p2-q04",
+      "title": "倒出再加满：每次乘剩余比例",
+      "stem": "从一瓶浓度为 20% 的消毒液中倒出 2/5 后，加满清水，再倒出 2/5，又加满清水，此时消毒液的浓度为：",
+      "options": [
+        {
+          "key": "A",
+          "text": "7.2%"
+        },
+        {
+          "key": "B",
+          "text": "3.2%"
+        },
+        {
+          "key": "C",
+          "text": "5.0%"
+        },
+        {
+          "key": "D",
+          "text": "4.8%"
+        }
+      ],
+      "answer": "A",
+      "answerSource": "解析原文+复算",
+      "analysis": "破题点：每次倒出 2/5，剩余 3/5，再加满水，溶质按 3/5 保留；浓度每次乘 3/5。\n列式：20%×(3/5)×(3/5)=20%×9/25=7.2%。\n易错点：倒出的是溶液，溶质和溶液一起按比例减少；两次操作要乘两次 3/5。",
+      "optionNotes": {
+        "B": "把 (3/5)^2 算成 0.16 后再乘 20%。",
+        "C": "只操作了一次，用 20%×1/4。",
+        "D": "把 2/5 当成 1/5，算成 20%×0.24。"
+      },
+      "status": "verified",
+      "selected": true,
+      "note": ""
+    },
+    {
+      "id": "shuliang-p068-q02",
+      "chapter": 7,
+      "printedPage": 68,
+      "sourcePages": [
+        68
+      ],
+      "sourceLabel": "例 2",
+      "tutorialBlockId": "shuliang-c7-p2-q05",
+      "title": "倒出一半再加满：浓度折半三次",
+      "stem": "从装有 120 克浓度 80% 酒精溶液的烧杯中倒出 60 克酒精溶液后再加入 60 克海水并使之混合均匀，接着重复以上步骤两次，最终烧杯中酒精溶液浓度为（ ）。",
+      "options": [
+        {
+          "key": "A",
+          "text": "5%"
+        },
+        {
+          "key": "B",
+          "text": "10%"
+        },
+        {
+          "key": "C",
+          "text": "15%"
+        },
+        {
+          "key": "D",
+          "text": "17.5%"
+        }
+      ],
+      "answer": "B",
+      "answerSource": "解析原文+复算",
+      "analysis": "破题点：每次倒出 60 克、加 60 克海水，溶液总量不变，酒精溶质减半；浓度每次乘 1/2。\n列式：80%×(1/2)^3=80%×1/8=10%。\n易错点：海水不含酒精，加入的是 0% 溶液；溶液总量始终 120 克，不是每次增加。",
+      "optionNotes": {
+        "A": "把三次折半算成四次，得到 5%。",
+        "C": "只折半两次，80%×1/4=20% 后又取 15%。",
+        "D": "用 80%−3×20%=20% 的线性递减。"
+      },
+      "status": "verified",
+      "selected": true,
+      "note": ""
+    },
+    {
+      "id": "shuliang-p101-q01",
+      "chapter": 10,
+      "printedPage": 101,
+      "sourcePages": [
+        101
+      ],
+      "sourceLabel": "例 2",
+      "tutorialBlockId": "shuliang-c10-p1-q04",
+      "title": "车位不相邻：先排车再插空位",
+      "stem": "小区内有一排相邻的 8 个车位，现有 4 辆车随机停进车位，恰好没有连续空位的停车方式共有多少种？",
+      "options": [
+        {
+          "key": "A",
+          "text": "48 种"
+        },
+        {
+          "key": "B",
+          "text": "120 种"
+        },
+        {
+          "key": "C",
+          "text": "360 种"
+        },
+        {
+          "key": "D",
+          "text": "1440 种"
+        }
+      ],
+      "answer": "B",
+      "answerSource": "解析原文+复算",
+      "analysis": "破题点：「没有连续空位」= 4 个空位互不相邻；先排 4 辆车，车与车之间及两端共 5 个空，选 4 个放空位。\n列式：C(5,4)×A(4,4)=5×24=120。\n易错点：空位是相同的，不用排列；5 个空包括最左、最右。",
+      "optionNotes": {
+        "A": "只算了 4 个空位的组合 C(5,4)=5，再乘错 9.6。",
+        "C": "把 4 辆车全排列 A(4,4)=24 后乘了 15。",
+        "D": "用 8 个车位的全排列除以 2。"
+      },
+      "status": "verified",
+      "selected": true,
+      "note": ""
+    },
+    {
+      "id": "shuliang-p101-q02",
+      "chapter": 10,
+      "printedPage": 101,
+      "sourcePages": [
+        101
+      ],
+      "sourceLabel": "例 3",
+      "tutorialBlockId": "shuliang-c10-p1-q05",
+      "title": "至少两人相邻：反面数不相邻",
+      "stem": "某篮球队 12 个人的球衣号码是从 4 到 15 的自然数，如从中任意选出 3 个人参加三对三篮球赛，则选出的人中至少有两人球衣号码是相邻自然数的情况为多少？",
+      "options": [
+        {
+          "key": "A",
+          "text": "90 种"
+        },
+        {
+          "key": "B",
+          "text": "100 种"
+        },
+        {
+          "key": "C",
+          "text": "120 种"
+        },
+        {
+          "key": "D",
+          "text": "130 种"
+        }
+      ],
+      "answer": "B",
+      "answerSource": "解析原文+复算",
+      "analysis": "破题点：「至少两人相邻」正面分类多，反面是「3 人号码都不相邻」，用总数减反面。\n列式：总数 C(12,3)=220；12 个号码选 3 个不相邻，相当于 9 个「隔板」中选 3 个空 → C(10,3)=120；答案 220−120=100。\n易错点：反面是「都不相邻」，不是「只有一对相邻」；12 个号码的插空数是 10。",
+      "optionNotes": {
+        "A": "把反面 C(10,3)=120 当成了答案。",
+        "C": "只算了反面数，没有用总数减。",
+        "D": "把总数 C(12,3)=220 减成了 90。"
+      },
+      "status": "verified",
+      "selected": true,
+      "note": ""
+    },
+    {
+      "id": "shuliang-p102-q01",
+      "chapter": 10,
+      "printedPage": 102,
+      "sourcePages": [
+        102
+      ],
+      "sourceLabel": "例 1",
+      "tutorialBlockId": "shuliang-c10-p1-q06",
+      "title": "编号差至少 3：有序挑选",
+      "stem": "某对新婚夫妻买了一套“月月骄”系列毛巾礼盒，内装 12 条，分别编号为 1–12 的毛巾。一天夫妻二人从礼盒中各选一条毛巾自用，若所选数字大小至少相差 3 的情形共有（ ）种。",
+      "options": [
+        {
+          "key": "A",
+          "text": "56 种"
+        },
+        {
+          "key": "B",
+          "text": "72 种"
+        },
+        {
+          "key": "C",
+          "text": "90 种"
+        },
+        {
+          "key": "D",
+          "text": "111 种"
+        }
+      ],
+      "answer": "C",
+      "answerSource": "解析原文+复算",
+      "analysis": "破题点：两人各选一条，顺序有意义；先算无序的「差至少 3」对数，再乘 2。\n列式：全部 C(12,2)=66；差 1 有 11 对，差 2 有 10 对；满足 66−21=45 对，夫妻交换再乘 2 → 90。\n易错点：两人不同，选 (a,b) 与 (b,a) 是两种；差至少 3 是「至少隔 2 个数」。",
+      "optionNotes": {
+        "A": "只算了无序组合 C(12,2)=66 再减 10。",
+        "B": "把 90 又除以 1.25。",
+        "D": "用 12×11−21=111，忘了两人选的是不同毛巾。"
+      },
+      "status": "verified",
+      "selected": true,
+      "note": ""
+    },
+    {
+      "id": "shuliang-p104-q02",
+      "chapter": 10,
+      "printedPage": 104,
+      "sourcePages": [
+        104
+      ],
+      "sourceLabel": "例 2",
+      "tutorialBlockId": "shuliang-c10-p2-q04",
+      "title": "7 块蛋糕分 4 人：隔板法",
+      "stem": "张阿姨将一个蛋糕平均分成 7 块，分给 4 个小朋友，要求每个小朋友至少分得 1 块小蛋糕，一共有（ ）种分配方法。",
+      "options": [
+        {
+          "key": "A",
+          "text": "14 种"
+        },
+        {
+          "key": "B",
+          "text": "18 种"
+        },
+        {
+          "key": "C",
+          "text": "20 种"
+        },
+        {
+          "key": "D",
+          "text": "22 种"
+        }
+      ],
+      "answer": "C",
+      "answerSource": "解析原文+复算",
+      "analysis": "破题点：7 块蛋糕相同，4 个小朋友不同，每人至少 1 块 → 同素分堆，插 3 块隔板。\n列式：7 块之间有 6 个空，选 3 个插板 → C(6,3)=20。\n易错点：蛋糕相同，不能按 7! 排列；两端不能插板，否则有人分不到。",
+      "optionNotes": {
+        "A": "用 C(7,4)=35 后又除以 2.5。",
+        "B": "把 7 块当成不同蛋糕做排列。",
+        "D": "用 C(7,2)=21 再减 1。"
+      },
+      "status": "verified",
+      "selected": true,
+      "note": ""
+    },
+    {
+      "id": "shuliang-p105-q02",
+      "chapter": 10,
+      "printedPage": 105,
+      "sourcePages": [
+        105
+      ],
+      "sourceLabel": "例 2",
+      "tutorialBlockId": "shuliang-c10-p2-q05",
+      "title": "每部门至少 9 份：先发 8 再隔板",
+      "stem": "单位复印了 30 份学习资料发放给 3 个部门，每个部门至少发放 9 份材料。问共有多少种不同的发放方法？",
+      "options": [
+        {
+          "key": "A",
+          "text": "7 种"
+        },
+        {
+          "key": "B",
+          "text": "9 种"
+        },
+        {
+          "key": "C",
+          "text": "10 种"
+        },
+        {
+          "key": "D",
+          "text": "12 种"
+        }
+      ],
+      "answer": "C",
+      "answerSource": "解析原文+复算",
+      "analysis": "破题点：每部门至少 9 份，先每个部门发 8 份，剩 6 份；问题变成 6 份分 3 个部门、每部门至少 1 份。\n列式：30−3×8=6；C(6−1,3−1)=C(5,2)=10。\n易错点：先发 8 份不是 9 份，否则剩下的 3 份无法保证每部门再得 1 份；隔板数是「份数−1 选 部门数−1」。",
+      "optionNotes": {
+        "A": "用 30−9×3=3 后直接取 C(3,2)=3。",
+        "B": "把剩下 6 份按 3 个部门平均分。",
+        "D": "用 C(6,3)=20 后又除以 2。"
+      },
+      "status": "verified",
+      "selected": true,
+      "note": ""
+    },
+    {
+      "id": "shuliang-p105-q03",
+      "chapter": 10,
+      "printedPage": 105,
+      "sourcePages": [
+        105
+      ],
+      "sourceLabel": "例 3",
+      "tutorialBlockId": "shuliang-c10-p2-q06",
+      "title": "名额可分 0：借 1 再隔板",
+      "stem": "有 5 个运动员名额，分给 4 个班，有多少种分配方案？",
+      "options": [
+        {
+          "key": "A",
+          "text": "24 种"
+        },
+        {
+          "key": "B",
+          "text": "28 种"
+        },
+        {
+          "key": "C",
+          "text": "48 种"
+        },
+        {
+          "key": "D",
+          "text": "56 种"
+        }
+      ],
+      "answer": "D",
+      "answerSource": "解析原文+复算",
+      "analysis": "破题点：名额相同，4 个班可分 0 个；先向每个班「借」1 个，变成 9 个名额、每班至少 1 个。\n列式：5+4=9；C(9−1,4−1)=C(8,3)=56。\n易错点：至少 0 个要先借再还，不能直接套「至少 1」而不解释；名额相同，不排序。",
+      "optionNotes": {
+        "A": "用 4! 当答案。",
+        "B": "用 C(8,2)=28。",
+        "C": "用 C(8,3)=56 后又除以 1.17。"
+      },
+      "status": "verified",
+      "selected": true,
+      "note": ""
+    },
+    {
+      "id": "shuliang-p105-q04",
+      "chapter": 10,
+      "printedPage": 105,
+      "sourcePages": [
+        105
+      ],
+      "sourceLabel": "例 4",
+      "tutorialBlockId": "shuliang-c10-p2-q07",
+      "title": "比例定名额：先求总数再隔板",
+      "stem": "某公司从甲、乙、丙部门中评选优秀员工，已知甲部门的优秀员工人数分别是乙、丙部门的 2 倍和 3 倍，且乙部门的优秀员工数量比丙部门多 2 人。若重新分配评优名额，总名额不变且甲部门至少会分得 4 个名额，则共有多少种分配方法？",
+      "options": [
+        {
+          "key": "A",
+          "text": "190 种"
+        },
+        {
+          "key": "B",
+          "text": "210 种"
+        },
+        {
+          "key": "C",
+          "text": "231 种"
+        },
+        {
+          "key": "D",
+          "text": "235 种"
+        }
+      ],
+      "answer": "A",
+      "answerSource": "解析原文+复算",
+      "analysis": "破题点：先由比例和差求三部门原名额，总数不变；甲至少 4 个，先给甲 3 个，再从乙、丙各借 1 个，转化为每部门至少 1 个的隔板。\n列式：甲乙丙=6:3:2，乙比丙多 2 → 乙=6、丙=4、甲=12，总 22；甲先发 3，借 2 → 21 个名额分 3 部门至少 1 → C(20,2)=190。\n易错点：甲至少 4 个，先发 3 个而不是 4 个；借来的 2 个要加回总数。",
+      "optionNotes": {
+        "B": "用 C(21,2)=210，忘了甲先发 3 个。",
+        "C": "用 C(22,2)=231，没有处理甲至少 4 个。",
+        "D": "用 C(22,2)+4=235。"
+      },
+      "status": "verified",
+      "selected": true,
+      "note": ""
+    },
+    {
+      "id": "shuliang-p105-q05",
+      "chapter": 10,
+      "printedPage": 105,
+      "sourcePages": [
+        105
+      ],
+      "sourceLabel": "例 5",
+      "tutorialBlockId": "shuliang-c10-p2-q08",
+      "title": "每人最多 8 个：先预发再还",
+      "stem": "有 20 颗苹果，打算全部分发给 A、B、C 三人，每人最多拿 8 个，则有（ ）种分发方式。",
+      "options": [
+        {
+          "key": "A",
+          "text": "3 种"
+        },
+        {
+          "key": "B",
+          "text": "15 种"
+        },
+        {
+          "key": "C",
+          "text": "21 种"
+        },
+        {
+          "key": "D",
+          "text": "36 种"
+        }
+      ],
+      "answer": "B",
+      "answerSource": "解析原文+复算",
+      "analysis": "破题点：「每人最多 8 个」反过来是「先每人预发 9 个，再还回 7 个」，每人至少还 1 个。\n列式：3×9−20=7；C(7−1,3−1)=C(6,2)=15。\n易错点：预发 9 个不是 8 个；还回的 7 个分给 3 人，每人至少 1 个。",
+      "optionNotes": {
+        "A": "用 20−8×3= -4 后取了绝对值。",
+        "C": "用 C(7,2)=21，忘了每人至少还 1 个。",
+        "D": "用 C(9,2)=36。"
+      },
+      "status": "verified",
+      "selected": true,
+      "note": ""
+    },
+    {
+      "id": "shuliang-p053-q01",
+      "chapter": 6,
+      "printedPage": 53,
+      "sourcePages": [
+        53
+      ],
+      "sourceLabel": "例 1",
+      "tutorialBlockId": "shuliang-c6-p2-q04",
+      "title": "往返上下坡：甲乙时间差",
+      "stem": "A、B 两地之间的公路中有 1/3 的距离为平路，其余为上坡路或下坡路，甲、乙两车从 A 地出发开往 B 地。甲车在平路、上坡路和下坡路的速度相同，而乙车在平路上的速度和甲车相同，在上坡路和下坡路的速度分别为平路的 50% 和 150%，结果甲、乙两车均用 1.5 小时到达 B 地。问甲车从 B 地返回 A 地所用的时间比乙车少多少分钟？",
+      "options": [
+        {
+          "key": "A",
+          "text": "10 分钟"
+        },
+        {
+          "key": "B",
+          "text": "20 分钟"
+        },
+        {
+          "key": "C",
+          "text": "30 分钟"
+        },
+        {
+          "key": "D",
+          "text": "40 分钟"
+        }
+      ],
+      "answer": "D",
+      "answerSource": "解析原文+复算",
+      "analysis": "破题点：甲在平路、上坡、下坡速度相同；乙上坡是平路 50%、下坡是 150%。先求乙上下坡的平均速度，再比两人在上下坡路段的用时。\n列式：设乙平路速度 2v，则上坡 v、下坡 3v；乙上下坡平均速度 = 2v×3v/(v+3v)=1.5v，甲上下坡速度 = 2v，所以相同上下坡路程的时间比 乙:甲 = 2v:1.5v = 4:3。往返总时间 3 小时，上下坡占 2/3，甲上下坡用时 2 小时；乙为 2×4/3=160 分钟，比甲多 40 分钟。去程两车同时到达，差在返程，所以甲从 B 返回 A 比乙少 40 分钟。\n易错点：50% 和 150% 是相对平路速度，不是绝对值；去程相同，返程差就是往返差。",
+      "optionNotes": {
+        "A": "只算了单程上下坡的时间差，没有把往返合起来看。",
+        "B": "把 1.5 小时的 1/3 当成时间差。",
+        "C": "把乙上下坡平均速度当成平路速度的 2/3。"
+      },
+      "status": "verified",
+      "selected": true,
+      "note": ""
+    },
+    {
+      "id": "shuliang-p056-q01",
+      "chapter": 6,
+      "printedPage": 56,
+      "sourcePages": [
+        56
+      ],
+      "sourceLabel": "例 1",
+      "tutorialBlockId": "shuliang-c6-p3-q04",
+      "title": "12 小时直角次数",
+      "stem": "自中午 12 点以后，12 小时内时针与分针会有（ ）次呈直角？",
+      "options": [
+        {
+          "key": "A",
+          "text": "23 次"
+        },
+        {
+          "key": "B",
+          "text": "22 次"
+        },
+        {
+          "key": "C",
+          "text": "12 次"
+        },
+        {
+          "key": "D",
+          "text": "11 次"
+        }
+      ],
+      "answer": "B",
+      "answerSource": "解析原文+复算",
+      "analysis": "破题点：12 点整两针重合；从一次直角到下一次直角，分针要多追 180°。\n列式：分针与时针的相对速度 6−0.5=5.5°/分钟；每次间隔 180÷5.5=360/11 分钟；12 小时=720 分钟；720÷(360/11)=22 次。\n易错点：直角有「分针领先 90°」和「落后 90°」两种，间隔是 180° 不是 90°；12 点整不是直角。",
+      "optionNotes": {
+        "A": "把 12 小时当成 12 次后又加了 11 次。",
+        "C": "按每小时 1 次估算。",
+        "D": "只算了重合次数，没有算直角。"
+      },
+      "status": "verified",
+      "selected": true,
+      "note": ""
+    },
+    {
+      "id": "shuliang-p056-q02",
+      "chapter": 6,
+      "printedPage": 56,
+      "sourcePages": [
+        56
+      ],
+      "sourceLabel": "例 2",
+      "tutorialBlockId": "shuliang-c6-p3-q05",
+      "title": "锯木头与时针重合",
+      "stem": "某伐木工 6:00 开始工作，将 1 根长木头锯成 6 段，锯完时发现时针、分针第一次重合。若该伐木工工作效率不变，现需将 11 根长木头均锯成 5 段，且 8:00 开始连续工作，则他将这些长木头锯完时的时间是：",
+      "options": [
+        {
+          "key": "A",
+          "text": "11:30"
+        },
+        {
+          "key": "B",
+          "text": "12:48"
+        },
+        {
+          "key": "C",
+          "text": "13:00"
+        },
+        {
+          "key": "D",
+          "text": "13:15"
+        }
+      ],
+      "answer": "B",
+      "answerSource": "解析原文+复算",
+      "analysis": "破题点：6:00 时两针相差 180°，第一次重合分针要多追 180°；先求锯 1 根（5 刀）的时间，再按刀数算 11 根。\n列式：180÷5.5=360/11 分钟，这是 5 刀的总时间，所以每刀 72/11 分钟；11 根锯成 5 段要 11×4=44 刀，共用 44×72/11=288 分钟；8:00+288 分钟=12:48。\n易错点：锯成 6 段是 5 刀，不是 6 刀；锯成 5 段是 4 刀，11 根共 44 刀；时间加在 8:00 上。",
+      "optionNotes": {
+        "A": "把 44 刀当成 44 分钟后直接加到 8:00。",
+        "C": "把 288 分钟按 5 小时算。",
+        "D": "把 11 根锯 5 段当成 55 刀。"
+      },
+      "status": "verified",
+      "selected": true,
+      "note": ""
+    },
+    {
+      "id": "shuliang-p056-q03",
+      "chapter": 6,
+      "printedPage": 56,
+      "sourcePages": [
+        56,
+        57
+      ],
+      "sourceLabel": "例 3",
+      "tutorialBlockId": "shuliang-c6-p3-q06",
+      "title": "走走停停：代入选项验证",
+      "stem": "甲、乙从湖边同一地点同时出发沿相反方向绕行。已知湖的周长为 20 千米，甲、乙的速度分别为 4 km/h 和 6 km/h。若甲每走 1 小时后休息 5 分钟，乙每走 50 分钟后休息 10 分钟，那么两人从出发到再次相遇需用多少分钟（ ）。",
+      "options": [
+        {
+          "key": "A",
+          "text": "128 分钟"
+        },
+        {
+          "key": "B",
+          "text": "136 分钟"
+        },
+        {
+          "key": "C",
+          "text": "138 分钟"
+        },
+        {
+          "key": "D",
+          "text": "145 分钟"
+        }
+      ],
+      "answer": "B",
+      "answerSource": "解析原文+复算",
+      "analysis": "破题点：两人走走停停，运动不均匀，正面列式麻烦；把选项代入，算该时刻两人各自走了多少分钟、合走多少千米。\n列式：136 分钟时，甲走 60+60+6=126 分钟，路程 4×126/60=8.4 千米；乙走 50+50+16=116 分钟，路程 6×116/60=11.6 千米；合计 8.4+11.6=20 千米，正好一圈。\n易错点：休息时间不算走路；甲每 65 分钟一个周期、乙每 60 分钟一个周期，不能直接用 20÷10=2 小时。",
+      "optionNotes": {
+        "A": "按两人都走满 2 小时估算。",
+        "C": "把 138 分钟当成验证结果，实际已超过一圈。",
+        "D": "把 20 千米按 10 km/h 算成 120 分钟后又加了 25 分钟。"
+      },
+      "status": "verified",
+      "selected": true,
+      "note": ""
+    },
+    {
+      "id": "shuliang-p059-q01",
+      "chapter": 6,
+      "printedPage": 59,
+      "sourcePages": [
+        59
+      ],
+      "sourceLabel": "例 1",
+      "tutorialBlockId": "shuliang-c6-p4-q03",
+      "title": "错过班车：出租车往返相遇",
+      "stem": "小张家距离工厂 15 千米，乘坐班车 20 分钟可到工厂。一天，他错过班车，改乘出租车上班。出租车出发时间比班车晚 4 分钟，送小张到工厂后出租车马上原路返回，在距离工厂 1.875 千米处与班车相遇。如果班车和出租车都是匀速运动且不计上下车时间，那么小张比班车早多少分钟到达工厂？",
+      "options": [
+        {
+          "key": "A",
+          "text": "3 分钟"
+        },
+        {
+          "key": "B",
+          "text": "4 分钟"
+        },
+        {
+          "key": "C",
+          "text": "5 分钟"
+        },
+        {
+          "key": "D",
+          "text": "6 分钟"
+        }
+      ],
+      "answer": "B",
+      "answerSource": "解析原文+复算",
+      "analysis": "破题点：班车和出租车都匀速；先由相遇点距工厂 1.875 千米求这段占全程的比例，再算班车还剩几分钟、出租车往返各用几分钟。\n列式：1.875/15=1/8；班车还剩 20×1/8=2.5 分钟；出租车从出发到相遇走了 9/8 全程，用时 20−4−2.5=13.5 分钟；回程 1/8 用 13.5÷9=1.5 分钟；小张比班车早 1.5+2.5=4 分钟。\n易错点：出租车比班车晚出发 4 分钟，算出租车行驶时间要减 4；回程 1/8 是 1.5 分钟，不是 2.5 分钟。",
+      "optionNotes": {
+        "A": "只算了出租车回程的 1.5 分钟。",
+        "C": "把班车剩余 2.5 分钟当成答案。",
+        "D": "把出租车 13.5 分钟直接当时间差。"
+      },
+      "status": "verified",
+      "selected": true,
+      "note": ""
+    },
+    {
+      "id": "shuliang-p061-q01",
+      "chapter": 6,
+      "printedPage": 61,
+      "sourcePages": [
+        61
+      ],
+      "sourceLabel": "例 1",
+      "tutorialBlockId": "shuliang-c6-p4-q04",
+      "title": "两班最短时间：步行路程比",
+      "stem": "甲班和乙班学生同时从学校出发去某个公园，甲班步行的速度是每小时 4 千米，乙班的速度是每小时 3 千米。学校有一辆汽车，它的速度是每小时 48 千米，这辆汽车恰好能坐一个班的学生。为了使两班学生在最短的时间内到达，那么甲班学生与乙班学生需要步行的距离比是多少？",
+      "options": [
+        {
+          "key": "A",
+          "text": "4:3"
+        },
+        {
+          "key": "B",
+          "text": "12:7"
+        },
+        {
+          "key": "C",
+          "text": "15:11"
+        },
+        {
+          "key": "D",
+          "text": "21:17"
+        }
+      ],
+      "answer": "C",
+      "answerSource": "解析原文+复算",
+      "analysis": "破题点：最短时间意味着两班同时到达；先载甲班，甲下车步行，车回头接乙，最后同时到公园。\n列式：v车:v甲=48:4=12:1；设甲步行 1 份，车回头路程=(12−1)/2=5.5 份；设乙步行 a 份，车从折返点到接乙再回头共走 a+5.5+5.5=a+11 份，且 v车:v乙=16:1，所以 (a+11):a=16:1，解得 a=11/15；甲乙步行比=1:11/15=15:11。\n易错点：车回头路程是 (v车/v甲−1)/2，不是 v车/v甲；乙的 a 份要用「车走 a+11 份」列比例。",
+      "optionNotes": {
+        "A": "直接用 4:3 当步行比。",
+        "B": "把车速与甲速的 12:1 当成 12:7。",
+        "D": "把回头路程 5.5 份当成 7 份。"
+      },
+      "status": "verified",
+      "selected": true,
+      "note": ""
+    },
+    {
+      "id": "shuliang-p070-q01",
+      "chapter": 7,
+      "printedPage": 70,
+      "sourcePages": [
+        70
+      ],
+      "sourceLabel": "例 1",
+      "tutorialBlockId": "shuliang-c7-p3-q03",
+      "title": "混合增速：距离比转基期比",
+      "stem": "由于改良了种植技术，农场 2017 年种植 A 和 B 两种作物，产量分别增加了 10% 和 25%。已知 2017 年两种作物总产量增加了 18%，问 2017 年 A 和 B 两种作物的产量之比是？",
+      "options": [
+        {
+          "key": "A",
+          "text": "7:8"
+        },
+        {
+          "key": "B",
+          "text": "8:7"
+        },
+        {
+          "key": "C",
+          "text": "176:175"
+        },
+        {
+          "key": "D",
+          "text": "77:100"
+        }
+      ],
+      "answer": "D",
+      "answerSource": "解析原文+复算",
+      "analysis": "破题点：总增速 18% 是 A、B 增速的加权平均；增速距离比 = 基期产量反比，先求基期比，再乘各自增速得现期比。\n列式：A 的距离 25−18=7，B 的距离 18−10=8，基期比 7:8；现期比 7×1.1 : 8×1.25 = 7.7:10 = 77:100。\n易错点：问的是 2017 年（现期）产量比，不是基期比；增速距离比是基期的反比。",
+      "optionNotes": {
+        "A": "把基期比 7:8 当成现期比。",
+        "B": "把距离比 8:7 当成基期比。",
+        "C": "把 77:100 约成 176:175 后取反。"
+      },
+      "status": "verified",
+      "selected": true,
+      "note": ""
+    },
+    {
+      "id": "shuliang-p070-q02",
+      "chapter": 7,
+      "printedPage": 70,
+      "sourcePages": [
+        70
+      ],
+      "sourceLabel": "例 2",
+      "tutorialBlockId": "shuliang-c7-p3-q04",
+      "title": "效率变化与工期：线段法求效率比",
+      "stem": "甲、乙两个工程队需要在规定的工期内完成某项工程。若甲、乙两队合作，则恰好能按期完成；若甲的效率提高 1/3，乙效率提高 1/2，则用原定工期 5/7 即可完成；若乙效率降低 1/4，则需要推迟 2 天才能完成。那么，该工程原定工期为（ ）。",
+      "options": [
+        {
+          "key": "A",
+          "text": "10 天"
+        },
+        {
+          "key": "B",
+          "text": "12 天"
+        },
+        {
+          "key": "C",
+          "text": "16 天"
+        },
+        {
+          "key": "D",
+          "text": "18 天"
+        }
+      ],
+      "answer": "D",
+      "answerSource": "解析原文+复算",
+      "analysis": "破题点：工程量不变，效率与时间成反比；先由「工期变 5/7」得总效率提高 2/5，再用线段法拆出甲乙效率比。\n列式：总效率新/旧=7/5。设甲乙基期效率 a、b，则 a/3+b/2=(2/5)(a+b)，乘 30 得 10a+15b=12a+12b → 3b=2a → a:b=3:2。取 a=3、b=2，总效率 5；乙降低 1/4 后为 1.5，总效率 4.5，时间比 5:4.5=10:9；推迟 2 天对应 1 份，原定 9 份=18 天。\n易错点：总效率提高是 2/5（因为时间变 5/7），不是 7/5；乙降低 1/4 后总效率是 4.5 份。",
+      "optionNotes": {
+        "A": "把 1 份=2 天当成 5 份。",
+        "B": "把总效率比 10:9 当成 9:10。",
+        "C": "用 2 天×8 份。"
+      },
+      "status": "verified",
+      "selected": true,
+      "note": ""
+    },
+    {
+      "id": "shuliang-p070-q03",
+      "chapter": 7,
+      "printedPage": 70,
+      "sourcePages": [
+        70
+      ],
+      "sourceLabel": "例 3",
+      "tutorialBlockId": "shuliang-c7-p3-q05",
+      "title": "两段速度：鸡兔同笼求前段",
+      "stem": "某高铁从甲地出发向相距 1500 千米的乙地行驶，其中前一段路以 180 千米/小时的平均速度行驶，后一段路以 260 千米/小时的平均速度行驶，7 个小时恰好走完全程。则前一段路共行驶了（ ）千米。",
+      "options": [
+        {
+          "key": "A",
+          "text": "540 千米"
+        },
+        {
+          "key": "B",
+          "text": "630 千米"
+        },
+        {
+          "key": "C",
+          "text": "720 千米"
+        },
+        {
+          "key": "D",
+          "text": "810 千米"
+        }
+      ],
+      "answer": "C",
+      "answerSource": "解析原文+复算",
+      "analysis": "破题点：两段路程相加 1500，时间相加 7；可以列方程，也可以用鸡兔同笼假设全是 180。\n列式：假设 7 小时全按 180 行驶，走 7×180=1260 千米，比实际少 240 千米；每把 1 小时换成 260 多走 80 千米，所以后段 240÷80=3 小时，前段 4 小时；前段路程 4×180=720 千米。\n易错点：240÷80=3 是后段用时，不是前段；前段用时 7−3=4 小时。",
+      "optionNotes": {
+        "A": "用 3 小时×180。",
+        "B": "用 3.5 小时×180。",
+        "D": "用 4.5 小时×180。"
+      },
+      "status": "verified",
+      "selected": true,
+      "note": ""
+    },
+    {
+      "id": "shuliang-p071-q01",
+      "chapter": 7,
+      "printedPage": 71,
+      "sourcePages": [
+        71
+      ],
+      "sourceLabel": "例 1",
+      "tutorialBlockId": "shuliang-c7-p3-q06",
+      "title": "人数占比混合：线段比求总人数",
+      "stem": "某高校艺术学院分音乐系和美术系两个系别，已知学院男生人数占总人数的 30%，且音乐系男女生人数之比为 1:3，美术系男女生人数之比为 2:3。问音乐系和美术系的总人数比为多少？",
+      "options": [
+        {
+          "key": "A",
+          "text": "2:1"
+        },
+        {
+          "key": "B",
+          "text": "3:2"
+        },
+        {
+          "key": "C",
+          "text": "2:3"
+        },
+        {
+          "key": "D",
+          "text": "1:2"
+        }
+      ],
+      "answer": "A",
+      "answerSource": "解析原文+复算",
+      "analysis": "破题点：男生的整体占比是两系男生占比的加权平均；先算两系男生占比，再用线段距离比 = 总人数反比。\n列式：音乐系男生 1/(1+3)=25%，美术系 2/(2+3)=40%；整体 30%，距离 5% 和 10%，总人数比 10:5=2:1。\n易错点：距离比是总人数的反比，不是正比；音乐系 1:3 的男生占比是 1/4，不是 1/3。",
+      "optionNotes": {
+        "B": "把距离比 1:2 当成人数比。",
+        "C": "把人数比取反。",
+        "D": "把 25% 和 40% 直接相减。"
+      },
+      "status": "verified",
+      "selected": true,
+      "note": ""
+    },
+    {
+      "id": "shuliang-p073-q05",
+      "chapter": 8,
+      "printedPage": 73,
+      "sourcePages": [
+        73
+      ],
+      "sourceLabel": "例 2",
+      "tutorialBlockId": "shuliang-c8-p1-q04",
+      "title": "抽屉：4 组至少 3 人",
+      "stem": "将若干男生任意分成 4 组，总会至少有一组的男生多于 2 人，那么男生至少有多少人？",
+      "options": [
+        {
+          "key": "A",
+          "text": "5 人"
+        },
+        {
+          "key": "B",
+          "text": "8 人"
+        },
+        {
+          "key": "C",
+          "text": "9 人"
+        },
+        {
+          "key": "D",
+          "text": "13 人"
+        }
+      ],
+      "answer": "C",
+      "answerSource": "解析原文+复算",
+      "analysis": "破题点：「多于 2 人」= 至少 3 人；先让每组都不到 3 人，最多每组 2 人。\n列式：4 组每组最多 2 人，共 8 人；再放 1 人，无论进哪组都会出现 3 人，所以至少 4×2+1=9 人。\n易错点：「多于 2」不是「不少于 2」；+1 不能漏。",
+      "optionNotes": {
+        "A": "4 组各 1 人，只有 4 人。",
+        "B": "4×2=8，忘了再加 1。",
+        "D": "把 4×3+1 当成了答案。"
+      },
+      "status": "verified",
+      "selected": true,
+      "note": ""
+    },
+    {
+      "id": "shuliang-p073-q06",
+      "chapter": 8,
+      "printedPage": 73,
+      "sourcePages": [
+        73
+      ],
+      "sourceLabel": "例 3",
+      "tutorialBlockId": "shuliang-c8-p1-q05",
+      "title": "身高抽屉：5 人同高",
+      "stem": "某中学一年级学生身高（按整数厘米计算），最矮是 148 厘米，最高的是 170 厘米。如果任意从这些学生中选出若干人，那么，至少要选出多少人才能保证有 5 人身高相同？",
+      "options": [
+        {
+          "key": "A",
+          "text": "89 人"
+        },
+        {
+          "key": "B",
+          "text": "92 人"
+        },
+        {
+          "key": "C",
+          "text": "93 人"
+        },
+        {
+          "key": "D",
+          "text": "97 人"
+        }
+      ],
+      "answer": "C",
+      "answerSource": "解析原文+复算",
+      "analysis": "破题点：身高按整数厘米，148 到 170 一共有 23 个取值，每个取值是一个抽屉。\n列式：不触发「5 人同高」时，每个身高最多 4 人，共 23×4=92 人；再选 1 人必出现 5 人同高，所以 93 人。\n易错点：身高组数是 170−148+1=23，不是 22；+1 不能漏。",
+      "optionNotes": {
+        "A": "23×4−3。",
+        "B": "23×4，忘了 +1。",
+        "D": "把 5 人当成 5 个抽屉。"
+      },
+      "status": "verified",
+      "selected": true,
+      "note": ""
+    },
+    {
+      "id": "shuliang-p074-q01",
+      "chapter": 8,
+      "printedPage": 74,
+      "sourcePages": [
+        74
+      ],
+      "sourceLabel": "例 1",
+      "tutorialBlockId": "shuliang-c8-p1-q06",
+      "title": "逆向抽屉：29 份文件",
+      "stem": "现有 29 份待整理文件，部门经理将待整理的文件分给员工，如果其中至少有一人分到至少 4 份文件，那么这个部门最多有多少名员工？",
+      "options": [
+        {
+          "key": "A",
+          "text": "9 人"
+        },
+        {
+          "key": "B",
+          "text": "8 人"
+        },
+        {
+          "key": "C",
+          "text": "7 人"
+        },
+        {
+          "key": "D",
+          "text": "6 人"
+        }
+      ],
+      "answer": "A",
+      "answerSource": "解析原文+复算",
+      "analysis": "破题点：问「最多几名员工」，就让每名员工都不到 4 份，最多 3 份。\n列式：设员工 x 人，则 3x+1≤29 → 3x≤28 → x≤9.33，x 最大为 9。\n易错点：29 份不是 3x，必须留 1 份保证有人到 4 份；x 取整数向下。",
+      "optionNotes": {
+        "B": "29÷4 向下取整。",
+        "C": "29÷4−1。",
+        "D": "29÷5 向下取整。"
+      },
+      "status": "verified",
+      "selected": true,
+      "note": ""
+    },
+    {
+      "id": "shuliang-p074-q02",
+      "chapter": 8,
+      "printedPage": 74,
+      "sourcePages": [
+        74
+      ],
+      "sourceLabel": "例 2",
+      "tutorialBlockId": "shuliang-c8-p1-q07",
+      "title": "同余抽屉：差是 13 的倍数",
+      "stem": "有 20 位运动员参加长跑，他们的参赛号码分别是 1，2，3，……，20，至少要从中选出多少个参赛号码，才能保证至少有两个号码的差是 13 的倍数？",
+      "options": [
+        {
+          "key": "A",
+          "text": "13 个"
+        },
+        {
+          "key": "B",
+          "text": "14 个"
+        },
+        {
+          "key": "C",
+          "text": "15 个"
+        },
+        {
+          "key": "D",
+          "text": "12 个"
+        }
+      ],
+      "answer": "B",
+      "answerSource": "解析原文+复算",
+      "analysis": "破题点：两数差是 13 的倍数 ⇔ 两数除以 13 同余；按余数构造抽屉。\n列式：1–20 分成 13 组：{1,14}、{2,15}、…、{7,20}，以及 {8}、{9}、{10}、{11}、{12}、{13}；13 个抽屉各取 1 个共 13 个，再取 1 个必同组，所以 14 个。\n易错点：单元素组也算抽屉；不是按 13 的倍数分组。",
+      "optionNotes": {
+        "A": "只算了 13 个抽屉。",
+        "C": "13+2。",
+        "D": "20−8。"
+      },
+      "status": "verified",
+      "selected": true,
+      "note": ""
+    },
+    {
+      "id": "shuliang-p074-q03",
+      "chapter": 8,
+      "printedPage": 74,
+      "sourcePages": [
+        74
+      ],
+      "sourceLabel": "例 3",
+      "tutorialBlockId": "shuliang-c8-p1-q08",
+      "title": "构造数列：最大年龄",
+      "stem": "5 个人平均年龄为 29，且没有小于 24 岁的，那么年龄最大的人至多为多少岁？",
+      "options": [
+        {
+          "key": "A",
+          "text": "46 岁"
+        },
+        {
+          "key": "B",
+          "text": "48 岁"
+        },
+        {
+          "key": "C",
+          "text": "50 岁"
+        },
+        {
+          "key": "D",
+          "text": "49 岁"
+        }
+      ],
+      "answer": "D",
+      "answerSource": "解析原文+复算",
+      "analysis": "破题点：总量固定，要让最大的人尽量大，就让其他 4 人尽量小。\n列式：总年龄 29×5=145；其他 4 人最小都是 24，共 96；最大 =145−96=49。\n易错点：其他 4 人不是 1 岁，题干给了下限 24；最大的人也要 ≥24，49 满足。",
+      "optionNotes": {
+        "A": "145−99。",
+        "B": "145−97。",
+        "C": "29×5−24×3。"
+      },
+      "status": "verified",
+      "selected": true,
+      "note": ""
+    },
+    {
+      "id": "shuliang-p074-q04",
+      "chapter": 8,
+      "printedPage": 74,
+      "sourcePages": [
+        74
+      ],
+      "sourceLabel": "例 4",
+      "tutorialBlockId": "shuliang-c8-p1-q09",
+      "title": "构造数列：最低分最低",
+      "stem": "5 名学生参加某学科竞赛，共得 91 分，已知每人得分各不相同且均为整数，且最高是 21 分，则最低分最低为：",
+      "options": [
+        {
+          "key": "A",
+          "text": "14 分"
+        },
+        {
+          "key": "B",
+          "text": "16 分"
+        },
+        {
+          "key": "C",
+          "text": "13 分"
+        },
+        {
+          "key": "D",
+          "text": "15 分"
+        }
+      ],
+      "answer": "C",
+      "answerSource": "解析原文+复算",
+      "analysis": "破题点：总分固定，要让最低分最低，就让其他 4 人尽量高；最高 21，且分数互不相同。\n列式：其他 4 人最高为 21、20、19、18，共 78；最低分 =91−78=13。\n易错点：4 个高分必须互不相同，不能都取 21；最低分也要是非负整数。",
+      "optionNotes": {
+        "A": "78−64。",
+        "B": "91−75。",
+        "D": "91−76。"
+      },
+      "status": "verified",
+      "selected": true,
+      "note": ""
+    },
+    {
+      "id": "shuliang-p075-q02",
+      "chapter": 8,
+      "printedPage": 75,
+      "sourcePages": [
+        75
+      ],
+      "sourceLabel": "例 2",
+      "tutorialBlockId": "shuliang-c8-p2-q04",
+      "title": "400 个玩具：人数最大值至少",
+      "stem": "将 400 个玩具分给若干个小朋友，每个小朋友分得玩具数量大于等于 1，小于等于 11，则得到相同玩具个数的小朋友人数最大值至少为（）。",
+      "options": [
+        {
+          "key": "A",
+          "text": "6 人"
+        },
+        {
+          "key": "B",
+          "text": "7 人"
+        },
+        {
+          "key": "C",
+          "text": "8 人"
+        },
+        {
+          "key": "D",
+          "text": "9 人"
+        }
+      ],
+      "answer": "B",
+      "answerSource": "解析原文+复算",
+      "analysis": "破题点：按玩具个数 1–11 分成 11 个抽屉；要让人数最多的抽屉尽量小，就先每层尽量铺满。\n列式：铺满一层 1+2+…+11=66 个；400=66×6+4，铺 6 层后还剩 4 个，必须再开第 7 层，所以至少 7 人。\n易错点：剩下 4 个不能塞进已有 6 层而不增加人数；余数不为 0 就要 +1 层。",
+      "optionNotes": {
+        "A": "只铺了 6 层。",
+        "C": "6+2。",
+        "D": "把 11 个抽屉当成 10 个。"
+      },
+      "status": "verified",
+      "selected": true,
+      "note": ""
+    },
+    {
+      "id": "shuliang-p075-q03",
+      "chapter": 8,
+      "printedPage": 75,
+      "sourcePages": [
+        75
+      ],
+      "sourceLabel": "例 3",
+      "tutorialBlockId": "shuliang-c8-p2-q05",
+      "title": "第 10 名最低分",
+      "stem": "某机关 20 人参加百分制的普法考试，及格线为 60 分，20 人的平均成绩为 88 分，及格率为 95%。所有人得分均为整数，且彼此得分不同。问成绩排名第十的人最低考了多少分：",
+      "options": [
+        {
+          "key": "A",
+          "text": "88 分"
+        },
+        {
+          "key": "B",
+          "text": "89 分"
+        },
+        {
+          "key": "C",
+          "text": "90 分"
+        },
+        {
+          "key": "D",
+          "text": "91 分"
+        }
+      ],
+      "answer": "B",
+      "answerSource": "解析原文+复算",
+      "analysis": "破题点：平均分 88 → 总分 1760；及格率 95% → 20 人里只有 1 人低于 60 分。要让第 10 名最低，前 9 名和其他人都尽量高。\n列式：前 9 名 100、99、…、92，共 864；设第 10 名为 a，第 11–19 名为 a−1、…、a−9，第 20 名 59。864+10a−45+59=1760 → 10a=882 → a=88.2，取整数最低 89。\n易错点：第 20 名最高只能 59（低于 60）；a 是整数，88.2 要向上取整。",
+      "optionNotes": {
+        "A": "把 88.2 向下取整。",
+        "C": "把第 10 名当第 9 名。",
+        "D": "前 9 名少算 1 分。"
+      },
+      "status": "verified",
+      "selected": true,
+      "note": ""
+    },
+    {
+      "id": "shuliang-p076-q03",
+      "chapter": 8,
+      "printedPage": 76,
+      "sourcePages": [
+        76
+      ],
+      "sourceLabel": "例 3",
+      "tutorialBlockId": "shuliang-c8-p2-q06",
+      "title": "96 名志愿者：D 班最多",
+      "stem": "某年级从 A、B、C、D 四个班招募 96 名志愿者，其中 A 班志愿者人数占总数 1/3，B 班志愿者人数比 C 班多 4 人，D 班志愿者人数比其他三个班都少。问 D 班最多能有多少名志愿者？",
+      "options": [
+        {
+          "key": "A",
+          "text": "18 人"
+        },
+        {
+          "key": "B",
+          "text": "19 人"
+        },
+        {
+          "key": "C",
+          "text": "20 人"
+        },
+        {
+          "key": "D",
+          "text": "21 人"
+        }
+      ],
+      "answer": "A",
+      "answerSource": "解析原文+复算",
+      "analysis": "破题点：A=96×1/3=32，所以 B+C+D=64；D 最少，设 C=a、B=a+4、D=a−n（n≥1）。\n列式：3a+4−n=64 → 3a=60+n；D=64−2a，要让 D 最大就要 a 最小。n≥1 且 60+n 能被 3 整除，最小 n=3、a=21，D=64−42=18。\n易错点：D 必须严格小于 C，n≥1；a=20 时 B+C+D=63，不等于 64。",
+      "optionNotes": {
+        "B": "C=20 时 D=19，但 B+C+D 不等于 64。",
+        "C": "直接把 64÷3 取整。",
+        "D": "让 D 与 C 相等，违反「都少」。"
+      },
+      "status": "verified",
+      "selected": true,
+      "note": ""
+    },
+    {
+      "id": "shuliang-p077-q01",
+      "chapter": 8,
+      "printedPage": 77,
+      "sourcePages": [
+        77
+      ],
+      "sourceLabel": "例 1",
+      "tutorialBlockId": "shuliang-c8-p2-q07",
+      "title": "双集合：唱歌跳舞都爱",
+      "stem": "某班有 54 名学生，其中有 24 名同学喜欢唱歌，有 32 名同学喜欢跳舞，唱歌、跳舞都不喜欢的有 7 名同学，那么既喜欢唱歌也喜欢跳舞的同学有多少人？",
+      "options": [
+        {
+          "key": "A",
+          "text": "9 人"
+        },
+        {
+          "key": "B",
+          "text": "23 人"
+        },
+        {
+          "key": "C",
+          "text": "28 人"
+        },
+        {
+          "key": "D",
+          "text": "13 人"
+        }
+      ],
+      "answer": "A",
+      "answerSource": "解析原文+复算",
+      "analysis": "破题点：先去掉「都不喜欢」的 7 人，剩下 47 人至少喜欢一项；再用两集合容斥求交集。\n列式：A∪B=54−7=47；A∩B=A+B−A∪B=24+32−47=9。\n易错点：都不喜欢的 7 人不在 A、B 任何一个集合里，先减掉；交集不是 24+32−54。",
+      "optionNotes": {
+        "B": "24+32−33。",
+        "C": "24+32−28。",
+        "D": "32−19。"
+      },
+      "status": "verified",
+      "selected": true,
+      "note": ""
+    },
+    {
+      "id": "shuliang-p077-q02",
+      "chapter": 8,
+      "printedPage": 77,
+      "sourcePages": [
+        77
+      ],
+      "sourceLabel": "例 2",
+      "tutorialBlockId": "shuliang-c8-p2-q08",
+      "title": "只做对第二题",
+      "stem": "某班共有 46 人参加了一次数学测验，其中 35 人做对了第一题，28 人做对了第二题，有 3 人都做错了这两道题，那么该班有多少人只做对了第二题？",
+      "options": [
+        {
+          "key": "A",
+          "text": "8 人"
+        },
+        {
+          "key": "B",
+          "text": "11 人"
+        },
+        {
+          "key": "C",
+          "text": "15 人"
+        },
+        {
+          "key": "D",
+          "text": "18 人"
+        }
+      ],
+      "answer": "A",
+      "answerSource": "解析原文+复算",
+      "analysis": "破题点：先去掉两题都错的 3 人，剩下 43 人至少做对一题；再求两题都对的人数。\n列式：A∪B=46−3=43；A∩B=35+28−43=20；只做对第二题 =28−20=8。\n易错点：问的是「只做对第二题」，不是「做对第二题」；要减掉交集。",
+      "optionNotes": {
+        "B": "28−17。",
+        "C": "35−20。",
+        "D": "46−28。"
+      },
+      "status": "verified",
+      "selected": true,
+      "note": ""
+    },
+    {
+      "id": "shuliang-p077-q03",
+      "chapter": 8,
+      "printedPage": 77,
+      "sourcePages": [
+        77,
+        78
+      ],
+      "sourceLabel": "例 3",
+      "tutorialBlockId": "shuliang-c8-p2-q09",
+      "title": "双集合：物化都及格",
+      "stem": "某班期末考试结束后统计，物理、化学均不及格的人数占全班的 14%，物理及格人数比化学及格人数多 10 人，且化学及格的人数占全班人数 60%。已知全班人数不超过 70 人，问物理及格人中化学也及格的有多少人？",
+      "options": [
+        {
+          "key": "A",
+          "text": "25 人"
+        },
+        {
+          "key": "B",
+          "text": "26 人"
+        },
+        {
+          "key": "C",
+          "text": "27 人"
+        },
+        {
+          "key": "D",
+          "text": "28 人"
+        }
+      ],
+      "answer": "C",
+      "answerSource": "解析原文+复算",
+      "analysis": "破题点：14%=7/50，所以全班人数是 50 的倍数；又不超过 70，只能是 50。\n列式：物化都不及格 7 人，至少一科及格 43 人；化学及格 30 人，物理及格 40 人；两科都及格 =40+30−43=27。\n易错点：14% 要化成 7/50 才能确定总人数；问的是「物理及格中化学也及格」，就是交集。",
+      "optionNotes": {
+        "A": "40+30−45。",
+        "B": "40+30−44。",
+        "D": "40+30−42。"
+      },
+      "status": "verified",
+      "selected": true,
+      "note": ""
+    },
+    {
+      "id": "shuliang-p078-q01",
+      "chapter": 8,
+      "printedPage": 78,
+      "sourcePages": [
+        78
+      ],
+      "sourceLabel": "例 1",
+      "tutorialBlockId": "shuliang-c8-p3-q03",
+      "title": "两门兴趣：全班最少",
+      "stem": "某高中开设 2 门兴趣课程，同学们可自由报名参加，其中三年一班的同学中，参加 A 课程的同学共 19 人，参加 B 课程的同学 26 人，另有 11 位同学未参加兴趣课程，请问三年一班最少有多少位同学？",
+      "options": [
+        {
+          "key": "A",
+          "text": "37 人"
+        },
+        {
+          "key": "B",
+          "text": "34 人"
+        },
+        {
+          "key": "C",
+          "text": "45 人"
+        },
+        {
+          "key": "D",
+          "text": "56 人"
+        }
+      ],
+      "answer": "A",
+      "answerSource": "解析原文+复算",
+      "analysis": "破题点：全班 = 参加 A 或 B 的人 + 都不参加的人；要让全班最少，就让 A∪B 最少。\n列式：A∪B=A+B−A∩B=45−A∩B；A∩B 最多为 19（A 全部包含在 B 里），所以 A∪B 最少 26；全班最少 26+11=37。\n易错点：A∩B 不能超过较小的集合 A=19；都不参加的 11 人不能漏。",
+      "optionNotes": {
+        "B": "19+26−11。",
+        "C": "19+26，忘了加都不参加的 11 人。",
+        "D": "45+11，把 A∪B 当成 45。"
+      },
+      "status": "verified",
+      "selected": true,
+      "note": ""
+    },
+    {
+      "id": "shuliang-p078-q02",
+      "chapter": 8,
+      "printedPage": 78,
+      "sourcePages": [
+        78,
+        79
+      ],
+      "sourceLabel": "例 2",
+      "tutorialBlockId": "shuliang-c8-p3-q04",
+      "title": "只有语文及格最多",
+      "stem": "某班级 55 名同学参加语文、数学二门课的考试。已知语文 51 人及格，数学 48 人及格，则只有语文一门课程及格的人数最多有（）人。",
+      "options": [
+        {
+          "key": "A",
+          "text": "3 人"
+        },
+        {
+          "key": "B",
+          "text": "4 人"
+        },
+        {
+          "key": "C",
+          "text": "7 人"
+        },
+        {
+          "key": "D",
+          "text": "8 人"
+        }
+      ],
+      "answer": "C",
+      "answerSource": "解析原文+复算",
+      "analysis": "破题点：只有语文及格 = 语文及格 − 两科都及格；要让这个数最大，就让两科都及格的人最少。\n列式：A∩B=51+48−A∪B=99−A∪B；A∪B 最多 55，所以交集最少 44；只有语文 =51−44=7。\n易错点：交集最少不是 0，因为两科人数之和超过全班；A∪B 最多是全班 55。",
+      "optionNotes": {
+        "A": "51−48。",
+        "B": "55−51。",
+        "D": "51−43。"
+      },
+      "status": "verified",
+      "selected": true,
+      "note": ""
+    },
+    {
+      "id": "shuliang-p079-q01",
+      "chapter": 8,
+      "printedPage": 79,
+      "sourcePages": [
+        79
+      ],
+      "sourceLabel": "例 1",
+      "tutorialBlockId": "shuliang-c8-p3-q05",
+      "title": "三景点：门票张数",
+      "stem": "某旅行团共有 48 名游客，都报名参观了三个景点中的至少一个。其中，只参观了一个景点的人数与至少参观了两个景点的人数相同，是参观了三个景点的人数的 4 倍。则需要为这些游客购买多少张景点门票？",
+      "options": [
+        {
+          "key": "A",
+          "text": "48 张"
+        },
+        {
+          "key": "B",
+          "text": "72 张"
+        },
+        {
+          "key": "C",
+          "text": "78 张"
+        },
+        {
+          "key": "D",
+          "text": "84 张"
+        }
+      ],
+      "answer": "C",
+      "answerSource": "解析原文+复算",
+      "analysis": "破题点：门票张数 = 总人次 = 只去 1 个 + 2×只去 2 个 + 3×去 3 个；先由人数关系求三层人数。\n列式：设只去 1 个 a、只去 2 个 b、去 3 个 c；a=b+c，a=4c，a+b+c=48 → 4c+3c+c=48 → c=6、b=18、a=24；门票 =24+18×2+6×3=78。\n易错点：a 是「只去一个」的人数，不是「至少去一个」；总人次不是 48。",
+      "optionNotes": {
+        "A": "只算人数。",
+        "B": "按每人 1.5 张。",
+        "D": "把三层多算一次。"
+      },
+      "status": "verified",
+      "selected": true,
+      "note": ""
+    },
+    {
+      "id": "shuliang-p080-q02",
+      "chapter": 8,
+      "printedPage": 80,
+      "sourcePages": [
+        80
+      ],
+      "sourceLabel": "例 2",
+      "tutorialBlockId": "shuliang-c8-p3-q06",
+      "title": "问卷回收率：先算人次再除 90%",
+      "stem": "某高校做有关碎片化学习的问卷调查，问卷回收率为 90%，在调查对象中有 180 人会利用网络课程进行学习，200 人利用书本进行学习，100 人利用移动设备进行碎片化学习，同时使用三种方式学习的有 50 人，同时使用两种方式学习的有 20 人，不存在三种方式学习都不用的人。那么，这次共发放了多少份问卷？",
+      "options": [
+        {
+          "key": "A",
+          "text": "370 份"
+        },
+        {
+          "key": "B",
+          "text": "380 份"
+        },
+        {
+          "key": "C",
+          "text": "390 份"
+        },
+        {
+          "key": "D",
+          "text": "400 份"
+        }
+      ],
+      "answer": "D",
+      "answerSource": "解析原文+复算",
+      "analysis": "破题点：先求「回收到的问卷数」= 总人次减去重复统计；再除以回收率 90%。\n列式：总人次 180+200+100=480；两种方式重复 20 人次、三种方式重复 50×2=100 人次；回收问卷 480−20−100=360；发放 360÷90%=400。\n易错点：三种方式在总人次里被算了 3 次，要减去 2 次；回收率是 90%，发放量要除以 0.9。",
+      "optionNotes": {
+        "A": "360+10。",
+        "B": "360+20。",
+        "C": "360+30。"
+      },
+      "status": "verified",
+      "selected": true,
+      "note": ""
+    },
+    {
+      "id": "shuliang-p080-q03",
+      "chapter": 8,
+      "printedPage": 80,
+      "sourcePages": [
+        80
+      ],
+      "sourceLabel": "例 3",
+      "tutorialBlockId": "shuliang-c8-p3-q07",
+      "title": "三门选修：均未选",
+      "stem": "某专业有学生 50 人，现开设有甲、乙、丙三门选修课。有 40 人选修甲课程，36 人选修乙课程，30 人选修丙课程，兼选甲、乙两门课程的有 28 人，兼选甲、丙两门课程的有 26 人，兼选乙、丙两门课程的有 24 人，甲、乙、丙三门课程均选的有 20 人。问三门课程均未选的有多少人？",
+      "options": [
+        {
+          "key": "A",
+          "text": "1 人"
+        },
+        {
+          "key": "B",
+          "text": "2 人"
+        },
+        {
+          "key": "C",
+          "text": "3 人"
+        },
+        {
+          "key": "D",
+          "text": "4 人"
+        }
+      ],
+      "answer": "B",
+      "answerSource": "解析原文+复算",
+      "analysis": "破题点：三集合容斥：A∪B∪C=A+B+C−两两交集+三交集。\n列式：40+36+30−28−26−24+20=48；均未选 =50−48=2。\n易错点：两两交集减了三次，三交集要被多减一次，最后要加回来；不是减三交集。",
+      "optionNotes": {
+        "A": "48+1。",
+        "C": "48+3。",
+        "D": "50−46。"
+      },
+      "status": "verified",
+      "selected": true,
+      "note": ""
+    },
+    {
+      "id": "shuliang-p080-q04",
+      "chapter": 8,
+      "printedPage": 80,
+      "sourcePages": [
+        80
+      ],
+      "sourceLabel": "例 4",
+      "tutorialBlockId": "shuliang-c8-p3-q08",
+      "title": "反向容斥：不能胜任",
+      "stem": "某单位 26 人需要安排在 A、B、C 三种不同工作岗位上，发现不能胜任 A 岗位的有 3 人，不能胜任 B 岗位的有 2 人，不能胜任 C 岗位的有 1 人，其中，不能胜任两个及以上岗位的 2 人，三个岗位都不能胜任的 1 人，该单位多少人能够胜任所有岗位工作？",
+      "options": [
+        {
+          "key": "A",
+          "text": "21 人"
+        },
+        {
+          "key": "B",
+          "text": "22 人"
+        },
+        {
+          "key": "C",
+          "text": "23 人"
+        },
+        {
+          "key": "D",
+          "text": "24 人"
+        }
+      ],
+      "answer": "C",
+      "answerSource": "解析原文+复算",
+      "analysis": "破题点：把「不能胜任」看成三个集合，先求不能胜任至少一个岗位的人数，再用总人数减。\n列式：不能胜任至少一个 =3+2+1−2−1=3；能胜任所有 =26−3=23。\n易错点：「不能胜任两个及以上」已经包含「三个都不能」，不能再减一次；三集合容斥要加回三交集。",
+      "optionNotes": {
+        "A": "26−5。",
+        "B": "26−4。",
+        "D": "26−2。"
+      },
+      "status": "verified",
+      "selected": true,
+      "note": ""
+    },
+    {
+      "id": "shuliang-p080-q05",
+      "chapter": 8,
+      "printedPage": 80,
+      "sourcePages": [
+        80,
+        81
+      ],
+      "sourceLabel": "例 5",
+      "tutorialBlockId": "shuliang-c8-p3-q09",
+      "title": "仅参加一个项目",
+      "stem": "某单位举办设有 A、B、C 三个项目的趣味运动会，每位员工三个项目都可以报名参加。经统计，共有 72 名员工报名，其中参加 A、B、C 三个项目人数分别为 26、32、38，三个项目都参加的有 4 人，则仅参加一个项目的员工人数是？",
+      "options": [
+        {
+          "key": "A",
+          "text": "48 人"
+        },
+        {
+          "key": "B",
+          "text": "40 人"
+        },
+        {
+          "key": "C",
+          "text": "52 人"
+        },
+        {
+          "key": "D",
+          "text": "44 人"
+        }
+      ],
+      "answer": "C",
+      "answerSource": "解析原文+复算",
+      "analysis": "破题点：总人次比总人数多出来的人次，来自只参加 2 项（多 1）和参加 3 项（多 2）的人。\n列式：总人次 26+32+38=96；多出 96−72=24 人次；设仅参加 2 项 x 人，则 x+4×2=24 → x=16；仅参加 1 项 =72−16−4=52。\n易错点：三项目都参加的人多算了 2 人次，不是 1 人次；x 是仅参加 2 项的人数。",
+      "optionNotes": {
+        "A": "72−16−4−4。",
+        "B": "96−72+16。",
+        "D": "72−24−4。"
+      },
+      "status": "verified",
+      "selected": true,
+      "note": ""
+    },
+    {
+      "id": "shuliang-p081-q04",
+      "chapter": 8,
+      "printedPage": 81,
+      "sourcePages": [
+        81
+      ],
+      "sourceLabel": "例 1",
+      "tutorialBlockId": "shuliang-c8-p3-q10",
+      "title": "三个基地：x 与 y 的关系",
+      "stem": "单位组织职工前往甲、乙、丙三个爱国主义教育基地学习，要求每名职工至少去 1 个基地。已知有 48 人去了甲基地，有 42 人未去乙基地，去丙基地的人中，去 1 个、2 个、3 个基地的人数比为 3:2:1。如仅去 2 个基地和去 3 个基地的职工分别有 x 人和 y 人，则 x 和 y 的关系为：",
+      "options": [
+        {
+          "key": "A",
+          "text": "x=4y+6"
+        },
+        {
+          "key": "B",
+          "text": "x=4y−6"
+        },
+        {
+          "key": "C",
+          "text": "x=3y+6"
+        },
+        {
+          "key": "D",
+          "text": "x=3y−6"
+        }
+      ],
+      "answer": "A",
+      "answerSource": "解析原文+复算",
+      "analysis": "破题点：去丙的人按 1:2:3 分，去 3 个的是 y，所以只去丙 3y、只去甲丙/乙丙共 2y；仅去 2 个共 x，所以只去甲乙 x−2y。\n列式：48=只甲+只甲乙+只甲丙+y；42（未去乙）=只甲+只甲丙+只丙；两式相减：(x−2y)+y−3y=6 → x=4y+6。\n易错点：「42 人未去乙」不是「42 人去了乙」；只去丙的人也要算进 42 人里。",
+      "optionNotes": {
+        "B": "作差方向反了。",
+        "C": "把 only 丙 当成 2y。",
+        "D": "两边都算错。"
+      },
+      "status": "verified",
+      "selected": true,
+      "note": ""
+    },
+    {
+      "id": "shuliang-p082-q02",
+      "chapter": 8,
+      "printedPage": 82,
+      "sourcePages": [
+        82
+      ],
+      "sourceLabel": "例 2",
+      "tutorialBlockId": "shuliang-c8-p4-q04",
+      "title": "四题都答对至少几人",
+      "stem": "某班有 45 人参加一次数学比赛，结果有 35 人答对第一题，有 27 人答对第二题，有 41 人答对第三题，有 38 人答对第四题，则这个班四道题都答对的至少有（）人",
+      "options": [
+        {
+          "key": "A",
+          "text": "5 人"
+        },
+        {
+          "key": "B",
+          "text": "6 人"
+        },
+        {
+          "key": "C",
+          "text": "7 人"
+        },
+        {
+          "key": "D",
+          "text": "8 人"
+        }
+      ],
+      "answer": "B",
+      "answerSource": "解析原文+复算",
+      "analysis": "破题点：总人次超过「每人 3 题」的部分，必须由四题都对的人贡献。\n列式：总人次 35+27+41+38=141；每人先铺 3 题，45×3=135；多出 141−135=6 人次，只能铺到第四层，所以至少 6 人四题都对。\n易错点：不是 141−45×4；多出的人次每人最多贡献 1 次第四题。",
+      "optionNotes": {
+        "A": "141−45×3−1。",
+        "C": "141−45×3+1。",
+        "D": "141−45×2。"
+      },
+      "status": "verified",
+      "selected": true,
+      "note": ""
+    },
+    {
+      "id": "shuliang-p082-q03",
+      "chapter": 8,
+      "printedPage": 82,
+      "sourcePages": [
+        82
+      ],
+      "sourceLabel": "例 3",
+      "tutorialBlockId": "shuliang-c8-p4-q05",
+      "title": "至少参加两项",
+      "stem": "有 100 人参加运动会的三个比赛项目，每人至少参加一项，其中未参加跳远的有 50 人，未参加跳高的有 60 人，未参加赛跑的有 70 人，问至少有多少人参加了不止一个项目？",
+      "options": [
+        {
+          "key": "A",
+          "text": "7 人"
+        },
+        {
+          "key": "B",
+          "text": "10 人"
+        },
+        {
+          "key": "C",
+          "text": "15 人"
+        },
+        {
+          "key": "D",
+          "text": "20 人"
+        }
+      ],
+      "answer": "B",
+      "answerSource": "解析原文+复算",
+      "analysis": "破题点：先由「未参加」反求参加人次，再让多出的人次尽量集中在少数人身上。\n列式：参加人次 =(100−50)+(100−60)+(100−70)=50+40+30=120；比 100 人多 20 人次；参加 3 项的人可多贡献 2 人次，所以至少 20÷2=10 人。\n易错点：多出的 20 人次不是 20 人；要让人数最少，就让每人多贡献 2 人次。",
+      "optionNotes": {
+        "A": "20÷3。",
+        "C": "30÷2。",
+        "D": "把多出的 20 人次直接当人数。"
+      },
+      "status": "verified",
+      "selected": true,
+      "note": ""
+    },
+    {
+      "id": "shuliang-p083-q01",
+      "chapter": 8,
+      "printedPage": 83,
+      "sourcePages": [
+        83
+      ],
+      "sourceLabel": "例 1",
+      "tutorialBlockId": "shuliang-c8-p4-q06",
+      "title": "球衣九折：原销量至少",
+      "stem": "某商店决定改变销售策略，将球衣打九折出售，结果销售数量比原来增加了 50 件，但是销售收入减少了 200 元，则原来销售数量至少有（ ）件。",
+      "options": [
+        {
+          "key": "A",
+          "text": "301 件"
+        },
+        {
+          "key": "B",
+          "text": "351 件"
+        },
+        {
+          "key": "C",
+          "text": "401 件"
+        },
+        {
+          "key": "D",
+          "text": "451 件"
+        }
+      ],
+      "answer": "D",
+      "answerSource": "解析原文+复算",
+      "analysis": "破题点：收入 = 售价 × 销量；设原售价 x、原销量 y，打九折后销量 y+50、收入少 200。\n列式：xy−0.9x(y+50)=200 → 0.1xy−45x=200 → y=450+2000/x；x>0，所以 y>450；y 为整数，最小 451。\n易错点：减少的是收入 200 元，不是利润；y 必须大于 450，不能取 450。",
+      "optionNotes": {
+        "A": "450−149。",
+        "B": "450−99。",
+        "C": "450−49。"
+      },
+      "status": "verified",
+      "selected": true,
+      "note": ""
+    },
+    {
+      "id": "shuliang-p083-q02",
+      "chapter": 8,
+      "printedPage": 83,
+      "sourcePages": [
+        83
+      ],
+      "sourceLabel": "例 2",
+      "tutorialBlockId": "shuliang-c8-p4-q07",
+      "title": "三个特困生：平方和最小",
+      "stem": "希望中学为三个特困学生发放课外读本。甲发到的读本数与乙发到的读本数的 2 倍之和比丙发到的读本数多 6 本；甲发到的读本数与丙发到的读本数的 2 倍之和比乙发到的读本数多 3 本，则三个学生发到的读本数的平方和最小值为：",
+      "options": [
+        {
+          "key": "A",
+          "text": "14"
+        },
+        {
+          "key": "B",
+          "text": "28"
+        },
+        {
+          "key": "C",
+          "text": "24"
+        },
+        {
+          "key": "D",
+          "text": "20"
+        }
+      ],
+      "answer": "A",
+      "answerSource": "解析原文+复算",
+      "analysis": "破题点：两个等式三个未知数，是不定方程；先把 b、a 都用 c 表示，再把平方和配方。\n列式：a+2b=c+6，a+2c=b+3 → b=c+1，a=4−c；平方和 =(4−c)²+(c+1)²+c²=3(c−1)²+14，c=1 时最小 14。\n易错点：c 必须是非负整数，但配方后最小值在 c=1；不要分别求 a、b、c 的具体值。",
+      "optionNotes": {
+        "B": "c=2 时 26。",
+        "C": "把 c=0 当成最小值。",
+        "D": "c=3 时 26。"
+      },
+      "status": "verified",
+      "selected": true,
+      "note": ""
+    },
+    {
+      "id": "shuliang-p084-q04",
+      "chapter": 8,
+      "printedPage": 84,
+      "sourcePages": [
+        84
+      ],
+      "sourceLabel": "例 1",
+      "tutorialBlockId": "shuliang-c8-p4-q08",
+      "title": "正月初七至少多少人",
+      "stem": "已知正月初六从某火车站乘车出行旅客人数恰好是正月初五的 8.5 倍，且恰好比正月初七少 9%，则正月初七从该火车站乘车出行的旅客人数至少是：",
+      "options": [
+        {
+          "key": "A",
+          "text": "850 人"
+        },
+        {
+          "key": "B",
+          "text": "1300 人"
+        },
+        {
+          "key": "C",
+          "text": "1700 人"
+        },
+        {
+          "key": "D",
+          "text": "3400 人"
+        }
+      ],
+      "answer": "C",
+      "answerSource": "解析原文+复算",
+      "analysis": "破题点：8.5=17/2，9%=91/100；把三个量写成比例，再用整数条件求最小公倍数。\n列式：设初五 a、初六 b、初七 c；b=17a/2，b=91c/100 → c=850a/91。a 必须是 91 的倍数，设 a=91k；b=17×91k/2 要为整数，k 必须为偶数；c=850k，最小 k=2 → c=1700。\n易错点：c=850 时 b 不是整数；8.5 要化成分数 17/2，9% 要化成 91/100。",
+      "optionNotes": {
+        "A": "只取 850 的倍数，忘了初六人数必须是整数。",
+        "B": "850+450。",
+        "D": "850×4。"
+      },
+      "status": "verified",
+      "selected": true,
+      "note": ""
+    },
+    {
+      "id": "shuliang-p084-q05",
+      "chapter": 8,
+      "printedPage": 84,
+      "sourcePages": [
+        84
+      ],
+      "sourceLabel": "例 2",
+      "tutorialBlockId": "shuliang-c8-p4-q09",
+      "title": "电话调查：最短时间",
+      "stem": "甲、乙两人对 100 个家庭进行电话调查。若甲、乙完成对 1 个家庭的调查需要的时间分别是 12 分钟和 20 分钟，则他们完成这次电话调查需要的时间至少是：",
+      "options": [
+        {
+          "key": "A",
+          "text": "12 小时 28 分钟"
+        },
+        {
+          "key": "B",
+          "text": "12 小时 32 分钟"
+        },
+        {
+          "key": "C",
+          "text": "12 小时 36 分钟"
+        },
+        {
+          "key": "D",
+          "text": "12 小时 40 分钟"
+        }
+      ],
+      "answer": "C",
+      "answerSource": "解析原文+复算",
+      "analysis": "破题点：一个家庭只能由一个人调查，不能两人同时做；要让总时间最短，就按效率比分配，并让最后剩下的小量也尽量均衡。\n列式：甲乙时间比 12:20=3:5，效率比 5:3；96 家按 5:3 分，甲 60 家、乙 36 家，甲用 60×12=720 分钟=12 小时；剩 4 家，甲 3 家、乙 1 家，甲用 36 分钟、乙用 20 分钟，总 12 小时 36 分钟。\n易错点：不能把 100 家直接按 8 份除尽；最后 4 家要让甲多做（甲快），而不是平均 2+2。",
+      "optionNotes": {
+        "A": "最后 4 家按 2+2 分。",
+        "B": "最后 4 家按 3+1 但少算 4 分钟。",
+        "D": "最后 4 家按 4+0 分。"
+      },
+      "status": "verified",
+      "selected": true,
+      "note": ""
+    },
+    {
+      "id": "shuliang-p133-q02",
+      "chapter": 13,
+      "printedPage": 133,
+      "sourcePages": [
+        133
+      ],
+      "sourceLabel": "例 2",
+      "tutorialBlockId": "shuliang-c13-p1-q04",
+      "title": "多周期：3/5/7 排人数",
+      "stem": "学生在操场上列队做操，只知人数在 90–110 之间。如果排成 3 排则不多不少；排成 5 排则少 2 人；排成 7 排则少 4 人；则学生人数是多少？",
+      "options": [
+        {
+          "key": "A",
+          "text": "102 人"
+        },
+        {
+          "key": "B",
+          "text": "98 人"
+        },
+        {
+          "key": "C",
+          "text": "104 人"
+        },
+        {
+          "key": "D",
+          "text": "108 人"
+        }
+      ],
+      "answer": "D",
+      "answerSource": "解析原文+复算",
+      "analysis": "破题点：3 排刚好 → N 是 3 的倍数；5 排少 2 → N=5a−2=5(a−1)+3；7 排少 4 → N=7b−4=7(b−1)+3。后两个都是「余 3」。\n列式：N≡3 (mod 5) 且 N≡3 (mod 7) → N≡3 (mod 35)；90–110 内只有 35×3+3=108。\n易错点：「少 2 人」写成 5a+2 就错了，应是 5a−2；两个条件要同时满足。",
+      "optionNotes": {
+        "A": "只满足 3 的倍数。",
+        "B": "只满足 7 排少 4。",
+        "C": "把 5 排少 2 当成多 2。"
+      },
+      "status": "verified",
+      "selected": true,
+      "note": ""
+    },
+    {
+      "id": "shuliang-p134-q02",
+      "chapter": 13,
+      "printedPage": 134,
+      "sourcePages": [
+        134
+      ],
+      "sourceLabel": "例 2",
+      "tutorialBlockId": "shuliang-c13-p1-q05",
+      "title": "和同加和：三位数个数",
+      "stem": "一个三位数除以 9 余 6，除以 5 余 1，除以 4 余 2，这样的三位数共有（）",
+      "options": [
+        {
+          "key": "A",
+          "text": "5 个"
+        },
+        {
+          "key": "B",
+          "text": "6 个"
+        },
+        {
+          "key": "C",
+          "text": "7 个"
+        },
+        {
+          "key": "D",
+          "text": "8 个"
+        }
+      ],
+      "answer": "A",
+      "answerSource": "解析原文+复算",
+      "analysis": "破题点：除以 5 余 1、除以 4 余 2，5+1=4+2=6，属于「和同加和」，所以这个数除以 20 余 6。\n列式：又除以 9 余 6，余同取余 → 这个数除以 180 余 6，即 180n+6；三位数从 186 到 906，共 5 个。\n易错点：和同加和只对 5、4 两个条件成立；还要与 9 的条件合并成 180 的周期。",
+      "optionNotes": {
+        "B": "把 999÷180 的余数当个数。",
+        "C": "把 180 的倍数多算一个。",
+        "D": "忽略三位数上限。"
+      },
+      "status": "verified",
+      "selected": true,
+      "note": ""
+    },
+    {
+      "id": "shuliang-p134-q03",
+      "chapter": 13,
+      "printedPage": 134,
+      "sourcePages": [
+        134
+      ],
+      "sourceLabel": "例 3",
+      "tutorialBlockId": "shuliang-c13-p1-q06",
+      "title": "盈亏：救生衣总数",
+      "stem": "某地政府为了关爱渔民打渔安全，专门采购了一批救生衣打算发放给当地渔民，如果每名渔民发放 2 件，则多出 13 件；如果每名渔民发放 3 件，则还少 5 名渔民的量，请问这批救生衣一共多少件？",
+      "options": [
+        {
+          "key": "A",
+          "text": "69 件"
+        },
+        {
+          "key": "B",
+          "text": "57 件"
+        },
+        {
+          "key": "C",
+          "text": "71 件"
+        },
+        {
+          "key": "D",
+          "text": "66 件"
+        }
+      ],
+      "answer": "A",
+      "answerSource": "解析原文+复算",
+      "analysis": "破题点：两次分配一盈一亏，用盈亏公式；注意「少 5 名渔民的量」= 少 5×3=15 件。\n列式：每人多发 1 件，总共多发 13+15=28 件，所以 28 名渔民；救生衣 =28×2+13=69。\n易错点：「少 5 名」不是「少 5 件」；盈+亏要相加，不是相减。",
+      "optionNotes": {
+        "B": "把「少 5 名」当成少 5 件。",
+        "C": "13+15=28 人后算成 28×3−13。",
+        "D": "把 13+15 当成 28 件。"
+      },
+      "status": "verified",
+      "selected": true,
+      "note": ""
+    },
+    {
+      "id": "shuliang-p136-q01",
+      "chapter": 13,
+      "printedPage": 136,
+      "sourcePages": [
+        136
+      ],
+      "sourceLabel": "例 1",
+      "tutorialBlockId": "shuliang-c13-p2-q05",
+      "title": "2 月五个星期天：下一年五一",
+      "stem": "某年份的 2 月有五个星期天，问下一年的五一劳动节是星期几：",
+      "options": [
+        {
+          "key": "A",
+          "text": "星期一"
+        },
+        {
+          "key": "B",
+          "text": "星期三"
+        },
+        {
+          "key": "C",
+          "text": "星期五"
+        },
+        {
+          "key": "D",
+          "text": "星期日"
+        }
+      ],
+      "answer": "D",
+      "answerSource": "解析原文+复算",
+      "analysis": "破题点：2 月有 5 个星期天，前 28 天只有 4 个，所以第 5 个星期天只能是 2 月 29 日。\n列式：从 2 月 29 日到下一年 5 月 1 日：365+31+30+1=427 天；427÷7=61 周，余 0，所以还是星期日。\n易错点：下一年是平年，2 月只有 28 天；427 要含 2 月 29 日本身。",
+      "optionNotes": {
+        "A": "把 427 天当成 426 天。",
+        "B": "少算 2 月 29 日。",
+        "C": "把 2 月 29 日当周六。"
+      },
+      "status": "verified",
+      "selected": true,
+      "note": ""
+    },
+    {
+      "id": "shuliang-p136-q02",
+      "chapter": 13,
+      "printedPage": 136,
+      "sourcePages": [
+        136
+      ],
+      "sourceLabel": "例 2",
+      "tutorialBlockId": "shuliang-c13-p2-q06",
+      "title": "每隔 n 天：摄影馆再遇",
+      "stem": "甲、乙、丙三人都报名去摄影馆学习摄影技术，甲每隔 4 天去一次，乙每隔 5 天去一次，丙每隔 6 天去一次，三人在星期四第一次相遇，下次相遇的日期为：",
+      "options": [
+        {
+          "key": "A",
+          "text": "星期一"
+        },
+        {
+          "key": "B",
+          "text": "星期三"
+        },
+        {
+          "key": "C",
+          "text": "星期四"
+        },
+        {
+          "key": "D",
+          "text": "星期五"
+        }
+      ],
+      "answer": "C",
+      "answerSource": "解析原文+复算",
+      "analysis": "破题点：「每隔 n 天」= 每 n+1 天，所以甲、乙、丙的周期分别是 5、6、7 天。\n列式：LCM(5,6,7)=210；210÷7=30 周，余 0，所以下次相遇仍是星期四。\n易错点：每隔 4 天不是每 4 天，而是每 5 天；周期要全部换成「每几天」。",
+      "optionNotes": {
+        "A": "把 210 天当成 209 天。",
+        "B": "用 4、5、6 的最小公倍数 60。",
+        "D": "少算丙的 7 天周期。"
+      },
+      "status": "verified",
+      "selected": true,
+      "note": ""
+    },
+    {
+      "id": "shuliang-p136-q03",
+      "chapter": 13,
+      "printedPage": 136,
+      "sourcePages": [
+        136
+      ],
+      "sourceLabel": "例 3",
+      "tutorialBlockId": "shuliang-c13-p2-q07",
+      "title": "工作日轮流：下一次浇水",
+      "stem": "为维护办公环境，某办公室四人在工作日每天轮流打扫卫生，每周一打扫卫生的人给植物浇水。7 月 5 日周五轮到小玲打扫卫生，下一次小玲给植物浇水是哪天？",
+      "options": [
+        {
+          "key": "A",
+          "text": "7 月 15 日"
+        },
+        {
+          "key": "B",
+          "text": "7 月 22 日"
+        },
+        {
+          "key": "C",
+          "text": "7 月 29 日"
+        },
+        {
+          "key": "D",
+          "text": "8 月 5 日"
+        }
+      ],
+      "answer": "C",
+      "answerSource": "解析原文+复算",
+      "analysis": "破题点：4 个工作日一轮，只有周一浇水；小玲从周五轮到周一，需要 4 轮（周五→下周一→…），每轮 4 个工作日。\n列式：4 轮 ×4=16 个工作日；16 个工作日 = 2 个周末 + 3 周 + 1 天 = 24 个自然日；7 月 5 日 +24 天 = 7 月 29 日。\n易错点：周末不算工作日；从周五到周一是 4 个工作日，不是 1 天。",
+      "optionNotes": {
+        "A": "只推了 2 个工作日。",
+        "B": "只推了 3 个工作日。",
+        "D": "多推了一周。"
+      },
+      "status": "verified",
+      "selected": true,
+      "note": ""
+    },
+    {
+      "id": "shuliang-p137-q04",
+      "chapter": 13,
+      "printedPage": 137,
+      "sourcePages": [
+        137
+      ],
+      "sourceLabel": "例 4",
+      "tutorialBlockId": "shuliang-c13-p2-q08",
+      "title": "闰年生日：六一星期几",
+      "stem": "张先生在某个闰年中的生日是某个月的第四个也是最后一个星期五，他生日的前一个和后一个月正好也只有 4 个星期五。问当年的六一儿童节是星期几：",
+      "options": [
+        {
+          "key": "A",
+          "text": "星期一"
+        },
+        {
+          "key": "B",
+          "text": "星期三"
+        },
+        {
+          "key": "C",
+          "text": "星期五"
+        },
+        {
+          "key": "D",
+          "text": "星期日"
+        }
+      ],
+      "answer": "A",
+      "answerSource": "解析原文+复算",
+      "analysis": "破题点：连续 3 个月一共只有 12 个星期五，说明每个月恰好 4 个；三个月总天数最多 90 天，闰年里只有 2+3+4 月 =29+31+30=90 天。\n列式：最后 6 天不能有星期五，所以 4 月 30 日是星期四；5 月 31 日是 31=4×7+3 天后，即星期日；6 月 1 日是星期一。\n易错点：闰年 2 月 29 天是确定月份的关键；最后 6 天不能有周五，不是前 6 天。",
+      "optionNotes": {
+        "B": "把 4 月 30 日当周三。",
+        "C": "把 5 月 31 日当周六。",
+        "D": "把 6 月 1 日当周日。"
+      },
+      "status": "verified",
+      "selected": true,
+      "note": ""
+    },
+    {
+      "id": "shuliang-p138-q01",
+      "chapter": 13,
+      "printedPage": 138,
+      "sourcePages": [
+        138
+      ],
+      "sourceLabel": "例 1",
+      "tutorialBlockId": "shuliang-c13-p2-q09",
+      "title": "2024 年：5 次活动的月份",
+      "stem": "单位每周三组织篮球活动。已知 2024 年 1 月 1 日是周一，那么 2024 年组织 5 次活动的月份有几个？",
+      "options": [
+        {
+          "key": "A",
+          "text": "1 个"
+        },
+        {
+          "key": "B",
+          "text": "2 个"
+        },
+        {
+          "key": "C",
+          "text": "3 个"
+        },
+        {
+          "key": "D",
+          "text": "4 个"
+        }
+      ],
+      "answer": "D",
+      "answerSource": "解析原文+复算",
+      "analysis": "破题点：2024 是闰年 366 天；先算全年有多少个周三，再按每月 4 次为基准看多出几次。\n列式：366=52×7+2，最后 2 天是周一周二，不含周三，所以 52 个周三；52=4×12+4，多出的 4 次分到 4 个月，所以 4 个月有 5 次。\n易错点：2024 是闰年 366 天，不是 365；余数 2 天不含周三。",
+      "optionNotes": {
+        "A": "把 52 次当成 12 个月各 4 次。",
+        "B": "只算了下半年。",
+        "C": "把 52 次分成 4×12+3。"
+      },
+      "status": "verified",
+      "selected": true,
+      "note": ""
+    },
+    {
+      "id": "shuliang-p138-q02",
+      "chapter": 13,
+      "printedPage": 138,
+      "sourcePages": [
+        138
+      ],
+      "sourceLabel": "例 2",
+      "tutorialBlockId": "shuliang-c13-p2-q10",
+      "title": "1–100：既不是 3 也不是 4 的倍数",
+      "stem": "在自然数 1 到 100 中，既不是 3 又不是 4 倍数的个数有多少个？",
+      "options": [
+        {
+          "key": "A",
+          "text": "25 个"
+        },
+        {
+          "key": "B",
+          "text": "33 个"
+        },
+        {
+          "key": "C",
+          "text": "42 个"
+        },
+        {
+          "key": "D",
+          "text": "50 个"
+        }
+      ],
+      "answer": "D",
+      "answerSource": "解析原文+复算",
+      "analysis": "破题点：先求「是 3 或 4 的倍数」的个数，再用 100 减。\n列式：3 的倍数 33 个，4 的倍数 25 个，12 的倍数 8 个；并集 33+25−8=50；都不是 =100−50=50。\n易错点：交集是 12 的倍数 8 个，不是 3×4=12；最后要用总数减并集。",
+      "optionNotes": {
+        "A": "只算了 4 的倍数。",
+        "B": "只算了 3 的倍数。",
+        "C": "把交集当成 16。"
+      },
+      "status": "verified",
+      "selected": true,
+      "note": ""
+    },
+    {
+      "id": "shuliang-p139-q02",
+      "chapter": 13,
+      "printedPage": 139,
+      "sourcePages": [
+        139
+      ],
+      "sourceLabel": "例 1",
+      "tutorialBlockId": "shuliang-c13-p3-q04",
+      "title": "机房巡检：3 月休息几天",
+      "stem": "网管员小刘负责甲、乙、丙三个机房的巡检工作，甲、乙和丙机房分别需要每隔 2 天、4 天和 7 天巡检一次。3 月 1 日，小刘巡检了三个机房，问他在整个 3 月有几天不用做机房巡检工作：",
+      "options": [
+        {
+          "key": "A",
+          "text": "12 天"
+        },
+        {
+          "key": "B",
+          "text": "13 天"
+        },
+        {
+          "key": "C",
+          "text": "14 天"
+        },
+        {
+          "key": "D",
+          "text": "15 天"
+        }
+      ],
+      "answer": "C",
+      "answerSource": "解析原文+复算",
+      "analysis": "破题点：「每隔 n 天」= 每 n+1 天，所以三个机房的周期是 3、5、8 天；3 月 1 日已巡检，先剔除它，保证剩下 30 天是完整周期。\n列式：3/2–3/31 工作天数 =⌊30/3⌋+⌊30/5⌋+⌊30/8⌋−⌊30/15⌋−⌊30/24⌋−⌊30/40⌋+⌊30/120⌋ =10+6+3−2−1−0+0=16；加 3/1 共 17 天；休息 31−17=14。\n易错点：每隔 2 天是每 3 天；先剔除第一天，避免余数日期干扰；两两交集是 15、24、40 天。",
+      "optionNotes": {
+        "A": "把 3 月 1 日重复算了。",
+        "B": "把并集算成 17 天后直接减。",
+        "D": "把 31 天全按 3 的倍数算。"
+      },
+      "status": "verified",
+      "selected": true,
+      "note": ""
+    },
+    {
+      "id": "shuliang-p140-q02",
+      "chapter": 13,
+      "printedPage": 140,
+      "sourcePages": [
+        140
+      ],
+      "sourceLabel": "例 2",
+      "tutorialBlockId": "shuliang-c13-p3-q05",
+      "title": "交替工作：甲 16 小时、乙 12 小时",
+      "stem": "单独完成某项工作，甲需要 16 小时，乙需要 12 小时，如果按照甲、乙、甲、乙……的顺序轮流工作，每次 1 小时，那么完成这项工作需要多长时间（）。",
+      "options": [
+        {
+          "key": "A",
+          "text": "13 小时 40 分"
+        },
+        {
+          "key": "B",
+          "text": "13 小时 45 分"
+        },
+        {
+          "key": "C",
+          "text": "13 小时 50 分"
+        },
+        {
+          "key": "D",
+          "text": "14 小时"
+        }
+      ],
+      "answer": "B",
+      "answerSource": "解析原文+复算",
+      "analysis": "破题点：工程量不变，时间与效率成反比；先赋效率，再算一个周期（甲 1h+乙 1h）的工作量。\n列式：时间比 16:12=4:3，效率比 3:4；赋值甲 3、乙 4，总量 3×16=48；每周期 7，48=7×6+6；6 个周期 12 小时，剩 6：甲 1 小时做 3，乙 3/4 小时做 3，共 1 小时 45 分；总 13 小时 45 分。\n易错点：最后 6 份不是甲 1 小时能做完；乙做 3 份只需 0.75 小时。",
+      "optionNotes": {
+        "A": "把最后 6 份按甲 1 小时算成 2 小时。",
+        "C": "把最后 0.75 小时算成 50 分。",
+        "D": "多算了一个完整周期。"
+      },
+      "status": "verified",
+      "selected": true,
+      "note": ""
+    },
+    {
+      "id": "shuliang-p141-q02",
+      "chapter": 13,
+      "printedPage": 141,
+      "sourcePages": [
+        141
+      ],
+      "sourceLabel": "例 1",
+      "tutorialBlockId": "shuliang-c13-p3-q06",
+      "title": "药品检测：交替顺序差 56",
+      "stem": "一批药品需要检测，若第一天由甲检测，第二天由乙检测，按此方式交替完成的天数为整数。若第一天由乙检测，第二天由甲检测，按此轮替，那么在按前者轮流方式完工的天数后，还有 56 个药品未检测。已知甲、乙工作效率之比为 9:5。问甲每天检测多少个药品？（）",
+      "options": [
+        {
+          "key": "A",
+          "text": "72 个"
+        },
+        {
+          "key": "B",
+          "text": "99 个"
+        },
+        {
+          "key": "C",
+          "text": "112 个"
+        },
+        {
+          "key": "D",
+          "text": "126 个"
+        }
+      ],
+      "answer": "D",
+      "answerSource": "解析原文+复算",
+      "analysis": "破题点：两种顺序前 2n 天完成量相同，差异只在最后一天；所以总天数一定是 2n+1 天。\n列式：甲一天 − 乙一天 =56；效率比 9:5，差 4 份 =56 → 1 份 =14；甲 =9×14=126。\n易错点：天数不可能是偶数天，否则两种顺序完成量相同；56 是「甲一天 − 乙一天」，不是总数。",
+      "optionNotes": {
+        "A": "把 9 份当成 72。",
+        "B": "用 56÷4×7。",
+        "C": "用 56÷4×8。"
+      },
+      "status": "verified",
+      "selected": true,
+      "note": ""
+    },
+    {
+      "id": "shuliang-p142-q02",
+      "chapter": 13,
+      "printedPage": 142,
+      "sourcePages": [
+        142
+      ],
+      "sourceLabel": "例 2",
+      "tutorialBlockId": "shuliang-c13-p4-q04",
+      "title": "方阵加一行一列：新总数",
+      "stem": "小明用石子摆了一个实心方阵，若再给方阵加上一行一列要多用 17 颗石子，则新添加后的方阵总共有（）颗石子。",
+      "options": [
+        {
+          "key": "A",
+          "text": "49 颗"
+        },
+        {
+          "key": "B",
+          "text": "64 颗"
+        },
+        {
+          "key": "C",
+          "text": "81 颗"
+        },
+        {
+          "key": "D",
+          "text": "100 颗"
+        }
+      ],
+      "answer": "C",
+      "answerSource": "解析原文+复算",
+      "analysis": "破题点：原方阵边长 n，加一行一列需要 n+n+1=2n+1 颗（交点只算一次）。\n列式：2n+1=17 → n=8；新方阵=(8+1)²=81，或 8²+17=81。\n易错点：一行一列的交点重复算了 1 颗，要加 1 不是减 1；问的是新方阵总数。",
+      "optionNotes": {
+        "A": "把 17 当成 7²。",
+        "B": "只算原方阵 8²。",
+        "D": "把新方阵当成 10²。"
+      },
+      "status": "verified",
+      "selected": true,
+      "note": ""
+    },
+    {
+      "id": "shuliang-p142-q03",
+      "chapter": 13,
+      "printedPage": 142,
+      "sourcePages": [
+        142
+      ],
+      "sourceLabel": "例 3",
+      "tutorialBlockId": "shuliang-c13-p4-q05",
+      "title": "鲜花与彩旗：合成新方阵",
+      "stem": "某次运动会需组织长宽相等的方阵。组织方安排了一个鲜花方阵和一个彩旗方阵，两个方阵分别入场完毕后又合成一个方阵，鲜花方阵的人恰好组成新方阵最外圈。已知彩旗方阵比鲜花方阵多 28 人，则新方阵的总人数为（）。",
+      "options": [
+        {
+          "key": "A",
+          "text": "100 人"
+        },
+        {
+          "key": "B",
+          "text": "144 人"
+        },
+        {
+          "key": "C",
+          "text": "196 人"
+        },
+        {
+          "key": "D",
+          "text": "256 人"
+        }
+      ],
+      "answer": "A",
+      "answerSource": "解析原文+复算",
+      "analysis": "破题点：新方阵边长比彩旗方阵多 2（外圈一层），鲜花方阵人数 = 彩旗方阵人数 −28。\n列式：设彩旗方阵边长 n，则 (n+2)²=n²+(n²−28) → n²−4n−32=0 → n=8；新方阵=(8+2)²=100。\n易错点：新方阵边长是 n+2，不是 n+1；鲜花方阵人数不是 28，而是比彩旗少 28。",
+      "optionNotes": {
+        "B": "把 n=10 当成答案。",
+        "C": "把 n=12 当成答案。",
+        "D": "把 n=14 当成答案。"
+      },
+      "status": "verified",
+      "selected": true,
+      "note": ""
+    },
+    {
+      "id": "shuliang-p142-q04",
+      "chapter": 13,
+      "printedPage": 142,
+      "sourcePages": [
+        142
+      ],
+      "sourceLabel": "例 4",
+      "tutorialBlockId": "shuliang-c13-p4-q06",
+      "title": "中空方阵：总人数",
+      "stem": "有一队士兵排成若干层的中空方阵，外层人数共有 60 人，中间一层共 44 人，则该方阵士兵的总人数是：",
+      "options": [
+        {
+          "key": "A",
+          "text": "156 人"
+        },
+        {
+          "key": "B",
+          "text": "210 人"
+        },
+        {
+          "key": "C",
+          "text": "220 人"
+        },
+        {
+          "key": "D",
+          "text": "280 人"
+        }
+      ],
+      "answer": "C",
+      "answerSource": "解析原文+复算",
+      "analysis": "破题点：中空方阵相邻两层人数差 8；外层 60、中间 44，说明从外到内是 60、52、44、36、28 五层（44 在正中）。\n列式：总人数 =60+52+44+36+28=44×5=220。\n易错点：中间层 44 说明层数是奇数 5 层，不是 4 层；相邻层差是 8。",
+      "optionNotes": {
+        "A": "只加了 3 层。",
+        "B": "按 44×4 算。",
+        "D": "多算了一层 60。"
+      },
+      "status": "verified",
+      "selected": true,
+      "note": ""
+    },
+    {
+      "id": "shuliang-p143-q02",
+      "chapter": 13,
+      "printedPage": 143,
+      "sourcePages": [
+        143
+      ],
+      "sourceLabel": "例 1",
+      "tutorialBlockId": "shuliang-c13-p4-q07",
+      "title": "500 人报数：最后一个报几",
+      "stem": "500 个同学从前往后排成一列，按下面的规则报数：如果某个同学报数是一位数，后面的同学就要报出这个数与 7 的和；如果某个同学报的数是两位数，后面的同学就要报出这个数的个位数与 4 的和。现在让第一位同学报 1，问：最后一个同学报的是几？",
+      "options": [
+        {
+          "key": "A",
+          "text": "8"
+        },
+        {
+          "key": "B",
+          "text": "9"
+        },
+        {
+          "key": "C",
+          "text": "10"
+        },
+        {
+          "key": "D",
+          "text": "11"
+        }
+      ],
+      "answer": "C",
+      "answerSource": "解析原文+复算",
+      "analysis": "破题点：先按规则枚举，找到第一次重复的数，确定周期起点和长度。\n列式：1、8、15、9、16、10、4、11、5、12、6、13、7、14、8…从第 2 位的 8 开始循环，周期 13；除去第 1 位，499÷13=38…5，第 5 个是 10。\n易错点：周期从第 2 位开始，不是第 1 位；余数 5 是周期内第 5 个数 10。",
+      "optionNotes": {
+        "A": "把周期起点当成第 1 位。",
+        "B": "余数 4 对应的数。",
+        "D": "余数 6 对应的数。"
+      },
+      "status": "verified",
+      "selected": true,
+      "note": ""
+    },
+    {
+      "id": "shuliang-p144-q02",
+      "chapter": 13,
+      "printedPage": 144,
+      "sourcePages": [
+        144
+      ],
+      "sourceLabel": "例 1",
+      "tutorialBlockId": "shuliang-c13-p4-q08",
+      "title": "首尾贴标签：最少多少件",
+      "stem": "产品出货前需要在仓库堆放成一排贴标签。小王从左侧第一个开始贴黄色标签，之后每隔 2 件产品贴一个黄色标签；小李从右侧第一个开始贴红色标签，之后每隔 3 件产品贴一个红色标签。最终这批产品有 11 件产品两种标签都有，则这批产品最少有多少件？",
+      "options": [
+        {
+          "key": "A",
+          "text": "132 件"
+        },
+        {
+          "key": "B",
+          "text": "66 件"
+        },
+        {
+          "key": "C",
+          "text": "120 件"
+        },
+        {
+          "key": "D",
+          "text": "121 件"
+        }
+      ],
+      "answer": "D",
+      "answerSource": "解析原文+复算",
+      "analysis": "破题点：黄色每 3 件一次、红色每 4 件一次，同时有双标签的周期是 LCM(3,4)=12。\n列式：要让双标签最少，先让第一件同时有双标签，再安排 10 个完整周期（10×12）后第 11 次出现；总数 =10×12+1=121。\n易错点：11 次重叠不是 11×12；第一次在开头，后面 10 个周期。",
+      "optionNotes": {
+        "A": "11×12。",
+        "B": "11×6。",
+        "C": "10×12。"
+      },
+      "status": "verified",
+      "selected": true,
+      "note": ""
+    },
+    {
+      "id": "shuliang-p144-q03",
+      "chapter": 13,
+      "printedPage": 144,
+      "sourcePages": [
+        144
+      ],
+      "sourceLabel": "例 2",
+      "tutorialBlockId": "shuliang-c13-p4-q09",
+      "title": "100 本书：没被标识几本",
+      "stem": "100 本书叠放起来，先从上往下数一遍，数到 6 的倍数在该书上做一个标识，一直数完。再从下往上数一遍，每数到 7 的倍数在该书上做一个标识，一直数完。问没被标识的书一共有多少本？",
+      "options": [
+        {
+          "key": "A",
+          "text": "70 本"
+        },
+        {
+          "key": "B",
+          "text": "71 本"
+        },
+        {
+          "key": "C",
+          "text": "72 本"
+        },
+        {
+          "key": "D",
+          "text": "73 本"
+        }
+      ],
+      "answer": "C",
+      "answerSource": "解析原文+复算",
+      "analysis": "破题点：先分别数出 6 的倍数、7 的倍数，再减去重复标识的书（同时满足两个条件）。\n列式：6 的倍数 16 本；从下往上 7 的倍数对应从上往下 100−7+1=94 开始，即 3+7k，共 14 本；重复标识满足 6a=7b+3，第一个是 24，之后每 42 一个，共 24、66 两本；标识 16+14−2=28；未标识 100−28=72。\n易错点：从下往上的 7 的倍数不是 7、14…；重复标识是 24、66，不是所有 42 的倍数。",
+      "optionNotes": {
+        "A": "把重叠数算成 0。",
+        "B": "把重叠数算成 1。",
+        "D": "把 7 的倍数算成 13 个。"
+      },
+      "status": "verified",
+      "selected": true,
+      "note": ""
+    },
+    {
+      "id": "shuliang-p090-q01",
+      "chapter": 9,
+      "printedPage": 90,
+      "sourcePages": [
+        90
+      ],
+      "sourceLabel": "例 1",
+      "tutorialBlockId": "shuliang-c9-p2-q04",
+      "title": "6 本书分 2+4：两堆不排序",
+      "stem": "将六本不同的书分为两堆，一堆 2 本，一堆 4 本，有几种方案？",
+      "options": [
+        {
+          "key": "A",
+          "text": "10 种"
+        },
+        {
+          "key": "B",
+          "text": "15 种"
+        },
+        {
+          "key": "C",
+          "text": "20 种"
+        },
+        {
+          "key": "D",
+          "text": "30 种"
+        }
+      ],
+      "answer": "B",
+      "answerSource": "解析原文+复算",
+      "analysis": "破题点：两堆数量不同（2 和 4），挑出 2 本后 4 本那堆就确定了，不需要再排序。\n列式：C(6,2)=15。\n易错点：只有平均分堆（3+3）才需要除 2!；2+4 两堆本身可区分，不除序。",
+      "optionNotes": {
+        "A": "C(5,2)。",
+        "C": "C(6,3)。",
+        "D": "A(6,2)÷2。"
+      },
+      "status": "verified",
+      "selected": true,
+      "note": ""
+    },
+    {
+      "id": "shuliang-p090-q02",
+      "chapter": 9,
+      "printedPage": 90,
+      "sourcePages": [
+        90
+      ],
+      "sourceLabel": "例 2",
+      "tutorialBlockId": "shuliang-c9-p2-q05",
+      "title": "主料辅料：分步相乘",
+      "stem": "厨师要从 6 种主料中选取 2 种，8 种辅料中选取 3 种烹制一道菜肴，问最多可以烹制多少种不同的菜肴？",
+      "options": [
+        {
+          "key": "A",
+          "text": "288 种"
+        },
+        {
+          "key": "B",
+          "text": "360 种"
+        },
+        {
+          "key": "C",
+          "text": "420 种"
+        },
+        {
+          "key": "D",
+          "text": "840 种"
+        }
+      ],
+      "answer": "D",
+      "answerSource": "解析原文+复算",
+      "analysis": "破题点：选主料、选辅料是两步，且各自只挑不排；分步相乘。\n列式：C(6,2)=15，C(8,3)=56，15×56=840。\n易错点：主料、辅料内部都没有顺序，用 C 不用 A；两步之间是乘法。",
+      "optionNotes": {
+        "A": "C(6,2)×C(8,2)。",
+        "B": "A(6,2)×C(8,2)。",
+        "C": "C(6,2)×C(8,3)÷2。"
+      },
+      "status": "verified",
+      "selected": true,
+      "note": ""
+    },
+    {
+      "id": "shuliang-p092-q02",
+      "chapter": 9,
+      "printedPage": 92,
+      "sourcePages": [
+        92
+      ],
+      "sourceLabel": "例 2",
+      "tutorialBlockId": "shuliang-c9-p2-q06",
+      "title": "5 人分 3 天：2+2+1",
+      "stem": "甲乙丙丁戊 5 人负责周一至周三安保，要求每天至少一人不超过两人，每人只参加一天，问共有多少种安排？",
+      "options": [
+        {
+          "key": "A",
+          "text": "60 种"
+        },
+        {
+          "key": "B",
+          "text": "90 种"
+        },
+        {
+          "key": "C",
+          "text": "120 种"
+        },
+        {
+          "key": "D",
+          "text": "180 种"
+        }
+      ],
+      "answer": "B",
+      "answerSource": "解析原文+复算",
+      "analysis": "破题点：5 人分 3 天，每天 1–2 人，名额只能是 2+2+1；先定哪一天 1 人，再按天挑人。\n列式：哪一天 1 人有 3 种；确定后挑人 C(5,1)×C(4,2)=5×6=30；共 3×30=90。\n易错点：名额 2+2+1 中两个 2 是一样的，不要乘 2!；每天挑人用 C，不排序。",
+      "optionNotes": {
+        "A": "3×20。",
+        "C": "C(5,2)×C(3,2)×A(3,3)。",
+        "D": "A(5,5)÷2。"
+      },
+      "status": "verified",
+      "selected": true,
+      "note": ""
+    },
+    {
+      "id": "shuliang-p092-q03",
+      "chapter": 9,
+      "printedPage": 92,
+      "sourcePages": [
+        92
+      ],
+      "sourceLabel": "例 3",
+      "tutorialBlockId": "shuliang-c9-p2-q07",
+      "title": "5 户分 3 干部：空白人思维",
+      "stem": "某单位将 5 户不同贫困程度的贫困户分给 3 位帮扶干部，要求每名干部最多分到 2 户，其中老王主动要求结对帮扶最困难的一户，则剩余 4 户共有多少种不同的分配方案？",
+      "options": [
+        {
+          "key": "A",
+          "text": "18 种"
+        },
+        {
+          "key": "B",
+          "text": "24 种"
+        },
+        {
+          "key": "C",
+          "text": "30 种"
+        },
+        {
+          "key": "D",
+          "text": "36 种"
+        }
+      ],
+      "answer": "C",
+      "answerSource": "解析原文+复算",
+      "analysis": "破题点：老王已定最困难 1 户，还需从剩下 4 户中再挑 1 户；另两位干部各 2 户。用「空白人」补成 6 户平均分 3 人。\n列式：C(5,1)×C(4,2)=5×6=30（老王从 5 户中再挑 1 户，剩余 4 户分给另两人各 2 户）。\n易错点：「最多 2 户」在 5 户分 3 人时只能是 2+2+1；空白人只是帮助凑平均，不参与最终分配。",
+      "optionNotes": {
+        "A": "3×6。",
+        "B": "4×6。",
+        "D": "6×6。"
+      },
+      "status": "verified",
+      "selected": true,
+      "note": ""
+    },
+    {
+      "id": "shuliang-p096-q01",
+      "chapter": 9,
+      "printedPage": 96,
+      "sourcePages": [
+        96
+      ],
+      "sourceLabel": "例 1",
+      "tutorialBlockId": "shuliang-c9-p4-q04",
+      "title": "10 人选 3：两种经验都有人",
+      "stem": "某企业从 10 名高级管理人员中选出 3 人参加国际会议。在 10 名高级管理人员中，有一线生产经验的有 6 人，有研发经验的有 5 人，另有 2 人既无一线生产经验也无研发经验。如果要求选出的人中，具备一线生产经验的人和具备研发经验的人都必须有，问有多少种不同的选择方式？",
+      "options": [
+        {
+          "key": "A",
+          "text": "96 种"
+        },
+        {
+          "key": "B",
+          "text": "100 种"
+        },
+        {
+          "key": "C",
+          "text": "106 种"
+        },
+        {
+          "key": "D",
+          "text": "112 种"
+        }
+      ],
+      "answer": "C",
+      "answerSource": "解析原文+复算",
+      "analysis": "破题点：正面分类麻烦，用反面：总情况 − 没有生产经验 − 没有研发经验 + 两者都没有。\n列式：6+5−(10−2)=3 人两种经验都有；只有生产 3 人、只有研发 2 人、都没有 2 人。总 C(10,3)=120；没有生产 C(4,3)=4；没有研发 C(5,3)=10；交集 C(2,3)=0；120−4−10+0=106。\n易错点：6+5=11 超过 10，说明有 3 人两种经验都有；两种都没有的 2 人不能选。",
+      "optionNotes": {
+        "A": "120−24。",
+        "B": "120−20。",
+        "D": "120−8。"
+      },
+      "status": "verified",
+      "selected": true,
+      "note": ""
+    },
+    {
+      "id": "shuliang-p096-q02",
+      "chapter": 9,
+      "printedPage": 96,
+      "sourcePages": [
+        96,
+        97
+      ],
+      "sourceLabel": "例 2",
+      "tutorialBlockId": "shuliang-c9-p4-q05",
+      "title": "4 医生 4 社区：假言命题反面",
+      "stem": "某三甲医院派甲乙丙丁四名医生到 A、B、C、D 四个社区义诊，每个医生只负责一个社区。已知甲不去 A 社区，且如果丙去 C 社区，那么丁去 D 社区，则不同的派法共有：",
+      "options": [
+        {
+          "key": "A",
+          "text": "15 种"
+        },
+        {
+          "key": "B",
+          "text": "18 种"
+        },
+        {
+          "key": "C",
+          "text": "21 种"
+        },
+        {
+          "key": "D",
+          "text": "24 种"
+        }
+      ],
+      "answer": "A",
+      "answerSource": "解析原文+复算",
+      "analysis": "破题点：两个条件都从反面减：甲去 A；丙去 C 且丁不去 D。反面有重叠，要加回。\n列式：总 4!=24；甲去 A 有 3!=6；丙去 C 丁不去 D 有 C(2,1)×2!=4（丁在 A/B 中选，剩余两人排列）；两者同时 1 种；24−6−4+1=15。\n易错点：「如果丙去 C，那么丁去 D」的反面是「丙去 C 且丁不去 D」，不是「丙不去 C」；交集要加回。",
+      "optionNotes": {
+        "B": "24−6。",
+        "C": "24−4+1。",
+        "D": "没有排除任何条件。"
+      },
+      "status": "verified",
+      "selected": true,
+      "note": ""
+    },
+    {
+      "id": "shuliang-p103-q01",
+      "chapter": 10,
+      "printedPage": 103,
+      "sourcePages": [
+        103
+      ],
+      "sourceLabel": "例 1",
+      "tutorialBlockId": "shuliang-c10-p2-q09",
+      "title": "12 个登机口：距离不超过 200 米",
+      "stem": "甲到飞机场坐飞机，飞机场的十二个登机口排成一条直线，相邻两个登机口之间相距 50 米。甲在登机口等待时被告知登机口更改了，那么甲走到新登机口的距离不超过 200 米的概率是：",
+      "options": [
+        {
+          "key": "A",
+          "text": "1/4"
+        },
+        {
+          "key": "B",
+          "text": "4/11"
+        },
+        {
+          "key": "C",
+          "text": "8/11"
+        },
+        {
+          "key": "D",
+          "text": "19/33"
+        }
+      ],
+      "answer": "D",
+      "answerSource": "解析原文+复算",
+      "analysis": "破题点：12 个登机口排成直线，相邻 50 米，距离不超过 200 米 ⇔ 两个登机口之间最多隔 3 个登机口（编号差 ≤4）。\n列式：总情况 12×11=132（有序）；正面：编号差 1、2、3、4 的无序对数分别 11、10、9、8，共 38 对，×2=76；概率 76/132=19/33。\n易错点：200 米是 4 个间隔，不是 3 个；总情况用有序对，分子也要用有序对。",
+      "optionNotes": {
+        "A": "把 3 个间隔当成 200 米。",
+        "B": "只算了单侧。",
+        "C": "把反面概率当成正面。"
+      },
+      "status": "verified",
+      "selected": true,
+      "note": ""
+    },
+    {
+      "id": "shuliang-p103-q02",
+      "chapter": 10,
+      "printedPage": 103,
+      "sourcePages": [
+        103
+      ],
+      "sourceLabel": "例 2",
+      "tutorialBlockId": "shuliang-c10-p2-q10",
+      "title": "圆桌加座：3 人互不相邻",
+      "stem": "办公室 8 名员工围着一张圆桌就座准备用餐，此时又有 3 名加完班的员工在已就座的员工中间加座并参加用餐。已知加座后，3 名加完班的员工彼此都不相邻，且 8 名已就座的员工最多与 1 名加完班员工相邻。问有多少种不同加座方式？",
+      "options": [
+        {
+          "key": "A",
+          "text": "336 种"
+        },
+        {
+          "key": "B",
+          "text": "96 种"
+        },
+        {
+          "key": "C",
+          "text": "48 种"
+        },
+        {
+          "key": "D",
+          "text": "30 种"
+        }
+      ],
+      "answer": "B",
+      "answerSource": "解析原文+复算",
+      "analysis": "破题点：8 名已就座员工围成圆，形成 8 个空位；3 名加班员工插入后互不相邻，且每个已就座员工最多挨 1 名加班员工，等价于任意两名加班员工之间至少隔 2 名已就座员工。\n列式：先固定甲的位置，有 8 个空；乙、丙要在甲两侧各至少隔 2 人，等价于在 4 个可选位置中选 2 个并排序：C(4,2)×2!=12；共 8×12=96。\n易错点：3 名加班员工是不同的，选完位置还要排序；空位是 8 个，不是 11 个。",
+      "optionNotes": {
+        "A": "8×C(8,3)×? 多乘了。",
+        "C": "只算了 6×8。",
+        "D": "把 3 人当相同，没排序。"
+      },
+      "status": "verified",
+      "selected": true,
+      "note": ""
+    },
+    {
+      "id": "shuliang-p109-q01",
+      "chapter": 11,
+      "printedPage": 109,
+      "sourcePages": [
+        109
+      ],
+      "sourceLabel": "例 1",
+      "tutorialBlockId": "shuliang-c11-p1-q04",
+      "title": "互送礼物 90 件：不除 2",
+      "stem": "在一次同学聚会中，每两名同学之间都互送了一件礼物，所有同学共送了 90 件礼物，共有（）名同学参加了这次聚会。",
+      "options": [
+        {
+          "key": "A",
+          "text": "45 人"
+        },
+        {
+          "key": "B",
+          "text": "30 人"
+        },
+        {
+          "key": "C",
+          "text": "9 人"
+        },
+        {
+          "key": "D",
+          "text": "10 人"
+        }
+      ],
+      "answer": "D",
+      "answerSource": "解析原文+复算",
+      "analysis": "破题点：互送礼物有方向，A 送 B 与 B 送 A 是两件，所以用 n(n−1)，不除 2。\n列式：n(n−1)=90 → n=10。\n易错点：握手要除 2，送礼不除 2；每人送 n−1 件，共 n(n−1) 件。",
+      "optionNotes": {
+        "A": "把 90 当成握手次数又除了 2。",
+        "B": "n(n−1)=90 解成 30。",
+        "C": "把 90 开方。"
+      },
+      "status": "verified",
+      "selected": true,
+      "note": ""
+    },
+    {
+      "id": "shuliang-p109-q02",
+      "chapter": 11,
+      "printedPage": 109,
+      "sourcePages": [
+        109
+      ],
+      "sourceLabel": "例 2",
+      "tutorialBlockId": "shuliang-c11-p1-q05",
+      "title": "圆桌不相邻握手 170 次",
+      "stem": "某公司举办新年联欢会，游戏节目上要求所有人排开并围成一个圆，且每人需与其不相邻的人之间彼此握手。若此游戏中共握手 170 次，则参加联欢会共有（）人。",
+      "options": [
+        {
+          "key": "A",
+          "text": "17 人"
+        },
+        {
+          "key": "B",
+          "text": "20 人"
+        },
+        {
+          "key": "C",
+          "text": "34 人"
+        },
+        {
+          "key": "D",
+          "text": "40 人"
+        }
+      ],
+      "answer": "B",
+      "answerSource": "解析原文+复算",
+      "analysis": "破题点：圆桌上每人有两个相邻的人，能握手的是 n−3 人；每两人握一次，握手次数要除 2。\n列式：n(n−3)/2=170 → n(n−3)=340；代入选项，20×17=340，所以 n=20。\n易错点：不相邻是 n−3，不是 n−2；握手是两两配对，要除 2。",
+      "optionNotes": {
+        "A": "把 n(n−3)=170 直接开方。",
+        "C": "忘了除 2。",
+        "D": "把 n−2 当成 n−3。"
+      },
+      "status": "verified",
+      "selected": true,
+      "note": ""
+    },
+    {
+      "id": "shuliang-p109-q03",
+      "chapter": 11,
+      "printedPage": 109,
+      "sourcePages": [
+        109
+      ],
+      "sourceLabel": "例 3",
+      "tutorialBlockId": "shuliang-c11-p1-q06",
+      "title": "5 队单循环 25 分：亚军几分",
+      "stem": "有 5 支足球队进行单循环比赛，每场比赛胜者得 3 分，负者不得分，平局双方各得 1 分。比赛结束后，若 5 支球队的总得分为 25 分，冠军得 12 分，则亚军得（ ）。",
+      "options": [
+        {
+          "key": "A",
+          "text": "5 分"
+        },
+        {
+          "key": "B",
+          "text": "6 分"
+        },
+        {
+          "key": "C",
+          "text": "7 分"
+        },
+        {
+          "key": "D",
+          "text": "8 分"
+        }
+      ],
+      "answer": "A",
+      "answerSource": "解析原文+复算",
+      "analysis": "破题点：5 队单循环共 C(5,2)=10 场；先由总分判断胜负局与平局各几场，再排冠军与其余四队的得分。\n列式：全平 10×2=20 分，实际 25 分，多 5 分 → 5 场胜负局、5 场平局。冠军 12 分 =4 场全胜，且这 4 场都是胜负局；其余 4 队之间 6 场中只有 1 场胜负、5 场平局。亚军 = 胜者 3 分 + 2 场平局 2 分 =5 分。\n易错点：冠军 4 场全胜已经用掉 4 场胜负局；其余 4 队之间只剩 1 场胜负局，不是 5 场。",
+      "optionNotes": {
+        "B": "把冠军的 4 场胜负算成平局。",
+        "C": "多算了一场平局。",
+        "D": "把亚军当成全胜。"
+      },
+      "status": "verified",
+      "selected": true,
+      "note": ""
+    },
+    {
+      "id": "shuliang-p109-q04",
+      "chapter": 11,
+      "printedPage": 109,
+      "sourcePages": [
+        109,
+        110
+      ],
+      "sourceLabel": "例 4",
+      "tutorialBlockId": "shuliang-c11-p1-q07",
+      "title": "A/B/C/D 篮球队：D 赛几场",
+      "stem": "A、B、C、D 四支球队开展篮球比赛，每两个队之间都要比赛 1 场，已知 A 队已比赛了 3 场，B 队已比赛了 2 场，C 队已比赛了 1 场，D 队已比赛了几场？",
+      "options": [
+        {
+          "key": "A",
+          "text": "3 场"
+        },
+        {
+          "key": "B",
+          "text": "2 场"
+        },
+        {
+          "key": "C",
+          "text": "1 场"
+        },
+        {
+          "key": "D",
+          "text": "0 场"
+        }
+      ],
+      "answer": "B",
+      "answerSource": "解析原文+复算",
+      "analysis": "破题点：A 赛 3 场 → A 与 B、C、D 都赛过；C 只赛 1 场 → C 只与 A 赛过，没与 B、D 赛；B 赛 2 场 → B 与 A、D 赛过。\n列式：D 已与 A、B 赛过，共 2 场。\n易错点：C 的 1 场就是与 A，不能再算给 B/D；每场比赛同时给两队各记 1 场。",
+      "optionNotes": {
+        "A": "把 D 当成和 A/B/C 都比过。",
+        "C": "只看到 C 只比 1 场。",
+        "D": "以为 D 没比赛。"
+      },
+      "status": "verified",
+      "selected": true,
+      "note": ""
+    },
+    {
+      "id": "shuliang-p112-q01",
+      "chapter": 11,
+      "printedPage": 112,
+      "sourcePages": [
+        112
+      ],
+      "sourceLabel": "例 1",
+      "tutorialBlockId": "shuliang-c11-p2-q04",
+      "title": "5 个圆相连：3 色涂色",
+      "stem": "如上图所示，五个圆相连，现在用三种不同颜色分别给每个圆涂色，要求相连接的两个圆不能涂同种颜色，共有不同的涂色方法：",
+      "options": [
+        {
+          "key": "A",
+          "text": "36 种"
+        },
+        {
+          "key": "B",
+          "text": "72 种"
+        },
+        {
+          "key": "C",
+          "text": "144 种"
+        },
+        {
+          "key": "D",
+          "text": "32 种"
+        }
+      ],
+      "answer": "A",
+      "answerSource": "解析原文+复算",
+      "analysis": "破题点：图中不是所有圆两两相邻，不能直接套环形公式；先把与 T 相邻的部分单独看，剩下的是一个扇形/环形结构。\n列式：与 T 相邻的扇形部分按环形公式：(3−1)^4+(3−1)(−1)^4=16+2=18；T 有 2 种选择（不能与相邻圆同色），18×2=36。\n易错点：题目给的是 3 种颜色，不是 4 种；五个圆不是简单环形，不能直接用 (n−1)!。",
+      "optionNotes": {
+        "B": "把 36 乘了 2。",
+        "C": "按 4 种颜色算成 144。",
+        "D": "把环形公式算成 32。"
+      },
+      "status": "verified",
+      "selected": true,
+      "note": ""
+    },
+    {
+      "id": "shuliang-p115-q01",
+      "chapter": 11,
+      "printedPage": 115,
+      "sourcePages": [
+        115
+      ],
+      "sourceLabel": "例 1",
+      "tutorialBlockId": "shuliang-c11-p3-q04",
+      "title": "向西 4 步向南 3 步：最短路径",
+      "stem": "小赵从家出发去单位上班要经过多条街道（如下图），假如他只能向西或向南行走，则他上班有多少种不同的走法？",
+      "options": [
+        {
+          "key": "A",
+          "text": "6 种"
+        },
+        {
+          "key": "B",
+          "text": "24 种"
+        },
+        {
+          "key": "C",
+          "text": "32 种"
+        },
+        {
+          "key": "D",
+          "text": "35 种"
+        }
+      ],
+      "answer": "D",
+      "answerSource": "解析原文+复算",
+      "analysis": "破题点：只能向西或向南，最短路径的步数固定：向西 4 步、向南 3 步，共 7 步；不同走法就是这 7 步中哪 3 步向南。\n列式：C(7,3)=35。\n易错点：每一步的方向顺序不同才是不同路径；不能把向西/向南的步数排列成 7!。",
+      "optionNotes": {
+        "A": "C(4,2)。",
+        "B": "A(4,3)。",
+        "C": "2^5。"
+      },
+      "status": "verified",
+      "selected": true,
+      "note": ""
+    },
+    {
+      "id": "shuliang-p115-q02",
+      "chapter": 11,
+      "printedPage": 115,
+      "sourcePages": [
+        115,
+        116
+      ],
+      "sourceLabel": "例 2",
+      "tutorialBlockId": "shuliang-c11-p3-q05",
+      "title": "电缆经过丙地：分段最短路径",
+      "stem": "甲乙两地间的纵横道路网如下图所示，若从甲地到乙地沿道路铺设电缆，要使铺设的电缆长度最短，则电缆经过丙地的情况数为：",
+      "options": [
+        {
+          "key": "A",
+          "text": "12 种"
+        },
+        {
+          "key": "B",
+          "text": "16 种"
+        },
+        {
+          "key": "C",
+          "text": "20 种"
+        },
+        {
+          "key": "D",
+          "text": "24 种"
+        }
+      ],
+      "answer": "B",
+      "answerSource": "解析原文+复算",
+      "analysis": "破题点：最短路径必须只向下、向左；经过丙地就把全程拆成甲→丙、丙→乙两段，分别数最短路径再相乘。\n列式：甲→丙：3 步向下 +1 步向左，共 4 步，C(4,1)=4；丙→乙同理 4 种；4×4=16。\n易错点：两段是分步，用乘法不是加法；每段的步数要按图数清，不能直接套全程。",
+      "optionNotes": {
+        "A": "4+4+4。",
+        "C": "把两段都算成 C(5,1)。",
+        "D": "4×6。"
+      },
+      "status": "verified",
+      "selected": true,
+      "note": ""
     }
   ],
   "needsReview": [
@@ -10610,6 +14330,13 @@
       "title": "夜光灯进货量（印刷解析与复算冲突）",
       "status": "needs-review",
       "reason": "印刷解析写「选择 B」，但 B=31 不是 4 的倍数；复算为 A=32，手写批注也标 A。按规则不猜，暂不导入。"
+    },
+    {
+      "page": 82,
+      "label": "例 4",
+      "title": "50 人报名 100/200/400 米",
+      "status": "needs-review",
+      "reason": "印刷解析写「选择 B」，但复算 73÷2=36.5→37 人参赛，50−37=13，应选 C；解析与复算冲突，按规则不猜、不导入。"
     },
     {
       "page": 135,

@@ -30,7 +30,7 @@ function buildP1() {
     accessible: true,
     intro: rt(
       "定序问题不需要排所有人：顺序固定的人只选位置，不排顺序；多面手问题先按「单面手」分类，避免重复。",
-      "这一页用 7 人排队、8 人合唱、11 人翻译三道题，练「选位置」和「按单面手分类」。",
+      "这一页用 7 道题：7 人排队、8 人合唱、11 人翻译，再加礼物、圆桌握手、足球亚军、篮球队四道循环赛题，练「选位置」「按单面手分类」和握手定理。",
     ),
     sectionNav: sectionNav(p, [
       ["order", "定序", block(p, 2)],
@@ -38,6 +38,10 @@ function buildP1() {
       ["q1", "例 1 7 人排队", `${p}-q01`],
       ["q2", "例 2 8 人合唱", `${p}-q02`],
       ["q3", "例 1 翻译", `${p}-q03`],
+      ["q4", "例 1 互送礼物", `${p}-q04`],
+      ["q5", "例 2 圆桌握手", `${p}-q05`],
+      ["q6", "例 3 足球亚军", `${p}-q06`],
+      ["q7", "例 4 篮球队", `${p}-q07`],
       ["pdf", "原稿 pp.107–109", `${p}-pdf-01`],
     ]),
     blocks: [
@@ -115,6 +119,10 @@ function buildP1() {
       inventoryQuestion("shuliang-c11-p1-q01"),
       inventoryQuestion("shuliang-c11-p1-q02"),
       inventoryQuestion("shuliang-c11-p1-q03"),
+      inventoryQuestion("shuliang-c11-p1-q04"),
+      inventoryQuestion("shuliang-c11-p1-q05"),
+      inventoryQuestion("shuliang-c11-p1-q06"),
+      inventoryQuestion("shuliang-c11-p1-q07"),
       {
         id: block(p, 8),
         type: "key-point",
@@ -169,7 +177,7 @@ function buildP2() {
     accessible: true,
     intro: rt(
       "错位排列要求「每个都不在原来的位置」，记 D3=2、D4=9、D5=44；涂色问题先看区域是否首尾相接。",
-      "这一页用手机错位、四面墙涂色、五区域涂色三道题，练错位与环形涂色。",
+      "这一页用 4 道题：手机错位、四面墙涂色、五区域涂色，再加 5 个圆 3 色涂色，练错位与环形/非环形涂色。",
     ),
     sectionNav: sectionNav(p, [
       ["derange", "错位排列", block(p, 2)],
@@ -177,6 +185,7 @@ function buildP2() {
       ["q1", "例 2 手机", `${p}-q01`],
       ["q2", "例 1 四面墙", `${p}-q02`],
       ["q3", "例 2 五区域", `${p}-q03`],
+      ["q4", "例 1 5 个圆", `${p}-q04`],
       ["pdf", "原稿 pp.110–112", `${p}-pdf-01`],
     ]),
     blocks: [
@@ -258,6 +267,7 @@ function buildP2() {
       inventoryQuestion("shuliang-c11-p2-q01"),
       inventoryQuestion("shuliang-c11-p2-q02"),
       inventoryQuestion("shuliang-c11-p2-q03"),
+      inventoryQuestion("shuliang-c11-p2-q04"),
       {
         id: block(p, 8),
         type: "key-point",
@@ -313,6 +323,7 @@ function buildP3() {
     intro: rt(
       "递推题先找「最后一步从哪来」：只能迈 1/2 级就是斐波那契，能迈 1/2/3 级就是三项递推。",
       "最短路径题先判断图形是否规则：规则网格用组合，不规则缺口用标数法。",
+      "这一页用 5 道题：9 级台阶、羊肉串、不规则路网，再加小赵向西 4 步向南 3 步、电缆经过丙地。",
     ),
     sectionNav: sectionNav(p, [
       ["recur", "递推", block(p, 2)],
@@ -320,6 +331,8 @@ function buildP3() {
       ["q1", "例 1 9 级台阶", `${p}-q01`],
       ["q2", "例 1 羊肉串", `${p}-q02`],
       ["q3", "例 2 不规则路网", `${p}-q03`],
+      ["q4", "例 1 小赵上班", `${p}-q04`],
+      ["q5", "例 2 电缆过丙", `${p}-q05`],
       ["pdf", "原稿 pp.113–116", `${p}-pdf-01`],
     ]),
     blocks: [
@@ -397,6 +410,8 @@ function buildP3() {
       inventoryQuestion("shuliang-c11-p3-q01"),
       inventoryQuestion("shuliang-c11-p3-q02"),
       inventoryQuestion("shuliang-c11-p3-q03"),
+      inventoryQuestion("shuliang-c11-p3-q04"),
+      inventoryQuestion("shuliang-c11-p3-q05"),
       {
         id: block(p, 8),
         type: "key-point",

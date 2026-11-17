@@ -1,0 +1,568 @@
+{
+  "pageId": "ziliaofenxi-c19-p3",
+  "operations": [
+    {
+      "op": "pageUpdate",
+      "set": {
+        "intro": [
+          [
+            {
+              "text": "本节解决「两个分式贴着同一个整数或常用分数时，怎么快速分出高低」。先修：1/2、1/10 等常用分数、通分。学完你能：① 选对基准线；② 把原分式换成到基准的距离；③ 用距离大小还原原分式大小。预计 8 分钟。"
+            }
+          ]
+        ]
+      }
+    },
+    {
+      "op": "insertAfter",
+      "blockId": "c19-p3-core",
+      "blocks": [
+        {
+          "id": "ziliaofenxi-c19-p3-sc1",
+          "type": "source-compare",
+          "title": "基准线法为什么只比距离",
+          "leftTitle": "讲义原文",
+          "rightTitle": "本站拆解",
+          "quotes": [
+            {
+              "sourceName": "小P 讲义",
+              "sourceKind": "primary",
+              "locator": "本页 · 基准线法第 2 条",
+              "text": "都在基准线上方时，偏离越大，原分式越大；都在基准线下方时，离基准越近，原分式越大。",
+              "note": "同侧才可比，方向由在基准上方还是下方决定。"
+            },
+            {
+              "sourceName": "小P 讲义",
+              "sourceKind": "primary",
+              "locator": "本页 · 基准线法第 3 条",
+              "text": "这一方法剥离了两边共同的主体，使原本接近的分式只剩差异部分，大小关系更明显。",
+              "note": "减去基准后，比较对象从两个大分式变成两个小差值。"
+            }
+          ],
+          "ourReading": [
+            [
+              {
+                "text": "基准线法的实质是减法：x/y−c=(x−cy)/y。所有分式都在 c 的上方时，x/y 越大等价于距离越大；都在下方时，距离越小原分式越大。这个等价关系是严格的，不依赖分母相同。"
+              }
+            ],
+            [
+              {
+                "text": "真正需要小心的是「比较距离」这一步。距离仍是分式，分母不同时不能只比分子；距离接近时要做一次交叉相乘或直除。基准选 1/2 时距离为 (2x−y)/(2y)，选 1/10 时为 (10x−y)/(10y)。"
+              }
+            ]
+          ],
+          "difference": [
+            [
+              {
+                "text": "讲义把基准线讲成「剥离共同主体」，重点在定性；实战要补上距离的比较规则：同侧才可比、异侧直接判、距离接近就直除。否则遇到 8/3065 与 9/4722 这类题，只看分子会把大小判反。"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "op": "insertAfter",
+      "blockId": "ziliaofenxi-c19-p3-sc1",
+      "blocks": [
+        {
+          "id": "ziliaofenxi-c19-p3-method-boundary",
+          "type": "table",
+          "title": "基准线法的适用边界",
+          "columns": [
+            "情形",
+            "首选",
+            "为什么",
+            "注意"
+          ],
+          "rows": [
+            [
+              "两边都在基准同侧且距离明显",
+              "基准线",
+              "相减后只剩小差值",
+              "先确认同侧"
+            ],
+            [
+              "一边在基准上方、一边在下方",
+              "直接判定",
+              "跨基准必然一大一小",
+              "不必再算距离"
+            ],
+            [
+              "距离分子接近、分母不同",
+              "交叉相乘或直除",
+              "只盯分子会判反",
+              "如 8/3065 与 9/4722"
+            ],
+            [
+              "基准取 1/2",
+              "距离=(2分子−分母)/(2分母)",
+              "半份关系好算",
+              "别漏乘 2"
+            ],
+            [
+              "基准取 1/10",
+              "距离=(10分子−分母)/(10分母)",
+              "小数点移位快",
+              "注意位数"
+            ],
+            [
+              "多个分式排序",
+              "先按基准分侧",
+              "同侧再比距离",
+              "基准必须统一"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "op": "insertAfter",
+      "blockId": "c19-p3-zhejiang-secondary-share",
+      "blocks": [
+        {
+          "id": "ziliaofenxi-c19-p3-sd1",
+          "type": "step-drill",
+          "title": "跟做：浙江四市第二产业比重",
+          "intro": [
+            [
+              {
+                "text": "先确认四个比重都贴着 1/2，再逐个算偏离量，最后按「上方偏离越大比重越高」排序。"
+              }
+            ]
+          ],
+          "steps": [
+            {
+              "id": "s1",
+              "prompt": "湖州、宁波、嘉兴、绍兴四个比重都略高于哪个基准？",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "1/2",
+                  "note": "四个比重都在 53%–56% 之间。",
+                  "noteTone": "positive"
+                },
+                {
+                  "key": "B",
+                  "text": "1/3",
+                  "note": "1/3 约为 33.3%，离得太远。",
+                  "noteTone": "negative"
+                },
+                {
+                  "key": "C",
+                  "text": "1/4",
+                  "note": "1/4 只有 25%。",
+                  "noteTone": "negative"
+                },
+                {
+                  "key": "D",
+                  "text": "1",
+                  "note": "四个比重都小于 1。",
+                  "noteTone": "negative"
+                }
+              ],
+              "answer": "A",
+              "explanation": [
+                [
+                  {
+                    "text": "四个比重分别约为 53.4%、53.9%、56.2%、53.8%，统一以 1/2 为基准最方便。"
+                  }
+                ]
+              ]
+            },
+            {
+              "id": "s2",
+              "prompt": "嘉兴 1620.82/2884.94 减去 1/2 后的偏离量约为？",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "57/1662≈3.4%",
+                  "note": "这是湖州的偏离量。",
+                  "noteTone": "negative"
+                },
+                {
+                  "key": "B",
+                  "text": "179/2885≈6.2%",
+                  "note": "1620.82×2−2884.94=356.7，除以 2×2884.94 得 6.18%。",
+                  "noteTone": "positive"
+                },
+                {
+                  "key": "C",
+                  "text": "255/6524≈3.9%",
+                  "note": "这是宁波的偏离量。",
+                  "noteTone": "negative"
+                },
+                {
+                  "key": "D",
+                  "text": "139/3620≈3.8%",
+                  "note": "这是绍兴的偏离量。",
+                  "noteTone": "negative"
+                }
+              ],
+              "answer": "B",
+              "explanation": [
+                [
+                  {
+                    "text": "(2×1620.82−2884.94)/(2×2884.94)=356.7/5769.88≈6.18%，即约 6.2 个百分点。"
+                  }
+                ]
+              ]
+            },
+            {
+              "id": "s3",
+              "prompt": "湖州 888.20/1661.97 的偏离量约为？",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "6.2%",
+                  "note": "这是嘉兴。",
+                  "noteTone": "negative"
+                },
+                {
+                  "key": "B",
+                  "text": "3.9%",
+                  "note": "这是宁波。",
+                  "noteTone": "negative"
+                },
+                {
+                  "key": "C",
+                  "text": "3.4%",
+                  "note": "(1776.4−1661.97)/(2×1661.97)≈3.44%。",
+                  "noteTone": "positive"
+                },
+                {
+                  "key": "D",
+                  "text": "3.8%",
+                  "note": "这是绍兴。",
+                  "noteTone": "negative"
+                }
+              ],
+              "answer": "C",
+              "explanation": [
+                [
+                  {
+                    "text": "57/1662≈3.43%，湖州偏离 1/2 约 3.4 个百分点。"
+                  }
+                ]
+              ]
+            },
+            {
+              "id": "s4",
+              "prompt": "宁波与绍兴的偏离量分别约为？",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "6.2% 与 3.4%",
+                  "note": "这是嘉兴与湖州。",
+                  "noteTone": "negative"
+                },
+                {
+                  "key": "B",
+                  "text": "3.4% 与 6.2%",
+                  "note": "顺序和对象都反了。",
+                  "noteTone": "negative"
+                },
+                {
+                  "key": "C",
+                  "text": "5.0% 与 5.0%",
+                  "note": "两者并不相等。",
+                  "noteTone": "negative"
+                },
+                {
+                  "key": "D",
+                  "text": "3.9% 与 3.8%",
+                  "note": "宁波 255/6524≈3.91%，绍兴 139/3620≈3.84%。",
+                  "noteTone": "positive"
+                }
+              ],
+              "answer": "D",
+              "explanation": [
+                [
+                  {
+                    "text": "宁波 (2×3516.73−6524.70)/(2×6524.70)=508.76/13049.4≈3.90%；绍兴 (2×1949.07−3620.10)/(2×3620.10)=278.04/7240.2≈3.84%。"
+                  }
+                ]
+              ]
+            },
+            {
+              "id": "s5",
+              "prompt": "偏离量最大的是哪个城市？",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "嘉兴",
+                  "note": "偏离约 6.2 个百分点，四项最大。",
+                  "noteTone": "positive"
+                },
+                {
+                  "key": "B",
+                  "text": "湖州",
+                  "note": "偏离约 3.4 个百分点。",
+                  "noteTone": "negative"
+                },
+                {
+                  "key": "C",
+                  "text": "宁波",
+                  "note": "偏离约 3.9 个百分点。",
+                  "noteTone": "negative"
+                },
+                {
+                  "key": "D",
+                  "text": "绍兴",
+                  "note": "偏离约 3.8 个百分点。",
+                  "noteTone": "negative"
+                }
+              ],
+              "answer": "A",
+              "explanation": [
+                [
+                  {
+                    "text": "四个偏离量约为 3.4%、3.9%、6.2%、3.8%，嘉兴最大，所以嘉兴第二产业占 GDP 比重最高，选 A。"
+                  }
+                ]
+              ]
+            }
+          ],
+          "summary": [
+            [
+              {
+                "text": "基准线三步：选统一基准 → 算各自偏离量 → 同在上方比偏离大、同在下方面比偏离小。"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "op": "insertAfter",
+      "blockId": "ziliaofenxi-c19-p3-sd1",
+      "blocks": [
+        {
+          "id": "ziliaofenxi-c19-p3-ci1",
+          "type": "calc-input",
+          "title": "估算：嘉兴第二产业比重",
+          "prompt": "2012 年嘉兴第二产业增加值 1620.82 亿元，GDP 2884.94 亿元。第二产业占 GDP 比重约为多少？",
+          "unit": "%",
+          "answerValue": 56.2,
+          "tolerance": 0.3,
+          "hint": "用第二产业增加值除以 GDP，再乘 100。",
+          "explanation": [
+            [
+              {
+                "text": "1620.82÷2884.94≈0.5618，即约 56.2%。"
+              }
+            ]
+          ],
+          "source": "估算练习·据本页数据"
+        },
+        {
+          "id": "ziliaofenxi-c19-p3-ci2",
+          "type": "calc-input",
+          "title": "估算：湖州第二产业比重",
+          "prompt": "2012 年湖州第二产业增加值 888.20 亿元，GDP 1661.97 亿元。第二产业占 GDP 比重约为多少？",
+          "unit": "%",
+          "answerValue": 53.4,
+          "tolerance": 0.3,
+          "hint": "湖州比重也略高于一半，注意不要算成嘉兴。",
+          "explanation": [
+            [
+              {
+                "text": "888.20÷1661.97≈0.5344，即约 53.4%。"
+              }
+            ]
+          ],
+          "source": "估算练习·据本页数据"
+        }
+      ]
+    },
+    {
+      "op": "update",
+      "blockId": "c19-p3-base-one-below",
+      "set": {
+        "analysis": [
+          [
+            {
+              "text": "709/741 与 656/677 都小于 1。到 1 的距离分别为 32/741≈4.32% 和 21/677≈3.10%。都在基准线 1 的下方时，离 1 越近原分式越大；右边距离更小，所以 656/677 更大，选 B。"
+            }
+          ]
+        ]
+      }
+    },
+    {
+      "op": "update",
+      "blockId": "c19-p3-base-half",
+      "set": {
+        "analysis": [
+          [
+            {
+              "text": "514/1180 与 326/656 都在 1/2 下方。到 1/2 的距离分别为 (1180−2×514)/(2×1180)=152/2360≈6.44%，和 (656−2×326)/(2×656)=4/1312≈0.30%。右边几乎贴住 1/2，离基准更近；都在下方时离基准越近原分式越大，所以 326/656 更大，选 B。"
+            }
+          ]
+        ]
+      }
+    },
+    {
+      "op": "update",
+      "blockId": "c19-p3-base-one-above",
+      "set": {
+        "analysis": [
+          [
+            {
+              "text": "741/709 与 677/656 都大于 1。超过 1 的部分分别为 32/709≈4.51% 和 21/656≈3.20%。都在基准线 1 的上方时，偏离越大原分式越大；左边超过 1 的部分更多，所以 741/709 更大，选 A。"
+            }
+          ]
+        ]
+      }
+    },
+    {
+      "op": "update",
+      "blockId": "c19-p3-base-tenth",
+      "set": {
+        "analysis": [
+          [
+            {
+              "text": "314/3065 与 481/4722 都在 1/10 上方。减去 1/10 后，偏离量分别为 7.5/3065≈0.245% 和 8.8/4722≈0.186%。两边偏离的分子虽然接近，但左边分母更小，偏离比例更大；都在 1/10 上方时偏离越远原分式越大，所以左边更大，选 A。"
+            }
+          ]
+        ]
+      }
+    },
+    {
+      "op": "update",
+      "blockId": "c19-p3-zhejiang-secondary-share",
+      "set": {
+        "analysis": [
+          [
+            {
+              "text": "四个比重分别为 888.20/1661.97≈53.4%、3516.73/6524.70≈53.9%、1620.82/2884.94≈56.2%、1949.07/3620.10≈53.8%，都略高于 1/2。统一减去 1/2 后，偏离量分别约为 3.4、3.9、6.2、3.8 个百分点，嘉兴的 6.2 个百分点最大；都在 1/2 上方时偏离越大比重越高，因此嘉兴最高，选 C。"
+            }
+          ]
+        ]
+      }
+    },
+    {
+      "op": "update",
+      "blockId": "c19-p3-zhejiang-secondary-share",
+      "set": {
+        "options": [
+          {
+            "key": "A",
+            "text": "湖州市",
+            "note": "湖州 888.20/1661.97≈53.4%，偏离 1/2 约 3.4 个百分点，小于嘉兴的 6.2。",
+            "noteTone": "negative"
+          },
+          {
+            "key": "B",
+            "text": "宁波市",
+            "note": "宁波 3516.73/6524.70≈53.9%，偏离约 3.9 个百分点。",
+            "noteTone": "negative"
+          },
+          {
+            "key": "C",
+            "text": "嘉兴市",
+            "note": "嘉兴 1620.82/2884.94≈56.2%，偏离 1/2 约 6.2 个百分点，四项最大。",
+            "noteTone": "positive"
+          },
+          {
+            "key": "D",
+            "text": "绍兴市",
+            "note": "绍兴 1949.07/3620.10≈53.8%，偏离约 3.8 个百分点。",
+            "noteTone": "negative"
+          }
+        ]
+      }
+    },
+    {
+      "op": "update",
+      "blockId": "c19-p3-base-one-below",
+      "set": {
+        "options": [
+          {
+            "key": "A",
+            "text": [
+              {
+                "text": "左边更大"
+              }
+            ],
+            "note": "709/741≈0.9568，656/677≈0.9690，左边更小。",
+            "noteTone": "negative"
+          },
+          {
+            "key": "B",
+            "text": [
+              {
+                "text": "右边更大"
+              }
+            ],
+            "note": "右边离 1 只有约 3.1%，左边约 4.3%；都在 1 下方，离 1 越近越大。",
+            "noteTone": "positive"
+          }
+        ]
+      }
+    },
+    {
+      "op": "update",
+      "blockId": "c19-p3-base-tenth",
+      "set": {
+        "options": [
+          {
+            "key": "A",
+            "text": [
+              {
+                "text": "左边更大"
+              }
+            ],
+            "note": "314/3065≈0.10245，481/4722≈0.10186，左边更大。",
+            "noteTone": "positive"
+          },
+          {
+            "key": "B",
+            "text": [
+              {
+                "text": "右边更大"
+              }
+            ],
+            "note": "右边偏离 1/10 约 0.186%，小于左边约 0.245%；在 1/10 上方偏离小反而更小。",
+            "noteTone": "negative"
+          }
+        ]
+      }
+    },
+    {
+      "op": "navInsert",
+      "after": "c19-p3-nav-1",
+      "item": {
+        "id": "ziliaofenxi-c19-p3-nav-sc1",
+        "label": "来源对照",
+        "targetBlockId": "ziliaofenxi-c19-p3-sc1"
+      }
+    },
+    {
+      "op": "navInsert",
+      "after": "ziliaofenxi-c19-p3-nav-sc1",
+      "item": {
+        "id": "ziliaofenxi-c19-p3-nav-mb",
+        "label": "方法怎么选",
+        "targetBlockId": "ziliaofenxi-c19-p3-method-boundary"
+      }
+    },
+    {
+      "op": "navInsert",
+      "after": "c19-p3-nav-6",
+      "item": {
+        "id": "ziliaofenxi-c19-p3-nav-sd1",
+        "label": "跟做",
+        "targetBlockId": "ziliaofenxi-c19-p3-sd1"
+      }
+    },
+    {
+      "op": "navInsert",
+      "after": "ziliaofenxi-c19-p3-nav-sd1",
+      "item": {
+        "id": "ziliaofenxi-c19-p3-nav-ci1",
+        "label": "估算填空",
+        "targetBlockId": "ziliaofenxi-c19-p3-ci1"
+      }
+    }
+  ]
+}
