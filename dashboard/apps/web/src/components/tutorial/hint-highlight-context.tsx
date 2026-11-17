@@ -11,7 +11,7 @@ import type { RawRichParagraph, RawRichToken } from "@kg/tutorial";
 import { toAssetUrl } from "@kg/tutorial/asset-url";
 import { cn } from "@/lib/cn";
 import { clampMaxWidth } from "@/lib/media";
-import { splitHighlight } from "@/lib/hint-highlight";
+import { isMarkerActive, splitHighlight } from "@/lib/hint-highlight";
 import { normalizeTokens, tokenClass } from "@/components/tutorial/rich-text-styles";
 
 /**
@@ -178,7 +178,7 @@ function Token({
   if (token.media) return <TokenMedia token={token} />;
   if (!token.text) return null;
 
-  const active = marker.activeMarkerId === token.markerId;
+  const active = isMarkerActive(marker.activeMarkerId, token.markerId);
   const className = cn(tokenClass(token), active ? "rounded bg-accent/10" : "");
 
   if (token.hintTerms && token.hintTerms.length > 0) {

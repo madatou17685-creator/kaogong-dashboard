@@ -730,6 +730,15 @@ async function runTextExclude(
   await clearProgress(cdp, TUXING_KEY);
   await reload(cdp);
   await injectHelpers(cdp);
+  check(
+    step,
+    "题干/选项无默认高亮底色",
+    await evaluate<number>(
+      cdp,
+      `document.querySelectorAll('[data-tutorial-question] span[class*="bg-accent/10"]').length`,
+    ),
+    0,
+  );
   await evaluate(cdp, "window.__kgM15.exclude(0, 'A')");
   await evaluate(cdp, "window.__kgM15.exclude(0, 'C')");
   let progress = await readProgress(cdp, TUXING_KEY);

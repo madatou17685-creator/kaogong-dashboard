@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { splitHighlight } from "./hint-highlight.ts";
+import { isMarkerActive, splitHighlight } from "./hint-highlight.ts";
 
 test("无术语时原样返回", () => {
   assert.deepEqual(splitHighlight("266.1", []), [{ text: "266.1", hit: false }]);
@@ -39,4 +39,15 @@ test("中文术语可命中", () => {
     { text: "汽车", hit: true },
     { text: "销量为", hit: false },
   ]);
+});
+
+test("marker 激活：两边都缺省时不激活", () => {
+  assert.equal(isMarkerActive(undefined, undefined), false);
+  assert.equal(isMarkerActive(null, undefined), false);
+  assert.equal(isMarkerActive(undefined, "m1"), false);
+});
+
+test("marker 激活：id 相同才激活", () => {
+  assert.equal(isMarkerActive("m1", "m1"), true);
+  assert.equal(isMarkerActive("m1", "m2"), false);
 });

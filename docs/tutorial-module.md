@@ -1386,6 +1386,9 @@ npm run a11y -- --base=http://127.0.0.1:3109 \
   `adaptLatexForDark` 保留为校验兼容的直通函数，HSL 提亮已移除。TUT-10 仍通过。
 - 表格：表头 12px/`leading-5`，正文 13.5px；桌面 `py-2`（约 36px），移动端 `py-3`（≥44px）；
   列合并/表头逻辑不变。
+- hint 高亮：普通 token 默认无底色；`hintTerms` 默认态只有虚线下划线，hover/focus 命中词才出现
+  `<mark bg-accent/25>`；`bg-accent/10` 仅用于 material marker 点选后的激活态。
+  `isMarkerActive` 要求 token 真实带 `markerId`，两边同为 undefined 不得激活（M40.7）。
 
 ### 30.3 移动底栏与题卡 sticky 行
 

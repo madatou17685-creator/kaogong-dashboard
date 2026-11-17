@@ -10,6 +10,19 @@ export interface TextSegment {
   hit: boolean;
 }
 
+/**
+ * marker 激活判定。
+ *
+ * 调用方常传 marker={}，token 也可能没有 markerId；两者都是 undefined 时
+ * 不能判定为激活，否则整段题干/选项都会被加上激活底色。
+ */
+export function isMarkerActive(
+  activeMarkerId: string | null | undefined,
+  markerId: string | null | undefined,
+): boolean {
+  return Boolean(markerId) && activeMarkerId === markerId;
+}
+
 export function splitHighlight(text: string, terms: readonly string[]): TextSegment[] {
   if (text.length === 0) return [];
   const active = terms.filter((term) => term.length > 0);
