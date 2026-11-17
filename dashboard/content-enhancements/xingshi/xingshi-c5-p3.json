@@ -1,0 +1,490 @@
+{
+  "pageId": "xingshi-c5-p3",
+  "operations": [
+    {
+      "op": "pageUpdate",
+      "set": {
+        "intro": [
+          {
+            "text": "综合练习：「可能是正确的」= 找不与题干冲突的组合；「不可能发生」= 找让某条箭头前真后假的组合。"
+          }
+        ]
+      }
+    },
+    {
+      "op": "update",
+      "blockId": "xingshi-c5-p3-b2",
+      "set": {
+        "paragraphs": [
+          [
+            {
+              "text": "「可能是正确的」= 找一个不与题干冲突的组合。"
+            }
+          ],
+          [
+            {
+              "text": "「不可能发生」= 找一个让某条箭头前真后假的组合。"
+            }
+          ],
+          [
+            {
+              "text": "先把每个选项代入题干，标出冲突的那一条，再选。"
+            }
+          ],
+          [
+            {
+              "text": "复合条件（或/且）要逐项拆开判断，别整体肯定或否定。"
+            }
+          ]
+        ]
+      }
+    },
+    {
+      "op": "insertAfter",
+      "blockId": "xingshi-c5-p3-b2",
+      "blocks": [
+        {
+          "id": "xingshi-c5-p3-sc01",
+          "type": "source-compare",
+          "title": "原稿的“综合代入”",
+          "quotes": [
+            {
+              "sourceName": "薛睿",
+              "sourceKind": "primary",
+              "page": 43,
+              "text": "与条件不矛盾的。",
+              "note": "问“可能”就是找不矛盾项。"
+            },
+            {
+              "sourceName": "薛睿",
+              "sourceKind": "primary",
+              "page": 43,
+              "text": "串联可得：三个正科，与题干矛盾，所以前件为假。",
+              "note": "由矛盾反推前件假。"
+            }
+          ],
+          "ourReading": [
+            [
+              {
+                "text": "综合题不是逐条找“真”，而是逐条找“冲突”；没有冲突的组合才可能。"
+              }
+            ],
+            [
+              {
+                "text": "当选项推出“三个正科”这类与名额冲突的结论时，说明假设的前件不成立。"
+              }
+            ]
+          ],
+          "difference": [
+            [
+              {
+                "text": "本站把综合代入拆成“代选项—标冲突—反推前件”三步，并配 5 道真题；原稿用会展、出游、干部选拔、青年教师、节目排序示范。"
+              }
+            ]
+          ],
+          "sourceBlockId": "xingshi-c5-p3-pdf-01"
+        },
+        {
+          "id": "xingshi-c5-p3-table01",
+          "type": "table",
+          "title": "综合代入三查",
+          "columns": [
+            "检查",
+            "问什么",
+            "本题落点"
+          ],
+          "rows": [
+            [
+              {
+                "content": "冲突"
+              },
+              {
+                "content": "哪条箭头前真后假"
+              },
+              {
+                "content": "污水→排污，第三件放不下"
+              }
+            ],
+            [
+              {
+                "content": "名额"
+              },
+              {
+                "content": "是否超出人数/组数"
+              },
+              {
+                "content": "三个正科与 2 正 2 副冲突"
+              }
+            ],
+            [
+              {
+                "content": "复合"
+              },
+              {
+                "content": "或/且是否拆对"
+              },
+              {
+                "content": "第三个是舞蹈→第二个应歌曲"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "op": "insertAfter",
+      "blockId": "xingshi-c5-p3-q05",
+      "blocks": [
+        {
+          "id": "xingshi-c5-p3-sd01",
+          "type": "step-drill",
+          "title": "跟做：代入验证综合（5 步）",
+          "intro": [
+            [
+              {
+                "text": "问“可能”找不冲突，问“不可能”找前真后假；每步只查一条链。"
+              }
+            ]
+          ],
+          "steps": [
+            {
+              "id": "s1",
+              "prompt": "q01：发展会展→软硬件基础；设施完备+交通理想=硬件基础。哪项不可能？",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "甲有硬件基础，却发展不好会展。",
+                  "note": "可能。"
+                },
+                {
+                  "key": "B",
+                  "text": "乙提升公共服务，吸引高质量会展。",
+                  "note": "可能。"
+                },
+                {
+                  "key": "C",
+                  "text": "丙会展发达，但设施老化。",
+                  "note": "可能并存。"
+                },
+                {
+                  "key": "D",
+                  "text": "丁设施完备、交通理想，却未具备硬件基础。",
+                  "note": "自相矛盾。"
+                }
+              ],
+              "answer": "D",
+              "explanation": [
+                [
+                  {
+                    "text": "设施完备+交通理想就是硬件基础；D 同时肯定又否定，直接矛盾。"
+                  }
+                ]
+              ]
+            },
+            {
+              "id": "s2",
+              "prompt": "q02：乙→甲；丙→非乙；丙必去；甲或乙→丁。哪项可能正确？",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "乙、丙去。",
+                  "note": "丙去→乙不去。"
+                },
+                {
+                  "key": "B",
+                  "text": "甲一个人去。",
+                  "note": "丙必去。"
+                },
+                {
+                  "key": "C",
+                  "text": "甲、丙、丁去。",
+                  "note": "丙去、乙不去、甲去、丁去。"
+                },
+                {
+                  "key": "D",
+                  "text": "四人都去。",
+                  "note": "乙丙冲突。"
+                }
+              ],
+              "answer": "C",
+              "explanation": [
+                [
+                  {
+                    "text": "丙必去→乙不去；乙不去使乙→甲自动成立；甲去→丁去。C 可行。"
+                  }
+                ]
+              ]
+            },
+            {
+              "id": "s3",
+              "prompt": "q03：4 人 2 正 2 副。（1）甲或乙之一正→丁正；（2）甲或乙之一副→丙副；（3）丁正→丙正。哪项可能为真？",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "甲、乙均正。",
+                  "note": "前件不成立，丙丁副，可行。"
+                },
+                {
+                  "key": "B",
+                  "text": "乙、丙均正。",
+                  "note": "甲副→丙副，冲突。"
+                },
+                {
+                  "key": "C",
+                  "text": "甲、丙均正。",
+                  "note": "乙副→丙副，冲突。"
+                },
+                {
+                  "key": "D",
+                  "text": "乙、丁均正。",
+                  "note": "甲副→丙副，冲突。"
+                }
+              ],
+              "answer": "A",
+              "explanation": [
+                [
+                  {
+                    "text": "甲乙都正，条件（1）（2）前件都不成立，丙丁都副，满足 2 正 2 副。"
+                  }
+                ]
+              ]
+            },
+            {
+              "id": "s4",
+              "prompt": "q04：2 位七年级 + 1 位八年级，科目各不相同。七年级甲语文、乙数学、丙英语；八年级丁数学、戊历史、己语文。哪组满足？",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "甲、己、戊。",
+                  "note": "语文重复。"
+                },
+                {
+                  "key": "B",
+                  "text": "甲、乙、己。",
+                  "note": "语文重复。"
+                },
+                {
+                  "key": "C",
+                  "text": "乙、丙、戊。",
+                  "note": "数学/英语/历史，二七年级+一八年级。"
+                },
+                {
+                  "key": "D",
+                  "text": "乙、丙、丁。",
+                  "note": "数学重复。"
+                }
+              ],
+              "answer": "C",
+              "explanation": [
+                [
+                  {
+                    "text": "C 满足 2 位七年级（乙、丙）+1 位八年级（戊），且三科不同。"
+                  }
+                ]
+              ]
+            },
+            {
+              "id": "s5",
+              "prompt": "q05：三个节目相邻不同类。（1）一小品→二舞蹈；（2）二歌曲→一舞蹈；（3）三小品或舞蹈→二歌曲。哪项次序可能？",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "小品、舞蹈、舞蹈。",
+                  "note": "二、三同类。"
+                },
+                {
+                  "key": "B",
+                  "text": "小品、歌曲、舞蹈。",
+                  "note": "违反（1）。"
+                },
+                {
+                  "key": "C",
+                  "text": "歌曲、小品、舞蹈。",
+                  "note": "违反（3）。"
+                },
+                {
+                  "key": "D",
+                  "text": "舞蹈、小品、歌曲。",
+                  "note": "三条前件都假，全部通过。"
+                }
+              ],
+              "answer": "D",
+              "explanation": [
+                [
+                  {
+                    "text": "D 相邻不同类；（1）（2）（3）前件都不成立，全部满足。"
+                  }
+                ]
+              ]
+            }
+          ],
+          "summary": [
+            [
+              {
+                "text": "综合代入：可能找不冲突，不可能找前真后假；复合条件和名额都要拆开查。"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "xingshi-c5-p3-map01",
+          "type": "card-grid",
+          "title": "第 5 章代入验证地图",
+          "columns": 2,
+          "cards": [
+            {
+              "id": "map-false",
+              "title": "箭头为假",
+              "points": [
+                [
+                  {
+                    "text": "A→B 假 = A 真且 B 假"
+                  }
+                ],
+                [
+                  {
+                    "text": "前件假/后件真都不算"
+                  }
+                ]
+              ]
+            },
+            {
+              "id": "map-and",
+              "title": "且命题",
+              "points": [
+                [
+                  {
+                    "text": "A→(B且C) 假"
+                  }
+                ],
+                [
+                  {
+                    "text": "A 真且 B/C 一个假"
+                  }
+                ]
+              ]
+            },
+            {
+              "id": "map-or",
+              "title": "或命题",
+              "points": [
+                [
+                  {
+                    "text": "A→(B或C) 假"
+                  }
+                ],
+                [
+                  {
+                    "text": "A 真且 B/C 都假"
+                  }
+                ]
+              ]
+            },
+            {
+              "id": "map-possible",
+              "title": "问可能",
+              "points": [
+                [
+                  {
+                    "text": "逐项代入"
+                  }
+                ],
+                [
+                  {
+                    "text": "排除三个冲突项"
+                  }
+                ]
+              ]
+            },
+            {
+              "id": "map-impossible",
+              "title": "问不可能",
+              "points": [
+                [
+                  {
+                    "text": "找前真后假"
+                  }
+                ],
+                [
+                  {
+                    "text": "或名额超限"
+                  }
+                ]
+              ]
+            },
+            {
+              "id": "map-chain",
+              "title": "串联",
+              "points": [
+                [
+                  {
+                    "text": "多条箭头连起来"
+                  }
+                ],
+                [
+                  {
+                    "text": "推出矛盾则前件假"
+                  }
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "id": "xingshi-c5-p3-cta01",
+          "type": "cta-panel",
+          "title": "下一章：真话假话",
+          "content": [
+            [
+              {
+                "text": "第 5 章用“前真后假”做代入验证；第 6 章开始数真话名额，先找矛盾关系，再看谁占真话/假话名额。"
+              }
+            ]
+          ],
+          "actions": [
+            {
+              "label": "进入第 6 章",
+              "targetPageId": "xingshi-c6-p1"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "op": "navInsert",
+      "after": "xingshi-c5-p3-nav-how",
+      "item": {
+        "id": "xingshi-c5-p3-nav-sc",
+        "label": "来源对照",
+        "targetBlockId": "xingshi-c5-p3-sc01"
+      }
+    },
+    {
+      "op": "navInsert",
+      "after": "xingshi-c5-p3-nav-sc",
+      "item": {
+        "id": "xingshi-c5-p3-nav-table",
+        "label": "综合三查",
+        "targetBlockId": "xingshi-c5-p3-table01"
+      }
+    },
+    {
+      "op": "navInsert",
+      "after": "xingshi-c5-p3-nav-summary",
+      "item": {
+        "id": "xingshi-c5-p3-nav-drill",
+        "label": "综合推演",
+        "targetBlockId": "xingshi-c5-p3-sd01"
+      }
+    },
+    {
+      "op": "navInsert",
+      "after": "xingshi-c5-p3-nav-drill",
+      "item": {
+        "id": "xingshi-c5-p3-nav-map",
+        "label": "第 5 章地图",
+        "targetBlockId": "xingshi-c5-p3-map01"
+      }
+    }
+  ]
+}
