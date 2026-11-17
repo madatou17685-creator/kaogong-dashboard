@@ -18,12 +18,14 @@ import type { TutorialLearningBlock } from "@/lib/tutorial-learning";
  * 阅读器外壳（T9.3 / M15.4）
  *
  * 布局（任务书 §8.8 的可读性优先变体）：
- *   ≥1536  目录 220px | 正文 max 860px | 小节导航 180px
- *   ≥1024  目录 + 正文；小节导航放正文下方
+ *   ≥1536  目录 260px | 正文 max 860px | 小节导航 180px
+ *   ≥1280  目录 260px + 正文；小节导航放正文下方
+ *   ≥1024  目录 220px + 正文；小节导航放正文下方
  *   <1024  正文；目录收进移动抽屉，小节导航放正文下方
  *
- * 右栏不在 1280–1535 出现：三栏会把这个区间的正文压到 616–800px；
- * 正文列 max-w-860 居中，宽屏不把行宽拉到 1000px 以上。
+ * 1280 起目录加宽到 260px：220px 下 16 字 CJK 标题必然折行（实测 194px
+ * 可用宽度，标题 171.8px + 页码/状态列）。正文仍以 max-w-860 封顶；
+ * 右栏只在 ≥1536 出现，避免三栏把中间正文压到 616–800px。
  */
 export function ReaderShell({
   index,
@@ -58,8 +60,8 @@ export function ReaderShell({
   children: ReactNode;
 }) {
   const gridClass = compactOutline
-    ? "reader-grid grid min-w-0 gap-6 lg:grid-cols-1 xl:grid-cols-[220px_minmax(0,1fr)] 2xl:grid-cols-[220px_minmax(0,1fr)_180px] 2xl:gap-3"
-    : "reader-grid grid min-w-0 gap-6 lg:grid-cols-[220px_minmax(0,1fr)] 2xl:grid-cols-[220px_minmax(0,1fr)_180px] 2xl:gap-3";
+    ? "reader-grid grid min-w-0 gap-6 lg:grid-cols-1 xl:grid-cols-[260px_minmax(0,1fr)] 2xl:grid-cols-[260px_minmax(0,1fr)_180px] 2xl:gap-3"
+    : "reader-grid grid min-w-0 gap-6 lg:grid-cols-[220px_minmax(0,1fr)] xl:grid-cols-[260px_minmax(0,1fr)] 2xl:grid-cols-[260px_minmax(0,1fr)_180px] 2xl:gap-3";
   return (
     <div className={gridClass}>
       <aside

@@ -7,6 +7,7 @@ import { cn } from "@/lib/cn";
 import type { TutorialIndex, TutorialIndexPage } from "@kg/tutorial";
 import {
   buildTutorialOutlineGroups,
+  countOutlineReadPages,
   type OutlineChapterBadge,
 } from "@/lib/tutorial-outline-groups";
 import { useTutorialProgress } from "@/components/tutorial/use-tutorial-progress";
@@ -24,13 +25,15 @@ function badgeTitle(badges: OutlineChapterBadge[]): string {
 }
 
 /**
- * 教程目录（T9.8）
+ * 教程目录（T9.8 / M40.5）
  *
- * - 只列实际已导入的页；缺失页不显示
- * - 有 toc 层级时按「箭 / 章」分组，当前组默认展开
- * - 已浏览：小圆点；书签：星标
- * - 章节 badge 由 RSC 查询后传入，客户端不查库
- * - 目录卡内部可滚；切页把当前项滚进可视区
+ * - 表头是纸质目录的「已读进度」：sticky，滚长目录时不丢上下文。
+ * - 章节行宋体 14px + 已读 x/y；只有展开章显示「最弱考点 + 正确率 + n」。
+ * - 页行无衬线 12.5px；箭头与全局页码共用 20px 标记列，标题从同一 x 起排。
+ * - 已读点/书签星收进固定尾槽，不再上下堆叠。
+ * - 只列实际已导入的页；缺失页不显示。
+ * - 章节 badge 由 RSC 查询后传入，客户端不查库。
+ * - 目录卡内部可滚；切页把当前项滚进可视区（扣掉 sticky 表头高度）。
  */
 export function Outline({
   index,
@@ -38,19 +41,24 @@ export function Outline({
   basePath,
   chapterBadges = {},
   className,
+  variant = "card",
 }: {
   index: TutorialIndex;
   currentPageId: string;
   basePath: string;
   chapterBadges?: Record<string, OutlineChapterBadge[]>;
   className?: string;
+  /** drawer：移动抽屉已自带「教程目录」标题，表头只留已读进度。 */
+  variant?: "card" | "drawer";
 }) {
   const { ready, progress } = useTutorialProgress();
   const listRef = useRef<HTMLOListElement | null>(null);
+  const headerRef = useRef<HTMLDivElement | null>(null);
   const lastScrolledRef = useRef<string | null>(null);
   const outlinePosition = new Map(
     index.outlinePages.map((page, position) => [page.id, position + 1]),
   );
+  const isDrawer = variant === "drawer";
 
   const hasHierarchy = index.toc.some(
     (node) => (node.children?.length ?? 0) > 0,
@@ -94,24 +102,33 @@ export function Outline({
     }
     if (!scroller) return;
 
+    const headerHeight = headerRef.current?.offsetHeight ?? 0;
     const activeRect = active.getBoundingClientRect();
     const scrollerRect = scroller.getBoundingClientRect();
-    if (
-      activeRect.top < scrollerRect.top ||
-      activeRect.bottom > scrollerRect.bottom
-    ) {
-      scroller.scrollTop += activeRect.top - scrollerRect.top - 8;
+    const top = scrollerRect.top + headerHeight;
+    if (activeRect.top < top || activeRect.bottom > scrollerRect.bottom) {
+      scroller.scrollTop += activeRect.top - top - 8;
     }
     lastScrolledRef.current = currentPageId;
   }, [currentPageId, openGroups]);
+
+  const totalRead = ready
+    ? countOutlineReadPages(index.pages, progress.pages)
+    : 0;
+  const readPercent =
+    ready && index.pages.length > 0
+      ? Math.min(100, Math.round((totalRead / index.pages.length) * 100))
+      : 0;
 
   const renderPageLink = (page: TutorialIndexPage, showBadge = false) => {
     const active = page.id === currentPageId;
     const read = ready && Boolean(progress.pages[page.id]);
     const bookmarked = ready && progress.bookmarks.includes(page.id);
-    const badges = [...(chapterBadges[page.id] ?? [])].sort(
-      (a, b) => a.accuracy - b.accuracy,
-    );
+    const badges = showBadge
+      ? [...(chapterBadges[page.id] ?? [])].sort(
+          (a, b) => a.accuracy - b.accuracy,
+        )
+      : [];
     const weakest = badges[0];
 
     return (
@@ -120,52 +137,59 @@ export function Outline({
         prefetch={false}
         aria-current={active ? "page" : undefined}
         className={cn(
-          "tap-control flex items-start gap-2 rounded-[2px] px-2 py-1.5 text-xs leading-5 transition-colors",
+          "tap-control relative flex items-start gap-1 rounded-[2px] py-1.5 pl-0.5 pr-1 text-xs leading-5 transition-colors",
           active
             ? "bg-mark-soft text-ink"
-            : "text-muted hover:bg-surface-2 hover:text-ink",
+            : "text-muted hover:bg-ink/5 hover:text-ink",
         )}
       >
+        {active ? (
+          <span
+            className="absolute left-0 top-1/2 h-6 w-px -translate-y-1/2 rounded-full bg-mark"
+            aria-hidden
+          />
+        ) : null}
         <span
           className={cn(
-            "w-6 shrink-0 text-right num",
+            "w-5 shrink-0 text-right font-mono text-2xs leading-5 num",
             active ? "text-mark" : "text-subtle",
           )}
         >
           {outlinePosition.get(page.id) ?? "—"}
         </span>
-        <span className="min-w-0 flex-1">
+        <span className="min-w-0 flex-1 text-[12.5px] leading-5">
           <span className="block break-words">{page.title}</span>
-          {(showBadge || !hasHierarchy) && weakest ? (
+          {weakest ? (
             <span
-              className="mt-0.5 flex flex-wrap items-center gap-1 text-2xs leading-4 text-subtle"
+              className="mt-0.5 flex flex-wrap items-baseline gap-x-1 text-2xs leading-4 text-subtle"
               title={badgeTitle(badges)}
             >
-              <span className="max-w-full truncate text-muted">
+              <span>最弱</span>
+              <span className="min-w-0 truncate text-muted">
                 {weakest.label}
               </span>
-              <span className="num">
+              <span className="num text-ink">
                 {weakest.accuracy.toFixed(1)}%
               </span>
-              {badges.length > 1 ? (
-                <span>+{badges.length - 1}</span>
-              ) : null}
+              <span className="num">· n={weakest.n}</span>
             </span>
           ) : null}
         </span>
-        {bookmarked ? (
-          <Star
-            className="mt-1 size-3 shrink-0 fill-warning text-warning"
-            aria-label="已书签"
-          />
-        ) : null}
-        {read ? (
-          <span
-            className="mt-1.5 size-1.5 shrink-0 rounded-full bg-positive"
-            title="已浏览"
-            aria-label="已浏览"
-          />
-        ) : null}
+        <span className="flex w-5 shrink-0 items-center justify-end gap-0.5 pt-1">
+          {bookmarked ? (
+            <Star
+              className="size-3 shrink-0 fill-warning text-warning"
+              aria-label="已书签"
+            />
+          ) : null}
+          {read ? (
+            <span
+              className="size-1.5 shrink-0 rounded-full bg-positive"
+              title="已浏览"
+              aria-label="已浏览"
+            />
+          ) : null}
+        </span>
       </Link>
     );
   };
@@ -181,11 +205,35 @@ export function Outline({
 
   return (
     <nav aria-label="教程目录" className={cn("space-y-2", className)}>
-      <div className="flex items-baseline justify-between gap-2">
-        <h2 className="text-xs font-semibold text-ink">目录</h2>
-        <span className="text-xs num text-subtle">
-          {index.pages.length}/{index.totalOutlinePages} 页
-        </span>
+      <div
+        ref={headerRef}
+        className={cn(
+          "sticky -top-3 z-10 -mx-3 -mt-3 px-3 pb-2.5 pt-3",
+          isDrawer ? "bg-canvas" : "bg-surface",
+        )}
+      >
+        <div className="flex items-baseline justify-between gap-2">
+          <h2 className="text-xs font-semibold text-ink">
+            {isDrawer ? "已读" : "目录"}
+          </h2>
+          <span className="font-mono text-2xs num text-subtle">
+            {isDrawer ? null : "已读 "}
+            <span className={ready ? "text-ink" : undefined}>
+              {ready ? totalRead : "—"}
+            </span>
+            {" / "}
+            {index.pages.length}
+          </span>
+        </div>
+        <div
+          className="mt-2 h-1 overflow-hidden rounded-full bg-surface-3"
+          aria-hidden
+        >
+          <span
+            className="block h-full rounded-full bg-mark transition-[width] duration-200 ease-out motion-reduce:transition-none"
+            style={{ width: `${readPercent}%` }}
+          />
+        </div>
       </div>
 
       <ol ref={listRef} className="space-y-0.5">
@@ -196,16 +244,17 @@ export function Outline({
                 (page) => page.id === currentPageId,
               );
               const weakest = group.badges[0];
-              const readCount = ready
-                ? group.pages.filter((page) => Boolean(progress.pages[page.id]))
-                    .length
+              const groupRead = ready
+                ? countOutlineReadPages(group.pages, progress.pages)
                 : 0;
+              const complete =
+                ready && groupRead > 0 && groupRead === group.pages.length;
 
               // 单页章节不再套一层组头，直接显示页面本身。
               if (group.pages.length === 1) {
                 return (
                   <li key={group.id}>
-                    {renderPageLink(group.pages[0]!, true)}
+                    {renderPageLink(group.pages[0]!, containsCurrent)}
                   </li>
                 );
               }
@@ -217,49 +266,56 @@ export function Outline({
                     aria-expanded={open}
                     onClick={() => toggleGroup(group.id)}
                     className={cn(
-                      "flex w-full items-start gap-1.5 rounded-[2px] px-2 py-1.5 text-left text-xs leading-5 transition-colors",
-                      containsCurrent
+                      "tap-control flex w-full items-start gap-1 rounded-[2px] py-1.5 pl-0.5 pr-1 text-left transition-colors",
+                      open || containsCurrent
                         ? "text-ink"
-                        : "text-muted hover:bg-surface-2 hover:text-ink",
+                        : "text-muted hover:bg-ink/5 hover:text-ink",
                     )}
                   >
-                    <ChevronRight
-                      className={cn(
-                        "mt-1 size-3 shrink-0 text-subtle transition-transform motion-reduce:transition-none",
-                        open ? "rotate-90" : "",
-                      )}
-                      aria-hidden
-                    />
+                    <span className="flex w-5 shrink-0 justify-center pt-1">
+                      <ChevronRight
+                        className={cn(
+                          "size-3 text-subtle transition-transform motion-reduce:transition-none",
+                          open ? "rotate-90" : "",
+                        )}
+                        aria-hidden
+                      />
+                    </span>
                     <span className="min-w-0 flex-1">
-                      <span className="block break-words font-medium">
-                        {group.title}
-                      </span>
-                      <span className="mt-0.5 block text-2xs num text-subtle">
-                        {ready
-                          ? `已浏览 ${readCount}/${group.pages.length}`
-                          : "已浏览 —"}
-                      </span>
-                      {weakest ? (
+                      <span className="flex items-baseline justify-between gap-2">
+                        <span className="min-w-0 break-words font-display text-sm leading-5">
+                          {group.title}
+                        </span>
                         <span
-                          className="mt-0.5 flex flex-wrap items-center gap-1 text-2xs leading-4 text-subtle"
+                          className={cn(
+                            "shrink-0 font-mono text-2xs leading-5 num",
+                            complete ? "text-positive" : "text-subtle",
+                          )}
+                        >
+                          <span className="sr-only">已浏览 </span>
+                          {ready ? `${groupRead}/${group.pages.length}` : "—"}
+                        </span>
+                      </span>
+                      {open && weakest ? (
+                        <span
+                          className="mt-0.5 flex flex-wrap items-baseline gap-x-1 text-2xs leading-4 text-subtle"
                           title={badgeTitle(group.badges)}
                         >
-                          <span className="max-w-full truncate text-muted">
+                          <span>最弱</span>
+                          <span className="min-w-0 truncate text-muted">
                             {weakest.label}
                           </span>
-                          <span className="num">
+                          <span className="num text-ink">
                             {weakest.accuracy.toFixed(1)}%
                           </span>
-                          {group.badges.length > 1 ? (
-                            <span>+{group.badges.length - 1}</span>
-                          ) : null}
+                          <span className="num">· n={weakest.n}</span>
                         </span>
                       ) : null}
                     </span>
                   </button>
 
                   {open ? (
-                    <ol className="mt-0.5 space-y-0.5">
+                    <ol className="ml-3 mt-0.5 space-y-0.5 border-l border-line pl-1">
                       {group.pages.map((page) => (
                         <li key={page.id}>{renderPageLink(page)}</li>
                       ))}
@@ -269,7 +325,9 @@ export function Outline({
               );
             })
           : index.pages.map((page) => (
-              <li key={page.id}>{renderPageLink(page)}</li>
+              <li key={page.id}>
+                {renderPageLink(page, page.id === currentPageId)}
+              </li>
             ))}
       </ol>
 
@@ -277,6 +335,9 @@ export function Outline({
         <summary className="cursor-pointer select-none text-muted hover:text-ink">
           内容信息
         </summary>
+        <p className="mt-1 font-mono num">
+          已导入 {index.pages.length} / {index.totalOutlinePages} 页
+        </p>
         <p className="mt-1">
           {basePath === "/tutorials/ziliaofenxi"
             ? "只显示已导入页面；全量抓取：npm run tutorial:import -- --all"

@@ -21,6 +21,23 @@ export interface TutorialOutlineGroup {
   badges: OutlineChapterBadge[];
 }
 
+/**
+ * 目录已读计数：只统计实际已导入的页。
+ *
+ * localStorage 可能留着已删除/未导入页的记录，不能直接数 key，
+ * 否则表头的「已读 x / y」会超过分母。
+ */
+export function countOutlineReadPages(
+  pages: readonly Pick<TutorialIndexPage, "id">[],
+  readPages: Readonly<Record<string, unknown>>,
+): number {
+  let count = 0;
+  for (const page of pages) {
+    if (readPages[page.id]) count += 1;
+  }
+  return count;
+}
+
 function collectPageIds(node: RawTocNode, into: string[] = []): string[] {
   if (node.pageId) into.push(node.pageId);
   for (const child of node.children ?? []) collectPageIds(child, into);

@@ -156,6 +156,7 @@ export function MobileOutlineDrawer({
                     currentPageId={currentPageId}
                     basePath={basePath}
                     chapterBadges={chapterBadges}
+                    variant="drawer"
                   />
                 </div>
               </aside>

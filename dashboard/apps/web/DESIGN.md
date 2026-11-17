@@ -238,11 +238,11 @@ components:
 
 ## Layout
 
-- 内容最大宽度 **1360px**；桌面主区左右留白 40px；侧栏 236px（收起 64px）。
+- 内容最大宽度 **1360px**；桌面主区左右留白 40px；侧栏 236px（收起 64px）。侧栏分组之间 1px 装订线；桌面行高 40px，粗指针 ≥44px；收起/展开控件在侧栏底部 colophon，不在顶栏。
 - 总览：12 列评分行 = 报告卡 4 + 折算卡 4 + 今日条目 4；折算构成在评分行下方全宽展开，不拉伸评分卡。手机先今日条目，再双分。
 - 教程：续学索引卡 + 4 个模块分组；`sm:grid-cols-2`，单课与奇数分组最后一张跨两列并在内部两栏排布。
 - 申论：省份切换 → 下一步索引卡 → 真实进度 → 学习路径 → 考情卡（浙江）→ 题型目录 → 大作文 → 当前整卷 → 方法论 → 待改进/计划/错题本。
-- 阅读器：≥1536 目录 220px / 正文 max 860px / 页内导航 180px；1024–1535 目录 + 正文；<1024 单栏 + 移动底栏。正文行宽不随宽屏无限拉长。
+- 阅读器：≥1536 目录 260px / 正文 max 860px / 页内导航 180px；1280–1535 目录 260px + 正文；1024–1279 目录 220px + 正文；<1024 单栏 + 移动底栏。260px 让 16 字级 CJK 标题在目录里保持单行；正文行宽不随宽屏无限拉长。
 - 间距采用 4px 基数：区块 24–32px，卡片内 20px，列表行 12–16px。
 - 移动端：侧栏收进抽屉；页面标题 30px；主操作可全宽；不横向溢出。
 
@@ -290,9 +290,9 @@ components:
 - Progress：4px 轨道；accent 普通数据，mark 当前路径，positive/warning 语义状态。
 
 ### Reader
-- `ReaderShell`：目录卡 2px、正文 max 860px、右栏 180px；目录/正文/页内导航的断点与行为不变。
+- `ReaderShell`：目录卡 2px、正文 max 860px、右栏 180px；目录/正文/页内导航的断点与交互不变（目录列宽见 Layout）。
 - `ReaderToolbar`：左侧 mono folio（移动端短码，sm+ 全名），右侧目录/搜索/书签/更多；active 用 mark，书签 warning；更多面板 2px、实色、Portal、焦点锁、Esc、焦点回归。
-- `Outline` / `SectionRail`：当前页/当前小节用 mark-soft + mark；已读 positive，书签 warning；滚动定位、scrollspy、抑制逻辑不变。
+- `Outline` / `SectionRail`：目录表头 sticky，显示已读 x/y + 4px 进度条；章节行宋体 14px、页行无衬线 12.5px；箭头与全局页码共用 20px 标记列；折叠章只显示标题 + 已读，展开章才显示最弱考点（含 n）；当前页用 mark-soft + 1px mark 书脊，已读 positive，书签 warning；滚动定位（扣 sticky 表头）、scrollspy、抑制逻辑不变。
 - `ReaderMobileBar`：实色 surface，4×48px，safe-area；目录/答题卡/上一页/下一页；批注编辑与禅模式隐藏规则不变。
 - 阅读正文：无衬线 15px/1.85，字号缩放 `--reader-scale`；页面标题、SectionHeading、BlockHeading 使用宋体；阅读器内联导航仍是普通 accent 链接。
 

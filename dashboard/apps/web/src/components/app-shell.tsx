@@ -94,6 +94,50 @@ function LocalOnly() {
   );
 }
 
+/** 侧栏底部：版本说明 + 收起/展开；把顶栏的收起控件放回它所属的地方。 */
+function SidebarFooter({
+  collapsed,
+  onToggle,
+}: {
+  collapsed: boolean;
+  onToggle: () => void;
+}) {
+  const label = collapsed ? "展开侧边栏" : "收起侧边栏";
+  return (
+    <div className="border-t border-line px-4 py-2">
+      <div
+        className={cn(
+          "flex items-center gap-2",
+          collapsed ? "justify-center" : "justify-between",
+        )}
+      >
+        {collapsed ? null : (
+          <p className="flex items-center gap-2 text-2xs text-shell-muted">
+            <span className="size-1.5 rounded-full bg-positive" aria-hidden />
+            卷 2026 · 仅本机
+          </p>
+        )}
+        <button
+          type="button"
+          onClick={onToggle}
+          aria-label={label}
+          aria-expanded={!collapsed}
+          aria-controls="desktop-sidebar"
+          aria-keyshortcuts="["
+          title={`${label}（[）`}
+          className="tap-control inline-flex size-10 shrink-0 items-center justify-center rounded-control text-shell-muted transition-colors hover:bg-ink/5 hover:text-shell-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-mark"
+        >
+          {collapsed ? (
+            <PanelLeftOpen className="size-4" aria-hidden />
+          ) : (
+            <PanelLeftClose className="size-4" aria-hidden />
+          )}
+        </button>
+      </div>
+    </div>
+  );
+}
+
 function NavItems({
   pathname,
   collapsed = false,
@@ -112,7 +156,13 @@ function NavItems({
       aria-label="主导航"
     >
       {NAV_GROUPS.map((group, groupIndex) => (
-        <div key={group.label} className={cn(groupIndex > 0 && "pt-3")}>
+        <div
+          key={group.label}
+          className={cn(
+            groupIndex > 0 &&
+              (collapsed ? "pt-3" : "mt-3 border-t border-line pt-3"),
+          )}
+        >
           {collapsed ? (
             groupIndex > 0 ? (
               <div className="mx-2 mb-2 h-px bg-line" aria-hidden />
@@ -137,17 +187,17 @@ function NavItems({
                   aria-current={active ? "page" : undefined}
                   title={collapsed ? item.label : undefined}
                   className={cn(
-                    "relative flex min-h-11 items-center rounded-control text-sm transition-colors duration-150",
+                    "tap-control relative flex min-h-10 items-center rounded-control text-sm transition-colors duration-150",
                     "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-mark",
                     collapsed ? "justify-center px-0" : "gap-3 px-3",
                     active
                       ? "bg-mark-soft text-shell-ink"
-                      : "text-shell-muted hover:bg-mark-soft/60 hover:text-shell-ink",
+                      : "text-shell-muted hover:bg-ink/5 hover:text-shell-ink",
                   )}
                 >
                   {active ? (
                     <span
-                      className="absolute left-0 top-1/2 h-5 w-0.5 -translate-y-1/2 rounded-full bg-mark"
+                      className="absolute left-0 top-1/2 h-6 w-px -translate-y-1/2 rounded-full bg-mark"
                       aria-hidden
                     />
                   ) : null}
@@ -333,7 +383,10 @@ export function AppShell({
       >
         <Brand collapsed={sidebarCollapsed} />
         <NavItems pathname={pathname} collapsed={sidebarCollapsed} />
-        {sidebarCollapsed ? null : <LocalOnly />}
+        <SidebarFooter
+          collapsed={sidebarCollapsed}
+          onToggle={() => setSidebarCollapsed((value) => !value)}
+        />
       </aside>
 
       <div className="flex min-w-0 flex-1 flex-col">
@@ -351,25 +404,6 @@ export function AppShell({
             className="inline-flex size-11 shrink-0 items-center justify-center rounded-control border border-line bg-surface text-muted transition-colors hover:text-ink lg:hidden"
           >
             <Menu className="size-4" aria-hidden />
-          </button>
-
-          <button
-            type="button"
-            onClick={() => setSidebarCollapsed((value) => !value)}
-            aria-label={sidebarCollapsed ? "展开侧边栏" : "收起侧边栏"}
-            aria-expanded={!sidebarCollapsed}
-            aria-controls="desktop-sidebar"
-            aria-keyshortcuts="["
-            title={
-              sidebarCollapsed ? "展开侧边栏（[）" : "收起侧边栏（[）"
-            }
-            className="hidden size-10 shrink-0 items-center justify-center rounded-control border border-line bg-surface text-muted transition-colors hover:text-ink lg:inline-flex"
-          >
-            {sidebarCollapsed ? (
-              <PanelLeftOpen className="size-4" aria-hidden />
-            ) : (
-              <PanelLeftClose className="size-4" aria-hidden />
-            )}
           </button>
 
           <div className="min-w-0 flex-1">{topbarMeta}</div>
