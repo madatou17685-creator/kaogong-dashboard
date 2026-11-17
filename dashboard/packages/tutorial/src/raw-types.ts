@@ -391,6 +391,59 @@ export interface RawArgumentSortBlock extends RawBlockBase {
 }
 
 // ---------------------------------------------------------------------------
+// 精读增强（M41）
+// ---------------------------------------------------------------------------
+
+/** 来源类型：primary = 本教程主源（薛睿）；secondary = 后续引入的对照来源 */
+export type RawSourceKind = "primary" | "secondary";
+
+export interface RawSourceQuote {
+  sourceName: string;
+  sourceKind: RawSourceKind;
+  /** PDF 顺序页，与 pdf-page.pageNumber 同一口径 */
+  page: number;
+  /** 短摘录；校验上限 80 字，建议 ≤60 字 */
+  text: string | RawRichParagraph;
+  /** 这句话在原稿里的作用 / 上下文 */
+  note?: string | RawRichParagraph;
+}
+
+/** 来源对照：左「原稿怎么说」，右「本站怎么讲」 */
+export interface RawSourceCompareBlock extends RawBlockBase {
+  type: "source-compare";
+  title?: string;
+  quotes: RawSourceQuote[];
+  ourReading: RawRichParagraphs;
+  /** 本站补充、差异或纠错；没有就不写 */
+  difference?: RawRichParagraphs;
+  /** 指向本页 pdf-page 块，用于「查看原稿」锚点 */
+  sourceBlockId?: string;
+}
+
+export interface RawStepDrillOption {
+  key: string;
+  text: string | RawRichParagraph;
+  note?: string | RawRichParagraph;
+}
+
+export interface RawStepDrillStep {
+  id: string;
+  prompt: string | RawRichParagraph;
+  options: RawStepDrillOption[];
+  answer: string;
+  explanation: RawRichParagraphs;
+}
+
+/** 分步推演：把原稿的多问链条拆成逐步小问，逐步解锁 */
+export interface RawStepDrillBlock extends RawBlockBase {
+  type: "step-drill";
+  title?: string;
+  intro?: RawRichParagraphs;
+  steps: RawStepDrillStep[];
+  summary?: RawRichParagraphs;
+}
+
+// ---------------------------------------------------------------------------
 // 申论（M18.1）
 // ---------------------------------------------------------------------------
 
@@ -644,7 +697,7 @@ export interface RawUnknownBlock extends RawBlockBase {
 
 export type RawBlock = RawKnownBlock | RawUnknownBlock;
 
-/** 26 种已知块（不含未知兜底）；申论块在 M18.1 / M19.2 / M19.5 / M23.1 加入 */
+/** 28 种已知块（不含未知兜底）；申论块在 M18.1 / M19.2 / M19.5 / M23.1 加入 */
 export type RawKnownBlock =
   | RawProseBlock
   | RawSectionHeadingBlock
@@ -664,6 +717,8 @@ export type RawKnownBlock =
   | RawExampleRevealBlock
   | RawArgumentStructureBlock
   | RawArgumentSortBlock
+  | RawSourceCompareBlock
+  | RawStepDrillBlock
   | RawShenlunMaterialBlock
   | RawShenlunPracticeBlock
   | RawShenlunReviewBlock
