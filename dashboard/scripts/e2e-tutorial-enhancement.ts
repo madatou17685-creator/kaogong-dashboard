@@ -103,6 +103,30 @@ const DRILL_PAGES: DrillSpec[] = [
     firstAnswer: "E",
   },
   {
+    key: "lunzheng-c3-p22",
+    path: "/tutorials/lunzheng/lunzheng-c3-p22",
+    progressKey: "kg:tutorial:v1:lunzheng",
+    firstAnswer: "D",
+  },
+  {
+    key: "lunzheng-c3-p25",
+    path: "/tutorials/lunzheng/lunzheng-c3-p25",
+    progressKey: "kg:tutorial:v1:lunzheng",
+    firstAnswer: "C",
+  },
+  {
+    key: "lunzheng-c3-p29",
+    path: "/tutorials/lunzheng/lunzheng-c3-p29",
+    progressKey: "kg:tutorial:v1:lunzheng",
+    firstAnswer: "B",
+  },
+  {
+    key: "xingshi-c4-p1",
+    path: "/tutorials/xingshi/xingshi-c4-p1",
+    progressKey: "kg:tutorial:v1:xingshi",
+    firstAnswer: "B",
+  },
+  {
     key: "yanyu-c1-p1",
     path: "/tutorials/yanyu/yanyu-c1-p1",
     progressKey: "kg:tutorial:v1:yanyu",
