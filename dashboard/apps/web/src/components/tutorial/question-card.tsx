@@ -43,6 +43,13 @@ import {
 } from "@/lib/tutorial-learning";
 import { canRevealShenlunSelfTestAnalysis } from "@/lib/shenlun-review-layout";
 import { cn } from "@/lib/cn";
+
+/** 题卡来源标签去掉冗余的“· 原稿 p.N”；回源按钮会单独显示页码 */
+function sourceLabelWithoutPage(source: string | undefined): string | undefined {
+  return source
+    ?.replace(/\s*·\s*原稿\s*p{1,2}\.?\s*\d{1,3}\s*$/u, "")
+    .trim();
+}
 import { clampMaxWidth } from "@/lib/media";
 
 /**
@@ -341,7 +348,7 @@ export function QuestionCard({
           <div className="min-w-0">
             <p className="flex flex-wrap items-center gap-1.5 text-xs text-subtle">
               <span>
-                {block.source ?? "例题"}
+                {sourceLabelWithoutPage(block.source) ?? "例题"}
                 {block.isRealQuestion ? " · 真题" : ""}
               </span>
               <SourceJump source={block.source} />
