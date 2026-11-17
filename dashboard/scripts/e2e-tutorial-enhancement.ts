@@ -84,6 +84,42 @@ const DRILL_PAGES: DrillSpec[] = [
     progressKey: "kg:tutorial:v1:lunzheng",
     firstAnswer: "D",
   },
+  {
+    key: "lunzheng-c3-p9",
+    path: "/tutorials/lunzheng/lunzheng-c3-p9",
+    progressKey: "kg:tutorial:v1:lunzheng",
+    firstAnswer: "B",
+  },
+  {
+    key: "lunzheng-c3-p12",
+    path: "/tutorials/lunzheng/lunzheng-c3-p12",
+    progressKey: "kg:tutorial:v1:lunzheng",
+    firstAnswer: "A",
+  },
+  {
+    key: "lunzheng-c3-p19",
+    path: "/tutorials/lunzheng/lunzheng-c3-p19",
+    progressKey: "kg:tutorial:v1:lunzheng",
+    firstAnswer: "E",
+  },
+  {
+    key: "yanyu-c1-p1",
+    path: "/tutorials/yanyu/yanyu-c1-p1",
+    progressKey: "kg:tutorial:v1:yanyu",
+    firstAnswer: "C",
+  },
+  {
+    key: "yanyu-c1-p3",
+    path: "/tutorials/yanyu/yanyu-c1-p3",
+    progressKey: "kg:tutorial:v1:yanyu",
+    firstAnswer: "B",
+  },
+  {
+    key: "yanyu-c3-p2",
+    path: "/tutorials/yanyu/yanyu-c3-p2",
+    progressKey: "kg:tutorial:v1:yanyu",
+    firstAnswer: "A",
+  },
 ];
 
 function parseArgs(argv: string[]): Args {
@@ -444,6 +480,89 @@ async function runReaderFeatures(
   steps.push(source);
 }
 
+async function runYanyuReaderFeatures(
+  cdp: Cdp,
+  base: string,
+  steps: Step[],
+): Promise<void> {
+  await navigate(cdp, base, "/tutorials/yanyu/yanyu-c1-p1");
+  const setup = makeStep("yanyu-c1-p1", "言语阅读功能入口");
+  checkTrue(
+    setup,
+    "原稿侧栏存在",
+    await evaluate<boolean>(cdp, "window.__kgE2E.sourceRail()"),
+  );
+  checkTrue(
+    setup,
+    "来源对照正文存在",
+    await evaluate<boolean>(cdp, 'window.__kgE2E.hasText("本站怎么讲")'),
+  );
+  checkTrue(
+    setup,
+    "知识速查触发按钮存在",
+    await evaluate<boolean>(
+      cdp,
+      "document.querySelector('[data-cheatsheet-trigger]') !== null",
+    ),
+  );
+  steps.push(setup);
+
+  const cheatsheet = makeStep("yanyu-c1-p1", "言语速查开/关");
+  checkTrue(
+    cheatsheet,
+    "打开速查",
+    await evaluate<boolean>(cdp, "window.__kgE2E.cheatsheetOpen()"),
+  );
+  const opened = await waitForCondition(
+    cdp,
+    "window.__kgE2E.cheatsheetExists()",
+    5_000,
+  );
+  checkTrue(cheatsheet, "速查抽屉出现", opened);
+  checkTrue(
+    cheatsheet,
+    "言语速查标题正确",
+    await evaluate<boolean>(cdp, 'window.__kgE2E.hasText("中心理解 3 步走")'),
+  );
+  checkTrue(
+    cheatsheet,
+    "言语速查含选项排除",
+    await evaluate<boolean>(cdp, 'window.__kgE2E.hasText("一定不能选")'),
+  );
+  checkTrue(
+    cheatsheet,
+    "关闭速查",
+    await evaluate<boolean>(cdp, "window.__kgE2E.cheatsheetClose()"),
+  );
+  const closed = await waitForCondition(
+    cdp,
+    "!window.__kgE2E.cheatsheetExists()",
+    5_000,
+  );
+  checkTrue(cheatsheet, "速查抽屉关闭", closed);
+  steps.push(cheatsheet);
+
+  const source = makeStep("yanyu-c1-p1", "言语题卡回源");
+  checkTrue(
+    source,
+    "存在回源按钮",
+    await evaluate<boolean>(
+      cdp,
+      "document.querySelector('[data-source-jump]') !== null",
+    ),
+  );
+  await evaluate<boolean>(cdp, "window.__kgE2E.sourceJump()");
+  await sleep(800);
+  const scrolled = Number(await evaluate<string>(cdp, "window.__kgE2E.scrollY()"));
+  checkTrue(source, "点击后发生滚动", scrolled > 0);
+  checkTrue(
+    source,
+    "本页存在对应原稿块",
+    await evaluate<boolean>(cdp, "window.__kgE2E.pdfTarget(1)"),
+  );
+  steps.push(source);
+}
+
 async function runDrillPage(
   cdp: Cdp,
   base: string,
@@ -597,6 +716,7 @@ async function main(): Promise<void> {
     });
 
     await runReaderFeatures(cdp, args.base, steps);
+    await runYanyuReaderFeatures(cdp, args.base, steps);
     for (const spec of DRILL_PAGES) {
       await runDrillPage(cdp, args.base, spec, steps);
     }
@@ -612,6 +732,9 @@ async function main(): Promise<void> {
         "xingshi-c2-p1",
         "xingshi-c2-p3",
         "lunzheng-c2-p1",
+        "yanyu-c1-p1",
+        "yanyu-c1-p3",
+        "yanyu-c3-p2",
       ],
       summary: {
         steps: steps.length,

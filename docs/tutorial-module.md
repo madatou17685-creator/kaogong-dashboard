@@ -1566,3 +1566,32 @@ a11y xingshi-c3-p2 / lunzheng-c3-p5  0 失败，minNormal 4.86
 
 证据：`dashboard/docs/evidence/m42-tutorial-enhancement/{e2e.json,responsive.json,a11y-*.json,390,768,1440}/`。剩余 82 页（形式逻辑 23、论证逻辑 59）继续按同一模板推进；下一批建议 `lunzheng-c3-p9..p21`。
 
+## 33. 教程精读第三批：论证逻辑第 3 章（中）（M43，2026-11-18）
+
+### 33.1 范围与计数
+
+| 教程 | 页 | 章节 | 来源对照 | 分步推演 | 构建产物 |
+|---|---:|---|---:|---:|---|
+| 论证逻辑 | 13 | 第 3 章 p9–p21（建立联系综合 → 直接引入他因 → 说利弊 → 两者相比 → 利弊相权 → 做了也白做 → 量变质变 → 剂量题） | 13 | 13 | 78/78 页；**934 块**；356 题；200 原稿 |
+
+- 新增 7 个 `table`、5 个 `compare`、1 个 `tip`；p20（2.3.2.6 结尾）加段末 `card-grid` 方法地图 + `cta-panel` 到 p21；p21 是 2.3.2.7 入口，不做整章地图。
+- p9/p11/p16/p19/p21 补了 prose；p19 是最压缩页（12.3 字/题），p16 绝对 prose 最低（69 字）。
+- p16/p17 的题干页（p84–85 / p87–88）不在本页 pdf 块内，`source-compare` 未硬挂 `sourceBlockId`，只标 `quotes[].page`。
+
+### 33.2 校验与证据
+
+```text
+tutorial:verify --tutorial all    8 教程各 22/22
+LUN-23                            28 页增强 / 28 来源对照 / 28 分步推演
+npm run verify -- --only=XSL,LUN,UI  58/58
+e2e:tutorial-enhancement          141/141 断言 / 33/33 步
+screenshots                       12/12（390/768/1440 × 4 页）
+a11y lunzheng-c3-p19 / c3-p21     0 失败，minNormal 4.86
+npm run typecheck                 0
+npm run build                     通过
+```
+
+本卡运行 `npm test` 为 **902/902**、全量 `npm run verify` 为 **436/437**；其中 2 条测试与 1 条 YAN 检查来自工作区另一会话未提交的 yanyu 改动，**未纳入 M43 提交**。本卡提交树对应基线为 900/900、435/436；唯一失败仍是 `RPT-07` live 排名漂移（22.5794% vs 快照 27.9016%，差 5.3222pt，容差 5pt），未改断言。
+
+证据：`dashboard/docs/evidence/m43-tutorial-enhancement/{e2e.json,responsive.json,a11y-*.json,390,768,1440}/`。剩余 69 页（形式逻辑 23、论证逻辑 46）继续按同一模板推进；下一批建议 `xingshi-c4 (4) + lunzheng-c3-p22..p30 (9)`，或 `lunzheng-c3-p22..p34 (13)` 直接收掉第 3 章。
+
