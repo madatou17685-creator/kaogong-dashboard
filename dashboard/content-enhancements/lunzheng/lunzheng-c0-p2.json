@@ -1,0 +1,263 @@
+{
+  "pageId": "lunzheng-c0-p2",
+  "operations": [
+    {
+      "op": "pageUpdate",
+      "set": {
+        "intro": [
+          {
+            "text": "考点分类与备考方法：先判断一句式/两句式，再看论据和结论；不要用阅读理解刷题，也不要只记答案。"
+          }
+        ]
+      }
+    },
+    {
+      "op": "insertAfter",
+      "blockId": "lunzheng-c0-p2-b3",
+      "blocks": [
+        {
+          "id": "lunzheng-c0-p2-sc01",
+          "type": "source-compare",
+          "title": "原稿的“考点观”",
+          "quotes": [
+            {
+              "sourceName": "薛睿",
+              "sourceKind": "primary",
+              "page": 2,
+              "text": "相同考点的题目只有文字不同，结构和推理相同。",
+              "note": "要学会换故事。"
+            },
+            {
+              "sourceName": "薛睿",
+              "sourceKind": "primary",
+              "page": 2,
+              "text": "能够换故事背景，或者能够想起一道相同考点的题目，才叫做真正懂了一道题目。",
+              "note": "复盘考结构，不背答案。"
+            }
+          ],
+          "ourReading": [
+            [
+              {
+                "text": "考点不是“削弱/支持”的问法，而是论据到结论的固定结构。"
+              }
+            ],
+            [
+              {
+                "text": "真正的掌握是能换故事复述：同一结构换一个题材，仍然知道缺哪一段。"
+              }
+            ]
+          ],
+          "difference": [
+            [
+              {
+                "text": "本站把导学页补成“考点—结构—复盘”三层，并配 3 道导论真题；原稿用站立听课、可可、脑容量示范。"
+              }
+            ]
+          ],
+          "sourceBlockId": "lunzheng-c0-p2-pdf-01"
+        },
+        {
+          "id": "lunzheng-c0-p2-table01",
+          "type": "table",
+          "title": "备考三问",
+          "columns": [
+            "问题",
+            "要回答",
+            "不要"
+          ],
+          "rows": [
+            [
+              {
+                "content": "这题考什么"
+              },
+              {
+                "content": "一句式还是两句式"
+              },
+              {
+                "content": "不要只记答案"
+              }
+            ],
+            [
+              {
+                "content": "缺哪一段"
+              },
+              {
+                "content": "桥/他因/前提"
+              },
+              {
+                "content": "不要凭语感"
+              }
+            ],
+            [
+              {
+                "content": "能否换故事"
+              },
+              {
+                "content": "同结构复述"
+              },
+              {
+                "content": "不要死扣字眼"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "op": "insertAfter",
+      "blockId": "lunzheng-c0-p2-q007",
+      "blocks": [
+        {
+          "id": "lunzheng-c0-p2-sd01",
+          "type": "step-drill",
+          "title": "跟做：导论三题（3 步）",
+          "intro": [
+            [
+              {
+                "text": "先判断结构，再看选项补哪一段。"
+              }
+            ]
+          ],
+          "steps": [
+            {
+              "id": "s1",
+              "prompt": "q005：站立听课的学生比坐着的更专注。哪项最能支持？",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "站立需要大脑平衡身体、控制肌肉收缩，适度压力使注意力更集中。",
+                  "note": "补机制。"
+                },
+                {
+                  "key": "B",
+                  "text": "久坐增加脊柱压力，不利健康。",
+                  "note": "其他健康问题。"
+                },
+                {
+                  "key": "C",
+                  "text": "站立听课也有个别学生走动分心。",
+                  "note": "个别反例。"
+                },
+                {
+                  "key": "D",
+                  "text": "活泼学生更喜欢站立，内向学生更愿坐着。",
+                  "note": "偏好，不是效果。"
+                }
+              ],
+              "answer": "A",
+              "explanation": [
+                [
+                  {
+                    "text": "A 补出“站立→适度压力→注意力集中”的机制，直接支持。"
+                  }
+                ]
+              ]
+            },
+            {
+              "id": "s2",
+              "prompt": "q006：可可含茶碱和咖啡因，可减轻压力、缓解疼痛。哪项最能支持？",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "咖啡因只在特定条件下才减压。",
+                  "note": "限制。"
+                },
+                {
+                  "key": "B",
+                  "text": "茶碱和咖啡因刺激大脑分泌内啡肽，内啡肽可减压镇痛。",
+                  "note": "补机制。"
+                },
+                {
+                  "key": "C",
+                  "text": "黑巧克力对情绪有一定影响。",
+                  "note": "较泛。"
+                },
+                {
+                  "key": "D",
+                  "text": "运动有助产生缓解压力的激素。",
+                  "note": "他因。"
+                }
+              ],
+              "answer": "B",
+              "explanation": [
+                [
+                  {
+                    "text": "B 把可可成分与内啡肽接起来，补出减压镇痛的机制。"
+                  }
+                ]
+              ]
+            },
+            {
+              "id": "s3",
+              "prompt": "q007：当代成人脑容量比中石器时代减少，研究者认为合作精神强的人有更多生存繁衍机会。哪项最能支持？",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "脑容量更小会使人更合作。",
+                  "note": "因果倒置。"
+                },
+                {
+                  "key": "B",
+                  "text": "合作减少攻击性，攻击性减少使身体变轻、脑容量减少。",
+                  "note": "补机制。"
+                },
+                {
+                  "key": "C",
+                  "text": "气温升高使体重降低，身体缩小带来大脑缩小。",
+                  "note": "另有他因。"
+                },
+                {
+                  "key": "D",
+                  "text": "外部信息存储介质减轻记忆负担，大脑缩小。",
+                  "note": "另有他因。"
+                }
+              ],
+              "answer": "B",
+              "explanation": [
+                [
+                  {
+                    "text": "B 补出“合作→攻击性下降→脑容量减少”的机制，支持合作与脑容量变化的关系。"
+                  }
+                ]
+              ]
+            }
+          ],
+          "summary": [
+            [
+              {
+                "text": "导论题：补机制、补数据能支持；另有他因、因果倒置能削弱。"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "op": "navInsert",
+      "after": "s3",
+      "item": {
+        "id": "lunzheng-c0-p2-nav-sc",
+        "label": "来源对照",
+        "targetBlockId": "lunzheng-c0-p2-sc01"
+      }
+    },
+    {
+      "op": "navInsert",
+      "after": "lunzheng-c0-p2-nav-sc",
+      "item": {
+        "id": "lunzheng-c0-p2-nav-table",
+        "label": "备考三问",
+        "targetBlockId": "lunzheng-c0-p2-table01"
+      }
+    },
+    {
+      "op": "navInsert",
+      "after": "s4",
+      "item": {
+        "id": "lunzheng-c0-p2-nav-drill",
+        "label": "导论三题",
+        "targetBlockId": "lunzheng-c0-p2-sd01"
+      }
+    }
+  ]
+}

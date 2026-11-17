@@ -1,0 +1,263 @@
+{
+  "pageId": "lunzheng-c1-p2",
+  "operations": [
+    {
+      "op": "pageUpdate",
+      "set": {
+        "intro": [
+          {
+            "text": "三要三不要：要理解考点和底层逻辑，不要用阅读理解刷题；要收敛思维，不要脑补；要复盘考官思路，不要只关注选什么。"
+          }
+        ]
+      }
+    },
+    {
+      "op": "insertAfter",
+      "blockId": "lunzheng-c1-p2-b2",
+      "blocks": [
+        {
+          "id": "lunzheng-c1-p2-sc01",
+          "type": "source-compare",
+          "title": "原稿的“三要三不要”",
+          "quotes": [
+            {
+              "sourceName": "薛睿",
+              "sourceKind": "primary",
+              "page": 14,
+              "text": "做对的题目，多体会题目的底层逻辑，而不是只记住答案。",
+              "note": "复盘结构，不背选项。"
+            },
+            {
+              "sourceName": "薛睿",
+              "sourceKind": "primary",
+              "page": 14,
+              "text": "站在考官出题的角度思考（考什么），而不要仅站在做题角度思考（选什么）。",
+              "note": "先想正确项模式。"
+            }
+          ],
+          "ourReading": [
+            [
+              {
+                "text": "三要三不要不是口号，而是三个检查：这题考什么、缺哪一段、能不能换故事。"
+              }
+            ],
+            [
+              {
+                "text": "只关注“选什么”会把题做死；能复述结构和选项作用，才算掌握。"
+              }
+            ]
+          ],
+          "difference": [
+            [
+              {
+                "text": "本站把方法页补成“考点—缺口—换故事”三问，并配 3 个方法推演；原稿用睡眠、盐、绿茶、咖啡示范。"
+              }
+            ]
+          ],
+          "sourceBlockId": "lunzheng-c1-p2-pdf-01"
+        },
+        {
+          "id": "lunzheng-c1-p2-table01",
+          "type": "table",
+          "title": "三要三不要",
+          "columns": [
+            "要",
+            "不要",
+            "检查"
+          ],
+          "rows": [
+            [
+              {
+                "content": "理解考点"
+              },
+              {
+                "content": "用阅读理解刷题"
+              },
+              {
+                "content": "这题考什么"
+              }
+            ],
+            [
+              {
+                "content": "收敛思维"
+              },
+              {
+                "content": "脑补"
+              },
+              {
+                "content": "缺哪一段"
+              }
+            ],
+            [
+              {
+                "content": "复盘考官思路"
+              },
+              {
+                "content": "只关注选什么"
+              },
+              {
+                "content": "能否换故事"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "op": "insertAfter",
+      "blockId": "lunzheng-c1-p2-exp",
+      "blocks": [
+        {
+          "id": "lunzheng-c1-p2-sd01",
+          "type": "step-drill",
+          "title": "跟做：三要三不要（3 步）",
+          "intro": [
+            [
+              {
+                "text": "每题判断做法是否符合“三要三不要”。"
+              }
+            ]
+          ],
+          "steps": [
+            {
+              "id": "s1",
+              "prompt": "做完一道论证题后，最应该复盘什么？",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "正确答案是哪个字母。",
+                  "note": "只记答案。"
+                },
+                {
+                  "key": "B",
+                  "text": "论据到结论缺哪一段、正确项起什么作用。",
+                  "note": "复盘结构。"
+                },
+                {
+                  "key": "C",
+                  "text": "这道题读了几分钟。",
+                  "note": "速度不是核心。"
+                },
+                {
+                  "key": "D",
+                  "text": "选项里有没有生词。",
+                  "note": "阅读理解式复盘。"
+                }
+              ],
+              "answer": "B",
+              "explanation": [
+                [
+                  {
+                    "text": "复盘要回到结构和选项作用，才能换故事复用；只记字母无法迁移。"
+                  }
+                ]
+              ]
+            },
+            {
+              "id": "s2",
+              "prompt": "以下哪种做法最符合“不要脑补”？",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "选项没提但常识上合理，也选。",
+                  "note": "脑补。"
+                },
+                {
+                  "key": "B",
+                  "text": "只使用题干和选项明确给出的信息。",
+                  "note": "严格收敛。"
+                },
+                {
+                  "key": "C",
+                  "text": "按生活经验补充背景。",
+                  "note": "脑补。"
+                },
+                {
+                  "key": "D",
+                  "text": "觉得作者应该是这个意思就选。",
+                  "note": "主观发挥。"
+                }
+              ],
+              "answer": "B",
+              "explanation": [
+                [
+                  {
+                    "text": "论证题只认题干明确信息；常识和生活经验不能替代论据。"
+                  }
+                ]
+              ]
+            },
+            {
+              "id": "s3",
+              "prompt": "怎样判断自己真正掌握了一个考点？",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "记住这道题的答案。",
+                  "note": "只记答案。"
+                },
+                {
+                  "key": "B",
+                  "text": "能换一个故事，复述同样的论据—结论结构和正确项作用。",
+                  "note": "迁移。"
+                },
+                {
+                  "key": "C",
+                  "text": "做这道题的速度很快。",
+                  "note": "速度不等于掌握。"
+                },
+                {
+                  "key": "D",
+                  "text": "把所有选项都背下来。",
+                  "note": "不可取。"
+                }
+              ],
+              "answer": "B",
+              "explanation": [
+                [
+                  {
+                    "text": "能换故事复述结构，说明掌握的是考点而不是这一道题。"
+                  }
+                ]
+              ]
+            }
+          ],
+          "summary": [
+            [
+              {
+                "text": "复盘结构、只用题干信息、能换故事，才算真正掌握考点。"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "op": "navInsert",
+      "after": "s3",
+      "item": {
+        "id": "lunzheng-c1-p2-nav-sc",
+        "label": "来源对照",
+        "targetBlockId": "lunzheng-c1-p2-sc01"
+      }
+    },
+    {
+      "op": "navInsert",
+      "after": "lunzheng-c1-p2-nav-sc",
+      "item": {
+        "id": "lunzheng-c1-p2-nav-table",
+        "label": "三要三不要",
+        "targetBlockId": "lunzheng-c1-p2-table01"
+      }
+    },
+    {
+      "op": "navInsert",
+      "after": "s3",
+      "item": {
+        "id": "lunzheng-c1-p2-nav-drill",
+        "label": "方法推演",
+        "targetBlockId": "lunzheng-c1-p2-sd01"
+      }
+    }
+  ]
+}

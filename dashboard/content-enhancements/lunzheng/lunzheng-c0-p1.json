@@ -1,0 +1,297 @@
+{
+  "pageId": "lunzheng-c0-p1",
+  "operations": [
+    {
+      "op": "pageUpdate",
+      "set": {
+        "intro": [
+          {
+            "text": "导学页：论证题都可以还原成“论据—结论—选项”三层。先找结论，再找论据，看问法，最后预判选项。"
+          }
+        ]
+      }
+    },
+    {
+      "op": "insertAfter",
+      "blockId": "lunzheng-c0-p1-b4",
+      "blocks": [
+        {
+          "id": "lunzheng-c0-p1-sc01",
+          "type": "source-compare",
+          "title": "原稿的“论证三层”",
+          "quotes": [
+            {
+              "sourceName": "薛睿",
+              "sourceKind": "primary",
+              "page": 1,
+              "text": "论证推理解题步骤：一看提问句，二找结论的引词，三找结论，四找论据。",
+              "note": "先结构，后选项。"
+            },
+            {
+              "sourceName": "薛睿",
+              "sourceKind": "primary",
+              "page": 2,
+              "text": "正确的题目分类方式应该是按照考点分类，而不是按照削弱、假设、支持分类。",
+              "note": "问法只是表现形式。"
+            }
+          ],
+          "ourReading": [
+            [
+              {
+                "text": "论证题不是阅读理解：先还原论据和结论，再判断选项在补哪一段。"
+              }
+            ],
+            [
+              {
+                "text": "同一个考点，正着问是支持，反着问就是削弱；不要按问法背模板。"
+              }
+            ]
+          ],
+          "difference": [
+            [
+              {
+                "text": "本站把导学页补成“结构—问法—选项”三层，并配 4 道导论真题；原稿用甲醛、疟原虫、牙龈炎、金星示范。"
+              }
+            ]
+          ],
+          "sourceBlockId": "lunzheng-c0-p1-pdf-01"
+        },
+        {
+          "id": "lunzheng-c0-p1-table01",
+          "type": "table",
+          "title": "论证三层",
+          "columns": [
+            "层",
+            "找什么",
+            "动作"
+          ],
+          "rows": [
+            [
+              {
+                "content": "论据"
+              },
+              {
+                "content": "结论前的事实/实验/调查"
+              },
+              {
+                "content": "圈出来"
+              }
+            ],
+            [
+              {
+                "content": "结论"
+              },
+              {
+                "content": "因此/所以/认为/据此之后"
+              },
+              {
+                "content": "定主体和效果"
+              }
+            ],
+            [
+              {
+                "content": "选项"
+              },
+              {
+                "content": "缺桥/缺他因/缺前提"
+              },
+              {
+                "content": "先预判再看"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "op": "insertAfter",
+      "blockId": "lunzheng-c0-p1-q004",
+      "blocks": [
+        {
+          "id": "lunzheng-c0-p1-sd01",
+          "type": "step-drill",
+          "title": "跟做：导论四题（4 步）",
+          "intro": [
+            [
+              {
+                "text": "每题先找结论，再看选项补哪一段。"
+              }
+            ]
+          ],
+          "steps": [
+            {
+              "id": "s1",
+              "prompt": "q001：甲醛胁迫下植物叶绿素下降，抗性越弱下降越快，结论“甲醛影响与植物抗性有关”。哪项最能反驳？",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "抗性越好叶绿素越高，越能吸收甲醛。",
+                  "note": "支持。"
+                },
+                {
+                  "key": "B",
+                  "text": "叶绿素变化是评价受影响程度的重要指标。",
+                  "note": "支持指标。"
+                },
+                {
+                  "key": "C",
+                  "text": "甲醛影响取决于植物叶片大小。",
+                  "note": "另有他因。"
+                },
+                {
+                  "key": "D",
+                  "text": "光合速率改变，叶绿素随之变化。",
+                  "note": "机制。"
+                }
+              ],
+              "answer": "C",
+              "explanation": [
+                [
+                  {
+                    "text": "结论把影响归因于抗性强弱；C 说取决于叶片大小，给出另一个原因，直接削弱。"
+                  }
+                ]
+              ]
+            },
+            {
+              "id": "s2",
+              "prompt": "q002：疟原虫感染与癌症死亡率负相关，小鼠实验生存时间增加，结论“疟原虫感染可治疗癌症”。哪项最能支持？",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "感染率越高的地区，癌症死亡率越高。",
+                  "note": "方向相反。"
+                },
+                {
+                  "key": "B",
+                  "text": "实验时间短，长期安全性未知。",
+                  "note": "限制。"
+                },
+                {
+                  "key": "C",
+                  "text": "动物实验有效不等于人体治疗有效。",
+                  "note": "削弱外推。"
+                },
+                {
+                  "key": "D",
+                  "text": "疟原虫激活 NK 细胞，NK 细胞可同时杀死疟原虫和癌细胞。",
+                  "note": "补机制。"
+                }
+              ],
+              "answer": "D",
+              "explanation": [
+                [
+                  {
+                    "text": "D 补出“疟原虫→NK 细胞→杀癌细胞”的机制，直接支持治疗结论。"
+                  }
+                ]
+              ]
+            },
+            {
+              "id": "s3",
+              "prompt": "q003：牙龈损伤程度与海马体体积降低有关，结论“预防牙龈炎有助于预防老年痴呆”。哪项最能支持？",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "牙龈炎还会影响心脏、肺、胃。",
+                  "note": "其他器官。"
+                },
+                {
+                  "key": "B",
+                  "text": "牙龈卟啉单胞菌可入侵脑组织并损伤神经细胞。",
+                  "note": "补机制。"
+                },
+                {
+                  "key": "C",
+                  "text": "老年痴呆患者常忘记刷牙，容易牙龈炎。",
+                  "note": "因果倒置。"
+                },
+                {
+                  "key": "D",
+                  "text": "老年痴呆可能由躯体疾病引起。",
+                  "note": "较泛。"
+                }
+              ],
+              "answer": "B",
+              "explanation": [
+                [
+                  {
+                    "text": "B 把牙龈炎与脑神经损伤接起来，补出“牙龈炎→痴呆”的机制。"
+                  }
+                ]
+              ]
+            },
+            {
+              "id": "s4",
+              "prompt": "q004：金星云层水汽不足，结论“金星不可能有生命”。哪项最能支持？",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "金星云层有足够水，温度也适合生命。",
+                  "note": "削弱。"
+                },
+                {
+                  "key": "B",
+                  "text": "金星云层水含量仅相当于维持类地生命所需水量的百分之一。",
+                  "note": "数据支持。"
+                },
+                {
+                  "key": "C",
+                  "text": "金星大气含大量磷化氢。",
+                  "note": "可能支持生命。"
+                },
+                {
+                  "key": "D",
+                  "text": "金星液态水可能维持过 30 亿年。",
+                  "note": "削弱。"
+                }
+              ],
+              "answer": "B",
+              "explanation": [
+                [
+                  {
+                    "text": "结论依赖“水不够”；B 用“只有百分之一”的数据直接支持水不够。"
+                  }
+                ]
+              ]
+            }
+          ],
+          "summary": [
+            [
+              {
+                "text": "导论题：先找结论，再判断选项是补机制、给数据，还是另有他因。"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "op": "navInsert",
+      "after": "s3",
+      "item": {
+        "id": "lunzheng-c0-p1-nav-sc",
+        "label": "来源对照",
+        "targetBlockId": "lunzheng-c0-p1-sc01"
+      }
+    },
+    {
+      "op": "navInsert",
+      "after": "lunzheng-c0-p1-nav-sc",
+      "item": {
+        "id": "lunzheng-c0-p1-nav-table",
+        "label": "论证三层",
+        "targetBlockId": "lunzheng-c0-p1-table01"
+      }
+    },
+    {
+      "op": "navInsert",
+      "after": "s5",
+      "item": {
+        "id": "lunzheng-c0-p1-nav-drill",
+        "label": "导论四题",
+        "targetBlockId": "lunzheng-c0-p1-sd01"
+      }
+    }
+  ]
+}

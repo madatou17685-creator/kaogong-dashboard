@@ -1,0 +1,274 @@
+{
+  "pageId": "lunzheng-c1-p1",
+  "operations": [
+    {
+      "op": "pageUpdate",
+      "set": {
+        "intro": [
+          {
+            "text": "论证推理解题步骤：一看提问句，二找结论引词，三找结论，四找论据，五想推理结构，最后看选项。"
+          }
+        ]
+      }
+    },
+    {
+      "op": "insertAfter",
+      "blockId": "lunzheng-c1-p1-b4",
+      "blocks": [
+        {
+          "id": "lunzheng-c1-p1-sc01",
+          "type": "source-compare",
+          "title": "原稿的“四步读题”",
+          "quotes": [
+            {
+              "sourceName": "薛睿",
+              "sourceKind": "primary",
+              "page": 11,
+              "text": "一看提问句，二找结论的引词，三找结论，四找论据，五思考推理结构。",
+              "note": "先结构，后选项。"
+            },
+            {
+              "sourceName": "薛睿",
+              "sourceKind": "primary",
+              "page": 11,
+              "text": "如果能想起一道相同逻辑结构的题目，才叫真正懂了一道题。",
+              "note": "复盘结构，不背答案。"
+            }
+          ],
+          "ourReading": [
+            [
+              {
+                "text": "四步读题法的核心是“预判”：在没看选项前，先想正确项应该起什么作用。"
+              }
+            ],
+            [
+              {
+                "text": "一句式和两句式的区别在于论据是否参与推理；两句式不能只支持结论。"
+              }
+            ]
+          ],
+          "difference": [
+            [
+              {
+                "text": "本站把方法页补成“四步读题 + 一句式/两句式”两个可操作检查，并配 3 个方法推演；原稿用鲸与恒温动物示范。"
+              }
+            ]
+          ],
+          "sourceBlockId": "lunzheng-c1-p1-pdf-01"
+        },
+        {
+          "id": "lunzheng-c1-p1-table01",
+          "type": "table",
+          "title": "四步读题",
+          "columns": [
+            "步骤",
+            "找什么",
+            "目的"
+          ],
+          "rows": [
+            [
+              {
+                "content": "① 问法"
+              },
+              {
+                "content": "支持/削弱/前提/解释"
+              },
+              {
+                "content": "定方向"
+              }
+            ],
+            [
+              {
+                "content": "② 结论"
+              },
+              {
+                "content": "因此/所以/认为"
+              },
+              {
+                "content": "定主体和效果"
+              }
+            ],
+            [
+              {
+                "content": "③ 论据"
+              },
+              {
+                "content": "结论前的事实"
+              },
+              {
+                "content": "看缺哪一段"
+              }
+            ],
+            [
+              {
+                "content": "④ 预判"
+              },
+              {
+                "content": "正确项该补什么"
+              },
+              {
+                "content": "再看选项"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "op": "insertAfter",
+      "blockId": "lunzheng-c1-p1-sort01",
+      "blocks": [
+        {
+          "id": "lunzheng-c1-p1-sd01",
+          "type": "step-drill",
+          "title": "跟做：四步读题（3 步）",
+          "intro": [
+            [
+              {
+                "text": "每题只问“先做什么、下一步做什么”。"
+              }
+            ]
+          ],
+          "steps": [
+            {
+              "id": "s1",
+              "prompt": "拿到一道论证题，第一步应该看什么？",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "先看选项，找长得像的。",
+                  "note": "容易被文字带走。"
+                },
+                {
+                  "key": "B",
+                  "text": "先看提问句，确定支持/削弱/前提。",
+                  "note": "问法决定方向。"
+                },
+                {
+                  "key": "C",
+                  "text": "先看背景信息。",
+                  "note": "背景常是干扰。"
+                },
+                {
+                  "key": "D",
+                  "text": "先看字数最多的选项。",
+                  "note": "无依据。"
+                }
+              ],
+              "answer": "B",
+              "explanation": [
+                [
+                  {
+                    "text": "先看提问句，才能知道选项要起支持、削弱还是补前提的作用。"
+                  }
+                ]
+              ]
+            },
+            {
+              "id": "s2",
+              "prompt": "题干很长时，结论通常在哪里找？",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "第一句一定是结论。",
+                  "note": "少数情况才是。"
+                },
+                {
+                  "key": "B",
+                  "text": "“因此/所以/认为/据此”后面的句子。",
+                  "note": "结论引词。"
+                },
+                {
+                  "key": "C",
+                  "text": "最后一句一定是结论。",
+                  "note": "多数是，但不绝对。"
+                },
+                {
+                  "key": "D",
+                  "text": "背景信息里。",
+                  "note": "背景不是结论。"
+                }
+              ],
+              "answer": "B",
+              "explanation": [
+                [
+                  {
+                    "text": "结论引词是最稳的定位信号；大多数结论在最后，少数在第一句。"
+                  }
+                ]
+              ]
+            },
+            {
+              "id": "s3",
+              "prompt": "两句式和一句式最大的区别是什么？",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "两句式字数一定更多。",
+                  "note": "不是本质。"
+                },
+                {
+                  "key": "B",
+                  "text": "两句式的论据也参与推理，支持不能只针对结论。",
+                  "note": "关键区别。"
+                },
+                {
+                  "key": "C",
+                  "text": "两句式没有结论。",
+                  "note": "有结论。"
+                },
+                {
+                  "key": "D",
+                  "text": "两句式只能削弱。",
+                  "note": "问法不限。"
+                }
+              ],
+              "answer": "B",
+              "explanation": [
+                [
+                  {
+                    "text": "两句式的论据和结论都含推理；支持要把论据关键词接到结论上，不能只支持结论。"
+                  }
+                ]
+              ]
+            }
+          ],
+          "summary": [
+            [
+              {
+                "text": "四步读题：问法→结论→论据→预判；两句式别只支持结论。"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "op": "navInsert",
+      "after": "s3",
+      "item": {
+        "id": "lunzheng-c1-p1-nav-sc",
+        "label": "来源对照",
+        "targetBlockId": "lunzheng-c1-p1-sc01"
+      }
+    },
+    {
+      "op": "navInsert",
+      "after": "lunzheng-c1-p1-nav-sc",
+      "item": {
+        "id": "lunzheng-c1-p1-nav-table",
+        "label": "四步读题",
+        "targetBlockId": "lunzheng-c1-p1-table01"
+      }
+    },
+    {
+      "op": "navInsert",
+      "after": "s5",
+      "item": {
+        "id": "lunzheng-c1-p1-nav-drill",
+        "label": "方法推演",
+        "targetBlockId": "lunzheng-c1-p1-sd01"
+      }
+    }
+  ]
+}
