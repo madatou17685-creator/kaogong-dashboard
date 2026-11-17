@@ -1823,3 +1823,45 @@ npm run build                                通过
 - 形式逻辑还剩第 5–8 章 19 页未做。
 - 剩余合计 **29 页**（形式逻辑 19、论证逻辑 10）；下一批建议 `lunzheng-c8 (3) + lunzheng-c9 (3) = 6` 连收两章，或 `xingshi-c5 (4) + lunzheng-c8 (3) = 7` 两门课并行推进。
 - 每批只追加对应 `content-enhancements/{xingshi,lunzheng}/manifest.json`，`XSL-23` / `LUN-23` 自动扩大范围。
+
+## 41. 教程精读第九批：论证逻辑第 8–9 章（M53，2026-11-18）
+
+> 编号说明：M51/M52 已被并发的资料分析/言语精读占用，本批改用 M53；证据目录为
+> `dashboard/docs/evidence/m53-tutorial-enhancement/`。
+
+### 41.1 范围与计数
+
+| 教程 | 页 | 章节 | 来源对照 | 分步推演 | 构建产物 |
+|---|---:|---|---:|---:|---|
+| 论证逻辑 | 3 | 第 8 章 p1–p3（引入前提总论 → 必要条件和搭桥 → 综合） | 3 | 3 | 78/78 页；**1068 块**；356 题；200 原稿 |
+| 论证逻辑 | 3 | 第 9 章 p1–p3（结论推出总论 → 典型题 → 综合） | 3 | 3 | 同上 |
+
+- 新增 6 个 `table`、2 个章末 `card-grid`；第 8 章 p3、第 9 章 p3 各加一张方法地图，两章均收章。
+- 引入前提：前提=必要条件，取反代入验证；可行性、必要性、搭桥三型；价格/技术/历史三类缺口。
+- 结论推出：严格收敛、不脑补；扩大范围、强化语气、无中生有、偷换概念四类错误。
+- 短摘录 ≤80 字，标 PDF 页码；`sourceBlockId` 只指向本页实际存在的 `pdf-page`。
+
+### 41.2 校验与证据
+
+```text
+tutorial:build --tutorial lunzheng --all     应用内容增强 70 页；78/78 页 / 1068 块 / 356 题
+tutorial:verify --tutorial all               8 教程各 22/22
+LUN-23                                       70 页增强 / 70 来源对照 / 70 分步推演 / 11 归类互动
+verify --only=LUN                            25/25
+e2e:tutorial-enhancement                     491/491 断言 / 114/114 步
+screenshots（4 页 × 3 视口）                  12/12
+a11y lunzheng-c8-p1 / c9-p3                  0 失败 / minNormal 4.86
+npm run typecheck                            0
+npm run build                                通过
+```
+
+全量 `npm run verify` 为 **448/450**：`RPT-07` 为既有 live 排名漂移；`WEB-13` 来自并发的 `tutorials/[tutorialKey]/drills/page.tsx` metadata 重复产品名，该文件未纳入本卡提交。本卡 `LUN` 分组 **25/25** 通过。
+
+证据：`dashboard/docs/evidence/m53-tutorial-enhancement/{e2e.json,responsive.json,a11y-*.json,390,768,1440}/`。
+
+### 41.3 后续
+
+- 论证逻辑第 3–9 章均已收章；只剩第 10 章 4 页。
+- 形式逻辑还剩第 5–8 章 19 页未做。
+- 剩余合计 **23 页**（形式逻辑 19、论证逻辑 4）；下一批建议 `lunzheng-c10 (4) + xingshi-c5 (4) = 8` 收掉论证逻辑并推进形式逻辑，或 `xingshi-c5..c8 (19)` 一次收掉形式逻辑。
+- 每批只追加对应 `content-enhancements/{xingshi,lunzheng}/manifest.json`，`XSL-23` / `LUN-23` 自动扩大范围。
