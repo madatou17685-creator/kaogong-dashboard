@@ -1865,3 +1865,45 @@ npm run build                                通过
 - 形式逻辑还剩第 5–8 章 19 页未做。
 - 剩余合计 **23 页**（形式逻辑 19、论证逻辑 4）；下一批建议 `lunzheng-c10 (4) + xingshi-c5 (4) = 8` 收掉论证逻辑并推进形式逻辑，或 `xingshi-c5..c8 (19)` 一次收掉形式逻辑。
 - 每批只追加对应 `content-enhancements/{xingshi,lunzheng}/manifest.json`，`XSL-23` / `LUN-23` 自动扩大范围。
+
+## 42. 教程精读第十批：论证逻辑收章 + 形式逻辑第 5 章（M54，2026-11-18）
+
+### 42.1 范围与计数
+
+| 教程 | 页 | 章节 | 来源对照 | 分步推演 | 构建产物 |
+|---|---:|---|---:|---:|---|
+| 论证逻辑 | 4 | 第 10 章 p1–p4（评价题型总论 → 评价结构 → 两人对话 → 评价论证） | 4 | 4 | 78/78 页；**1081 块**；356 题；200 原稿 |
+| 形式逻辑 | 3 | 第 5 章 p1–p3（题干与否定 → 问可能真 → 综合） | 3 | 3 | 34/34 页；**410 块**；154 题；80 原稿 |
+
+- 新增 7 个 `table`、2 个章末 `card-grid`、1 个新 `cta-panel`。
+- 论证第 10 章收章：评价结构看形式，两人对话看模式，评价论证找偷换概念/转移话题/忽略他因。
+- 形式第 5 章收章：箭头为假=前真后假；问可能真=排除冲突项；复合条件逐项拆。
+- 形式逻辑第 5 章实际只有 3 页，本批按实际页数执行（非计划中的 4 页）。
+- 短摘录 ≤80 字，标 PDF 页码；`sourceBlockId` 只指向本页实际存在的 `pdf-page`。
+
+### 42.2 校验与证据
+
+```text
+tutorial:build --tutorial lunzheng --all     应用内容增强 74 页；78/78 页 / 1081 块 / 356 题
+tutorial:build --tutorial xingshi --all      应用内容增强 18 页；34/34 页 / 410 块 / 154 题
+tutorial:verify --tutorial all               8 教程各 22/22
+LUN-23                                       74 页增强 / 74 来源对照 / 74 分步推演 / 12 归类互动
+XSL-23                                       18 页增强 / 19 来源对照 / 20 分步推演 / 2 归类互动
+verify --only=LUN,XSL                        51/51
+e2e:tutorial-enhancement                     543/543 断言 / 126/126 步
+screenshots（4 页 × 3 视口）                  12/12
+a11y lunzheng-c10-p1 / xingshi-c5-p3         0 失败 / minNormal 4.86
+npm run typecheck                            0
+npm run build                                通过
+```
+
+全量 `npm run verify` 为 **449/450**，唯一失败是既有 `RPT-07` live 排名漂移（22.5794% vs 快照 27.9016%，差 5.3222pt，容差 5pt）；未改断言。
+
+证据：`dashboard/docs/evidence/m54-tutorial-enhancement/{e2e.json,responsive.json,a11y-*.json,390,768,1440}/`。
+
+### 42.3 后续
+
+- **论证逻辑 78/78 页已全部完成**（第 1–10 章收束）。
+- 形式逻辑还剩第 6–8 章 16 页未做。
+- 剩余合计 **16 页**（全部为形式逻辑）；下一批建议 `xingshi-c6 (8)` 整章推进，或 `xingshi-c6-p1..p4 + xingshi-c7-p1..p4 = 8` 跨章推进。
+- 每批只追加对应 `content-enhancements/{xingshi,lunzheng}/manifest.json`，`XSL-23` / `LUN-23` 自动扩大范围。
