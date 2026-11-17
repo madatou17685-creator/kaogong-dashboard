@@ -2,6 +2,7 @@ import { existsSync, readFileSync, readdirSync } from "node:fs";
 import path from "node:path";
 import katex from "katex";
 import {
+  DASHBOARD_ROOT,
   DEFAULT_CONTENT_DIR,
   adaptLatexForDark,
   getTutorialDefinition,
@@ -16,6 +17,16 @@ import {
   validateArgumentSortBlock,
   validateArgumentStructureBlock,
 } from "@kg/tutorial/argument-blocks";
+import {
+  validateSourceCompareBlock,
+  validateStepDrillBlock,
+} from "@kg/tutorial/interactive-blocks";
+import {
+  applyEnhancementsToPage,
+  readEnhancementFiles,
+} from "../lib/tutorial-enhancements.ts";
+import type { EnhancementFile } from "../lib/tutorial-enhancements.ts";
+import { pdfPageSet, readSourcePages } from "../lib/tutorial-build.ts";
 import {
   SHENLUN_GUIDES,
   buildShenlunGuideBankIndex,
@@ -35,6 +46,8 @@ import type { CheckGroup, CheckResult } from "./types.ts";
 import type {
   RawCompareBlock,
   RawPage,
+  RawSourceCompareBlock,
+  RawStepDrillBlock,
   RawTableBlock,
   TutorialVerifyResult,
 } from "@kg/tutorial";
@@ -336,6 +349,141 @@ export const yanyuGroup = createTutorialGroup({
 });
 
 /**
+ * 内容增强层检查（M41，XSL-23 / LUN-23 共用）。
+ *
+ * 只检查已声明在 content-enhancements/{key}/ 的页面：
+ *  - 每页至少 1 个 source-compare + 1 个 step-drill；
+ *  - 摘录长度 / 页码 / sourceBlockId 合法；
+ *  - step-drill 每步答案唯一且在 options 内。
+ * 增强层不存在时 skip，不影响旧教程。
+ */
+function checkEnhancementLayer(key: string): CheckResult {
+  const definition = getTutorialDefinition(key);
+  if (!definition) {
+    return { ok: false, detail: `registry 里没有 ${key}` };
+  }
+  const contentDir = tutorialContentDir(definition);
+  const enhancementDir = path.join(
+    DASHBOARD_ROOT,
+    "content-enhancements",
+    key,
+  );
+  if (!existsSync(enhancementDir)) {
+    return {
+      ok: true,
+      skipped: true,
+      detail: `skip: ${key} 尚无内容增强层`,
+    };
+  }
+
+  let enhancements: Map<string, EnhancementFile>;
+  try {
+    enhancements = readEnhancementFiles(enhancementDir);
+  } catch (error) {
+    return {
+      ok: false,
+      detail: `增强层读取失败：${error instanceof Error ? error.message : String(error)}`,
+    };
+  }
+  if (enhancements.size === 0) {
+    return { ok: true, skipped: true, detail: "skip: 增强清单为空" };
+  }
+
+  let pageNumbers: ReadonlySet<number>;
+  try {
+    pageNumbers = pdfPageSet(readSourcePages(contentDir));
+  } catch (error) {
+    return {
+      ok: false,
+      detail: `source-pages.json 读取失败：${error instanceof Error ? error.message : String(error)}`,
+    };
+  }
+
+  const problems: string[] = [];
+  let sourceCompares = 0;
+  let stepDrills = 0;
+
+  for (const [pageId, file] of enhancements) {
+    const srcPath = path.join(contentDir, "src", `${pageId}.json`);
+    if (!existsSync(srcPath)) {
+      problems.push(`${pageId}: src 作者稿不存在`);
+      continue;
+    }
+
+    let page: RawPage;
+    try {
+      page = applyEnhancementsToPage(
+        JSON.parse(readFileSync(srcPath, "utf8")) as RawPage,
+        file,
+      );
+    } catch (error) {
+      problems.push(
+        `${pageId}: 增强失败（${error instanceof Error ? error.message : String(error)}）`,
+      );
+      continue;
+    }
+
+    const compareBlocks = page.blocks.filter(
+      (block) => block.type === "source-compare",
+    );
+    const drillBlocks = page.blocks.filter(
+      (block) => block.type === "step-drill",
+    );
+    if (compareBlocks.length === 0) {
+      problems.push(`${pageId}: 缺少 source-compare`);
+    }
+    if (drillBlocks.length === 0) {
+      problems.push(`${pageId}: 缺少 step-drill`);
+    }
+    sourceCompares += compareBlocks.length;
+    stepDrills += drillBlocks.length;
+
+    for (const block of compareBlocks) {
+      const compare = block as unknown as RawSourceCompareBlock;
+      for (const problem of validateSourceCompareBlock(compare, {
+        pageNumbers,
+      })) {
+        problems.push(`${pageId}#${block.id}: ${problem}`);
+      }
+      if (compare.sourceBlockId !== undefined) {
+        const target = page.blocks.find(
+          (candidate) => candidate.id === compare.sourceBlockId,
+        );
+        if (!target || target.type !== "pdf-page") {
+          problems.push(
+            `${pageId}#${block.id}: sourceBlockId 未指向本页 pdf-page（${compare.sourceBlockId}）`,
+          );
+        }
+      }
+    }
+
+    for (const block of drillBlocks) {
+      for (const problem of validateStepDrillBlock(
+        block as unknown as RawStepDrillBlock,
+      )) {
+        problems.push(`${pageId}#${block.id}: ${problem}`);
+      }
+    }
+  }
+
+  if (problems.length > 0) {
+    const shown = problems.slice(0, 10).join("；");
+    return {
+      ok: false,
+      detail: `${problems.length} 项问题：${shown}${
+        problems.length > 10 ? " …" : ""
+      }`,
+      repro: `npm run tutorial:build -- --tutorial ${key} --all`,
+    };
+  }
+
+  return {
+    ok: true,
+    detail: `${enhancements.size} 页增强；${sourceCompares} 个来源对照；${stepDrills} 组分步推演`,
+  };
+}
+
+/**
  * 形式逻辑（薛睿）：17 条内容检查 + 1 条考点路径结构断言。
  *
  * XSL-18 防的是「keypoints.ts 里路径打错 → badge 静默消失」：
@@ -527,6 +675,11 @@ export const xingshiGroup = createTutorialGroup({
         };
       },
     },
+    {
+      id: "XSL-23",
+      name: "精读增强层：来源对照与分步推演",
+      run: async (): Promise<CheckResult> => checkEnhancementLayer("xingshi"),
+    },
   ],
 });
 
@@ -651,6 +804,11 @@ export const lunzhengGroup = createTutorialGroup({
           detail: `${structures} 组结构拆解 + ${sorts} 组分类互动，结构合法`,
         };
       },
+    },
+    {
+      id: "LUN-23",
+      name: "精读增强层：来源对照与分步推演",
+      run: async (): Promise<CheckResult> => checkEnhancementLayer("lunzheng"),
     },
   ],
 });

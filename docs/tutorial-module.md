@@ -1430,3 +1430,102 @@ a11y.json,a11y-touch.json,responsive.json,responsive-detail-review.json,
 responsive-module-path.json,token-gate.txt,verify-full.txt,screenshots.txt,after-screenshots/}`。
 `check-tutorial-responsive --tutorial all` 只指 6 个行测教程；申论走 `/shenlun` 自己的检查。
 
+## 31. 教程精读增强层（M41，2026-11-17）
+
+### 31.1 目标与范围
+
+M41 只做两门薛睿教程的**第 2 章样章**，先把「来源对照 + 分步推演」模板跑通：
+
+| 教程 | 页 | 来源对照 | 分步推演 | 新增细节 |
+|---|---:|---:|---:|---|
+| 形式逻辑 `xingshi` | 6（c2-p1..p6） | 7 | 8 | 翻译规则表、顺推/逆否对照、补条件表、章末地图/CTA |
+| 论证逻辑 `lunzheng` | 7（c2-p1..p7） | 7 | 7 | 一句式/两句式对照、补桥表、必要/充分表、四类不同表、章末地图 |
+
+内容仍然只接薛睿一源；`source-compare.quotes[]` 预留 `sourceName` / `sourceKind`，以后可加程意/老吕/粉笔等 `secondary` 来源，不改 schema。摘录只保留短句（校验上限 80 字，规范建议 ≤60 字），完整上下文看同页 `pdf-page` 扫描。
+
+### 31.2 内容覆盖层（不改生成器）
+
+`src/*.json` 由 `gen-c*.mjs` 生成，直接手改会被覆盖。M41 新增**构建时覆盖层**：
+
+```text
+dashboard/content-enhancements/
+├── xingshi/manifest.json + xingshi-c2-p1..p6.json
+└── lunzheng/manifest.json + lunzheng-c2-p1..p7.json
+```
+
+每个文件是「页面 + 操作」，支持：
+
+- `insertAfter` / `insertBefore`：插入新块，id 必须页内唯一；
+- `replace`：替换块，必须保持原 block id（sectionNav / 笔记 / 题号锚点不失效）；
+- `update`：改顶层字段，不允许改 id/type；
+- `remove`：删块；
+- `navInsert` / `navRemove`：维护 `sectionNav`；
+- `pageUpdate`：改 `intro` / `subtitle` 等页面字段，不允许改 `id` / `blocks`。
+
+`runTutorialBuild` 先读 `src`，再在内存应用覆盖层，再走 `validatePage` 与 `stripAuthorFields`。覆盖层目标不存在直接 fail，不静默跳过。`content-enhancements/` 进 git；PDF/assets/OCR/pages 仍不提交。
+
+### 31.3 两个新块
+
+`source-compare`（RSC）：
+
+```ts
+type: "source-compare";
+quotes: Array<{
+  sourceName: string;
+  sourceKind: "primary" | "secondary";
+  page: number;                 // PDF 顺序页
+  text: string | RawRichParagraph; // ≤80 字
+  note?: string | RawRichParagraph;
+}>;
+ourReading: RawRichParagraphs;
+difference?: RawRichParagraphs;
+sourceBlockId?: string;         // 必须指向本页 pdf-page
+```
+
+`step-drill`（client）：
+
+```ts
+type: "step-drill";
+steps: Array<{
+  id: string;
+  prompt: string | RawRichParagraph;
+  options: Array<{ key: string; text: string | RawRichParagraph; note?: ... }>;
+  answer: string;               // 必须在 options[].key
+  explanation: RawRichParagraphs;
+}>;
+summary?: RawRichParagraphs;
+```
+
+交互：逐步单选 → 确认 → 对错/选项 note/解析 → 下一步；最后显示「N 步全对 / 答对 X/N」并可重做。分步草稿写 `drafts[blockId].payload`，完成后写 `answers[blockId]`（choice 为 JSON 数组），进入现有复习排期。计入「互动」，不计入「题数」；页内答题卡仍只列 `example-reveal`。
+
+### 31.4 阅读功能
+
+- **本页原稿侧栏** `SourceRail`：2xl 右栏列本页 `pdf-page` 页码，点击跳原稿块；无原稿页时不渲染。
+- **题卡回源** `SourceJump`：从 `source` 解析 `原稿 pN`，跳到本页 `[data-pdf-page-number="N"]`；本页没有该页时显示「本页未附」，不伪造链接。
+- **知识速查** `CheatsheetDrawer`：工具栏「速查」打开抽屉，形式逻辑 4 节（翻译/有效推理/矛盾/文氏图），论证逻辑 6 节（结构/二句式/削弱/加强/因果/问法）；Esc / 遮罩 / 关闭按钮退出，关闭后焦点回到触发按钮。
+
+### 31.5 校验与证据
+
+新增：
+
+- `packages/tutorial/src/interactive-blocks.ts` + 单测：`source-compare` / `step-drill` 结构、摘录长度、页码、答案唯一性、编码/判分；
+- `scripts/lib/tutorial-enhancements.ts` + 单测：覆盖层读取/应用/失败路径；
+- `XSL-23` / `LUN-23`：增强页至少 1 个来源对照 + 1 个分步推演，摘录/页码/sourceBlockId/step-drill 全部合法；
+- `npm run e2e:tutorial-enhancement`：阅读功能入口、速查开/关、题卡回源、两页分步推演与刷新恢复。
+
+本机实测（2026-11-17）：
+
+```text
+tutorial:verify --tutorial all    8 教程各 22/22
+verify --only=XSL,LUN             XSL 26/26 / LUN 25/25
+npm test                          900/900
+e2e:tutorial-enhancement          37/37 assertions / 9/9 steps
+screenshots --only=...            12/12（390/768/1440 × 4 页）
+a11y xingshi-c2-p1                0 失败 / minNormal 4.86
+a11y lunzheng-c2-p1               0 失败 / minNormal 4.86
+```
+
+全量 `npm run verify` **435/436**；剩余一条与本轮无关的 live 漂移：`RPT-07` 排名百分位 22.5794% vs 快照 27.9016%（差 5.3222pt，容差 5pt）。首轮新代码曾命中 `UI-06`（`source-jump.tsx` 直接写 `behavior: smooth`），改走 `lib/motion.ts` 的 `scrollIntoViewSafe` 后通过。未改断言、未伪造数据。
+
+证据：`dashboard/docs/evidence/m41-tutorial-enhancement/{e2e.json,responsive.json,a11y-*.json,390,768,1440}/`。剩余章节按同一模板排入 backlog，不跨轮硬推。
+

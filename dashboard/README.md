@@ -286,13 +286,13 @@ npm run e2e:shenlun-zhejiang
 ## 9. 验收
 
 ```bash
-npm test          # 纯函数单测：786/786
-npm run verify    # 数据基线：366/410（44 条既有 RPT/HIS/SES/ANS/M2/M4 数据漂移；0 条教程内容失败；RPT 组需要网络 + 有效 cookie）
+npm test          # 纯函数单测：900/900
+npm run verify    # 数据基线：435/436（仅 RPT-07 排名百分位 live 漂移；0 条教程内容失败；RPT 组需要网络 + 有效 cookie）
 npm run typecheck
 npm run build
 ```
 
-分组：`RPT 9 / HIS 8 / SES 11 / ANS 12 / SNP 9 / ERR 4 / INV 5 / RTY 5 / M2 38 / M4 12 / M5 4 / WEB 19 / TUT 22 / YAN 24 / XSL 25 / LUN 24 / TX 27 / SL 27 / SLM 30 / SLN 18 / SLH 5 / SBL 11 / SLX 11 / SLE 7 / SET 9 / SLT 6 / SLA 4 / SLQ 5 / M15 5 / SS 14 = 410`。
+分组（本行为内容/学习组子集，不含 FRZ/COL/UI）：`RPT 9 / HIS 8 / SES 11 / ANS 12 / SNP 9 / ERR 4 / INV 5 / RTY 5 / M2 38 / M4 12 / M5 4 / WEB 19 / TUT 22 / YAN 24 / XSL 26 / LUN 25 / TX 27 / SL 27 / SLM 30 / SLN 18 / SLH 5 / SBL 11 / SLX 11 / SLE 7 / SET 9 / SLT 6 / SLA 4 / SLQ 5 / M15 5 / SS 14 = 412`。
 
 教程单独验收（两轨）：
 

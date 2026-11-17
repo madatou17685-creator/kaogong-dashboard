@@ -34,6 +34,11 @@ dashboard/logs/
 # 大体量视觉证据（WebP 不入库；JSON/文本证据仍提交）
 dashboard/docs/evidence/**/after-screenshots/
 dashboard/docs/evidence/**/screenshots/*.webp
+dashboard/docs/evidence/**/390/*.webp
+dashboard/docs/evidence/**/768/*.webp
+dashboard/docs/evidence/**/1024/*.webp
+dashboard/docs/evidence/**/1440/*.webp
+dashboard/docs/evidence/**/1536/*.webp
 
 # 系统与编辑器
 .zcode/
