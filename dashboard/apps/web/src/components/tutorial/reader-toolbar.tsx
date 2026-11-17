@@ -20,6 +20,7 @@ import {
 import { MobileOutlineDrawer } from "@/components/tutorial/mobile-outline-drawer";
 import { useReaderUiPreferences } from "@/components/tutorial/reader-ui-preferences";
 import { TutorialSearch } from "@/components/tutorial/search-dialog";
+import { CheatsheetDrawer } from "@/components/tutorial/cheatsheet-drawer";
 import { useTutorialProgress } from "@/components/tutorial/use-tutorial-progress";
 import type { OutlineChapterBadge } from "@/components/tutorial/outline";
 import type { TutorialLearningBlock } from "@/lib/tutorial-learning";
@@ -419,6 +420,7 @@ export function ReaderToolbar({
           )}
 
           <TutorialSearch tutorialKey={tutorialKey} />
+          <CheatsheetDrawer tutorialKey={tutorialKey} />
 
           <button
             type="button"

@@ -74,7 +74,9 @@ interface TutorialProgressValue {
   setAnswer: (blockId: string, answer: TutorialAnswerInput) => void;
   setDraft: (
     blockId: string,
-    draft: Pick<TutorialDraft, "choice" | "excludedKeys">,
+    draft: Pick<TutorialDraft, "choice" | "excludedKeys"> & {
+      payload?: string;
+    },
   ) => void;
   clearAnswer: (blockId: string) => void;
   clearAnswers: (blockIds: string[]) => void;
@@ -140,7 +142,9 @@ export function TutorialProgressProvider({
   const setDraft = useCallback(
     (
       blockId: string,
-      draft: Pick<TutorialDraft, "choice" | "excludedKeys">,
+      draft: Pick<TutorialDraft, "choice" | "excludedKeys"> & {
+        payload?: string;
+      },
     ) => {
       setProgress((prev) => setDraftInProgress(prev, blockId, draft));
     },

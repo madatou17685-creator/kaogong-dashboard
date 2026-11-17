@@ -24,6 +24,7 @@ import {
   HintHighlightProvider,
 } from "@/components/tutorial/hint-highlight-context";
 import { ImageLightbox } from "@/components/tutorial/image-lightbox";
+import { SourceJump } from "@/components/tutorial/source-jump";
 import { useTutorialProgress } from "@/components/tutorial/use-tutorial-progress";
 import { useReaderUiPreferences } from "@/components/tutorial/reader-ui-preferences";
 import { RichParagraph } from "@/components/tutorial/rich-text";
@@ -338,9 +339,12 @@ export function QuestionCard({
       >
         <header className="relative z-20 flex flex-wrap items-start justify-between gap-2">
           <div className="min-w-0">
-            <p className="text-xs text-subtle">
-              {block.source ?? "例题"}
-              {block.isRealQuestion ? " · 真题" : ""}
+            <p className="flex flex-wrap items-center gap-1.5 text-xs text-subtle">
+              <span>
+                {block.source ?? "例题"}
+                {block.isRealQuestion ? " · 真题" : ""}
+              </span>
+              <SourceJump source={block.source} />
             </p>
             {block.title ? (
               titleHidden ? (

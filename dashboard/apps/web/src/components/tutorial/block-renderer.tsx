@@ -15,6 +15,7 @@ import { MediaBlock } from "@/components/tutorial/blocks/media";
 import type { PdfPageEntry } from "@/components/tutorial/pdf-page-viewer";
 import { ProseBlock } from "@/components/tutorial/blocks/prose";
 import { SectionHeadingBlock } from "@/components/tutorial/blocks/section-heading";
+import { SourceCompareBlock } from "@/components/tutorial/blocks/source-compare";
 import { TipBlock } from "@/components/tutorial/blocks/tip";
 import { UnknownBlock } from "@/components/tutorial/blocks/unknown";
 import {
@@ -115,6 +116,12 @@ function renderBlock(
   if (isBlockOfType(block, "argument-sort")) {
     return <HeavyBlock block={block} tutorialKey={tutorialKey} />;
   }
+  if (isBlockOfType(block, "source-compare")) {
+    return <SourceCompareBlock block={block} />;
+  }
+  if (isBlockOfType(block, "step-drill")) {
+    return <HeavyBlock block={block} tutorialKey={tutorialKey} />;
+  }
   if (isBlockOfType(block, "material-highlight")) {
     return <HeavyBlock block={block} tutorialKey={tutorialKey} />;
   }
@@ -182,6 +189,7 @@ const NOTE_BLOCK_TYPES = new Set([
   "formula",
   "flow",
   "compare",
+  "source-compare",
   "accordion",
   "card-grid",
   "media",

@@ -349,6 +349,38 @@ test("draft：提交后清空；排除最后候选被阻止", () => {
   assert.equal(progress.drafts["alpha-q1"], undefined);
 });
 
+test("step-drill 草稿 payload：保存、解析、提交后清空", () => {
+  const payload = JSON.stringify({
+    stepIndex: 1,
+    answers: { s1: "A" },
+    confirmed: false,
+  });
+  let progress = setDraftInProgress(
+    emptyProgress(),
+    "alpha-sd1",
+    { choice: null, excludedKeys: [], payload },
+    10,
+  );
+  assert.equal(progress.drafts["alpha-sd1"]?.payload, payload);
+
+  const parsed = parseProgress(JSON.stringify(progress));
+  assert.equal(parsed.drafts["alpha-sd1"]?.payload, payload);
+
+  progress = setAnswerInProgress(progress, "alpha-sd1", {
+    choice: "[]",
+    correct: false,
+    at: 11,
+  });
+  assert.equal(progress.drafts["alpha-sd1"], undefined);
+
+  const empty = setDraftInProgress(emptyProgress(), "alpha-sd2", {
+    choice: null,
+    excludedKeys: [],
+    payload: "",
+  });
+  assert.equal(empty.drafts["alpha-sd2"], undefined);
+});
+
 test("续学：有效 lastPageId 直达；失效回退默认页", () => {
   const progress = parseProgress(JSON.stringify(V1));
   const tutorial = CATALOG.tutorials[0]!;

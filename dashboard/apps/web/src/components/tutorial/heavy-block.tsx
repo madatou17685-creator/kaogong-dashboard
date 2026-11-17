@@ -72,6 +72,14 @@ const ArgumentSortBlock = dynamic(
   { loading: () => <BlockSkeleton height={240} /> },
 );
 
+const StepDrillBlock = dynamic(
+  () =>
+    import("@/components/tutorial/step-drill").then(
+      (m) => m.StepDrillBlock,
+    ),
+  { loading: () => <BlockSkeleton height={320} /> },
+);
+
 const MaterialHighlightBlock = dynamic(
   () =>
     import("@/components/tutorial/material-highlight").then(
@@ -123,6 +131,9 @@ export function HeavyBlock({
   }
   if (isType(block, "argument-sort")) {
     return <ArgumentSortBlock block={block} />;
+  }
+  if (isType(block, "step-drill")) {
+    return <StepDrillBlock block={block} />;
   }
   if (isType(block, "material-highlight")) {
     return <MaterialHighlightBlock block={block} />;

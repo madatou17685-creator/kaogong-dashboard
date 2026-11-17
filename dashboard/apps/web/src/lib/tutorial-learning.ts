@@ -50,6 +50,11 @@ export interface TutorialDraft {
   choice: string | null;
   excludedKeys: string[];
   updatedAt: number;
+  /**
+   * 分步推演（step-drill）的未完成进度；JSON 字符串，最多 4096 字。
+   * 选择题草稿不写该字段，旧数据缺省不受影响。
+   */
+  payload?: string;
 }
 
 export interface TutorialErrorTagEntry {
@@ -187,8 +192,23 @@ function parseDraft(value: unknown): TutorialDraft | null {
   const updatedAt = finiteNumber(value.updatedAt) ?? 0;
   const normalizedChoice =
     choice !== null && excludedKeys.includes(choice) ? null : choice;
-  if (normalizedChoice === null && excludedKeys.length === 0) return null;
-  return { choice: normalizedChoice, excludedKeys, updatedAt };
+  const payload =
+    typeof value.payload === "string" && value.payload.length > 0
+      ? value.payload.slice(0, 4096)
+      : undefined;
+  if (
+    normalizedChoice === null &&
+    excludedKeys.length === 0 &&
+    payload === undefined
+  ) {
+    return null;
+  }
+  return {
+    choice: normalizedChoice,
+    excludedKeys,
+    updatedAt,
+    ...(payload === undefined ? {} : { payload }),
+  };
 }
 
 function parsePages(value: unknown): TutorialProgress["pages"] {
@@ -515,7 +535,9 @@ export function clearAnswersInProgress(
 export function setDraftInProgress(
   progress: TutorialProgress,
   blockId: string,
-  draft: Pick<TutorialDraft, "choice" | "excludedKeys">,
+  draft: Pick<TutorialDraft, "choice" | "excludedKeys"> & {
+    payload?: string;
+  },
   at: number = Date.now(),
 ): TutorialProgress {
   const excludedKeys = [...new Set(draft.excludedKeys)];
@@ -523,11 +545,24 @@ export function setDraftInProgress(
     draft.choice !== null && excludedKeys.includes(draft.choice)
       ? null
       : draft.choice;
+  const payload =
+    typeof draft.payload === "string" && draft.payload.length > 0
+      ? draft.payload.slice(0, 4096)
+      : undefined;
   const drafts = { ...progress.drafts };
-  if (choice === null && excludedKeys.length === 0) {
+  if (
+    choice === null &&
+    excludedKeys.length === 0 &&
+    payload === undefined
+  ) {
     delete drafts[blockId];
   } else {
-    drafts[blockId] = { choice, excludedKeys, updatedAt: at };
+    drafts[blockId] = {
+      choice,
+      excludedKeys,
+      updatedAt: at,
+      ...(payload === undefined ? {} : { payload }),
+    };
   }
   return { ...progress, drafts };
 }
@@ -574,7 +609,8 @@ export function toggleExcludedKey(
 export type TutorialInteractiveBlockType =
   | "example-reveal"
   | "argument-structure"
-  | "argument-sort";
+  | "argument-sort"
+  | "step-drill";
 
 export interface TutorialLearningBlock {
   id: string;
@@ -652,7 +688,8 @@ export function isInteractiveBlockType(
   return (
     type === "example-reveal" ||
     type === "argument-structure" ||
-    type === "argument-sort"
+    type === "argument-sort" ||
+    type === "step-drill"
   );
 }
 

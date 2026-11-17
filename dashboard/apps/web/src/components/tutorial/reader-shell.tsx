@@ -7,6 +7,10 @@ import {
   SectionRail,
   type SectionNavItem,
 } from "@/components/tutorial/section-rail";
+import {
+  SourceRail,
+  type SourceRailPage,
+} from "@/components/tutorial/source-rail";
 import type { PageGuidedStatusInput } from "@/components/tutorial/page-learning-status";
 import type { TutorialLearningBlock } from "@/lib/tutorial-learning";
 
@@ -29,6 +33,7 @@ export function ReaderShell({
   next,
   chapterBadges = {},
   sectionNavItems,
+  sourcePages = [],
   interactiveBlocks,
   emptyStatusLabel,
   guided = null,
@@ -42,6 +47,8 @@ export function ReaderShell({
   next: TutorialIndexPage | null;
   chapterBadges?: Record<string, OutlineChapterBadge[]>;
   sectionNavItems: SectionNavItem[];
+  /** 本页 pdf-page 块；只在右栏显示，不参与学习记录。 */
+  sourcePages?: SourceRailPage[];
   interactiveBlocks: TutorialLearningBlock[];
   emptyStatusLabel?: string;
   /** 方法论带做投影；右栏本页状态与顶部工具栏共用同一份状态。 */
@@ -87,7 +94,8 @@ export function ReaderShell({
       </div>
 
       <aside data-reader-chrome className="hidden min-w-0 2xl:block">
-        <div className="sticky top-16">
+        <div className="sticky top-16 max-h-[calc(100dvh-5rem)] overflow-y-auto overscroll-contain">
+          <SourceRail pages={sourcePages} />
           <SectionRail
             pageId={currentPageId}
             basePath={basePath}

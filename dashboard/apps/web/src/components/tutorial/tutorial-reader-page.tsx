@@ -256,7 +256,8 @@ export async function TutorialReaderPage({
       }
       if (
         block.type === "argument-structure" ||
-        block.type === "argument-sort"
+        block.type === "argument-sort" ||
+        block.type === "step-drill"
       ) {
         return [
           {
@@ -354,6 +355,10 @@ export async function TutorialReaderPage({
           next={next}
           chapterBadges={outlineChapterBadges}
           sectionNavItems={sectionNavItems}
+          sourcePages={pdfPageGroup.map((entry) => ({
+            blockId: entry.id,
+            pageNumber: entry.pageNumber,
+          }))}
           interactiveBlocks={interactiveBlocks}
           emptyStatusLabel={shenlunStatusLabel}
           guided={guidedPageStatus}
