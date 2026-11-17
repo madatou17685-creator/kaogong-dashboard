@@ -1595,3 +1595,112 @@ npm run build                     通过
 
 证据：`dashboard/docs/evidence/m43-tutorial-enhancement/{e2e.json,responsive.json,a11y-*.json,390,768,1440}/`。剩余 69 页（形式逻辑 23、论证逻辑 46）继续按同一模板推进；下一批建议 `xingshi-c4 (4) + lunzheng-c3-p22..p30 (9)`，或 `lunzheng-c3-p22..p34 (13)` 直接收掉第 3 章。
 
+## 34. 言语精读增强（M44，2026-11-18）
+
+> 编号说明：开工时 M43 已被论证逻辑第 3 章占用，言语增强改用 M44；证据目录为
+> `dashboard/docs/evidence/m44-yanyu-enhancement/`。
+
+### 34.1 范围与计数
+
+本轮只做第 1–3 箭 8 页，先把“原稿对照 + 句间拆解 + 分步推演 + 选项诊断”的模板跑通：
+
+| 箭 | 页 | 来源对照 | 分步推演 | 句间拆解 | 选项归类 | 方法卡 |
+|---|---|---:|---:|---:|---:|---|
+| 第 1 箭 中心理解（一） | 3 | 3 | 3 | 3 | 1 | 2 table |
+| 第 2 箭 中心理解（二） | 3 | 3 | 3 | 3 | 0 | 1 compare + 2 table |
+| 第 3 箭 对策类文段 | 2 | 2 | 2 | 2 | 1 | 1 flow + 2 table |
+
+构建产物：29/29 页、**423 块**、141 题、76 原稿、6 个 table、1 个 compare、1 个 flow、3 个 `card-grid`。
+新增 8 段“再深一层”prose、8 个“只记一句话”callout；141 题答案、题目 ID、页面 ID 均未改。
+
+### 34.2 单页模板
+
+每页按同一顺序插入：
+
+1. `pageUpdate.intro`：本节目标 + 先修 + 学完能做到什么。
+2. `source-compare`：原稿短摘录（≤80 字，标印刷页码）→ 本站解读 → 差异/补充 → 同页 `pdf-page` 锚点。
+3. `prose`“再深一层”：原理、适用边界、常见反例。
+4. `table` / `compare` / `flow`：方法卡（关联词、行文脉络、选项排除、首句、分述句、对策模式等）。
+5. `argument-structure`（`roleSet: "passage"`）：给代表文段逐句标角色，提交后逐句判对错。
+6. `step-drill`：3–4 步走完“找中心句 → 提主题词 → 同义替换 → 排干扰项”。
+7. 部分页加 `argument-sort`：把选项归入“正确答案 / 一定不能选 / 基本不能选 / 可次选”或“好对策 / 形式对策 / 问题项 / 例子背景”。
+8. 章末 `card-grid` + 原有 `cta-panel`；页末 `callout`“只记一句话”。
+
+题目层只做三件事：`source` 追加 `· 原稿 p.N`（启用现有 `SourceJump`）、代表题加 `hintTerms`、代表题 `analysis` 追加“考场路径”。不改答案与选项批注。
+
+### 34.3 速查与角色集
+
+- `apps/web/src/lib/tutorial-cheatsheet.ts` 新增言语 7 节：3 步走 / 找重点信号 / 行文脉络 / 主题词 / 选项排除 / 语句表达 / 逻辑填空。`CheatsheetDrawer` 自动对 `yanyu` 生效。
+- `RawArgumentStructureBlock` 新增 `roleSet?: "argument" | "passage"`；`passage` 角色集为 `topic/background/problem/solution/conclusion/example/explanation/parallel`。缺省仍是 `argument`，形式逻辑/论证逻辑 12 个既有块零回归；新增 2 条单测覆盖混用拦截。
+- `checkEnhancementLayer` 的页码口径改为自动检测：`source-pages.json` 有 `pdfPage` 用 PDF 顺序页，否则用印刷页。言语此前没有 `pdfPage` 字段，直接复用 `pdfPageSet` 会把所有来源页码误报为非法。
+
+### 34.4 校验与证据
+
+```text
+tutorial:build --tutorial yanyu --all     应用内容增强 8 页；29 页 / 423 块 / 141 题 / 76 原稿
+tutorial:verify --tutorial yanyu          22/22
+verify --only=YAN                         25/25
+YAN-25                                    8 页增强 / 8 来源对照 / 8 分步推演 / 8 句间拆解 / 2 归类互动
+npm test                                  902/902
+npm run typecheck                         0
+npm run build                             通过
+e2e:tutorial-enhancement                  179/179 断言 / 42/42 步
+screenshots（3 页 × 3 视口）               9/9
+a11y yanyu-c1-p1                          0 失败 / minNormal 4.86
+check:tutorial-responsive（29 页 × 5 视口） 145/145
+```
+
+全量 `npm run verify` 仍为 **436/437**，唯一失败是 `RPT-07` live 排名漂移（22.5794% vs 快照 27.9016%，差 5.3222pt，容差 5pt）；与本轮无关，未改断言。
+
+证据：`dashboard/docs/evidence/m44-yanyu-enhancement/{e2e.json,responsive.json,responsive-all.json,a11y-yanyu-c1-p1.json,390,768,1440}/`。
+
+### 34.5 后续
+
+- 第 4–7 箭 11 页：转折因果、细节判断、语句填空/接语、语句排序。
+- 第 8–12 箭 10 页：逻辑填空、并列、多空、总复习。
+- 每批只追加 `content-enhancements/yanyu/manifest.json`，`YAN-25` 自动扩大范围；全部完成后可加 `YAN-26`“29 页均有来源对照 + 分步推演”。
+- 真正的第二来源（其他老师/粉笔官方解析）需要用户另行提供材料；本轮只接张弓原稿，不伪造 `secondary`。
+
+## 35. 教程精读第四批：形式逻辑第 4 章 + 论证逻辑第 3 章（下）（M45，2026-11-18）
+
+> 编号说明：开工时 M43 已被论证逻辑第 3 章（中）占用，M44 已被并发言语增强占用，
+> 本批改用 M45；证据目录为 `dashboard/docs/evidence/m45-tutorial-enhancement/`。
+
+### 35.1 范围与计数
+
+| 教程 | 页 | 章节 | 来源对照 | 分步推演 | 构建产物 |
+|---|---:|---|---:|---:|---|
+| 形式逻辑 | 4 | 第 4 章 p1–p4（推矛盾原理 → 殊途同归 → 入选名额 → 综合练习） | 4 | 4 | 34/34 页；**399 块**；154 题；80 原稿 |
+| 论证逻辑 | 9 | 第 3 章 p22–p30（历史/科技他因 → 其他角度他因 → 前真后假 → 前假后真/假 → 直接举例子） | 9 | 9 | 78/78 页；**961 块**；356 题；200 原稿 |
+
+- 新增 6 个 `table`、3 个 `compare`；`xingshi-c4-p4` 加「第 4 章方法地图」+ 第 5 章 CTA。
+- `xingshi-c4-p1` 把推矛盾拆成「假设—推出—对照」三步；`c4-p3` 把名额约束纳入矛盾检查。
+- `lunzheng-c3-p22` 历史/科技题各拆「主体—制度/模型—效果」；p25 四种组合表；p27 前假后真/假对照；p28 三种强支持。
+- 短摘录 ≤80 字，标 PDF 页码；`sourceBlockId` 只指向本页实际存在的 `pdf-page`。
+
+### 35.2 校验与证据
+
+```text
+tutorial:build --tutorial xingshi --all      应用内容增强 15 页；34/34 页 / 399 块 / 154 题
+tutorial:build --tutorial lunzheng --all     应用内容增强 37 页；78/78 页 / 961 块 / 356 题
+tutorial:verify --tutorial all               8 教程各 22/22
+XSL-23                                       15 页增强 / 16 来源对照 / 17 分步推演
+LUN-23                                       37 页增强 / 37 来源对照 / 37 分步推演
+verify --only=XSL,LUN,UI                     58/58
+e2e:tutorial-enhancement                     231/231 断言 / 54/54 步
+screenshots（4 页 × 3 视口）                  12/12
+a11y lunzheng-c3-p25 / xingshi-c4-p1         0 失败 / minNormal 4.86
+npm run typecheck                            0
+npm run build                                通过
+```
+
+本卡运行 `npm test` 为 **902/902**、全量 `npm run verify` 为 **436/437**；其中 2 条测试与 1 条 YAN 检查来自工作区另一会话未提交的 yanyu 改动，**未纳入 M45 提交**；唯一失败仍是 `RPT-07` live 排名漂移（22.5794% vs 快照 27.9016%，差 5.3222pt，容差 5pt），未改断言。
+
+证据：`dashboard/docs/evidence/m45-tutorial-enhancement/{e2e.json,responsive.json,a11y-*.json,390,768,1440}/`。
+
+### 35.3 后续
+
+- 论证逻辑第 3 章还剩 p31–p34（4 页）；第 4–10 章 33 页未做。
+- 形式逻辑还剩第 5–8 章 19 页未做。
+- 剩余合计 **56 页**（形式逻辑 19、论证逻辑 37）；下一批建议 `lunzheng-c3-p31..p34 (4) + lunzheng-c4 (5) = 9` 先收第 3 章并进入第 4 章，或 `xingshi-c5..c6 (9)` 先推形式逻辑。
+- 每批只追加对应 `content-enhancements/{xingshi,lunzheng}/manifest.json`，`XSL-23` / `LUN-23` 自动扩大范围。
