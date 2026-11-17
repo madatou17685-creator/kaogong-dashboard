@@ -1,0 +1,404 @@
+{
+  "pageId": "lunzheng-c6-p3",
+  "operations": [
+    {
+      "op": "pageUpdate",
+      "set": {
+        "intro": [
+          {
+            "text": "解释题综合练习：措施后结果更糟，先查措施是否改变其他变量；两个排名并存，先查分母是否相同。"
+          }
+        ]
+      }
+    },
+    {
+      "op": "update",
+      "blockId": "lunzheng-c6-p3-b2",
+      "set": {
+        "paragraphs": [
+          [
+            {
+              "text": "当题干说“某措施后结果反而更糟”，先问这个措施是否改变了其他变量：业务量、使用时长、外部迁入、替代品价格。"
+            }
+          ],
+          [
+            {
+              "text": "当题干给两个排名或两个比例，先问分母是否相同；分母不同，两个结论可以同时为真。"
+            }
+          ],
+          [
+            {
+              "text": "效率提高可能带来更多业务量，员工反而更忙；涨价不影响需求，先看受影响的使用场景占比。"
+            }
+          ],
+          [
+            {
+              "text": "解释项要覆盖变化，不只解释现状；只说明“部分仍需人工”“有些人仍晚接”都不够。"
+            }
+          ]
+        ]
+      }
+    },
+    {
+      "op": "insertAfter",
+      "blockId": "lunzheng-c6-p3-b3",
+      "blocks": [
+        {
+          "id": "lunzheng-c6-p3-sc01",
+          "type": "source-compare",
+          "title": "原稿的综合解释",
+          "quotes": [
+            {
+              "sourceName": "薛睿",
+              "sourceKind": "primary",
+              "page": 170,
+              "text": "解释：乙品牌的销量远大于甲品牌。",
+              "note": "占比高不等于绝对量大。"
+            },
+            {
+              "sourceName": "薛睿",
+              "sourceKind": "primary",
+              "page": 170,
+              "text": "解释：引入一个让店员更忙的原因。",
+              "note": "自动排版后业务量上涨。"
+            }
+          ],
+          "ourReading": [
+            [
+              {
+                "text": "比例与总量是两个口径：甲品牌八成买主是女性，但总销量小，女性买主的绝对数仍可能少于乙。"
+              }
+            ],
+            [
+              {
+                "text": "效率工具可能扩大业务量：排版更快，接单更多，员工不会更闲。"
+              }
+            ]
+          ],
+          "difference": [
+            [
+              {
+                "text": "本站把综合解释拆成“变量变化—分母口径—受影响人群”三查，并配 3 道真题；原稿用汽车占比、打印店、共享单车示范。"
+              }
+            ]
+          ],
+          "sourceBlockId": "lunzheng-c6-p3-pdf-01"
+        },
+        {
+          "id": "lunzheng-c6-p3-table01",
+          "type": "table",
+          "title": "综合解释三查",
+          "columns": [
+            "检查",
+            "问什么",
+            "本题落点"
+          ],
+          "rows": [
+            [
+              {
+                "content": "变量变化"
+              },
+              {
+                "content": "措施是否改变了其他量？"
+              },
+              {
+                "content": "自动排版后业务量上涨"
+              }
+            ],
+            [
+              {
+                "content": "分母口径"
+              },
+              {
+                "content": "两个比例的分母一样吗？"
+              },
+              {
+                "content": "甲占比高但总销量低"
+              }
+            ],
+            [
+              {
+                "content": "受影响人群"
+              },
+              {
+                "content": "涨价影响到多少人？"
+              },
+              {
+                "content": "超过一小时骑行的人极少"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "op": "insertAfter",
+      "blockId": "lunzheng-c6-p3-q326",
+      "blocks": [
+        {
+          "id": "lunzheng-c6-p3-sd01",
+          "type": "step-drill",
+          "title": "跟做：解释综合（3 步）",
+          "intro": [
+            [
+              {
+                "text": "先找“看似矛盾”的两个数，再查分母、变量或受影响人群。"
+              }
+            ]
+          ],
+          "steps": [
+            {
+              "id": "s1",
+              "prompt": "q324：甲品牌八成购买者是女性，但女性购车量第一是乙品牌。哪项最能解释？",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "甲品牌总销量远低于乙品牌。",
+                  "note": "占比高、总量低。"
+                },
+                {
+                  "key": "B",
+                  "text": "乙品牌女性买主占 75%。",
+                  "note": "乙也高，不解释第一。"
+                },
+                {
+                  "key": "C",
+                  "text": "排行榜旨在引导购车意图。",
+                  "note": "无关。"
+                },
+                {
+                  "key": "D",
+                  "text": "购买意愿与行为不一致。",
+                  "note": "太笼统。"
+                }
+              ],
+              "answer": "A",
+              "explanation": [
+                [
+                  {
+                    "text": "A 说明甲女性占比高但总销量低，女性买主绝对数仍可能少于乙，两个结论并不矛盾。"
+                  }
+                ]
+              ]
+            },
+            {
+              "id": "s2",
+              "prompt": "q325：打印店装自动排版软件后，员工反而更忙。哪项最能解释？",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "部分文档有特殊排版要求，仍需人工。",
+                  "note": "部分仍需人工。"
+                },
+                {
+                  "key": "B",
+                  "text": "自动排版后，文印装订业务量大幅上涨。",
+                  "note": "业务量上涨。"
+                },
+                {
+                  "key": "C",
+                  "text": "新软件需要培训才能熟练。",
+                  "note": "短期因素。"
+                },
+                {
+                  "key": "D",
+                  "text": "没有调整排版和打印收费标准。",
+                  "note": "与工作量无关。"
+                }
+              ],
+              "answer": "B",
+              "explanation": [
+                [
+                  {
+                    "text": "B 说明效率提高带来更多业务量，员工反而更忙，直接解释变化。"
+                  }
+                ]
+              ]
+            },
+            {
+              "id": "s3",
+              "prompt": "q326：共享单车第一小时后每半小时从 1 元涨到 2 元，月均使用人次却没减少。哪项解释最合理？",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "比多次换乘公交便宜。",
+                  "note": "涨价后未必。"
+                },
+                {
+                  "key": "B",
+                  "text": "人们消费意愿增强。",
+                  "note": "太笼统。"
+                },
+                {
+                  "key": "C",
+                  "text": "单次骑行超过一小时的市民微乎其微。",
+                  "note": "受影响人群极少。"
+                },
+                {
+                  "key": "D",
+                  "text": "当地只有一家运营商。",
+                  "note": "垄断不解释需求不变。"
+                }
+              ],
+              "answer": "C",
+              "explanation": [
+                [
+                  {
+                    "text": "涨价只发生在第一小时后，C 说明几乎没人受影响，所以使用量不变。"
+                  }
+                ]
+              ]
+            }
+          ],
+          "summary": [
+            [
+              {
+                "text": "解释综合：比例看分母，效率看业务量，涨价看受影响人群。"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "lunzheng-c6-p3-map01",
+          "type": "card-grid",
+          "title": "第 6 章解释题地图",
+          "columns": 2,
+          "cards": [
+            {
+              "id": "map-two-facts",
+              "title": "标两边",
+              "points": [
+                [
+                  {
+                    "text": "本意 A，实际 B"
+                  }
+                ],
+                [
+                  {
+                    "text": "正确项要同时覆盖"
+                  }
+                ]
+              ]
+            },
+            {
+              "id": "map-incentive",
+              "title": "激励变化",
+              "points": [
+                [
+                  {
+                    "text": "收费/处罚变成许可"
+                  }
+                ],
+                [
+                  {
+                    "text": "行为反向增加"
+                  }
+                ]
+              ]
+            },
+            {
+              "id": "map-supply",
+              "title": "供需替代",
+              "points": [
+                [
+                  {
+                    "text": "替代品降价/变强"
+                  }
+                ],
+                [
+                  {
+                    "text": "份额转移"
+                  }
+                ]
+              ]
+            },
+            {
+              "id": "map-denominator",
+              "title": "分母口径",
+              "points": [
+                [
+                  {
+                    "text": "占比 vs 总量"
+                  }
+                ],
+                [
+                  {
+                    "text": "两个排名可并存"
+                  }
+                ]
+              ]
+            },
+            {
+              "id": "map-variable",
+              "title": "其他变量",
+              "points": [
+                [
+                  {
+                    "text": "效率提高→业务量上涨"
+                  }
+                ],
+                [
+                  {
+                    "text": "措施改变其他量"
+                  }
+                ]
+              ]
+            },
+            {
+              "id": "map-coverage",
+              "title": "覆盖变化",
+              "points": [
+                [
+                  {
+                    "text": "只解释一半不够"
+                  }
+                ],
+                [
+                  {
+                    "text": "要解释“为什么变”"
+                  }
+                ]
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "op": "navInsert",
+      "after": "s3",
+      "item": {
+        "id": "lunzheng-c6-p3-nav-sc",
+        "label": "来源对照",
+        "targetBlockId": "lunzheng-c6-p3-sc01"
+      }
+    },
+    {
+      "op": "navInsert",
+      "after": "lunzheng-c6-p3-nav-sc",
+      "item": {
+        "id": "lunzheng-c6-p3-nav-table",
+        "label": "综合三查",
+        "targetBlockId": "lunzheng-c6-p3-table01"
+      }
+    },
+    {
+      "op": "navInsert",
+      "after": "s6",
+      "item": {
+        "id": "lunzheng-c6-p3-nav-drill",
+        "label": "解释综合",
+        "targetBlockId": "lunzheng-c6-p3-sd01"
+      }
+    },
+    {
+      "op": "navInsert",
+      "after": "lunzheng-c6-p3-nav-drill",
+      "item": {
+        "id": "lunzheng-c6-p3-nav-map",
+        "label": "第 6 章地图",
+        "targetBlockId": "lunzheng-c6-p3-map01"
+      }
+    }
+  ]
+}
