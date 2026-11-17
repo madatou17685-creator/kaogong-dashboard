@@ -1529,3 +1529,40 @@ a11y lunzheng-c2-p1               0 失败 / minNormal 4.86
 
 证据：`dashboard/docs/evidence/m41-tutorial-enhancement/{e2e.json,responsive.json,a11y-*.json,390,768,1440}/`。剩余章节按同一模板排入 backlog，不跨轮硬推。
 
+## 32. 教程精读第二批：形式逻辑第 3 章 + 论证逻辑第 3 章（上）（M42，2026-11-17）
+
+### 32.1 范围与计数
+
+| 教程 | 页 | 章节 | 来源对照 | 分步推演 | 构建产物 |
+|---|---:|---|---:|---:|---|
+| 形式逻辑 | 5 | 第 3 章 判断逻辑真假（c3-p1..p5） | 5 | 5 | 34/34 页；**385 块**；154 题；80 原稿 |
+| 论证逻辑 | 8 | 第 3 章 因果推理 p1–p8（c3-p1..p8） | 8 | 8 | 78/78 页；**893 块**；356 题；200 原稿 |
+
+- 形式逻辑第 3 章一次收章：c3-p5 加 `card-grid` 方法地图 + `cta-panel` 到第 4 章。
+- 论证逻辑只完成第 3 章的 p1–p8（因果方向、问法、建立联系、多步推理、难题）；p9–p34 留到下一批，p8 加「因果推理（上）方法地图」+ CTA 到 p9，不假装整章完成。
+- `xingshi-c3-p4` 原本 prose=0（只有 key-point + 5 题），本次补 5 段「四类必要条件」prose + 方向速查表 + 5 步方向推演。
+- 所有新页继续复用 `source-compare` / `step-drill`，短摘录 ≤80 字，标 PDF 页码，`sourceBlockId` 指本页 `pdf-page`；没有改已有题目的答案/题号/解析。
+
+### 32.2 新页覆盖
+
+- 形式逻辑：`xingshi-c3-p1`（第2章 vs 第3章 / 直接对比 vs 代入验证）、`c3-p2`（代入验证 + 矛盾关系表）、`c3-p3`（前真后假 + 四格排除表）、`c3-p4`（必要/充分方向）、`c3-p5`（章末混合自测 + 地图）。
+- 论证逻辑：`lunzheng-c3-p1`（因果方向）、`c3-p2`（两种削弱）、`c3-p3`（问法/选项模式）、`c3-p4`（一句式 vs 两句式）、`c3-p5`（建立联系）、`c3-p6`（支持只补桥）、`c3-p7`（多步链）、`c3-p8`（难题三层过滤 + 段末地图）。
+
+### 32.3 校验与证据
+
+新增页面只进 `content-enhancements/{xingshi,lunzheng}/manifest.json`，`XSL-23` / `LUN-23` 自动扩大检查范围：
+
+```text
+tutorial:verify --tutorial all    8 教程各 22/22
+XSL-23                            11 页增强 / 12 来源对照 / 13 分步推演
+LUN-23                            15 页增强 / 15 来源对照 / 15 分步推演
+npm test                          900/900
+e2e:tutorial-enhancement          89/89 断言 / 21/21 步
+screenshots                       12/12（390/768/1440 × 4 页）
+a11y xingshi-c3-p2 / lunzheng-c3-p5  0 失败，minNormal 4.86
+```
+
+全量 `npm run verify` 仍为 **435/436**，唯一失败 `RPT-07` live 排名漂移（22.5794% vs 快照 27.9016%，差 5.3222pt，容差 5pt）；与本轮内容无关，未改断言。
+
+证据：`dashboard/docs/evidence/m42-tutorial-enhancement/{e2e.json,responsive.json,a11y-*.json,390,768,1440}/`。剩余 82 页（形式逻辑 23、论证逻辑 59）继续按同一模板推进；下一批建议 `lunzheng-c3-p9..p21`。
+

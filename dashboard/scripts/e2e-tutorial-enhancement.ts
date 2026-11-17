@@ -60,6 +60,30 @@ const DRILL_PAGES: DrillSpec[] = [
     progressKey: "kg:tutorial:v1:lunzheng",
     firstAnswer: "A",
   },
+  {
+    key: "xingshi-c3-p2",
+    path: "/tutorials/xingshi/xingshi-c3-p2",
+    progressKey: "kg:tutorial:v1:xingshi",
+    firstAnswer: "D",
+  },
+  {
+    key: "xingshi-c3-p4",
+    path: "/tutorials/xingshi/xingshi-c3-p4",
+    progressKey: "kg:tutorial:v1:xingshi",
+    firstAnswer: "B",
+  },
+  {
+    key: "lunzheng-c3-p5",
+    path: "/tutorials/lunzheng/lunzheng-c3-p5",
+    progressKey: "kg:tutorial:v1:lunzheng",
+    firstAnswer: "D",
+  },
+  {
+    key: "lunzheng-c3-p8",
+    path: "/tutorials/lunzheng/lunzheng-c3-p8",
+    progressKey: "kg:tutorial:v1:lunzheng",
+    firstAnswer: "D",
+  },
 ];
 
 function parseArgs(argv: string[]): Args {
