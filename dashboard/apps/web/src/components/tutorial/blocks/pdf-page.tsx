@@ -1,10 +1,11 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { ChevronDown, Maximize2 } from "lucide-react";
 import type { RawPdfPageBlock } from "@kg/tutorial";
 import { toAssetUrl } from "@kg/tutorial/asset-url";
 import { RichParagraph } from "@/components/tutorial/rich-text";
+import { scrollIntoViewSafe } from "@/lib/motion";
 import {
   PdfPageViewer,
   type PdfPageEntry,
@@ -28,6 +29,21 @@ export function PdfPageBlock({
   group?: PdfPageEntry[];
 }) {
   const [open, setOpen] = useState(false);
+  const detailsRef = useRef<HTMLDetailsElement>(null);
+
+  useEffect(() => {
+    const handler = (event: Event) => {
+      const detail = (event as CustomEvent<{ pageNumber?: number }>).detail;
+      if (!detail || detail.pageNumber !== block.pageNumber) return;
+      if (detailsRef.current) {
+        detailsRef.current.open = true;
+        scrollIntoViewSafe(detailsRef.current, { block: "start" });
+      }
+      setOpen(true);
+    };
+    document.addEventListener("kg:open-pdf-page", handler);
+    return () => document.removeEventListener("kg:open-pdf-page", handler);
+  }, [block.pageNumber]);
 
   const entries: PdfPageEntry[] =
     group.length > 0
@@ -66,7 +82,7 @@ export function PdfPageBlock({
     >
       <figcaption className="sr-only">{title}</figcaption>
 
-      <details className="group">
+      <details ref={detailsRef} className="group">
         <summary className="flex cursor-pointer list-none flex-wrap items-center justify-between gap-2 px-3 py-2.5 text-xs text-subtle hover:text-ink">
           <span className="min-w-0">
             {title}

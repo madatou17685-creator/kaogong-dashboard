@@ -1,0 +1,562 @@
+{
+  "pageId": "yanyu-c10-p2",
+  "operations": [
+    {
+      "op": "pageUpdate",
+      "set": {
+        "intro": [
+          {
+            "text": "这一页收束第 10 箭：空与空之间也可能相近或相反。学完你能用一空推另一空，减少逐空辨析的压力。"
+          },
+          {
+            "text": "先看原稿的三种空与空关系，再用关系表和 4 步推演练习。"
+          }
+        ]
+      }
+    },
+    {
+      "op": "insertAfter",
+      "blockId": "yanyu-c10-p2-b3",
+      "blocks": [
+        {
+          "id": "yanyu-c10-p2-sc01",
+          "type": "source-compare",
+          "title": "原稿怎么定义“空与空的关联”",
+          "quotes": [
+            {
+              "sourceName": "张弓·第 10 箭",
+              "sourceKind": "primary",
+              "page": 57,
+              "text": "空与空之间在意思上具有相近或相反的关系。",
+              "note": "横线之间也能互相提示。"
+            },
+            {
+              "sourceName": "张弓·第 10 箭",
+              "sourceKind": "primary",
+              "page": 57,
+              "text": "常见于转折文段、并列文段。",
+              "note": "祈使句也可能出现“要……不能……”。"
+            }
+          ],
+          "ourReading": [
+            [
+              {
+                "text": "本站把空与空关系拆成三种：相近（并列/递进）、相反（转折/不是…而是…）、祈使句（要…不能…/必须…杜绝…）。"
+              }
+            ],
+            [
+              {
+                "text": "判定关系后，可以用一空推另一空：一空确定，另一空优先找近义或反义。"
+              }
+            ]
+          ],
+          "difference": [
+            [
+              {
+                "text": "原稿给空与空关联的原则；本站补了三种关系的判定信号和章末地图。"
+              }
+            ]
+          ],
+          "sourceBlockId": "yanyu-c10-p2-pdf-01"
+        },
+        {
+          "id": "yanyu-c10-p2-deep01",
+          "type": "prose",
+          "title": "再深一层：空与空互相提示",
+          "paragraphs": [
+            [
+              {
+                "text": "空与空不是孤立的。先看两空之间是相近还是相反，再用确定的一空推另一空。"
+              }
+            ],
+            [
+              {
+                "text": "相近关系常见于并列/递进，相反关系常见于转折/不是…而是…。"
+              }
+            ],
+            [
+              {
+                "text": "祈使句（要…不能…、必须…杜绝…）前后语义往往相反，注意否定词的位置。"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "yanyu-c10-p2-tbl01",
+          "type": "table",
+          "title": "空与空的三种关系",
+          "columns": [
+            "关系",
+            "标志",
+            "用法"
+          ],
+          "rows": [
+            [
+              {
+                "content": "相近"
+              },
+              {
+                "content": "并列 / 递进"
+              },
+              {
+                "content": "一空推另一空的近义词"
+              }
+            ],
+            [
+              {
+                "content": "相反"
+              },
+              {
+                "content": "转折 / 不是…而是…"
+              },
+              {
+                "content": "一空推另一空的反义词"
+              }
+            ],
+            [
+              {
+                "content": "祈使句"
+              },
+              {
+                "content": "要…不能… / 必须…杜绝…"
+              },
+              {
+                "content": "前后语义相反"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "op": "insertBefore",
+      "blockId": "yanyu-c10-p2-q04",
+      "blocks": [
+        {
+          "id": "yanyu-c10-p2-ps01",
+          "type": "argument-structure",
+          "roleSet": "passage",
+          "title": "句间拆解：AI 技术内核与理念",
+          "prompt": "给每句话标角色：引出话题、转折、结论。",
+          "segments": [
+            {
+              "id": "s1",
+              "text": "AI（人工智能）的技术内核虽然________，",
+              "role": "topic"
+            },
+            {
+              "id": "s2",
+              "text": "但“模拟人类智慧”这一理念本身却并不________。",
+              "role": "background"
+            },
+            {
+              "id": "s3",
+              "text": "因此，该理念就很容易被一些________的思想先驱者转化为一些艺术形象，由此形成对于技术形态本身的“抢跑”态势。",
+              "role": "conclusion"
+            }
+          ],
+          "explanation": [
+            [
+              {
+                "text": "“虽然…但…”是转折，两空语义相近：技术内核“艰深”，理念本身却“晦涩”；第三空形容先驱者捕捉理念的能力，“敏锐”最贴。"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "op": "insertAfter",
+      "blockId": "yanyu-c10-p2-q01",
+      "blocks": [
+        {
+          "id": "yanyu-c10-p2-sd01",
+          "type": "step-drill",
+          "title": "空与空 4 步：关系 → 近义 → 反义 → 择优",
+          "intro": [
+            [
+              {
+                "text": "四道题分别练：相近关系、比较中的反差、相反关系、祈使句。"
+              }
+            ]
+          ],
+          "steps": [
+            {
+              "id": "s1",
+              "prompt": "例 5（木刻分水）第二空，为什么选“精打细算”？",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "它比“物尽其用”程度轻"
+                },
+                {
+                  "key": "B",
+                  "text": "前文“取之有度，用之有节”提示节约使用"
+                },
+                {
+                  "key": "C",
+                  "text": "它是贬义词"
+                },
+                {
+                  "key": "D",
+                  "text": "它只能搭配钱"
+                }
+              ],
+              "answer": "B",
+              "explanation": [
+                [
+                  {
+                    "text": "“取之有度，用之有节”就是精打细算；“开源节流/量入为出”都涉及收入，文段只讲分配。"
+                  }
+                ]
+              ]
+            },
+            {
+              "id": "s2",
+              "prompt": "例 6（宇宙探索）第一空，为什么选“黯然失色”？",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "它比“相形见绌”程度轻"
+                },
+                {
+                  "key": "B",
+                  "text": "比较对象是烟火与超新星，强调相比之下失去光彩"
+                },
+                {
+                  "key": "C",
+                  "text": "它是褒义词"
+                },
+                {
+                  "key": "D",
+                  "text": "它只能搭配颜色"
+                }
+              ],
+              "answer": "B",
+              "explanation": [
+                [
+                  {
+                    "text": "“烟火表演与超新星爆发相比”是比较，一方显得逊色，“黯然失色”最贴；“大相径庭”强调差别大，不强调逊色。"
+                  }
+                ]
+              ]
+            },
+            {
+              "id": "s3",
+              "prompt": "例 10（AI）第一空与第二空是什么关系？",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "相近"
+                },
+                {
+                  "key": "B",
+                  "text": "相反"
+                },
+                {
+                  "key": "C",
+                  "text": "因果"
+                },
+                {
+                  "key": "D",
+                  "text": "递进"
+                }
+              ],
+              "answer": "A",
+              "explanation": [
+                [
+                  {
+                    "text": "“虽然…但…”转折，但两空都表示“不易懂”，是相近关系：艰深/晦涩。"
+                  }
+                ]
+              ]
+            },
+            {
+              "id": "s4",
+              "prompt": "例 9（新业态）两空是什么关系？",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "相近"
+                },
+                {
+                  "key": "B",
+                  "text": "相反"
+                },
+                {
+                  "key": "C",
+                  "text": "因果"
+                },
+                {
+                  "key": "D",
+                  "text": "递进"
+                }
+              ],
+              "answer": "B",
+              "explanation": [
+                [
+                  {
+                    "text": "“既不能________，也不能________”是祈使句，两空语义相反：不能因噎废食，也不能一叶障目。"
+                  }
+                ]
+              ]
+            }
+          ],
+          "summary": [
+            [
+              {
+                "text": "空与空先判相近/相反，再用一空推另一空。"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "op": "update",
+      "blockId": "yanyu-c10-p2-q01",
+      "set": {
+        "source": "例 5（2024 国考）· 原稿 p.57"
+      }
+    },
+    {
+      "op": "update",
+      "blockId": "yanyu-c10-p2-q02",
+      "set": {
+        "source": "例 6（2022 国考）· 原稿 p.57"
+      }
+    },
+    {
+      "op": "update",
+      "blockId": "yanyu-c10-p2-q03",
+      "set": {
+        "source": "例 8（2025 青海）· 原稿 p.57"
+      }
+    },
+    {
+      "op": "update",
+      "blockId": "yanyu-c10-p2-q04",
+      "set": {
+        "source": "例 10（2023 青海）· 原稿 p.58",
+        "hintTerms": {
+          "stem": [
+            "艰深"
+          ]
+        },
+        "analysis": [
+          [
+            {
+              "text": "第一空与第二空是相近关系，都表示“不易懂”；第三空形容先驱者捕捉理念的能力。"
+            }
+          ],
+          [
+            {
+              "text": "A/B/D 都有搭配或词义问题；C 三空都稳。"
+            }
+          ],
+          [
+            {
+              "text": "考场路径：",
+              "style": "strong"
+            },
+            {
+              "text": "“虽然…但…”两空相近，先锁“艰深/晦涩”；第三空接“思想先驱者”，选“敏锐”。"
+            }
+          ]
+        ]
+      }
+    },
+    {
+      "op": "update",
+      "blockId": "yanyu-c10-p2-q05",
+      "set": {
+        "source": "例 7（2025 国考）· 原稿 p.57",
+        "hintTerms": {
+          "stem": [
+            "攥指成拳"
+          ]
+        },
+        "analysis": [
+          [
+            {
+              "text": "单一目标的防空导弹面对体系化空袭，力量不足、难以独立应对，“孤掌难鸣”最贴切；后文“攥指成拳”反衬此前“单打独斗”。"
+            }
+          ],
+          [
+            {
+              "text": "考场路径：",
+              "style": "strong"
+            },
+            {
+              "text": "“不再________，而是攥指成拳”是反义对照，横线应选“单打独斗”，第一空选“孤掌难鸣”。"
+            }
+          ]
+        ]
+      }
+    },
+    {
+      "op": "update",
+      "blockId": "yanyu-c10-p2-q06",
+      "set": {
+        "source": "例 9（2023 山东）· 原稿 p.57"
+      }
+    },
+    {
+      "op": "update",
+      "blockId": "yanyu-c10-p2-q07",
+      "set": {
+        "source": "例 11（2023 国考）· 原稿 p.58"
+      }
+    },
+    {
+      "op": "update",
+      "blockId": "yanyu-c10-p2-q08",
+      "set": {
+        "source": "例 12（2024 国考）· 原稿 p.58"
+      }
+    },
+    {
+      "op": "insertAfter",
+      "blockId": "yanyu-c10-p2-s10-kp",
+      "blocks": [
+        {
+          "id": "yanyu-c10-p2-cg01",
+          "type": "card-grid",
+          "title": "第 10 箭方法地图",
+          "columns": 2,
+          "cards": [
+            {
+              "id": "whole",
+              "title": "整体理解",
+              "points": [
+                [
+                  {
+                    "text": "先看文段在讲什么"
+                  }
+                ],
+                [
+                  {
+                    "text": "再看横线"
+                  }
+                ]
+              ]
+            },
+            {
+              "id": "first",
+              "title": "首句与主题词",
+              "points": [
+                [
+                  {
+                    "text": "首句可能提纲挈领"
+                  }
+                ],
+                [
+                  {
+                    "text": "优先主题对应选项"
+                  }
+                ]
+              ]
+            },
+            {
+              "id": "between",
+              "title": "空与空",
+              "points": [
+                [
+                  {
+                    "text": "相近 / 相反"
+                  }
+                ],
+                [
+                  {
+                    "text": "一空推另一空"
+                  }
+                ]
+              ]
+            },
+            {
+              "id": "choose",
+              "title": "对比择优",
+              "points": [
+                [
+                  {
+                    "text": "局部服从整体"
+                  }
+                ],
+                [
+                  {
+                    "text": "搭配再好也可能不选"
+                  }
+                ]
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "op": "insertBefore",
+      "blockId": "yanyu-c10-p2-b6",
+      "blocks": [
+        {
+          "id": "yanyu-c10-p2-one01",
+          "type": "callout",
+          "variant": "note",
+          "title": "只记一句话",
+          "content": [
+            [
+              {
+                "text": "空与空先判相近/相反，再用一空推另一空。",
+                "style": "strong"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "op": "navInsert",
+      "after": "nav-q5",
+      "item": {
+        "id": "nav-source",
+        "label": "来源对照",
+        "targetBlockId": "yanyu-c10-p2-sc01"
+      }
+    },
+    {
+      "op": "navInsert",
+      "after": "nav-source",
+      "item": {
+        "id": "nav-table",
+        "label": "三种关系",
+        "targetBlockId": "yanyu-c10-p2-tbl01"
+      }
+    },
+    {
+      "op": "navInsert",
+      "after": "nav-table",
+      "item": {
+        "id": "nav-ps",
+        "label": "句间拆解",
+        "targetBlockId": "yanyu-c10-p2-ps01"
+      }
+    },
+    {
+      "op": "navInsert",
+      "after": "nav-ps",
+      "item": {
+        "id": "nav-drill",
+        "label": "空与空 4 步",
+        "targetBlockId": "yanyu-c10-p2-sd01"
+      }
+    },
+    {
+      "op": "navInsert",
+      "after": "nav-summary",
+      "item": {
+        "id": "nav-map",
+        "label": "第 10 箭地图",
+        "targetBlockId": "yanyu-c10-p2-cg01"
+      }
+    }
+  ]
+}

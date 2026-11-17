@@ -1,0 +1,586 @@
+{
+  "pageId": "yanyu-c4-p2",
+  "operations": [
+    {
+      "op": "pageUpdate",
+      "set": {
+        "intro": [
+          {
+            "text": "这一页解决“因果文段”：结论之后是重点，尾句出现结论词要重点关注。学完你能分清“全篇总结”和“部分总结”，并判断“结论 + 原因”的选项。"
+          },
+          {
+            "text": "先看原稿的结论标志和两种情况，再用句间拆解和分步推演走一遍因果链。"
+          }
+        ]
+      }
+    },
+    {
+      "op": "insertAfter",
+      "blockId": "yanyu-c4-p2-b3",
+      "blocks": [
+        {
+          "id": "yanyu-c4-p2-sc01",
+          "type": "source-compare",
+          "title": "原稿怎么定义“结论之后是重点”",
+          "quotes": [
+            {
+              "sourceName": "张弓·第 4 箭",
+              "sourceKind": "primary",
+              "page": 22,
+              "text": "理论要点：结论之后是重点，尾句出现结论词重点关注。",
+              "note": "原稿同时提醒：看不懂文段时，尾句结论词是抓手。"
+            },
+            {
+              "sourceName": "张弓·第 4 箭",
+              "sourceKind": "primary",
+              "page": 22,
+              "text": "文段为因果文段，答案可以是“因 + 果”结构。",
+              "note": "不要因为“像非重点”就排除结论 + 原因。"
+            }
+          ],
+          "ourReading": [
+            [
+              {
+                "text": "本站把因果题拆成两种情况：情况①结论总结全部前文，直接抓尾句；情况②结论只总结部分句子，要回到被总结的句子。"
+              }
+            ],
+            [
+              {
+                "text": "选项同时给“结论 + 原因”时，往往比只给结论更完整，因为它体现了“果”为什么成立。"
+              }
+            ]
+          ],
+          "difference": [
+            [
+              {
+                "text": "原稿给结论标志和两种情况；本站补了“结论 + 原因”的选项判断和章末方法地图。"
+              }
+            ]
+          ],
+          "sourceBlockId": "yanyu-c4-p2-pdf-01"
+        },
+        {
+          "id": "yanyu-c4-p2-deep01",
+          "type": "prose",
+          "title": "再深一层：结论后重点，但别只看尾句",
+          "paragraphs": [
+            [
+              {
+                "text": "情况①：结论对全部前文总结。看不懂文段时，紧紧抓住尾句的结论词。"
+              }
+            ],
+            [
+              {
+                "text": "情况②：结论只对部分句子总结。这时结论覆盖不了全文，要回到被总结的那几句，不能只看尾句。"
+              }
+            ],
+            [
+              {
+                "text": "还有一种反套路：选项是“结论 + 原因”。它不是停在原因，而是用原因把结论说完整，通常更优。"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "yanyu-c4-p2-tbl01",
+          "type": "table",
+          "title": "因果文段两种情况",
+          "columns": [
+            "情况",
+            "结论覆盖范围",
+            "怎么找"
+          ],
+          "rows": [
+            [
+              {
+                "content": "情况① 对全部前文总结"
+              },
+              {
+                "content": "全文"
+              },
+              {
+                "content": "尾句结论词优先，抓尾句"
+              }
+            ],
+            [
+              {
+                "content": "情况② 对部分句子总结"
+              },
+              {
+                "content": "前文一部分"
+              },
+              {
+                "content": "回到被总结的句子"
+              }
+            ],
+            [
+              {
+                "content": "结论 + 原因"
+              },
+              {
+                "content": "结论 + 支撑理由"
+              },
+              {
+                "content": "往往比只给结论更完整"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "op": "insertBefore",
+      "blockId": "yanyu-c4-p2-q01",
+      "blocks": [
+        {
+          "id": "yanyu-c4-p2-ps01",
+          "type": "argument-structure",
+          "roleSet": "passage",
+          "title": "句间拆解：非遗保存的因果链",
+          "prompt": "给每句话标角色：引出话题、问题、对策、结论。",
+          "segments": [
+            {
+              "id": "s1",
+              "text": "由于历史上非物质文化遗产没有文字著录，而非遗最重要的内容——记忆和技艺，都保存在传承人身上，这就带来了巨大的不确定性。",
+              "role": "topic"
+            },
+            {
+              "id": "s2",
+              "text": "如果传承中断，记忆和技艺就会立即丢失，这项非遗也就消失了。",
+              "role": "problem"
+            },
+            {
+              "id": "s3",
+              "text": "只有通过传承人的口述记录，将这些无形的记忆和技艺转化为文字，才能将其确凿地保存下来。",
+              "role": "solution"
+            },
+            {
+              "id": "s4",
+              "text": "故而本世纪以来，自民间文化遗产抢救工作和非遗名录建立肇始，对传承人口述调查便成了为非遗立档普遍采用的不可或缺的方式，有时甚至是唯一的方式，也是最可靠的方法。",
+              "role": "conclusion"
+            }
+          ],
+          "explanation": [
+            [
+              {
+                "text": "第 1 句说明非遗保存在传承人身上，第 2 句讲传承中断的风险，第 3 句给对策“口述记录”，第 4 句用“故而”总结。结论是“口述调查不可或缺、最可靠”。"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "op": "insertAfter",
+      "blockId": "yanyu-c4-p2-q01",
+      "blocks": [
+        {
+          "id": "yanyu-c4-p2-sd01",
+          "type": "step-drill",
+          "title": "因果结论 4 步：结论词 → 尾句 → 因果链 → 选项",
+          "intro": [
+            [
+              {
+                "text": "四道题分别练：找结论词、抓尾句结论、识别“所以”后的新结论、用“从而”收束结果。"
+              }
+            ]
+          ],
+          "steps": [
+            {
+              "id": "s1",
+              "prompt": "例 5（非遗保存）的结论词是？",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "由于"
+                },
+                {
+                  "key": "B",
+                  "text": "只有"
+                },
+                {
+                  "key": "C",
+                  "text": "故而"
+                },
+                {
+                  "key": "D",
+                  "text": "甚至"
+                }
+              ],
+              "answer": "C",
+              "explanation": [
+                [
+                  {
+                    "text": "“故而”是结论标志，后面“对传承人口述调查……最可靠的方法”是结论。"
+                  }
+                ]
+              ]
+            },
+            {
+              "id": "s2",
+              "prompt": "例 6（双面月球）最适合的标题是？",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "盆地与平原：两副面孔，两种材质",
+                  "note": "没有对象“月球”。"
+                },
+                {
+                  "key": "B",
+                  "text": "月球上的熔岩流：亟待开发的宝藏",
+                  "note": "解释细节，非重点。"
+                },
+                {
+                  "key": "C",
+                  "text": "双面月球：一次撞击，两种结局",
+                  "note": "保留“双面月球”，概括因果链结果。"
+                },
+                {
+                  "key": "D",
+                  "text": "放射性生热元素：月球化妆师",
+                  "note": "解释细节，非重点。"
+                }
+              ],
+              "answer": "C",
+              "explanation": [
+                [
+                  {
+                    "text": "尾句落到“最终形成月球正面的火山平原”，C 同时概括“撞击 → 两种结局”。"
+                  }
+                ]
+              ]
+            },
+            {
+              "id": "s3",
+              "prompt": "例 9（冬小麦）中，“所以”之后的新结论是？",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "社会时间独立于自然时间"
+                },
+                {
+                  "key": "B",
+                  "text": "先秦“四时”与“二时”的联系"
+                },
+                {
+                  "key": "C",
+                  "text": "冬小麦在农业中的重要地位"
+                },
+                {
+                  "key": "D",
+                  "text": "冬小麦推广与“四时”观念产生"
+                }
+              ],
+              "answer": "D",
+              "explanation": [
+                [
+                  {
+                    "text": "“所以”后总结：冬小麦推广种植成为“二时”细化为“四时”的契机。D 同时保留两个主题词。"
+                  }
+                ]
+              ]
+            },
+            {
+              "id": "s4",
+              "prompt": "例 10（西风带）尾句“从而”收束到？",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "西风带如何流动"
+                },
+                {
+                  "key": "B",
+                  "text": "冷空气如何南下"
+                },
+                {
+                  "key": "C",
+                  "text": "阻塞高压如何形成"
+                },
+                {
+                  "key": "D",
+                  "text": "“槽”和“脊”如何波动"
+                }
+              ],
+              "answer": "B",
+              "explanation": [
+                [
+                  {
+                    "text": "尾句“从而给冷空气的南下打开了通道”是结果，B 概括说明对象；A/C/D 都停在过程。"
+                  }
+                ]
+              ]
+            }
+          ],
+          "summary": [
+            [
+              {
+                "text": "因果题先找结论词，再判断结论覆盖全文还是部分；选项给“结论 + 原因”时往往更完整。"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "op": "update",
+      "blockId": "yanyu-c4-p2-q01",
+      "set": {
+        "source": "例 5（2025 江苏）· 原稿 p.22",
+        "hintTerms": {
+          "stem": [
+            "故而"
+          ]
+        },
+        "analysis": [
+          [
+            {
+              "text": "文段先讲非遗保存在传承人身上、传承中断就消失，再讲只有口述记录才能保存，最后用“故而”总结。"
+            }
+          ],
+          [
+            {
+              "text": "A/D 各丢一个关键词，B 丢“传承人”；C 最完整。"
+            }
+          ],
+          [
+            {
+              "text": "考场路径：",
+              "style": "strong"
+            },
+            {
+              "text": "“故而”之后是结论：对传承人口述调查是保存非遗最可靠的方法。"
+            }
+          ]
+        ]
+      }
+    },
+    {
+      "op": "update",
+      "blockId": "yanyu-c4-p2-q02",
+      "set": {
+        "source": "例 6（2023 国考）· 原稿 p.22",
+        "hintTerms": {
+          "stem": [
+            "最终形成"
+          ]
+        },
+        "analysis": [
+          [
+            {
+              "text": "文段先提出“月球为何两面不同”，再给出一项新解释：巨大撞击→元素分布→熔岩流→正面火山平原。"
+            }
+          ],
+          [
+            {
+              "text": "A 丢对象，B/D 停在解释细节；C 概括因果链的结果。"
+            }
+          ],
+          [
+            {
+              "text": "考场路径：",
+              "style": "strong"
+            },
+            {
+              "text": "尾句“最终形成月球正面的火山平原”是结果，标题要覆盖“双面月球 + 两种结局”。"
+            }
+          ]
+        ]
+      }
+    },
+    {
+      "op": "update",
+      "blockId": "yanyu-c4-p2-q03",
+      "set": {
+        "source": "例 9（2025 重庆）· 原稿 p.24"
+      }
+    },
+    {
+      "op": "update",
+      "blockId": "yanyu-c4-p2-q05",
+      "set": {
+        "source": "例 7（2021 四川）· 原稿 p.23"
+      }
+    },
+    {
+      "op": "update",
+      "blockId": "yanyu-c4-p2-q06",
+      "set": {
+        "source": "例 8（2023 山东）· 原稿 p.23"
+      }
+    },
+    {
+      "op": "update",
+      "blockId": "yanyu-c4-p2-q07",
+      "set": {
+        "source": "例 10（2022 重庆选调）· 原稿 p.24"
+      }
+    },
+    {
+      "op": "update",
+      "blockId": "yanyu-c4-p2-q08",
+      "set": {
+        "source": "例 11（2022 山西）· 原稿 p.25"
+      }
+    },
+    {
+      "op": "update",
+      "blockId": "yanyu-c4-p2-q09",
+      "set": {
+        "source": "例 12（2024 河北）· 原稿 p.25"
+      }
+    },
+    {
+      "op": "insertAfter",
+      "blockId": "yanyu-c4-p2-s04-kp",
+      "blocks": [
+        {
+          "id": "yanyu-c4-p2-cg01",
+          "type": "card-grid",
+          "title": "第 4 箭方法地图",
+          "columns": 2,
+          "cards": [
+            {
+              "id": "turn",
+              "title": "转折",
+              "points": [
+                [
+                  {
+                    "text": "转折之后是重点"
+                  }
+                ],
+                [
+                  {
+                    "text": "但“事实上”不一定转折"
+                  }
+                ],
+                [
+                  {
+                    "text": "转折后可能是例子"
+                  }
+                ]
+              ]
+            },
+            {
+              "id": "cause",
+              "title": "因果",
+              "points": [
+                [
+                  {
+                    "text": "结论之后是重点"
+                  }
+                ],
+                [
+                  {
+                    "text": "尾句结论词重点关注"
+                  }
+                ],
+                [
+                  {
+                    "text": "结论 + 原因更完整"
+                  }
+                ]
+              ]
+            },
+            {
+              "id": "errors",
+              "title": "常见干扰",
+              "points": [
+                [
+                  {
+                    "text": "转折前 / 结论前"
+                  }
+                ],
+                [
+                  {
+                    "text": "把例子当观点"
+                  }
+                ]
+              ]
+            },
+            {
+              "id": "one",
+              "title": "一句话",
+              "points": [
+                [
+                  {
+                    "text": "先看转折/结论是否真成立"
+                  }
+                ],
+                [
+                  {
+                    "text": "再看后文是不是观点"
+                  }
+                ]
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "op": "insertBefore",
+      "blockId": "yanyu-c4-p2-b6",
+      "blocks": [
+        {
+          "id": "yanyu-c4-p2-one01",
+          "type": "callout",
+          "variant": "note",
+          "title": "只记一句话",
+          "content": [
+            [
+              {
+                "text": "结论后是重点，但“结论 + 原因”更完整。",
+                "style": "strong"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "op": "navInsert",
+      "after": "nav-result",
+      "item": {
+        "id": "nav-source",
+        "label": "来源对照",
+        "targetBlockId": "yanyu-c4-p2-sc01"
+      }
+    },
+    {
+      "op": "navInsert",
+      "after": "nav-source",
+      "item": {
+        "id": "nav-table",
+        "label": "两种情况",
+        "targetBlockId": "yanyu-c4-p2-tbl01"
+      }
+    },
+    {
+      "op": "navInsert",
+      "after": "nav-q5",
+      "item": {
+        "id": "nav-ps",
+        "label": "句间拆解",
+        "targetBlockId": "yanyu-c4-p2-ps01"
+      }
+    },
+    {
+      "op": "navInsert",
+      "after": "nav-ps",
+      "item": {
+        "id": "nav-drill",
+        "label": "因果 4 步",
+        "targetBlockId": "yanyu-c4-p2-sd01"
+      }
+    },
+    {
+      "op": "navInsert",
+      "after": "nav-summary",
+      "item": {
+        "id": "nav-map",
+        "label": "第 4 箭地图",
+        "targetBlockId": "yanyu-c4-p2-cg01"
+      }
+    }
+  ]
+}

@@ -1,0 +1,572 @@
+{
+  "pageId": "yanyu-c5-p3",
+  "operations": [
+    {
+      "op": "pageUpdate",
+      "set": {
+        "intro": [
+          {
+            "text": "这一页收束第 5 箭：细节题也要对比择优。两个选项都像时，选更贴合主旨、表述更温和的那个。"
+          },
+          {
+            "text": "先用优先验证表提速，再用信息链拆解和 4 步练习把“核对 + 择优”走一遍。"
+          }
+        ]
+      }
+    },
+    {
+      "op": "insertAfter",
+      "blockId": "yanyu-c5-p3-b2",
+      "blocks": [
+        {
+          "id": "yanyu-c5-p3-sc01",
+          "type": "source-compare",
+          "title": "原稿怎么定义“细节题的对比择优”",
+          "quotes": [
+            {
+              "sourceName": "张弓·第 5 箭",
+              "sourceKind": "primary",
+              "page": 32,
+              "text": "选正确：不是说它没有任何问题，而是问题最不明显、表述与文段最接近。",
+              "note": "细节题不是找“完美选项”，是找“最贴近原文”的选项。"
+            },
+            {
+              "sourceName": "张弓·第 5 箭",
+              "sourceKind": "primary",
+              "page": 32,
+              "text": "选错误：不是说只有它有问题，而是问题最明显、表述与文段极不符。",
+              "note": "选非题也要对比，不是找到一个瑕疵就停。"
+            }
+          ],
+          "ourReading": [
+            [
+              {
+                "text": "本站把细节题的“对比择优”拆成两条：选是题优先验证绝对项、对比项、与常识明显不符项；选非题优先验证表述最绝对、与原文最冲突的选项。"
+              }
+            ],
+            [
+              {
+                "text": "优先验证只是提速，不是直接锁定；验证完还要回头确认其他选项没有更明显的问题。"
+              }
+            ]
+          ],
+          "difference": [
+            [
+              {
+                "text": "原稿强调细节题也要对比择优；本站补了“先验证什么”的顺序和章末方法地图。"
+              }
+            ]
+          ],
+          "sourceBlockId": "yanyu-c5-p3-pdf-02"
+        },
+        {
+          "id": "yanyu-c5-p3-deep01",
+          "type": "prose",
+          "title": "再深一层：细节题的“最优”不是“完美”",
+          "paragraphs": [
+            [
+              {
+                "text": "选是题里，正确答案也可能有小瑕疵；你要选的是“问题最不明显、与文段最接近”的那个。"
+              }
+            ],
+            [
+              {
+                "text": "选非题里，错误选项不一定全错；你要选的是“问题最明显、与原文最冲突”的那个。"
+              }
+            ],
+            [
+              {
+                "text": "所以细节题最后一步不是“找到原文”，而是“对比选项”。"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "yanyu-c5-p3-tbl01",
+          "type": "table",
+          "title": "细节题优先验证信号",
+          "columns": [
+            "信号",
+            "大概率",
+            "处理"
+          ],
+          "rows": [
+            [
+              {
+                "content": "绝对项：一定 / 都 / 只有 / 必须"
+              },
+              {
+                "content": "错"
+              },
+              {
+                "content": "选非题优先验证；选是题先警惕"
+              }
+            ],
+            [
+              {
+                "content": "相对项：可能 / 往往 / 大概 / 并非绝对"
+              },
+              {
+                "content": "对"
+              },
+              {
+                "content": "选是题优先验证"
+              }
+            ],
+            [
+              {
+                "content": "对比项：高于 / 优于 / 利大于弊"
+              },
+              {
+                "content": "错"
+              },
+              {
+                "content": "优先验证是否无中生有"
+              }
+            ],
+            [
+              {
+                "content": "与常识明显不符"
+              },
+              {
+                "content": "错"
+              },
+              {
+                "content": "优先验证，但不能只凭常识"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "op": "insertBefore",
+      "blockId": "yanyu-c5-p3-q02",
+      "blocks": [
+        {
+          "id": "yanyu-c5-p3-ps01",
+          "type": "argument-structure",
+          "roleSet": "passage",
+          "title": "句间拆解：半规管的信息链",
+          "prompt": "给每句话标角色：引出话题、解释说明、结论。",
+          "segments": [
+            {
+              "id": "s1",
+              "text": "半规管原本是感知头部运动的器官，目前尚不清楚它是如何捕捉气压变化的。",
+              "role": "topic"
+            },
+            {
+              "id": "s2",
+              "text": "当半规管感知气压降低，会将信息传递给前庭神经，再传递给下丘脑。下丘脑负责调整自主神经。",
+              "role": "explanation"
+            },
+            {
+              "id": "s3",
+              "text": "自主神经是维持体内状态不变、使身体适应外界变化的神经，分为交感神经和副交感神经。前者负责将身体切换到“战斗模式”，后者负责切换到“放松模式”。",
+              "role": "explanation"
+            },
+            {
+              "id": "s4",
+              "text": "当下丘脑因气压变化受到刺激时，自主神经的功能就会紊乱，导致精神状态不佳。",
+              "role": "conclusion"
+            }
+          ],
+          "explanation": [
+            [
+              {
+                "text": "信息链是：半规管感知气压 → 前庭神经 → 下丘脑 → 自主神经 → 精神状态。选项只要把其中一环的对象换掉，就是偷换概念。"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "op": "insertAfter",
+      "blockId": "yanyu-c5-p3-q01",
+      "blocks": [
+        {
+          "id": "yanyu-c5-p3-sd01",
+          "type": "step-drill",
+          "title": "细节择优 4 步：选是 → 链条 → 查找 → 选非",
+          "intro": [
+            [
+              {
+                "text": "四道题分别练：选是题的同义替换、信息链核对、细节查找、选非题的绝对化。"
+              }
+            ]
+          ],
+          "steps": [
+            {
+              "id": "s1",
+              "prompt": "例 9（设施农业）选“相符”，D 的依据是？",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "设施农业应用广泛"
+                },
+                {
+                  "key": "B",
+                  "text": "现代经营管理方式构建了多元食物供给体系"
+                },
+                {
+                  "key": "C",
+                  "text": "解决育秧难必须建设工厂化育秧设施"
+                },
+                {
+                  "key": "D",
+                  "text": "现代设施农业可以突破资源、环境的制约"
+                }
+              ],
+              "answer": "D",
+              "explanation": [
+                [
+                  {
+                    "text": "原文明确说“突破资源、环境和市场的限制”，D 是同义替换；A/B/C 无中生有或绝对化。"
+                  }
+                ]
+              ]
+            },
+            {
+              "id": "s2",
+              "prompt": "例 10（半规管）的信息链顺序是？",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "前庭神经 → 半规管 → 下丘脑 → 自主神经"
+                },
+                {
+                  "key": "B",
+                  "text": "下丘脑 → 半规管 → 前庭神经 → 自主神经"
+                },
+                {
+                  "key": "C",
+                  "text": "半规管 → 前庭神经 → 下丘脑 → 自主神经"
+                },
+                {
+                  "key": "D",
+                  "text": "自主神经 → 下丘脑 → 前庭神经 → 半规管"
+                }
+              ],
+              "answer": "C",
+              "explanation": [
+                [
+                  {
+                    "text": "原文：半规管感知气压 → 前庭神经 → 下丘脑 → 自主神经 → 精神状态。"
+                  }
+                ]
+              ]
+            },
+            {
+              "id": "s3",
+              "prompt": "例 12（额尔齐斯河）中，原文明确提及的信息是？",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "河流出国境的位置"
+                },
+                {
+                  "key": "B",
+                  "text": "阿拉克别克河的长度"
+                },
+                {
+                  "key": "C",
+                  "text": "乌伦古湖的气候类型"
+                },
+                {
+                  "key": "D",
+                  "text": "哈巴河的发源地"
+                }
+              ],
+              "answer": "D",
+              "explanation": [
+                [
+                  {
+                    "text": "原文说“其支流哈巴河发源于哈萨克斯坦境内”，D 有明确对应；A/B/C 都没给具体信息。"
+                  }
+                ]
+              ]
+            },
+            {
+              "id": "s4",
+              "prompt": "例 11（司法建议）选“不符”，C 项错在哪？",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "无中生有"
+                },
+                {
+                  "key": "B",
+                  "text": "偷换概念"
+                },
+                {
+                  "key": "C",
+                  "text": "绝对化：文段是“预防纠纷再次发生”"
+                },
+                {
+                  "key": "D",
+                  "text": "偷换逻辑"
+                }
+              ],
+              "answer": "C",
+              "explanation": [
+                [
+                  {
+                    "text": "原文是“预防纠纷再次发生”，C 说“有效避免社会矛盾产生”，把“预防再次发生”夸大为“避免产生”。"
+                  }
+                ]
+              ]
+            }
+          ],
+          "summary": [
+            [
+              {
+                "text": "细节题最后一步是对比择优：选是题选最贴近原文的，选非题选问题最明显的。"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "op": "update",
+      "blockId": "yanyu-c5-p3-q01",
+      "set": {
+        "source": "例 9（2025 安徽）· 原稿 p.31",
+        "analysis": [
+          [
+            {
+              "text": "文段讲现代设施农业可以利用多种技术突破资源、环境、市场限制。"
+            }
+          ],
+          [
+            {
+              "text": "A/B/C 均无中生有或绝对化；D 是原文同义替换。"
+            }
+          ],
+          [
+            {
+              "text": "考场路径：",
+              "style": "strong"
+            },
+            {
+              "text": "选是题先看 D 是否直接对应“突破资源、环境的限制”，再回头确认 A/B/C 的问题。"
+            }
+          ]
+        ]
+      }
+    },
+    {
+      "op": "update",
+      "blockId": "yanyu-c5-p3-q02",
+      "set": {
+        "source": "例 10（26 国考行政执法回忆）· 原稿 p.31",
+        "hintTerms": {
+          "stem": [
+            "半规管",
+            "下丘脑"
+          ]
+        },
+        "analysis": [
+          [
+            {
+              "text": "文段链条：半规管感知气压 → 前庭神经 → 下丘脑 → 自主神经 → 精神状态。"
+            }
+          ],
+          [
+            {
+              "text": "A/B/C 都在偷换对象；D 与原文链条一致。"
+            }
+          ],
+          [
+            {
+              "text": "考场路径：",
+              "style": "strong"
+            },
+            {
+              "text": "先把信息链写出来，再逐项核对；换掉任何一环的对象都是偷换概念。"
+            }
+          ]
+        ]
+      }
+    },
+    {
+      "op": "update",
+      "blockId": "yanyu-c5-p3-q03",
+      "set": {
+        "source": "例 12（2026 四川）· 原稿 p.32"
+      }
+    },
+    {
+      "op": "update",
+      "blockId": "yanyu-c5-p3-q05",
+      "set": {
+        "source": "例 11（2025 江苏）· 原稿 p.32",
+        "hintTerms": {
+          "stem": [
+            "避免"
+          ]
+        },
+        "analysis": [
+          [
+            {
+              "text": "文段说“预防纠纷再次发生”，不是“避免社会矛盾产生”，C 绝对化。A/B/D 与文意相符。"
+            }
+          ],
+          [
+            {
+              "text": "考场路径：",
+              "style": "strong"
+            },
+            {
+              "text": "选非题优先验证绝对项；“有效避免”比原文“预防再次发生”明显更绝对。"
+            }
+          ]
+        ]
+      }
+    },
+    {
+      "op": "insertAfter",
+      "blockId": "yanyu-c5-p3-b3",
+      "blocks": [
+        {
+          "id": "yanyu-c5-p3-cg01",
+          "type": "card-grid",
+          "title": "第 5 箭方法地图",
+          "columns": 2,
+          "cards": [
+            {
+              "id": "audit",
+              "title": "审题",
+              "points": [
+                [
+                  {
+                    "text": "选是还是选非"
+                  }
+                ],
+                [
+                  {
+                    "text": "中心理解还是细节判断"
+                  }
+                ]
+              ]
+            },
+            {
+              "id": "order",
+              "title": "顺序",
+              "points": [
+                [
+                  {
+                    "text": "科技类先看选项"
+                  }
+                ],
+                [
+                  {
+                    "text": "人文类先读文段"
+                  }
+                ]
+              ]
+            },
+            {
+              "id": "options",
+              "title": "选项",
+              "points": [
+                [
+                  {
+                    "text": "绝对项优先验证"
+                  }
+                ],
+                [
+                  {
+                    "text": "相对项优先验证"
+                  }
+                ]
+              ]
+            },
+            {
+              "id": "errors",
+              "title": "干扰项",
+              "points": [
+                [
+                  {
+                    "text": "无中生有 / 偷换概念"
+                  }
+                ],
+                [
+                  {
+                    "text": "偷换逻辑 / 与文意相悖"
+                  }
+                ]
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "op": "insertBefore",
+      "blockId": "yanyu-c5-p3-b6",
+      "blocks": [
+        {
+          "id": "yanyu-c5-p3-one01",
+          "type": "callout",
+          "variant": "note",
+          "title": "只记一句话",
+          "content": [
+            [
+              {
+                "text": "细节题先审题，再核对，最后对比择优。",
+                "style": "strong"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "op": "navInsert",
+      "after": "nav-q9",
+      "item": {
+        "id": "nav-source",
+        "label": "来源对照",
+        "targetBlockId": "yanyu-c5-p3-sc01"
+      }
+    },
+    {
+      "op": "navInsert",
+      "after": "nav-source",
+      "item": {
+        "id": "nav-table",
+        "label": "优先验证",
+        "targetBlockId": "yanyu-c5-p3-tbl01"
+      }
+    },
+    {
+      "op": "navInsert",
+      "after": "nav-table",
+      "item": {
+        "id": "nav-ps",
+        "label": "信息链",
+        "targetBlockId": "yanyu-c5-p3-ps01"
+      }
+    },
+    {
+      "op": "navInsert",
+      "after": "nav-ps",
+      "item": {
+        "id": "nav-drill",
+        "label": "择优 4 步",
+        "targetBlockId": "yanyu-c5-p3-sd01"
+      }
+    },
+    {
+      "op": "navInsert",
+      "after": "nav-summary",
+      "item": {
+        "id": "nav-map",
+        "label": "第 5 箭地图",
+        "targetBlockId": "yanyu-c5-p3-cg01"
+      }
+    }
+  ]
+}

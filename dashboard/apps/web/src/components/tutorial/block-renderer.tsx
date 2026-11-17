@@ -122,6 +122,9 @@ function renderBlock(
   if (isBlockOfType(block, "step-drill")) {
     return <HeavyBlock block={block} tutorialKey={tutorialKey} />;
   }
+  if (isBlockOfType(block, "calc-input")) {
+    return <HeavyBlock block={block} tutorialKey={tutorialKey} />;
+  }
   if (isBlockOfType(block, "material-highlight")) {
     return <HeavyBlock block={block} tutorialKey={tutorialKey} />;
   }

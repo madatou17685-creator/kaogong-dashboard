@@ -2,6 +2,7 @@ export * from "./raw-types.ts";
 export * from "./asset-url.ts";
 export * from "./registry.ts";
 export * from "./loader.ts";
+export * from "./coverage.ts";
 export * from "./section-nav-overrides.ts";
 export * from "./ziliaofenxi-keypoints.ts";
 export * from "./yanyu-keypoints.ts";

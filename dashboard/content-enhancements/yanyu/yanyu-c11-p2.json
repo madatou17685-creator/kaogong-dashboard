@@ -1,0 +1,544 @@
+{
+  "pageId": "yanyu-c11-p2",
+  "operations": [
+    {
+      "op": "pageUpdate",
+      "set": {
+        "intro": [
+          {
+            "text": "这一页收束第 11 箭：多空题不必每空都辨析。学完你能先从差异大、提示明确的空入手，纠结时再用热词/宠词/常见用法做取舍。"
+          },
+          {
+            "text": "先看原稿的多空建议，再用入手顺序表和 4 步推演练习。"
+          }
+        ]
+      }
+    },
+    {
+      "op": "insertAfter",
+      "blockId": "yanyu-c11-p2-b3",
+      "blocks": [
+        {
+          "id": "yanyu-c11-p2-sc01",
+          "type": "source-compare",
+          "title": "原稿怎么给“多空题”入手建议",
+          "quotes": [
+            {
+              "sourceName": "张弓·第 11 箭",
+              "sourceKind": "primary",
+              "page": 61,
+              "text": "并非每空都要辨析出区别，可以从选项差异较大的空入手。",
+              "note": "先排除，再细辨。"
+            },
+            {
+              "sourceName": "张弓·第 11 箭",
+              "sourceKind": "primary",
+              "page": 61,
+              "text": "从文段提示信息更明确更具体的空入手。",
+              "note": "有明显关联关系的空优先。"
+            }
+          ],
+          "ourReading": [
+            [
+              {
+                "text": "本站把多空题拆成三步：先看差异大的空，再看提示明确的空，最后才在纠结的空上比搭配/色彩。"
+              }
+            ],
+            [
+              {
+                "text": "纠结时相信热词、宠词、常见用法；这只是取舍辅助，不能代替正常的文段对应。"
+              }
+            ]
+          ],
+          "difference": [
+            [
+              {
+                "text": "原稿给三条建议；本站补了“入手顺序”和“辅助不能反客为主”的边界。"
+              }
+            ]
+          ],
+          "sourceBlockId": "yanyu-c11-p2-pdf-01"
+        },
+        {
+          "id": "yanyu-c11-p2-deep01",
+          "type": "prose",
+          "title": "再深一层：多空题不必每空都辨析",
+          "paragraphs": [
+            [
+              {
+                "text": "多空题的时间压力大，不要从第一空逐个辨析到最后一空。先找“最容易排除”的空。"
+              }
+            ],
+            [
+              {
+                "text": "选项差异大的空，往往一个词义就不对；文段提示明确的空，往往有固定搭配或关联关系。"
+              }
+            ],
+            [
+              {
+                "text": "纠结时再用热词、宠词、常见用法；它们只是最后一公里的辅助。"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "yanyu-c11-p2-tbl01",
+          "type": "table",
+          "title": "多空题入手顺序",
+          "columns": [
+            "顺序",
+            "动作",
+            "提醒"
+          ],
+          "rows": [
+            [
+              {
+                "content": "先看差异大"
+              },
+              {
+                "content": "选项意思明显不同，先排除"
+              },
+              {
+                "content": "不要从第一空硬辨"
+              }
+            ],
+            [
+              {
+                "content": "再看提示明确"
+              },
+              {
+                "content": "关联关系、固定搭配更具体"
+              },
+              {
+                "content": "优先锁定"
+              }
+            ],
+            [
+              {
+                "content": "纠结时"
+              },
+              {
+                "content": "热词 / 宠词 / 常见用法"
+              },
+              {
+                "content": "只做取舍，不代替文段"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "op": "insertBefore",
+      "blockId": "yanyu-c11-p2-q06",
+      "blocks": [
+        {
+          "id": "yanyu-c11-p2-ps01",
+          "type": "argument-structure",
+          "roleSet": "passage",
+          "title": "句间拆解：统一是主流的正反并列",
+          "prompt": "给每句话标角色：引出话题、反义并列、结论。",
+          "segments": [
+            {
+              "id": "s1",
+              "text": "中华民族追求疆域领土统一、推崇中央政府权威、注重文化共识________，反对国家四分五裂、地方各自为政、价值观虚无混乱。",
+              "role": "topic"
+            },
+            {
+              "id": "s2",
+              "text": "尽管一些历史时期也曾出现过分裂局面，但统一始终是________。",
+              "role": "parallel"
+            },
+            {
+              "id": "s3",
+              "text": "不论分裂的时间有多长、分裂的局面有多严重，最终都会重新走向统一。",
+              "role": "conclusion"
+            }
+          ],
+          "explanation": [
+            [
+              {
+                "text": "第一空与“文化共识”搭配，选“凝聚”；第二空与“分裂”对照，选“主流”。文段是“追求统一/反对分裂”的正反并列。"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "op": "insertAfter",
+      "blockId": "yanyu-c11-p2-q01",
+      "blocks": [
+        {
+          "id": "yanyu-c11-p2-sd01",
+          "type": "step-drill",
+          "title": "多空题 4 步：差异 → 搭配 → 程度 → 择优",
+          "intro": [
+            [
+              {
+                "text": "四道题分别练：固定搭配、词义侧重、对象搭配、语义丰富。"
+              }
+            ]
+          ],
+          "steps": [
+            {
+              "id": "s1",
+              "prompt": "例 8（改革深水区）第一空，为什么选“步入”？",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "它比“进入”更书面"
+                },
+                {
+                  "key": "B",
+                  "text": "“步入深水区”是常见搭配"
+                },
+                {
+                  "key": "C",
+                  "text": "它是贬义词"
+                },
+                {
+                  "key": "D",
+                  "text": "它只能搭配人"
+                }
+              ],
+              "answer": "B",
+              "explanation": [
+                [
+                  {
+                    "text": "“步入深水区”是常见搭配；第二空“各行其是”与“凝聚合力”形成反义对照。"
+                  }
+                ]
+              ]
+            },
+            {
+              "id": "s2",
+              "prompt": "例 10（儿童影视）第一空，为什么选“春风化雨”？",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "它比“潜移默化”程度轻"
+                },
+                {
+                  "key": "B",
+                  "text": "它比喻良好的熏陶和教育，与“文艺的力量”搭配"
+                },
+                {
+                  "key": "C",
+                  "text": "它是贬义词"
+                },
+                {
+                  "key": "D",
+                  "text": "它只能搭配天气"
+                }
+              ],
+              "answer": "B",
+              "explanation": [
+                [
+                  {
+                    "text": "“通过文艺的力量________，帮助未成年人锻炼人格”是教育熏陶，“春风化雨”最贴；“推波助澜”含贬义。"
+                  }
+                ]
+              ]
+            },
+            {
+              "id": "s3",
+              "prompt": "例 11（弹匣手枪）第一空，为什么选“不可或缺”？",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "它强调手枪对军队的重要性"
+                },
+                {
+                  "key": "B",
+                  "text": "它比“必不可少”程度轻"
+                },
+                {
+                  "key": "C",
+                  "text": "它是贬义词"
+                },
+                {
+                  "key": "D",
+                  "text": "它只能搭配人"
+                }
+              ],
+              "answer": "A",
+              "explanation": [
+                [
+                  {
+                    "text": "“手枪短小轻便、易于隐藏，是军队________的装备”强调重要性，“不可或缺”最贴；“首当其冲”含贬义。"
+                  }
+                ]
+              ]
+            },
+            {
+              "id": "s4",
+              "prompt": "例 12（糖尿病）第三空，为什么选“罪魁祸首”？",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "它指根本原因，对应“引发认知障碍”"
+                },
+                {
+                  "key": "B",
+                  "text": "它比“幕后黑手”程度轻"
+                },
+                {
+                  "key": "C",
+                  "text": "它是褒义词"
+                },
+                {
+                  "key": "D",
+                  "text": "它只能搭配人"
+                }
+              ],
+              "answer": "A",
+              "explanation": [
+                [
+                  {
+                    "text": "文段要“找到引发糖尿病患者认知障碍的________”，是根本原因，“罪魁祸首”最贴；“始作俑者”指第一个做坏事的人，程度/对象不合。"
+                  }
+                ]
+              ]
+            }
+          ],
+          "summary": [
+            [
+              {
+                "text": "多空题从差异大、提示明确的空入手；纠结时再信热词/宠词。"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "op": "update",
+      "blockId": "yanyu-c11-p2-q01",
+      "set": {
+        "source": "例 8（2025 广东）· 原稿 p.61"
+      }
+    },
+    {
+      "op": "update",
+      "blockId": "yanyu-c11-p2-q02",
+      "set": {
+        "source": "例 10（2024 黑龙江人民警察）· 原稿 p.62"
+      }
+    },
+    {
+      "op": "update",
+      "blockId": "yanyu-c11-p2-q03",
+      "set": {
+        "source": "例 11（2025 国考）· 原稿 p.62",
+        "hintTerms": {
+          "stem": [
+            "不可或缺"
+          ]
+        },
+        "analysis": [
+          [
+            {
+              "text": "第一空强调手枪对军队的重要性；第二空是随无烟火药发明而出现；第三空是显示优势。"
+            }
+          ],
+          [
+            {
+              "text": "B/C/D 或词义或程度不合；A 最贴。"
+            }
+          ],
+          [
+            {
+              "text": "考场路径：",
+              "style": "strong"
+            },
+            {
+              "text": "第一空“军队________的装备”先锁“不可或缺”；第二空“随无烟火药发明”锁“应运而生”。"
+            }
+          ]
+        ]
+      }
+    },
+    {
+      "op": "update",
+      "blockId": "yanyu-c11-p2-q04",
+      "set": {
+        "source": "例 12（2025 新疆）· 原稿 p.62",
+        "hintTerms": {
+          "stem": [
+            "罪魁祸首"
+          ]
+        },
+        "analysis": [
+          [
+            {
+              "text": "第一空“诱发认知障碍”；第二空“比重越来越大”；第三空“罪魁祸首”指根本原因。"
+            }
+          ],
+          [
+            {
+              "text": "A/B/D 或搭配或语义不合；C 三空都稳。"
+            }
+          ],
+          [
+            {
+              "text": "考场路径：",
+              "style": "strong"
+            },
+            {
+              "text": "“诱发疾病/比重/罪魁祸首”三组都是常见搭配，直接锁 C。"
+            }
+          ]
+        ]
+      }
+    },
+    {
+      "op": "update",
+      "blockId": "yanyu-c11-p2-q05",
+      "set": {
+        "source": "例 7（2024 江西）· 原稿 p.61"
+      }
+    },
+    {
+      "op": "update",
+      "blockId": "yanyu-c11-p2-q06",
+      "set": {
+        "source": "例 9（2024 广西）· 原稿 p.61"
+      }
+    },
+    {
+      "op": "insertAfter",
+      "blockId": "yanyu-c11-p2-s11-kp",
+      "blocks": [
+        {
+          "id": "yanyu-c11-p2-cg01",
+          "type": "card-grid",
+          "title": "第 11 箭方法地图",
+          "columns": 2,
+          "cards": [
+            {
+              "id": "relative",
+              "title": "相对性",
+              "points": [
+                [
+                  {
+                    "text": "同一组词不同题不同用法"
+                  }
+                ],
+                [
+                  {
+                    "text": "因题而异"
+                  }
+                ]
+              ]
+            },
+            {
+              "id": "order",
+              "title": "入手顺序",
+              "points": [
+                [
+                  {
+                    "text": "差异大的空先排除"
+                  }
+                ],
+                [
+                  {
+                    "text": "提示明确的空先锁定"
+                  }
+                ]
+              ]
+            },
+            {
+              "id": "prefer",
+              "title": "优先成语",
+              "points": [
+                [
+                  {
+                    "text": "成语比实词易辨析"
+                  }
+                ],
+                [
+                  {
+                    "text": "没有头绪时用"
+                  }
+                ]
+              ]
+            },
+            {
+              "id": "last",
+              "title": "纠结时",
+              "points": [
+                [
+                  {
+                    "text": "热词 / 宠词 / 常见用法"
+                  }
+                ],
+                [
+                  {
+                    "text": "只做取舍"
+                  }
+                ]
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "op": "insertBefore",
+      "blockId": "yanyu-c11-p2-b6",
+      "blocks": [
+        {
+          "id": "yanyu-c11-p2-one01",
+          "type": "callout",
+          "variant": "note",
+          "title": "只记一句话",
+          "content": [
+            [
+              {
+                "text": "多空题不必每空都辨析，从差异大、提示明确的空入手。",
+                "style": "strong"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "op": "navInsert",
+      "after": "nav-q8",
+      "item": {
+        "id": "nav-source",
+        "label": "来源对照",
+        "targetBlockId": "yanyu-c11-p2-sc01"
+      }
+    },
+    {
+      "op": "navInsert",
+      "after": "nav-source",
+      "item": {
+        "id": "nav-table",
+        "label": "入手顺序",
+        "targetBlockId": "yanyu-c11-p2-tbl01"
+      }
+    },
+    {
+      "op": "navInsert",
+      "after": "nav-table",
+      "item": {
+        "id": "nav-drill",
+        "label": "多空 4 步",
+        "targetBlockId": "yanyu-c11-p2-sd01"
+      }
+    },
+    {
+      "op": "navInsert",
+      "after": "nav-summary",
+      "item": {
+        "id": "nav-map",
+        "label": "第 11 箭地图",
+        "targetBlockId": "yanyu-c11-p2-cg01"
+      }
+    }
+  ]
+}

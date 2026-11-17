@@ -7,10 +7,10 @@ import type {
   RawRichParagraph,
 } from "@kg/tutorial/argument-blocks";
 import {
-  ARGUMENT_ROLES,
   ARGUMENT_ROLE_LABELS,
   decodeAssignments,
   encodeAssignments,
+  rolesForStructure,
   scoreAssignments,
 } from "@kg/tutorial/argument-blocks";
 import { Check, RotateCcw, X } from "lucide-react";
@@ -73,6 +73,8 @@ export function ArgumentStructureBlock({
   const direction = block.direction
     ? DIRECTION_LABELS[block.direction]
     : null;
+  const roles = rolesForStructure(block.roleSet);
+  const isPassage = block.roleSet === "passage";
 
   const choose = (segmentId: string, role: ArgumentRole) => {
     if (submitted) return;
@@ -120,7 +122,8 @@ export function ArgumentStructureBlock({
     <section className="rounded-card border border-line bg-surface p-4">
       <header className="space-y-1">
         <p className="text-xs text-subtle">
-          结构拆解{direction ? ` · ${direction}` : ""}
+          {isPassage ? "句间结构拆解" : "结构拆解"}
+          {direction ? ` · ${direction}` : ""}
         </p>
         {block.title ? (
           <h3 className="text-sm font-medium text-ink">{block.title}</h3>
@@ -170,7 +173,7 @@ export function ArgumentStructureBlock({
                 aria-label={`第 ${index + 1} 段角色`}
                 className="mt-2 grid grid-cols-2 gap-1.5 sm:grid-cols-4"
               >
-                {ARGUMENT_ROLES.map((role) => (
+                {roles.map((role) => (
                   <button
                     key={role}
                     type="button"

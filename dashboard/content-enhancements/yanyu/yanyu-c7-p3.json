@@ -1,0 +1,474 @@
+{
+  "pageId": "yanyu-c7-p3",
+  "operations": [
+    {
+      "op": "pageUpdate",
+      "set": {
+        "intro": [
+          {
+            "text": "这一页收束第 7 箭：排序题先排非首句，再验逻辑。学完你能识别指代词、关联词后半、举例、对策/结论这几类非首句特征。"
+          },
+          {
+            "text": "先看原稿的常见问题，再用非首句表和 3 步练习收束第 7 箭。"
+          }
+        ]
+      }
+    },
+    {
+      "op": "insertAfter",
+      "blockId": "yanyu-c7-p3-b3",
+      "blocks": [
+        {
+          "id": "yanyu-c7-p3-sc01",
+          "type": "source-compare",
+          "title": "原稿怎么收束“语句排序”",
+          "quotes": [
+            {
+              "sourceName": "张弓·第 7 箭",
+              "sourceKind": "primary",
+              "page": 46,
+              "text": "排序题基本不会出现倒序。",
+              "note": "排序题的基本出题原则。"
+            },
+            {
+              "sourceName": "张弓·第 7 箭",
+              "sourceKind": "primary",
+              "page": 46,
+              "text": "验证句子的逻辑性，而非读起来的通顺性。",
+              "note": "语感不是排序依据。"
+            }
+          ],
+          "ourReading": [
+            [
+              {
+                "text": "本站把排序收束成“先排非首句，再验逻辑”：指代词开头、关联词后半、举例标志、对策/结论句，通常都不作首句。"
+              }
+            ],
+            [
+              {
+                "text": "指代词可能隔句指代，但不常见，不要因噎废食；配套关联词只判断先后，不一定紧密相连。"
+              }
+            ]
+          ],
+          "difference": [
+            [
+              {
+                "text": "原稿给常见问题和验证原则；本站补了非首句特征表和章末方法地图。"
+              }
+            ]
+          ],
+          "sourceBlockId": "yanyu-c7-p3-s07"
+        },
+        {
+          "id": "yanyu-c7-p3-deep01",
+          "type": "prose",
+          "title": "再深一层：先排非首句",
+          "paragraphs": [
+            [
+              {
+                "text": "排序题不追求全对，先把能确定的排除。首句排除是最快的：指代词开头、关联词后半、举例、对策/结论，通常都不作首句。"
+              }
+            ],
+            [
+              {
+                "text": "配套关联词只判断先后，不一定紧密相连；比如“虽然……但是……”只能说明先“虽然”后“但是”，中间可以隔句子。"
+              }
+            ],
+            [
+              {
+                "text": "验证只验逻辑：句子之间是否解释、转折、因果、并列；不要凭“读起来顺”改答案。"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "yanyu-c7-p3-tbl01",
+          "type": "table",
+          "title": "非首句特征",
+          "columns": [
+            "特征",
+            "例子",
+            "为什么"
+          ],
+          "rows": [
+            [
+              {
+                "content": "指代词开头"
+              },
+              {
+                "content": "这 / 那 / 他 / 其 / 该 / 此"
+              },
+              {
+                "content": "前文必须有指代对象"
+              }
+            ],
+            [
+              {
+                "content": "关联词后半"
+              },
+              {
+                "content": "但 / 却 / 而且 / 因此"
+              },
+              {
+                "content": "需要前文"
+              }
+            ],
+            [
+              {
+                "content": "举例标志"
+              },
+              {
+                "content": "例如 / 比如 / 就像"
+              },
+              {
+                "content": "例子跟在观点后"
+              }
+            ],
+            [
+              {
+                "content": "对策 / 结论"
+              },
+              {
+                "content": "所以 / 应该 / 需要"
+              },
+              {
+                "content": "通常在前文之后"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "op": "insertAfter",
+      "blockId": "yanyu-c7-p3-q01",
+      "blocks": [
+        {
+          "id": "yanyu-c7-p3-sd01",
+          "type": "step-drill",
+          "title": "排序收束 3 步：提问 → 下定义 → 总—问题—对策",
+          "intro": [
+            [
+              {
+                "text": "三道题分别练：提问+回答、下定义位置、总—问题—对策—意义。"
+              }
+            ]
+          ],
+          "steps": [
+            {
+              "id": "s1",
+              "prompt": "例 8（动物应对气候变化）的首句应是？",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "①研究发现大型动物更不易受伤"
+                },
+                {
+                  "key": "B",
+                  "text": "②小型短命动物可能种群下降"
+                },
+                {
+                  "key": "C",
+                  "text": "③这项研究有助于了解动物如何应对"
+                },
+                {
+                  "key": "D",
+                  "text": "④动物们能否应对气候变化带来的威胁"
+                }
+              ],
+              "answer": "D",
+              "explanation": [
+                [
+                  {
+                    "text": "④提出问题，①⑤回答，②⑥对比，③总结研究意义；先提问后回答。"
+                  }
+                ]
+              ]
+            },
+            {
+              "id": "s2",
+              "prompt": "例 9（慢性肾脏病）中，④“就是慢性肾脏病”应放在哪句后？",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "①肾功能继续恶化"
+                },
+                {
+                  "key": "B",
+                  "text": "②未经治疗的肾衰竭"
+                },
+                {
+                  "key": "C",
+                  "text": "③这种损害持续下去"
+                },
+                {
+                  "key": "D",
+                  "text": "⑤肾单位受损"
+                }
+              ],
+              "answer": "C",
+              "explanation": [
+                [
+                  {
+                    "text": "④是对③“这种损害持续下去……肾功能逐步丧失”的下定义，必须紧接③。"
+                  }
+                ]
+              ]
+            },
+            {
+              "id": "s3",
+              "prompt": "例 7（乡村旅游）的正确顺序是？",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "②①⑥④⑤③"
+                },
+                {
+                  "key": "B",
+                  "text": "②⑤③①⑥④"
+                },
+                {
+                  "key": "C",
+                  "text": "④⑤③②①⑥"
+                },
+                {
+                  "key": "D",
+                  "text": "④②⑤③①⑥"
+                }
+              ],
+              "answer": "B",
+              "explanation": [
+                [
+                  {
+                    "text": "②总说文旅融合意义，⑤③讲问题，①⑥给对策，④收束意义；“总—问题—对策—意义”最完整。"
+                  }
+                ]
+              ]
+            }
+          ],
+          "summary": [
+            [
+              {
+                "text": "排序先排非首句，再验逻辑；对策和结论通常靠后。"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "op": "update",
+      "blockId": "yanyu-c7-p3-q01",
+      "set": {
+        "source": "例 8（2023 辽宁）· 原稿 p.45",
+        "hintTerms": {
+          "stem": [
+            "能否应对"
+          ]
+        },
+        "analysis": [
+          [
+            {
+              "text": "④提出“动物能否应对气候变化”的问题，①⑤给出回答，②⑥对比小型动物，③总结研究意义。"
+            }
+          ],
+          [
+            {
+              "text": "A 指代错，B/C 首句错；D 满足“提问 + 回答”。"
+            }
+          ],
+          [
+            {
+              "text": "考场路径：",
+              "style": "strong"
+            },
+            {
+              "text": "④是提问句，必须在前；②是回答，不能作首句。"
+            }
+          ]
+        ]
+      }
+    },
+    {
+      "op": "update",
+      "blockId": "yanyu-c7-p3-q02",
+      "set": {
+        "source": "例 9（2026 四川）· 原稿 p.45",
+        "hintTerms": {
+          "stem": [
+            "就是慢性肾脏病"
+          ]
+        },
+        "analysis": [
+          [
+            {
+              "text": "⑤引出肾单位这一大概念，③讲损害持续，④用“这种……就是慢性肾脏病”下定义，①②继续恶化，⑥补充早期无症状。"
+            }
+          ],
+          [
+            {
+              "text": "A 定义位置错，C/D 首句错；B 满足。"
+            }
+          ],
+          [
+            {
+              "text": "考场路径：",
+              "style": "strong"
+            },
+            {
+              "text": "④是下定义，必须紧接③的“这种损害”；先⑤后③④。"
+            }
+          ]
+        ]
+      }
+    },
+    {
+      "op": "update",
+      "blockId": "yanyu-c7-p3-q03",
+      "set": {
+        "source": "例 10（笔记7 p46）· 原稿 p.45"
+      }
+    },
+    {
+      "op": "update",
+      "blockId": "yanyu-c7-p3-q05",
+      "set": {
+        "source": "例 7（2024 山东）· 原稿 p.44"
+      }
+    },
+    {
+      "op": "insertAfter",
+      "blockId": "yanyu-c7-p3-b3",
+      "blocks": [
+        {
+          "id": "yanyu-c7-p3-cg01",
+          "type": "card-grid",
+          "title": "第 7 箭方法地图",
+          "columns": 2,
+          "cards": [
+            {
+              "id": "rules",
+              "title": "两大原则",
+              "points": [
+                [
+                  {
+                    "text": "从选项差异入手"
+                  }
+                ],
+                [
+                  {
+                    "text": "排除法解题"
+                  }
+                ]
+              ]
+            },
+            {
+              "id": "order",
+              "title": "先后关系",
+              "points": [
+                [
+                  {
+                    "text": "观点 + 解释 / 提问 + 回答"
+                  }
+                ],
+                [
+                  {
+                    "text": "问题 + 对策 / 时间顺序"
+                  }
+                ]
+              ]
+            },
+            {
+              "id": "link",
+              "title": "紧密相连",
+              "points": [
+                [
+                  {
+                    "text": "指代词 / 关联词 / 举例"
+                  }
+                ],
+                [
+                  {
+                    "text": "仅出现两次的内容慎用"
+                  }
+                ]
+              ]
+            },
+            {
+              "id": "steps",
+              "title": "三个步骤",
+              "points": [
+                [
+                  {
+                    "text": "看首句 → 选思路 → 验证"
+                  }
+                ],
+                [
+                  {
+                    "text": "验证逻辑，不验证语感"
+                  }
+                ]
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "op": "insertBefore",
+      "blockId": "yanyu-c7-p3-b6",
+      "blocks": [
+        {
+          "id": "yanyu-c7-p3-one01",
+          "type": "callout",
+          "variant": "note",
+          "title": "只记一句话",
+          "content": [
+            [
+              {
+                "text": "排序题先排非首句，再验逻辑。",
+                "style": "strong"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "op": "navInsert",
+      "after": "nav-q8",
+      "item": {
+        "id": "nav-source",
+        "label": "来源对照",
+        "targetBlockId": "yanyu-c7-p3-sc01"
+      }
+    },
+    {
+      "op": "navInsert",
+      "after": "nav-source",
+      "item": {
+        "id": "nav-table",
+        "label": "非首句特征",
+        "targetBlockId": "yanyu-c7-p3-tbl01"
+      }
+    },
+    {
+      "op": "navInsert",
+      "after": "nav-table",
+      "item": {
+        "id": "nav-drill",
+        "label": "排序 3 步",
+        "targetBlockId": "yanyu-c7-p3-sd01"
+      }
+    },
+    {
+      "op": "navInsert",
+      "after": "nav-summary",
+      "item": {
+        "id": "nav-map",
+        "label": "第 7 箭地图",
+        "targetBlockId": "yanyu-c7-p3-cg01"
+      }
+    }
+  ]
+}

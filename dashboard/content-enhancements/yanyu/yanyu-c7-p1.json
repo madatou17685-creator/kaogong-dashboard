@@ -1,0 +1,491 @@
+{
+  "pageId": "yanyu-c7-p1",
+  "operations": [
+    {
+      "op": "pageUpdate",
+      "set": {
+        "intro": [
+          {
+            "text": "这一页解决“语句排序两大原则”：从选项差异入手，用排除法解题。学完你能先看首句差异，再用指代词、关联词、举例判断紧密相连。"
+          },
+          {
+            "text": "先看原稿的两条规则，再用“两类线索”表和选项诊断练习把排除法走一遍。"
+          }
+        ]
+      }
+    },
+    {
+      "op": "insertAfter",
+      "blockId": "yanyu-c7-p1-b3",
+      "blocks": [
+        {
+          "id": "yanyu-c7-p1-sc01",
+          "type": "source-compare",
+          "title": "原稿怎么定义“排序两大原则”",
+          "quotes": [
+            {
+              "sourceName": "张弓·第 7 箭",
+              "sourceKind": "primary",
+              "page": 40,
+              "text": "从选项差别入手，对比选项找差异，不能直接先看文段。",
+              "note": "排序题的第一步是看选项，不是读文段。"
+            },
+            {
+              "sourceName": "张弓·第 7 箭",
+              "sourceKind": "primary",
+              "page": 40,
+              "text": "并非直接选答案，而是根据提示信息，排除法解题。",
+              "note": "排序题本质是排除题。"
+            }
+          ],
+          "ourReading": [
+            [
+              {
+                "text": "本站把排序题拆成两条线索：先后关系（行文逻辑、日常逻辑）和紧密相连（指代词、关联词、举例）。"
+              }
+            ],
+            [
+              {
+                "text": "先看选项首句差异，能排除就排除；不能排除时，再找指代词和关联词判断捆绑。"
+              }
+            ]
+          ],
+          "difference": [
+            [
+              {
+                "text": "原稿给两大原则；本站补了两类线索的判定表和选项诊断练习。"
+              }
+            ]
+          ],
+          "sourceBlockId": "yanyu-c7-p1-pdf-01"
+        },
+        {
+          "id": "yanyu-c7-p1-deep01",
+          "type": "prose",
+          "title": "再深一层：排序题是排除题",
+          "paragraphs": [
+            [
+              {
+                "text": "排序题不要一上来就读文段、凭语感排。先看四个选项的差异：首句不同、尾句不同、某两句的先后不同。"
+              }
+            ],
+            [
+              {
+                "text": "先后关系看行文逻辑（观点+解释、提问+回答、问题+对策）和日常逻辑（时间、行动顺序）。"
+              }
+            ],
+            [
+              {
+                "text": "紧密相连看指代词（这/那/其/该）、关联词（转折/并列）、举例（比如/例如）。指代词前必须有指代对象。"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "yanyu-c7-p1-tbl01",
+          "type": "table",
+          "title": "排序题两类线索",
+          "columns": [
+            "线索",
+            "看什么",
+            "典型标志"
+          ],
+          "rows": [
+            [
+              {
+                "content": "先后关系 · 行文逻辑"
+              },
+              {
+                "content": "观点 + 解释、提问 + 回答、问题 + 对策"
+              },
+              {
+                "content": "越概括越前，越具体越后"
+              }
+            ],
+            [
+              {
+                "content": "先后关系 · 日常逻辑"
+              },
+              {
+                "content": "时间、行动顺序、事情发展"
+              },
+              {
+                "content": "朝代 / 年份 / 过去现在将来"
+              }
+            ],
+            [
+              {
+                "content": "紧密相连 · 指代词"
+              },
+              {
+                "content": "这 / 那 / 他 / 其 / 该 / 此"
+              },
+              {
+                "content": "前文必须有指代对象"
+              }
+            ],
+            [
+              {
+                "content": "紧密相连 · 关联词"
+              },
+              {
+                "content": "转折 / 并列 / 因果"
+              },
+              {
+                "content": "前后语义相关"
+              }
+            ],
+            [
+              {
+                "content": "紧密相连 · 举例"
+              },
+              {
+                "content": "比如 / 例如 / 就像"
+              },
+              {
+                "content": "例子跟在观点后"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "op": "insertAfter",
+      "blockId": "yanyu-c7-p1-q03",
+      "blocks": [
+        {
+          "id": "yanyu-c7-p1-sd01",
+          "type": "step-drill",
+          "title": "排序入门 3 步：首句 → 指代 → 尾句",
+          "intro": [
+            [
+              {
+                "text": "三道题分别练：排除举例首句、抓指代词捆绑、按时间/逻辑排尾句。"
+              }
+            ]
+          ],
+          "steps": [
+            {
+              "id": "s1",
+              "prompt": "科举制度排序中，哪句不能作首句？",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "③教育是中国永恒不变的话题"
+                },
+                {
+                  "key": "B",
+                  "text": "⑤比如在宋代……"
+                },
+                {
+                  "key": "C",
+                  "text": "①科举制度是……"
+                },
+                {
+                  "key": "D",
+                  "text": "②然而到了 20 世纪……"
+                }
+              ],
+              "answer": "B",
+              "explanation": [
+                [
+                  {
+                    "text": "⑤有“比如”，是举例，前面必须有观点；举例句不能作首句。"
+                  }
+                ]
+              ]
+            },
+            {
+              "id": "s2",
+              "prompt": "例 1（临近空间）中，①“这一有利因素”提示它应接在哪句后？",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "③临近空间安全且广阔"
+                },
+                {
+                  "key": "B",
+                  "text": "⑥雷暴闪电较少"
+                },
+                {
+                  "key": "C",
+                  "text": "④临近空间的定义"
+                },
+                {
+                  "key": "D",
+                  "text": "②其下是传统航空器"
+                }
+              ],
+              "answer": "B",
+              "explanation": [
+                [
+                  {
+                    "text": "“这一有利因素”指代前面的有利条件；⑥讲“自由且安全”，是最近、最直接的有利因素，所以⑥①紧密相连。"
+                  }
+                ]
+              ]
+            },
+            {
+              "id": "s3",
+              "prompt": "例 2（协调世界时）的尾句应是？",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "①原子时的特点"
+                },
+                {
+                  "key": "B",
+                  "text": "③世界时的定义"
+                },
+                {
+                  "key": "C",
+                  "text": "⑤协调世界时的定义"
+                },
+                {
+                  "key": "D",
+                  "text": "④1972 年国际规定"
+                }
+              ],
+              "answer": "D",
+              "explanation": [
+                [
+                  {
+                    "text": "先讲世界时的问题，再讲原子时，最后定义协调世界时，④是 1972 年的规定，属于结果，放尾句。"
+                  }
+                ]
+              ]
+            }
+          ],
+          "summary": [
+            [
+              {
+                "text": "排序题先排非首句（举例、指代、关联词后半），再用指代词和尾句锁定。"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "op": "insertAfter",
+      "blockId": "yanyu-c7-p1-sd01",
+      "blocks": [
+        {
+          "id": "yanyu-c7-p1-sort01",
+          "type": "argument-sort",
+          "title": "线索诊断：把 8 个句子放进 4 类",
+          "prompt": "判断它主要靠指代词、关联词、举例，还是时间词来捆绑。",
+          "buckets": [
+            {
+              "id": "pronoun",
+              "label": "指代词",
+              "tone": "neutral"
+            },
+            {
+              "id": "conjunction",
+              "label": "关联词",
+              "tone": "neutral"
+            },
+            {
+              "id": "example",
+              "label": "举例",
+              "tone": "neutral"
+            },
+            {
+              "id": "time",
+              "label": "时间词",
+              "tone": "neutral"
+            }
+          ],
+          "items": [
+            {
+              "id": "i1",
+              "text": "①这一有利因素使得临近空间有着无法比拟的军事战略价值",
+              "bucket": "pronoun",
+              "note": "“这一有利因素”需要前文先出现有利因素。"
+            },
+            {
+              "id": "i2",
+              "text": "⑤直到今天，这仍是一片尚未被科学家完全认知的空间",
+              "bucket": "pronoun",
+              "note": "“这”指代临近空间。"
+            },
+            {
+              "id": "i3",
+              "text": "②其下是传统航空器的主要活动空间",
+              "bucket": "pronoun",
+              "note": "“其”指代临近空间。"
+            },
+            {
+              "id": "i4",
+              "text": "②然而到了 20 世纪，科举制度已无法满足人才需求",
+              "bucket": "conjunction",
+              "note": "“然而”表转折，前后语义相反。"
+            },
+            {
+              "id": "i5",
+              "text": "⑥不过，当条件改善时，这些小型哺乳动物的种群数量可能会快速反弹",
+              "bucket": "conjunction",
+              "note": "“不过”表转折。"
+            },
+            {
+              "id": "i6",
+              "text": "⑤比如在宋代，科举制度达到鼎盛",
+              "bucket": "example",
+              "note": "“比如”后是举例，前面要有观点。"
+            },
+            {
+              "id": "i7",
+              "text": "④1972 年，国际上规定“协调世界时”成为新的国际标准时间",
+              "bucket": "time",
+              "note": "具体年份，按时间顺序排。"
+            },
+            {
+              "id": "i8",
+              "text": "④此时科举制度达到鼎盛",
+              "bucket": "time",
+              "note": "“此时”表时间阶段，需接在前文时间之后。"
+            }
+          ],
+          "explanation": [
+            [
+              {
+                "text": "指代词找前文对象，关联词看前后语义，举例看前面的观点，时间词按先后排。四类线索可以同时用，不冲突。"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "op": "update",
+      "blockId": "yanyu-c7-p1-q01",
+      "set": {
+        "source": "排序入门练习（笔记7 p41）· 原稿 p.41"
+      }
+    },
+    {
+      "op": "update",
+      "blockId": "yanyu-c7-p1-q02",
+      "set": {
+        "source": "例 1（2024 山西纪委监委）· 原稿 p.41",
+        "hintTerms": {
+          "stem": [
+            "这一有利因素"
+          ]
+        },
+        "analysis": [
+          [
+            {
+              "text": "④先下定义，②接着说明“其下/上面”的空间关系；⑤转折说明尚未认知；③⑥讲安全优点；①用指代词收束。"
+            }
+          ],
+          [
+            {
+              "text": "A/C 首句错，D 尾句错；B 同时满足先后与紧密相连。"
+            }
+          ],
+          [
+            {
+              "text": "考场路径：",
+              "style": "strong"
+            },
+            {
+              "text": "先看首句：④下定义最适合开头；再看“这一有利因素”需要⑥的“自由且安全”在前，锁定⑥①。"
+            }
+          ]
+        ]
+      }
+    },
+    {
+      "op": "update",
+      "blockId": "yanyu-c7-p1-q03",
+      "set": {
+        "source": "例 2（26 国考行政执法回忆）· 原稿 p.41",
+        "hintTerms": {
+          "stem": [
+            "因此"
+          ]
+        },
+        "analysis": [
+          [
+            {
+              "text": "③引出世界时，⑥指出其问题；①引出原子时，⑤给出定义；②解释协调世界时的做法，④是 1972 年的规定。"
+            }
+          ],
+          [
+            {
+              "text": "首句排除④，尾句应为④；C 满足。"
+            }
+          ],
+          [
+            {
+              "text": "考场路径：",
+              "style": "strong"
+            },
+            {
+              "text": "④是结果，不能作首句；⑤在④前（先定义后规定），锁定 C。"
+            }
+          ]
+        ]
+      }
+    },
+    {
+      "op": "insertBefore",
+      "blockId": "yanyu-c7-p1-b6",
+      "blocks": [
+        {
+          "id": "yanyu-c7-p1-one01",
+          "type": "callout",
+          "variant": "note",
+          "title": "只记一句话",
+          "content": [
+            [
+              {
+                "text": "排序题先看选项差异，再用排除法。",
+                "style": "strong"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "op": "navInsert",
+      "after": "nav-rule",
+      "item": {
+        "id": "nav-source",
+        "label": "来源对照",
+        "targetBlockId": "yanyu-c7-p1-sc01"
+      }
+    },
+    {
+      "op": "navInsert",
+      "after": "nav-source",
+      "item": {
+        "id": "nav-table",
+        "label": "两类线索",
+        "targetBlockId": "yanyu-c7-p1-tbl01"
+      }
+    },
+    {
+      "op": "navInsert",
+      "after": "nav-q1",
+      "item": {
+        "id": "nav-drill",
+        "label": "排序 3 步",
+        "targetBlockId": "yanyu-c7-p1-sd01"
+      }
+    },
+    {
+      "op": "navInsert",
+      "after": "nav-drill",
+      "item": {
+        "id": "nav-sort",
+        "label": "线索诊断",
+        "targetBlockId": "yanyu-c7-p1-sort01"
+      }
+    }
+  ]
+}

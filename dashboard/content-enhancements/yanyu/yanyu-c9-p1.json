@@ -1,0 +1,422 @@
+{
+  "pageId": "yanyu-c9-p1",
+  "operations": [
+    {
+      "op": "pageUpdate",
+      "set": {
+        "intro": [
+          {
+            "text": "这一页解决“并列关系三种考法”：近义并列、反义并列、相同句式表并列。学完你能先判类型，再定语义方向。"
+          },
+          {
+            "text": "先看原稿的“近义并列不等于重复”，再用三种考法表和句间拆解练习。"
+          }
+        ]
+      }
+    },
+    {
+      "op": "insertAfter",
+      "blockId": "yanyu-c9-p1-b3",
+      "blocks": [
+        {
+          "id": "yanyu-c9-p1-sc01",
+          "type": "source-compare",
+          "title": "原稿怎么定义“并列关系”",
+          "quotes": [
+            {
+              "sourceName": "张弓·第 9 箭",
+              "sourceKind": "primary",
+              "page": 51,
+              "text": "近义并列就是要语义接近，不存在重复。",
+              "note": "相近即可，不是同义词替换。"
+            },
+            {
+              "sourceName": "张弓·第 9 箭",
+              "sourceKind": "primary",
+              "page": 51,
+              "text": "反义并列的语义一般相反相对。",
+              "note": "“不是……而是……”“要……不要……”是典型标志。"
+            }
+          ],
+          "ourReading": [
+            [
+              {
+                "text": "本站把并列拆成三步：先看标志（顿号/和/不是…而是…/相同句式），再判语义方向（相近还是相反），最后看感情色彩是否一致。"
+              }
+            ],
+            [
+              {
+                "text": "近义并列不能选重复词；反义并列要找语义相反；相同句式可能相近也可能相反，要看文段整体色彩。"
+              }
+            ]
+          ],
+          "difference": [
+            [
+              {
+                "text": "原稿给三种考法和“不重复”的提醒；本站补了判定顺序和例题演示。"
+              }
+            ]
+          ],
+          "sourceBlockId": "yanyu-c9-p1-pdf-01"
+        },
+        {
+          "id": "yanyu-c9-p1-deep01",
+          "type": "prose",
+          "title": "再深一层：并列不是“近义词堆叠”",
+          "paragraphs": [
+            [
+              {
+                "text": "近义并列要求语义接近，但不等于重复。两个词要有细微差别，否则就是语义重复，出题人不会这么设。"
+              }
+            ],
+            [
+              {
+                "text": "反义并列看方向：不是…而是…、多一些…少一些…、既不能…也不能…、要…不要…，前后语义相反或相对。"
+              }
+            ],
+            [
+              {
+                "text": "相同句式表并列，可能相近也可能相反；要看文段整体感情色彩有没有变化。"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "yanyu-c9-p1-tbl01",
+          "type": "table",
+          "title": "并列三种考法",
+          "columns": [
+            "类型",
+            "标志",
+            "选词要求"
+          ],
+          "rows": [
+            [
+              {
+                "content": "近义并列"
+              },
+              {
+                "content": "顿号 / 和 / 逗号（前后为成语）"
+              },
+              {
+                "content": "语义相近、色彩相近，不重复"
+              }
+            ],
+            [
+              {
+                "content": "反义并列"
+              },
+              {
+                "content": "不是…而是… / 多一些…少一些… / 既不能…也不能… / 要…不要…"
+              },
+              {
+                "content": "语义相反或相对"
+              }
+            ],
+            [
+              {
+                "content": "相同句式"
+              },
+              {
+                "content": "相同句式并列"
+              },
+              {
+                "content": "可相近可相反，看整体色彩"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "op": "insertBefore",
+      "blockId": "yanyu-c9-p1-q01",
+      "blocks": [
+        {
+          "id": "yanyu-c9-p1-ps01",
+          "type": "argument-structure",
+          "roleSet": "passage",
+          "title": "句间拆解：协商民主的“广开言路”",
+          "prompt": "给每句话标角色：引出话题、并列分述、结论。",
+          "segments": [
+            {
+              "id": "s1",
+              "text": "发展社会主义协商民主，要把民主集中制的优势运用好，发扬“团结—批评—团结”的优良传统，广开言路，________。",
+              "role": "topic"
+            },
+            {
+              "id": "s2",
+              "text": "促进不同思想观点的充分表达和深入交流，做到相互尊重、平等协商而不强加于人，遵循规则、有序协商而不各说各话，体谅包容、真诚协商而不偏激偏执。",
+              "role": "parallel"
+            },
+            {
+              "id": "s3",
+              "text": "形成既畅所欲言、________，又理性有度、合法依章的良好协商氛围。",
+              "role": "conclusion"
+            }
+          ],
+          "explanation": [
+            [
+              {
+                "text": "第一空与“广开言路”近义并列，应选“集思广益”；第二空与“畅所欲言”近义并列，应选“各抒己见”。两空都是近义，不是重复。"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "op": "insertAfter",
+      "blockId": "yanyu-c9-p1-q01",
+      "blocks": [
+        {
+          "id": "yanyu-c9-p1-sd01",
+          "type": "step-drill",
+          "title": "并列判断 3 步：标志 → 方向 → 色彩",
+          "intro": [
+            [
+              {
+                "text": "三道题分别练：近义并列、反义对照、相同句式并列。"
+              }
+            ]
+          ],
+          "steps": [
+            {
+              "id": "s1",
+              "prompt": "例 1（协商民主）第一空与“广开言路”是什么关系？",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "近义并列"
+                },
+                {
+                  "key": "B",
+                  "text": "反义并列"
+                },
+                {
+                  "key": "C",
+                  "text": "转折"
+                },
+                {
+                  "key": "D",
+                  "text": "因果"
+                }
+              ],
+              "answer": "A",
+              "explanation": [
+                [
+                  {
+                    "text": "“广开言路，________”用逗号并列，前后都是“让大家说话”的意思，应选近义的“集思广益”。"
+                  }
+                ]
+              ]
+            },
+            {
+              "id": "s2",
+              "prompt": "例 2（新物种）横线处与“意外之喜”是什么关系？",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "近义并列"
+                },
+                {
+                  "key": "B",
+                  "text": "反义对照"
+                },
+                {
+                  "key": "C",
+                  "text": "因果"
+                },
+                {
+                  "key": "D",
+                  "text": "递进"
+                }
+              ],
+              "answer": "B",
+              "explanation": [
+                [
+                  {
+                    "text": "“并非________，而是意外之喜”是反义并列，横线要填“按计划去找”的“按图索骥”。"
+                  }
+                ]
+              ]
+            },
+            {
+              "id": "s3",
+              "prompt": "例 3（善疑）横线处与“心知肚明”是什么关系？",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "近义并列"
+                },
+                {
+                  "key": "B",
+                  "text": "反义并列"
+                },
+                {
+                  "key": "C",
+                  "text": "转折"
+                },
+                {
+                  "key": "D",
+                  "text": "对策"
+                }
+              ],
+              "answer": "A",
+              "explanation": [
+                [
+                  {
+                    "text": "“对敌方的军事行动________，对敌方的结构体系心知肚明”是相同句式并列，横线要填“洞若观火”，和“心知肚明”一样表示看得清楚。"
+                  }
+                ]
+              ]
+            }
+          ],
+          "summary": [
+            [
+              {
+                "text": "并列先看标志，再判相近/相反，最后看感情色彩。"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "op": "update",
+      "blockId": "yanyu-c9-p1-q01",
+      "set": {
+        "source": "例 1（2024 国考）· 原稿 p.51",
+        "hintTerms": {
+          "stem": [
+            "广开言路"
+          ]
+        },
+        "analysis": [
+          [
+            {
+              "text": "第一空与“广开言路”并列，第二空与“畅所欲言”并列。"
+            }
+          ],
+          [
+            {
+              "text": "B/C/D 或语境不符，或不是近义并列；A 两空都成立。"
+            }
+          ],
+          [
+            {
+              "text": "考场路径：",
+              "style": "strong"
+            },
+            {
+              "text": "看到“广开言路，________”先用近义并列锁定“集思广益”；再看“畅所欲言、________”锁定“各抒己见”。"
+            }
+          ]
+        ]
+      }
+    },
+    {
+      "op": "update",
+      "blockId": "yanyu-c9-p1-q02",
+      "set": {
+        "source": "例 2（2025 云南）· 原稿 p.51"
+      }
+    },
+    {
+      "op": "update",
+      "blockId": "yanyu-c9-p1-q03",
+      "set": {
+        "source": "例 3（2024 国考）· 原稿 p.51"
+      }
+    },
+    {
+      "op": "update",
+      "blockId": "yanyu-c9-p1-q04",
+      "set": {
+        "source": "例 4（笔记9 p52）· 原稿 p.52",
+        "hintTerms": {
+          "stem": [
+            "照本宣科"
+          ]
+        },
+        "analysis": [
+          [
+            {
+              "text": "第一空与“反映自己思考”相反，是“照本宣科”；第二空与“有感而发”相反，是“无病呻吟”。"
+            }
+          ],
+          [
+            {
+              "text": "A/C/D 的对应点不准确；B 两空都贴。"
+            }
+          ],
+          [
+            {
+              "text": "考场路径：",
+              "style": "strong"
+            },
+            {
+              "text": "先抓两组反义并列：“反映自己思考”对“照本宣科”，“有感而发”对“无病呻吟”。"
+            }
+          ]
+        ]
+      }
+    },
+    {
+      "op": "insertBefore",
+      "blockId": "yanyu-c9-p1-b6",
+      "blocks": [
+        {
+          "id": "yanyu-c9-p1-one01",
+          "type": "callout",
+          "variant": "note",
+          "title": "只记一句话",
+          "content": [
+            [
+              {
+                "text": "近义并列要相近，但不要重复。",
+                "style": "strong"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "op": "navInsert",
+      "after": "nav-types",
+      "item": {
+        "id": "nav-source",
+        "label": "来源对照",
+        "targetBlockId": "yanyu-c9-p1-sc01"
+      }
+    },
+    {
+      "op": "navInsert",
+      "after": "nav-source",
+      "item": {
+        "id": "nav-table",
+        "label": "三种考法",
+        "targetBlockId": "yanyu-c9-p1-tbl01"
+      }
+    },
+    {
+      "op": "navInsert",
+      "after": "nav-q1",
+      "item": {
+        "id": "nav-ps",
+        "label": "句间拆解",
+        "targetBlockId": "yanyu-c9-p1-ps01"
+      }
+    },
+    {
+      "op": "navInsert",
+      "after": "nav-ps",
+      "item": {
+        "id": "nav-drill",
+        "label": "并列 3 步",
+        "targetBlockId": "yanyu-c9-p1-sd01"
+      }
+    }
+  ]
+}

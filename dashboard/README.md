@@ -286,19 +286,19 @@ npm run e2e:shenlun-zhejiang
 ## 9. 验收
 
 ```bash
-npm test          # 纯函数单测：900/900
-npm run verify    # 数据基线：435/436（仅 RPT-07 排名百分位 live 漂移；0 条教程内容失败；RPT 组需要网络 + 有效 cookie）
+npm test          # 纯函数单测：910/910
+npm run verify    # 数据基线：450/451（仅 RPT-07 排名百分位 live 漂移；0 条教程内容失败；RPT 组需要网络 + 有效 cookie）
 npm run typecheck
 npm run build
 ```
 
-分组（本行为内容/学习组子集，不含 FRZ/COL/UI）：`RPT 9 / HIS 8 / SES 11 / ANS 12 / SNP 9 / ERR 4 / INV 5 / RTY 5 / M2 38 / M4 12 / M5 4 / WEB 19 / TUT 22 / YAN 24 / XSL 26 / LUN 25 / TX 27 / SL 27 / SLM 30 / SLN 18 / SLH 5 / SBL 11 / SLX 11 / SLE 7 / SET 9 / SLT 6 / SLA 4 / SLQ 5 / M15 5 / SS 14 = 412`。
+分组（本行为内容/学习组子集，不含 FRZ/COL/UI）：`RPT 9 / HIS 8 / SES 11 / ANS 12 / SNP 9 / ERR 4 / INV 5 / RTY 5 / M2 38 / M4 12 / M5 4 / WEB 19 / TUT 22 / YAN 26 / XSL 26 / LUN 25 / TX 27 / SL 33 / SLM 30 / SLN 18 / SLH 5 / SBL 11 / SLX 11 / SLE 7 / SET 9 / SLT 6 / SLA 4 / SLQ 5 / M15 5 / SS 14 = 420`。
 
 教程单独验收（两轨）：
 
 ```bash
 npm run tutorial:verify -- --tutorial all   # 8 教程 × 22 条内容检查（M33.1 起；各 22/22）
-npm run verify -- --only=YAN                 # YAN 24/24（22 内容 + YAN-23/24 项目检查）
+npm run verify -- --only=YAN                 # YAN 26/26（22 内容 + YAN-23/24/25/26 项目检查）
 # M34/M35 学习闭环与信息架构 E2E（用临时 3109；3108 不自动重启）
 npm run e2e:tutorial-m34 -- --base=http://127.0.0.1:3109 --out=docs/evidence/m35/e2e-m34.json
 npm run e2e:tutorial-learning -- --base=http://127.0.0.1:3109 --out=docs/evidence/m35/e2e-learning.json
@@ -312,15 +312,16 @@ npm run screenshots -- --base=http://127.0.0.1:3109 --only=tutorials,tutorials-z
 # M35.1/M35.2：详情页/分组课程卡/工具栏/块笔记（e2e:tutorial-learning 185/185）
 # M35.3/M35.4：题卡菜单/图片选项/解析图/视觉 token/移动底栏/题卡 sticky 行
 npm run e2e:tuxing -- --base=http://127.0.0.1:3109 --out=docs/evidence/m35/e2e-tuxing.json   # 234/234
+npm run e2e:shuliang-drills -- --base=http://127.0.0.1:3109 --out=docs/evidence/m56/e2e-shuliang-drills.json   # 18/18
 npm run check:tutorial-responsive -- --base=http://127.0.0.1:3109 --tutorial all --pages all --viewports 390,768,1024,1440,1536  # 1335/1335
 npm run a11y -- --base=http://127.0.0.1:3109 --out=docs/evidence/m35/a11y.json               # 154 页 0 失败
 npm run a11y:touch -- --base=http://127.0.0.1:3109 --out=docs/evidence/m35/a11y-touch.json    # 16 路由 / 462 控件 0 失败
 npm run screenshots -- --base=http://127.0.0.1:3109 --viewports=390,768,1024,1280,1440,1536 --out=docs/evidence/m35/after-screenshots  # 606/606
 node --experimental-strip-types scripts/check-tutorial-visual-tokens.ts                        # token gate 0 命中
-# 资料分析 42 页 / 297 题；言语 29 页 / 141 题（c1-p2-q05 断题降级，见 M33 证据）；形式逻辑 34 页 / 154 题
+# 资料分析 42 页 / 297 题；言语 29 页 / 141 题 / 556 块（第 1–12 箭 29 页全部精读增强，见 M44 / M52 / M55 证据；c1-p2-q05 断题降级）；形式逻辑 34 页 / 154 题
 # 论证逻辑 78/78 页 / 356 题 / 200 原稿 / 12+12 互动
 # 图形推理 36/36 页 / 161 题 / 725 图（723 唯一）
-# 数量关系 48/48 页 / 178 题 / 144 原稿（M17.5 完成）
+# 数量关系 48/48 页 / 202 题 / 144 原稿 / 801 块（M56 深化：来源覆盖 62.2%，训练场 e2e:shuliang-drills 18/18）
 
 # 论证逻辑证据（3108 已启动时）
 npm run screenshots -- --base=http://127.0.0.1:3108 \

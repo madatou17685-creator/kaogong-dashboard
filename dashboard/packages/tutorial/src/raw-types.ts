@@ -346,12 +346,22 @@ export interface RawExampleRevealBlock extends RawBlockBase {
   defaultShowAnalysis?: boolean;
 }
 
-/** 论证结构互动：把短论证拆成 2–8 段，点选每段角色 */
+/** 结构互动：把短论证/文段拆成 2–8 段，点选每段角色 */
 export type ArgumentRole =
   | "background"
   | "premise"
   | "conclusion"
-  | "question";
+  | "question"
+  // 言语“句间结构拆解”专用角色（M44）
+  | "topic"
+  | "problem"
+  | "solution"
+  | "example"
+  | "explanation"
+  | "parallel";
+
+/** 角色集：论证逻辑用 argument；言语句间关系用 passage */
+export type ArgumentRoleSet = "argument" | "passage";
 
 export interface RawArgumentStructureSegment {
   id: string;
@@ -364,6 +374,8 @@ export interface RawArgumentStructureBlock extends RawBlockBase {
   title?: string;
   prompt?: string;
   direction?: "cause-to-effect" | "effect-to-cause" | "both";
+  /** 缺省为 argument，保持既有论证/形式逻辑内容不变 */
+  roleSet?: ArgumentRoleSet;
   segments: RawArgumentStructureSegment[];
   explanation: RawRichParagraphs;
 }
@@ -400,8 +412,10 @@ export type RawSourceKind = "primary" | "secondary";
 export interface RawSourceQuote {
   sourceName: string;
   sourceKind: RawSourceKind;
-  /** PDF 顺序页，与 pdf-page.pageNumber 同一口径 */
-  page: number;
+  /** PDF 顺序页，与 pdf-page.pageNumber 同一口径；与 locator 至少写一个 */
+  page?: number;
+  /** 快照教程的定位文案，如「本页 · 本节重点第 1 条」；与 page 至少写一个 */
+  locator?: string;
   /** 短摘录；校验上限 80 字，建议 ≤60 字 */
   text: string | RawRichParagraph;
   /** 这句话在原稿里的作用 / 上下文 */
@@ -412,6 +426,10 @@ export interface RawSourceQuote {
 export interface RawSourceCompareBlock extends RawBlockBase {
   type: "source-compare";
   title?: string;
+  /** 左栏标题；缺省「原稿怎么说」 */
+  leftTitle?: string;
+  /** 右栏标题；缺省「本站怎么讲」 */
+  rightTitle?: string;
   quotes: RawSourceQuote[];
   ourReading: RawRichParagraphs;
   /** 本站补充、差异或纠错；没有就不写 */
@@ -441,6 +459,27 @@ export interface RawStepDrillBlock extends RawBlockBase {
   intro?: RawRichParagraphs;
   steps: RawStepDrillStep[];
   summary?: RawRichParagraphs;
+}
+
+/**
+ * 估算填空（M51-ZLX）：资料分析的数值练习。
+ *
+ * 用户输入一个数，按绝对容差判分；用于「方法看懂了但算不出来」的环节。
+ * `answerValue` 与 `tolerance` 同时决定正确区间；`unit` 只做展示，不参与解析。
+ */
+export interface RawCalcInputBlock extends RawBlockBase {
+  type: "calc-input";
+  title?: string;
+  prompt: string | RawRichParagraph;
+  /** 展示单位，如「亿元」「万家」「%」；输入框只收数值 */
+  unit?: string;
+  answerValue: number;
+  /** 绝对容差，必须 > 0 */
+  tolerance: number;
+  /** 提交前可展开的方向提示（不给答案） */
+  hint?: string | RawRichParagraph;
+  explanation: RawRichParagraphs;
+  source?: string;
 }
 
 // ---------------------------------------------------------------------------
@@ -697,7 +736,7 @@ export interface RawUnknownBlock extends RawBlockBase {
 
 export type RawBlock = RawKnownBlock | RawUnknownBlock;
 
-/** 28 种已知块（不含未知兜底）；申论块在 M18.1 / M19.2 / M19.5 / M23.1 加入 */
+/** 29 种已知块（不含未知兜底）；申论块在 M18.1 / M19.2 / M19.5 / M23.1 加入，calc-input 在 M51-ZLX 加入 */
 export type RawKnownBlock =
   | RawProseBlock
   | RawSectionHeadingBlock
@@ -719,6 +758,7 @@ export type RawKnownBlock =
   | RawArgumentSortBlock
   | RawSourceCompareBlock
   | RawStepDrillBlock
+  | RawCalcInputBlock
   | RawShenlunMaterialBlock
   | RawShenlunPracticeBlock
   | RawShenlunReviewBlock

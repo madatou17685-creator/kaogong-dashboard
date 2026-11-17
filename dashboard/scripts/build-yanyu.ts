@@ -173,6 +173,7 @@ function main(): void {
     pageNumbers: printedPageSet(sourcePages),
     idHint: "yanyu-c{章}-p{页}",
     tutorialKey: "yanyu",
+    enhancementsDir: path.join(ROOT, "content-enhancements", "yanyu"),
   };
 
   try {

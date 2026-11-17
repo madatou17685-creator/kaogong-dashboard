@@ -58,6 +58,8 @@ export interface TutorialDefinition {
   basePath: string;
   /** 页脚来源文案 */
   sourceLabel: string;
+  /** 课程详情页「内容信息与来源」里的来源口径补充；没有就省略 */
+  sourceNote?: string;
   /** 页面 id → 考点路径 */
   keypoints: Record<string, string[]>;
 }
@@ -71,6 +73,8 @@ export const TUTORIAL_REGISTRY: readonly TutorialDefinition[] = [
     moduleName: "资料分析",
     basePath: "/tutorials/ziliaofenxi",
     sourceLabel: "上岸啦公考学习平台「资料分析（小P）」，仅供个人学习使用。",
+    sourceNote:
+      "297 道练习中，20 道带可核对真题标签，13 道为「讲义练习·分数比较」，9 道保留讲义练习名，255 道原稿未标年份/考区，统一标为「练习题·来源待考」。来源待考不影响方法练习，但不要把它当真题年份记忆。",
     keypoints: ZILIAOFENXI_KEYPOINTS,
   },
   {

@@ -26,11 +26,13 @@ import {
   validateArgumentStructureBlock,
 } from "@kg/tutorial/argument-blocks";
 import {
+  validateCalcInputBlock,
   validateSourceCompareBlock,
   validateStepDrillBlock,
 } from "@kg/tutorial/interactive-blocks";
 import type {
   RawBlock,
+  RawCalcInputBlock,
   RawOutline,
   RawPage,
   RawSourceCompareBlock,
@@ -313,6 +315,15 @@ export function validatePage(
     if (block.type === "step-drill") {
       problems.push(
         ...validateStepDrillBlock(block as unknown as RawStepDrillBlock).map(
+          (problem) => `${page.id}#${block.id} ${problem}`,
+        ),
+      );
+      continue;
+    }
+
+    if (block.type === "calc-input") {
+      problems.push(
+        ...validateCalcInputBlock(block as unknown as RawCalcInputBlock).map(
           (problem) => `${page.id}#${block.id} ${problem}`,
         ),
       );

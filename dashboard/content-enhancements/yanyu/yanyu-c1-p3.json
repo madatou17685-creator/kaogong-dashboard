@@ -1,0 +1,680 @@
+{
+  "pageId": "yanyu-c1-p3",
+  "operations": [
+    {
+      "op": "pageUpdate",
+      "set": {
+        "intro": [
+          {
+            "text": "这一页解决“选项怎么排”：正确答案允许同义替换，干扰项分三层。学完你能按顺序排除，不再凭感觉。"
+          },
+          {
+            "text": "先看原稿的中心理解总结，再用选项归类练习把“一定不能选 / 基本不能选 / 可次选”分开。"
+          }
+        ]
+      }
+    },
+    {
+      "op": "insertAfter",
+      "blockId": "yanyu-c1-p3-b3",
+      "blocks": [
+        {
+          "id": "yanyu-c1-p3-sc01",
+          "type": "source-compare",
+          "title": "原稿的“中心理解题思路逻辑”总结",
+          "quotes": [
+            {
+              "sourceName": "张弓·第 1 箭",
+              "sourceKind": "primary",
+              "page": 7,
+              "text": "句子与句子的关系是本质（不能过度依赖关联词）。",
+              "note": "来自章末思维导图，是整套方法的底层原则。"
+            },
+            {
+              "sourceName": "张弓·第 1 箭",
+              "sourceKind": "primary",
+              "page": 7,
+              "text": "正确答案需要包含主题词（同义替换的根本依据）。",
+              "note": "主题词是选项排除的硬条件。"
+            }
+          ],
+          "ourReading": [
+            [
+              {
+                "text": "本站把原稿的三类干扰项转成排除顺序：先划掉“一定不能选”，再把“基本不能选”放一边，最后在“可次选”里对比。"
+              }
+            ],
+            [
+              {
+                "text": "判断时先看主题词，再看中心句大意，最后看表述是否明确。顺序固定，能减少反复纠结。"
+              }
+            ]
+          ],
+          "difference": [
+            [
+              {
+                "text": "原稿用思维导图列类型；本站补了每一层的判定信号和排除顺序。"
+              }
+            ]
+          ],
+          "sourceBlockId": "yanyu-c1-p3-pdf-02"
+        },
+        {
+          "id": "yanyu-c1-p3-deep01",
+          "type": "prose",
+          "title": "再深一层：同义替换的边界",
+          "paragraphs": [
+            [
+              {
+                "text": "同义替换不是随便换词。原稿允许扩大、缩小、替换，但有一个硬条件：主题词不能丢。"
+              }
+            ],
+            [
+              {
+                "text": "不明确选项（“正确态度”“更好发展”）不是一定错，而是排在“范围合适、表述明确”的选项之后。"
+              }
+            ],
+            [
+              {
+                "text": "排除顺序：先划掉相悖 / 无中生有 / 无关对策，再放一边缺主题词 / 片面 / 非重点，最后在可次选里对比。"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "yanyu-c1-p3-tbl01",
+          "type": "table",
+          "title": "三类干扰项：判定信号与处理",
+          "columns": [
+            "层级",
+            "典型信号",
+            "处理"
+          ],
+          "rows": [
+            [
+              {
+                "content": "一定不能选"
+              },
+              {
+                "content": "与文意相悖 / 文段未提及 / 无关对策"
+              },
+              {
+                "content": "直接划掉"
+              }
+            ],
+            [
+              {
+                "content": "基本不能选"
+              },
+              {
+                "content": "缺主题词 / 分述句 / 例子 / 片面 / 转折前"
+              },
+              {
+                "content": "先放一边"
+              }
+            ],
+            [
+              {
+                "content": "可次选"
+              },
+              {
+                "content": "主题词范围扩大缩小 / 表述不明确 / 笼统"
+              },
+              {
+                "content": "留到最后对比"
+              }
+            ],
+            [
+              {
+                "content": "正确项"
+              },
+              {
+                "content": "主题词 + 中心句大意"
+              },
+              {
+                "content": "锁定"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "op": "insertBefore",
+      "blockId": "yanyu-c1-p3-q01",
+      "blocks": [
+        {
+          "id": "yanyu-c1-p3-ps01",
+          "type": "argument-structure",
+          "roleSet": "passage",
+          "title": "句间拆解：影视作品文段的两个方面",
+          "prompt": "给每句话标角色：引出话题、并列分述、结论。",
+          "segments": [
+            {
+              "id": "s1",
+              "text": "影视作品凝结的不只是创作者们的灵感和创意，还有时代文化形成的集体无意识的投射和缩影。",
+              "role": "topic"
+            },
+            {
+              "id": "s2",
+              "text": "就影视作品而言，一方面，对社会文化的传承来说，经典作品承载着丰厚的文化价值，对经典的重复呈现既是一种文化延续，也是一种文化确认。",
+              "role": "parallel"
+            },
+            {
+              "id": "s3",
+              "text": "另一方面，对影视文化的发展来说，经典作品原有版本的魅力会逐渐褪色，用新的视听技术、新的时代美学和新的演员演绎将经典重新阐释一遍，则是赋予这些作品与时俱进的新生命力。",
+              "role": "parallel"
+            },
+            {
+              "id": "s4",
+              "text": "其本身是重塑经典甚至创造新经典的过程。",
+              "role": "conclusion"
+            }
+          ],
+          "explanation": [
+            [
+              {
+                "text": "第 1 句引出“影视作品”话题；第 2、3 句用“一方面……另一方面……”并列展开文化传承与文化发展；第 4 句收束到“重塑甚至创造新经典”。选项必须同时覆盖两个方面，只覆盖一面就是片面。"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "op": "insertAfter",
+      "blockId": "yanyu-c1-p3-q01",
+      "blocks": [
+        {
+          "id": "yanyu-c1-p3-sd01",
+          "type": "step-drill",
+          "title": "同义替换 4 步：结构 → 两点 → 主题词 → 覆盖",
+          "intro": [
+            [
+              {
+                "text": "例 8 是典型的并列文段。先数点，再提主题词，最后看选项覆盖了几点。"
+              }
+            ]
+          ],
+          "steps": [
+            {
+              "id": "s1",
+              "prompt": "例 8 的行文结构是哪一种？",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "总分"
+                },
+                {
+                  "key": "B",
+                  "text": "并列"
+                },
+                {
+                  "key": "C",
+                  "text": "问题 → 对策"
+                },
+                {
+                  "key": "D",
+                  "text": "转折"
+                }
+              ],
+              "answer": "B",
+              "explanation": [
+                [
+                  {
+                    "text": "“一方面……另一方面……”是并列标志，两个方面没有明显主次。"
+                  }
+                ]
+              ]
+            },
+            {
+              "id": "s2",
+              "prompt": "文段并列的两个方面是什么？",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "文化传承 / 文化发展"
+                },
+                {
+                  "key": "B",
+                  "text": "创作者 / 时代"
+                },
+                {
+                  "key": "C",
+                  "text": "经典 / 新经典"
+                },
+                {
+                  "key": "D",
+                  "text": "技术 / 美学"
+                }
+              ],
+              "answer": "A",
+              "explanation": [
+                [
+                  {
+                    "text": "一方面讲对社会文化的传承，另一方面讲对影视文化的发展。选项必须覆盖这两点。"
+                  }
+                ]
+              ]
+            },
+            {
+              "id": "s3",
+              "prompt": "文段的主题词是？",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "影视作品"
+                },
+                {
+                  "key": "B",
+                  "text": "经典影视作品"
+                },
+                {
+                  "key": "C",
+                  "text": "传统文化"
+                },
+                {
+                  "key": "D",
+                  "text": "新时代"
+                }
+              ],
+              "answer": "B",
+              "explanation": [
+                [
+                  {
+                    "text": "整段围绕“经典影视作品”的重复呈现与重新阐释展开；“影视作品”范围过大。"
+                  }
+                ]
+              ]
+            },
+            {
+              "id": "s4",
+              "prompt": "哪个选项同时覆盖两个方面？",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "经典影视作品生命力的来源",
+                  "note": "只覆盖“生命力”。"
+                },
+                {
+                  "key": "B",
+                  "text": "对待经典影视作品的正确态度",
+                  "note": "表述不明确。"
+                },
+                {
+                  "key": "C",
+                  "text": "经典影视作品与传统文化的关系",
+                  "note": "只覆盖“一方面”。"
+                },
+                {
+                  "key": "D",
+                  "text": "新时代翻拍经典影视作品的意义",
+                  "note": "覆盖两方面。"
+                }
+              ],
+              "answer": "D",
+              "explanation": [
+                [
+                  {
+                    "text": "D 既保留“经典影视作品”，又能统摄文化传承与文化发展两个方面。"
+                  }
+                ]
+              ]
+            }
+          ],
+          "summary": [
+            [
+              {
+                "text": "并列文段先数点：文段讲了几方面，选项覆盖了几方面；少一点就是片面。"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "op": "insertAfter",
+      "blockId": "yanyu-c1-p3-q04",
+      "blocks": [
+        {
+          "id": "yanyu-c1-p3-sort01",
+          "type": "argument-sort",
+          "title": "选项诊断：把 8 个选项放进 4 个层级",
+          "prompt": "先判断它是正确答案、一定不能选、基本不能选，还是可次选。",
+          "buckets": [
+            {
+              "id": "correct",
+              "label": "正确答案",
+              "tone": "positive"
+            },
+            {
+              "id": "never",
+              "label": "一定不能选",
+              "tone": "negative"
+            },
+            {
+              "id": "basic",
+              "label": "基本不能选",
+              "tone": "negative"
+            },
+            {
+              "id": "maybe",
+              "label": "可次选",
+              "tone": "neutral"
+            }
+          ],
+          "items": [
+            {
+              "id": "i1",
+              "text": "经典影视作品生命力的来源",
+              "bucket": "basic",
+              "note": "只覆盖“生命力”一点，片面。"
+            },
+            {
+              "id": "i2",
+              "text": "对待经典影视作品的正确态度",
+              "bucket": "maybe",
+              "note": "“正确态度”表述不明确。"
+            },
+            {
+              "id": "i3",
+              "text": "新时代翻拍经典影视作品的意义",
+              "bucket": "correct",
+              "note": "覆盖文化传承与文化发展两方面。"
+            },
+            {
+              "id": "i4",
+              "text": "对外汉语教学中书法的尴尬地位",
+              "bucket": "basic",
+              "note": "停在问题，标题要含对策。"
+            },
+            {
+              "id": "i5",
+              "text": "汉语国际推广视域下书法课的定位",
+              "bucket": "correct",
+              "note": "对应尾句“应该定位为……核心课程”。"
+            },
+            {
+              "id": "i6",
+              "text": "生产性服务业包括涉及多领域众多产业",
+              "bucket": "basic",
+              "note": "概念介绍，非重点。"
+            },
+            {
+              "id": "i7",
+              "text": "诗的创作必须建立在生活实践的基础上",
+              "bucket": "never",
+              "note": "“生活实践”无中生有。"
+            },
+            {
+              "id": "i8",
+              "text": "诗歌应该尽可能地避免情感宣泄与欲望表达",
+              "bucket": "never",
+              "note": "偷换概念，与文意相悖。"
+            }
+          ],
+          "explanation": [
+            [
+              {
+                "text": "先排“一定不能选”（相悖 / 无中生有），再排“基本不能选”（缺主题词 / 片面 / 非重点），最后在“可次选”里对比。正确答案必须同时有主题词和中心句大意。"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "op": "update",
+      "blockId": "yanyu-c1-p3-q01",
+      "set": {
+        "source": "例 8（2023 山东）· 原稿 p.6",
+        "hintTerms": {
+          "stem": [
+            "一方面",
+            "另一方面"
+          ]
+        },
+        "analysis": [
+          [
+            {
+              "text": "文段用“一方面……另一方面……”并列展开：一方面文化延续与确认，另一方面用新技术、新美学、新演员赋予新生命力。"
+            }
+          ],
+          [
+            {
+              "text": "A、C 只覆盖单方面；B 表述不明确；D 能统摄两方面，是主旨的同义替换。"
+            }
+          ],
+          [
+            {
+              "text": "考场路径：",
+              "style": "strong"
+            },
+            {
+              "text": "先数并列点（一方面 / 另一方面），再确认主题词“经典影视作品”，最后选覆盖两方面的 D。"
+            }
+          ]
+        ]
+      }
+    },
+    {
+      "op": "update",
+      "blockId": "yanyu-c1-p3-q02",
+      "set": {
+        "source": "例 9（2024 山西县级）· 原稿 p.6",
+        "hintTerms": {
+          "stem": [
+            "应该定位为"
+          ]
+        },
+        "analysis": [
+          [
+            {
+              "text": "文段先指出书法课被当作汉字课辅助课程的现状与问题，最后给出对策：应定位为独立于语言技能课之外的中国文化艺术核心课程。"
+            }
+          ],
+          [
+            {
+              "text": "标题题要覆盖主题词与对策。A、B 中心词偏离；C 停在问题；D 虽不够完美，但比其他选项更贴合。"
+            }
+          ],
+          [
+            {
+              "text": "考场路径：",
+              "style": "strong"
+            },
+            {
+              "text": "标题题先看尾句对策“应该定位为……核心课程”，再保主题词“书法课 / 定位”。"
+            }
+          ]
+        ]
+      }
+    },
+    {
+      "op": "update",
+      "blockId": "yanyu-c1-p3-q03",
+      "set": {
+        "source": "例 10（2024 江苏）· 原稿 p.6"
+      }
+    },
+    {
+      "op": "update",
+      "blockId": "yanyu-c1-p3-q04",
+      "set": {
+        "source": "例 11（2025 四川）· 原稿 p.7"
+      }
+    },
+    {
+      "op": "insertAfter",
+      "blockId": "yanyu-c1-p3-pdf-02",
+      "blocks": [
+        {
+          "id": "yanyu-c1-p3-cg01",
+          "type": "card-grid",
+          "title": "第 1 箭方法地图",
+          "columns": 2,
+          "cards": [
+            {
+              "id": "steps",
+              "title": "3 步走",
+              "points": [
+                [
+                  {
+                    "text": "找重点、中心句"
+                  }
+                ],
+                [
+                  {
+                    "text": "同义替换"
+                  }
+                ],
+                [
+                  {
+                    "text": "选项排除"
+                  }
+                ]
+              ]
+            },
+            {
+              "id": "focus",
+              "title": "找重点",
+              "points": [
+                [
+                  {
+                    "text": "句子关系 > 关联词"
+                  }
+                ],
+                [
+                  {
+                    "text": "看完整文段"
+                  }
+                ],
+                [
+                  {
+                    "text": "转折 / 因果 / 对策 / 并列"
+                  }
+                ]
+              ]
+            },
+            {
+              "id": "theme",
+              "title": "主题词",
+              "points": [
+                [
+                  {
+                    "text": "每句围绕"
+                  }
+                ],
+                [
+                  {
+                    "text": "首句引出"
+                  }
+                ],
+                [
+                  {
+                    "text": "选项必须包含"
+                  }
+                ]
+              ]
+            },
+            {
+              "id": "options",
+              "title": "排干扰",
+              "points": [
+                [
+                  {
+                    "text": "一定不能选"
+                  }
+                ],
+                [
+                  {
+                    "text": "基本不能选"
+                  }
+                ],
+                [
+                  {
+                    "text": "可次选"
+                  }
+                ]
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "op": "insertBefore",
+      "blockId": "yanyu-c1-p3-b6",
+      "blocks": [
+        {
+          "id": "yanyu-c1-p3-one01",
+          "type": "callout",
+          "variant": "note",
+          "title": "只记一句话",
+          "content": [
+            [
+              {
+                "text": "正确答案 = 主题词 + 中心句大意；干扰项 = 缺一个或偏一点。",
+                "style": "strong"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "op": "navInsert",
+      "after": "nav-types",
+      "item": {
+        "id": "nav-source",
+        "label": "来源对照",
+        "targetBlockId": "yanyu-c1-p3-sc01"
+      }
+    },
+    {
+      "op": "navInsert",
+      "after": "nav-source",
+      "item": {
+        "id": "nav-table",
+        "label": "干扰项表",
+        "targetBlockId": "yanyu-c1-p3-tbl01"
+      }
+    },
+    {
+      "op": "navInsert",
+      "after": "nav-q8",
+      "item": {
+        "id": "nav-ps",
+        "label": "句间拆解",
+        "targetBlockId": "yanyu-c1-p3-ps01"
+      }
+    },
+    {
+      "op": "navInsert",
+      "after": "nav-ps",
+      "item": {
+        "id": "nav-drill",
+        "label": "4 步推演",
+        "targetBlockId": "yanyu-c1-p3-sd01"
+      }
+    },
+    {
+      "op": "navInsert",
+      "after": "nav-drill",
+      "item": {
+        "id": "nav-sort",
+        "label": "选项诊断",
+        "targetBlockId": "yanyu-c1-p3-sort01"
+      }
+    },
+    {
+      "op": "navInsert",
+      "after": "nav-pdf",
+      "item": {
+        "id": "nav-map",
+        "label": "第 1 箭地图",
+        "targetBlockId": "yanyu-c1-p3-cg01"
+      }
+    }
+  ]
+}

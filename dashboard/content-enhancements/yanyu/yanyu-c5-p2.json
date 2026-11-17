@@ -1,0 +1,512 @@
+{
+  "pageId": "yanyu-c5-p2",
+  "operations": [
+    {
+      "op": "pageUpdate",
+      "set": {
+        "intro": [
+          {
+            "text": "这一页解决“细节判断”：不是找重点，而是核对对/错、有/无。学完你能先审题选是还是选非，再按四类错误选项逐一排除。"
+          },
+          {
+            "text": "先看原稿对细节题本质的定义，再用错误类型表和选项诊断练习把“核对”变成动作。"
+          }
+        ]
+      }
+    },
+    {
+      "op": "insertAfter",
+      "blockId": "yanyu-c5-p2-b3",
+      "blocks": [
+        {
+          "id": "yanyu-c5-p2-sc01",
+          "type": "source-compare",
+          "title": "原稿怎么定义“细节判断题”",
+          "quotes": [
+            {
+              "sourceName": "张弓·第 5 箭",
+              "sourceKind": "primary",
+              "page": 28,
+              "text": "细节判断题的本质：判断对错 & 有无。",
+              "note": "不是找重点，而是核对选项与原文。"
+            },
+            {
+              "sourceName": "张弓·第 5 箭",
+              "sourceKind": "primary",
+              "page": 28,
+              "text": "基本方法：选项和文段一一对应。",
+              "note": "每一个选项都要回原文找依据。"
+            }
+          ],
+          "ourReading": [
+            [
+              {
+                "text": "本站把细节题拆成三步：先审题（选是还是选非），再定顺序（科技类先看选项，人文类先读文段），最后逐项回原文核对。"
+              }
+            ],
+            [
+              {
+                "text": "核对时看四类错误：无中生有、偷换概念、偷换逻辑、与文意相悖。原文没说的，再合理也不能选。"
+              }
+            ]
+          ],
+          "difference": [
+            [
+              {
+                "text": "原稿给本质和基本方法；本站补了四类错误选项的判定信号和选项归类练习。"
+              }
+            ]
+          ],
+          "sourceBlockId": "yanyu-c5-p2-pdf-01"
+        },
+        {
+          "id": "yanyu-c5-p2-deep01",
+          "type": "prose",
+          "title": "再深一层：细节题不是找重点",
+          "paragraphs": [
+            [
+              {
+                "text": "细节题和中心理解题的本质区别：一个看对/错、有/无，一个找重点。不要用“哪句最重要”的思路做细节题。"
+              }
+            ],
+            [
+              {
+                "text": "先审题：问“正确/符合/可以得知”还是“不正确/不符合/不能得知”。选非题先在草稿上画个叉，避免最后选反。"
+              }
+            ],
+            [
+              {
+                "text": "再定顺序：科技说明类先看选项再回文段；人文社科类可以先读文段；选项短或差异明显时，从选项入手。"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "yanyu-c5-p2-tbl01",
+          "type": "table",
+          "title": "四类错误选项：判定信号",
+          "columns": [
+            "类型",
+            "特征",
+            "常见信号"
+          ],
+          "rows": [
+            [
+              {
+                "content": "无中生有"
+              },
+              {
+                "content": "原文没提，不能用常识补"
+              },
+              {
+                "content": "新概念 / 新比较 / 新结论"
+              }
+            ],
+            [
+              {
+                "content": "偷换概念"
+              },
+              {
+                "content": "替换、混搭，换了对象"
+              },
+              {
+                "content": "张冠李戴 / 主体偷换"
+              }
+            ],
+            [
+              {
+                "content": "偷换逻辑"
+              },
+              {
+                "content": "强加因果、因果倒置、并列偷换"
+              },
+              {
+                "content": "因为 / 导致 / 同时"
+              }
+            ],
+            [
+              {
+                "content": "与文意相悖"
+              },
+              {
+                "content": "选项与原文正面冲突"
+              },
+              {
+                "content": "绝对化 / 反义表述"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "op": "insertAfter",
+      "blockId": "yanyu-c5-p2-q01",
+      "blocks": [
+        {
+          "id": "yanyu-c5-p2-sd01",
+          "type": "step-drill",
+          "title": "细节核对 4 步：审题 → 定位 → 类型 → 对比",
+          "intro": [
+            [
+              {
+                "text": "四道题分别练：选非题的偷换概念、选是题的同义替换、绝对项排除、选非题的反义表述。"
+              }
+            ]
+          ],
+          "steps": [
+            {
+              "id": "s1",
+              "prompt": "例 5（穿山甲机器人）选“不相符”，C 项错在哪？",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "无中生有"
+                },
+                {
+                  "key": "B",
+                  "text": "偷换概念：概念验证 ≠ 临床验证"
+                },
+                {
+                  "key": "C",
+                  "text": "偷换逻辑：因果倒置"
+                },
+                {
+                  "key": "D",
+                  "text": "与文意相悖"
+                }
+              ],
+              "answer": "B",
+              "explanation": [
+                [
+                  {
+                    "text": "原文是“概念验证实验”，C 换成“临床验证”，是典型的概念偷换。"
+                  }
+                ]
+              ]
+            },
+            {
+              "id": "s2",
+              "prompt": "例 6（陌生人社会）选“正确”，D 的依据是？",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "现代社会依照差序格局办事"
+                },
+                {
+                  "key": "B",
+                  "text": "市场经济需要习俗礼节"
+                },
+                {
+                  "key": "C",
+                  "text": "熟人社会以家族关系为主轴"
+                },
+                {
+                  "key": "D",
+                  "text": "规则与法律的作用超过习俗礼节"
+                }
+              ],
+              "answer": "D",
+              "explanation": [
+                [
+                  {
+                    "text": "尾句“规则与法律的作用就远远超过熟人社会的习俗礼节与乡规民约”直接对应 D。"
+                  }
+                ]
+              ]
+            },
+            {
+              "id": "s3",
+              "prompt": "例 7（睡眠）中，哪一项是绝对化表述？",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "人类只有在睡着后大脑才会分泌脑脊液"
+                },
+                {
+                  "key": "B",
+                  "text": "脑脊液会清除 β 淀粉样蛋白"
+                },
+                {
+                  "key": "C",
+                  "text": "睡眠会影响醒来后的精神状态"
+                },
+                {
+                  "key": "D",
+                  "text": "熬夜会让人头脑昏沉"
+                }
+              ],
+              "answer": "A",
+              "explanation": [
+                [
+                  {
+                    "text": "“只有……才”把条件绝对化，而且脑脊液不是“分泌”；A 是优先验证的绝对项。"
+                  }
+                ]
+              ]
+            },
+            {
+              "id": "s4",
+              "prompt": "例 8（数字孪生）选“不符”，B 项错在哪？",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "无中生有"
+                },
+                {
+                  "key": "B",
+                  "text": "偷换逻辑"
+                },
+                {
+                  "key": "C",
+                  "text": "与文意相悖：原文说“并不是全新技术”"
+                },
+                {
+                  "key": "D",
+                  "text": "偷换概念"
+                }
+              ],
+              "answer": "C",
+              "explanation": [
+                [
+                  {
+                    "text": "文段明确说数字孪生“并不是全新技术”，B 说“最新技术”，正面冲突。"
+                  }
+                ]
+              ]
+            }
+          ],
+          "summary": [
+            [
+              {
+                "text": "细节题先审题，再逐项回原文；绝对项、对比项、与常识明显不符的选项优先验证。"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "op": "insertAfter",
+      "blockId": "yanyu-c5-p2-q05",
+      "blocks": [
+        {
+          "id": "yanyu-c5-p2-sort01",
+          "type": "argument-sort",
+          "title": "选项诊断：把 8 个错项放进 4 类",
+          "prompt": "判断它属于无中生有、偷换概念、偷换逻辑，还是与文意相悖。",
+          "buckets": [
+            {
+              "id": "none",
+              "label": "无中生有",
+              "tone": "negative"
+            },
+            {
+              "id": "concept",
+              "label": "偷换概念",
+              "tone": "negative"
+            },
+            {
+              "id": "logic",
+              "label": "偷换逻辑",
+              "tone": "negative"
+            },
+            {
+              "id": "contrary",
+              "label": "与文意相悖",
+              "tone": "negative"
+            }
+          ],
+          "items": [
+            {
+              "id": "i1",
+              "text": "治疗能力已在临床中得到验证",
+              "bucket": "concept",
+              "note": "原文是“概念验证实验”，换成“临床验证”。"
+            },
+            {
+              "id": "i2",
+              "text": "现代社会通常会依照差序格局决定办事的难易程度",
+              "bucket": "none",
+              "note": "原文没有“差序格局”。"
+            },
+            {
+              "id": "i3",
+              "text": "市场经济需要习俗礼节与乡规民约保障交易的进行",
+              "bucket": "contrary",
+              "note": "原文说需要规则与法律。"
+            },
+            {
+              "id": "i4",
+              "text": "熟人社会是以家族亲属关系为主轴的社会网络关系",
+              "bucket": "none",
+              "note": "原文没有这层定义。"
+            },
+            {
+              "id": "i5",
+              "text": "人类只有在睡着后大脑才会分泌脑脊液",
+              "bucket": "contrary",
+              "note": "“只有……才”绝对化，且脑脊液不是“分泌”。"
+            },
+            {
+              "id": "i6",
+              "text": "人类在清醒时大脑中的血液含量无法降低",
+              "bucket": "contrary",
+              "note": "原文是“不会同开同关”，不是“无法降低”。"
+            },
+            {
+              "id": "i7",
+              "text": "大脑血液含量不足会导致人醒来后头脑昏沉",
+              "bucket": "logic",
+              "note": "因果倒置：原文是脑脊液清除代谢物影响精神状态。"
+            },
+            {
+              "id": "i8",
+              "text": "是制造领域研发出的最新技术",
+              "bucket": "contrary",
+              "note": "原文明确说“并不是全新技术”。"
+            }
+          ],
+          "explanation": [
+            [
+              {
+                "text": "无中生有看“原文没提”，偷换概念看“对象被换”，偷换逻辑看“因果/并列被改”，与文意相悖看“正面冲突”。四类都要回原文找依据。"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "op": "update",
+      "blockId": "yanyu-c5-p2-q01",
+      "set": {
+        "source": "例 5（2024 国考）· 原稿 p.28",
+        "hintTerms": {
+          "stem": [
+            "概念验证实验"
+          ]
+        },
+        "analysis": [
+          [
+            {
+              "text": "题目选“不相符”。A/B/D 都能在原文找到对应。"
+            }
+          ],
+          [
+            {
+              "text": "C 把“概念验证实验”偷换成“临床验证”，是典型的偷换概念/无中生有。"
+            }
+          ],
+          [
+            {
+              "text": "考场路径：",
+              "style": "strong"
+            },
+            {
+              "text": "先审“不相符”，再回原文定位“概念验证实验”；C 的“临床”是对象偷换。"
+            }
+          ]
+        ]
+      }
+    },
+    {
+      "op": "update",
+      "blockId": "yanyu-c5-p2-q02",
+      "set": {
+        "source": "例 6（2023 青海）· 原稿 p.29"
+      }
+    },
+    {
+      "op": "update",
+      "blockId": "yanyu-c5-p2-q03",
+      "set": {
+        "source": "例 7（2021 广东选调）· 原稿 p.29"
+      }
+    },
+    {
+      "op": "update",
+      "blockId": "yanyu-c5-p2-q05",
+      "set": {
+        "source": "例 8（2022 江苏）· 原稿 p.30",
+        "hintTerms": {
+          "stem": [
+            "并不是全新技术"
+          ]
+        },
+        "analysis": [
+          [
+            {
+              "text": "文段明确说“并不是全新技术”，B 的“最新技术”与文意不符。A/C/D 均可在文中找到依据。"
+            }
+          ],
+          [
+            {
+              "text": "考场路径：",
+              "style": "strong"
+            },
+            {
+              "text": "选非题先看绝对/反义项；“最新技术”与“并不是全新技术”正面冲突。"
+            }
+          ]
+        ]
+      }
+    },
+    {
+      "op": "insertBefore",
+      "blockId": "yanyu-c5-p2-b6",
+      "blocks": [
+        {
+          "id": "yanyu-c5-p2-one01",
+          "type": "callout",
+          "variant": "note",
+          "title": "只记一句话",
+          "content": [
+            [
+              {
+                "text": "细节题先审题：选是还是选非；原文没说的，再合理也不选。",
+                "style": "strong"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "op": "navInsert",
+      "after": "nav-types",
+      "item": {
+        "id": "nav-source",
+        "label": "来源对照",
+        "targetBlockId": "yanyu-c5-p2-sc01"
+      }
+    },
+    {
+      "op": "navInsert",
+      "after": "nav-source",
+      "item": {
+        "id": "nav-table",
+        "label": "四类错项",
+        "targetBlockId": "yanyu-c5-p2-tbl01"
+      }
+    },
+    {
+      "op": "navInsert",
+      "after": "nav-q5",
+      "item": {
+        "id": "nav-drill",
+        "label": "核对 4 步",
+        "targetBlockId": "yanyu-c5-p2-sd01"
+      }
+    },
+    {
+      "op": "navInsert",
+      "after": "nav-drill",
+      "item": {
+        "id": "nav-sort",
+        "label": "选项诊断",
+        "targetBlockId": "yanyu-c5-p2-sort01"
+      }
+    }
+  ]
+}

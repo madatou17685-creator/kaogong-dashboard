@@ -288,6 +288,54 @@ const DRILL_PAGES: DrillSpec[] = [
     progressKey: "kg:tutorial:v1:yanyu",
     firstAnswer: "A",
   },
+  {
+    key: "yanyu-c4-p1",
+    path: "/tutorials/yanyu/yanyu-c4-p1",
+    progressKey: "kg:tutorial:v1:yanyu",
+    firstAnswer: "A",
+  },
+  {
+    key: "yanyu-c5-p2",
+    path: "/tutorials/yanyu/yanyu-c5-p2",
+    progressKey: "kg:tutorial:v1:yanyu",
+    firstAnswer: "B",
+  },
+  {
+    key: "yanyu-c6-p1",
+    path: "/tutorials/yanyu/yanyu-c6-p1",
+    progressKey: "kg:tutorial:v1:yanyu",
+    firstAnswer: "B",
+  },
+  {
+    key: "yanyu-c7-p3",
+    path: "/tutorials/yanyu/yanyu-c7-p3",
+    progressKey: "kg:tutorial:v1:yanyu",
+    firstAnswer: "D",
+  },
+  {
+    key: "yanyu-c8-p1",
+    path: "/tutorials/yanyu/yanyu-c8-p1",
+    progressKey: "kg:tutorial:v1:yanyu",
+    firstAnswer: "B",
+  },
+  {
+    key: "yanyu-c8-p2",
+    path: "/tutorials/yanyu/yanyu-c8-p2",
+    progressKey: "kg:tutorial:v1:yanyu",
+    firstAnswer: "B",
+  },
+  {
+    key: "yanyu-c10-p2",
+    path: "/tutorials/yanyu/yanyu-c10-p2",
+    progressKey: "kg:tutorial:v1:yanyu",
+    firstAnswer: "B",
+  },
+  {
+    key: "yanyu-c12-p2",
+    path: "/tutorials/yanyu/yanyu-c12-p2",
+    progressKey: "kg:tutorial:v1:yanyu",
+    firstAnswer: "B",
+  },
 ];
 
 function parseArgs(argv: string[]): Args {
@@ -903,6 +951,14 @@ async function main(): Promise<void> {
         "yanyu-c1-p1",
         "yanyu-c1-p3",
         "yanyu-c3-p2",
+        "yanyu-c4-p1",
+        "yanyu-c5-p2",
+        "yanyu-c6-p1",
+        "yanyu-c7-p3",
+        "yanyu-c8-p1",
+        "yanyu-c8-p2",
+        "yanyu-c10-p2",
+        "yanyu-c12-p2",
       ],
       summary: {
         steps: steps.length,

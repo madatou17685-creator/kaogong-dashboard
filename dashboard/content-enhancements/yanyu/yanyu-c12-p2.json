@@ -1,0 +1,599 @@
+{
+  "pageId": "yanyu-c12-p2",
+  "operations": [
+    {
+      "op": "pageUpdate",
+      "set": {
+        "intro": [
+          {
+            "text": "这一页收束第 12 箭，也是十二箭的最后一页：纠结时的三条辅助、选项设置的收尾，以及一张十二箭总复习地图。"
+          },
+          {
+            "text": "先看原稿的“热词/宠词/语义丰富”，再用 4 步推演和总复习地图把整套方法串起来。"
+          }
+        ]
+      }
+    },
+    {
+      "op": "insertAfter",
+      "blockId": "yanyu-c12-p2-b3",
+      "blocks": [
+        {
+          "id": "yanyu-c12-p2-sc01",
+          "type": "source-compare",
+          "title": "原稿怎么处理“纠结时”",
+          "quotes": [
+            {
+              "sourceName": "张弓·第 12 箭",
+              "sourceKind": "primary",
+              "page": 65,
+              "text": "纠结时的辅助原则：相信热词、宠词、常见用法。",
+              "note": "大多数人这样用，但只是辅助。"
+            },
+            {
+              "sourceName": "张弓·第 12 箭",
+              "sourceKind": "primary",
+              "page": 65,
+              "text": "语义丰富原则：优选语义更加丰富的选项。",
+              "note": "字形拆分或语义拆分更丰富。"
+            }
+          ],
+          "ourReading": [
+            [
+              {
+                "text": "本站把“纠结时”的三条辅助排了序：先信热词/宠词/常见用法，再看语义丰富，最后仍要回到文段对应。"
+              }
+            ],
+            [
+              {
+                "text": "辅助原则不能代替正常做题；只有在两个选项都像、文段线索用尽时才用。"
+              }
+            ]
+          ],
+          "difference": [
+            [
+              {
+                "text": "原稿给三条辅助；本站补了“先正常做题、再辅助取舍”的边界和总复习地图。"
+              }
+            ]
+          ],
+          "sourceBlockId": "yanyu-c12-p2-pdf-01"
+        },
+        {
+          "id": "yanyu-c12-p2-deep01",
+          "type": "prose",
+          "title": "再深一层：辅助原则只在纠结时用",
+          "paragraphs": [
+            [
+              {
+                "text": "逻辑填空的第一原则仍是文段对应。热词、宠词、语义丰富都是“最后一公里”的辅助。"
+              }
+            ],
+            [
+              {
+                "text": "如果文段已经能明确排除，不要因为“这个词更常见”去改答案。"
+              }
+            ],
+            [
+              {
+                "text": "语义丰富原则适合字形/语义可拆分的选项；拆不出差异时，回到文段。"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "yanyu-c12-p2-tbl01",
+          "type": "table",
+          "title": "纠结时的三条辅助",
+          "columns": [
+            "原则",
+            "怎么做",
+            "边界"
+          ],
+          "rows": [
+            [
+              {
+                "content": "热词 / 宠词"
+              },
+              {
+                "content": "相信常见用法、高频搭配"
+              },
+              {
+                "content": "不能代替文段对应"
+              }
+            ],
+            [
+              {
+                "content": "语义丰富"
+              },
+              {
+                "content": "字形拆分或语义拆分更丰富"
+              },
+              {
+                "content": "只在纠结时用"
+              }
+            ],
+            [
+              {
+                "content": "正常做题"
+              },
+              {
+                "content": "文段对应优先"
+              },
+              {
+                "content": "辅助不能反客为主"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "op": "insertBefore",
+      "blockId": "yanyu-c12-p2-q04",
+      "blocks": [
+        {
+          "id": "yanyu-c12-p2-ps01",
+          "type": "argument-structure",
+          "roleSet": "passage",
+          "title": "句间拆解：领导细胞的“率先—然后—表明”",
+          "prompt": "给每句话标角色：引出话题、解释说明、结论。",
+          "segments": [
+            {
+              "id": "s1",
+              "text": "“领导细胞”在肝脏受损后进行自我修复方面发挥了主要作用。",
+              "role": "topic"
+            },
+            {
+              "id": "s2",
+              "text": "在伤口愈合过程中，这些细胞________，迅速闭合伤口，然后细胞快速增殖，进一步密封伤口。",
+              "role": "explanation"
+            },
+            {
+              "id": "s3",
+              "text": "这表明，在形成新组织前，肝脏优先考虑闭合伤口，防止细菌进入器官引起广泛感染。",
+              "role": "conclusion"
+            }
+          ],
+          "explanation": [
+            [
+              {
+                "text": "“领导细胞”对应“一马当先”；后文“形成新组织”对应“生成”，比“繁殖/形成/产生”更具体。"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "op": "insertAfter",
+      "blockId": "yanyu-c12-p2-q01",
+      "blocks": [
+        {
+          "id": "yanyu-c12-p2-sd01",
+          "type": "step-drill",
+          "title": "收尾 4 步：语境 → 搭配 → 语义 → 择优",
+          "intro": [
+            [
+              {
+                "text": "四道题分别练：语境并列、时间对照、固定搭配、语义丰富。"
+              }
+            ]
+          ],
+          "steps": [
+            {
+              "id": "s1",
+              "prompt": "例 7（文创产品）横线处，为什么选“浅尝辄止”？",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "它比“不求甚解”程度轻"
+                },
+                {
+                  "key": "B",
+                  "text": "它与“盲目引入商业化流程”并列，都是对传统文化不深入"
+                },
+                {
+                  "key": "C",
+                  "text": "它是褒义词"
+                },
+                {
+                  "key": "D",
+                  "text": "它只能搭配读书"
+                }
+              ],
+              "answer": "B",
+              "explanation": [
+                [
+                  {
+                    "text": "“对传统文化________，盲目引入商业化流程”是并列，都是不当态度，“浅尝辄止”最贴。"
+                  }
+                ]
+              ]
+            },
+            {
+              "id": "s2",
+              "prompt": "例 8（汽车工业）第一空，为什么选“曾经”？",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "它比“一向”程度轻"
+                },
+                {
+                  "key": "B",
+                  "text": "后文“近年来”形成时间对照，第一空指过去"
+                },
+                {
+                  "key": "C",
+                  "text": "它是贬义词"
+                },
+                {
+                  "key": "D",
+                  "text": "它只能搭配人"
+                }
+              ],
+              "answer": "B",
+              "explanation": [
+                [
+                  {
+                    "text": "“汽车是20世纪现代化的重要标志……________是各强国经济腾飞的龙头”讲过去，“近年来”转到新能源，形成时间对照。"
+                  }
+                ]
+              ]
+            },
+            {
+              "id": "s3",
+              "prompt": "例 11（双碳目标）第二空，为什么选“锚定”？",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "它比“确定”程度重，强调锁定目标"
+                },
+                {
+                  "key": "B",
+                  "text": "它是贬义词"
+                },
+                {
+                  "key": "C",
+                  "text": "它只能搭配船"
+                },
+                {
+                  "key": "D",
+                  "text": "它与“目标”不搭配"
+                }
+              ],
+              "answer": "A",
+              "explanation": [
+                [
+                  {
+                    "text": "“双碳目标________，需要将长期战略纳入框架”强调锁定目标，“锚定”最贴；“确定/明确”程度不够。"
+                  }
+                ]
+              ]
+            },
+            {
+              "id": "s4",
+              "prompt": "例 12（领导细胞）第二空，为什么选“生成”？",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "它比“形成”更抽象"
+                },
+                {
+                  "key": "B",
+                  "text": "它与“新组织”搭配更具体"
+                },
+                {
+                  "key": "C",
+                  "text": "它是贬义词"
+                },
+                {
+                  "key": "D",
+                  "text": "它只能搭配人"
+                }
+              ],
+              "answer": "B",
+              "explanation": [
+                [
+                  {
+                    "text": "“生成新组织”是具体搭配；“形成”多搭配抽象对象，“繁殖/产生”不如“生成”贴新组织。"
+                  }
+                ]
+              ]
+            }
+          ],
+          "summary": [
+            [
+              {
+                "text": "纠结时再信热词/宠词/语义丰富；正常做题仍以文段对应为先。"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "op": "update",
+      "blockId": "yanyu-c12-p2-q01",
+      "set": {
+        "source": "例 7（2022 国考）· 原稿 p.65"
+      }
+    },
+    {
+      "op": "update",
+      "blockId": "yanyu-c12-p2-q02",
+      "set": {
+        "source": "例 8（2022 青海）· 原稿 p.65"
+      }
+    },
+    {
+      "op": "update",
+      "blockId": "yanyu-c12-p2-q03",
+      "set": {
+        "source": "例 11（2024 陕西）· 原稿 p.65"
+      }
+    },
+    {
+      "op": "update",
+      "blockId": "yanyu-c12-p2-q04",
+      "set": {
+        "source": "例 12（2025 江苏）· 原稿 p.65",
+        "hintTerms": {
+          "stem": [
+            "领导细胞"
+          ]
+        },
+        "analysis": [
+          [
+            {
+              "text": "第一空对应“领导细胞”率先闭合伤口；第二空“生成新组织”比“繁殖/形成/产生”更具体。"
+            }
+          ],
+          [
+            {
+              "text": "A/B/D 或词义或搭配不合；C 最稳。"
+            }
+          ],
+          [
+            {
+              "text": "考场路径：",
+              "style": "strong"
+            },
+            {
+              "text": "“领导细胞”先锁“一马当先”；“形成新组织”再锁“生成”。"
+            }
+          ]
+        ]
+      }
+    },
+    {
+      "op": "update",
+      "blockId": "yanyu-c12-p2-q05",
+      "set": {
+        "source": "例 6（2025 国考）· 原稿 p.65"
+      }
+    },
+    {
+      "op": "update",
+      "blockId": "yanyu-c12-p2-q06",
+      "set": {
+        "source": "例 9（2023 广东）· 原稿 p.65"
+      }
+    },
+    {
+      "op": "update",
+      "blockId": "yanyu-c12-p2-q07",
+      "set": {
+        "source": "例 10（2024 浙江）· 原稿 p.65",
+        "hintTerms": {
+          "stem": [
+            "引诗叙事"
+          ]
+        },
+        "analysis": [
+          [
+            {
+              "text": "引诗叙事被轻视、被简单带过，“一带而过”合适；“随意而为”与“并不是”搭配，说明并非诸子随意为之；“昭示”与“诗性智慧”搭配自然。"
+            }
+          ],
+          [
+            {
+              "text": "考场路径：",
+              "style": "strong"
+            },
+            {
+              "text": "第一空“被________，甚至被忽视”选“一带而过”；第二空“并不是诸子________”选“随意而为”。"
+            }
+          ]
+        ]
+      }
+    },
+    {
+      "op": "update",
+      "blockId": "yanyu-c12-p2-q08",
+      "set": {
+        "source": "例 13（2025 湖南）· 原稿 p.66"
+      }
+    },
+    {
+      "op": "insertAfter",
+      "blockId": "yanyu-c12-p2-s12-kp",
+      "blocks": [
+        {
+          "id": "yanyu-c12-p2-cg01",
+          "type": "card-grid",
+          "title": "十二箭总复习地图",
+          "columns": 3,
+          "cards": [
+            {
+              "id": "center",
+              "title": "中心理解",
+              "points": [
+                [
+                  {
+                    "text": "找重点 → 同义替换 → 排干扰"
+                  }
+                ],
+                [
+                  {
+                    "text": "句子关系 > 关联词"
+                  }
+                ]
+              ]
+            },
+            {
+              "id": "title",
+              "title": "标题填入",
+              "points": [
+                [
+                  {
+                    "text": "主题词 + 覆盖全文"
+                  }
+                ],
+                [
+                  {
+                    "text": "对比择优，文采靠后"
+                  }
+                ]
+              ]
+            },
+            {
+              "id": "detail",
+              "title": "细节判断",
+              "points": [
+                [
+                  {
+                    "text": "先审题，再逐项回原文"
+                  }
+                ],
+                [
+                  {
+                    "text": "无中生有 / 偷换 / 相悖"
+                  }
+                ]
+              ]
+            },
+            {
+              "id": "fill",
+              "title": "语句填空 / 接语",
+              "points": [
+                [
+                  {
+                    "text": "横线位置决定取法"
+                  }
+                ],
+                [
+                  {
+                    "text": "接语 = 核心话题 + 新内容"
+                  }
+                ]
+              ]
+            },
+            {
+              "id": "sort",
+              "title": "语句排序",
+              "points": [
+                [
+                  {
+                    "text": "选项差异 + 排除法"
+                  }
+                ],
+                [
+                  {
+                    "text": "指代 / 关联 / 举例 / 时间"
+                  }
+                ]
+              ]
+            },
+            {
+              "id": "logic",
+              "title": "逻辑填空",
+              "points": [
+                [
+                  {
+                    "text": "意思是灵魂，搭配其次"
+                  }
+                ],
+                [
+                  {
+                    "text": "空与空可互推，纠结时再辅助"
+                  }
+                ]
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "op": "insertBefore",
+      "blockId": "yanyu-c12-p2-b6",
+      "blocks": [
+        {
+          "id": "yanyu-c12-p2-one01",
+          "type": "callout",
+          "variant": "note",
+          "title": "只记一句话",
+          "content": [
+            [
+              {
+                "text": "十二箭的底层只有一句：找重点、同义替换、排除。",
+                "style": "strong"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "op": "update",
+      "blockId": "yanyu-c12-p2-b6",
+      "set": {
+        "title": "十二箭完成",
+        "content": [
+          [
+            {
+              "text": "第 1–12 箭 29 页已全部完成精读增强。回到第 1 箭复盘，或用速查抽屉随时查方法。"
+            }
+          ]
+        ]
+      }
+    },
+    {
+      "op": "navInsert",
+      "after": "nav-q7",
+      "item": {
+        "id": "nav-source",
+        "label": "来源对照",
+        "targetBlockId": "yanyu-c12-p2-sc01"
+      }
+    },
+    {
+      "op": "navInsert",
+      "after": "nav-source",
+      "item": {
+        "id": "nav-table",
+        "label": "三条辅助",
+        "targetBlockId": "yanyu-c12-p2-tbl01"
+      }
+    },
+    {
+      "op": "navInsert",
+      "after": "nav-table",
+      "item": {
+        "id": "nav-drill",
+        "label": "收尾 4 步",
+        "targetBlockId": "yanyu-c12-p2-sd01"
+      }
+    },
+    {
+      "op": "navInsert",
+      "after": "nav-summary",
+      "item": {
+        "id": "nav-map",
+        "label": "十二箭地图",
+        "targetBlockId": "yanyu-c12-p2-cg01"
+      }
+    }
+  ]
+}

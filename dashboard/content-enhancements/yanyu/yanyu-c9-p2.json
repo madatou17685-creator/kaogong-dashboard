@@ -1,0 +1,548 @@
+{
+  "pageId": "yanyu-c9-p2",
+  "operations": [
+    {
+      "op": "pageUpdate",
+      "set": {
+        "intro": [
+          {
+            "text": "这一页收束第 9 箭：三并列、两并列和“局部结合整体”。学完你能先看给定词的关系，再从别处入手，不被复杂并列绕住。"
+          },
+          {
+            "text": "先看原稿的“两词推第三词”，再用局部/整体表和 4 步推演练习。"
+          }
+        ]
+      }
+    },
+    {
+      "op": "insertAfter",
+      "blockId": "yanyu-c9-p2-b3",
+      "blocks": [
+        {
+          "id": "yanyu-c9-p2-sc01",
+          "type": "source-compare",
+          "title": "原稿怎么处理“其他并列考法”",
+          "quotes": [
+            {
+              "sourceName": "张弓·第 9 箭",
+              "sourceKind": "primary",
+              "page": 54,
+              "text": "给定两个词、填第三个：根据给定两词的关系推断横线信息。",
+              "note": "三并列复杂时，可以从别的地方入手。"
+            },
+            {
+              "sourceName": "张弓·第 9 箭",
+              "sourceKind": "primary",
+              "page": 54,
+              "text": "“或、且、并”引导的两并列：语义一般不重复，只是表不同。",
+              "note": "不要选近义词，要选不同侧面。"
+            }
+          ],
+          "ourReading": [
+            [
+              {
+                "text": "本站把并列题拆成“先看类型，再看局部与整体”：三并列先找给定词的关系，两并列注意语义不重复，最后回到文段整体验证。"
+              }
+            ],
+            [
+              {
+                "text": "三并列复杂时不要硬推，先做其他空；局部搭配再好，和整体语义不一致也不能选。"
+              }
+            ]
+          ],
+          "difference": [
+            [
+              {
+                "text": "原稿给两词推第三词和两并列规则；本站补了“局部结合整体”的检查顺序和章末地图。"
+              }
+            ]
+          ],
+          "sourceBlockId": "yanyu-c9-p2-s09"
+        },
+        {
+          "id": "yanyu-c9-p2-deep01",
+          "type": "prose",
+          "title": "再深一层：并列中的“局部”与“整体”",
+          "paragraphs": [
+            [
+              {
+                "text": "局部是横线附近，整体是全文主旨。并列题最容易只看横线附近，选了一个局部很顺、整体跑偏的词。"
+              }
+            ],
+            [
+              {
+                "text": "三并列复杂时，先看给定两词的关系；如果推不出，先做其他空，用排除法缩小范围。"
+              }
+            ],
+            [
+              {
+                "text": "两并列（或、且、并）语义一般不重复，只表不同；选近义词往往是陷阱。"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "yanyu-c9-p2-tbl01",
+          "type": "table",
+          "title": "并列中的局部与整体",
+          "columns": [
+            "情况",
+            "做法",
+            "提醒"
+          ],
+          "rows": [
+            [
+              {
+                "content": "三并列"
+              },
+              {
+                "content": "先看给定两词关系，再从别处入手"
+              },
+              {
+                "content": "复杂时不要硬推"
+              }
+            ],
+            [
+              {
+                "content": "两并列（或/且/并）"
+              },
+              {
+                "content": "语义不重复，只表不同"
+              },
+              {
+                "content": "不要选近义词"
+              }
+            ],
+            [
+              {
+                "content": "局部与整体"
+              },
+              {
+                "content": "看清并列类型，结合前后文"
+              },
+              {
+                "content": "别只看横线附近"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "op": "insertBefore",
+      "blockId": "yanyu-c9-p2-q07",
+      "blocks": [
+        {
+          "id": "yanyu-c9-p2-ps01",
+          "type": "argument-structure",
+          "roleSet": "passage",
+          "title": "句间拆解：守正与创新的反义并列",
+          "prompt": "给每句话标角色：引出话题、反义并列、结论。",
+          "segments": [
+            {
+              "id": "s1",
+              "text": "守正是创新的前提，创新是守正的路径。",
+              "role": "topic"
+            },
+            {
+              "id": "s2",
+              "text": "守正不是________，而是守住本和源、根和魂；创新也不是凭空幻想、________，而是在把握事物发展规律的基础上充分发挥主观能动性。",
+              "role": "parallel"
+            },
+            {
+              "id": "s3",
+              "text": "只有守正，才能恪守正道、________；只有创新，才能与时俱进、推陈出新。",
+              "role": "conclusion"
+            }
+          ],
+          "explanation": [
+            [
+              {
+                "text": "第二句两组“不是…而是…”都是反义并列：守正不是“墨守成规”，创新不是“恣意妄为”；第三句“固本强基”与“恪守正道”呼应。"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "op": "insertAfter",
+      "blockId": "yanyu-c9-p2-q01",
+      "blocks": [
+        {
+          "id": "yanyu-c9-p2-sd01",
+          "type": "step-drill",
+          "title": "并列收束 4 步：类型 → 方向 → 局部 → 整体",
+          "intro": [
+            [
+              {
+                "text": "四道题分别练：近义并列、错位互补、反义并列、两词推第三词。"
+              }
+            ]
+          ],
+          "steps": [
+            {
+              "id": "s1",
+              "prompt": "例 5（非规则平面）第一空与“感知、对话”是什么关系？",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "近义并列"
+                },
+                {
+                  "key": "B",
+                  "text": "反义并列"
+                },
+                {
+                  "key": "C",
+                  "text": "转折"
+                },
+                {
+                  "key": "D",
+                  "text": "因果"
+                }
+              ],
+              "answer": "A",
+              "explanation": [
+                [
+                  {
+                    "text": "“可感知、可________、可对话”是相同句式近义并列，应选一个交互动作“显示”。"
+                  }
+                ]
+              ]
+            },
+            {
+              "id": "s2",
+              "prompt": "例 6（城区与郊区）第一空，为什么选“错位”？",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "它比“呼应”程度轻"
+                },
+                {
+                  "key": "B",
+                  "text": "后文说城区与郊区各有定位、互相补充"
+                },
+                {
+                  "key": "C",
+                  "text": "它是贬义词"
+                },
+                {
+                  "key": "D",
+                  "text": "它只能搭配人"
+                }
+              ],
+              "answer": "B",
+              "explanation": [
+                [
+                  {
+                    "text": "后文“城区是超大集聚，郊区是中小集聚；城区高密度，郊区低密度”说明二者错开定位，“错位”最贴。"
+                  }
+                ]
+              ]
+            },
+            {
+              "id": "s3",
+              "prompt": "例 7（测谎仪）第二空，为什么选“有备而来”？",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "它与“擅长控制情绪”并列，表示事先有准备"
+                },
+                {
+                  "key": "B",
+                  "text": "它比“不露声色”程度重"
+                },
+                {
+                  "key": "C",
+                  "text": "它是贬义词"
+                },
+                {
+                  "key": "D",
+                  "text": "它只能搭配机器"
+                }
+              ],
+              "answer": "A",
+              "explanation": [
+                [
+                  {
+                    "text": "“一个________且擅长控制情绪的人”是并列，横线要填“有备而来”；“不露声色”与“擅长控制情绪”语义重复。"
+                  }
+                ]
+              ]
+            },
+            {
+              "id": "s4",
+              "prompt": "例 11（守正创新）第一空“守正不是________”，应选？",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "墨守成规"
+                },
+                {
+                  "key": "B",
+                  "text": "抱残守缺"
+                },
+                {
+                  "key": "C",
+                  "text": "食古不化"
+                },
+                {
+                  "key": "D",
+                  "text": "陈陈相因"
+                }
+              ],
+              "answer": "A",
+              "explanation": [
+                [
+                  {
+                    "text": "“守正不是…而是守住本和源、根和魂”，强调不是守着老规矩不变；“墨守成规”最贴。"
+                  }
+                ]
+              ]
+            }
+          ],
+          "summary": [
+            [
+              {
+                "text": "并列题先判类型，再看局部与整体；三并列复杂时先做别的空。"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "op": "update",
+      "blockId": "yanyu-c9-p2-q01",
+      "set": {
+        "source": "例 5（2022 福建）· 原稿 p.52"
+      }
+    },
+    {
+      "op": "update",
+      "blockId": "yanyu-c9-p2-q02",
+      "set": {
+        "source": "例 6（2022 江苏）· 原稿 p.52"
+      }
+    },
+    {
+      "op": "update",
+      "blockId": "yanyu-c9-p2-q03",
+      "set": {
+        "source": "例 7（2020 国考）· 原稿 p.53"
+      }
+    },
+    {
+      "op": "update",
+      "blockId": "yanyu-c9-p2-q04",
+      "set": {
+        "source": "例 8（2021 国考）· 原稿 p.53"
+      }
+    },
+    {
+      "op": "update",
+      "blockId": "yanyu-c9-p2-q05",
+      "set": {
+        "source": "例 9（2025 国考）· 原稿 p.54",
+        "hintTerms": {
+          "stem": [
+            "因循守旧"
+          ]
+        },
+        "analysis": [
+          [
+            {
+              "text": "横线处与“因循守旧”构成反义并列，应表示脱离实际、追求过高目标，“好高骛远”最合适。"
+            }
+          ],
+          [
+            {
+              "text": "考场路径：",
+              "style": "strong"
+            },
+            {
+              "text": "“既不能________，也不能因循守旧”是反义并列，和“因循守旧”相反的是“好高骛远”。"
+            }
+          ]
+        ]
+      }
+    },
+    {
+      "op": "update",
+      "blockId": "yanyu-c9-p2-q06",
+      "set": {
+        "source": "例 10（2024 深圳）· 原稿 p.54"
+      }
+    },
+    {
+      "op": "update",
+      "blockId": "yanyu-c9-p2-q07",
+      "set": {
+        "source": "例 11（2024 国考）· 原稿 p.54",
+        "hintTerms": {
+          "stem": [
+            "守正"
+          ]
+        },
+        "analysis": [
+          [
+            {
+              "text": "第一空与“守正”相对，表示守着老规矩不变，“墨守成规”合适；第二空与“凭空幻想”并列，“恣意妄为”合适；第三空与“恪守正道”呼应，“固本强基”合适。"
+            }
+          ],
+          [
+            {
+              "text": "考场路径：",
+              "style": "strong"
+            },
+            {
+              "text": "两组“不是…而是…”都是反义并列；先锁定“墨守成规/恣意妄为”，再看“固本强基”。"
+            }
+          ]
+        ]
+      }
+    },
+    {
+      "op": "update",
+      "blockId": "yanyu-c9-p2-q08",
+      "set": {
+        "source": "例 12（2024 深圳）· 原稿 p.54"
+      }
+    },
+    {
+      "op": "insertAfter",
+      "blockId": "yanyu-c9-p2-s09-kp",
+      "blocks": [
+        {
+          "id": "yanyu-c9-p2-cg01",
+          "type": "card-grid",
+          "title": "第 9 箭方法地图",
+          "columns": 2,
+          "cards": [
+            {
+              "id": "near",
+              "title": "近义并列",
+              "points": [
+                [
+                  {
+                    "text": "语义相近、色彩相近"
+                  }
+                ],
+                [
+                  {
+                    "text": "不等于重复"
+                  }
+                ]
+              ]
+            },
+            {
+              "id": "opposite",
+              "title": "反义并列",
+              "points": [
+                [
+                  {
+                    "text": "不是…而是…"
+                  }
+                ],
+                [
+                  {
+                    "text": "语义相反相对"
+                  }
+                ]
+              ]
+            },
+            {
+              "id": "same",
+              "title": "相同句式",
+              "points": [
+                [
+                  {
+                    "text": "可相近可相反"
+                  }
+                ],
+                [
+                  {
+                    "text": "看整体感情色彩"
+                  }
+                ]
+              ]
+            },
+            {
+              "id": "whole",
+              "title": "局部与整体",
+              "points": [
+                [
+                  {
+                    "text": "先判类型"
+                  }
+                ],
+                [
+                  {
+                    "text": "再结合前后文"
+                  }
+                ]
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "op": "insertBefore",
+      "blockId": "yanyu-c9-p2-b6",
+      "blocks": [
+        {
+          "id": "yanyu-c9-p2-one01",
+          "type": "callout",
+          "variant": "note",
+          "title": "只记一句话",
+          "content": [
+            [
+              {
+                "text": "并列先判类型，再局部结合整体。",
+                "style": "strong"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "op": "navInsert",
+      "after": "nav-q5",
+      "item": {
+        "id": "nav-source",
+        "label": "来源对照",
+        "targetBlockId": "yanyu-c9-p2-sc01"
+      }
+    },
+    {
+      "op": "navInsert",
+      "after": "nav-source",
+      "item": {
+        "id": "nav-table",
+        "label": "局部与整体",
+        "targetBlockId": "yanyu-c9-p2-tbl01"
+      }
+    },
+    {
+      "op": "navInsert",
+      "after": "nav-table",
+      "item": {
+        "id": "nav-drill",
+        "label": "并列 4 步",
+        "targetBlockId": "yanyu-c9-p2-sd01"
+      }
+    },
+    {
+      "op": "navInsert",
+      "after": "nav-summary",
+      "item": {
+        "id": "nav-map",
+        "label": "第 9 箭地图",
+        "targetBlockId": "yanyu-c9-p2-cg01"
+      }
+    }
+  ]
+}

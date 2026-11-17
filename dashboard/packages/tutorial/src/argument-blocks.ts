@@ -11,6 +11,7 @@
  */
 import type {
   ArgumentRole,
+  ArgumentRoleSet,
   RawArgumentSortBlock,
   RawArgumentStructureBlock,
   RawRichParagraph,
@@ -24,12 +25,37 @@ export const ARGUMENT_ROLES: readonly ArgumentRole[] = [
   "question",
 ];
 
+/** 言语句间结构角色集（M44）：不改变论证逻辑的默认四角色 */
+export const PASSAGE_ROLES: readonly ArgumentRole[] = [
+  "topic",
+  "background",
+  "problem",
+  "solution",
+  "conclusion",
+  "example",
+  "explanation",
+  "parallel",
+];
+
 export const ARGUMENT_ROLE_LABELS: Record<ArgumentRole, string> = {
   background: "背景信息",
   premise: "论据",
   conclusion: "结论",
   question: "提问句",
+  topic: "引出话题",
+  problem: "提出问题",
+  solution: "对策",
+  example: "举例",
+  explanation: "解释说明",
+  parallel: "并列分述",
 };
+
+/** 按 roleSet 取角色按钮；缺省/未知一律回落到论证四角色 */
+export function rolesForStructure(
+  roleSet: unknown,
+): readonly ArgumentRole[] {
+  return roleSet === "passage" ? PASSAGE_ROLES : ARGUMENT_ROLES;
+}
 
 export type Assignment = [string, string];
 
@@ -62,10 +88,13 @@ function validateRichParagraphs(value: unknown, label: string): string[] {
   return [];
 }
 
-function isArgumentRole(value: unknown): value is ArgumentRole {
+function isRoleAllowed(
+  value: unknown,
+  roles: readonly ArgumentRole[],
+): value is ArgumentRole {
   return (
     typeof value === "string" &&
-    (ARGUMENT_ROLES as readonly string[]).includes(value)
+    (roles as readonly string[]).includes(value)
   );
 }
 
@@ -90,6 +119,14 @@ export function validateArgumentStructureBlock(block: unknown): string[] {
   ) {
     problems.push("direction 非法");
   }
+  if (
+    block.roleSet !== undefined &&
+    block.roleSet !== "argument" &&
+    block.roleSet !== "passage"
+  ) {
+    problems.push("roleSet 非法");
+  }
+  const roles = rolesForStructure(block.roleSet);
 
   const segments = block.segments;
   if (!Array.isArray(segments)) {
@@ -114,7 +151,7 @@ export function validateArgumentStructureBlock(block: unknown): string[] {
     } else {
       ids.add(segment.id);
     }
-    if (!isArgumentRole(segment.role)) {
+    if (!isRoleAllowed(segment.role, roles)) {
       problems.push(`${label}.role 非法`);
     }
     if (!isNonEmptyText(segment.text)) {
@@ -283,6 +320,7 @@ export function scoreAssignments(
 
 export type {
   ArgumentRole,
+  ArgumentRoleSet,
   RawArgumentSortBlock,
   RawArgumentStructureBlock,
   RawRichParagraph,

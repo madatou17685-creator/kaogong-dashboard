@@ -1,0 +1,427 @@
+{
+  "pageId": "yanyu-c5-p1",
+  "operations": [
+    {
+      "op": "pageUpdate",
+      "set": {
+        "intro": [
+          {
+            "text": "这一页解决“晦涩文段”：不追求找到中心句，而是抓主题词。学完你能用高频词和首句话题锁定对象，再用选项核对。"
+          },
+          {
+            "text": "先看原稿为什么“降级”到主题词，再用句间拆解和分步推演练习两个抓手。"
+          }
+        ]
+      }
+    },
+    {
+      "op": "insertAfter",
+      "blockId": "yanyu-c5-p1-b3",
+      "blocks": [
+        {
+          "id": "yanyu-c5-p1-sc01",
+          "type": "source-compare",
+          "title": "原稿怎么定义“晦涩文段”",
+          "quotes": [
+            {
+              "sourceName": "张弓·第 5 箭",
+              "sourceKind": "primary",
+              "page": 26,
+              "text": "晦涩文段重视主题词的提示作用，特别是高频词和首句引出的话题。",
+              "note": "原稿“思维提升①”，也是本页的总方法。"
+            },
+            {
+              "sourceName": "张弓·第 5 箭",
+              "sourceKind": "primary",
+              "page": 26,
+              "text": "晦涩文段不追求找到中心句。",
+              "note": "降低期望：先保主题词，再谈中心。"
+            }
+          ],
+          "ourReading": [
+            [
+              {
+                "text": "本站把晦涩文段拆成两个抓手：高频词（反复出现、围绕同一对象）和首句话题（后文换角度仍围绕它）。"
+              }
+            ],
+            [
+              {
+                "text": "如果两个主题词同时出现，优先选能体现二者关系的选项；只讲一个对象的选项，通常片面。"
+              }
+            ]
+          ],
+          "difference": [
+            [
+              {
+                "text": "原稿给“抓主题词”的总原则；本站补了高频词、首句话题、二者关系三条操作线。"
+              }
+            ]
+          ],
+          "sourceBlockId": "yanyu-c5-p1-pdf-01"
+        },
+        {
+          "id": "yanyu-c5-p1-deep01",
+          "type": "prose",
+          "title": "再深一层：晦涩文段的“降级策略”",
+          "paragraphs": [
+            [
+              {
+                "text": "晦涩文段读不懂是正常的。不要硬找中心句，先问：这段话反复围绕谁在说？"
+              }
+            ],
+            [
+              {
+                "text": "高频词不一定出现次数最多，但一定是每句话都在围绕的对象；首句引出的话题，后文即使换角度，也可能仍是主题。"
+              }
+            ],
+            [
+              {
+                "text": "选项核对时，先看主题词在不在，再看两个主题词的关系有没有说反。"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "yanyu-c5-p1-tbl01",
+          "type": "table",
+          "title": "晦涩文段两个抓手",
+          "columns": [
+            "抓手",
+            "怎么找",
+            "选项要求"
+          ],
+          "rows": [
+            [
+              {
+                "content": "高频词"
+              },
+              {
+                "content": "反复出现、围绕同一对象"
+              },
+              {
+                "content": "选项必须包含"
+              }
+            ],
+            [
+              {
+                "content": "首句话题"
+              },
+              {
+                "content": "首句引出，后文换角度仍围绕"
+              },
+              {
+                "content": "选项不能跑题"
+              }
+            ],
+            [
+              {
+                "content": "二者关系"
+              },
+              {
+                "content": "两个主题词之间的关系"
+              },
+              {
+                "content": "优先选同时包含两者的选项"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "op": "insertBefore",
+      "blockId": "yanyu-c5-p1-q01",
+      "blocks": [
+        {
+          "id": "yanyu-c5-p1-ps01",
+          "type": "argument-structure",
+          "roleSet": "passage",
+          "title": "句间拆解：大模型文段的主题词",
+          "prompt": "给每句话标角色：引出话题、解释说明、举例、结论。",
+          "segments": [
+            {
+              "id": "s1",
+              "text": "大模型赋能，生成式人工智能正在引发新一轮智能化浪潮。",
+              "role": "topic"
+            },
+            {
+              "id": "s2",
+              "text": "得益于拥有庞大的数据、参数以及较好的学习能力，大模型增强了人工智能的通用性。",
+              "role": "explanation"
+            },
+            {
+              "id": "s3",
+              "text": "从与人顺畅聊天到写合同、剧本，从检测程序安全漏洞到辅助创作游戏甚至电影，生成式人工智能本领加速进化。",
+              "role": "example"
+            },
+            {
+              "id": "s4",
+              "text": "随着技术迭代，更高效、更聪明的大模型将渗透到越来越多的领域，有望成为人工智能技术及应用的新基座，变成人们生产生活的基础性工具，进而带来经济社会发展和产业的深刻变革。",
+              "role": "conclusion"
+            }
+          ],
+          "explanation": [
+            [
+              {
+                "text": "第 1 句引出“大模型 + 人工智能”；第 2 句解释大模型为什么增强通用性；第 3 句举例；第 4 句落到“新基座、基础性工具、产业变革”。主题词是“大模型”和“人工智能”。"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "op": "insertAfter",
+      "blockId": "yanyu-c5-p1-q01",
+      "blocks": [
+        {
+          "id": "yanyu-c5-p1-sd01",
+          "type": "step-drill",
+          "title": "主题词 3 步：高频词 → 首句话题 → 选项核对",
+          "intro": [
+            [
+              {
+                "text": "三道题分别练：大模型的单一主题词、工业互联网的双主题词、莲子心的对象核对。"
+              }
+            ]
+          ],
+          "steps": [
+            {
+              "id": "s1",
+              "prompt": "例 1（大模型）的主题词是？",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "大模型 / 人工智能"
+                },
+                {
+                  "key": "B",
+                  "text": "聊天与写剧本"
+                },
+                {
+                  "key": "C",
+                  "text": "全球竞争"
+                },
+                {
+                  "key": "D",
+                  "text": "经济社会变革"
+                }
+              ],
+              "answer": "A",
+              "explanation": [
+                [
+                  {
+                    "text": "全文围绕“大模型赋能人工智能”展开；B/C/D 都是局部或结果。"
+                  }
+                ]
+              ]
+            },
+            {
+              "id": "s2",
+              "prompt": "例 2（制造与服务融合）的两个主题词是？",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "数字经济 + 协同机制"
+                },
+                {
+                  "key": "B",
+                  "text": "四轮驱动 + 技术体系"
+                },
+                {
+                  "key": "C",
+                  "text": "工业互联网 + 制造与服务融合"
+                },
+                {
+                  "key": "D",
+                  "text": "智能制造 + 服务业"
+                }
+              ],
+              "answer": "C",
+              "explanation": [
+                [
+                  {
+                    "text": "摘要反复围绕“工业互联网”和“制造与服务融合技术体系”；A/B/D 都只覆盖一个或换了对象。"
+                  }
+                ]
+              ]
+            },
+            {
+              "id": "s3",
+              "prompt": "例 3（莲子心）中，莲子心为什么“需要光”？",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "它同时拥有 LPOR 和 DPOR"
+                },
+                {
+                  "key": "B",
+                  "text": "它只有 DPOR，没有 LPOR"
+                },
+                {
+                  "key": "C",
+                  "text": "它没有 DPOR，但有两个 LPOR 基因"
+                },
+                {
+                  "key": "D",
+                  "text": "它不进行叶绿素合成"
+                }
+              ],
+              "answer": "C",
+              "explanation": [
+                [
+                  {
+                    "text": "原文说莲子心不存在 DPOR 编码基因，但鉴定到两个 LPOR 编码基因；LPOR 是光依赖的，所以莲子心叶绿素合成需要光。"
+                  }
+                ]
+              ]
+            }
+          ],
+          "summary": [
+            [
+              {
+                "text": "晦涩文段先抓主题词，再用选项核对；双主题词题优先选体现二者关系的选项。"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "op": "update",
+      "blockId": "yanyu-c5-p1-q01",
+      "set": {
+        "source": "例 1（2024 国考）· 原稿 p.26",
+        "hintTerms": {
+          "stem": [
+            "大模型"
+          ]
+        },
+        "analysis": [
+          [
+            {
+              "text": "文段围绕“大模型赋能人工智能”展开：通用性、应用、产业变革、全球竞争。"
+            }
+          ],
+          [
+            {
+              "text": "B/C/D 都丢“大模型”这一高频主题词；A 最稳。"
+            }
+          ],
+          [
+            {
+              "text": "考场路径：",
+              "style": "strong"
+            },
+            {
+              "text": "先圈“大模型”和“人工智能”，再看选项是否同时保留这两个对象。"
+            }
+          ]
+        ]
+      }
+    },
+    {
+      "op": "update",
+      "blockId": "yanyu-c5-p1-q02",
+      "set": {
+        "source": "例 2（2022 浙江）· 原稿 p.26",
+        "hintTerms": {
+          "stem": [
+            "工业互联网"
+          ]
+        },
+        "analysis": [
+          [
+            {
+              "text": "摘要的核心是“基于工业互联网的制造与服务融合技术体系与方法”。"
+            }
+          ],
+          [
+            {
+              "text": "A/B 丢“工业互联网”，C 丢“制造与服务融合”；D 最完整。"
+            }
+          ],
+          [
+            {
+              "text": "考场路径：",
+              "style": "strong"
+            },
+            {
+              "text": "双主题词题：工业互联网 + 制造与服务融合，缺一个就是片面。"
+            }
+          ]
+        ]
+      }
+    },
+    {
+      "op": "update",
+      "blockId": "yanyu-c5-p1-q03",
+      "set": {
+        "source": "例 3（2023 四川）· 原稿 p.27"
+      }
+    },
+    {
+      "op": "update",
+      "blockId": "yanyu-c5-p1-q05",
+      "set": {
+        "source": "例 4（2023 浙江）· 原稿 p.27"
+      }
+    },
+    {
+      "op": "insertBefore",
+      "blockId": "yanyu-c5-p1-b6",
+      "blocks": [
+        {
+          "id": "yanyu-c5-p1-one01",
+          "type": "callout",
+          "variant": "note",
+          "title": "只记一句话",
+          "content": [
+            [
+              {
+                "text": "晦涩文段先抓主题词，不急着找中心句。",
+                "style": "strong"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "op": "navInsert",
+      "after": "nav-theme",
+      "item": {
+        "id": "nav-source",
+        "label": "来源对照",
+        "targetBlockId": "yanyu-c5-p1-sc01"
+      }
+    },
+    {
+      "op": "navInsert",
+      "after": "nav-source",
+      "item": {
+        "id": "nav-table",
+        "label": "两个抓手",
+        "targetBlockId": "yanyu-c5-p1-tbl01"
+      }
+    },
+    {
+      "op": "navInsert",
+      "after": "nav-q1",
+      "item": {
+        "id": "nav-ps",
+        "label": "句间拆解",
+        "targetBlockId": "yanyu-c5-p1-ps01"
+      }
+    },
+    {
+      "op": "navInsert",
+      "after": "nav-ps",
+      "item": {
+        "id": "nav-drill",
+        "label": "主题词 3 步",
+        "targetBlockId": "yanyu-c5-p1-sd01"
+      }
+    }
+  ]
+}

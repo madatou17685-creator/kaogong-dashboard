@@ -1,3 +1,4 @@
+import { createHash } from "node:crypto";
 import { existsSync, readFileSync, readdirSync } from "node:fs";
 import path from "node:path";
 import katex from "katex";
@@ -5,6 +6,7 @@ import {
   DASHBOARD_ROOT,
   DEFAULT_CONTENT_DIR,
   adaptLatexForDark,
+  aggregateTutorialCounts,
   getTutorialDefinition,
   isBlockOfType,
   loadTutorialIndex,
@@ -18,15 +20,25 @@ import {
   validateArgumentStructureBlock,
 } from "@kg/tutorial/argument-blocks";
 import {
+  richTextToPlain,
+  validateCalcInputBlock,
   validateSourceCompareBlock,
   validateStepDrillBlock,
 } from "@kg/tutorial/interactive-blocks";
 import {
   applyEnhancementsToPage,
+  insertedBlockIds,
+  insertedNavIds,
   readEnhancementFiles,
+  stripEnhancementsFromPage,
 } from "../lib/tutorial-enhancements.ts";
 import type { EnhancementFile } from "../lib/tutorial-enhancements.ts";
-import { pdfPageSet, readSourcePages } from "../lib/tutorial-build.ts";
+import {
+  pdfPageSet,
+  printedPageSet,
+  readSourcePages,
+} from "../lib/tutorial-build.ts";
+import type { SourcePagesFile } from "../lib/tutorial-build.ts";
 import {
   SHENLUN_GUIDES,
   buildShenlunGuideBankIndex,
@@ -44,11 +56,14 @@ import {
 } from "@kg/tutorial";
 import type { CheckGroup, CheckResult } from "./types.ts";
 import type {
+  RawCalcInputBlock,
   RawCompareBlock,
   RawPage,
   RawSourceCompareBlock,
   RawStepDrillBlock,
   RawTableBlock,
+  TutorialCounts,
+  TutorialCoverage,
   TutorialVerifyResult,
 } from "@kg/tutorial";
 import { openReadOnlyDb } from "./types.ts";
@@ -345,19 +360,104 @@ export const yanyuGroup = createTutorialGroup({
         };
       },
     },
+    {
+      id: "YAN-25",
+      name: "精读增强：来源对照 + 分步推演 + 句间拆解",
+      run: async (): Promise<CheckResult> => checkEnhancementLayer("yanyu"),
+    },
+    {
+      id: "YAN-26",
+      name: "29/29 页都有精读增强文件",
+      run: async (): Promise<CheckResult> => {
+        const definition = getTutorialDefinition("yanyu");
+        if (!definition) {
+          return { ok: false, detail: "registry 里没有 yanyu" };
+        }
+        const dir = path.join(
+          DASHBOARD_ROOT,
+          "content-enhancements",
+          "yanyu",
+        );
+        if (!existsSync(dir)) {
+          return {
+            ok: false,
+            detail: "缺少 content-enhancements/yanyu",
+            repro: "ls content-enhancements/yanyu",
+          };
+        }
+        let enhancements: Map<string, EnhancementFile>;
+        try {
+          enhancements = readEnhancementFiles(dir);
+        } catch (error) {
+          return {
+            ok: false,
+            detail: `增强层读取失败：${error instanceof Error ? error.message : String(error)}`,
+          };
+        }
+        const index = loadTutorialIndex(tutorialContentDir(definition));
+        if (!index || index.pages.length === 0) {
+          return {
+            ok: true,
+            skipped: true,
+            detail: "skip: 言语内容未导入",
+          };
+        }
+        const pageIds = index.pages.map((page) => page.id);
+        const missing = pageIds.filter(
+          (pageId) => !enhancements.has(pageId),
+        );
+        if (missing.length > 0) {
+          return {
+            ok: false,
+            detail: `${missing.length} 页缺少增强：${missing.slice(0, 10).join("、")}`,
+            repro: "npm run tutorial:build -- --tutorial yanyu --all",
+          };
+        }
+        return {
+          ok: true,
+          detail: `${enhancements.size}/${pageIds.length} 页均有增强文件`,
+        };
+      },
+    },
   ],
 });
 
 /**
- * 内容增强层检查（M41，XSL-23 / LUN-23 共用）。
+ * 来源页码口径：形式逻辑/论证逻辑用 PDF 顺序页，言语/资料分析用印刷页。
+ * source-pages.json 有 pdfPage 字段时优先用它；否则回落到 printedPage。
+ */
+function pageNumberSetForCheck(
+  sourcePages: SourcePagesFile,
+): ReadonlySet<number> {
+  const hasPdfPage = sourcePages.pages.some(
+    (entry) => typeof entry.pdfPage === "number",
+  );
+  return hasPdfPage ? pdfPageSet(sourcePages) : printedPageSet(sourcePages);
+}
+
+/**
+ * 内容增强层检查（M41，XSL-23 / LUN-23 / YAN-25 共用）。
  *
  * 只检查已声明在 content-enhancements/{key}/ 的页面：
  *  - 每页至少 1 个 source-compare + 1 个 step-drill；
  *  - 摘录长度 / 页码 / sourceBlockId 合法；
- *  - step-drill 每步答案唯一且在 options 内。
+ *  - step-drill 每步答案唯一且在 options 内；
+ *  - 若页面用了 argument-structure / argument-sort，结构、角色与答案也要合法。
  * 增强层不存在时 skip，不影响旧教程。
  */
-function checkEnhancementLayer(key: string): CheckResult {
+function checkEnhancementLayer(
+  key: string,
+  options: {
+    requireStepDrill?: boolean;
+    pageNumberMode?: "pdf" | "printed";
+    /** 只对这些页要求 source-compare；缺省要求所有增强页 */
+    sourceComparePages?: readonly string[];
+  } = {},
+): CheckResult {
+  const requireStepDrill = options.requireStepDrill ?? true;
+  const sourceComparePages = options.sourceComparePages
+    ? new Set(options.sourceComparePages)
+    : null;
   const definition = getTutorialDefinition(key);
   if (!definition) {
     return { ok: false, detail: `registry 里没有 ${key}` };
@@ -391,7 +491,13 @@ function checkEnhancementLayer(key: string): CheckResult {
 
   let pageNumbers: ReadonlySet<number>;
   try {
-    pageNumbers = pdfPageSet(readSourcePages(contentDir));
+    const sourcePages = readSourcePages(contentDir);
+    pageNumbers =
+      options.pageNumberMode === "printed"
+        ? printedPageSet(sourcePages)
+        : options.pageNumberMode === "pdf"
+          ? pdfPageSet(sourcePages)
+          : pageNumberSetForCheck(sourcePages);
   } catch (error) {
     return {
       ok: false,
@@ -402,6 +508,8 @@ function checkEnhancementLayer(key: string): CheckResult {
   const problems: string[] = [];
   let sourceCompares = 0;
   let stepDrills = 0;
+  let passageStructures = 0;
+  let argumentSorts = 0;
 
   for (const [pageId, file] of enhancements) {
     const srcPath = path.join(contentDir, "src", `${pageId}.json`);
@@ -429,10 +537,12 @@ function checkEnhancementLayer(key: string): CheckResult {
     const drillBlocks = page.blocks.filter(
       (block) => block.type === "step-drill",
     );
-    if (compareBlocks.length === 0) {
-      problems.push(`${pageId}: 缺少 source-compare`);
+    if (sourceComparePages === null || sourceComparePages.has(pageId)) {
+      if (compareBlocks.length === 0) {
+        problems.push(`${pageId}: 缺少 source-compare`);
+      }
     }
-    if (drillBlocks.length === 0) {
+    if (requireStepDrill && drillBlocks.length === 0) {
       problems.push(`${pageId}: 缺少 step-drill`);
     }
     sourceCompares += compareBlocks.length;
@@ -464,6 +574,29 @@ function checkEnhancementLayer(key: string): CheckResult {
         problems.push(`${pageId}#${block.id}: ${problem}`);
       }
     }
+
+    const structureBlocks = page.blocks.filter(
+      (block) => block.type === "argument-structure",
+    );
+    const sortBlocks = page.blocks.filter(
+      (block) => block.type === "argument-sort",
+    );
+    passageStructures += structureBlocks.filter(
+      (block) =>
+        (block as unknown as { roleSet?: unknown }).roleSet === "passage",
+    ).length;
+    argumentSorts += sortBlocks.length;
+
+    for (const block of structureBlocks) {
+      for (const problem of validateArgumentStructureBlock(block)) {
+        problems.push(`${pageId}#${block.id}: ${problem}`);
+      }
+    }
+    for (const block of sortBlocks) {
+      for (const problem of validateArgumentSortBlock(block)) {
+        problems.push(`${pageId}#${block.id}: ${problem}`);
+      }
+    }
   }
 
   if (problems.length > 0) {
@@ -477,9 +610,17 @@ function checkEnhancementLayer(key: string): CheckResult {
     };
   }
 
+  const extras = [
+    passageStructures > 0 ? `${passageStructures} 个句间拆解` : "",
+    argumentSorts > 0 ? `${argumentSorts} 个归类互动` : "",
+  ]
+    .filter((item) => item.length > 0)
+    .join("；");
   return {
     ok: true,
-    detail: `${enhancements.size} 页增强；${sourceCompares} 个来源对照；${stepDrills} 组分步推演`,
+    detail:
+      `${enhancements.size} 页增强；${sourceCompares} 个来源对照；${stepDrills} 组分步推演` +
+      (extras ? `；${extras}` : ""),
   };
 }
 
@@ -1300,6 +1441,7 @@ interface ShuliangBlock {
   id?: unknown;
   type?: unknown;
   source?: unknown;
+  stem?: unknown;
   answer?: unknown;
   answerVerified?: unknown;
   answerSource?: unknown;
@@ -1648,6 +1790,495 @@ export const shuliangGroup = createTutorialGroup({
           detail: partial
             ? `partial: ${imported}/${total}；已导入页原稿 ${numbers.length} 次 / ${range}，无重复、页码合法`
             : `${imported}/${total}；原稿 144 页各一次`,
+        };
+      },
+    },
+    {
+      id: "SL-23",
+      name: "精读增强：13 讲来源对照",
+      run: async (): Promise<CheckResult> =>
+        checkEnhancementLayer("shuliang", {
+          requireStepDrill: false,
+          pageNumberMode: "printed",
+          sourceComparePages: [
+            "shuliang-c1-p1",
+            "shuliang-c2-p1",
+            "shuliang-c3-p1",
+            "shuliang-c4-p1",
+            "shuliang-c5-p1",
+            "shuliang-c6-p1",
+            "shuliang-c7-p1",
+            "shuliang-c8-p1",
+            "shuliang-c9-p1",
+            "shuliang-c10-p1",
+            "shuliang-c11-p1",
+            "shuliang-c12-p1",
+            "shuliang-c13-p1",
+          ],
+        }),
+    },
+    {
+      id: "SL-24",
+      name: "coverage.json 与题库/页面双向一致",
+      run: async (): Promise<CheckResult> => {
+        const definition = getTutorialDefinition("shuliang");
+        if (!definition) {
+          return { ok: false, detail: "registry 里没有 shuliang" };
+        }
+        const contentDir = tutorialContentDir(definition);
+        const coveragePath = path.join(contentDir, "coverage.json");
+        if (!existsSync(coveragePath)) {
+          return {
+            ok: false,
+            detail:
+              "缺 coverage.json；运行 npm run tutorial:build:shuliang -- --all",
+            repro: "npm run tutorial:build:shuliang -- --all",
+          };
+        }
+        const coverage = JSON.parse(
+          readFileSync(coveragePath, "utf8"),
+        ) as TutorialCoverage;
+        const inventoryPath = path.join(
+          contentDir,
+          "question-inventory.json",
+        );
+        if (!existsSync(inventoryPath)) {
+          return { ok: false, detail: "缺 question-inventory.json" };
+        }
+        const inventory = JSON.parse(
+          readFileSync(inventoryPath, "utf8"),
+        ) as {
+          selection: { uniqueExamples: number };
+          pageAudit: Array<{
+            printedPage: number;
+            examples: Array<{
+              id: string | null;
+              selected: boolean;
+              status: string;
+            }>;
+          }>;
+        };
+
+        const problems: string[] = [];
+        const printed = coverage.pages.map((page) => page.printedPage);
+        if (printed.length !== 144 || new Set(printed).size !== 144) {
+          problems.push(
+            `coverage 页数 ${printed.length} / 去重 ${new Set(printed).size}，应为 144`,
+          );
+        }
+        const examples = inventory.pageAudit.flatMap(
+          (page) => page.examples,
+        );
+        const selected = examples.filter((item) => item.selected).length;
+        const catalogued = examples.filter(
+          (item) => item.status === "catalogued",
+        ).length;
+        const needsReview = examples.filter(
+          (item) => item.status === "needs-review",
+        ).length;
+        const duplicate = examples.filter(
+          (item) => item.status === "duplicate",
+        ).length;
+        if (coverage.totals.imported !== selected) {
+          problems.push(
+            `imported ${coverage.totals.imported} != 题库 ${selected}`,
+          );
+        }
+        if (coverage.totals.deferred !== catalogued) {
+          problems.push(
+            `deferred ${coverage.totals.deferred} != 题库 ${catalogued}`,
+          );
+        }
+        if (coverage.totals.needsReview !== needsReview) {
+          problems.push(
+            `needsReview ${coverage.totals.needsReview} != 题库 ${needsReview}`,
+          );
+        }
+        if (coverage.totals.duplicate !== duplicate) {
+          problems.push(
+            `duplicate ${coverage.totals.duplicate} != 题库 ${duplicate}`,
+          );
+        }
+        if (
+          coverage.totals.uniqueExamples !==
+          inventory.selection.uniqueExamples
+        ) {
+          problems.push(
+            `uniqueExamples ${coverage.totals.uniqueExamples} != 题库 ${inventory.selection.uniqueExamples}`,
+          );
+        }
+        const records = coverage.pages.reduce(
+          (sum, page) => sum + page.examples,
+          0,
+        );
+        if (coverage.totals.records !== records) {
+          problems.push(
+            `records ${coverage.totals.records} != 逐页合计 ${records}`,
+          );
+        }
+
+        const index = loadTutorialIndex(contentDir);
+        if (!index) {
+          problems.push("outline.json 尚未生成");
+        }
+        const outlineIds = new Set(
+          index?.pages.map((page) => page.id) ?? [],
+        );
+        const blockCount = new Map<string, number>();
+        for (const { blocks } of readShuliangPages()) {
+          for (const block of blocks) {
+            if (
+              block.type !== "example-reveal" ||
+              typeof block.id !== "string"
+            ) {
+              continue;
+            }
+            blockCount.set(block.id, (blockCount.get(block.id) ?? 0) + 1);
+          }
+        }
+        for (const page of coverage.pages) {
+          if (!page.pageId || !outlineIds.has(page.pageId)) {
+            problems.push(
+              `p.${page.printedPage} pageId 不在 outline：${page.pageId ?? "(空)"}`,
+            );
+          }
+          for (const item of page.items) {
+            if (!item.blockId) continue;
+            const count = blockCount.get(item.blockId) ?? 0;
+            if (count !== 1) {
+              problems.push(
+                `${item.blockId} 在页面中出现 ${count} 次，应为 1`,
+              );
+            }
+          }
+        }
+
+        if (problems.length > 0) {
+          return {
+            ok: false,
+            detail: problems.slice(0, 8).join("；"),
+            repro: "npm run verify -- --only=SL-24",
+          };
+        }
+        return {
+          ok: true,
+          detail: `144 页 / ${coverage.totals.records} 条记录 / 导入 ${coverage.totals.imported}（${coverage.totals.coveragePct}%）/ 未导入 ${coverage.totals.deferred} / 待复核 ${coverage.totals.needsReview}；blockId 全部命中`,
+        };
+      },
+    },
+    {
+      id: "SL-25",
+      name: "逐题原稿可跳转（同页 PDF）",
+      run: async (): Promise<CheckResult> => {
+        const pages = readShuliangPages();
+        if (pages.length === 0) {
+          return {
+            ok: true,
+            skipped: true,
+            detail: "skip: 数量关系内容未导入",
+          };
+        }
+        // 这 4 题的原稿页落在上一教程页；按钮如实显示「本页未附」，不伪造链接。
+        const crossPage = new Map<string, string>([
+          ["shuliang-c4-p3-q01", "原稿 p.33 属上一教程页 c4-p2"],
+          ["shuliang-c7-p3-q01", "原稿 p.68 属上一教程页 c7-p2"],
+          ["shuliang-c9-p2-q01", "原稿 p.89 属上一教程页 c9-p1"],
+          ["shuliang-c9-p4-q01", "原稿 p.95 属上一教程页 c9-p3"],
+        ]);
+        let total = 0;
+        let jumpable = 0;
+        const unexpected: string[] = [];
+        const seen = new Set<string>();
+        for (const { blocks } of pages) {
+          const pdfPages = new Set(
+            blocks
+              .filter(
+                (block) =>
+                  block.type === "pdf-page" &&
+                  typeof block.pageNumber === "number",
+              )
+              .map((block) => block.pageNumber as number),
+          );
+          for (const block of blocks) {
+            if (
+              block.type !== "example-reveal" ||
+              typeof block.id !== "string"
+            ) {
+              continue;
+            }
+            total += 1;
+            const source =
+              typeof block.source === "string" ? block.source : "";
+            const match = /原稿\s*pp?\.?\s*(\d{1,3})/u.exec(source);
+            if (!match) continue;
+            const pageNumber = Number(match[1]);
+            if (pdfPages.has(pageNumber)) {
+              jumpable += 1;
+              continue;
+            }
+            if (crossPage.has(block.id)) {
+              seen.add(block.id);
+            } else {
+              unexpected.push(`${block.id} 引用 p.${pageNumber}`);
+            }
+          }
+        }
+        const missingWhitelist = [...crossPage.keys()].filter(
+          (id) => !seen.has(id),
+        );
+        if (unexpected.length > 0) {
+          return {
+            ok: false,
+            detail: `${unexpected.length} 题无法同页回源：${unexpected.slice(0, 8).join("；")}`,
+            repro: "npm run verify -- --only=SL-25",
+          };
+        }
+        if (missingWhitelist.length > 0) {
+          return {
+            ok: false,
+            detail: `跨页白名单已失效：${missingWhitelist.join("、")}`,
+            repro: "npm run verify -- --only=SL-25",
+          };
+        }
+        return {
+          ok: true,
+          detail: `${jumpable}/${total} 题同页可回源；${crossPage.size} 题跨页（原稿页在上一教程页），按钮显示「本页未附」`,
+        };
+      },
+    },
+    {
+      id: "SL-26",
+      name: "公式项全部有适用/易错说明",
+      run: async (): Promise<CheckResult> => {
+        const definition = getTutorialDefinition("shuliang");
+        if (!definition) {
+          return { ok: false, detail: "registry 里没有 shuliang" };
+        }
+        const pagesDir = path.join(
+          tutorialContentDir(definition),
+          "pages",
+        );
+        if (!existsSync(pagesDir)) {
+          return {
+            ok: true,
+            skipped: true,
+            detail: "skip: pages 未构建",
+          };
+        }
+        let total = 0;
+        const bare: string[] = [];
+        for (const file of readdirSync(pagesDir)
+          .filter((name) => name.endsWith(".json"))
+          .sort()) {
+          const page = JSON.parse(
+            readFileSync(path.join(pagesDir, file), "utf8"),
+          ) as RawPage;
+          for (const block of page.blocks) {
+            if (!isBlockOfType(block, "formula")) continue;
+            for (const item of block.items) {
+              total += 1;
+              const note = item.note;
+              const hasNote = Boolean(
+                note && (Array.isArray(note) ? note.length > 0 : true),
+              );
+              if (!hasNote) {
+                bare.push(
+                  `${file}#${block.id}/${item.label ?? "(无 label)"}`,
+                );
+              }
+            }
+          }
+        }
+        if (total === 0) {
+          return { ok: true, skipped: true, detail: "skip: 无公式块" };
+        }
+        if (bare.length > 0) {
+          return {
+            ok: false,
+            detail: `${bare.length}/${total} 条公式没有 note：${bare.slice(0, 8).join("；")}`,
+            repro: "npm run verify -- --only=SL-26",
+          };
+        }
+        return {
+          ok: true,
+          detail: `${total}/${total} 条公式有 note（适用/易错说明）`,
+        };
+      },
+    },
+    {
+      id: "SL-27",
+      name: "13 讲识别信号表齐全",
+      run: async (): Promise<CheckResult> => {
+        const definition = getTutorialDefinition("shuliang");
+        if (!definition) {
+          return { ok: false, detail: "registry 里没有 shuliang" };
+        }
+        const pagesDir = path.join(
+          tutorialContentDir(definition),
+          "pages",
+        );
+        if (!existsSync(pagesDir)) {
+          return {
+            ok: true,
+            skipped: true,
+            detail: "skip: pages 未构建",
+          };
+        }
+        const problems: string[] = [];
+        let tables = 0;
+        for (let chapter = 1; chapter <= 13; chapter += 1) {
+          const pageId = `shuliang-c${chapter}-p1`;
+          const pagePath = path.join(pagesDir, `${pageId}.json`);
+          if (!existsSync(pagePath)) {
+            problems.push(`${pageId}: 页面未构建`);
+            continue;
+          }
+          const page = JSON.parse(
+            readFileSync(pagePath, "utf8"),
+          ) as RawPage;
+          const matches = page.blocks.filter(
+            (block) =>
+              isBlockOfType(block, "table") &&
+              richTextToPlain(block.title ?? "").includes(
+                `识别信号：第 ${chapter} 讲`,
+              ),
+          );
+          if (matches.length !== 1) {
+            problems.push(
+              `${pageId}: 识别信号表 ${matches.length} 张，应为 1`,
+            );
+            continue;
+          }
+          const table = matches[0];
+          if (!table) continue;
+          if (!isBlockOfType(table, "table")) continue;
+          tables += 1;
+          if (!Array.isArray(table.columns) || table.columns.length !== 4) {
+            problems.push(`${pageId}: 识别信号表列数不是 4`);
+          }
+          const rows = table.rows ?? [];
+          if (rows.length < 4) {
+            problems.push(
+              `${pageId}: 识别信号表只有 ${rows.length} 行，应≥4`,
+            );
+          }
+          for (const [index, row] of rows.entries()) {
+            if (!Array.isArray(row) || row.length !== 4) {
+              problems.push(`${pageId}: 第 ${index + 1} 行列数不是 4`);
+              continue;
+            }
+            for (const cell of row) {
+              if (richTextToPlain(cell).trim().length === 0) {
+                problems.push(`${pageId}: 第 ${index + 1} 行有空单元格`);
+              }
+            }
+          }
+        }
+        if (problems.length > 0) {
+          return {
+            ok: false,
+            detail: problems.slice(0, 8).join("；"),
+            repro: "npm run verify -- --only=SL-27",
+          };
+        }
+        return {
+          ok: true,
+          detail: `13/13 讲各有 1 张识别信号表（4 列、≥4 行、无空单元格）`,
+        };
+      },
+    },
+    {
+      id: "SL-28",
+      name: "训练场数据完整（题干/选项/答案/章节）",
+      run: async (): Promise<CheckResult> => {
+        const pages = readShuliangPages();
+        if (pages.length === 0) {
+          return {
+            ok: true,
+            skipped: true,
+            detail: "skip: 数量关系内容未导入",
+          };
+        }
+        let total = 0;
+        const problems: string[] = [];
+        const seen = new Set<string>();
+        const chapters = new Set<number>();
+        for (const { file, blocks } of pages) {
+          const pageMatch = /^(shuliang-c(\d{1,2})-p\d+)\.json$/u.exec(file);
+          if (!pageMatch) {
+            problems.push(`${file}: 页面文件名无法解析讲次`);
+          } else {
+            chapters.add(Number(pageMatch[2]));
+          }
+          for (const block of blocks) {
+            if (
+              block.type !== "example-reveal" ||
+              typeof block.id !== "string"
+            ) {
+              continue;
+            }
+            total += 1;
+            if (seen.has(block.id)) {
+              problems.push(`重复 blockId：${block.id}`);
+            }
+            seen.add(block.id);
+            if (richTextToPlain(block.stem).trim().length === 0) {
+              problems.push(`${block.id}: 题干为空`);
+            }
+            const options = Array.isArray(block.options)
+              ? block.options
+              : [];
+            if (options.length < 2) {
+              problems.push(`${block.id}: 选项少于 2 个`);
+              continue;
+            }
+            const keys = new Set<string>();
+            for (const option of options) {
+              if (
+                typeof option !== "object" ||
+                option === null ||
+                typeof (option as { key?: unknown }).key !== "string"
+              ) {
+                problems.push(`${block.id}: 存在缺少 key 的选项`);
+                continue;
+              }
+              const key = (option as { key: string }).key;
+              keys.add(key);
+              const text = richTextToPlain(
+                (option as { text?: unknown }).text,
+              ).trim();
+              if (text.length === 0) {
+                problems.push(`${block.id}: 选项 ${key} 文本为空`);
+              }
+            }
+            if (
+              typeof block.answer !== "string" ||
+              !keys.has(block.answer)
+            ) {
+              problems.push(`${block.id}: 答案不在选项内`);
+            }
+            const source =
+              typeof block.source === "string" ? block.source : "";
+            if (!/原稿\s*pp?\.?\s*\d{1,3}/u.test(source)) {
+              problems.push(`${block.id}: source 缺原稿页码`);
+            }
+          }
+        }
+        const missing = Array.from({ length: 13 }, (_, index) => index + 1)
+          .filter((chapter) => !chapters.has(chapter));
+        if (missing.length > 0) {
+          problems.push(`训练场缺少讲次：${missing.join("、")}`);
+        }
+        if (problems.length > 0) {
+          return {
+            ok: false,
+            detail: `${problems.length} 处问题：${problems.slice(0, 8).join("；")}`,
+            repro: "npm run verify -- --only=SL-28",
+          };
+        }
+        return {
+          ok: true,
+          detail: `${total} 道例题全部可进训练场；13 讲均有题；无重复 blockId`,
         };
       },
     },
@@ -2784,6 +3415,479 @@ export const m15Group: CheckGroup = {
             "待复习 1 + orphan 1；已排期 2（q2/arg）；首答/最近答对率均 0.5；收藏/笔记/书签各 1；argument 不进例题分母；本页下一未答=m15-q2；答题卡 2 题（错 1 / 未做 1）+ 本页用时 12 秒；首答截断的 block 不计入首答 n",
         };
       },
+    },
+  ],
+};
+
+// ---------------------------------------------------------------------------
+// ZLX：资料分析内容增强（M42）
+// ---------------------------------------------------------------------------
+
+/** 首批精读样板页；ZLX-06 只强制这四页的覆盖度 */
+const ZLX_PAGES = [
+  "ziliaofenxi-c7-p1",
+  "ziliaofenxi-c7-p2",
+  "ziliaofenxi-c7-p3",
+  "ziliaofenxi-c7-p4",
+] as const;
+
+const ZLX_SHORT_ANALYSIS_CHARS = 80;
+
+interface ZlxPageContext {
+  pageId: string;
+  file: EnhancementFile;
+  /** 应用增强后的页面 */
+  page: RawPage;
+  /** 移除增强插入块后的基线（原始页面 + 补丁） */
+  base: RawPage;
+}
+
+interface ZlxManifest {
+  counts?: TutorialCounts;
+  hashes?: { pages?: string };
+}
+
+interface ZlxContext {
+  contentDir: string;
+  enhancementDir: string;
+  manifestPath: string;
+  manifest: ZlxManifest;
+  pageFiles: string[];
+  pages: Map<string, ZlxPageContext>;
+}
+
+let zlxCache: ZlxContext | null | undefined;
+
+function sha256Text(value: string): string {
+  return createHash("sha256").update(value).digest("hex");
+}
+
+function loadZlxContext(): ZlxContext | null {
+  if (zlxCache !== undefined) return zlxCache;
+  const definition = getTutorialDefinition("ziliaofenxi");
+  if (!definition) {
+    throw new Error("registry 里没有 ziliaofenxi");
+  }
+  const contentDir = tutorialContentDir(definition);
+  const manifestPath = path.join(contentDir, "manifest.json");
+  const enhancementDir = path.join(
+    DASHBOARD_ROOT,
+    "content-enhancements",
+    "ziliaofenxi",
+  );
+  if (
+    !existsSync(path.join(contentDir, "outline.json")) ||
+    !existsSync(manifestPath) ||
+    !existsSync(enhancementDir)
+  ) {
+    zlxCache = null;
+    return null;
+  }
+  const files = readEnhancementFiles(enhancementDir);
+  if (files.size === 0) {
+    zlxCache = null;
+    return null;
+  }
+  const pages = new Map<string, ZlxPageContext>();
+  for (const [pageId, file] of files) {
+    const pagePath = path.join(contentDir, "pages", `${pageId}.json`);
+    if (!existsSync(pagePath)) {
+      throw new Error(`${pageId}: 页面文件不存在（${pagePath}）`);
+    }
+    const current = readJsonFile(pagePath) as RawPage;
+    const base = stripEnhancementsFromPage(current, file);
+    const page = applyEnhancementsToPage(base, file);
+    pages.set(pageId, { pageId, file, page, base });
+  }
+  const pageFiles = readdirSync(path.join(contentDir, "pages"))
+    .filter((name) => name.endsWith(".json"))
+    .sort();
+  const manifest = readJsonFile(manifestPath) as ZlxManifest;
+  zlxCache = {
+    contentDir,
+    enhancementDir,
+    manifestPath,
+    manifest,
+    pageFiles,
+    pages,
+  };
+  return zlxCache;
+}
+
+function zlxRun(
+  fn: (ctx: ZlxContext) => CheckResult,
+): Promise<CheckResult> {
+  return Promise.resolve().then(() => {
+    try {
+      const ctx = loadZlxContext();
+      if (!ctx) {
+        return {
+          ok: true,
+          skipped: true,
+          detail:
+            "skip: 资料分析增强层不存在（先运行 npm run tutorial:enhance -- --tutorial ziliaofenxi）",
+        };
+      }
+      return fn(ctx);
+    } catch (error) {
+      return {
+        ok: false,
+        detail: `增强层读取失败：${error instanceof Error ? error.message : String(error)}`,
+        repro: "npm run tutorial:enhance -- --tutorial ziliaofenxi --check",
+      };
+    }
+  });
+}
+
+const PAGE_TEXT_KEYS = new Set([
+  "text",
+  "content",
+  "title",
+  "subtitle",
+  "stem",
+  "caption",
+  "label",
+  "description",
+  "prompt",
+  "summary",
+  "note",
+  "columns",
+  "rows",
+  "headerRows",
+]);
+
+const PAGE_TEXT_SKIP_KEYS = new Set([
+  "style",
+  "tone",
+  "type",
+  "variant",
+  "sourceKind",
+  "noteTone",
+]);
+
+function collectPageText(
+  value: unknown,
+  key: string | null,
+  out: string[],
+): void {
+  if (typeof value === "string") {
+    if (key === null || PAGE_TEXT_KEYS.has(key)) out.push(value);
+    return;
+  }
+  if (Array.isArray(value)) {
+    for (const item of value) collectPageText(item, key, out);
+    return;
+  }
+  if (typeof value !== "object" || value === null) return;
+  for (const [childKey, child] of Object.entries(value)) {
+    if (PAGE_TEXT_SKIP_KEYS.has(childKey)) continue;
+    collectPageText(child, childKey, out);
+  }
+}
+
+function plainPageText(page: RawPage): string {
+  const parts: string[] = [];
+  collectPageText(page, null, parts);
+  return parts.join("").replace(/\s+/gu, "");
+}
+
+function quotePlainText(value: unknown): string {
+  return richTextToPlain(value).replace(/\s+/gu, "");
+}
+
+function hasOptionNote(option: { note?: unknown }): boolean {
+  return (
+    option.note !== undefined && richTextToPlain(option.note).length > 0
+  );
+}
+
+function zlxAuthoredBlocks(page: RawPage): {
+  compares: RawSourceCompareBlock[];
+  drills: RawStepDrillBlock[];
+  calcs: RawCalcInputBlock[];
+} {
+  return {
+    compares: page.blocks.filter(
+      (block) => block.type === "source-compare",
+    ) as RawSourceCompareBlock[],
+    drills: page.blocks.filter(
+      (block) => block.type === "step-drill",
+    ) as RawStepDrillBlock[],
+    calcs: page.blocks.filter(
+      (block) => block.type === "calc-input",
+    ) as RawCalcInputBlock[],
+  };
+}
+
+export const ziliaofenxiEnhancementGroup: CheckGroup = {
+  prefix: "ZLX",
+  label: "资料分析内容增强",
+  checks: [
+    {
+      id: "ZLX-01",
+      name: "增强文件结构 / 目标块 / 插入 id 唯一",
+      run: () =>
+        zlxRun((ctx) => {
+          const problems: string[] = [];
+          let inserted = 0;
+          for (const entry of ctx.pages.values()) {
+            const blockIds = insertedBlockIds(entry.file);
+            const navIds = insertedNavIds(entry.file);
+            inserted += blockIds.length;
+            if (new Set(blockIds).size !== blockIds.length) {
+              problems.push(`${entry.pageId}: 插入 block id 重复`);
+            }
+            if (new Set(navIds).size !== navIds.length) {
+              problems.push(`${entry.pageId}: navInsert id 重复`);
+            }
+            for (const id of blockIds) {
+              if (!entry.page.blocks.some((block) => block.id === id)) {
+                problems.push(`${entry.pageId}: 插入块缺失 ${id}`);
+              }
+            }
+          }
+          return problems.length > 0
+            ? {
+                ok: false,
+                detail: `${problems.length} 项：${problems.slice(0, 8).join("；")}`,
+                repro: "npm run tutorial:enhance -- --tutorial ziliaofenxi --check",
+              }
+            : {
+                ok: true,
+                detail: `${ctx.pages.size} 页增强 / ${inserted} 个插入块`,
+              };
+        }),
+    },
+    {
+      id: "ZLX-02",
+      name: "sectionNav 目标全部存在（含新增）",
+      run: () =>
+        zlxRun((ctx) => {
+          const problems: string[] = [];
+          let items = 0;
+          for (const entry of ctx.pages.values()) {
+            // 与运行时同一套 sectionNav 映射：先应用 SECTION_NAV_OVERRIDES，
+            // 再检查目标块是否存在。不要直接拿页面原始 nav 比。
+            const effective =
+              loadTutorialPage(entry.pageId, ctx.contentDir) ?? entry.page;
+            const ids = new Set(effective.blocks.map((block) => block.id));
+            for (const item of effective.sectionNav?.items ?? []) {
+              items += 1;
+              if (!ids.has(item.targetBlockId)) {
+                problems.push(
+                  `${entry.pageId}: ${item.label} → ${item.targetBlockId} 不存在`,
+                );
+              }
+            }
+          }
+          return problems.length > 0
+            ? { ok: false, detail: problems.slice(0, 8).join("；") }
+            : { ok: true, detail: `${items} 个导航目标全部命中` };
+        }),
+    },
+    {
+      id: "ZLX-03",
+      name: "source-compare 引用可在增强前原文中逐字找到",
+      run: () =>
+        zlxRun((ctx) => {
+          const problems: string[] = [];
+          let quotes = 0;
+          for (const entry of ctx.pages.values()) {
+            const baseText = plainPageText(entry.base);
+            for (const compare of zlxAuthoredBlocks(entry.page).compares) {
+              const validation = validateSourceCompareBlock(compare);
+              for (const problem of validation) {
+                problems.push(`${entry.pageId}#${compare.id}: ${problem}`);
+              }
+              for (const quote of compare.quotes ?? []) {
+                quotes += 1;
+                const text = quotePlainText(quote.text);
+                if (text.length === 0) continue;
+                if (!baseText.includes(text)) {
+                  problems.push(
+                    `${entry.pageId}#${compare.id}: 引用无法在增强前原文找到：${text.slice(0, 32)}…`,
+                  );
+                }
+              }
+            }
+          }
+          return problems.length > 0
+            ? {
+                ok: false,
+                detail: `${problems.length} 项：${problems.slice(0, 6).join("；")}`,
+              }
+            : { ok: true, detail: `${quotes} 条引用逐字可查` };
+        }),
+    },
+    {
+      id: "ZLX-04",
+      name: "step-drill 结构 / 答案 / 解析合法",
+      run: () =>
+        zlxRun((ctx) => {
+          const problems: string[] = [];
+          let drills = 0;
+          for (const entry of ctx.pages.values()) {
+            for (const drill of zlxAuthoredBlocks(entry.page).drills) {
+              drills += 1;
+              for (const problem of validateStepDrillBlock(drill)) {
+                problems.push(`${entry.pageId}#${drill.id}: ${problem}`);
+              }
+            }
+          }
+          return problems.length > 0
+            ? {
+                ok: false,
+                detail: `${problems.length} 项：${problems.slice(0, 8).join("；")}`,
+              }
+            : { ok: true, detail: `${drills} 组分步推演合法` };
+        }),
+    },
+    {
+      id: "ZLX-05",
+      name: "calc-input 数值 / 容差 / 解析合法",
+      run: () =>
+        zlxRun((ctx) => {
+          const problems: string[] = [];
+          let calcs = 0;
+          for (const entry of ctx.pages.values()) {
+            for (const calc of zlxAuthoredBlocks(entry.page).calcs) {
+              calcs += 1;
+              for (const problem of validateCalcInputBlock(calc)) {
+                problems.push(`${entry.pageId}#${calc.id}: ${problem}`);
+              }
+            }
+          }
+          return problems.length > 0
+            ? {
+                ok: false,
+                detail: `${problems.length} 项：${problems.slice(0, 8).join("；")}`,
+              }
+            : { ok: true, detail: `${calcs} 道估算填空合法` };
+        }),
+    },
+    {
+      id: "ZLX-06",
+      name: "样板页覆盖：来源对照 / 分步推演 / 估算填空 / 选项诊断",
+      run: () =>
+        zlxRun((ctx) => {
+          const problems: string[] = [];
+          let compares = 0;
+          let drills = 0;
+          let calcs = 0;
+          let notedQuestions = 0;
+          for (const pageId of ZLX_PAGES) {
+            const entry = ctx.pages.get(pageId);
+            if (!entry) {
+              problems.push(`${pageId}: 缺少增强文件`);
+              continue;
+            }
+            const authored = zlxAuthoredBlocks(entry.page);
+            compares += authored.compares.length;
+            drills += authored.drills.length;
+            calcs += authored.calcs.length;
+            if (authored.compares.length === 0) {
+              problems.push(`${pageId}: 缺少 source-compare`);
+            }
+            if (authored.drills.length === 0) {
+              problems.push(`${pageId}: 缺少 step-drill`);
+            }
+            if (authored.calcs.length < 2) {
+              problems.push(`${pageId}: calc-input 少于 2 道`);
+            }
+            const questions = entry.page.blocks.filter((block) =>
+              isBlockOfType(block, "example-reveal"),
+            );
+            const noted = questions.filter(
+              (question) =>
+                (question.options?.length ?? 0) > 0 &&
+                question.options!.every((option) => hasOptionNote(option)),
+            );
+            notedQuestions += noted.length;
+            if (noted.length < 2) {
+              problems.push(`${pageId}: 完整选项诊断少于 2 题`);
+            }
+            for (const question of questions) {
+              const analysis = richTextToPlain(question.analysis);
+              if (analysis.length < ZLX_SHORT_ANALYSIS_CHARS) {
+                problems.push(
+                  `${pageId}#${question.id}: 解析 ${analysis.length} 字 < ${ZLX_SHORT_ANALYSIS_CHARS}`,
+                );
+              }
+            }
+            for (const block of [
+              ...authored.compares,
+              ...authored.drills,
+              ...authored.calcs,
+            ]) {
+              const text = richTextToPlain(block);
+              if (/(TODO|FIXME|占位|待补充|TEST-)/u.test(text)) {
+                problems.push(`${pageId}#${block.id}: 命中占位符`);
+              }
+            }
+          }
+          return problems.length > 0
+            ? {
+                ok: false,
+                detail: `${problems.length} 项：${problems.slice(0, 8).join("；")}`,
+              }
+            : {
+                ok: true,
+                detail: `4 页：${compares} 个来源对照 / ${drills} 组分步推演 / ${calcs} 道估算填空 / ${notedQuestions} 题完整选项诊断`,
+              };
+        }),
+    },
+    {
+      id: "ZLX-07",
+      name: "manifest counts / pages 哈希与磁盘一致",
+      run: () =>
+        zlxRun((ctx) => {
+          const problems: string[] = [];
+          const pages = ctx.pageFiles.map(
+            (file) =>
+              readJsonFile(
+                path.join(ctx.contentDir, "pages", file),
+              ) as RawPage,
+          );
+          const expected = aggregateTutorialCounts(pages);
+          const actual = ctx.manifest.counts;
+          if (!actual) {
+            problems.push("manifest.counts 缺失");
+          } else {
+            for (const [key, value] of Object.entries(expected) as Array<
+              [keyof TutorialCounts, number]
+            >) {
+              if (actual[key] !== value) {
+                problems.push(`${key}: manifest=${actual[key]} 磁盘=${value}`);
+              }
+            }
+          }
+          const hash = sha256Text(
+            ctx.pageFiles
+              .map(
+                (file) =>
+                  `${file}:${sha256Text(
+                    readFileSync(
+                      path.join(ctx.contentDir, "pages", file),
+                      "utf8",
+                    ),
+                  )}`,
+              )
+              .join("\n"),
+          );
+          if (ctx.manifest.hashes?.pages !== hash) {
+            problems.push("hashes.pages 与磁盘不一致（重新运行 tutorial:enhance）");
+          }
+          return problems.length > 0
+            ? {
+                ok: false,
+                detail: problems.slice(0, 8).join("；"),
+                repro: "npm run tutorial:enhance -- --tutorial ziliaofenxi",
+              }
+            : {
+                ok: true,
+                detail: `blocks=${expected.blocks} / questions=${expected.questions} / pages 哈希一致`,
+              };
+        }),
     },
   ],
 };

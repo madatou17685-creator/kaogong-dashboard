@@ -1,0 +1,681 @@
+{
+  "pageId": "yanyu-c3-p2",
+  "operations": [
+    {
+      "op": "pageUpdate",
+      "set": {
+        "intro": [
+          {
+            "text": "这一页解决“什么时候不选对策”：对象、针对性、能否解决问题，缺一不可。学完你能识别“形式对策”和“真好对策”，不再见对策就选。"
+          },
+          {
+            "text": "先看原稿的两条反套路，再用选项归类和分步推演练“对象 + 对策内容”的匹配。"
+          }
+        ]
+      }
+    },
+    {
+      "op": "insertAfter",
+      "blockId": "yanyu-c3-p2-b2",
+      "blocks": [
+        {
+          "id": "yanyu-c3-p2-sc01",
+          "type": "source-compare",
+          "title": "原稿：什么时候可以不选对策",
+          "quotes": [
+            {
+              "sourceName": "张弓·第 3 箭",
+              "sourceKind": "primary",
+              "page": 18,
+              "text": "文段不是对策类文段，即既没有问题，也没有对策。",
+              "note": "第一种反套路：不要硬选对策。"
+            },
+            {
+              "sourceName": "张弓·第 3 箭",
+              "sourceKind": "primary",
+              "page": 18,
+              "text": "文段出现了问题，但是选项中没有好的对策。",
+              "note": "第二种反套路：没有好对策，退而选问题。"
+            }
+          ],
+          "ourReading": [
+            [
+              {
+                "text": "本站把“好对策”拆成三条判断：对象匹配、针对核心问题、能解决问题。三条都满足才优先选。"
+              }
+            ],
+            [
+              {
+                "text": "只有“需要 / 应该”这类形式词、但对象或主题词不对的选项，是“形式对策”，要排在真好对策之后。"
+              }
+            ]
+          ],
+          "difference": [
+            [
+              {
+                "text": "原稿列出“什么时候不选对策”；本站补了“好对策”的三条判断标准和选项归类练习。"
+              }
+            ]
+          ],
+          "sourceBlockId": "yanyu-c3-p2-pdf-02"
+        },
+        {
+          "id": "yanyu-c3-p2-deep01",
+          "type": "prose",
+          "title": "再深一层：好对策的三条标准",
+          "paragraphs": [
+            [
+              {
+                "text": "好对策不是“带对策词”的选项，而是同时满足三条：对象匹配、针对核心问题、能解决问题。"
+              }
+            ],
+            [
+              {
+                "text": "对象不对，说得再对也不能选；没有好对策时，才退而选问题。"
+              }
+            ],
+            [
+              {
+                "text": "标题题里的对策还要能覆盖全文，不能只覆盖一个分述点。"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "yanyu-c3-p2-tbl01",
+          "type": "table",
+          "title": "对策项择优：四类选项怎么排",
+          "columns": [
+            "选项类型",
+            "特征",
+            "处理"
+          ],
+          "rows": [
+            [
+              {
+                "content": "好对策"
+              },
+              {
+                "content": "对象匹配 + 针对核心问题 + 能解决"
+              },
+              {
+                "content": "优先选"
+              }
+            ],
+            [
+              {
+                "content": "形式对策"
+              },
+              {
+                "content": "有“需要 / 应该”但缺对象或主题词"
+              },
+              {
+                "content": "次选"
+              }
+            ],
+            [
+              {
+                "content": "问题项"
+              },
+              {
+                "content": "只复述问题，没有对策"
+              },
+              {
+                "content": "没有好对策时才选"
+              }
+            ],
+            [
+              {
+                "content": "意义 / 背景 / 例子"
+              },
+              {
+                "content": "讲好处、背景、例子"
+              },
+              {
+                "content": "通常非重点"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "op": "insertBefore",
+      "blockId": "yanyu-c3-p2-q01",
+      "blocks": [
+        {
+          "id": "yanyu-c3-p2-ps01",
+          "type": "argument-structure",
+          "roleSet": "passage",
+          "title": "句间拆解：适老化改造的总对策与分述",
+          "prompt": "给每句话标角色：引出话题、对策、并列分述。",
+          "segments": [
+            {
+              "id": "s1",
+              "text": "要推动老旧小区的适老化改造和无障碍环境建设，关键是提升整个社会对适老化改造的思想认识，实现适老化改造特别是居家适老化改造“心理无障碍”。",
+              "role": "topic"
+            },
+            {
+              "id": "s2",
+              "text": "要多渠道、全方位宣传引导居家适老化改造的政策与价值，转变老人、子女和社会对居家适老化改造的认知；",
+              "role": "solution"
+            },
+            {
+              "id": "s3",
+              "text": "同时，要通过养老服务中心、居家养老服务中心等载体，打造居家适老化改造样板房，强化直观感受，转变老人的传统观念，让老人逐步形成“为养老服务买单”、让子女形成更加关注父母居家养老环境的社会意识，提升适老化改造的家庭主观能动性。",
+              "role": "parallel"
+            }
+          ],
+          "explanation": [
+            [
+              {
+                "text": "第 1 句提出总对策“实现心理无障碍”；第 2、3 句用“要……同时……”并列展开宣传引导和样板房体验。选项要覆盖总对策，不能只抓一个分述。"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "op": "insertAfter",
+      "blockId": "yanyu-c3-p2-q01",
+      "blocks": [
+        {
+          "id": "yanyu-c3-p2-sd01",
+          "type": "step-drill",
+          "title": "选项择优 4 步：判类型 → 对象 → 内容 → 反套路",
+          "intro": [
+            [
+              {
+                "text": "先判断是不是对策类文段，再确认对象和对策内容，最后处理“没有好对策”的反套路。"
+              }
+            ]
+          ],
+          "steps": [
+            {
+              "id": "s1",
+              "prompt": "例 5（适老化改造）是不是对策类文段？",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "是，有问题也有对策"
+                },
+                {
+                  "key": "B",
+                  "text": "只有问题"
+                },
+                {
+                  "key": "C",
+                  "text": "只有例子"
+                },
+                {
+                  "key": "D",
+                  "text": "并列分述"
+                }
+              ],
+              "answer": "A",
+              "explanation": [
+                [
+                  {
+                    "text": "文段提出“心理无障碍”的问题与总对策，随后用两个分述展开，属于对策类文段。"
+                  }
+                ]
+              ]
+            },
+            {
+              "id": "s2",
+              "prompt": "例 5 的对策对象是什么？",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "老旧小区适老化改造"
+                },
+                {
+                  "key": "B",
+                  "text": "养老服务企业"
+                },
+                {
+                  "key": "C",
+                  "text": "子女"
+                },
+                {
+                  "key": "D",
+                  "text": "政府"
+                }
+              ],
+              "answer": "A",
+              "explanation": [
+                [
+                  {
+                    "text": "整段围绕“老旧小区 / 居家适老化改造”展开，对象不是企业、子女或政府。"
+                  }
+                ]
+              ]
+            },
+            {
+              "id": "s3",
+              "prompt": "四个选项里，哪个“对象 + 对策内容”都匹配？",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "平衡主体利益，因地制宜推动适老化改造",
+                  "note": "文段未提及。"
+                },
+                {
+                  "key": "B",
+                  "text": "统筹各方资源，激活适老化改造的多元力量",
+                  "note": "缺“心理无障碍”。"
+                },
+                {
+                  "key": "C",
+                  "text": "补位标准规范，提升适老化改造的品质与效率",
+                  "note": "文段未提及。"
+                },
+                {
+                  "key": "D",
+                  "text": "加强宣传引导，做到适老化改造“心理无障碍”",
+                  "note": "对象和总对策都在。"
+                }
+              ],
+              "answer": "D",
+              "explanation": [
+                [
+                  {
+                    "text": "D 既保留对象“适老化改造”，又落到总对策“心理无障碍”，是真好对策。"
+                  }
+                ]
+              ]
+            },
+            {
+              "id": "s4",
+              "prompt": "例 8（新农人）为什么最后选了一个“问题项”？",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "文段不是对策类"
+                },
+                {
+                  "key": "B",
+                  "text": "有问题，但没有好对策"
+                },
+                {
+                  "key": "C",
+                  "text": "对策对象不对"
+                },
+                {
+                  "key": "D",
+                  "text": "对策太宏观"
+                }
+              ],
+              "answer": "B",
+              "explanation": [
+                [
+                  {
+                    "text": "文段指出新农人“回得去但融不进”的问题，选项里没有有针对性的好对策，所以退而选问题。"
+                  }
+                ]
+              ]
+            }
+          ],
+          "summary": [
+            [
+              {
+                "text": "好对策三条：对象匹配、针对核心问题、能解决问题；没有好对策才选问题。"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "op": "insertAfter",
+      "blockId": "yanyu-c3-p2-q07",
+      "blocks": [
+        {
+          "id": "yanyu-c3-p2-sort01",
+          "type": "argument-sort",
+          "title": "对策诊断：把 8 个选项放进 4 类",
+          "prompt": "判断它是好对策、形式对策、问题项，还是例子/背景项。",
+          "buckets": [
+            {
+              "id": "good",
+              "label": "好对策",
+              "tone": "positive"
+            },
+            {
+              "id": "formal",
+              "label": "形式对策",
+              "tone": "neutral"
+            },
+            {
+              "id": "problem",
+              "label": "问题项",
+              "tone": "negative"
+            },
+            {
+              "id": "background",
+              "label": "例子/背景",
+              "tone": "neutral"
+            }
+          ],
+          "items": [
+            {
+              "id": "i1",
+              "text": "加强宣传引导，做到适老化改造“心理无障碍”",
+              "bucket": "good",
+              "note": "对象 + 核心对策都在。"
+            },
+            {
+              "id": "i2",
+              "text": "如何强化烈士纪念设施教育作用",
+              "bucket": "good",
+              "note": "对象 + 教育作用。"
+            },
+            {
+              "id": "i3",
+              "text": "让“质检报告”经得起质检",
+              "bucket": "good",
+              "note": "对象 + 监管方向。"
+            },
+            {
+              "id": "i4",
+              "text": "统筹各方资源，激活适老化改造的多元力量",
+              "bucket": "formal",
+              "note": "有对策形式，但缺“心理无障碍”这一核心。"
+            },
+            {
+              "id": "i5",
+              "text": "如何利用科技手段加强烈士纪念设施建设",
+              "bucket": "background",
+              "note": "科技手段是例子，非真正对策。"
+            },
+            {
+              "id": "i6",
+              "text": "真伪难辨的“质检报告”",
+              "bucket": "problem",
+              "note": "停在问题。"
+            },
+            {
+              "id": "i7",
+              "text": "新农人，回得去并不等于融得进",
+              "bucket": "problem",
+              "note": "没有好对策时，问题项可作答案。"
+            },
+            {
+              "id": "i8",
+              "text": "新农人具备新理念，掌握新技术",
+              "bucket": "background",
+              "note": "转折前背景，非重点。"
+            }
+          ],
+          "explanation": [
+            [
+              {
+                "text": "好对策必须同时满足对象、针对性、能解决问题；只有形式词、缺对象或主题词的是形式对策；问题项在没有好对策时才选；例子和背景通常非重点。"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "op": "update",
+      "blockId": "yanyu-c3-p2-q01",
+      "set": {
+        "source": "例 5（2023 国考）· 原稿 p.16",
+        "hintTerms": {
+          "stem": [
+            "关键是",
+            "同时"
+          ]
+        },
+        "analysis": [
+          [
+            {
+              "text": "文段先提出“关键是提升思想认识、实现心理无障碍”，再分述宣传引导与样板房体验。"
+            }
+          ],
+          [
+            {
+              "text": "A/C 无中生有，B 丢主题词；D 是对策句的概括。"
+            }
+          ],
+          [
+            {
+              "text": "考场路径：",
+              "style": "strong"
+            },
+            {
+              "text": "先抓总对策“实现心理无障碍”，再看两个分述（宣传引导 / 样板房），D 同时保留对象和核心对策。"
+            }
+          ]
+        ]
+      }
+    },
+    {
+      "op": "update",
+      "blockId": "yanyu-c3-p2-q02",
+      "set": {
+        "source": "例 6（2023 广东）· 原稿 p.17"
+      }
+    },
+    {
+      "op": "update",
+      "blockId": "yanyu-c3-p2-q03",
+      "set": {
+        "source": "例 7（2023 湖北选调）· 原稿 p.17"
+      }
+    },
+    {
+      "op": "update",
+      "blockId": "yanyu-c3-p2-q04",
+      "set": {
+        "source": "例 8（2024 重庆）· 原稿 p.18",
+        "hintTerms": {
+          "stem": [
+            "但现实中"
+          ]
+        },
+        "analysis": [
+          [
+            {
+              "text": "文段转折在“但现实中”：新农人物理返乡，却难以融入社会网络与产业网络。"
+            }
+          ],
+          [
+            {
+              "text": "B 加戏，C/D 停在转折前；A 是对转折后问题的概括。"
+            }
+          ],
+          [
+            {
+              "text": "考场路径：",
+              "style": "strong"
+            },
+            {
+              "text": "转折后“但现实中”指出融入难；选项里没有有针对性的好对策，所以退而选问题 A。"
+            }
+          ]
+        ]
+      }
+    },
+    {
+      "op": "update",
+      "blockId": "yanyu-c3-p2-q05",
+      "set": {
+        "source": "例 9（2024 黑龙江人民警察）· 原稿 p.18"
+      }
+    },
+    {
+      "op": "update",
+      "blockId": "yanyu-c3-p2-q06",
+      "set": {
+        "source": "例 10（2025 国考）· 原稿 p.19"
+      }
+    },
+    {
+      "op": "update",
+      "blockId": "yanyu-c3-p2-q07",
+      "set": {
+        "source": "例 11（2024 国考）· 原稿 p.19"
+      }
+    },
+    {
+      "op": "insertAfter",
+      "blockId": "yanyu-c3-p2-s03-kp",
+      "blocks": [
+        {
+          "id": "yanyu-c3-p2-cg01",
+          "type": "card-grid",
+          "title": "第 3 箭方法地图",
+          "columns": 2,
+          "cards": [
+            {
+              "id": "modes",
+              "title": "三种模式",
+              "points": [
+                [
+                  {
+                    "text": "直接对策"
+                  }
+                ],
+                [
+                  {
+                    "text": "间接对策（反面假设）"
+                  }
+                ],
+                [
+                  {
+                    "text": "问题反推"
+                  }
+                ]
+              ]
+            },
+            {
+              "id": "priority",
+              "title": "对策优先",
+              "points": [
+                [
+                  {
+                    "text": "对策 > 问题"
+                  }
+                ],
+                [
+                  {
+                    "text": "对策 > 意义 / 解释 / 原因"
+                  }
+                ]
+              ]
+            },
+            {
+              "id": "object",
+              "title": "对象匹配",
+              "points": [
+                [
+                  {
+                    "text": "谁去做"
+                  }
+                ],
+                [
+                  {
+                    "text": "为了谁做"
+                  }
+                ]
+              ]
+            },
+            {
+              "id": "counter",
+              "title": "反套路",
+              "points": [
+                [
+                  {
+                    "text": "不是对策类，不硬选"
+                  }
+                ],
+                [
+                  {
+                    "text": "没有好对策，才选问题"
+                  }
+                ]
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "op": "insertBefore",
+      "blockId": "yanyu-c3-p2-b6",
+      "blocks": [
+        {
+          "id": "yanyu-c3-p2-one01",
+          "type": "callout",
+          "variant": "note",
+          "title": "只记一句话",
+          "content": [
+            [
+              {
+                "text": "没有好对策，才退而选问题。",
+                "style": "strong"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "op": "navInsert",
+      "after": "nav-choose",
+      "item": {
+        "id": "nav-source",
+        "label": "来源对照",
+        "targetBlockId": "yanyu-c3-p2-sc01"
+      }
+    },
+    {
+      "op": "navInsert",
+      "after": "nav-source",
+      "item": {
+        "id": "nav-table",
+        "label": "择优表",
+        "targetBlockId": "yanyu-c3-p2-tbl01"
+      }
+    },
+    {
+      "op": "navInsert",
+      "after": "nav-q5",
+      "item": {
+        "id": "nav-ps",
+        "label": "句间拆解",
+        "targetBlockId": "yanyu-c3-p2-ps01"
+      }
+    },
+    {
+      "op": "navInsert",
+      "after": "nav-ps",
+      "item": {
+        "id": "nav-drill",
+        "label": "4 步择优",
+        "targetBlockId": "yanyu-c3-p2-sd01"
+      }
+    },
+    {
+      "op": "navInsert",
+      "after": "nav-drill",
+      "item": {
+        "id": "nav-sort",
+        "label": "选项诊断",
+        "targetBlockId": "yanyu-c3-p2-sort01"
+      }
+    },
+    {
+      "op": "navInsert",
+      "after": "nav-summary",
+      "item": {
+        "id": "nav-map",
+        "label": "第 3 箭地图",
+        "targetBlockId": "yanyu-c3-p2-cg01"
+      }
+    }
+  ]
+}

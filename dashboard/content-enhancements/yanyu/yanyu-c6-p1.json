@@ -1,0 +1,452 @@
+{
+  "pageId": "yanyu-c6-p1",
+  "operations": [
+    {
+      "op": "pageUpdate",
+      "set": {
+        "intro": [
+          {
+            "text": "这一页解决“语句填空”：话题一致、衔接得当。学完你能按横线位置判断答案取法：结尾总结或提对策，开头概括后文，中间承上启下。"
+          },
+          {
+            "text": "先看原稿的三种位置，再用句间拆解和 4 步推演练习“承上启下”。"
+          }
+        ]
+      }
+    },
+    {
+      "op": "insertAfter",
+      "blockId": "yanyu-c6-p1-b3",
+      "blocks": [
+        {
+          "id": "yanyu-c6-p1-sc01",
+          "type": "source-compare",
+          "title": "原稿怎么定义“语句填空”",
+          "quotes": [
+            {
+              "sourceName": "张弓·第 6 箭",
+              "sourceKind": "primary",
+              "page": 33,
+              "text": "理论要点：话题一致、衔接得当。",
+              "note": "语句填空的两条总原则。"
+            },
+            {
+              "sourceName": "张弓·第 6 箭",
+              "sourceKind": "primary",
+              "page": 33,
+              "text": "横线在中间：承上启下最优；只侧重承上、只侧重启下为次选。",
+              "note": "中间位置的择优顺序。"
+            }
+          ],
+          "ourReading": [
+            [
+              {
+                "text": "本站把三种位置拆成三套取法：结尾先看前文有没有问题（有就提对策），开头优先概括后文，中间优先承上启下。"
+              }
+            ],
+            [
+              {
+                "text": "不是只看横线本身，而是看横线所在的完整句子；横线是分句时重句内衔接，是完整语句时重句间话题。"
+              }
+            ]
+          ],
+          "difference": [
+            [
+              {
+                "text": "原稿给总原则和三种位置；本站补了每种位置的“优先/次选”判断和例题演示。"
+              }
+            ]
+          ],
+          "sourceBlockId": "yanyu-c6-p1-pdf-01"
+        },
+        {
+          "id": "yanyu-c6-p1-deep01",
+          "type": "prose",
+          "title": "再深一层：横线位置决定答案取法",
+          "paragraphs": [
+            [
+              {
+                "text": "横线在结尾：先看前文有没有问题。有问题就提对策；没有问题就总结前文。"
+              }
+            ],
+            [
+              {
+                "text": "横线在开头：优先找能概括后文的选项；没有概括项时，才选话题引入。"
+              }
+            ],
+            [
+              {
+                "text": "横线在中间：承上启下最优；只承上或只启下是次选，除非另一个选项明显更差。"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "yanyu-c6-p1-tbl01",
+          "type": "table",
+          "title": "横线三种位置：优先与次选",
+          "columns": [
+            "位置",
+            "优先取法",
+            "次选"
+          ],
+          "rows": [
+            [
+              {
+                "content": "结尾"
+              },
+              {
+                "content": "总结前文；前文有问题时提对策"
+              },
+              {
+                "content": "只重复前文"
+              }
+            ],
+            [
+              {
+                "content": "开头"
+              },
+              {
+                "content": "概括后文"
+              },
+              {
+                "content": "话题引入"
+              }
+            ],
+            [
+              {
+                "content": "中间"
+              },
+              {
+                "content": "承上启下"
+              },
+              {
+                "content": "只承上 / 只启下"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "op": "insertBefore",
+      "blockId": "yanyu-c6-p1-q01",
+      "blocks": [
+        {
+          "id": "yanyu-c6-p1-ps01",
+          "type": "argument-structure",
+          "roleSet": "passage",
+          "title": "句间拆解：农村生态文明的总起句",
+          "prompt": "给每句话标角色：引出话题、并列分述、结论。",
+          "segments": [
+            {
+              "id": "s1",
+              "text": "农村生态文明建设，________。",
+              "role": "topic"
+            },
+            {
+              "id": "s2",
+              "text": "一是必须加速由高耗能、高污染、粗放型农业生产方式向清洁循环集约型农业发展方式转变，加强农业科技研发与推广应用，建立全产业链绿色化农业发展模式。",
+              "role": "parallel"
+            },
+            {
+              "id": "s3",
+              "text": "二是促进农业资源循环利用，积极推进农业清洁生产，提高禽畜养殖废弃物资源化利用。",
+              "role": "parallel"
+            }
+          ],
+          "explanation": [
+            [
+              {
+                "text": "横线在开头，后文用“一是……二是……”并列展开：绿色化农业发展模式 + 农业资源循环利用。横线要概括这两条，主题词是“绿色循环农业”。"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "op": "insertAfter",
+      "blockId": "yanyu-c6-p1-q01",
+      "blocks": [
+        {
+          "id": "yanyu-c6-p1-sd01",
+          "type": "step-drill",
+          "title": "语句填空 4 步：位置 → 话题 → 承上启下 → 择优",
+          "intro": [
+            [
+              {
+                "text": "四道题分别练：开头概括后文、中间承上启下、后文线索、前后呼应。"
+              }
+            ]
+          ],
+          "steps": [
+            {
+              "id": "s1",
+              "prompt": "例 1（农村生态文明）的横线在开头，应该怎么选？",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "总结前文"
+                },
+                {
+                  "key": "B",
+                  "text": "概括后文"
+                },
+                {
+                  "key": "C",
+                  "text": "只承上"
+                },
+                {
+                  "key": "D",
+                  "text": "只启下"
+                }
+              ],
+              "answer": "B",
+              "explanation": [
+                [
+                  {
+                    "text": "横线在开头，后文是“一是……二是……”两条具体做法，横线要概括后文。"
+                  }
+                ]
+              ]
+            },
+            {
+              "id": "s2",
+              "prompt": "例 2（钻石雨）横线在中间，最优选项是？",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "想在地球上见到“钻石雨”是不可能的"
+                },
+                {
+                  "key": "B",
+                  "text": "下“钻石雨”和地球上空下雨在本质上不同"
+                },
+                {
+                  "key": "C",
+                  "text": "钻石雨是一种化学变化"
+                },
+                {
+                  "key": "D",
+                  "text": "地球上的雨是物理变化"
+                }
+              ],
+              "answer": "B",
+              "explanation": [
+                [
+                  {
+                    "text": "上文说下雨是物理变化，下文说钻石雨是化学变化；B 同时承上启下。C/D 只承接一边。"
+                  }
+                ]
+              ]
+            },
+            {
+              "id": "s3",
+              "prompt": "例 3（立案登记制）横线后“只有符合立案标准……”提示横线应选？",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "推行立案登记制并不意味着“是案就立”"
+                },
+                {
+                  "key": "B",
+                  "text": "不能将“立案难”与司法公正简单关联"
+                },
+                {
+                  "key": "C",
+                  "text": "明确立案标准才能保障当事人合法权益"
+                },
+                {
+                  "key": "D",
+                  "text": "应正确理解司法资源的有限性"
+                }
+              ],
+              "answer": "C",
+              "explanation": [
+                [
+                  {
+                    "text": "后文“只有符合立案标准，这种权利才能通过法院诉讼得以实现”直接对应 C。"
+                  }
+                ]
+              ]
+            },
+            {
+              "id": "s4",
+              "prompt": "例 4（工业品下乡）横线前“不能糊弄消费者”、后文“按实际需求设计产品”，最优选项是？",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "要深入调研农村消费群体"
+                },
+                {
+                  "key": "B",
+                  "text": "高品质满足农村地区消费者实际需求才是硬道理"
+                },
+                {
+                  "key": "C",
+                  "text": "要激发家电企业的积极性"
+                },
+                {
+                  "key": "D",
+                  "text": "要用好工业品下乡政策"
+                }
+              ],
+              "answer": "B",
+              "explanation": [
+                [
+                  {
+                    "text": "A 只对应后文调研；C/D 无关或笼统；B 同时接住“不能糊弄”和“实际需求”。"
+                  }
+                ]
+              ]
+            }
+          ],
+          "summary": [
+            [
+              {
+                "text": "横线在开头概括后文，在中间承上启下，在结尾总结或提对策。"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "op": "update",
+      "blockId": "yanyu-c6-p1-q01",
+      "set": {
+        "source": "例 1（2023 广东）· 原稿 p.33",
+        "hintTerms": {
+          "stem": [
+            "绿色循环"
+          ]
+        },
+        "analysis": [
+          [
+            {
+              "text": "横线在开头，要概括后文：一是绿色化农业发展模式，二是农业资源循环利用。"
+            }
+          ],
+          [
+            {
+              "text": "A/C/D 都丢主题词或无关；B 是对后文的总起。"
+            }
+          ],
+          [
+            {
+              "text": "考场路径：",
+              "style": "strong"
+            },
+            {
+              "text": "先看横线位置（开头），再找后文两条的共同主题词“绿色循环农业”。"
+            }
+          ]
+        ]
+      }
+    },
+    {
+      "op": "update",
+      "blockId": "yanyu-c6-p1-q02",
+      "set": {
+        "source": "例 2（2024 辽宁）· 原稿 p.33"
+      }
+    },
+    {
+      "op": "update",
+      "blockId": "yanyu-c6-p1-q03",
+      "set": {
+        "source": "例 3（2023 国考）· 原稿 p.34",
+        "hintTerms": {
+          "stem": [
+            "立案标准"
+          ]
+        }
+      }
+    },
+    {
+      "op": "update",
+      "blockId": "yanyu-c6-p1-q04",
+      "set": {
+        "source": "例 4（2024 山东）· 原稿 p.34",
+        "analysis": [
+          [
+            {
+              "text": "横线在中间：上文强调不能糊弄消费者，下文举例说明按农村实际需求设计产品。"
+            }
+          ],
+          [
+            {
+              "text": "A 只启下；B 同时承上启下。"
+            }
+          ],
+          [
+            {
+              "text": "考场路径：",
+              "style": "strong"
+            },
+            {
+              "text": "横线前是“不能糊弄”，横线后是“按需求设计”，B 同时接住两边。"
+            }
+          ]
+        ]
+      }
+    },
+    {
+      "op": "insertBefore",
+      "blockId": "yanyu-c6-p1-b6",
+      "blocks": [
+        {
+          "id": "yanyu-c6-p1-one01",
+          "type": "callout",
+          "variant": "note",
+          "title": "只记一句话",
+          "content": [
+            [
+              {
+                "text": "横线在开头概括后文，在中间承上启下，在结尾总结或提对策。",
+                "style": "strong"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "op": "navInsert",
+      "after": "nav-pos",
+      "item": {
+        "id": "nav-source",
+        "label": "来源对照",
+        "targetBlockId": "yanyu-c6-p1-sc01"
+      }
+    },
+    {
+      "op": "navInsert",
+      "after": "nav-source",
+      "item": {
+        "id": "nav-table",
+        "label": "三种位置",
+        "targetBlockId": "yanyu-c6-p1-tbl01"
+      }
+    },
+    {
+      "op": "navInsert",
+      "after": "nav-q1",
+      "item": {
+        "id": "nav-ps",
+        "label": "句间拆解",
+        "targetBlockId": "yanyu-c6-p1-ps01"
+      }
+    },
+    {
+      "op": "navInsert",
+      "after": "nav-ps",
+      "item": {
+        "id": "nav-drill",
+        "label": "填空 4 步",
+        "targetBlockId": "yanyu-c6-p1-sd01"
+      }
+    }
+  ]
+}

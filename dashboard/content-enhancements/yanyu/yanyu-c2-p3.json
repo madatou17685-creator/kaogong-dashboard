@@ -1,0 +1,564 @@
+{
+  "pageId": "yanyu-c2-p3",
+  "operations": [
+    {
+      "op": "pageUpdate",
+      "set": {
+        "intro": [
+          {
+            "text": "这一页把前两箭串起来：找重点、数并列点、保主题词、对比择优。学完你能按固定顺序处理综合题，不再东看一眼西看一眼。"
+          },
+          {
+            "text": "先用一张问法表确认题目要什么，再用句间拆解和 4 步推演把顺序走一遍。"
+          }
+        ]
+      }
+    },
+    {
+      "op": "insertAfter",
+      "blockId": "yanyu-c2-p3-b2",
+      "blocks": [
+        {
+          "id": "yanyu-c2-p3-sc01",
+          "type": "source-compare",
+          "title": "原稿对“例子”的两条补充",
+          "quotes": [
+            {
+              "sourceName": "张弓·第 2 箭",
+              "sourceKind": "primary",
+              "page": 12,
+              "text": "例子一般是完成时态，对策一般并非例子。",
+              "note": "用“完成 / 未完成”区分例子和对策。"
+            },
+            {
+              "sourceName": "张弓·第 2 箭",
+              "sourceKind": "primary",
+              "page": 13,
+              "text": "例子（解释说明）并非完全无用，纠结时可以辅助理解观点。",
+              "note": "例子不能作答案，但能帮你校验观点。"
+            }
+          ],
+          "ourReading": [
+            [
+              {
+                "text": "本站把综合页的检查顺序固定成三条线：先判结构（总分 / 分总 / 并列 / 对策），再提主题词，最后看选项覆盖。"
+              }
+            ],
+            [
+              {
+                "text": "并列文段先数点；标题题先保主题词；例子题先找观点句。三条线不要混。"
+              }
+            ]
+          ],
+          "difference": [
+            [
+              {
+                "text": "原稿给的是单点技巧；本站把它们合成一张综合题检查清单。"
+              }
+            ]
+          ],
+          "sourceBlockId": "yanyu-c2-p3-pdf-01"
+        },
+        {
+          "id": "yanyu-c2-p3-deep01",
+          "type": "prose",
+          "title": "再深一层：综合页的检查顺序",
+          "paragraphs": [
+            [
+              {
+                "text": "综合页不再教新方法，只练顺序：先判结构（总分 / 分总 / 并列 / 对策），再提主题词，最后看选项覆盖。"
+              }
+            ],
+            [
+              {
+                "text": "并列文段先数点；标题题先保主题词；例子题先找观点句。三条线不要混。"
+              }
+            ],
+            [
+              {
+                "text": "如果两个选项都像，回看文段的落脚句，而不是回看例子。"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "yanyu-c2-p3-tbl01",
+          "type": "table",
+          "title": "中心理解常见问法与选项特征",
+          "columns": [
+            "问法",
+            "答案长什么样",
+            "常见干扰"
+          ],
+          "rows": [
+            [
+              {
+                "content": "主要说明 / 意在强调"
+              },
+              {
+                "content": "中心句的同义替换"
+              },
+              {
+                "content": "例子 / 背景 / 片面"
+              }
+            ],
+            [
+              {
+                "content": "这段文字的中心句是"
+              },
+              {
+                "content": "直接找中心句"
+              },
+              {
+                "content": "转折前 / 结论前"
+              }
+            ],
+            [
+              {
+                "content": "最适合做标题"
+              },
+              {
+                "content": "主题词 + 覆盖全文"
+              },
+              {
+                "content": "只覆盖例子 / 范围过大"
+              }
+            ],
+            [
+              {
+                "content": "作者可能赞同"
+              },
+              {
+                "content": "作者态度 / 结论"
+              },
+              {
+                "content": "无关对策 / 与文意相悖"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "op": "insertBefore",
+      "blockId": "yanyu-c2-p3-q01",
+      "blocks": [
+        {
+          "id": "yanyu-c2-p3-ps01",
+          "type": "argument-structure",
+          "roleSet": "passage",
+          "title": "句间拆解：近代上海的两个原因",
+          "prompt": "给每句话标角色：引出话题、解释说明、结论、并列分述。",
+          "segments": [
+            {
+              "id": "s1",
+              "text": "近代上海不光是中国特大城市，还是外国人居住比例最高的城市。",
+              "role": "topic"
+            },
+            {
+              "id": "s2",
+              "text": "人口规模越大，人们互动、交流机会便越多。在市场经济作用下，这必然导致分工细密、技术革新与产品升级。",
+              "role": "explanation"
+            },
+            {
+              "id": "s3",
+              "text": "创造与创新的增长速率通常高于人口增长速率。",
+              "role": "conclusion"
+            },
+            {
+              "id": "s4",
+              "text": "城市人口异质程度越高，不同文化之间的差异越大，相互取长补短概率越高，创新速率越大。",
+              "role": "parallel"
+            }
+          ],
+          "explanation": [
+            [
+              {
+                "text": "第 1 句引出对象“近代上海”；第 2、3 句讲人口规模带来创新；第 4 句讲人口异质带来创新。两个原因并列，选项必须同时覆盖，只讲一个就是片面。"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "op": "insertAfter",
+      "blockId": "yanyu-c2-p3-q06",
+      "blocks": [
+        {
+          "id": "yanyu-c2-p3-sd01",
+          "type": "step-drill",
+          "title": "综合自测 4 步：结构 → 主题词 → 对策 → 尾句",
+          "intro": [
+            [
+              {
+                "text": "四道题分别练：并列数点、标题主题词、对策落脚、尾句同义替换。"
+              }
+            ]
+          ],
+          "steps": [
+            {
+              "id": "s1",
+              "prompt": "例 8（近代上海）的行文结构是哪一种？",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "总分"
+                },
+                {
+                  "key": "B",
+                  "text": "并列"
+                },
+                {
+                  "key": "C",
+                  "text": "问题 → 对策"
+                },
+                {
+                  "key": "D",
+                  "text": "转折"
+                }
+              ],
+              "answer": "B",
+              "explanation": [
+                [
+                  {
+                    "text": "人口规模与人口异质是两个并列原因，文段没有明显主次。"
+                  }
+                ]
+              ]
+            },
+            {
+              "id": "s2",
+              "prompt": "例 9（长三角知识产权）的标题必须保留哪两个主题词？",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "长三角 + 知识产权"
+                },
+                {
+                  "key": "B",
+                  "text": "知识产权 + 高质量发展"
+                },
+                {
+                  "key": "C",
+                  "text": "长三角 + 产业优势"
+                },
+                {
+                  "key": "D",
+                  "text": "企业 + 前景"
+                }
+              ],
+              "answer": "A",
+              "explanation": [
+                [
+                  {
+                    "text": "文段对象是长三角，核心话题是知识产权全链条发展；A 同时保留两个主题词。"
+                  }
+                ]
+              ]
+            },
+            {
+              "id": "s3",
+              "prompt": "例 12（传统旅游）的尾句对策指向什么？",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "旅游市场及游客需求多样化"
+                },
+                {
+                  "key": "B",
+                  "text": "传统旅游的价值有待挖掘"
+                },
+                {
+                  "key": "C",
+                  "text": "城市服务升级优化"
+                },
+                {
+                  "key": "D",
+                  "text": "开发旅游消费新业态"
+                }
+              ],
+              "answer": "C",
+              "explanation": [
+                [
+                  {
+                    "text": "尾句落到“城市服务治理整体提升”，对应“新的旅游需求推动城市服务升级优化”。"
+                  }
+                ]
+              ]
+            },
+            {
+              "id": "s4",
+              "prompt": "例 10（古典名画）的尾句对策是什么？",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "绘画是诗歌和舞蹈传承的重要载体"
+                },
+                {
+                  "key": "B",
+                  "text": "不同艺术门类的跨界融合由来已久"
+                },
+                {
+                  "key": "C",
+                  "text": "古典名画可以借助跨界融合重焕生机"
+                },
+                {
+                  "key": "D",
+                  "text": "打破形式壁垒是艺术创新的重要手段"
+                }
+              ],
+              "answer": "C",
+              "explanation": [
+                [
+                  {
+                    "text": "尾句“名画想要真正‘活’化，还需要借助跨界融合”是对策，C 是它的同义替换。"
+                  }
+                ]
+              ]
+            }
+          ],
+          "summary": [
+            [
+              {
+                "text": "综合题顺序：先结构，再主题词，再对策，最后看尾句同义替换。"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "op": "update",
+      "blockId": "yanyu-c2-p3-q01",
+      "set": {
+        "source": "例 8（2023 上海）· 原稿 p.12",
+        "hintTerms": {
+          "stem": [
+            "人口规模",
+            "人口异质"
+          ]
+        },
+        "analysis": [
+          [
+            {
+              "text": "文段以近代上海引出，随后并列讲两个机制：人口规模带来分工/技术革新，人口异质带来文化互补/创新。"
+            }
+          ],
+          [
+            {
+              "text": "B/C 各只覆盖一半；A 是背景；D 同时覆盖两个原因。"
+            }
+          ],
+          [
+            {
+              "text": "考场路径：",
+              "style": "strong"
+            },
+            {
+              "text": "先数并列点（人口规模 / 人口异质），再确认对象“近代上海”，最后选覆盖两点的 D。"
+            }
+          ]
+        ]
+      }
+    },
+    {
+      "op": "update",
+      "blockId": "yanyu-c2-p3-q02",
+      "set": {
+        "source": "例 9（2024 山东）· 原稿 p.12"
+      }
+    },
+    {
+      "op": "update",
+      "blockId": "yanyu-c2-p3-q03",
+      "set": {
+        "source": "例 12（2025 浙江）· 原稿 p.13",
+        "analysis": [
+          [
+            {
+              "text": "文段先讲游客需求变化，再提出传统旅游城市要提升硬件与软性服务，最后落到城市服务治理提升。"
+            }
+          ],
+          [
+            {
+              "text": "A 是背景，B 不明确，C 只覆盖局部；D 概括了“需求 → 服务升级”的主线。"
+            }
+          ],
+          [
+            {
+              "text": "考场路径：",
+              "style": "strong"
+            },
+            {
+              "text": "尾句“城市服务治理整体提升”是落脚点；主题词是“旅游需求 / 城市服务升级”，D 最完整。"
+            }
+          ]
+        ]
+      }
+    },
+    {
+      "op": "update",
+      "blockId": "yanyu-c2-p3-q05",
+      "set": {
+        "source": "例 10（2023 国考）· 原稿 p.12"
+      }
+    },
+    {
+      "op": "update",
+      "blockId": "yanyu-c2-p3-q06",
+      "set": {
+        "source": "例 11（2023 国考）· 原稿 p.13",
+        "hintTerms": {
+          "stem": [
+            "然而",
+            "迫切需要"
+          ]
+        }
+      }
+    },
+    {
+      "op": "insertAfter",
+      "blockId": "yanyu-c2-p3-pdf-02",
+      "blocks": [
+        {
+          "id": "yanyu-c2-p3-cg01",
+          "type": "card-grid",
+          "title": "第 1–2 箭方法地图",
+          "columns": 2,
+          "cards": [
+            {
+              "id": "center",
+              "title": "中心理解",
+              "points": [
+                [
+                  {
+                    "text": "找重点 → 同义替换 → 排干扰"
+                  }
+                ],
+                [
+                  {
+                    "text": "句子关系 > 关联词"
+                  }
+                ]
+              ]
+            },
+            {
+              "id": "first",
+              "title": "首句",
+              "points": [
+                [
+                  {
+                    "text": "句子可能不重要"
+                  }
+                ],
+                [
+                  {
+                    "text": "首句话题可能很重要"
+                  }
+                ]
+              ]
+            },
+            {
+              "id": "title",
+              "title": "标题",
+              "points": [
+                [
+                  {
+                    "text": "主题词 + 覆盖全文"
+                  }
+                ],
+                [
+                  {
+                    "text": "对比择优，文采靠后"
+                  }
+                ]
+              ]
+            },
+            {
+              "id": "example",
+              "title": "例子",
+              "points": [
+                [
+                  {
+                    "text": "服务观点"
+                  }
+                ],
+                [
+                  {
+                    "text": "通常不作答案"
+                  }
+                ]
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "op": "insertBefore",
+      "blockId": "yanyu-c2-p3-b6",
+      "blocks": [
+        {
+          "id": "yanyu-c2-p3-one01",
+          "type": "callout",
+          "variant": "note",
+          "title": "只记一句话",
+          "content": [
+            [
+              {
+                "text": "并列文段先数点，选项少一点就是片面。",
+                "style": "strong"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "op": "navInsert",
+      "after": "nav-q8",
+      "item": {
+        "id": "nav-source",
+        "label": "来源对照",
+        "targetBlockId": "yanyu-c2-p3-sc01"
+      }
+    },
+    {
+      "op": "navInsert",
+      "after": "nav-source",
+      "item": {
+        "id": "nav-table",
+        "label": "问法表",
+        "targetBlockId": "yanyu-c2-p3-tbl01"
+      }
+    },
+    {
+      "op": "navInsert",
+      "after": "nav-table",
+      "item": {
+        "id": "nav-ps",
+        "label": "句间拆解",
+        "targetBlockId": "yanyu-c2-p3-ps01"
+      }
+    },
+    {
+      "op": "navInsert",
+      "after": "nav-ps",
+      "item": {
+        "id": "nav-drill",
+        "label": "综合自测",
+        "targetBlockId": "yanyu-c2-p3-sd01"
+      }
+    },
+    {
+      "op": "navInsert",
+      "after": "nav-pdf",
+      "item": {
+        "id": "nav-map",
+        "label": "方法地图",
+        "targetBlockId": "yanyu-c2-p3-cg01"
+      }
+    }
+  ]
+}

@@ -1,0 +1,549 @@
+{
+  "pageId": "yanyu-c6-p3",
+  "operations": [
+    {
+      "op": "pageUpdate",
+      "set": {
+        "intro": [
+          {
+            "text": "这一页收束第 6 箭：接语题没有“优选对策”，只有“衔接更紧”。学完你能用“核心话题 + 未论述的新内容”排除三类干扰。"
+          },
+          {
+            "text": "先看原稿的接语总结，再用句间拆解和 4 步练习处理“已讲过”“话题跑偏”“内容跳跃”。"
+          }
+        ]
+      }
+    },
+    {
+      "op": "insertAfter",
+      "blockId": "yanyu-c6-p3-b3",
+      "blocks": [
+        {
+          "id": "yanyu-c6-p3-sc01",
+          "type": "source-compare",
+          "title": "原稿怎么总结“接语选择”",
+          "quotes": [
+            {
+              "sourceName": "张弓·第 6 箭",
+              "sourceKind": "primary",
+              "page": 39,
+              "text": "保证核心话题的一致性。",
+              "note": "接语题的第一条硬标准。"
+            },
+            {
+              "sourceName": "张弓·第 6 箭",
+              "sourceKind": "primary",
+              "page": 39,
+              "text": "注重衔接得当。",
+              "note": "核心话题一致后，比谁接得更紧。"
+            }
+          ],
+          "ourReading": [
+            [
+              {
+                "text": "本站把接语题拆成三步：先找尾句核心话题，再排前文已具体论述过的内容，最后比衔接紧密度。"
+              }
+            ],
+            [
+              {
+                "text": "接语题不优先选对策：如果既有分析又有对策，一般先分析后对策；除非前文已经分析完，才接对策。"
+              }
+            ]
+          ],
+          "difference": [
+            [
+              {
+                "text": "原稿给“核心话题 + 衔接得当”两条；本站补了三类干扰的排除顺序和章末方法地图。"
+              }
+            ]
+          ],
+          "sourceBlockId": "yanyu-c6-p3-pdf-03"
+        },
+        {
+          "id": "yanyu-c6-p3-deep01",
+          "type": "prose",
+          "title": "再深一层：接语题不是选对策",
+          "paragraphs": [
+            [
+              {
+                "text": "接语题问的是“接下来最可能讲什么”，不是“作者最想提倡什么”。所以不要看到对策就选。"
+              }
+            ],
+            [
+              {
+                "text": "如果文段已经分析了问题，接下来通常先继续分析或给对策；如果文段还在分析阶段，直接跳到对策就是“内容跳跃”。"
+              }
+            ],
+            [
+              {
+                "text": "最稳的排除顺序：话题不一致 → 已讲过 → 衔接不紧。"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "yanyu-c6-p3-tbl01",
+          "type": "table",
+          "title": "接语题三类干扰",
+          "columns": [
+            "干扰",
+            "特征",
+            "处理"
+          ],
+          "rows": [
+            [
+              {
+                "content": "话题不一致"
+              },
+              {
+                "content": "换了核心话题"
+              },
+              {
+                "content": "直接排除"
+              }
+            ],
+            [
+              {
+                "content": "已经讲过"
+              },
+              {
+                "content": "尾句之前具体论述过"
+              },
+              {
+                "content": "排除"
+              }
+            ],
+            [
+              {
+                "content": "内容跳跃"
+              },
+              {
+                "content": "衔接不紧，跳到了下一步"
+              },
+              {
+                "content": "排除"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "op": "insertBefore",
+      "blockId": "yanyu-c6-p3-q01",
+      "blocks": [
+        {
+          "id": "yanyu-c6-p3-ps01",
+          "type": "argument-structure",
+          "roleSet": "passage",
+          "title": "句间拆解：快递包装的深层问题",
+          "prompt": "给每句话标角色：引出话题、解释说明、结论、举例。",
+          "segments": [
+            {
+              "id": "s1",
+              "text": "以往探讨快递过度包装的时候，不少人习惯归咎于卖家，认为他们是过度包装的罪魁祸首，实际上并不完全如此。",
+              "role": "topic"
+            },
+            {
+              "id": "s2",
+              "text": "对于卖家来说，层层叠叠、最终沦为垃圾的包装材料，都是他们用真金白银买回来的，过度包装不仅无法带来实质性收益，还会增添额外成本。",
+              "role": "explanation"
+            },
+            {
+              "id": "s3",
+              "text": "表面上看，快递过度包装是一个环保观念的问题，但深层探究，其中折射出的是快递行业内部管理问题。",
+              "role": "conclusion"
+            },
+            {
+              "id": "s4",
+              "text": "暴力分拣、私拆快递屡见不鲜，由于对快递运输环节不放心，商家希望以过度包装来取信消费者，消费者希望通过过度包装带来安慰，双方一拍即合，快递包装也因此越来越厚重。",
+              "role": "example"
+            }
+          ],
+          "explanation": [
+            [
+              {
+                "text": "第 1 句引出“不能只怪卖家”，第 2 句解释卖家也没收益，第 3 句落到“快递行业内部管理问题”，第 4 句举例说明。尾句核心话题是“快递行业内部管理”。"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "op": "insertAfter",
+      "blockId": "yanyu-c6-p3-q01",
+      "blocks": [
+        {
+          "id": "yanyu-c6-p3-sd01",
+          "type": "step-drill",
+          "title": "接语 4 步：尾句话题 → 已讲过 → 新内容 → 衔接",
+          "intro": [
+            [
+              {
+                "text": "四道题分别练：核心话题、尾句并列挑战、已讲过、旧话题排除。"
+              }
+            ]
+          ],
+          "steps": [
+            {
+              "id": "s1",
+              "prompt": "例 9（快递包装）尾句核心话题是？",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "快递行业内部管理"
+                },
+                {
+                  "key": "B",
+                  "text": "环保观念"
+                },
+                {
+                  "key": "C",
+                  "text": "消费者心理"
+                },
+                {
+                  "key": "D",
+                  "text": "包装材料成本"
+                }
+              ],
+              "answer": "A",
+              "explanation": [
+                [
+                  {
+                    "text": "尾句前的结论是“折射出的是快递行业内部管理问题”，A 保留核心话题。"
+                  }
+                ]
+              ]
+            },
+            {
+              "id": "s2",
+              "prompt": "例 10（电阻抗成像）尾句并列两个挑战，接下来先讲哪个？",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "图像重建方法"
+                },
+                {
+                  "key": "B",
+                  "text": "获取功能影像大数据的意义"
+                },
+                {
+                  "key": "C",
+                  "text": "电阻抗技术的实际应用"
+                },
+                {
+                  "key": "D",
+                  "text": "图像对疾病诊疗的作用"
+                }
+              ],
+              "answer": "B",
+              "explanation": [
+                [
+                  {
+                    "text": "尾句先说“图像重建难”，再说“获取大数据难”；后文先接最近提到的第二个挑战，B 与尾句衔接更紧。"
+                  }
+                ]
+              ]
+            },
+            {
+              "id": "s3",
+              "prompt": "例 11（适老诉讼）前文已经讲了机制的意义，接下来最可能讲？",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "适老型诉讼服务机制的法治意义"
+                },
+                {
+                  "key": "B",
+                  "text": "建立适老型诉讼服务机制的路径"
+                },
+                {
+                  "key": "C",
+                  "text": "老年人诉讼参与的问题及困境"
+                },
+                {
+                  "key": "D",
+                  "text": "适老型普法宣传教育的新探索"
+                }
+              ],
+              "answer": "B",
+              "explanation": [
+                [
+                  {
+                    "text": "意义已经讲过，接下来讲“怎么建立”；B 是核心话题下的新内容。"
+                  }
+                ]
+              ]
+            },
+            {
+              "id": "s4",
+              "prompt": "例 12（产业链现代化）选“不会重点谈”，应选？",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "衡量产业链现代化水平的客观标准"
+                },
+                {
+                  "key": "B",
+                  "text": "提升产业链现代化水平的主要途径"
+                },
+                {
+                  "key": "C",
+                  "text": "产业链现代化与经济发展目标的关系"
+                },
+                {
+                  "key": "D",
+                  "text": "社会分工推动产业链组织深化的过程"
+                }
+              ],
+              "answer": "D",
+              "explanation": [
+                [
+                  {
+                    "text": "文段后半的新话题是“产业链现代化”；D 回到旧话题“社会分工”，最不可能重点谈。"
+                  }
+                ]
+              ]
+            }
+          ],
+          "summary": [
+            [
+              {
+                "text": "接语题先保核心话题，再排已讲过，最后比衔接；不优先选对策。"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "op": "update",
+      "blockId": "yanyu-c6-p3-q01",
+      "set": {
+        "source": "例 9（2024 深圳）· 原稿 p.37",
+        "hintTerms": {
+          "stem": [
+            "快递行业内部管理"
+          ]
+        },
+        "analysis": [
+          [
+            {
+              "text": "文段尾句落在“快递行业内部管理问题”，4 个选项里只有 A 保留“快递企业”这一核心话题。"
+            }
+          ],
+          [
+            {
+              "text": "B/C/D 都换成了执法、环保、消费理念，接不上。"
+            }
+          ],
+          [
+            {
+              "text": "考场路径：",
+              "style": "strong"
+            },
+            {
+              "text": "先抓尾句结论“快递行业内部管理”，再找同时保留核心话题且前文未展开的选项。"
+            }
+          ]
+        ]
+      }
+    },
+    {
+      "op": "update",
+      "blockId": "yanyu-c6-p3-q02",
+      "set": {
+        "source": "例 10（2024 国考）· 原稿 p.38",
+        "hintTerms": {
+          "stem": [
+            "获取功能医学影像大数据"
+          ]
+        },
+        "analysis": [
+          [
+            {
+              "text": "尾句并列两个挑战：图像重建难、获取大数据难；后文先解决的通常是最近提到的第二个。"
+            }
+          ],
+          [
+            {
+              "text": "A 对应第一个挑战，B 对应第二个；B 与尾句衔接更紧。"
+            }
+          ],
+          [
+            {
+              "text": "考场路径：",
+              "style": "strong"
+            },
+            {
+              "text": "尾句并列两个问题，先接最近提到的“获取大数据”，不要跳回前一个。"
+            }
+          ]
+        ]
+      }
+    },
+    {
+      "op": "update",
+      "blockId": "yanyu-c6-p3-q03",
+      "set": {
+        "source": "例 11（2024 国考）· 原稿 p.38"
+      }
+    },
+    {
+      "op": "update",
+      "blockId": "yanyu-c6-p3-q04",
+      "set": {
+        "source": "例 12（2025 浙江）· 原稿 p.38"
+      }
+    },
+    {
+      "op": "insertAfter",
+      "blockId": "yanyu-c6-p3-b3",
+      "blocks": [
+        {
+          "id": "yanyu-c6-p3-cg01",
+          "type": "card-grid",
+          "title": "第 6 箭方法地图",
+          "columns": 2,
+          "cards": [
+            {
+              "id": "fill-pos",
+              "title": "填空位置",
+              "points": [
+                [
+                  {
+                    "text": "结尾：总结 / 对策"
+                  }
+                ],
+                [
+                  {
+                    "text": "开头：概括后文"
+                  }
+                ],
+                [
+                  {
+                    "text": "中间：承上启下"
+                  }
+                ]
+              ]
+            },
+            {
+              "id": "fill-topic",
+              "title": "填空话题",
+              "points": [
+                [
+                  {
+                    "text": "分句重句内衔接"
+                  }
+                ],
+                [
+                  {
+                    "text": "完整语句重句间话题"
+                  }
+                ]
+              ]
+            },
+            {
+              "id": "next-topic",
+              "title": "接语核心",
+              "points": [
+                [
+                  {
+                    "text": "尾句核心话题"
+                  }
+                ],
+                [
+                  {
+                    "text": "文段未论述的新内容"
+                  }
+                ]
+              ]
+            },
+            {
+              "id": "next-filter",
+              "title": "接语排除",
+              "points": [
+                [
+                  {
+                    "text": "话题不一致"
+                  }
+                ],
+                [
+                  {
+                    "text": "已讲过 / 内容跳跃"
+                  }
+                ]
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "op": "insertBefore",
+      "blockId": "yanyu-c6-p3-b5",
+      "blocks": [
+        {
+          "id": "yanyu-c6-p3-one01",
+          "type": "callout",
+          "variant": "note",
+          "title": "只记一句话",
+          "content": [
+            [
+              {
+                "text": "接语题先保核心话题，再排已讲过。",
+                "style": "strong"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "op": "navInsert",
+      "after": "nav-q9",
+      "item": {
+        "id": "nav-source",
+        "label": "来源对照",
+        "targetBlockId": "yanyu-c6-p3-sc01"
+      }
+    },
+    {
+      "op": "navInsert",
+      "after": "nav-source",
+      "item": {
+        "id": "nav-table",
+        "label": "三类干扰",
+        "targetBlockId": "yanyu-c6-p3-tbl01"
+      }
+    },
+    {
+      "op": "navInsert",
+      "after": "nav-table",
+      "item": {
+        "id": "nav-ps",
+        "label": "句间拆解",
+        "targetBlockId": "yanyu-c6-p3-ps01"
+      }
+    },
+    {
+      "op": "navInsert",
+      "after": "nav-ps",
+      "item": {
+        "id": "nav-drill",
+        "label": "接语 4 步",
+        "targetBlockId": "yanyu-c6-p3-sd01"
+      }
+    },
+    {
+      "op": "navInsert",
+      "after": "nav-ps",
+      "item": {
+        "id": "nav-map",
+        "label": "第 6 箭地图",
+        "targetBlockId": "yanyu-c6-p3-cg01"
+      }
+    }
+  ]
+}

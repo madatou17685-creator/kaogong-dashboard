@@ -964,6 +964,13 @@ async function main(): Promise<void> {
         await evaluate(cdp, "document.fonts.ready.then(() => true)");
         await waitForCondition(cdp, "document.querySelector('svg') !== null", 3_000);
         await sleep(800);
+        // 分步推演等客户端块在 hydration 前会显示“正在读取本机进度…”；
+        // 此时测量会把骨架宽度当成真实溢出，先等它消失再量。
+        await waitForCondition(
+          cdp,
+          '!document.body.innerText.includes("正在读取本机进度")',
+          5_000,
+        );
 
         const measurement = await measure(cdp);
         const drawer =

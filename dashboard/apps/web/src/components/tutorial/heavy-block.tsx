@@ -80,6 +80,14 @@ const StepDrillBlock = dynamic(
   { loading: () => <BlockSkeleton height={320} /> },
 );
 
+const CalcInputBlock = dynamic(
+  () =>
+    import("@/components/tutorial/calc-input").then(
+      (m) => m.CalcInputBlock,
+    ),
+  { loading: () => <BlockSkeleton height={260} /> },
+);
+
 const MaterialHighlightBlock = dynamic(
   () =>
     import("@/components/tutorial/material-highlight").then(
@@ -134,6 +142,9 @@ export function HeavyBlock({
   }
   if (isType(block, "step-drill")) {
     return <StepDrillBlock block={block} />;
+  }
+  if (isType(block, "calc-input")) {
+    return <CalcInputBlock block={block} />;
   }
   if (isType(block, "material-highlight")) {
     return <MaterialHighlightBlock block={block} />;

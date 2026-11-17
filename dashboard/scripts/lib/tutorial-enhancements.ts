@@ -261,6 +261,49 @@ export function readEnhancementFiles(
   return result;
 }
 
+/** 增强文件声明的插入块 id（insertAfter / insertBefore） */
+export function insertedBlockIds(file: EnhancementFile): string[] {
+  const ids: string[] = [];
+  for (const operation of file.operations) {
+    if (operation.op === "insertAfter" || operation.op === "insertBefore") {
+      for (const block of operation.blocks) {
+        if (typeof block.id === "string") ids.push(block.id);
+      }
+    }
+  }
+  return ids;
+}
+
+/** 增强文件声明的 navInsert item id */
+export function insertedNavIds(file: EnhancementFile): string[] {
+  return file.operations
+    .filter((operation) => operation.op === "navInsert")
+    .map((operation) =>
+      operation.op === "navInsert" ? operation.item.id : "",
+    )
+    .filter((id) => id.length > 0);
+}
+
+/**
+ * 移除上一次增强插入的块和 nav item，得到「原始页面 + 补丁」的基线。
+ * 只移除增强文件自己声明过的 id，不碰原稿块。
+ */
+export function stripEnhancementsFromPage<T extends RawPage>(
+  page: T,
+  file: EnhancementFile,
+): T {
+  const blockIds = new Set(insertedBlockIds(file));
+  const navIds = new Set(insertedNavIds(file));
+  const next = clonePage(page);
+  next.blocks = next.blocks.filter((block) => !blockIds.has(block.id));
+  if (next.sectionNav) {
+    next.sectionNav.items = next.sectionNav.items.filter(
+      (item) => !navIds.has(item.id),
+    );
+  }
+  return next;
+}
+
 function clonePage<T extends RawPage>(page: T): T {
   return JSON.parse(JSON.stringify(page)) as T;
 }

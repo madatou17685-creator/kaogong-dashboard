@@ -7,6 +7,7 @@
  * 本文件不读文件、不依赖 React；构建校验、检查脚本与客户端组件共用。
  */
 import type {
+  RawCalcInputBlock,
   RawRichParagraph,
   RawRichParagraphs,
   RawSourceCompareBlock,
@@ -14,6 +15,7 @@ import type {
 } from "./raw-types.ts";
 
 export type {
+  RawCalcInputBlock,
   RawRichParagraph,
   RawRichParagraphs,
   RawSourceCompareBlock,
@@ -103,14 +105,27 @@ export function validateSourceCompareBlock(
     if (quote.sourceKind !== "primary" && quote.sourceKind !== "secondary") {
       problems.push(`quotes[${index}].sourceKind 非法`);
     }
-    if (
-      typeof quote.page !== "number" ||
-      !Number.isInteger(quote.page) ||
-      quote.page <= 0
-    ) {
-      problems.push(`quotes[${index}].page 非正整数`);
-    } else if (options.pageNumbers && !options.pageNumbers.has(quote.page)) {
-      problems.push(`quotes[${index}].page=${quote.page} 不在 source-pages.json`);
+    const hasPage = quote.page !== undefined;
+    const hasLocator =
+      typeof quote.locator === "string" && quote.locator.trim().length > 0;
+    if (!hasPage && !hasLocator) {
+      problems.push(`quotes[${index}] 必须写 page 或 locator`);
+    }
+    if (hasPage) {
+      if (
+        typeof quote.page !== "number" ||
+        !Number.isInteger(quote.page) ||
+        quote.page <= 0
+      ) {
+        problems.push(`quotes[${index}].page 非正整数`);
+      } else if (options.pageNumbers && !options.pageNumbers.has(quote.page)) {
+        problems.push(
+          `quotes[${index}].page=${quote.page} 不在 source-pages.json`,
+        );
+      }
+    }
+    if (quote.locator !== undefined && !hasLocator) {
+      problems.push(`quotes[${index}].locator 为空`);
     }
     const text = richTextToPlain(quote.text);
     if (text.length === 0) {
@@ -137,6 +152,12 @@ export function validateSourceCompareBlock(
       block.sourceBlockId.trim().length === 0)
   ) {
     problems.push("sourceBlockId 必须是非空字符串");
+  }
+  for (const key of ["leftTitle", "rightTitle"] as const) {
+    const value = block[key];
+    if (value !== undefined && (typeof value !== "string" || value.trim().length === 0)) {
+      problems.push(`${key} 为空`);
+    }
   }
 
   return problems;
@@ -278,4 +299,141 @@ export function toRichParagraphs(
   if (value === undefined) return [];
   if (typeof value === "string") return [[{ text: value }]];
   return value;
+}
+
+/** 校验 `calc-input`；返回问题列表，空数组表示通过 */
+export function validateCalcInputBlock(block: RawCalcInputBlock): string[] {
+  const problems: string[] = [];
+  if (richTextToPlain(block.prompt).length === 0) {
+    problems.push("prompt 为空");
+  }
+  if (
+    typeof block.answerValue !== "number" ||
+    !Number.isFinite(block.answerValue)
+  ) {
+    problems.push("answerValue 必须是有限数值");
+  }
+  if (
+    typeof block.tolerance !== "number" ||
+    !Number.isFinite(block.tolerance) ||
+    block.tolerance <= 0
+  ) {
+    problems.push("tolerance 必须是大于 0 的有限数值");
+  }
+  if (block.unit !== undefined && block.unit.trim().length === 0) {
+    problems.push("unit 为空");
+  }
+  if (block.hint !== undefined && richTextToPlain(block.hint).length === 0) {
+    problems.push("hint 存在但为空");
+  }
+  if (plainParagraphs(block.explanation).length === 0) {
+    problems.push("explanation 为空");
+  }
+  if (block.source !== undefined && block.source.trim().length === 0) {
+    problems.push("source 为空");
+  }
+  return problems;
+}
+
+/**
+ * 解析用户输入：只接受数字、小数、负号和千分位逗号。
+ * 单位由 `unit` 单独展示，输入里出现「亿元/万」等文字视为无效，避免歧义。
+ */
+export function parseCalcInput(raw: string): number | null {
+  const normalized = raw
+    .replace(/[,\s，]/gu, "")
+    .replace(/^\+/u, "");
+  if (!/^-?\d+(?:\.\d+)?$/u.test(normalized)) return null;
+  const value = Number(normalized);
+  return Number.isFinite(value) ? value : null;
+}
+
+/** 按绝对容差判分；解析失败返回 correct=false、value=null */
+export function scoreCalcInput(
+  block: Pick<RawCalcInputBlock, "answerValue" | "tolerance">,
+  raw: string,
+): { correct: boolean; value: number | null } {
+  const value = parseCalcInput(raw);
+  if (value === null) return { correct: false, value: null };
+  return {
+    correct: Math.abs(value - block.answerValue) <= block.tolerance,
+    value,
+  };
+}
+
+export interface CalcInputAnalysis {
+  value: number | null;
+  correct: boolean;
+  /** value - answerValue */
+  diff: number | null;
+  /** |diff| / |answerValue|；answerValue=0 时为 null */
+  relativeError: number | null;
+  direction: "over" | "under" | "exact" | null;
+  /** 若答案与正确答案接近 10/100/1000 倍，返回该倍数；否则 null */
+  magnitudeFactor: number | null;
+  /** 单位是 %，但用户填了 ≤1 的小数 */
+  percentLooksDecimal: boolean;
+  allowedMin: number;
+  allowedMax: number;
+}
+
+/**
+ * 估算填空反馈：容差、方向、相对误差、量级、百分数填写提示。
+ * 纯函数，不依赖 React；UI 只负责把结构化结果转成文案。
+ */
+export function analyzeCalcInput(
+  block: Pick<RawCalcInputBlock, "answerValue" | "tolerance" | "unit">,
+  raw: string,
+): CalcInputAnalysis {
+  const allowedMin = block.answerValue - block.tolerance;
+  const allowedMax = block.answerValue + block.tolerance;
+  const value = parseCalcInput(raw);
+  if (value === null) {
+    return {
+      value: null,
+      correct: false,
+      diff: null,
+      relativeError: null,
+      direction: null,
+      magnitudeFactor: null,
+      percentLooksDecimal: false,
+      allowedMin,
+      allowedMax,
+    };
+  }
+
+  const diff = value - block.answerValue;
+  const absDiff = Math.abs(diff);
+  const correct = absDiff <= block.tolerance;
+  const relativeError =
+    block.answerValue === 0 ? null : absDiff / Math.abs(block.answerValue);
+  const direction = diff > 0 ? "over" : diff < 0 ? "under" : "exact";
+
+  let magnitudeFactor: number | null = null;
+  if (!correct && value !== 0 && block.answerValue !== 0) {
+    const ratio = value / block.answerValue;
+    const exponent = Math.round(Math.log10(Math.abs(ratio)));
+    const factor = 10 ** exponent;
+    if (exponent !== 0 && Math.abs(ratio / factor - 1) <= 0.1) {
+      magnitudeFactor = factor;
+    }
+  }
+
+  const percentLooksDecimal =
+    typeof block.unit === "string" &&
+    block.unit.includes("%") &&
+    Math.abs(value) <= 1 &&
+    Math.abs(block.answerValue) >= 5;
+
+  return {
+    value,
+    correct,
+    diff,
+    relativeError,
+    direction,
+    magnitudeFactor,
+    percentLooksDecimal,
+    allowedMin,
+    allowedMax,
+  };
 }

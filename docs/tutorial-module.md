@@ -1782,6 +1782,41 @@ npm test                                     910/910（含并发 yanyu 新增 8 
 - 剩余合计 **37 页**（形式逻辑 19、论证逻辑 18）；下一批建议 `lunzheng-c6 (3) + lunzheng-c7 (5) = 8` 连收两章，或 `xingshi-c5 (4) + lunzheng-c6 (3) = 7` 两门课并行推进。
 - 每批只追加对应 `content-enhancements/{xingshi,lunzheng}/manifest.json`，`XSL-23` / `LUN-23` 自动扩大范围。
 
+## 38. 资料分析精读增强（M51-ZLX）
+
+### 38.1 首批内容
+
+- 4.1 化除为乘 / 4.2 多位数凑整 / 4.3 份数思想 / 4.4 凑百化分：各 1 个 `source-compare`、1 组 `step-drill`、1 张方法边界表、2 道 `calc-input`、2–3 题完整选项 note。
+- 第 1 页新增来源分层 `callout`：20 真题 / 13 分数比较 / 9 具体练习 / 255 待考；课程详情页同步 `sourceNote`。
+- 12 条引用全部逐字取自增强前页面；`ZLX-03` 做归一化子串校验，防止「看起来像原稿、其实是自己编的」。
+
+### 38.2 机制
+
+- `content-enhancements/ziliaofenxi/` 是唯一可跟踪内容源；`apply-tutorial-enhancements.ts` 在 import 后自动重放，insert 前先移除上次声明的 id，保证幂等，并更新 manifest counts/hashes。
+- 快照教程禁止 `remove`；`update`/`replace` 必须保留原 block id，避免笔记/进度锚点失效。
+- `calc-input` 新增为第 29 种已知块：数值输入 + 绝对容差；进互动/复习，不进 297 题正确率；搜索索引排除 `answerValue`/`explanation`。
+
+### 38.3 校验与证据
+
+```text
+tutorial:enhance --tutorial ziliaofenxi        5 文件 / 21 插入块 / 17 nav
+tutorial:verify --tutorial ziliaofenxi         22/22（blocks 582 / questions 297）
+verify --only=ZLX                              7/7
+npm test（interactive-blocks）                 20/20
+npm run typecheck                              0
+npm run build                                  通过
+check-tutorial-visual-tokens                   0 命中（80 文件）
+check-tutorial-responsive                      108/108
+```
+
+证据：`dashboard/docs/evidence/m51-ziliaofenxi-enhancement/`（audit md/csv、verify 文本、3 张浏览器截图）。
+
+### 38.4 后续
+
+- 按 `docs/tutorial-content-authoring.md` 的「每页五件套」推广到 2.x/3.x/5.x/6.x 方法页。
+- 选项 note 目前 44/1160；下一批优先把方法页代表题补齐。
+- 14 道 <80 字解析在 c6/c19 等页，随对应章节批次处理。
+
 ## 39. 教程精读第八批：论证逻辑第 6–7 章（M50，2026-11-18）
 
 > 编号说明：M48/M49 已被并发的资料分析精读占用，本批改用 M50；证据目录为
@@ -1823,6 +1858,63 @@ npm run build                                通过
 - 形式逻辑还剩第 5–8 章 19 页未做。
 - 剩余合计 **29 页**（形式逻辑 19、论证逻辑 10）；下一批建议 `lunzheng-c8 (3) + lunzheng-c9 (3) = 6` 连收两章，或 `xingshi-c5 (4) + lunzheng-c8 (3) = 7` 两门课并行推进。
 - 每批只追加对应 `content-enhancements/{xingshi,lunzheng}/manifest.json`，`XSL-23` / `LUN-23` 自动扩大范围。
+
+## 40. 言语精读增强第二批（M52，2026-11-18）
+
+> 编号说明：M44 已完成第 1–3 箭 8 页；M45–M51 已被并发批次占用，本批用 M52。
+> 证据目录：`dashboard/docs/evidence/m52-yanyu-enhancement/`。
+
+### 40.1 范围与计数
+
+| 箭 | 页 | 来源对照 | 分步推演 | 句间拆解 | 选项归类 | 方法卡 |
+|---|---|---:|---:|---:|---:|---|
+| 第 4 箭 转折与因果 | 2 | 2 | 2 | 2 | 0 | 2 table + 1 章末地图 |
+| 第 5 箭 晦涩与细节 | 3 | 3 | 3 | 1 | 1 | 3 table + 1 信息链 + 1 章末地图 |
+| 第 6 箭 语句填空/接语 | 3 | 3 | 3 | 2 | 0 | 3 table + 1 章末地图 |
+| 第 7 箭 语句排序 | 3 | 3 | 3 | 0 | 1 | 3 table + 1 章末地图 |
+
+累计言语增强 **19/29 页**；构建 **491 块 / 141 题 / 76 原稿 / 17 个 table**。第 4–7 箭新增 11 段“再深一层”prose、11 个“只记一句话”callout；141 题答案、题目 ID、页面 ID 均未改。
+
+### 40.2 本批模板
+
+- 第 4 箭：转折后三种内容（观点/例子/问题）+ 因果两种情况（全篇/部分）+ 章末地图。
+- 第 5 箭：晦涩文段两个抓手（高频词/首句话题）+ 细节题四类错项 + 细节优先验证 + 信息链拆解。
+- 第 6 箭：横线三种位置 + 文言填空的衔接 + 接语“核心话题 + 未论述的新内容”+ 接语三类干扰。
+- 第 7 箭：排序两大原则 + 两类线索 + 选项差异三步法 + 非首句特征。
+- 题目层仍只追加 `source` 页码、代表题 `hintTerms`、代表题“考场路径”；不改答案与选项批注。
+
+### 40.3 共享修复
+
+- 并发新增的 `calc-input` 块未接 `block-renderer`，补最小 `CalcInputBlock` 分支，保证 `next build` 通过。
+- `pdf-page.tsx` 的直接 `scrollIntoView({ behavior: "smooth" })` 改走 `lib/motion.ts` 的 `scrollIntoViewSafe`（UI-06）。
+- `calc-input.tsx` 输入框移除 `outline-none`，保留外层 `focus-within:border-accent/60`（UI-01）。
+- `screenshots.ts` 在测量前等待 step-drill 的“正在读取本机进度…”消失，避免把水合骨架误判成横向溢出。
+
+### 40.4 校验与证据
+
+```text
+tutorial:build --tutorial yanyu --all     应用内容增强 19 页；29 页 / 491 块 / 141 题 / 76 原稿
+tutorial:verify --tutorial yanyu          22/22
+tutorial:verify --tutorial all            8 教程各 22/22
+verify --only=YAN                         25/25
+YAN-25                                    19 页增强 / 19 来源对照 / 19 分步推演 / 15 句间拆解 / 4 归类互动
+verify --only=UI                          7/7
+npm test                                  910/910
+npm run typecheck                         0
+npm run build                             通过
+e2e:tutorial-enhancement                  439/439 断言 / 102/102 步
+screenshots（3 页 × 3 视口）               9/9
+a11y yanyu-c4-p2 / c5-p2                  0 失败 / minNormal 4.86
+check:tutorial-responsive（29 页 × 5 视口） 145/145
+```
+
+全量 `npm run verify` 为 **448/449**，唯一失败仍是 `RPT-07` live 排名漂移（22.5794% vs 快照 27.9016%，差 5.3222pt，容差 5pt）；未改断言。
+
+### 40.5 后续
+
+- 剩余第 8–12 箭 10 页：逻辑填空基础、并列关系、中心理解化/空与空、词语相对性/多空、选项设置/总复习。
+- 每批只追加 `content-enhancements/yanyu/manifest.json`，`YAN-25` 自动扩大范围；全部完成后可加 `YAN-26`“29 页均有来源对照 + 分步推演”。
+- 真正的第二来源仍需用户另行提供材料；本轮只接张弓原稿。
 
 ## 41. 教程精读第九批：论证逻辑第 8–9 章（M53，2026-11-18）
 
@@ -1907,6 +1999,148 @@ npm run build                                通过
 - 形式逻辑还剩第 6–8 章 16 页未做。
 - 剩余合计 **16 页**（全部为形式逻辑）；下一批建议 `xingshi-c6 (8)` 整章推进，或 `xingshi-c6-p1..p4 + xingshi-c7-p1..p4 = 8` 跨章推进。
 - 每批只追加对应 `content-enhancements/{xingshi,lunzheng}/manifest.json`，`XSL-23` / `LUN-23` 自动扩大范围。
+
+## 43. 言语精读增强收尾（M55，2026-11-18）
+
+> 编号说明：M52 已完成第 1–7 箭；M53/M54 已被并发批次占用，本批用 M55。
+> 证据目录：`dashboard/docs/evidence/m55-yanyu-enhancement/`。
+
+### 43.1 范围与计数
+
+| 箭 | 页 | 来源对照 | 分步推演 | 句间拆解 | 章末地图 |
+|---|---|---:|---:|---:|---:|
+| 第 8 箭 逻辑填空基础 | 2 | 2 | 2 | 2 | 1 |
+| 第 9 箭 并列关系 | 2 | 2 | 2 | 2 | 1 |
+| 第 10 箭 中心理解化/空与空 | 2 | 2 | 2 | 2 | 1 |
+| 第 11 箭 相对性/多空 | 2 | 2 | 2 | 2 | 1 |
+| 第 12 箭 选项设置/总复习 | 2 | 2 | 2 | 2 | 1 个“十二箭总复习地图” |
+
+累计言语增强 **29/29 页**；构建 **556 块 / 141 题 / 76 原稿 / 27 个 table**。本批新增 10 段“再深一层”prose、10 个“只记一句话”callout；141 题答案、题目 ID、页面 ID 均未改。
+
+### 43.2 本批模板
+
+- 第 8 箭：逻辑填空两条线（语境分析/词语辨析）+ 意思是灵魂 + 句内呼应三种提示 + 章末地图。
+- 第 9 箭：并列三种考法（近义/反义/相同句式）+ 局部结合整体 + 章末地图。
+- 第 10 箭：逻辑填空中心理解化（首句/主题词）+ 空与空三种关系（相近/相反/祈使句）+ 章末地图。
+- 第 11 箭：词语区别相对性 + 多空题三条建议 + 多空入手顺序 + 章末地图。
+- 第 12 箭：干扰项设置（文段对应/选项共性）+ 13/211/22/1111 分组 + 纠结时三条辅助 + 十二箭总复习地图。
+- 题目层仍只追加 `source` 页码、代表题 `hintTerms`、代表题“考场路径”；不改答案与选项批注。
+
+### 43.3 新增 `YAN-26`
+
+`YAN-26` 断言 `content-enhancements/yanyu` 覆盖 `outline.json` 的全部 29 页：
+缺增强文件直接失败；增强文件多于/少于页面数会被 `YAN-25` + `YAN-26` 组合暴露；内容质量仍由 `YAN-25` 校验。
+
+### 43.4 校验与证据
+
+```text
+tutorial:build --tutorial yanyu --all     应用内容增强 29 页；29 页 / 556 块 / 141 题 / 76 原稿 / 27 table
+tutorial:verify --tutorial yanyu          22/22
+tutorial:verify --tutorial all            8 教程各 22/22
+verify --only=YAN                         26/26
+YAN-25                                    29 页增强 / 29 来源对照 / 29 分步推演 / 25 句间拆解 / 4 归类互动
+YAN-26                                    29/29 页均有增强文件
+verify --only=UI                          7/7
+npm test                                  910/910
+npm run typecheck                         0
+npm run build                             通过
+e2e:tutorial-enhancement                  595/595 断言 / 138/138 步
+screenshots（3 页 × 3 视口）               9/9
+a11y yanyu-c10-p2 / c12-p2                0 失败 / minNormal 4.86
+check:tutorial-responsive（29 页 × 5 视口） 145/145
+全量 npm run verify                        450/451（仅 RPT-07 live 排名漂移）
+```
+
+### 43.5 收尾状态
+
+- 言语十二箭 **29/29 页全部完成精读增强**；`YAN-25` / `YAN-26` 作为常驻门禁。
+- 后续可选：真正的第二来源对照（需用户提供其他老师/教材 PDF）、`hintTerms` 统计口径修复、章节级混合自测会话。
+- 形式逻辑/论证逻辑的剩余页按各自 §42.3 的 backlog 继续，不与本轮言语收尾混算。
+
+## 44. 数量关系教程深化（M56，2026-11-18）
+
+> 编号说明：M47/M54 已被并发批次占用，本轮用 **M56**。
+> 证据目录：`dashboard/docs/evidence/m56/`。
+
+### 44.1 范围与结果
+
+| 卡 | 内容 | 结果 |
+|---|---|---|
+| M56.1 来源校勘 | `coverage.json`（144 页逐页）+ 阅读页面板 + 课程页覆盖率 + 逐题回源 + 13 讲 `source-compare` | 导入率 54.8% → **62.2%** |
+| M56.2 方法细节 | 167 条公式全部有 note；13 讲各 1 张识别信号表；4 个方法对照 | SL-26 / SL-27 通过 |
+| M56.3 训练场 | `/tutorials/shuliang/drills`：识别 / 限时 / 回炉 / 记录；独立存储 | E2E 18/18 |
+| M56.4 内容扩容 | 第 5/7/10 讲补 24 道原稿例题，逐题复算 | 202 导入 / 121 保留 / 2 待复核 / 1 重复 |
+
+构建：48/48 页 / **801 块** / **202 题** / 16 表 / 60 公式 / 144 原稿；`question-inventory.json` 326 条记录 / 325 个不同例。
+
+### 44.2 来源校勘
+
+- 新增 `packages/tutorial/src/coverage.ts`：读 `content/shuliang/coverage.json`，按 mtime 缓存；缺文件返回 null，旧教程零影响。
+- `build-shuliang.ts` 在 `--all` 构建末尾生成 coverage：以 `source-pages.json` 的 1–144 印刷页为准，`pageId` 由已构建页面的 `pdf-page.pageNumber` 反查；每页只能归属一个教程页。
+- 阅读页「学习数据与来源」新增：本页原稿 pp.x–y 共 N 例 / 已导入 M / 未导入 K；未导入逐条给原因与「看原稿」按钮。
+- 课程详情页「内容信息与来源」新增：覆盖率、13 讲逐讲表、2 条 needs-review 的具体冲突。
+- 逐题回源：复用 `SourceJump`；点击后滚动到同页 `pdf-page` 并派发 `kg:open-pdf-page`，`pdf-page.tsx` 监听后展开 `<details>` 并打开全屏查看器。原稿页在上一教程页的 4 题如实显示「本页未附」。
+- 13 讲首屏各 1 个 `source-compare`（原稿怎么说 / 本站怎么讲 / 差异），走 `content-enhancements/shuliang/` 覆盖层，不改生成器。
+- p99 的原稿笔误（`A_b^a` 应为 `A_{b+1}^a`）在来源对照里明确写出「原稿笔误 + 同页例子按 b+1 算 + 手写批注」，不静默改公式。
+
+### 44.3 方法细节
+
+- 94 条裸公式全部补 note（适用/易错），总计 167/167；note 只写原稿同页有依据或公式定义必然成立的条件。
+- 13 讲首屏各 1 张「识别信号」表（题干信号 / 对应模型 / 第一步 / 本讲入口），4 列、≥4 行；`sectionNav` 增加「识别信号」锚点。
+- 4 个方法对照：牛吃草 vs 工程、给情况求概率 vs 给概率求概率、周期余数 vs 星期日期、错位排列 vs 涂色。
+- 新块 id 使用 `-sc01` / `-recognize` / `-compare01`，不重编号既有 block id；localStorage 作答与笔记不受影响。
+
+### 44.4 训练场
+
+- 路由：`/tutorials/[tutorialKey]/drills`，仅 shuliang；`instant = false`。
+- 数据：`apps/web/src/lib/shuliang-drills.ts` 只投影 `blockId/pageId/chapter/题干/选项/答案/source`，不传解析与 OCR；富文本压平成纯文本。
+- 4 个 tab：
+  - 识别训练：只给题干，四选一「哪一讲」；即时反馈讲次、对应页、识别信号；默认 10 题，按讲轮转抽样。
+  - 限时小测：选讲/题量 10·15·20/时限；倒计时到点自动交卷；结果给分数、总用时、逐题回看。
+  - 错题回炉：只读 `kg:tutorial:v1:shuliang` 的 attempts/answers，取最近一次为错的题，最多 20 道。
+  - 训练记录：按讲正确率、最近 20 组、清空（只清训练记录）。
+- 独立存储 `kg:tutorial-drill:v1:shuliang`（schema v1，attempts≤500、runs≤50）；页面明确写「不计入页内正确率与答题卡」。
+- 入口：课程详情页右上角「训练场」；导学页三轮学习法文案改为「第二轮→识别训练、第三轮→限时小测」。
+
+### 44.5 内容扩容
+
+- 第 5 讲：p42×2、p43、p44–45、p47、p48×3；第 7 讲：p63×2、p64×2、p65×2、p68×2；第 10 讲：p101×2、p102、p104、p105×4。
+- 每题：扫描图核对题干/选项/答案 → 独立复算 → 写入 `gen-inventory.mjs` 的 `q()` → 从 `deferred` 删除同题 → 在 `gen-c5/7/10.mjs` 追加 `inventoryQuestion()`。
+- 逐题核对表：`docs/evidence/m56/import-wave.md`（24 行，含原稿页、印刷答案、复算、一致）。
+- 未重编号既有 block id；新题使用该页下一个未用编号（q04–q09），旧作答记录不失效。
+
+### 44.6 新增断言
+
+| 断言 | 内容 | 结果 |
+|---|---|---|
+| SL-23 | 13 讲 source-compare（复用 `checkEnhancementLayer`，`pageNumberMode: printed`，不要求 step-drill） | 13 页 / 13 来源对照 |
+| SL-24 | coverage 与 inventory/manifest 双向一致；144 页各一次；blockId 全部命中 | 202 / 121 / 2 / 1 |
+| SL-25 | 逐题原稿同页可回源；4 条跨页白名单，失效会失败 | 198/202 可回源 |
+| SL-26 | 公式项全部有 note | 167/167 |
+| SL-27 | 13 讲识别表齐全 | 13/13 |
+| SL-28 | 训练场数据完整（题干/选项/答案/章节/来源） | 202 道 |
+
+### 44.7 校验与证据
+
+```text
+tutorial:build --tutorial shuliang --all   48 页 / 801 块 / 202 题；coverage 62.2%
+tutorial:verify --tutorial shuliang         22/22
+verify --only=SL                            33/33
+npm test                                    910/910
+npm run typecheck                           0
+npm run build                               通过
+e2e:shuliang-drills                         18/18
+e2e:tutorial-learning                       200/201（唯一失败为既有「速查」按钮使工具条 5 个，预期 4）
+responsive shuliang（5 视口 × 48 页）        240/240
+a11y drills / c7-p1 / c10-p2                0 失败（minNormal 5.32 / 4.86 / 4.86）
+全量 npm run verify                         443/445：RPT-07 既有 live 漂移；YAN-25 来自并发 yanyu JSON 语法错误
+```
+
+### 44.8 收尾状态
+
+- 数量关系 48 页 / 202 题全部可训练；来源覆盖、公式 note、识别表、训练场四件套已闭环。
+- 未做：派生变式题、讲义 PDF 渲染对照、教程错题写错题库、训练记录进导出 envelope、全局公式速查页；均记入 `docs/backlog.md`。
+- 后续只做质量优化，不新增页面；新增内容前先跑 `tutorial:build:shuliang -- --all`、`verify --only=SL`、`e2e:shuliang-drills`。
 
 ## 45. 教程精读第十一批：形式逻辑第 6–8 章收尾（M57，2026-11-18）
 

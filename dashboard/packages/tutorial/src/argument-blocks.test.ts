@@ -3,8 +3,10 @@ import { test } from "node:test";
 import {
   ARGUMENT_ROLES,
   ARGUMENT_ROLE_LABELS,
+  PASSAGE_ROLES,
   decodeAssignments,
   encodeAssignments,
+  rolesForStructure,
   scoreAssignments,
   validateArgumentSortBlock,
   validateArgumentStructureBlock,
@@ -66,8 +68,68 @@ test("ARGUMENT_ROLES：四种角色与中文标签", () => {
   assert.equal(ARGUMENT_ROLE_LABELS.question, "提问句");
 });
 
+test("PASSAGE_ROLES：八种句间角色与中文标签", () => {
+  assert.deepEqual([...PASSAGE_ROLES], [
+    "topic",
+    "background",
+    "problem",
+    "solution",
+    "conclusion",
+    "example",
+    "explanation",
+    "parallel",
+  ]);
+  assert.equal(ARGUMENT_ROLE_LABELS.topic, "引出话题");
+  assert.equal(ARGUMENT_ROLE_LABELS.solution, "对策");
+  assert.equal(ARGUMENT_ROLE_LABELS.parallel, "并列分述");
+  assert.deepEqual([...rolesForStructure(undefined)], [...ARGUMENT_ROLES]);
+  assert.deepEqual([...rolesForStructure("argument")], [...ARGUMENT_ROLES]);
+  assert.deepEqual([...rolesForStructure("passage")], [...PASSAGE_ROLES]);
+});
+
 test("validateArgumentStructureBlock：合法块没有问题", () => {
   assert.deepEqual(validateArgumentStructureBlock(structure()), []);
+});
+
+test("validateArgumentStructureBlock：passage 角色集与混用拦截", () => {
+  const passage = structure({
+    roleSet: "passage",
+    segments: [
+      { id: "s1", text: "近年来，县域旅游持续升温。", role: "topic" },
+      { id: "s2", text: "但基础设施不足制约了进一步发展。", role: "problem" },
+      { id: "s3", text: "因此需要完善交通与公共服务。", role: "solution" },
+    ],
+  });
+  assert.deepEqual(validateArgumentStructureBlock(passage), []);
+  assert.match(
+    validateArgumentStructureBlock(
+      structure({
+        roleSet: "passage",
+        segments: [
+          { id: "s1", text: "甲", role: "premise" },
+          { id: "s2", text: "乙", role: "solution" },
+        ],
+      }),
+    ).join("|"),
+    /role 非法/,
+  );
+  assert.match(
+    validateArgumentStructureBlock(
+      structure({
+        segments: [
+          { id: "s1", text: "甲", role: "topic" },
+          { id: "s2", text: "乙", role: "conclusion" },
+        ],
+      }),
+    ).join("|"),
+    /role 非法/,
+  );
+  assert.match(
+    validateArgumentStructureBlock(
+      structure({ roleSet: "unknown" }),
+    ).join("|"),
+    /roleSet 非法/,
+  );
 });
 
 test("validateArgumentStructureBlock：段数、重复 id、非法 role、空文字、空解析", () => {
