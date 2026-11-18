@@ -177,10 +177,10 @@
     {
       "id": "tuxing-c2-p4-q01",
       "type": "example-reveal",
-      "source": "【讲义印25】",
+      "source": "【2026国考】",
       "sourceBadgeVariant": "heading",
       "title": "第161题 黑白运算：对比选项找差异 · 讲义印25/笔记P17",
-      "isRealQuestion": false,
+      "isRealQuestion": true,
       "wrongNotebookEligible": false,
       "questionId": 161,
       "stem": "从所给的四个选项中，选择最合适的一个填入问号处，使之呈现一定的规律性。",
@@ -323,7 +323,7 @@
     {
       "id": "tuxing-c2-p4-q02",
       "type": "example-reveal",
-      "source": "【26国考】",
+      "source": "【2026国考】",
       "sourceBadgeVariant": "heading",
       "title": "例9 外框创新 · 讲义印25/笔记P17",
       "isRealQuestion": true,
@@ -437,7 +437,7 @@
     {
       "id": "tuxing-c2-p4-q03",
       "type": "example-reveal",
-      "source": "【23广东】",
+      "source": "【2023广东】",
       "sourceBadgeVariant": "heading",
       "title": "例10 内部创新（一） · 讲义印26/笔记P17",
       "isRealQuestion": true,
@@ -551,7 +551,7 @@
     {
       "id": "tuxing-c2-p4-q04",
       "type": "example-reveal",
-      "source": "【23浙江】",
+      "source": "【2023浙江】",
       "sourceBadgeVariant": "heading",
       "title": "例11 内部创新（二） · 讲义印26/笔记P18",
       "isRealQuestion": true,
@@ -677,7 +677,7 @@
     {
       "id": "tuxing-c2-p4-q05",
       "type": "example-reveal",
-      "source": "【23上海】",
+      "source": "【2023上海】",
       "sourceBadgeVariant": "heading",
       "title": "例12 形式创新 · 讲义印27/笔记P18",
       "isRealQuestion": true,

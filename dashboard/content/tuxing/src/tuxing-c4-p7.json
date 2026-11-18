@@ -228,7 +228,7 @@
     {
       "id": "tuxing-c4-p7-q01",
       "type": "example-reveal",
-      "source": "【24重庆选调】",
+      "source": "【2024重庆选调】",
       "sourceBadgeVariant": "heading",
       "title": "例1 元素的数量与种类 · 讲义印62/笔记P48",
       "isRealQuestion": true,
@@ -318,7 +318,7 @@
             "style": "strong"
           },
           {
-            "text": "A 有 5 个黑点；B 3、C 4、D 6。"
+            "text": "A 有 5 个黑点；B 4、C 6、D 7。"
           }
         ],
         [
@@ -347,7 +347,7 @@
     {
       "id": "tuxing-c4-p7-q02",
       "type": "example-reveal",
-      "source": "【24陕西事业】",
+      "source": "【2024陕西事业】",
       "sourceBadgeVariant": "heading",
       "title": "例2 元素分类 · 讲义印63/笔记P49",
       "isRealQuestion": true,
@@ -462,7 +462,7 @@
     {
       "id": "tuxing-c4-p7-q03",
       "type": "example-reveal",
-      "source": "【23国考】",
+      "source": "【2023国考】",
       "sourceBadgeVariant": "heading",
       "title": "例3 2 种元素：运算 · 讲义印63/笔记P50",
       "isRealQuestion": true,
@@ -577,7 +577,7 @@
     {
       "id": "tuxing-c4-p7-q04",
       "type": "example-reveal",
-      "source": "【25河南事业】",
+      "source": "【2025河南事业】",
       "sourceBadgeVariant": "heading",
       "title": "例4 2 种元素：换算 · 讲义印64/笔记P50",
       "isRealQuestion": true,
@@ -701,7 +701,7 @@
     {
       "id": "tuxing-c4-p7-q05",
       "type": "example-reveal",
-      "source": "【22四川】",
+      "source": "【2022四川】",
       "sourceBadgeVariant": "heading",
       "title": "例5 找相同：自身 · 讲义印64/笔记P50",
       "isRealQuestion": true,
@@ -813,7 +813,7 @@
     {
       "id": "tuxing-c4-p7-q06",
       "type": "example-reveal",
-      "source": "【21河南事业】",
+      "source": "【2021河南事业】",
       "sourceBadgeVariant": "heading",
       "title": "例6 找相同：自身（比例） · 讲义印64/笔记P51",
       "isRealQuestion": true,
@@ -903,7 +903,7 @@
             "style": "strong"
           },
           {
-            "text": "C 的数量比为 2:2:1；A 为 3:2:1，B 为 2:3:1，D 为 3:1:1。"
+            "text": "C 的数量比为 2:2:1；A、D 都是 3:1:1（A 圆 3 个、D 三角形 3 个），B 只有圆和三角形两种，都不符合 2:2:1。"
           }
         ],
         [
@@ -932,7 +932,7 @@
     {
       "id": "tuxing-c4-p7-q07",
       "type": "example-reveal",
-      "source": "【24山西】",
+      "source": "【2024山西】",
       "sourceBadgeVariant": "heading",
       "title": "例7 找相同：内外 · 讲义印65/笔记P51",
       "isRealQuestion": true,

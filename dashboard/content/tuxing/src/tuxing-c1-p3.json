@@ -230,7 +230,7 @@
     {
       "id": "tuxing-c1-p3-q01",
       "type": "example-reveal",
-      "source": "【24山西】",
+      "source": "【2024山西】",
       "sourceBadgeVariant": "heading",
       "title": "例1 平移：拆分与就近 · 讲义印5/笔记P2",
       "isRealQuestion": true,
@@ -377,7 +377,7 @@
     {
       "id": "tuxing-c1-p3-q02",
       "type": "example-reveal",
-      "source": "【22江苏】",
+      "source": "【2022江苏】",
       "sourceBadgeVariant": "heading",
       "title": "例2 平移：“双胞胎”题型 · 讲义印5/笔记P2",
       "isRealQuestion": true,
@@ -453,7 +453,7 @@
             "style": "strong"
           },
           {
-            "text": "两枚点沿外圈移动，一枚在上排/左列之间往返，另一枚沿外圈逐步收拢；到第 5 幅两枚点落到同一格（右下），重合后图上只画一个黑点。"
+            "text": "两枚点沿外圈移动，一枚在上排/左列之间往返，另一枚沿外圈逐步收拢；前 5 幅两枚点始终分离（第 5 幅在左列上下两格），第 6 幅继续收拢至同一格（右下）才重合为一个黑点。"
           }
         ],
         [
@@ -503,7 +503,7 @@
     {
       "id": "tuxing-c1-p3-q03",
       "type": "example-reveal",
-      "source": "【23河北事业】",
+      "source": "【2023河北事业】",
       "sourceBadgeVariant": "heading",
       "title": "例3 平移：找方向，走到头 · 讲义印6/笔记P3",
       "isRealQuestion": true,
@@ -570,7 +570,7 @@
             "style": "strong"
           },
           {
-            "text": "每一列的黑块在自己的列内上下移动，到边界后按“走到头”规则折返或循环；逐列跟踪，第 5 幅四列分别在第 "
+            "text": "每一列的黑块在自己的列内纵向移动，方向延续上一幅；逐列跟踪，第 5 幅四列分别在第 "
           },
           {
             "text": "3、1、2、2",
@@ -586,7 +586,7 @@
             "style": "strong"
           },
           {
-            "text": "第 6 幅继续按同一方向走：第 1、4 列到顶行，第 2、3 列到底行。"
+            "text": "第 6 幅各列按同方向续接，四列黑块应落在第 1、3、3、1 行。"
           }
         ],
         [
@@ -643,7 +643,7 @@
     {
       "id": "tuxing-c1-p3-q04",
       "type": "example-reveal",
-      "source": "【24联考事业】",
+      "source": "【2024联考事业】",
       "sourceBadgeVariant": "heading",
       "title": "例4 16 宫格：内外分开 · 讲义印7/笔记P4",
       "isRealQuestion": true,

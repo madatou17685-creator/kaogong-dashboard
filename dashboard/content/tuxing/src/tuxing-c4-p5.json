@@ -246,7 +246,7 @@
     {
       "id": "tuxing-c4-p5-q01",
       "type": "example-reveal",
-      "source": "【25河南事业】",
+      "source": "【2025河南事业】",
       "sourceBadgeVariant": "heading",
       "title": "例1 点数量 · 讲义印56/笔记P42",
       "isRealQuestion": true,
@@ -361,7 +361,7 @@
     {
       "id": "tuxing-c4-p5-q02",
       "type": "example-reveal",
-      "source": "【26四川】",
+      "source": "【2026四川】",
       "sourceBadgeVariant": "heading",
       "title": "例2 切点 · 讲义印57/笔记P43",
       "isRealQuestion": true,
@@ -476,7 +476,7 @@
     {
       "id": "tuxing-c4-p5-q03",
       "type": "example-reveal",
-      "source": "【24江苏选调】",
+      "source": "【2024江苏选调】",
       "sourceBadgeVariant": "heading",
       "title": "例3 框上点 · 讲义印57/笔记P43",
       "isRealQuestion": true,
@@ -591,7 +591,7 @@
     {
       "id": "tuxing-c4-p5-q04",
       "type": "example-reveal",
-      "source": "【23联考】",
+      "source": "【2023联考】",
       "sourceBadgeVariant": "heading",
       "title": "例4 框内点（多边形） · 讲义印58/笔记P44",
       "isRealQuestion": true,
@@ -710,7 +710,7 @@
     {
       "id": "tuxing-c4-p5-q05",
       "type": "example-reveal",
-      "source": "【26浙江】",
+      "source": "【2026浙江】",
       "sourceBadgeVariant": "heading",
       "title": "例5 曲直交点 · 讲义印58/笔记P44",
       "isRealQuestion": true,

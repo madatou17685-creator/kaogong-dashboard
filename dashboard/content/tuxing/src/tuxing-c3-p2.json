@@ -290,7 +290,7 @@
     {
       "id": "tuxing-c3-p2-q01",
       "type": "example-reveal",
-      "source": "【26辽宁】",
+      "source": "【2026辽宁】",
       "sourceBadgeVariant": "heading",
       "title": "例1 对称轴识别 · 讲义印34/笔记P22",
       "isRealQuestion": true,
@@ -391,7 +391,7 @@
     {
       "id": "tuxing-c3-p2-q02",
       "type": "example-reveal",
-      "source": "【26天津事业】",
+      "source": "【2026天津事业】",
       "sourceBadgeVariant": "heading",
       "title": "例2 对称轴识别：题型创新 · 讲义印34/笔记P23",
       "isRealQuestion": true,
@@ -499,7 +499,7 @@
     {
       "id": "tuxing-c3-p2-q03",
       "type": "example-reveal",
-      "source": "【24江西】",
+      "source": "【2024江西】",
       "sourceBadgeVariant": "heading",
       "title": "例3 对称轴识别：A 与非 A · 讲义印35/笔记P23",
       "isRealQuestion": true,
@@ -607,7 +607,7 @@
     {
       "id": "tuxing-c3-p2-q04",
       "type": "example-reveal",
-      "source": "【21上海事业】",
+      "source": "【2021上海事业】",
       "sourceBadgeVariant": "heading",
       "title": "例4 对称轴识别：整体 · 讲义印35/笔记P24",
       "isRealQuestion": true,
@@ -677,7 +677,7 @@
             "text": "每幅图都沿"
           },
           {
-            "text": "左下—右上对角线",
+            "text": "左上—右下对角线",
             "style": "highlight-yellow"
           },
           {
@@ -719,7 +719,7 @@
     {
       "id": "tuxing-c3-p2-q05",
       "type": "example-reveal",
-      "source": "【25重庆事业】",
+      "source": "【2025重庆事业】",
       "sourceBadgeVariant": "heading",
       "title": "例5 对称轴方向 · 讲义印36/笔记P24",
       "isRealQuestion": true,
@@ -843,7 +843,7 @@
     {
       "id": "tuxing-c3-p2-q06",
       "type": "example-reveal",
-      "source": "【24福建事业】",
+      "source": "【2024福建事业】",
       "sourceBadgeVariant": "heading",
       "title": "例6 对称轴数量 · 讲义印36/笔记P25",
       "isRealQuestion": true,
@@ -958,7 +958,7 @@
     {
       "id": "tuxing-c3-p2-q07",
       "type": "example-reveal",
-      "source": "【25浙江事业】",
+      "source": "【2025浙江事业】",
       "sourceBadgeVariant": "heading",
       "title": "例7 对称轴与线 · 讲义印37/笔记P25",
       "isRealQuestion": true,
@@ -1016,7 +1016,7 @@
             "style": "strong"
           },
           {
-            "text": "每幅只有一条对称轴，方向和数量都无唯一答案，改看“对称轴与原图线条”的关系。"
+            "text": "五图加问号的接续序列，每幅只有一条对称轴，方向和数量都无唯一答案，改看“对称轴与原图线条”的关系。"
           }
         ],
         [
@@ -1032,7 +1032,7 @@
             "style": "highlight-yellow"
           },
           {
-            "text": "；②④⑥的对称轴不经过原图线条，只穿过空白或交点。"
+            "text": "；②④⑥的对称轴不经过原图线条，只穿过空白或交点。两种类型逐项交替，问号处是第 6 幅，应延续“不重合”一类。"
           }
         ],
         [
@@ -1041,7 +1041,7 @@
             "style": "strong"
           },
           {
-            "text": "C 把①③⑤与②④⑥分开，符合“轴与线重合/不重合”。"
+            "text": "C 的等腰梯形仅一条竖轴且轴过交点不压线，属“不重合”一类；A、D 的对称轴与原图线条重合，属①③⑤一类；B 无对称轴，接不上序列。"
           }
         ],
         [
@@ -1070,7 +1070,7 @@
     {
       "id": "tuxing-c3-p2-q08",
       "type": "example-reveal",
-      "source": "【26联考事业】",
+      "source": "【2026联考事业】",
       "sourceBadgeVariant": "heading",
       "title": "例8 对称轴与面 · 讲义印37/笔记P25",
       "isRealQuestion": true,
@@ -1189,7 +1189,7 @@
     {
       "id": "tuxing-c3-p2-q09",
       "type": "example-reveal",
-      "source": "【20国考】",
+      "source": "【2020国考】",
       "sourceBadgeVariant": "heading",
       "title": "例9 对称轴与点 · 讲义印38/笔记P26",
       "isRealQuestion": true,
@@ -1423,7 +1423,7 @@
     {
       "id": "tuxing-c3-p2-q11",
       "type": "example-reveal",
-      "source": "【25江苏选调】",
+      "source": "【2025江苏选调】",
       "sourceBadgeVariant": "heading",
       "title": "例11 多个对称图形：识别 · 讲义印38/笔记P26",
       "isRealQuestion": true,
@@ -1539,7 +1539,7 @@
     {
       "id": "tuxing-c3-p2-q12",
       "type": "example-reveal",
-      "source": "【22贵州】",
+      "source": "【2022贵州】",
       "sourceBadgeVariant": "heading",
       "title": "例12 多个对称图形：平行/垂直/相交 · 讲义印39/笔记P27",
       "isRealQuestion": true,

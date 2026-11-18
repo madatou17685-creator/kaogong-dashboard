@@ -206,7 +206,7 @@
     {
       "id": "tuxing-c1-p4-q01",
       "type": "example-reveal",
-      "source": "【23安徽事业】",
+      "source": "【2023安徽事业】",
       "sourceBadgeVariant": "heading",
       "title": "例5 16 宫格：点的运动（一） · 讲义印8/笔记P4",
       "isRealQuestion": true,
@@ -327,7 +327,7 @@
     {
       "id": "tuxing-c1-p4-q02",
       "type": "example-reveal",
-      "source": "【26国考】",
+      "source": "【2026国考】",
       "sourceBadgeVariant": "heading",
       "title": "例6 16 宫格：点的运动（二） · 讲义印8/笔记P4",
       "isRealQuestion": true,
@@ -460,7 +460,7 @@
     {
       "id": "tuxing-c1-p4-q03",
       "type": "example-reveal",
-      "source": "【22国考】",
+      "source": "【2022国考】",
       "sourceBadgeVariant": "heading",
       "title": "例7 16 宫格：拆分两部分 · 讲义印9/笔记P4",
       "isRealQuestion": true,
@@ -587,7 +587,7 @@
             "style": "strong"
           },
           {
-            "text": "每一横行的上下黑点数固定，缺项应保持“上 4、下 5”。"
+            "text": "仅看上下黑点数无法区分：A、C、D 同为上 4 下 5，只有 B 是上 3 下 5；真正的区分在上半 2×4 点阵——黑点按蛇形排列逐幅循环左移一格，缺项续接该移动。"
           }
         ],
         [
@@ -596,7 +596,7 @@
             "style": "strong"
           },
           {
-            "text": "A 上 4、下 5；B、C、D 的上半或下半黑点数不符。"
+            "text": "A 的上半黑点按蛇形左移一格续接且上 4 下 5；B 上 3 下 5 先排除，C、D 的蛇形位置接不上。"
           }
         ],
         [

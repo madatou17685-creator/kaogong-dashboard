@@ -1688,8 +1688,9 @@ export const tuxingGroup = createTutorialGroup({
         if (questions !== 161) problems.push(`题数 ${questions}，期望 161`);
         if (options !== 644) problems.push(`选项 ${options}，期望 644`);
         if (noteCount !== 644) problems.push(`note ${noteCount}/644`);
-        if (textQuestionCount !== 27) {
-          problems.push(`文字选项题 ${textQuestionCount}，期望 27`);
+        // M61.1：印56 例1 / 印57 例3 / 印63 例3 三题选项由误裁图形改为原稿文字分组 → 27+3=30
+        if (textQuestionCount !== 30) {
+          problems.push(`文字选项题 ${textQuestionCount}，期望 30`);
         }
         if (textNoteCount !== textOptionCount) {
           problems.push(`文字选项 note ${textNoteCount}/${textOptionCount}`);
@@ -1807,6 +1808,49 @@ export const tuxingGroup = createTutorialGroup({
         return {
           ok: true,
           detail: `${total}/${total} 题页面答案与 question-inventory 一致（160 编号 + 1 special）`,
+        };
+      },
+    },
+    {
+      id: "TX-28",
+      name: "来源标签年份统一 4 位（M61.2）",
+      run: async (): Promise<CheckResult> => {
+        const definition = getTutorialDefinition("tuxing");
+        if (!definition) {
+          return { ok: false, detail: "registry 里没有 tuxing" };
+        }
+        const pages = readTuxingPages("pages");
+        if (pages.length === 0) {
+          return {
+            ok: true,
+            skipped: true,
+            detail: "skip: 图形推理内容未构建（先跑 tutorial:build:tuxing --all）",
+          };
+        }
+        const problems: string[] = [];
+        let total = 0;
+        for (const { file, blocks } of pages) {
+          for (const block of blocks) {
+            if (!isTuxingQuestion(block)) continue;
+            total += 1;
+            const id = tuxingBlockId(block, file);
+            const source = typeof block.source === "string" ? block.source : "";
+            if (!/^【20\d{2}[^】]*】$/u.test(source)) {
+              problems.push(`${id}: source 非统一年份标签：${source || "(空)"}`);
+            }
+          }
+        }
+        if (total !== 161) problems.push(`题数 ${total}，期望 161`);
+        if (problems.length > 0) {
+          return {
+            ok: false,
+            detail: problems.slice(0, 8).join("；"),
+            repro: "npm run verify -- --only=TX-28",
+          };
+        }
+        return {
+          ok: true,
+          detail: `${total}/${total} 题来源标签均为 4 位年份（【20XX 考试/地区】）`,
         };
       },
     },

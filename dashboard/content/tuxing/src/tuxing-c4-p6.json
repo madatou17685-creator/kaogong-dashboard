@@ -193,7 +193,7 @@
     {
       "id": "tuxing-c4-p6-q01",
       "type": "example-reveal",
-      "source": "【26联考事业】",
+      "source": "【2026联考事业】",
       "sourceBadgeVariant": "heading",
       "title": "例1 曲线与直线：运算 · 讲义印59/笔记P45",
       "isRealQuestion": true,
@@ -326,7 +326,7 @@
     {
       "id": "tuxing-c4-p6-q02",
       "type": "example-reveal",
-      "source": "【22江苏】",
+      "source": "【2022江苏】",
       "sourceBadgeVariant": "heading",
       "title": "例2 横线与竖线：运算 · 讲义印60/笔记P46",
       "isRealQuestion": true,
@@ -409,7 +409,7 @@
             "style": "strong"
           },
           {
-            "text": "A 有 5 条横线、2 条竖线，横线多于竖线；B、C、D 的横竖线数量相等或竖线更多。"
+            "text": "A 有 3 条横线、2 条竖线，横线多于竖线；B、C、D 的横竖线数量相等或竖线更多。"
           }
         ],
         [
@@ -438,7 +438,7 @@
     {
       "id": "tuxing-c4-p6-q03",
       "type": "example-reveal",
-      "source": "【22联考】",
+      "source": "【2022联考】",
       "sourceBadgeVariant": "heading",
       "title": "例3 黑框与白框：运算 · 讲义印60/笔记P46",
       "isRealQuestion": true,
@@ -564,7 +564,7 @@
     {
       "id": "tuxing-c4-p6-q04",
       "type": "example-reveal",
-      "source": "【25重庆事业】",
+      "source": "【2025重庆事业】",
       "sourceBadgeVariant": "heading",
       "title": "例4 大框与小框：运算 · 讲义印60/笔记P46",
       "isRealQuestion": true,
@@ -690,7 +690,7 @@
     {
       "id": "tuxing-c4-p6-q05",
       "type": "example-reveal",
-      "source": "【25浙江事业】",
+      "source": "【2025浙江事业】",
       "sourceBadgeVariant": "heading",
       "title": "例5 平行线 · 讲义印61/笔记P47",
       "isRealQuestion": true,

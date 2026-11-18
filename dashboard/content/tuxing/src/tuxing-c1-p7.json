@@ -189,7 +189,7 @@
     {
       "id": "tuxing-c1-p7-q01",
       "type": "example-reveal",
-      "source": "【25联考】",
+      "source": "【2025联考】",
       "sourceBadgeVariant": "heading",
       "title": "例16 相邻比较 + 移动 · 讲义印16/笔记P11",
       "isRealQuestion": true,
@@ -322,7 +322,7 @@
     {
       "id": "tuxing-c1-p7-q02",
       "type": "example-reveal",
-      "source": "【25联考事业】",
+      "source": "【2025联考事业】",
       "sourceBadgeVariant": "heading",
       "title": "例17 相邻比较 + 颜色 · 讲义印17/笔记P12",
       "isRealQuestion": true,
@@ -380,7 +380,7 @@
             "style": "strong"
           },
           {
-            "text": "5×5 黑白格，黑块位置大部分不变，少数格子颜色互换，走相邻比较。"
+            "text": "6 列 × 5 行黑白格，黑块位置大部分不变，少数格子颜色互换，走相邻比较。"
           }
         ],
         [
