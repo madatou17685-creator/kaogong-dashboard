@@ -1,0 +1,237 @@
+{
+  "pageId": "tuxing-c6-p3",
+  "operations": [
+    {
+      "op": "insertBefore",
+      "blockId": "tuxing-c6-p3-q01",
+      "blocks": [
+        {
+          "id": "tuxing-c6-p3-sc01",
+          "type": "source-compare",
+          "title": "四面体与多面体：箭头法 + 公共边",
+          "leftTitle": "两本原稿怎么说",
+          "rightTitle": "本站怎么讲",
+          "quotes": [
+            {
+              "sourceName": "刘义恒讲义",
+              "sourceKind": "primary",
+              "locator": "讲义印87",
+              "text": "多面体：公共边长度。",
+              "note": "讲义用例2示范多面体公共边长度；四面体在印84–86。"
+            },
+            {
+              "sourceName": "刘义恒笔记",
+              "sourceKind": "secondary",
+              "locator": "笔记P72",
+              "text": "四面体：箭头法（找唯一，定方向）。",
+              "note": "笔记把四面体的箭头法和公共边写在一起。"
+            }
+          ],
+          "ourReading": [
+            [
+              {
+                "text": "本站把四面体固定为“先找唯一画箭头→再用公共边校验→最后看自身左右”的三步。"
+              }
+            ]
+          ],
+          "difference": [
+            [
+              {
+                "text": "讲义给多面体公共边长；笔记把四面体的箭头法、公共边两条规则和“箭头法主、公共边辅”的推荐写全。本站用 5 道题把四面体、多面体分开练。"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "op": "navInsert",
+      "after": "tuxing-c6-p3-nav-1",
+      "item": {
+        "id": "tuxing-c6-p3-nav-source",
+        "label": "来源对照",
+        "targetBlockId": "tuxing-c6-p3-sc01"
+      }
+    },
+    {
+      "op": "updateOption",
+      "blockId": "tuxing-c6-p3-q01",
+      "optionKey": "A",
+      "set": {
+        "note": "正确：灰带与黑块在右面，线条方向与展开图一致",
+        "noteTone": "positive"
+      }
+    },
+    {
+      "op": "updateOption",
+      "blockId": "tuxing-c6-p3-q01",
+      "optionKey": "B",
+      "set": {
+        "note": "灰块落在左面，与题干灰面在右的位置相反",
+        "noteTone": "negative"
+      }
+    },
+    {
+      "op": "updateOption",
+      "blockId": "tuxing-c6-p3-q01",
+      "optionKey": "C",
+      "set": {
+        "note": "黑块位置下移，与灰带未连成同一斜带",
+        "noteTone": "negative"
+      }
+    },
+    {
+      "op": "updateOption",
+      "blockId": "tuxing-c6-p3-q01",
+      "optionKey": "D",
+      "set": {
+        "note": "灰面翻到左面，线条方向也与题干相反",
+        "noteTone": "negative"
+      }
+    },
+    {
+      "op": "updateOption",
+      "blockId": "tuxing-c6-p3-q02",
+      "optionKey": "A",
+      "set": {
+        "note": "灰面落在中间小三角，应为顶部的大三角",
+        "noteTone": "negative"
+      }
+    },
+    {
+      "op": "updateOption",
+      "blockId": "tuxing-c6-p3-q02",
+      "optionKey": "B",
+      "set": {
+        "note": "黑面画在顶部，与题干黑面的位置相反",
+        "noteTone": "negative"
+      }
+    },
+    {
+      "op": "updateOption",
+      "blockId": "tuxing-c6-p3-q02",
+      "optionKey": "C",
+      "set": {
+        "note": "正确：灰顶面、黑面与白面的相邻顺序一致",
+        "noteTone": "positive"
+      }
+    },
+    {
+      "op": "updateOption",
+      "blockId": "tuxing-c6-p3-q02",
+      "optionKey": "D",
+      "set": {
+        "note": "黑面与白面位置互换，图案方向相反",
+        "noteTone": "negative"
+      }
+    },
+    {
+      "op": "updateOption",
+      "blockId": "tuxing-c6-p3-q03",
+      "optionKey": "A",
+      "set": {
+        "note": "黑色楔形落在折叠面外侧，公共边处断开",
+        "noteTone": "negative"
+      }
+    },
+    {
+      "op": "updateOption",
+      "blockId": "tuxing-c6-p3-q03",
+      "optionKey": "B",
+      "set": {
+        "note": "正确：黑色楔形与公共边、折痕连续且位置一致",
+        "noteTone": "positive"
+      }
+    },
+    {
+      "op": "updateOption",
+      "blockId": "tuxing-c6-p3-q03",
+      "optionKey": "C",
+      "set": {
+        "note": "黑色楔形缺失，展开图中的黑块未折出",
+        "noteTone": "negative"
+      }
+    },
+    {
+      "op": "updateOption",
+      "blockId": "tuxing-c6-p3-q03",
+      "optionKey": "D",
+      "set": {
+        "note": "黑楔形翻到右下方，与公共边方向相反",
+        "noteTone": "negative"
+      }
+    },
+    {
+      "op": "updateOption",
+      "blockId": "tuxing-c6-p3-q04",
+      "optionKey": "A",
+      "set": {
+        "note": "底部菱形短边接长边，折合后出现缺口",
+        "noteTone": "negative"
+      }
+    },
+    {
+      "op": "updateOption",
+      "blockId": "tuxing-c6-p3-q04",
+      "optionKey": "B",
+      "set": {
+        "note": "矩形面短边与斜边不等，公共边错位",
+        "noteTone": "negative"
+      }
+    },
+    {
+      "op": "updateOption",
+      "blockId": "tuxing-c6-p3-q04",
+      "optionKey": "C",
+      "set": {
+        "note": "正确：各公共边等长，斜面与底面能闭合",
+        "noteTone": "positive"
+      }
+    },
+    {
+      "op": "updateOption",
+      "blockId": "tuxing-c6-p3-q04",
+      "optionKey": "D",
+      "set": {
+        "note": "菱形方向接反，公共边长度不匹配，无法闭合",
+        "noteTone": "negative"
+      }
+    },
+    {
+      "op": "updateOption",
+      "blockId": "tuxing-c6-p3-q05",
+      "optionKey": "A",
+      "set": {
+        "note": "左侧菱形短边接长边，折起后出现错位",
+        "noteTone": "negative"
+      }
+    },
+    {
+      "op": "updateOption",
+      "blockId": "tuxing-c6-p3-q05",
+      "optionKey": "B",
+      "set": {
+        "note": "正确：各斜边与短边等长对接，面形吻合",
+        "noteTone": "positive"
+      }
+    },
+    {
+      "op": "updateOption",
+      "blockId": "tuxing-c6-p3-q05",
+      "optionKey": "C",
+      "set": {
+        "note": "上侧三角形与相邻面边长不等，折起有缺口",
+        "noteTone": "negative"
+      }
+    },
+    {
+      "op": "updateOption",
+      "blockId": "tuxing-c6-p3-q05",
+      "optionKey": "D",
+      "set": {
+        "note": "右侧菱形接反，公共边长度不符，出现缺口",
+        "noteTone": "negative"
+      }
+    }
+  ]
+}

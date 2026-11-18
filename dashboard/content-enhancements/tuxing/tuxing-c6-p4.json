@@ -1,0 +1,582 @@
+{
+  "pageId": "tuxing-c6-p4",
+  "operations": [
+    {
+      "op": "insertBefore",
+      "blockId": "tuxing-c6-p4-q01",
+      "blocks": [
+        {
+          "id": "tuxing-c6-p4-sc01",
+          "type": "source-compare",
+          "title": "三视图：外部轮廓定方向",
+          "leftTitle": "两本原稿怎么说",
+          "rightTitle": "本站怎么讲",
+          "quotes": [
+            {
+              "sourceName": "刘义恒讲义",
+              "sourceKind": "primary",
+              "locator": "讲义印87–88",
+              "text": "主视图（从正面看）、俯视图（从头顶向下看）、左视图（从左侧看）。",
+              "note": "讲义先给三个视角，再给四条注意事项。"
+            },
+            {
+              "sourceName": "刘义恒笔记",
+              "sourceKind": "secondary",
+              "locator": "笔记P74",
+              "text": "外部轮廓定方向，内部线条定选项；注意：内部线条容易挖坑、遮挡部分不画线、曲面变直线。",
+              "note": "笔记把四条注意事项和答题思路写在一起。"
+            }
+          ],
+          "ourReading": [
+            [
+              {
+                "text": "本站把三视图固定为“先看外部轮廓→再盯内部线条→最后用遮挡/曲面修正”的三步。"
+              }
+            ]
+          ],
+          "difference": [
+            [
+              {
+                "text": "讲义给三个视角；笔记补了四条注意事项和“外部轮廓定方向、内部线条定选项”的答题思路。本站用 10 道题把小方块、找非视图、俯视+主视、左视、魔方分开练。"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "op": "navInsert",
+      "after": "tuxing-c6-p4-nav-1",
+      "item": {
+        "id": "tuxing-c6-p4-nav-source",
+        "label": "来源对照",
+        "targetBlockId": "tuxing-c6-p4-sc01"
+      }
+    },
+    {
+      "op": "insertAfter",
+      "blockId": "tuxing-c6-p4-sc01",
+      "blocks": [
+        {
+          "id": "tuxing-c6-p4-sdref01",
+          "type": "media",
+          "title": "推演参考图（首题题干）",
+          "src": "assets/49798b6cc8bd246a78eb076a923d011668c2746726abdbd919bf905ac6d0a972.png",
+          "alt": "例1 三视图：小方块 · 讲义印88/笔记P74 题干图",
+          "caption": "先对照这张图，再逐步判断；每步只回答一个问题。",
+          "maxWidth": "min(44rem, 100%)"
+        },
+        {
+          "id": "tuxing-c6-p4-sd01",
+          "type": "step-drill",
+          "title": "跟做：三视图先外后内",
+          "intro": [
+            [
+              {
+                "text": "外部轮廓定方向，内部线条定选项；遮挡不画线，曲面变直线。"
+              }
+            ]
+          ],
+          "steps": [
+            {
+              "id": "s1",
+              "prompt": "三视图包括？",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "主视图、俯视图、左视图"
+                },
+                {
+                  "key": "B",
+                  "text": "正面、背面、侧面"
+                },
+                {
+                  "key": "C",
+                  "text": "上面、下面、中间"
+                },
+                {
+                  "key": "D",
+                  "text": "内、外、中"
+                }
+              ],
+              "answer": "A",
+              "explanation": [
+                [
+                  {
+                    "text": "三视图固定为主视图、俯视图、左视图。"
+                  }
+                ]
+              ]
+            },
+            {
+              "id": "s2",
+              "prompt": "三视图答题思路是？",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "外部轮廓定方向，内部线条定选项"
+                },
+                {
+                  "key": "B",
+                  "text": "先数面，再数点"
+                },
+                {
+                  "key": "C",
+                  "text": "先看对称，再看曲直"
+                },
+                {
+                  "key": "D",
+                  "text": "先看颜色，再看大小"
+                }
+              ],
+              "answer": "A",
+              "explanation": [
+                [
+                  {
+                    "text": "先看外部轮廓排除方向，再用内部线条定选项。"
+                  }
+                ]
+              ]
+            },
+            {
+              "id": "s3",
+              "prompt": "被遮挡的部分怎么画？",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "画实线"
+                },
+                {
+                  "key": "B",
+                  "text": "不画线"
+                },
+                {
+                  "key": "C",
+                  "text": "画虚线"
+                },
+                {
+                  "key": "D",
+                  "text": "画粗线"
+                }
+              ],
+              "answer": "B",
+              "explanation": [
+                [
+                  {
+                    "text": "被遮挡部分不画线；这是三视图最容易挖坑的地方。"
+                  }
+                ]
+              ]
+            },
+            {
+              "id": "s4",
+              "prompt": "曲面在三视图里会变成？",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "曲线"
+                },
+                {
+                  "key": "B",
+                  "text": "直线"
+                },
+                {
+                  "key": "C",
+                  "text": "点"
+                },
+                {
+                  "key": "D",
+                  "text": "面"
+                }
+              ],
+              "answer": "B",
+              "explanation": [
+                [
+                  {
+                    "text": "曲面会变成直线图；不要按立体直觉画成曲线。"
+                  }
+                ]
+              ]
+            }
+          ],
+          "summary": [
+            [
+              {
+                "text": "三视图：外部轮廓定方向 → 内部线条定选项 → 遮挡不画、曲面变直。"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "op": "navInsert",
+      "after": "tuxing-c6-p4-nav-source",
+      "item": {
+        "id": "tuxing-c6-p4-nav-drill",
+        "label": "跟做推演",
+        "targetBlockId": "tuxing-c6-p4-sd01"
+      }
+    },
+    {
+      "op": "updateOption",
+      "blockId": "tuxing-c6-p4-q01",
+      "optionKey": "A",
+      "set": {
+        "note": "左列高度与主视图不符，少了一层方块",
+        "noteTone": "negative"
+      }
+    },
+    {
+      "op": "updateOption",
+      "blockId": "tuxing-c6-p4-q01",
+      "optionKey": "B",
+      "set": {
+        "note": "底面缺口与俯视图轮廓不符，位置偏移",
+        "noteTone": "negative"
+      }
+    },
+    {
+      "op": "updateOption",
+      "blockId": "tuxing-c6-p4-q01",
+      "optionKey": "C",
+      "set": {
+        "note": "右列高度超出左视图，方块数量多出",
+        "noteTone": "negative"
+      }
+    },
+    {
+      "op": "updateOption",
+      "blockId": "tuxing-c6-p4-q01",
+      "optionKey": "D",
+      "set": {
+        "note": "正确：底面轮廓与俯视图一致，各列高度同时满足",
+        "noteTone": "positive"
+      }
+    },
+    {
+      "op": "updateOption",
+      "blockId": "tuxing-c6-p4-q02",
+      "optionKey": "A",
+      "set": {
+        "note": "正视方向可见斜切线与底部凸块，是可能视图",
+        "noteTone": "negative"
+      }
+    },
+    {
+      "op": "updateOption",
+      "blockId": "tuxing-c6-p4-q02",
+      "optionKey": "B",
+      "set": {
+        "note": "侧视轮廓与内部竖线吻合，是可能视图",
+        "noteTone": "negative"
+      }
+    },
+    {
+      "op": "updateOption",
+      "blockId": "tuxing-c6-p4-q02",
+      "optionKey": "C",
+      "set": {
+        "note": "正确：把实心弧形画成贯穿拱洞，多出镂空轮廓",
+        "noteTone": "positive"
+      }
+    },
+    {
+      "op": "updateOption",
+      "blockId": "tuxing-c6-p4-q02",
+      "optionKey": "D",
+      "set": {
+        "note": "另一侧视方向可得到，是可能视图",
+        "noteTone": "negative"
+      }
+    },
+    {
+      "op": "updateOption",
+      "blockId": "tuxing-c6-p4-q03",
+      "optionKey": "A",
+      "set": {
+        "note": "俯视图凸起偏左，与立体图右侧缺口不符",
+        "noteTone": "negative"
+      }
+    },
+    {
+      "op": "updateOption",
+      "blockId": "tuxing-c6-p4-q03",
+      "optionKey": "B",
+      "set": {
+        "note": "主视图斜线终点偏移，未落在右下角",
+        "noteTone": "negative"
+      }
+    },
+    {
+      "op": "updateOption",
+      "blockId": "tuxing-c6-p4-q03",
+      "optionKey": "C",
+      "set": {
+        "note": "俯视图内部竖线位置相反，轮廓不符",
+        "noteTone": "negative"
+      }
+    },
+    {
+      "op": "updateOption",
+      "blockId": "tuxing-c6-p4-q03",
+      "optionKey": "D",
+      "set": {
+        "note": "正确：L 形外轮廓与右侧斜线位置均吻合",
+        "noteTone": "positive"
+      }
+    },
+    {
+      "op": "updateOption",
+      "blockId": "tuxing-c6-p4-q04",
+      "optionKey": "A",
+      "set": {
+        "note": "俯视图分隔线少一条，与阶梯块数不符",
+        "noteTone": "negative"
+      }
+    },
+    {
+      "op": "updateOption",
+      "blockId": "tuxing-c6-p4-q04",
+      "optionKey": "B",
+      "set": {
+        "note": "俯视图多出横向分隔线，阶梯位置不符",
+        "noteTone": "negative"
+      }
+    },
+    {
+      "op": "updateOption",
+      "blockId": "tuxing-c6-p4-q04",
+      "optionKey": "C",
+      "set": {
+        "note": "主视图缺口高度与立体图不一致，少画一级",
+        "noteTone": "negative"
+      }
+    },
+    {
+      "op": "updateOption",
+      "blockId": "tuxing-c6-p4-q04",
+      "optionKey": "D",
+      "set": {
+        "note": "正确：主视图阶梯高度与俯视图分隔线数量吻合",
+        "noteTone": "positive"
+      }
+    },
+    {
+      "op": "updateOption",
+      "blockId": "tuxing-c6-p4-q05",
+      "optionKey": "A",
+      "set": {
+        "note": "主视图凸块斜边方向与立体图相反",
+        "noteTone": "negative"
+      }
+    },
+    {
+      "op": "updateOption",
+      "blockId": "tuxing-c6-p4-q05",
+      "optionKey": "B",
+      "set": {
+        "note": "主视图凸块画成斜尖顶，与平顶不符",
+        "noteTone": "negative"
+      }
+    },
+    {
+      "op": "updateOption",
+      "blockId": "tuxing-c6-p4-q05",
+      "optionKey": "C",
+      "set": {
+        "note": "正确：台阶轮廓与左视图内部横线位置一致",
+        "noteTone": "positive"
+      }
+    },
+    {
+      "op": "updateOption",
+      "blockId": "tuxing-c6-p4-q05",
+      "optionKey": "D",
+      "set": {
+        "note": "主视图右侧多出斜角，外轮廓不符",
+        "noteTone": "negative"
+      }
+    },
+    {
+      "op": "updateOption",
+      "blockId": "tuxing-c6-p4-q06",
+      "optionKey": "A",
+      "set": {
+        "note": "第一组视图错配为斜切棱柱，不是圆柱",
+        "noteTone": "negative"
+      }
+    },
+    {
+      "op": "updateOption",
+      "blockId": "tuxing-c6-p4-q06",
+      "optionKey": "B",
+      "set": {
+        "note": "三组视图与几何体的对应顺序错位",
+        "noteTone": "negative"
+      }
+    },
+    {
+      "op": "updateOption",
+      "blockId": "tuxing-c6-p4-q06",
+      "optionKey": "C",
+      "set": {
+        "note": "视图组顺序与圆柱、正方体、圆台的对应不符",
+        "noteTone": "negative"
+      }
+    },
+    {
+      "op": "updateOption",
+      "blockId": "tuxing-c6-p4-q06",
+      "optionKey": "D",
+      "set": {
+        "note": "正确：圆柱、正方体、圆台与三组视图依次对应",
+        "noteTone": "positive"
+      }
+    },
+    {
+      "op": "updateOption",
+      "blockId": "tuxing-c6-p4-q07",
+      "optionKey": "A",
+      "set": {
+        "note": "矩形轮廓与圆台俯视图不符，缺少内轮廓",
+        "noteTone": "negative"
+      }
+    },
+    {
+      "op": "updateOption",
+      "blockId": "tuxing-c6-p4-q07",
+      "optionKey": "B",
+      "set": {
+        "note": "正确：外方内方的俯视图对应圆台上下底面",
+        "noteTone": "positive"
+      }
+    },
+    {
+      "op": "updateOption",
+      "blockId": "tuxing-c6-p4-q07",
+      "optionKey": "C",
+      "set": {
+        "note": "内轮廓画成圆，圆台上下底应为方形",
+        "noteTone": "negative"
+      }
+    },
+    {
+      "op": "updateOption",
+      "blockId": "tuxing-c6-p4-q07",
+      "optionKey": "D",
+      "set": {
+        "note": "内外轮廓颠倒且多画圆，与圆台不符",
+        "noteTone": "negative"
+      }
+    },
+    {
+      "op": "updateOption",
+      "blockId": "tuxing-c6-p4-q08",
+      "optionKey": "A",
+      "set": {
+        "note": "正确：方块数比前一图多 1，缺口位置继续移动",
+        "noteTone": "positive"
+      }
+    },
+    {
+      "op": "updateOption",
+      "blockId": "tuxing-c6-p4-q08",
+      "optionKey": "B",
+      "set": {
+        "note": "方块总数偏少，未延续逐图递增的规律",
+        "noteTone": "negative"
+      }
+    },
+    {
+      "op": "updateOption",
+      "blockId": "tuxing-c6-p4-q08",
+      "optionKey": "C",
+      "set": {
+        "note": "方块总数偏多，增加幅度与序列不符",
+        "noteTone": "negative"
+      }
+    },
+    {
+      "op": "updateOption",
+      "blockId": "tuxing-c6-p4-q08",
+      "optionKey": "D",
+      "set": {
+        "note": "缺口停在原位，未按规律继续移动",
+        "noteTone": "negative"
+      }
+    },
+    {
+      "op": "updateOption",
+      "blockId": "tuxing-c6-p4-q09",
+      "optionKey": "A",
+      "set": {
+        "note": "正确：灰块落在左侧一列、黑块落在下方一行，位置与两视图一致",
+        "noteTone": "positive"
+      }
+    },
+    {
+      "op": "updateOption",
+      "blockId": "tuxing-c6-p4-q09",
+      "optionKey": "B",
+      "set": {
+        "note": "黑白块位置互换，灰块所在列与左视图不符",
+        "noteTone": "negative"
+      }
+    },
+    {
+      "op": "updateOption",
+      "blockId": "tuxing-c6-p4-q09",
+      "optionKey": "C",
+      "set": {
+        "note": "右下多出一块灰块，俯视图颜色数量不符",
+        "noteTone": "negative"
+      }
+    },
+    {
+      "op": "updateOption",
+      "blockId": "tuxing-c6-p4-q09",
+      "optionKey": "D",
+      "set": {
+        "note": "黑块偏左上，与主视图下方黑块的位置不符",
+        "noteTone": "negative"
+      }
+    },
+    {
+      "op": "updateOption",
+      "blockId": "tuxing-c6-p4-q10",
+      "optionKey": "A",
+      "set": {
+        "note": "灰格间距与某一可见面旋转后一致，属可能视图",
+        "noteTone": "negative"
+      }
+    },
+    {
+      "op": "updateOption",
+      "blockId": "tuxing-c6-p4-q10",
+      "optionKey": "B",
+      "set": {
+        "note": "灰格排布可由某一面旋转得到，属可能视图",
+        "noteTone": "negative"
+      }
+    },
+    {
+      "op": "updateOption",
+      "blockId": "tuxing-c6-p4-q10",
+      "optionKey": "C",
+      "set": {
+        "note": "灰格相对位置符合某一面的旋转，属可能视图",
+        "noteTone": "negative"
+      }
+    },
+    {
+      "op": "updateOption",
+      "blockId": "tuxing-c6-p4-q10",
+      "optionKey": "D",
+      "set": {
+        "note": "正确：灰格呈折线排布，无法由任一可见面旋转得到",
+        "noteTone": "positive"
+      }
+    }
+  ]
+}

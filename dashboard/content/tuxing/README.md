@@ -28,6 +28,26 @@
 不读取网站 API、不导出 72 题答案、不绕过 401、不复制网站正文/解析/图片。
 因此本目录**不生成** `qa-website-answers.md`；答案只认讲义印 104–105（第 161 题按上述红笔+复算口径）。
 
+## 深化层（M60）
+
+- `deepening/source-compare.json`：36 页「两本原稿怎么说 / 本站怎么讲 / 差异或补充」作者数据；每页 1 条讲义短引 + 1 条笔记短引，引文 ≤60 字（上限 80）。
+- `deepening/source-quotes.md`：72 条引文的页码、原文与图像核对记录；OCR 只检索，最终以 `render/printed-pNNN.png` 和 notes 页图为准。
+- `deepening/step-drills.json`：26 页 / 99 步分步推演作者数据（TX-D2）；空间类推演前插首题题干图作参考图。
+- `deepening/option-notes.json`：161 题 × 4 选项 note 作者数据（TX-D3）。
+- `scripts/build-tuxing-enhancements.ts` 读取上述作者数据，生成 `content-enhancements/tuxing/*.json`；`build-tuxing.ts` 构建时应用增强层，**不手改 `src/` 正文**。
+- `registry.ts` 的 `sourceNote` 上屏答案口径；第 161 题 `isRealQuestion: false`，页内 `callout` 说明「印25 未编号、答案页未列」。
+- 答案不变：160 条 `answer-key`（印104–105）+ 1 条 `red-pen+logic`（第 161 题）；TX-27 全量对账。
+
+### M60 深化后状态（2026-11-18）
+
+- 构建：36 页 / **496 块** / **161 题** / **731 图引用**（725 唯一文件 + 6 张推演参考图复用）。
+- 来源对照：**36/36 页** 有 `source-compare`，每页 primary（讲义）+ secondary（笔记）各 1 条；72 条引文见 `deepening/source-quotes.md`。
+- 分步推演：**26 页 / 99 步**，c7-p1 为 6 步 3+3 判定树；空间 6 页带首题题干图参考。
+- 选项诊断：**644/644 项** note（161 题 × 4），27 道文字选项 108/108；每题 1 个 positive 且等于答案。
+- 工具：速查 7 节（3+3/位置/样式/属性/数量/关系空间/易错）；训练场 161 题 / 6 类（位置/样式/属性/数量/特殊/空间）。
+- 内容复核：`deepening/content-issues.md` 记录 6 个高优先级图/解析疑似错位 + 10 个中优先级计数/方向不符；未改答案。
+- 验收：`TX-23`～`TX-27`；`tutorial:verify tuxing` 22/22；`e2e:tuxing` 248/248；`e2e:tuxing-drills` 20/20；responsive 144/144；证据 `dashboard/docs/evidence/m60/`。
+
 ## 裁图管线（M14.0）
 
 ```bash

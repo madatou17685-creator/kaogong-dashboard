@@ -1,0 +1,321 @@
+{
+  "pageId": "tuxing-c2-p2",
+  "operations": [
+    {
+      "op": "insertBefore",
+      "blockId": "tuxing-c2-p2-q01",
+      "blocks": [
+        {
+          "id": "tuxing-c2-p2-sc01",
+          "type": "source-compare",
+          "title": "加减同异：四种运算的定义",
+          "leftTitle": "两本原稿怎么说",
+          "rightTitle": "本站怎么讲",
+          "quotes": [
+            {
+              "sourceName": "刘义恒讲义",
+              "sourceKind": "primary",
+              "locator": "讲义印18",
+              "text": "题型：两组图、九宫格；规律：图1和图2运算得到图3（高频）。",
+              "note": "讲义先给题型与运算方向。"
+            },
+            {
+              "sourceName": "刘义恒笔记",
+              "sourceKind": "secondary",
+              "locator": "笔记P13",
+              "text": "解题思路：相加、相减、求同、求异；求异是高频考点。",
+              "note": "笔记补了“求同保留相同、求异删除相同再重组”。"
+            }
+          ],
+          "ourReading": [
+            [
+              {
+                "text": "本站把四种运算做成“先看前两幅相同部分→再决定加/减/同/异→最后重组”的三步。"
+              }
+            ]
+          ],
+          "difference": [
+            [
+              {
+                "text": "讲义给运算定义；笔记补了“求同保留相同、求异删除相同再重组”和“相减与求异的区别是是否重新组合”。本站用 3 道题分别练相加、求同、求异。"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "op": "navInsert",
+      "after": "tuxing-c2-p2-nav-1",
+      "item": {
+        "id": "tuxing-c2-p2-nav-source",
+        "label": "来源对照",
+        "targetBlockId": "tuxing-c2-p2-sc01"
+      }
+    },
+    {
+      "op": "insertAfter",
+      "blockId": "tuxing-c2-p2-sc01",
+      "blocks": [
+        {
+          "id": "tuxing-c2-p2-sd01",
+          "type": "step-drill",
+          "title": "跟做：加减同异的四种运算",
+          "intro": [
+            [
+              {
+                "text": "图案部分一样，先走样式；四种运算先看前两幅图的相同部分。"
+              }
+            ]
+          ],
+          "steps": [
+            {
+              "id": "s1",
+              "prompt": "两组图，图案部分一样，先考虑？",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "位置"
+                },
+                {
+                  "key": "B",
+                  "text": "样式（加减同异）"
+                },
+                {
+                  "key": "C",
+                  "text": "属性"
+                },
+                {
+                  "key": "D",
+                  "text": "数量"
+                }
+              ],
+              "answer": "B",
+              "explanation": [
+                [
+                  {
+                    "text": "“部分一样”是样式规律的入口；完全一样才先看位置。"
+                  }
+                ]
+              ]
+            },
+            {
+              "id": "s2",
+              "prompt": "求同是？",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "保留相同部分"
+                },
+                {
+                  "key": "B",
+                  "text": "删除相同部分"
+                },
+                {
+                  "key": "C",
+                  "text": "全部相加"
+                },
+                {
+                  "key": "D",
+                  "text": "全部相减"
+                }
+              ],
+              "answer": "A",
+              "explanation": [
+                [
+                  {
+                    "text": "求同保留两幅图共有的部分；求异才是删除相同部分。"
+                  }
+                ]
+              ]
+            },
+            {
+              "id": "s3",
+              "prompt": "求异是？",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "保留相同部分"
+                },
+                {
+                  "key": "B",
+                  "text": "删除相同部分，再重组"
+                },
+                {
+                  "key": "C",
+                  "text": "只保留外框"
+                },
+                {
+                  "key": "D",
+                  "text": "只保留内部"
+                }
+              ],
+              "answer": "B",
+              "explanation": [
+                [
+                  {
+                    "text": "求异删除相同部分后，把不同部分重新组合；这是高频考点。"
+                  }
+                ]
+              ]
+            },
+            {
+              "id": "s4",
+              "prompt": "相减和求异的区别是？",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "是否重新组合"
+                },
+                {
+                  "key": "B",
+                  "text": "是否有外框"
+                },
+                {
+                  "key": "C",
+                  "text": "是否看颜色"
+                },
+                {
+                  "key": "D",
+                  "text": "是否数面"
+                }
+              ],
+              "answer": "A",
+              "explanation": [
+                [
+                  {
+                    "text": "相减不重新组合，求异会重新组合；这是两者最容易混的地方。"
+                  }
+                ]
+              ]
+            }
+          ],
+          "summary": [
+            [
+              {
+                "text": "加减同异：先看相同部分 → 定加/减/同/异 → 求异记得重组。"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "op": "navInsert",
+      "after": "tuxing-c2-p2-nav-source",
+      "item": {
+        "id": "tuxing-c2-p2-nav-drill",
+        "label": "跟做推演",
+        "targetBlockId": "tuxing-c2-p2-sd01"
+      }
+    },
+    {
+      "op": "updateOption",
+      "blockId": "tuxing-c2-p2-q01",
+      "optionKey": "A",
+      "set": {
+        "note": "U 形框内左右两组图形直接叠加，四个黑三角都在且位置重合",
+        "noteTone": "positive"
+      }
+    },
+    {
+      "op": "updateOption",
+      "blockId": "tuxing-c2-p2-q01",
+      "optionKey": "B",
+      "set": {
+        "note": "中间两枚三角挤在一起，叠加位置错开",
+        "noteTone": "negative"
+      }
+    },
+    {
+      "op": "updateOption",
+      "blockId": "tuxing-c2-p2-q01",
+      "optionKey": "C",
+      "set": {
+        "note": "黑色连成一片，两个图形被填实、少了一组",
+        "noteTone": "negative"
+      }
+    },
+    {
+      "op": "updateOption",
+      "blockId": "tuxing-c2-p2-q01",
+      "optionKey": "D",
+      "set": {
+        "note": "叠加后多出实心块，白三角被黑色盖住",
+        "noteTone": "negative"
+      }
+    },
+    {
+      "op": "updateOption",
+      "blockId": "tuxing-c2-p2-q02",
+      "optionKey": "A",
+      "set": {
+        "note": "留下四个分离的黑六边形，把不同部分也保留了",
+        "noteTone": "negative"
+      }
+    },
+    {
+      "op": "updateOption",
+      "blockId": "tuxing-c2-p2-q02",
+      "optionKey": "B",
+      "set": {
+        "note": "黑六边形围成一圈，重合位置判断错，留下过多",
+        "noteTone": "negative"
+      }
+    },
+    {
+      "op": "updateOption",
+      "blockId": "tuxing-c2-p2-q02",
+      "optionKey": "C",
+      "set": {
+        "note": "分散的黑六边形都留下，没有做求同删减",
+        "noteTone": "negative"
+      }
+    },
+    {
+      "op": "updateOption",
+      "blockId": "tuxing-c2-p2-q02",
+      "optionKey": "D",
+      "set": {
+        "note": "前两幅六边形只有中间一个位置重合，求同后只留这个六边形",
+        "noteTone": "positive"
+      }
+    },
+    {
+      "op": "updateOption",
+      "blockId": "tuxing-c2-p2-q03",
+      "optionKey": "A",
+      "set": {
+        "note": "方框与斜线保留，图2三角与图1重合部分删去，只留差异",
+        "noteTone": "positive"
+      }
+    },
+    {
+      "op": "updateOption",
+      "blockId": "tuxing-c2-p2-q03",
+      "optionKey": "B",
+      "set": {
+        "note": "两条对角线都留下，重合的斜边没有删掉",
+        "noteTone": "negative"
+      }
+    },
+    {
+      "op": "updateOption",
+      "blockId": "tuxing-c2-p2-q03",
+      "optionKey": "C",
+      "set": {
+        "note": "只留一个实心三角，方框和斜线被误删",
+        "noteTone": "negative"
+      }
+    },
+    {
+      "op": "updateOption",
+      "blockId": "tuxing-c2-p2-q03",
+      "optionKey": "D",
+      "set": {
+        "note": "黑三角方向保留反了，斜线位置与求异结果不符",
+        "noteTone": "negative"
+      }
+    }
+  ]
+}

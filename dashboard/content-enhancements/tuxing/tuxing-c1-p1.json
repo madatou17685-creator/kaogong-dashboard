@@ -1,0 +1,57 @@
+{
+  "pageId": "tuxing-c1-p1",
+  "operations": [
+    {
+      "op": "insertBefore",
+      "blockId": "tuxing-c1-p1-b8",
+      "blocks": [
+        {
+          "id": "tuxing-c1-p1-sc01",
+          "type": "source-compare",
+          "title": "题型入口：五种形式各有一个动作",
+          "leftTitle": "两本原稿怎么说",
+          "rightTitle": "本站怎么讲",
+          "quotes": [
+            {
+              "sourceName": "刘义恒讲义",
+              "sourceKind": "primary",
+              "locator": "讲义印1",
+              "text": "两组图：左边找规律，代入到右边。",
+              "note": "讲义在两组图下面直接写了代入方向。"
+            },
+            {
+              "sourceName": "刘义恒笔记",
+              "sourceKind": "secondary",
+              "locator": "笔记P1",
+              "text": "一组图、两组图、九宫格、分组分类、空间类。",
+              "note": "笔记用五个编号把出题形式列成清单，并补了九宫格“前两排找规律，用到第三排”。"
+            }
+          ],
+          "ourReading": [
+            [
+              {
+                "text": "本站把五种形式各配一个入口动作：一组图看递推、两组图左边找规律代入右边、九宫格前两排推第三排、分组分类先找两类、空间类先定立体关系。"
+              }
+            ]
+          ],
+          "difference": [
+            [
+              {
+                "text": "讲义只给五种形式；笔记把每组图的解法写成“左边找规律，代入右边”，并补了九宫格“前两排找规律，用到第三排”。本站把这两句变成每页的固定入口。"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "op": "navInsert",
+      "after": "tuxing-c1-p1-nav-1",
+      "item": {
+        "id": "tuxing-c1-p1-nav-source",
+        "label": "来源对照",
+        "targetBlockId": "tuxing-c1-p1-sc01"
+      }
+    }
+  ]
+}

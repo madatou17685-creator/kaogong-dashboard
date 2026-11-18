@@ -1,0 +1,465 @@
+{
+  "pageId": "tuxing-c4-p7",
+  "operations": [
+    {
+      "op": "insertBefore",
+      "blockId": "tuxing-c4-p7-q01",
+      "blocks": [
+        {
+          "id": "tuxing-c4-p7-sc01",
+          "type": "source-compare",
+          "title": "元素：个数、种类与部分数",
+          "leftTitle": "两本原稿怎么说",
+          "rightTitle": "本站怎么讲",
+          "quotes": [
+            {
+              "sourceName": "刘义恒讲义",
+              "sourceKind": "primary",
+              "locator": "讲义印61",
+              "text": "什么是元素？独立的小图案。",
+              "note": "讲义用一句话给元素定义。"
+            },
+            {
+              "sourceName": "刘义恒笔记",
+              "sourceKind": "secondary",
+              "locator": "笔记P48",
+              "text": "怎么数种类？颜色不同算两种，大小不同算一种（多数情况）。",
+              "note": "笔记还补了“连在一起、生活化→部分数”。"
+            }
+          ],
+          "ourReading": [
+            [
+              {
+                "text": "本站把元素题固定为“先看独不独立→再数个数/种类→连在一起就看部分数”的三步。"
+              }
+            ]
+          ],
+          "difference": [
+            [
+              {
+                "text": "讲义给“独立的小图案”；笔记补了“颜色不同算两种、大小不同算一种”的数种类规则，以及“连在一起、生活化→部分数”的分支。本站用 7 道题把个数、种类、部分数分开练。"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "op": "navInsert",
+      "after": "tuxing-c4-p7-nav-1",
+      "item": {
+        "id": "tuxing-c4-p7-nav-source",
+        "label": "来源对照",
+        "targetBlockId": "tuxing-c4-p7-sc01"
+      }
+    },
+    {
+      "op": "insertAfter",
+      "blockId": "tuxing-c4-p7-sc01",
+      "blocks": [
+        {
+          "id": "tuxing-c4-p7-sd01",
+          "type": "step-drill",
+          "title": "跟做：元素的个数、种类与部分数",
+          "intro": [
+            [
+              {
+                "text": "独立小图案是元素；颜色不同算两种，大小不同多数算一种。"
+              }
+            ]
+          ],
+          "steps": [
+            {
+              "id": "s1",
+              "prompt": "独立的小图案叫？",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "元素"
+                },
+                {
+                  "key": "B",
+                  "text": "面"
+                },
+                {
+                  "key": "C",
+                  "text": "点"
+                },
+                {
+                  "key": "D",
+                  "text": "线"
+                }
+              ],
+              "answer": "A",
+              "explanation": [
+                [
+                  {
+                    "text": "元素是独立的小图案；连在一起、生活化的图形走部分数。"
+                  }
+                ]
+              ]
+            },
+            {
+              "id": "s2",
+              "prompt": "颜色不同、形状相同的两个小图案，算几种元素？",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "1 种"
+                },
+                {
+                  "key": "B",
+                  "text": "2 种"
+                },
+                {
+                  "key": "C",
+                  "text": "3 种"
+                },
+                {
+                  "key": "D",
+                  "text": "0 种"
+                }
+              ],
+              "answer": "B",
+              "explanation": [
+                [
+                  {
+                    "text": "颜色不同算两种；这是元素种类最常考的细节。"
+                  }
+                ]
+              ]
+            },
+            {
+              "id": "s3",
+              "prompt": "大小不同、形状相同的两个小图案，多数情况算几种？",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "1 种"
+                },
+                {
+                  "key": "B",
+                  "text": "2 种"
+                },
+                {
+                  "key": "C",
+                  "text": "3 种"
+                },
+                {
+                  "key": "D",
+                  "text": "看颜色"
+                }
+              ],
+              "answer": "A",
+              "explanation": [
+                [
+                  {
+                    "text": "大小不同多数算一种；注意“相同面”里大小不同不能算相同面。"
+                  }
+                ]
+              ]
+            },
+            {
+              "id": "s4",
+              "prompt": "图形连在一起、生活化，优先看？",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "部分数"
+                },
+                {
+                  "key": "B",
+                  "text": "种类"
+                },
+                {
+                  "key": "C",
+                  "text": "个数"
+                },
+                {
+                  "key": "D",
+                  "text": "直角"
+                }
+              ],
+              "answer": "A",
+              "explanation": [
+                [
+                  {
+                    "text": "连在一起、生活化的图形，走部分数而不是元素种类。"
+                  }
+                ]
+              ]
+            }
+          ],
+          "summary": [
+            [
+              {
+                "text": "元素：独立→个数/种类；连在一起→部分数；颜色分种，大小多算一种。"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "op": "navInsert",
+      "after": "tuxing-c4-p7-nav-source",
+      "item": {
+        "id": "tuxing-c4-p7-nav-drill",
+        "label": "跟做推演",
+        "targetBlockId": "tuxing-c4-p7-sd01"
+      }
+    },
+    {
+      "op": "updateOption",
+      "blockId": "tuxing-c4-p7-q01",
+      "optionKey": "A",
+      "set": {
+        "note": "正确：共5个黑点，与每行点数之和15推出的问号数一致。",
+        "noteTone": "positive"
+      }
+    },
+    {
+      "op": "updateOption",
+      "blockId": "tuxing-c4-p7-q01",
+      "optionKey": "B",
+      "set": {
+        "note": "只有4个黑点，比问号处应有的5个少1个。",
+        "noteTone": "negative"
+      }
+    },
+    {
+      "op": "updateOption",
+      "blockId": "tuxing-c4-p7-q01",
+      "optionKey": "C",
+      "set": {
+        "note": "共有6个黑点，比应有的5个多1个，行和不为15。",
+        "noteTone": "negative"
+      }
+    },
+    {
+      "op": "updateOption",
+      "blockId": "tuxing-c4-p7-q01",
+      "optionKey": "D",
+      "set": {
+        "note": "共有7个黑点，数量超出，破坏了每行和为15。",
+        "noteTone": "negative"
+      }
+    },
+    {
+      "op": "updateOption",
+      "blockId": "tuxing-c4-p7-q02",
+      "optionKey": "A",
+      "set": {
+        "note": "把1种元素的①与2种元素的③⑤放在一组，种类标准被打乱。",
+        "noteTone": "negative"
+      }
+    },
+    {
+      "op": "updateOption",
+      "blockId": "tuxing-c4-p7-q02",
+      "optionKey": "B",
+      "set": {
+        "note": "①②④中元素种类并不一致，1种与2种被混编。",
+        "noteTone": "negative"
+      }
+    },
+    {
+      "op": "updateOption",
+      "blockId": "tuxing-c4-p7-q02",
+      "optionKey": "C",
+      "set": {
+        "note": "正确：①④⑥各含1种元素，②③⑤各含2种，分类标准统一。",
+        "noteTone": "positive"
+      }
+    },
+    {
+      "op": "updateOption",
+      "blockId": "tuxing-c4-p7-q02",
+      "optionKey": "D",
+      "set": {
+        "note": "①⑥为1种、③为2种却同组，②⑤又与④混编，分类不符。",
+        "noteTone": "negative"
+      }
+    },
+    {
+      "op": "updateOption",
+      "blockId": "tuxing-c4-p7-q03",
+      "optionKey": "A",
+      "set": {
+        "note": "题干图与解析不一致，选项差异以解析为准。",
+        "noteTone": "neutral"
+      }
+    },
+    {
+      "op": "updateOption",
+      "blockId": "tuxing-c4-p7-q03",
+      "optionKey": "B",
+      "set": {
+        "note": "题干图与解析不一致，无法按图核对，具体以解析为准。",
+        "noteTone": "neutral"
+      }
+    },
+    {
+      "op": "updateOption",
+      "blockId": "tuxing-c4-p7-q03",
+      "optionKey": "C",
+      "set": {
+        "note": "正确：①④⑤满足圆−方=1，②③⑥满足方−圆=1，C 的分组与解析一致。",
+        "noteTone": "positive"
+      }
+    },
+    {
+      "op": "updateOption",
+      "blockId": "tuxing-c4-p7-q03",
+      "optionKey": "D",
+      "set": {
+        "note": "选项图为空，无法核对，具体差异以解析为准。",
+        "noteTone": "neutral"
+      }
+    },
+    {
+      "op": "updateOption",
+      "blockId": "tuxing-c4-p7-q04",
+      "optionKey": "A",
+      "set": {
+        "note": "正确：7个白星，白星当量正好为7，接上第三行的5、6、7。",
+        "noteTone": "positive"
+      }
+    },
+    {
+      "op": "updateOption",
+      "blockId": "tuxing-c4-p7-q04",
+      "optionKey": "B",
+      "set": {
+        "note": "只有2个白星，白星当量不足7，无法补齐第三行。",
+        "noteTone": "negative"
+      }
+    },
+    {
+      "op": "updateOption",
+      "blockId": "tuxing-c4-p7-q04",
+      "optionKey": "C",
+      "set": {
+        "note": "2黑2白折合6个白星当量，仍比7少1。",
+        "noteTone": "negative"
+      }
+    },
+    {
+      "op": "updateOption",
+      "blockId": "tuxing-c4-p7-q04",
+      "optionKey": "D",
+      "set": {
+        "note": "5个黑星折合10个白星当量，超出所需的7。",
+        "noteTone": "negative"
+      }
+    },
+    {
+      "op": "updateOption",
+      "blockId": "tuxing-c4-p7-q05",
+      "optionKey": "A",
+      "set": {
+        "note": "相同元素不足3个，黑色三角形与白色三角形还被混算。",
+        "noteTone": "negative"
+      }
+    },
+    {
+      "op": "updateOption",
+      "blockId": "tuxing-c4-p7-q05",
+      "optionKey": "B",
+      "set": {
+        "note": "正确：含3个彼此相同的小五边形，符合每幅3个相同元素。",
+        "noteTone": "positive"
+      }
+    },
+    {
+      "op": "updateOption",
+      "blockId": "tuxing-c4-p7-q05",
+      "optionKey": "C",
+      "set": {
+        "note": "五边形被分割成多块，没有3个相同的独立元素。",
+        "noteTone": "negative"
+      }
+    },
+    {
+      "op": "updateOption",
+      "blockId": "tuxing-c4-p7-q05",
+      "optionKey": "D",
+      "set": {
+        "note": "只有2个小圆，相同元素数量不足3个。",
+        "noteTone": "negative"
+      }
+    },
+    {
+      "op": "updateOption",
+      "blockId": "tuxing-c4-p7-q06",
+      "optionKey": "A",
+      "set": {
+        "note": "圆有3个、三角形和平行四边形各1个，比例成了3:1:1。",
+        "noteTone": "negative"
+      }
+    },
+    {
+      "op": "updateOption",
+      "blockId": "tuxing-c4-p7-q06",
+      "optionKey": "B",
+      "set": {
+        "note": "只有圆和三角形两种元素，缺平行四边形，种类不全。",
+        "noteTone": "negative"
+      }
+    },
+    {
+      "op": "updateOption",
+      "blockId": "tuxing-c4-p7-q06",
+      "optionKey": "C",
+      "set": {
+        "note": "正确：圆2、三角形1、平行四边形2，数量比恰为2:2:1。",
+        "noteTone": "positive"
+      }
+    },
+    {
+      "op": "updateOption",
+      "blockId": "tuxing-c4-p7-q06",
+      "optionKey": "D",
+      "set": {
+        "note": "三角形3个、圆与平行四边形各1个，比例是3:1:1。",
+        "noteTone": "negative"
+      }
+    },
+    {
+      "op": "updateOption",
+      "blockId": "tuxing-c4-p7-q07",
+      "optionKey": "A",
+      "set": {
+        "note": "正确：虚线内外各3个元素，且内外形状一一对应。",
+        "noteTone": "positive"
+      }
+    },
+    {
+      "op": "updateOption",
+      "blockId": "tuxing-c4-p7-q07",
+      "optionKey": "B",
+      "set": {
+        "note": "内外各3个，但内外元素形状不同，对应关系不成立。",
+        "noteTone": "negative"
+      }
+    },
+    {
+      "op": "updateOption",
+      "blockId": "tuxing-c4-p7-q07",
+      "optionKey": "C",
+      "set": {
+        "note": "圈内只有2个元素，圈外有4个，内外数量不相等。",
+        "noteTone": "negative"
+      }
+    },
+    {
+      "op": "updateOption",
+      "blockId": "tuxing-c4-p7-q07",
+      "optionKey": "D",
+      "set": {
+        "note": "圈内2个、圈外4个，数量与形状都不对应。",
+        "noteTone": "negative"
+      }
+    }
+  ]
+}

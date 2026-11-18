@@ -1,0 +1,57 @@
+{
+  "pageId": "tuxing-c2-p1",
+  "operations": [
+    {
+      "op": "insertBefore",
+      "blockId": "tuxing-c2-p1-b7",
+      "blocks": [
+        {
+          "id": "tuxing-c2-p1-sc01",
+          "type": "source-compare",
+          "title": "位置收束：一张导图回看第一讲",
+          "leftTitle": "两本原稿怎么说",
+          "rightTitle": "本站怎么讲",
+          "quotes": [
+            {
+              "sourceName": "刘义恒讲义",
+              "sourceKind": "primary",
+              "locator": "讲义印18",
+              "text": "样式规律：每幅图图案部分一样。",
+              "note": "讲义在第二节开头直接切到样式。"
+            },
+            {
+              "sourceName": "刘义恒笔记",
+              "sourceKind": "secondary",
+              "locator": "笔记P12",
+              "text": "宫格类 9/16/25/蜂窝→内外分开；隐藏外框→就近/找特殊；旋转翻转→时针法、箭头法。",
+              "note": "笔记用一整页位置思维导图把第一讲收束。"
+            }
+          ],
+          "ourReading": [
+            [
+              {
+                "text": "本站把 c2-p1 当作“位置收束 + 样式开场”：先用一张位置思维导图回看 1–7 页，再用“部分一样”切到样式。"
+              }
+            ]
+          ],
+          "difference": [
+            [
+              {
+                "text": "讲义在第二节开头直接给“图案部分一样”；笔记用一整页位置思维导图把平移、隐藏外框、旋转翻转、相邻比较串起来。本站把这张导图放在样式起点，避免学完位置就忘。"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "op": "navInsert",
+      "after": "tuxing-c2-p1-nav-1",
+      "item": {
+        "id": "tuxing-c2-p1-nav-source",
+        "label": "来源对照",
+        "targetBlockId": "tuxing-c2-p1-sc01"
+      }
+    }
+  ]
+}

@@ -1,0 +1,291 @@
+{
+  "pageId": "tuxing-c1-p4",
+  "operations": [
+    {
+      "op": "insertBefore",
+      "blockId": "tuxing-c1-p4-q01",
+      "blocks": [
+        {
+          "id": "tuxing-c1-p4-sc01",
+          "type": "source-compare",
+          "title": "16 宫格：先看内部有没有规律",
+          "leftTitle": "两本原稿怎么说",
+          "rightTitle": "本站怎么讲",
+          "quotes": [
+            {
+              "sourceName": "刘义恒讲义",
+              "sourceKind": "primary",
+              "locator": "讲义印9",
+              "text": "内外分开看：除了最外圈均为内部。",
+              "note": "讲义用“内外分开”解释 16 宫格的点运动。"
+            },
+            {
+              "sourceName": "刘义恒笔记",
+              "sourceKind": "secondary",
+              "locator": "笔记P4",
+              "text": "①个数确定平移后，第一步先观察内部是否有规律；②内部有规律，内外分开看，绕圈；③内部无规律，常规平移，直线。",
+              "note": "笔记把“内外分开”拆成判断顺序，并补了“内外方向可以不同”。"
+            }
+          ],
+          "ourReading": [
+            [
+              {
+                "text": "本站把它固定为“先数个数→看内部→内部有规律绕圈、没规律走直线”的三步。"
+              }
+            ]
+          ],
+          "difference": [
+            [
+              {
+                "text": "讲义只给“内外分开”；笔记把它拆成“先看内部是否有规律”的判断顺序，并补了“内外方向可以不同”。本站用 3 道题分别练“点运动 / 拆分 2 部分 / 内外反向”。"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "op": "navInsert",
+      "after": "tuxing-c1-p4-nav-1",
+      "item": {
+        "id": "tuxing-c1-p4-nav-source",
+        "label": "来源对照",
+        "targetBlockId": "tuxing-c1-p4-sc01"
+      }
+    },
+    {
+      "op": "insertAfter",
+      "blockId": "tuxing-c1-p4-sc01",
+      "blocks": [
+        {
+          "id": "tuxing-c1-p4-sd01",
+          "type": "step-drill",
+          "title": "跟做：16 宫格先看内部",
+          "intro": [
+            [
+              {
+                "text": "16 宫格先数个数，再判断内部有没有规律。"
+              }
+            ]
+          ],
+          "steps": [
+            {
+              "id": "s1",
+              "prompt": "16 宫格，图案数量不变，先确定是平移。下一步？",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "直接看外圈"
+                },
+                {
+                  "key": "B",
+                  "text": "先看内部有没有规律"
+                },
+                {
+                  "key": "C",
+                  "text": "先数面"
+                },
+                {
+                  "key": "D",
+                  "text": "先看对称"
+                }
+              ],
+              "answer": "B",
+              "explanation": [
+                [
+                  {
+                    "text": "16 宫格的第一步不是看外圈，而是先确认内部有没有规律；这决定后面走绕圈还是直线。"
+                  }
+                ]
+              ]
+            },
+            {
+              "id": "s2",
+              "prompt": "内部有规律时，运动方向通常是？",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "直线上下"
+                },
+                {
+                  "key": "B",
+                  "text": "绕圈（顺/逆时针）"
+                },
+                {
+                  "key": "C",
+                  "text": "斜线"
+                },
+                {
+                  "key": "D",
+                  "text": "不动"
+                }
+              ],
+              "answer": "B",
+              "explanation": [
+                [
+                  {
+                    "text": "内部有规律时，内外分开看，内部通常绕圈；外部可以走直线，内外方向可以不同。"
+                  }
+                ]
+              ]
+            },
+            {
+              "id": "s3",
+              "prompt": "内部没规律时，回到？",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "常规平移（上下/左右）"
+                },
+                {
+                  "key": "B",
+                  "text": "属性"
+                },
+                {
+                  "key": "C",
+                  "text": "数量"
+                },
+                {
+                  "key": "D",
+                  "text": "空间"
+                }
+              ],
+              "answer": "A",
+              "explanation": [
+                [
+                  {
+                    "text": "内部没有规律，就不要硬拆内外，回到常规平移：上下、左右或斜线。"
+                  }
+                ]
+              ]
+            }
+          ],
+          "summary": [
+            [
+              {
+                "text": "16 宫格三步：先数个数 → 看内部 → 内部绕圈 / 内部无规律走直线。"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "op": "navInsert",
+      "after": "tuxing-c1-p4-nav-source",
+      "item": {
+        "id": "tuxing-c1-p4-nav-drill",
+        "label": "跟做推演",
+        "targetBlockId": "tuxing-c1-p4-sd01"
+      }
+    },
+    {
+      "op": "updateOption",
+      "blockId": "tuxing-c1-p4-q01",
+      "optionKey": "A",
+      "set": {
+        "note": "折线端点落在左下和右上，与第5幅的端点接不上",
+        "noteTone": "negative"
+      }
+    },
+    {
+      "op": "updateOption",
+      "blockId": "tuxing-c1-p4-q01",
+      "optionKey": "B",
+      "set": {
+        "note": "两端点接上第5幅的上中、下中，折线整体平移后走向连续",
+        "noteTone": "positive"
+      }
+    },
+    {
+      "op": "updateOption",
+      "blockId": "tuxing-c1-p4-q01",
+      "optionKey": "C",
+      "set": {
+        "note": "端点位置偏内，线条走向在第5幅之后断开",
+        "noteTone": "negative"
+      }
+    },
+    {
+      "op": "updateOption",
+      "blockId": "tuxing-c1-p4-q01",
+      "optionKey": "D",
+      "set": {
+        "note": "折线挤在左侧，端点与第5幅不衔接，方向也不对",
+        "noteTone": "negative"
+      }
+    },
+    {
+      "op": "updateOption",
+      "blockId": "tuxing-c1-p4-q02",
+      "optionKey": "A",
+      "set": {
+        "note": "薄片三角形由朝右下转为朝右，直角顶点沿外圈继续走一格",
+        "noteTone": "positive"
+      }
+    },
+    {
+      "op": "updateOption",
+      "blockId": "tuxing-c1-p4-q02",
+      "optionKey": "B",
+      "set": {
+        "note": "三角形过大且朝右，旋转角度与第5幅差了一步",
+        "noteTone": "negative"
+      }
+    },
+    {
+      "op": "updateOption",
+      "blockId": "tuxing-c1-p4-q02",
+      "optionKey": "C",
+      "set": {
+        "note": "薄片方向朝右上，与继续旋转的方向相反",
+        "noteTone": "negative"
+      }
+    },
+    {
+      "op": "updateOption",
+      "blockId": "tuxing-c1-p4-q02",
+      "optionKey": "D",
+      "set": {
+        "note": "三角形过大、斜边朝下，旋转已经过了头",
+        "noteTone": "negative"
+      }
+    },
+    {
+      "op": "updateOption",
+      "blockId": "tuxing-c1-p4-q03",
+      "optionKey": "A",
+      "set": {
+        "note": "上半八个位置按蛇形循环左移一格，正好接上第2幅的排列",
+        "noteTone": "positive"
+      }
+    },
+    {
+      "op": "updateOption",
+      "blockId": "tuxing-c1-p4-q03",
+      "optionKey": "B",
+      "set": {
+        "note": "下半与正确项相同，但上半黑点没有按蛇形顺序左移",
+        "noteTone": "negative"
+      }
+    },
+    {
+      "op": "updateOption",
+      "blockId": "tuxing-c1-p4-q03",
+      "optionKey": "C",
+      "set": {
+        "note": "上半黑点排列不是循环左移一格的结果，位置接不上",
+        "noteTone": "negative"
+      }
+    },
+    {
+      "op": "updateOption",
+      "blockId": "tuxing-c1-p4-q03",
+      "optionKey": "D",
+      "set": {
+        "note": "上半黑点位置错乱，蛇形左移后应到的格子对不上",
+        "noteTone": "negative"
+      }
+    }
+  ]
+}

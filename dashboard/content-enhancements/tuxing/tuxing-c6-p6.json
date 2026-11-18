@@ -1,0 +1,408 @@
+{
+  "pageId": "tuxing-c6-p6",
+  "operations": [
+    {
+      "op": "insertBefore",
+      "blockId": "tuxing-c6-p6-q01",
+      "blocks": [
+        {
+          "id": "tuxing-c6-p6-sc01",
+          "type": "source-compare",
+          "title": "立体拼合：找最大或最抽象的方块",
+          "leftTitle": "两本原稿怎么说",
+          "rightTitle": "本站怎么讲",
+          "quotes": [
+            {
+              "sourceName": "刘义恒讲义",
+              "sourceKind": "primary",
+              "locator": "讲义印96",
+              "text": "答题思路：找特殊，即找题干中最大或抽象的方块，优先代入。",
+              "note": "讲义用“找特殊”作为立体拼合入口。"
+            },
+            {
+              "sourceName": "刘义恒笔记",
+              "sourceKind": "secondary",
+              "locator": "笔记P84",
+              "text": "题干中，越大或越抽象的方块，位置的局限性越大；找特殊，优先代入。",
+              "note": "笔记补了“按层数排除”的实战动作。"
+            }
+          ],
+          "ourReading": [
+            [
+              {
+                "text": "本站把立体拼合固定为“先找最大/最抽象方块→再优先代入→最后按层数排除”的三步。"
+              }
+            ]
+          ],
+          "difference": [
+            [
+              {
+                "text": "讲义给“找特殊、优先代入”；笔记补了“越大或越抽象，位置局限性越大”和“按层数排除”的实战动作。本站用 6 道题把三视图拼合、多面体拼合分开练。"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "op": "navInsert",
+      "after": "tuxing-c6-p6-nav-1",
+      "item": {
+        "id": "tuxing-c6-p6-nav-source",
+        "label": "来源对照",
+        "targetBlockId": "tuxing-c6-p6-sc01"
+      }
+    },
+    {
+      "op": "insertAfter",
+      "blockId": "tuxing-c6-p6-sc01",
+      "blocks": [
+        {
+          "id": "tuxing-c6-p6-sdref01",
+          "type": "media",
+          "title": "推演参考图（首题题干）",
+          "src": "assets/03a422169d3c30de26aa9ef4e4cdbe9e6a80f49c120379828ecc4b6d11b26074.png",
+          "alt": "例1 立体拼合 · 讲义印96/笔记P84 题干图",
+          "caption": "先对照这张图，再逐步判断；每步只回答一个问题。",
+          "maxWidth": "min(44rem, 100%)"
+        },
+        {
+          "id": "tuxing-c6-p6-sd01",
+          "type": "step-drill",
+          "title": "跟做：立体拼合先找特殊",
+          "intro": [
+            [
+              {
+                "text": "找最大或最抽象的方块优先代入，再按层数排除。"
+              }
+            ]
+          ],
+          "steps": [
+            {
+              "id": "s1",
+              "prompt": "立体拼合优先找什么？",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "最大或最抽象的方块"
+                },
+                {
+                  "key": "B",
+                  "text": "最小方块"
+                },
+                {
+                  "key": "C",
+                  "text": "颜色最深的方块"
+                },
+                {
+                  "key": "D",
+                  "text": "最外层的方块"
+                }
+              ],
+              "answer": "A",
+              "explanation": [
+                [
+                  {
+                    "text": "最大或最抽象的方块位置局限性最大，优先代入。"
+                  }
+                ]
+              ]
+            },
+            {
+              "id": "s2",
+              "prompt": "为什么优先找最大/最抽象？",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "最好看"
+                },
+                {
+                  "key": "B",
+                  "text": "位置局限性最大"
+                },
+                {
+                  "key": "C",
+                  "text": "数量最多"
+                },
+                {
+                  "key": "D",
+                  "text": "颜色最明显"
+                }
+              ],
+              "answer": "B",
+              "explanation": [
+                [
+                  {
+                    "text": "越大或越抽象，能放的位置越少，排除越快。"
+                  }
+                ]
+              ]
+            },
+            {
+              "id": "s3",
+              "prompt": "代入后还要按什么排除？",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "颜色"
+                },
+                {
+                  "key": "B",
+                  "text": "面积"
+                },
+                {
+                  "key": "C",
+                  "text": "层数"
+                },
+                {
+                  "key": "D",
+                  "text": "周长"
+                }
+              ],
+              "answer": "C",
+              "explanation": [
+                [
+                  {
+                    "text": "层数是立体拼合最快的排除维度；笔记例1就是按 2 层/1 层排除 D。"
+                  }
+                ]
+              ]
+            }
+          ],
+          "summary": [
+            [
+              {
+                "text": "立体拼合：找最大/最抽象 → 优先代入 → 按层数排除。"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "op": "navInsert",
+      "after": "tuxing-c6-p6-nav-source",
+      "item": {
+        "id": "tuxing-c6-p6-nav-drill",
+        "label": "跟做推演",
+        "targetBlockId": "tuxing-c6-p6-sd01"
+      }
+    },
+    {
+      "op": "updateOption",
+      "blockId": "tuxing-c6-p6-q01",
+      "optionKey": "A",
+      "set": {
+        "note": "正确：左端立柱接右侧横排，高度与缺口底座刚好吻合",
+        "noteTone": "positive"
+      }
+    },
+    {
+      "op": "updateOption",
+      "blockId": "tuxing-c6-p6-q01",
+      "optionKey": "B",
+      "set": {
+        "note": "十字形堆叠，底座宽度与缺口的方正轮廓不符",
+        "noteTone": "negative"
+      }
+    },
+    {
+      "op": "updateOption",
+      "blockId": "tuxing-c6-p6-q01",
+      "optionKey": "C",
+      "set": {
+        "note": "只有两层两列，层数不够，填不满右侧缺口",
+        "noteTone": "negative"
+      }
+    },
+    {
+      "op": "updateOption",
+      "blockId": "tuxing-c6-p6-q01",
+      "optionKey": "D",
+      "set": {
+        "note": "横排偏长、立柱偏矮，放入后多出方块",
+        "noteTone": "negative"
+      }
+    },
+    {
+      "op": "updateOption",
+      "blockId": "tuxing-c6-p6-q02",
+      "optionKey": "A",
+      "set": {
+        "note": "单层平板，高度不足，填不满最高列的缺口",
+        "noteTone": "negative"
+      }
+    },
+    {
+      "op": "updateOption",
+      "blockId": "tuxing-c6-p6-q02",
+      "optionKey": "B",
+      "set": {
+        "note": "正确：两层结构正好与最高列齐平，底座宽度刚好",
+        "noteTone": "positive"
+      }
+    },
+    {
+      "op": "updateOption",
+      "blockId": "tuxing-c6-p6-q02",
+      "optionKey": "C",
+      "set": {
+        "note": "只有左端一根立柱，凸起位置与缺口错开",
+        "noteTone": "negative"
+      }
+    },
+    {
+      "op": "updateOption",
+      "blockId": "tuxing-c6-p6-q02",
+      "optionKey": "D",
+      "set": {
+        "note": "顶部两列偏高，放入后与相邻块重叠",
+        "noteTone": "negative"
+      }
+    },
+    {
+      "op": "updateOption",
+      "blockId": "tuxing-c6-p6-q03",
+      "optionKey": "A",
+      "set": {
+        "note": "实心两层方块，放入后有一列高出1格",
+        "noteTone": "negative"
+      }
+    },
+    {
+      "op": "updateOption",
+      "blockId": "tuxing-c6-p6-q03",
+      "optionKey": "B",
+      "set": {
+        "note": "正确：三层阶梯逐级降低，正好补上最深处一列",
+        "noteTone": "positive"
+      }
+    },
+    {
+      "op": "updateOption",
+      "blockId": "tuxing-c6-p6-q03",
+      "optionKey": "C",
+      "set": {
+        "note": "单根三层立柱过高，与相邻块拼接会重叠",
+        "noteTone": "negative"
+      }
+    },
+    {
+      "op": "updateOption",
+      "blockId": "tuxing-c6-p6-q03",
+      "optionKey": "D",
+      "set": {
+        "note": "扁平两层板，厚度不足，补不齐最深一列",
+        "noteTone": "negative"
+      }
+    },
+    {
+      "op": "updateOption",
+      "blockId": "tuxing-c6-p6-q04",
+      "optionKey": "A",
+      "set": {
+        "note": "只有两层高，整体左上角最高点处高度不够",
+        "noteTone": "negative"
+      }
+    },
+    {
+      "op": "updateOption",
+      "blockId": "tuxing-c6-p6-q04",
+      "optionKey": "B",
+      "set": {
+        "note": "阶梯错位，左上凸起对不上整体最高点",
+        "noteTone": "negative"
+      }
+    },
+    {
+      "op": "updateOption",
+      "blockId": "tuxing-c6-p6-q04",
+      "optionKey": "C",
+      "set": {
+        "note": "正确：左侧三层凸起，与整体左上角最高点吻合",
+        "noteTone": "positive"
+      }
+    },
+    {
+      "op": "updateOption",
+      "blockId": "tuxing-c6-p6-q04",
+      "optionKey": "D",
+      "set": {
+        "note": "三层柱落在右侧，凸起位置与缺口错开",
+        "noteTone": "negative"
+      }
+    },
+    {
+      "op": "updateOption",
+      "blockId": "tuxing-c6-p6-q05",
+      "optionKey": "A",
+      "set": {
+        "note": "正确：灰块位于顶部立柱，数量与位置都和②的切口一致",
+        "noteTone": "positive"
+      }
+    },
+    {
+      "op": "updateOption",
+      "blockId": "tuxing-c6-p6-q05",
+      "optionKey": "B",
+      "set": {
+        "note": "灰块落在底座前侧，与②应保留的灰块位置不符",
+        "noteTone": "negative"
+      }
+    },
+    {
+      "op": "updateOption",
+      "blockId": "tuxing-c6-p6-q05",
+      "optionKey": "C",
+      "set": {
+        "note": "灰块在左上角，切分后会被分到别的块里",
+        "noteTone": "negative"
+      }
+    },
+    {
+      "op": "updateOption",
+      "blockId": "tuxing-c6-p6-q05",
+      "optionKey": "D",
+      "set": {
+        "note": "灰块夹在底层两列之间，位置与②切口错开",
+        "noteTone": "negative"
+      }
+    },
+    {
+      "op": "updateOption",
+      "blockId": "tuxing-c6-p6-q06",
+      "optionKey": "A",
+      "set": {
+        "note": "该项可用：三块L形，灰块在左上，与整体切分吻合",
+        "noteTone": "negative"
+      }
+    },
+    {
+      "op": "updateOption",
+      "blockId": "tuxing-c6-p6-q06",
+      "optionKey": "B",
+      "set": {
+        "note": "该项可用：底座三块加左上灰块，能与其余块拼合",
+        "noteTone": "negative"
+      }
+    },
+    {
+      "op": "updateOption",
+      "blockId": "tuxing-c6-p6-q06",
+      "optionKey": "C",
+      "set": {
+        "note": "正确：灰块在十字中心，与整体灰块位置冲突，无法组合",
+        "noteTone": "positive"
+      }
+    },
+    {
+      "op": "updateOption",
+      "blockId": "tuxing-c6-p6-q06",
+      "optionKey": "D",
+      "set": {
+        "note": "该项可用：横排三块加右端灰块，位置能对应",
+        "noteTone": "negative"
+      }
+    }
+  ]
+}

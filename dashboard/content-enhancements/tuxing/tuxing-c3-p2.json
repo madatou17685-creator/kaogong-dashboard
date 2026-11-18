@@ -1,0 +1,645 @@
+{
+  "pageId": "tuxing-c3-p2",
+  "operations": [
+    {
+      "op": "insertBefore",
+      "blockId": "tuxing-c3-p2-q01",
+      "blocks": [
+        {
+          "id": "tuxing-c3-p2-sc01",
+          "type": "source-compare",
+          "title": "对称性：先识别，再五步细化",
+          "leftTitle": "两本原稿怎么说",
+          "rightTitle": "本站怎么讲",
+          "quotes": [
+            {
+              "sourceName": "刘义恒讲义",
+              "sourceKind": "primary",
+              "locator": "讲义印33–34",
+              "text": "轴对称：“等腰”元素出现；中心对称：平行四边形、N、Z、S 变形、相同图形反着放。",
+              "note": "讲义用识别信号区分两类对称。"
+            },
+            {
+              "sourceName": "刘义恒笔记",
+              "sourceKind": "secondary",
+              "locator": "笔记P22–27",
+              "text": "1条对称→方向→与原图形（线/面/点）的关系；多条对称→数量；1+1→平行/垂直/相交；N+N→识别/运算。",
+              "note": "笔记把细化路径压成一张树。"
+            }
+          ],
+          "ourReading": [
+            [
+              {
+                "text": "本站把对称题拆成“先识别轴对称/中心对称→再按方向/数量/与原图关系/多个图形逐层细化”的五步。"
+              }
+            ]
+          ],
+          "difference": [
+            [
+              {
+                "text": "讲义给对称类型与“等腰/平行四边形/NZS”的识别信号；笔记把细化路径压成一张“1条→方向→线面点；多条→数量；1+1→平行垂直相交；N+N→识别运算”的树。本站用 12 道题把这条树走完。"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "op": "navInsert",
+      "after": "tuxing-c3-p2-nav-1",
+      "item": {
+        "id": "tuxing-c3-p2-nav-source",
+        "label": "来源对照",
+        "targetBlockId": "tuxing-c3-p2-sc01"
+      }
+    },
+    {
+      "op": "insertAfter",
+      "blockId": "tuxing-c3-p2-sc01",
+      "blocks": [
+        {
+          "id": "tuxing-c3-p2-sd01",
+          "type": "step-drill",
+          "title": "跟做：对称性先识别再细化",
+          "intro": [
+            [
+              {
+                "text": "图形规则美观，先走对称；先分轴对称/中心对称，再按方向、数量、与原图关系细化。"
+              }
+            ]
+          ],
+          "steps": [
+            {
+              "id": "s1",
+              "prompt": "图形都很规则、美观，先看？",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "对称性"
+                },
+                {
+                  "key": "B",
+                  "text": "数量"
+                },
+                {
+                  "key": "C",
+                  "text": "位置"
+                },
+                {
+                  "key": "D",
+                  "text": "空间"
+                }
+              ],
+              "answer": "A",
+              "explanation": [
+                [
+                  {
+                    "text": "“规则、美观”是属性规律中对称性的入口。"
+                  }
+                ]
+              ]
+            },
+            {
+              "id": "s2",
+              "prompt": "轴对称的识别信号是？",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "“等腰”元素出现"
+                },
+                {
+                  "key": "B",
+                  "text": "平行四边形"
+                },
+                {
+                  "key": "C",
+                  "text": "N/Z/S 变形"
+                },
+                {
+                  "key": "D",
+                  "text": "相同图形反着放"
+                }
+              ],
+              "answer": "A",
+              "explanation": [
+                [
+                  {
+                    "text": "能画出对称轴的“等腰”元素，优先判轴对称。"
+                  }
+                ]
+              ]
+            },
+            {
+              "id": "s3",
+              "prompt": "中心对称的识别信号是？",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "“等腰”元素"
+                },
+                {
+                  "key": "B",
+                  "text": "平行四边形、N/Z/S、相同图形反着放"
+                },
+                {
+                  "key": "C",
+                  "text": "生活化图形"
+                },
+                {
+                  "key": "D",
+                  "text": "多端点"
+                }
+              ],
+              "answer": "B",
+              "explanation": [
+                [
+                  {
+                    "text": "平行四边形、N/Z/S 变形、相同图形反着放，都是中心对称的典型信号。"
+                  }
+                ]
+              ]
+            },
+            {
+              "id": "s4",
+              "prompt": "对称轴细化先看什么？",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "方向"
+                },
+                {
+                  "key": "B",
+                  "text": "颜色"
+                },
+                {
+                  "key": "C",
+                  "text": "面积"
+                },
+                {
+                  "key": "D",
+                  "text": "笔画"
+                }
+              ],
+              "answer": "A",
+              "explanation": [
+                [
+                  {
+                    "text": "一条对称轴先看方向；多条再看数量；再看与原图的线/面/点关系。"
+                  }
+                ]
+              ]
+            }
+          ],
+          "summary": [
+            [
+              {
+                "text": "对称五步：识别 → 方向 → 数量 → 与原图关系 → 多个图形。"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "op": "navInsert",
+      "after": "tuxing-c3-p2-nav-source",
+      "item": {
+        "id": "tuxing-c3-p2-nav-drill",
+        "label": "跟做推演",
+        "targetBlockId": "tuxing-c3-p2-sd01"
+      }
+    },
+    {
+      "op": "updateOption",
+      "blockId": "tuxing-c3-p2-q01",
+      "optionKey": "A",
+      "set": {
+        "note": "①兼具中心对称，②③仅轴对称，组内特征不统一",
+        "noteTone": "negative"
+      }
+    },
+    {
+      "op": "updateOption",
+      "blockId": "tuxing-c3-p2-q01",
+      "optionKey": "B",
+      "set": {
+        "note": "①④为中心对称，③仅轴对称，同组标准不一致",
+        "noteTone": "negative"
+      }
+    },
+    {
+      "op": "updateOption",
+      "blockId": "tuxing-c3-p2-q01",
+      "optionKey": "C",
+      "set": {
+        "note": "正确：①④⑤轴对称兼中心对称，②③⑥仅轴对称",
+        "noteTone": "positive"
+      }
+    },
+    {
+      "op": "updateOption",
+      "blockId": "tuxing-c3-p2-q01",
+      "optionKey": "D",
+      "set": {
+        "note": "①为中心对称，②⑥仅轴对称，两组划分混乱",
+        "noteTone": "negative"
+      }
+    },
+    {
+      "op": "updateOption",
+      "blockId": "tuxing-c3-p2-q02",
+      "optionKey": "A",
+      "set": {
+        "note": "只有1个能去线成轴对称，漏数了①③⑤中的两个",
+        "noteTone": "negative"
+      }
+    },
+    {
+      "op": "updateOption",
+      "blockId": "tuxing-c3-p2-q02",
+      "optionKey": "B",
+      "set": {
+        "note": "得2个，①③⑤中仍少算一个，未满3个",
+        "noteTone": "negative"
+      }
+    },
+    {
+      "op": "updateOption",
+      "blockId": "tuxing-c3-p2-q02",
+      "optionKey": "C",
+      "set": {
+        "note": "正确：①③⑤各去一条多余线后均可轴对称，共3个",
+        "noteTone": "positive"
+      }
+    },
+    {
+      "op": "updateOption",
+      "blockId": "tuxing-c3-p2-q02",
+      "optionKey": "D",
+      "set": {
+        "note": "得4个，②④去线后仍不对称，多算了一个",
+        "noteTone": "negative"
+      }
+    },
+    {
+      "op": "updateOption",
+      "blockId": "tuxing-c3-p2-q03",
+      "optionKey": "A",
+      "set": {
+        "note": "④可轴对称，⑤⑥因阴影缺口不对称，组内不齐",
+        "noteTone": "negative"
+      }
+    },
+    {
+      "op": "updateOption",
+      "blockId": "tuxing-c3-p2-q03",
+      "optionKey": "B",
+      "set": {
+        "note": "①整体不对称，与②③的轴对称不能同组",
+        "noteTone": "negative"
+      }
+    },
+    {
+      "op": "updateOption",
+      "blockId": "tuxing-c3-p2-q03",
+      "optionKey": "C",
+      "set": {
+        "note": "正确：②③④填充后整体轴对称，①⑤⑥阴影破坏对称",
+        "noteTone": "positive"
+      }
+    },
+    {
+      "op": "updateOption",
+      "blockId": "tuxing-c3-p2-q03",
+      "optionKey": "D",
+      "set": {
+        "note": "③可轴对称，①⑤不能，两组标准混乱",
+        "noteTone": "negative"
+      }
+    },
+    {
+      "op": "updateOption",
+      "blockId": "tuxing-c3-p2-q04",
+      "optionKey": "A",
+      "set": {
+        "note": "右下黑格在左上无对应，沿对角线不配对",
+        "noteTone": "negative"
+      }
+    },
+    {
+      "op": "updateOption",
+      "blockId": "tuxing-c3-p2-q04",
+      "optionKey": "B",
+      "set": {
+        "note": "左下黑格缺对角对应，黑格配对不完整",
+        "noteTone": "negative"
+      }
+    },
+    {
+      "op": "updateOption",
+      "blockId": "tuxing-c3-p2-q04",
+      "optionKey": "C",
+      "set": {
+        "note": "底角两阴影在顶角无对应，破坏整体对称",
+        "noteTone": "negative"
+      }
+    },
+    {
+      "op": "updateOption",
+      "blockId": "tuxing-c3-p2-q04",
+      "optionKey": "D",
+      "set": {
+        "note": "正确：黑格沿对角线成对，中心阴影落在轴上",
+        "noteTone": "positive"
+      }
+    },
+    {
+      "op": "updateOption",
+      "blockId": "tuxing-c3-p2-q05",
+      "optionKey": "A",
+      "set": {
+        "note": "正确：单轴，轴向接第五幅后顺时针转45°",
+        "noteTone": "positive"
+      }
+    },
+    {
+      "op": "updateOption",
+      "blockId": "tuxing-c3-p2-q05",
+      "optionKey": "B",
+      "set": {
+        "note": "只有一条轴，但轴向与45°递推结果不符",
+        "noteTone": "negative"
+      }
+    },
+    {
+      "op": "updateOption",
+      "blockId": "tuxing-c3-p2-q05",
+      "optionKey": "C",
+      "set": {
+        "note": "横竖线组成网格，对称轴不止一条",
+        "noteTone": "negative"
+      }
+    },
+    {
+      "op": "updateOption",
+      "blockId": "tuxing-c3-p2-q05",
+      "optionKey": "D",
+      "set": {
+        "note": "两个交叉呈中心对称，无唯一对称轴",
+        "noteTone": "negative"
+      }
+    },
+    {
+      "op": "updateOption",
+      "blockId": "tuxing-c3-p2-q06",
+      "optionKey": "A",
+      "set": {
+        "note": "④为3轴，②为4轴，两组轴数都不统一",
+        "noteTone": "negative"
+      }
+    },
+    {
+      "op": "updateOption",
+      "blockId": "tuxing-c3-p2-q06",
+      "optionKey": "B",
+      "set": {
+        "note": "③⑤为4轴，与3轴的①混在一组",
+        "noteTone": "negative"
+      }
+    },
+    {
+      "op": "updateOption",
+      "blockId": "tuxing-c3-p2-q06",
+      "optionKey": "C",
+      "set": {
+        "note": "正确：①④⑥各3条对称轴，②③⑤各4条",
+        "noteTone": "positive"
+      }
+    },
+    {
+      "op": "updateOption",
+      "blockId": "tuxing-c3-p2-q06",
+      "optionKey": "D",
+      "set": {
+        "note": "⑤为4轴，却与3轴的①⑥同在一组",
+        "noteTone": "negative"
+      }
+    },
+    {
+      "op": "updateOption",
+      "blockId": "tuxing-c3-p2-q07",
+      "optionKey": "A",
+      "set": {
+        "note": "竖轴与箭杆线重合，属①③⑤一类，非问号类型",
+        "noteTone": "negative"
+      }
+    },
+    {
+      "op": "updateOption",
+      "blockId": "tuxing-c3-p2-q07",
+      "optionKey": "B",
+      "set": {
+        "note": "斜置四边形无对称轴，接不上序列",
+        "noteTone": "negative"
+      }
+    },
+    {
+      "op": "updateOption",
+      "blockId": "tuxing-c3-p2-q07",
+      "optionKey": "C",
+      "set": {
+        "note": "正确：等腰梯形仅一竖轴，轴过交点不压线",
+        "noteTone": "positive"
+      }
+    },
+    {
+      "op": "updateOption",
+      "blockId": "tuxing-c3-p2-q07",
+      "optionKey": "D",
+      "set": {
+        "note": "十字线与对称轴重合，属①③⑤一类",
+        "noteTone": "negative"
+      }
+    },
+    {
+      "op": "updateOption",
+      "blockId": "tuxing-c3-p2-q08",
+      "optionKey": "A",
+      "set": {
+        "note": "正确：竖轴依次穿过6个面，接续1至5的递增",
+        "noteTone": "positive"
+      }
+    },
+    {
+      "op": "updateOption",
+      "blockId": "tuxing-c3-p2-q08",
+      "optionKey": "B",
+      "set": {
+        "note": "两图形分离，无统一对称轴，穿面数不足",
+        "noteTone": "negative"
+      }
+    },
+    {
+      "op": "updateOption",
+      "blockId": "tuxing-c3-p2-q08",
+      "optionKey": "C",
+      "set": {
+        "note": "叠放矩形无整体对称轴，轴穿面数不足",
+        "noteTone": "negative"
+      }
+    },
+    {
+      "op": "updateOption",
+      "blockId": "tuxing-c3-p2-q08",
+      "optionKey": "D",
+      "set": {
+        "note": "拱形内三角形与椭圆错位，轴穿面不足6",
+        "noteTone": "negative"
+      }
+    },
+    {
+      "op": "updateOption",
+      "blockId": "tuxing-c3-p2-q09",
+      "optionKey": "A",
+      "set": {
+        "note": "③轴过2个点，与①④的0点不同组",
+        "noteTone": "negative"
+      }
+    },
+    {
+      "op": "updateOption",
+      "blockId": "tuxing-c3-p2-q09",
+      "optionKey": "B",
+      "set": {
+        "note": "②⑥轴过2点，与①的0点混在一组",
+        "noteTone": "negative"
+      }
+    },
+    {
+      "op": "updateOption",
+      "blockId": "tuxing-c3-p2-q09",
+      "optionKey": "C",
+      "set": {
+        "note": "正确：①④⑤轴不过顶点，②③⑥轴恰过2点",
+        "noteTone": "positive"
+      }
+    },
+    {
+      "op": "updateOption",
+      "blockId": "tuxing-c3-p2-q09",
+      "optionKey": "D",
+      "set": {
+        "note": "⑥轴过2点，却与①④的0点同组",
+        "noteTone": "negative"
+      }
+    },
+    {
+      "op": "updateOption",
+      "blockId": "tuxing-c3-p2-q10",
+      "optionKey": "A",
+      "set": {
+        "note": "拆分后一笔画部分的对称属性与题干不符，见解析",
+        "noteTone": "neutral"
+      }
+    },
+    {
+      "op": "updateOption",
+      "blockId": "tuxing-c3-p2-q10",
+      "optionKey": "B",
+      "set": {
+        "note": "正确：一笔画部分中心对称，另一部分轴对称",
+        "noteTone": "positive"
+      }
+    },
+    {
+      "op": "updateOption",
+      "blockId": "tuxing-c3-p2-q10",
+      "optionKey": "C",
+      "set": {
+        "note": "本项两部分的一笔画与对称属性不符，具体见解析",
+        "noteTone": "neutral"
+      }
+    },
+    {
+      "op": "updateOption",
+      "blockId": "tuxing-c3-p2-q10",
+      "optionKey": "D",
+      "set": {
+        "note": "本项拆分关系与题干规律不符，具体差异以解析为准",
+        "noteTone": "neutral"
+      }
+    },
+    {
+      "op": "updateOption",
+      "blockId": "tuxing-c3-p2-q11",
+      "optionKey": "A",
+      "set": {
+        "note": "内图双向箭头自身轴对称，不是纯中心对称",
+        "noteTone": "negative"
+      }
+    },
+    {
+      "op": "updateOption",
+      "blockId": "tuxing-c3-p2-q11",
+      "optionKey": "B",
+      "set": {
+        "note": "外框轴对称，内部两矩形组合非中心对称",
+        "noteTone": "negative"
+      }
+    },
+    {
+      "op": "updateOption",
+      "blockId": "tuxing-c3-p2-q11",
+      "optionKey": "C",
+      "set": {
+        "note": "内部曲线非中心对称，仅外框满足轴对称",
+        "noteTone": "negative"
+      }
+    },
+    {
+      "op": "updateOption",
+      "blockId": "tuxing-c3-p2-q11",
+      "optionKey": "D",
+      "set": {
+        "note": "正确：梯形外框轴对称，内部旋转图形中心对称",
+        "noteTone": "positive"
+      }
+    },
+    {
+      "op": "updateOption",
+      "blockId": "tuxing-c3-p2-q12",
+      "optionKey": "A",
+      "set": {
+        "note": "两图形对称轴平行，未形成垂直关系",
+        "noteTone": "negative"
+      }
+    },
+    {
+      "op": "updateOption",
+      "blockId": "tuxing-c3-p2-q12",
+      "optionKey": "B",
+      "set": {
+        "note": "两图形对称轴互相平行，不是垂直",
+        "noteTone": "negative"
+      }
+    },
+    {
+      "op": "updateOption",
+      "blockId": "tuxing-c3-p2-q12",
+      "optionKey": "C",
+      "set": {
+        "note": "两轴平行，未构成题干要求的垂直",
+        "noteTone": "negative"
+      }
+    },
+    {
+      "op": "updateOption",
+      "blockId": "tuxing-c3-p2-q12",
+      "optionKey": "D",
+      "set": {
+        "note": "正确：箭头横轴与梯形竖轴互相垂直",
+        "noteTone": "positive"
+      }
+    }
+  ]
+}

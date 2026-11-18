@@ -1,0 +1,582 @@
+{
+  "pageId": "tuxing-c6-p2",
+  "operations": [
+    {
+      "op": "insertBefore",
+      "blockId": "tuxing-c6-p2-q01",
+      "blocks": [
+        {
+          "id": "tuxing-c6-p2-sc01",
+          "type": "source-compare",
+          "title": "公共边与公共点：箭头法为主",
+          "leftTitle": "两本原稿怎么说",
+          "rightTitle": "本站怎么讲",
+          "quotes": [
+            {
+              "sourceName": "刘义恒讲义",
+              "sourceKind": "primary",
+              "locator": "讲义印80",
+              "text": "公共边：两个图形共同拥有的边，且是唯一的；构成直角的两条边。",
+              "note": "讲义给公共边定义与第一个模型。"
+            },
+            {
+              "sourceName": "刘义恒笔记",
+              "sourceKind": "secondary",
+              "locator": "笔记P67",
+              "text": "五星推荐：箭头法（主）+公共边（辅）；公共边：①构成直角的两条边；②一列/行连着4个面两端；③L型随便滚。",
+              "note": "笔记还写了公共边的优缺点：周边图案区分快，但一样图案左右容易混。"
+            }
+          ],
+          "ourReading": [
+            [
+              {
+                "text": "本站把公共边/公共点固定为“先找公共边→再用箭头法校验方向→三个面近时用公共点”的三步。"
+              }
+            ]
+          ],
+          "difference": [
+            [
+              {
+                "text": "讲义给公共边定义；笔记补了“公共边优缺点”和“箭头法主、公共边辅”的五星推荐，并把公共边压成三条。本站用 10 道题把公共边、公共点、高频模型分开练。"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "op": "navInsert",
+      "after": "tuxing-c6-p2-nav-1",
+      "item": {
+        "id": "tuxing-c6-p2-nav-source",
+        "label": "来源对照",
+        "targetBlockId": "tuxing-c6-p2-sc01"
+      }
+    },
+    {
+      "op": "insertAfter",
+      "blockId": "tuxing-c6-p2-sc01",
+      "blocks": [
+        {
+          "id": "tuxing-c6-p2-sdref01",
+          "type": "media",
+          "title": "推演参考图（首题题干）",
+          "src": "assets/e27f8a0525ccf8a7920b8d1061922c0991ac493d60b92c9340e7ab3a5002e90e.png",
+          "alt": "例6 箭头法+公共边 · 讲义印81/笔记P67 题干图",
+          "caption": "先对照这张图，再逐步判断；每步只回答一个问题。",
+          "maxWidth": "min(44rem, 100%)"
+        },
+        {
+          "id": "tuxing-c6-p2-sd01",
+          "type": "step-drill",
+          "title": "跟做：公共边与公共点",
+          "intro": [
+            [
+              {
+                "text": "公共边是共同拥有且唯一的边；一样图案左右容易混时，用箭头法校验。"
+              }
+            ]
+          ],
+          "steps": [
+            {
+              "id": "s1",
+              "prompt": "公共边是？",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "两个图形共同拥有且唯一的边"
+                },
+                {
+                  "key": "B",
+                  "text": "任意一条边"
+                },
+                {
+                  "key": "C",
+                  "text": "最长的边"
+                },
+                {
+                  "key": "D",
+                  "text": "外框边"
+                }
+              ],
+              "answer": "A",
+              "explanation": [
+                [
+                  {
+                    "text": "公共边必须同时满足“共同拥有”和“唯一”。"
+                  }
+                ]
+              ]
+            },
+            {
+              "id": "s2",
+              "prompt": "展开图中构成直角的两条边，折起后？",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "平行"
+                },
+                {
+                  "key": "B",
+                  "text": "重合"
+                },
+                {
+                  "key": "C",
+                  "text": "垂直"
+                },
+                {
+                  "key": "D",
+                  "text": "不相交"
+                }
+              ],
+              "answer": "B",
+              "explanation": [
+                [
+                  {
+                    "text": "构成直角的两条边折起后重合，是找公共边的第一条规则。"
+                  }
+                ]
+              ]
+            },
+            {
+              "id": "s3",
+              "prompt": "一样图案左右容易混时，搭配什么方法？",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "数面"
+                },
+                {
+                  "key": "B",
+                  "text": "对称"
+                },
+                {
+                  "key": "C",
+                  "text": "箭头法"
+                },
+                {
+                  "key": "D",
+                  "text": "笔画"
+                }
+              ],
+              "answer": "C",
+              "explanation": [
+                [
+                  {
+                    "text": "公共边周边图案区分快，但一样图案左右容易混；用箭头法定方向。"
+                  }
+                ]
+              ]
+            },
+            {
+              "id": "s4",
+              "prompt": "公共边的三条快速找法是？",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "最长边 / 最短边 / 平行边"
+                },
+                {
+                  "key": "B",
+                  "text": "上边 / 下边 / 左边"
+                },
+                {
+                  "key": "C",
+                  "text": "黑边 / 白边 / 灰边"
+                },
+                {
+                  "key": "D",
+                  "text": "直角两边 / 一行列 4 个面两端 / L 型随便滚"
+                }
+              ],
+              "answer": "D",
+              "explanation": [
+                [
+                  {
+                    "text": "笔记把公共边压成三条：直角两边、一行/列 4 个面两端、L 型随便滚。"
+                  }
+                ]
+              ]
+            }
+          ],
+          "summary": [
+            [
+              {
+                "text": "公共边：直角两边 / 4 面两端 / L 型滚 → 箭头法校验左右。"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "op": "navInsert",
+      "after": "tuxing-c6-p2-nav-source",
+      "item": {
+        "id": "tuxing-c6-p2-nav-drill",
+        "label": "跟做推演",
+        "targetBlockId": "tuxing-c6-p2-sd01"
+      }
+    },
+    {
+      "op": "updateOption",
+      "blockId": "tuxing-c6-p2-q01",
+      "optionKey": "A",
+      "set": {
+        "note": "正确：三条斜线在公共边处连续，方向完全对应",
+        "noteTone": "positive"
+      }
+    },
+    {
+      "op": "updateOption",
+      "blockId": "tuxing-c6-p2-q01",
+      "optionKey": "B",
+      "set": {
+        "note": "斜线端点未接在公共边上，折起后图案断开",
+        "noteTone": "negative"
+      }
+    },
+    {
+      "op": "updateOption",
+      "blockId": "tuxing-c6-p2-q01",
+      "optionKey": "C",
+      "set": {
+        "note": "斜线面与相邻面的公共边接错，方向相反",
+        "noteTone": "negative"
+      }
+    },
+    {
+      "op": "updateOption",
+      "blockId": "tuxing-c6-p2-q01",
+      "optionKey": "D",
+      "set": {
+        "note": "三条斜线的交汇点位置与展开图不一致",
+        "noteTone": "negative"
+      }
+    },
+    {
+      "op": "updateOption",
+      "blockId": "tuxing-c6-p2-q02",
+      "optionKey": "A",
+      "set": {
+        "note": "公共边两侧折线端点错位，图案无法连续",
+        "noteTone": "negative"
+      }
+    },
+    {
+      "op": "updateOption",
+      "blockId": "tuxing-c6-p2-q02",
+      "optionKey": "B",
+      "set": {
+        "note": "正确：折线在公共边两侧连续，三面顺序一致",
+        "noteTone": "positive"
+      }
+    },
+    {
+      "op": "updateOption",
+      "blockId": "tuxing-c6-p2-q02",
+      "optionKey": "C",
+      "set": {
+        "note": "公共边处折线断开，相邻面的图案不衔接",
+        "noteTone": "negative"
+      }
+    },
+    {
+      "op": "updateOption",
+      "blockId": "tuxing-c6-p2-q02",
+      "optionKey": "D",
+      "set": {
+        "note": "公共边两侧线条错位，三个面的顺序不符",
+        "noteTone": "negative"
+      }
+    },
+    {
+      "op": "updateOption",
+      "blockId": "tuxing-c6-p2-q03",
+      "optionKey": "A",
+      "set": {
+        "note": "黑白格相对圆面翻面，位置与展开图相反",
+        "noteTone": "negative"
+      }
+    },
+    {
+      "op": "updateOption",
+      "blockId": "tuxing-c6-p2-q03",
+      "optionKey": "B",
+      "set": {
+        "note": "圆面与黑白格的相邻顺序接错，折起后错位",
+        "noteTone": "negative"
+      }
+    },
+    {
+      "op": "updateOption",
+      "blockId": "tuxing-c6-p2-q03",
+      "optionKey": "C",
+      "set": {
+        "note": "斜线面与圆面的公共边方向不符，图案断开",
+        "noteTone": "negative"
+      }
+    },
+    {
+      "op": "updateOption",
+      "blockId": "tuxing-c6-p2-q03",
+      "optionKey": "D",
+      "set": {
+        "note": "正确：黑白格、圆面与斜线面的公共边一致",
+        "noteTone": "positive"
+      }
+    },
+    {
+      "op": "updateOption",
+      "blockId": "tuxing-c6-p2-q04",
+      "optionKey": "A",
+      "set": {
+        "note": "顶面黑三角尖角朝外，与展开图方向相反",
+        "noteTone": "negative"
+      }
+    },
+    {
+      "op": "updateOption",
+      "blockId": "tuxing-c6-p2-q04",
+      "optionKey": "B",
+      "set": {
+        "note": "正确：三个面的黑白三角尖角均指向公共边",
+        "noteTone": "positive"
+      }
+    },
+    {
+      "op": "updateOption",
+      "blockId": "tuxing-c6-p2-q04",
+      "optionKey": "C",
+      "set": {
+        "note": "正面黑三角落在另一侧，尖角方向不符",
+        "noteTone": "negative"
+      }
+    },
+    {
+      "op": "updateOption",
+      "blockId": "tuxing-c6-p2-q04",
+      "optionKey": "D",
+      "set": {
+        "note": "左面黑三角翻转，与相邻面的图案不连续",
+        "noteTone": "negative"
+      }
+    },
+    {
+      "op": "updateOption",
+      "blockId": "tuxing-c6-p2-q05",
+      "optionKey": "A",
+      "set": {
+        "note": "图2空白面应为圆环；实心圆与方框相对",
+        "noteTone": "negative"
+      }
+    },
+    {
+      "op": "updateOption",
+      "blockId": "tuxing-c6-p2-q05",
+      "optionKey": "B",
+      "set": {
+        "note": "图2空白面应为圆环；实心三角与菱形相对",
+        "noteTone": "negative"
+      }
+    },
+    {
+      "op": "updateOption",
+      "blockId": "tuxing-c6-p2-q05",
+      "optionKey": "C",
+      "set": {
+        "note": "图2空白面应为圆环，菱形与三角均已出现",
+        "noteTone": "negative"
+      }
+    },
+    {
+      "op": "updateOption",
+      "blockId": "tuxing-c6-p2-q05",
+      "optionKey": "D",
+      "set": {
+        "note": "正确：图2空白为圆环、图3空白为菱形，关系吻合",
+        "noteTone": "positive"
+      }
+    },
+    {
+      "op": "updateOption",
+      "blockId": "tuxing-c6-p2-q06",
+      "optionKey": "A",
+      "set": {
+        "note": "正确：三个 V 形与弧线在公共点处连续，方向一致",
+        "noteTone": "positive"
+      }
+    },
+    {
+      "op": "updateOption",
+      "blockId": "tuxing-c6-p2-q06",
+      "optionKey": "B",
+      "set": {
+        "note": "V 形开口方向折反，公共点处的线条断开",
+        "noteTone": "negative"
+      }
+    },
+    {
+      "op": "updateOption",
+      "blockId": "tuxing-c6-p2-q06",
+      "optionKey": "C",
+      "set": {
+        "note": "半圆面位置错，三个面未汇于同一公共点",
+        "noteTone": "negative"
+      }
+    },
+    {
+      "op": "updateOption",
+      "blockId": "tuxing-c6-p2-q06",
+      "optionKey": "D",
+      "set": {
+        "note": "圆面与 V 形面的公共点关系不符，线条错位",
+        "noteTone": "negative"
+      }
+    },
+    {
+      "op": "updateOption",
+      "blockId": "tuxing-c6-p2-q07",
+      "optionKey": "A",
+      "set": {
+        "note": "④的黑色块落在拼接面上，与右块图案不符",
+        "noteTone": "negative"
+      }
+    },
+    {
+      "op": "updateOption",
+      "blockId": "tuxing-c6-p2-q07",
+      "optionKey": "B",
+      "set": {
+        "note": "②的斜线面方向与左块相反，拼合后错位",
+        "noteTone": "negative"
+      }
+    },
+    {
+      "op": "updateOption",
+      "blockId": "tuxing-c6-p2-q07",
+      "optionKey": "C",
+      "set": {
+        "note": "④多出拼接面图案，折起后与长方体不一致",
+        "noteTone": "negative"
+      }
+    },
+    {
+      "op": "updateOption",
+      "blockId": "tuxing-c6-p2-q07",
+      "optionKey": "D",
+      "set": {
+        "note": "正确：①、③分别折成左右两块，黑块与斜线吻合",
+        "noteTone": "positive"
+      }
+    },
+    {
+      "op": "updateOption",
+      "blockId": "tuxing-c6-p2-q08",
+      "optionKey": "A",
+      "set": {
+        "note": "与 B、C 折法一致，属同一正方体，不是不同项",
+        "noteTone": "negative"
+      }
+    },
+    {
+      "op": "updateOption",
+      "blockId": "tuxing-c6-p2-q08",
+      "optionKey": "B",
+      "set": {
+        "note": "与 A、C 可折成同一正方体，应排除",
+        "noteTone": "negative"
+      }
+    },
+    {
+      "op": "updateOption",
+      "blockId": "tuxing-c6-p2-q08",
+      "optionKey": "C",
+      "set": {
+        "note": "黑白三角与斜线面的相邻顺序和 A、B 相同",
+        "noteTone": "negative"
+      }
+    },
+    {
+      "op": "updateOption",
+      "blockId": "tuxing-c6-p2-q08",
+      "optionKey": "D",
+      "set": {
+        "note": "正确：黑白三角与斜线面的相对位置与其余三张相反",
+        "noteTone": "positive"
+      }
+    },
+    {
+      "op": "updateOption",
+      "blockId": "tuxing-c6-p2-q09",
+      "optionKey": "A",
+      "set": {
+        "note": "左上箭头应朝下、右上应朝左，图中方向相反",
+        "noteTone": "negative"
+      }
+    },
+    {
+      "op": "updateOption",
+      "blockId": "tuxing-c6-p2-q09",
+      "optionKey": "B",
+      "set": {
+        "note": "顶部两箭头上下颠倒，下方两箭头也应朝上",
+        "noteTone": "negative"
+      }
+    },
+    {
+      "op": "updateOption",
+      "blockId": "tuxing-c6-p2-q09",
+      "optionKey": "C",
+      "set": {
+        "note": "右上箭头应朝左、左下应朝上，方向不符",
+        "noteTone": "negative"
+      }
+    },
+    {
+      "op": "updateOption",
+      "blockId": "tuxing-c6-p2-q09",
+      "optionKey": "D",
+      "set": {
+        "note": "正确：折合后左上朝下、右上朝左、下方两箭头朝上",
+        "noteTone": "positive"
+      }
+    },
+    {
+      "op": "updateOption",
+      "blockId": "tuxing-c6-p2-q10",
+      "optionKey": "A",
+      "set": {
+        "note": "灰格间距与某一可见面旋转后一致，属可能视图",
+        "noteTone": "negative"
+      }
+    },
+    {
+      "op": "updateOption",
+      "blockId": "tuxing-c6-p2-q10",
+      "optionKey": "B",
+      "set": {
+        "note": "灰格排布可由某一面旋转得到，属可能视图",
+        "noteTone": "negative"
+      }
+    },
+    {
+      "op": "updateOption",
+      "blockId": "tuxing-c6-p2-q10",
+      "optionKey": "C",
+      "set": {
+        "note": "灰格相对位置符合某一面的旋转，属可能视图",
+        "noteTone": "negative"
+      }
+    },
+    {
+      "op": "updateOption",
+      "blockId": "tuxing-c6-p2-q10",
+      "optionKey": "D",
+      "set": {
+        "note": "正确：灰格呈折线排布，无法由任一可见面旋转得到",
+        "noteTone": "positive"
+      }
+    }
+  ]
+}

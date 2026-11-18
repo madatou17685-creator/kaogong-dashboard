@@ -1,0 +1,393 @@
+{
+  "pageId": "tuxing-c5-p1",
+  "operations": [
+    {
+      "op": "insertBefore",
+      "blockId": "tuxing-c5-p1-q01",
+      "blocks": [
+        {
+          "id": "tuxing-c5-p1-sc01",
+          "type": "source-compare",
+          "title": "图形关系：相离、包含、相交",
+          "leftTitle": "两本原稿怎么说",
+          "rightTitle": "本站怎么讲",
+          "quotes": [
+            {
+              "sourceName": "刘义恒讲义",
+              "sourceKind": "primary",
+              "locator": "讲义印71",
+              "text": "图形关系：极端情况（特别简单、复杂）；相离、包含、相交。",
+              "note": "讲义先给极端情况，再列相离/包含/相交；本句为概述，非逐字引文。"
+            },
+            {
+              "sourceName": "刘义恒笔记",
+              "sourceKind": "secondary",
+              "locator": "笔记P58",
+              "text": "相交于点：区分交点/切点、曲直、首尾/中间；相交于边：数量、最长/最短；相交于面：形状、属性、面积。",
+              "note": "笔记把相交细化到点/边/面，并补了两者的区别。"
+            }
+          ],
+          "ourReading": [
+            [
+              {
+                "text": "本站把图形关系固定为“先看几个图形→再判相离/包含/相交→相交再分点/边/面”的三步。"
+              }
+            ]
+          ],
+          "difference": [
+            [
+              {
+                "text": "讲义给相离、包含、相交三类；笔记把相交细化到点/边/面，并补了“相交于线/面”的区别。本站用 5 道题把包含、相交于点、相交于边分开练。"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "op": "navInsert",
+      "after": "tuxing-c5-p1-nav-1",
+      "item": {
+        "id": "tuxing-c5-p1-nav-source",
+        "label": "来源对照",
+        "targetBlockId": "tuxing-c5-p1-sc01"
+      }
+    },
+    {
+      "op": "insertAfter",
+      "blockId": "tuxing-c5-p1-sc01",
+      "blocks": [
+        {
+          "id": "tuxing-c5-p1-sd01",
+          "type": "step-drill",
+          "title": "跟做：图形关系的三层",
+          "intro": [
+            [
+              {
+                "text": "先看相离/包含/相交；相交再分点、边、面。"
+              }
+            ]
+          ],
+          "steps": [
+            {
+              "id": "s1",
+              "prompt": "两个图形完全分开，叫？",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "相离"
+                },
+                {
+                  "key": "B",
+                  "text": "包含"
+                },
+                {
+                  "key": "C",
+                  "text": "相交"
+                },
+                {
+                  "key": "D",
+                  "text": "相切"
+                }
+              ],
+              "answer": "A",
+              "explanation": [
+                [
+                  {
+                    "text": "完全分开是相离；包含是一个在另一个内部。"
+                  }
+                ]
+              ]
+            },
+            {
+              "id": "s2",
+              "prompt": "一个图形在另一个图形内部，叫？",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "相离"
+                },
+                {
+                  "key": "B",
+                  "text": "包含"
+                },
+                {
+                  "key": "C",
+                  "text": "相交"
+                },
+                {
+                  "key": "D",
+                  "text": "相接"
+                }
+              ],
+              "answer": "B",
+              "explanation": [
+                [
+                  {
+                    "text": "一个在另一个内部是包含；注意“一线牵”也常被归到包含。"
+                  }
+                ]
+              ]
+            },
+            {
+              "id": "s3",
+              "prompt": "两个图形相交于一个点，优先看？",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "交点/切点、曲直、首尾/中间"
+                },
+                {
+                  "key": "B",
+                  "text": "面积"
+                },
+                {
+                  "key": "C",
+                  "text": "数量"
+                },
+                {
+                  "key": "D",
+                  "text": "位置"
+                }
+              ],
+              "answer": "A",
+              "explanation": [
+                [
+                  {
+                    "text": "相交于点看三件事：交点还是切点、曲直、在首尾还是中间。"
+                  }
+                ]
+              ]
+            },
+            {
+              "id": "s4",
+              "prompt": "两个图形相交于一条边，优先看？",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "数量、最长/最短、整体/局部、曲直"
+                },
+                {
+                  "key": "B",
+                  "text": "对称"
+                },
+                {
+                  "key": "C",
+                  "text": "笔画"
+                },
+                {
+                  "key": "D",
+                  "text": "点"
+                }
+              ],
+              "answer": "A",
+              "explanation": [
+                [
+                  {
+                    "text": "相交于边看数量、最长/最短、整体/局部、曲线/直线。"
+                  }
+                ]
+              ]
+            }
+          ],
+          "summary": [
+            [
+              {
+                "text": "图形关系：相离/包含/相交 → 相交分点/边/面 → 各看三件事。"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "op": "navInsert",
+      "after": "tuxing-c5-p1-nav-source",
+      "item": {
+        "id": "tuxing-c5-p1-nav-drill",
+        "label": "跟做推演",
+        "targetBlockId": "tuxing-c5-p1-sd01"
+      }
+    },
+    {
+      "op": "updateOption",
+      "blockId": "tuxing-c5-p1-q01",
+      "optionKey": "A",
+      "set": {
+        "note": "包含的①⑥与相交的②被放在同组，关系混杂。",
+        "noteTone": "negative"
+      }
+    },
+    {
+      "op": "updateOption",
+      "blockId": "tuxing-c5-p1-q01",
+      "optionKey": "B",
+      "set": {
+        "note": "相交的④与包含的①③同组，分类标准不纯。",
+        "noteTone": "negative"
+      }
+    },
+    {
+      "op": "updateOption",
+      "blockId": "tuxing-c5-p1-q01",
+      "optionKey": "C",
+      "set": {
+        "note": "正确：①③⑥为图形包含，②④⑤为边界相交，分组一致。",
+        "noteTone": "positive"
+      }
+    },
+    {
+      "op": "updateOption",
+      "blockId": "tuxing-c5-p1-q01",
+      "optionKey": "D",
+      "set": {
+        "note": "④属相交却与①⑥同组，③属包含又与②⑤混编。",
+        "noteTone": "negative"
+      }
+    },
+    {
+      "op": "updateOption",
+      "blockId": "tuxing-c5-p1-q02",
+      "optionKey": "A",
+      "set": {
+        "note": "隔格的①③与相邻的②同组，距离标准被打乱。",
+        "noteTone": "negative"
+      }
+    },
+    {
+      "op": "updateOption",
+      "blockId": "tuxing-c5-p1-q02",
+      "optionKey": "B",
+      "set": {
+        "note": "④相邻却与隔格的①③同组，分组依据不一致。",
+        "noteTone": "negative"
+      }
+    },
+    {
+      "op": "updateOption",
+      "blockId": "tuxing-c5-p1-q02",
+      "optionKey": "C",
+      "set": {
+        "note": "正确：①③⑥两黑格隔一个白格，②④⑤两黑格相邻。",
+        "noteTone": "positive"
+      }
+    },
+    {
+      "op": "updateOption",
+      "blockId": "tuxing-c5-p1-q02",
+      "optionKey": "D",
+      "set": {
+        "note": "相邻的⑤与隔格的①⑥同组，距离关系混杂。",
+        "noteTone": "negative"
+      }
+    },
+    {
+      "op": "updateOption",
+      "blockId": "tuxing-c5-p1-q03",
+      "optionKey": "A",
+      "set": {
+        "note": "交点仍落在折线中部，属于第一组的中间相交。",
+        "noteTone": "negative"
+      }
+    },
+    {
+      "op": "updateOption",
+      "blockId": "tuxing-c5-p1-q03",
+      "optionKey": "B",
+      "set": {
+        "note": "两线在中部交叉，未移到线条的首端或尾端。",
+        "noteTone": "negative"
+      }
+    },
+    {
+      "op": "updateOption",
+      "blockId": "tuxing-c5-p1-q03",
+      "optionKey": "C",
+      "set": {
+        "note": "交点位于线条内部，不是首尾相接。",
+        "noteTone": "negative"
+      }
+    },
+    {
+      "op": "updateOption",
+      "blockId": "tuxing-c5-p1-q03",
+      "optionKey": "D",
+      "set": {
+        "note": "正确：两条折线交于首尾端点，延续第二组的位置规律。",
+        "noteTone": "positive"
+      }
+    },
+    {
+      "op": "updateOption",
+      "blockId": "tuxing-c5-p1-q04",
+      "optionKey": "A",
+      "set": {
+        "note": "两图形重叠较浅，相交线不足6条，数量不符。",
+        "noteTone": "negative"
+      }
+    },
+    {
+      "op": "updateOption",
+      "blockId": "tuxing-c5-p1-q04",
+      "optionKey": "B",
+      "set": {
+        "note": "公共边数量少于6条，未延续等差递增。",
+        "noteTone": "negative"
+      }
+    },
+    {
+      "op": "updateOption",
+      "blockId": "tuxing-c5-p1-q04",
+      "optionKey": "C",
+      "set": {
+        "note": "重叠边数不足6条，达不到问号处的要求。",
+        "noteTone": "negative"
+      }
+    },
+    {
+      "op": "updateOption",
+      "blockId": "tuxing-c5-p1-q04",
+      "optionKey": "D",
+      "set": {
+        "note": "正确：重叠处公共边为6条，延续1至5的等差递增。",
+        "noteTone": "positive"
+      }
+    },
+    {
+      "op": "updateOption",
+      "blockId": "tuxing-c5-p1-q05",
+      "optionKey": "A",
+      "set": {
+        "note": "长边的④⑥与短边的①同组，长短标准被破坏。",
+        "noteTone": "negative"
+      }
+    },
+    {
+      "op": "updateOption",
+      "blockId": "tuxing-c5-p1-q05",
+      "optionKey": "B",
+      "set": {
+        "note": "③为长边却与短边的①⑤同组，分组不符。",
+        "noteTone": "negative"
+      }
+    },
+    {
+      "op": "updateOption",
+      "blockId": "tuxing-c5-p1-q05",
+      "optionKey": "C",
+      "set": {
+        "note": "正确：①②⑤相交线是短边，③④⑥相交线为长边。",
+        "noteTone": "positive"
+      }
+    },
+    {
+      "op": "updateOption",
+      "blockId": "tuxing-c5-p1-q05",
+      "optionKey": "D",
+      "set": {
+        "note": "⑥为长边却与短边的①②同组，分类不一致。",
+        "noteTone": "negative"
+      }
+    }
+  ]
+}

@@ -1,0 +1,327 @@
+{
+  "pageId": "tuxing-c3-p3",
+  "operations": [
+    {
+      "op": "insertBefore",
+      "blockId": "tuxing-c3-p3-q01",
+      "blocks": [
+        {
+          "id": "tuxing-c3-p3-sc01",
+          "type": "source-compare",
+          "title": "曲直与开闭：1/2、2/3 和生活化",
+          "leftTitle": "两本原稿怎么说",
+          "rightTitle": "本站怎么讲",
+          "quotes": [
+            {
+              "sourceName": "刘义恒讲义",
+              "sourceKind": "primary",
+              "locator": "讲义印39–41",
+              "text": "曲直性：出现曲线（1/2，2/3）；开闭性：生活化图形或明显缺口。",
+              "note": "讲义在印39/41分别给出曲直/开闭信号；本句为合并概述，非逐字引文。"
+            },
+            {
+              "sourceName": "刘义恒笔记",
+              "sourceKind": "secondary",
+              "locator": "笔记P28–30",
+              "text": "每幅图图案不同→1/2、2/3 曲线→曲直性；生活化图形→开闭性；灵活处理：归为一类。",
+              "note": "笔记补了“有曲线/有面”的归类和“全直线 vs 曲线+直线”的高频区分。"
+            }
+          ],
+          "ourReading": [
+            [
+              {
+                "text": "本站把曲直/开闭做成“先看有没有曲线→再看有没有面→最后按 1/2 或 2/3 归类”的两步。"
+              }
+            ]
+          ],
+          "difference": [
+            [
+              {
+                "text": "讲义给“出现曲线/生活化图形”的识别信号；笔记补了“灵活处理：归为一类有曲线、有面”和“全直线 vs 曲线+直线”的高频区分。本站用 4 道题分别练 1/2、2/3 和开闭。"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "op": "navInsert",
+      "after": "tuxing-c3-p3-nav-1",
+      "item": {
+        "id": "tuxing-c3-p3-nav-source",
+        "label": "来源对照",
+        "targetBlockId": "tuxing-c3-p3-sc01"
+      }
+    },
+    {
+      "op": "insertAfter",
+      "blockId": "tuxing-c3-p3-sc01",
+      "blocks": [
+        {
+          "id": "tuxing-c3-p3-sd01",
+          "type": "step-drill",
+          "title": "跟做：曲直与开闭的入口",
+          "intro": [
+            [
+              {
+                "text": "出现曲线先想曲直；生活化、明显缺口先想开闭。"
+              }
+            ]
+          ],
+          "steps": [
+            {
+              "id": "s1",
+              "prompt": "图形里出现曲线，先看？",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "曲直性"
+                },
+                {
+                  "key": "B",
+                  "text": "开闭性"
+                },
+                {
+                  "key": "C",
+                  "text": "对称性"
+                },
+                {
+                  "key": "D",
+                  "text": "数量"
+                }
+              ],
+              "answer": "A",
+              "explanation": [
+                [
+                  {
+                    "text": "出现曲线，先走曲直性；再看 1/2 还是 2/3。"
+                  }
+                ]
+              ]
+            },
+            {
+              "id": "s2",
+              "prompt": "生活化图形、有明显缺口，先看？",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "曲直性"
+                },
+                {
+                  "key": "B",
+                  "text": "开闭性"
+                },
+                {
+                  "key": "C",
+                  "text": "对称性"
+                },
+                {
+                  "key": "D",
+                  "text": "位置"
+                }
+              ],
+              "answer": "B",
+              "explanation": [
+                [
+                  {
+                    "text": "生活化图形或明显缺口，是开闭性的识别信号。"
+                  }
+                ]
+              ]
+            },
+            {
+              "id": "s3",
+              "prompt": "6 个图里有 3 个有曲线，优先按什么归类？",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "1/2 曲直"
+                },
+                {
+                  "key": "B",
+                  "text": "2/3 曲直"
+                },
+                {
+                  "key": "C",
+                  "text": "全直"
+                },
+                {
+                  "key": "D",
+                  "text": "全曲"
+                }
+              ],
+              "answer": "A",
+              "explanation": [
+                [
+                  {
+                    "text": "6 个里 3 个有曲线，按 1/2 分组；9 个里 6 个有曲线才是 2/3。"
+                  }
+                ]
+              ]
+            }
+          ],
+          "summary": [
+            [
+              {
+                "text": "曲直开闭：先看曲线 → 再看面/缺口 → 按 1/2 或 2/3 归类。"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "op": "navInsert",
+      "after": "tuxing-c3-p3-nav-source",
+      "item": {
+        "id": "tuxing-c3-p3-nav-drill",
+        "label": "跟做推演",
+        "targetBlockId": "tuxing-c3-p3-sd01"
+      }
+    },
+    {
+      "op": "updateOption",
+      "blockId": "tuxing-c3-p3-q01",
+      "optionKey": "A",
+      "set": {
+        "note": "两个椭圆叠加，纯曲线，缺直线成分",
+        "noteTone": "negative"
+      }
+    },
+    {
+      "op": "updateOption",
+      "blockId": "tuxing-c3-p3-q01",
+      "optionKey": "B",
+      "set": {
+        "note": "正确：外圆曲线加内部斜直线，曲直组合",
+        "noteTone": "positive"
+      }
+    },
+    {
+      "op": "updateOption",
+      "blockId": "tuxing-c3-p3-q01",
+      "optionKey": "C",
+      "set": {
+        "note": "房形轮廓全为直线，属①③⑤纯直线类",
+        "noteTone": "negative"
+      }
+    },
+    {
+      "op": "updateOption",
+      "blockId": "tuxing-c3-p3-q01",
+      "optionKey": "D",
+      "set": {
+        "note": "同心圆全为曲线，未接曲+直类型",
+        "noteTone": "negative"
+      }
+    },
+    {
+      "op": "updateOption",
+      "blockId": "tuxing-c3-p3-q02",
+      "optionKey": "A",
+      "set": {
+        "note": "③为纯直线，与①②的曲直组合不同组",
+        "noteTone": "negative"
+      }
+    },
+    {
+      "op": "updateOption",
+      "blockId": "tuxing-c3-p3-q02",
+      "optionKey": "B",
+      "set": {
+        "note": "①含曲线，与③④的纯直线不统一",
+        "noteTone": "negative"
+      }
+    },
+    {
+      "op": "updateOption",
+      "blockId": "tuxing-c3-p3-q02",
+      "optionKey": "C",
+      "set": {
+        "note": "②⑥含曲线，与④⑤的纯直线混组",
+        "noteTone": "negative"
+      }
+    },
+    {
+      "op": "updateOption",
+      "blockId": "tuxing-c3-p3-q02",
+      "optionKey": "D",
+      "set": {
+        "note": "正确：①②⑥曲线+直线，③④⑤纯直线",
+        "noteTone": "positive"
+      }
+    },
+    {
+      "op": "updateOption",
+      "blockId": "tuxing-c3-p3-q03",
+      "optionKey": "A",
+      "set": {
+        "note": "击剑图形全为直线，属纯直线，不符第三列",
+        "noteTone": "negative"
+      }
+    },
+    {
+      "op": "updateOption",
+      "blockId": "tuxing-c3-p3-q03",
+      "optionKey": "B",
+      "set": {
+        "note": "排球纹理全为曲线，缺少直线成分",
+        "noteTone": "negative"
+      }
+    },
+    {
+      "op": "updateOption",
+      "blockId": "tuxing-c3-p3-q03",
+      "optionKey": "C",
+      "set": {
+        "note": "靶心为同心圆纯曲线，没有直线成分",
+        "noteTone": "negative"
+      }
+    },
+    {
+      "op": "updateOption",
+      "blockId": "tuxing-c3-p3-q03",
+      "optionKey": "D",
+      "set": {
+        "note": "正确：羽毛曲线加球头直线，曲直结合",
+        "noteTone": "positive"
+      }
+    },
+    {
+      "op": "updateOption",
+      "blockId": "tuxing-c3-p3-q04",
+      "optionKey": "A",
+      "set": {
+        "note": "正确：松树轮廓首尾闭合，无缺口，全封闭",
+        "noteTone": "positive"
+      }
+    },
+    {
+      "op": "updateOption",
+      "blockId": "tuxing-c3-p3-q04",
+      "optionKey": "B",
+      "set": {
+        "note": "心电图折线两端开放，有明显缺口",
+        "noteTone": "negative"
+      }
+    },
+    {
+      "op": "updateOption",
+      "blockId": "tuxing-c3-p3-q04",
+      "optionKey": "C",
+      "set": {
+        "note": "回形针端头未连接，整体轮廓不闭合",
+        "noteTone": "negative"
+      }
+    },
+    {
+      "op": "updateOption",
+      "blockId": "tuxing-c3-p3-q04",
+      "optionKey": "D",
+      "set": {
+        "note": "锯齿折线全开放，没有形成封闭区域",
+        "noteTone": "negative"
+      }
+    }
+  ]
+}

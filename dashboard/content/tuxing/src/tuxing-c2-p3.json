@@ -449,14 +449,14 @@
       "type": "example-reveal",
       "source": "【20江苏】",
       "sourceBadgeVariant": "heading",
-      "title": "例6 图1动 · 讲义印22/笔记P15",
+      "title": "例6 图1动 · 讲义印23/笔记P15",
       "isRealQuestion": true,
       "wrongNotebookEligible": false,
       "questionId": 6,
       "stem": "从所给的四个选项中，选择最合适的一个填入问号处，使之呈现一定的规律性。",
       "stemMedia": {
         "src": "assets/0338f8216ce1bc5169df9b1e3a4f2b73bb7fa7d056d5586b5ac79174afd3350d.png",
-        "alt": "例6 图1动 · 讲义印22/笔记P15 题干图",
+        "alt": "例6 图1动 · 讲义印23/笔记P15 题干图",
         "maxWidth": "44rem"
       },
       "options": [
@@ -465,7 +465,7 @@
           "text": [],
           "media": {
             "src": "assets/59bc5493fb8e5d8e480ca689f1223d17f7861852f61e05764c545d6ec617ca6e.png",
-            "alt": "例6 图1动 · 讲义印22/笔记P15 选项 A",
+            "alt": "例6 图1动 · 讲义印23/笔记P15 选项 A",
             "maxWidth": "8.5rem"
           }
         },
@@ -474,7 +474,7 @@
           "text": [],
           "media": {
             "src": "assets/f9e215e938d18d0bd890df17e879a2608b423bde670fbd629cb26e05fc097e0d.png",
-            "alt": "例6 图1动 · 讲义印22/笔记P15 选项 B",
+            "alt": "例6 图1动 · 讲义印23/笔记P15 选项 B",
             "maxWidth": "8.5rem"
           }
         },
@@ -483,7 +483,7 @@
           "text": [],
           "media": {
             "src": "assets/e0864aa9c2cdcf26548e3d00e90e3c0d6b94e70433060e9d18e1d69fb5e3811b.png",
-            "alt": "例6 图1动 · 讲义印22/笔记P15 选项 C",
+            "alt": "例6 图1动 · 讲义印23/笔记P15 选项 C",
             "maxWidth": "8.5rem"
           }
         },
@@ -492,7 +492,7 @@
           "text": [],
           "media": {
             "src": "assets/d67285d39753c0fab89d35ff6e72f689c016af7b9e8b702efe3ec7e8b4de5d3c.png",
-            "alt": "例6 图1动 · 讲义印22/笔记P15 选项 D",
+            "alt": "例6 图1动 · 讲义印23/笔记P15 选项 D",
             "maxWidth": "8.5rem"
           }
         }

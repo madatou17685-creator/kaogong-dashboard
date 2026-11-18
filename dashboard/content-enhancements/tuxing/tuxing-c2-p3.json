@@ -1,0 +1,237 @@
+{
+  "pageId": "tuxing-c2-p3",
+  "operations": [
+    {
+      "op": "insertBefore",
+      "blockId": "tuxing-c2-p3-q01",
+      "blocks": [
+        {
+          "id": "tuxing-c2-p3-sc01",
+          "type": "source-compare",
+          "title": "加减拔高：横向不行看纵向",
+          "leftTitle": "两本原稿怎么说",
+          "rightTitle": "本站怎么讲",
+          "quotes": [
+            {
+              "sourceName": "刘义恒讲义",
+              "sourceKind": "primary",
+              "locator": "讲义印20–21",
+              "text": "九宫格注意方向变化（横向不行，考虑纵向）。",
+              "note": "讲义用一句话点出九宫格的方向切换。"
+            },
+            {
+              "sourceName": "刘义恒笔记",
+              "sourceKind": "secondary",
+              "locator": "笔记P14",
+              "text": "外框部分一样→加减同异→从图三看黑块在前2个图保留了→求同。",
+              "note": "笔记把识别顺序写成从图三倒推。"
+            }
+          ],
+          "ourReading": [
+            [
+              {
+                "text": "本站把“横向不行→纵向”写成九宫格的固定检查顺序，并补了“图3动/图1动/图2动”的拆分。"
+              }
+            ]
+          ],
+          "difference": [
+            [
+              {
+                "text": "讲义给“横向不行考虑纵向”；笔记把识别顺序写成“外框部分一样→加减同异→从图三倒推求同/求异”，并补了“图1/图2/图3 哪个不动”的拆分。本站用 5 道题把这两层练完。"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "op": "navInsert",
+      "after": "tuxing-c2-p3-nav-1",
+      "item": {
+        "id": "tuxing-c2-p3-nav-source",
+        "label": "来源对照",
+        "targetBlockId": "tuxing-c2-p3-sc01"
+      }
+    },
+    {
+      "op": "updateOption",
+      "blockId": "tuxing-c2-p3-q01",
+      "optionKey": "A",
+      "set": {
+        "note": "删去与图1共有的竖线，留下横线和两条斜线，外框圆加方",
+        "noteTone": "positive"
+      }
+    },
+    {
+      "op": "updateOption",
+      "blockId": "tuxing-c2-p3-q01",
+      "optionKey": "B",
+      "set": {
+        "note": "竖线没有删掉，十字中的竖线仍保留",
+        "noteTone": "negative"
+      }
+    },
+    {
+      "op": "updateOption",
+      "blockId": "tuxing-c2-p3-q01",
+      "optionKey": "C",
+      "set": {
+        "note": "横线被删、竖线留下，求异方向正好反了",
+        "noteTone": "negative"
+      }
+    },
+    {
+      "op": "updateOption",
+      "blockId": "tuxing-c2-p3-q01",
+      "optionKey": "D",
+      "set": {
+        "note": "竖线仍在且斜线只留一条，线条组合不对",
+        "noteTone": "negative"
+      }
+    },
+    {
+      "op": "updateOption",
+      "blockId": "tuxing-c2-p3-q02",
+      "optionKey": "A",
+      "set": {
+        "note": "留下四个圆点，把相同位置的点当成不同点保留",
+        "noteTone": "negative"
+      }
+    },
+    {
+      "op": "updateOption",
+      "blockId": "tuxing-c2-p3-q02",
+      "optionKey": "B",
+      "set": {
+        "note": "留下十字线，把本应删去的共用线保留下来",
+        "noteTone": "negative"
+      }
+    },
+    {
+      "op": "updateOption",
+      "blockId": "tuxing-c2-p3-q02",
+      "optionKey": "C",
+      "set": {
+        "note": "线和点都留着，求同与求异两步都没做对",
+        "noteTone": "negative"
+      }
+    },
+    {
+      "op": "updateOption",
+      "blockId": "tuxing-c2-p3-q02",
+      "optionKey": "D",
+      "set": {
+        "note": "线条无重合、五点位置全同，求同求异后只剩外圆",
+        "noteTone": "positive"
+      }
+    },
+    {
+      "op": "updateOption",
+      "blockId": "tuxing-c2-p3-q03",
+      "optionKey": "A",
+      "set": {
+        "note": "把图1的竖向移动还原，中心小圆加左右短线就是基准形",
+        "noteTone": "positive"
+      }
+    },
+    {
+      "op": "updateOption",
+      "blockId": "tuxing-c2-p3-q03",
+      "optionKey": "B",
+      "set": {
+        "note": "还原后成了四向连线，圆点和短线数量都多",
+        "noteTone": "negative"
+      }
+    },
+    {
+      "op": "updateOption",
+      "blockId": "tuxing-c2-p3-q03",
+      "optionKey": "C",
+      "set": {
+        "note": "三个白圆排成横链，端点圆没有还原成一个",
+        "noteTone": "negative"
+      }
+    },
+    {
+      "op": "updateOption",
+      "blockId": "tuxing-c2-p3-q03",
+      "optionKey": "D",
+      "set": {
+        "note": "仍是竖向三圆链，图1的移动方向没有还原",
+        "noteTone": "negative"
+      }
+    },
+    {
+      "op": "updateOption",
+      "blockId": "tuxing-c2-p3-q04",
+      "optionKey": "A",
+      "set": {
+        "note": "方框对，但多留了一条对角线，结果变成 X",
+        "noteTone": "negative"
+      }
+    },
+    {
+      "op": "updateOption",
+      "blockId": "tuxing-c2-p3-q04",
+      "optionKey": "B",
+      "set": {
+        "note": "外框仍是菱形，没有还原成方框，方向也不对",
+        "noteTone": "negative"
+      }
+    },
+    {
+      "op": "updateOption",
+      "blockId": "tuxing-c2-p3-q04",
+      "optionKey": "C",
+      "set": {
+        "note": "圆与方框叠加，只保留一条对角线，方向与图1还原一致",
+        "noteTone": "positive"
+      }
+    },
+    {
+      "op": "updateOption",
+      "blockId": "tuxing-c2-p3-q04",
+      "optionKey": "D",
+      "set": {
+        "note": "对角线方向与图1相反，旋转还原反了",
+        "noteTone": "negative"
+      }
+    },
+    {
+      "op": "updateOption",
+      "blockId": "tuxing-c2-p3-q05",
+      "optionKey": "A",
+      "set": {
+        "note": "菱形封闭，折线缺了与斜边相接的一段",
+        "noteTone": "negative"
+      }
+    },
+    {
+      "op": "updateOption",
+      "blockId": "tuxing-c2-p3-q05",
+      "optionKey": "B",
+      "set": {
+        "note": "只剩开口折线，菱形被拆开、少一条边",
+        "noteTone": "negative"
+      }
+    },
+    {
+      "op": "updateOption",
+      "blockId": "tuxing-c2-p3-q05",
+      "optionKey": "C",
+      "set": {
+        "note": "菱形与折线拼合，图1的尖角和图2的斜边都保留",
+        "noteTone": "positive"
+      }
+    },
+    {
+      "op": "updateOption",
+      "blockId": "tuxing-c2-p3-q05",
+      "optionKey": "D",
+      "set": {
+        "note": "折线开口朝下，菱形与图2斜边没有接上",
+        "noteTone": "negative"
+      }
+    }
+  ]
+}

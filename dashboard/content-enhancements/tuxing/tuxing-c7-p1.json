@@ -1,0 +1,273 @@
+{
+  "pageId": "tuxing-c7-p1",
+  "operations": [
+    {
+      "op": "insertBefore",
+      "blockId": "tuxing-c7-p1-b8",
+      "blocks": [
+        {
+          "id": "tuxing-c7-p1-sc01",
+          "type": "source-compare",
+          "title": "3+3 判定树：两源结构一致，本站改成互动",
+          "leftTitle": "两本原稿怎么说",
+          "rightTitle": "本站怎么讲",
+          "quotes": [
+            {
+              "sourceName": "刘义恒讲义",
+              "sourceKind": "primary",
+              "locator": "讲义印106",
+              "text": "有一样的图案：完全一样→位置；部分一样→样式、标记。没有一样的图案：属性、数量、图形间位置。",
+              "note": "讲义印106是带例题的思维导图；本句为导图分支概述，非单句引文。"
+            },
+            {
+              "sourceName": "刘义恒笔记",
+              "sourceKind": "secondary",
+              "locator": "笔记P117",
+              "text": "3+3宏观版：有一样→完全一样→位置；部分一样→样式、标记；没有一样→属性、数量、图形间位置。",
+              "note": "笔记 P117 是去掉例题的宏观版，结构更干净。"
+            }
+          ],
+          "ourReading": [
+            [
+              {
+                "text": "本站把 3+3 做成 6 步互动判定：每步给一个题干信号，选它走哪一支。"
+              }
+            ]
+          ],
+          "difference": [
+            [
+              {
+                "text": "讲义 106 带例题串讲，笔记 P117 是去掉例题的宏观版；两源结构一致。本站保留两张原图，再补 6 步跟做，把“看导图”变成“走导图”。"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "op": "navInsert",
+      "after": "tuxing-c7-p1-nav-1",
+      "item": {
+        "id": "tuxing-c7-p1-nav-source",
+        "label": "来源对照",
+        "targetBlockId": "tuxing-c7-p1-sc01"
+      }
+    },
+    {
+      "op": "insertAfter",
+      "blockId": "tuxing-c7-p1-sc01",
+      "blocks": [
+        {
+          "id": "tuxing-c7-p1-sd01",
+          "type": "step-drill",
+          "title": "跟做：走一遍 3+3 判定树",
+          "intro": [
+            [
+              {
+                "text": "每步给一个题干信号，只回答它走哪一支；走完 6 步，判定树就装进脑子了。"
+              }
+            ]
+          ],
+          "steps": [
+            {
+              "id": "s1",
+              "prompt": "“每幅图都由相同的小圆点组成，只有位置变化” → 走哪一支？",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "有一样的图案 → 位置"
+                },
+                {
+                  "key": "B",
+                  "text": "有一样的图案 → 样式"
+                },
+                {
+                  "key": "C",
+                  "text": "没有一样的图案 → 属性"
+                },
+                {
+                  "key": "D",
+                  "text": "没有一样的图案 → 数量"
+                }
+              ],
+              "answer": "A",
+              "explanation": [
+                [
+                  {
+                    "text": "图案完全一样，只有位置变化，走“有一样→完全一样→位置”。"
+                  }
+                ]
+              ]
+            },
+            {
+              "id": "s2",
+              "prompt": "“每幅图轮廓相同，内部黑白块数量变化” → 走哪一支？",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "位置"
+                },
+                {
+                  "key": "B",
+                  "text": "样式（黑白运算/加减同异）"
+                },
+                {
+                  "key": "C",
+                  "text": "标记"
+                },
+                {
+                  "key": "D",
+                  "text": "数量"
+                }
+              ],
+              "answer": "B",
+              "explanation": [
+                [
+                  {
+                    "text": "轮廓相同、内部数量变化，是“部分一样→样式（运算）”。"
+                  }
+                ]
+              ]
+            },
+            {
+              "id": "s3",
+              "prompt": "“每幅图都有一个小箭头标记” → 走哪一支？",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "位置"
+                },
+                {
+                  "key": "B",
+                  "text": "样式"
+                },
+                {
+                  "key": "C",
+                  "text": "标记"
+                },
+                {
+                  "key": "D",
+                  "text": "属性"
+                }
+              ],
+              "answer": "C",
+              "explanation": [
+                [
+                  {
+                    "text": "都有一样的小元素，走“有一样→标记”。"
+                  }
+                ]
+              ]
+            },
+            {
+              "id": "s4",
+              "prompt": "“每幅图图案完全不同，但都很规则、美观” → 走哪一支？",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "属性（对称优先）"
+                },
+                {
+                  "key": "B",
+                  "text": "数量"
+                },
+                {
+                  "key": "C",
+                  "text": "位置"
+                },
+                {
+                  "key": "D",
+                  "text": "标记"
+                }
+              ],
+              "answer": "A",
+              "explanation": [
+                [
+                  {
+                    "text": "没有一样图案 + 规则美观，走“没有一样→属性→对称”。"
+                  }
+                ]
+              ]
+            },
+            {
+              "id": "s5",
+              "prompt": "“每幅图图案不同，但面数量明显” → 走哪一支？",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "属性"
+                },
+                {
+                  "key": "B",
+                  "text": "数量（面）"
+                },
+                {
+                  "key": "C",
+                  "text": "图形关系"
+                },
+                {
+                  "key": "D",
+                  "text": "标记"
+                }
+              ],
+              "answer": "B",
+              "explanation": [
+                [
+                  {
+                    "text": "图案不同 + 面特征明显，走“没有一样→数量→面”。"
+                  }
+                ]
+              ]
+            },
+            {
+              "id": "s6",
+              "prompt": "“每幅图由两个图形组成，有相离/相交” → 走哪一支？",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "属性"
+                },
+                {
+                  "key": "B",
+                  "text": "数量"
+                },
+                {
+                  "key": "C",
+                  "text": "图形关系"
+                },
+                {
+                  "key": "D",
+                  "text": "位置"
+                }
+              ],
+              "answer": "C",
+              "explanation": [
+                [
+                  {
+                    "text": "两个图形 + 相离/相交，走“没有一样→图形间位置”。"
+                  }
+                ]
+              ]
+            }
+          ],
+          "summary": [
+            [
+              {
+                "text": "3+3：先问有没有一样 → 有一样走位置/样式/标记；没一样走属性/数量/关系。"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "op": "navInsert",
+      "after": "tuxing-c7-p1-nav-source",
+      "item": {
+        "id": "tuxing-c7-p1-nav-drill",
+        "label": "跟做推演",
+        "targetBlockId": "tuxing-c7-p1-sd01"
+      }
+    }
+  ]
+}

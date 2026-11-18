@@ -1,0 +1,57 @@
+{
+  "pageId": "tuxing-c1-p2",
+  "operations": [
+    {
+      "op": "insertBefore",
+      "blockId": "tuxing-c1-p2-b7",
+      "blocks": [
+        {
+          "id": "tuxing-c1-p2-sc01",
+          "type": "source-compare",
+          "title": "3+3 与位置定位：先数个数",
+          "leftTitle": "两本原稿怎么说",
+          "rightTitle": "本站怎么讲",
+          "quotes": [
+            {
+              "sourceName": "刘义恒讲义",
+              "sourceKind": "primary",
+              "locator": "讲义印4",
+              "text": "在重合情况下，图案数量会减少。",
+              "note": "讲义用这句话解释为什么会出现 3、3、2。"
+            },
+            {
+              "sourceName": "刘义恒笔记",
+              "sourceKind": "secondary",
+              "locator": "笔记P2",
+              "text": "数个数：3、3、3（优先）；3、3、2（优先，考虑重合）；3、3、4（排除）。",
+              "note": "笔记把“重合”翻译成可执行的数数口诀。"
+            }
+          ],
+          "ourReading": [
+            [
+              {
+                "text": "本站把它写成“先数个数→完全一样走位置→有重合先想相邻比较”的判定树。"
+              }
+            ]
+          ],
+          "difference": [
+            [
+              {
+                "text": "讲义只给“重合会减少数量”；笔记把“3,3,2 优先 / 3,3,4 排除”写成可执行的数数口诀。本站再把“完全一样→位置”与“有不动→相邻比较”接上。"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "op": "navInsert",
+      "after": "tuxing-c1-p2-nav-1",
+      "item": {
+        "id": "tuxing-c1-p2-nav-source",
+        "label": "来源对照",
+        "targetBlockId": "tuxing-c1-p2-sc01"
+      }
+    }
+  ]
+}

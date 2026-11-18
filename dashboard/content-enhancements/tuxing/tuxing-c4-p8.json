@@ -1,0 +1,429 @@
+{
+  "pageId": "tuxing-c4-p8",
+  "operations": [
+    {
+      "op": "insertBefore",
+      "blockId": "tuxing-c4-p8-q01",
+      "blocks": [
+        {
+          "id": "tuxing-c4-p8-sc01",
+          "type": "source-compare",
+          "title": "元素运算：先运算，后换算",
+          "leftTitle": "两本原稿怎么说",
+          "rightTitle": "本站怎么讲",
+          "quotes": [
+            {
+              "sourceName": "刘义恒讲义",
+              "sourceKind": "primary",
+              "locator": "讲义印64–65",
+              "text": "元素：2 种元素先运算，再换算。",
+              "note": "讲义以例4–6示范2种元素的运算与换算；本句为方法概述，非逐字引文。"
+            },
+            {
+              "sourceName": "刘义恒笔记",
+              "sourceKind": "secondary",
+              "locator": "笔记P50",
+              "text": "2种元素→先运算→后换算→换算公式：图1+图3=两倍图2；>2种元素→找相同。",
+              "note": "笔记把换算公式和“找相同”分支写在一起。"
+            }
+          ],
+          "ourReading": [
+            [
+              {
+                "text": "本站把元素运算做成“先数两种元素→再试加减倍→最后用图1+图3=2×图2 换算”的三步。"
+              }
+            ]
+          ],
+          "difference": [
+            [
+              {
+                "text": "讲义给“2 种元素先运算”；笔记补了换算公式“图1+图3=两倍图2”和“>2 种元素→找相同（自己/邻居）”的分支。本站用 6 道题把运算、换算、找相同分开练。"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "op": "navInsert",
+      "after": "tuxing-c4-p8-nav-1",
+      "item": {
+        "id": "tuxing-c4-p8-nav-source",
+        "label": "来源对照",
+        "targetBlockId": "tuxing-c4-p8-sc01"
+      }
+    },
+    {
+      "op": "insertAfter",
+      "blockId": "tuxing-c4-p8-sc01",
+      "blocks": [
+        {
+          "id": "tuxing-c4-p8-sd01",
+          "type": "step-drill",
+          "title": "跟做：两种元素先运算再换算",
+          "intro": [
+            [
+              {
+                "text": "两种元素先试加减倍；算不统一再用“图1+图3=两倍图2”。"
+              }
+            ]
+          ],
+          "steps": [
+            {
+              "id": "s1",
+              "prompt": "图里只有两种元素，先考虑？",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "运算"
+                },
+                {
+                  "key": "B",
+                  "text": "找相同"
+                },
+                {
+                  "key": "C",
+                  "text": "属性"
+                },
+                {
+                  "key": "D",
+                  "text": "空间"
+                }
+              ],
+              "answer": "A",
+              "explanation": [
+                [
+                  {
+                    "text": "两种元素先走运算：相减、倍数、相加。"
+                  }
+                ]
+              ]
+            },
+            {
+              "id": "s2",
+              "prompt": "两种元素做运算后仍不统一，下一步？",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "数面"
+                },
+                {
+                  "key": "B",
+                  "text": "换算"
+                },
+                {
+                  "key": "C",
+                  "text": "看对称"
+                },
+                {
+                  "key": "D",
+                  "text": "看笔画"
+                }
+              ],
+              "answer": "B",
+              "explanation": [
+                [
+                  {
+                    "text": "运算不统一就换算，把两种元素折成同一种。"
+                  }
+                ]
+              ]
+            },
+            {
+              "id": "s3",
+              "prompt": "常见换算公式是？",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "图1+图2=图3"
+                },
+                {
+                  "key": "B",
+                  "text": "图1-图3=图2"
+                },
+                {
+                  "key": "C",
+                  "text": "图1+图3=两倍图2"
+                },
+                {
+                  "key": "D",
+                  "text": "图1×图2=图3"
+                }
+              ],
+              "answer": "C",
+              "explanation": [
+                [
+                  {
+                    "text": "等差数列的等价写法：图1+图3=两倍图2。"
+                  }
+                ]
+              ]
+            },
+            {
+              "id": "s4",
+              "prompt": "图里有 3 种以上元素，优先？",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "换算"
+                },
+                {
+                  "key": "B",
+                  "text": "运算"
+                },
+                {
+                  "key": "C",
+                  "text": "数面"
+                },
+                {
+                  "key": "D",
+                  "text": "找相同"
+                }
+              ],
+              "answer": "D",
+              "explanation": [
+                [
+                  {
+                    "text": "两种元素走运算/换算；三种以上走找相同（自己/邻居）。"
+                  }
+                ]
+              ]
+            }
+          ],
+          "summary": [
+            [
+              {
+                "text": "元素运算：两种→运算→换算；三种以上→找相同。"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "op": "navInsert",
+      "after": "tuxing-c4-p8-nav-source",
+      "item": {
+        "id": "tuxing-c4-p8-nav-drill",
+        "label": "跟做推演",
+        "targetBlockId": "tuxing-c4-p8-sd01"
+      }
+    },
+    {
+      "op": "updateOption",
+      "blockId": "tuxing-c4-p8-q01",
+      "optionKey": "A",
+      "set": {
+        "note": "把对角组的①④与相邻的②混编，分组标准不一致。",
+        "noteTone": "negative"
+      }
+    },
+    {
+      "op": "updateOption",
+      "blockId": "tuxing-c4-p8-q01",
+      "optionKey": "B",
+      "set": {
+        "note": "正确：①③④相同元素在对角，②⑤⑥相同元素相邻。",
+        "noteTone": "positive"
+      }
+    },
+    {
+      "op": "updateOption",
+      "blockId": "tuxing-c4-p8-q01",
+      "optionKey": "C",
+      "set": {
+        "note": "①③为对角、⑤为相邻却同组，②④⑥也被打乱。",
+        "noteTone": "negative"
+      }
+    },
+    {
+      "op": "updateOption",
+      "blockId": "tuxing-c4-p8-q01",
+      "optionKey": "D",
+      "set": {
+        "note": "①④对角、⑥相邻却同组，②③⑤混编，分类不符。",
+        "noteTone": "negative"
+      }
+    },
+    {
+      "op": "updateOption",
+      "blockId": "tuxing-c4-p8-q02",
+      "optionKey": "A",
+      "set": {
+        "note": "♂只出现在后者，不是两图公共元素，应剔除。",
+        "noteTone": "negative"
+      }
+    },
+    {
+      "op": "updateOption",
+      "blockId": "tuxing-c4-p8-q02",
+      "optionKey": "B",
+      "set": {
+        "note": "虽保留Λ与四角星，但顺序未按公共元素的逆序排列。",
+        "noteTone": "negative"
+      }
+    },
+    {
+      "op": "updateOption",
+      "blockId": "tuxing-c4-p8-q02",
+      "optionKey": "C",
+      "set": {
+        "note": "正确：只保留相邻两图的公共元素Λ与四角星，且按逆序排列。",
+        "noteTone": "positive"
+      }
+    },
+    {
+      "op": "updateOption",
+      "blockId": "tuxing-c4-p8-q02",
+      "optionKey": "D",
+      "set": {
+        "note": "#只属于前一图，且漏掉公共的Λ，元素不符。",
+        "noteTone": "negative"
+      }
+    },
+    {
+      "op": "updateOption",
+      "blockId": "tuxing-c4-p8-q03",
+      "optionKey": "A",
+      "set": {
+        "note": "左上放了箭头，十字落到右下，位置传递错误。",
+        "noteTone": "negative"
+      }
+    },
+    {
+      "op": "updateOption",
+      "blockId": "tuxing-c4-p8-q03",
+      "optionKey": "B",
+      "set": {
+        "note": "左上不是十字、左下不是星，位置传递缺环。",
+        "noteTone": "negative"
+      }
+    },
+    {
+      "op": "updateOption",
+      "blockId": "tuxing-c4-p8-q03",
+      "optionKey": "C",
+      "set": {
+        "note": "左上十字正确，但左下应是星，却放了平行四边形。",
+        "noteTone": "negative"
+      }
+    },
+    {
+      "op": "updateOption",
+      "blockId": "tuxing-c4-p8-q03",
+      "optionKey": "D",
+      "set": {
+        "note": "正确：十字落在左上、星在左下，承接上幅右下与左上。",
+        "noteTone": "positive"
+      }
+    },
+    {
+      "op": "updateOption",
+      "blockId": "tuxing-c4-p8-q04",
+      "optionKey": "A",
+      "set": {
+        "note": "两个八边形内外相套，没有正方形这一公共元素。",
+        "noteTone": "negative"
+      }
+    },
+    {
+      "op": "updateOption",
+      "blockId": "tuxing-c4-p8-q04",
+      "optionKey": "B",
+      "set": {
+        "note": "正确：正方形套正方形，保留与上一幅共有的正方形。",
+        "noteTone": "positive"
+      }
+    },
+    {
+      "op": "updateOption",
+      "blockId": "tuxing-c4-p8-q04",
+      "optionKey": "C",
+      "set": {
+        "note": "圆内接三角形，缺少相邻图共有的正方形。",
+        "noteTone": "negative"
+      }
+    },
+    {
+      "op": "updateOption",
+      "blockId": "tuxing-c4-p8-q04",
+      "optionKey": "D",
+      "set": {
+        "note": "箭头内含长方形，不是正方形，公共元素不符。",
+        "noteTone": "negative"
+      }
+    },
+    {
+      "op": "updateOption",
+      "blockId": "tuxing-c4-p8-q05",
+      "optionKey": "A",
+      "set": {
+        "note": "十字加菱形全是直线，属于第一行的纯直线属性。",
+        "noteTone": "negative"
+      }
+    },
+    {
+      "op": "updateOption",
+      "blockId": "tuxing-c4-p8-q05",
+      "optionKey": "B",
+      "set": {
+        "note": "十字与折线都是直线，未进入第三行的混合属性。",
+        "noteTone": "negative"
+      }
+    },
+    {
+      "op": "updateOption",
+      "blockId": "tuxing-c4-p8-q05",
+      "optionKey": "C",
+      "set": {
+        "note": "正确：曲线与直线混合，承接第三行的曲直属性。",
+        "noteTone": "positive"
+      }
+    },
+    {
+      "op": "updateOption",
+      "blockId": "tuxing-c4-p8-q05",
+      "optionKey": "D",
+      "set": {
+        "note": "圆与弧线构成纯曲线图形，应归第二行而非第三行。",
+        "noteTone": "negative"
+      }
+    },
+    {
+      "op": "updateOption",
+      "blockId": "tuxing-c4-p8-q06",
+      "optionKey": "A",
+      "set": {
+        "note": "线条首尾相连成一体，只有1个部分。",
+        "noteTone": "negative"
+      }
+    },
+    {
+      "op": "updateOption",
+      "blockId": "tuxing-c4-p8-q06",
+      "optionKey": "B",
+      "set": {
+        "note": "正确：钩状形与下方框分离，恰好由2个部分组成。",
+        "noteTone": "positive"
+      }
+    },
+    {
+      "op": "updateOption",
+      "blockId": "tuxing-c4-p8-q06",
+      "optionKey": "C",
+      "set": {
+        "note": "外框加内部3根竖线，共4个部分，数量不符。",
+        "noteTone": "negative"
+      }
+    },
+    {
+      "op": "updateOption",
+      "blockId": "tuxing-c4-p8-q06",
+      "optionKey": "D",
+      "set": {
+        "note": "椭圆与多条横线相交，部分数明显多于2。",
+        "noteTone": "negative"
+      }
+    }
+  ]
+}

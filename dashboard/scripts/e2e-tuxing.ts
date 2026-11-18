@@ -113,6 +113,7 @@ const PATHS = {
   c2p5: "/tutorials/tuxing/tuxing-c2-p5",
   c3p2: "/tutorials/tuxing/tuxing-c3-p2",
   c6p2: "/tutorials/tuxing/tuxing-c6-p2",
+  c7p1: "/tutorials/tuxing/tuxing-c7-p1",
 } as const;
 
 /** c3-p2 的 12 题答案，用于 page-level redo 前把答案写满。 */
@@ -237,7 +238,7 @@ async function evaluate<T>(cdp: Cdp, expression: string): Promise<T> {
 async function waitForCondition(
   cdp: Cdp,
   expression: string,
-  timeoutMs: number,
+  timeoutMs = 5_000,
 ): Promise<boolean> {
   const start = Date.now();
   while (Date.now() - start < timeoutMs) {
@@ -245,6 +246,37 @@ async function waitForCondition(
     await sleep(100);
   }
   return false;
+}
+
+async function clickSelector(
+  cdp: Cdp,
+  selector: string,
+  index = 0,
+): Promise<boolean> {
+  return evaluate<boolean>(
+    cdp,
+    `(() => {
+      const nodes = document.querySelectorAll(${JSON.stringify(selector)});
+      const node = nodes[${index}];
+      if (!(node instanceof HTMLElement)) return false;
+      node.click();
+      return true;
+    })()`,
+  );
+}
+
+async function clickText(cdp: Cdp, text: string): Promise<boolean> {
+  return evaluate<boolean>(
+    cdp,
+    `(() => {
+      const target = [...document.querySelectorAll("button, a")].find(
+        (node) => (node.textContent || "").trim() === ${JSON.stringify(text)}
+      );
+      if (!(target instanceof HTMLElement)) return false;
+      target.click();
+      return true;
+    })()`,
+  );
 }
 
 async function waitForChrome(userDataDir: string): Promise<number> {
@@ -365,7 +397,8 @@ window.__kgE2E = {
       if (!more) return false;
       more.click();
       await new Promise(function (resolve) { setTimeout(resolve, 180); });
-      button = this.btn(toolbar, "重做本页题目");
+      // M35 起「重做」在 portal 面板里，面板挂在 body，不在 toolbar 内。
+      button = this.btn(document, "重做本页题目");
     }
     if (!button) return false;
     button.click();
@@ -1739,6 +1772,143 @@ async function runNoStemQuestion(cdp: Cdp, base: string, steps: Step[]): Promise
   steps.push(step);
 }
 
+async function runDeepening(cdp: Cdp, base: string, steps: Step[]): Promise<void> {
+  const page = "tuxing-c3-p2";
+  await navigate(cdp, base, PATHS.c3p2);
+  await clearProgress(cdp);
+
+  const source = makeStep(page, "source-compare");
+  check(
+    source,
+    "来源对照块数",
+    await evaluate<number>(
+      cdp,
+      `document.querySelectorAll('[data-source-compare]').length`,
+    ),
+    1,
+  );
+  checkTrue(
+    source,
+    "讲义 + 笔记 + 本站",
+    await waitForCondition(
+      cdp,
+      `(() => {
+        const text = document.querySelector('[data-source-compare]')?.textContent || "";
+        return text.includes("刘义恒讲义") && text.includes("刘义恒笔记") && text.includes("本站怎么讲");
+      })()`,
+    ),
+  );
+  steps.push(source);
+
+  const drill = makeStep(page, "step-drill");
+  checkTrue(
+    drill,
+    "分步推演块出现",
+    await waitForCondition(
+      cdp,
+      `document.querySelector('[aria-label="跟做：对称性先识别再细化"]') !== null`,
+    ),
+  );
+  checkTrue(
+    drill,
+    "4 步",
+    await waitForCondition(
+      cdp,
+      `(document.querySelector('[aria-label="跟做：对称性先识别再细化"]')?.textContent || "").includes("4 步")`,
+    ),
+  );
+  await clickSelector(
+    cdp,
+    '[aria-label="跟做：对称性先识别再细化"] [data-step-option="A"]',
+    0,
+  );
+  await clickSelector(
+    cdp,
+    '[aria-label="跟做：对称性先识别再细化"] [data-step-confirm]',
+    0,
+  );
+  checkTrue(
+    drill,
+    "第一步反馈",
+    await waitForCondition(
+      cdp,
+      `(() => {
+        const text = document.querySelector('[aria-label="跟做：对称性先识别再细化"]')?.textContent || "";
+        return text.includes("回答正确") || text.includes("回答错误");
+      })()`,
+    ),
+  );
+  await clickSelector(
+    cdp,
+    '[aria-label="跟做：对称性先识别再细化"] [data-step-next]',
+    0,
+  );
+  checkTrue(
+    drill,
+    "进入第 2 步",
+    await waitForCondition(
+      cdp,
+      `(document.querySelector('[aria-label="跟做：对称性先识别再细化"]')?.textContent || "").includes("第 2/4 步")`,
+    ),
+  );
+  steps.push(drill);
+
+  const notes = makeStep(page, "option-notes");
+  await evaluate(cdp, `window.__kgE2E.chooseOption(0, "C")`);
+  await evaluate(cdp, `window.__kgE2E.submitQuestion(0)`);
+  await sleep(350);
+  check(
+    notes,
+    "4 条选项 note",
+    await evaluate<number>(
+      cdp,
+      `document.querySelectorAll('[data-option-note]').length`,
+    ),
+    4,
+  );
+  checkTrue(
+    notes,
+    "正确项 note",
+    await waitForCondition(
+      cdp,
+      `(() => {
+        const nodes = [...document.querySelectorAll('[data-option-note]')];
+        return nodes.some((node) => (node.textContent || "").includes("正确"));
+      })()`,
+    ),
+  );
+  steps.push(notes);
+
+  const sheet = makeStep(page, "cheatsheet");
+  checkTrue(sheet, "打开速查", await clickText(cdp, "速查"));
+  checkTrue(
+    sheet,
+    "速查含 3+3 与易错",
+    await waitForCondition(
+      cdp,
+      `(() => {
+        const drawer = document.querySelector('[data-cheatsheet]');
+        if (!drawer) return false;
+        const text = drawer.textContent || "";
+        return text.includes("3+3 判定树") && text.includes("高频易错");
+      })()`,
+    ),
+  );
+  steps.push(sheet);
+
+  const tree = makeStep("tuxing-c7-p1", "tree-drill");
+  await navigate(cdp, base, PATHS.c7p1);
+  checkTrue(
+    tree,
+    "6 步判定树",
+    await waitForCondition(
+      cdp,
+      `(document.querySelector('[aria-label="跟做：走一遍 3+3 判定树"]')?.textContent || "").includes("6 步")`,
+    ),
+  );
+  steps.push(tree);
+}
+
 async function runOverflow(cdp: Cdp, base: string, steps: Step[]): Promise<void> {
   const pages = [
     { id: "tuxing-c1-p3", path: PATHS.c1p3 },
@@ -1856,6 +2026,7 @@ async function main(): Promise<void> {
     await runLongPage(cdp, args.base, steps);
     await runLastQuestion(cdp, args.base, steps);
     await runNoStemQuestion(cdp, args.base, steps);
+    await runDeepening(cdp, args.base, steps);
     await runOverflow(cdp, args.base, steps);
 
     const network = makeStep("global", "network-4xx-5xx");

@@ -579,6 +579,7 @@ export function QuestionCard({
                   (typeof option.note !== "string" ||
                     option.note.trim().length > 0) ? (
                     <span
+                      data-option-note
                       className={cn(
                         "mt-1 block border-l pl-2 text-[12px] leading-5",
                         option.noteTone === "positive"
@@ -666,6 +667,7 @@ export function QuestionCard({
                       (typeof option.note !== "string" ||
                         option.note.trim().length > 0) ? (
                         <span
+                          data-option-note
                           className={cn(
                             "mt-1 block border-l pl-2 text-[12px] leading-5",
                             option.noteTone === "positive"

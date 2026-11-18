@@ -180,7 +180,7 @@
       "source": "【讲义印25】",
       "sourceBadgeVariant": "heading",
       "title": "第161题 黑白运算：对比选项找差异 · 讲义印25/笔记P17",
-      "isRealQuestion": true,
+      "isRealQuestion": false,
       "wrongNotebookEligible": false,
       "questionId": 161,
       "stem": "从所给的四个选项中，选择最合适的一个填入问号处，使之呈现一定的规律性。",
@@ -298,6 +298,26 @@
             "maxWidth": "30rem"
           }
         }
+      ]
+    },
+    {
+      "id": "tuxing-c2-p4-answer-note",
+      "type": "callout",
+      "variant": "note",
+      "title": "第161题答案口径",
+      "content": [
+        [
+          {
+            "text": "本题是印25未编号例题，答案页未列；答案 "
+          },
+          {
+            "text": "A",
+            "style": "strong"
+          },
+          {
+            "text": " 来自红笔批注 + 黑白运算复算。其余 160 题答案取自讲义印104–105。"
+          }
+        ]
       ]
     },
     {

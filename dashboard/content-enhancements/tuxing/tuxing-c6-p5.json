@@ -1,0 +1,582 @@
+{
+  "pageId": "tuxing-c6-p5",
+  "operations": [
+    {
+      "op": "insertBefore",
+      "blockId": "tuxing-c6-p5-q01",
+      "blocks": [
+        {
+          "id": "tuxing-c6-p5-sc01",
+          "type": "source-compare",
+          "title": "截面图：一刀切、刀无限大、不拐弯",
+          "leftTitle": "两本原稿怎么说",
+          "rightTitle": "本站怎么讲",
+          "quotes": [
+            {
+              "sourceName": "刘义恒讲义",
+              "sourceKind": "primary",
+              "locator": "讲义印92",
+              "text": "什么是截面图？指的是被切部分的形状；切割原则：一刀切、刀无限大、不能拐弯。",
+              "note": "讲义先给截面定义与三条切割原则。"
+            },
+            {
+              "sourceName": "刘义恒笔记",
+              "sourceKind": "secondary",
+              "locator": "笔记P78",
+              "text": "切割原则：①一刀切；②刀无限大；③不能拐弯；新趋势：三点截面。",
+              "note": "笔记补了“熟悉常见立体图形的组合搭配”的学习目标。"
+            }
+          ],
+          "ourReading": [
+            [
+              {
+                "text": "本站把截面固定为“先定切割面→再套常见立体截面→最后检查一刀/不拐弯”的三步。"
+              }
+            ]
+          ],
+          "difference": [
+            [
+              {
+                "text": "讲义给截面定义与三条切割原则；笔记补了“常见立体图形组合搭配”和“三点截面”的新趋势。本站用 10 道题把空心立体、圆锥台、中空圆柱、正方体截角、粘接多面体分开练。"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "op": "navInsert",
+      "after": "tuxing-c6-p5-nav-1",
+      "item": {
+        "id": "tuxing-c6-p5-nav-source",
+        "label": "来源对照",
+        "targetBlockId": "tuxing-c6-p5-sc01"
+      }
+    },
+    {
+      "op": "insertAfter",
+      "blockId": "tuxing-c6-p5-sc01",
+      "blocks": [
+        {
+          "id": "tuxing-c6-p5-sdref01",
+          "type": "media",
+          "title": "推演参考图（首题题干）",
+          "src": "assets/939033b5e744c3d2cbfd9f0c7165600adc3595dfab2e77c996271b22407b76b5.png",
+          "alt": "例1 空心立体 · 讲义印93/笔记P79 题干图",
+          "caption": "先对照这张图，再逐步判断；每步只回答一个问题。",
+          "maxWidth": "min(44rem, 100%)"
+        },
+        {
+          "id": "tuxing-c6-p5-sd01",
+          "type": "step-drill",
+          "title": "跟做：截面图的三条切割原则",
+          "intro": [
+            [
+              {
+                "text": "截面是被切部分的形状；一刀切、刀无限大、不能拐弯。"
+              }
+            ]
+          ],
+          "steps": [
+            {
+              "id": "s1",
+              "prompt": "截面图是？",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "被切部分的形状"
+                },
+                {
+                  "key": "B",
+                  "text": "立体图的外表面"
+                },
+                {
+                  "key": "C",
+                  "text": "三视图"
+                },
+                {
+                  "key": "D",
+                  "text": "展开图"
+                }
+              ],
+              "answer": "A",
+              "explanation": [
+                [
+                  {
+                    "text": "截面只画被切到的那一层形状，不是外表面。"
+                  }
+                ]
+              ]
+            },
+            {
+              "id": "s2",
+              "prompt": "切割原则是？",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "一刀切、刀无限大、不能拐弯"
+                },
+                {
+                  "key": "B",
+                  "text": "多刀切、刀有限大、可以拐弯"
+                },
+                {
+                  "key": "C",
+                  "text": "只能横切"
+                },
+                {
+                  "key": "D",
+                  "text": "只能竖切"
+                }
+              ],
+              "answer": "A",
+              "explanation": [
+                [
+                  {
+                    "text": "截面必须是一刀切到底、刀面无限大、不能中途拐弯。"
+                  }
+                ]
+              ]
+            },
+            {
+              "id": "s3",
+              "prompt": "圆锥台中间挖掉一个小圆锥，横切后截面是？",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "实心圆"
+                },
+                {
+                  "key": "B",
+                  "text": "圆环"
+                },
+                {
+                  "key": "C",
+                  "text": "三角形"
+                },
+                {
+                  "key": "D",
+                  "text": "正方形"
+                }
+              ],
+              "answer": "B",
+              "explanation": [
+                [
+                  {
+                    "text": "外圆内空，横切是圆环；空心立体先看空腔位置。"
+                  }
+                ]
+              ]
+            },
+            {
+              "id": "s4",
+              "prompt": "截面题的新趋势是？",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "三点截面"
+                },
+                {
+                  "key": "B",
+                  "text": "两点截面"
+                },
+                {
+                  "key": "C",
+                  "text": "一点截面"
+                },
+                {
+                  "key": "D",
+                  "text": "无截面"
+                }
+              ],
+              "answer": "A",
+              "explanation": [
+                [
+                  {
+                    "text": "笔记把“三点截面”标成新趋势，要熟悉常见立体的组合搭配。"
+                  }
+                ]
+              ]
+            }
+          ],
+          "summary": [
+            [
+              {
+                "text": "截面：一刀/无限大/不拐弯 → 空心看空腔 → 三点截面新趋势。"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "op": "navInsert",
+      "after": "tuxing-c6-p5-nav-source",
+      "item": {
+        "id": "tuxing-c6-p5-nav-drill",
+        "label": "跟做推演",
+        "targetBlockId": "tuxing-c6-p5-sd01"
+      }
+    },
+    {
+      "op": "updateOption",
+      "blockId": "tuxing-c6-p5-q01",
+      "optionKey": "A",
+      "set": {
+        "note": "实心五边形，没有中心圆孔，与空心圆台切面不符",
+        "noteTone": "negative"
+      }
+    },
+    {
+      "op": "updateOption",
+      "blockId": "tuxing-c6-p5-q01",
+      "optionKey": "B",
+      "set": {
+        "note": "正确：水平横切得同心圆环，外圆内圆对应外壁与空腔",
+        "noteTone": "positive"
+      }
+    },
+    {
+      "op": "updateOption",
+      "blockId": "tuxing-c6-p5-q01",
+      "optionKey": "C",
+      "set": {
+        "note": "细长三角形为实心，未体现中心空腔，形状也不符",
+        "noteTone": "negative"
+      }
+    },
+    {
+      "op": "updateOption",
+      "blockId": "tuxing-c6-p5-q01",
+      "optionKey": "D",
+      "set": {
+        "note": "正方形截面无圆形外轮廓，更没有空心部分",
+        "noteTone": "negative"
+      }
+    },
+    {
+      "op": "updateOption",
+      "blockId": "tuxing-c6-p5-q02",
+      "optionKey": "A",
+      "set": {
+        "note": "该项可能：斜切圆锥台可得到弧顶平底的半圆形截面",
+        "noteTone": "negative"
+      }
+    },
+    {
+      "op": "updateOption",
+      "blockId": "tuxing-c6-p5-q02",
+      "optionKey": "B",
+      "set": {
+        "note": "该项可能：水平横切得圆环，内圆正对应挖空小圆锥",
+        "noteTone": "negative"
+      }
+    },
+    {
+      "op": "updateOption",
+      "blockId": "tuxing-c6-p5-q02",
+      "optionKey": "C",
+      "set": {
+        "note": "该项可能：过轴竖直切得两块梯形，中间缺口对应挖空",
+        "noteTone": "negative"
+      }
+    },
+    {
+      "op": "updateOption",
+      "blockId": "tuxing-c6-p5-q02",
+      "optionKey": "D",
+      "set": {
+        "note": "正确：完整实心圆，中心无孔，与挖空结构相矛盾",
+        "noteTone": "positive"
+      }
+    },
+    {
+      "op": "updateOption",
+      "blockId": "tuxing-c6-p5-q03",
+      "optionKey": "A",
+      "set": {
+        "note": "该项可能：竖直切圆柱得带缺口矩形，缺口对应沙漏空腔",
+        "noteTone": "negative"
+      }
+    },
+    {
+      "op": "updateOption",
+      "blockId": "tuxing-c6-p5-q03",
+      "optionKey": "B",
+      "set": {
+        "note": "正确：孔为D形带直边，沙漏空腔切不出直边缺口",
+        "noteTone": "positive"
+      }
+    },
+    {
+      "op": "updateOption",
+      "blockId": "tuxing-c6-p5-q03",
+      "optionKey": "C",
+      "set": {
+        "note": "该项可能：过轴竖直切得矩形，沙漏缺口上下对称",
+        "noteTone": "negative"
+      }
+    },
+    {
+      "op": "updateOption",
+      "blockId": "tuxing-c6-p5-q03",
+      "optionKey": "D",
+      "set": {
+        "note": "该项可能：水平横切得圆环，内圆就是沙漏中部空腔",
+        "noteTone": "negative"
+      }
+    },
+    {
+      "op": "updateOption",
+      "blockId": "tuxing-c6-p5-q04",
+      "optionKey": "A",
+      "set": {
+        "note": "该项可能：斜切缺角处，可截出三角形切面",
+        "noteTone": "negative"
+      }
+    },
+    {
+      "op": "updateOption",
+      "blockId": "tuxing-c6-p5-q04",
+      "optionKey": "B",
+      "set": {
+        "note": "正确：T形为凹多边形，一刀平面切不出内凹折线",
+        "noteTone": "positive"
+      }
+    },
+    {
+      "op": "updateOption",
+      "blockId": "tuxing-c6-p5-q04",
+      "optionKey": "C",
+      "set": {
+        "note": "该项可能：沿棱斜切可得到直角梯形切面",
+        "noteTone": "negative"
+      }
+    },
+    {
+      "op": "updateOption",
+      "blockId": "tuxing-c6-p5-q04",
+      "optionKey": "D",
+      "set": {
+        "note": "该项可能：平面斜穿六个面，可截出六边形",
+        "noteTone": "negative"
+      }
+    },
+    {
+      "op": "updateOption",
+      "blockId": "tuxing-c6-p5-q05",
+      "optionKey": "A",
+      "set": {
+        "note": "正确：孔内又套一圈，单个圆锥孔切不出双层孔洞",
+        "noteTone": "positive"
+      }
+    },
+    {
+      "op": "updateOption",
+      "blockId": "tuxing-c6-p5-q05",
+      "optionKey": "B",
+      "set": {
+        "note": "该项可能：竖直切方块，得顶端敞开的V形缺口",
+        "noteTone": "negative"
+      }
+    },
+    {
+      "op": "updateOption",
+      "blockId": "tuxing-c6-p5-q05",
+      "optionKey": "C",
+      "set": {
+        "note": "该项可能：截面避开圆锥孔，即为完整正方形",
+        "noteTone": "negative"
+      }
+    },
+    {
+      "op": "updateOption",
+      "blockId": "tuxing-c6-p5-q05",
+      "optionKey": "D",
+      "set": {
+        "note": "该项可能：水平横切得正方形外框加一个圆孔",
+        "noteTone": "negative"
+      }
+    },
+    {
+      "op": "updateOption",
+      "blockId": "tuxing-c6-p5-q06",
+      "optionKey": "A",
+      "set": {
+        "note": "该项可能：阶梯三格，两灰一白的位置与立体图相符",
+        "noteTone": "negative"
+      }
+    },
+    {
+      "op": "updateOption",
+      "blockId": "tuxing-c6-p5-q06",
+      "optionKey": "B",
+      "set": {
+        "note": "正确：2×2全灰需四灰块共面成方块，粘接方式不允许",
+        "noteTone": "positive"
+      }
+    },
+    {
+      "op": "updateOption",
+      "blockId": "tuxing-c6-p5-q06",
+      "optionKey": "C",
+      "set": {
+        "note": "该项可能：斜切灰色方块一角，得到灰色三角形",
+        "noteTone": "negative"
+      }
+    },
+    {
+      "op": "updateOption",
+      "blockId": "tuxing-c6-p5-q06",
+      "optionKey": "D",
+      "set": {
+        "note": "该项可能：只切到单个灰块，即得一个灰色小方块",
+        "noteTone": "negative"
+      }
+    },
+    {
+      "op": "updateOption",
+      "blockId": "tuxing-c6-p5-q07",
+      "optionKey": "A",
+      "set": {
+        "note": "该项可能：三灰格呈L形，与切到的相邻灰块排布相符",
+        "noteTone": "negative"
+      }
+    },
+    {
+      "op": "updateOption",
+      "blockId": "tuxing-c6-p5-q07",
+      "optionKey": "B",
+      "set": {
+        "note": "正确：灰格只竖直两格，切面经过的灰块数量对不上",
+        "noteTone": "positive"
+      }
+    },
+    {
+      "op": "updateOption",
+      "blockId": "tuxing-c6-p5-q07",
+      "optionKey": "C",
+      "set": {
+        "note": "该项可能：灰格在左上成拐角三格，能与灰块位置对应",
+        "noteTone": "negative"
+      }
+    },
+    {
+      "op": "updateOption",
+      "blockId": "tuxing-c6-p5-q07",
+      "optionKey": "D",
+      "set": {
+        "note": "该项可能：灰格两格并排，与顶层相连灰块的切法相符",
+        "noteTone": "negative"
+      }
+    },
+    {
+      "op": "updateOption",
+      "blockId": "tuxing-c6-p5-q08",
+      "optionKey": "A",
+      "set": {
+        "note": "外轮廓少右侧凸出格，与平面切到的方块格数不符",
+        "noteTone": "negative"
+      }
+    },
+    {
+      "op": "updateOption",
+      "blockId": "tuxing-c6-p5-q08",
+      "optionKey": "B",
+      "set": {
+        "note": "缺右侧凸出格，且右下灰格位置与切口不符",
+        "noteTone": "negative"
+      }
+    },
+    {
+      "op": "updateOption",
+      "blockId": "tuxing-c6-p5-q08",
+      "optionKey": "C",
+      "set": {
+        "note": "正确：阶梯轮廓含右侧凸格，全部切到白块无灰格",
+        "noteTone": "positive"
+      }
+    },
+    {
+      "op": "updateOption",
+      "blockId": "tuxing-c6-p5-q08",
+      "optionKey": "D",
+      "set": {
+        "note": "右侧凸格标成灰格，该处切到的其实是白块",
+        "noteTone": "negative"
+      }
+    },
+    {
+      "op": "updateOption",
+      "blockId": "tuxing-c6-p5-q09",
+      "optionKey": "A",
+      "set": {
+        "note": "正确：上窄下宽梯形接下伸方块，三点切面连续完整",
+        "noteTone": "positive"
+      }
+    },
+    {
+      "op": "updateOption",
+      "blockId": "tuxing-c6-p5-q09",
+      "optionKey": "B",
+      "set": {
+        "note": "底部小方块与主体断开，一刀切面不可能分家",
+        "noteTone": "negative"
+      }
+    },
+    {
+      "op": "updateOption",
+      "blockId": "tuxing-c6-p5-q09",
+      "optionKey": "C",
+      "set": {
+        "note": "顶部为尖角三角形，与过A点的平顶轮廓不符",
+        "noteTone": "negative"
+      }
+    },
+    {
+      "op": "updateOption",
+      "blockId": "tuxing-c6-p5-q09",
+      "optionKey": "D",
+      "set": {
+        "note": "顶部尖角且方块与主体分离，外轮廓不连续",
+        "noteTone": "negative"
+      }
+    },
+    {
+      "op": "updateOption",
+      "blockId": "tuxing-c6-p5-q10",
+      "optionKey": "A",
+      "set": {
+        "note": "三级阶梯轮廓，多出一级台阶，与凸起位置不符",
+        "noteTone": "negative"
+      }
+    },
+    {
+      "op": "updateOption",
+      "blockId": "tuxing-c6-p5-q10",
+      "optionKey": "B",
+      "set": {
+        "note": "正确：窄高块加右下台阶，与P、Q、R三点切面一致",
+        "noteTone": "positive"
+      }
+    },
+    {
+      "op": "updateOption",
+      "blockId": "tuxing-c6-p5-q10",
+      "optionKey": "C",
+      "set": {
+        "note": "缺少左侧窄高凸起，切面高度不够",
+        "noteTone": "negative"
+      }
+    },
+    {
+      "op": "updateOption",
+      "blockId": "tuxing-c6-p5-q10",
+      "optionKey": "D",
+      "set": {
+        "note": "纯L形，没有顶部凸起和台阶，与切口不符",
+        "noteTone": "negative"
+      }
+    }
+  ]
+}

@@ -1,0 +1,402 @@
+{
+  "pageId": "tuxing-c6-p1",
+  "operations": [
+    {
+      "op": "insertBefore",
+      "blockId": "tuxing-c6-p1-q01",
+      "blocks": [
+        {
+          "id": "tuxing-c6-p1-sc01",
+          "type": "source-compare",
+          "title": "六面体：相对面、箭头法、公共边点",
+          "leftTitle": "两本原稿怎么说",
+          "rightTitle": "本站怎么讲",
+          "quotes": [
+            {
+              "sourceName": "刘义恒讲义",
+              "sourceKind": "primary",
+              "locator": "讲义印77",
+              "text": "出现相对面直接排除；有唯一边或点优先箭头法；2 个面近用公共边，3 个面近用公共点。",
+              "note": "讲义用三步答题顺序给出；本句为压缩概述，非逐字引文。"
+            },
+            {
+              "sourceName": "刘义恒笔记",
+              "sourceKind": "secondary",
+              "locator": "笔记P63",
+              "text": "相对面快速记忆：①同行或同列相隔一个面；②Z字形两端（紧邻Z字中线的面）。",
+              "note": "笔记补了“相对面不会发生变化”。"
+            }
+          ],
+          "ourReading": [
+            [
+              {
+                "text": "本站把六面体固定为“先找相对面排除→再找唯一画箭头→最后公共边/公共点”的三步。"
+              }
+            ]
+          ],
+          "difference": [
+            [
+              {
+                "text": "讲义给三步答题顺序；笔记把相对面压成“同行/同列隔一个、Z字两端”两条快速记忆，并补了“相对面不会发生变化”。本站用 5 道题把相对面和箭头法分开练。"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "op": "navInsert",
+      "after": "tuxing-c6-p1-nav-1",
+      "item": {
+        "id": "tuxing-c6-p1-nav-source",
+        "label": "来源对照",
+        "targetBlockId": "tuxing-c6-p1-sc01"
+      }
+    },
+    {
+      "op": "insertAfter",
+      "blockId": "tuxing-c6-p1-sc01",
+      "blocks": [
+        {
+          "id": "tuxing-c6-p1-sdref01",
+          "type": "media",
+          "title": "推演参考图（首题题干）",
+          "src": "assets/a424fd9a8b4a9e72791114011aae94d03cfb94ef08350837c69ede18de0c684c.png",
+          "alt": "例1 相对面 · 讲义印78/笔记P63 题干图",
+          "caption": "先对照这张图，再逐步判断；每步只回答一个问题。",
+          "maxWidth": "min(44rem, 100%)"
+        },
+        {
+          "id": "tuxing-c6-p1-sd01",
+          "type": "step-drill",
+          "title": "跟做：六面体的三步顺序",
+          "intro": [
+            [
+              {
+                "text": "先相对面排除，再箭头法，最后公共边/公共点。"
+              }
+            ]
+          ],
+          "steps": [
+            {
+              "id": "s1",
+              "prompt": "六面体展开图，选项里出现相对面，先？",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "直接排除"
+                },
+                {
+                  "key": "B",
+                  "text": "画箭头"
+                },
+                {
+                  "key": "C",
+                  "text": "找公共点"
+                },
+                {
+                  "key": "D",
+                  "text": "数面"
+                }
+              ],
+              "answer": "A",
+              "explanation": [
+                [
+                  {
+                    "text": "相对面不能同时被看见；选项里出现相对面，直接排除。"
+                  }
+                ]
+              ]
+            },
+            {
+              "id": "s2",
+              "prompt": "有唯一一边或点，优先？",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "箭头法"
+                },
+                {
+                  "key": "B",
+                  "text": "公共边"
+                },
+                {
+                  "key": "C",
+                  "text": "公共点"
+                },
+                {
+                  "key": "D",
+                  "text": "相对面"
+                }
+              ],
+              "answer": "A",
+              "explanation": [
+                [
+                  {
+                    "text": "唯一一边或点是最好用的参照，优先箭头法。"
+                  }
+                ]
+              ]
+            },
+            {
+              "id": "s3",
+              "prompt": "没有唯一一边或点，2 个面近、1 个面远，优先？",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "公共边"
+                },
+                {
+                  "key": "B",
+                  "text": "公共点"
+                },
+                {
+                  "key": "C",
+                  "text": "箭头法"
+                },
+                {
+                  "key": "D",
+                  "text": "相对面"
+                }
+              ],
+              "answer": "A",
+              "explanation": [
+                [
+                  {
+                    "text": "2 个面近、1 个面远，用公共边；3 个面近才用公共点。"
+                  }
+                ]
+              ]
+            },
+            {
+              "id": "s4",
+              "prompt": "3 个面近，优先？",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "公共边"
+                },
+                {
+                  "key": "B",
+                  "text": "公共点"
+                },
+                {
+                  "key": "C",
+                  "text": "箭头法"
+                },
+                {
+                  "key": "D",
+                  "text": "相对面"
+                }
+              ],
+              "answer": "B",
+              "explanation": [
+                [
+                  {
+                    "text": "3 个面近，三个面的唯一交点是公共点。"
+                  }
+                ]
+              ]
+            }
+          ],
+          "summary": [
+            [
+              {
+                "text": "六面体：相对面排除 → 唯一用箭头 → 2 近用公共边 / 3 近用公共点。"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "op": "navInsert",
+      "after": "tuxing-c6-p1-nav-source",
+      "item": {
+        "id": "tuxing-c6-p1-nav-drill",
+        "label": "跟做推演",
+        "targetBlockId": "tuxing-c6-p1-sd01"
+      }
+    },
+    {
+      "op": "updateOption",
+      "blockId": "tuxing-c6-p1-q01",
+      "optionKey": "A",
+      "set": {
+        "note": "正确：十字、斜线方框与空白面两两相邻，图案朝向一致",
+        "noteTone": "positive"
+      }
+    },
+    {
+      "op": "updateOption",
+      "blockId": "tuxing-c6-p1-q01",
+      "optionKey": "B",
+      "set": {
+        "note": "方框面与空白面互为相对面，折起后不能同时出现",
+        "noteTone": "negative"
+      }
+    },
+    {
+      "op": "updateOption",
+      "blockId": "tuxing-c6-p1-q01",
+      "optionKey": "C",
+      "set": {
+        "note": "图中出现两个空白面，展开图只有一个空白面",
+        "noteTone": "negative"
+      }
+    },
+    {
+      "op": "updateOption",
+      "blockId": "tuxing-c6-p1-q01",
+      "optionKey": "D",
+      "set": {
+        "note": "圆面与十字面互为相对面，不能相邻同现",
+        "noteTone": "negative"
+      }
+    },
+    {
+      "op": "updateOption",
+      "blockId": "tuxing-c6-p1-q02",
+      "optionKey": "A",
+      "set": {
+        "note": "数字 4 相对把手的朝向翻转，折起后倒置",
+        "noteTone": "negative"
+      }
+    },
+    {
+      "op": "updateOption",
+      "blockId": "tuxing-c6-p1-q02",
+      "optionKey": "B",
+      "set": {
+        "note": "正确：把手、4、6 的相邻顺序与箭头方向一致",
+        "noteTone": "positive"
+      }
+    },
+    {
+      "op": "updateOption",
+      "blockId": "tuxing-c6-p1-q02",
+      "optionKey": "C",
+      "set": {
+        "note": "9 与 4 围绕把手的左右顺序与题干相反",
+        "noteTone": "negative"
+      }
+    },
+    {
+      "op": "updateOption",
+      "blockId": "tuxing-c6-p1-q02",
+      "optionKey": "D",
+      "set": {
+        "note": "6 与 4 的左右顺序相反，折起后相邻面错位",
+        "noteTone": "negative"
+      }
+    },
+    {
+      "op": "updateOption",
+      "blockId": "tuxing-c6-p1-q03",
+      "optionKey": "A",
+      "set": {
+        "note": "斜线面的箭头方向与短竖线面相反，折起后错位",
+        "noteTone": "negative"
+      }
+    },
+    {
+      "op": "updateOption",
+      "blockId": "tuxing-c6-p1-q03",
+      "optionKey": "B",
+      "set": {
+        "note": "斜线端点未接在公共边上，折起后多出短线",
+        "noteTone": "negative"
+      }
+    },
+    {
+      "op": "updateOption",
+      "blockId": "tuxing-c6-p1-q03",
+      "optionKey": "C",
+      "set": {
+        "note": "斜线方向翻转，三个可见面的相邻顺序不符",
+        "noteTone": "negative"
+      }
+    },
+    {
+      "op": "updateOption",
+      "blockId": "tuxing-c6-p1-q03",
+      "optionKey": "D",
+      "set": {
+        "note": "正确：短竖线面与斜线面的公共边方向一致",
+        "noteTone": "positive"
+      }
+    },
+    {
+      "op": "updateOption",
+      "blockId": "tuxing-c6-p1-q04",
+      "optionKey": "A",
+      "set": {
+        "note": "缺少圆面，正面斜线方向也与展开图不符",
+        "noteTone": "negative"
+      }
+    },
+    {
+      "op": "updateOption",
+      "blockId": "tuxing-c6-p1-q04",
+      "optionKey": "B",
+      "set": {
+        "note": "圆画在横线下方，与展开图的上下位置相反",
+        "noteTone": "negative"
+      }
+    },
+    {
+      "op": "updateOption",
+      "blockId": "tuxing-c6-p1-q04",
+      "optionKey": "C",
+      "set": {
+        "note": "正确：圆与横线同面，三角面的相邻朝向一致",
+        "noteTone": "positive"
+      }
+    },
+    {
+      "op": "updateOption",
+      "blockId": "tuxing-c6-p1-q04",
+      "optionKey": "D",
+      "set": {
+        "note": "圆面被画到顶面，与横线面分离，位置不符",
+        "noteTone": "negative"
+      }
+    },
+    {
+      "op": "updateOption",
+      "blockId": "tuxing-c6-p1-q05",
+      "optionKey": "A",
+      "set": {
+        "note": "E 与 T 互为相对面，不能在同一视图中同现",
+        "noteTone": "negative"
+      }
+    },
+    {
+      "op": "updateOption",
+      "blockId": "tuxing-c6-p1-q05",
+      "optionKey": "B",
+      "set": {
+        "note": "E 面出现两次，展开图中只有一个 E 面",
+        "noteTone": "negative"
+      }
+    },
+    {
+      "op": "updateOption",
+      "blockId": "tuxing-c6-p1-q05",
+      "optionKey": "C",
+      "set": {
+        "note": "正确：E、L、V 的相邻顺序与字母朝向一致",
+        "noteTone": "positive"
+      }
+    },
+    {
+      "op": "updateOption",
+      "blockId": "tuxing-c6-p1-q05",
+      "optionKey": "D",
+      "set": {
+        "note": "T 的横竖方向翻转，与 F 面的相邻朝向不符",
+        "noteTone": "negative"
+      }
+    }
+  ]
+}

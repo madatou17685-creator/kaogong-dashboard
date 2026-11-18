@@ -1,0 +1,291 @@
+{
+  "pageId": "tuxing-c4-p2",
+  "operations": [
+    {
+      "op": "insertBefore",
+      "blockId": "tuxing-c4-p2-q01",
+      "blocks": [
+        {
+          "id": "tuxing-c4-p2-sc01",
+          "type": "source-compare",
+          "title": "面：白色封闭区域，黑色不是面",
+          "leftTitle": "两本原稿怎么说",
+          "rightTitle": "本站怎么讲",
+          "quotes": [
+            {
+              "sourceName": "刘义恒讲义",
+              "sourceKind": "primary",
+              "locator": "讲义印44",
+              "text": "什么是面？白色的封闭的区域；提示：黑色不是面。",
+              "note": "讲义先给定义，再给三种作图信号。"
+            },
+            {
+              "sourceName": "刘义恒笔记",
+              "sourceKind": "secondary",
+              "locator": "笔记P31",
+              "text": "出题者作图：①图形被分割 ②封闭面明显 ③生活化；基础考点：面的数量（常规/汉字字母/空间）。",
+              "note": "笔记把面的变体写成“常规/汉字字母/空间”三类。"
+            }
+          ],
+          "ourReading": [
+            [
+              {
+                "text": "本站把面题拆成“先确认白色封闭区域→再数面→再看是否汉字/字母/空间”的三步。"
+              }
+            ]
+          ],
+          "difference": [
+            [
+              {
+                "text": "讲义只给“白色封闭区域、黑色不是面”；笔记补了“图形被分割/封闭面明显/生活化”三种作图信号和“汉字、字母、空间”三种变体。本站用 3 道题把常规面数练稳。"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "op": "navInsert",
+      "after": "tuxing-c4-p2-nav-1",
+      "item": {
+        "id": "tuxing-c4-p2-nav-source",
+        "label": "来源对照",
+        "targetBlockId": "tuxing-c4-p2-sc01"
+      }
+    },
+    {
+      "op": "insertAfter",
+      "blockId": "tuxing-c4-p2-sc01",
+      "blocks": [
+        {
+          "id": "tuxing-c4-p2-sd01",
+          "type": "step-drill",
+          "title": "跟做：面是白色封闭区域",
+          "intro": [
+            [
+              {
+                "text": "图形被分割、封闭面明显，先数面；黑色不是面。"
+              }
+            ]
+          ],
+          "steps": [
+            {
+              "id": "s1",
+              "prompt": "图形被分割、封闭面明显，先数？",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "面"
+                },
+                {
+                  "key": "B",
+                  "text": "笔画"
+                },
+                {
+                  "key": "C",
+                  "text": "点"
+                },
+                {
+                  "key": "D",
+                  "text": "线"
+                }
+              ],
+              "answer": "A",
+              "explanation": [
+                [
+                  {
+                    "text": "“被分割/封闭面明显”是面数量的入口。"
+                  }
+                ]
+              ]
+            },
+            {
+              "id": "s2",
+              "prompt": "下面哪个不是面？",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "白色封闭区域"
+                },
+                {
+                  "key": "B",
+                  "text": "黑色封闭区域"
+                },
+                {
+                  "key": "C",
+                  "text": "三角形区域"
+                },
+                {
+                  "key": "D",
+                  "text": "圆形区域"
+                }
+              ],
+              "answer": "B",
+              "explanation": [
+                [
+                  {
+                    "text": "面只数白色封闭区域；黑色区域不是面，这是最常见的坑。"
+                  }
+                ]
+              ]
+            },
+            {
+              "id": "s3",
+              "prompt": "汉字/字母题的“面”指？",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "笔画"
+                },
+                {
+                  "key": "B",
+                  "text": "白色封闭区域"
+                },
+                {
+                  "key": "C",
+                  "text": "交点"
+                },
+                {
+                  "key": "D",
+                  "text": "端点"
+                }
+              ],
+              "answer": "B",
+              "explanation": [
+                [
+                  {
+                    "text": "汉字、字母题仍然只数白色封闭区域，不是数笔画。"
+                  }
+                ]
+              ]
+            }
+          ],
+          "summary": [
+            [
+              {
+                "text": "面：白色封闭区域 → 黑色不算 → 汉字/字母/空间同口径。"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "op": "navInsert",
+      "after": "tuxing-c4-p2-nav-source",
+      "item": {
+        "id": "tuxing-c4-p2-nav-drill",
+        "label": "跟做推演",
+        "targetBlockId": "tuxing-c4-p2-sd01"
+      }
+    },
+    {
+      "op": "updateOption",
+      "blockId": "tuxing-c4-p2-q01",
+      "optionKey": "A",
+      "set": {
+        "note": "只有3个面，未接续3、4、5、6的递增",
+        "noteTone": "negative"
+      }
+    },
+    {
+      "op": "updateOption",
+      "blockId": "tuxing-c4-p2-q01",
+      "optionKey": "B",
+      "set": {
+        "note": "面数为5个，比应有的7个少2个",
+        "noteTone": "negative"
+      }
+    },
+    {
+      "op": "updateOption",
+      "blockId": "tuxing-c4-p2-q01",
+      "optionKey": "C",
+      "set": {
+        "note": "面数为6，停在上一项，未再增1",
+        "noteTone": "negative"
+      }
+    },
+    {
+      "op": "updateOption",
+      "blockId": "tuxing-c4-p2-q01",
+      "optionKey": "D",
+      "set": {
+        "note": "正确：线条围出7个面，符合面数递增",
+        "noteTone": "positive"
+      }
+    },
+    {
+      "op": "updateOption",
+      "blockId": "tuxing-c4-p2-q02",
+      "optionKey": "A",
+      "set": {
+        "note": "O、A各1个面，共2个面，不足3个",
+        "noteTone": "negative"
+      }
+    },
+    {
+      "op": "updateOption",
+      "blockId": "tuxing-c4-p2-q02",
+      "optionKey": "B",
+      "set": {
+        "note": "正确：B有2个面、A有1个面，共3面",
+        "noteTone": "positive"
+      }
+    },
+    {
+      "op": "updateOption",
+      "blockId": "tuxing-c4-p2-q02",
+      "optionKey": "C",
+      "set": {
+        "note": "T、I无面，只有P的1个面，数量不足",
+        "noteTone": "negative"
+      }
+    },
+    {
+      "op": "updateOption",
+      "blockId": "tuxing-c4-p2-q02",
+      "optionKey": "D",
+      "set": {
+        "note": "L、M无面，只有A的1个面，数量不足",
+        "noteTone": "negative"
+      }
+    },
+    {
+      "op": "updateOption",
+      "blockId": "tuxing-c4-p2-q03",
+      "optionKey": "A",
+      "set": {
+        "note": "投影7个面，未达到应有的10面",
+        "noteTone": "negative"
+      }
+    },
+    {
+      "op": "updateOption",
+      "blockId": "tuxing-c4-p2-q03",
+      "optionKey": "B",
+      "set": {
+        "note": "投影8个面，与第三幅相同，未递增",
+        "noteTone": "negative"
+      }
+    },
+    {
+      "op": "updateOption",
+      "blockId": "tuxing-c4-p2-q03",
+      "optionKey": "C",
+      "set": {
+        "note": "正确：按平面投影数共10个面，符合+2递增",
+        "noteTone": "positive"
+      }
+    },
+    {
+      "op": "updateOption",
+      "blockId": "tuxing-c4-p2-q03",
+      "optionKey": "D",
+      "set": {
+        "note": "面数过多，明显超出应有的10面",
+        "noteTone": "negative"
+      }
+    }
+  ]
+}

@@ -1,0 +1,57 @@
+{
+  "pageId": "tuxing-c3-p1",
+  "operations": [
+    {
+      "op": "insertBefore",
+      "blockId": "tuxing-c3-p1-b7",
+      "blocks": [
+        {
+          "id": "tuxing-c3-p1-sc01",
+          "type": "source-compare",
+          "title": "属性优先：图案不同的第一反应",
+          "leftTitle": "两本原稿怎么说",
+          "rightTitle": "本站怎么讲",
+          "quotes": [
+            {
+              "sourceName": "刘义恒讲义",
+              "sourceKind": "primary",
+              "locator": "讲义印33",
+              "text": "每幅图图案不同→优先属性→对称性（规则）。",
+              "note": "讲义用一句话给出属性入口。"
+            },
+            {
+              "sourceName": "刘义恒笔记",
+              "sourceKind": "secondary",
+              "locator": "笔记P22",
+              "text": "属性规律考点：①对称性 ②曲直性 ③开闭性；出题者作图：规则、曲线、生活化。",
+              "note": "笔记把三种属性对应的作图信号并排列出。"
+            }
+          ],
+          "ourReading": [
+            [
+              {
+                "text": "本站把“没一样图案”后的第一反应固定为“属性三连”：对称→曲直→开闭，再进数量。"
+              }
+            ]
+          ],
+          "difference": [
+            [
+              {
+                "text": "讲义给“图案不同→优先属性→对称性”；笔记把三种属性对应的作图信号写成“规则/曲线/生活化”，并补了“对称是大哥、曲直是二哥”的优先级。本站把这两句做成属性入口的三问。"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "op": "navInsert",
+      "after": "tuxing-c3-p1-nav-1",
+      "item": {
+        "id": "tuxing-c3-p1-nav-source",
+        "label": "来源对照",
+        "targetBlockId": "tuxing-c3-p1-sc01"
+      }
+    }
+  ]
+}

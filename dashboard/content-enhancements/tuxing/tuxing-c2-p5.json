@@ -1,0 +1,429 @@
+{
+  "pageId": "tuxing-c2-p5",
+  "operations": [
+    {
+      "op": "insertBefore",
+      "blockId": "tuxing-c2-p5-q01",
+      "blocks": [
+        {
+          "id": "tuxing-c2-p5-sc01",
+          "type": "source-compare",
+          "title": "标记：标记了几个、标记了什么",
+          "leftTitle": "两本原稿怎么说",
+          "rightTitle": "本站怎么讲",
+          "quotes": [
+            {
+              "sourceName": "刘义恒讲义",
+              "sourceKind": "primary",
+              "locator": "讲义印28",
+              "text": "每幅图有一样的小元素：黑点、白点、箭头、其他小元素。",
+              "note": "讲义按“标记位置/标记图形”展开。"
+            },
+            {
+              "sourceName": "刘义恒笔记",
+              "sourceKind": "secondary",
+              "locator": "笔记P19",
+              "text": "标记位置：上、下、左、右、内、外；标记图形：点、线、角、面、多个标记。",
+              "note": "笔记把“标记了几个、标记了什么”列为两个必答问题。"
+            }
+          ],
+          "ourReading": [
+            [
+              {
+                "text": "本站把标记题固定为“先找标记→再数几个→再看标记什么→最后看标记之间/与原图的关系”。"
+              }
+            ]
+          ],
+          "difference": [
+            [
+              {
+                "text": "讲义按“标记位置/标记图形”分类；笔记把“标记了几个、标记了什么”变成两个必答问题，并补了“正方形数量是多余的，扰乱做题思路”的提醒。本站用 6 道题分别练点、线、角、面、多个标记。"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "op": "navInsert",
+      "after": "tuxing-c2-p5-nav-1",
+      "item": {
+        "id": "tuxing-c2-p5-nav-source",
+        "label": "来源对照",
+        "targetBlockId": "tuxing-c2-p5-sc01"
+      }
+    },
+    {
+      "op": "insertAfter",
+      "blockId": "tuxing-c2-p5-sc01",
+      "blocks": [
+        {
+          "id": "tuxing-c2-p5-sd01",
+          "type": "step-drill",
+          "title": "跟做：标记题先问两个问题",
+          "intro": [
+            [
+              {
+                "text": "标记题先问：标记了几个？标记了什么？再按位置或标记图形细化。"
+              }
+            ]
+          ],
+          "steps": [
+            {
+              "id": "s1",
+              "prompt": "每幅图都有一个小箭头，先考虑？",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "标记"
+                },
+                {
+                  "key": "B",
+                  "text": "位置"
+                },
+                {
+                  "key": "C",
+                  "text": "数量"
+                },
+                {
+                  "key": "D",
+                  "text": "空间"
+                }
+              ],
+              "answer": "A",
+              "explanation": [
+                [
+                  {
+                    "text": "每幅图都有一样的小元素，是标记题的识别信号。"
+                  }
+                ]
+              ]
+            },
+            {
+              "id": "s2",
+              "prompt": "标记题先问哪两个问题？",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "外框多大 / 内部多小"
+                },
+                {
+                  "key": "B",
+                  "text": "标记了几个 / 标记了什么"
+                },
+                {
+                  "key": "C",
+                  "text": "对称几条 / 曲直几段"
+                },
+                {
+                  "key": "D",
+                  "text": "面积多少 / 周长多少"
+                }
+              ],
+              "answer": "B",
+              "explanation": [
+                [
+                  {
+                    "text": "先数标记个数，再看标记的是点、线、角、面还是多个标记。"
+                  }
+                ]
+              ]
+            },
+            {
+              "id": "s3",
+              "prompt": "标记点在图形内部，优先看？",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "标记颜色"
+                },
+                {
+                  "key": "B",
+                  "text": "标记大小"
+                },
+                {
+                  "key": "C",
+                  "text": "标记位置（内/外）"
+                },
+                {
+                  "key": "D",
+                  "text": "标记数量"
+                }
+              ],
+              "answer": "C",
+              "explanation": [
+                [
+                  {
+                    "text": "标记位置分上、下、左、右、内、外；先定位置，再看标记图形。"
+                  }
+                ]
+              ]
+            },
+            {
+              "id": "s4",
+              "prompt": "标记是线时，优先看？",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "线的颜色"
+                },
+                {
+                  "key": "B",
+                  "text": "线的粗细"
+                },
+                {
+                  "key": "C",
+                  "text": "线的数量"
+                },
+                {
+                  "key": "D",
+                  "text": "直线/曲线、最长/最短、位置"
+                }
+              ],
+              "answer": "D",
+              "explanation": [
+                [
+                  {
+                    "text": "标记线看三件事：曲直、长短、所在位置。"
+                  }
+                ]
+              ]
+            }
+          ],
+          "summary": [
+            [
+              {
+                "text": "标记：先找标记 → 数几个 → 看标记什么 → 再看位置/关系。"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "op": "navInsert",
+      "after": "tuxing-c2-p5-nav-source",
+      "item": {
+        "id": "tuxing-c2-p5-nav-drill",
+        "label": "跟做推演",
+        "targetBlockId": "tuxing-c2-p5-sd01"
+      }
+    },
+    {
+      "op": "updateOption",
+      "blockId": "tuxing-c2-p5-q01",
+      "optionKey": "A",
+      "set": {
+        "note": "标记点落在三角形底边中点，引出三条线，接上3、4交替的下一步",
+        "noteTone": "positive"
+      }
+    },
+    {
+      "op": "updateOption",
+      "blockId": "tuxing-c2-p5-q01",
+      "optionKey": "B",
+      "set": {
+        "note": "标记点引出五条线，数量超出序列的下一步",
+        "noteTone": "negative"
+      }
+    },
+    {
+      "op": "updateOption",
+      "blockId": "tuxing-c2-p5-q01",
+      "optionKey": "C",
+      "set": {
+        "note": "标记点位置和引线数量都与下一步推演不符",
+        "noteTone": "negative"
+      }
+    },
+    {
+      "op": "updateOption",
+      "blockId": "tuxing-c2-p5-q01",
+      "optionKey": "D",
+      "set": {
+        "note": "两个标记点上下排列，与标记点的移动规律不符",
+        "noteTone": "negative"
+      }
+    },
+    {
+      "op": "updateOption",
+      "blockId": "tuxing-c2-p5-q02",
+      "optionKey": "A",
+      "set": {
+        "note": "小圆落在内层短线末端，不在最长线上",
+        "noteTone": "negative"
+      }
+    },
+    {
+      "op": "updateOption",
+      "blockId": "tuxing-c2-p5-q02",
+      "optionKey": "B",
+      "set": {
+        "note": "小圆回到最长线的中段，沿顺时针巡线再进一段，接上第5幅",
+        "noteTone": "positive"
+      }
+    },
+    {
+      "op": "updateOption",
+      "blockId": "tuxing-c2-p5-q02",
+      "optionKey": "C",
+      "set": {
+        "note": "小圆停在左侧外框端点，线长关系不符",
+        "noteTone": "negative"
+      }
+    },
+    {
+      "op": "updateOption",
+      "blockId": "tuxing-c2-p5-q02",
+      "optionKey": "D",
+      "set": {
+        "note": "小圆落在最内层圈的末端，与最长线差两圈",
+        "noteTone": "negative"
+      }
+    },
+    {
+      "op": "updateOption",
+      "blockId": "tuxing-c2-p5-q03",
+      "optionKey": "A",
+      "set": {
+        "note": "①③⑤都标最大角、②④⑥都标最小角，两类各归各",
+        "noteTone": "positive"
+      }
+    },
+    {
+      "op": "updateOption",
+      "blockId": "tuxing-c2-p5-q03",
+      "optionKey": "B",
+      "set": {
+        "note": "③标最大角、④标最小角，却被分进同一组",
+        "noteTone": "negative"
+      }
+    },
+    {
+      "op": "updateOption",
+      "blockId": "tuxing-c2-p5-q03",
+      "optionKey": "C",
+      "set": {
+        "note": "②标最小角、③标最大角，同组标准不一致",
+        "noteTone": "negative"
+      }
+    },
+    {
+      "op": "updateOption",
+      "blockId": "tuxing-c2-p5-q03",
+      "optionKey": "D",
+      "set": {
+        "note": "④标最小角，混进①⑤最大角一组，分类错位",
+        "noteTone": "negative"
+      }
+    },
+    {
+      "op": "updateOption",
+      "blockId": "tuxing-c2-p5-q04",
+      "optionKey": "A",
+      "set": {
+        "note": "第三行缺三角标记，且三角应落在最小面，A 的位置吻合",
+        "noteTone": "positive"
+      }
+    },
+    {
+      "op": "updateOption",
+      "blockId": "tuxing-c2-p5-q04",
+      "optionKey": "B",
+      "set": {
+        "note": "三角落在左侧最大面，标记与面的大小对应反了",
+        "noteTone": "negative"
+      }
+    },
+    {
+      "op": "updateOption",
+      "blockId": "tuxing-c2-p5-q04",
+      "optionKey": "C",
+      "set": {
+        "note": "标记是方块，第三列应按方、圆、三角轮换",
+        "noteTone": "negative"
+      }
+    },
+    {
+      "op": "updateOption",
+      "blockId": "tuxing-c2-p5-q04",
+      "optionKey": "D",
+      "set": {
+        "note": "方块落在小面内，标记形状和面大小都不对",
+        "noteTone": "negative"
+      }
+    },
+    {
+      "op": "updateOption",
+      "blockId": "tuxing-c2-p5-q05",
+      "optionKey": "A",
+      "set": {
+        "note": "②的连线不穿过内部，被分进①⑥一组，标准不一致",
+        "noteTone": "negative"
+      }
+    },
+    {
+      "op": "updateOption",
+      "blockId": "tuxing-c2-p5-q05",
+      "optionKey": "B",
+      "set": {
+        "note": "④的连线不穿过内部，与①③混为一组",
+        "noteTone": "negative"
+      }
+    },
+    {
+      "op": "updateOption",
+      "blockId": "tuxing-c2-p5-q05",
+      "optionKey": "C",
+      "set": {
+        "note": "①③⑥两点连线穿过图形内部，②④⑤连线在同侧，分组清楚",
+        "noteTone": "positive"
+      }
+    },
+    {
+      "op": "updateOption",
+      "blockId": "tuxing-c2-p5-q05",
+      "optionKey": "D",
+      "set": {
+        "note": "④的连线在图形一侧，与①⑥分到一起，分组错位",
+        "noteTone": "negative"
+      }
+    },
+    {
+      "op": "updateOption",
+      "blockId": "tuxing-c2-p5-q06",
+      "optionKey": "A",
+      "set": {
+        "note": "③的连线与图形边相交，却被和①②⑥放在一组",
+        "noteTone": "negative"
+      }
+    },
+    {
+      "op": "updateOption",
+      "blockId": "tuxing-c2-p5-q06",
+      "optionKey": "B",
+      "set": {
+        "note": "⑤没有与连线平行的边，与①③同组不成立",
+        "noteTone": "negative"
+      }
+    },
+    {
+      "op": "updateOption",
+      "blockId": "tuxing-c2-p5-q06",
+      "optionKey": "C",
+      "set": {
+        "note": "①②⑥的两点连线与图形某条边平行，③④⑤与边相交",
+        "noteTone": "positive"
+      }
+    },
+    {
+      "op": "updateOption",
+      "blockId": "tuxing-c2-p5-q06",
+      "optionKey": "D",
+      "set": {
+        "note": "④的连线与图形边相交，分进①⑥一组错误",
+        "noteTone": "negative"
+      }
+    }
+  ]
+}

@@ -2300,3 +2300,62 @@ a11y c10-p2                             0 失败 / minNormal 4.86
 - 31 道题解析仍不足 80 字；多为简单题或选项 note 已足够解释，未强行注水。
 - `hintTerms` 仍为 59/141；剩余题需逐题判断高亮词，不适合脚本批量生成。
 - 4 道原稿残缺题保持静态：`c1-p2-q05`、`c4-p2-note-jixuan`、`c5-p2-note-privacy`、`c6-p1-note-digital-culture`。
+
+## 48. 图形推理深化：来源对照 + 分步推演 + 题级诊断 + 训练场（M60，2026-11-18）
+
+### 48.1 目标与边界
+
+`tuxing` 已有 36 页 / 161 题 / 725 图，但缺三样：来源对照、分步推演、选项级诊断；也没有图推速查与训练场。本轮用 4 张卡补齐，不改答案、题号、URL、`kg:tutorial:v1:tuxing`、36 页结构。
+
+### 48.2 TX-D1 来源对照层
+
+- 新增作者数据 `content/tuxing/deepening/source-compare.json`：36 页 × 1 条讲义短引 + 1 条笔记短引 + `ourReading` 2 段 + `difference` 1 段；引文 ≤60 字（上限 80）。
+- 新增 `scripts/build-tuxing-enhancements.ts`：作者数据 → `content-enhancements/tuxing/*.json`；`build-tuxing.ts` 增加 `enhancementsDir`，构建时应用。
+- 新增 `deepening/source-quotes.md`：72 条引文的页码、原文与图像核对记录；OCR 只检索，最终以 `render/printed-pNNN.png` 与 notes 页图为准。
+- `registry.ts` 增加 `sourceNote`；第 161 题 `isRealQuestion: false` + 页内 `callout` 说明「印25 未编号、答案页未列」。
+- 新增 `TX-23`：36/36 页，primary + secondary 各 ≥1，quote ≤80，无 `sourceBlockId`。
+
+### 48.3 TX-D2 分步推演
+
+- 新增 `deepening/step-drills.json`：**26 页 / 99 步**；位置 4、样式 3、属性 2、数量 8、关系 2、空间 6、复盘 1；c7-p1 为 6 步 3+3 判定树。
+- 空间 6 页在推演前插首题题干图作参考图；所有步骤选项 3–5 个、answer ∈ options、解析非空、答案轮转。
+- `navInsert` 顺序固定为「来源对照 → 跟做推演」；新增 `TX-24`。
+
+### 48.4 TX-D3 题级诊断
+
+- 共享增强层新增 `updateOption`：只允许 `note` / `noteTone`，禁止 `answer` / `key` / `media` / `text`；`tutorial-enhancements.test.ts` 7/7。
+- `deepening/option-notes.json`：161 题 × 4 项 = **644/644** note；每题 1 个 positive 且等于答案；27 道文字选项 108/108；note ≤60 字。
+- 新增 `TX-25`（644/644）、`TX-27`（161/161 与 `question-inventory.json` 对账）。
+- 生产中发现 6 个高优先级图/解析疑似错位、10 个中优先级计数/方向不符；记录到 `deepening/content-issues.md` 与 `docs/backlog.md`，未改答案；修正 `tuxing-c2-p3-q03` 讲义页 22→23。
+
+### 48.5 TX-D4 学习工具
+
+- 速查：`tutorial-cheatsheet.ts` 新增 TUXING 7 节（3+3、位置、样式、属性、数量、关系空间、易错）；`tutorial-cheatsheet.test.ts` 2/2；工具条自动出现「速查」。
+- 训练场：抽出 `tutorial-drill-data.ts` 通用投影；`shuliang-drills.ts` 保留兼容导出；新增 `tuxing-drills.ts`（6 类：位置/样式/属性/数量/特殊/空间，`includeMedia: true`）。
+- `DrillCenter` 扩展可选 `stemMedia` / 选项图，`pageHref` 按 `tutorialKey`；识别/限时/回炉/记录 4 tab。
+- `drills/page.tsx` 允许 shuliang / tuxing；课程页训练场入口对 tuxing 开放；`e2e:tuxing-drills` 复用 `e2e-shuliang-drills.ts --tutorial=tuxing`。
+- 新增 `TX-26`：161 题 / 6 类、题干与选项图存在、answer ∈ options。
+
+### 48.6 验收
+
+```text
+tutorial:build:tuxing --all       36 页 / 496 块 / 161 题 / 731 图
+tutorial:verify --tutorial tuxing 22/22；选项 note 644/644（100%）
+verify --only=TX                  32/32（TX-18～TX-27）
+npm test                          919/919
+typecheck                         0
+build                             通过
+e2e:tuxing                        248/248 断言 / 33/33 步
+e2e:tuxing-drills                 20/20 断言
+responsive（36 页 × 4 视口）       144/144
+touch c1-p3 / c3-p2 / drills      0 失败（99 / 203 / 10 控件）
+全量 npm run verify               456/457（仅 RPT-07 既有 live 漂移）
+```
+
+证据：`dashboard/docs/evidence/m60/`。
+
+### 48.7 未做 / 后续
+
+- 6 个高优先级图/解析疑似错位 + 10 个中优先级计数/方向不符：只记录，不改答案；见 `docs/backlog.md`。
+- 来源年份未统一（2 位/4 位混写）；coverage.json 未生成；识别训练只到 6 类，未到页/模型。
+- 训练记录仍只存本机，不在导出/导入 envelope 内。

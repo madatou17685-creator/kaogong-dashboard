@@ -40,6 +40,11 @@ const ROUTES = [
     slug: "tutorials-reading",
   },
   { path: "/tutorials/tuxing/tuxing-c1-p3", slug: "tutorials-tuxing-reading" },
+  {
+    path: "/tutorials/tuxing/tuxing-c3-p2",
+    slug: "tutorials-tuxing-deepening",
+  },
+  { path: "/tutorials/tuxing/drills", slug: "tutorials-tuxing-drills" },
   { path: "/shenlun", slug: "shenlun" },
   { path: "/shenlun/q/jiangsu-a-2026/q1", slug: "shenlun-q-2026-q1" },
   { path: "/suansuan", slug: "suansuan" },

@@ -1,0 +1,291 @@
+{
+  "pageId": "tuxing-c4-p9",
+  "operations": [
+    {
+      "op": "insertBefore",
+      "blockId": "tuxing-c4-p9-q01",
+      "blocks": [
+        {
+          "id": "tuxing-c4-p9-sc01",
+          "type": "source-compare",
+          "title": "直角：十字架与田的分流",
+          "leftTitle": "两本原稿怎么说",
+          "rightTitle": "本站怎么讲",
+          "quotes": [
+            {
+              "sourceName": "刘义恒讲义",
+              "sourceKind": "primary",
+              "locator": "讲义印68",
+              "text": "直角：直角三角形、十字架、矩形。",
+              "note": "讲义用三种作图给直角入口。"
+            },
+            {
+              "sourceName": "刘义恒笔记",
+              "sourceKind": "secondary",
+              "locator": "笔记P55",
+              "text": "十字架与田混淆：比较少→数直角；比较多→数笔画。",
+              "note": "笔记还补了“钝角、锐角考得少”。"
+            }
+          ],
+          "ourReading": [
+            [
+              {
+                "text": "本站把直角题固定为“先找直角→再数个数→遇到十字架/田先比较直角与笔画哪个少”的三步。"
+              }
+            ]
+          ],
+          "difference": [
+            [
+              {
+                "text": "讲义给直角的三种作图；笔记补了“钝角/锐角考得少”和“十字架与田混淆时，比较少→数直角，比较多→数笔画”的判断。本站用 3 道题把直角个数和笔画分流练完。"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "op": "navInsert",
+      "after": "tuxing-c4-p9-nav-1",
+      "item": {
+        "id": "tuxing-c4-p9-nav-source",
+        "label": "来源对照",
+        "targetBlockId": "tuxing-c4-p9-sc01"
+      }
+    },
+    {
+      "op": "insertAfter",
+      "blockId": "tuxing-c4-p9-sc01",
+      "blocks": [
+        {
+          "id": "tuxing-c4-p9-sd01",
+          "type": "step-drill",
+          "title": "跟做：直角与笔画的分流",
+          "intro": [
+            [
+              {
+                "text": "十字架、田字容易混：直角少就数直角，直角多就数笔画。"
+              }
+            ]
+          ],
+          "steps": [
+            {
+              "id": "s1",
+              "prompt": "图形里有十字架，优先？",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "直角"
+                },
+                {
+                  "key": "B",
+                  "text": "笔画"
+                },
+                {
+                  "key": "C",
+                  "text": "面"
+                },
+                {
+                  "key": "D",
+                  "text": "点"
+                }
+              ],
+              "answer": "A",
+              "explanation": [
+                [
+                  {
+                    "text": "十字架、直角三角形、矩形是直角的三种典型作图。"
+                  }
+                ]
+              ]
+            },
+            {
+              "id": "s2",
+              "prompt": "直角数量比较少时，优先？",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "数直角"
+                },
+                {
+                  "key": "B",
+                  "text": "数笔画"
+                },
+                {
+                  "key": "C",
+                  "text": "数面"
+                },
+                {
+                  "key": "D",
+                  "text": "数点"
+                }
+              ],
+              "answer": "A",
+              "explanation": [
+                [
+                  {
+                    "text": "直角少时数直角；直角多到数不清时才转笔画。"
+                  }
+                ]
+              ]
+            },
+            {
+              "id": "s3",
+              "prompt": "直角数量很多时，优先？",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "数直角"
+                },
+                {
+                  "key": "B",
+                  "text": "数笔画"
+                },
+                {
+                  "key": "C",
+                  "text": "数面"
+                },
+                {
+                  "key": "D",
+                  "text": "数线"
+                }
+              ],
+              "answer": "B",
+              "explanation": [
+                [
+                  {
+                    "text": "直角非常多、数起来费时，转笔画；田字就是典型。"
+                  }
+                ]
+              ]
+            }
+          ],
+          "summary": [
+            [
+              {
+                "text": "直角/笔画分流：十字架先直角；少→数直角，多→数笔画。"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "op": "navInsert",
+      "after": "tuxing-c4-p9-nav-source",
+      "item": {
+        "id": "tuxing-c4-p9-nav-drill",
+        "label": "跟做推演",
+        "targetBlockId": "tuxing-c4-p9-sd01"
+      }
+    },
+    {
+      "op": "updateOption",
+      "blockId": "tuxing-c4-p9-q01",
+      "optionKey": "A",
+      "set": {
+        "note": "①为2个直角、⑥为4个却同组，标准被破坏。",
+        "noteTone": "negative"
+      }
+    },
+    {
+      "op": "updateOption",
+      "blockId": "tuxing-c4-p9-q01",
+      "optionKey": "B",
+      "set": {
+        "note": "①为2个直角，却与③⑥的4个同组，②⑤又与④混编。",
+        "noteTone": "negative"
+      }
+    },
+    {
+      "op": "updateOption",
+      "blockId": "tuxing-c4-p9-q01",
+      "optionKey": "C",
+      "set": {
+        "note": "正确：①②⑤各2个直角，③④⑥各4个，分组吻合。",
+        "noteTone": "positive"
+      }
+    },
+    {
+      "op": "updateOption",
+      "blockId": "tuxing-c4-p9-q01",
+      "optionKey": "D",
+      "set": {
+        "note": "①④⑥中2个与4个直角混在一起，分类不成立。",
+        "noteTone": "negative"
+      }
+    },
+    {
+      "op": "updateOption",
+      "blockId": "tuxing-c4-p9-q02",
+      "optionKey": "A",
+      "set": {
+        "note": "斜线分割出多组锐角，直角数不足6个。",
+        "noteTone": "negative"
+      }
+    },
+    {
+      "op": "updateOption",
+      "blockId": "tuxing-c4-p9-q02",
+      "optionKey": "B",
+      "set": {
+        "note": "线条倾斜，直角数明显少于所需的6个。",
+        "noteTone": "negative"
+      }
+    },
+    {
+      "op": "updateOption",
+      "blockId": "tuxing-c4-p9-q02",
+      "optionKey": "C",
+      "set": {
+        "note": "横竖线组合的直角数不足6，未延续递增。",
+        "noteTone": "negative"
+      }
+    },
+    {
+      "op": "updateOption",
+      "blockId": "tuxing-c4-p9-q02",
+      "optionKey": "D",
+      "set": {
+        "note": "正确：直角数为6，接上1、2、3、4、5的递增序列。",
+        "noteTone": "positive"
+      }
+    },
+    {
+      "op": "updateOption",
+      "blockId": "tuxing-c4-p9-q03",
+      "optionKey": "A",
+      "set": {
+        "note": "横竖线形成8个直角，超过所需的6个。",
+        "noteTone": "negative"
+      }
+    },
+    {
+      "op": "updateOption",
+      "blockId": "tuxing-c4-p9-q03",
+      "optionKey": "B",
+      "set": {
+        "note": "圆内方框只有4个直角，数量不足6。",
+        "noteTone": "negative"
+      }
+    },
+    {
+      "op": "updateOption",
+      "blockId": "tuxing-c4-p9-q03",
+      "optionKey": "C",
+      "set": {
+        "note": "正确：底部2个直角加交叉处4个，合计6个直角。",
+        "noteTone": "positive"
+      }
+    },
+    {
+      "op": "updateOption",
+      "blockId": "tuxing-c4-p9-q03",
+      "optionKey": "D",
+      "set": {
+        "note": "弧线与矩形组合约4个直角，未达到6个。",
+        "noteTone": "negative"
+      }
+    }
+  ]
+}

@@ -1,0 +1,363 @@
+{
+  "pageId": "tuxing-c5-p2",
+  "operations": [
+    {
+      "op": "insertBefore",
+      "blockId": "tuxing-c5-p2-q01",
+      "blocks": [
+        {
+          "id": "tuxing-c5-p2-sc01",
+          "type": "source-compare",
+          "title": "共同图案与外框：看两者关系",
+          "leftTitle": "两本原稿怎么说",
+          "rightTitle": "本站怎么讲",
+          "quotes": [
+            {
+              "sourceName": "刘义恒讲义",
+              "sourceKind": "primary",
+              "locator": "讲义印74",
+              "text": "命题者作图特点：极端情况（特别简单、复杂）；新趋势：与外框的关系。",
+              "note": "讲义把“共同图案+复杂图案”和“与外框关系”列为新趋势；本句为概述，非逐字引文。"
+            },
+            {
+              "sourceName": "刘义恒笔记",
+              "sourceKind": "secondary",
+              "locator": "笔记P61",
+              "text": "复杂→共同图案+复杂图案→考虑两者之间位置关系；新趋势：与外框的关系。",
+              "note": "笔记补了“看得见/看不见的外框”和“菱形在内部/碰外框”的判定。"
+            }
+          ],
+          "ourReading": [
+            [
+              {
+                "text": "本站把“共同图案/外框”固定为“先找共同图案→再看它与复杂图案/外框的位置关系”的两步。"
+              }
+            ]
+          ],
+          "difference": [
+            [
+              {
+                "text": "讲义给“共同图案+复杂图案”和“与外框关系”；笔记补了“看得见的外框/看不见的外框”和“菱形在内部/碰外框”的判定。本站用 5 道题把共同图案、看得见外框、看不见外框分开练。"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "op": "navInsert",
+      "after": "tuxing-c5-p2-nav-1",
+      "item": {
+        "id": "tuxing-c5-p2-nav-source",
+        "label": "来源对照",
+        "targetBlockId": "tuxing-c5-p2-sc01"
+      }
+    },
+    {
+      "op": "insertAfter",
+      "blockId": "tuxing-c5-p2-sc01",
+      "blocks": [
+        {
+          "id": "tuxing-c5-p2-sd01",
+          "type": "step-drill",
+          "title": "跟做：共同图案与隐形外框",
+          "intro": [
+            [
+              {
+                "text": "图形很复杂但都有一个小图案，先看共同图案与复杂图案/外框的关系。"
+              }
+            ]
+          ],
+          "steps": [
+            {
+              "id": "s1",
+              "prompt": "题干图形很复杂，但都有一个共同的小图案，优先？",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "共同图案与复杂图案的位置关系"
+                },
+                {
+                  "key": "B",
+                  "text": "数量"
+                },
+                {
+                  "key": "C",
+                  "text": "属性"
+                },
+                {
+                  "key": "D",
+                  "text": "位置规律"
+                }
+              ],
+              "answer": "A",
+              "explanation": [
+                [
+                  {
+                    "text": "共同图案+复杂图案，是图形关系的新趋势，优先看两者位置关系。"
+                  }
+                ]
+              ]
+            },
+            {
+              "id": "s2",
+              "prompt": "共同图案与复杂图案的关系，先看？",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "颜色"
+                },
+                {
+                  "key": "B",
+                  "text": "两者之间的位置关系"
+                },
+                {
+                  "key": "C",
+                  "text": "面积"
+                },
+                {
+                  "key": "D",
+                  "text": "笔画"
+                }
+              ],
+              "answer": "B",
+              "explanation": [
+                [
+                  {
+                    "text": "先看共同图案在复杂图案的内部、外部还是边上。"
+                  }
+                ]
+              ]
+            },
+            {
+              "id": "s3",
+              "prompt": "外框看不见时，优先看？",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "对称"
+                },
+                {
+                  "key": "B",
+                  "text": "数量"
+                },
+                {
+                  "key": "C",
+                  "text": "共同图案与隐形外框的关系"
+                },
+                {
+                  "key": "D",
+                  "text": "点"
+                }
+              ],
+              "answer": "C",
+              "explanation": [
+                [
+                  {
+                    "text": "看不见的外框也是外框；看共同图案有没有碰到隐形边界。"
+                  }
+                ]
+              ]
+            }
+          ],
+          "summary": [
+            [
+              {
+                "text": "共同图案：先找共同图案 → 看它与复杂图案/外框的关系。"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "op": "navInsert",
+      "after": "tuxing-c5-p2-nav-source",
+      "item": {
+        "id": "tuxing-c5-p2-nav-drill",
+        "label": "跟做推演",
+        "targetBlockId": "tuxing-c5-p2-sd01"
+      }
+    },
+    {
+      "op": "updateOption",
+      "blockId": "tuxing-c5-p2-q01",
+      "optionKey": "A",
+      "set": {
+        "note": "仍是两个三角形叠放，没有换成四边形，组别不符。",
+        "noteTone": "negative"
+      }
+    },
+    {
+      "op": "updateOption",
+      "blockId": "tuxing-c5-p2-q01",
+      "optionKey": "B",
+      "set": {
+        "note": "仍由三角形构成，未对应后一组的四边形。",
+        "noteTone": "negative"
+      }
+    },
+    {
+      "op": "updateOption",
+      "blockId": "tuxing-c5-p2-q01",
+      "optionKey": "C",
+      "set": {
+        "note": "虽是两个四边形，但错位重叠，没有形成八角星。",
+        "noteTone": "negative"
+      }
+    },
+    {
+      "op": "updateOption",
+      "blockId": "tuxing-c5-p2-q01",
+      "optionKey": "D",
+      "set": {
+        "note": "正确：两个正方形旋转叠成八角星，对应图3的六角星。",
+        "noteTone": "positive"
+      }
+    },
+    {
+      "op": "updateOption",
+      "blockId": "tuxing-c5-p2-q02",
+      "optionKey": "A",
+      "set": {
+        "note": "出头的②与全在内的①⑥同组，接触关系混杂。",
+        "noteTone": "negative"
+      }
+    },
+    {
+      "op": "updateOption",
+      "blockId": "tuxing-c5-p2-q02",
+      "optionKey": "B",
+      "set": {
+        "note": "④局部出头却与①③同组，标准不统一。",
+        "noteTone": "negative"
+      }
+    },
+    {
+      "op": "updateOption",
+      "blockId": "tuxing-c5-p2-q02",
+      "optionKey": "C",
+      "set": {
+        "note": "正确：①③⑥共同图案全在内部，②④⑤共同图案局部出头。",
+        "noteTone": "positive"
+      }
+    },
+    {
+      "op": "updateOption",
+      "blockId": "tuxing-c5-p2-q02",
+      "optionKey": "D",
+      "set": {
+        "note": "①④⑥与②③⑤对调，变成出头与内含颠倒的分组。",
+        "noteTone": "negative"
+      }
+    },
+    {
+      "op": "updateOption",
+      "blockId": "tuxing-c5-p2-q03",
+      "optionKey": "A",
+      "set": {
+        "note": "出头的③与在内的①④同组，⑥又与②⑤混编。",
+        "noteTone": "negative"
+      }
+    },
+    {
+      "op": "updateOption",
+      "blockId": "tuxing-c5-p2-q03",
+      "optionKey": "B",
+      "set": {
+        "note": "①在内、③⑤出头却被混编，分组标准破坏。",
+        "noteTone": "negative"
+      }
+    },
+    {
+      "op": "updateOption",
+      "blockId": "tuxing-c5-p2-q03",
+      "optionKey": "C",
+      "set": {
+        "note": "在内的小圆①⑥与出头的②同组，③⑤又与④混编。",
+        "noteTone": "negative"
+      }
+    },
+    {
+      "op": "updateOption",
+      "blockId": "tuxing-c5-p2-q03",
+      "optionKey": "D",
+      "set": {
+        "note": "正确：①④⑥小圆全在内部，②③⑤小圆局部压出外框。",
+        "noteTone": "positive"
+      }
+    },
+    {
+      "op": "updateOption",
+      "blockId": "tuxing-c5-p2-q04",
+      "optionKey": "A",
+      "set": {
+        "note": "顶框的①④与留白的②同组，③又与⑤⑥混编。",
+        "noteTone": "negative"
+      }
+    },
+    {
+      "op": "updateOption",
+      "blockId": "tuxing-c5-p2-q04",
+      "optionKey": "B",
+      "set": {
+        "note": "①③顶框、⑤留白却同组，分组标准被打乱。",
+        "noteTone": "negative"
+      }
+    },
+    {
+      "op": "updateOption",
+      "blockId": "tuxing-c5-p2-q04",
+      "optionKey": "C",
+      "set": {
+        "note": "正确：①③④黑块顶到外框边界，②⑤⑥四周留白。",
+        "noteTone": "positive"
+      }
+    },
+    {
+      "op": "updateOption",
+      "blockId": "tuxing-c5-p2-q04",
+      "optionKey": "D",
+      "set": {
+        "note": "顶框的①③与留白的⑥同组，④又与②⑤混编。",
+        "noteTone": "negative"
+      }
+    },
+    {
+      "op": "updateOption",
+      "blockId": "tuxing-c5-p2-q05",
+      "optionKey": "A",
+      "set": {
+        "note": "正确：①②⑥内部图形接触外框，③④⑤与外框保持距离。",
+        "noteTone": "positive"
+      }
+    },
+    {
+      "op": "updateOption",
+      "blockId": "tuxing-c5-p2-q05",
+      "optionKey": "B",
+      "set": {
+        "note": "接触的①②与不接触的⑤同组，⑥又与③④混编。",
+        "noteTone": "negative"
+      }
+    },
+    {
+      "op": "updateOption",
+      "blockId": "tuxing-c5-p2-q05",
+      "optionKey": "C",
+      "set": {
+        "note": "接触的①与不接触的③⑤同组，②⑥又与④混编。",
+        "noteTone": "negative"
+      }
+    },
+    {
+      "op": "updateOption",
+      "blockId": "tuxing-c5-p2-q05",
+      "optionKey": "D",
+      "set": {
+        "note": "①⑥接触外框，却与不接触的⑤同组，分组不符。",
+        "noteTone": "negative"
+      }
+    }
+  ]
+}

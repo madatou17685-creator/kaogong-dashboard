@@ -1,0 +1,357 @@
+{
+  "pageId": "tuxing-c1-p3",
+  "operations": [
+    {
+      "op": "insertBefore",
+      "blockId": "tuxing-c1-p3-q01",
+      "blocks": [
+        {
+          "id": "tuxing-c1-p3-sc01",
+          "type": "source-compare",
+          "title": "平移：方向、步数与拆分就近",
+          "leftTitle": "两本原稿怎么说",
+          "rightTitle": "本站怎么讲",
+          "quotes": [
+            {
+              "sourceName": "刘义恒讲义",
+              "sourceKind": "primary",
+              "locator": "讲义印4",
+              "text": "方向：直线（上下、左右、斜对角线）、绕圈（顺/逆时针）。",
+              "note": "讲义先给方向，再给步数。"
+            },
+            {
+              "sourceName": "刘义恒笔记",
+              "sourceKind": "secondary",
+              "locator": "笔记P2",
+              "text": "步数：恒定（高频）、递增（较少）；拆分思维、就近原则。",
+              "note": "笔记把步数频率和两个动作写在一起。"
+            }
+          ],
+          "ourReading": [
+            [
+              {
+                "text": "本站把平移拆成“先定方向→再数步数→拆图案→就近验证”四步。"
+              }
+            ]
+          ],
+          "difference": [
+            [
+              {
+                "text": "讲义先讲方向再讲步数；笔记补了“步数恒定高频、递增较少”的频率判断和“拆分/就近”两个动作。本站用 4 道题把这两个动作练成固定顺序。"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "op": "navInsert",
+      "after": "tuxing-c1-p3-nav-1",
+      "item": {
+        "id": "tuxing-c1-p3-nav-source",
+        "label": "来源对照",
+        "targetBlockId": "tuxing-c1-p3-sc01"
+      }
+    },
+    {
+      "op": "insertAfter",
+      "blockId": "tuxing-c1-p3-sc01",
+      "blocks": [
+        {
+          "id": "tuxing-c1-p3-sd01",
+          "type": "step-drill",
+          "title": "跟做：平移的拆分与步数",
+          "intro": [
+            [
+              {
+                "text": "先定方向，再数步数；黑方块和黑点分开看。"
+              }
+            ]
+          ],
+          "steps": [
+            {
+              "id": "s1",
+              "prompt": "题干是 3×3 宫格，黑方块和黑点都在动。第一步先做什么？",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "先整体数黑块个数"
+                },
+                {
+                  "key": "B",
+                  "text": "先把黑方块和黑点拆开"
+                },
+                {
+                  "key": "C",
+                  "text": "先看对称"
+                },
+                {
+                  "key": "D",
+                  "text": "先数面"
+                }
+              ],
+              "answer": "B",
+              "explanation": [
+                [
+                  {
+                    "text": "图案数量不变、只有位置变化，先走位置规律；两个元素运动方式不同，先拆开。"
+                  }
+                ]
+              ]
+            },
+            {
+              "id": "s2",
+              "prompt": "黑方块沿外圈逆时针每次走 1 格。第 5 幅到第 6 幅应怎么走？",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "顺时针 1 格"
+                },
+                {
+                  "key": "B",
+                  "text": "逆时针 1 格"
+                },
+                {
+                  "key": "C",
+                  "text": "逆时针 2 格"
+                },
+                {
+                  "key": "D",
+                  "text": "不动"
+                }
+              ],
+              "answer": "B",
+              "explanation": [
+                [
+                  {
+                    "text": "方向沿外圈逆时针，步数恒定 1 格；方向或步数任一改变都会破坏规律。"
+                  }
+                ]
+              ]
+            },
+            {
+              "id": "s3",
+              "prompt": "黑点步数是 1、2、3、4，下一步是？",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "4"
+                },
+                {
+                  "key": "B",
+                  "text": "5"
+                },
+                {
+                  "key": "C",
+                  "text": "6"
+                },
+                {
+                  "key": "D",
+                  "text": "1"
+                }
+              ],
+              "answer": "B",
+              "explanation": [
+                [
+                  {
+                    "text": "步数递增：1、2、3、4，所以下一步是 5；递增是低频但会与恒定混考。"
+                  }
+                ]
+              ]
+            },
+            {
+              "id": "s4",
+              "prompt": "选项里黑方块和黑点分别到位，应该怎么选？",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "只看黑方块"
+                },
+                {
+                  "key": "B",
+                  "text": "只看黑点"
+                },
+                {
+                  "key": "C",
+                  "text": "两个元素同时满足才选"
+                },
+                {
+                  "key": "D",
+                  "text": "选最像题干的那个"
+                }
+              ],
+              "answer": "C",
+              "explanation": [
+                [
+                  {
+                    "text": "拆分后要合回去：黑方块和黑点同时满足，才是正确选项。"
+                  }
+                ]
+              ]
+            }
+          ],
+          "summary": [
+            [
+              {
+                "text": "平移四步：定方向 → 数步数 → 拆元素 → 合回去验证。"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "op": "navInsert",
+      "after": "tuxing-c1-p3-nav-source",
+      "item": {
+        "id": "tuxing-c1-p3-nav-drill",
+        "label": "跟做推演",
+        "targetBlockId": "tuxing-c1-p3-sd01"
+      }
+    },
+    {
+      "op": "updateOption",
+      "blockId": "tuxing-c1-p3-q01",
+      "optionKey": "A",
+      "set": {
+        "note": "黑方块停在左下未动，黑点落在下中，两个元素都没接上",
+        "noteTone": "negative"
+      }
+    },
+    {
+      "op": "updateOption",
+      "blockId": "tuxing-c1-p3-q01",
+      "optionKey": "B",
+      "set": {
+        "note": "黑方块仍在左下，黑点落在正中，位置整体错一格",
+        "noteTone": "negative"
+      }
+    },
+    {
+      "op": "updateOption",
+      "blockId": "tuxing-c1-p3-q01",
+      "optionKey": "C",
+      "set": {
+        "note": "黑方块到中下、黑点到右上，逆时针步数正好接上第5幅",
+        "noteTone": "positive"
+      }
+    },
+    {
+      "op": "updateOption",
+      "blockId": "tuxing-c1-p3-q01",
+      "optionKey": "D",
+      "set": {
+        "note": "黑方块到中下正确，但黑点落在左上，应在右上",
+        "noteTone": "negative"
+      }
+    },
+    {
+      "op": "updateOption",
+      "blockId": "tuxing-c1-p3-q02",
+      "optionKey": "A",
+      "set": {
+        "note": "两枚黑点沿外圈收拢，在第6幅重合于右下，只画一个点",
+        "noteTone": "positive"
+      }
+    },
+    {
+      "op": "updateOption",
+      "blockId": "tuxing-c1-p3-q02",
+      "optionKey": "B",
+      "set": {
+        "note": "仍是两枚分离的黑点，没有落到右下重合位置",
+        "noteTone": "negative"
+      }
+    },
+    {
+      "op": "updateOption",
+      "blockId": "tuxing-c1-p3-q02",
+      "optionKey": "C",
+      "set": {
+        "note": "单点落在左上，收拢方向反了，应到右下",
+        "noteTone": "negative"
+      }
+    },
+    {
+      "op": "updateOption",
+      "blockId": "tuxing-c1-p3-q02",
+      "optionKey": "D",
+      "set": {
+        "note": "顶部并排两枚黑点，数量与重合后的单点不符",
+        "noteTone": "negative"
+      }
+    },
+    {
+      "op": "updateOption",
+      "blockId": "tuxing-c1-p3-q03",
+      "optionKey": "A",
+      "set": {
+        "note": "第2、3列黑块停在中行，没有按各列方向继续移动",
+        "noteTone": "negative"
+      }
+    },
+    {
+      "op": "updateOption",
+      "blockId": "tuxing-c1-p3-q03",
+      "optionKey": "B",
+      "set": {
+        "note": "第1、4列方向相反，黑块落到第3、1行，列内位置不符",
+        "noteTone": "negative"
+      }
+    },
+    {
+      "op": "updateOption",
+      "blockId": "tuxing-c1-p3-q03",
+      "optionKey": "C",
+      "set": {
+        "note": "四列黑块落在第1、3、3、1行，逐列续接上幅的移动方向",
+        "noteTone": "positive"
+      }
+    },
+    {
+      "op": "updateOption",
+      "blockId": "tuxing-c1-p3-q03",
+      "optionKey": "D",
+      "set": {
+        "note": "黑块分布与第5幅完全相同，等于原地没有移动",
+        "noteTone": "negative"
+      }
+    },
+    {
+      "op": "updateOption",
+      "blockId": "tuxing-c1-p3-q04",
+      "optionKey": "A",
+      "set": {
+        "note": "两枚 X 位置对，但外圈星落在左下，应为左中",
+        "noteTone": "negative"
+      }
+    },
+    {
+      "op": "updateOption",
+      "blockId": "tuxing-c1-p3-q04",
+      "optionKey": "B",
+      "set": {
+        "note": "X 落在右中、左下，外圈星与内部星也整体错位",
+        "noteTone": "negative"
+      }
+    },
+    {
+      "op": "updateOption",
+      "blockId": "tuxing-c1-p3-q04",
+      "optionKey": "C",
+      "set": {
+        "note": "两枚 X 在左中、右中下，四颗外圈星与内部星位置全部接上",
+        "noteTone": "positive"
+      }
+    },
+    {
+      "op": "updateOption",
+      "blockId": "tuxing-c1-p3-q04",
+      "optionKey": "D",
+      "set": {
+        "note": "X 在顶部中间和右下偏下，星的位置也随之错开",
+        "noteTone": "negative"
+      }
+    }
+  ]
+}

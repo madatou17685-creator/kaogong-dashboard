@@ -1,0 +1,393 @@
+{
+  "pageId": "tuxing-c4-p5",
+  "operations": [
+    {
+      "op": "insertBefore",
+      "blockId": "tuxing-c4-p5-q01",
+      "blocks": [
+        {
+          "id": "tuxing-c4-p5-sc01",
+          "type": "source-compare",
+          "title": "点：交点、切点、框点与曲直交点",
+          "leftTitle": "两本原稿怎么说",
+          "rightTitle": "本站怎么讲",
+          "quotes": [
+            {
+              "sourceName": "刘义恒讲义",
+              "sourceKind": "primary",
+              "locator": "讲义印56",
+              "text": "基础考法：点的数量。",
+              "note": "讲义按点数量、切点、框点展开；点的定义见笔记 P42。"
+            },
+            {
+              "sourceName": "刘义恒笔记",
+              "sourceKind": "secondary",
+              "locator": "笔记P42",
+              "text": "线与线相交的位置（即交点）；端点不是点。",
+              "note": "笔记给定义和易错提醒。"
+            }
+          ],
+          "ourReading": [
+            [
+              {
+                "text": "本站把点题固定为“先确认交点→再分切点/框点/曲直交点→最后数数量”的三步。"
+              }
+            ]
+          ],
+          "difference": [
+            [
+              {
+                "text": "讲义先按点数量、切点、框点展开；笔记补了点/切点/框点的定义和“端点不是点”的提醒，并给出“圆形→切点→框点；非圆→曲直交点”的细化树。本站用 5 道题把切点、框上点、框内点、曲直交点分开练。"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "op": "navInsert",
+      "after": "tuxing-c4-p5-nav-1",
+      "item": {
+        "id": "tuxing-c4-p5-nav-source",
+        "label": "来源对照",
+        "targetBlockId": "tuxing-c4-p5-sc01"
+      }
+    },
+    {
+      "op": "insertAfter",
+      "blockId": "tuxing-c4-p5-sc01",
+      "blocks": [
+        {
+          "id": "tuxing-c4-p5-sd01",
+          "type": "step-drill",
+          "title": "跟做：点的三种细化",
+          "intro": [
+            [
+              {
+                "text": "交点不是端点；圆形看切点/框点，非圆看曲直交点。"
+              }
+            ]
+          ],
+          "steps": [
+            {
+              "id": "s1",
+              "prompt": "线与线相交的位置叫？",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "交点"
+                },
+                {
+                  "key": "B",
+                  "text": "端点"
+                },
+                {
+                  "key": "C",
+                  "text": "切点"
+                },
+                {
+                  "key": "D",
+                  "text": "框点"
+                }
+              ],
+              "answer": "A",
+              "explanation": [
+                [
+                  {
+                    "text": "点是线与线相交的位置；端点不算点。"
+                  }
+                ]
+              ]
+            },
+            {
+              "id": "s2",
+              "prompt": "端点算不算“点”？",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "算"
+                },
+                {
+                  "key": "B",
+                  "text": "不算"
+                },
+                {
+                  "key": "C",
+                  "text": "有时算"
+                },
+                {
+                  "key": "D",
+                  "text": "只看颜色"
+                }
+              ],
+              "answer": "B",
+              "explanation": [
+                [
+                  {
+                    "text": "端点不是点；但多端点是笔画/点的重要特征。"
+                  }
+                ]
+              ]
+            },
+            {
+              "id": "s3",
+              "prompt": "圆形与直线相切，这个点叫？",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "切点"
+                },
+                {
+                  "key": "B",
+                  "text": "交点"
+                },
+                {
+                  "key": "C",
+                  "text": "端点"
+                },
+                {
+                  "key": "D",
+                  "text": "框内点"
+                }
+              ],
+              "answer": "A",
+              "explanation": [
+                [
+                  {
+                    "text": "圆与直线相切的位置是切点；切点是点细化的一类。"
+                  }
+                ]
+              ]
+            },
+            {
+              "id": "s4",
+              "prompt": "点落在多边形框上，叫？",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "框上点"
+                },
+                {
+                  "key": "B",
+                  "text": "切点"
+                },
+                {
+                  "key": "C",
+                  "text": "曲直交点"
+                },
+                {
+                  "key": "D",
+                  "text": "端点"
+                }
+              ],
+              "answer": "A",
+              "explanation": [
+                [
+                  {
+                    "text": "框上点借助多边形边框定位；框内点、框上点是两种不同考法。"
+                  }
+                ]
+              ]
+            }
+          ],
+          "summary": [
+            [
+              {
+                "text": "点：交点/端点 → 圆形切点/框点 → 非圆曲直交点。"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "op": "navInsert",
+      "after": "tuxing-c4-p5-nav-source",
+      "item": {
+        "id": "tuxing-c4-p5-nav-drill",
+        "label": "跟做推演",
+        "targetBlockId": "tuxing-c4-p5-sd01"
+      }
+    },
+    {
+      "op": "updateOption",
+      "blockId": "tuxing-c4-p5-q01",
+      "optionKey": "A",
+      "set": {
+        "note": "本项与题干六图分组不匹配，具体以解析为准",
+        "noteTone": "neutral"
+      }
+    },
+    {
+      "op": "updateOption",
+      "blockId": "tuxing-c4-p5-q01",
+      "optionKey": "B",
+      "set": {
+        "note": "本项与题干规律不符，具体差异以解析为准",
+        "noteTone": "neutral"
+      }
+    },
+    {
+      "op": "updateOption",
+      "blockId": "tuxing-c4-p5-q01",
+      "optionKey": "C",
+      "set": {
+        "note": "本项与题干规律不符，具体差异以解析为准",
+        "noteTone": "neutral"
+      }
+    },
+    {
+      "op": "updateOption",
+      "blockId": "tuxing-c4-p5-q01",
+      "optionKey": "D",
+      "set": {
+        "note": "正确：直线与圆只有1个交点，其余项为2或4个",
+        "noteTone": "positive"
+      }
+    },
+    {
+      "op": "updateOption",
+      "blockId": "tuxing-c4-p5-q02",
+      "optionKey": "A",
+      "set": {
+        "note": "⑤两圆无切点，与①③④的1个切点混组",
+        "noteTone": "negative"
+      }
+    },
+    {
+      "op": "updateOption",
+      "blockId": "tuxing-c4-p5-q02",
+      "optionKey": "B",
+      "set": {
+        "note": "正确：①③④各有1切点，②⑤⑥无切点",
+        "noteTone": "positive"
+      }
+    },
+    {
+      "op": "updateOption",
+      "blockId": "tuxing-c4-p5-q02",
+      "optionKey": "C",
+      "set": {
+        "note": "⑤无切点，与①②的1个切点混组",
+        "noteTone": "negative"
+      }
+    },
+    {
+      "op": "updateOption",
+      "blockId": "tuxing-c4-p5-q02",
+      "optionKey": "D",
+      "set": {
+        "note": "④有1切点，与①②的无切点混组",
+        "noteTone": "negative"
+      }
+    },
+    {
+      "op": "updateOption",
+      "blockId": "tuxing-c4-p5-q03",
+      "optionKey": "A",
+      "set": {
+        "note": "框上点为4个，比正确项多出1个",
+        "noteTone": "negative"
+      }
+    },
+    {
+      "op": "updateOption",
+      "blockId": "tuxing-c4-p5-q03",
+      "optionKey": "B",
+      "set": {
+        "note": "框上点为4个，与正确项的3个不符",
+        "noteTone": "negative"
+      }
+    },
+    {
+      "op": "updateOption",
+      "blockId": "tuxing-c4-p5-q03",
+      "optionKey": "C",
+      "set": {
+        "note": "正确：内部线与外框仅3个框上点，四项中唯一",
+        "noteTone": "positive"
+      }
+    },
+    {
+      "op": "updateOption",
+      "blockId": "tuxing-c4-p5-q03",
+      "optionKey": "D",
+      "set": {
+        "note": "框上点为4个，数量比正确项多1",
+        "noteTone": "negative"
+      }
+    },
+    {
+      "op": "updateOption",
+      "blockId": "tuxing-c4-p5-q04",
+      "optionKey": "A",
+      "set": {
+        "note": "框内点为3个，未接续1至5的递增",
+        "noteTone": "negative"
+      }
+    },
+    {
+      "op": "updateOption",
+      "blockId": "tuxing-c4-p5-q04",
+      "optionKey": "B",
+      "set": {
+        "note": "框内点为4个，比应有的6少2个",
+        "noteTone": "negative"
+      }
+    },
+    {
+      "op": "updateOption",
+      "blockId": "tuxing-c4-p5-q04",
+      "optionKey": "C",
+      "set": {
+        "note": "框内点为5个，停在上一项，未到6",
+        "noteTone": "negative"
+      }
+    },
+    {
+      "op": "updateOption",
+      "blockId": "tuxing-c4-p5-q04",
+      "optionKey": "D",
+      "set": {
+        "note": "正确：框内共6个点，符合1到6的递增",
+        "noteTone": "positive"
+      }
+    },
+    {
+      "op": "updateOption",
+      "blockId": "tuxing-c4-p5-q05",
+      "optionKey": "A",
+      "set": {
+        "note": "曲直交点数为2个，未达到应有的3个",
+        "noteTone": "negative"
+      }
+    },
+    {
+      "op": "updateOption",
+      "blockId": "tuxing-c4-p5-q05",
+      "optionKey": "B",
+      "set": {
+        "note": "半圆与直线只交2个点，不是3个",
+        "noteTone": "negative"
+      }
+    },
+    {
+      "op": "updateOption",
+      "blockId": "tuxing-c4-p5-q05",
+      "optionKey": "C",
+      "set": {
+        "note": "曲直交点为2个，与恒定的3个不符",
+        "noteTone": "negative"
+      }
+    },
+    {
+      "op": "updateOption",
+      "blockId": "tuxing-c4-p5-q05",
+      "optionKey": "D",
+      "set": {
+        "note": "正确：曲线与直线共有3个交点，符合规律",
+        "noteTone": "positive"
+      }
+    }
+  ]
+}

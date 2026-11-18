@@ -1,0 +1,393 @@
+{
+  "pageId": "tuxing-c4-p6",
+  "operations": [
+    {
+      "op": "insertBefore",
+      "blockId": "tuxing-c4-p6-q01",
+      "blocks": [
+        {
+          "id": "tuxing-c4-p6-sc01",
+          "type": "source-compare",
+          "title": "线：看拐点，先线特征后面特征",
+          "leftTitle": "两本原稿怎么说",
+          "rightTitle": "本站怎么讲",
+          "quotes": [
+            {
+              "sourceName": "刘义恒讲义",
+              "sourceKind": "primary",
+              "locator": "讲义印58–59",
+              "text": "什么是直线？直线是由无数个点构成，向两端无限延长。",
+              "note": "讲义先给直线/曲线定义。"
+            },
+            {
+              "sourceName": "刘义恒笔记",
+              "sourceKind": "secondary",
+              "locator": "笔记P45",
+              "text": "怎么数线？看是否有明显的拐点（方向是否变化）；同时出现：线特征>面特征。",
+              "note": "笔记还补了 12 个和曲线有关的冲突提醒。"
+            }
+          ],
+          "ourReading": [
+            [
+              {
+                "text": "本站把线题固定为“先数直线/曲线→再看横竖/平行→最后看运算”的三步。"
+              }
+            ]
+          ],
+          "difference": [
+            [
+              {
+                "text": "讲义给直线/曲线定义；笔记补了“看拐点判方向变化”的数线动作、12 个曲线相关的冲突提醒和“线特征>面特征”的优先级。本站用 5 道题把曲线与直线、横竖线、平行线分开练。"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "op": "navInsert",
+      "after": "tuxing-c4-p6-nav-1",
+      "item": {
+        "id": "tuxing-c4-p6-nav-source",
+        "label": "来源对照",
+        "targetBlockId": "tuxing-c4-p6-sc01"
+      }
+    },
+    {
+      "op": "insertAfter",
+      "blockId": "tuxing-c4-p6-sc01",
+      "blocks": [
+        {
+          "id": "tuxing-c4-p6-sd01",
+          "type": "step-drill",
+          "title": "跟做：线看拐点，先线后面",
+          "intro": [
+            [
+              {
+                "text": "数线看方向有没有变化；线特征和面特征同时出现，先线。"
+              }
+            ]
+          ],
+          "steps": [
+            {
+              "id": "s1",
+              "prompt": "数线时怎么判断一条线？",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "看有没有明显拐点（方向变化）"
+                },
+                {
+                  "key": "B",
+                  "text": "看颜色"
+                },
+                {
+                  "key": "C",
+                  "text": "看长短"
+                },
+                {
+                  "key": "D",
+                  "text": "看粗细"
+                }
+              ],
+              "answer": "A",
+              "explanation": [
+                [
+                  {
+                    "text": "方向变化处才断开；没有拐点就是同一条线。"
+                  }
+                ]
+              ]
+            },
+            {
+              "id": "s2",
+              "prompt": "图形里同时有线和面的特征，优先？",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "面特征"
+                },
+                {
+                  "key": "B",
+                  "text": "线特征"
+                },
+                {
+                  "key": "C",
+                  "text": "对称"
+                },
+                {
+                  "key": "D",
+                  "text": "位置"
+                }
+              ],
+              "answer": "B",
+              "explanation": [
+                [
+                  {
+                    "text": "笔记明确写了“同时出现：线特征>面特征”。"
+                  }
+                ]
+              ]
+            },
+            {
+              "id": "s3",
+              "prompt": "两条永不相交的直线叫？",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "垂直线"
+                },
+                {
+                  "key": "B",
+                  "text": "曲线"
+                },
+                {
+                  "key": "C",
+                  "text": "平行线"
+                },
+                {
+                  "key": "D",
+                  "text": "折线"
+                }
+              ],
+              "answer": "C",
+              "explanation": [
+                [
+                  {
+                    "text": "平行线是永不相交的两条线；常考“一个方向 2 条平行线”为一组。"
+                  }
+                ]
+              ]
+            },
+            {
+              "id": "s4",
+              "prompt": "出现曲线和曲直交点，先考虑？",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "曲线数量"
+                },
+                {
+                  "key": "B",
+                  "text": "面数量"
+                },
+                {
+                  "key": "C",
+                  "text": "笔画"
+                },
+                {
+                  "key": "D",
+                  "text": "曲直交点"
+                }
+              ],
+              "answer": "D",
+              "explanation": [
+                [
+                  {
+                    "text": "笔记的冲突提醒：先曲直交点，不行再考虑曲线。"
+                  }
+                ]
+              ]
+            }
+          ],
+          "summary": [
+            [
+              {
+                "text": "线：看拐点 → 线特征优先 → 平行线 → 曲直交点优先于曲线数。"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "op": "navInsert",
+      "after": "tuxing-c4-p6-nav-source",
+      "item": {
+        "id": "tuxing-c4-p6-nav-drill",
+        "label": "跟做推演",
+        "targetBlockId": "tuxing-c4-p6-sd01"
+      }
+    },
+    {
+      "op": "updateOption",
+      "blockId": "tuxing-c4-p6-q01",
+      "optionKey": "A",
+      "set": {
+        "note": "曲线与直线数量之差未降到−1，仍以直线占优，差值链条中断。",
+        "noteTone": "negative"
+      }
+    },
+    {
+      "op": "updateOption",
+      "blockId": "tuxing-c4-p6-q01",
+      "optionKey": "B",
+      "set": {
+        "note": "直线明显多于曲线，差值没有继续递减到−1，与序列不符。",
+        "noteTone": "negative"
+      }
+    },
+    {
+      "op": "updateOption",
+      "blockId": "tuxing-c4-p6-q01",
+      "optionKey": "C",
+      "set": {
+        "note": "曲线与直线数量接近相等，差值为0，未达到所需的−1。",
+        "noteTone": "negative"
+      }
+    },
+    {
+      "op": "updateOption",
+      "blockId": "tuxing-c4-p6-q01",
+      "optionKey": "D",
+      "set": {
+        "note": "正确：曲线3条、直线2条，直线减曲线等于−1，延续差值递减。",
+        "noteTone": "positive"
+      }
+    },
+    {
+      "op": "updateOption",
+      "blockId": "tuxing-c4-p6-q02",
+      "optionKey": "A",
+      "set": {
+        "note": "正确：横线3条、竖线2条，横线比竖线多1，符合差值规律。",
+        "noteTone": "positive"
+      }
+    },
+    {
+      "op": "updateOption",
+      "blockId": "tuxing-c4-p6-q02",
+      "optionKey": "B",
+      "set": {
+        "note": "横线比竖线多2条，差值不是1，未保持横线多1的关系。",
+        "noteTone": "negative"
+      }
+    },
+    {
+      "op": "updateOption",
+      "blockId": "tuxing-c4-p6-q02",
+      "optionKey": "C",
+      "set": {
+        "note": "横线与竖线各1条，数量相等，不符合横线多1的规律。",
+        "noteTone": "negative"
+      }
+    },
+    {
+      "op": "updateOption",
+      "blockId": "tuxing-c4-p6-q02",
+      "optionKey": "D",
+      "set": {
+        "note": "竖线4条多于横线3条，横竖关系与规律相反。",
+        "noteTone": "negative"
+      }
+    },
+    {
+      "op": "updateOption",
+      "blockId": "tuxing-c4-p6-q03",
+      "optionKey": "A",
+      "set": {
+        "note": "正确：黑线6条、白线7条，黑线比白线少1，符合第三组。",
+        "noteTone": "positive"
+      }
+    },
+    {
+      "op": "updateOption",
+      "blockId": "tuxing-c4-p6-q03",
+      "optionKey": "B",
+      "set": {
+        "note": "黑白线数量关系不符，未呈现黑线比白线少1的差值。",
+        "noteTone": "negative"
+      }
+    },
+    {
+      "op": "updateOption",
+      "blockId": "tuxing-c4-p6-q03",
+      "optionKey": "C",
+      "set": {
+        "note": "黑白线数量相等或黑线更多，与黑线少1的规律不符。",
+        "noteTone": "negative"
+      }
+    },
+    {
+      "op": "updateOption",
+      "blockId": "tuxing-c4-p6-q03",
+      "optionKey": "D",
+      "set": {
+        "note": "黑白线数量差不是1，未落到第三组黑线少1的口径。",
+        "noteTone": "negative"
+      }
+    },
+    {
+      "op": "updateOption",
+      "blockId": "tuxing-c4-p6-q04",
+      "optionKey": "A",
+      "set": {
+        "note": "大框与小框的线数关系不符，不是大框比小框少1。",
+        "noteTone": "negative"
+      }
+    },
+    {
+      "op": "updateOption",
+      "blockId": "tuxing-c4-p6-q04",
+      "optionKey": "B",
+      "set": {
+        "note": "大小框线数相等或大框更多，未延续大框少1的规律。",
+        "noteTone": "negative"
+      }
+    },
+    {
+      "op": "updateOption",
+      "blockId": "tuxing-c4-p6-q04",
+      "optionKey": "C",
+      "set": {
+        "note": "正确：大框6条线、小框7条，大框比小框少1，符合第三组。",
+        "noteTone": "positive"
+      }
+    },
+    {
+      "op": "updateOption",
+      "blockId": "tuxing-c4-p6-q04",
+      "optionKey": "D",
+      "set": {
+        "note": "大小框线数差不是1，未落到第三组大框少1的口径。",
+        "noteTone": "negative"
+      }
+    },
+    {
+      "op": "updateOption",
+      "blockId": "tuxing-c4-p6-q05",
+      "optionKey": "A",
+      "set": {
+        "note": "①与②③的平行线组数不同却同组，④又与⑤⑥混编。",
+        "noteTone": "negative"
+      }
+    },
+    {
+      "op": "updateOption",
+      "blockId": "tuxing-c4-p6-q05",
+      "optionKey": "B",
+      "set": {
+        "note": "①与②⑤的组数不同却同组，③④又与⑥混编。",
+        "noteTone": "negative"
+      }
+    },
+    {
+      "op": "updateOption",
+      "blockId": "tuxing-c4-p6-q05",
+      "optionKey": "C",
+      "set": {
+        "note": "正确：①⑤⑥各1组平行线，②③④各2组，分组与数量一致。",
+        "noteTone": "positive"
+      }
+    },
+    {
+      "op": "updateOption",
+      "blockId": "tuxing-c4-p6-q05",
+      "optionKey": "D",
+      "set": {
+        "note": "①与③④的组数不同却同组，②⑤又与⑥混编。",
+        "noteTone": "negative"
+      }
+    }
+  ]
+}

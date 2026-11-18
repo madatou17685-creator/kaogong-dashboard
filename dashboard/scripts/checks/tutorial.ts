@@ -966,6 +966,8 @@ interface TuxingOption {
   key?: unknown;
   media?: TuxingMedia | null;
   text?: unknown;
+  note?: unknown;
+  noteTone?: unknown;
 }
 
 interface TuxingSupplement {
@@ -979,7 +981,9 @@ interface TuxingBlock {
   source?: unknown;
   title?: unknown;
   stemMedia?: TuxingMedia | null;
+  stem?: unknown;
   options?: unknown;
+  answer?: unknown;
   answerSource?: unknown;
   answerNote?: unknown;
   analysisSupplements?: unknown;
@@ -1016,18 +1020,20 @@ const TUXING_RELAXED_NAV = new Set([
   "tuxing-c7-p2",
 ]);
 
-function readTuxingPages(): TuxingPageSource[] {
+function readTuxingPages(
+  subdir: "src" | "pages" = "src",
+): TuxingPageSource[] {
   const definition = getTutorialDefinition("tuxing");
   if (!definition) return [];
-  const srcDir = path.join(tutorialContentDir(definition), "src");
-  if (!existsSync(srcDir)) return [];
+  const dir = path.join(tutorialContentDir(definition), subdir);
+  if (!existsSync(dir)) return [];
 
-  return readdirSync(srcDir)
+  return readdirSync(dir)
     .filter((name) => name.endsWith(".json"))
     .sort()
     .map((file) => {
       const page = JSON.parse(
-        readFileSync(path.join(srcDir, file), "utf8"),
+        readFileSync(path.join(dir, file), "utf8"),
       ) as TuxingPageFile;
       const blocks = Array.isArray(page.blocks)
         ? page.blocks.filter(
@@ -1427,6 +1433,487 @@ export const tuxingGroup = createTutorialGroup({
         return {
           ok: true,
           detail: `${pages.length}/${pages.length} 页均有 key-point + tip；sectionNav ${navPages}/${pages.length}（导学/复盘 3 页亦齐全）`,
+        };
+      },
+    },
+    {
+      id: "TX-23",
+      name: "36 页来源对照（讲义 + 笔记）",
+      run: async (): Promise<CheckResult> => {
+        const pages = readTuxingPages("pages");
+        if (pages.length === 0) {
+          return {
+            ok: true,
+            skipped: true,
+            detail: "skip: 图形推理内容未构建（先跑 tutorial:build:tuxing --all）",
+          };
+        }
+
+        const problems: string[] = [];
+        let compareCount = 0;
+        let primaryQuotes = 0;
+        let secondaryQuotes = 0;
+
+        for (const { file, page, blocks } of pages) {
+          const pageId = typeof page.id === "string" ? page.id : file;
+          const compares = blocks.filter(
+            (block) => block.type === "source-compare",
+          );
+          if (compares.length !== 1) {
+            problems.push(
+              `${pageId}: source-compare ${compares.length} 个（期望每页 1 个）`,
+            );
+            continue;
+          }
+          compareCount += 1;
+          const compare = compares[0] as unknown as RawSourceCompareBlock;
+          const quotes = Array.isArray(compare.quotes) ? compare.quotes : [];
+          const primary = quotes.filter(
+            (quote) => quote?.sourceKind === "primary",
+          );
+          const secondary = quotes.filter(
+            (quote) => quote?.sourceKind === "secondary",
+          );
+          primaryQuotes += primary.length;
+          secondaryQuotes += secondary.length;
+
+          if (primary.length === 0) {
+            problems.push(`${pageId}: 缺 primary（讲义）引文`);
+          }
+          if (secondary.length === 0) {
+            problems.push(`${pageId}: 缺 secondary（笔记）引文`);
+          }
+          if (
+            primary.length > 0 &&
+            !primary.some(
+              (quote) =>
+                typeof quote.sourceName === "string" &&
+                quote.sourceName.includes("讲义"),
+            )
+          ) {
+            problems.push(`${pageId}: primary 引文 sourceName 未标“讲义”`);
+          }
+          if (
+            secondary.length > 0 &&
+            !secondary.some(
+              (quote) =>
+                typeof quote.sourceName === "string" &&
+                quote.sourceName.includes("笔记"),
+            )
+          ) {
+            problems.push(`${pageId}: secondary 引文 sourceName 未标“笔记”`);
+          }
+          if (
+            primary.length > 0 &&
+            !primary.some(
+              (quote) =>
+                typeof quote.locator === "string" &&
+                quote.locator.includes("讲义"),
+            )
+          ) {
+            problems.push(`${pageId}: primary 引文 locator 未标“讲义”`);
+          }
+          if (
+            secondary.length > 0 &&
+            !secondary.some(
+              (quote) =>
+                typeof quote.locator === "string" &&
+                quote.locator.includes("笔记"),
+            )
+          ) {
+            problems.push(`${pageId}: secondary 引文 locator 未标“笔记”`);
+          }
+          if (compare.sourceBlockId !== undefined) {
+            problems.push(
+              `${pageId}: sourceBlockId 应为空（tuxing 没有 pdf-page 块）`,
+            );
+          }
+          for (const problem of validateSourceCompareBlock(compare)) {
+            problems.push(`${pageId}: ${problem}`);
+          }
+        }
+
+        if (pages.length !== 36) {
+          problems.push(`页数 ${pages.length}，期望 36`);
+        }
+        if (problems.length > 0) {
+          return {
+            ok: false,
+            detail: problems.slice(0, 8).join("；"),
+            repro: "node --experimental-strip-types scripts/build-tuxing-enhancements.ts --check",
+          };
+        }
+        return {
+          ok: true,
+          detail: `${compareCount}/${pages.length} 页；primary ${primaryQuotes} 条 + secondary ${secondaryQuotes} 条；quote ≤80 字、无 sourceBlockId`,
+        };
+      },
+    },
+    {
+      id: "TX-24",
+      name: "分步推演覆盖与 3+3 判定树",
+      run: async (): Promise<CheckResult> => {
+        const pages = readTuxingPages("pages");
+        if (pages.length === 0) {
+          return {
+            ok: true,
+            skipped: true,
+            detail: "skip: 图形推理内容未构建（先跑 tutorial:build:tuxing --all）",
+          };
+        }
+
+        const problems: string[] = [];
+        let drillPages = 0;
+        let totalSteps = 0;
+        let treeSteps = 0;
+
+        for (const { file, page, blocks } of pages) {
+          const pageId = typeof page.id === "string" ? page.id : file;
+          const drills = blocks.filter((block) => block.type === "step-drill");
+          if (drills.length === 0) continue;
+          drillPages += 1;
+          for (const drill of drills) {
+            const typed = drill as unknown as RawStepDrillBlock;
+            const id = typeof typed.id === "string" ? typed.id : `${pageId}#step-drill`;
+            for (const problem of validateStepDrillBlock(typed)) {
+              problems.push(`${id}: ${problem}`);
+            }
+            const steps = Array.isArray(typed.steps) ? typed.steps : [];
+            totalSteps += steps.length;
+            const answers = steps
+              .map((step) => step.answer)
+              .filter((answer): answer is string => typeof answer === "string");
+            if (
+              answers.length >= 2 &&
+              answers.every((answer) => answer === answers[0])
+            ) {
+              problems.push(`${id}: 所有步骤答案都是 ${answers[0]}（要求轮转）`);
+            }
+            if (
+              pageId === "tuxing-c7-p1" &&
+              steps.length === 6 &&
+              typeof typed.title === "string" &&
+              typed.title.includes("3+3")
+            ) {
+              treeSteps = steps.length;
+            }
+          }
+        }
+
+        if (drillPages < 24) {
+          problems.push(`分步推演 ${drillPages} 页，期望 ≥24 页`);
+        }
+        if (totalSteps < 80) {
+          problems.push(`分步推演 ${totalSteps} 步，期望 ≥80 步`);
+        }
+        if (treeSteps !== 6) {
+          problems.push("c7-p1 缺 6 步 3+3 判定树推演");
+        }
+        if (problems.length > 0) {
+          return {
+            ok: false,
+            detail: problems.slice(0, 8).join("；"),
+            repro: "node --experimental-strip-types scripts/build-tuxing-enhancements.ts --check",
+          };
+        }
+        return {
+          ok: true,
+          detail: `${drillPages} 页 / ${totalSteps} 步；c7-p1 判定树 ${treeSteps} 步；答案全部在选项内且轮转`,
+        };
+      },
+    },
+    {
+      id: "TX-25",
+      name: "选项诊断 644/644（含文字选项专项）",
+      run: async (): Promise<CheckResult> => {
+        const pages = readTuxingPages("pages");
+        if (pages.length === 0) {
+          return {
+            ok: true,
+            skipped: true,
+            detail: "skip: 图形推理内容未构建（先跑 tutorial:build:tuxing --all）",
+          };
+        }
+        const problems: string[] = [];
+        let questions = 0;
+        let options = 0;
+        let noteCount = 0;
+        let textQuestionCount = 0;
+        let textOptionCount = 0;
+        let textNoteCount = 0;
+
+        for (const { file, page, blocks } of pages) {
+          const pageId = typeof page.id === "string" ? page.id : file;
+          for (const block of blocks) {
+            if (!isTuxingQuestion(block)) continue;
+            questions += 1;
+            const id = tuxingBlockId(block, file);
+            const list = Array.isArray(block.options)
+              ? block.options.filter(
+                  (option): option is TuxingOption =>
+                    typeof option === "object" && option !== null,
+                )
+              : [];
+            options += list.length;
+            const imageKind = list.some((option) => Boolean(option.media));
+            if (!imageKind) {
+              textQuestionCount += 1;
+              textOptionCount += list.length;
+            }
+            const positiveKeys: string[] = [];
+            for (const option of list) {
+              const key = typeof option.key === "string" ? option.key : "?";
+              const note = richTextToPlain(option.note).trim();
+              if (note.length === 0) {
+                problems.push(`${id} 选项 ${key}: note 为空`);
+              } else {
+                noteCount += 1;
+                if (!imageKind) textNoteCount += 1;
+                if ([...note].length > 60) {
+                  problems.push(`${id} 选项 ${key}: note ${[...note].length} 字 > 60`);
+                }
+              }
+              if (option.noteTone === "positive") positiveKeys.push(key);
+            }
+            if (positiveKeys.length !== 1) {
+              problems.push(`${id}: positive ${positiveKeys.length} 个（期望 1 个）`);
+            } else if (positiveKeys[0] !== block.answer) {
+              problems.push(
+                `${id}: positive=${positiveKeys[0]} 与 answer=${block.answer} 不一致`,
+              );
+            }
+          }
+        }
+
+        if (questions !== 161) problems.push(`题数 ${questions}，期望 161`);
+        if (options !== 644) problems.push(`选项 ${options}，期望 644`);
+        if (noteCount !== 644) problems.push(`note ${noteCount}/644`);
+        if (textQuestionCount !== 27) {
+          problems.push(`文字选项题 ${textQuestionCount}，期望 27`);
+        }
+        if (textNoteCount !== textOptionCount) {
+          problems.push(`文字选项 note ${textNoteCount}/${textOptionCount}`);
+        }
+        if (problems.length > 0) {
+          return {
+            ok: false,
+            detail: problems.slice(0, 8).join("；"),
+            repro: "node --experimental-strip-types scripts/build-tuxing-enhancements.ts --check",
+          };
+        }
+        return {
+          ok: true,
+          detail: `${questions} 题 / ${options} 项全部有 note；文字选项 ${textQuestionCount} 题 / ${textOptionCount} 项 ${textNoteCount}/${textOptionCount}；每题 1 个 positive 且=answer；note ≤60 字`,
+        };
+      },
+    },
+    {
+      id: "TX-27",
+      name: "161 题答案与 inventory 全量对账",
+      run: async (): Promise<CheckResult> => {
+        const definition = getTutorialDefinition("tuxing");
+        if (!definition) {
+          return { ok: false, detail: "registry 里没有 tuxing" };
+        }
+        const pages = readTuxingPages("pages");
+        if (pages.length === 0) {
+          return {
+            ok: true,
+            skipped: true,
+            detail: "skip: 图形推理内容未构建（先跑 tutorial:build:tuxing --all）",
+          };
+        }
+        const inventoryPath = path.join(
+          tutorialContentDir(definition),
+          "question-inventory.json",
+        );
+        if (!existsSync(inventoryPath)) {
+          return {
+            ok: true,
+            skipped: true,
+            detail: "skip: question-inventory.json 不存在",
+          };
+        }
+        const inventory = JSON.parse(
+          readFileSync(inventoryPath, "utf8"),
+        ) as {
+          questions?: Array<{
+            id?: unknown;
+            printedPage?: unknown;
+            number?: unknown;
+            special?: unknown;
+            answer?: unknown;
+          }>;
+        };
+        const byPageNumber = new Map<string, string>();
+        let specialAnswer: string | null = null;
+        for (const item of inventory.questions ?? []) {
+          if (item.special === true) {
+            if (typeof item.answer === "string") specialAnswer = item.answer;
+            continue;
+          }
+          if (
+            typeof item.printedPage === "number" &&
+            typeof item.number === "number" &&
+            typeof item.answer === "string"
+          ) {
+            byPageNumber.set(`${item.printedPage}-${item.number}`, item.answer);
+          }
+        }
+
+        const problems: string[] = [];
+        let total = 0;
+        for (const { file, blocks } of pages) {
+          for (const block of blocks) {
+            if (!isTuxingQuestion(block)) continue;
+            total += 1;
+            const id = tuxingBlockId(block, file);
+            const title = typeof block.title === "string" ? block.title : "";
+            const answer = typeof block.answer === "string" ? block.answer : "";
+            if (title.startsWith("第161题")) {
+              if (specialAnswer === null) {
+                problems.push(`${id}: inventory 缺 special answer`);
+              } else if (answer !== specialAnswer) {
+                problems.push(`${id}: 页面 ${answer} ≠ inventory ${specialAnswer}`);
+              }
+              continue;
+            }
+            const printed = /讲义印(\d+)/u.exec(title);
+            const number = /例(\d+)/u.exec(title);
+            if (!printed || !number) {
+              problems.push(`${id}: title 无法解析讲义页/例题号`);
+              continue;
+            }
+            const expected = byPageNumber.get(`${printed[1]}-${number[1]}`);
+            if (!expected) {
+              problems.push(
+                `${id}: inventory 找不到 印${printed[1]} 例${number[1]}`,
+              );
+            } else if (answer !== expected) {
+              problems.push(
+                `${id}: 页面 ${answer} ≠ inventory ${expected}（印${printed[1]} 例${number[1]}）`,
+              );
+            }
+          }
+        }
+        if (total !== 161) problems.push(`题数 ${total}，期望 161`);
+        if (problems.length > 0) {
+          return {
+            ok: false,
+            detail: problems.slice(0, 8).join("；"),
+            repro: "npm run verify -- --only=TX-27",
+          };
+        }
+        return {
+          ok: true,
+          detail: `${total}/${total} 题页面答案与 question-inventory 一致（160 编号 + 1 special）`,
+        };
+      },
+    },
+    {
+      id: "TX-26",
+      name: "训练场数据完整（161 题 / 6 类规律）",
+      run: async (): Promise<CheckResult> => {
+        const definition = getTutorialDefinition("tuxing");
+        if (!definition) {
+          return { ok: false, detail: "registry 里没有 tuxing" };
+        }
+        const contentDir = tutorialContentDir(definition);
+        const pages = readTuxingPages("pages");
+        if (pages.length === 0) {
+          return {
+            ok: true,
+            skipped: true,
+            detail: "skip: 图形推理内容未构建（先跑 tutorial:build:tuxing --all）",
+          };
+        }
+
+        const problems: string[] = [];
+        const categoryCounts = new Map<number, number>();
+        const seen = new Set<string>();
+        let total = 0;
+
+        for (const { file, page, blocks } of pages) {
+          const pageId = typeof page.id === "string" ? page.id : file;
+          const pageMatch = /^tuxing-c(\d)-p\d+$/u.exec(pageId);
+          if (!pageMatch) {
+            problems.push(`${pageId}: 页面 id 无法解析讲次`);
+            continue;
+          }
+          const chapter = Number(pageMatch[1]);
+          for (const block of blocks) {
+            if (!isTuxingQuestion(block)) continue;
+            total += 1;
+            const id = tuxingBlockId(block, file);
+            if (seen.has(id)) problems.push(`${id}: 重复 blockId`);
+            seen.add(id);
+            if (chapter < 1 || chapter > 6) {
+              problems.push(`${id}: 讲次 ${chapter} 不在 1–6`);
+            } else {
+              categoryCounts.set(chapter, (categoryCounts.get(chapter) ?? 0) + 1);
+            }
+            const stem =
+              typeof block.stem === "string"
+                ? block.stem.trim()
+                : richTextToPlain(block.stem).trim();
+            if (stem.length === 0 && !block.stemMedia) {
+              problems.push(`${id}: 题干为空且无题干图`);
+            }
+            if (block.stemMedia && !tuxingAssetExists(contentDir, block.stemMedia)) {
+              problems.push(`${id}: 题干图缺失`);
+            }
+            const options = Array.isArray(block.options)
+              ? block.options.filter(
+                  (option): option is TuxingOption =>
+                    typeof option === "object" && option !== null,
+                )
+              : [];
+            if (options.length < 2) {
+              problems.push(`${id}: 选项少于 2 个`);
+              continue;
+            }
+            const keys = new Set<string>();
+            for (const option of options) {
+              const key = typeof option.key === "string" ? option.key : "";
+              if (key.length === 0) {
+                problems.push(`${id}: 存在缺少 key 的选项`);
+                continue;
+              }
+              keys.add(key);
+              const text = richTextToPlain(option.text).trim();
+              if (text.length === 0 && !option.media) {
+                problems.push(`${id}: 选项 ${key} 既无文字也无图片`);
+              }
+              if (option.media && !tuxingAssetExists(contentDir, option.media)) {
+                problems.push(`${id}: 选项 ${key} 图片缺失`);
+              }
+            }
+            if (typeof block.answer !== "string" || !keys.has(block.answer)) {
+              problems.push(`${id}: answer 不在选项中`);
+            }
+          }
+        }
+
+        if (total !== 161) problems.push(`训练场题数 ${total}，期望 161`);
+        for (let chapter = 1; chapter <= 6; chapter += 1) {
+          if ((categoryCounts.get(chapter) ?? 0) === 0) {
+            problems.push(`第 ${chapter} 类没有题`);
+          }
+        }
+        if (problems.length > 0) {
+          return {
+            ok: false,
+            detail: problems.slice(0, 8).join("；"),
+            repro: "npm run verify -- --only=TX-26",
+          };
+        }
+        return {
+          ok: true,
+          detail: `${total} 题 / 6 类：` +
+            [1, 2, 3, 4, 5, 6]
+              .map((chapter) => `c${chapter}=${categoryCounts.get(chapter)}`)
+              .join(" / ") +
+            "；题干与选项图均存在",
         };
       },
     },

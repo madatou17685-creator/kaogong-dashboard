@@ -1,0 +1,57 @@
+{
+  "pageId": "tuxing-c4-p1",
+  "operations": [
+    {
+      "op": "insertBefore",
+      "blockId": "tuxing-c4-p1-b7",
+      "blocks": [
+        {
+          "id": "tuxing-c4-p1-sc01",
+          "type": "source-compare",
+          "title": "数量入口：属性之后才数数",
+          "leftTitle": "两本原稿怎么说",
+          "rightTitle": "本站怎么讲",
+          "quotes": [
+            {
+              "sourceName": "刘义恒讲义",
+              "sourceKind": "primary",
+              "locator": "讲义印44",
+              "text": "每幅图图案不同→属性→数量；考点：面、笔画、点、线、元素、角。",
+              "note": "讲义用“图案不同→属性→数量”的箭头图给出顺序；本句为概述，非逐字引文。"
+            },
+            {
+              "sourceName": "刘义恒笔记",
+              "sourceKind": "secondary",
+              "locator": "笔记P31",
+              "text": "数量规律解题思路：属性（对称/曲直/开闭）→数量；考点：面、笔画、点、线、元素、角。",
+              "note": "笔记把“面→笔画→点”标成高频排序，并补了“线特征>面特征”。"
+            }
+          ],
+          "ourReading": [
+            [
+              {
+                "text": "本站把数量入口固定为“先属性、再数量；数量内部按面→笔画→点→线→元素→角排序”。"
+              }
+            ]
+          ],
+          "difference": [
+            [
+              {
+                "text": "讲义给六类数量考点；笔记把顺序写成“面→笔画→点（高频排序，动态调整）”，并补了“线特征>面特征”的冲突规则。本站把这条排序放在第四讲开头，后面每页按它推进。"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "op": "navInsert",
+      "after": "tuxing-c4-p1-nav-1",
+      "item": {
+        "id": "tuxing-c4-p1-nav-source",
+        "label": "来源对照",
+        "targetBlockId": "tuxing-c4-p1-sc01"
+      }
+    }
+  ]
+}

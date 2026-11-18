@@ -1,0 +1,57 @@
+{
+  "pageId": "tuxing-c7-p2",
+  "operations": [
+    {
+      "op": "insertBefore",
+      "blockId": "tuxing-c7-p2-b8",
+      "blocks": [
+        {
+          "id": "tuxing-c7-p2-sc01",
+          "type": "source-compare",
+          "title": "高频易错：强弱特征与直角/笔画分流",
+          "leftTitle": "两本原稿怎么说",
+          "rightTitle": "本站怎么讲",
+          "quotes": [
+            {
+              "sourceName": "刘义恒讲义",
+              "sourceKind": "primary",
+              "locator": "讲义答案页印104–105",
+              "text": "答案页只给答案。",
+              "note": "讲义正文没有单独易错页；本句为答案页口径说明，不是原稿引文。"
+            },
+            {
+              "sourceName": "刘义恒笔记",
+              "sourceKind": "secondary",
+              "locator": "笔记P108–114",
+              "text": "十字架与田：比较少→数直角；比较多→数笔画；多端点+曲线：优先考虑曲线。",
+              "note": "笔记用强弱特征和判断问句整理混淆点。"
+            }
+          ],
+          "ourReading": [
+            [
+              {
+                "text": "本站把高频易错做成“先看强弱特征→再比较直角/笔画哪个少→最后按优先级排除”的三步。"
+              }
+            ]
+          ],
+          "difference": [
+            [
+              {
+                "text": "讲义答案页只给答案；笔记 P108–P114 把“田/十字架、多端点/曲线”等混淆点写成强弱特征和判断问句。本站把这些问句集中到 7.2，作为考前最后一遍检查。"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "op": "navInsert",
+      "after": "tuxing-c7-p2-nav-1",
+      "item": {
+        "id": "tuxing-c7-p2-nav-source",
+        "label": "来源对照",
+        "targetBlockId": "tuxing-c7-p2-sc01"
+      }
+    }
+  ]
+}

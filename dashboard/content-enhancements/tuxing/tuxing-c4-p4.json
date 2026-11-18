@@ -1,0 +1,357 @@
+{
+  "pageId": "tuxing-c4-p4",
+  "operations": [
+    {
+      "op": "insertBefore",
+      "blockId": "tuxing-c4-p4-q01",
+      "blocks": [
+        {
+          "id": "tuxing-c4-p4-sc01",
+          "type": "source-compare",
+          "title": "笔画：奇点、外框与去外框",
+          "leftTitle": "两本原稿怎么说",
+          "rightTitle": "本站怎么讲",
+          "quotes": [
+            {
+              "sourceName": "刘义恒讲义",
+              "sourceKind": "primary",
+              "locator": "讲义印51",
+              "text": "什么是笔画？在不能重复的情况下，能够一笔画成。",
+              "note": "讲义先给笔画定义，再给旧特征。"
+            },
+            {
+              "sourceName": "刘义恒笔记",
+              "sourceKind": "secondary",
+              "locator": "笔记P38",
+              "text": "旧版本特征：日、田、五角星、圆相交；新趋势：多端点、面特征；加外框不影响笔画数。",
+              "note": "笔记补了“可以去外框看”的动作。"
+            }
+          ],
+          "ourReading": [
+            [
+              {
+                "text": "本站把笔画题固定为“先数奇点→再定笔画数→遇到外框先去掉”的三步。"
+              }
+            ]
+          ],
+          "difference": [
+            [
+              {
+                "text": "讲义给笔画定义与“日/田/五角星/圆相交”的旧特征；笔记补了“多端点/面特征”的新趋势和“加外框不影响笔画数、可去外框看”的提速动作。本站用 4 道题把旧特征和新趋势分开练。"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "op": "navInsert",
+      "after": "tuxing-c4-p4-nav-1",
+      "item": {
+        "id": "tuxing-c4-p4-nav-source",
+        "label": "来源对照",
+        "targetBlockId": "tuxing-c4-p4-sc01"
+      }
+    },
+    {
+      "op": "insertAfter",
+      "blockId": "tuxing-c4-p4-sc01",
+      "blocks": [
+        {
+          "id": "tuxing-c4-p4-sd01",
+          "type": "step-drill",
+          "title": "跟做：笔画先数奇点，再看外框",
+          "intro": [
+            [
+              {
+                "text": "日、田、五角星、圆相交先想笔画；加外框不影响笔画数。"
+              }
+            ]
+          ],
+          "steps": [
+            {
+              "id": "s1",
+              "prompt": "图形是“日”字，优先想？",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "笔画"
+                },
+                {
+                  "key": "B",
+                  "text": "面"
+                },
+                {
+                  "key": "C",
+                  "text": "点"
+                },
+                {
+                  "key": "D",
+                  "text": "线"
+                }
+              ],
+              "answer": "A",
+              "explanation": [
+                [
+                  {
+                    "text": "日、田、五角星、圆相交是笔画的旧版本特征。"
+                  }
+                ]
+              ]
+            },
+            {
+              "id": "s2",
+              "prompt": "笔画题第一步数？",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "奇点"
+                },
+                {
+                  "key": "B",
+                  "text": "面"
+                },
+                {
+                  "key": "C",
+                  "text": "端点"
+                },
+                {
+                  "key": "D",
+                  "text": "直角"
+                }
+              ],
+              "answer": "A",
+              "explanation": [
+                [
+                  {
+                    "text": "笔画数由奇点决定：0/2 个奇点是一笔画，4 个是两笔画。"
+                  }
+                ]
+              ]
+            },
+            {
+              "id": "s3",
+              "prompt": "图形外面加了一个外框，笔画数？",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "一定增加"
+                },
+                {
+                  "key": "B",
+                  "text": "不影响"
+                },
+                {
+                  "key": "C",
+                  "text": "一定减少"
+                },
+                {
+                  "key": "D",
+                  "text": "变成 0"
+                }
+              ],
+              "answer": "B",
+              "explanation": [
+                [
+                  {
+                    "text": "外框不改变原图的奇点结构，所以不影响笔画数。"
+                  }
+                ]
+              ]
+            },
+            {
+              "id": "s4",
+              "prompt": "外框让图形变复杂时，可以尝试？",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "去外框看"
+                },
+                {
+                  "key": "B",
+                  "text": "加外框看"
+                },
+                {
+                  "key": "C",
+                  "text": "只看外框"
+                },
+                {
+                  "key": "D",
+                  "text": "只看颜色"
+                }
+              ],
+              "answer": "A",
+              "explanation": [
+                [
+                  {
+                    "text": "外框只增加复杂度，不影响笔画数；去掉外框更容易数奇点。"
+                  }
+                ]
+              ]
+            }
+          ],
+          "summary": [
+            [
+              {
+                "text": "笔画：旧特征/多端点 → 数奇点 → 外框不影响 → 可去外框看。"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "op": "navInsert",
+      "after": "tuxing-c4-p4-nav-source",
+      "item": {
+        "id": "tuxing-c4-p4-nav-drill",
+        "label": "跟做推演",
+        "targetBlockId": "tuxing-c4-p4-sd01"
+      }
+    },
+    {
+      "op": "updateOption",
+      "blockId": "tuxing-c4-p4-q01",
+      "optionKey": "A",
+      "set": {
+        "note": "⑤为两笔画，却与③④的一笔画同组",
+        "noteTone": "negative"
+      }
+    },
+    {
+      "op": "updateOption",
+      "blockId": "tuxing-c4-p4-q01",
+      "optionKey": "B",
+      "set": {
+        "note": "①为两笔画，与②③的一笔画混组",
+        "noteTone": "negative"
+      }
+    },
+    {
+      "op": "updateOption",
+      "blockId": "tuxing-c4-p4-q01",
+      "optionKey": "C",
+      "set": {
+        "note": "正确：①⑤⑥两笔画，②③④一笔画",
+        "noteTone": "positive"
+      }
+    },
+    {
+      "op": "updateOption",
+      "blockId": "tuxing-c4-p4-q01",
+      "optionKey": "D",
+      "set": {
+        "note": "⑤为两笔画，与④的一笔画不同组",
+        "noteTone": "negative"
+      }
+    },
+    {
+      "op": "updateOption",
+      "blockId": "tuxing-c4-p4-q02",
+      "optionKey": "A",
+      "set": {
+        "note": "⑤为两笔画，与③④的一笔画混组",
+        "noteTone": "negative"
+      }
+    },
+    {
+      "op": "updateOption",
+      "blockId": "tuxing-c4-p4-q02",
+      "optionKey": "B",
+      "set": {
+        "note": "正确：①②⑤有2奇点，③④⑥为0奇点",
+        "noteTone": "positive"
+      }
+    },
+    {
+      "op": "updateOption",
+      "blockId": "tuxing-c4-p4-q02",
+      "optionKey": "C",
+      "set": {
+        "note": "⑥为一笔画，与②⑤的两笔画混组",
+        "noteTone": "negative"
+      }
+    },
+    {
+      "op": "updateOption",
+      "blockId": "tuxing-c4-p4-q02",
+      "optionKey": "D",
+      "set": {
+        "note": "④为一笔画，与①②的两笔画混组",
+        "noteTone": "negative"
+      }
+    },
+    {
+      "op": "updateOption",
+      "blockId": "tuxing-c4-p4-q03",
+      "optionKey": "A",
+      "set": {
+        "note": "②为4奇点两笔画，与③④一笔画混组",
+        "noteTone": "negative"
+      }
+    },
+    {
+      "op": "updateOption",
+      "blockId": "tuxing-c4-p4-q03",
+      "optionKey": "B",
+      "set": {
+        "note": "正确：①③④奇点0或2，②⑤⑥为4",
+        "noteTone": "positive"
+      }
+    },
+    {
+      "op": "updateOption",
+      "blockId": "tuxing-c4-p4-q03",
+      "optionKey": "C",
+      "set": {
+        "note": "②为两笔画，与③⑤的一笔画混组",
+        "noteTone": "negative"
+      }
+    },
+    {
+      "op": "updateOption",
+      "blockId": "tuxing-c4-p4-q03",
+      "optionKey": "D",
+      "set": {
+        "note": "②为两笔画，与④的一笔画不能同组",
+        "noteTone": "negative"
+      }
+    },
+    {
+      "op": "updateOption",
+      "blockId": "tuxing-c4-p4-q04",
+      "optionKey": "A",
+      "set": {
+        "note": "正确：①②③一笔画，④⑤⑥三笔画",
+        "noteTone": "positive"
+      }
+    },
+    {
+      "op": "updateOption",
+      "blockId": "tuxing-c4-p4-q04",
+      "optionKey": "B",
+      "set": {
+        "note": "⑤为三笔画，与①②的一笔画混组",
+        "noteTone": "negative"
+      }
+    },
+    {
+      "op": "updateOption",
+      "blockId": "tuxing-c4-p4-q04",
+      "optionKey": "C",
+      "set": {
+        "note": "⑥为三笔画，与①③的一笔画混组",
+        "noteTone": "negative"
+      }
+    },
+    {
+      "op": "updateOption",
+      "blockId": "tuxing-c4-p4-q04",
+      "optionKey": "D",
+      "set": {
+        "note": "④为三笔画，与②的一笔画不能同组",
+        "noteTone": "negative"
+      }
+    }
+  ]
+}

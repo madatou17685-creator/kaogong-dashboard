@@ -50,6 +50,7 @@
     "e2e:shenlun-annotation": "node --experimental-strip-types scripts/e2e-shenlun-annotation.ts",
     "e2e:shenlun-essay-train": "node --experimental-strip-types scripts/e2e-shenlun-essay-train.ts",
     "e2e:tuxing": "node --experimental-strip-types scripts/e2e-tuxing.ts",
+    "e2e:tuxing-drills": "node --experimental-strip-types scripts/e2e-shuliang-drills.ts --tutorial=tuxing",
     "e2e:xingshi": "node --experimental-strip-types scripts/e2e-xingshi.ts",
     "a11y:shots": "node --experimental-strip-types scripts/a11y-shots.ts",
     "tutorial:audit:xingshi": "node --experimental-strip-types scripts/audit-xingshi.ts",

@@ -1,0 +1,618 @@
+{
+  "pageId": "tuxing-c6-p7",
+  "operations": [
+    {
+      "op": "insertBefore",
+      "blockId": "tuxing-c6-p7-q01",
+      "blocks": [
+        {
+          "id": "tuxing-c6-p7-sc01",
+          "type": "source-compare",
+          "title": "平面拼合：特殊线条与等长线",
+          "leftTitle": "两本原稿怎么说",
+          "rightTitle": "本站怎么讲",
+          "quotes": [
+            {
+              "sourceName": "刘义恒讲义",
+              "sourceKind": "primary",
+              "locator": "讲义印98",
+              "text": "基本原则：图形只能通过上、下、左、右平移，不能旋转、翻转（多数考试）。",
+              "note": "讲义先给平移原则，再给三个方法。"
+            },
+            {
+              "sourceName": "刘义恒笔记",
+              "sourceKind": "secondary",
+              "locator": "笔记P87",
+              "text": "方法：①特殊线条 ②等长的线 ③拆分选项；出题者先复制粘贴，后切割。",
+              "note": "笔记解释了出题者的作图过程，并补了“优先①②”的顺序。"
+            }
+          ],
+          "ourReading": [
+            [
+              {
+                "text": "本站把平面拼合固定为“先找特殊线条→再找等长线→最后拆分选项”的三步。"
+              }
+            ]
+          ],
+          "difference": [
+            [
+              {
+                "text": "讲义给“只能平移、不能旋转翻转”；笔记补了“特殊线条、等长线、拆分选项”三条解密顺序，并解释出题者是“先复制粘贴、后切割”。本站用 11 道题把三条方法分开练。"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "op": "navInsert",
+      "after": "tuxing-c6-p7-nav-1",
+      "item": {
+        "id": "tuxing-c6-p7-nav-source",
+        "label": "来源对照",
+        "targetBlockId": "tuxing-c6-p7-sc01"
+      }
+    },
+    {
+      "op": "insertAfter",
+      "blockId": "tuxing-c6-p7-sc01",
+      "blocks": [
+        {
+          "id": "tuxing-c6-p7-sdref01",
+          "type": "media",
+          "title": "推演参考图（首题题干）",
+          "src": "assets/8aefd0693ba9b2000ee63dbe580469c037311e8d5f3b40706a143cf5afd49d16.png",
+          "alt": "例1 平面拼合 · 讲义印98/笔记P87 题干图",
+          "caption": "先对照这张图，再逐步判断；每步只回答一个问题。",
+          "maxWidth": "min(44rem, 100%)"
+        },
+        {
+          "id": "tuxing-c6-p7-sd01",
+          "type": "step-drill",
+          "title": "跟做：平面拼合的三步解密",
+          "intro": [
+            [
+              {
+                "text": "只能平移，不能旋转翻转；先特殊线条，再等长线，最后拆选项。"
+              }
+            ]
+          ],
+          "steps": [
+            {
+              "id": "s1",
+              "prompt": "平面拼合的基本原则是？",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "只能上下左右平移，不能旋转翻转"
+                },
+                {
+                  "key": "B",
+                  "text": "可以旋转"
+                },
+                {
+                  "key": "C",
+                  "text": "可以翻转"
+                },
+                {
+                  "key": "D",
+                  "text": "可以放大缩小"
+                }
+              ],
+              "answer": "A",
+              "explanation": [
+                [
+                  {
+                    "text": "多数考试只允许上下左右平移，不能旋转、翻转。"
+                  }
+                ]
+              ]
+            },
+            {
+              "id": "s2",
+              "prompt": "平面拼合先找？",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "最大面"
+                },
+                {
+                  "key": "B",
+                  "text": "特殊线条（唯一长线/横竖线）"
+                },
+                {
+                  "key": "C",
+                  "text": "最小角"
+                },
+                {
+                  "key": "D",
+                  "text": "颜色"
+                }
+              ],
+              "answer": "B",
+              "explanation": [
+                [
+                  {
+                    "text": "唯一的长线或横竖线最容易定位，先找特殊线条。"
+                  }
+                ]
+              ]
+            },
+            {
+              "id": "s3",
+              "prompt": "找不到特殊线条，下一步？",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "数面"
+                },
+                {
+                  "key": "B",
+                  "text": "看对称"
+                },
+                {
+                  "key": "C",
+                  "text": "找等长的线"
+                },
+                {
+                  "key": "D",
+                  "text": "看笔画"
+                }
+              ],
+              "answer": "C",
+              "explanation": [
+                [
+                  {
+                    "text": "特殊线条找不到，就找等长的线；等长线拼在一起。"
+                  }
+                ]
+              ]
+            },
+            {
+              "id": "s4",
+              "prompt": "特殊线条和等长线都找不到，最后？",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "放弃"
+                },
+                {
+                  "key": "B",
+                  "text": "猜一个"
+                },
+                {
+                  "key": "C",
+                  "text": "看颜色"
+                },
+                {
+                  "key": "D",
+                  "text": "拆分选项"
+                }
+              ],
+              "answer": "D",
+              "explanation": [
+                [
+                  {
+                    "text": "最后才拆分选项的图案；笔记明确“优先①②”。"
+                  }
+                ]
+              ]
+            }
+          ],
+          "summary": [
+            [
+              {
+                "text": "平面拼合：特殊线条 → 等长线 → 拆分选项；只能平移。"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "op": "navInsert",
+      "after": "tuxing-c6-p7-nav-source",
+      "item": {
+        "id": "tuxing-c6-p7-nav-drill",
+        "label": "跟做推演",
+        "targetBlockId": "tuxing-c6-p7-sd01"
+      }
+    },
+    {
+      "op": "updateOption",
+      "blockId": "tuxing-c6-p7-q01",
+      "optionKey": "A",
+      "set": {
+        "note": "左边轮廓过圆，缺少④的长直边，拼合对不上",
+        "noteTone": "negative"
+      }
+    },
+    {
+      "op": "updateOption",
+      "blockId": "tuxing-c6-p7-q01",
+      "optionKey": "B",
+      "set": {
+        "note": "左侧弧线位置偏移，底部斜边角度与③不符",
+        "noteTone": "negative"
+      }
+    },
+    {
+      "op": "updateOption",
+      "blockId": "tuxing-c6-p7-q01",
+      "optionKey": "C",
+      "set": {
+        "note": "正确：左中凸弧与④吻合，顶部缺口接四边形斜边",
+        "noteTone": "positive"
+      }
+    },
+    {
+      "op": "updateOption",
+      "blockId": "tuxing-c6-p7-q01",
+      "optionKey": "D",
+      "set": {
+        "note": "右下角多出内凹缺口，四块拼合轮廓本无此凹口",
+        "noteTone": "negative"
+      }
+    },
+    {
+      "op": "updateOption",
+      "blockId": "tuxing-c6-p7-q02",
+      "optionKey": "A",
+      "set": {
+        "note": "右侧多出内凹缺口，长斜边未能拼成一条直线",
+        "noteTone": "negative"
+      }
+    },
+    {
+      "op": "updateOption",
+      "blockId": "tuxing-c6-p7-q02",
+      "optionKey": "B",
+      "set": {
+        "note": "正确：四块拼成四边形，长斜边贴合后无缺口",
+        "noteTone": "positive"
+      }
+    },
+    {
+      "op": "updateOption",
+      "blockId": "tuxing-c6-p7-q02",
+      "optionKey": "C",
+      "set": {
+        "note": "左侧有凹角，两块等长斜边拼后应平直",
+        "noteTone": "negative"
+      }
+    },
+    {
+      "op": "updateOption",
+      "blockId": "tuxing-c6-p7-q02",
+      "optionKey": "D",
+      "set": {
+        "note": "四边形倾斜方向不符，斜边拼合后应成一整条",
+        "noteTone": "negative"
+      }
+    },
+    {
+      "op": "updateOption",
+      "blockId": "tuxing-c6-p7-q03",
+      "optionKey": "A",
+      "set": {
+        "note": "四臂长度不等，中心空隙形状与四块拼合不符",
+        "noteTone": "negative"
+      }
+    },
+    {
+      "op": "updateOption",
+      "blockId": "tuxing-c6-p7-q03",
+      "optionKey": "B",
+      "set": {
+        "note": "正确：四块凸角朝外，中心围成一个小方形空隙",
+        "noteTone": "positive"
+      }
+    },
+    {
+      "op": "updateOption",
+      "blockId": "tuxing-c6-p7-q03",
+      "optionKey": "C",
+      "set": {
+        "note": "右上臂过细，与另一块凸角重叠，轮廓不对",
+        "noteTone": "negative"
+      }
+    },
+    {
+      "op": "updateOption",
+      "blockId": "tuxing-c6-p7-q03",
+      "optionKey": "D",
+      "set": {
+        "note": "多出一条竖臂，四块拼合只有四个凸角",
+        "noteTone": "negative"
+      }
+    },
+    {
+      "op": "updateOption",
+      "blockId": "tuxing-c6-p7-q04",
+      "optionKey": "A",
+      "set": {
+        "note": "左下轮廓内凹过深，与①的凸弧贴不上",
+        "noteTone": "negative"
+      }
+    },
+    {
+      "op": "updateOption",
+      "blockId": "tuxing-c6-p7-q04",
+      "optionKey": "B",
+      "set": {
+        "note": "正确：凸凹曲线两两贴合，外轮廓圆润封闭",
+        "noteTone": "positive"
+      }
+    },
+    {
+      "op": "updateOption",
+      "blockId": "tuxing-c6-p7-q04",
+      "optionKey": "C",
+      "set": {
+        "note": "右侧曲线衔接处外凸，出现凸对凸的断口",
+        "noteTone": "negative"
+      }
+    },
+    {
+      "op": "updateOption",
+      "blockId": "tuxing-c6-p7-q04",
+      "optionKey": "D",
+      "set": {
+        "note": "右中多出凸起，两块凹弧无处安放",
+        "noteTone": "negative"
+      }
+    },
+    {
+      "op": "updateOption",
+      "blockId": "tuxing-c6-p7-q05",
+      "optionKey": "A",
+      "set": {
+        "note": "正确：左上角带小方凸起，与四块矩形错位拼合一致",
+        "noteTone": "positive"
+      }
+    },
+    {
+      "op": "updateOption",
+      "blockId": "tuxing-c6-p7-q05",
+      "optionKey": "B",
+      "set": {
+        "note": "小方块在左侧中部，凸起高度与②错开",
+        "noteTone": "negative"
+      }
+    },
+    {
+      "op": "updateOption",
+      "blockId": "tuxing-c6-p7-q05",
+      "optionKey": "C",
+      "set": {
+        "note": "凸起在右上角，四块拼合后应在左上",
+        "noteTone": "negative"
+      }
+    },
+    {
+      "op": "updateOption",
+      "blockId": "tuxing-c6-p7-q05",
+      "optionKey": "D",
+      "set": {
+        "note": "凸起在右侧中部，需要翻转才能得到",
+        "noteTone": "negative"
+      }
+    },
+    {
+      "op": "updateOption",
+      "blockId": "tuxing-c6-p7-q06",
+      "optionKey": "A",
+      "set": {
+        "note": "中部多出内凹三角缺口，两条平行四边形无处拼入",
+        "noteTone": "negative"
+      }
+    },
+    {
+      "op": "updateOption",
+      "blockId": "tuxing-c6-p7-q06",
+      "optionKey": "B",
+      "set": {
+        "note": "外形为菱形，斜边角度与三角形底边不匹配",
+        "noteTone": "negative"
+      }
+    },
+    {
+      "op": "updateOption",
+      "blockId": "tuxing-c6-p7-q06",
+      "optionKey": "C",
+      "set": {
+        "note": "左侧凸角方向相反，需要翻转才能拼合",
+        "noteTone": "negative"
+      }
+    },
+    {
+      "op": "updateOption",
+      "blockId": "tuxing-c6-p7-q06",
+      "optionKey": "D",
+      "set": {
+        "note": "正确：两块三角形与两条斜边贴合，外轮廓为N形",
+        "noteTone": "positive"
+      }
+    },
+    {
+      "op": "updateOption",
+      "blockId": "tuxing-c6-p7-q07",
+      "optionKey": "A",
+      "set": {
+        "note": "黑块只占顶角，其余区域为白，黑块面积不符",
+        "noteTone": "negative"
+      }
+    },
+    {
+      "op": "updateOption",
+      "blockId": "tuxing-c6-p7-q07",
+      "optionKey": "B",
+      "set": {
+        "note": "黑白各占一半，黑块面积与四块翻转后的组合不符",
+        "noteTone": "negative"
+      }
+    },
+    {
+      "op": "updateOption",
+      "blockId": "tuxing-c6-p7-q07",
+      "optionKey": "C",
+      "set": {
+        "note": "黑块分成两块，位置与四块黑面排布不一致",
+        "noteTone": "negative"
+      }
+    },
+    {
+      "op": "updateOption",
+      "blockId": "tuxing-c6-p7-q07",
+      "optionKey": "D",
+      "set": {
+        "note": "正确：整体为黑，四块黑面朝上拼合，轮廓吻合",
+        "noteTone": "positive"
+      }
+    },
+    {
+      "op": "updateOption",
+      "blockId": "tuxing-c6-p7-q08",
+      "optionKey": "A",
+      "set": {
+        "note": "该项可能：向上箭头由白块黑块平移拼成，分布吻合",
+        "noteTone": "negative"
+      }
+    },
+    {
+      "op": "updateOption",
+      "blockId": "tuxing-c6-p7-q08",
+      "optionKey": "B",
+      "set": {
+        "note": "正确：箭头朝下需翻转两块，黑块分布与四块拼合不符",
+        "noteTone": "positive"
+      }
+    },
+    {
+      "op": "updateOption",
+      "blockId": "tuxing-c6-p7-q08",
+      "optionKey": "C",
+      "set": {
+        "note": "该项可能：两块箭头形各自拼出上指箭头",
+        "noteTone": "negative"
+      }
+    },
+    {
+      "op": "updateOption",
+      "blockId": "tuxing-c6-p7-q08",
+      "optionKey": "D",
+      "set": {
+        "note": "该项可能：整体旋转后黑白块边界仍能对齐",
+        "noteTone": "negative"
+      }
+    },
+    {
+      "op": "updateOption",
+      "blockId": "tuxing-c6-p7-q09",
+      "optionKey": "A",
+      "set": {
+        "note": "正确：右侧上下各缺两格，与四块贴边拼合轮廓一致",
+        "noteTone": "positive"
+      }
+    },
+    {
+      "op": "updateOption",
+      "blockId": "tuxing-c6-p7-q09",
+      "optionKey": "B",
+      "set": {
+        "note": "完整4×4方格，四块拼合后应缺出两个角",
+        "noteTone": "negative"
+      }
+    },
+    {
+      "op": "updateOption",
+      "blockId": "tuxing-c6-p7-q09",
+      "optionKey": "C",
+      "set": {
+        "note": "左上多出单格凸起，四块拼合没有这个凸角",
+        "noteTone": "negative"
+      }
+    },
+    {
+      "op": "updateOption",
+      "blockId": "tuxing-c6-p7-q09",
+      "optionKey": "D",
+      "set": {
+        "note": "缺格偏在上部，与四块拼合的阶梯轮廓不符",
+        "noteTone": "negative"
+      }
+    },
+    {
+      "op": "updateOption",
+      "blockId": "tuxing-c6-p7-q10",
+      "optionKey": "A",
+      "set": {
+        "note": "黑格成竖条，与问号区四周黑白交替的接续不符",
+        "noteTone": "negative"
+      }
+    },
+    {
+      "op": "updateOption",
+      "blockId": "tuxing-c6-p7-q10",
+      "optionKey": "B",
+      "set": {
+        "note": "黑格在左下堆成2×2块，破坏了斜向交替",
+        "noteTone": "negative"
+      }
+    },
+    {
+      "op": "updateOption",
+      "blockId": "tuxing-c6-p7-q10",
+      "optionKey": "C",
+      "set": {
+        "note": "右上角黑格会与右侧黑块连成一片，位置不符",
+        "noteTone": "negative"
+      }
+    },
+    {
+      "op": "updateOption",
+      "blockId": "tuxing-c6-p7-q10",
+      "optionKey": "D",
+      "set": {
+        "note": "正确：黑格落在中心与左下，与四周黑白格无缝衔接",
+        "noteTone": "positive"
+      }
+    },
+    {
+      "op": "updateOption",
+      "blockId": "tuxing-c6-p7-q11",
+      "optionKey": "A",
+      "set": {
+        "note": "只有四格，格数比缺口少一格，拼不满",
+        "noteTone": "negative"
+      }
+    },
+    {
+      "op": "updateOption",
+      "blockId": "tuxing-c6-p7-q11",
+      "optionKey": "B",
+      "set": {
+        "note": "七格且外轮廓过宽，放入后多出两格",
+        "noteTone": "negative"
+      }
+    },
+    {
+      "op": "updateOption",
+      "blockId": "tuxing-c6-p7-q11",
+      "optionKey": "C",
+      "set": {
+        "note": "正确：5格L形贴住底边与右边，格数符合递增",
+        "noteTone": "positive"
+      }
+    },
+    {
+      "op": "updateOption",
+      "blockId": "tuxing-c6-p7-q11",
+      "optionKey": "D",
+      "set": {
+        "note": "六格十字形，与缺口形状和格数都不符",
+        "noteTone": "negative"
+      }
+    }
+  ]
+}

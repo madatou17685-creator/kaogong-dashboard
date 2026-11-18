@@ -1,0 +1,62 @@
+{
+  "pageId": "tuxing-c1-p0",
+  "operations": [
+    {
+      "op": "insertBefore",
+      "blockId": "tuxing-c1-p0-b8",
+      "blocks": [
+        {
+          "id": "tuxing-c1-p0-sc01",
+          "type": "source-compare",
+          "title": "导学：讲义先给形式，笔记先给频率",
+          "leftTitle": "两本原稿怎么说",
+          "rightTitle": "本站怎么讲",
+          "quotes": [
+            {
+              "sourceName": "刘义恒讲义",
+              "sourceKind": "primary",
+              "locator": "讲义印1–3",
+              "text": "出题者喜好：恒定、等差、周期。",
+              "note": "讲义用一组图、两组图、九宫格、分组分类、空间类五种形式开篇。"
+            },
+            {
+              "sourceName": "刘义恒笔记",
+              "sourceKind": "secondary",
+              "locator": "笔记P1",
+              "text": "出题者喜好：恒定、等差、周期；有规律和没规律（新趋势：属性规律出现多）。",
+              "note": "笔记把“喜好”和“新趋势”并排写在一起。"
+            }
+          ],
+          "ourReading": [
+            [
+              {
+                "text": "本站把导学拆成“先认形式→再数个数→再定规律”三步，并用 7 讲逐页练。"
+              }
+            ],
+            [
+              {
+                "text": "第一讲先解决“有一样图案”的位置题；第三讲再回到“没一样图案”的属性题。"
+              }
+            ]
+          ],
+          "difference": [
+            [
+              {
+                "text": "讲义先列五种出题形式；笔记补了“恒定/等差/周期”的频率判断和“属性规律出现多”的新趋势。本站据此把“属性优先”提前到第三讲，并在导学页给出复盘四问。"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "op": "navInsert",
+      "after": "tuxing-c1-p0-nav-1",
+      "item": {
+        "id": "tuxing-c1-p0-nav-source",
+        "label": "来源对照",
+        "targetBlockId": "tuxing-c1-p0-sc01"
+      }
+    }
+  ]
+}

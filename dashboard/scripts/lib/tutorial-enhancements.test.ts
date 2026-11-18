@@ -202,3 +202,105 @@ test("readEnhancementFiles：目录不存在返回空；manifest 顺序生效", 
     rmSync(root, { recursive: true, force: true });
   }
 });
+
+function questionPage(): RawPage {
+  return {
+    id: "demo-p1",
+    nodeId: "demo-demo-p1",
+    title: "示例题页",
+    subtitle: "原稿 p.1",
+    sectionNav: { title: "本页导航", items: [] },
+    blocks: [
+      {
+        id: "q1",
+        type: "example-reveal",
+        stem: "题干",
+        options: [
+          { key: "A", text: "甲" },
+          { key: "B", text: "乙" },
+        ],
+        answer: "A",
+        analysis: [[{ text: "解析" }]],
+      },
+    ],
+  };
+}
+
+test("updateOption 只改 note / noteTone，不动 answer/text", () => {
+  const result = applyEnhancementsToPage(
+    questionPage(),
+    enhancement([
+      {
+        op: "updateOption",
+        blockId: "q1",
+        optionKey: "A",
+        set: { note: "甲对", noteTone: "positive" },
+      },
+      {
+        op: "updateOption",
+        blockId: "q1",
+        optionKey: "B",
+        set: { note: "乙不对", noteTone: "negative" },
+      },
+    ]),
+  );
+  const block = result.blocks[0] as unknown as {
+    answer: string;
+    options: Array<{ key: string; text?: string; note?: string; noteTone?: string }>;
+  };
+  assert.equal(block.answer, "A");
+  assert.equal(block.options[0]!.text, "甲");
+  assert.equal(block.options[0]!.note, "甲对");
+  assert.equal(block.options[0]!.noteTone, "positive");
+  assert.equal(block.options[1]!.note, "乙不对");
+  assert.equal(block.options[1]!.noteTone, "negative");
+  assert.equal(block.options[1]!.text, "乙");
+});
+
+test("updateOption 拒绝改 answer / 缺 block / 缺 option", () => {
+  assert.throws(
+    () =>
+      parseEnhancementFile({
+        pageId: "p",
+        operations: [
+          {
+            op: "updateOption",
+            blockId: "q1",
+            optionKey: "A",
+            set: { answer: "B" },
+          },
+        ],
+      }),
+    /不允许改 answer/,
+  );
+  assert.throws(
+    () =>
+      applyEnhancementsToPage(
+        questionPage(),
+        enhancement([
+          {
+            op: "updateOption",
+            blockId: "missing",
+            optionKey: "A",
+            set: { note: "x" },
+          },
+        ]),
+      ),
+    /block 不存在/,
+  );
+  assert.throws(
+    () =>
+      applyEnhancementsToPage(
+        questionPage(),
+        enhancement([
+          {
+            op: "updateOption",
+            blockId: "q1",
+            optionKey: "C",
+            set: { note: "x" },
+          },
+        ]),
+      ),
+    /选项不存在/,
+  );
+});

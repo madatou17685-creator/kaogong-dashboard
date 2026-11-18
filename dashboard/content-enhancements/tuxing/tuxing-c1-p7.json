@@ -1,0 +1,255 @@
+{
+  "pageId": "tuxing-c1-p7",
+  "operations": [
+    {
+      "op": "insertBefore",
+      "blockId": "tuxing-c1-p7-q01",
+      "blocks": [
+        {
+          "id": "tuxing-c1-p7-sc01",
+          "type": "source-compare",
+          "title": "相邻比较：有不动，才比较",
+          "leftTitle": "两本原稿怎么说",
+          "rightTitle": "本站怎么讲",
+          "quotes": [
+            {
+              "sourceName": "刘义恒讲义",
+              "sourceKind": "primary",
+              "locator": "讲义印16",
+              "text": "位置规律，都在动；相邻比较，有不动。",
+              "note": "讲义用一句话给出识别信号。"
+            },
+            {
+              "sourceName": "刘义恒笔记",
+              "sourceKind": "secondary",
+              "locator": "笔记P11",
+              "text": "如何识别相邻比较？有黑块不动（像）；如何变化？哪些动（移动、颜色），哪些不动。",
+              "note": "笔记把“有不动”展开成两个必答问题。"
+            }
+          ],
+          "ourReading": [
+            [
+              {
+                "text": "本站把它写成“先找不动的图案→以不动为锚→再看动的图案怎么走/怎么换色”。"
+              }
+            ]
+          ],
+          "difference": [
+            [
+              {
+                "text": "讲义只给“有不动”这个识别信号；笔记补了“以不动的图案为参照”和“动/不动、移动/颜色”两条变化轴。本站用 2 道题分别练“不动定位”和“颜色互换”。"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "op": "navInsert",
+      "after": "tuxing-c1-p7-nav-1",
+      "item": {
+        "id": "tuxing-c1-p7-nav-source",
+        "label": "来源对照",
+        "targetBlockId": "tuxing-c1-p7-sc01"
+      }
+    },
+    {
+      "op": "insertAfter",
+      "blockId": "tuxing-c1-p7-sc01",
+      "blocks": [
+        {
+          "id": "tuxing-c1-p7-sd01",
+          "type": "step-drill",
+          "title": "跟做：相邻比较先找不动的图案",
+          "intro": [
+            [
+              {
+                "text": "相邻两幅图大部分都在动，只要有一个不动，就先想相邻比较。"
+              }
+            ]
+          ],
+          "steps": [
+            {
+              "id": "s1",
+              "prompt": "相邻两幅图大部分图案都在动，但有一个黑块不动。先考虑？",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "位置规律"
+                },
+                {
+                  "key": "B",
+                  "text": "相邻比较"
+                },
+                {
+                  "key": "C",
+                  "text": "样式规律"
+                },
+                {
+                  "key": "D",
+                  "text": "数量规律"
+                }
+              ],
+              "answer": "B",
+              "explanation": [
+                [
+                  {
+                    "text": "“有不动”是相邻比较的识别信号；全部都在动才是纯位置规律。"
+                  }
+                ]
+              ]
+            },
+            {
+              "id": "s2",
+              "prompt": "相邻比较的参照物是？",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "动的图案"
+                },
+                {
+                  "key": "B",
+                  "text": "不动的图案"
+                },
+                {
+                  "key": "C",
+                  "text": "外框"
+                },
+                {
+                  "key": "D",
+                  "text": "选项"
+                }
+              ],
+              "answer": "B",
+              "explanation": [
+                [
+                  {
+                    "text": "以不动的图案为锚，才能判断其他图案是移动还是换色。"
+                  }
+                ]
+              ]
+            },
+            {
+              "id": "s3",
+              "prompt": "相邻比较的两条变化轴是？",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "移动 / 颜色"
+                },
+                {
+                  "key": "B",
+                  "text": "数量 / 面积"
+                },
+                {
+                  "key": "C",
+                  "text": "对称 / 曲直"
+                },
+                {
+                  "key": "D",
+                  "text": "笔画 / 点"
+                }
+              ],
+              "answer": "A",
+              "explanation": [
+                [
+                  {
+                    "text": "相邻比较只问两件事：哪些动、怎么动（移动或颜色），哪些不动。"
+                  }
+                ]
+              ]
+            }
+          ],
+          "summary": [
+            [
+              {
+                "text": "相邻比较：先找不动 → 以不动为锚 → 看移动/颜色两条轴。"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "op": "navInsert",
+      "after": "tuxing-c1-p7-nav-source",
+      "item": {
+        "id": "tuxing-c1-p7-nav-drill",
+        "label": "跟做推演",
+        "targetBlockId": "tuxing-c1-p7-sd01"
+      }
+    },
+    {
+      "op": "updateOption",
+      "blockId": "tuxing-c1-p7-q01",
+      "optionKey": "A",
+      "set": {
+        "note": "四个小圆按相邻两幅的位移各走一格，A 的四点与第5幅逐点对应",
+        "noteTone": "positive"
+      }
+    },
+    {
+      "op": "updateOption",
+      "blockId": "tuxing-c1-p7-q01",
+      "optionKey": "B",
+      "set": {
+        "note": "三个圆挤在中心，只有右下一点接上，其余位置乱了",
+        "noteTone": "negative"
+      }
+    },
+    {
+      "op": "updateOption",
+      "blockId": "tuxing-c1-p7-q01",
+      "optionKey": "C",
+      "set": {
+        "note": "两个圆并排在下边，左上和右上的点没有接上",
+        "noteTone": "negative"
+      }
+    },
+    {
+      "op": "updateOption",
+      "blockId": "tuxing-c1-p7-q01",
+      "optionKey": "D",
+      "set": {
+        "note": "左列上下两点挨在一起，位移多走了一步",
+        "noteTone": "negative"
+      }
+    },
+    {
+      "op": "updateOption",
+      "blockId": "tuxing-c1-p7-q02",
+      "optionKey": "A",
+      "set": {
+        "note": "不动的黑块保持不变，只把第4到5幅翻转的那组格子再翻一次",
+        "noteTone": "positive"
+      }
+    },
+    {
+      "op": "updateOption",
+      "blockId": "tuxing-c1-p7-q02",
+      "optionKey": "B",
+      "set": {
+        "note": "锚点黑块也变了，翻转的格子多于前一步",
+        "noteTone": "negative"
+      }
+    },
+    {
+      "op": "updateOption",
+      "blockId": "tuxing-c1-p7-q02",
+      "optionKey": "C",
+      "set": {
+        "note": "该翻的格子没翻，黑块分布与继续翻转不符",
+        "noteTone": "negative"
+      }
+    },
+    {
+      "op": "updateOption",
+      "blockId": "tuxing-c1-p7-q02",
+      "optionKey": "D",
+      "set": {
+        "note": "多翻了旁边格子，黑白互换范围被扩大",
+        "noteTone": "negative"
+      }
+    }
+  ]
+}

@@ -314,7 +314,8 @@ export function TutorialCourseDetail({
                 复习中心
               </ButtonLink>
             ) : null}
-            {tutorial.tutorialKey === "shuliang" ? (
+            {tutorial.tutorialKey === "shuliang" ||
+            tutorial.tutorialKey === "tuxing" ? (
               <ButtonLink
                 href={`${tutorial.basePath}/drills`}
                 prefetch={false}

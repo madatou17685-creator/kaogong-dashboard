@@ -158,6 +158,7 @@ function main(): void {
     pageNumbers: pdfPageSet(sourcePages),
     idHint: "tuxing-c{讲}-p{页}（讲 1–7）",
     tutorialKey: "tuxing",
+    enhancementsDir: path.join(ROOT, "content-enhancements", "tuxing"),
   };
 
   try {

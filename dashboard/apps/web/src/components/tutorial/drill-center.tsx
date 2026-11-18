@@ -17,10 +17,12 @@ import { Button } from "@/components/ui/button";
 import { Progress } from "@/components/ui/progress";
 import { tutorialProgressKey } from "@/components/tutorial/use-tutorial-progress";
 import { cn } from "@/lib/cn";
+import { toAssetUrl, tutorialBasePath } from "@kg/tutorial/asset-url";
 import type {
-  ShuliangDrillData,
-  ShuliangDrillItem,
-} from "@/lib/shuliang-drills";
+  TutorialDrillData,
+  TutorialDrillItem,
+  TutorialDrillOption,
+} from "@/lib/tutorial-drill-data";
 import { parseProgress } from "@/lib/tutorial-learning";
 import {
   drillChapterAccuracy,
@@ -41,10 +43,11 @@ type Tab = "recognize" | "timed" | "rehab" | "records";
 interface SessionOption {
   key: string;
   text: string;
+  media?: TutorialDrillOption["media"];
 }
 
 interface SessionItem {
-  item: ShuliangDrillItem;
+  item: TutorialDrillItem;
   options: SessionOption[];
   correctKey: string;
 }
@@ -59,7 +62,7 @@ interface Session {
 }
 
 interface SessionAnswer {
-  item: ShuliangDrillItem;
+  item: TutorialDrillItem;
   chosen: string;
   correct: boolean;
   durationMs: number;
@@ -88,17 +91,17 @@ function randomId(): string {
 }
 
 function sampleByChapter(
-  items: readonly ShuliangDrillItem[],
+  items: readonly TutorialDrillItem[],
   size: number,
-): ShuliangDrillItem[] {
-  const byChapter = new Map<number, ShuliangDrillItem[]>();
+): TutorialDrillItem[] {
+  const byChapter = new Map<number, TutorialDrillItem[]>();
   for (const item of items) {
     const bucket = byChapter.get(item.chapter) ?? [];
     bucket.push(item);
     byChapter.set(item.chapter, bucket);
   }
   const chapters = shuffle([...byChapter.keys()]);
-  const picked: ShuliangDrillItem[] = [];
+  const picked: TutorialDrillItem[] = [];
   const used = new Set<string>();
   let guard = 0;
   while (picked.length < size && guard < size * 20) {
@@ -116,13 +119,13 @@ function sampleByChapter(
   return picked;
 }
 
-function toExamItem(item: ShuliangDrillItem): SessionItem {
+function toExamItem(item: TutorialDrillItem): SessionItem {
   return { item, options: item.options, correctKey: item.answer };
 }
 
 function toRecognitionItem(
-  item: ShuliangDrillItem,
-  chapters: ShuliangDrillData["chapters"],
+  item: TutorialDrillItem,
+  chapters: TutorialDrillData["chapters"],
 ): SessionItem {
   const correct = chapters.find((entry) => entry.chapter === item.chapter);
   const distractors = shuffle(
@@ -145,8 +148,8 @@ function toRecognitionItem(
   };
 }
 
-function pageHref(item: ShuliangDrillItem): string {
-  return `/tutorials/shuliang/${item.pageId}#tutorial-block-${item.blockId}`;
+function pageHref(item: TutorialDrillItem, tutorialKey: string): string {
+  return `${tutorialBasePath(tutorialKey)}/${item.pageId}#tutorial-block-${item.blockId}`;
 }
 
 function readWrongIds(tutorialKey: string): string[] {
@@ -174,7 +177,7 @@ export function DrillCenter({
   data,
 }: {
   tutorialKey?: string;
-  data: ShuliangDrillData;
+  data: TutorialDrillData;
 }) {
   const [tab, setTab] = useState<Tab>("recognize");
   const [progress, setProgress] = useState<DrillProgress>(emptyDrillProgress);
@@ -231,7 +234,7 @@ export function DrillCenter({
         ? data.items
         : data.items.filter((item) => item.chapter === recognizeChapter);
     if (pool.length === 0) {
-      setNotice("这一讲暂时没有可训练的题。");
+      setNotice(`这一${chapterUnit}暂时没有可训练的题。`);
       return;
     }
     const sampled = sampleByChapter(pool, Math.min(RECOGNIZE_SIZE, pool.length));
@@ -252,7 +255,7 @@ export function DrillCenter({
         ? data.items
         : data.items.filter((item) => item.chapter === timedChapter);
     if (pool.length === 0) {
-      setNotice("这一讲暂时没有可训练的题。");
+      setNotice(`这一${chapterUnit}暂时没有可训练的题。`);
       return;
     }
     const sampled = shuffle(pool).slice(0, Math.min(timedSize, pool.length));
@@ -461,17 +464,27 @@ export function DrillCenter({
       {chapter.title}
     </option>
   ));
+  const tutorialLabel =
+    tutorialKey === "tuxing"
+      ? "图形推理"
+      : tutorialKey === "shuliang"
+        ? "数量关系"
+        : "教程";
+  const chapterUnit = tutorialKey === "shuliang" ? "讲" : "类";
+  const chapterFilterLabel = tutorialKey === "shuliang" ? "讲次" : "类别";
+  const chapterAllLabel = tutorialKey === "shuliang" ? "全部讲" : "全部类别";
+  const chapterFeedback = tutorialKey === "shuliang" ? "讲次" : "类别";
 
   return (
     <div className="mx-auto w-full max-w-5xl space-y-4">
       <header className="space-y-1">
-        <p className="catalog-no text-2xs text-subtle">数量关系 · 训练场</p>
+        <p className="catalog-no text-2xs text-subtle">{tutorialLabel} · 训练场</p>
         <h1 className="font-display text-xl tracking-tight text-ink">
           识别 · 限时 · 回炉
         </h1>
         <p className="max-w-3xl text-xs leading-5 text-muted">
           训练记录只存本机，不计入页内正确率与答题卡；页内答错的题会自动进入「错题回炉」。
-          识别训练只给题干，先判断属于哪一讲；限时小测按套卷节奏收卷。
+          识别训练只给题干，先判断属于哪一组；限时小测按套卷节奏收卷。
         </p>
       </header>
 
@@ -487,6 +500,7 @@ export function DrillCenter({
       {result ? (
         <ResultPanel
           result={result}
+          tutorialKey={tutorialKey}
           onRestart={() => {
             setResult(null);
             setTab(result.run.kind === "recognize" ? "recognize" : result.run.kind === "timed" ? "timed" : "rehab");
@@ -531,18 +545,28 @@ export function DrillCenter({
           <div className="rounded-card border border-line bg-surface-2/40 p-3">
             <p className="text-2xs text-subtle">
               {session.kind === "recognize"
-                ? "先只看题干，判断它属于哪一讲"
+                ? "先只看题干，判断它属于哪一组"
                 : `${current.item.chapterTitle} · 第 ${current.item.pageId.match(/-p(\d+)$/u)?.[1] ?? "?"} 页`}
             </p>
-            <p className="mt-2 text-sm leading-7 text-ink">
+            <p data-drill-stem className="mt-2 text-sm leading-7 text-ink">
               {current.item.stem}
             </p>
+            {current.item.stemMedia ? (
+              <img
+                data-drill-stem-media
+                src={toAssetUrl(current.item.stemMedia.src, tutorialKey)}
+                alt={current.item.stemMedia.alt}
+                loading="lazy"
+                decoding="async"
+                className="mt-3 block h-auto max-h-[22rem] w-auto max-w-full rounded-control border border-line bg-media-paper p-1.5"
+              />
+            ) : null}
           </div>
 
           <div
             role="group"
             aria-label={
-              session.kind === "recognize" ? "选择讲次" : "选择答案"
+              session.kind === "recognize" ? "选择组" : "选择答案"
             }
             className="grid gap-2 sm:grid-cols-2"
           >
@@ -592,7 +616,21 @@ export function DrillCenter({
                       ? position + 1
                       : option.key}
                   </span>
-                  <span className="min-w-0 flex-1">{option.text}</span>
+                  <span className="min-w-0 flex-1 space-y-2">
+                    {option.media ? (
+                      <img
+                        data-drill-option-media
+                        src={toAssetUrl(option.media.src, tutorialKey)}
+                        alt={option.media.alt}
+                        loading="lazy"
+                        decoding="async"
+                        className="mx-auto block h-auto max-h-32 w-auto max-w-full rounded-control border border-line bg-media-paper p-1"
+                      />
+                    ) : null}
+                    {option.text ? (
+                      <span className="block">{option.text}</span>
+                    ) : null}
+                  </span>
                   {showState && isCorrect ? (
                     <Check className="mt-0.5 size-4 shrink-0 text-positive" aria-hidden />
                   ) : null}
@@ -618,7 +656,7 @@ export function DrillCenter({
               </p>
               <div className="flex flex-wrap items-center gap-2">
                 <Link
-                  href={pageHref(current.item)}
+                  href={pageHref(current.item, tutorialKey)}
                   prefetch={false}
                   className="tap-control inline-flex items-center gap-1 text-xs text-accent underline-offset-4 hover:underline"
                 >
@@ -689,17 +727,17 @@ export function DrillCenter({
                 <ListChecks className="mt-0.5 size-4 shrink-0 text-mark" aria-hidden />
                 <div>
                   <h2 className="text-sm font-semibold text-ink">
-                    先判断「这是哪一讲」
+                    先判断「这是哪一{chapterUnit}」
                   </h2>
                   <p className="mt-1 text-xs leading-5 text-muted">
-                    只给题干，不显示选项；选完立即反馈讲次、对应页和识别信号。
-                    默认每组 {RECOGNIZE_SIZE} 题，按讲轮转抽样，避免前面几讲刷屏。
+                    只给题干，不显示选项；选完立即反馈{chapterFeedback}、对应页和识别信号。
+                    默认每组 {RECOGNIZE_SIZE} 题，按{chapterUnit}轮转抽样，避免前面几{chapterUnit}刷屏。
                   </p>
                 </div>
               </div>
               <div className="flex flex-wrap items-end gap-2">
                 <label className="text-2xs text-subtle">
-                  讲次
+                  {chapterFilterLabel}
                   <select
                     value={recognizeChapter}
                     onChange={(event) =>
@@ -711,7 +749,7 @@ export function DrillCenter({
                     }
                     className="mt-1 block h-8 rounded-control border border-line bg-surface px-2 text-xs text-ink"
                   >
-                    <option value="all">全部讲</option>
+                    <option value="all">{chapterAllLabel}</option>
                     {chapterOptions}
                   </select>
                 </label>
@@ -738,7 +776,7 @@ export function DrillCenter({
               </div>
               <div className="flex flex-wrap items-end gap-2">
                 <label className="text-2xs text-subtle">
-                  讲次
+                  {chapterFilterLabel}
                   <select
                     value={timedChapter}
                     onChange={(event) =>
@@ -750,7 +788,7 @@ export function DrillCenter({
                     }
                     className="mt-1 block h-8 rounded-control border border-line bg-surface px-2 text-xs text-ink"
                   >
-                    <option value="all">全部讲</option>
+                    <option value="all">{chapterAllLabel}</option>
                     {chapterOptions}
                   </select>
                 </label>
@@ -835,11 +873,11 @@ export function DrillCenter({
               <div className="rounded-card border border-line bg-surface p-4">
                 <h2 className="flex items-center gap-1.5 text-sm font-semibold text-ink">
                   <TrendingUp className="size-4 text-mark" aria-hidden />
-                  按讲正确率
+                  按{chapterUnit}正确率
                 </h2>
                 {accuracy.length === 0 ? (
                   <p className="mt-2 text-xs text-subtle">
-                    还没有训练记录；做完一组后这里按讲显示正确率。
+                    还没有训练记录；做完一组后这里按{chapterUnit}显示正确率。
                   </p>
                 ) : (
                   <ul className="mt-3 space-y-2">
@@ -860,7 +898,7 @@ export function DrillCenter({
                         <Progress
                           value={entry.pct}
                           tone={entry.pct >= 70 ? "positive" : "warning"}
-                          label={`第 ${entry.chapter} 讲正确率`}
+                          label={`第 ${entry.chapter} ${chapterUnit}正确率`}
                         />
                       </li>
                     ))}
@@ -886,8 +924,8 @@ export function DrillCenter({
                               ? "限时小测"
                               : "错题回炉"}
                           {run.chapter
-                            ? ` · 第 ${run.chapter} 讲`
-                            : " · 全部讲"}
+                            ? ` · 第 ${run.chapter} ${chapterUnit}`
+                            : ` · 全部${chapterUnit}`}
                         </span>
                         <span className="num text-subtle">
                           {run.correct}/{run.size} ·{" "}
@@ -958,9 +996,11 @@ function StatCard({
 
 function ResultPanel({
   result,
+  tutorialKey,
   onRestart,
 }: {
   result: SessionResult;
+  tutorialKey: string;
   onRestart: () => void;
 }) {
   const { run, answers } = result;
@@ -1005,7 +1045,7 @@ function ResultPanel({
               <span className="ml-1 text-subtle">{answer.item.pageTitle}</span>
             </span>
             <Link
-              href={pageHref(answer.item)}
+              href={pageHref(answer.item, tutorialKey)}
               prefetch={false}
               className="tap-control shrink-0 text-accent underline-offset-4 hover:underline"
             >

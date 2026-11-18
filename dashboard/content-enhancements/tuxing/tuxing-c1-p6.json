@@ -1,0 +1,321 @@
+{
+  "pageId": "tuxing-c1-p6",
+  "operations": [
+    {
+      "op": "insertBefore",
+      "blockId": "tuxing-c1-p6-q01",
+      "blocks": [
+        {
+          "id": "tuxing-c1-p6-sc01",
+          "type": "source-compare",
+          "title": "旋转翻转：角度与“三个同一”",
+          "leftTitle": "两本原稿怎么说",
+          "rightTitle": "本站怎么讲",
+          "quotes": [
+            {
+              "sourceName": "刘义恒讲义",
+              "sourceKind": "primary",
+              "locator": "讲义印13",
+              "text": "方向：顺时针、逆时针；步数（角度）：30°、45°、60°、90°、180°（高频）。",
+              "note": "讲义先给旋转方向与角度。"
+            },
+            {
+              "sourceName": "刘义恒笔记",
+              "sourceKind": "secondary",
+              "locator": "笔记P9–10",
+              "text": "左右翻转：竖轴对称；上下翻转：横轴对称；180°旋转：上下左右都变。",
+              "note": "笔记把 180° 旋转与上下翻转的差别压成一句话，并补了箭头法、时针法与“三个同一”。"
+            }
+          ],
+          "ourReading": [
+            [
+              {
+                "text": "本站用“箭头法/时针法”把旋转与翻转分开：先找唯一指向，再定方向，最后用“三个同一”校验。"
+              }
+            ]
+          ],
+          "difference": [
+            [
+              {
+                "text": "讲义给角度与翻转定义；笔记把“180°旋转 vs 上下翻转”的差别压成“上下左右都变 / 只变上下”，并补了箭头法、时针法与“三个同一”。本站把这两套动作做成 3 道例题的固定顺序。"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "op": "navInsert",
+      "after": "tuxing-c1-p6-nav-1",
+      "item": {
+        "id": "tuxing-c1-p6-nav-source",
+        "label": "来源对照",
+        "targetBlockId": "tuxing-c1-p6-sc01"
+      }
+    },
+    {
+      "op": "insertAfter",
+      "blockId": "tuxing-c1-p6-sc01",
+      "blocks": [
+        {
+          "id": "tuxing-c1-p6-sd01",
+          "type": "step-drill",
+          "title": "跟做：旋转、翻转与三个同一",
+          "intro": [
+            [
+              {
+                "text": "有唯一箭头先用箭头法；分不清旋转翻转时，用时针法和三个同一。"
+              }
+            ]
+          ],
+          "steps": [
+            {
+              "id": "s1",
+              "prompt": "图形有唯一箭头，先用什么方法？",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "箭头法"
+                },
+                {
+                  "key": "B",
+                  "text": "数面"
+                },
+                {
+                  "key": "C",
+                  "text": "对称"
+                },
+                {
+                  "key": "D",
+                  "text": "笔画"
+                }
+              ],
+              "answer": "A",
+              "explanation": [
+                [
+                  {
+                    "text": "唯一箭头就是唯一参照物，先用箭头法定方向，再看选项。"
+                  }
+                ]
+              ]
+            },
+            {
+              "id": "s2",
+              "prompt": "箭头法的口诀是？",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "找相同，定数量"
+                },
+                {
+                  "key": "B",
+                  "text": "找唯一，定方向"
+                },
+                {
+                  "key": "C",
+                  "text": "找不同，定属性"
+                },
+                {
+                  "key": "D",
+                  "text": "找外框，定内外"
+                }
+              ],
+              "answer": "B",
+              "explanation": [
+                [
+                  {
+                    "text": "箭头法只做两件事：找唯一的点或边作参照，再画出箭头方向。"
+                  }
+                ]
+              ]
+            },
+            {
+              "id": "s3",
+              "prompt": "左右翻转和 180° 旋转的区别是？",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "两者完全一样"
+                },
+                {
+                  "key": "B",
+                  "text": "左右翻转上下左右都变"
+                },
+                {
+                  "key": "C",
+                  "text": "左右翻转只变左右；180° 旋转上下左右都变"
+                },
+                {
+                  "key": "D",
+                  "text": "180° 旋转只变上下"
+                }
+              ],
+              "answer": "C",
+              "explanation": [
+                [
+                  {
+                    "text": "左右翻转是竖轴对称，只变左右；180° 旋转上下左右都变。"
+                  }
+                ]
+              ]
+            },
+            {
+              "id": "s4",
+              "prompt": "时针法要注意的“三个同一”是？",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "同一颜色、同一形状、同一大小"
+                },
+                {
+                  "key": "B",
+                  "text": "同一方向、同一步数、同一位置"
+                },
+                {
+                  "key": "C",
+                  "text": "同一外框、同一内部、同一交点"
+                },
+                {
+                  "key": "D",
+                  "text": "同一起点、同一路径、同一终点"
+                }
+              ],
+              "answer": "D",
+              "explanation": [
+                [
+                  {
+                    "text": "时针法容易因为起点不同把顺逆时针看反，所以要求同一起点、路径、终点。"
+                  }
+                ]
+              ]
+            }
+          ],
+          "summary": [
+            [
+              {
+                "text": "旋转翻转：有唯一先用箭头法；分不清时用时针法 + 三个同一。"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "op": "navInsert",
+      "after": "tuxing-c1-p6-nav-source",
+      "item": {
+        "id": "tuxing-c1-p6-nav-drill",
+        "label": "跟做推演",
+        "targetBlockId": "tuxing-c1-p6-sd01"
+      }
+    },
+    {
+      "op": "updateOption",
+      "blockId": "tuxing-c1-p6-q01",
+      "optionKey": "A",
+      "set": {
+        "note": "半圆仍在左侧，只转到180度，比应转角度少90度",
+        "noteTone": "negative"
+      }
+    },
+    {
+      "op": "updateOption",
+      "blockId": "tuxing-c1-p6-q01",
+      "optionKey": "B",
+      "set": {
+        "note": "半圆转到下方，两条斜线交于上边中点，与前两幅成顺时针90度",
+        "noteTone": "positive"
+      }
+    },
+    {
+      "op": "updateOption",
+      "blockId": "tuxing-c1-p6-q01",
+      "optionKey": "C",
+      "set": {
+        "note": "半圆朝右上，旋转方向反了，角度也不对",
+        "noteTone": "negative"
+      }
+    },
+    {
+      "op": "updateOption",
+      "blockId": "tuxing-c1-p6-q01",
+      "optionKey": "D",
+      "set": {
+        "note": "半圆朝上、斜线交于下边，已经转过头",
+        "noteTone": "negative"
+      }
+    },
+    {
+      "op": "updateOption",
+      "blockId": "tuxing-c1-p6-q02",
+      "optionKey": "A",
+      "set": {
+        "note": "螺旋逆时针转90度，开口移到左上，四枚箭头朝向同时接上",
+        "noteTone": "positive"
+      }
+    },
+    {
+      "op": "updateOption",
+      "blockId": "tuxing-c1-p6-q02",
+      "optionKey": "B",
+      "set": {
+        "note": "箭头转了但开口仍留在右上，位置差一格",
+        "noteTone": "negative"
+      }
+    },
+    {
+      "op": "updateOption",
+      "blockId": "tuxing-c1-p6-q02",
+      "optionKey": "C",
+      "set": {
+        "note": "开口方向与箭头朝向相反，旋转方向不对",
+        "noteTone": "negative"
+      }
+    },
+    {
+      "op": "updateOption",
+      "blockId": "tuxing-c1-p6-q02",
+      "optionKey": "D",
+      "set": {
+        "note": "螺旋多转90度，开口落到右下，与推演不符",
+        "noteTone": "negative"
+      }
+    },
+    {
+      "op": "updateOption",
+      "blockId": "tuxing-c1-p6-q03",
+      "optionKey": "A",
+      "set": {
+        "note": "卷边在右侧，与序列下一步应回到左侧不符",
+        "noteTone": "negative"
+      }
+    },
+    {
+      "op": "updateOption",
+      "blockId": "tuxing-c1-p6-q03",
+      "optionKey": "B",
+      "set": {
+        "note": "卷边在左但小结落在右下，三圆环方向也相反",
+        "noteTone": "negative"
+      }
+    },
+    {
+      "op": "updateOption",
+      "blockId": "tuxing-c1-p6-q03",
+      "optionKey": "C",
+      "set": {
+        "note": "小结在左上，三圆环交叠方向与正确项相反",
+        "noteTone": "negative"
+      }
+    },
+    {
+      "op": "updateOption",
+      "blockId": "tuxing-c1-p6-q03",
+      "optionKey": "D",
+      "set": {
+        "note": "卷边回到左侧、小结朝右上，三圆环交叠方向与翻转序列接上",
+        "noteTone": "positive"
+      }
+    }
+  ]
+}

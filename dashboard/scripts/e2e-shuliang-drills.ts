@@ -27,13 +27,24 @@ import { PROJECT_ROOT } from "@kg/db";
 const CHROME =
   process.env.CHROME_BIN ??
   "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome";
-const DRILL_KEY = "kg:tutorial-drill:v1:shuliang";
-const PAGE_KEY = "kg:tutorial:v1:shuliang";
-const DRILL_PATH = "/tutorials/shuliang/drills";
+
+function drillKey(tutorial: string): string {
+  return `kg:tutorial-drill:v1:${tutorial}`;
+}
+
+function pageKey(tutorial: string): string {
+  return `kg:tutorial:v1:${tutorial}`;
+}
+
+function drillPath(tutorial: string): string {
+  return `/tutorials/${tutorial}/drills`;
+}
 
 interface Args {
   base: string;
   out: string;
+  tutorial: "shuliang" | "tuxing";
+  wrongBlockId: string;
 }
 
 interface Assertion {
@@ -48,7 +59,9 @@ const sleep = (ms: number): Promise<void> =>
 
 function parseArgs(argv: string[]): Args {
   let base = "http://127.0.0.1:3108";
-  let out = "docs/evidence/m56/e2e-shuliang-drills.json";
+  let out: string | null = null;
+  let tutorial: "shuliang" | "tuxing" = "shuliang";
+  let wrongBlockId: string | null = null;
   for (let index = 0; index < argv.length; index += 1) {
     const arg = argv[index];
     if (!arg) continue;
@@ -66,14 +79,45 @@ function parseArgs(argv: string[]): Args {
       if (!value) throw new Error("--out 需要文件路径");
       out = value;
       index += 1;
+    } else if (arg.startsWith("--tutorial=")) {
+      const value = arg.slice("--tutorial=".length);
+      if (value !== "shuliang" && value !== "tuxing") {
+        throw new Error(`--tutorial 只支持 shuliang/tuxing：${value}`);
+      }
+      tutorial = value;
+    } else if (arg === "--tutorial") {
+      const value = argv[index + 1];
+      if (value !== "shuliang" && value !== "tuxing") {
+        throw new Error(`--tutorial 只支持 shuliang/tuxing：${value ?? ""}`);
+      }
+      tutorial = value;
+      index += 1;
+    } else if (arg.startsWith("--wrong-block=")) {
+      wrongBlockId = arg.slice("--wrong-block=".length);
+    } else if (arg === "--wrong-block") {
+      const value = argv[index + 1];
+      if (!value) throw new Error("--wrong-block 需要 blockId");
+      wrongBlockId = value;
+      index += 1;
     }
   }
   if (!base.startsWith("http://") && !base.startsWith("https://")) {
     throw new Error(`--base 不是合法 URL：${base}`);
   }
+  const defaultOut =
+    tutorial === "tuxing"
+      ? "docs/evidence/m60/e2e-tuxing-drills.json"
+      : "docs/evidence/m56/e2e-shuliang-drills.json";
+  const resolvedOut = out ?? defaultOut;
   return {
     base,
-    out: path.isAbsolute(out) ? out : path.join(PROJECT_ROOT, out),
+    out: path.isAbsolute(resolvedOut)
+      ? resolvedOut
+      : path.join(PROJECT_ROOT, resolvedOut),
+    tutorial,
+    wrongBlockId:
+      wrongBlockId ??
+      (tutorial === "tuxing" ? "tuxing-c1-p3-q01" : "shuliang-c1-p1-q01"),
   };
 }
 
@@ -319,7 +363,7 @@ async function main(): Promise<void> {
     await cdp.send("Runtime.enable");
 
     await setViewport(cdp, 1280, 900);
-    await navigate(cdp, args.base, DRILL_PATH);
+    await navigate(cdp, args.base, drillPath(args.tutorial));
     checkTrue(
       assertions,
       "训练场标题出现",
@@ -346,19 +390,31 @@ async function main(): Promise<void> {
     );
     await waitForCondition(
       cdp,
-      `document.querySelector('[aria-label="选择讲次"]') !== null`,
+      `document.querySelector('[aria-label="选择组"]') !== null`,
     );
     check(
       assertions,
       "识别选项 4 个",
       await evaluate<number>(
         cdp,
-        `document.querySelectorAll('[aria-label="选择讲次"] button').length`,
+        `document.querySelectorAll('[aria-label="选择组"] button').length`,
       ),
       4,
     );
+    checkTrue(
+      assertions,
+      "识别题干有文字或图片",
+      await waitForCondition(
+        cdp,
+        `(() => {
+          const text = document.querySelector('[data-drill-stem]')?.textContent?.trim() || "";
+          const img = document.querySelector('[data-drill-stem-media]');
+          return Boolean(text) || Boolean(img && img.complete && img.naturalWidth > 0);
+        })()`,
+      ),
+    );
     for (let index = 0; index < 10; index += 1) {
-      await clickSelector(cdp, '[aria-label="选择讲次"] button', 0);
+      await clickSelector(cdp, '[aria-label="选择组"] button', 0);
       await waitForCondition(
         cdp,
         `document.querySelector('[role="status"]')?.textContent.includes("答对") ||
@@ -380,7 +436,7 @@ async function main(): Promise<void> {
       runs?: unknown[];
     } | null>(
       cdp,
-      `(() => { try { return JSON.parse(localStorage.getItem(${JSON.stringify(DRILL_KEY)}) || "null"); } catch { return null; } })()`,
+      `(() => { try { return JSON.parse(localStorage.getItem(${JSON.stringify(drillKey(args.tutorial))}) || "null"); } catch { return null; } })()`,
     );
     check(
       assertions,
@@ -396,7 +452,7 @@ async function main(): Promise<void> {
       "页内记录未被训练写入",
       await evaluate<boolean>(
         cdp,
-        `localStorage.getItem(${JSON.stringify(PAGE_KEY)}) === null`,
+        `localStorage.getItem(${JSON.stringify(pageKey(args.tutorial))}) === null`,
       ),
       true,
     );
@@ -421,13 +477,13 @@ async function main(): Promise<void> {
     );
 
     // 页内错题 → 回炉
-    const wrongBlockId = "shuliang-c1-p1-q01";
+    const wrongBlockId = args.wrongBlockId;
     await evaluate(
       cdp,
       `(() => {
         const value = {
           schemaVersion: 3,
-          lastPageId: "shuliang-c1-p1",
+          lastPageId: ${JSON.stringify(wrongBlockId.replace(/-q\d+$/u, ""))},
           lastVisitedAt: Date.now(),
           pages: {},
           answers: { ${JSON.stringify(wrongBlockId)}: { choice: "A", correct: false, at: Date.now() } },
@@ -439,7 +495,7 @@ async function main(): Promise<void> {
           annotations: {},
           errorTags: {}
         };
-        localStorage.setItem(${JSON.stringify(PAGE_KEY)}, JSON.stringify(value));
+        localStorage.setItem(${JSON.stringify(pageKey(args.tutorial))}, JSON.stringify(value));
         return true;
       })()`,
     );
@@ -494,6 +550,25 @@ async function main(): Promise<void> {
         `document.querySelector('[aria-label="选择答案"] button') !== null`,
       ),
     );
+    checkTrue(
+      assertions,
+      "限时题干与选项都有文字或图片",
+      await waitForCondition(
+        cdp,
+        `(() => {
+          const stemText = document.querySelector('[data-drill-stem]')?.textContent?.trim() || "";
+          const stemImg = document.querySelector('[data-drill-stem-media]');
+          if (!stemText && !(stemImg && stemImg.complete && stemImg.naturalWidth > 0)) return false;
+          const buttons = [...document.querySelectorAll('[aria-label="选择答案"] button')];
+          if (buttons.length === 0) return false;
+          return buttons.every((button) => {
+            const text = button.textContent?.trim() || "";
+            const img = button.querySelector('[data-drill-option-media]');
+            return Boolean(text) || Boolean(img && img.complete && img.naturalWidth > 0);
+          });
+        })()`,
+      ),
+    );
     await clickSelector(cdp, '[aria-label="选择答案"] button', 0);
     checkTrue(assertions, "限时答一题进入下一题", await clickText(cdp, "下一题"));
     checkTrue(
@@ -533,7 +608,7 @@ async function main(): Promise<void> {
   const output = {
     generatedAt: new Date().toISOString(),
     base: args.base,
-    path: DRILL_PATH,
+    path: drillPath(args.tutorial),
     total: assertions.length,
     passed: assertions.filter((item) => item.pass).length,
     failed: failed.length,

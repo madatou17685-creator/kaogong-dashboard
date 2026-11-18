@@ -16,6 +16,7 @@ import path from "node:path";
 import type {
   RawBlock,
   RawPage,
+  RawRichParagraph,
   RawSectionNavItem,
 } from "@kg/tutorial";
 
@@ -29,6 +30,16 @@ export type EnhancementOperation =
       blockId: string;
       set?: Record<string, unknown>;
       unset?: string[];
+    }
+  | {
+      op: "updateOption";
+      blockId: string;
+      optionKey: string;
+      set?: {
+        note?: string | RawRichParagraph;
+        noteTone?: "positive" | "negative" | "neutral";
+      };
+      unset?: Array<"note" | "noteTone">;
     }
   | { op: "navInsert"; after?: string; item: RawSectionNavItem }
   | { op: "navRemove"; itemId: string }
@@ -129,6 +140,78 @@ function parseOperation(
       blockId: raw.blockId,
       ...(raw.set !== undefined ? { set: raw.set } : {}),
       ...(unset !== undefined ? { unset } : {}),
+    };
+  }
+
+  if (op === "updateOption") {
+    if (typeof raw.blockId !== "string" || raw.blockId.trim().length === 0) {
+      fail(filePath, `operations[${index}].blockId 为空`);
+    }
+    if (typeof raw.optionKey !== "string" || raw.optionKey.trim().length === 0) {
+      fail(filePath, `operations[${index}].optionKey 为空`);
+    }
+    const allowedFields = new Set(["note", "noteTone"]);
+    if (raw.set !== undefined && !isRecord(raw.set)) {
+      fail(filePath, `operations[${index}].set 不是对象`);
+    }
+    const set = raw.set as Record<string, unknown> | undefined;
+    for (const key of Object.keys(set ?? {})) {
+      if (!allowedFields.has(key)) {
+        fail(filePath, `operations[${index}].set 不允许改 ${key}`);
+      }
+    }
+    if (
+      set?.note !== undefined &&
+      typeof set.note !== "string" &&
+      !Array.isArray(set.note)
+    ) {
+      fail(filePath, `operations[${index}].set.note 必须是字符串或富文本段落`);
+    }
+    if (typeof set?.note === "string" && set.note.trim().length === 0) {
+      fail(filePath, `operations[${index}].set.note 为空`);
+    }
+    if (
+      set?.noteTone !== undefined &&
+      set.noteTone !== "positive" &&
+      set.noteTone !== "negative" &&
+      set.noteTone !== "neutral"
+    ) {
+      fail(filePath, `operations[${index}].set.noteTone 非法`);
+    }
+    const unset =
+      raw.unset === undefined
+        ? undefined
+        : parseStringArray(raw.unset, filePath, `operations[${index}].unset`);
+    if (unset && unset.some((key) => !allowedFields.has(key))) {
+      fail(filePath, `operations[${index}].unset 只允许 note / noteTone`);
+    }
+    if (!set && (!unset || unset.length === 0)) {
+      fail(filePath, `operations[${index}] 必须提供 set 或 unset`);
+    }
+    return {
+      op,
+      blockId: raw.blockId,
+      optionKey: raw.optionKey,
+      ...(set !== undefined
+        ? {
+            set: {
+              ...(set.note !== undefined
+                ? { note: set.note as string | RawRichParagraph }
+                : {}),
+              ...(set.noteTone !== undefined
+                ? {
+                    noteTone: set.noteTone as
+                      | "positive"
+                      | "negative"
+                      | "neutral",
+                  }
+                : {}),
+            },
+          }
+        : {}),
+      ...(unset !== undefined
+        ? { unset: unset as Array<"note" | "noteTone"> }
+        : {}),
     };
   }
 
@@ -457,6 +540,42 @@ export function applyEnhancementsToPage<T extends RawPage>(
       }
       for (const key of operation.unset ?? []) {
         delete block[key];
+      }
+    }
+
+    if (operation.op === "updateOption") {
+      const block = blocks.find((item) => item.id === operation.blockId);
+      if (!block) {
+        throw new Error(`${page.id}: block 不存在 ${operation.blockId}`);
+      }
+      if (block.type !== "example-reveal") {
+        throw new Error(
+          `${page.id}#${operation.blockId}: updateOption 只支持 example-reveal`,
+        );
+      }
+      const options = Array.isArray(block.options)
+        ? block.options.filter((item): item is Record<string, unknown> =>
+            isRecord(item),
+          )
+        : [];
+      const option = options.find(
+        (item) => item.key === operation.optionKey,
+      );
+      if (!option) {
+        throw new Error(
+          `${page.id}#${operation.blockId}: 选项不存在 ${operation.optionKey}`,
+        );
+      }
+      if (operation.set) {
+        if (operation.set.note !== undefined) {
+          option.note = operation.set.note;
+        }
+        if (operation.set.noteTone !== undefined) {
+          option.noteTone = operation.set.noteTone;
+        }
+      }
+      for (const key of operation.unset ?? []) {
+        delete option[key];
       }
     }
   }

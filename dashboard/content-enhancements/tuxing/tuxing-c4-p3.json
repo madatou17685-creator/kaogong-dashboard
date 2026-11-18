@@ -1,0 +1,537 @@
+{
+  "pageId": "tuxing-c4-p3",
+  "operations": [
+    {
+      "op": "insertBefore",
+      "blockId": "tuxing-c4-p3-q01",
+      "blocks": [
+        {
+          "id": "tuxing-c4-p3-sc01",
+          "type": "source-compare",
+          "title": "面细化：所有面、大小面、相同面",
+          "leftTitle": "两本原稿怎么说",
+          "rightTitle": "本站怎么讲",
+          "quotes": [
+            {
+              "sourceName": "刘义恒讲义",
+              "sourceKind": "primary",
+              "locator": "讲义印47",
+              "text": "所有面（部分面）：只数三角形（拆分思想）。",
+              "note": "讲义用“只数三角形”示范拆分。"
+            },
+            {
+              "sourceName": "刘义恒笔记",
+              "sourceKind": "secondary",
+              "locator": "笔记P34",
+              "text": "面细化：所有面→形状/三角形/2种形状运算；大小面→形状/属性/面积；相同面→有一样的面。",
+              "note": "笔记把面细化压成三层。"
+            }
+          ],
+          "ourReading": [
+            [
+              {
+                "text": "本站把面细化做成“先看所有面→再看大小面→最后看相同面”的三层筛子。"
+              }
+            ]
+          ],
+          "difference": [
+            [
+              {
+                "text": "讲义先给“所有面→只数三角形”；笔记把细化补成“所有面（形状/三角形/2种形状运算）、大小面（形状/属性/面积）、相同面”三层。本站用 9 道题把三层分别练。"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "op": "navInsert",
+      "after": "tuxing-c4-p3-nav-1",
+      "item": {
+        "id": "tuxing-c4-p3-nav-source",
+        "label": "来源对照",
+        "targetBlockId": "tuxing-c4-p3-sc01"
+      }
+    },
+    {
+      "op": "insertAfter",
+      "blockId": "tuxing-c4-p3-sc01",
+      "blocks": [
+        {
+          "id": "tuxing-c4-p3-sd01",
+          "type": "step-drill",
+          "title": "跟做：面细化的三层筛子",
+          "intro": [
+            [
+              {
+                "text": "所有面 → 大小面 → 相同面；先看形状，再看运算。"
+              }
+            ]
+          ],
+          "steps": [
+            {
+              "id": "s1",
+              "prompt": "每个面形状都一样，先看？",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "所有面的形状"
+                },
+                {
+                  "key": "B",
+                  "text": "最大面"
+                },
+                {
+                  "key": "C",
+                  "text": "最小面"
+                },
+                {
+                  "key": "D",
+                  "text": "相同面"
+                }
+              ],
+              "answer": "A",
+              "explanation": [
+                [
+                  {
+                    "text": "每个面形状一样，先走“所有面→形状”。"
+                  }
+                ]
+              ]
+            },
+            {
+              "id": "s2",
+              "prompt": "图里只有三角形和四边形两种面，优先？",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "数总面数"
+                },
+                {
+                  "key": "B",
+                  "text": "两种形状运算"
+                },
+                {
+                  "key": "C",
+                  "text": "看对称"
+                },
+                {
+                  "key": "D",
+                  "text": "看笔画"
+                }
+              ],
+              "answer": "B",
+              "explanation": [
+                [
+                  {
+                    "text": "只有两种形状的面，优先比较两种面的数量关系（相减/倍数/相加）。"
+                  }
+                ]
+              ]
+            },
+            {
+              "id": "s3",
+              "prompt": "明显有一个大面和一个小面，优先？",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "所有面"
+                },
+                {
+                  "key": "B",
+                  "text": "相同面"
+                },
+                {
+                  "key": "C",
+                  "text": "大小面"
+                },
+                {
+                  "key": "D",
+                  "text": "笔画"
+                }
+              ],
+              "answer": "C",
+              "explanation": [
+                [
+                  {
+                    "text": "明显大面/小面，走大小面：看形状、属性、面积。"
+                  }
+                ]
+              ]
+            },
+            {
+              "id": "s4",
+              "prompt": "两个图里出现一模一样的形状，优先？",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "大小面"
+                },
+                {
+                  "key": "B",
+                  "text": "所有面"
+                },
+                {
+                  "key": "C",
+                  "text": "直角"
+                },
+                {
+                  "key": "D",
+                  "text": "相同面"
+                }
+              ],
+              "answer": "D",
+              "explanation": [
+                [
+                  {
+                    "text": "出现一模一样的面，走相同面；注意大小不同不能叫相同面。"
+                  }
+                ]
+              ]
+            }
+          ],
+          "summary": [
+            [
+              {
+                "text": "面细化：所有面（形状/三角形/两种运算）→ 大小面 → 相同面。"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "op": "navInsert",
+      "after": "tuxing-c4-p3-nav-source",
+      "item": {
+        "id": "tuxing-c4-p3-nav-drill",
+        "label": "跟做推演",
+        "targetBlockId": "tuxing-c4-p3-sd01"
+      }
+    },
+    {
+      "op": "updateOption",
+      "blockId": "tuxing-c4-p3-q01",
+      "optionKey": "A",
+      "set": {
+        "note": "含圆形窗面，不符合全四边形规律",
+        "noteTone": "negative"
+      }
+    },
+    {
+      "op": "updateOption",
+      "blockId": "tuxing-c4-p3-q01",
+      "optionKey": "B",
+      "set": {
+        "note": "被分成4个三角形面，出现非四边形",
+        "noteTone": "negative"
+      }
+    },
+    {
+      "op": "updateOption",
+      "blockId": "tuxing-c4-p3-q01",
+      "optionKey": "C",
+      "set": {
+        "note": "正确：四个面均为四边形，每面同形",
+        "noteTone": "positive"
+      }
+    },
+    {
+      "op": "updateOption",
+      "blockId": "tuxing-c4-p3-q01",
+      "optionKey": "D",
+      "set": {
+        "note": "出现六边形面，不符合全四边形规律",
+        "noteTone": "negative"
+      }
+    },
+    {
+      "op": "updateOption",
+      "blockId": "tuxing-c4-p3-q02",
+      "optionKey": "A",
+      "set": {
+        "note": "正确：①②④三角比四边多1，③⑤⑥反之",
+        "noteTone": "positive"
+      }
+    },
+    {
+      "op": "updateOption",
+      "blockId": "tuxing-c4-p3-q02",
+      "optionKey": "B",
+      "set": {
+        "note": "③⑤⑥为四边形多1，与①的三角多1混组",
+        "noteTone": "negative"
+      }
+    },
+    {
+      "op": "updateOption",
+      "blockId": "tuxing-c4-p3-q02",
+      "optionKey": "C",
+      "set": {
+        "note": "⑥为四边形多1，与①②的三角多1不同",
+        "noteTone": "negative"
+      }
+    },
+    {
+      "op": "updateOption",
+      "blockId": "tuxing-c4-p3-q02",
+      "optionKey": "D",
+      "set": {
+        "note": "⑥与②③同属四边形多1，组内标准混",
+        "noteTone": "negative"
+      }
+    },
+    {
+      "op": "updateOption",
+      "blockId": "tuxing-c4-p3-q03",
+      "optionKey": "A",
+      "set": {
+        "note": "三角形为4个，停在上一项，未到5",
+        "noteTone": "negative"
+      }
+    },
+    {
+      "op": "updateOption",
+      "blockId": "tuxing-c4-p3-q03",
+      "optionKey": "B",
+      "set": {
+        "note": "正确：共5个三角形，接续0至4的递增",
+        "noteTone": "positive"
+      }
+    },
+    {
+      "op": "updateOption",
+      "blockId": "tuxing-c4-p3-q03",
+      "optionKey": "C",
+      "set": {
+        "note": "三角形为3个，数量出现倒退，未达5",
+        "noteTone": "negative"
+      }
+    },
+    {
+      "op": "updateOption",
+      "blockId": "tuxing-c4-p3-q03",
+      "optionKey": "D",
+      "set": {
+        "note": "三角形为6个，比应有的5个多1个",
+        "noteTone": "negative"
+      }
+    },
+    {
+      "op": "updateOption",
+      "blockId": "tuxing-c4-p3-q04",
+      "optionKey": "A",
+      "set": {
+        "note": "最大面为五边形，不是三角形，形状不符",
+        "noteTone": "negative"
+      }
+    },
+    {
+      "op": "updateOption",
+      "blockId": "tuxing-c4-p3-q04",
+      "optionKey": "B",
+      "set": {
+        "note": "正确：最大面是三角形，与题干一致",
+        "noteTone": "positive"
+      }
+    },
+    {
+      "op": "updateOption",
+      "blockId": "tuxing-c4-p3-q04",
+      "optionKey": "C",
+      "set": {
+        "note": "最大面为四边形，不是题干要求的三角形",
+        "noteTone": "negative"
+      }
+    },
+    {
+      "op": "updateOption",
+      "blockId": "tuxing-c4-p3-q04",
+      "optionKey": "D",
+      "set": {
+        "note": "最大面为四边形，与题干三角形不符",
+        "noteTone": "negative"
+      }
+    },
+    {
+      "op": "updateOption",
+      "blockId": "tuxing-c4-p3-q05",
+      "optionKey": "A",
+      "set": {
+        "note": "最大面与外框形状不一致，未延续同形",
+        "noteTone": "negative"
+      }
+    },
+    {
+      "op": "updateOption",
+      "blockId": "tuxing-c4-p3-q05",
+      "optionKey": "B",
+      "set": {
+        "note": "最大面与外框不同形，不符合规律",
+        "noteTone": "negative"
+      }
+    },
+    {
+      "op": "updateOption",
+      "blockId": "tuxing-c4-p3-q05",
+      "optionKey": "C",
+      "set": {
+        "note": "正确：最大面与外框同为五边形，形状一致",
+        "noteTone": "positive"
+      }
+    },
+    {
+      "op": "updateOption",
+      "blockId": "tuxing-c4-p3-q05",
+      "optionKey": "D",
+      "set": {
+        "note": "最大面与外框形状不一致，不属同形",
+        "noteTone": "negative"
+      }
+    },
+    {
+      "op": "updateOption",
+      "blockId": "tuxing-c4-p3-q06",
+      "optionKey": "A",
+      "set": {
+        "note": "外框为五边形，不是传递来的平行四边形",
+        "noteTone": "negative"
+      }
+    },
+    {
+      "op": "updateOption",
+      "blockId": "tuxing-c4-p3-q06",
+      "optionKey": "B",
+      "set": {
+        "note": "外框为六边形，与平行四边形不符",
+        "noteTone": "negative"
+      }
+    },
+    {
+      "op": "updateOption",
+      "blockId": "tuxing-c4-p3-q06",
+      "optionKey": "C",
+      "set": {
+        "note": "正确：外框为平行四边形，接第五幅最小面",
+        "noteTone": "positive"
+      }
+    },
+    {
+      "op": "updateOption",
+      "blockId": "tuxing-c4-p3-q06",
+      "optionKey": "D",
+      "set": {
+        "note": "图形开放无封闭外框，无法承接传递",
+        "noteTone": "negative"
+      }
+    },
+    {
+      "op": "updateOption",
+      "blockId": "tuxing-c4-p3-q07",
+      "optionKey": "A",
+      "set": {
+        "note": "中面缺口偏在左上，画不出对称轴",
+        "noteTone": "negative"
+      }
+    },
+    {
+      "op": "updateOption",
+      "blockId": "tuxing-c4-p3-q07",
+      "optionKey": "B",
+      "set": {
+        "note": "中面为阶梯形，画不出对称轴，也不对称",
+        "noteTone": "negative"
+      }
+    },
+    {
+      "op": "updateOption",
+      "blockId": "tuxing-c4-p3-q07",
+      "optionKey": "C",
+      "set": {
+        "note": "正确：中面为轴对称的房形，位置也对应",
+        "noteTone": "positive"
+      }
+    },
+    {
+      "op": "updateOption",
+      "blockId": "tuxing-c4-p3-q07",
+      "optionKey": "D",
+      "set": {
+        "note": "中面底边为曲边且偏斜，无法对称",
+        "noteTone": "negative"
+      }
+    },
+    {
+      "op": "updateOption",
+      "blockId": "tuxing-c4-p3-q08",
+      "optionKey": "A",
+      "set": {
+        "note": "正确：最大面由直线边与弧线共同围成",
+        "noteTone": "positive"
+      }
+    },
+    {
+      "op": "updateOption",
+      "blockId": "tuxing-c4-p3-q08",
+      "optionKey": "B",
+      "set": {
+        "note": "最大面以纯曲线围成，缺少直线成分",
+        "noteTone": "negative"
+      }
+    },
+    {
+      "op": "updateOption",
+      "blockId": "tuxing-c4-p3-q08",
+      "optionKey": "C",
+      "set": {
+        "note": "最大面曲线为主，不是曲+直组合",
+        "noteTone": "negative"
+      }
+    },
+    {
+      "op": "updateOption",
+      "blockId": "tuxing-c4-p3-q08",
+      "optionKey": "D",
+      "set": {
+        "note": "最大面为纯圆，不含任何直线成分",
+        "noteTone": "negative"
+      }
+    },
+    {
+      "op": "updateOption",
+      "blockId": "tuxing-c4-p3-q09",
+      "optionKey": "A",
+      "set": {
+        "note": "正确：含3个形状相同的面，符合第二组",
+        "noteTone": "positive"
+      }
+    },
+    {
+      "op": "updateOption",
+      "blockId": "tuxing-c4-p3-q09",
+      "optionKey": "B",
+      "set": {
+        "note": "相同面不足3个，接不上第二组规律",
+        "noteTone": "negative"
+      }
+    },
+    {
+      "op": "updateOption",
+      "blockId": "tuxing-c4-p3-q09",
+      "optionKey": "C",
+      "set": {
+        "note": "相同面数量不是3个，与第二组不一致",
+        "noteTone": "negative"
+      }
+    },
+    {
+      "op": "updateOption",
+      "blockId": "tuxing-c4-p3-q09",
+      "optionKey": "D",
+      "set": {
+        "note": "相同面个数不符，第二组要求3个",
+        "noteTone": "negative"
+      }
+    }
+  ]
+}

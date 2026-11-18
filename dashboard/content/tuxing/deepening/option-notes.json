@@ -1,0 +1,2900 @@
+{
+  "tuxing-c1-p3-q01": {
+    "A": {
+      "note": "黑方块停在左下未动，黑点落在下中，两个元素都没接上",
+      "tone": "negative"
+    },
+    "B": {
+      "note": "黑方块仍在左下，黑点落在正中，位置整体错一格",
+      "tone": "negative"
+    },
+    "C": {
+      "note": "黑方块到中下、黑点到右上，逆时针步数正好接上第5幅",
+      "tone": "positive"
+    },
+    "D": {
+      "note": "黑方块到中下正确，但黑点落在左上，应在右上",
+      "tone": "negative"
+    }
+  },
+  "tuxing-c1-p3-q02": {
+    "A": {
+      "note": "两枚黑点沿外圈收拢，在第6幅重合于右下，只画一个点",
+      "tone": "positive"
+    },
+    "B": {
+      "note": "仍是两枚分离的黑点，没有落到右下重合位置",
+      "tone": "negative"
+    },
+    "C": {
+      "note": "单点落在左上，收拢方向反了，应到右下",
+      "tone": "negative"
+    },
+    "D": {
+      "note": "顶部并排两枚黑点，数量与重合后的单点不符",
+      "tone": "negative"
+    }
+  },
+  "tuxing-c1-p3-q03": {
+    "A": {
+      "note": "第2、3列黑块停在中行，没有按各列方向继续移动",
+      "tone": "negative"
+    },
+    "B": {
+      "note": "第1、4列方向相反，黑块落到第3、1行，列内位置不符",
+      "tone": "negative"
+    },
+    "C": {
+      "note": "四列黑块落在第1、3、3、1行，逐列续接上幅的移动方向",
+      "tone": "positive"
+    },
+    "D": {
+      "note": "黑块分布与第5幅完全相同，等于原地没有移动",
+      "tone": "negative"
+    }
+  },
+  "tuxing-c1-p3-q04": {
+    "A": {
+      "note": "两枚 X 位置对，但外圈星落在左下，应为左中",
+      "tone": "negative"
+    },
+    "B": {
+      "note": "X 落在右中、左下，外圈星与内部星也整体错位",
+      "tone": "negative"
+    },
+    "C": {
+      "note": "两枚 X 在左中、右中下，四颗外圈星与内部星位置全部接上",
+      "tone": "positive"
+    },
+    "D": {
+      "note": "X 在顶部中间和右下偏下，星的位置也随之错开",
+      "tone": "negative"
+    }
+  },
+  "tuxing-c1-p4-q01": {
+    "A": {
+      "note": "折线端点落在左下和右上，与第5幅的端点接不上",
+      "tone": "negative"
+    },
+    "B": {
+      "note": "两端点接上第5幅的上中、下中，折线整体平移后走向连续",
+      "tone": "positive"
+    },
+    "C": {
+      "note": "端点位置偏内，线条走向在第5幅之后断开",
+      "tone": "negative"
+    },
+    "D": {
+      "note": "折线挤在左侧，端点与第5幅不衔接，方向也不对",
+      "tone": "negative"
+    }
+  },
+  "tuxing-c1-p4-q02": {
+    "A": {
+      "note": "薄片三角形由朝右下转为朝右，直角顶点沿外圈继续走一格",
+      "tone": "positive"
+    },
+    "B": {
+      "note": "三角形过大且朝右，旋转角度与第5幅差了一步",
+      "tone": "negative"
+    },
+    "C": {
+      "note": "薄片方向朝右上，与继续旋转的方向相反",
+      "tone": "negative"
+    },
+    "D": {
+      "note": "三角形过大、斜边朝下，旋转已经过了头",
+      "tone": "negative"
+    }
+  },
+  "tuxing-c1-p4-q03": {
+    "A": {
+      "note": "上半八个位置按蛇形循环左移一格，正好接上第2幅的排列",
+      "tone": "positive"
+    },
+    "B": {
+      "note": "下半与正确项相同，但上半黑点没有按蛇形顺序左移",
+      "tone": "negative"
+    },
+    "C": {
+      "note": "上半黑点排列不是循环左移一格的结果，位置接不上",
+      "tone": "negative"
+    },
+    "D": {
+      "note": "上半黑点位置错乱，蛇形左移后应到的格子对不上",
+      "tone": "negative"
+    }
+  },
+  "tuxing-c1-p5-q01": {
+    "A": {
+      "note": "外圈黑点逆时针走固定步数，内部黑点落到中列，内外同时接上",
+      "tone": "positive"
+    },
+    "B": {
+      "note": "外圈黑点位置差一格，内部黑点也没有落到中列",
+      "tone": "negative"
+    },
+    "C": {
+      "note": "内部黑点方向相反，外圈与内圈至少一处对不上",
+      "tone": "negative"
+    },
+    "D": {
+      "note": "外圈黑点步数与内部落点都对不上推演",
+      "tone": "negative"
+    }
+  },
+  "tuxing-c1-p5-q02": {
+    "A": {
+      "note": "内圈黑三角逆时针进一格、外圈顺时针进一格，两圈同时接上",
+      "tone": "positive"
+    },
+    "B": {
+      "note": "内圈黑三角方向相反或步数不对，内外圈配合断开",
+      "tone": "negative"
+    },
+    "C": {
+      "note": "外圈黑三角步数不对，与内圈的前进节奏不一致",
+      "tone": "negative"
+    },
+    "D": {
+      "note": "内外圈黑三角至少一处方向或步数与推演不符",
+      "tone": "negative"
+    }
+  },
+  "tuxing-c1-p5-q03": {
+    "A": {
+      "note": "灰点仍沿水平线排开，没有在边界折向相邻斜线",
+      "tone": "negative"
+    },
+    "B": {
+      "note": "灰点沿左上至右下斜线走到边界后折向中下，接上第5幅",
+      "tone": "positive"
+    },
+    "C": {
+      "note": "灰点斜线方向与第5幅不衔接，整体偏右一格",
+      "tone": "negative"
+    },
+    "D": {
+      "note": "灰点未按斜线折返，分布与继续移动的结果不符",
+      "tone": "negative"
+    }
+  },
+  "tuxing-c1-p5-q04": {
+    "A": {
+      "note": "最长虚线沿外框向下折，内层短线同步转向，开口接上第5幅",
+      "tone": "positive"
+    },
+    "B": {
+      "note": "外框缺口与内层短线的开口方向对不上，未接上第5幅",
+      "tone": "negative"
+    },
+    "C": {
+      "note": "外框多出一段线，缺口位置与下一步推演不符",
+      "tone": "negative"
+    },
+    "D": {
+      "note": "内层小框闭合，外层缺口未按外框继续下移",
+      "tone": "negative"
+    }
+  },
+  "tuxing-c1-p5-q05": {
+    "A": {
+      "note": "最长定位线仍在左上，其余短线依次向右下排，顺序与第5幅一致",
+      "tone": "positive"
+    },
+    "B": {
+      "note": "短线相对定位线的顺序反了，没有保持向右下排列",
+      "tone": "negative"
+    },
+    "C": {
+      "note": "定位线与短线数量接不上第5幅，排列顺序也断开",
+      "tone": "negative"
+    },
+    "D": {
+      "note": "三条短线方向互换，与第5幅的相对位置不符",
+      "tone": "negative"
+    }
+  },
+  "tuxing-c1-p6-q01": {
+    "A": {
+      "note": "半圆仍在左侧，只转到180度，比应转角度少90度",
+      "tone": "negative"
+    },
+    "B": {
+      "note": "半圆转到下方，两条斜线交于上边中点，与前两幅成顺时针90度",
+      "tone": "positive"
+    },
+    "C": {
+      "note": "半圆朝右上，旋转方向反了，角度也不对",
+      "tone": "negative"
+    },
+    "D": {
+      "note": "半圆朝上、斜线交于下边，已经转过头",
+      "tone": "negative"
+    }
+  },
+  "tuxing-c1-p6-q02": {
+    "A": {
+      "note": "螺旋逆时针转90度，开口移到左上，四枚箭头朝向同时接上",
+      "tone": "positive"
+    },
+    "B": {
+      "note": "箭头转了但开口仍留在右上，位置差一格",
+      "tone": "negative"
+    },
+    "C": {
+      "note": "开口方向与箭头朝向相反，旋转方向不对",
+      "tone": "negative"
+    },
+    "D": {
+      "note": "螺旋多转90度，开口落到右下，与推演不符",
+      "tone": "negative"
+    }
+  },
+  "tuxing-c1-p6-q03": {
+    "A": {
+      "note": "卷边在右侧，与序列下一步应回到左侧不符",
+      "tone": "negative"
+    },
+    "B": {
+      "note": "卷边在左但小结落在右下，三圆环方向也相反",
+      "tone": "negative"
+    },
+    "C": {
+      "note": "小结在左上，三圆环交叠方向与正确项相反",
+      "tone": "negative"
+    },
+    "D": {
+      "note": "卷边回到左侧、小结朝右上，三圆环交叠方向与翻转序列接上",
+      "tone": "positive"
+    }
+  },
+  "tuxing-c1-p7-q01": {
+    "A": {
+      "note": "四个小圆按相邻两幅的位移各走一格，A 的四点与第5幅逐点对应",
+      "tone": "positive"
+    },
+    "B": {
+      "note": "三个圆挤在中心，只有右下一点接上，其余位置乱了",
+      "tone": "negative"
+    },
+    "C": {
+      "note": "两个圆并排在下边，左上和右上的点没有接上",
+      "tone": "negative"
+    },
+    "D": {
+      "note": "左列上下两点挨在一起，位移多走了一步",
+      "tone": "negative"
+    }
+  },
+  "tuxing-c1-p7-q02": {
+    "A": {
+      "note": "不动的黑块保持不变，只把第4到5幅翻转的那组格子再翻一次",
+      "tone": "positive"
+    },
+    "B": {
+      "note": "锚点黑块也变了，翻转的格子多于前一步",
+      "tone": "negative"
+    },
+    "C": {
+      "note": "该翻的格子没翻，黑块分布与继续翻转不符",
+      "tone": "negative"
+    },
+    "D": {
+      "note": "多翻了旁边格子，黑白互换范围被扩大",
+      "tone": "negative"
+    }
+  },
+  "tuxing-c2-p2-q01": {
+    "A": {
+      "note": "U 形框内左右两组图形直接叠加，四个黑三角都在且位置重合",
+      "tone": "positive"
+    },
+    "B": {
+      "note": "中间两枚三角挤在一起，叠加位置错开",
+      "tone": "negative"
+    },
+    "C": {
+      "note": "黑色连成一片，两个图形被填实、少了一组",
+      "tone": "negative"
+    },
+    "D": {
+      "note": "叠加后多出实心块，白三角被黑色盖住",
+      "tone": "negative"
+    }
+  },
+  "tuxing-c2-p2-q02": {
+    "A": {
+      "note": "留下四个分离的黑六边形，把不同部分也保留了",
+      "tone": "negative"
+    },
+    "B": {
+      "note": "黑六边形围成一圈，重合位置判断错，留下过多",
+      "tone": "negative"
+    },
+    "C": {
+      "note": "分散的黑六边形都留下，没有做求同删减",
+      "tone": "negative"
+    },
+    "D": {
+      "note": "前两幅六边形只有中间一个位置重合，求同后只留这个六边形",
+      "tone": "positive"
+    }
+  },
+  "tuxing-c2-p2-q03": {
+    "A": {
+      "note": "方框与斜线保留，图2三角与图1重合部分删去，只留差异",
+      "tone": "positive"
+    },
+    "B": {
+      "note": "两条对角线都留下，重合的斜边没有删掉",
+      "tone": "negative"
+    },
+    "C": {
+      "note": "只留一个实心三角，方框和斜线被误删",
+      "tone": "negative"
+    },
+    "D": {
+      "note": "黑三角方向保留反了，斜线位置与求异结果不符",
+      "tone": "negative"
+    }
+  },
+  "tuxing-c2-p3-q01": {
+    "A": {
+      "note": "删去与图1共有的竖线，留下横线和两条斜线，外框圆加方",
+      "tone": "positive"
+    },
+    "B": {
+      "note": "竖线没有删掉，十字中的竖线仍保留",
+      "tone": "negative"
+    },
+    "C": {
+      "note": "横线被删、竖线留下，求异方向正好反了",
+      "tone": "negative"
+    },
+    "D": {
+      "note": "竖线仍在且斜线只留一条，线条组合不对",
+      "tone": "negative"
+    }
+  },
+  "tuxing-c2-p3-q02": {
+    "A": {
+      "note": "留下四个圆点，把相同位置的点当成不同点保留",
+      "tone": "negative"
+    },
+    "B": {
+      "note": "留下十字线，把本应删去的共用线保留下来",
+      "tone": "negative"
+    },
+    "C": {
+      "note": "线和点都留着，求同与求异两步都没做对",
+      "tone": "negative"
+    },
+    "D": {
+      "note": "线条无重合、五点位置全同，求同求异后只剩外圆",
+      "tone": "positive"
+    }
+  },
+  "tuxing-c2-p3-q03": {
+    "A": {
+      "note": "把图1的竖向移动还原，中心小圆加左右短线就是基准形",
+      "tone": "positive"
+    },
+    "B": {
+      "note": "还原后成了四向连线，圆点和短线数量都多",
+      "tone": "negative"
+    },
+    "C": {
+      "note": "三个白圆排成横链，端点圆没有还原成一个",
+      "tone": "negative"
+    },
+    "D": {
+      "note": "仍是竖向三圆链，图1的移动方向没有还原",
+      "tone": "negative"
+    }
+  },
+  "tuxing-c2-p3-q04": {
+    "A": {
+      "note": "方框对，但多留了一条对角线，结果变成 X",
+      "tone": "negative"
+    },
+    "B": {
+      "note": "外框仍是菱形，没有还原成方框，方向也不对",
+      "tone": "negative"
+    },
+    "C": {
+      "note": "圆与方框叠加，只保留一条对角线，方向与图1还原一致",
+      "tone": "positive"
+    },
+    "D": {
+      "note": "对角线方向与图1相反，旋转还原反了",
+      "tone": "negative"
+    }
+  },
+  "tuxing-c2-p3-q05": {
+    "A": {
+      "note": "菱形封闭，折线缺了与斜边相接的一段",
+      "tone": "negative"
+    },
+    "B": {
+      "note": "只剩开口折线，菱形被拆开、少一条边",
+      "tone": "negative"
+    },
+    "C": {
+      "note": "菱形与折线拼合，图1的尖角和图2的斜边都保留",
+      "tone": "positive"
+    },
+    "D": {
+      "note": "折线开口朝下，菱形与图2斜边没有接上",
+      "tone": "negative"
+    }
+  },
+  "tuxing-c2-p4-q01": {
+    "A": {
+      "note": "同色为黑、异色为白：第一行全黑，第二行中间两格变黑",
+      "tone": "positive"
+    },
+    "B": {
+      "note": "第一行把同色格算成白，黑块分布正好反过来",
+      "tone": "negative"
+    },
+    "C": {
+      "note": "第二行两端应白，却按异色变黑处理了",
+      "tone": "negative"
+    },
+    "D": {
+      "note": "没有套用运算表，黑白格位置与原图混淆",
+      "tone": "negative"
+    }
+  },
+  "tuxing-c2-p4-q02": {
+    "A": {
+      "note": "黑块连成一竖条，逐格运算的结果对不上",
+      "tone": "negative"
+    },
+    "B": {
+      "note": "右侧竖条多黑一格，颜色运算套错",
+      "tone": "negative"
+    },
+    "C": {
+      "note": "按第一行求出的同色异色表逐格套用，关键格黑白对上",
+      "tone": "positive"
+    },
+    "D": {
+      "note": "屋顶与两侧都反色，运算表用反了",
+      "tone": "negative"
+    }
+  },
+  "tuxing-c2-p4-q03": {
+    "A": {
+      "note": "灰加灰得白、白加白得灰、灰加白得斜线，逐格套表后吻合",
+      "tone": "positive"
+    },
+    "B": {
+      "note": "斜线格位置错，灰加白被算成了白",
+      "tone": "negative"
+    },
+    "C": {
+      "note": "灰格和斜线格互换，运算表用反了",
+      "tone": "negative"
+    },
+    "D": {
+      "note": "只剩灰白格，漏掉灰加白产生的斜线",
+      "tone": "negative"
+    }
+  },
+  "tuxing-c2-p4-q04": {
+    "A": {
+      "note": "灰色格整体下移，灰加白的对应位置算反",
+      "tone": "negative"
+    },
+    "B": {
+      "note": "灰色格落在上方，灰加白的对应位置算错",
+      "tone": "negative"
+    },
+    "C": {
+      "note": "按左侧灰白运算表逐格套用，灰格落点与第2幅逐格对应",
+      "tone": "positive"
+    },
+    "D": {
+      "note": "右侧竖列多出灰格，逐格运算少算了一格",
+      "tone": "negative"
+    }
+  },
+  "tuxing-c2-p4-q05": {
+    "A": {
+      "note": "交叉纹多留一格，灰加斜线被算成交叉",
+      "tone": "negative"
+    },
+    "B": {
+      "note": "中间斜线格方向反了，白格位置也不对",
+      "tone": "negative"
+    },
+    "C": {
+      "note": "条纹整体少一格灰，运算结果缺项",
+      "tone": "negative"
+    },
+    "D": {
+      "note": "由上方相邻两条逐格套运算表，交叉纹与灰格分布正好对上",
+      "tone": "positive"
+    }
+  },
+  "tuxing-c2-p5-q01": {
+    "A": {
+      "note": "标记点落在三角形底边中点，引出三条线，接上3、4交替的下一步",
+      "tone": "positive"
+    },
+    "B": {
+      "note": "标记点引出五条线，数量超出序列的下一步",
+      "tone": "negative"
+    },
+    "C": {
+      "note": "标记点位置和引线数量都与下一步推演不符",
+      "tone": "negative"
+    },
+    "D": {
+      "note": "两个标记点上下排列，与标记点的移动规律不符",
+      "tone": "negative"
+    }
+  },
+  "tuxing-c2-p5-q02": {
+    "A": {
+      "note": "小圆落在内层短线末端，不在最长线上",
+      "tone": "negative"
+    },
+    "B": {
+      "note": "小圆回到最长线的中段，沿顺时针巡线再进一段，接上第5幅",
+      "tone": "positive"
+    },
+    "C": {
+      "note": "小圆停在左侧外框端点，线长关系不符",
+      "tone": "negative"
+    },
+    "D": {
+      "note": "小圆落在最内层圈的末端，与最长线差两圈",
+      "tone": "negative"
+    }
+  },
+  "tuxing-c2-p5-q03": {
+    "A": {
+      "note": "①③⑤都标最大角、②④⑥都标最小角，两类各归各",
+      "tone": "positive"
+    },
+    "B": {
+      "note": "③标最大角、④标最小角，却被分进同一组",
+      "tone": "negative"
+    },
+    "C": {
+      "note": "②标最小角、③标最大角，同组标准不一致",
+      "tone": "negative"
+    },
+    "D": {
+      "note": "④标最小角，混进①⑤最大角一组，分类错位",
+      "tone": "negative"
+    }
+  },
+  "tuxing-c2-p5-q04": {
+    "A": {
+      "note": "第三行缺三角标记，且三角应落在最小面，A 的位置吻合",
+      "tone": "positive"
+    },
+    "B": {
+      "note": "三角落在左侧最大面，标记与面的大小对应反了",
+      "tone": "negative"
+    },
+    "C": {
+      "note": "标记是方块，第三列应按方、圆、三角轮换",
+      "tone": "negative"
+    },
+    "D": {
+      "note": "方块落在小面内，标记形状和面大小都不对",
+      "tone": "negative"
+    }
+  },
+  "tuxing-c2-p5-q05": {
+    "A": {
+      "note": "②的连线不穿过内部，被分进①⑥一组，标准不一致",
+      "tone": "negative"
+    },
+    "B": {
+      "note": "④的连线不穿过内部，与①③混为一组",
+      "tone": "negative"
+    },
+    "C": {
+      "note": "①③⑥两点连线穿过图形内部，②④⑤连线在同侧，分组清楚",
+      "tone": "positive"
+    },
+    "D": {
+      "note": "④的连线在图形一侧，与①⑥分到一起，分组错位",
+      "tone": "negative"
+    }
+  },
+  "tuxing-c2-p5-q06": {
+    "A": {
+      "note": "③的连线与图形边相交，却被和①②⑥放在一组",
+      "tone": "negative"
+    },
+    "B": {
+      "note": "⑤没有与连线平行的边，与①③同组不成立",
+      "tone": "negative"
+    },
+    "C": {
+      "note": "①②⑥的两点连线与图形某条边平行，③④⑤与边相交",
+      "tone": "positive"
+    },
+    "D": {
+      "note": "④的连线与图形边相交，分进①⑥一组错误",
+      "tone": "negative"
+    }
+  },
+  "tuxing-c3-p2-q01": {
+    "A": {
+      "note": "①兼具中心对称，②③仅轴对称，组内特征不统一",
+      "tone": "negative"
+    },
+    "B": {
+      "note": "①④为中心对称，③仅轴对称，同组标准不一致",
+      "tone": "negative"
+    },
+    "C": {
+      "note": "正确：①④⑤轴对称兼中心对称，②③⑥仅轴对称",
+      "tone": "positive"
+    },
+    "D": {
+      "note": "①为中心对称，②⑥仅轴对称，两组划分混乱",
+      "tone": "negative"
+    }
+  },
+  "tuxing-c3-p2-q02": {
+    "A": {
+      "note": "只有1个能去线成轴对称，漏数了①③⑤中的两个",
+      "tone": "negative"
+    },
+    "B": {
+      "note": "得2个，①③⑤中仍少算一个，未满3个",
+      "tone": "negative"
+    },
+    "C": {
+      "note": "正确：①③⑤各去一条多余线后均可轴对称，共3个",
+      "tone": "positive"
+    },
+    "D": {
+      "note": "得4个，②④去线后仍不对称，多算了一个",
+      "tone": "negative"
+    }
+  },
+  "tuxing-c3-p2-q03": {
+    "A": {
+      "note": "④可轴对称，⑤⑥因阴影缺口不对称，组内不齐",
+      "tone": "negative"
+    },
+    "B": {
+      "note": "①整体不对称，与②③的轴对称不能同组",
+      "tone": "negative"
+    },
+    "C": {
+      "note": "正确：②③④填充后整体轴对称，①⑤⑥阴影破坏对称",
+      "tone": "positive"
+    },
+    "D": {
+      "note": "③可轴对称，①⑤不能，两组标准混乱",
+      "tone": "negative"
+    }
+  },
+  "tuxing-c3-p2-q04": {
+    "A": {
+      "note": "右下黑格在左上无对应，沿对角线不配对",
+      "tone": "negative"
+    },
+    "B": {
+      "note": "左下黑格缺对角对应，黑格配对不完整",
+      "tone": "negative"
+    },
+    "C": {
+      "note": "底角两阴影在顶角无对应，破坏整体对称",
+      "tone": "negative"
+    },
+    "D": {
+      "note": "正确：黑格沿对角线成对，中心阴影落在轴上",
+      "tone": "positive"
+    }
+  },
+  "tuxing-c3-p2-q05": {
+    "A": {
+      "note": "正确：单轴，轴向接第五幅后顺时针转45°",
+      "tone": "positive"
+    },
+    "B": {
+      "note": "只有一条轴，但轴向与45°递推结果不符",
+      "tone": "negative"
+    },
+    "C": {
+      "note": "横竖线组成网格，对称轴不止一条",
+      "tone": "negative"
+    },
+    "D": {
+      "note": "两个交叉呈中心对称，无唯一对称轴",
+      "tone": "negative"
+    }
+  },
+  "tuxing-c3-p2-q06": {
+    "A": {
+      "note": "④为3轴，②为4轴，两组轴数都不统一",
+      "tone": "negative"
+    },
+    "B": {
+      "note": "③⑤为4轴，与3轴的①混在一组",
+      "tone": "negative"
+    },
+    "C": {
+      "note": "正确：①④⑥各3条对称轴，②③⑤各4条",
+      "tone": "positive"
+    },
+    "D": {
+      "note": "⑤为4轴，却与3轴的①⑥同在一组",
+      "tone": "negative"
+    }
+  },
+  "tuxing-c3-p2-q07": {
+    "A": {
+      "note": "竖轴与箭杆线重合，属①③⑤一类，非问号类型",
+      "tone": "negative"
+    },
+    "B": {
+      "note": "斜置四边形无对称轴，接不上序列",
+      "tone": "negative"
+    },
+    "C": {
+      "note": "正确：等腰梯形仅一竖轴，轴过交点不压线",
+      "tone": "positive"
+    },
+    "D": {
+      "note": "十字线与对称轴重合，属①③⑤一类",
+      "tone": "negative"
+    }
+  },
+  "tuxing-c3-p2-q08": {
+    "A": {
+      "note": "正确：竖轴依次穿过6个面，接续1至5的递增",
+      "tone": "positive"
+    },
+    "B": {
+      "note": "两图形分离，无统一对称轴，穿面数不足",
+      "tone": "negative"
+    },
+    "C": {
+      "note": "叠放矩形无整体对称轴，轴穿面数不足",
+      "tone": "negative"
+    },
+    "D": {
+      "note": "拱形内三角形与椭圆错位，轴穿面不足6",
+      "tone": "negative"
+    }
+  },
+  "tuxing-c3-p2-q09": {
+    "A": {
+      "note": "③轴过2个点，与①④的0点不同组",
+      "tone": "negative"
+    },
+    "B": {
+      "note": "②⑥轴过2点，与①的0点混在一组",
+      "tone": "negative"
+    },
+    "C": {
+      "note": "正确：①④⑤轴不过顶点，②③⑥轴恰过2点",
+      "tone": "positive"
+    },
+    "D": {
+      "note": "⑥轴过2点，却与①④的0点同组",
+      "tone": "negative"
+    }
+  },
+  "tuxing-c3-p2-q10": {
+    "A": {
+      "note": "拆分后一笔画部分的对称属性与题干不符，见解析",
+      "tone": "neutral"
+    },
+    "B": {
+      "note": "正确：一笔画部分中心对称，另一部分轴对称",
+      "tone": "positive"
+    },
+    "C": {
+      "note": "本项两部分的一笔画与对称属性不符，具体见解析",
+      "tone": "neutral"
+    },
+    "D": {
+      "note": "本项拆分关系与题干规律不符，具体差异以解析为准",
+      "tone": "neutral"
+    }
+  },
+  "tuxing-c3-p2-q11": {
+    "A": {
+      "note": "内图双向箭头自身轴对称，不是纯中心对称",
+      "tone": "negative"
+    },
+    "B": {
+      "note": "外框轴对称，内部两矩形组合非中心对称",
+      "tone": "negative"
+    },
+    "C": {
+      "note": "内部曲线非中心对称，仅外框满足轴对称",
+      "tone": "negative"
+    },
+    "D": {
+      "note": "正确：梯形外框轴对称，内部旋转图形中心对称",
+      "tone": "positive"
+    }
+  },
+  "tuxing-c3-p2-q12": {
+    "A": {
+      "note": "两图形对称轴平行，未形成垂直关系",
+      "tone": "negative"
+    },
+    "B": {
+      "note": "两图形对称轴互相平行，不是垂直",
+      "tone": "negative"
+    },
+    "C": {
+      "note": "两轴平行，未构成题干要求的垂直",
+      "tone": "negative"
+    },
+    "D": {
+      "note": "正确：箭头横轴与梯形竖轴互相垂直",
+      "tone": "positive"
+    }
+  },
+  "tuxing-c3-p3-q01": {
+    "A": {
+      "note": "两个椭圆叠加，纯曲线，缺直线成分",
+      "tone": "negative"
+    },
+    "B": {
+      "note": "正确：外圆曲线加内部斜直线，曲直组合",
+      "tone": "positive"
+    },
+    "C": {
+      "note": "房形轮廓全为直线，属①③⑤纯直线类",
+      "tone": "negative"
+    },
+    "D": {
+      "note": "同心圆全为曲线，未接曲+直类型",
+      "tone": "negative"
+    }
+  },
+  "tuxing-c3-p3-q02": {
+    "A": {
+      "note": "③为纯直线，与①②的曲直组合不同组",
+      "tone": "negative"
+    },
+    "B": {
+      "note": "①含曲线，与③④的纯直线不统一",
+      "tone": "negative"
+    },
+    "C": {
+      "note": "②⑥含曲线，与④⑤的纯直线混组",
+      "tone": "negative"
+    },
+    "D": {
+      "note": "正确：①②⑥曲线+直线，③④⑤纯直线",
+      "tone": "positive"
+    }
+  },
+  "tuxing-c3-p3-q03": {
+    "A": {
+      "note": "击剑图形全为直线，属纯直线，不符第三列",
+      "tone": "negative"
+    },
+    "B": {
+      "note": "排球纹理全为曲线，缺少直线成分",
+      "tone": "negative"
+    },
+    "C": {
+      "note": "靶心为同心圆纯曲线，没有直线成分",
+      "tone": "negative"
+    },
+    "D": {
+      "note": "正确：羽毛曲线加球头直线，曲直结合",
+      "tone": "positive"
+    }
+  },
+  "tuxing-c3-p3-q04": {
+    "A": {
+      "note": "正确：松树轮廓首尾闭合，无缺口，全封闭",
+      "tone": "positive"
+    },
+    "B": {
+      "note": "心电图折线两端开放，有明显缺口",
+      "tone": "negative"
+    },
+    "C": {
+      "note": "回形针端头未连接，整体轮廓不闭合",
+      "tone": "negative"
+    },
+    "D": {
+      "note": "锯齿折线全开放，没有形成封闭区域",
+      "tone": "negative"
+    }
+  },
+  "tuxing-c4-p2-q01": {
+    "A": {
+      "note": "只有3个面，未接续3、4、5、6的递增",
+      "tone": "negative"
+    },
+    "B": {
+      "note": "面数为5个，比应有的7个少2个",
+      "tone": "negative"
+    },
+    "C": {
+      "note": "面数为6，停在上一项，未再增1",
+      "tone": "negative"
+    },
+    "D": {
+      "note": "正确：线条围出7个面，符合面数递增",
+      "tone": "positive"
+    }
+  },
+  "tuxing-c4-p2-q02": {
+    "A": {
+      "note": "O、A各1个面，共2个面，不足3个",
+      "tone": "negative"
+    },
+    "B": {
+      "note": "正确：B有2个面、A有1个面，共3面",
+      "tone": "positive"
+    },
+    "C": {
+      "note": "T、I无面，只有P的1个面，数量不足",
+      "tone": "negative"
+    },
+    "D": {
+      "note": "L、M无面，只有A的1个面，数量不足",
+      "tone": "negative"
+    }
+  },
+  "tuxing-c4-p2-q03": {
+    "A": {
+      "note": "投影7个面，未达到应有的10面",
+      "tone": "negative"
+    },
+    "B": {
+      "note": "投影8个面，与第三幅相同，未递增",
+      "tone": "negative"
+    },
+    "C": {
+      "note": "正确：按平面投影数共10个面，符合+2递增",
+      "tone": "positive"
+    },
+    "D": {
+      "note": "面数过多，明显超出应有的10面",
+      "tone": "negative"
+    }
+  },
+  "tuxing-c4-p3-q01": {
+    "A": {
+      "note": "含圆形窗面，不符合全四边形规律",
+      "tone": "negative"
+    },
+    "B": {
+      "note": "被分成4个三角形面，出现非四边形",
+      "tone": "negative"
+    },
+    "C": {
+      "note": "正确：四个面均为四边形，每面同形",
+      "tone": "positive"
+    },
+    "D": {
+      "note": "出现六边形面，不符合全四边形规律",
+      "tone": "negative"
+    }
+  },
+  "tuxing-c4-p3-q02": {
+    "A": {
+      "note": "正确：①②④三角比四边多1，③⑤⑥反之",
+      "tone": "positive"
+    },
+    "B": {
+      "note": "③⑤⑥为四边形多1，与①的三角多1混组",
+      "tone": "negative"
+    },
+    "C": {
+      "note": "⑥为四边形多1，与①②的三角多1不同",
+      "tone": "negative"
+    },
+    "D": {
+      "note": "⑥与②③同属四边形多1，组内标准混",
+      "tone": "negative"
+    }
+  },
+  "tuxing-c4-p3-q03": {
+    "A": {
+      "note": "三角形为4个，停在上一项，未到5",
+      "tone": "negative"
+    },
+    "B": {
+      "note": "正确：共5个三角形，接续0至4的递增",
+      "tone": "positive"
+    },
+    "C": {
+      "note": "三角形为3个，数量出现倒退，未达5",
+      "tone": "negative"
+    },
+    "D": {
+      "note": "三角形为6个，比应有的5个多1个",
+      "tone": "negative"
+    }
+  },
+  "tuxing-c4-p3-q04": {
+    "A": {
+      "note": "最大面为五边形，不是三角形，形状不符",
+      "tone": "negative"
+    },
+    "B": {
+      "note": "正确：最大面是三角形，与题干一致",
+      "tone": "positive"
+    },
+    "C": {
+      "note": "最大面为四边形，不是题干要求的三角形",
+      "tone": "negative"
+    },
+    "D": {
+      "note": "最大面为四边形，与题干三角形不符",
+      "tone": "negative"
+    }
+  },
+  "tuxing-c4-p3-q05": {
+    "A": {
+      "note": "最大面与外框形状不一致，未延续同形",
+      "tone": "negative"
+    },
+    "B": {
+      "note": "最大面与外框不同形，不符合规律",
+      "tone": "negative"
+    },
+    "C": {
+      "note": "正确：最大面与外框同为五边形，形状一致",
+      "tone": "positive"
+    },
+    "D": {
+      "note": "最大面与外框形状不一致，不属同形",
+      "tone": "negative"
+    }
+  },
+  "tuxing-c4-p3-q06": {
+    "A": {
+      "note": "外框为五边形，不是传递来的平行四边形",
+      "tone": "negative"
+    },
+    "B": {
+      "note": "外框为六边形，与平行四边形不符",
+      "tone": "negative"
+    },
+    "C": {
+      "note": "正确：外框为平行四边形，接第五幅最小面",
+      "tone": "positive"
+    },
+    "D": {
+      "note": "图形开放无封闭外框，无法承接传递",
+      "tone": "negative"
+    }
+  },
+  "tuxing-c4-p3-q07": {
+    "A": {
+      "note": "中面缺口偏在左上，画不出对称轴",
+      "tone": "negative"
+    },
+    "B": {
+      "note": "中面为阶梯形，画不出对称轴，也不对称",
+      "tone": "negative"
+    },
+    "C": {
+      "note": "正确：中面为轴对称的房形，位置也对应",
+      "tone": "positive"
+    },
+    "D": {
+      "note": "中面底边为曲边且偏斜，无法对称",
+      "tone": "negative"
+    }
+  },
+  "tuxing-c4-p3-q08": {
+    "A": {
+      "note": "正确：最大面由直线边与弧线共同围成",
+      "tone": "positive"
+    },
+    "B": {
+      "note": "最大面以纯曲线围成，缺少直线成分",
+      "tone": "negative"
+    },
+    "C": {
+      "note": "最大面曲线为主，不是曲+直组合",
+      "tone": "negative"
+    },
+    "D": {
+      "note": "最大面为纯圆，不含任何直线成分",
+      "tone": "negative"
+    }
+  },
+  "tuxing-c4-p3-q09": {
+    "A": {
+      "note": "正确：含3个形状相同的面，符合第二组",
+      "tone": "positive"
+    },
+    "B": {
+      "note": "相同面不足3个，接不上第二组规律",
+      "tone": "negative"
+    },
+    "C": {
+      "note": "相同面数量不是3个，与第二组不一致",
+      "tone": "negative"
+    },
+    "D": {
+      "note": "相同面个数不符，第二组要求3个",
+      "tone": "negative"
+    }
+  },
+  "tuxing-c4-p4-q01": {
+    "A": {
+      "note": "⑤为两笔画，却与③④的一笔画同组",
+      "tone": "negative"
+    },
+    "B": {
+      "note": "①为两笔画，与②③的一笔画混组",
+      "tone": "negative"
+    },
+    "C": {
+      "note": "正确：①⑤⑥两笔画，②③④一笔画",
+      "tone": "positive"
+    },
+    "D": {
+      "note": "⑤为两笔画，与④的一笔画不同组",
+      "tone": "negative"
+    }
+  },
+  "tuxing-c4-p4-q02": {
+    "A": {
+      "note": "⑤为两笔画，与③④的一笔画混组",
+      "tone": "negative"
+    },
+    "B": {
+      "note": "正确：①②⑤有2奇点，③④⑥为0奇点",
+      "tone": "positive"
+    },
+    "C": {
+      "note": "⑥为一笔画，与②⑤的两笔画混组",
+      "tone": "negative"
+    },
+    "D": {
+      "note": "④为一笔画，与①②的两笔画混组",
+      "tone": "negative"
+    }
+  },
+  "tuxing-c4-p4-q03": {
+    "A": {
+      "note": "②为4奇点两笔画，与③④一笔画混组",
+      "tone": "negative"
+    },
+    "B": {
+      "note": "正确：①③④奇点0或2，②⑤⑥为4",
+      "tone": "positive"
+    },
+    "C": {
+      "note": "②为两笔画，与③⑤的一笔画混组",
+      "tone": "negative"
+    },
+    "D": {
+      "note": "②为两笔画，与④的一笔画不能同组",
+      "tone": "negative"
+    }
+  },
+  "tuxing-c4-p4-q04": {
+    "A": {
+      "note": "正确：①②③一笔画，④⑤⑥三笔画",
+      "tone": "positive"
+    },
+    "B": {
+      "note": "⑤为三笔画，与①②的一笔画混组",
+      "tone": "negative"
+    },
+    "C": {
+      "note": "⑥为三笔画，与①③的一笔画混组",
+      "tone": "negative"
+    },
+    "D": {
+      "note": "④为三笔画，与②的一笔画不能同组",
+      "tone": "negative"
+    }
+  },
+  "tuxing-c4-p5-q01": {
+    "A": {
+      "note": "本项与题干六图分组不匹配，具体以解析为准",
+      "tone": "neutral"
+    },
+    "B": {
+      "note": "本项与题干规律不符，具体差异以解析为准",
+      "tone": "neutral"
+    },
+    "C": {
+      "note": "本项与题干规律不符，具体差异以解析为准",
+      "tone": "neutral"
+    },
+    "D": {
+      "note": "正确：直线与圆只有1个交点，其余项为2或4个",
+      "tone": "positive"
+    }
+  },
+  "tuxing-c4-p5-q02": {
+    "A": {
+      "note": "⑤两圆无切点，与①③④的1个切点混组",
+      "tone": "negative"
+    },
+    "B": {
+      "note": "正确：①③④各有1切点，②⑤⑥无切点",
+      "tone": "positive"
+    },
+    "C": {
+      "note": "⑤无切点，与①②的1个切点混组",
+      "tone": "negative"
+    },
+    "D": {
+      "note": "④有1切点，与①②的无切点混组",
+      "tone": "negative"
+    }
+  },
+  "tuxing-c4-p5-q03": {
+    "A": {
+      "note": "框上点为4个，比正确项多出1个",
+      "tone": "negative"
+    },
+    "B": {
+      "note": "框上点为4个，与正确项的3个不符",
+      "tone": "negative"
+    },
+    "C": {
+      "note": "正确：内部线与外框仅3个框上点，四项中唯一",
+      "tone": "positive"
+    },
+    "D": {
+      "note": "框上点为4个，数量比正确项多1",
+      "tone": "negative"
+    }
+  },
+  "tuxing-c4-p5-q04": {
+    "A": {
+      "note": "框内点为3个，未接续1至5的递增",
+      "tone": "negative"
+    },
+    "B": {
+      "note": "框内点为4个，比应有的6少2个",
+      "tone": "negative"
+    },
+    "C": {
+      "note": "框内点为5个，停在上一项，未到6",
+      "tone": "negative"
+    },
+    "D": {
+      "note": "正确：框内共6个点，符合1到6的递增",
+      "tone": "positive"
+    }
+  },
+  "tuxing-c4-p5-q05": {
+    "A": {
+      "note": "曲直交点数为2个，未达到应有的3个",
+      "tone": "negative"
+    },
+    "B": {
+      "note": "半圆与直线只交2个点，不是3个",
+      "tone": "negative"
+    },
+    "C": {
+      "note": "曲直交点为2个，与恒定的3个不符",
+      "tone": "negative"
+    },
+    "D": {
+      "note": "正确：曲线与直线共有3个交点，符合规律",
+      "tone": "positive"
+    }
+  },
+  "tuxing-c4-p6-q01": {
+    "A": {
+      "note": "曲线与直线数量之差未降到−1，仍以直线占优，差值链条中断。",
+      "tone": "negative"
+    },
+    "B": {
+      "note": "直线明显多于曲线，差值没有继续递减到−1，与序列不符。",
+      "tone": "negative"
+    },
+    "C": {
+      "note": "曲线与直线数量接近相等，差值为0，未达到所需的−1。",
+      "tone": "negative"
+    },
+    "D": {
+      "note": "正确：曲线3条、直线2条，直线减曲线等于−1，延续差值递减。",
+      "tone": "positive"
+    }
+  },
+  "tuxing-c4-p6-q02": {
+    "A": {
+      "note": "正确：横线3条、竖线2条，横线比竖线多1，符合差值规律。",
+      "tone": "positive"
+    },
+    "B": {
+      "note": "横线比竖线多2条，差值不是1，未保持横线多1的关系。",
+      "tone": "negative"
+    },
+    "C": {
+      "note": "横线与竖线各1条，数量相等，不符合横线多1的规律。",
+      "tone": "negative"
+    },
+    "D": {
+      "note": "竖线4条多于横线3条，横竖关系与规律相反。",
+      "tone": "negative"
+    }
+  },
+  "tuxing-c4-p6-q03": {
+    "A": {
+      "note": "正确：黑线6条、白线7条，黑线比白线少1，符合第三组。",
+      "tone": "positive"
+    },
+    "B": {
+      "note": "黑白线数量关系不符，未呈现黑线比白线少1的差值。",
+      "tone": "negative"
+    },
+    "C": {
+      "note": "黑白线数量相等或黑线更多，与黑线少1的规律不符。",
+      "tone": "negative"
+    },
+    "D": {
+      "note": "黑白线数量差不是1，未落到第三组黑线少1的口径。",
+      "tone": "negative"
+    }
+  },
+  "tuxing-c4-p6-q04": {
+    "A": {
+      "note": "大框与小框的线数关系不符，不是大框比小框少1。",
+      "tone": "negative"
+    },
+    "B": {
+      "note": "大小框线数相等或大框更多，未延续大框少1的规律。",
+      "tone": "negative"
+    },
+    "C": {
+      "note": "正确：大框6条线、小框7条，大框比小框少1，符合第三组。",
+      "tone": "positive"
+    },
+    "D": {
+      "note": "大小框线数差不是1，未落到第三组大框少1的口径。",
+      "tone": "negative"
+    }
+  },
+  "tuxing-c4-p6-q05": {
+    "A": {
+      "note": "①与②③的平行线组数不同却同组，④又与⑤⑥混编。",
+      "tone": "negative"
+    },
+    "B": {
+      "note": "①与②⑤的组数不同却同组，③④又与⑥混编。",
+      "tone": "negative"
+    },
+    "C": {
+      "note": "正确：①⑤⑥各1组平行线，②③④各2组，分组与数量一致。",
+      "tone": "positive"
+    },
+    "D": {
+      "note": "①与③④的组数不同却同组，②⑤又与⑥混编。",
+      "tone": "negative"
+    }
+  },
+  "tuxing-c4-p7-q01": {
+    "A": {
+      "note": "正确：共5个黑点，与每行点数之和15推出的问号数一致。",
+      "tone": "positive"
+    },
+    "B": {
+      "note": "只有4个黑点，比问号处应有的5个少1个。",
+      "tone": "negative"
+    },
+    "C": {
+      "note": "共有6个黑点，比应有的5个多1个，行和不为15。",
+      "tone": "negative"
+    },
+    "D": {
+      "note": "共有7个黑点，数量超出，破坏了每行和为15。",
+      "tone": "negative"
+    }
+  },
+  "tuxing-c4-p7-q02": {
+    "A": {
+      "note": "把1种元素的①与2种元素的③⑤放在一组，种类标准被打乱。",
+      "tone": "negative"
+    },
+    "B": {
+      "note": "①②④中元素种类并不一致，1种与2种被混编。",
+      "tone": "negative"
+    },
+    "C": {
+      "note": "正确：①④⑥各含1种元素，②③⑤各含2种，分类标准统一。",
+      "tone": "positive"
+    },
+    "D": {
+      "note": "①⑥为1种、③为2种却同组，②⑤又与④混编，分类不符。",
+      "tone": "negative"
+    }
+  },
+  "tuxing-c4-p7-q03": {
+    "A": {
+      "note": "题干图与解析不一致，选项差异以解析为准。",
+      "tone": "neutral"
+    },
+    "B": {
+      "note": "题干图与解析不一致，无法按图核对，具体以解析为准。",
+      "tone": "neutral"
+    },
+    "C": {
+      "note": "正确：①④⑤满足圆−方=1，②③⑥满足方−圆=1，C 的分组与解析一致。",
+      "tone": "positive"
+    },
+    "D": {
+      "note": "选项图为空，无法核对，具体差异以解析为准。",
+      "tone": "neutral"
+    }
+  },
+  "tuxing-c4-p7-q04": {
+    "A": {
+      "note": "正确：7个白星，白星当量正好为7，接上第三行的5、6、7。",
+      "tone": "positive"
+    },
+    "B": {
+      "note": "只有2个白星，白星当量不足7，无法补齐第三行。",
+      "tone": "negative"
+    },
+    "C": {
+      "note": "2黑2白折合6个白星当量，仍比7少1。",
+      "tone": "negative"
+    },
+    "D": {
+      "note": "5个黑星折合10个白星当量，超出所需的7。",
+      "tone": "negative"
+    }
+  },
+  "tuxing-c4-p7-q05": {
+    "A": {
+      "note": "相同元素不足3个，黑色三角形与白色三角形还被混算。",
+      "tone": "negative"
+    },
+    "B": {
+      "note": "正确：含3个彼此相同的小五边形，符合每幅3个相同元素。",
+      "tone": "positive"
+    },
+    "C": {
+      "note": "五边形被分割成多块，没有3个相同的独立元素。",
+      "tone": "negative"
+    },
+    "D": {
+      "note": "只有2个小圆，相同元素数量不足3个。",
+      "tone": "negative"
+    }
+  },
+  "tuxing-c4-p7-q06": {
+    "A": {
+      "note": "圆有3个、三角形和平行四边形各1个，比例成了3:1:1。",
+      "tone": "negative"
+    },
+    "B": {
+      "note": "只有圆和三角形两种元素，缺平行四边形，种类不全。",
+      "tone": "negative"
+    },
+    "C": {
+      "note": "正确：圆2、三角形1、平行四边形2，数量比恰为2:2:1。",
+      "tone": "positive"
+    },
+    "D": {
+      "note": "三角形3个、圆与平行四边形各1个，比例是3:1:1。",
+      "tone": "negative"
+    }
+  },
+  "tuxing-c4-p7-q07": {
+    "A": {
+      "note": "正确：虚线内外各3个元素，且内外形状一一对应。",
+      "tone": "positive"
+    },
+    "B": {
+      "note": "内外各3个，但内外元素形状不同，对应关系不成立。",
+      "tone": "negative"
+    },
+    "C": {
+      "note": "圈内只有2个元素，圈外有4个，内外数量不相等。",
+      "tone": "negative"
+    },
+    "D": {
+      "note": "圈内2个、圈外4个，数量与形状都不对应。",
+      "tone": "negative"
+    }
+  },
+  "tuxing-c4-p8-q01": {
+    "A": {
+      "note": "把对角组的①④与相邻的②混编，分组标准不一致。",
+      "tone": "negative"
+    },
+    "B": {
+      "note": "正确：①③④相同元素在对角，②⑤⑥相同元素相邻。",
+      "tone": "positive"
+    },
+    "C": {
+      "note": "①③为对角、⑤为相邻却同组，②④⑥也被打乱。",
+      "tone": "negative"
+    },
+    "D": {
+      "note": "①④对角、⑥相邻却同组，②③⑤混编，分类不符。",
+      "tone": "negative"
+    }
+  },
+  "tuxing-c4-p8-q02": {
+    "A": {
+      "note": "♂只出现在后者，不是两图公共元素，应剔除。",
+      "tone": "negative"
+    },
+    "B": {
+      "note": "虽保留Λ与四角星，但顺序未按公共元素的逆序排列。",
+      "tone": "negative"
+    },
+    "C": {
+      "note": "正确：只保留相邻两图的公共元素Λ与四角星，且按逆序排列。",
+      "tone": "positive"
+    },
+    "D": {
+      "note": "#只属于前一图，且漏掉公共的Λ，元素不符。",
+      "tone": "negative"
+    }
+  },
+  "tuxing-c4-p8-q03": {
+    "A": {
+      "note": "左上放了箭头，十字落到右下，位置传递错误。",
+      "tone": "negative"
+    },
+    "B": {
+      "note": "左上不是十字、左下不是星，位置传递缺环。",
+      "tone": "negative"
+    },
+    "C": {
+      "note": "左上十字正确，但左下应是星，却放了平行四边形。",
+      "tone": "negative"
+    },
+    "D": {
+      "note": "正确：十字落在左上、星在左下，承接上幅右下与左上。",
+      "tone": "positive"
+    }
+  },
+  "tuxing-c4-p8-q04": {
+    "A": {
+      "note": "两个八边形内外相套，没有正方形这一公共元素。",
+      "tone": "negative"
+    },
+    "B": {
+      "note": "正确：正方形套正方形，保留与上一幅共有的正方形。",
+      "tone": "positive"
+    },
+    "C": {
+      "note": "圆内接三角形，缺少相邻图共有的正方形。",
+      "tone": "negative"
+    },
+    "D": {
+      "note": "箭头内含长方形，不是正方形，公共元素不符。",
+      "tone": "negative"
+    }
+  },
+  "tuxing-c4-p8-q05": {
+    "A": {
+      "note": "十字加菱形全是直线，属于第一行的纯直线属性。",
+      "tone": "negative"
+    },
+    "B": {
+      "note": "十字与折线都是直线，未进入第三行的混合属性。",
+      "tone": "negative"
+    },
+    "C": {
+      "note": "正确：曲线与直线混合，承接第三行的曲直属性。",
+      "tone": "positive"
+    },
+    "D": {
+      "note": "圆与弧线构成纯曲线图形，应归第二行而非第三行。",
+      "tone": "negative"
+    }
+  },
+  "tuxing-c4-p8-q06": {
+    "A": {
+      "note": "线条首尾相连成一体，只有1个部分。",
+      "tone": "negative"
+    },
+    "B": {
+      "note": "正确：钩状形与下方框分离，恰好由2个部分组成。",
+      "tone": "positive"
+    },
+    "C": {
+      "note": "外框加内部3根竖线，共4个部分，数量不符。",
+      "tone": "negative"
+    },
+    "D": {
+      "note": "椭圆与多条横线相交，部分数明显多于2。",
+      "tone": "negative"
+    }
+  },
+  "tuxing-c4-p9-q01": {
+    "A": {
+      "note": "①为2个直角、⑥为4个却同组，标准被破坏。",
+      "tone": "negative"
+    },
+    "B": {
+      "note": "①为2个直角，却与③⑥的4个同组，②⑤又与④混编。",
+      "tone": "negative"
+    },
+    "C": {
+      "note": "正确：①②⑤各2个直角，③④⑥各4个，分组吻合。",
+      "tone": "positive"
+    },
+    "D": {
+      "note": "①④⑥中2个与4个直角混在一起，分类不成立。",
+      "tone": "negative"
+    }
+  },
+  "tuxing-c4-p9-q02": {
+    "A": {
+      "note": "斜线分割出多组锐角，直角数不足6个。",
+      "tone": "negative"
+    },
+    "B": {
+      "note": "线条倾斜，直角数明显少于所需的6个。",
+      "tone": "negative"
+    },
+    "C": {
+      "note": "横竖线组合的直角数不足6，未延续递增。",
+      "tone": "negative"
+    },
+    "D": {
+      "note": "正确：直角数为6，接上1、2、3、4、5的递增序列。",
+      "tone": "positive"
+    }
+  },
+  "tuxing-c4-p9-q03": {
+    "A": {
+      "note": "横竖线形成8个直角，超过所需的6个。",
+      "tone": "negative"
+    },
+    "B": {
+      "note": "圆内方框只有4个直角，数量不足6。",
+      "tone": "negative"
+    },
+    "C": {
+      "note": "正确：底部2个直角加交叉处4个，合计6个直角。",
+      "tone": "positive"
+    },
+    "D": {
+      "note": "弧线与矩形组合约4个直角，未达到6个。",
+      "tone": "negative"
+    }
+  },
+  "tuxing-c5-p1-q01": {
+    "A": {
+      "note": "包含的①⑥与相交的②被放在同组，关系混杂。",
+      "tone": "negative"
+    },
+    "B": {
+      "note": "相交的④与包含的①③同组，分类标准不纯。",
+      "tone": "negative"
+    },
+    "C": {
+      "note": "正确：①③⑥为图形包含，②④⑤为边界相交，分组一致。",
+      "tone": "positive"
+    },
+    "D": {
+      "note": "④属相交却与①⑥同组，③属包含又与②⑤混编。",
+      "tone": "negative"
+    }
+  },
+  "tuxing-c5-p1-q02": {
+    "A": {
+      "note": "隔格的①③与相邻的②同组，距离标准被打乱。",
+      "tone": "negative"
+    },
+    "B": {
+      "note": "④相邻却与隔格的①③同组，分组依据不一致。",
+      "tone": "negative"
+    },
+    "C": {
+      "note": "正确：①③⑥两黑格隔一个白格，②④⑤两黑格相邻。",
+      "tone": "positive"
+    },
+    "D": {
+      "note": "相邻的⑤与隔格的①⑥同组，距离关系混杂。",
+      "tone": "negative"
+    }
+  },
+  "tuxing-c5-p1-q03": {
+    "A": {
+      "note": "交点仍落在折线中部，属于第一组的中间相交。",
+      "tone": "negative"
+    },
+    "B": {
+      "note": "两线在中部交叉，未移到线条的首端或尾端。",
+      "tone": "negative"
+    },
+    "C": {
+      "note": "交点位于线条内部，不是首尾相接。",
+      "tone": "negative"
+    },
+    "D": {
+      "note": "正确：两条折线交于首尾端点，延续第二组的位置规律。",
+      "tone": "positive"
+    }
+  },
+  "tuxing-c5-p1-q04": {
+    "A": {
+      "note": "两图形重叠较浅，相交线不足6条，数量不符。",
+      "tone": "negative"
+    },
+    "B": {
+      "note": "公共边数量少于6条，未延续等差递增。",
+      "tone": "negative"
+    },
+    "C": {
+      "note": "重叠边数不足6条，达不到问号处的要求。",
+      "tone": "negative"
+    },
+    "D": {
+      "note": "正确：重叠处公共边为6条，延续1至5的等差递增。",
+      "tone": "positive"
+    }
+  },
+  "tuxing-c5-p1-q05": {
+    "A": {
+      "note": "长边的④⑥与短边的①同组，长短标准被破坏。",
+      "tone": "negative"
+    },
+    "B": {
+      "note": "③为长边却与短边的①⑤同组，分组不符。",
+      "tone": "negative"
+    },
+    "C": {
+      "note": "正确：①②⑤相交线是短边，③④⑥相交线为长边。",
+      "tone": "positive"
+    },
+    "D": {
+      "note": "⑥为长边却与短边的①②同组，分类不一致。",
+      "tone": "negative"
+    }
+  },
+  "tuxing-c5-p2-q01": {
+    "A": {
+      "note": "仍是两个三角形叠放，没有换成四边形，组别不符。",
+      "tone": "negative"
+    },
+    "B": {
+      "note": "仍由三角形构成，未对应后一组的四边形。",
+      "tone": "negative"
+    },
+    "C": {
+      "note": "虽是两个四边形，但错位重叠，没有形成八角星。",
+      "tone": "negative"
+    },
+    "D": {
+      "note": "正确：两个正方形旋转叠成八角星，对应图3的六角星。",
+      "tone": "positive"
+    }
+  },
+  "tuxing-c5-p2-q02": {
+    "A": {
+      "note": "出头的②与全在内的①⑥同组，接触关系混杂。",
+      "tone": "negative"
+    },
+    "B": {
+      "note": "④局部出头却与①③同组，标准不统一。",
+      "tone": "negative"
+    },
+    "C": {
+      "note": "正确：①③⑥共同图案全在内部，②④⑤共同图案局部出头。",
+      "tone": "positive"
+    },
+    "D": {
+      "note": "①④⑥与②③⑤对调，变成出头与内含颠倒的分组。",
+      "tone": "negative"
+    }
+  },
+  "tuxing-c5-p2-q03": {
+    "A": {
+      "note": "出头的③与在内的①④同组，⑥又与②⑤混编。",
+      "tone": "negative"
+    },
+    "B": {
+      "note": "①在内、③⑤出头却被混编，分组标准破坏。",
+      "tone": "negative"
+    },
+    "C": {
+      "note": "在内的小圆①⑥与出头的②同组，③⑤又与④混编。",
+      "tone": "negative"
+    },
+    "D": {
+      "note": "正确：①④⑥小圆全在内部，②③⑤小圆局部压出外框。",
+      "tone": "positive"
+    }
+  },
+  "tuxing-c5-p2-q04": {
+    "A": {
+      "note": "顶框的①④与留白的②同组，③又与⑤⑥混编。",
+      "tone": "negative"
+    },
+    "B": {
+      "note": "①③顶框、⑤留白却同组，分组标准被打乱。",
+      "tone": "negative"
+    },
+    "C": {
+      "note": "正确：①③④黑块顶到外框边界，②⑤⑥四周留白。",
+      "tone": "positive"
+    },
+    "D": {
+      "note": "顶框的①③与留白的⑥同组，④又与②⑤混编。",
+      "tone": "negative"
+    }
+  },
+  "tuxing-c5-p2-q05": {
+    "A": {
+      "note": "正确：①②⑥内部图形接触外框，③④⑤与外框保持距离。",
+      "tone": "positive"
+    },
+    "B": {
+      "note": "接触的①②与不接触的⑤同组，⑥又与③④混编。",
+      "tone": "negative"
+    },
+    "C": {
+      "note": "接触的①与不接触的③⑤同组，②⑥又与④混编。",
+      "tone": "negative"
+    },
+    "D": {
+      "note": "①⑥接触外框，却与不接触的⑤同组，分组不符。",
+      "tone": "negative"
+    }
+  },
+  "tuxing-c6-p1-q01": {
+    "A": {
+      "note": "正确：十字、斜线方框与空白面两两相邻，图案朝向一致",
+      "tone": "positive"
+    },
+    "B": {
+      "note": "方框面与空白面互为相对面，折起后不能同时出现",
+      "tone": "negative"
+    },
+    "C": {
+      "note": "图中出现两个空白面，展开图只有一个空白面",
+      "tone": "negative"
+    },
+    "D": {
+      "note": "圆面与十字面互为相对面，不能相邻同现",
+      "tone": "negative"
+    }
+  },
+  "tuxing-c6-p1-q02": {
+    "A": {
+      "note": "数字 4 相对把手的朝向翻转，折起后倒置",
+      "tone": "negative"
+    },
+    "B": {
+      "note": "正确：把手、4、6 的相邻顺序与箭头方向一致",
+      "tone": "positive"
+    },
+    "C": {
+      "note": "9 与 4 围绕把手的左右顺序与题干相反",
+      "tone": "negative"
+    },
+    "D": {
+      "note": "6 与 4 的左右顺序相反，折起后相邻面错位",
+      "tone": "negative"
+    }
+  },
+  "tuxing-c6-p1-q03": {
+    "A": {
+      "note": "斜线面的箭头方向与短竖线面相反，折起后错位",
+      "tone": "negative"
+    },
+    "B": {
+      "note": "斜线端点未接在公共边上，折起后多出短线",
+      "tone": "negative"
+    },
+    "C": {
+      "note": "斜线方向翻转，三个可见面的相邻顺序不符",
+      "tone": "negative"
+    },
+    "D": {
+      "note": "正确：短竖线面与斜线面的公共边方向一致",
+      "tone": "positive"
+    }
+  },
+  "tuxing-c6-p1-q04": {
+    "A": {
+      "note": "缺少圆面，正面斜线方向也与展开图不符",
+      "tone": "negative"
+    },
+    "B": {
+      "note": "圆画在横线下方，与展开图的上下位置相反",
+      "tone": "negative"
+    },
+    "C": {
+      "note": "正确：圆与横线同面，三角面的相邻朝向一致",
+      "tone": "positive"
+    },
+    "D": {
+      "note": "圆面被画到顶面，与横线面分离，位置不符",
+      "tone": "negative"
+    }
+  },
+  "tuxing-c6-p1-q05": {
+    "A": {
+      "note": "E 与 T 互为相对面，不能在同一视图中同现",
+      "tone": "negative"
+    },
+    "B": {
+      "note": "E 面出现两次，展开图中只有一个 E 面",
+      "tone": "negative"
+    },
+    "C": {
+      "note": "正确：E、L、V 的相邻顺序与字母朝向一致",
+      "tone": "positive"
+    },
+    "D": {
+      "note": "T 的横竖方向翻转，与 F 面的相邻朝向不符",
+      "tone": "negative"
+    }
+  },
+  "tuxing-c6-p2-q01": {
+    "A": {
+      "note": "正确：三条斜线在公共边处连续，方向完全对应",
+      "tone": "positive"
+    },
+    "B": {
+      "note": "斜线端点未接在公共边上，折起后图案断开",
+      "tone": "negative"
+    },
+    "C": {
+      "note": "斜线面与相邻面的公共边接错，方向相反",
+      "tone": "negative"
+    },
+    "D": {
+      "note": "三条斜线的交汇点位置与展开图不一致",
+      "tone": "negative"
+    }
+  },
+  "tuxing-c6-p2-q02": {
+    "A": {
+      "note": "公共边两侧折线端点错位，图案无法连续",
+      "tone": "negative"
+    },
+    "B": {
+      "note": "正确：折线在公共边两侧连续，三面顺序一致",
+      "tone": "positive"
+    },
+    "C": {
+      "note": "公共边处折线断开，相邻面的图案不衔接",
+      "tone": "negative"
+    },
+    "D": {
+      "note": "公共边两侧线条错位，三个面的顺序不符",
+      "tone": "negative"
+    }
+  },
+  "tuxing-c6-p2-q03": {
+    "A": {
+      "note": "黑白格相对圆面翻面，位置与展开图相反",
+      "tone": "negative"
+    },
+    "B": {
+      "note": "圆面与黑白格的相邻顺序接错，折起后错位",
+      "tone": "negative"
+    },
+    "C": {
+      "note": "斜线面与圆面的公共边方向不符，图案断开",
+      "tone": "negative"
+    },
+    "D": {
+      "note": "正确：黑白格、圆面与斜线面的公共边一致",
+      "tone": "positive"
+    }
+  },
+  "tuxing-c6-p2-q04": {
+    "A": {
+      "note": "顶面黑三角尖角朝外，与展开图方向相反",
+      "tone": "negative"
+    },
+    "B": {
+      "note": "正确：三个面的黑白三角尖角均指向公共边",
+      "tone": "positive"
+    },
+    "C": {
+      "note": "正面黑三角落在另一侧，尖角方向不符",
+      "tone": "negative"
+    },
+    "D": {
+      "note": "左面黑三角翻转，与相邻面的图案不连续",
+      "tone": "negative"
+    }
+  },
+  "tuxing-c6-p2-q05": {
+    "A": {
+      "note": "图2空白面应为圆环；实心圆与方框相对",
+      "tone": "negative"
+    },
+    "B": {
+      "note": "图2空白面应为圆环；实心三角与菱形相对",
+      "tone": "negative"
+    },
+    "C": {
+      "note": "图2空白面应为圆环，菱形与三角均已出现",
+      "tone": "negative"
+    },
+    "D": {
+      "note": "正确：图2空白为圆环、图3空白为菱形，关系吻合",
+      "tone": "positive"
+    }
+  },
+  "tuxing-c6-p2-q06": {
+    "A": {
+      "note": "正确：三个 V 形与弧线在公共点处连续，方向一致",
+      "tone": "positive"
+    },
+    "B": {
+      "note": "V 形开口方向折反，公共点处的线条断开",
+      "tone": "negative"
+    },
+    "C": {
+      "note": "半圆面位置错，三个面未汇于同一公共点",
+      "tone": "negative"
+    },
+    "D": {
+      "note": "圆面与 V 形面的公共点关系不符，线条错位",
+      "tone": "negative"
+    }
+  },
+  "tuxing-c6-p2-q07": {
+    "A": {
+      "note": "④的黑色块落在拼接面上，与右块图案不符",
+      "tone": "negative"
+    },
+    "B": {
+      "note": "②的斜线面方向与左块相反，拼合后错位",
+      "tone": "negative"
+    },
+    "C": {
+      "note": "④多出拼接面图案，折起后与长方体不一致",
+      "tone": "negative"
+    },
+    "D": {
+      "note": "正确：①、③分别折成左右两块，黑块与斜线吻合",
+      "tone": "positive"
+    }
+  },
+  "tuxing-c6-p2-q08": {
+    "A": {
+      "note": "与 B、C 折法一致，属同一正方体，不是不同项",
+      "tone": "negative"
+    },
+    "B": {
+      "note": "与 A、C 可折成同一正方体，应排除",
+      "tone": "negative"
+    },
+    "C": {
+      "note": "黑白三角与斜线面的相邻顺序和 A、B 相同",
+      "tone": "negative"
+    },
+    "D": {
+      "note": "正确：黑白三角与斜线面的相对位置与其余三张相反",
+      "tone": "positive"
+    }
+  },
+  "tuxing-c6-p2-q09": {
+    "A": {
+      "note": "左上箭头应朝下、右上应朝左，图中方向相反",
+      "tone": "negative"
+    },
+    "B": {
+      "note": "顶部两箭头上下颠倒，下方两箭头也应朝上",
+      "tone": "negative"
+    },
+    "C": {
+      "note": "右上箭头应朝左、左下应朝上，方向不符",
+      "tone": "negative"
+    },
+    "D": {
+      "note": "正确：折合后左上朝下、右上朝左、下方两箭头朝上",
+      "tone": "positive"
+    }
+  },
+  "tuxing-c6-p2-q10": {
+    "A": {
+      "note": "灰格间距与某一可见面旋转后一致，属可能视图",
+      "tone": "negative"
+    },
+    "B": {
+      "note": "灰格排布可由某一面旋转得到，属可能视图",
+      "tone": "negative"
+    },
+    "C": {
+      "note": "灰格相对位置符合某一面的旋转，属可能视图",
+      "tone": "negative"
+    },
+    "D": {
+      "note": "正确：灰格呈折线排布，无法由任一可见面旋转得到",
+      "tone": "positive"
+    }
+  },
+  "tuxing-c6-p3-q01": {
+    "A": {
+      "note": "正确：灰带与黑块在右面，线条方向与展开图一致",
+      "tone": "positive"
+    },
+    "B": {
+      "note": "灰块落在左面，与题干灰面在右的位置相反",
+      "tone": "negative"
+    },
+    "C": {
+      "note": "黑块位置下移，与灰带未连成同一斜带",
+      "tone": "negative"
+    },
+    "D": {
+      "note": "灰面翻到左面，线条方向也与题干相反",
+      "tone": "negative"
+    }
+  },
+  "tuxing-c6-p3-q02": {
+    "A": {
+      "note": "灰面落在中间小三角，应为顶部的大三角",
+      "tone": "negative"
+    },
+    "B": {
+      "note": "黑面画在顶部，与题干黑面的位置相反",
+      "tone": "negative"
+    },
+    "C": {
+      "note": "正确：灰顶面、黑面与白面的相邻顺序一致",
+      "tone": "positive"
+    },
+    "D": {
+      "note": "黑面与白面位置互换，图案方向相反",
+      "tone": "negative"
+    }
+  },
+  "tuxing-c6-p3-q03": {
+    "A": {
+      "note": "黑色楔形落在折叠面外侧，公共边处断开",
+      "tone": "negative"
+    },
+    "B": {
+      "note": "正确：黑色楔形与公共边、折痕连续且位置一致",
+      "tone": "positive"
+    },
+    "C": {
+      "note": "黑色楔形缺失，展开图中的黑块未折出",
+      "tone": "negative"
+    },
+    "D": {
+      "note": "黑楔形翻到右下方，与公共边方向相反",
+      "tone": "negative"
+    }
+  },
+  "tuxing-c6-p3-q04": {
+    "A": {
+      "note": "底部菱形短边接长边，折合后出现缺口",
+      "tone": "negative"
+    },
+    "B": {
+      "note": "矩形面短边与斜边不等，公共边错位",
+      "tone": "negative"
+    },
+    "C": {
+      "note": "正确：各公共边等长，斜面与底面能闭合",
+      "tone": "positive"
+    },
+    "D": {
+      "note": "菱形方向接反，公共边长度不匹配，无法闭合",
+      "tone": "negative"
+    }
+  },
+  "tuxing-c6-p3-q05": {
+    "A": {
+      "note": "左侧菱形短边接长边，折起后出现错位",
+      "tone": "negative"
+    },
+    "B": {
+      "note": "正确：各斜边与短边等长对接，面形吻合",
+      "tone": "positive"
+    },
+    "C": {
+      "note": "上侧三角形与相邻面边长不等，折起有缺口",
+      "tone": "negative"
+    },
+    "D": {
+      "note": "右侧菱形接反，公共边长度不符，出现缺口",
+      "tone": "negative"
+    }
+  },
+  "tuxing-c6-p4-q01": {
+    "A": {
+      "note": "左列高度与主视图不符，少了一层方块",
+      "tone": "negative"
+    },
+    "B": {
+      "note": "底面缺口与俯视图轮廓不符，位置偏移",
+      "tone": "negative"
+    },
+    "C": {
+      "note": "右列高度超出左视图，方块数量多出",
+      "tone": "negative"
+    },
+    "D": {
+      "note": "正确：底面轮廓与俯视图一致，各列高度同时满足",
+      "tone": "positive"
+    }
+  },
+  "tuxing-c6-p4-q02": {
+    "A": {
+      "note": "正视方向可见斜切线与底部凸块，是可能视图",
+      "tone": "negative"
+    },
+    "B": {
+      "note": "侧视轮廓与内部竖线吻合，是可能视图",
+      "tone": "negative"
+    },
+    "C": {
+      "note": "正确：把实心弧形画成贯穿拱洞，多出镂空轮廓",
+      "tone": "positive"
+    },
+    "D": {
+      "note": "另一侧视方向可得到，是可能视图",
+      "tone": "negative"
+    }
+  },
+  "tuxing-c6-p4-q03": {
+    "A": {
+      "note": "俯视图凸起偏左，与立体图右侧缺口不符",
+      "tone": "negative"
+    },
+    "B": {
+      "note": "主视图斜线终点偏移，未落在右下角",
+      "tone": "negative"
+    },
+    "C": {
+      "note": "俯视图内部竖线位置相反，轮廓不符",
+      "tone": "negative"
+    },
+    "D": {
+      "note": "正确：L 形外轮廓与右侧斜线位置均吻合",
+      "tone": "positive"
+    }
+  },
+  "tuxing-c6-p4-q04": {
+    "A": {
+      "note": "俯视图分隔线少一条，与阶梯块数不符",
+      "tone": "negative"
+    },
+    "B": {
+      "note": "俯视图多出横向分隔线，阶梯位置不符",
+      "tone": "negative"
+    },
+    "C": {
+      "note": "主视图缺口高度与立体图不一致，少画一级",
+      "tone": "negative"
+    },
+    "D": {
+      "note": "正确：主视图阶梯高度与俯视图分隔线数量吻合",
+      "tone": "positive"
+    }
+  },
+  "tuxing-c6-p4-q05": {
+    "A": {
+      "note": "主视图凸块斜边方向与立体图相反",
+      "tone": "negative"
+    },
+    "B": {
+      "note": "主视图凸块画成斜尖顶，与平顶不符",
+      "tone": "negative"
+    },
+    "C": {
+      "note": "正确：台阶轮廓与左视图内部横线位置一致",
+      "tone": "positive"
+    },
+    "D": {
+      "note": "主视图右侧多出斜角，外轮廓不符",
+      "tone": "negative"
+    }
+  },
+  "tuxing-c6-p4-q06": {
+    "A": {
+      "note": "第一组视图错配为斜切棱柱，不是圆柱",
+      "tone": "negative"
+    },
+    "B": {
+      "note": "三组视图与几何体的对应顺序错位",
+      "tone": "negative"
+    },
+    "C": {
+      "note": "视图组顺序与圆柱、正方体、圆台的对应不符",
+      "tone": "negative"
+    },
+    "D": {
+      "note": "正确：圆柱、正方体、圆台与三组视图依次对应",
+      "tone": "positive"
+    }
+  },
+  "tuxing-c6-p4-q07": {
+    "A": {
+      "note": "矩形轮廓与圆台俯视图不符，缺少内轮廓",
+      "tone": "negative"
+    },
+    "B": {
+      "note": "正确：外方内方的俯视图对应圆台上下底面",
+      "tone": "positive"
+    },
+    "C": {
+      "note": "内轮廓画成圆，圆台上下底应为方形",
+      "tone": "negative"
+    },
+    "D": {
+      "note": "内外轮廓颠倒且多画圆，与圆台不符",
+      "tone": "negative"
+    }
+  },
+  "tuxing-c6-p4-q08": {
+    "A": {
+      "note": "正确：方块数比前一图多 1，缺口位置继续移动",
+      "tone": "positive"
+    },
+    "B": {
+      "note": "方块总数偏少，未延续逐图递增的规律",
+      "tone": "negative"
+    },
+    "C": {
+      "note": "方块总数偏多，增加幅度与序列不符",
+      "tone": "negative"
+    },
+    "D": {
+      "note": "缺口停在原位，未按规律继续移动",
+      "tone": "negative"
+    }
+  },
+  "tuxing-c6-p4-q09": {
+    "A": {
+      "note": "正确：灰块落在左侧一列、黑块落在下方一行，位置与两视图一致",
+      "tone": "positive"
+    },
+    "B": {
+      "note": "黑白块位置互换，灰块所在列与左视图不符",
+      "tone": "negative"
+    },
+    "C": {
+      "note": "右下多出一块灰块，俯视图颜色数量不符",
+      "tone": "negative"
+    },
+    "D": {
+      "note": "黑块偏左上，与主视图下方黑块的位置不符",
+      "tone": "negative"
+    }
+  },
+  "tuxing-c6-p4-q10": {
+    "A": {
+      "note": "灰格间距与某一可见面旋转后一致，属可能视图",
+      "tone": "negative"
+    },
+    "B": {
+      "note": "灰格排布可由某一面旋转得到，属可能视图",
+      "tone": "negative"
+    },
+    "C": {
+      "note": "灰格相对位置符合某一面的旋转，属可能视图",
+      "tone": "negative"
+    },
+    "D": {
+      "note": "正确：灰格呈折线排布，无法由任一可见面旋转得到",
+      "tone": "positive"
+    }
+  },
+  "tuxing-c6-p5-q01": {
+    "A": {
+      "note": "实心五边形，没有中心圆孔，与空心圆台切面不符",
+      "tone": "negative"
+    },
+    "B": {
+      "note": "正确：水平横切得同心圆环，外圆内圆对应外壁与空腔",
+      "tone": "positive"
+    },
+    "C": {
+      "note": "细长三角形为实心，未体现中心空腔，形状也不符",
+      "tone": "negative"
+    },
+    "D": {
+      "note": "正方形截面无圆形外轮廓，更没有空心部分",
+      "tone": "negative"
+    }
+  },
+  "tuxing-c6-p5-q02": {
+    "A": {
+      "note": "该项可能：斜切圆锥台可得到弧顶平底的半圆形截面",
+      "tone": "negative"
+    },
+    "B": {
+      "note": "该项可能：水平横切得圆环，内圆正对应挖空小圆锥",
+      "tone": "negative"
+    },
+    "C": {
+      "note": "该项可能：过轴竖直切得两块梯形，中间缺口对应挖空",
+      "tone": "negative"
+    },
+    "D": {
+      "note": "正确：完整实心圆，中心无孔，与挖空结构相矛盾",
+      "tone": "positive"
+    }
+  },
+  "tuxing-c6-p5-q03": {
+    "A": {
+      "note": "该项可能：竖直切圆柱得带缺口矩形，缺口对应沙漏空腔",
+      "tone": "negative"
+    },
+    "B": {
+      "note": "正确：孔为D形带直边，沙漏空腔切不出直边缺口",
+      "tone": "positive"
+    },
+    "C": {
+      "note": "该项可能：过轴竖直切得矩形，沙漏缺口上下对称",
+      "tone": "negative"
+    },
+    "D": {
+      "note": "该项可能：水平横切得圆环，内圆就是沙漏中部空腔",
+      "tone": "negative"
+    }
+  },
+  "tuxing-c6-p5-q04": {
+    "A": {
+      "note": "该项可能：斜切缺角处，可截出三角形切面",
+      "tone": "negative"
+    },
+    "B": {
+      "note": "正确：T形为凹多边形，一刀平面切不出内凹折线",
+      "tone": "positive"
+    },
+    "C": {
+      "note": "该项可能：沿棱斜切可得到直角梯形切面",
+      "tone": "negative"
+    },
+    "D": {
+      "note": "该项可能：平面斜穿六个面，可截出六边形",
+      "tone": "negative"
+    }
+  },
+  "tuxing-c6-p5-q05": {
+    "A": {
+      "note": "正确：孔内又套一圈，单个圆锥孔切不出双层孔洞",
+      "tone": "positive"
+    },
+    "B": {
+      "note": "该项可能：竖直切方块，得顶端敞开的V形缺口",
+      "tone": "negative"
+    },
+    "C": {
+      "note": "该项可能：截面避开圆锥孔，即为完整正方形",
+      "tone": "negative"
+    },
+    "D": {
+      "note": "该项可能：水平横切得正方形外框加一个圆孔",
+      "tone": "negative"
+    }
+  },
+  "tuxing-c6-p5-q06": {
+    "A": {
+      "note": "该项可能：阶梯三格，两灰一白的位置与立体图相符",
+      "tone": "negative"
+    },
+    "B": {
+      "note": "正确：2×2全灰需四灰块共面成方块，粘接方式不允许",
+      "tone": "positive"
+    },
+    "C": {
+      "note": "该项可能：斜切灰色方块一角，得到灰色三角形",
+      "tone": "negative"
+    },
+    "D": {
+      "note": "该项可能：只切到单个灰块，即得一个灰色小方块",
+      "tone": "negative"
+    }
+  },
+  "tuxing-c6-p5-q07": {
+    "A": {
+      "note": "该项可能：三灰格呈L形，与切到的相邻灰块排布相符",
+      "tone": "negative"
+    },
+    "B": {
+      "note": "正确：灰格只竖直两格，切面经过的灰块数量对不上",
+      "tone": "positive"
+    },
+    "C": {
+      "note": "该项可能：灰格在左上成拐角三格，能与灰块位置对应",
+      "tone": "negative"
+    },
+    "D": {
+      "note": "该项可能：灰格两格并排，与顶层相连灰块的切法相符",
+      "tone": "negative"
+    }
+  },
+  "tuxing-c6-p5-q08": {
+    "A": {
+      "note": "外轮廓少右侧凸出格，与平面切到的方块格数不符",
+      "tone": "negative"
+    },
+    "B": {
+      "note": "缺右侧凸出格，且右下灰格位置与切口不符",
+      "tone": "negative"
+    },
+    "C": {
+      "note": "正确：阶梯轮廓含右侧凸格，全部切到白块无灰格",
+      "tone": "positive"
+    },
+    "D": {
+      "note": "右侧凸格标成灰格，该处切到的其实是白块",
+      "tone": "negative"
+    }
+  },
+  "tuxing-c6-p5-q09": {
+    "A": {
+      "note": "正确：上窄下宽梯形接下伸方块，三点切面连续完整",
+      "tone": "positive"
+    },
+    "B": {
+      "note": "底部小方块与主体断开，一刀切面不可能分家",
+      "tone": "negative"
+    },
+    "C": {
+      "note": "顶部为尖角三角形，与过A点的平顶轮廓不符",
+      "tone": "negative"
+    },
+    "D": {
+      "note": "顶部尖角且方块与主体分离，外轮廓不连续",
+      "tone": "negative"
+    }
+  },
+  "tuxing-c6-p5-q10": {
+    "A": {
+      "note": "三级阶梯轮廓，多出一级台阶，与凸起位置不符",
+      "tone": "negative"
+    },
+    "B": {
+      "note": "正确：窄高块加右下台阶，与P、Q、R三点切面一致",
+      "tone": "positive"
+    },
+    "C": {
+      "note": "缺少左侧窄高凸起，切面高度不够",
+      "tone": "negative"
+    },
+    "D": {
+      "note": "纯L形，没有顶部凸起和台阶，与切口不符",
+      "tone": "negative"
+    }
+  },
+  "tuxing-c6-p6-q01": {
+    "A": {
+      "note": "正确：左端立柱接右侧横排，高度与缺口底座刚好吻合",
+      "tone": "positive"
+    },
+    "B": {
+      "note": "十字形堆叠，底座宽度与缺口的方正轮廓不符",
+      "tone": "negative"
+    },
+    "C": {
+      "note": "只有两层两列，层数不够，填不满右侧缺口",
+      "tone": "negative"
+    },
+    "D": {
+      "note": "横排偏长、立柱偏矮，放入后多出方块",
+      "tone": "negative"
+    }
+  },
+  "tuxing-c6-p6-q02": {
+    "A": {
+      "note": "单层平板，高度不足，填不满最高列的缺口",
+      "tone": "negative"
+    },
+    "B": {
+      "note": "正确：两层结构正好与最高列齐平，底座宽度刚好",
+      "tone": "positive"
+    },
+    "C": {
+      "note": "只有左端一根立柱，凸起位置与缺口错开",
+      "tone": "negative"
+    },
+    "D": {
+      "note": "顶部两列偏高，放入后与相邻块重叠",
+      "tone": "negative"
+    }
+  },
+  "tuxing-c6-p6-q03": {
+    "A": {
+      "note": "实心两层方块，放入后有一列高出1格",
+      "tone": "negative"
+    },
+    "B": {
+      "note": "正确：三层阶梯逐级降低，正好补上最深处一列",
+      "tone": "positive"
+    },
+    "C": {
+      "note": "单根三层立柱过高，与相邻块拼接会重叠",
+      "tone": "negative"
+    },
+    "D": {
+      "note": "扁平两层板，厚度不足，补不齐最深一列",
+      "tone": "negative"
+    }
+  },
+  "tuxing-c6-p6-q04": {
+    "A": {
+      "note": "只有两层高，整体左上角最高点处高度不够",
+      "tone": "negative"
+    },
+    "B": {
+      "note": "阶梯错位，左上凸起对不上整体最高点",
+      "tone": "negative"
+    },
+    "C": {
+      "note": "正确：左侧三层凸起，与整体左上角最高点吻合",
+      "tone": "positive"
+    },
+    "D": {
+      "note": "三层柱落在右侧，凸起位置与缺口错开",
+      "tone": "negative"
+    }
+  },
+  "tuxing-c6-p6-q05": {
+    "A": {
+      "note": "正确：灰块位于顶部立柱，数量与位置都和②的切口一致",
+      "tone": "positive"
+    },
+    "B": {
+      "note": "灰块落在底座前侧，与②应保留的灰块位置不符",
+      "tone": "negative"
+    },
+    "C": {
+      "note": "灰块在左上角，切分后会被分到别的块里",
+      "tone": "negative"
+    },
+    "D": {
+      "note": "灰块夹在底层两列之间，位置与②切口错开",
+      "tone": "negative"
+    }
+  },
+  "tuxing-c6-p6-q06": {
+    "A": {
+      "note": "该项可用：三块L形，灰块在左上，与整体切分吻合",
+      "tone": "negative"
+    },
+    "B": {
+      "note": "该项可用：底座三块加左上灰块，能与其余块拼合",
+      "tone": "negative"
+    },
+    "C": {
+      "note": "正确：灰块在十字中心，与整体灰块位置冲突，无法组合",
+      "tone": "positive"
+    },
+    "D": {
+      "note": "该项可用：横排三块加右端灰块，位置能对应",
+      "tone": "negative"
+    }
+  },
+  "tuxing-c6-p7-q01": {
+    "A": {
+      "note": "左边轮廓过圆，缺少④的长直边，拼合对不上",
+      "tone": "negative"
+    },
+    "B": {
+      "note": "左侧弧线位置偏移，底部斜边角度与③不符",
+      "tone": "negative"
+    },
+    "C": {
+      "note": "正确：左中凸弧与④吻合，顶部缺口接四边形斜边",
+      "tone": "positive"
+    },
+    "D": {
+      "note": "右下角多出内凹缺口，四块拼合轮廓本无此凹口",
+      "tone": "negative"
+    }
+  },
+  "tuxing-c6-p7-q02": {
+    "A": {
+      "note": "右侧多出内凹缺口，长斜边未能拼成一条直线",
+      "tone": "negative"
+    },
+    "B": {
+      "note": "正确：四块拼成四边形，长斜边贴合后无缺口",
+      "tone": "positive"
+    },
+    "C": {
+      "note": "左侧有凹角，两块等长斜边拼后应平直",
+      "tone": "negative"
+    },
+    "D": {
+      "note": "四边形倾斜方向不符，斜边拼合后应成一整条",
+      "tone": "negative"
+    }
+  },
+  "tuxing-c6-p7-q03": {
+    "A": {
+      "note": "四臂长度不等，中心空隙形状与四块拼合不符",
+      "tone": "negative"
+    },
+    "B": {
+      "note": "正确：四块凸角朝外，中心围成一个小方形空隙",
+      "tone": "positive"
+    },
+    "C": {
+      "note": "右上臂过细，与另一块凸角重叠，轮廓不对",
+      "tone": "negative"
+    },
+    "D": {
+      "note": "多出一条竖臂，四块拼合只有四个凸角",
+      "tone": "negative"
+    }
+  },
+  "tuxing-c6-p7-q04": {
+    "A": {
+      "note": "左下轮廓内凹过深，与①的凸弧贴不上",
+      "tone": "negative"
+    },
+    "B": {
+      "note": "正确：凸凹曲线两两贴合，外轮廓圆润封闭",
+      "tone": "positive"
+    },
+    "C": {
+      "note": "右侧曲线衔接处外凸，出现凸对凸的断口",
+      "tone": "negative"
+    },
+    "D": {
+      "note": "右中多出凸起，两块凹弧无处安放",
+      "tone": "negative"
+    }
+  },
+  "tuxing-c6-p7-q05": {
+    "A": {
+      "note": "正确：左上角带小方凸起，与四块矩形错位拼合一致",
+      "tone": "positive"
+    },
+    "B": {
+      "note": "小方块在左侧中部，凸起高度与②错开",
+      "tone": "negative"
+    },
+    "C": {
+      "note": "凸起在右上角，四块拼合后应在左上",
+      "tone": "negative"
+    },
+    "D": {
+      "note": "凸起在右侧中部，需要翻转才能得到",
+      "tone": "negative"
+    }
+  },
+  "tuxing-c6-p7-q06": {
+    "A": {
+      "note": "中部多出内凹三角缺口，两条平行四边形无处拼入",
+      "tone": "negative"
+    },
+    "B": {
+      "note": "外形为菱形，斜边角度与三角形底边不匹配",
+      "tone": "negative"
+    },
+    "C": {
+      "note": "左侧凸角方向相反，需要翻转才能拼合",
+      "tone": "negative"
+    },
+    "D": {
+      "note": "正确：两块三角形与两条斜边贴合，外轮廓为N形",
+      "tone": "positive"
+    }
+  },
+  "tuxing-c6-p7-q07": {
+    "A": {
+      "note": "黑块只占顶角，其余区域为白，黑块面积不符",
+      "tone": "negative"
+    },
+    "B": {
+      "note": "黑白各占一半，黑块面积与四块翻转后的组合不符",
+      "tone": "negative"
+    },
+    "C": {
+      "note": "黑块分成两块，位置与四块黑面排布不一致",
+      "tone": "negative"
+    },
+    "D": {
+      "note": "正确：整体为黑，四块黑面朝上拼合，轮廓吻合",
+      "tone": "positive"
+    }
+  },
+  "tuxing-c6-p7-q08": {
+    "A": {
+      "note": "该项可能：向上箭头由白块黑块平移拼成，分布吻合",
+      "tone": "negative"
+    },
+    "B": {
+      "note": "正确：箭头朝下需翻转两块，黑块分布与四块拼合不符",
+      "tone": "positive"
+    },
+    "C": {
+      "note": "该项可能：两块箭头形各自拼出上指箭头",
+      "tone": "negative"
+    },
+    "D": {
+      "note": "该项可能：整体旋转后黑白块边界仍能对齐",
+      "tone": "negative"
+    }
+  },
+  "tuxing-c6-p7-q09": {
+    "A": {
+      "note": "正确：右侧上下各缺两格，与四块贴边拼合轮廓一致",
+      "tone": "positive"
+    },
+    "B": {
+      "note": "完整4×4方格，四块拼合后应缺出两个角",
+      "tone": "negative"
+    },
+    "C": {
+      "note": "左上多出单格凸起，四块拼合没有这个凸角",
+      "tone": "negative"
+    },
+    "D": {
+      "note": "缺格偏在上部，与四块拼合的阶梯轮廓不符",
+      "tone": "negative"
+    }
+  },
+  "tuxing-c6-p7-q10": {
+    "A": {
+      "note": "黑格成竖条，与问号区四周黑白交替的接续不符",
+      "tone": "negative"
+    },
+    "B": {
+      "note": "黑格在左下堆成2×2块，破坏了斜向交替",
+      "tone": "negative"
+    },
+    "C": {
+      "note": "右上角黑格会与右侧黑块连成一片，位置不符",
+      "tone": "negative"
+    },
+    "D": {
+      "note": "正确：黑格落在中心与左下，与四周黑白格无缝衔接",
+      "tone": "positive"
+    }
+  },
+  "tuxing-c6-p7-q11": {
+    "A": {
+      "note": "只有四格，格数比缺口少一格，拼不满",
+      "tone": "negative"
+    },
+    "B": {
+      "note": "七格且外轮廓过宽，放入后多出两格",
+      "tone": "negative"
+    },
+    "C": {
+      "note": "正确：5格L形贴住底边与右边，格数符合递增",
+      "tone": "positive"
+    },
+    "D": {
+      "note": "六格十字形，与缺口形状和格数都不符",
+      "tone": "negative"
+    }
+  }
+}

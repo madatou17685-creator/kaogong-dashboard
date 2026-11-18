@@ -119,6 +119,8 @@ export const TUTORIAL_REGISTRY: readonly TutorialDefinition[] = [
     basePath: "/tutorials/tuxing",
     sourceLabel:
       "2027 判断推理理论实战讲义（下）图推命题思维 + 刘义恒图推理论命题思维个人笔记（本地 PDF，仅个人本地学习，不公开、不分发）。",
+    sourceNote:
+      "答案取自讲义印104–105；第161题（印25未编号例题）答案 A 来自红笔批注 + 黑白运算复算，答案页未列；网站只参考版式，不参与答案。",
     keypoints: TUXING_KEYPOINTS,
   },
   {

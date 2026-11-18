@@ -1,0 +1,237 @@
+{
+  "pageId": "tuxing-c1-p5",
+  "operations": [
+    {
+      "op": "insertBefore",
+      "blockId": "tuxing-c1-p5-q01",
+      "blocks": [
+        {
+          "id": "tuxing-c1-p5-sc01",
+          "type": "source-compare",
+          "title": "25 宫格与蜂窝：底层逻辑不变",
+          "leftTitle": "两本原稿怎么说",
+          "rightTitle": "本站怎么讲",
+          "quotes": [
+            {
+              "sourceName": "刘义恒讲义",
+              "sourceKind": "primary",
+              "locator": "讲义印11–12",
+              "text": "非宫格类：隐藏外框；就近，找特殊（例如：唯一、长）。",
+              "note": "讲义把 25 宫格、蜂窝、隐藏外框分开讲。"
+            },
+            {
+              "sourceName": "刘义恒笔记",
+              "sourceKind": "secondary",
+              "locator": "笔记P6",
+              "text": "25宫格多了1圈；斜线空间更大；黑块由单个运动变整体运动。",
+              "note": "笔记用 16 vs 25 vs 蜂窝的对照图说明“底层逻辑一样”。"
+            }
+          ],
+          "ourReading": [
+            [
+              {
+                "text": "本站把 16/25/蜂窝放在一张对照表里，先看“圈数/斜线/整体运动”三个差异，再回到内外分开。"
+              }
+            ]
+          ],
+          "difference": [
+            [
+              {
+                "text": "讲义把 25 宫格、蜂窝、隐藏外框分开讲；笔记用一张 16 vs 25 vs 蜂窝 对照图指出“底层逻辑一样，变的是圈数、斜线空间和整体运动”。本站把这张对照图变成可操作的顺序。"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "op": "navInsert",
+      "after": "tuxing-c1-p5-nav-1",
+      "item": {
+        "id": "tuxing-c1-p5-nav-source",
+        "label": "来源对照",
+        "targetBlockId": "tuxing-c1-p5-sc01"
+      }
+    },
+    {
+      "op": "updateOption",
+      "blockId": "tuxing-c1-p5-q01",
+      "optionKey": "A",
+      "set": {
+        "note": "外圈黑点逆时针走固定步数，内部黑点落到中列，内外同时接上",
+        "noteTone": "positive"
+      }
+    },
+    {
+      "op": "updateOption",
+      "blockId": "tuxing-c1-p5-q01",
+      "optionKey": "B",
+      "set": {
+        "note": "外圈黑点位置差一格，内部黑点也没有落到中列",
+        "noteTone": "negative"
+      }
+    },
+    {
+      "op": "updateOption",
+      "blockId": "tuxing-c1-p5-q01",
+      "optionKey": "C",
+      "set": {
+        "note": "内部黑点方向相反，外圈与内圈至少一处对不上",
+        "noteTone": "negative"
+      }
+    },
+    {
+      "op": "updateOption",
+      "blockId": "tuxing-c1-p5-q01",
+      "optionKey": "D",
+      "set": {
+        "note": "外圈黑点步数与内部落点都对不上推演",
+        "noteTone": "negative"
+      }
+    },
+    {
+      "op": "updateOption",
+      "blockId": "tuxing-c1-p5-q02",
+      "optionKey": "A",
+      "set": {
+        "note": "内圈黑三角逆时针进一格、外圈顺时针进一格，两圈同时接上",
+        "noteTone": "positive"
+      }
+    },
+    {
+      "op": "updateOption",
+      "blockId": "tuxing-c1-p5-q02",
+      "optionKey": "B",
+      "set": {
+        "note": "内圈黑三角方向相反或步数不对，内外圈配合断开",
+        "noteTone": "negative"
+      }
+    },
+    {
+      "op": "updateOption",
+      "blockId": "tuxing-c1-p5-q02",
+      "optionKey": "C",
+      "set": {
+        "note": "外圈黑三角步数不对，与内圈的前进节奏不一致",
+        "noteTone": "negative"
+      }
+    },
+    {
+      "op": "updateOption",
+      "blockId": "tuxing-c1-p5-q02",
+      "optionKey": "D",
+      "set": {
+        "note": "内外圈黑三角至少一处方向或步数与推演不符",
+        "noteTone": "negative"
+      }
+    },
+    {
+      "op": "updateOption",
+      "blockId": "tuxing-c1-p5-q03",
+      "optionKey": "A",
+      "set": {
+        "note": "灰点仍沿水平线排开，没有在边界折向相邻斜线",
+        "noteTone": "negative"
+      }
+    },
+    {
+      "op": "updateOption",
+      "blockId": "tuxing-c1-p5-q03",
+      "optionKey": "B",
+      "set": {
+        "note": "灰点沿左上至右下斜线走到边界后折向中下，接上第5幅",
+        "noteTone": "positive"
+      }
+    },
+    {
+      "op": "updateOption",
+      "blockId": "tuxing-c1-p5-q03",
+      "optionKey": "C",
+      "set": {
+        "note": "灰点斜线方向与第5幅不衔接，整体偏右一格",
+        "noteTone": "negative"
+      }
+    },
+    {
+      "op": "updateOption",
+      "blockId": "tuxing-c1-p5-q03",
+      "optionKey": "D",
+      "set": {
+        "note": "灰点未按斜线折返，分布与继续移动的结果不符",
+        "noteTone": "negative"
+      }
+    },
+    {
+      "op": "updateOption",
+      "blockId": "tuxing-c1-p5-q04",
+      "optionKey": "A",
+      "set": {
+        "note": "最长虚线沿外框向下折，内层短线同步转向，开口接上第5幅",
+        "noteTone": "positive"
+      }
+    },
+    {
+      "op": "updateOption",
+      "blockId": "tuxing-c1-p5-q04",
+      "optionKey": "B",
+      "set": {
+        "note": "外框缺口与内层短线的开口方向对不上，未接上第5幅",
+        "noteTone": "negative"
+      }
+    },
+    {
+      "op": "updateOption",
+      "blockId": "tuxing-c1-p5-q04",
+      "optionKey": "C",
+      "set": {
+        "note": "外框多出一段线，缺口位置与下一步推演不符",
+        "noteTone": "negative"
+      }
+    },
+    {
+      "op": "updateOption",
+      "blockId": "tuxing-c1-p5-q04",
+      "optionKey": "D",
+      "set": {
+        "note": "内层小框闭合，外层缺口未按外框继续下移",
+        "noteTone": "negative"
+      }
+    },
+    {
+      "op": "updateOption",
+      "blockId": "tuxing-c1-p5-q05",
+      "optionKey": "A",
+      "set": {
+        "note": "最长定位线仍在左上，其余短线依次向右下排，顺序与第5幅一致",
+        "noteTone": "positive"
+      }
+    },
+    {
+      "op": "updateOption",
+      "blockId": "tuxing-c1-p5-q05",
+      "optionKey": "B",
+      "set": {
+        "note": "短线相对定位线的顺序反了，没有保持向右下排列",
+        "noteTone": "negative"
+      }
+    },
+    {
+      "op": "updateOption",
+      "blockId": "tuxing-c1-p5-q05",
+      "optionKey": "C",
+      "set": {
+        "note": "定位线与短线数量接不上第5幅，排列顺序也断开",
+        "noteTone": "negative"
+      }
+    },
+    {
+      "op": "updateOption",
+      "blockId": "tuxing-c1-p5-q05",
+      "optionKey": "D",
+      "set": {
+        "note": "三条短线方向互换，与第5幅的相对位置不符",
+        "noteTone": "negative"
+      }
+    }
+  ]
+}
