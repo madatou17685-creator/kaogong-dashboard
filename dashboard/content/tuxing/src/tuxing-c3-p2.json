@@ -1304,13 +1304,13 @@
     {
       "id": "tuxing-c3-p2-q10",
       "type": "example-reveal",
-      "source": "【20国考】",
+      "source": "【2026国考】",
       "sourceBadgeVariant": "heading",
       "title": "例10 对称轴与笔画 · 讲义印38/笔记P26",
       "isRealQuestion": true,
       "wrongNotebookEligible": false,
       "questionId": 10,
-      "stem": "把下面的六个图形分为两类，使每一类图形都有各自的共同特征或规律，分类正确的一项是：",
+      "stem": "从所给的四个选项中，选择最合适的一个填入问号处，使之呈现一定的规律性。",
       "stemMedia": {
         "src": "assets/928b73dba1397e27e62a9773072c1b9c2d6d8e17879d1ecc3d96090ac78fb8fe.png",
         "alt": "例10 对称轴与笔画 题干图",
@@ -1362,7 +1362,7 @@
             "style": "strong"
           },
           {
-            "text": "每幅由两个独立小图形组成，先拆开看；一个轴对称、一个中心对称，再结合笔画。"
+            "text": "每幅由一个一笔画小图和一个两笔画小图组成；标题指向“对称轴与笔画”，盯一笔画小图的对称类型。"
           }
         ],
         [
@@ -1371,21 +1371,14 @@
             "style": "strong"
           },
           {
-            "text": "第一组的"
+            "text": "序列中一笔画小图的对称类型按"
           },
           {
-            "text": "一笔画图形是轴对称图形",
+            "text": "轴对称、中心对称交替",
             "style": "highlight-yellow"
           },
           {
-            "text": "，第二组的"
-          },
-          {
-            "text": "一笔画图形是中心对称图形",
-            "style": "highlight-yellow"
-          },
-          {
-            "text": "；每幅都由一个一笔画小图和一个两笔画小图组成。"
+            "text": "排列，问号处应回到中心对称。"
           }
         ],
         [
@@ -1394,7 +1387,7 @@
             "style": "strong"
           },
           {
-            "text": "B 的拆分关系与第二组一致：一笔画部分中心对称，另一部分轴对称。"
+            "text": "B 的一笔画小图为中心对称，接续交替序列；A、C、D 的对称类型与序列不符。"
           }
         ],
         [
@@ -1417,6 +1410,8 @@
       "answerVerified": true,
       "answerSource": "answer-key",
       "answerNote": "讲义参考答案 印104–105：第四节 属性规律 对称",
+      "needsReview": true,
+      "reviewNote": "M61.1：原稿印38为“填入问号处”接续题，题干文字已按原稿改写；规律（轴/中心对称交替）由既有解析的图形观察与答案B反推，未逐项目检原稿图形，人工确认后移除本标记。",
       "showAnalysisToggle": true,
       "defaultShowAnalysis": false
     },

@@ -1,11 +1,11 @@
 {
-  "generatedAt": "2026-10-25T16:47:31.956100+00:00",
+  "generatedAt": "2026-11-18T11:06:05.210259+00:00",
   "scope": "full",
   "pages": [
     {
       "printedPage": 1,
       "pdfPage": 5,
-      "render": "render/printed-p001.png",
+      "render": null,
       "ocr": "ocr/printed-p001.json",
       "titles": [],
       "cellBands": [],
@@ -151,7 +151,7 @@
     {
       "printedPage": 2,
       "pdfPage": 6,
-      "render": "render/printed-p002.png",
+      "render": null,
       "ocr": "ocr/printed-p002.json",
       "titles": [],
       "cellBands": [],
@@ -275,7 +275,7 @@
     {
       "printedPage": 3,
       "pdfPage": 7,
-      "render": "render/printed-p003.png",
+      "render": null,
       "ocr": "ocr/printed-p003.json",
       "titles": [],
       "cellBands": [],
@@ -322,7 +322,7 @@
     {
       "printedPage": 4,
       "pdfPage": 8,
-      "render": "render/printed-p004.png",
+      "render": null,
       "ocr": "ocr/printed-p004.json",
       "titles": [],
       "cellBands": [],
@@ -391,7 +391,7 @@
     {
       "printedPage": 5,
       "pdfPage": 9,
-      "render": "render/printed-p005.png",
+      "render": null,
       "ocr": "ocr/printed-p005.json",
       "titles": [
         {
@@ -689,7 +689,7 @@
     {
       "printedPage": 6,
       "pdfPage": 10,
-      "render": "render/printed-p006.png",
+      "render": null,
       "ocr": "ocr/printed-p006.json",
       "titles": [
         {
@@ -885,7 +885,7 @@
     {
       "printedPage": 7,
       "pdfPage": 11,
-      "render": "render/printed-p007.png",
+      "render": null,
       "ocr": "ocr/printed-p007.json",
       "titles": [
         {
@@ -1041,7 +1041,7 @@
     {
       "printedPage": 8,
       "pdfPage": 12,
-      "render": "render/printed-p008.png",
+      "render": null,
       "ocr": "ocr/printed-p008.json",
       "titles": [
         {
@@ -1312,7 +1312,7 @@
     {
       "printedPage": 9,
       "pdfPage": 13,
-      "render": "render/printed-p009.png",
+      "render": null,
       "ocr": "ocr/printed-p009.json",
       "titles": [
         {
@@ -1475,7 +1475,7 @@
     {
       "printedPage": 10,
       "pdfPage": 14,
-      "render": "render/printed-p010.png",
+      "render": null,
       "ocr": "ocr/printed-p010.json",
       "titles": [
         {
@@ -1652,7 +1652,7 @@
     {
       "printedPage": 11,
       "pdfPage": 15,
-      "render": "render/printed-p011.png",
+      "render": null,
       "ocr": "ocr/printed-p011.json",
       "titles": [
         {
@@ -1903,7 +1903,7 @@
     {
       "printedPage": 12,
       "pdfPage": 16,
-      "render": "render/printed-p012.png",
+      "render": null,
       "ocr": "ocr/printed-p012.json",
       "titles": [
         {
@@ -2140,7 +2140,7 @@
     {
       "printedPage": 13,
       "pdfPage": 17,
-      "render": "render/printed-p013.png",
+      "render": null,
       "ocr": "ocr/printed-p013.json",
       "titles": [
         {
@@ -2310,7 +2310,7 @@
     {
       "printedPage": 14,
       "pdfPage": 18,
-      "render": "render/printed-p014.png",
+      "render": null,
       "ocr": "ocr/printed-p014.json",
       "titles": [
         {
@@ -2479,7 +2479,7 @@
     {
       "printedPage": 15,
       "pdfPage": 19,
-      "render": "render/printed-p015.png",
+      "render": null,
       "ocr": "ocr/printed-p015.json",
       "titles": [
         {
@@ -2615,7 +2615,7 @@
     {
       "printedPage": 16,
       "pdfPage": 20,
-      "render": "render/printed-p016.png",
+      "render": null,
       "ocr": "ocr/printed-p016.json",
       "titles": [
         {
@@ -2780,7 +2780,7 @@
     {
       "printedPage": 17,
       "pdfPage": 21,
-      "render": "render/printed-p017.png",
+      "render": null,
       "ocr": "ocr/printed-p017.json",
       "titles": [],
       "cellBands": [
@@ -2894,7 +2894,7 @@
     {
       "printedPage": 18,
       "pdfPage": 22,
-      "render": "render/printed-p018.png",
+      "render": null,
       "ocr": "ocr/printed-p018.json",
       "titles": [],
       "cellBands": [],
@@ -2974,7 +2974,7 @@
     {
       "printedPage": 19,
       "pdfPage": 23,
-      "render": "render/printed-p019.png",
+      "render": null,
       "ocr": "ocr/printed-p019.json",
       "titles": [
         {
@@ -3121,7 +3121,7 @@
     {
       "printedPage": 20,
       "pdfPage": 24,
-      "render": "render/printed-p020.png",
+      "render": null,
       "ocr": "ocr/printed-p020.json",
       "titles": [
         {
@@ -3358,7 +3358,7 @@
     {
       "printedPage": 21,
       "pdfPage": 25,
-      "render": "render/printed-p021.png",
+      "render": null,
       "ocr": "ocr/printed-p021.json",
       "titles": [
         {
@@ -3540,7 +3540,7 @@
     {
       "printedPage": 22,
       "pdfPage": 26,
-      "render": "render/printed-p022.png",
+      "render": null,
       "ocr": "ocr/printed-p022.json",
       "titles": [
         {
@@ -3694,7 +3694,7 @@
     {
       "printedPage": 23,
       "pdfPage": 27,
-      "render": "render/printed-p023.png",
+      "render": null,
       "ocr": "ocr/printed-p023.json",
       "titles": [
         {
@@ -3930,7 +3930,7 @@
     {
       "printedPage": 24,
       "pdfPage": 28,
-      "render": "render/printed-p024.png",
+      "render": null,
       "ocr": "ocr/printed-p024.json",
       "titles": [],
       "cellBands": [
@@ -4044,7 +4044,7 @@
     {
       "printedPage": 25,
       "pdfPage": 29,
-      "render": "render/printed-p025.png",
+      "render": null,
       "ocr": "ocr/printed-p025.json",
       "titles": [
         {
@@ -4327,7 +4327,7 @@
     {
       "printedPage": 26,
       "pdfPage": 30,
-      "render": "render/printed-p026.png",
+      "render": null,
       "ocr": "ocr/printed-p026.json",
       "titles": [
         {
@@ -4564,7 +4564,7 @@
     {
       "printedPage": 27,
       "pdfPage": 31,
-      "render": "render/printed-p027.png",
+      "render": null,
       "ocr": "ocr/printed-p027.json",
       "titles": [
         {
@@ -4665,7 +4665,7 @@
     {
       "printedPage": 28,
       "pdfPage": 32,
-      "render": "render/printed-p028.png",
+      "render": null,
       "ocr": "ocr/printed-p028.json",
       "titles": [
         {
@@ -4825,7 +4825,7 @@
     {
       "printedPage": 29,
       "pdfPage": 33,
-      "render": "render/printed-p029.png",
+      "render": null,
       "ocr": "ocr/printed-p029.json",
       "titles": [
         {
@@ -5063,7 +5063,7 @@
     {
       "printedPage": 30,
       "pdfPage": 34,
-      "render": "render/printed-p030.png",
+      "render": null,
       "ocr": "ocr/printed-p030.json",
       "titles": [
         {
@@ -5188,7 +5188,7 @@
     {
       "printedPage": 31,
       "pdfPage": 35,
-      "render": "render/printed-p031.png",
+      "render": null,
       "ocr": "ocr/printed-p031.json",
       "titles": [
         {
@@ -5423,7 +5423,7 @@
     {
       "printedPage": 32,
       "pdfPage": 36,
-      "render": "render/printed-p032.png",
+      "render": null,
       "ocr": "ocr/printed-p032.json",
       "titles": [],
       "cellBands": [],
@@ -5470,7 +5470,7 @@
     {
       "printedPage": 33,
       "pdfPage": 37,
-      "render": "render/printed-p033.png",
+      "render": null,
       "ocr": "ocr/printed-p033.json",
       "titles": [],
       "cellBands": [],
@@ -5539,7 +5539,7 @@
     {
       "printedPage": 34,
       "pdfPage": 38,
-      "render": "render/printed-p034.png",
+      "render": null,
       "ocr": "ocr/printed-p034.json",
       "titles": [
         {
@@ -5753,7 +5753,7 @@
     {
       "printedPage": 35,
       "pdfPage": 39,
-      "render": "render/printed-p035.png",
+      "render": null,
       "ocr": "ocr/printed-p035.json",
       "titles": [
         {
@@ -5945,7 +5945,7 @@
     {
       "printedPage": 36,
       "pdfPage": 40,
-      "render": "render/printed-p036.png",
+      "render": null,
       "ocr": "ocr/printed-p036.json",
       "titles": [
         {
@@ -6183,7 +6183,7 @@
     {
       "printedPage": 37,
       "pdfPage": 41,
-      "render": "render/printed-p037.png",
+      "render": null,
       "ocr": "ocr/printed-p037.json",
       "titles": [
         {
@@ -6417,7 +6417,7 @@
     {
       "printedPage": 38,
       "pdfPage": 42,
-      "render": "render/printed-p038.png",
+      "render": null,
       "ocr": "ocr/printed-p038.json",
       "titles": [
         {
@@ -6729,7 +6729,7 @@
     {
       "printedPage": 39,
       "pdfPage": 43,
-      "render": "render/printed-p039.png",
+      "render": null,
       "ocr": "ocr/printed-p039.json",
       "titles": [
         {
@@ -6854,7 +6854,7 @@
     {
       "printedPage": 40,
       "pdfPage": 44,
-      "render": "render/printed-p040.png",
+      "render": null,
       "ocr": "ocr/printed-p040.json",
       "titles": [
         {
@@ -7070,7 +7070,7 @@
     {
       "printedPage": 41,
       "pdfPage": 45,
-      "render": "render/printed-p041.png",
+      "render": null,
       "ocr": "ocr/printed-p041.json",
       "titles": [
         {
@@ -7230,7 +7230,7 @@
     {
       "printedPage": 42,
       "pdfPage": 46,
-      "render": "render/printed-p042.png",
+      "render": null,
       "ocr": "ocr/printed-p042.json",
       "titles": [],
       "cellBands": [
@@ -7344,7 +7344,7 @@
     {
       "printedPage": 43,
       "pdfPage": 47,
-      "render": "render/printed-p043.png",
+      "render": null,
       "ocr": "ocr/printed-p043.json",
       "titles": [],
       "cellBands": [],
@@ -7391,7 +7391,7 @@
     {
       "printedPage": 44,
       "pdfPage": 48,
-      "render": "render/printed-p044.png",
+      "render": null,
       "ocr": "ocr/printed-p044.json",
       "titles": [],
       "cellBands": [],
@@ -7438,7 +7438,7 @@
     {
       "printedPage": 45,
       "pdfPage": 49,
-      "render": "render/printed-p045.png",
+      "render": null,
       "ocr": "ocr/printed-p045.json",
       "titles": [
         {
@@ -7769,7 +7769,7 @@
     {
       "printedPage": 46,
       "pdfPage": 50,
-      "render": "render/printed-p046.png",
+      "render": null,
       "ocr": "ocr/printed-p046.json",
       "titles": [
         {
@@ -7962,7 +7962,7 @@
     {
       "printedPage": 47,
       "pdfPage": 51,
-      "render": "render/printed-p047.png",
+      "render": null,
       "ocr": "ocr/printed-p047.json",
       "titles": [
         {
@@ -8069,7 +8069,7 @@
     {
       "printedPage": 48,
       "pdfPage": 52,
-      "render": "render/printed-p048.png",
+      "render": null,
       "ocr": "ocr/printed-p048.json",
       "titles": [
         {
@@ -8445,7 +8445,7 @@
     {
       "printedPage": 49,
       "pdfPage": 53,
-      "render": "render/printed-p049.png",
+      "render": null,
       "ocr": "ocr/printed-p049.json",
       "titles": [
         {
@@ -8762,7 +8762,7 @@
     {
       "printedPage": 50,
       "pdfPage": 54,
-      "render": "render/printed-p050.png",
+      "render": null,
       "ocr": "ocr/printed-p050.json",
       "titles": [
         {
@@ -8898,7 +8898,7 @@
     {
       "printedPage": 51,
       "pdfPage": 55,
-      "render": "render/printed-p051.png",
+      "render": null,
       "ocr": "ocr/printed-p051.json",
       "titles": [],
       "cellBands": [],
@@ -8911,7 +8911,7 @@
     {
       "printedPage": 52,
       "pdfPage": 56,
-      "render": "render/printed-p052.png",
+      "render": null,
       "ocr": "ocr/printed-p052.json",
       "titles": [],
       "cellBands": [],
@@ -8936,7 +8936,7 @@
     {
       "printedPage": 53,
       "pdfPage": 57,
-      "render": "render/printed-p053.png",
+      "render": null,
       "ocr": "ocr/printed-p053.json",
       "titles": [
         {
@@ -9054,7 +9054,7 @@
     {
       "printedPage": 54,
       "pdfPage": 58,
-      "render": "render/printed-p054.png",
+      "render": null,
       "ocr": "ocr/printed-p054.json",
       "titles": [
         {
@@ -9141,9 +9141,9 @@
           },
           "assets": {
             "stem": {
-              "src": "assets/1ea0039703c7588e4d37f5df14d3899e3c9b25948e9d7dad48b6832e35eede15.png",
-              "width": 500,
-              "height": 361
+              "src": "assets/f9a9e84fd38527af7aac62c83b6aa53e0e3912576cdd85955b6a0c4608d5576c.png",
+              "width": 694,
+              "height": 101
             }
           },
           "cropMethod": "override:text-options",
@@ -9310,7 +9310,7 @@
     {
       "printedPage": 55,
       "pdfPage": 59,
-      "render": "render/printed-p055.png",
+      "render": null,
       "ocr": "ocr/printed-p055.json",
       "titles": [],
       "cellBands": [
@@ -9382,7 +9382,7 @@
     {
       "printedPage": 56,
       "pdfPage": 60,
-      "render": "render/printed-p056.png",
+      "render": null,
       "ocr": "ocr/printed-p056.json",
       "titles": [
         {
@@ -9416,7 +9416,6 @@
           "titlePage": 56,
           "pdfPage": 60,
           "title": "【 例 1 】 点 数量",
-          "titleOcr": "【 例 1 】 点 数量",
           "number": 1,
           "special": false,
           "section": "第五节 数量规律",
@@ -9430,59 +9429,44 @@
             "C",
             "D"
           ],
-          "optionKind": "image",
+          "optionKind": "text",
+          "options": [
+            {
+              "key": "A",
+              "text": "①③⑤，②④⑥"
+            },
+            {
+              "key": "B",
+              "text": "①②③，④⑤⑥"
+            },
+            {
+              "key": "C",
+              "text": "①②⑤，③④⑥"
+            },
+            {
+              "key": "D",
+              "text": "①②⑥，③④⑤"
+            }
+          ],
           "bbox": {
             "title": [
               89.57,
               258.05,
               152.64,
               270.72
-            ],
-            "optionsBand": [
-              507.87,
-              541.19
-            ],
-            "stem": [
-              168.67,
-              507.39,
-              372.75,
-              507.87
             ]
           },
           "assets": {
             "stem": {
-              "src": "assets/27a7e4c4be41690b9c826c19913d6c173d866cdfd5c9775b7be6b68f37413498.png",
-              "width": 680,
-              "height": 116
-            },
-            "options": {
-              "A": {
-                "src": "assets/4deb6f251c0bcc119e11a09bd0564f835c5d4ac2e0efbdd7ce5f50a764afca83.png",
-                "width": 129,
-                "height": 137
-              },
-              "B": {
-                "src": "assets/c77a090dce852f5134ebee21ba4817be67e3331cdde16bb353965ea6422cb83c.png",
-                "width": 106,
-                "height": 119
-              },
-              "C": {
-                "src": "assets/78771f22cc5e94995bdc9a1fef68be43fbbd7e6adc925af0ad4cda3f10848fc0.png",
-                "width": 112,
-                "height": 119
-              },
-              "D": {
-                "src": "assets/52a5fdcf808cad7264f15cadc51cca8418232f1cad181f26c6ed974236c8bf4b.png",
-                "width": 105,
-                "height": 115
-              }
+              "src": "assets/8c07d3933167ef3c799a445f2acbd6d7a89811db5340d41de2aa0c3d3f8cf304.png",
+              "width": 934,
+              "height": 206
             }
           },
-          "cropMethod": "cell-band",
-          "stemSource": "above-blocks",
-          "cellCount": 4,
-          "analysisBlockCount": 0,
-          "warnings": []
+          "cropMethod": "override:text-options",
+          "warnings": [
+            "manual-override"
+          ]
         }
       ],
       "subQuestions": [],
@@ -9527,7 +9511,7 @@
     {
       "printedPage": 57,
       "pdfPage": 61,
-      "render": "render/printed-p057.png",
+      "render": null,
       "ocr": "ocr/printed-p057.json",
       "titles": [
         {
@@ -9619,7 +9603,6 @@
           "titlePage": 57,
           "pdfPage": 61,
           "title": "【 例 3 】 框 上 点",
-          "titleOcr": "【 例 3 】 框 上 点",
           "number": 3,
           "special": false,
           "section": "第五节 数量规律",
@@ -9633,59 +9616,44 @@
             "C",
             "D"
           ],
-          "optionKind": "image",
+          "optionKind": "text",
+          "options": [
+            {
+              "key": "A",
+              "text": "①④⑥，②③⑤"
+            },
+            {
+              "key": "B",
+              "text": "①②③，④⑤⑥"
+            },
+            {
+              "key": "C",
+              "text": "①③④，②⑤⑥"
+            },
+            {
+              "key": "D",
+              "text": "①③⑥，②④⑤"
+            }
+          ],
           "bbox": {
             "title": [
               89.57,
               299.81,
               153.22,
               314.78
-            ],
-            "optionsBand": [
-              587.19,
-              624.93
-            ],
-            "stem": [
-              159.66,
-              584.97,
-              381.82,
-              587.19
             ]
           },
           "assets": {
             "stem": {
-              "src": "assets/b2b376d6c21351a1c72520202320bbbab8be449ecc90d69e17f8b6c270adc5a8.png",
-              "width": 471,
-              "height": 340
-            },
-            "options": {
-              "A": {
-                "src": "assets/bbda0f0c4fcfc5ac06f96c672c1a6a71d3028aac06f8fb5754b2190f15a23741.png",
-                "width": 173,
-                "height": 190
-              },
-              "B": {
-                "src": "assets/e108025d18d717d2ce1458747fa75e40aaed514493e3b47f01695608f1036c5e.png",
-                "width": 210,
-                "height": 190
-              },
-              "C": {
-                "src": "assets/4a5776ac2b8b838940e446dfe8b00fa2e74fadceacf6223de7bfff68638357db.png",
-                "width": 193,
-                "height": 190
-              },
-              "D": {
-                "src": "assets/c6cb082a14feacd58df2cde1646fbb6f92af2c17d29e00f7d583ee89602aa249.png",
-                "width": 193,
-                "height": 183
-              }
+              "src": "assets/d5e187c3cdd70c2c542928a8b9e5495054f0b228ac0aba805ab3df09c52a6c53.png",
+              "width": 576,
+              "height": 461
             }
           },
-          "cropMethod": "cell-band",
-          "stemSource": "above-blocks",
-          "cellCount": 4,
-          "analysisBlockCount": 0,
-          "warnings": []
+          "cropMethod": "override:text-options",
+          "warnings": [
+            "manual-override"
+          ]
         }
       ],
       "subQuestions": [],
@@ -9730,7 +9698,7 @@
     {
       "printedPage": 58,
       "pdfPage": 62,
-      "render": "render/printed-p058.png",
+      "render": null,
       "ocr": "ocr/printed-p058.json",
       "titles": [
         {
@@ -9962,7 +9930,7 @@
     {
       "printedPage": 59,
       "pdfPage": 63,
-      "render": "render/printed-p059.png",
+      "render": null,
       "ocr": "ocr/printed-p059.json",
       "titles": [
         {
@@ -10096,7 +10064,7 @@
     {
       "printedPage": 60,
       "pdfPage": 64,
-      "render": "render/printed-p060.png",
+      "render": null,
       "ocr": "ocr/printed-p060.json",
       "titles": [
         {
@@ -10425,7 +10393,7 @@
     {
       "printedPage": 61,
       "pdfPage": 65,
-      "render": "render/printed-p061.png",
+      "render": null,
       "ocr": "ocr/printed-p061.json",
       "titles": [
         {
@@ -10490,9 +10458,9 @@
           },
           "assets": {
             "stem": {
-              "src": "assets/60965d647375964352cfe78be2398f66121dd4dd9970c9b8a24c2198800876bc.png",
-              "width": 988,
-              "height": 172
+              "src": "assets/1026b0899d59967096a53bf725d195a61d13b0c076132af093b64fa2f8f8096f.png",
+              "width": 584,
+              "height": 374
             }
           },
           "cropMethod": "override:text-options",
@@ -10565,7 +10533,7 @@
     {
       "printedPage": 62,
       "pdfPage": 66,
-      "render": "render/printed-p062.png",
+      "render": null,
       "ocr": "ocr/printed-p062.json",
       "titles": [
         {
@@ -10712,7 +10680,7 @@
     {
       "printedPage": 63,
       "pdfPage": 67,
-      "render": "render/printed-p063.png",
+      "render": null,
       "ocr": "ocr/printed-p063.json",
       "titles": [
         {
@@ -10788,9 +10756,9 @@
           },
           "assets": {
             "stem": {
-              "src": "assets/729bcb7cb8072aa056d788002cfadaab7b0ae923866174e19e38723fdb105033.png",
-              "width": 500,
-              "height": 358
+              "src": "assets/f30bc65b4eb60c83a9f42e79089a66a2e1cbe13c288cfce36aa5051b9dc06101.png",
+              "width": 802,
+              "height": 185
             }
           },
           "cropMethod": "override:text-options",
@@ -10804,7 +10772,6 @@
           "titlePage": 63,
           "pdfPage": 67,
           "title": "【 例 3 】 ( 2023 国 考 ) 把 下 面 六 个 图 形 分 为 两 类 ， 使 每 一 类 图 形 都 有 各 自 的 共同 特征 或 规",
-          "titleOcr": "【 例 3 】 ( 2023 国 考 ) 把 下 面 六 个 图 形 分 为 两 类 ， 使 每 一 类 图 形 都 有 各 自 的 共同 特征 或 规",
           "number": 3,
           "special": false,
           "section": "第五节 数量规律",
@@ -10818,59 +10785,44 @@
             "C",
             "D"
           ],
-          "optionKind": "image",
+          "optionKind": "text",
+          "options": [
+            {
+              "key": "A",
+              "text": "①②⑤，③④⑥"
+            },
+            {
+              "key": "B",
+              "text": "①②④，③⑤⑥"
+            },
+            {
+              "key": "C",
+              "text": "①④⑤，②③⑥"
+            },
+            {
+              "key": "D",
+              "text": "①③⑤，②④⑥"
+            }
+          ],
           "bbox": {
             "title": [
               89.57,
               333.79,
               475.78,
               350.5
-            ],
-            "optionsBand": [
-              612.61,
-              647.79
-            ],
-            "stem": [
-              167.57,
-              611.19,
-              373.85,
-              612.61
             ]
           },
           "assets": {
             "stem": {
-              "src": "assets/351742dcabf88a8836184a0400643dc477ceaa3b601256c664259410293bf3fd.png",
-              "width": 341,
-              "height": 172
-            },
-            "options": {
-              "A": {
-                "src": "assets/dd895a8a1b0f5efd5609971ce81243c1ffd86fe3f2e41eb25334d930e8d26c07.png",
-                "width": 168,
-                "height": 172
-              },
-              "B": {
-                "src": "assets/ad0d6608aaafa4843533bb233fec34271d21a573c70405f9f44c313df77476af.png",
-                "width": 160,
-                "height": 172
-              },
-              "C": {
-                "src": "assets/ae25e875dc74cf9f51ac6de88a3dbdb0a4586d15c82a457940ee6d3acfebdc54.png",
-                "width": 168,
-                "height": 172
-              },
-              "D": {
-                "src": "assets/5365a7295363eebe63983424aee6763456ca8423af09a6cb0b7025fe72c8ef73.png",
-                "width": 161,
-                "height": 172
-              }
+              "src": "assets/2cefc36bbe417e96363dfa59950f674ec3c8d4e06fe22b1767a8d8b1bc997ca4.png",
+              "width": 537,
+              "height": 424
             }
           },
-          "cropMethod": "cell-band",
-          "stemSource": "same-row-stem",
-          "cellCount": 4,
-          "analysisBlockCount": 0,
-          "warnings": []
+          "cropMethod": "override:text-options",
+          "warnings": [
+            "manual-override"
+          ]
         }
       ],
       "subQuestions": [],
@@ -10926,7 +10878,7 @@
     {
       "printedPage": 64,
       "pdfPage": 68,
-      "render": "render/printed-p064.png",
+      "render": null,
       "ocr": "ocr/printed-p064.json",
       "titles": [
         {
@@ -11304,7 +11256,7 @@
     {
       "printedPage": 65,
       "pdfPage": 69,
-      "render": "render/printed-p065.png",
+      "render": null,
       "ocr": "ocr/printed-p065.json",
       "titles": [
         {
@@ -11605,7 +11557,7 @@
     {
       "printedPage": 66,
       "pdfPage": 70,
-      "render": "render/printed-p066.png",
+      "render": null,
       "ocr": "ocr/printed-p066.json",
       "titles": [
         {
@@ -11970,7 +11922,7 @@
     {
       "printedPage": 67,
       "pdfPage": 71,
-      "render": "render/printed-p067.png",
+      "render": null,
       "ocr": "ocr/printed-p067.json",
       "titles": [
         {
@@ -12139,7 +12091,7 @@
     {
       "printedPage": 68,
       "pdfPage": 72,
-      "render": "render/printed-p068.png",
+      "render": null,
       "ocr": "ocr/printed-p068.json",
       "titles": [],
       "cellBands": [
@@ -12234,7 +12186,7 @@
     {
       "printedPage": 69,
       "pdfPage": 73,
-      "render": "render/printed-p069.png",
+      "render": null,
       "ocr": "ocr/printed-p069.json",
       "titles": [
         {
@@ -12547,7 +12499,7 @@
     {
       "printedPage": 70,
       "pdfPage": 74,
-      "render": "render/printed-p070.png",
+      "render": null,
       "ocr": "ocr/printed-p070.json",
       "titles": [],
       "cellBands": [],
@@ -12583,7 +12535,7 @@
     {
       "printedPage": 71,
       "pdfPage": 75,
-      "render": "render/printed-p071.png",
+      "render": null,
       "ocr": "ocr/printed-p071.json",
       "titles": [
         {
@@ -12734,7 +12686,7 @@
     {
       "printedPage": 72,
       "pdfPage": 76,
-      "render": "render/printed-p072.png",
+      "render": null,
       "ocr": "ocr/printed-p072.json",
       "titles": [
         {
@@ -12972,7 +12924,7 @@
     {
       "printedPage": 73,
       "pdfPage": 77,
-      "render": "render/printed-p073.png",
+      "render": null,
       "ocr": "ocr/printed-p073.json",
       "titles": [
         {
@@ -13210,7 +13162,7 @@
     {
       "printedPage": 74,
       "pdfPage": 78,
-      "render": "render/printed-p074.png",
+      "render": null,
       "ocr": "ocr/printed-p074.json",
       "titles": [
         {
@@ -13471,7 +13423,7 @@
     {
       "printedPage": 75,
       "pdfPage": 79,
-      "render": "render/printed-p075.png",
+      "render": null,
       "ocr": "ocr/printed-p075.json",
       "titles": [
         {
@@ -13547,9 +13499,9 @@
           },
           "assets": {
             "stem": {
-              "src": "assets/2648aae41bd783a2e52e20c6e75cf93c0b2c79c48c3510931872f845cbb03d45.png",
-              "width": 603,
-              "height": 434
+              "src": "assets/7b91015f2aea1cf13f6c30068b78d66f22bdb4fee24bf13245eb4cc7ad08df4a.png",
+              "width": 483,
+              "height": 348
             }
           },
           "cropMethod": "override:text-options",
@@ -13647,7 +13599,7 @@
     {
       "printedPage": 76,
       "pdfPage": 80,
-      "render": "render/printed-p076.png",
+      "render": null,
       "ocr": "ocr/printed-p076.json",
       "titles": [],
       "cellBands": [],
@@ -13683,7 +13635,7 @@
     {
       "printedPage": 77,
       "pdfPage": 81,
-      "render": "render/printed-p077.png",
+      "render": null,
       "ocr": "ocr/printed-p077.json",
       "titles": [],
       "cellBands": [],
@@ -13719,7 +13671,7 @@
     {
       "printedPage": 78,
       "pdfPage": 82,
-      "render": "render/printed-p078.png",
+      "render": null,
       "ocr": "ocr/printed-p078.json",
       "titles": [
         {
@@ -13853,7 +13805,7 @@
     {
       "printedPage": 79,
       "pdfPage": 83,
-      "render": "render/printed-p079.png",
+      "render": null,
       "ocr": "ocr/printed-p079.json",
       "titles": [
         {
@@ -14053,7 +14005,7 @@
     {
       "printedPage": 80,
       "pdfPage": 84,
-      "render": "render/printed-p080.png",
+      "render": null,
       "ocr": "ocr/printed-p080.json",
       "titles": [
         {
@@ -14283,7 +14235,7 @@
     {
       "printedPage": 81,
       "pdfPage": 85,
-      "render": "render/printed-p081.png",
+      "render": null,
       "ocr": "ocr/printed-p081.json",
       "titles": [
         {
@@ -14535,7 +14487,7 @@
     {
       "printedPage": 82,
       "pdfPage": 86,
-      "render": "render/printed-p082.png",
+      "render": null,
       "ocr": "ocr/printed-p082.json",
       "titles": [
         {
@@ -14883,7 +14835,7 @@
     {
       "printedPage": 83,
       "pdfPage": 87,
-      "render": "render/printed-p083.png",
+      "render": null,
       "ocr": "ocr/printed-p083.json",
       "titles": [
         {
@@ -15097,7 +15049,7 @@
     {
       "printedPage": 84,
       "pdfPage": 88,
-      "render": "render/printed-p084.png",
+      "render": null,
       "ocr": "ocr/printed-p084.json",
       "titles": [
         {
@@ -15396,7 +15348,7 @@
     {
       "printedPage": 85,
       "pdfPage": 89,
-      "render": "render/printed-p085.png",
+      "render": null,
       "ocr": "ocr/printed-p085.json",
       "titles": [
         {
@@ -15637,7 +15589,7 @@
     {
       "printedPage": 86,
       "pdfPage": 90,
-      "render": "render/printed-p086.png",
+      "render": null,
       "ocr": "ocr/printed-p086.json",
       "titles": [
         {
@@ -15889,7 +15841,7 @@
     {
       "printedPage": 87,
       "pdfPage": 91,
-      "render": "render/printed-p087.png",
+      "render": null,
       "ocr": "ocr/printed-p087.json",
       "titles": [
         {
@@ -16034,7 +15986,7 @@
     {
       "printedPage": 88,
       "pdfPage": 92,
-      "render": "render/printed-p088.png",
+      "render": null,
       "ocr": "ocr/printed-p088.json",
       "titles": [
         {
@@ -16297,7 +16249,7 @@
     {
       "printedPage": 89,
       "pdfPage": 93,
-      "render": "render/printed-p089.png",
+      "render": null,
       "ocr": "ocr/printed-p089.json",
       "titles": [
         {
@@ -16590,7 +16542,7 @@
     {
       "printedPage": 90,
       "pdfPage": 94,
-      "render": "render/printed-p090.png",
+      "render": null,
       "ocr": "ocr/printed-p090.json",
       "titles": [
         {
@@ -16834,7 +16786,7 @@
     {
       "printedPage": 91,
       "pdfPage": 95,
-      "render": "render/printed-p091.png",
+      "render": null,
       "ocr": "ocr/printed-p091.json",
       "titles": [
         {
@@ -17077,7 +17029,7 @@
     {
       "printedPage": 92,
       "pdfPage": 96,
-      "render": "render/printed-p092.png",
+      "render": null,
       "ocr": "ocr/printed-p092.json",
       "titles": [
         {
@@ -17211,7 +17163,7 @@
     {
       "printedPage": 93,
       "pdfPage": 97,
-      "render": "render/printed-p093.png",
+      "render": null,
       "ocr": "ocr/printed-p093.json",
       "titles": [
         {
@@ -17515,7 +17467,7 @@
     {
       "printedPage": 94,
       "pdfPage": 98,
-      "render": "render/printed-p094.png",
+      "render": null,
       "ocr": "ocr/printed-p094.json",
       "titles": [
         {
@@ -17835,7 +17787,7 @@
     {
       "printedPage": 95,
       "pdfPage": 99,
-      "render": "render/printed-p095.png",
+      "render": null,
       "ocr": "ocr/printed-p095.json",
       "titles": [
         {
@@ -18224,7 +18176,7 @@
     {
       "printedPage": 96,
       "pdfPage": 100,
-      "render": "render/printed-p096.png",
+      "render": null,
       "ocr": "ocr/printed-p096.json",
       "titles": [
         {
@@ -18468,7 +18420,7 @@
     {
       "printedPage": 97,
       "pdfPage": 101,
-      "render": "render/printed-p097.png",
+      "render": null,
       "ocr": "ocr/printed-p097.json",
       "titles": [
         {
@@ -18834,7 +18786,7 @@
     {
       "printedPage": 98,
       "pdfPage": 102,
-      "render": "render/printed-p098.png",
+      "render": null,
       "ocr": "ocr/printed-p098.json",
       "titles": [
         {
@@ -19144,7 +19096,7 @@
     {
       "printedPage": 99,
       "pdfPage": 103,
-      "render": "render/printed-p099.png",
+      "render": null,
       "ocr": "ocr/printed-p099.json",
       "titles": [
         {
@@ -19508,7 +19460,7 @@
     {
       "printedPage": 100,
       "pdfPage": 104,
-      "render": "render/printed-p100.png",
+      "render": null,
       "ocr": "ocr/printed-p100.json",
       "titles": [
         {
@@ -19787,7 +19739,7 @@
     {
       "printedPage": 101,
       "pdfPage": 105,
-      "render": "render/printed-p101.png",
+      "render": null,
       "ocr": "ocr/printed-p101.json",
       "titles": [
         {
@@ -20066,7 +20018,7 @@
     {
       "printedPage": 102,
       "pdfPage": 106,
-      "render": "render/printed-p102.png",
+      "render": null,
       "ocr": "ocr/printed-p102.json",
       "titles": [
         {
@@ -20333,7 +20285,7 @@
     {
       "printedPage": 103,
       "pdfPage": 107,
-      "render": "render/printed-p103.png",
+      "render": null,
       "ocr": "ocr/printed-p103.json",
       "titles": [
         {
@@ -25330,7 +25282,6 @@
       "titlePage": 56,
       "pdfPage": 60,
       "title": "【 例 1 】 点 数量",
-      "titleOcr": "【 例 1 】 点 数量",
       "number": 1,
       "special": false,
       "section": "第五节 数量规律",
@@ -25344,59 +25295,44 @@
         "C",
         "D"
       ],
-      "optionKind": "image",
+      "optionKind": "text",
+      "options": [
+        {
+          "key": "A",
+          "text": "①③⑤，②④⑥"
+        },
+        {
+          "key": "B",
+          "text": "①②③，④⑤⑥"
+        },
+        {
+          "key": "C",
+          "text": "①②⑤，③④⑥"
+        },
+        {
+          "key": "D",
+          "text": "①②⑥，③④⑤"
+        }
+      ],
       "bbox": {
         "title": [
           89.57,
           258.05,
           152.64,
           270.72
-        ],
-        "optionsBand": [
-          507.87,
-          541.19
-        ],
-        "stem": [
-          168.67,
-          507.39,
-          372.75,
-          507.87
         ]
       },
       "assets": {
         "stem": {
-          "src": "assets/27a7e4c4be41690b9c826c19913d6c173d866cdfd5c9775b7be6b68f37413498.png",
-          "width": 680,
-          "height": 116
-        },
-        "options": {
-          "A": {
-            "src": "assets/4deb6f251c0bcc119e11a09bd0564f835c5d4ac2e0efbdd7ce5f50a764afca83.png",
-            "width": 129,
-            "height": 137
-          },
-          "B": {
-            "src": "assets/c77a090dce852f5134ebee21ba4817be67e3331cdde16bb353965ea6422cb83c.png",
-            "width": 106,
-            "height": 119
-          },
-          "C": {
-            "src": "assets/78771f22cc5e94995bdc9a1fef68be43fbbd7e6adc925af0ad4cda3f10848fc0.png",
-            "width": 112,
-            "height": 119
-          },
-          "D": {
-            "src": "assets/52a5fdcf808cad7264f15cadc51cca8418232f1cad181f26c6ed974236c8bf4b.png",
-            "width": 105,
-            "height": 115
-          }
+          "src": "assets/8c07d3933167ef3c799a445f2acbd6d7a89811db5340d41de2aa0c3d3f8cf304.png",
+          "width": 934,
+          "height": 206
         }
       },
-      "cropMethod": "cell-band",
-      "stemSource": "above-blocks",
-      "cellCount": 4,
-      "analysisBlockCount": 0,
-      "warnings": []
+      "cropMethod": "override:text-options",
+      "warnings": [
+        "manual-override"
+      ]
     },
     {
       "id": "tuxing-p057-q01",
@@ -25462,7 +25398,6 @@
       "titlePage": 57,
       "pdfPage": 61,
       "title": "【 例 3 】 框 上 点",
-      "titleOcr": "【 例 3 】 框 上 点",
       "number": 3,
       "special": false,
       "section": "第五节 数量规律",
@@ -25476,59 +25411,44 @@
         "C",
         "D"
       ],
-      "optionKind": "image",
+      "optionKind": "text",
+      "options": [
+        {
+          "key": "A",
+          "text": "①④⑥，②③⑤"
+        },
+        {
+          "key": "B",
+          "text": "①②③，④⑤⑥"
+        },
+        {
+          "key": "C",
+          "text": "①③④，②⑤⑥"
+        },
+        {
+          "key": "D",
+          "text": "①③⑥，②④⑤"
+        }
+      ],
       "bbox": {
         "title": [
           89.57,
           299.81,
           153.22,
           314.78
-        ],
-        "optionsBand": [
-          587.19,
-          624.93
-        ],
-        "stem": [
-          159.66,
-          584.97,
-          381.82,
-          587.19
         ]
       },
       "assets": {
         "stem": {
-          "src": "assets/b2b376d6c21351a1c72520202320bbbab8be449ecc90d69e17f8b6c270adc5a8.png",
-          "width": 471,
-          "height": 340
-        },
-        "options": {
-          "A": {
-            "src": "assets/bbda0f0c4fcfc5ac06f96c672c1a6a71d3028aac06f8fb5754b2190f15a23741.png",
-            "width": 173,
-            "height": 190
-          },
-          "B": {
-            "src": "assets/e108025d18d717d2ce1458747fa75e40aaed514493e3b47f01695608f1036c5e.png",
-            "width": 210,
-            "height": 190
-          },
-          "C": {
-            "src": "assets/4a5776ac2b8b838940e446dfe8b00fa2e74fadceacf6223de7bfff68638357db.png",
-            "width": 193,
-            "height": 190
-          },
-          "D": {
-            "src": "assets/c6cb082a14feacd58df2cde1646fbb6f92af2c17d29e00f7d583ee89602aa249.png",
-            "width": 193,
-            "height": 183
-          }
+          "src": "assets/d5e187c3cdd70c2c542928a8b9e5495054f0b228ac0aba805ab3df09c52a6c53.png",
+          "width": 576,
+          "height": 461
         }
       },
-      "cropMethod": "cell-band",
-      "stemSource": "above-blocks",
-      "cellCount": 4,
-      "analysisBlockCount": 0,
-      "warnings": []
+      "cropMethod": "override:text-options",
+      "warnings": [
+        "manual-override"
+      ]
     },
     {
       "id": "tuxing-p058-q01",
@@ -26011,9 +25931,9 @@
       },
       "assets": {
         "stem": {
-          "src": "assets/60965d647375964352cfe78be2398f66121dd4dd9970c9b8a24c2198800876bc.png",
-          "width": 988,
-          "height": 172
+          "src": "assets/1026b0899d59967096a53bf725d195a61d13b0c076132af093b64fa2f8f8096f.png",
+          "width": 584,
+          "height": 374
         }
       },
       "cropMethod": "override:text-options",
@@ -26143,9 +26063,9 @@
       },
       "assets": {
         "stem": {
-          "src": "assets/729bcb7cb8072aa056d788002cfadaab7b0ae923866174e19e38723fdb105033.png",
-          "width": 500,
-          "height": 358
+          "src": "assets/f30bc65b4eb60c83a9f42e79089a66a2e1cbe13c288cfce36aa5051b9dc06101.png",
+          "width": 802,
+          "height": 185
         }
       },
       "cropMethod": "override:text-options",
@@ -26159,7 +26079,6 @@
       "titlePage": 63,
       "pdfPage": 67,
       "title": "【 例 3 】 ( 2023 国 考 ) 把 下 面 六 个 图 形 分 为 两 类 ， 使 每 一 类 图 形 都 有 各 自 的 共同 特征 或 规",
-      "titleOcr": "【 例 3 】 ( 2023 国 考 ) 把 下 面 六 个 图 形 分 为 两 类 ， 使 每 一 类 图 形 都 有 各 自 的 共同 特征 或 规",
       "number": 3,
       "special": false,
       "section": "第五节 数量规律",
@@ -26173,59 +26092,44 @@
         "C",
         "D"
       ],
-      "optionKind": "image",
+      "optionKind": "text",
+      "options": [
+        {
+          "key": "A",
+          "text": "①②⑤，③④⑥"
+        },
+        {
+          "key": "B",
+          "text": "①②④，③⑤⑥"
+        },
+        {
+          "key": "C",
+          "text": "①④⑤，②③⑥"
+        },
+        {
+          "key": "D",
+          "text": "①③⑤，②④⑥"
+        }
+      ],
       "bbox": {
         "title": [
           89.57,
           333.79,
           475.78,
           350.5
-        ],
-        "optionsBand": [
-          612.61,
-          647.79
-        ],
-        "stem": [
-          167.57,
-          611.19,
-          373.85,
-          612.61
         ]
       },
       "assets": {
         "stem": {
-          "src": "assets/351742dcabf88a8836184a0400643dc477ceaa3b601256c664259410293bf3fd.png",
-          "width": 341,
-          "height": 172
-        },
-        "options": {
-          "A": {
-            "src": "assets/dd895a8a1b0f5efd5609971ce81243c1ffd86fe3f2e41eb25334d930e8d26c07.png",
-            "width": 168,
-            "height": 172
-          },
-          "B": {
-            "src": "assets/ad0d6608aaafa4843533bb233fec34271d21a573c70405f9f44c313df77476af.png",
-            "width": 160,
-            "height": 172
-          },
-          "C": {
-            "src": "assets/ae25e875dc74cf9f51ac6de88a3dbdb0a4586d15c82a457940ee6d3acfebdc54.png",
-            "width": 168,
-            "height": 172
-          },
-          "D": {
-            "src": "assets/5365a7295363eebe63983424aee6763456ca8423af09a6cb0b7025fe72c8ef73.png",
-            "width": 161,
-            "height": 172
-          }
+          "src": "assets/2cefc36bbe417e96363dfa59950f674ec3c8d4e06fe22b1767a8d8b1bc997ca4.png",
+          "width": 537,
+          "height": 424
         }
       },
-      "cropMethod": "cell-band",
-      "stemSource": "same-row-stem",
-      "cellCount": 4,
-      "analysisBlockCount": 0,
-      "warnings": []
+      "cropMethod": "override:text-options",
+      "warnings": [
+        "manual-override"
+      ]
     },
     {
       "id": "tuxing-p064-q01",
@@ -31831,6 +31735,6 @@
     "subQuestions": 0,
     "numbered": 160,
     "special": 1,
-    "textOptions": 27
+    "textOptions": 30
   }
 }

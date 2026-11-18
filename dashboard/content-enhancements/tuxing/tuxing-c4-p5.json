@@ -214,8 +214,8 @@
       "blockId": "tuxing-c4-p5-q01",
       "optionKey": "A",
       "set": {
-        "note": "本项与题干六图分组不匹配，具体以解析为准",
-        "noteTone": "neutral"
+        "note": "①是 2 个交点、③⑤是 4 个，A 组混杂两种数量。",
+        "noteTone": "negative"
       }
     },
     {
@@ -223,8 +223,8 @@
       "blockId": "tuxing-c4-p5-q01",
       "optionKey": "B",
       "set": {
-        "note": "本项与题干规律不符，具体差异以解析为准",
-        "noteTone": "neutral"
+        "note": "①②是 2 个交点、③是 4 个，B 组混杂两种数量。",
+        "noteTone": "negative"
       }
     },
     {
@@ -232,8 +232,8 @@
       "blockId": "tuxing-c4-p5-q01",
       "optionKey": "C",
       "set": {
-        "note": "本项与题干规律不符，具体差异以解析为准",
-        "noteTone": "neutral"
+        "note": "①②是 2 个交点、⑤是 4 个，C 组混杂两种数量。",
+        "noteTone": "negative"
       }
     },
     {
@@ -241,7 +241,7 @@
       "blockId": "tuxing-c4-p5-q01",
       "optionKey": "D",
       "set": {
-        "note": "正确：直线与圆只有1个交点，其余项为2或4个",
+        "note": "①②⑥=2 个交点、③④⑤=4 个，按交点数二分成立。",
         "noteTone": "positive"
       }
     },
@@ -286,7 +286,7 @@
       "blockId": "tuxing-c4-p5-q03",
       "optionKey": "A",
       "set": {
-        "note": "框上点为4个，比正确项多出1个",
+        "note": "①④是 4 个框上点、⑥是 5 个，A 组混杂两种数量。",
         "noteTone": "negative"
       }
     },
@@ -295,7 +295,7 @@
       "blockId": "tuxing-c4-p5-q03",
       "optionKey": "B",
       "set": {
-        "note": "框上点为4个，与正确项的3个不符",
+        "note": "①③是 4 个框上点、②是 5 个，B 组混杂两种数量。",
         "noteTone": "negative"
       }
     },
@@ -304,7 +304,7 @@
       "blockId": "tuxing-c4-p5-q03",
       "optionKey": "C",
       "set": {
-        "note": "正确：内部线与外框仅3个框上点，四项中唯一",
+        "note": "①③④=4 个框上点、②⑤⑥=5 个，按框上点二分成立。",
         "noteTone": "positive"
       }
     },
@@ -313,7 +313,7 @@
       "blockId": "tuxing-c4-p5-q03",
       "optionKey": "D",
       "set": {
-        "note": "框上点为4个，数量比正确项多1",
+        "note": "①③是 4 个框上点、⑥是 5 个，D 组混杂两种数量。",
         "noteTone": "negative"
       }
     },

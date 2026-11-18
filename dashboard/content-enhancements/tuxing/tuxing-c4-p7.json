@@ -286,8 +286,8 @@
       "blockId": "tuxing-c4-p7-q03",
       "optionKey": "A",
       "set": {
-        "note": "题干图与解析不一致，选项差异以解析为准。",
-        "noteTone": "neutral"
+        "note": "①⑤圆比方多 1、②方比圆多 1，A 组混杂两种关系。",
+        "noteTone": "negative"
       }
     },
     {
@@ -295,8 +295,8 @@
       "blockId": "tuxing-c4-p7-q03",
       "optionKey": "B",
       "set": {
-        "note": "题干图与解析不一致，无法按图核对，具体以解析为准。",
-        "noteTone": "neutral"
+        "note": "①④圆比方多 1、②方比圆多 1，B 组混杂两种关系。",
+        "noteTone": "negative"
       }
     },
     {
@@ -304,7 +304,7 @@
       "blockId": "tuxing-c4-p7-q03",
       "optionKey": "C",
       "set": {
-        "note": "正确：①④⑤满足圆−方=1，②③⑥满足方−圆=1，C 的分组与解析一致。",
+        "note": "①④⑤圆比方多 1、②③⑥方比圆多 1，二分成立。",
         "noteTone": "positive"
       }
     },
@@ -313,8 +313,8 @@
       "blockId": "tuxing-c4-p7-q03",
       "optionKey": "D",
       "set": {
-        "note": "选项图为空，无法核对，具体差异以解析为准。",
-        "noteTone": "neutral"
+        "note": "①⑤圆比方多 1、③方比圆多 1，D 组混杂两种关系。",
+        "noteTone": "negative"
       }
     },
     {

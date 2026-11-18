@@ -1,6 +1,6 @@
 # 图推裁图 QA
 
-> 生成时间：2026-10-25T16:47:31.975919+00:00
+> 生成时间：2026-11-18T11:06:05.231317+00:00
 > 范围：正文印1–103
 
 | 题 id | 印页 | 题号 | 节/考点 | 选项类型 | stem | 选项 | 解析图 | 裁法 | warnings |
@@ -73,9 +73,9 @@
 | tuxing-p054-q01 | 54 | 2 | 第五节 数量规律 / 笔画 | text | ✓ | 文字 4 | — | override:text-options | manual-override |
 | tuxing-p054-q02 | 54 | 3 | 第五节 数量规律 / 笔画 | text | ✓ | 文字 4 | — | override:text-options | manual-override |
 | tuxing-p054-q03 | 54 | 4 | 第五节 数量规律 / 笔画 | text | ✓ | 文字 4 | — | override:text-options | manual-override |
-| tuxing-p056-q01 | 56 | 1 | 第五节 数量规律 / 点 | image | ✓ | A,B,C,D | — | cell-band | — |
+| tuxing-p056-q01 | 56 | 1 | 第五节 数量规律 / 点 | text | ✓ | 文字 4 | — | override:text-options | manual-override |
 | tuxing-p057-q01 | 57 | 2 | 第五节 数量规律 / 点 | text | ✓ | 文字 4 | — | override:text-options | manual-override |
-| tuxing-p057-q02 | 57 | 3 | 第五节 数量规律 / 点 | image | ✓ | A,B,C,D | — | cell-band | — |
+| tuxing-p057-q02 | 57 | 3 | 第五节 数量规律 / 点 | text | ✓ | 文字 4 | — | override:text-options | manual-override |
 | tuxing-p058-q01 | 58 | 4 | 第五节 数量规律 / 点 | image | ✓ | A,B,C,D | — | label-row | — |
 | tuxing-p058-q02 | 58 | 5 | 第五节 数量规律 / 点 | image | ✓ | A,B,C,D | — | cell-band | — |
 | tuxing-p059-q01 | 59 | 1 | 第五节 数量规律 / 线 | image | ✓ | A,B,C,D | — | override:row | manual-override |
@@ -85,7 +85,7 @@
 | tuxing-p061-q01 | 61 | 5 | 第五节 数量规律 / 线 | text | ✓ | 文字 4 | — | override:text-options | manual-override |
 | tuxing-p062-q01 | 62 | 1 | 第五节 数量规律 / 元素 | image | ✓ | A,B,C,D | — | cell-band | — |
 | tuxing-p063-q01 | 63 | 2 | 第五节 数量规律 / 元素 | text | ✓ | 文字 4 | — | override:text-options | manual-override |
-| tuxing-p063-q02 | 63 | 3 | 第五节 数量规律 / 元素 | image | ✓ | A,B,C,D | — | cell-band | — |
+| tuxing-p063-q02 | 63 | 3 | 第五节 数量规律 / 元素 | text | ✓ | 文字 4 | — | override:text-options | manual-override |
 | tuxing-p064-q01 | 64 | 4 | 第五节 数量规律 / 元素 | image | ✓ | A,B,C,D | — | cell-band | — |
 | tuxing-p064-q02 | 64 | 5 | 第五节 数量规律 / 元素 | image | ✓ | A,B,C,D | — | cell-band | — |
 | tuxing-p064-q03 | 64 | 6 | 第五节 数量规律 / 元素 | image | ✓ | A,B,C,D | — | cell-band | — |

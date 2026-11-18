@@ -538,7 +538,7 @@
       "blockId": "tuxing-c3-p2-q10",
       "optionKey": "A",
       "set": {
-        "note": "拆分后一笔画部分的对称属性与题干不符，见解析",
+        "note": "一笔画小图的对称类型与交替序列不符，规律待对原稿复核。",
         "noteTone": "neutral"
       }
     },
@@ -547,7 +547,7 @@
       "blockId": "tuxing-c3-p2-q10",
       "optionKey": "B",
       "set": {
-        "note": "正确：一笔画部分中心对称，另一部分轴对称",
+        "note": "一笔画小图中心对称，接续轴/中交替序列，规律待复核。",
         "noteTone": "positive"
       }
     },
@@ -556,7 +556,7 @@
       "blockId": "tuxing-c3-p2-q10",
       "optionKey": "C",
       "set": {
-        "note": "本项两部分的一笔画与对称属性不符，具体见解析",
+        "note": "一笔画小图的对称类型与交替序列不符，规律待对原稿复核。",
         "noteTone": "neutral"
       }
     },
@@ -565,7 +565,7 @@
       "blockId": "tuxing-c3-p2-q10",
       "optionKey": "D",
       "set": {
-        "note": "本项拆分关系与题干规律不符，具体差异以解析为准",
+        "note": "一笔画小图的对称类型与交替序列不符，规律待对原稿复核。",
         "noteTone": "neutral"
       }
     },

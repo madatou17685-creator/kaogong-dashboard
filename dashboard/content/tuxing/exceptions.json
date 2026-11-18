@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-10-25T16:47:31.975501+00:00",
+  "generatedAt": "2026-11-18T11:06:05.230505+00:00",
   "exceptions": [
     {
       "id": "tuxing-p011-q01",
@@ -244,7 +244,27 @@
       "resolution": "crop-overrides.json"
     },
     {
+      "id": "tuxing-p056-q01",
+      "printedPage": 56,
+      "kind": "layout-text-options",
+      "warnings": [
+        "manual-override"
+      ],
+      "status": "resolved",
+      "resolution": "crop-overrides.json"
+    },
+    {
       "id": "tuxing-p057-q01",
+      "printedPage": 57,
+      "kind": "layout-text-options",
+      "warnings": [
+        "manual-override"
+      ],
+      "status": "resolved",
+      "resolution": "crop-overrides.json"
+    },
+    {
+      "id": "tuxing-p057-q02",
       "printedPage": 57,
       "kind": "layout-text-options",
       "warnings": [
@@ -275,6 +295,16 @@
     },
     {
       "id": "tuxing-p063-q01",
+      "printedPage": 63,
+      "kind": "layout-text-options",
+      "warnings": [
+        "manual-override"
+      ],
+      "status": "resolved",
+      "resolution": "crop-overrides.json"
+    },
+    {
+      "id": "tuxing-p063-q02",
       "printedPage": 63,
       "kind": "layout-text-options",
       "warnings": [

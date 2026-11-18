@@ -355,7 +355,7 @@
       "questionId": 2,
       "stem": "把下面的六个图形分为两类，使每一类图形都有各自的共同特征或规律，分类正确的一项是：",
       "stemMedia": {
-        "src": "assets/729bcb7cb8072aa056d788002cfadaab7b0ae923866174e19e38723fdb105033.png",
+        "src": "assets/f30bc65b4eb60c83a9f42e79089a66a2e1cbe13c288cfce36aa5051b9dc06101.png",
         "alt": "例2 元素分类 题干图",
         "maxWidth": "min(44rem, 100%)"
       },
@@ -470,46 +470,42 @@
       "questionId": 3,
       "stem": "把下面六个图形分为两类，使每一类图形都有各自的共同特征或规律，分类正确的一项是：",
       "stemMedia": {
-        "src": "assets/351742dcabf88a8836184a0400643dc477ceaa3b601256c664259410293bf3fd.png",
+        "src": "assets/2cefc36bbe417e96363dfa59950f674ec3c8d4e06fe22b1767a8d8b1bc997ca4.png",
         "alt": "例3 2 种元素：运算 题干图",
         "maxWidth": "min(44rem, 100%)"
       },
       "options": [
         {
           "key": "A",
-          "text": [],
-          "media": {
-            "src": "assets/dd895a8a1b0f5efd5609971ce81243c1ffd86fe3f2e41eb25334d930e8d26c07.png",
-            "alt": "例3 2 种元素：运算 选项 A",
-            "maxWidth": "min(8.5rem, 100%)"
-          }
+          "text": [
+            {
+              "text": "①②⑤，③④⑥"
+            }
+          ]
         },
         {
           "key": "B",
-          "text": [],
-          "media": {
-            "src": "assets/ad0d6608aaafa4843533bb233fec34271d21a573c70405f9f44c313df77476af.png",
-            "alt": "例3 2 种元素：运算 选项 B",
-            "maxWidth": "min(8.5rem, 100%)"
-          }
+          "text": [
+            {
+              "text": "①②④，③⑤⑥"
+            }
+          ]
         },
         {
           "key": "C",
-          "text": [],
-          "media": {
-            "src": "assets/ae25e875dc74cf9f51ac6de88a3dbdb0a4586d15c82a457940ee6d3acfebdc54.png",
-            "alt": "例3 2 种元素：运算 选项 C",
-            "maxWidth": "min(8.5rem, 100%)"
-          }
+          "text": [
+            {
+              "text": "①④⑤，②③⑥"
+            }
+          ]
         },
         {
           "key": "D",
-          "text": [],
-          "media": {
-            "src": "assets/5365a7295363eebe63983424aee6763456ca8423af09a6cb0b7025fe72c8ef73.png",
-            "alt": "例3 2 种元素：运算 选项 D",
-            "maxWidth": "min(8.5rem, 100%)"
-          }
+          "text": [
+            {
+              "text": "①③⑤，②④⑥"
+            }
+          ]
         }
       ],
       "answer": "C",

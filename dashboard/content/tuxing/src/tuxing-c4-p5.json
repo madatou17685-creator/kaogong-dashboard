@@ -254,46 +254,42 @@
       "questionId": 1,
       "stem": "把下面的六个图形分为两类，使每一类图形都有各自的共同特征或规律，分类正确的是：",
       "stemMedia": {
-        "src": "assets/27a7e4c4be41690b9c826c19913d6c173d866cdfd5c9775b7be6b68f37413498.png",
+        "src": "assets/8c07d3933167ef3c799a445f2acbd6d7a89811db5340d41de2aa0c3d3f8cf304.png",
         "alt": "例1 点数量 题干图",
         "maxWidth": "min(44rem, 100%)"
       },
       "options": [
         {
           "key": "A",
-          "text": [],
-          "media": {
-            "src": "assets/4deb6f251c0bcc119e11a09bd0564f835c5d4ac2e0efbdd7ce5f50a764afca83.png",
-            "alt": "例1 点数量 选项 A",
-            "maxWidth": "min(8.5rem, 100%)"
-          }
+          "text": [
+            {
+              "text": "①③⑤，②④⑥"
+            }
+          ]
         },
         {
           "key": "B",
-          "text": [],
-          "media": {
-            "src": "assets/c77a090dce852f5134ebee21ba4817be67e3331cdde16bb353965ea6422cb83c.png",
-            "alt": "例1 点数量 选项 B",
-            "maxWidth": "min(8.5rem, 100%)"
-          }
+          "text": [
+            {
+              "text": "①②③，④⑤⑥"
+            }
+          ]
         },
         {
           "key": "C",
-          "text": [],
-          "media": {
-            "src": "assets/78771f22cc5e94995bdc9a1fef68be43fbbd7e6adc925af0ad4cda3f10848fc0.png",
-            "alt": "例1 点数量 选项 C",
-            "maxWidth": "min(8.5rem, 100%)"
-          }
+          "text": [
+            {
+              "text": "①②⑤，③④⑥"
+            }
+          ]
         },
         {
           "key": "D",
-          "text": [],
-          "media": {
-            "src": "assets/52a5fdcf808cad7264f15cadc51cca8418232f1cad181f26c6ed974236c8bf4b.png",
-            "alt": "例1 点数量 选项 D",
-            "maxWidth": "min(8.5rem, 100%)"
-          }
+          "text": [
+            {
+              "text": "①②⑥，③④⑤"
+            }
+          ]
         }
       ],
       "answer": "D",
@@ -488,46 +484,42 @@
       "questionId": 3,
       "stem": "把下面的六个图形分为两类，使每一类图形都有各自的共同特征或规律，分类正确的一项是：",
       "stemMedia": {
-        "src": "assets/b2b376d6c21351a1c72520202320bbbab8be449ecc90d69e17f8b6c270adc5a8.png",
+        "src": "assets/d5e187c3cdd70c2c542928a8b9e5495054f0b228ac0aba805ab3df09c52a6c53.png",
         "alt": "例3 框上点 题干图",
         "maxWidth": "min(44rem, 100%)"
       },
       "options": [
         {
           "key": "A",
-          "text": [],
-          "media": {
-            "src": "assets/bbda0f0c4fcfc5ac06f96c672c1a6a71d3028aac06f8fb5754b2190f15a23741.png",
-            "alt": "例3 框上点 选项 A",
-            "maxWidth": "min(8.5rem, 100%)"
-          }
+          "text": [
+            {
+              "text": "①④⑥，②③⑤"
+            }
+          ]
         },
         {
           "key": "B",
-          "text": [],
-          "media": {
-            "src": "assets/e108025d18d717d2ce1458747fa75e40aaed514493e3b47f01695608f1036c5e.png",
-            "alt": "例3 框上点 选项 B",
-            "maxWidth": "min(8.5rem, 100%)"
-          }
+          "text": [
+            {
+              "text": "①②③，④⑤⑥"
+            }
+          ]
         },
         {
           "key": "C",
-          "text": [],
-          "media": {
-            "src": "assets/4a5776ac2b8b838940e446dfe8b00fa2e74fadceacf6223de7bfff68638357db.png",
-            "alt": "例3 框上点 选项 C",
-            "maxWidth": "min(8.5rem, 100%)"
-          }
+          "text": [
+            {
+              "text": "①③④，②⑤⑥"
+            }
+          ]
         },
         {
           "key": "D",
-          "text": [],
-          "media": {
-            "src": "assets/c6cb082a14feacd58df2cde1646fbb6f92af2c17d29e00f7d583ee89602aa249.png",
-            "alt": "例3 框上点 选项 D",
-            "maxWidth": "min(8.5rem, 100%)"
-          }
+          "text": [
+            {
+              "text": "①③⑥，②④⑤"
+            }
+          ]
         }
       ],
       "answer": "C",
