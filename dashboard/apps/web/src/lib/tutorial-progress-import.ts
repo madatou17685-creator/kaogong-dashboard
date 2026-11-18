@@ -1,19 +1,31 @@
 /**
- * 教程进度 JSON 导入（M34.4）
+ * 教程进度 JSON 导入（M34.4；M61.3 扩 drills）
  *
  * 纯函数层：解析信封、生成 preview、合并。不碰 localStorage / DOM。
  *
  * 安全约定（任务书 §4.5）：
- *   - 只处理 tutorials；shenlun 字段保留但不应用；
- *   - 坏 JSON / 坏信封 / tutorials 条目不是对象 → 直接失败，调用方不得写盘；
- *   - 未知 tutorialKey 忽略并列出；
+ *   - 只处理 tutorials 与 drills；shenlun 字段保留但不应用；
+ *   - 坏 JSON / 坏信封 / tutorials 或 drills 条目不是对象 → 直接失败，调用方不得写盘；
+ *   - 未知 tutorialKey / 未知 drill key 忽略并列出；
  *   - 只 merge，不 replace；合并前由 UI 先下载备份。
  *
  * attempts 合并：
  *   - 按 at 去重合并 → 按 at 升序 → 保留第 1 条 + 最近 19 条 → 重编号 1..n；
  *   - 任一侧首答已被截断（firstAttemptUntraceable / attempts[0].attempt > 1）
  *     就保留标记，buildTutorialStats 不会把重编号后的“窗口最早一条”当首答。
+ *
+ * drills 合并（M61.3，envelope schemaVersion 2）：
+ *   - 仅处理 DRILL_TUTORIAL_KEYS（tuxing / shuliang）；v1 旧文件无 drills → 空处理；
+ *   - attempts 按 (itemId, kind, at) 去重并集 → 按 at 升序 → 保尾 500；
+ *   - runs 按 id 去重并集 → 按 at 升序 → 保尾 50。
  */
+import {
+  emptyDrillProgress,
+  mergeDrillProgress,
+  parseDrillProgress,
+  DRILL_TUTORIAL_KEYS,
+  type DrillProgress,
+} from "./tutorial-drill.ts";
 import {
   emptyProgress,
   parseProgress,
@@ -23,9 +35,11 @@ import {
 } from "./tutorial-learning.ts";
 
 export interface TutorialImportEnvelope {
-  schemaVersion: 1;
+  schemaVersion: 1 | 2;
   exportedAt: string | null;
   tutorials: Record<string, unknown>;
+  /** envelope v2 才有；v1 旧文件缺省按空处理 */
+  drills?: Record<string, unknown>;
 }
 
 export type ParseImportEnvelopeResult =
@@ -55,15 +69,29 @@ export interface TutorialImportPreview {
 export interface TutorialImportPlan {
   previews: TutorialImportPreview[];
   unknownKeys: string[];
+  /** 训练场（drills）预览；v1 文件或无 drills 时为空 */
+  drillPreviews: TutorialDrillImportPreview[];
+  unknownDrillKeys: string[];
   /** 只含已知教程；确认后才写回 localStorage */
   merged: Record<string, TutorialProgress>;
+  /** 只含 DRILL_TUTORIAL_KEYS；确认后写回 kg:tutorial-drill:v1:{key} */
+  mergedDrills: Record<string, DrillProgress>;
+}
+
+export interface TutorialDrillImportPreview {
+  tutorialKey: string;
+  tutorialTitle: string;
+  localAttempts: number;
+  importedAttempts: number;
+  localRuns: number;
+  importedRuns: number;
 }
 
 function isRecord(value: unknown): value is Record<string, unknown> {
   return typeof value === "object" && value !== null && !Array.isArray(value);
 }
 
-/** 信封必须显式 schemaVersion 1；unknown / 缺字段直接失败 */
+/** 信封必须显式 schemaVersion 1 或 2；unknown / 缺字段直接失败 */
 export function parseTutorialProgressEnvelope(
   raw: string,
 ): ParseImportEnvelopeResult {
@@ -76,8 +104,8 @@ export function parseTutorialProgressEnvelope(
   if (!isRecord(parsed)) {
     return { ok: false, error: "导入信封不是对象" };
   }
-  if (parsed.schemaVersion !== 1) {
-    return { ok: false, error: "导入信封 schemaVersion 不是 1" };
+  if (parsed.schemaVersion !== 1 && parsed.schemaVersion !== 2) {
+    return { ok: false, error: "导入信封 schemaVersion 不是 1/2" };
   }
   if (!isRecord(parsed.tutorials)) {
     return { ok: false, error: "导入信封缺少 tutorials 对象" };
@@ -87,13 +115,21 @@ export function parseTutorialProgressEnvelope(
       return { ok: false, error: `tutorials.${key} 不是对象` };
     }
   }
+  const drills =
+    parsed.schemaVersion === 2 && isRecord(parsed.drills) ? parsed.drills : {};
+  for (const [key, value] of Object.entries(drills)) {
+    if (!isRecord(value)) {
+      return { ok: false, error: `drills.${key} 不是对象` };
+    }
+  }
   return {
     ok: true,
     envelope: {
-      schemaVersion: 1,
+      schemaVersion: parsed.schemaVersion,
       exportedAt:
         typeof parsed.exportedAt === "string" ? parsed.exportedAt : null,
       tutorials: parsed.tutorials,
+      ...(parsed.schemaVersion === 2 ? { drills } : {}),
     },
   };
 }
@@ -274,13 +310,16 @@ function countAttemptEntries(map: TutorialProgress["attempts"]): number {
 /**
  * 生成 preview + 合并结果；不写任何存储。
  * 未知 key 不进入 merged，只在 unknownKeys 中列出。
+ * drills（v2）：只处理 DRILL_TUTORIAL_KEYS，未知 drill key 列入 unknownDrillKeys。
  */
 export function buildTutorialImportPlan({
   currentByKey,
+  currentDrillByKey = {},
   envelope,
   tutorials,
 }: {
   currentByKey: Record<string, TutorialProgress>;
+  currentDrillByKey?: Record<string, DrillProgress>;
   envelope: TutorialImportEnvelope;
   tutorials: readonly { key: string; title: string }[];
 }): TutorialImportPlan {
@@ -357,5 +396,29 @@ export function buildTutorialImportPlan({
     merged[tutorial.key] = mergeTutorialProgress(local, imported);
   }
 
-  return { previews, unknownKeys, merged };
+  const drills = envelope.drills ?? {};
+  const drillKnown = new Set<string>(DRILL_TUTORIAL_KEYS);
+  const unknownDrillKeys = Object.keys(drills).filter(
+    (key) => !drillKnown.has(key),
+  );
+  const drillPreviews: TutorialDrillImportPreview[] = [];
+  const mergedDrills: Record<string, DrillProgress> = {};
+  for (const key of DRILL_TUTORIAL_KEYS) {
+    const raw = drills[key];
+    if (raw === undefined) continue;
+    if (!isRecord(raw)) continue; // 信封校验已拦截；这里防御性跳过
+    const imported = parseDrillProgress(JSON.stringify(raw));
+    const local = currentDrillByKey[key] ?? emptyDrillProgress();
+    drillPreviews.push({
+      tutorialKey: key,
+      tutorialTitle: known.get(key)?.title ?? key,
+      localAttempts: local.attempts.length,
+      importedAttempts: imported.attempts.length,
+      localRuns: local.runs.length,
+      importedRuns: imported.runs.length,
+    });
+    mergedDrills[key] = mergeDrillProgress(local, imported);
+  }
+
+  return { previews, unknownKeys, drillPreviews, unknownDrillKeys, merged, mergedDrills };
 }

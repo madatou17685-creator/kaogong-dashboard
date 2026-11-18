@@ -5,6 +5,7 @@ import {
   emptyShenlunProgress,
   setShenlunDraft,
 } from "./shenlun-learning.ts";
+import { emptyDrillProgress } from "./tutorial-drill.ts";
 
 test("导出信封把教程与申论分命名空间，保留申论草稿", () => {
   const progress = setShenlunDraft(
@@ -16,6 +17,7 @@ test("导出信封把教程与申论分命名空间，保留申论草稿", () =>
   );
   const exported = buildTutorialProgressExport({
     tutorials: { ziliaofenxi: { schemaVersion: 1 } },
+    drills: { tuxing: emptyDrillProgress() },
     shenlun: {
       storageKey: "kg:shenlun:v1",
       progress,
@@ -23,10 +25,11 @@ test("导出信封把教程与申论分命名空间，保留申论草稿", () =>
     },
     exportedAt: "2026-11-02T00:00:00.000Z",
   });
-  assert.equal(exported.schemaVersion, 1);
+  assert.equal(exported.schemaVersion, 2);
   assert.deepEqual(exported.tutorials, {
     ziliaofenxi: { schemaVersion: 1 },
   });
+  assert.deepEqual(exported.drills, { tuxing: emptyDrillProgress() });
   const shenlun = exported.shenlun as {
     storageKey: string;
     progress: typeof progress;
@@ -45,8 +48,10 @@ test("导出信封把教程与申论分命名空间，保留申论草稿", () =>
 test("不包含申论时 shenlun 明确为 null，不伪造记录", () => {
   const exported = buildTutorialProgressExport({
     tutorials: { ziliaofenxi: {} },
+    drills: {},
     shenlun: null,
     exportedAt: "2026-11-02T00:00:00.000Z",
   });
   assert.equal(exported.shenlun, null);
+  assert.deepEqual(exported.drills, {});
 });

@@ -479,9 +479,18 @@ async function runTimingAndIndex(
     bodyAfterSubmit.includes("本页用时"),
   );
 
+  // M52-ZLX 起答题卡纳入 step-drill / calc-input 等全部互动块（M60 给本页加了 sd01），
+  // chip 总数 = 例题数 + 推演/填空块数；已答 N 与未做筛选都按互动块总数算。
   const chips = await count(cdp, "[data-question-index-item]");
-  check(step, "答题卡 chip 数 = 例题数", chips, exampleCount);
-  checkTrue(step, "答题卡显示已答 1/N", bodyAfterSubmit.includes(`已答 1/${exampleCount} 题`));
+  const drillBlocks =
+    (await count(cdp, '[data-block-type="step-drill"]')) +
+    (await count(cdp, '[data-block-type="calc-input"]'));
+  check(step, "答题卡 chip 数 = 互动块总数", chips, exampleCount + drillBlocks);
+  checkTrue(
+    step,
+    "答题卡显示已答 1/N",
+    bodyAfterSubmit.includes(`已答 1/${chips}`),
+  );
 
   await click(cdp, '[data-question-index-filter="unanswered"]');
   await sleep(150);
@@ -489,7 +498,7 @@ async function runTimingAndIndex(
     step,
     "未做筛选计数",
     await count(cdp, "[data-question-index-item]"),
-    exampleCount - 1,
+    chips - 1,
   );
 
   const isWrong = progress?.answers?.[firstBlockId ?? ""]?.correct === false;

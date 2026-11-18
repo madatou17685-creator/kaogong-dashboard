@@ -5,7 +5,8 @@
  *  - 页内：kg:tutorial:v1:{tutorialKey}（answers/attempts，计入正确率与答题卡）
  *  - 训练场：kg:tutorial-drill:v1:{tutorialKey}（只用于训练记录）
  *
- * 不写 DB、不写粉笔错题库；导出/导入 envelope 暂不包含本 key。
+ * 不写 DB、不写粉笔错题库；M61.3 起纳入进度导出/导入信封
+ * （envelope schemaVersion 2 的 drills 字段；v1 旧文件无此字段，导入端兼容为空）。
  */
 export const DRILL_SCHEMA_VERSION = 1;
 export const DRILL_ATTEMPT_LIMIT = 500;
@@ -194,4 +195,45 @@ export function formatDrillDuration(durationMs: number): string {
   const minutes = Math.floor(totalSeconds / 60);
   const seconds = totalSeconds % 60;
   return `${minutes}:${String(seconds).padStart(2, "0")}`;
+}
+
+/** 有训练场的教程（drills 路由与导出信封 drills 字段共用这份清单） */
+export const DRILL_TUTORIAL_KEYS = ["tuxing", "shuliang"] as const;
+
+/**
+ * 合并两份训练场记录（M61.3，进度导入用）：
+ *  - attempts 按 (itemId, kind, at) 去重并集（相同取本地）→ 按 at 升序 → 保尾 DRILL_ATTEMPT_LIMIT 条
+ *  - runs 按 id 去重并集（相同取本地）→ 按 at 升序 → 保尾 DRILL_RUN_LIMIT 条
+ * 与主进度同哲学：只 merge 不 replace；结果再走一次 parseDrillProgress 校验。
+ */
+export function mergeDrillProgress(
+  local: DrillProgress,
+  imported: DrillProgress,
+): DrillProgress {
+  const attemptKeys = new Set<string>();
+  const attempts: DrillAttempt[] = [];
+  for (const attempt of [...local.attempts, ...imported.attempts]) {
+    const key = `${attempt.itemId}|${attempt.kind}|${attempt.at}`;
+    if (attemptKeys.has(key)) continue;
+    attemptKeys.add(key);
+    attempts.push(attempt);
+  }
+  attempts.sort((left, right) => left.at - right.at);
+
+  const runIds = new Set<string>();
+  const runs: DrillRun[] = [];
+  for (const run of [...local.runs, ...imported.runs]) {
+    if (runIds.has(run.id)) continue;
+    runIds.add(run.id);
+    runs.push(run);
+  }
+  runs.sort((left, right) => left.at - right.at);
+
+  return parseDrillProgress(
+    JSON.stringify({
+      schemaVersion: DRILL_SCHEMA_VERSION,
+      attempts: attempts.slice(-DRILL_ATTEMPT_LIMIT),
+      runs: runs.slice(-DRILL_RUN_LIMIT),
+    }),
+  );
 }

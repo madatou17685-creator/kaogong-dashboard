@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import { AlertTriangle, Download, Upload, X } from "lucide-react";
 import { readStoredProgress } from "@/components/tutorial/use-tutorial-progress";
 import { readStoredShenlunProgress } from "@/components/tutorial/use-shenlun-progress";
+import { readStoredDrillProgress } from "@/components/tutorial/drill-storage";
 import { buildTutorialProgressExport } from "@/lib/tutorial-progress-export";
 import {
   buildTutorialImportPlan,
@@ -12,12 +13,13 @@ import {
   type TutorialImportPlan,
 } from "@/lib/tutorial-progress-import";
 import { tutorialProgressKey } from "@/components/tutorial/use-tutorial-progress";
+import { DRILL_TUTORIAL_KEYS, drillStorageKey } from "@/lib/tutorial-drill";
 
 /**
- * 教程进度导入（M34.4）
+ * 教程进度导入（M34.4；M61.3 扩训练场 drills）
  *
  * 流程：选文件 → 校验信封 → preview（不写盘）→ 确认 → 下载备份 →
- * merge 写回 `kg:tutorial:v1:{key}` → 刷新页面。
+ * merge 写回 `kg:tutorial:v1:{key}` 与 `kg:tutorial-drill:v1:{key}` → 刷新页面。
  * 坏 JSON / 坏信封 / 条目不是对象时只显示错误，不写 localStorage。
  * 只 merge，不 replace；shenlun 字段不应用。
  */
@@ -51,11 +53,17 @@ function buildBackupPayload(tutorialKeys: readonly string[]): Record<string, unk
       .filter((key) => key !== "shenlun")
       .map((key) => [key, readStoredProgress(key)]),
   );
+  const drills = Object.fromEntries(
+    DRILL_TUTORIAL_KEYS.filter((key) => tutorialKeys.includes(key)).map(
+      (key) => [key, readStoredDrillProgress(key)],
+    ),
+  );
   const shenlun = tutorialKeys.includes("shenlun")
     ? readStoredShenlunProgress()
     : null;
   return buildTutorialProgressExport({
     tutorials,
+    drills,
     shenlun: shenlun
       ? {
           storageKey: "kg:shenlun:v1",
@@ -146,15 +154,25 @@ export function ImportProgressButton({
     for (const tutorial of tutorials) {
       currentByKey[tutorial.key] = readStoredProgress(tutorial.key);
     }
+    const currentDrillByKey: Record<
+      string,
+      ReturnType<typeof readStoredDrillProgress>
+    > = {};
+    for (const key of DRILL_TUTORIAL_KEYS) {
+      if (tutorials.some((tutorial) => tutorial.key === key)) {
+        currentDrillByKey[key] = readStoredDrillProgress(key);
+      }
+    }
     const nextPlan = buildTutorialImportPlan({
       currentByKey,
+      currentDrillByKey,
       envelope: parsed.envelope,
       tutorials,
     });
-    if (nextPlan.previews.length === 0) {
+    if (nextPlan.previews.length === 0 && nextPlan.drillPreviews.length === 0) {
       setError(
-        nextPlan.unknownKeys.length > 0
-          ? `没有可导入的已知教程；未知 key：${nextPlan.unknownKeys.join("、")}`
+        nextPlan.unknownKeys.length > 0 || nextPlan.unknownDrillKeys.length > 0
+          ? `没有可导入的已知教程；未知 key：${[...nextPlan.unknownKeys, ...nextPlan.unknownDrillKeys].join("、")}`
           : "文件里没有可导入的教程进度",
       );
       setOpen(true);
@@ -168,7 +186,7 @@ export function ImportProgressButton({
   const confirm = () => {
     if (!envelope || !plan) return;
     const keys = tutorials.map((tutorial) => tutorial.key);
-    // 先备份当前进度（含申论，若在列表内），再写合并结果。
+    // 先备份当前进度（含训练场与申论，若在列表内），再写合并结果。
     downloadJson(backupFilename(new Date()), buildBackupPayload(keys));
     try {
       for (const [key, progress] of Object.entries(plan.merged)) {
@@ -176,6 +194,9 @@ export function ImportProgressButton({
           tutorialProgressKey(key),
           JSON.stringify(progress),
         );
+      }
+      for (const [key, drill] of Object.entries(plan.mergedDrills)) {
+        window.localStorage.setItem(drillStorageKey(key), JSON.stringify(drill));
       }
       window.location.reload();
     } catch {
@@ -263,6 +284,7 @@ export function ImportProgressButton({
                   <p className="text-xs leading-5 text-muted">
                     只合并、不替换；时间戳较新者保留，收藏/书签取并集，
                     尝试记录按作答时间合并后保留第 1 条 + 最近 19 条。
+                    训练场记录按题目+时间合并，保留最近 500 次作答 / 50 次套题。
                     确认后会先下载当前进度备份，再写回本机并刷新页面。
                   </p>
 
@@ -291,6 +313,31 @@ export function ImportProgressButton({
                     ))}
                   </div>
 
+                  {plan.drillPreviews.length > 0 ? (
+                    <div className="space-y-2">
+                      {plan.drillPreviews.map((drill) => (
+                        <section
+                          key={`drill-${drill.tutorialKey}`}
+                          data-import-drill-preview-key={drill.tutorialKey}
+                          className="rounded-card border border-line bg-surface px-3 py-2"
+                        >
+                          <p className="text-xs font-medium text-ink">
+                            {drill.tutorialTitle} · 训练场
+                          </p>
+                          <p className="mt-1 text-2xs leading-5 num text-muted">
+                            作答 {drill.localAttempts} → {drill.importedAttempts} ·
+                            套题 {drill.localRuns} → {drill.importedRuns}
+                          </p>
+                        </section>
+                      ))}
+                    </div>
+                  ) : null}
+
+                  {plan.unknownDrillKeys.length > 0 ? (
+                    <p className="rounded-card border border-warning/30 bg-warning-soft px-3 py-2 text-2xs leading-5 text-warning">
+                      忽略未知训练场 key：{plan.unknownDrillKeys.join("、")}
+                    </p>
+                  ) : null}
                   {plan.unknownKeys.length > 0 ? (
                     <p
                       data-import-unknown

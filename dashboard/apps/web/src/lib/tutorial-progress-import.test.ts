@@ -9,6 +9,15 @@ import {
   type TutorialProgress,
 } from "./tutorial-learning.ts";
 import {
+  DRILL_TUTORIAL_KEYS,
+  emptyDrillProgress,
+  parseDrillProgress,
+  type DrillAttempt,
+  type DrillProgress,
+  type DrillRun,
+} from "./tutorial-drill.ts";
+import { buildTutorialProgressExport } from "./tutorial-progress-export.ts";
+import {
   buildTutorialImportPlan,
   mergeTutorialProgress,
   parseTutorialProgressEnvelope,
@@ -66,11 +75,21 @@ test("信封：坏 JSON / 非对象 / 版本不对 / tutorials 缺失 / 条目�
   const cases: Array<[string, string]> = [
     ["{bad", "文件不是合法 JSON"],
     [JSON.stringify([]), "导入信封不是对象"],
-    [JSON.stringify({ schemaVersion: 2, tutorials: {} }), "导入信封 schemaVersion 不是 1"],
+    [JSON.stringify({ schemaVersion: 3, tutorials: {} }), "导入信封 schemaVersion 不是 1/2"],
     [JSON.stringify({ schemaVersion: 1 }), "导入信封缺少 tutorials 对象"],
     [
       JSON.stringify(envelope({ alpha: "oops" })),
       "tutorials.alpha 不是对象",
+    ],
+    // v2 的 drills 条目不是对象也要拦
+    [
+      JSON.stringify({
+        schemaVersion: 2,
+        exportedAt: null,
+        tutorials: {},
+        drills: { tuxing: "oops" },
+      }),
+      "drills.tuxing 不是对象",
     ],
   ];
   for (const [raw, message] of cases) {
@@ -78,6 +97,141 @@ test("信封：坏 JSON / 非对象 / 版本不对 / tutorials 缺失 / 条目�
     assert.equal(parsed.ok, false, raw);
     if (!parsed.ok) assert.equal(parsed.error, message);
   }
+});
+
+test("信封：v2 含 drills 合法；v1 无 drills 兼容为空（M61.3）", () => {
+  const v2 = parseTutorialProgressEnvelope(
+    JSON.stringify({
+      schemaVersion: 2,
+      exportedAt: "2026-11-18T00:00:00.000Z",
+      tutorials: { alpha: { schemaVersion: 3 } },
+      drills: { tuxing: { schemaVersion: 1, attempts: [], runs: [] } },
+    }),
+  );
+  assert.equal(v2.ok, true);
+  if (v2.ok) {
+    assert.equal(v2.envelope.schemaVersion, 2);
+    assert.deepEqual(Object.keys(v2.envelope.drills ?? {}), ["tuxing"]);
+  }
+  const v1 = parseTutorialProgressEnvelope(
+    JSON.stringify(envelope({ alpha: { schemaVersion: 3 } })),
+  );
+  assert.equal(v1.ok, true);
+  if (v1.ok) {
+    assert.equal(v1.envelope.schemaVersion, 1);
+    assert.equal(v1.envelope.drills, undefined);
+  }
+});
+
+function drillAttempt(at: number): DrillAttempt {
+  return { itemId: "tuxing-c1-p3-q01", kind: "timed", chapter: 1, correct: true, at };
+}
+
+function drillRun(id: string, at: number): DrillRun {
+  return {
+    id,
+    kind: "timed",
+    chapter: 1,
+    size: 10,
+    correct: 8,
+    durationMs: 60_000,
+    at,
+  };
+}
+
+function drillProgress(attempts: DrillAttempt[], runs: DrillRun[]): DrillProgress {
+  return parseDrillProgress(
+    JSON.stringify({ schemaVersion: 1, attempts, runs }),
+  );
+}
+
+test("drills：预览计数、未知 key 列出、合并走 mergeDrillProgress（M61.3）", () => {
+  const plan = buildTutorialImportPlan({
+    currentByKey: { alpha: emptyProgress() },
+    currentDrillByKey: {
+      tuxing: drillProgress([drillAttempt(100)], [drillRun("r1", 100)]),
+    },
+    envelope: {
+      schemaVersion: 2,
+      exportedAt: null,
+      tutorials: { alpha: { schemaVersion: 3 } },
+      drills: {
+        tuxing: drillProgress([drillAttempt(100), drillAttempt(200)], [
+          drillRun("r1", 100),
+        ]),
+        unknown: { schemaVersion: 1 },
+      },
+    },
+    tutorials: TUTORIALS,
+  });
+
+  assert.deepEqual(plan.unknownDrillKeys, ["unknown"]);
+  assert.equal(plan.drillPreviews.length, 1);
+  const preview = plan.drillPreviews[0]!;
+  assert.equal(preview.tutorialKey, "tuxing");
+  assert.equal(preview.localAttempts, 1);
+  assert.equal(preview.importedAttempts, 2);
+  assert.equal(preview.localRuns, 1);
+  assert.equal(preview.importedRuns, 1);
+  assert.deepEqual(Object.keys(plan.mergedDrills), ["tuxing"]);
+  // at=100 去重（保本地）、at=200 并入
+  assert.equal(plan.mergedDrills.tuxing?.attempts.length, 2);
+  assert.equal(plan.mergedDrills.tuxing?.attempts[1]?.at, 200);
+});
+
+test("drills：v1 旧文件不产生任何训练场合并结果", () => {
+  const plan = buildTutorialImportPlan({
+    currentByKey: { alpha: emptyProgress() },
+    envelope: {
+      schemaVersion: 1,
+      exportedAt: null,
+      tutorials: { alpha: { schemaVersion: 3 } },
+    },
+    tutorials: TUTORIALS,
+  });
+  assert.deepEqual(plan.drillPreviews, []);
+  assert.deepEqual(plan.mergedDrills, {});
+  assert.deepEqual(plan.unknownDrillKeys, []);
+});
+
+test("往返：导出信封 → 解析 → 合并计划，训练场记录不丢失（M61.3）", () => {
+  const drills = {
+    tuxing: drillProgress(
+      Array.from({ length: 30 }, (_, index) => drillAttempt(index + 1)),
+      [drillRun("r1", 50), drillRun("r2", 60)],
+    ),
+  };
+  const exported = buildTutorialProgressExport({
+    tutorials: { alpha: { schemaVersion: 3 } },
+    drills,
+    shenlun: null,
+    exportedAt: "2026-11-18T00:00:00.000Z",
+  });
+  assert.equal(exported.schemaVersion, 2);
+
+  const parsed = parseTutorialProgressEnvelope(JSON.stringify(exported));
+  assert.equal(parsed.ok, true);
+  if (!parsed.ok) return;
+  assert.equal(parsed.envelope.schemaVersion, 2);
+
+  const plan = buildTutorialImportPlan({
+    currentByKey: { alpha: emptyProgress() },
+    currentDrillByKey: { tuxing: emptyDrillProgress() },
+    envelope: parsed.envelope,
+    tutorials: TUTORIALS,
+  });
+  assert.equal(plan.drillPreviews[0]?.importedAttempts, 30);
+  assert.equal(plan.drillPreviews[0]?.importedRuns, 2);
+  // 合并结果再序列化 → parseDrillProgress 往返仍完整
+  const revived = parseDrillProgress(
+    JSON.stringify(plan.mergedDrills.tuxing),
+  );
+  assert.equal(revived.attempts.length, 30);
+  assert.equal(revived.runs.length, 2);
+});
+
+test("DRILL_TUTORIAL_KEYS 与训练场路由口径一致（tuxing + shuliang）", () => {
+  assert.deepEqual([...DRILL_TUTORIAL_KEYS], ["tuxing", "shuliang"]);
 });
 
 test("合并：时间戳较新者胜、相同取本地，集合取并集", () => {

@@ -726,7 +726,7 @@ T10.6 已把言语互动题从 102 道补到 **142 道**；144 道内容 = **142
 - **派生变式题**：本轮只做原稿真题；若要做改数字的变式，必须逐题复算、标 `isRealQuestion=false` + `source=变式 · 原稿 pN`，并放独立练习区，不与原稿例题混排。
 - **讲义 PDF 渲染对照**：只有第 1/3/4 课有干净讲义；要做「讲义 vs 笔记」对照，先把 28 页讲义渲染进 assets 并扩 source-pages 映射，否则只做文字引用。
 - **教程错题写错题库**：M56 训练场与页内错题都只存本机；若要写粉笔错题库/DB，先扩内容契约，再设计按教程分组、按页跳回、复发提醒，不与行测 `correct=false` 口径混算。
-- **训练记录导出/导入**：`kg:tutorial-drill:v1:shuliang` 目前不在 `tutorial-progress-export.ts` envelope 内；扩 envelope 需升 schema 并兼容旧文件。
+- **训练记录导出/导入**：✅ 已由 M61.3 完成（2026-11-18）——进度信封升 schemaVersion 2 新增 `drills` 字段（tuxing / shuliang），v1 旧文件兼容为空；`kg:tutorial-drill:v1:shuliang` 随导出/导入往返，合并语义见 `lib/tutorial-drill.ts` 的 `mergeDrillProgress`（attempts 保尾 500 / runs 保尾 50）。
 - **全局公式速查页**：当前公式 note + 13 讲识别表已够用；若要做 `/tutorials/shuliang/formulas`，需先把 167 条公式按讲/模型索引，并处理 KaTeX 客户端 bundle。
 - **识别训练粒度**：当前识别到「讲」（13 选 1），未到「页/模型」；若要细化，需要每页一个稳定的模型 id，且同一题可能对应多个模型，需先定口径。
 - **全量 a11y 的 20s 超时**：dark `/modules` 偶发 `Page.loadEventFired` 超时，疑似服务重启/并发写库时抖动；本轮用逐路由审计绕过，未改 a11y 脚本。
@@ -752,4 +752,4 @@ T10.6 已把言语互动题从 102 道补到 **142 道**；144 道内容 = **142
 - **来源年份规范化**：✅ 已由 M61.2 完成（2026-11-18）——161 题 source 全部统一为 4 位年份并经 `ocr/` 印刷题干行逐题核验（例N 锚定 + 地区校验 + 容错括号/字形回退）；纠正 1 处原始错标（`c2-p3-q03` 原【21江苏】实为 **2020江苏**）；第161题印25 面板例题印有 (2026国考)，已升格 `source=【2026国考】` + `isRealQuestion=true`（答案口径不变，仍为红笔+复算）。新增 `TX-28` 断言防回归。
 - **coverage.json**：tuxing 目前 161/161 全导入，课程页未显示覆盖面板；若要与数量关系同口径，需从 `question-inventory.json` 生成 103 页覆盖记录。
 - **识别训练粒度**：tuxing 训练场识别到 6 类（位置/样式/属性/数量/特殊/空间），未到「页/题型」；若要细化，需要每页一个稳定模型 id，并处理一题多模型的口径。
-- **训练记录导出**：`kg:tutorial-drill:v1:tuxing` 目前不在 `tutorial-progress-export.ts` envelope 内；扩 envelope 需升 schema 并兼容旧文件。
+- **训练记录导出**：✅ 已由 M61.3 完成（2026-11-18）——同 shuliang 口径，`kg:tutorial-drill:v1:tuxing` 纳入信封 v2 `drills` 字段并随导入合并写回；`npm test` 928/928、`e2e:tutorial-m34` 63/63。
