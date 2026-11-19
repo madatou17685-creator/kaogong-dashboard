@@ -9,8 +9,10 @@ import { ShenlunEssayPage } from "@/components/shenlun/essay-page";
 import { EmptyState } from "@/components/states";
 import { PageHeader } from "@/components/ui/page-header";
 import { SHENLUN_BANK_BUILD_COMMAND } from "@/lib/shenlun-bank-command";
+import { getShenlunBankManifest } from "@/lib/shenlun-bank";
 import { loadShenlunEssayQuestionViews } from "@/lib/shenlun-essay-view-server";
 import {
+  buildShenlunProvinceSwitchOptions,
   readShenlunProvince,
   shenlunProvinceLabel,
 } from "@/lib/shenlun-province";
@@ -40,10 +42,31 @@ export default async function ShenlunEssayRoute({
   searchParams: Promise<Record<string, string | string[] | undefined>>;
 }) {
   await io();
-  const params = await searchParams;
+  const [params, bank] = await Promise.all([
+    searchParams,
+    getShenlunBankManifest(),
+  ]);
   const province = readShenlunProvince(params.province);
+  const provinceOptions = bank.data
+    ? buildShenlunProvinceSwitchOptions(
+        bank.data,
+        province,
+        "/shenlun/essay",
+      )
+    : [];
   const { questions, error } = await loadShenlunEssayQuestionViews(province);
   const drills = shenlunEssayDrillsByProvince(province);
+  const drillKeys = new Set(drills.map((drill) => drill.questionKey));
+  const initialQuestionParam = params.question;
+  const initialQuestionKey =
+    typeof initialQuestionParam === "string" &&
+    questions.some(
+      (question) =>
+        question.questionKey === initialQuestionParam &&
+        drillKeys.has(question.questionKey),
+    )
+      ? initialQuestionParam
+      : null;
   if (error) {
     return (
       <div className="space-y-6">
@@ -103,11 +126,13 @@ export default async function ShenlunEssayRoute({
   return (
     <ShenlunEssayPage
       province={province}
+      provinceOptions={provinceOptions}
       questions={questions}
       drills={drills}
       crossExamples={
         province === "jiangsu-a" ? SHENLUN_ESSAY_CROSS_EXAMPLES : []
       }
+      initialQuestionKey={initialQuestionKey}
     />
   );
 }

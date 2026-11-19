@@ -26,6 +26,7 @@ import {
 } from "@/components/shenlun/shenlun-provenance";
 import { useShenlunAnnotations } from "@/components/shenlun/use-shenlun-annotations";
 import { useShenlunPaperSessions } from "@/components/shenlun/use-shenlun-paper-session";
+import { useShenlunQueue } from "@/components/shenlun/use-shenlun-queue";
 import { formatShenlunPaperElapsed } from "@/lib/shenlun-paper-session";
 import { cn } from "@/lib/cn";
 import {
@@ -98,6 +99,10 @@ export function HubAnswerWorkspace({
   neighbors,
   materialMode = "inline",
   fromPaper = false,
+  fromBank = false,
+  fromQueue = false,
+  bankHref = null,
+  originSuffix = "",
   provenance = null,
 }: {
   block: RawShenlunPracticeBlock;
@@ -111,6 +116,13 @@ export function HubAnswerWorkspace({
   materialMode?: "link" | "inline";
   /** 从整卷会话进入；保留 ?from=paper，并显示会话条。 */
   fromPaper?: boolean;
+  /** 从题库进入；提供回题库链接与筛选后缀。 */
+  fromBank?: boolean;
+  /** 从连续训练队列进入；显示队列条并用队列下一题。 */
+  fromQueue?: boolean;
+  bankHref?: string | null;
+  /** 题库来源的 query 后缀（含 ?），用于上一题/下一题保留筛选。 */
+  originSuffix?: string;
   /** 卷级展示来源；旧 manifest 没有 provenance 时为 null。 */
   provenance?: ShenlunResolvedPaperProvenance | null;
 }) {
@@ -125,12 +137,38 @@ export function HubAnswerWorkspace({
   const [focusMode, setFocusMode] = useState(isEssay);
   const [stage, setStage] = useState<ShenlunWritingStage>("write");
   const { ready: sessionReady, sessions, touch } = useShenlunPaperSessions();
+  const queue = useShenlunQueue();
   const annotationController = useShenlunAnnotations(
     `${block.paperId}/${block.questionId}`,
   );
   const activePaperSession = sessions.active[block.paperId] ?? null;
   const inPaperSession = fromPaper || activePaperSession !== null;
   const paperLinkSuffix = inPaperSession ? "?from=paper" : "";
+  const navSuffix = fromBank ? originSuffix : paperLinkSuffix;
+  const currentQuestionKey = `${block.paperId}/${block.questionId}`;
+  const queueItems = queue.queue?.items ?? [];
+  const queueIndex = queueItems.indexOf(currentQuestionKey);
+  const queueActive = fromQueue && queue.queue !== null && queueIndex >= 0;
+  const queueQuestionHref = (questionKey: string): string => {
+    const [paperId, questionId] = questionKey.split("/");
+    return `/shenlun/q/${paperId}/${questionId}?from=queue`;
+  };
+  const queuePrevious = queueActive ? queueItems[queueIndex - 1] ?? null : null;
+  const queueNext = queueActive ? queueItems[queueIndex + 1] ?? null : null;
+  const previousHref = queueActive
+    ? queuePrevious
+      ? queueQuestionHref(queuePrevious)
+      : null
+    : neighbors.previousQuestionId
+      ? `/shenlun/q/${block.paperId}/${neighbors.previousQuestionId}${navSuffix}`
+      : null;
+  const nextHref = queueActive
+    ? queueNext
+      ? queueQuestionHref(queueNext)
+      : null
+    : neighbors.nextQuestionId
+      ? `/shenlun/q/${block.paperId}/${neighbors.nextQuestionId}${navSuffix}`
+      : null;
   const [sessionNow, setSessionNow] = useState(0);
   const triggerRef = useRef<HTMLButtonElement | null>(null);
   const closeRef = useRef<HTMLButtonElement | null>(null);
@@ -351,16 +389,85 @@ export function HubAnswerWorkspace({
           </Link>
         </div>
       ) : null}
+      {queueActive && queue.queue ? (
+        <div
+          data-shenlun-queue-bar
+          className="flex flex-wrap items-center justify-between gap-2 rounded-card border border-line bg-surface px-3 py-2 text-2xs"
+        >
+          <span className="text-muted">
+            连续训练{" "}
+            <b className="num text-ink">
+              {queueIndex + 1}/{queue.queue.items.length}
+            </b>{" "}
+            题
+            {queue.queue.label ? (
+              <span className="ml-2 text-subtle">{queue.queue.label}</span>
+            ) : null}
+          </span>
+          <div className="flex flex-wrap items-center gap-3">
+            {previousHref ? (
+              <Link
+                href={previousHref}
+                prefetch={false}
+                data-shenlun-queue-prev
+                className="tap-control text-accent underline decoration-line underline-offset-4 hover:text-ink"
+              >
+                上一题
+              </Link>
+            ) : null}
+            {nextHref ? (
+              <Link
+                href={nextHref}
+                prefetch={false}
+                data-shenlun-queue-next
+                className="tap-control text-accent underline decoration-line underline-offset-4 hover:text-ink"
+              >
+                下一题
+              </Link>
+            ) : (
+              <Link
+                href="/shenlun/review?tab=weak"
+                prefetch={false}
+                onClick={queue.clear}
+                className="tap-control text-accent underline decoration-line underline-offset-4 hover:text-ink"
+              >
+                完成队列
+              </Link>
+            )}
+            <button
+              type="button"
+              onClick={queue.clear}
+              data-shenlun-queue-end
+              className="tap-control text-subtle underline decoration-line underline-offset-4 hover:text-ink"
+            >
+              结束
+            </button>
+          </div>
+        </div>
+      ) : null}
       <div className="flex flex-wrap items-start justify-between gap-3 border-b border-line pb-3">
         <div className="min-w-0">
-          <Link
-            href={`/shenlun/papers/${block.paperId}`}
-            prefetch={false}
-            className="tap-control inline-flex items-center gap-1 text-xs text-muted hover:text-ink"
-          >
-            <ChevronLeft className="size-3" aria-hidden />
-            {block.paperTitle}
-          </Link>
+          <div className="flex flex-wrap items-center gap-3">
+            {fromBank && bankHref ? (
+              <Link
+                href={bankHref}
+                prefetch={false}
+                data-shenlun-back-bank
+                className="tap-control inline-flex items-center gap-1 text-xs text-muted hover:text-ink"
+              >
+                <ChevronLeft className="size-3" aria-hidden />
+                回题库
+              </Link>
+            ) : null}
+            <Link
+              href={`/shenlun/papers/${block.paperId}`}
+              prefetch={false}
+              className="tap-control inline-flex items-center gap-1 text-xs text-muted hover:text-ink"
+            >
+              <ChevronLeft className="size-3" aria-hidden />
+              {block.paperTitle}
+            </Link>
+          </div>
           <div className="mt-1 min-w-0">
             <h1 className="break-words text-base font-semibold text-ink">
               {block.title}
@@ -401,9 +508,9 @@ export function HubAnswerWorkspace({
               看材料
             </button>
           ) : null}
-          {neighbors.previousQuestionId ? (
+          {previousHref ? (
             <Link
-              href={`/shenlun/q/${block.paperId}/${neighbors.previousQuestionId}${paperLinkSuffix}`}
+              href={previousHref}
               prefetch={false}
               className="tap-control inline-flex min-h-9 items-center gap-0.5 rounded-lg border border-line px-2.5 text-xs text-muted hover:bg-surface-2 hover:text-ink"
             >
@@ -415,9 +522,9 @@ export function HubAnswerWorkspace({
               上一题
             </span>
           )}
-          {neighbors.nextQuestionId ? (
+          {nextHref ? (
             <Link
-              href={`/shenlun/q/${block.paperId}/${neighbors.nextQuestionId}${paperLinkSuffix}`}
+              href={nextHref}
               prefetch={false}
               className="tap-control inline-flex min-h-9 items-center gap-0.5 rounded-lg border border-line px-2.5 text-xs text-muted hover:bg-surface-2 hover:text-ink"
             >
@@ -560,9 +667,9 @@ export function HubAnswerWorkspace({
                 材料
               </button>
             ) : null}
-            {neighbors.previousQuestionId ? (
+            {previousHref ? (
               <Link
-                href={`/shenlun/q/${block.paperId}/${neighbors.previousQuestionId}${paperLinkSuffix}`}
+                href={previousHref}
                 prefetch={false}
                 className="inline-flex min-h-11 flex-1 items-center justify-center gap-0.5 rounded-lg border border-line bg-surface-2 px-2 text-xs text-muted hover:text-ink"
               >
@@ -574,19 +681,40 @@ export function HubAnswerWorkspace({
                 上一题
               </span>
             )}
-            {neighbors.nextQuestionId ? (
+            {nextHref ? (
               <Link
-                href={`/shenlun/q/${block.paperId}/${neighbors.nextQuestionId}${paperLinkSuffix}`}
+                href={nextHref}
                 prefetch={false}
                 className="inline-flex min-h-11 flex-1 items-center justify-center gap-0.5 rounded-lg border border-line bg-surface-2 px-2 text-xs text-muted hover:text-ink"
               >
                 下一题
                 <ChevronRight className="size-3" aria-hidden />
               </Link>
+            ) : queueActive ? (
+              <Link
+                href="/shenlun/review?tab=weak"
+                prefetch={false}
+                onClick={queue.clear}
+                className="inline-flex min-h-11 flex-1 items-center justify-center gap-0.5 rounded-lg border border-accent/40 bg-accent/10 px-2 text-xs text-accent"
+              >
+                完成队列
+              </Link>
+            ) : fromBank && bankHref ? (
+              <Link
+                href={bankHref}
+                prefetch={false}
+                className="inline-flex min-h-11 flex-1 items-center justify-center gap-0.5 rounded-lg border border-accent/40 bg-accent/10 px-2 text-xs text-accent"
+              >
+                回题库
+              </Link>
             ) : (
-              <span className="inline-flex min-h-11 flex-1 items-center justify-center rounded-lg border border-line bg-surface-2 px-2 text-xs text-subtle opacity-50">
-                下一题
-              </span>
+              <Link
+                href={`/shenlun/papers/${block.paperId}`}
+                prefetch={false}
+                className="inline-flex min-h-11 flex-1 items-center justify-center gap-0.5 rounded-lg border border-accent/40 bg-accent/10 px-2 text-xs text-accent"
+              >
+                回整卷
+              </Link>
             )}
             {stage === "review" ? (
               <>

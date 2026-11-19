@@ -45,12 +45,14 @@ export function ShenlunPaperList({
   sessions,
   states,
   provenance = null,
+  targetPaperId = null,
 }: {
   papers: readonly ShenlunBankManifestPaper[];
   byPaper: Record<string, ShenlunBankPaperStats>;
   sessions?: ShenlunBankPaperSessionStats;
   states?: Record<string, ShenlunQuestionState>;
   provenance?: ShenlunBankProvenance | null;
+  targetPaperId?: string | null;
 }) {
   return (
     <ul className="divide-y divide-line">
@@ -110,6 +112,11 @@ export function ShenlunPaperList({
                   本卷覆盖 {answered}/{total}
                 </span>
                 <span className="text-xs text-subtle">{sessionLabel}</span>
+                {targetPaperId === paper.paperId ? (
+                  <span className="rounded-md border border-mark/40 bg-mark/10 px-1.5 py-0.5 text-mark">
+                    目标卷
+                  </span>
+                ) : null}
                 <ShenlunPaperProvenanceBadges
                   sourceKind={sourceKind}
                   answerSourceKind={answerSourceKind}

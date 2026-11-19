@@ -1628,7 +1628,7 @@ async function main(): Promise<void> {
         "计划第 4 周跟随 2025",
         await waitForCondition(
           cdp,
-          `document.querySelector('a[href="/shenlun/q/jiangsu-a-2025/q1"]') !== null`,
+          `document.querySelector('a[href^="/shenlun/q/jiangsu-a-2025/q1"]') !== null`,
           10_000,
         ),
       );
@@ -1659,7 +1659,7 @@ async function main(): Promise<void> {
         "计划第 4 周跟随 2026",
         await waitForCondition(
           cdp,
-          `document.querySelector('a[href="/shenlun/q/jiangsu-a-2026/q1"]') !== null`,
+          `document.querySelector('a[href^="/shenlun/q/jiangsu-a-2026/q1"]') !== null`,
           10_000,
         ),
       );
@@ -1686,11 +1686,6 @@ async function main(): Promise<void> {
           cta: document.querySelector("[data-shenlun-paper-cta]")?.getAttribute("data-shenlun-paper-cta") ?? null,
         }))()`,
       );
-      checkTrue(
-        step,
-        "错题本标注 2025 / 非跨卷",
-        hub.body.includes("2025 卷 A–H") && hub.body.includes("非跨卷"),
-      );
       check(
         step,
         "completed 仍优先于 target",
@@ -1698,6 +1693,30 @@ async function main(): Promise<void> {
         "jiangsu-a-2025",
       );
       check(step, "完成后 CTA 仍为 review", hub.cta, "review");
+
+      checkTrue(
+        step,
+        "打开复盘错题本",
+        await navigate(cdp, args.base, "/shenlun/review?tab=errors"),
+      );
+      checkTrue(
+        step,
+        "复盘页错题本就绪",
+        await waitForCondition(
+          cdp,
+          'document.body.innerText.includes("2025 卷 A–H") && document.body.innerText.includes("非跨卷")',
+          10_000,
+        ),
+      );
+      const reviewBody = await evaluate<string>(
+        cdp,
+        "document.body.innerText",
+      );
+      checkTrue(
+        step,
+        "复盘页错题本标注 2025 / 非跨卷",
+        reviewBody.includes("2025 卷 A–H") && reviewBody.includes("非跨卷"),
+      );
 
       checkTrue(
         step,
@@ -1826,7 +1845,7 @@ async function main(): Promise<void> {
       );
       check(
         step,
-        "6 张江苏 A 真题卡",
+        "6 张提纲卡",
         await evaluate<number>(
           cdp,
           'document.querySelectorAll("[data-shenlun-essay-card]").length',
@@ -1834,6 +1853,7 @@ async function main(): Promise<void> {
         6,
       );
 
+      await sleep(500);
       checkTrue(
         step,
         "展开 2025 提纲",

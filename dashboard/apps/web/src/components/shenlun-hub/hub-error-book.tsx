@@ -84,9 +84,17 @@ export function HubErrorBook({
       {view.entryCount === 0 ? (
         <EmptyState
           compact
-          icon={<AlertTriangle className="size-5" aria-hidden />}
+          icon={
+            compact ? undefined : (
+              <AlertTriangle className="size-5" aria-hidden />
+            )
+          }
           title={copy.emptyTitle}
-          description={copy.emptyDescription}
+          description={
+            compact && entryAvailable
+              ? "去第 16 节按 A–H 勾选；只存本机，不计算正确率。"
+              : copy.emptyDescription
+          }
           action={
             methodAvailable && entryAvailable ? (
               <Link
@@ -182,16 +190,18 @@ export function HubErrorBook({
         </>
       )}
 
-      <p
-        className={`mt-2 border-line pt-2 text-2xs leading-5 text-subtle ${
-          compact ? "border-t" : ""
-        }`}
-      >
-        {copy.footer}
-        {compact
-          ? " 同一错因换题会另起一条。"
-          : " 同一错因换题会另起一条；上方“涉及几题”按 errorCode 汇总，不跨题合并复发次数。"}
-      </p>
+      {compact && view.entryCount === 0 ? null : (
+        <p
+          className={`mt-2 border-line pt-2 text-2xs leading-5 text-subtle ${
+            compact ? "border-t" : ""
+          }`}
+        >
+          {copy.footer}
+          {compact
+            ? " 同一错因换题会另起一条。"
+            : " 同一错因换题会另起一条；上方“涉及几题”按 errorCode 汇总，不跨题合并复发次数。"}
+        </p>
+      )}
     </section>
   );
 }

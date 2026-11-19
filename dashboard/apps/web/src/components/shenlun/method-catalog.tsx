@@ -2,12 +2,13 @@
 
 import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
-import { ArrowLeft, ArrowRight } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import { HubMethodGrid } from "@/components/shenlun-hub/hub-method-grid";
+import { ShenlunPage } from "@/components/shenlun/shenlun-page";
 import { useTutorialLearning } from "@/components/tutorial/use-tutorial-learning";
-import { PageHeader } from "@/components/ui/page-header";
 import { Stat, StatRibbon } from "@/components/ui/stat";
 import type { TutorialLearningCatalog } from "@/lib/tutorial-learning";
+import type { ShenlunProvinceSwitchOption } from "@/lib/shenlun-province";
 import { buildShenlunMethodProgress } from "@/lib/shenlun-method-progress";
 import { SHENLUN_GUIDES } from "@kg/tutorial/shenlun-fangfa/guided-practice";
 import type { ShenlunBankProvince } from "@kg/tutorial";
@@ -37,9 +38,11 @@ const GUIDED_COVERAGE =
 export function ShenlunMethodCatalog({
   catalog,
   province = "jiangsu-a",
+  provinceOptions,
 }: {
   catalog: TutorialLearningCatalog;
   province?: ShenlunBankProvince;
+  provinceOptions: readonly ShenlunProvinceSwitchOption[];
 }) {
   const methodCatalog = useMemo(
     () => ({
@@ -132,59 +135,21 @@ export function ShenlunMethodCatalog({
   }, [review]);
 
   return (
-    <div className="space-y-6">
-      <div>
-        <Link
-          href="/shenlun"
-          prefetch={false}
-          className="inline-flex items-center gap-1 text-2xs text-muted transition-colors hover:text-ink"
-        >
-          <ArrowLeft className="size-3" aria-hidden />
-          申论学习中心
-        </Link>
-        <PageHeader
-          className="mt-3"
-          eyebrow="学习 / 申论 / 方法论"
-          title="申论方法论"
-          description="4 章 17 节 · 小题与大作文 · 阅读、自测与真题带做分别记录。"
-        />
-        <p
-          data-shenlun-method-provenance
-          className="text-2xs leading-5 text-subtle"
-        >
-          方法内容为本地笔记改写；真题带做与第 16 节错题基线为 2025 江苏 A
-          粉笔回忆版，非官方原卷。
-        </p>
-        <nav
-          aria-label="申论省份"
-          data-method-province-switch
-          className="mt-2 flex flex-wrap items-center gap-2 text-2xs"
-        >
-          <span className="text-subtle">省份</span>
-          <Link
-            href="/shenlun/method"
-            aria-current={province === "jiangsu-a" ? "page" : undefined}
-            className={
-              province === "jiangsu-a"
-                ? "rounded-[2px] border border-accent/40 bg-accent/10 px-1.5 py-0.5 text-accent"
-                : "rounded-[2px] border border-line px-1.5 py-0.5 text-muted hover:text-ink"
-            }
-          >
-            江苏 A
-          </Link>
-          <Link
-            href="/shenlun/method?province=zhejiang-a"
-            aria-current={province === "zhejiang-a" ? "page" : undefined}
-            className={
-              province === "zhejiang-a"
-                ? "rounded-[2px] border border-accent/40 bg-accent/10 px-1.5 py-0.5 text-accent"
-                : "rounded-[2px] border border-line px-1.5 py-0.5 text-muted hover:text-ink"
-            }
-          >
-            浙江 A
-          </Link>
-        </nav>
-      </div>
+    <ShenlunPage
+      active="method"
+      province={province}
+      provinceOptions={provinceOptions}
+      eyebrow="学习 / 申论 / 方法"
+      title="申论方法论"
+      description="4 章 17 节 · 小题与大作文 · 阅读、自测与真题带做分别记录。"
+    >
+      <p
+        data-shenlun-method-provenance
+        className="text-2xs leading-5 text-subtle"
+      >
+        方法内容为本地笔记改写；真题带做与第 16 节错题基线为 2025 江苏 A
+        粉笔回忆版，非官方原卷。
+      </p>
 
       <section
         data-method-continue
@@ -433,6 +398,6 @@ export function ShenlunMethodCatalog({
           <p className="text-negative">本机存储不可用：带做进度只保留在当前页面。</p>
         )}
       </footer>
-    </div>
+    </ShenlunPage>
   );
 }

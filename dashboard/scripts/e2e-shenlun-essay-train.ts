@@ -421,12 +421,20 @@ async function main(): Promise<void> {
       );
       check(
         step,
-        "4 个 tab",
+        "3 个步骤 tab",
         await evaluate<number>(
           cdp,
           `document.querySelectorAll('[data-shenlun-essay-train-tab]').length`,
         ),
-        4,
+        3,
+      );
+      checkTrue(
+        step,
+        "本题句库抽屉存在",
+        await evaluate<boolean>(
+          cdp,
+          `document.querySelector('[data-shenlun-essay-train-phrases]') !== null`,
+        ),
       );
       check(
         step,
@@ -665,6 +673,15 @@ async function main(): Promise<void> {
           10_000,
         ),
       );
+      checkTrue(
+        step,
+        "刷新后训练记录就绪",
+        await waitForCondition(
+          cdp,
+          `document.body.innerText.includes("已完成 1/6")`,
+          10_000,
+        ),
+      );
       const text = await pageText(cdp);
       checkTrue(step, "已完成 1/6", text.includes("已完成 1/6"));
       checkTrue(step, "已写 1/6", text.includes("已写 1/6"));
@@ -693,7 +710,7 @@ async function main(): Promise<void> {
     {
       const step = makeStep(TRAIN_PATH, "句库与写作门禁");
       steps.push(step);
-      checkTrue(step, "切到句库", await clickSelector(cdp, '[data-shenlun-essay-train-tab="phrases"]'));
+      checkTrue(step, "展开本题句库", await clickSelector(cdp, '[data-shenlun-essay-train-phrases] summary'));
       checkTrue(
         step,
         "本题相关 6",
@@ -733,10 +750,20 @@ async function main(): Promise<void> {
         ),
         0,
       );
+      await sleep(300);
       checkTrue(
         step,
         "回 2025 可写",
         await clickSelector(cdp, '[data-shenlun-essay-train-question="jiangsu-a-2025/q4"]'),
+      );
+      checkTrue(
+        step,
+        "2025 题目选中",
+        await waitForCondition(
+          cdp,
+          `document.querySelector('[data-shenlun-essay-train-question="jiangsu-a-2025/q4"]')?.getAttribute("aria-pressed") === "true"`,
+          5_000,
+        ),
       );
       checkTrue(
         step,

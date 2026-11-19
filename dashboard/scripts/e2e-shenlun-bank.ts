@@ -482,7 +482,7 @@ async function main(): Promise<void> {
         cdp,
         `(() => ({
           unique: new Set(
-            [...document.querySelectorAll('a[href^="/shenlun/q/"]')].map((a) => a.getAttribute("href")),
+            [...document.querySelectorAll('a[href^="/shenlun/q/"]')].map((a) => (a.getAttribute("href") || "").split("?")[0]),
           ).size,
           body: document.body.innerText,
         }))()`,
@@ -492,6 +492,137 @@ async function main(): Promise<void> {
         step,
         "题型覆盖文案",
         bank.body.includes("题型覆盖") && !bank.body.includes("不并入整卷"),
+      );
+    }
+
+    // 2b. 状态筛选 / 排序 / 下一题
+    {
+      const step = makeStep("/shenlun/bank", "状态筛选与下一题");
+      steps.push(step);
+      checkTrue(
+        step,
+        "状态筛选就绪",
+        await waitForCondition(
+          cdp,
+          'document.querySelectorAll("[data-shenlun-state-chip]").length === 6',
+          10_000,
+        ),
+      );
+      checkTrue(
+        step,
+        "下一题 CTA 存在",
+        await evaluate<boolean>(
+          cdp,
+          'document.querySelector("[data-shenlun-bank-next]") !== null',
+        ),
+      );
+      checkTrue(
+        step,
+        "切到待自评",
+        await clickSelector(cdp, '[data-shenlun-state-chip="pending"]'),
+      );
+      checkTrue(
+        step,
+        "state 写入 URL",
+        await waitForCondition(
+          cdp,
+          'location.search.includes("state=pending")',
+          10_000,
+        ),
+      );
+      checkTrue(
+        step,
+        "切到待改进排序",
+        await clickSelector(cdp, '[data-shenlun-sort-chip="weak"]'),
+      );
+      checkTrue(
+        step,
+        "sort 写入 URL",
+        await waitForCondition(
+          cdp,
+          'location.search.includes("sort=weak")',
+          10_000,
+        ),
+      );
+      checkTrue(
+        step,
+        "回到全部状态",
+        await clickSelector(cdp, '[data-shenlun-state-chip="all"]'),
+      );
+    }
+
+    // 2c. 连续训练队列（跨卷）
+    {
+      const step = makeStep("/shenlun/bank", "连续训练队列");
+      steps.push(step);
+      checkTrue(
+        step,
+        "队列入口就绪",
+        await waitForCondition(
+          cdp,
+          'document.querySelector("[data-shenlun-queue-start]") !== null',
+          10_000,
+        ),
+      );
+      const firstHref = await evaluate<string | null>(
+        cdp,
+        'document.querySelector("[data-shenlun-queue-start]")?.getAttribute("href") ?? null',
+      );
+      checkTrue(
+        step,
+        "开始连续训练",
+        await clickSelector(cdp, '[data-shenlun-queue-start]'),
+      );
+      checkTrue(
+        step,
+        "进入队列首题",
+        await waitForCondition(
+          cdp,
+          'location.search.includes("from=queue") && document.querySelector("[data-shenlun-queue-bar]") !== null',
+          10_000,
+        ),
+      );
+      checkTrue(
+        step,
+        "队列下一题",
+        await clickSelector(cdp, '[data-shenlun-queue-next]'),
+      );
+      checkTrue(
+        step,
+        "队列题号变化",
+        await waitForCondition(
+          cdp,
+          `location.search.includes("from=queue") && (location.pathname + location.search) !== ${JSON.stringify(firstHref ?? "")}`,
+          10_000,
+        ),
+      );
+      checkTrue(
+        step,
+        "下一题队列条就绪",
+        await waitForCondition(
+          cdp,
+          'document.querySelector("[data-shenlun-queue-bar]") !== null && document.querySelector("[data-shenlun-queue-end]") !== null',
+          10_000,
+        ),
+      );
+      checkTrue(
+        step,
+        "结束队列",
+        await clickSelector(cdp, '[data-shenlun-queue-end]'),
+      );
+      checkTrue(
+        step,
+        "队列已清空",
+        await waitForCondition(
+          cdp,
+          'localStorage.getItem("kg:shenlun-queue:v1") === null',
+          10_000,
+        ),
+      );
+      checkTrue(
+        step,
+        "回题库",
+        await navigate(cdp, args.base, "/shenlun/bank"),
       );
     }
 
@@ -772,13 +903,13 @@ async function main(): Promise<void> {
         "q1 行就绪",
         await waitForCondition(
           cdp,
-          `document.querySelector('a[href="/shenlun/q/${PAPER_ID}/q1"]') !== null`,
+          `document.querySelector('a[href^="/shenlun/q/${PAPER_ID}/q1"]') !== null`,
           10_000,
         ),
       );
       const bankQ1 = await evaluate<string>(
         cdp,
-        `[...document.querySelectorAll('a[href="/shenlun/q/${PAPER_ID}/q1"]')].map((a) => a.textContent ?? "").join(" ")`,
+        `[...document.querySelectorAll('a[href^="/shenlun/q/${PAPER_ID}/q1"]')].map((a) => a.textContent ?? "").join(" ")`,
       );
       checkTrue(step, "题目行待自评 4 点", bankQ1.includes("待自评 4 点"));
       checkTrue(step, "题目行要点 1/5", bankQ1.includes("要点 1/5"));
@@ -905,13 +1036,13 @@ async function main(): Promise<void> {
         "筛选结果稳定为 9 题",
         await waitForCondition(
           cdp,
-          `new Set([...document.querySelectorAll('a[href^="/shenlun/q/"]')].filter((a) => a.getClientRects().length > 0).map((a) => a.getAttribute("href"))).size === 9`,
+          `new Set([...document.querySelectorAll('a[href^="/shenlun/q/"]')].filter((a) => a.getClientRects().length > 0).map((a) => (a.getAttribute("href") || "").split("?")[0])).size === 9`,
           10_000,
         ),
       );
       const count = await evaluate<number>(
         cdp,
-        `new Set([...document.querySelectorAll('a[href^="/shenlun/q/"]')].filter((a) => a.getClientRects().length > 0).map((a) => a.getAttribute("href"))).size`,
+        `new Set([...document.querySelectorAll('a[href^="/shenlun/q/"]')].filter((a) => a.getClientRects().length > 0).map((a) => (a.getAttribute("href") || "").split("?")[0])).size`,
       );
       check(step, "公文题数", count, 9);
     }
@@ -951,13 +1082,13 @@ async function main(): Promise<void> {
       );
       await waitForSelector(
         cdp,
-        'a[href="/shenlun/q/jiangsu-a-2024/q3"]',
+        'a[href^="/shenlun/q/jiangsu-a-2024/q3"]',
         "2024 卷题目列表",
       );
       checkTrue(
         step,
         "点击第三题",
-        await clickSelector(cdp, 'a[href="/shenlun/q/jiangsu-a-2024/q3"]'),
+        await clickSelector(cdp, 'a[href^="/shenlun/q/jiangsu-a-2024/q3"]'),
       );
       checkTrue(
         step,
@@ -1046,10 +1177,13 @@ async function main(): Promise<void> {
       );
       checkTrue(
         step,
-        "返回申论学习中心",
+        "返回方法论目录",
         await evaluate<boolean>(
           cdp,
-          `[...document.querySelectorAll("a")].some((a) => (a.textContent || "").trim() === "申论学习中心")`,
+          `[...document.querySelectorAll("a")].some((a) =>
+            (a.textContent || "").trim() === "方法论目录" &&
+            (a.getAttribute("href") || "").startsWith("/shenlun/method")
+          )`,
         ),
       );
       await evaluate(cdp, "window.scrollTo(0, document.documentElement.scrollHeight)");
@@ -1070,15 +1204,20 @@ async function main(): Promise<void> {
       steps.push(step);
       checkTrue(
         step,
-        "/tutorials/shenlun-hub 可加载",
-        await navigate(cdp, args.base, "/tutorials/shenlun-hub"),
+        "/tutorials/shenlun-hub 重定向",
+        await navigate(
+          cdp,
+          args.base,
+          "/tutorials/shenlun-hub",
+          "/shenlun",
+        ),
       );
       checkTrue(
         step,
-        "hub 关键 DOM",
+        "落到 /shenlun 且新 hub 就绪",
         await waitForCondition(
           cdp,
-          `document.querySelector('[data-hub-method-grid]') !== null`,
+          `location.pathname === "/shenlun" && document.querySelector('[data-shenlun-next]') !== null`,
           10_000,
         ),
       );

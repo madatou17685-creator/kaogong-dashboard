@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import {
+  abandonPaperSession,
   completePaperSession,
   emptyShenlunPaperSessions,
   mergeShenlunPaperSessions,
@@ -21,6 +22,7 @@ export interface ShenlunPaperSessionController {
   start: (paperId: string, now?: number) => void;
   touch: (paperId: string, questionId: string) => void;
   complete: (paperId: string, now?: number) => void;
+  abandon: (paperId: string) => void;
   reload: () => void;
 }
 
@@ -122,6 +124,13 @@ export function useShenlunPaperSessions(): ShenlunPaperSessionController {
     [persist],
   );
 
+  const abandon = useCallback(
+    (paperId: string): void => {
+      persist(abandonPaperSession(sessionsRef.current, paperId));
+    },
+    [persist],
+  );
+
   return {
     ready,
     sessions,
@@ -129,6 +138,7 @@ export function useShenlunPaperSessions(): ShenlunPaperSessionController {
     start,
     touch,
     complete,
+    abandon,
     reload: readStored,
   };
 }

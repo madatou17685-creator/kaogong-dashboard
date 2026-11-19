@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import { ShenlunPaperOverview } from "@/components/shenlun/paper-overview";
 import { PageHeader } from "@/components/ui/page-header";
 import { getShenlunBankManifest } from "@/lib/shenlun-bank";
+import { buildShenlunProvinceSwitchOptions } from "@/lib/shenlun-province";
 
 export const instant = false;
 
@@ -46,5 +47,18 @@ export default async function ShenlunPaperRoute({
   if (!result.data.papers.some((paper) => paper.paperId === paperId)) {
     notFound();
   }
-  return <ShenlunPaperOverview manifest={result.data} paperId={paperId} />;
+  const paper = result.data.papers.find((item) => item.paperId === paperId);
+  const province = paper?.province ?? "jiangsu-a";
+  const provinceOptions = buildShenlunProvinceSwitchOptions(
+    result.data,
+    province,
+    "/shenlun/papers",
+  );
+  return (
+    <ShenlunPaperOverview
+      manifest={result.data}
+      paperId={paperId}
+      provinceOptions={provinceOptions}
+    />
+  );
 }

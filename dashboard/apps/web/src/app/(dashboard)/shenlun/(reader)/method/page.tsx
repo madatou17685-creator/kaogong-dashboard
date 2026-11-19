@@ -1,8 +1,12 @@
 import type { Metadata } from "next";
 import { io } from "next/cache";
 import { ShenlunMethodCatalog } from "@/components/shenlun/method-catalog";
+import { getShenlunBankManifest } from "@/lib/shenlun-bank";
 import { buildTutorialLearningCatalog } from "@/lib/tutorial-learning-catalog";
-import { readShenlunProvince } from "@/lib/shenlun-province";
+import {
+  buildShenlunProvinceSwitchOptions,
+  readShenlunProvince,
+} from "@/lib/shenlun-province";
 
 export const metadata: Metadata = {
   title: "申论方法论",
@@ -17,9 +21,10 @@ export default async function ShenlunMethodRoute({
   searchParams: Promise<Record<string, string | string[] | undefined>>;
 }) {
   await io();
-  const [query, catalog] = await Promise.all([
+  const [query, catalog, bank] = await Promise.all([
     searchParams,
     buildTutorialLearningCatalog(["shenlun-fangfa"]),
+    getShenlunBankManifest(),
   ]);
   const province = readShenlunProvince(query.province);
   const methodCatalog = {
@@ -27,5 +32,18 @@ export default async function ShenlunMethodRoute({
       (tutorial) => tutorial.tutorialKey === "shenlun-fangfa",
     ),
   };
-  return <ShenlunMethodCatalog catalog={methodCatalog} province={province} />;
+  const provinceOptions = bank.data
+    ? buildShenlunProvinceSwitchOptions(
+        bank.data,
+        province,
+        "/shenlun/method",
+      )
+    : [];
+  return (
+    <ShenlunMethodCatalog
+      catalog={methodCatalog}
+      province={province}
+      provinceOptions={provinceOptions}
+    />
+  );
 }

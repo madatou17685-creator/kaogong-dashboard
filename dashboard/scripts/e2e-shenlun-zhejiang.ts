@@ -612,7 +612,7 @@ async function main(): Promise<void> {
         "15 个题目链接",
         await waitForCondition(
           cdp,
-          `new Set([...document.querySelectorAll('a[href^="/shenlun/q/"]')].map((a) => a.getAttribute("href"))).size === 15`,
+          `new Set([...document.querySelectorAll('a[href^="/shenlun/q/"]')].map((a) => (a.getAttribute("href") || "").split("?")[0])).size === 15`,
           10_000,
         ),
       );
@@ -624,7 +624,7 @@ async function main(): Promise<void> {
       }>(
         cdp,
         `(() => ({
-          unique: new Set([...document.querySelectorAll('a[href^="/shenlun/q/"]')].map((a) => a.getAttribute("href"))).size,
+          unique: new Set([...document.querySelectorAll('a[href^="/shenlun/q/"]')].map((a) => (a.getAttribute("href") || "").split("?")[0])).size,
           nonZhejiang: [...document.querySelectorAll('a[href^="/shenlun/q/"]')].filter((a) => !(a.getAttribute("href") ?? "").startsWith("/shenlun/q/zhejiang-a-")).length,
           types: [...document.querySelectorAll("[data-shenlun-type-chip]")].map((el) => (el.textContent ?? "").replace(/\\s+/gu, "")),
           years: [...document.querySelectorAll("[data-shenlun-year-chip]")].map((el) => (el.textContent ?? "").replace(/\\s+/gu, "")),
@@ -641,7 +641,7 @@ async function main(): Promise<void> {
         "筛选链接保留 province",
         await waitForCondition(
           cdp,
-          `location.search.includes("province=zhejiang-a") && location.search.includes("type=") && document.querySelectorAll('a[href^="/shenlun/q/zhejiang-a-"]').length === 8`,
+          `location.search.includes("province=zhejiang-a") && location.search.includes("type=") && new Set([...document.querySelectorAll('a[href^="/shenlun/q/zhejiang-a-"]')].map((a) => (a.getAttribute("href") || "").split("?")[0])).size === 8`,
           10_000,
         ),
       );
@@ -694,6 +694,7 @@ async function main(): Promise<void> {
           10_000,
         ),
       );
+      await sleep(500);
       checkTrue(step, "展开第一张卡", await clickSelector(cdp, "[data-shenlun-essay-toggle]"));
       checkTrue(
         step,
@@ -1379,7 +1380,15 @@ async function main(): Promise<void> {
           },
         },
       });
-      checkTrue(step, "浙江 Hub", await navigate(cdp, args.base, "/shenlun?province=zhejiang-a"));
+      checkTrue(
+        step,
+        "浙江复盘错题本",
+        await navigate(
+          cdp,
+          args.base,
+          "/shenlun/review?tab=errors&province=zhejiang-a",
+        ),
+      );
       checkTrue(
         step,
         "浙江错题本就绪",
@@ -1399,7 +1408,11 @@ async function main(): Promise<void> {
       checkTrue(step, "浙江只读提示", zjErrors.text.includes("本卷错因录入入口待补"));
       check(step, "浙江无 slm-16 入口", await evaluate<number>(cdp, `document.querySelectorAll('[data-hub-error-book] a[href*="slm-16"]').length`), 0);
 
-      checkTrue(step, "江苏 Hub", await navigate(cdp, args.base, "/shenlun"));
+      checkTrue(
+        step,
+        "江苏复盘错题本",
+        await navigate(cdp, args.base, "/shenlun/review?tab=errors"),
+      );
       checkTrue(
         step,
         "江苏错题本就绪",
@@ -1505,7 +1518,7 @@ async function main(): Promise<void> {
       checkTrue(
         step,
         "江苏 2022 有题",
-        await waitForCondition(cdp, `document.querySelectorAll('a[href^="/shenlun/q/jiangsu-a-"]').length === 4`, 10_000),
+        await waitForCondition(cdp, `new Set([...document.querySelectorAll('a[href^="/shenlun/q/jiangsu-a-"]')].map((a) => (a.getAttribute("href") || "").split("?")[0])).size === 4`, 10_000),
       );
       checkTrue(step, "点击浙江", await clickSelector(cdp, '[data-province-option="zhejiang-a"]'));
       checkTrue(
@@ -1516,7 +1529,7 @@ async function main(): Promise<void> {
       check(
         step,
         "浙江 15 题",
-        await evaluate<number>(cdp, `new Set([...document.querySelectorAll('a[href^="/shenlun/q/"]')].map((a) => a.getAttribute("href"))).size`),
+        await evaluate<number>(cdp, `new Set([...document.querySelectorAll('a[href^="/shenlun/q/"]')].map((a) => (a.getAttribute("href") || "").split("?")[0])).size`),
         15,
       );
 

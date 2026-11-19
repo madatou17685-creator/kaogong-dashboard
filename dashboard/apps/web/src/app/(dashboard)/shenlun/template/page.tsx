@@ -7,8 +7,10 @@ import { TemplateWorkspace } from "@/components/shenlun/template-workspace";
 import { EmptyState } from "@/components/states";
 import { PageHeader } from "@/components/ui/page-header";
 import { SHENLUN_BANK_BUILD_COMMAND } from "@/lib/shenlun-bank-command";
+import { getShenlunBankManifest } from "@/lib/shenlun-bank";
 import { loadShenlunEssayQuestionViews } from "@/lib/shenlun-essay-view-server";
 import {
+  buildShenlunProvinceSwitchOptions,
   readShenlunProvince,
   shenlunProvinceLabel,
 } from "@/lib/shenlun-province";
@@ -34,8 +36,18 @@ export default async function ShenlunTemplateRoute({
   searchParams: Promise<Record<string, string | string[] | undefined>>;
 }) {
   await io();
-  const params = await searchParams;
+  const [params, bank] = await Promise.all([
+    searchParams,
+    getShenlunBankManifest(),
+  ]);
   const province = readShenlunProvince(params.province);
+  const provinceOptions = bank.data
+    ? buildShenlunProvinceSwitchOptions(
+        bank.data,
+        province,
+        "/shenlun/template",
+      )
+    : [];
   const loaded = await loadShenlunEssayQuestionViews(province);
   const drills = shenlunEssayDrillsByProvince(province);
   const { questions, error } = loaded;
@@ -84,6 +96,7 @@ export default async function ShenlunTemplateRoute({
   return (
     <TemplateWorkspace
       province={province}
+      provinceOptions={provinceOptions}
       questions={questions}
       drills={drills}
       templates={SHENLUN_TEMPLATES}

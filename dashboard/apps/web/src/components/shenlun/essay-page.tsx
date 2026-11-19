@@ -15,7 +15,8 @@ import type {
 } from "@kg/tutorial/shenlun-essay-drills";
 import type { ShenlunBankProvince } from "@kg/tutorial/shenlun-bank";
 import { Panel } from "@/components/panel";
-import { PageHeader } from "@/components/ui/page-header";
+import { ShenlunEssayTabs } from "@/components/shenlun/essay-tabs";
+import { ShenlunPage } from "@/components/shenlun/shenlun-page";
 import { Stat, StatRibbon } from "@/components/ui/stat";
 import { EssayDrillCard } from "@/components/shenlun/essay-drill-card";
 import { useShenlunBankProgress } from "@/components/shenlun/use-shenlun-bank-progress";
@@ -26,6 +27,7 @@ import { latestShenlunAttempt } from "@/lib/shenlun-learning";
 import {
   buildProvinceHref,
   shenlunProvinceLabel,
+  type ShenlunProvinceSwitchOption,
 } from "@/lib/shenlun-province";
 
 const SELF_CHECKS = [
@@ -41,14 +43,18 @@ const SELF_CHECKS = [
 
 export function ShenlunEssayPage({
   province,
+  provinceOptions,
   questions,
   drills,
   crossExamples,
+  initialQuestionKey = null,
 }: {
   province: ShenlunBankProvince;
+  provinceOptions: readonly ShenlunProvinceSwitchOption[];
   questions: ShenlunEssayQuestionView[];
   drills: readonly ShenlunEssayDrill[];
   crossExamples: readonly ShenlunEssayCrossExample[];
+  initialQuestionKey?: string | null;
 }) {
   const label = shenlunProvinceLabel(province);
   const total = questions.length;
@@ -81,86 +87,24 @@ export function ShenlunEssayPage({
   );
 
   return (
-    <div data-shenlun-essay-page className="space-y-6">
-      <div>
-        <Link
-          href={buildProvinceHref("/shenlun", province)}
-          prefetch={false}
-          className="inline-flex items-center gap-1 text-2xs text-muted transition-colors hover:text-ink"
-        >
-          <ArrowRight className="size-3 rotate-180" aria-hidden />
-          申论学习中心
-        </Link>
-        <PageHeader
-          className="mt-3"
-          eyebrow="学习 / 申论 / 大作文"
-          title="大作文专项"
-          description={`${total} 道${label} 真题 · 先用袁东方法列提纲，再进作答页写成文。`}
-          meta="方法读 slm-11～15；提纲只存本机；不做 AI 评分、不预测分数。"
-        />
-      </div>
+    <ShenlunPage
+      active="essay"
+      province={province}
+      provinceOptions={provinceOptions}
+      eyebrow="学习 / 申论 / 大作文 / 提纲"
+      title="大作文专项"
+      description={`${total} 道${label} 真题 · 先用袁东方法列提纲，再进作答页写成文。`}
+      catalog={
+        <>
+          <span>方法读 slm-11～15</span>
+          <span>提纲只存本机</span>
+          <span>不做 AI 评分、不预测分数</span>
+        </>
+      }
+    >
+      <div data-shenlun-essay-page className="space-y-6">
 
-      <section className="rounded-card border border-line bg-surface p-4">
-        <div className="flex flex-wrap items-center gap-2 text-2xs">
-          <span className="text-subtle">学习路径</span>
-          <Link
-            href="/shenlun/method/slm-11"
-            prefetch={false}
-            className="rounded-md border border-line px-2 py-1 text-muted hover:text-ink"
-          >
-            方法 11–15
-          </Link>
-          <span className="text-subtle" aria-hidden>
-            →
-          </span>
-          <Link
-            href={buildProvinceHref("/shenlun/essay/train", province)}
-            prefetch={false}
-            className="rounded-md border border-accent/40 bg-accent/10 px-2 py-1 text-accent"
-          >
-            方法训练
-          </Link>
-          <span className="text-subtle" aria-hidden>
-            →
-          </span>
-          <span className="rounded-md border border-line px-2 py-1 text-muted">
-            提纲 {total} 题
-          </span>
-          <span className="text-subtle" aria-hidden>
-            →
-          </span>
-          <Link
-            href={buildProvinceHref("/shenlun/bank", province, {
-              type: "综合写作",
-            })}
-            prefetch={false}
-            className="rounded-md border border-line px-2 py-1 text-muted hover:text-ink"
-          >
-            成文 {total} 篇
-          </Link>
-          <span className="text-subtle" aria-hidden>
-            →
-          </span>
-          <span className="rounded-md border border-line px-2 py-1 text-muted">
-            5 维自评
-          </span>
-          <Link
-            href={buildProvinceHref("/shenlun/template", province)}
-            prefetch={false}
-            className="rounded-md border border-line px-2 py-1 text-muted hover:text-ink"
-          >
-            模板工坊
-          </Link>
-          <Link
-            href="/shenlun/sentences"
-            prefetch={false}
-            className="ml-auto inline-flex items-center gap-1 rounded-md border border-accent/30 bg-accent/10 px-2 py-1 text-accent hover:bg-accent/15"
-          >
-            <Search className="size-3" aria-hidden />
-            句库
-          </Link>
-        </div>
-      </section>
+      <ShenlunEssayTabs active="outline" province={province} />
 
       <StatRibbon label="大作文专项指标" columns={3}>
         <div data-shenlun-essay-kpi="outline">
@@ -214,6 +158,7 @@ export function ShenlunEssayPage({
                 key={question.questionKey}
                 question={question}
                 drill={drill}
+                defaultOpen={question.questionKey === initialQuestionKey}
                 outline={outlineStore.get(question.questionKey)}
                 written={latest !== null}
                 reviewed={latest?.reviewCompletedAt != null}
@@ -342,6 +287,7 @@ export function ShenlunEssayPage({
           </Link>
         </div>
       </section>
-    </div>
+      </div>
+    </ShenlunPage>
   );
 }

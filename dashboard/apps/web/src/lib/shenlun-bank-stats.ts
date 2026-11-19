@@ -43,6 +43,10 @@ export interface ShenlunBankPaperStats {
   total: number;
   answered: number;
   reviewed: number;
+  /** 最新一稿里尚未自评的要点数 */
+  pending: number;
+  /** 最新一稿里 partial + missed 的要点数 */
+  weak: number;
   /** 4 题齐全（与收录完成度无关） */
   complete: boolean;
   missingQuestionIds: string[];
@@ -106,6 +110,8 @@ export function buildShenlunBankStats(
       total: 0,
       answered: 0,
       reviewed: 0,
+      pending: 0,
+      weak: 0,
       complete: paper.complete,
       missingQuestionIds: [...paper.missingQuestionIds],
     };
@@ -170,6 +176,8 @@ export function buildShenlunBankStats(
         paperStats.total += 1;
         if (isAnswered) paperStats.answered += 1;
         if (isReviewed) paperStats.reviewed += 1;
+        paperStats.pending += state.unreviewedPointIds.length;
+        paperStats.weak += state.weakPointIds.length;
       }
 
       if (isQuestionType(question.questionType)) {

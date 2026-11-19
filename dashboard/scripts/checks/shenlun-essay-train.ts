@@ -345,10 +345,13 @@ export const shenlunEssayTrainGroup: CheckGroup = {
           problems.push("训练路由未渲染 EssayTrainPage");
         }
         const shell = readText(TRAIN_FILES[1]);
-        for (const tab of ["drill", "phrases", "template", "write"]) {
+        for (const tab of ["drill", "template", "write"]) {
           if (!shell?.includes(`id: "${tab}"`)) {
             problems.push(`tab ${tab} 未注册`);
           }
+        }
+        if (!shell?.includes("data-shenlun-essay-train-phrases")) {
+          problems.push("句库抽屉未注册");
         }
         const drillPanel = readText(TRAIN_FILES[2]);
         if (!drillPanel?.includes("checkShenlunEssayStep2")) {
@@ -382,7 +385,7 @@ export const shenlunEssayTrainGroup: CheckGroup = {
         }
         return problems.length > 0
           ? fail(problems.join("；"), "npm run verify -- --only=SET-05")
-          : pass(`${TRAIN_FILES.length} 个文件齐全 · 4 tab · 不写正式作答存储`);
+          : pass(`${TRAIN_FILES.length} 个文件齐全 · 3 步 + 句库抽屉 · 不写正式作答存储`);
       },
     },
     {
@@ -397,8 +400,20 @@ export const shenlunEssayTrainGroup: CheckGroup = {
         const essayPage = readText(
           "apps/web/src/components/shenlun/essay-page.tsx",
         );
-        if (!essayPage?.includes('buildProvinceHref("/shenlun/essay/train", province)')) {
-          problems.push("大作文专项缺按省方法训练入口");
+        if (
+          !essayPage?.includes("ShenlunEssayTabs") ||
+          !essayPage?.includes('active="outline"')
+        ) {
+          problems.push("大作文专项缺共享工具标签（method train 入口）");
+        }
+        const essayTabs = readText(
+          "apps/web/src/components/shenlun/essay-tabs.tsx",
+        );
+        if (
+          !essayTabs?.includes('path: "/shenlun/essay/train"') ||
+          !essayTabs?.includes("buildProvinceHref(tab.path, province")
+        ) {
+          problems.push("共享工具标签缺按省方法训练入口");
         }
         const essayCard = readText(
           "apps/web/src/components/shenlun/essay-drill-card.tsx",
@@ -412,8 +427,11 @@ export const shenlunEssayTrainGroup: CheckGroup = {
         const template = readText(
           "apps/web/src/components/shenlun/template-workspace.tsx",
         );
-        if (!template?.includes('buildProvinceHref("/shenlun/essay/train", province')) {
-          problems.push("模板工坊缺按省方法训练入口");
+        if (
+          !template?.includes("ShenlunEssayTabs") ||
+          !template?.includes('active="template"')
+        ) {
+          problems.push("模板工坊缺共享工具标签（method train 入口）");
         }
         return problems.length > 0
           ? fail(problems.join("；"), "npm run verify -- --only=SET-06")

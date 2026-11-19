@@ -76,13 +76,14 @@ export function HubMethodGrid({
     const continuePage = summary.continuePage ?? summary.nextUnread;
     const allRead = pageTotal > 0 && readDone >= pageTotal;
     const methodPageId = tutorial.defaultPageId;
-    const ctaHref = allRead
+    const baseCtaHref = allRead
       ? tutorial.basePath
       : continuePage
         ? `${tutorial.basePath}/${continuePage.pageId}`
         : methodPageId
           ? `${tutorial.basePath}/${methodPageId}`
           : tutorial.basePath;
+    const ctaHref = `${baseCtaHref}${provinceSuffix}`;
     const ctaLabel = allRead
       ? `已读 ${readDone}/${pageTotal} 节 · 复习方法`
       : readDone > 0 && continuePage
@@ -94,19 +95,34 @@ export function HubMethodGrid({
         data-hub-method-summary
         className="rounded-card border border-line bg-surface p-4 sm:p-5"
       >
-        <div className="flex flex-wrap items-baseline justify-between gap-2 border-b border-line pb-3">
+        <div className="flex flex-wrap items-center justify-between gap-2 border-b border-line pb-3">
           <div>
-            <p className="catalog-no text-accent">方法论</p>
+            <p className="catalog-no text-accent">方法论 · 当前主线</p>
             <h2 className="mt-1 text-base font-semibold tracking-tight text-ink">
               {summary.chapters.length} 章 · {pageTotal} 节
             </h2>
           </div>
-          <span className="text-2xs num text-muted">
-            阅读 {readDone}/{pageTotal}
-          </span>
+          <div className="flex flex-wrap items-center gap-2">
+            <Link
+              href={ctaHref}
+              prefetch={false}
+              data-hub-method-cta
+              className="tap-control inline-flex min-h-10 items-center gap-1 rounded-control border border-accent/40 bg-accent/10 px-3 text-xs font-medium text-accent hover:bg-accent/15"
+            >
+              {ctaLabel}
+              <ArrowRight className="size-3" aria-hidden />
+            </Link>
+            <Link
+              href={`${tutorial.basePath}${provinceSuffix}`}
+              prefetch={false}
+              className="tap-control inline-flex items-center text-2xs text-muted underline decoration-line underline-offset-4 hover:text-ink"
+            >
+              全部 {pageTotal} 节
+            </Link>
+          </div>
         </div>
 
-        <div className="mt-3 flex flex-wrap gap-x-3 gap-y-1 text-xs num text-muted">
+        <div className="mt-2 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs num text-muted">
           <span data-method-axis-summary="read">
             阅读 {summary.read.done}/{summary.read.total}
           </span>
@@ -116,74 +132,60 @@ export function HubMethodGrid({
           <span data-method-axis-summary="guided">
             带做 {summary.guided.completed}/{summary.guided.total}
           </span>
+          <span
+            data-guide-available={summary.guided.available}
+            className="text-2xs text-subtle"
+          >
+            {summary.guided.available} 节可带做
+          </span>
         </div>
 
-        <div className="mt-3">
+        <div className="mt-2 grid gap-x-4 sm:grid-cols-2">
           {summary.chapters.map((chapter) => (
             <div
               key={chapter.title}
               data-hub-method-chapter
-              className="flex flex-wrap items-center gap-x-2 gap-y-1 border-b border-line py-2 last:border-0"
+              className="flex min-w-0 items-center justify-between gap-2 border-b border-line py-1.5"
             >
-              <span className="min-w-0 flex-1 break-words text-sm text-ink">
-                {chapter.title}
-              </span>
-              <span className="text-2xs num text-muted">
+              <div className="flex min-w-0 flex-wrap items-center gap-1.5">
+                <span className="truncate text-sm text-ink">
+                  {chapter.title}
+                </span>
+                {chapter.selfTestCount > 0 ? (
+                  <span className="rounded-[2px] border border-line px-1 py-0.5 text-2xs text-subtle">
+                    自测 {chapter.selfTestCount}
+                  </span>
+                ) : null}
+                {chapter.guidedAvailable > 0 ? (
+                  <span
+                    data-guided-summary="available"
+                    className="rounded-[2px] border border-accent/30 px-1 py-0.5 text-2xs text-accent"
+                  >
+                    可带做 {chapter.guidedAvailable}
+                  </span>
+                ) : null}
+                {chapter.guidedCompleted > 0 ? (
+                  <span className="rounded-[2px] border border-positive/30 bg-positive/10 px-1 py-0.5 text-2xs text-positive">
+                    带做✓ {chapter.guidedCompleted}
+                  </span>
+                ) : null}
+                {chapter.guidedInProgress > 0 ? (
+                  <span className="rounded-[2px] border border-accent/40 bg-accent/10 px-1 py-0.5 text-2xs text-accent">
+                    带做中 {chapter.guidedInProgress}
+                  </span>
+                ) : null}
+              </div>
+              <span className="shrink-0 text-2xs num text-muted">
                 已读 {chapter.readCount}/{chapter.total}
               </span>
-              {chapter.selfTestCount > 0 ? (
-                <span className="rounded-[2px] border border-line px-1 py-0.5 text-2xs text-subtle">
-                  自测 {chapter.selfTestCount}
-                </span>
-              ) : null}
-              {chapter.guidedAvailable > 0 ? (
-                <span
-                  data-guided-summary="available"
-                  className="rounded-[2px] border border-accent/30 px-1 py-0.5 text-2xs text-accent"
-                >
-                  可带做 {chapter.guidedAvailable}
-                </span>
-              ) : null}
-              {chapter.guidedCompleted > 0 ? (
-                <span className="rounded-[2px] border border-positive/30 bg-positive/10 px-1 py-0.5 text-2xs text-positive">
-                  带做✓ {chapter.guidedCompleted}
-                </span>
-              ) : null}
-              {chapter.guidedInProgress > 0 ? (
-                <span className="rounded-[2px] border border-accent/40 bg-accent/10 px-1 py-0.5 text-2xs text-accent">
-                  带做中 {chapter.guidedInProgress}
-                </span>
-              ) : null}
             </div>
           ))}
         </div>
 
         <p className="mt-2 text-2xs leading-5 text-subtle">
-          <span data-guide-available={summary.guided.available}>
-            {summary.guided.available} 节可带做
-          </span>
-          {" · "}
-          带做完成 {summary.guided.completed}/{summary.guided.total}；带做不生成正式作答。
+          带做完成 {summary.guided.completed}/{summary.guided.total}
+          ；带做不生成正式作答。
         </p>
-
-        <div className="mt-3 flex flex-wrap items-center gap-3 border-t border-line pt-3">
-          <Link
-            href={ctaHref}
-            prefetch={false}
-            data-hub-method-cta
-            className="tap-control inline-flex min-h-10 items-center gap-1 rounded-control border border-accent/40 bg-accent/10 px-3 text-xs font-medium text-accent hover:bg-accent/15"
-          >
-            {ctaLabel}
-            <ArrowRight className="size-3" aria-hidden />
-          </Link>
-          <Link
-            href={`${tutorial.basePath}${provinceSuffix}`}
-            prefetch={false}
-            className="tap-control inline-flex items-center text-2xs text-muted underline decoration-line underline-offset-4 hover:text-ink"
-          >
-            全部 {pageTotal} 节
-          </Link>
-        </div>
       </section>
     );
   }

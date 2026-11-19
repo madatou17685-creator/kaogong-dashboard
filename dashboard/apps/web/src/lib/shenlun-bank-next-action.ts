@@ -76,6 +76,8 @@ export interface ShenlunBankNextActionInput {
   method: ShenlunBankMethodProgress;
   /** 可选：传了才启用 M24.7 新优先级；不传保持旧 9 分支。 */
   paper?: ShenlunBankPaperProgress;
+  /** 目标卷；下一套整卷优先它（若尚未完成）。 */
+  targetPaperId?: string | null;
 }
 
 const ORDINALS = ["一", "二", "三", "四", "五", "六"];
@@ -257,7 +259,7 @@ function buildLegacyNextAction(
 function buildPaperAwareNextAction(
   input: ShenlunBankNextActionInput,
 ): ShenlunBankNextAction {
-  const { manifest, stats, method, paper } = input;
+  const { manifest, stats, method, paper, targetPaperId } = input;
   if (!paper) return buildLegacyNextAction(input);
 
   const completePapers = manifest.papers.filter((item) => item.complete);
@@ -378,9 +380,17 @@ function buildPaperAwareNextAction(
   }
 
   if (completedCount > 0 && completedCount < completePapers.length) {
-    const nextPaper = completePapers.find(
-      (item) => !completedSet.has(item.paperId),
-    );
+    const targetPaper =
+      typeof targetPaperId === "string"
+        ? completePapers.find(
+            (item) =>
+              item.paperId === targetPaperId &&
+              !completedSet.has(item.paperId),
+          )
+        : null;
+    const nextPaper =
+      targetPaper ??
+      completePapers.find((item) => !completedSet.has(item.paperId));
     if (nextPaper) {
       return {
         kind: "paper-start",

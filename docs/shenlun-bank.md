@@ -16,6 +16,7 @@
   `counts.byProvince`；`sliceShenlunBankManifest`；题号上限 q1–q9。
 - **M30.2**：浙江 A 5 卷 / 15 题入库；答案下限按省（江苏 ≥2、浙江 ≥1）。
 - **M31**：页面按 `?province=` 切片；目标卷按省 key；两省统计/进度/错题隔离。
+- **M64**：共享 6 页导航；题库增加 `state` / `sort` 查询与「下一题」；题目链接带 `?from=bank` 回题库保留筛选；整卷完成摘要、放弃会话、下一套优先目标卷；新增 `/shenlun/review` 复盘页。**M64.5** 增加跨卷连续训练队列 `kg:shenlun-queue:v1`（最多 10 题，开始 / 继续 / 结束），作答页显示「连续训练 x/n」与队列上一题 / 下一题 / 完成队列；旧 `/tutorials/shenlun-hub` 改 308。
 - **M32**：浙江 5 道 Q3 进入作文训练；新增浙江考情卡；SLE/SET/SLT 按省扩展。
 
 ## 1. 目录与职责

@@ -117,6 +117,8 @@ function stats(
       total: 2,
       answered: 0,
       reviewed: 0,
+      pending: 0,
+      weak: 0,
       complete: true,
       missingQuestionIds: [],
     },
@@ -168,6 +170,8 @@ const ANSWERED_TWO = {
     total: 2,
     answered: 2,
     reviewed: 2,
+    pending: 0,
+    weak: 0,
     complete: true,
     missingQuestionIds: [],
   },
@@ -255,6 +259,8 @@ test("start-paper：完整卷未做 → 整卷概览", () => {
         total: 2,
         answered: 0,
         reviewed: 0,
+        pending: 0,
+        weak: 0,
         complete: true,
         missingQuestionIds: [],
       },
@@ -336,6 +342,64 @@ test("paper-start：方法完成、没有整卷会话 → 第一套完整卷", (
   assert.equal(action.kind, "paper-start");
   assert.equal(action.href, "/shenlun/papers/test-paper");
   assert.equal(action.label, "开始第 1 套整卷");
+});
+
+test("paper-start：下一套整卷优先目标卷", () => {
+  const targetManifest: ShenlunBankManifest = {
+    ...MANIFEST,
+    papers: [
+      ...MANIFEST.papers,
+      {
+        paperId: "target-paper",
+        province: "jiangsu-a",
+        year: 2026,
+        title: "TARGET 卷",
+        complete: true,
+        missingQuestionIds: [],
+        questionKeys: ["target-paper/q1"],
+        materialCount: 1,
+      },
+    ],
+    questions: [
+      ...MANIFEST.questions,
+      {
+        ...question("target-paper/q1", 1),
+        paperId: "target-paper",
+      },
+    ],
+  };
+  const base = stats(
+    {},
+    {
+      "test-paper": {
+        total: 2,
+        answered: 4,
+        reviewed: 4,
+        pending: 0,
+        weak: 0,
+        complete: true,
+        missingQuestionIds: [],
+      },
+      "target-paper": {
+        total: 1,
+        answered: 0,
+        reviewed: 0,
+        pending: 0,
+        weak: 0,
+        complete: true,
+        missingQuestionIds: [],
+      },
+    },
+  );
+  const action = buildShenlunBankNextAction({
+    manifest: targetManifest,
+    stats: withPaperSessions(base, [], ["test-paper"]),
+    method: METHOD_DONE,
+    paper: PAPER_DONE,
+    targetPaperId: "target-paper",
+  });
+  assert.equal(action.kind, "paper-start");
+  assert.equal(action.href, "/shenlun/papers/target-paper");
 });
 
 test("method-selftest：完成过整卷但自测未答完 → 自测优先于下一套", () => {

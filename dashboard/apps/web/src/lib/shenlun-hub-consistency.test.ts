@@ -2,31 +2,24 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 
-const hubCard = readFileSync(
-  new URL("../components/shenlun-hub/hub-card.tsx", import.meta.url),
+const legacyRoute = readFileSync(
+  new URL(
+    "../app/(dashboard)/tutorials/shenlun-hub/page.tsx",
+    import.meta.url,
+  ),
   "utf8",
 );
 const hubPage = readFileSync(
-  new URL("../components/shenlun-hub/hub-page.tsx", import.meta.url),
+  new URL("../components/shenlun/hub-page.tsx", import.meta.url),
   "utf8",
 );
 
-test("首页合并卡与 hub 都只调用 buildShenlunHubSummary", () => {
-  assert.match(hubCard, /buildShenlunHubSummary/u);
-  assert.match(hubPage, /buildShenlunHubSummary/u);
-  assert.doesNotMatch(hubCard, /pickShenlunNextAction/u);
-  assert.doesNotMatch(hubPage, /pickShenlunNextAction/u);
+test("旧 /tutorials/shenlun-hub 只做 308 重定向到 /shenlun", () => {
+  assert.match(legacyRoute, /permanentRedirect\("\/shenlun"\)/u);
+  assert.doesNotMatch(legacyRoute, /ShenlunHubPage/u);
 });
 
-test("hub 完整布局包含方法网格、21 页大纲、计划与错题本", () => {
-  for (const component of [
-    "HubMethodGrid",
-    "HubPaperOutline",
-    "HubPlanChecklist",
-    "HubErrorBook",
-  ]) {
-    assert.match(hubPage, new RegExp(component, "u"));
-  }
-  assert.match(hubPage, /useShenlunHubErrors/u);
-  assert.match(hubPage, /useShenlunHubPlan/u);
+test("新 hub 仍使用题库统计与下一步纯函数", () => {
+  assert.match(hubPage, /buildShenlunBankStats/u);
+  assert.match(hubPage, /buildShenlunBankNextAction/u);
 });

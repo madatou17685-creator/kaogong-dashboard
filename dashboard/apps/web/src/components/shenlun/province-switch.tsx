@@ -14,19 +14,28 @@ import { cn } from "@/lib/cn";
 export function ShenlunProvinceSwitch({
   province,
   options,
+  variant = "bar",
 }: {
   province: ShenlunBankProvince;
   options: readonly ShenlunProvinceSwitchOption[];
+  /** bar：独立横条（题库 / 整卷页）；inline：收进 PageHeader actions。 */
+  variant?: "bar" | "inline";
 }) {
   if (options.length === 0) return null;
+  const inline = variant === "inline";
   return (
     <nav
       data-province-switch
       data-province-current={province}
       aria-label="申论省份"
-      className="flex flex-wrap items-center gap-2 rounded-card border border-line bg-surface px-3 py-2"
+      className={cn(
+        "flex flex-wrap items-center",
+        inline
+          ? "gap-1"
+          : "gap-2 rounded-card border border-line bg-surface px-3 py-2",
+      )}
     >
-      <span className="mr-1 text-2xs text-subtle">省份</span>
+      {inline ? null : <span className="mr-1 text-2xs text-subtle">省份</span>}
       {options.map((option) => (
         <Link
           key={option.province}
@@ -41,14 +50,16 @@ export function ShenlunProvinceSwitch({
           )}
         >
           <span className="font-medium">{option.label}</span>
-          <span className="num text-2xs opacity-80">
+          <span className="num hidden text-2xs opacity-80 sm:inline">
             {option.questions} 题 · {option.completePapers} 套完整
           </span>
         </Link>
       ))}
-      <span className="ml-auto text-2xs text-subtle">
-        两省题目 / 进度 / 目标卷分开统计，不混算
-      </span>
+      {inline ? null : (
+        <span className="ml-auto text-2xs text-subtle">
+          两省题目 / 进度 / 目标卷分开统计，不混算
+        </span>
+      )}
     </nav>
   );
 }

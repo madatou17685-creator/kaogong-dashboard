@@ -762,3 +762,18 @@ T10.6 已把言语互动题从 102 道补到 **142 道**；144 道内容 = **142
 - **备份合并粒度**：批注/提纲/模板/训练的导入合并按「保留较新」尽力合并，尚未做逐字段冲突提示；导入后需手动刷新页面。若要更严格，可加导入预览的冲突列表与「覆盖/跳过」逐项选择。
 - **文档状态遗留**：M18.5 / M19 / M23 / M29 任务书仍显示未开工/待执行/未勾选；M22 任务书写 SBL 7 条（实际 12 条）；SLM 断言编号仍有 SLM-18..22 重号；`e2e:shenlun-experience` 215/224、`e2e:shenlun-zhejiang` 250/261（11 条 M40.4 既有失败）未收口。
 - **旧路由与死代码**：`/tutorials/shenlun*` 仍可访问、无 308；`ShenlunHubCard` 仍未被引用；`/shenlun/plan` 不存在（计划在 slm-17）。
+
+## 申论 · M63.1 后续（2026-11-20）
+
+- **子页统一导航**：✅ M64.1 已加共享 6 页导航（首页 / 方法 / 题库 / 整卷 / 大作文 / 复盘）与统一省份切换；剩余 essay/train 内部 4 步、编辑器去重见「申论 · M64 后续」。
+- **方法页 e2e 旧断言**：`e2e:shenlun-experience` 仍有 10 条旧断言（slm-10 就绪标记、slm-04 重做文案 / 1536 右栏、目标卷复习汇总、essay 提纲表单）；M63.1 前后均为 214/224，未新增失败。需按当前 DOM/视口重写或把 slm-10 就绪 selector 改成 `[data-tutorial-question]`。
+- **工作台功能**：旧 3108 构建里曾有「小题方法工作台 0/6」入口，当前源码已无 `/shenlun/workbench` 路由与组件；重建后入口消失。若需要该功能，需另立任务恢复，不在首页布局范围内。
+
+## 申论 · M64 后续（2026-11-20）
+
+- **大作文编辑器去重**：✅ M64.5 已抽 `useSentenceExplorer` + `SentenceFilterBar` + `SentenceResults`（standalone/embedded）、`EssayOutlineFields`、`EssayTemplateFields` / `EssayTemplateLiveCheck` / `EssayTemplateReference`；句库页与 train 内嵌句库、题卡与作答页提纲、模板工坊与 train 内嵌模板共享同一实现，`data-*` 与存储 key 不变。
+- **训练页三步化**：✅ M64.5 内层收成 3 步（拆题 / 填模板 / 上手写），句库改为「查本题句库」抽屉；模板步骤直接链 `/shenlun/template?question=`，写作门禁保留。
+- **跨卷题目队列**：✅ M64.5 新增 `kg:shenlun-queue:v1`，题库按行动优先级取最多 10 题，支持开始/继续/结束；作答页显示「连续训练 x/n」与队列上一题/下一题/完成队列。剩余：队列不存游标（继续时取首道未复盘题）、无独立完成页、不跨省份。
+- **复习页与错题本打通**：🟡 M64.5 已在复盘页「待改进」行内加 A–H 记录器（仅 2025 江苏 A，写入 `kg:shenlun-hub:v1:errors`）。剩余：自评 7 类 `cause` 仍不自动映射 A–H，跨卷错题仍需 ADR + 迁移。
+- **旧路由/旧 hub**：✅ M64.5 `/tutorials/shenlun-hub` 改 308 → `/shenlun`，删除 6 个 legacy 组件，a11y / screenshots / e2e 同步。
+- **训练 e2e 偶发**：`e2e:shenlun-essay-train` 的「写作框恢复」偶发失败（2025 选中 `aria-pressed` 已通过，textarea 仍未出现），疑似写作门禁/时序；需单独稳定或改成显式等待 `data-shenlun-essay-write`。

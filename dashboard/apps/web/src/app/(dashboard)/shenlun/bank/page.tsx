@@ -4,6 +4,12 @@ import { ShenlunBankPage } from "@/components/shenlun/bank-page";
 import { getShenlunBankManifest } from "@/lib/shenlun-bank";
 import { SHENLUN_BANK_QUESTION_TYPES } from "@/lib/shenlun-bank-stats";
 import {
+  isShenlunBankSort,
+  isShenlunBankStateFilter,
+  type ShenlunBankSort,
+  type ShenlunBankStateFilter,
+} from "@/lib/shenlun-bank-filter";
+import {
   buildShenlunProvinceSwitchOptions,
   readShenlunProvince,
   sliceManifestForProvince,
@@ -32,6 +38,16 @@ function readYear(
   return Number.isInteger(year) && year >= 2000 && year <= 2100 ? year : null;
 }
 
+function readState(
+  value: string | string[] | undefined,
+): ShenlunBankStateFilter {
+  return isShenlunBankStateFilter(value) ? value : "all";
+}
+
+function readSort(value: string | string[] | undefined): ShenlunBankSort {
+  return isShenlunBankSort(value) ? value : "default";
+}
+
 export default async function ShenlunBankRoute({
   searchParams,
 }: {
@@ -49,12 +65,19 @@ export default async function ShenlunBankRoute({
     : null;
   const activeType = readType(params.type);
   const activeYear = readYear(params.year);
+  const activeState = readState(params.state);
+  const activeSort = readSort(params.sort);
   const provinceOptions = fullManifest
     ? buildShenlunProvinceSwitchOptions(
         fullManifest,
         province,
         "/shenlun/bank",
-        { type: activeType, year: activeYear },
+        {
+          type: activeType,
+          year: activeYear,
+          state: activeState === "all" ? null : activeState,
+          sort: activeSort === "default" ? null : activeSort,
+        },
       )
     : [];
   return (
@@ -65,6 +88,8 @@ export default async function ShenlunBankRoute({
       provinceOptions={provinceOptions}
       activeType={activeType}
       activeYear={activeYear}
+      activeState={activeState}
+      activeSort={activeSort}
     />
   );
 }

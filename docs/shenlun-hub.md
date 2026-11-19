@@ -3,7 +3,32 @@
 > 日期：2026-11-02 ｜ 路由：`/tutorials/shenlun-hub` ｜ 状态：M19.1–M19.8 完成
 > 关联：`docs/shenlun-module.md`（真题卷 21 页）、`docs/shenlun-fangfa.md`（方法论 17 页）、`docs/tutorial-module.md` §25
 
-## 0.1 M24 更新（2026-11-06，最新）
+## 0.00 M64 全模块重构（2026-11-20，最新）
+
+- **共享外壳**：新增 `ShenlunPage` + `ShenlunNav`，一级导航固定 6 页（首页 / 方法 / 题库 / 整卷 / 大作文 / 复盘），窄屏 3×2；省份切换固定在页头 actions，题库/整卷/大作文/复盘不再各自实现。
+- **复盘页**：新增 `/shenlun/review`，四个标签（待改进 / 待自评 / 错题本 / 4 周计划）；首页只留紧凑复盘入口，错题本与计划从首页移入复盘页，编辑仍在 slm-16 / slm-17。
+- **首页**：新增「今日两件事」第二件（方法为主时补一道当前主题题；练习为主时补方法/复盘）；学习路径四个 badge 变成链接。
+- **题库**：新增状态筛选（未做 / 有草稿 / 待自评 / 待改进 / 已复盘）与排序（默认 / 待改进 / 最近），顶部「下一题」；状态/排序写入 URL，题目链接带 `?from=bank`，作答页可回题库并保留筛选。
+- **整卷**：列表加目标卷 badge 与概览带；完成按钮上方显示「已提交 / 已复盘 / 待改进 / 待自评」摘要；新增「放弃本次会话」；下一套整卷优先目标卷。
+- **大作文**：四页共用二级标签（方法训练 / 提纲 / 模板 / 句库），删除三套不同顺序的学习路径条；`?question=` 在 train/template 同步到 URL，essay 页可展开指定题卡。
+- **大作文编辑器共享（M64.5）**：`useSentenceExplorer` + `SentenceFilterBar` + `SentenceResults`（standalone/embedded）统一句库页与 train 内嵌句库；`EssayOutlineFields` 统一题卡与作答页提纲；`EssayTemplateFields` / `EssayTemplateLiveCheck` / `EssayTemplateReference` 统一模板工坊与 train 内嵌模板。train 内层收成 3 步（拆题 / 填模板 / 上手写），句库改为「查本题句库」抽屉。
+- **跨卷队列（M64.5）**：新增 `kg:shenlun-queue:v1`，题库按行动优先级取最多 10 题；题库条可开始 / 继续 / 结束，作答页显示「连续训练 x/n」与队列上一题 / 下一题 / 完成队列。
+- **复盘页错题衔接（M64.5）**：待改进行内可记 A–H（仅 2025 江苏 A），写入 `kg:shenlun-hub:v1:errors`，来源记「复盘页记入」；编辑仍在 slm-16。
+- **旧 hub 退役（M64.5）**：`/tutorials/shenlun-hub` 308 → `/shenlun`，删除 6 个 legacy 组件，`a11y` / `screenshots` / legacy e2e 同步。
+- **方法阅读器**：返回 `/shenlun/method`（带省份），不再回首页。
+- 验证（M64.5）：`npm test` **942/942**；build 通过；全量 verify **457/458**（仅 RPT-07 live 漂移）；`e2e:shenlun-bank` **118/118**（含队列与旧 hub 重定向）；`e2e:shenlun-experience` **220/226**（6 条既有：slm-10 / slm-04 / 教程首页复习汇总）；`e2e:shenlun-zhejiang` **252/261**（9 条既有）；`e2e:shenlun-essay-train` **76/77**（「写作框恢复」偶发时序，见 backlog）；responsive 8 路由 × 390/768/1440 **24/24**。
+
+## 0.0 M63.1 首页信息架构整理（2026-11-20）
+
+- `/shenlun` 首页按学习路径重排：页头省份切换 → 下一步 → 真实进度 → 学习路径 → 考情卡（浙江）→ 方法论 → 题型目录 → 大作文 → 当前整卷 → 复盘 → 本机数据与来源。
+- 省份切换收进 `PageHeader.actions`（inline 变体）；删除顶部独立省份条、来源条与重复 loading，来源/备份移到页尾 `<details>`。
+- KPI 改用全站 `StatRibbon` / `Stat`；零状态仍不显示 0 KPI（e2e 契约）。
+- 四个题型卡合并为一个「题型目录」`Panel`（4 格 hairline），题型从 `stats.byType` 动态生成；脚注只留一条。
+- 方法论摘要上移到学习路径之后并压成 2×2 章节；CTA 进 header；浙江方法 / 计划链接保留 `?province=`。
+- 大作文入口改为 `SectionHeader` + 按钮行；当前整卷改 `Panel`；复盘改两栏（待改进 + 计划 / 错题本）。
+- 实测：Hub 1440 **1911px** / 390 **2938px**；`e2e:shenlun-experience` **214/224**（10 条既有旧断言，见 backlog）；`e2e:shenlun-zhejiang` **250/261**（11 条既有）；responsive `/shenlun` **3/3**。
+
+## 0.1 M24 更新（2026-11-06）
 
 M24 把 Hub 从"目录"收成"总览"，并让整卷成为一次真实会话：
 

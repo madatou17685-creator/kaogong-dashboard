@@ -232,6 +232,17 @@ export function touchPaperSession(
   };
 }
 
+/** 放弃 active 会话：只删 active，保留 completed 与作答记录。 */
+export function abandonPaperSession(
+  store: ShenlunPaperSessionV1,
+  paperId: string,
+): ShenlunPaperSessionV1 {
+  if (!store.active[paperId]) return store;
+  const active = { ...store.active };
+  delete active[paperId];
+  return { ...store, active };
+}
+
 /** 把 active 移入 completed；没有 active（含重复完成）时原样返回。 */
 export function completePaperSession(
   store: ShenlunPaperSessionV1,

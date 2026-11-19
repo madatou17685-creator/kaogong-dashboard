@@ -174,12 +174,8 @@ const ROUTES: RouteDef[] = [
   { path: "/tutorials/tuxing", slug: "tutorials-tuxing-detail" },
   { path: "/tutorials/shuliang", slug: "tutorials-shuliang-detail" },
   { path: "/tutorials/shenlun", slug: "tutorials-shenlun" },
-  {
-    path: "/tutorials/shenlun-hub",
-    slug: "tutorials-shenlun-hub",
-    seed: "shenlun",
-  },
   { path: "/shenlun", slug: "shenlun" },
+  { path: "/shenlun/review", slug: "shenlun-review" },
   { path: "/shenlun?province=zhejiang-a", slug: "shenlun-zhejiang" },
   { path: "/shenlun/bank", slug: "shenlun-bank" },
   { path: "/shenlun/q/jiangsu-a-2024/q3", slug: "shenlun-q-2024-q3" },

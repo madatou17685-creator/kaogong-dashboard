@@ -3,7 +3,10 @@ import Link from "next/link";
 import { TutorialReaderPage } from "@/components/tutorial/tutorial-reader-page";
 import { ShenlunProvinceProvider } from "@/components/shenlun/shenlun-province-context";
 import { getShenlunGuidedPageData } from "@/lib/shenlun-guided";
-import { readShenlunProvince } from "@/lib/shenlun-province";
+import {
+  buildProvinceHref,
+  readShenlunProvince,
+} from "@/lib/shenlun-province";
 import { getTutorialPage } from "@/lib/tutorial";
 
 export const instant = false;
@@ -22,7 +25,7 @@ export async function generateMetadata({
   };
 }
 
-/** /shenlun/method/[pageId]：复用教程阅读页，返回入口改为申论学习中心 */
+/** /shenlun/method/[pageId]：复用教程阅读页，返回方法论目录 */
 export default async function ShenlunMethodPage({
   params,
   searchParams,
@@ -66,8 +69,8 @@ export default async function ShenlunMethodPage({
       <TutorialReaderPage
         tutorialKey="shenlun-fangfa"
         pageId={pageId}
-        backHref="/shenlun"
-        backLabel="申论学习中心"
+        backHref={buildProvinceHref("/shenlun/method", province)}
+        backLabel="方法论目录"
         guided={guided}
       />
     </ShenlunProvinceProvider>

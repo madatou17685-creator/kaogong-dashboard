@@ -104,6 +104,10 @@ export interface ShenlunProvinceHrefQuery {
   year?: number | null;
   /** 大作文训练/模板深链；必须由调用方保证是当前省合法 questionKey。 */
   question?: string | null;
+  /** 题库状态筛选（M64.2）；其他页面忽略。 */
+  state?: string | null;
+  /** 题库排序（M64.2）；其他页面忽略。 */
+  sort?: string | null;
 }
 
 /**
@@ -124,6 +128,8 @@ export function buildProvinceHref(
     params.set("year", String(query.year));
   }
   if (query.question) params.set("question", query.question);
+  if (query.state) params.set("state", query.state);
+  if (query.sort) params.set("sort", query.sort);
   const search = params.toString();
   return search.length > 0 ? `${path}?${search}` : path;
 }
@@ -149,7 +155,12 @@ export function buildProvinceSwitchHref(
     sliced.papers.some((paper) => paper.year === current.year)
       ? current.year
       : null;
-  return buildProvinceHref(path, targetProvince, { type, year });
+  return buildProvinceHref(path, targetProvince, {
+    type,
+    year,
+    state: current.state,
+    sort: current.sort,
+  });
 }
 
 export interface ShenlunProvinceSwitchOption extends ShenlunProvinceOption {

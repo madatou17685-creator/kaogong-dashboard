@@ -78,6 +78,23 @@ export default async function ShenlunQuestionRoute({
   const paper = paperResult.data;
   const block = buildShenlunBankPracticeBlock(entry, paper);
   const neighbors = getShenlunBankNeighbors(paper, entry.question.questionId);
+  const fromBank = query.from === "bank";
+  const bankParams = new URLSearchParams();
+  if (entry.province !== "jiangsu-a") {
+    bankParams.set("province", entry.province);
+  }
+  for (const key of ["type", "year", "state", "sort"] as const) {
+    const value = query[key];
+    if (typeof value === "string" && value.length > 0) {
+      bankParams.set(key, value);
+    }
+  }
+  const bankHref = fromBank
+    ? `/shenlun/bank${bankParams.size > 0 ? `?${bankParams.toString()}` : ""}`
+    : null;
+  const originParams = new URLSearchParams(bankParams);
+  originParams.set("from", "bank");
+  const originSuffix = fromBank ? `?${originParams.toString()}` : "";
   const provenance = manifestResult.data
     ? resolveShenlunPaperProvenance(
         manifestResult.data,
@@ -97,6 +114,10 @@ export default async function ShenlunQuestionRoute({
       neighbors={neighbors}
       materialMode="inline"
       fromPaper={query.from === "paper"}
+      fromBank={fromBank}
+      fromQueue={query.from === "queue"}
+      bankHref={bankHref}
+      originSuffix={originSuffix}
       provenance={provenance}
     />
   );

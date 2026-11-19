@@ -1,18 +1,18 @@
 "use client";
 
 import Link from "next/link";
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import {
   ArrowRight,
   BookOpenText,
   ClipboardCheck,
   FileText,
   Layers3,
-  Search,
 } from "lucide-react";
 import type { ShenlunEssayDrill } from "@kg/tutorial/shenlun-essay-drills";
 import type { ShenlunBankProvince } from "@kg/tutorial/shenlun-bank";
-import { PageHeader } from "@/components/ui/page-header";
+import { ShenlunEssayTabs } from "@/components/shenlun/essay-tabs";
+import { ShenlunPage } from "@/components/shenlun/shenlun-page";
 import { EssayTrainDrillPanel } from "@/components/shenlun/essay-train-drill-panel";
 import { EssayTrainPhrasePanel } from "@/components/shenlun/essay-train-phrase-panel";
 import { EssayTrainStats } from "@/components/shenlun/essay-train-stats";
@@ -24,13 +24,13 @@ import type { ShenlunEssayTrainQuestionView } from "@/lib/shenlun-essay-view";
 import {
   buildProvinceHref,
   shenlunProvinceLabel,
+  type ShenlunProvinceSwitchOption,
 } from "@/lib/shenlun-province";
 import { SHENLUN_BANK_BUILD_COMMAND } from "@/lib/shenlun-bank-command";
 import { cn } from "@/lib/cn";
 
 const TABS = [
   { id: "drill", label: "真题拆题站", icon: Layers3 },
-  { id: "phrases", label: "句库", icon: Search },
   { id: "template", label: "填模板", icon: ClipboardCheck },
   { id: "write", label: "上手写", icon: FileText },
 ] as const;
@@ -39,11 +39,13 @@ type TabId = (typeof TABS)[number]["id"];
 
 export function EssayTrainPage({
   province,
+  provinceOptions,
   questions,
   drills,
   initialQuestionKey,
 }: {
   province: ShenlunBankProvince;
+  provinceOptions: readonly ShenlunProvinceSwitchOption[];
   questions: readonly ShenlunEssayTrainQuestionView[];
   drills: readonly ShenlunEssayDrill[];
   initialQuestionKey: string | null;
@@ -54,6 +56,13 @@ export function EssayTrainPage({
   const [questionKey, setQuestionKey] = useState(
     initialQuestionKey ?? questions[0]?.questionKey ?? "",
   );
+
+  useEffect(() => {
+    if (!questionKey) return;
+    const url = new URL(window.location.href);
+    url.searchParams.set("question", questionKey);
+    window.history.replaceState(null, "", url.toString());
+  }, [questionKey]);
 
   const question = useMemo(
     () => questions.find((item) => item.questionKey === questionKey) ?? null,
@@ -82,84 +91,28 @@ export function EssayTrainPage({
   };
 
   return (
-    <div data-shenlun-essay-train-page className="space-y-6">
-      <div>
-        <Link
-          href={buildProvinceHref("/shenlun/essay", province)}
-          prefetch={false}
-          className="inline-flex items-center gap-1 text-2xs text-muted transition-colors hover:text-ink"
-        >
-          <ArrowRight className="size-3 rotate-180" aria-hidden />
-          大作文专项
-        </Link>
-        <PageHeader
-          className="mt-3"
-          eyebrow="学习 / 申论 / 大作文 / 方法训练"
-          title="大作文方法训练"
-          description={`${drills.length} 道${label} 真题：判主题类型 → 圈题干 → 定骨架 → 填模板 → 上手写；只练方法，不评分。`}
-          meta={
-            <>
-              <span>{drills.length} 道真题 · 4 个骨架 · 72 句</span>
-              <span>训练进度只存本机</span>
-              <span>不进题库 attempt / 正确率 / 预测分</span>
-            </>
-          }
-        />
-      </div>
+    <ShenlunPage
+      active="essay"
+      province={province}
+      provinceOptions={provinceOptions}
+      eyebrow="学习 / 申论 / 大作文 / 方法训练"
+      title="大作文方法训练"
+      description={`${drills.length} 道${label} 真题：判主题类型 → 圈题干 → 定骨架 → 填模板 → 上手写；只练方法，不评分。`}
+      catalog={
+        <>
+          <span>{drills.length} 道真题 · 4 个骨架 · 72 句</span>
+          <span>训练进度只存本机</span>
+          <span>不进题库 attempt / 正确率 / 预测分</span>
+        </>
+      }
+    >
+      <div data-shenlun-essay-train-page className="space-y-6">
 
-      <section className="rounded-card border border-line bg-surface p-4">
-        <div className="flex flex-wrap items-center gap-2 text-2xs">
-          <span className="text-subtle">学习路径</span>
-          <Link
-            href="/shenlun/method/slm-11"
-            prefetch={false}
-            className="rounded-md border border-line px-2 py-1 text-muted hover:text-ink"
-          >
-            方法 11–15
-          </Link>
-          <span className="text-subtle" aria-hidden>
-            →
-          </span>
-          <span className="rounded-md border border-accent/40 bg-accent/10 px-2 py-1 text-accent">
-            方法训练
-          </span>
-          <span className="text-subtle" aria-hidden>
-            →
-          </span>
-          <Link
-            href={buildProvinceHref("/shenlun/template", province, {
-              question: questionKey || null,
-            })}
-            prefetch={false}
-            className="rounded-md border border-line px-2 py-1 text-muted hover:text-ink"
-          >
-            模板工坊
-          </Link>
-          <span className="text-subtle" aria-hidden>
-            →
-          </span>
-          {question ? (
-            <Link
-              href={buildProvinceHref(
-                `/shenlun/q/${question.paperId}/${question.questionId}`,
-                province,
-              )}
-              prefetch={false}
-              className="rounded-md border border-line px-2 py-1 text-muted hover:text-ink"
-            >
-              正式作答
-            </Link>
-          ) : null}
-          <Link
-            href="/shenlun/sentences"
-            prefetch={false}
-            className="ml-auto inline-flex items-center gap-1 rounded-md border border-accent/30 bg-accent/10 px-2 py-1 text-accent hover:bg-accent/15"
-          >
-            <Search className="size-3" aria-hidden />
-            完整句库
-          </Link>
-        </div>
-      </section>
+      <ShenlunEssayTabs
+        active="train"
+        province={province}
+        question={questionKey || null}
+      />
 
       <nav
         aria-label="大作文方法训练模块"
@@ -212,11 +165,9 @@ export function EssayTrainPage({
                 >
                   {item.id === "drill"
                     ? "三步拆题 + 总结"
-                    : item.id === "phrases"
-                      ? "72 句 · 本题相关"
-                      : item.id === "template"
-                        ? "7 槽位 + 实时检查"
-                        : "门禁 + 对照自评"}
+                    : item.id === "template"
+                      ? "7 槽位 + 实时检查"
+                      : "门禁 + 对照自评"}
                 </span>
               </span>
             </button>
@@ -233,11 +184,15 @@ export function EssayTrainPage({
         </p>
       ) : null}
 
-      <EssayTrainStats
-        stats={stats}
-        onJump={jumpToDrill}
-        onJumpWrite={jumpToWrite}
-      />
+      {train.ready ? (
+        <EssayTrainStats
+          stats={stats}
+          onJump={jumpToDrill}
+          onJumpWrite={jumpToWrite}
+        />
+      ) : (
+        <p className="text-2xs text-subtle">正在读取本机训练记录…</p>
+      )}
 
       {!question || !drill ? (
         <section className="rounded-card border border-line bg-surface p-5 text-sm text-muted">
@@ -254,79 +209,91 @@ export function EssayTrainPage({
           </Link>
         </section>
       ) : (
-        <div
-          role="region"
-          id={`essay-train-panel-${tab}`}
-          aria-labelledby={`essay-train-tab-${tab}`}
-        >
-          {tab === "drill" ? (
-            <EssayTrainDrillPanel
-              key={questionKey}
-              questions={questions}
-              drills={drills}
-              question={question}
-              drill={drill}
-              questionKey={questionKey}
-              store={train.store}
-              entry={entry}
-              onSelect={selectQuestion}
-              onRecordStep={train.recordStep}
-              onGoTemplate={() => setTab("template")}
-              onGoWrite={() => setTab("write")}
-            />
-          ) : null}
-          {tab === "phrases" ? (
-            <div className="space-y-3">
-              <EssayTrainPhrasePanel drills={drills} drill={drill} />
-              <section className="rounded-card border border-line bg-surface p-4 text-2xs leading-5 text-subtle">
-                <div className="flex items-center gap-1.5 text-muted">
-                  <BookOpenText className="size-3.5" aria-hidden />
-                  <span>口径</span>
-                </div>
-                <p className="mt-1.5">
-                  句库是表达参考，不是评分标准；同一篇不超过 3 句。关联真题由{" "}
-                  {drills.length} 道训练题的本题句反查，跨省例题不计入。
-                </p>
-              </section>
+        <div className="space-y-3">
+          <div
+            role="region"
+            id={`essay-train-panel-${tab}`}
+            aria-labelledby={`essay-train-tab-${tab}`}
+          >
+            {tab === "drill" ? (
+              <EssayTrainDrillPanel
+                key={questionKey}
+                questions={questions}
+                drills={drills}
+                question={question}
+                drill={drill}
+                questionKey={questionKey}
+                store={train.store}
+                entry={entry}
+                onSelect={selectQuestion}
+                onRecordStep={train.recordStep}
+                onGoTemplate={() => setTab("template")}
+                onGoWrite={() => setTab("write")}
+              />
+            ) : null}
+            {tab === "template" ? (
+              <EssayTrainTemplatePanel
+                key={questionKey}
+                questions={questions}
+                drills={drills}
+                question={question}
+                drill={drill}
+                questionKey={questionKey}
+                store={train.store}
+                onSelect={selectQuestion}
+                onGoWrite={() => setTab("write")}
+              />
+            ) : null}
+            {tab === "write" ? (
+              <EssayTrainWritePanel
+                key={questionKey}
+                questions={questions}
+                drills={drills}
+                question={question}
+                drill={drill}
+                questionKey={questionKey}
+                store={train.store}
+                entry={entry}
+                ready={train.ready}
+                onSelect={selectQuestion}
+                onSaveDraft={train.saveDraft}
+                onSubmit={(key, text) => {
+                  train.submit(key, text);
+                }}
+                onEvaluate={train.evaluate}
+                onClearDraft={train.clearDraft}
+                onGoDrill={() => setTab("drill")}
+                onGoTemplate={() => setTab("template")}
+              />
+            ) : null}
+          </div>
+
+          <details
+            data-shenlun-essay-train-phrases
+            className="rounded-card border border-line bg-surface px-4 py-3"
+          >
+            <summary className="flex cursor-pointer select-none flex-wrap items-center gap-2 text-xs text-muted hover:text-ink">
+              <BookOpenText className="size-3.5 text-subtle" aria-hidden />
+              <span className="font-medium text-ink">查本题句库</span>
+              <span className="text-2xs text-subtle">
+                {drills.length} 道训练题的本题句 · 不是评分标准
+              </span>
+            </summary>
+            <div className="mt-3 space-y-3">
+              <EssayTrainPhrasePanel
+                drills={drills}
+                drill={drill}
+                province={province}
+              />
+              <p className="border-t border-line pt-2 text-2xs leading-5 text-subtle">
+                句库是表达参考；同一篇不超过 3 句。关联真题由 {drills.length}{" "}
+                道训练题的本题句反查，跨省例题不计入。
+              </p>
             </div>
-          ) : null}
-          {tab === "template" ? (
-            <EssayTrainTemplatePanel
-              key={questionKey}
-              questions={questions}
-              drills={drills}
-              question={question}
-              drill={drill}
-              questionKey={questionKey}
-              store={train.store}
-              onSelect={selectQuestion}
-              onGoWrite={() => setTab("write")}
-            />
-          ) : null}
-          {tab === "write" ? (
-            <EssayTrainWritePanel
-              key={questionKey}
-              questions={questions}
-              drills={drills}
-              question={question}
-              drill={drill}
-              questionKey={questionKey}
-              store={train.store}
-              entry={entry}
-              ready={train.ready}
-              onSelect={selectQuestion}
-              onSaveDraft={train.saveDraft}
-              onSubmit={(key, text) => {
-                train.submit(key, text);
-              }}
-              onEvaluate={train.evaluate}
-              onClearDraft={train.clearDraft}
-              onGoDrill={() => setTab("drill")}
-              onGoTemplate={() => setTab("template")}
-            />
-          ) : null}
+          </details>
         </div>
       )}
-    </div>
+      </div>
+    </ShenlunPage>
   );
 }

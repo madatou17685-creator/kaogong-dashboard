@@ -452,7 +452,7 @@ const SBL_07 = (): CheckResult => {
     ok: problems.length === 0,
     detail:
       problems.length === 0
-        ? "/tutorials/shenlun-hub、/tutorials/shenlun/c2-p1、/tutorials/shenlun-fangfa/slm-01 路由与内容均存在"
+        ? "/tutorials/shenlun-hub 308 → /shenlun；/tutorials/shenlun/c2-p1、/tutorials/shenlun-fangfa/slm-01 内容仍存在"
         : problems.join("；"),
     ...(problems.length > 0
       ? { repro: "npm run verify -- --only=SBL-07" }

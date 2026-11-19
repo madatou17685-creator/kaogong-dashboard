@@ -1,6 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import {
+  abandonPaperSession,
   completePaperSession,
   emptyShenlunPaperSessions,
   formatShenlunPaperElapsed,
@@ -184,4 +185,17 @@ test("合并整卷会话：active 取新、completed 取新、已完成不再保
     mergeShenlunPaperSessions(replayed, replayed),
     replayed,
   );
+});
+
+test("abandon：只删 active，保留 completed，且幂等", () => {
+  const completed = completePaperSession(
+    startPaperSession(emptyShenlunPaperSessions(), PAPER, 100),
+    PAPER,
+    200,
+  );
+  const restarted = startPaperSession(completed, PAPER, 300);
+  const abandoned = abandonPaperSession(restarted, PAPER);
+  assert.equal(abandoned.active[PAPER], undefined);
+  assert.equal(abandoned.completed[PAPER]?.completedAt, 200);
+  assert.equal(abandonPaperSession(abandoned, PAPER), abandoned);
 });

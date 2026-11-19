@@ -60,8 +60,6 @@ function readText(relative: string): string | null {
 
 const HUB_ROUTE = "apps/web/src/app/(dashboard)/tutorials/shenlun-hub/page.tsx";
 const HOME_COMPONENT = "apps/web/src/components/tutorial/tutorial-home.tsx";
-const HUB_CARD = "apps/web/src/components/shenlun-hub/hub-card.tsx";
-const HUB_PAGE = "apps/web/src/components/shenlun-hub/hub-page.tsx";
 
 const slh01 = (): CheckResult => {
   const problems: string[] = [];
@@ -77,14 +75,14 @@ const slh01 = (): CheckResult => {
   const source = readText(HUB_ROUTE);
   if (source === null) {
     problems.push("hub 路由文件不可读");
-  } else if (!source.includes("buildTutorialLearningCatalog")) {
-    problems.push("hub 路由未复用 buildTutorialLearningCatalog");
+  } else if (!source.includes('permanentRedirect("/shenlun")')) {
+    problems.push("旧 hub 未 308 重定向到 /shenlun");
   }
   return {
     ok: problems.length === 0,
     detail:
       problems.length === 0
-        ? `hub 路由存在；registry ${TUTORIAL_REGISTRY.length} 个教程，无 shenlun-hub`
+        ? `旧 hub 308 → /shenlun；registry ${TUTORIAL_REGISTRY.length} 个教程，无 shenlun-hub`
         : problems.join("；"),
     ...(problems.length > 0
       ? { repro: "ls apps/web/src/app/(dashboard)/tutorials/shenlun-hub/page.tsx" }
@@ -577,20 +575,7 @@ const slh05 = (): CheckResult => {
     problems.push(`method-only 空态: ${methodOnly.nextAction.kind}`);
   }
 
-  const hubCard = readText(HUB_CARD);
-  const hubPage = readText(HUB_PAGE);
   const bankHub = readText("apps/web/src/components/shenlun/hub-page.tsx");
-  for (const [label, source] of [
-    ["hub-card", hubCard],
-    ["hub-page", hubPage],
-  ] as const) {
-    if (source === null || !source.includes("buildShenlunHubSummary")) {
-      problems.push(`${label} 未调用 buildShenlunHubSummary`);
-    }
-    if (source !== null && source.includes("pickShenlunNextAction")) {
-      problems.push(`${label} 绕过 summary 直接调用 pickShenlunNextAction`);
-    }
-  }
   if (bankHub === null) {
     problems.push("apps/web/src/components/shenlun/hub-page.tsx 不可读");
   } else {
@@ -609,7 +594,7 @@ const slh05 = (): CheckResult => {
     ok: problems.length === 0,
     detail:
       problems.length === 0
-        ? "method-start / method-continue / shenlun-start / shenlun-review / shenlun-revise / shenlun-draft / shenlun-rework / shenlun-retest / empty 分支正确；legacy hub summary 与直接调用一致；新 /shenlun hub 的 KPI 与下一步动作共用同一份 stats"
+        ? "method-start / method-continue / shenlun-start / shenlun-review / shenlun-revise / shenlun-draft / shenlun-rework / shenlun-retest / empty 分支正确；新 /shenlun hub 的 KPI 与下一步动作共用同一份 stats"
         : problems.join("；"),
     ...(problems.length > 0
       ? { repro: "node --test apps/web/src/lib/shenlun-hub-next-action.test.ts" }

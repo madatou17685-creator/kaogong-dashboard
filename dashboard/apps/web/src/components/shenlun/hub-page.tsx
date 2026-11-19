@@ -2,27 +2,28 @@
 
 import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
-import { ArrowRight, ClipboardList } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import type {
   ShenlunBankManifest,
-  ShenlunBankManifestQuestion,
   ShenlunBankProvince,
 } from "@kg/tutorial";
 import { shenlunEssayDrillsByProvince } from "@kg/tutorial/shenlun-essay-drills";
 import { getShenlunProvinceGuide } from "@kg/tutorial/shenlun-province-guide";
 import { Panel } from "@/components/panel";
 import { EmptyState } from "@/components/states";
-import { ButtonLink } from "@/components/ui/button";
+import { Badge } from "@/components/ui/badge";
+import { ButtonLink, buttonStyles } from "@/components/ui/button";
 import { NextActionCard } from "@/components/ui/next-action-card";
-import { PageHeader } from "@/components/ui/page-header";
 import { Progress } from "@/components/ui/progress";
-import { HubErrorBook } from "@/components/shenlun-hub/hub-error-book";
+import { SectionHeader } from "@/components/ui/section";
+import { Stat, StatRibbon } from "@/components/ui/stat";
 import { HubMethodGrid } from "@/components/shenlun-hub/hub-method-grid";
-import { HubPlanSummary } from "@/components/shenlun-hub/hub-plan-summary";
-import { HubStorageError } from "@/components/shenlun-hub/storage-controls";
-import { useShenlunHubErrors } from "@/components/shenlun-hub/use-shenlun-hub-storage";
+import {
+  useShenlunHubErrors,
+  useShenlunHubPlan,
+} from "@/components/shenlun-hub/use-shenlun-hub-storage";
+import { ShenlunPage } from "@/components/shenlun/shenlun-page";
 import { ShenlunProvinceGuideCard } from "@/components/shenlun/province-guide-card";
-import { ShenlunProvinceSwitch } from "@/components/shenlun/province-switch";
 import { ShenlunBackupPanel } from "@/components/shenlun/shenlun-backup-panel";
 import {
   ShenlunProvenancePanel,
@@ -32,7 +33,8 @@ import { useShenlunBankProgress } from "@/components/shenlun/use-shenlun-bank-pr
 import { useShenlunPaperSessions } from "@/components/shenlun/use-shenlun-paper-session";
 import { useShenlunTargetPaper } from "@/components/shenlun/use-shenlun-target-paper";
 import { useTutorialLearning } from "@/components/tutorial/use-tutorial-learning";
-import { buildShenlunBankStats } from "@/lib/shenlun-bank-stats";
+import { buildShenlunBankStats, SHENLUN_BANK_QUESTION_TYPES } from "@/lib/shenlun-bank-stats";
+import { buildShenlunDailyPlan } from "@/lib/shenlun-daily-plan";
 import {
   buildShenlunBankNextAction,
   resolveShenlunBankPhase,
@@ -50,10 +52,13 @@ import {
 } from "@/lib/shenlun-province";
 import { selectShenlunCurrentPaperId } from "@/lib/shenlun-target-paper";
 import { buildShenlunMethodProgress } from "@/lib/shenlun-method-progress";
-import { buildHubMethodSummary } from "@/lib/shenlun-hub-view";
+import { buildHubMethodSummary, buildHubPlanView } from "@/lib/shenlun-hub-view";
 import { filterShenlunHubErrorsByPaper } from "@/lib/shenlun-hub-storage";
 import { SHENLUN_BANK_BUILD_COMMAND } from "@/lib/shenlun-bank-command";
-import { SHENLUN_ERROR_PAPER_ID } from "@kg/tutorial/shenlun-fangfa/checklists";
+import {
+  SHENLUN_ERROR_PAPER_ID,
+  SHENLUN_PLAN_WEEKS,
+} from "@kg/tutorial/shenlun-fangfa/checklists";
 import { SHENLUN_GUIDES } from "@kg/tutorial/shenlun-fangfa/guided-practice";
 import {
   buildShenlunGuidedCatalog,
@@ -61,42 +66,18 @@ import {
   SHENLUN_GUIDED_STORAGE_KEY,
   type ShenlunGuidedCatalogView,
 } from "@/lib/shenlun-guided-learning";
-import type {
-  ShenlunCatalogQuestionMeta,
-  TutorialLearningCatalog,
-} from "@/lib/tutorial-learning";
+import type { TutorialLearningCatalog } from "@/lib/tutorial-learning";
 import type { ShenlunTrainingStage } from "@/lib/shenlun-learning";
 import { cn } from "@/lib/cn";
 
-const TYPE_CARDS = [
-  "归纳概括",
-  "综合分析",
-  "公文写作",
-  "综合写作",
-] as const;
-
 const PATH_STEPS = [
-  { key: "method", label: "方法" },
-  { key: "bank", label: "专项" },
-  { key: "paper", label: "整卷" },
-  { key: "review", label: "复盘" },
+  { key: "method", label: "方法", path: "/shenlun/method" },
+  { key: "bank", label: "专项", path: "/shenlun/bank" },
+  { key: "paper", label: "整卷", path: "/shenlun/papers" },
+  { key: "review", label: "复盘", path: "/shenlun/review" },
 ] as const;
 
 const ORDINALS = ["一", "二", "三", "四", "五", "六"];
-
-function questionMeta(
-  question: ShenlunBankManifestQuestion,
-): ShenlunCatalogQuestionMeta {
-  return {
-    questionId: question.questionKey.split("/")[1] ?? "",
-    ordinal: question.ordinal,
-    questionHash: question.questionHash,
-    rubricVersion: question.rubricVersion,
-    pointIds: question.pointIds,
-    criterionIds: question.criterionIds,
-    referenceCount: question.referenceCount,
-  };
-}
 
 function ordinalLabel(ordinal: number): string {
   return ORDINALS[ordinal - 1] ?? String(ordinal);
@@ -340,20 +321,20 @@ export function ShenlunHubPage({
     province === "jiangsu-a"
       ? SHENLUN_ERROR_PAPER_ID
       : shenlunProvinceDefaultPaperId(province);
-  const errorPaper =
-    manifest?.papers.find((paper) => paper.paperId === errorPaperId) ?? null;
   const errors = useShenlunHubErrors(errorPaperId);
   const provinceErrors = useMemo(
     () => filterShenlunHubErrorsByPaper(errors.value, errorPaperId),
     [errorPaperId, errors.value],
   );
-  const errorQuestions = useMemo(
-    () =>
-      manifest?.questions
-        .filter((question) => question.paperId === errorPaperId)
-        .map(questionMeta) ?? [],
-    [errorPaperId, manifest],
-  );
+  const errorCount = Object.keys(provinceErrors.entries).length;
+  const plan = useShenlunHubPlan();
+  const planView = plan.ready
+    ? buildHubPlanView(SHENLUN_PLAN_WEEKS, plan.value)
+    : null;
+  const currentPlanWeek =
+    planView?.weeks.find((week) => week.completed < week.total) ??
+    planView?.weeks.at(-1) ??
+    null;
 
   const next =
     manifest !== null &&
@@ -366,6 +347,7 @@ export function ShenlunHubPage({
           stats,
           method,
           paper: paperInput,
+          targetPaperId: targetReady ? targetPaperId : null,
         })
       : null;
   const phase = next
@@ -390,59 +372,34 @@ export function ShenlunHubPage({
     methodProgress.guided.completed === 0 &&
     methodProgress.guided.inProgress === 0;
 
-  const weakTop = useMemo(() => {
-    if (!manifest || !stats) return [];
-    return manifest.questions
-      .map((question) => ({
-        question,
-        count: stats.questionStates[question.questionKey]?.weakPointIds.length ?? 0,
-      }))
-      .filter((entry) => entry.count > 0)
-      .sort((left, right) => right.count - left.count)
-      .slice(0, 3);
-  }, [manifest, stats]);
-
-  const header = (
-    <PageHeader
-      eyebrow="学习 / 申论"
-      title="申论"
-      description={`${shenlunProvinceLabel(province)} 类真题题库 + 方法论 · 一站式作答（材料同屏、自动保存、逐点自评）。`}
-      meta={
-        manifest ? (
-          <>
-            <Link
-              href={buildProvinceHref("/shenlun/bank", province)}
-              prefetch={false}
-              className="tap-control inline-flex items-center text-muted transition-colors hover:text-ink"
-            >
-              题库 {manifest.counts.questions} 题
-            </Link>
-            <Link
-              href={method.basePath}
-              prefetch={false}
-              className="tap-control inline-flex items-center text-muted transition-colors hover:text-ink"
-            >
-              方法 {methodTutorial?.totalPages ?? 17} 节
-            </Link>
-            <Link
-              href={buildProvinceHref("/shenlun/papers", province)}
-              prefetch={false}
-              className="tap-control inline-flex items-center text-muted transition-colors hover:text-ink"
-            >
-              整卷 {manifest.papers.length} 年（{manifest.counts.completePapers} 套完整 +{" "}
-              {manifest.counts.partialPapers} 份部分卷）
-            </Link>
-          </>
-        ) : null
-      }
-    />
-  );
+  const homeDescription = `${shenlunProvinceLabel(province)} 类真题题库 + 方法论 · 材料同屏、自动保存；两省分开统计，不混算。`;
+  const homeCatalog = manifest ? (
+    <>
+      <span>{shenlunProvinceLabel(province)}</span>
+      <span>
+        题库 <b className="text-ink">{manifest.counts.questions}</b> 题
+      </span>
+      <span>
+        方法 <b className="text-ink">{methodTutorial?.totalPages ?? 17}</b> 节
+      </span>
+      <span>
+        整卷 <b className="text-ink">{manifest.papers.length}</b> 年（
+        <b className="text-ink">{manifest.counts.completePapers}</b> 套完整 +{" "}
+        <b className="text-ink">{manifest.counts.partialPapers}</b> 份部分卷）
+      </span>
+    </>
+  ) : null;
 
   if (manifest === null || stats === null) {
     return (
-      <div className="space-y-6">
-        {header}
-        <ShenlunProvinceSwitch province={province} options={provinceOptions} />
+      <ShenlunPage
+        active="home"
+        province={province}
+        provinceOptions={provinceOptions}
+        eyebrow="学习 / 申论"
+        title="申论"
+        description={homeDescription}
+      >
         <Panel title="题库未就绪">
           <EmptyState
             title="还没有可练习的申论题"
@@ -459,7 +416,7 @@ export function ShenlunHubPage({
             }
           />
         </Panel>
-      </div>
+      </ShenlunPage>
     );
   }
 
@@ -467,28 +424,47 @@ export function ShenlunHubPage({
   const defaultPaper =
     manifest.papers.find((paper) => paper.paperId === defaultPaperId) ?? null;
   const provinceProvenance = manifest.provenance?.[province] ?? null;
+  const methodProvinceSuffix =
+    province === "jiangsu-a" ? "" : `?province=${province}`;
+  const typeEntries = SHENLUN_BANK_QUESTION_TYPES.map((type) => ({
+    type,
+    stats: stats.byType[type],
+  }))
+    .filter((entry) => entry.stats.total > 0)
+    .map((entry, index) => ({ ...entry, ordinal: index + 1 }));
+  const focusType =
+    SHENLUN_BANK_QUESTION_TYPES.find((type) =>
+      currentPlanWeek?.title.includes(type),
+    ) ?? null;
+  const methodNextPage = methodSummary?.nextUnread ?? null;
+  const dailySecond =
+    !isZero && next
+      ? buildShenlunDailyPlan({
+          nextKind: next.kind,
+          manifest,
+          stats,
+          methodNext: methodNextPage,
+          methodHref: methodNextPage
+            ? `${method.basePath}/${methodNextPage.pageId}${methodProvinceSuffix}`
+            : `${method.basePath}${methodProvinceSuffix}`,
+          focusType,
+        })
+      : null;
 
   return (
-    <div className="space-y-6">
-      {header}
-      <ShenlunProvinceSwitch province={province} options={provinceOptions} />
-
-      {provinceProvenance ? (
-        <div data-shenlun-provenance className="space-y-2">
-          <p className="text-2xs leading-5 text-subtle">
-            内容口径：{summarizeShenlunProvenance(provinceProvenance)}
-          </p>
-          <ShenlunProvenancePanel provenance={provinceProvenance} compact />
-        </div>
-      ) : null}
-
-      {!(sessionReady && targetReady) ? (
-        <section
-          data-shenlun-session-loading
-          className="rounded-card border border-line bg-surface px-4 py-3 text-2xs text-subtle"
-        >
-          正在读取整卷会话与目标卷…
-        </section>
+    <ShenlunPage
+      active="home"
+      province={province}
+      provinceOptions={provinceOptions}
+      eyebrow="学习 / 申论"
+      title="申论"
+      description={homeDescription}
+      catalog={homeCatalog}
+    >
+      {!(ready && sessionReady && targetReady) ? (
+        <p data-shenlun-session-loading className="text-2xs text-subtle">
+          正在读取本机进度…
+        </p>
       ) : null}
 
       {next ? (
@@ -497,16 +473,10 @@ export function ShenlunHubPage({
           data-shenlun-zero={isZero ? "true" : undefined}
         >
           <NextActionCard
+            index="01"
             eyebrow={isZero ? undefined : "下一步"}
             title={next.label}
             detail={next.detail}
-            meta={
-              <>
-                <span>{shenlunProvinceLabel(province)}</span>
-                <span>题库 {manifest.counts.questions} 题</span>
-                <span>方法 {methodTutorial?.totalPages ?? 17} 节</span>
-              </>
-            }
             href={next.href}
             cta="去下一步"
             secondary={
@@ -530,6 +500,17 @@ export function ShenlunHubPage({
                     已有目标卷：开始整卷
                   </ButtonLink>
                 </>
+              ) : dailySecond ? (
+                <span data-shenlun-daily-second={dailySecond.kind}>
+                  <ButtonLink
+                    href={dailySecond.href}
+                    prefetch={false}
+                    variant="ghost"
+                    size="sm"
+                  >
+                    {dailySecond.label}
+                  </ButtonLink>
+                </span>
               ) : undefined
             }
           />
@@ -537,135 +518,179 @@ export function ShenlunHubPage({
       ) : null}
 
       {sessionReady && targetReady && !isZero ? (
-        <section
-          data-shenlun-compact-progress
-          className="grid grid-cols-2 gap-px overflow-hidden rounded-card border border-line bg-line sm:grid-cols-4"
-        >
-          <div className="bg-surface px-4 py-3">
-            <p className="catalog-no">METHOD / 方法阅读</p>
-            <p data-shenlun-kpi="method" className="mt-1 text-lg font-semibold num text-ink">
-              {methodProgress?.read.done ?? method.readPages} /{" "}
-              {methodProgress?.read.total ?? method.totalPages} 节
-            </p>
-          </div>
-          <div className="bg-surface px-4 py-3">
-            <p className="catalog-no">COVER / 题型覆盖</p>
-            <p data-shenlun-kpi="answered" className="mt-1 text-lg font-semibold num text-ink">
-              {stats.answered} / {stats.total} 题
-            </p>
-          </div>
-          <div className="bg-surface px-4 py-3">
-            <p className="catalog-no">PAPER / 整卷会话完成</p>
-            <p
-              data-shenlun-kpi="papers"
-              className="mt-1 text-lg font-semibold num text-ink"
-              title={`整卷会话完成（${completePapers.length} 套完整卷）`}
-            >
-              {stats.paperSessions.completedCount} / {completePapers.length} 套
-            </p>
-          </div>
-          <div className="bg-surface px-4 py-3">
-            <p className="catalog-no">WEAK / 待改进</p>
-            <p data-shenlun-kpi="weak" className="mt-1 text-lg font-semibold num text-ink">
-              {stats.pendingReviewPoints} 条
-            </p>
-          </div>
-        </section>
+        <div data-shenlun-compact-progress>
+          <StatRibbon label="申论真实进度" columns={4}>
+            <div className="flex">
+              <Stat
+                className="h-full w-full"
+                label="方法阅读"
+                value={
+                  <span data-shenlun-kpi="method">
+                    {methodProgress?.read.done ?? method.readPages} /{" "}
+                    {methodProgress?.read.total ?? method.totalPages}
+                    <span className="text-sm font-normal text-muted"> 节</span>
+                  </span>
+                }
+                note="已读 = 打开至 85% 并短暂停留"
+              />
+            </div>
+            <div className="flex">
+              <Stat
+                className="h-full w-full"
+                label="题型覆盖"
+                value={
+                  <span data-shenlun-kpi="answered">
+                    {stats.answered} / {stats.total}
+                    <span className="text-sm font-normal text-muted"> 题</span>
+                  </span>
+                }
+                note="专项 + 整卷题都计入"
+              />
+            </div>
+            <div className="flex">
+              <Stat
+                className="h-full w-full"
+                label="整卷会话完成"
+                value={
+                  <span data-shenlun-kpi="papers">
+                    {stats.paperSessions.completedCount} /{" "}
+                    {completePapers.length}
+                    <span className="text-sm font-normal text-muted"> 套</span>
+                  </span>
+                }
+                note="只计完整卷"
+              />
+            </div>
+            <div className="flex">
+              <Stat
+                className="h-full w-full"
+                label="待改进"
+                value={
+                  <span data-shenlun-kpi="weak">
+                    {stats.pendingReviewPoints}
+                    <span className="text-sm font-normal text-muted"> 条</span>
+                  </span>
+                }
+                note="最新一稿的 partial / missed 要点"
+              />
+            </div>
+          </StatRibbon>
+        </div>
       ) : null}
 
-      <section
-        data-shenlun-path={phase}
-        className="rounded-card border border-line bg-surface px-4 py-3"
-      >
-        <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
-          <span className="catalog-no">学习路径</span>
-          {PATH_STEPS.map((step, index) => (
-            <span key={step.key} className="inline-flex items-center gap-2">
-              <span
-                aria-current={step.key === phase ? "step" : undefined}
-                className={cn(
-                  "text-2xs",
-                  step.key === phase
-                    ? "font-medium text-mark"
-                    : "text-muted",
-                )}
-              >
-                {step.label}
-              </span>
-              {index < PATH_STEPS.length - 1 ? (
-                <span className="text-subtle" aria-hidden>
-                  →
+      <div data-shenlun-path={phase}>
+        <SectionHeader
+          eyebrow="学习路径"
+          title={
+            <span className="flex flex-wrap items-center gap-2">
+              {PATH_STEPS.map((step, index) => (
+                <span
+                  key={step.key}
+                  className="inline-flex items-center gap-2"
+                >
+                  <Link
+                    href={buildProvinceHref(step.path, province)}
+                    prefetch={false}
+                    aria-current={step.key === phase ? "step" : undefined}
+                    data-shenlun-path-step={step.key}
+                    className="tap-control inline-flex items-center"
+                  >
+                    <Badge tone={step.key === phase ? "mark" : "neutral"}>
+                      {step.label}
+                    </Badge>
+                  </Link>
+                  {index < PATH_STEPS.length - 1 ? (
+                    <span className="text-subtle" aria-hidden>
+                      →
+                    </span>
+                  ) : null}
                 </span>
-              ) : null}
+              ))}
             </span>
-          ))}
-          <span className="ml-auto text-2xs text-subtle">
-            专项 / 整卷是并行轨道；整卷按会话计
-          </span>
-        </div>
-      </section>
+          }
+          description="专项 / 整卷是并行轨道；整卷按会话计。"
+        />
+      </div>
 
       {provinceGuide ? <ShenlunProvinceGuideCard guide={provinceGuide} /> : null}
 
-      <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
-        {TYPE_CARDS.map((type, index) => {
-          const typeStats = stats.byType[type];
-          const percent =
-            typeStats.total > 0
-              ? Math.min(
-                  100,
-                  Math.round((typeStats.answered / typeStats.total) * 100),
-                )
-              : 0;
-          return (
-            <Link
-              key={type}
-              href={buildProvinceHref("/shenlun/bank", province, { type })}
-              prefetch={false}
-              data-shenlun-type={type}
-              className="group flex flex-col rounded-card border border-line bg-surface p-4 transition-colors hover:border-mark/40"
-            >
-              <div className="flex items-baseline justify-between gap-2">
-                <div className="min-w-0">
-                  <p className="catalog-no">
-                    题型 {String(index + 1).padStart(2, "0")}
-                  </p>
-                  <h2 className="mt-1 text-sm font-semibold text-ink">
-                    {type}
-                  </h2>
-                </div>
-                <span className="num text-2xs text-muted">
-                  {typeStats.total} 题
-                </span>
-              </div>
-              <Progress
-                value={percent}
-                label={`${type} 覆盖率`}
-                className="mt-3"
-              />
-              <p className="mt-2 text-2xs num text-muted">
-                覆盖 {typeStats.answered}/{typeStats.total} · 待自评{" "}
-                {typeStats.pending} · 待改进 {typeStats.weak}
-              </p>
-              <p className="mt-auto pt-1 text-2xs text-subtle">
-                题型覆盖（整卷题也计入）
-              </p>
-            </Link>
-          );
-        })}
-      </div>
+      <HubMethodGrid
+        tutorial={methodTutorial}
+        progress={methodPageProgress}
+        guidedByPageId={guided?.byPageId}
+        mode="summary"
+        summary={methodSummary}
+        provinceSuffix={methodProvinceSuffix}
+      />
 
-      <section
-        data-shenlun-essay-entry
-        className="flex flex-wrap items-center justify-between gap-4 border-t border-line pt-4"
+      {province !== "jiangsu-a" ? (
+        <p
+          data-shenlun-method-shared
+          className="text-2xs leading-5 text-subtle"
+        >
+          方法论两省共用；真题带做示例为江苏卷，阅读 / 自测 / 带做继续使用原有存储。
+        </p>
+      ) : null}
+
+      <Panel
+        eyebrow="题型专项"
+        title="题型目录"
+        description="覆盖只算当前版本有作答的题；题型覆盖（整卷题也计入），待改进只看最新一稿。"
+        bodyClassName="p-0"
       >
-        <div className="min-w-0">
-          <p className="catalog-no">ESSAY / 大作文专项</p>
-          <p className="mt-1 text-xs leading-5 text-muted">
-            {essayCount} 道{shenlunProvinceLabel(province)} 真题 · 先拆题、填模板，再上手写；
-            {province === "jiangsu-a" ? "另附可搜索句库。" : "句库两省共用。"}
-          </p>
+        <div className="grid gap-px bg-line sm:grid-cols-2 xl:grid-cols-4">
+          {typeEntries.map(({ type, ordinal, stats: typeStats }) => {
+            const percent =
+              typeStats.total > 0
+                ? Math.min(
+                    100,
+                    Math.round((typeStats.answered / typeStats.total) * 100),
+                  )
+                : 0;
+            return (
+              <Link
+                key={type}
+                href={buildProvinceHref("/shenlun/bank", province, { type })}
+                prefetch={false}
+                data-shenlun-type={type}
+                className="group flex min-w-0 flex-col gap-2 bg-surface p-4 transition-colors hover:bg-surface-2/40"
+              >
+                <div className="flex items-baseline justify-between gap-2">
+                  <span className="catalog-no">
+                    题型 {String(ordinal).padStart(2, "0")}
+                  </span>
+                  <span className="num text-2xs text-muted">
+                    {typeStats.total} 题
+                  </span>
+                </div>
+                <div className="flex items-center justify-between gap-2">
+                  <h3 className="text-sm font-semibold text-ink">{type}</h3>
+                  <ArrowRight
+                    className="size-3.5 text-subtle transition-transform group-hover:translate-x-0.5"
+                    aria-hidden
+                  />
+                </div>
+                <Progress value={percent} label={`${type} 覆盖率`} />
+                <p className="text-2xs num text-muted">
+                  覆盖 {typeStats.answered}/{typeStats.total} · 待自评{" "}
+                  {typeStats.pending} · 待改进 {typeStats.weak}
+                </p>
+              </Link>
+            );
+          })}
         </div>
+      </Panel>
+
+      <div data-shenlun-essay-entry className="space-y-3">
+        <SectionHeader
+          eyebrow="大作文专项"
+          title={`${essayCount} 道${shenlunProvinceLabel(province)} 真题`}
+          description={
+            province === "jiangsu-a"
+              ? "先拆题、填模板，再上手写；另附可搜索句库。"
+              : "先拆题、填模板，再上手写；句库两省共用。"
+          }
+        />
         <div className="flex flex-wrap gap-2">
           <ButtonLink
             href={buildProvinceHref("/shenlun/essay/train", province)}
@@ -701,21 +726,20 @@ export function ShenlunHubPage({
             查句库
           </ButtonLink>
         </div>
-      </section>
+      </div>
 
       {currentPaper ? (
-        <section
+        <div
           data-shenlun-current-paper
           data-shenlun-paper-id={currentPaper.paperId}
-          className="rounded-card border border-line bg-surface p-5"
         >
-          <div className="flex flex-wrap items-start justify-between gap-3 border-b border-line pb-4">
-            <div className="min-w-0">
-              <p className="catalog-no text-accent">当前整卷</p>
-              <h2 className="mt-0.5 text-sm font-semibold text-ink">
-                {currentPaper.title}
-              </h2>
-              <p className="mt-0.5 text-xs text-muted">
+          <Panel
+            eyebrow="当前整卷"
+            title={currentPaper.title}
+            headerClassName="px-5 py-3"
+            bodyClassName="px-5 py-3"
+            description={
+              <>
                 本卷题目覆盖{" "}
                 <span className="num text-ink">
                   {stats.byPaper[currentPaper.paperId]?.answered ?? 0}/
@@ -727,226 +751,173 @@ export function ShenlunHubPage({
                   : currentCompletedSession
                     ? "整卷会话已完成"
                     : "本次会话未开始"}
-              </p>
+              </>
+            }
+            actions={
+              <div className="flex flex-wrap items-center gap-2">
+                {currentActiveSession ? (
+                  <Link
+                    href={`/shenlun/papers/${currentPaper.paperId}`}
+                    prefetch={false}
+                    data-shenlun-paper-cta="continue"
+                    className={buttonStyles({
+                      variant: "secondary",
+                      size: "sm",
+                    })}
+                  >
+                    继续整卷
+                    <ArrowRight className="size-3" aria-hidden />
+                  </Link>
+                ) : currentCompletedSession ? (
+                  <Link
+                    href={`/shenlun/papers/${currentPaper.paperId}#shenlun-paper-review`}
+                    prefetch={false}
+                    data-shenlun-paper-cta="review"
+                    className={buttonStyles({
+                      variant: "secondary",
+                      size: "sm",
+                    })}
+                  >
+                    看题目进度
+                    <ArrowRight className="size-3" aria-hidden />
+                  </Link>
+                ) : (
+                  <Link
+                    href={`/shenlun/papers/${currentPaper.paperId}`}
+                    prefetch={false}
+                    data-shenlun-paper-cta="start"
+                    className={buttonStyles({
+                      variant: "secondary",
+                      size: "sm",
+                    })}
+                  >
+                    开始整卷
+                    <ArrowRight className="size-3" aria-hidden />
+                  </Link>
+                )}
+                <Link
+                  href={buildProvinceHref("/shenlun/papers", province)}
+                  prefetch={false}
+                  className="tap-control inline-flex items-center text-2xs text-muted underline decoration-line underline-offset-4 hover:text-ink"
+                >
+                  全部整卷
+                </Link>
+              </div>
+            }
+          >
+            <div className="flex flex-wrap gap-2">
+              {currentQuestions.map((question) => {
+                const questionId = question.questionKey.split("/")[1] ?? "";
+                const state = stats.questionStates[question.questionKey];
+                return (
+                  <Link
+                    key={question.questionKey}
+                    href={`/shenlun/q/${question.paperId}/${questionId}${
+                      currentActiveSession ? "?from=paper" : ""
+                    }`}
+                    prefetch={false}
+                    className="inline-flex min-h-11 items-center gap-1.5 rounded-[2px] border border-line bg-surface-2 px-2.5 text-xs text-muted transition-colors hover:text-ink"
+                  >
+                    <span
+                      aria-hidden
+                      className={cn(
+                        "size-2 rounded-full border",
+                        dotClass(state?.stage),
+                      )}
+                    />
+                    第{ordinalLabel(question.ordinal)}题
+                    <span className="text-2xs text-subtle">
+                      {question.questionType}
+                    </span>
+                  </Link>
+                );
+              })}
             </div>
-            <div className="flex flex-wrap items-center gap-2">
-              {currentActiveSession ? (
-                <Link
-                  href={`/shenlun/papers/${currentPaper.paperId}`}
-                  prefetch={false}
-                  data-shenlun-paper-cta="continue"
-                  className="tap-control inline-flex min-h-9 items-center gap-1 rounded-control border border-accent/40 bg-accent/10 px-3 text-2xs font-medium text-accent hover:bg-accent/15"
-                >
-                  继续整卷
-                  <ArrowRight className="size-3" aria-hidden />
-                </Link>
-              ) : currentCompletedSession ? (
-                <Link
-                  href={`/shenlun/papers/${currentPaper.paperId}#shenlun-paper-review`}
-                  prefetch={false}
-                  data-shenlun-paper-cta="review"
-                  className="tap-control inline-flex min-h-9 items-center gap-1 rounded-control border border-accent/40 bg-accent/10 px-3 text-2xs font-medium text-accent hover:bg-accent/15"
-                >
-                  看题目进度
-                  <ArrowRight className="size-3" aria-hidden />
-                </Link>
-              ) : (
-                <Link
-                  href={`/shenlun/papers/${currentPaper.paperId}`}
-                  prefetch={false}
-                  data-shenlun-paper-cta="start"
-                  className="tap-control inline-flex min-h-9 items-center gap-1 rounded-control border border-accent/40 bg-accent/10 px-3 text-2xs font-medium text-accent hover:bg-accent/15"
-                >
-                  开始整卷
-                  <ArrowRight className="size-3" aria-hidden />
-                </Link>
-              )}
-              <Link
-                href={buildProvinceHref("/shenlun/papers", province)}
-                prefetch={false}
-                className="tap-control inline-flex items-center text-2xs text-muted underline decoration-line underline-offset-4 hover:text-ink"
-              >
-                全部整卷
-              </Link>
-            </div>
-          </div>
-          <div className="mt-4 flex flex-wrap gap-2">
-            {currentQuestions.map((question) => {
-              const questionId = question.questionKey.split("/")[1] ?? "";
-              const state = stats.questionStates[question.questionKey];
-              return (
-                <Link
-                  key={question.questionKey}
-                  href={`/shenlun/q/${question.paperId}/${questionId}${
-                    currentActiveSession ? "?from=paper" : ""
-                  }`}
-                  prefetch={false}
-                  className="inline-flex min-h-11 items-center gap-1.5 rounded-[2px] border border-line bg-surface-2 px-2.5 text-xs text-muted transition-colors hover:text-ink"
-                >
-                  <span
-                    aria-hidden
-                    className={cn(
-                      "size-2 rounded-full border",
-                      dotClass(state?.stage),
-                    )}
-                  />
-                  第{ordinalLabel(question.ordinal)}题
-                  <span className="text-2xs text-subtle">
-                    {question.questionType}
-                  </span>
-                </Link>
-              );
-            })}
-          </div>
-        </section>
+          </Panel>
+        </div>
       ) : !(sessionReady && targetReady) ? (
-        <section
+        <p
           data-shenlun-current-paper-loading
-          className="rounded-card border border-line bg-surface p-4 text-2xs text-subtle"
+          className="text-2xs text-subtle"
         >
           正在读取当前整卷…
-        </section>
-      ) : null}
-
-      {province !== "jiangsu-a" ? (
-        <p
-          data-shenlun-method-shared
-          className="rounded-card border border-line bg-surface px-4 py-3 text-2xs leading-5 text-muted"
-        >
-          方法论两省共用，真题带做示例为江苏卷；阅读、自测、带做继续使用原有存储，不复制第二套教程。
         </p>
       ) : null}
 
-      <HubMethodGrid
-        tutorial={methodTutorial}
-        progress={methodPageProgress}
-        guidedByPageId={guided?.byPageId}
-        mode="summary"
-        summary={methodSummary}
-      />
-
-      <div className="grid items-start gap-6 lg:grid-cols-3">
-        <section
-          data-hub-weak-summary
-          className="rounded-card border border-line bg-surface p-5"
-        >
-          <div className="flex items-center justify-between border-b border-line pb-3">
-            <h2 className="text-sm font-semibold text-ink">待改进 Top 3</h2>
-            <span className="text-2xs num text-muted">
-              {stats.pendingReviewPoints} 条
-            </span>
-          </div>
-          {weakTop.length > 0 ? (
-            <ul className="mt-2 space-y-1.5">
-              {weakTop.map(({ question, count }) => {
-                const questionId = question.questionKey.split("/")[1] ?? "";
-                return (
-                  <li key={question.questionKey}>
-                    <Link
-                      href={`/shenlun/q/${question.paperId}/${questionId}`}
-                      prefetch={false}
-                      className="flex min-h-10 items-center justify-between gap-2 rounded-[2px] border border-line bg-surface-2/50 px-2 py-1.5 text-xs text-muted hover:text-ink"
-                    >
-                      <span className="min-w-0 truncate">
-                        {question.year} · 第{ordinalLabel(question.ordinal)}题 ·{" "}
-                        {question.questionType}
-                      </span>
-                      <span className="shrink-0 num text-negative">
-                        {count} 条
-                      </span>
-                    </Link>
-                  </li>
-                );
-              })}
-            </ul>
-          ) : (
-            <p className="mt-2 text-2xs leading-5 text-subtle">
-              暂无待改进。完成一次逐项自评后，这里只显示最新一稿的
-              partial / missed。
-            </p>
-          )}
-          <Link
-            href={buildProvinceHref("/shenlun/bank", province)}
+      <Panel
+        eyebrow="复盘"
+        title="复盘与计划"
+        description="待改进只看最新一稿；错题本是本机人工记录，不进入待改进统计。"
+        actions={
+          <ButtonLink
+            href={buildProvinceHref("/shenlun/review", province)}
             prefetch={false}
-            className="tap-control mt-2 inline-flex text-2xs text-accent underline decoration-line underline-offset-4 hover:text-ink"
+            variant="secondary"
+            size="sm"
           >
-            去题库逐题复盘
-          </Link>
-        </section>
-
-        {province === "jiangsu-a" ? (
-          <HubPlanSummary basePath={method.basePath} />
-        ) : (
-          <section
-            data-hub-plan-pending
-            className="rounded-card border border-line bg-surface p-4"
-          >
-            <h2 className="text-sm font-semibold text-ink">4 周计划</h2>
-            <p className="mt-2 text-xs text-muted">浙江 4 周计划待补。</p>
-            <p className="mt-1 text-2xs leading-5 text-subtle">
-              当前不渲染江苏计划，也不会把江苏第 4 周链接映射到浙江卷；
-              方法论阅读与带做进度仍与江苏共用。
-            </p>
-          </section>
-        )}
-
-        <div className="space-y-4">
-          {errors.storageError ? (
-            <HubStorageError
-              message={errors.storageError}
-              onRetry={errors.retrySave}
-              onDismiss={errors.dismissError}
-            />
-          ) : null}
-          <HubErrorBook
-            errors={provinceErrors}
-            questions={errorQuestions}
-            methodAvailable={methodTutorial?.available === true}
-            limit={3}
-            compact
-            paperYear={errorPaper?.year ?? 2025}
-            paperLabel={shenlunProvinceLabel(province)}
-            totalQuestions={errorPaper?.questionKeys.length ?? 0}
-            errorCodeRange={province === "jiangsu-a" ? "A–H" : null}
-            entryAvailable={province === "jiangsu-a"}
-          />
+            去复盘
+            <ArrowRight className="size-3" aria-hidden />
+          </ButtonLink>
+        }
+      >
+        <div className="flex flex-wrap gap-x-6 gap-y-2 text-xs text-muted">
+          <span>
+            待改进{" "}
+            <b className="num text-ink">{stats.pendingReviewPoints}</b> 条
+          </span>
+          <span>
+            待自评{" "}
+            <b className="num text-ink">{stats.unreviewedPointCount}</b> 条
+          </span>
+          <span>
+            错题本 <b className="num text-ink">{errorCount}</b> 条
+          </span>
+          {province === "jiangsu-a" ? (
+            <span>
+              本周计划{" "}
+              <b className="num text-ink">
+                {currentPlanWeek
+                  ? `${currentPlanWeek.completed}/${currentPlanWeek.total}`
+                  : "—"}
+              </b>
+            </span>
+          ) : (
+            <span data-hub-plan-pending className="text-subtle">
+              浙江 4 周计划待补
+            </span>
+          )}
         </div>
-      </div>
+      </Panel>
 
-      <ShenlunBackupPanel compact />
+      <details className="border-t border-line pt-4">
+        <summary className="flex cursor-pointer select-none flex-wrap items-center gap-x-3 gap-y-1 text-xs text-muted hover:text-ink">
+          <span className="catalog-no">工具</span>
+          <span className="font-medium text-ink">本机数据与内容来源</span>
+          <span className="text-2xs text-subtle">
+            导出 / 导入备份 · 内容口径
+          </span>
+        </summary>
+        <div className="mt-4 grid items-start gap-4 lg:grid-cols-2">
+          <ShenlunBackupPanel compact />
+          <div data-shenlun-provenance className="space-y-2">
+            {provinceProvenance ? (
+              <>
+                <p className="text-2xs leading-5 text-subtle">
+                  内容口径：{summarizeShenlunProvenance(provinceProvenance)}
+                </p>
+                <ShenlunProvenancePanel
+                  provenance={provinceProvenance}
+                  compact
+                />
+              </>
+            ) : null}
+          </div>
+        </div>
+      </details>
 
-      <footer className="flex flex-wrap items-center gap-x-4 gap-y-2 border-t border-line pt-4 text-2xs text-subtle">
-        <ClipboardList className="size-3.5" aria-hidden />
-        <Link
-          href={buildProvinceHref("/shenlun/bank", province)}
-          prefetch={false}
-          className="tap-control inline-flex items-center hover:text-ink"
-        >
-          题型题库 {manifest.counts.questions} 题
-        </Link>
-        <Link
-          href={buildProvinceHref("/shenlun/papers", province)}
-          prefetch={false}
-          className="tap-control inline-flex items-center hover:text-ink"
-        >
-          整卷 {manifest.papers.length} 个年份 · {manifest.counts.completePapers} 套完整 +{" "}
-          {manifest.counts.partialPapers} 份部分卷
-        </Link>
-        <Link
-          href={method.basePath}
-          prefetch={false}
-          className="tap-control inline-flex items-center hover:text-ink"
-        >
-          方法论 {methodTutorial?.totalPages ?? 17} 节
-        </Link>
-        <span className="ml-auto">
-          阅读只代表打开过，不包装成能力比例
-        </span>
+      <footer className="border-t border-line pt-4 text-2xs text-subtle">
+        阅读只代表打开过，不包装成能力比例。
       </footer>
-
-      {!ready ? (
-        <p className="text-xs text-subtle">正在读取本机作答记录…</p>
-      ) : null}
-    </div>
+    </ShenlunPage>
   );
 }

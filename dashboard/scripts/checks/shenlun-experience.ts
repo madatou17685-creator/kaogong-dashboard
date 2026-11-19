@@ -1393,6 +1393,9 @@ const slx10 = (): CheckResult => {
   }
 
   const hub = readText("apps/web/src/components/shenlun/hub-page.tsx");
+  const reviewPage = readText(
+    "apps/web/src/components/shenlun/review-page.tsx",
+  );
   const bank = readText("apps/web/src/components/shenlun/bank-page.tsx");
   const method = readText("apps/web/src/components/shenlun/method-catalog.tsx");
   const reviewCenter = readText(
@@ -1422,6 +1425,7 @@ const slx10 = (): CheckResult => {
 
   for (const [label, source] of [
     ["hub-page", hub],
+    ["review-page", reviewPage],
     ["bank-page", bank],
     ["method-catalog", method],
     ["review-center", reviewCenter],
@@ -1493,10 +1497,11 @@ const slx10 = (): CheckResult => {
   if (
     hub === null ||
     !hub.includes("filterShenlunHubErrorsByPaper") ||
-    !hub.includes("errorCodeRange") ||
-    !hub.includes("entryAvailable")
+    reviewPage === null ||
+    !reviewPage.includes("errorCodeRange") ||
+    !reviewPage.includes("entryAvailable")
   ) {
-    problems.push("Hub 错题本未按 paperId 隔离或未传省份参数");
+    problems.push("Hub/复盘页错题本未按 paperId 隔离或未传省份参数");
   }
   if (bank === null || !bank.includes("aria-current")) {
     problems.push("bank 筛选 chip 缺少 aria-current");
@@ -2163,12 +2168,14 @@ const slx15 = (): CheckResult => {
   if (copy.subtitle.includes("28")) {
     problems.push("错题本文案仍出现全省 28");
   }
-  const hub = readText("apps/web/src/components/shenlun/hub-page.tsx");
-  if (!hub?.includes("totalQuestions={errorPaper?.questionKeys.length")) {
-    problems.push("hub 未传本卷题量");
+  const reviewPage = readText(
+    "apps/web/src/components/shenlun/review-page.tsx",
+  );
+  if (!reviewPage?.includes("totalQuestions={errorPaper?.questionKeys.length")) {
+    problems.push("复盘页未传本卷题量");
   }
-  if (hub?.includes("totalQuestions={manifest.counts.questions}")) {
-    problems.push("hub 仍传全省题量");
+  if (reviewPage?.includes("totalQuestions={manifest.counts.questions}")) {
+    problems.push("复盘页仍传全省题量");
   }
   const view = readText("apps/web/src/lib/shenlun-hub-view.ts");
   if (!view?.includes("不冒充全省题库")) {

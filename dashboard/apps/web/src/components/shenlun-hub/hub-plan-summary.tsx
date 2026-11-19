@@ -12,7 +12,14 @@ import { buildHubPlanView } from "@/lib/shenlun-hub-view";
  * 只显示总完成数与最早未完成的一周；完整 20 项回 slm-17。
  * 不在此处勾选，也不计算百分比或掌握度。
  */
-export function HubPlanSummary({ basePath }: { basePath: string }) {
+export function HubPlanSummary({
+  basePath,
+  provinceSuffix = "",
+}: {
+  basePath: string;
+  /** 当前省份 query 后缀；浙江时保留 ?province=。 */
+  provinceSuffix?: string;
+}) {
   const plan = useShenlunHubPlan();
 
   if (!plan.ready) {
@@ -67,7 +74,7 @@ export function HubPlanSummary({ basePath }: { basePath: string }) {
       )}
 
       <Link
-        href={`${basePath}/slm-17`}
+        href={`${basePath}/slm-17${provinceSuffix}`}
         prefetch={false}
         className="mt-2 inline-flex text-2xs text-accent underline decoration-line underline-offset-4 hover:text-ink"
       >

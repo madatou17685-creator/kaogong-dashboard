@@ -3,7 +3,6 @@
 import Link from "next/link";
 import { useEffect, useMemo, useRef, useState } from "react";
 import {
-  AlertTriangle,
   ArrowRight,
   CheckCircle2,
   ClipboardCheck,
@@ -18,13 +17,16 @@ import {
 } from "@kg/tutorial/shenlun-templates";
 import {
   SHENLUN_SENTENCES,
-  SHENLUN_SENTENCE_THEMES,
   type ShenlunSentenceTheme,
 } from "@kg/tutorial/shenlun-sentences";
 import type { ShenlunEssayDrill } from "@kg/tutorial/shenlun-essay-drills";
 import { shenlunProvinceLabel } from "@/lib/shenlun-province";
 import { EssayTrainQuestionPicker } from "@/components/shenlun/essay-train-question-picker";
-import { TemplateField } from "@/components/shenlun/template-field";
+import {
+  EssayTemplateFields,
+  EssayTemplateLiveCheck,
+  EssayTemplateReference,
+} from "@/components/shenlun/essay-template-editor";
 import { useShenlunEssayOutline } from "@/components/shenlun/use-shenlun-essay-outline";
 import { useShenlunTemplateStore } from "@/components/shenlun/use-shenlun-template";
 import {
@@ -185,13 +187,6 @@ export function EssayTrainTemplatePanel({
     setApplyMessage("已套到本题提纲；可以继续修改，或去上手写。");
   };
 
-  const requiredFields = template
-    ? template.fields.filter((field) => !["opening", "ending"].includes(field.id))
-    : [];
-  const optionalFields = template
-    ? template.fields.filter((field) => ["opening", "ending"].includes(field.id))
-    : [];
-
   if (!template) {
     return (
       <section className="rounded-card border border-line bg-surface p-5 text-sm text-muted">
@@ -298,99 +293,25 @@ export function EssayTrainTemplatePanel({
 
       <div className="grid gap-3 xl:grid-cols-[minmax(0,1fr)_minmax(0,320px)]">
         <section className="rounded-card border border-line bg-surface p-4">
-          <div className="flex flex-wrap items-center justify-between gap-2">
-            <p className="text-2xs tracking-wide text-accent">
-              {template.name} · {template.summary}
-            </p>
-            <label className="flex items-center gap-1 text-2xs text-subtle">
-              句式主题
-              <select
-                value={themeFilter}
-                onChange={(event) =>
-                  setThemeFilter(event.target.value as "全部" | ShenlunSentenceTheme)
-                }
-                className="min-h-8 rounded-md border border-line bg-surface-2 px-1.5 text-2xs text-ink"
-              >
-                <option value="全部">全部</option>
-                {SHENLUN_SENTENCE_THEMES.map((item) => (
-                  <option key={item} value={item}>
-                    {item}
-                  </option>
-                ))}
-              </select>
-            </label>
-          </div>
-
-          <div className="mt-3 space-y-3">
-            {requiredFields.map((field) => (
-              <TemplateField
-                key={field.id}
-                field={field}
-                genre={genre}
-                template={template}
-                value={draft?.values[field.id] ?? ""}
-                basis={
-                  field.id === "point-1"
-                    ? draft?.bases[0]
-                    : field.id === "point-2"
-                      ? draft?.bases[1]
-                      : field.id === "point-3"
-                        ? draft?.bases[2]
-                        : undefined
-                }
-                onChange={(value) => setValue(field.id, value)}
-                onBasisChange={
-                  field.id === "point-1"
-                    ? (value) => setBasis(0, value)
-                    : field.id === "point-2"
-                      ? (value) => setBasis(1, value)
-                      : field.id === "point-3"
-                        ? (value) => setBasis(2, value)
-                        : undefined
-                }
-                suggestionOpen={suggestionField === field.id}
-                onToggleSuggestion={() =>
-                  setSuggestionField((current) =>
-                    current === field.id ? null : field.id,
-                  )
-                }
-                suggestions={suggestions}
-                onPickSuggestion={(text) => {
-                  setValue(field.id, text);
-                  setSuggestionField(null);
-                }}
-              />
-            ))}
-          </div>
-
-          <details className="mt-3 rounded-lg border border-line bg-surface-2/50 px-3 py-2">
-            <summary className="cursor-pointer select-none text-2xs text-muted">
-              开头 / 结尾（可选，先保总论点）
-            </summary>
-            <div className="mt-3 space-y-3">
-              {optionalFields.map((field) => (
-                <TemplateField
-                  key={field.id}
-                  field={field}
-                  genre={genre}
-                  template={template}
-                  value={draft?.values[field.id] ?? ""}
-                  onChange={(value) => setValue(field.id, value)}
-                  suggestionOpen={suggestionField === field.id}
-                  onToggleSuggestion={() =>
-                    setSuggestionField((current) =>
-                      current === field.id ? null : field.id,
-                    )
-                  }
-                  suggestions={suggestions}
-                  onPickSuggestion={(text) => {
-                    setValue(field.id, text);
-                    setSuggestionField(null);
-                  }}
-                />
-              ))}
-            </div>
-          </details>
+          <p className="text-2xs tracking-wide text-accent">
+            {template.name} · {template.summary}
+          </p>
+          <EssayTemplateFields
+            template={template}
+            draft={draft}
+            genre={genre}
+            themeFilter={themeFilter}
+            onThemeFilterChange={setThemeFilter}
+            suggestionField={suggestionField}
+            onToggleSuggestion={(fieldId) =>
+              setSuggestionField((current) =>
+                current === fieldId ? null : fieldId,
+              )
+            }
+            suggestions={suggestions}
+            onValueChange={setValue}
+            onBasisChange={setBasis}
+          />
 
           <div className="mt-3 flex flex-wrap items-center gap-2 border-t border-line pt-3">
             <Link
@@ -408,102 +329,12 @@ export function EssayTrainTemplatePanel({
         </section>
 
         <aside className="space-y-3">
-          <section className="rounded-card border border-line bg-surface p-4">
-            <div className="flex items-baseline justify-between gap-2">
-              <h2 className="text-sm font-semibold text-ink">实时检查</h2>
-              <span className="text-2xs num text-subtle">
-                {analysis
-                  ? `${analysis.requiredFilled}/${analysis.requiredTotal} 必填`
-                  : "—"}
-              </span>
-            </div>
-            <div className="mt-2 h-1.5 overflow-hidden rounded-full bg-surface-2">
-              <div
-                className="h-full rounded-full bg-accent"
-                style={{
-                  width: analysis
-                    ? `${Math.round(
-                        (analysis.requiredFilled / analysis.requiredTotal) * 100,
-                      )}%`
-                    : "0%",
-                }}
-              />
-            </div>
-
-            <div className="mt-3 space-y-1 text-2xs">
-              <p className="text-subtle">题干关键词</p>
-              {Array.from(
-                new Set(
-                  [drill.keywords.a, drill.keywords.b, drill.keywords.c]
-                    .flatMap((keyword) => (keyword ?? "").split("/"))
-                    .map((keyword) => keyword.trim())
-                    .filter(Boolean),
-                ),
-              ).map((keyword) => {
-                const covered = `${draft?.values.title ?? ""}${
-                  draft?.values.thesis ?? ""
-                }`.includes(keyword);
-                return (
-                  <p
-                    key={keyword}
-                    className={covered ? "text-positive" : "text-warning"}
-                  >
-                    {covered ? "✓" : "!"} {keyword}
-                  </p>
-                );
-              })}
-            </div>
-
-            {analysis && analysis.warnings.length > 0 ? (
-              <ul className="mt-3 space-y-1.5">
-                {analysis.warnings.map((warning) => (
-                  <li
-                    key={warning}
-                    className="flex gap-1.5 rounded-md border border-warning/30 bg-warning/10 px-2 py-1.5 text-2xs leading-4 text-muted"
-                  >
-                    <AlertTriangle
-                      className="mt-0.5 size-3 shrink-0 text-warning"
-                      aria-hidden
-                    />
-                    {warning}
-                  </li>
-                ))}
-              </ul>
-            ) : analysis ? (
-              <p className="mt-3 rounded-md border border-positive/30 bg-positive/10 px-2 py-1.5 text-2xs text-positive">
-                必填项已填完；下一步对照参考提纲，再套到真题。
-              </p>
-            ) : null}
-
-            <p className="mt-2 text-2xs leading-4 text-subtle">
-              只做提示，不评分；「已填」不等于「写得好」。
-            </p>
-          </section>
-
-          <section className="rounded-card border border-line bg-surface p-3">
-            <details>
-              <summary className="cursor-pointer select-none text-2xs font-medium text-ink">
-                对照参考提纲
-              </summary>
-              <div className="mt-2 space-y-1.5 text-2xs leading-5 text-muted">
-                <p className="text-xs font-semibold text-ink">
-                  {drill.referenceTitle}
-                </p>
-                <p>{drill.referenceThesis}</p>
-                <ol className="space-y-1">
-                  {drill.referencePoints.map((point, index) => (
-                    <li key={point.text}>
-                      <span className="mr-1 num text-subtle">{index + 1}.</span>
-                      {point.text}
-                    </li>
-                  ))}
-                </ol>
-                <p className="text-2xs text-subtle">
-                  参考提纲不唯一，以题干和材料为准。
-                </p>
-              </div>
-            </details>
-          </section>
+          <EssayTemplateLiveCheck
+            analysis={analysis}
+            draft={draft}
+            drill={drill}
+          />
+          <EssayTemplateReference drill={drill} />
 
           <section className="rounded-card border border-line bg-surface p-4">
             <h2 className="text-sm font-semibold text-ink">下一步</h2>

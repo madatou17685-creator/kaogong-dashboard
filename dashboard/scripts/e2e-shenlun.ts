@@ -937,12 +937,12 @@ async function runSubmitAndReview(
   await navigate(cdp, base, BANK);
   await waitForCondition(
     cdp,
-    `document.querySelector('a[href="/shenlun/q/jiangsu-a-2025/q1"]') !== null`,
+    `document.querySelector('a[href^="/shenlun/q/jiangsu-a-2025/q1"]') !== null`,
     10_000,
   );
   const bankQ1Text = await evaluate<string>(
     cdp,
-    `[...document.querySelectorAll('a[href="/shenlun/q/jiangsu-a-2025/q1"]')].map(function (a) { return a.textContent || ""; }).join(" ")`,
+    `[...document.querySelectorAll('a[href^="/shenlun/q/jiangsu-a-2025/q1"]')].map(function (a) { return a.textContent || ""; }).join(" ")`,
   );
   checkTrue(reviewStep, "题库题目行已复盘", bankQ1Text.includes("已复盘"));
   checkTrue(reviewStep, "题库题目行要点 5/5", bankQ1Text.includes("要点 5/5"));
@@ -1071,12 +1071,12 @@ async function runSecondAttempt(
   await navigate(cdp, base, BANK);
   await waitForCondition(
     cdp,
-    `document.querySelector('a[href="/shenlun/q/jiangsu-a-2025/q1"]') !== null`,
+    `document.querySelector('a[href^="/shenlun/q/jiangsu-a-2025/q1"]') !== null`,
     10_000,
   );
   const bankQ1Text2 = await evaluate<string>(
     cdp,
-    `[...document.querySelectorAll('a[href="/shenlun/q/jiangsu-a-2025/q1"]')].map(function (a) { return a.textContent || ""; }).join(" ")`,
+    `[...document.querySelectorAll('a[href^="/shenlun/q/jiangsu-a-2025/q1"]')].map(function (a) { return a.textContent || ""; }).join(" ")`,
   );
   checkTrue(
     step,
@@ -1548,12 +1548,12 @@ async function runOrphan(
   await navigate(cdp, base, BANK);
   await waitForCondition(
     cdp,
-    `document.querySelector('a[href="/shenlun/q/jiangsu-a-2025/q1"]') !== null`,
+    `document.querySelector('a[href^="/shenlun/q/jiangsu-a-2025/q1"]') !== null`,
     10_000,
   );
   const orphanRow = await evaluate<string>(
     cdp,
-    `[...document.querySelectorAll('a[href="/shenlun/q/jiangsu-a-2025/q1"]')].map(function (a) { return a.textContent || ""; }).join(" ")`,
+    `[...document.querySelectorAll('a[href^="/shenlun/q/jiangsu-a-2025/q1"]')].map(function (a) { return a.textContent || ""; }).join(" ")`,
   );
   checkTrue(step, "题库题目行提示需重做", orphanRow.includes("需重做"));
 }

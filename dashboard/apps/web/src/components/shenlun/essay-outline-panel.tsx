@@ -10,11 +10,9 @@ import {
   RotateCcw,
   Wand2,
 } from "lucide-react";
-import {
-  SHENLUN_ESSAY_THEME_TYPES,
-  type ShenlunEssayDrill,
-} from "@kg/tutorial/shenlun-essay-drills";
+import type { ShenlunEssayDrill } from "@kg/tutorial/shenlun-essay-drills";
 import { getShenlunTemplate } from "@kg/tutorial/shenlun-templates";
+import { EssayOutlineFields } from "@/components/shenlun/essay-outline-fields";
 import { useShenlunEssayOutline } from "@/components/shenlun/use-shenlun-essay-outline";
 import { useShenlunTemplateStore } from "@/components/shenlun/use-shenlun-template";
 import { isShenlunEssayOutlineFilled } from "@/lib/shenlun-essay-outline";
@@ -131,77 +129,13 @@ export function EssayOutlinePanel({
 
       {open ? (
         <div data-shenlun-outline-body className="mt-3 space-y-2.5">
-          {drill && filled ? (
-            <p className="rounded-md border border-line bg-surface/70 px-2 py-1.5 text-2xs leading-4 text-muted">
-              自检提示：参考题型 {drill.themeType}；关键词 {drill.keywords.a}
-              {drill.keywords.b ? ` / ${drill.keywords.b}` : ""}
-              {drill.keywords.c ? ` / ${drill.keywords.c}` : ""}。只作对照，不替代你的判断。
-            </p>
-          ) : null}
-
-          <label className="grid gap-1 text-2xs text-muted">
-            主题类型
-            <select
-              value={themeType}
-              onChange={(event) => update({ themeType: event.target.value })}
-              data-shenlun-outline-field="theme"
-              className="min-h-9 rounded-md border border-line bg-surface px-2 text-[12px] text-ink focus:border-accent/60"
-            >
-              <option value="">未判 / 先不选</option>
-              {SHENLUN_ESSAY_THEME_TYPES.map((type) => (
-                <option key={type} value={type}>
-                  {type}
-                </option>
-              ))}
-            </select>
-          </label>
-
-          <label className="grid gap-1 text-2xs text-muted">
-            标题
-            <input
-              value={title}
-              onChange={(event) => update({ title: event.target.value })}
-              data-shenlun-outline-field="title"
-              placeholder="对策 + 影响；题干关键词别丢"
-              className="min-h-9 rounded-md border border-line bg-surface px-2 text-[12px] text-ink focus:border-accent/60"
-            />
-          </label>
-
-          <label className="grid gap-1 text-2xs text-muted">
-            总论点
-            <textarea
-              value={thesis}
-              onChange={(event) => update({ thesis: event.target.value })}
-              data-shenlun-outline-field="thesis"
-              rows={2}
-              placeholder="一句话：谁通过什么，达到什么；与标题同义"
-              className="resize-y rounded-md border border-line bg-surface px-2 py-1.5 text-[12px] leading-5 text-ink focus:border-accent/60"
-            />
-          </label>
-
-          {points.map((point, index) => (
-            <label
-              key={index}
-              className="grid gap-1 text-2xs text-muted"
-            >
-              分论点 {index + 1}
-              <input
-                value={point}
-                onChange={(event) => {
-                  const next = [...points] as [string, string, string];
-                  next[index] = event.target.value;
-                  update({ points: next });
-                }}
-                data-shenlun-outline-field={`point-${index + 1}`}
-                placeholder={
-                  index === 0
-                    ? "第一条：从题干或材料来的对策 / 影响"
-                    : "与上一条同一句式，不重复"
-                }
-                className="min-h-9 rounded-md border border-line bg-surface px-2 text-[12px] text-ink focus:border-accent/60"
-              />
-            </label>
-          ))}
+          <EssayOutlineFields
+            values={{ themeType, title, thesis, points }}
+            onChange={update}
+            variant="panel"
+            drill={drill}
+            filled={filled}
+          />
 
           <div className="flex flex-wrap items-center gap-2 pt-0.5">
             <button

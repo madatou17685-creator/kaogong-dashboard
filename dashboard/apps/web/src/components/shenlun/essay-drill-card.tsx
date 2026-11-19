@@ -13,11 +13,11 @@ import {
   Wand2,
 } from "lucide-react";
 import {
-  SHENLUN_ESSAY_THEME_TYPES,
   shenlunEssayReferenceSourceLabel,
   type ShenlunEssayDrill,
 } from "@kg/tutorial/shenlun-essay-drills";
 import type { ShenlunEssayQuestionView } from "@/lib/shenlun-essay-view";
+import { EssayOutlineFields } from "@/components/shenlun/essay-outline-fields";
 import type { ShenlunEssayOutline } from "@/lib/shenlun-essay-outline";
 import { buildProvinceHref } from "@/lib/shenlun-province";
 import { cn } from "@/lib/cn";
@@ -34,6 +34,7 @@ export function EssayDrillCard({
   reviewed,
   onUpdate,
   onClear,
+  defaultOpen = false,
 }: {
   question: ShenlunEssayQuestionView;
   drill: ShenlunEssayDrill;
@@ -44,8 +45,9 @@ export function EssayDrillCard({
     patch: Partial<Omit<ShenlunEssayOutline, "updatedAt">>,
   ) => void;
   onClear: () => void;
+  defaultOpen?: boolean;
 }) {
-  const [open, setOpen] = useState(false);
+  const [open, setOpen] = useState(defaultOpen);
   const [showReference, setShowReference] = useState(false);
   const [confirmClear, setConfirmClear] = useState(false);
   const panelId = useId();
@@ -138,70 +140,12 @@ export function EssayDrillCard({
             先自己写，再对照参考；只保存在本机，不计入作答字数，也不进入题库统计。
           </p>
 
-          <div className="mt-3 grid gap-3">
-            <label className="grid gap-1 text-xs text-muted">
-              主题类型
-              <select
-                value={themeType}
-                onChange={(event) => patch({ themeType: event.target.value })}
-                data-shenlun-essay-field="theme"
-                className="min-h-10 rounded-md border border-line bg-surface-2 px-2 text-[13px] text-ink focus:border-accent/60"
-              >
-                <option value="">未判 / 先不选</option>
-                {SHENLUN_ESSAY_THEME_TYPES.map((type) => (
-                  <option key={type} value={type}>
-                    {type}
-                  </option>
-                ))}
-              </select>
-            </label>
-
-            <label className="grid gap-1 text-xs text-muted">
-              标题
-              <input
-                value={title}
-                onChange={(event) => patch({ title: event.target.value })}
-                data-shenlun-essay-field="title"
-                placeholder="用题干关键词，写成「对策 + 影响」"
-                className="min-h-10 rounded-md border border-line bg-surface-2 px-2 text-[13px] text-ink focus:border-accent/60"
-              />
-            </label>
-
-            <label className="grid gap-1 text-xs text-muted">
-              总论点
-              <textarea
-                value={thesis}
-                onChange={(event) => patch({ thesis: event.target.value })}
-                data-shenlun-essay-field="thesis"
-                rows={2}
-                placeholder="一句话：谁通过什么，达到什么；与标题同义"
-                className="resize-y rounded-md border border-line bg-surface-2 px-2 py-1.5 text-[13px] leading-6 text-ink focus:border-accent/60"
-              />
-            </label>
-
-            {points.map((point, index) => (
-              <label
-                key={index}
-                className="grid gap-1 text-xs text-muted"
-              >
-                分论点 {index + 1}
-                <input
-                  value={point}
-                  onChange={(event) => {
-                    const next = [...points] as [string, string, string];
-                    next[index] = event.target.value;
-                    patch({ points: next });
-                  }}
-                  data-shenlun-essay-field={`point-${index + 1}`}
-                  placeholder={
-                    index === 0
-                      ? "第一条：从题干或材料来的对策 / 影响"
-                      : "与上一条同一句式，不重复"
-                  }
-                  className="min-h-10 rounded-md border border-line bg-surface-2 px-2 text-[13px] text-ink focus:border-accent/60"
-                />
-              </label>
-            ))}
+          <div className="mt-3">
+            <EssayOutlineFields
+              values={{ themeType, title, thesis, points }}
+              onChange={patch}
+              variant="card"
+            />
           </div>
 
           <div className="mt-3 flex flex-wrap items-center gap-2">

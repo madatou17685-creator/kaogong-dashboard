@@ -12,7 +12,7 @@ import type { ShenlunBankManifest } from "@kg/tutorial/shenlun-bank";
 import { Panel } from "@/components/panel";
 import { EmptyState } from "@/components/states";
 import { Badge } from "@/components/ui/badge";
-import { PageHeader } from "@/components/ui/page-header";
+import { ShenlunPage } from "@/components/shenlun/shenlun-page";
 import {
   ShenlunPaperProvenanceBadges,
   ShenlunProvenancePanel,
@@ -30,6 +30,7 @@ import {
 import {
   buildProvinceHref,
   sliceManifestForProvince,
+  type ShenlunProvinceSwitchOption,
 } from "@/lib/shenlun-province";
 import { cn } from "@/lib/cn";
 
@@ -62,9 +63,11 @@ function formatCompletedAt(value: number): string {
 export function ShenlunPaperOverview({
   manifest,
   paperId,
+  provinceOptions,
 }: {
   manifest: ShenlunBankManifest;
   paperId: string;
+  provinceOptions: readonly ShenlunProvinceSwitchOption[];
 }) {
   const router = useRouter();
   const { progress } = useShenlunBankProgress();
@@ -110,6 +113,7 @@ export function ShenlunPaperOverview({
     storageError: sessionError,
     start,
     complete,
+    abandon,
   } = useShenlunPaperSessions();
   const {
     ready: targetReady,
@@ -119,6 +123,7 @@ export function ShenlunPaperOverview({
   } = useShenlunTargetPaper({ province, completePaperIds });
   const [now, setNow] = useState(0);
   const [restartConfirm, setRestartConfirm] = useState(false);
+  const [abandonConfirm, setAbandonConfirm] = useState(false);
 
   const questions = useMemo(
     () =>
@@ -212,77 +217,72 @@ export function ShenlunPaperOverview({
   };
 
   return (
-    <div className="space-y-6">
-      <div>
-        <Link
-          href={buildProvinceHref("/shenlun/papers", province)}
-          prefetch={false}
-          className="text-2xs text-muted transition-colors hover:text-ink"
-        >
-          ← 整卷列表
-        </Link>
-        <PageHeader
-          className="mt-3"
-          eyebrow="学习 / 申论 / 整卷"
-          title={
-            <span className="flex flex-wrap items-baseline gap-3">
-              {paper.title}
-              <Badge tone={paper.complete ? "accent" : "neutral"}>
-                {paper.complete ? "完整卷" : "部分卷"}
-              </Badge>
-              <ShenlunPaperProvenanceBadges
-                sourceKind={paperProvenance?.sourceKind ?? null}
-                answerSourceKind={paperProvenance?.answerSourceKind ?? null}
-              />
-            </span>
-          }
-          description={`收录 ${total} 题${
-            paper.complete
-              ? ` · ${total} 题齐全`
-              : ` · 缺 ${paper.missingQuestionIds
-                  .map(missingQuestionLabel)
-                  .join("、")}`
-          } · 材料 ${paper.materialCount} 份`}
-          actions={
-            paper.complete ? (
-              <button
-                type="button"
-                data-shenlun-set-target
-                disabled={!targetReady || isTarget}
-                onClick={() => setTarget(paper.paperId)}
-                className={cn(
-                  "inline-flex h-9 items-center rounded-lg border px-3 text-xs transition-colors",
-                  isTarget
-                    ? "border-accent/40 bg-accent/10 text-accent"
-                    : "border-line bg-surface text-muted hover:border-line-strong hover:text-ink",
-                  !targetReady ? "opacity-60" : "",
-                )}
-              >
-                {isTarget
-                  ? targetPaperId
-                    ? "已设为目标卷"
-                    : "默认目标卷"
-                  : "设为目标卷"}
-              </button>
-            ) : undefined
-          }
-        />
-        {paperProvenance?.notes ? (
-          <p className="mt-2 text-2xs leading-5 text-subtle">
-            {paperProvenance.notes}
-          </p>
-        ) : null}
-        {paperProvenanceView ? (
-          <ShenlunProvenancePanel
-            provenance={paperProvenanceView}
-            compact
-            className="mt-3"
+    <ShenlunPage
+      active="papers"
+      province={province}
+      provinceOptions={provinceOptions}
+      eyebrow="学习 / 申论 / 整卷"
+      title={
+        <span className="flex flex-wrap items-baseline gap-3">
+          {paper.title}
+          <Badge tone={paper.complete ? "accent" : "neutral"}>
+            {paper.complete ? "完整卷" : "部分卷"}
+          </Badge>
+          <ShenlunPaperProvenanceBadges
+            sourceKind={paperProvenance?.sourceKind ?? null}
+            answerSourceKind={paperProvenance?.answerSourceKind ?? null}
           />
-        ) : null}
-        {targetError ? (
-          <p className="mt-2 text-2xs text-negative">{targetError}</p>
-        ) : null}
-      </div>
+        </span>
+      }
+      description={`收录 ${total} 题${
+        paper.complete
+          ? ` · ${total} 题齐全`
+          : ` · 缺 ${paper.missingQuestionIds
+              .map(missingQuestionLabel)
+              .join("、")}`
+      } · 材料 ${paper.materialCount} 份`}
+      actions={
+        paper.complete ? (
+          <button
+            type="button"
+            data-shenlun-set-target
+            disabled={!targetReady || isTarget}
+            onClick={() => setTarget(paper.paperId)}
+            className={cn(
+              "inline-flex h-9 items-center rounded-lg border px-3 text-xs transition-colors",
+              isTarget
+                ? "border-accent/40 bg-accent/10 text-accent"
+                : "border-line bg-surface text-muted hover:border-line-strong hover:text-ink",
+              !targetReady ? "opacity-60" : "",
+            )}
+          >
+            {isTarget
+              ? targetPaperId
+                ? "已设为目标卷"
+                : "默认目标卷"
+              : "设为目标卷"}
+          </button>
+        ) : undefined
+      }
+    >
+      {paperProvenance?.notes || paperProvenanceView || targetError ? (
+        <div className="space-y-2">
+          {paperProvenance?.notes ? (
+            <p className="text-2xs leading-5 text-subtle">
+              {paperProvenance.notes}
+            </p>
+          ) : null}
+          {paperProvenanceView ? (
+            <ShenlunProvenancePanel
+              provenance={paperProvenanceView}
+              compact
+            />
+          ) : null}
+          {targetError ? (
+            <p className="text-2xs text-negative">{targetError}</p>
+          ) : null}
+        </div>
+      ) : null}
 
       <StatRibbon label="本卷指标" columns={3}>
         <Stat
@@ -372,6 +372,25 @@ export function ShenlunPaperOverview({
             <p className="text-2xs text-muted">
               只算本次会话开始后提交、且 questionHash / rubricVersion 与当前一致的作答；旧稿不计入。
             </p>
+            <p
+              data-shenlun-paper-completion-summary
+              className="text-2xs text-muted"
+            >
+              已提交{" "}
+              <span className="num text-ink">
+                {paperStats?.answered ?? 0}/{total}
+              </span>
+              {" · "}已复盘{" "}
+              <span className="num text-ink">
+                {paperStats?.reviewed ?? 0}/{total}
+              </span>
+              {" · "}待改进{" "}
+              <span className="num text-ink">{paperStats?.weak ?? 0}</span> 条
+              {" · "}待自评{" "}
+              <span className="num text-ink">{paperStats?.pending ?? 0}</span> 条
+              {" · "}
+              完成只看提交，不要求复盘
+            </p>
             <div className="flex flex-wrap items-center gap-2">
               {canComplete ? (
                 <button
@@ -403,6 +422,14 @@ export function ShenlunPaperOverview({
                 <RotateCcw className="size-3" aria-hidden />
                 重新开始
               </button>
+              <button
+                type="button"
+                data-shenlun-paper-abandon
+                onClick={() => setAbandonConfirm(true)}
+                className="inline-flex min-h-9 items-center rounded-lg border border-line bg-surface px-3 text-2xs text-muted hover:border-negative/40 hover:text-negative"
+              >
+                放弃本次会话
+              </button>
             </div>
             {!canComplete ? (
               <p className="text-2xs text-subtle">
@@ -428,6 +455,35 @@ export function ShenlunPaperOverview({
                   <button
                     type="button"
                     onClick={() => setRestartConfirm(false)}
+                    className="inline-flex min-h-8 items-center rounded-md border border-line bg-surface px-3 text-2xs text-muted hover:text-ink"
+                  >
+                    取消
+                  </button>
+                </div>
+              </div>
+            ) : null}
+            {abandonConfirm ? (
+              <div
+                data-shenlun-paper-abandon-confirm
+                className="rounded-lg border border-negative/40 bg-negative/10 px-3 py-2"
+              >
+                <p className="text-2xs text-negative">
+                  放弃只清掉本次计时与「进行中」状态；已提交的作答、复盘与完成记录都会保留。
+                </p>
+                <div className="mt-2 flex flex-wrap gap-2">
+                  <button
+                    type="button"
+                    onClick={() => {
+                      abandon(paperId);
+                      setAbandonConfirm(false);
+                    }}
+                    className="inline-flex min-h-8 items-center rounded-md border border-negative/40 bg-negative-soft px-3 text-2xs font-medium text-negative"
+                  >
+                    确认放弃
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setAbandonConfirm(false)}
                     className="inline-flex min-h-8 items-center rounded-md border border-line bg-surface px-3 text-2xs text-muted hover:text-ink"
                   >
                     取消
@@ -514,6 +570,6 @@ export function ShenlunPaperOverview({
           />
         </div>
       </Panel>
-    </div>
+    </ShenlunPage>
   );
 }

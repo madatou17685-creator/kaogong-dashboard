@@ -3,7 +3,6 @@
 import Link from "next/link";
 import { useEffect, useMemo, useRef, useState } from "react";
 import {
-  AlertTriangle,
   ArrowRight,
   Check,
   ClipboardCheck,
@@ -16,7 +15,6 @@ import {
 } from "lucide-react";
 import {
   SHENLUN_SENTENCES,
-  SHENLUN_SENTENCE_THEMES,
   type ShenlunSentenceTheme,
 } from "@kg/tutorial/shenlun-sentences";
 import {
@@ -26,13 +24,14 @@ import {
   type ShenlunTemplateGenre,
 } from "@kg/tutorial/shenlun-templates";
 import {
-  TemplateField,
-  isShenlunTemplatePointField,
-  shenlunTemplatePointIndex,
-} from "@/components/shenlun/template-field";
+  EssayTemplateFields,
+  EssayTemplateLiveCheck,
+  EssayTemplateReference,
+} from "@/components/shenlun/essay-template-editor";
 import type { ShenlunEssayDrill } from "@kg/tutorial/shenlun-essay-drills";
 import type { ShenlunBankProvince } from "@kg/tutorial/shenlun-bank";
-import { PageHeader } from "@/components/ui/page-header";
+import { ShenlunEssayTabs } from "@/components/shenlun/essay-tabs";
+import { ShenlunPage } from "@/components/shenlun/shenlun-page";
 import { useShenlunEssayOutline } from "@/components/shenlun/use-shenlun-essay-outline";
 import { useShenlunTemplateStore } from "@/components/shenlun/use-shenlun-template";
 import {
@@ -47,6 +46,7 @@ import type { ShenlunEssayQuestionView } from "@/lib/shenlun-essay-view";
 import {
   buildProvinceHref,
   shenlunProvinceLabel,
+  type ShenlunProvinceSwitchOption,
 } from "@/lib/shenlun-province";
 import { SHENLUN_BANK_BUILD_COMMAND } from "@/lib/shenlun-bank-command";
 import { cn } from "@/lib/cn";
@@ -64,12 +64,14 @@ function savedToDraft(saved: ShenlunSavedTemplate): ShenlunTemplateDraft {
 
 export function TemplateWorkspace({
   province,
+  provinceOptions,
   questions,
   drills,
   templates,
   initialQuestionKey,
 }: {
   province: ShenlunBankProvince;
+  provinceOptions: readonly ShenlunProvinceSwitchOption[];
   questions: ShenlunEssayQuestionView[];
   drills: readonly ShenlunEssayDrill[];
   templates: readonly ShenlunTemplate[];
@@ -85,6 +87,13 @@ export function TemplateWorkspace({
   const [questionKey, setQuestionKey] = useState(
     initialQuestionKey ?? questions[0]?.questionKey ?? "",
   );
+
+  useEffect(() => {
+    if (!questionKey) return;
+    const url = new URL(window.location.href);
+    url.searchParams.set("question", questionKey);
+    window.history.replaceState(null, "", url.toString());
+  }, [questionKey]);
   const [genre, setGenre] = useState<ShenlunTemplateGenre>("议论文");
   const [draft, setDraft] = useState<ShenlunTemplateDraft | null>(null);
   const [themeFilter, setThemeFilter] = useState<"全部" | ShenlunSentenceTheme>(
@@ -265,24 +274,16 @@ export function TemplateWorkspace({
   }
 
   return (
-    <div data-shenlun-template-page className="space-y-6">
-      <div>
-        <Link
-          href={buildProvinceHref("/shenlun", province)}
-          prefetch={false}
-          className="inline-flex items-center gap-1 text-2xs text-muted transition-colors hover:text-ink"
-        >
-          <ArrowRight className="size-3 rotate-180" aria-hidden />
-          申论学习中心
-        </Link>
-        <PageHeader
-          className="mt-3"
-          eyebrow="学习 / 申论 / 模板"
-          title="模板工坊"
-          description="先选骨架，再填槽位；模板只保证不跑题、有话说，分论点论证才决定档次。"
-          meta="4 个题型 × 3 种文体；模板不是整篇范文，槽位必须换成题干和材料。"
-        />
-      </div>
+    <ShenlunPage
+      active="essay"
+      province={province}
+      provinceOptions={provinceOptions}
+      eyebrow="学习 / 申论 / 大作文 / 模板"
+      title="模板工坊"
+      description="先选骨架，再填槽位；模板只保证不跑题、有话说，分论点论证才决定档次。"
+      catalog={<>4 个题型 × 3 种文体；模板不是整篇范文，槽位必须换成题干和材料。</>}
+    >
+      <div data-shenlun-template-page className="space-y-6">
 
       {questions.length === 0 ? (
         <section
@@ -297,62 +298,11 @@ export function TemplateWorkspace({
         </section>
       ) : null}
 
-      <section className="rounded-card border border-line bg-surface p-4">
-        <div className="flex flex-wrap items-center gap-2 text-2xs">
-          <span className="text-subtle">学习路径</span>
-          <Link
-            href="/shenlun/method/slm-11"
-            prefetch={false}
-            className="rounded-md border border-line px-2 py-1 text-muted hover:text-ink"
-          >
-            方法 11–15
-          </Link>
-          <span className="text-subtle" aria-hidden>
-            →
-          </span>
-          <Link
-            href={buildProvinceHref("/shenlun/essay/train", province, {
-              question: questionKey || null,
-            })}
-            prefetch={false}
-            className="rounded-md border border-line px-2 py-1 text-muted hover:text-ink"
-          >
-            方法训练
-          </Link>
-          <span className="text-subtle" aria-hidden>
-            →
-          </span>
-          <span className="rounded-md border border-accent/40 bg-accent/10 px-2 py-1 text-accent">
-            模板工坊
-          </span>
-          <span className="text-subtle" aria-hidden>
-            →
-          </span>
-          <Link
-            href={buildProvinceHref("/shenlun/essay", province, {
-              question: questionKey || null,
-            })}
-            prefetch={false}
-            className="rounded-md border border-line px-2 py-1 text-muted hover:text-ink"
-          >
-            {essayTotal} 道提纲
-          </Link>
-          <span className="text-subtle" aria-hidden>
-            →
-          </span>
-          <span className="rounded-md border border-line px-2 py-1 text-muted">
-            成文 {essayTotal} 篇
-          </span>
-          <Link
-            href="/shenlun/sentences"
-            prefetch={false}
-            className="ml-auto inline-flex items-center gap-1 rounded-md border border-accent/30 bg-accent/10 px-2 py-1 text-accent hover:bg-accent/15"
-          >
-            <Search className="size-3" aria-hidden />
-            句库
-          </Link>
-        </div>
-      </section>
+      <ShenlunEssayTabs
+        active="template"
+        province={province}
+        question={questionKey || null}
+      />
 
       <div className="grid gap-3 xl:grid-cols-[minmax(0,240px)_minmax(0,1fr)_minmax(0,300px)]">
         <aside className="space-y-2">
@@ -543,106 +493,31 @@ export function TemplateWorkspace({
 
           {draft ? (
             <section className="rounded-card border border-line bg-surface p-4">
-              <div className="flex flex-wrap items-center justify-between gap-2">
-                <div>
-                  <p className="text-2xs tracking-wide text-accent">
-                    {template.name}
-                  </p>
-                  <p className="mt-0.5 text-2xs text-subtle">
-                    {template.bestFor}
-                  </p>
-                </div>
-                <label className="flex items-center gap-1 text-2xs text-subtle">
-                  句式主题
-                  <select
-                    value={themeFilter}
-                    onChange={(event) =>
-                      setThemeFilter(
-                        event.target.value as "全部" | ShenlunSentenceTheme,
-                      )
-                    }
-                    className="min-h-8 rounded-md border border-line bg-surface-2 px-1.5 text-2xs text-ink"
-                  >
-                    <option value="全部">全部</option>
-                    {SHENLUN_SENTENCE_THEMES.map((item) => (
-                      <option key={item} value={item}>
-                        {item}
-                      </option>
-                    ))}
-                  </select>
-                </label>
+              <div>
+                <p className="text-2xs tracking-wide text-accent">
+                  {template.name}
+                </p>
+                <p className="mt-0.5 text-2xs text-subtle">
+                  {template.bestFor}
+                </p>
               </div>
 
-              <div className="mt-3 space-y-3">
-                {template.fields
-                  .filter((field) => !["opening", "ending"].includes(field.id))
-                  .map((field) => (
-                    <TemplateField
-                      key={field.id}
-                      field={field}
-                      genre={genre}
-                      template={template}
-                      value={draft.values[field.id] ?? ""}
-                      basis={
-                        isShenlunTemplatePointField(field.id)
-                          ? draft.bases[shenlunTemplatePointIndex(field.id)] ?? ""
-                          : undefined
-                      }
-                      onChange={(value) => setValue(field.id, value)}
-                      onBasisChange={
-                        isShenlunTemplatePointField(field.id)
-                          ? (value) =>
-                              setBasis(
-                                shenlunTemplatePointIndex(field.id),
-                                value,
-                              )
-                          : undefined
-                      }
-                      suggestionOpen={suggestionField === field.id}
-                      onToggleSuggestion={() =>
-                        setSuggestionField((current) =>
-                          current === field.id ? null : field.id,
-                        )
-                      }
-                      suggestions={suggestions}
-                      onPickSuggestion={(text) => {
-                        setValue(field.id, text);
-                        setSuggestionField(null);
-                      }}
-                    />
-                  ))}
-              </div>
-
-              <details className="mt-3 rounded-lg border border-line bg-surface-2/50 px-3 py-2">
-                <summary className="cursor-pointer select-none text-2xs text-muted">
-                  开头 / 结尾（可选，先保总论点）
-                </summary>
-                <div className="mt-3 space-y-3">
-                  {template.fields
-                    .filter((field) => ["opening", "ending"].includes(field.id))
-                    .map((field) => (
-                      <TemplateField
-                        key={field.id}
-                        field={field}
-                        genre={genre}
-                        template={template}
-                        value={draft.values[field.id] ?? ""}
-                        onChange={(value) => setValue(field.id, value)}
-                        suggestionOpen={suggestionField === field.id}
-                        onToggleSuggestion={() =>
-                          setSuggestionField((current) =>
-                            current === field.id ? null : field.id,
-                          )
-                        }
-                        suggestions={suggestions}
-                        onPickSuggestion={(text) => {
-                          setValue(field.id, text);
-                          setSuggestionField(null);
-                        }}
-                      />
-                    ))}
-                </div>
-              </details>
+              <EssayTemplateFields
+                template={template}
+                draft={draft}
+                genre={genre}
+                themeFilter={themeFilter}
+                onThemeFilterChange={setThemeFilter}
+                suggestionField={suggestionField}
+                onToggleSuggestion={(fieldId) =>
+                  setSuggestionField((current) =>
+                    current === fieldId ? null : fieldId,
+                  )
+                }
+                suggestions={suggestions}
+                onValueChange={setValue}
+                onBasisChange={setBasis}
+              />
             </section>
           ) : (
             <section className="rounded-card border border-line bg-surface p-5 text-2xs text-subtle">
@@ -652,103 +527,12 @@ export function TemplateWorkspace({
         </main>
 
         <aside className="space-y-3">
-          <section className="rounded-card border border-line bg-surface p-4">
-            <div className="flex items-baseline justify-between gap-2">
-              <h2 className="text-sm font-semibold text-ink">实时检查</h2>
-              <span className="text-2xs num text-subtle">
-                {analysis
-                  ? `${analysis.requiredFilled}/${analysis.requiredTotal} 必填`
-                  : "—"}
-              </span>
-            </div>
-            <div className="mt-2 h-1.5 overflow-hidden rounded-full bg-surface-2">
-              <div
-                className="h-full rounded-full bg-accent"
-                style={{
-                  width: analysis
-                    ? `${Math.round(
-                        (analysis.requiredFilled / analysis.requiredTotal) * 100,
-                      )}%`
-                    : "0%",
-                }}
-              />
-            </div>
-
-            {drill ? (
-              <div className="mt-3 space-y-1 text-2xs">
-                <p className="text-subtle">题干关键词</p>
-                {[drill.keywords.a, drill.keywords.b, drill.keywords.c]
-                  .filter((item): item is string => Boolean(item))
-                  .map((keyword) => {
-                    const covered = `${draft?.values.title ?? ""}${
-                      draft?.values.thesis ?? ""
-                    }`.includes(keyword);
-                    return (
-                      <p
-                        key={keyword}
-                        className={covered ? "text-positive" : "text-warning"}
-                      >
-                        {covered ? "✓" : "!"} {keyword}
-                      </p>
-                    );
-                  })}
-              </div>
-            ) : null}
-
-            {analysis && analysis.warnings.length > 0 ? (
-              <ul className="mt-3 space-y-1.5">
-                {analysis.warnings.map((warning) => (
-                  <li
-                    key={warning}
-                    className="flex gap-1.5 rounded-md border border-warning/30 bg-warning/10 px-2 py-1.5 text-2xs leading-4 text-muted"
-                  >
-                    <AlertTriangle
-                      className="mt-0.5 size-3 shrink-0 text-warning"
-                      aria-hidden
-                    />
-                    {warning}
-                  </li>
-                ))}
-              </ul>
-            ) : analysis ? (
-              <p className="mt-3 rounded-md border border-positive/30 bg-positive/10 px-2 py-1.5 text-2xs text-positive">
-                必填项已填完；下一步对照参考提纲，再套到真题。
-              </p>
-            ) : null}
-
-            <p className="mt-2 text-2xs leading-4 text-subtle">
-              只做提示，不评分；「已填」不等于「写得好」。
-            </p>
-          </section>
-
-          {drill ? (
-            <section className="rounded-card border border-line bg-surface p-3">
-              <details>
-                <summary className="cursor-pointer select-none text-2xs font-medium text-ink">
-                  对照参考提纲
-                </summary>
-                <div className="mt-2 space-y-1.5 text-2xs leading-5 text-muted">
-                  <p className="text-xs font-semibold text-ink">
-                    {drill.referenceTitle}
-                  </p>
-                  <p>{drill.referenceThesis}</p>
-                  <ol className="space-y-1">
-                    {drill.referencePoints.map((point, index) => (
-                      <li key={point.text}>
-                        <span className="mr-1 num text-subtle">
-                          {index + 1}.
-                        </span>
-                        {point.text}
-                      </li>
-                    ))}
-                  </ol>
-                  <p className="text-2xs text-subtle">
-                    参考提纲不唯一，以题干和材料为准。
-                  </p>
-                </div>
-              </details>
-            </section>
-          ) : null}
+          <EssayTemplateLiveCheck
+            analysis={analysis}
+            draft={draft}
+            drill={drill}
+          />
+          <EssayTemplateReference drill={drill} />
 
           <section className="rounded-card border border-line bg-surface p-4">
             <h2 className="text-sm font-semibold text-ink">下一步</h2>
@@ -899,7 +683,8 @@ export function TemplateWorkspace({
           </Link>
         </div>
       </section>
-    </div>
+      </div>
+    </ShenlunPage>
   );
 }
 
