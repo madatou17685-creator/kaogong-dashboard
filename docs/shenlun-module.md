@@ -477,6 +477,10 @@ M29 在 M26/M27 的内容之上加一层「题目驱动的四段训练」，不�
 | `kg:shenlun-hub:v1:target:zhejiang-a` | 浙江 | 独立 key |
 | `kg:shenlun-hub:v1:plan` | 江苏 4 周计划 | 浙江暂不使用 |
 
+M62.2 起：`kg:shenlun:v1` 与 `kg:shenlun-paper:v1` 在跨标签页 `storage` 事件下按「保留较新」合并；`/shenlun` 提供 8 个 key 的备份导出/导入，导入前快照到 `kg:shenlun:backup:<timestamp>`。坏 JSON / 版本不匹配时暂停自动保存，不再用空态覆盖原始数据。
+
+M62.3 起：浙江访问共享方法页 `slm-16` / `slm-17` 时渲染只读待补卡，不写江苏错题/计划。
+
 ### 16.9 首期已知限制
 
 - 浙江错题录入入口、浙江 4 周计划、独立浙江方法论/带做未实现。
