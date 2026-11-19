@@ -58,6 +58,46 @@ export const SHENLUN_BANK_ANSWER_ORIGINS = [
 export type ShenlunBankAnswerOrigin =
   (typeof SHENLUN_BANK_ANSWER_ORIGINS)[number];
 
+/** 展示层来源类型；只影响页面文案，不参与 questionHash。 */
+export const SHENLUN_BANK_DISPLAY_SOURCE_KINDS = [
+  "fenbi-export",
+  "fenbi-recollection",
+  "public-analysis",
+  "local-classification",
+] as const;
+export type ShenlunBankDisplaySourceKind =
+  (typeof SHENLUN_BANK_DISPLAY_SOURCE_KINDS)[number];
+
+export interface ShenlunBankProvenanceFile {
+  kind: "docx" | "json" | "pdf";
+  name: string;
+  bytes: number | null;
+  sha256: string | null;
+  checkedAt: string | null;
+  /** verified = 本机已核对 hash；missing = 原文件不在本机；not-hashed = 未做存证 */
+  status: "verified" | "missing" | "not-hashed";
+}
+
+export interface ShenlunBankPaperProvenance {
+  sourceKind?: ShenlunBankDisplaySourceKind;
+  answerSourceKind?: ShenlunBankDisplaySourceKind;
+  displayName: string;
+  notes?: string | null;
+  files?: ShenlunBankProvenanceFile[];
+}
+
+export interface ShenlunBankProvenance {
+  province: ShenlunBankProvince;
+  sourceKind: ShenlunBankDisplaySourceKind;
+  displayName: string;
+  rightsNote: string;
+  notes: string | null;
+  missingYears: number[];
+  files: ShenlunBankProvenanceFile[];
+  /** 卷级例外：2025 回忆版、2026 公开解析等。 */
+  paperOverrides?: Record<string, ShenlunBankPaperProvenance>;
+}
+
 export interface ShenlunBankManifestQuestion {
   questionKey: string;
   paperId: string;
@@ -115,6 +155,8 @@ export interface ShenlunBankManifest {
   counts: ShenlunBankCounts;
   papers: ShenlunBankManifestPaper[];
   questions: ShenlunBankManifestQuestion[];
+  /** 展示层来源；旧产物可缺省，页面必须能降级。 */
+  provenance?: Partial<Record<ShenlunBankProvince, ShenlunBankProvenance>>;
 }
 
 export function countChars(text: string): number {
@@ -175,5 +217,34 @@ export function sliceShenlunBankManifest(
     },
     papers,
     questions,
+  };
+}
+
+export interface ShenlunResolvedPaperProvenance {
+  sourceKind: ShenlunBankDisplaySourceKind | null;
+  answerSourceKind: ShenlunBankDisplaySourceKind | null;
+  displayName: string | null;
+  notes: string | null;
+  files: ShenlunBankProvenanceFile[];
+}
+
+/**
+ * 取某卷的展示来源：卷级 override 优先，否则用省级默认。
+ * 旧 manifest 没有 provenance 时返回 null，页面按原文案降级。
+ */
+export function resolveShenlunPaperProvenance(
+  manifest: ShenlunBankManifest,
+  paperId: string,
+  province: ShenlunBankProvince,
+): ShenlunResolvedPaperProvenance | null {
+  const provenance = manifest.provenance?.[province];
+  if (!provenance) return null;
+  const override = provenance.paperOverrides?.[paperId];
+  return {
+    sourceKind: override?.sourceKind ?? provenance.sourceKind,
+    answerSourceKind: override?.answerSourceKind ?? provenance.sourceKind,
+    displayName: override?.displayName ?? provenance.displayName,
+    notes: override?.notes ?? provenance.notes,
+    files: override?.files ?? provenance.files,
   };
 }

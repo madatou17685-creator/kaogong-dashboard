@@ -7,6 +7,10 @@ import { EmptyState } from "@/components/states";
 import { PageHeader } from "@/components/ui/page-header";
 import { ShenlunPaperList } from "@/components/shenlun/hub-paper-list";
 import { ShenlunProvinceSwitch } from "@/components/shenlun/province-switch";
+import {
+  ShenlunProvenancePanel,
+  summarizeShenlunProvenance,
+} from "@/components/shenlun/shenlun-provenance";
 import { useShenlunBankProgress } from "@/components/shenlun/use-shenlun-bank-progress";
 import { useShenlunPaperSessions } from "@/components/shenlun/use-shenlun-paper-session";
 import { buildShenlunBankStats } from "@/lib/shenlun-bank-stats";
@@ -67,6 +71,18 @@ export function ShenlunPapersPage({
         description="从新到旧；完整卷可开始整卷会话，部分卷按题练习。不补造缺题。"
       />
       <ShenlunProvinceSwitch province={province} options={provinceOptions} />
+      {manifest.provenance?.[province] ? (
+        <div className="space-y-2">
+          <p className="text-2xs leading-5 text-subtle">
+            内容口径：
+            {summarizeShenlunProvenance(manifest.provenance[province])}
+          </p>
+          <ShenlunProvenancePanel
+            provenance={manifest.provenance[province]}
+            compact
+          />
+        </div>
+      ) : null}
       <Panel
         title="年份"
         description={`${manifest.papers.length} 个年份 · 完整 ${manifest.counts.completePapers} 套 + 部分 ${manifest.counts.partialPapers} 份`}
@@ -77,6 +93,7 @@ export function ShenlunPapersPage({
           byPaper={stats.byPaper}
           sessions={stats.paperSessions}
           states={stats.questionStates}
+          provenance={manifest.provenance?.[province] ?? null}
         />
       </Panel>
     </div>

@@ -27,6 +27,22 @@ export function resolveShenlunReferenceLabel({
   return organization;
 }
 
+/**
+ * 浙江粉笔导出文件的 sourceName 是文件名，不是机构名；
+ * 展示层统一映射为「粉笔题库（导出）」，不改 references 源数据。
+ */
+export function resolveShenlunReferenceDisplayName(
+  organization: string,
+): string {
+  if (
+    /^\d{4}年浙江省公考/u.test(organization) &&
+    organization.includes("答案与解析")
+  ) {
+    return "粉笔题库（导出）";
+  }
+  return organization;
+}
+
 /** 2026 公开解析题的来源说明；其他题保持原“同源”口径。 */
 export function resolveShenlunReferenceSourceLabel({
   answerOrigin,

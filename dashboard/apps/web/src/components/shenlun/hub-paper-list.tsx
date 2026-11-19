@@ -1,7 +1,11 @@
 "use client";
 
 import Link from "next/link";
-import type { ShenlunBankManifestPaper } from "@kg/tutorial";
+import type {
+  ShenlunBankManifestPaper,
+  ShenlunBankProvenance,
+} from "@kg/tutorial";
+import { ShenlunPaperProvenanceBadges } from "@/components/shenlun/shenlun-provenance";
 import type {
   ShenlunBankPaperSessionStats,
   ShenlunBankPaperStats,
@@ -40,11 +44,13 @@ export function ShenlunPaperList({
   byPaper,
   sessions,
   states,
+  provenance = null,
 }: {
   papers: readonly ShenlunBankManifestPaper[];
   byPaper: Record<string, ShenlunBankPaperStats>;
   sessions?: ShenlunBankPaperSessionStats;
   states?: Record<string, ShenlunQuestionState>;
+  provenance?: ShenlunBankProvenance | null;
 }) {
   return (
     <ul className="divide-y divide-line">
@@ -62,6 +68,10 @@ export function ShenlunPaperList({
         const sessionLabel = paper.complete
           ? SESSION_LABELS[sessionState]
           : "按题练习";
+        const override = provenance?.paperOverrides?.[paper.paperId];
+        const sourceKind = override?.sourceKind ?? provenance?.sourceKind ?? null;
+        const answerSourceKind =
+          override?.answerSourceKind ?? provenance?.sourceKind ?? null;
         return (
           <li key={paper.paperId}>
             <Link
@@ -100,6 +110,10 @@ export function ShenlunPaperList({
                   本卷覆盖 {answered}/{total}
                 </span>
                 <span className="text-xs text-subtle">{sessionLabel}</span>
+                <ShenlunPaperProvenanceBadges
+                  sourceKind={sourceKind}
+                  answerSourceKind={answerSourceKind}
+                />
                 <span
                   className={cn(
                     "rounded-md border px-1.5 py-0.5",

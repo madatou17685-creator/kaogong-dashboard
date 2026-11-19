@@ -34,10 +34,15 @@ import {
   parseShenlunBankQuestionSource,
   parseShenlunPaper,
   validateShenlunBankEntries,
+  SHENLUN_BANK_DISPLAY_SOURCE_KINDS,
   SHENLUN_BANK_PROVINCES,
+  type ShenlunBankDisplaySourceKind,
   type ShenlunBankPaper,
+  type ShenlunBankPaperProvenance,
   type ShenlunBankPaperSource,
   type ShenlunBankProvince,
+  type ShenlunBankProvenance,
+  type ShenlunBankProvenanceFile,
   type ShenlunBankQuestion,
   type ShenlunQuestion,
 } from "@kg/tutorial";
@@ -147,12 +152,188 @@ function readIndex(file: string): IndexEntry[] {
   });
 }
 
-function readSources(file: string): void {
+const DISPLAY_SOURCE_KIND_SET = new Set<string>(
+  SHENLUN_BANK_DISPLAY_SOURCE_KINDS,
+);
+
+function readDisplaySourceKind(
+  value: unknown,
+  where: string,
+): ShenlunBankDisplaySourceKind {
+  if (typeof value !== "string" || !DISPLAY_SOURCE_KIND_SET.has(value)) {
+    throw new Error(`${where} 非法来源类型：${String(value)}`);
+  }
+  return value as ShenlunBankDisplaySourceKind;
+}
+
+function readProvenanceFile(
+  value: unknown,
+  where: string,
+): ShenlunBankProvenanceFile {
+  if (!isRecord(value)) throw new Error(`${where} 必须是对象`);
+  if (value.kind !== "docx" && value.kind !== "json" && value.kind !== "pdf") {
+    throw new Error(`${where}.kind 非法：${String(value.kind)}`);
+  }
+  if (typeof value.name !== "string" || value.name.trim().length === 0) {
+    throw new Error(`${where}.name 为空`);
+  }
+  if (
+    value.status !== "verified" &&
+    value.status !== "missing" &&
+    value.status !== "not-hashed"
+  ) {
+    throw new Error(`${where}.status 非法：${String(value.status)}`);
+  }
+  const bytes = value.bytes;
+  if (
+    bytes !== null &&
+    (typeof bytes !== "number" || !Number.isFinite(bytes) || bytes < 0)
+  ) {
+    throw new Error(`${where}.bytes 非法`);
+  }
+  const sha = value.sha256;
+  if (
+    sha !== null &&
+    (typeof sha !== "string" || !/^[a-f0-9]{64}$/u.test(sha))
+  ) {
+    throw new Error(`${where}.sha256 必须是 64 位小写 hex 或 null`);
+  }
+  const checkedAt = value.checkedAt;
+  if (checkedAt !== null && typeof checkedAt !== "string") {
+    throw new Error(`${where}.checkedAt 必须是字符串或 null`);
+  }
+  if (value.status === "verified" && (bytes === null || sha === null || checkedAt === null)) {
+    throw new Error(`${where} status=verified 必须同时有 bytes / sha256 / checkedAt`);
+  }
+  return {
+    kind: value.kind,
+    name: value.name,
+    bytes,
+    sha256: sha,
+    checkedAt,
+    status: value.status,
+  };
+}
+
+function readPaperOverride(
+  value: unknown,
+  where: string,
+): ShenlunBankPaperProvenance {
+  if (!isRecord(value)) throw new Error(`${where} 必须是对象`);
+  if (typeof value.displayName !== "string" || value.displayName.trim().length === 0) {
+    throw new Error(`${where}.displayName 为空`);
+  }
+  const sourceKind =
+    value.sourceKind === undefined
+      ? undefined
+      : readDisplaySourceKind(value.sourceKind, `${where}.sourceKind`);
+  const answerSourceKind =
+    value.answerSourceKind === undefined
+      ? undefined
+      : readDisplaySourceKind(value.answerSourceKind, `${where}.answerSourceKind`);
+  const notes =
+    value.notes === undefined || value.notes === null
+      ? null
+      : typeof value.notes === "string"
+        ? value.notes
+        : (() => {
+            throw new Error(`${where}.notes 必须是字符串或 null`);
+          })();
+  const files =
+    value.files === undefined
+      ? undefined
+      : Array.isArray(value.files)
+        ? value.files.map((file, index) =>
+            readProvenanceFile(file, `${where}.files[${index}]`),
+          )
+        : (() => {
+            throw new Error(`${where}.files 必须是数组`);
+          })();
+  return {
+    ...(sourceKind ? { sourceKind } : {}),
+    ...(answerSourceKind ? { answerSourceKind } : {}),
+    displayName: value.displayName,
+    notes,
+    ...(files ? { files } : {}),
+  };
+}
+
+function readProvinceProvenance(
+  province: ShenlunBankProvince,
+  value: unknown,
+  where: string,
+): ShenlunBankProvenance {
+  if (!isRecord(value)) throw new Error(`${where} 必须是对象`);
+  if (typeof value.displayName !== "string" || value.displayName.trim().length === 0) {
+    throw new Error(`${where}.displayName 为空`);
+  }
+  if (typeof value.rightsNote !== "string" || value.rightsNote.trim().length === 0) {
+    throw new Error(`${where}.rightsNote 为空`);
+  }
+  if (!Array.isArray(value.missingYears) || value.missingYears.some((year) => typeof year !== "number")) {
+    throw new Error(`${where}.missingYears 必须是数字数组`);
+  }
+  if (!Array.isArray(value.files)) {
+    throw new Error(`${where}.files 必须是数组`);
+  }
+  const files = value.files.map((file, index) =>
+    readProvenanceFile(file, `${where}.files[${index}]`),
+  );
+  const paperOverrides = isRecord(value.paperOverrides)
+    ? Object.fromEntries(
+        Object.entries(value.paperOverrides).map(([paperId, override]) => [
+          paperId,
+          readPaperOverride(override, `${where}.paperOverrides.${paperId}`),
+        ]),
+      )
+    : undefined;
+  return {
+    province,
+    sourceKind: readDisplaySourceKind(value.sourceKind, `${where}.sourceKind`),
+    displayName: value.displayName,
+    rightsNote: value.rightsNote,
+    notes:
+      value.notes === undefined || value.notes === null
+        ? null
+        : typeof value.notes === "string"
+          ? value.notes
+          : (() => {
+              throw new Error(`${where}.notes 必须是字符串或 null`);
+            })(),
+    missingYears: value.missingYears,
+    files,
+    ...(paperOverrides ? { paperOverrides } : {}),
+  };
+}
+
+function readSources(file: string): Partial<
+  Record<ShenlunBankProvince, ShenlunBankProvenance>
+> {
   const raw = readJson(file);
   if (!isRecord(raw)) throw new Error("sources.json 必须是对象");
-  if (raw.schemaVersion !== 1) throw new Error("sources.json schemaVersion 必须为 1");
+  if (raw.schemaVersion !== 1 && raw.schemaVersion !== 2) {
+    throw new Error("sources.json schemaVersion 必须为 1 或 2");
+  }
   if (!Array.isArray(raw.volumes)) throw new Error("sources.json.volumes 必须是数组");
-  console.log(`[bank] 来源册 ${raw.volumes.length} 个`);
+  if (raw.schemaVersion === 1) {
+    console.log(`[bank] 来源册 ${raw.volumes.length} 个；sources.json v1 无 provenance`);
+    return {};
+  }
+  if (!isRecord(raw.provenance)) {
+    throw new Error("sources.json v2 缺少 provenance");
+  }
+  const provenance: Partial<Record<ShenlunBankProvince, ShenlunBankProvenance>> = {};
+  for (const province of SHENLUN_BANK_PROVINCES) {
+    provenance[province] = readProvinceProvenance(
+      province,
+      raw.provenance[province],
+      `sources.json.provenance.${province}`,
+    );
+  }
+  console.log(
+    `[bank] 来源册 ${raw.volumes.length} 个；provenance ${Object.keys(provenance).length} 省`,
+  );
+  return provenance;
 }
 
 function diffText(before: string | null, after: string | null): string {
@@ -230,7 +411,7 @@ function main(): void {
     return;
   }
 
-  readSources(path.join(SRC_DIR, "sources.json"));
+  const provenance = readSources(path.join(SRC_DIR, "sources.json"));
   const index = readIndex(path.join(SRC_DIR, "index.json"));
 
   const errors: string[] = [];
@@ -368,6 +549,7 @@ function main(): void {
   const manifest = buildShenlunBankManifest(entries, paperOutputs, {
     builtAt,
     sourceHash,
+    provenance,
   });
 
   console.log(

@@ -1,7 +1,159 @@
 {
-  "schemaVersion": 1,
+  "schemaVersion": 2,
   "sourceDirectory": "/Users/faust/Documents/zcode-all/1/江苏A申论真题分类/",
   "exportedAt": "2026-11-04",
+  "checkedAt": "2026-11-19",
+  "provenance": {
+    "jiangsu-a": {
+      "province": "jiangsu-a",
+      "sourceKind": "local-classification",
+      "displayName": "江苏 A 申论真题分类册（本地整理，2017–2026）",
+      "rightsNote": "四册 docx 为本地整理的江苏省考 A 类申论真题分类；粉笔题库参考答案已登录账号导出；2026 年四题参考答案来自网络公开解析（唐棣讲申论，2026-11），非粉笔官方；仅个人本地学习，不公开、不分发。",
+      "notes": "原始 docx 在仓库外；sha256 为本机存证，用于发现源文件变更，不随仓库分发。",
+      "missingYears": [],
+      "files": [
+        {
+          "kind": "docx",
+          "name": "00_目录与说明.docx",
+          "bytes": 39929,
+          "sha256": "0fbb9e0b1adc24638869f5cb386c4fc847fd351f94cc9ddde9f2bde47bd1a74f",
+          "checkedAt": "2026-11-19",
+          "status": "verified"
+        },
+        {
+          "kind": "docx",
+          "name": "01_归纳概括题.docx",
+          "bytes": 70405,
+          "sha256": "6c6f1a768ce9459b302bb8af4a2e057e0663b4bcb17691442e17490aaf4f73eb",
+          "checkedAt": "2026-11-19",
+          "status": "verified"
+        },
+        {
+          "kind": "docx",
+          "name": "02_综合分析题.docx",
+          "bytes": 70569,
+          "sha256": "b7295745f5eb5af2b54a4520fa369414baccfd2631d58d24a45e0a679177452c",
+          "checkedAt": "2026-11-19",
+          "status": "verified"
+        },
+        {
+          "kind": "docx",
+          "name": "03_公文写作题.docx",
+          "bytes": 79264,
+          "sha256": "ae0b534729da515ed8d42115bebad4309b9bf5a6fe628dd244601b637574f058",
+          "checkedAt": "2026-11-19",
+          "status": "verified"
+        },
+        {
+          "kind": "docx",
+          "name": "04_作文题.docx",
+          "bytes": 127984,
+          "sha256": "dec7dac52d4c44b89abc26d8aec3748bbccdbf831f5831807a425e22bb781fd6",
+          "checkedAt": "2026-11-19",
+          "status": "verified"
+        }
+      ],
+      "paperOverrides": {
+        "jiangsu-a-2025": {
+          "sourceKind": "fenbi-recollection",
+          "answerSourceKind": "fenbi-recollection",
+          "displayName": "粉笔题库（2025 江苏 A 卷回忆版整理）",
+          "notes": "非官方原卷；21 页教程、错题本与真题带做共用 source/paper.json。",
+          "files": [
+            {
+              "kind": "pdf",
+              "name": "2025年江苏省公考《申论》题（A、乡镇选调卷）_试卷.pdf",
+              "bytes": 495402,
+              "sha256": "21563110663f5bc37cda8bc4e3a0727fc22debb66de16a9e7fd7e886fba5b40d",
+              "checkedAt": "2026-11-19",
+              "status": "verified"
+            },
+            {
+              "kind": "pdf",
+              "name": "2025年江苏省公考《申论》题（A、乡镇选调卷）_参考答案及解析.pdf",
+              "bytes": 1582112,
+              "sha256": "003a954e1f113977e31ff5496db924cd44d385e4aed67f6b6c23a15cc3b23bac",
+              "checkedAt": "2026-11-19",
+              "status": "verified"
+            },
+            {
+              "kind": "pdf",
+              "name": "2025年江苏省公考《申论》题（A、乡镇选调卷）.pdf",
+              "bytes": 677830,
+              "sha256": "9a69a9cbee011365985554c15ba5343d07e4b99a95976ea58e25fe35034125e5",
+              "checkedAt": "2026-11-19",
+              "status": "verified"
+            },
+            {
+              "kind": "docx",
+              "name": "2025年江苏省考申论A卷_参考答案.docx",
+              "bytes": 44367,
+              "sha256": "b3465c96bb1f41b41adf6ccca61afd69a25acb34452bb96e94cb38872a4989e2",
+              "checkedAt": "2026-11-19",
+              "status": "verified"
+            }
+          ]
+        },
+        "jiangsu-a-2026": {
+          "sourceKind": "local-classification",
+          "answerSourceKind": "public-analysis",
+          "displayName": "2026 江苏 A（题干据原卷 PDF 录入；答案为网络公开解析）",
+          "notes": "题干、作答要求与给定资料据原卷 PDF 录入；参考答案来自网络公开解析（唐棣讲申论，2026-11），非粉笔官方。原始 PDF 未入库。"
+        }
+      }
+    },
+    "zhejiang-a": {
+      "province": "zhejiang-a",
+      "sourceKind": "fenbi-export",
+      "displayName": "粉笔题库导出（浙江 A，2021/2023–2026）",
+      "rightsNote": "题干、作答要求与给定资料据粉笔题库导出；参考答案与解析来自粉笔题库（已登录账号导出）；仅个人本地学习，不公开、不分发。",
+      "notes": "2022 年 A 卷粉笔题库无收录，以 2021 补足五套；2024 年第 3 题粉笔未提供「规范词积累」，如实缺省；2025/2026 第 3 题参考答案含「参考答案一/二」，均按同源答案保留。",
+      "missingYears": [2022],
+      "files": [
+        {
+          "kind": "json",
+          "name": "2021_102329.json",
+          "bytes": 255576,
+          "sha256": "609071732808c68473a30ccefa06e34b2ff4090846f1061b81362eadd5a4b919",
+          "checkedAt": "2026-11-19",
+          "status": "verified"
+        },
+        {
+          "kind": "json",
+          "name": "2023_209063.json",
+          "bytes": 246485,
+          "sha256": "633bb73cbbd7cbffe1fcf4a28157bd1365552586a070401869e9e6179f93b22d",
+          "checkedAt": "2026-11-19",
+          "status": "verified"
+        },
+        {
+          "kind": "json",
+          "name": "2024_4508683.json",
+          "bytes": 202176,
+          "sha256": "3052adf380532d447024cc526b5b102b5e198e2894eeb6fee8c5a734f03327f5",
+          "checkedAt": "2026-11-19",
+          "status": "verified"
+        },
+        {
+          "kind": "json",
+          "name": "2025_6758563.json",
+          "bytes": 236436,
+          "sha256": "5ca4b0f7ea5351c1878ab4943d4ef4888ca2122433fbf41e05f600c6bec721aa",
+          "checkedAt": "2026-11-19",
+          "status": "verified"
+        },
+        {
+          "kind": "json",
+          "name": "2026_5254748.json",
+          "bytes": 241889,
+          "sha256": "cd2526cbec27dd950cd426dde59e63c2e5efc831e1225cd0ce103345f9ee6c69",
+          "checkedAt": "2026-11-19",
+          "status": "verified"
+        }
+      ],
+      "paperOverrides": {}
+    }
+  },
   "volumes": [
     {
       "volume": "00_目录与说明",

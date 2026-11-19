@@ -4,12 +4,19 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useMemo, useState } from "react";
 import { ArrowRight, Play, RotateCcw } from "lucide-react";
-import { SHENLUN_BANK_PROVINCE_META } from "@kg/tutorial/shenlun-bank-meta";
+import {
+  SHENLUN_BANK_PROVINCE_META,
+  resolveShenlunPaperProvenance,
+} from "@kg/tutorial/shenlun-bank-meta";
 import type { ShenlunBankManifest } from "@kg/tutorial/shenlun-bank";
 import { Panel } from "@/components/panel";
 import { EmptyState } from "@/components/states";
 import { Badge } from "@/components/ui/badge";
 import { PageHeader } from "@/components/ui/page-header";
+import {
+  ShenlunPaperProvenanceBadges,
+  ShenlunProvenancePanel,
+} from "@/components/shenlun/shenlun-provenance";
 import { Stat, StatRibbon } from "@/components/ui/stat";
 import { ShenlunQuestionList } from "@/components/shenlun/hub-question-list";
 import { useShenlunPaperSessions } from "@/components/shenlun/use-shenlun-paper-session";
@@ -63,6 +70,25 @@ export function ShenlunPaperOverview({
   const { progress } = useShenlunBankProgress();
   const paper = manifest.papers.find((item) => item.paperId === paperId);
   const province = paper?.province ?? "jiangsu-a";
+  const provinceProvenance = manifest.provenance?.[province] ?? null;
+  const paperProvenance = useMemo(
+    () => resolveShenlunPaperProvenance(manifest, paperId, province),
+    [manifest, paperId, province],
+  );
+  const paperProvenanceView =
+    provinceProvenance && paperProvenance
+      ? {
+          ...provinceProvenance,
+          sourceKind: paperProvenance.sourceKind ?? provinceProvenance.sourceKind,
+          displayName:
+            paperProvenance.displayName ?? provinceProvenance.displayName,
+          notes: paperProvenance.notes ?? provinceProvenance.notes,
+          files:
+            paperProvenance.files.length > 0
+              ? paperProvenance.files
+              : provinceProvenance.files,
+        }
+      : provinceProvenance;
   const provinceManifest = useMemo(
     () => sliceManifestForProvince(manifest, province),
     [manifest, province],
@@ -204,6 +230,10 @@ export function ShenlunPaperOverview({
               <Badge tone={paper.complete ? "accent" : "neutral"}>
                 {paper.complete ? "完整卷" : "部分卷"}
               </Badge>
+              <ShenlunPaperProvenanceBadges
+                sourceKind={paperProvenance?.sourceKind ?? null}
+                answerSourceKind={paperProvenance?.answerSourceKind ?? null}
+              />
             </span>
           }
           description={`收录 ${total} 题${
@@ -237,6 +267,18 @@ export function ShenlunPaperOverview({
             ) : undefined
           }
         />
+        {paperProvenance?.notes ? (
+          <p className="mt-2 text-2xs leading-5 text-subtle">
+            {paperProvenance.notes}
+          </p>
+        ) : null}
+        {paperProvenanceView ? (
+          <ShenlunProvenancePanel
+            provenance={paperProvenanceView}
+            compact
+            className="mt-3"
+          />
+        ) : null}
         {targetError ? (
           <p className="mt-2 text-2xs text-negative">{targetError}</p>
         ) : null}

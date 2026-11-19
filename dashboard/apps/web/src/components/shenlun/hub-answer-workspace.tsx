@@ -15,9 +15,15 @@ import type {
   RawShenlunPracticeBlock,
   ShenlunBankSource,
   ShenlunMaterial,
+  ShenlunResolvedPaperProvenance,
 } from "@kg/tutorial";
 import { ShenlunPracticeCard } from "@/components/tutorial/shenlun-practice-card";
 import { ShenlunMaterialPanel } from "@/components/shenlun/hub-material-panel";
+import {
+  ShenlunPaperProvenanceBadges,
+  ShenlunProvenanceBadge,
+  formatShenlunPaperSourceLine,
+} from "@/components/shenlun/shenlun-provenance";
 import { useShenlunAnnotations } from "@/components/shenlun/use-shenlun-annotations";
 import { useShenlunPaperSessions } from "@/components/shenlun/use-shenlun-paper-session";
 import { formatShenlunPaperElapsed } from "@/lib/shenlun-paper-session";
@@ -92,6 +98,7 @@ export function HubAnswerWorkspace({
   neighbors,
   materialMode = "inline",
   fromPaper = false,
+  provenance = null,
 }: {
   block: RawShenlunPracticeBlock;
   year: number;
@@ -104,6 +111,8 @@ export function HubAnswerWorkspace({
   materialMode?: "link" | "inline";
   /** 从整卷会话进入；保留 ?from=paper，并显示会话条。 */
   fromPaper?: boolean;
+  /** 卷级展示来源；旧 manifest 没有 provenance 时为 null。 */
+  provenance?: ShenlunResolvedPaperProvenance | null;
 }) {
   const [open, setOpen] = useState(false);
   const isDesktop = useSyncExternalStore(
@@ -480,10 +489,30 @@ export function HubAnswerWorkspace({
                 据参考答案整理，非官方评分标准
               </span>
             </div>
-            <p className="mt-2 text-xs leading-5 text-subtle">
-              来源：{source.volume} · {source.sourceQuestionLabel} · {year} 年 ·
+            <div className="mt-2 flex flex-wrap items-center gap-2">
+              <p className="text-xs leading-5 text-subtle">
+                {formatShenlunPaperSourceLine({
+                  year,
+                  provinceLabel,
+                  paperTitle: block.paperTitle,
+                  sourceQuestionLabel: source.sourceQuestionLabel,
+                  volume: source.volume,
+                  sourceKind: provenance?.sourceKind ?? null,
+                })}
+              </p>
+              <ShenlunPaperProvenanceBadges
+                sourceKind={provenance?.sourceKind ?? null}
+                answerSourceKind={provenance?.answerSourceKind ?? null}
+              />
+            </div>
+            <p className="mt-1 text-xs leading-5 text-muted">
               答案：{originLabel(source)}
             </p>
+            {provenance?.notes ? (
+              <p className="mt-1 text-2xs leading-5 text-subtle">
+                {provenance.notes}
+              </p>
+            ) : null}
             {source.answerOriginNote ? (
               <p className="mt-1 text-xs leading-5 text-muted">
                 {source.answerOriginNote}

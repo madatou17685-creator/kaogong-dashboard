@@ -22,6 +22,7 @@
 import { existsSync, readFileSync, readdirSync } from "node:fs";
 import path from "node:path";
 import {
+  SHENLUN_BANK_DISPLAY_SOURCE_KINDS,
   SHENLUN_BANK_PROVINCES,
   SHENLUN_BANK_PROVINCE_META,
   computeShenlunQuestionHash,
@@ -862,6 +863,143 @@ const SBL_11 = (): CheckResult => {
   };
 };
 
+const DISPLAY_SOURCE_KIND_SET = new Set<string>(
+  SHENLUN_BANK_DISPLAY_SOURCE_KINDS,
+);
+
+/** SBL-12：来源上屏契约（M62.1） */
+const SBL_12 = async (): Promise<CheckResult> => {
+  const current = manifest();
+  if (!current) {
+    return {
+      ok: false,
+      detail: "manifest 不存在；先运行 npm run shenlun:bank:build",
+      repro: "npm run shenlun:bank:build",
+    };
+  }
+  const provenance = current.provenance;
+  if (!provenance) {
+    return {
+      ok: false,
+      detail: "manifest.provenance 缺失；重新构建题库后重试",
+      repro: "npm run shenlun:bank:build",
+    };
+  }
+
+  const problems: string[] = [];
+  for (const province of SHENLUN_BANK_PROVINCES) {
+    const entry = provenance[province];
+    if (!entry) {
+      problems.push(`${province} provenance 缺失`);
+      continue;
+    }
+    if (!DISPLAY_SOURCE_KIND_SET.has(entry.sourceKind)) {
+      problems.push(`${province} sourceKind 非法：${entry.sourceKind}`);
+    }
+    if (entry.displayName.trim().length === 0) {
+      problems.push(`${province} displayName 为空`);
+    }
+    if (entry.rightsNote.trim().length === 0) {
+      problems.push(`${province} rightsNote 为空`);
+    }
+    if (entry.files.length === 0) {
+      problems.push(`${province} 没有任何源文件存证`);
+    }
+    for (const file of entry.files) {
+      if (file.name.includes("/") || file.name.includes("\\")) {
+        problems.push(`${province}/${file.name} 含路径分隔符`);
+      }
+      if (
+        file.status === "verified" &&
+        (file.bytes === null || file.sha256 === null || file.checkedAt === null)
+      ) {
+        problems.push(
+          `${province}/${file.name} 标 verified 但缺 bytes/sha256/checkedAt`,
+        );
+      }
+      if (file.sha256 !== null && !/^[a-f0-9]{64}$/u.test(file.sha256)) {
+        problems.push(`${province}/${file.name} sha256 非法`);
+      }
+    }
+    for (const [paperId, override] of Object.entries(
+      entry.paperOverrides ?? {},
+    )) {
+      if (override.displayName.trim().length === 0) {
+        problems.push(`${province}/${paperId} displayName 为空`);
+      }
+      if (
+        override.sourceKind !== undefined &&
+        !DISPLAY_SOURCE_KIND_SET.has(override.sourceKind)
+      ) {
+        problems.push(`${province}/${paperId} sourceKind 非法`);
+      }
+      if (
+        override.answerSourceKind !== undefined &&
+        !DISPLAY_SOURCE_KIND_SET.has(override.answerSourceKind)
+      ) {
+        problems.push(`${province}/${paperId} answerSourceKind 非法`);
+      }
+    }
+  }
+
+  const jiangsu = provenance["jiangsu-a"];
+  const recollection = jiangsu?.paperOverrides?.["jiangsu-a-2025"];
+  if (!recollection) {
+    problems.push("缺少 jiangsu-a-2025 卷级来源");
+  } else {
+    if (recollection.sourceKind !== "fenbi-recollection") {
+      problems.push("2025 卷未标 fenbi-recollection");
+    }
+    if ((recollection.files?.length ?? 0) !== 4) {
+      problems.push(
+        `2025 卷源文件 ${recollection.files?.length ?? 0} 份，期望 4`,
+      );
+    }
+  }
+
+  const publicAnalysis = jiangsu?.paperOverrides?.["jiangsu-a-2026"];
+  if (publicAnalysis?.answerSourceKind !== "public-analysis") {
+    problems.push("2026 卷未标 answerSourceKind=public-analysis");
+  }
+  const questions2026 = current.questions.filter(
+    (question) => question.paperId === "jiangsu-a-2026",
+  );
+  if (questions2026.length !== 4) {
+    problems.push(`2026 江苏题数 ${questions2026.length}，期望 4`);
+  }
+  for (const question of questions2026) {
+    if (question.answerOrigin !== "public-analysis") {
+      problems.push(
+        `${question.questionKey} answerOrigin=${String(question.answerOrigin)}`,
+      );
+    }
+  }
+
+  const zhejiang = provenance["zhejiang-a"];
+  if (zhejiang?.sourceKind !== "fenbi-export") {
+    problems.push("浙江未标 fenbi-export");
+  }
+  if (!(zhejiang?.missingYears ?? []).includes(2022)) {
+    problems.push("浙江 missingYears 未包含 2022");
+  }
+
+  const serialized = JSON.stringify(provenance);
+  if (serialized.includes("/Users/") || serialized.includes("\\\\Users")) {
+    problems.push("provenance 含本机绝对路径");
+  }
+
+  return {
+    ok: problems.length === 0,
+    detail:
+      problems.length === 0
+        ? "两省 provenance 齐全；2025 回忆版 4 文件；2026 四题公开解析；浙江 2022 缺卷"
+        : problems.slice(0, 8).join("；"),
+    ...(problems.length > 0
+      ? { repro: "npm run shenlun:bank:build && npm run verify -- --only=SBL-12" }
+      : {}),
+  };
+};
+
 export const shenlunBankGroup: CheckGroup = {
   prefix: "SBL",
   label: "申论题库",
@@ -877,5 +1015,6 @@ export const shenlunBankGroup: CheckGroup = {
     { id: "SBL-09", name: "省份契约与两省基数", run: async () => SBL_09() },
     { id: "SBL-10", name: "浙江内容基线", run: async () => SBL_10() },
     { id: "SBL-11", name: "全量与证据", run: async () => SBL_11() },
+    { id: "SBL-12", name: "来源上屏契约", run: async () => SBL_12() },
   ],
 };

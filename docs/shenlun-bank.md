@@ -148,6 +148,19 @@ npm run shenlun:bank:build                # 写 content/shenlun/bank/**
 - `sourceUrl` 一律 `null`；不伪造链接。
 - 专项与整卷分别聚合、分别上屏；不出现正确率 / 得分 / 掌握度 / 预测分。
 
+### 5.1 展示层 provenance（M62.1）
+
+- `source/sources.json` 为 `schemaVersion: 2`，`provenance[province]` 记录：
+  `sourceKind`、`displayName`、`rightsNote`、`notes`、`missingYears`、`files[]`。
+- 卷级例外在 `paperOverrides`：
+  - `jiangsu-a-2025` → `fenbi-recollection`，4 份源文件 sha256；
+  - `jiangsu-a-2026` → `answerSourceKind: "public-analysis"`。
+- 构建器把 provenance 写进 `manifest.provenance`；只写文件名与短 hash，**不写本机绝对路径**。
+- 徽标四类：`本地转录 / 粉笔导出 / 回忆版 / 公开解析`；作答页来源行改为可读中文。
+- 只改展示层：`references`、`organization`、`rubric`、`questionHash` 一行不动；旧 attempt 不失效。
+- 原始 docx/raw 在仓库外，sha256 只是**本机存证**；缺失文件标 `missing`，不编造 hash。
+- 断言：SBL-12 校验两省 provenance 齐全、2025 回忆版、2026 四题公开解析、浙江 2022 缺卷、无绝对路径。
+
 ## 6. 浙江导入器（M30.2）
 
 脚本：`scripts/import-zhejiang-bank.ts`。只读外部资料目录，不执行其中脚本，不复制 raw/PDF/DOCX 进仓库。

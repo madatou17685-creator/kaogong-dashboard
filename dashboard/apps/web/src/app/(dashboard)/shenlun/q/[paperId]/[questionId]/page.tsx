@@ -1,12 +1,14 @@
 import type { Metadata } from "next";
 import { io } from "next/cache";
 import { notFound } from "next/navigation";
+import { resolveShenlunPaperProvenance } from "@kg/tutorial";
 import { HubAnswerWorkspace } from "@/components/shenlun/hub-answer-workspace";
 import { Panel } from "@/components/panel";
 import { EmptyState } from "@/components/states";
 import {
   SHENLUN_BANK_BUILD_COMMAND,
   buildShenlunBankPracticeBlock,
+  getShenlunBankManifest,
   getShenlunBankNeighbors,
   getShenlunBankPaper,
   getShenlunBankQuestion,
@@ -41,9 +43,10 @@ export default async function ShenlunQuestionRoute({
     params,
     searchParams,
   ]);
-  const [entryResult, paperResult] = await Promise.all([
+  const [entryResult, paperResult, manifestResult] = await Promise.all([
     getShenlunBankQuestion(paperId, questionId),
     getShenlunBankPaper(paperId),
+    getShenlunBankManifest(),
   ]);
 
   if (entryResult.data === null || paperResult.data === null) {
@@ -75,6 +78,13 @@ export default async function ShenlunQuestionRoute({
   const paper = paperResult.data;
   const block = buildShenlunBankPracticeBlock(entry, paper);
   const neighbors = getShenlunBankNeighbors(paper, entry.question.questionId);
+  const provenance = manifestResult.data
+    ? resolveShenlunPaperProvenance(
+        manifestResult.data,
+        paperId,
+        entry.province,
+      )
+    : null;
 
   return (
     <HubAnswerWorkspace
@@ -87,6 +97,7 @@ export default async function ShenlunQuestionRoute({
       neighbors={neighbors}
       materialMode="inline"
       fromPaper={query.from === "paper"}
+      provenance={provenance}
     />
   );
 }

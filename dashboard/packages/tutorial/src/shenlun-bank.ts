@@ -34,6 +34,7 @@ import {
   type ShenlunBankManifestQuestion,
   type ShenlunBankProvince,
   type ShenlunBankProvinceCounts,
+  type ShenlunBankProvenance,
 } from "./shenlun-bank-meta.ts";
 
 export * from "./shenlun-bank-meta.ts";
@@ -717,7 +718,11 @@ export function computeShenlunBankQuestionHash(
 export function buildShenlunBankManifest(
   entries: readonly ShenlunBankQuestion[],
   papers: readonly ShenlunBankPaper[],
-  meta: { builtAt: string; sourceHash: string },
+  meta: {
+    builtAt: string;
+    sourceHash: string;
+    provenance?: Partial<Record<ShenlunBankProvince, ShenlunBankProvenance>>;
+  },
 ): ShenlunBankManifest {
   const sortedPapers = [...papers].sort(
     (a, b) => b.year - a.year || a.paperId.localeCompare(b.paperId),
@@ -794,6 +799,7 @@ export function buildShenlunBankManifest(
     },
     papers: manifestPapers,
     questions,
+    ...(meta.provenance ? { provenance: meta.provenance } : {}),
   };
 }
 
