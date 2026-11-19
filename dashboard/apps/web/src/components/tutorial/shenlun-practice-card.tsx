@@ -47,6 +47,7 @@ import {
   type ShenlunWritingStage,
 } from "@/lib/shenlun-review-layout";
 import {
+  resolveShenlunReferenceDisplayName,
   resolveShenlunReferenceLabel,
   resolveShenlunReferenceSourceLabel,
 } from "@/lib/shenlun-reference-label";
@@ -313,7 +314,7 @@ function ReferenceCard({
         </span>
       </header>
       <p className="mt-1 text-2xs text-subtle">
-        来源：{reference.sourceName}
+        来源：{resolveShenlunReferenceDisplayName(reference.sourceName)}
         {reference.sourceUrl ? (
           <>
             {" "}
@@ -1380,17 +1381,24 @@ export function ShenlunPracticeCard({
     saveState,
     savedAt,
     storageError,
+    blocked,
+    rawBackup,
     setDraft,
     submit,
     reviewPoint,
     reviewEssay,
     flush,
     retrySave,
+    resetStorage,
   } = useShenlunProgress(questionKey);
 
   const [text, setText] = useState("");
   const [now, setNow] = useState(0);
   const [copyState, setCopyState] = useState<"idle" | "copied" | "failed">("idle");
+  const [rawCopyState, setRawCopyState] = useState<"idle" | "copied" | "failed">(
+    "idle",
+  );
+  const [resetConfirm, setResetConfirm] = useState(false);
   const [activeReferenceId, setActiveReferenceId] = useState<string | null>(null);
   const [compareMode, setCompareMode] = useState(false);
   const [writingStage, setWritingStage] = useState<ShenlunWritingStage>("write");
@@ -1751,6 +1759,29 @@ export function ShenlunPracticeCard({
     }
   };
 
+  const copyRawBackup = async (): Promise<void> => {
+    if (!rawBackup) return;
+    try {
+      if (navigator.clipboard?.writeText) {
+        await navigator.clipboard.writeText(rawBackup);
+      } else {
+        const helper = document.createElement("textarea");
+        helper.value = rawBackup;
+        helper.setAttribute("readonly", "true");
+        helper.style.position = "fixed";
+        helper.style.opacity = "0";
+        document.body.appendChild(helper);
+        helper.select();
+        const ok = document.execCommand("copy");
+        document.body.removeChild(helper);
+        if (!ok) throw new Error("execCommand copy failed");
+      }
+      setRawCopyState("copied");
+    } catch {
+      setRawCopyState("failed");
+    }
+  };
+
   return (
     <section
       data-shenlun-card
@@ -1995,6 +2026,65 @@ export function ShenlunPracticeCard({
             >
               {wordNotice}
             </p>
+          ) : null}
+
+          {blocked ? (
+            <div
+              role="alert"
+              data-shenlun-storage-blocked
+              className="rounded-md border border-warning/40 bg-warning/10 px-2 py-2 text-xs leading-5 text-warning"
+            >
+              <p>
+                本机申论数据无法解析或版本不匹配，已暂停自动保存，避免覆盖旧数据。
+              </p>
+              <div className="mt-1 flex flex-wrap items-center gap-2">
+                {rawBackup ? (
+                  <button
+                    type="button"
+                    onClick={() => void copyRawBackup()}
+                    className="rounded-md border border-warning/40 px-2 py-1 text-2xs hover:bg-warning/10"
+                  >
+                    {rawCopyState === "copied"
+                      ? "已复制原始 JSON"
+                      : rawCopyState === "failed"
+                        ? "复制失败，请手动导出"
+                        : "复制原始 JSON"}
+                  </button>
+                ) : null}
+                {resetConfirm ? (
+                  <>
+                    <button
+                      type="button"
+                      onClick={() => {
+                        resetStorage();
+                        setResetConfirm(false);
+                      }}
+                      className="rounded-md border border-negative/50 px-2 py-1 text-2xs text-negative hover:bg-negative/10"
+                    >
+                      确认重置
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => setResetConfirm(false)}
+                      className="rounded-md border border-line px-2 py-1 text-2xs text-muted hover:text-ink"
+                    >
+                      取消
+                    </button>
+                  </>
+                ) : (
+                  <button
+                    type="button"
+                    onClick={() => setResetConfirm(true)}
+                    className="rounded-md border border-warning/40 px-2 py-1 text-2xs hover:bg-warning/10"
+                  >
+                    重置本机申论数据
+                  </button>
+                )}
+              </div>
+              <p className="mt-1 text-2xs">
+                重置只清空当前浏览器的申论进度；行测数据不受影响。
+              </p>
+            </div>
           ) : null}
 
           {storageError ? (

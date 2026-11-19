@@ -35,11 +35,17 @@ import {
   emptyShenlunPaperSessions,
   formatShenlunPaperElapsed,
   getShenlunPaperSessionCoverage,
+  mergeShenlunPaperSessions,
   parseShenlunPaperSessions,
   startPaperSession,
   touchPaperSession,
   type ShenlunPaperQuestionIdentity,
 } from "../../apps/web/src/lib/shenlun-paper-session.ts";
+import {
+  mergeShenlunProgress,
+  readShenlunProgressResult,
+  type ShenlunProgressV1,
+} from "../../apps/web/src/lib/shenlun-learning.ts";
 import { SHENLUN_GUIDES } from "@kg/tutorial/shenlun-fangfa/guided-practice";
 import {
   selectShenlunCurrentPaperId,
@@ -683,6 +689,26 @@ export const shenlunExperienceGroup: CheckGroup = {
       id: "SLX-11",
       name: "省份切换、切片统计与进度隔离",
       run: async () => slx11(),
+    },
+    {
+      id: "SLX-12",
+      name: "跨标签页合并：attempt 不丢、幂等",
+      run: async () => slx12(),
+    },
+    {
+      id: "SLX-13",
+      name: "坏数据/版本不匹配不返回可写空态",
+      run: async () => slx13(),
+    },
+    {
+      id: "SLX-14",
+      name: "浙江共享方法页只读、不写江苏数据",
+      run: async () => slx14(),
+    },
+    {
+      id: "SLX-15",
+      name: "错题本文案用本卷题量，不用全省 28",
+      run: async () => slx15(),
     },
   ],
 };
@@ -1428,7 +1454,7 @@ const slx10 = (): CheckResult => {
   const jiangsuErrorCopy = buildHubErrorBookCopy({
     paperYear: 2025,
     paperLabel: "江苏 A",
-    totalQuestions: 28,
+    totalQuestions: 4,
     errorCodeRange: "A–H",
     entryAvailable: true,
     methodAvailable: true,
@@ -1436,9 +1462,9 @@ const slx10 = (): CheckResult => {
   if (
     jiangsuErrorCopy.title !== "2025 卷 A–H 错因记录" ||
     jiangsuErrorCopy.subtitle !==
-      "非跨卷 · 只覆盖 2025 江苏 A，不冒充 28 题全量" ||
+      "非跨卷 · 只覆盖 2025 江苏 A 卷 4 题，不冒充全省题库" ||
     jiangsuErrorCopy.footer !==
-      "错题只作本机人工训练记录，只覆盖 2025 卷 A–H；不进入行测错题本，不计算正确率或预测分。"
+      "错题只作本机人工训练记录，只覆盖 2025 江苏 A 卷 4 题；不进入行测错题本，不计算正确率或预测分。"
   ) {
     problems.push("江苏错题本默认文案被改动");
   }
@@ -1891,5 +1917,267 @@ const slx11 = (): CheckResult => {
     problems,
     "province 解析/回退；切省裁剪 type/year；江苏 28/10/5、浙江 15/5/5 且年份题型正确；统计与会话隔离；目标卷按省 key/上下文/写入；计划不生成浙江 q4；错题按 paperId 隔离",
     "npm run verify -- --only=SLX-11",
+  );
+};
+
+// ---------------------------------------------------------------------------
+// SLX-12：跨标签页合并（M62.2）
+// ---------------------------------------------------------------------------
+
+function m62Attempt(
+  attemptId: string,
+  submittedAt: number,
+  status: "covered" | "partial" = "partial",
+  reviewedAt: number = submittedAt + 100,
+): ShenlunAttempt {
+  return {
+    attemptId,
+    questionKey: "TEST-paper/TEST-q1",
+    questionHash: "TEST-hash",
+    rubricVersion: "TEST-rubric",
+    answerText: `TEST ${attemptId}`,
+    logicalCharacterCount: 8,
+    usedCellCount: 8,
+    startedAt: submittedAt - 1_000,
+    submittedAt,
+    durationSeconds: 1,
+    reviews: {
+      "TEST-p1": {
+        status,
+        cause: null,
+        note: "",
+        updatedAt: reviewedAt,
+      },
+    },
+    reviewCompletedAt: reviewedAt,
+  };
+}
+
+const slx12 = (): CheckResult => {
+  const problems: string[] = [];
+  const key = "TEST-paper/TEST-q1";
+  const left: ShenlunProgressV1 = {
+    schemaVersion: 1,
+    drafts: { [key]: { text: "TEST left", updatedAt: 100 } },
+    attempts: { [key]: [m62Attempt("TEST-a1", 2_000)] },
+  };
+  const right: ShenlunProgressV1 = {
+    schemaVersion: 1,
+    drafts: { [key]: { text: "TEST right", updatedAt: 200 } },
+    attempts: { [key]: [m62Attempt("TEST-a2", 4_000)] },
+  };
+  const merged = mergeShenlunProgress(left, right);
+  if (merged.attempts[key]?.length !== 2) {
+    problems.push(`合并后 attempt ${merged.attempts[key]?.length ?? 0} 条，期望 2`);
+  }
+  if (merged.drafts[key]?.text !== "TEST right") {
+    problems.push("draft 未取 updatedAt 较新者");
+  }
+
+  const sameLeft: ShenlunProgressV1 = {
+    schemaVersion: 1,
+    drafts: {},
+    attempts: { [key]: [m62Attempt("TEST-a1", 2_000, "partial")] },
+  };
+  const sameRight: ShenlunProgressV1 = {
+    schemaVersion: 1,
+    drafts: {},
+    attempts: { [key]: [m62Attempt("TEST-a1", 2_000, "covered", 2_500)] },
+  };
+  const sameMerged = mergeShenlunProgress(sameLeft, sameRight);
+  if (sameMerged.attempts[key]?.length !== 1) {
+    problems.push("同一 attemptId 被拆成多条");
+  }
+  if (sameMerged.attempts[key]?.[0]?.reviews["TEST-p1"]?.status !== "covered") {
+    problems.push("同一 attempt 的 review 未取 updatedAt 较新者");
+  }
+  if (
+    JSON.stringify(mergeShenlunProgress(merged, merged)) !==
+    JSON.stringify(merged)
+  ) {
+    problems.push("mergeShenlunProgress 不幂等");
+  }
+
+  const sessionA = startPaperSession(emptyShenlunPaperSessions(), "TEST-paper", 1_000);
+  const sessionB = startPaperSession(emptyShenlunPaperSessions(), "TEST-paper", 2_000);
+  const sessionMerged = mergeShenlunPaperSessions(sessionA, sessionB);
+  if (sessionMerged.active["TEST-paper"]?.startedAt !== 2_000) {
+    problems.push("整卷 active 未取 startedAt 较新者");
+  }
+  const completed = completePaperSession(sessionMerged, "TEST-paper", 3_000);
+  const replayed = mergeShenlunPaperSessions(sessionMerged, completed);
+  if (replayed.active["TEST-paper"]) {
+    problems.push("已完成卷仍保留旧 active");
+  }
+
+  const progressHook = readText(
+    "apps/web/src/components/tutorial/use-shenlun-progress.ts",
+  );
+  if (!progressHook?.includes('addEventListener("storage"')) {
+    problems.push("useShenlunProgress 没有 storage 监听");
+  }
+  if (!progressHook?.includes("mergeShenlunProgress")) {
+    problems.push("useShenlunProgress 没有调用 mergeShenlunProgress");
+  }
+  const bankHook = readText(
+    "apps/web/src/components/shenlun/use-shenlun-bank-progress.ts",
+  );
+  if (!bankHook?.includes("SHENLUN_PROGRESS_EVENT")) {
+    problems.push("useShenlunBankProgress 没有同页刷新事件");
+  }
+
+  return result(
+    problems,
+    "两标签页 attempt 并集；同一稿 review 取较新；merge 幂等；整卷 active/completed 取较新；storage 与同页事件已接",
+    "npm run verify -- --only=SLX-12",
+  );
+};
+
+// ---------------------------------------------------------------------------
+// SLX-13：坏数据阻断与备份出口（M62.2）
+// ---------------------------------------------------------------------------
+
+const slx13 = (): CheckResult => {
+  const problems: string[] = [];
+  if (readShenlunProgressResult(null).status !== "empty") {
+    problems.push("空串未识别为 empty");
+  }
+  if (readShenlunProgressResult("{").status !== "unreadable") {
+    problems.push("坏 JSON 未识别为 unreadable");
+  }
+  const mismatch = readShenlunProgressResult(
+    JSON.stringify({ schemaVersion: 2, attempts: {} }),
+  );
+  if (mismatch.status !== "version-mismatch") {
+    problems.push("版本不匹配未识别");
+  }
+
+  const progressHook = readText(
+    "apps/web/src/components/tutorial/use-shenlun-progress.ts",
+  );
+  for (const needle of [
+    "SHENLUN_BLOCKED_MESSAGE",
+    "blockedRef",
+    "resetStorage",
+    "removeItem(SHENLUN_STORAGE_KEY)",
+  ]) {
+    if (!progressHook?.includes(needle)) {
+      problems.push(`useShenlunProgress 缺少 ${needle}`);
+    }
+  }
+  const practiceCard = readText(
+    "apps/web/src/components/tutorial/shenlun-practice-card.tsx",
+  );
+  if (!practiceCard?.includes("data-shenlun-storage-blocked")) {
+    problems.push("作答卡没有 blocked 警告");
+  }
+  const backupPanel = readText(
+    "apps/web/src/components/shenlun/shenlun-backup-panel.tsx",
+  );
+  if (!backupPanel?.includes("kg:shenlun:backup:")) {
+    problems.push("备份面板导入前没有快照");
+  }
+  const backupLib = readText("apps/web/src/lib/shenlun-backup.ts");
+  if (!backupLib?.includes("occurrences: Math.max")) {
+    problems.push("错题备份未按 occurrences 取最大值");
+  }
+
+  return result(
+    problems,
+    "坏 JSON/版本不匹配识别为 blocked；自动保存暂停；作答卡有警告与重置；备份导入前快照且错题不翻倍",
+    "npm run verify -- --only=SLX-13",
+  );
+};
+
+// ---------------------------------------------------------------------------
+// SLX-14：浙江共享方法页只读（M62.3）
+// ---------------------------------------------------------------------------
+
+const slx14 = (): CheckResult => {
+  const problems: string[] = [];
+  const errorChecklist = readText(
+    "apps/web/src/components/shenlun/shenlun-error-checklist.tsx",
+  );
+  for (const needle of [
+    "useShenlunProvince",
+    'province !== "jiangsu-a"',
+    "ShenlunMethodPendingCard",
+  ]) {
+    if (!errorChecklist?.includes(needle)) {
+      problems.push(`错题本缺少省份门禁：${needle}`);
+    }
+  }
+  const planChecklist = readText(
+    "apps/web/src/components/shenlun/shenlun-plan-checklist.tsx",
+  );
+  for (const needle of [
+    "useShenlunProvince",
+    'province !== "jiangsu-a"',
+    "ShenlunMethodPendingCard",
+  ]) {
+    if (!planChecklist?.includes(needle)) {
+      problems.push(`4 周计划缺少省份门禁：${needle}`);
+    }
+  }
+  const methodPage = readText(
+    "apps/web/src/app/(dashboard)/shenlun/(reader)/method/[pageId]/page.tsx",
+  );
+  for (const needle of ["readShenlunProvince", "ShenlunProvinceProvider"]) {
+    if (!methodPage?.includes(needle)) {
+      problems.push(`方法页缺少 ${needle}`);
+    }
+  }
+  const context = readText(
+    "apps/web/src/components/shenlun/shenlun-province-context.tsx",
+  );
+  if (!context?.includes("createContext")) {
+    problems.push("缺少省份 context");
+  }
+  const slm16 = readText("content/shenlun-fangfa/pages/slm-16.json");
+  if (!slm16?.includes('"paperId": "jiangsu-a-2025"')) {
+    problems.push("slm-16 不再绑定 jiangsu-a-2025，需要同步检查");
+  }
+
+  return result(
+    problems,
+    "slm-16/slm-17 有浙江只读门禁；方法页解析 province 并注入 context；江苏数据不被浙江写入",
+    "npm run verify -- --only=SLX-14",
+  );
+};
+
+// ---------------------------------------------------------------------------
+// SLX-15：错题本文案用本卷题量（M62.3）
+// ---------------------------------------------------------------------------
+
+const slx15 = (): CheckResult => {
+  const problems: string[] = [];
+  const copy = buildHubErrorBookCopy({
+    paperYear: 2025,
+    paperLabel: "江苏 A",
+    totalQuestions: 4,
+    errorCodeRange: "A–H",
+  });
+  if (!copy.subtitle.includes("4 题")) {
+    problems.push("错题本文案没有使用本卷 4 题");
+  }
+  if (copy.subtitle.includes("28")) {
+    problems.push("错题本文案仍出现全省 28");
+  }
+  const hub = readText("apps/web/src/components/shenlun/hub-page.tsx");
+  if (!hub?.includes("totalQuestions={errorPaper?.questionKeys.length")) {
+    problems.push("hub 未传本卷题量");
+  }
+  if (hub?.includes("totalQuestions={manifest.counts.questions}")) {
+    problems.push("hub 仍传全省题量");
+  }
+  const view = readText("apps/web/src/lib/shenlun-hub-view.ts");
+  if (!view?.includes("不冒充全省题库")) {
+    problems.push("错题本文案未改成全省题库口径");
+  }
+
+  return result(
+    problems,
+    "2025 卷错题本文案为「2025 江苏 A 卷 4 题」；不再出现「28 题全量」",
+    "npm run verify -- --only=SLX-15",
   );
 };

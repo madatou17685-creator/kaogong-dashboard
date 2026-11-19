@@ -133,6 +133,64 @@ export function parseShenlunPaperSessions(
   };
 }
 
+/**
+ * 合并两份整卷会话（跨标签页 / 导入备份）：
+ * - active 按 paperId 取 startedAt 较新者，lastQuestionId 取非空者；
+ * - completed 按 paperId 取 completedAt 较新者；
+ * - 若 completed.completedAt >= active.startedAt，说明该卷已在另一处完成，删除旧 active。
+ */
+export function mergeShenlunPaperSessions(
+  left: ShenlunPaperSessionV1,
+  right: ShenlunPaperSessionV1,
+): ShenlunPaperSessionV1 {
+  const active: Record<string, ShenlunPaperActiveSession> = {};
+  for (const [paperId, session] of Object.entries(left.active)) {
+    active[paperId] = { ...session };
+  }
+  for (const [paperId, session] of Object.entries(right.active)) {
+    const existing = active[paperId];
+    if (!existing) {
+      active[paperId] = { ...session };
+      continue;
+    }
+    const base = session.startedAt >= existing.startedAt ? session : existing;
+    const other = base === session ? existing : session;
+    active[paperId] = {
+      ...base,
+      lastQuestionId: base.lastQuestionId ?? other.lastQuestionId,
+    };
+  }
+
+  const completed: Record<string, ShenlunPaperCompletedSession> = {};
+  for (const [paperId, session] of Object.entries(left.completed)) {
+    completed[paperId] = { ...session };
+  }
+  for (const [paperId, session] of Object.entries(right.completed)) {
+    const existing = completed[paperId];
+    if (!existing || session.completedAt >= existing.completedAt) {
+      completed[paperId] = { ...session };
+    }
+  }
+
+  for (const paperId of Object.keys(completed)) {
+    const activeSession = active[paperId];
+    const completedSession = completed[paperId];
+    if (
+      activeSession &&
+      completedSession &&
+      completedSession.completedAt >= activeSession.startedAt
+    ) {
+      delete active[paperId];
+    }
+  }
+
+  return {
+    schemaVersion: SHENLUN_PAPER_SESSION_SCHEMA_VERSION,
+    active,
+    completed,
+  };
+}
+
 /** 开始整卷：已有 active 时由 UI 先确认覆盖；本函数只负责写入新会话。 */
 export function startPaperSession(
   store: ShenlunPaperSessionV1,

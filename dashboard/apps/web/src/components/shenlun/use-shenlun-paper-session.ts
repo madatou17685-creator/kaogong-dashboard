@@ -4,6 +4,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import {
   completePaperSession,
   emptyShenlunPaperSessions,
+  mergeShenlunPaperSessions,
   parseShenlunPaperSessions,
   SHENLUN_PAPER_SESSION_KEY,
   startPaperSession,
@@ -43,12 +44,15 @@ export function useShenlunPaperSessions(): ShenlunPaperSessionController {
   const [storageError, setStorageError] = useState<string | null>(null);
   const sessionsRef = useRef<ShenlunPaperSessionV1>(sessions);
 
-  const readStored = useCallback((): void => {
+  const readStored = useCallback((merge = false): void => {
     try {
       const raw = window.localStorage.getItem(SHENLUN_PAPER_SESSION_KEY);
       const parsed = parseShenlunPaperSessions(raw);
-      sessionsRef.current = parsed;
-      setSessions(parsed);
+      const next = merge
+        ? mergeShenlunPaperSessions(sessionsRef.current, parsed)
+        : parsed;
+      sessionsRef.current = next;
+      setSessions(next);
       setStorageError(null);
     } catch (error) {
       const empty = emptyShenlunPaperSessions();
@@ -63,7 +67,7 @@ export function useShenlunPaperSessions(): ShenlunPaperSessionController {
   useEffect(() => {
     readStored();
     setReady(true);
-    const sync = (): void => readStored();
+    const sync = (): void => readStored(true);
     const onStorage = (event: StorageEvent): void => {
       if (event.key === null || event.key === SHENLUN_PAPER_SESSION_KEY) {
         sync();

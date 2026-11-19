@@ -462,6 +462,172 @@ export function parseShenlunProgress(raw: string | null): ShenlunProgressV1 {
   };
 }
 
+export type ShenlunProgressReadStatus =
+  | "ok"
+  | "empty"
+  | "unreadable"
+  | "version-mismatch";
+
+export interface ShenlunProgressReadResult {
+  status: ShenlunProgressReadStatus;
+  progress: ShenlunProgressV1;
+  rawSchemaVersion: number | null;
+  raw: string | null;
+}
+
+/**
+ * 读取结果带状态：调用方（hook）据此区分「空」与「坏数据 / 版本不匹配」。
+ * `parseShenlunProgress` 仍保留空态语义，供只读统计使用。
+ */
+export function readShenlunProgressResult(
+  raw: string | null,
+): ShenlunProgressReadResult {
+  if (!raw) {
+    return {
+      status: "empty",
+      progress: emptyShenlunProgress(),
+      rawSchemaVersion: null,
+      raw: null,
+    };
+  }
+  let parsed: unknown;
+  try {
+    parsed = JSON.parse(raw);
+  } catch {
+    return {
+      status: "unreadable",
+      progress: emptyShenlunProgress(),
+      rawSchemaVersion: null,
+      raw,
+    };
+  }
+  if (!isRecord(parsed)) {
+    return {
+      status: "unreadable",
+      progress: emptyShenlunProgress(),
+      rawSchemaVersion: null,
+      raw,
+    };
+  }
+  const rawSchemaVersion =
+    typeof parsed.schemaVersion === "number" ? parsed.schemaVersion : null;
+  if (rawSchemaVersion !== SHENLUN_PROGRESS_SCHEMA_VERSION) {
+    return {
+      status: "version-mismatch",
+      progress: emptyShenlunProgress(),
+      rawSchemaVersion,
+      raw,
+    };
+  }
+  return {
+    status: "ok",
+    progress: parseShenlunProgress(raw),
+    rawSchemaVersion,
+    raw,
+  };
+}
+
+function mergeDated<T extends { updatedAt: number }>(
+  left: T | undefined,
+  right: T | undefined,
+): T | undefined {
+  if (!left) return right;
+  if (!right) return left;
+  return right.updatedAt >= left.updatedAt ? right : left;
+}
+
+function mergeAttempt(
+  left: ShenlunAttempt,
+  right: ShenlunAttempt,
+): ShenlunAttempt {
+  const base = left.submittedAt >= right.submittedAt ? left : right;
+  const other = base === left ? right : left;
+  const reviews: Record<string, ShenlunPointReview> = { ...other.reviews };
+  for (const [pointId, review] of Object.entries(base.reviews)) {
+    reviews[pointId] = mergeDated(reviews[pointId], review) ?? review;
+  }
+  const hasEssayReviews =
+    left.essayReviews !== undefined || right.essayReviews !== undefined;
+  const essayReviews: Record<string, ShenlunEssayReview> = {
+    ...(other.essayReviews ?? {}),
+  };
+  for (const [criterionId, review] of Object.entries(base.essayReviews ?? {})) {
+    essayReviews[criterionId] =
+      mergeDated(essayReviews[criterionId], review) ?? review;
+  }
+  const reviewCompletedAt =
+    Math.max(left.reviewCompletedAt ?? 0, right.reviewCompletedAt ?? 0) || null;
+  const targetPointIds = base.targetPointIds ?? other.targetPointIds;
+  const basedOnAttemptId =
+    base.basedOnAttemptId ?? other.basedOnAttemptId;
+  return {
+    ...base,
+    reviews,
+    reviewCompletedAt,
+    ...(base.mode === undefined && other.mode !== undefined
+      ? { mode: other.mode }
+      : {}),
+    ...(hasEssayReviews ? { essayReviews } : {}),
+    ...(targetPointIds !== undefined ? { targetPointIds } : {}),
+    ...(basedOnAttemptId !== undefined ? { basedOnAttemptId } : {}),
+  };
+}
+
+/**
+ * 合并两份本机进度（跨标签页 / 导入备份）：
+ * - draft 按 questionKey 取 updatedAt 新者；
+ * - attempt 按 attemptId 并集，同一稿的 reviews 逐点取 updatedAt 新者；
+ * - 每题按提交时间升序保留最近 20 条；幂等，不修改输入对象。
+ */
+export function mergeShenlunProgress(
+  left: ShenlunProgressV1,
+  right: ShenlunProgressV1,
+): ShenlunProgressV1 {
+  const drafts: Record<string, ShenlunDraft> = {};
+  for (const [questionKey, draft] of Object.entries(left.drafts)) {
+    drafts[questionKey] = { ...draft };
+  }
+  for (const [questionKey, draft] of Object.entries(right.drafts)) {
+    const existing = drafts[questionKey];
+    if (!existing || draft.updatedAt >= existing.updatedAt) {
+      drafts[questionKey] = { ...draft };
+    }
+  }
+
+  const attempts: Record<string, ShenlunAttempt[]> = {};
+  const questionKeys = new Set([
+    ...Object.keys(left.attempts),
+    ...Object.keys(right.attempts),
+  ]);
+  for (const questionKey of questionKeys) {
+    const byId = new Map<string, ShenlunAttempt>();
+    for (const attempt of [
+      ...(left.attempts[questionKey] ?? []),
+      ...(right.attempts[questionKey] ?? []),
+    ]) {
+      const existing = byId.get(attempt.attemptId);
+      byId.set(
+        attempt.attemptId,
+        existing ? mergeAttempt(existing, attempt) : attempt,
+      );
+    }
+    const list = [...byId.values()]
+      .sort(
+        (a, b) =>
+          a.submittedAt - b.submittedAt ||
+          a.attemptId.localeCompare(b.attemptId),
+      )
+      .slice(-SHENLUN_ATTEMPT_LIMIT);
+    if (list.length > 0) attempts[questionKey] = list;
+  }
+
+  return {
+    schemaVersion: SHENLUN_PROGRESS_SCHEMA_VERSION,
+    drafts,
+    attempts,
+  };
+}
+
 // ---------------------------------------------------------------------------
 // 不可变更新
 // ---------------------------------------------------------------------------

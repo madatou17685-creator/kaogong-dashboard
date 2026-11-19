@@ -5,6 +5,7 @@ import {
   emptyShenlunPaperSessions,
   formatShenlunPaperElapsed,
   getShenlunPaperSessionCoverage,
+  mergeShenlunPaperSessions,
   parseShenlunPaperSessions,
   startPaperSession,
   touchPaperSession,
@@ -167,4 +168,20 @@ test("format：mm:ss 与 h:mm:ss", () => {
   assert.equal(formatShenlunPaperElapsed(1000, 1000), "00:00");
   assert.equal(formatShenlunPaperElapsed(1000, 61_000), "01:00");
   assert.equal(formatShenlunPaperElapsed(1000, 3_661_000), "1:01:00");
+});
+
+test("合并整卷会话：active 取新、completed 取新、已完成不再保留旧 active", () => {
+  const left = startPaperSession(emptyShenlunPaperSessions(), PAPER, 1_000);
+  const right = startPaperSession(emptyShenlunPaperSessions(), PAPER, 2_000);
+  const merged = mergeShenlunPaperSessions(left, right);
+  assert.equal(merged.active[PAPER]?.startedAt, 2_000);
+
+  const completed = completePaperSession(merged, PAPER, 3_000);
+  const replayed = mergeShenlunPaperSessions(merged, completed);
+  assert.equal(replayed.active[PAPER], undefined);
+  assert.equal(replayed.completed[PAPER]?.completedAt, 3_000);
+  assert.deepEqual(
+    mergeShenlunPaperSessions(replayed, replayed),
+    replayed,
+  );
 });

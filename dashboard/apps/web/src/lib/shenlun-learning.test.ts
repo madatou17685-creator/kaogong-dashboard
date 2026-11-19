@@ -12,8 +12,10 @@ import {
   isShenlunReviewComplete,
   latestShenlunAttempt,
   listShenlunOrphanAttempts,
+  mergeShenlunProgress,
   parseShenlunProgress,
   pickShenlunNextAction,
+  readShenlunProgressResult,
   setShenlunDraft,
   setShenlunEssayReview,
   setShenlunPointReview,
@@ -801,4 +803,72 @@ test("orphan：同一 key 的多份旧稿只归一组并取最新时间", () => 
   assert.equal(orphans.length, 1);
   assert.equal(orphans[0]?.attemptCount, 2);
   assert.equal(orphans[0]?.latestSubmittedAt, 900);
+});
+
+test("读取结果区分空 / 坏 JSON / 版本不匹配", () => {
+  assert.equal(readShenlunProgressResult(null).status, "empty");
+  assert.equal(readShenlunProgressResult("{").status, "unreadable");
+  const mismatch = readShenlunProgressResult(
+    JSON.stringify({ schemaVersion: 2, attempts: {} }),
+  );
+  assert.equal(mismatch.status, "version-mismatch");
+  assert.equal(mismatch.rawSchemaVersion, 2);
+  const ok = readShenlunProgressResult(
+    JSON.stringify({ schemaVersion: 1, drafts: {}, attempts: {} }),
+  );
+  assert.equal(ok.status, "ok");
+});
+
+test("合并两份进度：attempt 并集、draft 取新、幂等", () => {
+  const left: ShenlunProgressV1 = {
+    schemaVersion: 1,
+    drafts: { [Q1]: { text: "TEST left", updatedAt: 100 } },
+    attempts: {
+      [Q1]: [attempt({ attemptId: "TEST-a1", submittedAt: 2_000 })],
+    },
+  };
+  const right: ShenlunProgressV1 = {
+    schemaVersion: 1,
+    drafts: { [Q1]: { text: "TEST right", updatedAt: 200 } },
+    attempts: {
+      [Q1]: [attempt({ attemptId: "TEST-a2", submittedAt: 4_000 })],
+    },
+  };
+  const merged = mergeShenlunProgress(left, right);
+  assert.equal(merged.drafts[Q1]?.text, "TEST right");
+  assert.deepEqual(
+    merged.attempts[Q1]?.map((item) => item.attemptId),
+    ["TEST-a1", "TEST-a2"],
+  );
+  assert.deepEqual(mergeShenlunProgress(left, right), merged);
+  assert.deepEqual(mergeShenlunProgress(merged, merged), merged);
+});
+
+test("合并同一 attempt：逐点 review 取 updatedAt 新者", () => {
+  const left = attempt({
+    attemptId: "TEST-a1",
+    submittedAt: 2_000,
+    reviews: { "TEST-q1-p1": review("partial", 3_000) },
+  });
+  const right = attempt({
+    attemptId: "TEST-a1",
+    submittedAt: 2_000,
+    reviews: { "TEST-q1-p1": review("covered", 4_000) },
+    reviewCompletedAt: 4_000,
+  });
+  const merged = mergeShenlunProgress(
+    {
+      schemaVersion: 1,
+      drafts: {},
+      attempts: { [Q1]: [left] },
+    },
+    {
+      schemaVersion: 1,
+      drafts: {},
+      attempts: { [Q1]: [right] },
+    },
+  );
+  assert.equal(merged.attempts[Q1]?.length, 1);
+  assert.equal(merged.attempts[Q1]?.[0]?.reviews["TEST-q1-p1"]?.status, "covered");
+  assert.equal(merged.attempts[Q1]?.[0]?.reviewCompletedAt, 4_000);
 });
