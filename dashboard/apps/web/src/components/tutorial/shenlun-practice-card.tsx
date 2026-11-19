@@ -35,6 +35,10 @@ import {
   resolveShenlunPointEvidence,
   splitShenlunAnswerSentences,
 } from "@/lib/shenlun-evidence";
+import {
+  clearShenlunDraftHandoff,
+  readShenlunDraftHandoff,
+} from "@/lib/shenlun-draft-handoff";
 import { formatTutorialTime } from "@/lib/tutorial-learning";
 import {
   resolveShenlunAnswerLayout,
@@ -1407,6 +1411,9 @@ export function ShenlunPracticeCard({
   const [targetPointIds, setTargetPointIds] = useState<string[]>([]);
   const [basedOnAttemptId, setBasedOnAttemptId] = useState<string | null>(null);
   const [discardConfirm, setDiscardConfirm] = useState(false);
+  const [handoffNotice, setHandoffNotice] = useState<
+    "applied" | "existing-draft" | null
+  >(null);
   const textareaRef = useRef<HTMLTextAreaElement | null>(null);
   const startedAtRef = useRef(0);
   const initializedRef = useRef<string | null>(null);
@@ -1514,14 +1521,39 @@ export function ShenlunPracticeCard({
     initializedRef.current = questionKey;
     const restoredDraft = progress.drafts[questionKey];
     const restoredLatest = latestShenlunAttempt(progress, questionKey);
+    const handoff = blocked ? null : readShenlunDraftHandoff(questionKey);
     if (restoredDraft) {
+      if (handoff) {
+        // 用户已有草稿：绝不覆盖；消费掉 handoff，只提示。
+        clearShenlunDraftHandoff();
+        setHandoffNotice("existing-draft");
+      } else {
+        setHandoffNotice(null);
+      }
       setText(restoredDraft.text);
       setAttemptMode(restoredDraft.mode ?? "initial");
       setTargetPointIds(restoredDraft.targetPointIds ?? []);
       setBasedOnAttemptId(restoredDraft.basedOnAttemptId ?? null);
       startedAtRef.current = restoredDraft.startedAt ?? 0;
       setWritingStage("write");
+    } else if (handoff) {
+      clearShenlunDraftHandoff();
+      const startedAt = Date.now();
+      setText(handoff.text);
+      setAttemptMode("initial");
+      setTargetPointIds([]);
+      setBasedOnAttemptId(null);
+      startedAtRef.current = startedAt;
+      setWritingStage("write");
+      setDraft(handoff.text, {
+        startedAt,
+        mode: "initial",
+        targetPointIds: [],
+        basedOnAttemptId: null,
+      });
+      setHandoffNotice("applied");
     } else {
+      setHandoffNotice(null);
       setText("");
       setAttemptMode("initial");
       setTargetPointIds([]);
@@ -1531,7 +1563,7 @@ export function ShenlunPracticeCard({
     }
     setActiveReferenceId(block.references[0]?.referenceId ?? null);
     setNow(Date.now());
-  }, [block.references, progress, questionKey, ready]);
+  }, [block.references, blocked, progress, questionKey, ready, setDraft]);
 
   useEffect(() => {
     if (!ready) return;
@@ -1965,6 +1997,18 @@ export function ShenlunPracticeCard({
               </button>
             </div>
           </div>
+
+          {handoffNotice ? (
+            <div
+              role="status"
+              data-shenlun-handoff-notice={handoffNotice}
+              className="rounded-md border border-accent/30 bg-accent/5 px-2 py-1.5 text-xs leading-5 text-muted"
+            >
+              {handoffNotice === "applied"
+                ? "已从方法工作台填入草稿，尚未提交；请确认内容后自行提交。"
+                : "本题已有草稿，未自动填入工作台草稿；如需替换，请先清空当前草稿。"}
+            </div>
+          ) : null}
 
           <textarea
             ref={textareaRef}

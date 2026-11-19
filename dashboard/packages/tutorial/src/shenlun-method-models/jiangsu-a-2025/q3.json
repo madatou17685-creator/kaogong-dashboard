@@ -1,0 +1,462 @@
+{
+  "schemaVersion": 1,
+  "methodVersion": "2026-11-19.1",
+  "questionKey": "jiangsu-a-2025/q3",
+  "questionType": "公文写作",
+  "audit": {
+    "chunks": [
+      {
+        "text": "请就",
+        "role": "requirement",
+        "note": "「请就」说明要围绕材料事实写作，不是自由评论。"
+      },
+      {
+        "text": "“给定资料6”",
+        "role": "scope",
+        "note": "范围只有资料 6；不要扩散到其他资料。"
+      },
+      {
+        "text": "中“扬州市第三届大运河青年文创产业合作大会”的举行",
+        "role": "noun",
+        "note": "报道对象是这一届大会的举行，不是泛写大运河文化。"
+      },
+      {
+        "text": "，写一则简讯",
+        "role": "verb",
+        "note": "文种是简讯（消息）：标题＋导语＋主体＋结尾，倒金字塔，不写称谓和结束语。"
+      },
+      {
+        "text": "。（20分）",
+        "role": "score",
+        "note": "20 分、350 字左右；按 5 个采分点准备，格式与导语单列一点。"
+      }
+    ],
+    "expected": {
+      "questionType": "公文写作",
+      "object": "扬州市第三届大运河青年文创产业合作大会简讯（标题＋导语＋三亮点＋意义）",
+      "scopeMaterialIds": ["m6"],
+      "answerForm": "official-doc",
+      "sentenceRange": [4, 7],
+      "pointCountRange": [4, 5]
+    },
+    "traps": [
+      "写成会议通知、讲话稿或总结，带称谓、分条总结和「谢谢大家」。",
+      "漏标题，或导语缺时间、地点、事件、与会人员。",
+      "三个亮点只写一个，或把工作坊的高校名单、场景清单全抄进去。",
+      "大段抄运河历史，挤掉大会本身的事实。",
+      "结尾没有意义，或意义空喊口号、不落回产业与人才。"
+    ]
+  },
+  "candidates": [
+    {
+      "candidateId": "c-f-1",
+      "materialId": "m6",
+      "paragraphId": "m6-p1",
+      "quote": "2024年5月28日上午，扬州市第三届大运河青年文创产业合作大会在扬州广陵公共文化中心举行",
+      "role": "measure",
+      "pointId": "q3-p1",
+      "trap": null,
+      "note": "导语的核心事实：时间、地点、事件齐全。"
+    },
+    {
+      "candidateId": "c-f-2",
+      "materialId": "m6",
+      "paragraphId": "m6-p1",
+      "quote": "来自扬州市青商会的青年创客，以及相关院校、企业、产业基金的嘉宾们相聚在京杭大运河畔共谋发展",
+      "role": "measure",
+      "pointId": "q3-p1",
+      "trap": null,
+      "note": "与会人员：青年创客＋院校、企业、产业基金嘉宾。"
+    },
+    {
+      "candidateId": "c-f-t1",
+      "materialId": "m6",
+      "paragraphId": "m6-p2",
+      "quote": "这条世界上里程最长、工程最大、历史最悠久的人工运河",
+      "role": "background",
+      "pointId": null,
+      "trap": "background",
+      "note": "运河地位描写，简讯导语不必展开。"
+    },
+    {
+      "candidateId": "c-f-t2",
+      "materialId": "m6",
+      "paragraphId": "m6-p2",
+      "quote": "京津、燕赵、齐鲁、中原、淮扬、吴越文化在大运河沿线区域争奇斗艳",
+      "role": "background",
+      "pointId": null,
+      "trap": "out-of-scope",
+      "note": "沿线文化概述与本届大会无直接关系，写进 350 字会挤掉亮点。"
+    },
+    {
+      "candidateId": "c-p-1",
+      "materialId": "m6",
+      "paragraphId": "m6-p3",
+      "quote": "发布了大运河青澜文创湾知识产权（版权）服务平台",
+      "role": "measure",
+      "pointId": "q3-p2",
+      "trap": null,
+      "note": "亮点一的事实：发布版权服务平台。"
+    },
+    {
+      "candidateId": "c-p-2",
+      "materialId": "m6",
+      "paragraphId": "m6-p3",
+      "quote": "大运河青澜文创湾知识产权（版权）服务平台致力于保护创作者的权益，激发他们的创作热情，推动文创产业的持续创新",
+      "role": "effect",
+      "pointId": "q3-p2",
+      "trap": null,
+      "note": "平台的意义：保护权益、激发热情、推动创新。"
+    },
+    {
+      "candidateId": "c-p-3",
+      "materialId": "m6",
+      "paragraphId": "m6-p3",
+      "quote": "随着越来越多的青年人才投身于文创产业，他们带来了新鲜的思想和创意，但同时也面临着知识产权保护的难题",
+      "role": "problem",
+      "pointId": "q3-p2",
+      "trap": null,
+      "note": "平台出台的问题背景；可一句带过，不展开。"
+    },
+    {
+      "candidateId": "c-e-1",
+      "materialId": "m6",
+      "paragraphId": "m6-p3",
+      "quote": "扬州市大运河青年文创展厅授牌仪式同时顺利举行",
+      "role": "measure",
+      "pointId": "q3-p3",
+      "trap": null,
+      "note": "亮点二的事实：文创展厅授牌。"
+    },
+    {
+      "candidateId": "c-e-2",
+      "materialId": "m6",
+      "paragraphId": "m6-p3",
+      "quote": "通过产学研的深度融合，为扬州经济发展注入新的活力",
+      "role": "meaning",
+      "pointId": "q3-p3",
+      "trap": null,
+      "note": "展厅授牌的意义：产学研融合、为经济注入活力。"
+    },
+    {
+      "candidateId": "c-w-1",
+      "materialId": "m6",
+      "paragraphId": "m6-p4",
+      "quote": "“行走扬州城：文创产品设计与体验研究生工作坊”在合作大会现场启动",
+      "role": "measure",
+      "pointId": "q3-p4",
+      "trap": null,
+      "note": "亮点三的事实：研究生工作坊启动。"
+    },
+    {
+      "candidateId": "c-w-2",
+      "materialId": "m6",
+      "paragraphId": "m6-p4",
+      "quote": "该项目系广陵区与南京艺术学院、武汉理工大学、广州美术学院、北京师范大学、扬州大学联合实施",
+      "role": "measure",
+      "pointId": "q3-p4",
+      "trap": null,
+      "note": "工作坊的实施主体：广陵区＋5 所高校；可压成「多所高校联合」。"
+    },
+    {
+      "candidateId": "c-w-3",
+      "materialId": "m6",
+      "paragraphId": "m6-p4",
+      "quote": "将集结不同学科背景、不同专业领域的学生设计实践",
+      "role": "measure",
+      "pointId": "q3-p4",
+      "trap": null,
+      "note": "工作坊的组织方式：跨学科学生设计实践。"
+    },
+    {
+      "candidateId": "c-w-4",
+      "materialId": "m6",
+      "paragraphId": "m6-p4",
+      "quote": "聚焦文旅、交通、健康医疗、智慧服务、社区邻里、低碳产业等场景塑造",
+      "role": "measure",
+      "pointId": "q3-p4",
+      "trap": null,
+      "note": "工作坊的场景清单；写两三个即可，不要全抄。"
+    },
+    {
+      "candidateId": "c-w-5",
+      "materialId": "m6",
+      "paragraphId": "m6-p4",
+      "quote": "共同探讨用户体验设计的创新方法和实践路径",
+      "role": "meaning",
+      "pointId": "q3-p4",
+      "trap": null,
+      "note": "工作坊的目的：探讨用户体验设计的创新路径。"
+    },
+    {
+      "candidateId": "c-w-t1",
+      "materialId": "m6",
+      "paragraphId": "m6-p4",
+      "quote": "启动仪式上，广陵区团委负责人介绍了设立工作坊的初衷和功能",
+      "role": "measure",
+      "pointId": null,
+      "trap": "process",
+      "note": "启动仪式流程，不是亮点本身。"
+    },
+    {
+      "candidateId": "c-w-t2",
+      "materialId": "m6",
+      "paragraphId": "m6-p4",
+      "quote": "高校代表和研究生代表做了发言，在热烈的掌声中，双方代表共同为工作坊揭牌",
+      "role": "measure",
+      "pointId": null,
+      "trap": "process",
+      "note": "发言、掌声、揭牌是仪式细节；简讯只需写「启动/揭牌」。"
+    },
+    {
+      "candidateId": "c-b-1",
+      "materialId": "m6",
+      "paragraphId": "m6-p2",
+      "quote": "10年前，中国大运河入选世界文化遗产名录",
+      "role": "background",
+      "pointId": "q3-p5",
+      "trap": null,
+      "note": "背景：大运河申遗成功 10 年；一句带过即可。"
+    },
+    {
+      "candidateId": "c-b-2",
+      "materialId": "m6",
+      "paragraphId": "m6-p2",
+      "quote": "大运河申遗成功10年来，文化力量转化为强大的发展能量",
+      "role": "meaning",
+      "pointId": "q3-p5",
+      "trap": null,
+      "note": "背景意义：文化力量转化为发展能量。"
+    },
+    {
+      "candidateId": "c-b-3",
+      "materialId": "m6",
+      "paragraphId": "m6-p3",
+      "quote": "扬州广陵区2021年开始打造“大运河青年文创”品牌，构建“运河青创”生态体系，打造青年文创集聚区，为青年文创企业在广陵发展提供政策支持和服务保障",
+      "role": "measure",
+      "pointId": "q3-p5",
+      "trap": null,
+      "note": "产业背景：2021 年起的品牌与生态体系；可压成一句。"
+    },
+    {
+      "candidateId": "c-b-4",
+      "materialId": "m6",
+      "paragraphId": "m6-p3",
+      "quote": "形成了产业集聚、协同发展的良好态势",
+      "role": "effect",
+      "pointId": "q3-p5",
+      "trap": null,
+      "note": "产业成效：集聚、协同发展。"
+    },
+    {
+      "candidateId": "c-b-5",
+      "materialId": "m6",
+      "paragraphId": "m6-p2",
+      "quote": "一幅自古繁华、于今尤甚的新时代《清明上河图》正徐徐展开",
+      "role": "meaning",
+      "pointId": "q3-p5",
+      "trap": null,
+      "note": "收束意象；可作结尾一句，但不要代替事实。"
+    },
+    {
+      "candidateId": "c-b-t1",
+      "materialId": "m6",
+      "paragraphId": "m6-p2",
+      "quote": "让世人再次领略中华文明的博大精深，感受中国人民的创新创造",
+      "role": "meaning",
+      "pointId": null,
+      "trap": "duplicate",
+      "note": "与「文化力量转化为发展能量」重复，且过于空泛，不必单写。"
+    },
+    {
+      "candidateId": "c-b-t2",
+      "materialId": "m6",
+      "paragraphId": "m6-p2",
+      "quote": "在发展经济上各展所长，在美美与共中优势互补",
+      "role": "background",
+      "pointId": null,
+      "trap": "background",
+      "note": "沿线区域协作的泛论，不是本届大会的产业意义。"
+    }
+  ],
+  "buckets": [
+    {
+      "bucketId": "b-format",
+      "label": "大会举行",
+      "labelSource": "material",
+      "rationale": "简讯第一段必须先交代时间、地点、事件、与会人员；标题另起一行，不加称谓。",
+      "candidateIds": ["c-f-1", "c-f-2"],
+      "order": 1,
+      "pointId": "q3-p1"
+    },
+    {
+      "bucketId": "b-copyright",
+      "label": "版权平台",
+      "labelSource": "material",
+      "rationale": "亮点一：版权服务平台发布；保护权益、激发热情、推动创新。",
+      "candidateIds": ["c-p-1", "c-p-2", "c-p-3"],
+      "order": 2,
+      "pointId": "q3-p2"
+    },
+    {
+      "bucketId": "b-hall",
+      "label": "展厅授牌",
+      "labelSource": "material",
+      "rationale": "亮点二：文创展厅授牌；产学研融合为经济注入活力。",
+      "candidateIds": ["c-e-1", "c-e-2"],
+      "order": 3,
+      "pointId": "q3-p3"
+    },
+    {
+      "bucketId": "b-workshop",
+      "label": "工作坊",
+      "labelSource": "material",
+      "rationale": "亮点三：研究生工作坊启动；多高校联合、跨学科、多场景，探讨用户体验设计。",
+      "candidateIds": ["c-w-1", "c-w-2", "c-w-3", "c-w-4", "c-w-5"],
+      "order": 4,
+      "pointId": "q3-p4"
+    },
+    {
+      "bucketId": "b-context",
+      "label": "产业集聚",
+      "labelSource": "material",
+      "rationale": "结尾背景与意义：大运河申遗 10 年、广陵 2021 年起的文创品牌与生态体系，形成产业集聚。",
+      "candidateIds": ["c-b-1", "c-b-2", "c-b-3", "c-b-4", "c-b-5"],
+      "order": 5,
+      "pointId": "q3-p5"
+    }
+  ],
+  "shapes": [
+    {
+      "version": "xiaoma",
+      "label": "小马哥结构（倒金字塔）",
+      "structure": "标题＋导语（时间/地点/事件/与会人员）；主体按「版权平台—展厅授牌—工作坊」三个亮点并列；结尾补 2021 年品牌背景、产业集聚与大会意义。",
+      "bucketOrder": ["b-format", "b-copyright", "b-hall", "b-workshop", "b-context"],
+      "sentencePattern": "运河畔聚青年创客 扬州共谋文创发展\n5月28日上午，扬州市第三届大运河青年文创产业合作大会在广陵公共文化中心举行。青年创客与院校、企业、产业基金嘉宾相聚京杭大运河畔，共谋文创产业发展。\n会上发布大运河青澜文创湾知识产权（版权）服务平台，保护创作者权益、激发创作热情；扬州市大运河青年文创展厅授牌，以产学研融合为经济发展注入新活力。\n同期启动“行走扬州城：文创产品设计与体验研究生工作坊”，由广陵区与多所高校联合实施，聚焦文旅、交通、健康医疗、智慧服务等场景，探讨用户体验设计的创新路径。\n自2021年起，广陵区打造“大运河青年文创”品牌，构建“运河青创”生态体系，形成产业集聚、协同发展态势。大会将进一步凝聚青年创意力量，推动运河文化创造性转化。",
+      "wordCount": 330,
+      "risk": "三个亮点并列容易写成流程清单；每个亮点都要带一句意义，否则只是会议记录。",
+      "bestFor": "材料按「导语—亮点—背景」排列，先保事实齐全、条理清楚时。"
+    },
+    {
+      "version": "bailu",
+      "label": "白鹭结构（通讯式简讯）",
+      "structure": "标题用对仗；导语带现场感；主体用「亮点接连落地」串三个亮点；结尾用申遗 10 周年与产业集聚收束，语言可稍有文采但不虚构。",
+      "bucketOrder": ["b-format", "b-copyright", "b-hall", "b-workshop", "b-context"],
+      "sentencePattern": "一河通南北 青春创未来\n5月28日上午，扬州市第三届大运河青年文创产业合作大会在广陵公共文化中心举行。青年创客与院校、企业、产业基金嘉宾相聚京杭大运河畔，共赴一场关于创意与传承的约定。\n会场内外，亮点接连落地：大运河青澜文创湾知识产权（版权）服务平台正式发布，为创作者权益撑起“保护伞”；扬州市大运河青年文创展厅授牌，让青年创意有了常设展示窗口；“行走扬州城：文创产品设计与体验研究生工作坊”同步启动，广陵区联合多所高校，聚焦文旅、交通、健康医疗、智慧服务等场景，探索用户体验设计新路径。\n今年是大运河申遗成功10周年，10年来文化力量不断转化为发展能量。广陵区自2021年打造“大运河青年文创”品牌以来，产业集聚、协同发展态势初显。此次大会以产学研深度融合为扬州经济注入新的活力。",
+      "wordCount": 340,
+      "risk": "通讯式语言容易加形容词和想象；简讯仍以事实为主，不能编造现场细节。",
+      "bestFor": "三个亮点都写到了、但答案像流水账，需要提升可读性时。"
+    }
+  ],
+  "referenceAnchors": [
+    {
+      "pointId": "q3-p1",
+      "referenceId": "q3-r1",
+      "quote": "2024年5月28日上午，扬州市第三届大运河青年文创产业合作大会在扬州广陵公共文化中心举行"
+    },
+    {
+      "pointId": "q3-p1",
+      "referenceId": "q3-r2",
+      "quote": "5月28日上午，扬州市第三届大运河青年文创产业合作大会在广陵公共文化中心举行"
+    },
+    {
+      "pointId": "q3-p2",
+      "referenceId": "q3-r1",
+      "quote": "发布了大运河青澜文创湾知识产权（版权）服务平台，旨在保护创作者权益，激发创作热情，推动文创产业持续创新"
+    },
+    {
+      "pointId": "q3-p2",
+      "referenceId": "q3-r2",
+      "quote": "会上发布大运河青澜文创湾知识产权（版权）服务平台，保护创作者权益、激发创作热情"
+    },
+    {
+      "pointId": "q3-p3",
+      "referenceId": "q3-r1",
+      "quote": "扬州市大运河青年文创展厅授牌仪式也顺利举行，通过产学研深度融合，为扬州经济注入新活力"
+    },
+    {
+      "pointId": "q3-p3",
+      "referenceId": "q3-r2",
+      "quote": "扬州市大运河青年文创展厅授牌，以产学研融合为经济发展注入新活力"
+    },
+    {
+      "pointId": "q3-p4",
+      "referenceId": "q3-r1",
+      "quote": "“行走扬州城：文创产品设计与体验研究生工作坊”项目揭牌"
+    },
+    {
+      "pointId": "q3-p4",
+      "referenceId": "q3-r2",
+      "quote": "同期启动“行走扬州城：文创产品设计与体验研究生工作坊”"
+    },
+    {
+      "pointId": "q3-p5",
+      "referenceId": "q3-r1",
+      "quote": "此次大会促进了扬州青年文创人才的交流与合作，一幅新时代的《清明上河图》正徐徐展开"
+    },
+    {
+      "pointId": "q3-p5",
+      "referenceId": "q3-r2",
+      "quote": "自2021年起，广陵区打造“大运河青年文创”品牌，构建“运河青创”生态体系，建设青年文创集聚区，提供政策支持和服务保障，形成产业集聚、协同发展态势"
+    }
+  ],
+  "checks": {
+    "summarySentence": "optional",
+    "leadingWordChars": [4, 8],
+    "maxSentenceChars": 80,
+    "formRequirement": "标题＋导语＋主体（三个亮点）＋意义/结尾；350字左右；消息文体，倒金字塔；不写称谓、分条总结和“谢谢大家”。",
+    "waterWords": [
+      "随着",
+      "近年来",
+      "不断",
+      "进一步",
+      "高度重视",
+      "众所周知",
+      "综上所述",
+      "由此可见"
+    ],
+    "formatChecklist": [
+      {
+        "label": "标题",
+        "keywords": ["胜利召开", "大会举行", "简讯", "举行"],
+        "required": true,
+        "note": "简讯要有标题；可对仗、可概括，但不要只写“简讯”两个字。"
+      },
+      {
+        "label": "导语要素",
+        "keywords": ["5月28日", "2024年5月28日", "上午"],
+        "required": true,
+        "note": "导语至少交代时间、地点、事件；与会人员能写则写。"
+      },
+      {
+        "label": "三个亮点",
+        "keywords": ["版权", "授牌", "工作坊"],
+        "required": true,
+        "note": "三个亮点是本题主体，缺一个就少一个采分点。"
+      },
+      {
+        "label": "意义/结尾",
+        "keywords": ["意义", "注入", "推动", "凝聚", "转化", "产业集聚"],
+        "required": true,
+        "note": "结尾要落回产业、人才或运河文化转化，不要空喊口号。"
+      },
+      {
+        "label": "与会人员",
+        "keywords": ["青年创客", "嘉宾", "院校", "企业", "产业基金"],
+        "required": false,
+        "note": "导语里带上与会人员，要素更齐全。"
+      }
+    ]
+  },
+  "commonTraps": [
+    "写成通知、讲话稿或总结，带称谓和结束语。",
+    "漏标题或导语要素。",
+    "三个亮点只写一个。",
+    "大段抄运河历史，挤掉大会事实。",
+    "结尾空喊口号，没有产业/人才落点。"
+  ],
+  "nextQuestions": [
+    "jiangsu-a-2026/q3",
+    "zhejiang-a-2026/q1"
+  ]
+}

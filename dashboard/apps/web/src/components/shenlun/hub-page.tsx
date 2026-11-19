@@ -31,6 +31,7 @@ import {
 import { useShenlunBankProgress } from "@/components/shenlun/use-shenlun-bank-progress";
 import { useShenlunPaperSessions } from "@/components/shenlun/use-shenlun-paper-session";
 import { useShenlunTargetPaper } from "@/components/shenlun/use-shenlun-target-paper";
+import { useShenlunWorkbenchCatalog } from "@/components/shenlun/use-shenlun-workbench-catalog";
 import { useTutorialLearning } from "@/components/tutorial/use-tutorial-learning";
 import { buildShenlunBankStats } from "@/lib/shenlun-bank-stats";
 import {
@@ -50,6 +51,7 @@ import {
 } from "@/lib/shenlun-province";
 import { selectShenlunCurrentPaperId } from "@/lib/shenlun-target-paper";
 import { buildShenlunMethodProgress } from "@/lib/shenlun-method-progress";
+import { summarizeShenlunWorkbenchProgress } from "@/lib/shenlun-workbench-catalog";
 import { buildHubMethodSummary } from "@/lib/shenlun-hub-view";
 import { filterShenlunHubErrorsByPaper } from "@/lib/shenlun-hub-storage";
 import { SHENLUN_BANK_BUILD_COMMAND } from "@/lib/shenlun-bank-command";
@@ -117,12 +119,18 @@ export function ShenlunHubPage({
   province,
   provinceOptions,
   methodCatalog,
+  workbenchModels,
 }: {
   manifest: ShenlunBankManifest | null;
   error: string | null;
   province: ShenlunBankProvince;
   provinceOptions: readonly ShenlunProvinceSwitchOption[];
   methodCatalog: TutorialLearningCatalog | null;
+  workbenchModels: readonly {
+    questionKey: string;
+    paperId: string;
+    methodVersion: string;
+  }[];
 }) {
   const provinceGuide = getShenlunProvinceGuide(province);
   const essayCount = shenlunEssayDrillsByProvince(province).length;
@@ -145,6 +153,23 @@ export function ShenlunHubPage({
         ? buildShenlunBankStats(manifest, progress, sessions)
         : null,
     [manifest, progress, sessions],
+  );
+
+  const workbenchProgressState = useShenlunWorkbenchCatalog();
+  const provinceWorkbenchModels = useMemo(
+    () =>
+      workbenchModels.filter((model) =>
+        model.paperId.startsWith(province),
+      ),
+    [province, workbenchModels],
+  );
+  const workbenchSummary = useMemo(
+    () =>
+      summarizeShenlunWorkbenchProgress(
+        provinceWorkbenchModels,
+        workbenchProgressState.store,
+      ),
+    [provinceWorkbenchModels, workbenchProgressState.store],
   );
 
   const filteredMethodCatalog = useMemo(
@@ -388,7 +413,8 @@ export function ShenlunHubPage({
     methodProgress.read.done === 0 &&
     methodProgress.selfTest.answered === 0 &&
     methodProgress.guided.completed === 0 &&
-    methodProgress.guided.inProgress === 0;
+    methodProgress.guided.inProgress === 0 &&
+    workbenchSummary.touched === 0;
 
   const weakTop = useMemo(() => {
     if (!manifest || !stats) return [];
@@ -424,6 +450,21 @@ export function ShenlunHubPage({
             >
               方法 {methodTutorial?.totalPages ?? 17} 节
             </Link>
+            {workbenchSummary.total > 0 ? (
+              <Link
+                href="/shenlun/workbench"
+                prefetch={false}
+                data-shenlun-workbench-link
+                data-shenlun-workbench-ready={
+                  workbenchProgressState.ready ? "true" : "false"
+                }
+                data-shenlun-workbench-touched={workbenchSummary.touched}
+                title="小题方法工作台：按五阶段练习，只计完成，不计分"
+                className="tap-control inline-flex items-center text-muted transition-colors hover:text-ink"
+              >
+                工作台 {workbenchSummary.completed}/{workbenchSummary.total}
+              </Link>
+            ) : null}
             <Link
               href={buildProvinceHref("/shenlun/papers", province)}
               prefetch={false}
@@ -469,7 +510,7 @@ export function ShenlunHubPage({
   const provinceProvenance = manifest.provenance?.[province] ?? null;
 
   return (
-    <div className="space-y-6">
+    <div className={isZero ? "space-y-3" : "space-y-4"}>
       {header}
       <ShenlunProvinceSwitch province={province} options={provinceOptions} />
 
@@ -913,7 +954,21 @@ export function ShenlunHubPage({
         </div>
       </div>
 
-      <ShenlunBackupPanel compact />
+      {isZero ? (
+        <details
+          data-shenlun-backup-panel
+          className="rounded-card border border-line bg-surface px-3 py-2"
+        >
+          <summary className="cursor-pointer select-none text-2xs text-muted hover:text-ink">
+            本机数据备份 / 导入导出
+          </summary>
+          <div className="mt-2">
+            <ShenlunBackupPanel compact />
+          </div>
+        </details>
+      ) : (
+        <ShenlunBackupPanel compact />
+      )}
 
       <footer className="flex flex-wrap items-center gap-x-4 gap-y-2 border-t border-line pt-4 text-2xs text-subtle">
         <ClipboardList className="size-3.5" aria-hidden />

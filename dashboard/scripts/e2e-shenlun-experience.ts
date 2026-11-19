@@ -1824,6 +1824,9 @@ async function main(): Promise<void> {
           10_000,
         ),
       );
+      // 等客户端 hydration：卡片和年份按钮在 SSR 里已存在，
+      // 但 onClick 还没挂上时点击会静默丢失。
+      await sleep(600);
       check(
         step,
         "6 张江苏 A 真题卡",

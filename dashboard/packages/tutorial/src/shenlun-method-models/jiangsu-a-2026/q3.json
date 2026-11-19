@@ -1,0 +1,418 @@
+{
+  "schemaVersion": 1,
+  "methodVersion": "2026-11-19.2",
+  "questionKey": "jiangsu-a-2026/q3",
+  "questionType": "公文写作",
+  "audit": {
+    "chunks": [
+      {
+        "text": "假如你是",
+        "role": "requirement",
+        "note": "先看身份：你是市监局办公室工作人员小颜，不是教授本人。"
+      },
+      {
+        "text": "“材料6”",
+        "role": "scope",
+        "note": "范围只有材料 6；总结必须来自这场讲座。"
+      },
+      {
+        "text": "中N市市场监督管理局办公室的工作人员小颜",
+        "role": "requirement",
+        "note": "身份决定口吻：代表主办方作总结，语气正式、简洁。"
+      },
+      {
+        "text": "，你将在李教授的讲座最后进行简要总结",
+        "role": "noun",
+        "note": "任务是“讲座最后的简要总结”，不是新闻稿、不是主持词。"
+      },
+      {
+        "text": "，请拟写相关内容",
+        "role": "verb",
+        "note": "动词是“拟写”，文种是总结/发言；要有标题、称谓、分条、结束语。"
+      },
+      {
+        "text": "。（20分）",
+        "role": "score",
+        "note": "20 分、350 字左右；按 5 个采分点准备，格式单列一点。"
+      }
+    ],
+    "expected": {
+      "questionType": "公文写作",
+      "object": "李教授讲座的简要总结（标题+称谓+分条总结+结束语）",
+      "scopeMaterialIds": ["m6"],
+      "answerForm": "official-doc",
+      "sentenceRange": [4, 7],
+      "pointCountRange": [4, 5]
+    },
+    "traps": [
+      "写成新闻稿/简讯，没有称谓和总结口吻。",
+      "只复述讲座内容，没有“总结”的判断和要求。",
+      "漏标题、称谓或结束语。",
+      "三条内容与讲座材料对不上。",
+      "字数明显超过 350 字。"
+    ]
+  },
+  "candidates": [
+    {
+      "candidateId": "c-js-h-1",
+      "materialId": "m6",
+      "paragraphId": "m6-p2",
+      "quote": "通过展示秦朝“书同文、车同轨、统一度量衡”的珍贵文物图片",
+      "role": "measure",
+      "pointId": "q3-p2",
+      "trap": null,
+      "note": "历史回顾的起点：秦朝统一标准。"
+    },
+    {
+      "candidateId": "c-js-h-2",
+      "materialId": "m6",
+      "paragraphId": "m6-p2",
+      "quote": "系统梳理了中国三千年标准化发展脉络",
+      "role": "meaning",
+      "pointId": "q3-p2",
+      "trap": null,
+      "note": "历史回顾的总起句，适合做总结的第一条。"
+    },
+    {
+      "candidateId": "c-js-r-1",
+      "materialId": "m6",
+      "paragraphId": "m6-p3",
+      "quote": "重点介绍国际标准化组织（ISO）、国际电工委员会（IEC）、国际电信联盟（ITU）三大国际标准化组织的运作机制与核心职能",
+      "role": "measure",
+      "pointId": "q3-p3",
+      "trap": null,
+      "note": "作用阐释的第一层：三大国际组织。"
+    },
+    {
+      "candidateId": "c-js-r-2",
+      "materialId": "m6",
+      "paragraphId": "m6-p3",
+      "quote": "明确各类机构是衔接技术、市场与全球治理的重要桥梁",
+      "role": "meaning",
+      "pointId": "q3-p3",
+      "trap": null,
+      "note": "标准作用的定性句，适合做第二条的落点。"
+    },
+    {
+      "candidateId": "c-js-r-3",
+      "materialId": "m6",
+      "paragraphId": "m6-p3",
+      "quote": "以及国家标准化管理委员会、中国标准化研究院等国内机构",
+      "role": "measure",
+      "pointId": "q3-p3",
+      "trap": null,
+      "note": "国内机构也是作用阐释的一部分。"
+    },
+    {
+      "candidateId": "c-js-j-1",
+      "materialId": "m6",
+      "paragraphId": "m6-p4",
+      "quote": "列举了南京市政务服务标准化试点、苏州市智能制造标准应用、无锡市物联网产业标准体系、徐州市工程机械标准创新基地等典型案例",
+      "role": "measure",
+      "pointId": "q3-p4",
+      "trap": null,
+      "note": "江苏实践的具体案例；总结里压缩成一句即可。"
+    },
+    {
+      "candidateId": "c-js-j-2",
+      "materialId": "m6",
+      "paragraphId": "m6-p4",
+      "quote": "直观展现标准化建设对江苏高质量发展的赋能作用",
+      "role": "meaning",
+      "pointId": "q3-p4",
+      "trap": null,
+      "note": "江苏案例的落点：标准赋能高质量发展。"
+    },
+    {
+      "candidateId": "c-js-c-1",
+      "materialId": "m6",
+      "paragraphId": "m6-p5",
+      "quote": "讲座尾声设置互动答疑环节",
+      "role": "measure",
+      "pointId": "q3-p5",
+      "trap": null,
+      "note": "收束要呼应现场互动。"
+    },
+    {
+      "candidateId": "c-js-c-2",
+      "materialId": "m6",
+      "paragraphId": "m6-p5",
+      "quote": "李教授逐一细致解答、精准答疑",
+      "role": "measure",
+      "pointId": "q3-p5",
+      "trap": null,
+      "note": "答疑的具体表现，适合放在结尾前。"
+    },
+    {
+      "candidateId": "c-js-c-3",
+      "materialId": "m6",
+      "paragraphId": "m6-p5",
+      "quote": "现场交流热烈、掌声不断",
+      "role": "effect",
+      "pointId": "q3-p5",
+      "trap": null,
+      "note": "现场效果，可写进收束，但不要单独成段。"
+    },
+    {
+      "candidateId": "c-js-t-1",
+      "materialId": "m6",
+      "paragraphId": "m6-p1",
+      "quote": "为深入推进质量强市战略落地",
+      "role": "background",
+      "pointId": null,
+      "trap": "background",
+      "note": "活动目的背景；总结里可一句带过，不要展开。"
+    },
+    {
+      "candidateId": "c-js-t-2",
+      "materialId": "m6",
+      "paragraphId": "m6-p1",
+      "quote": "本次讲座吸引了全市企事业单位、科研院所、高校共计200余名代表到场参与",
+      "role": "background",
+      "pointId": null,
+      "trap": "background",
+      "note": "到场人数是背景，不是总结重点。"
+    },
+    {
+      "candidateId": "c-js-t-3",
+      "materialId": "m6",
+      "paragraphId": "m6-p2",
+      "quote": "以文物史料为切入点",
+      "role": "measure",
+      "pointId": null,
+      "trap": "process",
+      "note": "讲解方式的过程细节，不是历史内容本身。"
+    },
+    {
+      "candidateId": "c-js-t-4",
+      "materialId": "m6",
+      "paragraphId": "m6-p2",
+      "quote": "随后依次讲解汉代铜权、唐代营造尺、宋代活字印刷、明清官窑瓷器规格等历代标准化成果",
+      "role": "measure",
+      "pointId": null,
+      "trap": "process",
+      "note": "具体文物清单；总结里用“秦到明清”概括即可。"
+    },
+    {
+      "candidateId": "c-js-t-5",
+      "materialId": "m6",
+      "paragraphId": "m6-p3",
+      "quote": "同时，李教授详细阐释了全球标准化体系的核心架构与职能分工",
+      "role": "measure",
+      "pointId": null,
+      "trap": "process",
+      "note": "过渡句，不是作用本身。"
+    },
+    {
+      "candidateId": "c-js-t-6",
+      "materialId": "m6",
+      "paragraphId": "m6-p4",
+      "quote": "结合地方发展实际",
+      "role": "measure",
+      "pointId": null,
+      "trap": "process",
+      "note": "过渡句，删掉不影响总结。"
+    },
+    {
+      "candidateId": "c-js-t-7",
+      "materialId": "m6",
+      "paragraphId": "m6-p5",
+      "quote": "现场听众结合工作实际，围绕江苏标准化服务中小企业发展、基层市场监管部门推动标准落地实施等热点问题积极提问",
+      "role": "measure",
+      "pointId": null,
+      "trap": "process",
+      "note": "提问内容的过程细节；总结写“逐一答疑”即可。"
+    }
+  ],
+  "buckets": [
+    {
+      "bucketId": "b-js-format",
+      "label": "格式：标题＋称谓＋分条总结＋结束语",
+      "labelSource": "derived",
+      "rationale": "公文格式单列一组，不从材料选句；在成句阶段写标题、称谓、分条和结束语。",
+      "candidateIds": [],
+      "order": 1,
+      "pointId": "q3-p1"
+    },
+    {
+      "bucketId": "b-js-history",
+      "label": "回顾历史",
+      "labelSource": "material",
+      "rationale": "第一条：秦朝统一标准到明清，三千年标准化脉络；用“回顾—阐释—介绍”的递进，不要逐件文物罗列。",
+      "candidateIds": ["c-js-h-1", "c-js-h-2"],
+      "order": 2,
+      "pointId": "q3-p2"
+    },
+    {
+      "bucketId": "b-js-role",
+      "label": "阐释作用",
+      "labelSource": "material",
+      "rationale": "第二条：三大国际组织 + 国内机构，落到“标准是衔接技术、市场与全球治理的桥梁”。",
+      "candidateIds": ["c-js-r-1", "c-js-r-2", "c-js-r-3"],
+      "order": 3,
+      "pointId": "q3-p3"
+    },
+    {
+      "bucketId": "b-js-jiangsu",
+      "label": "介绍江苏",
+      "labelSource": "material",
+      "rationale": "第三条：南京/苏州/无锡/徐州四个案例，压缩成一句，落到“标准赋能高质量发展”。",
+      "candidateIds": ["c-js-j-1", "c-js-j-2"],
+      "order": 4,
+      "pointId": "q3-p4"
+    },
+    {
+      "bucketId": "b-js-close",
+      "label": "收束：致谢＋互动",
+      "labelSource": "material",
+      "rationale": "结尾：呼应答疑互动，致谢，并提出“学标准、用标准、建标准”的希望。",
+      "candidateIds": ["c-js-c-1", "c-js-c-2", "c-js-c-3"],
+      "order": 5,
+      "pointId": "q3-p5"
+    }
+  ],
+  "shapes": [
+    {
+      "version": "xiaoma",
+      "label": "小马哥结构（复述式）",
+      "structure": "标题＋称谓；一、回顾历史；二、阐释作用；三、介绍江苏；结尾：答疑互动＋号召；谢谢大家。",
+      "bucketOrder": [
+        "b-js-format",
+        "b-js-history",
+        "b-js-role",
+        "b-js-jiangsu",
+        "b-js-close"
+      ],
+      "sentencePattern": "在“……专题讲座上的总结\n各位领导、各位来宾、同志们：\n刚才，李教授……。下面我作简要总结。\n一、讲座回顾了……。\n二、讲座阐释了……。\n三、讲座介绍了……。\n李教授还……。希望大家……。谢谢大家！",
+      "wordCount": 359,
+      "risk": "复述式稳，但容易写成流水账；三条要按“回顾—阐释—介绍”递进，不要逐句抄讲座。",
+      "bestFor": "怕漏内容、需要稳妥公文格式时。"
+    },
+    {
+      "version": "bailu",
+      "label": "白鹭结构（转化式）",
+      "structure": "标题＋称谓；一是看清来路；二是认清格局；三是找准落点；下一步：学标准/用标准/建标准；再次感谢。",
+      "bucketOrder": [
+        "b-js-format",
+        "b-js-history",
+        "b-js-role",
+        "b-js-jiangsu",
+        "b-js-close"
+      ],
+      "sentencePattern": "在“……专题讲座上的总结\n各位领导、各位来宾、同志们：\n感谢李教授的精彩讲授。今天的讲座，让我们对标准化有了更系统的认识。\n一是看清来路。……\n二是认清格局。……\n三是找准落点。……\n下一步，希望大家……。再次感谢李教授！",
+      "wordCount": 317,
+      "risk": "转化式有高度，但容易脱离讲座内容；每一点都要有材料事实。",
+      "bestFor": "不想写成流水账、需要把讲座转成“启示+要求”时。"
+    }
+  ],
+  "referenceAnchors": [
+    {
+      "pointId": "q3-p1",
+      "referenceId": "q3-r2",
+      "quote": "各位领导、各位来宾、同志们："
+    },
+    {
+      "pointId": "q3-p1",
+      "referenceId": "q3-r3",
+      "quote": "各位领导、各位来宾、同志们："
+    },
+    {
+      "pointId": "q3-p2",
+      "referenceId": "q3-r2",
+      "quote": "一、讲座回顾了标准化历史。从秦朝“书同文、车同轨、统一度量衡”，到汉铜权、唐营造尺、宋活字印刷、明清官窑规格，系统展现了我国三千年的标准化积淀与历史智慧"
+    },
+    {
+      "pointId": "q3-p2",
+      "referenceId": "q3-r3",
+      "quote": "一是看清来路。从秦制“书同文、车同轨、统一度量衡”，到汉铜权、唐营造尺、宋活字印刷、明清官窑规制，三千年标准化积淀，是我们最深厚的历史智慧"
+    },
+    {
+      "pointId": "q3-p3",
+      "referenceId": "q3-r2",
+      "quote": "二、讲座阐释了标准化体系。介绍了ISO、IEC、ITU三大国际组织的运作机制，以及国家标准化管理委员会等在标准制定、实施、监管中的作用，明确标准是衔接技术、市场与全球治理的桥梁"
+    },
+    {
+      "pointId": "q3-p3",
+      "referenceId": "q3-r3",
+      "quote": "二是认清格局。ISO、IEC、ITU三大国际组织与国家标准化管理委员会、中国标准化研究院各司其职，标准正是衔接技术、市场与全球治理的桥梁"
+    },
+    {
+      "pointId": "q3-p4",
+      "referenceId": "q3-r2",
+      "quote": "三、讲座介绍了江苏实践。南京政务服务、苏州智能制造、无锡物联网、徐州工程机械等标准化成果，直观展现了标准对高质量发展的赋能作用"
+    },
+    {
+      "pointId": "q3-p4",
+      "referenceId": "q3-r3",
+      "quote": "三是找准落点。南京政务服务、苏州智能制造、无锡物联网、徐州工程机械的标准化实践，证明标准就是高质量发展的硬支撑"
+    },
+    {
+      "pointId": "q3-p5",
+      "referenceId": "q3-r2",
+      "quote": "李教授还就标准化服务中小企业、推动标准落地等问题逐一答疑。希望大家以此次讲座为契机，学标准、用标准、建标准，为质量强市建设贡献力量。谢谢大家！"
+    },
+    {
+      "pointId": "q3-p5",
+      "referenceId": "q3-r3",
+      "quote": "下一步，希望大家把所学转化为所用：立足岗位学标准、用标准、建标准，让标准真正服务企业、赋能产业。再次感谢李教授！"
+    }
+  ],
+  "checks": {
+    "summarySentence": "optional",
+    "leadingWordChars": [4, 8],
+    "maxSentenceChars": 80,
+    "formRequirement": "标题＋称谓＋分条总结＋结束语；350字左右；标题可自拟但要像总结。",
+    "waterWords": [
+      "随着",
+      "近年来",
+      "不断",
+      "进一步",
+      "高度重视",
+      "众所周知",
+      "综上所述",
+      "由此可见"
+    ],
+    "formatChecklist": [
+      {
+        "label": "标题",
+        "keywords": ["专题讲座上的总结", "讲座上的总结", "讲座总结"],
+        "required": true,
+        "note": "标题要像总结，不要只写“总结”两个字。"
+      },
+      {
+        "label": "称谓",
+        "keywords": ["各位领导", "各位来宾", "同志们", "大家好"],
+        "required": true
+      },
+      {
+        "label": "分条总结",
+        "keywords": ["一、", "一是", "第一", "1."],
+        "required": true,
+        "note": "三条最好按“回顾—阐释—介绍”递进。"
+      },
+      {
+        "label": "结束语",
+        "keywords": ["谢谢大家", "谢谢", "以上", "感谢"],
+        "required": true
+      },
+      {
+        "label": "呼应互动",
+        "keywords": ["答疑", "提问", "互动"],
+        "required": false,
+        "note": "呼应现场答疑更加分。"
+      }
+    ]
+  },
+  "commonTraps": [
+    "写成新闻稿/简讯，没有称谓和总结口吻。",
+    "只复述讲座内容，没有总结的判断和要求。",
+    "漏标题、称谓或结束语。",
+    "三条内容与讲座材料对不上。",
+    "字数明显超过350字。"
+  ],
+  "nextQuestions": [
+    "jiangsu-a-2025/q3",
+    "jiangsu-a-2024/q3",
+    "jiangsu-a-2023/q3"
+  ]
+}

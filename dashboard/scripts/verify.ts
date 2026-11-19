@@ -42,6 +42,7 @@ import { shenlunGroup } from "./checks/shenlun.ts";
 import { shenlunHubGroup } from "./checks/shenlun-hub.ts";
 import { shenlunBankGroup } from "./checks/shenlun-bank.ts";
 import { shenlunExperienceGroup } from "./checks/shenlun-experience.ts";
+import { shenlunMethodGroup } from "./checks/shenlun-method.ts";
 import { shenlunEssayGroup } from "./checks/shenlun-essay.ts";
 import { shenlunEssayTrainGroup } from "./checks/shenlun-essay-train.ts";
 import { shenlunTemplateGroup } from "./checks/shenlun-template.ts";
@@ -293,6 +294,7 @@ async function main(): Promise<void> {
     shenlunHubGroup,
     shenlunBankGroup,
     shenlunExperienceGroup,
+    shenlunMethodGroup,
     shenlunEssayGroup,
     shenlunEssayTrainGroup,
     shenlunTemplateGroup,

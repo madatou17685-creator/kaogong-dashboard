@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { scrollIntoViewSafe } from "@/lib/motion";
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import type {
   ShenlunGuidedProjection,
   ShenlunGuidedStepProjection,
@@ -20,10 +20,7 @@ import {
   type ShenlunGuidedProgress,
   type ShenlunGuidedSaveState,
 } from "@/components/tutorial/use-shenlun-guided-progress";
-import { buildShenlunAnnotationParagraphMeta } from "@/lib/shenlun-annotation";
-import { ShenlunAnnotatedText } from "@/components/shenlun/shenlun-annotation-context";
-import { ShenlunAnnotationHeader } from "@/components/shenlun/shenlun-annotation-header";
-import { ShenlunAnnotationSurface } from "@/components/shenlun/shenlun-annotation-surface";
+import { ShenlunMaterialReader } from "@/components/shenlun/shenlun-material-reader";
 import {
   useShenlunAnnotations,
   type ShenlunAnnotationController,
@@ -86,7 +83,45 @@ function SaveBadge({ progress }: { progress: ShenlunGuidedProgress }) {
   );
 }
 
-function QuestionPanel({
+function QuestionHeader({
+  projection,
+}: {
+  projection: ShenlunGuidedProjection;
+}) {
+  return (
+    <div className="rounded-lg border border-line bg-surface-2 px-3 py-2.5">
+      <div className="flex flex-wrap items-baseline justify-between gap-2">
+        <p className="text-xs font-medium text-muted">
+          题干 · 第 {projection.question.ordinal} 题 ·{" "}
+          {projection.question.questionType}
+        </p>
+        <p className="text-2xs num text-subtle">
+          {projection.question.maxScore !== null
+            ? `${projection.question.maxScore} 分`
+            : "分值未标注"}
+          {projection.question.wordLimit
+            ? ` · ${projection.question.wordLimit.label}`
+            : ""}
+        </p>
+      </div>
+      <p className="mt-1.5 text-[13px] leading-6 text-ink">
+        {projection.question.prompt}
+      </p>
+      {projection.question.requirements.length > 0 ? (
+        <ul className="mt-1.5 list-disc space-y-0.5 pl-4 text-xs leading-5 text-muted">
+          {projection.question.requirements.map((requirement) => (
+            <li key={requirement}>{requirement}</li>
+          ))}
+        </ul>
+      ) : null}
+      <p className="mt-1.5 text-2xs text-subtle">
+        题干与要求由题库投影 · {projection.questionKey}
+      </p>
+    </div>
+  );
+}
+
+function QuestionMaterials({
   projection,
   step,
   annotationController,
@@ -95,182 +130,27 @@ function QuestionPanel({
   step: ShenlunGuidedStepProjection;
   annotationController: ShenlunAnnotationController;
 }) {
-  const focus = new Set(step.focusParagraphIds);
-  const paragraphMeta = useMemo(
-    () => buildShenlunAnnotationParagraphMeta(projection.materials),
-    [projection.materials],
-  );
-  const focusedMaterials = projection.materials
-    .map((material) => ({
-      material,
-      focusParagraphs: material.paragraphs.filter((paragraph) =>
-        focus.has(paragraph.paragraphId),
-      ),
-    }))
-    .filter((entry) => entry.focusParagraphs.length > 0);
-  const firstMaterialLabel = projection.materials.at(0)?.label ?? "";
-  const lastMaterialLabel = projection.materials.at(-1)?.label ?? "";
-
   return (
-    <div className="space-y-3">
-      <div className="rounded-lg border border-line bg-surface-2 px-3 py-2.5">
-        <div className="flex flex-wrap items-baseline justify-between gap-2">
-          <p className="text-xs font-medium text-muted">
-            题干 · 第 {projection.question.ordinal} 题 ·{" "}
-            {projection.question.questionType}
-          </p>
-          <p className="text-2xs num text-subtle">
-            {projection.question.maxScore !== null
-              ? `${projection.question.maxScore} 分`
-              : "分值未标注"}
-            {projection.question.wordLimit
-              ? ` · ${projection.question.wordLimit.label}`
-              : ""}
-          </p>
-        </div>
-        <p className="mt-1.5 text-[13px] leading-6 text-ink">
-          {projection.question.prompt}
-        </p>
-        {projection.question.requirements.length > 0 ? (
-          <ul className="mt-1.5 list-disc space-y-0.5 pl-4 text-xs leading-5 text-muted">
-            {projection.question.requirements.map((requirement) => (
-              <li key={requirement}>{requirement}</li>
-            ))}
-          </ul>
-        ) : null}
-        <p className="mt-1.5 text-2xs text-subtle">
-          题干与要求由题库投影 · {projection.questionKey}
-        </p>
-      </div>
-
-      {projection.materials.length > 0 ? (
-        <ShenlunAnnotationSurface
-          controller={annotationController}
-          paragraphMeta={paragraphMeta}
-          presentation="auto"
-          className="space-y-3"
-        >
-          <ShenlunAnnotationHeader paragraphMeta={paragraphMeta} />
-          {focusedMaterials.length === 0 ? (
-            <p
-              data-guided-material-note
-              className="rounded-lg border border-dashed border-line px-3 py-2 text-xs leading-5 text-subtle"
-            >
-              {step.materialNote ??
-                "本步未指定精读段落；可在下方「本题材料」展开全文。"}
-            </p>
-          ) : (
-            <div className="space-y-2" data-guided-materials>
-              {focusedMaterials.map(({ material, focusParagraphs }) => {
-                const contextParagraphs = material.paragraphs.filter(
-                  (paragraph) => !focus.has(paragraph.paragraphId),
-                );
-                return (
-                  <div
-                    key={material.materialId}
-                    className="rounded-lg border border-line bg-surface-2 px-3 py-2"
-                  >
-                    <p className="text-xs font-medium text-muted">
-                      {material.label}
-                      {material.title ? ` · ${material.title}` : ""}
-                    </p>
-                    <div className="mt-1 space-y-1.5">
-                      {focusParagraphs.map((paragraph) => (
-                        <p
-                          key={paragraph.paragraphId}
-                          data-guided-paragraph={paragraph.paragraphId}
-                          data-shenlun-annotation-material={material.materialId}
-                          data-shenlun-annotation-paragraph={
-                            paragraph.paragraphId
-                          }
-                          className="border-l border-accent/60 pl-2 text-[12px] leading-6 text-ink"
-                        >
-                          <ShenlunAnnotatedText
-                            paragraphId={paragraph.paragraphId}
-                            text={paragraph.text}
-                          />
-                        </p>
-                      ))}
-                    </div>
-                    {contextParagraphs.length > 0 ? (
-                      <details className="mt-2 border-t border-line pt-1.5">
-                        <summary className="cursor-pointer select-none text-2xs text-subtle hover:text-ink">
-                          展开本步所在完整材料（共 {material.paragraphs.length} 段）
-                        </summary>
-                        <div className="mt-1.5 space-y-1.5">
-                          {contextParagraphs.map((paragraph) => (
-                            <p
-                              key={paragraph.paragraphId}
-                              data-shenlun-annotation-material={
-                                material.materialId
-                              }
-                              data-shenlun-annotation-paragraph={
-                                paragraph.paragraphId
-                              }
-                              className="text-xs leading-5 text-muted"
-                            >
-                              <ShenlunAnnotatedText
-                                paragraphId={paragraph.paragraphId}
-                                text={paragraph.text}
-                              />
-                            </p>
-                          ))}
-                        </div>
-                      </details>
-                    ) : null}
-                  </div>
-                );
-              })}
-            </div>
-          )}
-
-          <details
-            data-guided-all-materials
-            className="rounded-lg border border-line bg-surface-2 px-3 py-2"
-          >
-            <summary className="cursor-pointer select-none text-xs text-muted hover:text-ink">
-              本题材料 · {projection.materials.length} 份（{firstMaterialLabel} 至{" "}
-              {lastMaterialLabel}）· 展开全文
-            </summary>
-            <div className="mt-2 space-y-3">
-              {projection.materials.map((material) => (
-                <div key={material.materialId}>
-                  <p className="text-xs font-medium text-muted">
-                    {material.label}
-                    {material.title ? ` · ${material.title}` : ""}
-                  </p>
-                  <div className="mt-1 space-y-1.5">
-                    {material.paragraphs.map((paragraph) => (
-                      <p
-                        key={paragraph.paragraphId}
-                        data-guided-all-paragraph={paragraph.paragraphId}
-                        data-shenlun-annotation-material={material.materialId}
-                        data-shenlun-annotation-paragraph={
-                          paragraph.paragraphId
-                        }
-                        className="text-xs leading-5 text-muted"
-                      >
-                        <ShenlunAnnotatedText
-                          paragraphId={paragraph.paragraphId}
-                          text={paragraph.text}
-                        />
-                      </p>
-                    ))}
-                  </div>
-                </div>
-              ))}
-            </div>
-          </details>
-        </ShenlunAnnotationSurface>
-      ) : (
+    <div className="space-y-2">
+      {step.focusParagraphIds.length === 0 ? (
         <p
           data-guided-material-note
-          className="rounded-lg border border-dashed border-line px-3 py-2 text-xs leading-5 text-subtle"
+          className="rounded-lg border border-dashed border-line px-3 py-2 text-sm leading-6 text-subtle"
         >
           {step.materialNote ??
-            "本步未指定精读段落；可在下方「本题材料」展开全文。"}
+            "本步未指定精读段落；本题材料仍可在下方完整阅读。"}
         </p>
-      )}
+      ) : null}
+      <ShenlunMaterialReader
+        materials={projection.materials}
+        focusParagraphIds={step.focusParagraphIds}
+        annotationController={annotationController}
+        annotationPresentation="auto"
+        emptyHint={
+          step.materialNote ??
+          "本步未指定精读段落；本题材料仍可在上方完整阅读。"
+        }
+      />
     </div>
   );
 }
@@ -340,7 +220,7 @@ function ObjectiveStep({
                   className="mt-0.5 size-3.5 accent-[var(--accent)]"
                 />
                 <span className="min-w-0 flex-1">
-                  <span className="text-[12px] leading-5 text-ink">
+                  <span className="text-xs leading-5 text-ink">
                     {option.key}. {option.text}
                   </span>
                   {submitted ? (
@@ -434,7 +314,7 @@ function SortStep({
               <span className="w-5 shrink-0 text-right text-2xs num text-subtle">
                 {index + 1}
               </span>
-              <span className="min-w-0 flex-1 text-[12px] leading-5 text-ink">
+              <span className="min-w-0 flex-1 text-xs leading-5 text-ink">
                 {item.text}
               </span>
               <span className="flex shrink-0 gap-1">
@@ -517,7 +397,7 @@ function DraftStep({
         onChange={(event) => onChange(event.target.value)}
         rows={4}
         placeholder="先自己写，再点下面的「对照参考思路」。"
-        className="w-full resize-y rounded-lg border border-line bg-surface px-2.5 py-2 text-[12px] leading-6 text-ink placeholder:text-subtle"
+        className="w-full resize-y rounded-lg border border-line bg-surface px-2.5 py-2 text-xs leading-6 text-ink placeholder:text-subtle"
       />
       <div className="flex flex-wrap items-center justify-between gap-2">
         <SaveBadge progress={progress} />
@@ -765,7 +645,7 @@ function CompletionPanel({
       data-guided-complete
       className="rounded-lg border border-positive/40 bg-positive/5 px-3 py-2.5"
     >
-      <p className="text-[12px] font-medium text-positive">
+      <p className="text-xs font-medium text-positive">
         本节带做完成 · {projection.steps.length}/{projection.steps.length} 步
       </p>
       <p className="mt-1 text-xs leading-5 text-muted">
@@ -818,6 +698,7 @@ export function ShenlunGuidedPractice({
   const progress = useShenlunGuidedProgress(projection);
   const annotationController = useShenlunAnnotations(projection.questionKey);
   const [confirmingReset, setConfirmingReset] = useState(false);
+  const [pane, setPane] = useState<"material" | "step">("step");
   const sectionRef = useRef<HTMLElement | null>(null);
   const lastIndexRef = useRef(0);
 
@@ -899,16 +780,56 @@ export function ShenlunGuidedPractice({
         ) : null}
       </header>
 
-      <div className="mt-3 space-y-3">
-        <QuestionPanel
-          projection={projection}
-          step={step}
-          annotationController={annotationController}
-        />
+      <div className="mt-3">
+        <QuestionHeader projection={projection} />
+      </div>
 
+      <div
+        role="tablist"
+        aria-label="带做阅读与作答"
+        className="mt-2 flex gap-1 rounded-lg border border-line bg-surface-2 p-1 min-[1800px]:hidden"
+      >
+        <button
+          type="button"
+          role="tab"
+          aria-selected={pane === "material"}
+          onClick={() => setPane("material")}
+          className="inline-flex min-h-9 flex-1 items-center justify-center rounded-md px-2 text-xs text-muted aria-selected:bg-surface aria-selected:text-ink"
+        >
+          看材料
+        </button>
+        <button
+          type="button"
+          role="tab"
+          aria-selected={pane === "step"}
+          onClick={() => setPane("step")}
+          className="inline-flex min-h-9 flex-1 items-center justify-center rounded-md px-2 text-xs text-muted aria-selected:bg-surface aria-selected:text-ink"
+        >
+          本步作答
+        </button>
+      </div>
+
+      <div className="mt-3 grid gap-3 min-[1800px]:grid-cols-[minmax(0,1.15fr)_minmax(0,0.85fr)] min-[1800px]:items-start">
+        <div
+          className={`min-w-0 space-y-3 ${
+            pane === "step" ? "hidden min-[1800px]:block" : "block"
+          } min-[1800px]:sticky min-[1800px]:top-20 min-[1800px]:max-h-[calc(100dvh-6rem)] min-[1800px]:overflow-y-auto min-[1800px]:pr-1`}
+        >
+          <QuestionMaterials
+            projection={projection}
+            step={step}
+            annotationController={annotationController}
+          />
+        </div>
+
+        <div
+          className={`min-w-0 space-y-3 ${
+            pane === "material" ? "hidden min-[1800px]:block" : "block"
+          }`}
+        >
         <div className="rounded-lg border border-line bg-surface px-3 py-2.5">
           <div className="flex flex-wrap items-baseline justify-between gap-2">
-            <h3 className="text-[12px] font-medium text-ink">
+            <h3 className="text-xs font-medium text-ink">
               {state.stepIndex + 1}. {step.title}
             </h3>
             <span className="rounded-[3px] border border-line px-1.5 py-0.5 text-2xs text-subtle">
@@ -1052,6 +973,7 @@ export function ShenlunGuidedPractice({
             带做只看过程，不计分、不计入自测；需要独立作答时，完成本节后从最后一步进入实战。
           </p>
         ) : null}
+        </div>
       </div>
     </section>
   );

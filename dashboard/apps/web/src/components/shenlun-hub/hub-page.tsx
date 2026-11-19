@@ -17,6 +17,7 @@ import { HubPlanChecklist } from "@/components/shenlun-hub/hub-plan-checklist";
 import { HubStats } from "@/components/shenlun-hub/hub-stats";
 import { HubStorageError } from "@/components/shenlun-hub/storage-controls";
 import { useShenlunHubErrors, useShenlunHubPlan } from "@/components/shenlun-hub/use-shenlun-hub-storage";
+import { filterShenlunHubErrorsByPaper } from "@/lib/shenlun-hub-storage";
 import { useShenlunProgressSnapshot } from "@/components/tutorial/use-shenlun-progress";
 import { useTutorialLearning } from "@/components/tutorial/use-tutorial-learning";
 import { buildShenlunHubSummary } from "@/lib/shenlun-hub-next-action";
@@ -211,7 +212,7 @@ export function ShenlunHubPage({
           />
 
           <HubErrorBook
-            errors={errors.value}
+            errors={filterShenlunHubErrorsByPaper(errors.value, paperId)}
             questions={shenlunTutorial?.shenlunCounts?.questions ?? []}
             methodAvailable={methodTutorial?.available === true}
           />

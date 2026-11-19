@@ -1,0 +1,417 @@
+{
+  "schemaVersion": 1,
+  "methodVersion": "2026-11-19.2",
+  "questionKey": "jiangsu-a-2025/q2",
+  "questionType": "综合分析",
+  "audit": {
+    "chunks": [
+      {
+        "text": "“给定资料5”",
+        "role": "scope",
+        "note": "材料范围只有资料 5；不要扩散到其他资料。"
+      },
+      {
+        "text": "中列举的“出圈”“爆火”现象都不乏创意，但效果不一",
+        "role": "noun",
+        "note": "对象是“效果不一”的流量现象：既要看经验，也要看教训。"
+      },
+      {
+        "text": "，请结合给定资料",
+        "role": "requirement",
+        "note": "必须扣材料，不能脱离三城案例空谈流量经济。"
+      },
+      {
+        "text": "，就如何让“流量经济”健康发展",
+        "role": "noun",
+        "note": "真正的问题意识是“如何健康发展”，不是复述三城故事。"
+      },
+      {
+        "text": "，谈谈你的理解和认识",
+        "role": "verb",
+        "note": "动词是“谈谈理解和认识”，题型为综合分析：要有总括/阐释、分析、收束。"
+      },
+      {
+        "text": "。（20分）",
+        "role": "score",
+        "note": "20 分、300 字左右；按 4 个采分点准备。"
+      }
+    ],
+    "expected": {
+      "questionType": "综合分析",
+      "object": "如何让“流量经济”健康发展（效果不一的经验与教训）",
+      "scopeMaterialIds": ["m5"],
+      "answerForm": "free",
+      "sentenceRange": [4, 8],
+      "pointCountRange": [3, 4]
+    },
+    "traps": [
+      "把 B/Z/H 三城故事从头到尾复述一遍，没有回答“如何健康发展”。",
+      "只写“要创新、要规划、要服务”等对策口号，不解释为什么。",
+      "把 B 城当唯一正面、把 Z/H 全盘否定；题干说“效果不一”，要辩证。",
+      "漏掉总括/阐释句或结尾收束，直接罗列三城。",
+      "堆具体活动名（驯鹿、热气球、烧烤专列），挤掉分析。"
+    ]
+  },
+  "candidates": [
+    {
+      "candidateId": "c-q2-total-1",
+      "materialId": "m5",
+      "paragraphId": "m5-p16",
+      "quote": "H城想借力此次流量，一举带火当地旅游似乎并不容易",
+      "role": "meaning",
+      "pointId": "q2-p1",
+      "trap": null,
+      "note": "专家判断，支撑“流量有冷热、须理性分析”。"
+    },
+    {
+      "candidateId": "c-q2-total-2",
+      "materialId": "m5",
+      "paragraphId": "m5-p10",
+      "quote": "流量狂欢后，留下的是同质化的小吃一条街",
+      "role": "problem",
+      "pointId": "q2-p1",
+      "trap": null,
+      "note": "Z 城冷清的结果，支撑总论里的“效果不一”。"
+    },
+    {
+      "candidateId": "c-b-1",
+      "materialId": "m5",
+      "paragraphId": "m5-p5",
+      "quote": "冰雪世界是我们的独特资源和魅力源泉！哪里不满意我们就调整哪里，需要什么我们就上什么",
+      "role": "meaning",
+      "pointId": "q2-p2",
+      "trap": null,
+      "note": "B 城经验的核心：立足独特资源，持续调整供给。"
+    },
+    {
+      "candidateId": "c-b-2",
+      "materialId": "m5",
+      "paragraphId": "m5-p4",
+      "quote": "为满足广大游客个性化需求，B城在创意上可谓下足了功夫",
+      "role": "measure",
+      "pointId": "q2-p2",
+      "trap": null,
+      "note": "创意与个性化需求，是 B 城经验的总起句。"
+    },
+    {
+      "candidateId": "c-b-3",
+      "materialId": "m5",
+      "paragraphId": "m5-p4",
+      "quote": "因让游客长时间排队而诚恳退票，连夜整改，随后发布《致全市人民的一封信》，号召市民让路、让景、让利给远道而来的朋友",
+      "role": "measure",
+      "pointId": "q2-p2",
+      "trap": null,
+      "note": "整改 + 市民配合，是 B 城“持续爆火”的另一半。"
+    },
+    {
+      "candidateId": "c-b-4",
+      "materialId": "m5",
+      "paragraphId": "m5-p4",
+      "quote": "直接将交响音乐会搬进了商场",
+      "role": "measure",
+      "pointId": "q2-p2",
+      "trap": null,
+      "note": "具体创意之一；写一条即可，不要把所有活动名都抄上。"
+    },
+    {
+      "candidateId": "c-z-1",
+      "materialId": "m5",
+      "paragraphId": "m5-p11",
+      "quote": "烧烤作为一种美食体验，没有什么技术门槛，虽然在初期能够吸引大量游客，但毕竟消费形式相对单一",
+      "role": "problem",
+      "pointId": "q2-p3",
+      "trap": null,
+      "note": "Z 城教训的核心：消费形式单一，热度难持续。"
+    },
+    {
+      "candidateId": "c-z-2",
+      "materialId": "m5",
+      "paragraphId": "m5-p10",
+      "quote": "去年火爆之后新开张的网红店已经几乎没流量了",
+      "role": "problem",
+      "pointId": "q2-p3",
+      "trap": null,
+      "note": "同质化后的结果，直接支撑“须丰富消费形式”。"
+    },
+    {
+      "candidateId": "c-z-3",
+      "materialId": "m5",
+      "paragraphId": "m5-p9",
+      "quote": "Z城相关部门细致、高效的执行力和浓厚的人文关怀",
+      "role": "meaning",
+      "pointId": "q2-p3",
+      "trap": null,
+      "note": "Z 城的经验面；本点还要落到“消费形式单一”的教训。"
+    },
+    {
+      "candidateId": "c-h-1",
+      "materialId": "m5",
+      "paragraphId": "m5-p15",
+      "quote": "H南站附近有多所学校，还有多个居民小区。“H城树哥”爆火后，全国各地的主播们蜂拥而至，给当地居民的生活带来了不小的困扰",
+      "role": "problem",
+      "pointId": "q2-p4",
+      "trap": null,
+      "note": "H 城反思的核心：流量侵入居民生活。"
+    },
+    {
+      "candidateId": "c-h-2",
+      "materialId": "m5",
+      "paragraphId": "m5-p14",
+      "quote": "H城火速反应，直接把沥青车开到了南站，连夜修缮路面",
+      "role": "measure",
+      "pointId": "q2-p4",
+      "trap": null,
+      "note": "快速反应是 H 城的正面面，但不能只写这一半。"
+    },
+    {
+      "candidateId": "c-h-3",
+      "materialId": "m5",
+      "paragraphId": "m5-p15",
+      "quote": "H南站的火爆只持续了12天",
+      "role": "problem",
+      "pointId": "q2-p4",
+      "trap": null,
+      "note": "快速反应没有换来持续，原因在规划与居民生活。"
+    },
+    {
+      "candidateId": "c-h-4",
+      "materialId": "m5",
+      "paragraphId": "m5-p15",
+      "quote": "为给广大考生营造良好的学习、生活和考试环境，H南站将不再举办各类文娱活动",
+      "role": "measure",
+      "pointId": "q2-p4",
+      "trap": null,
+      "note": "兼顾居民/考生的治理动作，支撑“合理规划”。"
+    },
+    {
+      "candidateId": "c-h-5",
+      "materialId": "m5",
+      "paragraphId": "m5-p14",
+      "quote": "安排志愿者提供服务",
+      "role": "measure",
+      "pointId": "q2-p4",
+      "trap": null,
+      "note": "服务保障的具体动作；可写，但别当成本点全部。"
+    },
+    {
+      "candidateId": "c-t-1",
+      "materialId": "m5",
+      "paragraphId": "m5-p1",
+      "quote": "网络时代，每一个“出圈”“爆火”的现象，似乎都在挑战着普通人的传统认知，演绎着大街小巷层出不穷的话题",
+      "role": "background",
+      "pointId": null,
+      "trap": "background",
+      "note": "背景铺垫，不直接回答“如何健康发展”。"
+    },
+    {
+      "candidateId": "c-t-2",
+      "materialId": "m5",
+      "paragraphId": "m5-p3",
+      "quote": "2024年伊始，全国冰雪游进入旺季，冰雪B城凭着各种“掏兜待客”的创意“出圈”了",
+      "role": "background",
+      "pointId": null,
+      "trap": "background",
+      "note": "B 城出圈的背景，不是经验本身。"
+    },
+    {
+      "candidateId": "c-t-3",
+      "materialId": "m5",
+      "paragraphId": "m5-p7",
+      "quote": "2023年春天，Z城彻底火了！当地“烧烤”关键词搜索量同比增长超370%",
+      "role": "background",
+      "pointId": null,
+      "trap": "background",
+      "note": "Z 城爆火的数据背景，不是“如何持续”的答案。"
+    },
+    {
+      "candidateId": "c-t-4",
+      "materialId": "m5",
+      "paragraphId": "m5-p8",
+      "quote": "“小串+小饼+小葱”的灵魂吃法，加上“一桌一炉一卷饼”的独特仪式感",
+      "role": "measure",
+      "pointId": null,
+      "trap": "process",
+      "note": "Z 城初期的创意形式；写进答案会挤掉“消费形式单一”的教训。"
+    },
+    {
+      "candidateId": "c-t-5",
+      "materialId": "m5",
+      "paragraphId": "m5-p9",
+      "quote": "专门开通的“烧烤专列”“烧烤公交”广受好评",
+      "role": "measure",
+      "pointId": null,
+      "trap": "process",
+      "note": "具体执行动作；本点要的是经验/教训的判断，不是活动清单。"
+    },
+    {
+      "candidateId": "c-t-6",
+      "materialId": "m5",
+      "paragraphId": "m5-p13",
+      "quote": "在“H城树哥”的直播间，背景是建于20世纪70年代的南站",
+      "role": "background",
+      "pointId": null,
+      "trap": "background",
+      "note": "H 城爆火的场景描写，不是治理反思。"
+    },
+    {
+      "candidateId": "c-t-7",
+      "materialId": "m5",
+      "paragraphId": "m5-p14",
+      "quote": "粉丝们从天南地北赶到H城听他唱歌与他合影，H南站变得熙熙攘攘",
+      "role": "background",
+      "pointId": null,
+      "trap": "background",
+      "note": "流量涌入的背景，不是“如何兼顾居民”的答案。"
+    },
+    {
+      "candidateId": "c-t-8",
+      "materialId": "m5",
+      "paragraphId": "m5-p4",
+      "quote": "松花江冰面升起热气球，让冰城秒变“浪漫土耳其”",
+      "role": "measure",
+      "pointId": null,
+      "trap": "process",
+      "note": "具体活动名；分析题不要堆细节。"
+    },
+    {
+      "candidateId": "c-t-9",
+      "materialId": "m5",
+      "paragraphId": "m5-p3",
+      "quote": "从中央大街上表演的驯鹿、滚烫的红糖姜水到持续接送游客的爱心车队",
+      "role": "measure",
+      "pointId": null,
+      "trap": "process",
+      "note": "活动清单，不是“立足独特资源”的分析句。"
+    }
+  ],
+  "buckets": [
+    {
+      "bucketId": "b-q2-total",
+      "label": "总论：流量有冷热",
+      "labelSource": "derived",
+      "rationale": "先用一句判断把“效果不一”说清：流量能带来人气，但不等于长久效益；这是综合分析的总括/阐释句。",
+      "candidateIds": ["c-q2-total-1", "c-q2-total-2"],
+      "order": 1,
+      "pointId": "q2-p1"
+    },
+    {
+      "bucketId": "b-q2-b",
+      "label": "B 城：独特资源 + 持续创意",
+      "labelSource": "derived",
+      "rationale": "B 城是正面经验：立足冰雪资源，持续创意、及时整改、号召市民配合，把流量接住。",
+      "candidateIds": ["c-b-1", "c-b-2", "c-b-3", "c-b-4"],
+      "order": 2,
+      "pointId": "q2-p2"
+    },
+    {
+      "bucketId": "b-q2-z",
+      "label": "Z 城：丰富消费形式",
+      "labelSource": "material",
+      "rationale": "Z 城既有创意爆品与高效执行，也有消费形式单一、同质化的教训；落点是丰富业态、延伸产业链。",
+      "candidateIds": ["c-z-1", "c-z-2", "c-z-3"],
+      "order": 3,
+      "pointId": "q2-p3"
+    },
+    {
+      "bucketId": "b-q2-h",
+      "label": "H 城：兼顾居民生活",
+      "labelSource": "material",
+      "rationale": "H 城快速反应值得肯定，但缺规划、扰居民，热度只持续 12 天；落点是合理规划、统筹游客与居民。",
+      "candidateIds": ["c-h-1", "c-h-2", "c-h-3", "c-h-4", "c-h-5"],
+      "order": 4,
+      "pointId": "q2-p4"
+    }
+  ],
+  "shapes": [
+    {
+      "version": "xiaoma",
+      "label": "小马哥结构（四条并列）",
+      "structure": "开头一句总括；四条并列：立足特色引流量 / 培育业态接流量 / 提升治理稳流量 / 真诚服务留流量；结尾一句收束。",
+      "bucketOrder": ["b-q2-total", "b-q2-b", "b-q2-z", "b-q2-h"],
+      "sentencePattern": "流量经济是……。一、立足特色引流量：B城……。二、培育业态接流量：Z城……。三、提升治理稳流量：H城……。四、真诚服务留流量：……。",
+      "wordCount": 300,
+      "risk": "四条对策并列，容易写成口号，缺“为什么”的分析；每一条都要带材料事实。",
+      "bestFor": "要点容易漏、需要固定四层结构把 B/Z/H 三城都收住时。"
+    },
+    {
+      "version": "bailu",
+      "label": "白鹭结构（三层递进）",
+      "structure": "引得来—接得住—留得下：创意决定“引得来”（B/Z），产业决定“接得住”（Z），治理/服务决定“留得下”（H/B）；最后收束到“流量变留量”。",
+      "bucketOrder": ["b-q2-total", "b-q2-b", "b-q2-z", "b-q2-h"],
+      "sentencePattern": "流量经济是……。创意决定流量能否“引得来”：B城……，Z城……。产业决定流量能否“接得住”：Z城……。治理决定流量能否“留得下”：H城……，B城……。创意、产业、治理协同发力，流量方能变“留量”。",
+      "wordCount": 300,
+      "risk": "三层递进会把同一城市的做法拆到两层；题干没有明确层次时不要硬套。",
+      "bestFor": "要点齐但答案平铺直叙，需要提升结构层次时。"
+    }
+  ],
+  "referenceAnchors": [
+    {
+      "pointId": "q2-p1",
+      "referenceId": "q2-r2",
+      "quote": "流量经济是借网络热点汇聚人气、带动旅游消费的经济形态。创意能引爆一时热度，但流量能否转化为长久效益，取决于产业承接、治理支撑和服务温度"
+    },
+    {
+      "pointId": "q2-p1",
+      "referenceId": "q2-r3",
+      "quote": "流量经济是借网络热点汇聚人气、带动消费的经济形态"
+    },
+    {
+      "pointId": "q2-p2",
+      "referenceId": "q2-r2",
+      "quote": "一、立足特色引流量。B城依托冰雪资源持续上新，把交响乐搬进商场、升起人造月亮、请来驯鹿，以差异化供给满足个性化需求"
+    },
+    {
+      "pointId": "q2-p2",
+      "referenceId": "q2-r3",
+      "quote": "创意决定流量能否“引得来”：B城以人造月亮、飞马踏冰等持续创意满足个性化需求"
+    },
+    {
+      "pointId": "q2-p3",
+      "referenceId": "q2-r2",
+      "quote": "二、培育业态接流量。Z城烧烤门槛低、形式单一，火爆后同质化严重、网红店迅速冷清，须培育多元业态、延伸产业链"
+    },
+    {
+      "pointId": "q2-p3",
+      "referenceId": "q2-r3",
+      "quote": "产业决定流量能否“接得住”：Z城烧烤技术门槛低、消费形式单一，火爆后同质化严重、店铺迅速冷清，唯有培育多元业态、延伸产业链，流量才有落点"
+    },
+    {
+      "pointId": "q2-p4",
+      "referenceId": "q2-r2",
+      "quote": "三、提升治理稳流量。H城因扰民和考点环境仅热12天，须统筹游客与居民，完善承载配套和应急管理"
+    },
+    {
+      "pointId": "q2-p4",
+      "referenceId": "q2-r3",
+      "quote": "治理决定流量能否“留得下”：H城因扰民和考点环境仅热12天，须统筹游客与居民、完善配套承载"
+    }
+  ],
+  "checks": {
+    "summarySentence": "required",
+    "leadingWordChars": [4, 8],
+    "maxSentenceChars": 60,
+    "formRequirement": "300字左右；总论—分层—收束；可一段或分条。",
+    "waterWords": [
+      "随着",
+      "近年来",
+      "不断",
+      "进一步",
+      "高度重视",
+      "众所周知",
+      "综上所述",
+      "由此可见"
+    ]
+  },
+  "commonTraps": [
+    "把三城故事复述成流水账，没有回答“如何健康发展”。",
+    "只写对策口号，不解释为什么。",
+    "把 B 城当唯一正面、Z/H 全盘否定。",
+    "漏掉总括/阐释句或结尾收束。",
+    "堆具体活动名，挤掉分析。"
+  ],
+  "nextQuestions": [
+    "jiangsu-a-2024/q2",
+    "jiangsu-a-2023/q2",
+    "jiangsu-a-2022/q2"
+  ]
+}

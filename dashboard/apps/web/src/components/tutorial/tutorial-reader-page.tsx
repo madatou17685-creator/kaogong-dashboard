@@ -106,6 +106,7 @@ export async function TutorialReaderPage({
   backHref = "/tutorials",
   backLabel = "教程列表",
   guided = null,
+  province = null,
 }: {
   tutorialKey: string;
   pageId: string;
@@ -118,6 +119,8 @@ export async function TutorialReaderPage({
     error: string | null;
     planned: boolean;
   } | null;
+  /** 申论方法页当前省份；用于过滤 shenlun-workbench 入口块。 */
+  province?: "jiangsu-a" | "zhejiang-a" | null;
 }) {
   await io();
 
@@ -182,6 +185,9 @@ export async function TutorialReaderPage({
   ).length;
   const isShenlunMethod = tutorialKey === "shenlun-fangfa";
   const compactOutline = isShenlunMethod;
+  const wide =
+    isShenlunMethod &&
+    page.blocks.some((block) => block.type === "shenlun-guided");
   const guidedPageStatus = guided?.projection
     ? {
         guideId: guided.projection.guideId,
@@ -355,7 +361,16 @@ export async function TutorialReaderPage({
     if (badges.length > 0) outlineChapterBadges[entry.id] = badges;
   }
 
-  const blockIds = new Set(page.blocks.map((block) => block.id));
+  const visibleBlocks = page.blocks.filter(
+    (block) =>
+      !(
+        isBlockOfType(block, "shenlun-workbench") &&
+        block.province &&
+        province &&
+        block.province !== province
+      ),
+  );
+  const blockIds = new Set(visibleBlocks.map((block) => block.id));
   const sectionNavItems = (page.sectionNav?.items ?? []).filter((item) =>
     blockIds.has(item.targetBlockId),
   );
@@ -395,6 +410,7 @@ export async function TutorialReaderPage({
           emptyStatusLabel={shenlunStatusLabel}
           guided={guidedPageStatus}
           compactOutline={compactOutline}
+          wide={wide}
         >
           <ReaderToolbar
             tutorialKey={tutorialKey}
@@ -409,7 +425,10 @@ export async function TutorialReaderPage({
             compactOutline={compactOutline}
           />
 
-          <div className="tutorial-reader space-y-5" data-reader-scale>
+          <div
+            className={`tutorial-reader space-y-5 ${wide ? "reader-wide" : ""}`}
+            data-reader-scale
+          >
             <header className="space-y-2">
               <h1 className="break-words font-display text-xl tracking-tight">
                 {page.title}
@@ -582,7 +601,7 @@ export async function TutorialReaderPage({
               </nav>
             ) : null}
 
-            {page.blocks.map((block) => (
+            {visibleBlocks.map((block) => (
               <BlockRenderer
                 key={block.id}
                 block={block}

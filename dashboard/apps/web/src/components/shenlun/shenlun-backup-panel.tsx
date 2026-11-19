@@ -16,7 +16,7 @@ import { SHENLUN_PROGRESS_EVENT } from "@/components/tutorial/use-shenlun-progre
 /**
  * 申论本机数据备份（M62.2）
  *
- * 导出 8 个 key；导入前把当前串快照到 `kg:shenlun:backup:<timestamp>`，
+ * 导出 9 个 key；导入前把当前串快照到 `kg:shenlun:backup:<timestamp>`，
  * 再按「保留较新」合并。导入后建议刷新页面，让各页重新挂载。
  */
 

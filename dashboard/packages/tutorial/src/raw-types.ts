@@ -729,6 +729,37 @@ export interface RawShenlunGuidedBlock extends RawBlockBase {
   guideId: string;
 }
 
+/**
+ * 小题方法工作台入口（M63）
+ *
+ * 只放 `questionKey`；工作台自己按 key 读取方法模型与题库投影，
+ * 不在教程里复制第二份题干/材料/答案。
+ */
+export interface RawShenlunWorkbenchBlock extends RawBlockBase {
+  type: "shenlun-workbench";
+  /** `${paperId}/${questionId}`，如 `jiangsu-a-2025/q1` */
+  questionKey: string;
+  /** 方法页按当前省份只显示匹配入口；不填则始终显示 */
+  province?: "jiangsu-a" | "zhejiang-a";
+  title?: string;
+  description?: string;
+}
+
+/** 同题型迁移题链接（M63）：只放题库 questionKey，不复制题干。 */
+export interface RawShenlunQuestionLink {
+  /** `${paperId}/${questionId}` */
+  questionKey: string;
+  label: string;
+  note?: string;
+}
+
+export interface RawShenlunQuestionLinksBlock extends RawBlockBase {
+  type: "shenlun-question-links";
+  title?: string;
+  description?: string;
+  items: RawShenlunQuestionLink[];
+}
+
 /** 未知块：保留原始字段，渲染器用 <details> 兜底 */
 export interface RawUnknownBlock extends RawBlockBase {
   [key: string]: unknown;
@@ -766,7 +797,9 @@ export type RawKnownBlock =
   | RawShenlunReviewGuideBlock
   | RawShenlunErrorChecklistBlock
   | RawShenlunPlanChecklistBlock
-  | RawShenlunGuidedBlock;
+  | RawShenlunGuidedBlock
+  | RawShenlunWorkbenchBlock
+  | RawShenlunQuestionLinksBlock;
 
 /**
  * 类型守卫：未知块的 type 是 string，会把普通 `block.type === "x"` 的收窄打断，

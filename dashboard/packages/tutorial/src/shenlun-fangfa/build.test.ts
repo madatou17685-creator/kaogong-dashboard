@@ -205,6 +205,7 @@ test("块类型与 prose：未知块 0，无空 prose", () => {
       assert.ok(
         [
           "prose",
+          "section-heading",
           "callout",
           "tip",
           "key-point",
@@ -218,6 +219,8 @@ test("块类型与 prose：未知块 0，无空 prose", () => {
           "shenlun-error-checklist",
           "shenlun-plan-checklist",
           "shenlun-guided",
+          "shenlun-workbench",
+          "shenlun-question-links",
         ].includes(block.type),
         `${block.id} 未知类型 ${block.type}`,
       );
