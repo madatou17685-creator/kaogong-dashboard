@@ -10,6 +10,7 @@ import { Stat, StatRibbon } from "@/components/ui/stat";
 import type { TutorialLearningCatalog } from "@/lib/tutorial-learning";
 import { buildShenlunMethodProgress } from "@/lib/shenlun-method-progress";
 import { SHENLUN_GUIDES } from "@kg/tutorial/shenlun-fangfa/guided-practice";
+import type { ShenlunBankProvince } from "@kg/tutorial";
 import {
   buildShenlunGuidedCatalog,
   parseShenlunGuidedStore,
@@ -35,8 +36,10 @@ const GUIDED_COVERAGE =
  */
 export function ShenlunMethodCatalog({
   catalog,
+  province = "jiangsu-a",
 }: {
   catalog: TutorialLearningCatalog;
+  province?: ShenlunBankProvince;
 }) {
   const methodCatalog = useMemo(
     () => ({
@@ -101,10 +104,12 @@ export function ShenlunMethodCatalog({
   const readDone = methodProgress?.read.done ?? 0;
   const allRead = readDone >= totalPages;
   const ctaPage = methodProgress?.continuePage ?? methodProgress?.nextUnread ?? null;
+  const provinceSuffix =
+    province === "jiangsu-a" ? "" : `?province=${province}`;
   const ctaHref = allRead
-    ? "/shenlun/bank"
+    ? `/shenlun/bank${provinceSuffix}`
     : ctaPage && tutorial
-      ? `${tutorial.basePath}/${ctaPage.pageId}`
+      ? `${tutorial.basePath}/${ctaPage.pageId}${provinceSuffix}`
       : null;
   const ctaLabel = !ready
     ? "正在读取进度…"
@@ -143,6 +148,42 @@ export function ShenlunMethodCatalog({
           title="申论方法论"
           description="4 章 17 节 · 小题与大作文 · 阅读、自测与真题带做分别记录。"
         />
+        <p
+          data-shenlun-method-provenance
+          className="text-2xs leading-5 text-subtle"
+        >
+          方法内容为本地笔记改写；真题带做与第 16 节错题基线为 2025 江苏 A
+          粉笔回忆版，非官方原卷。
+        </p>
+        <nav
+          aria-label="申论省份"
+          data-method-province-switch
+          className="mt-2 flex flex-wrap items-center gap-2 text-2xs"
+        >
+          <span className="text-subtle">省份</span>
+          <Link
+            href="/shenlun/method"
+            aria-current={province === "jiangsu-a" ? "page" : undefined}
+            className={
+              province === "jiangsu-a"
+                ? "rounded-[2px] border border-accent/40 bg-accent/10 px-1.5 py-0.5 text-accent"
+                : "rounded-[2px] border border-line px-1.5 py-0.5 text-muted hover:text-ink"
+            }
+          >
+            江苏 A
+          </Link>
+          <Link
+            href="/shenlun/method?province=zhejiang-a"
+            aria-current={province === "zhejiang-a" ? "page" : undefined}
+            className={
+              province === "zhejiang-a"
+                ? "rounded-[2px] border border-accent/40 bg-accent/10 px-1.5 py-0.5 text-accent"
+                : "rounded-[2px] border border-line px-1.5 py-0.5 text-muted hover:text-ink"
+            }
+          >
+            浙江 A
+          </Link>
+        </nav>
       </div>
 
       <section
@@ -238,7 +279,7 @@ export function ShenlunMethodCatalog({
               </p>
             </div>
             <Link
-              href={`/shenlun/method/${guided.next.methodPageId}#tutorial-block-${guided.next.blockId}`}
+              href={`/shenlun/method/${guided.next.methodPageId}${provinceSuffix}#tutorial-block-${guided.next.blockId}`}
               prefetch={false}
               className="inline-flex items-center gap-1 rounded-md border border-line bg-surface-2 px-3 py-1.5 text-2xs text-muted hover:text-ink"
             >
@@ -326,6 +367,7 @@ export function ShenlunMethodCatalog({
             : null
         }
         guidedByPageId={guided?.byPageId}
+        provinceSuffix={provinceSuffix}
       />
 
       <section

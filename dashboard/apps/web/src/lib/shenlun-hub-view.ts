@@ -554,15 +554,19 @@ export function buildHubErrorBookCopy(input: {
   const scope = range ? `${input.paperYear} 卷 ${range}` : `${input.paperYear} 卷`;
   const title = range ? `${scope} 错因记录` : `${input.paperYear} 卷错因记录`;
   const entryAvailable = input.entryAvailable !== false;
+  const coverage =
+    input.totalQuestions > 0
+      ? `${input.paperYear} ${input.paperLabel} 卷 ${input.totalQuestions} 题`
+      : `${input.paperYear} ${input.paperLabel} 卷`;
   return {
     title,
-    subtitle: `非跨卷 · 只覆盖 ${input.paperYear} ${input.paperLabel}，不冒充 ${input.totalQuestions} 题全量`,
+    subtitle: `非跨卷 · 只覆盖 ${coverage}，不冒充全省题库`,
     emptyTitle: `还没有 ${title}`,
     emptyDescription: entryAvailable
       ? input.methodAvailable
         ? `去第 16 节按 ${range ?? ""} 勾选；记录只存本机，不进入行测错题本，也不计算正确率。`
         : "方法论尚未导入；先运行 npm run tutorial:build:shenlun-fangfa，再记录错因。"
       : `${input.paperLabel} 卷错因录入待补；当前只显示本卷记录，不混入其他省份。`,
-    footer: `错题只作本机人工训练记录，只覆盖 ${scope}；不进入行测错题本，不计算正确率或预测分。`,
+    footer: `错题只作本机人工训练记录，只覆盖 ${coverage}；不进入行测错题本，不计算正确率或预测分。`,
   };
 }

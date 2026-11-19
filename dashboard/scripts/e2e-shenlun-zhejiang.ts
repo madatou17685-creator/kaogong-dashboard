@@ -1395,7 +1395,7 @@ async function main(): Promise<void> {
       check(step, "浙江错题条数", zjErrors.keys.length, 1);
       check(step, "浙江错题 key", zjErrors.keys[0], "zhejiang-a-2026/q1/A1");
       checkTrue(step, "标题 2026 卷", zjErrors.text.includes("2026卷错因记录"));
-      checkTrue(step, "说明 15 题全量", zjErrors.text.includes("不冒充15题全量"));
+      checkTrue(step, "说明本卷 3 题", zjErrors.text.includes("浙江A卷3题") && zjErrors.text.includes("不冒充全省题库"));
       checkTrue(step, "浙江只读提示", zjErrors.text.includes("本卷错因录入入口待补"));
       check(step, "浙江无 slm-16 入口", await evaluate<number>(cdp, `document.querySelectorAll('[data-hub-error-book] a[href*="slm-16"]').length`), 0);
 
@@ -1415,7 +1415,7 @@ async function main(): Promise<void> {
       check(step, "江苏错题条数", jsErrors.keys.length, 1);
       check(step, "江苏错题 key", jsErrors.keys[0], "jiangsu-a-2025/q1/A1");
       checkTrue(step, "江苏旧标题", jsErrors.text.includes("2025卷A–H错因记录"));
-      checkTrue(step, "江苏旧说明", jsErrors.text.includes("不冒充28题全量"));
+      checkTrue(step, "江苏本卷 4 题", jsErrors.text.includes("江苏A卷4题") && jsErrors.text.includes("不冒充全省题库"));
     }
 
     // 11. 批注冒烟（浙江题）
@@ -1540,6 +1540,92 @@ async function main(): Promise<void> {
         await waitForCondition(cdp, `document.body.innerText.includes("这个筛选下没有题")`, 10_000),
       );
       check(step, "空态无 43 分母", (await normalizedBody(cdp)).includes("43题"), false);
+    }
+
+    // 15. 共享方法页省份门禁（M62.3）
+    {
+      const step = makeStep(
+        "/shenlun/method/slm-16?province=zhejiang-a",
+        "浙江只读待补，不写江苏数据",
+      );
+      steps.push(step);
+      checkTrue(
+        step,
+        "打开浙江错题页",
+        await navigate(
+          cdp,
+          args.base,
+          "/shenlun/method/slm-16?province=zhejiang-a",
+        ),
+      );
+      checkTrue(
+        step,
+        "待补卡出现",
+        await waitForCondition(
+          cdp,
+          'document.querySelector(\'[data-shenlun-method-pending="error-book"]\') !== null',
+          10_000,
+        ),
+      );
+      check(
+        step,
+        "浙江不渲染勾选表单",
+        await evaluate<number>(
+          cdp,
+          'document.querySelectorAll("[data-shenlun-error-checklist]").length',
+        ),
+        0,
+      );
+      checkTrue(
+        step,
+        "错题文案",
+        (
+          await evaluate<string>(cdp, "document.body.innerText")
+        ).includes("浙江 A 错因记录待补"),
+      );
+
+      checkTrue(
+        step,
+        "打开浙江计划页",
+        await navigate(
+          cdp,
+          args.base,
+          "/shenlun/method/slm-17?province=zhejiang-a",
+        ),
+      );
+      checkTrue(
+        step,
+        "计划待补出现",
+        await waitForCondition(
+          cdp,
+          'document.querySelector(\'[data-shenlun-method-pending="plan"]\') !== null',
+          10_000,
+        ),
+      );
+      check(
+        step,
+        "浙江不渲染计划勾选",
+        await evaluate<number>(
+          cdp,
+          'document.querySelectorAll("[data-shenlun-plan-checklist]").length',
+        ),
+        0,
+      );
+
+      checkTrue(
+        step,
+        "打开江苏错题页",
+        await navigate(cdp, args.base, "/shenlun/method/slm-16"),
+      );
+      checkTrue(
+        step,
+        "江苏仍渲染勾选表单",
+        await waitForCondition(
+          cdp,
+          'document.querySelector("[data-shenlun-error-checklist]") !== null',
+          10_000,
+        ),
+      );
     }
 
     // 14. 运行时边界

@@ -17,6 +17,8 @@ import {
   HubSaveStatus,
   HubStorageError,
 } from "@/components/shenlun-hub/storage-controls";
+import { ShenlunMethodPendingCard } from "@/components/shenlun/shenlun-method-pending";
+import { useShenlunProvince } from "@/components/shenlun/shenlun-province-context";
 
 const SEVERITY_TONE: Record<string, string> = {
   initial: "border-line bg-surface-2 text-muted",
@@ -31,7 +33,7 @@ const SEVERITY_TONE: Record<string, string> = {
  * 「再次出现」才 +1；取消勾选/撤销 = 删除误记，不保留虚假次数。
  * 只读 block 的 A–H 定义，不在这里复制分类。
  */
-export function ShenlunErrorChecklistBlock({
+function JiangsuErrorChecklist({
   block,
 }: {
   block: RawShenlunErrorChecklistBlock;
@@ -296,4 +298,26 @@ export function ShenlunErrorChecklistBlock({
       </p>
     </section>
   );
+}
+
+/**
+ * 省份门禁（M62.3）：A–H 错题本只覆盖 2025 江苏 A；
+ * 浙江视图只渲染待补说明，不调用任何写入 hook。
+ */
+export function ShenlunErrorChecklistBlock({
+  block,
+}: {
+  block: RawShenlunErrorChecklistBlock;
+}) {
+  const province = useShenlunProvince();
+  if (province !== "jiangsu-a") {
+    return (
+      <ShenlunMethodPendingCard
+        testId="error-book"
+        title="浙江 A 错因记录待补"
+        description="A–H 分类当前只覆盖 2025 江苏 A 卷；浙江错题录入尚未接入，这里只显示说明，不会写入江苏数据。"
+      />
+    );
+  }
+  return <JiangsuErrorChecklist block={block} />;
 }

@@ -23,6 +23,11 @@ import { HubStorageError } from "@/components/shenlun-hub/storage-controls";
 import { useShenlunHubErrors } from "@/components/shenlun-hub/use-shenlun-hub-storage";
 import { ShenlunProvinceGuideCard } from "@/components/shenlun/province-guide-card";
 import { ShenlunProvinceSwitch } from "@/components/shenlun/province-switch";
+import { ShenlunBackupPanel } from "@/components/shenlun/shenlun-backup-panel";
+import {
+  ShenlunProvenancePanel,
+  summarizeShenlunProvenance,
+} from "@/components/shenlun/shenlun-provenance";
 import { useShenlunBankProgress } from "@/components/shenlun/use-shenlun-bank-progress";
 import { useShenlunPaperSessions } from "@/components/shenlun/use-shenlun-paper-session";
 import { useShenlunTargetPaper } from "@/components/shenlun/use-shenlun-target-paper";
@@ -461,11 +466,21 @@ export function ShenlunHubPage({
   const defaultPaperId = shenlunProvinceDefaultPaperId(province);
   const defaultPaper =
     manifest.papers.find((paper) => paper.paperId === defaultPaperId) ?? null;
+  const provinceProvenance = manifest.provenance?.[province] ?? null;
 
   return (
     <div className="space-y-6">
       {header}
       <ShenlunProvinceSwitch province={province} options={provinceOptions} />
+
+      {provinceProvenance ? (
+        <div data-shenlun-provenance className="space-y-2">
+          <p className="text-2xs leading-5 text-subtle">
+            内容口径：{summarizeShenlunProvenance(provinceProvenance)}
+          </p>
+          <ShenlunProvenancePanel provenance={provinceProvenance} compact />
+        </div>
+      ) : null}
 
       {!(sessionReady && targetReady) ? (
         <section
@@ -891,12 +906,14 @@ export function ShenlunHubPage({
             compact
             paperYear={errorPaper?.year ?? 2025}
             paperLabel={shenlunProvinceLabel(province)}
-            totalQuestions={manifest.counts.questions}
+            totalQuestions={errorPaper?.questionKeys.length ?? 0}
             errorCodeRange={province === "jiangsu-a" ? "A–H" : null}
             entryAvailable={province === "jiangsu-a"}
           />
         </div>
       </div>
+
+      <ShenlunBackupPanel compact />
 
       <footer className="flex flex-wrap items-center gap-x-4 gap-y-2 border-t border-line pt-4 text-2xs text-subtle">
         <ClipboardList className="size-3.5" aria-hidden />

@@ -455,31 +455,31 @@ test("全部完成：17/17 已读、4/4 已复盘、20/20 计划完成", () => {
   assert.equal(planView.completed, planView.total);
 });
 
-test("错题本文案：江苏默认逐字不变，浙江不伪造 A–H", () => {
+test("错题本文案：江苏用本卷 4 题，浙江不伪造 A–H", () => {
   assert.deepEqual(
     buildHubErrorBookCopy({
       paperYear: 2025,
       paperLabel: "江苏 A",
-      totalQuestions: 28,
+      totalQuestions: 4,
       errorCodeRange: "A–H",
       entryAvailable: true,
       methodAvailable: true,
     }),
     {
       title: "2025 卷 A–H 错因记录",
-      subtitle: "非跨卷 · 只覆盖 2025 江苏 A，不冒充 28 题全量",
+      subtitle: "非跨卷 · 只覆盖 2025 江苏 A 卷 4 题，不冒充全省题库",
       emptyTitle: "还没有 2025 卷 A–H 错因记录",
       emptyDescription:
         "去第 16 节按 A–H 勾选；记录只存本机，不进入行测错题本，也不计算正确率。",
       footer:
-        "错题只作本机人工训练记录，只覆盖 2025 卷 A–H；不进入行测错题本，不计算正确率或预测分。",
+        "错题只作本机人工训练记录，只覆盖 2025 江苏 A 卷 4 题；不进入行测错题本，不计算正确率或预测分。",
     },
   );
 
   const zhejiang = buildHubErrorBookCopy({
     paperYear: 2026,
     paperLabel: "浙江 A",
-    totalQuestions: 15,
+    totalQuestions: 3,
     errorCodeRange: null,
     entryAvailable: false,
     methodAvailable: true,
@@ -487,7 +487,7 @@ test("错题本文案：江苏默认逐字不变，浙江不伪造 A–H", () =>
   assert.equal(zhejiang.title, "2026 卷错因记录");
   assert.equal(
     zhejiang.subtitle,
-    "非跨卷 · 只覆盖 2026 浙江 A，不冒充 15 题全量",
+    "非跨卷 · 只覆盖 2026 浙江 A 卷 3 题，不冒充全省题库",
   );
   assert.equal(zhejiang.emptyTitle, "还没有 2026 卷错因记录");
   assert.equal(
@@ -496,7 +496,7 @@ test("错题本文案：江苏默认逐字不变，浙江不伪造 A–H", () =>
   );
   assert.equal(
     zhejiang.footer,
-    "错题只作本机人工训练记录，只覆盖 2026 卷；不进入行测错题本，不计算正确率或预测分。",
+    "错题只作本机人工训练记录，只覆盖 2026 浙江 A 卷 3 题；不进入行测错题本，不计算正确率或预测分。",
   );
   assert.equal(zhejiang.title.includes("A–H"), false);
 });

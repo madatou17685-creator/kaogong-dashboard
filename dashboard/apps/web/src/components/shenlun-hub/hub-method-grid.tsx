@@ -30,6 +30,7 @@ export function HubMethodGrid({
   guidedByPageId,
   mode = "grid",
   summary = null,
+  provinceSuffix = "",
 }: {
   tutorial: TutorialLearningTutorial | null;
   progress: TutorialProgress | null;
@@ -37,6 +38,8 @@ export function HubMethodGrid({
   guidedByPageId?: Record<string, ShenlunGuidedPageFlag>;
   mode?: "grid" | "summary";
   summary?: HubMethodSummaryView | null;
+  /** 当前省份 query 后缀；浙江时保留 ?province=。 */
+  provinceSuffix?: string;
 }) {
   if (!tutorial?.available) {
     return (
@@ -174,7 +177,7 @@ export function HubMethodGrid({
             <ArrowRight className="size-3" aria-hidden />
           </Link>
           <Link
-            href={tutorial.basePath}
+            href={`${tutorial.basePath}${provinceSuffix}`}
             prefetch={false}
             className="tap-control inline-flex items-center text-2xs text-muted underline decoration-line underline-offset-4 hover:text-ink"
           >
@@ -233,7 +236,7 @@ export function HubMethodGrid({
               {section.pages.map((page) => (
                 <li key={page.pageId}>
                   <Link
-                    href={`${tutorial.basePath}/${page.pageId}`}
+                    href={`${tutorial.basePath}/${page.pageId}${provinceSuffix}`}
                     prefetch={false}
                     className="flex min-h-10 min-w-0 flex-wrap items-start gap-2 rounded-[2px] border border-line bg-surface-2 px-2 py-1.5 transition-colors hover:bg-surface"
                   >

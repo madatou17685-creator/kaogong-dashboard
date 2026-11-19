@@ -13,6 +13,8 @@ import {
   HubStorageError,
   formatShenlunHubDateTime,
 } from "@/components/shenlun-hub/storage-controls";
+import { ShenlunMethodPendingCard } from "@/components/shenlun/shenlun-method-pending";
+import { useShenlunProvince } from "@/components/shenlun/shenlun-province-context";
 
 /**
  * 4 周计划勾选（M19.5 / M19.6 共用）
@@ -192,6 +194,16 @@ export function ShenlunPlanChecklistBlock({
   block: RawShenlunPlanChecklistBlock;
   basePath: string;
 }) {
+  const province = useShenlunProvince();
+  if (province !== "jiangsu-a") {
+    return (
+      <ShenlunMethodPendingCard
+        testId="plan"
+        title="浙江 4 周计划待补"
+        description="当前 4 周计划与真题链接只覆盖江苏 A；浙江计划尚未接入，不会把江苏链接映射到浙江卷。"
+      />
+    );
+  }
   return (
     <ShenlunPlanChecklist
       weeks={block.weeks}
