@@ -15,8 +15,9 @@
 - **跨卷队列（M64.5）**：新增 `kg:shenlun-queue:v1`，题库按行动优先级取最多 10 题；题库条可开始 / 继续 / 结束，作答页显示「连续训练 x/n」与队列上一题 / 下一题 / 完成队列。
 - **复盘页错题衔接（M64.5）**：待改进行内可记 A–H（仅 2025 江苏 A），写入 `kg:shenlun-hub:v1:errors`，来源记「复盘页记入」；编辑仍在 slm-16。
 - **旧 hub 退役（M64.5）**：`/tutorials/shenlun-hub` 308 → `/shenlun`，删除 6 个 legacy 组件，`a11y` / `screenshots` / legacy e2e 同步。
+- **工作台恢复（M64.5）**：从 `shenlun-workbench-m63-m64` 分支合并回 M63/M64 工作台线；首页方法论摘要下方恢复「工作台 x/6」入口，`/shenlun/workbench` 目录 + `/shenlun/workbench/[paperId]/[questionId]` 五阶段详页可用，8 个模型、备份信封第 9 个 key 与 `e2e:shenlun-workbench` 一并恢复。
 - **方法阅读器**：返回 `/shenlun/method`（带省份），不再回首页。
-- 验证（M64.5）：`npm test` **942/942**；build 通过；全量 verify **457/458**（仅 RPT-07 live 漂移）；`e2e:shenlun-bank` **118/118**（含队列与旧 hub 重定向）；`e2e:shenlun-experience` **220/226**（6 条既有：slm-10 / slm-04 / 教程首页复习汇总）；`e2e:shenlun-zhejiang` **252/261**（9 条既有）；`e2e:shenlun-essay-train` **76/77**（「写作框恢复」偶发时序，见 backlog）；responsive 8 路由 × 390/768/1440 **24/24**。
+- 验证（M64.5 + 工作台恢复）：`npm test` **967/967**；build 通过；全量 verify **470/471**（仅 RPT-07 live 漂移）；`e2e:shenlun-bank` **118/118**（含队列与旧 hub 重定向）；`e2e:shenlun-workbench` **62/62**；`e2e:shenlun-experience` **220/226**（6 条既有：slm-10 / slm-04 / 教程首页复习汇总）；`e2e:shenlun-zhejiang` **253/261**（8 条既有）；`e2e:shenlun-essay-train` **76/77**（「写作框恢复」偶发时序，见 backlog）；responsive 8 路由 × 390/768/1440 **24/24**，工作台 390/768/1440 **3/3**。
 
 ## 0.0 M63.1 首页信息架构整理（2026-11-20）
 

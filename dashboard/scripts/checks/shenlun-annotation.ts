@@ -278,20 +278,30 @@ const sla03 = (): CheckResult => {
   );
   if (panel === null) {
     problems.push("hub-material-panel 不可读");
+  } else if (!panel.includes("ShenlunMaterialReader")) {
+    problems.push("材料栏未接共享阅读器");
+  }
+
+  // M63 起批注层与段落标记收进共享阅读器；检查落点随之移动，不降低口径。
+  const reader = readText(
+    "apps/web/src/components/shenlun/shenlun-material-reader.tsx",
+  );
+  if (reader === null) {
+    problems.push("shenlun-material-reader 不可读");
   } else {
-    if (!panel.includes("ShenlunAnnotationSurface")) {
+    if (!reader.includes("ShenlunAnnotationSurface")) {
       problems.push("材料栏未接批注层");
     }
-    if (!panel.includes("ShenlunAnnotationHeader")) {
+    if (!reader.includes("ShenlunAnnotationHeader")) {
       problems.push("材料栏未接批注计数/列表");
     }
-    if (!panel.includes("ShenlunAnnotatedText")) {
+    if (!reader.includes("ShenlunAnnotatedText")) {
       problems.push("材料段未接批注渲染");
     }
-    if (!panel.includes("data-shenlun-annotation-paragraph")) {
+    if (!reader.includes("data-shenlun-annotation-paragraph")) {
       problems.push("材料段缺少批注选区标记");
     }
-    if (!panel.includes("data-shenlun-annotation-material")) {
+    if (!reader.includes("data-shenlun-annotation-material")) {
       problems.push("材料段缺少 materialId 标记");
     }
   }
@@ -325,14 +335,11 @@ const sla03 = (): CheckResult => {
     if (!guided.includes("useShenlunAnnotations(projection.questionKey)")) {
       problems.push("方法论带做页未按 questionKey 接入批注");
     }
-    if (!guided.includes("ShenlunAnnotationSurface")) {
-      problems.push("方法论带做页材料未接批注层");
+    if (!guided.includes("ShenlunMaterialReader")) {
+      problems.push("方法论带做页材料未接共享阅读器");
     }
-    if (!guided.includes('presentation="auto"')) {
+    if (!guided.includes('annotationPresentation="auto"')) {
       problems.push("方法论带做页未按视口选择浮层形态");
-    }
-    if (!guided.includes("data-shenlun-annotation-paragraph")) {
-      problems.push("方法论带做页段落缺少批注选区标记");
     }
   }
 

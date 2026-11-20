@@ -1141,11 +1141,11 @@ async function main(): Promise<void> {
           nextHref: document.querySelector("[data-shenlun-next] a")?.getAttribute("href") ?? null,
           compact: document.querySelector("[data-shenlun-compact-progress]") !== null,
           methodSummary: document.querySelector("[data-hub-method-summary]") !== null,
-          axes: [...document.querySelectorAll("[data-method-axis-summary]")].map((el) => (el.textContent || "").trim()),
+          axes: [...document.querySelectorAll("[data-method-axis-summary]")].filter((el) => el.getClientRects().length > 0).map((el) => (el.textContent || "").trim()),
           methodLinks: document.querySelectorAll('[data-hub-method-summary] a[href^="/shenlun/method/"]').length,
           guideAvailable: document.querySelector("[data-guide-available]")?.textContent?.trim() ?? "",
           questionLinks: new Set([...document.querySelectorAll('a[href^="/shenlun/q/"]')].map((a) => a.getAttribute("href"))).size,
-          typeCards: document.querySelectorAll("[data-shenlun-type]").length,
+          typeCards: [...document.querySelectorAll("[data-shenlun-type]")].filter((el) => el.getClientRects().length > 0).length,
           height: document.documentElement.scrollHeight,
           scrollWidth: document.documentElement.scrollWidth,
           innerWidth: window.innerWidth,
@@ -1843,6 +1843,9 @@ async function main(): Promise<void> {
           10_000,
         ),
       );
+      // 等客户端 hydration：卡片和年份按钮在 SSR 里已存在，
+      // 但 onClick 还没挂上时点击会静默丢失。
+      await sleep(600);
       check(
         step,
         "6 张提纲卡",

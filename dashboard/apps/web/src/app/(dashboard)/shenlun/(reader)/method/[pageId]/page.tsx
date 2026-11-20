@@ -72,6 +72,7 @@ export default async function ShenlunMethodPage({
         backHref={buildProvinceHref("/shenlun/method", province)}
         backLabel="方法论目录"
         guided={guided}
+        province={province}
       />
     </ShenlunProvinceProvider>
   );

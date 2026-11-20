@@ -1,0 +1,423 @@
+{
+  "schemaVersion": 1,
+  "methodVersion": "2026-11-19.2",
+  "questionKey": "zhejiang-a-2026/q1",
+  "questionType": "公文写作",
+  "audit": {
+    "chunks": [
+      {
+        "text": "根据资料3",
+        "role": "scope",
+        "note": "范围只有资料 3；不要扩散到其他材料。"
+      },
+      {
+        "text": "，以",
+        "role": "requirement",
+        "note": "题干给了固定标题，不能另起标题。"
+      },
+      {
+        "text": "“‘缺电大省’不再缺电 电力结构面貌一新”",
+        "role": "noun",
+        "note": "给定标题要逐字使用；标题本身就是格式分。"
+      },
+      {
+        "text": "为题",
+        "role": "requirement",
+        "note": "“为题”说明标题已定，正文围绕标题展开。"
+      },
+      {
+        "text": "，写一份简报",
+        "role": "verb",
+        "note": "文种是简报：客观、简洁、按事实组织，不写主观评论。"
+      },
+      {
+        "text": "，梳理浙江电力蝶变轨迹",
+        "role": "noun",
+        "note": "内容一：蝶变轨迹（从缺电到不再缺电的过程）。"
+      },
+      {
+        "text": "，介绍现今浙江电力结构概况",
+        "role": "noun",
+        "note": "内容二：现今结构（电源类型与装机数据）。"
+      },
+      {
+        "text": "。（20分）",
+        "role": "score",
+        "note": "20 分、不超过 350 字；按 5 个采分点准备，格式单列一点。"
+      }
+    ],
+    "expected": {
+      "questionType": "公文写作",
+      "object": "浙江电力蝶变简报（蝶变轨迹+现今结构概况）",
+      "scopeMaterialIds": ["m3"],
+      "answerForm": "official-doc",
+      "sentenceRange": [3, 6],
+      "pointCountRange": [4, 5]
+    },
+    "traps": [
+      "改标题或漏给定标题。",
+      "写成议论文/短评，加入主观评价。",
+      "只写现状，不写蝶变轨迹。",
+      "堆材料场景（码头抓斗、厂房屋顶）而不写结构数据。",
+      "超过 350 字。"
+    ]
+  },
+  "candidates": [
+    {
+      "candidateId": "c-zj-d-1",
+      "materialId": "m3",
+      "paragraphId": "m3-p1",
+      "quote": "2003年，浙江成为全国拉闸限电范围最大、缺电最严重的省份之一",
+      "role": "problem",
+      "pointId": "q1-p2",
+      "trap": null,
+      "note": "蝶变起点：缺电最严重的现实。"
+    },
+    {
+      "candidateId": "c-zj-d-2",
+      "materialId": "m3",
+      "paragraphId": "m3-p1",
+      "quote": "一次能源自给率长期低于10%",
+      "role": "problem",
+      "pointId": "q1-p2",
+      "trap": null,
+      "note": "缺电的根因：能源资源小省。"
+    },
+    {
+      "candidateId": "c-zj-d-3",
+      "materialId": "m3",
+      "paragraphId": "m3-p1",
+      "quote": "“宁肯电等发展，不要发展等电”",
+      "role": "meaning",
+      "pointId": "q1-p2",
+      "trap": null,
+      "note": "政策转向的标志性判断。"
+    },
+    {
+      "candidateId": "c-zj-d-4",
+      "materialId": "m3",
+      "paragraphId": "m3-p2",
+      "quote": "实施“风光倍增计划”，优化电源结构",
+      "role": "measure",
+      "pointId": "q1-p2",
+      "trap": null,
+      "note": "蝶变起点的关键动作：风光倍增、优化结构。"
+    },
+    {
+      "candidateId": "c-zj-f-1",
+      "materialId": "m3",
+      "paragraphId": "m3-p3",
+      "quote": "年供应量突破6000万吨，彻底打通了电厂的“口粮通道”",
+      "role": "effect",
+      "pointId": "q1-p3",
+      "trap": null,
+      "note": "电从远方来：海上煤田的供应能力。"
+    },
+    {
+      "candidateId": "c-zj-f-2",
+      "materialId": "m3",
+      "paragraphId": "m3-p4",
+      "quote": "浙北—福州1000千伏特高压交流输变电工程、白鹤滩—浙江±800千伏特高压直流输电工程等外电入浙大通道相继建成投运",
+      "role": "measure",
+      "pointId": "q1-p3",
+      "trap": null,
+      "note": "电从远方来：特高压通道。"
+    },
+    {
+      "candidateId": "c-zj-f-3",
+      "materialId": "m3",
+      "paragraphId": "m3-p4",
+      "quote": "2023年，浙江省与宁、新、川、晋、闽、青、甘7省（自治区）签订长期协议外购电量1920亿千瓦时",
+      "role": "measure",
+      "pointId": "q1-p3",
+      "trap": null,
+      "note": "电从远方来：长期外购电量。"
+    },
+    {
+      "candidateId": "c-zj-n-1",
+      "materialId": "m3",
+      "paragraphId": "m3-p5",
+      "quote": "截至今年10月底，浙江省内电源总装机达1.74亿千瓦，年内新增电源装机2183万千瓦，创下历史新高",
+      "role": "effect",
+      "pointId": "q1-p4",
+      "trap": null,
+      "note": "电从身边来：总装机与新增装机。"
+    },
+    {
+      "candidateId": "c-zj-n-2",
+      "materialId": "m3",
+      "paragraphId": "m3-p5",
+      "quote": "象山长大涂光伏电站、华电玉环1号海上风电等新能源项目陆续投产发电",
+      "role": "measure",
+      "pointId": "q1-p4",
+      "trap": null,
+      "note": "电从身边来：光伏、海上风电项目投产。"
+    },
+    {
+      "candidateId": "c-zj-n-3",
+      "materialId": "m3",
+      "paragraphId": "m3-p5",
+      "quote": "宁海抽水蓄能、磐安抽水蓄能等电站陆续开工",
+      "role": "measure",
+      "pointId": "q1-p4",
+      "trap": null,
+      "note": "电从身边来：抽蓄项目开工。"
+    },
+    {
+      "candidateId": "c-zj-s-1",
+      "materialId": "m3",
+      "paragraphId": "m3-p5",
+      "quote": "全省光伏装机达6183万千瓦",
+      "role": "effect",
+      "pointId": "q1-p5",
+      "trap": null,
+      "note": "现今结构：光伏装机。"
+    },
+    {
+      "candidateId": "c-zj-s-2",
+      "materialId": "m3",
+      "paragraphId": "m3-p5",
+      "quote": "水电和抽蓄总装机分别达731万千瓦、988万千瓦，风电总装机达655万千瓦，核电总装机达920万千瓦",
+      "role": "effect",
+      "pointId": "q1-p5",
+      "trap": null,
+      "note": "现今结构：水电/抽蓄/风电/核电。"
+    },
+    {
+      "candidateId": "c-zj-s-3",
+      "materialId": "m3",
+      "paragraphId": "m3-p6",
+      "quote": "截至10月底，全省煤电总装机达5773万千瓦",
+      "role": "effect",
+      "pointId": "q1-p5",
+      "trap": null,
+      "note": "现今结构：煤电装机。"
+    },
+    {
+      "candidateId": "c-zj-t-1",
+      "materialId": "m3",
+      "paragraphId": "m3-p1",
+      "quote": "时光回溯到本世纪初",
+      "role": "background",
+      "pointId": null,
+      "trap": "background",
+      "note": "时间过渡句，可保留一句，不要单独成段。"
+    },
+    {
+      "candidateId": "c-zj-t-2",
+      "materialId": "m3",
+      "paragraphId": "m3-p1",
+      "quote": "每到夏季，工厂“停三开四”成为常态",
+      "role": "background",
+      "pointId": null,
+      "trap": "background",
+      "note": "缺电场景，可作一句铺垫；不要展开。"
+    },
+    {
+      "candidateId": "c-zj-t-3",
+      "materialId": "m3",
+      "paragraphId": "m3-p2",
+      "quote": "在习近平总书记前瞻思考、全局谋划、整体推进的科学思想指引下",
+      "role": "background",
+      "pointId": null,
+      "trap": "background",
+      "note": "政策背景；简报里可压缩，不必整句照抄。"
+    },
+    {
+      "candidateId": "c-zj-t-4",
+      "materialId": "m3",
+      "paragraphId": "m3-p3",
+      "quote": "北仑发电厂输煤码头，一派繁忙的景象",
+      "role": "background",
+      "pointId": null,
+      "trap": "background",
+      "note": "场景描写，不是结构数据。"
+    },
+    {
+      "candidateId": "c-zj-t-5",
+      "materialId": "m3",
+      "paragraphId": "m3-p5",
+      "quote": "其中，安装在住宅、厂房等屋顶的分布式光伏装机达5143万千瓦",
+      "role": "measure",
+      "pointId": null,
+      "trap": "process",
+      "note": "分布式细节；简报用“光伏 6183 万千瓦”即可。"
+    },
+    {
+      "candidateId": "c-zj-t-6",
+      "materialId": "m3",
+      "paragraphId": "m3-p5",
+      "quote": "其采用的“自发自用、余电上网”模式",
+      "role": "measure",
+      "pointId": null,
+      "trap": "process",
+      "note": "模式细节，不是结构概况的主干。"
+    },
+    {
+      "candidateId": "c-zj-t-7",
+      "materialId": "m3",
+      "paragraphId": "m3-p6",
+      "quote": "今年，浙江新增清洁煤电500万千瓦",
+      "role": "measure",
+      "pointId": null,
+      "trap": "process",
+      "note": "新增煤电是过程数据；结构概况用总装机。"
+    },
+    {
+      "candidateId": "c-zj-t-8",
+      "materialId": "m3",
+      "paragraphId": "m3-p6",
+      "quote": "这些煤电项目创新建设高效率、大容量机组",
+      "role": "measure",
+      "pointId": null,
+      "trap": "process",
+      "note": "技术细节；简报不展开。"
+    }
+  ],
+  "buckets": [
+    {
+      "bucketId": "b-zj-format",
+      "label": "格式：给定标题＋简报正文",
+      "labelSource": "derived",
+      "rationale": "格式单列一组，不从材料选句；标题必须逐字使用，正文按“蝶变轨迹＋现今结构”组织。",
+      "candidateIds": [],
+      "order": 1,
+      "pointId": "q1-p1"
+    },
+    {
+      "bucketId": "b-zj-start",
+      "label": "蝶变起点",
+      "labelSource": "material",
+      "rationale": "本世纪初严重缺电、一次能源自给率低；政策转向，实施风光倍增、优化电源结构。",
+      "candidateIds": ["c-zj-d-1", "c-zj-d-2", "c-zj-d-3", "c-zj-d-4"],
+      "order": 2,
+      "pointId": "q1-p2"
+    },
+    {
+      "bucketId": "b-zj-far",
+      "label": "电从远方来",
+      "labelSource": "material",
+      "rationale": "建输煤码头形成“海上煤田”，建特高压外电入浙通道，长期外购电量。",
+      "candidateIds": ["c-zj-f-1", "c-zj-f-2", "c-zj-f-3"],
+      "order": 3,
+      "pointId": "q1-p3"
+    },
+    {
+      "bucketId": "b-zj-near",
+      "label": "电从身边来、创新来",
+      "labelSource": "material",
+      "rationale": "核电、水电、光伏、抽蓄、风电等项目陆续投产；总装机与新增装机创新高。",
+      "candidateIds": ["c-zj-n-1", "c-zj-n-2", "c-zj-n-3"],
+      "order": 4,
+      "pointId": "q1-p4"
+    },
+    {
+      "bucketId": "b-zj-structure",
+      "label": "现今结构概况",
+      "labelSource": "material",
+      "rationale": "用装机数据说明多源并存：光伏、水电、抽蓄、风电、核电、煤电。",
+      "candidateIds": ["c-zj-s-1", "c-zj-s-2", "c-zj-s-3"],
+      "order": 5,
+      "pointId": "q1-p5"
+    }
+  ],
+  "shapes": [
+    {
+      "version": "single",
+      "label": "单版本参考结构",
+      "structure": "给定标题＋导语（本世纪初缺电/政策转向）→ 电从远方来 → 电从身边来/创新来 → 现今结构（装机数据）。",
+      "bucketOrder": [
+        "b-zj-format",
+        "b-zj-start",
+        "b-zj-far",
+        "b-zj-near",
+        "b-zj-structure"
+      ],
+      "sentencePattern": "“缺电大省”不再缺电 电力结构面貌一新\n本世纪初……。\n一方面，推动电从“远方来”。……\n另一方面，谋划电从“身边来”“创新来”。……\n截至今年10月底，全省总装机……。",
+      "wordCount": 350,
+      "risk": "简报要客观、按时间+结构组织；不要把材料里的场景描写和口号堆进去。",
+      "bestFor": "只有一版参考答案时，先学“标题—导语—轨迹—结构”的简报骨架。"
+    }
+  ],
+  "referenceAnchors": [
+    {
+      "pointId": "q1-p1",
+      "referenceId": "q1-r1",
+      "quote": "“缺电大省”不再缺电 电力结构面貌一新"
+    },
+    {
+      "pointId": "q1-p2",
+      "referenceId": "q1-r1",
+      "quote": "本世纪初，浙江是拉闸限电范围最大、缺电最严重的省份之一，一次能源自给率长期低于10%，经济发展受限。在习近平科学思想指引下，浙江出台一系列政策，实施“风光倍增计划”，优化电源结构，支撑能源绿色低碳转型"
+    },
+    {
+      "pointId": "q1-p3",
+      "referenceId": "q1-r1",
+      "quote": "一方面，推动电从“远方来”。建设北仑发电厂输煤码头，承接外省和海运煤炭，年供应量突破6000万吨，打通电厂“口粮通道”；建成“浙北-福州”“白鹤滩-浙江”等外电入浙大通道，与7省（自治区）签订长期协议外购电量1920亿千瓦时"
+    },
+    {
+      "pointId": "q1-p4",
+      "referenceId": "q1-r1",
+      "quote": "另一方面，谋划电从“身边来”“创新来”。近10年，核电、水电、光伏等项目陆续投产发电"
+    },
+    {
+      "pointId": "q1-p5",
+      "referenceId": "q1-r1",
+      "quote": "截至今年10月底，全省总装机1.74亿千瓦。其中光伏6183万千瓦，水电731万千瓦，抽蓄988万千瓦，风电655万千瓦，核电920万千瓦，煤电5773万千瓦"
+    }
+  ],
+  "checks": {
+    "summarySentence": "optional",
+    "leadingWordChars": [4, 8],
+    "maxSentenceChars": 80,
+    "formRequirement": "给定标题；简报正文按“蝶变轨迹 + 现今结构概况”组织；不超过350字。",
+    "waterWords": [
+      "随着",
+      "近年来",
+      "不断",
+      "进一步",
+      "高度重视",
+      "众所周知",
+      "综上所述",
+      "由此可见"
+    ],
+    "formatChecklist": [
+      {
+        "label": "给定标题",
+        "keywords": ["缺电大省", "电力结构面貌一新"],
+        "required": true,
+        "note": "必须逐字使用题干标题，不能另起。"
+      },
+      {
+        "label": "蝶变轨迹",
+        "keywords": ["本世纪初", "拉闸限电", "缺电"],
+        "required": true,
+        "note": "要写清从缺电到不再缺电的过程。"
+      },
+      {
+        "label": "现今结构概况",
+        "keywords": ["装机", "光伏", "核电", "风电"],
+        "required": true,
+        "note": "至少写到两类电源和总装机。"
+      },
+      {
+        "label": "层次词",
+        "keywords": ["一方面", "另一方面", "其中"],
+        "required": false,
+        "note": "简报用层次词更清楚；不是硬性格式。"
+      }
+    ]
+  },
+  "commonTraps": [
+    "改标题或漏给定标题。",
+    "写成议论文/短评，加入主观评价。",
+    "只写现状，不写蝶变轨迹。",
+    "堆材料场景，不写结构数据。",
+    "超过350字。"
+  ],
+  "nextQuestions": [
+    "jiangsu-a-2026/q3",
+    "jiangsu-a-2025/q3",
+    "jiangsu-a-2024/q3"
+  ]
+}

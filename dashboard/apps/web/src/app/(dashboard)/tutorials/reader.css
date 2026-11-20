@@ -13,6 +13,12 @@
 .tutorial-reader .text-\[13px\] {
   font-size: calc(13px * var(--reader-scale, 1));
 }
+.tutorial-reader .text-\[14px\] {
+  font-size: calc(14px * var(--reader-scale, 1));
+}
+.tutorial-reader .text-\[12px\] {
+  font-size: calc(12px * var(--reader-scale, 1));
+}
 .tutorial-reader .text-\[11px\] {
   font-size: calc(11px * var(--reader-scale, 1));
 }
@@ -33,6 +39,14 @@
 }
 .tutorial-reader .text-xl {
   font-size: calc(24px * var(--reader-scale, 1));
+}
+
+/* 含带做的方法页：正文放宽到 1180px，带做块占满，普通内容仍保持 860px 阅读宽度。 */
+.reader-wide > :not([data-block-type="shenlun-guided"]) {
+  width: 100%;
+  max-width: 860px;
+  margin-left: auto;
+  margin-right: auto;
 }
 
 /* 目录收起：≥1536 保留右侧页内导航，否则单栏；zen 规则放在最后优先。 */

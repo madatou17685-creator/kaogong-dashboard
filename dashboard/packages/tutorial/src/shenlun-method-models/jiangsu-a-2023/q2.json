@@ -1,0 +1,500 @@
+{
+  "schemaVersion": 1,
+  "methodVersion": "2026-11-19.1",
+  "questionKey": "jiangsu-a-2023/q2",
+  "questionType": "综合分析",
+  "audit": {
+    "chunks": [
+      {
+        "text": "“父母在，不远游，游必有方。”",
+        "role": "noun",
+        "note": "要解释的句子本身；三个分句对应三种尽孝情境，不能只翻译字面。"
+      },
+      {
+        "text": "是我国传统文化中的经典语录",
+        "role": "noun",
+        "note": "句子有传统文化背景，但题目问的是「当代内涵」，不能停在古代语境。"
+      },
+      {
+        "text": "，请结合“给定资料5”中的事例",
+        "role": "scope",
+        "note": "材料范围只有资料 5；三个事例（黄旭华、周先生、小万）必须全部用上。"
+      },
+      {
+        "text": "，谈谈你对这句话当代内涵的理解和认识",
+        "role": "verb",
+        "note": "动词是「谈谈理解和认识」，题型为综合分析：表态—分析—结论。"
+      },
+      {
+        "text": "。（20分）",
+        "role": "score",
+        "note": "20 分、250 字左右；按 5 个采分点准备。"
+      }
+    ],
+    "expected": {
+      "questionType": "综合分析",
+      "object": "“父母在，不远游，游必有方”的当代内涵（结合资料 5 事例）",
+      "scopeMaterialIds": ["m5"],
+      "answerForm": "free",
+      "sentenceRange": [4, 8],
+      "pointCountRange": [4, 5]
+    },
+    "traps": [
+      "只翻译原句或空谈孝道，不结合三个事例。",
+      "把三个事例写成故事复述，不提炼「陪伴／尽忠／两全」三种尽孝方式。",
+      "只写「要孝顺」一个观点，漏掉忠孝关系与平衡取舍。",
+      "把黄旭华写成「不孝」的反面案例，误解材料的「忠即是孝」。",
+      "忽略「游必有方」的「方」，结论没有落到安排与平衡。"
+    ]
+  },
+  "candidates": [
+    {
+      "candidateId": "c-st-1",
+      "materialId": "m5",
+      "paragraphId": "m5-p1",
+      "quote": "孝顺父母长辈，天经地义",
+      "role": "meaning",
+      "pointId": "q2-p1",
+      "trap": null,
+      "note": "表态的根：孝亲敬老仍是天经地义，这是当代内涵的前提。"
+    },
+    {
+      "candidateId": "c-st-t1",
+      "materialId": "m5",
+      "paragraphId": "m5-p1",
+      "quote": "经典的熏陶对不同的人的行为有着怎样的影响呢？",
+      "role": "background",
+      "pointId": null,
+      "trap": "background",
+      "note": "材料的设问句，不是可以写进答案的观点。"
+    },
+    {
+      "candidateId": "c-st-t2",
+      "materialId": "m5",
+      "paragraphId": "m5-p1",
+      "quote": "出自《论语·里仁》，几千年来一直是儒家文化的经典语录",
+      "role": "background",
+      "pointId": null,
+      "trap": "background",
+      "note": "出处与经典地位是背景，不是当代内涵。"
+    },
+    {
+      "candidateId": "c-w-1",
+      "materialId": "m5",
+      "paragraphId": "m5-p8",
+      "quote": "小万决定辞职回家陪爷爷。",
+      "role": "measure",
+      "pointId": "q2-p2",
+      "trap": null,
+      "note": "陪伴优先的核心事实：辞职回家陪爷爷。"
+    },
+    {
+      "candidateId": "c-w-2",
+      "materialId": "m5",
+      "paragraphId": "m5-p8",
+      "quote": "她希望陪伴期间能帮助爷爷完成他的愿望，让他快乐地度过余生。",
+      "role": "effect",
+      "pointId": "q2-p2",
+      "trap": null,
+      "note": "陪伴的目的与效果：完成愿望、安度晚年。"
+    },
+    {
+      "candidateId": "c-w-3",
+      "materialId": "m5",
+      "paragraphId": "m5-p8",
+      "quote": "今年国庆节前夕，小万为爷爷实现了“去北京”的心愿。",
+      "role": "effect",
+      "pointId": "q2-p2",
+      "trap": null,
+      "note": "具体成效：圆了爷爷去北京的心愿。"
+    },
+    {
+      "candidateId": "c-w-4",
+      "materialId": "m5",
+      "paragraphId": "m5-p8",
+      "quote": "有了孙女的陪伴，每天都很幸福。",
+      "role": "effect",
+      "pointId": "q2-p2",
+      "trap": null,
+      "note": "老人主观感受：陪伴带来日常幸福。"
+    },
+    {
+      "candidateId": "c-w-5",
+      "materialId": "m5",
+      "paragraphId": "m5-p8",
+      "quote": "“孙女带独居爷爷游中国”的话题受到广泛关注",
+      "role": "effect",
+      "pointId": "q2-p2",
+      "trap": null,
+      "note": "社会反响：陪伴行为获得公众认可；可写但优先级低于家庭效果。"
+    },
+    {
+      "candidateId": "c-w-t1",
+      "materialId": "m5",
+      "paragraphId": "m5-p8",
+      "quote": "小万2020年大学毕业后留在C市工作",
+      "role": "background",
+      "pointId": null,
+      "trap": "background",
+      "note": "小万的工作背景，不是「陪伴优先」的论证。"
+    },
+    {
+      "candidateId": "c-w-t2",
+      "materialId": "m5",
+      "paragraphId": "m5-p8",
+      "quote": "她把这一段视频发布到抖音上",
+      "role": "measure",
+      "pointId": null,
+      "trap": "process",
+      "note": "拍视频、发抖音是传播动作，不是尽孝方式本身。"
+    },
+    {
+      "candidateId": "c-w-t3",
+      "materialId": "m5",
+      "paragraphId": "m5-p8",
+      "quote": "一开始，父母并不支持小万的决定",
+      "role": "background",
+      "pointId": null,
+      "trap": "background",
+      "note": "家人的态度变化是情节，不是采分点。"
+    },
+    {
+      "candidateId": "c-h-1",
+      "materialId": "m5",
+      "paragraphId": "m5-p3",
+      "quote": "放弃学医，改学造船",
+      "role": "measure",
+      "pointId": "q2-p3",
+      "trap": null,
+      "note": "黄旭华把个人志向转向国家需要。"
+    },
+    {
+      "candidateId": "c-h-2",
+      "materialId": "m5",
+      "paragraphId": "m5-p3",
+      "quote": "国家要建造核潜艇，这是国家机密，你愿意一辈子隐姓埋名参加吗？",
+      "role": "measure",
+      "pointId": "q2-p3",
+      "trap": null,
+      "note": "隐姓埋名参加国家机密任务，是「尽忠」的关键事实。"
+    },
+    {
+      "candidateId": "c-h-3",
+      "materialId": "m5",
+      "paragraphId": "m5-p3",
+      "quote": "他开始了长达30年的艰难研发历程",
+      "role": "measure",
+      "pointId": "q2-p3",
+      "trap": null,
+      "note": "30 年研发，说明尽忠的长期代价。"
+    },
+    {
+      "candidateId": "c-h-4",
+      "materialId": "m5",
+      "paragraphId": "m5-p4",
+      "quote": "黄旭华30年没有回老家",
+      "role": "measure",
+      "pointId": "q2-p3",
+      "trap": null,
+      "note": "30 年未回老家，是「舍小家」的直接证据。"
+    },
+    {
+      "candidateId": "c-h-5",
+      "materialId": "m5",
+      "paragraphId": "m5-p4",
+      "quote": "“对国家的忠，就是对父母最大的孝敬。”",
+      "role": "meaning",
+      "pointId": "q2-p3",
+      "trap": null,
+      "note": "材料的核心判断句：忠即是孝，直接支撑 p3。"
+    },
+    {
+      "candidateId": "c-h-6",
+      "materialId": "m5",
+      "paragraphId": "m5-p4",
+      "quote": "直到父亲去世，黄旭华也没有回家送父亲一程",
+      "role": "measure",
+      "pointId": "q2-p3",
+      "trap": null,
+      "note": "极端取舍的事实；写的时候要带材料的态度，不能写成不孝。"
+    },
+    {
+      "candidateId": "c-h-t1",
+      "materialId": "m5",
+      "paragraphId": "m5-p3",
+      "quote": "父母希望他长大后继承祖业",
+      "role": "background",
+      "pointId": null,
+      "trap": "background",
+      "note": "父母期待是背景，不是黄旭华尽忠尽孝的方式。"
+    },
+    {
+      "candidateId": "c-h-t2",
+      "materialId": "m5",
+      "paragraphId": "m5-p4",
+      "quote": "黄妈妈一遍又一遍地仔细阅读着，老泪纵横",
+      "role": "measure",
+      "pointId": null,
+      "trap": "process",
+      "note": "母亲读杂志的画面是细节，写进 250 字答案会挤掉分析。"
+    },
+    {
+      "candidateId": "c-z-1",
+      "materialId": "m5",
+      "paragraphId": "m5-p6",
+      "quote": "想到要为家里的老母亲尽孝，坚决要求回到了家乡",
+      "role": "measure",
+      "pointId": "q2-p4",
+      "trap": null,
+      "note": "周先生的选择：为尽孝回到家乡。"
+    },
+    {
+      "candidateId": "c-z-2",
+      "materialId": "m5",
+      "paragraphId": "m5-p6",
+      "quote": "在家乡我是高学历，工作上我得到了领导重用，入了党，成为了市级骨干教师，还走上了领导岗位",
+      "role": "effect",
+      "pointId": "q2-p4",
+      "trap": null,
+      "note": "事业并未牺牲：回乡后仍获重用、成长。"
+    },
+    {
+      "candidateId": "c-z-3",
+      "materialId": "m5",
+      "paragraphId": "m5-p6",
+      "quote": "我陪伴老母亲安度晚年，让她幸福地度过了九十三岁",
+      "role": "effect",
+      "pointId": "q2-p4",
+      "trap": null,
+      "note": "尽孝效果：陪伴母亲至九十三岁。"
+    },
+    {
+      "candidateId": "c-z-4",
+      "materialId": "m5",
+      "paragraphId": "m5-p6",
+      "quote": "为国、为家乡尽忠，为老人尽孝，我心安无愧",
+      "role": "meaning",
+      "pointId": "q2-p4",
+      "trap": null,
+      "note": "周先生自己的总结：忠孝可以两全。"
+    },
+    {
+      "candidateId": "c-z-5",
+      "materialId": "m5",
+      "paragraphId": "m5-p6",
+      "quote": "而那些有在本地工作的儿女陪伴在身边的老人们，则过得其乐融融",
+      "role": "effect",
+      "pointId": "q2-p4",
+      "trap": null,
+      "note": "对照效果：本地陪伴让老人其乐融融。"
+    },
+    {
+      "candidateId": "c-z-t1",
+      "materialId": "m5",
+      "paragraphId": "m5-p6",
+      "quote": "我的同学都分配在城市，只有我",
+      "role": "background",
+      "pointId": null,
+      "trap": "background",
+      "note": "同学分配去向是对比背景，不是论证本身。"
+    },
+    {
+      "candidateId": "c-z-t2",
+      "materialId": "m5",
+      "paragraphId": "m5-p6",
+      "quote": "论退休工资，我现在还高过留在大城市的同学",
+      "role": "effect",
+      "pointId": null,
+      "trap": "duplicate",
+      "note": "收入对比只是附加结果，写进答案会分散「忠孝两全」的论证。"
+    },
+    {
+      "candidateId": "c-c-1",
+      "materialId": "m5",
+      "paragraphId": "m5-p1",
+      "quote": "游必有方。",
+      "role": "meaning",
+      "pointId": "q2-p5",
+      "trap": null,
+      "note": "结论的落点：关键不在「游不游」，而在「有方」。"
+    },
+    {
+      "candidateId": "c-c-2",
+      "materialId": "m5",
+      "paragraphId": "m5-p6",
+      "quote": "子女在做事业选择时首先要考虑父母晚年的生活安排，不能离太远",
+      "role": "meaning",
+      "pointId": "q2-p5",
+      "trap": null,
+      "note": "周先生给青年的建议：先安排父母晚年。"
+    },
+    {
+      "candidateId": "c-c-3",
+      "materialId": "m5",
+      "paragraphId": "m5-p8",
+      "quote": "同时，他也希望孙女能规划好自己的事业和生活",
+      "role": "meaning",
+      "pointId": "q2-p5",
+      "trap": null,
+      "note": "爷爷的期待：后辈也要规划事业与生活，不能只讲牺牲。"
+    },
+    {
+      "candidateId": "c-c-4",
+      "materialId": "m5",
+      "paragraphId": "m5-p8",
+      "quote": "后辈们生活得好，我就开心",
+      "role": "meaning",
+      "pointId": "q2-p5",
+      "trap": null,
+      "note": "长辈视角：后辈过得好也是尽孝的结果。"
+    }
+  ],
+  "buckets": [
+    {
+      "bucketId": "b-stance",
+      "label": "孝顺父母",
+      "labelSource": "material",
+      "rationale": "开篇先表态：孝亲敬老是天经地义；但「当代」二字要求尽孝方式随时代变化。",
+      "candidateIds": ["c-st-1"],
+      "order": 1,
+      "pointId": "q2-p1"
+    },
+    {
+      "bucketId": "b-companion",
+      "label": "辞职陪伴",
+      "labelSource": "material",
+      "rationale": "小万代表「陪伴优先」：辞职回家、帮爷爷圆梦，是尽孝最朴素的一种。",
+      "candidateIds": ["c-w-1", "c-w-2", "c-w-3", "c-w-4", "c-w-5"],
+      "order": 2,
+      "pointId": "q2-p2"
+    },
+    {
+      "bucketId": "b-loyalty",
+      "label": "为国尽忠",
+      "labelSource": "material",
+      "rationale": "黄旭华代表「尽忠即尽孝」：弃医造船、隐姓埋名三十年，以国家使命回报父母。",
+      "candidateIds": ["c-h-1", "c-h-2", "c-h-3", "c-h-4", "c-h-5", "c-h-6"],
+      "order": 3,
+      "pointId": "q2-p3"
+    },
+    {
+      "bucketId": "b-balance",
+      "label": "尽忠尽孝",
+      "labelSource": "material",
+      "rationale": "周先生代表「忠孝两全」：回乡任教，既为家乡尽忠，又陪母亲至九十三岁。",
+      "candidateIds": ["c-z-1", "c-z-2", "c-z-3", "c-z-4", "c-z-5"],
+      "order": 4,
+      "pointId": "q2-p4"
+    },
+    {
+      "bucketId": "b-conclusion",
+      "label": "游必有方",
+      "labelSource": "material",
+      "rationale": "结论落到「方」：不是禁止远游，而是把父母晚年安排妥当，在事业、国家需要与亲情间平衡。",
+      "candidateIds": ["c-c-1", "c-c-2", "c-c-3", "c-c-4"],
+      "order": 5,
+      "pointId": "q2-p5"
+    }
+  ],
+  "shapes": [
+    {
+      "version": "xiaoma",
+      "label": "小马哥结构（解释—三层—结论）",
+      "structure": "开头一句解释表态；三层并列：陪伴是最基本的孝（小万）/ 尽忠也是尽孝（黄旭华）/ 忠孝可以两全（周先生）；结尾收束到平衡取舍。",
+      "bucketOrder": ["b-stance", "b-companion", "b-loyalty", "b-balance", "b-conclusion"],
+      "sentencePattern": "这句话强调孝亲敬老，但尽孝方式应随时代而变。陪伴是最基本的孝：小万辞职回乡陪伴独居爷爷，帮其完成去北京的心愿，让老人安度晚年。尽忠也是尽孝：黄旭华弃医学造船、隐姓埋名三十年，以对国家尽忠回报父母。忠孝可以两全：周先生毕业后回乡任教，既为家乡尽忠，又陪母亲至九十三岁。因此，当代青年应结合国家需要、事业发展与父母实际，做好平衡取舍。",
+      "wordCount": 218,
+      "risk": "三个人物各成一条，容易写成故事复述；每条都要把「尽孝方式」提炼在句首。",
+      "bestFor": "三个事例界限清楚，先保「陪伴—尽忠—两全」三层递进时。"
+    },
+    {
+      "version": "bailu",
+      "label": "白鹭结构（按原句成分拆解）",
+      "structure": "把题干原句拆成三层：「父母在」是情感前提（小万）；「不远游」不再是地理禁令（黄旭华、周先生）；「游必有方」是核心，「方」是安顿之方；最后收束到沟通、安排与平衡。",
+      "bucketOrder": ["b-stance", "b-companion", "b-loyalty", "b-balance", "b-conclusion"],
+      "sentencePattern": "这句话在当代应读作三层：“父母在”是情感前提，孝亲敬老仍是天经地义，小万辞职陪爷爷、帮其圆梦正是当代表达；“不远游”不再是地理禁令，黄旭华隐姓埋名三十年、未能送父，忠即是孝，周先生回乡任教、陪母至九十三岁，忠孝两全；“游必有方”才是核心，“方”是安顿之方：或妥善安排陪伴与事业，或以国家使命告慰父母，或兼顾事业与尽孝。故当代尽孝，重在以沟通消解误解、以安排托底晚年，在个人发展、国家需要与亲情之间找到平衡。",
+      "wordCount": 238,
+      "risk": "按原句成分拆解容易写成三层空论，三个人物必须分别落在对应成分里，否则扣题但缺事例。",
+      "bestFor": "想让答案与题干原句高度贴合、阅卷时「扣题感」更强时。"
+    }
+  ],
+  "referenceAnchors": [
+    {
+      "pointId": "q2-p1",
+      "referenceId": "q2-r2",
+      "quote": "这句话强调孝亲敬老，但尽孝方式应随时代而变"
+    },
+    {
+      "pointId": "q2-p1",
+      "referenceId": "q2-r3",
+      "quote": "这句话在当代应读作三层"
+    },
+    {
+      "pointId": "q2-p2",
+      "referenceId": "q2-r2",
+      "quote": "一、陪伴是最基本的孝。小万辞职回乡陪伴独居爷爷，帮其完成去北京的心愿，让老人安度晚年，值得肯定"
+    },
+    {
+      "pointId": "q2-p2",
+      "referenceId": "q2-r3",
+      "quote": "小万辞职陪爷爷、帮其圆梦，正是这份情感的当代表达"
+    },
+    {
+      "pointId": "q2-p3",
+      "referenceId": "q2-r2",
+      "quote": "二、尽忠也是尽孝。黄旭华弃医学造船、隐姓埋名三十年，以对国家尽忠回报父母，母亲终能理解，令人钦佩"
+    },
+    {
+      "pointId": "q2-p3",
+      "referenceId": "q2-r3",
+      "quote": "黄旭华隐姓埋名三十年、未能送父，忠即是孝"
+    },
+    {
+      "pointId": "q2-p4",
+      "referenceId": "q2-r2",
+      "quote": "三、忠孝可以两全。周先生毕业后回乡任教，既为家乡尽忠，又陪母亲至九十三岁，事业家庭兼顾"
+    },
+    {
+      "pointId": "q2-p4",
+      "referenceId": "q2-r3",
+      "quote": "周先生回乡任教、陪母至九十三岁，忠孝两全"
+    },
+    {
+      "pointId": "q2-p5",
+      "referenceId": "q2-r2",
+      "quote": "因此，当代青年应结合国家需要、事业发展与父母实际，做好平衡取舍"
+    },
+    {
+      "pointId": "q2-p5",
+      "referenceId": "q2-r3",
+      "quote": "故当代尽孝，重在以沟通消解误解、以安排托底晚年，在个人发展、国家需要与亲情之间找到平衡"
+    }
+  ],
+  "checks": {
+    "summarySentence": "required",
+    "leadingWordChars": [4, 8],
+    "maxSentenceChars": 60,
+    "formRequirement": "250字左右；表态—三层论证—结论；可一段或分条。",
+    "waterWords": [
+      "随着",
+      "近年来",
+      "不断",
+      "进一步",
+      "高度重视",
+      "众所周知",
+      "综上所述",
+      "由此可见"
+    ]
+  },
+  "commonTraps": [
+    "只翻译原句，不结合三个人物。",
+    "把三个事例写成故事，不提炼尽孝方式。",
+    "把黄旭华写成不孝的反面案例。",
+    "漏掉「游必有方」的「方」，结论空喊平衡。",
+    "只写陪伴一种尽孝，漏掉尽忠与两全。"
+  ],
+  "nextQuestions": [
+    "jiangsu-a-2025/q2",
+    "zhejiang-a-2021/q2"
+  ]
+}

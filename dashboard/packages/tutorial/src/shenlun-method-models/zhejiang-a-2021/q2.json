@@ -1,0 +1,507 @@
+{
+  "schemaVersion": 1,
+  "methodVersion": "2026-11-19.2",
+  "questionKey": "zhejiang-a-2021/q2",
+  "questionType": "综合分析",
+  "audit": {
+    "chunks": [
+      {
+        "text": "结合资料7、8、9",
+        "role": "scope",
+        "note": "范围是三份资料：7 讲概念与历史，8 讲浙江实验室，9 讲嫦娥五号。"
+      },
+      {
+        "text": "，谈谈你对",
+        "role": "verb",
+        "note": "动词是“谈谈……的理解”，属于词句解释型综合分析。"
+      },
+      {
+        "text": "新型举国体制",
+        "role": "noun",
+        "note": "对象是“新型”举国体制，不是旧举国体制；要写出政府+市场协同。"
+      },
+      {
+        "text": "的理解",
+        "role": "requirement",
+        "note": "要解释内涵，再展开作用，最后收束；不是单纯概括做法。"
+      },
+      {
+        "text": "。（30分）",
+        "role": "score",
+        "note": "30 分、不超过 500 字；按 6 个采分点准备。"
+      }
+    ],
+    "expected": {
+      "questionType": "综合分析",
+      "object": "新型举国体制的内涵、作用与完善方向",
+      "scopeMaterialIds": ["m7", "m8", "m9"],
+      "answerForm": "free",
+      "sentenceRange": [5, 8],
+      "pointCountRange": [5, 6]
+    },
+    "traps": [
+      "把“举国体制”的旧定义当成“新型举国体制”；漏掉政府力量与市场力量协同。",
+      "把浙江实验室、嫦娥五号、疫情攻关复述成新闻，没有提炼机制/作用。",
+      "只写成就，不写“为什么能”。",
+      "漏掉结尾“未来用好完善”的总结。",
+      "三个案例层次混乱，没有按“应急攻关 / 全域创新 / 重大工程”分开。"
+    ]
+  },
+  "candidates": [
+    {
+      "candidateId": "c-zj-total-1",
+      "materialId": "m7",
+      "paragraphId": "m7-p3",
+      "quote": "通过政府力量和市场力量协同发力",
+      "role": "meaning",
+      "pointId": "q2-p1",
+      "trap": null,
+      "note": "“新型”的核心：不是政府包办，而是政府+市场协同。"
+    },
+    {
+      "candidateId": "c-zj-total-2",
+      "materialId": "m7",
+      "paragraphId": "m7-p3",
+      "quote": "凝聚和集成国家战略科技力量、社会资源共同攻克重大科技难题的组织模式和运行机制",
+      "role": "meaning",
+      "pointId": "q2-p1",
+      "trap": null,
+      "note": "总括句的定义部分：组织模式 + 运行机制。"
+    },
+    {
+      "candidateId": "c-zj-total-3",
+      "materialId": "m7",
+      "paragraphId": "m7-p1",
+      "quote": "充分显示了新型举国体制在我国攻克关键核心技术、建设科技强国进程中的重要性",
+      "role": "meaning",
+      "pointId": "q2-p1",
+      "trap": null,
+      "note": "重要性判断，可放在总括句后半句。"
+    },
+    {
+      "candidateId": "c-zj-e-1",
+      "materialId": "m7",
+      "paragraphId": "m7-p4",
+      "quote": "科技部门迅速组织由多个领域顶级专家组成的科研攻关组",
+      "role": "measure",
+      "pointId": "q2-p2",
+      "trap": null,
+      "note": "应急攻关的组织动作：快速组织、跨领域专家。"
+    },
+    {
+      "candidateId": "c-zj-e-2",
+      "materialId": "m7",
+      "paragraphId": "m7-p4",
+      "quote": "将制度优势转化为治理效能",
+      "role": "meaning",
+      "pointId": "q2-p2",
+      "trap": null,
+      "note": "应急攻关的落点：制度优势转为治理效能。"
+    },
+    {
+      "candidateId": "c-zj-i-1",
+      "materialId": "m8",
+      "paragraphId": "m8-p2",
+      "quote": "是构建社会主义市场经济条件下关键核心技术攻关新型举国体制的一次生动实践",
+      "role": "meaning",
+      "pointId": "q2-p3",
+      "trap": null,
+      "note": "浙江实验室的定性：新型举国体制的生动实践。"
+    },
+    {
+      "candidateId": "c-zj-i-2",
+      "materialId": "m8",
+      "paragraphId": "m8-p3",
+      "quote": "混合所有制事业单位性质的新型研发机构",
+      "role": "meaning",
+      "pointId": "q2-p3",
+      "trap": null,
+      "note": "全域创新的组织形态：混合所有制新型研发机构。"
+    },
+    {
+      "candidateId": "c-zj-i-3",
+      "materialId": "m8",
+      "paragraphId": "m8-p3",
+      "quote": "之江实验室由浙江省政府、浙江大学和阿里巴巴共同举办",
+      "role": "measure",
+      "pointId": "q2-p3",
+      "trap": null,
+      "note": "多元主体参与的具体证据：政府、高校、企业共同举办。"
+    },
+    {
+      "candidateId": "c-zj-c-1",
+      "materialId": "m8",
+      "paragraphId": "m8-p4",
+      "quote": "突破学科界限、按需组织顶尖科研力量协同攻关",
+      "role": "measure",
+      "pointId": "q2-p4",
+      "trap": null,
+      "note": "协同攻关：打破学科界限、按需组织力量。"
+    },
+    {
+      "candidateId": "c-zj-c-2",
+      "materialId": "m8",
+      "paragraphId": "m8-p4",
+      "quote": "“高原造峰”工作机制",
+      "role": "measure",
+      "pointId": "q2-p4",
+      "trap": null,
+      "note": "机制名称；要和“大兵团作战/协同攻关”连起来写。"
+    },
+    {
+      "candidateId": "c-zj-c-3",
+      "materialId": "m8",
+      "paragraphId": "m8-p4",
+      "quote": "由两位院士牵头，联合了国内10家优势科研单位的力量",
+      "role": "measure",
+      "pointId": "q2-p4",
+      "trap": null,
+      "note": "汇聚全国力量的具体证据。"
+    },
+    {
+      "candidateId": "c-zj-c-4",
+      "materialId": "m8",
+      "paragraphId": "m8-p5",
+      "quote": "探索高效的成果转化模式",
+      "role": "measure",
+      "pointId": "q2-p4",
+      "trap": null,
+      "note": "成果转化是全域创新体系的落点之一。"
+    },
+    {
+      "candidateId": "c-zj-c-5",
+      "materialId": "m8",
+      "paragraphId": "m8-p5",
+      "quote": "从专利申请、法律咨询到投资人谈判，专业的成果转化团队全程参与",
+      "role": "measure",
+      "pointId": "q2-p4",
+      "trap": null,
+      "note": "成果转化的具体做法：专业团队全程参与。"
+    },
+    {
+      "candidateId": "c-zj-m-1",
+      "materialId": "m9",
+      "paragraphId": "m9-p1",
+      "quote": "嫦娥五号任务作为我国复杂度最高、技术跨度最大的航天系统工程",
+      "role": "meaning",
+      "pointId": "q2-p5",
+      "trap": null,
+      "note": "重大系统工程的典型：复杂度最高、技术跨度最大。"
+    },
+    {
+      "candidateId": "c-zj-m-2",
+      "materialId": "m9",
+      "paragraphId": "m9-p1",
+      "quote": "首次实现了我国地外天体采样返回",
+      "role": "meaning",
+      "pointId": "q2-p5",
+      "trap": null,
+      "note": "重大成就，支撑“攻坚克难”。"
+    },
+    {
+      "candidateId": "c-zj-m-3",
+      "materialId": "m9",
+      "paragraphId": "m9-p3",
+      "quote": "汇聚全国数千家单位、数万名科技工作者",
+      "role": "measure",
+      "pointId": "q2-p5",
+      "trap": null,
+      "note": "重大工程靠全国力量协同，是新型举国体制的体现。"
+    },
+    {
+      "candidateId": "c-zj-m-4",
+      "materialId": "m9",
+      "paragraphId": "m9-p3",
+      "quote": "坚持系统观念、系统方法",
+      "role": "meaning",
+      "pointId": "q2-p5",
+      "trap": null,
+      "note": "重大工程的方略：系统观念、系统方法。"
+    },
+    {
+      "candidateId": "c-zj-s-1",
+      "materialId": "m7",
+      "paragraphId": "m7-p4",
+      "quote": "都更加需要我们不断用好和完善新型举国体制这个独特优势",
+      "role": "meaning",
+      "pointId": "q2-p6",
+      "trap": null,
+      "note": "结尾收束：未来要继续用好、完善。"
+    },
+    {
+      "candidateId": "c-zj-s-2",
+      "materialId": "m7",
+      "paragraphId": "m7-p4",
+      "quote": "不论是加快提高疫病防控和公共卫生领域战略科技力量和战略储备能力，还是完善平战结合的疫病防控和公共卫生科研攻关体系",
+      "role": "measure",
+      "pointId": "q2-p6",
+      "trap": null,
+      "note": "“用好完善”的具体方向；可作总结的落点。"
+    },
+    {
+      "candidateId": "c-zj-t-1",
+      "materialId": "m7",
+      "paragraphId": "m7-p1",
+      "quote": "党的十九届四中全会提出",
+      "role": "background",
+      "pointId": null,
+      "trap": "background",
+      "note": "政策背景，不是“新型举国体制”的定义。"
+    },
+    {
+      "candidateId": "c-zj-t-2",
+      "materialId": "m7",
+      "paragraphId": "m7-p2",
+      "quote": "所谓举国体制，就是国家利用各种行政和政策手段，举全国、全社会之力去达成某一特定目标的工作体系和运行机制",
+      "role": "background",
+      "pointId": null,
+      "trap": "background",
+      "note": "这是“举国体制”的旧定义；写新型要加政府+市场协同。"
+    },
+    {
+      "candidateId": "c-zj-t-3",
+      "materialId": "m7",
+      "paragraphId": "m7-p2",
+      "quote": "美国的“曼哈顿”计划",
+      "role": "background",
+      "pointId": null,
+      "trap": "background",
+      "note": "国外案例，不是本题要展开的重点。"
+    },
+    {
+      "candidateId": "c-zj-t-4",
+      "materialId": "m7",
+      "paragraphId": "m7-p3",
+      "quote": "新中国成立之后，在经济发展水平极为低下、科研基础极为薄弱的条件下",
+      "role": "background",
+      "pointId": null,
+      "trap": "background",
+      "note": "历史背景；写多了会挤掉“新型”的机制。"
+    },
+    {
+      "candidateId": "c-zj-t-5",
+      "materialId": "m7",
+      "paragraphId": "m7-p4",
+      "quote": "疫情发生后",
+      "role": "background",
+      "pointId": null,
+      "trap": "background",
+      "note": "事件背景；后面“组织专家/转化效能”才是要点。"
+    },
+    {
+      "candidateId": "c-zj-t-6",
+      "materialId": "m8",
+      "paragraphId": "m8-p1",
+      "quote": "作为新时代全面展示中国特色社会主义制度优越性的重要窗口",
+      "role": "background",
+      "pointId": null,
+      "trap": "background",
+      "note": "浙江定位的背景，不是全域创新体系本身。"
+    },
+    {
+      "candidateId": "c-zj-t-7",
+      "materialId": "m8",
+      "paragraphId": "m8-p2",
+      "quote": "每家省实验室平均5年100亿元左右的总投资",
+      "role": "measure",
+      "pointId": null,
+      "trap": "process",
+      "note": "投入数字是过程细节，不是机制/作用。"
+    },
+    {
+      "candidateId": "c-zj-t-8",
+      "materialId": "m8",
+      "paragraphId": "m8-p3",
+      "quote": "良渚实验室由公办的综合型、研究型、创新型大学浙江大学举办",
+      "role": "measure",
+      "pointId": null,
+      "trap": "process",
+      "note": "具体案例；用一句“政府、高校、企业共同举办”概括即可。"
+    },
+    {
+      "candidateId": "c-zj-t-9",
+      "materialId": "m8",
+      "paragraphId": "m8-p4",
+      "quote": "实验室的“先进工业互联网安全平台”项目",
+      "role": "measure",
+      "pointId": null,
+      "trap": "process",
+      "note": "具体项目名，不是协同攻关的机制。"
+    },
+    {
+      "candidateId": "c-zj-t-10",
+      "materialId": "m8",
+      "paragraphId": "m8-p5",
+      "quote": "西湖大学自主研发的新型红细胞治疗技术日前完成近亿元融资",
+      "role": "measure",
+      "pointId": null,
+      "trap": "process",
+      "note": "具体成果案例；写“成果转化模式”即可。"
+    },
+    {
+      "candidateId": "c-zj-t-11",
+      "materialId": "m9",
+      "paragraphId": "m9-p1",
+      "quote": "2020年12月17日1时59分",
+      "role": "background",
+      "pointId": null,
+      "trap": "background",
+      "note": "时间细节，不是重大工程的机制。"
+    },
+    {
+      "candidateId": "c-zj-t-12",
+      "materialId": "m9",
+      "paragraphId": "m9-p2",
+      "quote": "在23天的时间里，嫦娥五号完成了一次对接、六次分离",
+      "role": "measure",
+      "pointId": null,
+      "trap": "process",
+      "note": "过程细节；分析题不要堆步骤。"
+    },
+    {
+      "candidateId": "c-zj-t-13",
+      "materialId": "m9",
+      "paragraphId": "m9-p3",
+      "quote": "形成了“追逐梦想、勇于探索、协同攻坚、合作共赢”的伟大探月精神",
+      "role": "background",
+      "pointId": null,
+      "trap": "background",
+      "note": "精神层面，可作为意义补充；不要替代机制分析。"
+    }
+  ],
+  "buckets": [
+    {
+      "bucketId": "b-zj-total",
+      "label": "总括：政府与市场协同发力",
+      "labelSource": "derived",
+      "rationale": "先用一句话解释“新型”二字：政府+市场协同，凝聚国家战略科技力量和社会资源，攻克重大科技难题。",
+      "candidateIds": ["c-zj-total-1", "c-zj-total-2", "c-zj-total-3"],
+      "order": 1,
+      "pointId": "q2-p1"
+    },
+    {
+      "bucketId": "b-zj-emergency",
+      "label": "应急科研攻关",
+      "labelSource": "material",
+      "rationale": "疫情是第一个体现：快速组织跨领域专家、产学研协同，把制度优势转化为治理效能。",
+      "candidateIds": ["c-zj-e-1", "c-zj-e-2"],
+      "order": 2,
+      "pointId": "q2-p2"
+    },
+    {
+      "bucketId": "b-zj-innovation",
+      "label": "全域创新体系",
+      "labelSource": "material",
+      "rationale": "浙江实验室是第二个体现：多元主体参与的新型研发机构，是新型举国体制的生动实践。",
+      "candidateIds": ["c-zj-i-1", "c-zj-i-2", "c-zj-i-3"],
+      "order": 3,
+      "pointId": "q2-p3"
+    },
+    {
+      "bucketId": "b-zj-collab",
+      "label": "协同攻关与成果转化",
+      "labelSource": "material",
+      "rationale": "全域创新体系内部的两个机制：突破学科界限组织顶尖力量，探索高效成果转化。",
+      "candidateIds": ["c-zj-c-1", "c-zj-c-2", "c-zj-c-3", "c-zj-c-4", "c-zj-c-5"],
+      "order": 4,
+      "pointId": "q2-p4"
+    },
+    {
+      "bucketId": "b-zj-major",
+      "label": "重大系统工程",
+      "labelSource": "material",
+      "rationale": "嫦娥五号是第三个体现：复杂度高、技术跨度大，靠全国力量协同和系统方法攻坚。",
+      "candidateIds": ["c-zj-m-1", "c-zj-m-2", "c-zj-m-3", "c-zj-m-4"],
+      "order": 5,
+      "pointId": "q2-p5"
+    },
+    {
+      "bucketId": "b-zj-summary",
+      "label": "总结：用好完善",
+      "labelSource": "material",
+      "rationale": "结尾回到“未来怎么办”：继续用好和完善新型举国体制的独特优势。",
+      "candidateIds": ["c-zj-s-1", "c-zj-s-2"],
+      "order": 6,
+      "pointId": "q2-p6"
+    }
+  ],
+  "shapes": [
+    {
+      "version": "single",
+      "label": "单版本参考结构",
+      "structure": "总括（定义+作用）→ 三个具体体现（应急攻关 / 全域创新 / 重大工程）→ 总结（用好完善）。",
+      "bucketOrder": [
+        "b-zj-total",
+        "b-zj-emergency",
+        "b-zj-innovation",
+        "b-zj-collab",
+        "b-zj-major",
+        "b-zj-summary"
+      ],
+      "sentencePattern": "新型举国体制是……的组织模式和运行机制，在……中有重要作用。具体体现为：一是……；二是……；三是……。因此，未来要……。",
+      "wordCount": 500,
+      "risk": "单版本参考结构，容易写成三段式复述；每个体现都要落到“机制/作用”，不是罗列案例。",
+      "bestFor": "题库只有一版参考答案时，先学“总—分—总”和三个体现。"
+    }
+  ],
+  "referenceAnchors": [
+    {
+      "pointId": "q2-p1",
+      "referenceId": "q2-r1",
+      "quote": "新型举国体制是面向国家重大需求，通过政府力量和市场力量协同发力，凝聚和集成国家战略科技力量、社会资源共同攻克重大科技难题的组织模式和运行机制"
+    },
+    {
+      "pointId": "q2-p2",
+      "referenceId": "q2-r1",
+      "quote": "促进应急科研攻关，将制度优势转化为治理效能。迅速组织多领域顶级专家，成立科研攻关组，相互协同，产学研紧密配合"
+    },
+    {
+      "pointId": "q2-p3",
+      "referenceId": "q2-r1",
+      "quote": "构建全域创新体系，提升创新效能。催生新型研发机构，政府、高校、社会力量、民营企业等均可牵头建设实验室"
+    },
+    {
+      "pointId": "q2-p4",
+      "referenceId": "q2-r1",
+      "quote": "突破学科界限、按需组织顶尖科研力量协同攻关；探索高效的成果转化模式，加快产业化进程，支撑创新型产业集群发展"
+    },
+    {
+      "pointId": "q2-p5",
+      "referenceId": "q2-r1",
+      "quote": "聚焦复杂、技术跨度大的系统工程，攻坚克难。聚焦目标，坚持系统观念、系统方法；汇聚全国的众多单位、科技工作者，团结协作，取得重大科技成就"
+    },
+    {
+      "pointId": "q2-p6",
+      "referenceId": "q2-r1",
+      "quote": "未来要用好和完善新型举国体制的独特优势，在应急科研攻关、构建全域创新体系、重大科研系统工程等领域，取得更大的成就"
+    }
+  ],
+  "checks": {
+    "summarySentence": "required",
+    "leadingWordChars": [4, 8],
+    "maxSentenceChars": 60,
+    "formRequirement": "不超过500字；总括—展开（三个体现）—总结；可一段或分条。",
+    "waterWords": [
+      "随着",
+      "近年来",
+      "不断",
+      "进一步",
+      "高度重视",
+      "众所周知",
+      "综上所述",
+      "由此可见"
+    ]
+  },
+  "commonTraps": [
+    "把“举国体制”的旧定义当成“新型举国体制”。",
+    "三个案例复述成新闻，不提炼机制/作用。",
+    "只写成就，不写“为什么能”。",
+    "漏掉“未来用好完善”的总结。",
+    "三个体现层次混乱，没有按应急/全域/重大工程分开。"
+  ],
+  "nextQuestions": [
+    "jiangsu-a-2025/q2",
+    "jiangsu-a-2024/q2",
+    "jiangsu-a-2023/q2"
+  ]
+}

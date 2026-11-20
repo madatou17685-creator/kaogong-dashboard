@@ -135,3 +135,16 @@ E2E 覆盖：
 - 原文大改且 quote 不再唯一时，批注会失效但备注仍保留；
 - 高亮行内点击为鼠标/触摸交互；键盘用户可通过批注列表打开编辑；
 - iOS Safari / Android Chrome 的长按选区长按手柄需真机再确认一次，当前 E2E 覆盖 Chromium 390/800/1440。
+
+## 7. 与共享材料阅读器的关系（M63）
+
+批注层现在挂在 `ShenlunMaterialReader` 上，带做页、作答页、方法工作台共用：
+
+- 同一段只渲染一次；批注、焦点高亮、证据高亮共用同一 `<p>`；
+- 保留 `data-shenlun-annotation-material` / `data-shenlun-annotation-paragraph`，
+  以及旧的 `data-guided-paragraph`、`data-shenlun-evidence`、`data-shenlun-evidence-legend`
+  兼容锚点，现有批注 E2E 不需要改选择器；
+- 默认全文，本步焦点段落只做 accent 左线 + 浅底高亮，不再把正文裁成 1–2 段；
+- 材料正文 14px / 28px，随阅读器 `--reader-scale` 缩放；批注 offset 仍按段落 `text` 的 UTF-16 下标计算，
+  与渲染字号无关；
+- 窄屏「看材料 / 本步作答」双标签切换时，选区/浮层随材料一起隐藏；切回材料后仍可继续批注。

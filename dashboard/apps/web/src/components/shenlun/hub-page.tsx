@@ -32,6 +32,7 @@ import {
 import { useShenlunBankProgress } from "@/components/shenlun/use-shenlun-bank-progress";
 import { useShenlunPaperSessions } from "@/components/shenlun/use-shenlun-paper-session";
 import { useShenlunTargetPaper } from "@/components/shenlun/use-shenlun-target-paper";
+import { useShenlunWorkbenchCatalog } from "@/components/shenlun/use-shenlun-workbench-catalog";
 import { useTutorialLearning } from "@/components/tutorial/use-tutorial-learning";
 import { buildShenlunBankStats, SHENLUN_BANK_QUESTION_TYPES } from "@/lib/shenlun-bank-stats";
 import { buildShenlunDailyPlan } from "@/lib/shenlun-daily-plan";
@@ -53,6 +54,7 @@ import {
 import { selectShenlunCurrentPaperId } from "@/lib/shenlun-target-paper";
 import { buildShenlunMethodProgress } from "@/lib/shenlun-method-progress";
 import { buildHubMethodSummary, buildHubPlanView } from "@/lib/shenlun-hub-view";
+import { summarizeShenlunWorkbenchProgress } from "@/lib/shenlun-workbench-catalog";
 import { filterShenlunHubErrorsByPaper } from "@/lib/shenlun-hub-storage";
 import { SHENLUN_BANK_BUILD_COMMAND } from "@/lib/shenlun-bank-command";
 import {
@@ -98,12 +100,18 @@ export function ShenlunHubPage({
   province,
   provinceOptions,
   methodCatalog,
+  workbenchModels,
 }: {
   manifest: ShenlunBankManifest | null;
   error: string | null;
   province: ShenlunBankProvince;
   provinceOptions: readonly ShenlunProvinceSwitchOption[];
   methodCatalog: TutorialLearningCatalog | null;
+  workbenchModels: readonly {
+    questionKey: string;
+    paperId: string;
+    methodVersion: string;
+  }[];
 }) {
   const provinceGuide = getShenlunProvinceGuide(province);
   const essayCount = shenlunEssayDrillsByProvince(province).length;
@@ -126,6 +134,23 @@ export function ShenlunHubPage({
         ? buildShenlunBankStats(manifest, progress, sessions)
         : null,
     [manifest, progress, sessions],
+  );
+
+  const workbenchProgressState = useShenlunWorkbenchCatalog();
+  const provinceWorkbenchModels = useMemo(
+    () =>
+      workbenchModels.filter((model) =>
+        model.paperId.startsWith(province),
+      ),
+    [province, workbenchModels],
+  );
+  const workbenchSummary = useMemo(
+    () =>
+      summarizeShenlunWorkbenchProgress(
+        provinceWorkbenchModels,
+        workbenchProgressState.store,
+      ),
+    [provinceWorkbenchModels, workbenchProgressState.store],
   );
 
   const filteredMethodCatalog = useMemo(
@@ -370,7 +395,8 @@ export function ShenlunHubPage({
     methodProgress.read.done === 0 &&
     methodProgress.selfTest.answered === 0 &&
     methodProgress.guided.completed === 0 &&
-    methodProgress.guided.inProgress === 0;
+    methodProgress.guided.inProgress === 0 &&
+    workbenchSummary.touched === 0;
 
   const homeDescription = `${shenlunProvinceLabel(province)} 类真题题库 + 方法论 · 材料同屏、自动保存；两省分开统计，不混算。`;
   const homeCatalog = manifest ? (
@@ -622,6 +648,33 @@ export function ShenlunHubPage({
         summary={methodSummary}
         provinceSuffix={methodProvinceSuffix}
       />
+
+      {workbenchSummary.total > 0 ? (
+        <section
+          data-shenlun-workbench-entry
+          className="flex flex-wrap items-center justify-between gap-3 rounded-card border border-line bg-surface px-4 py-3"
+        >
+          <div className="min-w-0">
+            <p className="text-sm font-medium text-ink">小题方法工作台</p>
+            <p className="mt-0.5 text-2xs leading-5 text-subtle">
+              审题 → 找点 → 归并 → 成句 → 复盘；只计完成，不计分。
+            </p>
+          </div>
+          <Link
+            href={buildProvinceHref("/shenlun/workbench", province)}
+            prefetch={false}
+            data-shenlun-workbench-link
+            data-shenlun-workbench-ready={
+              workbenchProgressState.ready ? "true" : "false"
+            }
+            data-shenlun-workbench-touched={workbenchSummary.touched}
+            className="tap-control inline-flex min-h-10 items-center gap-1 rounded-control border border-accent/40 bg-accent/10 px-3 text-xs font-medium text-accent hover:bg-accent/15"
+          >
+            工作台 {workbenchSummary.completed}/{workbenchSummary.total}
+            <ArrowRight className="size-3" aria-hidden />
+          </Link>
+        </section>
+      ) : null}
 
       {province !== "jiangsu-a" ? (
         <p

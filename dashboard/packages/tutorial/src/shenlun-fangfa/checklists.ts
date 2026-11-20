@@ -65,7 +65,7 @@ export const SHENLUN_ERROR_CATEGORIES: readonly ShenlunErrorChecklistCategoryDef
         { code: "B1", label: "无统一句式" },
         { code: "B2", label: "分类逻辑混乱" },
         { code: "B3", label: "条数不当" },
-        { code: "B4", label: "未按领域归类" },
+        { code: "B4", label: "未按材料骨架归类" },
       ],
     },
     {

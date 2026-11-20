@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { io } from "next/cache";
+import { readShenlunMethodModelManifest } from "@kg/tutorial/shenlun-method-model-io";
 import { ShenlunHubPage } from "@/components/shenlun/hub-page";
 import { getShenlunBankManifest } from "@/lib/shenlun-bank";
 import {
@@ -45,6 +46,13 @@ export default async function ShenlunRoute({
       (tutorial) => tutorial.tutorialKey === "shenlun-fangfa",
     ),
   };
+  const workbenchManifest = readShenlunMethodModelManifest();
+  const workbenchModels =
+    workbenchManifest.data?.models.map((entry) => ({
+      questionKey: entry.questionKey,
+      paperId: entry.paperId,
+      methodVersion: entry.methodVersion,
+    })) ?? [];
   return (
     <ShenlunHubPage
       manifest={manifest}
@@ -52,6 +60,7 @@ export default async function ShenlunRoute({
       province={province}
       provinceOptions={provinceOptions}
       methodCatalog={methodCatalog}
+      workbenchModels={workbenchModels}
     />
   );
 }

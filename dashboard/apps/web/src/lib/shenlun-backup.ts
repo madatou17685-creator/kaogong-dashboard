@@ -1,7 +1,7 @@
 /**
  * 申论本机数据备份（M62.2，纯函数）
  *
- * 导出 8 个 key；导入时先由调用方快照当前数据，再按「保留较新」合并。
+ * 导出 9 个 key；导入时先由调用方快照当前数据，再按「保留较新」合并。
  * 不 import `window` / `node:fs`；读写由组件负责。
  */
 import {
@@ -49,6 +49,10 @@ import {
   type ShenlunEssayTrainStoreV1,
   type ShenlunEssayTrainStepRecord,
 } from "./shenlun-essay-train.ts";
+import {
+  parseShenlunWorkbenchStore,
+  type ShenlunWorkbenchStoreV1,
+} from "./shenlun-method-workbench-learning.ts";
 
 export const SHENLUN_BACKUP_SCHEMA_VERSION = 1;
 export const SHENLUN_BACKUP_KIND = "shenlun-backup";
@@ -62,6 +66,7 @@ export const SHENLUN_BACKUP_KEYS = [
   "kg:shenlun-essay-outline:v1",
   "kg:shenlun-template:v1",
   "kg:shenlun-essay-train:v1",
+  "kg:shenlun-method-workbench:v1",
 ] as const;
 
 export type ShenlunBackupKey = (typeof SHENLUN_BACKUP_KEYS)[number];
@@ -86,7 +91,7 @@ function asRecordString(value: unknown): string | null {
   return isRecord(value) ? JSON.stringify(value) : null;
 }
 
-/** 读取当前 8 个 key，生成可下载的备份信封。 */
+/** 读取当前 9 个 key，生成可下载的备份信封。 */
 export function createShenlunBackup(
   read: (key: string) => string | null,
   exportedAt: string = new Date().toISOString(),
@@ -402,6 +407,30 @@ function mergeTrainStore(
   return mergeTrain(current, next);
 }
 
+function mergeWorkbenchStore(
+  currentRaw: string | null,
+  incoming: unknown,
+): ShenlunWorkbenchStoreV1 {
+  const current = parseShenlunWorkbenchStore(currentRaw).store;
+  const incomingRaw =
+    typeof incoming === "string"
+      ? incoming
+      : incoming === null
+        ? null
+        : JSON.stringify(incoming);
+  const next = parseShenlunWorkbenchStore(incomingRaw).store;
+  const workbenches: ShenlunWorkbenchStoreV1["workbenches"] = {
+    ...current.workbenches,
+  };
+  for (const [questionKey, state] of Object.entries(next.workbenches)) {
+    const existing = workbenches[questionKey];
+    if (!existing || state.updatedAt >= existing.updatedAt) {
+      workbenches[questionKey] = state;
+    }
+  }
+  return { schemaVersion: 1, workbenches };
+}
+
 /**
  * 合并一个 key；返回可直接写回 localStorage 的字符串。
  * 未识别的 key 原样返回（调用方应只遍历 SHENLUN_BACKUP_KEYS）。
@@ -428,6 +457,8 @@ export function mergeShenlunBackupKey(
       return JSON.stringify(mergeTemplateStore(currentRaw, incoming));
     case "kg:shenlun-essay-train:v1":
       return JSON.stringify(mergeTrainStore(currentRaw, incoming));
+    case "kg:shenlun-method-workbench:v1":
+      return JSON.stringify(mergeWorkbenchStore(currentRaw, incoming));
   }
 }
 
@@ -442,6 +473,10 @@ export function summarizeShenlunBackup(
     if (key === "kg:shenlun:v1" && isRecord(value)) {
       summary[key] = Object.keys(
         isRecord(value.attempts) ? value.attempts : {},
+      ).length;
+    } else if (key === "kg:shenlun-method-workbench:v1" && isRecord(value)) {
+      summary[key] = Object.keys(
+        isRecord(value.workbenches) ? value.workbenches : {},
       ).length;
     } else if (isRecord(value)) {
       const field =

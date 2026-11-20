@@ -40,6 +40,7 @@ export function ReaderShell({
   emptyStatusLabel,
   guided = null,
   compactOutline = false,
+  wide = false,
   children,
 }: {
   index: TutorialIndex;
@@ -57,6 +58,8 @@ export function ReaderShell({
   guided?: PageGuidedStatusInput | null;
   /** 仅 shenlun-fangfa：1024–1279 收进抽屉，1280 起恢复 220px 目录。 */
   compactOutline?: boolean;
+  /** 含带做/工作台的方法页：正文放宽，普通块仍限制 860px。 */
+  wide?: boolean;
   children: ReactNode;
 }) {
   const gridClass = compactOutline
@@ -82,7 +85,11 @@ export function ReaderShell({
       </aside>
 
       <div className="min-w-0">
-        <div className="reader-mobile-pad mx-auto w-full max-w-[860px]">
+        <div
+          className={`reader-mobile-pad mx-auto w-full ${
+            wide ? "max-w-[1180px]" : "max-w-[860px]"
+          }`}
+        >
           <article className="min-w-0 space-y-5">{children}</article>
 
           <PageNav

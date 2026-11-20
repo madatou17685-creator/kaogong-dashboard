@@ -504,6 +504,35 @@ function checkBlock(pageId: string, block: RawBlock): string[] {
     if (block.guideId.trim().length === 0) {
       problems.push(`${label} shenlun-guided 缺少 guideId`);
     }
+  } else if (isBlockOfType(block, "shenlun-workbench")) {
+    if (!/^[a-z0-9-]+\/q[1-9]$/u.test(block.questionKey)) {
+      problems.push(
+        `${label} shenlun-workbench questionKey 不合规：${block.questionKey}`,
+      );
+    }
+  } else if (isBlockOfType(block, "shenlun-question-links")) {
+    if (block.items.length === 0) {
+      problems.push(`${label} shenlun-question-links 没有题目`);
+    }
+    const seen = new Set<string>();
+    for (const item of block.items) {
+      if (!/^[a-z0-9-]+\/q[1-9]$/u.test(item.questionKey)) {
+        problems.push(
+          `${label} shenlun-question-links questionKey 不合规：${item.questionKey}`,
+        );
+      }
+      if (item.label.trim().length === 0) {
+        problems.push(
+          `${label} shenlun-question-links ${item.questionKey} 缺少 label`,
+        );
+      }
+      if (seen.has(item.questionKey)) {
+        problems.push(
+          `${label} shenlun-question-links questionKey 重复：${item.questionKey}`,
+        );
+      }
+      seen.add(item.questionKey);
+    }
   }
 
   return problems;

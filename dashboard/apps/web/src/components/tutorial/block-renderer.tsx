@@ -27,6 +27,8 @@ import { ShenlunMethodBridgeBlock } from "@/components/tutorial/shenlun-method-b
 import { ShenlunReviewGuideBlock } from "@/components/tutorial/shenlun-review-guide";
 import { ShenlunErrorChecklistBlock } from "@/components/shenlun/shenlun-error-checklist";
 import { ShenlunPlanChecklistBlock } from "@/components/shenlun/shenlun-plan-checklist";
+import { ShenlunWorkbenchEntryBlock } from "@/components/tutorial/shenlun-workbench-entry";
+import { ShenlunQuestionLinksBlock } from "@/components/tutorial/shenlun-question-links";
 import { BlockNote } from "@/components/tutorial/block-note";
 
 /**
@@ -177,6 +179,12 @@ function renderBlock(
         />
       </section>
     );
+  }
+  if (isBlockOfType(block, "shenlun-workbench")) {
+    return <ShenlunWorkbenchEntryBlock block={block} />;
+  }
+  if (isBlockOfType(block, "shenlun-question-links")) {
+    return <ShenlunQuestionLinksBlock block={block} />;
   }
 
   return <UnknownBlock block={block} />;

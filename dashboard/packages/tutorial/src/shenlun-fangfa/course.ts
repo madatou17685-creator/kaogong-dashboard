@@ -10,7 +10,12 @@
  *  - ❌ 只进「常见误区」，明确「不作为规则」
  *  - 自测一律 source="本教程自测" / isRealQuestion=false，非真题
  */
-import type { RawPage, RawRichParagraph, RawRichToken } from "../raw-types.ts";
+import type {
+  RawBlock,
+  RawPage,
+  RawRichParagraph,
+  RawRichToken,
+} from "../raw-types.ts";
 import {
   SHENLUN_ERROR_CATEGORIES,
   SHENLUN_ERROR_PAPER_ID,
@@ -31,6 +36,30 @@ const t = (text: string, style?: string): RawRichToken =>
   style ? { text, style } : { text };
 const p = (...tokens: RawRichToken[]): RawRichParagraph => tokens;
 const plain = (text: string): RawRichParagraph => [{ text }];
+
+/**
+ * 每页方法底部的来源与边界（M63）。
+ * 只陈述验证状态，不把待验证条目写成硬规则。
+ */
+function sourceBoundary(id: string): RawBlock {
+  return {
+    id,
+    type: "callout",
+    variant: "note",
+    title: "本页依据与边界",
+    content: [
+      plain(
+        "依据：小马哥 / 白鹭方法笔记改写。✅ 已验证：题干四要素、8 类信号词、总分留总 / 并分全留或全丢、归纳概括不写总括句、综合分析必须有总括句、概括词来自材料、对策三来源。",
+      ),
+      plain(
+        "⚠️ 仅参考：就近合并、自拟概括词、条件 / 假设关系、公文五把钥匙。❌ 不作规则：3W 十六字方针、按领域归类、字数 85%–95%、第一句必须总括句。",
+      ),
+      plain(
+        "最近校对 2026-11-19。本页是方法改写，不是老师原答案，也不是官方评分标准；与题库冲突时，以材料与题目要求为准。",
+      ),
+    ],
+  };
+}
 
 const SLM01: RawPage = {
   id: "slm-01",
@@ -535,6 +564,7 @@ const SLM03: RawPage = {
         ),
       ],
     },
+    sourceBoundary("slm-03-source"),
   ],
 };
 
@@ -680,6 +710,7 @@ const SLM04: RawPage = {
         ),
       ],
     },
+    sourceBoundary("slm-04-source"),
   ],
 };
 
@@ -884,6 +915,7 @@ const SLM05: RawPage = {
         ),
       ],
     },
+    sourceBoundary("slm-05-source"),
   ],
 };
 
@@ -902,8 +934,10 @@ const SLM06: RawPage = {
       { id: "slm-06-nav-3", label: "大哥与小弟", targetBlockId: "slm-06-compare" },
       { id: "slm-06-nav-4", label: "答案结构", targetBlockId: "slm-06-structure" },
       { id: "slm-06-nav-5", label: "五步作答", targetBlockId: "slm-06-flow" },
-      { id: "slm-06-nav-6", label: "真题带做", targetBlockId: "slm-06-guided" },
-      { id: "slm-06-nav-7", label: "Q1 只问成效", targetBlockId: "slm-06-example-tip" },
+      { id: "slm-06-nav-6", label: "归并三问", targetBlockId: "slm-06-group" },
+      { id: "slm-06-nav-7", label: "真题带做", targetBlockId: "slm-06-guided" },
+      { id: "slm-06-nav-8", label: "方法工作台", targetBlockId: "slm-06-workbench" },
+      { id: "slm-06-nav-9", label: "Q1 只问成效", targetBlockId: "slm-06-example-tip" },
     ],
   },
   blocks: [
@@ -1031,9 +1065,77 @@ const SLM06: RawPage = {
       ],
     },
     {
+      id: "slm-06-group",
+      type: "key-point",
+      title: "归并三问：同义？同主体？材料骨架？",
+      points: [
+        {
+          content: p(
+            t("同义合并：", "strong"),
+            t("两句话说的是同一件事，只是换了说法，合并成一条。"),
+          ),
+        },
+        {
+          content: p(
+            t("同主体合并：", "strong"),
+            t("同一地区 / 同一主体的做法和成效放在一条里；不要把做法和成效拆成两个类别。"),
+          ),
+        },
+        {
+          content: p(
+            t("跟材料骨架：", "strong"),
+            t("材料按地区写就按地区，按时间写就按时间；不要按文化 / 科技 / 消费等领域自创分类。"),
+          ),
+        },
+        {
+          content: p(
+            t("条数校验：", "strong"),
+            t("合并后 3–6 条最常见；一条只写一件事，超过 40 字考虑拆条。"),
+          ),
+        },
+      ],
+    },
+    {
       id: "slm-06-guided",
       type: "shenlun-guided",
       guideId: "slm-06-q1-summary",
+    },
+    {
+      id: "slm-06-workbench",
+      type: "shenlun-workbench",
+      province: "jiangsu-a",
+      questionKey: "jiangsu-a-2025/q1",
+      title: "半独立练习：2025 江苏 A Q1「文化创意与旅游融合」",
+      description:
+        "老师带做之后，用工作台自己走一次：审题 → 找点 → 归并 → 成句 → 复盘。每一步都有两级提示和对照，不计分。",
+    },
+    {
+      id: "slm-06-workbench-2026",
+      type: "shenlun-workbench",
+      province: "jiangsu-a",
+      questionKey: "jiangsu-a-2026/q1",
+      title: "换一道：2026 江苏 A Q1「中国品牌讲好故事」",
+      description:
+        "同一套五步，换成三个品牌的材料：审题先分清「创新方式＋相应成效」，找点注意 D 品牌拆成登顶实测与冰雪国风两个采分点。",
+    },
+    {
+      id: "slm-06-next",
+      type: "shenlun-question-links",
+      title: "同题型迁移：再走两道归纳概括",
+      description:
+        "工作台已覆盖 2025 Q1 与 2026 Q1；下面两道还没建模型，可以去作答页，用同一套五步自己走一遍。",
+      items: [
+        {
+          questionKey: "jiangsu-a-2024/q1",
+          label: "2024 江苏 A Q1 · 归纳概括",
+          note: "阅读活动新现象",
+        },
+        {
+          questionKey: "jiangsu-a-2022/q1",
+          label: "2022 江苏 A Q1 · 归纳概括",
+          note: "新职业的积极作用",
+        },
+      ],
     },
     {
       id: "slm-06-example-tip",
@@ -1073,6 +1175,7 @@ const SLM06: RawPage = {
         ),
       ],
     },
+    sourceBoundary("slm-06-source"),
   ],
 };
 
@@ -1094,6 +1197,11 @@ const SLM07: RawPage = {
       { id: "slm-07-nav-6", label: "真题带做", targetBlockId: "slm-07-guided" },
       {
         id: "slm-07-nav-7",
+        label: "方法工作台",
+        targetBlockId: "slm-07-workbench-heading",
+      },
+      {
+        id: "slm-07-nav-8",
         label: "2025 Q2 对照",
         targetBlockId: "slm-07-example-intro",
       },
@@ -1255,6 +1363,39 @@ const SLM07: RawPage = {
       guideId: "slm-07-q2-analysis",
     },
     {
+      id: "slm-07-workbench-heading",
+      type: "section-heading",
+      title: "方法工作台",
+      subtitle: "双省综合分析：江苏 2023 Q2 / 江苏 2025 Q2 / 浙江 2021 Q2",
+    },
+    {
+      id: "slm-07-workbench-js-2023",
+      type: "shenlun-workbench",
+      province: "jiangsu-a",
+      questionKey: "jiangsu-a-2023/q2",
+      title: "带做同题：2023 江苏 A Q2「游必有方」",
+      description:
+        "刚在老师带做里拆过的题，再用工作台独立走一遍：表态 → 陪伴 / 尽忠 / 两全 → 结论；江苏 Q2 有三版参考，不计分。",
+    },
+    {
+      id: "slm-07-workbench-js",
+      type: "shenlun-workbench",
+      province: "jiangsu-a",
+      questionKey: "jiangsu-a-2025/q2",
+      title: "半独立练习：2025 江苏 A Q2「流量经济」",
+      description:
+        "五阶段：审题 → 找点 → 归并 → 成句 → 复盘。江苏 Q2 有三版参考，可做「我的答案 / 小马哥 / 白鹭」覆盖矩阵；不计分。",
+    },
+    {
+      id: "slm-07-workbench-zj",
+      type: "shenlun-workbench",
+      province: "zhejiang-a",
+      questionKey: "zhejiang-a-2021/q2",
+      title: "半独立练习：2021 浙江 A Q2「新型举国体制」",
+      description:
+        "五阶段同上。浙江 Q2 题库只有一版参考答案：只做单版本对照，不伪造小马哥/白鹭第二版；不计分。",
+    },
+    {
       id: "slm-07-example-intro",
       type: "prose",
       title: "2025 Q2 参考答案：另一种「综合分析」示范",
@@ -1359,6 +1500,31 @@ const SLM07: RawPage = {
         ),
       ],
     },
+    {
+      id: "slm-07-next",
+      type: "shenlun-question-links",
+      title: "同题型迁移：再走三道综合分析",
+      description:
+        "先判断材料的偏向，再写总括 / 阐释句；不要硬套 3W。",
+      items: [
+        {
+          questionKey: "jiangsu-a-2025/q2",
+          label: "2025 江苏 A Q2 · 综合分析",
+          note: "流量经济健康发展",
+        },
+        {
+          questionKey: "jiangsu-a-2024/q2",
+          label: "2024 江苏 A Q2 · 综合分析",
+          note: "阅读推广与阅读推销",
+        },
+        {
+          questionKey: "jiangsu-a-2023/q2",
+          label: "2023 江苏 A Q2 · 综合分析",
+          note: "游必有方",
+        },
+      ],
+    },
+    sourceBoundary("slm-07-source"),
   ],
 };
 
@@ -1565,6 +1731,21 @@ const SLM08: RawPage = {
         ),
       ],
     },
+    {
+      id: "slm-08-no-real",
+      type: "tip",
+      variant: "warning",
+      title: "题库现状：暂无提出对策真题",
+      content: [
+        plain(
+          "当前江苏 A、浙江 A 题库都是 0 道提出对策题；本页只做方法迁移，不伪造真题。",
+        ),
+        plain(
+          "补题前，先用归纳概括里的「问题 + 措施」题练「问题反推」：把材料里的问题名词改成动作，再补主体和目的。跨省例题会在后续单独标注，不计入江苏 / 浙江分母。",
+        ),
+      ],
+    },
+    sourceBoundary("slm-08-source"),
   ],
 };
 
@@ -1587,6 +1768,11 @@ const SLM09: RawPage = {
       { id: "slm-09-nav-7", label: "真题带做", targetBlockId: "slm-09-guided" },
       {
         id: "slm-09-nav-8",
+        label: "方法工作台",
+        targetBlockId: "slm-09-workbench-heading",
+      },
+      {
+        id: "slm-09-nav-9",
         label: "Q3 结构对照",
         targetBlockId: "slm-09-example-intro",
       },
@@ -1740,6 +1926,39 @@ const SLM09: RawPage = {
       guideId: "slm-09-q3-briefing",
     },
     {
+      id: "slm-09-workbench-heading",
+      type: "section-heading",
+      title: "方法工作台",
+      subtitle: "双省公文：江苏 2025 Q3 / 江苏 2026 Q3 / 浙江 2026 Q1",
+    },
+    {
+      id: "slm-09-workbench-js-2025",
+      type: "shenlun-workbench",
+      province: "jiangsu-a",
+      questionKey: "jiangsu-a-2025/q3",
+      title: "带做同题：2025 江苏 A Q3「大运河文创大会简讯」",
+      description:
+        "刚在老师带做里拆过的简讯，再用工作台独立走一遍：标题 → 导语 → 三个亮点 → 意义；格式自检按简讯定制，无称谓、无结束语。",
+    },
+    {
+      id: "slm-09-workbench-js",
+      type: "shenlun-workbench",
+      province: "jiangsu-a",
+      questionKey: "jiangsu-a-2026/q3",
+      title: "半独立练习：2026 江苏 A Q3「讲座总结」",
+      description:
+        "五阶段 + 公文格式自检：标题、称谓、分条总结、结束语；江苏 Q3 有小马哥/白鹭两版结构对照；不计分。",
+    },
+    {
+      id: "slm-09-workbench-zj",
+      type: "shenlun-workbench",
+      province: "zhejiang-a",
+      questionKey: "zhejiang-a-2026/q1",
+      title: "半独立练习：2026 浙江 A Q1「电力简报」",
+      description:
+        "五阶段 + 公文格式自检：给定标题、蝶变轨迹、现今结构概况；浙江 Q1 只有一版参考答案，只做单版本对照；不计分。",
+    },
+    {
       id: "slm-09-example-intro",
       type: "prose",
       title: "Q3 简讯结构对照（完整答案见上方带做）",
@@ -1817,6 +2036,31 @@ const SLM09: RawPage = {
         ),
       ],
     },
+    {
+      id: "slm-09-next",
+      type: "shenlun-question-links",
+      title: "同题型迁移：再走三道公文",
+      description:
+        "先判文种和格式，再按文种目的筛材料要点；格式分是采分点。",
+      items: [
+        {
+          questionKey: "jiangsu-a-2026/q3",
+          label: "2026 江苏 A Q3 · 公文写作",
+          note: "标准化专题讲座总结",
+        },
+        {
+          questionKey: "jiangsu-a-2025/q3",
+          label: "2025 江苏 A Q3 · 公文写作",
+          note: "大运河文创大会简讯",
+        },
+        {
+          questionKey: "jiangsu-a-2024/q3",
+          label: "2024 江苏 A Q3 · 公文写作",
+          note: "品诗词之美点评",
+        },
+      ],
+    },
+    sourceBoundary("slm-09-source"),
   ],
 };
 
@@ -2153,6 +2397,7 @@ const SLM10: RawPage = {
         ),
       ],
     },
+    sourceBoundary("slm-10-source"),
   ],
 };
 
@@ -3820,7 +4065,7 @@ const SLM16: RawPage = {
       columns: ["维度", "编号", "失分点"],
       rows: [
         ["A 找点", "A1–A4", "漏采分点、找错位置、自我脑补、未用材料原词"],
-        ["B 归并", "B1–B4", "无统一句式、分类逻辑混乱、条数不当、未按领域归类"],
+        ["B 归并", "B1–B4", "无统一句式、分类逻辑混乱、条数不当、未按材料骨架归类"],
         [
           "C 结构",
           "C1–C5",

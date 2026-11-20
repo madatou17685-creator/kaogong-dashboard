@@ -1,0 +1,707 @@
+{
+  "schemaVersion": 1,
+  "methodVersion": "2026-11-19.1",
+  "questionKey": "jiangsu-a-2026/q1",
+  "questionType": "归纳概括",
+  "audit": {
+    "chunks": [
+      {
+        "text": "“材料1-3”",
+        "role": "scope",
+        "note": "材料范围锁定为 1–3；资料 4 的 Y 市标准联盟本题不读。"
+      },
+      {
+        "text": "列举了一些中国品牌走向世界的成功案例",
+        "role": "noun",
+        "note": "作答对象是中国品牌“走出去”的做法，不是泛谈品牌建设。"
+      },
+      {
+        "text": "，请用一段话",
+        "role": "requirement",
+        "note": "形式要求「一段话」；不分条、不加序号、不写小标题。"
+      },
+      {
+        "text": "归纳概括",
+        "role": "verb",
+        "note": "动词定题型：归纳概括，答案压成要点，不做分析评价。"
+      },
+      {
+        "text": "其中蕴含的“讲好中国品牌故事”的创新方式与相应成效",
+        "role": "noun",
+        "note": "两个作答要素必须成对出现：创新方式（怎么做）+ 相应成效（带来什么）。"
+      },
+      {
+        "text": "。（20分）",
+        "role": "score",
+        "note": "20 分、不超过 300 字；按 3 个品牌、5 个采分点准备。"
+      }
+    ],
+    "expected": {
+      "questionType": "归纳概括",
+      "object": "中国品牌“讲好故事”的创新方式与相应成效",
+      "scopeMaterialIds": ["m1", "m2", "m3"],
+      "answerForm": "one-paragraph",
+      "sentenceRange": [3, 5],
+      "pointCountRange": [4, 5]
+    },
+    "traps": [
+      "把做法、投入、执行细节当成效（自研产品、布局研发中心、播放广告）。",
+      "只写三个品牌名，不概括「多元叙事／三步走／优质服务」的方式差异。",
+      "D 品牌两个采分点（登顶实测、冰雪国风）只写一层，漏掉另一层。",
+      "开头写空泛总括句，占字数却不产生新采分点。",
+      "把资料 4 的 Y 市标准联盟写进答案，超出材料 1–3 的范围。"
+    ]
+  },
+  "candidates": [
+    {
+      "candidateId": "c-sum-1",
+      "materialId": "m1",
+      "paragraphId": "m1-p1",
+      "quote": "以多元叙事方式讲好品牌故事",
+      "role": "meaning",
+      "pointId": "q1-p1",
+      "trap": null,
+      "note": "总起句：材料把 D 品牌的做法概括为「多元叙事」，三个品牌都用不同叙事方式，这一条是总括。"
+    },
+    {
+      "candidateId": "c-sum-t1",
+      "materialId": "m1",
+      "paragraphId": "m1-p1",
+      "quote": "作为中国羽绒服行业的领军企业",
+      "role": "background",
+      "pointId": null,
+      "trap": "background",
+      "note": "企业身份背景，不是讲故事的创新方式。"
+    },
+    {
+      "candidateId": "c-d1-1",
+      "materialId": "m1",
+      "paragraphId": "m1-p1",
+      "quote": "多次伴随中国登山队登顶珠穆朗玛峰",
+      "role": "measure",
+      "pointId": "q1-p2",
+      "trap": null,
+      "note": "极限实测素材的来源，是「登顶珠峰」叙事的事实基础。"
+    },
+    {
+      "candidateId": "c-d1-2",
+      "materialId": "m1",
+      "paragraphId": "m1-p1",
+      "quote": "在各类国际户外运动展会上持续讲述“登顶珠峰”的极限故事",
+      "role": "measure",
+      "pointId": "q1-p2",
+      "trap": null,
+      "note": "国际展会讲极限故事，是 p2 的方式核心。"
+    },
+    {
+      "candidateId": "c-d1-3",
+      "materialId": "m1",
+      "paragraphId": "m1-p1",
+      "quote": "成功塑造出专业、可靠、极致的国际化品牌形象",
+      "role": "effect",
+      "pointId": "q1-p2",
+      "trap": null,
+      "note": "讲极限故事后的形象成效。"
+    },
+    {
+      "candidateId": "c-d1-4",
+      "materialId": "m1",
+      "paragraphId": "m1-p1",
+      "quote": "夯实了高端户外服饰的市场定位",
+      "role": "effect",
+      "pointId": "q1-p2",
+      "trap": null,
+      "note": "市场定位成效；可与形象句合并，不必单列。"
+    },
+    {
+      "candidateId": "c-d1-t1",
+      "materialId": "m1",
+      "paragraphId": "m1-p1",
+      "quote": "品牌自主研发的羽绒服产品",
+      "role": "measure",
+      "pointId": null,
+      "trap": "process",
+      "note": "产品自研是背景/投入，不是「讲好故事」的方式。"
+    },
+    {
+      "candidateId": "c-d2-1",
+      "materialId": "m1",
+      "paragraphId": "m1-p2",
+      "quote": "以“尔滨好暖”为核心主题，深度联动哈尔滨国际冰雪节",
+      "role": "measure",
+      "pointId": "q1-p3",
+      "trap": null,
+      "note": "文旅联名的方式：绑定冰雪节场景。"
+    },
+    {
+      "candidateId": "c-d2-2",
+      "materialId": "m1",
+      "paragraphId": "m1-p2",
+      "quote": "推出多款年轻化、时尚化联名产品",
+      "role": "measure",
+      "pointId": "q1-p3",
+      "trap": null,
+      "note": "产品层的联名动作。"
+    },
+    {
+      "candidateId": "c-d2-3",
+      "materialId": "m1",
+      "paragraphId": "m1-p2",
+      "quote": "借助短视频平台发起热门话题互动",
+      "role": "measure",
+      "pointId": "q1-p3",
+      "trap": null,
+      "note": "传播层的方式：短视频话题互动。"
+    },
+    {
+      "candidateId": "c-d2-4",
+      "materialId": "m1",
+      "paragraphId": "m1-p2",
+      "quote": "牢牢锁定新生代消费群体",
+      "role": "effect",
+      "pointId": "q1-p3",
+      "trap": null,
+      "note": "最直接的成效：锁定年轻消费者。"
+    },
+    {
+      "candidateId": "c-d2-5",
+      "materialId": "m1",
+      "paragraphId": "m1-p2",
+      "quote": "精准贴合年轻群体追求温暖舒适与潮流时尚的双重情绪需求",
+      "role": "effect",
+      "pointId": "q1-p3",
+      "trap": null,
+      "note": "情绪需求层面的成效；与「锁定新生代」二选一或合并。"
+    },
+    {
+      "candidateId": "c-d2-6",
+      "materialId": "m1",
+      "paragraphId": "m1-p3",
+      "quote": "将龙纹、刺绣、山水画等传统美学元素融入产品设计",
+      "role": "measure",
+      "pointId": "q1-p3",
+      "trap": null,
+      "note": "国风设计的方式：传统美学入产品。"
+    },
+    {
+      "candidateId": "c-d2-7",
+      "materialId": "m1",
+      "paragraphId": "m1-p3",
+      "quote": "携手国际知名设计师",
+      "role": "measure",
+      "pointId": "q1-p3",
+      "trap": null,
+      "note": "设计资源的方式：国际设计师合作。"
+    },
+    {
+      "candidateId": "c-d2-8",
+      "materialId": "m1",
+      "paragraphId": "m1-p3",
+      "quote": "多次亮相米兰、巴黎时装周",
+      "role": "measure",
+      "pointId": "q1-p3",
+      "trap": null,
+      "note": "国际舞台的方式：时装周亮相。"
+    },
+    {
+      "candidateId": "c-d2-9",
+      "materialId": "m1",
+      "paragraphId": "m1-p3",
+      "quote": "成为中国服饰品牌走向世界、传递东方美学的核心代表",
+      "role": "effect",
+      "pointId": "q1-p3",
+      "trap": null,
+      "note": "国风设计的成效：传递东方美学。"
+    },
+    {
+      "candidateId": "c-d2-t1",
+      "materialId": "m1",
+      "paragraphId": "m1-p2",
+      "quote": "号召网友“穿D品牌去冰雪大世界”",
+      "role": "measure",
+      "pointId": null,
+      "trap": "process",
+      "note": "互动口号是执行细节，写进答案会挤占成效的字数。"
+    },
+    {
+      "candidateId": "c-d2-t2",
+      "materialId": "m1",
+      "paragraphId": "m1-p3",
+      "quote": "实现东方古典美学与现代时尚潮流的完美融合",
+      "role": "meaning",
+      "pointId": null,
+      "trap": "duplicate",
+      "note": "与「将传统美学融入设计」语义重复，不必再写一条。"
+    },
+    {
+      "candidateId": "c-h-1",
+      "materialId": "m2",
+      "paragraphId": "m2-p1",
+      "quote": "依托“三步走”战略",
+      "role": "measure",
+      "pointId": "q1-p4",
+      "trap": null,
+      "note": "H 品牌的总方式：技术、管理、责任三步走。"
+    },
+    {
+      "candidateId": "c-h-2",
+      "materialId": "m2",
+      "paragraphId": "m2-p1",
+      "quote": "在全球布局多个研发中心",
+      "role": "measure",
+      "pointId": "q1-p4",
+      "trap": null,
+      "note": "技术步：全球研发中心布局。"
+    },
+    {
+      "candidateId": "c-h-3",
+      "materialId": "m2",
+      "paragraphId": "m2-p1",
+      "quote": "严格践行“全球研发+市场需求”的发展策略",
+      "role": "measure",
+      "pointId": "q1-p4",
+      "trap": null,
+      "note": "技术步的核心表述：全球研发＋本地需求。"
+    },
+    {
+      "candidateId": "c-h-4",
+      "materialId": "m2",
+      "paragraphId": "m2-p1",
+      "quote": "精准适配不同区域用户的差异化需求",
+      "role": "effect",
+      "pointId": "q1-p4",
+      "trap": null,
+      "note": "技术步的成效：适配区域差异。"
+    },
+    {
+      "candidateId": "c-h-5",
+      "materialId": "m2",
+      "paragraphId": "m2-p2",
+      "quote": "独创“人单合一”管理模式",
+      "role": "measure",
+      "pointId": "q1-p4",
+      "trap": null,
+      "note": "管理步：人单合一模式。"
+    },
+    {
+      "candidateId": "c-h-6",
+      "materialId": "m2",
+      "paragraphId": "m2-p2",
+      "quote": "将员工薪酬收入与用户评价直接挂钩",
+      "role": "measure",
+      "pointId": "q1-p4",
+      "trap": null,
+      "note": "人单合一的落地方式：薪酬与用户评价挂钩。"
+    },
+    {
+      "candidateId": "c-h-7",
+      "materialId": "m2",
+      "paragraphId": "m2-p2",
+      "quote": "充分激活基层员工的创造力与执行力",
+      "role": "effect",
+      "pointId": "q1-p4",
+      "trap": null,
+      "note": "管理步的成效：激活基层创造力。"
+    },
+    {
+      "candidateId": "c-h-8",
+      "materialId": "m2",
+      "paragraphId": "m2-p2",
+      "quote": "制作成系列微纪录片，在国际管理论坛、知名商学院广泛传播",
+      "role": "measure",
+      "pointId": "q1-p4",
+      "trap": null,
+      "note": "管理理念的传播方式：微纪录片＋国际论坛。"
+    },
+    {
+      "candidateId": "c-h-9",
+      "materialId": "m2",
+      "paragraphId": "m2-p2",
+      "quote": "向全球展现中国企业先进的管理理念与创新活力",
+      "role": "effect",
+      "pointId": "q1-p4",
+      "trap": null,
+      "note": "管理传播的成效：展现管理理念与创新活力。"
+    },
+    {
+      "candidateId": "c-h-10",
+      "materialId": "m2",
+      "paragraphId": "m2-p3",
+      "quote": "积极参与国际行业标准制定",
+      "role": "measure",
+      "pointId": "q1-p4",
+      "trap": null,
+      "note": "责任步：参与国际标准制定。"
+    },
+    {
+      "candidateId": "c-h-11",
+      "materialId": "m2",
+      "paragraphId": "m2-p3",
+      "quote": "主动捐赠物资、提供专业技术支持",
+      "role": "measure",
+      "pointId": "q1-p4",
+      "trap": null,
+      "note": "责任步：公共卫生事件中的捐赠与技术支持。"
+    },
+    {
+      "candidateId": "c-h-12",
+      "materialId": "m2",
+      "paragraphId": "m2-p3",
+      "quote": "赞助欧洲足球俱乐部、北美职业篮球联赛等顶级赛事",
+      "role": "measure",
+      "pointId": "q1-p4",
+      "trap": null,
+      "note": "责任步的体育叙事：赞助顶级赛事。"
+    },
+    {
+      "candidateId": "c-h-13",
+      "materialId": "m2",
+      "paragraphId": "m2-p3",
+      "quote": "实现从产品出海、管理输出到责任赋能的全方位品牌升级",
+      "role": "effect",
+      "pointId": "q1-p4",
+      "trap": null,
+      "note": "H 品牌的总成效：从产品到责任的全方位升级。"
+    },
+    {
+      "candidateId": "c-h-t1",
+      "materialId": "m2",
+      "paragraphId": "m2-p1",
+      "quote": "针对中东地区高温气候，研发出适配本地的“凉而不冷”空调舒适风技术",
+      "role": "measure",
+      "pointId": null,
+      "trap": "process",
+      "note": "具体产品案例，写一条即可；不要把两个市场案例都抄进答案。"
+    },
+    {
+      "candidateId": "c-h-t2",
+      "materialId": "m2",
+      "paragraphId": "m2-p3",
+      "quote": "在赛事中场休息时播放“智慧家庭”主题广告",
+      "role": "measure",
+      "pointId": null,
+      "trap": "process",
+      "note": "广告执行细节，不是可迁移的方式概括。"
+    },
+    {
+      "candidateId": "c-g-1",
+      "materialId": "m3",
+      "paragraphId": "m3-p1",
+      "quote": "始终以优质服务和责任担当为核心",
+      "role": "meaning",
+      "pointId": "q1-p5",
+      "trap": null,
+      "note": "G 品牌的总方式：优质服务＋责任担当。"
+    },
+    {
+      "candidateId": "c-g-2",
+      "materialId": "m3",
+      "paragraphId": "m3-p1",
+      "quote": "组建专业技术团队，深入偏远乡村一线",
+      "role": "measure",
+      "pointId": "q1-p5",
+      "trap": null,
+      "note": "服务步：技术团队下沉一线。"
+    },
+    {
+      "candidateId": "c-g-3",
+      "materialId": "m3",
+      "paragraphId": "m3-p1",
+      "quote": "实地助力当地搭建通信基站、完善网络设施",
+      "role": "measure",
+      "pointId": "q1-p5",
+      "trap": null,
+      "note": "服务步：建基站、补网络。"
+    },
+    {
+      "candidateId": "c-g-4",
+      "materialId": "m3",
+      "paragraphId": "m3-p1",
+      "quote": "常态化开展技术培训，培育本地技术人才",
+      "role": "measure",
+      "pointId": "q1-p5",
+      "trap": null,
+      "note": "服务步：本地人才培养。"
+    },
+    {
+      "candidateId": "c-g-5",
+      "materialId": "m3",
+      "paragraphId": "m3-p1",
+      "quote": "赢得了“最值得信赖的通信伙伴”的良好口碑",
+      "role": "effect",
+      "pointId": "q1-p5",
+      "trap": null,
+      "note": "服务步的成效：可信赖的口碑。"
+    },
+    {
+      "candidateId": "c-g-6",
+      "materialId": "m3",
+      "paragraphId": "m3-p1",
+      "quote": "全球客户信任度与品牌美誉度持续攀升",
+      "role": "effect",
+      "pointId": "q1-p5",
+      "trap": null,
+      "note": "服务步的成效：信任度与美誉度上升；与口碑句合并。"
+    },
+    {
+      "candidateId": "c-g-7",
+      "materialId": "m3",
+      "paragraphId": "m3-p2",
+      "quote": "主动参与联合国“数字普惠”倡议",
+      "role": "measure",
+      "pointId": "q1-p5",
+      "trap": null,
+      "note": "责任步：参与数字普惠倡议。"
+    },
+    {
+      "candidateId": "c-g-8",
+      "materialId": "m3",
+      "paragraphId": "m3-p2",
+      "quote": "无偿捐赠通信设备、提供全方位技术援助",
+      "role": "measure",
+      "pointId": "q1-p5",
+      "trap": null,
+      "note": "责任步：设备捐赠与技术援助。"
+    },
+    {
+      "candidateId": "c-g-9",
+      "materialId": "m3",
+      "paragraphId": "m3-p2",
+      "quote": "专门设立“数字包容”专项基金",
+      "role": "measure",
+      "pointId": "q1-p5",
+      "trap": null,
+      "note": "责任步：专项基金。"
+    },
+    {
+      "candidateId": "c-g-10",
+      "materialId": "m3",
+      "paragraphId": "m3-p2",
+      "quote": "助力区域数字产业发展、缩小数字鸿沟",
+      "role": "effect",
+      "pointId": "q1-p5",
+      "trap": null,
+      "note": "责任步的成效：产业发展、缩小鸿沟。"
+    },
+    {
+      "candidateId": "c-g-11",
+      "materialId": "m3",
+      "paragraphId": "m3-p2",
+      "quote": "为中国品牌国际化发展树立了标杆",
+      "role": "effect",
+      "pointId": "q1-p5",
+      "trap": null,
+      "note": "责任步的总成效：树立国际化标杆。"
+    },
+    {
+      "candidateId": "c-g-12",
+      "materialId": "m3",
+      "paragraphId": "m3-p2",
+      "quote": "被多项国际组织发展报告收录",
+      "role": "effect",
+      "pointId": "q1-p5",
+      "trap": null,
+      "note": "国际认可层面的成效；可写但优先级低于标杆句。"
+    },
+    {
+      "candidateId": "c-g-t1",
+      "materialId": "m3",
+      "paragraphId": "m3-p1",
+      "quote": "针对非洲、东南亚等网络基础设施薄弱的地区",
+      "role": "background",
+      "pointId": null,
+      "trap": "background",
+      "note": "市场背景，不是方式或成效。"
+    }
+  ],
+  "buckets": [
+    {
+      "bucketId": "b-summary",
+      "label": "多元叙事",
+      "labelSource": "material",
+      "rationale": "资料首段用「多元叙事方式讲好品牌故事」总起；这一桶只收总括性表述，不强行要求写总括句。",
+      "candidateIds": ["c-sum-1"],
+      "order": 1,
+      "pointId": "q1-p1"
+    },
+    {
+      "bucketId": "b-d-summit",
+      "label": "登顶实测",
+      "labelSource": "material",
+      "rationale": "D 品牌第一层：用登顶珠峰的硬核实测素材，在国际展会讲极限故事，塑造专业形象。",
+      "candidateIds": ["c-d1-1", "c-d1-2", "c-d1-3", "c-d1-4"],
+      "order": 2,
+      "pointId": "q1-p2"
+    },
+    {
+      "bucketId": "b-d-ice",
+      "label": "冰雪国风",
+      "labelSource": "derived",
+      "rationale": "D 品牌第二层：冰雪文旅联名锁定年轻群体，国风设计登上国际时装周；两件事都落在「年轻化／东方美学」的传播成效上。",
+      "candidateIds": [
+        "c-d2-1",
+        "c-d2-2",
+        "c-d2-3",
+        "c-d2-4",
+        "c-d2-5",
+        "c-d2-6",
+        "c-d2-7",
+        "c-d2-8",
+        "c-d2-9"
+      ],
+      "order": 3,
+      "pointId": "q1-p3"
+    },
+    {
+      "bucketId": "b-h",
+      "label": "三步走",
+      "labelSource": "material",
+      "rationale": "H 品牌用「三步走」统摄技术、管理、责任三层；每层都要有方式，最后落到品牌升级。",
+      "candidateIds": [
+        "c-h-1",
+        "c-h-2",
+        "c-h-3",
+        "c-h-4",
+        "c-h-5",
+        "c-h-6",
+        "c-h-7",
+        "c-h-8",
+        "c-h-9",
+        "c-h-10",
+        "c-h-11",
+        "c-h-12",
+        "c-h-13"
+      ],
+      "order": 4,
+      "pointId": "q1-p4"
+    },
+    {
+      "bucketId": "b-g",
+      "label": "服务普惠",
+      "labelSource": "derived",
+      "rationale": "G 品牌两层：优质服务（建基站、育人才）与数字普惠（捐赠、基金、缩小鸿沟），最后树立国际化标杆。",
+      "candidateIds": [
+        "c-g-1",
+        "c-g-2",
+        "c-g-3",
+        "c-g-4",
+        "c-g-5",
+        "c-g-6",
+        "c-g-7",
+        "c-g-8",
+        "c-g-9",
+        "c-g-10",
+        "c-g-11",
+        "c-g-12"
+      ],
+      "order": 5,
+      "pointId": "q1-p5"
+    }
+  ],
+  "shapes": [
+    {
+      "version": "xiaoma",
+      "label": "小马哥结构",
+      "structure": "按品牌成条：D 品牌（登顶实测＋冰雪国风）/ H 品牌（三步走：研发、管理、责任）/ G 品牌（优质服务＋数字普惠）；每条内部「方式→成效」一句写完，不写总括句，总括桶放最后只作复盘核对。",
+      "bucketOrder": ["b-d-summit", "b-d-ice", "b-h", "b-g", "b-summary"],
+      "sentencePattern": "D品牌以登顶珠峰实测素材在国际展会讲极限故事，塑造专业可靠形象；又以“尔滨好暖”联动冰雪节、推联名产品，锁定新生代；还将国风设计带上国际时装周，传递东方美学。H品牌以“三步走”布局全球研发、独创“人单合一”、参与标准与公益，实现责任赋能。G品牌以优质服务扎根偏远乡村，参与“数字普惠”，树立国际化标杆。",
+      "wordCount": 293,
+      "risk": "按品牌写容易写成流水账，D 品牌两个采分点可能挤在一条里，导致 p2 或 p3 只覆盖一个。",
+      "bestFor": "材料天然按三个品牌分段，先保品牌骨架，再在每条内补「方式→成效」。"
+    },
+    {
+      "version": "bailu",
+      "label": "白鹭结构",
+      "structure": "先总括「多元叙事」，再逐品牌写「创新方式／相应成效」；D 品牌拆登顶实测与冰雪国风两层，H 品牌按研发、管理、责任三层，G 品牌按服务、普惠两层。",
+      "bucketOrder": ["b-summary", "b-d-summit", "b-d-ice", "b-h", "b-g"],
+      "sentencePattern": "中国品牌以多元叙事讲好故事：D品牌以登顶实测和冰雪联名塑造形象、锁定年轻群体；H品牌以全球研发、人单合一和责任赋能扎根市场；G品牌以优质服务和数字普惠赢得口碑、树立标杆。",
+      "wordCount": 261,
+      "risk": "两要素分栏会让字数膨胀，300 字内必须压缩例子，否则超限；总括句若只写空话，会白占字数。",
+      "bestFor": "题干明确问「方式与成效」，需要逐条核对两要素是否对应时。"
+    }
+  ],
+  "referenceAnchors": [
+    {
+      "pointId": "q1-p1",
+      "referenceId": "q1-r1",
+      "quote": "中国品牌讲好故事，走向世界。"
+    },
+    {
+      "pointId": "q1-p1",
+      "referenceId": "q1-r3",
+      "quote": "中国品牌讲好故事、走向世界，方式与成效一一对应"
+    },
+    {
+      "pointId": "q1-p2",
+      "referenceId": "q1-r2",
+      "quote": "D品牌以多元叙事打响国际知名度：依托登顶珠峰实测素材，在国际展会讲述极限故事，塑造专业可靠形象"
+    },
+    {
+      "pointId": "q1-p2",
+      "referenceId": "q1-r3",
+      "quote": "D品牌——方式：以登顶珠峰实测素材开展极限叙事"
+    },
+    {
+      "pointId": "q1-p3",
+      "referenceId": "q1-r2",
+      "quote": "联动哈尔滨冰雪节推联名产品、发起短视频互动，锁定新生代群体；将传统美学融入设计、携手国际设计师亮相时装周，传递东方美学"
+    },
+    {
+      "pointId": "q1-p3",
+      "referenceId": "q1-r3",
+      "quote": "成效：塑造专业可靠形象、锁定新生代群体、传递东方美学"
+    },
+    {
+      "pointId": "q1-p4",
+      "referenceId": "q1-r2",
+      "quote": "H品牌以“三步走”战略扎根全球市场：布局全球研发中心，以“全球研发＋市场需求”适配区域需求；独创“人单合一”模式激活创造力，制作微纪录片传播管理理念；参与国际标准制定、投身公益、赞助赛事，实现从产品出海到责任赋能的升级"
+    },
+    {
+      "pointId": "q1-p4",
+      "referenceId": "q1-r3",
+      "quote": "H品牌——方式：布局全球研发中心适配区域需求，独创“人单合一”模式并制作微纪录片，参与国际标准制定、公益援助与赛事赞助；成效：精准贴合市场、展现管理理念、实现品牌升级"
+    },
+    {
+      "pointId": "q1-p5",
+      "referenceId": "q1-r2",
+      "quote": "G品牌以优质服务讲述有温度的故事：深入偏远乡村建基站、育人才，赢得信赖口碑；参与“数字普惠”倡议，捐赠设备、设专项基金，缩小数字鸿沟，树立国际化标杆"
+    },
+    {
+      "pointId": "q1-p5",
+      "referenceId": "q1-r3",
+      "quote": "G品牌——方式：深入偏远乡村建基站、育人才，参与“数字普惠”倡议、设专项基金；成效：赢得信赖口碑、缩小数字鸿沟、树立国际化标杆"
+    }
+  ],
+  "checks": {
+    "summarySentence": "forbidden",
+    "leadingWordChars": [4, 8],
+    "maxSentenceChars": 45,
+    "formRequirement": "一段话；不分条、不加序号、不写小标题；不超过300字。",
+    "waterWords": [
+      "随着",
+      "背景下",
+      "不断",
+      "进一步",
+      "加大力度",
+      "高度重视",
+      "众所周知",
+      "不难发现",
+      "综上所述",
+      "由此可见",
+      "值得注意的是",
+      "在……过程中"
+    ]
+  },
+  "commonTraps": [
+    "把做法、投入、执行细节当成效。",
+    "只写品牌名，不写「方式→成效」的对应。",
+    "D 品牌两个采分点只写一层。",
+    "开头写空泛总括句，占字数不拿分。",
+    "把资料 4 的内容写进答案，超出材料范围。"
+  ],
+  "nextQuestions": [
+    "jiangsu-a-2025/q1",
+    "jiangsu-a-2024/q1",
+    "jiangsu-a-2022/q1"
+  ]
+}
