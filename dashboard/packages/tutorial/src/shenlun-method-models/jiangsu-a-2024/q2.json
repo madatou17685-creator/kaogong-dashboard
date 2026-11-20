@@ -1,0 +1,580 @@
+{
+  "schemaVersion": 1,
+  "methodVersion": "2026-11-20.1",
+  "questionKey": "jiangsu-a-2024/q2",
+  "questionType": "综合分析",
+  "audit": {
+    "chunks": [
+      {
+        "text": "“给定资料5-6”",
+        "role": "scope",
+        "note": "材料范围锁定为资料 5–6；资料 5 是阅读推广，资料 6 是阅读推销。"
+      },
+      {
+        "text": "中提到的“阅读推广”与“阅读推销”是现实生活中的常见现象",
+        "role": "noun",
+        "note": "两个对象并列：阅读推广（公益）与阅读推销（商业），不能只写一个。"
+      },
+      {
+        "text": "，这两类现象涉及哪些问题？",
+        "role": "requirement",
+        "note": "题干先问「涉及哪些问题」，结构上要先把问题归类，再谈认识。"
+      },
+      {
+        "text": "请围绕这些问题谈谈你的认识",
+        "role": "verb",
+        "note": "动词是「谈谈认识」：综合分析，不是单纯概括；要有表态、分析、结论。"
+      },
+      {
+        "text": "。（20分）",
+        "role": "score",
+        "note": "20 分、300 字左右；按 4 个采分点准备。"
+      }
+    ],
+    "expected": {
+      "questionType": "综合分析",
+      "object": "阅读推广与阅读推销涉及的问题及对两类现象的认识",
+      "scopeMaterialIds": [
+        "m5",
+        "m6"
+      ],
+      "answerForm": "free",
+      "sentenceRange": [
+        4,
+        6
+      ],
+      "pointCountRange": [
+        4,
+        4
+      ]
+    },
+    "traps": [
+      "只写阅读推广或只写阅读推销，没有两类现象的对照。",
+      "把材料里的个人故事当分析：孙月月、李黎众、珊珊、奇奇的经历不能整段抄。",
+      "只写问题不写认识，或只表态不分析。",
+      "把「阅读推销」一棍子打死，忽略直播也能扩大图书触达。",
+      "结尾只喊口号，不落到立法、监管、打击盗版。"
+    ]
+  },
+  "candidates": [
+    {
+      "candidateId": "c-tg-1",
+      "materialId": "m5",
+      "paragraphId": "m5-p2",
+      "quote": "《月月书房》从我和女儿的一封家书开始",
+      "role": "measure",
+      "pointId": "q2-p1",
+      "trap": null,
+      "note": "阅读推广的形式：从家书开始做读书会。"
+    },
+    {
+      "candidateId": "c-tg-2",
+      "materialId": "m5",
+      "paragraphId": "m5-p2",
+      "quote": "我们又把“指尖的阅读”变成了用脚步去丈量的“走读”",
+      "role": "measure",
+      "pointId": "q2-p1",
+      "trap": null,
+      "note": "阅读推广的形式：从指尖阅读到实地走读。"
+    },
+    {
+      "candidateId": "c-tg-3",
+      "materialId": "m5",
+      "paragraphId": "m5-p2",
+      "quote": "以现场直播、短视频推送、推文分享等丰富形式",
+      "role": "measure",
+      "pointId": "q2-p1",
+      "trap": null,
+      "note": "阅读推广的传播方式：直播、短视频、推文。"
+    },
+    {
+      "candidateId": "c-tg-4",
+      "materialId": "m5",
+      "paragraphId": "m5-p2",
+      "quote": "向更多读者隔屏传播姑苏书香",
+      "role": "effect",
+      "pointId": "q2-p1",
+      "trap": null,
+      "note": "阅读推广的成效：隔屏传播书香。"
+    },
+    {
+      "candidateId": "c-tg-5",
+      "materialId": "m5",
+      "paragraphId": "m5-p2",
+      "quote": "读书不是为了装点门面、附庸风雅，而是让人成为一个有底气的人、文化自信的人",
+      "role": "meaning",
+      "pointId": "q2-p1",
+      "trap": null,
+      "note": "阅读推广的性质：公益书香，让人有底气、有文化自信。"
+    },
+    {
+      "candidateId": "c-tg-6",
+      "materialId": "m5",
+      "paragraphId": "m5-p3",
+      "quote": "类似的活动还不够多，名额“秒抢”都不一定能获得",
+      "role": "problem",
+      "pointId": "q2-p1",
+      "trap": null,
+      "note": "阅读推广的问题：活动少、名额难抢，供给不足。"
+    },
+    {
+      "candidateId": "c-tg-7",
+      "materialId": "m5",
+      "paragraphId": "m5-p3",
+      "quote": "现在基本一年要进行几百场推广活动",
+      "role": "effect",
+      "pointId": "q2-p1",
+      "trap": null,
+      "note": "阅读推广人的努力：一年几百场活动。"
+    },
+    {
+      "candidateId": "c-tg-8",
+      "materialId": "m5",
+      "paragraphId": "m5-p3",
+      "quote": "在深圳有许多“守阅人”跟我一样",
+      "role": "measure",
+      "pointId": "q2-p1",
+      "trap": null,
+      "note": "阅读推广的队伍：深圳「守阅人」。"
+    },
+    {
+      "candidateId": "c-tx-1",
+      "materialId": "m6",
+      "paragraphId": "m6-p1",
+      "quote": "直播带货风行",
+      "role": "background",
+      "pointId": "q2-p2",
+      "trap": null,
+      "note": "阅读推销的背景：直播带货风行。"
+    },
+    {
+      "candidateId": "c-tx-2",
+      "materialId": "m6",
+      "paragraphId": "m6-p2",
+      "quote": "里面几乎没有名著",
+      "role": "problem",
+      "pointId": "q2-p2",
+      "trap": null,
+      "note": "阅读推销的问题：图书质量参差、名著缺位。"
+    },
+    {
+      "candidateId": "c-tx-3",
+      "materialId": "m6",
+      "paragraphId": "m6-p2",
+      "quote": "仅有的一两本，还是“烂大街”的",
+      "role": "problem",
+      "pointId": "q2-p2",
+      "trap": null,
+      "note": "阅读推销的问题：选品同质化。"
+    },
+    {
+      "candidateId": "c-tx-4",
+      "materialId": "m6",
+      "paragraphId": "m6-p3",
+      "quote": "那个主播很有气质，声音也好听，在介绍图书时还会朗读，一下子吸引了我",
+      "role": "effect",
+      "pointId": "q2-p2",
+      "trap": null,
+      "note": "阅读推销的有效面：主播表现和朗读能吸引人。"
+    },
+    {
+      "candidateId": "c-tx-5",
+      "materialId": "m6",
+      "paragraphId": "m6-p3",
+      "quote": "距离买书大约过去半年了吧，不记得放哪里了，还没翻过",
+      "role": "problem",
+      "pointId": "q2-p2",
+      "trap": null,
+      "note": "阅读推销的问题：冲动购买却不阅读。"
+    },
+    {
+      "candidateId": "c-tx-6",
+      "materialId": "m6",
+      "paragraphId": "m6-p4",
+      "quote": "直播间的气质是轻浮的",
+      "role": "problem",
+      "pointId": "q2-p2",
+      "trap": null,
+      "note": "阅读推销的问题：直播气质轻浮。"
+    },
+    {
+      "candidateId": "c-tx-7",
+      "materialId": "m6",
+      "paragraphId": "m6-p4",
+      "quote": "直播+成功学+低价，是他们的统一模式",
+      "role": "problem",
+      "pointId": "q2-p2",
+      "trap": null,
+      "note": "阅读推销的套路：直播＋成功学＋低价。"
+    },
+    {
+      "candidateId": "c-tx-8",
+      "materialId": "m6",
+      "paragraphId": "m6-p4",
+      "quote": "一味低价破坏了商品的正常流通",
+      "role": "problem",
+      "pointId": "q2-p2",
+      "trap": null,
+      "note": "阅读推销的问题：低价破坏正常流通。"
+    },
+    {
+      "candidateId": "c-tx-9",
+      "materialId": "m6",
+      "paragraphId": "m6-p5",
+      "quote": "他在抖音平台一个月内卖了约266万单书",
+      "role": "effect",
+      "pointId": "q2-p2",
+      "trap": null,
+      "note": "阅读推销的成绩：销量大、触达广。"
+    },
+    {
+      "candidateId": "c-tx-10",
+      "materialId": "m6",
+      "paragraphId": "m6-p5",
+      "quote": "把直播间变成了讲台",
+      "role": "measure",
+      "pointId": "q2-p2",
+      "trap": null,
+      "note": "阅读推销的有效做法：把直播间变成讲台。"
+    },
+    {
+      "candidateId": "c-tx-11",
+      "materialId": "m6",
+      "paragraphId": "m6-p5",
+      "quote": "丰富的知识结构、深厚的文化素养与图书卖点相互交织",
+      "role": "measure",
+      "pointId": "q2-p2",
+      "trap": null,
+      "note": "阅读推销的有效做法：知识、文化素养与卖点结合。"
+    },
+    {
+      "candidateId": "c-jh-1",
+      "materialId": "m6",
+      "paragraphId": "m6-p6",
+      "quote": "董主播的魅力在于把自己定位在一个阅读分享者，而不仅仅是一个带货的网红主播",
+      "role": "meaning",
+      "pointId": "q2-p3",
+      "trap": null,
+      "note": "结合点：推销者先做阅读分享者，不只带货。"
+    },
+    {
+      "candidateId": "c-jh-2",
+      "materialId": "m6",
+      "paragraphId": "m6-p6",
+      "quote": "阅读推广”是“推广”，董主播只是“阅读推销”",
+      "role": "meaning",
+      "pointId": "q2-p3",
+      "trap": null,
+      "note": "两者边界：推广是公益传播，推销是商业营销。"
+    },
+    {
+      "candidateId": "c-jh-3",
+      "materialId": "m6",
+      "paragraphId": "m6-p7",
+      "quote": "是推广还是推销？是高雅还是低俗？真不是一句话说得清楚的事",
+      "role": "meaning",
+      "pointId": "q2-p3",
+      "trap": null,
+      "note": "认识的前提：两类现象不能简单二分。"
+    },
+    {
+      "candidateId": "c-jh-4",
+      "materialId": "m6",
+      "paragraphId": "m6-p7",
+      "quote": "越来越高的人气、越来越丰富的图书、丰富多彩的营销形式，对于我们这个社会来说似乎也不是坏事",
+      "role": "meaning",
+      "pointId": "q2-p3",
+      "trap": null,
+      "note": "辩证认识：推销扩大触达，不必一棍子打死。"
+    },
+    {
+      "candidateId": "c-jl-1",
+      "materialId": "m6",
+      "paragraphId": "m6-p4",
+      "quote": "现在已经出现了专门为直播渠道制作的低价盗版书",
+      "role": "problem",
+      "pointId": "q2-p4",
+      "trap": null,
+      "note": "结论要打击的具体问题：专供直播的低价盗版书。"
+    },
+    {
+      "candidateId": "c-jl-2",
+      "materialId": "m6",
+      "paragraphId": "m6-p4",
+      "quote": "国外不少国家的图书价格立法，新书18个月内为受保护期",
+      "role": "countermeasure",
+      "pointId": "q2-p4",
+      "trap": null,
+      "note": "制度经验：图书价格立法、新书保护期。"
+    },
+    {
+      "candidateId": "c-jl-3",
+      "materialId": "m6",
+      "paragraphId": "m6-p4",
+      "quote": "我们没有这方面的立法",
+      "role": "problem",
+      "pointId": "q2-p4",
+      "trap": null,
+      "note": "制度缺位：图书价格立法缺失。"
+    },
+    {
+      "candidateId": "c-jl-4",
+      "materialId": "m6",
+      "paragraphId": "m6-p4",
+      "quote": "零售商不可以对书变相打折",
+      "role": "countermeasure",
+      "pointId": "q2-p4",
+      "trap": null,
+      "note": "制度经验：限制变相打折。"
+    },
+    {
+      "candidateId": "t-tg-bg",
+      "materialId": "m5",
+      "paragraphId": "m5-p2",
+      "quote": "我家在沧浪亭街2号",
+      "role": "background",
+      "pointId": null,
+      "trap": "background",
+      "note": "住址是个人背景，不是阅读推广的问题或做法。"
+    },
+    {
+      "candidateId": "t-tg-proc",
+      "materialId": "m5",
+      "paragraphId": "m5-p3",
+      "quote": "我广泛学习了心理知识、文学知识和沟通技巧",
+      "role": "measure",
+      "pointId": null,
+      "trap": "process",
+      "note": "个人学习经历是过程细节，不是推广的问题。"
+    },
+    {
+      "candidateId": "t-tx-bg",
+      "materialId": "m6",
+      "paragraphId": "m6-p1",
+      "quote": "3、2、1，上链接！",
+      "role": "background",
+      "pointId": null,
+      "trap": "background",
+      "note": "直播口号是场景描写，不是问题分析。"
+    },
+    {
+      "candidateId": "t-tx-data",
+      "materialId": "m6",
+      "paragraphId": "m6-p5",
+      "quote": "《苏东坡传》卖掉2万多本",
+      "role": "measure",
+      "pointId": null,
+      "trap": "process",
+      "note": "单品销量是数据例子，写一个就够，别堆。"
+    }
+  ],
+  "buckets": [
+    {
+      "bucketId": "b-tuiguang",
+      "label": "公益书香",
+      "labelSource": "derived",
+      "rationale": "阅读推广一组：公益传播书香、形式丰富，但活动少、名额难抢、持续性不足。",
+      "candidateIds": [
+        "c-tg-1",
+        "c-tg-2",
+        "c-tg-3",
+        "c-tg-4",
+        "c-tg-5",
+        "c-tg-6",
+        "c-tg-7",
+        "c-tg-8"
+      ],
+      "order": 1,
+      "pointId": "q2-p1"
+    },
+    {
+      "bucketId": "b-tuixiao",
+      "label": "直播营销",
+      "labelSource": "derived",
+      "rationale": "阅读推销一组：直播能扩大触达，但选品同质、低价倾销、冲动购买，问题在失范。",
+      "candidateIds": [
+        "c-tx-1",
+        "c-tx-2",
+        "c-tx-3",
+        "c-tx-4",
+        "c-tx-5",
+        "c-tx-6",
+        "c-tx-7",
+        "c-tx-8",
+        "c-tx-9",
+        "c-tx-10",
+        "c-tx-11"
+      ],
+      "order": 2,
+      "pointId": "q2-p2"
+    },
+    {
+      "bucketId": "b-jiehe",
+      "label": "互补共生",
+      "labelSource": "derived",
+      "rationale": "认识层：推广与推销不是对立；推广借传播策略，推销守文化内涵。",
+      "candidateIds": [
+        "c-jh-1",
+        "c-jh-2",
+        "c-jh-3",
+        "c-jh-4"
+      ],
+      "order": 3,
+      "pointId": "q2-p3"
+    },
+    {
+      "bucketId": "b-jianli",
+      "label": "立法监管",
+      "labelSource": "derived",
+      "rationale": "结论层：图书价格立法、打击盗版、监管直播，守住阅读文化底线。",
+      "candidateIds": [
+        "c-jl-1",
+        "c-jl-2",
+        "c-jl-3",
+        "c-jl-4"
+      ],
+      "order": 4,
+      "pointId": "q2-p4"
+    }
+  ],
+  "shapes": [
+    {
+      "version": "xiaoma",
+      "label": "小马哥结构",
+      "structure": "先总表态「两类现象性质不同、问题各异，应分类施策」；阅读推广一条（公益、供给不足、对策）；阅读推销一条（商业、失范、对策）；最后一条写二者互补。",
+      "bucketOrder": [
+        "b-tuiguang",
+        "b-tuixiao",
+        "b-jiehe",
+        "b-jianli"
+      ],
+      "sentencePattern": "两类现象性质不同、问题各异，应分类施策。阅读推广是公益性书香传播，问题在供给不足：活动数量少、名额难抢，宣传力度不够，持续性和创新性不足。阅读推销是商业化图书营销，问题在失范：图书质量参差、低价倾销、主播定位偏差，读者冲动购买而不阅读。二者可以互补：推广可借鉴推销的传播策略，推销应坚守文化内涵；同时应加强监管、打击盗版、完善图书价格立法。",
+      "wordCount": 250,
+      "risk": "按两类现象分别写，容易把「认识」写成两张皮；末尾必须落到互补与监管，否则结构不完整。",
+      "bestFor": "题干问「两类现象涉及哪些问题」时；材料本身按推广/推销两块组织时。"
+    },
+    {
+      "version": "bailu",
+      "label": "白鹭结构",
+      "structure": "先按问题性质归三类：供给不足、营销失范、制度缺位；再谈认识（推广与推销并非对立），最后落到扶持推广、规范推销、立法监管。",
+      "bucketOrder": [
+        "b-tuiguang",
+        "b-tuixiao",
+        "b-jianli",
+        "b-jiehe"
+      ],
+      "sentencePattern": "两类现象涉及的问题可归为三类：一是供给不足问题，阅读推广多为公益，活动数量少、名额“秒抢”，宣传力度不够；二是营销失范问题，阅读推销以“直播＋成功学＋低价”为套路，图书质量参差、主播定位偏差；三是制度缺位问题，图书价格立法缺失，低价倾销催生盗版书。认识上，推广与推销并非对立：推广是公益传播，推销能扩大图书触达；故应扶持推广、规范推销，以立法与监管守住底线。",
+      "wordCount": 255,
+      "risk": "三类问题归类如果材料依据不足，会显得套模板；每一类都要有材料原词支撑。",
+      "bestFor": "题干明确要求「归类合理」时；材料里问题类型多、需要先归类再分析时。"
+    }
+  ],
+  "referenceAnchors": [
+    {
+      "pointId": "q2-p1",
+      "referenceId": "q2-r1",
+      "quote": "阅读推广是通过丰富的形式向读者传播书香，普及阅读的公益活动",
+      "note": "粉笔版对阅读推广的定性。"
+    },
+    {
+      "pointId": "q2-p1",
+      "referenceId": "q2-r2",
+      "quote": "阅读推广是公益性书香传播，问题在供给不足",
+      "note": "小马哥版阅读推广一条。"
+    },
+    {
+      "pointId": "q2-p1",
+      "referenceId": "q2-r3",
+      "quote": "一是供给不足问题。阅读推广多为公益，活动数量少、名额“秒抢”，宣传力度不够，持续性与创新性不足，影响力难以扩大",
+      "note": "白鹭版供给不足一栏。"
+    },
+    {
+      "pointId": "q2-p2",
+      "referenceId": "q2-r1",
+      "quote": "阅读推销则是利用直播等现代营销手段快速售书的营销模式",
+      "note": "粉笔版对阅读推销的定性。"
+    },
+    {
+      "pointId": "q2-p2",
+      "referenceId": "q2-r2",
+      "quote": "阅读推销是商业化图书营销，问题在失范",
+      "note": "小马哥版阅读推销一条。"
+    },
+    {
+      "pointId": "q2-p2",
+      "referenceId": "q2-r3",
+      "quote": "二是营销失范问题。阅读推销以“直播＋成功学＋低价”为套路",
+      "note": "白鹭版营销失范一栏。"
+    },
+    {
+      "pointId": "q2-p3",
+      "referenceId": "q2-r1",
+      "quote": "因此，两者应有机结合，取长补短",
+      "note": "粉笔版的结合结论。"
+    },
+    {
+      "pointId": "q2-p3",
+      "referenceId": "q2-r2",
+      "quote": "三、二者可以互补",
+      "note": "小马哥版的互补一条。"
+    },
+    {
+      "pointId": "q2-p3",
+      "referenceId": "q2-r3",
+      "quote": "推广与推销并非对立",
+      "note": "白鹭版的认识句。"
+    },
+    {
+      "pointId": "q2-p4",
+      "referenceId": "q2-r1",
+      "quote": "同时打击低价盗版书，共同营造一个更加健康、多元的阅读环境",
+      "note": "粉笔版的治理落点。"
+    },
+    {
+      "pointId": "q2-p4",
+      "referenceId": "q2-r2",
+      "quote": "应加强监管、打击盗版、完善图书价格立法",
+      "note": "小马哥版的对策落点。"
+    },
+    {
+      "pointId": "q2-p4",
+      "referenceId": "q2-r3",
+      "quote": "以立法与监管守住底线",
+      "note": "白鹭版的治理落点。"
+    }
+  ],
+  "checks": {
+    "summarySentence": "required",
+    "leadingWordChars": [
+      4,
+      8
+    ],
+    "maxSentenceChars": 55,
+    "formRequirement": "300字左右；先归类/表态，再分析，最后收束；不分条也可以，但层次要清楚。",
+    "waterWords": [
+      "随着",
+      "背景下",
+      "不断",
+      "进一步",
+      "加大力度",
+      "高度重视",
+      "众所周知",
+      "不难发现",
+      "综上所述",
+      "由此可见",
+      "值得注意的是"
+    ]
+  },
+  "commonTraps": [
+    "只写阅读推广或只写阅读推销，没有两类现象的对照。",
+    "把个人故事当分析：孙月月、李黎众、珊珊、奇奇的经历不能整段抄。",
+    "只写问题不写认识，或只表态不分析。",
+    "把阅读推销一棍子打死，忽略直播也能扩大图书触达。",
+    "结尾只喊口号，不落到立法、监管、打击盗版。"
+  ],
+  "nextQuestions": [
+    "jiangsu-a-2023/q2",
+    "jiangsu-a-2025/q2",
+    "zhejiang-a-2021/q2"
+  ]
+}

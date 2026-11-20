@@ -1,0 +1,513 @@
+{
+  "schemaVersion": 1,
+  "methodVersion": "2026-11-20.2",
+  "questionKey": "zhejiang-a-2023/q1",
+  "questionType": "公文写作",
+  "audit": {
+    "chunks": [
+      {
+        "text": "假如你是“资料2”中A市团市委工作人员，负责主持这次线上座谈会",
+        "role": "scope",
+        "note": "身份是团市委工作人员、座谈会主持人；材料范围锁定资料 2。"
+      },
+      {
+        "text": "。在座谈会结束前，需要对在线参加座谈会的应届毕业生做一个简短的发言",
+        "role": "noun",
+        "note": "场景是线上座谈会结束前的简短发言，对象是应届毕业生；要有称谓、感谢和号召。"
+      },
+      {
+        "text": "，你会说些什么？把你要说的话写下来",
+        "role": "verb",
+        "note": "动词是「写发言」：口语化、有感染力，不是正式发文。"
+      },
+      {
+        "text": "。（20分）",
+        "role": "score",
+        "note": "20 分、不超过 350 字；按 5 个采分点准备。"
+      }
+    ],
+    "expected": {
+      "questionType": "公文写作",
+      "object": "座谈会结束前对应届毕业生的简短发言",
+      "scopeMaterialIds": [
+        "m2"
+      ],
+      "answerForm": "official-doc",
+      "sentenceRange": [
+        4,
+        6
+      ],
+      "pointCountRange": [
+        4,
+        5
+      ]
+    },
+    "traps": [
+      "按六位发言人的顺序复述，而不是按「风向标/制高点/铁肩膀」三个主题归并。",
+      "写成书面报告或通知，没有称谓、感谢和号召。",
+      "把「今晚直播到10点多」等个人作息细节当发言重点。",
+      "只写开头和结尾，中间三个主题缺失。",
+      "p1 已经写了结尾号召，p5 又重复一遍，浪费字数。"
+    ]
+  },
+  "candidates": [
+    {
+      "candidateId": "c-dir-1",
+      "materialId": "m2",
+      "paragraphId": "m2-p7",
+      "quote": "年轻人的理想，在小地方一样能实现",
+      "role": "meaning",
+      "pointId": "q1-p2",
+      "trap": null,
+      "note": "风向标：小地方也能实现理想。"
+    },
+    {
+      "candidateId": "c-dir-2",
+      "materialId": "m2",
+      "paragraphId": "m2-p3",
+      "quote": "通过我擅长的专业，比如说平面设计，来促进乡村振兴",
+      "role": "measure",
+      "pointId": "q1-p2",
+      "trap": null,
+      "note": "风向标：用专业所长促进乡村振兴。"
+    },
+    {
+      "candidateId": "c-dir-3",
+      "materialId": "m2",
+      "paragraphId": "m2-p3",
+      "quote": "它给我提供一个平台",
+      "role": "measure",
+      "pointId": "q1-p2",
+      "trap": null,
+      "note": "风向标：乡村/岗位提供平台。"
+    },
+    {
+      "candidateId": "c-dir-4",
+      "materialId": "m2",
+      "paragraphId": "m2-p4",
+      "quote": "了解党和政府对村民、对农村那些好的政策",
+      "role": "meaning",
+      "pointId": "q1-p2",
+      "trap": null,
+      "note": "风向标：了解党和国家的好政策。"
+    },
+    {
+      "candidateId": "c-dir-5",
+      "materialId": "m2",
+      "paragraphId": "m2-p5",
+      "quote": "选择回到家乡，从事柳州螺蛳粉行业",
+      "role": "measure",
+      "pointId": "q1-p2",
+      "trap": null,
+      "note": "风向标：回到家乡、扎根地方产业。"
+    },
+    {
+      "candidateId": "c-dir-6",
+      "materialId": "m2",
+      "paragraphId": "m2-p6",
+      "quote": "通过自己擅长的东西去促进乡村振兴",
+      "role": "meaning",
+      "pointId": "q1-p2",
+      "trap": null,
+      "note": "风向标：用擅长的事促进乡村振兴。"
+    },
+    {
+      "candidateId": "c-high-1",
+      "materialId": "m2",
+      "paragraphId": "m2-p11",
+      "quote": "时刻保持一个清醒、冷静、客观的大脑",
+      "role": "measure",
+      "pointId": "q1-p3",
+      "trap": null,
+      "note": "制高点：保持清醒、冷静、客观。"
+    },
+    {
+      "candidateId": "c-high-2",
+      "materialId": "m2",
+      "paragraphId": "m2-p11",
+      "quote": "找准自己的定位，明确自己的规划，找准自己的赛道",
+      "role": "measure",
+      "pointId": "q1-p3",
+      "trap": null,
+      "note": "制高点：定位、规划、赛道。"
+    },
+    {
+      "candidateId": "c-high-3",
+      "materialId": "m2",
+      "paragraphId": "m2-p14",
+      "quote": "长时间躺平的话，会让我们丧失斗志和激情",
+      "role": "problem",
+      "pointId": "q1-p3",
+      "trap": null,
+      "note": "制高点：长期躺平会丧失斗志。"
+    },
+    {
+      "candidateId": "c-high-4",
+      "materialId": "m2",
+      "paragraphId": "m2-p10",
+      "quote": "当你专心致志地做自己手头的事儿，低头沉下心地去做的话，就没有时间焦虑了",
+      "role": "measure",
+      "pointId": "q1-p3",
+      "trap": null,
+      "note": "制高点：专心做事，减少焦虑。"
+    },
+    {
+      "candidateId": "c-high-5",
+      "materialId": "m2",
+      "paragraphId": "m2-p16",
+      "quote": "无论是内卷也好、躺平也好，都是过于极端的两种生活态度",
+      "role": "meaning",
+      "pointId": "q1-p3",
+      "trap": null,
+      "note": "制高点：内卷和躺平都是极端。"
+    },
+    {
+      "candidateId": "c-high-6",
+      "materialId": "m2",
+      "paragraphId": "m2-p15",
+      "quote": "人还是要趁年轻的时候为自己的目标努力一下",
+      "role": "meaning",
+      "pointId": "q1-p3",
+      "trap": null,
+      "note": "制高点：趁年轻为目标努力。"
+    },
+    {
+      "candidateId": "c-shoulder-1",
+      "materialId": "m2",
+      "paragraphId": "m2-p19",
+      "quote": "我们这一代青年人肩负了这个时代、这个国家赋予我们的责任和期待",
+      "role": "meaning",
+      "pointId": "q1-p4",
+      "trap": null,
+      "note": "铁肩膀：肩负时代责任和期待。"
+    },
+    {
+      "candidateId": "c-shoulder-2",
+      "materialId": "m2",
+      "paragraphId": "m2-p20",
+      "quote": "接过前辈手中的接力棒，继续为这片土地发展贡献自己的力量",
+      "role": "measure",
+      "pointId": "q1-p4",
+      "trap": null,
+      "note": "铁肩膀：接过前辈接力棒。"
+    },
+    {
+      "candidateId": "c-shoulder-3",
+      "materialId": "m2",
+      "paragraphId": "m2-p22",
+      "quote": "每一天都努力做事，你就会觉得我这一天没有白过",
+      "role": "meaning",
+      "pointId": "q1-p4",
+      "trap": null,
+      "note": "铁肩膀：每天努力做事。"
+    },
+    {
+      "candidateId": "c-shoulder-4",
+      "materialId": "m2",
+      "paragraphId": "m2-p17",
+      "quote": "有梦想的人怎么可能躺平呢",
+      "role": "meaning",
+      "pointId": "q1-p4",
+      "trap": null,
+      "note": "铁肩膀：有梦想就不躺平。"
+    },
+    {
+      "candidateId": "c-end-1",
+      "materialId": "m2",
+      "paragraphId": "m2-p21",
+      "quote": "秉持自己的目标和初心，然后继续往前走",
+      "role": "meaning",
+      "pointId": "q1-p5",
+      "trap": null,
+      "note": "结尾：秉持目标和初心继续前行。"
+    },
+    {
+      "candidateId": "c-end-2",
+      "materialId": "m2",
+      "paragraphId": "m2-p24",
+      "quote": "如何更好、更有意义地生活才是自己人生的追求",
+      "role": "meaning",
+      "pointId": "q1-p5",
+      "trap": null,
+      "note": "结尾：追求更有意义的生活。"
+    },
+    {
+      "candidateId": "c-end-3",
+      "materialId": "m2",
+      "paragraphId": "m2-p23",
+      "quote": "静下心去想一下自己到底喜欢什么",
+      "role": "measure",
+      "pointId": "q1-p5",
+      "trap": null,
+      "note": "结尾：静下心想自己喜欢什么。"
+    },
+    {
+      "candidateId": "c-end-4",
+      "materialId": "m2",
+      "paragraphId": "m2-p22",
+      "quote": "每一天都努力做事",
+      "role": "measure",
+      "pointId": "q1-p5",
+      "trap": null,
+      "note": "结尾：每天努力做事。"
+    },
+    {
+      "candidateId": "t-bg-1",
+      "materialId": "m2",
+      "paragraphId": "m2-p1",
+      "quote": "2022年毕业季，A市团市委为应届毕业生组织了一系列促就业专题活动",
+      "role": "background",
+      "pointId": null,
+      "trap": "background",
+      "note": "活动背景，不是发言要点。"
+    },
+    {
+      "candidateId": "t-proc-1",
+      "materialId": "m2",
+      "paragraphId": "m2-p2",
+      "quote": "话题一：为什么选择这份职业",
+      "role": "background",
+      "pointId": null,
+      "trap": "process",
+      "note": "话题提示行，不是发言内容。"
+    },
+    {
+      "candidateId": "t-bg-2",
+      "materialId": "m2",
+      "paragraphId": "m2-p9",
+      "quote": "我自己对内卷的理解，其实是说大家在满足自己工作目标，或者是满足自己工作需求之外，进一步进行一些可能偏恶性的竞争",
+      "role": "background",
+      "pointId": null,
+      "trap": "background",
+      "note": "对内卷的概念解释，不是发言建议。"
+    },
+    {
+      "candidateId": "t-proc-2",
+      "materialId": "m2",
+      "paragraphId": "m2-p10",
+      "quote": "今晚直播结束大概会是10点多，而我还要工作两个小时吧",
+      "role": "background",
+      "pointId": null,
+      "trap": "process",
+      "note": "个人作息细节，写进发言会跑题。"
+    },
+    {
+      "candidateId": "t-proc-3",
+      "materialId": "m2",
+      "paragraphId": "m2-p18",
+      "quote": "小结：一句话心得",
+      "role": "background",
+      "pointId": null,
+      "trap": "process",
+      "note": "环节提示行，不是发言内容。"
+    }
+  ],
+  "buckets": [
+    {
+      "bucketId": "b-format",
+      "label": "发言格式",
+      "labelSource": "derived",
+      "rationale": "格式层：称谓＋开场感谢＋告知接近尾声；结尾号召与致谢归 p5，本桶不重复查结尾。",
+      "candidateIds": [],
+      "order": 1,
+      "pointId": "q1-p1"
+    },
+    {
+      "bucketId": "b-direction",
+      "label": "风向标",
+      "labelSource": "material",
+      "rationale": "树牢风向标：扎根基层也能实现梦想与价值，乡村提供平台、发挥专业所长。",
+      "candidateIds": [
+        "c-dir-1",
+        "c-dir-2",
+        "c-dir-3",
+        "c-dir-4",
+        "c-dir-5",
+        "c-dir-6"
+      ],
+      "order": 2,
+      "pointId": "q1-p2"
+    },
+    {
+      "bucketId": "b-high",
+      "label": "制高点",
+      "labelSource": "material",
+      "rationale": "打造制高点：面对内卷保持清醒冷静，找准定位、规划与赛道，拒绝躺平。",
+      "candidateIds": [
+        "c-high-1",
+        "c-high-2",
+        "c-high-3",
+        "c-high-4",
+        "c-high-5",
+        "c-high-6"
+      ],
+      "order": 3,
+      "pointId": "q1-p3"
+    },
+    {
+      "bucketId": "b-shoulder",
+      "label": "铁肩膀",
+      "labelSource": "material",
+      "rationale": "铸就铁肩膀：自觉担当时代责任，接过前辈接力棒接续奋斗。",
+      "candidateIds": [
+        "c-shoulder-1",
+        "c-shoulder-2",
+        "c-shoulder-3",
+        "c-shoulder-4"
+      ],
+      "order": 4,
+      "pointId": "q1-p4"
+    },
+    {
+      "bucketId": "b-ending",
+      "label": "结尾号召",
+      "labelSource": "derived",
+      "rationale": "结尾号召：秉持目标和初心继续前行，以梦为马、不负韶华；与 p1 分开，避免重复计分。",
+      "candidateIds": [
+        "c-end-1",
+        "c-end-2",
+        "c-end-3",
+        "c-end-4"
+      ],
+      "order": 5,
+      "pointId": "q1-p5"
+    }
+  ],
+  "shapes": [
+    {
+      "version": "single",
+      "label": "单版本结构",
+      "structure": "称谓＋开场感谢＋告知接近尾声；主体三点：树牢风向标 / 打造制高点 / 铸就铁肩膀；结尾号召＋致谢。",
+      "bucketOrder": [
+        "b-format",
+        "b-direction",
+        "b-high",
+        "b-shoulder",
+        "b-ending"
+      ],
+      "sentencePattern": "感谢同学们的分享，会议接近尾声，从各位的发言中我们获益良多。青年人择业就业，首先要树牢“风向标”，可以选择扎根基层实现梦想与价值。乡村提供了广阔的平台，机遇良多，回到乡村不仅能发挥自身的专业所长，还能了解党和国家的政策，更能助力乡村振兴。其次要打造“制高点”，涵养心态与视野坚决不躺平。面对激烈的社会竞争，我们要清醒、冷静、客观地思考，找准定位、明确规划、找准赛道。最后，还要铸就“铁肩膀”，担当作为不负时代与韶华。作为新时代的新青年，要自觉担起时代重任，接过前辈手中的接力棒，秉持目标和初心，找到自己心仪的奋斗方向。希望大家以梦为马，不负韶华！谢谢大家！",
+      "wordCount": 342,
+      "risk": "342/350 很紧；p1 与 p5 都涉及结尾，模型口径 p1 只查称谓/开场，结尾归 p5，避免重复。",
+      "bestFor": "题干要求座谈会结束前简短发言、符合线上情境时；材料是多人发言，需要按主题归并。"
+    }
+  ],
+  "referenceAnchors": [
+    {
+      "pointId": "q1-p1",
+      "referenceId": "q1-r1",
+      "quote": "感谢同学们的分享，会议接近尾声，从各位的发言中我们获益良多",
+      "note": "参考开场感谢；参考没有独立称谓，p1 只查称谓+开场，结尾归 p5。"
+    },
+    {
+      "pointId": "q1-p2",
+      "referenceId": "q1-r1",
+      "quote": "青年人择业就业，首先要树牢“风向标”，可以选择扎根基层实现梦想与价值",
+      "note": "参考风向标段。"
+    },
+    {
+      "pointId": "q1-p3",
+      "referenceId": "q1-r1",
+      "quote": "其次要打造“制高点”，涵养心态与视野坚决不躺平",
+      "note": "参考制高点段。"
+    },
+    {
+      "pointId": "q1-p4",
+      "referenceId": "q1-r1",
+      "quote": "最后，还要铸就“铁肩膀”，担当作为不负时代与韶华",
+      "note": "参考铁肩膀段。"
+    },
+    {
+      "pointId": "q1-p5",
+      "referenceId": "q1-r1",
+      "quote": "希望大家以梦为马，不负韶华！谢谢大家！",
+      "note": "参考结尾号召与致谢。"
+    }
+  ],
+  "checks": {
+    "summarySentence": "optional",
+    "leadingWordChars": [
+      4,
+      8
+    ],
+    "maxSentenceChars": 55,
+    "formRequirement": "发言稿：称谓＋开场感谢＋三点主体＋结尾号召/致谢；不超过350字。",
+    "waterWords": [
+      "随着",
+      "背景下",
+      "不断",
+      "进一步",
+      "加大力度",
+      "高度重视",
+      "众所周知",
+      "不难发现",
+      "综上所述",
+      "由此可见",
+      "值得注意的是"
+    ],
+    "formatChecklist": [
+      {
+        "label": "称谓",
+        "keywords": [
+          "各位",
+          "同学们",
+          "大家"
+        ],
+        "required": true,
+        "note": "线上座谈会发言要有称呼；参考直接用「同学们」称呼。"
+      },
+      {
+        "label": "开场感谢",
+        "keywords": [
+          "感谢",
+          "分享",
+          "获益",
+          "尾声"
+        ],
+        "required": true
+      },
+      {
+        "label": "主体层次",
+        "keywords": [
+          "首先",
+          "其次",
+          "最后",
+          "一是",
+          "二是"
+        ],
+        "required": true
+      },
+      {
+        "label": "结尾号召与致谢",
+        "keywords": [
+          "希望",
+          "谢谢",
+          "以梦为马",
+          "不负韶华"
+        ],
+        "required": true
+      },
+      {
+        "label": "标题",
+        "keywords": [
+          "发言",
+          "座谈",
+          "："
+        ],
+        "required": false,
+        "note": "口头发言可不写标题；参考无标题。"
+      }
+    ]
+  },
+  "commonTraps": [
+    "按六位发言人的顺序复述，而不是按「风向标/制高点/铁肩膀」三个主题归并。",
+    "写成书面报告或通知，没有称谓、感谢和号召。",
+    "把「今晚直播到10点多」等个人作息细节当发言重点。",
+    "只写开头和结尾，中间三个主题缺失。",
+    "p1 已经写了结尾号召，p5 又重复一遍，浪费字数。"
+  ],
+  "nextQuestions": [
+    "zhejiang-a-2023/q2",
+    "zhejiang-a-2025/q1",
+    "zhejiang-a-2024/q2"
+  ]
+}

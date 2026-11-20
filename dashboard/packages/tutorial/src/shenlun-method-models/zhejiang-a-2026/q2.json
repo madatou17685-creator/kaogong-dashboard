@@ -1,0 +1,735 @@
+{
+  "schemaVersion": 1,
+  "methodVersion": "2026-11-20.2",
+  "questionKey": "zhejiang-a-2026/q2",
+  "questionType": "公文写作",
+  "audit": {
+    "chunks": [
+      {
+        "text": "根据资料8、9",
+        "role": "scope",
+        "note": "材料范围锁定资料 8、9；资料 8 是巴西/秘鲁/苏里南/柬埔寨/卡塔尔，资料 9 是莱索托与研讨项目。"
+      },
+      {
+        "text": "，围绕“中国电力‘扬帆出海’”话题",
+        "role": "noun",
+        "note": "评论对象是中国电力出海，不是一般电力成就或“一带一路”泛论。"
+      },
+      {
+        "text": "，写一则短评",
+        "role": "verb",
+        "note": "动词是「写短评」：标题自拟，开头概况+评价，主体四个分论点，结尾收束。"
+      },
+      {
+        "text": "。（30分）",
+        "role": "score",
+        "note": "30 分、不超过 600 字；按 6 个采分点准备。"
+      }
+    ],
+    "expected": {
+      "questionType": "公文写作",
+      "object": "对「中国电力扬帆出海」的短评",
+      "scopeMaterialIds": [
+        "m8",
+        "m9"
+      ],
+      "answerForm": "official-doc",
+      "sentenceRange": [
+        4,
+        6
+      ],
+      "pointCountRange": [
+        5,
+        6
+      ]
+    },
+    "traps": [
+      "把人类命运共同体、一带一路倡议的提出时间当评论主体。",
+      "按国家顺序平铺直叙，没有归并成「民生/发展/绿色/共享」四个维度。",
+      "堆砌出口增长 71.9%、2000 亿元、2200 万人等数据，挤掉案例的判断句。",
+      "只写项目名称，不写项目带来的变化。",
+      "结尾只写「未来可期」，不回扣人类命运共同体。"
+    ]
+  },
+  "candidates": [
+    {
+      "candidateId": "c-lead-1",
+      "materialId": "m8",
+      "paragraphId": "m8-p2",
+      "quote": "中国电力行业在技术创新、产业链、供应链体系等方面形成了独特的竞争优势",
+      "role": "meaning",
+      "pointId": "q2-p1",
+      "trap": null,
+      "note": "开头概况：中国电力形成独特竞争优势。"
+    },
+    {
+      "candidateId": "c-lead-2",
+      "materialId": "m8",
+      "paragraphId": "m8-p2",
+      "quote": "为全球贡献了中国智慧和中国方案",
+      "role": "meaning",
+      "pointId": "q2-p1",
+      "trap": null,
+      "note": "开头评价：贡献中国智慧和中国方案。"
+    },
+    {
+      "candidateId": "c-lead-3",
+      "materialId": "m8",
+      "paragraphId": "m8-p1",
+      "quote": "为世界各国铺就共同发展繁荣之路",
+      "role": "meaning",
+      "pointId": "q2-p1",
+      "trap": null,
+      "note": "开头背景：为世界各国铺就共同发展繁荣之路。"
+    },
+    {
+      "candidateId": "c-lead-4",
+      "materialId": "m8",
+      "paragraphId": "m8-p2",
+      "quote": "2024年，中国主要电力企业新签境外工程承包项目涉及46个国家和地区",
+      "role": "effect",
+      "pointId": "q2-p1",
+      "trap": null,
+      "note": "开头数据：境外工程承包覆盖 46 个国家和地区。"
+    },
+    {
+      "candidateId": "c-lead-5",
+      "materialId": "m8",
+      "paragraphId": "m8-p2",
+      "quote": "中国风力发电机组出口增长71.9%",
+      "role": "effect",
+      "pointId": "q2-p1",
+      "trap": null,
+      "note": "开头数据：风电机组出口增长 71.9%。"
+    },
+    {
+      "candidateId": "c-lead-6",
+      "materialId": "m8",
+      "paragraphId": "m8-p2",
+      "quote": "光伏产品连续4年出口额超过2000亿元",
+      "role": "effect",
+      "pointId": "q2-p1",
+      "trap": null,
+      "note": "开头数据：光伏产品出口额连续 4 年超 2000 亿元。"
+    },
+    {
+      "candidateId": "c-live-1",
+      "materialId": "m8",
+      "paragraphId": "m8-p3",
+      "quote": "美丽山水电特高压直流送出二期工程项目",
+      "role": "measure",
+      "pointId": "q2-p2",
+      "trap": null,
+      "note": "巴西：美丽山特高压直流送出二期。"
+    },
+    {
+      "candidateId": "c-live-2",
+      "materialId": "m8",
+      "paragraphId": "m8-p3",
+      "quote": "输电线路达2550公里，跨越巴西5个州、81座城市",
+      "role": "measure",
+      "pointId": "q2-p2",
+      "trap": null,
+      "note": "巴西：线路 2550 公里、跨 5 州 81 城。"
+    },
+    {
+      "candidateId": "c-live-3",
+      "materialId": "m8",
+      "paragraphId": "m8-p3",
+      "quote": "把北部的电能源源不断输送到南部",
+      "role": "effect",
+      "pointId": "q2-p2",
+      "trap": null,
+      "note": "巴西：北电南送。"
+    },
+    {
+      "candidateId": "c-live-4",
+      "materialId": "m8",
+      "paragraphId": "m8-p3",
+      "quote": "满足了巴西最重要的经济中心的用电需求",
+      "role": "effect",
+      "pointId": "q2-p2",
+      "trap": null,
+      "note": "巴西：满足经济中心用电需求。"
+    },
+    {
+      "candidateId": "c-live-5",
+      "materialId": "m8",
+      "paragraphId": "m8-p3",
+      "quote": "受益人口达2200万人",
+      "role": "effect",
+      "pointId": "q2-p2",
+      "trap": null,
+      "note": "巴西：2200 万人受益。"
+    },
+    {
+      "candidateId": "c-live-6",
+      "materialId": "m8",
+      "paragraphId": "m8-p4",
+      "quote": "秘鲁BL公司的“万家灯火”工程已初见成果",
+      "role": "measure",
+      "pointId": "q2-p2",
+      "trap": null,
+      "note": "秘鲁：万家灯火工程。"
+    },
+    {
+      "candidateId": "c-live-7",
+      "materialId": "m8",
+      "paragraphId": "m8-p4",
+      "quote": "在家门口装上电灯、架起锅灶",
+      "role": "effect",
+      "pointId": "q2-p2",
+      "trap": null,
+      "note": "秘鲁：通电后可以经营小生意。"
+    },
+    {
+      "candidateId": "c-live-8",
+      "materialId": "m8",
+      "paragraphId": "m8-p4",
+      "quote": "生活也有了色彩",
+      "role": "effect",
+      "pointId": "q2-p2",
+      "trap": null,
+      "note": "秘鲁：生活更有色彩。"
+    },
+    {
+      "candidateId": "c-opp-1",
+      "materialId": "m8",
+      "paragraphId": "m8-p5",
+      "quote": "由中企承建的微电网光伏项目",
+      "role": "measure",
+      "pointId": "q2-p3",
+      "trap": null,
+      "note": "苏里南：中企承建微电网光伏项目。"
+    },
+    {
+      "candidateId": "c-opp-2",
+      "materialId": "m8",
+      "paragraphId": "m8-p5",
+      "quote": "改善了当地生活环境",
+      "role": "effect",
+      "pointId": "q2-p3",
+      "trap": null,
+      "note": "苏里南：改善生活环境。"
+    },
+    {
+      "candidateId": "c-opp-3",
+      "materialId": "m8",
+      "paragraphId": "m8-p5",
+      "quote": "给波埃凯蒂村的旅游业带来了发展机遇",
+      "role": "effect",
+      "pointId": "q2-p3",
+      "trap": null,
+      "note": "苏里南：带动旅游业。"
+    },
+    {
+      "candidateId": "c-opp-4",
+      "materialId": "m8",
+      "paragraphId": "m8-p5",
+      "quote": "自从有了稳定供电，来的游客越来越多",
+      "role": "effect",
+      "pointId": "q2-p3",
+      "trap": null,
+      "note": "苏里南：稳定供电带来更多游客。"
+    },
+    {
+      "candidateId": "c-opp-5",
+      "materialId": "m8",
+      "paragraphId": "m8-p6",
+      "quote": "中资在柬电力基础设施的投入",
+      "role": "measure",
+      "pointId": "q2-p3",
+      "trap": null,
+      "note": "柬埔寨：中资投入电力基础设施。"
+    },
+    {
+      "candidateId": "c-opp-6",
+      "materialId": "m8",
+      "paragraphId": "m8-p6",
+      "quote": "大大缓解了柬各地电力紧缺问题",
+      "role": "effect",
+      "pointId": "q2-p3",
+      "trap": null,
+      "note": "柬埔寨：缓解电力紧缺。"
+    },
+    {
+      "candidateId": "c-opp-7",
+      "materialId": "m8",
+      "paragraphId": "m8-p6",
+      "quote": "电力已不再是制约柬埔寨经济发展的因素",
+      "role": "effect",
+      "pointId": "q2-p3",
+      "trap": null,
+      "note": "柬埔寨：电力不再制约经济发展。"
+    },
+    {
+      "candidateId": "c-green-1",
+      "materialId": "m8",
+      "paragraphId": "m8-p7",
+      "quote": "由中国电建总承包的卡塔尔首座非化石燃料发电站——阿尔卡萨光伏电站",
+      "role": "measure",
+      "pointId": "q2-p4",
+      "trap": null,
+      "note": "卡塔尔：阿尔卡萨光伏电站。"
+    },
+    {
+      "candidateId": "c-green-2",
+      "materialId": "m8",
+      "paragraphId": "m8-p7",
+      "quote": "为卡塔尔“碳平衡”世界杯贡献源源不断的绿色电能",
+      "role": "effect",
+      "pointId": "q2-p4",
+      "trap": null,
+      "note": "卡塔尔：为碳平衡世界杯供绿电。"
+    },
+    {
+      "candidateId": "c-green-3",
+      "materialId": "m8",
+      "paragraphId": "m8-p7",
+      "quote": "满足其全国峰值电力需求的10%",
+      "role": "effect",
+      "pointId": "q2-p4",
+      "trap": null,
+      "note": "卡塔尔：满足全国峰值需求 10%。"
+    },
+    {
+      "candidateId": "c-green-4",
+      "materialId": "m8",
+      "paragraphId": "m8-p7",
+      "quote": "大幅提升可再生能源在卡塔尔能源消耗中的比重",
+      "role": "effect",
+      "pointId": "q2-p4",
+      "trap": null,
+      "note": "卡塔尔：提升可再生能源比重。"
+    },
+    {
+      "candidateId": "c-green-5",
+      "materialId": "m8",
+      "paragraphId": "m8-p7",
+      "quote": "减少碳排放",
+      "role": "effect",
+      "pointId": "q2-p4",
+      "trap": null,
+      "note": "卡塔尔：减少碳排放。"
+    },
+    {
+      "candidateId": "c-green-6",
+      "materialId": "m8",
+      "paragraphId": "m8-p7",
+      "quote": "对卡塔尔的能源结构调整产生了深远的影响",
+      "role": "effect",
+      "pointId": "q2-p4",
+      "trap": null,
+      "note": "卡塔尔：影响能源结构调整。"
+    },
+    {
+      "candidateId": "c-share-1",
+      "materialId": "m9",
+      "paragraphId": "m9-p4",
+      "quote": "培训本土光伏工程师，帮助他们未来可以独立运营并维护光伏电站",
+      "role": "measure",
+      "pointId": "q2-p5",
+      "trap": null,
+      "note": "莱索托：培训本土工程师独立运维。"
+    },
+    {
+      "candidateId": "c-share-2",
+      "materialId": "m9",
+      "paragraphId": "m9-p4",
+      "quote": "莱方团队已经有10名本土光伏工程师",
+      "role": "effect",
+      "pointId": "q2-p5",
+      "trap": null,
+      "note": "莱索托：已有 10 名本土工程师。"
+    },
+    {
+      "candidateId": "c-share-3",
+      "materialId": "m9",
+      "paragraphId": "m9-p3",
+      "quote": "中方工程师教会了我如何安装光伏面板、调试电力设备",
+      "role": "measure",
+      "pointId": "q2-p5",
+      "trap": null,
+      "note": "莱索托：教会安装面板、调试设备。"
+    },
+    {
+      "candidateId": "c-share-4",
+      "materialId": "m9",
+      "paragraphId": "m9-p3",
+      "quote": "中方团队严谨细致的管理方法更让我受益匪浅",
+      "role": "meaning",
+      "pointId": "q2-p5",
+      "trap": null,
+      "note": "莱索托：输出严谨管理方法。"
+    },
+    {
+      "candidateId": "c-share-5",
+      "materialId": "m9",
+      "paragraphId": "m9-p5",
+      "quote": "2024“一带一路”电力及能源高级研讨项目",
+      "role": "measure",
+      "pointId": "q2-p5",
+      "trap": null,
+      "note": "研讨项目：一带一路电力能源高级研讨。"
+    },
+    {
+      "candidateId": "c-share-6",
+      "materialId": "m9",
+      "paragraphId": "m9-p6",
+      "quote": "打造了国际能源电力合作新平台",
+      "role": "effect",
+      "pointId": "q2-p5",
+      "trap": null,
+      "note": "研讨项目：打造国际合作新平台。"
+    },
+    {
+      "candidateId": "c-share-7",
+      "materialId": "m9",
+      "paragraphId": "m9-p6",
+      "quote": "共有来自44个国家和地区的830名政府官员、企业高管、专家学者和技术骨干参与",
+      "role": "effect",
+      "pointId": "q2-p5",
+      "trap": null,
+      "note": "研讨项目：44 国 830 人参与。"
+    },
+    {
+      "candidateId": "c-end-1",
+      "materialId": "m8",
+      "paragraphId": "m8-p1",
+      "quote": "为世界各国铺就共同发展繁荣之路",
+      "role": "meaning",
+      "pointId": "q2-p6",
+      "trap": null,
+      "note": "结尾：为世界各国铺就共同发展繁荣之路。"
+    },
+    {
+      "candidateId": "c-end-2",
+      "materialId": "m8",
+      "paragraphId": "m8-p2",
+      "quote": "为全球贡献了中国智慧和中国方案",
+      "role": "meaning",
+      "pointId": "q2-p6",
+      "trap": null,
+      "note": "结尾：贡献中国智慧和中国方案。"
+    },
+    {
+      "candidateId": "c-end-3",
+      "materialId": "m8",
+      "paragraphId": "m8-p1",
+      "quote": "构建人类命运共同体理念",
+      "role": "meaning",
+      "pointId": "q2-p6",
+      "trap": null,
+      "note": "结尾：人类命运共同体理念。"
+    },
+    {
+      "candidateId": "c-end-4",
+      "materialId": "m8",
+      "paragraphId": "m8-p2",
+      "quote": "中国电力“扬帆出海”",
+      "role": "meaning",
+      "pointId": "q2-p6",
+      "trap": null,
+      "note": "结尾：回扣中国电力扬帆出海。"
+    },
+    {
+      "candidateId": "t-bg-1",
+      "materialId": "m8",
+      "paragraphId": "m8-p1",
+      "quote": "2013年3月，习近平总书记提出构建人类命运共同体理念",
+      "role": "background",
+      "pointId": null,
+      "trap": "background",
+      "note": "理念提出时间是背景，不是电力出海案例。"
+    },
+    {
+      "candidateId": "t-data-1",
+      "materialId": "m8",
+      "paragraphId": "m8-p2",
+      "quote": "2024年，中国主要电力企业新签境外工程承包项目涉及46个国家和地区",
+      "role": "measure",
+      "pointId": null,
+      "trap": "process",
+      "note": "覆盖国家数是数据，开头可带一句，不能逐项堆。"
+    },
+    {
+      "candidateId": "t-proc-1",
+      "materialId": "m8",
+      "paragraphId": "m8-p3",
+      "quote": "南北跨度超过2000公里",
+      "role": "background",
+      "pointId": null,
+      "trap": "process",
+      "note": "地理跨度是背景细节，写「北电南送」即可。"
+    },
+    {
+      "candidateId": "t-story-1",
+      "materialId": "m8",
+      "paragraphId": "m8-p4",
+      "quote": "肯诺晚上只能紧闭房门，以防偷盗、抢劫等事件",
+      "role": "background",
+      "pointId": null,
+      "trap": "process",
+      "note": "居民故事是例子，评论要写「改善治安、丰富生活」。"
+    },
+    {
+      "candidateId": "t-bg-2",
+      "materialId": "m8",
+      "paragraphId": "m8-p5",
+      "quote": "以前，这个位置偏远、交通闭塞的热带雨林村落，用电只能靠几台柴油发电机",
+      "role": "background",
+      "pointId": null,
+      "trap": "background",
+      "note": "通电前背景，不是项目做法。"
+    },
+    {
+      "candidateId": "t-proc-2",
+      "materialId": "m9",
+      "paragraphId": "m9-p5",
+      "quote": "先后在济南、西安、香港开展学习交流",
+      "role": "background",
+      "pointId": null,
+      "trap": "process",
+      "note": "行程地点是过程细节，写「研讨项目」即可。"
+    }
+  ],
+  "buckets": [
+    {
+      "bucketId": "b-format",
+      "label": "短评格式",
+      "labelSource": "derived",
+      "rationale": "格式层：自拟标题；开头介绍中国电力出海概况并评价；主体四个分论点；结尾收束。",
+      "candidateIds": [
+        "c-lead-1",
+        "c-lead-2",
+        "c-lead-3",
+        "c-lead-4",
+        "c-lead-5",
+        "c-lead-6"
+      ],
+      "order": 1,
+      "pointId": "q2-p1"
+    },
+    {
+      "bucketId": "b-livelihood",
+      "label": "点亮民生",
+      "labelSource": "derived",
+      "rationale": "为人类点亮民生福祉：巴西美丽山特高压、秘鲁万家灯火改善用电与生活。",
+      "candidateIds": [
+        "c-live-1",
+        "c-live-2",
+        "c-live-3",
+        "c-live-4",
+        "c-live-5",
+        "c-live-6",
+        "c-live-7",
+        "c-live-8"
+      ],
+      "order": 2,
+      "pointId": "q2-p2"
+    },
+    {
+      "bucketId": "b-opportunity",
+      "label": "发展机遇",
+      "labelSource": "derived",
+      "rationale": "为世界创造发展机遇：苏里南微电网带动旅游，柬埔寨电力设施缓解紧缺。",
+      "candidateIds": [
+        "c-opp-1",
+        "c-opp-2",
+        "c-opp-3",
+        "c-opp-4",
+        "c-opp-5",
+        "c-opp-6",
+        "c-opp-7"
+      ],
+      "order": 3,
+      "pointId": "q2-p3"
+    },
+    {
+      "bucketId": "b-green",
+      "label": "绿色转型",
+      "labelSource": "derived",
+      "rationale": "为全球驱动绿色转型：卡塔尔阿尔卡萨光伏电站支撑碳平衡世界杯，影响能源结构。",
+      "candidateIds": [
+        "c-green-1",
+        "c-green-2",
+        "c-green-3",
+        "c-green-4",
+        "c-green-5",
+        "c-green-6"
+      ],
+      "order": 4,
+      "pointId": "q2-p4"
+    },
+    {
+      "bucketId": "b-share",
+      "label": "共享经验",
+      "labelSource": "derived",
+      "rationale": "与伙伴共享技术经验：莱索托培训本土工程师，一带一路研讨项目搭平台。",
+      "candidateIds": [
+        "c-share-1",
+        "c-share-2",
+        "c-share-3",
+        "c-share-4",
+        "c-share-5",
+        "c-share-6",
+        "c-share-7"
+      ],
+      "order": 5,
+      "pointId": "q2-p5"
+    },
+    {
+      "bucketId": "b-ending",
+      "label": "命运共同体",
+      "labelSource": "derived",
+      "rationale": "结尾：中国电力出海为人类命运共同体画卷添彩。",
+      "candidateIds": [
+        "c-end-1",
+        "c-end-2",
+        "c-end-3",
+        "c-end-4"
+      ],
+      "order": 6,
+      "pointId": "q2-p6"
+    }
+  ],
+  "shapes": [
+    {
+      "version": "single",
+      "label": "单版本结构",
+      "structure": "标题＋开头概况/评价；主体四个「为……」分论点：点亮民生 / 创造机遇 / 驱动绿色 / 共享经验；结尾收束到人类命运共同体。",
+      "bucketOrder": [
+        "b-format",
+        "b-livelihood",
+        "b-opportunity",
+        "b-green",
+        "b-share",
+        "b-ending"
+      ],
+      "sentencePattern": "电力“扬帆出海” 点亮“一带一路”\n中国电力行业凭借独特的竞争优势，正加速“扬帆出海”，践行着习近平总书记提出的人类命运共同体理念和共建“一带一路”倡议，为世界铺就共同繁荣之路。\n中国电力“扬帆出海”，为人类点亮民生福祉。国家电网负责的巴西美丽山水电特高压直流送出项目，把北部的电能输送到南部，2200万人受益；南方电网控股的秘鲁“万家灯火”工程，解决当地社区照明问题。\n中国电力“扬帆出海”，为世界创造发展机遇。中企承建的苏里南微电网光伏项目，推动旅游业发展；中资在柬埔寨的电力基础设施投入，缓解电力紧缺。\n中国电力“扬帆出海”，为全球驱动绿色转型。中国电建总承包的卡塔尔阿尔卡萨光伏电站，为“碳平衡”世界杯贡献绿色电能。\n中国电力“扬帆出海”，与伙伴共享技术经验。莱索托马费腾光伏电站培训本土工程师；“一带一路”电力及能源高级研讨项目打造合作新平台。\n中国电力出海，为人类命运共同体画卷添上重彩！",
+      "wordCount": 568,
+      "risk": "568/600 接近上限；四个分论点各带两个案例，容易写成项目清单，必须每个分论点先给判断再举例。",
+      "bestFor": "题干要求围绕「中国电力扬帆出海」写短评时；材料按民生/发展/绿色/共享四个维度展开时。"
+    }
+  ],
+  "referenceAnchors": [
+    {
+      "pointId": "q2-p1",
+      "referenceId": "q2-r1",
+      "quote": "电力“扬帆出海” 点亮“一带一路”",
+      "note": "参考自拟标题，格式点锚点。"
+    },
+    {
+      "pointId": "q2-p2",
+      "referenceId": "q2-r1",
+      "quote": "中国电力“扬帆出海”，为人类点亮民生福祉。国家电网负责的巴西美丽山水电特高压直流送出项目",
+      "note": "参考民生福祉段。"
+    },
+    {
+      "pointId": "q2-p3",
+      "referenceId": "q2-r1",
+      "quote": "中国电力“扬帆出海”，为世界创造发展机遇。中企承建的苏里南微电网光伏项目",
+      "note": "参考发展机遇段。"
+    },
+    {
+      "pointId": "q2-p4",
+      "referenceId": "q2-r1",
+      "quote": "中国电力“扬帆出海”，为全球驱动绿色转型。中国电建总承包的卡塔尔阿尔卡萨光伏电站",
+      "note": "参考绿色转型段。"
+    },
+    {
+      "pointId": "q2-p5",
+      "referenceId": "q2-r1",
+      "quote": "中国电力“扬帆出海”，与伙伴共享技术经验。中方团队参与的莱索托马费腾光伏电站项目",
+      "note": "参考共享经验段。"
+    },
+    {
+      "pointId": "q2-p6",
+      "referenceId": "q2-r1",
+      "quote": "中国电力出海，为人类命运共同体画卷添上重彩！",
+      "note": "参考结尾。"
+    }
+  ],
+  "checks": {
+    "summarySentence": "optional",
+    "leadingWordChars": [
+      4,
+      8
+    ],
+    "maxSentenceChars": 60,
+    "formRequirement": "自拟标题；开头概况+评价，主体四个分论点，结尾总结；不超过600字。",
+    "waterWords": [
+      "随着",
+      "背景下",
+      "不断",
+      "进一步",
+      "加大力度",
+      "高度重视",
+      "众所周知",
+      "不难发现",
+      "综上所述",
+      "由此可见",
+      "值得注意的是"
+    ],
+    "formatChecklist": [
+      {
+        "label": "自拟标题",
+        "keywords": [
+          "电力",
+          "出海",
+          "一带一路",
+          "：",
+          "——"
+        ],
+        "required": true
+      },
+      {
+        "label": "开头概况与评价",
+        "keywords": [
+          "竞争优势",
+          "中国智慧",
+          "中国方案",
+          "人类命运共同体",
+          "一带一路"
+        ],
+        "required": true
+      },
+      {
+        "label": "四个分论点",
+        "keywords": [
+          "民生福祉",
+          "发展机遇",
+          "绿色转型",
+          "技术经验",
+          "为人类",
+          "为世界",
+          "为全球",
+          "与伙伴"
+        ],
+        "required": true
+      },
+      {
+        "label": "结尾总结",
+        "keywords": [
+          "人类命运共同体",
+          "画卷",
+          "共同繁荣",
+          "添彩"
+        ],
+        "required": true
+      }
+    ]
+  },
+  "commonTraps": [
+    "把人类命运共同体、一带一路倡议的提出时间当评论主体。",
+    "按国家顺序平铺直叙，没有归并成「民生/发展/绿色/共享」四个维度。",
+    "堆砌出口增长 71.9%、2000 亿元、2200 万人等数据，挤掉案例的判断句。",
+    "只写项目名称，不写项目带来的变化。",
+    "结尾只写「未来可期」，不回扣人类命运共同体。"
+  ],
+  "nextQuestions": [
+    "zhejiang-a-2025/q2",
+    "zhejiang-a-2023/q2",
+    "zhejiang-a-2024/q1"
+  ]
+}

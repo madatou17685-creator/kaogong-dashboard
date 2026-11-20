@@ -1,6 +1,7 @@
 "use client";
 
 import { useMemo } from "react";
+import type { ShenlunCandidateRole } from "@kg/tutorial/shenlun-method-model";
 import type { ShenlunWorkbenchProjection } from "@/lib/shenlun-method-workbench";
 import {
   diffShenlunWorkbenchBuckets,
@@ -78,16 +79,37 @@ export function StageGroup({
   const group = state.group;
   const submitted = group.submitted;
   const hints = groupHints(projection.model.questionType);
-  const candidateById = useMemo(
-    () =>
-      new Map(
-        projection.model.candidates.map((candidate) => [
-          candidate.candidateId,
-          candidate,
-        ]),
-      ),
-    [projection.model.candidates],
-  );
+  const paragraphMaterial = useMemo(() => {
+    const map = new Map<string, string>();
+    for (const material of projection.question.materials) {
+      for (const paragraph of material.paragraphs) {
+        map.set(paragraph.paragraphId, material.materialId);
+      }
+    }
+    return map;
+  }, [projection.question.materials]);
+  const candidateById = useMemo(() => {
+    const map = new Map(
+      projection.model.candidates.map((candidate) => [
+        candidate.candidateId,
+        candidate,
+      ]),
+    );
+    for (const pick of state.find.picks) {
+      if (!pick.manual) continue;
+      map.set(pick.candidateId, {
+        candidateId: pick.candidateId,
+        materialId: paragraphMaterial.get(pick.manual.paragraphId) ?? "",
+        paragraphId: pick.manual.paragraphId,
+        quote: pick.manual.quote,
+        role: (pick.role || "measure") as ShenlunCandidateRole,
+        pointId: null,
+        trap: null,
+        note: "自选要点",
+      });
+    }
+    return map;
+  }, [projection.model.candidates, state.find.picks, paragraphMaterial]);
   const pickByCandidate = useMemo(
     () => new Map(state.find.picks.map((pick) => [pick.candidateId, pick])),
     [state.find.picks],
@@ -336,6 +358,9 @@ export function StageGroup({
                     <WorkbenchBadge>
                       {ROLE_LABELS[pick?.role ?? ""] ?? "角色未标"}
                     </WorkbenchBadge>
+                    {pick?.manual ? (
+                      <WorkbenchBadge tone="mark">自选</WorkbenchBadge>
+                    ) : null}
                     <select
                       aria-label="移到分组"
                       value={currentBucketId}
@@ -579,6 +604,11 @@ export function StageGroup({
                 </div>
               ))}
             </div>
+            {state.find.picks.some((pick) => pick.manual) ? (
+              <p className="mt-2 text-2xs leading-4 text-subtle">
+                自选要点不参与「和参考归并比一比」，但会保留在分组和成句里。
+              </p>
+            ) : null}
           </WorkbenchInner>
 
           <details className="rounded-lg border border-line bg-surface-2 px-3 py-2">

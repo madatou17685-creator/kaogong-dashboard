@@ -15,6 +15,8 @@
  * SBM-05 无正向分数口径
  * SBM-06 模型无自动判分字段
  * SBM-07 本机备份包含工作台 key
+ * SBM-08 双省题型与单版本/格式清单
+ * SBM-09 逐点候选与锚点覆盖
  */
 import { existsSync, readFileSync, readdirSync } from "node:fs";
 import path from "node:path";
@@ -26,6 +28,7 @@ import {
   type ShenlunMethodModelArtifact,
   type ShenlunMethodModelManifest,
 } from "@kg/tutorial/shenlun-method-model";
+import { auditShenlunMethodModel } from "@kg/tutorial/shenlun-method-model-audit";
 import type { CheckGroup, CheckResult } from "./types.ts";
 
 const ROOT = process.cwd();
@@ -389,13 +392,25 @@ function SBM_07(): CheckResult {
 function SBM_08(): CheckResult {
   const expected = new Map([
     ["jiangsu-a-2023/q2", "综合分析"],
+    ["jiangsu-a-2024/q1", "归纳概括"],
+    ["jiangsu-a-2024/q2", "综合分析"],
+    ["jiangsu-a-2024/q3", "公文写作"],
     ["jiangsu-a-2025/q1", "归纳概括"],
     ["jiangsu-a-2025/q2", "综合分析"],
     ["jiangsu-a-2025/q3", "公文写作"],
     ["jiangsu-a-2026/q1", "归纳概括"],
+    ["jiangsu-a-2026/q2", "综合分析"],
     ["jiangsu-a-2026/q3", "公文写作"],
+    ["zhejiang-a-2021/q1", "归纳概括"],
     ["zhejiang-a-2021/q2", "综合分析"],
+    ["zhejiang-a-2023/q1", "公文写作"],
+    ["zhejiang-a-2023/q2", "公文写作"],
+    ["zhejiang-a-2024/q1", "公文写作"],
+    ["zhejiang-a-2024/q2", "公文写作"],
+    ["zhejiang-a-2025/q1", "公文写作"],
+    ["zhejiang-a-2025/q2", "公文写作"],
     ["zhejiang-a-2026/q1", "公文写作"],
+    ["zhejiang-a-2026/q2", "公文写作"],
   ]);
   const problems: string[] = [];
   const typeCounts = new Map<string, number>();
@@ -441,9 +456,9 @@ function SBM_08(): CheckResult {
     }
   }
   const expectedCounts = new Map([
-    ["归纳概括", 2],
-    ["综合分析", 3],
-    ["公文写作", 3],
+    ["归纳概括", 4],
+    ["综合分析", 5],
+    ["公文写作", 11],
   ]);
   for (const [questionType, count] of expectedCounts) {
     if ((typeCounts.get(questionType) ?? 0) !== count) {
@@ -461,7 +476,51 @@ function SBM_08(): CheckResult {
   }
   return result(
     true,
-    "双省 8 模型题型正确（归纳 2 / 分析 3 / 公文 3）；3 个公文模型有格式清单；单版本/多版本结构与题库答案数一致",
+    "双省 20 模型题型正确（归纳 4 / 分析 5 / 公文 11）；11 个公文模型有格式清单；单版本/多版本结构与题库答案数一致",
+  );
+}
+
+function SBM_09(): CheckResult {
+  const files = listModelFiles(MODEL_DIR);
+  if (files.length === 0) return result(false, "没有模型文件");
+  const problems: string[] = [];
+  const summaries: string[] = [];
+  for (const file of files) {
+    const artifact = readJson<ShenlunMethodModelArtifact>(file.file);
+    const bankQuestion = readJson<ShenlunBankQuestion>(
+      bankQuestionPath(file.questionKey),
+    );
+    if (!artifact || !bankQuestion) {
+      problems.push(`${file.questionKey} 模型或题库快照缺失`);
+      continue;
+    }
+    const audit = auditShenlunMethodModel(artifact.model, bankQuestion);
+    const hardIssues = audit.issues.filter(
+      (issue) => issue.severity === "hard",
+    );
+    if (hardIssues.length > 0) {
+      problems.push(
+        `${file.questionKey}: ${hardIssues
+          .slice(0, 3)
+          .map((issue) => issue.message)
+          .join("；")}`,
+      );
+      continue;
+    }
+    summaries.push(
+      `${file.questionKey}（点 ${audit.points} / 候选 ${audit.candidates} / 陷阱 ${audit.traps} / 锚点 ${audit.anchors} / soft ${audit.softIssueCount}）`,
+    );
+  }
+  if (problems.length > 0) {
+    return result(
+      false,
+      problems.slice(0, 8).join("；"),
+      "npm run shenlun:method:audit -- --strict",
+    );
+  }
+  return result(
+    true,
+    `${files.length} 个模型逐点覆盖通过：${summaries.join("；")}`,
   );
 }
 
@@ -477,5 +536,6 @@ export const shenlunMethodGroup: CheckGroup = {
     { id: "SBM-06", name: "模型无自动判分字段", run: async () => SBM_06() },
     { id: "SBM-07", name: "本机备份包含工作台", run: async () => SBM_07() },
     { id: "SBM-08", name: "双省题型与单版本/格式清单", run: async () => SBM_08() },
+    { id: "SBM-09", name: "逐点候选与锚点覆盖", run: async () => SBM_09() },
   ],
 };

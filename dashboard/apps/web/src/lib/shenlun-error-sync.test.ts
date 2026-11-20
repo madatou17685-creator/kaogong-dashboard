@@ -1,6 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { emptyShenlunHubErrors } from "./shenlun-hub-storage.ts";
+import { confirmShenlunHubErrorRecurrence } from "./shenlun-hub-storage.ts";
 import {
   emptyShenlunWorkbenchState,
   type ShenlunWorkbenchState,
@@ -136,4 +137,40 @@ test("record：幂等", () => {
     2_000,
   );
   assert.deepEqual(twice, once);
+});
+
+test("summarize：已收录 code 带次数与复发等级", () => {
+  const state = stateWithReview(
+    { p1: "partial", p2: "missed" },
+    { p1: "A1", p2: "B2" },
+  );
+  let errors = recordShenlunHubErrorCodes(
+    emptyShenlunHubErrors(),
+    "jiangsu-a-2025",
+    "q1",
+    ["A1"],
+    1_000,
+  );
+  errors = confirmShenlunHubErrorRecurrence(
+    errors,
+    "jiangsu-a-2025/q1/A1",
+    2_000,
+  );
+  const summary = summarizeShenlunWorkbenchErrorSync({
+    state,
+    pointIds: ["p1", "p2"],
+    paperId: "jiangsu-a-2025",
+    questionId: "q1",
+    errors,
+  });
+  assert.deepEqual(summary.existing, [
+    {
+      code: "A1",
+      occurrences: 2,
+      severity: "recurring",
+      lastAt: 2_000,
+    },
+  ]);
+  assert.deepEqual(summary.recurringCodes, ["A1"]);
+  assert.deepEqual(summary.missingCodes, ["B2"]);
 });

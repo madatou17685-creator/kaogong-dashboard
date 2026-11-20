@@ -1119,17 +1119,30 @@ const SLM06: RawPage = {
         "同一套五步，换成三个品牌的材料：审题先分清「创新方式＋相应成效」，找点注意 D 品牌拆成登顶实测与冰雪国风两个采分点。",
     },
     {
+      id: "slm-06-workbench-2024",
+      type: "shenlun-workbench",
+      province: "jiangsu-a",
+      questionKey: "jiangsu-a-2024/q1",
+      title: "换一道：2024 江苏 A Q1「阅读活动的新现象与群体收获」",
+      description:
+        "同一套五步，换成四个阅读群体：审题先分清「群体＋方式＋收获」，找点注意一个群体一组，别把新现象本身当答案。",
+    },
+    {
+      id: "slm-06-workbench-zj-2021",
+      type: "shenlun-workbench",
+      province: "zhejiang-a",
+      questionKey: "zhejiang-a-2021/q1",
+      title: "半独立练习：2021 浙江 A Q1「产业创新服务综合体」",
+      description:
+        "浙江归纳题：总括点可选，五个做法分条；只有一版参考答案，只做单版本对照；不计分。",
+    },
+    {
       id: "slm-06-next",
       type: "shenlun-question-links",
-      title: "同题型迁移：再走两道归纳概括",
+      title: "同题型迁移：再走一道归纳概括",
       description:
-        "工作台已覆盖 2025 Q1 与 2026 Q1；下面两道还没建模型，可以去作答页，用同一套五步自己走一遍。",
+        "工作台已覆盖 2024 / 2025 / 2026 Q1；下面 2022 Q1 还没建模型，可以去作答页，用同一套五步自己走一遍。",
       items: [
-        {
-          questionKey: "jiangsu-a-2024/q1",
-          label: "2024 江苏 A Q1 · 归纳概括",
-          note: "阅读活动新现象",
-        },
         {
           questionKey: "jiangsu-a-2022/q1",
           label: "2022 江苏 A Q1 · 归纳概括",
@@ -1366,7 +1379,8 @@ const SLM07: RawPage = {
       id: "slm-07-workbench-heading",
       type: "section-heading",
       title: "方法工作台",
-      subtitle: "双省综合分析：江苏 2023 Q2 / 江苏 2025 Q2 / 浙江 2021 Q2",
+      subtitle:
+        "双省综合分析：江苏 2023 Q2 / 2024 Q2 / 2025 Q2 / 2026 Q2 / 浙江 2021 Q2",
     },
     {
       id: "slm-07-workbench-js-2023",
@@ -1385,6 +1399,24 @@ const SLM07: RawPage = {
       title: "半独立练习：2025 江苏 A Q2「流量经济」",
       description:
         "五阶段：审题 → 找点 → 归并 → 成句 → 复盘。江苏 Q2 有三版参考，可做「我的答案 / 小马哥 / 白鹭」覆盖矩阵；不计分。",
+    },
+    {
+      id: "slm-07-workbench-js-2024",
+      type: "shenlun-workbench",
+      province: "jiangsu-a",
+      questionKey: "jiangsu-a-2024/q2",
+      title: "半独立练习：2024 江苏 A Q2「阅读推广与阅读推销」",
+      description:
+        "两类现象各成一条：先归类问题，再谈认识与对策；材料 5–6，三版参考，不计分。",
+    },
+    {
+      id: "slm-07-workbench-js-2026",
+      type: "shenlun-workbench",
+      province: "jiangsu-a",
+      questionKey: "jiangsu-a-2026/q2",
+      title: "半独立练习：2026 江苏 A Q2「标准是桥梁」",
+      description:
+        "从政府职能角度理解画线句：技术—市场—世界三栏；每条都要落到「政府做了什么」，三版参考，不计分。",
     },
     {
       id: "slm-07-workbench-zj",
@@ -1929,7 +1961,8 @@ const SLM09: RawPage = {
       id: "slm-09-workbench-heading",
       type: "section-heading",
       title: "方法工作台",
-      subtitle: "双省公文：江苏 2025 Q3 / 江苏 2026 Q3 / 浙江 2026 Q1",
+      subtitle:
+        "双省公文：江苏 2024/2025/2026 Q3 + 浙江 2023–2026 Q1/Q2（共 11 题）",
     },
     {
       id: "slm-09-workbench-js-2025",
@@ -1941,6 +1974,15 @@ const SLM09: RawPage = {
         "刚在老师带做里拆过的简讯，再用工作台独立走一遍：标题 → 导语 → 三个亮点 → 意义；格式自检按简讯定制，无称谓、无结束语。",
     },
     {
+      id: "slm-09-workbench-js-2024",
+      type: "shenlun-workbench",
+      province: "jiangsu-a",
+      questionKey: "jiangsu-a-2024/q3",
+      title: "半独立练习：2024 江苏 A Q3「品诗词之美点评」",
+      description:
+        "评委点评：成果—特色—建议；标题可选，格式自检按点评定制；三版参考，不计分。",
+    },
+    {
       id: "slm-09-workbench-js",
       type: "shenlun-workbench",
       province: "jiangsu-a",
@@ -1948,6 +1990,69 @@ const SLM09: RawPage = {
       title: "半独立练习：2026 江苏 A Q3「讲座总结」",
       description:
         "五阶段 + 公文格式自检：标题、称谓、分条总结、结束语；江苏 Q3 有小马哥/白鹭两版结构对照；不计分。",
+    },
+    {
+      id: "slm-09-workbench-zj-2023q1",
+      type: "shenlun-workbench",
+      province: "zhejiang-a",
+      questionKey: "zhejiang-a-2023/q1",
+      title: "半独立练习：2023 浙江 A Q1「座谈会结束发言」",
+      description:
+        "发言稿：称谓＋开场感谢＋三个主题＋号召致谢；p1 只查开场，结尾归 p5，避免重复；单版本参考，不计分。",
+    },
+    {
+      id: "slm-09-workbench-zj-2023q2",
+      type: "shenlun-workbench",
+      province: "zhejiang-a",
+      questionKey: "zhejiang-a-2023/q2",
+      title: "半独立练习：2023 浙江 A Q2「毕设与乡村」短评",
+      description:
+        "短评：标题＋评论对象/表态＋文化/实践/需求/资本四方面＋结尾；单版本参考，不计分。",
+    },
+    {
+      id: "slm-09-workbench-zj-2024q1",
+      type: "shenlun-workbench",
+      province: "zhejiang-a",
+      questionKey: "zhejiang-a-2024/q1",
+      title: "半独立练习：2024 浙江 A Q1「智能亚运」微评论",
+      description:
+        "200 字微评论：标题＋概括/评价＋开幕式/赛场内/赛场外三段＋展望；单版本参考，不计分。",
+    },
+    {
+      id: "slm-09-workbench-zj-2024q2",
+      type: "shenlun-workbench",
+      province: "zhejiang-a",
+      questionKey: "zhejiang-a-2024/q2",
+      title: "半独立练习：2024 浙江 A Q2「数字乡村」公众号文章",
+      description:
+        "公众号文章：给定标题＋开头宗旨＋农业/治理/农民三段＋结尾；单版本参考，不计分。",
+    },
+    {
+      id: "slm-09-workbench-zj-2025q1",
+      type: "shenlun-workbench",
+      province: "zhejiang-a",
+      questionKey: "zhejiang-a-2025/q1",
+      title: "半独立练习：2025 浙江 A Q1「以旧换新」献策",
+      description:
+        "献策约稿：标题＋开头问题＋五条对策＋结尾；350 字内 7 个点，单版本参考，不计分。",
+    },
+    {
+      id: "slm-09-workbench-zj-2025q2",
+      type: "shenlun-workbench",
+      province: "zhejiang-a",
+      questionKey: "zhejiang-a-2025/q2",
+      title: "半独立练习：2025 浙江 A Q2「服务型制造」短评",
+      description:
+        "短评：标题＋成绩/评价＋XA/LB/HY/YQ 四案例＋结尾；单版本参考，不计分。",
+    },
+    {
+      id: "slm-09-workbench-zj-2026q2",
+      type: "shenlun-workbench",
+      province: "zhejiang-a",
+      questionKey: "zhejiang-a-2026/q2",
+      title: "半独立练习：2026 浙江 A Q2「电力出海」短评",
+      description:
+        "短评：标题＋概况/评价＋民生/发展/绿色/共享四个「为……」＋结尾；单版本参考，不计分。",
     },
     {
       id: "slm-09-workbench-zj",

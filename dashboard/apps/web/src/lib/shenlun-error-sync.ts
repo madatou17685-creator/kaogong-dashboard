@@ -10,11 +10,19 @@
 
 import { isActiveShenlunErrorCode } from "@kg/tutorial/shenlun-fangfa/checklists";
 import {
+  getShenlunHubErrorSeverity,
   recordShenlunHubError,
   shenlunHubErrorKey,
   type ShenlunHubErrorsV1,
 } from "./shenlun-hub-storage.ts";
 import type { ShenlunWorkbenchState } from "./shenlun-method-workbench-learning.ts";
+
+export interface ShenlunWorkbenchErrorSyncExisting {
+  code: string;
+  occurrences: number;
+  severity: ReturnType<typeof getShenlunHubErrorSeverity>;
+  lastAt: number;
+}
 
 export interface ShenlunWorkbenchErrorSyncSummary {
   /** partial/missed 且选了有效 A–H 错因的点数 */
@@ -25,6 +33,10 @@ export interface ShenlunWorkbenchErrorSyncSummary {
   recordedCodes: string[];
   /** 错题本尚未收录的代码 */
   missingCodes: string[];
+  /** 已收录代码的当前次数/等级；只读展示，累加需用户显式确认 */
+  existing: ShenlunWorkbenchErrorSyncExisting[];
+  /** 已收录且次数 ≥2 的代码 */
+  recurringCodes: string[];
   /** 每个错因命中几个点 */
   perCodePointCount: Record<string, number>;
 }
@@ -53,9 +65,18 @@ export function summarizeShenlunWorkbenchErrorSync({
     perCodePointCount[cause] = (perCodePointCount[cause] ?? 0) + 1;
   }
   const uniqueCodes = Object.keys(perCodePointCount).sort();
-  const recordedCodes = uniqueCodes.filter((code) =>
-    Boolean(errors.entries[shenlunHubErrorKey(paperId, questionId, code)]),
-  );
+  const existing: ShenlunWorkbenchErrorSyncExisting[] = [];
+  for (const code of uniqueCodes) {
+    const entry = errors.entries[shenlunHubErrorKey(paperId, questionId, code)];
+    if (!entry) continue;
+    existing.push({
+      code,
+      occurrences: entry.occurrences,
+      severity: getShenlunHubErrorSeverity(entry.occurrences),
+      lastAt: entry.lastAt,
+    });
+  }
+  const recordedCodes = existing.map((entry) => entry.code);
   const missingCodes = uniqueCodes.filter(
     (code) => !recordedCodes.includes(code),
   );
@@ -64,6 +85,10 @@ export function summarizeShenlunWorkbenchErrorSync({
     uniqueCodes,
     recordedCodes,
     missingCodes,
+    existing,
+    recurringCodes: existing
+      .filter((entry) => entry.occurrences >= 2)
+      .map((entry) => entry.code),
     perCodePointCount,
   };
 }

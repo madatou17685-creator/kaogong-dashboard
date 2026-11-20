@@ -18,8 +18,9 @@ import type {
 
 export const SHENLUN_WORKBENCH_KEY = "kg:shenlun-method-workbench:v1";
 export const SHENLUN_WORKBENCH_SCHEMA_VERSION = 1;
-export const SHENLUN_WORKBENCH_MAX_WORKBENCHES = 8;
 export const SHENLUN_WORKBENCH_MAX_PICKS = 200;
+export const SHENLUN_WORKBENCH_MAX_MANUAL_PICKS = 20;
+export const SHENLUN_WORKBENCH_MAX_MANUAL_QUOTE = 500;
 export const SHENLUN_WORKBENCH_MAX_BUCKETS = 12;
 export const SHENLUN_WORKBENCH_MAX_SENTENCE = 1200;
 
@@ -64,6 +65,11 @@ export interface ShenlunWorkbenchAuditState {
   submitted: boolean;
 }
 
+export interface ShenlunWorkbenchManualPick {
+  paragraphId: string;
+  quote: string;
+}
+
 export interface ShenlunWorkbenchPick {
   pickId: string;
   candidateId: string;
@@ -72,6 +78,8 @@ export interface ShenlunWorkbenchPick {
   /** 信号词类型；空字符串表示未标 */
   signal: string;
   createdAt: number;
+  /** 用户从材料原文自选的要点；模型候选句没有这个字段 */
+  manual?: ShenlunWorkbenchManualPick;
 }
 
 export interface ShenlunWorkbenchFindState {
@@ -103,6 +111,11 @@ export interface ShenlunWorkbenchReviewState {
   statuses: Record<string, ShenlunWorkbenchReviewStatus>;
   /** pointId -> A–H 错因代码 */
   causes: Record<string, string>;
+  /**
+   * 本题显式标记过「再次出现 +1」的错因代码。
+   * 只用于防止同一题同一代码重复累加，不代表错题本里的总次数。
+   */
+  recurrenceMarks?: Record<string, number>;
   submitted: boolean;
 }
 
@@ -167,7 +180,7 @@ export function emptyShenlunWorkbenchState(
     find: { picks: [], submitted: false, hintLevel: 0 },
     group: { buckets: [], submitted: false, hintLevel: 0 },
     write: { sentences: {}, assembled: "", checksRun: false },
-    review: { statuses: {}, causes: {}, submitted: false },
+    review: { statuses: {}, causes: {}, recurrenceMarks: {}, submitted: false },
     startedAt: now,
     updatedAt: now,
     completedAt: null,
@@ -212,6 +225,19 @@ function isAuditFields(value: unknown): value is ShenlunWorkbenchAuditFields {
   );
 }
 
+function parseManualPick(
+  value: unknown,
+): ShenlunWorkbenchManualPick | null {
+  if (!isRecord(value)) return null;
+  if (typeof value.paragraphId !== "string") return null;
+  if (typeof value.quote !== "string") return null;
+  const paragraphId = value.paragraphId.trim();
+  const quote = value.quote.trim();
+  if (paragraphId.length === 0 || quote.length === 0) return null;
+  if (quote.length > SHENLUN_WORKBENCH_MAX_MANUAL_QUOTE) return null;
+  return { paragraphId, quote };
+}
+
 function parsePick(value: unknown): ShenlunWorkbenchPick | null {
   if (!isRecord(value)) return null;
   if (typeof value.pickId !== "string") return null;
@@ -222,12 +248,14 @@ function parsePick(value: unknown): ShenlunWorkbenchPick | null {
   if (typeof value.createdAt !== "number" || !Number.isFinite(value.createdAt)) {
     return null;
   }
+  const manual = parseManualPick(value.manual);
   return {
     pickId: value.pickId,
     candidateId: value.candidateId,
     role: value.role,
     signal: value.signal,
     createdAt: value.createdAt,
+    ...(manual ? { manual } : {}),
   };
 }
 
@@ -293,6 +321,14 @@ function parseWorkbench(value: unknown): ShenlunWorkbenchState | null {
     if (typeof cause !== "string") return null;
     causes[key] = cause;
   }
+  const recurrenceMarks: Record<string, number> = {};
+  if (isRecord(value.review.recurrenceMarks)) {
+    for (const [key, mark] of Object.entries(value.review.recurrenceMarks)) {
+      if (typeof mark === "number" && Number.isFinite(mark) && mark > 0) {
+        recurrenceMarks[key] = mark;
+      }
+    }
+  }
   if (typeof value.review.submitted !== "boolean") return null;
   if (typeof value.startedAt !== "number") return null;
   if (typeof value.updatedAt !== "number") return null;
@@ -327,6 +363,7 @@ function parseWorkbench(value: unknown): ShenlunWorkbenchState | null {
     review: {
       statuses,
       causes,
+      recurrenceMarks,
       submitted: value.review.submitted,
     },
     startedAt: value.startedAt,
@@ -412,6 +449,56 @@ export function getShenlunWorkbenchFromStore(
 
 export function countShenlunWorkbenchText(text: string): number {
   return text.replace(/\s+/gu, "").length;
+}
+
+export function normalizeShenlunWorkbenchQuote(value: string): string {
+  return value.replace(/\s+/gu, "");
+}
+
+/** 自选要点必须是对应段落的连续原文（忽略空白差异）。 */
+export function shenlunManualQuoteMatches(
+  paragraphText: string,
+  quote: string,
+): boolean {
+  const normalizedQuote = normalizeShenlunWorkbenchQuote(quote);
+  if (normalizedQuote.length === 0) return false;
+  return normalizeShenlunWorkbenchQuote(paragraphText).includes(normalizedQuote);
+}
+
+/**
+ * 自选要点的稳定 id：同一段同一句只生成一个，避免重复添加。
+ * 不依赖 crypto，浏览器与 node --test 都能用。
+ */
+export function makeShenlunManualPickId(
+  paragraphId: string,
+  quote: string,
+): string {
+  const normalized = normalizeShenlunWorkbenchQuote(quote);
+  let hash = 0;
+  for (let index = 0; index < normalized.length; index += 1) {
+    hash = (hash * 31 + normalized.charCodeAt(index)) | 0;
+  }
+  return `manual:${paragraphId}:${Math.abs(hash).toString(36)}`;
+}
+
+/**
+ * 两段引文的近似重合度，0–1。
+ * 用于把自选要点和模型候选句对上：包含关系直接 1，否则按较短句的二字片段覆盖率。
+ */
+export function shenlunQuoteOverlap(left: string, right: string): number {
+  const a = normalizeShenlunWorkbenchQuote(left);
+  const b = normalizeShenlunWorkbenchQuote(right);
+  if (a.length === 0 || b.length === 0) return 0;
+  if (a.includes(b) || b.includes(a)) return 1;
+  const shorter = a.length <= b.length ? a : b;
+  const longer = a.length <= b.length ? b : a;
+  if (shorter.length < 2) return 0;
+  let matched = 0;
+  const total = shorter.length - 1;
+  for (let index = 0; index < total; index += 1) {
+    if (longer.includes(shorter.slice(index, index + 2))) matched += 1;
+  }
+  return total === 0 ? 0 : matched / total;
 }
 
 /**
@@ -751,7 +838,11 @@ export function isShenlunWorkbenchStageComplete(
 export function isShenlunWorkbenchComplete(
   state: ShenlunWorkbenchState,
 ): boolean {
-  return state.completedAt !== null;
+  // 完成口径与目录一致：五个阶段都完成才算完成。
+  // completedAt 只记录首次提交复盘的时间，不单独作为完成依据。
+  return SHENLUN_WORKBENCH_STAGES.every((stage) =>
+    isShenlunWorkbenchStageComplete(state, stage),
+  );
 }
 
 export function shenlunWorkbenchCoverageCounts(
@@ -790,6 +881,9 @@ export function diffShenlunWorkbenchBuckets(
       .filter((candidate) => candidate.pointId !== null)
       .map((candidate) => [candidate.candidateId, candidate.pointId as string]),
   );
+  const modelCandidateIds = new Set(
+    model.candidates.map((candidate) => candidate.candidateId),
+  );
   const diffs: ShenlunWorkbenchBucketDiff[] = [];
 
   for (const referenceBucket of model.buckets) {
@@ -812,7 +906,11 @@ export function diffShenlunWorkbenchBuckets(
         userBucketIds: userBucket ? [userBucket.bucketId] : [],
         matchedCandidateIds: [],
         missingCandidateIds: [],
-        extraCandidateIds: userBucket ? [...userBucket.candidateIds] : [],
+        extraCandidateIds: userBucket
+          ? userBucket.candidateIds.filter((candidateId) =>
+              modelCandidateIds.has(candidateId),
+            )
+          : [],
         kind: userBucket ? "matched" : "missing",
       });
       continue;
@@ -833,9 +931,11 @@ export function diffShenlunWorkbenchBuckets(
       (candidateId) => !matched.has(candidateId),
     );
     const extra = userBuckets.flatMap((bucket) =>
-      bucket.candidateIds.filter(
-        (candidateId) => candidateToPoint.get(candidateId) !== pointId,
-      ),
+      bucket.candidateIds.filter((candidateId) => {
+        // 自选要点不在模型候选里，不参与参考骨架 diff，避免误判成“多/错”。
+        if (!modelCandidateIds.has(candidateId)) return false;
+        return candidateToPoint.get(candidateId) !== pointId;
+      }),
     );
     const kind: ShenlunWorkbenchBucketDiff["kind"] =
       userBuckets.length === 0
@@ -858,17 +958,21 @@ export function diffShenlunWorkbenchBuckets(
 
   const coveredPoints = new Set(diffs.flatMap((diff) => diff.userBucketIds));
   for (const bucket of buckets) {
-    if (!coveredPoints.has(bucket.bucketId)) {
-      diffs.push({
-        pointId: "",
-        referenceLabel: "未对应参考点",
-        userBucketIds: [bucket.bucketId],
-        matchedCandidateIds: [],
-        missingCandidateIds: [],
-        extraCandidateIds: [...bucket.candidateIds],
-        kind: "extra",
-      });
-    }
+    if (coveredPoints.has(bucket.bucketId)) continue;
+    // 纯自选要点桶不参与参考骨架对照；只有模型候选才能回答“多了/错了”。
+    const knownCandidateIds = bucket.candidateIds.filter((candidateId) =>
+      modelCandidateIds.has(candidateId),
+    );
+    if (knownCandidateIds.length === 0) continue;
+    diffs.push({
+      pointId: "",
+      referenceLabel: "未对应参考点",
+      userBucketIds: [bucket.bucketId],
+      matchedCandidateIds: [],
+      missingCandidateIds: [],
+      extraCandidateIds: knownCandidateIds,
+      kind: "extra",
+    });
   }
   return diffs;
 }

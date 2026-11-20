@@ -1,0 +1,647 @@
+{
+  "schemaVersion": 1,
+  "methodVersion": "2026-11-20.1",
+  "questionKey": "jiangsu-a-2026/q2",
+  "questionType": "综合分析",
+  "audit": {
+    "chunks": [
+      {
+        "text": "文中画线句子说：“标准是技术的语言，是市场的准则，更是连接世界的桥梁。”",
+        "role": "noun",
+        "note": "分析对象是画线句；三个分句分别对应技术、市场、世界，不能只写一个。"
+      },
+      {
+        "text": "请结合“材料4-5”",
+        "role": "scope",
+        "note": "材料范围锁定为 4–5；材料 4 是路灯标准，材料 5 是粽子与全球合规标准。"
+      },
+      {
+        "text": "，从政府职能的角度",
+        "role": "requirement",
+        "note": "限定角度：政府职能；每条都要落到政府做了什么，不能只分析标准本身。"
+      },
+      {
+        "text": "，谈谈你对这句话的理解",
+        "role": "verb",
+        "note": "动词是「谈谈理解」：综合分析，要有总括表态、分层分析、结论。"
+      },
+      {
+        "text": "。（20分）",
+        "role": "score",
+        "note": "20 分、250 字左右；按 5 个采分点准备，控制在 3–5 句。"
+      }
+    ],
+    "expected": {
+      "questionType": "综合分析",
+      "object": "从政府职能角度理解「标准是技术的语言、市场的准则、连接世界的桥梁」",
+      "scopeMaterialIds": [
+        "m4",
+        "m5"
+      ],
+      "answerForm": "free",
+      "sentenceRange": [
+        3,
+        5
+      ],
+      "pointCountRange": [
+        4,
+        5
+      ]
+    },
+    "traps": [
+      "只解释画线句的字面意思，不落到政府职能。",
+      "只写技术标准，漏掉市场监督和国际规则。",
+      "把材料 4 的路灯案例、材料 5 的粽子案例整段抄成故事。",
+      "没有总括句，直接进分条，综合分析结构不完整。",
+      "结尾只重复画线句，不落到标准供给、监管、国际合作。"
+    ]
+  },
+  "candidates": [
+    {
+      "candidateId": "c-bt-1",
+      "materialId": "m4",
+      "paragraphId": "m4-p1",
+      "quote": "三流企业压价格，二流企业创品牌，一流企业定标准",
+      "role": "meaning",
+      "pointId": "q2-p1",
+      "trap": null,
+      "note": "表态素材：标准是产业升级的分水岭。"
+    },
+    {
+      "candidateId": "c-bt-2",
+      "materialId": "m4",
+      "paragraphId": "m4-p1",
+      "quote": "正是当地产业转型升级的真实写照",
+      "role": "meaning",
+      "pointId": "q2-p1",
+      "trap": null,
+      "note": "表态：这句话是产业转型升级的真实写照。"
+    },
+    {
+      "candidateId": "c-bt-3",
+      "materialId": "m5",
+      "paragraphId": "m5-p3",
+      "quote": "标准是技术的语言，是市场的准则，更是连接世界的桥梁",
+      "role": "meaning",
+      "pointId": "q2-p1",
+      "trap": null,
+      "note": "画线句本身：三重属性，总括表态。"
+    },
+    {
+      "candidateId": "c-bt-4",
+      "materialId": "m5",
+      "paragraphId": "m5-p3",
+      "quote": "从被动遵守国际规则到主动参与、主导规则制定，是中国从经济大国迈向经济强国的重要标志性转变",
+      "role": "meaning",
+      "pointId": "q2-p1",
+      "trap": null,
+      "note": "表态升级：从遵守规则到主导规则，是经济强国的重要标志。"
+    },
+    {
+      "candidateId": "c-js-1",
+      "materialId": "m4",
+      "paragraphId": "m4-p1",
+      "quote": "行业存在企业标准不统一、产品规格各异、设备互不兼容等问题",
+      "role": "problem",
+      "pointId": "q2-p2",
+      "trap": null,
+      "note": "技术问题：标准不统一、规格各异、设备不兼容。"
+    },
+    {
+      "candidateId": "c-js-2",
+      "materialId": "m4",
+      "paragraphId": "m4-p2",
+      "quote": "牵头联合12家行业龙头企业、3家权威检测认证机构",
+      "role": "measure",
+      "pointId": "q2-p2",
+      "trap": null,
+      "note": "政府做法：牵头联合龙头企业和检测机构。"
+    },
+    {
+      "candidateId": "c-js-3",
+      "materialId": "m4",
+      "paragraphId": "m4-p2",
+      "quote": "组建成立“智慧路灯产业标准联盟”",
+      "role": "measure",
+      "pointId": "q2-p2",
+      "trap": null,
+      "note": "政府做法：组建产业标准联盟。"
+    },
+    {
+      "candidateId": "c-js-4",
+      "materialId": "m4",
+      "paragraphId": "m4-p2",
+      "quote": "统一制定路灯产品技术标准、接口规范和数据协议",
+      "role": "measure",
+      "pointId": "q2-p2",
+      "trap": null,
+      "note": "政府做法：统一技术标准、接口规范和数据协议。"
+    },
+    {
+      "candidateId": "c-js-5",
+      "materialId": "m4",
+      "paragraphId": "m4-p2",
+      "quote": "补齐行业标准空白",
+      "role": "effect",
+      "pointId": "q2-p2",
+      "trap": null,
+      "note": "技术标准化的成效：补齐空白。"
+    },
+    {
+      "candidateId": "c-js-6",
+      "materialId": "m4",
+      "paragraphId": "m4-p3",
+      "quote": "企业加速淘汰落后产能，聚焦高端化、智能化转型",
+      "role": "effect",
+      "pointId": "q2-p2",
+      "trap": null,
+      "note": "技术标准倒逼：淘汰落后产能、转向高端智能。"
+    },
+    {
+      "candidateId": "c-js-7",
+      "materialId": "m4",
+      "paragraphId": "m4-p3",
+      "quote": "实现核心产品国产化替代",
+      "role": "effect",
+      "pointId": "q2-p2",
+      "trap": null,
+      "note": "技术标准成效：核心产品国产化替代。"
+    },
+    {
+      "candidateId": "c-sc-1",
+      "materialId": "m4",
+      "paragraphId": "m4-p2",
+      "quote": "专门组建独立的第三方监督公司",
+      "role": "measure",
+      "pointId": "q2-p3",
+      "trap": null,
+      "note": "政府做法：组建独立第三方监督公司。"
+    },
+    {
+      "candidateId": "c-sc-2",
+      "materialId": "m4",
+      "paragraphId": "m4-p2",
+      "quote": "常态化对联盟企业产品开展质量抽查、资质认证、结果公示",
+      "role": "measure",
+      "pointId": "q2-p3",
+      "trap": null,
+      "note": "政府做法：质量抽查、资质认证、结果公示。"
+    },
+    {
+      "candidateId": "c-sc-3",
+      "materialId": "m4",
+      "paragraphId": "m4-p2",
+      "quote": "建立严格的准入与监管机制",
+      "role": "measure",
+      "pointId": "q2-p3",
+      "trap": null,
+      "note": "政府做法：建立准入与监管机制。"
+    },
+    {
+      "candidateId": "c-sc-4",
+      "materialId": "m4",
+      "paragraphId": "m4-p2",
+      "quote": "不符合统一标准的产品，禁止使用联盟标识，不得纳入政府采购目录",
+      "role": "measure",
+      "pointId": "q2-p3",
+      "trap": null,
+      "note": "政府做法：用联盟标识和政府采购目录硬约束。"
+    },
+    {
+      "candidateId": "c-sc-5",
+      "materialId": "m4",
+      "paragraphId": "m4-p2",
+      "quote": "从源头规范行业发展",
+      "role": "effect",
+      "pointId": "q2-p3",
+      "trap": null,
+      "note": "监管成效：从源头规范行业发展。"
+    },
+    {
+      "candidateId": "c-sc-6",
+      "materialId": "m4",
+      "paragraphId": "m4-p3",
+      "quote": "大幅提升产业技术水平与产品附加值",
+      "role": "effect",
+      "pointId": "q2-p3",
+      "trap": null,
+      "note": "监管与标准叠加的成效：技术水平和附加值提升。"
+    },
+    {
+      "candidateId": "c-gj-1",
+      "materialId": "m5",
+      "paragraphId": "m5-p1",
+      "quote": "缺乏统一的国际通用标准",
+      "role": "problem",
+      "pointId": "q2-p4",
+      "trap": null,
+      "note": "国际问题：缺统一国际标准。"
+    },
+    {
+      "candidateId": "c-gj-2",
+      "materialId": "m5",
+      "paragraphId": "m5-p1",
+      "quote": "我国粽子产品出口时常遭遇技术性贸易壁垒",
+      "role": "problem",
+      "pointId": "q2-p4",
+      "trap": null,
+      "note": "国际问题：遭遇技术性贸易壁垒。"
+    },
+    {
+      "candidateId": "c-gj-3",
+      "materialId": "m5",
+      "paragraphId": "m5-p1",
+      "quote": "共同向国际食品法典委员会提交《速冻粽子国际标准》提案",
+      "role": "measure",
+      "pointId": "q2-p4",
+      "trap": null,
+      "note": "政府做法：联动多国提交国际标准提案。"
+    },
+    {
+      "candidateId": "c-gj-4",
+      "materialId": "m5",
+      "paragraphId": "m5-p2",
+      "quote": "在馅料含量、糯米比例、添加剂限量、包装储运规范等核心关键指标上达成统一共识",
+      "role": "measure",
+      "pointId": "q2-p4",
+      "trap": null,
+      "note": "国际标准的内容：核心指标达成共识。"
+    },
+    {
+      "candidateId": "c-gj-5",
+      "materialId": "m5",
+      "paragraphId": "m5-p2",
+      "quote": "成为我国首个主导制定的节令食品国际标准",
+      "role": "effect",
+      "pointId": "q2-p4",
+      "trap": null,
+      "note": "国际标准成效：首个主导制定的节令食品国际标准。"
+    },
+    {
+      "candidateId": "c-gj-6",
+      "materialId": "m5",
+      "paragraphId": "m5-p2",
+      "quote": "有效破除了粽子出口的国际贸易壁垒",
+      "role": "effect",
+      "pointId": "q2-p4",
+      "trap": null,
+      "note": "国际标准成效：破除贸易壁垒。"
+    },
+    {
+      "candidateId": "c-gj-7",
+      "materialId": "m5",
+      "paragraphId": "m5-p2",
+      "quote": "实现了从“产品出海”向“规则出海”的跨越式突破",
+      "role": "effect",
+      "pointId": "q2-p4",
+      "trap": null,
+      "note": "国际标准成效：从产品出海到规则出海。"
+    },
+    {
+      "candidateId": "c-gj-8",
+      "materialId": "m5",
+      "paragraphId": "m5-p3",
+      "quote": "牵头制定两项重要国际合规标准",
+      "role": "measure",
+      "pointId": "q2-p4",
+      "trap": null,
+      "note": "全球治理做法：牵头制定两项国际合规标准。"
+    },
+    {
+      "candidateId": "c-gj-9",
+      "materialId": "m5",
+      "paragraphId": "m5-p3",
+      "quote": "获得德国、日本、新加坡等40余个国家广泛认可与采用",
+      "role": "effect",
+      "pointId": "q2-p4",
+      "trap": null,
+      "note": "国际标准成效：40 余国认可采用。"
+    },
+    {
+      "candidateId": "c-jl-1",
+      "materialId": "m5",
+      "paragraphId": "m5-p3",
+      "quote": "中国主动担当、积极作为",
+      "role": "meaning",
+      "pointId": "q2-p5",
+      "trap": null,
+      "note": "结论：中国主动担当、积极作为。"
+    },
+    {
+      "candidateId": "c-jl-2",
+      "materialId": "m5",
+      "paragraphId": "m5-p3",
+      "quote": "有效规范了跨境经贸行为，降低国际合作成本",
+      "role": "effect",
+      "pointId": "q2-p5",
+      "trap": null,
+      "note": "结论成效：规范跨境经贸、降低合作成本。"
+    },
+    {
+      "candidateId": "c-jl-3",
+      "materialId": "m5",
+      "paragraphId": "m5-p3",
+      "quote": "营造出公平透明、有序高效的全球营商环境",
+      "role": "effect",
+      "pointId": "q2-p5",
+      "trap": null,
+      "note": "结论成效：营造全球营商环境。"
+    },
+    {
+      "candidateId": "c-jl-4",
+      "materialId": "m5",
+      "paragraphId": "m5-p3",
+      "quote": "为完善全球经济治理体系贡献了中国智慧、中国方案",
+      "role": "effect",
+      "pointId": "q2-p5",
+      "trap": null,
+      "note": "结论成效：贡献中国智慧与中国方案。"
+    },
+    {
+      "candidateId": "t-bt-bg",
+      "materialId": "m5",
+      "paragraphId": "m5-p1",
+      "quote": "粽子是承载中华千年民俗文化的传统节令食品",
+      "role": "background",
+      "pointId": null,
+      "trap": "background",
+      "note": "粽子文化是背景，不是标准的三重属性。"
+    },
+    {
+      "candidateId": "t-js-proc",
+      "materialId": "m4",
+      "paragraphId": "m4-p3",
+      "quote": "集成环境监测、5G基站、公共Wi-Fi、应急呼叫等多元功能",
+      "role": "measure",
+      "pointId": null,
+      "trap": "process",
+      "note": "产品功能清单是过程细节，不是标准职能。"
+    },
+    {
+      "candidateId": "t-sc-data",
+      "materialId": "m4",
+      "paragraphId": "m4-p2",
+      "quote": "12家行业龙头企业、3家权威检测认证机构",
+      "role": "measure",
+      "pointId": null,
+      "trap": "process",
+      "note": "企业数量是数据细节，写「龙头企业＋检测机构」即可。"
+    },
+    {
+      "candidateId": "t-gj-time",
+      "materialId": "m5",
+      "paragraphId": "m5-p2",
+      "quote": "2025年，该标准正式通过国际审议",
+      "role": "measure",
+      "pointId": null,
+      "trap": "process",
+      "note": "年份是过程信息，不是国际标准的作用。"
+    },
+    {
+      "candidateId": "t-jl-proc",
+      "materialId": "m5",
+      "paragraphId": "m5-p3",
+      "quote": "经国际标准化组织（ISO）正式发布",
+      "role": "measure",
+      "pointId": null,
+      "trap": "process",
+      "note": "发布机构是过程信息，结论要写作用与职能。"
+    }
+  ],
+  "buckets": [
+    {
+      "bucketId": "b-biaotai",
+      "label": "标准桥梁",
+      "labelSource": "material",
+      "rationale": "表态层：标准兼具技术、市场、世界三重属性，要求政府履行标准职能。",
+      "candidateIds": [
+        "c-bt-1",
+        "c-bt-2",
+        "c-bt-3",
+        "c-bt-4"
+      ],
+      "order": 1,
+      "pointId": "q2-p1"
+    },
+    {
+      "bucketId": "b-jishu",
+      "label": "技术统一",
+      "labelSource": "material",
+      "rationale": "技术层：政府牵头标准联盟，统一技术标准、接口规范和数据协议，倒逼产业升级。",
+      "candidateIds": [
+        "c-js-1",
+        "c-js-2",
+        "c-js-3",
+        "c-js-4",
+        "c-js-5",
+        "c-js-6",
+        "c-js-7"
+      ],
+      "order": 2,
+      "pointId": "q2-p2"
+    },
+    {
+      "bucketId": "b-shichang",
+      "label": "市场监管",
+      "labelSource": "material",
+      "rationale": "市场层：政府组建第三方监督公司，质量抽查、资质认证、准入监管，规范市场。",
+      "candidateIds": [
+        "c-sc-1",
+        "c-sc-2",
+        "c-sc-3",
+        "c-sc-4",
+        "c-sc-5",
+        "c-sc-6"
+      ],
+      "order": 3,
+      "pointId": "q2-p3"
+    },
+    {
+      "bucketId": "b-guoji",
+      "label": "规则出海",
+      "labelSource": "material",
+      "rationale": "国际层：政府推动国际标准提案、多国磋商，破除贸易壁垒，从产品出海到规则出海。",
+      "candidateIds": [
+        "c-gj-1",
+        "c-gj-2",
+        "c-gj-3",
+        "c-gj-4",
+        "c-gj-5",
+        "c-gj-6",
+        "c-gj-7",
+        "c-gj-8",
+        "c-gj-9"
+      ],
+      "order": 4,
+      "pointId": "q2-p4"
+    },
+    {
+      "bucketId": "b-jielun",
+      "label": "标准供给",
+      "labelSource": "derived",
+      "rationale": "结论层：政府强化标准供给、监管与国际合作，贡献中国智慧。",
+      "candidateIds": [
+        "c-jl-1",
+        "c-jl-2",
+        "c-jl-3",
+        "c-jl-4"
+      ],
+      "order": 5,
+      "pointId": "q2-p5"
+    }
+  ],
+  "shapes": [
+    {
+      "version": "xiaoma",
+      "label": "小马哥结构",
+      "structure": "总括句表态—三个分论点（技术、市场、世界）—结论；每条用「概括词＋政府做法＋作用」写成一句，末尾收束到政府职能。",
+      "bucketOrder": [
+        "b-biaotai",
+        "b-jishu",
+        "b-shichang",
+        "b-guoji",
+        "b-jielun"
+      ],
+      "sentencePattern": "这句话强调标准兼具技术、市场与全球治理价值，要求政府履行标准供给职能。一是以标准统一技术，政府牵头组建标准联盟，统一技术标准、接口规范和数据协议，倒逼产业升级。二是以标准规范市场，政府组建第三方监督公司，开展质量抽查、资质认证和准入监管。三是以标准连接世界，政府推动国际标准制定，破除贸易壁垒，实现从产品出海到规则出海。因此，政府应强化标准供给、监管与国际合作职能。",
+      "wordCount": 245,
+      "risk": "三个分论点容易写成材料复述；每条都要有「政府做了什么」，否则偏题。",
+      "bestFor": "题干要求「从政府职能角度」、需要线性展开时；250 字内要保证三条都写到。"
+    },
+    {
+      "version": "bailu",
+      "label": "白鹭结构",
+      "structure": "先总括「标准的三重属性框定政府三项职能」，再按题干三个分句做三栏：技术属性—政府是标准供给者；市场属性—政府是标准监管者；世界属性—政府是规则对接者。",
+      "bucketOrder": [
+        "b-biaotai",
+        "b-jishu",
+        "b-shichang",
+        "b-guoji",
+        "b-jielun"
+      ],
+      "sentencePattern": "这句话揭示了标准的三重属性，也框定了政府的三项职能：技术属性——政府是标准供给者，牵头联合龙头企业与检测机构组建标准联盟，统一技术标准、接口规范和数据协议；市场属性——政府是标准监管者，组建独立第三方监督公司，开展质量抽查、资质认证、结果公示；世界属性——政府是规则对接者，推动国际标准提案，联动多国磋商，从“产品出海”走向“规则出海”。",
+      "wordCount": 210,
+      "risk": "三栏结构如果只写属性不写政府角色，会变成解释句子；每栏都要有「政府是……者」。",
+      "bestFor": "题干三个分句界限清楚时；想让「政府职能」这条线一眼可见时。"
+    }
+  ],
+  "referenceAnchors": [
+    {
+      "pointId": "q2-p1",
+      "referenceId": "q2-r1",
+      "quote": "这句话正确指出标准的重要性，强调政府应履行制定标准的职能",
+      "note": "公开解析的总括表态。"
+    },
+    {
+      "pointId": "q2-p1",
+      "referenceId": "q2-r2",
+      "quote": "这句话强调标准兼具技术、市场与全球治理价值，要求政府履行标准供给职能",
+      "note": "小马哥版总括句。"
+    },
+    {
+      "pointId": "q2-p1",
+      "referenceId": "q2-r3",
+      "quote": "这句话揭示了标准的三重属性，也框定了政府的三项职能",
+      "note": "白鹭版总括句。"
+    },
+    {
+      "pointId": "q2-p2",
+      "referenceId": "q2-r1",
+      "quote": "制定精细的行业标准，生产精品产品，培养头部企业",
+      "note": "公开解析的技术/产业条。"
+    },
+    {
+      "pointId": "q2-p2",
+      "referenceId": "q2-r2",
+      "quote": "一是以标准统一技术",
+      "note": "小马哥版技术条。"
+    },
+    {
+      "pointId": "q2-p2",
+      "referenceId": "q2-r3",
+      "quote": "技术属性——政府是标准供给者",
+      "note": "白鹭版技术栏。"
+    },
+    {
+      "pointId": "q2-p3",
+      "referenceId": "q2-r2",
+      "quote": "二是以标准规范市场",
+      "note": "小马哥版市场条。"
+    },
+    {
+      "pointId": "q2-p3",
+      "referenceId": "q2-r3",
+      "quote": "市场属性——政府是标准监管者",
+      "note": "白鹭版市场栏。"
+    },
+    {
+      "pointId": "q2-p4",
+      "referenceId": "q2-r1",
+      "quote": "牵头制定国际标准，讲好中国故事",
+      "note": "公开解析的国际条。"
+    },
+    {
+      "pointId": "q2-p4",
+      "referenceId": "q2-r2",
+      "quote": "三是以标准连接世界",
+      "note": "小马哥版国际条。"
+    },
+    {
+      "pointId": "q2-p4",
+      "referenceId": "q2-r3",
+      "quote": "世界属性——政府是规则对接者",
+      "note": "白鹭版国际栏。"
+    },
+    {
+      "pointId": "q2-p5",
+      "referenceId": "q2-r1",
+      "quote": "因此，政府要在标准内容创新、国际合作引领、推动全球治理理念方面履行职能，构建全球合规新秩序",
+      "note": "公开解析的结论。"
+    },
+    {
+      "pointId": "q2-p5",
+      "referenceId": "q2-r2",
+      "quote": "因此，政府应强化标准供给、监管与国际合作职能",
+      "note": "小马哥版结论。"
+    },
+    {
+      "pointId": "q2-p5",
+      "referenceId": "q2-r3",
+      "quote": "从“产品出海”走向“规则出海”",
+      "note": "白鹭版收束。"
+    }
+  ],
+  "checks": {
+    "summarySentence": "required",
+    "leadingWordChars": [
+      4,
+      8
+    ],
+    "maxSentenceChars": 55,
+    "formRequirement": "250字左右；先总括表态，再从技术/市场/国际三个角度分析，最后收束到政府职能。",
+    "waterWords": [
+      "随着",
+      "背景下",
+      "不断",
+      "进一步",
+      "加大力度",
+      "高度重视",
+      "众所周知",
+      "不难发现",
+      "综上所述",
+      "由此可见",
+      "值得注意的是"
+    ]
+  },
+  "commonTraps": [
+    "只解释画线句的字面意思，不落到政府职能。",
+    "只写技术标准，漏掉市场监督和国际规则。",
+    "把路灯案例、粽子案例整段抄成故事。",
+    "没有总括句，直接进分条，综合分析结构不完整。",
+    "结尾只重复画线句，不落到标准供给、监管、国际合作。"
+  ],
+  "nextQuestions": [
+    "jiangsu-a-2025/q2",
+    "jiangsu-a-2024/q2",
+    "jiangsu-a-2023/q2"
+  ]
+}

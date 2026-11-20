@@ -67,6 +67,8 @@
     "suansuan:build": "node --experimental-strip-types scripts/build-suansuan.ts",
     "shenlun:bank:build": "node --experimental-strip-types scripts/build-shenlun-bank.ts",
     "shenlun:method:build": "node --experimental-strip-types scripts/build-shenlun-method-models.ts",
+    "shenlun:method:audit": "node --experimental-strip-types scripts/audit-shenlun-method-models.ts",
+    "shenlun:method:scaffold": "node --experimental-strip-types scripts/scaffold-shenlun-method-model.ts",
     "e2e:suansuan": "node --experimental-strip-types scripts/e2e-suansuan.ts",
     "check:tutorial-responsive": "node --experimental-strip-types scripts/check-tutorial-responsive.ts",
     "e2e:shuliang-drills": "node --experimental-strip-types scripts/e2e-shuliang-drills.ts"

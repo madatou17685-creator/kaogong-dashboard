@@ -1,0 +1,655 @@
+{
+  "schemaVersion": 1,
+  "methodVersion": "2026-11-20.2",
+  "questionKey": "zhejiang-a-2023/q2",
+  "questionType": "公文写作",
+  "audit": {
+    "chunks": [
+      {
+        "text": "“资料7”是《N市日报》拟刊发的一篇新闻报道",
+        "role": "scope",
+        "note": "材料范围锁定为资料 7；短评要围绕这篇报道，不扩展到别的材料。"
+      },
+      {
+        "text": "，请你围绕这篇报道",
+        "role": "noun",
+        "note": "评论对象是资料 7 这篇新闻报道，不是整卷或其他材料。"
+      },
+      {
+        "text": "写一则短评",
+        "role": "verb",
+        "note": "动词是「写短评」：先交代评论对象并表态，再分条评论，最后总结。"
+      },
+      {
+        "text": "，与该报道一同刊发",
+        "role": "requirement",
+        "note": "短评与报道配发，要交代由头、面向读者，不能写成活动总结。"
+      },
+      {
+        "text": "。（30分）",
+        "role": "score",
+        "note": "30 分、不超过 600 字；按 7 个采分点准备。"
+      }
+    ],
+    "expected": {
+      "questionType": "公文写作",
+      "object": "对 N 市「我在枫湖做毕设」活动的短评",
+      "scopeMaterialIds": [
+        "m7"
+      ],
+      "answerForm": "official-doc",
+      "sentenceRange": [
+        4,
+        6
+      ],
+      "pointCountRange": [
+        6,
+        7
+      ]
+    },
+    "traps": [
+      "写成新闻报道或活动总结，没有评论观点和表态。",
+      "按学生/村民/企业的人物顺序写，而不是按文化、实践、需求、资本四个价值维度归并。",
+      "把湖头村 1700 年历史、葛洪后裔等背景当评论重点。",
+      "把「卡套价格从 3.5 元提高到 12 元」等数据细节当分论点。",
+      "标题写成新闻标题或公文标题，不是短评的自拟标题。"
+    ]
+  },
+  "candidates": [
+    {
+      "candidateId": "c-ov-1",
+      "materialId": "m7",
+      "paragraphId": "m7-p4",
+      "quote": "N市发起了“我在枫湖做毕设”——长三角艺术振兴乡村高校毕业设计联合行动",
+      "role": "measure",
+      "pointId": "q2-p2",
+      "trap": null,
+      "note": "活动概况：N 市发起高校毕业设计联合行动。"
+    },
+    {
+      "candidateId": "c-ov-2",
+      "materialId": "m7",
+      "paragraphId": "m7-p4",
+      "quote": "邀请设计院校以N市乡村为画板，设计毕业作品",
+      "role": "measure",
+      "pointId": "q2-p2",
+      "trap": null,
+      "note": "活动概况：以乡村为画板设计毕业作品。"
+    },
+    {
+      "candidateId": "c-ov-3",
+      "materialId": "m7",
+      "paragraphId": "m7-p4",
+      "quote": "并由大学生和村民共同推进作品的落地与转化",
+      "role": "measure",
+      "pointId": "q2-p2",
+      "trap": null,
+      "note": "活动概况：大学生与村民共同推进落地。"
+    },
+    {
+      "candidateId": "c-ov-4",
+      "materialId": "m7",
+      "paragraphId": "m7-p4",
+      "quote": "已有12所高校的60个毕业设计陆续落地N市",
+      "role": "effect",
+      "pointId": "q2-p2",
+      "trap": null,
+      "note": "活动成效：12 所高校 60 个毕设落地。"
+    },
+    {
+      "candidateId": "c-ov-5",
+      "materialId": "m7",
+      "paragraphId": "m7-p4",
+      "quote": "从乡村人居环境、空间美学、产业升级、文化振兴、乡村品牌等方面选题",
+      "role": "measure",
+      "pointId": "q2-p2",
+      "trap": null,
+      "note": "活动覆盖：人居环境、空间美学、产业、文化、品牌。"
+    },
+    {
+      "candidateId": "c-ov-6",
+      "materialId": "m7",
+      "paragraphId": "m7-p4",
+      "quote": "回应乡村振兴战略的具体需求",
+      "role": "meaning",
+      "pointId": "q2-p2",
+      "trap": null,
+      "note": "活动定位：回应乡村振兴具体需求。"
+    },
+    {
+      "candidateId": "c-ov-7",
+      "materialId": "m7",
+      "paragraphId": "m7-p1",
+      "quote": "论文写在大地  设计做在乡村",
+      "role": "meaning",
+      "pointId": "q2-p2",
+      "trap": null,
+      "note": "活动主题：论文写在大地、设计做在乡村。"
+    },
+    {
+      "candidateId": "c-cul-1",
+      "materialId": "m7",
+      "paragraphId": "m7-p2",
+      "quote": "将湖头村养生文化编入游戏，好玩、好记、好传播",
+      "role": "measure",
+      "pointId": "q2-p3",
+      "trap": null,
+      "note": "文化传播：把养生文化编入桌游。"
+    },
+    {
+      "candidateId": "c-cul-2",
+      "materialId": "m7",
+      "paragraphId": "m7-p3",
+      "quote": "用年轻人的语言讲述中国传统文化",
+      "role": "measure",
+      "pointId": "q2-p3",
+      "trap": null,
+      "note": "文化传播：用年轻人语言讲传统文化。"
+    },
+    {
+      "candidateId": "c-cul-3",
+      "materialId": "m7",
+      "paragraphId": "m7-p3",
+      "quote": "湖头村也对她的设计充满期待，已经预定她的设计作为本村主打文创品",
+      "role": "effect",
+      "pointId": "q2-p3",
+      "trap": null,
+      "note": "文化传播成效：设计被预定为村主打文创品。"
+    },
+    {
+      "candidateId": "c-cul-4",
+      "materialId": "m7",
+      "paragraphId": "m7-p2",
+      "quote": "我的毕业设计是一款桌游文创品",
+      "role": "measure",
+      "pointId": "q2-p3",
+      "trap": null,
+      "note": "文化传播：桌游文创品。"
+    },
+    {
+      "candidateId": "c-cul-5",
+      "materialId": "m7",
+      "paragraphId": "m7-p6",
+      "quote": "目的是宣扬中医文化，结合当前热门的治愈性景观",
+      "role": "measure",
+      "pointId": "q2-p3",
+      "trap": null,
+      "note": "文化传播：百草园景观宣扬中医文化。"
+    },
+    {
+      "candidateId": "c-prac-1",
+      "materialId": "m7",
+      "paragraphId": "m7-p5",
+      "quote": "由村民导师、高校导师、企业导师组成的导师团来评分",
+      "role": "measure",
+      "pointId": "q2-p4",
+      "trap": null,
+      "note": "实践经验：三类导师组成导师团评分。"
+    },
+    {
+      "candidateId": "c-prac-2",
+      "materialId": "m7",
+      "paragraphId": "m7-p5",
+      "quote": "打分标准也从单独的学术探究，延伸到商业价值、方案落地等多维度考量",
+      "role": "measure",
+      "pointId": "q2-p4",
+      "trap": null,
+      "note": "实践经验：评分延伸到商业价值、方案落地。"
+    },
+    {
+      "candidateId": "c-prac-3",
+      "materialId": "m7",
+      "paragraphId": "m7-p5",
+      "quote": "更考验学生的实操能力",
+      "role": "effect",
+      "pointId": "q2-p4",
+      "trap": null,
+      "note": "实践经验：更考验实操能力。"
+    },
+    {
+      "candidateId": "c-prac-4",
+      "materialId": "m7",
+      "paragraphId": "m7-p8",
+      "quote": "我学到了书本上学不到的实践经验",
+      "role": "effect",
+      "pointId": "q2-p4",
+      "trap": null,
+      "note": "实践经验：学生学到书本外的经验。"
+    },
+    {
+      "candidateId": "c-prac-5",
+      "materialId": "m7",
+      "paragraphId": "m7-p8",
+      "quote": "看着自己的毕业设计作品落地，感到非常自豪",
+      "role": "effect",
+      "pointId": "q2-p4",
+      "trap": null,
+      "note": "实践经验：作品落地带来成就感。"
+    },
+    {
+      "candidateId": "c-need-1",
+      "materialId": "m7",
+      "paragraphId": "m7-p6",
+      "quote": "比如适老化的改造、小孩的娱乐空间等",
+      "role": "measure",
+      "pointId": "q2-p5",
+      "trap": null,
+      "note": "当地需求：适老化改造、儿童娱乐空间。"
+    },
+    {
+      "candidateId": "c-need-2",
+      "materialId": "m7",
+      "paragraphId": "m7-p6",
+      "quote": "要让他们觉得真的能够实现，而且能为村庄带来帮助",
+      "role": "meaning",
+      "pointId": "q2-p5",
+      "trap": null,
+      "note": "当地需求：设计要能落地、对村庄有帮助。"
+    },
+    {
+      "candidateId": "c-need-3",
+      "materialId": "m7",
+      "paragraphId": "m7-p8",
+      "quote": "用木栈道串联起的3个儿童游乐区域",
+      "role": "measure",
+      "pointId": "q2-p5",
+      "trap": null,
+      "note": "当地需求：童趣下畈儿童游乐区域。"
+    },
+    {
+      "candidateId": "c-need-4",
+      "materialId": "m7",
+      "paragraphId": "m7-p8",
+      "quote": "打造成儿童探索自然、科普学习的户外活动空间",
+      "role": "effect",
+      "pointId": "q2-p5",
+      "trap": null,
+      "note": "当地需求：儿童探索自然的户外空间。"
+    },
+    {
+      "candidateId": "c-need-5",
+      "materialId": "m7",
+      "paragraphId": "m7-p6",
+      "quote": "聚焦在乡村，我觉得要做到设计产品落地",
+      "role": "meaning",
+      "pointId": "q2-p5",
+      "trap": null,
+      "note": "当地需求：设计产品要落地。"
+    },
+    {
+      "candidateId": "c-cap-1",
+      "materialId": "m7",
+      "paragraphId": "m7-p7",
+      "quote": "写在乡间大地的毕业作品也吸引了商业资本的目光",
+      "role": "effect",
+      "pointId": "q2-p6",
+      "trap": null,
+      "note": "商业资本：毕业作品吸引商业资本。"
+    },
+    {
+      "candidateId": "c-cap-2",
+      "materialId": "m7",
+      "paragraphId": "m7-p7",
+      "quote": "让企业导师老褚下场抢设计",
+      "role": "effect",
+      "pointId": "q2-p6",
+      "trap": null,
+      "note": "商业资本：企业导师下场抢设计。"
+    },
+    {
+      "candidateId": "c-cap-3",
+      "materialId": "m7",
+      "paragraphId": "m7-p7",
+      "quote": "打算将这款毕业设计作品与文具产品进行结合",
+      "role": "measure",
+      "pointId": "q2-p6",
+      "trap": null,
+      "note": "商业资本：设计与文具产品结合。"
+    },
+    {
+      "candidateId": "c-cap-4",
+      "materialId": "m7",
+      "paragraphId": "m7-p7",
+      "quote": "价格从3.5元提高到12元",
+      "role": "effect",
+      "pointId": "q2-p6",
+      "trap": null,
+      "note": "商业资本：IP 植入提升产品价格。"
+    },
+    {
+      "candidateId": "c-end-1",
+      "materialId": "m7",
+      "paragraphId": "m7-p9",
+      "quote": "让教学科研工作与地方发展需求相结合",
+      "role": "meaning",
+      "pointId": "q2-p7",
+      "trap": null,
+      "note": "结尾：教学科研与地方需求结合。"
+    },
+    {
+      "candidateId": "c-end-2",
+      "materialId": "m7",
+      "paragraphId": "m7-p9",
+      "quote": "高校师生走出课堂，走向社会",
+      "role": "meaning",
+      "pointId": "q2-p7",
+      "trap": null,
+      "note": "结尾：师生走出课堂、走向社会。"
+    },
+    {
+      "candidateId": "c-end-3",
+      "materialId": "m7",
+      "paragraphId": "m7-p9",
+      "quote": "他们会发现自己的作品跟时代、社会、乡村有着紧密的联系",
+      "role": "meaning",
+      "pointId": "q2-p7",
+      "trap": null,
+      "note": "结尾：作品与时代、社会、乡村紧密联系。"
+    },
+    {
+      "candidateId": "c-end-4",
+      "materialId": "m7",
+      "paragraphId": "m7-p1",
+      "quote": "论文写在大地  设计做在乡村",
+      "role": "meaning",
+      "pointId": "q2-p7",
+      "trap": null,
+      "note": "结尾：回扣论文写在大地、设计做在乡村。"
+    },
+    {
+      "candidateId": "t-bg-1",
+      "materialId": "m7",
+      "paragraphId": "m7-p2",
+      "quote": "2月27日，东华大学视觉传达设计专业大四学生刘晓涵",
+      "role": "background",
+      "pointId": null,
+      "trap": "background",
+      "note": "学生姓名、时间、学校是背景，不是评论要点。"
+    },
+    {
+      "candidateId": "t-bg-2",
+      "materialId": "m7",
+      "paragraphId": "m7-p3",
+      "quote": "湖头村已有1700年历史，是葛洪后裔聚居村",
+      "role": "background",
+      "pointId": null,
+      "trap": "background",
+      "note": "村史背景，不是活动价值。"
+    },
+    {
+      "candidateId": "t-proc-1",
+      "materialId": "m7",
+      "paragraphId": "m7-p5",
+      "quote": "你的设计中，河边护栏的高低有没有考虑安全高度，对小孩子是不是安全？",
+      "role": "measure",
+      "pointId": null,
+      "trap": "process",
+      "note": "导师提问是现场细节，评论要写「多维评分」而不是抄对话。"
+    },
+    {
+      "candidateId": "t-data-1",
+      "materialId": "m7",
+      "paragraphId": "m7-p7",
+      "quote": "卡套植入动漫IP后，价格从3.5元提高到12元",
+      "role": "measure",
+      "pointId": null,
+      "trap": "process",
+      "note": "价格数据是例子，写「提升商业价值」即可，不要堆数字。"
+    },
+    {
+      "candidateId": "t-proc-2",
+      "materialId": "m7",
+      "paragraphId": "m7-p8",
+      "quote": "用木栈道串联起的3个儿童游乐区域",
+      "role": "measure",
+      "pointId": null,
+      "trap": "process",
+      "note": "木栈道、3 个区域是场景细节；写「儿童娱乐空间」即可。"
+    }
+  ],
+  "buckets": [
+    {
+      "bucketId": "b-format",
+      "label": "短评格式",
+      "labelSource": "derived",
+      "rationale": "格式层：自拟标题；正文先交代评论对象并表态，再分条展开，结尾总结。",
+      "candidateIds": [],
+      "order": 1,
+      "pointId": "q2-p1"
+    },
+    {
+      "bucketId": "b-overview",
+      "label": "活动概况",
+      "labelSource": "material",
+      "rationale": "开头评论对象：N 市「我在枫湖做毕设」活动，设计作品与乡村文化、产业、空间融合，大学生与村民共同推进落地。",
+      "candidateIds": [
+        "c-ov-1",
+        "c-ov-2",
+        "c-ov-3",
+        "c-ov-4",
+        "c-ov-5",
+        "c-ov-6",
+        "c-ov-7"
+      ],
+      "order": 2,
+      "pointId": "q2-p2"
+    },
+    {
+      "bucketId": "b-culture",
+      "label": "文化传播",
+      "labelSource": "derived",
+      "rationale": "文化价值：从乡村汲取灵感，用年轻人语言把传统文化与现代潮流结合，激活文化活力。",
+      "candidateIds": [
+        "c-cul-1",
+        "c-cul-2",
+        "c-cul-3",
+        "c-cul-4",
+        "c-cul-5"
+      ],
+      "order": 3,
+      "pointId": "q2-p3"
+    },
+    {
+      "bucketId": "b-practice",
+      "label": "实践经验",
+      "labelSource": "derived",
+      "rationale": "育人价值：村民/高校/企业导师团评分，标准延伸到商业价值与方案落地，考验实操能力。",
+      "candidateIds": [
+        "c-prac-1",
+        "c-prac-2",
+        "c-prac-3",
+        "c-prac-4",
+        "c-prac-5"
+      ],
+      "order": 4,
+      "pointId": "q2-p4"
+    },
+    {
+      "bucketId": "b-needs",
+      "label": "当地需求",
+      "labelSource": "derived",
+      "rationale": "社会价值：设计要落地、实用，适老化改造、儿童娱乐空间等真正帮到村民和村庄。",
+      "candidateIds": [
+        "c-need-1",
+        "c-need-2",
+        "c-need-3",
+        "c-need-4",
+        "c-need-5"
+      ],
+      "order": 5,
+      "pointId": "q2-p5"
+    },
+    {
+      "bucketId": "b-capital",
+      "label": "商业资本",
+      "labelSource": "derived",
+      "rationale": "经济价值：毕业作品吸引商业资本，企业抢设计、与产品结合，提升商业价值。",
+      "candidateIds": [
+        "c-cap-1",
+        "c-cap-2",
+        "c-cap-3",
+        "c-cap-4"
+      ],
+      "order": 6,
+      "pointId": "q2-p6"
+    },
+    {
+      "bucketId": "b-ending",
+      "label": "论文写在大地",
+      "labelSource": "material",
+      "rationale": "结尾总结：论文写在大地、设计做在乡村，让教学科研与地方发展需求结合。",
+      "candidateIds": [
+        "c-end-1",
+        "c-end-2",
+        "c-end-3",
+        "c-end-4"
+      ],
+      "order": 7,
+      "pointId": "q2-p7"
+    }
+  ],
+  "shapes": [
+    {
+      "version": "single",
+      "label": "单版本结构",
+      "structure": "标题＋开头交代评论对象并表态；主体四方面：文化传播 / 实践经验 / 当地需求 / 商业资本；结尾总结呼吁。",
+      "bucketOrder": [
+        "b-format",
+        "b-overview",
+        "b-culture",
+        "b-practice",
+        "b-needs",
+        "b-capital",
+        "b-ending"
+      ],
+      "sentencePattern": "设计与乡村共振 作品与发展同频\nN市推出的“我在枫湖做毕设”活动，将设计作品与乡村文化、产业、空间等深度融合，由大学生和村民共同推进作品的落地与转化。该活动不仅拓展了毕设的思路，提升学生实践能力，还推动了高校教学科研工作与地方发展需求紧密结合，产生了深远的文化、经济和社会价值。\n活动助力了乡村文化传播与创新发展。……\n活动增长了学生的实践经验。……\n活动满足了当地的实际需求。……\n值得欣慰的是，这次活动也吸引了商业资本的目光。……\n论文写在大地，设计做在乡村，将作品与时代、社会和乡村紧密联系，也为乡村振兴和社会发展创造了更多的机会和活力！",
+      "wordCount": 498,
+      "risk": "7 个点在 600 字内，开头概况和结尾各占一段；四个分论点容易写成活动过程报道，必须每条先给判断再举例。",
+      "bestFor": "题干要求围绕新闻报道写短评、题目自拟时；材料是单一活动案例、需要从四个价值维度评论时。"
+    }
+  ],
+  "referenceAnchors": [
+    {
+      "pointId": "q2-p1",
+      "referenceId": "q2-r1",
+      "quote": "设计与乡村共振 作品与发展同频",
+      "note": "参考自拟标题，格式点锚点。"
+    },
+    {
+      "pointId": "q2-p2",
+      "referenceId": "q2-r1",
+      "quote": "N市推出的“我在枫湖做毕设”活动，将设计作品与乡村文化、产业、空间等深度融合，由大学生和村民共同推进作品的落地与转化",
+      "note": "参考开头活动概况。"
+    },
+    {
+      "pointId": "q2-p3",
+      "referenceId": "q2-r1",
+      "quote": "活动助力了乡村文化传播与创新发展。从湖头村的桌游文创品到百草园景观设计，学生们从乡村汲取灵感，设计作品时将传统文化和现代潮流相结合，激活文化活力，宣扬传统文化",
+      "note": "参考文化传播段。"
+    },
+    {
+      "pointId": "q2-p4",
+      "referenceId": "q2-r1",
+      "quote": "活动增长了学生的实践经验。由村民、高校、企业导师作为导师团，评分标准涵盖商业价值、方案落地等，多维度考量不仅考虑到学术研究的深度，更考验学生的实操能力",
+      "note": "参考实践经验段。"
+    },
+    {
+      "pointId": "q2-p5",
+      "referenceId": "q2-r1",
+      "quote": "活动满足了当地的实际需求。学生们充分考虑村民的现实需求，设计可行性高、实用性强的作品，如对村庄进行适老化改造、为儿童打造娱乐空间等，为村民和村庄带来帮助",
+      "note": "参考当地需求段。"
+    },
+    {
+      "pointId": "q2-p6",
+      "referenceId": "q2-r1",
+      "quote": "值得欣慰的是，这次活动也吸引了商业资本的目光。通过学生们的努力，他们的设计撬动了市场，企业将设计作品进行融合利用，开发新产品，赋予其更高的商业价值",
+      "note": "参考商业资本段。"
+    },
+    {
+      "pointId": "q2-p7",
+      "referenceId": "q2-r1",
+      "quote": "论文写在大地，设计做在乡村，将作品与时代、社会和乡村紧密联系，也为乡村振兴和社会发展创造了更多的机会和活力",
+      "note": "参考结尾。"
+    }
+  ],
+  "checks": {
+    "summarySentence": "optional",
+    "leadingWordChars": [
+      4,
+      8
+    ],
+    "maxSentenceChars": 60,
+    "formRequirement": "自拟标题；开头交代评论对象并表态，主体分条展开，结尾总结；不超过600字。",
+    "waterWords": [
+      "随着",
+      "背景下",
+      "不断",
+      "进一步",
+      "加大力度",
+      "高度重视",
+      "众所周知",
+      "不难发现",
+      "综上所述",
+      "由此可见",
+      "值得注意的是"
+    ],
+    "formatChecklist": [
+      {
+        "label": "自拟标题",
+        "keywords": [
+          "乡村",
+          "设计",
+          "论文",
+          "大地"
+        ],
+        "required": true,
+        "note": "题目自拟；标题要像短评，不要写成新闻标题。"
+      },
+      {
+        "label": "评论对象与表态",
+        "keywords": [
+          "活动",
+          "N市",
+          "毕设",
+          "值得",
+          "不仅"
+        ],
+        "required": true
+      },
+      {
+        "label": "分条主体",
+        "keywords": [
+          "助力",
+          "增长",
+          "满足",
+          "吸引",
+          "一是",
+          "二是"
+        ],
+        "required": true
+      },
+      {
+        "label": "结尾总结",
+        "keywords": [
+          "论文写在大地",
+          "设计做在乡村",
+          "乡村振兴",
+          "意义"
+        ],
+        "required": true
+      }
+    ]
+  },
+  "commonTraps": [
+    "写成新闻报道或活动总结，没有评论观点和表态。",
+    "按学生/村民/企业的人物顺序写，而不是按文化、实践、需求、资本四个价值维度归并。",
+    "把湖头村 1700 年历史、葛洪后裔等背景当评论重点。",
+    "把「卡套价格从 3.5 元提高到 12 元」等数据细节当分论点。",
+    "标题写成新闻标题或公文标题，不是短评的自拟标题。"
+  ],
+  "nextQuestions": [
+    "zhejiang-a-2025/q2",
+    "zhejiang-a-2026/q2",
+    "zhejiang-a-2024/q1"
+  ]
+}

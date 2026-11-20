@@ -1,9 +1,18 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { scrollIntoViewSafe } from "@/lib/motion";
+import { parseShenlunMaterialOrdinals } from "@/lib/shenlun-audit-feedback";
 import type { ShenlunWorkbenchProjection } from "@/lib/shenlun-method-workbench";
-import type { ShenlunWorkbenchState } from "@/lib/shenlun-method-workbench-learning";
+import {
+  makeShenlunManualPickId,
+  shenlunManualQuoteMatches,
+  shenlunQuoteOverlap,
+  SHENLUN_WORKBENCH_MAX_MANUAL_PICKS,
+  SHENLUN_WORKBENCH_MAX_MANUAL_QUOTE,
+  type ShenlunWorkbenchState,
+} from "@/lib/shenlun-method-workbench-learning";
+import { shenlunWorkbenchSignalPresent } from "@/lib/shenlun-workbench-coaching";
 import type { ShenlunWorkbenchProgress } from "@/components/shenlun/use-shenlun-workbench";
 
 import {
@@ -36,6 +45,10 @@ const SIGNAL_OPTIONS = [
   { value: "quote", label: "观点" },
   { value: "symbol", label: "符号" },
 ];
+
+const ROLE_LABEL_BY_VALUE = new Map(
+  ROLE_OPTIONS.map((option) => [option.value, option.label] as const),
+);
 
 const TRAP_LABELS: Record<string, string> = {
   process: "流程/做法",
@@ -105,6 +118,57 @@ export function StageFind({
   const [filter, setFilter] = useState<Filter>("all");
   const find = state.find;
   const submitted = find.submitted;
+  const manualPicks = find.picks.filter((pick) => pick.manual);
+  const paragraphOptions = useMemo(
+    () =>
+      projection.question.materials.flatMap((material) =>
+        material.paragraphs.map((paragraph, index) => ({
+          materialId: material.materialId,
+          materialLabel: material.label,
+          paragraphId: paragraph.paragraphId,
+          paragraphIndex: index + 1,
+          text: paragraph.text,
+        })),
+      ),
+    [projection.question.materials],
+  );
+  const [manualParagraphId, setManualParagraphId] = useState(
+    paragraphOptions[0]?.paragraphId ?? "",
+  );
+  const [manualQuote, setManualQuote] = useState("");
+  const [manualError, setManualError] = useState<string | null>(null);
+  const [candidatePanelOpen, setCandidatePanelOpen] = useState(
+    manualPicks.length > 0 || submitted,
+  );
+  useEffect(() => {
+    if (manualPicks.length > 0 || submitted) setCandidatePanelOpen(true);
+  }, [manualPicks.length, submitted]);
+  const candidateById = useMemo(
+    () =>
+      new Map(
+        projection.model.candidates.map((candidate) => [
+          candidate.candidateId,
+          candidate,
+        ]),
+      ),
+    [projection.model.candidates],
+  );
+  const scopeOrdinals = useMemo(
+    () => parseShenlunMaterialOrdinals(state.audit.fields.scope),
+    [state.audit.fields.scope],
+  );
+  const scopeActive = scopeOrdinals.size > 0;
+  const scopeMaterialIds = useMemo(
+    () =>
+      new Set(
+        projection.question.materials
+          .filter((material) => scopeOrdinals.has(material.ordinal))
+          .map((material) => material.materialId),
+      ),
+    [projection.question.materials, scopeOrdinals],
+  );
+  const isOutOfScope = (materialId: string): boolean =>
+    scopeActive && !scopeMaterialIds.has(materialId);
   const pickByCandidate = useMemo(
     () => new Map(find.picks.map((pick) => [pick.candidateId, pick])),
     [find.picks],
@@ -177,6 +241,34 @@ export function StageFind({
   ).length;
   const excludedCount = traps.length - falsePositiveCount;
 
+  const manualComparisons = manualPicks.map((pick) => {
+    const quote = pick.manual?.quote ?? "";
+    const matched =
+      positives.find(
+        (candidate) => shenlunQuoteOverlap(quote, candidate.quote) >= 0.6,
+      ) ?? null;
+    return { pick, matched };
+  });
+  const manualHitCount = manualComparisons.filter(
+    (item) => item.matched !== null,
+  ).length;
+  const manualMissCount = manualPicks.length - manualHitCount;
+  const roleMismatches = find.picks.flatMap((pick) => {
+    if (pick.manual || !pick.role) return [];
+    const candidate = candidateById.get(pick.candidateId);
+    if (!candidate || !candidate.role || candidate.role === pick.role) return [];
+    return [{ pick, candidate }];
+  });
+  const unlabeledPicks = find.picks.filter(
+    (pick) => !pick.manual && !pick.role,
+  ).length;
+  const signalMisses = find.picks.filter((pick) => {
+    if (!pick.signal) return false;
+    const candidate = candidateById.get(pick.candidateId);
+    const text = pick.manual?.quote ?? candidate?.quote ?? "";
+    return text.length > 0 && !shenlunWorkbenchSignalPresent(pick.signal, text);
+  }).length;
+
   const togglePick = (candidateId: string): void => {
     progress.update((current) => {
       const exists = current.find.picks.some(
@@ -236,6 +328,85 @@ export function StageFind({
     }));
   };
 
+  const addManualPick = (): void => {
+    const paragraph = paragraphOptions.find(
+      (option) => option.paragraphId === manualParagraphId,
+    );
+    const quote = manualQuote.trim();
+    if (!paragraph) {
+      setManualError("先选一个段落。");
+      return;
+    }
+    if (quote.length === 0) {
+      setManualError("先贴一句材料原句。");
+      return;
+    }
+    if (quote.length > SHENLUN_WORKBENCH_MAX_MANUAL_QUOTE) {
+      setManualError(
+        `自选原句最多 ${SHENLUN_WORKBENCH_MAX_MANUAL_QUOTE} 字；只贴最关键的一句。`,
+      );
+      return;
+    }
+    if (!shenlunManualQuoteMatches(paragraph.text, quote)) {
+      setManualError("这句不在该段原文中；请复制材料原句。");
+      return;
+    }
+    if (manualPicks.length >= SHENLUN_WORKBENCH_MAX_MANUAL_PICKS) {
+      setManualError(
+        `自选要点最多 ${SHENLUN_WORKBENCH_MAX_MANUAL_PICKS} 条；先整理已有自选。`,
+      );
+      return;
+    }
+    const candidateId = makeShenlunManualPickId(
+      paragraph.paragraphId,
+      quote,
+    );
+    if (find.picks.some((pick) => pick.candidateId === candidateId)) {
+      setManualError("这条已经在你的找点里。");
+      return;
+    }
+    progress.update((current) => ({
+      ...current,
+      find: {
+        ...current.find,
+        picks: [
+          ...current.find.picks,
+          {
+            pickId: `pick-${Date.now()}-${candidateId}`,
+            candidateId,
+            role: "",
+            signal: "",
+            createdAt: Date.now(),
+            manual: { paragraphId: paragraph.paragraphId, quote },
+          },
+        ],
+      },
+    }));
+    setManualQuote("");
+    setManualError(null);
+  };
+
+  const removeManualPick = (candidateId: string): void => {
+    progress.update((current) => ({
+      ...current,
+      find: {
+        ...current.find,
+        picks: current.find.picks.filter(
+          (pick) => pick.candidateId !== candidateId,
+        ),
+      },
+      group: {
+        ...current.group,
+        buckets: current.group.buckets.map((bucket) => ({
+          ...bucket,
+          candidateIds: bucket.candidateIds.filter(
+            (id) => id !== candidateId,
+          ),
+        })),
+      },
+    }));
+  };
+
   const revealHint = (level: 1 | 2): void => {
     progress.update((current) => ({
       ...current,
@@ -265,7 +436,7 @@ export function StageFind({
       <WorkbenchSectionTitle
         eyebrow="第 2 步 · 找点"
         title={copy.title}
-        description="候选句都来自本题真实材料。先自己选，提交后才显示命中、可选证据和陷阱。"
+        description="先从材料里自己找 1–3 句，再看候选句做第二遍核对。提交后才显示命中、可选证据和陷阱。"
         aside={
           <WorkbenchBadge tone={submitted ? "positive" : "line"}>
             已选 {find.picks.length} 条
@@ -304,6 +475,164 @@ export function StageFind({
           ) : null}
         </div>
       ) : null}
+
+      <WorkbenchInner className="mt-3">
+        <div className="flex flex-wrap items-baseline justify-between gap-1.5">
+          <p className="text-xs font-medium text-ink">我的找点（先自己找）</p>
+          <span className="text-2xs text-subtle num">
+            自选 {manualPicks.length} 条 · 上限{" "}
+            {SHENLUN_WORKBENCH_MAX_MANUAL_PICKS}
+          </span>
+        </div>
+        <p className="mt-1 text-2xs leading-4 text-subtle">
+          先读材料，把 1–3 句你认为的要点原句贴进来；候选句是第二遍核对，不是唯一入口。
+        </p>
+        {state.audit.fields.scope.trim().length === 0 ? (
+          <p className="mt-1 text-2xs leading-4 text-subtle">
+            第 1 步没填材料范围；
+            <button
+              type="button"
+              onClick={() => progress.setStage("audit")}
+              className="ml-1 underline decoration-line underline-offset-2 hover:text-accent"
+            >
+              回审题补一句
+            </button>
+            ，才能核对「范围外」。
+          </p>
+        ) : (
+          <p className="mt-1 text-2xs leading-4 text-subtle">
+            你在第 1 步锁定：{state.audit.fields.scope}
+            {scopeActive ? "" : "（没识别出资料序号，暂不核对范围）"}
+          </p>
+        )}
+
+        <div className="mt-2 grid gap-1.5 sm:grid-cols-[minmax(0,1fr)_auto]">
+          <select
+            aria-label="自选要点所在段落"
+            value={manualParagraphId}
+            onChange={(event) => setManualParagraphId(event.target.value)}
+            className="min-h-8 w-full rounded-md border border-line bg-surface px-1.5 text-2xs text-ink focus:border-accent/60"
+          >
+            {projection.question.materials.map((material) => (
+              <optgroup key={material.materialId} label={material.label}>
+                {material.paragraphs.map((paragraph, index) => (
+                  <option
+                    key={paragraph.paragraphId}
+                    value={paragraph.paragraphId}
+                  >
+                    第 {index + 1} 段 · {paragraph.text.slice(0, 18)}…
+                  </option>
+                ))}
+              </optgroup>
+            ))}
+          </select>
+          <WorkbenchButton
+            variant="secondary"
+            onClick={addManualPick}
+            data-workbench-action="add-manual-pick"
+          >
+            加入我的找点
+          </WorkbenchButton>
+        </div>
+        <textarea
+          value={manualQuote}
+          onChange={(event) => {
+            setManualQuote(event.target.value);
+            setManualError(null);
+          }}
+          rows={2}
+          placeholder="粘贴材料原句；必须是该段连续原文。"
+          className="mt-1.5 w-full resize-y rounded-lg border border-line bg-surface px-2.5 py-2 text-[13px] leading-6 text-ink placeholder:text-subtle focus:border-accent/60"
+        />
+        {manualError ? (
+          <p
+            className="mt-1 text-2xs leading-4 text-negative"
+            data-workbench-manual-error
+          >
+            {manualError}
+          </p>
+        ) : null}
+        {manualPicks.length > 0 ? (
+          <div className="mt-2 space-y-1.5">
+            {manualPicks.map((pick) => {
+              const paragraph = paragraphOptions.find(
+                (option) => option.paragraphId === pick.manual?.paragraphId,
+              );
+              const outOfScope = paragraph
+                ? isOutOfScope(paragraph.materialId)
+                : false;
+              return (
+                <div
+                  key={pick.candidateId}
+                  data-workbench-manual-pick={pick.candidateId}
+                  className={`rounded-md border px-2 py-1.5 ${
+                    outOfScope
+                      ? "border-warning/40 bg-warning/5"
+                      : "border-line bg-surface"
+                  }`}
+                >
+                  <div className="flex flex-wrap items-start justify-between gap-1.5">
+                    <p className="min-w-0 flex-1 text-xs leading-5 text-ink">
+                      {pick.manual?.quote}
+                    </p>
+                    <button
+                      type="button"
+                      onClick={() => removeManualPick(pick.candidateId)}
+                      className="text-2xs text-subtle underline decoration-line underline-offset-2 hover:text-negative"
+                    >
+                      移除
+                    </button>
+                  </div>
+                  <div className="mt-0.5 flex flex-wrap items-center gap-1.5 text-2xs text-subtle">
+                    <span>
+                      {paragraph
+                        ? `${paragraph.materialLabel} · 第 ${paragraph.paragraphIndex} 段`
+                        : "段落未知"}
+                    </span>
+                    {outOfScope ? (
+                      <WorkbenchBadge tone="warning">范围外</WorkbenchBadge>
+                    ) : null}
+                  </div>
+                  <div className="mt-1 flex flex-wrap gap-1.5">
+                    <select
+                      aria-label="自选要点角色"
+                      value={pick.role}
+                      onChange={(event) =>
+                        setPickField(pick.candidateId, {
+                          role: event.target.value,
+                        })
+                      }
+                      className="min-h-8 rounded-md border border-line bg-surface px-1.5 text-2xs text-ink focus:border-accent/60"
+                    >
+                      {ROLE_OPTIONS.map((option) => (
+                        <option key={option.value} value={option.value}>
+                          {option.label}
+                        </option>
+                      ))}
+                    </select>
+                    <select
+                      aria-label="自选要点信号词"
+                      value={pick.signal}
+                      onChange={(event) =>
+                        setPickField(pick.candidateId, {
+                          signal: event.target.value,
+                        })
+                      }
+                      className="min-h-8 rounded-md border border-line bg-surface px-1.5 text-2xs text-ink focus:border-accent/60"
+                    >
+                      {SIGNAL_OPTIONS.map((option) => (
+                        <option key={option.value} value={option.value}>
+                          {option.label}
+                        </option>
+                      ))}
+                    </select>
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+        ) : null}
+      </WorkbenchInner>
 
       <div className="mt-3 flex flex-wrap items-center justify-between gap-2">
         <div className="flex flex-wrap gap-1">
@@ -362,13 +691,75 @@ export function StageFind({
               </span>
             ) : null}
           </p>
+          {manualPicks.length > 0 ? (
+            <p
+              className="mt-1 text-xs leading-5 text-muted"
+              data-workbench-manual-feedback
+            >
+              自选 {manualPicks.length} 条：命中候选{" "}
+              <span className="num text-positive">{manualHitCount}</span> 条
+              {manualMissCount > 0 ? (
+                <>
+                  {" "}
+                  · 模型未收录{" "}
+                  <span className="num text-warning">{manualMissCount}</span> 条
+                </>
+              ) : null}
+            </p>
+          ) : null}
+          {manualMissCount > 0 ? (
+            <p className="mt-1 text-2xs leading-4 text-subtle">
+              模型未收录：
+              {manualComparisons
+                .filter((item) => !item.matched)
+                .slice(0, 3)
+                .map(
+                  (item) =>
+                    `「${(item.pick.manual?.quote ?? "").slice(0, 18)}…」`,
+                )
+                .join("、")}
+              。这些句可以写进答案，但不参与参考骨架对照。
+            </p>
+          ) : null}
+          {roleMismatches.length > 0 ? (
+            <p className="mt-1 text-2xs leading-4 text-warning">
+              角色标错 {roleMismatches.length} 条：
+              {roleMismatches
+                .slice(0, 3)
+                .map(
+                  ({ pick, candidate }) =>
+                    `你标「${ROLE_LABEL_BY_VALUE.get(pick.role) ?? pick.role}」，参考「${ROLE_LABEL_BY_VALUE.get(candidate.role) ?? candidate.role}」`,
+                )
+                .join("；")}
+            </p>
+          ) : null}
+          {unlabeledPicks > 0 ? (
+            <p className="mt-1 text-2xs text-subtle">
+              还有 {unlabeledPicks} 条候选没标角色；角色只用于复盘对照，不影响提交。
+            </p>
+          ) : null}
+          {signalMisses > 0 ? (
+            <p className="mt-1 text-2xs text-subtle">
+              有 {signalMisses} 条没在句子里看到你标的信号词类型（提示，不是错误）。
+            </p>
+          ) : null}
           <p className="mt-1 text-2xs text-subtle">
             这不是得分，只统计找点动作；下一步要把选中的点归并成组。
           </p>
         </WorkbenchInner>
       ) : null}
 
-      <div className="mt-3 max-h-[68vh] space-y-2 overflow-y-auto pr-1">
+      <details
+        open={candidatePanelOpen}
+        onToggle={(event) => setCandidatePanelOpen(event.currentTarget.open)}
+        className="mt-3 rounded-lg border border-line bg-surface-2"
+        data-workbench-candidate-panel
+      >
+        <summary className="cursor-pointer select-none px-3 py-2 text-xs font-medium text-muted hover:text-ink">
+          对照候选句（{candidates.length}）· 模型已切好，第二遍核对用
+        </summary>
+        <div className="border-t border-line p-2">
+          <div className="max-h-[68vh] space-y-2 overflow-y-auto pr-1">
         {filtered.map((candidate) => {
           const pick = pickByCandidate.get(candidate.candidateId);
           const selected = pick !== undefined;
@@ -409,6 +800,9 @@ export function StageFind({
                   {(paragraphOrder.get(candidate.paragraphId) ?? 0) + 1} 段
                 </button>
                 <div className="flex flex-wrap items-center gap-1">
+                  {isOutOfScope(candidate.materialId) ? (
+                    <WorkbenchBadge tone="warning">范围外</WorkbenchBadge>
+                  ) : null}
                   {feedback ? (
                     <WorkbenchBadge tone={feedback.tone}>
                       {feedback.label}
@@ -481,7 +875,9 @@ export function StageFind({
             </div>
           );
         })}
-      </div>
+          </div>
+        </div>
+      </details>
 
       {submitted ? (
         <details className="mt-3 rounded-lg border border-line bg-surface-2 px-3 py-2">

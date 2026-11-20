@@ -1,0 +1,658 @@
+{
+  "schemaVersion": 1,
+  "methodVersion": "2026-11-20.2",
+  "questionKey": "zhejiang-a-2021/q1",
+  "questionType": "归纳概括",
+  "audit": {
+    "chunks": [
+      {
+        "text": "根据资料6",
+        "role": "scope",
+        "note": "材料范围锁定为资料 6，只读这一份，不要读同卷其他题的材料。"
+      },
+      {
+        "text": "，简要",
+        "role": "requirement",
+        "note": "「简要」要求压缩，不展开分析；一条只留做法关键词。"
+      },
+      {
+        "text": "归纳",
+        "role": "verb",
+        "note": "动词定题型：归纳概括；从材料里提取做法，不做评价。"
+      },
+      {
+        "text": "浙江产业创新服务综合体建设的主要做法",
+        "role": "noun",
+        "note": "作答对象是「浙江产业创新服务综合体建设的主要做法」，不是成效、意义或问题。"
+      },
+      {
+        "text": "。（20分）",
+        "role": "score",
+        "note": "20 分、不超过 250 字；按 6 个采分点准备，总括点可写可不写。"
+      }
+    ],
+    "expected": {
+      "questionType": "归纳概括",
+      "object": "浙江产业创新服务综合体建设的主要做法",
+      "scopeMaterialIds": [
+        "m6"
+      ],
+      "answerForm": "bullets",
+      "sentenceRange": [
+        3,
+        6
+      ],
+      "pointCountRange": [
+        5,
+        6
+      ]
+    },
+    "traps": [
+      "把「八八战略」、领导讲话等背景当做法。",
+      "把 200 家、5000 万元等数据当要点，只抄数字不写做法。",
+      "把诸暨珍珠、乐清电气、钱塘医药等案例整段抄成故事。",
+      "只写「加强组织领导」等概括词，没有具体做法。",
+      "为了写总括句挤掉后面的做法；本题总括点不是硬性要求。"
+    ]
+  },
+  "candidates": [
+    {
+      "candidateId": "c-sum-1",
+      "materialId": "m6",
+      "paragraphId": "m6-p2",
+      "quote": "集聚科技、人才、金融、数据等资源要素的新型创新载体",
+      "role": "meaning",
+      "pointId": "q1-p1",
+      "trap": null,
+      "note": "总括：综合体是集聚资源要素的新型创新载体。"
+    },
+    {
+      "candidateId": "c-sum-2",
+      "materialId": "m6",
+      "paragraphId": "m6-p2",
+      "quote": "由政府引导，企业、高校院所及专业机构等共同参与",
+      "role": "measure",
+      "pointId": "q1-p1",
+      "trap": null,
+      "note": "总括：政府引导、多方共同参与。"
+    },
+    {
+      "candidateId": "c-sum-3",
+      "materialId": "m6",
+      "paragraphId": "m6-p2",
+      "quote": "面向特定块状经济、现代产业集群",
+      "role": "meaning",
+      "pointId": "q1-p1",
+      "trap": null,
+      "note": "总括：面向块状经济和现代产业集群。"
+    },
+    {
+      "candidateId": "c-sum-4",
+      "materialId": "m6",
+      "paragraphId": "m6-p1",
+      "quote": "创新平台建设迭代升级的新形态",
+      "role": "meaning",
+      "pointId": "q1-p1",
+      "trap": null,
+      "note": "总括：综合体是创新平台迭代升级的新形态。"
+    },
+    {
+      "candidateId": "c-org-1",
+      "materialId": "m6",
+      "paragraphId": "m6-p3",
+      "quote": "科技、发改、经信、财政等部门协同推进",
+      "role": "measure",
+      "pointId": "q1-p2",
+      "trap": null,
+      "note": "组织领导：多部门协同推进。"
+    },
+    {
+      "candidateId": "c-org-2",
+      "materialId": "m6",
+      "paragraphId": "m6-p3",
+      "quote": "有效整合孤立、分散的科技创新公共服务资源",
+      "role": "effect",
+      "pointId": "q1-p2",
+      "trap": null,
+      "note": "组织领导：整合孤立分散的创新资源。"
+    },
+    {
+      "candidateId": "c-org-3",
+      "materialId": "m6",
+      "paragraphId": "m6-p3",
+      "quote": "省里制订出台了《浙江省产业创新服务综合体建设行动计划（2017-2020年）》",
+      "role": "measure",
+      "pointId": "q1-p2",
+      "trap": null,
+      "note": "组织领导：省级出台行动计划。"
+    },
+    {
+      "candidateId": "c-org-4",
+      "materialId": "m6",
+      "paragraphId": "m6-p3",
+      "quote": "给予综合体最高每年5000万元、连续3年财政资金支持",
+      "role": "measure",
+      "pointId": "q1-p2",
+      "trap": null,
+      "note": "组织领导：财政资金支持。"
+    },
+    {
+      "candidateId": "c-org-5",
+      "materialId": "m6",
+      "paragraphId": "m6-p3",
+      "quote": "各地也纷纷出台配套政策",
+      "role": "measure",
+      "pointId": "q1-p2",
+      "trap": null,
+      "note": "组织领导：各地出台配套政策。"
+    },
+    {
+      "candidateId": "c-org-6",
+      "materialId": "m6",
+      "paragraphId": "m6-p3",
+      "quote": "形成强大工作合力",
+      "role": "effect",
+      "pointId": "q1-p2",
+      "trap": null,
+      "note": "组织领导：形成工作合力。"
+    },
+    {
+      "candidateId": "c-mkt-1",
+      "materialId": "m6",
+      "paragraphId": "m6-p3",
+      "quote": "综合体营运主体大多注册了实体公司，实行市场化运作",
+      "role": "measure",
+      "pointId": "q1-p3",
+      "trap": null,
+      "note": "市场化：注册实体公司、市场化运作。"
+    },
+    {
+      "candidateId": "c-mkt-2",
+      "materialId": "m6",
+      "paragraphId": "m6-p3",
+      "quote": "凭“真本事”立足",
+      "role": "meaning",
+      "pointId": "q1-p3",
+      "trap": null,
+      "note": "市场化：凭真本事立足。"
+    },
+    {
+      "candidateId": "c-mkt-3",
+      "materialId": "m6",
+      "paragraphId": "m6-p3",
+      "quote": "实行“亩均论英雄”和服务排名为主的考核制度",
+      "role": "measure",
+      "pointId": "q1-p3",
+      "trap": null,
+      "note": "市场化：亩均论英雄、服务排名考核。"
+    },
+    {
+      "candidateId": "c-mkt-4",
+      "materialId": "m6",
+      "paragraphId": "m6-p3",
+      "quote": "建立有进有出的动态管理机制",
+      "role": "measure",
+      "pointId": "q1-p3",
+      "trap": null,
+      "note": "市场化：有进有出的动态管理。"
+    },
+    {
+      "candidateId": "c-mkt-5",
+      "materialId": "m6",
+      "paragraphId": "m6-p3",
+      "quote": "实现“充分竞争、优胜劣汰”",
+      "role": "effect",
+      "pointId": "q1-p3",
+      "trap": null,
+      "note": "市场化：充分竞争、优胜劣汰。"
+    },
+    {
+      "candidateId": "c-mkt-6",
+      "materialId": "m6",
+      "paragraphId": "m6-p3",
+      "quote": "激发了成长活力",
+      "role": "effect",
+      "pointId": "q1-p3",
+      "trap": null,
+      "note": "市场化：激发成长活力。"
+    },
+    {
+      "candidateId": "c-ind-1",
+      "materialId": "m6",
+      "paragraphId": "m6-p4",
+      "quote": "着眼于补齐产业链、做强产业链、优化产业链",
+      "role": "measure",
+      "pointId": "q1-p4",
+      "trap": null,
+      "note": "聚焦产业：补齐、做强、优化产业链。"
+    },
+    {
+      "candidateId": "c-ind-2",
+      "materialId": "m6",
+      "paragraphId": "m6-p4",
+      "quote": "产业培育的重点在哪里，综合体建设就跟进到哪里",
+      "role": "meaning",
+      "pointId": "q1-p4",
+      "trap": null,
+      "note": "聚焦产业：跟紧产业培育重点。"
+    },
+    {
+      "candidateId": "c-ind-3",
+      "materialId": "m6",
+      "paragraphId": "m6-p4",
+      "quote": "地方优势产业、特色产业、主导产业裂变发展的“反应堆”",
+      "role": "meaning",
+      "pointId": "q1-p4",
+      "trap": null,
+      "note": "聚焦产业：做地方优势/特色/主导产业的反应堆。"
+    },
+    {
+      "candidateId": "c-ind-4",
+      "materialId": "m6",
+      "paragraphId": "m6-p4",
+      "quote": "针对珍珠企业在养殖生态化、定制个性化、销售网络化等方面的短板",
+      "role": "problem",
+      "pointId": "q1-p4",
+      "trap": null,
+      "note": "聚焦产业：针对地方产业短板。"
+    },
+    {
+      "candidateId": "c-ind-5",
+      "materialId": "m6",
+      "paragraphId": "m6-p4",
+      "quote": "加强与科研院所合作",
+      "role": "measure",
+      "pointId": "q1-p4",
+      "trap": null,
+      "note": "聚焦产业：与科研院所合作。"
+    },
+    {
+      "candidateId": "c-ind-6",
+      "materialId": "m6",
+      "paragraphId": "m6-p4",
+      "quote": "大大增强了诸暨珍珠在国内国际的潮流引领力、行业影响力和市场竞争力",
+      "role": "effect",
+      "pointId": "q1-p4",
+      "trap": null,
+      "note": "聚焦产业：增强地方产业竞争力。"
+    },
+    {
+      "candidateId": "c-eco-1",
+      "materialId": "m6",
+      "paragraphId": "m6-p5",
+      "quote": "集聚整合产业创新要素",
+      "role": "measure",
+      "pointId": "q1-p5",
+      "trap": null,
+      "note": "创新生态：集聚整合创新要素。"
+    },
+    {
+      "candidateId": "c-eco-2",
+      "materialId": "m6",
+      "paragraphId": "m6-p5",
+      "quote": "促进政府、企业、高校院所、金融和中介机构紧密合作",
+      "role": "measure",
+      "pointId": "q1-p5",
+      "trap": null,
+      "note": "创新生态：促进多方紧密合作。"
+    },
+    {
+      "candidateId": "c-eco-3",
+      "materialId": "m6",
+      "paragraphId": "m6-p5",
+      "quote": "形成联合开发、优势互补、成果共享、风险共担的创新创业生态系统",
+      "role": "effect",
+      "pointId": "q1-p5",
+      "trap": null,
+      "note": "创新生态：形成联合开发、成果共享、风险共担的生态。"
+    },
+    {
+      "candidateId": "c-eco-4",
+      "materialId": "m6",
+      "paragraphId": "m6-p5",
+      "quote": "为培育世界级先进电气产业集群提供强力支撑",
+      "role": "effect",
+      "pointId": "q1-p5",
+      "trap": null,
+      "note": "创新生态：支撑世界级产业集群。"
+    },
+    {
+      "candidateId": "c-eco-5",
+      "materialId": "m6",
+      "paragraphId": "m6-p5",
+      "quote": "推进人才链、创新链、生态链、服务链、金融链、产业链“六链”融合",
+      "role": "measure",
+      "pointId": "q1-p5",
+      "trap": null,
+      "note": "创新生态：六链融合。"
+    },
+    {
+      "candidateId": "c-eco-6",
+      "materialId": "m6",
+      "paragraphId": "m6-p5",
+      "quote": "打造“产学研用金、才政介美云”十联动的创业创新生态系统",
+      "role": "effect",
+      "pointId": "q1-p5",
+      "trap": null,
+      "note": "创新生态：十联动生态。"
+    },
+    {
+      "candidateId": "c-env-1",
+      "materialId": "m6",
+      "paragraphId": "m6-p6",
+      "quote": "运用数字赋能、改革破题、创新制胜的手段",
+      "role": "measure",
+      "pointId": "q1-p6",
+      "trap": null,
+      "note": "营商环境：数字赋能、改革破题。"
+    },
+    {
+      "candidateId": "c-env-2",
+      "materialId": "m6",
+      "paragraphId": "m6-p6",
+      "quote": "提升公共服务的及时性、精准性、专业性",
+      "role": "effect",
+      "pointId": "q1-p6",
+      "trap": null,
+      "note": "营商环境：提升公共服务三性。"
+    },
+    {
+      "candidateId": "c-env-3",
+      "materialId": "m6",
+      "paragraphId": "m6-p6",
+      "quote": "构建亲清新型政商关系",
+      "role": "measure",
+      "pointId": "q1-p6",
+      "trap": null,
+      "note": "营商环境：构建亲清政商关系。"
+    },
+    {
+      "candidateId": "c-env-4",
+      "materialId": "m6",
+      "paragraphId": "m6-p6",
+      "quote": "打造最优营商环境",
+      "role": "effect",
+      "pointId": "q1-p6",
+      "trap": null,
+      "note": "营商环境：打造最优营商环境。"
+    },
+    {
+      "candidateId": "c-env-5",
+      "materialId": "m6",
+      "paragraphId": "m6-p6",
+      "quote": "构建从源头到末端、从共性到个性的全链条服务体系",
+      "role": "measure",
+      "pointId": "q1-p6",
+      "trap": null,
+      "note": "营商环境：全链条服务体系。"
+    },
+    {
+      "candidateId": "c-env-6",
+      "materialId": "m6",
+      "paragraphId": "m6-p6",
+      "quote": "设立企业一站式服务窗口",
+      "role": "measure",
+      "pointId": "q1-p6",
+      "trap": null,
+      "note": "营商环境：一站式服务窗口。"
+    },
+    {
+      "candidateId": "c-env-7",
+      "materialId": "m6",
+      "paragraphId": "m6-p6",
+      "quote": "第一时间满足企业在专利申报、产品推介、质量检测、消费维权等方面的个性化需求",
+      "role": "effect",
+      "pointId": "q1-p6",
+      "trap": null,
+      "note": "营商环境：及时满足个性化需求。"
+    },
+    {
+      "candidateId": "t-bg-1",
+      "materialId": "m6",
+      "paragraphId": "m6-p1",
+      "quote": "2006年3月20日，时任浙江省委书记习近平在全省自主创新大会上指出",
+      "role": "background",
+      "pointId": null,
+      "trap": "background",
+      "note": "领导讲话时间是背景，不是做法。"
+    },
+    {
+      "candidateId": "t-bg-2",
+      "materialId": "m6",
+      "paragraphId": "m6-p1",
+      "quote": "“八八战略”是引领浙江发展的总纲",
+      "role": "background",
+      "pointId": null,
+      "trap": "background",
+      "note": "八八战略是总纲背景，不是具体做法。"
+    },
+    {
+      "candidateId": "t-data-1",
+      "materialId": "m6",
+      "paragraphId": "m6-p2",
+      "quote": "全省已创建培育超过200家省、市、县三级产业创新服务综合体",
+      "role": "measure",
+      "pointId": null,
+      "trap": "process",
+      "note": "200 家是成果数据，不是做法；写做法时不要堆数量。"
+    },
+    {
+      "candidateId": "t-case-1",
+      "materialId": "m6",
+      "paragraphId": "m6-p4",
+      "quote": "浙江诸暨的珍珠产业闻名遐迩",
+      "role": "background",
+      "pointId": null,
+      "trap": "process",
+      "note": "诸暨珍珠是案例展开，不能替代「聚焦优势产业」的概括。"
+    },
+    {
+      "candidateId": "t-case-2",
+      "materialId": "m6",
+      "paragraphId": "m6-p4",
+      "quote": "珍珠粉3D打印",
+      "role": "measure",
+      "pointId": null,
+      "trap": "process",
+      "note": "3D 打印是具体技术细节，不是做法层面的要点。"
+    },
+    {
+      "candidateId": "t-case-3",
+      "materialId": "m6",
+      "paragraphId": "m6-p5",
+      "quote": "温州乐清聚焦千亿级电气产业",
+      "role": "measure",
+      "pointId": null,
+      "trap": "process",
+      "note": "乐清电气是案例，写「聚焦优势产业/创新生态」即可，不必单列。"
+    }
+  ],
+  "buckets": [
+    {
+      "bucketId": "b-summary",
+      "label": "整合资源",
+      "labelSource": "derived",
+      "rationale": "总括层：综合体整合科技、人才、金融、数据等资源，服务产业发展；参考没有单列总括句，本桶只作可选收束，不因未写判遗漏。",
+      "candidateIds": [
+        "c-sum-1",
+        "c-sum-2",
+        "c-sum-3",
+        "c-sum-4"
+      ],
+      "order": 1,
+      "pointId": "q1-p1"
+    },
+    {
+      "bucketId": "b-org",
+      "label": "组织领导",
+      "labelSource": "material",
+      "rationale": "党委政府领导、多部门协同、出台政策、财政支持，形成工作合力。",
+      "candidateIds": [
+        "c-org-1",
+        "c-org-2",
+        "c-org-3",
+        "c-org-4",
+        "c-org-5",
+        "c-org-6"
+      ],
+      "order": 2,
+      "pointId": "q1-p2"
+    },
+    {
+      "bucketId": "b-market",
+      "label": "市场运作",
+      "labelSource": "material",
+      "rationale": "注册实体公司、市场化运作；亩均论英雄、服务排名考核、有进有出的动态管理。",
+      "candidateIds": [
+        "c-mkt-1",
+        "c-mkt-2",
+        "c-mkt-3",
+        "c-mkt-4",
+        "c-mkt-5",
+        "c-mkt-6"
+      ],
+      "order": 3,
+      "pointId": "q1-p3"
+    },
+    {
+      "bucketId": "b-industry",
+      "label": "聚焦产业",
+      "labelSource": "material",
+      "rationale": "补齐、做强、优化产业链，跟紧产业培育重点，做地方优势/特色/主导产业的反应堆。",
+      "candidateIds": [
+        "c-ind-1",
+        "c-ind-2",
+        "c-ind-3",
+        "c-ind-4",
+        "c-ind-5",
+        "c-ind-6"
+      ],
+      "order": 4,
+      "pointId": "q1-p4"
+    },
+    {
+      "bucketId": "b-eco",
+      "label": "创新生态",
+      "labelSource": "material",
+      "rationale": "集聚创新要素，促进政府、企业、高校、金融、中介合作，形成联合开发、成果共享、风险共担的生态。",
+      "candidateIds": [
+        "c-eco-1",
+        "c-eco-2",
+        "c-eco-3",
+        "c-eco-4",
+        "c-eco-5",
+        "c-eco-6"
+      ],
+      "order": 5,
+      "pointId": "q1-p5"
+    },
+    {
+      "bucketId": "b-env",
+      "label": "营商环境",
+      "labelSource": "material",
+      "rationale": "数字赋能、改革破题，构建全链条服务体系，设一站式窗口，满足个性化需求。",
+      "candidateIds": [
+        "c-env-1",
+        "c-env-2",
+        "c-env-3",
+        "c-env-4",
+        "c-env-5",
+        "c-env-6",
+        "c-env-7"
+      ],
+      "order": 6,
+      "pointId": "q1-p6"
+    }
+  ],
+  "shapes": [
+    {
+      "version": "single",
+      "label": "单版本结构",
+      "structure": "按五个做法分条：加强组织领导 / 市场化运作 / 聚焦优势产业 / 打造创新生态体系 / 优化营商环境；每条「概括词＋具体做法」，总括句可写可不写。",
+      "bucketOrder": [
+        "b-org",
+        "b-market",
+        "b-industry",
+        "b-eco",
+        "b-env",
+        "b-summary"
+      ],
+      "sentencePattern": "1.加强组织领导。党委政府领导，多部门协同推进，整合科技创新服务资源；出台配套政策，给予财政支持。2.进行市场化运作。注册实体公司，建立综合考核制度，进行动态管理，激发竞争活力。3.聚焦优势产业。补齐、做强、优化产业链；聚焦发展核心，培育地方优势、特色和主导产业。4.打造创新生态体系。集聚整合创新要素，促进多方合作，形成联合开发、优势互补、成果共享、风险共担的生态系统。5.优化营商环境。运用科技手段，提升多部门协同服务能力，构建全链条服务体系；设立一站式服务窗口，提供标准化公共服务，及时满足个性化需求。",
+      "wordCount": 254,
+      "risk": "参考 254 字略超 250；六个点里总括点没有独立参考句，为了写总括容易挤掉后面五条做法。",
+      "bestFor": "题干问「主要做法」、材料按做法维度展开时；总括点只作可选收束，不强求。"
+    }
+  ],
+  "referenceAnchors": [
+    {
+      "pointId": "q1-p1",
+      "referenceId": "q1-r1",
+      "quote": "1.加强组织领导",
+      "note": "参考没有单列总括句；用第一条开头兜底，总括点仅作教学提示。"
+    },
+    {
+      "pointId": "q1-p2",
+      "referenceId": "q1-r1",
+      "quote": "1.加强组织领导。党委政府领导，多部门协同推进，整合科技创新服务资源；出台配套政策，给予财政支持",
+      "note": "参考第 1 条：组织领导。"
+    },
+    {
+      "pointId": "q1-p3",
+      "referenceId": "q1-r1",
+      "quote": "2.进行市场化运作。注册实体公司，建立综合考核制度，进行动态管理，激发竞争活力",
+      "note": "参考第 2 条：市场化运作。"
+    },
+    {
+      "pointId": "q1-p4",
+      "referenceId": "q1-r1",
+      "quote": "3.聚焦优势产业。补齐、做强、优化产业链；聚焦发展核心，培育地方优势、特色和主导产业",
+      "note": "参考第 3 条：聚焦优势产业。"
+    },
+    {
+      "pointId": "q1-p5",
+      "referenceId": "q1-r1",
+      "quote": "4.打造创新生态体系。集聚整合创新要素，促进多方合作，形成联合开发、优势互补、成果共享、风险共担的生态系统",
+      "note": "参考第 4 条：创新生态。"
+    },
+    {
+      "pointId": "q1-p6",
+      "referenceId": "q1-r1",
+      "quote": "5.优化营商环境。运用科技手段，提升多部门协同服务能力，构建全链条服务体系；设立一站式服务窗口，提供标准化公共服务，及时满足个性化需求",
+      "note": "参考第 5 条：营商环境。"
+    }
+  ],
+  "checks": {
+    "summarySentence": "optional",
+    "leadingWordChars": [
+      4,
+      8
+    ],
+    "maxSentenceChars": 45,
+    "formRequirement": "分条作答；不超过250字。",
+    "waterWords": [
+      "随着",
+      "背景下",
+      "不断",
+      "进一步",
+      "加大力度",
+      "高度重视",
+      "众所周知",
+      "不难发现",
+      "综上所述",
+      "由此可见",
+      "值得注意的是"
+    ]
+  },
+  "commonTraps": [
+    "把「八八战略」、领导讲话等背景当做法。",
+    "把 200 家、5000 万元等数据当要点，只抄数字不写做法。",
+    "把诸暨珍珠、乐清电气案例整段抄成故事。",
+    "只写「加强组织领导」等概括词，没有具体做法。",
+    "总括句写太长，挤掉后面五条做法；本题总括点不是硬性要求。"
+  ],
+  "nextQuestions": [
+    "jiangsu-a-2024/q1",
+    "jiangsu-a-2025/q1",
+    "jiangsu-a-2026/q1"
+  ]
+}

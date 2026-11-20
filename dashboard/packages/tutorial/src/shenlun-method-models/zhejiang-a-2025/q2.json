@@ -1,0 +1,689 @@
+{
+  "schemaVersion": 1,
+  "methodVersion": "2026-11-20.2",
+  "questionKey": "zhejiang-a-2025/q2",
+  "questionType": "公文写作",
+  "audit": {
+    "chunks": [
+      {
+        "text": "根据资料4、5",
+        "role": "scope",
+        "note": "材料范围锁定资料 4、5；资料 4 是行业与 XA/LB，资料 5 是 HY/YQ。"
+      },
+      {
+        "text": "，聚焦“服务型制造的浙江实践”话题",
+        "role": "noun",
+        "note": "评论对象是「服务型制造的浙江实践」，不是泛谈制造业或服务业。"
+      },
+      {
+        "text": "，写一则短评",
+        "role": "verb",
+        "note": "动词是「写短评」：标题自拟，开头给成绩与评价，主体用案例支撑，结尾收束。"
+      },
+      {
+        "text": "。（30分）",
+        "role": "score",
+        "note": "30 分、不超过 600 字；按 6 个采分点准备。"
+      }
+    ],
+    "expected": {
+      "questionType": "公文写作",
+      "object": "对「服务型制造的浙江实践」的短评",
+      "scopeMaterialIds": [
+        "m4",
+        "m5"
+      ],
+      "answerForm": "official-doc",
+      "sentenceRange": [
+        4,
+        6
+      ],
+      "pointCountRange": [
+        5,
+        6
+      ]
+    },
+    "traps": [
+      "把服务型制造的定义、生活性/生产性服务业分类当评论主体。",
+      "按 XA/LB/HY/YQ 四家企业平铺直叙，没有提炼「客制化/烹饪/链条/平台」四条路径。",
+      "堆砌利用率 12%、稼动率 30%、成本节省 30% 等数据，挤掉转型逻辑。",
+      "写成企业宣传稿，没有「浙江实践」的总体评价。",
+      "标题写成「关于服务型制造的短评」这类公文式标题，不是自拟短评标题。"
+    ]
+  },
+  "candidates": [
+    {
+      "candidateId": "c-lead-1",
+      "materialId": "m4",
+      "paragraphId": "m4-p2",
+      "quote": "服务型制造区域发展指数和国家级服务型制造示范城市数量全国“双第一”",
+      "role": "effect",
+      "pointId": "q2-p1",
+      "trap": null,
+      "note": "开头成绩：区域发展指数与示范城市数量双第一。"
+    },
+    {
+      "candidateId": "c-lead-2",
+      "materialId": "m4",
+      "paragraphId": "m4-p2",
+      "quote": "浙江18家单位入选，连续4年保持入选数量全国第一",
+      "role": "effect",
+      "pointId": "q2-p1",
+      "trap": null,
+      "note": "开头成绩：国家级示范名单连续 4 年全国第一。"
+    },
+    {
+      "candidateId": "c-lead-3",
+      "materialId": "m4",
+      "paragraphId": "m4-p2",
+      "quote": "从“硬汉式”单一制造，转型为“刚柔相济”的服务型制造",
+      "role": "meaning",
+      "pointId": "q2-p1",
+      "trap": null,
+      "note": "开头评价：从单一制造转向刚柔相济的服务型制造。"
+    },
+    {
+      "candidateId": "c-lead-4",
+      "materialId": "m4",
+      "paragraphId": "m4-p2",
+      "quote": "已成为浙江制造业高质量发展的重要路径",
+      "role": "meaning",
+      "pointId": "q2-p1",
+      "trap": null,
+      "note": "开头评价：服务型制造是高质量发展的重要路径。"
+    },
+    {
+      "candidateId": "c-lead-5",
+      "materialId": "m4",
+      "paragraphId": "m4-p1",
+      "quote": "服务型制造是制造业与服务业融合发展的新模式、新业态",
+      "role": "meaning",
+      "pointId": "q2-p1",
+      "trap": null,
+      "note": "开头定性：制造业与服务业融合的新模式。"
+    },
+    {
+      "candidateId": "c-xa-1",
+      "materialId": "m4",
+      "paragraphId": "m4-p3",
+      "quote": "向卖安全智能楼宇交通方案的企业转型",
+      "role": "measure",
+      "pointId": "q2-p2",
+      "trap": null,
+      "note": "XA：从卖硬件转向卖楼宇交通方案。"
+    },
+    {
+      "candidateId": "c-xa-2",
+      "materialId": "m4",
+      "paragraphId": "m4-p3",
+      "quote": "提供定制化功能开发设计服务",
+      "role": "measure",
+      "pointId": "q2-p2",
+      "trap": null,
+      "note": "XA：提供定制化功能开发设计。"
+    },
+    {
+      "candidateId": "c-xa-3",
+      "materialId": "m4",
+      "paragraphId": "m4-p3",
+      "quote": "服务收入占比更是超过40%",
+      "role": "effect",
+      "pointId": "q2-p2",
+      "trap": null,
+      "note": "XA 成效：服务收入占比超过 40%。"
+    },
+    {
+      "candidateId": "c-xa-4",
+      "materialId": "m4",
+      "paragraphId": "m4-p3",
+      "quote": "销售收入连年攀升",
+      "role": "effect",
+      "pointId": "q2-p2",
+      "trap": null,
+      "note": "XA 成效：行业负增长中销售收入连年攀升。"
+    },
+    {
+      "candidateId": "c-xa-5",
+      "materialId": "m4",
+      "paragraphId": "m4-p3",
+      "quote": "价值链正从以制造为中心向以服务为中心转变",
+      "role": "meaning",
+      "pointId": "q2-p2",
+      "trap": null,
+      "note": "XA：价值链从制造中心转向服务中心。"
+    },
+    {
+      "candidateId": "c-xa-6",
+      "materialId": "m4",
+      "paragraphId": "m4-p3",
+      "quote": "新员工入职后的第一个岗位不是去“流水线”，而是学习不同场景下的电梯客制化解决方案",
+      "role": "measure",
+      "pointId": "q2-p2",
+      "trap": null,
+      "note": "XA：新员工先学客制化方案。"
+    },
+    {
+      "candidateId": "c-lb-1",
+      "materialId": "m4",
+      "paragraphId": "m4-p4",
+      "quote": "成立行业唯一的中式烹饪学院",
+      "role": "measure",
+      "pointId": "q2-p3",
+      "trap": null,
+      "note": "LB：成立中式烹饪学院。"
+    },
+    {
+      "candidateId": "c-lb-2",
+      "materialId": "m4",
+      "paragraphId": "m4-p4",
+      "quote": "与知名餐厅主厨、美食达人等餐饮界权威人士共同展开中式烹饪探索",
+      "role": "measure",
+      "pointId": "q2-p3",
+      "trap": null,
+      "note": "LB：与餐饮权威共同探索。"
+    },
+    {
+      "candidateId": "c-lb-3",
+      "materialId": "m4",
+      "paragraphId": "m4-p4",
+      "quote": "建设中式烹饪曲线数据库",
+      "role": "measure",
+      "pointId": "q2-p3",
+      "trap": null,
+      "note": "LB：建设中式烹饪曲线数据库。"
+    },
+    {
+      "candidateId": "c-lb-4",
+      "materialId": "m4",
+      "paragraphId": "m4-p4",
+      "quote": "通过人工智能精准追踪时间和温度两大核心指标",
+      "role": "measure",
+      "pointId": "q2-p3",
+      "trap": null,
+      "note": "LB：AI 追踪时间与温度。"
+    },
+    {
+      "candidateId": "c-lb-5",
+      "materialId": "m4",
+      "paragraphId": "m4-p4",
+      "quote": "进一步推动厨电的智能升级",
+      "role": "effect",
+      "pointId": "q2-p3",
+      "trap": null,
+      "note": "LB 成效：推动厨电智能升级。"
+    },
+    {
+      "candidateId": "c-lb-6",
+      "materialId": "m4",
+      "paragraphId": "m4-p4",
+      "quote": "技术创新成果已经开始落地",
+      "role": "effect",
+      "pointId": "q2-p3",
+      "trap": null,
+      "note": "LB 成效：技术创新成果落地。"
+    },
+    {
+      "candidateId": "c-hy-1",
+      "materialId": "m5",
+      "paragraphId": "m5-p2",
+      "quote": "向产业链上游开拓工程总承包业务，向产业链下游开拓气体销售业务",
+      "role": "measure",
+      "pointId": "q2-p4",
+      "trap": null,
+      "note": "HY：向上下游延伸产业链。"
+    },
+    {
+      "candidateId": "c-hy-2",
+      "materialId": "m5",
+      "paragraphId": "m5-p2",
+      "quote": "通过为用户提供更加贴心、完善的服务，进一步巩固了公司在国内外市场的地位",
+      "role": "effect",
+      "pointId": "q2-p4",
+      "trap": null,
+      "note": "HY 成效：服务巩固市场地位。"
+    },
+    {
+      "candidateId": "c-hy-3",
+      "materialId": "m5",
+      "paragraphId": "m5-p2",
+      "quote": "上门去服务会不断碰到新场景新问题，于是技术就会不断更新升级",
+      "role": "effect",
+      "pointId": "q2-p4",
+      "trap": null,
+      "note": "HY：服务倒逼技术升级。"
+    },
+    {
+      "candidateId": "c-hy-4",
+      "materialId": "m5",
+      "paragraphId": "m5-p1",
+      "quote": "牵着奶牛卖牛奶",
+      "role": "meaning",
+      "pointId": "q2-p4",
+      "trap": null,
+      "note": "HY：从卖设备转向卖气体服务。"
+    },
+    {
+      "candidateId": "c-hy-5",
+      "materialId": "m5",
+      "paragraphId": "m5-p3",
+      "quote": "专业的人干专业的事情，高效高质低成本",
+      "role": "meaning",
+      "pointId": "q2-p4",
+      "trap": null,
+      "note": "HY：专业服务高效高质低成本。"
+    },
+    {
+      "candidateId": "c-yq-1",
+      "materialId": "m5",
+      "paragraphId": "m5-p5",
+      "quote": "YQ打造钢板切割智能共享平台，就是为了打通这一行业“痛点”",
+      "role": "measure",
+      "pointId": "q2-p5",
+      "trap": null,
+      "note": "YQ：打造钢板切割智能共享平台。"
+    },
+    {
+      "candidateId": "c-yq-2",
+      "materialId": "m5",
+      "paragraphId": "m5-p6",
+      "quote": "把多品种、小批量、个性化定制的订单汇集在一起",
+      "role": "measure",
+      "pointId": "q2-p5",
+      "trap": null,
+      "note": "YQ：汇集多品种小批量订单。"
+    },
+    {
+      "candidateId": "c-yq-3",
+      "materialId": "m5",
+      "paragraphId": "m5-p6",
+      "quote": "利用人工智能分单技术，精准地分配到加盟商的切割设备上",
+      "role": "measure",
+      "pointId": "q2-p5",
+      "trap": null,
+      "note": "YQ：AI 分单到加盟设备。"
+    },
+    {
+      "candidateId": "c-yq-4",
+      "materialId": "m5",
+      "paragraphId": "m5-p6",
+      "quote": "实现共享切割、同时切割",
+      "role": "measure",
+      "pointId": "q2-p5",
+      "trap": null,
+      "note": "YQ：共享切割、同时切割。"
+    },
+    {
+      "candidateId": "c-yq-5",
+      "materialId": "m5",
+      "paragraphId": "m5-p6",
+      "quote": "钢板的利用率比行业平均水平提高了12%",
+      "role": "effect",
+      "pointId": "q2-p5",
+      "trap": null,
+      "note": "YQ 成效：利用率提高 12%。"
+    },
+    {
+      "candidateId": "c-yq-6",
+      "materialId": "m5",
+      "paragraphId": "m5-p6",
+      "quote": "设备稼动率可提升30%",
+      "role": "effect",
+      "pointId": "q2-p5",
+      "trap": null,
+      "note": "YQ 成效：稼动率提升 30%。"
+    },
+    {
+      "candidateId": "c-yq-7",
+      "materialId": "m5",
+      "paragraphId": "m5-p6",
+      "quote": "惠及产业链上下游",
+      "role": "effect",
+      "pointId": "q2-p5",
+      "trap": null,
+      "note": "YQ 成效：惠及产业链上下游。"
+    },
+    {
+      "candidateId": "c-end-1",
+      "materialId": "m4",
+      "paragraphId": "m4-p2",
+      "quote": "已成为浙江制造业高质量发展的重要路径",
+      "role": "meaning",
+      "pointId": "q2-p6",
+      "trap": null,
+      "note": "结尾：服务型制造是高质量发展的重要路径。"
+    },
+    {
+      "candidateId": "c-end-2",
+      "materialId": "m4",
+      "paragraphId": "m4-p1",
+      "quote": "是制造业提质增效与转型升级的重要方向",
+      "role": "meaning",
+      "pointId": "q2-p6",
+      "trap": null,
+      "note": "结尾：服务型制造是提质增效与转型升级的重要方向。"
+    },
+    {
+      "candidateId": "c-end-3",
+      "materialId": "m5",
+      "paragraphId": "m5-p2",
+      "quote": "企业就会始终保持竞争力",
+      "role": "meaning",
+      "pointId": "q2-p6",
+      "trap": null,
+      "note": "结尾：服务让企业保持竞争力。"
+    },
+    {
+      "candidateId": "c-end-4",
+      "materialId": "m4",
+      "paragraphId": "m4-p2",
+      "quote": "为全球先进制造业基地建设提供了有力支撑",
+      "role": "effect",
+      "pointId": "q2-p6",
+      "trap": null,
+      "note": "结尾：为全球先进制造业基地提供支撑。"
+    },
+    {
+      "candidateId": "t-bg-1",
+      "materialId": "m4",
+      "paragraphId": "m4-p1",
+      "quote": "通俗地理解，服务型制造中，为消费者服务的可归类为生活性服务业",
+      "role": "background",
+      "pointId": null,
+      "trap": "background",
+      "note": "概念分类是背景，不是浙江实践。"
+    },
+    {
+      "candidateId": "t-bg-2",
+      "materialId": "m4",
+      "paragraphId": "m4-p2",
+      "quote": "2023年底，工信部公布第五批国家级服务型制造示范名单",
+      "role": "background",
+      "pointId": null,
+      "trap": "background",
+      "note": "公布名单是背景，成绩数字才是评价依据。"
+    },
+    {
+      "candidateId": "t-bg-3",
+      "materialId": "m4",
+      "paragraphId": "m4-p3",
+      "quote": "行业有句俗语叫做‘三分看制造，七分看保养’",
+      "role": "background",
+      "pointId": null,
+      "trap": "background",
+      "note": "行业俗语是背景，不是 XA 的转型做法。"
+    },
+    {
+      "candidateId": "t-proc-1",
+      "materialId": "m4",
+      "paragraphId": "m4-p4",
+      "quote": "双菇蒸鸡腿、醪糟猪蹄、麻油沙姜鸡、香橙蒸蛋",
+      "role": "background",
+      "pointId": null,
+      "trap": "process",
+      "note": "菜名是场景细节，不能当 LB 的转型做法。"
+    },
+    {
+      "candidateId": "t-bg-4",
+      "materialId": "m5",
+      "paragraphId": "m5-p1",
+      "quote": "新上钢铁项目少了，制氧设备的需求自然就减少了",
+      "role": "background",
+      "pointId": null,
+      "trap": "background",
+      "note": "行业背景，不是 HY 的服务化做法。"
+    },
+    {
+      "candidateId": "t-proc-2",
+      "materialId": "m5",
+      "paragraphId": "m5-p3",
+      "quote": "山西一家钢铁企业总经理对HY的气体服务赞不绝口",
+      "role": "background",
+      "pointId": null,
+      "trap": "process",
+      "note": "客户评价是例子，写「巩固市场地位」即可。"
+    },
+    {
+      "candidateId": "t-proc-3",
+      "materialId": "m5",
+      "paragraphId": "m5-p4",
+      "quote": "50人左右的团队，百来台电脑",
+      "role": "background",
+      "pointId": null,
+      "trap": "process",
+      "note": "团队规模是细节，不是共享平台的做法。"
+    }
+  ],
+  "buckets": [
+    {
+      "bucketId": "b-format",
+      "label": "短评格式",
+      "labelSource": "derived",
+      "rationale": "格式层：自拟标题；开头介绍浙江服务型制造成绩并评价，主体四案例，结尾总结。",
+      "candidateIds": [
+        "c-lead-1",
+        "c-lead-2",
+        "c-lead-3",
+        "c-lead-4",
+        "c-lead-5"
+      ],
+      "order": 1,
+      "pointId": "q2-p1"
+    },
+    {
+      "bucketId": "b-xa",
+      "label": "客制化转型",
+      "labelSource": "material",
+      "rationale": "XA 电梯：定制化方案，从卖硬件转向卖楼宇交通方案，服务收入占比提升。",
+      "candidateIds": [
+        "c-xa-1",
+        "c-xa-2",
+        "c-xa-3",
+        "c-xa-4",
+        "c-xa-5",
+        "c-xa-6"
+      ],
+      "order": 2,
+      "pointId": "q2-p2"
+    },
+    {
+      "bucketId": "b-lb",
+      "label": "聚焦烹饪",
+      "labelSource": "material",
+      "rationale": "LB 家电：建烹饪学院与曲线数据库，用 AI 推动厨电智能升级。",
+      "candidateIds": [
+        "c-lb-1",
+        "c-lb-2",
+        "c-lb-3",
+        "c-lb-4",
+        "c-lb-5",
+        "c-lb-6"
+      ],
+      "order": 3,
+      "pointId": "q2-p3"
+    },
+    {
+      "bucketId": "b-hy",
+      "label": "延伸链条",
+      "labelSource": "material",
+      "rationale": "HY 集团：向工程总承包和气体销售延伸，以服务巩固市场、倒逼技术升级。",
+      "candidateIds": [
+        "c-hy-1",
+        "c-hy-2",
+        "c-hy-3",
+        "c-hy-4",
+        "c-hy-5"
+      ],
+      "order": 4,
+      "pointId": "q2-p4"
+    },
+    {
+      "bucketId": "b-yq",
+      "label": "共享平台",
+      "labelSource": "material",
+      "rationale": "YQ 科技：钢板切割共享平台，汇集订单、AI 分单、集中套料，惠及上下游。",
+      "candidateIds": [
+        "c-yq-1",
+        "c-yq-2",
+        "c-yq-3",
+        "c-yq-4",
+        "c-yq-5",
+        "c-yq-6",
+        "c-yq-7"
+      ],
+      "order": 5,
+      "pointId": "q2-p5"
+    },
+    {
+      "bucketId": "b-ending",
+      "label": "服务基因",
+      "labelSource": "derived",
+      "rationale": "结尾：服务基因融入制造，传统产业焕发新生，是高质量发展的重要路径。",
+      "candidateIds": [
+        "c-end-1",
+        "c-end-2",
+        "c-end-3",
+        "c-end-4"
+      ],
+      "order": 6,
+      "pointId": "q2-p6"
+    }
+  ],
+  "shapes": [
+    {
+      "version": "single",
+      "label": "单版本结构",
+      "structure": "标题＋开头成绩/评价；主体四个案例：客制化转型 / 聚焦中式烹饪 / 延伸产业链条 / 打造共享平台；结尾总结服务基因。",
+      "bucketOrder": [
+        "b-format",
+        "b-xa",
+        "b-lb",
+        "b-hy",
+        "b-yq",
+        "b-ending"
+      ],
+      "sentencePattern": "服务型制造：浙江制造业高质量发展的密钥\n近年来，浙江从单一制造转型服务型制造，创新服务用户、服务产业链的运营模式。不但取得了服务型制造区域发展指数和国家级示范城市数量全国“双第一”，同时国家级服务型制造示范名单的企业入选数量，浙江也连续4年保持全国第一。\n客制化转型，实现逆势增长。XA电梯为客户提供定制化功能开发设计服务，从卖硬件向卖安全智能楼宇交通方案转型。\n聚焦中式烹饪，提高生活品质。LB家电成立烹饪学院，建设烹饪曲线数据库，借助人工智能推动行业智能升级。\n延伸产业链条，巩固市场地位。HY集团向产业链上下游开拓业务，以服务巩固市场地位。\n打造共享平台，打通行业痛点。YQ科技打造钢板切割智能共享平台，惠及产业链上下游。\n当服务基因融入制造血脉，传统产业便能焕发新生。",
+      "wordCount": 536,
+      "risk": "四个案例都含数据，600 字内每个案例只能 2–3 句；容易堆数据，忘记「服务化」这条主线。",
+      "bestFor": "题干要求围绕「服务型制造浙江实践」写短评时；材料是四个企业案例、需要按转型路径归并时。"
+    }
+  ],
+  "referenceAnchors": [
+    {
+      "pointId": "q2-p1",
+      "referenceId": "q2-r1",
+      "quote": "服务型制造：浙江制造业高质量发展的密钥",
+      "note": "参考自拟标题，格式点锚点。"
+    },
+    {
+      "pointId": "q2-p2",
+      "referenceId": "q2-r1",
+      "quote": "客制化转型，实现逆势增长。XA电梯为客户提供定制化功能开发设计服务",
+      "note": "参考 XA 段。"
+    },
+    {
+      "pointId": "q2-p3",
+      "referenceId": "q2-r1",
+      "quote": "聚焦中式烹饪，提高生活品质。LB家电成立烹饪学院",
+      "note": "参考 LB 段。"
+    },
+    {
+      "pointId": "q2-p4",
+      "referenceId": "q2-r1",
+      "quote": "延伸产业链条，巩固市场地位。HY集团向产业链上游开拓工程总承包业务",
+      "note": "参考 HY 段。"
+    },
+    {
+      "pointId": "q2-p5",
+      "referenceId": "q2-r1",
+      "quote": "打造共享平台，打通行业痛点。YQ科技打造钢板切割智能共享平台",
+      "note": "参考 YQ 段。"
+    },
+    {
+      "pointId": "q2-p6",
+      "referenceId": "q2-r1",
+      "quote": "当服务基因融入制造血脉，传统产业便能焕发新生",
+      "note": "参考结尾。"
+    }
+  ],
+  "checks": {
+    "summarySentence": "optional",
+    "leadingWordChars": [
+      4,
+      8
+    ],
+    "maxSentenceChars": 60,
+    "formRequirement": "自拟标题；开头成绩+评价，主体四个案例，结尾总结；不超过600字。",
+    "waterWords": [
+      "随着",
+      "背景下",
+      "不断",
+      "进一步",
+      "加大力度",
+      "高度重视",
+      "众所周知",
+      "不难发现",
+      "综上所述",
+      "由此可见",
+      "值得注意的是"
+    ],
+    "formatChecklist": [
+      {
+        "label": "自拟标题",
+        "keywords": [
+          "服务型制造",
+          "浙江",
+          "密钥",
+          "：",
+          "——"
+        ],
+        "required": true
+      },
+      {
+        "label": "开头成绩与评价",
+        "keywords": [
+          "双第一",
+          "全国第一",
+          "高质量发展",
+          "服务型制造"
+        ],
+        "required": true
+      },
+      {
+        "label": "四个案例",
+        "keywords": [
+          "客制化",
+          "中式烹饪",
+          "产业链",
+          "共享平台",
+          "XA",
+          "LB",
+          "HY",
+          "YQ"
+        ],
+        "required": true
+      },
+      {
+        "label": "结尾总结",
+        "keywords": [
+          "服务基因",
+          "焕发新生",
+          "高质量发展",
+          "竞争力"
+        ],
+        "required": true
+      }
+    ]
+  },
+  "commonTraps": [
+    "把服务型制造的定义、生活性/生产性服务业分类当评论主体。",
+    "按 XA/LB/HY/YQ 四家企业平铺直叙，没有提炼「客制化/烹饪/链条/平台」四条路径。",
+    "堆砌利用率 12%、稼动率 30%、成本节省 30% 等数据，挤掉转型逻辑。",
+    "写成企业宣传稿，没有「浙江实践」的总体评价。",
+    "标题写成「关于服务型制造的短评」这类公文式标题，不是自拟短评标题。"
+  ],
+  "nextQuestions": [
+    "zhejiang-a-2026/q2",
+    "zhejiang-a-2023/q2",
+    "zhejiang-a-2024/q1"
+  ]
+}

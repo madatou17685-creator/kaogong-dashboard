@@ -324,32 +324,52 @@ criterionId` 全部命中题库；实战链接与 `questionKey` 一致；draft �
 
 证据：`dashboard/docs/evidence/m23/`（session-1/2/3 E2E、响应式、a11y 与交接）。
 
-## 7. 小题方法工作台（M63）
+## 7. 小题方法工作台（M63–M66）
 
 方法页之外的「半独立练习层」。它不替代 7 套带做，而是让学习者在真题上自己走
 「审题 → 找点 → 归并 → 成句 → 复盘」，把带做里的动作迁移到可重复的流程。
 
-当前 5 个模型：
+当前 20 个模型（江苏 10 / 浙江 10）：
 
 | 方法页 | 省份 | 题目 | 类型 |
 |---|---|---|---|
+| `slm-06` | 江苏 | `jiangsu-a-2024/q1` | 归纳概括 |
 | `slm-06` | 江苏 | `jiangsu-a-2025/q1` | 归纳概括 |
+| `slm-06` | 江苏 | `jiangsu-a-2026/q1` | 归纳概括 |
+| `slm-06` | 浙江 | `zhejiang-a-2021/q1` | 归纳概括（单版本） |
+| `slm-07` | 江苏 | `jiangsu-a-2023/q2` | 综合分析 |
+| `slm-07` | 江苏 | `jiangsu-a-2024/q2` | 综合分析 |
 | `slm-07` | 江苏 | `jiangsu-a-2025/q2` | 综合分析 |
+| `slm-07` | 江苏 | `jiangsu-a-2026/q2` | 综合分析 |
 | `slm-07` | 浙江 | `zhejiang-a-2021/q2` | 综合分析（单版本） |
+| `slm-09` | 江苏 | `jiangsu-a-2024/q3` | 公文（点评） |
+| `slm-09` | 江苏 | `jiangsu-a-2025/q3` | 公文（简讯） |
 | `slm-09` | 江苏 | `jiangsu-a-2026/q3` | 公文（讲座总结） |
+| `slm-09` | 浙江 | `zhejiang-a-2023/q1` | 公文（座谈会发言，单版本） |
+| `slm-09` | 浙江 | `zhejiang-a-2023/q2` | 公文（短评，单版本） |
+| `slm-09` | 浙江 | `zhejiang-a-2024/q1` | 公文（微评论，单版本） |
+| `slm-09` | 浙江 | `zhejiang-a-2024/q2` | 公文（公众号文章，单版本） |
+| `slm-09` | 浙江 | `zhejiang-a-2025/q1` | 公文（献策约稿，单版本） |
+| `slm-09` | 浙江 | `zhejiang-a-2025/q2` | 公文（短评，单版本） |
 | `slm-09` | 浙江 | `zhejiang-a-2026/q1` | 公文（简报，单版本） |
+| `slm-09` | 浙江 | `zhejiang-a-2026/q2` | 公文（短评，单版本） |
 
 - 数据层：`shenlun-method-model.ts` + `shenlun-method-models/<paperId>/<questionId>.json`；
   按 `questionKey` 引用题库，不改 `questionHash`。
 - 构建：`npm run shenlun:method:build`；产物在 `content/shenlun/method-models/`（gitignored）。
+- 生产工具：`npm run shenlun:method:scaffold -- --question=...` 生成草稿；
+  `npm run shenlun:method:audit -- --strict` 逐点审计；`SBM-09` 纳入 verify。
 - 状态：`kg:shenlun-method-workbench:v1`，与带做 / 自测 / 正式作答完全隔离；不计分、不生成 attempt。
 - 入口：`slm-06/07/09` 的「方法工作台」块，按 `province` 只显示当前省份；`?province=zhejiang-a` 切换。
+- 找点：先自选材料原句，再看候选；自选要点不参与参考骨架 diff。
+- 复盘：启发式预判 + 建议错因 + 下一步动作；判定仍由用户点。
+- 错因同步：复盘只读汇总 + 显式「同步未收录错因」；已收录 code 可显式「再次出现 +1」。
+- 目录：`?province=&type=` 写 URL；同类题有模型时直达工作台；完成卡区分「独立完成/用提示完成」；头部显示「题库 N 题 · 小题 M（已建 x） · 大作文 y 不在工作台」。
 - 带去作答：`kg:shenlun-draft-handoff:v1`（sessionStorage，10 分钟、5000 字、一次性）；已有草稿不覆盖、不自动提交。
-- 错因同步：复盘只读汇总 + 显式「同步未收录错因」；只新增、不累加、不覆盖已有归因。
 - 方法页新增「本页依据与边界」callout：区分 ✅ 已验证、⚠️ 仅参考、❌ 不作规则；
   带做页的来源徽标仍由 `ShenlunProvenanceBadge` 提供。
 - 给定资料改为共享 `ShenlunMaterialReader`：默认全文、本步高亮、同段只渲染一次；
   窄屏双标签，方法页 ≥1800px 并排。
 
 详见 `docs/shenlun-method-workbench.md` 与 `docs/adr/0007-shenlun-method-workbench.md`。
-SBM-01…08 由 `npm run verify -- --only=SBM` 覆盖；`npm run e2e:shenlun-workbench` 覆盖 5 条链路。
+SBM-01…09 由 `npm run verify -- --only=SBM` 覆盖；`npm run e2e:shenlun-workbench` 覆盖 11 步 / 70 条断言。

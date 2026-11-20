@@ -78,11 +78,24 @@ export function useShenlunWorkbench(
     setReady(true);
   }, []);
 
+  useEffect(() => {
+    const onStorage = (event: StorageEvent) => {
+      if (event.key !== SHENLUN_WORKBENCH_KEY) return;
+      // 本页有未落盘改动时，不用其他标签页的旧快照覆盖。
+      if (dirtyRef.current) return;
+      const parsed = parseShenlunWorkbenchStore(event.newValue);
+      setStore(parsed.store);
+      setStorageAvailable(true);
+      if (parsed.error) setStorageError(parsed.error);
+    };
+    window.addEventListener("storage", onStorage);
+    return () => window.removeEventListener("storage", onStorage);
+  }, []);
+
   const derived = useMemo(
     () => getShenlunWorkbenchFromStore(store, questionKey, methodVersion),
     [store, questionKey, methodVersion],
-  );
-  const state =
+  );  const state =
     derived.state ??
     emptyShenlunWorkbenchState(questionKey, methodVersion, bootAtRef.current);
 

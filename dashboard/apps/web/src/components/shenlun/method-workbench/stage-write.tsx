@@ -9,8 +9,10 @@ import {
   checkShenlunWorkbenchSentence,
   countShenlunWorkbenchText,
   evaluateShenlunFormatChecklist,
+  SHENLUN_WORKBENCH_MAX_SENTENCE,
   type ShenlunWorkbenchState,
 } from "@/lib/shenlun-method-workbench-learning";
+import { resolveShenlunWorkbenchAnswerForm } from "@/lib/shenlun-workbench-coaching";
 import type { ShenlunWorkbenchProgress } from "@/components/shenlun/use-shenlun-workbench";
 import { writeShenlunDraftHandoff } from "@/lib/shenlun-draft-handoff";
 import {
@@ -79,11 +81,24 @@ export function StageWrite({
     [projection.question.materials],
   );
   const checks = projection.model.checks;
-  const form = projection.model.audit.expected.answerForm;
+  const expectedForm = projection.model.audit.expected.answerForm;
+  const formResolution = resolveShenlunWorkbenchAnswerForm({
+    userForm: state.audit.fields.form,
+    expected: expectedForm,
+  });
+  const form = formResolution.form;
   const copyHints = writeCopy(projection.model.questionType);
   const maxWords = projection.question.wordLimit?.max ?? null;
+  const targetMin =
+    maxWords !== null ? Math.round(maxWords * 0.85) : null;
+  const targetMax =
+    maxWords !== null ? Math.round(maxWords * 0.95) : null;
   const buckets = group.buckets;
   const sentences = write.sentences;
+  const perGroupBudget =
+    maxWords !== null && buckets.length > 0
+      ? Math.floor(maxWords / buckets.length)
+      : null;
 
   const setSentence = (bucketId: string, value: string): void => {
     progress.update((current) => ({
@@ -92,7 +107,7 @@ export function StageWrite({
         ...current.write,
         sentences: {
           ...current.write.sentences,
-          [bucketId]: value.slice(0, 1200),
+          [bucketId]: value.slice(0, SHENLUN_WORKBENCH_MAX_SENTENCE),
         },
       },
     }));
@@ -157,6 +172,7 @@ export function StageWrite({
           formatChecklist: checks.formatChecklist,
         })
       : [];
+  const assembledCount = countShenlunWorkbenchText(write.assembled);
 
   const formatResults =
     write.assembled.trim().length > 0 &&
@@ -196,6 +212,19 @@ export function StageWrite({
         }
       />
 
+      {formResolution.note ? (
+        <p
+          data-workbench-form-note
+          className={`mt-2 rounded-lg border px-3 py-2 text-2xs leading-4 ${
+            formResolution.conflict
+              ? "border-warning/40 bg-warning/10 text-warning"
+              : "border-line bg-surface-2 text-subtle"
+          }`}
+        >
+          {formResolution.note}
+        </p>
+      ) : null}
+
       <div className="mt-3 space-y-3">
         {buckets.map((bucket, index) => {
           const value = sentences[bucket.bucketId] ?? "";
@@ -208,6 +237,9 @@ export function StageWrite({
                 </p>
                 <span className="text-2xs text-subtle num">
                   {countShenlunWorkbenchText(value)} 字
+                  {perGroupBudget !== null
+                    ? ` · 本组建议 ≤ ${perGroupBudget}`
+                    : ""}
                 </span>
               </div>
               <textarea
@@ -248,11 +280,24 @@ export function StageWrite({
           <WorkbenchInner>
             <div className="flex flex-wrap items-baseline justify-between gap-1.5">
               <p className="text-xs font-medium text-ink">我的答案</p>
-              <span className="text-2xs text-subtle num">
-                {countShenlunWorkbenchText(write.assembled)}
+              <span
+                className={`text-2xs num ${
+                  maxWords !== null && assembledCount > maxWords
+                    ? "text-negative"
+                    : targetMin !== null && assembledCount < targetMin
+                      ? "text-warning"
+                      : "text-subtle"
+                }`}
+              >
+                {assembledCount}
                 {maxWords !== null ? ` / ${maxWords}` : ""} 字
               </span>
             </div>
+            {targetMin !== null && targetMax !== null ? (
+              <p className="mt-1 text-2xs leading-4 text-subtle num">
+                方法建议写满上限的 85%–95%：{targetMin}–{targetMax} 字
+              </p>
+            ) : null}
             <p className="mt-1.5 whitespace-pre-wrap text-[13px] leading-6 text-ink">
               {write.assembled}
             </p>
@@ -262,6 +307,24 @@ export function StageWrite({
                 emptyLabel="没有触发结构提醒；提交后仍要按采分点逐点自评。"
               />
             </div>
+            {maxWords !== null && assembledCount > 0 ? (
+              <p
+                data-workbench-word-target
+                className={`mt-1 text-2xs leading-4 ${
+                  assembledCount > maxWords
+                    ? "text-negative"
+                    : targetMin !== null && assembledCount < targetMin
+                      ? "text-warning"
+                      : "text-positive"
+                }`}
+              >
+                {assembledCount > maxWords
+                  ? `超出上限 ${assembledCount - maxWords} 字，先删重复细节。`
+                  : targetMin !== null && assembledCount < targetMin
+                    ? `比 85% 下限少 ${targetMin - assembledCount} 字，考虑补一条细节。`
+                    : "在方法建议区间内。"}
+              </p>
+            ) : null}
           </WorkbenchInner>
 
           {form === "official-doc" && formatResults.length > 0 ? (

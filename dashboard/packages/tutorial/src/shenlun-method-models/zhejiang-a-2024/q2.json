@@ -1,0 +1,569 @@
+{
+  "schemaVersion": 1,
+  "methodVersion": "2026-11-20.2",
+  "questionKey": "zhejiang-a-2024/q2",
+  "questionType": "公文写作",
+  "audit": {
+    "chunks": [
+      {
+        "text": "资料3、资料4是世界互联网大会乌镇峰会上数字乡村引领建设成果展的相关报道",
+        "role": "scope",
+        "note": "材料范围锁定为资料 3、4；资料 4 是央视报道文字版，镜头提示行不是正文。"
+      },
+      {
+        "text": "，现在某地宣传部门想在公众号上推介这方面的信息",
+        "role": "noun",
+        "note": "写作场景是公众号推介文章，不是正式公文；语言要有感染力。"
+      },
+      {
+        "text": "，请你以“一起来见证Z省数字与乡村的精彩蝶变”为题，为该公众号写一篇文章",
+        "role": "verb",
+        "note": "动词是「写一篇文章」：公文/应用文写作，标题已给定，正文按领域分段。"
+      },
+      {
+        "text": "。（30分）",
+        "role": "score",
+        "note": "30 分、不超过 600 字；按 5 个采分点准备。"
+      }
+    ],
+    "expected": {
+      "questionType": "公文写作",
+      "object": "Z省数字乡村建设成果的公众号推介文章",
+      "scopeMaterialIds": [
+        "m3",
+        "m4"
+      ],
+      "answerForm": "official-doc",
+      "sentenceRange": [
+        4,
+        6
+      ],
+      "pointCountRange": [
+        5,
+        5
+      ]
+    },
+    "traps": [
+      "不使用给定标题，自己另起标题。",
+      "把央视报道的「镜头」提示行、记者对话原样抄成文章。",
+      "把 18 段材料写成展览参观记，没有按农业/治理/农民三块归并。",
+      "堆砌嫁接 400 株、存活率 98%、节约人力 80% 等数据，挤掉领域概括。",
+      "结尾只写「未来可期」，不回扣 Z 省智慧与乡村振兴。"
+    ]
+  },
+  "candidates": [
+    {
+      "candidateId": "c-agri-1",
+      "materialId": "m3",
+      "paragraphId": "m3-p4",
+      "quote": "智慧种植、智慧畜牧、智慧渔业三个领域",
+      "role": "measure",
+      "pointId": "q2-p2",
+      "trap": null,
+      "note": "农业提质：智慧种植、畜牧、渔业三个领域。"
+    },
+    {
+      "candidateId": "c-agri-2",
+      "materialId": "m3",
+      "paragraphId": "m3-p4",
+      "quote": "数智全环控多层种植柜、自动嫁接机器人、畜舍巡检机器人、“AI鱼”智能鱼类疫苗自动注射机",
+      "role": "measure",
+      "pointId": "q2-p2",
+      "trap": null,
+      "note": "农业提质：一批智能化设施设备。"
+    },
+    {
+      "candidateId": "c-agri-3",
+      "materialId": "m4",
+      "paragraphId": "m4-p4",
+      "quote": "每小时可以嫁接400株，是人工嫁接的两倍以上",
+      "role": "effect",
+      "pointId": "q2-p2",
+      "trap": null,
+      "note": "农业提质：自动嫁接效率是人工两倍以上。"
+    },
+    {
+      "candidateId": "c-agri-4",
+      "materialId": "m4",
+      "paragraphId": "m4-p6",
+      "quote": "植株存活率可以达到98%以上，平均节约人力成本超过80%",
+      "role": "effect",
+      "pointId": "q2-p2",
+      "trap": null,
+      "note": "农业提质：存活率 98%、节约人力 80%。"
+    },
+    {
+      "candidateId": "c-agri-5",
+      "materialId": "m4",
+      "paragraphId": "m4-p8",
+      "quote": "利用人工智能分析害虫类型，帮助农户“对症下药”",
+      "role": "measure",
+      "pointId": "q2-p2",
+      "trap": null,
+      "note": "农业提质：虫脸识别、AI 对症下药。"
+    },
+    {
+      "candidateId": "c-agri-6",
+      "materialId": "m3",
+      "paragraphId": "m3-p4",
+      "quote": "美丽的水稻如何在智慧大田里生长",
+      "role": "effect",
+      "pointId": "q2-p2",
+      "trap": null,
+      "note": "农业提质：智慧大田场景。"
+    },
+    {
+      "candidateId": "c-gov-1",
+      "materialId": "m3",
+      "paragraphId": "m3-p5",
+      "quote": "集成落地一批政务、金融、电商、健康、生活等数智综合服务",
+      "role": "measure",
+      "pointId": "q2-p3",
+      "trap": null,
+      "note": "智慧治理：数智生活馆集成五类服务。"
+    },
+    {
+      "candidateId": "c-gov-2",
+      "materialId": "m3",
+      "paragraphId": "m3-p5",
+      "quote": "政务服务从“窗口”走进群众“心口”",
+      "role": "effect",
+      "pointId": "q2-p3",
+      "trap": null,
+      "note": "智慧治理：政务服务更贴近群众。"
+    },
+    {
+      "candidateId": "c-gov-3",
+      "materialId": "m3",
+      "paragraphId": "m3-p5",
+      "quote": "涵盖出生、入学、就业、医保、救助、养老等贴身“关键小事”",
+      "role": "measure",
+      "pointId": "q2-p3",
+      "trap": null,
+      "note": "智慧治理：覆盖出生到养老的关键小事。"
+    },
+    {
+      "candidateId": "c-gov-4",
+      "materialId": "m3",
+      "paragraphId": "m3-p5",
+      "quote": "普惠金融人人共享",
+      "role": "effect",
+      "pointId": "q2-p3",
+      "trap": null,
+      "note": "智慧治理：普惠金融。"
+    },
+    {
+      "candidateId": "c-gov-5",
+      "materialId": "m3",
+      "paragraphId": "m3-p5",
+      "quote": "健康生活触手可及",
+      "role": "effect",
+      "pointId": "q2-p3",
+      "trap": null,
+      "note": "智慧治理：健康生活。"
+    },
+    {
+      "candidateId": "c-gov-6",
+      "materialId": "m3",
+      "paragraphId": "m3-p5",
+      "quote": "电商服务方便快捷",
+      "role": "effect",
+      "pointId": "q2-p3",
+      "trap": null,
+      "note": "智慧治理：电商服务。"
+    },
+    {
+      "candidateId": "c-gov-7",
+      "materialId": "m4",
+      "paragraphId": "m4-p13",
+      "quote": "政务一体机让村民办事“最多跑一趟”",
+      "role": "measure",
+      "pointId": "q2-p3",
+      "trap": null,
+      "note": "智慧治理：政务一体机最多跑一趟。"
+    },
+    {
+      "candidateId": "c-gov-8",
+      "materialId": "m4",
+      "paragraphId": "m4-p13",
+      "quote": "智能快递机器人、智能药柜",
+      "role": "measure",
+      "pointId": "q2-p3",
+      "trap": null,
+      "note": "智慧治理：智能快递与智能药柜。"
+    },
+    {
+      "candidateId": "c-inc-1",
+      "materialId": "m4",
+      "paragraphId": "m4-p10",
+      "quote": "数字科技也在销售端发挥着不小的作用",
+      "role": "meaning",
+      "pointId": "q2-p4",
+      "trap": null,
+      "note": "农民智富：数字科技进入销售端。"
+    },
+    {
+      "candidateId": "c-inc-2",
+      "materialId": "m4",
+      "paragraphId": "m4-p11",
+      "quote": "“Z农码”是Z省打造的农业农村领域专用码",
+      "role": "measure",
+      "pointId": "q2-p4",
+      "trap": null,
+      "note": "农民智富：Z农码专用码。"
+    },
+    {
+      "candidateId": "c-inc-3",
+      "materialId": "m4",
+      "paragraphId": "m4-p11",
+      "quote": "为全省涉农的人、物、组织等建立统一的数字身份",
+      "role": "measure",
+      "pointId": "q2-p4",
+      "trap": null,
+      "note": "农民智富：统一数字身份。"
+    },
+    {
+      "candidateId": "c-inc-4",
+      "materialId": "m4",
+      "paragraphId": "m4-p11",
+      "quote": "通过扫码能够看到我们生产的全过程",
+      "role": "effect",
+      "pointId": "q2-p4",
+      "trap": null,
+      "note": "农民智富：生产全过程可视化。"
+    },
+    {
+      "candidateId": "c-inc-5",
+      "materialId": "m4",
+      "paragraphId": "m4-p11",
+      "quote": "这样好东西就能卖出好价格，农户不就得益了吗",
+      "role": "effect",
+      "pointId": "q2-p4",
+      "trap": null,
+      "note": "农民智富：好产品卖出好价格。"
+    },
+    {
+      "candidateId": "c-inc-6",
+      "materialId": "m4",
+      "paragraphId": "m4-p11",
+      "quote": "橘子种在什么环境下？茶叶长在海拔多少米？",
+      "role": "effect",
+      "pointId": "q2-p4",
+      "trap": null,
+      "note": "农民智富：扫码可追溯环境细节。"
+    },
+    {
+      "candidateId": "c-end-1",
+      "materialId": "m4",
+      "paragraphId": "m4-p13",
+      "quote": "随着数字科技不断向乡村下沉",
+      "role": "meaning",
+      "pointId": "q2-p5",
+      "trap": null,
+      "note": "结尾：数字科技持续下沉。"
+    },
+    {
+      "candidateId": "c-end-2",
+      "materialId": "m4",
+      "paragraphId": "m4-p13",
+      "quote": "越来越多的人能享受到科技进步带来的红利",
+      "role": "effect",
+      "pointId": "q2-p5",
+      "trap": null,
+      "note": "结尾：更多人享受数字红利。"
+    },
+    {
+      "candidateId": "c-end-3",
+      "materialId": "m4",
+      "paragraphId": "m4-p13",
+      "quote": "越来越多的乡村也迸发出了新活力、新生机",
+      "role": "effect",
+      "pointId": "q2-p5",
+      "trap": null,
+      "note": "结尾：乡村迸发新活力。"
+    },
+    {
+      "candidateId": "c-end-4",
+      "materialId": "m3",
+      "paragraphId": "m3-p3",
+      "quote": "推动了全省数字乡村建设跑出了加速度",
+      "role": "effect",
+      "pointId": "q2-p5",
+      "trap": null,
+      "note": "结尾：数字乡村建设跑出加速度。"
+    },
+    {
+      "candidateId": "c-end-5",
+      "materialId": "m3",
+      "paragraphId": "m3-p1",
+      "quote": "共建数字乡村引领区",
+      "role": "meaning",
+      "pointId": "q2-p5",
+      "trap": null,
+      "note": "结尾：数字乡村引领区。"
+    },
+    {
+      "candidateId": "t-bg-1",
+      "materialId": "m3",
+      "paragraphId": "m3-p1",
+      "quote": "中央网信办、农业农村部和Z省政府签署合作备忘录",
+      "role": "background",
+      "pointId": null,
+      "trap": "background",
+      "note": "签署备忘录是背景，不是建设成果。"
+    },
+    {
+      "candidateId": "t-bg-2",
+      "materialId": "m3",
+      "paragraphId": "m3-p2",
+      "quote": "按照综述、农业农村数字化变革重塑、乡村数字经济创新提质、乡村数字服务普惠共享四大板块展陈设计",
+      "role": "background",
+      "pointId": null,
+      "trap": "background",
+      "note": "展陈板块是展览设计，不是文章要写的三个领域。"
+    },
+    {
+      "candidateId": "t-proc-1",
+      "materialId": "m4",
+      "paragraphId": "m4-p1",
+      "quote": "以下是央视新闻频道一段新闻报道的文字版",
+      "role": "background",
+      "pointId": null,
+      "trap": "process",
+      "note": "报道体例提示，不是正文内容。"
+    },
+    {
+      "candidateId": "t-proc-2",
+      "materialId": "m4",
+      "paragraphId": "m4-p4",
+      "quote": "嫁接是农业中常用的人工繁殖手段",
+      "role": "background",
+      "pointId": null,
+      "trap": "background",
+      "note": "嫁接定义是背景知识，不是数字乡村成果。"
+    },
+    {
+      "candidateId": "t-proc-3",
+      "materialId": "m4",
+      "paragraphId": "m4-p8",
+      "quote": "稻飞虱是南方常见的害虫",
+      "role": "background",
+      "pointId": null,
+      "trap": "background",
+      "note": "害虫介绍是背景，不是智慧农业的做法。"
+    },
+    {
+      "candidateId": "t-proc-4",
+      "materialId": "m4",
+      "paragraphId": "m4-p12",
+      "quote": "镜头：未来乡村，数智生活馆展区",
+      "role": "background",
+      "pointId": null,
+      "trap": "process",
+      "note": "镜头提示行，抄进文章会破坏文体。"
+    }
+  ],
+  "buckets": [
+    {
+      "bucketId": "b-format",
+      "label": "公众号文章",
+      "labelSource": "derived",
+      "rationale": "格式层：使用给定标题；开头交代 Z 省数字乡村建设宗旨，主体三段，结尾展望。",
+      "candidateIds": [],
+      "order": 1,
+      "pointId": "q2-p1"
+    },
+    {
+      "bucketId": "b-agri",
+      "label": "农业提质",
+      "labelSource": "material",
+      "rationale": "数字变革，农业提质增效：智慧种植、畜牧、渔业三个领域的智能设施与成效。",
+      "candidateIds": [
+        "c-agri-1",
+        "c-agri-2",
+        "c-agri-3",
+        "c-agri-4",
+        "c-agri-5",
+        "c-agri-6"
+      ],
+      "order": 2,
+      "pointId": "q2-p2"
+    },
+    {
+      "bucketId": "b-govern",
+      "label": "乡村智治",
+      "labelSource": "material",
+      "rationale": "智慧治理，乡村宜居宜业：数智生活馆集成政务、金融、健康、电商等服务。",
+      "candidateIds": [
+        "c-gov-1",
+        "c-gov-2",
+        "c-gov-3",
+        "c-gov-4",
+        "c-gov-5",
+        "c-gov-6",
+        "c-gov-7",
+        "c-gov-8"
+      ],
+      "order": 3,
+      "pointId": "q2-p3"
+    },
+    {
+      "bucketId": "b-income",
+      "label": "农民智富",
+      "labelSource": "material",
+      "rationale": "科技赋能，农民富裕富足：Z农码统一数字身份，生产全过程可视化，好产品卖出好价格。",
+      "candidateIds": [
+        "c-inc-1",
+        "c-inc-2",
+        "c-inc-3",
+        "c-inc-4",
+        "c-inc-5",
+        "c-inc-6"
+      ],
+      "order": 4,
+      "pointId": "q2-p4"
+    },
+    {
+      "bucketId": "b-ending",
+      "label": "向未来",
+      "labelSource": "derived",
+      "rationale": "结尾：数字科技持续下沉，乡村迸发新活力，继续贡献 Z 省智慧。",
+      "candidateIds": [
+        "c-end-1",
+        "c-end-2",
+        "c-end-3",
+        "c-end-4",
+        "c-end-5"
+      ],
+      "order": 5,
+      "pointId": "q2-p5"
+    }
+  ],
+  "shapes": [
+    {
+      "version": "single",
+      "label": "单版本结构",
+      "structure": "给定标题＋开头宗旨；主体三段：数字变革农业提质增效 / 智慧治理乡村宜居宜业 / 科技赋能农民富裕富足；结尾展望。",
+      "bucketOrder": [
+        "b-format",
+        "b-agri",
+        "b-govern",
+        "b-income",
+        "b-ending"
+      ],
+      "sentencePattern": "一起来见证Z省数字与乡村的精彩蝶变\nZ省“乡村大脑”聚焦农业高质高效、乡村宜居宜业、农民富裕富足，提升农业智能、乡村智治、农民智富等三大领域能力，推动了全省数字乡村建设跑出加速度。\n数字变革，农业提质增效。将一批智能化设施设备运用在种植、畜牧、渔业三个领域……\n智慧治理，乡村宜居宜业。数字科技不断向乡村下沉，集成落地一批数智综合服务……\n科技赋能，农民富裕富足。将数字科技运用在销售端，打造农业农村领域专用的“Z农码”……\n汇聚新动能，以智向未来，Z省将持续探索，加码数字赋能乡村蝶变，为实现乡村振兴，贡献Z省智慧。",
+      "wordCount": 463,
+      "risk": "30 分题只有 5 个点，单点 6 分；材料 18 段，容易写成展览参观记，必须按农业/治理/农民三块归并。",
+      "bestFor": "题干给固定标题、要求公众号推介时；材料按农业/治理/农民三块展开时。"
+    }
+  ],
+  "referenceAnchors": [
+    {
+      "pointId": "q2-p1",
+      "referenceId": "q2-r1",
+      "quote": "一起来见证Z省数字与乡村的精彩蝶变",
+      "note": "给定标题，格式点锚点。"
+    },
+    {
+      "pointId": "q2-p2",
+      "referenceId": "q2-r1",
+      "quote": "数字变革，农业提质增效。将一批智能化设施设备运用在种植、畜牧、渔业三个领域",
+      "note": "参考农业提质段开头。"
+    },
+    {
+      "pointId": "q2-p3",
+      "referenceId": "q2-r1",
+      "quote": "智慧治理，乡村宜居宜业。数字科技不断向乡村下沉，集成落地一批数智综合服务",
+      "note": "参考乡村智治段开头。"
+    },
+    {
+      "pointId": "q2-p4",
+      "referenceId": "q2-r1",
+      "quote": "科技赋能，农民富裕富足。将数字科技运用在销售端，打造农业农村领域专用的“Z农码”",
+      "note": "参考农民智富段开头。"
+    },
+    {
+      "pointId": "q2-p5",
+      "referenceId": "q2-r1",
+      "quote": "汇聚新动能，以智向未来，Z省将持续探索，加码数字赋能乡村蝶变，为实现乡村振兴，贡献Z省智慧",
+      "note": "参考结尾。"
+    }
+  ],
+  "checks": {
+    "summarySentence": "optional",
+    "leadingWordChars": [
+      4,
+      8
+    ],
+    "maxSentenceChars": 60,
+    "formRequirement": "使用给定标题；开头交代宗旨，主体三段，结尾展望；不超过600字。",
+    "waterWords": [
+      "随着",
+      "背景下",
+      "不断",
+      "进一步",
+      "加大力度",
+      "高度重视",
+      "众所周知",
+      "不难发现",
+      "综上所述",
+      "由此可见",
+      "值得注意的是"
+    ],
+    "formatChecklist": [
+      {
+        "label": "给定标题",
+        "keywords": [
+          "一起来见证Z省数字与乡村的精彩蝶变"
+        ],
+        "required": true,
+        "note": "标题已给定，逐字使用。"
+      },
+      {
+        "label": "开头宗旨",
+        "keywords": [
+          "乡村大脑",
+          "农业高质高效",
+          "乡村宜居宜业",
+          "农民富裕富足",
+          "数字乡村"
+        ],
+        "required": true
+      },
+      {
+        "label": "三段主体",
+        "keywords": [
+          "农业提质增效",
+          "宜居宜业",
+          "富裕富足",
+          "数字变革",
+          "智慧治理",
+          "科技赋能"
+        ],
+        "required": true
+      },
+      {
+        "label": "结尾展望",
+        "keywords": [
+          "持续",
+          "未来",
+          "Z省智慧",
+          "新活力"
+        ],
+        "required": true
+      }
+    ]
+  },
+  "commonTraps": [
+    "不使用给定标题，自己另起标题。",
+    "把央视报道的「镜头」提示行、记者对话原样抄成文章。",
+    "把 18 段材料写成展览参观记，没有按农业/治理/农民三块归并。",
+    "堆砌嫁接 400 株、存活率 98%、节约人力 80% 等数据，挤掉领域概括。",
+    "结尾只写「未来可期」，不回扣 Z 省智慧与乡村振兴。"
+  ],
+  "nextQuestions": [
+    "zhejiang-a-2025/q1",
+    "zhejiang-a-2023/q1",
+    "zhejiang-a-2026/q1"
+  ]
+}

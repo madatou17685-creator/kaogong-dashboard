@@ -1,0 +1,571 @@
+{
+  "schemaVersion": 1,
+  "methodVersion": "2026-11-20.2",
+  "questionKey": "zhejiang-a-2024/q1",
+  "questionType": "公文写作",
+  "audit": {
+    "chunks": [
+      {
+        "text": "根据“给定资料1”",
+        "role": "scope",
+        "note": "材料范围锁定资料 1，只读这篇亚运报道。"
+      },
+      {
+        "text": "这篇新闻报道",
+        "role": "noun",
+        "note": "评论对象是资料 1 这篇新闻报道，不是整个亚运会。"
+      },
+      {
+        "text": "，写一则微评论",
+        "role": "verb",
+        "note": "动词是「写微评论」：标题＋开头概括/评价＋三段主体＋结尾，200 字内。"
+      },
+      {
+        "text": "。（20分）",
+        "role": "score",
+        "note": "20 分、不超过 200 字；按 5 个采分点准备，每点约 35 字。"
+      }
+    ],
+    "expected": {
+      "questionType": "公文写作",
+      "object": "对杭州亚运科技应用的微评论",
+      "scopeMaterialIds": [
+        "m1"
+      ],
+      "answerForm": "official-doc",
+      "sentenceRange": [
+        4,
+        5
+      ],
+      "pointCountRange": [
+        4,
+        5
+      ]
+    },
+    "traps": [
+      "把开幕式的时间、数字火炬手人数等细节当评论主体。",
+      "把「10 万人协同、5000 个音视频会议」等数据堆进 200 字。",
+      "写成赛事报道或科技产品清单，没有评价。",
+      "只写开幕式，漏掉赛场内/赛场外。",
+      "标题写成「关于杭州亚运的微评论」，不是自拟标题。"
+    ]
+  },
+  "candidates": [
+    {
+      "candidateId": "c-lead-1",
+      "materialId": "m1",
+      "paragraphId": "m1-p1",
+      "quote": "以元宇宙数实互动方式参与火炬接力的一亿多名“数字火炬手”",
+      "role": "measure",
+      "pointId": "q1-p1",
+      "trap": null,
+      "note": "开头概括：一亿多名数字火炬手参与数实互动。"
+    },
+    {
+      "candidateId": "c-lead-2",
+      "materialId": "m1",
+      "paragraphId": "m1-p2",
+      "quote": "亿万观众不再只是场外的围观者，而是借助AR，成为亲身参与者",
+      "role": "meaning",
+      "pointId": "q1-p1",
+      "trap": null,
+      "note": "开头评价：观众从围观者变成参与者。"
+    },
+    {
+      "candidateId": "c-lead-3",
+      "materialId": "m1",
+      "paragraphId": "m1-p3",
+      "quote": "科技的想象力被无限延伸",
+      "role": "meaning",
+      "pointId": "q1-p1",
+      "trap": null,
+      "note": "开头评价：科技想象力被无限延伸。"
+    },
+    {
+      "candidateId": "c-lead-4",
+      "materialId": "m1",
+      "paragraphId": "m1-p7",
+      "quote": "科技助力城市跃级",
+      "role": "meaning",
+      "pointId": "q1-p1",
+      "trap": null,
+      "note": "开头评价：科技助力城市跃级。"
+    },
+    {
+      "candidateId": "c-open-1",
+      "materialId": "m1",
+      "paragraphId": "m1-p1",
+      "quote": "以元宇宙数实互动方式参与火炬接力",
+      "role": "measure",
+      "pointId": "q1-p2",
+      "trap": null,
+      "note": "开幕式：元宇宙数实互动参与火炬接力。"
+    },
+    {
+      "candidateId": "c-open-2",
+      "materialId": "m1",
+      "paragraphId": "m1-p2",
+      "quote": "这是亚运会史上首次场内外观众同屏互动助力点燃火炬",
+      "role": "effect",
+      "pointId": "q1-p2",
+      "trap": null,
+      "note": "开幕式：史上首次场内外同屏互动点炬。"
+    },
+    {
+      "candidateId": "c-open-3",
+      "materialId": "m1",
+      "paragraphId": "m1-p2",
+      "quote": "也是亚运会史上首场开幕式数实融合AR互动",
+      "role": "effect",
+      "pointId": "q1-p2",
+      "trap": null,
+      "note": "开幕式：首场数实融合 AR 互动。"
+    },
+    {
+      "candidateId": "c-open-4",
+      "materialId": "m1",
+      "paragraphId": "m1-p3",
+      "quote": "裸眼3D视效与虚拟影像的结合",
+      "role": "measure",
+      "pointId": "q1-p2",
+      "trap": null,
+      "note": "开幕式：裸眼 3D 与虚拟影像。"
+    },
+    {
+      "candidateId": "c-open-5",
+      "materialId": "m1",
+      "paragraphId": "m1-p3",
+      "quote": "三维动画、AR技术实现了绚烂的电子烟花秀",
+      "role": "measure",
+      "pointId": "q1-p2",
+      "trap": null,
+      "note": "开幕式：AR 电子烟花秀。"
+    },
+    {
+      "candidateId": "c-inside-1",
+      "materialId": "m1",
+      "paragraphId": "m1-p4",
+      "quote": "首创“1+6”数字指挥平台",
+      "role": "measure",
+      "pointId": "q1-p3",
+      "trap": null,
+      "note": "赛场内：1+6 数字指挥平台。"
+    },
+    {
+      "candidateId": "c-inside-2",
+      "materialId": "m1",
+      "paragraphId": "m1-p4",
+      "quote": "数字指挥平台能发挥“一屏观全局、一键决千里”的作用",
+      "role": "effect",
+      "pointId": "q1-p3",
+      "trap": null,
+      "note": "赛场内：一屏观全局、一键决千里。"
+    },
+    {
+      "candidateId": "c-inside-3",
+      "materialId": "m1",
+      "paragraphId": "m1-p4",
+      "quote": "是“智能亚运”的“最强大脑”",
+      "role": "meaning",
+      "pointId": "q1-p3",
+      "trap": null,
+      "note": "赛场内：智能亚运最强大脑。"
+    },
+    {
+      "candidateId": "c-inside-4",
+      "materialId": "m1",
+      "paragraphId": "m1-p5",
+      "quote": "以“一箭九星”发射低轨卫星",
+      "role": "measure",
+      "pointId": "q1-p3",
+      "trap": null,
+      "note": "赛场内：一箭九星低轨卫星。"
+    },
+    {
+      "candidateId": "c-inside-5",
+      "materialId": "m1",
+      "paragraphId": "m1-p5",
+      "quote": "智能服务机器人可以充当“导游”",
+      "role": "measure",
+      "pointId": "q1-p3",
+      "trap": null,
+      "note": "赛场内：智能服务机器人。"
+    },
+    {
+      "candidateId": "c-inside-6",
+      "materialId": "m1",
+      "paragraphId": "m1-p5",
+      "quote": "电子“哈基米”机器狗正“叼着”铁饼撒欢",
+      "role": "measure",
+      "pointId": "q1-p3",
+      "trap": null,
+      "note": "赛场内：机器狗运送铁饼。"
+    },
+    {
+      "candidateId": "c-outside-1",
+      "materialId": "m1",
+      "paragraphId": "m1-p6",
+      "quote": "H市（国际）未来生活节在文三数字生活街启动",
+      "role": "measure",
+      "pointId": "q1-p4",
+      "trap": null,
+      "note": "赛场外：文三数字生活街。"
+    },
+    {
+      "candidateId": "c-outside-2",
+      "materialId": "m1",
+      "paragraphId": "m1-p6",
+      "quote": "在“5G数字生活体验厅”里VR看亚运比赛",
+      "role": "measure",
+      "pointId": "q1-p4",
+      "trap": null,
+      "note": "赛场外：5G 数字生活体验厅。"
+    },
+    {
+      "candidateId": "c-outside-3",
+      "materialId": "m1",
+      "paragraphId": "m1-p6",
+      "quote": "怡然享受数实融合科技应用的时代红利",
+      "role": "effect",
+      "pointId": "q1-p4",
+      "trap": null,
+      "note": "赛场外：享受数实融合红利。"
+    },
+    {
+      "candidateId": "c-outside-4",
+      "materialId": "m1",
+      "paragraphId": "m1-p7",
+      "quote": "为筹办亚运，Z省提升基础设施，科技助力城市跃级",
+      "role": "effect",
+      "pointId": "q1-p4",
+      "trap": null,
+      "note": "赛场外：提升基础设施、城市跃级。"
+    },
+    {
+      "candidateId": "c-outside-5",
+      "materialId": "m1",
+      "paragraphId": "m1-p7",
+      "quote": "累计建设5G基站21.6万个",
+      "role": "effect",
+      "pointId": "q1-p4",
+      "trap": null,
+      "note": "赛场外：5G 基站建设数据。"
+    },
+    {
+      "candidateId": "c-outside-6",
+      "materialId": "m1",
+      "paragraphId": "m1-p7",
+      "quote": "H市“城市大脑”进一步升级",
+      "role": "measure",
+      "pointId": "q1-p4",
+      "trap": null,
+      "note": "赛场外：城市大脑升级。"
+    },
+    {
+      "candidateId": "c-outside-7",
+      "materialId": "m1",
+      "paragraphId": "m1-p7",
+      "quote": "新建超算中心",
+      "role": "measure",
+      "pointId": "q1-p4",
+      "trap": null,
+      "note": "赛场外：新建超算中心。"
+    },
+    {
+      "candidateId": "c-end-1",
+      "materialId": "m1",
+      "paragraphId": "m1-p7",
+      "quote": "科技助力城市跃级",
+      "role": "meaning",
+      "pointId": "q1-p5",
+      "trap": null,
+      "note": "结尾：科技助力城市跃级。"
+    },
+    {
+      "candidateId": "c-end-2",
+      "materialId": "m1",
+      "paragraphId": "m1-p7",
+      "quote": "为城市治理提供智能化的解决方案",
+      "role": "effect",
+      "pointId": "q1-p5",
+      "trap": null,
+      "note": "结尾：城市治理智能化。"
+    },
+    {
+      "candidateId": "c-end-3",
+      "materialId": "m1",
+      "paragraphId": "m1-p7",
+      "quote": "为亚运提供强大算力支持",
+      "role": "effect",
+      "pointId": "q1-p5",
+      "trap": null,
+      "note": "结尾：算力支持。"
+    },
+    {
+      "candidateId": "c-end-4",
+      "materialId": "m1",
+      "paragraphId": "m1-p6",
+      "quote": "怡然享受数实融合科技应用的时代红利",
+      "role": "meaning",
+      "pointId": "q1-p5",
+      "trap": null,
+      "note": "结尾：数实融合的时代红利。"
+    },
+    {
+      "candidateId": "t-proc-1",
+      "materialId": "m1",
+      "paragraphId": "m1-p1",
+      "quote": "2023年09月23日21时55分",
+      "role": "background",
+      "pointId": null,
+      "trap": "process",
+      "note": "开幕式时间是细节，200 字里不要写。"
+    },
+    {
+      "candidateId": "t-data-1",
+      "materialId": "m1",
+      "paragraphId": "m1-p4",
+      "quote": "仅一个数字化办赛平台就能支持近10万人协同、保障每天5000个音视频会议",
+      "role": "measure",
+      "pointId": null,
+      "trap": "process",
+      "note": "平台数据是细节，写「数字指挥平台」即可。"
+    },
+    {
+      "candidateId": "t-proc-2",
+      "materialId": "m1",
+      "paragraphId": "m1-p6",
+      "quote": "与下棋机器人对弈，喝一杯机械臂“智咖大师”手磨的咖啡",
+      "role": "measure",
+      "pointId": null,
+      "trap": "process",
+      "note": "生活街体验细节，200 字里不要展开。"
+    },
+    {
+      "candidateId": "t-data-2",
+      "materialId": "m1",
+      "paragraphId": "m1-p7",
+      "quote": "每万人拥有5G基站数已达32.8个",
+      "role": "measure",
+      "pointId": null,
+      "trap": "process",
+      "note": "基站密度数据，写「基础设施提升」即可。"
+    },
+    {
+      "candidateId": "t-proc-3",
+      "materialId": "m1",
+      "paragraphId": "m1-p3",
+      "quote": "烟雨江南、钱塘潮涌、泼墨山水",
+      "role": "background",
+      "pointId": null,
+      "trap": "process",
+      "note": "视效意象是描写，不是评论要点。"
+    }
+  ],
+  "buckets": [
+    {
+      "bucketId": "b-format",
+      "label": "微评论",
+      "labelSource": "derived",
+      "rationale": "格式层：自拟标题；开头概括新闻报道并评价；主体三段；结尾展望。",
+      "candidateIds": [
+        "c-lead-1",
+        "c-lead-2",
+        "c-lead-3",
+        "c-lead-4"
+      ],
+      "order": 1,
+      "pointId": "q1-p1"
+    },
+    {
+      "bucketId": "b-opening",
+      "label": "开幕式",
+      "labelSource": "material",
+      "rationale": "开幕式：数实互动与 AR 让观众参与点炬，科技想象力无限延伸。",
+      "candidateIds": [
+        "c-open-1",
+        "c-open-2",
+        "c-open-3",
+        "c-open-4",
+        "c-open-5"
+      ],
+      "order": 2,
+      "pointId": "q1-p2"
+    },
+    {
+      "bucketId": "b-inside",
+      "label": "赛场内",
+      "labelSource": "material",
+      "rationale": "赛场内：数字指挥平台、低轨卫星、智能机器人提升办赛和服务水平。",
+      "candidateIds": [
+        "c-inside-1",
+        "c-inside-2",
+        "c-inside-3",
+        "c-inside-4",
+        "c-inside-5",
+        "c-inside-6"
+      ],
+      "order": 3,
+      "pointId": "q1-p3"
+    },
+    {
+      "bucketId": "b-outside",
+      "label": "赛场外",
+      "labelSource": "material",
+      "rationale": "赛场外：数字生活街与基础设施升级，科技助力城市跃级。",
+      "candidateIds": [
+        "c-outside-1",
+        "c-outside-2",
+        "c-outside-3",
+        "c-outside-4",
+        "c-outside-5",
+        "c-outside-6",
+        "c-outside-7"
+      ],
+      "order": 4,
+      "pointId": "q1-p4"
+    },
+    {
+      "bucketId": "b-ending",
+      "label": "未来可期",
+      "labelSource": "derived",
+      "rationale": "结尾：Z 省拥抱科技，城市治理与算力持续升级，未来可期。",
+      "candidateIds": [
+        "c-end-1",
+        "c-end-2",
+        "c-end-3",
+        "c-end-4"
+      ],
+      "order": 5,
+      "pointId": "q1-p5"
+    }
+  ],
+  "shapes": [
+    {
+      "version": "single",
+      "label": "单版本结构",
+      "structure": "标题＋开头概括新闻并评价；主体三段：开幕式 / 赛场内 / 赛场外；结尾展望。",
+      "bucketOrder": [
+        "b-format",
+        "b-opening",
+        "b-inside",
+        "b-outside",
+        "b-ending"
+      ],
+      "sentencePattern": "举办智能亚运 彰显数字动能\nZ省让科技走进亚运，走进城市，激发出无限活力。\n开幕式——无限延伸科技想象力。数实互动，让观众亲身参与火炬点燃；节目结合科技，打造惊艳视效。\n赛场内——利用科技开展服务。数字指挥平台全面掌控赛场状况；低轨卫星和无人机器服务于各种场景。\n赛场外——科技推动城市现代化。打造数字生活街，展示美好科技生活；提升基础设施，助力城市跃级。\nZ省拥抱科技，未来可期！",
+      "wordCount": 185,
+      "risk": "200 字/5 点，每点约 35 字；三段主体只能各一句，不能展开项目细节。",
+      "bestFor": "题干要求根据新闻报道写 200 字微评论时；材料按开幕式/赛场内/赛场外三段展开时。"
+    }
+  ],
+  "referenceAnchors": [
+    {
+      "pointId": "q1-p1",
+      "referenceId": "q1-r1",
+      "quote": "举办智能亚运 彰显数字动能",
+      "note": "参考自拟标题，格式点锚点。"
+    },
+    {
+      "pointId": "q1-p2",
+      "referenceId": "q1-r1",
+      "quote": "开幕式——无限延伸科技想象力。数实互动，让观众亲身参与火炬点燃；节目结合科技，打造惊艳视效",
+      "note": "参考开幕式段。"
+    },
+    {
+      "pointId": "q1-p3",
+      "referenceId": "q1-r1",
+      "quote": "赛场内——利用科技开展服务。数字指挥平台全面掌控赛场状况；低轨卫星和无人机器服务于各种场景",
+      "note": "参考赛场内段。"
+    },
+    {
+      "pointId": "q1-p4",
+      "referenceId": "q1-r1",
+      "quote": "赛场外——科技推动城市现代化。打造数字生活街，展示美好科技生活；提升基础设施，助力城市跃级",
+      "note": "参考赛场外段。"
+    },
+    {
+      "pointId": "q1-p5",
+      "referenceId": "q1-r1",
+      "quote": "Z省拥抱科技，未来可期！",
+      "note": "参考结尾。"
+    }
+  ],
+  "checks": {
+    "summarySentence": "optional",
+    "leadingWordChars": [
+      4,
+      8
+    ],
+    "maxSentenceChars": 45,
+    "formRequirement": "自拟标题；开头概括新闻并评价，主体三段，结尾展望；不超过200字。",
+    "waterWords": [
+      "随着",
+      "背景下",
+      "不断",
+      "进一步",
+      "加大力度",
+      "高度重视",
+      "众所周知",
+      "不难发现",
+      "综上所述",
+      "由此可见",
+      "值得注意的是"
+    ],
+    "formatChecklist": [
+      {
+        "label": "自拟标题",
+        "keywords": [
+          "智能亚运",
+          "数字",
+          "：",
+          "——"
+        ],
+        "required": true
+      },
+      {
+        "label": "开头概括与评价",
+        "keywords": [
+          "Z省",
+          "科技",
+          "亚运",
+          "活力",
+          "数字"
+        ],
+        "required": true
+      },
+      {
+        "label": "三段主体",
+        "keywords": [
+          "开幕式",
+          "赛场内",
+          "赛场外",
+          "数字指挥",
+          "生活街"
+        ],
+        "required": true
+      },
+      {
+        "label": "结尾展望",
+        "keywords": [
+          "未来可期",
+          "拥抱科技",
+          "城市",
+          "升级"
+        ],
+        "required": true
+      }
+    ]
+  },
+  "commonTraps": [
+    "把开幕式的时间、数字火炬手人数等细节当评论主体。",
+    "把「10 万人协同、5000 个音视频会议」等数据堆进 200 字。",
+    "写成赛事报道或科技产品清单，没有评价。",
+    "只写开幕式，漏掉赛场内/赛场外。",
+    "标题写成「关于杭州亚运的微评论」，不是自拟标题。"
+  ],
+  "nextQuestions": [
+    "zhejiang-a-2023/q2",
+    "zhejiang-a-2025/q2",
+    "zhejiang-a-2026/q2"
+  ]
+}

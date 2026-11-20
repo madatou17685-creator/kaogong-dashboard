@@ -48,6 +48,39 @@ const WORKBENCH_KEY = "kg:shenlun-method-workbench:v1";
 const SHENLUN_KEY = "kg:shenlun:v1";
 const HUB_ERRORS_KEY = "kg:shenlun-hub:v1:errors";
 const HANDOFF_KEY = "kg:shenlun-draft-handoff:v1";
+const MODEL_MANIFEST = path.resolve(
+  process.cwd(),
+  "content/shenlun/method-models/manifest.json",
+);
+
+function readModelCountByProvince(prefix: string, fallback: number): number {
+  try {
+    const manifest = JSON.parse(readFileSync(MODEL_MANIFEST, "utf8")) as {
+      models?: Array<{ paperId?: string }>;
+    };
+    const count = (manifest.models ?? []).filter((model) =>
+      model.paperId?.startsWith(prefix),
+    ).length;
+    return count > 0 ? count : fallback;
+  } catch {
+    return fallback;
+  }
+}
+
+function readTotalModelCount(): number {
+  try {
+    const manifest = JSON.parse(readFileSync(MODEL_MANIFEST, "utf8")) as {
+      models?: unknown[];
+    };
+    return manifest.models?.length ?? 12;
+  } catch {
+    return 12;
+  }
+}
+
+const JIANGSU_MODEL_COUNT = readModelCountByProvince("jiangsu-a-", 10);
+const ZHEJIANG_MODEL_COUNT = readModelCountByProvince("zhejiang-a-", 10);
+const TOTAL_MODEL_COUNT = readTotalModelCount();
 
 function parseArgs(argv: string[]): Args {
   const args: Args = {
@@ -201,10 +234,11 @@ async function navigate(
   base: string,
   pagePath: string,
 ): Promise<boolean> {
+  const expectedPath = new URL(`${base}${pagePath}`).pathname;
   await cdp.send("Page.navigate", { url: `${base}${pagePath}` });
   return waitForCondition(
     cdp,
-    `location.pathname === ${JSON.stringify(pagePath)} && document.readyState === "complete"`,
+    `location.pathname === ${JSON.stringify(expectedPath)} && document.readyState === "complete"`,
     15_000,
   );
 }
@@ -213,7 +247,8 @@ async function clickSelector(cdp: Cdp, selector: string): Promise<boolean> {
   return evaluate<boolean>(
     cdp,
     `(() => {
-      const el = document.querySelector(${JSON.stringify(selector)});
+      const nodes = [...document.querySelectorAll(${JSON.stringify(selector)})];
+      const el = nodes.find((node) => !node.closest("[hidden]")) ?? nodes[0];
       if (!(el instanceof HTMLElement)) return false;
       el.click();
       return true;
@@ -230,7 +265,7 @@ async function clickByText(
     cdp,
     `(() => {
       const nodes = [...document.querySelectorAll(${JSON.stringify(selector)})];
-      const el = nodes.find((node) => (node.textContent || "").includes(${JSON.stringify(text)}));
+      const el = nodes.find((node) => !node.closest("[hidden]") && (node.textContent || "").includes(${JSON.stringify(text)})) ?? nodes.find((node) => (node.textContent || "").includes(${JSON.stringify(text)}));
       if (!(el instanceof HTMLElement)) return false;
       el.click();
       return true;
@@ -246,7 +281,8 @@ async function setInput(
   return evaluate<boolean>(
     cdp,
     `(() => {
-      const el = document.querySelector(${JSON.stringify(selector)});
+      const nodes = [...document.querySelectorAll(${JSON.stringify(selector)})];
+      const el = nodes.find((node) => !node.closest("[hidden]")) ?? nodes[0];
       if (!(el instanceof HTMLInputElement)) return false;
       const setter = Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, "value")?.set;
       if (!setter) return false;
@@ -265,7 +301,8 @@ async function setSelect(
   return evaluate<boolean>(
     cdp,
     `(() => {
-      const el = document.querySelector(${JSON.stringify(selector)});
+      const nodes = [...document.querySelectorAll(${JSON.stringify(selector)})];
+      const el = nodes.find((node) => !node.closest("[hidden]")) ?? nodes[0];
       if (!(el instanceof HTMLSelectElement)) return false;
       el.value = ${JSON.stringify(value)};
       el.dispatchEvent(new Event("change", { bubbles: true }));
@@ -298,6 +335,8 @@ async function clearStorage(cdp: Cdp, key: string): Promise<void> {
     `localStorage.removeItem(${JSON.stringify(key)})`,
   );
 }
+
+/** Next 的流式 SSR 会在 body 下留一个 hidden 的 S:1 外壳；查询时过滤 hidden，不要手动删除节点。 */
 
 function workbenchStore(state: Record<string, unknown>): string {
   return JSON.stringify({
@@ -416,13 +455,28 @@ async function main(): Promise<void> {
       if (method !== "GET") nonGetRequests.push(`${method} ${url}`);
     });
     cdp.on("Runtime.consoleAPICalled", (params) => {
-      const entry = params as { type?: string; args?: Array<{ value?: unknown }> };
+      const entry = params as {
+        type?: string;
+        args?: Array<{
+          value?: unknown;
+          description?: string;
+          className?: string;
+          preview?: unknown;
+        }>;
+      };
       if (entry.type !== "error") return;
       consoleErrors.push(
         (entry.args ?? [])
-          .map((item) => String(item.value ?? ""))
+          .map((item) => {
+            if (typeof item.description === "string" && item.description) {
+              return item.description;
+            }
+            if (item.value !== undefined) return String(item.value);
+            if (item.preview !== undefined) return JSON.stringify(item.preview);
+            return item.className ?? "";
+          })
           .join(" ")
-          .slice(0, 300),
+          .slice(0, 2000),
       );
     });
     cdp.on("Runtime.exceptionThrown", (params) => {
@@ -459,7 +513,7 @@ async function main(): Promise<void> {
       "零状态工作台入口出现",
       await waitForCondition(
         cdp,
-        'document.querySelector("[data-shenlun-workbench-link]")?.textContent?.includes("工作台 0/6") === true',
+        `[...document.querySelectorAll("[data-shenlun-workbench-link]")].some((el) => !el.closest("[hidden]") && el.textContent?.includes("工作台 0/${JIANGSU_MODEL_COUNT}"))`,
         15_000,
       ),
     );
@@ -468,7 +522,7 @@ async function main(): Promise<void> {
       "入口指向目录",
       await evaluate<string | null>(
         cdp,
-        'document.querySelector("[data-shenlun-workbench-link]")?.getAttribute("href") ?? null',
+        '[...document.querySelectorAll("[data-shenlun-workbench-link]")].find((el) => !el.closest("[hidden]"))?.getAttribute("href") ?? null',
       ),
       "/shenlun/workbench",
     );
@@ -490,7 +544,7 @@ async function main(): Promise<void> {
     );
     steps.push(hubZero);
 
-    // 0.2 目录：8 个模型、题型/省份筛选、提出对策占位、同类题标签。
+    // 0.2 目录：12 个模型、题型/省份筛选、提出对策占位、同类题标签。
     const directory = makeStep("/shenlun/workbench", "工作台目录与筛选");
     checkTrue(
       directory,
@@ -499,10 +553,10 @@ async function main(): Promise<void> {
     );
     checkTrue(
       directory,
-      "8 张模型卡",
+      `${TOTAL_MODEL_COUNT} 张模型卡`,
       await waitForCondition(
         cdp,
-        'document.querySelectorAll("[data-workbench-directory-card]").length === 8',
+        `[...document.querySelectorAll("[data-workbench-directory-card]")].filter((el) => !el.closest("[hidden]")).length === ${TOTAL_MODEL_COUNT}`,
         15_000,
       ),
     );
@@ -511,7 +565,7 @@ async function main(): Promise<void> {
       "提出对策占位",
       await evaluate<boolean>(
         cdp,
-        'document.querySelector("[data-workbench-directory-no-real]") !== null',
+        '[...document.querySelectorAll("[data-workbench-directory-no-real]")].some((el) => !el.closest("[hidden]"))',
       ),
       true,
     );
@@ -523,42 +577,68 @@ async function main(): Promise<void> {
       "2026 Q1 同类题标签",
       await evaluate<boolean>(
         cdp,
-        `(document.querySelector('[data-workbench-directory-card="jiangsu-a-2026/q1"]')?.textContent ?? "").includes("2025 江苏 A Q1 · 归纳概括")`,
+        `[...document.querySelectorAll('[data-workbench-directory-card="jiangsu-a-2026/q1"]')].find((el) => !el.closest("[hidden]"))?.textContent?.includes("2025 江苏 A Q1 · 归纳概括")`,
+      ),
+    );
+    checkTrue(
+      directory,
+      "全部覆盖行",
+      await evaluate<boolean>(
+        cdp,
+        `(() => {
+          const el = [...document.querySelectorAll("[data-workbench-coverage]")].find((node) => !node.closest("[hidden]"));
+          return el?.getAttribute("data-workbench-coverage-total") === "43" &&
+            el?.getAttribute("data-workbench-coverage-small") === "32" &&
+            el?.getAttribute("data-workbench-coverage-modeled") === "${TOTAL_MODEL_COUNT}";
+        })()`,
       ),
     );
     await clickSelector(cdp, '[data-workbench-directory-type="综合分析"]');
     await sleep(200);
     check(
       directory,
-      "分析筛选 3 张",
+      "分析筛选 5 张",
       await evaluate<number>(
         cdp,
-        'document.querySelectorAll("[data-workbench-directory-card]").length',
+        '[...document.querySelectorAll("[data-workbench-directory-card]")].filter((el) => !el.closest("[hidden]")).length',
       ),
-      3,
+      5,
     );
     await clickSelector(cdp, '[data-workbench-directory-type="all"]');
     await clickSelector(cdp, '[data-workbench-directory-province="zhejiang-a"]');
     await sleep(200);
     check(
       directory,
-      "浙江筛选 2 张",
+      `浙江筛选 ${ZHEJIANG_MODEL_COUNT} 张`,
       await evaluate<number>(
         cdp,
-        'document.querySelectorAll("[data-workbench-directory-card]").length',
+        '[...document.querySelectorAll("[data-workbench-directory-card]")].filter((el) => !el.closest("[hidden]")).length',
       ),
-      2,
+      ZHEJIANG_MODEL_COUNT,
+    );
+    checkTrue(
+      directory,
+      "浙江覆盖行",
+      await evaluate<boolean>(
+        cdp,
+        `(() => {
+          const el = [...document.querySelectorAll("[data-workbench-coverage]")].find((node) => !node.closest("[hidden]"));
+          return el?.getAttribute("data-workbench-coverage-total") === "15" &&
+            el?.getAttribute("data-workbench-coverage-small") === "10" &&
+            el?.getAttribute("data-workbench-coverage-modeled") === "${ZHEJIANG_MODEL_COUNT}";
+        })()`,
+      ),
     );
     await clickSelector(cdp, '[data-workbench-directory-province="all"]');
     await sleep(200);
     check(
       directory,
-      "清除筛选后 8 张",
+      `清除筛选后 ${TOTAL_MODEL_COUNT} 张`,
       await evaluate<number>(
         cdp,
-        'document.querySelectorAll("[data-workbench-directory-card]").length',
+        '[...document.querySelectorAll("[data-workbench-directory-card]")].filter((el) => !el.closest("[hidden]")).length',
       ),
-      8,
+      TOTAL_MODEL_COUNT,
     );
     steps.push(directory);
 
@@ -570,14 +650,14 @@ async function main(): Promise<void> {
       "工作台就绪",
       await waitForCondition(
         cdp,
-        'document.querySelector("[data-shenlun-workbench]")?.getAttribute("data-workbench-ready") === "1"',
+        '[...document.querySelectorAll("[data-shenlun-workbench]")].some((el) => !el.closest("[hidden]") && el.getAttribute("data-workbench-ready") === "1")',
         15_000,
       ),
     );
     check(
       q1,
       "5 个阶段",
-      await evaluate<number>(cdp, 'document.querySelectorAll("[data-workbench-stage-nav] button").length'),
+      await evaluate<number>(cdp, '(() => { const root = [...document.querySelectorAll("[data-shenlun-workbench]")].find((el) => !el.closest("[hidden]")); return root ? root.querySelectorAll("[data-workbench-stage-nav] button").length : 0; })()'),
       5,
     );
     check(
@@ -585,20 +665,21 @@ async function main(): Promise<void> {
       "m1-p4 只渲染一次",
       await evaluate<number>(
         cdp,
-        '[...document.querySelectorAll("[data-shenlun-workbench] [data-shenlun-annotation-paragraph=\\"m1-p4\\"]")].length',
+        '(() => { const root = [...document.querySelectorAll("[data-shenlun-workbench]")].find((el) => !el.closest("[hidden]")); return root ? root.querySelectorAll(\'[data-shenlun-annotation-paragraph="m1-p4"]\').length : 0; })()',
       ),
       1,
     );
     await setSelect(cdp, "[data-workbench-card='audit'] select", "归纳概括");
     const auditInputs = await evaluate<number>(
       cdp,
-      'document.querySelectorAll("[data-workbench-card=\\"audit\\"] input").length',
+      '(() => { const root = [...document.querySelectorAll("[data-shenlun-workbench]")].find((el) => !el.closest("[hidden]")); return root ? root.querySelectorAll("[data-workbench-card=\'audit\'] input").length : 0; })()',
     );
     check(q1, "审题 5 个输入", auditInputs, 5);
     await evaluate(
       cdp,
       `(() => {
-        const inputs = [...document.querySelectorAll("[data-workbench-card='audit'] input")];
+        const root = [...document.querySelectorAll("[data-shenlun-workbench]")].find((el) => !el.closest("[hidden]"));
+        const inputs = root ? [...root.querySelectorAll("[data-workbench-card='audit'] input")] : [];
         const values = ["资料 1–4", "文化创意与地方旅游融合的成效", "一段话", "20 分", "250 字"];
         for (let i = 0; i < inputs.length; i += 1) {
           const setter = Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, "value")?.set;
@@ -621,11 +702,28 @@ async function main(): Promise<void> {
       "找点区出现",
       await waitForCondition(cdp, 'document.querySelector("[data-workbench-card=\\"find\\"]") !== null', 5_000),
     );
+    await evaluate(
+      cdp,
+      `(() => {
+        const panel = document.querySelector("[data-workbench-candidate-panel]");
+        if (panel) panel.open = true;
+      })()`,
+    );
+    await sleep(150);
+    checkTrue(
+      q1,
+      "自选要点入口",
+      await evaluate<boolean>(
+        cdp,
+        'document.querySelector("[data-workbench-action=\\"add-manual-pick\\"]") !== null',
+      ),
+    );
     for (const candidateId of ["c-nj-1", "c-xa-2", "c-sx-1", "c-zg-1", "c-sz-1"]) {
       await evaluate(
         cdp,
         `(() => {
-          const card = document.querySelector('[data-workbench-candidate="${candidateId}"]');
+          const root = [...document.querySelectorAll("[data-shenlun-workbench]")].find((el) => !el.closest("[hidden]"));
+          const card = root && root.querySelector('[data-workbench-candidate="${candidateId}"]');
           const btn = card && [...card.querySelectorAll("button")].find((node) => (node.textContent || "").includes("选入要点篮"));
           if (btn) btn.click();
         })()`,
@@ -639,7 +737,7 @@ async function main(): Promise<void> {
       "命中 5 条",
       await evaluate<boolean>(
         cdp,
-        `(document.querySelector("[data-workbench-card='find']")?.textContent ?? "").includes("命中 5 条")`,
+        `(() => { const root = [...document.querySelectorAll("[data-shenlun-workbench]")].find((el) => !el.closest("[hidden]")); return (root?.querySelector("[data-workbench-card='find']")?.textContent ?? "").includes("命中 5 条"); })()`,
       ),
     );
     steps.push(q1);
@@ -656,7 +754,7 @@ async function main(): Promise<void> {
       "Q1 进行中",
       await waitForCondition(
         cdp,
-        `document.querySelector('[data-workbench-directory-card="jiangsu-a-2025/q1"]')?.getAttribute("data-workbench-directory-status") === "in-progress"`,
+        `[...document.querySelectorAll('[data-workbench-directory-card="jiangsu-a-2025/q1"]')].find((el) => !el.closest("[hidden]"))?.getAttribute("data-workbench-directory-status") === "in-progress"`,
         15_000,
       ),
     );
@@ -690,16 +788,16 @@ async function main(): Promise<void> {
       "2023 Q2 已完成",
       await waitForCondition(
         cdp,
-        `document.querySelector('[data-workbench-directory-card="jiangsu-a-2023/q2"]')?.getAttribute("data-workbench-directory-status") === "completed"`,
+        `[...document.querySelectorAll('[data-workbench-directory-card="jiangsu-a-2023/q2"]')].find((el) => !el.closest("[hidden]"))?.getAttribute("data-workbench-directory-status") === "completed"`,
         15_000,
       ),
     );
     checkTrue(
       directoryCompleted,
-      "完成计数 1/8",
+      `完成计数 1/${TOTAL_MODEL_COUNT}`,
       await evaluate<boolean>(
         cdp,
-        'document.body.textContent?.includes("1 / 8 已完成") === true',
+        `document.body.textContent?.includes("1 / ${TOTAL_MODEL_COUNT} 已完成") === true`,
       ),
     );
     checkTrue(
@@ -716,13 +814,13 @@ async function main(): Promise<void> {
       "同类题显示年份/省份/题型",
       await waitForCondition(
         cdp,
-        `[...document.querySelectorAll("[data-workbench-next-question]")].some((node) => (node.textContent ?? "").includes("2025 江苏 A Q2 · 综合分析"))`,
+        `[...document.querySelectorAll("[data-workbench-next-question]")].filter((el) => !el.closest("[hidden]")).some((node) => (node.textContent ?? "").includes("2025 江苏 A Q2 · 综合分析"))`,
         15_000,
       ),
     );
     checkTrue(
       directoryCompleted,
-      "Hub 工作台 1/6",
+      `Hub 工作台 1/${JIANGSU_MODEL_COUNT}`,
       await navigate(cdp, args.base, "/shenlun"),
     );
     checkTrue(
@@ -730,11 +828,62 @@ async function main(): Promise<void> {
       "Hub 完成计数回显",
       await waitForCondition(
         cdp,
-        'document.querySelector("[data-shenlun-workbench-link]")?.textContent?.includes("工作台 1/6") === true',
+        `[...document.querySelectorAll("[data-shenlun-workbench-link]")].some((el) => !el.closest("[hidden]") && el.textContent?.includes("工作台 1/${JIANGSU_MODEL_COUNT}"))`,
         15_000,
       ),
     );
     steps.push(directoryCompleted);
+
+    // 1.3 目录筛选：URL 初始筛选 + 计数联动。
+    const filteredDirectory = makeStep(
+      "/shenlun/workbench?province=zhejiang-a&type=综合分析",
+      "目录筛选与 URL",
+    );
+    checkTrue(
+      filteredDirectory,
+      "打开筛选",
+      await navigate(
+        cdp,
+        args.base,
+        `/shenlun/workbench?province=zhejiang-a&type=${encodeURIComponent("综合分析")}`,
+      ),
+    );
+    checkTrue(
+      filteredDirectory,
+      "省份筛选激活",
+      await waitForCondition(
+        cdp,
+        `document.querySelector('[data-workbench-directory-province="zhejiang-a"]')?.getAttribute("aria-pressed") === "true"`,
+        15_000,
+      ),
+    );
+    checkTrue(
+      filteredDirectory,
+      "题型筛选激活",
+      await evaluate<boolean>(
+        cdp,
+        `document.querySelector('[data-workbench-directory-type="综合分析"]')?.getAttribute("aria-pressed") === "true"`,
+      ),
+    );
+    checkTrue(
+      filteredDirectory,
+      "只剩 1 题",
+      await waitForCondition(
+        cdp,
+        `[...document.querySelectorAll("[data-workbench-directory-card]")].filter((el) => !el.closest("[hidden]")).length === 1`,
+        5_000,
+      ),
+    );
+    checkTrue(
+      filteredDirectory,
+      "筛选汇总 0/1",
+      await waitForCondition(
+        cdp,
+        `[...document.querySelectorAll("[data-workbench-directory-summary]")].some((el) => !el.closest("[hidden]") && el.getAttribute("data-workbench-directory-summary") === "0/1")`,
+        5_000,
+      ),
+    );
+    steps.push(filteredDirectory);
 
     // 2. 江苏 Q3：assembled → handoff → 作答页
     const handoff = makeStep("/shenlun/workbench/jiangsu-a-2026/q3", "handoff 到作答页");
@@ -779,19 +928,27 @@ async function main(): Promise<void> {
       "Q3 工作台就绪",
       await waitForCondition(
         cdp,
-        'document.querySelector("[data-shenlun-workbench]")?.getAttribute("data-workbench-ready") === "1"',
+        '[...document.querySelectorAll("[data-shenlun-workbench]")].some((el) => !el.closest("[hidden]") && el.getAttribute("data-workbench-ready") === "1")',
         15_000,
       ),
     );
     checkTrue(
       handoff,
       "Q3 组装答案出现",
-      await waitForCondition(cdp, 'document.querySelector("[data-workbench-assembled]") !== null', 15_000),
+      await waitForCondition(
+        cdp,
+        '[...document.querySelectorAll("[data-workbench-assembled]")].some((el) => !el.closest("[hidden]"))',
+        15_000,
+      ),
     );
     checkTrue(
       handoff,
       "公文格式自检出现",
-      await waitForCondition(cdp, 'document.querySelector("[data-workbench-format-check]") !== null', 5_000),
+      await waitForCondition(
+        cdp,
+        '[...document.querySelectorAll("[data-workbench-format-check]")].some((el) => !el.closest("[hidden]"))',
+        5_000,
+      ),
     );
     checkTrue(handoff, "点击去作答页", await clickSelector(cdp, "[data-workbench-action='handoff']"));
     checkTrue(
@@ -799,14 +956,23 @@ async function main(): Promise<void> {
       "跳转到作答页",
       await waitForCondition(cdp, 'location.pathname === "/shenlun/q/jiangsu-a-2026/q3"', 15_000),
     );
-    await sleep(800);
+    await waitForCondition(
+      cdp,
+      `[...document.querySelectorAll("[data-shenlun-ready]")].some((el) => !el.closest("[hidden]") && el.getAttribute("data-shenlun-ready") === "true")`,
+      15_000,
+    );
+    await waitForCondition(
+      cdp,
+      `[...document.querySelectorAll("[data-shenlun-handoff-notice]")].some((el) => !el.closest("[hidden]") && el.getAttribute("data-shenlun-handoff-notice") === "applied")`,
+      15_000,
+    );
     checkTrue(
       handoff,
       "作答页回填工作台草稿",
       await evaluate<boolean>(
         cdp,
         `(() => {
-          const textarea = document.querySelector('textarea[aria-label*="作答"]');
+          const textarea = [...document.querySelectorAll('textarea[aria-label*="作答"]')].find((el) => !el.closest("[hidden]"));
           return textarea instanceof HTMLTextAreaElement && textarea.value.includes("专题讲座上的总结");
         })()`,
       ),
@@ -816,7 +982,10 @@ async function main(): Promise<void> {
       "handoff 提示 applied",
       await evaluate<string | null>(
         cdp,
-        `document.querySelector("[data-shenlun-handoff-notice]")?.getAttribute("data-shenlun-handoff-notice") ?? null`,
+        `(() => {
+          const el = [...document.querySelectorAll("[data-shenlun-handoff-notice]")].find((node) => !node.closest("[hidden]"));
+          return el?.getAttribute("data-shenlun-handoff-notice") ?? null;
+        })()`,
       ),
       "applied",
     );
@@ -860,14 +1029,14 @@ async function main(): Promise<void> {
       "Q1 复盘就绪",
       await waitForCondition(
         cdp,
-        'document.querySelector("[data-shenlun-workbench]")?.getAttribute("data-workbench-ready") === "1"',
+        '[...document.querySelectorAll("[data-shenlun-workbench]")].some((el) => !el.closest("[hidden]") && el.getAttribute("data-workbench-ready") === "1")',
         15_000,
       ),
     );
     checkTrue(
       sync,
       "错因同步区出现",
-      await waitForCondition(cdp, 'document.querySelector("[data-workbench-error-sync]") !== null', 15_000),
+      await waitForCondition(cdp, '[...document.querySelectorAll("[data-workbench-error-sync]")].some((el) => !el.closest("[hidden]"))', 15_000),
     );
     checkTrue(
       sync,
@@ -931,14 +1100,14 @@ async function main(): Promise<void> {
       "浙江复盘就绪",
       await waitForCondition(
         cdp,
-        'document.querySelector("[data-shenlun-workbench]")?.getAttribute("data-workbench-ready") === "1"',
+        '[...document.querySelectorAll("[data-shenlun-workbench]")].some((el) => !el.closest("[hidden]") && el.getAttribute("data-workbench-ready") === "1")',
         15_000,
       ),
     );
     checkTrue(
       single,
       "复盘区出现",
-      await waitForCondition(cdp, 'document.querySelector("[data-workbench-card=\\"review\\"]") !== null', 15_000),
+      await waitForCondition(cdp, '[...document.querySelectorAll("[data-workbench-card=\\"review\\"]")].some((el) => !el.closest("[hidden]"))', 15_000),
     );
     checkTrue(
       single,

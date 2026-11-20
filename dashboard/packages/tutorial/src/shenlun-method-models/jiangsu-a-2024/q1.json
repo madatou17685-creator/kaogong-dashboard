@@ -1,0 +1,673 @@
+{
+  "schemaVersion": 1,
+  "methodVersion": "2026-11-20.1",
+  "questionKey": "jiangsu-a-2024/q1",
+  "questionType": "归纳概括",
+  "audit": {
+    "chunks": [
+      {
+        "text": "“给定资料1-4”",
+        "role": "scope",
+        "note": "材料范围锁定为资料 1–4；资料 4 里的航班、听书、短视频都属于本题范围，不要读到别的题的材料。"
+      },
+      {
+        "text": "列举了阅读活动中的一些新现象",
+        "role": "noun",
+        "note": "「新现象」只是引子，不是作答对象；答案要落到不同群体的收获。"
+      },
+      {
+        "text": "，展现了不同群体采用不同方式在阅读活动中取得的相应收获",
+        "role": "noun",
+        "note": "三个要素必须成对：不同群体 + 不同方式 + 相应收获；只写群体名或只写收获都会漏点。"
+      },
+      {
+        "text": "，请用一段话",
+        "role": "requirement",
+        "note": "形式要求「一段话」；不分条、不加序号、不写小标题。"
+      },
+      {
+        "text": "对此进行归纳概括",
+        "role": "verb",
+        "note": "动词定题型：归纳概括；压成要点，不做分析评价，不写空泛总括。"
+      },
+      {
+        "text": "。（20分）",
+        "role": "score",
+        "note": "20 分、不超过 250 字；按 5 个采分点、4 个群体准备。"
+      }
+    ],
+    "expected": {
+      "questionType": "归纳概括",
+      "object": "不同群体采用不同方式在阅读活动中取得的相应收获",
+      "scopeMaterialIds": [
+        "m1",
+        "m2",
+        "m3",
+        "m4"
+      ],
+      "answerForm": "one-paragraph",
+      "sentenceRange": [
+        3,
+        5
+      ],
+      "pointCountRange": [
+        4,
+        5
+      ]
+    },
+    "traps": [
+      "把「阅读新现象」本身当答案：只写有声图书馆、文博热、航班，不写群体收获。",
+      "漏掉「方式→收获」的对应：只写残障人士、公众、老年人，没有方式和收获。",
+      "把材料里的数据、活动流程当要点：接待人次、榜单、航班细节挤占字数。",
+      "开头写空泛总括句，后面四条反而没写全。",
+      "把资料 4 的航班故事写成一段，超出「一段话、250字」。"
+    ]
+  },
+  "candidates": [
+    {
+      "candidateId": "c-sum-1",
+      "materialId": "m4",
+      "paragraphId": "m4-p6",
+      "quote": "丰富多彩的阅读形式极大激发了越来越多人的阅读热情",
+      "role": "effect",
+      "pointId": "q1-p1",
+      "trap": null,
+      "note": "总括性收束：阅读形式变多，阅读热情被激发；可放最后一句，不强行要求。"
+    },
+    {
+      "candidateId": "c-sum-2",
+      "materialId": "m4",
+      "paragraphId": "m4-p3",
+      "quote": "各具特色的阅读新景观正层出不穷地涌现",
+      "role": "meaning",
+      "pointId": "q1-p1",
+      "trap": null,
+      "note": "总起句：阅读新景观层出不穷，是四个群体的共同背景。"
+    },
+    {
+      "candidateId": "c-sum-3",
+      "materialId": "m2",
+      "paragraphId": "m2-p4",
+      "quote": "公众对文化滋养的需求有多强烈，阅读的支脉就会延伸得有多远",
+      "role": "meaning",
+      "pointId": "q1-p1",
+      "trap": null,
+      "note": "总括判断：需求越强，阅读的支脉延伸越远；可作收束。"
+    },
+    {
+      "candidateId": "c-d-1",
+      "materialId": "m1",
+      "paragraphId": "m1-p1",
+      "quote": "《马拉喀什条约》的生效实施，让这种幸福来得特别强烈",
+      "role": "measure",
+      "pointId": "q1-p2",
+      "trap": null,
+      "note": "残障人士的总方式：条约生效实施，让阅读幸福更强烈。"
+    },
+    {
+      "candidateId": "c-d-2",
+      "materialId": "m1",
+      "paragraphId": "m1-p2",
+      "quote": "今后她会听到更多精彩的故事，欣赏到更多的有声读物",
+      "role": "effect",
+      "pointId": "q1-p2",
+      "trap": null,
+      "note": "视障儿童的具体收获：更多故事与有声读物。"
+    },
+    {
+      "candidateId": "c-d-3",
+      "materialId": "m1",
+      "paragraphId": "m1-p2",
+      "quote": "以前从没想过能比普通观众更早看到一部电影",
+      "role": "effect",
+      "pointId": "q1-p2",
+      "trap": null,
+      "note": "无障碍公益专场的收获：更早看到电影，参与感提升。"
+    },
+    {
+      "candidateId": "c-d-4",
+      "materialId": "m1",
+      "paragraphId": "m1-p3",
+      "quote": "在视障阅览室开展文化体验和交流活动",
+      "role": "measure",
+      "pointId": "q1-p2",
+      "trap": null,
+      "note": "方式：视障阅览室的文化体验与交流活动。"
+    },
+    {
+      "candidateId": "c-d-5",
+      "materialId": "m1",
+      "paragraphId": "m1-p4",
+      "quote": "社会的无障碍软硬件发展都得到了更多支持",
+      "role": "effect",
+      "pointId": "q1-p2",
+      "trap": null,
+      "note": "社会层面的收获：无障碍软硬件获得更多支持。"
+    },
+    {
+      "candidateId": "c-d-6",
+      "materialId": "m1",
+      "paragraphId": "m1-p4",
+      "quote": "障碍人群尤其是残障者的社会融合也更多提升",
+      "role": "effect",
+      "pointId": "q1-p2",
+      "trap": null,
+      "note": "最直接的收获：残障者社会融合度提升。"
+    },
+    {
+      "candidateId": "c-g-1",
+      "materialId": "m2",
+      "paragraphId": "m2-p1",
+      "quote": "当下大众对文博场馆的关注度越来越高",
+      "role": "effect",
+      "pointId": "q1-p3",
+      "trap": null,
+      "note": "公众层面的收获：文博场馆关注度升高。"
+    },
+    {
+      "candidateId": "c-g-2",
+      "materialId": "m2",
+      "paragraphId": "m2-p2",
+      "quote": "到博物馆去，某种程度上可以看作是阅读的跨界和延伸",
+      "role": "meaning",
+      "pointId": "q1-p3",
+      "trap": null,
+      "note": "文博热的阅读意义：阅读的跨界和延伸。"
+    },
+    {
+      "candidateId": "c-g-3",
+      "materialId": "m2",
+      "paragraphId": "m2-p4",
+      "quote": "将敦煌藏经洞及室藏6万多卷珍贵文物搬上“云端”",
+      "role": "measure",
+      "pointId": "q1-p3",
+      "trap": null,
+      "note": "数字化方式：数字藏经洞把文物搬上云端。"
+    },
+    {
+      "candidateId": "c-g-4",
+      "materialId": "m2",
+      "paragraphId": "m2-p4",
+      "quote": "沉浸式体验国宝级文物的前世今生",
+      "role": "effect",
+      "pointId": "q1-p3",
+      "trap": null,
+      "note": "数字化体验的收获：沉浸式体验文物。"
+    },
+    {
+      "candidateId": "c-g-5",
+      "materialId": "m2",
+      "paragraphId": "m2-p3",
+      "quote": "越来越多的年轻人甚至小朋友走进博物馆触摸历史心跳",
+      "role": "effect",
+      "pointId": "q1-p3",
+      "trap": null,
+      "note": "人群扩展：年轻人和小朋友走进博物馆。"
+    },
+    {
+      "candidateId": "c-g-6",
+      "materialId": "m2",
+      "paragraphId": "m2-p4",
+      "quote": "博物馆文创一次次的花样“出圈”",
+      "role": "measure",
+      "pointId": "q1-p3",
+      "trap": null,
+      "note": "文创方式：冰箱贴、丝巾、文创美食让文物出圈。"
+    },
+    {
+      "candidateId": "c-g-7",
+      "materialId": "m2",
+      "paragraphId": "m2-p4",
+      "quote": "让文物以更丰富的载体形式走进寻常百姓家",
+      "role": "effect",
+      "pointId": "q1-p3",
+      "trap": null,
+      "note": "文创的收获：文物以更多载体进入百姓生活。"
+    },
+    {
+      "candidateId": "c-l-1",
+      "materialId": "m3",
+      "paragraphId": "m3-p1",
+      "quote": "“有声图书馆”格外引人注目",
+      "role": "measure",
+      "pointId": "q1-p4",
+      "trap": null,
+      "note": "社区方式：有声图书馆进新时代文明实践所。"
+    },
+    {
+      "candidateId": "c-l-2",
+      "materialId": "m3",
+      "paragraphId": "m3-p1",
+      "quote": "扫码即能在线收听",
+      "role": "measure",
+      "pointId": "q1-p4",
+      "trap": null,
+      "note": "使用方式：扫码即听，无需下载软件。"
+    },
+    {
+      "candidateId": "c-l-3",
+      "materialId": "m3",
+      "paragraphId": "m3-p2",
+      "quote": "“有声图书馆”有效破解了老人的阅读难题",
+      "role": "effect",
+      "pointId": "q1-p4",
+      "trap": null,
+      "note": "老年群体的收获：破解借书难、视力差。"
+    },
+    {
+      "candidateId": "c-l-4",
+      "materialId": "m3",
+      "paragraphId": "m3-p3",
+      "quote": "这样的好地方能自然拉近人与阅读、学习的关系",
+      "role": "effect",
+      "pointId": "q1-p4",
+      "trap": null,
+      "note": "城市书房的收获：拉近人与阅读的关系。"
+    },
+    {
+      "candidateId": "c-l-5",
+      "materialId": "m3",
+      "paragraphId": "m3-p3",
+      "quote": "持续产出新鲜感和吸引力",
+      "role": "effect",
+      "pointId": "q1-p4",
+      "trap": null,
+      "note": "城市书房的收获：持续产出新鲜感和吸引力。"
+    },
+    {
+      "candidateId": "c-l-6",
+      "materialId": "m3",
+      "paragraphId": "m3-p3",
+      "quote": "阅读作为一种生活方式正在潜移默化地改变我们的日常",
+      "role": "effect",
+      "pointId": "q1-p4",
+      "trap": null,
+      "note": "生活层面的收获：阅读成为生活方式。"
+    },
+    {
+      "candidateId": "c-l-7",
+      "materialId": "m3",
+      "paragraphId": "m3-p4",
+      "quote": "带给许多人舒适的阅读体验",
+      "role": "effect",
+      "pointId": "q1-p4",
+      "trap": null,
+      "note": "城市书房的总体收获：舒适阅读体验。"
+    },
+    {
+      "candidateId": "c-m-1",
+      "materialId": "m4",
+      "paragraphId": "m4-p1",
+      "quote": "全国首趟以数字阅读为主题的有声特色航班",
+      "role": "measure",
+      "pointId": "q1-p5",
+      "trap": null,
+      "note": "大众方式：有声特色航班把阅读搬上云端。"
+    },
+    {
+      "candidateId": "c-m-2",
+      "materialId": "m4",
+      "paragraphId": "m4-p2",
+      "quote": "旅客们在云端进入高品质的有声阅读世界",
+      "role": "effect",
+      "pointId": "q1-p5",
+      "trap": null,
+      "note": "航班收获：旅途中的高品质有声阅读。"
+    },
+    {
+      "candidateId": "c-m-3",
+      "materialId": "m4",
+      "paragraphId": "m4-p4",
+      "quote": "听书可以解放双手、双眼，将碎片化时间利用起来",
+      "role": "effect",
+      "pointId": "q1-p5",
+      "trap": null,
+      "note": "听书收获：解放双手双眼、利用碎片时间。"
+    },
+    {
+      "candidateId": "c-m-4",
+      "materialId": "m4",
+      "paragraphId": "m4-p4",
+      "quote": "人们通过播客获取新闻热点、高价值话题和信息，让碎片时间变得更有价值",
+      "role": "effect",
+      "pointId": "q1-p5",
+      "trap": null,
+      "note": "播客收获：获取热点与高价值信息。"
+    },
+    {
+      "candidateId": "c-m-5",
+      "materialId": "m4",
+      "paragraphId": "m4-p5",
+      "quote": "短视频讲书又成为新的热点",
+      "role": "measure",
+      "pointId": "q1-p5",
+      "trap": null,
+      "note": "大众方式：短视频讲书成为新热点。"
+    },
+    {
+      "candidateId": "c-m-6",
+      "materialId": "m4",
+      "paragraphId": "m4-p5",
+      "quote": "对没有读过的书进行初步了解，决定是否再仔细读这本书",
+      "role": "effect",
+      "pointId": "q1-p5",
+      "trap": null,
+      "note": "短视频收获：先初步了解，再决定是否精读。"
+    },
+    {
+      "candidateId": "t-d-bg",
+      "materialId": "m1",
+      "paragraphId": "m1-p1",
+      "quote": "中国盲人登山第一人张洪成功登顶珠穆朗玛峰",
+      "role": "background",
+      "pointId": null,
+      "trap": "background",
+      "note": "张洪登顶是纪录片的背景故事，不是本题要的阅读收获。"
+    },
+    {
+      "candidateId": "t-d-proc",
+      "materialId": "m1",
+      "paragraphId": "m1-p3",
+      "quote": "盲童与机器人无障碍沟通",
+      "role": "measure",
+      "pointId": null,
+      "trap": "process",
+      "note": "这是活动流程细节，写进答案会挤占收获的字数。"
+    },
+    {
+      "candidateId": "t-g-bg",
+      "materialId": "m2",
+      "paragraphId": "m2-p1",
+      "quote": "一份“中博热搜榜”出炉",
+      "role": "background",
+      "pointId": null,
+      "trap": "background",
+      "note": "热搜榜是引出文博热的背景，不是群体的收获。"
+    },
+    {
+      "candidateId": "t-g-data",
+      "materialId": "m2",
+      "paragraphId": "m2-p3",
+      "quote": "南京博物院接待10.5万人次",
+      "role": "measure",
+      "pointId": null,
+      "trap": "process",
+      "note": "接待数据是例子，不是概括后的收获；写一个数据就够，别堆。"
+    },
+    {
+      "candidateId": "t-l-proc",
+      "materialId": "m3",
+      "paragraphId": "m3-p1",
+      "quote": "涵盖世界名著、国学经典、艺术之旅等十个方面",
+      "role": "measure",
+      "pointId": null,
+      "trap": "process",
+      "note": "书目分类是执行细节，不是老年人/社区居民的收获。"
+    },
+    {
+      "candidateId": "t-l-bg",
+      "materialId": "m3",
+      "paragraphId": "m3-p4",
+      "quote": "《扬州市城市书房条例》",
+      "role": "background",
+      "pointId": null,
+      "trap": "background",
+      "note": "地方性法规是背景/保障，不是本题要的阅读收获。"
+    },
+    {
+      "candidateId": "t-m-proc",
+      "materialId": "m4",
+      "paragraphId": "m4-p1",
+      "quote": "机上137名旅客在云端品味书香",
+      "role": "measure",
+      "pointId": null,
+      "trap": "process",
+      "note": "航班人数是现场细节，写进答案会变成故事。"
+    },
+    {
+      "candidateId": "t-m-data",
+      "materialId": "m4",
+      "paragraphId": "m4-p4",
+      "quote": "酷狗音乐发布的《2023听书生态报告》显示",
+      "role": "measure",
+      "pointId": null,
+      "trap": "process",
+      "note": "报告来源是数据背景，不是大众的阅读收获。"
+    }
+  ],
+  "buckets": [
+    {
+      "bucketId": "b-summary",
+      "label": "群体收获",
+      "labelSource": "derived",
+      "rationale": "总括层：不同群体用不同方式获得阅读收获；只收总括句，不强行要求写。",
+      "candidateIds": [
+        "c-sum-1",
+        "c-sum-2",
+        "c-sum-3"
+      ],
+      "order": 1,
+      "pointId": "q1-p1"
+    },
+    {
+      "bucketId": "b-d",
+      "label": "条约保障",
+      "labelSource": "material",
+      "rationale": "残障人士一组：条约生效＋无障碍设施，收获是有声读物、社会融合。",
+      "candidateIds": [
+        "c-d-1",
+        "c-d-2",
+        "c-d-3",
+        "c-d-4",
+        "c-d-5",
+        "c-d-6"
+      ],
+      "order": 2,
+      "pointId": "q1-p2"
+    },
+    {
+      "bucketId": "b-g",
+      "label": "文博延伸",
+      "labelSource": "material",
+      "rationale": "公众一组：实地参观＋数字化体验＋文创，收获是阅读跨界延伸。",
+      "candidateIds": [
+        "c-g-1",
+        "c-g-2",
+        "c-g-3",
+        "c-g-4",
+        "c-g-5",
+        "c-g-6",
+        "c-g-7"
+      ],
+      "order": 3,
+      "pointId": "q1-p3"
+    },
+    {
+      "bucketId": "b-l",
+      "label": "有声书房",
+      "labelSource": "material",
+      "rationale": "老年人与社区居民一组：有声图书馆扫码听书＋城市书房就近阅读。",
+      "candidateIds": [
+        "c-l-1",
+        "c-l-2",
+        "c-l-3",
+        "c-l-4",
+        "c-l-5",
+        "c-l-6",
+        "c-l-7"
+      ],
+      "order": 4,
+      "pointId": "q1-p4"
+    },
+    {
+      "bucketId": "b-m",
+      "label": "碎片听读",
+      "labelSource": "derived",
+      "rationale": "大众一组：有声航班、听书APP、播客、短视频讲书，核心是利用碎片时间。",
+      "candidateIds": [
+        "c-m-1",
+        "c-m-2",
+        "c-m-3",
+        "c-m-4",
+        "c-m-5",
+        "c-m-6"
+      ],
+      "order": 5,
+      "pointId": "q1-p5"
+    }
+  ],
+  "shapes": [
+    {
+      "version": "xiaoma",
+      "label": "小马哥结构",
+      "structure": "按群体成条，一条一群体：残障人士 / 公众 / 老年人与社区居民 / 广大读者；每条用「借助/通过」把方式和收获黏在一句里，不写总括句，最后可用一句收束。",
+      "bucketOrder": [
+        "b-d",
+        "b-g",
+        "b-l",
+        "b-m",
+        "b-summary"
+      ],
+      "sentencePattern": "残障人士借助《马拉喀什条约》和无障碍设施，获得更多有声读物，社会融合度提升；公众通过实地参观和数字化体验文博场馆，实现阅读跨界延伸；老年人和社区居民通过“有声图书馆”和城市书房，享受便捷阅读服务；人们通过有声航班、听书APP和短视频讲书，利用碎片时间获取信息。",
+      "wordCount": 208,
+      "risk": "一条贯穿容易把四个群体的收获压成一句；250 字内必须砍例子，否则某个群体的收获会被合并掉。",
+      "bestFor": "题干只问「收获」、字数卡得紧时；材料群体界限清楚、每条可以独立成句时。"
+    },
+    {
+      "version": "bailu",
+      "label": "白鹭结构",
+      "structure": "先总括一句「不同群体以不同方式获得相应收获」，再逐群体用「群体——方式：…；收获：…」三栏对齐；题干三要素齐全时最稳。",
+      "bucketOrder": [
+        "b-summary",
+        "b-d",
+        "b-g",
+        "b-l",
+        "b-m"
+      ],
+      "sentencePattern": "阅读新现象中，不同群体以不同方式获得相应收获：残障人士——方式：依托《马拉喀什条约》与视障阅览室、无障碍服务；收获：获得有声读物、提升社会融合度。公众——方式：走进文博场馆、体验“数字藏经洞”与文创产品；收获：实现阅读跨界延伸、满足文化滋养需求。",
+      "wordCount": 247,
+      "risk": "三栏对齐会让字数膨胀，250 字内必须压缩例子；总括句若只写空话，会白占字数。",
+      "bestFor": "题干明写「不同群体＋不同方式＋相应收获」三要素时；怕漏栏、需要逐条核对时。"
+    }
+  ],
+  "referenceAnchors": [
+    {
+      "pointId": "q1-p1",
+      "referenceId": "q1-r1",
+      "quote": "不同群体在不同阅读活动中取得相应收获",
+      "note": "粉笔版的总括句。"
+    },
+    {
+      "pointId": "q1-p1",
+      "referenceId": "q1-r3",
+      "quote": "阅读新现象中，不同群体以不同方式获得相应收获",
+      "note": "白鹭版的总括句。"
+    },
+    {
+      "pointId": "q1-p2",
+      "referenceId": "q1-r1",
+      "quote": "残障人士得益于《马拉喀什条约》的实施，特殊阅读需求关注度提升，获得更多无障碍阅读资源，享受阅读乐趣，提升社会融合度",
+      "note": "粉笔版残障人士一条。"
+    },
+    {
+      "pointId": "q1-p2",
+      "referenceId": "q1-r2",
+      "quote": "残障人士借助《马拉喀什条约》实施和无障碍设施，获得更多有声读物与无障碍文化服务，特殊阅读需求受到关注，社会融合度提升",
+      "note": "小马哥版残障人士一条。"
+    },
+    {
+      "pointId": "q1-p2",
+      "referenceId": "q1-r3",
+      "quote": "残障人士——方式：依托《马拉喀什条约》与视障阅览室、无障碍服务",
+      "note": "白鹭版方式栏。"
+    },
+    {
+      "pointId": "q1-p3",
+      "referenceId": "q1-r1",
+      "quote": "公众对文博场馆的关注度日益提升，通过实地参观和数字化体验历史文化，实现了阅读的跨界延伸，满足对文化滋养的需求",
+      "note": "粉笔版公众一条。"
+    },
+    {
+      "pointId": "q1-p3",
+      "referenceId": "q1-r2",
+      "quote": "公众通过实地参观文博场馆和数字化体验，实现阅读跨界延伸，满足文化滋养需求",
+      "note": "小马哥版公众一条。"
+    },
+    {
+      "pointId": "q1-p3",
+      "referenceId": "q1-r3",
+      "quote": "公众——方式：走进文博场馆、体验“数字藏经洞”与文创产品",
+      "note": "白鹭版方式栏。"
+    },
+    {
+      "pointId": "q1-p4",
+      "referenceId": "q1-r1",
+      "quote": "老年人、社区居民等通过“有声图书馆”和城市书房，享受便捷舒适阅读服务，提升阅读新鲜感和吸引力，改变日常生活",
+      "note": "粉笔版老年人与社区居民一条。"
+    },
+    {
+      "pointId": "q1-p4",
+      "referenceId": "q1-r2",
+      "quote": "老年人和社区居民通过“有声图书馆”扫码听书、城市书房就近阅读，破解借书难、视力差的问题，享受便捷服务，养成阅读习惯",
+      "note": "小马哥版老年人与社区居民一条。"
+    },
+    {
+      "pointId": "q1-p4",
+      "referenceId": "q1-r3",
+      "quote": "老年人与社区居民——方式：使用“有声图书馆”扫码听书、到城市书房就近阅读",
+      "note": "白鹭版方式栏。"
+    },
+    {
+      "pointId": "q1-p5",
+      "referenceId": "q1-r1",
+      "quote": "人们通过有声特色航班、听书APP等阅读新手段，高效利用碎片化时间，获取新闻热点、高价值话题和信息，丰富了阅读方式，激发阅读热情",
+      "note": "粉笔版大众一条。"
+    },
+    {
+      "pointId": "q1-p5",
+      "referenceId": "q1-r2",
+      "quote": "人们通过有声航班、听书APP、播客、短视频讲书等新手段，利用碎片化时间获取信息，丰富阅读方式、激发阅读热情",
+      "note": "小马哥版大众一条。"
+    },
+    {
+      "pointId": "q1-p5",
+      "referenceId": "q1-r3",
+      "quote": "广大读者——方式：乘坐有声航班、使用听书APP与播客、观看讲书短视频",
+      "note": "白鹭版方式栏。"
+    }
+  ],
+  "checks": {
+    "summarySentence": "forbidden",
+    "leadingWordChars": [
+      4,
+      8
+    ],
+    "maxSentenceChars": 45,
+    "formRequirement": "一段话；不分条、不加序号、不写小标题；不超过250字。",
+    "waterWords": [
+      "随着",
+      "背景下",
+      "不断",
+      "进一步",
+      "加大力度",
+      "高度重视",
+      "众所周知",
+      "不难发现",
+      "综上所述",
+      "由此可见",
+      "值得注意的是"
+    ]
+  },
+  "commonTraps": [
+    "把「新现象」本身当答案：只写有声图书馆、文博热、航班，不写群体收获。",
+    "漏掉「方式→收获」的对应：只写群体名或只写收获。",
+    "把数据、活动流程当要点：接待人次、榜单、航班细节挤占字数。",
+    "写空泛总括句，后面四条反而没写全。",
+    "四个群体混成两条，某个群体的收获被合并掉。"
+  ],
+  "nextQuestions": [
+    "jiangsu-a-2025/q1",
+    "jiangsu-a-2026/q1",
+    "jiangsu-a-2023/q1"
+  ]
+}

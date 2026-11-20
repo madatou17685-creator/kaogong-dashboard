@@ -9,7 +9,11 @@ import { Panel } from "@/components/panel";
 import { EmptyState } from "@/components/states";
 import { WorkbenchDirectory } from "@/components/shenlun/method-workbench/workbench-directory";
 import { getShenlunBankManifest } from "@/lib/shenlun-bank";
-import { buildShenlunWorkbenchCatalog } from "@/lib/shenlun-workbench-catalog";
+import {
+  buildShenlunWorkbenchCatalog,
+  buildShenlunWorkbenchCoverageMap,
+  SHENLUN_METHOD_QUESTION_TYPE_ORDER,
+} from "@/lib/shenlun-workbench-catalog";
 
 export const instant = false;
 
@@ -21,8 +25,31 @@ export async function generateMetadata(): Promise<Metadata> {
   };
 }
 
-export default async function ShenlunWorkbenchDirectoryPage() {
+function parseProvinceFilter(
+  value: string | string[] | undefined,
+): "all" | "jiangsu-a" | "zhejiang-a" {
+  return value === "jiangsu-a" || value === "zhejiang-a" ? value : "all";
+}
+
+function parseTypeFilter(
+  value: string | string[] | undefined,
+): "all" | (typeof SHENLUN_METHOD_QUESTION_TYPE_ORDER)[number] {
+  if (
+    typeof value === "string" &&
+    (SHENLUN_METHOD_QUESTION_TYPE_ORDER as readonly string[]).includes(value)
+  ) {
+    return value as (typeof SHENLUN_METHOD_QUESTION_TYPE_ORDER)[number];
+  }
+  return "all";
+}
+
+export default async function ShenlunWorkbenchDirectoryPage({
+  searchParams,
+}: {
+  searchParams: Promise<Record<string, string | string[] | undefined>>;
+}) {
   await io();
+  const params = await searchParams;
   const [modelManifest, bankManifest] = await Promise.all([
     Promise.resolve(readShenlunMethodModelManifest()),
     getShenlunBankManifest(),
@@ -62,6 +89,10 @@ export default async function ShenlunWorkbenchDirectoryPage() {
     models,
     questions: bankManifest.data.questions,
   });
+  const coverage = buildShenlunWorkbenchCoverageMap(
+    bankManifest.data.questions,
+    catalog.entries,
+  );
 
   return (
     <div className="space-y-3">
@@ -72,7 +103,13 @@ export default async function ShenlunWorkbenchDirectoryPage() {
       >
         ← 回到申论学习中心
       </Link>
-      <WorkbenchDirectory entries={catalog.entries} missing={catalog.missing} />
+      <WorkbenchDirectory
+        entries={catalog.entries}
+        missing={catalog.missing}
+        coverage={coverage}
+        initialProvince={parseProvinceFilter(params.province)}
+        initialType={parseTypeFilter(params.type)}
+      />
     </div>
   );
 }

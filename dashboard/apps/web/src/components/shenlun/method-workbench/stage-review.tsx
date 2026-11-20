@@ -5,8 +5,17 @@ import { scrollIntoViewSafe } from "@/lib/motion";
 import { SHENLUN_ERROR_CATEGORIES } from "@kg/tutorial/shenlun-fangfa/checklists";
 import { useShenlunHubErrors } from "@/components/shenlun-hub/use-shenlun-hub-storage";
 import { summarizeShenlunWorkbenchErrorSync } from "@/lib/shenlun-error-sync";
+import { SHENLUN_HUB_ERROR_SEVERITY_LABELS } from "@/lib/shenlun-hub-storage";
+import {
+  predictShenlunWorkbenchPoint,
+  resolveShenlunWorkbenchAnswerForm,
+  shenlunWorkbenchCauseLabel,
+  suggestShenlunWorkbenchNextActions,
+  type ShenlunWorkbenchPredictedStatus,
+} from "@/lib/shenlun-workbench-coaching";
 import type { ShenlunWorkbenchProjection } from "@/lib/shenlun-method-workbench";
 import {
+  shenlunLabelMaterialSupport,
   shenlunWorkbenchCoverageCounts,
   type ShenlunWorkbenchReviewStatus,
   type ShenlunWorkbenchState,
@@ -19,6 +28,13 @@ import {
   WorkbenchInner,
   WorkbenchSectionTitle,
 } from "@/components/shenlun/method-workbench/workbench-ui";
+
+function predictionTone(status: ShenlunWorkbenchPredictedStatus) {
+  if (status === "likely-covered") return "positive" as const;
+  if (status === "likely-partial") return "warning" as const;
+  if (status === "likely-missed") return "negative" as const;
+  return "line" as const;
+}
 
 const STATUS_OPTIONS: Array<{
   value: Exclude<ShenlunWorkbenchReviewStatus, "unverified">;
@@ -64,6 +80,10 @@ export function StageReview({
     questionId: projection.question.questionId,
     errors: hubErrors.value,
   });
+  const formResolution = resolveShenlunWorkbenchAnswerForm({
+    userForm: state.audit.fields.form,
+    expected: projection.model.audit.expected.answerForm,
+  });
   const isSingle =
     projection.model.shapes.length === 1 &&
     projection.model.shapes[0]?.version === "single";
@@ -103,6 +123,11 @@ export function StageReview({
       !review.causes[point.pointId]
     );
   });
+  const nextActions = suggestShenlunWorkbenchNextActions(
+    points
+      .map((point) => review.causes[point.pointId])
+      .filter((code): code is string => Boolean(code)),
+  );
 
   const anchorFor = (pointId: string, referenceId: string | undefined) => {
     if (!referenceId) return null;
@@ -114,7 +139,7 @@ export function StageReview({
     );
   };
 
-  const bucketForPoint = (pointId: string) => {
+  const bucketForPoint = (pointId: string, pointLabel: string) => {
     const pointCandidateIds = new Set(
       projection.model.candidates
         .filter((candidate) => candidate.pointId === pointId)
@@ -131,7 +156,23 @@ export function StageReview({
         best = bucket;
       }
     }
-    return best;
+    if (best) return best;
+    // 只有自选要点的组没有模型候选 id，按组名与本点概括词的覆盖度兜底。
+    let labelBest: ShenlunWorkbenchState["group"]["buckets"][number] | null =
+      null;
+    let labelScore = 0;
+    for (const bucket of state.group.buckets) {
+      if (bucket.label.trim().length === 0) continue;
+      const support = shenlunLabelMaterialSupport(bucket.label, [pointLabel]);
+      if (!support.supported) continue;
+      const score =
+        support.total === 0 ? 0 : support.matched / support.total;
+      if (score > labelScore) {
+        labelScore = score;
+        labelBest = bucket;
+      }
+    }
+    return labelBest;
   };
 
   const setStatus = (
@@ -172,6 +213,21 @@ export function StageReview({
     for (const code of errorSync.missingCodes) {
       hubErrors.record(projection.question.questionId, code);
     }
+  };
+
+  const markRecurrence = (code: string): void => {
+    if ((review.recurrenceMarks?.[code] ?? 0) > 0) return;
+    hubErrors.confirm(projection.question.questionId, code);
+    progress.update((current) => ({
+      ...current,
+      review: {
+        ...current.review,
+        recurrenceMarks: {
+          ...(current.review.recurrenceMarks ?? {}),
+          [code]: Date.now(),
+        },
+      },
+    }));
   };
 
   const locate = (paragraphId: string): void => {
@@ -216,6 +272,10 @@ export function StageReview({
         </p>
       </WorkbenchInner>
 
+      <p className="mt-2 rounded-lg border border-line bg-surface px-2.5 py-2 text-2xs leading-4 text-subtle">
+        判据：覆盖 = 关键词与逻辑都到位；部分 = 关键词到但要素/逻辑缺一项；遗漏 = 关键词没出现。拿不准就看材料证据和参考锚点。
+      </p>
+
       {isSingle ? (
         <p className="mt-2 rounded-md border border-line bg-surface px-2.5 py-2 text-2xs leading-4 text-subtle">
           题库本题只有一版参考答案：只做单版本对照，不伪造小马哥 / 白鹭第二版。
@@ -226,7 +286,7 @@ export function StageReview({
         {points.map((point, index) => {
           const status = review.statuses[point.pointId] ?? "unverified";
           const cause = review.causes[point.pointId] ?? "";
-          const bucket = bucketForPoint(point.pointId);
+          const bucket = bucketForPoint(point.pointId, point.label);
           const pointHasCandidates = projection.model.candidates.some(
             (candidate) => candidate.pointId === point.pointId,
           );
@@ -241,6 +301,24 @@ export function StageReview({
               ? anchorFor(point.pointId, column.reference.referenceId)
               : null,
           }));
+          const pointCandidateIds = projection.model.candidates
+            .filter((candidate) => candidate.pointId === point.pointId)
+            .map((candidate) => candidate.candidateId);
+          const prediction = predictShenlunWorkbenchPoint({
+            pointLabel: point.label,
+            pointHasCandidates,
+            pointCandidateIds,
+            picks: state.find.picks,
+            bucket,
+            sentence: userSentence,
+            anchors: anchorByColumn.flatMap(({ anchor }) =>
+              anchor?.quote ? [anchor.quote] : [],
+            ),
+            maxSentenceChars: projection.model.checks.maxSentenceChars,
+            summarySentence: projection.model.checks.summarySentence,
+            waterWords: projection.model.checks.waterWords,
+            formConflict: formResolution.conflict,
+          });
           return (
             <div
               key={point.pointId}
@@ -318,6 +396,33 @@ export function StageReview({
                     </p>
                   </div>
                 ))}
+              </div>
+
+              <div className="mt-2 rounded-md border border-line bg-surface px-2 py-1.5">
+                <div className="flex flex-wrap items-center gap-1.5">
+                  <WorkbenchBadge tone={predictionTone(prediction.status)}>
+                    预判：{prediction.statusLabel}
+                  </WorkbenchBadge>
+                  {status !== "covered"
+                    ? prediction.suggestedCauses.map((code) => (
+                        <button
+                          key={code}
+                          type="button"
+                          onClick={() => setCause(point.pointId, code)}
+                          data-workbench-suggested-cause={code}
+                          className="inline-flex min-h-7 items-center rounded-md border border-line px-1.5 text-2xs text-muted hover:border-accent/40 hover:text-ink"
+                        >
+                          建议 {code} {shenlunWorkbenchCauseLabel(code)}
+                        </button>
+                      ))
+                    : null}
+                </div>
+                <p className="mt-1 text-2xs leading-4 text-subtle">
+                  {prediction.reasons.join("；")}
+                </p>
+                <p className="mt-0.5 text-2xs leading-4 text-subtle">
+                  预判是启发式提示，不替代你的判断。
+                </p>
               </div>
 
               <div className="mt-2 flex flex-wrap items-center gap-1.5">
@@ -431,6 +536,45 @@ export function StageReview({
               把部分/遗漏点标上 A–H 错因后，这里才会出现同步项。
             </p>
           )}
+          {errorSync.existing.length > 0 ? (
+            <div className="mt-2 space-y-1" data-workbench-error-existing>
+              {errorSync.existing.map((entry) => {
+                const marked =
+                  (review.recurrenceMarks?.[entry.code] ?? 0) > 0;
+                return (
+                  <div
+                    key={entry.code}
+                    className="flex flex-wrap items-center gap-1.5 text-2xs"
+                  >
+                    <span className="text-muted">
+                      {entry.code} {shenlunWorkbenchCauseLabel(entry.code)}
+                    </span>
+                    <WorkbenchBadge
+                      tone={
+                        entry.severity === "stubborn"
+                          ? "negative"
+                          : entry.severity === "recurring"
+                            ? "warning"
+                            : "line"
+                      }
+                    >
+                      {SHENLUN_HUB_ERROR_SEVERITY_LABELS[entry.severity]} ·
+                      已出现 {entry.occurrences} 次
+                    </WorkbenchBadge>
+                    <WorkbenchButton
+                      variant="ghost"
+                      onClick={() => markRecurrence(entry.code)}
+                      disabled={marked || !review.submitted}
+                      className="min-h-7 px-2 text-2xs"
+                      data-workbench-action={`recurrence-${entry.code}`}
+                    >
+                      {marked ? "已标记复发" : "再次出现 +1"}
+                    </WorkbenchButton>
+                  </div>
+                );
+              })}
+            </div>
+          ) : null}
           <div className="mt-2 flex flex-wrap items-center gap-1.5">
             <WorkbenchButton
               variant="secondary"
@@ -445,7 +589,7 @@ export function StageReview({
               同步未收录错因到错题本（{errorSync.missingCodes.length} 条）
             </WorkbenchButton>
             <span className="text-2xs text-subtle">
-              只新增未收录项；不累加复发次数，不覆盖已有归因/备注。
+              只新增未收录项；复发要你点「再次出现 +1」才会累加，不自动加，不覆盖已有归因/备注。
             </span>
           </div>
           {!review.submitted ? (
@@ -540,6 +684,19 @@ export function StageReview({
             覆盖 {counts.covered} / {points.length} 点 · 部分 {counts.partial} 点 ·
             遗漏 {counts.missed} 点。覆盖点数不是得分；下一步是去作答页独立写一遍。
           </p>
+          {nextActions.length > 0 ? (
+            <div
+              className="mt-2 rounded-md border border-line bg-surface px-2.5 py-2"
+              data-workbench-next-actions
+            >
+              <p className="text-2xs text-subtle">按你的错因，下一步建议</p>
+              <ul className="mt-1 list-disc space-y-1 pl-4 text-xs leading-5 text-muted">
+                {nextActions.map((action) => (
+                  <li key={action}>{action}</li>
+                ))}
+              </ul>
+            </div>
+          ) : null}
           <div className="mt-2 flex flex-wrap items-center gap-1.5">
             <Link
               href={`/shenlun/q/${projection.question.paperId}/${projection.question.questionId}`}

@@ -7,8 +7,12 @@ import {
   checkShenlunWorkbenchSentence,
   diffShenlunWorkbenchBuckets,
   emptyShenlunWorkbenchState,
+  isShenlunWorkbenchComplete,
+  makeShenlunManualPickId,
   parseShenlunWorkbenchStore,
   shenlunLabelMaterialSupport,
+  shenlunManualQuoteMatches,
+  shenlunQuoteOverlap,
   shenlunWorkbenchCoverageCounts,
 } from "./shenlun-method-workbench-learning.ts";
 
@@ -178,6 +182,34 @@ test("diffShenlunWorkbenchBuckets：拆分、对上与多余候选", () => {
   assert.deepEqual(p2?.extraCandidateIds, ["t1"]);
 });
 
+test("diffShenlunWorkbenchBuckets：自选要点不参与参考 diff", () => {
+  const model = {
+    candidates: [{ candidateId: "c1", pointId: "p1" }],
+    buckets: [
+      {
+        bucketId: "b1",
+        pointId: "p1",
+        label: "南京",
+        labelSource: "material",
+        rationale: "",
+        candidateIds: ["c1"],
+        order: 1,
+      },
+    ],
+  } as unknown as ShenlunMethodModel;
+  const diffs = diffShenlunWorkbenchBuckets(model, [
+    { bucketId: "u1", label: "南京", candidateIds: ["c1", "manual:m1:123"] },
+    { bucketId: "u2", label: "自选补充", candidateIds: ["manual:m2:456"] },
+  ]);
+  const p1 = diffs.find((diff) => diff.pointId === "p1");
+  assert.deepEqual(p1?.extraCandidateIds, []);
+  assert.equal(
+    diffs.some((diff) => diff.userBucketIds.includes("u2")),
+    false,
+    "纯自选桶不生成“未对应参考点”",
+  );
+});
+
 test("diffShenlunWorkbenchBuckets：公文格式空桶按组名匹配", () => {
   const model = {
     candidates: [],
@@ -214,5 +246,107 @@ test("shenlunWorkbenchCoverageCounts：未判定按总点数补齐", () => {
     partial: 1,
     missed: 0,
     pending: 3,
+  });
+});
+
+test("shenlunManualQuoteMatches：忽略空白，但必须是连续原文", () => {
+  const paragraph = "南京以沉浸式展陈还原情节，带动年轻人重读经典。";
+  assert.equal(
+    shenlunManualQuoteMatches(paragraph, "沉浸式展陈 还原情节"),
+    true,
+  );
+  assert.equal(shenlunManualQuoteMatches(paragraph, "南京带动经典"), false);
+  assert.equal(shenlunManualQuoteMatches(paragraph, "  "), false);
+});
+
+test("makeShenlunManualPickId：同段同句稳定，不同句不同", () => {
+  const a = makeShenlunManualPickId("m1-p1", "南京以沉浸式展陈还原情节");
+  const b = makeShenlunManualPickId("m1-p1", "南京以 沉浸式展陈 还原情节");
+  const c = makeShenlunManualPickId("m1-p1", "西安以唐风市集吸引游客");
+  assert.equal(a, b);
+  assert.notEqual(a, c);
+});
+
+test("shenlunQuoteOverlap：包含关系为 1，近似句按二字片段计", () => {
+  assert.equal(
+    shenlunQuoteOverlap("南京以沉浸式展陈还原情节", "沉浸式展陈"),
+    1,
+  );
+  const partial = shenlunQuoteOverlap(
+    "南京以沉浸式展陈还原情节",
+    "南京以沉浸式展陈带动年轻人",
+  );
+  assert.ok(partial > 0.3 && partial < 1);
+  assert.equal(shenlunQuoteOverlap("", "x"), 0);
+});
+
+test("parseShenlunWorkbenchStore：自选要点可回读，坏 manual 只丢字段", () => {
+  const state = emptyShenlunWorkbenchState(
+    "jiangsu-a-2025/q1",
+    "2026-11-19.1",
+    1_000,
+  );
+  state.find.picks = [
+    {
+      pickId: "pick-manual",
+      candidateId: "manual:m1-p1:abc",
+      role: "measure",
+      signal: "",
+      createdAt: 1,
+      manual: { paragraphId: "m1-p1", quote: "南京以沉浸式展陈还原情节" },
+    },
+    {
+      pickId: "pick-bad-manual",
+      candidateId: "manual:m1-p2:def",
+      role: "",
+      signal: "",
+      createdAt: 2,
+      manual: { paragraphId: "", quote: "" },
+    },
+  ];
+  const raw = JSON.stringify({
+    schemaVersion: 1,
+    workbenches: { [state.questionKey]: state },
+  });
+  const parsed = parseShenlunWorkbenchStore(raw);
+  assert.equal(parsed.status, "ok");
+  const picks = parsed.store.workbenches[state.questionKey]?.find.picks ?? [];
+  assert.equal(picks[0]?.manual?.paragraphId, "m1-p1");
+  assert.equal(picks[1]?.manual, undefined);
+  assert.equal(picks[1]?.candidateId, "manual:m1-p2:def");
+});
+
+test("isShenlunWorkbenchComplete：五阶段全完成才算完成，completedAt 单独不算", () => {
+  const state = emptyShenlunWorkbenchState(
+    "jiangsu-a-2025/q1",
+    "2026-11-19.1",
+    1_000,
+  );
+  state.completedAt = 2_000;
+  assert.equal(isShenlunWorkbenchComplete(state), false);
+
+  state.audit.submitted = true;
+  state.find.submitted = true;
+  state.group.submitted = true;
+  state.write.assembled = "南京：A。";
+  state.review.submitted = true;
+  assert.equal(isShenlunWorkbenchComplete(state), true);
+});
+
+test("parseShenlunWorkbenchStore：recurrenceMarks 可回读", () => {
+  const state = emptyShenlunWorkbenchState(
+    "jiangsu-a-2025/q1",
+    "2026-11-19.1",
+    1_000,
+  );
+  state.review.recurrenceMarks = { A1: 1, B2: 1 };
+  const raw = JSON.stringify({
+    schemaVersion: 1,
+    workbenches: { [state.questionKey]: state },
+  });
+  const parsed = parseShenlunWorkbenchStore(raw);
+  assert.deepEqual(parsed.store.workbenches[state.questionKey]?.review.recurrenceMarks, {
+    A1: 1,
+    B2: 1,
   });
 });

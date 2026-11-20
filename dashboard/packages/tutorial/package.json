@@ -17,6 +17,7 @@
     "./shenlun-bank-meta": "./src/shenlun-bank-meta.ts",
     "./shenlun-method-model": "./src/shenlun-method-model.ts",
     "./shenlun-method-model-io": "./src/shenlun-method-model-io.ts",
+    "./shenlun-method-model-audit": "./src/shenlun-method-model-audit.ts",
     "./shenlun-essay-drills": "./src/shenlun-essay-drills.ts",
     "./shenlun-province-guide": "./src/shenlun-province-guide.ts",
     "./shenlun-sentences": "./src/shenlun-sentences.ts",
