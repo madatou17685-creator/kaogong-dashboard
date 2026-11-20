@@ -16,7 +16,7 @@
  * 原则：live 断言只锁结构/一致性/范围；精确公式与口径由 frozen fixture 锁。
  *
  * 分组：
- *   FRZ 5 / RPT 9 / HIS 8 / SES 11 / ANS 12 / SNP 9 / ERR 4 / INV 5 / COL 12 / RTY 5 / M2 38 / M4 12 / M5 4 / WEB 19 / UI 7 / TUT 22 / YAN 24 / XSL 26 / LUN 25 / TX 27 / SL 27 / SLM 30 / SLN 18 / SLH 5 / SBL 11 / SLX 11 / SLE 7 / SET 9 / SLT 6 / SLA 4 / SLQ 5 / M15 5 / SS 14 / ZLX 7 = 443
+ *   FRZ 5 / RPT 9 / HIS 8 / SES 11 / ANS 12 / SNP 9 / ERR 4 / INV 5 / COL 12 / RTY 5 / M2 38 / M4 12 / M5 4 / WEB 19 / UI 7 / TUT 22 / YAN 24 / XSL 26 / LUN 25 / TX 33 / SL 27 / SLM 30 / SLN 18 / SLH 5 / SBL 11 / SLX 11 / SLE 7 / SET 9 / SLT 6 / SLA 4 / SLQ 5 / M15 5 / SS 14 / ZLX 7 = 449
  */
 import { readFileSync, rmSync } from "node:fs";
 import path from "node:path";
@@ -139,7 +139,7 @@ function parseArgs(argv: string[]): Args {
           "",
           "规则：排除优先于包含；支持组前缀与精确 id 两级匹配。",
           "",
-          "分组：FRZ 5 / RPT 9 / HIS 8 / SES 11 / ANS 12 / SNP 9 / ERR 4 / INV 5 / COL 12 / RTY 5 / M2 38 / M4 12 / M5 4 / WEB 19 / UI 7 / TUT 22 / YAN 24 / XSL 25 / LUN 24 / TX 27 / SL 27 / SLM 30 / SLN 18 / SLH 5 / SBL 11 / SLX 11 / SLE 7 / SET 9 / SLT 6 / SLA 4 / SLQ 5 / M15 5 / SS 14 = 434",
+          "分组：FRZ 5 / RPT 9 / HIS 8 / SES 11 / ANS 12 / SNP 9 / ERR 4 / INV 5 / COL 12 / RTY 5 / M2 38 / M4 12 / M5 4 / WEB 19 / UI 7 / TUT 22 / YAN 24 / XSL 25 / LUN 24 / TX 33 / SL 27 / SLM 30 / SLN 18 / SLH 5 / SBL 11 / SLX 11 / SLE 7 / SET 9 / SLT 6 / SLA 4 / SLQ 5 / M15 5 / SS 14 = 440",
         ].join("\n"),
       );
       process.exit(0);

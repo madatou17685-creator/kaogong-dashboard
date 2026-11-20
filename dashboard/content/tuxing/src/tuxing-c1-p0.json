@@ -1,287 +1,3412 @@
 {
   "id": "tuxing-c1-p0",
   "nodeId": "tuxing-tuxing-c1-p0",
-  "title": "导学：图推怎么考、怎么复盘",
-  "subtitle": "第一讲 · 导学（讲义印1–3；笔记P1）",
+  "title": "导学：河南卷复盘与学习规划",
   "accessLevel": "free",
   "accessible": true,
+  "subtitle": "先看真实难度，再决定这一轮怎么学、怎么复盘",
   "intro": [
-    [
-      {
-        "text": "图形推理的难点不在计算，而在“先看什么”。本页先建立一条固定的做题顺序：看组成 → 数个数 → 定大类 → 验选项。"
-      }
-    ]
+    {
+      "text": "第一节课开头先看 2026河南卷，不是为了正式讲题，而是先校准两个东西：这套卷到底难到什么程度，以及这一轮图推课应该怎么学。"
+    }
   ],
   "sectionNav": {
-    "title": "本页导航",
+    "title": "本节导航",
     "items": [
       {
-        "id": "tuxing-c1-p0-nav-1",
-        "label": "导学",
+        "id": "tuxingtuili2027-c1-p0-nav-1",
+        "label": "听课定位",
         "targetBlockId": "tuxing-c1-p0-b1"
       },
       {
-        "id": "tuxing-c1-p0-nav-2",
-        "label": "三步动作",
+        "id": "tuxingtuili2027-c1-p0-nav-2",
+        "label": "河南卷目的",
+        "targetBlockId": "tuxing-c1-p0-b2"
+      },
+      {
+        "id": "tuxingtuili2027-c1-p0-nav-3",
+        "label": "十题复盘",
         "targetBlockId": "tuxing-c1-p0-b3"
       },
       {
-        "id": "tuxing-c1-p0-nav-3",
-        "label": "复盘四问",
+        "id": "tuxingtuili2027-c1-p0-nav-4",
+        "label": "拿分目标",
         "targetBlockId": "tuxing-c1-p0-b4"
       },
       {
-        "id": "tuxing-c1-p0-nav-4",
-        "label": "做题顺序",
+        "id": "tuxingtuili2027-c1-p0-nav-5",
+        "label": "课程设计",
+        "targetBlockId": "tuxing-c1-p0-b5"
+      },
+      {
+        "id": "tuxingtuili2027-c1-p0-nav-6",
+        "label": "学习复盘",
         "targetBlockId": "tuxing-c1-p0-b6"
       },
       {
-        "id": "tuxing-c1-p0-nav-5",
+        "id": "tuxingtuili2027-c1-p0-nav-7",
         "label": "本页总结",
-        "targetBlockId": "tuxing-c1-p0-b8"
+        "targetBlockId": "tuxing-c1-p0-b7"
       }
     ]
   },
   "blocks": [
     {
       "id": "tuxing-c1-p0-b1",
-      "type": "section-heading",
-      "title": "一、图推不是“看出来”的，是按顺序排出来的",
-      "subtitle": "先固定动作，再谈灵感"
-    },
-    {
-      "id": "tuxing-c1-p0-b2",
-      "type": "prose",
-      "title": "本教程怎么用",
-      "paragraphs": [
+      "type": "callout",
+      "variant": "info",
+      "title": "这一段怎么听",
+      "content": [
         [
           {
-            "text": "每一页只解决一类题：先给判定信号，再给方法/口诀，最后用例题把方法跑一遍。"
+            "text": "本环节不是正式讲题。新手不用听懂每一道题，只要看三件事："
+          },
+          {
+            "text": "课堂内容和考试的匹配度",
+            "style": "underline-wavy"
+          },
+          {
+            "text": "、"
+          },
+          {
+            "text": "新题难度",
+            "style": "underline-wavy"
+          },
+          {
+            "text": "、"
+          },
+          {
+            "text": "学习方向",
+            "style": "underline-wavy"
+          },
+          {
+            "text": "。"
           }
         ],
         [
           {
-            "text": "看例题时先遮住解析，自己按本页方法走一遍，再展开对照；解析里的计数和答案要能落到具体图上。"
+            "text": "如果这里一上来觉得不完全理解，是正常的，因为还没有学过知识点；先大致感受难度，知道后面为什么要按框架学、按阶段练。"
           }
         ]
       ]
     },
     {
+      "id": "tuxing-c1-p0-b2",
+      "type": "checklist",
+      "variant": "warning",
+      "title": "第一节课先看河南卷的三个目的",
+      "items": [
+        {
+          "id": "tuxing-c1-p0-b2-i1",
+          "checked": true,
+          "content": [
+            {
+              "text": "第一，看"
+            },
+            {
+              "text": "课堂内容与考试的匹配度",
+              "style": "highlight"
+            },
+            {
+              "text": "。哪些题确实讲过、练过，哪些题属于新难题，心里要有个数；这样才能建立对课程重点的信任度。"
+            }
+          ]
+        },
+        {
+          "id": "tuxing-c1-p0-b2-i2",
+          "checked": true,
+          "content": [
+            {
+              "text": "第二，感受"
+            },
+            {
+              "text": "新题的难度和初印象",
+              "style": "color-blue"
+            },
+            {
+              "text": "。河南卷属于考试中难度前三的卷子，最难题到底难到什么程度，先瞄一眼。"
+            }
+          ]
+        },
+        {
+          "id": "tuxing-c1-p0-b2-i3",
+          "checked": true,
+          "content": [
+            {
+              "text": "第三，制定"
+            },
+            {
+              "text": "合理、高效的学习计划",
+              "style": "highlight"
+            },
+            {
+              "text": "。如果卷子这么难，学习就不能只盯基础题，要知道哪些题要稳定拿、哪些题争取拿、哪些题第一遍不要焦虑。"
+            }
+          ]
+        }
+      ]
+    },
+    {
       "id": "tuxing-c1-p0-b3",
-      "type": "key-point",
-      "title": "图推的三步固定动作",
-      "revealVariant": "list",
-      "points": [
+      "type": "accordion",
+      "title": "十道题：先看匹配度和难度，不做正式讲题",
+      "allowMultiple": false,
+      "summaryFromContentCount": 1,
+      "items": [
         {
+          "id": "tuxing-c1-p0-b3-i1",
+          "title": "第 1 题：六面体公共边颜色",
+          "summaryLines": [
+            [
+              {
+                "text": "本题是空间题，考"
+              },
+              {
+                "text": "六面体公共边颜色",
+                "style": "concept-cyan"
+              },
+              {
+                "text": "；24、25国考连续出现，CD 简单、B 难。"
+              }
+            ]
+          ],
           "content": [
             [
-              "① 看组成：",
-              "strong"
+              {
+                "text": "题干",
+                "style": "strong"
+              },
+              {
+                "text": "：以下四个选项中，哪一个是由 8 个白色、4 个黑色正方体组合而成的长方体的外表面展开图？"
+              }
             ],
-            "图案完全相同、部分相同，还是完全不同？这一步决定走位置、样式还是属性/数量。"
+            [
+              {
+                "text": "点评",
+                "style": "strong"
+              },
+              {
+                "text": "："
+              },
+              {
+                "text": "24、25国考连续出现",
+                "style": "highlight"
+              },
+              {
+                "text": "，模仿国考，直接删除题干；CD通过"
+              },
+              {
+                "text": "垂直公共边颜色",
+                "style": "concept-cyan"
+              },
+              {
+                "text": "排除（"
+              },
+              {
+                "text": "简单",
+                "style": "underline-wavy"
+              },
+              {
+                "text": "），B通过"
+              },
+              {
+                "text": "内部公共边颜色",
+                "style": "concept-indigo"
+              },
+              {
+                "text": "排除（"
+              },
+              {
+                "text": "难",
+                "style": "underline-wavy"
+              },
+              {
+                "text": "）。"
+              }
+            ],
+            [
+              {
+                "text": "学习提示",
+                "style": "strong"
+              },
+              {
+                "text": "：题面换了，但中间找"
+              },
+              {
+                "text": "公共边",
+                "style": "concept-cyan"
+              },
+              {
+                "text": "的挖坑方式是一样的；这类题属于练过很多遍的"
+              },
+              {
+                "text": "空间重点",
+                "style": "concept-cyan"
+              },
+              {
+                "text": "。"
+              }
+            ]
+          ],
+          "sections": [
+            {
+              "content": [
+                [
+                  {
+                    "text": "左右对照",
+                    "style": "strong"
+                  },
+                  {
+                    "text": "：本题和套卷6模拟题放在一起看，都是围绕"
+                  },
+                  {
+                    "text": "垂直公共边、内部公共边做排除；每张图下面就近写对应题干和"
+                  },
+                  {
+                    "text": "排除方法",
+                    "style": "highlight"
+                  },
+                  {
+                    "text": "。"
+                  }
+                ]
+              ],
+              "embeddedTable": {
+                "columns": [
+                  "本题：公共边颜色",
+                  "套卷6模拟题：同类挖坑"
+                ],
+                "rows": [
+                  [
+                    {
+                      "content": [
+                        {
+                          "text": "",
+                          "media": {
+                            "src": "assets/fc6646dbb158dd32a36baeaecf9f49f98eff8d70c73b9c615d03d409d512c3e7.png",
+                            "alt": "第 1 题六面体展开图选项",
+                            "maxWidth": "24rem"
+                          }
+                        }
+                      ],
+                      "imageMaxWidth": "24rem"
+                    },
+                    {
+                      "content": [
+                        {
+                          "text": "",
+                          "media": {
+                            "src": "assets/7bd26198fc0e3278dc913c9f7b437063b2db54230322bc0d80f870100411e19f.png",
+                            "alt": "套卷 6 六面体公共边训练题",
+                            "maxWidth": "22rem"
+                          }
+                        }
+                      ],
+                      "imageMaxWidth": "22rem"
+                    }
+                  ],
+                  [
+                    [
+                      {
+                        "text": "题干",
+                        "style": "strong"
+                      },
+                      {
+                        "text": "：以下四个选项中，哪一个是由 8 个白色、4 个黑色正方体组合而成的长方体的外表面展开图？"
+                      }
+                    ],
+                    [
+                      {
+                        "text": "套卷6模拟题",
+                        "style": "highlight"
+                      },
+                      {
+                        "text": "：题干为 5 个黑色、7 个白色正方体粘接成的长方体，问哪一项可能是其正确的外表面展开图？"
+                      }
+                    ]
+                  ],
+                  [
+                    [
+                      {
+                        "text": "排除方法",
+                        "style": "strong"
+                      },
+                      {
+                        "text": "：CD通过"
+                      },
+                      {
+                        "text": "垂直公共边颜色",
+                        "style": "concept-cyan"
+                      },
+                      {
+                        "text": "排除（"
+                      },
+                      {
+                        "text": "简单",
+                        "style": "underline-wavy"
+                      },
+                      {
+                        "text": "），B通过"
+                      },
+                      {
+                        "text": "内部公共边颜色",
+                        "style": "concept-indigo"
+                      },
+                      {
+                        "text": "排除（"
+                      },
+                      {
+                        "text": "难",
+                        "style": "underline-wavy"
+                      },
+                      {
+                        "text": "）。"
+                      }
+                    ],
+                    [
+                      {
+                        "text": "挖坑一致",
+                        "style": "strong"
+                      },
+                      {
+                        "text": "：BD通过"
+                      },
+                      {
+                        "text": "垂直公共边颜色",
+                        "style": "concept-cyan"
+                      },
+                      {
+                        "text": "排除，A通过"
+                      },
+                      {
+                        "text": "内部公共边颜色",
+                        "style": "concept-indigo"
+                      },
+                      {
+                        "text": "排除。"
+                      }
+                    ]
+                  ]
+                ],
+                "columnWidths": [
+                  "50%",
+                  "50%"
+                ],
+                "centerColumns": [
+                  0,
+                  1
+                ],
+                "imageMaxWidth": "24rem"
+              }
+            }
           ]
         },
         {
+          "id": "tuxing-c1-p0-b3-i2",
+          "title": "第 2 题：三视图",
+          "summaryLines": [
+            [
+              {
+                "text": "本题考"
+              },
+              {
+                "text": "三视图",
+                "style": "concept-cyan"
+              },
+              {
+                "text": "题；26国考、25联考均出现，属于热门考点。"
+              }
+            ]
+          ],
           "content": [
             [
-              "② 定大类：",
-              "strong"
+              {
+                "text": "题干",
+                "style": "strong"
+              },
+              {
+                "text": "：左下图为 14 个白色、2 个灰色和 2 个黑色正方体组成的多面体的左视图和主视图，问哪一项可能是其正确的俯视图？"
+              }
             ],
-            "相同图案先位置，部分相同先样式/标记，完全不同先属性再数量，最后才看图形关系。"
+            [
+              {
+                "text": "点评",
+                "style": "strong"
+              },
+              {
+                "text": "：26国考、25联考均出现，属于热门考点；解题要借助"
+              },
+              {
+                "text": "立方体标记",
+                "style": "concept-teal"
+              },
+              {
+                "text": "，标记"
+              },
+              {
+                "text": "颜色和空白处",
+                "style": "concept-indigo"
+              },
+              {
+                "text": "。"
+              }
+            ],
+            [
+              {
+                "text": "学习提示",
+                "style": "strong"
+              },
+              {
+                "text": "：先不要急着想复杂结构，把"
+              },
+              {
+                "text": "颜色和空白位置",
+                "style": "concept-indigo"
+              },
+              {
+                "text": "放回空间结构里；按正常学习路径有概率掌握，但"
+              },
+              {
+                "text": "新题把握度会低一点",
+                "style": "underline-wavy"
+              },
+              {
+                "text": "。"
+              }
+            ]
+          ],
+          "sections": [
+            {
+              "content": [
+                [
+                  {
+                    "text": "本题图",
+                    "style": "strong"
+                  },
+                  {
+                    "text": "：上方先完整看一题，把"
+                  },
+                  {
+                    "text": "三视图题面",
+                    "style": "concept-cyan"
+                  },
+                  {
+                    "text": "、选项和"
+                  },
+                  {
+                    "text": "立方体标记",
+                    "style": "concept-teal"
+                  },
+                  {
+                    "text": "放在同一张图里，先建立空间对应关系。"
+                  }
+                ]
+              ],
+              "embeddedMedia": {
+                "src": "assets/92ad20599706563708e4f5bad285aae2f52947a8a50c76cbd051a56baf6c9ba3.png",
+                "alt": "第 2 题三视图题面选项和立方体标记",
+                "caption": [
+                  {
+                    "text": "本题：左视图 / 主视图 / 俯视图与立方体标记放在一起看。"
+                  }
+                ],
+                "maxWidth": "760px"
+              }
+            },
+            {
+              "content": [
+                [
+                  {
+                    "text": "同类训练",
+                    "style": "strong"
+                  },
+                  {
+                    "text": "：下方再分左右两道题看，"
+                  },
+                  {
+                    "text": "套卷3模拟题",
+                    "style": "highlight"
+                  },
+                  {
+                    "text": "和"
+                  },
+                  {
+                    "text": "套卷8模拟题",
+                    "style": "highlight"
+                  },
+                  {
+                    "text": "都是给俯视图和左视图问正视图。"
+                  }
+                ]
+              ],
+              "embeddedTable": {
+                "columns": [
+                  "套卷3模拟题",
+                  "套卷8模拟题"
+                ],
+                "rows": [
+                  [
+                    {
+                      "content": [
+                        {
+                          "text": "",
+                          "media": {
+                            "src": "assets/38f0c9b72fe10c34910e4f284ecee139d3d4e19d050add3275cb50cbb8ddc41c.png",
+                            "alt": "套卷3三视图同类训练题",
+                            "maxWidth": "25rem"
+                          }
+                        }
+                      ],
+                      "imageMaxWidth": "25rem"
+                    },
+                    {
+                      "content": [
+                        {
+                          "text": "",
+                          "media": {
+                            "src": "assets/3556816905ab1fd5eadc41ae441ee058fd98642481efe88e489dd6a135cc2479.png",
+                            "alt": "套卷8三视图同类训练题",
+                            "maxWidth": "25rem"
+                          }
+                        }
+                      ],
+                      "imageMaxWidth": "25rem"
+                    }
+                  ],
+                  [
+                    [
+                      {
+                        "text": "套卷3模拟题",
+                        "style": "highlight"
+                      },
+                      {
+                        "text": "：左边为由 14 个白色正方体和 3 个黑色正方体组合而成的多面体俯视图和左视图，其正视图可能是："
+                      }
+                    ],
+                    [
+                      {
+                        "text": "套卷8模拟题",
+                        "style": "highlight"
+                      },
+                      {
+                        "text": "：左边为由 15 个白色正方体和 3 个黑色正方体组合而成的多面体俯视图和左视图，其正视图可能是："
+                      }
+                    ]
+                  ]
+                ],
+                "columnWidths": [
+                  "50%",
+                  "50%"
+                ],
+                "centerColumns": [
+                  0,
+                  1
+                ],
+                "imageMaxWidth": "25rem"
+              }
+            }
           ]
         },
         {
+          "id": "tuxing-c1-p0-b3-i3",
+          "title": "第 3 题：两个六面体组合",
+          "summaryLines": [
+            [
+              {
+                "text": "本题考"
+              },
+              {
+                "text": "两个六面体组合",
+                "style": "concept-cyan"
+              },
+              {
+                "text": "；26国考、25联考均出现，借助箭头法解题。"
+              }
+            ]
+          ],
           "content": [
             [
-              "③ 验选项：",
-              "strong"
+              {
+                "text": "题干",
+                "style": "strong"
+              },
+              {
+                "text": "：左图为两个正方体组合而成的长方体，则这两个正方体的外表面展开图分别是：A.①和② B.③和④ C.①和④ D.②和③。"
+              }
             ],
-            "把推出来的落点/线条/数量代回选项，逐一排除，不靠“像不像”。"
+            [
+              {
+                "text": "点评",
+                "style": "strong"
+              },
+              {
+                "text": "：26国考、25联考均出现，属于热门考点；借助"
+              },
+              {
+                "text": "箭头法",
+                "style": "concept-teal"
+              },
+              {
+                "text": "解题。"
+              }
+            ],
+            [
+              {
+                "text": "学习提示",
+                "style": "strong"
+              },
+              {
+                "text": "：前三道"
+              },
+              {
+                "text": "空间题",
+                "style": "concept-cyan"
+              },
+              {
+                "text": "整体没有特别新的方向，都是练过很多次的内容；本节关于六面体的重点一定要掌握。"
+              }
+            ]
+          ],
+          "sections": [
+            {
+              "content": [
+                [
+                  {
+                    "text": "本题图",
+                    "style": "strong"
+                  },
+                  {
+                    "text": "：上方先完整看本题，把两个正方体组合、四个展开图和选项放在一起，先建立拆分关系。"
+                  }
+                ]
+              ],
+              "embeddedMedia": {
+                "src": "assets/c87cb65c55a33b5c9632c8eb16f86e400db2bb30a96ed3de053f56613ce79d62.png",
+                "alt": "第 3 题两个六面体组合题面和选项",
+                "caption": [
+                  {
+                    "text": "本题：两个正方体组合而成的长方体，判断两个外表面展开图分别是哪一组。"
+                  }
+                ],
+                "maxWidth": "760px"
+              }
+            },
+            {
+              "content": [
+                [
+                  {
+                    "text": "同类训练",
+                    "style": "strong"
+                  },
+                  {
+                    "text": "：下方再分左右两道题看，"
+                  },
+                  {
+                    "text": "套卷1模拟题",
+                    "style": "highlight"
+                  },
+                  {
+                    "text": "和"
+                  },
+                  {
+                    "text": "套卷4模拟题",
+                    "style": "highlight"
+                  },
+                  {
+                    "text": "都是两个正方体组合成长方体，判断外表面展开图。"
+                  }
+                ]
+              ],
+              "embeddedTable": {
+                "columns": [
+                  "套卷1模拟题",
+                  "套卷4模拟题"
+                ],
+                "rows": [
+                  [
+                    {
+                      "content": [
+                        {
+                          "text": "",
+                          "media": {
+                            "src": "assets/23d3eaa3df2fae91659468a674a4933466499eb9e0add19fa2c7f6638b67b220.png",
+                            "alt": "套卷1两个正方体组合同类训练题",
+                            "maxWidth": "32rem"
+                          }
+                        }
+                      ],
+                      "imageMaxWidth": "32rem"
+                    },
+                    {
+                      "content": [
+                        {
+                          "text": "",
+                          "media": {
+                            "src": "assets/c8c2a054ecbfb0c239251884b1b795b2c1cf80f1e2ab72b1e7105060c462fe59.png",
+                            "alt": "套卷4两个正方体组合同类训练题",
+                            "maxWidth": "32rem"
+                          }
+                        }
+                      ],
+                      "imageMaxWidth": "32rem"
+                    }
+                  ],
+                  [
+                    [
+                      {
+                        "text": "套卷1模拟题",
+                        "style": "highlight"
+                      },
+                      {
+                        "text": "：题干由 2 个正方体组合而成的长方体，需要判断这 2 个正方体的外表面展开图可能分别是哪一组。"
+                      }
+                    ],
+                    [
+                      {
+                        "text": "套卷4模拟题",
+                        "style": "highlight"
+                      },
+                      {
+                        "text": "：题干为两个正方体组合而成的长方体，需要判断这两个正方体的外表面展开图分别可能是哪一组。"
+                      }
+                    ]
+                  ],
+                  [
+                    [
+                      {
+                        "text": "判断方法",
+                        "style": "strong"
+                      },
+                      {
+                        "text": "：借助"
+                      },
+                      {
+                        "text": "箭头法",
+                        "style": "concept-teal"
+                      },
+                      {
+                        "text": "拆开看，各自判断可能的展开图。"
+                      }
+                    ],
+                    [
+                      {
+                        "text": "判断方法",
+                        "style": "strong"
+                      },
+                      {
+                        "text": "：同样借助"
+                      },
+                      {
+                        "text": "箭头法",
+                        "style": "concept-teal"
+                      },
+                      {
+                        "text": "拆开看，和本题一起训练两个六面体的展开图判断。"
+                      }
+                    ]
+                  ]
+                ],
+                "columnWidths": [
+                  "50%",
+                  "50%"
+                ],
+                "centerColumns": [
+                  0,
+                  1
+                ],
+                "imageMaxWidth": "32rem"
+              }
+            }
+          ]
+        },
+        {
+          "id": "tuxing-c1-p0-b3-i4",
+          "title": "第 4 题：图形关系，切西瓜 / 被孤立",
+          "summaryLines": [
+            [
+              {
+                "text": "本题是"
+              },
+              {
+                "text": "图形关系",
+                "style": "concept-fuchsia"
+              },
+              {
+                "text": "题；26省考、选调大面积出现，属于热门难题。"
+              }
+            ]
+          ],
+          "content": [
+            [
+              {
+                "text": "题干",
+                "style": "strong"
+              },
+              {
+                "text": "：从所给的四个选项中，选择最合适的一个填入问号处，使之呈现一定的规律性。"
+              }
+            ],
+            [
+              {
+                "text": "图示提示",
+                "style": "strong"
+              },
+              {
+                "text": "：图中标出"
+              },
+              {
+                "text": "被孤立",
+                "style": "concept-fuchsia"
+              },
+              {
+                "text": "和"
+              },
+              {
+                "text": "切西瓜",
+                "style": "concept-indigo"
+              },
+              {
+                "text": "两类关系模型。"
+              }
+            ],
+            [
+              {
+                "text": "点评",
+                "style": "strong"
+              },
+              {
+                "text": "：26省考、选调大面积出现，属于"
+              },
+              {
+                "text": "热门难题",
+                "style": "underline-wavy"
+              },
+              {
+                "text": "；多数情况下，"
+              },
+              {
+                "text": "面数量相等",
+                "style": "concept-blue"
+              },
+              {
+                "text": "。巧记方向包括"
+              },
+              {
+                "text": "切西瓜",
+                "style": "concept-indigo"
+              },
+              {
+                "text": "、"
+              },
+              {
+                "text": "被孤立",
+                "style": "concept-fuchsia"
+              },
+              {
+                "text": "、糖葫芦、甜甜圈等。"
+              }
+            ],
+            [
+              {
+                "text": "学习提示",
+                "style": "strong"
+              },
+              {
+                "text": "：判断时看图案之间怎么相切、怎么被分隔，能不能识别出"
+              },
+              {
+                "text": "切西瓜",
+                "style": "concept-indigo"
+              },
+              {
+                "text": " / "
+              },
+              {
+                "text": "被孤立",
+                "style": "concept-fuchsia"
+              },
+              {
+                "text": "模型；导学阶段不用正式讲题，只要知道它和训练重点有连接。"
+              }
+            ]
+          ],
+          "sections": [
+            {
+              "content": [
+                [
+                  {
+                    "text": "左右对照",
+                    "style": "strong"
+                  },
+                  {
+                    "text": "：本题和同类训练都围绕图形之间的"
+                  },
+                  {
+                    "text": "相切、分隔、被孤立状态展开，先把模型词和图放在一起看。"
+                  }
+                ]
+              ],
+              "embeddedTable": {
+                "columns": [
+                  "本题：切西瓜 / 被孤立",
+                  "同类训练：图形关系反复出现"
+                ],
+                "rows": [
+                  [
+                    {
+                      "content": [
+                        {
+                          "text": "题干",
+                          "style": "strong"
+                        },
+                        {
+                          "text": "：从所给的四个选项中，选择最合适的一个填入问号处，使之呈现一定的规律性。"
+                        }
+                      ],
+                      "media": {
+                        "src": "assets/da4e64dd15f76fad5e469680aae6fabac8f8c0d1af2e3a5424fda37a722cebcd.png",
+                        "alt": "第 4 题图形关系题面与选项",
+                        "maxWidth": "22rem"
+                      }
+                    },
+                    {
+                      "content": [
+                        {
+                          "text": "套卷3模拟题",
+                          "style": "highlight"
+                        },
+                        {
+                          "text": "：把下面的六个图形分为两类，使每一类图形都有各自的共同特征或规律，分类正确的一项是：同样标出"
+                        },
+                        {
+                          "text": "被孤立、切西瓜。"
+                        }
+                      ],
+                      "media": {
+                        "src": "assets/fa5f94404726d305ca99720cacf206991a09abffc288febc0b1c53aae2b0aa1b.png",
+                        "alt": "图形关系切西瓜和被孤立同类题",
+                        "maxWidth": "28rem"
+                      }
+                    }
+                  ],
+                  [
+                    [
+                      {
+                        "text": "点评",
+                        "style": "strong"
+                      },
+                      {
+                        "text": "：26省考、选调大面积出现，属于"
+                      },
+                      {
+                        "text": "热门难题",
+                        "style": "underline-wavy"
+                      },
+                      {
+                        "text": "；多数情况下，"
+                      },
+                      {
+                        "text": "面数量相等",
+                        "style": "concept-blue"
+                      },
+                      {
+                        "text": "。"
+                      }
+                    ],
+                    [
+                      {
+                        "text": "延伸题源",
+                        "style": "strong"
+                      },
+                      {
+                        "text": "：25重庆选调“"
+                      },
+                      {
+                        "text": "图形关系 2111，212”和 25湖北选调“图形关系-B”也放在这一类里看。"
+                      }
+                    ]
+                  ]
+                ],
+                "columnWidths": [
+                  "50%",
+                  "50%"
+                ],
+                "centerColumns": [
+                  0,
+                  1
+                ],
+                "imageMaxWidth": "28rem"
+              }
+            }
+          ]
+        },
+        {
+          "id": "tuxing-c1-p0-b3-i5",
+          "title": "第 5 题：面的问题，形式创新但知识点接近",
+          "summaryLines": [
+            [
+              {
+                "text": "对比 26国考和本题：26国考"
+              },
+              {
+                "text": "白色看面"
+              },
+              {
+                "text": "，本题黑色转"
+              },
+              {
+                "text": "部分数",
+                "style": "concept-blue"
+              },
+              {
+                "text": "。"
+              }
+            ]
+          ],
+          "content": [
+            [
+              {
+                "text": "本题图示",
+                "style": "strong"
+              },
+              {
+                "text": "：对照 26国考“白色→面”和本题“黑色→部分数（元素）”。"
+              }
+            ],
+            [
+              {
+                "text": "点评",
+                "style": "strong"
+              },
+              {
+                "text": "：25、26国考均出现，模仿国考，属于热门考点；"
+              },
+              {
+                "text": "有相同图案时看图形关系",
+                "style": "concept-fuchsia"
+              },
+              {
+                "text": "，"
+              },
+              {
+                "text": "无相同图案时看数量",
+                "style": "concept-blue"
+              },
+              {
+                "text": "，白色数面，黑色数元素。"
+              }
+            ],
+            [
+              {
+                "text": "难度信息",
+                "style": "strong"
+              },
+              {
+                "text": "：知识点角度接近，但本题把"
+              },
+              {
+                "text": "白色看面变成黑色转部分数，"
+              },
+              {
+                "text": "形式更绕",
+                "style": "underline-wavy"
+              },
+              {
+                "text": "，属于形式创新。"
+              }
+            ],
+            [
+              {
+                "text": "学习提示",
+                "style": "strong"
+              },
+              {
+                "text": "：不要只记题面变化，真正要回到"
+              },
+              {
+                "text": "知识点",
+                "style": "highlight"
+              },
+              {
+                "text": "；出题者可以把白色改成黑色，考点仍然相近。"
+              }
+            ]
+          ],
+          "sections": [
+            {
+              "content": [
+                [
+                  {
+                    "text": "左右对照",
+                    "style": "strong"
+                  },
+                  {
+                    "text": "：左边看本题“黑色转部分数”，右边看 26国考“白色看面”，形式变了，但做题思路是一样的。"
+                  }
+                ]
+              ],
+              "embeddedTable": {
+                "columns": [
+                  "本题：黑色转部分数",
+                  "26国考：白色看面"
+                ],
+                "rows": [
+                  [
+                    {
+                      "content": [
+                        {
+                          "text": "",
+                          "media": {
+                            "src": "assets/a7401d5b6cf65a68cdb4e2dae88080a16323732e43766c159de3a4b52118b453.png",
+                            "alt": "第 5 题面与部分数题面",
+                            "maxWidth": "22rem"
+                          }
+                        }
+                      ],
+                      "imageMaxWidth": "22rem"
+                    },
+                    {
+                      "content": [
+                        {
+                          "text": "",
+                          "media": {
+                            "src": "assets/712366c3c123e88c9c2b5d0083cefdc6758213ba9d94e86944c9050325967b82.png",
+                            "alt": "26 国考面问题同类题",
+                            "maxWidth": "20rem"
+                          }
+                        }
+                      ],
+                      "imageMaxWidth": "20rem"
+                    }
+                  ],
+                  [
+                    [
+                      {
+                        "text": "本题变化",
+                        "style": "strong"
+                      },
+                      {
+                        "text": "："
+                      },
+                      {
+                        "text": "黑色图案转为部分数（元素）",
+                        "style": "concept-blue"
+                      },
+                      {
+                        "text": "，"
+                      },
+                      {
+                        "text": "形式更绕",
+                        "style": "underline-wavy"
+                      },
+                      {
+                        "text": "，属于形式创新。"
+                      }
+                    ],
+                    [
+                      {
+                        "text": "同类题思路",
+                        "style": "strong"
+                      },
+                      {
+                        "text": "：26国考是"
+                      },
+                      {
+                        "text": "白色图案直接看面",
+                        "style": "concept-blue"
+                      },
+                      {
+                        "text": "，思路更直接。"
+                      }
+                    ]
+                  ],
+                  [
+                    [
+                      {
+                        "text": "判断方法",
+                        "style": "strong"
+                      },
+                      {
+                        "text": "："
+                      },
+                      {
+                        "text": "有相同图案时看图形关系",
+                        "style": "concept-fuchsia"
+                      },
+                      {
+                        "text": "，"
+                      },
+                      {
+                        "text": "无相同图案时看数量",
+                        "style": "concept-blue"
+                      },
+                      {
+                        "text": "；白色数面，黑色数元素。"
+                      }
+                    ],
+                    [
+                      {
+                        "text": "迁移提醒",
+                        "style": "strong"
+                      },
+                      {
+                        "text": "：25、26国考均出现，"
+                      },
+                      {
+                        "text": "模仿国考",
+                        "style": "highlight"
+                      },
+                      {
+                        "text": "，属于热门考点。"
+                      }
+                    ]
+                  ]
+                ],
+                "columnWidths": [
+                  "50%",
+                  "50%"
+                ],
+                "centerColumns": [
+                  0,
+                  1
+                ],
+                "imageMaxWidth": "22rem"
+              }
+            }
+          ]
+        },
+        {
+          "id": "tuxing-c1-p0-b3-i6",
+          "title": "第 6 题：下移一行类位置变化",
+          "summaryLines": [
+            [
+              {
+                "text": "本题考"
+              },
+              {
+                "text": "下移一行",
+                "style": "concept-orange"
+              },
+              {
+                "text": "；20四川、24联考、模拟题都出现同类，知识点一致但形式创新。"
+              }
+            ]
+          ],
+          "content": [
+            [
+              {
+                "text": "题干",
+                "style": "strong"
+              },
+              {
+                "text": "：以下四组图形中，哪一组与另外三组呈现不同的变化规律？"
+              }
+            ],
+            [
+              {
+                "text": "题源与难度",
+                "style": "strong"
+              },
+              {
+                "text": "：20四川、24联考出现，属于冷门考点；知识点一致，但"
+              },
+              {
+                "text": "形式创新",
+                "style": "underline-wavy"
+              },
+              {
+                "text": "，"
+              },
+              {
+                "text": "难度很大",
+                "style": "underline-wavy"
+              },
+              {
+                "text": "，"
+              },
+              {
+                "text": "实战得分低",
+                "style": "underline-wavy"
+              },
+              {
+                "text": "。"
+              }
+            ],
+            [
+              {
+                "text": "两个难点",
+                "style": "strong"
+              },
+              {
+                "text": "：①"
+              },
+              {
+                "text": "为什么考查位置",
+                "style": "concept-orange"
+              },
+              {
+                "text": "；\n②"
+              },
+              {
+                "text": "如何运动",
+                "style": "concept-teal"
+              },
+              {
+                "text": "。先识别是不是同一类元素在行列中移动，再看运动方向和行列变化。"
+              }
+            ]
+          ],
+          "sections": [
+            {
+              "content": [
+                [
+                  {
+                    "text": "本题和点评",
+                    "style": "strong"
+                  },
+                  {
+                    "text": "：上面先看本题的新包装和难点，下面再看三个同类题都落在"
+                  },
+                  {
+                    "text": "下移一行",
+                    "style": "concept-orange"
+                  },
+                  {
+                    "text": "。"
+                  }
+                ]
+              ],
+              "embeddedTable": {
+                "columns": [
+                  "本题题面",
+                  "点评与做题思路"
+                ],
+                "rows": [
+                  [
+                    {
+                      "content": [
+                        {
+                          "text": "题干",
+                          "style": "strong"
+                        },
+                        {
+                          "text": "：以下四组图形中，哪一组与另外三组呈现不同的变化规律？"
+                        }
+                      ],
+                      "media": {
+                        "src": "assets/ab50b6949d75b0cc998f79fafe819672c402b556ae586e92af718146ee258a6a.png",
+                        "alt": "第 6 题下移一行题面",
+                        "maxWidth": "31rem"
+                      }
+                    },
+                    [
+                      {
+                        "text": "点评",
+                        "style": "strong"
+                      },
+                      {
+                        "text": "：20四川、24联考出现，冷门考点；考查知识点一致，但"
+                      },
+                      {
+                        "text": "形式创新",
+                        "style": "underline-wavy"
+                      },
+                      {
+                        "text": "，难度很大，实战得分低。"
+                      },
+                      {
+                        "text": "\n"
+                      },
+                      {
+                        "text": "做题思路",
+                        "style": "strong"
+                      },
+                      {
+                        "text": "：不要只盯老题型外观，先问“为什么考查"
+                      },
+                      {
+                        "text": "位置",
+                        "style": "concept-orange"
+                      },
+                      {
+                        "text": "”，再问“到底"
+                      },
+                      {
+                        "text": "如何运动",
+                        "style": "concept-teal"
+                      },
+                      {
+                        "text": "”。"
+                      },
+                      {
+                        "text": "\n"
+                      },
+                      {
+                        "text": "本题图示",
+                        "style": "strong"
+                      },
+                      {
+                        "text": "：标注落在“"
+                      },
+                      {
+                        "text": "下移一行",
+                        "style": "concept-orange"
+                      },
+                      {
+                        "text": "”，属于位置规律中的行列移动。"
+                      }
+                    ]
+                  ]
+                ],
+                "columnWidths": [
+                  "58%",
+                  "42%"
+                ],
+                "centerColumns": [
+                  0
+                ],
+                "imageMaxWidth": "31rem"
+              }
+            },
+            {
+              "content": [
+                [
+                  {
+                    "text": "同类题对照",
+                    "style": "strong"
+                  },
+                  {
+                    "text": "：三个训练题分别保留考点标签、图示和答案，学生不用在一张合图里来回找。"
+                  }
+                ]
+              ],
+              "embeddedTable": {
+                "columns": [
+                  "20四川",
+                  "24联考",
+                  "模拟题"
+                ],
+                "rows": [
+                  [
+                    {
+                      "content": [
+                        {
+                          "text": "考点",
+                          "style": "strong"
+                        },
+                        {
+                          "text": "：20四川；"
+                        },
+                        {
+                          "text": "下移一行",
+                          "style": "concept-orange"
+                        },
+                        {
+                          "text": "；答案 A。"
+                        }
+                      ],
+                      "media": {
+                        "src": "assets/f096824062203699ef9e8e52a0a209c5022ea531d1db2f6a17b748a9c6626920.png",
+                        "alt": "20四川下移一行同类题",
+                        "maxWidth": "18rem"
+                      }
+                    },
+                    {
+                      "content": [
+                        {
+                          "text": "考点",
+                          "style": "strong"
+                        },
+                        {
+                          "text": "：24联考；"
+                        },
+                        {
+                          "text": "下移一行",
+                          "style": "concept-orange"
+                        },
+                        {
+                          "text": "；答案 A。"
+                        }
+                      ],
+                      "media": {
+                        "src": "assets/a81964b8c2b2b6b732169f2817081cd40eb8aca7df98230a98b8edd1da193e37.png",
+                        "alt": "24联考下移一行同类题",
+                        "maxWidth": "18rem"
+                      }
+                    },
+                    {
+                      "content": [
+                        {
+                          "text": "考点",
+                          "style": "strong"
+                        },
+                        {
+                          "text": "：模拟题；"
+                        },
+                        {
+                          "text": "下移一行",
+                          "style": "concept-orange"
+                        },
+                        {
+                          "text": "。"
+                        }
+                      ],
+                      "media": {
+                        "src": "assets/6ff89bd68515a7c995f8ddfc4977dd73030c5a7eb89156a76f3a357b3db749ee.png",
+                        "alt": "模拟题下移一行同类题",
+                        "maxWidth": "18rem"
+                      }
+                    }
+                  ],
+                  [
+                    [
+                      {
+                        "text": "观察方法",
+                        "style": "strong"
+                      },
+                      {
+                        "text": "：标出同一对象，看它是否按行列下移。"
+                      }
+                    ],
+                    [
+                      {
+                        "text": "观察方法",
+                        "style": "strong"
+                      },
+                      {
+                        "text": "：符号变化多，也先抓"
+                      },
+                      {
+                        "text": "位置变化",
+                        "style": "concept-orange"
+                      },
+                      {
+                        "text": "。"
+                      }
+                    ],
+                    [
+                      {
+                        "text": "观察方法",
+                        "style": "strong"
+                      },
+                      {
+                        "text": "：黑白点阵换包装，本质仍是行列中的移动。"
+                      }
+                    ]
+                  ]
+                ],
+                "columnWidths": [
+                  "33.33%",
+                  "33.33%",
+                  "33.33%"
+                ],
+                "centerColumns": [
+                  0,
+                  1,
+                  2
+                ],
+                "imageMaxWidth": "18rem"
+              }
+            }
+          ]
+        },
+        {
+          "id": "tuxing-c1-p0-b3-i7",
+          "title": "第 7 题：最大面、第二大面、最小面的对称性",
+          "summaryLines": [
+            [
+              {
+                "text": "本题考最大面、第二大面、最小面的"
+              },
+              {
+                "text": "对称性",
+                "style": "concept-purple"
+              },
+              {
+                "text": "；同类题很多，新增难点在第二大面。"
+              }
+            ]
+          ],
+          "content": [
+            [
+              {
+                "text": "本题图示",
+                "style": "strong"
+              },
+              {
+                "text": "：考最大面、"
+              },
+              {
+                "text": "第二大面",
+                "style": "underline-wavy"
+              },
+              {
+                "text": "、最小面的"
+              },
+              {
+                "text": "对称性",
+                "style": "concept-purple"
+              },
+              {
+                "text": "。"
+              }
+            ],
+            [
+              {
+                "text": "题源与难度",
+                "style": "strong"
+              },
+              {
+                "text": "：24联考、25国考、联考事业均出现，属于热门考点；考点一致，但"
+              },
+              {
+                "text": "难度提升较大",
+                "style": "underline-wavy"
+              },
+              {
+                "text": "。"
+              }
+            ],
+            [
+              {
+                "text": "难度升级",
+                "style": "strong"
+              },
+              {
+                "text": "：平时熟的是最大面、最小面；这里从“最大最小面”升级到“最大、第二大、第三大”的思维转变。"
+              }
+            ]
+          ],
+          "sections": [
+            {
+              "content": [
+                [
+                  {
+                    "text": "本题和点评",
+                    "style": "strong"
+                  },
+                  {
+                    "text": "：先看本题怎么把熟悉的最大面/最小面，升级到"
+                  },
+                  {
+                    "text": "第二大面",
+                    "style": "underline-wavy"
+                  },
+                  {
+                    "text": "。"
+                  }
+                ]
+              ],
+              "embeddedTable": {
+                "columns": [
+                  "本题题面",
+                  "点评与做题思路"
+                ],
+                "rows": [
+                  [
+                    {
+                      "content": [
+                        {
+                          "text": "本题图示",
+                          "style": "strong"
+                        },
+                        {
+                          "text": "：最大面、第二大面、最小面的"
+                        },
+                        {
+                          "text": "对称性",
+                          "style": "concept-purple"
+                        },
+                        {
+                          "text": "。"
+                        }
+                      ],
+                      "media": {
+                        "src": "assets/c0c562a33e8e4e4245dd3fc5875ce1549d7563c76b9944346a22e81536dcb1c6.png",
+                        "alt": "第 7 题最大面第二大面最小面对称性题面",
+                        "maxWidth": "26rem"
+                      }
+                    },
+                    [
+                      {
+                        "text": "点评",
+                        "style": "strong"
+                      },
+                      {
+                        "text": "：24联考、25国考、联考事业均出现，属于热门考点；考点一致，但是"
+                      },
+                      {
+                        "text": "难度提升较大",
+                        "style": "underline-wavy"
+                      },
+                      {
+                        "text": "。"
+                      },
+                      {
+                        "text": "\n"
+                      },
+                      {
+                        "text": "做题思路",
+                        "style": "strong"
+                      },
+                      {
+                        "text": "：先找面积层级，再看对应面的"
+                      },
+                      {
+                        "text": "对称性",
+                        "style": "concept-purple"
+                      },
+                      {
+                        "text": "；这题新增难点是"
+                      },
+                      {
+                        "text": "第二大面",
+                        "style": "underline-wavy"
+                      },
+                      {
+                        "text": "。"
+                      },
+                      {
+                        "text": "\n"
+                      },
+                      {
+                        "text": "学习提示",
+                        "style": "strong"
+                      },
+                      {
+                        "text": "：熟悉“最大面-对称”的同学，有概率迁移到这题，但不能只停留在最大面、最小面。"
+                      }
+                    ]
+                  ]
+                ],
+                "columnWidths": [
+                  "52%",
+                  "48%"
+                ],
+                "centerColumns": [
+                  0
+                ],
+                "imageMaxWidth": "26rem"
+              }
+            },
+            {
+              "content": [
+                [
+                  {
+                    "text": "同类题对照",
+                    "style": "strong"
+                  },
+                  {
+                    "text": "：下面四题按资料顺序拆开，每题单独看考点标签和图，不把四个训练题挤成一张合图。"
+                  }
+                ]
+              ],
+              "embeddedTable": {
+                "columns": [
+                  "24联考",
+                  "25国考",
+                  "25联考事业 10.25",
+                  "模拟题"
+                ],
+                "rows": [
+                  [
+                    {
+                      "content": [
+                        {
+                          "text": "",
+                          "media": {
+                            "src": "assets/613d8181d0b48a3f30859a6f5d3c74fd227bc48df4a0987d44d53f5d9d5fa870.png",
+                            "alt": "24联考最大面对称同类题",
+                            "maxWidth": "12rem"
+                          }
+                        }
+                      ],
+                      "imageMaxWidth": "12rem"
+                    },
+                    {
+                      "content": [
+                        {
+                          "text": "",
+                          "media": {
+                            "src": "assets/3b4f30883704cdb7dc48507bdee955c4ecc8cde3ae0c7a72b62c8b41a8d26bea.png",
+                            "alt": "25国考最大面对称同类题",
+                            "maxWidth": "16rem"
+                          }
+                        }
+                      ],
+                      "imageMaxWidth": "16rem"
+                    },
+                    {
+                      "content": [
+                        {
+                          "text": "",
+                          "media": {
+                            "src": "assets/9a5ef034d3189e86f23aecf30ae2fd3356d57274f2d90801b52231b6c706fb7d.png",
+                            "alt": "25联考事业最大最小面对称同类题",
+                            "maxWidth": "12rem"
+                          }
+                        }
+                      ],
+                      "imageMaxWidth": "12rem"
+                    },
+                    {
+                      "content": [
+                        {
+                          "text": "",
+                          "media": {
+                            "src": "assets/476a779005591e4d6ebf40f1fb19ba0f50cf688cace45ed64c7599aafa65e361.png",
+                            "alt": "模拟题最大最小面对称同类题",
+                            "maxWidth": "13rem"
+                          }
+                        }
+                      ],
+                      "imageMaxWidth": "13rem"
+                    }
+                  ],
+                  [
+                    [
+                      {
+                        "text": "考点",
+                        "style": "strong"
+                      },
+                      {
+                        "text": "："
+                      },
+                      {
+                        "text": "最大面",
+                        "style": "concept-blue"
+                      },
+                      {
+                        "text": "-"
+                      },
+                      {
+                        "text": "对称",
+                        "style": "concept-purple"
+                      },
+                      {
+                        "text": "；\n先找最大面，再看对称性。"
+                      }
+                    ],
+                    [
+                      {
+                        "text": "考点",
+                        "style": "strong"
+                      },
+                      {
+                        "text": "："
+                      },
+                      {
+                        "text": "最大面",
+                        "style": "concept-blue"
+                      },
+                      {
+                        "text": "-"
+                      },
+                      {
+                        "text": "对称",
+                        "style": "concept-purple"
+                      },
+                      {
+                        "text": "；\n题面形式变化，仍是"
+                      },
+                      {
+                        "text": "面积层级",
+                        "style": "concept-blue"
+                      },
+                      {
+                        "text": " + "
+                      },
+                      {
+                        "text": "对称",
+                        "style": "concept-purple"
+                      },
+                      {
+                        "text": "。"
+                      }
+                    ],
+                    [
+                      {
+                        "text": "考点",
+                        "style": "strong"
+                      },
+                      {
+                        "text": "：3个"
+                      },
+                      {
+                        "text": "最大面",
+                        "style": "concept-blue"
+                      },
+                      {
+                        "text": "+3个"
+                      },
+                      {
+                        "text": "最小面",
+                        "style": "concept-blue"
+                      },
+                      {
+                        "text": "-"
+                      },
+                      {
+                        "text": "对称",
+                        "style": "concept-purple"
+                      },
+                      {
+                        "text": "-126；\n多个最大面和最小面一起判断。"
+                      }
+                    ],
+                    [
+                      {
+                        "text": "考点",
+                        "style": "strong"
+                      },
+                      {
+                        "text": "：3个"
+                      },
+                      {
+                        "text": "最大面",
+                        "style": "concept-blue"
+                      },
+                      {
+                        "text": "+3个"
+                      },
+                      {
+                        "text": "最小面",
+                        "style": "concept-blue"
+                      },
+                      {
+                        "text": "-"
+                      },
+                      {
+                        "text": "对称",
+                        "style": "concept-purple"
+                      },
+                      {
+                        "text": "-124；\n同样考多个"
+                      },
+                      {
+                        "text": "面积层级",
+                        "style": "concept-blue"
+                      },
+                      {
+                        "text": "的"
+                      },
+                      {
+                        "text": "对称性",
+                        "style": "concept-purple"
+                      },
+                      {
+                        "text": "。"
+                      }
+                    ]
+                  ]
+                ],
+                "columnWidths": [
+                  "25%",
+                  "25%",
+                  "25%",
+                  "25%"
+                ],
+                "centerColumns": [
+                  0,
+                  1,
+                  2,
+                  3
+                ],
+                "imageMaxWidth": "14rem"
+              }
+            }
+          ]
+        },
+        {
+          "id": "tuxing-c1-p0-b3-i8",
+          "title": "第 8 题：对称轴方向加部分数",
+          "summaryLines": [
+            [
+              {
+                "text": "本题考"
+              },
+              {
+                "text": "对称轴方向",
+                "style": "concept-purple"
+              },
+              {
+                "text": "加"
+              },
+              {
+                "text": "部分数",
+                "style": "concept-blue"
+              },
+              {
+                "text": "；相对直观，但仍是复合考点。"
+              }
+            ]
+          ],
+          "content": [
+            [
+              {
+                "text": "本题图示",
+                "style": "strong"
+              },
+              {
+                "text": "：考"
+              },
+              {
+                "text": "对称轴方向",
+                "style": "concept-purple"
+              },
+              {
+                "text": " + "
+              },
+              {
+                "text": "部分数",
+                "style": "concept-blue"
+              },
+              {
+                "text": "。"
+              }
+            ],
+            [
+              {
+                "text": "题源与难度",
+                "style": "strong"
+              },
+              {
+                "text": "：24省考、事业、25国考均出现，属于热门考点；国省考以黑块个数为主，"
+              },
+              {
+                "text": "难度大",
+                "style": "underline-wavy"
+              },
+              {
+                "text": "，联考结合部分数更直观，"
+              },
+              {
+                "text": "相对简单",
+                "style": "underline-wavy"
+              },
+              {
+                "text": "。"
+              }
+            ],
+            [
+              {
+                "text": "学习提示",
+                "style": "strong"
+              },
+              {
+                "text": "：这套卷里最容易拿的题，也不是单一基础题，而是"
+              },
+              {
+                "text": "对称性",
+                "style": "concept-purple"
+              },
+              {
+                "text": "和"
+              },
+              {
+                "text": "部分数",
+                "style": "concept-blue"
+              },
+              {
+                "text": "叠在一起。"
+              }
+            ]
+          ],
+          "sections": [
+            {
+              "content": [
+                [
+                  {
+                    "text": "本题和点评",
+                    "style": "strong"
+                  },
+                  {
+                    "text": "：先看主例，再把“对称轴 + 黑块数/部分数”的同类题放在下面对照。"
+                  }
+                ]
+              ],
+              "embeddedTable": {
+                "columns": [
+                  "本题题面",
+                  "点评与做题思路"
+                ],
+                "rows": [
+                  [
+                    {
+                      "content": [
+                        {
+                          "text": "本题图示",
+                          "style": "strong"
+                        },
+                        {
+                          "text": "："
+                        },
+                        {
+                          "text": "对称轴方向",
+                          "style": "concept-purple"
+                        },
+                        {
+                          "text": " + "
+                        },
+                        {
+                          "text": "部分数",
+                          "style": "concept-blue"
+                        },
+                        {
+                          "text": "。"
+                        }
+                      ],
+                      "media": {
+                        "src": "assets/859abe642081e837ba717700f984835c392e1398651125d44c3473c2f6b82229.png",
+                        "alt": "第 8 题对称轴方向和部分数题面",
+                        "maxWidth": "24rem"
+                      }
+                    },
+                    [
+                      {
+                        "text": "点评",
+                        "style": "strong"
+                      },
+                      {
+                        "text": "：24省考、事业、25国考均出现，属于热门考点；本质是对称轴 + 黑块数的考查。"
+                      },
+                      {
+                        "text": "\n"
+                      },
+                      {
+                        "text": "难度差异",
+                        "style": "strong"
+                      },
+                      {
+                        "text": "：国省考以"
+                      },
+                      {
+                        "text": "黑块个数",
+                        "style": "concept-blue"
+                      },
+                      {
+                        "text": "为主，难度大；联考结合"
+                      },
+                      {
+                        "text": "部分数",
+                        "style": "concept-blue"
+                      },
+                      {
+                        "text": "更直观。"
+                      },
+                      {
+                        "text": "\n"
+                      },
+                      {
+                        "text": "做题思路",
+                        "style": "strong"
+                      },
+                      {
+                        "text": "：先识别"
+                      },
+                      {
+                        "text": "对称轴方向",
+                        "style": "concept-purple"
+                      },
+                      {
+                        "text": "，再数部分数或黑块个数。"
+                      }
+                    ]
+                  ]
+                ],
+                "columnWidths": [
+                  "45%",
+                  "55%"
+                ],
+                "centerColumns": [
+                  0
+                ],
+                "imageMaxWidth": "24rem"
+              }
+            },
+            {
+              "content": [
+                [
+                  {
+                    "text": "对称题框架",
+                    "style": "strong"
+                  },
+                  {
+                    "text": "：先识别黑块分布是否规则，再细化到"
+                  },
+                  {
+                    "text": "对称轴方向",
+                    "style": "concept-purple"
+                  },
+                  {
+                    "text": "、"
+                  },
+                  {
+                    "text": "黑块个数",
+                    "style": "concept-blue"
+                  },
+                  {
+                    "text": "、整体个数和穿过个数；多个规则图形还要看对称轴之间的位置关系。"
+                  }
+                ]
+              ],
+              "embeddedMedia": {
+                "src": "assets/1d64d904de7d686c5eacb9310292b330369af8f89537b19518c8245ca081abd3.png",
+                "alt": "对称题黑块分布规则和对称轴细化框架",
+                "maxWidth": "44rem"
+              }
+            },
+            {
+              "content": [
+                [
+                  {
+                    "text": "同类题对照",
+                    "style": "strong"
+                  },
+                  {
+                    "text": "：四个训练题分别对应“黑块个数、穿过黑块个数、方向 + 个数”等变化。"
+                  }
+                ]
+              ],
+              "embeddedTable": {
+                "columns": [
+                  "24江苏",
+                  "24联考事业",
+                  "25国考",
+                  "模拟题"
+                ],
+                "rows": [
+                  [
+                    {
+                      "content": [
+                        {
+                          "text": "考点",
+                          "style": "strong"
+                        },
+                        {
+                          "text": "：对称轴 + "
+                        },
+                        {
+                          "text": "黑块个数",
+                          "style": "concept-blue"
+                        },
+                        {
+                          "text": "。"
+                        }
+                      ],
+                      "media": {
+                        "src": "assets/f8443ecbe056310642ca4085ef7df22c9b0f57085439f4a36c74154f7f801f92.png",
+                        "alt": "24江苏对称轴黑块个数同类题",
+                        "maxWidth": "13rem"
+                      }
+                    },
+                    {
+                      "content": [
+                        {
+                          "text": "考点",
+                          "style": "strong"
+                        },
+                        {
+                          "text": "：对称轴 + 穿过黑块个数。"
+                        }
+                      ],
+                      "media": {
+                        "src": "assets/711ab769862f01a249e35654bf0d844b3887f17070858c5d9322db3ee68ba07d.png",
+                        "alt": "24联考事业对称轴穿过黑块个数同类题",
+                        "maxWidth": "14rem"
+                      }
+                    },
+                    {
+                      "content": [
+                        {
+                          "text": "考点",
+                          "style": "strong"
+                        },
+                        {
+                          "text": "：对称轴 + 穿过黑块个数。"
+                        }
+                      ],
+                      "media": {
+                        "src": "assets/df9ea3a2b66e04eb99efca9e2fb0519e9811512f17e5467559e49c3d419bd722.png",
+                        "alt": "25国考对称轴穿过黑块个数同类题",
+                        "maxWidth": "15rem"
+                      }
+                    },
+                    {
+                      "content": [
+                        {
+                          "text": "考点",
+                          "style": "strong"
+                        },
+                        {
+                          "text": "："
+                        },
+                        {
+                          "text": "对称轴方向",
+                          "style": "concept-purple"
+                        },
+                        {
+                          "text": " + 个数。"
+                        }
+                      ],
+                      "media": {
+                        "src": "assets/edc00e1c2091f0989e6f4258f8eae52a5442fda6114a1c76c2935405d657e21f.png",
+                        "alt": "模拟题对称轴方向和个数同类题",
+                        "maxWidth": "16rem"
+                      }
+                    }
+                  ],
+                  [
+                    [
+                      {
+                        "text": "判断方法",
+                        "style": "strong"
+                      },
+                      {
+                        "text": "：方向先定，再数黑块。"
+                      }
+                    ],
+                    [
+                      {
+                        "text": "判断方法",
+                        "style": "strong"
+                      },
+                      {
+                        "text": "：看对称轴穿过几个黑块。"
+                      }
+                    ],
+                    [
+                      {
+                        "text": "判断方法",
+                        "style": "strong"
+                      },
+                      {
+                        "text": "：国省考计数更绕，难度更大。"
+                      }
+                    ],
+                    [
+                      {
+                        "text": "判断方法",
+                        "style": "strong"
+                      },
+                      {
+                        "text": "：方向和个数一起看。"
+                      }
+                    ]
+                  ]
+                ],
+                "columnWidths": [
+                  "25%",
+                  "25%",
+                  "25%",
+                  "25%"
+                ],
+                "centerColumns": [
+                  0,
+                  1,
+                  2,
+                  3
+                ],
+                "imageMaxWidth": "14rem"
+              }
+            }
+          ]
+        },
+        {
+          "id": "tuxing-c1-p0-b3-i9",
+          "title": "第 9 题：框上点的移动",
+          "summaryLines": [
+            [
+              {
+                "text": "本题考"
+              },
+              {
+                "text": "旋转",
+                "style": "concept-orange"
+              },
+              {
+                "text": "；知识点不难，难在形式创新、内部线条不一致，定位难度极大。"
+              }
+            ]
+          ],
+          "content": [
+            [
+              {
+                "text": "题干",
+                "style": "strong"
+              },
+              {
+                "text": "：以下哪两个图形交换位置之后，整个图形序列将呈现一定的规律性？A.②和③ B.③和④ C.④和⑤ D.⑤和⑥。"
+              }
+            ],
+            [
+              {
+                "text": "题源与难度",
+                "style": "strong"
+              },
+              {
+                "text": "：属于"
+              },
+              {
+                "text": "难题",
+                "style": "underline-wavy"
+              },
+              {
+                "text": "，"
+              },
+              {
+                "text": "考场得分率很低",
+                "style": "underline-wavy"
+              },
+              {
+                "text": "。混淆点是 3 个面容易想到图形关系，外框一致又容易想到框点。"
+              }
+            ],
+            [
+              {
+                "text": "学习提示",
+                "style": "strong"
+              },
+              {
+                "text": "：真正难点不是旋转知识本身，而是"
+              },
+              {
+                "text": "定位和运动判断",
+                "style": "concept-teal"
+              },
+              {
+                "text": "；内部线条不一致会让题目很像“反套路”。"
+              }
+            ]
+          ],
+          "sections": [
+            {
+              "content": [
+                [
+                  {
+                    "text": "本题和对照",
+                    "style": "strong"
+                  },
+                  {
+                    "text": "：左侧看本题为什么难定位，右侧看“送分形式”为什么没有差距。"
+                  }
+                ]
+              ],
+              "embeddedTable": {
+                "columns": [
+                  "本题：交换位置反套路",
+                  "送分形式：内部线条一致"
+                ],
+                "rows": [
+                  [
+                    {
+                      "content": [
+                        {
+                          "text": "题干",
+                          "style": "strong"
+                        },
+                        {
+                          "text": "：以下哪两个图形交换位置之后，整个图形序列将呈现一定的规律性？A.②和③ B.③和④ C.④和⑤ D.⑤和⑥。"
+                        }
+                      ],
+                      "media": {
+                        "src": "assets/947ab92d7451e543544dd44c94f90c68535dd236d73ead0c8dd286fc1538a9ed.png",
+                        "alt": "第 9 题框上点交换位置题面",
+                        "maxWidth": "26rem"
+                      }
+                    },
+                    {
+                      "content": [
+                        {
+                          "text": "送分形式",
+                          "style": "strong"
+                        },
+                        {
+                          "text": "：如果题目改成下列图案，内部线条一致，定位考点轻松，但会送分，没有差距。"
+                        }
+                      ],
+                      "media": {
+                        "src": "assets/4daae818aae597221dc99264defbe85f2ba0aab9a074566d1b98b2854e2b7a40.png",
+                        "alt": "框上点移动送分形式示意",
+                        "maxWidth": "24rem"
+                      }
+                    }
+                  ],
+                  [
+                    [
+                      {
+                        "text": "点评",
+                        "style": "strong"
+                      },
+                      {
+                        "text": "：知识点不难，考"
+                      },
+                      {
+                        "text": "旋转",
+                        "style": "concept-orange"
+                      },
+                      {
+                        "text": "；难在"
+                      },
+                      {
+                        "text": "形式创新、图案创新",
+                        "style": "underline-wavy"
+                      },
+                      {
+                        "text": "，内部线条不一致。"
+                      }
+                    ],
+                    [
+                      {
+                        "text": "对比结论",
+                        "style": "strong"
+                      },
+                      {
+                        "text": "：内部线条一致时，定位更轻松；本题故意把线条做得不一致，迷惑性极强。"
+                      }
+                    ]
+                  ],
+                  [
+                    [
+                      {
+                        "text": "混淆点",
+                        "style": "strong"
+                      },
+                      {
+                        "text": "：3个面可能误判为"
+                      },
+                      {
+                        "text": "图形关系",
+                        "style": "concept-fuchsia"
+                      },
+                      {
+                        "text": "，外框一致又可能误判为框点。"
+                      }
+                    ],
+                    [
+                      {
+                        "text": "学习提示",
+                        "style": "strong"
+                      },
+                      {
+                        "text": "：这里考的是对“"
+                      },
+                      {
+                        "text": "旋转",
+                        "style": "concept-orange"
+                      },
+                      {
+                        "text": "”的理解深度，不只是看出外框相同。"
+                      }
+                    ]
+                  ]
+                ],
+                "columnWidths": [
+                  "50%",
+                  "50%"
+                ],
+                "centerColumns": [
+                  0,
+                  1
+                ],
+                "imageMaxWidth": "26rem"
+              }
+            }
+          ]
+        },
+        {
+          "id": "tuxing-c1-p0-b3-i10",
+          "title": "第 10 题：白面数量与黑边数运算",
+          "summaryLines": [
+            [
+              {
+                "text": "本题把"
+              },
+              {
+                "text": "白色面数量",
+                "style": "concept-blue"
+              },
+              {
+                "text": "和"
+              },
+              {
+                "text": "黑色边数",
+                "style": "concept-blue"
+              },
+              {
+                "text": "做复合运算；难度跳跃式增长。"
+              }
+            ]
+          ],
+          "content": [
+            [
+              {
+                "text": "题干",
+                "style": "strong"
+              },
+              {
+                "text": "：把下面的六个图形分为两类，使每一类图形都有各自的共同特征或规律，分类正确的一项是：A.①②③，④⑤⑥ B.①③④，②⑤⑥ C.①②⑥，③④⑤ D.①④⑤，②③⑥。"
+              }
+            ],
+            [
+              {
+                "text": "图示关系",
+                "style": "strong"
+              },
+              {
+                "text": "：①③④ "
+              },
+              {
+                "text": "白色面数量",
+                "style": "concept-blue"
+              },
+              {
+                "text": " - "
+              },
+              {
+                "text": "黑色边数",
+                "style": "concept-blue"
+              },
+              {
+                "text": " = 1；\n②⑤⑥ "
+              },
+              {
+                "text": "黑色边数",
+                "style": "concept-blue"
+              },
+              {
+                "text": " - "
+              },
+              {
+                "text": "白色面数量",
+                "style": "concept-blue"
+              },
+              {
+                "text": " = 1。"
+              }
+            ],
+            [
+              {
+                "text": "题源与难度",
+                "style": "strong"
+              },
+              {
+                "text": "：26国考 2 个考点结合，25重庆事业 2 个考点结合；26联考紧跟最新趋势，属于热门图案，但"
+              },
+              {
+                "text": "复合考点难度极大",
+                "style": "underline-wavy"
+              },
+              {
+                "text": "，"
+              },
+              {
+                "text": "考场得分率很低",
+                "style": "underline-wavy"
+              },
+              {
+                "text": "。"
+              }
+            ],
+            [
+              {
+                "text": "学习提示",
+                "style": "strong"
+              },
+              {
+                "text": "：本质是“我比你多一个、我比你少一个”的"
+              },
+              {
+                "text": "运算关系",
+                "style": "concept-amber"
+              },
+              {
+                "text": "；难点在一黑加多白模型、黑边、白边、白面数量叠在一起。"
+              }
+            ]
+          ],
+          "sections": [
+            {
+              "content": [
+                [
+                  {
+                    "text": "本题和点评",
+                    "style": "strong"
+                  },
+                  {
+                    "text": "：先看本题的分类和运算关系，再看国考、事业单位同类复合题。"
+                  }
+                ]
+              ],
+              "embeddedTable": {
+                "columns": [
+                  "本题：白面数量与黑边数",
+                  "点评与做题思路"
+                ],
+                "rows": [
+                  [
+                    {
+                      "content": [
+                        {
+                          "text": "题干与选项",
+                          "style": "strong"
+                        },
+                        {
+                          "text": "：把下面的六个图形分为两类，A-D 四个选项一起看。"
+                        }
+                      ],
+                      "media": {
+                        "src": "assets/3bccf5067c57eda9da9eb6ec713349de656aa175e50a3877467e77a9281ca612.png",
+                        "alt": "第 10 题白色面数量与黑色边数运算题面",
+                        "maxWidth": "26rem"
+                      }
+                    },
+                    [
+                      {
+                        "text": "图示关系",
+                        "style": "strong"
+                      },
+                      {
+                        "text": "：①③④白色面数量 - 黑色边数 = 1；\n②⑤⑥黑色边数 - 白色面数量 = 1。"
+                      },
+                      {
+                        "text": "\n"
+                      },
+                      {
+                        "text": "点评",
+                        "style": "strong"
+                      },
+                      {
+                        "text": "：26国考和25重庆事业都考 2 个考点结合；本题直接上复合考点，"
+                      },
+                      {
+                        "text": "难度跳跃式增长",
+                        "style": "underline-wavy"
+                      },
+                      {
+                        "text": "。"
+                      },
+                      {
+                        "text": "\n"
+                      },
+                      {
+                        "text": "关系本质",
+                        "style": "strong"
+                      },
+                      {
+                        "text": "：不是单纯数面或数边，而是看"
+                      },
+                      {
+                        "text": "白色面数量",
+                        "style": "concept-blue"
+                      },
+                      {
+                        "text": "、"
+                      },
+                      {
+                        "text": "黑色边数",
+                        "style": "concept-blue"
+                      },
+                      {
+                        "text": "之间的"
+                      },
+                      {
+                        "text": "做差关系",
+                        "style": "concept-amber"
+                      },
+                      {
+                        "text": "。"
+                      }
+                    ]
+                  ]
+                ],
+                "columnWidths": [
+                  "45%",
+                  "55%"
+                ],
+                "centerColumns": [
+                  0
+                ],
+                "imageMaxWidth": "26rem"
+              }
+            },
+            {
+              "content": [
+                [
+                  {
+                    "text": "同类题对照",
+                    "style": "strong"
+                  },
+                  {
+                    "text": "：两道同类题分别保留考点标签和题图，方便看复合模型如何变化。"
+                  }
+                ]
+              ],
+              "embeddedTable": {
+                "columns": [
+                  "26国考",
+                  "25重庆事业"
+                ],
+                "rows": [
+                  [
+                    {
+                      "content": [
+                        {
+                          "text": "考点",
+                          "style": "strong"
+                        },
+                        {
+                          "text": "：黑与白 - 相交线 + 相交面。"
+                        }
+                      ],
+                      "media": {
+                        "src": "assets/2b3d3caa72e2c73f919513e933c763e62f1c116e808ab6107f333b4be20b9a94.png",
+                        "alt": "26国考黑与白相交线相交面同类题",
+                        "maxWidth": "22rem"
+                      }
+                    },
+                    {
+                      "content": [
+                        {
+                          "text": "考点",
+                          "style": "strong"
+                        },
+                        {
+                          "text": "：黑色边数 = 白色与黑色接触面数量。"
+                        }
+                      ],
+                      "media": {
+                        "src": "assets/c2251d312650bd0c643ed32c2a46ecceffcef796658d4d6f072a4e166abd9e09.png",
+                        "alt": "25重庆事业黑色边数与接触面数量同类题",
+                        "maxWidth": "24rem"
+                      }
+                    }
+                  ],
+                  [
+                    [
+                      {
+                        "text": "判断方法",
+                        "style": "strong"
+                      },
+                      {
+                        "text": "：黑白关系不只看数量，还要看"
+                      },
+                      {
+                        "text": "相交线 / 相交面",
+                        "style": "concept-blue"
+                      },
+                      {
+                        "text": "。"
+                      }
+                    ],
+                    [
+                      {
+                        "text": "判断方法",
+                        "style": "strong"
+                      },
+                      {
+                        "text": "：把黑边数和白黑接触面数量建立对应关系。"
+                      }
+                    ]
+                  ]
+                ],
+                "columnWidths": [
+                  "50%",
+                  "50%"
+                ],
+                "centerColumns": [
+                  0,
+                  1
+                ],
+                "imageMaxWidth": "24rem"
+              }
+            }
           ]
         }
       ]
     },
     {
       "id": "tuxing-c1-p0-b4",
-      "type": "key-point",
-      "title": "复盘四问",
-      "revealVariant": "list",
-      "points": [
-        {
-          "content": [
-            [
-              "为什么走这条规律？",
-              "strong"
-            ],
-            "是哪一幅图、哪一个信号把你带到这条规律上的。"
+      "type": "table",
+      "variant": "knowledge-expansion",
+      "title": "这套卷给出的拿分目标",
+      "intro": [
+        [
+          {
+            "text": "这套卷几乎十道题都是难题，最简单的题也可能是复合考点。所以目标不是“十道都必须会”，而是先把"
+          },
+          {
+            "text": "能稳定拿的题",
+            "style": "underline-wavy"
+          },
+          {
+            "text": "吃透，再去争取迁移题。"
+          }
+        ]
+      ],
+      "columns": [
+        "层级",
+        "对应内容",
+        "学习含义"
+      ],
+      "columnWidths": [
+        "22%",
+        "42%",
+        "36%"
+      ],
+      "rows": [
+        [
+          [
+            {
+              "text": "认真准备大概率拿分",
+              "style": "strong"
+            }
+          ],
+          [
+            {
+              "text": "1",
+              "style": "number-badge"
+            },
+            {
+              "text": " "
+            },
+            {
+              "text": "六面体-公共边颜色一致",
+              "style": "concept-cyan"
+            },
+            {
+              "text": "；\n"
+            },
+            {
+              "text": "2",
+              "style": "number-badge"
+            },
+            {
+              "text": " "
+            },
+            {
+              "text": "三视图",
+              "style": "concept-cyan"
+            },
+            {
+              "text": "；\n"
+            },
+            {
+              "text": "3",
+              "style": "number-badge"
+            },
+            {
+              "text": " "
+            },
+            {
+              "text": "2 个六面体",
+              "style": "concept-cyan"
+            },
+            {
+              "text": "；\n"
+            },
+            {
+              "text": "4",
+              "style": "number-badge"
+            },
+            {
+              "text": " "
+            },
+            {
+              "text": "图形关系-切西瓜、被孤立",
+              "style": "concept-fuchsia"
+            },
+            {
+              "text": "；\n"
+            },
+            {
+              "text": "5",
+              "style": "number-badge"
+            },
+            {
+              "text": " "
+            },
+            {
+              "text": "部分数 1、2、3",
+              "style": "concept-blue"
+            },
+            {
+              "text": "；\n"
+            },
+            {
+              "text": "8",
+              "style": "number-badge"
+            },
+            {
+              "text": " "
+            },
+            {
+              "text": "对称轴",
+              "style": "concept-purple"
+            },
+            {
+              "text": "+"
+            },
+            {
+              "text": "部分数",
+              "style": "concept-blue"
+            },
+            {
+              "text": "。"
+            }
+          ],
+          [
+            {
+              "text": "这些是反复强调的重点。认真学习后，遇到新题形式也要有概率做出来。"
+            }
           ]
-        },
-        {
-          "content": [
-            [
-              "错在识别还是计算？",
-              "strong"
-            ],
-            "方向看错、步数数错、还是根本没看出组成相同。"
+        ],
+        [
+          [
+            {
+              "text": "有概率能拿分",
+              "style": "strong"
+            }
+          ],
+          [
+            {
+              "text": "6",
+              "style": "number-badge"
+            },
+            {
+              "text": " "
+            },
+            {
+              "text": "位置-下移一行",
+              "style": "concept-orange"
+            },
+            {
+              "text": "；\n"
+            },
+            {
+              "text": "7",
+              "style": "number-badge"
+            },
+            {
+              "text": " "
+            },
+            {
+              "text": "最大面、第二大面、最小面-对称性",
+              "style": "concept-purple"
+            },
+            {
+              "text": "。"
+            }
+          ],
+          [
+            {
+              "text": "知识点熟悉，但形式会创新。考场要靠识别能力迁移，不是只背老图。"
+            }
           ]
-        },
-        {
-          "content": [
-            [
-              "哪一步可以更早？",
-              "strong"
-            ],
-            "下次看到同类信号，第一眼应该先看哪。"
+        ],
+        [
+          [
+            {
+              "text": "小概率能拿分",
+              "style": "strong"
+            }
+          ],
+          [
+            {
+              "text": "9",
+              "style": "number-badge"
+            },
+            {
+              "text": " "
+            },
+            {
+              "text": "框上点的移动（旋转）",
+              "style": "concept-orange"
+            },
+            {
+              "text": "；\n"
+            },
+            {
+              "text": "10",
+              "style": "number-badge"
+            },
+            {
+              "text": " "
+            },
+            {
+              "text": "1 黑+多白模型-复合-黑边与白面数",
+              "style": "concept-blue"
+            },
+            {
+              "text": "。"
+            }
+          ],
+          [
+            {
+              "text": "这些是高区分度难题，第一遍不用把它当成必须拿分点。"
+            }
           ]
-        },
-        {
-          "content": [
-            [
-              "有没有第二条规律？",
-              "strong"
-            ],
-            "图推常有两种规律，优先选能同时解释更多图的。"
+        ],
+        [
+          [
+            {
+              "text": "PS",
+              "style": "strong"
+            }
+          ],
+          [
+            {
+              "text": "10 道题都可以理解成难题，考场得分率很低。"
+            }
+          ],
+          [
+            {
+              "text": "熟悉题争取做五六道，创新题再猜中或做出一道左右；这套卷里六七道已经是非常高的目标。"
+            }
           ]
-        }
-      ]
+        ]
+      ],
+      "centerColumns": []
     },
     {
       "id": "tuxing-c1-p0-b5",
-      "type": "compare",
-      "title": "考场做法 vs 复盘做法",
-      "leftTitle": "考场：先拿分",
-      "rightTitle": "复盘：找可复用的动作",
-      "leftItems": [
-        {
-          "content": [
-            {
-              "text": "看到组成相同，先数个数，再定方向/步数。"
-            }
-          ]
-        },
-        {
-          "content": [
-            {
-              "text": "推不出就换大类：位置→样式→属性→数量。"
-            }
-          ]
-        },
-        {
-          "content": [
-            {
-              "text": "选项只用来验证，不用来“猜”。"
-            }
-          ]
-        }
+      "type": "table",
+      "variant": "knowledge-expansion",
+      "title": "680 课程设计：难度是逐步靠近考试的",
+      "intro": [
+        [
+          {
+            "text": "新题不会在理论实战阶段一次性全塞进来，而是拆到多个阶段消化。这样小白能先搭框架，老学员也能回忆知识点。"
+          }
+        ]
       ],
-      "rightItems": [
-        {
-          "content": [
+      "columns": [
+        "阶段",
+        "安排",
+        "为什么这样设计"
+      ],
+      "columnWidths": [
+        "20%",
+        "42%",
+        "38%"
+      ],
+      "rows": [
+        [
+          [
             {
-              "text": "记录第一眼看到什么信号。"
+              "text": "理论实战 9 节",
+              "style": "concept-blue"
+            }
+          ],
+          [
+            {
+              "text": "通过 160 道母题搭建 3+3 思维导图；空间部分重点把箭头法练熟。"
+            }
+          ],
+          [
+            {
+              "text": "第一阶段先慢一点、细一点，照顾刚起步的同学，把框架搭起来。"
             }
           ]
-        },
-        {
-          "content": [
+        ],
+        [
+          [
             {
-              "text": "把方法写成一句话，下一次先看这句话。"
+              "text": "夸夸刷 8 节",
+              "style": "concept-purple"
+            }
+          ],
+          [
+            {
+              "text": "2027 版把黑白块专项独立出来，做单独导图串讲；热门图案如 1 黑加多白会做模型分析；3+3 导图进入专项拔高刷题，空间也做拔高刷题。"
+            }
+          ],
+          [
+            {
+              "text": "黑白块知识越来越多、越来越难，不能只放在旧框架里带过。"
             }
           ]
-        },
-        {
-          "content": [
+        ],
+        [
+          [
             {
-              "text": "把错题归到“识别/计算/选项”三类，不写“粗心”。"
+              "text": "超大杯 8 节",
+              "style": "concept-orange"
+            }
+          ],
+          [
+            {
+              "text": "梯度刷题、打乱刷题：一颗星到五颗星难度都有，简单卷和难题卷都练。"
+            }
+          ],
+          [
+            {
+              "text": "这种四五颗星难度，要在后续阶段逐步接近。"
             }
           ]
-        }
+        ],
+        [
+          [
+            {
+              "text": "10 套模拟卷",
+              "style": "concept-green"
+            }
+          ],
+          [
+            {
+              "text": "100 道图推模拟题，按 70 平面 + 30 空间设计，根据新题改编成真题形式。"
+            }
+          ],
+          [
+            {
+              "text": "把新题改编为真题形式，帮助考前适应真实命题。"
+            }
+          ]
+        ],
+        [
+          [
+            {
+              "text": "冲刺课/考前点睛",
+              "style": "concept-rose"
+            }
+          ],
+          [
+            {
+              "text": "考前 10 套模拟题 + 5 年真题复盘，总结数据，再猜测出题者可能性。"
+            }
+          ],
+          [
+            {
+              "text": "最后阶段不只刷题，还要回看近年命题趋势。"
+            }
+          ]
+        ],
+        [
+          [
+            {
+              "text": "课外补充",
+              "style": "concept-slate"
+            }
+          ],
+          [
+            {
+              "text": "理论实战结束到夸夸刷之间，会有免费的“以练带背”10 题；国庆后开始图推 700 题，尽量和课堂去重。"
+            }
+          ],
+          [
+            {
+              "text": "怕忘、想多练的同学可以跟；课堂内容够用的，也不用额外焦虑。"
+            }
+          ]
+        ]
       ]
     },
     {
       "id": "tuxing-c1-p0-b6",
-      "type": "flow",
-      "title": "一道图推的标准顺序",
-      "steps": [
+      "type": "checklist",
+      "variant": "success",
+      "title": "这门课怎么学、怎么复盘",
+      "items": [
         {
-          "title": "看组成",
-          "description": "图案相同/部分相同/完全不同，先分三类。"
+          "id": "tuxing-c1-p0-b6-i1",
+          "checked": true,
+          "content": [
+            {
+              "text": "要预习。先做一下题，遇到小白阶段看不懂的地方，"
+            },
+            {
+              "text": "先做标记",
+              "style": "highlight"
+            },
+            {
+              "text": "；理论实战课会留一点时间二次思考。"
+            }
+          ]
         },
         {
-          "title": "数个数",
-          "description": "相同图案数 3、3、3 或 3、3、2 优先；3、3、4 先排除。"
+          "id": "tuxing-c1-p0-b6-i2",
+          "checked": true,
+          "content": [
+            {
+              "text": "基础阶段本身也是全面、细致、有难度的。新手不要因为一开始不完全理解就慌；老学员也建议回顾一遍，防止刷题阶段忘框架。"
+            }
+          ]
         },
         {
-          "title": "定大类",
-          "description": "位置（平移/旋转/翻转/相邻比较）→ 样式（加减同异/黑白运算）→ 标记 → 属性 → 数量。"
+          "id": "tuxing-c1-p0-b6-i3",
+          "checked": true,
+          "content": [
+            {
+              "text": "上课时间大概两个半到三个小时，中间会休息一次；前期节奏偏慢，后期刷题阶段会逐步变快。"
+            }
+          ]
         },
         {
-          "title": "验选项",
-          "description": "把推出来的位置、线条、数量代回四个选项，逐一排除。"
+          "id": "tuxing-c1-p0-b6-i4",
+          "checked": true,
+          "content": [
+            {
+              "text": "课堂弹幕如果没被及时回复，不用担心。课后会听回放，真的忽略的问题，会在下一节课开头"
+            },
+            {
+              "text": "答疑 3-5 分钟",
+              "style": "color-blue"
+            },
+            {
+              "text": "。"
+            }
+          ]
         },
         {
-          "title": "收口",
-          "description": "选完再看一眼：有没有更简单的规律能解释全部图。"
+          "id": "tuxing-c1-p0-b6-i5",
+          "checked": true,
+          "content": [
+            {
+              "text": "复盘时不要死记硬背思维导图。讲义结尾的串讲本身就是复盘动作；错题要回到导图上标记，比如“移动问题错了五题”，再去做对应的"
+            },
+            {
+              "text": "专项训练 10 道题",
+              "style": "highlight"
+            },
+            {
+              "text": "。"
+            }
+          ]
+        },
+        {
+          "id": "tuxing-c1-p0-b6-i6",
+          "checked": true,
+          "content": [
+            {
+              "text": "图推考的是图案，不是背文字。导图要注重理解：知道这个知识点为什么错、错在哪里、下一轮要补哪一类题。"
+            }
+          ]
         }
       ]
     },
     {
       "id": "tuxing-c1-p0-b7",
       "type": "callout",
-      "variant": "note",
-      "title": "使用建议",
-      "content": [
-        [
-          {
-            "text": "先读方法页，再做题；做完一页回到本页的“三步固定动作”，检查自己是不是按顺序走的。"
-          }
-        ],
-        [
-          {
-            "text": "章末思维导图只用于复盘，不要在第一遍做题时先看导图。"
-          }
-        ]
-      ]
-    },
-    {
-      "id": "tuxing-c1-p0-b8",
-      "type": "tip",
-      "variant": "summary",
+      "variant": "success",
       "title": "本页总结",
       "content": [
         [
           {
-            "text": "图推先看组成，再定大类，最后用选项验证；不靠“感觉像”。"
+            "text": "河南卷复盘的作用是校准预期：它很难，但不是所有题都要第一遍拿下。第一阶段先把"
+          },
+          {
+            "text": "稳定题和可迁移方法",
+            "style": "underline-wavy"
+          },
+          {
+            "text": "学扎实。"
           }
         ],
         [
           {
-            "text": "相同图案优先位置，部分相同优先样式/标记，完全不同先属性后数量。"
-          }
-        ],
-        [
-          {
-            "text": "复盘只记“下次先看什么”，不记“这题选什么”。"
+            "text": "接下来正式进入五类题型和位置规律。后面每做一道题都要问两个问题：怎么识别考点？图形到底怎么运动？"
           }
         ]
-      ]
-    },
-    {
-      "id": "tuxing-c1-p0-b9",
-      "type": "cta-panel",
-      "title": "下一讲",
-      "content": [
-        [
-          {
-            "text": "下一讲先把题面形式认全：一组图、两组图、九宫格、分组分类、空间类。形式不同，找规律的方向也不同。"
-          }
-        ]
-      ],
-      "actions": [
-        {
-          "label": "进入 1.1 题型入口",
-          "targetPageId": "tuxing-c1-p1"
-        }
       ]
     }
   ]

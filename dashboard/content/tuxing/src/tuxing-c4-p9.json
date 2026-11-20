@@ -2,13 +2,13 @@
   "id": "tuxing-c4-p9",
   "nodeId": "tuxing-tuxing-c4-p9",
   "title": "4.9 直角与数量综合",
-  "subtitle": "第四讲 · 4.9 直角（讲义印68–70；笔记P55–57）",
+  "subtitle": "直角先看白色框还是黑色框，再决定数直角还是改数笔画。",
   "accessLevel": "free",
   "accessible": true,
   "intro": [
     [
       {
-        "text": "本页收口数量规律：直角三角形、十字架、矩形先数直角；直角太多改数笔画；白色框数外直角，黑色框不数。"
+        "text": "本页用 3 道例题收束数量规律：直角的识别、递增序列，以及直角与笔画的切换。"
       }
     ]
   ],
@@ -17,7 +17,7 @@
     "items": [
       {
         "id": "tuxing-c4-p9-nav-1",
-        "label": "直角识别",
+        "label": "直角的识别",
         "targetBlockId": "tuxing-c4-p9-b2"
       },
       {
@@ -27,33 +27,42 @@
       },
       {
         "id": "tuxing-c4-p9-nav-3",
+        "label": "直角速查",
+        "targetBlockId": "tuxing-c4-p9-b4"
+      },
+      {
+        "id": "tuxing-c4-p9-nav-4",
         "label": "例1",
         "targetBlockId": "tuxing-c4-p9-q01"
       },
       {
-        "id": "tuxing-c4-p9-nav-4",
+        "id": "tuxing-c4-p9-nav-5",
+        "label": "例2",
+        "targetBlockId": "tuxing-c4-p9-q02"
+      },
+      {
+        "id": "tuxing-c4-p9-nav-6",
         "label": "例3",
         "targetBlockId": "tuxing-c4-p9-q03"
       },
       {
-        "id": "tuxing-c4-p9-nav-5",
-        "label": "数量导图",
-        "targetBlockId": "tuxing-c4-p9-b10"
+        "id": "tuxing-c4-p9-nav-7",
+        "label": "本页方法脑图",
+        "targetBlockId": "tuxing-c4-p9-mindmap"
       },
       {
-        "id": "tuxing-c4-p9-nav-6",
-        "label": "本页总结",
-        "targetBlockId": "tuxing-c4-p9-b9"
+        "id": "tuxing-c4-p9-nav-8",
+        "label": "直角检查清单",
+        "targetBlockId": "tuxing-c4-p9-checklist"
+      },
+      {
+        "id": "tuxing-c4-p9-nav-9",
+        "label": "第四讲章末：数量规律 3+3",
+        "targetBlockId": "tuxing-c4-p9-b10"
       }
     ]
   },
   "blocks": [
-    {
-      "id": "tuxing-c4-p9-b1",
-      "type": "section-heading",
-      "title": "一、直角：直角三角形、十字架、矩形",
-      "subtitle": "白色框数外直角，黑色框不数外直角"
-    },
     {
       "id": "tuxing-c4-p9-b2",
       "type": "key-point",
@@ -104,7 +113,9 @@
             }
           ]
         }
-      ]
+      ],
+      "showBullet": false,
+      "titleVariant": "section"
     },
     {
       "id": "tuxing-c4-p9-b3",
@@ -156,7 +167,9 @@
             }
           ]
         }
-      ]
+      ],
+      "showBullet": false,
+      "titleVariant": "section"
     },
     {
       "id": "tuxing-c4-p9-b4",
@@ -243,11 +256,48 @@
       "analysis": [
         [
           {
-            "text": "【识别入口】",
+            "text": "【学习重点】",
+            "style": "strong"
+          },
+          {
+            "text": "先看框的颜色，再数直角；直角不成规律就改数笔画；本题先抓「直角」。"
+          }
+        ],
+        [
+          {
+            "text": "【定位】",
             "style": "strong"
           },
           {
             "text": "六幅图都有直角/十字架/矩形特征，先数直角。"
+          }
+        ],
+        [
+          {
+            "text": "【先看选项】",
+            "style": "strong"
+          },
+          {
+            "text": "先看选项："
+          },
+          {
+            "text": "C ",
+            "style": "highlight-green"
+          },
+          {
+            "text": "项「①②⑤各2个直角，③④⑥各4个，分组吻合」；"
+          },
+          {
+            "text": "A、B、D 与之不同，先标记差异。"
+          }
+        ],
+        [
+          {
+            "text": "【选项对照】",
+            "style": "strong"
+          },
+          {
+            "text": "C 分组①②⑤/③④⑥，符合。"
           }
         ],
         [
@@ -275,11 +325,38 @@
         ],
         [
           {
-            "text": "【对照选项】",
+            "text": "【排除】",
             "style": "strong"
           },
           {
-            "text": "C 分组①②⑤/③④⑥，符合。"
+            "text": "逐项排除："
+          },
+          {
+            "text": "A「①为2个直角、⑥为4个却同组，标准被破坏」"
+          },
+          {
+            "text": "；"
+          },
+          {
+            "text": "B「①为2个直角，却与③⑥的4个同组，②⑤又与④混编」"
+          },
+          {
+            "text": "；"
+          },
+          {
+            "text": "D「①④⑥中2个与4个直角混在一起，分类不成立」"
+          },
+          {
+            "text": "。"
+          }
+        ],
+        [
+          {
+            "text": "【本题方法】",
+            "style": "strong"
+          },
+          {
+            "text": "先看白框/黑框：白框数外直角，黑框不数；直角少就数直角，直角多就改数笔画。"
           }
         ],
         [
@@ -299,11 +376,11 @@
           }
         ]
       ],
+      "showAnalysisToggle": true,
+      "defaultShowAnalysis": false,
       "answerVerified": true,
       "answerSource": "answer-key",
-      "answerNote": "讲义参考答案 印104–105：第五节 数量规律 直角",
-      "showAnalysisToggle": true,
-      "defaultShowAnalysis": false
+      "answerNote": "讲义参考答案 印104–105"
     },
     {
       "id": "tuxing-c4-p9-q02",
@@ -362,11 +439,48 @@
       "analysis": [
         [
           {
-            "text": "【识别入口】",
+            "text": "【学习重点】",
+            "style": "strong"
+          },
+          {
+            "text": "先看框的颜色，再数直角；直角不成规律就改数笔画；本题先抓「直角：递增」。"
+          }
+        ],
+        [
+          {
+            "text": "【定位】",
             "style": "strong"
           },
           {
             "text": "每幅都是正方形内加线条，先数直角；直角数量呈递增。"
+          }
+        ],
+        [
+          {
+            "text": "【先看选项】",
+            "style": "strong"
+          },
+          {
+            "text": "先看选项："
+          },
+          {
+            "text": "D ",
+            "style": "highlight-green"
+          },
+          {
+            "text": "项「直角数为6，接上1、2、3、4、5的递增序列」；"
+          },
+          {
+            "text": "A、B、C 与之不同，先标记差异。"
+          }
+        ],
+        [
+          {
+            "text": "【选项对照】",
+            "style": "strong"
+          },
+          {
+            "text": "D 有 6 个直角；A、B、C 的直角数不足。"
           }
         ],
         [
@@ -394,11 +508,38 @@
         ],
         [
           {
-            "text": "【对照选项】",
+            "text": "【排除】",
             "style": "strong"
           },
           {
-            "text": "D 有 6 个直角；A、B、C 的直角数不足。"
+            "text": "逐项排除："
+          },
+          {
+            "text": "A「斜线分割出多组锐角，直角数不足6个」"
+          },
+          {
+            "text": "；"
+          },
+          {
+            "text": "B「线条倾斜，直角数明显少于所需的6个」"
+          },
+          {
+            "text": "；"
+          },
+          {
+            "text": "C「横竖线组合的直角数不足6，未延续递增」"
+          },
+          {
+            "text": "。"
+          }
+        ],
+        [
+          {
+            "text": "【本题方法】",
+            "style": "strong"
+          },
+          {
+            "text": "先看白框/黑框：白框数外直角，黑框不数；直角少就数直角，直角多就改数笔画。"
           }
         ],
         [
@@ -418,11 +559,11 @@
           }
         ]
       ],
+      "showAnalysisToggle": true,
+      "defaultShowAnalysis": false,
       "answerVerified": true,
       "answerSource": "answer-key",
-      "answerNote": "讲义参考答案 印104–105：第五节 数量规律 直角",
-      "showAnalysisToggle": true,
-      "defaultShowAnalysis": false
+      "answerNote": "讲义参考答案 印104–105"
     },
     {
       "id": "tuxing-c4-p9-q03",
@@ -481,11 +622,48 @@
       "analysis": [
         [
           {
-            "text": "【识别入口】",
+            "text": "【学习重点】",
+            "style": "strong"
+          },
+          {
+            "text": "先看框的颜色，再数直角；直角不成规律就改数笔画；本题先抓「直角：递增（电话卡）」。"
+          }
+        ],
+        [
+          {
+            "text": "【定位】",
             "style": "strong"
           },
           {
             "text": "每幅是“电话卡”模型，即正方形去掉一个角或加一条线，先数直角。"
+          }
+        ],
+        [
+          {
+            "text": "【先看选项】",
+            "style": "strong"
+          },
+          {
+            "text": "先看选项："
+          },
+          {
+            "text": "C ",
+            "style": "highlight-green"
+          },
+          {
+            "text": "项「底部2个直角加交叉处4个，合计6个直角」；"
+          },
+          {
+            "text": "A、B、D 与之不同，先标记差异。"
+          }
+        ],
+        [
+          {
+            "text": "【选项对照】",
+            "style": "strong"
+          },
+          {
+            "text": "C 的直角数为 6；A、B、D 的直角数不等于 6。"
           }
         ],
         [
@@ -513,11 +691,38 @@
         ],
         [
           {
-            "text": "【对照选项】",
+            "text": "【排除】",
             "style": "strong"
           },
           {
-            "text": "C 的直角数为 6；A、B、D 的直角数不等于 6。"
+            "text": "逐项排除："
+          },
+          {
+            "text": "A「横竖线形成8个直角，超过所需的6个」"
+          },
+          {
+            "text": "；"
+          },
+          {
+            "text": "B「圆内方框只有4个直角，数量不足6」"
+          },
+          {
+            "text": "；"
+          },
+          {
+            "text": "D「弧线与矩形组合约4个直角，未达到6个」"
+          },
+          {
+            "text": "。"
+          }
+        ],
+        [
+          {
+            "text": "【本题方法】",
+            "style": "strong"
+          },
+          {
+            "text": "先看白框/黑框：白框数外直角，黑框不数；直角少就数直角，直角多就改数笔画。"
           }
         ],
         [
@@ -537,11 +742,143 @@
           }
         ]
       ],
+      "showAnalysisToggle": true,
+      "defaultShowAnalysis": false,
       "answerVerified": true,
       "answerSource": "answer-key",
-      "answerNote": "讲义参考答案 印104–105：第五节 数量规律 直角",
-      "showAnalysisToggle": true,
-      "defaultShowAnalysis": false
+      "answerNote": "讲义参考答案 印104–105"
+    },
+    {
+      "id": "tuxing-c4-p9-mindmap",
+      "type": "mind-map",
+      "title": "本页方法脑图",
+      "rootTitle": "直角",
+      "rootSubtitle": [
+        {
+          "text": "先看框色，再决定数直角还是笔画"
+        }
+      ],
+      "rootTone": "orange",
+      "branches": [
+        {
+          "id": "c4p9-identify",
+          "title": "识别",
+          "tone": "blue",
+          "children": [
+            {
+              "title": "90° 角",
+              "subtitle": [
+                {
+                  "text": "直角三角形、十字架、矩形"
+                }
+              ]
+            },
+            {
+              "title": "十字架",
+              "subtitle": [
+                {
+                  "text": "横竖相交产生 4 个直角"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "c4p9-frame",
+          "title": "框的颜色",
+          "tone": "cyan",
+          "children": [
+            {
+              "title": "白色框",
+              "subtitle": [
+                {
+                  "text": "数外直角；事业单位、江苏常见"
+                }
+              ]
+            },
+            {
+              "title": "黑色框",
+              "subtitle": [
+                {
+                  "text": "不数外直角；国考常见"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "c4p9-stroke",
+          "title": "直角 vs 笔画",
+          "tone": "purple",
+          "children": [
+            {
+              "title": "直角少",
+              "subtitle": [
+                {
+                  "text": "数直角；常见 1、2、3、4、5、6"
+                }
+              ]
+            },
+            {
+              "title": "直角多",
+              "subtitle": [
+                {
+                  "text": "改数笔画；田字、复杂十字架"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "footerFlow": {
+        "title": "做题顺序",
+        "steps": [
+          {
+            "title": "看框色",
+            "tone": "blue"
+          },
+          {
+            "title": "数直角",
+            "tone": "cyan"
+          },
+          {
+            "title": "不成规律改笔画",
+            "tone": "orange"
+          }
+        ]
+      }
+    },
+    {
+      "id": "tuxing-c4-p9-checklist",
+      "type": "checklist",
+      "title": "直角检查清单",
+      "variant": "warning",
+      "items": [
+        {
+          "checked": true,
+          "content": [
+            {
+              "text": "先看外框是白色还是黑色，再决定要不要数外直角。"
+            }
+          ]
+        },
+        {
+          "checked": true,
+          "content": [
+            {
+              "text": "十字架先数直角；直角太多或不成序列时改数笔画。"
+            }
+          ]
+        },
+        {
+          "checked": true,
+          "content": [
+            {
+              "text": "直角序列常见 1、2、3、4、5、6，先排一遍再对选项。"
+            }
+          ]
+        }
+      ]
     },
     {
       "id": "tuxing-c4-p9-b9",

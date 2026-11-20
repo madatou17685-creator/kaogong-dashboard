@@ -22,31 +22,37 @@
 - 同面板右侧星星题**不计独立题**，作为第 161 题的解析图（`analysis`）。
 - 答案唯一权威：讲义印 104–105；只有第 161 题例外，见上。
 
-## 网站口径（重要）
+## 内容来源（M65，2026-11-21）
 
-**网站（learn.shanganla.vip）仅用于参考页面组织、题目卡与解析格式，不参与内容、不参与答案核对。**
-不读取网站 API、不导出 72 题答案、不绕过 401、不复制网站正文/解析/图片。
-因此本目录**不生成** `qa-website-answers.md`；答案只认讲义印 104–105（第 161 题按上述红笔+复算口径）。
+- 前四讲 1–4（21 页 / 72 题）：直接取上岸啦「图推命题思维（2027）」页面 JSON；正文、块顺序、解析、选项图、补充图逐字/逐块保留。只做四类本地化：页面 id、图片路径、题号标题、来源标签。
+- 4.6–4.9（4 页 / 21 题）与第五~七讲（11 页 / 67 题）：上岸啦未发布这些章节，按同一教学结构用本地讲义/笔记重写；答案、题干图、选项图、解析图不变。
+- 第 161 题（印 25 未编号例题）保留在 `tuxing-c2-p4` 末尾，作为本地补充题；答案仍为 A（红笔 + 黑白运算复算）。
+- 上岸啦仅个人账号本地缓存；本目录已 gitignore，**不公开、不分发、不商用**。
+- 快照与映射：`import/shanganla-2027/{pages,mapping.json,summary.json,answer-overrides.json,image-cache.json}`。
+- 工具：
+  - `node --experimental-strip-types scripts/import-tuxing-shanganla.ts --all`：重新拉取前四讲（先校验答案；图片走本地缓存）。
+  - `node --experimental-strip-types scripts/audit-tuxing-shanganla.ts --check`：本地 vs 上岸啦快照，0 差异才算通过。
+  - `node --experimental-strip-types scripts/rewrite-tuxing-local.ts --all`：重写 4.6 起与五~七讲（已重写的页会跳过）。
 
-## 深化层（M60）
+## 深化层（M60，历史）
 
-- `deepening/source-compare.json`：36 页「两本原稿怎么说 / 本站怎么讲 / 差异或补充」作者数据；每页 1 条讲义短引 + 1 条笔记短引，引文 ≤60 字（上限 80）。
-- `deepening/source-quotes.md`：72 条引文的页码、原文与图像核对记录；OCR 只检索，最终以 `render/printed-pNNN.png` 和 notes 页图为准。
-- `deepening/step-drills.json`：26 页 / 99 步分步推演作者数据（TX-D2）；空间类推演前插首题题干图作参考图。
-- `deepening/option-notes.json`：161 题 × 4 选项 note 作者数据（TX-D3）。
-- `scripts/build-tuxing-enhancements.ts` 读取上述作者数据，生成 `content-enhancements/tuxing/*.json`；`build-tuxing.ts` 构建时应用增强层，**不手改 `src/` 正文**。
-- `registry.ts` 的 `sourceNote` 上屏答案口径；第 161 题 `isRealQuestion: false`，页内 `callout` 说明「印25 未编号、答案页未列」。
-- 答案不变：160 条 `answer-key`（印104–105）+ 1 条 `red-pen+logic`（第 161 题）；TX-27 全量对账。
+- `deepening/source-compare.json`、`step-drills.json`、`option-notes.json` 保留为作者数据；**M65 起不再生成/应用增强层**（`content-enhancements/tuxing/manifest.json` 为空）。
+- `option-notes.json` 仍被 `rewrite-tuxing-local.ts` 用来生成每题「先看选项 / 排除」；不再上屏选项 note。
+- `build-tuxing-enhancements.ts` 保留但不再运行。
 
-### M60 深化后状态（2026-11-18）
+### M65 状态（2026-11-21）
 
-- 构建：36 页 / **496 块** / **161 题** / **731 图引用**（725 唯一文件 + 6 张推演参考图复用）。
-- 来源对照：**36/36 页** 有 `source-compare`，每页 primary（讲义）+ secondary（笔记）各 1 条；72 条引文见 `deepening/source-quotes.md`。
-- 分步推演：**26 页 / 99 步**，c7-p1 为 6 步 3+3 判定树；空间 6 页带首题题干图参考。
-- 选项诊断：**644/644 项** note（161 题 × 4），27 道文字选项 108/108；每题 1 个 positive 且等于答案。
-- 工具：速查 7 节（3+3/位置/样式/属性/数量/关系空间/易错）；训练场 161 题 / 6 类（位置/样式/属性/数量/特殊/空间）。
-- 内容复核：`deepening/content-issues.md` 记录 6 个高优先级图/解析疑似错位 + 10 个中优先级计数/方向不符；未改答案。
-- 验收：`TX-23`～`TX-27`；`tutorial:verify tuxing` 22/22；`e2e:tuxing` 248/248；`e2e:tuxing-drills` 20/20；responsive 144/144；证据 `dashboard/docs/evidence/m60/`。
+- 构建：36 页 / **413 块** / **161 题** / **1097 唯一图** / 0 缺失 / 0 未知块。
+- 前四讲：21 页 / 72 题 / 208 块，与上岸啦快照 0 差异；c2-p4 另有第161题 1 块。
+- 后三讲 + 4.6–4.9：15 页 / 89 题，每题 7–8 段，每页 1 张脑图 + 1 份清单；c7-p1 为 6 分支 3+3 判定树。
+- 答案覆盖 1 处：`tuxing-c3-p2-q12` 本地旧 D → 上岸啦解析 A，记录在 `import/shanganla-2027/answer-overrides.json`。
+- 验收：`tutorial:verify` 22/22；`verify --only=TX` 33/33；`e2e:tuxing` 237/237；responsive 108/108；`npm test` 994/994；证据 `dashboard/docs/evidence/m65.1/`。
+
+## 旧口径（M14/M60，仅存档）
+
+- 讲义：136 页，印刷页 = PDF 页 − 4；笔记：171 页，印刷页 = PDF 页 − 3。
+- 题量 161 = 160 编号例题 + 1 未编号例题；答案页印 104–105。
+- 裁图管线与例外仍见下文；M65 后前四讲图片改用上岸啦原图，后三讲仍用本目录 `assets/` 的讲义裁图。
 
 ## 裁图管线（M14.0）
 

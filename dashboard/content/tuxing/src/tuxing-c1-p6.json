@@ -2,270 +2,283 @@
   "id": "tuxing-c1-p6",
   "nodeId": "tuxing-tuxing-c1-p6",
   "title": "1.6 旋转翻转：基础概念、箭头法与时针法",
-  "subtitle": "第一讲 · 1.6 旋转翻转（讲义印13–15；笔记P9–10）",
   "accessLevel": "free",
   "accessible": true,
+  "subtitle": "旋转翻转基础与例题 13-15",
   "intro": [
-    [
-      {
-        "text": "旋转看方向和角度，翻转看对称轴；分不清时用箭头法/时针法，找一个唯一特征定方向。"
-      }
-    ]
+    {
+      "text": "平移讲完后，位置规律继续看旋转和翻转。本节先把方向、角度和翻转方式分清，再用箭头法、时针法处理复杂图形。"
+    }
   ],
   "sectionNav": {
-    "title": "本页导航",
+    "title": "本节导航",
     "items": [
       {
-        "id": "tuxing-c1-p6-nav-1",
-        "label": "旋转",
-        "targetBlockId": "tuxing-c1-p6-b2"
+        "id": "tuxingtuili2027-c1-p7-nav-1",
+        "label": "学习重点",
+        "targetBlockId": "tuxing-c1-p6-b0"
       },
       {
-        "id": "tuxing-c1-p6-nav-2",
-        "label": "翻转",
-        "targetBlockId": "tuxing-c1-p6-b3"
-      },
-      {
-        "id": "tuxing-c1-p6-nav-3",
-        "label": "箭头法",
-        "targetBlockId": "tuxing-c1-p6-b4"
-      },
-      {
-        "id": "tuxing-c1-p6-nav-4",
-        "label": "例 13–15",
+        "id": "tuxingtuili2027-c1-p7-nav-2",
+        "label": "例13：内外分开",
         "targetBlockId": "tuxing-c1-p6-q01"
       },
       {
-        "id": "tuxing-c1-p6-nav-5",
+        "id": "tuxingtuili2027-c1-p7-nav-3",
+        "label": "例14：旋转加移动",
+        "targetBlockId": "tuxing-c1-p6-q02"
+      },
+      {
+        "id": "tuxingtuili2027-c1-p7-nav-4",
+        "label": "旋转和翻转怎么区分",
+        "targetBlockId": "tuxing-c1-p6-b3"
+      },
+      {
+        "id": "tuxingtuili2027-c1-p7-nav-5",
+        "label": "分组分类里的旋转翻转",
+        "targetBlockId": "tuxing-c1-p6-b4"
+      },
+      {
+        "id": "tuxingtuili2027-c1-p7-nav-6",
+        "label": "例15：区分旋转翻转",
+        "targetBlockId": "tuxing-c1-p6-q03"
+      },
+      {
+        "id": "tuxingtuili2027-c1-p7-nav-7",
         "label": "本页总结",
-        "targetBlockId": "tuxing-c1-p6-b9"
+        "targetBlockId": "tuxing-c1-p6-b6"
       }
     ]
   },
   "blocks": [
     {
+      "id": "tuxing-c1-p6-b0",
+      "type": "key-point",
+      "title": "学习重点：先识别，再判断变化",
+      "titleVariant": "section",
+      "showBullet": false,
+      "sections": [
+        {
+          "points": [
+            {
+              "label": "1. 如何识别考点",
+              "content": [
+                {
+                  "text": "先看每幅图的"
+                },
+                {
+                  "text": "图案组成是否相同",
+                  "style": "concept-orange"
+                },
+                {
+                  "text": "。同一套外框、缺口、箭头、黑点只是在换位置，优先考虑位置规律；出现重合时，图案数量看起来会减少，但组成并没有变。"
+                }
+              ]
+            },
+            {
+              "label": "2. 判断顺序",
+              "content": [
+                {
+                  "text": "先确认是不是同一套图案，再看是绕中心连续变化的"
+                },
+                {
+                  "text": "旋转",
+                  "style": "concept-orange"
+                },
+                {
+                  "text": "，还是沿横轴、竖轴镜像变化的"
+                },
+                {
+                  "text": "翻转",
+                  "style": "concept-purple"
+                },
+                {
+                  "text": "。"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
       "id": "tuxing-c1-p6-b1",
-      "type": "section-heading",
-      "title": "一、旋转：方向 + 角度",
-      "subtitle": "顺/逆时针，30°/45°/60°/90°/180°"
+      "type": "key-point",
+      "title": "旋转：方向和角度",
+      "titleVariant": "section",
+      "showBullet": false,
+      "sections": [
+        {
+          "layout": "media-left",
+          "embeddedMedia": {
+            "src": "assets/0f5e5524712342bfb074170ab0be227fcbc3ae1f07b816ca5f96bc1776031e2a.png",
+            "alt": "旋转方向示意：图形按顺时针或逆时针变化",
+            "maxWidth": "22rem"
+          },
+          "points": [
+            {
+              "label": "1. 方向分顺时针和逆时针",
+              "content": [
+                {
+                  "text": "与时钟转动方向相同的是"
+                },
+                {
+                  "text": "顺时针",
+                  "style": "concept-orange"
+                },
+                {
+                  "text": "，与时钟转动方向相反的是"
+                },
+                {
+                  "text": "逆时针",
+                  "style": "concept-blue"
+                },
+                {
+                  "text": "。方向确定后，再比较每一步转了多少度。"
+                }
+              ]
+            },
+            {
+              "label": "2. 重点记三个高频角度",
+              "content": [
+                {
+                  "text": "常见角度有 30°、45°、60°、90°、180°。"
+                },
+                {
+                  "text": "45°、90°、180°最常考",
+                  "style": "underline-wavy"
+                },
+                {
+                  "text": "，30°、60°出现得相对少。"
+                }
+              ]
+            }
+          ]
+        }
+      ]
     },
     {
       "id": "tuxing-c1-p6-b2",
-      "type": "key-point",
-      "title": "旋转的两个参数",
-      "revealVariant": "list",
-      "points": [
-        {
-          "content": [
-            [
-              "方向：",
-              "strong"
-            ],
-            "顺时针、逆时针；先看一个唯一特征转到哪。"
-          ]
-        },
-        {
-          "content": [
-            [
-              "角度：",
-              "strong"
-            ],
-            "30°、45°、60°、90°、180°；90° 与 180° 最高频。"
-          ]
-        },
-        {
-          "content": [
-            [
-              "做法：",
-              "strong"
-            ],
-            "找唯一（箭头/缺口/黑点），看它从第一幅到第二幅转了多少度。"
-          ]
-        }
-      ]
-    },
-    {
-      "id": "tuxing-c1-p6-b3",
-      "type": "key-point",
-      "title": "翻转：只看对称轴",
-      "revealVariant": "list",
-      "points": [
-        {
-          "content": [
-            [
-              "左右翻转：",
-              "strong"
-            ],
-            "竖轴对称，只变左右，上下不变。"
-          ]
-        },
-        {
-          "content": [
-            [
-              "上下翻转：",
-              "strong"
-            ],
-            "横轴对称，只变上下，左右不变。"
-          ]
-        },
-        {
-          "content": [
-            [
-              "180° 旋转：",
-              "strong"
-            ],
-            "上下、左右都变。"
-          ]
-        },
-        {
-          "content": [
-            [
-              "口诀：",
-              "strong"
-            ],
-            "左右翻转只变左右，上下翻转只变上下，180° 旋转全变。"
-          ]
-        }
-      ]
-    },
-    {
-      "id": "tuxing-c1-p6-b4",
-      "type": "key-point",
-      "title": "箭头法 / 时针法",
-      "revealVariant": "list",
-      "points": [
-        {
-          "content": [
-            [
-              "箭头法：",
-              "strong"
-            ],
-            "找唯一、定方向；作图标准保持一致。"
-          ]
-        },
-        {
-          "content": [
-            [
-              "时针法：",
-              "strong"
-            ],
-            "三个点同起点、同路径、同终点，看时针方向是否改变。"
-          ]
-        },
-        {
-          "content": [
-            [
-              "核心：",
-              "strong"
-            ],
-            "作图标准一致；“三个同一”缺一不可。"
-          ]
-        }
-      ]
-    },
-    {
-      "id": "tuxing-c1-p6-b5",
       "type": "compare",
-      "title": "旋转 vs 翻转",
-      "leftTitle": "旋转：整体转",
-      "rightTitle": "翻转：照镜子",
-      "leftItems": [
-        {
-          "content": [
-            {
-              "text": "方向 + 角度。"
-            }
-          ]
-        },
-        {
-          "content": [
-            {
-              "text": "90°/180° 高频。"
-            }
-          ]
-        },
-        {
-          "content": [
-            {
-              "text": "上下左右可能同时变。"
-            }
-          ]
-        }
+      "title": "翻转：看左右还是看上下",
+      "leftTitle": "左右翻转",
+      "rightTitle": "上下翻转",
+      "leftMedia": {
+        "src": "assets/9cd2c4cfcf8159543ccfe2d87c21ffe7efad3edd00364110cfe1a014b5df6306.png",
+        "alt": "左右翻转示意：沿竖轴对称",
+        "maxWidth": "18rem"
+      },
+      "rightMedia": {
+        "src": "assets/d008998e020e3d42b18da03b969a2cf3854a0feec232dad5ad801cb14df6ca55.png",
+        "alt": "上下翻转示意：沿横轴对称",
+        "maxWidth": "11rem"
+      },
+      "leftPoints": [
+        [
+          {
+            "text": "沿"
+          },
+          {
+            "text": "竖轴对称",
+            "style": "concept-blue"
+          },
+          {
+            "text": "，图形左、右位置互换。"
+          }
+        ],
+        [
+          {
+            "text": "只变左右、上下关系不变，就是"
+          },
+          {
+            "text": "左右翻转",
+            "style": "concept-blue"
+          },
+          {
+            "text": "。"
+          }
+        ]
       ],
-      "rightItems": [
-        {
-          "content": [
-            {
-              "text": "左右翻转只变左右。"
-            }
-          ]
-        },
-        {
-          "content": [
-            {
-              "text": "上下翻转只变上下。"
-            }
-          ]
-        },
-        {
-          "content": [
-            {
-              "text": "图形的手性会变。"
-            }
-          ]
-        }
+      "rightPoints": [
+        [
+          {
+            "text": "沿"
+          },
+          {
+            "text": "横轴对称",
+            "style": "concept-orange"
+          },
+          {
+            "text": "，图形上、下位置互换。"
+          }
+        ],
+        [
+          {
+            "text": "只变上下、左右关系不变，就是"
+          },
+          {
+            "text": "上下翻转",
+            "style": "concept-orange"
+          },
+          {
+            "text": "。"
+          }
+        ]
       ]
     },
     {
-      "id": "tuxing-c1-p6-q01",
       "type": "example-reveal",
-      "source": "【2026联考】",
-      "sourceBadgeVariant": "heading",
-      "title": "例13 旋转 · 讲义印13/笔记P9",
       "isRealQuestion": true,
       "wrongNotebookEligible": false,
-      "questionId": 13,
-      "stem": "从所给的四个选项中，选择最合适的一个填入问号处，使之呈现一定的规律性。",
+      "sourceBadgeVariant": "heading",
+      "showAnalysisToggle": true,
+      "id": "tuxing-c1-p6-q01",
+      "source": "【2026联考】",
+      "stem": [
+        {
+          "text": "从所给的四个选项中，选择最合适的一个填入问号处，使之呈现一定的规律性。"
+        }
+      ],
       "stemMedia": {
-        "src": "assets/0eca44716f28a4afcd851ab0c5acc5bf657b343bc7ade044859ecc8856383a2e.png",
-        "alt": "例13 旋转 · 讲义印13/笔记P9 题干图",
-        "maxWidth": "44rem"
+        "src": "assets/c96ddc35da42e1c8efb47f53a2e56ad73470bea83322f0aa527416ed65e9e9f6.png",
+        "alt": "例13题干：三行内外图形分别旋转",
+        "maxWidth": "20rem"
       },
       "options": [
         {
           "key": "A",
           "text": [],
           "media": {
-            "src": "assets/77b404662b5909b83356e842883bcfe61ab2fa750628484bcd806cdacfc53de6.png",
-            "alt": "例13 旋转 · 讲义印13/笔记P9 选项 A",
-            "maxWidth": "8.5rem"
+            "src": "assets/74283a6c825063ec88292502c3ea9332dc390cb49eb3f1ebc0e10fa7530258eb.png",
+            "alt": "例13选项A图形",
+            "maxWidth": "7rem"
           }
         },
         {
           "key": "B",
           "text": [],
           "media": {
-            "src": "assets/7e8dbdfd29cd8d1e3c7cbf1336c5627f745187a950ffdc3843fb7310d50f9c1f.png",
-            "alt": "例13 旋转 · 讲义印13/笔记P9 选项 B",
-            "maxWidth": "8.5rem"
+            "src": "assets/749807ecfc32d53c8275ed8856559d8fbb381ac1d0e035cf818abff31dc9934f.png",
+            "alt": "例13选项B图形",
+            "maxWidth": "7rem"
           }
         },
         {
           "key": "C",
           "text": [],
           "media": {
-            "src": "assets/30d33f6242867a4c1eb2e6146122afab89846827c356c145301db8567af1ac32.png",
-            "alt": "例13 旋转 · 讲义印13/笔记P9 选项 C",
-            "maxWidth": "8.5rem"
+            "src": "assets/3f09d8a2f786e594b4b0ec0ae989278142f0eb98646fb5a2fd49b174fb01fcff.png",
+            "alt": "例13选项C图形",
+            "maxWidth": "7rem"
           }
         },
         {
           "key": "D",
           "text": [],
           "media": {
-            "src": "assets/c1958b2a47cd0b656ec6b1afe5d9c76ea3ff3563521cb072af0560eb98fea7c1.png",
-            "alt": "例13 旋转 · 讲义印13/笔记P9 选项 D",
-            "maxWidth": "8.5rem"
+            "src": "assets/ed2a9a3ed27b4adca5e36344d549ff965f072e1375176a324ce7c8f8dda8e888.png",
+            "alt": "例13选项D图形",
+            "maxWidth": "7rem"
           }
         }
       ],
@@ -273,127 +286,127 @@
       "analysis": [
         [
           {
-            "text": "【识别入口】",
+            "text": "【识别考点】",
             "style": "strong"
           },
           {
-            "text": "九宫格，每个图形由一个“十字/方框”和一个半圆/箭头组成，形状不变，只有朝向变化。"
-          }
-        ],
-        [
-          {
-            "text": "【规律】",
-            "style": "strong"
+            "text": "同一行的三幅图中，外部轮廓相同，内部图案也相同，变化的只是方向，因此判断为"
           },
           {
-            "text": "每一横行从左到右整体顺时针旋转 "
+            "text": "位置规律",
+            "style": "concept-orange"
           },
           {
-            "text": "90°",
-            "style": "highlight-yellow"
+            "text": "。每幅图都有内外两部分，要"
           },
           {
-            "text": "；第二行箭头方向也按同一角度转。"
-          }
-        ],
-        [
-          {
-            "text": "【推演】",
-            "style": "strong"
-          },
-          {
-            "text": "第三行第一幅半圆在左、第二幅半圆在右，说明已转 "
-          },
-          {
-            "text": "180°",
-            "style": "highlight-yellow"
-          },
-          {
-            "text": "；缺项应再顺时针转 90°，半圆落到下方。"
-          }
-        ],
-        [
-          {
-            "text": "【对照选项】",
-            "style": "strong"
-          },
-          {
-            "text": "B 的半圆位置与三角形朝向同时吻合；A、C、D 的角度都差 90° 或方向相反。"
-          }
-        ],
-        [
-          {
-            "text": "【答案】",
-            "style": "strong"
-          },
-          {
-            "text": "选 "
-          },
-          {
-            "text": "B",
-            "style": "highlight-green"
+            "text": "内外分开看",
+            "style": "concept-teal"
           },
           {
             "text": "。"
           }
+        ],
+        [
+          {
+            "text": "【外部规律】",
+            "style": "strong"
+          },
+          {
+            "text": "第一行外部依次朝上、朝右、朝下，第二行依次朝右、朝下、朝左，都是"
+          },
+          {
+            "text": "顺时针旋转 90°",
+            "style": "concept-orange"
+          },
+          {
+            "text": "。"
+          }
+        ],
+        [
+          {
+            "text": "【第三行外部】",
+            "style": "strong"
+          },
+          {
+            "text": "第三行借助斜线构成的三角形判断朝向，方向依次为朝下 → 朝左 → 朝上。四个选项中只有 B 的三角形朝上，因此直接确定 B。"
+          }
+        ],
+        [
+          {
+            "text": "【内部验证】",
+            "style": "strong"
+          },
+          {
+            "text": "第一行月牙依次朝右、朝上、朝左，说明内部图案按"
+          },
+          {
+            "text": "逆时针旋转 90°",
+            "style": "concept-blue"
+          },
+          {
+            "text": "变化。第三行的半椭圆依次朝右上、朝左上，问号处应朝左下，与 B 一致。"
+          }
         ]
       ],
+      "title": "例13 旋转 · 讲义印13/笔记P9",
       "answerVerified": true,
-      "answerSource": "answer-key",
-      "answerNote": "讲义参考答案 印104–105：第一节 位置规律与相邻比较 旋转/翻转",
-      "showAnalysisToggle": true,
-      "defaultShowAnalysis": false
+      "answerSource": "shanganla",
+      "answerNote": "上岸啦图推命题思维（2027）· tuxingtuili2027-c1-p7 · 页面答案 B"
     },
     {
-      "id": "tuxing-c1-p6-q02",
       "type": "example-reveal",
-      "source": "【2026国考】",
-      "sourceBadgeVariant": "heading",
-      "title": "例14 旋转 + 移动 · 讲义印14/笔记P9",
       "isRealQuestion": true,
       "wrongNotebookEligible": false,
-      "questionId": 14,
-      "stem": "从所给的四个选项中，选择最合适的一个填入问号处，使之呈现一定的规律性。",
+      "sourceBadgeVariant": "heading",
+      "showAnalysisToggle": true,
+      "id": "tuxing-c1-p6-q02",
+      "source": "【2026国考】",
+      "stem": [
+        {
+          "text": "从所给的四个选项中，选择最合适的一个填入问号处，使之呈现一定的规律性。"
+        }
+      ],
       "stemMedia": {
-        "src": "assets/2ad94cedaa7eeb11345b82442140d6b0d16492ce9c69fe9a7a724e3f3436b70f.png",
-        "alt": "例14 旋转 + 移动 · 讲义印14/笔记P9 题干图",
-        "maxWidth": "44rem"
+        "src": "assets/8fee3101b67d524522c57d34a3c9ea6f660bb7e3e9d7a4c919129ca06cbbba96.png",
+        "alt": "例14题干：黑色三角形旋转并移动",
+        "maxWidth": "36rem"
       },
       "options": [
         {
           "key": "A",
           "text": [],
           "media": {
-            "src": "assets/2eb4286f8fbc64760b22b997315a3f58608222114bfde0a0be8f8f1cf814f683.png",
-            "alt": "例14 旋转 + 移动 · 讲义印14/笔记P9 选项 A",
-            "maxWidth": "8.5rem"
+            "src": "assets/630cb46a4f5750d745fc09ed521330ea97ea1a80d0cda001207a31c2fe0b9b37.png",
+            "alt": "例14选项A图形",
+            "maxWidth": "7.5rem"
           }
         },
         {
           "key": "B",
           "text": [],
           "media": {
-            "src": "assets/0771b7c18c9c7ac4bcee08b17d3f9111f56fb6145cbf7948d3463a375b1a3de0.png",
-            "alt": "例14 旋转 + 移动 · 讲义印14/笔记P9 选项 B",
-            "maxWidth": "8.5rem"
+            "src": "assets/3be1a7fcb4cdced183e356580f7b15c446de8c0f145f138c67057415094773bc.png",
+            "alt": "例14选项B图形",
+            "maxWidth": "7.5rem"
           }
         },
         {
           "key": "C",
           "text": [],
           "media": {
-            "src": "assets/980df0f3853b68cc177c68e7924ffec9bdc1684017b6cb5b4e0bb631c326d95c.png",
-            "alt": "例14 旋转 + 移动 · 讲义印14/笔记P9 选项 C",
-            "maxWidth": "8.5rem"
+            "src": "assets/d32ee32738085d40459af02a1a1830d93d3647a5e76978eb0e4cbd817f17924d.png",
+            "alt": "例14选项C图形",
+            "maxWidth": "7.5rem"
           }
         },
         {
           "key": "D",
           "text": [],
           "media": {
-            "src": "assets/bbbcfda2e2af53cd227d6251d393b5b1aa8169863ba3575986fa0c803a00f6e8.png",
-            "alt": "例14 旋转 + 移动 · 讲义印14/笔记P9 选项 D",
-            "maxWidth": "8.5rem"
+            "src": "assets/5a13d61ab54aa6b0a007a4a25d1d1a90a8edb0cc1ae48e6ef52fd30429c882fa.png",
+            "alt": "例14选项D图形",
+            "maxWidth": "7.5rem"
           }
         }
       ],
@@ -401,120 +414,389 @@
       "analysis": [
         [
           {
-            "text": "【识别入口】",
+            "text": "【识别考点】",
             "style": "strong"
           },
           {
-            "text": "外框是方形螺旋，四边带箭头；每幅箭头朝向和开口位置都在变。"
-          }
-        ],
-        [
-          {
-            "text": "【规律】",
-            "style": "strong"
+            "text": "每幅图的螺旋线结构相同，黑色三角形都是 4 个，图案组成没有改变，判断为"
           },
           {
-            "text": "方形螺旋整体逆时针旋转 "
-          },
-          {
-            "text": "90°",
-            "style": "highlight-yellow"
-          },
-          {
-            "text": "，四个箭头随整体一起转；同时开口沿外框移动一格。"
-          }
-        ],
-        [
-          {
-            "text": "【推演】",
-            "style": "strong"
-          },
-          {
-            "text": "第 5 幅开口在右上、箭头朝下，再转 90° 后开口应到左上、箭头朝右。"
-          }
-        ],
-        [
-          {
-            "text": "【对照选项】",
-            "style": "strong"
-          },
-          {
-            "text": "A 的开口与四箭头朝向全部接上；B、C、D 都有箭头方向或开口位置不符。"
-          }
-        ],
-        [
-          {
-            "text": "【答案】",
-            "style": "strong"
-          },
-          {
-            "text": "选 "
-          },
-          {
-            "text": "A",
-            "style": "highlight-green"
+            "text": "位置规律",
+            "style": "concept-orange"
           },
           {
             "text": "。"
           }
+        ],
+        [
+          {
+            "text": "【观察对象】",
+            "style": "strong"
+          },
+          {
+            "text": "从第一幅图左上角、贴着最外层边框的黑色三角形开始看。过程图用橙圈标出的，始终是同一个三角形。"
+          }
+        ],
+        [
+          {
+            "text": "【位置变化】",
+            "style": "strong"
+          },
+          {
+            "text": "这个三角形沿着"
+          },
+          {
+            "text": "外框整体向下移动",
+            "style": "concept-orange"
+          },
+          {
+            "text": "，走到外框下方后，问号处应沿底边向右走。"
+          }
+        ],
+        [
+          {
+            "text": "【朝向变化】",
+            "style": "strong"
+          },
+          {
+            "text": "三角形自身的朝向依次为右上 → 右下 → 左下 → 左上 → 右上，每次"
+          },
+          {
+            "text": "顺时针旋转 90°",
+            "style": "concept-teal"
+          },
+          {
+            "text": "，下一步应朝右下，因此先保留 A、C。"
+          }
+        ],
+        [
+          {
+            "text": "【A、C 取舍】",
+            "style": "strong"
+          },
+          {
+            "text": "A 中的三角形沿底边继续向右走，移动距离连续；C 直接跳到中间，移动距离过大，因此 A 更符合规律。"
+          }
         ]
       ],
+      "analysisSupplements": [
+        {
+          "id": "tuxing-c1-p6-q02-s1",
+          "insertAfterLine": 1,
+          "embeddedMedia": {
+            "src": "assets/f1572a477023ee214d75ab5f59786abd9ad377f875cd7c9ab0a930a2a678a4d1.png",
+            "alt": "例14解析图：橙圈标出题干中同一个黑色三角形及A、C最下方的对应三角形",
+            "maxWidth": "22rem"
+          }
+        }
+      ],
+      "title": "例14 旋转 + 移动 · 讲义印14/笔记P9",
       "answerVerified": true,
-      "answerSource": "answer-key",
-      "answerNote": "讲义参考答案 印104–105：第一节 位置规律与相邻比较 旋转/翻转",
-      "showAnalysisToggle": true,
-      "defaultShowAnalysis": false
+      "answerSource": "shanganla",
+      "answerNote": "上岸啦图推命题思维（2027）· tuxingtuili2027-c1-p7 · 页面答案 A"
     },
     {
-      "id": "tuxing-c1-p6-q03",
+      "id": "tuxing-c1-p6-b3",
+      "type": "key-point",
+      "title": "旋转和翻转怎么区分",
+      "titleVariant": "section",
+      "showBullet": false,
+      "sections": [
+        {
+          "layout": "media-left",
+          "embeddedMedia": {
+            "src": "assets/183860b19bb41c8d691d21afe133bcc866c84ade62f66560b60c680cd569d333.png",
+            "alt": "左右翻转对比：只变左右",
+            "maxWidth": "15rem"
+          },
+          "points": [
+            {
+              "label": "只变左右",
+              "content": [
+                {
+                  "text": "上下关系不变，左右位置互换，判断为"
+                },
+                {
+                  "text": "左右翻转",
+                  "style": "concept-blue"
+                },
+                {
+                  "text": "。"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "layout": "media-left",
+          "embeddedMedia": {
+            "src": "assets/91cbe575f4f4a61e610ab7201a21c4b537d8c7012683456e1f6cde68f0568381.png",
+            "alt": "上下翻转对比：只变上下",
+            "maxWidth": "15rem"
+          },
+          "points": [
+            {
+              "label": "只变上下",
+              "content": [
+                {
+                  "text": "左右关系不变，上下位置互换，判断为"
+                },
+                {
+                  "text": "上下翻转",
+                  "style": "concept-orange"
+                },
+                {
+                  "text": "。"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "layout": "media-left",
+          "embeddedMedia": {
+            "src": "assets/4dbe9f5b4cf92767ee6ef49ccce6440423391791b6cf82bfe3ab974699811f33.png",
+            "alt": "一百八十度旋转对比：上下左右都变",
+            "maxWidth": "15rem"
+          },
+          "points": [
+            {
+              "label": "上下左右都变",
+              "content": [
+                {
+                  "text": "上、下、左、右的位置都发生互换，判断为"
+                },
+                {
+                  "text": "180°旋转",
+                  "style": "concept-purple"
+                },
+                {
+                  "text": "。"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tuxing-c1-p6-b4",
+      "type": "key-point",
+      "title": "分组分类里的旋转翻转",
+      "titleVariant": "section",
+      "showBullet": false,
+      "sections": [
+        {
+          "points": [
+            {
+              "label": "1. 分类底层",
+              "content": [
+                {
+                  "text": "同一图形只旋转，仍可以看作同一面；翻转以后相当于换到另一面，常被分到另一类。图形一复杂，单靠想象容易乱，就要用方法固定参照。"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "layout": "media-left",
+          "embeddedMedia": {
+            "src": "assets/23bad28e5de8e68b8b3172d4d496f8dcdf10d6af5ed1bacb89f08d86d29bfc5e.png",
+            "markedSrc": "assets/10c33da3596c7fb8b2cba7447d41f9d5e8b48ecab28c5294e5346d384223746b.png",
+            "alt": "箭头法原图：先找唯一方向，再看其他元素左右",
+            "markedAlt": "箭头法标记图：先找唯一方向，再看其他元素左右",
+            "maxWidth": "24rem"
+          },
+          "points": [
+            {
+              "label": "2. 箭头法",
+              "content": [
+                {
+                  "text": "只要图形里有"
+                },
+                {
+                  "text": "唯一且有方向性",
+                  "style": "concept-blue"
+                },
+                {
+                  "text": "的部分，就可以当作箭头。切到标记图后，"
+                },
+                {
+                  "text": "橙色箭头",
+                  "style": "concept-orange"
+                },
+                {
+                  "text": "是参照方向，"
+                },
+                {
+                  "text": "蓝色“左”",
+                  "style": "concept-blue"
+                },
+                {
+                  "text": "和"
+                },
+                {
+                  "text": "绿色“右”",
+                  "style": "concept-green"
+                },
+                {
+                  "text": "标出圆相对箭头自身的位置；做题时先找唯一，再定方向，然后看其他元素在参照物自身的左边还是右边。"
+                }
+              ]
+            },
+            {
+              "content": [
+                {
+                  "text": "这里的左右不是屏幕左右，而是"
+                },
+                {
+                  "text": "参照物自身的左右",
+                  "style": "underline-wavy"
+                },
+                {
+                  "text": "。箭头怎么画可以灵活，但同一道题必须保持同一种画法。"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "layout": "media-left",
+          "embeddedMedia": {
+            "src": "assets/01330fab389171059010ad7e39bf063fcb1aacf1ec30eae700f5a03de48e57a9.png",
+            "markedSrc": "assets/b986e3389319792c5e4bb7ce8a829168a937ef7647758a59a55c5f1f3ab8fddc.png",
+            "alt": "常见能作参照箭头的图形原图",
+            "markedAlt": "常见能作参照箭头的图形标记图",
+            "maxWidth": "24rem"
+          },
+          "points": [
+            {
+              "label": "3. 哪些图能当箭头",
+              "content": [
+                {
+                  "text": "字母、箭头、三角形、梯形这类"
+                },
+                {
+                  "text": "朝向明显",
+                  "style": "concept-orange"
+                },
+                {
+                  "text": "的图形，都可以先当作参照物。切到标记图后，橙色方向线只是示意；关键不是图形名字，而是能不能稳定判断方向。"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "layout": "media-left",
+          "embeddedMedia": {
+            "src": "assets/4a5591aeef02f90cdac076013063f654ddbd0db6fbd8de78f1a68591bc578086.png",
+            "markedSrc": "assets/c58120b4d28ed81efa6b85d87dfe39136fca9e64ade0becf675c5cb095c53d8c.png",
+            "alt": "时针法原图：同一起点同一路径同一终点",
+            "markedAlt": "时针法标记图：同一起点同一路径同一终点",
+            "maxWidth": "24rem"
+          },
+          "points": [
+            {
+              "label": "4. 时针法",
+              "content": [
+                {
+                  "text": "当左右不好判断时，用时针法：从一个固定点画到另一个固定点，看走向是顺时针还是逆时针。切到标记图后，"
+                },
+                {
+                  "text": "橙点",
+                  "style": "concept-orange"
+                },
+                {
+                  "text": "是起点，"
+                },
+                {
+                  "text": "绿点",
+                  "style": "concept-green"
+                },
+                {
+                  "text": "是终点，"
+                },
+                {
+                  "text": "蓝线",
+                  "style": "concept-blue"
+                },
+                {
+                  "text": "表示同一路径。"
+                }
+              ]
+            },
+            {
+              "content": [
+                {
+                  "text": "核心是"
+                },
+                {
+                  "text": "同一起点、同一路径、同一终点",
+                  "style": "concept-orange"
+                },
+                {
+                  "text": "。起点、终点可以自己定，但一旦定好，六幅图都按同一标准画。"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
       "type": "example-reveal",
-      "source": "【2023内蒙古事业】",
-      "sourceBadgeVariant": "heading",
-      "title": "例15 区分旋转与翻转 · 讲义印15/笔记P10",
       "isRealQuestion": true,
       "wrongNotebookEligible": false,
-      "questionId": 15,
-      "stem": "从所给的四个选项中，选择最合适的一个填入问号处，使之呈现一定的规律性。",
+      "sourceBadgeVariant": "heading",
+      "showAnalysisToggle": true,
+      "id": "tuxing-c1-p6-q03",
+      "source": "【2023内蒙古事业】",
+      "stem": [
+        {
+          "text": "根据所给图形的既有规律，选出一个最合理的答案。"
+        }
+      ],
       "stemMedia": {
-        "src": "assets/21a46710686b394620ac547e99f628fc7cbb448f086c4f603877eb565f006a16.png",
-        "alt": "例15 区分旋转与翻转 · 讲义印15/笔记P10 题干图",
-        "maxWidth": "44rem"
+        "src": "assets/5f847dcec04e9b371ecee5b028d6f65610e57af694a82f19b507ffd55cc99e34.png",
+        "alt": "例15题干：六个卷轴状图形旋转翻转",
+        "maxWidth": "34rem"
       },
       "options": [
         {
           "key": "A",
           "text": [],
           "media": {
-            "src": "assets/1415c0daf8b741ad229294af7a7adcb3d818cdfee564aa5db349258e90557853.png",
-            "alt": "例15 区分旋转与翻转 · 讲义印15/笔记P10 选项 A",
-            "maxWidth": "8.5rem"
+            "src": "assets/8a907aeced059312926bace8847511695a37afc5dc7f24dd5b8fcdcafecc44ee.png",
+            "alt": "例15选项A图形",
+            "maxWidth": "7rem"
           }
         },
         {
           "key": "B",
           "text": [],
           "media": {
-            "src": "assets/62ede11d9f3e7eae8b3f9f9ffd1f5ebb5b117b0ddd001992fca0156d024fe8bd.png",
-            "alt": "例15 区分旋转与翻转 · 讲义印15/笔记P10 选项 B",
-            "maxWidth": "8.5rem"
+            "src": "assets/f23eac60ca90cf0f05e49ef5531c22f375dad94ac50c5e690ab000159c96435f.png",
+            "alt": "例15选项B图形",
+            "maxWidth": "7rem"
           }
         },
         {
           "key": "C",
           "text": [],
           "media": {
-            "src": "assets/1f9b9f0ad3b43415c8e91bcdf9c39a946a0154d301d979021c7f62e854c9fb29.png",
-            "alt": "例15 区分旋转与翻转 · 讲义印15/笔记P10 选项 C",
-            "maxWidth": "8.5rem"
+            "src": "assets/60c2d634a1180715a7086ea571ce8f56d36863da5e0b256da973644357530427.png",
+            "alt": "例15选项C图形",
+            "maxWidth": "7rem"
           }
         },
         {
           "key": "D",
           "text": [],
           "media": {
-            "src": "assets/3a38935ee79c18697b81dc5282a7495706ad1f4a9339c4e144d4b17066c740eb.png",
-            "alt": "例15 区分旋转与翻转 · 讲义印15/笔记P10 选项 D",
-            "maxWidth": "8.5rem"
+            "src": "assets/8684bcbd01d523bc560e0d5b5136fe0f63b382404504294b999c52112ad4f056.png",
+            "alt": "例15选项D图形",
+            "maxWidth": "7rem"
           }
         }
       ],
@@ -522,102 +804,340 @@
       "analysis": [
         [
           {
-            "text": "【识别入口】",
+            "text": "【定位考点】",
             "style": "strong"
           },
           {
-            "text": "卷轴+三圆环，卷边位置和圆环朝向都在变，先判断是旋转还是翻转。"
-          }
-        ],
-        [
-          {
-            "text": "【规律】",
-            "style": "strong"
+            "text": "六幅图内部都是三个圆，外轮廓也相同，组成完全一致，先定位到"
           },
           {
-            "text": "左右翻转只变左右，上下翻转只变上下，180° 旋转上下左右都变；用卷边这个唯一特征定位。"
-          }
-        ],
-        [
-          {
-            "text": "【推演】",
-            "style": "strong"
-          },
-          {
-            "text": "前四幅卷边按上→右→左→上变化，属于翻转组合；第 5 幅卷边在下，下一步应回到左上并保持左右关系。"
-          }
-        ],
-        [
-          {
-            "text": "【对照选项】",
-            "style": "strong"
-          },
-          {
-            "text": "D 的卷边位置与三圆环方向同时吻合；A、B、C 都出现了“只变一半”的错误。"
-          }
-        ],
-        [
-          {
-            "text": "【答案】",
-            "style": "strong"
-          },
-          {
-            "text": "选 "
-          },
-          {
-            "text": "D",
-            "style": "highlight-green"
+            "text": "位置规律",
+            "style": "concept-orange"
           },
           {
             "text": "。"
           }
+        ],
+        [
+          {
+            "text": "【为什么会卡住】",
+            "style": "strong"
+          },
+          {
+            "text": "图 2 和图 3 看起来是"
+          },
+          {
+            "text": "左右翻转",
+            "style": "concept-purple"
+          },
+          {
+            "text": "，但图 1 和图 2 既不能直接翻转，也不能直接旋转得到，所以按相邻两幅硬转会卡住。"
+          }
+        ],
+        [
+          {
+            "text": "【先做两幅基础图】",
+            "style": "strong"
+          },
+          {
+            "text": "先画一幅基础图，再做一次"
+          },
+          {
+            "text": "左右翻转",
+            "style": "concept-purple"
+          },
+          {
+            "text": "，得到另一幅基础图。"
+          }
+        ],
+        [
+          {
+            "text": "【分别旋转】",
+            "style": "strong"
+          },
+          {
+            "text": "以两幅基础图为起点，分别再"
+          },
+          {
+            "text": "旋转两次",
+            "style": "concept-blue"
+          },
+          {
+            "text": "，各得到三幅同面的图。同一组内部只旋转，不翻面。"
+          }
+        ],
+        [
+          {
+            "text": "【交错排列，增加难度】",
+            "style": "strong"
+          },
+          {
+            "text": "如果直接让六幅图分成两类，只需要区分旋转和翻转，难度不大。把两组交错排成一组后，表面顺序变成 1 至 6，实际要跳着看："
+          },
+          {
+            "text": "1、3、5",
+            "style": "concept-orange"
+          },
+          {
+            "text": " 一组，"
+          },
+          {
+            "text": "2、4、6",
+            "style": "concept-green"
+          },
+          {
+            "text": " 一组。"
+          }
+        ],
+        [
+          {
+            "text": "【箭头法】",
+            "style": "strong"
+          },
+          {
+            "text": "找到卷轴边缘这个方向明显的部分，统一画箭头，再看小圆相对箭头自身在左边还是右边。这里最重要的是"
+          },
+          {
+            "text": "找唯一、定方向、标准一致",
+            "style": "underline-wavy"
+          },
+          {
+            "text": "。"
+          }
+        ],
+        [
+          {
+            "text": "【回到原题】",
+            "style": "strong"
+          },
+          {
+            "text": "把同一套箭头画法放回题干和四个选项，只比较小圆相对箭头自身在左边还是右边，不看屏幕上的绝对左右。"
+          }
+        ],
+        [
+          {
+            "text": "【先定 C、D】",
+            "style": "strong"
+          },
+          {
+            "text": "图 1、3、5 的小圆都在"
+          },
+          {
+            "text": "箭头右边",
+            "style": "concept-orange"
+          },
+          {
+            "text": "，图 2、4 的小圆都在"
+          },
+          {
+            "text": "箭头左边",
+            "style": "concept-green"
+          },
+          {
+            "text": "。问号位于 2、4、6 这一组，也应在箭头左边。选项中只有 "
+          },
+          {
+            "text": "C、D",
+            "style": "concept-blue"
+          },
+          {
+            "text": " 符合，排除 A、B。"
+          }
+        ],
+        [
+          {
+            "text": "【C、D 取舍】",
+            "style": "strong"
+          },
+          {
+            "text": "遮住 1、3、5 和 A、B，只看图 2、4、问号以及 C、D：整体方向由向左到向下，按"
+          },
+          {
+            "text": "逆时针旋转 90°",
+            "style": "concept-orange"
+          },
+          {
+            "text": "继续变化，下一步应向右，因此选 D。"
+          }
+        ],
+        [
+          {
+            "text": "【检验 1、3、5】",
+            "style": "strong"
+          },
+          {
+            "text": "再遮住图 2、4，只看图 1、3、5：整体方向由向下到向右再到向上，同样是"
+          },
+          {
+            "text": "逆时针旋转 90°",
+            "style": "concept-blue"
+          },
+          {
+            "text": "，与前面的判断一致，D 可以通过检验。"
+          }
         ]
       ],
+      "analysisSections": [
+        {
+          "id": "tuxing-c1-p6-q15-authoring",
+          "title": [
+            {
+              "text": "出题思路解析"
+            }
+          ],
+          "lineIndexes": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ]
+        },
+        {
+          "id": "tuxing-c1-p6-q15-solution",
+          "title": [
+            {
+              "text": "题目分析"
+            }
+          ],
+          "lineIndexes": [
+            6,
+            7,
+            8,
+            9
+          ]
+        }
+      ],
+      "analysisSupplements": [
+        {
+          "id": "tuxing-c1-p6-q03-s1",
+          "insertAfterLine": 3,
+          "layout": "stack",
+          "embeddedMedia": {
+            "src": "assets/4209e036d192e569134c257f362fd12a937a0911ab76d0778c829952e4a4a124.png",
+            "alt": "例15过程图：先翻转得到两套图，再分别旋转",
+            "maxWidth": "24rem"
+          }
+        },
+        {
+          "id": "tuxing-c1-p6-q03-s2",
+          "insertAfterLine": 5,
+          "layout": "stack",
+          "embeddedMedia": {
+            "src": "assets/5535b10bea1ffc5b2c2f332d9d8e99dc17b2d0cf1ba6f3063f5f6621f9cae1c3.png",
+            "alt": "例15过程图：统一画箭头并比较小球在箭头哪边",
+            "maxWidth": "24rem"
+          }
+        },
+        {
+          "id": "tuxing-c1-p6-q03-s3",
+          "insertAfterLine": 6,
+          "layout": "media-right",
+          "mediaVerticalAlign": "center",
+          "mergeAnalysisLine": true,
+          "embeddedMedia": {
+            "src": "assets/271ea2a45aa4ab0aafec0b4a466572e3c5ed98671a3eda950e7f03825e2ef86e.png",
+            "alt": "例15原题图：在题干和选项中统一画箭头",
+            "maxWidth": "24rem"
+          }
+        },
+        {
+          "id": "tuxing-c1-p6-q03-s4",
+          "insertAfterLine": 8,
+          "embeddedMedia": {
+            "src": "assets/1a0b2083b38200e7daf45d93aeda04baedda39a1252a7018acdc5892fdf92a3b.png",
+            "alt": "例15过程图：遮住1、3、5和A、B后比较2、4、问号与C、D",
+            "maxWidth": "22rem"
+          }
+        },
+        {
+          "id": "tuxing-c1-p6-q03-s5",
+          "insertAfterLine": 9,
+          "embeddedMedia": {
+            "src": "assets/cb049a3bf453a87aeb829d6e5ec2ae19a2ea0125a182335d230bda06c4849a60.png",
+            "alt": "例15过程图：遮住2、4后检验1、3、5的旋转方向",
+            "maxWidth": "22rem"
+          }
+        }
+      ],
+      "title": "例15 区分旋转与翻转 · 讲义印15/笔记P10",
       "answerVerified": true,
-      "answerSource": "answer-key",
-      "answerNote": "讲义参考答案 印104–105：第一节 位置规律与相邻比较 旋转/翻转",
-      "showAnalysisToggle": true,
-      "defaultShowAnalysis": false
+      "answerSource": "shanganla",
+      "answerNote": "上岸啦图推命题思维（2027）· tuxingtuili2027-c1-p7 · 页面答案 D"
     },
     {
-      "id": "tuxing-c1-p6-b9",
+      "id": "tuxing-c1-p6-b6",
       "type": "tip",
-      "variant": "summary",
+      "variant": "success",
       "title": "本页总结",
       "content": [
         [
           {
-            "text": "旋转看方向 + 角度；翻转看对称轴。"
+            "text": "识别：",
+            "style": "concept-slate"
+          },
+          {
+            "text": "每幅图的图案组成相同，优先考虑"
+          },
+          {
+            "text": "位置规律",
+            "style": "concept-orange"
+          },
+          {
+            "text": "；出现重合时，数量可能暂时减少。"
           }
         ],
         [
           {
-            "text": "左右翻转只变左右，上下翻转只变上下，180° 旋转全变。"
+            "text": "旋转：",
+            "style": "concept-blue"
+          },
+          {
+            "text": "先看顺时针还是逆时针，再看角度。"
+          },
+          {
+            "text": "45°、90°、180°最常考",
+            "style": "underline-wavy"
+          },
+          {
+            "text": "。"
           }
         ],
         [
           {
-            "text": "分不清就用箭头法/时针法，找一个唯一特征定方向。"
+            "text": "翻转：",
+            "style": "concept-purple"
+          },
+          {
+            "text": "只变左右是左右翻转，只变上下是上下翻转，上下左右都变是 180°旋转。"
           }
-        ]
-      ]
-    },
-    {
-      "id": "tuxing-c1-p6-b10",
-      "type": "cta-panel",
-      "title": "下一讲",
-      "content": [
+        ],
         [
           {
-            "text": "下一讲进入相邻比较：位置题都在动，但如果有图案不动，就先找不动部分，再看动的是位置还是颜色。"
+            "text": "复杂图形：",
+            "style": "concept-amber"
+          },
+          {
+            "text": "箭头法先找唯一、定方向；时针法保持"
+          },
+          {
+            "text": "同一起点、同一路径、同一终点",
+            "style": "underline-wavy"
+          },
+          {
+            "text": "。两种方法都要保证作图标准一致。"
+          }
+        ],
+        [
+          {
+            "text": "做题顺序：",
+            "style": "concept-teal"
+          },
+          {
+            "text": "简单题先分内外或选一个明显图形观察；复合题把移动和旋转分开看；难题先拆成两套图，再排除、取舍。"
           }
         ]
-      ],
-      "actions": [
-        {
-          "label": "进入 1.7 相邻比较",
-          "targetPageId": "tuxing-c1-p7"
-        }
       ]
     }
   ]

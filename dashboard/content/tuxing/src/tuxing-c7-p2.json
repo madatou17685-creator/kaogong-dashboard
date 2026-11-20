@@ -2,18 +2,13 @@
   "id": "tuxing-c7-p2",
   "nodeId": "tuxing-tuxing-c7-p2",
   "title": "7.2 高频易错清单与考场策略",
-  "subtitle": "第七讲 · 高频易错与考场策略（笔记P30/P108–114；讲义答案页）",
+  "subtitle": "考前只记八组易错点和三条考场策略。",
   "accessLevel": "free",
   "accessible": true,
   "intro": [
     [
       {
-        "text": "最后两页不再讲新题，只做两件事：把最容易混的知识点排成清单，把考场上的时间与顺序定下来。"
-      }
-    ],
-    [
-      {
-        "text": "图推不是“看出规律”就结束，而是要在 40 秒内排除三个错误选项；不会的题要敢于标记跳过。"
+        "text": "本页把最容易混的八组、数量混淆点和考场策略收成一张清单。"
       }
     ]
   ],
@@ -22,7 +17,7 @@
     "items": [
       {
         "id": "tuxing-c7-p2-nav-1",
-        "label": "高频易错清单",
+        "label": "最容易混的八组",
         "targetBlockId": "tuxing-c7-p2-b2"
       },
       {
@@ -32,33 +27,37 @@
       },
       {
         "id": "tuxing-c7-p2-nav-3",
-        "label": "笔记P30：优先级",
+        "label": "笔记P30：属性总结与宏观思",
         "targetBlockId": "tuxing-c7-p2-b4"
       },
       {
         "id": "tuxing-c7-p2-nav-4",
-        "label": "笔记P108：数量混淆",
+        "label": "笔记P108：数量混淆点（田",
         "targetBlockId": "tuxing-c7-p2-b5"
       },
       {
         "id": "tuxing-c7-p2-nav-5",
-        "label": "笔记P114：元素细化",
+        "label": "笔记P114：元素细化与找相",
         "targetBlockId": "tuxing-c7-p2-b6"
       },
       {
         "id": "tuxing-c7-p2-nav-6",
         "label": "考场策略",
         "targetBlockId": "tuxing-c7-p2-b7"
+      },
+      {
+        "id": "tuxing-c7-p2-nav-7",
+        "label": "本页方法脑图",
+        "targetBlockId": "tuxing-c7-p2-mindmap"
+      },
+      {
+        "id": "tuxing-c7-p2-nav-8",
+        "label": "考场检查清单",
+        "targetBlockId": "tuxing-c7-p2-checklist"
       }
     ]
   },
   "blocks": [
-    {
-      "id": "tuxing-c7-p2-b1",
-      "type": "section-heading",
-      "title": "一、高频易错清单",
-      "subtitle": "考前只看这一页"
-    },
     {
       "id": "tuxing-c7-p2-b2",
       "type": "key-point",
@@ -153,7 +152,9 @@
             }
           ]
         }
-      ]
+      ],
+      "showBullet": false,
+      "titleVariant": "section"
     },
     {
       "id": "tuxing-c7-p2-b3",
@@ -271,6 +272,179 @@
             },
             {
               "text": "错题按“入口错/规律错/排除错”三类记录，不抄整题。"
+            }
+          ]
+        }
+      ],
+      "showBullet": false,
+      "titleVariant": "section"
+    },
+    {
+      "id": "tuxing-c7-p2-mindmap",
+      "type": "mind-map",
+      "title": "本页方法脑图",
+      "rootTitle": "高频易错与考场策略",
+      "rootSubtitle": [
+        {
+          "text": "先排易错，再按策略取舍"
+        }
+      ],
+      "rootTone": "orange",
+      "branches": [
+        {
+          "id": "c7p2-mix",
+          "title": "易错八组",
+          "tone": "blue",
+          "children": [
+            {
+              "title": "属性 vs 数量",
+              "subtitle": [
+                {
+                  "text": "先属性，数量最后补"
+                }
+              ]
+            },
+            {
+              "title": "面 vs 部分数",
+              "subtitle": [
+                {
+                  "text": "封闭区域 vs 连在一起"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "c7p2-count",
+          "title": "数量混淆",
+          "tone": "cyan",
+          "children": [
+            {
+              "title": "田 / 十字架",
+              "subtitle": [
+                {
+                  "text": "直角多改数笔画"
+                }
+              ]
+            },
+            {
+              "title": "框上点 / 框内点",
+              "subtitle": [
+                {
+                  "text": "先看点在框上还是框内"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "c7p2-relation",
+          "title": "属性/图形关系",
+          "tone": "purple",
+          "children": [
+            {
+              "title": "对称轴方向",
+              "subtitle": [
+                {
+                  "text": "先识别单轴/多轴"
+                }
+              ]
+            },
+            {
+              "title": "包含 vs 相交",
+              "subtitle": [
+                {
+                  "text": "看边界是否穿过"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "c7p2-strategy",
+          "title": "考场策略",
+          "tone": "green",
+          "children": [
+            {
+              "title": "先易后难",
+              "subtitle": [
+                {
+                  "text": "稳定题先拿分"
+                }
+              ]
+            },
+            {
+              "title": "超时跳过",
+              "subtitle": [
+                {
+                  "text": "一道题不超过 1 分钟"
+                }
+              ]
+            },
+            {
+              "title": "最后回填",
+              "subtitle": [
+                {
+                  "text": "不会的先标记，回头再猜"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "footerFlow": {
+        "title": "考场顺序",
+        "steps": [
+          {
+            "title": "先做稳定题",
+            "tone": "blue"
+          },
+          {
+            "title": "标记难题",
+            "tone": "cyan"
+          },
+          {
+            "title": "最后回填",
+            "tone": "orange"
+          }
+        ]
+      }
+    },
+    {
+      "id": "tuxing-c7-p2-checklist",
+      "type": "checklist",
+      "title": "考场检查清单",
+      "variant": "warning",
+      "items": [
+        {
+          "checked": true,
+          "content": [
+            {
+              "text": "先做能稳定拿分的位置/属性/数量题。"
+            }
+          ]
+        },
+        {
+          "checked": true,
+          "content": [
+            {
+              "text": "一道题超过 1 分钟先标记，别卡住。"
+            }
+          ]
+        },
+        {
+          "checked": true,
+          "content": [
+            {
+              "text": "最后回填时先排明显错误项，再猜。"
+            }
+          ]
+        },
+        {
+          "checked": true,
+          "content": [
+            {
+              "text": "交卷前检查答题卡有没有漏涂。"
             }
           ]
         }

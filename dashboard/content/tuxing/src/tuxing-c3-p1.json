@@ -2,264 +2,814 @@
   "id": "tuxing-c3-p1",
   "nodeId": "tuxing-tuxing-c3-p1",
   "title": "3.1 无相同图案：属性优先与上一讲答疑",
-  "subtitle": "第三讲 · 3.1 属性优先（讲义印33；笔记P22/P30）",
   "accessLevel": "free",
   "accessible": true,
+  "subtitle": "没有一样图案时，优先看属性；属性里先看对称性。",
   "intro": [
     [
       {
-        "text": "本页建立“没有一样图案”时的第一反应：先属性、后数量。属性三兄弟是对称、曲直、开闭，其中对称优先级最高。"
+        "text": "第三讲从“没有一样图案”进入：先把有一样的三类排掉，再在属性、数量、图形间位置里分流。"
       }
     ]
   ],
   "sectionNav": {
-    "title": "本页导航",
+    "title": "本节导航",
     "items": [
       {
-        "id": "tuxing-c3-p1-nav-1",
-        "label": "属性信号",
-        "targetBlockId": "tuxing-c3-p1-b2"
+        "id": "c3-p1-nav-1",
+        "label": "上一讲答疑",
+        "targetBlockId": "tuxing-c3-p1-c3-p1-b1-review"
       },
       {
-        "id": "tuxing-c3-p1-nav-2",
-        "label": "属性三兄弟",
-        "targetBlockId": "tuxing-c3-p1-b3"
+        "id": "c3-p1-nav-2",
+        "label": "无相同图案",
+        "targetBlockId": "tuxing-c3-p1-c3-p1-b2"
       },
       {
-        "id": "tuxing-c3-p1-nav-3",
-        "label": "判定表",
-        "targetBlockId": "tuxing-c3-p1-b4"
+        "id": "c3-p1-nav-3",
+        "label": "属性三类",
+        "targetBlockId": "tuxing-c3-p1-c3-p1-b3"
       },
       {
-        "id": "tuxing-c3-p1-nav-4",
-        "label": "判定顺序",
-        "targetBlockId": "tuxing-c3-p1-b5"
+        "id": "c3-p1-nav-4",
+        "label": "对称识别",
+        "targetBlockId": "tuxing-c3-p1-c3-p1-b4"
       },
       {
-        "id": "tuxing-c3-p1-nav-5",
+        "id": "c3-p1-nav-5",
         "label": "本页总结",
-        "targetBlockId": "tuxing-c3-p1-b7"
+        "targetBlockId": "tuxing-c3-p1-c3-p1-b5"
       }
     ]
   },
   "blocks": [
     {
-      "id": "tuxing-c3-p1-b1",
-      "type": "section-heading",
-      "title": "一、没有一样图案，先走属性",
-      "subtitle": "每幅图案不同 → 属性 → 数量 → 图形关系"
-    },
-    {
-      "id": "tuxing-c3-p1-b2",
+      "id": "tuxing-c3-p1-c3-p1-b1-review",
       "type": "key-point",
-      "title": "属性规律的识别信号",
-      "revealVariant": "list",
+      "title": "上一讲答疑",
+      "titleVariant": "section",
+      "revealVariant": "subtle",
+      "showBullet": false,
       "points": [
         {
           "content": [
             {
-              "text": "① 每幅图案不同：",
-              "style": "strong"
-            },
-            {
-              "text": "题干没有相同图案，也找不到明显的平移/加减同异。"
-            }
-          ]
-        },
-        {
-          "content": [
-            {
-              "text": "② 图形很“规则”：",
-              "style": "strong"
-            },
-            {
-              "text": "出现等腰、等边、圆、正多边形、对称外框。"
-            }
-          ]
-        },
-        {
-          "content": [
-            {
-              "text": "③ 图形很“生活化”：",
-              "style": "strong"
-            },
-            {
-              "text": "出现云朵、箭头、齿轮、笑脸等生活符号。"
-            }
-          ]
-        },
-        {
-          "content": [
-            {
-              "text": "④ 图形有“缺口”：",
-              "style": "strong"
-            },
-            {
-              "text": "封闭面不完整，或出现明显开口。"
+              "text": "下面整理上一讲加减同异里最容易混的 3 个答疑点。需要查看完整题干和解析时，点击“回看原题”。"
             }
           ]
         }
       ]
     },
     {
-      "id": "tuxing-c3-p1-b3",
-      "type": "key-point",
-      "title": "属性三兄弟：对称、曲直、开闭",
-      "revealVariant": "list",
-      "points": [
-        {
-          "content": [
-            {
-              "text": "对称性：",
-              "style": "strong"
-            },
-            {
-              "text": "先识别轴对称/中心对称，再细化方向、数量、与原图的关系。"
-            }
-          ]
-        },
-        {
-          "content": [
-            {
-              "text": "曲直性：",
-              "style": "strong"
-            },
-            {
-              "text": "看全直线、全曲线，还是曲线+直线；出现 1/2、2/3 曲线时优先。"
-            }
-          ]
-        },
-        {
-          "content": [
-            {
-              "text": "开闭性：",
-              "style": "strong"
-            },
-            {
-              "text": "看全开放、全封闭、半开半闭；生活化图形优先开闭。"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "id": "tuxing-c3-p1-b4",
-      "type": "table",
-      "title": "属性规律判定表",
-      "columns": [
-        "信号",
-        "优先属性",
-        "下一步"
-      ],
-      "rows": [
-        [
-          "图形“规则”“美观”",
-          "对称性",
-          "识别 → 方向 → 数量 → 与原图关系"
-        ],
-        [
-          "出现曲线（1/2、2/3）",
-          "曲直性",
-          "全直线 / 全曲线 / 曲线+直线"
-        ],
-        [
-          "生活化图形、明显缺口",
-          "开闭性",
-          "全开 / 全闭 / 半开半闭"
-        ],
-        [
-          "以上都不明显",
-          "数量",
-          "面 → 笔画 → 点 → 线 → 元素 → 直角"
-        ]
-      ],
-      "caption": "属性是“没有一样图案”时的第一优先级；对称又是属性里的第一优先级。"
-    },
-    {
-      "id": "tuxing-c3-p1-b5",
-      "type": "flow",
-      "title": "无相同图案的判定顺序",
-      "steps": [
-        {
-          "title": "先看有没有一样图案",
-          "description": "有 → 位置/样式/标记；没有 → 属性。"
-        },
-        {
-          "title": "属性先看对称",
-          "description": "规则、美观、等腰元素优先。"
-        },
-        {
-          "title": "再看曲直/开闭",
-          "description": "出现曲线看曲直，生活化/缺口看开闭。"
-        },
-        {
-          "title": "最后才数数量",
-          "description": "属性无答案，再进入面、笔画、点、线、元素、直角。"
-        }
-      ]
-    },
-    {
-      "id": "tuxing-c3-p1-b6",
-      "type": "callout",
-      "variant": "note",
-      "title": "上一讲答疑：什么时候考虑属性",
-      "content": [
-        [
-          {
-            "text": "位置和样式都要求“有一样的图案”；如果题干每幅图案都不同，先不要硬套平移/加减同异。"
-          }
-        ],
-        [
-          {
-            "text": "属性规律的特征是“图形不同但气质相似”：都很规则，或都生活化，或都带缺口。"
-          }
-        ],
-        [
-          {
-            "text": "属性没有唯一答案时，才进入数量；不要一上来就数面。"
-          }
-        ]
-      ]
-    },
-    {
-      "id": "tuxing-c3-p1-b7",
-      "type": "tip",
-      "variant": "summary",
-      "title": "本页总结",
-      "content": [
-        [
-          {
-            "text": "没有一样图案 → 先属性，后数量。"
-          }
-        ],
-        [
-          {
-            "text": "对称是属性里的第一优先级；规则、美观、等腰元素都是信号。"
-          }
-        ],
-        [
-          {
-            "text": "出现曲线看曲直，生活化/缺口看开闭；都不明显再数数量。"
-          }
-        ]
-      ]
-    },
-    {
-      "id": "tuxing-c3-p1-b8",
+      "id": "tuxing-c3-p1-c3-p1-answer-1",
       "type": "cta-panel",
-      "title": "下一讲",
+      "title": "答疑 1：外框相加、内部求异，可以吗？",
+      "variant": "neutral",
       "content": [
         [
           {
-            "text": "下一讲专攻对称性：先识别轴对称/中心对称，再细化方向、数量、与原图线面点的关系。"
+            "text": "可以作为"
+          },
+          {
+            "text": "拆分思维",
+            "style": "concept-teal"
+          },
+          {
+            "text": "的拔高解释：外框走相加，内部可以单独看求异。"
+          }
+        ],
+        [
+          {
+            "text": "但基础课第一题先按"
+          },
+          {
+            "text": "整体相加",
+            "style": "concept-orange"
+          },
+          {
+            "text": "讲，是为了先稳住主线；没学拆分前，过早拆开容易混。"
+          }
+        ],
+        [
+          {
+            "text": "所以结论是："
+          },
+          {
+            "text": "规律不一定唯一",
+            "style": "underline-wavy"
+          },
+          {
+            "text": "。基础题先抓主线，听懂拆分后再把它当补充解释。"
           }
         ]
+      ],
+      "embeddedMedia": {
+        "src": "assets/3963f093dd8f889613020399f7e3cb91d418b0d587c89c6d7ec0dbb346219db4.png",
+        "alt": "例1相加原题图",
+        "maxWidth": "18rem"
+      },
+      "actions": [
+        {
+          "id": "tuxing-c3-p1-review-c2-q1",
+          "label": "回看例1",
+          "kind": "secondary",
+          "targetPageId": "tuxing-c2-p2",
+          "targetBlockId": "tuxing-c2-p2-q01"
+        }
+      ]
+    },
+    {
+      "id": "tuxing-c3-p1-c3-p1-answer-2",
+      "type": "cta-panel",
+      "title": "答疑 2：外框到底要不要参与运算？",
+      "variant": "neutral",
+      "content": [
+        [
+          {
+            "text": "外框不是固定不算，还是要"
+          },
+          {
+            "text": "分情况",
+            "style": "concept-orange"
+          },
+          {
+            "text": "。"
+          }
+        ],
+        [
+          {
+            "text": "有的题目外框会参与运算。"
+          }
+        ],
+        [
+          {
+            "text": "有的题目外框直接保留，也可以理解成求同。"
+          }
+        ]
+      ],
+      "embeddedMediaItems": [
+        {
+          "src": "assets/fd2fb4f611c31e35c857c56d327b5e690118994f2d38038ffb697f18ae1e3a02.png",
+          "alt": "答疑2外框参与运算与直接保留示意",
+          "maxWidth": "42rem"
+        }
       ],
       "actions": [
         {
-          "label": "进入 3.2 对称性",
-          "targetPageId": "tuxing-c3-p2"
+          "id": "tuxing-c3-p1-review-c2-split-thinking",
+          "label": "回看拆分思维",
+          "kind": "secondary",
+          "targetPageId": "tuxing-c2-p3",
+          "targetBlockId": "tuxing-c2-p3-b1-split-thinking"
         }
+      ]
+    },
+    {
+      "id": "tuxing-c3-p1-c3-p1-answer-3",
+      "type": "cta-panel",
+      "title": "答疑 3：这题是相加吗？",
+      "variant": "neutral",
+      "content": [
+        [
+          {
+            "text": "是的，这题仍然是"
+          },
+          {
+            "text": "相加",
+            "style": "concept-orange"
+          },
+          {
+            "text": "：相加后，"
+          },
+          {
+            "text": "不同的区域变黑",
+            "style": "highlight-yellow"
+          },
+          {
+            "text": "。"
+          }
+        ],
+        [
+          {
+            "text": "判断“图几动”时，先比较图 1、图 2 与图 3 是否相同；四种情况放在下方图文卡里对照。"
+          }
+        ]
+      ],
+      "embeddedMediaItems": [
+        {
+          "src": "assets/6157679bf82724241e74886b2fb4a9f1760bf26f62a125f6a9ac5cd0014593f1.png",
+          "alt": "答疑3纯图示意：相加、求异、求同结果对照",
+          "maxWidth": "18rem",
+          "caption": [
+            {
+              "text": "运算对照：",
+              "style": "strong"
+            },
+            {
+              "text": "相加",
+              "style": "concept-orange"
+            },
+            {
+              "text": "看合并结果；"
+            },
+            {
+              "text": "求异",
+              "style": "concept-purple"
+            },
+            {
+              "text": "只留不同；"
+            },
+            {
+              "text": "求同",
+              "style": "concept-teal"
+            },
+            {
+              "text": "只留相同。"
+            }
+          ]
+        },
+        {
+          "src": "assets/881357528a02d73e1e72f8f2fe7e14c6f7272d3bd1f68a0127da775f51ea5237.png",
+          "alt": "答疑3纯图示意：图3不动与图1动两种判断",
+          "maxWidth": "18rem",
+          "caption": [
+            {
+              "text": "图 1、图 2 都和"
+            },
+            {
+              "text": "图 3",
+              "style": "concept-blue"
+            },
+            {
+              "text": " 相同 → 图 3 不动。\n图 2 和"
+            },
+            {
+              "text": "图 3",
+              "style": "concept-blue"
+            },
+            {
+              "text": " 有相同 → 图 1 动。"
+            }
+          ]
+        },
+        {
+          "src": "assets/6599474f3b6fd7de4ba4d341c808d7b15ca7b6bda8746cd71faff4b560b8faa5.png",
+          "alt": "答疑3纯图示意：图3动与图2动两种判断",
+          "maxWidth": "18rem",
+          "caption": [
+            {
+              "text": "图 1、图 2 都和"
+            },
+            {
+              "text": "图 3",
+              "style": "concept-blue"
+            },
+            {
+              "text": " 不同 → 图 3 动。\n图 1 和"
+            },
+            {
+              "text": "图 3",
+              "style": "concept-blue"
+            },
+            {
+              "text": " 有相同 → 图 2 动。"
+            }
+          ]
+        }
+      ],
+      "actions": [
+        {
+          "id": "tuxing-c3-p1-review-c2-motion-rules",
+          "label": "回看图几动",
+          "kind": "secondary",
+          "targetPageId": "tuxing-c2-p3",
+          "targetBlockId": "tuxing-c2-p3-q03"
+        }
+      ],
+      "embeddedMediaItemsLayout": "row"
+    },
+    {
+      "id": "tuxing-c3-p1-c3-p1-b2",
+      "type": "key-point",
+      "title": "进入属性规律：先判断有没有相同图案",
+      "titleVariant": "section",
+      "revealVariant": "subtle",
+      "showBullet": true,
+      "sections": [
+        {
+          "layout": "media-right",
+          "embeddedMedia": {
+            "src": "assets/88bcf93b9351067609f1bdfaf79e4d3fbb233b6bf43ff3ac9a190129889154b6.png",
+            "alt": "3+3 思维导图：没有一样图案时优先进入属性规律",
+            "maxWidth": "28rem"
+          },
+          "points": [
+            {
+              "label": "承接上一讲",
+              "content": [
+                {
+                  "text": "上一讲先处理“有相同图案”的位置、样式、标记；这一段开始看"
+                },
+                {
+                  "text": "没有相同图案",
+                  "style": "concept-purple"
+                },
+                {
+                  "text": "时怎么办。"
+                }
+              ]
+            },
+            {
+              "label": "宏观分流",
+              "content": [
+                {
+                  "text": "先问前两幅图有没有一样的东西："
+                },
+                {
+                  "text": "有相同图案",
+                  "style": "concept-amber"
+                },
+                {
+                  "text": "，回到上一讲；"
+                },
+                {
+                  "text": "没有相同图案",
+                  "style": "concept-purple"
+                },
+                {
+                  "text": "，先进入属性规律。"
+                }
+              ]
+            },
+            {
+              "label": "属性优先",
+              "content": [
+                {
+                  "text": "图案不一样时，优先从图形给人的整体感觉入手；最先看有没有"
+                },
+                {
+                  "text": "规则、美观",
+                  "style": "concept-purple"
+                },
+                {
+                  "text": "的对称信号。"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "layout": "media-left",
+          "embeddedMedia": {
+            "src": "assets/94d01b94a7548df7f97c667b101b3e4d5bbc0c26fa5d4024d304113b130014a4.png",
+            "alt": "属性规律入口：每幅图图案不同，进入三类属性考点",
+            "maxWidth": "24rem"
+          },
+          "points": [
+            {
+              "label": "命题特点",
+              "content": [
+                {
+                  "text": "命题者作图特点："
+                },
+                {
+                  "text": "每幅图图案不同",
+                  "style": "concept-purple"
+                },
+                {
+                  "text": "。"
+                }
+              ]
+            },
+            {
+              "label": "入口判断",
+              "content": [
+                {
+                  "text": "没有一样的图案 → "
+                },
+                {
+                  "text": "优先属性",
+                  "style": "concept-purple"
+                },
+                {
+                  "text": "；属性里先看规则、美观的对称性。"
+                }
+              ]
+            },
+            {
+              "label": "三类方向",
+              "content": [
+                {
+                  "text": "属性规律先建立三类考点："
+                },
+                {
+                  "text": "对称性",
+                  "style": "concept-purple"
+                },
+                {
+                  "text": "、"
+                },
+                {
+                  "text": "曲直性",
+                  "style": "concept-teal"
+                },
+                {
+                  "text": "、"
+                },
+                {
+                  "text": "开闭性",
+                  "style": "concept-orange"
+                },
+                {
+                  "text": "。"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tuxing-c3-p1-c3-p1-b3",
+      "type": "table",
+      "title": "属性三方向：先用图形感受定位",
+      "columns": [
+        "考点",
+        "对应图",
+        "作图特点"
+      ],
+      "rows": [
+        [
+          [
+            {
+              "text": "对称性",
+              "style": "concept-purple"
+            }
+          ],
+          {
+            "media": {
+              "src": "assets/77c7f2d7cf59aee3050cbffa815703c8b3bc5c98c9f498d539d7c1ba74f09e55.png",
+              "alt": "对称性图形信号：规则、美观的三组图形",
+              "maxWidth": "16rem"
+            },
+            "imageMaxWidth": "16rem"
+          },
+          [
+            {
+              "text": "作图特点："
+            },
+            {
+              "text": "规则、美观",
+              "style": "underline-wavy"
+            },
+            {
+              "text": "。"
+            }
+          ]
+        ],
+        [
+          [
+            {
+              "text": "曲直性",
+              "style": "concept-teal"
+            }
+          ],
+          {
+            "media": {
+              "src": "assets/bc9f1d48fba77d043308a9e0abb19a3785ff7cf35785aac7b7f05a6261a47c42.png",
+              "alt": "曲直性图形信号：明显曲线的三组图形",
+              "maxWidth": "16rem"
+            },
+            "imageMaxWidth": "16rem"
+          },
+          [
+            {
+              "text": "作图特点："
+            },
+            {
+              "text": "明显曲线",
+              "style": "underline-wavy"
+            },
+            {
+              "text": "。"
+            }
+          ]
+        ],
+        [
+          [
+            {
+              "text": "开闭性",
+              "style": "concept-orange"
+            }
+          ],
+          {
+            "media": {
+              "src": "assets/9cc1cd1aede27326c9f1fc5030f5b5411f67477e68a7d9e933cdb25428ab5156.png",
+              "alt": "开闭性图形信号：生活化图案的三组图形",
+              "maxWidth": "16rem"
+            },
+            "imageMaxWidth": "16rem"
+          },
+          [
+            {
+              "text": "作图特点："
+            },
+            {
+              "text": "生活化",
+              "style": "underline-wavy"
+            },
+            {
+              "text": "。"
+            }
+          ]
+        ]
+      ],
+      "columnWidths": [
+        "16%",
+        "34%",
+        "50%"
+      ],
+      "noWrapColumns": [
+        0
+      ]
+    },
+    {
+      "id": "tuxing-c3-p1-c3-p1-b4",
+      "type": "key-point",
+      "title": "对称性基础：先识别三种类型",
+      "titleVariant": "section",
+      "revealVariant": "subtle",
+      "showBullet": false,
+      "sectionsLayout": "stack",
+      "sections": [
+        {
+          "layout": "media-right",
+          "tone": "neutral",
+          "embeddedMedia": {
+            "src": "assets/ae3b906e1d9f01446a24b0fd7e6b239d6c087259744f0047abf930baaa236731.png",
+            "alt": "对称性高频入口：规则美观的图形信号",
+            "maxWidth": "24rem"
+          },
+          "points": [
+            {
+              "label": "考点一：对称性【高频】",
+              "content": [
+                {
+                  "text": "对称性",
+                  "style": "strong"
+                },
+                {
+                  "text": "高频",
+                  "style": "highlight-orange"
+                },
+                {
+                  "text": "：出题者作图：图形很 "
+                },
+                {
+                  "text": "规则、美观",
+                  "style": "concept-purple"
+                },
+                {
+                  "text": "；解题思路："
+                },
+                {
+                  "text": "每幅图图案不同 → 优先属性 → 对称性（规则）",
+                  "style": "underline-wavy"
+                },
+                {
+                  "text": "。"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "layout": "media-right",
+          "tone": "neutral",
+          "embeddedMedia": {
+            "src": "assets/e030ec1bf742d8bce1b65f199021f04942f0e085f3d3078e6100fe40a4550947.png",
+            "alt": "对称性基础考点：轴对称、中心对称、轴+中心对称",
+            "maxWidth": "26rem"
+          },
+          "points": [
+            {
+              "label": "基础考点：区分对称类型",
+              "content": [
+                {
+                  "text": "先区分 "
+                },
+                {
+                  "text": "轴对称",
+                  "style": "concept-blue"
+                },
+                {
+                  "text": " / "
+                },
+                {
+                  "text": "中心对称",
+                  "style": "concept-green"
+                },
+                {
+                  "text": " / "
+                },
+                {
+                  "text": "轴+中心",
+                  "style": "concept-amber"
+                },
+                {
+                  "text": "。"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "layout": "stack",
+          "tone": "neutral",
+          "points": [
+            {
+              "label": "如何区分？",
+              "content": [
+                {
+                  "text": "三类判断一行一图对应看。"
+                }
+              ]
+            }
+          ],
+          "embeddedTable": {
+            "columns": [
+              "类型",
+              "对应图",
+              "判断抓手"
+            ],
+            "rows": [
+              [
+                [
+                  {
+                    "text": "轴对称",
+                    "style": "concept-blue"
+                  }
+                ],
+                {
+                  "media": {
+                    "src": "assets/b59130265cfb7fd4e8a59b7d683428bf7b2bef5a6fc3cc8eedf740de1d20de06.png",
+                    "alt": "轴对称图形区分方法：抓等腰元素判断左右或上下是否相等",
+                    "maxWidth": "20rem"
+                  }
+                },
+                [
+                  {
+                    "text": "能画对称轴；抓"
+                  },
+                  {
+                    "text": "等腰元素",
+                    "style": "concept-blue"
+                  },
+                  {
+                    "text": "，看左右或上下是否相等。"
+                  }
+                ]
+              ],
+              [
+                [
+                  {
+                    "text": "中心对称",
+                    "style": "concept-green"
+                  }
+                ],
+                {
+                  "media": {
+                    "src": "assets/b555254412cd59810a9edd28f3babd5d7437c7d8506a30a34c99ce3a82085145.png",
+                    "alt": "中心对称图形区分方法：旋转180度后能回到本身",
+                    "maxWidth": "20rem"
+                  }
+                },
+                [
+                  {
+                    "text": "常见信号：平行四边形、N/Z/S 变形、相同图形反着放；旋转 "
+                  },
+                  {
+                    "text": "180 度",
+                    "style": "concept-green"
+                  },
+                  {
+                    "text": "后能回到本身。"
+                  }
+                ]
+              ],
+              [
+                [
+                  {
+                    "text": "轴对称+中心对称",
+                    "style": "concept-amber"
+                  }
+                ],
+                {
+                  "media": {
+                    "src": "assets/121440bd313d3b66407851f32486d5067e722ab4a37c0cec1e4350c2961db15d.png",
+                    "alt": "轴+中心对称图形区分方法：抓互相垂直的对称轴",
+                    "maxWidth": "20rem"
+                  }
+                },
+                [
+                  {
+                    "text": "既能画对称轴，又能 180 度回到本身；最实用的抓手是"
+                  },
+                  {
+                    "text": "互相垂直的对称轴",
+                    "style": "concept-amber"
+                  },
+                  {
+                    "text": "。"
+                  }
+                ]
+              ]
+            ],
+            "columnWidths": [
+              "18%",
+              "34%",
+              "48%"
+            ],
+            "imageMaxWidth": "20rem",
+            "noWrapColumns": [
+              0
+            ],
+            "centerColumns": [
+              1
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "tuxing-c3-p1-c3-p1-b5",
+      "type": "tip",
+      "variant": "info",
+      "title": "小结",
+      "content": [
+        [
+          {
+            "text": "无相同图案：命题者作图特点是"
+          },
+          {
+            "text": "每幅图图案不同",
+            "style": "concept-purple"
+          },
+          {
+            "text": "，优先进入属性规律。"
+          }
+        ],
+        [
+          {
+            "text": "属性三方向："
+          },
+          {
+            "text": "对称性=规则",
+            "style": "concept-purple"
+          },
+          {
+            "text": "，"
+          },
+          {
+            "text": "曲直性=曲线",
+            "style": "concept-teal"
+          },
+          {
+            "text": "，"
+          },
+          {
+            "text": "开闭性=生活化",
+            "style": "concept-orange"
+          },
+          {
+            "text": "。"
+          }
+        ],
+        [
+          {
+            "text": "对称性",
+            "style": "strong"
+          },
+          {
+            "text": "高频",
+            "style": "highlight-orange"
+          },
+          {
+            "text": "："
+          },
+          {
+            "text": "规则、美观",
+            "style": "concept-purple"
+          },
+          {
+            "text": "；先识别轴对称、中心对称、轴+中心。"
+          }
+        ],
+        [
+          {
+            "text": "区分方法：轴对称看等腰元素，中心对称看 180 度，轴+中心看互相垂直的对称轴。"
+          }
+        ]
       ]
     }
   ]

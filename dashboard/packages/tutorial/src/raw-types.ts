@@ -93,6 +93,7 @@ export interface RawTableData {
   sections?: RawTableSection[];
   caption?: string | RawRichParagraph;
   maxWidth?: string;
+  imageMaxWidth?: string;
   gridLines?: string;
   revealIntro?: boolean;
   [key: string]: unknown;
@@ -134,6 +135,8 @@ export interface RawTipBlock extends RawBlockBase {
 }
 
 export interface RawKeyPointItem {
+  /** 上岸啦要点卡的短标签，如「常见载体」「任务一」 */
+  label?: string;
   content: RawRichParagraph;
 }
 
@@ -142,6 +145,9 @@ export interface RawKeyPointSection {
   points?: RawKeyPointItem[];
   embeddedMedia?: RawMedia;
   embeddedMediaItems?: RawMedia[];
+  /** 上岸啦要点卡内嵌表（如宫格类型对照） */
+  embeddedTable?: RawTableData;
+  layout?: string;
   [key: string]: unknown;
 }
 
@@ -201,16 +207,81 @@ export interface RawCompareBlock extends RawBlockBase {
   rightMedia?: RawMedia;
 }
 
+export interface RawAccordionSection {
+  content?: RawRichParagraphs;
+  embeddedTable?: RawTableData;
+  embeddedMedia?: RawMedia;
+  embeddedMediaItems?: RawMedia[];
+  layout?: string;
+  [key: string]: unknown;
+}
+
 export interface RawAccordionItem {
+  id?: string;
   title: string;
   summary?: string;
   content: RawRichParagraphs;
+  /** 上岸啦折叠项里的分节（含内嵌表/图） */
+  sections?: RawAccordionSection[];
 }
 
 export interface RawAccordionBlock extends RawBlockBase {
   type: "accordion";
   title?: string;
+  allowMultiple?: boolean;
   items: RawAccordionItem[];
+}
+
+/** 上岸啦清单块：只读勾选列表 */
+export interface RawChecklistItem {
+  id?: string;
+  checked?: boolean;
+  /** 上岸啦每条清单是一个段落（token 数组），不是多段落 */
+  content: RawRichParagraph;
+}
+
+export interface RawChecklistBlock extends RawBlockBase {
+  type: "checklist";
+  title?: string;
+  variant?: string;
+  items: RawChecklistItem[];
+}
+
+/** 上岸啦脑图：root → branches → children，footerFlow 为底部做题顺序 */
+export interface RawMindMapNode {
+  id?: string;
+  title: string;
+  subtitle?: RawRichParagraph;
+  badge?: string;
+  tone?: string;
+  compactHidden?: boolean;
+  children?: RawMindMapNode[];
+  [key: string]: unknown;
+}
+
+export interface RawMindMapFlowStep {
+  id?: string;
+  title: string;
+  tone?: string;
+}
+
+export interface RawMindMapBlock extends RawBlockBase {
+  type: "mind-map";
+  title?: string;
+  rootTitle: string;
+  rootSubtitle?: RawRichParagraph;
+  rootTone?: string;
+  maxWidth?: string;
+  branches: RawMindMapNode[];
+  footerFlow?: {
+    title?: string;
+    steps: RawMindMapFlowStep[];
+  };
+  modeToggle?: {
+    defaultMode?: "compact" | "full";
+    compactLabel?: string;
+    fullLabel?: string;
+  };
 }
 
 export interface RawCardGridCard {
@@ -779,6 +850,8 @@ export type RawKnownBlock =
   | RawFlowBlock
   | RawCompareBlock
   | RawAccordionBlock
+  | RawChecklistBlock
+  | RawMindMapBlock
   | RawCardGridBlock
   | RawMediaBlock
   | RawCtaPanelBlock

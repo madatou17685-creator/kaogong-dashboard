@@ -2,244 +2,1335 @@
   "id": "tuxing-c1-p3",
   "nodeId": "tuxing-tuxing-c1-p3",
   "title": "1.3 平移基础：方向、步数、标记与九宫格",
-  "subtitle": "第一讲 · 1.3 平移基础（讲义印4–8；笔记P2–4）",
   "accessLevel": "free",
   "accessible": true,
+  "subtitle": "例题 2-3：从基础路径到内外圈",
   "intro": [
-    [
-      {
-        "text": "本页用 4 道例题建立平移题的固定动作：找相同图案 → 定方向 → 数步数；遇到 16 宫格先分内外圈。"
-      }
-    ]
+    {
+      "text": "本节先补上位置规律的判定方式，再进入平移基础。平移题要解决两个问题：一是怎么判断它在考位置规律，二是怎么判断它往哪个方向动。本页重点放在九宫格和 16 宫格，先把方向、步数、内外圈这些基础动作理清。"
+    }
   ],
   "sectionNav": {
-    "title": "本页导航",
+    "title": "本节导航",
     "items": [
       {
-        "id": "tuxing-c1-p3-nav-1",
-        "label": "平移判定",
+        "id": "tuxingtuili2027-c1-p3-nav-1",
+        "label": "判定方法",
+        "targetBlockId": "tuxing-c1-p3-b0"
+      },
+      {
+        "id": "tuxingtuili2027-c1-p3-nav-2",
+        "label": "方向和步数",
+        "targetBlockId": "tuxing-c1-p3-b1"
+      },
+      {
+        "id": "tuxingtuili2027-c1-p3-nav-3",
+        "label": "宫格主线",
+        "targetBlockId": "tuxing-c1-p3-b1-carriers"
+      },
+      {
+        "id": "tuxingtuili2027-c1-p3-nav-4",
+        "label": "九宫格方法",
         "targetBlockId": "tuxing-c1-p3-b2"
       },
       {
-        "id": "tuxing-c1-p3-nav-2",
-        "label": "例 1",
+        "id": "tuxingtuili2027-c1-p3-nav-5",
+        "label": "九宫格三步",
+        "targetBlockId": "tuxing-c1-p3-b2-flow"
+      },
+      {
+        "id": "tuxingtuili2027-c1-p3-nav-6",
+        "label": "双对象路径",
+        "targetBlockId": "tuxing-c1-p3-b2-example"
+      },
+      {
+        "id": "tuxingtuili2027-c1-p3-nav-6-q1",
+        "label": "例题1应用",
         "targetBlockId": "tuxing-c1-p3-q01"
       },
       {
-        "id": "tuxing-c1-p3-nav-3",
-        "label": "例 2",
+        "id": "tuxingtuili2027-c1-p3-nav-6-twin",
+        "label": "双胞胎题型",
+        "targetBlockId": "tuxing-c1-p3-b2-twin"
+      },
+      {
+        "id": "tuxingtuili2027-c1-p3-nav-6-q2",
+        "label": "例题2应用",
         "targetBlockId": "tuxing-c1-p3-q02"
       },
       {
-        "id": "tuxing-c1-p3-nav-4",
-        "label": "例 3",
+        "id": "tuxingtuili2027-c1-p3-nav-6-multiple",
+        "label": "多胞胎题型",
+        "targetBlockId": "tuxing-c1-p3-b2-multiple"
+      },
+      {
+        "id": "tuxingtuili2027-c1-p3-nav-6-q3",
+        "label": "例题3应用",
         "targetBlockId": "tuxing-c1-p3-q03"
       },
       {
-        "id": "tuxing-c1-p3-nav-5",
-        "label": "例 4",
+        "id": "tuxingtuili2027-c1-p3-nav-7-sixteen",
+        "label": "16 宫格方法",
+        "targetBlockId": "tuxing-c1-p3-b3-sixteen-2027"
+      },
+      {
+        "id": "tuxingtuili2027-c1-p3-nav-7-q4",
+        "label": "例题4应用",
         "targetBlockId": "tuxing-c1-p3-q04"
       },
       {
-        "id": "tuxing-c1-p3-nav-6",
+        "id": "tuxingtuili2027-c1-p3-nav-7-sixteen-summary",
         "label": "本页总结",
-        "targetBlockId": "tuxing-c1-p3-b10"
+        "targetBlockId": "tuxing-c1-p3-b4-sixteen-summary-2027"
       }
     ]
   },
   "blocks": [
     {
+      "id": "tuxing-c1-p3-b0",
+      "type": "table",
+      "title": "位置规律先看：每幅图图案是否相同",
+      "variant": "knowledge-expansion",
+      "columns": [
+        "判定点",
+        "图示",
+        "说明"
+      ],
+      "columnWidths": [
+        "18%",
+        "34%",
+        "48%"
+      ],
+      "centerColumns": [
+        0,
+        1
+      ],
+      "rows": [
+        [
+          [
+            {
+              "text": "图案相同",
+              "style": "highlight"
+            }
+          ],
+          [
+            {
+              "text": "",
+              "media": {
+                "src": "assets/e13a60b03ee8b6d5789cd104d0918f01281577d63c70c157c1f7683444138809.png",
+                "alt": "位置规律图案相同示意",
+                "maxWidth": "50%"
+              }
+            }
+          ],
+          [
+            {
+              "text": "位置规律的作图特点是 "
+            },
+            {
+              "text": "每幅图图案相同",
+              "style": "highlight"
+            },
+            {
+              "text": "："
+            },
+            {
+              "text": "元素不换",
+              "style": "color-blue"
+            },
+            {
+              "text": "，只是所在位置发生变化。看到这一类图，"
+            },
+            {
+              "text": "先把思路放到位置规律上",
+              "style": "underline-wavy"
+            },
+            {
+              "text": "。"
+            }
+          ]
+        ],
+        [
+          [
+            {
+              "text": "数量判断",
+              "style": "concept-amber"
+            }
+          ],
+          [
+            {
+              "text": "",
+              "media": {
+                "src": "assets/1d5866164a5b9eb2ff8fadbb19797ae7336f28e7e067c748f4f134735e220ca2.png",
+                "alt": "重合导致数量减少示意",
+                "maxWidth": "50%"
+              }
+            }
+          ],
+          [
+            {
+              "text": "数量相同或变少时，先别急着转数量规律：\n"
+            },
+            {
+              "text": "3-3-3",
+              "style": "highlight"
+            },
+            {
+              "text": "：直接优先看位置；\n"
+            },
+            {
+              "text": "3-3-2",
+              "style": "highlight"
+            },
+            {
+              "text": "：可能是 "
+            },
+            {
+              "text": "重合导致少一个",
+              "style": "highlight"
+            },
+            {
+              "text": "，仍要保留位置规律；\n"
+            },
+            {
+              "text": "3-3-4",
+              "style": "color-rose"
+            },
+            {
+              "text": "：多出来，重合解释不了，才 "
+            },
+            {
+              "text": "果断排除位置规律",
+              "style": "underline-rose"
+            },
+            {
+              "text": "。"
+            }
+          ]
+        ],
+        [
+          [
+            {
+              "text": "考点范围",
+              "style": "concept-blue"
+            }
+          ],
+          [
+            {
+              "text": "平移 / 旋转 / 翻转"
+            }
+          ],
+          [
+            {
+              "text": "图案完全相同后，优先在 "
+            },
+            {
+              "text": "位置规律",
+              "style": "color-blue"
+            },
+            {
+              "text": " 下继续分流：\n• 能沿路径移动：看 "
+            },
+            {
+              "text": "平移",
+              "style": "concept-cyan"
+            },
+            {
+              "text": "；\n• 图案自身角度变化：看 "
+            },
+            {
+              "text": "旋转或翻转",
+              "style": "concept-purple"
+            }
+          ]
+        ]
+      ]
+    },
+    {
       "id": "tuxing-c1-p3-b1",
-      "type": "section-heading",
-      "title": "一、平移题先看方向与步数",
-      "subtitle": "相同图案 → 位置规律 → 平移"
+      "type": "table",
+      "title": "平移基础：先分方向，再看步数",
+      "variant": "knowledge-expansion",
+      "sectionHeaderVariant": "integrated",
+      "sections": [
+        {
+          "title": [
+            {
+              "text": "方向",
+              "style": "highlight"
+            },
+            {
+              "text": "：直线和绕圈是两类基本运动"
+            }
+          ],
+          "intro": [
+            {
+              "text": "平移不是先死数几步，而是先看 "
+            },
+            {
+              "text": "往哪儿走",
+              "style": "highlight"
+            },
+            {
+              "text": "。"
+            },
+            {
+              "text": "方向判断对了",
+              "style": "underline-wavy"
+            },
+            {
+              "text": "，步数多半能顺着数出来；"
+            },
+            {
+              "text": "方向判断错了",
+              "style": "underline-rose"
+            },
+            {
+              "text": "，后面会整题跑偏。"
+            }
+          ],
+          "columns": [
+            "类型",
+            "图示",
+            "说明"
+          ],
+          "columnWidths": [
+            "18%",
+            "32%",
+            "50%"
+          ],
+          "centerColumns": [
+            0,
+            1
+          ],
+          "rows": [
+            [
+              [
+                {
+                  "text": "直线",
+                  "style": "concept-cyan"
+                }
+              ],
+              [
+                {
+                  "text": "",
+                  "media": {
+                    "src": "assets/9b1ee298425306684f30b30fa95228e3f5849117d7b3eb01b7b537caf1b5a920.png",
+                    "alt": "直线平移示意",
+                    "maxWidth": "50%"
+                  }
+                }
+              ],
+              [
+                {
+                  "text": "可以是 "
+                },
+                {
+                  "text": "上下、左右",
+                  "style": "color-blue"
+                },
+                {
+                  "text": "，也可以是 "
+                },
+                {
+                  "text": "斜对角线",
+                  "style": "concept-amber"
+                },
+                {
+                  "text": "。判断时先把 "
+                },
+                {
+                  "text": "同一个元素",
+                  "style": "highlight"
+                },
+                {
+                  "text": " 在相邻图中的位置连起来，确认它是不是 "
+                },
+                {
+                  "text": "沿同一条线移动",
+                  "style": "underline-wavy"
+                },
+                {
+                  "text": "。"
+                }
+              ]
+            ],
+            [
+              [
+                {
+                  "text": "绕圈",
+                  "style": "concept-purple"
+                }
+              ],
+              [
+                {
+                  "text": "",
+                  "media": {
+                    "src": "assets/60b49307c374465821b859441b0d9bd940dcd2d0b606b49ceaade9ccaadae38b.png",
+                    "alt": "绕圈平移示意",
+                    "maxWidth": "50%"
+                  }
+                }
+              ],
+              [
+                {
+                  "text": "沿 "
+                },
+                {
+                  "text": "外圈或内圈",
+                  "style": "highlight"
+                },
+                {
+                  "text": " 顺时针、逆时针运动。九宫格、16 宫格、蜂窝题里，只要直线过于简单，就要留意 "
+                },
+                {
+                  "text": "绕圈",
+                  "style": "concept-purple"
+                },
+                {
+                  "text": " 或 "
+                },
+                {
+                  "text": "内外圈",
+                  "style": "color-blue"
+                },
+                {
+                  "text": "。"
+                }
+              ]
+            ]
+          ],
+          "summary": {
+            "title": [
+              {
+                "text": "方向判断的补充规则"
+              }
+            ],
+            "points": [
+              {
+                "label": "步数原则",
+                "content": [
+                  {
+                    "text": "常见是 "
+                  },
+                  {
+                    "text": "恒定步数",
+                    "style": "concept-lime"
+                  },
+                  {
+                    "text": "，也可能出现 "
+                  },
+                  {
+                    "text": "递增或递减",
+                    "style": "concept-amber"
+                  },
+                  {
+                    "text": "。基础平移里，"
+                  },
+                  {
+                    "text": "步数通常不会被设计得特别绕",
+                    "style": "underline-wavy"
+                  },
+                  {
+                    "text": "，真正要先投入精力的是 "
+                  },
+                  {
+                    "text": "方向",
+                    "style": "highlight"
+                  },
+                  {
+                    "text": "。"
+                  }
+                ]
+              },
+              {
+                "label": "题型辨别",
+                "content": [
+                  {
+                    "text": "平移依赖 "
+                  },
+                  {
+                    "text": "从左到右、从上到下",
+                    "style": "color-blue"
+                  },
+                  {
+                    "text": " 的 "
+                  },
+                  {
+                    "text": "连续运动",
+                    "style": "highlight"
+                  },
+                  {
+                    "text": "，适合 "
+                  },
+                  {
+                    "text": "一组图、两组图、九宫格",
+                    "style": "color-green"
+                  },
+                  {
+                    "text": " 等有顺序的题；"
+                  },
+                  {
+                    "text": "分组分类",
+                    "style": "concept-amber"
+                  },
+                  {
+                    "text": " 会 "
+                  },
+                  {
+                    "text": "打乱顺序",
+                    "style": "underline-rose"
+                  },
+                  {
+                    "text": "，缺少连续性，通常 "
+                  },
+                  {
+                    "text": "不考平移",
+                    "style": "underline-rose"
+                  },
+                  {
+                    "text": "。"
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "tuxing-c1-p3-b1-carriers",
+      "type": "key-point",
+      "title": "宫格类平移的学习主线",
+      "titleVariant": "section",
+      "showBullet": false,
+      "sections": [
+        {
+          "points": [
+            {
+              "label": "常见载体",
+              "content": [
+                {
+                  "text": "进入平移以后，位置规律最常借助 "
+                },
+                {
+                  "text": "宫格类",
+                  "style": "highlight"
+                },
+                {
+                  "text": " 呈现运动路径。小黑块或图形元素可以放在 "
+                },
+                {
+                  "text": "9 宫格",
+                  "style": "concept-lime"
+                },
+                {
+                  "text": "、"
+                },
+                {
+                  "text": "16 宫格",
+                  "style": "concept-cyan"
+                },
+                {
+                  "text": "、"
+                },
+                {
+                  "text": "25 宫格",
+                  "style": "concept-amber"
+                },
+                {
+                  "text": " 或 "
+                },
+                {
+                  "text": "蜂窝类",
+                  "style": "concept-purple"
+                },
+                {
+                  "text": " 中移动。不同载体只是外观不同，后续分析的主线保持一致。"
+                }
+              ]
+            },
+            {
+              "label": "学习抓手",
+              "content": [
+                {
+                  "text": "宫格题看起来容易杂，是因为路径和外观变化很多。整理时先把问题压缩成 "
+                },
+                {
+                  "text": "识别",
+                  "style": "concept-cyan"
+                },
+                {
+                  "text": " 和 "
+                },
+                {
+                  "text": "方向",
+                  "style": "concept-amber"
+                },
+                {
+                  "text": " 两件事。"
+                }
+              ]
+            },
+            {
+              "label": "任务一",
+              "content": [
+                {
+                  "text": "怎么识别位置规律❓",
+                  "style": "underline"
+                },
+                {
+                  "text": " 先解决“这道题是不是该从位置规律入手”，尤其适用于题目顺序被打乱、无法靠题型位置辅助判断时。"
+                }
+              ]
+            },
+            {
+              "label": "任务二",
+              "content": [
+                {
+                  "text": "怎么判断运动方向❓",
+                  "style": "underline-wavy"
+                },
+                {
+                  "text": " 再解决“它往哪个方向走”。宫格角度多，方向定位就是平移题最需要反复训练的部分。"
+                }
+              ]
+            }
+          ],
+          "embeddedTable": {
+            "variant": "knowledge-expansion",
+            "imageMaxWidth": "50%",
+            "columns": [
+              "宫格类型",
+              "图示",
+              "说明"
+            ],
+            "columnWidths": [
+              "18%",
+              "24%",
+              "58%"
+            ],
+            "centerColumns": [
+              0,
+              1
+            ],
+            "rows": [
+              [
+                [
+                  {
+                    "text": "9 宫格",
+                    "style": "concept-lime"
+                  }
+                ],
+                [
+                  {
+                    "text": "",
+                    "media": {
+                      "src": "assets/bc280cbd05038c3cae171ef8d517baa6ed8a21bb78ac03caa7566dfeb4a982cb.png",
+                      "alt": "9宫格载体示意",
+                      "maxWidth": "50%"
+                    }
+                  }
+                ],
+                [
+                  {
+                    "text": "从最简单的宫格入手，先建立平移的基本概念。总空间只有 "
+                  },
+                  {
+                    "text": "9 个",
+                    "style": "highlight"
+                  },
+                  {
+                    "text": "，黑块数量容易数清；方向上直线过于简单，更值得留意 "
+                  },
+                  {
+                    "text": "绕圈",
+                    "style": "concept-purple"
+                  },
+                  {
+                    "text": "。"
+                  }
+                ]
+              ],
+              [
+                [
+                  {
+                    "text": "16 宫格",
+                    "style": "concept-cyan"
+                  }
+                ],
+                [
+                  {
+                    "text": "",
+                    "media": {
+                      "src": "assets/d194efb2f99cf99c11d85edd913058476f5bc28277b6f8e9f75e350817b2279f.png",
+                      "alt": "16宫格载体示意",
+                      "maxWidth": "50%"
+                    }
+                  }
+                ],
+                [
+                  {
+                    "text": "这是后面最重要的高频载体。方向可能出现 "
+                  },
+                  {
+                    "text": "横向、纵向、斜向、内外圈",
+                    "style": "color-blue"
+                  },
+                  {
+                    "text": "；识别时先看黑块数量，方向判断要重点熟悉 "
+                  },
+                  {
+                    "text": "内外分开看",
+                    "style": "underline-wavy"
+                  },
+                  {
+                    "text": "。"
+                  }
+                ]
+              ],
+              [
+                [
+                  {
+                    "text": "25 宫格",
+                    "style": "concept-amber"
+                  }
+                ],
+                [
+                  {
+                    "text": "",
+                    "media": {
+                      "src": "assets/3c767c8d56e6b49e046fb6b40ae44439ac354ba2c83961e9d58b28e370b16a5f.png",
+                      "alt": "25宫格载体示意",
+                      "maxWidth": "50%"
+                    }
+                  }
+                ],
+                [
+                  {
+                    "text": "空间变大以后，逐个看元素会慢。元素多时要改用 "
+                  },
+                  {
+                    "text": "边缘位置",
+                    "style": "highlight"
+                  },
+                  {
+                    "text": " 或 "
+                  },
+                  {
+                    "text": "大区域",
+                    "style": "highlight"
+                  },
+                  {
+                    "text": " 来定位运动方向。"
+                  }
+                ]
+              ],
+              [
+                [
+                  {
+                    "text": "蜂窝类",
+                    "style": "concept-purple"
+                  }
+                ],
+                [
+                  {
+                    "text": "",
+                    "media": {
+                      "src": "assets/8e2840acfefb4d8364ed4c32b3eeed6dfddd489ef7615705cf2ac7fdc85af39a.png",
+                      "alt": "蜂窝类载体示意",
+                      "maxWidth": "50%"
+                    }
+                  }
+                ],
+                [
+                  {
+                    "text": "蜂窝的连接方向更多，天然适合考 "
+                  },
+                  {
+                    "text": "内外",
+                    "style": "concept-purple"
+                  },
+                  {
+                    "text": " 和 "
+                  },
+                  {
+                    "text": "斜向",
+                    "style": "concept-amber"
+                  },
+                  {
+                    "text": "。难题还会把 "
+                  },
+                  {
+                    "text": "方向变化",
+                    "style": "underline-wavy"
+                  },
+                  {
+                    "text": " 放进去，因此更要回到“识别、方向”两问上。"
+                  }
+                ]
+              ]
+            ]
+          }
+        }
+      ]
     },
     {
       "id": "tuxing-c1-p3-b2",
       "type": "key-point",
-      "title": "平移判定三步",
-      "revealVariant": "list",
-      "points": [
+      "title": "九宫格：先建立平移的两个问题",
+      "titleVariant": "section",
+      "showBullet": false,
+      "sections": [
         {
-          "content": [
-            [
-              "① 找相同图案：",
-              "strong"
+          "points": [
+            {
+              "label": "为什么从九宫格开始",
+              "content": [
+                {
+                  "text": "九宫格是宫格类平移里最简单的载体。本节先用它把两个基础问题立住："
+                },
+                {
+                  "text": "怎么识别位置规律",
+                  "style": "concept-cyan"
+                },
+                {
+                  "text": "、"
+                },
+                {
+                  "text": "怎么判断运动方向",
+                  "style": "concept-amber"
+                },
+                {
+                  "text": "。"
+                }
+              ]
+            },
+            {
+              "label": "它为什么不作为主要刷题方向",
+              "content": [
+                {
+                  "text": "单个小黑块在九宫格里直线移动，难度太低；简单绕圈也只是基础难度。因此九宫格更多承担 "
+                },
+                {
+                  "text": "入门演示",
+                  "style": "highlight"
+                },
+                {
+                  "text": " 的作用。"
+                }
+              ]
+            },
+            {
+              "label": "如果九宫格还要加难度",
+              "content": [
+                {
+                  "text": "通常不会只放一个对象，而会增加到 "
+                },
+                {
+                  "text": "两到三个对象",
+                  "style": "concept-purple"
+                },
+                {
+                  "text": "。对象多了以后，仍然是同一批图案换位置，核心还是位置规律。"
+                }
+              ]
+            }
+          ],
+          "embeddedTable": {
+            "variant": "knowledge-expansion",
+            "imageMaxWidth": "84%",
+            "columns": [
+              "方向",
+              "图示",
+              "说明"
             ],
-            "题干与选项的图形种类、数量基本一致。"
+            "columnWidths": [
+              "18%",
+              "34%",
+              "48%"
+            ],
+            "centerColumns": [
+              0,
+              1
+            ],
+            "rows": [
+              [
+                [
+                  {
+                    "text": "直线运动",
+                    "style": "concept-cyan"
+                  }
+                ],
+                [
+                  {
+                    "text": "",
+                    "media": {
+                      "src": "assets/9b1ee298425306684f30b30fa95228e3f5849117d7b3eb01b7b537caf1b5a920.png",
+                      "alt": "直线运动示意",
+                      "maxWidth": "84%"
+                    }
+                  }
+                ],
+                [
+                  {
+                    "text": "可以是 "
+                  },
+                  {
+                    "text": "上下、左右、斜对角线",
+                    "style": "color-blue"
+                  },
+                  {
+                    "text": "。在简单宫格里，单个对象沿直线移动通常很直白；看到这类图，主要是先认识“同一对象连续换位置”的基本动作。"
+                  }
+                ]
+              ],
+              [
+                [
+                  {
+                    "text": "绕圈运动",
+                    "style": "concept-purple"
+                  }
+                ],
+                [
+                  {
+                    "text": "",
+                    "media": {
+                      "src": "assets/60b49307c374465821b859441b0d9bd940dcd2d0b606b49ceaade9ccaadae38b.png",
+                      "alt": "绕圈运动示意",
+                      "maxWidth": "84%"
+                    }
+                  }
+                ],
+                [
+                  {
+                    "text": "沿外圈或内圈按 "
+                  },
+                  {
+                    "text": "顺时针 / 逆时针",
+                    "style": "concept-purple"
+                  },
+                  {
+                    "text": " 走。直线过于简单时，绕圈更有出题价值；九宫格阶段先把“沿圈看方向”这个动作练出来。"
+                  }
+                ]
+              ],
+              [
+                [
+                  {
+                    "text": "加密方式",
+                    "style": "concept-amber"
+                  }
+                ],
+                [
+                  {
+                    "text": "",
+                    "media": {
+                      "src": "assets/888f2b20df73f121eba3fb04402126df2f76fe7ad46aa5e7a32bfbb92b7086a7.png",
+                      "alt": "单对象到多对象加密示意",
+                      "maxWidth": "84%"
+                    }
+                  }
+                ],
+                [
+                  {
+                    "text": "单对象太容易，出题时会把对象增加为两到三个。对象变多后，第一件事不是一起看，而是先做 "
+                  },
+                  {
+                    "text": "拆分思维",
+                    "style": "highlight"
+                  },
+                  {
+                    "text": "：每一种对象单独找方向和步数。"
+                  }
+                ]
+              ]
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "tuxing-c1-p3-b2-flow",
+      "type": "flow",
+      "title": "九宫格遇到平移：按三步想",
+      "layout": "vertical",
+      "steps": [
+        {
+          "title": "先识别：数个数",
+          "description": [
+            {
+              "text": "九宫格总空间只有 "
+            },
+            {
+              "text": "9 个",
+              "style": "concept-lime"
+            },
+            {
+              "text": "，两三个元素也很快能数清。元素数量稳定，或个别图因重合少一个，就优先考虑位置规律。"
+            }
           ]
         },
         {
-          "content": [
-            [
-              "② 定方向：",
-              "strong"
-            ],
-            "上下、左右、斜对角线，或沿九宫格外圈顺时针/逆时针。"
+          "title": "再看方向：绕圈优先",
+          "description": [
+            {
+              "text": "直线方向包括上下、左右、斜对角线，在九宫格里难度很低。若九宫格还考平移，更值得先看 "
+            },
+            {
+              "text": "顺时针、逆时针",
+              "style": "concept-purple"
+            },
+            {
+              "text": "。"
+            }
           ]
         },
         {
-          "content": [
-            [
-              "③ 数步数：",
-              "strong"
-            ],
-            "相邻两幅逐一对应，确认步数恒定、递增还是循环。"
-          ]
-        },
-        {
-          "content": [
-            [
-              "遇到 16 宫格：",
-              "strong"
-            ],
-            "先分内外圈；蜂窝、25 宫格先看隐藏外框和整体移动。"
+          "title": "遇到多个对象：拆分思维",
+          "description": [
+            {
+              "text": "圆看圆的方向和步数，三角形看三角形的方向和步数。"
+            },
+            {
+              "text": "不要混在一起看",
+              "style": "underline-rose"
+            },
+            {
+              "text": "。"
+            }
           ]
         }
       ]
     },
     {
-      "id": "tuxing-c1-p3-b3",
+      "id": "tuxing-c1-p3-b2-example",
       "type": "key-point",
-      "title": "方向与步数口诀",
-      "revealVariant": "list",
-      "points": [
+      "title": "双对象题：从拆分思维到路径选择",
+      "titleVariant": "section",
+      "showBullet": false,
+      "sections": [
         {
-          "content": [
-            [
-              "直线：",
-              "strong"
+          "embeddedTable": {
+            "variant": "knowledge-expansion",
+            "imageMaxWidth": "78%",
+            "columns": [
+              "步骤",
+              "图示",
+              "说明"
             ],
-            "上下、左右、斜对角线；步数多为恒定。"
-          ]
+            "columnWidths": [
+              "16%",
+              "34%",
+              "50%"
+            ],
+            "centerColumns": [
+              0,
+              1
+            ],
+            "rows": [
+              [
+                [
+                  {
+                    "text": "1 看到两个对象",
+                    "style": "highlight"
+                  }
+                ],
+                [
+                  {
+                    "text": "",
+                    "media": {
+                      "src": "assets/95bd3411f318713fa90f4018ea7a9d8e7db599f4bf0c57edd3effc539515b1e4.png",
+                      "alt": "九宫格双对象题面",
+                      "maxWidth": "78%"
+                    }
+                  }
+                ],
+                [
+                  {
+                    "text": "题干中同时出现 "
+                  },
+                  {
+                    "text": "圆",
+                    "style": "concept-cyan"
+                  },
+                  {
+                    "text": " 和 "
+                  },
+                  {
+                    "text": "三角形",
+                    "style": "concept-amber"
+                  },
+                  {
+                    "text": "，并且每幅图都有这两类对象。图案相同，只是位置变化，所以先进入 "
+                  },
+                  {
+                    "text": "位置规律",
+                    "style": "concept-cyan"
+                  },
+                  {
+                    "text": "。\n"
+                  },
+                  {
+                    "text": "下一步不是混在一起看，而是启动拆分思维：圆看圆，三角形看三角形。拆开之后，先看圆。",
+                    "style": "underline-wavy"
+                  }
+                ]
+              ]
+            ]
+          }
         },
         {
-          "content": [
-            [
-              "绕圈：",
-              "strong"
+          "embeddedTable": {
+            "variant": "knowledge-expansion",
+            "imageMaxWidth": "68%",
+            "columns": [
+              "近路：直接往下",
+              "远路：绕外圈"
             ],
-            "顺时针/逆时针；步数可能是 1、2、3…递增。"
-          ]
+            "columnWidths": [
+              "50%",
+              "50%"
+            ],
+            "centerColumns": [
+              0,
+              1
+            ],
+            "rows": [
+              [
+                [
+                  {
+                    "text": "",
+                    "media": {
+                      "src": "assets/c3e3c88d5a3a2598c32056a44f0cbff2d86e1fc7cdbedcbb8859e6849eef24c1.png",
+                      "alt": "圆的就近路径示意",
+                      "maxWidth": "68%"
+                    }
+                  }
+                ],
+                [
+                  {
+                    "text": "",
+                    "media": {
+                      "src": "assets/ac80b2a44e1e989365d918437eb1c9a8d1469fe7c89bc85daafaaeab6ec0bb01.png",
+                      "alt": "九宫格绕圈远路和近路对比示意",
+                      "maxWidth": "68%"
+                    }
+                  }
+                ]
+              ],
+              [
+                [
+                  {
+                    "text": "从第一幅图到第二幅图，圆可以直接向下到左下角。\n"
+                  },
+                  {
+                    "text": "这条路距离短",
+                    "style": "underline-wavy"
+                  },
+                  {
+                    "text": "，后续从左下到右下也能接着形成稳定方向。"
+                  }
+                ],
+                [
+                  {
+                    "text": "同样能到第二幅图，但需要沿外圈绕一大圈。\n"
+                  },
+                  {
+                    "text": "基础平移题不人为增加难度",
+                    "style": "underline-rose"
+                  },
+                  {
+                    "text": "，所以这条路先不采用。"
+                  }
+                ]
+              ],
+              [
+                [
+                  {
+                    "text": "判断结果",
+                    "style": "strong"
+                  },
+                  {
+                    "text": "：按 "
+                  },
+                  {
+                    "text": "就近假设",
+                    "style": "concept-amber"
+                  },
+                  {
+                    "text": "，圆走近路。"
+                  }
+                ],
+                [
+                  {
+                    "text": "这一步解决的是圆的路径选择。圆定下来后，再回到同一道题，继续看三角形的方向和步数。"
+                  }
+                ]
+              ]
+            ]
+          }
         },
         {
-          "content": [
-            [
-              "走到头：",
-              "strong"
+          "embeddedTable": {
+            "variant": "knowledge-expansion",
+            "imageMaxWidth": "62%",
+            "columns": [
+              "对象",
+              "图示",
+              "说明"
             ],
-            "先判断循环还是反弹；循环看“从头再来”，反弹看“到边折返”。"
-          ]
-        },
-        {
-          "content": [
-            [
-              "拆分：",
-              "strong"
+            "columnWidths": [
+              "16%",
+              "36%",
+              "48%"
             ],
-            "双胞胎/多部件先分别标记，再按就近原则跟踪。"
-          ]
+            "centerColumns": [
+              0,
+              1
+            ],
+            "rows": [
+              [
+                [
+                  {
+                    "text": "圆",
+                    "style": "concept-cyan"
+                  }
+                ],
+                [
+                  {
+                    "text": "",
+                    "media": {
+                      "src": "assets/c3e3c88d5a3a2598c32056a44f0cbff2d86e1fc7cdbedcbb8859e6849eef24c1.png",
+                      "alt": "圆的就近路径示意",
+                      "maxWidth": "62%"
+                    }
+                  }
+                ],
+                [
+                  {
+                    "text": "按近路确定后，再看完整变化：从左上到左下，再到右下。\n"
+                  },
+                  {
+                    "text": "方向",
+                    "style": "concept-purple"
+                  },
+                  {
+                    "text": "：整体连起来是逆时针。\n"
+                  },
+                  {
+                    "text": "步数",
+                    "style": "concept-lime"
+                  },
+                  {
+                    "text": "：每次两步。"
+                  }
+                ]
+              ],
+              [
+                [
+                  {
+                    "text": "三角形",
+                    "style": "concept-amber"
+                  }
+                ],
+                [
+                  {
+                    "text": "",
+                    "media": {
+                      "src": "assets/95bd3411f318713fa90f4018ea7a9d8e7db599f4bf0c57edd3effc539515b1e4.png",
+                      "alt": "九宫格双对象题面",
+                      "maxWidth": "62%"
+                    }
+                  }
+                ],
+                [
+                  {
+                    "text": "圆的路径确定后，再按拆分思维看三角形。\n"
+                  },
+                  {
+                    "text": "第一步",
+                    "style": "strong"
+                  },
+                  {
+                    "text": "：从图 1 到图 2 向右一步。\n"
+                  },
+                  {
+                    "text": "第二步",
+                    "style": "strong"
+                  },
+                  {
+                    "text": "：从图 2 到图 3 向下一步。\n"
+                  },
+                  {
+                    "text": "合起来看，是顺时针、每次一步。",
+                    "style": "underline-wavy"
+                  }
+                ]
+              ],
+              [
+                [
+                  {
+                    "text": "整题结论",
+                    "style": "highlight"
+                  }
+                ],
+                [
+                  {
+                    "text": "拆分对象\n",
+                    "style": "concept-amber"
+                  },
+                  {
+                    "text": "确定方向\n",
+                    "style": "concept-purple"
+                  },
+                  {
+                    "text": "验证步数",
+                    "style": "concept-lime"
+                  }
+                ],
+                [
+                  {
+                    "text": "九宫格平移遇到多个对象时，不需要把所有图案混在一起看。先拆对象，再分别确定 "
+                  },
+                  {
+                    "text": "方向",
+                    "style": "concept-purple"
+                  },
+                  {
+                    "text": " 和 "
+                  },
+                  {
+                    "text": "步数",
+                    "style": "concept-lime"
+                  },
+                  {
+                    "text": "；最后用后续图验证是否稳定。"
+                  }
+                ]
+              ]
+            ]
+          }
         }
-      ]
-    },
-    {
-      "id": "tuxing-c1-p3-b4",
-      "type": "compare",
-      "title": "循环 vs 反弹",
-      "leftTitle": "循环：走到头就从头再来",
-      "rightTitle": "反弹：走到头就折返",
-      "leftItems": [
-        {
-          "content": [
-            {
-              "text": "常见于九宫格外圈、蜂窝。"
-            }
-          ]
-        },
-        {
-          "content": [
-            {
-              "text": "到最后一格后回到起点。"
-            }
-          ]
-        },
-        {
-          "content": [
-            {
-              "text": "步数通常恒定。"
-            }
-          ]
-        }
-      ],
-      "rightItems": [
-        {
-          "content": [
-            {
-              "text": "常见于一条直线上的往返。"
-            }
-          ]
-        },
-        {
-          "content": [
-            {
-              "text": "到端点后反向走。"
-            }
-          ]
-        },
-        {
-          "content": [
-            {
-              "text": "端点附近会出现“停一拍”或重复。"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "id": "tuxing-c1-p3-b5",
-      "type": "table",
-      "title": "平移题的四个信号",
-      "columns": [
-        "信号",
-        "说明",
-        "做法"
-      ],
-      "rows": [
-        [
-          "图案完全一样",
-          "每幅的图案种类、数量不变",
-          "先位置，后样式"
-        ],
-        [
-          "数量 3、3、2",
-          "有重合，重合处只算一个",
-          "分别标记，再合并"
-        ],
-        [
-          "两个一样的小图案",
-          "“双胞胎”，各自移动",
-          "拆开、就近跟踪"
-        ],
-        [
-          "九宫格/16 宫格",
-          "可能有内外两圈",
-          "先分内外，再定方向"
-        ]
       ]
     },
     {
       "id": "tuxing-c1-p3-q01",
       "type": "example-reveal",
+      "title": "例1 拆分思维、就近原则 · 讲义印5/笔记P2",
       "source": "【2024山西】",
       "sourceBadgeVariant": "heading",
-      "title": "例1 平移：拆分与就近 · 讲义印5/笔记P2",
       "isRealQuestion": true,
       "wrongNotebookEligible": false,
       "questionId": 1,
-      "stem": "从所给的四个选项中，选择最合适的一个填入问号处，使之呈现一定的规律性。",
+      "stem": [
+        {
+          "text": "从所给的四个选项中，选择最合适的一个填入问号处，使之呈现一定的规律性。"
+        }
+      ],
       "stemMedia": {
-        "src": "assets/a9d4e7c34c0f589ee12c0c06f28ba82e7a35a7e43049413f41807e7206ad2667.png",
-        "alt": "例1 平移：拆分与就近 · 讲义印5/笔记P2 题干图",
+        "src": "assets/4123b63f3657bf98cf7098621d5e2b075591b520e07abe95c01390fca5dbb6a3.png",
+        "alt": "例题1题图：九宫格中黑点和黑块分别移动",
         "maxWidth": "44rem"
       },
       "options": [
@@ -247,36 +1338,36 @@
           "key": "A",
           "text": [],
           "media": {
-            "src": "assets/d217df205f2dcf5809ba371934da47cf8f3a34bbb30fe799ab64884a314b24e9.png",
-            "alt": "例1 平移：拆分与就近 · 讲义印5/笔记P2 选项 A",
-            "maxWidth": "8.5rem"
+            "src": "assets/d9e9181c0a61d5d69c1ee54492c96f8c95c6a123263362c25661d6e25a99e130.png",
+            "alt": "例题1选项A图形",
+            "maxWidth": "7rem"
           }
         },
         {
           "key": "B",
           "text": [],
           "media": {
-            "src": "assets/a0eb6e678ecf109314774a8dd28997410c4f630520b25c6707cc073af2e9bf72.png",
-            "alt": "例1 平移：拆分与就近 · 讲义印5/笔记P2 选项 B",
-            "maxWidth": "8.5rem"
+            "src": "assets/311173b6c6740726fcfa2b8b39efadb6a7b3b8870f4ffe08f848ccbd1483e068.png",
+            "alt": "例题1选项B图形",
+            "maxWidth": "7rem"
           }
         },
         {
           "key": "C",
           "text": [],
           "media": {
-            "src": "assets/b0a1e3c8e66f921a20912ae24a8fabdac7ba49b57b2c828f794737c9f1ad2e06.png",
-            "alt": "例1 平移：拆分与就近 · 讲义印5/笔记P2 选项 C",
-            "maxWidth": "8.5rem"
+            "src": "assets/302206b638fa512ff2a9d74d45f89132e8b12ea93d512af14287ee01fac3b404.png",
+            "alt": "例题1选项C图形",
+            "maxWidth": "7rem"
           }
         },
         {
           "key": "D",
           "text": [],
           "media": {
-            "src": "assets/888797f79e3631653d2217ec5b36742b82acbec52baecc188508b31bdee1051b.png",
-            "alt": "例1 平移：拆分与就近 · 讲义印5/笔记P2 选项 D",
-            "maxWidth": "8.5rem"
+            "src": "assets/9114c20b84b9402e376c7109b747f0bd771de1ebb4db71a56536a5442a6b3e73.png",
+            "alt": "例题1选项D图形",
+            "maxWidth": "7rem"
           }
         }
       ],
@@ -284,59 +1375,114 @@
       "analysis": [
         [
           {
-            "text": "【识别入口】",
+            "text": "【学习重点】",
             "style": "strong"
           },
           {
-            "text": "每幅都是 3×3 宫格，图案数量不变，只有黑方块和黑点的位置在变，先走位置规律。"
+            "text": "这道题只抓两个问题："
+          },
+          {
+            "text": "如何识别考点",
+            "style": "concept-teal"
+          },
+          {
+            "text": "，以及"
+          },
+          {
+            "text": "哪个方向运动",
+            "style": "concept-teal"
+          },
+          {
+            "text": "。"
           }
         ],
         [
           {
-            "text": "【拆分】",
+            "text": "【定位】",
             "style": "strong"
           },
           {
-            "text": "把黑方块和黑点拆开看：黑方块沿外圈逆时针每次走 "
+            "text": "题干每幅图都有一个黑色方块和一个黑点，图案种类、数量都一样，所以优先进入"
           },
           {
-            "text": "1 格",
-            "style": "highlight-yellow"
+            "text": "位置规律",
+            "style": "concept-orange"
           },
           {
-            "text": "，路线是右上→中上→左上→左中→左下。"
+            "text": "。"
           }
         ],
         [
           {
-            "text": "【计数】",
+            "text": "【先看选项】",
             "style": "strong"
           },
           {
-            "text": "黑点也沿外圈逆时针走，但步数递增："
+            "text": "选项里的黑色方块只能把答案分成两组：① A、B 的黑块位置相同，② C、D 的黑块位置相同。这说明"
           },
           {
-            "text": "1、2、3、4",
-            "style": "highlight-yellow"
+            "text": "单看黑块不能一下锁定唯一答案",
+            "style": "underline-wavy"
           },
           {
-            "text": " 格；第 5 幅在左中，再走 "
-          },
-          {
-            "text": "5 格",
-            "style": "highlight-yellow"
-          },
-          {
-            "text": " 到右上。"
+            "text": "。黑点在四个选项中的位置差异更大，所以先看黑点更直接。"
           }
         ],
         [
           {
-            "text": "【对照选项】",
+            "text": "【黑点】",
             "style": "strong"
           },
           {
-            "text": "下一幅黑方块应到中下，黑点应到右上；C 同时满足，A、B、D 至少有一个元素的位置不符。"
+            "text": "按"
+          },
+          {
+            "text": "就近原则",
+            "style": "concept-teal"
+          },
+          {
+            "text": "判断黑点：从第一幅到第二幅走最近位置，整体是逆时针。步数依次为 1、2、3、4，问号处应走 5 步，到右上角。"
+          }
+        ],
+        [
+          {
+            "text": "【排除】",
+            "style": "strong"
+          },
+          {
+            "text": "黑点到右上角后，只有 C 符合，直接得到答案。"
+          }
+        ],
+        [
+          {
+            "text": "【再验黑块】",
+            "style": "strong"
+          },
+          {
+            "text": "黑色方块也按逆时针方向运动，每次 1 步，可以用来验证 C。这里只作为复核，先看黑点更省时间。"
+          }
+        ],
+        [
+          {
+            "text": "【本题方法】",
+            "style": "strong"
+          },
+          {
+            "text": "题中有两个对象时，不混在一起看。先"
+          },
+          {
+            "text": "拆分对象",
+            "style": "concept-teal"
+          },
+          {
+            "text": "，再用"
+          },
+          {
+            "text": "就近原则",
+            "style": "concept-teal"
+          },
+          {
+            "text": "选择更自然的移动路线。"
           }
         ],
         [
@@ -345,31 +1491,218 @@
             "style": "strong"
           },
           {
-            "text": "选 "
-          },
-          {
-            "text": "C",
-            "style": "highlight-green"
-          },
-          {
-            "text": "。"
+            "text": "选 C。"
           }
         ]
       ],
-      "answerVerified": true,
-      "answerSource": "answer-key",
-      "answerNote": "讲义参考答案 印104–105：第一节 位置规律与相邻比较 平移",
       "showAnalysisToggle": true,
       "defaultShowAnalysis": false,
-      "analysisSupplements": [
+      "answerVerified": true,
+      "answerSource": "shanganla",
+      "answerNote": "上岸啦图推命题思维（2027）· tuxingtuili2027-c1-p3 · 页面答案 C"
+    },
+    {
+      "id": "tuxing-c1-p3-b2-twin",
+      "type": "key-point",
+      "title": "破解出题者小心思：双胞胎题型",
+      "titleVariant": "section",
+      "showBullet": false,
+      "sections": [
         {
-          "id": "tuxing-c1-p3-q01-s1",
-          "insertAfterLine": 0,
-          "layout": "float-right",
-          "embeddedMedia": {
-            "src": "assets/e65f39db3caabe0f44873bcba2157361d16a81ed89c879d619dbb7e4fd6c310b.png",
-            "alt": "例1 平移：拆分与就近 · 讲义印5/笔记P2 解析图",
-            "maxWidth": "30rem"
+          "points": [
+            {
+              "label": "怎么加密",
+              "content": [
+                {
+                  "text": "前一道题里，圆和三角形很好区分。难度升级以后，出题者会把两个对象都画成一样的小黑块，让学生分不清“哪个黑块走到哪个位置”，这就是"
+                },
+                {
+                  "text": "双胞胎题型",
+                  "style": "concept-teal"
+                },
+                {
+                  "text": "。"
+                }
+              ]
+            },
+            {
+              "label": "怎么解密",
+              "content": [
+                {
+                  "text": "方法很固定：① 先"
+                },
+                {
+                  "text": "标记",
+                  "style": "concept-teal"
+                },
+                {
+                  "text": "，把第一幅图里的两个黑块分成 1 和 2；② 再做"
+                },
+                {
+                  "text": "就近假设",
+                  "style": "concept-teal"
+                },
+                {
+                  "text": "，按最近的合理移动去配对。"
+                }
+              ]
+            }
+          ],
+          "embeddedTable": {
+            "variant": "knowledge-expansion",
+            "imageMaxWidth": "92%",
+            "columns": [
+              "原来好区分",
+              "加密后会混"
+            ],
+            "columnWidths": [
+              "44%",
+              "56%"
+            ],
+            "centerColumns": [
+              0,
+              1
+            ],
+            "rows": [
+              [
+                [
+                  {
+                    "text": "",
+                    "media": {
+                      "src": "assets/2f05aad7cdb9efe4eff2c0da8107b9fc05aa57229bd5ea4db3f900acc7faf0e4.png",
+                      "alt": "圆和三角形容易区分的九宫格序列",
+                      "maxWidth": "92%"
+                    }
+                  }
+                ],
+                [
+                  {
+                    "text": "",
+                    "media": {
+                      "src": "assets/efcbb80ce2dc46a4322128d2cb5c92a5e99c3744052cee4e29743343696341cd.png",
+                      "alt": "两个相同黑块构成的双胞胎题型序列",
+                      "maxWidth": "92%"
+                    }
+                  }
+                ]
+              ],
+              [
+                [
+                  {
+                    "text": "两个对象长得不一样，圆看圆、三角形看三角形，"
+                  },
+                  {
+                    "text": "拆分对象",
+                    "style": "concept-teal"
+                  },
+                  {
+                    "text": "后路径比较清楚。"
+                  }
+                ],
+                [
+                  {
+                    "text": "两个对象都变成小黑块以后，表面上还是"
+                  },
+                  {
+                    "text": "位置规律",
+                    "style": "concept-orange"
+                  },
+                  {
+                    "text": "，真正的难点变成“先把谁和谁对应起来”。"
+                  }
+                ]
+              ]
+            ]
+          }
+        },
+        {
+          "embeddedTable": {
+            "variant": "knowledge-expansion",
+            "imageMaxWidth": "92%",
+            "columns": [
+              "标记后再看",
+              "关键提醒"
+            ],
+            "columnWidths": [
+              "58%",
+              "42%"
+            ],
+            "centerColumns": [
+              0
+            ],
+            "rows": [
+              [
+                [
+                  {
+                    "text": "",
+                    "media": {
+                      "src": "assets/9f14f36b8537ef4afb4d111e61b8134cc5a8ac67171dc92374cedb2963f14ecf.png",
+                      "alt": "双胞胎题型先给第一幅图标记1和2",
+                      "maxWidth": "92%"
+                    }
+                  }
+                ],
+                [
+                  {
+                    "text": "第一幅图先写 1、2，第二幅图再按"
+                  },
+                  {
+                    "text": "就近假设",
+                    "style": "concept-teal"
+                  },
+                  {
+                    "text": "配对。\n"
+                  },
+                  {
+                    "text": "注意",
+                    "style": "strong"
+                  },
+                  {
+                    "text": "：就近不是不动。在"
+                  },
+                  {
+                    "text": "位置规律",
+                    "style": "concept-orange"
+                  },
+                  {
+                    "text": "里，平移必须有移动过程，"
+                  },
+                  {
+                    "text": "零距离不成立",
+                    "style": "underline-wavy"
+                  },
+                  {
+                    "text": "。"
+                  }
+                ]
+              ],
+              [
+                [
+                  {
+                    "text": "如果把第二幅图右侧黑块也当成 2，它就没有动，所以这个假设要排除。它只能是 1，另一个黑块自然就是 2。"
+                  }
+                ],
+                [
+                  {
+                    "text": "本页要记住一句话：遇到一样的图案，先"
+                  },
+                  {
+                    "text": "标记",
+                    "style": "concept-teal"
+                  },
+                  {
+                    "text": "，再"
+                  },
+                  {
+                    "text": "就近假设",
+                    "style": "concept-teal"
+                  },
+                  {
+                    "text": "。\n最近距离可以少走，但不能不走。"
+                  }
+                ]
+              ]
+            ]
           }
         }
       ]
@@ -377,16 +1710,20 @@
     {
       "id": "tuxing-c1-p3-q02",
       "type": "example-reveal",
+      "title": "例2 双胞胎类型：标记、就近假设 · 讲义印5/笔记P2",
       "source": "【2022江苏】",
       "sourceBadgeVariant": "heading",
-      "title": "例2 平移：“双胞胎”题型 · 讲义印5/笔记P2",
       "isRealQuestion": true,
       "wrongNotebookEligible": false,
       "questionId": 2,
-      "stem": "从所给的四个选项中，选择最合适的一个填入问号处，使之呈现一定的规律性。",
+      "stem": [
+        {
+          "text": "从所给的四个选项中，选出最恰当的一项填入问号处，使之呈现一定的规律性。"
+        }
+      ],
       "stemMedia": {
-        "src": "assets/b0cd69f28c9c9bfeab4e8b8830837ec69b1c657c438a2a131bd889009e16c066.png",
-        "alt": "例2 平移：“双胞胎”题型 · 讲义印5/笔记P2 题干图",
+        "src": "assets/e95668857cf1727c1443df0e6e63ead35e70ce9e15390e5269dc9f3aaff6458c.png",
+        "alt": "例题2题图：两个相同黑球在九宫格中移动",
         "maxWidth": "44rem"
       },
       "options": [
@@ -394,36 +1731,36 @@
           "key": "A",
           "text": [],
           "media": {
-            "src": "assets/213443104fd977d13d3c2f048cbf9839b205f973dfc99526d85890d4120b059e.png",
-            "alt": "例2 平移：“双胞胎”题型 · 讲义印5/笔记P2 选项 A",
-            "maxWidth": "8.5rem"
+            "src": "assets/3b25ac18a1e9c9212a4b583f8e5fed8f1d679809d761e6b590574f1109d412b5.png",
+            "alt": "例题2选项A图形",
+            "maxWidth": "7rem"
           }
         },
         {
           "key": "B",
           "text": [],
           "media": {
-            "src": "assets/a5a27b0a1b45fb0bb3bc37cb4e54d2682294c627c5fcaf88f9cd866d5f8db30a.png",
-            "alt": "例2 平移：“双胞胎”题型 · 讲义印5/笔记P2 选项 B",
-            "maxWidth": "8.5rem"
+            "src": "assets/9f7b2c516be628578c0a2a1344e51a6fd15f80c63f50291f2aa082eb4310abb6.png",
+            "alt": "例题2选项B图形",
+            "maxWidth": "7rem"
           }
         },
         {
           "key": "C",
           "text": [],
           "media": {
-            "src": "assets/d8fb6f85a50c413c149c8b46d00cdd07677eceed98c865a3765c9901fc5061ea.png",
-            "alt": "例2 平移：“双胞胎”题型 · 讲义印5/笔记P2 选项 C",
-            "maxWidth": "8.5rem"
+            "src": "assets/302ef0d7d35591197d9af9a0c8928b4c75b12f7bc5e6176d0e28128f8cdfee26.png",
+            "alt": "例题2选项C图形",
+            "maxWidth": "7rem"
           }
         },
         {
           "key": "D",
           "text": [],
           "media": {
-            "src": "assets/7478f081209bff6017526015b621bed242d988ef76499ea573bb1ef3dbae665f.png",
-            "alt": "例2 平移：“双胞胎”题型 · 讲义印5/笔记P2 选项 D",
-            "maxWidth": "8.5rem"
+            "src": "assets/ab84497bcf89f9bf6493ddfbdf0377d0223151403360aefb8cc9156c9d4a49b3.png",
+            "alt": "例题2选项D图形",
+            "maxWidth": "7rem"
           }
         }
       ],
@@ -431,38 +1768,132 @@
       "analysis": [
         [
           {
-            "text": "【识别入口】",
+            "text": "【难度提示】",
             "style": "strong"
           },
           {
-            "text": "3×3 圆点阵，每幅都有两枚黑点，属于“双胞胎”题：两枚点各自走，不能当成一个整体。"
+            "text": "这道题是双胞胎类型，考场得分率只有四十多，第二题层级里已经属于难题。"
           }
         ],
         [
           {
-            "text": "【标记】",
+            "text": "【学习重点】",
             "style": "strong"
           },
           {
-            "text": "把两枚黑点分别标成 1、2，按就近原则逐幅对应；每幅只让其中一枚点移动，另一枚保持不动。"
+            "text": "还是两个问题：① "
+          },
+          {
+            "text": "如何识别考点",
+            "style": "concept-teal"
+          },
+          {
+            "text": "，② "
+          },
+          {
+            "text": "哪个方向运动",
+            "style": "concept-teal"
+          },
+          {
+            "text": "。"
           }
         ],
         [
           {
-            "text": "【规律】",
+            "text": "【定位】",
             "style": "strong"
           },
           {
-            "text": "两枚点沿外圈移动，一枚在上排/左列之间往返，另一枚沿外圈逐步收拢；前 5 幅两枚点始终分离（第 5 幅在左列上下两格），第 6 幅继续收拢至同一格（右下）才重合为一个黑点。"
+            "text": "题干每幅图都是两个黑球，个数一样、图案一样，所以优先按"
+          },
+          {
+            "text": "位置规律",
+            "style": "concept-orange"
+          },
+          {
+            "text": "中的平移处理。"
           }
         ],
         [
           {
-            "text": "【对照选项】",
+            "text": "【先标记】",
             "style": "strong"
           },
           {
-            "text": "B、D 仍是两枚分离的黑点，C 落在左上；只有 A 的右下单点符合“重合”的结果。"
+            "text": "两个黑球长得一样，不能直接凭感觉跟。先把第一幅图标成 1 和 2，再看第二幅图谁更可能是谁。"
+          }
+        ],
+        [
+          {
+            "text": "【不能不动】",
+            "style": "strong"
+          },
+          {
+            "text": "如果第二幅图左上角还是 1，就代表 1 号黑球没有移动。平移题里每个对象都要动，"
+          },
+          {
+            "text": "不能把就近理解成原地不动",
+            "style": "underline-wavy"
+          },
+          {
+            "text": "，所以左上角只能先看成 2。"
+          }
+        ],
+        [
+          {
+            "text": "【锁定2号】",
+            "style": "strong"
+          },
+          {
+            "text": "2 号黑球从第一幅右侧位置到第二幅左上角，按"
+          },
+          {
+            "text": "就近假设",
+            "style": "concept-teal"
+          },
+          {
+            "text": "是逆时针移动 3 格。后面连续验证，2 号每次都按这个规律走。"
+          }
+        ],
+        [
+          {
+            "text": "【看问号】",
+            "style": "strong"
+          },
+          {
+            "text": "问号处 2 号黑球应落在右下角。A、B 都有右下角黑球，C、D 先排除。"
+          }
+        ],
+        [
+          {
+            "text": "【再看1号】",
+            "style": "strong"
+          },
+          {
+            "text": "剩下的另一个黑球也要动，位置在左上和右下之间交替。问号处它会和 2 号黑球重叠到右下角，所以选 A。"
+          }
+        ],
+        [
+          {
+            "text": "【本题方法】",
+            "style": "strong"
+          },
+          {
+            "text": "遇到一样的图案，先"
+          },
+          {
+            "text": "标记",
+            "style": "concept-teal"
+          },
+          {
+            "text": "做区分，再用"
+          },
+          {
+            "text": "就近假设",
+            "style": "concept-teal"
+          },
+          {
+            "text": "看前两幅图。前两幅图想明白，后面就是验证。"
           }
         ],
         [
@@ -471,31 +1902,371 @@
             "style": "strong"
           },
           {
-            "text": "选 "
-          },
-          {
-            "text": "A",
-            "style": "highlight-green"
-          },
-          {
-            "text": "。"
+            "text": "选 A。"
           }
         ]
       ],
-      "answerVerified": true,
-      "answerSource": "answer-key",
-      "answerNote": "讲义参考答案 印104–105：第一节 位置规律与相邻比较 平移",
-      "showAnalysisToggle": true,
-      "defaultShowAnalysis": false,
       "analysisSupplements": [
         {
           "id": "tuxing-c1-p3-q02-s1",
-          "insertAfterLine": 0,
-          "layout": "float-right",
+          "insertAfterLine": 3,
+          "layout": "media-left",
+          "title": [
+            {
+              "text": "第一步：先做标记"
+            }
+          ],
           "embeddedMedia": {
-            "src": "assets/eb623bb0b1f0c42f8f68d29e590b969a6558c5064bfcf3555d7c68027f366275.png",
-            "alt": "例2 平移：“双胞胎”题型 · 讲义印5/笔记P2 解析图",
-            "maxWidth": "30rem"
+            "src": "assets/2e7e0be33b3f761a12c6052068fc7be56f69ee82070c09fe5e15f2edd79918af.png",
+            "alt": "例题2第一幅图给两个黑球标记1和2",
+            "maxWidth": "28rem"
+          },
+          "lines": [
+            [
+              {
+                "text": "标记不是为了增加信息量，而是先把两个长得一样的黑球区分开。"
+              }
+            ],
+            [
+              {
+                "text": "后面所有判断都围绕“第二幅图里的黑球分别对应 1 还是 2”。"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "tuxing-c1-p3-q02-s2",
+          "insertAfterLine": 5,
+          "layout": "media-left",
+          "title": [
+            {
+              "text": "第二步：锁定 2 号黑球"
+            }
+          ],
+          "embeddedMedia": {
+            "src": "assets/8a8555f75bd1aee93429f86e40b80eeab228c49a140724d4629756e552104b97.png",
+            "alt": "例题2标出第二幅图中2号黑球的位置",
+            "maxWidth": "28rem"
+          },
+          "lines": [
+            [
+              {
+                "text": "左上角如果看成 1，就等于 1 号没动，这个假设不成立。"
+              }
+            ],
+            [
+              {
+                "text": "因此左上角先看成 2，得到"
+              },
+              {
+                "text": "逆时针移动 3 格",
+                "style": "concept-teal"
+              },
+              {
+                "text": "，再用后续图验证。"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "tuxing-c1-p3-q02-s3",
+          "insertAfterLine": 8,
+          "layout": "media-left",
+          "title": [
+            {
+              "text": "最后复盘：1、2 同时落到 A"
+            }
+          ],
+          "embeddedMedia": {
+            "src": "assets/eb347cd2c8b71fa97088d603a9ebfffb5c0964e8faad8cad63b45da5f00ea4fc.png",
+            "alt": "例题2完整标记过程：2号逆时针移动3格，最终1号和2号重叠到A",
+            "maxWidth": "36rem"
+          },
+          "lines": [
+            [
+              {
+                "text": "2 号先锁定到右下角，A、B 保留，C、D 排除。"
+              }
+            ],
+            [
+              {
+                "text": "再看 1 号，它在左上和右下之间交替，问号处和 2 号重叠到右下角，所以落到 A。"
+              }
+            ]
+          ]
+        }
+      ],
+      "showAnalysisToggle": true,
+      "defaultShowAnalysis": false,
+      "answerVerified": true,
+      "answerSource": "shanganla",
+      "answerNote": "上岸啦图推命题思维（2027）· tuxingtuili2027-c1-p3 · 页面答案 A"
+    },
+    {
+      "id": "tuxing-c1-p3-b2-multiple",
+      "type": "key-point",
+      "title": "多胞胎题型：找方向、走到头",
+      "titleVariant": "section",
+      "showBullet": false,
+      "sections": [
+        {
+          "points": [
+            {
+              "label": "难度升级",
+              "content": [
+                {
+                  "text": "两个黑球可以靠"
+                },
+                {
+                  "text": "标记",
+                  "style": "concept-teal"
+                },
+                {
+                  "text": "和"
+                },
+                {
+                  "text": "就近假设",
+                  "style": "concept-teal"
+                },
+                {
+                  "text": "解决；如果黑块增加到四个，题目就从“双胞胎”升级到“多胞胎”。这时不能只盯单个黑块，要先做整体判断。"
+                }
+              ]
+            },
+            {
+              "label": "先抓两件事",
+              "content": [
+                {
+                  "text": "第一，看"
+                },
+                {
+                  "text": "方向怎么找",
+                  "style": "concept-teal"
+                },
+                {
+                  "text": "；第二，看"
+                },
+                {
+                  "text": "走到头后怎么处理",
+                  "style": "concept-teal"
+                },
+                {
+                  "text": "。这两件事想清楚，再进例题。"
+                }
+              ]
+            }
+          ],
+          "embeddedMedia": {
+            "src": "assets/20fcfd173dbca0f0d5714b9564f7e3d0767089d2ead003bcdb6be8ca7e83ffa4.png",
+            "alt": "多胞胎题型示意：多个相同黑块同时移动",
+            "maxWidth": "42rem"
+          }
+        },
+        {
+          "points": [
+            {
+              "label": "升级后怎么看",
+              "content": [
+                {
+                  "text": "多胞胎不是继续给每个黑块硬标号，而是先判断整体方向。图案变多以后，先看每一排、每一列的数量能不能对上，再处理走到头。"
+                }
+              ]
+            }
+          ],
+          "embeddedMedia": {
+            "src": "assets/a352dfe831f7a003e01bee7cba1926f615bf6e955e37d79acdab99f2026a78b5.png",
+            "alt": "多胞胎题型示意：黑块增加后要找方向和走到头",
+            "maxWidth": "28rem"
+          }
+        },
+        {
+          "embeddedTable": {
+            "variant": "knowledge-expansion",
+            "imageMaxWidth": "92%",
+            "columns": [
+              "找横向",
+              "找纵向"
+            ],
+            "columnWidths": [
+              "50%",
+              "50%"
+            ],
+            "centerColumns": [
+              0,
+              1
+            ],
+            "rows": [
+              [
+                [
+                  {
+                    "text": "",
+                    "media": {
+                      "src": "assets/8a8d5cb0d7ab78b59c60455a79626ab25ab1b7abb3e71c72934262b19370c2fe.png",
+                      "alt": "横向黑块数量相同则考虑横向运动",
+                      "maxWidth": "92%"
+                    }
+                  }
+                ],
+                [
+                  {
+                    "text": "",
+                    "media": {
+                      "src": "assets/6de8603a262eb8fea65eb42c98a5a1feda471762ff2ca79dacd57b08c1a70cf7.png",
+                      "alt": "纵向黑块数量相同则考虑纵向运动",
+                      "maxWidth": "92%"
+                    }
+                  }
+                ]
+              ],
+              [
+                [
+                  {
+                    "text": "如果"
+                  },
+                  {
+                    "text": "横向运动",
+                    "style": "concept-orange"
+                  },
+                  {
+                    "text": "成立，"
+                  },
+                  {
+                    "text": "每一排数量一致",
+                    "style": "concept-teal"
+                  },
+                  {
+                    "text": "；"
+                  },
+                  {
+                    "text": "对不上就不要硬看",
+                    "style": "underline-wavy"
+                  },
+                  {
+                    "text": "。"
+                  }
+                ],
+                [
+                  {
+                    "text": "如果"
+                  },
+                  {
+                    "text": "每一列数量稳定",
+                    "style": "concept-teal"
+                  },
+                  {
+                    "text": "，就优先看"
+                  },
+                  {
+                    "text": "纵向运动",
+                    "style": "concept-orange"
+                  },
+                  {
+                    "text": "。黑块太多时，可以反过来看少的白块，"
+                  },
+                  {
+                    "text": "谁少看谁",
+                    "style": "concept-teal"
+                  },
+                  {
+                    "text": "。"
+                  }
+                ]
+              ]
+            ]
+          }
+        },
+        {
+          "embeddedTable": {
+            "variant": "knowledge-expansion",
+            "imageMaxWidth": "92%",
+            "columns": [
+              "循环走",
+              "反弹走",
+              "下一排"
+            ],
+            "columnWidths": [
+              "33%",
+              "33%",
+              "34%"
+            ],
+            "centerColumns": [
+              0,
+              1,
+              2
+            ],
+            "rows": [
+              [
+                [
+                  {
+                    "text": "",
+                    "media": {
+                      "src": "assets/18ba7e711a07e0094421bd0f903b0008b75b197b33c34b5304c0e33b479e2d63.png",
+                      "alt": "走到头后回到开头的循环走示意",
+                      "maxWidth": "92%"
+                    }
+                  }
+                ],
+                [
+                  {
+                    "text": "",
+                    "media": {
+                      "src": "assets/7aa592f1f88e45473652f2634b069a374a3731ed7f1bd1f862b65d4ca9ca2c4c.png",
+                      "alt": "走到头后回到上一个位置的反弹走示意",
+                      "maxWidth": "92%"
+                    }
+                  }
+                ],
+                [
+                  {
+                    "text": "",
+                    "media": {
+                      "src": "assets/c03c95ace5729ca15afa53193095ded5cbcf21e8a1e6ae6216cf6e355ba7380b.png",
+                      "alt": "走到头后去下一排的示意",
+                      "maxWidth": "92%"
+                    }
+                  }
+                ]
+              ],
+              [
+                [
+                  {
+                    "text": "从左往右走到头，再回到开头继续走。这是当前最要优先掌握的"
+                  },
+                  {
+                    "text": "循环走",
+                    "style": "concept-lime"
+                  },
+                  {
+                    "text": "。"
+                  }
+                ],
+                [
+                  {
+                    "text": "反弹走",
+                    "style": "concept-lime"
+                  },
+                  {
+                    "text": "：走到头后折回来，像碰到墙一样回到上一个位置。"
+                  }
+                ],
+                [
+                  {
+                    "text": "下一排",
+                    "style": "concept-lime"
+                  },
+                  {
+                    "text": "：走到头后进入下一排。这属于"
+                  },
+                  {
+                    "text": "低频补充",
+                    "style": "underline-wavy"
+                  },
+                  {
+                    "text": "，先知道有这种可能即可。"
+                  }
+                ]
+              ]
+            ]
           }
         }
       ]
@@ -503,53 +2274,57 @@
     {
       "id": "tuxing-c1-p3-q03",
       "type": "example-reveal",
+      "title": "例3 找方向，走到头 · 讲义印6/笔记P3",
       "source": "【2023河北事业】",
       "sourceBadgeVariant": "heading",
-      "title": "例3 平移：找方向，走到头 · 讲义印6/笔记P3",
       "isRealQuestion": true,
       "wrongNotebookEligible": false,
       "questionId": 3,
-      "stem": "从所给的四个选项中，选择最合适的一个填入问号处，使之呈现一定的规律性。",
+      "stem": [
+        {
+          "text": "从所给四个选项中，选择最合适的一个填入问号处，使之呈现一定的规律性。"
+        }
+      ],
       "stemMedia": {
-        "src": "assets/bafa9e0a135e8ff7d67ba0aa4bdfa9cce079529fbdca6f7955b5b0ee0bbbcf2a.png",
-        "alt": "例3 平移：找方向，走到头 · 讲义印6/笔记P3 题干图",
-        "maxWidth": "44rem"
+        "src": "assets/95fe62e363a17b20eb8c6d123e727a55b5474088c3566488de7fce3b71bed682.png",
+        "alt": "例题3题图：两组图中多个黑块移动",
+        "maxWidth": "42rem"
       },
       "options": [
         {
           "key": "A",
           "text": [],
           "media": {
-            "src": "assets/2b88d1f8accd355397dee806832ec15cce66bca402bd071cf24bd589e2cd252d.png",
-            "alt": "例3 平移：找方向，走到头 · 讲义印6/笔记P3 选项 A",
-            "maxWidth": "8.5rem"
+            "src": "assets/be973f018edb9094fd88b858860e1e934d09f3783afce496ef1553892b38d710.png",
+            "alt": "例题3选项A图形",
+            "maxWidth": "7rem"
           }
         },
         {
           "key": "B",
           "text": [],
           "media": {
-            "src": "assets/9dcf890c3d32dff89f40c28e254d03ac0860d78a86266d49cd93dde0ecc5649d.png",
-            "alt": "例3 平移：找方向，走到头 · 讲义印6/笔记P3 选项 B",
-            "maxWidth": "8.5rem"
+            "src": "assets/61db014475c446fd86021e3e2bcaadea4f9137063603e2bff37c735ed47a42f0.png",
+            "alt": "例题3选项B图形",
+            "maxWidth": "7rem"
           }
         },
         {
           "key": "C",
           "text": [],
           "media": {
-            "src": "assets/1e802865ca3d4e2b5277452dd81076d0f82e2f7a73c954164265be935a586bc4.png",
-            "alt": "例3 平移：找方向，走到头 · 讲义印6/笔记P3 选项 C",
-            "maxWidth": "8.5rem"
+            "src": "assets/3e0c81e63a1804cfa59f310432e057c27f7ab067eb576775172cdb0bd14f06a5.png",
+            "alt": "例题3选项C图形",
+            "maxWidth": "7rem"
           }
         },
         {
           "key": "D",
           "text": [],
           "media": {
-            "src": "assets/542d335322483cb93e473493b3e8280a13f207007a189c0d80249839885f0154.png",
-            "alt": "例3 平移：找方向，走到头 · 讲义印6/笔记P3 选项 D",
-            "maxWidth": "8.5rem"
+            "src": "assets/8158823b7421f36bcd04e8ccd261f9754c5c26d5d862bb1aef103b19a8438c3d.png",
+            "alt": "例题3选项D图形",
+            "maxWidth": "7rem"
           }
         }
       ],
@@ -557,52 +2332,182 @@
       "analysis": [
         [
           {
-            "text": "【识别入口】",
+            "text": "【学习重点】",
             "style": "strong"
           },
           {
-            "text": "4×3 宫格，每列恰好一个黑块，黑块数量不变，优先看纵向平移。"
+            "text": "这道题仍然抓两个问题：① "
+          },
+          {
+            "text": "如何识别考点",
+            "style": "concept-teal"
+          },
+          {
+            "text": "，② "
+          },
+          {
+            "text": "哪个方向运动",
+            "style": "concept-teal"
+          },
+          {
+            "text": "。"
           }
         ],
         [
           {
-            "text": "【规律】",
+            "text": "【定位】",
             "style": "strong"
           },
           {
-            "text": "每一列的黑块在自己的列内纵向移动，方向延续上一幅；逐列跟踪，第 5 幅四列分别在第 "
+            "text": "题干里都是黑块，而且每幅图黑块数量都是 4 个，数量相等，所以优先进入"
           },
           {
-            "text": "3、1、2、2",
-            "style": "highlight-yellow"
+            "text": "位置规律",
+            "style": "concept-orange"
           },
           {
-            "text": " 行。"
+            "text": "。"
           }
         ],
         [
           {
-            "text": "【计数】",
+            "text": "【左组规则】",
             "style": "strong"
           },
           {
-            "text": "第 6 幅各列按同方向续接，四列黑块应落在第 1、3、3、1 行。"
+            "text": "左组四个黑块方向"
+          },
+          {
+            "text": "上下交替",
+            "style": "concept-teal"
+          },
+          {
+            "text": "：上、下、上、下。共同点是"
+          },
+          {
+            "text": "每次 1 步",
+            "style": "concept-lime"
+          },
+          {
+            "text": "，走到头后按"
+          },
+          {
+            "text": "循环走",
+            "style": "concept-lime"
+          },
+          {
+            "text": "处理。"
           }
         ],
         [
           {
-            "text": "【对照选项】",
+            "text": "【右组承接】",
             "style": "strong"
           },
           {
-            "text": "C 的四列黑块分别落在第 "
+            "text": "右组保留"
           },
           {
-            "text": "1、3、3、1",
-            "style": "highlight-yellow"
+            "text": "方向交替",
+            "style": "concept-teal"
           },
           {
-            "text": " 行，与逐列推演一致；A、B、D 都有列内位置不符。"
+            "text": "和"
+          },
+          {
+            "text": "每次 1 步",
+            "style": "concept-lime"
+          },
+          {
+            "text": "两个共性。"
+          }
+        ],
+        [
+          {
+            "text": "【先排除】",
+            "style": "strong"
+          },
+          {
+            "text": "先看圈出来的对应位置，B、D 和题干里的位置对不上，先排除，留下"
+          },
+          {
+            "text": "A、C",
+            "style": "concept-teal"
+          },
+          {
+            "text": "。"
+          }
+        ],
+        [
+          {
+            "text": "【再取舍】",
+            "style": "strong"
+          },
+          {
+            "text": "第二列比较 A、C，走到头后循环到最下面，锁定"
+          },
+          {
+            "text": "C",
+            "style": "concept-teal"
+          },
+          {
+            "text": "。"
+          }
+        ],
+        [
+          {
+            "text": "【老师总结】",
+            "style": "strong"
+          },
+          {
+            "text": "这题的关键不是记图，而是按顺序做三步：先"
+          },
+          {
+            "text": "找方向",
+            "style": "concept-teal"
+          },
+          {
+            "text": "，再看"
+          },
+          {
+            "text": "走到头怎么处理",
+            "style": "concept-lime"
+          },
+          {
+            "text": "，最后优先用"
+          },
+          {
+            "text": "循环走",
+            "style": "concept-lime"
+          },
+          {
+            "text": "验证选项。"
+          }
+        ],
+        [
+          {
+            "text": "多胞胎题先看"
+          },
+          {
+            "text": "行列数量",
+            "style": "concept-teal"
+          },
+          {
+            "text": "确定方向；走到头后先按"
+          },
+          {
+            "text": "循环到另一端",
+            "style": "concept-lime"
+          },
+          {
+            "text": "处理，因为"
+          },
+          {
+            "text": "循环走",
+            "style": "concept-lime"
+          },
+          {
+            "text": "是这类题里最常见、最优先看的走法。"
           }
         ],
         [
@@ -611,31 +2516,381 @@
             "style": "strong"
           },
           {
-            "text": "选 "
+            "text": "选 C。"
+          }
+        ]
+      ],
+      "analysisSupplements": [
+        {
+          "id": "tuxing-c1-p3-q03-s1",
+          "insertAfterLine": 2,
+          "layout": "media-left",
+          "title": [
+            {
+              "text": "横向先排除"
+            }
+          ],
+          "embeddedMedia": {
+            "src": "assets/4c0e0693d69e4c9baf9cdcd6aa1f4dd0b9a136ccf59529f5d8877f691da74c5a.png",
+            "alt": "例题3左组横向数量不一致，横向不成立",
+            "maxWidth": "20rem"
+          },
+          "lines": [
+            [
+              {
+                "text": "如果"
+              },
+              {
+                "text": "横向运动",
+                "style": "concept-orange"
+              },
+              {
+                "text": "，每一排黑块数量应保持一致。左组第一排是 "
+              },
+              {
+                "text": "2、1、1",
+                "style": "concept-teal"
+              },
+              {
+                "text": "，"
+              },
+              {
+                "text": "横向对不上",
+                "style": "underline-wavy"
+              },
+              {
+                "text": "，所以先排除横向。"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "tuxing-c1-p3-q03-s2",
+          "insertAfterLine": 2,
+          "layout": "media-left",
+          "title": [
+            {
+              "text": "纵向数量对上"
+            }
+          ],
+          "embeddedMedia": {
+            "src": "assets/4613beb81dd2fb2212835088470931c0768bb8856af6c479a31dbf4247a56198.png",
+            "alt": "例题3左组按列数量确定纵向运动",
+            "maxWidth": "20rem"
+          },
+          "lines": [
+            [
+              {
+                "text": "再看每一列，左组"
+              },
+              {
+                "text": "每列数量能对上",
+                "style": "concept-teal"
+              },
+              {
+                "text": "，方向先确定为"
+              },
+              {
+                "text": "纵向运动",
+                "style": "concept-orange"
+              },
+              {
+                "text": "。多胞胎题先看"
+              },
+              {
+                "text": "排/列数量",
+                "style": "concept-teal"
+              },
+              {
+                "text": "，比直接跟单个黑块更稳。"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "tuxing-c1-p3-q03-s3",
+          "insertAfterLine": 3,
+          "layout": "media-left",
+          "title": [
+            {
+              "text": "右组完整推理"
+            }
+          ],
+          "embeddedMedia": {
+            "src": "assets/8e42b14e0e09b38a77c88ad7f129532686991b2eabd767a8d08c7ddfb3da3d41.png",
+            "alt": "例题3右组承接左组纵向循环规律的完整过程",
+            "maxWidth": "20rem"
+          },
+          "lines": [
+            [
+              {
+                "text": "左右两边不必完全一样，抓住"
+              },
+              {
+                "text": "方向交替",
+                "style": "concept-teal"
+              },
+              {
+                "text": "和"
+              },
+              {
+                "text": "每次 1 步",
+                "style": "concept-lime"
+              },
+              {
+                "text": "即可。"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "tuxing-c1-p3-q03-s4",
+          "insertAfterLine": 4,
+          "layout": "media-left",
+          "title": [
+            {
+              "text": "先排除 B、D"
+            }
+          ],
+          "embeddedMedia": {
+            "src": "assets/87b835cd4f1a67df036e1942196cc0fe3ece691160795dddf0e56414342dbae7.png",
+            "alt": "例题3圈出对应位置对比，B和D位置对不上",
+            "maxWidth": "20rem"
+          },
+          "lines": [
+            [
+              {
+                "text": "先看"
+              },
+              {
+                "text": "圈出来的对应位置",
+                "style": "concept-orange"
+              },
+              {
+                "text": "：B、D 和题干推出来的位置"
+              },
+              {
+                "text": "没对上",
+                "style": "underline-wavy"
+              },
+              {
+                "text": "，所以先排除；A、C 先保留。"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "tuxing-c1-p3-q03-s5",
+          "insertAfterLine": 5,
+          "layout": "media-left",
+          "title": [
+            {
+              "text": "再从 A/C 选 C"
+            }
+          ],
+          "embeddedMedia": {
+            "src": "assets/66404d849611351bc941cfb957457a1ce09fb6cd6fc51115edf238de787c4bf3.png",
+            "alt": "例题3对比A和C，第二列黑块循环到最下面",
+            "maxWidth": "20rem"
+          },
+          "lines": [
+            [
+              {
+                "text": "排除 B、D 后，再看第二列。第二列应"
+              },
+              {
+                "text": "向上 1 步",
+                "style": "concept-lime"
+              },
+              {
+                "text": "，走到头后"
+              },
+              {
+                "text": "循环到最下面",
+                "style": "concept-lime"
+              },
+              {
+                "text": "，所以选"
+              },
+              {
+                "text": "C",
+                "style": "concept-teal"
+              },
+              {
+                "text": "。"
+              }
+            ]
+          ]
+        }
+      ],
+      "showAnalysisToggle": true,
+      "defaultShowAnalysis": false,
+      "answerVerified": true,
+      "answerSource": "shanganla",
+      "answerNote": "上岸啦图推命题思维（2027）· tuxingtuili2027-c1-p3 · 页面答案 C"
+    },
+    {
+      "id": "tuxing-c1-p3-b2-boundary",
+      "type": "tip",
+      "variant": "success",
+      "title": "九宫格学习提醒",
+      "content": [
+        [
+          {
+            "text": "九宫格这里不需要大量练题。掌握它的作用，是理解平移的基础概念：先识别是不是位置规律，再判断方向和步数。"
+          }
+        ],
+        [
+          {
+            "text": "后面真正高频的是 "
           },
           {
-            "text": "C",
-            "style": "highlight-green"
+            "text": "16 宫格、25 宫格、蜂窝类",
+            "style": "color-blue"
           },
           {
             "text": "。"
           }
         ]
-      ],
-      "answerVerified": true,
-      "answerSource": "answer-key",
-      "answerNote": "讲义参考答案 印104–105：第一节 位置规律与相邻比较 平移",
-      "showAnalysisToggle": true,
-      "defaultShowAnalysis": false,
-      "analysisSupplements": [
+      ]
+    },
+    {
+      "id": "tuxing-c1-p3-b3-sixteen-2027",
+      "type": "key-point",
+      "title": "16 宫格：格子变多，先想到内外",
+      "titleVariant": "section",
+      "showBullet": false,
+      "sections": [
         {
-          "id": "tuxing-c1-p3-q03-s1",
-          "insertAfterLine": 0,
-          "layout": "float-right",
+          "points": [
+            {
+              "label": "为什么升级",
+              "content": [
+                {
+                  "text": "前面做的主要是九宫格。格子变成 16 宫格以后，运动方向会更多，难度也会提高。九宫格常看横向、纵向，16 宫格多了一个更重要的想法："
+                },
+                {
+                  "text": "内外分开看",
+                  "style": "concept-teal"
+                },
+                {
+                  "text": "。"
+                }
+              ]
+            },
+            {
+              "label": "怎么理解",
+              "content": [
+                {
+                  "text": "16 宫格里，除了最外面一圈，剩下都叫内部。内部可以自己绕圈，外部也可以沿外圈走，所以不能只把整幅图当成一个普通九宫格。"
+                }
+              ]
+            }
+          ],
+          "embeddedTable": {
+            "variant": "knowledge-expansion",
+            "imageMaxWidth": "92%",
+            "columns": [
+              "从九宫格加密到 16 宫格",
+              "内外分开看"
+            ],
+            "columnWidths": [
+              "54%",
+              "46%"
+            ],
+            "centerColumns": [
+              0,
+              1
+            ],
+            "rows": [
+              [
+                [
+                  {
+                    "text": "",
+                    "media": {
+                      "src": "assets/189e53ac9b8673f8a9f7a08813b958c84fd402d0f6de88a50b9cbd9f8c069399.png",
+                      "alt": "九宫格加密到16宫格的对比示意",
+                      "maxWidth": "92%"
+                    }
+                  }
+                ],
+                [
+                  {
+                    "text": "",
+                    "media": {
+                      "src": "assets/fea667c5edd351d999abf32d89cf3f486c45d367abad743cf5aac26fec337916.png",
+                      "alt": "16宫格内外分开运动示意",
+                      "maxWidth": "92%"
+                    }
+                  }
+                ]
+              ],
+              [
+                [
+                  {
+                    "text": "同样是"
+                  },
+                  {
+                    "text": "位置规律",
+                    "style": "concept-orange"
+                  },
+                  {
+                    "text": "，16 个格子会给出题者更多加密空间。题面一出现 16 宫格，就要提高敏感度。"
+                  }
+                ],
+                [
+                  {
+                    "text": "内部和外部可以各走各的。做题时先看内部有没有稳定规律，再决定是否"
+                  },
+                  {
+                    "text": "内外分开看",
+                    "style": "concept-teal"
+                  },
+                  {
+                    "text": "。"
+                  }
+                ]
+              ]
+            ]
+          }
+        },
+        {
+          "points": [
+            {
+              "label": "先看什么",
+              "content": [
+                {
+                  "text": "先确认是不是"
+                },
+                {
+                  "text": "位置规律",
+                  "style": "concept-orange"
+                },
+                {
+                  "text": "：图案个数、图案种类能对上，或者有重合可能，就可以往平移想。"
+                }
+              ]
+            },
+            {
+              "label": "再看什么",
+              "content": [
+                {
+                  "text": "一旦确定是 16 宫格平移，第一步不要急着试上下左右，先观察"
+                },
+                {
+                  "text": "内部是否有规律",
+                  "style": "concept-teal"
+                },
+                {
+                  "text": "。内部稳定，优先内外分开；内部不稳定，再回到常规平移。"
+                }
+              ]
+            }
+          ],
           "embeddedMedia": {
-            "src": "assets/6d4e0ea5f4d3c29cddd6fe87de7ef53f021b6a1eb1367230519c26df63f202af.png",
-            "alt": "例3 平移：找方向，走到头 · 讲义印6/笔记P3 解析图",
-            "maxWidth": "30rem"
+            "src": "assets/42846f58b222855f85d9e7392e8b505041658cc07ae5eb36fa2678ecf96de753.png",
+            "alt": "16宫格加密后的题面示意",
+            "maxWidth": "40rem"
           }
         }
       ]
@@ -643,53 +2898,61 @@
     {
       "id": "tuxing-c1-p3-q04",
       "type": "example-reveal",
+      "title": "例4 内外分开 · 讲义印7/笔记P4",
       "source": "【2024联考事业】",
       "sourceBadgeVariant": "heading",
-      "title": "例4 16 宫格：内外分开 · 讲义印7/笔记P4",
       "isRealQuestion": true,
       "wrongNotebookEligible": false,
       "questionId": 4,
-      "stem": "从所给的四个选项中，选择最合适的一个填入问号处，使之呈现一定的规律性。",
+      "stem": [
+        {
+          "text": "从所给的四个选项中，选择最合适的一个填在问号处，使之呈现一定的规律性。"
+        }
+      ],
       "stemMedia": {
-        "src": "assets/d589220aec92df5cc2fd58013a2569fabdfb4c87c35db0aa92a24344dc722258.png",
-        "alt": "例4 16 宫格：内外分开 · 讲义印7/笔记P4 题干图",
-        "maxWidth": "44rem"
+        "src": "assets/39c9556e9e1a3b3815f087045a1bb9e2b924e38689e368838cbb9f7152b4d863.png",
+        "alt": "例题4题干图：16宫格中五角星和交叉图形移动",
+        "maxWidth": "48rem"
       },
       "options": [
         {
           "key": "A",
           "text": [],
           "media": {
-            "src": "assets/f85c9a2d391761369b63d537c6450f21a920dbb2ffd3de42e4dedaf9b2ba39c5.png",
-            "alt": "例4 16 宫格：内外分开 · 讲义印7/笔记P4 选项 A",
-            "maxWidth": "8.5rem"
+            "src": "assets/4796f706c3fca1f39fe0a3c21813f7e5ade9db24c06cb4c824b6d9b844e197d5.png",
+            "alt": "例题4选项A图形",
+            "maxWidth": "8.5rem",
+            "maxHeight": "9rem"
           }
         },
         {
           "key": "B",
           "text": [],
           "media": {
-            "src": "assets/70262511ff58a8afcfaf8bfd3f12f5b1cc95066a306f3e6fcfdd568c09d23fef.png",
-            "alt": "例4 16 宫格：内外分开 · 讲义印7/笔记P4 选项 B",
-            "maxWidth": "8.5rem"
+            "src": "assets/a46ba7a99b6a8d7e5f5bab79e13ced054a7ac1494aa0605bdad44db49d8d1455.png",
+            "alt": "例题4选项B图形",
+            "maxWidth": "8.5rem",
+            "maxHeight": "9rem"
           }
         },
         {
           "key": "C",
           "text": [],
           "media": {
-            "src": "assets/e7fea1de5becf1fc5d63794337280099c747472d7a24abf5ee39815cb7b6fd79.png",
-            "alt": "例4 16 宫格：内外分开 · 讲义印7/笔记P4 选项 C",
-            "maxWidth": "8.5rem"
+            "src": "assets/0902a83a906a85b2100fdfdfd7673d642458330ce43efa6a4713253a85e9eef8.png",
+            "alt": "例题4选项C图形",
+            "maxWidth": "8.5rem",
+            "maxHeight": "9rem"
           }
         },
         {
           "key": "D",
           "text": [],
           "media": {
-            "src": "assets/7a3d50fbeb1e69e649c40ca9cc1f852eb937634f29df469e275cc57c404086a3.png",
-            "alt": "例4 16 宫格：内外分开 · 讲义印7/笔记P4 选项 D",
-            "maxWidth": "8.5rem"
+            "src": "assets/c590dbd6ab83cd4d72f3f7347f9a31272f4561b03473076d5932d8d1fd7ac867.png",
+            "alt": "例题4选项D图形",
+            "maxWidth": "8.5rem",
+            "maxHeight": "9rem"
           }
         }
       ],
@@ -697,47 +2960,22 @@
       "analysis": [
         [
           {
-            "text": "【识别入口】",
+            "text": "【学习重点】",
             "style": "strong"
           },
           {
-            "text": "4×4 宫格，图形有 X 和四角星两类；先数个数：每幅都是 "
+            "text": "这道题仍然看两个问题：① "
           },
           {
-            "text": "2 个 X、5 个星",
-            "style": "highlight-yellow"
+            "text": "如何识别考点",
+            "style": "concept-teal"
           },
           {
-            "text": "，数量不变。"
-          }
-        ],
-        [
-          {
-            "text": "【拆分】",
-            "style": "strong"
+            "text": "；② "
           },
           {
-            "text": "按 16 宫格内外分开：4 个星在外圈，1 个星在内部；两枚 X 也在外圈。"
-          }
-        ],
-        [
-          {
-            "text": "【规律】",
-            "style": "strong"
-          },
-          {
-            "text": "外圈 4 个星整体顺时针每次走 "
-          },
-          {
-            "text": "2 格",
-            "style": "highlight-yellow"
-          },
-          {
-            "text": "；内部星在 (2,2) 与 (3,3) 之间交替；两枚 X 沿外圈逆时针每次走 "
-          },
-          {
-            "text": "1 格",
-            "style": "highlight-yellow"
+            "text": "哪个方向运动",
+            "style": "concept-teal"
           },
           {
             "text": "。"
@@ -745,20 +2983,135 @@
         ],
         [
           {
-            "text": "【推演】",
+            "text": "【定位】",
             "style": "strong"
           },
           {
-            "text": "第 5 幅 X 在左上、右下，再逆时针 1 格到左中、右中；外圈星顺时针 2 格后落在左上、上中、左中、右下；内部星到 (3,3)。"
+            "text": "题干中五角星个数能对上，交叉个数也能对上；图案和数量都有稳定性，所以先判定为"
+          },
+          {
+            "text": "位置规律",
+            "style": "concept-orange"
+          },
+          {
+            "text": "。"
           }
         ],
         [
           {
-            "text": "【对照选项】",
+            "text": "【想到16宫格】",
             "style": "strong"
           },
           {
-            "text": "C 的 X、外圈星、内部星位置全部吻合；A 的星位不对，B、D 的 X 已经偏离。"
+            "text": "背景是 16 宫格，格子数变多以后，优先联想到"
+          },
+          {
+            "text": "内外分开看",
+            "style": "concept-teal"
+          },
+          {
+            "text": "。但不能一想到内外就直接选，先要检验选项能不能排出答案。"
+          }
+        ],
+        [
+          {
+            "text": "【先看内部】",
+            "style": "strong"
+          },
+          {
+            "text": "题干内部都有五角星，说明内外思路可以成立；但四个选项内部都在右下角，单看内部"
+          },
+          {
+            "text": "不能排出唯一答案",
+            "style": "underline-wavy"
+          },
+          {
+            "text": "。"
+          }
+        ],
+        [
+          {
+            "text": "【改看外圈】",
+            "style": "strong"
+          },
+          {
+            "text": "内部排不了，就看外圈。外圈里五角星较多、交叉较少，考场上优先看"
+          },
+          {
+            "text": "更少的交叉",
+            "style": "concept-teal"
+          },
+          {
+            "text": "。"
+          }
+        ],
+        [
+          {
+            "text": "【交叉排除】",
+            "style": "strong"
+          },
+          {
+            "text": "先用"
+          },
+          {
+            "text": "外圈交叉",
+            "style": "concept-teal"
+          },
+          {
+            "text": "排除一组，再进入 "
+          },
+          {
+            "text": "A/C 取舍",
+            "style": "concept-lime"
+          },
+          {
+            "text": "。"
+          }
+        ],
+        [
+          {
+            "text": "【A/C取舍】",
+            "style": "strong"
+          },
+          {
+            "text": "A、C 的交叉位置都能过，接下来只看"
+          },
+          {
+            "text": "绿色五角星",
+            "style": "concept-teal"
+          },
+          {
+            "text": "。"
+          }
+        ],
+        [
+          {
+            "text": "【本题方法】",
+            "style": "strong"
+          },
+          {
+            "text": "16 宫格不是一上来硬试方向。先看"
+          },
+          {
+            "text": "内部是否有规律",
+            "style": "concept-teal"
+          },
+          {
+            "text": "；内部排不了，再看"
+          },
+          {
+            "text": "外圈更少、更特殊的对象",
+            "style": "concept-teal"
+          },
+          {
+            "text": "；最后用"
+          },
+          {
+            "text": "选项差异",
+            "style": "concept-lime"
+          },
+          {
+            "text": "快速取舍。"
           }
         ],
         [
@@ -771,57 +3124,328 @@
           },
           {
             "text": "C",
-            "style": "highlight-green"
+            "style": "concept-lime"
           },
           {
             "text": "。"
           }
         ]
       ],
-      "answerVerified": true,
-      "answerSource": "answer-key",
-      "answerNote": "讲义参考答案 印104–105：第一节 位置规律与相邻比较 平移",
-      "showAnalysisToggle": true,
-      "defaultShowAnalysis": false
-    },
-    {
-      "id": "tuxing-c1-p3-b10",
-      "type": "tip",
-      "variant": "summary",
-      "title": "本页总结",
-      "content": [
-        [
-          {
-            "text": "先找相同图案，再定方向、数步数；每一步都要能在相邻两幅之间对应上。"
-          }
-        ],
-        [
-          {
-            "text": "双胞胎题先分别标记；重合时只画一个，数量减少不等于规律断了。"
-          }
-        ],
-        [
-          {
-            "text": "九宫格/16 宫格先分内外圈；蜂窝、25 宫格先找隐藏外框。"
-          }
-        ]
-      ]
-    },
-    {
-      "id": "tuxing-c1-p3-b11",
-      "type": "cta-panel",
-      "title": "下一讲",
-      "content": [
-        [
-          {
-            "text": "下一讲专门处理 16 宫格：内部有规律就内外分开，内部无规律就回到常规平移。"
-          }
-        ]
-      ],
-      "actions": [
+      "analysisSupplements": [
         {
-          "label": "进入 1.4 16 宫格内外分开",
-          "targetPageId": "tuxing-c1-p4"
+          "id": "tuxing-c1-p3-q04-s1",
+          "insertAfterLine": 3,
+          "layout": "media-left",
+          "title": [
+            {
+              "text": "第一步：内部能想到，但不能直接定答案"
+            }
+          ],
+          "embeddedMedia": {
+            "src": "assets/daed21a56df40315b643fb2394081322a42186b6002eb7a985d112245e8337b0.png",
+            "alt": "例题4橙框标出16宫格内部区域",
+            "maxWidth": "34rem"
+          },
+          "lines": [
+            [
+              {
+                "text": "橙框标出内部：题干内部都有五角星，说明可以往"
+              },
+              {
+                "text": "内外分开看",
+                "style": "concept-teal"
+              },
+              {
+                "text": "。"
+              }
+            ],
+            [
+              {
+                "text": "但选项内部位置都一样，所以这一步只是确认思路，不能直接锁定答案。"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "tuxing-c1-p3-q04-s2",
+          "insertAfterLine": 5,
+          "layout": "media-left",
+          "title": [
+            {
+              "text": "第二步：用交叉先排除 B、D"
+            }
+          ],
+          "embeddedMedia": {
+            "src": "assets/257c8014a55ce0d04938f263054565c1921bf64493bd4e0a15c68a194b1c5489.png",
+            "alt": "例题4红框标出外圈交叉的运动轨迹",
+            "maxWidth": "34rem"
+          },
+          "lines": [
+            [
+              {
+                "text": "红框只看"
+              },
+              {
+                "text": "外圈交叉",
+                "style": "concept-teal"
+              },
+              {
+                "text": "：对象少，判断更省力。"
+              }
+            ],
+            [
+              {
+                "text": "交叉按"
+              },
+              {
+                "text": "逆时针 1 步",
+                "style": "concept-teal"
+              },
+              {
+                "text": "走，问号处 "
+              },
+              {
+                "text": "A、C 有对应交叉",
+                "style": "concept-lime"
+              },
+              {
+                "text": "，"
+              },
+              {
+                "text": "B、D 没有",
+                "style": "underline-wavy"
+              },
+              {
+                "text": "。"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "tuxing-c1-p3-q04-s3",
+          "insertAfterLine": 6,
+          "layout": "media-left",
+          "title": [
+            {
+              "text": "第三步：A/C 只看绿色五角星"
+            }
+          ],
+          "embeddedMedia": {
+            "src": "assets/8ac14bb74782dcb229d3a38fc63410e739e07ce81f67178cff2b4dfb5e1defae.png",
+            "alt": "例题4绿色框标出五角星相对距离并圈出C选项",
+            "maxWidth": "34rem"
+          },
+          "lines": [
+            [
+              {
+                "text": "A、C 的主要区别在"
+              },
+              {
+                "text": "绿色五角星",
+                "style": "concept-teal"
+              },
+              {
+                "text": "，不要孤立看它，要看它和旁边“两连星”的"
+              },
+              {
+                "text": "相对距离",
+                "style": "concept-teal"
+              },
+              {
+                "text": "。"
+              }
+            ],
+            [
+              {
+                "text": "题干中这个五角星一直离“两连星”较近，像跟在后面一样。"
+              },
+              {
+                "text": "C 保持这个相对距离",
+                "style": "concept-lime"
+              },
+              {
+                "text": "，A 的距离变大，所以选 C。"
+              }
+            ],
+            [
+              {
+                "text": "完整验证时，绿色五角星"
+              },
+              {
+                "text": "顺时针每次 2 步",
+                "style": "concept-teal"
+              },
+              {
+                "text": "，推到问号处也落在 "
+              },
+              {
+                "text": "C 的位置",
+                "style": "concept-lime"
+              },
+              {
+                "text": "。考场上先用相对距离取舍更快。"
+              }
+            ]
+          ]
+        }
+      ],
+      "showAnalysisToggle": true,
+      "defaultShowAnalysis": false,
+      "answerVerified": true,
+      "answerSource": "shanganla",
+      "answerNote": "上岸啦图推命题思维（2027）· tuxingtuili2027-c1-p3 · 页面答案 C"
+    },
+    {
+      "id": "tuxing-c1-p3-b4-sixteen-summary-2027",
+      "type": "key-point",
+      "title": "16 宫格本页总结",
+      "titleVariant": "section",
+      "showBullet": false,
+      "sections": [
+        {
+          "points": [
+            {
+              "label": "先判定",
+              "content": [
+                {
+                  "text": "拿到 16 宫格，先看图案个数能不能对上。个数稳定，才有机会往"
+                },
+                {
+                  "text": "位置规律",
+                  "style": "concept-orange"
+                },
+                {
+                  "text": "上想。"
+                }
+              ]
+            },
+            {
+              "label": "再看内部",
+              "content": [
+                {
+                  "text": "16 宫格最关键的是先过一遍"
+                },
+                {
+                  "text": "内部有没有稳定对象",
+                  "style": "concept-teal"
+                },
+                {
+                  "text": "，不要一上来就把整幅图混着试。"
+                }
+              ]
+            },
+            {
+              "label": "最后分流",
+              "content": [
+                {
+                  "text": "内部有规律，就优先"
+                },
+                {
+                  "text": "内外分开看",
+                  "style": "concept-teal"
+                },
+                {
+                  "text": "；内部没有规律，再回到常规平移。"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "embeddedTable": {
+            "variant": "knowledge-expansion",
+            "imageMaxWidth": "92%",
+            "columns": [
+              "内部无规律",
+              "内部有规律"
+            ],
+            "columnWidths": [
+              "50%",
+              "50%"
+            ],
+            "centerColumns": [
+              0,
+              1
+            ],
+            "rows": [
+              [
+                [
+                  {
+                    "text": "",
+                    "media": {
+                      "src": "assets/8ae06f363e5295cff2a4790befb4b8e2de8f1c9fbd9d30960638df5e0c661da0.png",
+                      "alt": "16宫格内部无规律时考虑常规平移",
+                      "maxWidth": "92%"
+                    }
+                  }
+                ],
+                [
+                  {
+                    "text": "",
+                    "media": {
+                      "src": "assets/f50081e59b135c73228a8b9881b1c72dbf8c55a82874d95e40b7b82df0028581.png",
+                      "alt": "16宫格内部有规律时考虑内外分开",
+                      "maxWidth": "92%"
+                    }
+                  }
+                ]
+              ],
+              [
+                [
+                  {
+                    "text": "内部没有稳定规律，就回到常规平移，重点看上下、左右这类直线方向。"
+                  }
+                ],
+                [
+                  {
+                    "text": "内部有稳定规律，就优先"
+                  },
+                  {
+                    "text": "内外分开看",
+                    "style": "concept-teal"
+                  },
+                  {
+                    "text": "，运动方向多是绕圈，顺时针、逆时针都要能验证。"
+                  }
+                ]
+              ]
+            ]
+          }
+        },
+        {
+          "points": [
+            {
+              "label": "考场提醒",
+              "content": [
+                {
+                  "text": "内部很少再叠加复杂重合。遇到 16 宫格，内部这一步要先过，别一上来就试上下左右。"
+                }
+              ]
+            },
+            {
+              "label": "后续变化",
+              "content": [
+                {
+                  "text": "后面会把小黑块、五角星换成端点、交点、框内小球，本质仍然是看"
+                },
+                {
+                  "text": "内部有没有稳定对象",
+                  "style": "concept-teal"
+                },
+                {
+                  "text": "。"
+                }
+              ]
+            },
+            {
+              "label": "一句话记",
+              "content": [
+                {
+                  "text": "16 宫格的敏感点就是“内外”。内部有规律看内外，内部无规律看常规平移。"
+                }
+              ]
+            }
+          ]
         }
       ]
     }

@@ -2,299 +2,935 @@
   "id": "tuxing-c1-p1",
   "nodeId": "tuxing-tuxing-c1-p1",
   "title": "1.1 题型入口：五类出题形式",
-  "subtitle": "第一讲 · 1.1 题型入口（讲义印1–3；笔记P1）",
   "accessLevel": "free",
   "accessible": true,
+  "subtitle": "先认题型，再决定观察角度",
   "intro": [
-    [
-      {
-        "text": "图推先认形式：一组图、两组图、九宫格、分组分类、空间类。形式决定你先看哪一段、规律往哪边代。"
-      }
-    ]
+    {
+      "text": "图推不要从零乱试。第一步先看出题形式，再决定从数量、关系、分组还是空间结构切入。"
+    }
   ],
   "sectionNav": {
-    "title": "本页导航",
+    "title": "本节导航",
     "items": [
       {
-        "id": "tuxing-c1-p1-nav-1",
-        "label": "一组图",
+        "id": "tuxingtuili2027-c1-p1-nav-1",
+        "label": "学习目标",
         "targetBlockId": "tuxing-c1-p1-b1"
       },
       {
-        "id": "tuxing-c1-p1-nav-2",
-        "label": "两组图",
+        "id": "tuxingtuili2027-c1-p1-nav-2",
+        "label": "五类题型",
         "targetBlockId": "tuxing-c1-p1-b3"
       },
       {
-        "id": "tuxing-c1-p1-nav-3",
-        "label": "五类形式",
-        "targetBlockId": "tuxing-c1-p1-b5"
-      },
-      {
-        "id": "tuxing-c1-p1-nav-4",
-        "label": "判形式",
-        "targetBlockId": "tuxing-c1-p1-b7"
-      },
-      {
-        "id": "tuxing-c1-p1-nav-5",
+        "id": "tuxingtuili2027-c1-p1-nav-3",
         "label": "本页总结",
-        "targetBlockId": "tuxing-c1-p1-b8"
+        "targetBlockId": "tuxing-c1-p1-b5"
       }
     ]
   },
   "blocks": [
     {
       "id": "tuxing-c1-p1-b1",
-      "type": "section-heading",
-      "title": "一、一组图：一条线走到底",
-      "subtitle": "1、2、3、4、5 连续看"
-    },
-    {
-      "id": "tuxing-c1-p1-b2",
-      "type": "prose",
-      "title": "一组图的长相",
-      "paragraphs": [
-        [
-          {
-            "text": "一组图把 5 幅左右的图排成一条线，规律在相邻两幅之间连续发生。优先看恒定、等差、周期。"
-          }
-        ]
-      ]
-    },
-    {
-      "id": "tuxing-c1-p1-b2b",
-      "type": "key-point",
-      "title": "一组图先看什么",
-      "revealVariant": "list",
-      "points": [
+      "type": "checklist",
+      "variant": "warning",
+      "title": "学习目标",
+      "items": [
         {
+          "id": "tuxing-c1-p1-p1-b1-i1",
+          "checked": true,
           "content": [
-            [
-              "位置：",
-              "strong"
-            ],
-            "方向是否固定、步数是否恒定/递增，走到头是循环还是反弹。"
+            {
+              "text": "内容按 "
+            },
+            {
+              "text": "基础模型 → 命题加密",
+              "style": "highlight"
+            },
+            {
+              "text": " 的顺序展开：先搭稳定入口，再处理真实题目的变化。"
+            }
           ]
         },
         {
+          "id": "tuxing-c1-p1-p1-b1-i2",
+          "checked": true,
           "content": [
-            [
-              "样式：",
-              "strong"
-            ],
-            "相邻两幅是否在做相加、相减、求同、求异或黑白运算。"
+            {
+              "text": "现阶段不要只盯正确率，重点抓 "
+            },
+            {
+              "text": "母题思路",
+              "style": "color-blue"
+            },
+            {
+              "text": " 和下次还能用上的 "
+            },
+            {
+              "text": "解题抓手",
+              "style": "highlight"
+            },
+            {
+              "text": "。"
+            }
           ]
         },
         {
+          "id": "tuxing-c1-p1-p1-b1-i3",
+          "checked": true,
           "content": [
-            [
-              "数量：",
-              "strong"
-            ],
-            "点、线、面、元素的个数是否成序列（恒定、等差、周期）。"
-          ]
-        },
-        {
-          "content": [
-            [
-              "口诀：",
-              "strong"
-            ],
-            "先看“谁和谁一样”，再看“哪里变了”，最后数“变了多少”。"
+            {
+              "text": "暂时不顺的题先标记。图推常常是一题带一类方法，后续同一思路会反复出现。"
+            }
           ]
         }
       ]
     },
     {
       "id": "tuxing-c1-p1-b3",
-      "type": "section-heading",
-      "title": "二、两组图：左边找规律，右边代入",
-      "subtitle": "左三幅定规则，右三幅套规则"
-    },
-    {
-      "id": "tuxing-c1-p1-b4",
-      "type": "key-point",
-      "title": "两组图的代入法",
-      "revealVariant": "list",
-      "points": [
-        {
-          "content": [
-            [
-              "先读左边：",
-              "strong"
-            ],
-            "左边三幅是完整示例，用它确定“图1和图2怎么得到图3”。"
-          ]
-        },
-        {
-          "content": [
-            [
-              "再套右边：",
-              "strong"
-            ],
-            "右边前两幅按同一规则运算，缺项就是结果。"
-          ]
-        },
-        {
-          "content": [
-            [
-              "注意位置对应：",
-              "strong"
-            ],
-            "左右两组的位置一一对应，不能把左边的第 1 幅配到右边的第 3 幅。"
-          ]
-        },
-        {
-          "content": [
-            [
-              "常见坑：",
-              "strong"
-            ],
-            "左边规律没看全就套右边；或者把“求同”看成“相加”。"
-          ]
-        }
-      ]
-    },
-    {
-      "id": "tuxing-c1-p1-b5",
       "type": "table",
-      "title": "五类出题形式",
+      "title": "五类出题形式总览",
+      "intro": [
+        [
+          {
+            "text": "先把常见题面分成五类："
+          },
+          {
+            "text": "题面长什么样",
+            "style": "highlight"
+          },
+          {
+            "text": "，第一眼就该换什么观察角度；常考考点用颜色标出，详细案例点“详情”展开。"
+          }
+        ]
+      ],
       "columns": [
-        "形式",
-        "怎么看",
-        "常见规律",
-        "易错点"
+        "题型",
+        "题面小图",
+        "第一观察角度",
+        "常考考点 / 命题偏好",
+        "详情"
+      ],
+      "columnWidths": [
+        "12%",
+        "19%",
+        "26%",
+        "31%",
+        "12%"
+      ],
+      "noWrapColumns": [
+        0,
+        4
+      ],
+      "centerColumns": [
+        1,
+        4
       ],
       "rows": [
         [
-          "一组图",
-          "5 幅左右连续看",
-          "位置（方向/步数）、样式（运算）、数量序列",
-          "把递增看成恒定"
+          [
+            {
+              "text": "一组图",
+              "style": "strong"
+            }
+          ],
+          [
+            {
+              "text": "",
+              "media": {
+                "src": "assets/00d575ecdf9f9cb46ab4d12ae7b984c93a10ac9fd499a90de44faa1d80cb7bb2.jpg",
+                "alt": "一组图示意",
+                "maxWidth": "50%"
+              }
+            }
+          ],
+          [
+            {
+              "text": "从左往右连续观察，先找共同特点。"
+            }
+          ],
+          [
+            {
+              "text": "常考："
+            },
+            {
+              "text": "等差",
+              "style": "concept-blue"
+            },
+            {
+              "text": "、"
+            },
+            {
+              "text": "恒定",
+              "style": "concept-green"
+            },
+            {
+              "text": "、"
+            },
+            {
+              "text": "周期",
+              "style": "concept-orange"
+            },
+            {
+              "text": "。不要一上来想复杂数列。"
+            }
+          ],
+          ""
         ],
         [
-          "两组图",
-          "左边三幅定规则，右边三幅套用",
-          "加减同异、黑白运算",
-          "左右位置错配"
+          [
+            {
+              "text": "两组图",
+              "style": "strong"
+            }
+          ],
+          [
+            {
+              "text": "",
+              "media": {
+                "src": "assets/e269ea21edc14bbb69310aa563fde1a32f7f36e4cf8034b99cdf09ba4b609f58.jpg",
+                "alt": "两组图示意",
+                "maxWidth": "50%"
+              }
+            }
+          ],
+          [
+            {
+              "text": "左边三幅定关系，右边把同样关系套过去。"
+            }
+          ],
+          [
+            {
+              "text": "常考："
+            },
+            {
+              "text": "等差",
+              "style": "concept-blue"
+            },
+            {
+              "text": "、"
+            },
+            {
+              "text": "恒定",
+              "style": "concept-green"
+            },
+            {
+              "text": "、"
+            },
+            {
+              "text": "运算",
+              "style": "concept-rose"
+            },
+            {
+              "text": "；运算能出，但通常不如九宫格自然。"
+            }
+          ],
+          ""
         ],
         [
-          "九宫格",
-          "先横看，横向不行再纵看",
-          "位置、样式、数量；纵向常是难题",
-          "只横看，不看纵向"
+          [
+            {
+              "text": "九宫格",
+              "style": "strong"
+            }
+          ],
+          [
+            {
+              "text": "",
+              "media": {
+                "src": "assets/cdb26f1214f9693f264090e3d4fe01a90882249147f6963bb7e79606a53c8dfa.jpg",
+                "alt": "九宫格示意",
+                "maxWidth": "50%"
+              }
+            }
+          ],
+          [
+            {
+              "text": "优先横向看每一排，横向不通再看纵向。"
+            }
+          ],
+          [
+            {
+              "text": "常考："
+            },
+            {
+              "text": "等差",
+              "style": "concept-blue"
+            },
+            {
+              "text": "、"
+            },
+            {
+              "text": "恒定",
+              "style": "concept-green"
+            },
+            {
+              "text": "、"
+            },
+            {
+              "text": "基础运算",
+              "style": "concept-rose"
+            },
+            {
+              "text": "、"
+            },
+            {
+              "text": "合计型运算",
+              "style": "concept-fuchsia"
+            },
+            {
+              "text": "；"
+            },
+            {
+              "text": "运算考的概率极大",
+              "style": "underline-wavy"
+            },
+            {
+              "text": "，要提高敏感度。"
+            },
+            {
+              "text": "米字型",
+              "style": "concept-purple"
+            },
+            {
+              "text": " 较少，但真考会给得很显眼。"
+            }
+          ],
+          ""
         ],
         [
-          "分组分类",
-          "六个图分两类，每类各自成规律",
-          "两种规律优先；标记/属性/数量",
-          "把“两类”做成“三组”"
+          [
+            {
+              "text": "分组分类",
+              "style": "strong"
+            }
+          ],
+          [
+            {
+              "text": "",
+              "media": {
+                "src": "assets/c3194b1c3f5d21e8325bf67568698383f988d6d0dbf5bbc0aef1b2d500dee499.jpg",
+                "alt": "分组分类示意",
+                "maxWidth": "50%"
+              }
+            }
+          ],
+          [
+            {
+              "text": "六幅图分两组，优先找两种规律。"
+            }
+          ],
+          [
+            {
+              "text": "常考："
+            },
+            {
+              "text": "两种规律",
+              "style": "concept-cyan"
+            },
+            {
+              "text": "、"
+            },
+            {
+              "text": "有特征 / 无特征",
+              "style": "concept-lime"
+            },
+            {
+              "text": "。后者多见于属性规律，数量规律里不要轻易这样分。"
+            }
+          ],
+          ""
         ],
         [
-          "空间类",
-          "六面体、四面体、三视图、截面、拼合",
-          "相对面/公共边/公共点、轮廓与线条",
-          "把立体题当平面位置题"
+          [
+            {
+              "text": "空间类",
+              "style": "strong"
+            }
+          ],
+          [
+            {
+              "text": "",
+              "media": {
+                "src": "assets/bfd168c775622b171ae5f02fac5e675fab0c2718315133f078e59e2c2dcb0445.jpg",
+                "alt": "空间类示意",
+                "maxWidth": "50%"
+              }
+            }
+          ],
+          [
+            {
+              "text": "先识别空间题型，再做空间想象。"
+            }
+          ],
+          [
+            {
+              "text": "常见："
+            },
+            {
+              "text": "六面体",
+              "style": "concept-amber"
+            },
+            {
+              "text": "、"
+            },
+            {
+              "text": "四面体",
+              "style": "concept-indigo"
+            },
+            {
+              "text": "、"
+            },
+            {
+              "text": "三视图",
+              "style": "concept-teal"
+            },
+            {
+              "text": "、"
+            },
+            {
+              "text": "截面",
+              "style": "concept-red"
+            },
+            {
+              "text": "、"
+            },
+            {
+              "text": "拼合",
+              "style": "concept-slate"
+            },
+            {
+              "text": "等；难点在理解，不在题型定位。"
+            }
+          ],
+          ""
         ]
-      ]
-    },
-    {
-      "id": "tuxing-c1-p1-b6",
-      "type": "key-point",
-      "title": "九宫格与分组分类的入口",
-      "revealVariant": "list",
-      "points": [
-        {
-          "content": [
-            [
-              "九宫格：",
-              "strong"
-            ],
-            "先用第一行/第一列找规律；横向不通立刻转纵向，纵向是难题的高频方向。"
+      ],
+      "expansionColumnIndex": 4,
+      "expandableRows": {
+        "0": {
+          "title": [
+            {
+              "text": "一组图案例：等差、恒定、周期",
+              "style": "strong"
+            }
+          ],
+          "revealLabel": "详情",
+          "hideLabel": "收起",
+          "sections": [
+            {
+              "label": "常考",
+              "title": [
+                {
+                  "text": "等差",
+                  "style": "concept-blue"
+                }
+              ],
+              "content": [
+                [
+                  {
+                    "text": "数量从左到右逐步增加或减少。先看是不是 1、2、3、4、5 这类稳定节奏。"
+                  }
+                ]
+              ],
+              "media": {
+                "src": "assets/b0afd61400e308bd55745ebd1e9327e811af71e9a2e2f97e03b9cf3cc130581f.jpg",
+                "alt": "一组图等差案例",
+                "maxWidth": "16rem"
+              }
+            },
+            {
+              "label": "常考",
+              "title": [
+                {
+                  "text": "恒定",
+                  "style": "concept-green"
+                }
+              ],
+              "content": [
+                [
+                  {
+                    "text": "每幅图保持同一个数量或同一个特征。看到一排都差不多，先验证恒定。"
+                  }
+                ]
+              ],
+              "media": {
+                "src": "assets/e70ff1cd219416bb06c620d03fbc86b779e7c656a47031499eb32dee05c93482.jpg",
+                "alt": "一组图恒定案例",
+                "maxWidth": "16rem"
+              }
+            },
+            {
+              "label": "常考",
+              "title": [
+                {
+                  "text": "周期",
+                  "style": "concept-orange"
+                }
+              ],
+              "content": [
+                [
+                  {
+                    "text": "数量或样式按 1、2、1、2 这类方式交替。不要把交替误判成复杂数列。"
+                  }
+                ]
+              ],
+              "media": {
+                "src": "assets/e2bfff6163e022d9086b17786d2e3cf1af9b5325008111471dac5fcaa1fb4bda.jpg",
+                "alt": "一组图周期案例",
+                "maxWidth": "16rem"
+              }
+            },
+            {
+              "label": "提醒",
+              "title": "先抓三类，不要想复杂",
+              "wide": true,
+              "content": [
+                [
+                  {
+                    "text": "一组图先把等差、恒定、周期抓稳，再处理后面的加密题。奇怪数列不要先想，避免把简单题做复杂。"
+                  }
+                ]
+              ]
+            }
           ]
         },
-        {
-          "content": [
-            [
-              "分组分类：",
-              "strong"
-            ],
-            "六个图分两类，优先找“两种规律”——每类各有一个共同特征，而不是六个图共用一条连续规律。"
+        "1": {
+          "title": [
+            {
+              "text": "两组图案例：左边定关系，右边照关系套",
+              "style": "strong"
+            }
+          ],
+          "revealLabel": "详情",
+          "hideLabel": "收起",
+          "sections": [
+            {
+              "label": "先找",
+              "title": "左边定关系，右边照着套",
+              "wide": true,
+              "content": [
+                [
+                  {
+                    "text": "右边不必和左边从同一个数字起步，只要关系一致即可。先把左边三幅图的关系说清楚，再迁移到右边。"
+                  }
+                ]
+              ]
+            },
+            {
+              "label": "常见",
+              "title": [
+                {
+                  "text": "等差",
+                  "style": "concept-blue"
+                }
+              ],
+              "content": [
+                [
+                  {
+                    "text": "左边是 1、2、3，右边可以从 5、6 开始，只要继续递增即可。"
+                  }
+                ]
+              ],
+              "media": {
+                "src": "assets/b8856fab284c3adbf29c2ed72d37b90dbc08c6c507e3c47b8d2f5b2b6a89932c.jpg",
+                "alt": "两组图等差案例",
+                "maxWidth": "16rem"
+              }
+            },
+            {
+              "label": "常见",
+              "title": [
+                {
+                  "text": "恒定",
+                  "style": "concept-green"
+                }
+              ],
+              "content": [
+                [
+                  {
+                    "text": "左边三幅都相等，右边也保持相等即可；数值不必和左边完全一样。"
+                  }
+                ]
+              ],
+              "media": {
+                "src": "assets/5a9fc297f6b4cb95581fe92e0606a9ce2c2824adfd760d148800ba86cdac01e7.jpg",
+                "alt": "两组图恒定案例",
+                "maxWidth": "16rem"
+              }
+            },
+            {
+              "label": "少量",
+              "title": [
+                {
+                  "text": "运算",
+                  "style": "concept-rose"
+                }
+              ],
+              "content": [
+                [
+                  {
+                    "text": "两组图也可能考相加关系。要会看，但不要一上来就过度敏感；九宫格更适合出运算。"
+                  }
+                ]
+              ],
+              "media": {
+                "src": "assets/32f8ff59231a29e8127918d8ac218fc2262ac753462972aba2278afba7f8cd9a.jpg",
+                "alt": "两组图运算案例",
+                "maxWidth": "16rem"
+              }
+            }
           ]
         },
-        {
-          "content": [
-            [
-              "分类题：",
-              "strong"
-            ],
-            "先看标记/属性/数量，再看图形间关系；选项是分组，不是单个图形。"
+        "2": {
+          "title": [
+            {
+              "text": "九宫格案例：前两排打样，第三排套用",
+              "style": "strong"
+            }
+          ],
+          "revealLabel": "详情",
+          "hideLabel": "收起",
+          "sections": [
+            {
+              "label": "先看",
+              "title": "先横向看，前两排给第三排打样",
+              "wide": true,
+              "content": [
+                [
+                  {
+                    "text": "把第一排、第二排当作给第三排的样板。"
+                  }
+                ],
+                [
+                  {
+                    "text": "第一排能看出规律就用第一排；第二排更清楚，就用第二排。"
+                  }
+                ]
+              ]
+            },
+            {
+              "label": "基础",
+              "title": [
+                {
+                  "text": "等差",
+                  "style": "concept-blue"
+                }
+              ],
+              "content": [
+                [
+                  {
+                    "text": "先扫每一排是否递增或递减。图中每排都是 1、2、3，第三排延续同一节奏。"
+                  }
+                ]
+              ],
+              "media": {
+                "src": "assets/1c221a10dfc91309bf1eadb148304a247aec3b056fdc3b29ee18c929e7bc7d6a.jpg",
+                "alt": "九宫格等差案例",
+                "maxWidth": "16rem"
+              }
+            },
+            {
+              "label": "基础",
+              "title": [
+                {
+                  "text": "恒定",
+                  "style": "concept-green"
+                }
+              ],
+              "content": [
+                [
+                  {
+                    "text": "再看每一排内部数量是否保持一致。图中第一排全是 1，第二排全是 2，第三排就补 3。"
+                  }
+                ]
+              ],
+              "media": {
+                "src": "assets/2cfd3cad621a41be73f70e19c7e8a2061dc60cd61ca70d22626d615bb398d71e.jpg",
+                "alt": "九宫格恒定案例",
+                "maxWidth": "16rem"
+              }
+            },
+            {
+              "label": "重点",
+              "title": [
+                {
+                  "text": "基础运算",
+                  "style": "concept-rose"
+                }
+              ],
+              "content": [
+                [
+                  {
+                    "text": "看一行里是否满足“左格 + 中格 = 右格”。"
+                  }
+                ],
+                [
+                  {
+                    "text": "九宫格考"
+                  },
+                  {
+                    "text": "运算",
+                    "style": "concept-rose"
+                  },
+                  {
+                    "text": "的"
+                  },
+                  {
+                    "text": "概率极大",
+                    "style": "underline-wavy"
+                  },
+                  {
+                    "text": "，看到九宫格要主动往运算上多看一眼。"
+                  }
+                ],
+                [
+                  {
+                    "text": "例如 5+1=6、2+3=5，第三排就是 3+1，问号补 4。"
+                  }
+                ]
+              ],
+              "media": {
+                "src": "assets/3d393ac2811889fd12df8b5eb4aaf8ca9a011017bcf90ddb3a744b13f5e2d4e6.jpg",
+                "alt": "九宫格基础运算案例",
+                "maxWidth": "16rem"
+              }
+            },
+            {
+              "label": "升级",
+              "title": [
+                {
+                  "text": "合计型运算",
+                  "style": "concept-fuchsia"
+                }
+              ],
+              "content": [
+                [
+                  {
+                    "text": "不再用前两格推出第三格，而是把每一行三个图合在一起看。"
+                  }
+                ],
+                [
+                  {
+                    "text": "前两行都合计为 8，第三行已有 2+2，问号就补 4。"
+                  }
+                ]
+              ],
+              "media": {
+                "src": "assets/ecd90e9f47c3ed670889bad5f0efef9c2e589cbd8165483e33e506d5291ae4ff.jpg",
+                "alt": "九宫格合计型运算案例",
+                "maxWidth": "16rem"
+              }
+            },
+            {
+              "label": "再看",
+              "title": "横向不通再换方向",
+              "wide": true,
+              "content": [
+                [
+                  {
+                    "text": "横向看不通，再看纵向。"
+                  }
+                ],
+                [
+                  {
+                    "text": "米字型",
+                    "style": "concept-purple"
+                  },
+                  {
+                    "text": " 出现较少，但真考会给得很明显，不需要每题都硬想。"
+                  }
+                ]
+              ]
+            }
+          ]
+        },
+        "3": {
+          "title": [
+            {
+              "text": "分组分类案例：优先两种规律，谨慎有无特征",
+              "style": "strong"
+            }
+          ],
+          "revealLabel": "详情",
+          "hideLabel": "收起",
+          "sections": [
+            {
+              "label": "优先",
+              "title": [
+                {
+                  "text": "两种规律",
+                  "style": "concept-cyan"
+                }
+              ],
+              "wide": true,
+              "content": [
+                [
+                  {
+                    "text": "先想这六幅图能不能按两条清楚的规律分成两组。比如 ①③④ 都是一个点，②⑤⑥ 都是两个点。"
+                  }
+                ],
+                [
+                  {
+                    "text": "这是分组分类里更优先的思路：每一组都有自己的明确规则。"
+                  }
+                ]
+              ],
+              "media": {
+                "src": "assets/98873c9dbc53adc252893daf0f53ba1362038ad614cc14f339db0ec7133d7af4.jpg",
+                "alt": "分组分类两种规律案例",
+                "maxWidth": "38rem"
+              }
+            },
+            {
+              "label": "谨慎",
+              "title": [
+                {
+                  "text": "有特征 / 无特征",
+                  "style": "concept-lime"
+                }
+              ],
+              "wide": true,
+              "content": [
+                [
+                  {
+                    "text": "第二种是按有没有某个属性来分。图中 ②⑤⑥ 都有曲线，①③④ 没有曲线。"
+                  }
+                ],
+                [
+                  {
+                    "text": "这类分法更多出现在属性规律里，严谨度比“两种规律”低；数量规律里不要轻易套。"
+                  }
+                ]
+              ],
+              "media": {
+                "src": "assets/f7ed1a8663ca41ebaee7359fc344e8360d58fa53412804f55d204352bb045601.jpg",
+                "alt": "分组分类有曲线无曲线案例",
+                "maxWidth": "38rem"
+              }
+            }
+          ]
+        },
+        "4": {
+          "title": [
+            {
+              "text": "空间类案例：题型容易认，方法要跟上",
+              "style": "strong"
+            }
+          ],
+          "revealLabel": "详情",
+          "hideLabel": "收起",
+          "sections": [
+            {
+              "label": "先定",
+              "title": "题型容易认，方法要跟上",
+              "wide": true,
+              "content": [
+                [
+                  {
+                    "text": "空间类的题面通常很好认，真正要训练的是展开图怎么折、从哪个方向看、截面怎么切、碎块怎么拼。"
+                  }
+                ]
+              ]
+            },
+            {
+              "label": "展开",
+              "title": [
+                {
+                  "text": "六面体 / 四面体",
+                  "style": "concept-amber"
+                }
+              ],
+              "content": [
+                [
+                  {
+                    "text": "先看展开图和立体选项，对相对面、公共边、折叠后的相邻关系保持敏感。"
+                  }
+                ]
+              ],
+              "media": {
+                "src": "assets/27d6c856ecb51e9a8dd00c554d6736705fa5e8e11a28b765f249fc4d931b0cc3.jpg",
+                "alt": "空间类展开与立体选项示意",
+                "maxWidth": "16rem"
+              }
+            },
+            {
+              "label": "观察",
+              "title": [
+                {
+                  "text": "三视图 / 截面",
+                  "style": "concept-teal"
+                }
+              ],
+              "content": [
+                [
+                  {
+                    "text": "三视图看观察方向，截面看切法。先定问题类型，再选对应的空间想象方式。"
+                  }
+                ]
+              ],
+              "media": {
+                "src": "assets/d977a9ab78d50a476aa57cda6f97ab74fb5996368a9304ca55d70f7fe63965f6.jpg",
+                "alt": "空间类三视图和截面示意",
+                "maxWidth": "16rem"
+              }
+            },
+            {
+              "label": "拼合",
+              "title": [
+                {
+                  "text": "平面拼合 / 立体拼合",
+                  "style": "concept-slate"
+                }
+              ],
+              "content": [
+                [
+                  {
+                    "text": "拼合题看结构和特殊块，先找能固定位置的部分，再处理剩余块。"
+                  }
+                ]
+              ],
+              "media": {
+                "src": "assets/192cac594e57cd75c46def1e263b3a0e1aa2d6e93c84091f5b51ac6d904eba43.jpg",
+                "alt": "空间类拼合示意",
+                "maxWidth": "16rem"
+              }
+            }
           ]
         }
-      ]
+      }
     },
     {
-      "id": "tuxing-c1-p1-b7",
-      "type": "flow",
-      "title": "看到题面先判形式",
-      "steps": [
-        {
-          "title": "数图",
-          "description": "一组 5 幅左右、两组各 3 幅、九宫格 9 幅、分组 6 幅、空间类带立体图。"
-        },
-        {
-          "title": "定方向",
-          "description": "一组图看连续；两组图看左边；九宫格先横后纵；分组看两类。"
-        },
-        {
-          "title": "选大类",
-          "description": "相同图案→位置；部分相同→样式/标记；完全不同→属性/数量。"
-        },
-        {
-          "title": "验选项",
-          "description": "把规律代回缺项，逐一排除。"
-        }
-      ]
-    },
-    {
-      "id": "tuxing-c1-p1-b8",
-      "type": "tip",
-      "variant": "summary",
+      "id": "tuxing-c1-p1-b5",
+      "type": "callout",
+      "variant": "success",
       "title": "本页总结",
       "content": [
         [
           {
-            "text": "一组图看连续，两组图看左边，九宫格先横后纵，分组分类找“两种规律”。"
+            "text": "题型不是答案，但能减少试错：先认题型，再决定第一轮优先试什么。"
           }
         ],
         [
           {
-            "text": "形式决定先看哪一段；先判形式，再谈规律。"
-          }
-        ],
-        [
+            "text": "后续内容会重点用到两条偏好："
+          },
           {
-            "text": "空间类单独处理，不要混进平面位置题。"
+            "text": "平移、相邻比较一般不出分组分类",
+            "style": "color-rose"
+          },
+          {
+            "text": "；九宫格要对 "
+          },
+          {
+            "text": "运算",
+            "style": "color-green"
+          },
+          {
+            "text": " 提高敏感度。"
           }
         ]
-      ]
-    },
-    {
-      "id": "tuxing-c1-p1-b9",
-      "type": "cta-panel",
-      "title": "下一讲",
-      "content": [
-        [
-          {
-            "text": "认完形式，下一讲进入 3+3 判定树：有一样图案走位置/样式/标记，没一样图案走属性/数量/图形关系。"
-          }
-        ]
-      ],
-      "actions": [
-        {
-          "label": "进入 1.2 3+3 与位置定位",
-          "targetPageId": "tuxing-c1-p2"
-        }
       ]
     }
   ]

@@ -2,208 +2,749 @@
   "id": "tuxing-c4-p4",
   "nodeId": "tuxing-tuxing-c4-p4",
   "title": "4.4 笔画：特征、奇点与去外框",
-  "subtitle": "第四讲 · 4.4 笔画（讲义印51–55；笔记P38–41）",
   "accessLevel": "free",
   "accessible": true,
-  "intro": [
-    [
-      {
-        "text": "本页建立笔画的判定：先认日/田/五角星/圆相交等特征，再去外框、数奇点；端点也是奇点。"
-      }
-    ]
-  ],
+  "subtitle": "第四讲 · 4.4 笔画（讲义印51–55；笔记P38–41）",
   "sectionNav": {
-    "title": "本页导航",
+    "title": "本节导航",
     "items": [
       {
-        "id": "tuxing-c4-p4-nav-1",
-        "label": "笔画判定",
-        "targetBlockId": "tuxing-c4-p4-b2"
+        "id": "tuxingtuili2027-c4-p4-nav-1",
+        "label": "笔画入口",
+        "targetBlockId": "tuxing-c4-p4-c4-p4-b1"
       },
       {
-        "id": "tuxing-c4-p4-nav-2",
+        "id": "tuxingtuili2027-c4-p4-nav-2",
+        "label": "作图小心思",
+        "targetBlockId": "tuxing-c4-p4-c4-p4-b2"
+      },
+      {
+        "id": "tuxingtuili2027-c4-p4-nav-3",
+        "label": "判断笔画数",
+        "targetBlockId": "tuxing-c4-p4-c4-p4-b3"
+      },
+      {
+        "id": "tuxingtuili2027-c4-p4-nav-4",
         "label": "去外框",
-        "targetBlockId": "tuxing-c4-p4-b3"
+        "targetBlockId": "tuxing-c4-p4-c4-p4-b4"
       },
       {
-        "id": "tuxing-c4-p4-nav-3",
-        "label": "速查",
-        "targetBlockId": "tuxing-c4-p4-b4"
-      },
-      {
-        "id": "tuxing-c4-p4-nav-4",
-        "label": "例1",
+        "id": "tuxingtuili2027-c4-p4-nav-6",
+        "label": "例1 五角星、日、田",
         "targetBlockId": "tuxing-c4-p4-q01"
       },
       {
-        "id": "tuxing-c4-p4-nav-5",
-        "label": "例4",
+        "id": "tuxingtuili2027-c4-p4-nav-7",
+        "label": "例2 面特征、去外框",
+        "targetBlockId": "tuxing-c4-p4-q02"
+      },
+      {
+        "id": "tuxingtuili2027-c4-p4-nav-8",
+        "label": "例3 多端点",
+        "targetBlockId": "tuxing-c4-p4-q03"
+      },
+      {
+        "id": "tuxingtuili2027-c4-p4-nav-9",
+        "label": "例4 生活化、三笔画",
         "targetBlockId": "tuxing-c4-p4-q04"
       },
       {
-        "id": "tuxing-c4-p4-nav-6",
+        "id": "tuxingtuili2027-c4-p4-nav-10",
+        "label": "笔画串讲",
+        "targetBlockId": "tuxing-c4-p4-c4-p4-b10"
+      },
+      {
+        "id": "tuxingtuili2027-c4-p4-nav-11",
         "label": "本页总结",
-        "targetBlockId": "tuxing-c4-p4-b9"
+        "targetBlockId": "tuxing-c4-p4-c4-p4-b11"
       }
     ]
   },
   "blocks": [
     {
-      "id": "tuxing-c4-p4-b1",
-      "type": "section-heading",
-      "title": "一、笔画：先认特征，再数奇点",
-      "subtitle": "日/田/五角星/圆相交 → 多端点/面特征"
-    },
-    {
-      "id": "tuxing-c4-p4-b2",
+      "id": "tuxing-c4-p4-c4-p4-b1",
       "type": "key-point",
-      "title": "笔画的判定",
-      "revealVariant": "list",
-      "points": [
+      "title": "笔画入口：先识别，再计数",
+      "titleVariant": "section",
+      "revealVariant": "subtle",
+      "showBullet": false,
+      "sectionsLayout": "stack",
+      "sections": [
         {
-          "content": [
+          "layout": "media-right",
+          "mediaVerticalAlign": "center",
+          "embeddedMedia": {
+            "src": "assets/1edfeb0b21f4bc7e14739d91880c202782c0cdc68f97dc5c17495dd75cf5089c.png",
+            "alt": "笔画概念示意：点可以重复走，线段不能重复走",
+            "maxWidth": "24rem"
+          },
+          "points": [
             {
-              "text": "一笔画：",
-              "style": "strong"
+              "label": "概念",
+              "labelTone": "info",
+              "content": [
+                {
+                  "text": "笔画",
+                  "style": "concept-red"
+                },
+                {
+                  "text": "：在不重复走线段的情况下，能够几笔画成。"
+                }
+              ]
             },
             {
-              "text": "线条连通，且奇点数为 0 或 2。"
-            }
-          ]
-        },
-        {
-          "content": [
-            {
-              "text": "奇点：",
-              "style": "strong"
+              "label": "关键限制",
+              "labelTone": "warning",
+              "content": [
+                {
+                  "text": "点可以重复走",
+                  "style": "highlight-yellow"
+                },
+                {
+                  "text": "，但 "
+                },
+                {
+                  "text": "线段不能重复走",
+                  "style": "highlight-yellow"
+                },
+                {
+                  "text": "。所以真正不能重复的是“走过的线段”，不是经过的交点。"
+                }
+              ]
             },
             {
-              "text": "以该点为中心，发出奇数条线；端点也是奇点。"
-            }
-          ]
-        },
-        {
-          "content": [
-            {
-              "text": "多笔画：",
-              "style": "strong"
-            },
-            {
-              "text": "笔画数=奇点数/2；不连通的部分要相加。"
-            }
-          ]
-        },
-        {
-          "content": [
-            {
-              "text": "去外框：",
-              "style": "strong"
-            },
-            {
-              "text": "外框不影响笔画数；先去最外面的框，再看剩下的。"
+              "label": "本节顺序",
+              "labelTone": "success",
+              "content": [
+                {
+                  "text": "先解决“"
+                },
+                {
+                  "text": "为什么想到笔画",
+                  "style": "highlight-yellow"
+                },
+                {
+                  "text": "”，再解决“"
+                },
+                {
+                  "text": "怎么数笔画",
+                  "style": "highlight-yellow"
+                },
+                {
+                  "text": "”。看到题时不要直接报答案，先从图形特征定位考点。"
+                }
+              ]
             }
           ]
         }
       ]
     },
     {
-      "id": "tuxing-c4-p4-b3",
+      "id": "tuxing-c4-p4-c4-p4-b2",
       "type": "key-point",
-      "title": "去外框的四个规则",
-      "revealVariant": "list",
-      "points": [
+      "title": "笔画作图“小心思”：从直白到加密",
+      "titleVariant": "section",
+      "revealVariant": "subtle",
+      "showBullet": false,
+      "sectionsLayout": "grid-2",
+      "sections": [
         {
-          "content": [
+          "layout": "media-top",
+          "tone": "info",
+          "embeddedMedia": {
+            "src": "assets/df524efbde918075b2d9434a86c32254498c14dab66de025d5db8fc19be699c4.png",
+            "alt": "加密前的简单笔画图形：竖线、十字、圆、五角星和折线",
+            "maxWidth": "26rem"
+          },
+          "points": [
             {
-              "text": "外框：",
-              "style": "strong"
-            },
-            {
-              "text": "从一个点出发回到原点，路径不唯一，不影响笔画。"
+              "label": "加密前",
+              "labelTone": "info",
+              "labelAlign": "center",
+              "contentAlign": "left",
+              "content": [
+                {
+                  "text": "竖线、十字、圆、五角星、折线本身很直白，一眼就容易想到笔画；真题通常不会只画成这样。"
+                }
+              ]
             }
           ]
         },
         {
-          "content": [
+          "layout": "media-top",
+          "tone": "warning",
+          "embeddedMedia": {
+            "src": "assets/2dbddc1dff5da4ce029264ba57d035706db565d27d3f04350cf9f984f28168a7.png",
+            "alt": "加外框后的笔画形态示意：日、田、圆相交、五角星以及多端点",
+            "maxWidth": "26rem"
+          },
+          "points": [
             {
-              "text": "优先去最外面的框：",
-              "style": "strong"
-            },
-            {
-              "text": "去掉后图形更清晰。"
+              "label": "加外框",
+              "labelTone": "warning",
+              "labelAlign": "center",
+              "contentAlign": "left",
+              "content": [
+                {
+                  "text": "加外框后，常见形态变成 "
+                },
+                {
+                  "text": "日、田、五角星、圆相交",
+                  "style": "concept-red"
+                },
+                {
+                  "text": " 等；外框的作用是让图形复杂，看题时要意识到它可能是在“加密”。"
+                }
+              ]
             }
           ]
         },
         {
-          "content": [
+          "layout": "media-top",
+          "tone": "accent",
+          "embeddedMedia": {
+            "src": "assets/46d9cc3d8f226e837a90f278ab2c8f051aa3077d9b7720da15d7504e5bb70842.png",
+            "alt": "加外框数量示意：继续叠加外框后图形变复杂，但笔画数不变",
+            "maxWidth": "26rem"
+          },
+          "points": [
             {
-              "text": "去完后没有图案：",
-              "style": "strong"
-            },
-            {
-              "text": "还是一笔画。"
+              "label": "加外框数量",
+              "labelTone": "accent",
+              "labelAlign": "center",
+              "contentAlign": "left",
+              "content": [
+                {
+                  "text": "外框数量可以继续增加；"
+                },
+                {
+                  "text": "外框不影响笔画数",
+                  "style": "concept-red"
+                },
+                {
+                  "text": "，只是让图形更复杂。看不清时，可以尝试 "
+                },
+                {
+                  "text": "去外框",
+                  "style": "concept-orange"
+                },
+                {
+                  "text": " 再判断。"
+                }
+              ]
             }
           ]
         },
         {
-          "content": [
+          "layout": "media-top",
+          "tone": "success",
+          "embeddedMedia": {
+            "src": "assets/436130fdc2193d3f3cb9ce0e652ecf04b923b70edabcd0bda9415b65c0f514df.png",
+            "alt": "同色化后的笔画新趋势：多端点和面特征更像普通真题图",
+            "maxWidth": "26rem"
+          },
+          "points": [
             {
-              "text": "不连通的外框：",
-              "style": "strong"
-            },
-            {
-              "text": "不能去，算独立的一笔。"
+              "label": "同色化",
+              "labelTone": "success",
+              "labelAlign": "center",
+              "contentAlign": "left",
+              "content": [
+                {
+                  "text": "把辅助颜色去掉后，更像普通题目。新趋势常从 "
+                },
+                {
+                  "text": "多端点、面特征",
+                  "style": "concept-orange"
+                },
+                {
+                  "text": " 引到笔画：先提高敏感度，再用分类是否稳定来验证。"
+                }
+              ]
             }
           ]
         }
       ]
     },
     {
-      "id": "tuxing-c4-p4-b4",
-      "type": "table",
-      "title": "笔画速查",
-      "columns": [
-        "特征",
-        "做法",
-        "注意"
-      ],
-      "rows": [
-        [
-          "日/田/五角星/圆相交",
-          "去外框、数奇点",
-          "旧版高频特征"
-        ],
-        [
-          "多端点",
-          "数奇点",
-          "端点也是奇点"
-        ],
-        [
-          "面特征明显",
-          "先笔试面，再笔画",
-          "面→笔画→点"
-        ],
-        [
-          "生活化图形",
-          "先开闭，再笔画",
-          "开闭不行转笔画"
-        ]
+      "id": "tuxing-c4-p4-c4-p4-b2a",
+      "type": "key-point",
+      "title": "笔画定位总览：先识别特征，再进入计数",
+      "titleVariant": "section",
+      "revealVariant": "subtle",
+      "showBullet": false,
+      "sectionsLayout": "stack",
+      "sections": [
+        {
+          "layout": "media-right",
+          "mediaVerticalAlign": "center",
+          "embeddedMedia": {
+            "src": "assets/e31e72ecec056e99be981f1793ea48a95ed8b0e56b738aaa0db4262d8babf80e.png",
+            "alt": "笔画定位示例题图：日、田、五角星、圆形相交与多端点趋势",
+            "maxWidth": "30rem"
+          },
+          "points": [
+            {
+              "label": "出题习惯",
+              "labelTone": "info",
+              "content": [
+                {
+                  "text": "旧题常用 "
+                },
+                {
+                  "text": "日、田、五角星、圆形相交",
+                  "style": "concept-red"
+                },
+                {
+                  "text": "；新题更常借 "
+                },
+                {
+                  "text": "多端点、面特征",
+                  "style": "concept-orange"
+                },
+                {
+                  "text": " 提醒笔画。"
+                }
+              ]
+            },
+            {
+              "label": "面特征",
+              "labelTone": "warning",
+              "content": [
+                {
+                  "text": "第一眼像数面时，先看面数量是否稳定；如果面数太多、变化不顺，就转到 "
+                },
+                {
+                  "text": "笔画",
+                  "style": "concept-red"
+                },
+                {
+                  "text": "，不要只停在面。"
+                }
+              ]
+            },
+            {
+              "label": "基础落点",
+              "labelTone": "success",
+              "content": [
+                {
+                  "text": "定位到笔画后，基础考法先识别 "
+                },
+                {
+                  "text": "一笔画、两笔画",
+                  "style": "concept-red"
+                },
+                {
+                  "text": "；"
+                },
+                {
+                  "text": "三笔画",
+                  "style": "highlight-yellow"
+                },
+                {
+                  "text": " 近年也会出现，但重点先抓前两类。之后再进入奇点或去外框的计数方法。"
+                }
+              ]
+            }
+          ]
+        }
       ]
     },
     {
-      "id": "tuxing-c4-p4-q01",
+      "id": "tuxing-c4-p4-c4-p4-b3",
+      "type": "key-point",
+      "title": "怎么判断笔画数：先看奇点，再判断几笔",
+      "titleVariant": "section",
+      "revealVariant": "subtle",
+      "showBullet": false,
+      "sectionsLayout": "grid-2",
+      "sections": [
+        {
+          "layout": "media-top",
+          "mediaPlacement": "after-first-label",
+          "tone": "success",
+          "embeddedMedia": {
+            "src": "assets/8de5d929de1f5dff8a2c7601a282303569b93530cbaf65fb4ae5202212abf848.png",
+            "alt": "一笔画判断示意：两条线、三条线和曲线交点的奇点示例",
+            "maxWidth": "20rem"
+          },
+          "points": [
+            {
+              "label": "一笔画条件",
+              "labelTone": "success",
+              "labelAlign": "center",
+              "contentAlign": "left",
+              "content": [
+                {
+                  "text": "先看两件事：① "
+                },
+                {
+                  "text": "线条之间连通",
+                  "style": "concept-green"
+                },
+                {
+                  "text": "；② "
+                },
+                {
+                  "text": "奇点数量为 0 或 2",
+                  "style": "concept-red"
+                },
+                {
+                  "text": "。两个条件都满足，才是一笔画。"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "layout": "media-top",
+          "tone": "danger",
+          "points": [
+            {
+              "label": "奇点口径",
+              "labelTone": "danger",
+              "labelAlign": "center",
+              "contentAlign": "left",
+              "content": [
+                {
+                  "text": "以一个点为中心，发射出 "
+                },
+                {
+                  "text": "奇数条线",
+                  "style": "concept-red"
+                },
+                {
+                  "text": " 就是奇点；"
+                },
+                {
+                  "text": "端点也是奇点",
+                  "style": "underline-wavy"
+                },
+                {
+                  "text": "，因为端点只发出 1 条线。"
+                }
+              ]
+            }
+          ],
+          "mediaPlacement": "after-first-label",
+          "embeddedMedia": {
+            "src": "assets/f7dfbd875bc0df17b3e83869cd36d6d566090537d169ccecbb3e68a26a729bfd.png",
+            "alt": "端点也是奇点示意：红点标出需要计数的端点",
+            "maxWidth": "20rem"
+          }
+        },
+        {
+          "layout": "media-top",
+          "mediaPlacement": "after-first-point",
+          "tone": "info",
+          "embeddedMedia": {
+            "src": "assets/359e5ff04709145af870aa5232987a700fd9bd554f07b394712f1a1b4f04ef6f.png",
+            "alt": "奇点三图练习：红点标出需要计数的奇点",
+            "maxWidth": "20rem"
+          },
+          "points": [
+            {
+              "label": "三图练习",
+              "labelTone": "info",
+              "labelAlign": "center",
+              "contentAlign": "left",
+              "content": [
+                {
+                  "text": "逐点看“发出几条线”：第一图都是偶数条，奇点为 "
+                },
+                {
+                  "text": "0",
+                  "style": "concept-red"
+                },
+                {
+                  "text": "；第二图 4 个 T 字口是奇点；第三图只有 2 个奇点。"
+                }
+              ]
+            },
+            {
+              "label": "回扣",
+              "labelTone": "success",
+              "labelAlign": "center",
+              "contentAlign": "left",
+              "content": [
+                {
+                  "text": "奇点为 "
+                },
+                {
+                  "text": "0 或 2",
+                  "style": "concept-red"
+                },
+                {
+                  "text": " 都是一笔画；0 个奇点不是 0 笔，而是闭合路线的一笔画。"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "layout": "media-top",
+          "mediaPlacement": "after-first-point",
+          "tone": "warning",
+          "embeddedMedia": {
+            "src": "assets/049c7178009ccbd82ed1ba80f5a12e59e20e70287e63eca4bca221854459f0f6.png",
+            "alt": "多笔画三图练习：用于判断奇点数和不连通相加",
+            "maxWidth": "20rem"
+          },
+          "points": [
+            {
+              "label": "多笔画公式",
+              "labelTone": "warning",
+              "labelAlign": "center",
+              "contentAlign": "left",
+              "content": [
+                {
+                  "text": "连通图形用 "
+                },
+                {
+                  "text": "笔画数 = 奇点数 / 2",
+                  "style": "concept-red"
+                },
+                {
+                  "text": "；奇点数一定是偶数，数出奇数通常说明漏数了。"
+                }
+              ]
+            },
+            {
+              "label": "不连通相加",
+              "labelTone": "info",
+              "labelAlign": "center",
+              "contentAlign": "left",
+              "content": [
+                {
+                  "text": "几个部分没有连在一起，就分别算笔画数后 "
+                },
+                {
+                  "text": "相加",
+                  "style": "highlight-yellow"
+                },
+                {
+                  "text": "。"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tuxing-c4-p4-c4-p4-b4",
+      "type": "key-point",
+      "title": "巧“去外框”：外框不影响笔画数",
+      "titleVariant": "section",
+      "revealVariant": "subtle",
+      "showBullet": false,
+      "sectionsLayout": "grid-2",
+      "sections": [
+        {
+          "layout": "media-top",
+          "mediaPlacement": "after-first-label",
+          "tone": "info",
+          "embeddedMedia": {
+            "src": "assets/06d6b7652c46fffbd5eac83f19f3837b960cbff37abb9e2d55f5bad4d3715135.png",
+            "alt": "去外框基础示意：外框增加不改变笔画数",
+            "maxWidth": "30rem"
+          },
+          "points": [
+            {
+              "label": "外框口径",
+              "labelTone": "info",
+              "labelAlign": "center",
+              "contentAlign": "left",
+              "content": [
+                {
+                  "text": "从一个点出发，绕一圈回到 "
+                },
+                {
+                  "text": "原点",
+                  "style": "concept-red"
+                },
+                {
+                  "text": "，而且路径不唯一，就可以先当外框看。外框只是把原图变复杂，通常不改变笔画数。"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "layout": "media-top",
+          "mediaPlacement": "after-first-label",
+          "tone": "warning",
+          "embeddedMedia": {
+            "src": "assets/83e723c250c2fdc444449e603f315f4c980494d49283ab063ae6e94196b9f0dc.png",
+            "alt": "去外框过程示意：红点为回到原点，绿点提示继续看剩余图形",
+            "maxWidth": "22rem",
+            "caption": [
+              {
+                "text": "红点提示回到原点；绿点提示去掉外框后继续看剩余图形。"
+              }
+            ]
+          },
+          "points": [
+            {
+              "label": "怎么去",
+              "labelTone": "warning",
+              "labelAlign": "center",
+              "contentAlign": "left",
+              "content": [
+                {
+                  "text": "先 "
+                },
+                {
+                  "text": "优先去最外面的框",
+                  "style": "concept-red"
+                },
+                {
+                  "text": "，再 "
+                },
+                {
+                  "text": "去剩下的",
+                  "style": "concept-red"
+                },
+                {
+                  "text": "；不是为了“删干净”，而是让剩余图形更清楚。"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "layout": "media-top",
+          "mediaPlacement": "after-first-label",
+          "tone": "success",
+          "embeddedMedia": {
+            "src": "assets/06fd4c301f0bf6bfaa06d2bed925e7032cc1290b01c74f100552f6b01e37bd46.png",
+            "alt": "去外框特殊情况示意：去完无图或只剩一条线仍按一笔画处理",
+            "maxWidth": "17rem",
+            "imageLabels": [
+              [
+                {
+                  "text": "没有图案",
+                  "style": "underline-wavy"
+                }
+              ],
+              [
+                {
+                  "text": "一条线",
+                  "style": "highlight-green"
+                }
+              ]
+            ]
+          },
+          "points": [
+            {
+              "label": "特殊情况",
+              "labelTone": "success",
+              "labelAlign": "center",
+              "contentAlign": "left",
+              "content": [
+                {
+                  "text": "去完后 "
+                },
+                {
+                  "text": "没有图案",
+                  "style": "underline-wavy"
+                },
+                {
+                  "text": "，仍按一笔画处理，"
+                },
+                {
+                  "text": "不是 0 笔",
+                  "style": "highlight-yellow"
+                },
+                {
+                  "text": "；只剩一条线时，也直接按一笔画看。"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "layout": "media-top",
+          "mediaPlacement": "after-first-label",
+          "tone": "danger",
+          "embeddedMedia": {
+            "src": "assets/eaa20e29006c4a6b4a000c8bbb4808bca0c32744acb81499658384f37d82460d.png",
+            "alt": "不能去的外框示意：没有连在一起的外框要按独立一笔计算",
+            "maxWidth": "12rem"
+          },
+          "points": [
+            {
+              "label": "不能去",
+              "labelTone": "danger",
+              "labelAlign": "center",
+              "contentAlign": "left",
+              "content": [
+                {
+                  "text": "没有连在一起的外框不能当整体去掉，要算 "
+                },
+                {
+                  "text": "独立的一笔",
+                  "style": "concept-red"
+                },
+                {
+                  "text": "。"
+                }
+              ]
+            },
+            {
+              "label": "判断口令",
+              "labelTone": "warning",
+              "labelAlign": "center",
+              "contentAlign": "left",
+              "content": [
+                {
+                  "text": "去不去，核心看 "
+                },
+                {
+                  "text": "连不连",
+                  "style": "highlight-yellow"
+                },
+                {
+                  "text": "：连在一起可尝试去；分开的就分开算。"
+                }
+              ]
+            },
+            {
+              "label": "两种方法互补",
+              "labelTone": "info",
+              "labelAlign": "center",
+              "contentAlign": "left",
+              "content": [
+                {
+                  "text": "去外框快时用去外框；外框不好找时改数奇点。"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
       "type": "example-reveal",
-      "source": "【2025浙江事业】",
       "sourceBadgeVariant": "heading",
-      "title": "例1 五角星/日/田 · 讲义印53/笔记P39",
       "isRealQuestion": true,
       "wrongNotebookEligible": false,
+      "stem": [
+        {
+          "text": "把下面的六个图形分为两类，使每一类图形都有各自的共同特征或规律，分类正确的一项是。"
+        }
+      ],
+      "showAnalysisToggle": true,
+      "defaultShowAnalysis": false,
+      "id": "tuxing-c4-p4-q01",
       "questionId": 1,
-      "stem": "把下面的六个图形分为两类，使每一类图形都有各自的共同特征或规律，分类正确的一项是：",
+      "title": "例1 五角星、日、田 · 讲义印53/笔记P39",
+      "source": "【2025浙江事业】",
+      "answer": "C",
       "stemMedia": {
-        "src": "assets/9d7af0826b3ca402f68ac588dd161aa816feea86087c26665832753e345b4aa9.png",
-        "alt": "例1 五角星/日/田 题干图",
-        "maxWidth": "min(44rem, 100%)"
+        "src": "assets/a68adf37c81f355873ee1a6a2a874c2b08ef9a97643c47409789baeb94b10913.png",
+        "alt": "例1题干六图：五角星、日、田、圆相交等笔画旧特征",
+        "maxWidth": "38rem"
       },
       "options": [
         {
@@ -239,35 +780,25 @@
           ]
         }
       ],
-      "answer": "C",
       "analysis": [
         [
           {
-            "text": "【识别入口】",
+            "text": "【识别考点】",
             "style": "strong"
           },
           {
-            "text": "六幅图都有日、田、五角星、圆相交等“老特征”，先考虑笔画；用去外框或数奇点。"
-          }
-        ],
-        [
-          {
-            "text": "【规律】",
-            "style": "strong"
+            "text": "先问两个问题：为什么想到笔画、怎么数笔画。题干六幅图没有统一图案，不能只盯着五角星这一个微观特征，要先走宏观入口："
           },
           {
-            "text": "①六边形内交叉、⑤矩形内斜线、⑥圆环都是"
+            "text": "对称性",
+            "style": "concept-orange"
           },
           {
-            "text": "两笔画",
-            "style": "highlight-yellow"
+            "text": "不好稳定分两类，再转到 "
           },
           {
-            "text": "；②三角形、③梯形、④五角星都是"
-          },
-          {
-            "text": "一笔画",
-            "style": "highlight-yellow"
+            "text": "数量",
+            "style": "concept-blue"
           },
           {
             "text": "。"
@@ -275,50 +806,90 @@
         ],
         [
           {
-            "text": "【对照选项】",
+            "text": "【不要硬数面】",
             "style": "strong"
           },
           {
-            "text": "C 分组①⑤⑥/②③④，符合两笔画/一笔画。"
+            "text": "进入数量后，容易先想到相同面；但相同面要同时满足形状和大小对应。本题只像形状，大小对不上，尤其第⑥图不稳，所以不走 "
+          },
+          {
+            "text": "相同面",
+            "style": "concept-red"
+          },
+          {
+            "text": "。"
           }
         ],
         [
           {
-            "text": "【答案】",
+            "text": "【落到笔画】",
             "style": "strong"
           },
           {
-            "text": "选 "
+            "text": "继续看数量细化，题中有 "
           },
           {
-            "text": "C",
-            "style": "highlight-green"
+            "text": "五角星、日、田、圆相交",
+            "style": "concept-red"
           },
           {
-            "text": "。"
+            "text": " 这些旧特征，说明应转向 "
+          },
+          {
+            "text": "笔画",
+            "style": "concept-red"
+          },
+          {
+            "text": "；这里是“宏观排除后，再用微观特征定位”，不是一看到五角星就直接押笔画。"
+          }
+        ],
+        [
+          {
+            "text": "【验证分类】",
+            "style": "strong"
+          },
+          {
+            "text": "数法有两条：去外框时，连在一起的外框可以去掉；第⑥图两个圆不连在一起，要分开算。也可数奇点，用“奇点数÷2”复核，得到①⑤⑥为 2 笔，②③④为 1 笔，答案选 C。"
           }
         ]
       ],
+      "analysisSupplements": [
+        {
+          "id": "tuxing-c4-p4-q01-s1",
+          "insertAfterLine": 0,
+          "layout": "float-right",
+          "embeddedMedia": {
+            "src": "assets/a3ac529915e3899635d0ab476ba3ffab4353c1d029cdb8f8cce4c5a2c5e535e6.png",
+            "alt": "例1解析图：标出各图笔画数",
+            "maxWidth": "30rem"
+          }
+        }
+      ],
       "answerVerified": true,
-      "answerSource": "answer-key",
-      "answerNote": "讲义参考答案 印104–105：第五节 数量规律 笔画",
-      "showAnalysisToggle": true,
-      "defaultShowAnalysis": false
+      "answerSource": "shanganla",
+      "answerNote": "上岸啦图推命题思维（2027）· tuxingtuili2027-c4-p4 · 页面答案 C"
     },
     {
-      "id": "tuxing-c4-p4-q02",
       "type": "example-reveal",
-      "source": "【2026陕西事业】",
       "sourceBadgeVariant": "heading",
-      "title": "例2 面特征、去外框 · 讲义印54/笔记P40",
       "isRealQuestion": true,
       "wrongNotebookEligible": false,
+      "stem": [
+        {
+          "text": "把下面的六个图形分为两类，使每一类图形都有各自的共同特征或规律，分类正确的一项是。"
+        }
+      ],
+      "showAnalysisToggle": true,
+      "defaultShowAnalysis": false,
+      "id": "tuxing-c4-p4-q02",
       "questionId": 2,
-      "stem": "把下面的六个图形分为两类，使每一类图形都有各自的共同特征或规律，分类正确的一项是：",
+      "title": "例2 面特征、去外框 · 讲义印54/笔记P40",
+      "source": "【2026陕西事业】",
+      "answer": "B",
       "stemMedia": {
-        "src": "assets/f9a9e84fd38527af7aac62c83b6aa53e0e3912576cdd85955b6a0c4608d5576c.png",
-        "alt": "例2 面特征、去外框 题干图",
-        "maxWidth": "min(44rem, 100%)"
+        "src": "assets/209d7fd7fc39aa17784ed1b0f868798a558833b6f434860618b1eb9d810706bf.png",
+        "alt": "例2题干六图：外框与内部线条形成面特征",
+        "maxWidth": "38rem"
       },
       "options": [
         {
@@ -354,86 +925,123 @@
           ]
         }
       ],
-      "answer": "B",
       "analysis": [
         [
           {
-            "text": "【识别入口】",
+            "text": "【识别考点】",
             "style": "strong"
           },
           {
-            "text": "方形外框加内部乱线，面数量差距大、无明显对称→去外框后数奇点。"
+            "text": "定位是本题重点。六幅图没有统一图案，先走宏观入口："
+          },
+          {
+            "text": "对称性",
+            "style": "concept-orange"
+          },
+          {
+            "text": "不稳，再进入 "
+          },
+          {
+            "text": "数量",
+            "style": "concept-blue"
+          },
+          {
+            "text": "。第一眼像正方形里分割出很多面，可以先想 "
+          },
+          {
+            "text": "面",
+            "style": "concept-blue"
+          },
+          {
+            "text": "，但第①②图面数差距大，分类不好稳定，面这一路先停下。"
           }
         ],
         [
           {
-            "text": "【规律】",
+            "text": "【转向笔画】",
             "style": "strong"
           },
           {
-            "text": "①、②、⑤去外框后仍有"
+            "text": "这类“看着像面、数面不稳”的图，正是 "
           },
           {
-            "text": "2 个奇点",
-            "style": "highlight-yellow"
+            "text": "面特征",
+            "style": "concept-blue"
           },
           {
-            "text": "→两笔画；③、④、⑥去外框后"
+            "text": " 引出 "
           },
           {
-            "text": "0 个奇点",
-            "style": "highlight-yellow"
+            "text": "笔画",
+            "style": "concept-red"
           },
           {
-            "text": "→一笔画。"
+            "text": " 的常见方式：像是正方形里加几条线，面不稳时就要想到笔画。"
           }
         ],
         [
           {
-            "text": "【对照选项】",
+            "text": "【怎么考查】",
             "style": "strong"
           },
           {
-            "text": "B 分组①②⑤/③④⑥，符合。"
+            "text": "本题用 "
+          },
+          {
+            "text": "去外框",
+            "style": "concept-amber"
+          },
+          {
+            "text": " 更快：先去最外面的框，再看剩下线条；不一定每个框都去完，只要剩余线条清楚即可。也可以数奇点复核。"
           }
         ],
         [
           {
-            "text": "【答案】",
+            "text": "【验证分类】",
             "style": "strong"
           },
           {
-            "text": "选 "
-          },
-          {
-            "text": "B",
-            "style": "highlight-green"
-          },
-          {
-            "text": "。"
+            "text": "①②⑤为 2 笔，③④⑥为 1 笔，答案选 B。"
           }
         ]
       ],
+      "analysisSupplements": [
+        {
+          "id": "tuxing-c4-p4-q02-s1",
+          "insertAfterLine": 0,
+          "layout": "float-right",
+          "embeddedMedia": {
+            "src": "assets/f8a5550345812b9b3f31483c3ecc9e88f87465cd2fe822575cf03ac8e7407d79.png",
+            "alt": "例2解析图：用橙框和数字标出每幅图笔画数",
+            "maxWidth": "30rem"
+          }
+        }
+      ],
       "answerVerified": true,
-      "answerSource": "answer-key",
-      "answerNote": "讲义参考答案 印104–105：第五节 数量规律 笔画",
-      "showAnalysisToggle": true,
-      "defaultShowAnalysis": false
+      "answerSource": "shanganla",
+      "answerNote": "上岸啦图推命题思维（2027）· tuxingtuili2027-c4-p4 · 页面答案 B"
     },
     {
-      "id": "tuxing-c4-p4-q03",
       "type": "example-reveal",
-      "source": "【2025国考】",
       "sourceBadgeVariant": "heading",
-      "title": "例3 多端点 · 讲义印54/笔记P40",
       "isRealQuestion": true,
       "wrongNotebookEligible": false,
+      "stem": [
+        {
+          "text": "把下面的六个图形分为两类，使每一类图形都有各自的共同特征或规律，分类正确的一项是。"
+        }
+      ],
+      "showAnalysisToggle": true,
+      "defaultShowAnalysis": false,
+      "id": "tuxing-c4-p4-q03",
       "questionId": 3,
-      "stem": "把下面的六个图形分为两类，使每一类图形都有各自的共同特征或规律，分类正确的一项是：",
+      "title": "例3 多端点 · 讲义印54/笔记P40",
+      "source": "【2025国考】",
+      "answer": "B",
       "stemMedia": {
-        "src": "assets/1ea0039703c7588e4d37f5df14d3899e3c9b25948e9d7dad48b6832e35eede15.png",
-        "alt": "例3 多端点 题干图",
-        "maxWidth": "min(44rem, 100%)"
+        "src": "assets/9fdb59f155472e9f0be65225491bed24b01ffdad5bbbd5171afb1ee53e21ad78.png",
+        "alt": "例3题干六图：多端点图形和外框结构混合",
+        "maxWidth": "25rem"
       },
       "options": [
         {
@@ -469,47 +1077,78 @@
           ]
         }
       ],
-      "answer": "B",
       "analysis": [
         [
           {
-            "text": "【识别入口】",
+            "text": "【识别考点】",
             "style": "strong"
           },
           {
-            "text": "图形有多端点/出头线，先数奇点；不要被面数干扰。"
+            "text": "先按常规顺序过一遍：图案不一样，且有不对称图形，对称性不好稳定分类，转入数量规律。"
           }
         ],
         [
           {
-            "text": "【规律】",
+            "text": "【为什么不走大小面】",
             "style": "strong"
           },
           {
-            "text": "①、③、④的奇点数为"
-          },
-          {
-            "text": "0 或 2",
-            "style": "highlight-yellow"
-          },
-          {
-            "text": "→一笔画；②、⑤、⑥的奇点数为"
-          },
-          {
-            "text": "4",
-            "style": "highlight-yellow"
-          },
-          {
-            "text": "→两笔画。"
+            "text": "这组图也能看到大面，但第③图的大面形状很怪，和外框不好对比，也不容易和相邻图传递；如果硬走大小面，分类感不强。"
           }
         ],
         [
           {
-            "text": "【对照选项】",
+            "text": "【为什么想到笔画】",
             "style": "strong"
           },
           {
-            "text": "B 分组①③④/②⑤⑥，符合。"
+            "text": "第③、⑤图出头端点很明显，属于 "
+          },
+          {
+            "text": "多端点",
+            "style": "concept-orange"
+          },
+          {
+            "text": " 特征；多端点可能提示点，也常提示 "
+          },
+          {
+            "text": "笔画",
+            "style": "concept-red"
+          },
+          {
+            "text": "。按高频优先，先试笔画。"
+          }
+        ],
+        [
+          {
+            "text": "【方法选择】",
+            "style": "strong"
+          },
+          {
+            "text": "两种方法都能用，但这题 "
+          },
+          {
+            "text": "去外框",
+            "style": "concept-amber"
+          },
+          {
+            "text": " 在第⑥图容易误删内部结构；用 "
+          },
+          {
+            "text": "奇点",
+            "style": "concept-red"
+          },
+          {
+            "text": " 更稳，直接找端点和 T 字形点。"
+          }
+        ],
+        [
+          {
+            "text": "【逐图验证】",
+            "style": "strong"
+          },
+          {
+            "text": "①③④各 2 个奇点，是 1 笔；②⑥各 4 个奇点，是 2 笔。⑤分成上下两部分，上面 2 个奇点为 1 笔，下面 0 个奇点也算 1 笔，合计 2 笔。"
           }
         ],
         [
@@ -518,37 +1157,73 @@
             "style": "strong"
           },
           {
-            "text": "选 "
-          },
-          {
-            "text": "B",
-            "style": "highlight-green"
-          },
-          {
-            "text": "。"
+            "text": "①③④为 1 笔，②⑤⑥为 2 笔，答案选 B。"
           }
         ]
       ],
+      "analysisSupplements": [
+        {
+          "id": "tuxing-c4-p4-q03-s1",
+          "insertAfterLine": 3,
+          "layout": "stack",
+          "title": [
+            {
+              "text": "两种方法对照"
+            }
+          ],
+          "lines": [
+            [
+              {
+                "text": "左侧看 "
+              },
+              {
+                "text": "去外框",
+                "style": "concept-amber"
+              },
+              {
+                "text": "，第⑥图小图提醒不要误删内部黑线；右侧用 "
+              },
+              {
+                "text": "奇点",
+                "style": "concept-red"
+              },
+              {
+                "text": " 复核。"
+              }
+            ]
+          ],
+          "embeddedMedia": {
+            "src": "assets/12c20958c6f611df201bd40ebbc829a0a7403c3c7d64d5da844364aafe906b2e.png",
+            "alt": "例3两种方法对照图：左侧去外框并保留第⑥图易错点，右侧数奇点复核",
+            "maxWidth": "32rem"
+          }
+        }
+      ],
       "answerVerified": true,
-      "answerSource": "answer-key",
-      "answerNote": "讲义参考答案 印104–105：第五节 数量规律 笔画",
-      "showAnalysisToggle": true,
-      "defaultShowAnalysis": false
+      "answerSource": "shanganla",
+      "answerNote": "上岸啦图推命题思维（2027）· tuxingtuili2027-c4-p4 · 页面答案 B"
     },
     {
-      "id": "tuxing-c4-p4-q04",
       "type": "example-reveal",
-      "source": "【2026浙江】",
       "sourceBadgeVariant": "heading",
-      "title": "例4 生活化、三笔画 · 讲义印54/笔记P41",
       "isRealQuestion": true,
       "wrongNotebookEligible": false,
+      "stem": [
+        {
+          "text": "把下面的六个图形分为两类，使每一类图形都有各自的共同特征或规律，分类正确的一项是。"
+        }
+      ],
+      "showAnalysisToggle": true,
+      "defaultShowAnalysis": false,
+      "id": "tuxing-c4-p4-q04",
       "questionId": 4,
-      "stem": "把下面的六个图形分为两类，使每一类图形都有各自的共同特征或规律，分类正确的一项是：",
+      "title": "例4 生活化、三笔画 · 讲义印54/笔记P41",
+      "source": "【2026浙江】",
+      "answer": "A",
       "stemMedia": {
-        "src": "assets/9c99ded9ba81aaec70da1944a64a44573fe86a50ed6a106036290737dec7a582.png",
-        "alt": "例4 生活化、三笔画 题干图",
-        "maxWidth": "min(44rem, 100%)"
+        "src": "assets/a195805a4badc553ee4557a9fa8e907c18c7af9406387cbacd878e361431eeae.png",
+        "alt": "例4题干六图：生活化图形考查笔画数",
+        "maxWidth": "26rem"
       },
       "options": [
         {
@@ -584,7 +1259,6 @@
           ]
         }
       ],
-      "answer": "A",
       "analysis": [
         [
           {
@@ -592,27 +1266,18 @@
             "style": "strong"
           },
           {
-            "text": "图形是生活化符号，先看开闭；开闭不能分组，转笔画。"
-          }
-        ],
-        [
-          {
-            "text": "【规律】",
-            "style": "strong"
+            "text": "这题不是先套“图案一样不一样”，而是路标、温度计、相机这类 "
           },
           {
-            "text": "①箭头、②禁行、③双箭头都是"
+            "text": "生活化",
+            "style": "concept-orange"
           },
           {
-            "text": "一笔画",
-            "style": "highlight-yellow"
+            "text": " 图形很明显；生活化题先看 "
           },
           {
-            "text": "；④圆+竖线、⑤温度计、⑥相机都是"
-          },
-          {
-            "text": "三笔画",
-            "style": "highlight-yellow"
+            "text": "开闭性",
+            "style": "concept-orange"
           },
           {
             "text": "。"
@@ -620,11 +1285,43 @@
         ],
         [
           {
-            "text": "【对照选项】",
+            "text": "【排除路径】",
             "style": "strong"
           },
           {
-            "text": "A 分组①②③/④⑤⑥，符合。"
+            "text": "开闭性分组不稳；曲直性只有个别图能提示，比例也不合适；这组图基本没有可稳定比较的面，所以转向数量里的 "
+          },
+          {
+            "text": "笔画",
+            "style": "concept-red"
+          },
+          {
+            "text": "。"
+          }
+        ],
+        [
+          {
+            "text": "【为什么是笔画】",
+            "style": "strong"
+          },
+          {
+            "text": "图中有日字形变形、简单外框、出头端点等信号，说明它是在用生活化外壳考笔画；同时这题已经出现 "
+          },
+          {
+            "text": "三笔画",
+            "style": "concept-red"
+          },
+          {
+            "text": "，不能只停留在一笔、两笔。"
+          }
+        ],
+        [
+          {
+            "text": "【怎么数】",
+            "style": "strong"
+          },
+          {
+            "text": "连在一起的外框可以去掉；没有连在一起的部分不能合并，要分别算后相加。第④图是 2 笔加 1 笔，第⑤⑥图也是 3 笔。"
           }
         ],
         [
@@ -633,62 +1330,422 @@
             "style": "strong"
           },
           {
-            "text": "选 "
-          },
-          {
-            "text": "A",
-            "style": "highlight-green"
-          },
-          {
-            "text": "。"
+            "text": "①②③为 1 笔；④⑤⑥为 3 笔，答案选 A。"
           }
         ]
       ],
+      "analysisSupplements": [
+        {
+          "id": "tuxing-c4-p4-q04-s1",
+          "insertAfterLine": 1,
+          "layout": "float-right",
+          "embeddedMedia": {
+            "src": "assets/2a7a2f082644e2f02f3b61ef92774455bfa1bebad9710cec996802181e62c0c7.png",
+            "alt": "例4解析图：标出生活化图形的一笔与三笔分类",
+            "maxWidth": "20rem"
+          }
+        }
+      ],
       "answerVerified": true,
-      "answerSource": "answer-key",
-      "answerNote": "讲义参考答案 印104–105：第五节 数量规律 笔画",
-      "showAnalysisToggle": true,
-      "defaultShowAnalysis": false
+      "answerSource": "shanganla",
+      "answerNote": "上岸啦图推命题思维（2027）· tuxingtuili2027-c4-p4 · 页面答案 A"
     },
     {
-      "id": "tuxing-c4-p4-b9",
+      "id": "tuxing-c4-p4-c4-p4-b10",
+      "type": "mind-map",
+      "title": "笔画串讲：为什么想、怎么数",
+      "rootTitle": "笔画",
+      "rootSubtitle": [
+        {
+          "text": "先识别，再计数"
+        }
+      ],
+      "rootTone": "rose",
+      "layout": "tree",
+      "maxWidth": "68rem",
+      "branches": [
+        {
+          "id": "tuxing-c4-p4-c4-p4-stroke-recap-why",
+          "title": "为什么想到笔画",
+          "tone": "rose",
+          "detailSummary": [
+            {
+              "text": "先看明显旧特征；再看面特征、多端点、生活化这类新入口。"
+            }
+          ],
+          "children": [
+            {
+              "id": "tuxing-c4-p4-c4-p4-stroke-recap-old-feature",
+              "title": "旧特征",
+              "tone": "rose",
+              "reviewTargetBlockId": "tuxingtuili2027-c4-stroke-01",
+              "reviewTargetLabel": "回看原题",
+              "detailPlacement": "map-bottom",
+              "detailSummary": [
+                {
+                  "text": "识别入口：典型旧特征。"
+                }
+              ],
+              "media": [
+                {
+                  "src": "assets/a68adf37c81f355873ee1a6a2a874c2b08ef9a97643c47409789baeb94b10913.png",
+                  "alt": "例1题干图：五角星、日、田和圆相交等旧特征",
+                  "maxWidth": "23rem"
+                }
+              ],
+              "details": [
+                {
+                  "id": "tuxing-c4-p4-c4-p4-stroke-recap-old-feature-detail",
+                  "title": "例1",
+                  "tone": "rose",
+                  "subtitle": [
+                    {
+                      "text": "图形差异大，先排图案和属性；看到 "
+                    },
+                    {
+                      "text": "五角星、日、田、圆相交",
+                      "style": "concept-red"
+                    },
+                    {
+                      "text": "，转到笔画，再用去外框或奇点复核。"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "tuxing-c4-p4-c4-p4-stroke-recap-face-feature",
+              "title": "面特征",
+              "tone": "blue",
+              "reviewTargetBlockId": "tuxingtuili2027-c4-stroke-02",
+              "reviewTargetLabel": "回看原题",
+              "detailPlacement": "map-bottom",
+              "detailSummary": [
+                {
+                  "text": "识别入口：面数不稳时转笔画。"
+                }
+              ],
+              "media": [
+                {
+                  "src": "assets/209d7fd7fc39aa17784ed1b0f868798a558833b6f434860618b1eb9d810706bf.png",
+                  "alt": "例2题干图：正方形内部线条形成面特征",
+                  "maxWidth": "23rem"
+                }
+              ],
+              "details": [
+                {
+                  "id": "tuxing-c4-p4-c4-p4-stroke-recap-face-feature-detail",
+                  "title": "例2",
+                  "tone": "blue",
+                  "subtitle": [
+                    {
+                      "text": "先注意到封闭面很多；但面数差距大、规律不稳，就把 "
+                    },
+                    {
+                      "text": "面特征",
+                      "style": "concept-blue"
+                    },
+                    {
+                      "text": " 当作入口，改用 "
+                    },
+                    {
+                      "text": "去外框",
+                      "style": "concept-amber"
+                    },
+                    {
+                      "text": " 或奇点数笔画。"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "tuxing-c4-p4-c4-p4-stroke-recap-endpoints",
+              "title": "多端点",
+              "tone": "orange",
+              "reviewTargetBlockId": "tuxingtuili2027-c4-stroke-03",
+              "reviewTargetLabel": "回看原题",
+              "detailPlacement": "map-bottom",
+              "detailSummary": [
+                {
+                  "text": "识别入口：多端点优先试笔画。"
+                }
+              ],
+              "media": [
+                {
+                  "src": "assets/9fdb59f155472e9f0be65225491bed24b01ffdad5bbbd5171afb1ee53e21ad78.png",
+                  "alt": "例3题干图：多端点图形和外框结构混合",
+                  "maxWidth": "18rem"
+                }
+              ],
+              "details": [
+                {
+                  "id": "tuxing-c4-p4-c4-p4-stroke-recap-endpoints-detail",
+                  "title": "例3",
+                  "tone": "orange",
+                  "subtitle": [
+                    {
+                      "text": "图案不统一且对称、大面路线不稳；第③、⑤图出头端点明显，提示 "
+                    },
+                    {
+                      "text": "多端点",
+                      "style": "concept-orange"
+                    },
+                    {
+                      "text": "，优先试笔画，再用奇点复核。"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "tuxing-c4-p4-c4-p4-stroke-recap-life-like",
+              "title": "生活化",
+              "tone": "green",
+              "reviewTargetBlockId": "tuxingtuili2027-c4-stroke-04",
+              "reviewTargetLabel": "回看原题",
+              "detailPlacement": "map-bottom",
+              "detailSummary": [
+                {
+                  "text": "识别入口：生活化图形先排开闭、曲直。"
+                }
+              ],
+              "media": [
+                {
+                  "src": "assets/a195805a4badc553ee4557a9fa8e907c18c7af9406387cbacd878e361431eeae.png",
+                  "alt": "例4题干图：生活化图形考查一笔与三笔",
+                  "maxWidth": "19rem"
+                }
+              ],
+              "details": [
+                {
+                  "id": "tuxing-c4-p4-c4-p4-stroke-recap-life-like-detail",
+                  "title": "例4",
+                  "tone": "green",
+                  "subtitle": [
+                    {
+                      "text": "生活化图形先试开闭性、曲直性；都不稳定时，转到 "
+                    },
+                    {
+                      "text": "笔画",
+                      "style": "concept-red"
+                    },
+                    {
+                      "text": "，重点识别一笔和三笔的分组。"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "tuxing-c4-p4-c4-p4-stroke-recap-how",
+          "title": "怎么数笔画",
+          "tone": "amber",
+          "detailSummary": [
+            {
+              "text": "确认考笔画后，在数奇点和去外框之间选更稳、更快的方法。"
+            }
+          ],
+          "children": [
+            {
+              "id": "tuxing-c4-p4-c4-p4-stroke-recap-odd-point",
+              "title": "数奇点",
+              "tone": "rose",
+              "detailPlacement": "map-bottom",
+              "detailSummary": [
+                {
+                  "text": "计数方法：用奇点判断笔画。"
+                }
+              ],
+              "media": [
+                {
+                  "src": "assets/359e5ff04709145af870aa5232987a700fd9bd554f07b394712f1a1b4f04ef6f.png",
+                  "alt": "数奇点示意图：端点、T 字点和 0 个奇点的图形",
+                  "maxWidth": "24rem"
+                }
+              ],
+              "details": [
+                {
+                  "id": "tuxing-c4-p4-c4-p4-stroke-recap-odd-point-detail",
+                  "title": "数法",
+                  "tone": "rose",
+                  "subtitle": [
+                    {
+                      "text": "端点、T 字点都是奇点；0 个奇点也算 1 笔；多笔画通常用 "
+                    },
+                    {
+                      "text": "奇点数 ÷ 2",
+                      "style": "concept-red"
+                    },
+                    {
+                      "text": "。"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "tuxing-c4-p4-c4-p4-stroke-recap-remove-frame",
+              "title": "去外框",
+              "tone": "amber",
+              "detailPlacement": "map-bottom",
+              "detailSummary": [
+                {
+                  "text": "计数方法：先看外框能不能去。"
+                }
+              ],
+              "media": [
+                {
+                  "src": "assets/83e723c250c2fdc444449e603f315f4c980494d49283ab063ae6e94196b9f0dc.png",
+                  "alt": "去外框示意图：去掉外框后看内部结构的笔画",
+                  "maxWidth": "23rem"
+                }
+              ],
+              "details": [
+                {
+                  "id": "tuxing-c4-p4-c4-p4-stroke-recap-remove-frame-detail",
+                  "title": "数法",
+                  "tone": "amber",
+                  "subtitle": [
+                    {
+                      "text": "外框和内部连在一起时，可先去外框看内部结构；没连在一起的部分要 "
+                    },
+                    {
+                      "text": "分别算后相加",
+                      "style": "concept-amber"
+                    },
+                    {
+                      "text": "，不要误删内部线。"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "tuxing-c4-p4-c4-p4-stroke-recap-strength",
+          "title": "特征强弱",
+          "tone": "slate",
+          "detailSummary": [
+            {
+              "text": "弱特征容易和面、点混；强特征出现时，笔画优先级更高。"
+            }
+          ],
+          "children": [
+            {
+              "id": "tuxing-c4-p4-c4-p4-stroke-recap-weak-feature",
+              "title": "弱特征",
+              "tone": "cyan",
+              "details": [
+                {
+                  "id": "tuxing-c4-p4-c4-p4-stroke-recap-weak-feature-detail",
+                  "title": "使用提醒",
+                  "tone": "cyan",
+                  "subtitle": [
+                    {
+                      "text": "这类入口只提示方向，仍要检查面、笔画、点哪一路更稳定。"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "tuxing-c4-p4-c4-p4-stroke-recap-strong-feature",
+              "title": "强特征",
+              "tone": "rose",
+              "details": [
+                {
+                  "id": "tuxing-c4-p4-c4-p4-stroke-recap-strong-feature-detail",
+                  "title": "使用提醒",
+                  "tone": "rose",
+                  "subtitle": [
+                    {
+                      "text": "看到五角星、日、田、圆相交，笔画敏感度要明显提高。"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "tuxing-c4-p4-c4-p4-stroke-recap-memory",
+              "title": "本节记忆",
+              "tone": "purple",
+              "details": [
+                {
+                  "id": "tuxing-c4-p4-c4-p4-stroke-recap-memory-detail",
+                  "title": "记忆口径",
+                  "tone": "purple",
+                  "subtitle": [
+                    {
+                      "text": "笔画不用背很多题，先记入口，再记数法；题目里按这个顺序往下走。"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tuxing-c4-p4-c4-p4-b11",
       "type": "tip",
-      "variant": "summary",
+      "variant": "exam",
       "title": "本页总结",
       "content": [
         [
           {
-            "text": "一笔画=连通+奇点 0/2；多笔画=奇点数/2；不连通要相加。"
+            "text": "定位笔画：",
+            "style": "strong"
+          },
+          {
+            "text": "进入数量后，看到 "
+          },
+          {
+            "text": "日/田/五角星/圆相交",
+            "style": "concept-red"
+          },
+          {
+            "text": "，或看到 "
+          },
+          {
+            "text": "多端点/面特征/生活化",
+            "style": "concept-orange"
+          },
+          {
+            "text": "，优先提高笔画敏感度。"
           }
         ],
         [
           {
-            "text": "先认日/田/五角星/圆相交，再去外框、数奇点。"
+            "text": "排除路径：",
+            "style": "strong"
+          },
+          {
+            "text": "面数、大小面、相同面不稳定时，不要硬走面；多端点明显时，先试笔画再看点。"
           }
         ],
         [
           {
-            "text": "端点也是奇点；黑色框/白色框的直角规则不同。"
+            "text": "计数方法：",
+            "style": "strong"
+          },
+          {
+            "text": "一笔画看连通和 0/2 个奇点；多笔画用奇点数 ÷ 2，不连通部分分别算后相加。"
           }
-        ]
-      ]
-    },
-    {
-      "id": "tuxing-c4-p4-b10",
-      "type": "cta-panel",
-      "title": "下一讲",
-      "content": [
+        ],
         [
           {
-            "text": "笔画收口。下一讲进入点：切点、框上点、框内点、曲直交点。"
+            "text": "去外框：",
+            "style": "strong"
+          },
+          {
+            "text": "连在一起的外框可以去，没连在一起的不能去，算独立一笔。"
           }
         ]
-      ],
-      "actions": [
-        {
-          "label": "进入 4.5 点",
-          "targetPageId": "tuxing-c4-p5"
-        }
       ]
     }
   ]

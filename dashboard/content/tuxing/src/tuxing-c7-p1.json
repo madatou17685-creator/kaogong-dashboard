@@ -2,18 +2,13 @@
   "id": "tuxing-c7-p1",
   "nodeId": "tuxing-tuxing-c7-p1",
   "title": "7.1 3+3 判定树全图与规律优先级",
-  "subtitle": "第七讲 · 3+3 判定树（讲义印106–107；笔记P117–129）",
+  "subtitle": "一套 3+3 判定树，把图推的所有规律串成可执行的判断顺序。",
   "accessLevel": "free",
   "accessible": true,
   "intro": [
     [
       {
-        "text": "3+3 判定树只有一个入口问题：图形之间有没有一样的图案？"
-      }
-    ],
-    [
-      {
-        "text": "有一样的图案，走位置、样式、标记；没有一样的图案，走属性、数量、图形关系。属性里对称是“大哥”，曲直是“二哥”。"
+        "text": "本页不刷题，只把 3+3 判定树走一遍：先判有没有相同图案，再按属性/数量/图形关系/空间分流。"
       }
     ]
   ],
@@ -22,38 +17,47 @@
     "items": [
       {
         "id": "tuxing-c7-p1-nav-1",
-        "label": "3+3 总图",
+        "label": "讲义印106：3+3 思维导",
         "targetBlockId": "tuxing-c7-p1-b2"
       },
       {
         "id": "tuxing-c7-p1-nav-2",
-        "label": "判定树速查",
-        "targetBlockId": "tuxing-c7-p1-b4"
+        "label": "讲义印107：3+3 思维导",
+        "targetBlockId": "tuxing-c7-p1-b3"
       },
       {
         "id": "tuxing-c7-p1-nav-3",
+        "label": "3+3 判定树速查",
+        "targetBlockId": "tuxing-c7-p1-b4"
+      },
+      {
+        "id": "tuxing-c7-p1-nav-4",
         "label": "规律优先级",
         "targetBlockId": "tuxing-c7-p1-b5"
       },
       {
-        "id": "tuxing-c7-p1-nav-4",
-        "label": "笔记原图",
+        "id": "tuxing-c7-p1-nav-5",
+        "label": "笔记P117：3+3 思维导",
         "targetBlockId": "tuxing-c7-p1-b6"
       },
       {
-        "id": "tuxing-c7-p1-nav-5",
-        "label": "本页总结",
-        "targetBlockId": "tuxing-c7-p1-b8"
+        "id": "tuxing-c7-p1-nav-6",
+        "label": "笔记P129：3+3 导图末",
+        "targetBlockId": "tuxing-c7-p1-b7"
+      },
+      {
+        "id": "tuxing-c7-p1-nav-7",
+        "label": "本页方法脑图",
+        "targetBlockId": "tuxing-c7-p1-mindmap"
+      },
+      {
+        "id": "tuxing-c7-p1-nav-8",
+        "label": "3+3 判定检查清单",
+        "targetBlockId": "tuxing-c7-p1-checklist"
       }
     ]
   },
   "blocks": [
-    {
-      "id": "tuxing-c7-p1-b1",
-      "type": "section-heading",
-      "title": "一、3+3 判定树",
-      "subtitle": "先问“有没有一样的图案”"
-    },
     {
       "id": "tuxing-c7-p1-b2",
       "type": "media",
@@ -175,7 +179,9 @@
             }
           ]
         }
-      ]
+      ],
+      "showBullet": false,
+      "titleVariant": "section"
     },
     {
       "id": "tuxing-c7-p1-b6",
@@ -194,6 +200,223 @@
       "alt": "笔记P129：3+3 导图末页",
       "maxWidth": "min(44rem, 100%)",
       "caption": "笔记P129：判定树末页，用来检查自己是否漏掉分支。"
+    },
+    {
+      "id": "tuxing-c7-p1-mindmap",
+      "type": "mind-map",
+      "title": "本页方法脑图",
+      "rootTitle": "3+3 判定树",
+      "rootSubtitle": [
+        {
+          "text": "从相同图案出发，按 3+3 分层判断"
+        }
+      ],
+      "rootTone": "orange",
+      "branches": [
+        {
+          "id": "c7p1-same",
+          "title": "① 有相同图案？",
+          "tone": "blue",
+          "children": [
+            {
+              "title": "是",
+              "subtitle": [
+                {
+                  "text": "先位置：平移/旋转/翻转/相邻比较"
+                }
+              ]
+            },
+            {
+              "title": "部分相同",
+              "subtitle": [
+                {
+                  "text": "再样式：加减同异/黑白运算/标记"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "c7p1-attr",
+          "title": "② 无相同 → 属性",
+          "tone": "cyan",
+          "children": [
+            {
+              "title": "对称",
+              "subtitle": [
+                {
+                  "text": "轴对称/中心对称/轴+中心"
+                }
+              ]
+            },
+            {
+              "title": "曲直 / 开闭",
+              "subtitle": [
+                {
+                  "text": "曲线直线比例、全开全闭"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "c7p1-count",
+          "title": "③ 属性不行 → 数量",
+          "tone": "purple",
+          "children": [
+            {
+              "title": "面 / 笔画 / 点",
+              "subtitle": [
+                {
+                  "text": "白色封闭区域、奇点、交点"
+                }
+              ]
+            },
+            {
+              "title": "线 / 元素 / 直角",
+              "subtitle": [
+                {
+                  "text": "曲线直线、元素个数、90° 角"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "c7p1-relation",
+          "title": "④ 图形关系",
+          "tone": "green",
+          "children": [
+            {
+              "title": "相离/包含/相交",
+              "subtitle": [
+                {
+                  "text": "先看公共部分"
+                }
+              ]
+            },
+            {
+              "title": "共同图案/外框",
+              "subtitle": [
+                {
+                  "text": "反复出现的小图形与外轮廓"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "c7p1-space",
+          "title": "⑤ 空间类",
+          "tone": "rose",
+          "children": [
+            {
+              "title": "六面体/四面体",
+              "subtitle": [
+                {
+                  "text": "相对面、箭头法、公共边"
+                }
+              ]
+            },
+            {
+              "title": "三视图/截面/拼合",
+              "subtitle": [
+                {
+                  "text": "视角、刀面、平移旋转"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "c7p1-order",
+          "title": "⑥ 优先级",
+          "tone": "amber",
+          "children": [
+            {
+              "title": "先易后难",
+              "subtitle": [
+                {
+                  "text": "位置→样式→属性→数量→关系→空间"
+                }
+              ]
+            },
+            {
+              "title": "一条不通就换",
+              "subtitle": [
+                {
+                  "text": "不要在同一条规律上死磕"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "footerFlow": {
+        "title": "考场判断顺序",
+        "steps": [
+          {
+            "title": "相同图案",
+            "tone": "blue"
+          },
+          {
+            "title": "属性",
+            "tone": "cyan"
+          },
+          {
+            "title": "数量",
+            "tone": "orange"
+          },
+          {
+            "title": "图形关系",
+            "tone": "green"
+          },
+          {
+            "title": "空间",
+            "tone": "rose"
+          }
+        ]
+      }
+    },
+    {
+      "id": "tuxing-c7-p1-checklist",
+      "type": "checklist",
+      "title": "3+3 判定检查清单",
+      "variant": "warning",
+      "items": [
+        {
+          "checked": true,
+          "content": [
+            {
+              "text": "先问：题干与选项有没有相同图案？有就先位置/样式。"
+            }
+          ]
+        },
+        {
+          "checked": true,
+          "content": [
+            {
+              "text": "没有相同图案，先属性（对称/曲直/开闭），再数量。"
+            }
+          ]
+        },
+        {
+          "checked": true,
+          "content": [
+            {
+              "text": "数量从面、笔画、点开始，线/元素/直角依次补。"
+            }
+          ]
+        },
+        {
+          "checked": true,
+          "content": [
+            {
+              "text": "图形关系与空间类放在后面，别一上来就数。"
+            }
+          ]
+        }
+      ]
     },
     {
       "id": "tuxing-c7-p1-b8",

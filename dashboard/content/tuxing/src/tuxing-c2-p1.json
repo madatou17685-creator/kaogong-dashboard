@@ -2,41 +2,49 @@
   "id": "tuxing-c2-p1",
   "nodeId": "tuxing-tuxing-c2-p1",
   "title": "2.1 位置规律补充与样式起点",
-  "subtitle": "第二讲 · 2.1 位置规律补充与样式起点（讲义印17–18；笔记P12–13）",
   "accessLevel": "free",
   "accessible": true,
+  "subtitle": "先把三处位置规律疑惑讲清，再进入“部分一样”。",
   "intro": [
-    [
-      {
-        "text": "第二讲从位置收口，转入样式：图案从“完全一样”变成“部分一样”，规律从移动变成运算。"
-      }
-    ]
+    {
+      "text": "本节先处理上一讲最容易卡住的三道题：黑块题如何选方向、16 宫格怎样拆开、旋转翻转怎样判左右。随后进入样式规律，先建立“部分一样”的识别标准。"
+    }
   ],
   "sectionNav": {
-    "title": "本页导航",
+    "title": "本节导航",
     "items": [
       {
-        "id": "tuxing-c2-p1-nav-1",
-        "label": "位置补充",
+        "id": "tuxingtuili2027-c2-p1-nav-1",
+        "label": "学习提示",
         "targetBlockId": "tuxing-c2-p1-b1"
       },
       {
-        "id": "tuxing-c2-p1-nav-2",
-        "label": "样式入口",
-        "targetBlockId": "tuxing-c2-p1-b2"
+        "id": "tuxingtuili2027-c2-p1-nav-2",
+        "label": "位置规律答疑",
+        "targetBlockId": "tuxing-c2-p1-b2-review"
       },
       {
-        "id": "tuxing-c2-p1-nav-3",
-        "label": "三类对比",
-        "targetBlockId": "tuxing-c2-p1-b3"
+        "id": "tuxingtuili2027-c2-p1-nav-3",
+        "label": "答疑 1 个数与规律",
+        "targetBlockId": "tuxing-c2-p1-answer-1"
       },
       {
-        "id": "tuxing-c2-p1-nav-4",
-        "label": "宏观导图",
-        "targetBlockId": "tuxing-c2-p1-b6"
+        "id": "tuxingtuili2027-c2-p1-nav-4",
+        "label": "答疑 2 上下拆分",
+        "targetBlockId": "tuxing-c2-p1-answer-2"
       },
       {
-        "id": "tuxing-c2-p1-nav-5",
+        "id": "tuxingtuili2027-c2-p1-nav-5",
+        "label": "答疑 3 箭头和时针",
+        "targetBlockId": "tuxing-c2-p1-answer-3"
+      },
+      {
+        "id": "tuxingtuili2027-c2-p1-nav-6",
+        "label": "样式规律",
+        "targetBlockId": "tuxing-c2-p1-b5"
+      },
+      {
+        "id": "tuxingtuili2027-c2-p1-nav-7",
         "label": "本页总结",
         "targetBlockId": "tuxing-c2-p1-b7"
       }
@@ -46,247 +54,483 @@
     {
       "id": "tuxing-c2-p1-b1",
       "type": "key-point",
-      "title": "位置规律补充：先动后静",
-      "revealVariant": "list",
+      "title": "学习提示：预习时先标具体问题",
+      "titleVariant": "section",
+      "revealVariant": "subtle",
+      "showBullet": true,
       "points": [
         {
           "content": [
-            [
-              "全都在动：",
-              "strong"
-            ],
-            "平移、旋转、翻转；先看方向/步数/角度。"
+            {
+              "text": "① 课前先做题。做不出来很正常，把看不懂的位置标出来；后面讲到这一处时，带着问题去对照，就更容易跟住思路。"
+            }
           ]
         },
         {
           "content": [
-            [
-              "有不动：",
-              "strong"
-            ],
-            "相邻比较；先找不动的图案当锚点，再看动的是位置还是颜色。"
+            {
+              "text": "② 近几年题目难度较高，基础阶段也会出现难题。前期节奏可以慢，但要把"
+            },
+            {
+              "text": "理解和消化",
+              "style": "underline-wavy"
+            },
+            {
+              "text": "放在刷题数量前面。"
+            }
           ]
         },
         {
           "content": [
-            [
-              "走到头：",
-              "strong"
-            ],
-            "循环（从头再来）还是反弹（到边折返），先看最后一幅的边界状态。"
+            {
+              "text": "③ 每节课大约 2.5-3 小时，中间会休息一次。前期以理解为主，后面进入刷题阶段后节奏会加快。"
+            }
           ]
         },
         {
           "content": [
-            [
-              "内外分开：",
-              "strong"
-            ],
-            "16/25 宫格、蜂窝先分内外圈；内部有规律就内外分开，没有就常规平移。"
+            {
+              "text": "④ 有疑问时不要只写“听不懂”，要写清"
+            },
+            {
+              "text": "哪一步、哪个图、哪种规律",
+              "style": "concept-teal"
+            },
+            {
+              "text": "对不上。问题越具体，复盘越有效。"
+            }
+          ]
+        },
+        {
+          "content": [
+            {
+              "text": "⑤ 思维导图用于梳理方法，不是死记。理论学完后，错题可以回到导图对应位置做标记，再按考点集中练习。"
+            }
+          ]
+        },
+        {
+          "content": [
+            {
+              "text": "⑥ 先把理论基础打稳，再进入带练和刷题；不要为了赶进度跳过理解、直接堆题量。"
+            }
           ]
         }
       ]
     },
     {
-      "id": "tuxing-c2-p1-b2",
+      "id": "tuxing-c2-p1-b2-review",
       "type": "key-point",
-      "title": "样式规律入口：图案“部分一样”",
-      "revealVariant": "list",
+      "title": "位置规律答疑",
+      "titleVariant": "section",
+      "revealVariant": "subtle",
+      "showBullet": false,
       "points": [
         {
           "content": [
-            [
-              "出题者作图：",
-              "strong"
-            ],
-            "每幅图的图案部分一样，相同位置有相同线条/轮廓。"
-          ]
-        },
-        {
-          "content": [
-            [
-              "两个考点：",
-              "strong"
-            ],
-            "加减同异（线条多）、黑白运算（黑块多）。"
-          ]
-        },
-        {
-          "content": [
-            [
-              "判断顺序：",
-              "strong"
-            ],
-            "先看前两幅相同部分；相同位置有线条可加减，走加减同异；外轮廓一样、内部黑块数量不同，走黑白运算。"
-          ]
-        },
-        {
-          "content": [
-            [
-              "口诀：",
-              "strong"
-            ],
-            "黑块多→黑白运算；线条多→加减同异；两者有时不用刻意区分，运算逻辑相似。"
-          ]
-        }
-      ]
-    },
-    {
-      "id": "tuxing-c2-p1-b3",
-      "type": "table",
-      "title": "位置 / 样式 / 标记",
-      "columns": [
-        "组成信号",
-        "优先规律",
-        "典型问法"
-      ],
-      "rows": [
-        [
-          "图案完全相同",
-          "位置：平移/旋转/翻转/相邻比较",
-          "问号处应填哪个图"
-        ],
-        [
-          "图案部分相同、有相同线条",
-          "样式：加减同异",
-          "图1和图2运算得图3"
-        ],
-        [
-          "外轮廓一样、内部黑块数量不同",
-          "样式：黑白运算",
-          "两组图/九宫格，内部黑块变化"
-        ],
-        [
-          "每幅都有小标记",
-          "标记：点/线/角/面/多个标记",
-          "分类或问号处填图"
-        ]
-      ]
-    },
-    {
-      "id": "tuxing-c2-p1-b4",
-      "type": "compare",
-      "title": "加减同异 vs 黑白运算",
-      "leftTitle": "加减同异：看线条",
-      "rightTitle": "黑白运算：看黑块",
-      "leftItems": [
-        {
-          "content": [
             {
-              "text": "图案部分一样，相同位置有线条。"
-            }
-          ]
-        },
-        {
-          "content": [
-            {
-              "text": "相加、相减、求同、求异。"
-            }
-          ]
-        },
-        {
-          "content": [
-            {
-              "text": "求异是高频；相同删除后要重新组合。"
-            }
-          ]
-        }
-      ],
-      "rightItems": [
-        {
-          "content": [
-            {
-              "text": "外轮廓一样，内部黑块数量不同。"
-            }
-          ]
-        },
-        {
-          "content": [
-            {
-              "text": "相同位置做黑白运算。"
-            }
-          ]
-        },
-        {
-          "content": [
-            {
-              "text": "规则要通过题目分析，黑+白不一定等于白+黑。"
+              "text": "下面只整理三道题的答疑补充。需要查看完整题干和解析时，点击“回看原题”。"
             }
           ]
         }
       ]
     },
     {
-      "id": "tuxing-c2-p1-b5",
-      "type": "flow",
-      "title": "从“完全一样”到“部分一样”",
-      "steps": [
-        {
-          "title": "先看组成",
-          "description": "完全一样→位置；部分一样→样式；有标记→标记。"
-        },
-        {
-          "title": "再看元素",
-          "description": "线条多→加减同异；黑块多→黑白运算。"
-        },
-        {
-          "title": "定规则",
-          "description": "用完整的一组/一行求出运算表。"
-        },
-        {
-          "title": "套缺项",
-          "description": "相同位置逐格套用，对比选项找差异。"
-        }
-      ]
-    },
-    {
-      "id": "tuxing-c2-p1-b6",
-      "type": "media",
-      "title": "有一样的图案：宏观分类",
-      "src": "assets/9ac3fbef93559fe2c2b77fbc93161b5f6a45db09cb0f06ca72a2c46f9506d9b9.png",
-      "alt": "图推宏观分类：完全一样/部分一样/标记",
-      "maxWidth": "52rem",
-      "caption": "讲义印32：有一样的图案（3 类）——完全一样走位置，部分一样走样式，每幅都有小标记走标记。"
-    },
-    {
-      "id": "tuxing-c2-p1-b7",
-      "type": "tip",
-      "variant": "summary",
-      "title": "本页总结",
-      "content": [
-        [
-          {
-            "text": "位置收口：全动看方向/步数，有不动看相邻比较，内外分开看圈层。"
-          }
-        ],
-        [
-          {
-            "text": "样式入口：图案部分一样；线条多走加减同异，黑块多走黑白运算。"
-          }
-        ],
-        [
-          {
-            "text": "先看前两幅相同部分，再定运算；不要一上来就套公式。"
-          }
-        ]
-      ]
-    },
-    {
-      "id": "tuxing-c2-p1-b8",
+      "id": "tuxing-c2-p1-answer-1",
       "type": "cta-panel",
-      "title": "下一讲",
+      "title": "答疑 1：这题能用黑白运算吗？",
+      "variant": "neutral",
       "content": [
         [
           {
-            "text": "下一讲进入加减同异基础：相加、相减、求同、求异，以及“求同/求异/相减”的区别。"
+            "text": "可以，但这题更推荐用"
+          },
+          {
+            "text": "位置规律",
+            "style": "concept-orange"
+          },
+          {
+            "text": "。"
+          }
+        ],
+        [
+          {
+            "text": "个数相等",
+            "style": "concept-lime"
+          },
+          {
+            "text": "时，优先考虑"
+          },
+          {
+            "text": "位置规律",
+            "style": "concept-orange"
+          },
+          {
+            "text": "。"
+          }
+        ],
+        [
+          {
+            "text": "个数不相等",
+            "style": "concept-purple"
+          },
+          {
+            "text": "时，再优先考虑"
+          },
+          {
+            "text": "黑白运算",
+            "style": "concept-purple"
+          },
+          {
+            "text": "。"
+          }
+        ]
+      ],
+      "embeddedMedia": {
+        "src": "assets/9c4702eaca57f254364ebbe1f3db8f6941743baad518f42a0a3ae856f6efe14c.png",
+        "alt": "相关原题及选项图",
+        "maxWidth": "25rem"
+      },
+      "actions": [
+        {
+          "id": "tuxing-c2-p1-review-original-q3",
+          "label": "回看原题",
+          "kind": "secondary",
+          "targetPageId": "tuxing-c1-p3",
+          "targetBlockId": "tuxing-c1-p3-q03"
+        }
+      ]
+    },
+    {
+      "id": "tuxing-c2-p1-answer-2",
+      "type": "cta-panel",
+      "title": "答疑 2：上下两部分分别怎么走？",
+      "variant": "neutral",
+      "content": [
+        [
+          {
+            "text": "上半部分：",
+            "style": "strong"
+          },
+          {
+            "text": "沿外围"
+          },
+          {
+            "text": "绕圈转动",
+            "style": "concept-orange"
+          },
+          {
+            "text": "。"
+          }
+        ],
+        [
+          {
+            "text": "下半部分：",
+            "style": "strong"
+          },
+          {
+            "text": "整体"
+          },
+          {
+            "text": "向左平移",
+            "style": "concept-teal"
+          },
+          {
+            "text": "；走到最左端后，从最右端继续，按"
+          },
+          {
+            "text": "循环走",
+            "style": "concept-lime"
+          },
+          {
+            "text": "处理。"
           }
         ]
       ],
       "actions": [
         {
-          "label": "进入 2.2 加减同异基础",
-          "targetPageId": "tuxing-c2-p2"
+          "id": "tuxing-c2-p1-review-original-q7",
+          "label": "回看原题",
+          "kind": "secondary",
+          "targetPageId": "tuxing-c1-p4",
+          "targetBlockId": "tuxing-c1-p4-q03"
         }
+      ],
+      "embeddedMediaItems": [
+        {
+          "src": "assets/7832a2543c662e5b059cfe3da8e07e844a616f56104112b4364d270553d64917.png",
+          "alt": "相关原题及选项图",
+          "maxWidth": "10.5rem"
+        },
+        {
+          "src": "assets/c1cc765bae4693162e00f9c1c806b4947b1808e2f376345749b7a066a5a9c122.png",
+          "alt": "上下两部分运动方式示意图",
+          "maxWidth": "14rem"
+        }
+      ]
+    },
+    {
+      "id": "tuxing-c2-p1-answer-3",
+      "type": "cta-panel",
+      "title": "答疑 3：箭头法和时针法怎么用？",
+      "variant": "neutral",
+      "content": [
+        [
+          {
+            "text": "怎么看左右：",
+            "style": "strong"
+          },
+          {
+            "text": "先定箭头方向",
+            "style": "text-orange"
+          },
+          {
+            "text": "，沿卷轴边缘从"
+          },
+          {
+            "text": "正圆 ○"
+          },
+          {
+            "text": "的一端指向"
+          },
+          {
+            "text": "半圆 ◖"
+          },
+          {
+            "text": "的一端。"
+          }
+        ],
+        [
+          {
+            "text": "判断左右时，看"
+          },
+          {
+            "text": "半圆 ◖"
+          },
+          {
+            "text": "相对箭头自身",
+            "style": "underline-wavy"
+          },
+          {
+            "text": "在左边还是右边，"
+          },
+          {
+            "text": "不是屏幕上的绝对左右",
+            "style": "text-rose"
+          },
+          {
+            "text": "；每幅图都按同一套方向看。"
+          }
+        ],
+        [
+          {
+            "text": "如果图形转歪了，就在脑子里把箭头转到同一朝向，再判断"
+          },
+          {
+            "text": "半圆 ◖"
+          },
+          {
+            "text": "在箭头哪一侧。"
+          }
+        ],
+        [
+          {
+            "text": "什么时候用箭头法：",
+            "style": "strong"
+          },
+          {
+            "text": "需要"
+          },
+          {
+            "text": "区分旋转和翻转",
+            "style": "concept-teal"
+          },
+          {
+            "text": "时都能用，平面题和空间题都适用。"
+          }
+        ],
+        [
+          {
+            "text": "箭头法和时针法：",
+            "style": "strong"
+          },
+          {
+            "text": "两种方法可以"
+          },
+          {
+            "text": "二选一",
+            "style": "concept-orange"
+          },
+          {
+            "text": "。左右不容易判断时，就换用时针法。"
+          }
+        ],
+        [
+          {
+            "text": "时针法：",
+            "style": "strong"
+          },
+          {
+            "text": "保持"
+          },
+          {
+            "text": "同一起点、同一路径、同一终点",
+            "style": "underline-wavy"
+          },
+          {
+            "text": "；本题都从"
+          },
+          {
+            "text": "正圆 ○"
+          },
+          {
+            "text": "走向"
+          },
+          {
+            "text": "半圆 ◖"
+          },
+          {
+            "text": "，再判断顺、逆时针。"
+          }
+        ]
+      ],
+      "embeddedMedia": {
+        "src": "assets/55f97175f892b2103886a1c8f5b5e0076b9dc1c53ff1a489caa725e78c7331a0.png",
+        "alt": "相关原题及选项图",
+        "maxWidth": "24rem"
+      },
+      "embeddedMediaItems": [
+        {
+          "src": "assets/271ea2a45aa4ab0aafec0b4a466572e3c5ed98671a3eda950e7f03825e2ef86e.png",
+          "alt": "原题箭头图：题干和选项统一画箭头",
+          "maxWidth": "22rem"
+        },
+        {
+          "src": "assets/8bdb93c0a6dc7512948a3f2f6376a69b35b5586944199841a4952cca7e807eb4.png",
+          "alt": "原题时针法图解：用同一起点、同一路径、同一终点判断",
+          "maxWidth": "22rem"
+        }
+      ],
+      "embeddedMediaItemsLayout": "stack",
+      "actions": [
+        {
+          "id": "tuxing-c2-p1-review-original-q15",
+          "label": "回看原题",
+          "kind": "secondary",
+          "targetPageId": "tuxing-c1-p6",
+          "targetBlockId": "tuxing-c1-p6-q03"
+        }
+      ]
+    },
+    {
+      "id": "tuxing-c2-p1-b5",
+      "type": "key-point",
+      "title": "样式规律：每幅图图案部分一样",
+      "titleVariant": "section",
+      "revealVariant": "subtle",
+      "showBullet": false,
+      "sectionsLayout": "grid-2",
+      "sections": [
+        {
+          "layout": "media-right",
+          "columnSpan": "full",
+          "embeddedMedia": {
+            "src": "assets/c7d5013f92506a4fe65025fbdf8f3f15750678fbc519c154234b35cc6898c36c.png",
+            "alt": "部分一样题面图形示例",
+            "maxWidth": "22rem"
+          },
+          "points": [
+            {
+              "label": "什么叫部分一样",
+              "content": [
+                {
+                  "text": "前两幅图里有个别相同的线条、三角形、箭头或黑块，但整体"
+                },
+                {
+                  "text": "不是完全一样",
+                  "style": "concept-amber"
+                },
+                {
+                  "text": "。这就是样式规律的题面感觉。"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "layout": "media-top",
+          "embeddedMedia": {
+            "src": "assets/499e16cf1daaa56d70aef2442472fbf979e288fe39fcd86eacd7e6b529766b2a.png",
+            "alt": "加减同异图形示例",
+            "maxWidth": "20rem"
+          },
+          "points": [
+            {
+              "label": "① 加减同异",
+              "labelTone": "warning",
+              "labelAlign": "center",
+              "content": [
+                {
+                  "text": "线条图先观察共有部分与差异，优先按加减同异判断。"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "layout": "media-top",
+          "embeddedMedia": {
+            "src": "assets/eab7a5e3e8a0735bc6994cc81dd2f91ac017fe4e77072182d9e7930db63aedd3.png",
+            "alt": "黑白运算图形示例",
+            "maxWidth": "20rem"
+          },
+          "points": [
+            {
+              "label": "② 黑白运算",
+              "labelTone": "info",
+              "labelAlign": "center",
+              "content": [
+                {
+                  "text": "黑白块图先观察黑白位置的对应变化，优先按黑白运算判断。"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tuxing-c2-p1-b7",
+      "type": "tip",
+      "variant": "success",
+      "title": "本页总结",
+      "content": [
+        [
+          {
+            "text": "位置规律答疑：",
+            "style": "concept-orange"
+          },
+          {
+            "text": "个数相等优先看位置；16 宫格有明确分区时上下分别找规律；方向看不清时，箭头法和时针法二选一。"
+          }
+        ],
+        [
+          {
+            "text": "样式规律起点：",
+            "style": "concept-amber"
+          },
+          {
+            "text": "前两幅图有一样的东西，但整体不完全一样，就是“部分一样”。"
+          }
+        ],
+        [
+          {
+            "text": "先分题面：",
+            "style": "concept-teal"
+          },
+          {
+            "text": "线条居多优先看加减同异，黑块居多优先看黑白运算；具体的运算规则从下一节开始展开。"
+          }
+        ]
       ]
     }
   ]

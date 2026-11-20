@@ -2,18 +2,13 @@
   "id": "tuxing-c6-p5",
   "nodeId": "tuxing-tuxing-c6-p5",
   "title": "6.5 截面图",
-  "subtitle": "第六讲 · 6.5 截面图（讲义印92–96；笔记P78–83）",
+  "subtitle": "截面先看切割方向，再用特殊点/特殊面排除。",
   "accessLevel": "free",
   "accessible": true,
   "intro": [
     [
       {
-        "text": "截面图是被切部分的形状，不是立体图本身。切割必须满足：一刀切、刀无限大、不能拐弯。"
-      }
-    ],
-    [
-      {
-        "text": "先熟悉常见立体图形的截面，再掌握新趋势“三点截面”：连接同一平面的两点，再用第三点画平行线。"
+        "text": "本页用 10 道例题处理截面：切割原则、常见截面、三点截面。"
       }
     ]
   ],
@@ -27,7 +22,7 @@
       },
       {
         "id": "tuxing-c6-p5-nav-2",
-        "label": "常见截面",
+        "label": "常见立体截面",
         "targetBlockId": "tuxing-c6-p5-b3"
       },
       {
@@ -42,23 +37,47 @@
       },
       {
         "id": "tuxing-c6-p5-nav-5",
-        "label": "例7",
-        "targetBlockId": "tuxing-c6-p5-q06"
+        "label": "例2",
+        "targetBlockId": "tuxing-c6-p5-q02"
       },
       {
         "id": "tuxing-c6-p5-nav-6",
-        "label": "本页总结",
-        "targetBlockId": "tuxing-c6-p5-b15"
+        "label": "例3",
+        "targetBlockId": "tuxing-c6-p5-q03"
+      },
+      {
+        "id": "tuxing-c6-p5-nav-7",
+        "label": "例4",
+        "targetBlockId": "tuxing-c6-p5-q04"
+      },
+      {
+        "id": "tuxing-c6-p5-nav-8",
+        "label": "例5",
+        "targetBlockId": "tuxing-c6-p5-q05"
+      },
+      {
+        "id": "tuxing-c6-p5-nav-9",
+        "label": "例6",
+        "targetBlockId": "tuxing-c6-p5-q06"
+      },
+      {
+        "id": "tuxing-c6-p5-nav-10",
+        "label": "例7",
+        "targetBlockId": "tuxing-c6-p5-q07"
+      },
+      {
+        "id": "tuxing-c6-p5-nav-11",
+        "label": "例8",
+        "targetBlockId": "tuxing-c6-p5-q08"
+      },
+      {
+        "id": "tuxing-c6-p5-nav-12",
+        "label": "例9",
+        "targetBlockId": "tuxing-c6-p5-q09"
       }
     ]
   },
   "blocks": [
-    {
-      "id": "tuxing-c6-p5-b1",
-      "type": "section-heading",
-      "title": "一、截面图的基本规则",
-      "subtitle": "一刀切、刀无限大、不能拐弯"
-    },
     {
       "id": "tuxing-c6-p5-b2",
       "type": "key-point",
@@ -98,7 +117,9 @@
             }
           ]
         }
-      ]
+      ],
+      "showBullet": false,
+      "titleVariant": "section"
     },
     {
       "id": "tuxing-c6-p5-b3",
@@ -176,7 +197,9 @@
             }
           ]
         }
-      ]
+      ],
+      "showBullet": false,
+      "titleVariant": "section"
     },
     {
       "id": "tuxing-c6-p5-q01",
@@ -189,9 +212,6 @@
       "questionId": 1,
       "stem": "左图是给定的空心立体图形，将其从任一面剖开，右边哪项可能是该立体图形的截面？",
       "answer": "B",
-      "answerVerified": true,
-      "answerSource": "answer-key",
-      "answerNote": "讲义参考答案 印104–105：第七节 空间类 截面图",
       "showAnalysisToggle": true,
       "defaultShowAnalysis": false,
       "stemMedia": {
@@ -236,11 +256,48 @@
       "analysis": [
         [
           {
-            "text": "【识别入口】",
+            "text": "【学习重点】",
+            "style": "strong"
+          },
+          {
+            "text": "先定切割方向，再看截面形状与特殊点；本题先抓「空心立体」。"
+          }
+        ],
+        [
+          {
+            "text": "【定位】",
             "style": "strong"
           },
           {
             "text": "立体由圆锥台与内部空腔组成，先看空心部分的位置。"
+          }
+        ],
+        [
+          {
+            "text": "【先看选项】",
+            "style": "strong"
+          },
+          {
+            "text": "先看选项："
+          },
+          {
+            "text": "B ",
+            "style": "highlight-green"
+          },
+          {
+            "text": "项「水平横切得同心圆环，外圆内圆对应外壁与空腔」；"
+          },
+          {
+            "text": "A、C、D 与之不同，先标记差异。"
+          }
+        ],
+        [
+          {
+            "text": "【选项对照】",
+            "style": "strong"
+          },
+          {
+            "text": "B 是同心圆环，符合“外圆内空”的结构。"
           }
         ],
         [
@@ -254,20 +311,20 @@
         ],
         [
           {
-            "text": "【对照选项】",
-            "style": "strong"
-          },
-          {
-            "text": "B 是同心圆环，符合“外圆内空”的结构。"
-          }
-        ],
-        [
-          {
             "text": "【排除】",
             "style": "strong"
           },
           {
             "text": "A、C、D 都是实心多边形或缺口形状，与空心圆台不符。"
+          }
+        ],
+        [
+          {
+            "text": "【本题方法】",
+            "style": "strong"
+          },
+          {
+            "text": "先想刀从哪切，再看截面边数/形状；三点截面先找特殊点。"
           }
         ],
         [
@@ -286,7 +343,10 @@
             "text": "。"
           }
         ]
-      ]
+      ],
+      "answerVerified": true,
+      "answerSource": "answer-key",
+      "answerNote": "讲义参考答案 印104–105"
     },
     {
       "id": "tuxing-c6-p5-q02",
@@ -299,9 +359,6 @@
       "questionId": 2,
       "stem": "一圆锥台从正中心挖掉一个小圆锥体，然后从任意面剖开，下面哪一项不可能是该圆锥台的截面？",
       "answer": "D",
-      "answerVerified": true,
-      "answerSource": "answer-key",
-      "answerNote": "讲义参考答案 印104–105：第七节 空间类 截面图",
       "showAnalysisToggle": true,
       "defaultShowAnalysis": false,
       "stemMedia": {
@@ -346,11 +403,48 @@
       "analysis": [
         [
           {
-            "text": "【识别入口】",
+            "text": "【学习重点】",
+            "style": "strong"
+          },
+          {
+            "text": "先定切割方向，再看截面形状与特殊点；本题先抓「圆锥台」。"
+          }
+        ],
+        [
+          {
+            "text": "【定位】",
             "style": "strong"
           },
           {
             "text": "圆锥台中心被挖掉一个小圆锥，任何水平截面都带孔。"
+          }
+        ],
+        [
+          {
+            "text": "【先看选项】",
+            "style": "strong"
+          },
+          {
+            "text": "先看选项："
+          },
+          {
+            "text": "D ",
+            "style": "highlight-green"
+          },
+          {
+            "text": "项「完整实心圆，中心无孔，与挖空结构相矛盾」；"
+          },
+          {
+            "text": "A、B、C 与之不同，先标记差异。"
+          }
+        ],
+        [
+          {
+            "text": "【选项对照】",
+            "style": "strong"
+          },
+          {
+            "text": "D 是完整实心圆，中心没有孔，与“挖掉小圆锥”矛盾。"
           }
         ],
         [
@@ -364,20 +458,20 @@
         ],
         [
           {
-            "text": "【对照选项】",
-            "style": "strong"
-          },
-          {
-            "text": "D 是完整实心圆，中心没有孔，与“挖掉小圆锥”矛盾。"
-          }
-        ],
-        [
-          {
-            "text": "【排除】",
+            "text": "【对照】",
             "style": "strong"
           },
           {
             "text": "A、B、C 都保留了中心孔或斜切后的缺口。"
+          }
+        ],
+        [
+          {
+            "text": "【本题方法】",
+            "style": "strong"
+          },
+          {
+            "text": "本题是选非/找不同：先按方法逐项对照，再把唯一不同的选项留下。"
           }
         ],
         [
@@ -396,7 +490,10 @@
             "text": "。"
           }
         ]
-      ]
+      ],
+      "answerVerified": true,
+      "answerSource": "answer-key",
+      "answerNote": "讲义参考答案 印104–105"
     },
     {
       "id": "tuxing-c6-p5-q03",
@@ -409,9 +506,6 @@
       "questionId": 3,
       "stem": "下面给出的是包含中空立体图形的圆柱体，以下哪个选项不可能是该立体图形的截面？",
       "answer": "B",
-      "answerVerified": true,
-      "answerSource": "answer-key",
-      "answerNote": "讲义参考答案 印104–105：第七节 空间类 截面图",
       "showAnalysisToggle": true,
       "defaultShowAnalysis": false,
       "stemMedia": {
@@ -456,11 +550,48 @@
       "analysis": [
         [
           {
-            "text": "【识别入口】",
+            "text": "【学习重点】",
+            "style": "strong"
+          },
+          {
+            "text": "先定切割方向，再看截面形状与特殊点；本题先抓「中空圆柱」。"
+          }
+        ],
+        [
+          {
+            "text": "【定位】",
             "style": "strong"
           },
           {
             "text": "圆柱内部有一个沙漏形空腔，截面必须反映这个空腔。"
+          }
+        ],
+        [
+          {
+            "text": "【先看选项】",
+            "style": "strong"
+          },
+          {
+            "text": "先看选项："
+          },
+          {
+            "text": "B ",
+            "style": "highlight-green"
+          },
+          {
+            "text": "项「孔为D形带直边，沙漏空腔切不出直边缺口」；"
+          },
+          {
+            "text": "A、C、D 与之不同，先标记差异。"
+          }
+        ],
+        [
+          {
+            "text": "【选项对照】",
+            "style": "strong"
+          },
+          {
+            "text": "B 的孔是 D 形，边缘有一段直边，与沙漏空腔的曲线不符。"
           }
         ],
         [
@@ -474,20 +605,20 @@
         ],
         [
           {
-            "text": "【对照选项】",
-            "style": "strong"
-          },
-          {
-            "text": "B 的孔是 D 形，边缘有一段直边，与沙漏空腔的曲线不符。"
-          }
-        ],
-        [
-          {
-            "text": "【排除】",
+            "text": "【对照】",
             "style": "strong"
           },
           {
             "text": "A、C 是带沙漏缺口的矩形，D 是圆环，都可能。"
+          }
+        ],
+        [
+          {
+            "text": "【本题方法】",
+            "style": "strong"
+          },
+          {
+            "text": "本题是选非/找不同：先按方法逐项对照，再把唯一不同的选项留下。"
           }
         ],
         [
@@ -506,7 +637,10 @@
             "text": "。"
           }
         ]
-      ]
+      ],
+      "answerVerified": true,
+      "answerSource": "answer-key",
+      "answerNote": "讲义参考答案 印104–105"
     },
     {
       "id": "tuxing-c6-p5-q04",
@@ -519,9 +653,6 @@
       "questionId": 4,
       "stem": "左边是正方体被截去一部分的立体图形，将其从任一面剖开，以下哪项不可能是该立体图形的截面？",
       "answer": "B",
-      "answerVerified": true,
-      "answerSource": "answer-key",
-      "answerNote": "讲义参考答案 印104–105：第七节 空间类 截面图",
       "showAnalysisToggle": true,
       "defaultShowAnalysis": false,
       "stemMedia": {
@@ -566,11 +697,48 @@
       "analysis": [
         [
           {
-            "text": "【识别入口】",
+            "text": "【学习重点】",
+            "style": "strong"
+          },
+          {
+            "text": "先定切割方向，再看截面形状与特殊点；本题先抓「正方体截角」。"
+          }
+        ],
+        [
+          {
+            "text": "【定位】",
             "style": "strong"
           },
           {
             "text": "正方体缺了一个角，截面最多经过 6 个面。"
+          }
+        ],
+        [
+          {
+            "text": "【先看选项】",
+            "style": "strong"
+          },
+          {
+            "text": "先看选项："
+          },
+          {
+            "text": "B ",
+            "style": "highlight-green"
+          },
+          {
+            "text": "项「T形为凹多边形，一刀平面切不出内凹折线」；"
+          },
+          {
+            "text": "A、C、D 与之不同，先标记差异。"
+          }
+        ],
+        [
+          {
+            "text": "【选项对照】",
+            "style": "strong"
+          },
+          {
+            "text": "B 是“T 形”凹多边形，需要切出内凹的折线，一刀平面做不到。"
           }
         ],
         [
@@ -584,20 +752,20 @@
         ],
         [
           {
-            "text": "【对照选项】",
-            "style": "strong"
-          },
-          {
-            "text": "B 是“T 形”凹多边形，需要切出内凹的折线，一刀平面做不到。"
-          }
-        ],
-        [
-          {
-            "text": "【排除】",
+            "text": "【对照】",
             "style": "strong"
           },
           {
             "text": "A、C、D 都是凸多边形，能由平面与正方体表面相交得到。"
+          }
+        ],
+        [
+          {
+            "text": "【本题方法】",
+            "style": "strong"
+          },
+          {
+            "text": "本题是选非/找不同：先按方法逐项对照，再把唯一不同的选项留下。"
           }
         ],
         [
@@ -616,7 +784,10 @@
             "text": "。"
           }
         ]
-      ]
+      ],
+      "answerVerified": true,
+      "answerSource": "answer-key",
+      "answerNote": "讲义参考答案 印104–105"
     },
     {
       "id": "tuxing-c6-p5-q05",
@@ -629,9 +800,6 @@
       "questionId": 5,
       "stem": "下列选项中，不属于左侧立体图形的截面的是：",
       "answer": "A",
-      "answerVerified": true,
-      "answerSource": "answer-key",
-      "answerNote": "讲义参考答案 印104–105：第七节 空间类 截面图",
       "showAnalysisToggle": true,
       "defaultShowAnalysis": false,
       "stemMedia": {
@@ -676,11 +844,48 @@
       "analysis": [
         [
           {
-            "text": "【识别入口】",
+            "text": "【学习重点】",
+            "style": "strong"
+          },
+          {
+            "text": "先定切割方向，再看截面形状与特殊点；本题先抓「立体截面」。"
+          }
+        ],
+        [
+          {
+            "text": "【定位】",
             "style": "strong"
           },
           {
             "text": "正方体内部挖了一个上大下小的圆锥孔。"
+          }
+        ],
+        [
+          {
+            "text": "【先看选项】",
+            "style": "strong"
+          },
+          {
+            "text": "先看选项："
+          },
+          {
+            "text": "A ",
+            "style": "highlight-green"
+          },
+          {
+            "text": "项「孔内又套一圈，单个圆锥孔切不出双层孔洞」；"
+          },
+          {
+            "text": "B、C、D 与之不同，先标记差异。"
+          }
+        ],
+        [
+          {
+            "text": "【选项对照】",
+            "style": "strong"
+          },
+          {
+            "text": "A 画了两个同心圆孔，相当于孔内还有一层，与单孔结构不符。"
           }
         ],
         [
@@ -694,20 +899,20 @@
         ],
         [
           {
-            "text": "【对照选项】",
-            "style": "strong"
-          },
-          {
-            "text": "A 画了两个同心圆孔，相当于孔内还有一层，与单孔结构不符。"
-          }
-        ],
-        [
-          {
-            "text": "【排除】",
+            "text": "【对照】",
             "style": "strong"
           },
           {
             "text": "B、C、D 都只保留一个孔或完整外框。"
+          }
+        ],
+        [
+          {
+            "text": "【本题方法】",
+            "style": "strong"
+          },
+          {
+            "text": "本题是选非/找不同：先按方法逐项对照，再把唯一不同的选项留下。"
           }
         ],
         [
@@ -726,7 +931,10 @@
             "text": "。"
           }
         ]
-      ]
+      ],
+      "answerVerified": true,
+      "answerSource": "answer-key",
+      "answerNote": "讲义参考答案 印104–105"
     },
     {
       "id": "tuxing-c6-p5-q06",
@@ -739,9 +947,6 @@
       "questionId": 6,
       "stem": "左图为 3 个白色正方体和 4 个灰色正方体粘接而成的多面体，将其从任一方向剖开，下面哪一项不可能是该立体图形的截面？",
       "answer": "B",
-      "answerVerified": true,
-      "answerSource": "answer-key",
-      "answerNote": "讲义参考答案 印104–105：第七节 空间类 截面图",
       "showAnalysisToggle": true,
       "defaultShowAnalysis": false,
       "stemMedia": {
@@ -786,11 +991,48 @@
       "analysis": [
         [
           {
-            "text": "【识别入口】",
+            "text": "【学习重点】",
+            "style": "strong"
+          },
+          {
+            "text": "先定切割方向，再看截面形状与特殊点；本题先抓「粘接多面体」。"
+          }
+        ],
+        [
+          {
+            "text": "【定位】",
             "style": "strong"
           },
           {
             "text": "多面体由两层的白/灰小方块组成，截面颜色必须与切到的方块一致。"
+          }
+        ],
+        [
+          {
+            "text": "【先看选项】",
+            "style": "strong"
+          },
+          {
+            "text": "先看选项："
+          },
+          {
+            "text": "B ",
+            "style": "highlight-green"
+          },
+          {
+            "text": "项「2×2全灰需四灰块共面成方块，粘接方式不允许」；"
+          },
+          {
+            "text": "A、C、D 与之不同，先标记差异。"
+          }
+        ],
+        [
+          {
+            "text": "【选项对照】",
+            "style": "strong"
+          },
+          {
+            "text": "B 是 2×2 全灰，需要 4 个灰块且排成完整正方形，与粘接位置不符。"
           }
         ],
         [
@@ -804,20 +1046,20 @@
         ],
         [
           {
-            "text": "【对照选项】",
-            "style": "strong"
-          },
-          {
-            "text": "B 是 2×2 全灰，需要 4 个灰块且排成完整正方形，与粘接位置不符。"
-          }
-        ],
-        [
-          {
-            "text": "【排除】",
+            "text": "【对照】",
             "style": "strong"
           },
           {
             "text": "A、C、D 的颜色数量与排布都能在立体图中找到。"
+          }
+        ],
+        [
+          {
+            "text": "【本题方法】",
+            "style": "strong"
+          },
+          {
+            "text": "本题是选非/找不同：先按方法逐项对照，再把唯一不同的选项留下。"
           }
         ],
         [
@@ -836,7 +1078,10 @@
             "text": "。"
           }
         ]
-      ]
+      ],
+      "answerVerified": true,
+      "answerSource": "answer-key",
+      "answerNote": "讲义参考答案 印104–105"
     },
     {
       "id": "tuxing-c6-p5-q07",
@@ -849,9 +1094,6 @@
       "questionId": 7,
       "stem": "左图为 13 个白色正方体和 5 个灰色正方体组合而成的多面体，现用经 A、B、C 三个顶点的平面对该多面体进行切割，正确的截面是：",
       "answer": "B",
-      "answerVerified": true,
-      "answerSource": "answer-key",
-      "answerNote": "讲义参考答案 印104–105：第七节 空间类 截面图",
       "showAnalysisToggle": true,
       "defaultShowAnalysis": false,
       "stemMedia": {
@@ -896,11 +1138,48 @@
       "analysis": [
         [
           {
-            "text": "【识别入口】",
+            "text": "【学习重点】",
+            "style": "strong"
+          },
+          {
+            "text": "先定切割方向，再看截面形状与特殊点；本题先抓「13白5灰」。"
+          }
+        ],
+        [
+          {
+            "text": "【定位】",
             "style": "strong"
           },
           {
             "text": "三点截面，先连接同一平面上的 A、B，再作平行线。"
+          }
+        ],
+        [
+          {
+            "text": "【先看选项】",
+            "style": "strong"
+          },
+          {
+            "text": "先看选项："
+          },
+          {
+            "text": "B ",
+            "style": "highlight-green"
+          },
+          {
+            "text": "项「灰格只竖直两格，切面经过的灰块数量对不上」；"
+          },
+          {
+            "text": "A、C、D 与之不同，先标记差异。"
+          }
+        ],
+        [
+          {
+            "text": "【选项对照】",
+            "style": "strong"
+          },
+          {
+            "text": "B 的每排个数与灰格位置都与切割平面一致；A、C、D 的排数或灰格错位。"
           }
         ],
         [
@@ -923,11 +1202,38 @@
         ],
         [
           {
-            "text": "【对照选项】",
+            "text": "【对照】",
             "style": "strong"
           },
           {
-            "text": "B 的每排个数与灰格位置都与切割平面一致；A、C、D 的排数或灰格错位。"
+            "text": "逐项对照："
+          },
+          {
+            "text": "A「该项可能：三灰格呈L形，与切到的相邻灰块排布相符」"
+          },
+          {
+            "text": "；"
+          },
+          {
+            "text": "C「该项可能：灰格在左上成拐角三格，能与灰块位置对应」"
+          },
+          {
+            "text": "；"
+          },
+          {
+            "text": "D「该项可能：灰格两格并排，与顶层相连灰块的切法相符」"
+          },
+          {
+            "text": "。"
+          }
+        ],
+        [
+          {
+            "text": "【本题方法】",
+            "style": "strong"
+          },
+          {
+            "text": "本题是选非/找不同：先按方法逐项对照，再把唯一不同的选项留下。"
           }
         ],
         [
@@ -946,7 +1252,10 @@
             "text": "。"
           }
         ]
-      ]
+      ],
+      "answerVerified": true,
+      "answerSource": "answer-key",
+      "answerNote": "讲义参考答案 印104–105"
     },
     {
       "id": "tuxing-c6-p5-q08",
@@ -959,9 +1268,6 @@
       "questionId": 8,
       "stem": "下图为 15 个白色和 5 个灰色正方体组合而成的多面体，将其经 A、B、C 三个顶点切开后，正确的截面是：",
       "answer": "C",
-      "answerVerified": true,
-      "answerSource": "answer-key",
-      "answerNote": "讲义参考答案 印104–105：第七节 空间类 截面图",
       "showAnalysisToggle": true,
       "defaultShowAnalysis": false,
       "stemMedia": {
@@ -1006,11 +1312,48 @@
       "analysis": [
         [
           {
-            "text": "【识别入口】",
+            "text": "【学习重点】",
+            "style": "strong"
+          },
+          {
+            "text": "先定切割方向，再看截面形状与特殊点；本题先抓「15白5灰」。"
+          }
+        ],
+        [
+          {
+            "text": "【定位】",
             "style": "strong"
           },
           {
             "text": "同样是三点截面，先看 A、B、C 是否在同一平面。"
+          }
+        ],
+        [
+          {
+            "text": "【先看选项】",
+            "style": "strong"
+          },
+          {
+            "text": "先看选项："
+          },
+          {
+            "text": "C ",
+            "style": "highlight-green"
+          },
+          {
+            "text": "项「阶梯轮廓含右侧凸格，全部切到白块无灰格」；"
+          },
+          {
+            "text": "A、B、D 与之不同，先标记差异。"
+          }
+        ],
+        [
+          {
+            "text": "【选项对照】",
+            "style": "strong"
+          },
+          {
+            "text": "C 的阶梯轮廓与灰格位置都匹配；A、B、D 的轮廓或灰格数量不符。"
           }
         ],
         [
@@ -1033,11 +1376,38 @@
         ],
         [
           {
-            "text": "【对照选项】",
+            "text": "【排除】",
             "style": "strong"
           },
           {
-            "text": "C 的阶梯轮廓与灰格位置都匹配；A、B、D 的轮廓或灰格数量不符。"
+            "text": "逐项排除："
+          },
+          {
+            "text": "A「外轮廓少右侧凸出格，与平面切到的方块格数不符」"
+          },
+          {
+            "text": "；"
+          },
+          {
+            "text": "B「缺右侧凸出格，且右下灰格位置与切口不符」"
+          },
+          {
+            "text": "；"
+          },
+          {
+            "text": "D「右侧凸格标成灰格，该处切到的其实是白块」"
+          },
+          {
+            "text": "。"
+          }
+        ],
+        [
+          {
+            "text": "【本题方法】",
+            "style": "strong"
+          },
+          {
+            "text": "先想刀从哪切，再看截面边数/形状；三点截面先找特殊点。"
           }
         ],
         [
@@ -1056,7 +1426,10 @@
             "text": "。"
           }
         ]
-      ]
+      ],
+      "answerVerified": true,
+      "answerSource": "answer-key",
+      "answerNote": "讲义参考答案 印104–105"
     },
     {
       "id": "tuxing-c6-p5-q09",
@@ -1069,9 +1442,6 @@
       "questionId": 9,
       "stem": "左图为给定的多面体，将其沿过 A、B、C 三个顶点的平面切开后，正确的切面是：",
       "answer": "A",
-      "answerVerified": true,
-      "answerSource": "answer-key",
-      "answerNote": "讲义参考答案 印104–105：第七节 空间类 截面图",
       "showAnalysisToggle": true,
       "defaultShowAnalysis": false,
       "stemMedia": {
@@ -1116,11 +1486,48 @@
       "analysis": [
         [
           {
-            "text": "【识别入口】",
+            "text": "【学习重点】",
+            "style": "strong"
+          },
+          {
+            "text": "先定切割方向，再看截面形状与特殊点；本题先抓「过ABC」。"
+          }
+        ],
+        [
+          {
+            "text": "【定位】",
             "style": "strong"
           },
           {
             "text": "A 在顶部、B 在左侧、C 在右侧，三点确定一个斜切平面。"
+          }
+        ],
+        [
+          {
+            "text": "【先看选项】",
+            "style": "strong"
+          },
+          {
+            "text": "先看选项："
+          },
+          {
+            "text": "A ",
+            "style": "highlight-green"
+          },
+          {
+            "text": "项「上窄下宽梯形接下伸方块，三点切面连续完整」；"
+          },
+          {
+            "text": "B、C、D 与之不同，先标记差异。"
+          }
+        ],
+        [
+          {
+            "text": "【选项对照】",
+            "style": "strong"
+          },
+          {
+            "text": "A 的外轮廓与三点位置一致；B、C、D 的顶角或底边比例不符。"
           }
         ],
         [
@@ -1143,11 +1550,38 @@
         ],
         [
           {
-            "text": "【对照选项】",
+            "text": "【排除】",
             "style": "strong"
           },
           {
-            "text": "A 的外轮廓与三点位置一致；B、C、D 的顶角或底边比例不符。"
+            "text": "逐项排除："
+          },
+          {
+            "text": "B「底部小方块与主体断开，一刀切面不可能分家」"
+          },
+          {
+            "text": "；"
+          },
+          {
+            "text": "C「顶部为尖角三角形，与过A点的平顶轮廓不符」"
+          },
+          {
+            "text": "；"
+          },
+          {
+            "text": "D「顶部尖角且方块与主体分离，外轮廓不连续」"
+          },
+          {
+            "text": "。"
+          }
+        ],
+        [
+          {
+            "text": "【本题方法】",
+            "style": "strong"
+          },
+          {
+            "text": "先想刀从哪切，再看截面边数/形状；三点截面先找特殊点。"
           }
         ],
         [
@@ -1166,7 +1600,10 @@
             "text": "。"
           }
         ]
-      ]
+      ],
+      "answerVerified": true,
+      "answerSource": "answer-key",
+      "answerNote": "讲义参考答案 印104–105"
     },
     {
       "id": "tuxing-c6-p5-q10",
@@ -1179,9 +1616,6 @@
       "questionId": 10,
       "stem": "左边为给定的多面体，现用经 P、Q、R 三点的平面对其进行切割，切面为：",
       "answer": "B",
-      "answerVerified": true,
-      "answerSource": "answer-key",
-      "answerNote": "讲义参考答案 印104–105：第七节 空间类 截面图",
       "showAnalysisToggle": true,
       "defaultShowAnalysis": false,
       "stemMedia": {
@@ -1226,11 +1660,48 @@
       "analysis": [
         [
           {
-            "text": "【识别入口】",
+            "text": "【学习重点】",
+            "style": "strong"
+          },
+          {
+            "text": "先定切割方向，再看截面形状与特殊点；本题先抓「过PQR」。"
+          }
+        ],
+        [
+          {
+            "text": "【定位】",
             "style": "strong"
           },
           {
             "text": "P、Q、R 三点分布在不同的面上，先判断它们是否共面。"
+          }
+        ],
+        [
+          {
+            "text": "【先看选项】",
+            "style": "strong"
+          },
+          {
+            "text": "先看选项："
+          },
+          {
+            "text": "B ",
+            "style": "highlight-green"
+          },
+          {
+            "text": "项「窄高块加右下台阶，与P、Q、R三点切面一致」；"
+          },
+          {
+            "text": "A、C、D 与之不同，先标记差异。"
+          }
+        ],
+        [
+          {
+            "text": "【选项对照】",
+            "style": "strong"
+          },
+          {
+            "text": "B 的阶梯轮廓与三点位置一致；A、C、D 缺少台阶或方向相反。"
           }
         ],
         [
@@ -1253,11 +1724,38 @@
         ],
         [
           {
-            "text": "【对照选项】",
+            "text": "【排除】",
             "style": "strong"
           },
           {
-            "text": "B 的阶梯轮廓与三点位置一致；A、C、D 缺少台阶或方向相反。"
+            "text": "逐项排除："
+          },
+          {
+            "text": "A「三级阶梯轮廓，多出一级台阶，与凸起位置不符」"
+          },
+          {
+            "text": "；"
+          },
+          {
+            "text": "C「缺少左侧窄高凸起，切面高度不够」"
+          },
+          {
+            "text": "；"
+          },
+          {
+            "text": "D「纯L形，没有顶部凸起和台阶，与切口不符」"
+          },
+          {
+            "text": "。"
+          }
+        ],
+        [
+          {
+            "text": "【本题方法】",
+            "style": "strong"
+          },
+          {
+            "text": "先想刀从哪切，再看截面边数/形状；三点截面先找特殊点。"
           }
         ],
         [
@@ -1276,6 +1774,149 @@
             "text": "。"
           }
         ]
+      ],
+      "answerVerified": true,
+      "answerSource": "answer-key",
+      "answerNote": "讲义参考答案 印104–105"
+    },
+    {
+      "id": "tuxing-c6-p5-mindmap",
+      "type": "mind-map",
+      "title": "本页方法脑图",
+      "rootTitle": "截面图",
+      "rootSubtitle": [
+        {
+          "text": "先定切法，再看形状"
+        }
+      ],
+      "rootTone": "orange",
+      "branches": [
+        {
+          "id": "c6p5-cut",
+          "title": "切割原则",
+          "tone": "blue",
+          "children": [
+            {
+              "title": "刀面",
+              "subtitle": [
+                {
+                  "text": "一个平面切过去"
+                }
+              ]
+            },
+            {
+              "title": "边数",
+              "subtitle": [
+                {
+                  "text": "截面边数 = 刀面与立体相交面数"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "c6p5-common",
+          "title": "常见截面",
+          "tone": "cyan",
+          "children": [
+            {
+              "title": "正方体",
+              "subtitle": [
+                {
+                  "text": "三角/四边/五边/六边"
+                }
+              ]
+            },
+            {
+              "title": "圆柱/圆锥",
+              "subtitle": [
+                {
+                  "text": "圆/椭圆/矩形/三角形"
+                }
+              ]
+            },
+            {
+              "title": "空心/粘接",
+              "subtitle": [
+                {
+                  "text": "先看是否切到空腔"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "c6p5-three",
+          "title": "三点截面",
+          "tone": "purple",
+          "children": [
+            {
+              "title": "找特殊点",
+              "subtitle": [
+                {
+                  "text": "顶点/中点/棱上点"
+                }
+              ]
+            },
+            {
+              "title": "连线",
+              "subtitle": [
+                {
+                  "text": "同面连线，异面找辅助点"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "footerFlow": {
+        "title": "做题顺序",
+        "steps": [
+          {
+            "title": "想刀面",
+            "tone": "blue"
+          },
+          {
+            "title": "看边数/形状",
+            "tone": "cyan"
+          },
+          {
+            "title": "特殊点排除",
+            "tone": "orange"
+          }
+        ]
+      }
+    },
+    {
+      "id": "tuxing-c6-p5-checklist",
+      "type": "checklist",
+      "title": "截面检查清单",
+      "variant": "warning",
+      "items": [
+        {
+          "checked": true,
+          "content": [
+            {
+              "text": "先想刀面从哪切，截面边数由相交面数决定。"
+            }
+          ]
+        },
+        {
+          "checked": true,
+          "content": [
+            {
+              "text": "空心/粘接体先看是否切到空腔或接缝。"
+            }
+          ]
+        },
+        {
+          "checked": true,
+          "content": [
+            {
+              "text": "三点截面先找特殊点，同面连线、异面找辅助点。"
+            }
+          ]
+        }
       ]
     },
     {

@@ -2,297 +2,325 @@
   "id": "tuxing-c3-p3",
   "nodeId": "tuxing-tuxing-c3-p3",
   "title": "3.3 曲直性与开闭性：1/2、2/3 与生活化图形",
-  "subtitle": "第三讲 · 3.3 曲直/开闭（讲义印39–42；笔记P28–30）",
   "accessLevel": "free",
   "accessible": true,
-  "intro": [
-    [
-      {
-        "text": "本页处理属性的另外两个分支：出现曲线先看曲直，出现生活化图形或缺口先看开闭。两者都不明显时再进入数量。"
-      }
-    ]
-  ],
+  "subtitle": "第三讲 · 3.3 曲直/开闭（讲义印39–42；笔记P28–30）",
   "sectionNav": {
-    "title": "本页导航",
+    "title": "本节导航",
     "items": [
       {
-        "id": "tuxing-c3-p3-nav-1",
-        "label": "曲直性",
-        "targetBlockId": "tuxing-c3-p3-b2"
+        "id": "c3-p3-nav-1",
+        "label": "曲直入口",
+        "targetBlockId": "tuxing-c3-p3-c3-p3-b1-curve-intro"
       },
       {
-        "id": "tuxing-c3-p3-nav-2",
-        "label": "开闭性",
-        "targetBlockId": "tuxing-c3-p3-b3"
-      },
-      {
-        "id": "tuxing-c3-p3-nav-3",
-        "label": "例13",
+        "id": "c3-p3-nav-2",
+        "label": "1/2 曲线",
         "targetBlockId": "tuxing-c3-p3-q01"
       },
       {
-        "id": "tuxing-c3-p3-nav-4",
-        "label": "例15",
+        "id": "c3-p3-nav-3",
+        "label": "2/3 曲线",
         "targetBlockId": "tuxing-c3-p3-q03"
       },
       {
-        "id": "tuxing-c3-p3-nav-5",
-        "label": "属性导图",
-        "targetBlockId": "tuxing-c3-p3-b11"
+        "id": "c3-p3-nav-4",
+        "label": "开闭判断",
+        "targetBlockId": "tuxing-c3-p3-c3-p4-b1-open-close-intro"
       },
       {
-        "id": "tuxing-c3-p3-nav-6",
-        "label": "本页总结",
-        "targetBlockId": "tuxing-c3-p3-b10"
+        "id": "c3-p3-nav-5",
+        "label": "例16",
+        "targetBlockId": "tuxing-c3-p3-q04"
+      },
+      {
+        "id": "c3-p3-nav-6",
+        "label": "属性串讲",
+        "targetBlockId": "tuxing-c3-p3-c3-p3-b2-curve-summary"
       }
     ]
   },
   "blocks": [
     {
-      "id": "tuxing-c3-p3-b1",
-      "type": "section-heading",
-      "title": "一、出现曲线，先看曲直",
-      "subtitle": "1/2、2/3 曲线 → 曲直性"
-    },
-    {
-      "id": "tuxing-c3-p3-b2",
+      "id": "tuxing-c3-p3-c3-p3-b1-curve-intro",
       "type": "key-point",
-      "title": "曲直性：三类图形",
-      "revealVariant": "list",
-      "points": [
+      "title": "曲直性：看曲线出现比例",
+      "titleVariant": "section",
+      "revealVariant": "subtle",
+      "showBullet": false,
+      "points": [],
+      "sectionsLayout": "stack",
+      "sections": [
         {
-          "content": [
+          "tone": "info",
+          "layout": "media-right",
+          "mediaVerticalAlign": "center",
+          "embeddedMedia": {
+            "src": "assets/59dda4906a545404e9ea35f04f1a6a0adfded1813d52c66098591fff719d2b7a.png",
+            "alt": "曲直性出题图形：1/2、2/3 的曲线比例示例",
+            "maxWidth": "24rem"
+          },
+          "points": [
             {
-              "text": "全直线：",
-              "style": "strong"
+              "label": "1. 出题者作图",
+              "labelTone": "info",
+              "content": [
+                {
+                  "text": "题干中会刻意安排"
+                },
+                {
+                  "text": "曲线",
+                  "style": "concept-purple"
+                },
+                {
+                  "text": "，但通常不是全都带曲线，而是落在"
+                },
+                {
+                  "text": "1/2",
+                  "style": "highlight-blue"
+                },
+                {
+                  "text": "或"
+                },
+                {
+                  "text": "2/3",
+                  "style": "highlight-blue"
+                },
+                {
+                  "text": "这种比例。"
+                }
+              ]
             },
             {
-              "text": "所有线条都是直线；如矩形、三角形组合。"
+              "label": "2. 解题思路",
+              "labelTone": "success",
+              "content": [
+                {
+                  "text": "先判断“每幅图图案不同”，再看曲线是否形成"
+                },
+                {
+                  "text": "1/2、2/3",
+                  "style": "highlight-blue"
+                },
+                {
+                  "text": "，由此定位到"
+                },
+                {
+                  "text": "曲直性",
+                  "style": "concept-purple"
+                },
+                {
+                  "text": "。"
+                }
+              ]
             }
           ]
         },
         {
-          "content": [
+          "tone": "neutral",
+          "layout": "stacked-pairs",
+          "points": [
             {
-              "text": "全曲线：",
-              "style": "strong"
+              "label": "基础分类",
+              "labelTone": "neutral",
+              "content": [
+                {
+                  "text": "先区分"
+                },
+                {
+                  "text": "全直线",
+                  "style": "concept-green"
+                },
+                {
+                  "text": "、"
+                },
+                {
+                  "text": "全曲线",
+                  "style": "concept-cyan"
+                },
+                {
+                  "text": "、"
+                },
+                {
+                  "text": "曲线+直线",
+                  "style": "concept-purple"
+                },
+                {
+                  "text": "三类。"
+                }
+              ]
+            }
+          ],
+          "embeddedMediaItems": [
+            {
+              "src": "assets/e4ede5bca25f4910a619458cd20d7c39d87e007826875026a7976a2c1e6a3fd5.png",
+              "alt": "全直线示意图",
+              "maxWidth": "6rem",
+              "imageLabels": [
+                [
+                  {
+                    "text": "全直线",
+                    "style": "concept-green"
+                  }
+                ]
+              ],
+              "caption": [
+                {
+                  "text": "单独一类：只由直线构成，先和"
+                },
+                {
+                  "text": "有曲线",
+                  "style": "highlight-yellow"
+                },
+                {
+                  "text": "图形分开。"
+                }
+              ]
             },
             {
-              "text": "所有线条都是曲线；如圆、云朵、笑脸。"
+              "src": "assets/68c06707fdaf3b1ebcdfa905144f93ac76f3e13d3264fb15de4f356efb967d09.png",
+              "alt": "全曲线和曲线加直线示意图",
+              "maxWidth": "13rem",
+              "imageLabels": [
+                [
+                  {
+                    "text": "全曲线",
+                    "style": "concept-cyan"
+                  }
+                ],
+                [
+                  {
+                    "text": "曲线+直线",
+                    "style": "concept-purple"
+                  }
+                ]
+              ],
+              "caption": [
+                {
+                  "text": "后两类可合并：都属于"
+                },
+                {
+                  "text": "有曲线",
+                  "style": "highlight-yellow"
+                },
+                {
+                  "text": "。高频区分时，注意后一类可能只出现一小段曲线。"
+                }
+              ]
             }
           ]
         },
         {
-          "content": [
+          "tone": "warning",
+          "points": [
             {
-              "text": "曲线+直线：",
-              "style": "strong"
+              "label": "不要跳步",
+              "labelTone": "warning",
+              "content": [
+                {
+                  "text": "规则图形仍要先快速排一遍"
+                },
+                {
+                  "text": "对称性",
+                  "style": "concept-blue"
+                },
+                {
+                  "text": "；对称性走不通时，再抓"
+                },
+                {
+                  "text": "1/2、2/3 曲线",
+                  "style": "highlight-blue"
+                },
+                {
+                  "text": "进入曲直性。"
+                }
+              ]
             },
             {
-              "text": "两者都有；这是高频区分点，不要只看到曲线就归为“全曲线”。"
-            }
-          ]
-        },
-        {
-          "content": [
-            {
-              "text": "灵活处理：",
-              "style": "strong"
-            },
-            {
-              "text": "题目只分“有曲线/无曲线”时，全曲线和曲线+直线可归为一类。"
+              "label": "灵活处理",
+              "labelTone": "warning",
+              "content": [
+                {
+                  "text": "一组图、分组分类多见"
+                },
+                {
+                  "text": "1/2",
+                  "style": "highlight-blue"
+                },
+                {
+                  "text": "；两组图、九宫格更常见"
+                },
+                {
+                  "text": "2/3",
+                  "style": "highlight-blue"
+                },
+                {
+                  "text": "。全部都是曲线时，反而更像数量方向。"
+                }
+              ]
             }
           ]
         }
-      ]
-    },
-    {
-      "id": "tuxing-c3-p3-b3",
-      "type": "key-point",
-      "title": "开闭性：三类图形",
-      "revealVariant": "list",
-      "points": [
-        {
-          "content": [
-            {
-              "text": "全开放：",
-              "style": "strong"
-            },
-            {
-              "text": "没有封闭面，线条有明显缺口。"
-            }
-          ]
-        },
-        {
-          "content": [
-            {
-              "text": "全封闭：",
-              "style": "strong"
-            },
-            {
-              "text": "所有线条围成封闭面，没有向外伸出的线。"
-            }
-          ]
-        },
-        {
-          "content": [
-            {
-              "text": "半开半闭：",
-              "style": "strong"
-            },
-            {
-              "text": "有封闭面，但面外还有线；如 Q、带尾巴的圆。"
-            }
-          ]
-        },
-        {
-          "content": [
-            {
-              "text": "生活化：",
-              "style": "strong"
-            },
-            {
-              "text": "云朵、齿轮、箭头等生活符号优先看开闭。"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "id": "tuxing-c3-p3-b4",
-      "type": "compare",
-      "title": "曲直 vs 开闭",
-      "leftTitle": "曲直看线条",
-      "rightTitle": "开闭看缺口",
-      "leftItems": [
-        {
-          "content": [
-            {
-              "text": "出现曲线（1/2、2/3）"
-            }
-          ]
-        },
-        {
-          "content": [
-            {
-              "text": "线条是直线还是曲线"
-            }
-          ]
-        },
-        {
-          "content": [
-            {
-              "text": "全直线/全曲线/曲线+直线"
-            }
-          ]
-        }
-      ],
-      "rightItems": [
-        {
-          "content": [
-            {
-              "text": "生活化图形"
-            }
-          ]
-        },
-        {
-          "content": [
-            {
-              "text": "图形有没有封闭面"
-            }
-          ]
-        },
-        {
-          "content": [
-            {
-              "text": "全开/全闭/半开半闭"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "id": "tuxing-c3-p3-b5",
-      "type": "table",
-      "title": "曲直/开闭的判定信号",
-      "columns": [
-        "信号",
-        "优先看",
-        "做法"
-      ],
-      "rows": [
-        [
-          "出现 1/2、2/3 曲线",
-          "曲直性",
-          "数曲线图形/总图形"
-        ],
-        [
-          "全直线 vs 曲线+直线",
-          "曲直性",
-          "逐幅看有没有直线"
-        ],
-        [
-          "生活化图形",
-          "开闭性",
-          "看封闭面与缺口"
-        ],
-        [
-          "明显缺口",
-          "开闭性",
-          "全开/全闭/半开半闭"
-        ]
       ]
     },
     {
       "id": "tuxing-c3-p3-q01",
       "type": "example-reveal",
+      "title": "例13 曲直性-1/2（一组图） · 讲义印40/笔记P28",
       "source": "【2026联考事业】",
       "sourceBadgeVariant": "heading",
-      "title": "例13 曲直性：1/2（一组图） · 讲义印40/笔记P28",
       "isRealQuestion": true,
       "wrongNotebookEligible": false,
       "questionId": 13,
-      "stem": "从所给的四个选项中，选择最合适的一个填入问号处，使之呈现一定的规律性。",
+      "stem": [
+        {
+          "text": "从所给的四个选项中，选择最合适的一个填入问号处，使之呈现一定的规律性。"
+        }
+      ],
       "stemMedia": {
-        "src": "assets/9ab101e043087535341924a4d31d01c09a782c344f1559ae28cfbb26bb518416.png",
-        "alt": "例13 曲直性：1/2（一组图） 题干图",
-        "maxWidth": "min(44rem, 100%)"
+        "src": "assets/a5e14d92914abd37e87c957bf04c340522de44c7165348a61d9d83a1f661e26f.png",
+        "alt": "例13 曲直性-1/2（一组图）题干图",
+        "maxWidth": "36rem"
       },
       "options": [
         {
           "key": "A",
           "text": [],
           "media": {
-            "src": "assets/37b402ebacf35865e528497515a8abdb9026edbfe1db17b096cfc0440cb15b07.png",
-            "alt": "例13 曲直性：1/2（一组图） 选项 A",
-            "maxWidth": "min(8.5rem, 100%)"
+            "src": "assets/3a679d9124481b91fee485db74b69ea4d51864b24b26b36c6899849aa632cc48.png",
+            "alt": "例13 选项 A",
+            "maxWidth": "8.5rem",
+            "maxHeight": "5.5rem"
           }
         },
         {
           "key": "B",
           "text": [],
           "media": {
-            "src": "assets/df59facae60f25441647515057b00adf4c17bb6e3699b80d84ef41e46298456d.png",
-            "alt": "例13 曲直性：1/2（一组图） 选项 B",
-            "maxWidth": "min(8.5rem, 100%)"
+            "src": "assets/03900d813eb6d381b9fe6d2b0c1254b156236746389256a82a3ba91ad8e36019.png",
+            "alt": "例13 选项 B",
+            "maxWidth": "8.5rem",
+            "maxHeight": "5.5rem"
           }
         },
         {
           "key": "C",
           "text": [],
           "media": {
-            "src": "assets/421a3701b8ee2ac4a8e3b319dec96ce0ba115b2c35630c8b766d5e9993a08bac.png",
-            "alt": "例13 曲直性：1/2（一组图） 选项 C",
-            "maxWidth": "min(8.5rem, 100%)"
+            "src": "assets/779c55c601b0a2609a4614be233f2bc83149ed74e380eb138330914531d63ead.png",
+            "alt": "例13 选项 C",
+            "maxWidth": "8.5rem",
+            "maxHeight": "5.5rem"
           }
         },
         {
           "key": "D",
           "text": [],
           "media": {
-            "src": "assets/1b9aed79b05740a27911e7fb1f259bcf76e3e3ba2bc03a06ee2eaa852418eef4.png",
-            "alt": "例13 曲直性：1/2（一组图） 选项 D",
-            "maxWidth": "min(8.5rem, 100%)"
+            "src": "assets/112b90511a38bb2c779909505b0d4f73f8a5f103b29fb1db971ef40630f764c8.png",
+            "alt": "例13 选项 D",
+            "maxWidth": "8.5rem",
+            "maxHeight": "5.5rem"
           }
         }
       ],
@@ -300,43 +328,75 @@
       "analysis": [
         [
           {
-            "text": "【识别入口】",
+            "text": "【学习重点】",
             "style": "strong"
           },
           {
-            "text": "每幅图案不同，但出现明显曲线；先看曲直，不看对称。"
+            "text": "① 如何识别考点；② 如何考查。"
           }
         ],
         [
           {
-            "text": "【规律】",
+            "text": "【做题思路】",
             "style": "strong"
           },
           {
-            "text": "①③⑤为"
+            "text": "前两幅图没有关联，属性优先；题干规则，所以先看"
           },
           {
-            "text": "纯直线",
-            "style": "highlight-yellow"
+            "text": "对称性",
+            "style": "concept-blue"
           },
           {
-            "text": "图形，②④⑥为"
+            "text": "是否能走通；从识别角度验证，第 5 幅是中心对称，轴对称方向/细化走不通。"
+          }
+        ],
+        [
+          {
+            "text": "【再抓比例】",
+            "style": "strong"
+          },
+          {
+            "text": "此时再看曲线：若问号也带曲线，6 幅中有 3 幅带曲线，正好是"
+          },
+          {
+            "text": "1/2",
+            "style": "highlight-blue"
+          },
+          {
+            "text": "，因此转向"
+          },
+          {
+            "text": "曲直性",
+            "style": "concept-purple"
+          },
+          {
+            "text": "。"
+          }
+        ],
+        [
+          {
+            "text": "【具体考法】",
+            "style": "strong"
+          },
+          {
+            "text": "题干按“全直、曲+直、全直、曲+直、全直”交替，问号应补"
           },
           {
             "text": "曲线+直线",
-            "style": "highlight-yellow"
+            "style": "concept-purple"
           },
           {
-            "text": "组合；问号处应接曲线+直线。"
+            "text": "。"
           }
         ],
         [
           {
-            "text": "【对照选项】",
+            "text": "【选项取舍】",
             "style": "strong"
           },
           {
-            "text": "B 同时含曲线和直线；A、D 纯曲线，C 纯直线。"
+            "text": "A、D 是全曲，C 是全直，只有 B 既有曲线又有直线。"
           }
         ],
         [
@@ -345,37 +405,47 @@
             "style": "strong"
           },
           {
-            "text": "选 "
-          },
-          {
-            "text": "B",
-            "style": "highlight-green"
-          },
-          {
-            "text": "。"
+            "text": "选 B。"
           }
         ]
       ],
-      "answerVerified": true,
-      "answerSource": "answer-key",
-      "answerNote": "讲义参考答案 印104–105：第四节 属性规律 曲直/开闭",
       "showAnalysisToggle": true,
-      "defaultShowAnalysis": false
+      "defaultShowAnalysis": false,
+      "analysisSupplements": [
+        {
+          "id": "tuxing-c3-p3-q01-s1",
+          "insertAfterLine": 0,
+          "embeddedMedia": {
+            "src": "assets/aa0daa812d52bf23be023e239a60841c5ded0c885ff8a98612d1c5be60c59eb6.png",
+            "alt": "例13 过程图：全直与曲线加直线交替，答案 B",
+            "maxWidth": "22rem"
+          },
+          "layout": "float-right",
+          "mediaVerticalAlign": "start"
+        }
+      ],
+      "answerVerified": true,
+      "answerSource": "shanganla",
+      "answerNote": "上岸啦图推命题思维（2027）· tuxingtuili2027-c3-p3 · 页面答案 B"
     },
     {
       "id": "tuxing-c3-p3-q02",
       "type": "example-reveal",
+      "title": "例14 曲直性-1/2（分组分类） · 讲义印40/笔记P28",
       "source": "【2026内蒙古】",
       "sourceBadgeVariant": "heading",
-      "title": "例14 曲直性：1/2（分组分类） · 讲义印40/笔记P28",
       "isRealQuestion": true,
       "wrongNotebookEligible": false,
       "questionId": 14,
-      "stem": "把下面的六个图形分为两类，使每一类图形都有各自的共同特征或规律，分类正确的一项是：",
+      "stem": [
+        {
+          "text": "把下面的六个图形分为两类，使每一类图形都有各自的共同特征或规律，选择分类正确的一项。"
+        }
+      ],
       "stemMedia": {
-        "src": "assets/777149fbf0c801a5ca9f8eae159bd03208a2cd0656883f5f0480b455971ef3b9.png",
-        "alt": "例14 曲直性：1/2（分组分类） 题干图",
-        "maxWidth": "min(44rem, 100%)"
+        "src": "assets/b6f1929da4b31dfc1e5bf2f906f078d41ff61aed1a82cbf566bf6427bd6064a0.png",
+        "alt": "例14 曲直性-1/2（分组分类）题图",
+        "maxWidth": "26rem"
       },
       "options": [
         {
@@ -415,43 +485,128 @@
       "analysis": [
         [
           {
-            "text": "【识别入口】",
+            "text": "【学习重点】",
             "style": "strong"
           },
           {
-            "text": "六幅图都有立体感或曲线，先看整体曲直；对称轴只有 1–2 条，无法分组。"
+            "text": "① 如何识别考点；② 如何考查。"
           }
         ],
         [
           {
-            "text": "【规律】",
+            "text": "【先定位】",
             "style": "strong"
           },
           {
-            "text": "①圆柱、②五角星+圆、⑥圆+叉都是"
+            "text": "前两幅图没有相同图案，先在属性、数量、图形关系里找；六幅图都比较规则，"
+          },
+          {
+            "text": "对称性",
+            "style": "concept-blue"
+          },
+          {
+            "text": "不能跳过，先看它能不能走通。"
+          }
+        ],
+        [
+          {
+            "text": "【识别对称】",
+            "style": "strong"
+          },
+          {
+            "text": "识别阶段先分类型：能画对称轴的图，先看它是普通"
+          },
+          {
+            "text": "轴对称",
+            "style": "concept-blue"
+          },
+          {
+            "text": "，还是能画互相垂直对称轴的"
+          },
+          {
+            "text": "轴+中心",
+            "style": "concept-blue"
+          },
+          {
+            "text": "；不是把每幅图的对称轴全部数完。"
+          }
+        ],
+        [
+          {
+            "text": "【卡点在⑥】",
+            "style": "strong"
+          },
+          {
+            "text": "第 6 幅是"
+          },
+          {
+            "text": "轴+中心",
+            "style": "concept-blue"
+          },
+          {
+            "text": "，和其他普通轴对称图形不能稳定分组；如果⑥也只是一条轴，才需要继续试方向、线、面、点等细化关系。"
+          }
+        ],
+        [
+          {
+            "text": "【避免跳步】",
+            "style": "strong"
+          },
+          {
+            "text": "第 5 幅有空间感，但本题不是空间重构，仍按平面属性看；对称性识别走不通后，再换角度。"
+          }
+        ],
+        [
+          {
+            "text": "【再抓比例】",
+            "style": "strong"
+          },
+          {
+            "text": "再看"
+          },
+          {
+            "text": "曲直性",
+            "style": "concept-purple"
+          },
+          {
+            "text": "：①②⑥带曲线，③④⑤不带曲线，六幅中正好一半有曲线，符合"
+          },
+          {
+            "text": "1/2",
+            "style": "highlight-blue"
+          },
+          {
+            "text": "，转到"
+          },
+          {
+            "text": "曲直性",
+            "style": "concept-purple"
+          },
+          {
+            "text": "。"
+          }
+        ],
+        [
+          {
+            "text": "【分组结果】",
+            "style": "strong"
+          },
+          {
+            "text": "①②⑥都是"
           },
           {
             "text": "曲线+直线",
-            "style": "highlight-yellow"
+            "style": "concept-purple"
           },
           {
-            "text": "；③④⑤为"
+            "text": "；③④⑤都是"
           },
           {
-            "text": "纯直线",
-            "style": "highlight-yellow"
+            "text": "全直线",
+            "style": "concept-green"
           },
           {
-            "text": "图形。"
-          }
-        ],
-        [
-          {
-            "text": "【对照选项】",
-            "style": "strong"
-          },
-          {
-            "text": "D 分组①②⑥/③④⑤，符合曲直分组。"
+            "text": "。"
           }
         ],
         [
@@ -460,73 +615,87 @@
             "style": "strong"
           },
           {
-            "text": "选 "
-          },
-          {
-            "text": "D",
-            "style": "highlight-green"
-          },
-          {
-            "text": "。"
+            "text": "选 D。"
           }
         ]
       ],
-      "answerVerified": true,
-      "answerSource": "answer-key",
-      "answerNote": "讲义参考答案 印104–105：第四节 属性规律 曲直/开闭",
       "showAnalysisToggle": true,
-      "defaultShowAnalysis": false
+      "defaultShowAnalysis": false,
+      "analysisSupplements": [
+        {
+          "id": "tuxing-c3-p3-q02-s1",
+          "insertAfterLine": 0,
+          "embeddedMedia": {
+            "src": "assets/70c026ecc00ec1d8926df5a3a872469b09479fa88edddae458f8203382a56901.png",
+            "alt": "例14 过程图：①②⑥曲线加直线，③④⑤全直线",
+            "maxWidth": "20rem"
+          },
+          "layout": "float-right",
+          "mediaVerticalAlign": "start"
+        }
+      ],
+      "answerVerified": true,
+      "answerSource": "shanganla",
+      "answerNote": "上岸啦图推命题思维（2027）· tuxingtuili2027-c3-p3 · 页面答案 D"
     },
     {
       "id": "tuxing-c3-p3-q03",
       "type": "example-reveal",
+      "title": "例15 曲直性-2/3（九宫格） · 讲义印41/笔记P29",
       "source": "【2025安徽】",
       "sourceBadgeVariant": "heading",
-      "title": "例15 曲直性：2/3（九宫格） · 讲义印41/笔记P29",
       "isRealQuestion": true,
       "wrongNotebookEligible": false,
       "questionId": 15,
-      "stem": "从所给的四个选项中，选择最合适的一个填入问号处，使之呈现一定的规律性。",
+      "stem": [
+        {
+          "text": "从所给的四个选项中，选择最合适的一个填入问号处，使之呈现一定的规律性。"
+        }
+      ],
       "stemMedia": {
-        "src": "assets/d588ba187cd7b699f36129e118c7ef00e102c67c8b4f511756c5221bee010913.png",
-        "alt": "例15 曲直性：2/3（九宫格） 题干图",
-        "maxWidth": "min(44rem, 100%)"
+        "src": "assets/3af81c2232477cccb0f1d86a54ff97f78e2fdc7d6344f2545ffc8ea3a5915584.png",
+        "alt": "例15 曲直性-2/3（九宫格）题干图",
+        "maxWidth": "22rem"
       },
       "options": [
         {
           "key": "A",
           "text": [],
           "media": {
-            "src": "assets/1a8b85e520f74d6ba8e4c456cb015651c2914e38706d63fa9a8472f73c7247cc.png",
-            "alt": "例15 曲直性：2/3（九宫格） 选项 A",
-            "maxWidth": "min(8.5rem, 100%)"
+            "src": "assets/cf7e727681e41de3733298a500d277399c425d76769e5dc6c127cde661cedfd3.png",
+            "alt": "例15 选项 A",
+            "maxWidth": "7.5rem",
+            "maxHeight": "5.5rem"
           }
         },
         {
           "key": "B",
           "text": [],
           "media": {
-            "src": "assets/eea15939e51d3b16e79c8dc0c60ce76dfff293b2707ea7f030032d6cc47492b5.png",
-            "alt": "例15 曲直性：2/3（九宫格） 选项 B",
-            "maxWidth": "min(8.5rem, 100%)"
+            "src": "assets/0a3faec89ed8f76953a42a0adc22673f97c1766ba0238d0f6482284cfe53b552.png",
+            "alt": "例15 选项 B",
+            "maxWidth": "7.5rem",
+            "maxHeight": "5.5rem"
           }
         },
         {
           "key": "C",
           "text": [],
           "media": {
-            "src": "assets/97a9ad59d2c8904331cd4ca479cd16be4abd59ebeffdd3b36831e9752de47ccb.png",
-            "alt": "例15 曲直性：2/3（九宫格） 选项 C",
-            "maxWidth": "min(8.5rem, 100%)"
+            "src": "assets/10ee669bc16c770df140bcaab8aea0169ceec2d4c48cbb8dc1fa5e9818955e77.png",
+            "alt": "例15 选项 C",
+            "maxWidth": "7.5rem",
+            "maxHeight": "5.5rem"
           }
         },
         {
           "key": "D",
           "text": [],
           "media": {
-            "src": "assets/bfb05bc986b4b84e6c07a75fa30ce78a689988d18c5d0e4176b0293f74f36bcc.png",
-            "alt": "例15 曲直性：2/3（九宫格） 选项 D",
-            "maxWidth": "min(8.5rem, 100%)"
+            "src": "assets/5eea9dcef779f0fa05a7112771b4acdc0a264417a35a9785bc266bb72d35e06d.png",
+            "alt": "例15 选项 D",
+            "maxWidth": "7.5rem",
+            "maxHeight": "5.5rem"
           }
         }
       ],
@@ -534,36 +703,133 @@
       "analysis": [
         [
           {
+            "text": "【学习重点】",
+            "style": "strong"
+          },
+          {
+            "text": "① 如何识别考点；② 如何考查。"
+          }
+        ],
+        [
+          {
             "text": "【识别入口】",
             "style": "strong"
           },
           {
-            "text": "九宫格，图案都是生活化物体；先看每列/每行的曲直属性。"
+            "text": "前两幅图没有相同图案，先在属性、数量、图形关系里找；九宫格里的图形有生活化感觉，但"
+          },
+          {
+            "text": "生活化",
+            "style": "concept-orange"
+          },
+          {
+            "text": "只是弱提示，曲线比例更直接，优先级可记为："
+          },
+          {
+            "text": "生活化",
+            "style": "concept-orange"
+          },
+          {
+            "text": " < "
+          },
+          {
+            "text": "曲直性",
+            "style": "concept-purple"
+          },
+          {
+            "text": "。"
           }
         ],
         [
           {
-            "text": "【规律】",
+            "text": "【先排对称】",
             "style": "strong"
           },
           {
-            "text": "按列看，前两列以纯曲线、纯直线为主，第三列的共同特征是"
+            "text": "题干中有不对称的图形，"
+          },
+          {
+            "text": "对称轴",
+            "style": "concept-blue"
+          },
+          {
+            "text": "这条路先停；不要继续在轴数、方向等细化关系上发散。"
+          }
+        ],
+        [
+          {
+            "text": "【抓强特征】",
+            "style": "strong"
+          },
+          {
+            "text": "再看曲线：如果问号也带曲线，9 幅中有 6 幅带曲线，即"
+          },
+          {
+            "text": "2/3",
+            "style": "highlight-blue"
+          },
+          {
+            "text": "，因此优先转"
+          },
+          {
+            "text": "曲直性",
+            "style": "concept-purple"
+          },
+          {
+            "text": "。"
+          }
+        ],
+        [
+          {
+            "text": "【验证列规律】",
+            "style": "strong"
+          },
+          {
+            "text": "定位后再看列：第一列"
+          },
+          {
+            "text": "全曲线",
+            "style": "concept-cyan"
+          },
+          {
+            "text": "，第二列"
+          },
+          {
+            "text": "全直线",
+            "style": "concept-green"
+          },
+          {
+            "text": "，第三列应为"
           },
           {
             "text": "曲线+直线",
-            "style": "highlight-yellow"
+            "style": "concept-purple"
           },
           {
-            "text": "；问号处应接曲线+直线。"
+            "text": "。"
           }
         ],
         [
           {
-            "text": "【对照选项】",
+            "text": "【选项取舍】",
             "style": "strong"
           },
           {
-            "text": "D 羽毛球（羽毛曲线+球头直线）符合；A 纯直线，B、C 纯曲线。"
+            "text": "A 是"
+          },
+          {
+            "text": "全直线",
+            "style": "concept-green"
+          },
+          {
+            "text": "，B、C 是"
+          },
+          {
+            "text": "全曲线",
+            "style": "concept-cyan"
+          },
+          {
+            "text": "，只有 D 同时有曲线和直线。"
           }
         ],
         [
@@ -572,73 +838,311 @@
             "style": "strong"
           },
           {
-            "text": "选 "
-          },
-          {
-            "text": "D",
-            "style": "highlight-green"
-          },
-          {
-            "text": "。"
+            "text": "选 D。"
           }
         ]
       ],
-      "answerVerified": true,
-      "answerSource": "answer-key",
-      "answerNote": "讲义参考答案 印104–105：第四节 属性规律 曲直/开闭",
       "showAnalysisToggle": true,
-      "defaultShowAnalysis": false
+      "defaultShowAnalysis": false,
+      "analysisSupplements": [
+        {
+          "id": "tuxing-c3-p3-q03-s1",
+          "insertAfterLine": 0,
+          "embeddedMedia": {
+            "src": "assets/70531fc979800699d6d16b4b4eeb6afff727f7d0e9f2344ba3c78de1e9098a25.png",
+            "alt": "例15 过程图：第一列全曲、第二列全直、第三列曲线加直线，答案 D",
+            "maxWidth": "20rem"
+          },
+          "layout": "float-right",
+          "mediaVerticalAlign": "start"
+        }
+      ],
+      "answerVerified": true,
+      "answerSource": "shanganla",
+      "answerNote": "上岸啦图推命题思维（2027）· tuxingtuili2027-c3-p3 · 页面答案 D"
+    },
+    {
+      "id": "tuxing-c3-p3-c3-p4-b1-open-close-intro",
+      "type": "key-point",
+      "title": "开闭性：生活化图形，先看有没有面",
+      "titleVariant": "section",
+      "revealVariant": "subtle",
+      "showBullet": false,
+      "points": [],
+      "sectionsLayout": "stack",
+      "sections": [
+        {
+          "tone": "info",
+          "layout": "media-right",
+          "mediaVerticalAlign": "center",
+          "embeddedMedia": {
+            "src": "assets/60eb7b92325e682fdd2c529cc2936b71d50ee615987e633a9ffd8dee91e93150.png",
+            "alt": "开闭性出题信号：生活化图形和明显缺口示意",
+            "maxWidth": "34rem"
+          },
+          "points": [
+            {
+              "label": "1. 出题者作图",
+              "labelTone": "info",
+              "content": [
+                {
+                  "text": "看到"
+                },
+                {
+                  "text": "生活化图形",
+                  "style": "underline-wavy"
+                },
+                {
+                  "text": "，或完整图形被故意擦出"
+                },
+                {
+                  "text": "明显缺口",
+                  "style": "highlight-yellow"
+                },
+                {
+                  "text": "，先想到"
+                },
+                {
+                  "text": "开闭性",
+                  "style": "concept-orange"
+                },
+                {
+                  "text": "。"
+                }
+              ]
+            },
+            {
+              "label": "2. 解题思路",
+              "labelTone": "success",
+              "content": [
+                {
+                  "text": "每幅图图案不同 → 生活化 → "
+                },
+                {
+                  "text": "开闭性",
+                  "style": "concept-orange"
+                },
+                {
+                  "text": "。生活化只是提示方向，不等于一定只考开闭；本节先记主流考法。"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "tone": "neutral",
+          "layout": "stacked-pairs",
+          "points": [
+            {
+              "label": "两种考法",
+              "labelTone": "neutral",
+              "content": [
+                {
+                  "text": "① 先分"
+                },
+                {
+                  "text": "有面",
+                  "style": "highlight-blue"
+                },
+                {
+                  "text": "/"
+                },
+                {
+                  "text": "没有面",
+                  "style": "highlight-blue"
+                },
+                {
+                  "text": "；② 有面后，看"
+                },
+                {
+                  "text": "面的外部",
+                  "style": "highlight-yellow"
+                },
+                {
+                  "text": "，区分"
+                },
+                {
+                  "text": "全封闭",
+                  "style": "concept-green"
+                },
+                {
+                  "text": "和"
+                },
+                {
+                  "text": "半开半封闭",
+                  "style": "concept-orange"
+                },
+                {
+                  "text": "。"
+                }
+              ]
+            }
+          ],
+          "stackedPairLayout": "split-last-right",
+          "embeddedMediaItems": [
+            {
+              "src": "assets/d72aa64991c87823fa86680fbe1890e5f9b0103263e8d6325462c6f166228564.png",
+              "alt": "开闭性第一步：C 没有封闭面",
+              "maxWidth": "8rem",
+              "imageLabels": [
+                [
+                  {
+                    "text": "没有面",
+                    "style": "highlight-blue"
+                  },
+                  {
+                    "text": "：没有封闭面"
+                  }
+                ]
+              ],
+              "caption": [
+                {
+                  "text": "第一步只判断"
+                },
+                {
+                  "text": "有没有面",
+                  "style": "highlight-blue"
+                },
+                {
+                  "text": "，先和有面的图分开。"
+                }
+              ]
+            },
+            {
+              "src": "assets/ad67b080071b1f8898fee6fd135249c9469493b030593a8ca798cc1aaa2fd685.png",
+              "alt": "开闭性第二步：O 全封闭，Q 半开半封闭",
+              "maxWidth": "14rem",
+              "imageLabels": [
+                [
+                  {
+                    "text": "全封闭",
+                    "style": "concept-green"
+                  },
+                  {
+                    "text": "：外部无线限制"
+                  }
+                ],
+                [
+                  {
+                    "text": "半开半封闭",
+                    "style": "concept-orange"
+                  },
+                  {
+                    "text": "：外部有线限制"
+                  }
+                ]
+              ],
+              "caption": [
+                {
+                  "text": "第二步只在"
+                },
+                {
+                  "text": "有面",
+                  "style": "highlight-blue"
+                },
+                {
+                  "text": "里看"
+                },
+                {
+                  "text": "面的外部",
+                  "style": "highlight-yellow"
+                },
+                {
+                  "text": "。内部加线不改变外部封闭状态；有些题把“有面”先归为一组，即可快速排除。"
+                }
+              ]
+            },
+            {
+              "src": "assets/6db3bcc4664f3f91ebd2441c8789b3c478e6268fb8150bdeb980daf7339e10f9.png",
+              "alt": "开闭性判断脑图：有面看外部，没面是全开",
+              "maxWidth": "20rem",
+              "imageLabels": [
+                [
+                  {
+                    "text": "判断框架",
+                    "style": "highlight-yellow"
+                  }
+                ]
+              ],
+              "caption": [
+                {
+                  "text": "判断方法："
+                },
+                {
+                  "text": "没面",
+                  "style": "highlight-blue"
+                },
+                {
+                  "text": "就是全开；"
+                },
+                {
+                  "text": "有面",
+                  "style": "highlight-blue"
+                },
+                {
+                  "text": "再看面的外部，有线限制为半开半封闭，没线限制为全封闭。"
+                }
+              ]
+            }
+          ],
+          "stackedPairDivider": "none"
+        }
+      ]
     },
     {
       "id": "tuxing-c3-p3-q04",
       "type": "example-reveal",
+      "title": "例16 开闭性-全开/全封闭 · 讲义印42/笔记P29",
       "source": "【2026联考事业】",
       "sourceBadgeVariant": "heading",
-      "title": "例16 开闭性：全开/全封闭 · 讲义印42/笔记P29",
       "isRealQuestion": true,
       "wrongNotebookEligible": false,
       "questionId": 16,
-      "stem": "从所给的四个选项中，选择最合适的一个填入问号处，使之呈现一定的规律性。",
+      "stem": [
+        {
+          "text": "从所给的四个选项中，选择最合适的一个填在问号处，使之呈现一定的规律性。"
+        }
+      ],
       "stemMedia": {
-        "src": "assets/eaf3f3917aed9c7e6a61ba6ccca45e7d0902db222b0c4b17bcca829747de8251.png",
-        "alt": "例16 开闭性：全开/全封闭 题干图",
-        "maxWidth": "min(44rem, 100%)"
+        "src": "assets/55f8bc8f97c29d0d7a8b6f4f3c27cee258ac90721627c82978b5fe3523fa9f0d.png",
+        "alt": "例16 开闭性-全开/全封闭题干图（不含选项）",
+        "maxWidth": "34rem"
       },
       "options": [
         {
           "key": "A",
           "text": [],
           "media": {
-            "src": "assets/8364f6ba778ebf02e190467979aea117d584ca58f7e77135a871a010f441b051.png",
-            "alt": "例16 开闭性：全开/全封闭 选项 A",
-            "maxWidth": "min(8.5rem, 100%)"
+            "src": "assets/e48116e28a09fa7be96c72285621c9974b813c994230c60c6fe0beff8a3c99c5.png",
+            "alt": "例16 开闭性-全开/全封闭选项A图形",
+            "maxWidth": "7.8rem"
           }
         },
         {
           "key": "B",
           "text": [],
           "media": {
-            "src": "assets/d1a0be27362c72fa87be5abdf1e6cb7da1071bc91981c411cc82ce876396d8f2.png",
-            "alt": "例16 开闭性：全开/全封闭 选项 B",
-            "maxWidth": "min(8.5rem, 100%)"
+            "src": "assets/79152787c62a753328aef820e58c10a3794d73c62b7873feba5177923eb3c544.png",
+            "alt": "例16 开闭性-全开/全封闭选项B图形",
+            "maxWidth": "7.8rem"
           }
         },
         {
           "key": "C",
           "text": [],
           "media": {
-            "src": "assets/646e71a5f54f070f22893410c6d6d4c7d4b8885c5f81f333f3c30ec8cc528a0c.png",
-            "alt": "例16 开闭性：全开/全封闭 选项 C",
-            "maxWidth": "min(8.5rem, 100%)"
+            "src": "assets/8672483106c42e4db7362688af3682464749fc13fbafb3166da7c0c1879e3aa4.png",
+            "alt": "例16 开闭性-全开/全封闭选项C图形",
+            "maxWidth": "7.8rem"
           }
         },
         {
           "key": "D",
           "text": [],
           "media": {
-            "src": "assets/b27ea8dca02532894369c090ff20ae47f211e48002b9bbbc84bf3258ab4d4a6d.png",
-            "alt": "例16 开闭性：全开/全封闭 选项 D",
-            "maxWidth": "min(8.5rem, 100%)"
+            "src": "assets/ccc087c43b1c33baca410b33b88653b7918a14a6661362b087d15b9acbcf4473.png",
+            "alt": "例16 开闭性-全开/全封闭选项D图形",
+            "maxWidth": "7.8rem"
           }
         }
       ],
@@ -646,43 +1150,130 @@
       "analysis": [
         [
           {
-            "text": "【识别入口】",
+            "text": "【学习重点】",
             "style": "strong"
           },
           {
-            "text": "图形都是生活化符号，曲线/直线混杂；先看开闭，不看曲直。"
+            "text": "① 如何识别考点；② 开闭性怎么考。"
           }
         ],
         [
           {
-            "text": "【规律】",
+            "text": "【先定位】",
             "style": "strong"
           },
           {
-            "text": "①③⑤为"
+            "text": "前两幅图没有相同图案，先进入属性、数量、图形关系三大类中判断；本题先看属性。"
+          }
+        ],
+        [
+          {
+            "text": "【排除对称】",
+            "style": "strong"
           },
           {
-            "text": "全开放",
-            "style": "highlight-yellow"
+            "text": "题干里有不对称的图形，也没有稳定对称轴，"
           },
           {
-            "text": "：€、循环箭头、双向箭头都有缺口；②④为"
+            "text": "对称性",
+            "style": "concept-blue"
+          },
+          {
+            "text": "不走。"
+          }
+        ],
+        [
+          {
+            "text": "【快速过曲直】",
+            "style": "strong"
+          },
+          {
+            "text": "曲线可以简单过一遍：前几幅多带曲线，但第 5 幅是"
+          },
+          {
+            "text": "纯直线",
+            "style": "concept-green"
+          },
+          {
+            "text": "，不能按"
+          },
+          {
+            "text": "曲直性",
+            "style": "concept-purple"
+          },
+          {
+            "text": "形成稳定规律。"
+          }
+        ],
+        [
+          {
+            "text": "【转开闭】",
+            "style": "strong"
+          },
+          {
+            "text": "剩下最明显的是"
+          },
+          {
+            "text": "生活化图形",
+            "style": "underline-wavy"
+          },
+          {
+            "text": "，所以看"
+          },
+          {
+            "text": "开闭性",
+            "style": "concept-orange"
+          },
+          {
+            "text": "。"
+          }
+        ],
+        [
+          {
+            "text": "【具体考法】",
+            "style": "strong"
+          },
+          {
+            "text": "先看"
+          },
+          {
+            "text": "有面/没面",
+            "style": "highlight-blue"
+          },
+          {
+            "text": "：题干呈现全开放、全封闭交替，问号处应补"
           },
           {
             "text": "全封闭",
-            "style": "highlight-yellow"
+            "style": "concept-green"
           },
           {
-            "text": "：箭头轮廓、飞机轮廓闭合；问号处应为全封闭。"
+            "text": "。"
           }
         ],
         [
           {
-            "text": "【对照选项】",
+            "text": "【看图标记】",
             "style": "strong"
           },
           {
-            "text": "A 树轮廓闭合；B、C 有明显缺口，D 是开放折线。"
+            "text": "解析图中的"
+          },
+          {
+            "text": "橙色标注",
+            "style": "highlight-yellow"
+          },
+          {
+            "text": "对应全开放/全封闭分类；先看问号处需要全封闭，再对照选项。"
+          }
+        ],
+        [
+          {
+            "text": "【选项取舍】",
+            "style": "strong"
+          },
+          {
+            "text": "A 有面且全封闭；B、C、D 都没有封闭面，属于全开放。"
           }
         ],
         [
@@ -691,70 +1282,821 @@
             "style": "strong"
           },
           {
-            "text": "选 "
+            "text": "选 A。"
+          }
+        ]
+      ],
+      "showAnalysisToggle": true,
+      "defaultShowAnalysis": false,
+      "analysisSupplements": [
+        {
+          "id": "tuxing-c3-p3-q04-s1",
+          "insertAfterLine": 1,
+          "embeddedMedia": {
+            "src": "assets/0e294a59a1c742b26d1763986f0f78f2ad8e54e32ec8e2960b119f5e19e4de85.png",
+            "alt": "例16 解析标注图：全开放与全封闭交替，答案 A",
+            "maxWidth": "24rem"
+          },
+          "layout": "float-right",
+          "mediaVerticalAlign": "start"
+        }
+      ],
+      "answerVerified": true,
+      "answerSource": "shanganla",
+      "answerNote": "上岸啦图推命题思维（2027）· tuxingtuili2027-c3-p3 · 页面答案 A"
+    },
+    {
+      "id": "tuxing-c3-p3-c3-p4-b2-open-close-summary",
+      "type": "tip",
+      "variant": "info",
+      "title": "本页总结",
+      "content": [
+        [
+          {
+            "text": "生活化图形或明显缺口，是"
           },
           {
-            "text": "A",
-            "style": "highlight-green"
+            "text": "开闭性",
+            "style": "concept-orange"
+          },
+          {
+            "text": "的常见信号。"
+          }
+        ],
+        [
+          {
+            "text": "做题先分"
+          },
+          {
+            "text": "有面/没面",
+            "style": "highlight-blue"
+          },
+          {
+            "text": "；有面后，再看"
+          },
+          {
+            "text": "全封闭",
+            "style": "concept-green"
+          },
+          {
+            "text": "还是"
+          },
+          {
+            "text": "半开半封闭",
+            "style": "concept-orange"
+          },
+          {
+            "text": "。"
+          }
+        ],
+        [
+          {
+            "text": "判断全封闭/半开半封闭时看"
+          },
+          {
+            "text": "外部",
+            "style": "highlight-yellow"
+          },
+          {
+            "text": "，不要被内部加线干扰。"
+          }
+        ],
+        [
+          {
+            "text": "定位时不要机械套规律：先看"
+          },
+          {
+            "text": "对称性",
+            "style": "concept-blue"
+          },
+          {
+            "text": "能不能走通；曲线比例更直接；出现生活化或明显缺口时，再抓"
+          },
+          {
+            "text": "开闭性",
+            "style": "concept-orange"
           },
           {
             "text": "。"
           }
         ]
-      ],
-      "answerVerified": true,
-      "answerSource": "answer-key",
-      "answerNote": "讲义参考答案 印104–105：第四节 属性规律 曲直/开闭",
-      "showAnalysisToggle": true,
-      "defaultShowAnalysis": false
-    },
-    {
-      "id": "tuxing-c3-p3-b10",
-      "type": "tip",
-      "variant": "summary",
-      "title": "本页总结",
-      "content": [
-        [
-          {
-            "text": "出现 1/2、2/3 曲线，先看曲直；全直线和“曲线+直线”要分开。"
-          }
-        ],
-        [
-          {
-            "text": "生活化图形、明显缺口，先看开闭；全开/全闭/半开半闭。"
-          }
-        ],
-        [
-          {
-            "text": "属性三兄弟都无答案，再进入数量。"
-          }
-        ]
       ]
     },
     {
-      "id": "tuxing-c3-p3-b11",
-      "type": "media",
-      "title": "第三讲章末：属性规律思维导图",
-      "src": "assets/9462c8c9146abb94f83ac359d648fd48cc1f82a691d6b3e6a9dbb8aaaedadd57.png",
-      "alt": "属性规律思维导图",
-      "maxWidth": "min(52rem, 100%)",
-      "caption": "讲义印42：属性规律的完整分支——曲直性、开闭性、对称性（识别→细化→多个图形），右侧补笔画。"
-    },
-    {
-      "id": "tuxing-c3-p3-b12",
-      "type": "cta-panel",
-      "title": "下一讲",
-      "content": [
-        [
-          {
-            "text": "第三讲结束。下一讲进入数量规律：先认“面”，再依次处理笔画、点、线、元素、直角。"
-          }
-        ]
-      ],
-      "actions": [
+      "id": "tuxing-c3-p3-c3-p3-b2-curve-summary",
+      "type": "mind-map",
+      "title": "属性串讲：曲直性与开闭性",
+      "rootTitle": "属性",
+      "rootTone": "slate",
+      "layout": "tree",
+      "maxWidth": "66rem",
+      "branches": [
         {
-          "label": "进入第四讲 4.1",
-          "targetPageId": "tuxing-c4-p1"
+          "id": "tuxing-c3-p3-c3-recap-attr-curve-ratio",
+          "title": "1/2、2/3 曲线",
+          "tone": "purple",
+          "details": [
+            {
+              "id": "tuxing-c3-p3-c3-recap-attr-curve-ratio-detail",
+              "title": "曲直入口",
+              "subtitle": [
+                {
+                  "text": "局部曲线按"
+                },
+                {
+                  "text": "1/2",
+                  "style": "highlight-blue"
+                },
+                {
+                  "text": "或"
+                },
+                {
+                  "text": "2/3",
+                  "style": "highlight-blue"
+                },
+                {
+                  "text": "出现时，对应"
+                },
+                {
+                  "text": "曲直性",
+                  "style": "concept-purple"
+                },
+                {
+                  "text": "。本节只在这个节点下展开例题。"
+                }
+              ],
+              "tone": "purple"
+            }
+          ],
+          "children": [
+            {
+              "id": "tuxing-c3-p3-c3-recap-curve-core",
+              "title": "曲直性",
+              "tone": "purple",
+              "detailSummary": [
+                {
+                  "text": "看到图案不同、局部曲线按比例出现，先快速看"
+                },
+                {
+                  "text": "对称性",
+                  "style": "concept-blue"
+                },
+                {
+                  "text": "能否走通；走不通时抓"
+                },
+                {
+                  "text": "1/2",
+                  "style": "highlight-blue"
+                },
+                {
+                  "text": "、"
+                },
+                {
+                  "text": "2/3",
+                  "style": "highlight-blue"
+                },
+                {
+                  "text": "曲线。"
+                }
+              ],
+              "details": [
+                {
+                  "id": "tuxing-c3-p3-c3-recap-curve-core-detail",
+                  "title": "本节主线",
+                  "subtitle": [
+                    {
+                      "text": "不要背复杂变化；核心就是两个比例，再落到"
+                    },
+                    {
+                      "text": "全直线",
+                      "style": "concept-green"
+                    },
+                    {
+                      "text": "、"
+                    },
+                    {
+                      "text": "全曲线",
+                      "style": "concept-cyan"
+                    },
+                    {
+                      "text": "、"
+                    },
+                    {
+                      "text": "曲线+直线",
+                      "style": "concept-purple"
+                    },
+                    {
+                      "text": "之间做分类。"
+                    }
+                  ],
+                  "tone": "purple"
+                }
+              ],
+              "children": [
+                {
+                  "id": "tuxing-c3-p3-c3-recap-curve-entry-priority",
+                  "title": "生活化 < 曲直性",
+                  "detailSummary": [
+                    {
+                      "text": "生活化可以提示方向，但在本节题里只是弱提示；曲线比例更直接，优先级记为"
+                    },
+                    {
+                      "text": "生活化",
+                      "style": "concept-orange"
+                    },
+                    {
+                      "text": " < "
+                    },
+                    {
+                      "text": "曲直性",
+                      "style": "concept-purple"
+                    },
+                    {
+                      "text": "。"
+                    }
+                  ],
+                  "detailPlacement": "map-bottom",
+                  "tone": "orange",
+                  "details": [
+                    {
+                      "id": "tuxing-c3-p3-c3-recap-curve-entry-priority-detail",
+                      "title": "入口取舍",
+                      "subtitle": [
+                        {
+                          "text": "看到生活化图形不要直接跳到生活化思路；如果局部曲线形成"
+                        },
+                        {
+                          "text": "1/2",
+                          "style": "highlight-blue"
+                        },
+                        {
+                          "text": "或"
+                        },
+                        {
+                          "text": "2/3",
+                          "style": "highlight-blue"
+                        },
+                        {
+                          "text": "比例，优先按"
+                        },
+                        {
+                          "text": "曲直性",
+                          "style": "concept-purple"
+                        },
+                        {
+                          "text": "处理。"
+                        }
+                      ],
+                      "tone": "orange"
+                    }
+                  ]
+                },
+                {
+                  "id": "tuxing-c3-p3-c3-recap-curve-q13",
+                  "title": "例13 · 1/2 一组图",
+                  "detailSummary": [
+                    {
+                      "text": "例13 是"
+                    },
+                    {
+                      "text": "1/2",
+                      "style": "highlight-blue"
+                    },
+                    {
+                      "text": "，答案 B；题干按全直线 / 曲线+直线交替，问号补"
+                    },
+                    {
+                      "text": "曲线+直线",
+                      "style": "concept-purple"
+                    },
+                    {
+                      "text": "。"
+                    }
+                  ],
+                  "reviewTargetBlockId": "tuxingtuili2027-c3-p4-q13",
+                  "reviewTargetLabel": "回看原题",
+                  "detailPlacement": "map-bottom",
+                  "tone": "blue",
+                  "media": [
+                    {
+                      "src": "assets/a5e14d92914abd37e87c957bf04c340522de44c7165348a61d9d83a1f661e26f.png",
+                      "alt": "曲直性串讲：例13 原题题图",
+                      "maxWidth": "24rem"
+                    }
+                  ],
+                  "details": [
+                    {
+                      "id": "tuxing-c3-p3-c3-recap-curve-q13-detail",
+                      "title": "例13 · 一组图",
+                      "subtitle": [
+                        {
+                          "text": "先排对称，再抓"
+                        },
+                        {
+                          "text": "1/2",
+                          "style": "highlight-blue"
+                        },
+                        {
+                          "text": "曲线比例；落到选项时，找同时有曲线和直线的图形。"
+                        }
+                      ],
+                      "tone": "blue"
+                    }
+                  ]
+                },
+                {
+                  "id": "tuxing-c3-p3-c3-recap-curve-q14",
+                  "title": "例14 · 1/2 分组分类",
+                  "detailSummary": [
+                    {
+                      "text": "例14 的 ①②⑥ 也是"
+                    },
+                    {
+                      "text": "1/2",
+                      "style": "highlight-blue"
+                    },
+                    {
+                      "text": "，归到"
+                    },
+                    {
+                      "text": "曲线+直线",
+                      "style": "concept-purple"
+                    },
+                    {
+                      "text": "；③④⑤归到"
+                    },
+                    {
+                      "text": "全直线",
+                      "style": "concept-green"
+                    },
+                    {
+                      "text": "。"
+                    }
+                  ],
+                  "reviewTargetBlockId": "tuxingtuili2027-c3-p4-q14",
+                  "reviewTargetLabel": "回看原题",
+                  "detailPlacement": "map-bottom",
+                  "tone": "purple",
+                  "media": [
+                    {
+                      "src": "assets/b6f1929da4b31dfc1e5bf2f906f078d41ff61aed1a82cbf566bf6427bd6064a0.png",
+                      "alt": "曲直性串讲：例14 原题题图",
+                      "maxWidth": "21rem"
+                    }
+                  ],
+                  "details": [
+                    {
+                      "id": "tuxing-c3-p3-c3-recap-curve-q14-detail",
+                      "title": "例14 · 分组分类",
+                      "subtitle": [
+                        {
+                          "text": "难点不在分类结果，而在先把"
+                        },
+                        {
+                          "text": "对称性",
+                          "style": "concept-blue"
+                        },
+                        {
+                          "text": "排掉；之后看 ①②⑥ 是否都带曲线。"
+                        }
+                      ],
+                      "tone": "purple"
+                    }
+                  ]
+                },
+                {
+                  "id": "tuxing-c3-p3-c3-recap-curve-q15",
+                  "title": "例15 · 2/3 九宫格",
+                  "detailSummary": [
+                    {
+                      "text": "例15 是"
+                    },
+                    {
+                      "text": "2/3",
+                      "style": "highlight-blue"
+                    },
+                    {
+                      "text": "，答案 D；九宫格中 9 幅有 6 幅带曲线，再按列验证。"
+                    }
+                  ],
+                  "reviewTargetBlockId": "tuxingtuili2027-c3-p4-q15",
+                  "reviewTargetLabel": "回看原题",
+                  "detailPlacement": "map-bottom",
+                  "tone": "cyan",
+                  "media": [
+                    {
+                      "src": "assets/3af81c2232477cccb0f1d86a54ff97f78e2fdc7d6344f2545ffc8ea3a5915584.png",
+                      "alt": "曲直性串讲：例15 原题题图",
+                      "maxWidth": "19rem"
+                    }
+                  ],
+                  "details": [
+                    {
+                      "id": "tuxing-c3-p3-c3-recap-curve-q15-detail",
+                      "title": "例15 · 九宫格",
+                      "subtitle": [
+                        {
+                          "text": "生活化只是弱提示；曲线比例形成"
+                        },
+                        {
+                          "text": "2/3",
+                          "style": "highlight-blue"
+                        },
+                        {
+                          "text": "后，第一列全曲线、第二列全直线、第三列补"
+                        },
+                        {
+                          "text": "曲线+直线",
+                          "style": "concept-purple"
+                        },
+                        {
+                          "text": "。"
+                        }
+                      ],
+                      "tone": "cyan"
+                    }
+                  ]
+                },
+                {
+                  "id": "tuxing-c3-p3-c3-recap-curve-final-categories",
+                  "title": "最终分类",
+                  "tone": "green",
+                  "details": [
+                    {
+                      "id": "tuxing-c3-p3-c3-recap-curve-final-categories-detail",
+                      "title": "最后落到三类",
+                      "subtitle": [
+                        {
+                          "text": "比例定位后，不需要再背复杂变化；选项只在三类之间做分类。"
+                        }
+                      ],
+                      "tone": "green"
+                    }
+                  ],
+                  "children": [
+                    {
+                      "id": "tuxing-c3-p3-c3-recap-curve-all-straight",
+                      "title": "全直线",
+                      "detailSummary": [
+                        {
+                          "text": "只由直线构成，先和"
+                        },
+                        {
+                          "text": "有曲线",
+                          "style": "highlight-yellow"
+                        },
+                        {
+                          "text": "的图形分开。"
+                        }
+                      ],
+                      "detailPlacement": "map-bottom",
+                      "tone": "green",
+                      "media": [
+                        {
+                          "src": "assets/e4ede5bca25f4910a619458cd20d7c39d87e007826875026a7976a2c1e6a3fd5.png",
+                          "alt": "曲直性串讲：全直线示意",
+                          "maxWidth": "8rem"
+                        }
+                      ],
+                      "details": [
+                        {
+                          "id": "tuxing-c3-p3-c3-recap-curve-all-straight-detail",
+                          "title": "全直线",
+                          "subtitle": [
+                            {
+                              "text": "没有曲线，属于"
+                            },
+                            {
+                              "text": "全直线",
+                              "style": "concept-green"
+                            },
+                            {
+                              "text": "；和全曲线、曲线+直线区分即可。"
+                            }
+                          ],
+                          "tone": "green"
+                        }
+                      ]
+                    },
+                    {
+                      "id": "tuxing-c3-p3-c3-recap-curve-has-curve",
+                      "title": "全曲线 / 曲线+直线",
+                      "detailSummary": [
+                        {
+                          "text": "全曲线和曲线+直线都属于"
+                        },
+                        {
+                          "text": "有曲线",
+                          "style": "highlight-yellow"
+                        },
+                        {
+                          "text": "；高频题更常在"
+                        },
+                        {
+                          "text": "曲线+直线",
+                          "style": "concept-purple"
+                        },
+                        {
+                          "text": "上做文章。"
+                        }
+                      ],
+                      "detailPlacement": "map-bottom",
+                      "tone": "purple",
+                      "media": [
+                        {
+                          "src": "assets/68c06707fdaf3b1ebcdfa905144f93ac76f3e13d3264fb15de4f356efb967d09.png",
+                          "alt": "曲直性串讲：全曲线和曲线加直线示意",
+                          "maxWidth": "16rem"
+                        }
+                      ],
+                      "details": [
+                        {
+                          "id": "tuxing-c3-p3-c3-recap-curve-has-curve-detail",
+                          "title": "有曲线",
+                          "subtitle": [
+                            {
+                              "text": "有些题只区分有曲线 / 无曲线；有些题会进一步拆成"
+                            },
+                            {
+                              "text": "全曲线",
+                              "style": "concept-cyan"
+                            },
+                            {
+                              "text": "和"
+                            },
+                            {
+                              "text": "曲线+直线",
+                              "style": "concept-purple"
+                            },
+                            {
+                              "text": "。"
+                            }
+                          ],
+                          "tone": "purple"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "tuxing-c3-p3-c3-recap-attr-life",
+          "title": "生活化图形",
+          "tone": "orange",
+          "details": [
+            {
+              "id": "tuxing-c3-p3-c3-recap-attr-life-detail",
+              "title": "生活化入口",
+              "subtitle": [
+                {
+                  "text": "生活化图形在属性里常连到"
+                },
+                {
+                  "text": "开闭性",
+                  "style": "concept-orange"
+                },
+                {
+                  "text": "，并可引出面、部分数、属性、笔画等生活化思路；本节只用它和曲直性做优先级对比。"
+                }
+              ],
+              "tone": "orange"
+            }
+          ],
+          "children": [
+            {
+              "id": "tuxing-c3-p3-c3-recap-attr-open-close",
+              "title": "开闭性",
+              "tone": "orange",
+              "detailSummary": [
+                {
+                  "text": "生活化图形提示"
+                },
+                {
+                  "text": "开闭性",
+                  "style": "concept-orange"
+                },
+                {
+                  "text": "；先分"
+                },
+                {
+                  "text": "有面/没面",
+                  "style": "highlight-blue"
+                },
+                {
+                  "text": "，再看面的外部。"
+                }
+              ],
+              "details": [
+                {
+                  "id": "tuxing-c3-p3-c3-recap-open-close-signal",
+                  "title": "入口信号",
+                  "subtitle": [
+                    {
+                      "text": "图案不一样，又出现"
+                    },
+                    {
+                      "text": "生活化图形",
+                      "style": "concept-orange"
+                    },
+                    {
+                      "text": "或"
+                    },
+                    {
+                      "text": "明显缺口",
+                      "style": "highlight-yellow"
+                    },
+                    {
+                      "text": "，再想到"
+                    },
+                    {
+                      "text": "开闭性",
+                      "style": "concept-orange"
+                    },
+                    {
+                      "text": "。"
+                    }
+                  ],
+                  "tone": "orange"
+                },
+                {
+                  "id": "tuxing-c3-p3-c3-recap-open-close-steps",
+                  "title": "判断顺序",
+                  "subtitle": [
+                    {
+                      "text": "先分"
+                    },
+                    {
+                      "text": "有面/没面",
+                      "style": "highlight-blue"
+                    },
+                    {
+                      "text": "：没面就是"
+                    },
+                    {
+                      "text": "全开放",
+                      "style": "highlight-blue"
+                    },
+                    {
+                      "text": "；有面再看"
+                    },
+                    {
+                      "text": "面的外部",
+                      "style": "highlight-yellow"
+                    },
+                    {
+                      "text": "。"
+                    }
+                  ],
+                  "tone": "blue"
+                },
+                {
+                  "id": "tuxing-c3-p3-c3-recap-open-close-types",
+                  "title": "三类结果",
+                  "subtitle": [
+                    {
+                      "text": "外部没有线限制是"
+                    },
+                    {
+                      "text": "全封闭",
+                      "style": "concept-green"
+                    },
+                    {
+                      "text": "；外部有线限制是"
+                    },
+                    {
+                      "text": "半开半封闭",
+                      "style": "concept-orange"
+                    },
+                    {
+                      "text": "。"
+                    }
+                  ],
+                  "tone": "orange"
+                },
+                {
+                  "id": "tuxing-c3-p3-c3-recap-open-close-q16-detail",
+                  "title": "例16 · 做题顺序",
+                  "subtitle": [
+                    {
+                      "text": "先看生活化图形的"
+                    },
+                    {
+                      "text": "开闭性",
+                      "style": "concept-orange"
+                    },
+                    {
+                      "text": "，再按"
+                    },
+                    {
+                      "text": "有面/没面",
+                      "style": "highlight-blue"
+                    },
+                    {
+                      "text": "区分：题干全开放、全封闭交替，问号位补"
+                    },
+                    {
+                      "text": "全封闭",
+                      "style": "concept-green"
+                    },
+                    {
+                      "text": "。"
+                    }
+                  ],
+                  "tone": "green"
+                }
+              ],
+              "detailPlacement": "map-bottom",
+              "reviewTargetBlockId": "tuxingtuili2027-c3-p4-q16",
+              "reviewTargetLabel": "回看原题",
+              "media": [
+                {
+                  "src": "assets/55f8bc8f97c29d0d7a8b6f4f3c27cee258ac90721627c82978b5fe3523fa9f0d.png",
+                  "alt": "属性串讲：例16 开闭性原题题干图",
+                  "maxWidth": "24rem"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "tuxing-c3-p3-c3-recap-attr-regular",
+          "title": "规则、美观",
+          "tone": "blue",
+          "details": [
+            {
+              "id": "tuxing-c3-p3-c3-recap-attr-regular-detail",
+              "title": "对称入口",
+              "subtitle": [
+                {
+                  "text": "规则、美观通常先联想到"
+                },
+                {
+                  "text": "对称性",
+                  "style": "concept-blue"
+                },
+                {
+                  "text": "；识别能走通就继续对称，走不通再切到曲线比例。"
+                }
+              ],
+              "tone": "blue"
+            }
+          ],
+          "children": [
+            {
+              "id": "tuxing-c3-p3-c3-recap-attr-symmetry",
+              "title": "对称性",
+              "tone": "blue",
+              "children": [
+                {
+                  "id": "tuxing-c3-p3-c3-recap-attr-symmetry-recognize",
+                  "title": "先识别",
+                  "tone": "blue",
+                  "detailSummary": [
+                    {
+                      "text": "先判断轴对称、中心对称、轴+中心；识别不稳定时再考虑别的属性入口。"
+                    }
+                  ]
+                },
+                {
+                  "id": "tuxing-c3-p3-c3-recap-attr-symmetry-refine",
+                  "title": "后细化",
+                  "tone": "purple",
+                  "children": [
+                    {
+                      "id": "tuxing-c3-p3-c3-recap-attr-symmetry-one-axis",
+                      "title": "1条对称 → 方向",
+                      "tone": "purple"
+                    },
+                    {
+                      "id": "tuxing-c3-p3-c3-recap-attr-symmetry-multi-axis",
+                      "title": "多条对称 → 数量",
+                      "tone": "rose"
+                    },
+                    {
+                      "id": "tuxing-c3-p3-c3-recap-attr-symmetry-regular-groups",
+                      "title": "多个规则图形",
+                      "tone": "amber",
+                      "children": [
+                        {
+                          "id": "tuxing-c3-p3-c3-recap-attr-symmetry-regular-1plus1",
+                          "title": "1+1：平行/垂直/相交",
+                          "tone": "amber"
+                        },
+                        {
+                          "id": "tuxing-c3-p3-c3-recap-attr-symmetry-regular-nplusn",
+                          "title": "N+N：识别/运算",
+                          "tone": "amber"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
         }
       ]
     }

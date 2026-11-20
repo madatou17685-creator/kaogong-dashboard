@@ -2,220 +2,361 @@
   "id": "tuxing-c1-p4",
   "nodeId": "tuxing-tuxing-c1-p4",
   "title": "1.4 16 宫格内外分开：点运动与内部规律",
-  "subtitle": "第一讲 · 1.4 16 宫格内外分开（讲义印9–11；笔记P4–5）",
   "accessLevel": "free",
   "accessible": true,
+  "subtitle": "从端点、交点到上下拆分，抓住“内部有什么”和“是否分成两块”。",
   "intro": [
-    [
-      {
-        "text": "16 宫格不是“更大的九宫格”：先数个数确定平移，再观察内部有没有规律。内部有规律就内外分开，内部没规律就回到常规平移。"
-      }
-    ]
+    {
+      "text": "本节沿着资料顺序：先把小黑块运动升级为点运动，再用两道例题练“关注内部”；随后进入 16 宫格拆分，理解为什么一刀切开后要看两套运动方式。"
+    }
   ],
   "sectionNav": {
-    "title": "本页导航",
+    "title": "本节导航",
     "items": [
       {
-        "id": "tuxing-c1-p4-nav-1",
-        "label": "内外分开",
-        "targetBlockId": "tuxing-c1-p4-b2"
+        "id": "tuxingtuili2027-c1-p4-nav-1",
+        "label": "点运动方法",
+        "targetBlockId": "tuxing-c1-p4-b1"
       },
       {
-        "id": "tuxing-c1-p4-nav-2",
-        "label": "点的运动",
-        "targetBlockId": "tuxing-c1-p4-b3"
-      },
-      {
-        "id": "tuxing-c1-p4-nav-3",
-        "label": "例 5",
+        "id": "tuxingtuili2027-c1-p4-nav-2",
+        "label": "例5端点运动",
         "targetBlockId": "tuxing-c1-p4-q01"
       },
       {
-        "id": "tuxing-c1-p4-nav-4",
-        "label": "例 6",
+        "id": "tuxingtuili2027-c1-p4-nav-3",
+        "label": "例6顶点运动",
         "targetBlockId": "tuxing-c1-p4-q02"
       },
       {
-        "id": "tuxing-c1-p4-nav-5",
-        "label": "例 7",
+        "id": "tuxingtuili2027-c1-p4-nav-4",
+        "label": "拆分思维",
+        "targetBlockId": "tuxing-c1-p4-b4"
+      },
+      {
+        "id": "tuxingtuili2027-c1-p4-nav-5",
+        "label": "例7上下拆分",
         "targetBlockId": "tuxing-c1-p4-q03"
       },
       {
-        "id": "tuxing-c1-p4-nav-6",
+        "id": "tuxingtuili2027-c1-p4-nav-6",
+        "label": "本节小结",
+        "targetBlockId": "tuxing-c1-p4-b5"
+      },
+      {
+        "id": "tuxingtuili2027-c1-p4-nav-7",
         "label": "本页总结",
-        "targetBlockId": "tuxing-c1-p4-b9"
+        "targetBlockId": "tuxing-c1-p4-b7"
       }
     ]
   },
   "blocks": [
     {
       "id": "tuxing-c1-p4-b1",
-      "type": "section-heading",
-      "title": "一、16 宫格先问：内部有没有规律",
-      "subtitle": "内外分开看"
-    },
-    {
-      "id": "tuxing-c1-p4-b2",
       "type": "key-point",
-      "title": "16 宫格思路",
-      "revealVariant": "list",
-      "points": [
+      "title": "破解出题者“小心思”：从小黑块运动到点运动",
+      "titleVariant": "section",
+      "showBullet": false,
+      "sections": [
         {
-          "content": [
-            [
-              "第一步：",
-              "strong"
+          "points": [
+            {
+              "label": "加密",
+              "content": [
+                {
+                  "text": "基础题直接给小黑块，运动痕迹容易看；拔高题会把小黑块换成端点、交点、小球和组合线条，让你不容易认出它仍然是 "
+                },
+                {
+                  "text": "位置变化",
+                  "style": "concept-orange"
+                },
+                {
+                  "text": "。"
+                }
+              ]
+            }
+          ],
+          "embeddedTable": {
+            "columns": [
+              "基础题：小黑块运动",
+              "拔高题：点的运动"
             ],
-            "数个数确定是平移；先看内部是否有规律。"
-          ]
+            "rows": [
+              [
+                [
+                  {
+                    "text": "",
+                    "media": {
+                      "src": "assets/bdfc6d8b51523987d7961475472e7876f9f49c86c7bd4d0d986a8cceafccb261.png",
+                      "alt": "基础题小黑块运动示意",
+                      "maxWidth": "24rem"
+                    }
+                  }
+                ],
+                [
+                  {
+                    "text": "",
+                    "media": {
+                      "src": "assets/b3a87503b5b881f0816e423e68024d6459c2545fef2dbc7f8ce45b8cd8e38efa.png",
+                      "alt": "点的运动加密示意",
+                      "maxWidth": "24rem"
+                    }
+                  }
+                ]
+              ]
+            ],
+            "columnWidths": [
+              "48%",
+              "52%"
+            ],
+            "centerColumns": [
+              0,
+              1
+            ],
+            "imageMaxWidth": "24rem"
+          }
         },
         {
-          "content": [
-            [
-              "内部有规律：",
-              "strong"
+          "points": [
+            {
+              "label": "解密",
+              "content": [
+                {
+                  "text": "不要死背每一种名称，先看 16 宫格的内部："
+                },
+                {
+                  "text": "内部大家都有的对象，就是命题者最可能考的对象",
+                  "style": "underline-wavy"
+                },
+                {
+                  "text": "。"
+                }
+              ]
+            },
+            {
+              "label": "关注内部",
+              "content": [
+                {
+                  "text": "常见对象包括 "
+                },
+                {
+                  "text": "端点",
+                  "style": "concept-cyan"
+                },
+                {
+                  "text": "、"
+                },
+                {
+                  "text": "交点",
+                  "style": "concept-orange"
+                },
+                {
+                  "text": "、"
+                },
+                {
+                  "text": "十字交点",
+                  "style": "concept-green"
+                },
+                {
+                  "text": "、"
+                },
+                {
+                  "text": "框内球",
+                  "style": "concept-purple"
+                },
+                {
+                  "text": "。其中 "
+                },
+                {
+                  "text": "十字交点属于交点的细分",
+                  "style": "underline-wavy"
+                },
+                {
+                  "text": "；内部有规律，就继续按 "
+                },
+                {
+                  "text": "内外分开看",
+                  "style": "concept-orange"
+                },
+                {
+                  "text": "。"
+                }
+              ]
+            }
+          ],
+          "embeddedTable": {
+            "columns": [
+              "观察对象",
+              "小图",
+              "说明"
             ],
-            "内外分开看；内部绕圈（顺/逆时针），外部按外圈走。"
-          ]
-        },
-        {
-          "content": [
-            [
-              "内部无规律：",
-              "strong"
+            "rows": [
+              [
+                [
+                  {
+                    "text": "线条背景"
+                  }
+                ],
+                [
+                  {
+                    "text": "",
+                    "media": {
+                      "src": "assets/16f5248ba3d6796bdd72881fbaa92f2dcfb6f3afe6d5325d8791b0e40f832710.png",
+                      "alt": "线条背景示意",
+                      "maxWidth": "5.6rem"
+                    }
+                  }
+                ],
+                [
+                  {
+                    "text": "先把它看成 16 宫格内部的线条组合，后面所有点都从这组线条上识别。"
+                  }
+                ]
+              ],
+              [
+                [
+                  {
+                    "text": "端点",
+                    "style": "concept-cyan"
+                  }
+                ],
+                [
+                  {
+                    "text": "",
+                    "media": {
+                      "src": "assets/696c4c4e82b6a2fa2502b5c5d2c13220b0a95c0927227b74cf613dfed80dbab8.png",
+                      "alt": "端点示意",
+                      "maxWidth": "5.6rem"
+                    }
+                  }
+                ],
+                [
+                  {
+                    "text": "端点是线条伸出来的尽头，判断时看它是否稳定落在内部。"
+                  }
+                ]
+              ],
+              [
+                [
+                  {
+                    "text": "交点",
+                    "style": "concept-orange"
+                  }
+                ],
+                [
+                  {
+                    "text": "",
+                    "media": {
+                      "src": "assets/aeb272d88444542f19fd5e5635f6993dbc62da467b19c48b1194ff16aec6e671.png",
+                      "alt": "交点示意",
+                      "maxWidth": "5.6rem"
+                    }
+                  }
+                ],
+                [
+                  {
+                    "text": "交点是线与线相交形成的点，是更大的概念；普通交点和十字交点都先归到 "
+                  },
+                  {
+                    "text": "交点",
+                    "style": "concept-orange"
+                  },
+                  {
+                    "text": " 这一类里看。"
+                  }
+                ]
+              ],
+              [
+                [
+                  {
+                    "text": "十字交点",
+                    "style": "concept-green"
+                  }
+                ],
+                [
+                  {
+                    "text": "",
+                    "media": {
+                      "src": "assets/3538e4ec39930c126f99fda1070ce272e11d15d24e66625400d1739fa2228676.png",
+                      "alt": "十字交点示意",
+                      "maxWidth": "5.6rem"
+                    }
+                  }
+                ],
+                [
+                  {
+                    "text": "十字交点是交点的细分，关键看是否引出 "
+                  },
+                  {
+                    "text": "4 条线段",
+                    "style": "underline-wavy"
+                  },
+                  {
+                    "text": "，不要求必须垂直。"
+                  }
+                ]
+              ],
+              [
+                [
+                  {
+                    "text": "框内球",
+                    "style": "concept-purple"
+                  }
+                ],
+                [
+                  {
+                    "text": "",
+                    "media": {
+                      "src": "assets/fb7b6dd0ad5da6e5d0945a003d98afbc0f758cb011d027f59040c6eb76ff01f1.png",
+                      "alt": "框内球示意",
+                      "maxWidth": "5.6rem"
+                    }
+                  }
+                ],
+                [
+                  {
+                    "text": "线条围出面后，完全落在框内的小球也可以成为运动对象。"
+                  },
+                  {
+                    "text": "考情提示：",
+                    "style": "concept-purple"
+                  },
+                  {
+                    "text": "目前还没有作为真题主考法出现，属于对后续命题加密的预测型延伸。"
+                  }
+                ]
+              ]
             ],
-            "回到常规平移；方向多为直线（上下、左右）。"
-          ]
-        },
-        {
-          "content": [
-            [
-              "口诀：",
-              "strong"
+            "columnWidths": [
+              "14%",
+              "18%",
+              "68%"
             ],
-            "内部有规律 → 内外分开；内部无规律 → 常规平移。"
-          ]
+            "centerColumns": [
+              0,
+              1
+            ],
+            "imageMaxWidth": "5.6rem"
+          }
         }
       ]
     },
     {
-      "id": "tuxing-c1-p4-b3",
-      "type": "key-point",
-      "title": "点的运动：只盯“点”",
-      "revealVariant": "list",
-      "points": [
+      "type": "example-reveal",
+      "isRealQuestion": true,
+      "wrongNotebookEligible": true,
+      "sourceBadgeVariant": "exam",
+      "showAnalysisToggle": true,
+      "id": "tuxing-c1-p4-q01",
+      "source": "【2023安徽事业】",
+      "stem": [
         {
-          "content": [
-            {
-              "text": "端点：",
-              "style": "strong"
-            },
-            {
-              "text": "一条线的两个端点，分别沿外圈/内圈走。"
-            }
-          ]
-        },
-        {
-          "content": [
-            {
-              "text": "交点/十字交点：",
-              "style": "strong"
-            },
-            {
-              "text": "点在交点之间移动，先看交点类型。"
-            }
-          ]
-        },
-        {
-          "content": [
-            {
-              "text": "框内点：",
-              "style": "strong"
-            },
-            {
-              "text": "关注内部小圈、对角线；0 个框内点也是信息。"
-            }
-          ]
-        },
-        {
-          "content": [
-            {
-              "text": "做法：",
-              "style": "strong"
-            },
-            {
-              "text": "先标记端点/交点，再逐幅跟踪；不要被整条线带着走。"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "id": "tuxing-c1-p4-b4",
-      "type": "compare",
-      "title": "内外分开 vs 常规平移",
-      "leftTitle": "内外分开：内部有规律",
-      "rightTitle": "常规平移：内部无规律",
-      "leftItems": [
-        {
-          "content": [
-            {
-              "text": "内部点/线自成一套绕圈规律。"
-            }
-          ]
-        },
-        {
-          "content": [
-            {
-              "text": "外部图案按外圈走。"
-            }
-          ]
-        },
-        {
-          "content": [
-            {
-              "text": "两套规律同时验证。"
-            }
-          ]
+          "text": "从所给的四个选项中，选择最合适的一个填入问号处，使之呈现一定的规律性。"
         }
       ],
-      "rightItems": [
-        {
-          "content": [
-            {
-              "text": "内部没有稳定规律。"
-            }
-          ]
-        },
-        {
-          "content": [
-            {
-              "text": "所有图案按同一方向直线移动。"
-            }
-          ]
-        },
-        {
-          "content": [
-            {
-              "text": "步数恒定或递增。"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "id": "tuxing-c1-p4-q01",
-      "type": "example-reveal",
-      "source": "【2023安徽事业】",
-      "sourceBadgeVariant": "heading",
-      "title": "例5 16 宫格：点的运动（一） · 讲义印8/笔记P4",
-      "isRealQuestion": true,
-      "wrongNotebookEligible": false,
-      "questionId": 5,
-      "stem": "从所给的四个选项中，选择最合适的一个填入问号处，使之呈现一定的规律性。",
       "stemMedia": {
-        "src": "assets/2aa6cf09241bf064fc6a68d62866a4884edc54e2958bfb803c5d524e0ed6df0c.png",
-        "alt": "例5 16 宫格：点的运动（一） · 讲义印8/笔记P4 题干图",
+        "src": "assets/1e2dd8480aa91a0004e9be17a9e8e8a3496b2aebb220d2a76e106c333045c446.png",
+        "alt": "例5题图：内外分开-点的运动",
         "maxWidth": "44rem"
       },
       "options": [
@@ -223,36 +364,36 @@
           "key": "A",
           "text": [],
           "media": {
-            "src": "assets/fb8c708e6f1f130e580f5d8e5a926469c3aabe2f2ddb883c0f09fe8e418f1954.png",
-            "alt": "例5 16 宫格：点的运动（一） · 讲义印8/笔记P4 选项 A",
-            "maxWidth": "8.5rem"
+            "src": "assets/0f9d6a4ce846e93e6e99e02f077de52680f5a0e509f2c50361d5d40eb4eb2479.png",
+            "alt": "例5选项A图形",
+            "maxWidth": "7rem"
           }
         },
         {
           "key": "B",
           "text": [],
           "media": {
-            "src": "assets/2b956923ff009b67c8b8acf92445ff585f57392ecf937498cc99b7a2126fca93.png",
-            "alt": "例5 16 宫格：点的运动（一） · 讲义印8/笔记P4 选项 B",
-            "maxWidth": "8.5rem"
+            "src": "assets/9be2b95aa063f9df82a217f591c6d9899ae0b924024854cbe28ec9d6661eb44e.png",
+            "alt": "例5选项B图形",
+            "maxWidth": "7rem"
           }
         },
         {
           "key": "C",
           "text": [],
           "media": {
-            "src": "assets/b4987b3817c03f3cdc7ee5fc97722213f30220cbc6b24b4cf9e139959fd2a208.png",
-            "alt": "例5 16 宫格：点的运动（一） · 讲义印8/笔记P4 选项 C",
-            "maxWidth": "8.5rem"
+            "src": "assets/b89c1f7dd43e1e8939c2e3f3f9a607ce68e3619be4c48ab25fed0f92ae2a5d1f.png",
+            "alt": "例5选项C图形",
+            "maxWidth": "7rem"
           }
         },
         {
           "key": "D",
           "text": [],
           "media": {
-            "src": "assets/663f7d314b745f6a5282805958dec13a8461180b62ebc784e4f2d86cd7368742.png",
-            "alt": "例5 16 宫格：点的运动（一） · 讲义印8/笔记P4 选项 D",
-            "maxWidth": "8.5rem"
+            "src": "assets/7886fc479d61d99aff396d4bca7a7803236739664ddd0cc332c7fde099235db2.png",
+            "alt": "例5选项D图形",
+            "maxWidth": "7rem"
           }
         }
       ],
@@ -260,24 +401,59 @@
       "analysis": [
         [
           {
-            "text": "【识别入口】",
+            "text": "【定位】",
             "style": "strong"
           },
           {
-            "text": "4×4 圆圈阵，只有一条连续折线，线的两个端点位置在变，走“点的运动”。"
+            "text": "先看背景："
+          },
+          {
+            "text": "16 宫格",
+            "style": "concept-orange"
+          },
+          {
+            "text": " + 每幅图都有 "
+          },
+          {
+            "text": "两个端点",
+            "style": "underline-wavy"
+          },
+          {
+            "text": "。图案整体不一样，但共同对象是 "
+          },
+          {
+            "text": "端点",
+            "style": "concept-cyan"
+          },
+          {
+            "text": "，所以往 "
+          },
+          {
+            "text": "点的运动",
+            "style": "concept-orange"
+          },
+          {
+            "text": " 想。"
           }
         ],
         [
           {
-            "text": "【规律】",
+            "text": "【先看内部】",
             "style": "strong"
           },
           {
-            "text": "把折线看成一条绳子，只盯两个端点：端点沿外圈/内圈各自走位，折线整体随之平移；相邻两幅端点各移动 "
+            "text": "除最外圈之外都算内部。题干每幅图内部都有 "
           },
           {
-            "text": "1 格",
-            "style": "highlight-yellow"
+            "text": "一个端点",
+            "style": "concept-cyan"
+          },
+          {
+            "text": "，说明内部对象稳定，优先按 "
+          },
+          {
+            "text": "内外分开看",
+            "style": "concept-orange"
           },
           {
             "text": "。"
@@ -285,141 +461,65 @@
         ],
         [
           {
-            "text": "【推演】",
+            "text": "【内部方向】",
             "style": "strong"
           },
           {
-            "text": "第 5 幅两端点分别在上中、下中，下一步继续按同一方向移动，折线整体应左移一格。"
+            "text": "内部端点从右上到左上，再到左下，按 "
+          },
+          {
+            "text": "逆时针 1 步",
+            "style": "underline-wavy"
+          },
+          {
+            "text": " 移动；右组继续走，问号处应落在 "
+          },
+          {
+            "text": "左上",
+            "style": "concept-cyan"
+          },
+          {
+            "text": "。"
           }
         ],
         [
           {
-            "text": "【对照选项】",
+            "text": "【选项】",
             "style": "strong"
           },
           {
-            "text": "B 的端点位置与折线走向能接上第 5 幅；A、C、D 的端点或线条走向断开了。"
-          }
-        ],
-        [
-          {
-            "text": "【答案】",
-            "style": "strong"
-          },
-          {
-            "text": "选 "
+            "text": "只有 "
           },
           {
             "text": "B",
-            "style": "highlight-green"
+            "style": "concept-green",
+            "disableHintLink": true
+          },
+          {
+            "text": " 的内部端点落在左上，A、C、D 先排除。"
+          }
+        ],
+        [
+          {
+            "text": "【外部复核】",
+            "style": "strong"
+          },
+          {
+            "text": "外部端点也能按顺时针 1 步验证。顺序要记清："
+          },
+          {
+            "text": "内部先定答案",
+            "style": "underline-wavy"
+          },
+          {
+            "text": "，"
+          },
+          {
+            "text": "外部只做复核",
+            "style": "concept-teal"
           },
           {
             "text": "。"
-          }
-        ]
-      ],
-      "answerVerified": true,
-      "answerSource": "answer-key",
-      "answerNote": "讲义参考答案 印104–105：第一节 位置规律与相邻比较 平移",
-      "showAnalysisToggle": true,
-      "defaultShowAnalysis": false
-    },
-    {
-      "id": "tuxing-c1-p4-q02",
-      "type": "example-reveal",
-      "source": "【2026国考】",
-      "sourceBadgeVariant": "heading",
-      "title": "例6 16 宫格：点的运动（二） · 讲义印8/笔记P4",
-      "isRealQuestion": true,
-      "wrongNotebookEligible": false,
-      "questionId": 6,
-      "stem": "从所给的四个选项中，选择最合适的一个填入问号处，使之呈现一定的规律性。",
-      "stemMedia": {
-        "src": "assets/3a1306d3ee84cbd2c9d7dccc3c5c28e656817a7ecf2b7b3b21e7846c0f2067fb.png",
-        "alt": "例6 16 宫格：点的运动（二） · 讲义印8/笔记P4 题干图",
-        "maxWidth": "44rem"
-      },
-      "options": [
-        {
-          "key": "A",
-          "text": [],
-          "media": {
-            "src": "assets/e92ba3aa1f2e9f51313a620de386219882d14f5b3ad1aedd06bed61fd68652dc.png",
-            "alt": "例6 16 宫格：点的运动（二） · 讲义印8/笔记P4 选项 A",
-            "maxWidth": "8.5rem"
-          }
-        },
-        {
-          "key": "B",
-          "text": [],
-          "media": {
-            "src": "assets/4daf4d5fa71fea66a0fbd8b1bae6561a82b21fa18192bc17d3a93e75561d13d6.png",
-            "alt": "例6 16 宫格：点的运动（二） · 讲义印8/笔记P4 选项 B",
-            "maxWidth": "8.5rem"
-          }
-        },
-        {
-          "key": "C",
-          "text": [],
-          "media": {
-            "src": "assets/d190c30eb41b2728c7e7bc5d21e12fc9b3ca14bd158ec757657a531125d64feb.png",
-            "alt": "例6 16 宫格：点的运动（二） · 讲义印8/笔记P4 选项 C",
-            "maxWidth": "8.5rem"
-          }
-        },
-        {
-          "key": "D",
-          "text": [],
-          "media": {
-            "src": "assets/6ca39aa21136dbcb948ac2e5592e674a0e8b267f15f7c3e930764d841ab07fd4.png",
-            "alt": "例6 16 宫格：点的运动（二） · 讲义印8/笔记P4 选项 D",
-            "maxWidth": "8.5rem"
-          }
-        }
-      ],
-      "answer": "A",
-      "analysis": [
-        [
-          {
-            "text": "【识别入口】",
-            "style": "strong"
-          },
-          {
-            "text": "4×4 宫格中一个黑色三角形，形状不变，只有位置和朝向变化，走旋转/平移。"
-          }
-        ],
-        [
-          {
-            "text": "【规律】",
-            "style": "strong"
-          },
-          {
-            "text": "三角形整体绕自身中心旋转，同时直角顶点沿 16 宫格的外圈移动；每幅转 "
-          },
-          {
-            "text": "45°/90°",
-            "style": "highlight-yellow"
-          },
-          {
-            "text": "，顶点走一格。"
-          }
-        ],
-        [
-          {
-            "text": "【推演】",
-            "style": "strong"
-          },
-          {
-            "text": "第 5 幅顶点在左下、斜边朝右上；再转一步，顶点应落到右下偏上，斜边方向随之改变。"
-          }
-        ],
-        [
-          {
-            "text": "【对照选项】",
-            "style": "strong"
-          },
-          {
-            "text": "A 的顶点位置与旋转角度同时接上；B、D 旋转过头，C 的方向不对。"
           }
         ],
         [
@@ -428,85 +528,509 @@
             "style": "strong"
           },
           {
-            "text": "选 "
-          },
-          {
-            "text": "A",
-            "style": "highlight-green"
-          },
-          {
-            "text": "。"
+            "text": "选 B。"
           }
         ]
       ],
+      "analysisSupplements": [
+        {
+          "id": "tuxing-c1-p4-q01-s1",
+          "insertAfterLine": 2,
+          "layout": "media-left",
+          "embeddedMedia": {
+            "src": "assets/581a0e515fc2d0231327ea278bc969c2fad0e189929e768afce3854aa4f149ca.png",
+            "alt": "例5内部方向标注过程图",
+            "maxWidth": "25rem"
+          }
+        },
+        {
+          "id": "tuxing-c1-p4-q01-s2",
+          "insertAfterLine": 4,
+          "layout": "media-left",
+          "embeddedMedia": {
+            "src": "assets/6b185205a0a7b98dc542d51939bffda6cccfcfedc137ee935130b1e9f2cfadc4.png",
+            "alt": "例5内外端点复核过程图",
+            "maxWidth": "24rem"
+          }
+        }
+      ],
+      "title": "例5 16 宫格：点的运动（一） · 讲义印8/笔记P4",
       "answerVerified": true,
-      "answerSource": "answer-key",
-      "answerNote": "讲义参考答案 印104–105：第一节 位置规律与相邻比较 平移",
+      "answerSource": "shanganla",
+      "answerNote": "上岸啦图推命题思维（2027）· tuxingtuili2027-c1-p4 · 页面答案 B"
+    },
+    {
+      "type": "example-reveal",
+      "isRealQuestion": true,
+      "wrongNotebookEligible": false,
+      "sourceBadgeVariant": "heading",
       "showAnalysisToggle": true,
-      "defaultShowAnalysis": false,
+      "id": "tuxing-c1-p4-q02",
+      "source": "【2026国考】",
+      "stem": [
+        {
+          "text": "从所给的四个选项中，选择最合适的一个填入问号处，使之呈现一定的规律性。"
+        }
+      ],
+      "stemMedia": {
+        "src": "assets/fc8a8ba59d5826b8b3c22542f43b4cdce2c6f42bdaa64e96dc74687e56393264.png",
+        "alt": "例6题图：16宫格三角形顶点运动",
+        "maxWidth": "44rem"
+      },
+      "options": [
+        {
+          "key": "A",
+          "text": [],
+          "media": {
+            "src": "assets/15246fb17152398cbf00ad762cc76d6801626675ff9701745d3fe15729fc3846.png",
+            "alt": "例6选项A图形",
+            "maxWidth": "5.8rem"
+          }
+        },
+        {
+          "key": "B",
+          "text": [],
+          "media": {
+            "src": "assets/58e05c6b4d9da769863225932b2e189187734f9012246c2673cf99f7e05c049f.png",
+            "alt": "例6选项B图形",
+            "maxWidth": "5.8rem"
+          }
+        },
+        {
+          "key": "C",
+          "text": [],
+          "media": {
+            "src": "assets/f8feb8d00ebefda4730ce5978ad3039b4f31fc50f2265a8b7c2556e7a3290186.png",
+            "alt": "例6选项C图形",
+            "maxWidth": "5.8rem"
+          }
+        },
+        {
+          "key": "D",
+          "text": [],
+          "media": {
+            "src": "assets/5b4d8fc9c4b7edae06aca4cb5f636e2be0ab8648ac1422d1096b33087483fedf.png",
+            "alt": "例6选项D图形",
+            "maxWidth": "5.8rem"
+          }
+        }
+      ],
+      "answer": "A",
+      "analysis": [
+        [
+          {
+            "text": "【定位】",
+            "style": "strong"
+          },
+          {
+            "text": "不能上来就说“这是点运动”。考场里先还原出题可能：黑色三角形可以从 "
+          },
+          {
+            "text": "面积",
+            "style": "concept-blue"
+          },
+          {
+            "text": "、"
+          },
+          {
+            "text": "周长",
+            "style": "concept-blue"
+          },
+          {
+            "text": "、"
+          },
+          {
+            "text": "三个顶点的位置",
+            "style": "concept-orange"
+          },
+          {
+            "text": " 三个角度想。"
+          }
+        ],
+        [
+          {
+            "text": "【排面积】",
+            "style": "strong"
+          },
+          {
+            "text": "面积看大致趋势：前三幅有变大的感觉，后面又变小；一组图通常考 "
+          },
+          {
+            "text": "恒定或递增",
+            "style": "concept-teal"
+          },
+          {
+            "text": "，这种忽大忽小不顺，所以面积不优先。"
+          }
+        ],
+        [
+          {
+            "text": "【排周长】",
+            "style": "strong"
+          },
+          {
+            "text": "周长会牵涉斜边长度，真算起来负担太重；图推一般不让大家在这里算复杂边长，所以周长也先放下。"
+          }
+        ],
+        [
+          {
+            "text": "【回到顶点】",
+            "style": "strong"
+          },
+          {
+            "text": "剩下最合理的角度，就是看三角形的 "
+          },
+          {
+            "text": "顶点怎么移动",
+            "style": "concept-orange"
+          },
+          {
+            "text": "。又因为题干是 "
+          },
+          {
+            "text": "16 宫格",
+            "style": "concept-blue"
+          },
+          {
+            "text": "，16 宫格很爱考 "
+          },
+          {
+            "text": "内外分开看",
+            "style": "concept-orange"
+          },
+          {
+            "text": "；所以先找内部有没有稳定的同类点。虽然有的顶点贴在边框上，但仍然可以当作内部点的延伸来观察。"
+          }
+        ],
+        [
+          {
+            "text": "【先看内部点】",
+            "style": "strong"
+          },
+          {
+            "text": "每幅图都有一个稳定的内部同类点，位置按 "
+          },
+          {
+            "text": "逆时针 1 步",
+            "style": "underline-wavy"
+          },
+          {
+            "text": " 走；问号处第六个位置应落在 A。"
+          }
+        ],
+        [
+          {
+            "text": "【再验证外部点】",
+            "style": "strong"
+          },
+          {
+            "text": "另外两个外部顶点也按逆时针 1 步移动，和 A 能对上。重点不是硬走几步，而是先识别“为什么要看顶点”。"
+          }
+        ],
+        [
+          {
+            "text": "【答案】",
+            "style": "strong"
+          },
+          {
+            "text": "选 A。"
+          }
+        ]
+      ],
       "analysisSupplements": [
         {
           "id": "tuxing-c1-p4-q02-s1",
-          "insertAfterLine": 0,
-          "layout": "float-right",
+          "insertAfterLine": 4,
+          "layout": "media-left",
           "embeddedMedia": {
-            "src": "assets/f070cefcf05b19b841d935cf345175f52eda552f866c4c602bd7b15e0034f914.png",
-            "alt": "例6 16 宫格：点的运动（二） · 讲义印8/笔记P4 解析图",
+            "src": "assets/181ef621747bedd3043cd51f595850341f6f4a1305c931c4cdf9be3f9f2e1092.png",
+            "alt": "例6内部顶点逆时针一步标注图",
+            "maxWidth": "25rem"
+          }
+        },
+        {
+          "id": "tuxing-c1-p4-q02-s2",
+          "insertAfterLine": 5,
+          "layout": "media-left",
+          "embeddedMedia": {
+            "src": "assets/be46158f543097da82438d7e896203cf9ab9ce6ef6113ec8b65521797a0fb33a.png",
+            "alt": "例6外部顶点与答案复核标注图",
+            "maxWidth": "25rem"
+          }
+        }
+      ],
+      "title": "例6 16 宫格：点的运动（二） · 讲义印8/笔记P4",
+      "answerVerified": true,
+      "answerSource": "shanganla",
+      "answerNote": "上岸啦图推命题思维（2027）· tuxingtuili2027-c1-p4 · 页面答案 A"
+    },
+    {
+      "id": "tuxing-c1-p4-b4",
+      "type": "key-point",
+      "title": "拆分思维：16 宫格横向一刀，就是两套规律",
+      "titleVariant": "section",
+      "showBullet": false,
+      "sections": [
+        {
+          "layout": "media-right",
+          "points": [
+            {
+              "label": "加密方式",
+              "content": [
+                {
+                  "text": "出题者先给一个 16 宫格序列，再把它“切开”。这里的重点不是黑块本身，而是让你意识到："
+                },
+                {
+                  "text": "原来一个整体，可以被拆成两部分来运动",
+                  "style": "concept-orange"
+                },
+                {
+                  "text": "。"
+                }
+              ]
+            },
+            {
+              "label": "解密动作",
+              "content": [
+                {
+                  "text": "看到这种加密，要先问：它是不是在提示 "
+                },
+                {
+                  "text": "拆分",
+                  "style": "concept-orange"
+                },
+                {
+                  "text": "？如果是，就不要把所有黑块混在一起找一套规律。"
+                }
+              ]
+            }
+          ],
+          "embeddedMedia": {
+            "src": "assets/d4950445beae7ae7950f684b32a6590020293a946a4055496391d73da5641ec9.png",
+            "alt": "16宫格加密序列示意",
             "maxWidth": "30rem"
+          }
+        },
+        {
+          "layout": "media-right",
+          "points": [
+            {
+              "label": "为什么要拆",
+              "content": [
+                {
+                  "text": "如果上下两块还按同一种方式走，这一刀就没有意义；所以它大概率是在考 "
+                },
+                {
+                  "text": "两套运动方式",
+                  "style": "concept-orange"
+                },
+                {
+                  "text": "。"
+                }
+              ]
+            },
+            {
+              "label": "先分再看",
+              "content": [
+                {
+                  "text": "先把上半部分、下半部分分开，再分别判断方向和步数。"
+                }
+              ]
+            }
+          ],
+          "embeddedMedia": {
+            "src": "assets/8a77b801ad97f721d5803d6eb76d0daaae1890c8026e31cae9a2e9d8a594296f.png",
+            "alt": "拆分成上下两部分示意",
+            "maxWidth": "20rem"
+          }
+        },
+        {
+          "points": [
+            {
+              "label": "拆法优先级",
+              "content": [
+                {
+                  "text": "重点掌握 "
+                },
+                {
+                  "text": "横向一刀",
+                  "style": "concept-blue"
+                },
+                {
+                  "text": " 和 "
+                },
+                {
+                  "text": "纵向一刀",
+                  "style": "concept-blue"
+                },
+                {
+                  "text": "；斜着拆不是完全不可能，但概率低，不作为考场优先方向。"
+                }
+              ]
+            }
+          ],
+          "embeddedTable": {
+            "columns": [
+              "拆法",
+              "对应图形",
+              "考场判断"
+            ],
+            "rows": [
+              [
+                {
+                  "content": [
+                    {
+                      "text": "横向一刀",
+                      "style": "concept-blue"
+                    }
+                  ]
+                },
+                {
+                  "content": [
+                    {
+                      "text": "",
+                      "media": {
+                        "src": "assets/804a5eccbd1540e3a3155f586373f880718436988884cedd7e540b54328f5e46.png",
+                        "alt": "横向拆分运动方式示意",
+                        "maxWidth": "8.75rem"
+                      }
+                    }
+                  ],
+                  "imageMaxWidth": "8.75rem"
+                },
+                {
+                  "content": [
+                    {
+                      "text": "最常见。",
+                      "style": "strong"
+                    },
+                    {
+                      "text": "上半部分、下半部分分别找规律，常见是一边绕圈，一边平移。"
+                    }
+                  ]
+                }
+              ],
+              [
+                {
+                  "content": [
+                    {
+                      "text": "纵向一刀",
+                      "style": "concept-blue"
+                    }
+                  ]
+                },
+                {
+                  "content": [
+                    {
+                      "text": "",
+                      "media": {
+                        "src": "assets/204b119382ba25ff0a4362d89a8ec1676b6903741da274797d38b45801bffd58.png",
+                        "alt": "纵向拆分运动方式示意",
+                        "maxWidth": "8.75rem"
+                      }
+                    }
+                  ],
+                  "imageMaxWidth": "8.75rem"
+                },
+                {
+                  "content": "同样要左右分开看，旁边的空白对照图也保留，用来说明纵向拆分时两个部分要分别处理。"
+                }
+              ],
+              [
+                {
+                  "content": [
+                    {
+                      "text": "斜着一刀",
+                      "style": "concept-slate"
+                    }
+                  ]
+                },
+                {
+                  "content": [
+                    {
+                      "text": "",
+                      "media": {
+                        "src": "assets/e35ef43b23e606be007bbe48064c1df13e3660b699cb74c63e47c95dbf8f7887.png",
+                        "alt": "斜向拆分低频示意",
+                        "maxWidth": "8.75rem"
+                      }
+                    }
+                  ],
+                  "imageMaxWidth": "8.75rem"
+                },
+                {
+                  "content": "能理解即可，优先级低；考场不要一上来就往斜拆方向想。"
+                }
+              ]
+            ],
+            "columnWidths": [
+              "16%",
+              "22%",
+              "62%"
+            ],
+            "centerColumns": [
+              0,
+              1
+            ],
+            "imageMaxWidth": "8.75rem",
+            "variant": "default"
           }
         }
       ]
     },
     {
-      "id": "tuxing-c1-p4-q03",
       "type": "example-reveal",
-      "source": "【2022国考】",
-      "sourceBadgeVariant": "heading",
-      "title": "例7 16 宫格：拆分两部分 · 讲义印9/笔记P4",
       "isRealQuestion": true,
       "wrongNotebookEligible": false,
-      "questionId": 7,
-      "stem": "从所给的四个选项中，选择最合适的一个填入问号处，使之呈现一定的规律性。",
+      "sourceBadgeVariant": "heading",
+      "showAnalysisToggle": true,
+      "id": "tuxing-c1-p4-q03",
+      "source": "【2022国考】",
+      "stem": [
+        {
+          "text": "从所给的四个选项中，选择最合适的一个填入问号处，使之呈现一定的规律性。"
+        }
+      ],
       "stemMedia": {
-        "src": "assets/8f74432ef6190d500c93a7dd426a174e2fdd1ff133fa75ecf907e586ab9d4492.png",
-        "alt": "例7 16 宫格：拆分两部分 · 讲义印9/笔记P4 题干图",
-        "maxWidth": "44rem"
+        "src": "assets/6a1a69b6d7b289d638607b1deb23bd596d36e9035b7acf3b33a032589e105e18.png",
+        "alt": "例7题干图：16宫格横向拆分两部分",
+        "maxWidth": "19rem"
       },
       "options": [
         {
           "key": "A",
           "text": [],
           "media": {
-            "src": "assets/c980000853b971a980b638c8d85b4fd3ae8bc1c67bee419f158a0fe7778e9128.png",
-            "alt": "例7 16 宫格：拆分两部分 · 讲义印9/笔记P4 选项 A",
-            "maxWidth": "8.5rem"
+            "src": "assets/b9fdfede0311f542be17a9665ab88ccecf3b0f626bec3634583d8f7c1981b20e.png",
+            "alt": "例7选项A图形",
+            "maxWidth": "8.25rem"
           }
         },
         {
           "key": "B",
           "text": [],
           "media": {
-            "src": "assets/0d3357783eb9ad32c0fc7d368d5d5a32bae5f9a17e9c3a277e58d0924b65b4d7.png",
-            "alt": "例7 16 宫格：拆分两部分 · 讲义印9/笔记P4 选项 B",
-            "maxWidth": "8.5rem"
+            "src": "assets/1923024efde001fa9fc758579dde5e67388eb64c6396f0c4ec238184c2076f43.png",
+            "alt": "例7选项B图形",
+            "maxWidth": "8.25rem"
           }
         },
         {
           "key": "C",
           "text": [],
           "media": {
-            "src": "assets/00d96948543e471ad1904651e9b1e1aaa798ba23d77a73b914ecef6086c7c9e9.png",
-            "alt": "例7 16 宫格：拆分两部分 · 讲义印9/笔记P4 选项 C",
-            "maxWidth": "8.5rem"
+            "src": "assets/456db6613bf42ec2f5cafe5346abfe250a47492126b9a9ec3c598db7467d28c7.png",
+            "alt": "例7选项C图形",
+            "maxWidth": "8.25rem"
           }
         },
         {
           "key": "D",
           "text": [],
           "media": {
-            "src": "assets/937adb437f1bb05d0fbc1a8946d1a8c5ba10f6fe5de8db58ad9328938e144ada.png",
-            "alt": "例7 16 宫格：拆分两部分 · 讲义印9/笔记P4 选项 D",
-            "maxWidth": "8.5rem"
+            "src": "assets/a33a407c3e8fc8a4ecea5932bc8090aa4904491f5de727092c322274c2be1855.png",
+            "alt": "例7选项D图形",
+            "maxWidth": "8.25rem"
           }
         }
       ],
@@ -514,89 +1038,39 @@
       "analysis": [
         [
           {
-            "text": "【识别入口】",
+            "text": "【总结】",
             "style": "strong"
           },
           {
-            "text": "九宫格，每格都是上下两个 2×4 圆点阵，黑点数量在变，先拆分再计数。"
-          }
-        ],
-        [
-          {
-            "text": "【拆分】",
-            "style": "strong"
+            "text": "这题的关键不是硬数所有黑球，而是看到横向分割后立刻想到 "
           },
           {
-            "text": "把每格拆成上半部分和下半部分，分别数黑点。"
-          }
-        ],
-        [
-          {
-            "text": "【计数】",
-            "style": "strong"
+            "text": "拆分思维",
+            "style": "concept-orange"
           },
           {
-            "text": "第一行：上 "
+            "text": "："
           },
           {
-            "text": "4",
-            "style": "highlight-yellow"
+            "text": "上面绕圈转",
+            "style": "concept-orange"
           },
           {
-            "text": "、下 "
+            "text": "，"
           },
           {
-            "text": "5",
-            "style": "highlight-yellow"
+            "text": "下面向左平移",
+            "style": "concept-teal"
           },
           {
-            "text": "；第二行：上 "
+            "text": "，走到头后按"
           },
           {
-            "text": "4",
-            "style": "highlight-yellow"
+            "text": "循环走",
+            "style": "concept-lime"
           },
           {
-            "text": "、下 "
-          },
-          {
-            "text": "4",
-            "style": "highlight-yellow"
-          },
-          {
-            "text": "；第三行前两幅：上 "
-          },
-          {
-            "text": "4",
-            "style": "highlight-yellow"
-          },
-          {
-            "text": "、下 "
-          },
-          {
-            "text": "5",
-            "style": "highlight-yellow"
-          },
-          {
-            "text": "。"
-          }
-        ],
-        [
-          {
-            "text": "【规律】",
-            "style": "strong"
-          },
-          {
-            "text": "仅看上下黑点数无法区分：A、C、D 同为上 4 下 5，只有 B 是上 3 下 5；真正的区分在上半 2×4 点阵——黑点按蛇形排列逐幅循环左移一格，缺项续接该移动。"
-          }
-        ],
-        [
-          {
-            "text": "【对照选项】",
-            "style": "strong"
-          },
-          {
-            "text": "A 的上半黑点按蛇形左移一格续接且上 4 下 5；B 上 3 下 5 先排除，C、D 的蛇形位置接不上。"
+            "text": "处理。"
           }
         ],
         [
@@ -605,73 +1079,417 @@
             "style": "strong"
           },
           {
-            "text": "选 "
-          },
-          {
-            "text": "A",
-            "style": "highlight-green"
-          },
-          {
-            "text": "。"
+            "text": "选 A。"
           }
         ]
       ],
-      "answerVerified": true,
-      "answerSource": "answer-key",
-      "answerNote": "讲义参考答案 印104–105：第一节 位置规律与相邻比较 平移",
-      "showAnalysisToggle": true,
-      "defaultShowAnalysis": false,
       "analysisSupplements": [
         {
           "id": "tuxing-c1-p4-q03-s1",
-          "insertAfterLine": 0,
-          "layout": "float-right",
+          "insertAfterLine": -1,
+          "layout": "media-right",
+          "lines": [
+            [
+              {
+                "text": "【识别】",
+                "style": "strong"
+              },
+              {
+                "text": "题干是 "
+              },
+              {
+                "text": "16 宫格",
+                "style": "concept-blue"
+              },
+              {
+                "text": "，并且被横向分成上下两部分；上面黑球都是 4 个，下面黑球都是 5 个，所以先判定可能考 "
+              },
+              {
+                "text": "位置规律",
+                "style": "concept-orange"
+              },
+              {
+                "text": "。"
+              }
+            ],
+            [
+              {
+                "text": "【拆分】",
+                "style": "strong"
+              },
+              {
+                "text": "横向一刀就是提示：不要把所有黑球混在一起看，要按 "
+              },
+              {
+                "text": "上面一套、下面一套",
+                "style": "concept-orange"
+              },
+              {
+                "text": " 分开找。"
+              }
+            ]
+          ],
           "embeddedMedia": {
-            "src": "assets/c0cf0b225487b4bd43859132fbe4f400b5c9b2d15841dd90043f78c55fb79de9.png",
-            "alt": "例7 16 宫格：拆分两部分 · 讲义印9/笔记P4 解析图",
-            "maxWidth": "30rem"
+            "src": "assets/b80f9e5eaf655bfe2bdbc61e5bdaa8402abf1440c15f975308e63d2d5b822e0e.png",
+            "alt": "例7横向拆分上下分开看标注图",
+            "maxWidth": "17rem"
+          }
+        },
+        {
+          "id": "tuxing-c1-p4-q03-s2",
+          "insertAfterLine": 0,
+          "layout": "media-right",
+          "mediaVerticalAlign": "center",
+          "lines": [
+            [
+              {
+                "text": "【运动方式】",
+                "style": "strong"
+              },
+              {
+                "text": "上面看"
+              },
+              {
+                "text": "绕圈转",
+                "style": "concept-orange"
+              },
+              {
+                "text": "，下面看"
+              },
+              {
+                "text": "左右平移",
+                "style": "concept-teal"
+              },
+              {
+                "text": "；下半部分走到头后从另一侧继续，按"
+              },
+              {
+                "text": "循环走",
+                "style": "concept-lime"
+              },
+              {
+                "text": "处理。"
+              }
+            ]
+          ],
+          "embeddedMedia": {
+            "src": "assets/c1cc765bae4693162e00f9c1c806b4947b1808e2f376345749b7a066a5a9c122.png",
+            "alt": "上下两部分运动方式示意图",
+            "maxWidth": "17rem"
+          }
+        },
+        {
+          "id": "tuxing-c1-p4-q03-s3",
+          "insertAfterLine": 0,
+          "layout": "media-right",
+          "lines": [
+            [
+              {
+                "text": "【上面】",
+                "style": "strong"
+              },
+              {
+                "text": "上半部分先看更清楚的单个黑球，按 "
+              },
+              {
+                "text": "逆时针 1 步",
+                "style": "underline-wavy"
+              },
+              {
+                "text": " 走；三个连在一起的黑球也跟着这套上方规律。"
+              }
+            ],
+            [
+              {
+                "text": "【下面】",
+                "style": "strong"
+              },
+              {
+                "text": "下半部分改看两个连在一起的黑球，整体 "
+              },
+              {
+                "text": "向左平移 1 步",
+                "style": "concept-green"
+              },
+              {
+                "text": "。这就说明上下确实不是同一套规律。"
+              }
+            ],
+            [
+              {
+                "text": "【选项】",
+                "style": "strong"
+              },
+              {
+                "text": "上方规律先能锁定 A 的形态；再用下方“向左平移”复核，A 仍然吻合。"
+              }
+            ]
+          ],
+          "embeddedMedia": {
+            "src": "assets/7c8e38c86b0afa23e864ff9e7aab0cc4bfa82c73e7295f404f9716b9a6f7dda3.png",
+            "alt": "例7上下两套规律与答案复核标注图",
+            "maxWidth": "17rem"
+          }
+        }
+      ],
+      "title": "例7 16 宫格：拆分两部分 · 讲义印9/笔记P4",
+      "answerVerified": true,
+      "answerSource": "shanganla",
+      "answerNote": "上岸啦图推命题思维（2027）· tuxingtuili2027-c1-p4 · 页面答案 A"
+    },
+    {
+      "id": "tuxing-c1-p4-b5",
+      "type": "key-point",
+      "title": "本节小结：从点运动到 16 宫格拆分",
+      "titleVariant": "section",
+      "showBullet": false,
+      "sections": [
+        {
+          "points": [
+            {
+              "label": "先看对象怎么被加密",
+              "content": [
+                {
+                  "text": "本节第一步不是直接套规律，而是先看小黑块被换成了什么对象："
+                },
+                {
+                  "text": "端点、交点、十字交点、框内球",
+                  "style": "concept-orange"
+                },
+                {
+                  "text": " 都可能是位置变化对象。"
+                }
+              ]
+            },
+            {
+              "label": "再看内部有没有规律",
+              "content": [
+                {
+                  "text": "例 5、例 6 都是在 16 宫格里先找内部同类对象；内部能看出方向，就先按 "
+                },
+                {
+                  "text": "内外分开看",
+                  "style": "concept-orange"
+                },
+                {
+                  "text": "。"
+                }
+              ]
+            },
+            {
+              "label": "最后看是否有明显分割",
+              "content": [
+                {
+                  "text": "例 7 的重点不是普通内外，而是题图被横向切开；这种明确提示才按 "
+                },
+                {
+                  "text": "上面一套、下面一套",
+                  "style": "concept-orange"
+                },
+                {
+                  "text": " 去找两套运动。"
+                }
+              ]
+            }
+          ],
+          "embeddedTable": {
+            "columns": [
+              "本节对应图",
+              "对应内容",
+              "判断提醒"
+            ],
+            "rows": [
+              [
+                {
+                  "content": [
+                    {
+                      "text": "",
+                      "media": {
+                        "src": "assets/b3a87503b5b881f0816e423e68024d6459c2545fef2dbc7f8ce45b8cd8e38efa.png",
+                        "alt": "点运动加密示意",
+                        "maxWidth": "9rem"
+                      }
+                    }
+                  ],
+                  "imageMaxWidth": "9rem"
+                },
+                {
+                  "content": [
+                    {
+                      "text": "点运动加密",
+                      "style": "concept-orange"
+                    },
+                    {
+                      "text": "：小黑块不一定直接出现，可能换成端点、交点、十字交点、框内球。"
+                    }
+                  ]
+                },
+                {
+                  "content": "别背名字，先问“内部大家都有什么”，找到共同追踪对象。"
+                }
+              ],
+              [
+                {
+                  "content": [
+                    {
+                      "text": "",
+                      "media": {
+                        "src": "assets/581a0e515fc2d0231327ea278bc969c2fad0e189929e768afce3854aa4f149ca.png",
+                        "alt": "例5内部端点方向图",
+                        "maxWidth": "10rem"
+                      }
+                    }
+                  ],
+                  "imageMaxWidth": "10rem"
+                },
+                {
+                  "content": [
+                    {
+                      "text": "例5：内部端点",
+                      "style": "concept-cyan"
+                    },
+                    {
+                      "text": " 稳定出现，先看内部端点怎么走。"
+                    }
+                  ]
+                },
+                {
+                  "content": "内部先定答案，外部只做复核；不要被外圈变化带跑。"
+                }
+              ],
+              [
+                {
+                  "content": [
+                    {
+                      "text": "",
+                      "media": {
+                        "src": "assets/181ef621747bedd3043cd51f595850341f6f4a1305c931c4cdf9be3f9f2e1092.png",
+                        "alt": "例6内部顶点方向图",
+                        "maxWidth": "10rem"
+                      }
+                    }
+                  ],
+                  "imageMaxWidth": "10rem"
+                },
+                {
+                  "content": [
+                    {
+                      "text": "例6：三角形顶点",
+                      "style": "concept-orange"
+                    },
+                    {
+                      "text": " 才是更合理的观察对象，仍然先找内部同类点。"
+                    }
+                  ]
+                },
+                {
+                  "content": "不要一上来算面积、周长；先判断这道题为什么要看顶点。"
+                }
+              ],
+              [
+                {
+                  "content": [
+                    {
+                      "text": "",
+                      "media": {
+                        "src": "assets/804a5eccbd1540e3a3155f586373f880718436988884cedd7e540b54328f5e46.png",
+                        "alt": "横向拆分运动方式示意",
+                        "maxWidth": "8rem"
+                      }
+                    }
+                  ],
+                  "imageMaxWidth": "8rem"
+                },
+                {
+                  "content": [
+                    {
+                      "text": "横向一刀",
+                      "style": "concept-blue"
+                    },
+                    {
+                      "text": "：上半部分、下半部分分开处理，常见是一边绕圈、一边平移。"
+                    }
+                  ]
+                },
+                {
+                  "content": "这是明确分割给你的提示；没有这种提示，不要见到 16 宫格就乱拆。"
+                }
+              ],
+              [
+                {
+                  "content": [
+                    {
+                      "text": "",
+                      "media": {
+                        "src": "assets/7c8e38c86b0afa23e864ff9e7aab0cc4bfa82c73e7295f404f9716b9a6f7dda3.png",
+                        "alt": "例7两套运动过程图",
+                        "maxWidth": "10rem"
+                      }
+                    }
+                  ],
+                  "imageMaxWidth": "10rem"
+                },
+                {
+                  "content": [
+                    {
+                      "text": "例7：两套运动方式",
+                      "style": "concept-orange"
+                    },
+                    {
+                      "text": "，上面旋转，下面平移，最后用选项复核。"
+                    }
+                  ]
+                },
+                {
+                  "content": "这题是拆分思维的落地题，不是单纯再看一个内部点。"
+                }
+              ]
+            ],
+            "columnWidths": [
+              "22%",
+              "36%",
+              "42%"
+            ],
+            "centerColumns": [
+              0
+            ],
+            "imageMaxWidth": "10rem"
           }
         }
       ]
     },
     {
-      "id": "tuxing-c1-p4-b9",
-      "type": "tip",
-      "variant": "summary",
-      "title": "本页总结",
+      "id": "tuxing-c1-p4-b7",
+      "type": "callout",
+      "variant": "success",
+      "title": "本页总结：形式变了，还是位置规律",
       "content": [
         [
           {
-            "text": "16 宫格先数个数，再看内部；内部有规律就内外分开，没有就常规平移。"
+            "text": "先识别加密对象：小黑块可能变成端点、交点、十字交点、框内球。"
           }
         ],
         [
           {
-            "text": "点的运动只盯端点/交点，不要被整条线带着走。"
+            "text": "例5、例6：内部同类对象能稳定追踪时，优先内外分开。"
           }
         ],
         [
           {
-            "text": "拆分两部分时，先分别数，再把两部分的数字对上。"
-          }
-        ]
-      ]
-    },
-    {
-      "id": "tuxing-c1-p4-b10",
-      "type": "cta-panel",
-      "title": "下一讲",
-      "content": [
-        [
-          {
-            "text": "下一讲把盘子扩大：25 宫格、蜂窝、隐藏外框；底层逻辑仍是“内外分开/常规平移”，但绕圈空间更大。"
+            "text": "例7：出现横向一刀这类明显分割时，再拆成两套运动方式。"
           }
         ]
       ],
-      "actions": [
+      "body": [
         {
-          "label": "进入 1.5 25 宫格、蜂窝与隐藏外框",
-          "targetPageId": "tuxing-c1-p5"
+          "text": "本页的主线是：题目形式会变化，但底层还是 "
+        },
+        {
+          "text": "位置规律",
+          "style": "concept-orange"
+        },
+        {
+          "text": "。先找真正运动的对象，再决定是内外分开、常规平移，还是拆成两套规律。"
         }
       ]
     }

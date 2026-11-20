@@ -2,237 +2,271 @@
   "id": "tuxing-c2-p5",
   "nodeId": "tuxing-tuxing-c2-p5",
   "title": "2.5 标记：点线角面与多个标记",
-  "subtitle": "第二讲 · 2.5 标记（讲义印28–32；笔记P19–21）",
   "accessLevel": "free",
   "accessible": true,
+  "subtitle": "每幅图都有小标记时，先问标记了几个，再问标记了什么。",
   "intro": [
-    [
-      {
-        "text": "标记题的入口是“每幅都有一个一样的小元素”。先看标记位置（上下左右内外），再看标记的对象：点、线、角、面，还是多个标记之间的关系。"
-      }
-    ]
+    {
+      "text": "标记题先抓题面特征：每幅图都有一样的小元素，但背景不一定一样。做题时把小元素放回原图，先分清标记位置、标记图形，遇到两个标记再看关系或连线。"
+    }
   ],
   "sectionNav": {
-    "title": "本页导航",
+    "title": "本节导航",
     "items": [
       {
-        "id": "tuxing-c2-p5-nav-1",
-        "label": "标记入口",
+        "id": "tuxingtuili2027-c2-p5-nav-1",
+        "label": "标记作用",
+        "targetBlockId": "tuxing-c2-p5-b1"
+      },
+      {
+        "id": "tuxingtuili2027-c2-p5-nav-2",
+        "label": "标记点",
         "targetBlockId": "tuxing-c2-p5-b2"
       },
       {
-        "id": "tuxing-c2-p5-nav-2",
-        "label": "标记图形",
+        "id": "tuxingtuili2027-c2-p5-nav-3",
+        "label": "标记线",
         "targetBlockId": "tuxing-c2-p5-b3"
       },
       {
-        "id": "tuxing-c2-p5-nav-3",
-        "label": "例 1–6",
-        "targetBlockId": "tuxing-c2-p5-q01"
+        "id": "tuxingtuili2027-c2-p5-nav-4",
+        "label": "标记角",
+        "targetBlockId": "tuxing-c2-p5-b4"
       },
       {
-        "id": "tuxing-c2-p5-nav-4",
-        "label": "章末导图",
-        "targetBlockId": "tuxing-c2-p5-b11"
+        "id": "tuxingtuili2027-c2-p5-nav-5",
+        "label": "标记面",
+        "targetBlockId": "tuxing-c2-p5-b5"
       },
       {
-        "id": "tuxing-c2-p5-nav-5",
+        "id": "tuxingtuili2027-c2-p5-nav-6",
+        "label": "多个标记",
+        "targetBlockId": "tuxing-c2-p5-b6"
+      },
+      {
+        "id": "tuxingtuili2027-c2-p5-nav-recap",
+        "label": "标记串讲",
+        "targetBlockId": "tuxing-c2-p5-recap"
+      },
+      {
+        "id": "tuxingtuili2027-c2-p5-nav-summary",
         "label": "本页总结",
-        "targetBlockId": "tuxing-c2-p5-b10"
+        "targetBlockId": "tuxing-c2-p5-b11"
       }
     ]
   },
   "blocks": [
     {
       "id": "tuxing-c2-p5-b1",
-      "type": "section-heading",
-      "title": "一、先认标记，再看标记什么",
-      "subtitle": "每幅都有一样的小元素"
+      "type": "key-point",
+      "title": "标记作用：位置与图形",
+      "titleVariant": "section",
+      "revealVariant": "subtle",
+      "showBullet": false,
+      "sections": [
+        {
+          "layout": "media-right",
+          "embeddedMedia": {
+            "src": "assets/d21c5b268db667e9aaa2fbf87a8fdca51ac8138227189629243ffc154caba202.png",
+            "alt": "黑点、白点、箭头、小三角等常见小标记",
+            "maxWidth": "11rem"
+          },
+          "points": [
+            {
+              "label": "题面特征",
+              "content": [
+                {
+                  "text": "每幅图都有一样的"
+                },
+                {
+                  "text": "小元素",
+                  "style": "underline-wavy"
+                },
+                {
+                  "text": "，例如黑点、白球、箭头、小三角；背景可以不同，但小元素反复出现，就优先想到"
+                },
+                {
+                  "text": "标记",
+                  "style": "concept-teal"
+                },
+                {
+                  "text": "。"
+                }
+              ]
+            },
+            {
+              "label": "两类作用",
+              "content": [
+                {
+                  "text": "先分两类："
+                },
+                {
+                  "text": "① 标记位置",
+                  "style": "concept-orange"
+                },
+                {
+                  "text": "，"
+                },
+                {
+                  "text": "② 标记图形",
+                  "style": "concept-teal"
+                },
+                {
+                  "text": "。本节后续按“点 → 线 → 角 → 面 → 多个标记”的原讲解顺序展开。"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "layout": "media-right",
+          "embeddedMedia": {
+            "src": "assets/148f26cc1528058af6e44c95c4b0c937bddf7c7ce1f72d57d2ed4160040367ba.png",
+            "alt": "标记位置示意：上、下、左、右、内、外",
+            "maxWidth": "23rem"
+          },
+          "points": [
+            {
+              "label": "标记位置",
+              "content": [
+                {
+                  "text": "位置只需理解："
+                },
+                {
+                  "text": "上、下、左、右、内、外",
+                  "style": "concept-orange"
+                },
+                {
+                  "text": "。这部分较基础，先放在标记作用里交代，再进入标记图形。"
+                }
+              ]
+            }
+          ]
+        }
+      ]
     },
     {
       "id": "tuxing-c2-p5-b2",
       "type": "key-point",
-      "title": "标记题的识别",
-      "revealVariant": "list",
-      "points": [
+      "title": "标记图形 1：点",
+      "titleVariant": "section",
+      "revealVariant": "subtle",
+      "showBullet": false,
+      "sections": [
         {
-          "content": [
-            [
-              "出题者作图：",
-              "strong"
-            ],
-            "每幅都有一个一样的小元素：黑点、白点、箭头、小方块等。"
-          ]
-        },
-        {
-          "content": [
-            [
-              "第一步：",
-              "strong"
-            ],
-            "看标记位置：上、下、左、右、内、外。"
-          ]
-        },
-        {
-          "content": [
-            [
-              "第二步：",
-              "strong"
-            ],
-            "看标记对象：点、线、角、面，还是多个标记。"
-          ]
-        },
-        {
-          "content": [
-            [
-              "提醒：",
-              "strong"
-            ],
-            "标记数量不一样时，先看数量是不是“迷惑项”；均 2 个标记往往是提示。"
-          ]
-        }
-      ]
-    },
-    {
-      "id": "tuxing-c2-p5-b3",
-      "type": "key-point",
-      "title": "标记图形看什么",
-      "revealVariant": "list",
-      "points": [
-        {
-          "content": [
-            [
-              "点：",
-              "strong"
-            ],
-            "曲直性、引发的线条数量。"
-          ]
-        },
-        {
-          "content": [
-            [
-              "线：",
-              "strong"
-            ],
-            "直线/曲线、最长线/最短线、线的位置（首尾/中间）。"
-          ]
-        },
-        {
-          "content": [
-            [
-              "角：",
-              "strong"
-            ],
-            "直角/锐角/钝角、最大角/最小角。"
-          ]
-        },
-        {
-          "content": [
-            [
-              "面：",
-              "strong"
-            ],
-            "单独面/相交面、相同区域/不同区域、形状/属性/面积。"
-          ]
-        },
-        {
-          "content": [
-            [
-              "多个标记：",
-              "strong"
-            ],
-            "标记物之间的关系，或者连线后与原图关系。"
+          "layout": "media-right",
+          "embeddedMedia": {
+            "src": "assets/b0e8964cc0b567e80900d0a4a7c7e9068f5649b1ae8d1b891438d64ff54d17f7.png",
+            "alt": "标记点示意：点的曲直性和引发线条数量",
+            "maxWidth": "10rem"
+          },
+          "points": [
+            {
+              "label": "点",
+              "content": [
+                {
+                  "text": "标记落在交点附近，就是"
+                },
+                {
+                  "text": "标记点",
+                  "style": "concept-teal"
+                },
+                {
+                  "text": "。先讲两个方向："
+                },
+                {
+                  "text": "曲直性",
+                  "style": "concept-purple"
+                },
+                {
+                  "text": "，以及"
+                },
+                {
+                  "text": "引发的线条数量",
+                  "style": "concept-blue"
+                },
+                {
+                  "text": "。"
+                }
+              ]
+            },
+            {
+              "label": "看法",
+              "content": [
+                {
+                  "text": "曲直性",
+                  "style": "concept-purple"
+                },
+                {
+                  "text": "看这个点连接的是纯直线，还是曲线与直线混合；"
+                },
+                {
+                  "text": "线条数量",
+                  "style": "concept-blue"
+                },
+                {
+                  "text": "看从该点向外引出几条线。"
+                }
+              ]
+            }
           ]
         }
-      ]
-    },
-    {
-      "id": "tuxing-c2-p5-b5",
-      "type": "table",
-      "title": "标记类型速查",
-      "columns": [
-        "标记",
-        "看什么",
-        "常见分类"
-      ],
-      "rows": [
-        [
-          "点",
-          "曲直性、引发的线条数量",
-          "直线上/曲线上；2 条/3 条/4 条"
-        ],
-        [
-          "线",
-          "直/曲、最长/最短、位置",
-          "最长线中点/端点；最短线"
-        ],
-        [
-          "角",
-          "直/锐/钝、最大/最小",
-          "标最大角 vs 标最小角"
-        ],
-        [
-          "面",
-          "单独/相交、相同/不同、形状/属性/面积",
-          "最大面/最小面；相同形状面"
-        ],
-        [
-          "多个标记",
-          "标记之间的关系、连线后与原图关系",
-          "连线穿不穿过；平行/垂直"
-        ]
       ]
     },
     {
       "id": "tuxing-c2-p5-q01",
       "type": "example-reveal",
+      "title": "例1 标记点 · 讲义印28/笔记P19",
       "source": "【2025广东事业】",
       "sourceBadgeVariant": "heading",
-      "title": "例1 标记点 · 讲义印28/笔记P19",
       "isRealQuestion": true,
       "wrongNotebookEligible": false,
-      "questionId": 1,
-      "stem": "从所给的四个选项中，选择最合适的一个填入问号处，使之呈现一定的规律性。",
+      "questionId": 14,
+      "stem": [
+        {
+          "text": "从所给的四个选项中，选择最合适的一个填在问号处，使之呈现一定的规律性。"
+        }
+      ],
       "stemMedia": {
-        "src": "assets/136e5e1b675a80f874a5ba0a9f80ed4439d6fd7b48e2889ef8fc71d73884ccb7.png",
-        "alt": "例1 标记点 · 讲义印28/笔记P19 题干图",
-        "maxWidth": "44rem"
+        "src": "assets/52189caf83b8de91c1b9170cc4aaf6d11dfbc8058b413e4e77502a96c9480dac.png",
+        "alt": "例1 标记点题干图",
+        "maxWidth": "28rem"
       },
       "options": [
         {
           "key": "A",
           "text": [],
           "media": {
-            "src": "assets/1e8f976c36dfd03b2f210634802543c5d6d271f6befbc971c0ebe649ac2dc44b.png",
-            "alt": "例1 标记点 · 讲义印28/笔记P19 选项 A",
-            "maxWidth": "8.5rem"
+            "src": "assets/439754cabb98ccac8142bdc6cba7f4300c3d7ba4c023ff4b146b6e83b4616960.png",
+            "alt": "例1选项A图形",
+            "maxWidth": "4.8rem"
           }
         },
         {
           "key": "B",
           "text": [],
           "media": {
-            "src": "assets/b6e08e78c44cc8d59e533b8f944fde6f2e23755dbe1d80b12f424acf71913925.png",
-            "alt": "例1 标记点 · 讲义印28/笔记P19 选项 B",
-            "maxWidth": "8.5rem"
+            "src": "assets/6249b87776207afbadc476507519006057380996a9fc1e4f490f852b04fc1437.png",
+            "alt": "例1选项B图形",
+            "maxWidth": "4.8rem"
           }
         },
         {
           "key": "C",
           "text": [],
           "media": {
-            "src": "assets/c94c425ee558f281a912d6240c61db873238de5230a93e6017cbe6d56f1c5445.png",
-            "alt": "例1 标记点 · 讲义印28/笔记P19 选项 C",
-            "maxWidth": "8.5rem"
+            "src": "assets/ed5eff595a00adf3652896c1231691cc9f172990b6d96f4f808b8a14fab4d0fb.png",
+            "alt": "例1选项C图形",
+            "maxWidth": "4.8rem"
           }
         },
         {
           "key": "D",
           "text": [],
           "media": {
-            "src": "assets/c2286aa3add74ff259561fe5d676660472ecfaf0440edc2d8fd7eab2c3cbca98.png",
-            "alt": "例1 标记点 · 讲义印28/笔记P19 选项 D",
-            "maxWidth": "8.5rem"
+            "src": "assets/6c36be2af8da128c2854cdd70362aef2a83b375ec6fcc997d4c87dc8bda6f41c.png",
+            "alt": "例1选项D图形",
+            "maxWidth": "4.8rem"
           }
         }
       ],
@@ -240,38 +274,89 @@
       "analysis": [
         [
           {
-            "text": "【识别入口】",
+            "text": "【学习重点】",
             "style": "strong"
           },
           {
-            "text": "每幅都有一个小方块标记，标记落在不同的线条上，走标记点。"
+            "text": "本题抓两个注意点："
+          },
+          {
+            "text": "标记了什么",
+            "style": "concept-teal"
+          },
+          {
+            "text": "、"
+          },
+          {
+            "text": "标记了几个",
+            "style": "concept-blue"
+          },
+          {
+            "text": "。其中“几个”是干扰：有的图 1 个、有的图 2 个，是为了增加难度，不能因此换考点。"
           }
         ],
         [
           {
-            "text": "【规律】",
+            "text": "【定位】",
             "style": "strong"
           },
           {
-            "text": "看标记点落在直线还是曲线、以及从标记点引出的线条数量。"
+            "text": "题干线条本身不直接提示考点；真正醒目的是每幅图都出现的小方块。小方块是功能性小图案，所以定位"
+          },
+          {
+            "text": "标记",
+            "style": "concept-teal"
+          },
+          {
+            "text": "。"
           }
         ],
         [
           {
-            "text": "【推演】",
+            "text": "【对象】",
             "style": "strong"
           },
           {
-            "text": "前四幅标记引发的线条数逐幅递增，第 5 幅应继续递增；同时标记点从交点向端点移动。"
+            "text": "小方块都靠近相交点，说明它标记的是"
+          },
+          {
+            "text": "标记点",
+            "style": "concept-teal"
+          },
+          {
+            "text": "；继续看被标记点"
+          },
+          {
+            "text": "引发的线条数量",
+            "style": "concept-blue"
+          },
+          {
+            "text": "，而不是单纯比较图中有几个小方块。"
           }
         ],
         [
           {
-            "text": "【对照选项】",
+            "text": "【迷惑】",
             "style": "strong"
           },
           {
-            "text": "A 的标记点位置与引出线数能接上序列；B、C、D 的数量或曲直性不符。"
+            "text": "标记数量不同不代表规律变了：一个标记点、两个标记点，本质都在考“每个被标记点引出几条线”。"
+          }
+        ],
+        [
+          {
+            "text": "【判断】",
+            "style": "strong"
+          },
+          {
+            "text": "题干中每个被标记点都引发四条线。图中红色提示强调："
+          },
+          {
+            "text": "共用线两边都要算",
+            "style": "underline-wavy"
+          },
+          {
+            "text": "，不要给左边算完就漏掉右边。A 满足；B 五条，C 下方三条，D 也不符。"
           }
         ],
         [
@@ -280,73 +365,169 @@
             "style": "strong"
           },
           {
-            "text": "选 "
-          },
-          {
-            "text": "A",
-            "style": "highlight-green"
-          },
-          {
-            "text": "。"
+            "text": "选 A。"
           }
         ]
       ],
-      "answerVerified": true,
-      "answerSource": "answer-key",
-      "answerNote": "讲义参考答案 印104–105：第三节 标记 标记",
       "showAnalysisToggle": true,
-      "defaultShowAnalysis": false
+      "defaultShowAnalysis": false,
+      "analysisSupplements": [
+        {
+          "id": "tuxing-c2-p5-q01-s1",
+          "insertAfterLine": 0,
+          "layout": "float-right",
+          "mediaVerticalAlign": "start",
+          "embeddedMedia": {
+            "src": "assets/de88bbc4b686431ee1b8b0655da59deb0788ee79033cb2552c5e5b97a249ee56.png",
+            "alt": "例1标注图：比较标记点引发的线条数量",
+            "maxWidth": "18rem"
+          }
+        }
+      ],
+      "answerVerified": true,
+      "answerSource": "shanganla",
+      "answerNote": "上岸啦图推命题思维（2027）· tuxingtuili2027-c2-p5 · 页面答案 A"
+    },
+    {
+      "id": "tuxing-c2-p5-b3",
+      "type": "key-point",
+      "title": "标记图形 2：线",
+      "titleVariant": "section",
+      "revealVariant": "subtle",
+      "showBullet": false,
+      "sections": [
+        {
+          "layout": "media-right",
+          "embeddedMedia": {
+            "src": "assets/010f4b694346fc6d414ee2afe53bac5a53ea6894d2506888f115733c688d5992.png",
+            "alt": "标记线示意：直曲长短与首尾中间位置",
+            "maxWidth": "16rem"
+          },
+          "points": [
+            {
+              "label": "线",
+              "content": [
+                {
+                  "text": "小点落在线上，就是"
+                },
+                {
+                  "text": "标记线",
+                  "style": "concept-teal"
+                },
+                {
+                  "text": "。标记线先看三类："
+                },
+                {
+                  "text": "直线/曲线",
+                  "style": "concept-purple"
+                },
+                {
+                  "text": "、"
+                },
+                {
+                  "text": "最长线/最短线",
+                  "style": "concept-blue"
+                },
+                {
+                  "text": "、"
+                },
+                {
+                  "text": "线的位置",
+                  "style": "concept-orange"
+                },
+                {
+                  "text": "。"
+                }
+              ]
+            },
+            {
+              "label": "位置",
+              "content": [
+                {
+                  "text": "“线的位置”必须找参照物：可以借助相邻图形判断在线的哪一段，也可以看"
+                },
+                {
+                  "text": "首尾",
+                  "style": "concept-orange"
+                },
+                {
+                  "text": "、"
+                },
+                {
+                  "text": "中间",
+                  "style": "concept-orange"
+                },
+                {
+                  "text": "，或从端点数第几条线。"
+                }
+              ]
+            },
+            {
+              "label": "提醒",
+              "content": [
+                {
+                  "text": "这块最容易混淆：不是只看点在线上，而是要说清楚它标记的是哪条线、线上的哪个位置。"
+                }
+              ]
+            }
+          ]
+        }
+      ]
     },
     {
       "id": "tuxing-c2-p5-q02",
       "type": "example-reveal",
+      "title": "例2 标记线 · 讲义印29/笔记P19",
       "source": "【2024江苏】",
       "sourceBadgeVariant": "heading",
-      "title": "例2 标记线 · 讲义印29/笔记P19",
       "isRealQuestion": true,
       "wrongNotebookEligible": false,
-      "questionId": 2,
-      "stem": "从所给的四个选项中，选择最合适的一个填入问号处，使之呈现一定的规律性。",
+      "questionId": 15,
+      "stem": [
+        {
+          "text": "请从四个选项中选出最恰当的一项填入问号处，使题干图形呈现一定的规律性。"
+        }
+      ],
       "stemMedia": {
-        "src": "assets/e03eb13217bae8fdd58357b7f820c9cfa8fdf4c927683df82638911450682af5.png",
-        "alt": "例2 标记线 · 讲义印29/笔记P19 题干图",
-        "maxWidth": "44rem"
+        "src": "assets/8af8c476f73cabd4216f1f00fe9f49c313d53a88659a3367741aaf732e5b3948.png",
+        "alt": "例2 标记线题干图",
+        "maxWidth": "28rem"
       },
       "options": [
         {
           "key": "A",
           "text": [],
           "media": {
-            "src": "assets/39488a7872fbc9d631ac3ff12bef5d80b5096e8c17de324b3a6599ee770d2aa5.png",
-            "alt": "例2 标记线 · 讲义印29/笔记P19 选项 A",
-            "maxWidth": "8.5rem"
+            "src": "assets/926a637ce153450d5611e2bedfd5618d2ad15d15b8ddfba99820c65ba674af27.png",
+            "alt": "例2选项A图形",
+            "maxWidth": "4.6rem"
           }
         },
         {
           "key": "B",
           "text": [],
           "media": {
-            "src": "assets/5c53b93abb5540aacab8c9f360c775932164e82153b98af4de864b6c01c6b52f.png",
-            "alt": "例2 标记线 · 讲义印29/笔记P19 选项 B",
-            "maxWidth": "8.5rem"
+            "src": "assets/af1a9627549508c0c0d2dac38c38f49953bc9c6b299edc15a3aa6ffe0827ac40.png",
+            "alt": "例2选项B图形",
+            "maxWidth": "4.6rem"
           }
         },
         {
           "key": "C",
           "text": [],
           "media": {
-            "src": "assets/18daeb54602560bb68dbef93228f85674a7bc42e4d5f270ec1fedb0ad8c961e5.png",
-            "alt": "例2 标记线 · 讲义印29/笔记P19 选项 C",
-            "maxWidth": "8.5rem"
+            "src": "assets/87a2837f140c25773bd7c09f52a5e531bddb7b2199e61543d376c14c6dc2953f.png",
+            "alt": "例2选项C图形",
+            "maxWidth": "4.6rem"
           }
         },
         {
           "key": "D",
           "text": [],
           "media": {
-            "src": "assets/7e54183fb127e5f66325b5577c900c616e778d37f879477cf1235651d186f326.png",
-            "alt": "例2 标记线 · 讲义印29/笔记P19 选项 D",
-            "maxWidth": "8.5rem"
+            "src": "assets/2e2c02f9576d494ed920cac34409549f2bda486abea8b901e86304ee6bed67dd.png",
+            "alt": "例2选项D图形",
+            "maxWidth": "4.6rem"
           }
         }
       ],
@@ -354,38 +535,128 @@
       "analysis": [
         [
           {
-            "text": "【识别入口】",
+            "text": "【学习重点】",
             "style": "strong"
           },
           {
-            "text": "每幅都有一个小圆标记，标记落在一条线上，走标记线。"
+            "text": "不是直接认"
+          },
+          {
+            "text": "标记线",
+            "style": "concept-teal"
+          },
+          {
+            "text": "，而是先判断小球能不能按"
+          },
+          {
+            "text": "位置规律",
+            "style": "concept-orange"
+          },
+          {
+            "text": "移动。"
           }
         ],
         [
           {
-            "text": "【规律】",
+            "text": "【识别】",
             "style": "strong"
           },
           {
-            "text": "看标记的是直线还是曲线、最长线还是最短线、以及标记落在线首/线中/线尾。"
+            "text": "题干每幅都有一个小球，第一反应可以想“小球是不是在动”；这一步对应"
+          },
+          {
+            "text": "位置规律",
+            "style": "concept-orange"
+          },
+          {
+            "text": "。"
           }
         ],
         [
           {
-            "text": "【推演】",
+            "text": "【排位置】",
             "style": "strong"
           },
           {
-            "text": "前四幅标记依次落在最长线的端点→中间→最短线端点，第 5 幅应回到“最长线的中间”。"
+            "text": "但位置规律要求在"
+          },
+          {
+            "text": "同一套图形/背景",
+            "style": "highlight"
+          },
+          {
+            "text": "里移动；本题每幅背景线条都不一样，小球不是在固定背景中换位置，所以排除"
+          },
+          {
+            "text": "位置规律",
+            "style": "concept-orange"
+          },
+          {
+            "text": "。"
           }
         ],
         [
           {
-            "text": "【对照选项】",
+            "text": "【转标记】",
             "style": "strong"
           },
           {
-            "text": "B 的标记位置与线长关系接上；A、C、D 都把标记放到了错误的线或端点。"
+            "text": "背景不同，但“小球”稳定出现，说明它是功能性标记；接着问"
+          },
+          {
+            "text": "标记了几个、标记了什么",
+            "style": "underline-wavy"
+          },
+          {
+            "text": "。"
+          }
+        ],
+        [
+          {
+            "text": "【对象】",
+            "style": "strong"
+          },
+          {
+            "text": "每幅只标一个小球，且小球都落在线上，定位"
+          },
+          {
+            "text": "标记线",
+            "style": "concept-teal"
+          },
+          {
+            "text": "。直线/曲线、最长/最短不好区分时，就看"
+          },
+          {
+            "text": "线的位置",
+            "style": "concept-orange"
+          },
+          {
+            "text": "。"
+          }
+        ],
+        [
+          {
+            "text": "【方法】",
+            "style": "strong"
+          },
+          {
+            "text": "以端点为参照，从左到右标记的是离端点第 1、2、3、4、5 条线，问号处应是"
+          },
+          {
+            "text": "第 6 条线",
+            "style": "underline-wavy"
+          },
+          {
+            "text": "。"
+          }
+        ],
+        [
+          {
+            "text": "【排除】",
+            "style": "strong"
+          },
+          {
+            "text": "A 标在拐角处，碰到的不只是单线；C 是第 5 条线；D 属于“1、2、3、4”循环的错觉，不是稳定递增。B 对应第 6 条线。"
           }
         ],
         [
@@ -394,44 +665,111 @@
             "style": "strong"
           },
           {
-            "text": "选 "
-          },
-          {
-            "text": "B",
-            "style": "highlight-green"
-          },
-          {
-            "text": "。"
+            "text": "选 B。"
           }
         ]
       ],
-      "answerVerified": true,
-      "answerSource": "answer-key",
-      "answerNote": "讲义参考答案 印104–105：第三节 标记 标记",
       "showAnalysisToggle": true,
-      "defaultShowAnalysis": false
+      "defaultShowAnalysis": false,
+      "analysisSupplements": [
+        {
+          "id": "tuxing-c2-p5-q02-s1",
+          "insertAfterLine": 0,
+          "layout": "float-right",
+          "mediaVerticalAlign": "start",
+          "embeddedMedia": {
+            "src": "assets/72d23189b2e0c48a8ae9cf40da0e0015bd9827daa9df557136baf988a1cbc30f.png",
+            "alt": "例2过程图：按距离端点的线条顺序递增",
+            "maxWidth": "15rem"
+          }
+        }
+      ],
+      "answerVerified": true,
+      "answerSource": "shanganla",
+      "answerNote": "上岸啦图推命题思维（2027）· tuxingtuili2027-c2-p5 · 页面答案 B"
+    },
+    {
+      "id": "tuxing-c2-p5-b4",
+      "type": "key-point",
+      "title": "标记图形 3：角",
+      "titleVariant": "section",
+      "revealVariant": "subtle",
+      "showBullet": false,
+      "sections": [
+        {
+          "layout": "media-right",
+          "embeddedMedia": {
+            "src": "assets/02d8172839918a2cabc00882769411d94398bce7547b15d48099e329618c0389.png",
+            "alt": "标记角示意：直角、锐角、钝角与角大小",
+            "maxWidth": "8rem"
+          },
+          "points": [
+            {
+              "label": "角",
+              "content": [
+                {
+                  "text": "小标记贴在角旁边，就是"
+                },
+                {
+                  "text": "标记角",
+                  "style": "concept-teal"
+                },
+                {
+                  "text": "。对应方向是："
+                },
+                {
+                  "text": "直角/锐角/钝角",
+                  "style": "concept-purple"
+                },
+                {
+                  "text": "，以及"
+                },
+                {
+                  "text": "最大角/最小角",
+                  "style": "concept-blue"
+                },
+                {
+                  "text": "。"
+                }
+              ]
+            },
+            {
+              "label": "本质",
+              "content": [
+                {
+                  "text": "角主要看大小，凹进去的角也算角；这个考点本身较简单，所以放在标记线之后讲。"
+                }
+              ]
+            }
+          ]
+        }
+      ]
     },
     {
       "id": "tuxing-c2-p5-q03",
       "type": "example-reveal",
+      "title": "例3 标记角 · 讲义印29/笔记P20",
       "source": "【2020四川事业】",
       "sourceBadgeVariant": "heading",
-      "title": "例3 标记角 · 讲义印29/笔记P20",
       "isRealQuestion": true,
       "wrongNotebookEligible": false,
-      "questionId": 3,
-      "stem": "把下面的六个图形分为两类，使每一类图形都有各自的共同特征或规律，分类正确的一项是：",
+      "questionId": 16,
+      "stem": [
+        {
+          "text": "把下面的六个图形分为两类，使每一类图形都有各自的共同特征或规律，分类正确的是。"
+        }
+      ],
       "stemMedia": {
-        "src": "assets/13f0c2114a8d9a9c71829f7e667714ca2eada486b83c356ed390e60055f877ef.png",
-        "alt": "例3 标记角 · 讲义印29/笔记P20 题干图",
-        "maxWidth": "44rem"
+        "src": "assets/c30f68bd16d02a961e59bbf7606091f3de5d098a44407f8104e061de05804bc1.png",
+        "alt": "例3 标记角题干图",
+        "maxWidth": "18rem"
       },
       "options": [
         {
           "key": "A",
           "text": [
             {
-              "text": "①③⑤，②④⑥"
+              "text": "①③⑤；②④⑥"
             }
           ]
         },
@@ -439,7 +777,7 @@
           "key": "B",
           "text": [
             {
-              "text": "③④⑥，①②⑤"
+              "text": "③④⑥；①②⑤"
             }
           ]
         },
@@ -447,7 +785,7 @@
           "key": "C",
           "text": [
             {
-              "text": "②③④，①⑤⑥"
+              "text": "②③④；①⑤⑥"
             }
           ]
         },
@@ -455,7 +793,7 @@
           "key": "D",
           "text": [
             {
-              "text": "①④⑤，②③⑥"
+              "text": "①④⑤；②③⑥"
             }
           ]
         }
@@ -464,11 +802,43 @@
       "analysis": [
         [
           {
-            "text": "【识别入口】",
+            "text": "【学习重点】",
             "style": "strong"
           },
           {
-            "text": "每个三角形里都有一个小圆标记，标记落在一个角上，走标记角。"
+            "text": "本题要区分标线和"
+          },
+          {
+            "text": "标角",
+            "style": "concept-teal"
+          },
+          {
+            "text": "。"
+          }
+        ],
+        [
+          {
+            "text": "【定位】",
+            "style": "strong"
+          },
+          {
+            "text": "每幅都有小白球，背景不同，小白球就是标记物。"
+          }
+        ],
+        [
+          {
+            "text": "【对象】",
+            "style": "strong"
+          },
+          {
+            "text": "白球明显贴在角旁边，而不是压在线旁边，所以看"
+          },
+          {
+            "text": "标记角",
+            "style": "concept-teal"
+          },
+          {
+            "text": "。"
           }
         ],
         [
@@ -477,25 +847,14 @@
             "style": "strong"
           },
           {
-            "text": "比较被标记角：是最大角还是最小角，是直角/锐角/钝角。"
-          }
-        ],
-        [
-          {
-            "text": "【推演】",
-            "style": "strong"
+            "text": "角主要看"
           },
           {
-            "text": "①③⑤ 的标记都落在最大角，②④⑥ 的标记都落在最小角，正好分成两类。"
-          }
-        ],
-        [
-          {
-            "text": "【对照选项】",
-            "style": "strong"
+            "text": "大小",
+            "style": "concept-blue"
           },
           {
-            "text": "A 的分组“①③⑤，②④⑥”与标记角属性一致；B、C、D 都把两类混在一起。"
+            "text": "：①③⑤标记较大的角，②④⑥标记较小的角。凹进去的地方也算角，不要漏。"
           }
         ],
         [
@@ -504,73 +863,171 @@
             "style": "strong"
           },
           {
-            "text": "选 "
-          },
-          {
-            "text": "A",
-            "style": "highlight-green"
-          },
-          {
-            "text": "。"
+            "text": "分类为①③⑤；②④⑥，选 A。"
           }
         ]
       ],
-      "answerVerified": true,
-      "answerSource": "answer-key",
-      "answerNote": "讲义参考答案 印104–105：第三节 标记 标记",
       "showAnalysisToggle": true,
-      "defaultShowAnalysis": false
+      "defaultShowAnalysis": false,
+      "analysisSupplements": [
+        {
+          "id": "tuxing-c2-p5-q03-s1",
+          "insertAfterLine": 0,
+          "layout": "float-right",
+          "mediaVerticalAlign": "start",
+          "embeddedMedia": {
+            "src": "assets/8876103b4e7a49b12ed2ed45c899055576ec84047f56d887b39f733c4bf10805.png",
+            "alt": "例3过程图：按标记角的大小分类",
+            "maxWidth": "17rem"
+          }
+        }
+      ],
+      "answerVerified": true,
+      "answerSource": "shanganla",
+      "answerNote": "上岸啦图推命题思维（2027）· tuxingtuili2027-c2-p5 · 页面答案 A"
+    },
+    {
+      "id": "tuxing-c2-p5-b5",
+      "type": "key-point",
+      "title": "标记图形 4：面",
+      "titleVariant": "section",
+      "revealVariant": "subtle",
+      "showBullet": false,
+      "sections": [
+        {
+          "layout": "media-right",
+          "embeddedMedia": {
+            "src": "assets/5e8a0abede309120303a1a20c17d0a7a1faa1fbbc4fc8872037648d54367e517.png",
+            "alt": "标记面示意：单独面、相交面、相同区域和不同区域",
+            "maxWidth": "17rem"
+          },
+          "points": [
+            {
+              "label": "面",
+              "content": [
+                {
+                  "text": "标记落在封闭区域内，就是"
+                },
+                {
+                  "text": "标记面",
+                  "style": "concept-teal"
+                },
+                {
+                  "text": "。"
+                }
+              ]
+            },
+            {
+              "label": "考察角度",
+              "content": [],
+              "children": [
+                {
+                  "content": [
+                    {
+                      "text": "单独面/相交面",
+                      "style": "concept-purple"
+                    },
+                    {
+                      "text": "：看标记落在一个图形自己的封闭区域，还是两个图形重叠出的公共区域。"
+                    }
+                  ]
+                },
+                {
+                  "content": [
+                    {
+                      "text": "相同区域/不同区域",
+                      "style": "concept-orange"
+                    },
+                    {
+                      "text": "：看标记所在的封闭区域是否联通；能在同一块空间里碰到，就是相同区域；中间被线隔开、不能相通，就是不同区域。"
+                    }
+                  ]
+                },
+                {
+                  "content": [
+                    {
+                      "text": "形状、属性、面积",
+                      "style": "concept-blue"
+                    },
+                    {
+                      "text": "：形状看标记面的轮廓；属性主要看"
+                    },
+                    {
+                      "text": "曲直性、对称性",
+                      "style": "underline-wavy"
+                    },
+                    {
+                      "text": "；面积看大小，并可细分为"
+                    },
+                    {
+                      "text": "大、中、小",
+                      "style": "underline-wavy"
+                    },
+                    {
+                      "text": "。"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
     },
     {
       "id": "tuxing-c2-p5-q04",
       "type": "example-reveal",
+      "title": "例4 标记面 · 讲义印30/笔记P20",
       "source": "【2026联考事业】",
       "sourceBadgeVariant": "heading",
-      "title": "例4 标记面 · 讲义印30/笔记P20",
       "isRealQuestion": true,
       "wrongNotebookEligible": false,
-      "questionId": 4,
-      "stem": "从所给的四个选项中，选择最合适的一个填入问号处，使之呈现一定的规律性。",
+      "questionId": 17,
+      "stem": [
+        {
+          "text": "从所给的四个选项中，选择最合适的一个填入问号处，使之呈现一定的规律性。"
+        }
+      ],
       "stemMedia": {
-        "src": "assets/aa92ea8dcdbe17f61d64420323a7f35c0c161e0abae2b671ddc677c121fc953d.png",
-        "alt": "例4 标记面 · 讲义印30/笔记P20 题干图",
-        "maxWidth": "44rem"
+        "src": "assets/bce3d082f65145600944acf0a5df061228bc6b3d7276178b3037bf3f60d2813f.png",
+        "alt": "例4 标记面题干图",
+        "maxWidth": "19rem"
       },
       "options": [
         {
           "key": "A",
           "text": [],
           "media": {
-            "src": "assets/de3e3dca9859f961108a950e03664bc47eb2e35bf0295b9a335306fc9055ac90.png",
-            "alt": "例4 标记面 · 讲义印30/笔记P20 选项 A",
-            "maxWidth": "8.5rem"
+            "src": "assets/e9453a18dce96001a8b853f1bfa59a2cf49efe3099c688d9ec6e9a3d3588ed17.png",
+            "alt": "例4选项A图形",
+            "maxWidth": "5.8rem"
           }
         },
         {
           "key": "B",
           "text": [],
           "media": {
-            "src": "assets/c318512b042b50099bbe96c24082c8ff0a7759cb69ef6dca82e5c9aa864ec92d.png",
-            "alt": "例4 标记面 · 讲义印30/笔记P20 选项 B",
-            "maxWidth": "8.5rem"
+            "src": "assets/d04e7d3af734a3f35f64aaf5405d70c9b3e0c054e42fe31d994f1b1b24bace83.png",
+            "alt": "例4选项B图形",
+            "maxWidth": "5.8rem"
           }
         },
         {
           "key": "C",
           "text": [],
           "media": {
-            "src": "assets/b71287903ea36af321c786df5f90c427a6027d7a4edc91febc0dbb65fa8bd58d.png",
-            "alt": "例4 标记面 · 讲义印30/笔记P20 选项 C",
-            "maxWidth": "8.5rem"
+            "src": "assets/ab31bfac503c32f70ad26bb16e9b9918bf3ac3cee27f6da13ab4225ba50b52c3.png",
+            "alt": "例4选项C图形",
+            "maxWidth": "5.8rem"
           }
         },
         {
           "key": "D",
           "text": [],
           "media": {
-            "src": "assets/95dce895f655f34320c92c534cb0950e37d0c2c5d04819f77b04ebbae2618ee6.png",
-            "alt": "例4 标记面 · 讲义印30/笔记P20 选项 D",
-            "maxWidth": "8.5rem"
+            "src": "assets/8f5d1373b8f3eb4b19b437ab5f71c6a5e341886bfc52e83f8dcbf767faa8569f.png",
+            "alt": "例4选项D图形",
+            "maxWidth": "5.8rem"
           }
         }
       ],
@@ -578,38 +1035,103 @@
       "analysis": [
         [
           {
-            "text": "【识别入口】",
+            "text": "【学习重点】",
             "style": "strong"
           },
           {
-            "text": "每幅都是不规则图形，里面有一个小黑点，标记落在一个面上。"
+            "text": "本题是 26 年新趋势：面的面积不只看最大/最小，也可能考"
+          },
+          {
+            "text": "大中小",
+            "style": "concept-blue"
+          },
+          {
+            "text": "。"
           }
         ],
         [
           {
-            "text": "【规律】",
+            "text": "【定位】",
             "style": "strong"
           },
           {
-            "text": "看标记落在单独面还是相交面、最大面还是最小面，以及面的形状/属性。"
+            "text": "题干每幅都有小圆、小三角或小方块，属于"
+          },
+          {
+            "text": "标记",
+            "style": "concept-teal"
+          },
+          {
+            "text": "；标记落在封闭区域内，按"
+          },
+          {
+            "text": "标记面",
+            "style": "concept-teal"
+          },
+          {
+            "text": "处理。"
           }
         ],
         [
           {
-            "text": "【推演】",
+            "text": "【先粗排】",
             "style": "strong"
           },
           {
-            "text": "前两行标记都落在“最大面”或“最小面”的固定位置；第三行缺项应保持同一规则。"
+            "text": "先遍历标记小图案：每行都是"
+          },
+          {
+            "text": "圆、方块、三角形",
+            "style": "concept-blue"
+          },
+          {
+            "text": "依次出现一次，问号处应补三角形；C、D 没有三角形，可先排。"
           }
         ],
         [
           {
-            "text": "【对照选项】",
+            "text": "【再看面】",
             "style": "strong"
           },
           {
-            "text": "A 的黑点落在符合规则的面内；B、C、D 都把点放到了错误的面。"
+            "text": "标记面的考法很多，不要全套；直接观察面积关系："
+          },
+          {
+            "text": "圆标最大面",
+            "style": "underline-wavy"
+          },
+          {
+            "text": "，"
+          },
+          {
+            "text": "三角形标最小面",
+            "style": "underline-wavy"
+          },
+          {
+            "text": "，所以问号找三角形标最小面。"
+          }
+        ],
+        [
+          {
+            "text": "【趋势】",
+            "style": "strong"
+          },
+          {
+            "text": "方块标的是"
+          },
+          {
+            "text": "中等大小",
+            "style": "concept-blue"
+          },
+          {
+            "text": "的面，说明面积不只考“大/小”，还可能升级到"
+          },
+          {
+            "text": "大/中/小",
+            "style": "concept-blue"
+          },
+          {
+            "text": "。"
           }
         ],
         [
@@ -618,44 +1140,178 @@
             "style": "strong"
           },
           {
-            "text": "选 "
-          },
-          {
-            "text": "A",
-            "style": "highlight-green"
-          },
-          {
-            "text": "。"
+            "text": "选 A。"
           }
         ]
       ],
-      "answerVerified": true,
-      "answerSource": "answer-key",
-      "answerNote": "讲义参考答案 印104–105：第三节 标记 标记",
       "showAnalysisToggle": true,
-      "defaultShowAnalysis": false
+      "defaultShowAnalysis": false,
+      "analysisSupplements": [
+        {
+          "id": "tuxing-c2-p5-q04-s1",
+          "insertAfterLine": 0,
+          "layout": "float-right",
+          "mediaVerticalAlign": "start",
+          "embeddedMedia": {
+            "src": "assets/a1b280d175b181a7a131bffab7859c42e82527d608fd1872244cc3fd7edc81b5.png",
+            "alt": "例4过程图：按标记面的面积大小判断",
+            "maxWidth": "14rem"
+          }
+        }
+      ],
+      "answerVerified": true,
+      "answerSource": "shanganla",
+      "answerNote": "上岸啦图推命题思维（2027）· tuxingtuili2027-c2-p5 · 页面答案 A"
+    },
+    {
+      "id": "tuxing-c2-p5-b6",
+      "type": "key-point",
+      "title": "多个标记：先比较，再决定是否连线",
+      "titleVariant": "section",
+      "revealVariant": "subtle",
+      "showBullet": false,
+      "sections": [
+        {
+          "layout": "media-left",
+          "tone": "neutral",
+          "embeddedMedia": {
+            "src": "assets/c1ef70371bde1ac5ecc34d5ce8fbb03f1cafca334284816ea2d413ad984aba1c.png",
+            "alt": "多个标记：内部标记先比较标记物之间的关系",
+            "maxWidth": "12rem"
+          },
+          "points": [
+            {
+              "label": "1. 标记物之间的关系",
+              "content": [
+                {
+                  "text": "多个标记物基本以"
+                },
+                {
+                  "text": "两个标记",
+                  "style": "concept-teal"
+                },
+                {
+                  "text": "为主。两个标记放在一起，先想“比较”：标记在图内时，不急着连线，优先看"
+                },
+                {
+                  "text": "标记物之间的关系",
+                  "style": "concept-orange"
+                },
+                {
+                  "text": "，比如是分开，还是靠在一起；靠在一起时，再看相交于点还是线。这里红色标记分开，黑色标记靠在一起，属于"
+                },
+                {
+                  "text": "点连接",
+                  "style": "concept-purple"
+                },
+                {
+                  "text": "。"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "layout": "media-left",
+          "tone": "neutral",
+          "embeddedMedia": {
+            "src": "assets/67c5cca183c3f38090db9fafeaa2b1cf138a2ecd2a2ddc0c6a620fac68dac816.png",
+            "alt": "多个标记：外侧标记连线后左右图形一样",
+            "maxWidth": "9.5rem"
+          },
+          "points": [
+            {
+              "label": "2. 连线后与原图关系",
+              "content": [
+                {
+                  "text": "标记放在外侧时，往往是在提示先把两个标记"
+                },
+                {
+                  "text": "连线",
+                  "style": "concept-purple"
+                },
+                {
+                  "text": "。连线后要回到原图看"
+                },
+                {
+                  "text": "对称轴",
+                  "style": "concept-blue"
+                },
+                {
+                  "text": "：这条竖向连线正好和三角形的对称轴"
+                },
+                {
+                  "text": "重合",
+                  "style": "concept-purple"
+                },
+                {
+                  "text": "，所以左右图形一样，可以把“连线—对称轴”的关系作为判断点。"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "layout": "media-left",
+          "tone": "neutral",
+          "embeddedMedia": {
+            "src": "assets/0d700432c23f3f63da130125e0a31804249601b39d1d07b5f3e6029ddfa8426d.png",
+            "alt": "多个标记：连线后上下图形不一样",
+            "maxWidth": "10rem"
+          },
+          "points": [
+            {
+              "label": "同组补充：与对称轴垂直",
+              "content": [
+                {
+                  "text": "同样是外侧两个标记，先连线后也要看它和"
+                },
+                {
+                  "text": "对称轴",
+                  "style": "concept-blue"
+                },
+                {
+                  "text": "的关系：这条横向连线与三角形对称轴"
+                },
+                {
+                  "text": "垂直",
+                  "style": "concept-orange"
+                },
+                {
+                  "text": "。所以这里不是硬背“要连线”，而是连完以后回到原图，比较连线与原图参照线的关系。"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "sectionsLayout": "stack"
     },
     {
       "id": "tuxing-c2-p5-q05",
       "type": "example-reveal",
+      "title": "例5 标记物之间的关系 · 讲义印31/笔记P20",
       "source": "【2024浙江】",
       "sourceBadgeVariant": "heading",
-      "title": "例5 标记物之间的关系 · 讲义印31/笔记P20",
       "isRealQuestion": true,
       "wrongNotebookEligible": false,
-      "questionId": 5,
-      "stem": "把下面的六个图形分为两类，使每一类图形都有各自的共同特征或规律，分类正确的一项是：",
+      "questionId": 18,
+      "stem": [
+        {
+          "text": "把下面的六个图形分为两类，使每一类图形都有各自的共同特征或规律，分类正确的一项是。"
+        }
+      ],
       "stemMedia": {
-        "src": "assets/8f3ea667ff1379e803f8906acc679610398158d4885e91f04baf972724b7b7ca.png",
-        "alt": "例5 标记物之间的关系 · 讲义印31/笔记P20 题干图",
-        "maxWidth": "44rem"
+        "src": "assets/ec98b72ddb825ea8ef680e4e896d6540fe0a439d3ef1490ea9789ba8fe6ae9c3.png",
+        "alt": "例5 标记物之间的关系题干图",
+        "maxWidth": "28rem"
       },
       "options": [
         {
           "key": "A",
           "text": [
             {
-              "text": "①②⑥，③④⑤"
+              "text": "①②⑥；③④⑤"
             }
           ]
         },
@@ -663,7 +1319,7 @@
           "key": "B",
           "text": [
             {
-              "text": "①③④，②⑤⑥"
+              "text": "①③④；②⑤⑥"
             }
           ]
         },
@@ -671,7 +1327,7 @@
           "key": "C",
           "text": [
             {
-              "text": "①③⑥，②④⑤"
+              "text": "①③⑥；②④⑤"
             }
           ]
         },
@@ -679,7 +1335,7 @@
           "key": "D",
           "text": [
             {
-              "text": "①④⑥，②③⑤"
+              "text": "①④⑥；②③⑤"
             }
           ]
         }
@@ -688,11 +1344,57 @@
       "analysis": [
         [
           {
-            "text": "【识别入口】",
+            "text": "【学习重点】",
             "style": "strong"
           },
           {
-            "text": "每幅都有两个小标记，先看两个标记之间的关系，而不是单个标记。"
+            "text": "每幅图都有"
+          },
+          {
+            "text": "两个点",
+            "style": "concept-teal"
+          },
+          {
+            "text": "，先定位"
+          },
+          {
+            "text": "多个标记",
+            "style": "concept-teal"
+          },
+          {
+            "text": "；本题两个点在图内，重点看"
+          },
+          {
+            "text": "标记物之间的关系",
+            "style": "concept-orange"
+          },
+          {
+            "text": "。"
+          }
+        ],
+        [
+          {
+            "text": "【定位】",
+            "style": "strong"
+          },
+          {
+            "text": "中间分割各不相同，不能走整体位置；但每幅都出现两个小点，“两个”提示要比较两个标记。"
+          }
+        ],
+        [
+          {
+            "text": "【先不连】",
+            "style": "strong"
+          },
+          {
+            "text": "两个点都落在封闭区域内，本质是在标记面；既然能直接看两个面怎么接触，就"
+          },
+          {
+            "text": "能不连先别连",
+            "style": "underline-wavy"
+          },
+          {
+            "text": "。"
           }
         ],
         [
@@ -701,25 +1403,30 @@
             "style": "strong"
           },
           {
-            "text": "把两个标记连线，看连线是否穿过图形内部、是否与某条边平行/垂直。"
+            "text": "按解析图中的标线看：①③⑥两个标记面"
+          },
+          {
+            "text": "相交于线",
+            "style": "concept-orange"
+          },
+          {
+            "text": "；②④⑤两个标记面"
+          },
+          {
+            "text": "相交于点",
+            "style": "concept-purple"
+          },
+          {
+            "text": "。"
           }
         ],
         [
           {
-            "text": "【推演】",
+            "text": "【排除连线】",
             "style": "strong"
           },
           {
-            "text": "①③⑥ 的两点连线穿过图形内部，②④⑤ 的连线不穿过（在图形同侧）。"
-          }
-        ],
-        [
-          {
-            "text": "【对照选项】",
-            "style": "strong"
-          },
-          {
-            "text": "C 的分组“①③⑥，②④⑤”符合连线关系；A、B、D 分组错位。"
+            "text": "这题如果硬连两个点，线稍微画偏就可能穿过不同数量的线，判断不稳定；直接比两个面相交方式更稳。"
           }
         ],
         [
@@ -728,44 +1435,153 @@
             "style": "strong"
           },
           {
-            "text": "选 "
-          },
-          {
-            "text": "C",
-            "style": "highlight-green"
-          },
-          {
-            "text": "。"
+            "text": "分类为①③⑥；②④⑤，选 C。"
           }
         ]
       ],
-      "answerVerified": true,
-      "answerSource": "answer-key",
-      "answerNote": "讲义参考答案 印104–105：第三节 标记 标记",
       "showAnalysisToggle": true,
-      "defaultShowAnalysis": false
+      "defaultShowAnalysis": false,
+      "analysisSupplements": [
+        {
+          "id": "tuxing-c2-p5-q05-s1",
+          "insertAfterLine": 0,
+          "layout": "float-right",
+          "mediaVerticalAlign": "start",
+          "embeddedMedia": {
+            "src": "assets/37a4d55787d354d6adb2b9a4e8982744012ceb0aedc6f53d05d25aa13e0e99ab.png",
+            "alt": "例5过程图：比较两个标记面相交于点或线",
+            "maxWidth": "19rem"
+          }
+        }
+      ],
+      "answerVerified": true,
+      "answerSource": "shanganla",
+      "answerNote": "上岸啦图推命题思维（2027）· tuxingtuili2027-c2-p5 · 页面答案 C"
+    },
+    {
+      "id": "tuxing-c2-p5-b7",
+      "type": "key-point",
+      "title": "标记个数的区分",
+      "titleVariant": "section",
+      "revealVariant": "subtle",
+      "showBullet": false,
+      "sectionsLayout": "grid-2",
+      "sections": [
+        {
+          "layout": "media-top",
+          "tone": "warning",
+          "embeddedMedia": {
+            "src": "assets/6169d5849d223f09d1006d0c7e2ee8b33d9250452894a7825ad40fe38632aa26.png",
+            "alt": "标记个数不一样时容易形成迷惑",
+            "maxWidth": "18rem"
+          },
+          "points": [
+            {
+              "label": "个数不一样：迷惑信息",
+              "content": [
+                {
+                  "text": "题干里有的图是两个标记、有的是一个标记，数量没有被统一控制，通常是在"
+                },
+                {
+                  "text": "迷惑",
+                  "style": "concept-amber"
+                },
+                {
+                  "text": "你；不要强行按多个标记做，回到"
+                },
+                {
+                  "text": "单个标记",
+                  "style": "concept-blue"
+                },
+                {
+                  "text": "或其他更稳定的思路。"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "layout": "media-top",
+          "tone": "success",
+          "embeddedMedia": {
+            "src": "assets/0147c0098f88215d5ef936713ea7b7316c8caa0e3d889821651d956720bedb8b.png",
+            "alt": "每幅图均为两个标记时提示多个标记考法",
+            "maxWidth": "14rem"
+          },
+          "points": [
+            {
+              "label": "均为两个标记：提示考法",
+              "content": [
+                {
+                  "text": "每幅图都控制成"
+                },
+                {
+                  "text": "两个标记",
+                  "style": "concept-teal"
+                },
+                {
+                  "text": "，这个数量就很关键：优先考虑"
+                },
+                {
+                  "text": "多个标记",
+                  "style": "concept-teal"
+                },
+                {
+                  "text": "，看两个标记之间的关系，或再判断是否需要连线。"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "layout": "stack",
+          "tone": "neutral",
+          "columnSpan": "full",
+          "points": [
+            {
+              "label": "承上启下",
+              "content": [
+                {
+                  "text": "前一道题每幅都有两个点，所以可以比较两个标记面怎么接触；下一题同样是"
+                },
+                {
+                  "text": "均为两个标记",
+                  "style": "concept-teal"
+                },
+                {
+                  "text": "，但标记在外侧，更适合连线后再看与原图的关系。"
+                }
+              ]
+            }
+          ]
+        }
+      ]
     },
     {
       "id": "tuxing-c2-p5-q06",
       "type": "example-reveal",
+      "title": "例6 连线后与原图关系 · 讲义印31/笔记P21",
       "source": "【2026陕西事业】",
       "sourceBadgeVariant": "heading",
-      "title": "例6 连线后与原图关系 · 讲义印31/笔记P21",
       "isRealQuestion": true,
       "wrongNotebookEligible": false,
-      "questionId": 6,
-      "stem": "把下面的六个图形分为两类，使每一类图形都有各自的共同特征或规律，分类正确的一项是：",
+      "questionId": 19,
+      "stem": [
+        {
+          "text": "把下面的六个图形分为两类，使每一类图形都有各自的共同特征或规律，分类正确的一项是。"
+        }
+      ],
       "stemMedia": {
-        "src": "assets/331d5c12014b956fd2eb7fbea70ad8dda6a8dd3cbb229259611455ca780ce5f4.png",
-        "alt": "例6 连线后与原图关系 · 讲义印31/笔记P21 题干图",
-        "maxWidth": "44rem"
+        "src": "assets/0738e45ae8896ffce7e3e38f8bddf67e3506555fd89f2799cc791d984b27c261.png",
+        "alt": "例6 连线后与原图关系题干图",
+        "maxWidth": "28rem"
       },
       "options": [
         {
           "key": "A",
           "text": [
             {
-              "text": "①③⑤，②④⑥"
+              "text": "①③⑤；②④⑥"
             }
           ]
         },
@@ -773,7 +1589,7 @@
           "key": "B",
           "text": [
             {
-              "text": "①②⑤，③④⑥"
+              "text": "①②⑤；③④⑥"
             }
           ]
         },
@@ -781,7 +1597,7 @@
           "key": "C",
           "text": [
             {
-              "text": "①②⑥，③④⑤"
+              "text": "①②⑥；③④⑤"
             }
           ]
         },
@@ -789,7 +1605,7 @@
           "key": "D",
           "text": [
             {
-              "text": "①②④，③⑤⑥"
+              "text": "①②④；③⑤⑥"
             }
           ]
         }
@@ -798,11 +1614,59 @@
       "analysis": [
         [
           {
-            "text": "【识别入口】",
+            "text": "【学习重点】",
             "style": "strong"
           },
           {
-            "text": "每幅都有两个标记和一个带花纹的图形，题目问“连线后与原图关系”。"
+            "text": "同样是"
+          },
+          {
+            "text": "两个标记",
+            "style": "concept-teal"
+          },
+          {
+            "text": "，但点在外侧/边缘，适合看"
+          },
+          {
+            "text": "连线后与原图关系",
+            "style": "concept-purple"
+          },
+          {
+            "text": "。"
+          }
+        ],
+        [
+          {
+            "text": "【定位】",
+            "style": "strong"
+          },
+          {
+            "text": "背景图形不同不用纠结；每幅都有两个黑点，先定位"
+          },
+          {
+            "text": "多个标记",
+            "style": "concept-teal"
+          },
+          {
+            "text": "。"
+          }
+        ],
+        [
+          {
+            "text": "【为什么连】",
+            "style": "strong"
+          },
+          {
+            "text": "黑点不在稳定的线、面内部，单个标记不好落点；外侧两个点更像在提示“把它们连起来”。"
+          }
+        ],
+        [
+          {
+            "text": "【看什么】",
+            "style": "strong"
+          },
+          {
+            "text": "连线后不要单看点的方向，而是分别对比各图中间的实线：解析图中红线表示垂直，绿线表示平行。"
           }
         ],
         [
@@ -811,25 +1675,21 @@
             "style": "strong"
           },
           {
-            "text": "先连线，再看连线与原图的边/对称轴的关系：平行、垂直、重合，或把原图分成相同两半。"
-          }
-        ],
-        [
-          {
-            "text": "【推演】",
-            "style": "strong"
+            "text": "①②⑥连线与中间实线"
           },
           {
-            "text": "①②⑥ 的连线与原图一条边平行，③④⑤ 的连线与原图一条边垂直/相交。"
-          }
-        ],
-        [
-          {
-            "text": "【对照选项】",
-            "style": "strong"
+            "text": "垂直",
+            "style": "concept-purple"
           },
           {
-            "text": "C 的分组“①②⑥，③④⑤”符合连线方向；A、B、D 都有图形分错。"
+            "text": "；③④⑤连线与中间实线"
+          },
+          {
+            "text": "平行",
+            "style": "concept-orange"
+          },
+          {
+            "text": "。"
           }
         ],
         [
@@ -838,70 +1698,745 @@
             "style": "strong"
           },
           {
-            "text": "选 "
-          },
-          {
-            "text": "C",
-            "style": "highlight-green"
-          },
-          {
-            "text": "。"
+            "text": "分类为①②⑥；③④⑤，选 C。"
           }
         ]
       ],
-      "answerVerified": true,
-      "answerSource": "answer-key",
-      "answerNote": "讲义参考答案 印104–105：第三节 标记 标记",
       "showAnalysisToggle": true,
-      "defaultShowAnalysis": false
+      "defaultShowAnalysis": false,
+      "analysisSupplements": [
+        {
+          "id": "tuxing-c2-p5-q06-s1",
+          "insertAfterLine": 0,
+          "layout": "float-right",
+          "mediaVerticalAlign": "start",
+          "embeddedMedia": {
+            "src": "assets/b2f5c1decb6bdf40f8b0fc237d08d95e5a330fa8e068f6c0210a5e2b646bdff3.png",
+            "alt": "例6过程图：连线后比较平行与垂直关系",
+            "maxWidth": "19rem"
+          }
+        }
+      ],
+      "answerVerified": true,
+      "answerSource": "shanganla",
+      "answerNote": "上岸啦图推命题思维（2027）· tuxingtuili2027-c2-p5 · 页面答案 C"
     },
     {
-      "id": "tuxing-c2-p5-b10",
-      "type": "tip",
-      "variant": "summary",
-      "title": "本页总结",
-      "content": [
-        [
-          {
-            "text": "标记题先看位置，再看标记对象：点、线、角、面、多个标记。"
-          }
-        ],
-        [
-          {
-            "text": "点看曲直/引出线数；线看长短/首尾；角看最大最小；面看单独/相交/形状。"
-          }
-        ],
-        [
-          {
-            "text": "多个标记先连线，再看连线与原图的关系。"
-          }
-        ]
+      "id": "tuxing-c2-p5-recap",
+      "type": "mind-map",
+      "title": "标记串讲",
+      "rootTitle": "标记",
+      "rootTone": "teal",
+      "layout": "tree",
+      "maxWidth": "62rem",
+      "branches": [
+        {
+          "id": "tuxing-c2-p5-c2-recap-marker-position",
+          "title": "标记位置",
+          "tone": "orange",
+          "details": [
+            {
+              "id": "tuxing-c2-p5-c2-recap-marker-position-detail",
+              "title": "标记位置",
+              "subtitle": [
+                {
+                  "text": "位置类看小标记相对主体图形的方向："
+                },
+                {
+                  "text": "上、下、左、右、内、外",
+                  "style": "concept-orange"
+                },
+                {
+                  "text": "。这类题理解即可，核心是先确认每幅图都有同一个小图案标记。"
+                }
+              ],
+              "tone": "orange",
+              "media": [
+                {
+                  "src": "assets/148f26cc1528058af6e44c95c4b0c937bddf7c7ce1f72d57d2ed4160040367ba.png",
+                  "alt": "标记位置串讲图",
+                  "maxWidth": "23rem"
+                }
+              ]
+            }
+          ],
+          "titleTags": [
+            {
+              "text": "上、下、左、右、内、外",
+              "style": "concept-orange"
+            }
+          ]
+        },
+        {
+          "id": "tuxing-c2-p5-c2-recap-marker-shape",
+          "title": "标记图形",
+          "tone": "teal",
+          "children": [
+            {
+              "id": "tuxing-c2-p5-c2-recap-marker-q14",
+              "title": "点",
+              "reviewTargetBlockId": "tuxingtuili2027-c2-p5-q14",
+              "reviewTargetLabel": "回看原题",
+              "detailPlacement": "map-bottom",
+              "tone": "blue",
+              "media": [
+                {
+                  "src": "assets/8a07ae118e6e7314142ddfcb45d63fd5e1d0ca6f3c637178db55c32fd48694b9.png",
+                  "alt": "标记串讲例1 标记点完整题图",
+                  "maxWidth": "23rem"
+                }
+              ],
+              "details": [
+                {
+                  "id": "tuxing-c2-p5-c2-recap-marker-point-method",
+                  "title": "点怎么看",
+                  "subtitle": [
+                    {
+                      "text": "点题不是单纯数点的个数，而是看被标记的点连接了什么：先看"
+                    },
+                    {
+                      "text": "曲直性",
+                      "style": "concept-purple"
+                    },
+                    {
+                      "text": "，再看从这个点向外"
+                    },
+                    {
+                      "text": "引发几条线",
+                      "style": "concept-blue"
+                    },
+                    {
+                      "text": "；共用线两边都要算。"
+                    }
+                  ],
+                  "tone": "blue"
+                },
+                {
+                  "id": "tuxing-c2-p5-c2-recap-marker-q14-detail",
+                  "title": "例1 · 标记点",
+                  "subtitle": [
+                    {
+                      "text": "每幅都有小方块，定位标记；小方块靠近相交点，转看引发线条数量。标记点均引发四条线，共用线两边都要算，答案 A。"
+                    }
+                  ],
+                  "tone": "blue"
+                }
+              ],
+              "titleTags": [
+                {
+                  "text": "曲直性",
+                  "style": "concept-purple"
+                },
+                {
+                  "text": "、"
+                },
+                {
+                  "text": "引发的线条数量",
+                  "style": "concept-blue"
+                }
+              ]
+            },
+            {
+              "id": "tuxing-c2-p5-c2-recap-marker-q15",
+              "title": "线",
+              "reviewTargetBlockId": "tuxingtuili2027-c2-p5-q15",
+              "reviewTargetLabel": "回看原题",
+              "detailPlacement": "map-bottom",
+              "tone": "orange",
+              "media": [
+                {
+                  "src": "assets/ab7e70cbb47040e094a8ff6623d793ef76fc0c250d0faf3b44ff3a37a09be9bd.png",
+                  "alt": "标记串讲例2 标记线完整题图",
+                  "maxWidth": "23rem"
+                }
+              ],
+              "details": [
+                {
+                  "id": "tuxing-c2-p5-c2-recap-marker-line-method",
+                  "title": "线怎么看",
+                  "subtitle": [
+                    {
+                      "text": "标记在线上，先看"
+                    },
+                    {
+                      "text": "直曲",
+                      "style": "concept-purple"
+                    },
+                    {
+                      "text": "和"
+                    },
+                    {
+                      "text": "长短",
+                      "style": "concept-blue"
+                    },
+                    {
+                      "text": "；真正容易考的是"
+                    },
+                    {
+                      "text": "线的位置",
+                      "style": "concept-orange"
+                    },
+                    {
+                      "text": "，要找参照物，比如从端点数第几条线，或判断首尾、中间。"
+                    }
+                  ],
+                  "tone": "orange"
+                },
+                {
+                  "id": "tuxing-c2-p5-c2-recap-marker-q15-detail",
+                  "title": "例2 · 标记线",
+                  "subtitle": [
+                    {
+                      "text": "背景不同，先排位置移动；小球都在线上，定位标记线。以端点为参照，题干依次标第 1 至第 5 条线，问号处找第 6 条线，答案 B。"
+                    }
+                  ],
+                  "tone": "orange"
+                }
+              ],
+              "titleTags": [
+                {
+                  "text": "直线/曲线",
+                  "style": "concept-purple"
+                },
+                {
+                  "text": "、"
+                },
+                {
+                  "text": "最长线/最短线",
+                  "style": "concept-blue"
+                },
+                {
+                  "text": "、"
+                },
+                {
+                  "text": "线的位置",
+                  "style": "concept-orange"
+                }
+              ]
+            },
+            {
+              "id": "tuxing-c2-p5-c2-recap-marker-q16",
+              "title": "角",
+              "reviewTargetBlockId": "tuxingtuili2027-c2-p5-q16",
+              "reviewTargetLabel": "回看原题",
+              "detailPlacement": "map-bottom",
+              "tone": "purple",
+              "media": [
+                {
+                  "src": "assets/c30f68bd16d02a961e59bbf7606091f3de5d098a44407f8104e061de05804bc1.png",
+                  "alt": "标记串讲例3 标记角题干图",
+                  "maxWidth": "18rem"
+                }
+              ],
+              "details": [
+                {
+                  "id": "tuxing-c2-p5-c2-recap-marker-angle-method",
+                  "title": "角怎么看",
+                  "subtitle": [
+                    {
+                      "text": "标记贴在角旁边，就按角处理：可分"
+                    },
+                    {
+                      "text": "直角/锐角/钝角",
+                      "style": "concept-purple"
+                    },
+                    {
+                      "text": "，也可比"
+                    },
+                    {
+                      "text": "最大角/最小角",
+                      "style": "concept-blue"
+                    },
+                    {
+                      "text": "；凹进去的角也算角。"
+                    }
+                  ],
+                  "tone": "purple"
+                },
+                {
+                  "id": "tuxing-c2-p5-c2-recap-marker-q16-detail",
+                  "title": "例3 · 标记角",
+                  "subtitle": [
+                    {
+                      "text": "小白球贴在角旁边，不是在线旁边；按角大小分类，①③⑤较大，②④⑥较小，凹进去的角也算角，答案 A。"
+                    }
+                  ],
+                  "tone": "purple"
+                }
+              ],
+              "titleTags": [
+                {
+                  "text": "直角/锐角/钝角",
+                  "style": "concept-purple"
+                },
+                {
+                  "text": "、"
+                },
+                {
+                  "text": "最大角/最小角",
+                  "style": "concept-blue"
+                }
+              ]
+            },
+            {
+              "id": "tuxing-c2-p5-c2-recap-marker-q17",
+              "title": "面",
+              "reviewTargetBlockId": "tuxingtuili2027-c2-p5-q17",
+              "reviewTargetLabel": "回看原题",
+              "detailPlacement": "map-bottom",
+              "tone": "rose",
+              "media": [
+                {
+                  "src": "assets/ed2d88bdb9b38e5de7e6ba473d09ed215fdaca3c7ea284ff173203668a8d1048.png",
+                  "alt": "标记串讲例4 标记面完整题图",
+                  "maxWidth": "21rem"
+                }
+              ],
+              "details": [
+                {
+                  "id": "tuxing-c2-p5-c2-recap-marker-face-method",
+                  "title": "面怎么看",
+                  "subtitle": [
+                    {
+                      "text": "标记落在封闭区域内，就是标记面。先区分"
+                    },
+                    {
+                      "text": "单独面/相交面",
+                      "style": "concept-purple"
+                    },
+                    {
+                      "text": "和"
+                    },
+                    {
+                      "text": "相同区域/不同区域",
+                      "style": "concept-orange"
+                    },
+                    {
+                      "text": "；真正需要重点记的是"
+                    },
+                    {
+                      "text": "形状、属性、面积",
+                      "style": "concept-blue"
+                    },
+                    {
+                      "text": "，属性主要看曲直性、对称性，面积可细到大、中、小。"
+                    }
+                  ],
+                  "tone": "rose"
+                },
+                {
+                  "id": "tuxing-c2-p5-c2-recap-marker-q17-detail",
+                  "title": "例4 · 标记面",
+                  "subtitle": [
+                    {
+                      "text": "标记落在封闭区域内，按标记面处理。面重点记形状、属性、面积；本题圆标最大面、三角形标最小面，方块提示面积已考到“大中小”的中，答案 A。"
+                    }
+                  ],
+                  "tone": "rose"
+                }
+              ],
+              "titleTags": [
+                {
+                  "text": "单独面/相交面",
+                  "style": "concept-purple"
+                },
+                {
+                  "text": "、"
+                },
+                {
+                  "text": "相同区域/不同区域",
+                  "style": "concept-orange"
+                },
+                {
+                  "text": "、"
+                },
+                {
+                  "text": "形状、属性、面积",
+                  "style": "concept-blue"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "tuxing-c2-p5-c2-recap-marker-multiple",
+          "title": "多个标记",
+          "tone": "purple",
+          "titleTags": [
+            {
+              "text": "标记物之间的关系",
+              "style": "concept-orange"
+            },
+            {
+              "text": " / "
+            },
+            {
+              "text": "连线后与原图关系",
+              "style": "concept-purple"
+            }
+          ],
+          "children": [
+            {
+              "id": "tuxing-c2-p5-c2-recap-marker-q18",
+              "title": "标记物之间的关系",
+              "reviewTargetBlockId": "tuxingtuili2027-c2-p5-q18",
+              "reviewTargetLabel": "回看原题",
+              "detailPlacement": "map-bottom",
+              "tone": "teal",
+              "media": [
+                {
+                  "src": "assets/ec98b72ddb825ea8ef680e4e896d6540fe0a439d3ef1490ea9789ba8fe6ae9c3.png",
+                  "alt": "标记串讲例5 标记物之间的关系题干图",
+                  "maxWidth": "24rem"
+                }
+              ],
+              "details": [
+                {
+                  "id": "tuxing-c2-p5-c2-recap-marker-multiple-compare-method",
+                  "title": "方向一：标记物之间的关系",
+                  "subtitle": [
+                    {
+                      "text": "每幅都控制成两个标记，先考虑两个标记之间能不能直接比较：在图内时，优先看分离、相邻、相交于点或线等关系；如果已经能稳定分类，就"
+                    },
+                    {
+                      "text": "能不连先别连",
+                      "style": "underline-wavy"
+                    },
+                    {
+                      "text": "。"
+                    }
+                  ],
+                  "tone": "teal"
+                },
+                {
+                  "id": "tuxing-c2-p5-c2-recap-marker-q18-detail",
+                  "title": "例5 · 先不连线",
+                  "subtitle": [
+                    {
+                      "text": "每幅都控制成两个点，先按多个标记处理。点在图内且标记面清楚，先比较两个面之间的关系：①③⑥相交于线，②④⑤相交于点；这类题背的是“标记物之间的比较”这个思想，不是死背某一种图形。"
+                    }
+                  ],
+                  "tone": "teal"
+                }
+              ],
+              "titleTags": [
+                {
+                  "text": "先比较",
+                  "style": "concept-orange"
+                },
+                {
+                  "text": "，"
+                },
+                {
+                  "text": "能不连先别连",
+                  "style": "underline-wavy"
+                }
+              ]
+            },
+            {
+              "id": "tuxing-c2-p5-c2-recap-marker-q19",
+              "title": "连线后与原图关系",
+              "reviewTargetBlockId": "tuxingtuili2027-c2-p5-q19",
+              "reviewTargetLabel": "回看原题",
+              "detailPlacement": "map-bottom",
+              "tone": "cyan",
+              "media": [
+                {
+                  "src": "assets/0738e45ae8896ffce7e3e38f8bddf67e3506555fd89f2799cc791d984b27c261.png",
+                  "alt": "标记串讲例6 连线后与原图关系题干图",
+                  "maxWidth": "24rem"
+                }
+              ],
+              "details": [
+                {
+                  "id": "tuxing-c2-p5-c2-recap-marker-multiple-line-method",
+                  "title": "方向二：连线后与原图关系",
+                  "subtitle": [
+                    {
+                      "text": "两个标记在外侧或单个看没有稳定对象时，再考虑"
+                    },
+                    {
+                      "text": "连线",
+                      "style": "concept-purple"
+                    },
+                    {
+                      "text": "；连完不能只看点的方向，要回到原图，比较连线与对称轴、实线等参照线的关系。"
+                    }
+                  ],
+                  "tone": "cyan"
+                },
+                {
+                  "id": "tuxing-c2-p5-c2-recap-marker-q19-detail",
+                  "title": "例6 · 需要连线",
+                  "subtitle": [
+                    {
+                      "text": "两个点在外侧或边缘，单个看没有稳定对象，就把两个点连起来；再看连线与原图里的参照线关系，①②⑥垂直，③④⑤平行。连线题也不是背固定结论，而是记住“连线后回到原图比较”。"
+                    }
+                  ],
+                  "tone": "cyan"
+                }
+              ],
+              "titleTags": [
+                {
+                  "text": "先连线",
+                  "style": "concept-purple"
+                },
+                {
+                  "text": "，再回到原图比较"
+                }
+              ]
+            }
+          ]
+        }
       ]
     },
     {
       "id": "tuxing-c2-p5-b11",
-      "type": "media",
-      "title": "第二讲章末：标记思维导图",
-      "src": "assets/31a9d3450ec48aa068b5ef0f47e83519db3c86c0e66d5fb26aca06ad71a3525d.png",
-      "alt": "标记思维导图",
-      "maxWidth": "52rem",
-      "caption": "讲义印32：标记的位置与图形（点/线/角/面/多个标记），以及“都有小图案标记”的特征。"
+      "type": "key-point",
+      "title": "本页总结：标记题真正要记的内容",
+      "titleVariant": "section",
+      "revealVariant": "subtle",
+      "showBullet": true,
+      "points": [
+        {
+          "content": [
+            {
+              "text": "看到每幅都有小元素，先定位"
+            },
+            {
+              "text": "标记",
+              "style": "concept-teal"
+            },
+            {
+              "text": "；再问标记位置还是标记图形。"
+            }
+          ]
+        },
+        {
+          "content": [
+            {
+              "text": "点看曲直性和"
+            },
+            {
+              "text": "引发线条数量",
+              "style": "concept-blue"
+            },
+            {
+              "text": "；线看直曲、长短和"
+            },
+            {
+              "text": "线的位置",
+              "style": "concept-orange"
+            },
+            {
+              "text": "；角看大小；面重点记"
+            },
+            {
+              "text": "形状、属性、面积",
+              "style": "concept-purple"
+            },
+            {
+              "text": "。"
+            }
+          ]
+        },
+        {
+          "content": [
+            {
+              "text": "多个标记的核心不是背完所有题型，而是记两个方向："
+            },
+            {
+              "text": "标记物之间的关系",
+              "style": "concept-orange"
+            },
+            {
+              "text": "，以及"
+            },
+            {
+              "text": "连线后与原图关系",
+              "style": "concept-purple"
+            },
+            {
+              "text": "。"
+            }
+          ]
+        },
+        {
+          "content": [
+            {
+              "text": "宏观区分：位置规律是整体背景一样，样式规律是局部图案一样，标记是背景不同但小标记一样。"
+            }
+          ]
+        }
+      ]
     },
     {
       "id": "tuxing-c2-p5-b12",
-      "type": "cta-panel",
-      "title": "下一讲",
-      "content": [
-        [
-          {
-            "text": "第二讲结束。下一讲进入属性规律：没有一样图案时，先看对称，再看曲直/开闭。"
-          }
-        ]
-      ],
-      "actions": [
+      "type": "key-point",
+      "title": "最后总结：放回 3+3 宏观思路",
+      "titleVariant": "section",
+      "revealVariant": "subtle",
+      "showBullet": false,
+      "sectionsLayout": "stack",
+      "sections": [
         {
-          "label": "进入第三讲 3.1",
-          "targetPageId": "tuxing-c3-p1"
+          "layout": "media-top",
+          "tone": "neutral",
+          "embeddedMedia": {
+            "src": "assets/3327ea96fcba507dafba765464d8c0cbc9cd10fadd6cca13cff06edf0182f10a.png",
+            "alt": "3+3 宏观框架：有一样图案与没有一样图案的六类路径",
+            "maxWidth": "38rem"
+          },
+          "points": [
+            {
+              "label": "先做大分流",
+              "content": [
+                {
+                  "text": "图推先看题干图案之间有没有一样的部分："
+                },
+                {
+                  "text": "有一样的图案",
+                  "style": "concept-amber"
+                },
+                {
+                  "text": "走位置、样式、标记；"
+                },
+                {
+                  "text": "没有一样的图案",
+                  "style": "concept-orange"
+                },
+                {
+                  "text": "再转属性、数量、图形间位置。"
+                }
+              ]
+            },
+            {
+              "label": "这一讲对应哪一路",
+              "content": [
+                {
+                  "text": "这一讲对应的是"
+                },
+                {
+                  "text": "有一样的图案",
+                  "style": "concept-amber"
+                },
+                {
+                  "text": "中的第 3 路："
+                },
+                {
+                  "text": "标记",
+                  "style": "concept-teal"
+                },
+                {
+                  "text": "。前两路分别是"
+                },
+                {
+                  "text": "位置",
+                  "style": "concept-orange"
+                },
+                {
+                  "text": "和"
+                },
+                {
+                  "text": "样式（运算）",
+                  "style": "concept-purple"
+                },
+                {
+                  "text": "，所以这节结束后，“有一样图案”的三条主路就完整了。"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "layout": "media-top",
+          "tone": "success",
+          "embeddedMedia": {
+            "src": "assets/566190fcb39f6c2b72b5ce11def203802bf37f9c2cfa04e69ad332e01ff88555.png",
+            "alt": "有一样图案的三类判断路径：位置、样式运算、标记",
+            "maxWidth": "38rem"
+          },
+          "points": [
+            {
+              "label": "有一样图案怎么分流",
+              "content": [
+                {
+                  "text": "① "
+                },
+                {
+                  "text": "完全一样",
+                  "style": "concept-orange"
+                },
+                {
+                  "text": "：优先看"
+                },
+                {
+                  "text": "位置",
+                  "style": "concept-orange"
+                },
+                {
+                  "text": "，包括平移、旋转/翻转，并用相邻比较辅助判断；② "
+                },
+                {
+                  "text": "部分一样",
+                  "style": "concept-purple"
+                },
+                {
+                  "text": "且图案参与变化：走"
+                },
+                {
+                  "text": "样式（运算）",
+                  "style": "concept-purple"
+                },
+                {
+                  "text": "，重点是黑白运算、加减同异；③ "
+                },
+                {
+                  "text": "部分一样",
+                  "style": "concept-teal"
+                },
+                {
+                  "text": "但小图案反复出现：定位"
+                },
+                {
+                  "text": "标记",
+                  "style": "concept-teal"
+                },
+                {
+                  "text": "，再看标记位置、标记图形或多个标记。"
+                }
+              ]
+            },
+            {
+              "label": "考场判断顺序",
+              "content": [
+                {
+                  "text": "先问“是不是完全一样”；不是完全一样，再问“相同部分是在参与运算，还是在充当小标记”。这样能把"
+                },
+                {
+                  "text": "位置",
+                  "style": "concept-orange"
+                },
+                {
+                  "text": "、"
+                },
+                {
+                  "text": "样式",
+                  "style": "concept-purple"
+                },
+                {
+                  "text": "、"
+                },
+                {
+                  "text": "标记",
+                  "style": "concept-teal"
+                },
+                {
+                  "text": "三类题分开，不容易串题。"
+                }
+              ]
+            }
+          ]
         }
       ]
     }

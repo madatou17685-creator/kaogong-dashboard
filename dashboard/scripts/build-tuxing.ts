@@ -60,12 +60,12 @@ function parseArgs(argv: string[]): Args {
   return args;
 }
 
-/** 任务书 §4 · 36 页计划；id / 章归属 / 页数不得改动 */
+/** 任务书 §3 · 36 页计划；id / 章归属 / 页数不得改动 */
 const PLAN: BuildPlanChapter[] = [
   {
     title: "第一讲 · 位置规律与相邻比较",
     pages: [
-      { id: "tuxing-c1-p0", title: "导学：图推怎么考、怎么复盘" },
+      { id: "tuxing-c1-p0", title: "导学：河南卷复盘与学习规划" },
       { id: "tuxing-c1-p1", title: "1.1 题型入口：五类出题形式" },
       { id: "tuxing-c1-p2", title: "1.2 3+3 与位置定位：相同图案、个数与重合" },
       { id: "tuxing-c1-p3", title: "1.3 平移基础：方向、步数、标记与九宫格" },
@@ -101,10 +101,10 @@ const PLAN: BuildPlanChapter[] = [
       { id: "tuxing-c4-p3", title: "4.3 面的细化：所有面与最大面" },
       { id: "tuxing-c4-p4", title: "4.4 笔画：特征、奇点与去外框" },
       { id: "tuxing-c4-p5", title: "4.5 点：交点、切点与框点" },
-      { id: "tuxing-c4-p6", title: "4.6 线：曲线/直线、横竖线与平行线" },
-      { id: "tuxing-c4-p7", title: "4.7 元素：数量、种类与部分数" },
-      { id: "tuxing-c4-p8", title: "4.8 元素：运算、换算与找相同" },
-      { id: "tuxing-c4-p9", title: "4.9 直角与数量综合" },
+      { id: "tuxing-c4-p6", title: "4.6 补充：线：曲线/直线、横竖线与平行线" },
+      { id: "tuxing-c4-p7", title: "4.7 补充：元素：数量、种类与部分数" },
+      { id: "tuxing-c4-p8", title: "4.8 补充：元素：运算、换算与找相同" },
+      { id: "tuxing-c4-p9", title: "4.9 补充：直角与数量综合" },
     ],
   },
   {
@@ -148,11 +148,11 @@ function main(): void {
       title: "图形推理 · 命题思维（刘义恒）",
       subtitle: "判断推理 · 7 讲 + 3+3 判定树",
       description:
-        "刘义恒图形推理 · 命题思维：方法/口诀 + 161 道例题的题干图与四张独立选项图 + 解析图。",
+        "前四讲逐页对齐上岸啦「图推命题思维（2027）」；4.6 起与第五~七讲按同一教学结构、用本地 2027 讲义/笔记整理。共 36 页 / 161 题。",
       categoryCode: "tuxing",
     },
     sourceLabel:
-      "本地 PDF：2027 判断推理理论实战讲义（下）图推命题思维 + 刘义恒图推理论命题思维个人笔记（仅个人学习）",
+      "前四讲：上岸啦「图推命题思维（2027）」；4.6 起与第五~七讲：本地 2027 判断推理理论实战讲义（下）+ 刘义恒图推笔记。仅个人本地学习，不公开、不分发。",
     manifestTutorialKey: MANIFEST_KEY,
     defaultPageId: "tuxing-c1-p3",
     pageNumbers: pdfPageSet(sourcePages),

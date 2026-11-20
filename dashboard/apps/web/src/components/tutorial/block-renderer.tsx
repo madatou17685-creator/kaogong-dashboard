@@ -5,6 +5,7 @@ import { EmptyState } from "@/components/states";
 import { AccordionBlock } from "@/components/tutorial/blocks/accordion";
 import { CalloutBlock } from "@/components/tutorial/blocks/callout";
 import { CardGridBlock } from "@/components/tutorial/blocks/card-grid";
+import { ChecklistBlock } from "@/components/tutorial/blocks/checklist";
 import { CompareBlock } from "@/components/tutorial/blocks/compare";
 import { CtaPanelBlock } from "@/components/tutorial/blocks/cta-panel";
 import { DataTable } from "@/components/tutorial/blocks/data-table";
@@ -12,6 +13,7 @@ import { FlowBlock } from "@/components/tutorial/blocks/flow";
 import { FormulaBlock } from "@/components/tutorial/blocks/formula";
 import { KeyPointBlock } from "@/components/tutorial/blocks/key-point";
 import { MediaBlock } from "@/components/tutorial/blocks/media";
+import { MindMapBlock } from "@/components/tutorial/blocks/mind-map";
 import type { PdfPageEntry } from "@/components/tutorial/pdf-page-viewer";
 import { ProseBlock } from "@/components/tutorial/blocks/prose";
 import { SectionHeadingBlock } from "@/components/tutorial/blocks/section-heading";
@@ -77,7 +79,19 @@ function renderBlock(
     );
   }
   if (isBlockOfType(block, "accordion")) {
-    return <AccordionBlock block={block} />;
+    return (
+      <AccordionBlock
+        block={block}
+        tutorialKey={tutorialKey}
+        zoomable={zoomable}
+      />
+    );
+  }
+  if (isBlockOfType(block, "checklist")) {
+    return <ChecklistBlock block={block} />;
+  }
+  if (isBlockOfType(block, "mind-map")) {
+    return <MindMapBlock block={block} />;
   }
   if (isBlockOfType(block, "card-grid")) {
     return (
@@ -202,6 +216,8 @@ const NOTE_BLOCK_TYPES = new Set([
   "compare",
   "source-compare",
   "accordion",
+  "checklist",
+  "mind-map",
   "card-grid",
   "media",
   "cta-panel",

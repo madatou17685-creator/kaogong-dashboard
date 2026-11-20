@@ -2,13 +2,13 @@
   "id": "tuxing-c4-p8",
   "nodeId": "tuxing-tuxing-c4-p8",
   "title": "4.8 元素：运算、换算与找相同",
-  "subtitle": "第四讲 · 4.8 元素（讲义印64–67；笔记P50–54）",
+  "subtitle": "元素多时先找相同；没有相同就转属性。",
   "accessLevel": "free",
   "accessible": true,
   "intro": [
     [
       {
-        "text": "本页继续元素：2 种元素的运算/换算，>2 种元素的自身找相同/邻居找相同，无相同时转属性。"
+        "text": "本页用 6 道例题补元素后半：运算、换算、自身/邻居找相同，以及无相同时的属性切换。"
       }
     ]
   ],
@@ -22,12 +22,12 @@
       },
       {
         "id": "tuxing-c4-p8-nav-2",
-        "label": "找相同",
+        "label": "找相同的两个方向",
         "targetBlockId": "tuxing-c4-p8-b3"
       },
       {
         "id": "tuxing-c4-p8-nav-3",
-        "label": "速查",
+        "label": "元素后半速查",
         "targetBlockId": "tuxing-c4-p8-b4"
       },
       {
@@ -37,23 +37,42 @@
       },
       {
         "id": "tuxing-c4-p8-nav-5",
+        "label": "例9",
+        "targetBlockId": "tuxing-c4-p8-q02"
+      },
+      {
+        "id": "tuxing-c4-p8-nav-6",
         "label": "例10",
         "targetBlockId": "tuxing-c4-p8-q03"
       },
       {
-        "id": "tuxing-c4-p8-nav-6",
+        "id": "tuxing-c4-p8-nav-7",
+        "label": "例11",
+        "targetBlockId": "tuxing-c4-p8-q04"
+      },
+      {
+        "id": "tuxing-c4-p8-nav-8",
+        "label": "例12",
+        "targetBlockId": "tuxing-c4-p8-q05"
+      },
+      {
+        "id": "tuxing-c4-p8-nav-9",
         "label": "例13",
         "targetBlockId": "tuxing-c4-p8-q06"
+      },
+      {
+        "id": "tuxing-c4-p8-nav-10",
+        "label": "本页方法脑图",
+        "targetBlockId": "tuxing-c4-p8-mindmap"
+      },
+      {
+        "id": "tuxing-c4-p8-nav-11",
+        "label": "换算检查清单",
+        "targetBlockId": "tuxing-c4-p8-checklist"
       }
     ]
   },
   "blocks": [
-    {
-      "id": "tuxing-c4-p8-b1",
-      "type": "section-heading",
-      "title": "一、元素后半：运算、换算、找相同",
-      "subtitle": "2 种元素 → 先运算后换算；>2 种 → 找相同"
-    },
     {
       "id": "tuxing-c4-p8-b2",
       "type": "key-point",
@@ -104,7 +123,9 @@
             }
           ]
         }
-      ]
+      ],
+      "showBullet": false,
+      "titleVariant": "section"
     },
     {
       "id": "tuxing-c4-p8-b3",
@@ -156,7 +177,9 @@
             }
           ]
         }
-      ]
+      ],
+      "showBullet": false,
+      "titleVariant": "section"
     },
     {
       "id": "tuxing-c4-p8-b4",
@@ -248,11 +271,48 @@
       "analysis": [
         [
           {
-            "text": "【识别入口】",
+            "text": "【学习重点】",
+            "style": "strong"
+          },
+          {
+            "text": "先判断元素种类数，再在运算、换算、找相同、属性之间切换；本题先抓「找相同：自身（位置）」。"
+          }
+        ],
+        [
+          {
+            "text": "【定位】",
             "style": "strong"
           },
           {
             "text": "六幅都是 2×2 四格，每格一种小元素，先找相同元素。"
+          }
+        ],
+        [
+          {
+            "text": "【先看选项】",
+            "style": "strong"
+          },
+          {
+            "text": "先看选项："
+          },
+          {
+            "text": "B ",
+            "style": "highlight-green"
+          },
+          {
+            "text": "项「①③④相同元素在对角，②⑤⑥相同元素相邻」；"
+          },
+          {
+            "text": "A、C、D 与之不同，先标记差异。"
+          }
+        ],
+        [
+          {
+            "text": "【选项对照】",
+            "style": "strong"
+          },
+          {
+            "text": "B 分组①③④/②⑤⑥，符合。"
           }
         ],
         [
@@ -280,11 +340,38 @@
         ],
         [
           {
-            "text": "【对照选项】",
+            "text": "【排除】",
             "style": "strong"
           },
           {
-            "text": "B 分组①③④/②⑤⑥，符合。"
+            "text": "逐项排除："
+          },
+          {
+            "text": "A「把对角组的①④与相邻的②混编，分组标准不一致」"
+          },
+          {
+            "text": "；"
+          },
+          {
+            "text": "C「①③为对角、⑤为相邻却同组，②④⑥也被打乱」"
+          },
+          {
+            "text": "；"
+          },
+          {
+            "text": "D「①④对角、⑥相邻却同组，②③⑤混编，分类不符」"
+          },
+          {
+            "text": "。"
+          }
+        ],
+        [
+          {
+            "text": "【本题方法】",
+            "style": "strong"
+          },
+          {
+            "text": "先看种类数：两种先运算/换算；多种先找相同；无相同立刻转属性。"
           }
         ],
         [
@@ -304,11 +391,11 @@
           }
         ]
       ],
+      "showAnalysisToggle": true,
+      "defaultShowAnalysis": false,
       "answerVerified": true,
       "answerSource": "answer-key",
-      "answerNote": "讲义参考答案 印104–105：第五节 数量规律 元素",
-      "showAnalysisToggle": true,
-      "defaultShowAnalysis": false
+      "answerNote": "讲义参考答案 印104–105"
     },
     {
       "id": "tuxing-c4-p8-q02",
@@ -367,11 +454,48 @@
       "analysis": [
         [
           {
-            "text": "【识别入口】",
+            "text": "【学习重点】",
+            "style": "strong"
+          },
+          {
+            "text": "先判断元素种类数，再在运算、换算、找相同、属性之间切换；本题先抓「找相同：邻居（求同）」。"
+          }
+        ],
+        [
+          {
+            "text": "【定位】",
             "style": "strong"
           },
           {
             "text": "图形零散，整体无对称→找相邻图形的相同元素。"
+          }
+        ],
+        [
+          {
+            "text": "【先看选项】",
+            "style": "strong"
+          },
+          {
+            "text": "先看选项："
+          },
+          {
+            "text": "C ",
+            "style": "highlight-green"
+          },
+          {
+            "text": "项「只保留相邻两图的公共元素Λ与四角星，且按逆序排列」；"
+          },
+          {
+            "text": "A、B、D 与之不同，先标记差异。"
+          }
+        ],
+        [
+          {
+            "text": "【选项对照】",
+            "style": "strong"
+          },
+          {
+            "text": "C 的 Λ 与 ✚ 正是图4、图5 的公共元素；A、B、D 含非公共元素。"
           }
         ],
         [
@@ -392,11 +516,38 @@
         ],
         [
           {
-            "text": "【对照选项】",
+            "text": "【排除】",
             "style": "strong"
           },
           {
-            "text": "C 的 Λ 与 ✚ 正是图4、图5 的公共元素；A、B、D 含非公共元素。"
+            "text": "逐项排除："
+          },
+          {
+            "text": "A「♂只出现在后者，不是两图公共元素，应剔除」"
+          },
+          {
+            "text": "；"
+          },
+          {
+            "text": "B「虽保留Λ与四角星，但顺序未按公共元素的逆序排列」"
+          },
+          {
+            "text": "；"
+          },
+          {
+            "text": "D「#只属于前一图，且漏掉公共的Λ，元素不符」"
+          },
+          {
+            "text": "。"
+          }
+        ],
+        [
+          {
+            "text": "【本题方法】",
+            "style": "strong"
+          },
+          {
+            "text": "先看种类数：两种先运算/换算；多种先找相同；无相同立刻转属性。"
           }
         ],
         [
@@ -416,11 +567,11 @@
           }
         ]
       ],
+      "showAnalysisToggle": true,
+      "defaultShowAnalysis": false,
       "answerVerified": true,
       "answerSource": "answer-key",
-      "answerNote": "讲义参考答案 印104–105：第五节 数量规律 元素",
-      "showAnalysisToggle": true,
-      "defaultShowAnalysis": false
+      "answerNote": "讲义参考答案 印104–105"
     },
     {
       "id": "tuxing-c4-p8-q03",
@@ -479,11 +630,48 @@
       "analysis": [
         [
           {
-            "text": "【识别入口】",
+            "text": "【学习重点】",
+            "style": "strong"
+          },
+          {
+            "text": "先判断元素种类数，再在运算、换算、找相同、属性之间切换；本题先抓「找相同：邻居（位置传递）」。"
+          }
+        ],
+        [
+          {
+            "text": "【定位】",
             "style": "strong"
           },
           {
             "text": "每幅由 2×2 小元素组成，元素种类多→看相邻位置传递。"
+          }
+        ],
+        [
+          {
+            "text": "【先看选项】",
+            "style": "strong"
+          },
+          {
+            "text": "先看选项："
+          },
+          {
+            "text": "D ",
+            "style": "highlight-green"
+          },
+          {
+            "text": "项「十字落在左上、星在左下，承接上幅右下与左上」；"
+          },
+          {
+            "text": "A、B、C 与之不同，先标记差异。"
+          }
+        ],
+        [
+          {
+            "text": "【选项对照】",
+            "style": "strong"
+          },
+          {
+            "text": "D 的位置对应正确；A、B、C 至少一个位置错位。"
           }
         ],
         [
@@ -525,11 +713,38 @@
         ],
         [
           {
-            "text": "【对照选项】",
+            "text": "【排除】",
             "style": "strong"
           },
           {
-            "text": "D 的位置对应正确；A、B、C 至少一个位置错位。"
+            "text": "逐项排除："
+          },
+          {
+            "text": "A「左上放了箭头，十字落到右下，位置传递错误」"
+          },
+          {
+            "text": "；"
+          },
+          {
+            "text": "B「左上不是十字、左下不是星，位置传递缺环」"
+          },
+          {
+            "text": "；"
+          },
+          {
+            "text": "C「左上十字正确，但左下应是星，却放了平行四边形」"
+          },
+          {
+            "text": "。"
+          }
+        ],
+        [
+          {
+            "text": "【本题方法】",
+            "style": "strong"
+          },
+          {
+            "text": "先看种类数：两种先运算/换算；多种先找相同；无相同立刻转属性。"
           }
         ],
         [
@@ -549,11 +764,11 @@
           }
         ]
       ],
+      "showAnalysisToggle": true,
+      "defaultShowAnalysis": false,
       "answerVerified": true,
       "answerSource": "answer-key",
-      "answerNote": "讲义参考答案 印104–105：第五节 数量规律 元素",
-      "showAnalysisToggle": true,
-      "defaultShowAnalysis": false
+      "answerNote": "讲义参考答案 印104–105"
     },
     {
       "id": "tuxing-c4-p8-q04",
@@ -612,11 +827,48 @@
       "analysis": [
         [
           {
-            "text": "【识别入口】",
+            "text": "【学习重点】",
+            "style": "strong"
+          },
+          {
+            "text": "先判断元素种类数，再在运算、换算、找相同、属性之间切换；本题先抓「找相同：邻居（正方形）」。"
+          }
+        ],
+        [
+          {
+            "text": "【定位】",
             "style": "strong"
           },
           {
             "text": "每幅由内外两个图形组成，元素种类多→找相邻图的公共元素。"
+          }
+        ],
+        [
+          {
+            "text": "【先看选项】",
+            "style": "strong"
+          },
+          {
+            "text": "先看选项："
+          },
+          {
+            "text": "B ",
+            "style": "highlight-green"
+          },
+          {
+            "text": "项「正方形套正方形，保留与上一幅共有的正方形」；"
+          },
+          {
+            "text": "A、C、D 与之不同，先标记差异。"
+          }
+        ],
+        [
+          {
+            "text": "【选项对照】",
+            "style": "strong"
+          },
+          {
+            "text": "B 含正方形且与上一幅的公共元素一致；A、C、D 没有正方形或公共元素不符。"
           }
         ],
         [
@@ -637,11 +889,38 @@
         ],
         [
           {
-            "text": "【对照选项】",
+            "text": "【排除】",
             "style": "strong"
           },
           {
-            "text": "B 含正方形且与上一幅的公共元素一致；A、C、D 没有正方形或公共元素不符。"
+            "text": "逐项排除："
+          },
+          {
+            "text": "A「两个八边形内外相套，没有正方形这一公共元素」"
+          },
+          {
+            "text": "；"
+          },
+          {
+            "text": "C「圆内接三角形，缺少相邻图共有的正方形」"
+          },
+          {
+            "text": "；"
+          },
+          {
+            "text": "D「箭头内含长方形，不是正方形，公共元素不符」"
+          },
+          {
+            "text": "。"
+          }
+        ],
+        [
+          {
+            "text": "【本题方法】",
+            "style": "strong"
+          },
+          {
+            "text": "先看种类数：两种先运算/换算；多种先找相同；无相同立刻转属性。"
           }
         ],
         [
@@ -661,11 +940,11 @@
           }
         ]
       ],
+      "showAnalysisToggle": true,
+      "defaultShowAnalysis": false,
       "answerVerified": true,
       "answerSource": "answer-key",
-      "answerNote": "讲义参考答案 印104–105：第五节 数量规律 元素",
-      "showAnalysisToggle": true,
-      "defaultShowAnalysis": false
+      "answerNote": "讲义参考答案 印104–105"
     },
     {
       "id": "tuxing-c4-p8-q05",
@@ -724,11 +1003,48 @@
       "analysis": [
         [
           {
-            "text": "【识别入口】",
+            "text": "【学习重点】",
+            "style": "strong"
+          },
+          {
+            "text": "先判断元素种类数，再在运算、换算、找相同、属性之间切换；本题先抓「无相同：属性（曲直）」。"
+          }
+        ],
+        [
+          {
+            "text": "【定位】",
             "style": "strong"
           },
           {
             "text": "九宫格由多个小元素组成，图与图之间没有相同元素→无相同看属性。"
+          }
+        ],
+        [
+          {
+            "text": "【先看选项】",
+            "style": "strong"
+          },
+          {
+            "text": "先看选项："
+          },
+          {
+            "text": "C ",
+            "style": "highlight-green"
+          },
+          {
+            "text": "项「曲线与直线混合，承接第三行的曲直属性」；"
+          },
+          {
+            "text": "A、B、D 与之不同，先标记差异。"
+          }
+        ],
+        [
+          {
+            "text": "【选项对照】",
+            "style": "strong"
+          },
+          {
+            "text": "C 含曲线+直线；A、B 纯直线，D 纯曲线。"
           }
         ],
         [
@@ -763,11 +1079,38 @@
         ],
         [
           {
-            "text": "【对照选项】",
+            "text": "【排除】",
             "style": "strong"
           },
           {
-            "text": "C 含曲线+直线；A、B 纯直线，D 纯曲线。"
+            "text": "逐项排除："
+          },
+          {
+            "text": "A「十字加菱形全是直线，属于第一行的纯直线属性」"
+          },
+          {
+            "text": "；"
+          },
+          {
+            "text": "B「十字与折线都是直线，未进入第三行的混合属性」"
+          },
+          {
+            "text": "；"
+          },
+          {
+            "text": "D「圆与弧线构成纯曲线图形，应归第二行而非第三行」"
+          },
+          {
+            "text": "。"
+          }
+        ],
+        [
+          {
+            "text": "【本题方法】",
+            "style": "strong"
+          },
+          {
+            "text": "先看种类数：两种先运算/换算；多种先找相同；无相同立刻转属性。"
           }
         ],
         [
@@ -787,11 +1130,11 @@
           }
         ]
       ],
+      "showAnalysisToggle": true,
+      "defaultShowAnalysis": false,
       "answerVerified": true,
       "answerSource": "answer-key",
-      "answerNote": "讲义参考答案 印104–105：第五节 数量规律 元素",
-      "showAnalysisToggle": true,
-      "defaultShowAnalysis": false
+      "answerNote": "讲义参考答案 印104–105"
     },
     {
       "id": "tuxing-c4-p8-q06",
@@ -850,11 +1193,48 @@
       "analysis": [
         [
           {
-            "text": "【识别入口】",
+            "text": "【学习重点】",
+            "style": "strong"
+          },
+          {
+            "text": "先判断元素种类数，再在运算、换算、找相同、属性之间切换；本题先抓「部分数」。"
+          }
+        ],
+        [
+          {
+            "text": "【定位】",
             "style": "strong"
           },
           {
             "text": "图形是生活化符号，连在一起的部分算一部分→数部分数。"
+          }
+        ],
+        [
+          {
+            "text": "【先看选项】",
+            "style": "strong"
+          },
+          {
+            "text": "先看选项："
+          },
+          {
+            "text": "B ",
+            "style": "highlight-green"
+          },
+          {
+            "text": "项「钩状形与下方框分离，恰好由2个部分组成」；"
+          },
+          {
+            "text": "A、C、D 与之不同，先标记差异。"
+          }
+        ],
+        [
+          {
+            "text": "【选项对照】",
+            "style": "strong"
+          },
+          {
+            "text": "B 是 2 部分；A 1 部分、C 4 部分、D 多部分。"
           }
         ],
         [
@@ -875,11 +1255,38 @@
         ],
         [
           {
-            "text": "【对照选项】",
+            "text": "【排除】",
             "style": "strong"
           },
           {
-            "text": "B 是 2 部分；A 1 部分、C 4 部分、D 多部分。"
+            "text": "逐项排除："
+          },
+          {
+            "text": "A「线条首尾相连成一体，只有1个部分」"
+          },
+          {
+            "text": "；"
+          },
+          {
+            "text": "C「外框加内部3根竖线，共4个部分，数量不符」"
+          },
+          {
+            "text": "；"
+          },
+          {
+            "text": "D「椭圆与多条横线相交，部分数明显多于2」"
+          },
+          {
+            "text": "。"
+          }
+        ],
+        [
+          {
+            "text": "【本题方法】",
+            "style": "strong"
+          },
+          {
+            "text": "先看种类数：两种先运算/换算；多种先找相同；无相同立刻转属性。"
           }
         ],
         [
@@ -899,11 +1306,178 @@
           }
         ]
       ],
+      "showAnalysisToggle": true,
+      "defaultShowAnalysis": false,
       "answerVerified": true,
       "answerSource": "answer-key",
-      "answerNote": "讲义参考答案 印104–105：第五节 数量规律 元素",
-      "showAnalysisToggle": true,
-      "defaultShowAnalysis": false
+      "answerNote": "讲义参考答案 印104–105"
+    },
+    {
+      "id": "tuxing-c4-p8-mindmap",
+      "type": "mind-map",
+      "title": "本页方法脑图",
+      "rootTitle": "元素：运算、换算与找相同",
+      "rootSubtitle": [
+        {
+          "text": "两种算，多种找；找不到转属性"
+        }
+      ],
+      "rootTone": "orange",
+      "branches": [
+        {
+          "id": "c4p8-op",
+          "title": "运算",
+          "tone": "blue",
+          "children": [
+            {
+              "title": "相减",
+              "subtitle": [
+                {
+                  "text": "两种元素数量直接做差"
+                }
+              ]
+            },
+            {
+              "title": "相加 / 倍数",
+              "subtitle": [
+                {
+                  "text": "看前两幅能否得到第三幅"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "c4p8-convert",
+          "title": "换算",
+          "tone": "cyan",
+          "children": [
+            {
+              "title": "公式",
+              "subtitle": [
+                {
+                  "text": "图1+图3=2×图2"
+                }
+              ]
+            },
+            {
+              "title": "回代",
+              "subtitle": [
+                {
+                  "text": "比例代回每一幅，确认数量一致"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "c4p8-same",
+          "title": "找相同",
+          "tone": "purple",
+          "children": [
+            {
+              "title": "自身",
+              "subtitle": [
+                {
+                  "text": "每幅内部看对角/相邻/内外"
+                }
+              ]
+            },
+            {
+              "title": "邻居",
+              "subtitle": [
+                {
+                  "text": "相邻两幅看位置传递"
+                }
+              ]
+            },
+            {
+              "title": "比例",
+              "subtitle": [
+                {
+                  "text": "相同元素个数比 2:2:1、2:1 等"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "c4p8-attr",
+          "title": "无相同",
+          "tone": "green",
+          "children": [
+            {
+              "title": "转属性",
+              "subtitle": [
+                {
+                  "text": "对称、曲直、开闭"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "footerFlow": {
+        "title": "做题顺序",
+        "steps": [
+          {
+            "title": "看种类",
+            "tone": "blue"
+          },
+          {
+            "title": "运算/换算",
+            "tone": "cyan"
+          },
+          {
+            "title": "找相同",
+            "tone": "orange"
+          },
+          {
+            "title": "转属性",
+            "tone": "green"
+          }
+        ]
+      }
+    },
+    {
+      "id": "tuxing-c4-p8-checklist",
+      "type": "checklist",
+      "title": "换算检查清单",
+      "variant": "warning",
+      "items": [
+        {
+          "checked": true,
+          "content": [
+            {
+              "text": "先确认是两种元素；三种以上优先找相同。"
+            }
+          ]
+        },
+        {
+          "checked": true,
+          "content": [
+            {
+              "text": "换算先写比例，再回代；不要只在一幅图上试。"
+            }
+          ]
+        },
+        {
+          "checked": true,
+          "content": [
+            {
+              "text": "邻居找相同要按相邻两幅复核，防止位置看反。"
+            }
+          ]
+        },
+        {
+          "checked": true,
+          "content": [
+            {
+              "text": "完全找不到相同元素时，立刻转对称/曲直/开闭。"
+            }
+          ]
+        }
+      ]
     },
     {
       "id": "tuxing-c4-p8-b11",

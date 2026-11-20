@@ -1,4 +1,5 @@
 import type { RawKeyPointBlock, RawKeyPointItem } from "@kg/tutorial";
+import { DataTable } from "@/components/tutorial/blocks/data-table";
 import { Figure } from "@/components/tutorial/figure";
 import { BlockHeading } from "@/components/tutorial/blocks/heading";
 import { RichParagraph } from "@/components/tutorial/rich-text";
@@ -21,7 +22,14 @@ function PointList({
               aria-hidden
             />
           ) : null}
-          <RichParagraph tokens={point.content} className="min-w-0" />
+          <div className="min-w-0">
+            {point.label ? (
+              <p className="text-2xs font-medium leading-4 text-subtle">
+                {point.label}
+              </p>
+            ) : null}
+            <RichParagraph tokens={point.content} className="min-w-0" />
+          </div>
         </li>
       ))}
     </ul>
@@ -110,6 +118,12 @@ export function KeyPointBlock({
                 ))}
               </>
             )}
+
+            {section.embeddedTable ? (
+              <div className="mt-3">
+                <DataTable table={section.embeddedTable} />
+              </div>
+            ) : null}
           </div>
         );
       })}

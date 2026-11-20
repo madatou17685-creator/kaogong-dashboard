@@ -2,239 +2,558 @@
   "id": "tuxing-c1-p5",
   "nodeId": "tuxing-tuxing-c1-p5",
   "title": "1.5 25 宫格、蜂窝与隐藏外框：大区域和特殊线条",
-  "subtitle": "第一讲 · 1.5 25 宫格、蜂窝与隐藏外框（讲义印11–12；笔记P5–8）",
   "accessLevel": "free",
   "accessible": true,
+  "subtitle": "例题 8-12：从 25 宫格、蜂窝方向变化，到隐藏外框、特殊线条和就近原则",
   "intro": [
-    [
-      {
-        "text": "盘子变大后，规律没有变：还是先分内外、再定方向；蜂窝看圈层，非宫格先找隐藏外框。"
-      }
-    ]
+    {
+      "text": "本节先补上 25 宫格，再顺着同一条线校对蜂窝：两者都可以从内外分开和常规移动入手，只是 25 宫格更适合讲大区域和边缘排选项，蜂窝更适合讲斜向和方向变化。随后先理解线条运动为什么要隐藏外框，用例11检验；再升级到特殊线条、就近原则和高频隐藏外框，用例12收束。"
+    }
   ],
   "sectionNav": {
-    "title": "本页导航",
+    "title": "本节导航",
     "items": [
       {
-        "id": "tuxing-c1-p5-nav-1",
-        "label": "25 宫格",
-        "targetBlockId": "tuxing-c1-p5-b2"
+        "id": "tuxingtuili2027-c1-p5-nav-1",
+        "label": "内外与斜向",
+        "targetBlockId": "tuxing-c1-p5-b0"
       },
       {
-        "id": "tuxing-c1-p5-nav-2",
-        "label": "蜂窝",
-        "targetBlockId": "tuxing-c1-p5-b3"
-      },
-      {
-        "id": "tuxing-c1-p5-nav-3",
-        "label": "隐藏外框",
-        "targetBlockId": "tuxing-c1-p5-b4"
-      },
-      {
-        "id": "tuxing-c1-p5-nav-4",
-        "label": "例 8–12",
+        "id": "tuxingtuili2027-c1-p5-nav-2",
+        "label": "例8 25宫格",
         "targetBlockId": "tuxing-c1-p5-q01"
       },
       {
-        "id": "tuxing-c1-p5-nav-5",
-        "label": "本页总结",
-        "targetBlockId": "tuxing-c1-p5-b10"
+        "id": "tuxingtuili2027-c1-p5-nav-3",
+        "label": "蜂窝和斜向",
+        "targetBlockId": "tuxing-c1-p5-b1-honeycomb"
+      },
+      {
+        "id": "tuxingtuili2027-c1-p5-nav-4",
+        "label": "例9蜂窝",
+        "targetBlockId": "tuxing-c1-p5-q02"
+      },
+      {
+        "id": "tuxingtuili2027-c1-p5-nav-5",
+        "label": "例10方向变化",
+        "targetBlockId": "tuxing-c1-p5-q03"
+      },
+      {
+        "id": "tuxingtuili2027-c1-p5-nav-6",
+        "label": "隐藏外框",
+        "targetBlockId": "tuxing-c1-p5-b-line-motion"
+      },
+      {
+        "id": "tuxingtuili2027-c1-p5-nav-7",
+        "label": "例11线条运动",
+        "targetBlockId": "tuxing-c1-p5-q04"
+      },
+      {
+        "id": "tuxingtuili2027-c1-p5-nav-8",
+        "label": "特殊线条与高频图形",
+        "targetBlockId": "tuxing-c1-p5-b-line-motion-patterns"
+      },
+      {
+        "id": "tuxingtuili2027-c1-p5-nav-9",
+        "label": "例12特殊线条",
+        "targetBlockId": "tuxing-c1-p5-q05"
+      },
+      {
+        "id": "tuxingtuili2027-c1-p5-nav-10",
+        "label": "位置规律小结",
+        "targetBlockId": "tuxing-c1-p5-b-position-summary"
+      },
+      {
+        "id": "tuxingtuili2027-c1-p5-nav-11",
+        "label": "总结脑图",
+        "targetBlockId": "tuxing-c1-p5-b-position-summary-map"
       }
     ]
   },
   "blocks": [
     {
-      "id": "tuxing-c1-p5-b1",
-      "type": "section-heading",
-      "title": "一、盘子变大，底层逻辑不变",
-      "subtitle": "25 宫格 / 蜂窝 / 隐藏外框"
-    },
-    {
-      "id": "tuxing-c1-p5-b2",
+      "id": "tuxing-c1-p5-b0",
       "type": "key-point",
-      "title": "25 宫格：与 16 宫格同一套底层逻辑",
-      "revealVariant": "list",
-      "points": [
+      "title": "25 宫格：和 16 宫格同底层，难在斜向和整体运动",
+      "titleVariant": "section",
+      "showBullet": false,
+      "sections": [
         {
-          "content": [
-            [
-              "相同：",
-              "strong"
+          "points": [
+            {
+              "label": "先接 16 宫格底层",
+              "content": [
+                {
+                  "text": "25 宫格不是另起炉灶，答题思路还是接着 16 宫格来：先问能不能"
+                },
+                {
+                  "text": "内外分开",
+                  "style": "concept-blue"
+                },
+                {
+                  "text": "，内外不明显时再看"
+                },
+                {
+                  "text": "上下左右 / 斜着移动",
+                  "style": "concept-orange"
+                },
+                {
+                  "text": "。"
+                }
+              ]
+            },
+            {
+              "label": "黑块变多：从单个动到整体动",
+              "content": [
+                {
+                  "text": "16 宫格里两个黑块可以分别看；25 宫格黑块一多，就很难再一个一个追。出题思路会从"
+                },
+                {
+                  "text": "单个运动",
+                  "style": "concept-cyan"
+                },
+                {
+                  "text": "升级成"
+                },
+                {
+                  "text": "一片整体运动",
+                  "style": "concept-green"
+                },
+                {
+                  "text": "，所以要学会抓整体区域。"
+                }
+              ]
+            },
+            {
+              "label": "25 宫格比 16 宫格多什么",
+              "content": [
+                {
+                  "text": "它主要多了一圈："
+                },
+                {
+                  "text": "斜向空间更大",
+                  "style": "concept-orange"
+                },
+                {
+                  "text": "，内圈也变成三层。除了最外圈，里面第一层、第二层都可以算内部；所以先数内部，比硬数全图轻松。"
+                }
+              ]
+            }
+          ],
+          "embeddedTable": {
+            "columns": [
+              "对比图",
+              "核心结论"
             ],
-            "内外分开、常规平移两种思路不变。"
-          ]
+            "rows": [
+              [
+                {
+                  "content": [
+                    {
+                      "text": "",
+                      "media": {
+                        "src": "assets/3feb3bf6cc60d3f37698eade9ad9941c90f5df715e5778a2f0df6e3cec517632.png",
+                        "alt": "16宫格题型升级到25宫格",
+                        "maxWidth": "34rem"
+                      }
+                    }
+                  ],
+                  "imageMaxWidth": "34rem"
+                },
+                {
+                  "content": [
+                    {
+                      "text": "16 宫格和 25 宫格的答题思路一致："
+                    },
+                    {
+                      "text": "先看内外",
+                      "style": "concept-blue"
+                    },
+                    {
+                      "text": "，再看常规移动。25 宫格只是多了一圈，后面再进一步展开"
+                    },
+                    {
+                      "text": "斜向空间更大",
+                      "style": "concept-orange"
+                    },
+                    {
+                      "text": "和"
+                    },
+                    {
+                      "text": "整体运动",
+                      "style": "concept-green"
+                    },
+                    {
+                      "text": "。"
+                    }
+                  ]
+                }
+              ]
+            ],
+            "columnWidths": [
+              "56%",
+              "44%"
+            ],
+            "centerColumns": [
+              0
+            ],
+            "imageMaxWidth": "34rem"
+          }
         },
         {
-          "content": [
-            [
-              "不同：",
-              "strong"
+          "points": [
+            {
+              "label": "16 宫格 VS 25 宫格",
+              "content": [
+                {
+                  "text": "这一组图要按"
+                },
+                {
+                  "text": "左右对照",
+                  "style": "concept-blue"
+                },
+                {
+                  "text": "读：每组左边是 25 宫格，右边是对应的 16 宫格。方法底层仍是"
+                },
+                {
+                  "text": "内外分开",
+                  "style": "concept-blue"
+                },
+                {
+                  "text": "和"
+                },
+                {
+                  "text": "常规移动",
+                  "style": "concept-orange"
+                },
+                {
+                  "text": "，25 宫格主要多了斜线空间和整体运动。"
+                }
+              ]
+            }
+          ],
+          "embeddedTable": {
+            "columns": [
+              "左右对照（左 25 / 右 16）",
+              "要抓的结论"
             ],
-            "多一圈，绕圈空间更大；黑块可以单个运动，也可以整体运动。"
-          ]
+            "rows": [
+              [
+                {
+                  "content": [
+                    {
+                      "text": "",
+                      "media": {
+                        "src": "assets/817ccad692c83ac5a0a87b30b81de4de58959582bac5afef9c843e026c4f364f.png",
+                        "alt": "25宫格和16宫格内外关系左右对照",
+                        "maxWidth": "12.5rem"
+                      }
+                    }
+                  ],
+                  "imageMaxWidth": "12.5rem"
+                },
+                {
+                  "content": [
+                    {
+                      "text": "25 宫格比 16 宫格"
+                    },
+                    {
+                      "text": "多 1 圈",
+                      "style": "concept-blue"
+                    },
+                    {
+                      "text": "，内部不只最里面一格。除了最外圈以外，里面第一层、第二层都可以合在一起看；黑块多时，也更容易从单个点升级到"
+                    },
+                    {
+                      "text": "整体运动",
+                      "style": "concept-green"
+                    },
+                    {
+                      "text": "。"
+                    }
+                  ]
+                }
+              ],
+              [
+                {
+                  "content": [
+                    {
+                      "text": "",
+                      "media": {
+                        "src": "assets/26c31f7d66716a664d11d34a94e918fd62fee08b5f0682e3038bcf31e73820a1.png",
+                        "alt": "纵向移动左右对照",
+                        "maxWidth": "12.5rem"
+                      }
+                    }
+                  ],
+                  "imageMaxWidth": "12.5rem"
+                },
+                {
+                  "content": [
+                    {
+                      "text": "纵向移动要左右对应看：左边 25 宫格，右边 16 宫格。底层都是"
+                    },
+                    {
+                      "text": "常规移动",
+                      "style": "concept-orange"
+                    },
+                    {
+                      "text": "，只是 25 宫格层级更多。"
+                    }
+                  ]
+                }
+              ],
+              [
+                {
+                  "content": [
+                    {
+                      "text": "",
+                      "media": {
+                        "src": "assets/6fce1a9b81104180f7ae3774325a6674a2ca0bf6ed57b76eae90c428ac8bd89f.png",
+                        "alt": "横向移动左右对照",
+                        "maxWidth": "12.5rem"
+                      }
+                    }
+                  ],
+                  "imageMaxWidth": "12.5rem"
+                },
+                {
+                  "content": [
+                    {
+                      "text": "横向移动同理，也是和 16 宫格同底层。题面如果只是横竖走，不需要把 25 宫格当成新题型。"
+                    }
+                  ]
+                }
+              ],
+              [
+                {
+                  "content": [
+                    {
+                      "text": "",
+                      "media": {
+                        "src": "assets/94cf5e88bccbc7ed0cf983c2129e0a7ccf6462c73e579c22b9cb4b7d51f0ad04.png",
+                        "alt": "斜线移动左右对照",
+                        "maxWidth": "12.5rem"
+                      }
+                    }
+                  ],
+                  "imageMaxWidth": "12.5rem"
+                },
+                {
+                  "content": [
+                    {
+                      "text": "25 宫格真正多出来的价值，是"
+                    },
+                    {
+                      "text": "斜线运动空间更大",
+                      "style": "concept-orange"
+                    },
+                    {
+                      "text": "。斜着走、多个方向同时出现时，比 16 宫格更容易做出变化。"
+                    }
+                  ]
+                }
+              ]
+            ],
+            "columnWidths": [
+              "30%",
+              "70%"
+            ],
+            "centerColumns": [
+              0
+            ],
+            "imageMaxWidth": "12.5rem"
+          }
         },
         {
-          "content": [
-            [
-              "做法：",
-              "strong"
+          "points": [
+            {
+              "label": "考场判断",
+              "content": [
+                {
+                  "text": "如果题里黑块很多，不要先把 12 个、13 个全数完。更快的做法是先看"
+                },
+                {
+                  "text": "内部个数是否稳定",
+                  "style": "concept-blue"
+                },
+                {
+                  "text": "：内部稳定，就有很强的内外分开信号。"
+                }
+              ]
+            },
+            {
+              "label": "后续分流",
+              "content": [
+                {
+                  "text": "内部有稳定规律，就按"
+                },
+                {
+                  "text": "内外分开",
+                  "style": "concept-blue"
+                },
+                {
+                  "text": "做；内部不稳定，再切到整体上下左右、斜向移动。25 宫格最需要额外留意的是"
+                },
+                {
+                  "text": "斜着走",
+                  "style": "concept-orange"
+                },
+                {
+                  "text": "和"
+                },
+                {
+                  "text": "整体连片动",
+                  "style": "concept-green"
+                },
+                {
+                  "text": "。"
+                }
+              ]
+            }
+          ],
+          "embeddedTable": {
+            "columns": [
+              "观察到什么",
+              "先怎么想",
+              "为什么"
             ],
-            "先数黑块个数，再分内外圈；外圈按 16 格走，内部按 3×3 走。"
-          ]
+            "rows": [
+              [
+                {
+                  "content": [
+                    {
+                      "text": "内部个数相等"
+                    }
+                  ]
+                },
+                {
+                  "content": [
+                    {
+                      "text": "优先"
+                    },
+                    {
+                      "text": "内外分开",
+                      "style": "concept-blue"
+                    }
+                  ]
+                },
+                {
+                  "content": "25 宫格虽然多一圈，但内部稳定仍然是高频信号。"
+                }
+              ],
+              [
+                {
+                  "content": [
+                    {
+                      "text": "内部不好用"
+                    }
+                  ]
+                },
+                {
+                  "content": [
+                    {
+                      "text": "再看"
+                    },
+                    {
+                      "text": "上下左右 / 斜向",
+                      "style": "concept-orange"
+                    }
+                  ]
+                },
+                {
+                  "content": "底层仍是位置规律，只是从内外切到常规移动。"
+                }
+              ],
+              [
+                {
+                  "content": [
+                    {
+                      "text": "黑块成片出现"
+                    }
+                  ]
+                },
+                {
+                  "content": [
+                    {
+                      "text": "抓"
+                    },
+                    {
+                      "text": "大区域 / 整体图案",
+                      "style": "concept-green"
+                    }
+                  ]
+                },
+                {
+                  "content": "黑块太多时，一个一个追会慢，整体区域更适合定方向。"
+                }
+              ]
+            ],
+            "columnWidths": [
+              "24%",
+              "32%",
+              "44%"
+            ],
+            "centerColumns": [
+              0
+            ]
+          }
         }
       ]
     },
     {
-      "id": "tuxing-c1-p5-b3",
-      "type": "key-point",
-      "title": "蜂窝：按“圈”数，不按行列数",
-      "revealVariant": "list",
-      "points": [
-        {
-          "content": [
-            [
-              "思路：",
-              "strong"
-            ],
-            "与 25 宫格一致，先分内圈/外圈。"
-          ]
-        },
-        {
-          "content": [
-            [
-              "方向：",
-              "strong"
-            ],
-            "蜂窝的边是斜的，黑点常沿斜线走；注意方向会随边界改变。"
-          ]
-        },
-        {
-          "content": [
-            [
-              "易错：",
-              "strong"
-            ],
-            "把蜂窝当方格数行列，导致步数多数/少数。"
-          ]
-        }
-      ]
-    },
-    {
-      "id": "tuxing-c1-p5-b4",
-      "type": "key-point",
-      "title": "隐藏外框：非宫格类先找框",
-      "revealVariant": "list",
-      "points": [
-        {
-          "content": [
-            [
-              "信号：",
-              "strong"
-            ],
-            "图形不是标准宫格，但线条/图案沿某个看不见的框移动。"
-          ]
-        },
-        {
-          "content": [
-            [
-              "做法：",
-              "strong"
-            ],
-            "就近、找特殊（唯一、最长）；把外圈补成一个隐藏的九宫格。"
-          ]
-        },
-        {
-          "content": [
-            [
-              "提醒：",
-              "strong"
-            ],
-            "线条运动不适合宫格时，优先考虑隐藏外框。"
-          ]
-        }
-      ]
-    },
-    {
-      "id": "tuxing-c1-p5-b5",
-      "type": "table",
-      "title": "三类大盘对比",
-      "columns": [
-        "类型",
-        "识别信号",
-        "看法",
-        "易错点"
-      ],
-      "rows": [
-        [
-          "25 宫格",
-          "5×5 格点、黑块多",
-          "内外圈分开；外圈 16 格、内部 3×3",
-          "把内外混在一起数"
-        ],
-        [
-          "蜂窝",
-          "六边形网格、斜线多",
-          "按圈分层；沿斜线走",
-          "按行列数，步数错"
-        ],
-        [
-          "隐藏外框",
-          "非宫格、线条沿外框走",
-          "补出隐藏九宫格，找特殊线条",
-          "没找框就直接数线条"
-        ]
-      ]
-    },
-    {
-      "id": "tuxing-c1-p5-q01",
       "type": "example-reveal",
-      "source": "【2025重庆事业】",
-      "sourceBadgeVariant": "heading",
-      "title": "例8 25 宫格：内外分开 · 讲义印10/笔记P5",
       "isRealQuestion": true,
       "wrongNotebookEligible": false,
-      "questionId": 8,
-      "stem": "从所给的四个选项中，选择最合适的一个填入问号处，使之呈现一定的规律性。",
+      "sourceBadgeVariant": "heading",
+      "showAnalysisToggle": true,
+      "id": "tuxing-c1-p5-q01",
+      "source": "【2025重庆事业】",
+      "stem": [
+        {
+          "text": "从所给的四个选项中，选择最合适的一个填入问号处，使之呈现一定的规律性。"
+        }
+      ],
       "stemMedia": {
-        "src": "assets/c7157f285b102f22724f5062eb51e8b58cc173582040c83efdb1930c9309345a.png",
-        "alt": "例8 25 宫格：内外分开 · 讲义印10/笔记P5 题干图",
-        "maxWidth": "44rem"
+        "src": "assets/107f8e46a461eba9a2a2d9cc9299bde037901bc21d2d4c6c14117038174a5014.png",
+        "alt": "例8题图：25宫格内外分开",
+        "maxWidth": "42rem"
       },
       "options": [
         {
           "key": "A",
           "text": [],
           "media": {
-            "src": "assets/606d0db188dbc851d6b7c35070c09f05693ef2418bca4310b177d575e4f2bf74.png",
-            "alt": "例8 25 宫格：内外分开 · 讲义印10/笔记P5 选项 A",
-            "maxWidth": "8.5rem"
+            "src": "assets/9783849511665c5e1607a77adb031d685f43273155d5baabc475c2ac9303d21f.png",
+            "alt": "例8选项A图形",
+            "maxWidth": "6rem"
           }
         },
         {
           "key": "B",
           "text": [],
           "media": {
-            "src": "assets/16e174917fec5542759542f459d1bdb0eed2085866bd6fe0c7ec67da2662cb53.png",
-            "alt": "例8 25 宫格：内外分开 · 讲义印10/笔记P5 选项 B",
-            "maxWidth": "8.5rem"
+            "src": "assets/f7b67d34a107c23a7d02d08f64a6ff9fdbe6e75ebf5ae61207d33807e74ec346.png",
+            "alt": "例8选项B图形",
+            "maxWidth": "6rem"
           }
         },
         {
           "key": "C",
           "text": [],
           "media": {
-            "src": "assets/ba1989092f4d0847bbc0e981e9b13003ece9dd13f2bf6457039c0f152c2dfbfa.png",
-            "alt": "例8 25 宫格：内外分开 · 讲义印10/笔记P5 选项 C",
-            "maxWidth": "8.5rem"
+            "src": "assets/40773e267f8b4b7d149bf27b166854b3ce36880a4a9cea8067fb6667692e6f18.png",
+            "alt": "例8选项C图形",
+            "maxWidth": "6rem"
           }
         },
         {
           "key": "D",
           "text": [],
           "media": {
-            "src": "assets/a740f94edafeb10eeb41eaf72bab474ec8eba7e61e67cd5d4b8c61a20f8724c1.png",
-            "alt": "例8 25 宫格：内外分开 · 讲义印10/笔记P5 选项 D",
-            "maxWidth": "8.5rem"
+            "src": "assets/1082e2140b9e059415d375d8119858b5e3b7b4af72d16c30c8941097462499f2.png",
+            "alt": "例8选项D图形",
+            "maxWidth": "6rem"
           }
         }
       ],
@@ -242,125 +561,511 @@
       "analysis": [
         [
           {
-            "text": "【识别入口】",
+            "text": "【先定考点】",
             "style": "strong"
           },
           {
-            "text": "5×5 圆点阵，黑点数量多、位置乱，先按 25 宫格处理。"
+            "text": "黑块多时，不要上来就数全图。25 宫格先按"
+          },
+          {
+            "text": "内外分开",
+            "style": "concept-orange"
+          },
+          {
+            "text": "拆开看。"
           }
         ],
         [
           {
-            "text": "【拆分】",
+            "text": "【为什么这样判】",
             "style": "strong"
           },
           {
-            "text": "外圈 16 格与内部 3×3 分开看；外圈黑点沿圈移动，内部黑点按 3×3 宫格移动。"
+            "text": "这题真正难在"
+          },
+          {
+            "text": "难点是识别考点",
+            "style": "underline-wavy"
+          },
+          {
+            "text": "，移动本身跟着图看就行。"
           }
         ],
         [
           {
-            "text": "【规律】",
+            "text": "【先看内部】",
             "style": "strong"
           },
           {
-            "text": "外圈黑点每幅逆时针走固定步数，内部黑点按行/列平移；第 5 幅后内部黑点应落到中列。"
-          }
-        ],
-        [
-          {
-            "text": "【对照选项】",
-            "style": "strong"
+            "text": "第二圈里单个黑块不好区分，优先看"
           },
           {
-            "text": "A 的外圈与内部黑点位置同时接上；B、C、D 都有一处内/外圈位置不符。"
-          }
-        ],
-        [
-          {
-            "text": "【答案】",
-            "style": "strong"
-          },
-          {
-            "text": "选 "
-          },
-          {
-            "text": "A",
-            "style": "highlight-green"
+            "text": "两个连在一起的唯一小组",
+            "style": "concept-green"
           },
           {
             "text": "。"
           }
+        ],
+        [
+          {
+            "text": "【再看外部】",
+            "style": "strong"
+          },
+          {
+            "text": "A、C 的内部都能对上后，继续看外圈的"
+          },
+          {
+            "text": "唯一连块",
+            "style": "concept-green"
+          },
+          {
+            "text": "。"
+          }
+        ],
+        [
+          {
+            "text": "【一句话记】",
+            "style": "strong"
+          },
+          {
+            "text": "黑块多时不硬数全图，先用"
+          },
+          {
+            "text": "内部个数",
+            "style": "concept-blue"
+          },
+          {
+            "text": "定位，再用"
+          },
+          {
+            "text": "唯一连块",
+            "style": "concept-green"
+          },
+          {
+            "text": "分别看内外。"
+          }
         ]
       ],
-      "answerVerified": true,
-      "answerSource": "answer-key",
-      "answerNote": "讲义参考答案 印104–105：第一节 位置规律与相邻比较 平移",
-      "showAnalysisToggle": true,
-      "defaultShowAnalysis": false,
       "analysisSupplements": [
         {
           "id": "tuxing-c1-p5-q01-s1",
-          "insertAfterLine": 0,
-          "layout": "float-right",
+          "insertAfterLine": 1,
+          "layout": "media-right",
+          "title": [
+            {
+              "text": "题干图：先圈内部"
+            }
+          ],
           "embeddedMedia": {
-            "src": "assets/be280ca131639fb3d584996f510d9441b6c690a6150b7ff6f16cefb40c87c223.png",
-            "alt": "例8 25 宫格：内外分开 · 讲义印10/笔记P5 解析图",
+            "src": "assets/ee3809fd3840c43f398bc56c74432e8496c05685591ff8960cb34f7ca93445a6.png",
+            "alt": "例8只看题干内部范围",
             "maxWidth": "30rem"
+          },
+          "lines": [
+            [
+              {
+                "text": "先只看题干，不把选项混进来。内部个数都稳定在 "
+              },
+              {
+                "text": "5 个",
+                "style": "concept-blue"
+              },
+              {
+                "text": "，所以先按"
+              },
+              {
+                "text": "内外分开",
+                "style": "concept-orange"
+              },
+              {
+                "text": "处理。"
+              }
+            ],
+            [
+              {
+                "text": "这一步只负责定位考点，不急着选答案。"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "tuxing-c1-p5-q01-s2",
+          "insertAfterLine": 2,
+          "layout": "media-right",
+          "title": [
+            {
+              "text": "看内部连块"
+            }
+          ],
+          "embeddedMedia": {
+            "src": "assets/692587cca26923a553540d018a87267b9c488ac6c618c7efe1294a19154bf579.png",
+            "alt": "例8用内部唯一连块排除选项",
+            "maxWidth": "32rem"
+          },
+          "lines": [
+            [
+              {
+                "text": "绿色连块在题干中按"
+              },
+              {
+                "text": "逆时针 1 步",
+                "style": "concept-orange"
+              },
+              {
+                "text": "走，问号处应横着出现。"
+              }
+            ],
+            [
+              {
+                "text": "回到选项看，只剩 A、C 能对上，B、D 先排除。"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "tuxing-c1-p5-q01-s3",
+          "insertAfterLine": 3,
+          "layout": "media-right",
+          "title": [
+            {
+              "text": "看外部连块"
+            }
+          ],
+          "embeddedMedia": {
+            "src": "assets/1554f472031a99301c39709ca43134f286642320df44547f3ac342dea3e03d3a.png",
+            "alt": "例8用外部唯一连块确定答案",
+            "maxWidth": "32rem"
+          },
+          "lines": [
+            [
+              {
+                "text": "橙色连块看外圈，按"
+              },
+              {
+                "text": "顺时针 2 步",
+                "style": "concept-orange"
+              },
+              {
+                "text": "走。"
+              }
+            ],
+            [
+              {
+                "text": "A 能对上，C 的外圈位置不对，最终选 A。"
+              }
+            ]
+          ]
+        }
+      ],
+      "title": "例8 25 宫格：内外分开 · 讲义印10/笔记P5",
+      "answerVerified": true,
+      "answerSource": "shanganla",
+      "answerNote": "上岸啦图推命题思维（2027）· tuxingtuili2027-c1-p5 · 页面答案 A"
+    },
+    {
+      "id": "tuxing-c1-p5-b1-honeycomb",
+      "type": "key-point",
+      "title": "蜂窝：外形加密，思路还是内外和斜向",
+      "titleVariant": "section",
+      "showBullet": false,
+      "sections": [
+        {
+          "points": [
+            {
+              "label": "先看外形变化，不换解题底层",
+              "content": [
+                {
+                  "text": "蜂窝可以理解成把宫格题面"
+                },
+                {
+                  "text": "外形加密",
+                  "style": "concept-orange"
+                },
+                {
+                  "text": "。图形变密了，但答题思路不换：先问能不能"
+                },
+                {
+                  "text": "内外分开",
+                  "style": "concept-blue"
+                },
+                {
+                  "text": "，再看上下左右或斜向运动。"
+                }
+              ]
+            }
+          ],
+          "embeddedTable": {
+            "columns": [
+              "外形变化图",
+              "怎么读"
+            ],
+            "rows": [
+              [
+                {
+                  "content": [
+                    {
+                      "text": "",
+                      "media": {
+                        "src": "assets/c67bcf7829b6b8c5891371304b70770e49a6b9f951f349b7f3f8bd899f859194.png",
+                        "alt": "宫格题面变化为蜂窝题面",
+                        "maxWidth": "34rem"
+                      }
+                    }
+                  ],
+                  "imageMaxWidth": "34rem"
+                },
+                {
+                  "content": [
+                    {
+                      "text": "左边是熟悉的宫格题面，右边换成蜂窝题面。外形更密、更绕，但不要当成全新的解法。还是先沿着"
+                    },
+                    {
+                      "text": "16 宫格 / 25 宫格",
+                      "style": "concept-orange"
+                    },
+                    {
+                      "text": "的底层去判断。"
+                    }
+                  ]
+                }
+              ]
+            ],
+            "columnWidths": [
+              "62%",
+              "38%"
+            ],
+            "centerColumns": [
+              0
+            ],
+            "imageMaxWidth": "34rem"
+          }
+        },
+        {
+          "embeddedTable": {
+            "columns": [
+              "内外层级图",
+              "对应结论"
+            ],
+            "rows": [
+              [
+                {
+                  "content": [
+                    {
+                      "text": "",
+                      "media": {
+                        "src": "assets/dad91fd5ec49ff822e87961a52abce19e7f1994745da06538f80ddc61711cc05.png",
+                        "alt": "蜂窝和25宫格内外层级横向对照",
+                        "maxWidth": "20rem"
+                      }
+                    }
+                  ],
+                  "imageMaxWidth": "20rem",
+                  "rowSpan": 2
+                },
+                {
+                  "content": [
+                    {
+                      "text": "① 三层结构：两种图都多一层，底层都能先看"
+                    },
+                    {
+                      "text": "内外分开",
+                      "style": "concept-blue"
+                    },
+                    {
+                      "text": "。"
+                    }
+                  ]
+                }
+              ],
+              [
+                {
+                  "content": "",
+                  "hidden": true
+                },
+                {
+                  "content": [
+                    {
+                      "text": "② 判断方法：除了最外圈以外都算内部。内部个数稳定，就优先按"
+                    },
+                    {
+                      "text": "内外分开",
+                      "style": "concept-blue"
+                    },
+                    {
+                      "text": "想。"
+                    }
+                  ]
+                }
+              ]
+            ],
+            "columnWidths": [
+              "44%",
+              "56%"
+            ],
+            "centerColumns": [
+              0
+            ],
+            "imageMaxWidth": "20rem"
+          }
+        },
+        {
+          "points": [
+            {
+              "label": "相同底层，不同侧重",
+              "content": [
+                {
+                  "text": "蜂窝和 25 宫格都先看"
+                },
+                {
+                  "text": "内外分开",
+                  "style": "concept-blue"
+                },
+                {
+                  "text": "，再看常规移动，底层逻辑相同。区别只在出题侧重。蜂窝的斜向路径更自然，考"
+                },
+                {
+                  "text": "斜向运动",
+                  "style": "concept-orange"
+                },
+                {
+                  "text": "的频率更高。单纯考横竖时，25 宫格作图更直接。"
+                }
+              ]
+            }
+          ],
+          "embeddedTable": {
+            "columns": [
+              "斜向运动：蜂窝更常考",
+              "横竖运动：25 宫格更直接"
+            ],
+            "rows": [
+              [
+                {
+                  "content": [
+                    {
+                      "text": "",
+                      "media": {
+                        "src": "assets/843cb9698e570ef62d0d098a5a0d5d8bb6eb3ce68203fed59887bda4b61af83a.png",
+                        "alt": "蜂窝右下、蜂窝左下和25宫格多条斜向路线",
+                        "maxWidth": "25rem"
+                      }
+                    }
+                  ],
+                  "imageMaxWidth": "25rem"
+                },
+                {
+                  "content": [
+                    {
+                      "text": "",
+                      "media": {
+                        "src": "assets/d22b31a4dfa25b57717ff7e8447c95b2d2967377edb8ecc52a712086c19ef2b1.png",
+                        "alt": "蜂窝纵向、25宫格纵向和25宫格横向",
+                        "maxWidth": "25rem"
+                      }
+                    }
+                  ],
+                  "imageMaxWidth": "25rem"
+                }
+              ],
+              [
+                {
+                  "content": [
+                    {
+                      "text": "三张图分别展示蜂窝右下、蜂窝左下和 25 宫格多条斜向路线。蜂窝的斜向路径更自然，所以蜂窝题更常考"
+                    },
+                    {
+                      "text": "斜向运动",
+                      "style": "concept-orange"
+                    },
+                    {
+                      "text": "。"
+                    }
+                  ]
+                },
+                {
+                  "content": [
+                    {
+                      "text": "三张图分别展示蜂窝纵向、25 宫格纵向和 25 宫格横向。单纯考"
+                    },
+                    {
+                      "text": "横竖运动",
+                      "style": "concept-teal"
+                    },
+                    {
+                      "text": "时，25 宫格图形更直观、作图更方便。"
+                    }
+                  ]
+                }
+              ]
+            ],
+            "columnWidths": [
+              "50%",
+              "50%"
+            ],
+            "centerColumns": [
+              0,
+              1
+            ],
+            "imageMaxWidth": "25rem"
           }
         }
       ]
     },
     {
-      "id": "tuxing-c1-p5-q02",
       "type": "example-reveal",
-      "source": "【2025江苏选调】",
-      "sourceBadgeVariant": "heading",
-      "title": "例9 蜂窝类：内外分开 · 讲义印11/笔记P5",
       "isRealQuestion": true,
       "wrongNotebookEligible": false,
-      "questionId": 9,
-      "stem": "从所给的四个选项中，选择最合适的一个填入问号处，使之呈现一定的规律性。",
+      "sourceBadgeVariant": "heading",
+      "showAnalysisToggle": true,
+      "id": "tuxing-c1-p5-q02",
+      "title": "例9 蜂窝类-内外分开 · 讲义印11/笔记P5",
+      "source": "【2025江苏选调】",
+      "stem": [
+        {
+          "text": "从所给的四个选项中，选择最合适的一个填入问号处，使之呈现一定的规律性。"
+        }
+      ],
       "stemMedia": {
-        "src": "assets/1436b8c5ec2fc51847555351d1fa02f7b1ac10052a0b64a59be70c3fa11309f5.png",
-        "alt": "例9 蜂窝类：内外分开 · 讲义印11/笔记P5 题干图",
-        "maxWidth": "44rem"
+        "src": "assets/4ad3961ecae7d5d0dcd6cc2dedf2c0170ed0a9a6fc17368d70492d4a845185b3.png",
+        "alt": "例9题图：蜂窝内外分开",
+        "maxWidth": "34rem"
       },
       "options": [
         {
           "key": "A",
           "text": [],
           "media": {
-            "src": "assets/16dcb4c356a61885a1c41a195b4f78079fdc949020ede65a86c7fbe8551f33f9.png",
-            "alt": "例9 蜂窝类：内外分开 · 讲义印11/笔记P5 选项 A",
-            "maxWidth": "8.5rem"
+            "src": "assets/67f7a214fa00f987fd7e85c766d88125eb699d27f215b719e292a156d7428853.png",
+            "alt": "例9选项A图形",
+            "maxWidth": "7rem"
           }
         },
         {
           "key": "B",
           "text": [],
           "media": {
-            "src": "assets/54144b8892f160e0cefea64489166f3a7e4d6b96acc4f35ae4772e0b316e48b6.png",
-            "alt": "例9 蜂窝类：内外分开 · 讲义印11/笔记P5 选项 B",
-            "maxWidth": "8.5rem"
+            "src": "assets/e8e29fedda387818cb753e596f3def12a1a96ae232b68d380e6b20af7c574337.png",
+            "alt": "例9选项B图形",
+            "maxWidth": "7rem"
           }
         },
         {
           "key": "C",
           "text": [],
           "media": {
-            "src": "assets/73ce60c700b0b0e07fc513aecadc8d324faa87c71f1595e6be148c00206ac44f.png",
-            "alt": "例9 蜂窝类：内外分开 · 讲义印11/笔记P5 选项 C",
-            "maxWidth": "8.5rem"
+            "src": "assets/51f5ff3dcc075ef08ae128bd7d9bbe7860fa014084ff552f44c1a7d91e07ab2e.png",
+            "alt": "例9选项C图形",
+            "maxWidth": "7rem"
           }
         },
         {
           "key": "D",
           "text": [],
           "media": {
-            "src": "assets/ad601ee9baafde54a9de87ed23057ef00815fa873b06fd203e4477e54f1e70fc.png",
-            "alt": "例9 蜂窝类：内外分开 · 讲义印11/笔记P5 选项 D",
-            "maxWidth": "8.5rem"
+            "src": "assets/58101580a9010b5616fee49e1c00e560502604a793b2e4fc665977d34a947942.png",
+            "alt": "例9选项D图形",
+            "maxWidth": "7rem"
           }
         }
       ],
@@ -368,127 +1073,217 @@
       "analysis": [
         [
           {
-            "text": "【识别入口】",
+            "text": "【学习重点】",
             "style": "strong"
           },
           {
-            "text": "蜂窝网格，图案数量不变，先按蜂窝的“圈”分层。"
+            "text": "这道题先抓两个问题："
+          },
+          {
+            "text": "如何识别考点",
+            "style": "concept-teal"
+          },
+          {
+            "text": "，以及"
+          },
+          {
+            "text": "哪个方向运动",
+            "style": "concept-teal"
+          },
+          {
+            "text": "。"
           }
         ],
         [
           {
-            "text": "【拆分】",
+            "text": "【识别平移】",
             "style": "strong"
           },
           {
-            "text": "蜂窝分内圈/外圈；每幅只让其中一圈的黑三角移动。"
+            "text": "题干和选项都是蜂窝背景，黑块总数都是 5 个。图形载体相同、数量稳定，可以先定位为位置规律中的"
+          },
+          {
+            "text": "平移题",
+            "style": "concept-orange"
+          },
+          {
+            "text": "。"
           }
         ],
         [
           {
-            "text": "【规律】",
+            "text": "【优先问内外】",
             "style": "strong"
           },
           {
-            "text": "内圈黑三角逆时针走 "
+            "text": "蜂窝最先考虑能不能"
           },
           {
-            "text": "1 格",
-            "style": "highlight-yellow"
+            "text": "内外分开",
+            "style": "concept-blue"
           },
           {
-            "text": "，外圈黑三角顺时针走 "
-          },
-          {
-            "text": "1 格",
-            "style": "highlight-yellow"
-          },
-          {
-            "text": "；两圈同步走，到边界沿蜂窝边折返。"
+            "text": "。把内部圈出来看，每幅图内部都是 1 个黑三角，完全符合高频特征。"
           }
         ],
         [
           {
-            "text": "【对照选项】",
+            "text": "【内部直接做】",
             "style": "strong"
           },
           {
-            "text": "A 的内外圈位置同时吻合；B、C、D 有一圈方向相反或步数不对。"
-          }
-        ],
-        [
-          {
-            "text": "【答案】",
-            "style": "strong"
+            "text": "内部黑三角按"
           },
           {
-            "text": "选 "
+            "text": "逆时针 1 步",
+            "style": "concept-orange"
+          },
+          {
+            "text": "移动，走到问号处后，对应选项"
           },
           {
             "text": "A",
-            "style": "highlight-green"
+            "style": "concept-green",
+            "disableHintLink": true
+          },
+          {
+            "text": "。"
+          }
+        ],
+        [
+          {
+            "text": "【如果内部不唯一】",
+            "style": "strong"
+          },
+          {
+            "text": "外圈黑块多、长得像，容易混。可以换成看"
+          },
+          {
+            "text": "两个相连黑块中间的白色菱形",
+            "style": "concept-green"
+          },
+          {
+            "text": "，这个白块也是唯一信息。"
+          }
+        ],
+        [
+          {
+            "text": "【白块备用法】",
+            "style": "strong"
+          },
+          {
+            "text": "白色菱形从左上、左边、左下到右下，下一步到右边，也是"
+          },
+          {
+            "text": "逆时针变化",
+            "style": "concept-orange"
+          },
+          {
+            "text": "，仍然能选 A。"
+          }
+        ],
+        [
+          {
+            "text": "【结论】",
+            "style": "strong"
+          },
+          {
+            "text": "这题只要想到蜂窝的"
+          },
+          {
+            "text": "内外分开",
+            "style": "concept-blue"
+          },
+          {
+            "text": "，就是送分题；答案选 "
+          },
+          {
+            "text": "A",
+            "style": "concept-green",
+            "disableHintLink": true
           },
           {
             "text": "。"
           }
         ]
       ],
+      "analysisSupplements": [
+        {
+          "id": "tuxing-c1-p5-q02-s1",
+          "insertAfterLine": 3,
+          "embeddedMedia": {
+            "src": "assets/5be14aa8bc2893d79f4874734ea95aa597069520a08b0c9dad86613719384f1a.png",
+            "alt": "例9蜂窝题内部黑三角逆时针移动到选项A的过程",
+            "maxWidth": "34rem"
+          }
+        },
+        {
+          "id": "tuxing-c1-p5-q02-s2",
+          "insertAfterLine": 5,
+          "embeddedMedia": {
+            "src": "assets/3550085dc28e77ac20e3af0bec01a61bb4887c236c3dcc4def2c617f0d6fdaf5.png",
+            "alt": "例9蜂窝题用相连黑块中间白菱形辅助判断选项A",
+            "maxWidth": "34rem"
+          }
+        }
+      ],
       "answerVerified": true,
-      "answerSource": "answer-key",
-      "answerNote": "讲义参考答案 印104–105：第一节 位置规律与相邻比较 平移",
-      "showAnalysisToggle": true,
-      "defaultShowAnalysis": false
+      "answerSource": "shanganla",
+      "answerNote": "上岸啦图推命题思维（2027）· tuxingtuili2027-c1-p5 · 页面答案 A"
     },
     {
-      "id": "tuxing-c1-p5-q03",
       "type": "example-reveal",
-      "source": "【2024国考】",
-      "sourceBadgeVariant": "heading",
-      "title": "例10 蜂窝类：斜着运动、方向变化 · 讲义印11/笔记P6",
       "isRealQuestion": true,
       "wrongNotebookEligible": false,
-      "questionId": 10,
-      "stem": "从所给的四个选项中，选择最合适的一个填入问号处，使之呈现一定的规律性。",
+      "sourceBadgeVariant": "heading",
+      "showAnalysisToggle": true,
+      "id": "tuxing-c1-p5-q03",
+      "source": "【2024国考】",
+      "stem": [
+        {
+          "text": "从所给的四个选项中，选择最合适的一项填入问号处，使之呈现一定的规律性。"
+        }
+      ],
       "stemMedia": {
-        "src": "assets/b020c12fdeabf7ab7c7d775dc82891fabee0f13261816724f3ed09bbfd88f9f5.png",
-        "alt": "例10 蜂窝类：斜着运动、方向变化 · 讲义印11/笔记P6 题干图",
-        "maxWidth": "44rem"
+        "src": "assets/215a55174c4420593ecb65d154cc7d4d7ef68b1f4e6d65b72411349dcb09b92c.png",
+        "alt": "例10题图：蜂窝斜着运动方向变化",
+        "maxWidth": "18rem"
       },
       "options": [
         {
           "key": "A",
           "text": [],
           "media": {
-            "src": "assets/33aeb050fa652a1bd186289d90676a4ad0cc87e7d39c74d64179b1cdf4db92bc.png",
-            "alt": "例10 蜂窝类：斜着运动、方向变化 · 讲义印11/笔记P6 选项 A",
-            "maxWidth": "8.5rem"
+            "src": "assets/b9ab58fb0f3b78cb807edb3d44c04cc4707f52c0792d8042c070d2b73f8ca97b.png",
+            "alt": "例4选项A图形",
+            "maxWidth": "6rem"
           }
         },
         {
           "key": "B",
           "text": [],
           "media": {
-            "src": "assets/3a4996fe755abe27f49cca309a45c8791c439a8cb15b4ac515f6120a7f0379cd.png",
-            "alt": "例10 蜂窝类：斜着运动、方向变化 · 讲义印11/笔记P6 选项 B",
-            "maxWidth": "8.5rem"
+            "src": "assets/9ebdc25d08174906bc7e889cd3a71915db8156bb6c928d07ca419708fa935457.png",
+            "alt": "例4选项B图形",
+            "maxWidth": "6rem"
           }
         },
         {
           "key": "C",
           "text": [],
           "media": {
-            "src": "assets/ff07d859e55cc7643ea87693e11c1c0daa97732fb4935650453be1bf2df75e01.png",
-            "alt": "例10 蜂窝类：斜着运动、方向变化 · 讲义印11/笔记P6 选项 C",
-            "maxWidth": "8.5rem"
+            "src": "assets/a11688fbdaca44738ce0d59e1119a38cbe1941dcdf9dacd71398b863f582fe5c.png",
+            "alt": "例4选项C图形",
+            "maxWidth": "6rem"
           }
         },
         {
           "key": "D",
           "text": [],
           "media": {
-            "src": "assets/46372ae2c31e1cedbc7f74a662d8dcd9c6c0aaff54cc4141a49046b47256abb6.png",
-            "alt": "例10 蜂窝类：斜着运动、方向变化 · 讲义印11/笔记P6 选项 D",
-            "maxWidth": "8.5rem"
+            "src": "assets/32b96a636c5c761131c35f525e5aa0dff9f44d49a5d60ffa346cb92ec5d1175b.png",
+            "alt": "例4选项D图形",
+            "maxWidth": "6rem"
           }
         }
       ],
@@ -496,125 +1291,351 @@
       "analysis": [
         [
           {
-            "text": "【识别入口】",
+            "text": "【先定考点】",
             "style": "strong"
           },
           {
-            "text": "蜂窝网格，黑点沿斜线方向移动，注意“方向会变”。"
-          }
-        ],
-        [
-          {
-            "text": "【规律】",
-            "style": "strong"
+            "text": "题干都是蜂窝背景，第一排每幅图都是 4 个灰球。数量稳定，先判定可能是"
           },
           {
-            "text": "黑点先沿左上—右下斜线走，碰到蜂窝边界后改走另一条斜线；不是简单的水平/垂直平移。"
-          }
-        ],
-        [
-          {
-            "text": "【推演】",
-            "style": "strong"
-          },
-          {
-            "text": "第 5 幅黑点在左上斜线末端，下一步应沿相邻斜线折向中下。"
-          }
-        ],
-        [
-          {
-            "text": "【对照选项】",
-            "style": "strong"
-          },
-          {
-            "text": "B 的落点与斜线方向衔接；A、C、D 都把黑点放回了水平线。"
-          }
-        ],
-        [
-          {
-            "text": "【答案】",
-            "style": "strong"
-          },
-          {
-            "text": "选 "
-          },
-          {
-            "text": "B",
-            "style": "highlight-green"
+            "text": "位置规律",
+            "style": "concept-blue"
           },
           {
             "text": "。"
           }
         ]
       ],
-      "answerVerified": true,
-      "answerSource": "answer-key",
-      "answerNote": "讲义参考答案 印104–105：第一节 位置规律与相邻比较 平移",
-      "showAnalysisToggle": true,
-      "defaultShowAnalysis": false,
       "analysisSupplements": [
         {
           "id": "tuxing-c1-p5-q03-s1",
           "insertAfterLine": 0,
-          "layout": "float-right",
+          "layout": "media-right",
+          "mediaVerticalAlign": "center",
+          "title": [
+            {
+              "text": "先看少的一排，判断第一段方向"
+            }
+          ],
           "embeddedMedia": {
-            "src": "assets/625c5e863fa35b441b159ea378b81c30f96fda8f83e9884bfa9d0f8affd02f11.png",
-            "alt": "例10 蜂窝类：斜着运动、方向变化 · 讲义印11/笔记P6 解析图",
-            "maxWidth": "30rem"
+            "src": "assets/0e3dc0cedc20cc6e596c1a94841da8611916703fb01dd68dac32a3c04e4c2938.png",
+            "alt": "例10用第一排少量灰球判断第一段右上方向",
+            "maxWidth": "16.5rem"
+          },
+          "lines": [
+            [
+              {
+                "text": "【先看哪一排】",
+                "style": "strong"
+              },
+              {
+                "text": "第一排灰球少，最容易看；第二排、第三排灰球多，先不用硬追。少的时候先用"
+              },
+              {
+                "text": "就近假设",
+                "style": "concept-orange"
+              },
+              {
+                "text": "看相邻图怎么走。"
+              }
+            ],
+            [
+              {
+                "text": "【第一段方向】",
+                "style": "strong"
+              },
+              {
+                "text": "前两幅沿蜂窝格子"
+              },
+              {
+                "text": "右上 1 步",
+                "style": "concept-orange"
+              },
+              {
+                "text": "，这里只能先得到第一段方向，不能直接一路右上走到底。"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "tuxing-c1-p5-q03-s2",
+          "insertAfterLine": 0,
+          "layout": "media-right",
+          "mediaVerticalAlign": "center",
+          "title": [
+            {
+              "text": "再看第二、三幅，确认方向可变"
+            }
+          ],
+          "embeddedMedia": {
+            "src": "assets/6a32a61e92607bfcd5763b73c73e0ab13878e8554ae503cc6ff158e4329fc171.png",
+            "alt": "例10第二三幅图显示方向改成右下的讲解图",
+            "maxWidth": "16.5rem"
+          },
+          "lines": [
+            [
+              {
+                "text": "【第二段方向】",
+                "style": "strong"
+              },
+              {
+                "text": "重新比较第二、三幅图，方向改成"
+              },
+              {
+                "text": "右下 1 步",
+                "style": "concept-red"
+              },
+              {
+                "text": "。"
+              }
+            ],
+            [
+              {
+                "text": "【关键难点】",
+                "style": "strong"
+              },
+              {
+                "text": "这题不是固定沿一条斜线走，而是"
+              },
+              {
+                "text": "方向发生变化",
+                "style": "underline-wavy"
+              },
+              {
+                "text": "：先右上，再右下。"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "tuxing-c1-p5-q03-s3",
+          "insertAfterLine": 0,
+          "layout": "media-right",
+          "mediaVerticalAlign": "center",
+          "title": [
+            {
+              "text": "带入问号，再用大区域兜底"
+            }
+          ],
+          "embeddedMedia": {
+            "src": "assets/3db0e1ed10b128e58fdb4e51bb5c3e5809b815e5bad5eb06ff28ecff91740414.png",
+            "alt": "例10用大区域辅助判断选项B",
+            "maxWidth": "16.5rem"
+          },
+          "lines": [
+            [
+              {
+                "text": "【带入问号】",
+                "style": "strong"
+              },
+              {
+                "text": "把“右上一步，再右下一步”的节奏带到问号处，第一排下一步落到对应右下位置；选项中"
+              },
+              {
+                "text": "B",
+                "style": "concept-green",
+                "disableHintLink": true
+              },
+              {
+                "text": "最吻合。"
+              }
+            ],
+            [
+              {
+                "text": "【灰球多时】",
+                "style": "strong"
+              },
+              {
+                "text": "不要逐个硬追，换成看大区域：第二排盯"
+              },
+              {
+                "text": "C 形区域",
+                "style": "concept-cyan"
+              },
+              {
+                "text": "，第三排盯"
+              },
+              {
+                "text": "独立菱形",
+                "style": "concept-green"
+              },
+              {
+                "text": "，能更快排除不像的选项。"
+              }
+            ],
+            [
+              {
+                "text": "【结论】",
+                "style": "strong"
+              },
+              {
+                "text": "选 "
+              },
+              {
+                "text": "B",
+                "style": "concept-green",
+                "disableHintLink": true
+              },
+              {
+                "text": "。"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "tuxing-c1-p5-q03-s4",
+          "insertAfterLine": 0,
+          "layout": "media-right",
+          "mediaVerticalAlign": "center",
+          "title": [
+            {
+              "text": "删成两组图时，直接找大区域"
+            }
+          ],
+          "embeddedMedia": {
+            "src": "assets/3846c9d5da5f6654487f7038014cee9bf237aded6599f71dbc0d19a29e9b47b4.png",
+            "alt": "例10删成两组图后用大区域判断答案B",
+            "maxWidth": "22rem"
+          },
+          "lines": [
+            [
+              {
+                "text": "第一排被删掉后，灰球变多，不能再靠少量个数直接定方向；这时换成看"
+              },
+              {
+                "text": "大区域",
+                "style": "concept-amber"
+              },
+              {
+                "text": "。橙色 C 形区域沿蜂窝移动，问号处对应 B。"
+              }
+            ]
+          ]
+        }
+      ],
+      "title": "例10 蜂窝类：斜着运动、方向变化 · 讲义印11/笔记P6",
+      "answerVerified": true,
+      "answerSource": "shanganla",
+      "answerNote": "上岸啦图推命题思维（2027）· tuxingtuili2027-c1-p5 · 页面答案 B"
+    },
+    {
+      "id": "tuxing-c1-p5-b-line-motion",
+      "type": "key-point",
+      "title": "非宫格类：线条运动为什么要隐藏外框",
+      "titleVariant": "section",
+      "showBullet": false,
+      "sections": [
+        {
+          "points": [],
+          "embeddedTable": {
+            "columns": [
+              "过程图",
+              "判断要点"
+            ],
+            "rows": [
+              [
+                {
+                  "content": [
+                    {
+                      "text": "",
+                      "media": {
+                        "src": "assets/08964d0b417961ec9ec7bceb8227903a480028dd6bb1dd014d288c08c5943da7.png",
+                        "alt": "线条运动为什么隐藏外框",
+                        "maxWidth": "23rem"
+                      }
+                    }
+                  ],
+                  "imageMaxWidth": "23rem"
+                },
+                {
+                  "content": [
+                    {
+                      "text": "【为什么隐藏外框】",
+                      "style": "strong"
+                    },
+                    {
+                      "text": "线段在正方形外框上移动时，彩色示意能看出来；但考试通常是"
+                    },
+                    {
+                      "text": "黑白印刷",
+                      "style": "concept-cyan"
+                    },
+                    {
+                      "text": "，线段和外框会压成同一条黑线。"
+                    },
+                    {
+                      "text": "所以题面会把外框删掉，只留下线段运动。",
+                      "style": "underline-wavy"
+                    }
+                  ]
+                }
+              ]
+            ],
+            "columnWidths": [
+              "54%",
+              "46%"
+            ],
+            "centerColumns": [
+              0
+            ],
+            "imageMaxWidth": "23rem"
           }
         }
       ]
     },
     {
-      "id": "tuxing-c1-p5-q04",
       "type": "example-reveal",
-      "source": "【2025浙江事业】",
-      "sourceBadgeVariant": "heading",
-      "title": "例11 隐藏外框 · 讲义印12/笔记P7",
       "isRealQuestion": true,
       "wrongNotebookEligible": false,
-      "questionId": 11,
-      "stem": "从所给的四个选项中，选择最合适的一个填入问号处，使之呈现一定的规律性。",
+      "sourceBadgeVariant": "heading",
+      "showAnalysisToggle": true,
+      "id": "tuxing-c1-p5-q04",
+      "source": "【2025浙江事业】",
+      "stem": [
+        {
+          "text": "从所给的四个选项中，选择最合适的一个填入问号处，使之呈现一定的规律性。"
+        }
+      ],
       "stemMedia": {
-        "src": "assets/dda401b5f084c3cd7ca55a871abe40cf73b452affb6818c54fb29011875a8545.png",
-        "alt": "例11 隐藏外框 · 讲义印12/笔记P7 题干图",
-        "maxWidth": "44rem"
+        "src": "assets/7ac7bfee82f142e7d3ad96097158a5cc488303b708855d421f3ac05606226ab4.png",
+        "alt": "例11题图：隐藏线条",
+        "maxWidth": "34rem"
       },
       "options": [
         {
           "key": "A",
           "text": [],
           "media": {
-            "src": "assets/6663f46a68b64bf9285166228dd0b332126818c15a38b3952e56d68fd24376cc.png",
-            "alt": "例11 隐藏外框 · 讲义印12/笔记P7 选项 A",
-            "maxWidth": "8.5rem"
+            "src": "assets/2823857916cacb6b5d42b936ebd2f5e5e1e44590ef927a487e1e969c762f3034.png",
+            "alt": "例11选项A",
+            "maxWidth": "5.8rem"
           }
         },
         {
           "key": "B",
           "text": [],
           "media": {
-            "src": "assets/685d868bd154c1aeddd97ffdb6b51722b89a410fc22540593f5f4145b1db2c28.png",
-            "alt": "例11 隐藏外框 · 讲义印12/笔记P7 选项 B",
-            "maxWidth": "8.5rem"
+            "src": "assets/3d7906d21617d2035a7c65ac24fe6b2ad1e9c8bda87dcdf6baf9529905f75a3c.png",
+            "alt": "例11选项B",
+            "maxWidth": "5.8rem"
           }
         },
         {
           "key": "C",
           "text": [],
           "media": {
-            "src": "assets/dcfd7574e89648407c4e7ef3e54b328d1cfaa1811dad1c5b26e537027caa07af.png",
-            "alt": "例11 隐藏外框 · 讲义印12/笔记P7 选项 C",
-            "maxWidth": "8.5rem"
+            "src": "assets/ade2a4bb6df05c26181a0f77f51957b17a3f4f497f2cc043c053cc910ef2ed49.png",
+            "alt": "例11选项C",
+            "maxWidth": "5.8rem"
           }
         },
         {
           "key": "D",
           "text": [],
           "media": {
-            "src": "assets/148f7ff3b41c2b4c66d6bc9ed3a68f45555140cf0c569122360eba34eb362e70.png",
-            "alt": "例11 隐藏外框 · 讲义印12/笔记P7 选项 D",
-            "maxWidth": "8.5rem"
+            "src": "assets/ed1eef5accc83a354ba1a1d96e62d0f35a2f22d6d6c6b0ebb1a132095d28506b.png",
+            "alt": "例11选项D",
+            "maxWidth": "5.8rem"
           }
         }
       ],
@@ -622,125 +1643,334 @@
       "analysis": [
         [
           {
-            "text": "【识别入口】",
+            "text": "【先定考点】",
             "style": "strong"
           },
           {
-            "text": "图形不是标准宫格，线条位置在变，先找隐藏外框。"
+            "text": "题干每幅图内部都是 5 条线，选项也保持数量相等，所以先往"
+          },
+          {
+            "text": "位置规律",
+            "style": "concept-blue"
+          },
+          {
+            "text": "想。"
           }
         ],
         [
           {
-            "text": "【规律】",
+            "text": "【为什么没有外框】",
             "style": "strong"
           },
           {
-            "text": "把外圈连起来看成一个隐藏的九宫格；特殊线条（最长/唯一）沿外框移动。"
+            "text": "本题考线段在隐藏外框上的运动。外框若画出来，会和线段重合，题目就看不清，所以只能把外框拿掉。"
           }
         ],
         [
           {
-            "text": "【推演】",
+            "text": "【内圈怎么动】",
             "style": "strong"
           },
           {
-            "text": "第 5 幅特殊线条在右上角，下一步应沿外框向下折。"
+            "text": "内部线段整体按"
+          },
+          {
+            "text": "逆时针 2 步",
+            "style": "concept-orange"
+          },
+          {
+            "text": "移动。问号处如果看“头”不好数，就换成看"
+          },
+          {
+            "text": "尾巴少两根",
+            "style": "concept-green"
+          },
+          {
+            "text": "，思路更清楚。"
           }
         ],
         [
           {
-            "text": "【对照选项】",
+            "text": "【外圈复核】",
             "style": "strong"
           },
           {
-            "text": "A 的特殊线条位置与开口方向吻合；B、C、D 的外框或开口不对。"
+            "text": "外圈同样可以看尾巴：每次顺时针少 1 条，能和 A 项对应。"
           }
         ],
         [
           {
-            "text": "【答案】",
+            "text": "【结论】",
             "style": "strong"
           },
           {
-            "text": "选 "
+            "text": "不要纠结最复杂的头部形状，"
+          },
+          {
+            "text": "看尾巴少几根",
+            "style": "underline-wavy"
+          },
+          {
+            "text": "更快。答案选 "
           },
           {
             "text": "A",
-            "style": "highlight-green"
+            "style": "concept-green",
+            "disableHintLink": true
           },
           {
             "text": "。"
           }
         ]
       ],
-      "answerVerified": true,
-      "answerSource": "answer-key",
-      "answerNote": "讲义参考答案 印104–105：第一节 位置规律与相邻比较 平移",
-      "showAnalysisToggle": true,
-      "defaultShowAnalysis": false,
       "analysisSupplements": [
         {
           "id": "tuxing-c1-p5-q04-s1",
-          "insertAfterLine": 0,
-          "layout": "float-right",
+          "insertAfterLine": 2,
+          "title": [
+            {
+              "text": "过程图：内部逆时针 2 步，看尾巴更清楚"
+            }
+          ],
           "embeddedMedia": {
-            "src": "assets/9d86bd9edecfb662cec9db3ddebace0b360c2fe9922bf4fc545a6eed5d1f5772.png",
-            "alt": "例11 隐藏外框 · 讲义印12/笔记P7 解析图",
-            "maxWidth": "30rem"
+            "src": "assets/bf053d0bf869c4d4726ca5d944466a4467d3ab70671eec18f32da0945eefa891.png",
+            "alt": "例11隐藏线条按尾巴判断的过程图",
+            "maxWidth": "34rem"
+          },
+          "lines": [
+            [
+              {
+                "text": "这一步对应例11：不是在找特殊斜线，而是在看隐藏外框上的"
+              },
+              {
+                "text": "线条整体移动",
+                "style": "concept-blue"
+              },
+              {
+                "text": "。"
+              }
+            ],
+            [
+              {
+                "text": "头部不好判断时，就换成看"
+              },
+              {
+                "text": "尾巴少两根",
+                "style": "concept-green"
+              },
+              {
+                "text": "，能更快落到 A。"
+              }
+            ]
+          ]
+        }
+      ],
+      "title": "例11 隐藏外框 · 讲义印12/笔记P7",
+      "answerVerified": true,
+      "answerSource": "shanganla",
+      "answerNote": "上岸啦图推命题思维（2027）· tuxingtuili2027-c1-p5 · 页面答案 A"
+    },
+    {
+      "id": "tuxing-c1-p5-b-line-motion-patterns",
+      "type": "key-point",
+      "title": "线条运动升级：先找特殊线条，再补隐藏外框",
+      "titleVariant": "section",
+      "showBullet": false,
+      "sections": [
+        {
+          "points": [],
+          "embeddedTable": {
+            "columns": [
+              "图示",
+              "说明"
+            ],
+            "rows": [
+              [
+                {
+                  "content": [
+                    {
+                      "text": "",
+                      "media": {
+                        "src": "assets/7c18b7605f4dbcfe13f958063679f41a37c3f7af6b502f033afb6ab69f3259bb.png",
+                        "alt": "特殊线条与隐藏模型",
+                        "maxWidth": "23rem"
+                      }
+                    }
+                  ],
+                  "imageMaxWidth": "23rem"
+                },
+                {
+                  "content": [
+                    {
+                      "text": "【怎么看】",
+                      "style": "strong"
+                    },
+                    {
+                      "text": "线条一多，先找"
+                    },
+                    {
+                      "text": "特殊线条",
+                      "style": "concept-green"
+                    },
+                    {
+                      "text": "，比如虚线、斜线、唯一线、孤零零的线；再用"
+                    },
+                    {
+                      "text": "就近原则",
+                      "style": "concept-orange"
+                    },
+                    {
+                      "text": "判断它下一步落在哪里。"
+                    }
+                  ]
+                }
+              ],
+              [
+                {
+                  "content": [
+                    {
+                      "text": "",
+                      "media": {
+                        "src": "assets/a042a29dca5725655b7018024c61942264e4eb38556a76b95699beacb213f0bd.png",
+                        "alt": "少边数高频原型",
+                        "maxWidth": "18rem"
+                      }
+                    }
+                  ],
+                  "imageMaxWidth": "18rem"
+                },
+                {
+                  "content": [
+                    {
+                      "text": "【少边数原型】",
+                      "style": "strong"
+                    },
+                    {
+                      "text": "隐藏外框最常藏在"
+                    },
+                    {
+                      "text": "三角形、正方形、菱形",
+                      "style": "concept-purple"
+                    },
+                    {
+                      "text": "里。边少、轨迹好补，题目通常不会额外给提示；下一题的特殊斜线就要往"
+                    },
+                    {
+                      "text": "隐藏菱形",
+                      "style": "concept-purple"
+                    },
+                    {
+                      "text": "上想。"
+                    }
+                  ]
+                }
+              ],
+              [
+                {
+                  "content": [
+                    {
+                      "text": "",
+                      "media": {
+                        "src": "assets/5d88cdd9af3ec314e7c1034fa106c9651320a6e2281c1519cb7f88e0355569c8.png",
+                        "alt": "多边数给提示",
+                        "maxWidth": "18rem"
+                      }
+                    }
+                  ],
+                  "imageMaxWidth": "18rem"
+                },
+                {
+                  "content": [
+                    {
+                      "text": "【多边数提示】",
+                      "style": "strong"
+                    },
+                    {
+                      "text": "如果真考六边形这类多边数外框，直接隐藏会太难，题面一般会给"
+                    },
+                    {
+                      "text": "点或标记",
+                      "style": "concept-cyan"
+                    },
+                    {
+                      "text": "帮你认外形。先借提示认外框，再用"
+                    },
+                    {
+                      "text": "就近原则",
+                      "style": "concept-orange"
+                    },
+                    {
+                      "text": "看线怎么动。"
+                    }
+                  ]
+                }
+              ]
+            ],
+            "columnWidths": [
+              "46%",
+              "54%"
+            ],
+            "centerColumns": [
+              0
+            ],
+            "imageMaxWidth": "18rem"
           }
         }
       ]
     },
     {
-      "id": "tuxing-c1-p5-q05",
       "type": "example-reveal",
-      "source": "【2020联考事业】",
-      "sourceBadgeVariant": "heading",
-      "title": "例12 隐藏外框：特殊线条 · 讲义印12/笔记P8",
       "isRealQuestion": true,
       "wrongNotebookEligible": false,
-      "questionId": 12,
-      "stem": "从所给的四个选项中，选择最合适的一个填入问号处，使之呈现一定的规律性。",
+      "sourceBadgeVariant": "heading",
+      "showAnalysisToggle": true,
+      "id": "tuxing-c1-p5-q05",
+      "source": "【2020联考事业】",
+      "stem": [
+        {
+          "text": "从所给的四个选项中，选择最合适的一个填入问号处，使之呈现一定的规律性。"
+        }
+      ],
       "stemMedia": {
-        "src": "assets/edbf3e7fecc950427d6e8d92897463cbb77a23afb1e866e64dea4344317d9a3c.png",
-        "alt": "例12 隐藏外框：特殊线条 · 讲义印12/笔记P8 题干图",
-        "maxWidth": "44rem"
+        "src": "assets/eb7218bd5923f666ec50e7b7d5685a60ef958225fdaa57e6eab9f562d98ac5ea.png",
+        "alt": "例12题图：隐藏外框特殊线条",
+        "maxWidth": "34rem"
       },
       "options": [
         {
           "key": "A",
           "text": [],
           "media": {
-            "src": "assets/ec62507138d15a264e43664a597de1aba114a6792ae19fbbdeb4284e057a1f19.png",
-            "alt": "例12 隐藏外框：特殊线条 · 讲义印12/笔记P8 选项 A",
-            "maxWidth": "8.5rem"
+            "src": "assets/545b82f35922f00fb3cb3e3c5f5a6cf441d35e5703f558313d0160d7e093c6ad.png",
+            "alt": "例12选项A",
+            "maxWidth": "5.4rem"
           }
         },
         {
           "key": "B",
           "text": [],
           "media": {
-            "src": "assets/6bb65e7d07eb038f41af18feae4d575fea57f790c3806af0d17bb4788658344e.png",
-            "alt": "例12 隐藏外框：特殊线条 · 讲义印12/笔记P8 选项 B",
-            "maxWidth": "8.5rem"
+            "src": "assets/0259290aa792bfc6bae4489a93af3f868a5a214258dab041f5a4431451b289f8.png",
+            "alt": "例12选项B",
+            "maxWidth": "5.4rem"
           }
         },
         {
           "key": "C",
           "text": [],
           "media": {
-            "src": "assets/1dc61c5e6001cbd5d489cba90bb7e7c2314229e5d9452f05a27538f107afa84f.png",
-            "alt": "例12 隐藏外框：特殊线条 · 讲义印12/笔记P8 选项 C",
-            "maxWidth": "8.5rem"
+            "src": "assets/7885a0e169dd241577508445b8ca454d00c5f0571d4802fcf33155d3b45058b7.png",
+            "alt": "例12选项C",
+            "maxWidth": "5.4rem"
           }
         },
         {
           "key": "D",
           "text": [],
           "media": {
-            "src": "assets/ba642ca5c07dcdf98e218fa44307bdc19f1d9a5a1ac1ee493d697587ebc33acc.png",
-            "alt": "例12 隐藏外框：特殊线条 · 讲义印12/笔记P8 选项 D",
-            "maxWidth": "8.5rem"
+            "src": "assets/e753459af90f8ebdfa9320dda4e09251b45ddc6532f03a32869dce6562a9c7a2.png",
+            "alt": "例12选项D",
+            "maxWidth": "5.4rem"
           }
         }
       ],
@@ -748,103 +1978,888 @@
       "analysis": [
         [
           {
-            "text": "【识别入口】",
+            "text": "【先定考点】",
             "style": "strong"
           },
           {
-            "text": "图形由多条短线组成，没有明显宫格，走“隐藏外框+特殊线条”。"
+            "text": "每幅图都是 5 条线，数量相等，先定位到"
+          },
+          {
+            "text": "位置规律",
+            "style": "concept-blue"
+          },
+          {
+            "text": "里的隐藏外框线条运动。"
           }
         ],
         [
           {
-            "text": "【规律】",
+            "text": "【先选线】",
             "style": "strong"
           },
           {
-            "text": "先找最长/唯一的线作为定位线，再看其余短线相对它的位置变化。"
+            "text": "线条多时不要平均用力，优先选"
+          },
+          {
+            "text": "红色斜线",
+            "style": "concept-red"
+          },
+          {
+            "text": "，因为多数线横平竖直，斜线更特殊、更好跟。"
           }
         ],
         [
           {
-            "text": "【推演】",
+            "text": "【结论】",
             "style": "strong"
           },
           {
-            "text": "第 5 幅定位线在左上，其余线条依次向右下排；缺项应保持同样的相对顺序。"
-          }
-        ],
-        [
-          {
-            "text": "【对照选项】",
-            "style": "strong"
-          },
-          {
-            "text": "A 的定位线与短线顺序一致；B、C、D 都有一条线方向反了。"
-          }
-        ],
-        [
-          {
-            "text": "【答案】",
-            "style": "strong"
-          },
-          {
-            "text": "选 "
+            "text": "答案选 "
           },
           {
             "text": "A",
-            "style": "highlight-green"
+            "style": "concept-green",
+            "disableHintLink": true
           },
           {
             "text": "。"
           }
         ]
       ],
-      "answerVerified": true,
-      "answerSource": "answer-key",
-      "answerNote": "讲义参考答案 印104–105：第一节 位置规律与相邻比较 平移",
-      "showAnalysisToggle": true,
-      "defaultShowAnalysis": false
-    },
-    {
-      "id": "tuxing-c1-p5-b10",
-      "type": "tip",
-      "variant": "summary",
-      "title": "本页总结",
-      "content": [
-        [
-          {
-            "text": "25 宫格与 16 宫格底层逻辑一样：先内外分开，再常规平移。"
-          }
-        ],
-        [
-          {
-            "text": "蜂窝按圈数，不按行列数；注意斜线方向和边界折返。"
-          }
-        ],
-        [
-          {
-            "text": "非宫格先找隐藏外框，再找特殊线条（唯一/最长）。"
-          }
-        ]
-      ]
-    },
-    {
-      "id": "tuxing-c1-p5-b11",
-      "type": "cta-panel",
-      "title": "下一讲",
-      "content": [
-        [
-          {
-            "text": "下一讲进入旋转与翻转：方向、角度、箭头法/时针法，以及“左右翻转只变左右、上下翻转只变上下”的区分。"
-          }
-        ]
-      ],
-      "actions": [
+      "analysisSupplements": [
         {
-          "label": "进入 1.6 旋转翻转",
-          "targetPageId": "tuxing-c1-p6"
+          "id": "tuxing-c1-p5-q05-s1",
+          "insertAfterLine": 1,
+          "layout": "media-right",
+          "mediaVerticalAlign": "center",
+          "lines": [
+            [
+              {
+                "text": "【就近判断】",
+                "style": "strong"
+              },
+              {
+                "text": "红色斜线每次按"
+              },
+              {
+                "text": "就近原则",
+                "style": "concept-orange"
+              },
+              {
+                "text": "移动，连起来就是一个隐藏的"
+              },
+              {
+                "text": "菱形轨迹",
+                "style": "concept-purple"
+              },
+              {
+                "text": "。问号处回到第二个位置，对应 A。"
+              }
+            ],
+            [
+              {
+                "text": "【为什么要熟悉模型】",
+                "style": "strong"
+              },
+              {
+                "text": "前面已经知道三角形、正方形、菱形最常被隐藏。看到特殊斜线时，优先补出"
+              },
+              {
+                "text": "菱形轨迹",
+                "style": "concept-purple"
+              },
+              {
+                "text": "，比平均分析每条线更快。"
+              }
+            ]
+          ],
+          "embeddedMedia": {
+            "src": "assets/ce543da074f3d65160c12bc9bf2def8afb887e363d70e97dd32be1aa113b15c5.png",
+            "alt": "例12红色斜线按隐藏菱形移动",
+            "maxWidth": "20rem"
+          }
+        },
+        {
+          "id": "tuxing-c1-p5-q05-s2",
+          "insertAfterLine": 1,
+          "layout": "media-right",
+          "mediaVerticalAlign": "center",
+          "lines": [
+            [
+              {
+                "text": "【如果选到别的线】",
+                "style": "strong"
+              },
+              {
+                "text": "也能做，但可能只能排到 A、B，还要再比较其他线。为了减少反复，优先找"
+              },
+              {
+                "text": "最好看、最特殊的线",
+                "style": "underline-wavy"
+              },
+              {
+                "text": "。"
+              }
+            ]
+          ],
+          "embeddedMedia": {
+            "src": "assets/16bd6a938c393875157ee300dded8bf6b92e8a1cc88ee0d352b7a12d2d790d0a.png",
+            "alt": "例12多条线对比说明为什么优先找特殊线",
+            "maxWidth": "20rem"
+          }
+        }
+      ],
+      "title": "例12 隐藏外框：特殊线条 · 讲义印12/笔记P8",
+      "answerVerified": true,
+      "answerSource": "shanganla",
+      "answerNote": "上岸啦图推命题思维（2027）· tuxingtuili2027-c1-p5 · 页面答案 A"
+    },
+    {
+      "id": "tuxing-c1-p5-b-position-summary",
+      "type": "key-point",
+      "title": "位置规律小结：先抓主线，再补隐藏考法",
+      "titleVariant": "section",
+      "showBullet": false,
+      "sections": [
+        {
+          "points": [
+            {
+              "label": "背诵顺序",
+              "content": [
+                {
+                  "text": "位置规律先抓"
+                },
+                {
+                  "text": "宫格类主线",
+                  "style": "concept-orange"
+                },
+                {
+                  "text": "：16 宫格、25 宫格、蜂窝都先看内外，再看常规移动。线条运动是隐藏外框的低频补充；非常规平移不要单独另背，它属于 16 宫格里“内部无规律”后的拔高变化。"
+                }
+              ]
+            },
+            {
+              "label": "宫格类主线",
+              "content": [
+                {
+                  "text": "16 宫格最高频，先看内部是否有规律；内部有规律看内外分开，内部无规律再看"
+                },
+                {
+                  "text": "常规平移",
+                  "style": "concept-blue"
+                },
+                {
+                  "text": "；出现明显分割时，再补"
+                },
+                {
+                  "text": "非常规平移",
+                  "style": "concept-green"
+                },
+                {
+                  "text": "。25 宫格和蜂窝底层一致，但更容易把斜向、方向变化、大区域、数个数这些方法考出来。"
+                }
+              ]
+            },
+            {
+              "label": "低频补充",
+              "content": [
+                {
+                  "text": "本节的非宫格重点是"
+                },
+                {
+                  "text": "隐藏外框",
+                  "style": "concept-green"
+                },
+                {
+                  "text": "：线段在外框上运动时，黑白印刷容易重合，所以题面把外框拿掉。方法仍是"
+                },
+                {
+                  "text": "找特殊线条",
+                  "style": "concept-green"
+                },
+                {
+                  "text": "和"
+                },
+                {
+                  "text": "就近原则",
+                  "style": "concept-orange"
+                },
+                {
+                  "text": "。16 宫格的非常规平移重点看：格盘被拆成两块，两块分别按不同运动方式变化。"
+                }
+              ]
+            },
+            {
+              "label": "后续切换",
+              "content": [
+                {
+                  "text": "平移之外还要接旋转 / 翻转；如果位置规律做不通，尤其看到有图案不动，就切到"
+                },
+                {
+                  "text": "相邻比较",
+                  "style": "concept-rose"
+                },
+                {
+                  "text": "，先看不动部分，再看动的部分。"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "points": [],
+          "embeddedTable": {
+            "columns": [
+              "例图",
+              "对应分支",
+              "说明"
+            ],
+            "rows": [
+              [
+                {
+                  "content": [
+                    {
+                      "text": "",
+                      "media": {
+                        "src": "assets/b6340c3c92954b5058332cf7e681492f2db217a4ada570f7554a5a46797e62d4.png",
+                        "alt": "16宫格内部相等图例",
+                        "maxWidth": "16rem"
+                      }
+                    }
+                  ],
+                  "imageMaxWidth": "16rem"
+                },
+                {
+                  "content": [
+                    {
+                      "text": "16 宫格",
+                      "style": "concept-cyan"
+                    },
+                    {
+                      "text": "："
+                    },
+                    {
+                      "text": "内部相等",
+                      "style": "concept-blue"
+                    }
+                  ]
+                },
+                {
+                  "content": [
+                    {
+                      "text": "内部对象稳定，优先看 "
+                    },
+                    {
+                      "text": "内外分开",
+                      "style": "concept-blue"
+                    },
+                    {
+                      "text": "。这是一条最核心的高频主线，不要被外圈变化带跑。"
+                    }
+                  ]
+                }
+              ],
+              [
+                {
+                  "content": [
+                    {
+                      "text": "",
+                      "media": {
+                        "src": "assets/ea5ed5558a9dc29e2a95079826324a447950647e779f18a0bd304290dcf1ae8d.png",
+                        "alt": "16宫格内部交点图例",
+                        "maxWidth": "16rem"
+                      }
+                    }
+                  ],
+                  "imageMaxWidth": "16rem"
+                },
+                {
+                  "content": [
+                    {
+                      "text": "16 宫格",
+                      "style": "concept-cyan"
+                    },
+                    {
+                      "text": "："
+                    },
+                    {
+                      "text": "内部交点",
+                      "style": "concept-purple"
+                    }
+                  ]
+                },
+                {
+                  "content": [
+                    {
+                      "text": "对象从小黑块换成 "
+                    },
+                    {
+                      "text": "交点",
+                      "style": "concept-purple"
+                    },
+                    {
+                      "text": "，本质仍是内部有规律；先判断内部，再看内外分开。"
+                    }
+                  ]
+                }
+              ],
+              [
+                {
+                  "content": [
+                    {
+                      "text": "",
+                      "media": {
+                        "src": "assets/bc16bfc58e0647c42928f8e69719dafc200ea685ee6732e5dcee6bd136fa9cd2.png",
+                        "alt": "16宫格内部递增图例",
+                        "maxWidth": "16rem"
+                      }
+                    }
+                  ],
+                  "imageMaxWidth": "16rem"
+                },
+                {
+                  "content": [
+                    {
+                      "text": "16 宫格",
+                      "style": "concept-cyan"
+                    },
+                    {
+                      "text": "："
+                    },
+                    {
+                      "text": "内部递增",
+                      "style": "concept-teal"
+                    }
+                  ]
+                },
+                {
+                  "content": [
+                    {
+                      "text": "内部不一定只考相等；只要变化有节奏，也可以归到 "
+                    },
+                    {
+                      "text": "内部有规律",
+                      "style": "concept-blue"
+                    },
+                    {
+                      "text": "，再用内外分开。"
+                    }
+                  ]
+                }
+              ],
+              [
+                {
+                  "content": [
+                    {
+                      "text": "",
+                      "media": {
+                        "src": "assets/7de5941e34cc1de228d5486ec2f17b3d6d748b069a792377206c5ee6f41c9a8b.png",
+                        "alt": "16宫格常规平移图例",
+                        "maxWidth": "16rem"
+                      }
+                    }
+                  ],
+                  "imageMaxWidth": "16rem"
+                },
+                {
+                  "content": [
+                    {
+                      "text": "内部无规律",
+                      "style": "concept-orange"
+                    },
+                    {
+                      "text": "："
+                    },
+                    {
+                      "text": "常规平移",
+                      "style": "concept-orange"
+                    }
+                  ]
+                },
+                {
+                  "content": [
+                    {
+                      "text": "内部规律不成立时，再看横向、纵向、斜向等常规移动。"
+                    },
+                    {
+                      "text": "先看方向和步数",
+                      "style": "underline-wavy"
+                    },
+                    {
+                      "text": "。"
+                    }
+                  ]
+                }
+              ],
+              [
+                {
+                  "content": [
+                    {
+                      "text": "",
+                      "media": {
+                        "src": "assets/1e375a1115d5fc4f0ede8451cf151fafa85c368684036ca675e831c23e6559b8.jpg",
+                        "alt": "25宫格斜向运动例题",
+                        "maxWidth": "18rem"
+                      }
+                    }
+                  ],
+                  "imageMaxWidth": "18rem"
+                },
+                {
+                  "content": [
+                    {
+                      "text": "25 宫格",
+                      "style": "concept-amber"
+                    },
+                    {
+                      "text": "："
+                    },
+                    {
+                      "text": "斜向 / 大区域",
+                      "style": "concept-orange"
+                    }
+                  ]
+                },
+                {
+                  "content": [
+                    {
+                      "text": "25 宫格底层仍接 16 宫格，但空间更大；黑块多时，优先用 "
+                    },
+                    {
+                      "text": "大区域",
+                      "style": "concept-amber"
+                    },
+                    {
+                      "text": " 和边缘位置定方向。"
+                    }
+                  ]
+                }
+              ],
+              [
+                {
+                  "content": [
+                    {
+                      "text": "",
+                      "media": {
+                        "src": "assets/215a55174c4420593ecb65d154cc7d4d7ef68b1f4e6d65b72411349dcb09b92c.png",
+                        "alt": "蜂窝方向变化例题",
+                        "maxWidth": "12rem"
+                      }
+                    }
+                  ],
+                  "imageMaxWidth": "12rem"
+                },
+                {
+                  "content": [
+                    {
+                      "text": "蜂窝",
+                      "style": "concept-purple"
+                    },
+                    {
+                      "text": "："
+                    },
+                    {
+                      "text": "方向变化",
+                      "style": "concept-rose"
+                    }
+                  ]
+                },
+                {
+                  "content": [
+                    {
+                      "text": "蜂窝更适合考内外和斜向。若相邻图提示方向切换，要留心 "
+                    },
+                    {
+                      "text": "右上 / 右下变化",
+                      "style": "concept-rose"
+                    },
+                    {
+                      "text": "，不要只按一条斜线走到底。"
+                    }
+                  ]
+                }
+              ],
+              [
+                {
+                  "content": [
+                    {
+                      "text": "",
+                      "media": {
+                        "src": "assets/7ac7bfee82f142e7d3ad96097158a5cc488303b708855d421f3ac05606226ab4.png",
+                        "alt": "隐藏内外线条的非宫格题",
+                        "maxWidth": "18rem"
+                      }
+                    }
+                  ],
+                  "imageMaxWidth": "18rem"
+                },
+                {
+                  "content": [
+                    {
+                      "text": "非宫格类",
+                      "style": "concept-green"
+                    },
+                    {
+                      "text": "："
+                    },
+                    {
+                      "text": "隐藏外框",
+                      "style": "concept-orange"
+                    }
+                  ]
+                },
+                {
+                  "content": [
+                    {
+                      "text": "外框被藏掉，常见在线条运动中。若放回外框，黑白试卷里线条会重叠成一团；"
+                    },
+                    {
+                      "text": "先找虚线、长线、唯一线等特殊线，再按就近原则看轨迹",
+                      "style": "underline-wavy"
+                    },
+                    {
+                      "text": "。"
+                    }
+                  ]
+                }
+              ],
+              [
+                {
+                  "content": [
+                    {
+                      "text": "",
+                      "media": {
+                        "src": "assets/6f06fc2766b3697d69f9e729851b65dac9524801e29be97fdbefb267cb225d3d.png",
+                        "alt": "16宫格拆分两部分图例",
+                        "maxWidth": "16rem"
+                      }
+                    }
+                  ],
+                  "imageMaxWidth": "16rem"
+                },
+                {
+                  "content": [
+                    {
+                      "text": "内部无规律",
+                      "style": "concept-orange"
+                    },
+                    {
+                      "text": "："
+                    },
+                    {
+                      "text": "非常规平移",
+                      "style": "concept-green"
+                    }
+                  ]
+                },
+                {
+                  "content": [
+                    {
+                      "text": "出现明显分割、大面积图案或唯一图案时，再考虑 "
+                    },
+                    {
+                      "text": "拆成两部分",
+                      "style": "concept-green"
+                    },
+                    {
+                      "text": "。这是低频补充，重点理解“两套运动方式”。"
+                    }
+                  ]
+                }
+              ]
+            ],
+            "columnWidths": [
+              "34%",
+              "20%",
+              "46%"
+            ],
+            "centerColumns": [
+              0,
+              1
+            ],
+            "imageMaxWidth": "18rem"
+          }
         }
       ]
+    },
+    {
+      "id": "tuxing-c1-p5-b-position-summary-map",
+      "type": "mind-map",
+      "title": "位置规律总结脑图",
+      "rootTitle": "位置规律",
+      "rootSubtitle": [
+        {
+          "text": "精简版先背宫格主线；完整版补齐隐藏外框和 16 宫格非常规平移"
+        }
+      ],
+      "rootTone": "orange",
+      "maxWidth": "72rem",
+      "modeToggle": {
+        "defaultMode": "compact",
+        "compactLabel": "精简版",
+        "fullLabel": "完整版"
+      },
+      "branches": [
+        {
+          "id": "tuxing-c1-p5-position-summary-grid-translation",
+          "title": "宫格类平移",
+          "badge": "主线",
+          "tone": "blue",
+          "subtitle": [
+            {
+              "text": "16 宫格最高频；25 宫格和蜂窝用来增加空间层级和方向变化"
+            }
+          ],
+          "children": [
+            {
+              "id": "tuxing-c1-p5-position-summary-16-grid",
+              "title": "16 宫格",
+              "subtitle": [
+                {
+                  "text": "先看内部是否有规律；这是当下最高频的判断动作"
+                }
+              ],
+              "tone": "cyan",
+              "children": [
+                {
+                  "id": "tuxing-c1-p5-position-summary-16-inner-regular",
+                  "title": "内部有规律",
+                  "subtitle": [
+                    {
+                      "text": "相等、交点相等、递增，都优先看内外分开"
+                    }
+                  ],
+                  "tone": "blue"
+                },
+                {
+                  "id": "tuxing-c1-p5-position-summary-16-inner-random",
+                  "title": "内部无规律",
+                  "subtitle": [
+                    {
+                      "text": "内部无法形成稳定数量或内外关系时，再看平移方式"
+                    }
+                  ],
+                  "tone": "orange",
+                  "children": [
+                    {
+                      "id": "tuxing-c1-p5-position-summary-16-inner-random-regular",
+                      "title": "常规平移",
+                      "subtitle": [
+                        {
+                          "text": "横向、纵向、斜向；看方向和步数"
+                        }
+                      ],
+                      "tone": "orange"
+                    },
+                    {
+                      "id": "tuxing-c1-p5-position-summary-16-inner-random-extra",
+                      "title": "非常规平移",
+                      "badge": "低频补充",
+                      "subtitle": [
+                        {
+                          "text": "16 宫格拆成两部分，分别考两套运动方式"
+                        }
+                      ],
+                      "tone": "green",
+                      "compactHidden": true
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "tuxing-c1-p5-position-summary-25-grid",
+              "title": "25 宫格",
+              "subtitle": [
+                {
+                  "text": "底层同 16 宫格；多一层后，更容易考斜向、整体运动、黑白交替或周期变化"
+                }
+              ],
+              "tone": "orange"
+            },
+            {
+              "id": "tuxing-c1-p5-position-summary-honeycomb",
+              "title": "蜂窝",
+              "subtitle": [
+                {
+                  "text": "重点看内外和斜向；尤其留心右上 / 右下这类方向变化"
+                }
+              ],
+              "tone": "purple"
+            },
+            {
+              "id": "tuxing-c1-p5-position-summary-grid-method",
+              "title": "方法选择",
+              "subtitle": [
+                {
+                  "text": "图案多看大区域；图案少数个数；方向变化要单独留心"
+                }
+              ],
+              "tone": "amber"
+            }
+          ]
+        },
+        {
+          "id": "tuxing-c1-p5-position-summary-nongrid-translation",
+          "title": "隐藏外框线条运动",
+          "badge": "低频",
+          "subtitle": [
+            {
+              "text": "线条在看不见的外框上运动，本质仍是位置规律"
+            }
+          ],
+          "tone": "green",
+          "compactHidden": true,
+          "children": [
+            {
+              "id": "tuxing-c1-p5-position-summary-hidden-why",
+              "title": "为什么隐藏",
+              "subtitle": [
+                {
+                  "text": "外框会和线段重合，题面只保留线条"
+                }
+              ],
+              "tone": "orange"
+            },
+            {
+              "id": "tuxing-c1-p5-position-summary-hidden-patterns",
+              "title": "高频原型",
+              "subtitle": [
+                {
+                  "text": "三角形、正方形、菱形；边数多时通常会给提示"
+                }
+              ],
+              "tone": "purple"
+            },
+            {
+              "id": "tuxing-c1-p5-position-summary-nongrid-method",
+              "title": "解题原则",
+              "subtitle": [
+                {
+                  "text": "找特殊线条 + 就近原则：先看虚线、长线、唯一线等好看的部分"
+                }
+              ],
+              "tone": "cyan"
+            }
+          ]
+        },
+        {
+          "id": "tuxing-c1-p5-position-summary-rotate-flip",
+          "title": "旋转 / 翻转",
+          "badge": "同属位置",
+          "tone": "purple",
+          "subtitle": [
+            {
+              "text": "平移之外的另一条位置主线，重点是选好特殊局部"
+            }
+          ],
+          "children": [
+            {
+              "id": "tuxing-c1-p5-position-summary-rotate-special",
+              "title": "找特殊",
+              "subtitle": [
+                {
+                  "text": "先找尖角、小点、方向一致的局部；一排清楚就先看一排"
+                }
+              ],
+              "tone": "amber"
+            },
+            {
+              "id": "tuxing-c1-p5-position-summary-rotate-tools",
+              "title": "箭头法 / 时针法",
+              "subtitle": [
+                {
+                  "text": "作图标准保持一致：起点、终点、方向都要统一"
+                }
+              ],
+              "tone": "blue"
+            },
+            {
+              "id": "tuxing-c1-p5-position-summary-rotate-group",
+              "title": "分组分类",
+              "subtitle": [
+                {
+                  "text": "旋转可归同组；翻转常相当于换面，需要单独分组"
+                }
+              ],
+              "tone": "cyan"
+            }
+          ]
+        },
+        {
+          "id": "tuxing-c1-p5-position-summary-adjacent",
+          "title": "相邻比较",
+          "badge": "切换点",
+          "tone": "rose",
+          "subtitle": [
+            {
+              "text": "位置规律做不通，尤其看到有图案不动，就切到相邻比较"
+            }
+          ],
+          "children": [
+            {
+              "id": "tuxing-c1-p5-position-summary-adjacent-signal",
+              "title": "定位信号",
+              "subtitle": [
+                {
+                  "text": "有图案不动，前后两幅会很像"
+                }
+              ],
+              "tone": "rose"
+            },
+            {
+              "id": "tuxing-c1-p5-position-summary-adjacent-action",
+              "title": "观察顺序",
+              "subtitle": [
+                {
+                  "text": "先看不动部分；不动不够，再看动的部分"
+                }
+              ],
+              "tone": "blue"
+            },
+            {
+              "id": "tuxing-c1-p5-position-summary-adjacent-limit",
+              "title": "题型限制",
+              "subtitle": [
+                {
+                  "text": "位置规律和相邻比较都不适合出分组分类"
+                }
+              ],
+              "tone": "slate"
+            }
+          ]
+        }
+      ],
+      "footerFlow": {
+        "title": "做题顺序",
+        "steps": [
+          {
+            "id": "tuxing-c1-p5-position-summary-flow-type",
+            "title": "判题型",
+            "tone": "blue"
+          },
+          {
+            "id": "tuxing-c1-p5-position-summary-flow-main",
+            "title": "先抓宫格主线",
+            "tone": "cyan"
+          },
+          {
+            "id": "tuxing-c1-p5-position-summary-flow-special",
+            "title": "大区域 / 数个数 / 找特殊",
+            "tone": "orange"
+          },
+          {
+            "id": "tuxing-c1-p5-position-summary-flow-low",
+            "title": "有余力补低频补充",
+            "tone": "green"
+          },
+          {
+            "id": "tuxing-c1-p5-position-summary-flow-adjacent",
+            "title": "做不通再切相邻比较",
+            "tone": "rose"
+          }
+        ]
+      }
     }
   ]
 }

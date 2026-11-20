@@ -2,18 +2,13 @@
   "id": "tuxing-c5-p1",
   "nodeId": "tuxing-tuxing-c5-p1",
   "title": "5.1 图形关系：相离、包含、相交",
-  "subtitle": "第五讲 · 5.1 图形关系（讲义印71–73；笔记P58–60）",
+  "subtitle": "先判相离/包含/相交；相交再分点、线、面。",
   "accessLevel": "free",
   "accessible": true,
   "intro": [
     [
       {
-        "text": "图形关系题先看“是不是几个简单图形拼在一起”。常见只有三类：相离、包含、相交；命题者偏爱极端简单或极端复杂的构图。"
-      }
-    ],
-    [
-      {
-        "text": "相离看两个图形之间的距离；包含看谁在谁里面；相交再分相交于点、相交于线、相交于面。"
+        "text": "本页用 5 道例题建立图形关系入口：先看两个图形有没有公共部分，再按点/线/面细分。"
       }
     ]
   ],
@@ -32,28 +27,52 @@
       },
       {
         "id": "tuxing-c5-p1-nav-3",
+        "label": "图形关系速查",
+        "targetBlockId": "tuxing-c5-p1-b4"
+      },
+      {
+        "id": "tuxing-c5-p1-nav-4",
+        "label": "做题顺序",
+        "targetBlockId": "tuxing-c5-p1-b5"
+      },
+      {
+        "id": "tuxing-c5-p1-nav-5",
         "label": "例1",
         "targetBlockId": "tuxing-c5-p1-q01"
       },
       {
-        "id": "tuxing-c5-p1-nav-4",
+        "id": "tuxing-c5-p1-nav-6",
+        "label": "例2",
+        "targetBlockId": "tuxing-c5-p1-q02"
+      },
+      {
+        "id": "tuxing-c5-p1-nav-7",
+        "label": "例3",
+        "targetBlockId": "tuxing-c5-p1-q03"
+      },
+      {
+        "id": "tuxing-c5-p1-nav-8",
         "label": "例4",
         "targetBlockId": "tuxing-c5-p1-q04"
       },
       {
-        "id": "tuxing-c5-p1-nav-5",
-        "label": "本页总结",
-        "targetBlockId": "tuxing-c5-p1-b9"
+        "id": "tuxing-c5-p1-nav-9",
+        "label": "例5",
+        "targetBlockId": "tuxing-c5-p1-q05"
+      },
+      {
+        "id": "tuxing-c5-p1-nav-10",
+        "label": "本页方法脑图",
+        "targetBlockId": "tuxing-c5-p1-mindmap"
+      },
+      {
+        "id": "tuxing-c5-p1-nav-11",
+        "label": "图形关系检查清单",
+        "targetBlockId": "tuxing-c5-p1-checklist"
       }
     ]
   },
   "blocks": [
-    {
-      "id": "tuxing-c5-p1-b1",
-      "type": "section-heading",
-      "title": "一、先分类：相离、包含、相交",
-      "subtitle": "有多个简单图形时，优先看图形间关系"
-    },
     {
       "id": "tuxing-c5-p1-b2",
       "type": "key-point",
@@ -104,7 +123,9 @@
             }
           ]
         }
-      ]
+      ],
+      "showBullet": false,
+      "titleVariant": "section"
     },
     {
       "id": "tuxing-c5-p1-b3",
@@ -145,7 +166,9 @@
             }
           ]
         }
-      ]
+      ],
+      "showBullet": false,
+      "titleVariant": "section"
     },
     {
       "id": "tuxing-c5-p1-b4",
@@ -219,9 +242,6 @@
       "questionId": 1,
       "stem": "把下面的六个图形分为两类，使每一类图形都有各自的共同特征或规律，分类正确的一项是：",
       "answer": "C",
-      "answerVerified": true,
-      "answerSource": "answer-key",
-      "answerNote": "讲义参考答案 印104–105：第六节 图形关系 图形关系",
       "showAnalysisToggle": true,
       "defaultShowAnalysis": false,
       "stemMedia": {
@@ -266,11 +286,48 @@
       "analysis": [
         [
           {
-            "text": "【识别入口】",
+            "text": "【学习重点】",
+            "style": "strong"
+          },
+          {
+            "text": "先判相离、包含、相交，再把相交拆成点/线/面；本题先抓「包含/相交」。"
+          }
+        ],
+        [
+          {
+            "text": "【定位】",
             "style": "strong"
           },
           {
             "text": "六幅图都由两个简单图形组成，先看两个图形之间的位置关系。"
+          }
+        ],
+        [
+          {
+            "text": "【先看选项】",
+            "style": "strong"
+          },
+          {
+            "text": "先看选项："
+          },
+          {
+            "text": "C ",
+            "style": "highlight-green"
+          },
+          {
+            "text": "项「①③⑥为图形包含，②④⑤为边界相交，分组一致」；"
+          },
+          {
+            "text": "A、B、D 与之不同，先标记差异。"
+          }
+        ],
+        [
+          {
+            "text": "【选项对照】",
+            "style": "strong"
+          },
+          {
+            "text": "C 项分成①③⑥ / ②④⑤，与“包含 / 相交”完全对应。"
           }
         ],
         [
@@ -298,20 +355,20 @@
         ],
         [
           {
-            "text": "【对照选项】",
-            "style": "strong"
-          },
-          {
-            "text": "C 项分成①③⑥ / ②④⑤，与“包含 / 相交”完全对应。"
-          }
-        ],
-        [
-          {
             "text": "【排除】",
             "style": "strong"
           },
           {
             "text": "A、B、D 都把包含与相交混在同一组，直接排除。"
+          }
+        ],
+        [
+          {
+            "text": "【本题方法】",
+            "style": "strong"
+          },
+          {
+            "text": "先看公共部分：没有是相离，完全在里面是包含，有交集再分点/线/面。"
           }
         ],
         [
@@ -330,7 +387,10 @@
             "text": "。"
           }
         ]
-      ]
+      ],
+      "answerVerified": true,
+      "answerSource": "answer-key",
+      "answerNote": "讲义参考答案 印104–105"
     },
     {
       "id": "tuxing-c5-p1-q02",
@@ -343,9 +403,6 @@
       "questionId": 2,
       "stem": "把下面的六个图形分为两类，使每一类图形都有各自的共同特征或规律，分类正确的一项是：",
       "answer": "C",
-      "answerVerified": true,
-      "answerSource": "answer-key",
-      "answerNote": "讲义参考答案 印104–105：第六节 图形关系 图形关系",
       "showAnalysisToggle": true,
       "defaultShowAnalysis": false,
       "stemMedia": {
@@ -390,11 +447,48 @@
       "analysis": [
         [
           {
-            "text": "【识别入口】",
+            "text": "【学习重点】",
+            "style": "strong"
+          },
+          {
+            "text": "先判相离、包含、相交，再把相交拆成点/线/面；本题先抓「相离：之间的距离」。"
+          }
+        ],
+        [
+          {
+            "text": "【定位】",
             "style": "strong"
           },
           {
             "text": "六幅图都是蜂窝网格中的两个黑色六边形，二者不相邻，考“相离图形之间的距离”。"
+          }
+        ],
+        [
+          {
+            "text": "【先看选项】",
+            "style": "strong"
+          },
+          {
+            "text": "先看选项："
+          },
+          {
+            "text": "C ",
+            "style": "highlight-green"
+          },
+          {
+            "text": "项「①③⑥两黑格隔一个白格，②④⑤两黑格相邻」；"
+          },
+          {
+            "text": "A、B、D 与之不同，先标记差异。"
+          }
+        ],
+        [
+          {
+            "text": "【选项对照】",
+            "style": "strong"
+          },
+          {
+            "text": "C 项分为①③⑥ / ②④⑤，与“隔一格 / 相邻”一致。"
           }
         ],
         [
@@ -408,16 +502,34 @@
         ],
         [
           {
-            "text": "【对照选项】",
+            "text": "【排除】",
             "style": "strong"
           },
           {
-            "text": "C 项分为①③⑥ / ②④⑤，与“隔一格 / 相邻”一致。"
+            "text": "逐项排除："
+          },
+          {
+            "text": "A「隔格的①③与相邻的②同组，距离标准被打乱」"
+          },
+          {
+            "text": "；"
+          },
+          {
+            "text": "B「④相邻却与隔格的①③同组，分组依据不一致」"
+          },
+          {
+            "text": "；"
+          },
+          {
+            "text": "D「相邻的⑤与隔格的①⑥同组，距离关系混杂」"
+          },
+          {
+            "text": "。"
           }
         ],
         [
           {
-            "text": "【提示】",
+            "text": "【本题方法】",
             "style": "strong"
           },
           {
@@ -440,7 +552,10 @@
             "text": "。"
           }
         ]
-      ]
+      ],
+      "answerVerified": true,
+      "answerSource": "answer-key",
+      "answerNote": "讲义参考答案 印104–105"
     },
     {
       "id": "tuxing-c5-p1-q03",
@@ -453,9 +568,6 @@
       "questionId": 3,
       "stem": "从所给的四个选项中，选择最合适的一个填入问号处，使之呈现一定的规律性：",
       "answer": "D",
-      "answerVerified": true,
-      "answerSource": "answer-key",
-      "answerNote": "讲义参考答案 印104–105：第六节 图形关系 图形关系",
       "showAnalysisToggle": true,
       "defaultShowAnalysis": false,
       "stemMedia": {
@@ -500,11 +612,39 @@
       "analysis": [
         [
           {
-            "text": "【识别入口】",
+            "text": "【学习重点】",
+            "style": "strong"
+          },
+          {
+            "text": "先判相离、包含、相交，再把相交拆成点/线/面；本题先抓「相交点：中间/首尾」。"
+          }
+        ],
+        [
+          {
+            "text": "【定位】",
             "style": "strong"
           },
           {
             "text": "题干每幅都是两条折线相交，交点是唯一稳定的特征。"
+          }
+        ],
+        [
+          {
+            "text": "【先看选项】",
+            "style": "strong"
+          },
+          {
+            "text": "先看选项："
+          },
+          {
+            "text": "D ",
+            "style": "highlight-green"
+          },
+          {
+            "text": "项「两条折线交于首尾端点，延续第二组的位置规律」；"
+          },
+          {
+            "text": "A、B、C 与之不同，先标记差异。"
           }
         ],
         [
@@ -527,7 +667,7 @@
         ],
         [
           {
-            "text": "【提示】",
+            "text": "【本题方法】",
             "style": "strong"
           },
           {
@@ -550,7 +690,10 @@
             "text": "。"
           }
         ]
-      ]
+      ],
+      "answerVerified": true,
+      "answerSource": "answer-key",
+      "answerNote": "讲义参考答案 印104–105"
     },
     {
       "id": "tuxing-c5-p1-q04",
@@ -563,9 +706,6 @@
       "questionId": 4,
       "stem": "从所给的四个选项中，选择最合适的一个填入问号处，使之呈现一定的规律性：",
       "answer": "D",
-      "answerVerified": true,
-      "answerSource": "answer-key",
-      "answerNote": "讲义参考答案 印104–105：第六节 图形关系 图形关系",
       "showAnalysisToggle": true,
       "defaultShowAnalysis": false,
       "stemMedia": {
@@ -610,11 +750,48 @@
       "analysis": [
         [
           {
-            "text": "【识别入口】",
+            "text": "【学习重点】",
+            "style": "strong"
+          },
+          {
+            "text": "先判相离、包含、相交，再把相交拆成点/线/面；本题先抓「相交线：数量」。"
+          }
+        ],
+        [
+          {
+            "text": "【定位】",
             "style": "strong"
           },
           {
             "text": "每幅图都是两个图形部分重叠，重叠处的公共边就是“相交线”。"
+          }
+        ],
+        [
+          {
+            "text": "【先看选项】",
+            "style": "strong"
+          },
+          {
+            "text": "先看选项："
+          },
+          {
+            "text": "D ",
+            "style": "highlight-green"
+          },
+          {
+            "text": "项「重叠处公共边为6条，延续1至5的等差递增」；"
+          },
+          {
+            "text": "A、B、C 与之不同，先标记差异。"
+          }
+        ],
+        [
+          {
+            "text": "【选项对照】",
+            "style": "strong"
+          },
+          {
+            "text": "问号处应有 6 条相交线；D 的重叠最复杂，公共边数为 6。"
           }
         ],
         [
@@ -635,20 +812,20 @@
         ],
         [
           {
-            "text": "【对照选项】",
-            "style": "strong"
-          },
-          {
-            "text": "问号处应有 6 条相交线；D 的重叠最复杂，公共边数为 6。"
-          }
-        ],
-        [
-          {
             "text": "【排除】",
             "style": "strong"
           },
           {
             "text": "A、B、C 的相交线都少于 6 条。"
+          }
+        ],
+        [
+          {
+            "text": "【本题方法】",
+            "style": "strong"
+          },
+          {
+            "text": "先看公共部分：没有是相离，完全在里面是包含，有交集再分点/线/面。"
           }
         ],
         [
@@ -667,7 +844,10 @@
             "text": "。"
           }
         ]
-      ]
+      ],
+      "answerVerified": true,
+      "answerSource": "answer-key",
+      "answerNote": "讲义参考答案 印104–105"
     },
     {
       "id": "tuxing-c5-p1-q05",
@@ -680,9 +860,6 @@
       "questionId": 5,
       "stem": "把下面的六个图形分为两类，使每一类图形都有各自的共同特征或规律，分类正确的一项是：",
       "answer": "C",
-      "answerVerified": true,
-      "answerSource": "answer-key",
-      "answerNote": "讲义参考答案 印104–105：第六节 图形关系 图形关系",
       "showAnalysisToggle": true,
       "defaultShowAnalysis": false,
       "stemMedia": {
@@ -727,11 +904,48 @@
       "analysis": [
         [
           {
-            "text": "【识别入口】",
+            "text": "【学习重点】",
+            "style": "strong"
+          },
+          {
+            "text": "先判相离、包含、相交，再把相交拆成点/线/面；本题先抓「相交线：长短」。"
+          }
+        ],
+        [
+          {
+            "text": "【定位】",
             "style": "strong"
           },
           {
             "text": "六幅图都由两个图形相交而成，相交线的数量不足以分组，改看相交线的长短。"
+          }
+        ],
+        [
+          {
+            "text": "【先看选项】",
+            "style": "strong"
+          },
+          {
+            "text": "先看选项："
+          },
+          {
+            "text": "C ",
+            "style": "highlight-green"
+          },
+          {
+            "text": "项「①②⑤相交线是短边，③④⑥相交线为长边」；"
+          },
+          {
+            "text": "A、B、D 与之不同，先标记差异。"
+          }
+        ],
+        [
+          {
+            "text": "【选项对照】",
+            "style": "strong"
+          },
+          {
+            "text": "C 项分为①②⑤ / ③④⑥，与“短边 / 长边”一致。"
           }
         ],
         [
@@ -745,16 +959,34 @@
         ],
         [
           {
-            "text": "【对照选项】",
+            "text": "【排除】",
             "style": "strong"
           },
           {
-            "text": "C 项分为①②⑤ / ③④⑥，与“短边 / 长边”一致。"
+            "text": "逐项排除："
+          },
+          {
+            "text": "A「长边的④⑥与短边的①同组，长短标准被破坏」"
+          },
+          {
+            "text": "；"
+          },
+          {
+            "text": "B「③为长边却与短边的①⑤同组，分组不符」"
+          },
+          {
+            "text": "；"
+          },
+          {
+            "text": "D「⑥为长边却与短边的①②同组，分类不一致」"
+          },
+          {
+            "text": "。"
           }
         ],
         [
           {
-            "text": "【提示】",
+            "text": "【本题方法】",
             "style": "strong"
           },
           {
@@ -777,6 +1009,164 @@
             "text": "。"
           }
         ]
+      ],
+      "answerVerified": true,
+      "answerSource": "answer-key",
+      "answerNote": "讲义参考答案 印104–105"
+    },
+    {
+      "id": "tuxing-c5-p1-mindmap",
+      "type": "mind-map",
+      "title": "本页方法脑图",
+      "rootTitle": "图形关系",
+      "rootSubtitle": [
+        {
+          "text": "先看公共部分，再分点/线/面"
+        }
+      ],
+      "rootTone": "orange",
+      "branches": [
+        {
+          "id": "c5p1-apart",
+          "title": "相离",
+          "tone": "blue",
+          "children": [
+            {
+              "title": "完全分开",
+              "subtitle": [
+                {
+                  "text": "没有公共点"
+                }
+              ]
+            },
+            {
+              "title": "距离",
+              "subtitle": [
+                {
+                  "text": "高频考距离相等/递增"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "c5p1-contain",
+          "title": "包含",
+          "tone": "cyan",
+          "children": [
+            {
+              "title": "完整放在内部",
+              "subtitle": [
+                {
+                  "text": "边界不相交"
+                }
+              ]
+            },
+            {
+              "title": "内外位置",
+              "subtitle": [
+                {
+                  "text": "看内部图形的位置变化"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "c5p1-cross",
+          "title": "相交",
+          "tone": "purple",
+          "children": [
+            {
+              "title": "于点",
+              "subtitle": [
+                {
+                  "text": "交点在中间还是首尾"
+                }
+              ]
+            },
+            {
+              "title": "于线",
+              "subtitle": [
+                {
+                  "text": "数量、长短、整体/局部"
+                }
+              ]
+            },
+            {
+              "title": "于面",
+              "subtitle": [
+                {
+                  "text": "形状、对称/曲直"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "c5p1-extreme",
+          "title": "极端构图",
+          "tone": "green",
+          "children": [
+            {
+              "title": "特别简单/复杂",
+              "subtitle": [
+                {
+                  "text": "先想图形关系"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "footerFlow": {
+        "title": "做题顺序",
+        "steps": [
+          {
+            "title": "看公共部分",
+            "tone": "blue"
+          },
+          {
+            "title": "判相离/包含/相交",
+            "tone": "cyan"
+          },
+          {
+            "title": "相交分点线面",
+            "tone": "orange"
+          }
+        ]
+      }
+    },
+    {
+      "id": "tuxing-c5-p1-checklist",
+      "type": "checklist",
+      "title": "图形关系检查清单",
+      "variant": "warning",
+      "items": [
+        {
+          "checked": true,
+          "content": [
+            {
+              "text": "先看两个图形有没有公共部分，不要先数数量。"
+            }
+          ]
+        },
+        {
+          "checked": true,
+          "content": [
+            {
+              "text": "有公共部分时，再分相交于点/线/面。"
+            }
+          ]
+        },
+        {
+          "checked": true,
+          "content": [
+            {
+              "text": "图形特别简单或特别复杂时，优先想图形关系。"
+            }
+          ]
+        }
       ]
     },
     {

@@ -2,18 +2,13 @@
   "id": "tuxing-c6-p7",
   "nodeId": "tuxing-tuxing-c6-p7",
   "title": "6.7 平面拼合",
-  "subtitle": "第六讲 · 6.7 平面拼合（讲义印98–103；笔记P87–91）",
+  "subtitle": "平面拼合先定外框，再用平移/旋转和黑白面排除。",
   "accessLevel": "free",
   "accessible": true,
   "intro": [
     [
       {
-        "text": "平面拼合的原则：只能上下左右平移，不能旋转、翻转（多数考试）。先找特殊线条，再用等长线对齐，最后拆分选项。"
-      }
-    ],
-    [
-      {
-        "text": "黑白面和俄罗斯方块是两类特殊题型：黑白面可以旋转/翻转，用时针法判颜色；俄罗斯方块先放大块，再贴边拼。"
+        "text": "本页用 11 道例题建立平面拼合动作：定外框 → 找特殊 → 平移/旋转 → 黑白面。"
       }
     ]
   ],
@@ -32,7 +27,7 @@
       },
       {
         "id": "tuxing-c6-p7-nav-3",
-        "label": "黑白面与俄罗斯方块",
+        "label": "两类特殊题型",
         "targetBlockId": "tuxing-c6-p7-b4"
       },
       {
@@ -42,23 +37,47 @@
       },
       {
         "id": "tuxing-c6-p7-nav-5",
-        "label": "例9",
-        "targetBlockId": "tuxing-c6-p7-q09"
+        "label": "例2",
+        "targetBlockId": "tuxing-c6-p7-q02"
       },
       {
         "id": "tuxing-c6-p7-nav-6",
-        "label": "空间总图",
-        "targetBlockId": "tuxing-c6-p7-b18"
+        "label": "例3",
+        "targetBlockId": "tuxing-c6-p7-q03"
+      },
+      {
+        "id": "tuxing-c6-p7-nav-7",
+        "label": "例4",
+        "targetBlockId": "tuxing-c6-p7-q04"
+      },
+      {
+        "id": "tuxing-c6-p7-nav-8",
+        "label": "例5",
+        "targetBlockId": "tuxing-c6-p7-q05"
+      },
+      {
+        "id": "tuxing-c6-p7-nav-9",
+        "label": "例6",
+        "targetBlockId": "tuxing-c6-p7-q06"
+      },
+      {
+        "id": "tuxing-c6-p7-nav-10",
+        "label": "例7",
+        "targetBlockId": "tuxing-c6-p7-q07"
+      },
+      {
+        "id": "tuxing-c6-p7-nav-11",
+        "label": "例8",
+        "targetBlockId": "tuxing-c6-p7-q08"
+      },
+      {
+        "id": "tuxing-c6-p7-nav-12",
+        "label": "例9",
+        "targetBlockId": "tuxing-c6-p7-q09"
       }
     ]
   },
   "blocks": [
-    {
-      "id": "tuxing-c6-p7-b1",
-      "type": "section-heading",
-      "title": "一、平面拼合的基本原则",
-      "subtitle": "只能平移，不能旋转/翻转"
-    },
     {
       "id": "tuxing-c6-p7-b2",
       "type": "key-point",
@@ -98,7 +117,9 @@
             }
           ]
         }
-      ]
+      ],
+      "showBullet": false,
+      "titleVariant": "section"
     },
     {
       "id": "tuxing-c6-p7-b3",
@@ -139,7 +160,9 @@
             }
           ]
         }
-      ]
+      ],
+      "showBullet": false,
+      "titleVariant": "section"
     },
     {
       "id": "tuxing-c6-p7-b4",
@@ -169,7 +192,9 @@
             }
           ]
         }
-      ]
+      ],
+      "showBullet": false,
+      "titleVariant": "section"
     },
     {
       "id": "tuxing-c6-p7-q01",
@@ -182,9 +207,6 @@
       "questionId": 1,
       "stem": "下面四个图形，可以拼合（只可上、下、左、右平移）成选项中的哪一个图形？",
       "answer": "C",
-      "answerVerified": true,
-      "answerSource": "answer-key",
-      "answerNote": "讲义参考答案 印104–105：第七节 空间类 平面拼合",
       "showAnalysisToggle": true,
       "defaultShowAnalysis": false,
       "stemMedia": {
@@ -229,11 +251,48 @@
       "analysis": [
         [
           {
-            "text": "【识别入口】",
+            "text": "【学习重点】",
+            "style": "strong"
+          },
+          {
+            "text": "先定外框和特殊块，再用平移/旋转与黑白面排除；本题先抓「平面拼合」。"
+          }
+        ],
+        [
+          {
+            "text": "【定位】",
             "style": "strong"
           },
           {
             "text": "四块只能平移，先看最长的一条横线和一条竖线。"
+          }
+        ],
+        [
+          {
+            "text": "【先看选项】",
+            "style": "strong"
+          },
+          {
+            "text": "先看选项："
+          },
+          {
+            "text": "C ",
+            "style": "highlight-green"
+          },
+          {
+            "text": "项「左中凸弧与④吻合，顶部缺口接四边形斜边」；"
+          },
+          {
+            "text": "A、B、D 与之不同，先标记差异。"
+          }
+        ],
+        [
+          {
+            "text": "【选项对照】",
+            "style": "strong"
+          },
+          {
+            "text": "C 的轮廓与四块拼合后的外边界完全一致；A、B、D 都有缺口或多余凸起。"
           }
         ],
         [
@@ -256,11 +315,38 @@
         ],
         [
           {
-            "text": "【对照选项】",
+            "text": "【排除】",
             "style": "strong"
           },
           {
-            "text": "C 的轮廓与四块拼合后的外边界完全一致；A、B、D 都有缺口或多余凸起。"
+            "text": "逐项排除："
+          },
+          {
+            "text": "A「左边轮廓过圆，缺少④的长直边，拼合对不上」"
+          },
+          {
+            "text": "；"
+          },
+          {
+            "text": "B「左侧弧线位置偏移，底部斜边角度与③不符」"
+          },
+          {
+            "text": "；"
+          },
+          {
+            "text": "D「右下角多出内凹缺口，四块拼合轮廓本无此凹口」"
+          },
+          {
+            "text": "。"
+          }
+        ],
+        [
+          {
+            "text": "【本题方法】",
+            "style": "strong"
+          },
+          {
+            "text": "先定外框，找特殊块，再用平移/旋转；黑白面题先数颜色。"
           }
         ],
         [
@@ -279,7 +365,10 @@
             "text": "。"
           }
         ]
-      ]
+      ],
+      "answerVerified": true,
+      "answerSource": "answer-key",
+      "answerNote": "讲义参考答案 印104–105"
     },
     {
       "id": "tuxing-c6-p7-q02",
@@ -292,9 +381,6 @@
       "questionId": 2,
       "stem": "以下哪个选项中的图形是由左边的四个图形拼合（只能通过上、下、左、右平移）而成？",
       "answer": "B",
-      "answerVerified": true,
-      "answerSource": "answer-key",
-      "answerNote": "讲义参考答案 印104–105：第七节 空间类 平面拼合",
       "showAnalysisToggle": true,
       "defaultShowAnalysis": false,
       "stemMedia": {
@@ -339,11 +425,48 @@
       "analysis": [
         [
           {
-            "text": "【识别入口】",
+            "text": "【学习重点】",
+            "style": "strong"
+          },
+          {
+            "text": "先定外框和特殊块，再用平移/旋转与黑白面排除；本题先抓「平面拼合」。"
+          }
+        ],
+        [
+          {
+            "text": "【定位】",
             "style": "strong"
           },
           {
             "text": "四块都是不规则多边形，先找唯一的长斜边。"
+          }
+        ],
+        [
+          {
+            "text": "【先看选项】",
+            "style": "strong"
+          },
+          {
+            "text": "先看选项："
+          },
+          {
+            "text": "B ",
+            "style": "highlight-green"
+          },
+          {
+            "text": "项「四块拼成四边形，长斜边贴合后无缺口」；"
+          },
+          {
+            "text": "A、C、D 与之不同，先标记差异。"
+          }
+        ],
+        [
+          {
+            "text": "【选项对照】",
+            "style": "strong"
+          },
+          {
+            "text": "B 的外轮廓与拼合结果一致；A、C、D 的边数或凹凸位置不符。"
           }
         ],
         [
@@ -366,11 +489,38 @@
         ],
         [
           {
-            "text": "【对照选项】",
+            "text": "【排除】",
             "style": "strong"
           },
           {
-            "text": "B 的外轮廓与拼合结果一致；A、C、D 的边数或凹凸位置不符。"
+            "text": "逐项排除："
+          },
+          {
+            "text": "A「右侧多出内凹缺口，长斜边未能拼成一条直线」"
+          },
+          {
+            "text": "；"
+          },
+          {
+            "text": "C「左侧有凹角，两块等长斜边拼后应平直」"
+          },
+          {
+            "text": "；"
+          },
+          {
+            "text": "D「四边形倾斜方向不符，斜边拼合后应成一整条」"
+          },
+          {
+            "text": "。"
+          }
+        ],
+        [
+          {
+            "text": "【本题方法】",
+            "style": "strong"
+          },
+          {
+            "text": "先定外框，找特殊块，再用平移/旋转；黑白面题先数颜色。"
           }
         ],
         [
@@ -389,7 +539,10 @@
             "text": "。"
           }
         ]
-      ]
+      ],
+      "answerVerified": true,
+      "answerSource": "answer-key",
+      "answerNote": "讲义参考答案 印104–105"
     },
     {
       "id": "tuxing-c6-p7-q03",
@@ -402,9 +555,6 @@
       "questionId": 3,
       "stem": "下边四个图形中，只有一个是由上边的四个图形拼合（只能通过上、下、左、右平移）而成的，请把它找出来。",
       "answer": "B",
-      "answerVerified": true,
-      "answerSource": "answer-key",
-      "answerNote": "讲义参考答案 印104–105：第七节 空间类 平面拼合",
       "showAnalysisToggle": true,
       "defaultShowAnalysis": false,
       "stemMedia": {
@@ -449,11 +599,48 @@
       "analysis": [
         [
           {
-            "text": "【识别入口】",
+            "text": "【学习重点】",
+            "style": "strong"
+          },
+          {
+            "text": "先定外框和特殊块，再用平移/旋转与黑白面排除；本题先抓「平面拼合」。"
+          }
+        ],
+        [
+          {
+            "text": "【定位】",
             "style": "strong"
           },
           {
             "text": "四块都是小四边形，拼合后外轮廓是十字形。"
+          }
+        ],
+        [
+          {
+            "text": "【先看选项】",
+            "style": "strong"
+          },
+          {
+            "text": "先看选项："
+          },
+          {
+            "text": "B ",
+            "style": "highlight-green"
+          },
+          {
+            "text": "项「四块凸角朝外，中心围成一个小方形空隙」；"
+          },
+          {
+            "text": "A、C、D 与之不同，先标记差异。"
+          }
+        ],
+        [
+          {
+            "text": "【选项对照】",
+            "style": "strong"
+          },
+          {
+            "text": "B 的十字轮廓与四块吻合；A、C、D 的凸角方向不对。"
           }
         ],
         [
@@ -476,11 +663,38 @@
         ],
         [
           {
-            "text": "【对照选项】",
+            "text": "【排除】",
             "style": "strong"
           },
           {
-            "text": "B 的十字轮廓与四块吻合；A、C、D 的凸角方向不对。"
+            "text": "逐项排除："
+          },
+          {
+            "text": "A「四臂长度不等，中心空隙形状与四块拼合不符」"
+          },
+          {
+            "text": "；"
+          },
+          {
+            "text": "C「右上臂过细，与另一块凸角重叠，轮廓不对」"
+          },
+          {
+            "text": "；"
+          },
+          {
+            "text": "D「多出一条竖臂，四块拼合只有四个凸角」"
+          },
+          {
+            "text": "。"
+          }
+        ],
+        [
+          {
+            "text": "【本题方法】",
+            "style": "strong"
+          },
+          {
+            "text": "先定外框，找特殊块，再用平移/旋转；黑白面题先数颜色。"
           }
         ],
         [
@@ -499,7 +713,10 @@
             "text": "。"
           }
         ]
-      ]
+      ],
+      "answerVerified": true,
+      "answerSource": "answer-key",
+      "answerNote": "讲义参考答案 印104–105"
     },
     {
       "id": "tuxing-c6-p7-q04",
@@ -512,9 +729,6 @@
       "questionId": 4,
       "stem": "下边四个图形中，只有一个是由上边的四个图形拼合（只能通过上、下、左、右平移）而成的，请把它找出来。",
       "answer": "B",
-      "answerVerified": true,
-      "answerSource": "answer-key",
-      "answerNote": "讲义参考答案 印104–105：第七节 空间类 平面拼合",
       "showAnalysisToggle": true,
       "defaultShowAnalysis": false,
       "stemMedia": {
@@ -559,11 +773,48 @@
       "analysis": [
         [
           {
-            "text": "【识别入口】",
+            "text": "【学习重点】",
+            "style": "strong"
+          },
+          {
+            "text": "先定外框和特殊块，再用平移/旋转与黑白面排除；本题先抓「平面拼合」。"
+          }
+        ],
+        [
+          {
+            "text": "【定位】",
             "style": "strong"
           },
           {
             "text": "四块都带曲线，先看曲线的凹凸方向。"
+          }
+        ],
+        [
+          {
+            "text": "【先看选项】",
+            "style": "strong"
+          },
+          {
+            "text": "先看选项："
+          },
+          {
+            "text": "B ",
+            "style": "highlight-green"
+          },
+          {
+            "text": "项「凸凹曲线两两贴合，外轮廓圆润封闭」；"
+          },
+          {
+            "text": "A、C、D 与之不同，先标记差异。"
+          }
+        ],
+        [
+          {
+            "text": "【选项对照】",
+            "style": "strong"
+          },
+          {
+            "text": "B 的曲线衔接自然；A、C、D 都有凸对凸的断口。"
           }
         ],
         [
@@ -586,11 +837,38 @@
         ],
         [
           {
-            "text": "【对照选项】",
+            "text": "【排除】",
             "style": "strong"
           },
           {
-            "text": "B 的曲线衔接自然；A、C、D 都有凸对凸的断口。"
+            "text": "逐项排除："
+          },
+          {
+            "text": "A「左下轮廓内凹过深，与①的凸弧贴不上」"
+          },
+          {
+            "text": "；"
+          },
+          {
+            "text": "C「右侧曲线衔接处外凸，出现凸对凸的断口」"
+          },
+          {
+            "text": "；"
+          },
+          {
+            "text": "D「右中多出凸起，两块凹弧无处安放」"
+          },
+          {
+            "text": "。"
+          }
+        ],
+        [
+          {
+            "text": "【本题方法】",
+            "style": "strong"
+          },
+          {
+            "text": "先定外框，找特殊块，再用平移/旋转；黑白面题先数颜色。"
           }
         ],
         [
@@ -609,7 +887,10 @@
             "text": "。"
           }
         ]
-      ]
+      ],
+      "answerVerified": true,
+      "answerSource": "answer-key",
+      "answerNote": "讲义参考答案 印104–105"
     },
     {
       "id": "tuxing-c6-p7-q05",
@@ -622,9 +903,6 @@
       "questionId": 5,
       "stem": "下列 4 个所给图形哪个不经过旋转或翻转，可以拼接构成？",
       "answer": "A",
-      "answerVerified": true,
-      "answerSource": "answer-key",
-      "answerNote": "讲义参考答案 印104–105：第七节 空间类 平面拼合",
       "showAnalysisToggle": true,
       "defaultShowAnalysis": false,
       "stemMedia": {
@@ -669,11 +947,48 @@
       "analysis": [
         [
           {
-            "text": "【识别入口】",
+            "text": "【学习重点】",
+            "style": "strong"
+          },
+          {
+            "text": "先定外框和特殊块，再用平移/旋转与黑白面排除；本题先抓「平面拼合」。"
+          }
+        ],
+        [
+          {
+            "text": "【定位】",
             "style": "strong"
           },
           {
             "text": "题目问“不经过旋转或翻转”，四块只能平移。"
+          }
+        ],
+        [
+          {
+            "text": "【先看选项】",
+            "style": "strong"
+          },
+          {
+            "text": "先看选项："
+          },
+          {
+            "text": "A ",
+            "style": "highlight-green"
+          },
+          {
+            "text": "项「左上角带小方凸起，与四块矩形错位拼合一致」；"
+          },
+          {
+            "text": "B、C、D 与之不同，先标记差异。"
+          }
+        ],
+        [
+          {
+            "text": "【选项对照】",
+            "style": "strong"
+          },
+          {
+            "text": "A 的台阶轮廓与四块一致；B、C、D 都需要旋转某一块才能拼成。"
           }
         ],
         [
@@ -696,11 +1011,38 @@
         ],
         [
           {
-            "text": "【对照选项】",
+            "text": "【排除】",
             "style": "strong"
           },
           {
-            "text": "A 的台阶轮廓与四块一致；B、C、D 都需要旋转某一块才能拼成。"
+            "text": "逐项排除："
+          },
+          {
+            "text": "B「小方块在左侧中部，凸起高度与②错开」"
+          },
+          {
+            "text": "；"
+          },
+          {
+            "text": "C「凸起在右上角，四块拼合后应在左上」"
+          },
+          {
+            "text": "；"
+          },
+          {
+            "text": "D「凸起在右侧中部，需要翻转才能得到」"
+          },
+          {
+            "text": "。"
+          }
+        ],
+        [
+          {
+            "text": "【本题方法】",
+            "style": "strong"
+          },
+          {
+            "text": "先定外框，找特殊块，再用平移/旋转；黑白面题先数颜色。"
           }
         ],
         [
@@ -719,7 +1061,10 @@
             "text": "。"
           }
         ]
-      ]
+      ],
+      "answerVerified": true,
+      "answerSource": "answer-key",
+      "answerNote": "讲义参考答案 印104–105"
     },
     {
       "id": "tuxing-c6-p7-q06",
@@ -732,9 +1077,6 @@
       "questionId": 6,
       "stem": "下边四个图形中，只有一个是由上边的四个图形拼合（只能通过上、下、左、右平移）而成的，请把它找出来。",
       "answer": "D",
-      "answerVerified": true,
-      "answerSource": "answer-key",
-      "answerNote": "讲义参考答案 印104–105：第七节 空间类 平面拼合",
       "showAnalysisToggle": true,
       "defaultShowAnalysis": false,
       "stemMedia": {
@@ -779,11 +1121,48 @@
       "analysis": [
         [
           {
-            "text": "【识别入口】",
+            "text": "【学习重点】",
+            "style": "strong"
+          },
+          {
+            "text": "先定外框和特殊块，再用平移/旋转与黑白面排除；本题先抓「平面拼合」。"
+          }
+        ],
+        [
+          {
+            "text": "【定位】",
             "style": "strong"
           },
           {
             "text": "四块都是细长三角形/四边形，先看斜边角度。"
+          }
+        ],
+        [
+          {
+            "text": "【先看选项】",
+            "style": "strong"
+          },
+          {
+            "text": "先看选项："
+          },
+          {
+            "text": "D ",
+            "style": "highlight-green"
+          },
+          {
+            "text": "项「两块三角形与两条斜边贴合，外轮廓为N形」；"
+          },
+          {
+            "text": "A、B、C 与之不同，先标记差异。"
+          }
+        ],
+        [
+          {
+            "text": "【选项对照】",
+            "style": "strong"
+          },
+          {
+            "text": "D 的箭头轮廓与斜线方向一致；A、B、C 的斜边角度不匹配。"
           }
         ],
         [
@@ -806,11 +1185,38 @@
         ],
         [
           {
-            "text": "【对照选项】",
+            "text": "【排除】",
             "style": "strong"
           },
           {
-            "text": "D 的箭头轮廓与斜线方向一致；A、B、C 的斜边角度不匹配。"
+            "text": "逐项排除："
+          },
+          {
+            "text": "A「中部多出内凹三角缺口，两条平行四边形无处拼入」"
+          },
+          {
+            "text": "；"
+          },
+          {
+            "text": "B「外形为菱形，斜边角度与三角形底边不匹配」"
+          },
+          {
+            "text": "；"
+          },
+          {
+            "text": "C「左侧凸角方向相反，需要翻转才能拼合」"
+          },
+          {
+            "text": "。"
+          }
+        ],
+        [
+          {
+            "text": "【本题方法】",
+            "style": "strong"
+          },
+          {
+            "text": "先定外框，找特殊块，再用平移/旋转；黑白面题先数颜色。"
           }
         ],
         [
@@ -829,7 +1235,10 @@
             "text": "。"
           }
         ]
-      ]
+      ],
+      "answerVerified": true,
+      "answerSource": "answer-key",
+      "answerNote": "讲义参考答案 印104–105"
     },
     {
       "id": "tuxing-c6-p7-q07",
@@ -842,9 +1251,6 @@
       "questionId": 7,
       "stem": "下图上边四张纸片，每张纸片一面是黑色，另一面是白色，下边仅有一项能由其拼合（可以平移、旋转、翻转）而成，请把它找出来。",
       "answer": "D",
-      "answerVerified": true,
-      "answerSource": "answer-key",
-      "answerNote": "讲义参考答案 印104–105：第七节 空间类 平面拼合",
       "showAnalysisToggle": true,
       "defaultShowAnalysis": false,
       "stemMedia": {
@@ -889,11 +1295,48 @@
       "analysis": [
         [
           {
-            "text": "【识别入口】",
+            "text": "【学习重点】",
+            "style": "strong"
+          },
+          {
+            "text": "先定外框和特殊块，再用平移/旋转与黑白面排除；本题先抓「黑白面」。"
+          }
+        ],
+        [
+          {
+            "text": "【定位】",
             "style": "strong"
           },
           {
             "text": "黑白面题可以旋转、翻转，先看黑块数量与形状。"
+          }
+        ],
+        [
+          {
+            "text": "【先看选项】",
+            "style": "strong"
+          },
+          {
+            "text": "先看选项："
+          },
+          {
+            "text": "D ",
+            "style": "highlight-green"
+          },
+          {
+            "text": "项「整体为黑，四块黑面朝上拼合，轮廓吻合」；"
+          },
+          {
+            "text": "A、B、C 与之不同，先标记差异。"
+          }
+        ],
+        [
+          {
+            "text": "【选项对照】",
+            "style": "strong"
+          },
+          {
+            "text": "D 的黑块数量与时针顺序一致；A、B、C 的黑块多出或颜色反转。"
           }
         ],
         [
@@ -916,11 +1359,38 @@
         ],
         [
           {
-            "text": "【对照选项】",
+            "text": "【排除】",
             "style": "strong"
           },
           {
-            "text": "D 的黑块数量与时针顺序一致；A、B、C 的黑块多出或颜色反转。"
+            "text": "逐项排除："
+          },
+          {
+            "text": "A「黑块只占顶角，其余区域为白，黑块面积不符」"
+          },
+          {
+            "text": "；"
+          },
+          {
+            "text": "B「黑白各占一半，黑块面积与四块翻转后的组合不符」"
+          },
+          {
+            "text": "；"
+          },
+          {
+            "text": "C「黑块分成两块，位置与四块黑面排布不一致」"
+          },
+          {
+            "text": "。"
+          }
+        ],
+        [
+          {
+            "text": "【本题方法】",
+            "style": "strong"
+          },
+          {
+            "text": "先定外框，找特殊块，再用平移/旋转；黑白面题先数颜色。"
           }
         ],
         [
@@ -939,7 +1409,10 @@
             "text": "。"
           }
         ]
-      ]
+      ],
+      "answerVerified": true,
+      "answerSource": "answer-key",
+      "answerNote": "讲义参考答案 印104–105"
     },
     {
       "id": "tuxing-c6-p7-q08",
@@ -952,9 +1425,6 @@
       "questionId": 8,
       "stem": "左边四张纸片，都是一面为白色，一面为黑色，在允许平移、旋转和翻转的条件下，可以拼合成多种图形。右边哪项不能由其拼合而成？",
       "answer": "B",
-      "answerVerified": true,
-      "answerSource": "answer-key",
-      "answerNote": "讲义参考答案 印104–105：第七节 空间类 平面拼合",
       "showAnalysisToggle": true,
       "defaultShowAnalysis": false,
       "stemMedia": {
@@ -999,11 +1469,48 @@
       "analysis": [
         [
           {
-            "text": "【识别入口】",
+            "text": "【学习重点】",
+            "style": "strong"
+          },
+          {
+            "text": "先定外框和特殊块，再用平移/旋转与黑白面排除；本题先抓「黑白面」。"
+          }
+        ],
+        [
+          {
+            "text": "【定位】",
             "style": "strong"
           },
           {
             "text": "问“不能”，先确认四块的总面积与黑白比例。"
+          }
+        ],
+        [
+          {
+            "text": "【先看选项】",
+            "style": "strong"
+          },
+          {
+            "text": "先看选项："
+          },
+          {
+            "text": "B ",
+            "style": "highlight-green"
+          },
+          {
+            "text": "项「箭头朝下需翻转两块，黑块分布与四块拼合不符」；"
+          },
+          {
+            "text": "A、C、D 与之不同，先标记差异。"
+          }
+        ],
+        [
+          {
+            "text": "【选项对照】",
+            "style": "strong"
+          },
+          {
+            "text": "B 的黑块分布需要两次翻转且面积不符，不能由题干四块拼成。"
           }
         ],
         [
@@ -1026,11 +1533,38 @@
         ],
         [
           {
-            "text": "【对照选项】",
+            "text": "【对照】",
             "style": "strong"
           },
           {
-            "text": "B 的黑块分布需要两次翻转且面积不符，不能由题干四块拼成。"
+            "text": "逐项对照："
+          },
+          {
+            "text": "A「该项可能：向上箭头由白块黑块平移拼成，分布吻合」"
+          },
+          {
+            "text": "；"
+          },
+          {
+            "text": "C「该项可能：两块箭头形各自拼出上指箭头」"
+          },
+          {
+            "text": "；"
+          },
+          {
+            "text": "D「该项可能：整体旋转后黑白块边界仍能对齐」"
+          },
+          {
+            "text": "。"
+          }
+        ],
+        [
+          {
+            "text": "【本题方法】",
+            "style": "strong"
+          },
+          {
+            "text": "本题是选非/找不同：先按方法逐项对照，再把唯一不同的选项留下。"
           }
         ],
         [
@@ -1049,7 +1583,10 @@
             "text": "。"
           }
         ]
-      ]
+      ],
+      "answerVerified": true,
+      "answerSource": "answer-key",
+      "answerNote": "讲义参考答案 印104–105"
     },
     {
       "id": "tuxing-c6-p7-q09",
@@ -1062,9 +1599,6 @@
       "questionId": 9,
       "stem": "下边四个图形中，只有一个是由上边的四个图形拼合（只能通过上、下、左、右平移）而成的，请把它找出来。",
       "answer": "A",
-      "answerVerified": true,
-      "answerSource": "answer-key",
-      "answerNote": "讲义参考答案 印104–105：第七节 空间类 平面拼合",
       "showAnalysisToggle": true,
       "defaultShowAnalysis": false,
       "stemMedia": {
@@ -1109,11 +1643,48 @@
       "analysis": [
         [
           {
-            "text": "【识别入口】",
+            "text": "【学习重点】",
+            "style": "strong"
+          },
+          {
+            "text": "先定外框和特殊块，再用平移/旋转与黑白面排除；本题先抓「俄罗斯方块」。"
+          }
+        ],
+        [
+          {
+            "text": "【定位】",
             "style": "strong"
           },
           {
             "text": "四块都是小方块组成的俄罗斯方块，先数每块占几格。"
+          }
+        ],
+        [
+          {
+            "text": "【先看选项】",
+            "style": "strong"
+          },
+          {
+            "text": "先看选项："
+          },
+          {
+            "text": "A ",
+            "style": "highlight-green"
+          },
+          {
+            "text": "项「右侧上下各缺两格，与四块贴边拼合轮廓一致」；"
+          },
+          {
+            "text": "B、C、D 与之不同，先标记差异。"
+          }
+        ],
+        [
+          {
+            "text": "【选项对照】",
+            "style": "strong"
+          },
+          {
+            "text": "A 的格子数与缺口位置吻合；B、C、D 的格子数或外轮廓不符。"
           }
         ],
         [
@@ -1136,11 +1707,38 @@
         ],
         [
           {
-            "text": "【对照选项】",
+            "text": "【排除】",
             "style": "strong"
           },
           {
-            "text": "A 的格子数与缺口位置吻合；B、C、D 的格子数或外轮廓不符。"
+            "text": "逐项排除："
+          },
+          {
+            "text": "B「完整4×4方格，四块拼合后应缺出两个角」"
+          },
+          {
+            "text": "；"
+          },
+          {
+            "text": "C「左上多出单格凸起，四块拼合没有这个凸角」"
+          },
+          {
+            "text": "；"
+          },
+          {
+            "text": "D「缺格偏在上部，与四块拼合的阶梯轮廓不符」"
+          },
+          {
+            "text": "。"
+          }
+        ],
+        [
+          {
+            "text": "【本题方法】",
+            "style": "strong"
+          },
+          {
+            "text": "先定外框，找特殊块，再用平移/旋转；黑白面题先数颜色。"
           }
         ],
         [
@@ -1159,7 +1757,10 @@
             "text": "。"
           }
         ]
-      ]
+      ],
+      "answerVerified": true,
+      "answerSource": "answer-key",
+      "answerNote": "讲义参考答案 印104–105"
     },
     {
       "id": "tuxing-c6-p7-q10",
@@ -1172,9 +1773,6 @@
       "questionId": 10,
       "stem": "从所给的四个选项中，选择最合适的一个填入问号处，使之呈现一定的规律性：",
       "answer": "D",
-      "answerVerified": true,
-      "answerSource": "answer-key",
-      "answerNote": "讲义参考答案 印104–105：第七节 空间类 平面拼合",
       "showAnalysisToggle": true,
       "defaultShowAnalysis": false,
       "stemMedia": {
@@ -1219,11 +1817,48 @@
       "analysis": [
         [
           {
-            "text": "【识别入口】",
+            "text": "【学习重点】",
+            "style": "strong"
+          },
+          {
+            "text": "先定外框和特殊块，再用平移/旋转与黑白面排除；本题先抓「规律拼合」。"
+          }
+        ],
+        [
+          {
+            "text": "【定位】",
             "style": "strong"
           },
           {
             "text": "题干是黑白格拼成的图案，问号处要补全一个 3×3 小区域。"
+          }
+        ],
+        [
+          {
+            "text": "【先看选项】",
+            "style": "strong"
+          },
+          {
+            "text": "先看选项："
+          },
+          {
+            "text": "D ",
+            "style": "highlight-green"
+          },
+          {
+            "text": "项「黑格落在中心与左下，与四周黑白格无缝衔接」；"
+          },
+          {
+            "text": "A、B、C 与之不同，先标记差异。"
+          }
+        ],
+        [
+          {
+            "text": "【选项对照】",
+            "style": "strong"
+          },
+          {
+            "text": "D 的黑格位置与四周完全衔接；A、B、C 都会造成黑格连续或断裂。"
           }
         ],
         [
@@ -1246,11 +1881,38 @@
         ],
         [
           {
-            "text": "【对照选项】",
+            "text": "【排除】",
             "style": "strong"
           },
           {
-            "text": "D 的黑格位置与四周完全衔接；A、B、C 都会造成黑格连续或断裂。"
+            "text": "逐项排除："
+          },
+          {
+            "text": "A「黑格成竖条，与问号区四周黑白交替的接续不符」"
+          },
+          {
+            "text": "；"
+          },
+          {
+            "text": "B「黑格在左下堆成2×2块，破坏了斜向交替」"
+          },
+          {
+            "text": "；"
+          },
+          {
+            "text": "C「右上角黑格会与右侧黑块连成一片，位置不符」"
+          },
+          {
+            "text": "。"
+          }
+        ],
+        [
+          {
+            "text": "【本题方法】",
+            "style": "strong"
+          },
+          {
+            "text": "先定外框，找特殊块，再用平移/旋转；黑白面题先数颜色。"
           }
         ],
         [
@@ -1269,7 +1931,10 @@
             "text": "。"
           }
         ]
-      ]
+      ],
+      "answerVerified": true,
+      "answerSource": "answer-key",
+      "answerNote": "讲义参考答案 印104–105"
     },
     {
       "id": "tuxing-c6-p7-q11",
@@ -1282,9 +1947,6 @@
       "questionId": 11,
       "stem": "从所给的四个选项中，选出最合适的一个填入问号处，使之呈现一定的规律性：",
       "answer": "C",
-      "answerVerified": true,
-      "answerSource": "answer-key",
-      "answerNote": "讲义参考答案 印104–105：第七节 空间类 平面拼合",
       "showAnalysisToggle": true,
       "defaultShowAnalysis": false,
       "stemMedia": {
@@ -1329,11 +1991,48 @@
       "analysis": [
         [
           {
-            "text": "【识别入口】",
+            "text": "【学习重点】",
+            "style": "strong"
+          },
+          {
+            "text": "先定外框和特殊块，再用平移/旋转与黑白面排除；本题先抓「规则图案」。"
+          }
+        ],
+        [
+          {
+            "text": "【定位】",
             "style": "strong"
           },
           {
             "text": "题干是俄罗斯方块拼成的规则图案，问号处缺一块。"
+          }
+        ],
+        [
+          {
+            "text": "【先看选项】",
+            "style": "strong"
+          },
+          {
+            "text": "先看选项："
+          },
+          {
+            "text": "C ",
+            "style": "highlight-green"
+          },
+          {
+            "text": "项「5格L形贴住底边与右边，格数符合递增」；"
+          },
+          {
+            "text": "A、B、D 与之不同，先标记差异。"
+          }
+        ],
+        [
+          {
+            "text": "【选项对照】",
+            "style": "strong"
+          },
+          {
+            "text": "C 的格子数与缺口形状都吻合；A、B、D 放入后多格或少格。"
           }
         ],
         [
@@ -1356,11 +2055,38 @@
         ],
         [
           {
-            "text": "【对照选项】",
+            "text": "【排除】",
             "style": "strong"
           },
           {
-            "text": "C 的格子数与缺口形状都吻合；A、B、D 放入后多格或少格。"
+            "text": "逐项排除："
+          },
+          {
+            "text": "A「只有四格，格数比缺口少一格，拼不满」"
+          },
+          {
+            "text": "；"
+          },
+          {
+            "text": "B「七格且外轮廓过宽，放入后多出两格」"
+          },
+          {
+            "text": "；"
+          },
+          {
+            "text": "D「六格十字形，与缺口形状和格数都不符」"
+          },
+          {
+            "text": "。"
+          }
+        ],
+        [
+          {
+            "text": "【本题方法】",
+            "style": "strong"
+          },
+          {
+            "text": "先定外框，找特殊块，再用平移/旋转；黑白面题先数颜色。"
           }
         ],
         [
@@ -1379,6 +2105,192 @@
             "text": "。"
           }
         ]
+      ],
+      "answerVerified": true,
+      "answerSource": "answer-key",
+      "answerNote": "讲义参考答案 印104–105"
+    },
+    {
+      "id": "tuxing-c6-p7-mindmap",
+      "type": "mind-map",
+      "title": "本页方法脑图",
+      "rootTitle": "平面拼合",
+      "rootSubtitle": [
+        {
+          "text": "定外框，找特殊，平移/旋转"
+        }
+      ],
+      "rootTone": "orange",
+      "branches": [
+        {
+          "id": "c6p7-base",
+          "title": "基本原则",
+          "tone": "blue",
+          "children": [
+            {
+              "title": "不重叠",
+              "subtitle": [
+                {
+                  "text": "拼块不能重叠"
+                }
+              ]
+            },
+            {
+              "title": "不留空",
+              "subtitle": [
+                {
+                  "text": "拼完铺满外框"
+                }
+              ]
+            },
+            {
+              "title": "可平移/旋转",
+              "subtitle": [
+                {
+                  "text": "一般不翻转"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "c6p7-method",
+          "title": "三种方法",
+          "tone": "cyan",
+          "children": [
+            {
+              "title": "定外框",
+              "subtitle": [
+                {
+                  "text": "先看目标外轮廓"
+                }
+              ]
+            },
+            {
+              "title": "找特殊块",
+              "subtitle": [
+                {
+                  "text": "先放形状独特的块"
+                }
+              ]
+            },
+            {
+              "title": "平移/旋转",
+              "subtitle": [
+                {
+                  "text": "按边/角对齐"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "c6p7-bw",
+          "title": "黑白面",
+          "tone": "purple",
+          "children": [
+            {
+              "title": "数颜色",
+              "subtitle": [
+                {
+                  "text": "黑白块数量先核对"
+                }
+              ]
+            },
+            {
+              "title": "看相邻",
+              "subtitle": [
+                {
+                  "text": "颜色分布与边界"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "c6p7-special",
+          "title": "特殊题型",
+          "tone": "green",
+          "children": [
+            {
+              "title": "俄罗斯方块",
+              "subtitle": [
+                {
+                  "text": "按格子铺满"
+                }
+              ]
+            },
+            {
+              "title": "规律拼合",
+              "subtitle": [
+                {
+                  "text": "按图案/方向延续"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "footerFlow": {
+        "title": "做题顺序",
+        "steps": [
+          {
+            "title": "定外框",
+            "tone": "blue"
+          },
+          {
+            "title": "找特殊",
+            "tone": "cyan"
+          },
+          {
+            "title": "平移/旋转",
+            "tone": "orange"
+          },
+          {
+            "title": "黑白面/规律",
+            "tone": "green"
+          }
+        ]
+      }
+    },
+    {
+      "id": "tuxing-c6-p7-checklist",
+      "type": "checklist",
+      "title": "平面拼合检查清单",
+      "variant": "warning",
+      "items": [
+        {
+          "checked": true,
+          "content": [
+            {
+              "text": "先定目标外框，再看拼块能否不重叠铺满。"
+            }
+          ]
+        },
+        {
+          "checked": true,
+          "content": [
+            {
+              "text": "先放形状特殊的块，再用平移/旋转对齐。"
+            }
+          ]
+        },
+        {
+          "checked": true,
+          "content": [
+            {
+              "text": "黑白面题先数颜色数量，再看相邻分布。"
+            }
+          ]
+        },
+        {
+          "checked": true,
+          "content": [
+            {
+              "text": "俄罗斯方块按格子数核对，规律拼合看方向延续。"
+            }
+          ]
+        }
       ]
     },
     {

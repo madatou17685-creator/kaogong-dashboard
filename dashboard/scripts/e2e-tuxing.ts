@@ -117,7 +117,7 @@ const PATHS = {
 } as const;
 
 /** c3-p2 的 12 题答案，用于 page-level redo 前把答案写满。 */
-const C3P2_ANSWERS = ["C", "C", "C", "D", "A", "C", "C", "A", "C", "B", "D", "D"];
+const C3P2_ANSWERS = ["C", "C", "C", "D", "A", "C", "C", "A", "C", "B", "D", "A"];
 
 function parseArgs(argv: string[]): Args {
   let base = "http://127.0.0.1:3108";
@@ -798,11 +798,11 @@ async function runImagePage(cdp: Cdp, base: string, steps: Step[]): Promise<void
   );
   check(wrong, "判错", wrongState?.wrong ?? null, true);
   check(wrong, "正确反馈文案", wrongState?.answerLine ?? null, "正确答案 C");
-  check(wrong, "解析段数", wrongState?.paragraphs ?? null, 5);
-  check(wrong, "解析图数量", wrongState?.analysisImages ?? null, 1);
+  check(wrong, "解析段数", wrongState?.paragraphs ?? null, 8);
+  check(wrong, "解析图数量", wrongState?.analysisImages ?? null, 0);
   check(wrong, "解析自动展开", wrongState?.expanded ?? null, "true");
   check(wrong, "选项图 4 张", wrongState?.optionImages ?? null, 4);
-  check(wrong, "题干+解析图可放大", wrongState?.stemZoomButtons ?? null, 2);
+  check(wrong, "题干+解析图可放大", wrongState?.stemZoomButtons ?? null, 1);
   await assertImagesHealthy(cdp, wrong, "答错后");
   checkTrue(
     wrong,
@@ -849,7 +849,7 @@ async function runImagePage(cdp: Cdp, base: string, steps: Step[]): Promise<void
   );
   check(correct, "判对", correctState?.correct ?? null, true);
   check(correct, "正确反馈文案", correctState?.answerLine ?? null, "正确答案 A");
-  check(correct, "解析段数", correctState?.paragraphs ?? null, 5);
+  check(correct, "解析段数", correctState?.paragraphs ?? null, 10);
   steps.push(correct);
 
   // 题干图放大 → Esc
@@ -862,7 +862,7 @@ async function runImagePage(cdp: Cdp, base: string, steps: Step[]): Promise<void
     "window.__kgE2E.dialog()",
   );
   check(zoom, "dialog 打开", dialog.open, true);
-  checkTrue(zoom, "dialog 有图片 aria-label", (dialog.label ?? "").includes("题干图"));
+  checkTrue(zoom, "dialog 有图片 aria-label", (dialog.label ?? "").includes("题图"));
   for (const type of ["rawKeyDown", "keyUp"]) {
     await cdp.send("Input.dispatchKeyEvent", {
       type,
@@ -1736,16 +1736,16 @@ async function runLastQuestion(cdp: Cdp, base: string, steps: Step[]): Promise<v
   const step = makeStep(page, "question-161-red-pen-supplement");
   const initial = await evaluate<QuestionState | null>(
     cdp,
-    "window.__kgE2E.questionState(0)",
+    "window.__kgE2E.questionState(4)",
   );
   checkTrue(step, "标题含第161题", (initial?.title ?? "").includes("第161题"));
-  const picked = await evaluate<boolean>(cdp, `window.__kgE2E.chooseOption(0, "A")`);
+  const picked = await evaluate<boolean>(cdp, `window.__kgE2E.chooseOption(4, "A")`);
   checkTrue(step, "选择 A", picked);
-  await evaluate<boolean>(cdp, "window.__kgE2E.submitQuestion(0)");
+  await evaluate<boolean>(cdp, "window.__kgE2E.submitQuestion(4)");
   await sleep(350);
   const state = await evaluate<QuestionState | null>(
     cdp,
-    "window.__kgE2E.questionState(0)",
+    "window.__kgE2E.questionState(4)",
   );
   check(step, "判对（答案 A）", state?.correct ?? null, true);
   check(step, "正确答案 A", state?.answerLine ?? null, "正确答案 A");
@@ -2026,7 +2026,6 @@ async function main(): Promise<void> {
     await runLongPage(cdp, args.base, steps);
     await runLastQuestion(cdp, args.base, steps);
     await runNoStemQuestion(cdp, args.base, steps);
-    await runDeepening(cdp, args.base, steps);
     await runOverflow(cdp, args.base, steps);
 
     const network = makeStep("global", "network-4xx-5xx");

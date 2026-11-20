@@ -2359,3 +2359,45 @@ touch c1-p3 / c3-p2 / drills      0 失败（99 / 203 / 10 控件）
 - 6 个高优先级图/解析疑似错位 + 10 个中优先级计数/方向不符：只记录，不改答案；见 `docs/backlog.md`。
 - 来源年份未统一（2 位/4 位混写）；coverage.json 未生成；识别训练只到 6 类，未到页/模型。
 - 训练记录仍只存本机，不在导出/导入 envelope 内。
+
+## 49. M65 图形推理：前四讲对齐上岸啦 + 后三讲重写
+
+### 49.1 内容来源
+
+- 前四讲 21 页 / 72 题：直接取上岸啦「图推命题思维（2027）」页面 JSON（个人账号，本地缓存），正文、块顺序、解析、选项图、补充图逐字/逐块保留；只做页面 id、图片路径、题号标题、来源标签四类本地化。
+- 4.6–4.9（4 页 / 21 题）与第五~七讲（11 页 / 67 题）：上岸啦未发布这些章节，按同一教学结构用本地 2027 讲义/笔记重写；答案、题干图、选项图、解析图不变。
+- 第161题（印25未编号例题）保留在 `tuxing-c2-p4` 末尾，作为本地补充题。
+- 仅个人本机学习，`dashboard/content/` 已 gitignore；不公开、不分发。
+
+### 49.2 数据与工具
+
+- `scripts/import-tuxing-shanganla.ts`：21 页导入；先逐题校验答案/标题/来源，任何不可解析的差异不写文件；图片 sha256 去重；`image-cache.json` 让重复运行不再请求图片。
+- `scripts/audit-tuxing-shanganla.ts --check`：本地前四讲 vs 上岸啦快照，正文/块顺序/解析/选项/补充图 0 差异。
+- `scripts/rewrite-tuxing-local.ts`：4.6–4.9 与五~七讲的结构化重写；每题 7–8 段，选项诊断来自 `deepening/option-notes.json`，原解析段落 0 丢失；每页加 1 张脑图 + 1 份清单。
+- 快照与映射：`content/tuxing/import/shanganla-2027/{pages,mapping.json,summary.json,answer-overrides.json,image-cache.json}`。
+- 增强层：`content-enhancements/tuxing/manifest.json` 置空，source-compare / step-drill / 选项 note 不再应用。
+
+### 49.3 渲染新增
+
+- `raw-types.ts`：`checklist`、`mind-map`、`key-point.points[].label`、`key-point.sections[].embeddedTable`、`accordion.items[].sections`、`table.imageMaxWidth`。
+- 组件：`blocks/checklist.tsx`、`blocks/mind-map.tsx`（root → branches → children，compact/full 切换，footerFlow，390 纵向堆叠）；`key-point` / `accordion` 支持内嵌表与图；富文本补 `highlight-blue/cyan/orange/rose`、`concept-indigo/fuchsia/slate`、`underline*`、`text-orange/rose`，并把 token 内文本换行渲染为 `<br>`。
+- token 内嵌图改为相对 `assets/`（阅读页 URL 天然对应 `/tutorials/{key}/assets/`），CTA 图补 `tutorialKey`，避免落到 ziliaofenxi 资源路由。
+
+### 49.4 验收
+
+```text
+tutorial:build:tuxing --all       36 页 / 413 块 / 161 题 / 1097 唯一图 / 0 缺失 / 0 未知块
+tutorial:verify --tutorial tuxing 22/22
+verify --only=TX                  33/33
+audit-tuxing-shanganla --check    21 页 / 208 块 / 72 题，0 差异
+e2e:tuxing                        237/237 断言 / 28/28 步
+responsive（36 页 × 3 视口）       108/108
+npm test                          994/994
+typecheck / build                 0 / 通过
+```
+
+### 49.5 与旧版差异
+
+- 块数从 496 降到 401：去掉 36 页 source-compare、26 页 step-drill 与选项 note 后，正文更接近上岸啦。
+- TX-23/24/25 重写：TX-23 查上岸啦快照 hash；TX-24 查脑图/清单覆盖；TX-25 查 161 题解析段式与答案位置。数量断言仍是 36 / 161 / 25。
+- 答案覆盖 1 处：`tuxing-c3-p2-q12` 旧答案 D → 上岸啦解析 A；`tuxing-c2-p4-q01` 第161题仍为 red-pen+logic A。

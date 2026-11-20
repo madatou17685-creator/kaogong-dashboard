@@ -2,243 +2,812 @@
   "id": "tuxing-c2-p2",
   "nodeId": "tuxing-tuxing-c2-p2",
   "title": "2.2 加减同异基础：位置对应",
-  "subtitle": "第二讲 · 2.2 加减同异基础（讲义印18–20；笔记P13–14）",
   "accessLevel": "free",
   "accessible": true,
+  "subtitle": "先判断为什么是加减同异，再看相同部分保留还是消失。",
   "intro": [
-    [
-      {
-        "text": "样式规律的第一类：图案部分一样，图1和图2在相同位置做运算，得到图3。先分清相加、相减、求同、求异。"
-      }
-    ]
+    {
+      "text": "本节的重点不是背相加、求同、求异，而是先看出题者作图：图案部分一样、不是完全一样，并且相同位置的线条能对应；这个信号出现后，再看相同部分最终是保留还是消失。"
+    }
   ],
   "sectionNav": {
-    "title": "本页导航",
+    "title": "本节导航",
     "items": [
       {
-        "id": "tuxing-c2-p2-nav-1",
-        "label": "四种运算",
+        "id": "tuxingtuili2027-c2-p2-nav-1",
+        "label": "定位",
+        "targetBlockId": "tuxing-c2-p2-b1"
+      },
+      {
+        "id": "tuxingtuili2027-c2-p2-nav-2",
+        "label": "思路分组",
         "targetBlockId": "tuxing-c2-p2-b2"
       },
       {
-        "id": "tuxing-c2-p2-nav-2",
-        "label": "三者的区别",
-        "targetBlockId": "tuxing-c2-p2-b3"
-      },
-      {
-        "id": "tuxing-c2-p2-nav-3",
-        "label": "例 1–3",
+        "id": "tuxingtuili2027-c2-p2-nav-4",
+        "label": "基础例题",
         "targetBlockId": "tuxing-c2-p2-q01"
       },
       {
-        "id": "tuxing-c2-p2-nav-4",
+        "id": "tuxingtuili2027-c2-p2-nav-5",
         "label": "本页总结",
-        "targetBlockId": "tuxing-c2-p2-b9"
+        "targetBlockId": "tuxing-c2-p2-b7"
       }
     ]
   },
   "blocks": [
     {
       "id": "tuxing-c2-p2-b1",
-      "type": "section-heading",
-      "title": "一、加减同异：先看前两幅的相同部分",
-      "subtitle": "图1 + 图2 → 图3"
+      "type": "key-point",
+      "title": "考点一：加减同异｜先看部分一样，再看位置对应",
+      "titleVariant": "section",
+      "revealVariant": "subtle",
+      "showBullet": false,
+      "sections": [
+        {
+          "layout": "media-right",
+          "embeddedMedia": {
+            "src": "assets/a076d4ac66e19aac8c1b64344fd1da7b3727bcc84f7d0d9c7d169a8eee918a1f.png",
+            "alt": "加减同异要求相同位置对应",
+            "maxWidth": "24rem"
+          },
+          "points": [
+            {
+              "label": "出题者作图",
+              "content": [
+                {
+                  "text": "第一眼先问：为什么这些图要这样画？出题者通常让"
+                },
+                {
+                  "text": "图案部分一样",
+                  "style": "concept-blue"
+                },
+                {
+                  "text": "（相同位置的线条）"
+                },
+                {
+                  "text": "，但整体"
+                },
+                {
+                  "text": "不是完全一样",
+                  "style": "underline-wavy"
+                },
+                {
+                  "text": "，并且"
+                },
+                {
+                  "text": "相同位置的线条",
+                  "style": "highlight-cyan"
+                },
+                {
+                  "text": "能对应；这不是装饰，而是在提示你先定位"
+                },
+                {
+                  "text": "加减同异",
+                  "style": "concept-amber"
+                },
+                {
+                  "text": "。"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "layout": "stack",
+          "points": [
+            {
+              "label": "解题思路",
+              "content": [
+                {
+                  "text": "前两幅图运算得到图三，具体看"
+                },
+                {
+                  "text": "相加",
+                  "style": "concept-orange"
+                },
+                {
+                  "text": "、"
+                },
+                {
+                  "text": "相减",
+                  "style": "concept-slate"
+                },
+                {
+                  "text": "、"
+                },
+                {
+                  "text": "求同",
+                  "style": "concept-cyan"
+                },
+                {
+                  "text": "、"
+                },
+                {
+                  "text": "求异",
+                  "style": "concept-purple"
+                },
+                {
+                  "text": "；先对位置，再看相同部分在图三是保留还是消失。"
+                }
+              ]
+            },
+            {
+              "label": "题型提示",
+              "content": [
+                {
+                  "text": "高频：最常见的关系是"
+                },
+                {
+                  "text": "图1和图2，"
+                },
+                {
+                  "text": "运算得到图3",
+                  "style": "underline-wavy"
+                },
+                {
+                  "text": "；出题形式主要见于"
+                },
+                {
+                  "text": "两组图",
+                  "style": "concept-teal"
+                },
+                {
+                  "text": "和"
+                },
+                {
+                  "text": "九宫格",
+                  "style": "concept-indigo"
+                },
+                {
+                  "text": "。"
+                }
+              ],
+              "children": [
+                {
+                  "label": "为什么不是一组图",
+                  "content": [
+                    {
+                      "text": "两组图和九宫格都能形成"
+                    },
+                    {
+                      "text": "图1和图2运算得到图3",
+                      "style": "underline-wavy"
+                    },
+                    {
+                      "text": "的完整运算单元；一组图只有连续排列，缺少两个图运算得到第三图的结构，所以不能用这种方式考"
+                    },
+                    {
+                      "text": "加减同异",
+                      "style": "concept-amber"
+                    },
+                    {
+                      "text": "。"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "为什么不是对称",
+              "content": [
+                {
+                  "text": "如果只是考对称，出题者没必要让圆、正方形、线条反复在"
+                },
+                {
+                  "text": "相同位置",
+                  "style": "highlight-cyan"
+                },
+                {
+                  "text": "对上；这种刻意对上，是在提示做相同位置运算。"
+                }
+              ]
+            },
+            {
+              "label": "定位后的动作",
+              "content": [
+                {
+                  "text": "定位后再算：先看前两幅图"
+                },
+                {
+                  "text": "相同位置的线条",
+                  "style": "highlight-cyan"
+                },
+                {
+                  "text": "，到第三幅图是"
+                },
+                {
+                  "text": "保留",
+                  "style": "highlight-green"
+                },
+                {
+                  "text": "还是"
+                },
+                {
+                  "text": "消失",
+                  "style": "highlight-rose"
+                },
+                {
+                  "text": "。保留 → "
+                },
+                {
+                  "text": "相加",
+                  "style": "concept-orange"
+                },
+                {
+                  "text": " / "
+                },
+                {
+                  "text": "求同",
+                  "style": "concept-cyan"
+                },
+                {
+                  "text": "；消失 → "
+                },
+                {
+                  "text": "求异",
+                  "style": "concept-purple"
+                },
+                {
+                  "text": "；对不上再考虑谁动。"
+                }
+              ]
+            }
+          ]
+        }
+      ]
     },
     {
       "id": "tuxing-c2-p2-b2",
-      "type": "key-point",
-      "title": "四种运算",
-      "revealVariant": "list",
-      "points": [
-        {
-          "content": [
-            [
-              "相加：",
-              "strong"
-            ],
-            "图1和图2的线条全部保留，叠加得到图3。"
-          ]
-        },
-        {
-          "content": [
-            [
-              "相减：",
-              "strong"
-            ],
-            "从图1中去掉图2的线条，剩下的给图3。"
-          ]
-        },
-        {
-          "content": [
-            [
-              "求同：",
-              "strong"
-            ],
-            "只保留图1和图2都有的线条。"
-          ]
-        },
-        {
-          "content": [
-            [
-              "求异：",
-              "strong"
-            ],
-            "删除相同线条，只保留不同的线条，再重新组合；求异是高频考点。"
-          ]
-        }
-      ]
-    },
-    {
-      "id": "tuxing-c2-p2-b3",
-      "type": "key-point",
-      "title": "求同 / 求异 / 相减的区别",
-      "revealVariant": "list",
-      "points": [
-        {
-          "content": [
-            [
-              "求同：",
-              "strong"
-            ],
-            "“都有的”留下。"
-          ]
-        },
-        {
-          "content": [
-            [
-              "求异：",
-              "strong"
-            ],
-            "“相同的”删掉，不同的重新组合。"
-          ]
-        },
-        {
-          "content": [
-            [
-              "相减：",
-              "strong"
-            ],
-            "从一个图里减掉另一个图的线，不重新组合。"
-          ]
-        },
-        {
-          "content": [
-            [
-              "判断顺序：",
-              "strong"
-            ],
-            "先看前两幅相同部分，再看图3有没有重新组合；重新组合多为求异。"
-          ]
-        }
-      ]
-    },
-    {
-      "id": "tuxing-c2-p2-b4",
-      "type": "compare",
-      "title": "求同 vs 求异",
-      "leftTitle": "求同：留下共同部分",
-      "rightTitle": "求异：删除共同部分",
-      "leftItems": [
-        {
-          "content": [
-            {
-              "text": "图1和图2都有的线条。"
-            }
-          ]
-        },
-        {
-          "content": [
-            {
-              "text": "图3只保留这一部分。"
-            }
-          ]
-        },
-        {
-          "content": [
-            {
-              "text": "常见于九宫格第一行/第一列。"
-            }
-          ]
-        }
-      ],
-      "rightItems": [
-        {
-          "content": [
-            {
-              "text": "图1和图2相同的线条删掉。"
-            }
-          ]
-        },
-        {
-          "content": [
-            {
-              "text": "不同的线条重新组合。"
-            }
-          ]
-        },
-        {
-          "content": [
-            {
-              "text": "高频；注意“重新组合”与相减的区别。"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "id": "tuxing-c2-p2-b5",
       "type": "table",
-      "title": "加减同异题的信号",
-      "columns": [
-        "信号",
-        "说明",
-        "做法"
+      "title": "四种运算：先分两组思路，再展开看具体运算",
+      "variant": "knowledge-expansion",
+      "intro": [
+        [
+          {
+            "text": "先按前两幅图的"
+          },
+          {
+            "text": "共同部分",
+            "style": "highlight-green"
+          },
+          {
+            "text": "到图3中是"
+          },
+          {
+            "text": "保留",
+            "style": "highlight-green"
+          },
+          {
+            "text": "还是"
+          },
+          {
+            "text": "消失",
+            "style": "highlight-rose"
+          },
+          {
+            "text": "分成两组；再展开看每组里的具体运算。"
+          }
+        ]
       ],
+      "columns": [
+        "思路分组",
+        "判断信号",
+        "包含运算",
+        "展开"
+      ],
+      "columnWidths": [
+        "20%",
+        "34%",
+        "31%",
+        "15%"
+      ],
+      "noWrapColumns": [
+        0,
+        3
+      ],
+      "centerColumns": [
+        0,
+        2,
+        3
+      ],
+      "expansionColumnIndex": 3,
       "rows": [
         [
-          "图案部分一样",
-          "相同位置有相同线条",
-          "走加减同异"
+          [
+            {
+              "text": "共同部分保留",
+              "style": "highlight-green"
+            }
+          ],
+          [
+            {
+              "text": "前两幅图一样的线条在图3中还在。"
+            }
+          ],
+          [
+            {
+              "text": "相加",
+              "style": "concept-orange"
+            },
+            {
+              "text": " / "
+            },
+            {
+              "text": "求同",
+              "style": "concept-cyan"
+            }
+          ],
+          "详情"
         ],
         [
-          "图3线条变少",
-          "可能求同/相减",
-          "先看共同部分"
-        ],
-        [
-          "图3出现新组合",
-          "可能求异",
-          "相同删除，再重组"
-        ],
-        [
-          "两组图",
-          "左边三幅给规则",
-          "左边定规则，右边套用"
+          [
+            {
+              "text": "共同部分消失",
+              "style": "highlight-rose"
+            }
+          ],
+          [
+            {
+              "text": "前两幅图一样的线条在图3中被删掉。"
+            }
+          ],
+          [
+            {
+              "text": "相减",
+              "style": "concept-slate"
+            },
+            {
+              "text": " / "
+            },
+            {
+              "text": "求异",
+              "style": "concept-purple"
+            }
+          ],
+          "详情"
         ]
-      ]
+      ],
+      "expandableRows": {
+        "0": {
+          "title": [
+            {
+              "text": "共同部分保留：再看不同部分是否也保留"
+            }
+          ],
+          "revealLabel": "展开这一组",
+          "hideLabel": "收起这一组",
+          "content": [
+            [
+              {
+                "text": "这一组先确认"
+              },
+              {
+                "text": "共同部分保留",
+                "style": "highlight-green"
+              },
+              {
+                "text": "；如果"
+              },
+              {
+                "text": "不同部分",
+                "style": "highlight-orange"
+              },
+              {
+                "text": "也保留，就是相加；如果不同部分删除，只剩共同部分，就是求同。"
+              }
+            ]
+          ],
+          "sections": [
+            {
+              "label": [
+                {
+                  "text": "相加",
+                  "style": "concept-orange"
+                }
+              ],
+              "title": [
+                {
+                  "text": "共同＋不同都保留",
+                  "style": "strong"
+                }
+              ],
+              "media": {
+                "src": "assets/e5c8a81a54a7cfbc17a3af3efd055393d27b4673d6e8c8f1453dc3f7cba46569.png",
+                "alt": "相加运算：共同部分和不同部分都保留",
+                "maxWidth": "18rem"
+              },
+              "content": [
+                [
+                  {
+                    "text": "判断依据："
+                  },
+                  {
+                    "text": "共同部分",
+                    "style": "highlight-green"
+                  },
+                  {
+                    "text": "保留，"
+                  },
+                  {
+                    "text": "双方不同部分",
+                    "style": "highlight-orange"
+                  },
+                  {
+                    "text": "也保留。"
+                  }
+                ],
+                [
+                  {
+                    "text": "完整变化：标出共同十字 → 确认十字保留 → 方框和菱形外轮廓也保留，最终"
+                  },
+                  {
+                    "text": "把两图全部叠加",
+                    "style": "underline-wavy"
+                  },
+                  {
+                    "text": "。"
+                  }
+                ],
+                [
+                  {
+                    "text": "考试权重："
+                  },
+                  {
+                    "text": "低频",
+                    "style": "concept-amber"
+                  },
+                  {
+                    "text": "；基础题知道“共同与不同都保留”即可。"
+                  }
+                ]
+              ]
+            },
+            {
+              "label": [
+                {
+                  "text": "求同",
+                  "style": "concept-cyan"
+                }
+              ],
+              "title": [
+                {
+                  "text": "只留共同部分",
+                  "style": "strong"
+                }
+              ],
+              "media": {
+                "src": "assets/e81e1d4d8b367f27029337758b7427a590256dedf7bf18c005fcf8ba9678cd1b.png",
+                "alt": "求同运算：只保留共同部分",
+                "maxWidth": "18rem"
+              },
+              "content": [
+                [
+                  {
+                    "text": "判断依据："
+                  },
+                  {
+                    "text": "共同部分",
+                    "style": "highlight-green"
+                  },
+                  {
+                    "text": "保留，"
+                  },
+                  {
+                    "text": "不同部分",
+                    "style": "highlight-orange"
+                  },
+                  {
+                    "text": "删除。"
+                  }
+                ],
+                [
+                  {
+                    "text": "完整变化：对齐位置并标出共有十字，删除方框与菱形外轮廓，结果"
+                  },
+                  {
+                    "text": "只剩两图交集",
+                    "style": "underline-wavy"
+                  },
+                  {
+                    "text": "。"
+                  }
+                ],
+                [
+                  {
+                    "text": "考试权重："
+                  },
+                  {
+                    "text": "低频",
+                    "style": "concept-amber"
+                  },
+                  {
+                    "text": "；属于基础考法。"
+                  }
+                ]
+              ]
+            }
+          ]
+        },
+        "1": {
+          "title": [
+            {
+              "text": "共同部分消失：再看有无方向和主次"
+            }
+          ],
+          "revealLabel": "展开这一组",
+          "hideLabel": "收起这一组",
+          "content": [
+            [
+              {
+                "text": "这一组先确认"
+              },
+              {
+                "text": "共同部分消失",
+                "style": "highlight-rose"
+              },
+              {
+                "text": "；再看结果是只留图1余量，还是把两图各自不同部分重新组合。"
+              }
+            ]
+          ],
+          "sections": [
+            {
+              "label": [
+                {
+                  "text": "相减",
+                  "style": "concept-slate"
+                }
+              ],
+              "title": [
+                {
+                  "text": "只留图1余量",
+                  "style": "strong"
+                }
+              ],
+              "media": {
+                "src": "assets/fe614d3e5a7ad18e9009b508e8bd084f9cb8a9f7425a944d87607dffb795798c.png",
+                "alt": "相减运算：图1减去图2的共有部分",
+                "maxWidth": "18rem"
+              },
+              "content": [
+                [
+                  {
+                    "text": "判断依据：相减有"
+                  },
+                  {
+                    "text": "明确方向",
+                    "style": "highlight-blue"
+                  },
+                  {
+                    "text": "，先确定图1，再用图2减掉"
+                  },
+                  {
+                    "text": "两图共有的线条",
+                    "style": "highlight-green"
+                  },
+                  {
+                    "text": "。"
+                  }
+                ],
+                [
+                  {
+                    "text": "完整变化：图1减去图2的共有部分，"
+                  },
+                  {
+                    "text": "只保留图1剩下的方框",
+                    "style": "underline-wavy"
+                  },
+                  {
+                    "text": "；图2独有的菱形不参与重组。"
+                  }
+                ],
+                [
+                  {
+                    "text": "考试权重："
+                  },
+                  {
+                    "text": "极低频",
+                    "style": "concept-slate"
+                  },
+                  {
+                    "text": "；理解方向性即可。"
+                  }
+                ]
+              ]
+            },
+            {
+              "label": [
+                {
+                  "text": "求异",
+                  "style": "concept-purple"
+                }
+              ],
+              "title": [
+                {
+                  "text": "共同消失，差异重组",
+                  "style": "strong"
+                }
+              ],
+              "media": {
+                "src": "assets/de52d299db0ea6b2d87eed3615543decb4f5342e4cacd8f03dfa6df65c12bf2e.png",
+                "alt": "求异运算：共同部分删除，不同部分重组",
+                "maxWidth": "18rem"
+              },
+              "content": [
+                [
+                  {
+                    "text": "判断依据："
+                  },
+                  {
+                    "text": "共同部分消失",
+                    "style": "highlight-rose"
+                  },
+                  {
+                    "text": "，"
+                  },
+                  {
+                    "text": "双方不同部分",
+                    "style": "highlight-orange"
+                  },
+                  {
+                    "text": "保留并重组。"
+                  }
+                ],
+                [
+                  {
+                    "text": "完整变化：删掉共有十字，把图1不同的方框和图2不同的菱形重新组合，得到"
+                  },
+                  {
+                    "text": "方框套菱形的结果",
+                    "style": "underline-wavy"
+                  },
+                  {
+                    "text": "。"
+                  }
+                ],
+                [
+                  {
+                    "text": "考试权重："
+                  },
+                  {
+                    "text": "最高频",
+                    "style": "concept-purple"
+                  },
+                  {
+                    "text": "；基础题中优先验证共同部分是否消失。"
+                  }
+                ]
+              ]
+            },
+            {
+              "label": [
+                {
+                  "text": "特殊情况",
+                  "style": "concept-amber"
+                }
+              ],
+              "title": [
+                {
+                  "text": "图2没有新的不同部分时，"
+                },
+                {
+                  "text": "相减",
+                  "style": "concept-slate"
+                },
+                {
+                  "text": "和"
+                },
+                {
+                  "text": "求异",
+                  "style": "concept-purple"
+                },
+                {
+                  "text": "结果相同"
+                }
+              ],
+              "media": {
+                "src": "assets/b20fbac5ed70fc155862501fd75c93c3347150896eafce107b8b08c1ed4ab415.png",
+                "alt": "求异和相减特殊情况：图2没有新的不同部分时结果相同",
+                "maxWidth": "18rem"
+              },
+              "content": [
+                [
+                  {
+                    "text": "边界条件：图2除了"
+                  },
+                  {
+                    "text": "共同十字",
+                    "style": "highlight-green"
+                  },
+                  {
+                    "text": "之外，"
+                  },
+                  {
+                    "text": "没有新的不同部分",
+                    "style": "highlight-orange"
+                  },
+                  {
+                    "text": "。"
+                  }
+                ],
+                [
+                  {
+                    "text": "用"
+                  },
+                  {
+                    "text": "相减",
+                    "style": "concept-slate"
+                  },
+                  {
+                    "text": "看：图1减去两图共有十字，剩下图1外框；用"
+                  },
+                  {
+                    "text": "求异",
+                    "style": "concept-purple"
+                  },
+                  {
+                    "text": "看：删掉共同十字后，图2没有差异部分可重组，所以"
+                  },
+                  {
+                    "text": "结果也只剩方框",
+                    "style": "underline-wavy"
+                  },
+                  {
+                    "text": "。"
+                  }
+                ],
+                [
+                  {
+                    "text": "考试提醒：这是源课强调的"
+                  },
+                  {
+                    "text": "特殊情况",
+                    "style": "concept-amber"
+                  },
+                  {
+                    "text": "；相减几乎不考，基础阶段更多关注"
+                  },
+                  {
+                    "text": "求异",
+                    "style": "concept-purple"
+                  },
+                  {
+                    "text": "。"
+                  }
+                ]
+              ]
+            }
+          ]
+        }
+      }
     },
     {
       "id": "tuxing-c2-p2-q01",
       "type": "example-reveal",
+      "title": "例1 相加 · 讲义印19/笔记P13",
       "source": "【2026联考事业】",
       "sourceBadgeVariant": "heading",
-      "title": "例1 相加 · 讲义印19/笔记P13",
       "isRealQuestion": true,
       "wrongNotebookEligible": false,
       "questionId": 1,
-      "stem": "从所给的四个选项中，选择最合适的一个填入问号处，使之呈现一定的规律性。",
+      "stem": [
+        {
+          "text": "从所给的四个选项中，选择最合适的一个填入问号处，使之呈现一定的规律性。"
+        }
+      ],
       "stemMedia": {
-        "src": "assets/a02dd7d6f701d9bdf466776b5059b8d49be84013c2c2223c12cfa507a51f8028.png",
-        "alt": "例1 相加 · 讲义印19/笔记P13 题干图",
-        "maxWidth": "44rem"
+        "src": "assets/d764c2718bf6c0b247977d610f96c81584431c81b8795bcacdb58a2a41a8a7a6.png",
+        "alt": "例1题干图（不含选项）",
+        "maxWidth": "28rem"
       },
       "options": [
         {
           "key": "A",
           "text": [],
           "media": {
-            "src": "assets/00b6699d6a5b2c2380d215147c02cfd9c6fdf92e84998fb2e5349aafa9226be7.png",
-            "alt": "例1 相加 · 讲义印19/笔记P13 选项 A",
+            "src": "assets/d0b7575ef198cf20aaacf5bac585cb65ac08adcfbcef2318469d500cbf8c250e.png",
+            "alt": "例1选项A图形",
             "maxWidth": "8.5rem"
           }
         },
@@ -246,8 +815,8 @@
           "key": "B",
           "text": [],
           "media": {
-            "src": "assets/f00693a3eb2b2deb9cddd3632c465fc583c8dfa5634437c63137615656d9093f.png",
-            "alt": "例1 相加 · 讲义印19/笔记P13 选项 B",
+            "src": "assets/7ab0d4d8b8b32b0bce779631aab63e91e495854b8539f6d82f0cf11ddf37a9eb.png",
+            "alt": "例1选项B图形",
             "maxWidth": "8.5rem"
           }
         },
@@ -255,8 +824,8 @@
           "key": "C",
           "text": [],
           "media": {
-            "src": "assets/33c274905b1ef31582c897cee0191ec55ef8c37fdd0d4514d4a441a3351d3b68.png",
-            "alt": "例1 相加 · 讲义印19/笔记P13 选项 C",
+            "src": "assets/5adabd7fac6a44127e02f70138aae40e85b1b482e91b2a7be80019bd97f045fe.png",
+            "alt": "例1选项C图形",
             "maxWidth": "8.5rem"
           }
         },
@@ -264,8 +833,8 @@
           "key": "D",
           "text": [],
           "media": {
-            "src": "assets/866287a8ea3a54f53f97e5244fef6907f744d73b98b46513ce5b81f14a961580.png",
-            "alt": "例1 相加 · 讲义印19/笔记P13 选项 D",
+            "src": "assets/a6568f21a33c721dfb312c7bff4b5ff5f5f94d6297e927dcefe89a5666e49d91.png",
+            "alt": "例1选项D图形",
             "maxWidth": "8.5rem"
           }
         }
@@ -274,38 +843,82 @@
       "analysis": [
         [
           {
-            "text": "【识别入口】",
+            "text": "【学习重点】",
             "style": "strong"
           },
           {
-            "text": "九宫格，每幅由两个相同位置的三角形/方块组成，图案部分一样，走加减同异。"
+            "text": "本题先抓两件事："
+          },
+          {
+            "text": "① 如何识别考点",
+            "style": "concept-blue"
+          },
+          {
+            "text": "；"
+          },
+          {
+            "text": "② 加减同异里到底是相加还是求异",
+            "style": "concept-orange"
+          },
+          {
+            "text": "。"
           }
         ],
         [
           {
-            "text": "【规律】",
+            "text": "【为什么定位到加减同异】",
             "style": "strong"
           },
           {
-            "text": "每一行图1和图2直接相加，相同位置的线条叠加得到图3；重叠处保留。"
+            "text": "九宫格本身提示可以先看图1、图2到图3的运算关系；接下来再判断怎么运算：三角形、外轮廓等"
+          },
+          {
+            "text": "图案部分一样",
+            "style": "concept-blue"
+          },
+          {
+            "text": "、不是完全一样，并且相同位置的线条能对应；这说明出题者让我们做相同位置运算。"
           }
         ],
         [
           {
-            "text": "【推演】",
+            "text": "【混淆点】",
             "style": "strong"
           },
           {
-            "text": "第一行两个三角形拼成蝴蝶形，第二行拼成 X 形；第三行两个“U+三角”叠加后应有四个三角形。"
+            "text": "如果是求异，相同外框应该被删掉；但第三幅图保留了外框，所以不能按求异，只能按"
+          },
+          {
+            "text": "相加",
+            "style": "concept-orange"
+          },
+          {
+            "text": "。"
           }
         ],
         [
           {
-            "text": "【对照选项】",
+            "text": "【复合难点】",
             "style": "strong"
           },
           {
-            "text": "A 保留了左右两组三角形；B、C、D 都少了或多了三角形。"
+            "text": "相加后，局部重叠的黑色区域会变白，这是本题的新难点：先相加，再处理"
+          },
+          {
+            "text": "相同区域颜色变白",
+            "style": "highlight-orange"
+          },
+          {
+            "text": "。"
+          }
+        ],
+        [
+          {
+            "text": "【排选项】",
+            "style": "strong"
+          },
+          {
+            "text": "第三排相加后会形成较大的菱形结构，C、D 的菱形偏小，B 结构不完整，A 最匹配。"
           }
         ],
         [
@@ -314,45 +927,54 @@
             "style": "strong"
           },
           {
-            "text": "选 "
-          },
-          {
-            "text": "A",
-            "style": "highlight-green"
-          },
-          {
-            "text": "。"
+            "text": "选 A。"
           }
         ]
       ],
-      "answerVerified": true,
-      "answerSource": "answer-key",
-      "answerNote": "讲义参考答案 印104–105：第二节 样式规律 加减同异",
       "showAnalysisToggle": true,
-      "defaultShowAnalysis": false
+      "defaultShowAnalysis": false,
+      "analysisSupplements": [
+        {
+          "id": "tuxing-c2-p2-q01-s1",
+          "insertAfterLine": 0,
+          "layout": "float-right",
+          "embeddedMedia": {
+            "src": "assets/e2b36d26046e5db5bdde61ec0ae8f6a5e5871ab9b8b1d3f13e3aba2f279f2e03.png",
+            "alt": "例1过程图：相加并处理重叠区域",
+            "maxWidth": "17rem"
+          }
+        }
+      ],
+      "answerVerified": true,
+      "answerSource": "shanganla",
+      "answerNote": "上岸啦图推命题思维（2027）· tuxingtuili2027-c2-p2 · 页面答案 A"
     },
     {
       "id": "tuxing-c2-p2-q02",
       "type": "example-reveal",
+      "title": "例2 求同 · 讲义印20/笔记P13",
       "source": "【2022四川事业】",
       "sourceBadgeVariant": "heading",
-      "title": "例2 求同 · 讲义印20/笔记P13",
       "isRealQuestion": true,
       "wrongNotebookEligible": false,
       "questionId": 2,
-      "stem": "从所给的四个选项中，选择最合适的一个填入问号处，使之呈现一定的规律性。",
+      "stem": [
+        {
+          "text": "请从所给的四个选项中，选择最合适的一个填入问号处，使之呈现一定的规律性。"
+        }
+      ],
       "stemMedia": {
-        "src": "assets/67a5d75ae0ea3ba90ed368ce30b76ccd90590e2fb950fccc584b6ca5d21075fa.png",
-        "alt": "例2 求同 · 讲义印20/笔记P13 题干图",
-        "maxWidth": "44rem"
+        "src": "assets/9922e405151a37c916cede0ee7d28482cf4415a1c5bf50a659066885b58f036a.png",
+        "alt": "例2题干图（不含选项）",
+        "maxWidth": "27rem"
       },
       "options": [
         {
           "key": "A",
           "text": [],
           "media": {
-            "src": "assets/60866657936631b14ff28a3410074fafb207fe8de7cd438075885ea3861a3ac1.png",
-            "alt": "例2 求同 · 讲义印20/笔记P13 选项 A",
+            "src": "assets/2b172b21f6c34e6bb7411d8d97554bebb2f3a909a010a9b5e4681fa7cf0d60b2.png",
+            "alt": "例2选项A图形",
             "maxWidth": "8.5rem"
           }
         },
@@ -360,8 +982,8 @@
           "key": "B",
           "text": [],
           "media": {
-            "src": "assets/c519af496bc354b195e719c1ecbbdca5bf5b4822298ed80c04114e200f7f9940.png",
-            "alt": "例2 求同 · 讲义印20/笔记P13 选项 B",
+            "src": "assets/64d7e813c10280ba075c5baeb5febe3c2e92ad48022f3c770f990e210a0c3fbd.png",
+            "alt": "例2选项B图形",
             "maxWidth": "8.5rem"
           }
         },
@@ -369,8 +991,8 @@
           "key": "C",
           "text": [],
           "media": {
-            "src": "assets/ade5fc384f408fda1181d5c92d9aba121da3f54103db178fb3edf0f2b47bf57f.png",
-            "alt": "例2 求同 · 讲义印20/笔记P13 选项 C",
+            "src": "assets/d95a402b7a863ad0b1c2f3e45c099226fe720d869094581b99a088fc9e198186.png",
+            "alt": "例2选项C图形",
             "maxWidth": "8.5rem"
           }
         },
@@ -378,8 +1000,8 @@
           "key": "D",
           "text": [],
           "media": {
-            "src": "assets/3822245dcea4a35285e4cbe4524a39e8d8c577aaf1c5f564a6d6fc45d3d8b37c.png",
-            "alt": "例2 求同 · 讲义印20/笔记P13 选项 D",
+            "src": "assets/f1400b2c21977d475dfcb8930998f80619f8408c78bec37824300a9002da118d.png",
+            "alt": "例2选项D图形",
             "maxWidth": "8.5rem"
           }
         }
@@ -388,38 +1010,66 @@
       "analysis": [
         [
           {
-            "text": "【识别入口】",
+            "text": "【学习重点】",
             "style": "strong"
           },
           {
-            "text": "九宫格，图1、图2的图形部分重合，图3只留下共同部分。"
+            "text": "本题继续抓两件事："
+          },
+          {
+            "text": "① 如何识别考点",
+            "style": "concept-blue"
+          },
+          {
+            "text": "；"
+          },
+          {
+            "text": "② 通过图三反推具体运算",
+            "style": "concept-cyan"
+          },
+          {
+            "text": "。"
           }
         ],
         [
           {
-            "text": "【规律】",
+            "text": "【为什么定位到加减同异】",
             "style": "strong"
           },
           {
-            "text": "求同：只保留图1和图2在相同位置都有的线条/图形，不同部分删除。"
+            "text": "九宫格本身提示可以先看图1、图2到图3的运算关系；接下来再判断怎么运算：前两幅图之间有关联，图案"
+          },
+          {
+            "text": "部分一样",
+            "style": "concept-blue"
+          },
+          {
+            "text": "，又不是完全一样，并且相同位置的线条和块能对应，所以定位到加减同异。"
           }
         ],
         [
           {
-            "text": "【推演】",
+            "text": "【图三反推】",
             "style": "strong"
           },
           {
-            "text": "第一行留下四个角的小方块，第二行留下一排四个三角形，第三行两组六边形只有中间一个重合。"
+            "text": "第三幅图中留下的是前两幅图相同位置的部分，说明本题是"
+          },
+          {
+            "text": "求同",
+            "style": "concept-cyan"
+          },
+          {
+            "text": "：相同保留，不同删除。"
           }
         ],
         [
           {
-            "text": "【对照选项】",
+            "text": "【带入第三排】",
             "style": "strong"
           },
           {
-            "text": "D 只剩一个六边形；A、B、C 都把不同部分也留下了。"
+            "text": "第三排只有中间白色部分能同时对应，其余外框和内部状态都不相同，应删除。"
           }
         ],
         [
@@ -428,73 +1078,82 @@
             "style": "strong"
           },
           {
-            "text": "选 "
-          },
-          {
-            "text": "D",
-            "style": "highlight-green"
-          },
-          {
-            "text": "。"
+            "text": "选 D。"
           }
         ]
       ],
-      "answerVerified": true,
-      "answerSource": "answer-key",
-      "answerNote": "讲义参考答案 印104–105：第二节 样式规律 加减同异",
       "showAnalysisToggle": true,
-      "defaultShowAnalysis": false
+      "defaultShowAnalysis": false,
+      "analysisSupplements": [
+        {
+          "id": "tuxing-c2-p2-q02-s1",
+          "insertAfterLine": 0,
+          "layout": "float-right",
+          "embeddedMedia": {
+            "src": "assets/a13c502de5867240f8e3e602aee80aab930388147dfe5e31a054bf6952a3d7f6.png",
+            "alt": "例2过程图：保留前两幅图的相同部分",
+            "maxWidth": "18rem"
+          }
+        }
+      ],
+      "answerVerified": true,
+      "answerSource": "shanganla",
+      "answerNote": "上岸啦图推命题思维（2027）· tuxingtuili2027-c2-p2 · 页面答案 D"
     },
     {
       "id": "tuxing-c2-p2-q03",
       "type": "example-reveal",
+      "title": "例3 求异 · 讲义印20/笔记P14",
       "source": "【2026天津事业】",
       "sourceBadgeVariant": "heading",
-      "title": "例3 求异 · 讲义印20/笔记P14",
       "isRealQuestion": true,
       "wrongNotebookEligible": false,
       "questionId": 3,
-      "stem": "从所给的四个选项中，选择最合适的一个填入问号处，使之呈现一定的规律性。",
+      "stem": [
+        {
+          "text": "题目中的图形呈现一定规律性。根据这种规律，最有可能出现在？处的图形是。"
+        }
+      ],
       "stemMedia": {
-        "src": "assets/678eff9ce9d0e73e527babd5f8b7283ac0e61ee1a1538a198e2e217083158f07.png",
-        "alt": "例3 求异 · 讲义印20/笔记P14 题干图",
-        "maxWidth": "44rem"
+        "src": "assets/68bf53059a8d2d30627a6e902c905e8e50543e055b47954b02c297bc6ea746fa.png",
+        "alt": "例3题干图（不含选项）",
+        "maxWidth": "42rem"
       },
       "options": [
         {
           "key": "A",
           "text": [],
           "media": {
-            "src": "assets/fb3ce8f4dcdcfe744bac9f301dd3a8e827bb3ba59492368d01a8e61403eda898.png",
-            "alt": "例3 求异 · 讲义印20/笔记P14 选项 A",
-            "maxWidth": "8.5rem"
+            "src": "assets/95446fb6482ebe5667f89ea85589b121539d899d4e132c22155643488270c5c4.png",
+            "alt": "例3选项A图形",
+            "maxWidth": "8rem"
           }
         },
         {
           "key": "B",
           "text": [],
           "media": {
-            "src": "assets/000a9acdcc052fb15343e267e91ddd46ff703c83cdb624319fe0079c281ca81d.png",
-            "alt": "例3 求异 · 讲义印20/笔记P14 选项 B",
-            "maxWidth": "8.5rem"
+            "src": "assets/ad3b396aea858615d428f464565b93eb3bf9f0662519a6af8c71b5a0eded572c.png",
+            "alt": "例3选项B图形",
+            "maxWidth": "8rem"
           }
         },
         {
           "key": "C",
           "text": [],
           "media": {
-            "src": "assets/b02cfb415de546eed61b86f344a5a6ad9a6b040ce8b67af876efa0b2da91a2be.png",
-            "alt": "例3 求异 · 讲义印20/笔记P14 选项 C",
-            "maxWidth": "8.5rem"
+            "src": "assets/bdd9ee82fc3d1874558ac2441ce686b85c4a9d2e9f486aede46785a21f8bee52.png",
+            "alt": "例3选项C图形",
+            "maxWidth": "8rem"
           }
         },
         {
           "key": "D",
           "text": [],
           "media": {
-            "src": "assets/385d25bb92c4d4a690e1bce8cf824a19a28ee82e60abc8a6c624b730824e3564.png",
-            "alt": "例3 求异 · 讲义印20/笔记P14 选项 D",
-            "maxWidth": "8.5rem"
+            "src": "assets/e9c2be9e3e390c309642ab750cb031d216cb7503d8372948a2d02215b8c14f85.png",
+            "alt": "例3选项D图形",
+            "maxWidth": "8rem"
           }
         }
       ],
@@ -502,38 +1161,66 @@
       "analysis": [
         [
           {
-            "text": "【识别入口】",
+            "text": "【学习重点】",
             "style": "strong"
           },
           {
-            "text": "两组图，左边三幅先给规则，右边三幅套用；图形部分一样。"
+            "text": "本题同样抓两件事："
+          },
+          {
+            "text": "① 如何识别考点",
+            "style": "concept-blue"
+          },
+          {
+            "text": "；"
+          },
+          {
+            "text": "② 通过图三反推并落实求异",
+            "style": "concept-purple"
+          },
+          {
+            "text": "。"
           }
         ],
         [
           {
-            "text": "【规律】",
+            "text": "【为什么定位到加减同异】",
             "style": "strong"
           },
           {
-            "text": "求异：图1和图2相同位置的线条删除，只保留不同的线条并重新组合。"
+            "text": "两组图可以先看图1、图2到图3的运算关系；再看 L 形、C 形等线条有"
+          },
+          {
+            "text": "部分一样",
+            "style": "concept-blue"
+          },
+          {
+            "text": "，又不是完全一样，并且相同位置的线条能对应，所以定位到加减同异。"
           }
         ],
         [
           {
-            "text": "【推演】",
+            "text": "【图三反推】",
             "style": "strong"
           },
           {
-            "text": "左边第一组半圆、短线、圆点按求异得到图3；右边方框内的斜线与三角形求异后，应只剩斜线方向不同的部分。"
+            "text": "第三幅图保留的是不同部分，所以是"
+          },
+          {
+            "text": "求异",
+            "style": "concept-purple"
+          },
+          {
+            "text": "：相同线条抵消，不同线条留下。"
           }
         ],
         [
           {
-            "text": "【对照选项】",
+            "text": "【易错点】",
             "style": "strong"
           },
           {
-            "text": "A 保留了求异后的斜线；B、C、D 都把相同部分留了下来。"
+            "text": "A、B 的差别在右下角线条。该线条在前两幅图中都出现，求异时应删掉，所以 B 不能选。"
           }
         ],
         [
@@ -542,20 +1229,10 @@
             "style": "strong"
           },
           {
-            "text": "选 "
-          },
-          {
-            "text": "A",
-            "style": "highlight-green"
-          },
-          {
-            "text": "。"
+            "text": "选 A。"
           }
         ]
       ],
-      "answerVerified": true,
-      "answerSource": "answer-key",
-      "answerNote": "讲义参考答案 印104–105：第二节 样式规律 加减同异",
       "showAnalysisToggle": true,
       "defaultShowAnalysis": false,
       "analysisSupplements": [
@@ -564,52 +1241,76 @@
           "insertAfterLine": 0,
           "layout": "float-right",
           "embeddedMedia": {
-            "src": "assets/a1eeb53d35c6123ed78f661434a78eca2ba9ae26e378bdd5f0eeb8102455beb0.png",
-            "alt": "例3 求异 · 讲义印20/笔记P14 解析图",
-            "maxWidth": "30rem"
+            "src": "assets/754b509d2fb42bde640896bf91bdeb27a555d01b39190218f984dfdb8817e49e.png",
+            "alt": "例3过程图：删除相同部分并保留不同部分",
+            "maxWidth": "20rem"
           }
         }
-      ]
+      ],
+      "answerVerified": true,
+      "answerSource": "shanganla",
+      "answerNote": "上岸啦图推命题思维（2027）· tuxingtuili2027-c2-p2 · 页面答案 A"
     },
     {
-      "id": "tuxing-c2-p2-b9",
+      "id": "tuxing-c2-p2-b7",
       "type": "tip",
       "variant": "summary",
       "title": "本页总结",
       "content": [
         [
           {
-            "text": "加减同异先看前两幅相同部分：求同留共同，求异删共同再重组。"
+            "text": "加减同异不是靠题型名称猜出来的，而是靠作图依据定位："
+          },
+          {
+            "text": "图案部分一样",
+            "style": "concept-blue"
+          },
+          {
+            "text": "、"
+          },
+          {
+            "text": "不是完全一样",
+            "style": "underline-wavy"
+          },
+          {
+            "text": "、"
+          },
+          {
+            "text": "相同位置的线条",
+            "style": "highlight-cyan"
+          },
+          {
+            "text": "能对应。"
           }
         ],
         [
           {
-            "text": "相减不重组，求异要重组；这是两者的关键区别。"
+            "text": "相加",
+            "style": "concept-orange"
+          },
+          {
+            "text": "看“都保留”；"
+          },
+          {
+            "text": "求同",
+            "style": "concept-cyan"
+          },
+          {
+            "text": "看“一样的保留”；"
+          },
+          {
+            "text": "求异",
+            "style": "concept-purple"
+          },
+          {
+            "text": "看“一样的删除，不同的保留”。"
           }
         ],
         [
           {
-            "text": "两组图先看左边三幅定规则，再套右边。"
+            "text": "理论阶段理解比做对更重要。真正要记住的是判断动作，不是把四个名字背熟。"
           }
         ]
-      ]
-    },
-    {
-      "id": "tuxing-c2-p2-b10",
-      "type": "cta-panel",
-      "title": "下一讲",
-      "content": [
-        [
-          {
-            "text": "下一讲把加减同异拔高：横向不行看纵向、谁动判定、线条和颜色拆成两种规律。"
-          }
-        ]
-      ],
-      "actions": [
-        {
-          "label": "进入 2.3 加减拔高",
-          "targetPageId": "tuxing-c2-p3"
-        }
       ]
     }
   ]

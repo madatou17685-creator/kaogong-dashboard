@@ -2,13 +2,13 @@
   "id": "tuxing-c4-p6",
   "nodeId": "tuxing-tuxing-c4-p6",
   "title": "4.6 线：曲线/直线、横竖线与平行线",
-  "subtitle": "第四讲 · 4.6 线（讲义印58–61；笔记P45–47）",
+  "subtitle": "先把线分成曲线/直线、横线/竖线、平行线，再决定数还是算。",
   "accessLevel": "free",
   "accessible": true,
   "intro": [
     [
       {
-        "text": "本页处理线的数量与运算：曲线/直线、横线/竖线、黑白框/大小框，以及平行线组数。"
+        "text": "本页用 5 道例题建立固定的线数量动作：分对象 → 分别数 → 做差/和 → 按选项验证。"
       }
     ]
   ],
@@ -27,7 +27,7 @@
       },
       {
         "id": "tuxing-c4-p6-nav-3",
-        "label": "速查",
+        "label": "线数量速查",
         "targetBlockId": "tuxing-c4-p6-b4"
       },
       {
@@ -37,23 +37,37 @@
       },
       {
         "id": "tuxing-c4-p6-nav-5",
+        "label": "例2",
+        "targetBlockId": "tuxing-c4-p6-q02"
+      },
+      {
+        "id": "tuxing-c4-p6-nav-6",
+        "label": "例3",
+        "targetBlockId": "tuxing-c4-p6-q03"
+      },
+      {
+        "id": "tuxing-c4-p6-nav-7",
+        "label": "例4",
+        "targetBlockId": "tuxing-c4-p6-q04"
+      },
+      {
+        "id": "tuxing-c4-p6-nav-8",
         "label": "例5",
         "targetBlockId": "tuxing-c4-p6-q05"
       },
       {
-        "id": "tuxing-c4-p6-nav-6",
-        "label": "本页总结",
-        "targetBlockId": "tuxing-c4-p6-b10"
+        "id": "tuxing-c4-p6-nav-9",
+        "label": "本页方法脑图",
+        "targetBlockId": "tuxing-c4-p6-mindmap"
+      },
+      {
+        "id": "tuxing-c4-p6-nav-10",
+        "label": "线数量检查清单",
+        "targetBlockId": "tuxing-c4-p6-checklist"
       }
     ]
   },
   "blocks": [
-    {
-      "id": "tuxing-c4-p6-b1",
-      "type": "section-heading",
-      "title": "一、线：先分清曲线/直线",
-      "subtitle": "单一线条、都有曲线、多边形"
-    },
     {
       "id": "tuxing-c4-p6-b2",
       "type": "key-point",
@@ -104,7 +118,9 @@
             }
           ]
         }
-      ]
+      ],
+      "showBullet": false,
+      "titleVariant": "section"
     },
     {
       "id": "tuxing-c4-p6-b3",
@@ -156,7 +172,9 @@
             }
           ]
         }
-      ]
+      ],
+      "showBullet": false,
+      "titleVariant": "section"
     },
     {
       "id": "tuxing-c4-p6-b4",
@@ -247,11 +265,48 @@
       "analysis": [
         [
           {
-            "text": "【识别入口】",
+            "text": "【学习重点】",
+            "style": "strong"
+          },
+          {
+            "text": "先分对象，再分别数，最后做差/和；本题先抓「曲线与直线：运算」。"
+          }
+        ],
+        [
+          {
+            "text": "【定位】",
             "style": "strong"
           },
           {
             "text": "每幅都同时有曲线和直线→先分别数，再做运算。"
+          }
+        ],
+        [
+          {
+            "text": "【先看选项】",
+            "style": "strong"
+          },
+          {
+            "text": "先看选项："
+          },
+          {
+            "text": "D ",
+            "style": "highlight-green"
+          },
+          {
+            "text": "项「曲线3条、直线2条，直线减曲线等于−1，延续差值递减」；"
+          },
+          {
+            "text": "A、B、C 与之不同，先标记差异。"
+          }
+        ],
+        [
+          {
+            "text": "【选项对照】",
+            "style": "strong"
+          },
+          {
+            "text": "D 曲线 3、直线 2，差为 −1。"
           }
         ],
         [
@@ -293,11 +348,38 @@
         ],
         [
           {
-            "text": "【对照选项】",
+            "text": "【排除】",
             "style": "strong"
           },
           {
-            "text": "D 曲线 3、直线 2，差为 −1。"
+            "text": "逐项排除："
+          },
+          {
+            "text": "A「曲线与直线数量之差未降到−1，仍以直线占优，差值链条中断」"
+          },
+          {
+            "text": "；"
+          },
+          {
+            "text": "B「直线明显多于曲线，差值没有继续递减到−1，与序列不符」"
+          },
+          {
+            "text": "；"
+          },
+          {
+            "text": "C「曲线与直线数量接近相等，差值为0，未达到所需的−1」"
+          },
+          {
+            "text": "。"
+          }
+        ],
+        [
+          {
+            "text": "【本题方法】",
+            "style": "strong"
+          },
+          {
+            "text": "先分对象，再分别数，最后做差/和；选项只用来验证差值，不要一上来逐项硬看。"
           }
         ],
         [
@@ -317,11 +399,11 @@
           }
         ]
       ],
+      "showAnalysisToggle": true,
+      "defaultShowAnalysis": false,
       "answerVerified": true,
       "answerSource": "answer-key",
-      "answerNote": "讲义参考答案 印104–105：第五节 数量规律 线",
-      "showAnalysisToggle": true,
-      "defaultShowAnalysis": false
+      "answerNote": "讲义参考答案 印104–105"
     },
     {
       "id": "tuxing-c4-p6-q02",
@@ -380,11 +462,48 @@
       "analysis": [
         [
           {
-            "text": "【识别入口】",
+            "text": "【学习重点】",
+            "style": "strong"
+          },
+          {
+            "text": "先分对象，再分别数，最后做差/和；本题先抓「横线与竖线：运算」。"
+          }
+        ],
+        [
+          {
+            "text": "【定位】",
             "style": "strong"
           },
           {
             "text": "九宫格内都是横竖线，先分别数横线、竖线。"
+          }
+        ],
+        [
+          {
+            "text": "【先看选项】",
+            "style": "strong"
+          },
+          {
+            "text": "先看选项："
+          },
+          {
+            "text": "A ",
+            "style": "highlight-green"
+          },
+          {
+            "text": "项「横线3条、竖线2条，横线比竖线多1，符合差值规律」；"
+          },
+          {
+            "text": "B、C、D 与之不同，先标记差异。"
+          }
+        ],
+        [
+          {
+            "text": "【选项对照】",
+            "style": "strong"
+          },
+          {
+            "text": "A 有 3 条横线、2 条竖线，横线多于竖线；B、C、D 的横竖线数量相等或竖线更多。"
           }
         ],
         [
@@ -405,11 +524,38 @@
         ],
         [
           {
-            "text": "【对照选项】",
+            "text": "【排除】",
             "style": "strong"
           },
           {
-            "text": "A 有 3 条横线、2 条竖线，横线多于竖线；B、C、D 的横竖线数量相等或竖线更多。"
+            "text": "逐项排除："
+          },
+          {
+            "text": "B「横线比竖线多2条，差值不是1，未保持横线多1的关系」"
+          },
+          {
+            "text": "；"
+          },
+          {
+            "text": "C「横线与竖线各1条，数量相等，不符合横线多1的规律」"
+          },
+          {
+            "text": "；"
+          },
+          {
+            "text": "D「竖线4条多于横线3条，横竖关系与规律相反」"
+          },
+          {
+            "text": "。"
+          }
+        ],
+        [
+          {
+            "text": "【本题方法】",
+            "style": "strong"
+          },
+          {
+            "text": "先分对象，再分别数，最后做差/和；选项只用来验证差值，不要一上来逐项硬看。"
           }
         ],
         [
@@ -429,11 +575,11 @@
           }
         ]
       ],
+      "showAnalysisToggle": true,
+      "defaultShowAnalysis": false,
       "answerVerified": true,
       "answerSource": "answer-key",
-      "answerNote": "讲义参考答案 印104–105：第五节 数量规律 线",
-      "showAnalysisToggle": true,
-      "defaultShowAnalysis": false
+      "answerNote": "讲义参考答案 印104–105"
     },
     {
       "id": "tuxing-c4-p6-q03",
@@ -492,11 +638,48 @@
       "analysis": [
         [
           {
-            "text": "【识别入口】",
+            "text": "【学习重点】",
+            "style": "strong"
+          },
+          {
+            "text": "先分对象，再分别数，最后做差/和；本题先抓「黑框与白框：运算」。"
+          }
+        ],
+        [
+          {
+            "text": "【定位】",
             "style": "strong"
           },
           {
             "text": "图形分黑白两组，先拆开数各自线条。"
+          }
+        ],
+        [
+          {
+            "text": "【先看选项】",
+            "style": "strong"
+          },
+          {
+            "text": "先看选项："
+          },
+          {
+            "text": "A ",
+            "style": "highlight-green"
+          },
+          {
+            "text": "项「黑线6条、白线7条，黑线比白线少1，符合第三组」；"
+          },
+          {
+            "text": "B、C、D 与之不同，先标记差异。"
+          }
+        ],
+        [
+          {
+            "text": "【选项对照】",
+            "style": "strong"
+          },
+          {
+            "text": "A 黑线 6、白线 7，符合“黑线少 1”。"
           }
         ],
         [
@@ -531,11 +714,38 @@
         ],
         [
           {
-            "text": "【对照选项】",
+            "text": "【排除】",
             "style": "strong"
           },
           {
-            "text": "A 黑线 6、白线 7，符合“黑线少 1”。"
+            "text": "逐项排除："
+          },
+          {
+            "text": "B「黑白线数量关系不符，未呈现黑线比白线少1的差值」"
+          },
+          {
+            "text": "；"
+          },
+          {
+            "text": "C「黑白线数量相等或黑线更多，与黑线少1的规律不符」"
+          },
+          {
+            "text": "；"
+          },
+          {
+            "text": "D「黑白线数量差不是1，未落到第三组黑线少1的口径」"
+          },
+          {
+            "text": "。"
+          }
+        ],
+        [
+          {
+            "text": "【本题方法】",
+            "style": "strong"
+          },
+          {
+            "text": "先分对象，再分别数，最后做差/和；选项只用来验证差值，不要一上来逐项硬看。"
           }
         ],
         [
@@ -555,11 +765,11 @@
           }
         ]
       ],
+      "showAnalysisToggle": true,
+      "defaultShowAnalysis": false,
       "answerVerified": true,
       "answerSource": "answer-key",
-      "answerNote": "讲义参考答案 印104–105：第五节 数量规律 线",
-      "showAnalysisToggle": true,
-      "defaultShowAnalysis": false
+      "answerNote": "讲义参考答案 印104–105"
     },
     {
       "id": "tuxing-c4-p6-q04",
@@ -618,11 +828,48 @@
       "analysis": [
         [
           {
-            "text": "【识别入口】",
+            "text": "【学习重点】",
+            "style": "strong"
+          },
+          {
+            "text": "先分对象，再分别数，最后做差/和；本题先抓「大框与小框：运算」。"
+          }
+        ],
+        [
+          {
+            "text": "【定位】",
             "style": "strong"
           },
           {
             "text": "图形有明显大框和小框，先拆开数线。"
+          }
+        ],
+        [
+          {
+            "text": "【先看选项】",
+            "style": "strong"
+          },
+          {
+            "text": "先看选项："
+          },
+          {
+            "text": "C ",
+            "style": "highlight-green"
+          },
+          {
+            "text": "项「大框6条线、小框7条，大框比小框少1，符合第三组」；"
+          },
+          {
+            "text": "A、B、D 与之不同，先标记差异。"
+          }
+        ],
+        [
+          {
+            "text": "【选项对照】",
+            "style": "strong"
+          },
+          {
+            "text": "C 大框 6、小框 7，符合“大框少 1”。"
           }
         ],
         [
@@ -657,11 +904,38 @@
         ],
         [
           {
-            "text": "【对照选项】",
+            "text": "【排除】",
             "style": "strong"
           },
           {
-            "text": "C 大框 6、小框 7，符合“大框少 1”。"
+            "text": "逐项排除："
+          },
+          {
+            "text": "A「大框与小框的线数关系不符，不是大框比小框少1」"
+          },
+          {
+            "text": "；"
+          },
+          {
+            "text": "B「大小框线数相等或大框更多，未延续大框少1的规律」"
+          },
+          {
+            "text": "；"
+          },
+          {
+            "text": "D「大小框线数差不是1，未落到第三组大框少1的口径」"
+          },
+          {
+            "text": "。"
+          }
+        ],
+        [
+          {
+            "text": "【本题方法】",
+            "style": "strong"
+          },
+          {
+            "text": "先分对象，再分别数，最后做差/和；选项只用来验证差值，不要一上来逐项硬看。"
           }
         ],
         [
@@ -681,11 +955,11 @@
           }
         ]
       ],
+      "showAnalysisToggle": true,
+      "defaultShowAnalysis": false,
       "answerVerified": true,
       "answerSource": "answer-key",
-      "answerNote": "讲义参考答案 印104–105：第五节 数量规律 线",
-      "showAnalysisToggle": true,
-      "defaultShowAnalysis": false
+      "answerNote": "讲义参考答案 印104–105"
     },
     {
       "id": "tuxing-c4-p6-q05",
@@ -740,11 +1014,48 @@
       "analysis": [
         [
           {
-            "text": "【识别入口】",
+            "text": "【学习重点】",
+            "style": "strong"
+          },
+          {
+            "text": "先分对象，再分别数，最后做差/和；本题先抓「平行线」。"
+          }
+        ],
+        [
+          {
+            "text": "【定位】",
             "style": "strong"
           },
           {
             "text": "六幅图线条多、无明显对称→看平行线组数。"
+          }
+        ],
+        [
+          {
+            "text": "【先看选项】",
+            "style": "strong"
+          },
+          {
+            "text": "先看选项："
+          },
+          {
+            "text": "C ",
+            "style": "highlight-green"
+          },
+          {
+            "text": "项「①⑤⑥各1组平行线，②③④各2组，分组与数量一致」；"
+          },
+          {
+            "text": "A、B、D 与之不同，先标记差异。"
+          }
+        ],
+        [
+          {
+            "text": "【选项对照】",
+            "style": "strong"
+          },
+          {
+            "text": "C 分组①⑤⑥/②③④，符合。"
           }
         ],
         [
@@ -772,11 +1083,38 @@
         ],
         [
           {
-            "text": "【对照选项】",
+            "text": "【排除】",
             "style": "strong"
           },
           {
-            "text": "C 分组①⑤⑥/②③④，符合。"
+            "text": "逐项排除："
+          },
+          {
+            "text": "A「①与②③的平行线组数不同却同组，④又与⑤⑥混编」"
+          },
+          {
+            "text": "；"
+          },
+          {
+            "text": "B「①与②⑤的组数不同却同组，③④又与⑥混编」"
+          },
+          {
+            "text": "；"
+          },
+          {
+            "text": "D「①与③④的组数不同却同组，②⑤又与⑥混编」"
+          },
+          {
+            "text": "。"
+          }
+        ],
+        [
+          {
+            "text": "【本题方法】",
+            "style": "strong"
+          },
+          {
+            "text": "先分对象，再分别数，最后做差/和；选项只用来验证差值，不要一上来逐项硬看。"
           }
         ],
         [
@@ -796,11 +1134,178 @@
           }
         ]
       ],
+      "showAnalysisToggle": true,
+      "defaultShowAnalysis": false,
       "answerVerified": true,
       "answerSource": "answer-key",
-      "answerNote": "讲义参考答案 印104–105：第五节 数量规律 线",
-      "showAnalysisToggle": true,
-      "defaultShowAnalysis": false
+      "answerNote": "讲义参考答案 印104–105"
+    },
+    {
+      "id": "tuxing-c4-p6-mindmap",
+      "type": "mind-map",
+      "title": "本页方法脑图",
+      "rootTitle": "线的数量",
+      "rootSubtitle": [
+        {
+          "text": "先分对象，再数/算；选项按差值排除"
+        }
+      ],
+      "rootTone": "orange",
+      "branches": [
+        {
+          "id": "c4p6-curve",
+          "title": "曲线 / 直线",
+          "tone": "blue",
+          "children": [
+            {
+              "title": "分别计数",
+              "subtitle": [
+                {
+                  "text": "曲线数、直线数各算一遍"
+                }
+              ]
+            },
+            {
+              "title": "做差 / 和",
+              "subtitle": [
+                {
+                  "text": "看差值或和是否成序列"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "c4p6-hv",
+          "title": "横线 / 竖线",
+          "tone": "cyan",
+          "children": [
+            {
+              "title": "分别数",
+              "subtitle": [
+                {
+                  "text": "横竖分开，避免混在一起数"
+                }
+              ]
+            },
+            {
+              "title": "比较多少",
+              "subtitle": [
+                {
+                  "text": "差值为常数或递增"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "c4p6-frame",
+          "title": "框线",
+          "tone": "purple",
+          "children": [
+            {
+              "title": "黑白框",
+              "subtitle": [
+                {
+                  "text": "黑白线分开数"
+                }
+              ]
+            },
+            {
+              "title": "大小框",
+              "subtitle": [
+                {
+                  "text": "大小框线分开数"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "c4p6-parallel",
+          "title": "平行线",
+          "tone": "green",
+          "children": [
+            {
+              "title": "数组数",
+              "subtitle": [
+                {
+                  "text": "一组平行线通常 2 条"
+                }
+              ]
+            },
+            {
+              "title": "方向",
+              "subtitle": [
+                {
+                  "text": "横向、纵向、斜向分别看"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "footerFlow": {
+        "title": "做题顺序",
+        "steps": [
+          {
+            "title": "分对象",
+            "tone": "blue"
+          },
+          {
+            "title": "分别数",
+            "tone": "cyan"
+          },
+          {
+            "title": "做运算",
+            "tone": "orange"
+          },
+          {
+            "title": "对选项",
+            "tone": "green"
+          }
+        ]
+      }
+    },
+    {
+      "id": "tuxing-c4-p6-checklist",
+      "type": "checklist",
+      "title": "线数量检查清单",
+      "variant": "warning",
+      "items": [
+        {
+          "checked": true,
+          "content": [
+            {
+              "text": "先看有没有明显拐点：方向变化才算新线。"
+            }
+          ]
+        },
+        {
+          "checked": true,
+          "content": [
+            {
+              "text": "曲线和直线同时出现时，先分别数，再决定做差还是求和。"
+            }
+          ]
+        },
+        {
+          "checked": true,
+          "content": [
+            {
+              "text": "黑白框、大小框要拆开数，不能混成一条线。"
+            }
+          ]
+        },
+        {
+          "checked": true,
+          "content": [
+            {
+              "text": "平行线先数组数；一个方向通常按 2 条一组看。"
+            }
+          ]
+        }
+      ]
     },
     {
       "id": "tuxing-c4-p6-b10",

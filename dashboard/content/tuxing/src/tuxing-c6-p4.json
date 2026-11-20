@@ -2,18 +2,13 @@
   "id": "tuxing-c6-p4",
   "nodeId": "tuxing-tuxing-c6-p4",
   "title": "6.4 三视图",
-  "subtitle": "第六讲 · 6.4 三视图（讲义印87–92；笔记P74–78）",
+  "subtitle": "三视图先定视角，再看遮挡与数量。",
   "accessLevel": "free",
   "accessible": true,
   "intro": [
     [
       {
-        "text": "三视图都是平面图：主视图从正面看，俯视图从头顶看，左视图从左侧看。"
-      }
-    ],
-    [
-      {
-        "text": "答题顺序：外部轮廓定方向，内部线条定选项；被遮挡的部分不画线，曲面会变成直线。"
+        "text": "本页用 10 道例题建立三视图动作：三视角 → 遮挡 → 数量核对。"
       }
     ]
   ],
@@ -22,12 +17,12 @@
     "items": [
       {
         "id": "tuxing-c6-p4-nav-1",
-        "label": "三视图定义",
+        "label": "三个视角",
         "targetBlockId": "tuxing-c6-p4-b2"
       },
       {
         "id": "tuxing-c6-p4-nav-2",
-        "label": "注意事项",
+        "label": "四个注意事项",
         "targetBlockId": "tuxing-c6-p4-b3"
       },
       {
@@ -42,23 +37,47 @@
       },
       {
         "id": "tuxing-c6-p4-nav-5",
-        "label": "例9",
-        "targetBlockId": "tuxing-c6-p4-q09"
+        "label": "例2",
+        "targetBlockId": "tuxing-c6-p4-q02"
       },
       {
         "id": "tuxing-c6-p4-nav-6",
-        "label": "本页总结",
-        "targetBlockId": "tuxing-c6-p4-b15"
+        "label": "例3",
+        "targetBlockId": "tuxing-c6-p4-q03"
+      },
+      {
+        "id": "tuxing-c6-p4-nav-7",
+        "label": "例4",
+        "targetBlockId": "tuxing-c6-p4-q04"
+      },
+      {
+        "id": "tuxing-c6-p4-nav-8",
+        "label": "例5",
+        "targetBlockId": "tuxing-c6-p4-q05"
+      },
+      {
+        "id": "tuxing-c6-p4-nav-9",
+        "label": "例6",
+        "targetBlockId": "tuxing-c6-p4-q06"
+      },
+      {
+        "id": "tuxing-c6-p4-nav-10",
+        "label": "例7",
+        "targetBlockId": "tuxing-c6-p4-q07"
+      },
+      {
+        "id": "tuxing-c6-p4-nav-11",
+        "label": "例8",
+        "targetBlockId": "tuxing-c6-p4-q08"
+      },
+      {
+        "id": "tuxing-c6-p4-nav-12",
+        "label": "例9",
+        "targetBlockId": "tuxing-c6-p4-q09"
       }
     ]
   },
   "blocks": [
-    {
-      "id": "tuxing-c6-p4-b1",
-      "type": "section-heading",
-      "title": "一、三视图是什么",
-      "subtitle": "主视图、俯视图、左视图"
-    },
     {
       "id": "tuxing-c6-p4-b2",
       "type": "key-point",
@@ -109,7 +128,9 @@
             }
           ]
         }
-      ]
+      ],
+      "showBullet": false,
+      "titleVariant": "section"
     },
     {
       "id": "tuxing-c6-p4-b3",
@@ -161,7 +182,9 @@
             }
           ]
         }
-      ]
+      ],
+      "showBullet": false,
+      "titleVariant": "section"
     },
     {
       "id": "tuxing-c6-p4-b4",
@@ -198,9 +221,6 @@
       "questionId": 1,
       "stem": "下图所示为大小相同的小正方体堆成的物体的三视图，则该物体可能是：",
       "answer": "D",
-      "answerVerified": true,
-      "answerSource": "answer-key",
-      "answerNote": "讲义参考答案 印104–105：第七节 空间类 三视图",
       "showAnalysisToggle": true,
       "defaultShowAnalysis": false,
       "stemMedia": {
@@ -245,11 +265,48 @@
       "analysis": [
         [
           {
-            "text": "【识别入口】",
+            "text": "【学习重点】",
+            "style": "strong"
+          },
+          {
+            "text": "先定主/俯/左视角，再按遮挡和数量核对；本题先抓「三视图：小方块」。"
+          }
+        ],
+        [
+          {
+            "text": "【定位】",
             "style": "strong"
           },
           {
             "text": "题干给出正视图、左视图、俯视图，先看俯视图定底面轮廓。"
+          }
+        ],
+        [
+          {
+            "text": "【先看选项】",
+            "style": "strong"
+          },
+          {
+            "text": "先看选项："
+          },
+          {
+            "text": "D ",
+            "style": "highlight-green"
+          },
+          {
+            "text": "项「底面轮廓与俯视图一致，各列高度同时满足」；"
+          },
+          {
+            "text": "A、B、C 与之不同，先标记差异。"
+          }
+        ],
+        [
+          {
+            "text": "【选项对照】",
+            "style": "strong"
+          },
+          {
+            "text": "D 的底面轮廓与俯视图一致，且各列高度同时满足正视图和左视图。"
           }
         ],
         [
@@ -263,20 +320,20 @@
         ],
         [
           {
-            "text": "【对照选项】",
-            "style": "strong"
-          },
-          {
-            "text": "D 的底面轮廓与俯视图一致，且各列高度同时满足正视图和左视图。"
-          }
-        ],
-        [
-          {
             "text": "【排除】",
             "style": "strong"
           },
           {
             "text": "A、B、C 都有一列高度或底面缺口与三视图不符。"
+          }
+        ],
+        [
+          {
+            "text": "【本题方法】",
+            "style": "strong"
+          },
+          {
+            "text": "先定视角，再看遮挡，最后用数量/位置排除。"
           }
         ],
         [
@@ -295,7 +352,10 @@
             "text": "。"
           }
         ]
-      ]
+      ],
+      "answerVerified": true,
+      "answerSource": "answer-key",
+      "answerNote": "讲义参考答案 印104–105"
     },
     {
       "id": "tuxing-c6-p4-q02",
@@ -308,9 +368,6 @@
       "questionId": 2,
       "stem": "左边为给定的立体图形，从任一角度观看，下面哪项不是该多面体的视图？",
       "answer": "C",
-      "answerVerified": true,
-      "answerSource": "answer-key",
-      "answerNote": "讲义参考答案 印104–105：第七节 空间类 三视图",
       "showAnalysisToggle": true,
       "defaultShowAnalysis": false,
       "stemMedia": {
@@ -355,11 +412,48 @@
       "analysis": [
         [
           {
-            "text": "【识别入口】",
+            "text": "【学习重点】",
+            "style": "strong"
+          },
+          {
+            "text": "先定主/俯/左视角，再按遮挡和数量核对；本题先抓「三视图：找非视图」。"
+          }
+        ],
+        [
+          {
+            "text": "【定位】",
             "style": "strong"
           },
           {
             "text": "题目问“不是视图”，三个正确视图都能在立体图上找到对应角度。"
+          }
+        ],
+        [
+          {
+            "text": "【先看选项】",
+            "style": "strong"
+          },
+          {
+            "text": "先看选项："
+          },
+          {
+            "text": "C ",
+            "style": "highlight-green"
+          },
+          {
+            "text": "项「把实心弧形画成贯穿拱洞，多出镂空轮廓」；"
+          },
+          {
+            "text": "A、B、D 与之不同，先标记差异。"
+          }
+        ],
+        [
+          {
+            "text": "【选项对照】",
+            "style": "strong"
+          },
+          {
+            "text": "C 把弧形画成了贯穿的拱门，与实心结构矛盾，因此不是视图。"
           }
         ],
         [
@@ -373,20 +467,20 @@
         ],
         [
           {
-            "text": "【对照选项】",
-            "style": "strong"
-          },
-          {
-            "text": "C 把弧形画成了贯穿的拱门，与实心结构矛盾，因此不是视图。"
-          }
-        ],
-        [
-          {
-            "text": "【排除】",
+            "text": "【对照】",
             "style": "strong"
           },
           {
             "text": "A、B、D 都能由正面、侧面或顶面直接看到。"
+          }
+        ],
+        [
+          {
+            "text": "【本题方法】",
+            "style": "strong"
+          },
+          {
+            "text": "本题是选非/找不同：先按方法逐项对照，再把唯一不同的选项留下。"
           }
         ],
         [
@@ -405,7 +499,10 @@
             "text": "。"
           }
         ]
-      ]
+      ],
+      "answerVerified": true,
+      "answerSource": "answer-key",
+      "answerNote": "讲义参考答案 印104–105"
     },
     {
       "id": "tuxing-c6-p4-q03",
@@ -418,9 +515,6 @@
       "questionId": 3,
       "stem": "下列选项中，作为给定立体图形的俯视图和主视图均正确的是：",
       "answer": "D",
-      "answerVerified": true,
-      "answerSource": "answer-key",
-      "answerNote": "讲义参考答案 印104–105：第七节 空间类 三视图",
       "showAnalysisToggle": true,
       "defaultShowAnalysis": false,
       "stemMedia": {
@@ -465,11 +559,48 @@
       "analysis": [
         [
           {
-            "text": "【识别入口】",
+            "text": "【学习重点】",
+            "style": "strong"
+          },
+          {
+            "text": "先定主/俯/左视角，再按遮挡和数量核对；本题先抓「俯视图+主视图」。"
+          }
+        ],
+        [
+          {
+            "text": "【定位】",
             "style": "strong"
           },
           {
             "text": "题干是带斜切口的立体图，先分别画俯视图与主视图。"
+          }
+        ],
+        [
+          {
+            "text": "【先看选项】",
+            "style": "strong"
+          },
+          {
+            "text": "先看选项："
+          },
+          {
+            "text": "D ",
+            "style": "highlight-green"
+          },
+          {
+            "text": "项「L 形外轮廓与右侧斜线位置均吻合」；"
+          },
+          {
+            "text": "A、B、C 与之不同，先标记差异。"
+          }
+        ],
+        [
+          {
+            "text": "【选项对照】",
+            "style": "strong"
+          },
+          {
+            "text": "D 的两图轮廓与斜线位置都正确；A、B、C 的斜线或凸起位置错误。"
           }
         ],
         [
@@ -492,11 +623,38 @@
         ],
         [
           {
-            "text": "【对照选项】",
+            "text": "【排除】",
             "style": "strong"
           },
           {
-            "text": "D 的两图轮廓与斜线位置都正确；A、B、C 的斜线或凸起位置错误。"
+            "text": "逐项排除："
+          },
+          {
+            "text": "A「俯视图凸起偏左，与立体图右侧缺口不符」"
+          },
+          {
+            "text": "；"
+          },
+          {
+            "text": "B「主视图斜线终点偏移，未落在右下角」"
+          },
+          {
+            "text": "；"
+          },
+          {
+            "text": "C「俯视图内部竖线位置相反，轮廓不符」"
+          },
+          {
+            "text": "。"
+          }
+        ],
+        [
+          {
+            "text": "【本题方法】",
+            "style": "strong"
+          },
+          {
+            "text": "先定视角，再看遮挡，最后用数量/位置排除。"
           }
         ],
         [
@@ -515,7 +673,10 @@
             "text": "。"
           }
         ]
-      ]
+      ],
+      "answerVerified": true,
+      "answerSource": "answer-key",
+      "answerNote": "讲义参考答案 印104–105"
     },
     {
       "id": "tuxing-c6-p4-q04",
@@ -528,9 +689,6 @@
       "questionId": 4,
       "stem": "以下是给定的立体图形，下面哪一项中的图形是该立体图形正确的主视图和俯视图？",
       "answer": "D",
-      "answerVerified": true,
-      "answerSource": "answer-key",
-      "answerNote": "讲义参考答案 印104–105：第七节 空间类 三视图",
       "showAnalysisToggle": true,
       "defaultShowAnalysis": false,
       "stemMedia": {
@@ -575,11 +733,48 @@
       "analysis": [
         [
           {
-            "text": "【识别入口】",
+            "text": "【学习重点】",
+            "style": "strong"
+          },
+          {
+            "text": "先定主/俯/左视角，再按遮挡和数量核对；本题先抓「主视图+俯视图」。"
+          }
+        ],
+        [
+          {
+            "text": "【定位】",
             "style": "strong"
           },
           {
             "text": "立体图由阶梯块和斜切块组成，先定主视图的高度阶梯。"
+          }
+        ],
+        [
+          {
+            "text": "【先看选项】",
+            "style": "strong"
+          },
+          {
+            "text": "先看选项："
+          },
+          {
+            "text": "D ",
+            "style": "highlight-green"
+          },
+          {
+            "text": "项「主视图阶梯高度与俯视图分隔线数量吻合」；"
+          },
+          {
+            "text": "A、B、C 与之不同，先标记差异。"
+          }
+        ],
+        [
+          {
+            "text": "【选项对照】",
+            "style": "strong"
+          },
+          {
+            "text": "D 的主视图阶梯与俯视图分隔线都匹配；A、B、C 的分隔线数量不对。"
           }
         ],
         [
@@ -602,11 +797,38 @@
         ],
         [
           {
-            "text": "【对照选项】",
+            "text": "【排除】",
             "style": "strong"
           },
           {
-            "text": "D 的主视图阶梯与俯视图分隔线都匹配；A、B、C 的分隔线数量不对。"
+            "text": "逐项排除："
+          },
+          {
+            "text": "A「俯视图分隔线少一条，与阶梯块数不符」"
+          },
+          {
+            "text": "；"
+          },
+          {
+            "text": "B「俯视图多出横向分隔线，阶梯位置不符」"
+          },
+          {
+            "text": "；"
+          },
+          {
+            "text": "C「主视图缺口高度与立体图不一致，少画一级」"
+          },
+          {
+            "text": "。"
+          }
+        ],
+        [
+          {
+            "text": "【本题方法】",
+            "style": "strong"
+          },
+          {
+            "text": "先定视角，再看遮挡，最后用数量/位置排除。"
           }
         ],
         [
@@ -625,7 +847,10 @@
             "text": "。"
           }
         ]
-      ]
+      ],
+      "answerVerified": true,
+      "answerSource": "answer-key",
+      "answerNote": "讲义参考答案 印104–105"
     },
     {
       "id": "tuxing-c6-p4-q05",
@@ -638,9 +863,6 @@
       "questionId": 5,
       "stem": "以下是给定的立体图形，下面哪一项中的图形是该立体图形正确的主视图和左视图？",
       "answer": "C",
-      "answerVerified": true,
-      "answerSource": "answer-key",
-      "answerNote": "讲义参考答案 印104–105：第七节 空间类 三视图",
       "showAnalysisToggle": true,
       "defaultShowAnalysis": false,
       "stemMedia": {
@@ -685,11 +907,48 @@
       "analysis": [
         [
           {
-            "text": "【识别入口】",
+            "text": "【学习重点】",
+            "style": "strong"
+          },
+          {
+            "text": "先定主/俯/左视角，再按遮挡和数量核对；本题先抓「主视图+左视图」。"
+          }
+        ],
+        [
+          {
+            "text": "【定位】",
             "style": "strong"
           },
           {
             "text": "先看主视图的外轮廓，再看左视图的侧面轮廓。"
+          }
+        ],
+        [
+          {
+            "text": "【先看选项】",
+            "style": "strong"
+          },
+          {
+            "text": "先看选项："
+          },
+          {
+            "text": "C ",
+            "style": "highlight-green"
+          },
+          {
+            "text": "项「台阶轮廓与左视图内部横线位置一致」；"
+          },
+          {
+            "text": "A、B、D 与之不同，先标记差异。"
+          }
+        ],
+        [
+          {
+            "text": "【选项对照】",
+            "style": "strong"
+          },
+          {
+            "text": "C 的两图轮廓与内部横线都正确；A、B、D 的凸起或横线位置错。"
           }
         ],
         [
@@ -712,11 +971,38 @@
         ],
         [
           {
-            "text": "【对照选项】",
+            "text": "【排除】",
             "style": "strong"
           },
           {
-            "text": "C 的两图轮廓与内部横线都正确；A、B、D 的凸起或横线位置错。"
+            "text": "逐项排除："
+          },
+          {
+            "text": "A「主视图凸块斜边方向与立体图相反」"
+          },
+          {
+            "text": "；"
+          },
+          {
+            "text": "B「主视图凸块画成斜尖顶，与平顶不符」"
+          },
+          {
+            "text": "；"
+          },
+          {
+            "text": "D「主视图右侧多出斜角，外轮廓不符」"
+          },
+          {
+            "text": "。"
+          }
+        ],
+        [
+          {
+            "text": "【本题方法】",
+            "style": "strong"
+          },
+          {
+            "text": "先定视角，再看遮挡，最后用数量/位置排除。"
           }
         ],
         [
@@ -735,7 +1021,10 @@
             "text": "。"
           }
         ]
-      ]
+      ],
+      "answerVerified": true,
+      "answerSource": "answer-key",
+      "answerNote": "讲义参考答案 印104–105"
     },
     {
       "id": "tuxing-c6-p4-q06",
@@ -748,9 +1037,6 @@
       "questionId": 6,
       "stem": "下面三视图依次与三个几何图形对应，三个几何图形的正确顺序是：",
       "answer": "D",
-      "answerVerified": true,
-      "answerSource": "answer-key",
-      "answerNote": "讲义参考答案 印104–105：第七节 空间类 三视图",
       "showAnalysisToggle": true,
       "defaultShowAnalysis": false,
       "stemMedia": {
@@ -795,11 +1081,39 @@
       "analysis": [
         [
           {
-            "text": "【识别入口】",
+            "text": "【学习重点】",
+            "style": "strong"
+          },
+          {
+            "text": "先定主/俯/左视角，再按遮挡和数量核对；本题先抓「三视图对应」。"
+          }
+        ],
+        [
+          {
+            "text": "【定位】",
             "style": "strong"
           },
           {
             "text": "题干给出三组视图，选项是三个几何体的排列顺序。"
+          }
+        ],
+        [
+          {
+            "text": "【先看选项】",
+            "style": "strong"
+          },
+          {
+            "text": "先看选项："
+          },
+          {
+            "text": "D ",
+            "style": "highlight-green"
+          },
+          {
+            "text": "项「圆柱、正方体、圆台与三组视图依次对应」；"
+          },
+          {
+            "text": "A、B、C 与之不同，先标记差异。"
           }
         ],
         [
@@ -831,6 +1145,42 @@
         ],
         [
           {
+            "text": "【排除】",
+            "style": "strong"
+          },
+          {
+            "text": "逐项排除："
+          },
+          {
+            "text": "A「第一组视图错配为斜切棱柱，不是圆柱」"
+          },
+          {
+            "text": "；"
+          },
+          {
+            "text": "B「三组视图与几何体的对应顺序错位」"
+          },
+          {
+            "text": "；"
+          },
+          {
+            "text": "C「视图组顺序与圆柱、正方体、圆台的对应不符」"
+          },
+          {
+            "text": "。"
+          }
+        ],
+        [
+          {
+            "text": "【本题方法】",
+            "style": "strong"
+          },
+          {
+            "text": "先定视角，再看遮挡，最后用数量/位置排除。"
+          }
+        ],
+        [
+          {
             "text": "【答案】",
             "style": "strong"
           },
@@ -845,7 +1195,10 @@
             "text": "。"
           }
         ]
-      ]
+      ],
+      "answerVerified": true,
+      "answerSource": "answer-key",
+      "answerNote": "讲义参考答案 印104–105"
     },
     {
       "id": "tuxing-c6-p4-q07",
@@ -858,9 +1211,6 @@
       "questionId": 7,
       "stem": "从所给的四个选项中，选择最合适的一个填入问号处，使之呈现一定的规律性：",
       "answer": "B",
-      "answerVerified": true,
-      "answerSource": "answer-key",
-      "answerNote": "讲义参考答案 印104–105：第七节 空间类 三视图",
       "showAnalysisToggle": true,
       "defaultShowAnalysis": false,
       "stemMedia": {
@@ -905,11 +1255,48 @@
       "analysis": [
         [
           {
-            "text": "【识别入口】",
+            "text": "【学习重点】",
+            "style": "strong"
+          },
+          {
+            "text": "先定主/俯/左视角，再按遮挡和数量核对；本题先抓「视图规律」。"
+          }
+        ],
+        [
+          {
+            "text": "【定位】",
             "style": "strong"
           },
           {
             "text": "三行分别是立体图、主视图、俯视图，第三行缺一个。"
+          }
+        ],
+        [
+          {
+            "text": "【先看选项】",
+            "style": "strong"
+          },
+          {
+            "text": "先看选项："
+          },
+          {
+            "text": "B ",
+            "style": "highlight-green"
+          },
+          {
+            "text": "项「外方内方的俯视图对应圆台上下底面」；"
+          },
+          {
+            "text": "A、C、D 与之不同，先标记差异。"
+          }
+        ],
+        [
+          {
+            "text": "【选项对照】",
+            "style": "strong"
+          },
+          {
+            "text": "B 是正方形内含正方形的俯视图；A、C、D 都缺少内轮廓或形状不符。"
           }
         ],
         [
@@ -932,11 +1319,38 @@
         ],
         [
           {
-            "text": "【对照选项】",
+            "text": "【排除】",
             "style": "strong"
           },
           {
-            "text": "B 是正方形内含正方形的俯视图；A、C、D 都缺少内轮廓或形状不符。"
+            "text": "逐项排除："
+          },
+          {
+            "text": "A「矩形轮廓与圆台俯视图不符，缺少内轮廓」"
+          },
+          {
+            "text": "；"
+          },
+          {
+            "text": "C「内轮廓画成圆，圆台上下底应为方形」"
+          },
+          {
+            "text": "；"
+          },
+          {
+            "text": "D「内外轮廓颠倒且多画圆，与圆台不符」"
+          },
+          {
+            "text": "。"
+          }
+        ],
+        [
+          {
+            "text": "【本题方法】",
+            "style": "strong"
+          },
+          {
+            "text": "先定视角，再看遮挡，最后用数量/位置排除。"
           }
         ],
         [
@@ -955,7 +1369,10 @@
             "text": "。"
           }
         ]
-      ]
+      ],
+      "answerVerified": true,
+      "answerSource": "answer-key",
+      "answerNote": "讲义参考答案 印104–105"
     },
     {
       "id": "tuxing-c6-p4-q08",
@@ -968,9 +1385,6 @@
       "questionId": 8,
       "stem": "从所给的四个选项中，选择最合适的一个填入问号处，使之呈现一定的规律性：",
       "answer": "A",
-      "answerVerified": true,
-      "answerSource": "answer-key",
-      "answerNote": "讲义参考答案 印104–105：第七节 空间类 三视图",
       "showAnalysisToggle": true,
       "defaultShowAnalysis": false,
       "stemMedia": {
@@ -1015,11 +1429,48 @@
       "analysis": [
         [
           {
-            "text": "【识别入口】",
+            "text": "【学习重点】",
+            "style": "strong"
+          },
+          {
+            "text": "先定主/俯/左视角，再按遮挡和数量核对；本题先抓「小方块三视图」。"
+          }
+        ],
+        [
+          {
+            "text": "【定位】",
             "style": "strong"
           },
           {
             "text": "题干是一组小方块堆叠图，先数每幅图的小方块总数。"
+          }
+        ],
+        [
+          {
+            "text": "【先看选项】",
+            "style": "strong"
+          },
+          {
+            "text": "先看选项："
+          },
+          {
+            "text": "A ",
+            "style": "highlight-green"
+          },
+          {
+            "text": "项「方块数比前一图多 1，缺口位置继续移动」；"
+          },
+          {
+            "text": "B、C、D 与之不同，先标记差异。"
+          }
+        ],
+        [
+          {
+            "text": "【选项对照】",
+            "style": "strong"
+          },
+          {
+            "text": "A 的方块数与缺口位置都延续规律；B、C、D 的数量或缺口方向不符。"
           }
         ],
         [
@@ -1042,11 +1493,38 @@
         ],
         [
           {
-            "text": "【对照选项】",
+            "text": "【排除】",
             "style": "strong"
           },
           {
-            "text": "A 的方块数与缺口位置都延续规律；B、C、D 的数量或缺口方向不符。"
+            "text": "逐项排除："
+          },
+          {
+            "text": "B「方块总数偏少，未延续逐图递增的规律」"
+          },
+          {
+            "text": "；"
+          },
+          {
+            "text": "C「方块总数偏多，增加幅度与序列不符」"
+          },
+          {
+            "text": "；"
+          },
+          {
+            "text": "D「缺口停在原位，未按规律继续移动」"
+          },
+          {
+            "text": "。"
+          }
+        ],
+        [
+          {
+            "text": "【本题方法】",
+            "style": "strong"
+          },
+          {
+            "text": "先定视角，再看遮挡，最后用数量/位置排除。"
           }
         ],
         [
@@ -1065,7 +1543,10 @@
             "text": "。"
           }
         ]
-      ]
+      ],
+      "answerVerified": true,
+      "answerSource": "answer-key",
+      "answerNote": "讲义参考答案 印104–105"
     },
     {
       "id": "tuxing-c6-p4-q09",
@@ -1078,9 +1559,6 @@
       "questionId": 9,
       "stem": "左下图为 14 个白色、2 个灰色和 2 个黑色正方体组成的多面体的左视图和主视图，问哪一项可能是其正确的俯视图？",
       "answer": "A",
-      "answerVerified": true,
-      "answerSource": "answer-key",
-      "answerNote": "讲义参考答案 印104–105：第七节 空间类 三视图",
       "showAnalysisToggle": true,
       "defaultShowAnalysis": false,
       "stemMedia": {
@@ -1125,11 +1603,48 @@
       "analysis": [
         [
           {
-            "text": "【识别入口】",
+            "text": "【学习重点】",
+            "style": "strong"
+          },
+          {
+            "text": "先定主/俯/左视角，再按遮挡和数量核对；本题先抓「彩色方块俯视图」。"
+          }
+        ],
+        [
+          {
+            "text": "【定位】",
             "style": "strong"
           },
           {
             "text": "题目给了左视图和主视图，并给出 14 白、2 灰、2 黑的数量。"
+          }
+        ],
+        [
+          {
+            "text": "【先看选项】",
+            "style": "strong"
+          },
+          {
+            "text": "先看选项："
+          },
+          {
+            "text": "A ",
+            "style": "highlight-green"
+          },
+          {
+            "text": "项「灰块落在左侧一列、黑块落在下方一行，位置与两视图一致」；"
+          },
+          {
+            "text": "B、C、D 与之不同，先标记差异。"
+          }
+        ],
+        [
+          {
+            "text": "【选项对照】",
+            "style": "strong"
+          },
+          {
+            "text": "A 的灰/黑位置与两视图一致；B、C、D 的颜色数量或位置不符。"
           }
         ],
         [
@@ -1152,11 +1667,38 @@
         ],
         [
           {
-            "text": "【对照选项】",
+            "text": "【排除】",
             "style": "strong"
           },
           {
-            "text": "A 的灰/黑位置与两视图一致；B、C、D 的颜色数量或位置不符。"
+            "text": "逐项排除："
+          },
+          {
+            "text": "B「黑白块位置互换，灰块所在列与左视图不符」"
+          },
+          {
+            "text": "；"
+          },
+          {
+            "text": "C「右下多出一块灰块，俯视图颜色数量不符」"
+          },
+          {
+            "text": "；"
+          },
+          {
+            "text": "D「黑块偏左上，与主视图下方黑块的位置不符」"
+          },
+          {
+            "text": "。"
+          }
+        ],
+        [
+          {
+            "text": "【本题方法】",
+            "style": "strong"
+          },
+          {
+            "text": "先定视角，再看遮挡，最后用数量/位置排除。"
           }
         ],
         [
@@ -1175,7 +1717,10 @@
             "text": "。"
           }
         ]
-      ]
+      ],
+      "answerVerified": true,
+      "answerSource": "answer-key",
+      "answerNote": "讲义参考答案 印104–105"
     },
     {
       "id": "tuxing-c6-p4-q10",
@@ -1188,9 +1733,6 @@
       "questionId": 10,
       "stem": "以下为 22 个白色、5 个灰色正方体组合成的三阶魔方，问哪一项不可能是该魔方拧动 1 次后某一面的视图？",
       "answer": "D",
-      "answerVerified": true,
-      "answerSource": "answer-key",
-      "answerNote": "讲义参考答案 印104–105：第七节 空间类 三视图",
       "showAnalysisToggle": true,
       "defaultShowAnalysis": false,
       "stemMedia": {
@@ -1235,11 +1777,48 @@
       "analysis": [
         [
           {
-            "text": "【识别入口】",
+            "text": "【学习重点】",
+            "style": "strong"
+          },
+          {
+            "text": "先定主/俯/左视角，再按遮挡和数量核对；本题先抓「三阶魔方」。"
+          }
+        ],
+        [
+          {
+            "text": "【定位】",
             "style": "strong"
           },
           {
             "text": "三阶魔方拧动一次，只改变一个面上 9 个小方块的位置，颜色数量不变。"
+          }
+        ],
+        [
+          {
+            "text": "【先看选项】",
+            "style": "strong"
+          },
+          {
+            "text": "先看选项："
+          },
+          {
+            "text": "D ",
+            "style": "highlight-green"
+          },
+          {
+            "text": "项「灰格呈折线排布，无法由任一可见面旋转得到」；"
+          },
+          {
+            "text": "A、B、C 与之不同，先标记差异。"
+          }
+        ],
+        [
+          {
+            "text": "【选项对照】",
+            "style": "strong"
+          },
+          {
+            "text": "D 的灰块排成一条直线且数量/间距与任何一面都不符，因此不可能。"
           }
         ],
         [
@@ -1262,11 +1841,38 @@
         ],
         [
           {
-            "text": "【对照选项】",
+            "text": "【对照】",
             "style": "strong"
           },
           {
-            "text": "D 的灰块排成一条直线且数量/间距与任何一面都不符，因此不可能。"
+            "text": "逐项对照："
+          },
+          {
+            "text": "A「灰格间距与某一可见面旋转后一致，属可能视图」"
+          },
+          {
+            "text": "；"
+          },
+          {
+            "text": "B「灰格排布可由某一面旋转得到，属可能视图」"
+          },
+          {
+            "text": "；"
+          },
+          {
+            "text": "C「灰格相对位置符合某一面的旋转，属可能视图」"
+          },
+          {
+            "text": "。"
+          }
+        ],
+        [
+          {
+            "text": "【本题方法】",
+            "style": "strong"
+          },
+          {
+            "text": "本题是选非/找不同：先按方法逐项对照，再把唯一不同的选项留下。"
           }
         ],
         [
@@ -1285,6 +1891,185 @@
             "text": "。"
           }
         ]
+      ],
+      "answerVerified": true,
+      "answerSource": "answer-key",
+      "answerNote": "讲义参考答案 印104–105"
+    },
+    {
+      "id": "tuxing-c6-p4-mindmap",
+      "type": "mind-map",
+      "title": "本页方法脑图",
+      "rootTitle": "三视图",
+      "rootSubtitle": [
+        {
+          "text": "先定视角，再看遮挡与数量"
+        }
+      ],
+      "rootTone": "orange",
+      "branches": [
+        {
+          "id": "c6p4-view",
+          "title": "三个视角",
+          "tone": "blue",
+          "children": [
+            {
+              "title": "主视图",
+              "subtitle": [
+                {
+                  "text": "从前往后看"
+                }
+              ]
+            },
+            {
+              "title": "俯视图",
+              "subtitle": [
+                {
+                  "text": "从上往下看"
+                }
+              ]
+            },
+            {
+              "title": "左视图",
+              "subtitle": [
+                {
+                  "text": "从左往右看"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "c6p4-note",
+          "title": "四个注意",
+          "tone": "cyan",
+          "children": [
+            {
+              "title": "遮挡",
+              "subtitle": [
+                {
+                  "text": "被挡住的线不画"
+                }
+              ]
+            },
+            {
+              "title": "对齐",
+              "subtitle": [
+                {
+                  "text": "长对正、高平齐、宽相等"
+                }
+              ]
+            },
+            {
+              "title": "数量",
+              "subtitle": [
+                {
+                  "text": "小方块数量要核对"
+                }
+              ]
+            },
+            {
+              "title": "方向",
+              "subtitle": [
+                {
+                  "text": "视图方向不能反"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "c6p4-flow",
+          "title": "答题思路",
+          "tone": "purple",
+          "children": [
+            {
+              "title": "先看视图",
+              "subtitle": [
+                {
+                  "text": "确定从哪个方向看"
+                }
+              ]
+            },
+            {
+              "title": "再数方块",
+              "subtitle": [
+                {
+                  "text": "按层/列核对"
+                }
+              ]
+            },
+            {
+              "title": "最后排除",
+              "subtitle": [
+                {
+                  "text": "遮挡/方向不符直接排"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "footerFlow": {
+        "title": "做题顺序",
+        "steps": [
+          {
+            "title": "定视角",
+            "tone": "blue"
+          },
+          {
+            "title": "看遮挡",
+            "tone": "cyan"
+          },
+          {
+            "title": "数方块",
+            "tone": "orange"
+          },
+          {
+            "title": "对选项",
+            "tone": "green"
+          }
+        ]
+      }
+    },
+    {
+      "id": "tuxing-c6-p4-checklist",
+      "type": "checklist",
+      "title": "三视图检查清单",
+      "variant": "warning",
+      "items": [
+        {
+          "checked": true,
+          "content": [
+            {
+              "text": "先确认题目问的是主视/俯视/左视，方向不能反。"
+            }
+          ]
+        },
+        {
+          "checked": true,
+          "content": [
+            {
+              "text": "被挡住的线不画；可见轮廓才画。"
+            }
+          ]
+        },
+        {
+          "checked": true,
+          "content": [
+            {
+              "text": "小方块题按层/列数数量，和选项逐个核对。"
+            }
+          ]
+        },
+        {
+          "checked": true,
+          "content": [
+            {
+              "text": "长对正、高平齐、宽相等，先排除比例不符项。"
+            }
+          ]
+        }
       ]
     },
     {

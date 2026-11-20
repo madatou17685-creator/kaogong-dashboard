@@ -225,6 +225,48 @@ export function validatePage(
   }
 
   for (const block of page.blocks as Array<RawBlock & { answerVerified?: boolean }>) {
+    if (block.type === "checklist") {
+      const checklist = block as unknown as {
+        items?: unknown;
+      };
+      if (!Array.isArray(checklist.items) || checklist.items.length === 0) {
+        problems.push(`${page.id}#${block.id} checklist.items 为空`);
+      } else {
+        checklist.items.forEach((item, index) => {
+          const record =
+            typeof item === "object" && item !== null
+              ? (item as { content?: unknown })
+              : null;
+          if (!record || !Array.isArray(record.content) || record.content.length === 0) {
+            problems.push(`${page.id}#${block.id} checklist.items[${index}] 缺 content`);
+          }
+        });
+      }
+    }
+
+    if (block.type === "mind-map") {
+      const mindMap = block as unknown as {
+        rootTitle?: unknown;
+        branches?: unknown;
+      };
+      if (typeof mindMap.rootTitle !== "string" || mindMap.rootTitle.trim().length === 0) {
+        problems.push(`${page.id}#${block.id} mind-map.rootTitle 为空`);
+      }
+      if (!Array.isArray(mindMap.branches) || mindMap.branches.length === 0) {
+        problems.push(`${page.id}#${block.id} mind-map.branches 为空`);
+      } else {
+        mindMap.branches.forEach((branch, index) => {
+          const record =
+            typeof branch === "object" && branch !== null
+              ? (branch as { title?: unknown })
+              : null;
+          if (!record || typeof record.title !== "string" || record.title.trim().length === 0) {
+            problems.push(`${page.id}#${block.id} mind-map.branches[${index}] 缺 title`);
+          }
+        });
+      }
+    }
+
     if (block.type === "pdf-page") {
       const pdfBlock = block as unknown as {
         src?: unknown;

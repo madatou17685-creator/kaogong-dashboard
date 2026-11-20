@@ -2,18 +2,13 @@
   "id": "tuxing-c6-p2",
   "nodeId": "tuxing-tuxing-c6-p2",
   "title": "6.2 六面体：公共边、公共点与高频模型",
-  "subtitle": "第六讲 · 6.2 六面体（讲义印80–84；笔记P67–71）",
+  "subtitle": "先公共边/公共点排除，再用高频模型收口。",
   "accessLevel": "free",
   "accessible": true,
   "intro": [
     [
       {
-        "text": "箭头法解决“有唯一面”的题；没有唯一面时，改看两个面的公共边，或三个面的公共点。"
-      }
-    ],
-    [
-      {
-        "text": "高频模型要背熟：两个六面体、找不同、分割面、公共边颜色一致；它们决定了展开图里哪条边会重合。"
+        "text": "本页用 10 道例题补六面体后半：公共边、公共点与高频模型。"
       }
     ]
   ],
@@ -22,12 +17,12 @@
     "items": [
       {
         "id": "tuxing-c6-p2-nav-1",
-        "label": "公共边",
+        "label": "公共边：两个图形共同拥有且唯",
         "targetBlockId": "tuxing-c6-p2-b2"
       },
       {
         "id": "tuxing-c6-p2-nav-2",
-        "label": "公共点",
+        "label": "公共点：相邻三个面的唯一交点",
         "targetBlockId": "tuxing-c6-p2-b3"
       },
       {
@@ -42,23 +37,47 @@
       },
       {
         "id": "tuxing-c6-p2-nav-5",
+        "label": "例7",
+        "targetBlockId": "tuxing-c6-p2-q02"
+      },
+      {
+        "id": "tuxing-c6-p2-nav-6",
+        "label": "例8",
+        "targetBlockId": "tuxing-c6-p2-q03"
+      },
+      {
+        "id": "tuxing-c6-p2-nav-7",
+        "label": "例9",
+        "targetBlockId": "tuxing-c6-p2-q04"
+      },
+      {
+        "id": "tuxing-c6-p2-nav-8",
+        "label": "例10",
+        "targetBlockId": "tuxing-c6-p2-q05"
+      },
+      {
+        "id": "tuxing-c6-p2-nav-9",
+        "label": "例11",
+        "targetBlockId": "tuxing-c6-p2-q06"
+      },
+      {
+        "id": "tuxing-c6-p2-nav-10",
+        "label": "例12",
+        "targetBlockId": "tuxing-c6-p2-q07"
+      },
+      {
+        "id": "tuxing-c6-p2-nav-11",
         "label": "例13",
         "targetBlockId": "tuxing-c6-p2-q08"
       },
       {
-        "id": "tuxing-c6-p2-nav-6",
-        "label": "本页总结",
-        "targetBlockId": "tuxing-c6-p2-b10"
+        "id": "tuxing-c6-p2-nav-12",
+        "label": "例14",
+        "targetBlockId": "tuxing-c6-p2-q09"
       }
     ]
   },
   "blocks": [
-    {
-      "id": "tuxing-c6-p2-b1",
-      "type": "section-heading",
-      "title": "一、公共边与公共点",
-      "subtitle": "没有唯一面时，用相邻关系"
-    },
     {
       "id": "tuxing-c6-p2-b2",
       "type": "key-point",
@@ -109,7 +128,9 @@
             }
           ]
         }
-      ]
+      ],
+      "showBullet": false,
+      "titleVariant": "section"
     },
     {
       "id": "tuxing-c6-p2-b3",
@@ -150,7 +171,9 @@
             }
           ]
         }
-      ]
+      ],
+      "showBullet": false,
+      "titleVariant": "section"
     },
     {
       "id": "tuxing-c6-p2-b4",
@@ -195,9 +218,6 @@
       "questionId": 6,
       "stem": "左边给定的是纸盒的外表面，右边哪一项可能是它的外表面展开图？",
       "answer": "A",
-      "answerVerified": true,
-      "answerSource": "answer-key",
-      "answerNote": "讲义参考答案 印104–105：第七节 空间类 六面体",
       "showAnalysisToggle": true,
       "defaultShowAnalysis": false,
       "stemMedia": {
@@ -242,11 +262,48 @@
       "analysis": [
         [
           {
-            "text": "【识别入口】",
+            "text": "【学习重点】",
+            "style": "strong"
+          },
+          {
+            "text": "公共边看方向，公共点看三面交点，高频模型直接套；本题先抓「箭头法+公共边」。"
+          }
+        ],
+        [
+          {
+            "text": "【定位】",
             "style": "strong"
           },
           {
             "text": "立体图三个可见面都有斜线，先找唯一面，再用公共边核对周边图案。"
+          }
+        ],
+        [
+          {
+            "text": "【先看选项】",
+            "style": "strong"
+          },
+          {
+            "text": "先看选项："
+          },
+          {
+            "text": "A ",
+            "style": "highlight-green"
+          },
+          {
+            "text": "项「三条斜线在公共边处连续，方向完全对应」；"
+          },
+          {
+            "text": "B、C、D 与之不同，先标记差异。"
+          }
+        ],
+        [
+          {
+            "text": "【选项对照】",
+            "style": "strong"
+          },
+          {
+            "text": "A 的公共边和斜线端点完全对应；B、C、D 都有一条公共边接错面。"
           }
         ],
         [
@@ -269,11 +326,38 @@
         ],
         [
           {
-            "text": "【对照选项】",
+            "text": "【排除】",
             "style": "strong"
           },
           {
-            "text": "A 的公共边和斜线端点完全对应；B、C、D 都有一条公共边接错面。"
+            "text": "逐项排除："
+          },
+          {
+            "text": "B「斜线端点未接在公共边上，折起后图案断开」"
+          },
+          {
+            "text": "；"
+          },
+          {
+            "text": "C「斜线面与相邻面的公共边接错，方向相反」"
+          },
+          {
+            "text": "；"
+          },
+          {
+            "text": "D「三条斜线的交汇点位置与展开图不一致」"
+          },
+          {
+            "text": "。"
+          }
+        ],
+        [
+          {
+            "text": "【本题方法】",
+            "style": "strong"
+          },
+          {
+            "text": "先公共边/公共点排除，再箭头法复核；两个六面体先比差异面。"
           }
         ],
         [
@@ -292,7 +376,10 @@
             "text": "。"
           }
         ]
-      ]
+      ],
+      "answerVerified": true,
+      "answerSource": "answer-key",
+      "answerNote": "讲义参考答案 印104–105"
     },
     {
       "id": "tuxing-c6-p2-q02",
@@ -305,9 +392,6 @@
       "questionId": 7,
       "stem": "左边给定的是纸盒的外表面展开图，右边哪一项能由它折叠而成？",
       "answer": "B",
-      "answerVerified": true,
-      "answerSource": "answer-key",
-      "answerNote": "讲义参考答案 印104–105：第七节 空间类 六面体",
       "showAnalysisToggle": true,
       "defaultShowAnalysis": false,
       "stemMedia": {
@@ -352,11 +436,48 @@
       "analysis": [
         [
           {
-            "text": "【识别入口】",
+            "text": "【学习重点】",
+            "style": "strong"
+          },
+          {
+            "text": "公共边看方向，公共点看三面交点，高频模型直接套；本题先抓「箭头法+公共边」。"
+          }
+        ],
+        [
+          {
+            "text": "【定位】",
             "style": "strong"
           },
           {
             "text": "展开图是 2-3-1 型，先找出现一次的面作为箭头面。"
+          }
+        ],
+        [
+          {
+            "text": "【先看选项】",
+            "style": "strong"
+          },
+          {
+            "text": "先看选项："
+          },
+          {
+            "text": "B ",
+            "style": "highlight-green"
+          },
+          {
+            "text": "项「折线在公共边两侧连续，三面顺序一致」；"
+          },
+          {
+            "text": "A、C、D 与之不同，先标记差异。"
+          }
+        ],
+        [
+          {
+            "text": "【选项对照】",
+            "style": "strong"
+          },
+          {
+            "text": "B 的三个面顺序和公共边图案一致；A、C、D 的公共边两侧图案错位。"
           }
         ],
         [
@@ -379,11 +500,38 @@
         ],
         [
           {
-            "text": "【对照选项】",
+            "text": "【排除】",
             "style": "strong"
           },
           {
-            "text": "B 的三个面顺序和公共边图案一致；A、C、D 的公共边两侧图案错位。"
+            "text": "逐项排除："
+          },
+          {
+            "text": "A「公共边两侧折线端点错位，图案无法连续」"
+          },
+          {
+            "text": "；"
+          },
+          {
+            "text": "C「公共边处折线断开，相邻面的图案不衔接」"
+          },
+          {
+            "text": "；"
+          },
+          {
+            "text": "D「公共边两侧线条错位，三个面的顺序不符」"
+          },
+          {
+            "text": "。"
+          }
+        ],
+        [
+          {
+            "text": "【本题方法】",
+            "style": "strong"
+          },
+          {
+            "text": "先公共边/公共点排除，再箭头法复核；两个六面体先比差异面。"
           }
         ],
         [
@@ -402,7 +550,10 @@
             "text": "。"
           }
         ]
-      ]
+      ],
+      "answerVerified": true,
+      "answerSource": "answer-key",
+      "answerNote": "讲义参考答案 印104–105"
     },
     {
       "id": "tuxing-c6-p2-q03",
@@ -415,9 +566,6 @@
       "questionId": 8,
       "stem": "左边给定的是纸盒的外表面，右边哪一项可能是它的外表面展开图？",
       "answer": "D",
-      "answerVerified": true,
-      "answerSource": "answer-key",
-      "answerNote": "讲义参考答案 印104–105：第七节 空间类 六面体",
       "showAnalysisToggle": true,
       "defaultShowAnalysis": false,
       "stemMedia": {
@@ -462,11 +610,48 @@
       "analysis": [
         [
           {
-            "text": "【识别入口】",
+            "text": "【学习重点】",
+            "style": "strong"
+          },
+          {
+            "text": "公共边看方向，公共点看三面交点，高频模型直接套；本题先抓「箭头法+公共边」。"
+          }
+        ],
+        [
+          {
+            "text": "【定位】",
             "style": "strong"
           },
           {
             "text": "立体图有黑白格与斜线，黑白格的位置是唯一参照。"
+          }
+        ],
+        [
+          {
+            "text": "【先看选项】",
+            "style": "strong"
+          },
+          {
+            "text": "先看选项："
+          },
+          {
+            "text": "D ",
+            "style": "highlight-green"
+          },
+          {
+            "text": "项「黑白格、圆面与斜线面的公共边一致」；"
+          },
+          {
+            "text": "A、B、C 与之不同，先标记差异。"
+          }
+        ],
+        [
+          {
+            "text": "【选项对照】",
+            "style": "strong"
+          },
+          {
+            "text": "D 的黑白格与公共边位置一致；A、B、C 都出现黑白格翻面或错位。"
           }
         ],
         [
@@ -489,11 +674,38 @@
         ],
         [
           {
-            "text": "【对照选项】",
+            "text": "【排除】",
             "style": "strong"
           },
           {
-            "text": "D 的黑白格与公共边位置一致；A、B、C 都出现黑白格翻面或错位。"
+            "text": "逐项排除："
+          },
+          {
+            "text": "A「黑白格相对圆面翻面，位置与展开图相反」"
+          },
+          {
+            "text": "；"
+          },
+          {
+            "text": "B「圆面与黑白格的相邻顺序接错，折起后错位」"
+          },
+          {
+            "text": "；"
+          },
+          {
+            "text": "C「斜线面与圆面的公共边方向不符，图案断开」"
+          },
+          {
+            "text": "。"
+          }
+        ],
+        [
+          {
+            "text": "【本题方法】",
+            "style": "strong"
+          },
+          {
+            "text": "先公共边/公共点排除，再箭头法复核；两个六面体先比差异面。"
           }
         ],
         [
@@ -512,7 +724,10 @@
             "text": "。"
           }
         ]
-      ]
+      ],
+      "answerVerified": true,
+      "answerSource": "answer-key",
+      "answerNote": "讲义参考答案 印104–105"
     },
     {
       "id": "tuxing-c6-p2-q04",
@@ -525,9 +740,6 @@
       "questionId": 9,
       "stem": "左边给定的是纸盒的外表面展开图，右边哪一项能由它折叠而成？",
       "answer": "B",
-      "answerVerified": true,
-      "answerSource": "answer-key",
-      "answerNote": "讲义参考答案 印104–105：第七节 空间类 六面体",
       "showAnalysisToggle": true,
       "defaultShowAnalysis": false,
       "stemMedia": {
@@ -572,11 +784,48 @@
       "analysis": [
         [
           {
-            "text": "【识别入口】",
+            "text": "【学习重点】",
+            "style": "strong"
+          },
+          {
+            "text": "公共边看方向，公共点看三面交点，高频模型直接套；本题先抓「箭头法：自身」。"
+          }
+        ],
+        [
+          {
+            "text": "【定位】",
             "style": "strong"
           },
           {
             "text": "展开图四个面都有黑白三角，且图案自身带方向。"
+          }
+        ],
+        [
+          {
+            "text": "【先看选项】",
+            "style": "strong"
+          },
+          {
+            "text": "先看选项："
+          },
+          {
+            "text": "B ",
+            "style": "highlight-green"
+          },
+          {
+            "text": "项「三个面的黑白三角尖角均指向公共边」；"
+          },
+          {
+            "text": "A、C、D 与之不同，先标记差异。"
+          }
+        ],
+        [
+          {
+            "text": "【选项对照】",
+            "style": "strong"
+          },
+          {
+            "text": "B 的三个面朝向一致；A、C、D 至少有一个面的三角方向相反。"
           }
         ],
         [
@@ -599,11 +848,38 @@
         ],
         [
           {
-            "text": "【对照选项】",
+            "text": "【排除】",
             "style": "strong"
           },
           {
-            "text": "B 的三个面朝向一致；A、C、D 至少有一个面的三角方向相反。"
+            "text": "逐项排除："
+          },
+          {
+            "text": "A「顶面黑三角尖角朝外，与展开图方向相反」"
+          },
+          {
+            "text": "；"
+          },
+          {
+            "text": "C「正面黑三角落在另一侧，尖角方向不符」"
+          },
+          {
+            "text": "；"
+          },
+          {
+            "text": "D「左面黑三角翻转，与相邻面的图案不连续」"
+          },
+          {
+            "text": "。"
+          }
+        ],
+        [
+          {
+            "text": "【本题方法】",
+            "style": "strong"
+          },
+          {
+            "text": "先公共边/公共点排除，再箭头法复核；两个六面体先比差异面。"
           }
         ],
         [
@@ -622,7 +898,10 @@
             "text": "。"
           }
         ]
-      ]
+      ],
+      "answerVerified": true,
+      "answerSource": "answer-key",
+      "answerNote": "讲义参考答案 印104–105"
     },
     {
       "id": "tuxing-c6-p2-q05",
@@ -635,9 +914,6 @@
       "questionId": 10,
       "stem": "沿着图1边线剪开折叠后，会做成一个方盒子。图2和图3是其中两个盒子，但每一个盒子都有一面是空白的。根据图1推断图2和图3的空白面图案应为：",
       "answer": "D",
-      "answerVerified": true,
-      "answerSource": "answer-key",
-      "answerNote": "讲义参考答案 印104–105：第七节 空间类 六面体",
       "showAnalysisToggle": true,
       "defaultShowAnalysis": false,
       "stemMedia": {
@@ -682,11 +958,48 @@
       "analysis": [
         [
           {
-            "text": "【识别入口】",
+            "text": "【学习重点】",
+            "style": "strong"
+          },
+          {
+            "text": "公共边看方向，公共点看三面交点，高频模型直接套；本题先抓「箭头法：两个面」。"
+          }
+        ],
+        [
+          {
+            "text": "【定位】",
             "style": "strong"
           },
           {
             "text": "图1是展开图，图2、图3各有一个空白面，先合并两图已出现的图案。"
+          }
+        ],
+        [
+          {
+            "text": "【先看选项】",
+            "style": "strong"
+          },
+          {
+            "text": "先看选项："
+          },
+          {
+            "text": "D ",
+            "style": "highlight-green"
+          },
+          {
+            "text": "项「图2空白为圆环、图3空白为菱形，关系吻合」；"
+          },
+          {
+            "text": "A、B、C 与之不同，先标记差异。"
+          }
+        ],
+        [
+          {
+            "text": "【选项对照】",
+            "style": "strong"
+          },
+          {
+            "text": "D 补入圆环与菱形（图2空白为圆环、图3空白为菱形），均为未出现图案且相对关系吻合；A、B、C 把已出现的图案填进空白或相对关系不符。"
           }
         ],
         [
@@ -709,11 +1022,38 @@
         ],
         [
           {
-            "text": "【对照选项】",
+            "text": "【排除】",
             "style": "strong"
           },
           {
-            "text": "D 补入圆环与菱形（图2空白为圆环、图3空白为菱形），均为未出现图案且相对关系吻合；A、B、C 把已出现的图案填进空白或相对关系不符。"
+            "text": "逐项排除："
+          },
+          {
+            "text": "A「图2空白面应为圆环；实心圆与方框相对」"
+          },
+          {
+            "text": "；"
+          },
+          {
+            "text": "B「图2空白面应为圆环；实心三角与菱形相对」"
+          },
+          {
+            "text": "；"
+          },
+          {
+            "text": "C「图2空白面应为圆环，菱形与三角均已出现」"
+          },
+          {
+            "text": "。"
+          }
+        ],
+        [
+          {
+            "text": "【本题方法】",
+            "style": "strong"
+          },
+          {
+            "text": "先公共边/公共点排除，再箭头法复核；两个六面体先比差异面。"
           }
         ],
         [
@@ -732,7 +1072,10 @@
             "text": "。"
           }
         ]
-      ]
+      ],
+      "answerVerified": true,
+      "answerSource": "answer-key",
+      "answerNote": "讲义参考答案 印104–105"
     },
     {
       "id": "tuxing-c6-p2-q06",
@@ -745,9 +1088,6 @@
       "questionId": 11,
       "stem": "左边给定的是纸盒的外表面，右边哪一项可能是它的外表面展开图？",
       "answer": "A",
-      "answerVerified": true,
-      "answerSource": "answer-key",
-      "answerNote": "讲义参考答案 印104–105：第七节 空间类 六面体",
       "showAnalysisToggle": true,
       "defaultShowAnalysis": false,
       "stemMedia": {
@@ -792,11 +1132,48 @@
       "analysis": [
         [
           {
-            "text": "【识别入口】",
+            "text": "【学习重点】",
+            "style": "strong"
+          },
+          {
+            "text": "公共边看方向，公共点看三面交点，高频模型直接套；本题先抓「公共点」。"
+          }
+        ],
+        [
+          {
+            "text": "【定位】",
             "style": "strong"
           },
           {
             "text": "立体图三个可见面在公共点处汇合，先锁定这个公共点。"
+          }
+        ],
+        [
+          {
+            "text": "【先看选项】",
+            "style": "strong"
+          },
+          {
+            "text": "先看选项："
+          },
+          {
+            "text": "A ",
+            "style": "highlight-green"
+          },
+          {
+            "text": "项「三个 V 形与弧线在公共点处连续，方向一致」；"
+          },
+          {
+            "text": "B、C、D 与之不同，先标记差异。"
+          }
+        ],
+        [
+          {
+            "text": "【选项对照】",
+            "style": "strong"
+          },
+          {
+            "text": "A 的三个面在公共点处的线条连接方式与立体图一致。"
           }
         ],
         [
@@ -810,20 +1187,20 @@
         ],
         [
           {
-            "text": "【对照选项】",
-            "style": "strong"
-          },
-          {
-            "text": "A 的三个面在公共点处的线条连接方式与立体图一致。"
-          }
-        ],
-        [
-          {
             "text": "【排除】",
             "style": "strong"
           },
           {
             "text": "B、C、D 都有一个面的线条没有接在公共点上。"
+          }
+        ],
+        [
+          {
+            "text": "【本题方法】",
+            "style": "strong"
+          },
+          {
+            "text": "先公共边/公共点排除，再箭头法复核；两个六面体先比差异面。"
           }
         ],
         [
@@ -842,7 +1219,10 @@
             "text": "。"
           }
         ]
-      ]
+      ],
+      "answerVerified": true,
+      "answerSource": "answer-key",
+      "answerNote": "讲义参考答案 印104–105"
     },
     {
       "id": "tuxing-c6-p2-q07",
@@ -855,9 +1235,6 @@
       "questionId": 12,
       "stem": "下图为由 2 个正方体组合而成的长方体，问这 2 个正方体的外表面展开图可能分别是：",
       "answer": "D",
-      "answerVerified": true,
-      "answerSource": "answer-key",
-      "answerNote": "讲义参考答案 印104–105：第七节 空间类 六面体",
       "showAnalysisToggle": true,
       "defaultShowAnalysis": false,
       "stemMedia": {
@@ -902,11 +1279,48 @@
       "analysis": [
         [
           {
-            "text": "【识别入口】",
+            "text": "【学习重点】",
+            "style": "strong"
+          },
+          {
+            "text": "公共边看方向，公共点看三面交点，高频模型直接套；本题先抓「高频模型：两个六面体」。"
+          }
+        ],
+        [
+          {
+            "text": "【定位】",
             "style": "strong"
           },
           {
             "text": "两个正方体拼成长方体，先把两个正方体分开，各自看三个可见面。"
+          }
+        ],
+        [
+          {
+            "text": "【先看选项】",
+            "style": "strong"
+          },
+          {
+            "text": "先看选项："
+          },
+          {
+            "text": "D ",
+            "style": "highlight-green"
+          },
+          {
+            "text": "项「①、③分别折成左右两块，黑块与斜线吻合」；"
+          },
+          {
+            "text": "A、B、C 与之不同，先标记差异。"
+          }
+        ],
+        [
+          {
+            "text": "【选项对照】",
+            "style": "strong"
+          },
+          {
+            "text": "D 的①和③分别能折成左、右两个正方体；A、B、C 有一张展开图多出拼接面。"
           }
         ],
         [
@@ -929,11 +1343,38 @@
         ],
         [
           {
-            "text": "【对照选项】",
+            "text": "【排除】",
             "style": "strong"
           },
           {
-            "text": "D 的①和③分别能折成左、右两个正方体；A、B、C 有一张展开图多出拼接面。"
+            "text": "逐项排除："
+          },
+          {
+            "text": "A「④的黑色块落在拼接面上，与右块图案不符」"
+          },
+          {
+            "text": "；"
+          },
+          {
+            "text": "B「②的斜线面方向与左块相反，拼合后错位」"
+          },
+          {
+            "text": "；"
+          },
+          {
+            "text": "C「④多出拼接面图案，折起后与长方体不一致」"
+          },
+          {
+            "text": "。"
+          }
+        ],
+        [
+          {
+            "text": "【本题方法】",
+            "style": "strong"
+          },
+          {
+            "text": "先公共边/公共点排除，再箭头法复核；两个六面体先比差异面。"
           }
         ],
         [
@@ -952,7 +1393,10 @@
             "text": "。"
           }
         ]
-      ]
+      ],
+      "answerVerified": true,
+      "answerSource": "answer-key",
+      "answerNote": "讲义参考答案 印104–105"
     },
     {
       "id": "tuxing-c6-p2-q08",
@@ -965,9 +1409,6 @@
       "questionId": 13,
       "stem": "以下除哪一项外，均为同一正方体纸盒的外表面展开图？",
       "answer": "D",
-      "answerVerified": true,
-      "answerSource": "answer-key",
-      "answerNote": "讲义参考答案 印104–105：第七节 空间类 六面体",
       "showAnalysisToggle": true,
       "defaultShowAnalysis": false,
       "options": [
@@ -1007,11 +1448,48 @@
       "analysis": [
         [
           {
-            "text": "【识别入口】",
+            "text": "【学习重点】",
+            "style": "strong"
+          },
+          {
+            "text": "公共边看方向，公共点看三面交点，高频模型直接套；本题先抓「高频模型：找不同」。"
+          }
+        ],
+        [
+          {
+            "text": "【定位】",
             "style": "strong"
           },
           {
             "text": "四张展开图，三张能折成同一个正方体，只有一张不同。"
+          }
+        ],
+        [
+          {
+            "text": "【先看选项】",
+            "style": "strong"
+          },
+          {
+            "text": "先看选项："
+          },
+          {
+            "text": "D ",
+            "style": "highlight-green"
+          },
+          {
+            "text": "项「黑白三角与斜线面的相对位置与其余三张相反」；"
+          },
+          {
+            "text": "A、B、C 与之不同，先标记差异。"
+          }
+        ],
+        [
+          {
+            "text": "【选项对照】",
+            "style": "strong"
+          },
+          {
+            "text": "D 中黑白三角的相对位置与其余三张相反，是不同的一张。"
           }
         ],
         [
@@ -1034,11 +1512,38 @@
         ],
         [
           {
-            "text": "【对照选项】",
+            "text": "【对照】",
             "style": "strong"
           },
           {
-            "text": "D 中黑白三角的相对位置与其余三张相反，是不同的一张。"
+            "text": "逐项对照："
+          },
+          {
+            "text": "A「与 B、C 折法一致，属同一正方体，不是不同项」"
+          },
+          {
+            "text": "；"
+          },
+          {
+            "text": "B「与 A、C 可折成同一正方体，应排除」"
+          },
+          {
+            "text": "；"
+          },
+          {
+            "text": "C「黑白三角与斜线面的相邻顺序和 A、B 相同」"
+          },
+          {
+            "text": "。"
+          }
+        ],
+        [
+          {
+            "text": "【本题方法】",
+            "style": "strong"
+          },
+          {
+            "text": "本题是选非/找不同：先按方法逐项对照，再把唯一不同的选项留下。"
           }
         ],
         [
@@ -1057,7 +1562,10 @@
             "text": "。"
           }
         ]
-      ]
+      ],
+      "answerVerified": true,
+      "answerSource": "answer-key",
+      "answerNote": "讲义参考答案 印104–105"
     },
     {
       "id": "tuxing-c6-p2-q09",
@@ -1070,9 +1578,6 @@
       "questionId": 14,
       "stem": "左边给定的是纸盒的外表面展开图，右边哪一项能由它折叠而成？",
       "answer": "D",
-      "answerVerified": true,
-      "answerSource": "answer-key",
-      "answerNote": "讲义参考答案 印104–105：第七节 空间类 六面体",
       "showAnalysisToggle": true,
       "defaultShowAnalysis": false,
       "stemMedia": {
@@ -1117,11 +1622,48 @@
       "analysis": [
         [
           {
-            "text": "【识别入口】",
+            "text": "【学习重点】",
+            "style": "strong"
+          },
+          {
+            "text": "公共边看方向，公共点看三面交点，高频模型直接套；本题先抓「高频模型：分割面」。"
+          }
+        ],
+        [
+          {
+            "text": "【定位】",
             "style": "strong"
           },
           {
             "text": "展开图有四个带小三角的面，其中有的面被分割线分成两块。"
+          }
+        ],
+        [
+          {
+            "text": "【先看选项】",
+            "style": "strong"
+          },
+          {
+            "text": "先看选项："
+          },
+          {
+            "text": "D ",
+            "style": "highlight-green"
+          },
+          {
+            "text": "项「折合后左上朝下、右上朝左、下方两箭头朝上」；"
+          },
+          {
+            "text": "A、B、C 与之不同，先标记差异。"
+          }
+        ],
+        [
+          {
+            "text": "【选项对照】",
+            "style": "strong"
+          },
+          {
+            "text": "D 的分割线与小三角方向一致；A、B、C 的分割线落错边。"
           }
         ],
         [
@@ -1144,11 +1686,38 @@
         ],
         [
           {
-            "text": "【对照选项】",
+            "text": "【排除】",
             "style": "strong"
           },
           {
-            "text": "D 的分割线与小三角方向一致；A、B、C 的分割线落错边。"
+            "text": "逐项排除："
+          },
+          {
+            "text": "A「左上箭头应朝下、右上应朝左，图中方向相反」"
+          },
+          {
+            "text": "；"
+          },
+          {
+            "text": "B「顶部两箭头上下颠倒，下方两箭头也应朝上」"
+          },
+          {
+            "text": "；"
+          },
+          {
+            "text": "C「右上箭头应朝左、左下应朝上，方向不符」"
+          },
+          {
+            "text": "。"
+          }
+        ],
+        [
+          {
+            "text": "【本题方法】",
+            "style": "strong"
+          },
+          {
+            "text": "先公共边/公共点排除，再箭头法复核；两个六面体先比差异面。"
           }
         ],
         [
@@ -1167,7 +1736,10 @@
             "text": "。"
           }
         ]
-      ]
+      ],
+      "answerVerified": true,
+      "answerSource": "answer-key",
+      "answerNote": "讲义参考答案 印104–105"
     },
     {
       "id": "tuxing-c6-p2-q10",
@@ -1180,9 +1752,6 @@
       "questionId": 15,
       "stem": "左边给定的是纸盒的外表面，右边哪一项可能是它的外表面展开图？",
       "answer": "D",
-      "answerVerified": true,
-      "answerSource": "answer-key",
-      "answerNote": "讲义参考答案 印104–105：第七节 空间类 六面体",
       "showAnalysisToggle": true,
       "defaultShowAnalysis": false,
       "stemMedia": {
@@ -1227,11 +1796,48 @@
       "analysis": [
         [
           {
-            "text": "【识别入口】",
+            "text": "【学习重点】",
+            "style": "strong"
+          },
+          {
+            "text": "公共边看方向，公共点看三面交点，高频模型直接套；本题先抓「高频模型：公共边颜色一致」。"
+          }
+        ],
+        [
+          {
+            "text": "【定位】",
             "style": "strong"
           },
           {
             "text": "4 黑 8 白小正方体粘成长方体，展开图的公共边两侧颜色必须相同。"
+          }
+        ],
+        [
+          {
+            "text": "【先看选项】",
+            "style": "strong"
+          },
+          {
+            "text": "先看选项："
+          },
+          {
+            "text": "D ",
+            "style": "highlight-green"
+          },
+          {
+            "text": "项「灰格呈折线排布，无法由任一可见面旋转得到」；"
+          },
+          {
+            "text": "A、B、C 与之不同，先标记差异。"
+          }
+        ],
+        [
+          {
+            "text": "【选项对照】",
+            "style": "strong"
+          },
+          {
+            "text": "D 的黑带位置和公共边颜色完全连续；A、B、C 都有黑带断点。"
           }
         ],
         [
@@ -1254,11 +1860,38 @@
         ],
         [
           {
-            "text": "【对照选项】",
+            "text": "【对照】",
             "style": "strong"
           },
           {
-            "text": "D 的黑带位置和公共边颜色完全连续；A、B、C 都有黑带断点。"
+            "text": "逐项对照："
+          },
+          {
+            "text": "A「灰格间距与某一可见面旋转后一致，属可能视图」"
+          },
+          {
+            "text": "；"
+          },
+          {
+            "text": "B「灰格排布可由某一面旋转得到，属可能视图」"
+          },
+          {
+            "text": "；"
+          },
+          {
+            "text": "C「灰格相对位置符合某一面的旋转，属可能视图」"
+          },
+          {
+            "text": "。"
+          }
+        ],
+        [
+          {
+            "text": "【本题方法】",
+            "style": "strong"
+          },
+          {
+            "text": "本题是选非/找不同：先按方法逐项对照，再把唯一不同的选项留下。"
           }
         ],
         [
@@ -1277,6 +1910,184 @@
             "text": "。"
           }
         ]
+      ],
+      "answerVerified": true,
+      "answerSource": "answer-key",
+      "answerNote": "讲义参考答案 印104–105"
+    },
+    {
+      "id": "tuxing-c6-p2-mindmap",
+      "type": "mind-map",
+      "title": "本页方法脑图",
+      "rootTitle": "六面体：公共边与高频模型",
+      "rootSubtitle": [
+        {
+          "text": "先公共边/点排除，再模型收口"
+        }
+      ],
+      "rootTone": "orange",
+      "branches": [
+        {
+          "id": "c6p2-edge",
+          "title": "公共边",
+          "tone": "blue",
+          "children": [
+            {
+              "title": "唯一公共边",
+              "subtitle": [
+                {
+                  "text": "相邻两面共同拥有"
+                }
+              ]
+            },
+            {
+              "title": "颜色/方向",
+              "subtitle": [
+                {
+                  "text": "公共边两侧图案要接上"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "c6p2-point",
+          "title": "公共点",
+          "tone": "cyan",
+          "children": [
+            {
+              "title": "三面交点",
+              "subtitle": [
+                {
+                  "text": "相邻三个面唯一交点"
+                }
+              ]
+            },
+            {
+              "title": "图案汇聚",
+              "subtitle": [
+                {
+                  "text": "看交点上图案是否一致"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "c6p2-arrow",
+          "title": "箭头法 + 公共边",
+          "tone": "purple",
+          "children": [
+            {
+              "title": "先箭头",
+              "subtitle": [
+                {
+                  "text": "定向后再核公共边"
+                }
+              ]
+            },
+            {
+              "title": "自身左右",
+              "subtitle": [
+                {
+                  "text": "沿箭头看图案左右"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "c6p2-model",
+          "title": "高频模型",
+          "tone": "green",
+          "children": [
+            {
+              "title": "两个六面体",
+              "subtitle": [
+                {
+                  "text": "先比差异面"
+                }
+              ]
+            },
+            {
+              "title": "找不同 / 分割面",
+              "subtitle": [
+                {
+                  "text": "看空白面与颜色分布"
+                }
+              ]
+            },
+            {
+              "title": "公共边颜色一致",
+              "subtitle": [
+                {
+                  "text": "相邻边颜色必须相同"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "footerFlow": {
+        "title": "做题顺序",
+        "steps": [
+          {
+            "title": "公共边",
+            "tone": "blue"
+          },
+          {
+            "title": "公共点",
+            "tone": "cyan"
+          },
+          {
+            "title": "箭头复核",
+            "tone": "orange"
+          },
+          {
+            "title": "模型收口",
+            "tone": "green"
+          }
+        ]
+      }
+    },
+    {
+      "id": "tuxing-c6-p2-checklist",
+      "type": "checklist",
+      "title": "公共边/点检查清单",
+      "variant": "warning",
+      "items": [
+        {
+          "checked": true,
+          "content": [
+            {
+              "text": "公共边两侧的图案颜色/朝向必须连续。"
+            }
+          ]
+        },
+        {
+          "checked": true,
+          "content": [
+            {
+              "text": "公共点只连接相邻三个面；四个面共点直接排除。"
+            }
+          ]
+        },
+        {
+          "checked": true,
+          "content": [
+            {
+              "text": "两个六面体题先比差异面，不要逐面全核。"
+            }
+          ]
+        },
+        {
+          "checked": true,
+          "content": [
+            {
+              "text": "高频模型先看空白面数量和颜色分布。"
+            }
+          ]
+        }
       ]
     },
     {

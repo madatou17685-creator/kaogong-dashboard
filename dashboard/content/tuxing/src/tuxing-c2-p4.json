@@ -2,177 +2,1260 @@
   "id": "tuxing-c2-p4",
   "nodeId": "tuxing-tuxing-c2-p4",
   "title": "2.4 黑白运算：轮廓、区域与创新题型",
-  "subtitle": "第二讲 · 2.4 黑白运算（讲义印24–27；笔记P17–18）",
   "accessLevel": "free",
   "accessible": true,
+  "subtitle": "黑白运算的关键不是背公式，而是先定位，再用相同区域和对比选项提速。",
   "intro": [
-    [
-      {
-        "text": "黑白运算的入口是“外轮廓一样、内部黑块数量不一样”。规则不背，靠题目现场求；提速靠“对比选项找差异”。"
-      }
-    ]
+    {
+      "text": "黑白运算同样属于样式规律。它和加减同异底层都在做相同位置的运算，只是题面更多表现为黑块、白块和颜色状态变化；考场上先看能不能解题，不必为名称纠结。"
+    }
   ],
   "sectionNav": {
-    "title": "本页导航",
+    "title": "本节导航",
     "items": [
       {
-        "id": "tuxing-c2-p4-nav-1",
-        "label": "黑白运算",
+        "id": "tuxingtuili2027-c2-p4-nav-1",
+        "label": "题面特征",
+        "targetBlockId": "tuxing-c2-p4-b1"
+      },
+      {
+        "id": "tuxingtuili2027-c2-p4-nav-2",
+        "label": "定位与规则",
         "targetBlockId": "tuxing-c2-p4-b2"
       },
       {
-        "id": "tuxing-c2-p4-nav-2",
+        "id": "tuxingtuili2027-c2-p4-nav-4",
         "label": "提速技巧",
-        "targetBlockId": "tuxing-c2-p4-b3"
+        "targetBlockId": "tuxing-c2-p4-b4"
       },
       {
-        "id": "tuxing-c2-p4-nav-3",
-        "label": "第161题",
-        "targetBlockId": "tuxing-c2-p4-q01"
+        "id": "tuxingtuili2027-c2-p4-nav-5",
+        "label": "易混区分",
+        "targetBlockId": "tuxing-c2-p4-b5"
       },
       {
-        "id": "tuxing-c2-p4-nav-4",
-        "label": "例 9–12",
+        "id": "tuxingtuili2027-c2-p4-nav-6",
+        "label": "外框与内部",
         "targetBlockId": "tuxing-c2-p4-q02"
       },
       {
-        "id": "tuxing-c2-p4-nav-5",
-        "label": "章末导图",
-        "targetBlockId": "tuxing-c2-p4-b10"
+        "id": "tuxingtuili2027-c2-p4-nav-7",
+        "label": "形式创新",
+        "targetBlockId": "tuxing-c2-p4-q05"
       },
       {
-        "id": "tuxing-c2-p4-nav-6",
-        "label": "本页总结",
-        "targetBlockId": "tuxing-c2-p4-b9"
+        "id": "tuxingtuili2027-c2-p4-nav-8",
+        "label": "黑白运算串讲",
+        "targetBlockId": "tuxing-c2-p4-recap"
       }
     ]
   },
   "blocks": [
     {
       "id": "tuxing-c2-p4-b1",
-      "type": "section-heading",
-      "title": "一、黑白运算：先定表，再套格",
-      "subtitle": "外轮廓一样，内部个数不一样"
+      "type": "compare",
+      "title": "先看题面：线条多 vs 黑块多",
+      "intro": [
+        [
+          {
+            "text": "样式规律先看画面材料：两类题都属于"
+          },
+          {
+            "text": "部分一样",
+            "style": "concept-amber"
+          },
+          {
+            "text": "后的相同位置运算，但出题者的作图习惯不同。"
+          }
+        ]
+      ],
+      "leftTitle": "加减同异",
+      "rightTitle": "黑白运算",
+      "leftMedia": {
+        "src": "assets/f4d9a37b5e4d0636e32a0e4d6c59cd282d6a853ff96a89345ac320edaa2b3942.png",
+        "alt": "加减同异常见线条图形",
+        "maxWidth": "20rem"
+      },
+      "rightMedia": {
+        "src": "assets/d3a8b9119e0d81c85093ed877ce30345c76ab8dd773144a6447002c5f7e95bc9.png",
+        "alt": "黑白运算常见黑白块图形",
+        "maxWidth": "22rem"
+      },
+      "leftPoints": [
+        [
+          {
+            "text": "画面通常"
+          },
+          {
+            "text": "线条居多",
+            "style": "underline-wavy"
+          },
+          {
+            "text": "，问的是相同位置的线条是保留、抵消，还是只保留不同部分。"
+          }
+        ]
+      ],
+      "rightPoints": [
+        [
+          {
+            "text": "画面通常"
+          },
+          {
+            "text": "黑块居多",
+            "style": "underline-wavy"
+          },
+          {
+            "text": "，问的是相同位置叠加后呈现黑、白、灰、斜线或挖空等状态。"
+          }
+        ]
+      ],
+      "keyPointRevealVariant": "subtle",
+      "keyPointShowBullet": false
     },
     {
       "id": "tuxing-c2-p4-b2",
       "type": "key-point",
-      "title": "黑白运算的作图特点",
-      "revealVariant": "list",
-      "points": [
+      "title": "黑白运算：先定位，再推出规则",
+      "titleVariant": "section",
+      "revealVariant": "subtle",
+      "showBullet": false,
+      "points": [],
+      "sections": [
         {
-          "content": [
-            [
-              "外轮廓：",
-              "strong"
-            ],
-            "每幅外轮廓一样。"
-          ]
-        },
-        {
-          "content": [
-            [
-              "内部：",
-              "strong"
-            ],
-            "黑块个数不一样。"
-          ]
-        },
-        {
-          "content": [
-            [
-              "规则：",
-              "strong"
-            ],
-            "相同位置做运算；规则需通过题目分析得出，不能背死。"
-          ]
-        },
-        {
-          "content": [
-            [
-              "注意：",
-              "strong"
-            ],
-            "黑+白不一定等于白+黑；顺序不同，结果可能不同。"
+          "layout": "media-right",
+          "embeddedMedia": {
+            "src": "assets/d3a8b9119e0d81c85093ed877ce30345c76ab8dd773144a6447002c5f7e95bc9.png",
+            "alt": "黑白运算定位示意：外轮廓相同、内部黑块个数不同",
+            "maxWidth": "22rem"
+          },
+          "points": [
+            {
+              "label": "① 定位考点",
+              "content": [
+                {
+                  "text": "先看整体："
+                },
+                {
+                  "text": "外轮廓一样",
+                  "style": "concept-amber"
+                },
+                {
+                  "text": "，内部图案、颜色状态或黑块个数不一样。"
+                }
+              ],
+              "children": [
+                {
+                  "content": [
+                    {
+                      "text": "再看关系：每个格子按"
+                    },
+                    {
+                      "text": "相同位置",
+                      "style": "underline-wavy"
+                    },
+                    {
+                      "text": "一一对应；黑块个数都相同，先怀疑"
+                    },
+                    {
+                      "text": "位置规律",
+                      "style": "concept-orange"
+                    },
+                    {
+                      "text": "，黑块个数不同，才更像黑白运算。"
+                    }
+                  ]
+                },
+                {
+                  "content": [
+                    {
+                      "text": "再看题型："
+                    },
+                    {
+                      "text": "两组图、九宫格",
+                      "style": "strong"
+                    },
+                    {
+                      "text": "更容易出现运算，但最后仍要用外轮廓和个数变化来确认。"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "② 推出规则",
+              "content": [
+                {
+                  "text": "运算规则必须由题目推出",
+                  "style": "underline-wavy"
+                },
+                {
+                  "text": "，不是先背固定公式再往题目上套。"
+                }
+              ],
+              "children": [
+                {
+                  "content": [
+                    {
+                      "text": "本图用于理解四类组合：黑+黑、白+白、黑+白、白+黑；例如白+白=黑。初学可列全，熟练后用技巧提速。"
+                    }
+                  ]
+                },
+                {
+                  "content": [
+                    {
+                      "text": "黑+白",
+                      "style": "concept-orange"
+                    },
+                    {
+                      "text": "与"
+                    },
+                    {
+                      "text": "白+黑",
+                      "style": "concept-teal"
+                    },
+                    {
+                      "text": "不一定相等，前后顺序可能影响结果，不能预设交换律。"
+                    }
+                  ]
+                }
+              ]
+            }
           ]
         }
       ]
     },
     {
-      "id": "tuxing-c2-p4-b3",
-      "type": "key-point",
-      "title": "提速技巧",
-      "revealVariant": "list",
-      "points": [
+      "id": "tuxing-c2-p4-b4",
+      "type": "accordion",
+      "title": "黑白运算的“提速技巧”",
+      "allowMultiple": true,
+      "items": [
         {
-          "content": [
+          "id": "tuxing-c2-p4-b4-principle",
+          "title": "【基本原理】相同颜色组合，结果必须一致",
+          "tone": "warning",
+          "summaryLines": [
             [
-              "① 对比选项找差异：",
-              "strong"
-            ],
-            "先看四个选项哪几格不同，只算这几格。"
+              {
+                "text": "相同颜色组合按同一规则运算，"
+              },
+              {
+                "text": "结果必须一致",
+                "style": "underline-wavy"
+              },
+              {
+                "text": "。"
+              }
+            ]
+          ],
+          "content": [],
+          "sections": [
+            {
+              "embeddedMedia": {
+                "src": "assets/ab950dabd2e47f7692f4ea13011182f01e528839ef72253374a42f842b39bbd6.png",
+                "alt": "相同颜色组合按同一规则运算时结果必须一致的基本原理",
+                "maxWidth": "26rem"
+              }
+            },
+            {
+              "content": [
+                [
+                  {
+                    "text": "学习顺序：",
+                    "style": "strong"
+                  },
+                  {
+                    "text": "初学阶段先逐一列出四种规律，理解运算关系；考场熟练后再用提速技巧，不必每题都列。"
+                  }
+                ],
+                [
+                  {
+                    "text": "问题：",
+                    "style": "strong"
+                  },
+                  {
+                    "text": "左侧为四个白球和四个黑球。右侧三种结果自上而下记为图1、图2、图3，哪些可能、哪些不可能？"
+                  }
+                ],
+                [
+                  {
+                    "text": "结论：",
+                    "style": "strong"
+                  },
+                  {
+                    "text": "图1、图2可能，图3不可能",
+                    "style": "underline-wavy"
+                  },
+                  {
+                    "text": "。"
+                  }
+                ],
+                [
+                  {
+                    "text": "依据：",
+                    "style": "strong"
+                  },
+                  {
+                    "text": "四个位置都是白+黑。图1全黑、图2全白，均符合统一规则；图3却有白有黑，"
+                  },
+                  {
+                    "text": "规则矛盾",
+                    "style": "concept-rose"
+                  },
+                  {
+                    "text": "。"
+                  }
+                ],
+                [
+                  {
+                    "text": "记法：",
+                    "style": "strong"
+                  },
+                  {
+                    "text": "同一种颜色组合，要么都变成同一种结果，要么这道题本身就不成立。"
+                  }
+                ]
+              ]
+            }
           ]
         },
         {
+          "id": "tuxing-c2-p4-b4-skills",
+          "title": "【技巧】先相同区域，再对比选项",
+          "tone": "info",
+          "summaryLines": [
+            [
+              {
+                "text": "主线是"
+              },
+              {
+                "text": "相同颜色区域一起看",
+                "style": "concept-orange"
+              },
+              {
+                "text": "；排不完时，再"
+              },
+              {
+                "text": "对比选项找差异",
+                "style": "concept-teal"
+              },
+              {
+                "text": "。"
+              }
+            ]
+          ],
           "content": [
             [
-              "② 相同颜色区域一起看：",
-              "strong"
+              {
+                "text": "使用顺序：",
+                "style": "strong"
+              },
+              {
+                "text": "先判定黑白运算，再到待求组前两幅图中找"
+              },
+              {
+                "text": "颜色组合相同",
+                "style": "concept-orange"
+              },
+              {
+                "text": "的位置；能锁定答案时，不必先列出四种公式。若排不完，再回题干补算白+白=黑这类必要规则。"
+              }
             ],
-            "把连成片的同色区域当成一个整体，减少逐格计算。"
-          ]
-        },
-        {
-          "content": [
             [
-              "③ 先定一行/一列：",
-              "strong"
-            ],
-            "用完整的一行或一列求出运算表，再套缺项。"
-          ]
-        },
-        {
-          "content": [
-            [
-              "④ 区分题型：",
-              "strong"
-            ],
-            "黑块多→黑白运算；线条多→加减同异。"
+              {
+                "text": "补充技巧：",
+                "style": "strong"
+              },
+              {
+                "text": "如果相同区域只能排除部分选项，就保留剩余项，比较它们的"
+              },
+              {
+                "text": "差异位置",
+                "style": "concept-teal"
+              },
+              {
+                "text": "，再回题干补足必要规则；这不是蒙题。"
+              }
+            ]
+          ],
+          "sections": [
+            {
+              "content": [
+                [
+                  {
+                    "text": "两张例图共用同一套考场顺序：",
+                    "style": "strong"
+                  },
+                  {
+                    "text": "先定位黑白运算，优先找相同颜色区域；排不完时，再对比选项差异，只验证能区分答案的位置。"
+                  }
+                ]
+              ],
+              "embeddedMediaItems": [
+                {
+                  "src": "assets/2a4b2d05e00e7100d91b33076908eecb32dbe7c7d77cab505fc0786d25e16caf.png",
+                  "alt": "例1通过3、2、5定位黑白运算并寻找相同颜色区域",
+                  "maxWidth": "29rem",
+                  "caption": [
+                    {
+                      "text": "例1：找相同区域"
+                    },
+                    {
+                      "text": "各图黑块数量为3、2、5，数量不同，先定位黑白运算；问号组前两幅图左上角同为"
+                    },
+                    {
+                      "text": "白+白",
+                      "style": "concept-orange"
+                    },
+                    {
+                      "text": "，属于相同区域，结果必须同色，"
+                    },
+                    {
+                      "text": "只有A满足",
+                      "style": "underline-wavy"
+                    },
+                    {
+                      "text": "。也可换另一组相同区域验证，解法不唯一。"
+                    }
+                  ]
+                },
+                {
+                  "src": "assets/c3c355f61aa70bc4c5176772164275eb2692b1a8ebffd2828c41014913023ec0.png",
+                  "alt": "例2通过2、0、2定位黑白运算并寻找三个相同颜色区域",
+                  "maxWidth": "15rem",
+                  "caption": [
+                    {
+                      "text": "例2：找相同区域"
+                    },
+                    {
+                      "text": "第一排每图都有2个黑区，暂不能排除"
+                    },
+                    {
+                      "text": "位置移动",
+                      "style": "concept-orange"
+                    },
+                    {
+                      "text": "；第二排黑区数为2、0、2，数量不同，确定黑白运算；第三排标出三个"
+                    },
+                    {
+                      "text": "相同区域",
+                      "style": "concept-orange"
+                    },
+                    {
+                      "text": "，"
+                    },
+                    {
+                      "text": "只有D满足",
+                      "style": "underline-wavy"
+                    },
+                    {
+                      "text": "。"
+                    }
+                  ]
+                }
+              ]
+            }
           ]
         }
       ]
     },
     {
       "id": "tuxing-c2-p4-b5",
-      "type": "table",
-      "title": "黑白运算 vs 加减同异",
-      "columns": [
-        "对比项",
-        "黑白运算",
-        "加减同异"
+      "type": "compare",
+      "title": "位置规律 vs 黑白运算",
+      "intro": [
+        [
+          {
+            "text": "两类题的共同点都是"
+          },
+          {
+            "text": "相同黑块重复出现",
+            "style": "strong"
+          },
+          {
+            "text": "，关键再看黑块个数。"
+          }
+        ],
+        [
+          {
+            "text": "个数相同不是绝对结论，也可能有重合；但个数明显不同，就要及时切到"
+          },
+          {
+            "text": "黑白运算",
+            "style": "concept-purple"
+          },
+          {
+            "text": "。"
+          }
+        ]
       ],
-      "rows": [
+      "leftTitle": "位置规律",
+      "rightTitle": "黑白运算",
+      "leftTitleRich": [
+        {
+          "text": "位置规律",
+          "style": "concept-orange"
+        }
+      ],
+      "rightTitleRich": [
+        {
+          "text": "黑白运算",
+          "style": "concept-purple"
+        }
+      ],
+      "leftMedia": {
+        "src": "assets/652cf8d3cd46b502cd8fb7b3b85385d504f12a161e8ea046f4785660215188f8.png",
+        "alt": "黑块个数相同的位置规律图形",
+        "maxWidth": "25rem"
+      },
+      "rightMedia": {
+        "src": "assets/d3a8b9119e0d81c85093ed877ce30345c76ab8dd773144a6447002c5f7e95bc9.png",
+        "alt": "黑块个数不同的黑白运算图形",
+        "maxWidth": "22rem"
+      },
+      "leftPoints": [
         [
-          "出题者作图",
-          "外轮廓一样，内部黑块数量不同",
-          "图案部分一样，相同位置有线条"
+          {
+            "text": "黑块个数"
+          },
+          {
+            "text": "相同",
+            "style": "concept-lime"
+          },
+          {
+            "text": "，优先考虑"
+          },
+          {
+            "text": "位置规律",
+            "style": "concept-orange"
+          },
+          {
+            "text": "：黑块只是在不同位置移动。"
+          }
+        ]
+      ],
+      "rightPoints": [
+        [
+          {
+            "text": "黑块个数"
+          },
+          {
+            "text": "不同",
+            "style": "concept-purple"
+          },
+          {
+            "text": "，优先考虑"
+          },
+          {
+            "text": "黑白运算",
+            "style": "concept-purple"
+          },
+          {
+            "text": "：多个输入在相同位置合成一个结果。"
+          }
+        ]
+      ],
+      "keyPointRevealVariant": "subtle",
+      "keyPointShowBullet": false
+    },
+    {
+      "id": "tuxing-c2-p4-q02",
+      "type": "example-reveal",
+      "title": "例9 外框创新 · 讲义印25/笔记P17",
+      "source": "【2026国考】",
+      "sourceBadgeVariant": "heading",
+      "isRealQuestion": true,
+      "wrongNotebookEligible": false,
+      "questionId": 9,
+      "stem": [
+        {
+          "text": "从所给的四个选项中，选择最合适的一个填入问号处，使之呈现一定的规律性。"
+        }
+      ],
+      "stemMedia": {
+        "src": "assets/8ce7f8989856b930d6bcc865b7a1a862d3d69861064432b8cf1c37fd8c0da5f0.png",
+        "alt": "例9外框创新题干图",
+        "maxWidth": "18rem"
+      },
+      "options": [
+        {
+          "key": "A",
+          "text": [],
+          "media": {
+            "src": "assets/7311e1abe802a1d9805b1aff2de1817b859ea2e224979b6c0a59623d081d2715.png",
+            "alt": "例9选项A图形",
+            "maxWidth": "5rem"
+          }
+        },
+        {
+          "key": "B",
+          "text": [],
+          "media": {
+            "src": "assets/c749c28b7b3a63bab99850dda5616cd5f0b89f2e57aa5753d3a9ab334740748b.png",
+            "alt": "例9选项B图形",
+            "maxWidth": "5rem"
+          }
+        },
+        {
+          "key": "C",
+          "text": [],
+          "media": {
+            "src": "assets/1bbcbc4e6e0173db1ccab2385a53d439ccf20443cb8c6c24c3d54a45e45dd73a.png",
+            "alt": "例9选项C图形",
+            "maxWidth": "5rem"
+          }
+        },
+        {
+          "key": "D",
+          "text": [],
+          "media": {
+            "src": "assets/98a8dfd882cd94a8d9367e03fdbd24a9da64ebbcc291a52269c58dc2f8ceb7b8.png",
+            "alt": "例9选项D图形",
+            "maxWidth": "5rem"
+          }
+        }
+      ],
+      "answer": "C",
+      "analysis": [
+        [
+          {
+            "text": "【学习重点】",
+            "style": "strong"
+          },
+          {
+            "text": " ① 如何识别考点？ ② 技巧："
+          },
+          {
+            "text": "相同区域",
+            "style": "concept-orange"
+          },
+          {
+            "text": "、"
+          },
+          {
+            "text": "对比选项",
+            "style": "concept-teal"
+          }
         ],
         [
-          "运算对象",
-          "黑/白块的颜色",
-          "线条的加/减/同/异"
+          {
+            "text": "【定位考点】",
+            "style": "strong"
+          },
+          {
+            "text": "先定考点，不急着列公式：① 九宫格提示可能考运算；② 外轮廓很特殊，不像常规移动；③ 黑块个数不同，三条线索共同定位"
+          },
+          {
+            "text": "黑白运算",
+            "style": "concept-amber"
+          },
+          {
+            "text": "。"
+          }
         ],
         [
-          "规则来源",
-          "题目现场分析",
-          "相加、相减、求同、求异"
+          {
+            "text": "【技巧入口】",
+            "style": "strong"
+          },
+          {
+            "text": "确定考点后看第三排问号处：图中紫色标记的是第一组相同区域，两处输入的颜色组合相同，输出也应一致；据此先留下 A、C，排除 B、D。"
+          }
         ],
         [
-          "常见形式",
-          "两组图、九宫格、金字塔",
-          "两组图、九宫格"
+          {
+            "text": "【第二处相同区域】",
+            "style": "strong"
+          },
+          {
+            "text": "再看图中绿色标记的第二组相同区域：同样的颜色组合，输出也应相同。A 的两个结果不一致，C 保持一致，锁定 C。"
+          }
+        ],
+        [
+          {
+            "text": "【如果卡住】",
+            "style": "strong"
+          },
+          {
+            "text": "也可回到左侧验证白+黑=白，同样确定 C；能用相同区域时，不必全列公式。"
+          }
+        ],
+        [
+          {
+            "text": "【名称不必纠结】",
+            "style": "strong"
+          },
+          {
+            "text": "本题也能站在加减同异角度，用"
+          },
+          {
+            "text": "求同",
+            "style": "concept-cyan"
+          },
+          {
+            "text": "解释；黑白运算角度则是相同位置的颜色状态运算。两者底层都是相同位置运算，不必为名称纠结。"
+          }
+        ],
+        [
+          {
+            "text": "【适用边界】",
+            "style": "strong"
+          },
+          {
+            "text": "若题目出现"
+          },
+          {
+            "text": "白+白产生黑色",
+            "style": "underline-wavy"
+          },
+          {
+            "text": "，就不能再用普通加减同异解释。"
+          }
+        ],
+        [
+          {
+            "text": "【答案】",
+            "style": "strong"
+          },
+          {
+            "text": "选择 C。"
+          }
+        ]
+      ],
+      "showAnalysisToggle": true,
+      "defaultShowAnalysis": false,
+      "analysisSupplements": [
+        {
+          "id": "tuxing-c2-p4-q02-s1",
+          "insertAfterLine": 0,
+          "layout": "float-right",
+          "embeddedMedia": {
+            "src": "assets/7356b351921ac1bd32bbd1c42e01f437ae87d326176b9d4098ebd4f6bba8d1e7.png",
+            "alt": "例9带标记过程图：用两处相同区域锁定选项C",
+            "maxWidth": "15rem"
+          }
+        }
+      ],
+      "answerVerified": true,
+      "answerSource": "shanganla",
+      "answerNote": "上岸啦图推命题思维（2027）· tuxingtuili2027-c2-p4 · 页面答案 C"
+    },
+    {
+      "id": "tuxing-c2-p4-q03",
+      "type": "example-reveal",
+      "title": "例10 颜色创新 · 讲义印26/笔记P17",
+      "source": "【2023广东】",
+      "sourceBadgeVariant": "heading",
+      "isRealQuestion": true,
+      "wrongNotebookEligible": false,
+      "questionId": 10,
+      "stem": [
+        {
+          "text": "下列选项最符合所给图形规律的是："
+        }
+      ],
+      "stemMedia": {
+        "src": "assets/f7e04b8cf962004187dc60a98dfe0ca009c06741eb0f2fbc9edb190ce7a65bf5.png",
+        "alt": "例10颜色创新题干图",
+        "maxWidth": "34rem"
+      },
+      "options": [
+        {
+          "key": "A",
+          "text": [],
+          "media": {
+            "src": "assets/ff0a696a011b059dd0fdd7a2903d60c83e0fcf426ed354c7b023738e1a679252.png",
+            "alt": "例10选项A图形",
+            "maxWidth": "4.5rem"
+          }
+        },
+        {
+          "key": "B",
+          "text": [],
+          "media": {
+            "src": "assets/f6028edeec4335a2696fa81a4154fa607e4254a514d7b108262c03b26a025ff4.png",
+            "alt": "例10选项B图形",
+            "maxWidth": "4.5rem"
+          }
+        },
+        {
+          "key": "C",
+          "text": [],
+          "media": {
+            "src": "assets/b7e045dd7a53db3376df01b8fccd28456e04b3ff52d5931d5d2d9295ffd92974.png",
+            "alt": "例10选项C图形",
+            "maxWidth": "4.5rem"
+          }
+        },
+        {
+          "key": "D",
+          "text": [],
+          "media": {
+            "src": "assets/ba5653b8deecd1a90496d1e965d87d3cbdec2ca6671087b347d106d2ec8bbf7d.png",
+            "alt": "例10选项D图形",
+            "maxWidth": "4.5rem"
+          }
+        }
+      ],
+      "answer": "A",
+      "analysis": [
+        [
+          {
+            "text": "【学习重点】",
+            "style": "strong"
+          },
+          {
+            "text": " ① 如何识别考点？ ② 技巧："
+          },
+          {
+            "text": "相同区域",
+            "style": "concept-orange"
+          },
+          {
+            "text": "、"
+          },
+          {
+            "text": "对比选项",
+            "style": "concept-teal"
+          }
+        ],
+        [
+          {
+            "text": "【定位考点】",
+            "style": "strong"
+          },
+          {
+            "text": "题目是两组图，外轮廓一致，内部个数、颜色和状态都在变化，优先定位"
+          },
+          {
+            "text": "黑白运算",
+            "style": "concept-amber"
+          },
+          {
+            "text": "。"
+          }
+        ],
+        [
+          {
+            "text": "【第一步：相同区域】",
+            "style": "strong"
+          },
+          {
+            "text": "图中橙色框标出问号处两组相同的白色+灰色组合；D 在这两处给出的输出不同，先排除 D。"
+          }
+        ],
+        [
+          {
+            "text": "【第二步：回题干验证】",
+            "style": "strong"
+          },
+          {
+            "text": "A、B、C 在该位置给出不同状态，再看图中绿色框：左侧已标出白色+灰色=斜线，把这个结果带回橙色框所在位置，锁定 A。"
+          }
+        ],
+        [
+          {
+            "text": "【提速原因】",
+            "style": "strong"
+          },
+          {
+            "text": "颜色状态一多，如果逐条写出所有公式，会反复列六七种搭配；先缩小范围，再补算一格更快。"
+          }
+        ],
+        [
+          {
+            "text": "【答案】",
+            "style": "strong"
+          },
+          {
+            "text": "选择 A。"
+          }
+        ]
+      ],
+      "showAnalysisToggle": true,
+      "defaultShowAnalysis": false,
+      "analysisSupplements": [
+        {
+          "id": "tuxing-c2-p4-q03-s1",
+          "insertAfterLine": 0,
+          "layout": "float-right",
+          "embeddedMedia": {
+            "src": "assets/64c65863f956bcc7a2a0f59f6b299d78ec3d0a8fead89bdf514069612bee37dd.png",
+            "alt": "例10过程图：先排除D，再验证白色与灰色的运算结果",
+            "maxWidth": "21rem"
+          }
+        }
+      ],
+      "answerVerified": true,
+      "answerSource": "shanganla",
+      "answerNote": "上岸啦图推命题思维（2027）· tuxingtuili2027-c2-p4 · 页面答案 A"
+    },
+    {
+      "id": "tuxing-c2-p4-q04",
+      "type": "example-reveal",
+      "title": "例11 挖空 · 讲义印26/笔记P18",
+      "source": "【2023浙江】",
+      "sourceBadgeVariant": "heading",
+      "isRealQuestion": true,
+      "wrongNotebookEligible": false,
+      "questionId": 11,
+      "stem": [
+        {
+          "text": "从所给的四个选项中选择最合适的一个填入问号处，使之呈现一定的规律性。"
+        }
+      ],
+      "stemMedia": {
+        "src": "assets/0e7eb676c51c3eeb46c53e2275c31d42d1ffdd9da773b775ca1abe15ac4a71ce.png",
+        "alt": "例11挖空题干图",
+        "maxWidth": "34rem"
+      },
+      "options": [
+        {
+          "key": "A",
+          "text": [],
+          "media": {
+            "src": "assets/5a9cafe7515e8a1d23fbecaebbab1240b0147ee2632f2bba372fa5200c8cfe6a.png",
+            "alt": "例11选项A图形",
+            "maxWidth": "4.5rem"
+          }
+        },
+        {
+          "key": "B",
+          "text": [],
+          "media": {
+            "src": "assets/effa6793c36dd6ddb0928319cecc83467d3bf33612e45b0a6bc1a05aecbd0060.png",
+            "alt": "例11选项B图形",
+            "maxWidth": "4.5rem"
+          }
+        },
+        {
+          "key": "C",
+          "text": [],
+          "media": {
+            "src": "assets/a83f5f86e29f0cce10ce356a4ef64bcd160f40ff0069c8d9afd1c75ce05c98fc.png",
+            "alt": "例11选项C图形",
+            "maxWidth": "4.5rem"
+          }
+        },
+        {
+          "key": "D",
+          "text": [],
+          "media": {
+            "src": "assets/3bdcf0deb10e43c3dfe04bdea81ca7d759da0b6d703045d2decbc45857a526a0.png",
+            "alt": "例11选项D图形",
+            "maxWidth": "4.5rem"
+          }
+        }
+      ],
+      "answer": "C",
+      "analysis": [
+        [
+          {
+            "text": "【学习重点】",
+            "style": "strong"
+          },
+          {
+            "text": " ① 如何识别考点？ ② 技巧："
+          },
+          {
+            "text": "相同区域",
+            "style": "concept-orange"
+          },
+          {
+            "text": "、"
+          },
+          {
+            "text": "对比选项",
+            "style": "concept-teal"
+          }
+        ],
+        [
+          {
+            "text": "【定位考点】",
+            "style": "strong"
+          },
+          {
+            "text": "黑块个数不同，并且出现挖空状态，位置规律无法解释，直接进入"
+          },
+          {
+            "text": "黑白运算",
+            "style": "concept-amber"
+          },
+          {
+            "text": "。"
+          }
+        ],
+        [
+          {
+            "text": "【首选：相同区域】",
+            "style": "strong"
+          },
+          {
+            "text": "图中橙色框圈出问号处两个输入组合相同的位置；对应输出必须一致，只有 C 符合。"
+          }
+        ],
+        [
+          {
+            "text": "【备选：对比选项】",
+            "style": "strong"
+          },
+          {
+            "text": "若没看出相同区域，再对比选项。左上角虽有差异，但对应的白+黑在题干中找不到；换看右下角，可验证黑+黑的结果为空白，仍锁定 C。"
+          }
+        ],
+        [
+          {
+            "text": "【答案】",
+            "style": "strong"
+          },
+          {
+            "text": "选择 C。"
+          }
+        ]
+      ],
+      "showAnalysisToggle": true,
+      "defaultShowAnalysis": false,
+      "analysisSupplements": [
+        {
+          "id": "tuxing-c2-p4-q04-s1",
+          "insertAfterLine": 0,
+          "layout": "float-right",
+          "embeddedMedia": {
+            "src": "assets/c5b592d9155c2262b70bcef7e376e37eac3bd0a615aeba6a32c59614724d7bac.png",
+            "alt": "例11过程图：相同区域直接锁定C并用右下角复核",
+            "maxWidth": "20rem"
+          }
+        }
+      ],
+      "answerVerified": true,
+      "answerSource": "shanganla",
+      "answerNote": "上岸啦图推命题思维（2027）· tuxingtuili2027-c2-p4 · 页面答案 C"
+    },
+    {
+      "id": "tuxing-c2-p4-b5-pyramid-form",
+      "type": "compare",
+      "title": "破解出题者“小心思”：形式创新",
+      "intro": [
+        [
+          {
+            "text": "出题者只改变排列形式，运算关系没有变："
+          },
+          {
+            "text": "仍是1+2=3",
+            "style": "strong"
+          }
+        ]
+      ],
+      "leftTitle": "传统形式",
+      "rightTitle": "创新形式：金字塔",
+      "leftMedia": {
+        "src": "assets/3ab4295fb4538f4abdda639f30f5bf3b53d548c61e41f8bdc673313a086e2d36.png",
+        "alt": "传统横向三图运算形式",
+        "maxWidth": "22rem"
+      },
+      "rightMedia": {
+        "src": "assets/46a4752b36aafc295cb8dcd2ccc6d21006c5ccf428772fc92de1dbbcd48462ca.png",
+        "alt": "下面两图运算得到上方塔尖的金字塔形式",
+        "maxWidth": "22rem"
+      },
+      "leftPoints": [
+        [
+          {
+            "text": "横向"
+          },
+          {
+            "text": "1+2=3",
+            "style": "underline-wavy"
+          },
+          {
+            "text": "：第1图与第2图按相同位置运算，结果放在第3图。"
+          }
+        ]
+      ],
+      "rightPoints": [
+        [
+          {
+            "text": "形式创新，思路不变",
+            "style": "underline-wavy"
+          },
+          {
+            "text": "：下面两个图按相同位置运算，结果放在上方塔尖。"
+          }
         ]
       ]
+    },
+    {
+      "id": "tuxing-c2-p4-q05",
+      "type": "example-reveal",
+      "title": "例12 形式创新 · 讲义印27/笔记P18",
+      "source": "【2023上海】",
+      "sourceBadgeVariant": "heading",
+      "isRealQuestion": true,
+      "wrongNotebookEligible": false,
+      "questionId": 12,
+      "stem": [
+        {
+          "text": "下列选项中，符合所给图形变化规律的是："
+        }
+      ],
+      "stemMedia": {
+        "src": "assets/e8191c5011894194a85cf739581a70c1532d7bc4e21760461f01bbfc5010e60c.png",
+        "alt": "例12金字塔形式创新题干图",
+        "maxWidth": "24rem"
+      },
+      "options": [
+        {
+          "key": "A",
+          "text": [],
+          "media": {
+            "src": "assets/2094c5c6e432ef953a08891b4931e79fb7af0fc9d2f3c0a28ac1cb0d0a5582f7.png",
+            "alt": "例12选项A图形",
+            "maxWidth": "6rem"
+          }
+        },
+        {
+          "key": "B",
+          "text": [],
+          "media": {
+            "src": "assets/1912eae6b74429c390b3acdda07dca5a8a6578ce97ef68985e8cd2096a6e08b7.png",
+            "alt": "例12选项B图形",
+            "maxWidth": "6rem"
+          }
+        },
+        {
+          "key": "C",
+          "text": [],
+          "media": {
+            "src": "assets/f86b14e4afc2cc0ccdc0816d14b56b521a8005a9546ffab4bef3e5d381464c10.png",
+            "alt": "例12选项C图形",
+            "maxWidth": "6rem"
+          }
+        },
+        {
+          "key": "D",
+          "text": [],
+          "media": {
+            "src": "assets/4931f0600b5f73013a83757ead6a1290e0235819ae3f9352b544672a8c530202.png",
+            "alt": "例12选项D图形",
+            "maxWidth": "6rem"
+          }
+        }
+      ],
+      "answer": "D",
+      "analysis": [
+        [
+          {
+            "text": "【学习重点】",
+            "style": "strong"
+          },
+          {
+            "text": " ① 如何识别考点？ ② 技巧："
+          },
+          {
+            "text": "相同区域",
+            "style": "concept-orange"
+          },
+          {
+            "text": "、"
+          },
+          {
+            "text": "对比选项",
+            "style": "concept-teal"
+          }
+        ],
+        [
+          {
+            "text": "【先读结构】",
+            "style": "strong"
+          },
+          {
+            "text": "金字塔只是形式创新：图中蓝色三角框是已知运算组，橙色三角框是待求的目标运算组；二者都是下方相邻两个图运算得到上方一个图，仍是"
+          },
+          {
+            "text": "1+2=3",
+            "style": "underline-wavy"
+          },
+          {
+            "text": "；每个格子按相同位置一一对应。"
+          }
+        ],
+        [
+          {
+            "text": "【定位考点】",
+            "style": "strong"
+          },
+          {
+            "text": "两个图合成一个，图形数量在减少，且颜色状态很多，优先定位"
+          },
+          {
+            "text": "黑白运算",
+            "style": "concept-amber"
+          },
+          {
+            "text": "。"
+          }
+        ],
+        [
+          {
+            "text": "【选择方法】",
+            "style": "strong"
+          },
+          {
+            "text": "问号附近相同区域太少，本题直接使用"
+          },
+          {
+            "text": "对比选项",
+            "style": "concept-teal"
+          },
+          {
+            "text": "。"
+          }
+        ],
+        [
+          {
+            "text": "【先选验证位置】",
+            "style": "strong"
+          },
+          {
+            "text": "第一列四个选项都一样，没有区分度；第二列只能先排一部分；图中橙色小框统一标出的第三列差异最大，验证性价比最高。"
+          }
+        ],
+        [
+          {
+            "text": "【回题干验证】",
+            "style": "strong"
+          },
+          {
+            "text": "先看蓝色小框标出的已知位置，可得交叉+斜线=交叉；再把这个结果带到橙色小框标出的目标位置，对应 D。"
+          }
+        ],
+        [
+          {
+            "text": "【答案】",
+            "style": "strong"
+          },
+          {
+            "text": "选择 D。"
+          }
+        ]
+      ],
+      "showAnalysisToggle": true,
+      "defaultShowAnalysis": false,
+      "analysisSupplements": [
+        {
+          "id": "tuxing-c2-p4-q05-s1",
+          "insertAfterLine": 0,
+          "layout": "float-right",
+          "embeddedMedia": {
+            "src": "assets/8f1a5d1a6a424fdc79e9bf8caea95fef265f6583f00f0b384225044435237422.png",
+            "alt": "例12完整过程图：沿金字塔对应位置验证第三列",
+            "maxWidth": "22rem"
+          }
+        }
+      ],
+      "answerVerified": true,
+      "answerSource": "shanganla",
+      "answerNote": "上岸啦图推命题思维（2027）· tuxingtuili2027-c2-p4 · 页面答案 D"
     },
     {
       "id": "tuxing-c2-p4-q01",
@@ -301,540 +1384,187 @@
       ]
     },
     {
-      "id": "tuxing-c2-p4-answer-note",
-      "type": "callout",
-      "variant": "note",
-      "title": "第161题答案口径",
-      "content": [
-        [
-          {
-            "text": "本题是印25未编号例题，答案页未列；答案 "
-          },
-          {
-            "text": "A",
-            "style": "strong"
-          },
-          {
-            "text": " 来自红笔批注 + 黑白运算复算。其余 160 题答案取自讲义印104–105。"
-          }
-        ]
-      ]
-    },
-    {
-      "id": "tuxing-c2-p4-q02",
-      "type": "example-reveal",
-      "source": "【2026国考】",
-      "sourceBadgeVariant": "heading",
-      "title": "例9 外框创新 · 讲义印25/笔记P17",
-      "isRealQuestion": true,
-      "wrongNotebookEligible": false,
-      "questionId": 9,
-      "stem": "从所给的四个选项中，选择最合适的一个填入问号处，使之呈现一定的规律性。",
-      "stemMedia": {
-        "src": "assets/8c92274bb9f2ccf85d1897d966e8aea49d5568b339d001499db67cc39bff451d.png",
-        "alt": "例9 外框创新 · 讲义印25/笔记P17 题干图",
-        "maxWidth": "44rem"
-      },
-      "options": [
-        {
-          "key": "A",
-          "text": [],
-          "media": {
-            "src": "assets/4f6eac53bd2b21689f846c6cd7b6605c9a3c91bda3ff678119e46b9e1a69d71f.png",
-            "alt": "例9 外框创新 · 讲义印25/笔记P17 选项 A",
-            "maxWidth": "8.5rem"
-          }
-        },
-        {
-          "key": "B",
-          "text": [],
-          "media": {
-            "src": "assets/34c2e8b567b593f0bebcc979fdd67e0e46e15de104e2723f9d778ad98d63366c.png",
-            "alt": "例9 外框创新 · 讲义印25/笔记P17 选项 B",
-            "maxWidth": "8.5rem"
-          }
-        },
-        {
-          "key": "C",
-          "text": [],
-          "media": {
-            "src": "assets/261f3978595485cfc2b6ca5654467963a53183a7737e9d7dba33505d89ce5fd5.png",
-            "alt": "例9 外框创新 · 讲义印25/笔记P17 选项 C",
-            "maxWidth": "8.5rem"
-          }
-        },
-        {
-          "key": "D",
-          "text": [],
-          "media": {
-            "src": "assets/08f149b0e0ff57b2fdd74ff78334c5437104fda5076c5a4d103d8b3ee043ee69.png",
-            "alt": "例9 外框创新 · 讲义印25/笔记P17 选项 D",
-            "maxWidth": "8.5rem"
-          }
-        }
-      ],
-      "answer": "C",
-      "analysis": [
-        [
-          {
-            "text": "【识别入口】",
-            "style": "strong"
-          },
-          {
-            "text": "九宫格，外框形状创新，但内部仍是黑白块，按黑白运算处理。"
-          }
-        ],
-        [
-          {
-            "text": "【规律】",
-            "style": "strong"
-          },
-          {
-            "text": "外框保持不变，内部相同位置做黑白运算；先用第一行完整三幅定出运算表。"
-          }
-        ],
-        [
-          {
-            "text": "【推演】",
-            "style": "strong"
-          },
-          {
-            "text": "第一行逐格求出“同色/异色”规则后，套到第三行前两幅，缺项的黑白分布随之确定。"
-          }
-        ],
-        [
-          {
-            "text": "【对照选项】",
-            "style": "strong"
-          },
-          {
-            "text": "C 的内部黑白块与运算结果一致；A、B、D 都有位置颜色不符。"
-          }
-        ],
-        [
-          {
-            "text": "【答案】",
-            "style": "strong"
-          },
-          {
-            "text": "选 "
-          },
-          {
-            "text": "C",
-            "style": "highlight-green"
-          },
-          {
-            "text": "。"
-          }
-        ]
-      ],
-      "answerVerified": true,
-      "answerSource": "answer-key",
-      "answerNote": "讲义参考答案 印104–105：第二节 样式规律 黑白运算",
-      "showAnalysisToggle": true,
-      "defaultShowAnalysis": false
-    },
-    {
-      "id": "tuxing-c2-p4-q03",
-      "type": "example-reveal",
-      "source": "【2023广东】",
-      "sourceBadgeVariant": "heading",
-      "title": "例10 内部创新（一） · 讲义印26/笔记P17",
-      "isRealQuestion": true,
-      "wrongNotebookEligible": false,
-      "questionId": 10,
-      "stem": "从所给的四个选项中，选择最合适的一个填入问号处，使之呈现一定的规律性。",
-      "stemMedia": {
-        "src": "assets/48a82de8441fb139978cf75272aaa1db25d31c1d86583e831820383c51704e8c.png",
-        "alt": "例10 内部创新（一） · 讲义印26/笔记P17 题干图",
-        "maxWidth": "44rem"
-      },
-      "options": [
-        {
-          "key": "A",
-          "text": [],
-          "media": {
-            "src": "assets/679ce57df8d48426868610c071b6c9dae3acae3057cb6887c0640ee0b6e8dac8.png",
-            "alt": "例10 内部创新（一） · 讲义印26/笔记P17 选项 A",
-            "maxWidth": "8.5rem"
-          }
-        },
-        {
-          "key": "B",
-          "text": [],
-          "media": {
-            "src": "assets/56bf5c6436f8f125ede406e56f30baed6150a08ec63376651e1f954fbd7a9c5e.png",
-            "alt": "例10 内部创新（一） · 讲义印26/笔记P17 选项 B",
-            "maxWidth": "8.5rem"
-          }
-        },
-        {
-          "key": "C",
-          "text": [],
-          "media": {
-            "src": "assets/410cafd7e7d95c3edd57246e93cb72c0afb9a5480758b5c94d5afa8e2fdd428e.png",
-            "alt": "例10 内部创新（一） · 讲义印26/笔记P17 选项 C",
-            "maxWidth": "8.5rem"
-          }
-        },
-        {
-          "key": "D",
-          "text": [],
-          "media": {
-            "src": "assets/155e89d7ff7da150984b70fbb515ee308e9414dd054115d574af255928d6d73c.png",
-            "alt": "例10 内部创新（一） · 讲义印26/笔记P17 选项 D",
-            "maxWidth": "8.5rem"
-          }
-        }
-      ],
-      "answer": "A",
-      "analysis": [
-        [
-          {
-            "text": "【识别入口】",
-            "style": "strong"
-          },
-          {
-            "text": "九宫格，每幅是 2×2 四格，外框一样、内部黑格数量不同。"
-          }
-        ],
-        [
-          {
-            "text": "【规律】",
-            "style": "strong"
-          },
-          {
-            "text": "相同位置做黑白运算，规则由第一组三幅求出；注意“黑+白”和“白+黑”不一定相同。"
-          }
-        ],
-        [
-          {
-            "text": "【推演】",
-            "style": "strong"
-          },
-          {
-            "text": "把第一行的运算表套到第三行前两幅，缺项四格的颜色逐一确定。"
-          }
-        ],
-        [
-          {
-            "text": "【对照选项】",
-            "style": "strong"
-          },
-          {
-            "text": "A 的四格颜色全部吻合；B、C、D 都有一格反色。"
-          }
-        ],
-        [
-          {
-            "text": "【答案】",
-            "style": "strong"
-          },
-          {
-            "text": "选 "
-          },
-          {
-            "text": "A",
-            "style": "highlight-green"
-          },
-          {
-            "text": "。"
-          }
-        ]
-      ],
-      "answerVerified": true,
-      "answerSource": "answer-key",
-      "answerNote": "讲义参考答案 印104–105：第二节 样式规律 黑白运算",
-      "showAnalysisToggle": true,
-      "defaultShowAnalysis": false
-    },
-    {
-      "id": "tuxing-c2-p4-q04",
-      "type": "example-reveal",
-      "source": "【2023浙江】",
-      "sourceBadgeVariant": "heading",
-      "title": "例11 内部创新（二） · 讲义印26/笔记P18",
-      "isRealQuestion": true,
-      "wrongNotebookEligible": false,
-      "questionId": 11,
-      "stem": "从所给的四个选项中，选择最合适的一个填入问号处，使之呈现一定的规律性。",
-      "stemMedia": {
-        "src": "assets/966198156b8232490d5b5def9908cc6e92f1c659ed8d1d38ed8728263e2b41ca.png",
-        "alt": "例11 内部创新（二） · 讲义印26/笔记P18 题干图",
-        "maxWidth": "44rem"
-      },
-      "options": [
-        {
-          "key": "A",
-          "text": [],
-          "media": {
-            "src": "assets/d84301eaeda537757ba7c041eed1fa9e022923efabefe8a444fad9d2e712a2b6.png",
-            "alt": "例11 内部创新（二） · 讲义印26/笔记P18 选项 A",
-            "maxWidth": "8.5rem"
-          }
-        },
-        {
-          "key": "B",
-          "text": [],
-          "media": {
-            "src": "assets/e24c08970b17220fedecb16228ef36ba7c229b46484004d1e3b7d67928e296aa.png",
-            "alt": "例11 内部创新（二） · 讲义印26/笔记P18 选项 B",
-            "maxWidth": "8.5rem"
-          }
-        },
-        {
-          "key": "C",
-          "text": [],
-          "media": {
-            "src": "assets/9363eb6d963555c2c0a2374e3e7076cb60d52be0c44299bc2e6a8e83f97f62db.png",
-            "alt": "例11 内部创新（二） · 讲义印26/笔记P18 选项 C",
-            "maxWidth": "8.5rem"
-          }
-        },
-        {
-          "key": "D",
-          "text": [],
-          "media": {
-            "src": "assets/d6c1066072d5112f66d74af7f5b5f50a4803f083f207f7080fb627618e5015b3.png",
-            "alt": "例11 内部创新（二） · 讲义印26/笔记P18 选项 D",
-            "maxWidth": "8.5rem"
-          }
-        }
-      ],
-      "answer": "C",
-      "analysis": [
-        [
-          {
-            "text": "【识别入口】",
-            "style": "strong"
-          },
-          {
-            "text": "两组图，左边三幅给规则，右边三幅套用；每幅是 2×3 的小格。"
-          }
-        ],
-        [
-          {
-            "text": "【规律】",
-            "style": "strong"
-          },
-          {
-            "text": "黑白运算按相同位置进行，先把左边三幅的对应格列出，求出完整运算表。"
-          }
-        ],
-        [
-          {
-            "text": "【推演】",
-            "style": "strong"
-          },
-          {
-            "text": "右边第一、二幅逐格套表，第三幅的颜色分布唯一确定。"
-          }
-        ],
-        [
-          {
-            "text": "【对照选项】",
-            "style": "strong"
-          },
-          {
-            "text": "C 的 2×3 分布与运算结果一致；A、B、D 都有格子颜色不符。"
-          }
-        ],
-        [
-          {
-            "text": "【答案】",
-            "style": "strong"
-          },
-          {
-            "text": "选 "
-          },
-          {
-            "text": "C",
-            "style": "highlight-green"
-          },
-          {
-            "text": "。"
-          }
-        ]
-      ],
-      "answerVerified": true,
-      "answerSource": "answer-key",
-      "answerNote": "讲义参考答案 印104–105：第二节 样式规律 黑白运算",
-      "showAnalysisToggle": true,
-      "defaultShowAnalysis": false,
-      "analysisSupplements": [
-        {
-          "id": "tuxing-c2-p4-q04-s1",
-          "insertAfterLine": 0,
-          "layout": "float-right",
-          "embeddedMedia": {
-            "src": "assets/264af40b58da4ecb409d0ff4a686e355740f32d731eb10edda255b2707c903ac.png",
-            "alt": "例11 内部创新（二） · 讲义印26/笔记P18 解析图",
-            "maxWidth": "30rem"
-          }
-        }
-      ]
-    },
-    {
-      "id": "tuxing-c2-p4-q05",
-      "type": "example-reveal",
-      "source": "【2023上海】",
-      "sourceBadgeVariant": "heading",
-      "title": "例12 形式创新 · 讲义印27/笔记P18",
-      "isRealQuestion": true,
-      "wrongNotebookEligible": false,
-      "questionId": 12,
-      "stem": "从所给的四个选项中，选择最合适的一个填入问号处，使之呈现一定的规律性。",
-      "stemMedia": {
-        "src": "assets/bdc45ee2c031d2d35f74821feb70be34eca71f834ffe7290a453899f3cb32363.png",
-        "alt": "例12 形式创新 · 讲义印27/笔记P18 题干图",
-        "maxWidth": "44rem"
-      },
-      "options": [
-        {
-          "key": "A",
-          "text": [],
-          "media": {
-            "src": "assets/f31903207799747ad05d1a8445819e9dd56dee9ee924900b9d7dffa74fdaf677.png",
-            "alt": "例12 形式创新 · 讲义印27/笔记P18 选项 A",
-            "maxWidth": "8.5rem"
-          }
-        },
-        {
-          "key": "B",
-          "text": [],
-          "media": {
-            "src": "assets/958b4e6bd08372425f81b460a4044a3c0a6a90b25b88a25f785ddfa7a1aa5a4e.png",
-            "alt": "例12 形式创新 · 讲义印27/笔记P18 选项 B",
-            "maxWidth": "8.5rem"
-          }
-        },
-        {
-          "key": "C",
-          "text": [],
-          "media": {
-            "src": "assets/e81f3a3afb7097b0be4b3c228499fa4ce50ef3850de47a52fcf8469b6250a9f1.png",
-            "alt": "例12 形式创新 · 讲义印27/笔记P18 选项 C",
-            "maxWidth": "8.5rem"
-          }
-        },
-        {
-          "key": "D",
-          "text": [],
-          "media": {
-            "src": "assets/4eade43c4ed4796c4af73fd3adae86c59868c619ce604b444b2e9224c51af36f.png",
-            "alt": "例12 形式创新 · 讲义印27/笔记P18 选项 D",
-            "maxWidth": "8.5rem"
-          }
-        }
-      ],
-      "answer": "D",
-      "analysis": [
-        [
-          {
-            "text": "【识别入口】",
-            "style": "strong"
-          },
-          {
-            "text": "图形排成金字塔，形式变了，但本质仍是“图1+图2=图3”。"
-          }
-        ],
-        [
-          {
-            "text": "【规律】",
-            "style": "strong"
-          },
-          {
-            "text": "形式创新不改变运算：上层两幅按相同位置做黑白运算，得到下层一幅。"
-          }
-        ],
-        [
-          {
-            "text": "【推演】",
-            "style": "strong"
-          },
-          {
-            "text": "最下层缺项由它上方的两幅逐格运算得到；颜色规则沿用前两层。"
-          }
-        ],
-        [
-          {
-            "text": "【对照选项】",
-            "style": "strong"
-          },
-          {
-            "text": "D 的横向条带颜色与运算结果一致；A、B、C 都有一条颜色反了。"
-          }
-        ],
-        [
-          {
-            "text": "【答案】",
-            "style": "strong"
-          },
-          {
-            "text": "选 "
-          },
-          {
-            "text": "D",
-            "style": "highlight-green"
-          },
-          {
-            "text": "。"
-          }
-        ]
-      ],
-      "answerVerified": true,
-      "answerSource": "answer-key",
-      "answerNote": "讲义参考答案 印104–105：第二节 样式规律 黑白运算",
-      "showAnalysisToggle": true,
-      "defaultShowAnalysis": false
-    },
-    {
-      "id": "tuxing-c2-p4-b9",
+      "id": "tuxing-c2-p4-b6-elective",
       "type": "tip",
-      "variant": "summary",
-      "title": "本页总结",
+      "variant": "subtle",
+      "title": "学习重点：黑白运算主线",
       "content": [
         [
           {
-            "text": "黑白运算先定表：用完整一行/一列求出“同色/异色”规则，再套缺项。"
+            "text": "先定位黑白运算",
+            "style": "strong"
+          },
+          {
+            "text": "：先看"
+          },
+          {
+            "text": "外轮廓是否一致",
+            "style": "concept-amber"
+          },
+          {
+            "text": "，再看内部黑白状态、颜色或个数是否变化；黑块个数不同，比单纯位置移动更像黑白运算。"
           }
         ],
         [
           {
-            "text": "提速：对比选项找差异、相同颜色区域一起看，不要逐格硬算。"
+            "text": "再用两个提速技巧",
+            "style": "strong"
+          },
+          {
+            "text": "："
+          },
+          {
+            "text": "相同颜色区域一起看",
+            "style": "concept-teal"
+          },
+          {
+            "text": "，能少列公式；选项差异明显时，先挑区分度高的位置回题干验证。"
           }
         ],
         [
           {
-            "text": "黑块多→黑白运算，线条多→加减同异；两者逻辑相似，有时不用刻意区分。"
+            "text": "选修提醒："
+          },
+          {
+            "text": "遍历",
+            "style": "concept-amber"
+          },
+          {
+            "text": "也是样式规律里的小考点，但复盘笔记把它定位为送分、选修内容；本节不展开，只在后续串讲中带过。"
           }
         ]
       ]
     },
     {
-      "id": "tuxing-c2-p4-b10",
-      "type": "media",
-      "title": "黑白运算方法图：作图特点与运算表",
-      "src": "assets/e1414967cd71503910e7c1e91a5c4085aefcca99127a9d820a094065dfc1568b.png",
-      "alt": "黑白运算方法图",
-      "maxWidth": "52rem",
-      "caption": "讲义印24：加减同异的“谁动判定”，以及黑白运算的作图特点、运算表和注意事项。这是方法面板，不是章末思维导图；样式章的 3+3 原图见笔记 P120–121。"
-    },
-    {
-      "id": "tuxing-c2-p4-b11",
-      "type": "cta-panel",
-      "title": "下一讲",
-      "content": [
-        [
-          {
-            "text": "样式规律收口。下一讲进入标记：每幅都有一样的小元素，看标记位置、标记对象，以及多个标记之间的关系。"
-          }
-        ]
-      ],
-      "actions": [
+      "id": "tuxing-c2-p4-recap",
+      "type": "mind-map",
+      "title": "黑白运算串讲",
+      "rootTitle": "黑白运算",
+      "rootTone": "amber",
+      "layout": "tree",
+      "maxWidth": "64rem",
+      "branches": [
         {
-          "label": "进入 2.5 标记",
-          "targetPageId": "tuxing-c2-p5"
+          "id": "tuxing-c2-p4-c2-recap-bw-outline",
+          "title": "外轮廓一样，内部个数不一样",
+          "tone": "orange",
+          "children": [
+            {
+              "id": "tuxing-c2-p4-c2-recap-bw-methods",
+              "title": "技巧：相同区域/对比选项",
+              "tone": "teal",
+              "details": [
+                {
+                  "id": "tuxing-c2-p4-c2-recap-bw-q09",
+                  "title": "例9 外框创新",
+                  "reviewTargetBlockId": "tuxingtuili2027-c2-p4-q9",
+                  "reviewTargetLabel": "回看原题",
+                  "tone": "orange",
+                  "detailPlacement": "map-bottom",
+                  "media": [
+                    {
+                      "src": "assets/09b09ee0e621fec6db3639ecf7073ff62138f2735ccfd1e6fab0071753aaca13.png",
+                      "alt": "黑白运算串讲例9 外框创新完整题图",
+                      "maxWidth": "23rem"
+                    }
+                  ],
+                  "details": [
+                    {
+                      "id": "tuxing-c2-p4-c2-recap-bw-q09-detail",
+                      "title": "例9 外框创新",
+                      "subtitle": [
+                        {
+                          "text": "三条定位依据：九宫格提示运算，特殊外轮廓排除位置规律，黑块个数不同确认黑白运算。做题时先找相同区域，A、C 保留后再找第二处，锁定 C。"
+                        }
+                      ],
+                      "tone": "orange"
+                    }
+                  ]
+                },
+                {
+                  "id": "tuxing-c2-p4-c2-recap-bw-q10",
+                  "title": "例10 颜色创新",
+                  "reviewTargetBlockId": "tuxingtuili2027-c2-p4-q10",
+                  "reviewTargetLabel": "回看原题",
+                  "tone": "teal",
+                  "detailPlacement": "map-bottom",
+                  "media": [
+                    {
+                      "src": "assets/fa37114a1ede4ada0d77f6873a0019e8177df2de48b1ad966f936309e67ce5ab.png",
+                      "alt": "黑白运算串讲例10 颜色创新完整题图",
+                      "maxWidth": "28rem"
+                    }
+                  ],
+                  "details": [
+                    {
+                      "id": "tuxing-c2-p4-c2-recap-bw-q10-detail",
+                      "title": "例10 颜色创新",
+                      "subtitle": [
+                        {
+                          "text": "颜色创新时不要全列公式。先用白色+灰色相同区域排除 D，再回题干验证白色+灰色=斜线，选 A。"
+                        }
+                      ],
+                      "tone": "teal"
+                    }
+                  ]
+                },
+                {
+                  "id": "tuxing-c2-p4-c2-recap-bw-q11",
+                  "title": "例11 挖空",
+                  "reviewTargetBlockId": "tuxingtuili2027-c2-p4-q11",
+                  "reviewTargetLabel": "回看原题",
+                  "tone": "cyan",
+                  "detailPlacement": "map-bottom",
+                  "media": [
+                    {
+                      "src": "assets/7d890d7a4a5193549c9645c5964c17f1d6da52d4233a8de977b60391c0fb1d01.png",
+                      "alt": "黑白运算串讲例11 挖空完整题图",
+                      "maxWidth": "28rem"
+                    }
+                  ],
+                  "details": [
+                    {
+                      "id": "tuxing-c2-p4-c2-recap-bw-q11-detail",
+                      "title": "例11 挖空",
+                      "subtitle": [
+                        {
+                          "text": "挖空让位置规律很难成立。首选相同区域直接锁 C；若找不到，再对比选项，避开题干中没有对应组合的位置。"
+                        }
+                      ],
+                      "tone": "cyan"
+                    }
+                  ]
+                },
+                {
+                  "id": "tuxing-c2-p4-c2-recap-bw-q12",
+                  "title": "例12 形式创新",
+                  "reviewTargetBlockId": "tuxingtuili2027-c2-p4-q12",
+                  "reviewTargetLabel": "回看原题",
+                  "tone": "purple",
+                  "detailPlacement": "map-bottom",
+                  "media": [
+                    {
+                      "src": "assets/b27da13f88c04e355af521c2733fb6fc8a49570f9a14a5bc5a4e8281019ff8bb.png",
+                      "alt": "黑白运算串讲例12 形式创新完整题图",
+                      "maxWidth": "29rem"
+                    }
+                  ],
+                  "details": [
+                    {
+                      "id": "tuxing-c2-p4-c2-recap-bw-q12-detail",
+                      "title": "例12 形式创新",
+                      "subtitle": [
+                        {
+                          "text": "形式变成金字塔，但本质仍是两个图按相同位置合成一个图。相同区域少时直接对比选项，优先验证区分度最高的第三列。"
+                        }
+                      ],
+                      "tone": "purple"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
         }
       ]
     }

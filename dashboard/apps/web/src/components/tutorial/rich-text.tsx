@@ -1,4 +1,4 @@
-import type { ReactNode } from "react";
+import { Fragment, type ReactNode } from "react";
 import type {
   RawRichParagraph,
   RawRichParagraphs,
@@ -19,11 +19,16 @@ import { normalizeTokens, tokenClass } from "@/components/tutorial/rich-text-sty
 
 function TokenMedia({ token }: { token: RawRichToken }) {
   if (!token.media) return null;
+  // 阅读页 URL 是 /tutorials/{key}/{pageId}，相对 assets/ 会自然落到
+  // /tutorials/{key}/assets/；这样 token 内嵌图不再依赖组件传 tutorialKey。
+  const src = token.media.src.startsWith("assets/")
+    ? token.media.src
+    : toAssetUrl(token.media.src);
   return (
     <span className="my-1 inline-block max-w-full rounded-card border border-line bg-media-paper p-1.5 align-middle">
       {/* 本地哈希图片；不做 next/image 二次优化（任务书 §8.6） */}
       <img
-        src={toAssetUrl(token.media.src)}
+        src={src}
         alt={token.media.alt}
         loading="lazy"
         decoding="async"
@@ -32,6 +37,16 @@ function TokenMedia({ token }: { token: RawRichToken }) {
       />
     </span>
   );
+}
+
+function textWithBreaks(text: string): ReactNode {
+  if (!text.includes("\n")) return text;
+  return text.split("\n").map((part, index) => (
+    <Fragment key={index}>
+      {index > 0 ? <br /> : null}
+      {part}
+    </Fragment>
+  ));
 }
 
 function Token({ token }: { token: RawRichToken }) {
@@ -64,12 +79,12 @@ function Token({ token }: { token: RawRichToken }) {
           token.hintTerms?.length ? `关联：${token.hintTerms.join("、")}` : undefined
         }
       >
-        {token.text}
+        {textWithBreaks(token.text)}
       </span>
     );
   }
 
-  return <>{token.text}</>;
+  return <>{textWithBreaks(token.text)}</>;
 }
 
 export function RichText({ tokens }: { tokens: RawRichToken[] }): ReactNode {

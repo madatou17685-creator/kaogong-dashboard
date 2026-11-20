@@ -2,261 +2,649 @@
   "id": "tuxing-c4-p5",
   "nodeId": "tuxing-tuxing-c4-p5",
   "title": "4.5 点：交点、切点与框点",
-  "subtitle": "第四讲 · 4.5 点（讲义印56–58；笔记P42–44）",
   "accessLevel": "free",
   "accessible": true,
-  "intro": [
-    [
-      {
-        "text": "本页把“点”分成四类：普通交点、切点、框上点/框内点、曲直交点；端点不是点，框内点 0 个也要算。"
-      }
-    ]
-  ],
+  "subtitle": "第四讲 · 4.5 点（讲义印56–58；笔记P42–44）",
   "sectionNav": {
-    "title": "本页导航",
+    "title": "本节导航",
     "items": [
       {
-        "id": "tuxing-c4-p5-nav-1",
-        "label": "点的定义",
-        "targetBlockId": "tuxing-c4-p5-b2"
+        "id": "tuxingtuili2027-c4-p5-nav-1",
+        "label": "点是什么",
+        "targetBlockId": "tuxing-c4-p5-c4-p5-b1"
       },
       {
-        "id": "tuxing-c4-p5-nav-2",
-        "label": "点细化",
-        "targetBlockId": "tuxing-c4-p5-b3"
+        "id": "tuxingtuili2027-c4-p5-nav-2",
+        "label": "为什么想到点",
+        "targetBlockId": "tuxing-c4-p5-c4-p5-b2"
       },
       {
-        "id": "tuxing-c4-p5-nav-3",
-        "label": "切点 vs 框上点",
-        "targetBlockId": "tuxing-c4-p5-b4"
+        "id": "tuxingtuili2027-c4-p5-nav-3",
+        "label": "面/笔画/点混淆",
+        "targetBlockId": "tuxing-c4-p5-c4-p5-b3"
       },
       {
-        "id": "tuxing-c4-p5-nav-4",
-        "label": "例1",
+        "id": "tuxingtuili2027-c4-p5-nav-4",
+        "label": "例1 点数量",
         "targetBlockId": "tuxing-c4-p5-q01"
       },
       {
-        "id": "tuxing-c4-p5-nav-5",
-        "label": "例5",
+        "id": "tuxingtuili2027-c4-p5-nav-5",
+        "label": "点的细化",
+        "targetBlockId": "tuxing-c4-p5-c4-p5-b4"
+      },
+      {
+        "id": "tuxingtuili2027-c4-p5-nav-6",
+        "label": "例2 切点",
+        "targetBlockId": "tuxing-c4-p5-q02"
+      },
+      {
+        "id": "tuxingtuili2027-c4-p5-nav-7",
+        "label": "例3 框上点",
+        "targetBlockId": "tuxing-c4-p5-q03"
+      },
+      {
+        "id": "tuxingtuili2027-c4-p5-nav-8",
+        "label": "非圆曲线",
+        "targetBlockId": "tuxing-c4-p5-c4-p5-b5"
+      },
+      {
+        "id": "tuxingtuili2027-c4-p5-nav-9",
+        "label": "例4 框内点",
+        "targetBlockId": "tuxing-c4-p5-q04"
+      },
+      {
+        "id": "tuxingtuili2027-c4-p5-nav-10",
+        "label": "例5 曲直交点",
         "targetBlockId": "tuxing-c4-p5-q05"
       },
       {
-        "id": "tuxing-c4-p5-nav-6",
+        "id": "tuxingtuili2027-c4-p5-nav-11",
+        "label": "本节串讲",
+        "targetBlockId": "tuxing-c4-p5-c4-p5-b6"
+      },
+      {
+        "id": "tuxingtuili2027-c4-p5-nav-12",
         "label": "本页总结",
-        "targetBlockId": "tuxing-c4-p5-b11"
+        "targetBlockId": "tuxing-c4-p5-c4-p5-b7"
       }
     ]
   },
   "blocks": [
     {
-      "id": "tuxing-c4-p5-b1",
-      "type": "section-heading",
-      "title": "一、点：线与线相交的位置",
-      "subtitle": "交点；端点不是点"
-    },
-    {
-      "id": "tuxing-c4-p5-b2",
+      "id": "tuxing-c4-p5-c4-p5-b1",
       "type": "key-point",
-      "title": "点的定义",
-      "revealVariant": "list",
-      "points": [
+      "title": "点数量入口：先明确“点”是什么",
+      "titleVariant": "section",
+      "revealVariant": "subtle",
+      "showBullet": false,
+      "sectionsLayout": "stack",
+      "sections": [
         {
-          "content": [
+          "layout": "media-right",
+          "mediaVerticalAlign": "center",
+          "embeddedMedia": {
+            "src": "assets/6dd29a80f851e278805a6be9d0534ff8c8a56df798a5547f8962a940762dd4b4.png",
+            "alt": "点数量概念示意：交点与端点区别",
+            "maxWidth": "28rem"
+          },
+          "points": [
             {
-              "text": "点：",
-              "style": "strong"
+              "label": "概念",
+              "labelTone": "info",
+              "content": [
+                {
+                  "text": "点数量",
+                  "style": "concept-cyan"
+                },
+                {
+                  "text": "更准确说是"
+                },
+                {
+                  "text": "交点数量",
+                  "style": "concept-cyan"
+                },
+                {
+                  "text": "：线与线相交的位置才算点。"
+                }
+              ]
             },
             {
-              "text": "线与线相交的位置，即交点。"
-            }
-          ]
-        },
-        {
-          "content": [
-            {
-              "text": "端点不是点：",
-              "style": "strong"
+              "label": "易错",
+              "labelTone": "danger",
+              "content": [
+                {
+                  "text": "端点不是点",
+                  "style": "highlight-yellow"
+                },
+                {
+                  "text": "。端点可以用于笔画里的奇点判断，但数点时不能算进去。"
+                }
+              ]
             },
             {
-              "text": "线段的端点不算“点”，数点时不要数端点。"
-            }
-          ]
-        },
-        {
-          "content": [
-            {
-              "text": "框上点：",
-              "style": "strong"
-            },
-            {
-              "text": "内部线条与外框的交点。"
-            }
-          ]
-        },
-        {
-          "content": [
-            {
-              "text": "框内点：",
-              "style": "strong"
-            },
-            {
-              "text": "完全在框内的交点；0 个也是答案。"
-            }
-          ]
-        },
-        {
-          "content": [
-            {
-              "text": "曲直交点：",
-              "style": "strong"
-            },
-            {
-              "text": "曲线与直线的交点；不是圆时优先看这个。"
+              "label": "基础考法",
+              "labelTone": "success",
+              "content": [
+                {
+                  "text": "基础先数普通交点；如果每幅图都有曲线，再进入切点、框点、曲直交点这些细化方向。"
+                }
+              ]
             }
           ]
         }
       ]
     },
     {
-      "id": "tuxing-c4-p5-b3",
+      "id": "tuxing-c4-p5-c4-p5-b2",
       "type": "key-point",
-      "title": "点细化的三类",
-      "revealVariant": "list",
-      "points": [
+      "title": "出题者作图：点少时更容易“露痕迹”",
+      "titleVariant": "section",
+      "revealVariant": "subtle",
+      "showBullet": false,
+      "sectionsLayout": "stack",
+      "sections": [
         {
-          "content": [
+          "layout": "stack",
+          "tone": "info",
+          "points": [
             {
-              "text": "切点：",
-              "style": "strong"
+              "contentAlign": "left",
+              "content": [
+                {
+                  "text": "从交点数量看作图痕迹：",
+                  "style": "concept-blue"
+                },
+                {
+                  "text": "点少时，作图更容易留下痕迹。"
+                }
+              ]
+            }
+          ],
+          "embeddedTable": {
+            "variant": "knowledge-expansion",
+            "headerTone": "slate",
+            "columns": [
+              "交点数量",
+              "对应图组",
+              "作图痕迹"
+            ],
+            "columnWidths": [
+              "15%",
+              "37%",
+              "48%"
+            ],
+            "centerColumns": [
+              0,
+              1
+            ],
+            "verticalDividers": true,
+            "imageMaxWidth": "10rem",
+            "rows": [
+              [
+                [
+                  {
+                    "text": "0 个交点",
+                    "style": "concept-green"
+                  }
+                ],
+                {
+                  "content": [
+                    {
+                      "text": "",
+                      "media": {
+                        "src": "assets/ee20c504b44e46f04e69780161602170f70ac5d92d609dd68b33455f0ef266e1.png",
+                        "alt": "0个交点：一条线、圆、蚊香式曲线",
+                        "maxWidth": "18rem"
+                      }
+                    }
+                  ],
+                  "imageMaxWidth": "18rem"
+                },
+                [
+                  {
+                    "text": "一条线 / 曲线 / 平行线",
+                    "style": "highlight-yellow"
+                  },
+                  {
+                    "text": "避开相交；圆、蚊香式图形也能做到 0 点。"
+                  }
+                ]
+              ],
+              [
+                [
+                  {
+                    "text": "1 个交点",
+                    "style": "concept-orange"
+                  }
+                ],
+                {
+                  "content": [
+                    {
+                      "text": "",
+                      "media": {
+                        "src": "assets/c23e62011a06b12c1a8c01d42dc467b3ee9b04ea7ccc71936a445ab39f26c0d2.png",
+                        "alt": "1个交点：切点、圆内直线、三线共点",
+                        "maxWidth": "16rem"
+                      }
+                    }
+                  ],
+                  "imageMaxWidth": "16rem"
+                },
+                [
+                  {
+                    "text": "线集中到同一点",
+                    "style": "concept-orange"
+                  },
+                  {
+                    "text": "，或借助"
+                  },
+                  {
+                    "text": "切点",
+                    "style": "concept-blue"
+                  },
+                  {
+                    "text": "；一点点碰过头就会多出交点。"
+                  }
+                ]
+              ],
+              [
+                [
+                  {
+                    "text": "2 个交点",
+                    "style": "concept-green"
+                  }
+                ],
+                {
+                  "content": [
+                    {
+                      "text": "",
+                      "media": {
+                        "src": "assets/e6cc64b164c2ceffa739687c10402acdd1692597f4f74a7f8ce0bcafded33af4.png",
+                        "alt": "2个交点：相交两次、日字形、两个圆相交",
+                        "maxWidth": "17rem"
+                      }
+                    }
+                  ],
+                  "imageMaxWidth": "17rem"
+                },
+                [
+                  {
+                    "text": "让线交两次",
+                    "style": "concept-green"
+                  },
+                  {
+                    "text": "，也常见"
+                  },
+                  {
+                    "text": "日字形、两个圆相交",
+                    "style": "concept-blue"
+                  },
+                  {
+                    "text": "。"
+                  }
+                ]
+              ],
+              [
+                [
+                  {
+                    "text": "3 个交点",
+                    "style": "concept-orange"
+                  }
+                ],
+                {
+                  "content": [
+                    {
+                      "text": "",
+                      "media": {
+                        "src": "assets/454594080e2972365fb1bb7a3174a02302e7bea47f973fd31a5c42755fb2e751.png",
+                        "alt": "3个交点：三角形与三线交点",
+                        "maxWidth": "13rem"
+                      }
+                    }
+                  ],
+                  "imageMaxWidth": "13rem"
+                },
+                [
+                  {
+                    "text": "三角形自带 3 个交点",
+                    "style": "concept-orange"
+                  },
+                  {
+                    "text": "；也可以把三条线收进去凑 3 点。"
+                  }
+                ]
+              ],
+              [
+                [
+                  {
+                    "text": "4 个交点",
+                    "style": "concept-red"
+                  }
+                ],
+                {
+                  "content": [
+                    {
+                      "text": "",
+                      "media": {
+                        "src": "assets/8bb6c9e3fbddd8a42de332a8f8a2fbc5e4fb16e0bad5f5e190e366ed80246a8b.png",
+                        "alt": "4个交点：圆内三角形与圆三角相交",
+                        "maxWidth": "13rem"
+                      }
+                    }
+                  ],
+                  "imageMaxWidth": "13rem"
+                },
+                [
+                  {
+                    "text": "4 个交点要更小心",
+                    "style": "concept-red"
+                  },
+                  {
+                    "text": "：线再多碰一下就会变 5 个，所以常出现刻意避开的端点。"
+                  }
+                ]
+              ]
+            ]
+          }
+        },
+        {
+          "layout": "media-right",
+          "mediaVerticalAlign": "center",
+          "tone": "warning",
+          "embeddedMedia": {
+            "src": "assets/454594080e2972365fb1bb7a3174a02302e7bea47f973fd31a5c42755fb2e751.png",
+            "alt": "点数量作图入口示意：面的特征与多端点",
+            "maxWidth": "18rem"
+          },
+          "points": [
+            {
+              "label": "出题者作图",
+              "labelTone": "warning",
+              "content": [
+                {
+                  "text": "常见入口是 "
+                },
+                {
+                  "text": "面的特征",
+                  "style": "concept-blue"
+                },
+                {
+                  "text": " 和 "
+                },
+                {
+                  "text": "多端点",
+                  "style": "concept-orange"
+                },
+                {
+                  "text": "：一眼像能数面，或有明显出头端点。"
+                }
+              ]
             },
             {
-              "text": "圆与直线/圆与圆相切的位置。"
+              "label": "判断提醒",
+              "labelTone": "success",
+              "content": [
+                {
+                  "text": "这两个入口也容易引到笔画；"
+                },
+                {
+                  "text": "笔画没规律，再考虑点",
+                  "style": "highlight-orange"
+                },
+                {
+                  "text": "。"
+                }
+              ]
+            },
+            {
+              "label": "基础考点",
+              "labelTone": "info",
+              "content": [
+                {
+                  "text": "基础考点是 "
+                },
+                {
+                  "text": "点数量",
+                  "style": "concept-cyan"
+                },
+                {
+                  "text": "，也就是交点数量。"
+                }
+              ]
             }
           ]
         },
         {
-          "content": [
+          "layout": "stack",
+          "tone": "info",
+          "points": [
             {
-              "text": "框点：",
-              "style": "strong"
-            },
-            {
-              "text": "框上点、框内点；框也可以是多边形。"
+              "contentAlign": "left",
+              "content": [
+                {
+                  "text": "解题思路：",
+                  "style": "concept-blue"
+                },
+                {
+                  "text": "每幅图图案不同，先过属性；属性不稳，再进入数量。"
+                }
+              ]
             }
-          ]
-        },
-        {
-          "content": [
-            {
-              "text": "曲直交点：",
-              "style": "strong"
-            },
-            {
-              "text": "曲线与直线的交点；圆/非圆都适用。"
-            }
-          ]
+          ],
+          "embeddedTable": {
+            "variant": "knowledge-expansion",
+            "headerTone": "slate",
+            "columns": [
+              "路径",
+              "看什么",
+              "落点"
+            ],
+            "columnWidths": [
+              "18%",
+              "52%",
+              "30%"
+            ],
+            "centerColumns": [
+              0
+            ],
+            "verticalDividers": true,
+            "rows": [
+              [
+                [
+                  {
+                    "text": "属性",
+                    "style": "concept-blue"
+                  }
+                ],
+                [
+                  {
+                    "text": "对称性",
+                    "style": "concept-purple"
+                  },
+                  {
+                    "text": "（规则） / "
+                  },
+                  {
+                    "text": "曲直性",
+                    "style": "concept-green"
+                  },
+                  {
+                    "text": "（曲线） / "
+                  },
+                  {
+                    "text": "开闭性",
+                    "style": "concept-orange"
+                  },
+                  {
+                    "text": "（生活化）"
+                  }
+                ],
+                [
+                  {
+                    "text": "能稳定分类，就先不进数量。"
+                  }
+                ]
+              ],
+              [
+                [
+                  {
+                    "text": "数量",
+                    "style": "concept-cyan"
+                  }
+                ],
+                [
+                  {
+                    "text": "面",
+                    "style": "concept-blue"
+                  },
+                  {
+                    "text": "：分割、封闭、生活化；\n"
+                  },
+                  {
+                    "text": "笔画",
+                    "style": "concept-red"
+                  },
+                  {
+                    "text": "：日、田、五角星、圆相交；\n"
+                  },
+                  {
+                    "text": "点",
+                    "style": "concept-cyan"
+                  },
+                  {
+                    "text": "：面特征、多端点。"
+                  }
+                ],
+                [
+                  {
+                    "text": "面、笔画、点容易混。"
+                  }
+                ]
+              ],
+              [
+                [
+                  {
+                    "text": "点",
+                    "style": "concept-orange"
+                  }
+                ],
+                [
+                  {
+                    "text": "面的特征 / 多端点",
+                    "style": "highlight-yellow"
+                  }
+                ],
+                [
+                  {
+                    "text": "先试笔画；"
+                  },
+                  {
+                    "text": "笔画没规律，再考虑点数量",
+                    "style": "highlight-yellow"
+                  },
+                  {
+                    "text": "。"
+                  }
+                ]
+              ]
+            ]
+          }
         }
       ]
     },
     {
-      "id": "tuxing-c4-p5-b4",
-      "type": "compare",
-      "title": "切点 vs 框上点",
-      "leftTitle": "切点",
-      "rightTitle": "框上点",
-      "leftItems": [
+      "id": "tuxing-c4-p5-c4-p5-b3",
+      "type": "key-point",
+      "title": "面、笔画、点混淆：按频率动态调整",
+      "titleVariant": "section",
+      "revealVariant": "subtle",
+      "showBullet": false,
+      "sectionsLayout": "stack",
+      "sections": [
         {
-          "content": [
+          "layout": "media-right",
+          "mediaVerticalAlign": "center",
+          "embeddedMedia": {
+            "src": "assets/bbbc5c31be7bcea83596c4da84ff1817ad5efafb1da231326b1a250ec9d3330c.png",
+            "alt": "面、笔画、点混淆示意：三组相似图形",
+            "maxWidth": "18rem"
+          },
+          "points": [
             {
-              "text": "圆与线只有一个公共点"
-            }
-          ]
-        },
-        {
-          "content": [
+              "label": "为什么会混",
+              "labelTone": "warning",
+              "content": [
+                {
+                  "text": "面特征、多端点会让 "
+                },
+                {
+                  "text": "面",
+                  "style": "concept-blue"
+                },
+                {
+                  "text": "、"
+                },
+                {
+                  "text": "笔画",
+                  "style": "concept-red"
+                },
+                {
+                  "text": "、"
+                },
+                {
+                  "text": "点",
+                  "style": "concept-cyan"
+                },
+                {
+                  "text": " 同时有可能，单靠“像不像”很难直接区分。"
+                }
+              ]
+            },
             {
-              "text": "圆与线相切"
-            }
-          ]
-        },
-        {
-          "content": [
+              "label": "解题顺序",
+              "labelTone": "success",
+              "content": [
+                {
+                  "text": "先看面是否稳定；面不稳再试笔画；笔画没规律再考虑点。",
+                  "style": "highlight-orange"
+                },
+                {
+                  "text": "这个顺序不是死公式，而是按考试频率和稳定性动态调整。"
+                }
+              ]
+            },
             {
-              "text": "看圆与直线的接触方式"
+              "label": "点数量细化",
+              "labelTone": "info",
+              "content": [
+                {
+                  "text": "进入点以后，普通交点是基础；遇到曲线，再看切点、框点、曲直交点。"
+                }
+              ]
             }
           ]
         }
-      ],
-      "rightItems": [
-        {
-          "content": [
-            {
-              "text": "内部线与外框相交"
-            }
-          ]
-        },
-        {
-          "content": [
-            {
-              "text": "交点在外框上"
-            }
-          ]
-        },
-        {
-          "content": [
-            {
-              "text": "框可以是多边形"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "id": "tuxing-c4-p5-b5",
-      "type": "table",
-      "title": "点数量速查",
-      "columns": [
-        "特征",
-        "先看",
-        "注意"
-      ],
-      "rows": [
-        [
-          "面特征/多端点",
-          "先笔试笔画，再数点",
-          "不要一上来数点"
-        ],
-        [
-          "圆/曲线",
-          "切点、框点",
-          "切点 vs 交点"
-        ],
-        [
-          "非圆",
-          "曲直交点",
-          "曲线与直线的交点"
-        ],
-        [
-          "框内点",
-          "框内交点",
-          "0 个也是答案"
-        ]
       ]
     },
     {
       "id": "tuxing-c4-p5-q01",
       "type": "example-reveal",
-      "source": "【2025河南事业】",
-      "sourceBadgeVariant": "heading",
       "title": "例1 点数量 · 讲义印56/笔记P42",
+      "source": "【2025河南事业】",
+      "sourceBadgeVariant": "default",
       "isRealQuestion": true,
       "wrongNotebookEligible": false,
       "questionId": 1,
-      "stem": "把下面的六个图形分为两类，使每一类图形都有各自的共同特征或规律，分类正确的是：",
+      "stem": [
+        {
+          "text": "把下面的六个图形分为两类，使每一类图形都有各自的共同特征或规律，选择分类正确的一项。"
+        }
+      ],
       "stemMedia": {
-        "src": "assets/8c07d3933167ef3c799a445f2acbd6d7a89811db5340d41de2aa0c3d3f8cf304.png",
-        "alt": "例1 点数量 题干图",
-        "maxWidth": "min(44rem, 100%)"
+        "src": "assets/25aec6934960711f22770a9a018e414b8645bcc6e2ed432f839d80dc99f4c026.png",
+        "alt": "例1 点数量题干六图",
+        "maxWidth": "30rem"
       },
       "options": [
         {
@@ -296,82 +684,264 @@
       "analysis": [
         [
           {
-            "text": "【识别入口】",
+            "text": "【识别考点】",
             "style": "strong"
           },
           {
-            "text": "图形由线条/圆组成，出现多端点；先试笔画，图⑤线条太多→改数点。"
+            "text": "每幅图图案不同，先按“属性→数量”试；图中既有"
+          },
+          {
+            "text": "面特征",
+            "style": "concept-blue"
+          },
+          {
+            "text": "，也有"
+          },
+          {
+            "text": "多端点",
+            "style": "concept-orange"
+          },
+          {
+            "text": "，面、笔画、点都会被触发，不能直接锁到某一个方向。"
           }
         ],
         [
           {
-            "text": "【规律】",
+            "text": "【排除路径】",
             "style": "strong"
           },
           {
-            "text": "①两圆相交、②曲线相交、⑥三线相交各有"
+            "text": "面不稳定；多端点先试"
           },
           {
-            "text": "2 个交点",
-            "style": "highlight-yellow"
+            "text": "笔画",
+            "style": "concept-red"
           },
           {
-            "text": "；③三角形、④圆与圆、⑤“正”字各有"
-          },
-          {
-            "text": "4 个交点",
-            "style": "highlight-yellow"
-          },
-          {
-            "text": "。"
+            "text": "，但部分图形笔画明显偏多，超出常见一到三笔的稳定范围，所以笔画这一路先停下。"
           }
         ],
         [
           {
-            "text": "【对照选项】",
+            "text": "【转到点数量】",
             "style": "strong"
           },
           {
-            "text": "D 分组①②⑥/③④⑤，符合。"
+            "text": "笔画没规律后，转到"
+          },
+          {
+            "text": "点数量",
+            "style": "concept-cyan"
+          },
+          {
+            "text": "：只数线与线相交的位置，端点不能算。"
           }
         ],
         [
           {
-            "text": "【答案】",
+            "text": "【计数分类】",
             "style": "strong"
           },
           {
-            "text": "选 "
+            "text": "按解析图中的橙点数交点：①②⑥为 2 个交点，③④⑤为 4 个交点，分组为 ①②⑥ / ③④⑤，对应 D 项。"
+          }
+        ],
+        [
+          {
+            "text": "【方法提醒】",
+            "style": "strong"
           },
           {
-            "text": "D",
-            "style": "highlight-green"
+            "text": "多端点先试笔画，笔画不稳再转点",
+            "style": "underline-wavy"
           },
           {
-            "text": "。"
+            "text": "。这道题要保留完整试错路径，不要跳过前面的识别过程直接数点。"
           }
         ]
       ],
-      "answerVerified": true,
-      "answerSource": "answer-key",
-      "answerNote": "讲义参考答案 印104–105：第五节 数量规律 点",
       "showAnalysisToggle": true,
-      "defaultShowAnalysis": false
+      "defaultShowAnalysis": false,
+      "analysisSupplements": [
+        {
+          "id": "tuxing-c4-p5-q01-s1",
+          "insertAfterLine": 2,
+          "layout": "float-right",
+          "embeddedMedia": {
+            "src": "assets/f24b90f789568128e8f0fd08e554081dc84a00825c0d0d79257d6b5d7c3923dd.png",
+            "alt": "例1解析图：标出六图交点数量",
+            "maxWidth": "28rem"
+          }
+        }
+      ],
+      "answerVerified": true,
+      "answerSource": "shanganla",
+      "answerNote": "上岸啦图推命题思维（2027）· tuxingtuili2027-c4-p5 · 页面答案 D"
+    },
+    {
+      "id": "tuxing-c4-p5-c4-p5-b4",
+      "type": "key-point",
+      "title": "点的细化：有圆先看切点，再看框点",
+      "titleVariant": "section",
+      "revealVariant": "subtle",
+      "showBullet": false,
+      "sectionsLayout": "stack",
+      "sections": [
+        {
+          "layout": "media-top",
+          "mediaVerticalAlign": "start",
+          "tone": "info",
+          "points": [
+            {
+              "label": "圆形路径",
+              "labelTone": "info",
+              "labelAlign": "center",
+              "contentAlign": "left",
+              "content": [
+                {
+                  "text": "每幅都有"
+                },
+                {
+                  "text": "圆、椭圆",
+                  "style": "concept-cyan"
+                },
+                {
+                  "text": "这类完整封闭曲线时，先看 "
+                },
+                {
+                  "text": "切点",
+                  "style": "concept-cyan"
+                },
+                {
+                  "text": "；切点不稳定，再看 "
+                },
+                {
+                  "text": "框点",
+                  "style": "concept-blue"
+                },
+                {
+                  "text": "。"
+                }
+              ]
+            }
+          ],
+          "embeddedMediaItemsLayout": "row-fit",
+          "embeddedMediaItems": [
+            {
+              "src": "assets/8462a6840ae2076fb5b13902b09a6549c94165b4ac8b521897c0850ce3530956.png",
+              "alt": "切点示意：直线与圆相切",
+              "maxWidth": "8rem",
+              "imageLabels": [
+                [
+                  {
+                    "text": "切点",
+                    "style": "concept-cyan"
+                  }
+                ]
+              ],
+              "caption": [
+                {
+                  "text": "直线与圆只“贴一下”形成的接触点，先单独看 "
+                },
+                {
+                  "text": "切点",
+                  "style": "concept-cyan"
+                },
+                {
+                  "text": " 是否有稳定数量。"
+                }
+              ]
+            },
+            {
+              "src": "assets/1740b61bc48d25a8a5d5803b7a3112dae3cd26d4bec5d84b654b7d4bca4fa2a6.png",
+              "alt": "框上点示意：内部线条与圆形外框相交",
+              "maxWidth": "8rem",
+              "imageLabels": [
+                [
+                  {
+                    "text": "框上点",
+                    "style": "concept-blue"
+                  }
+                ]
+              ],
+              "caption": [
+                {
+                  "text": "内部线条打到圆形外框上形成的点，属于 "
+                },
+                {
+                  "text": "框上点",
+                  "style": "concept-blue"
+                },
+                {
+                  "text": "；切点不成规律时再看。"
+                }
+              ]
+            },
+            {
+              "src": "assets/043b33bf925c901ef77b9520b9f139c2a9019f910900e5101354723efc632390.png",
+              "alt": "框内点示意：内部线条在圆内相交",
+              "maxWidth": "8rem",
+              "imageLabels": [
+                [
+                  {
+                    "text": "框内点",
+                    "style": "concept-orange"
+                  }
+                ]
+              ],
+              "caption": [
+                {
+                  "text": "线条在圆内彼此相交，位置不在外框上，单独归为 "
+                },
+                {
+                  "text": "框内点",
+                  "style": "concept-orange"
+                },
+                {
+                  "text": "。"
+                }
+              ]
+            },
+            {
+              "src": "assets/26bf23847bcb95bda3a9e10d25d9d8ee711cfc5d249636e01580dfbc58c129a8.png",
+              "alt": "易错点示意：圆内竖线端点不算点",
+              "maxWidth": "8rem",
+              "imageLabels": [
+                [
+                  {
+                    "text": "易错点",
+                    "style": "concept-rose"
+                  }
+                ]
+              ],
+              "caption": [
+                {
+                  "text": "线段端点只是“收住”的位置，不是相交也不是相切，容易被误数为点。"
+                }
+              ]
+            }
+          ]
+        }
+      ]
     },
     {
       "id": "tuxing-c4-p5-q02",
       "type": "example-reveal",
-      "source": "【2026四川】",
-      "sourceBadgeVariant": "heading",
       "title": "例2 切点 · 讲义印57/笔记P43",
+      "source": "【2026四川】",
+      "sourceBadgeVariant": "default",
       "isRealQuestion": true,
       "wrongNotebookEligible": false,
       "questionId": 2,
-      "stem": "把下面的六个图形分为两类，使每一类图形都有各自的共同特征或规律，分类正确的一项是：",
+      "stem": [
+        {
+          "text": "把下面的六个图形分为两类，使每一类图形都有各自的共同特征或规律，选择分类正确的一项。"
+        }
+      ],
       "stemMedia": {
-        "src": "assets/594b4158ebd0483630fa779cb684731d1a51e1c8d8a009eeaf68baa048942590.png",
-        "alt": "例2 切点 题干图",
-        "maxWidth": "min(44rem, 100%)"
+        "src": "assets/5bd9dbe88858f3f801edaec26222564f915907a2c371d736628211e332124e62.png",
+        "alt": "例2 切点题干六图",
+        "maxWidth": "26rem"
       },
       "options": [
         {
@@ -411,82 +981,114 @@
       "analysis": [
         [
           {
-            "text": "【识别入口】",
+            "text": "【识别考点】",
             "style": "strong"
           },
           {
-            "text": "每幅都有圆/曲线，先看切点；圆与直线相切才算切点。"
+            "text": "题干六幅图都出现圆形/曲线，这时先提高"
+          },
+          {
+            "text": "曲线思路",
+            "style": "concept-purple"
+          },
+          {
+            "text": "敏感度；不用从对称性一路试，也不要一上来数普通交点。"
           }
         ],
         [
           {
-            "text": "【规律】",
+            "text": "【先看圆】",
             "style": "strong"
           },
           {
-            "text": "①、③、④的圆与线条有"
+            "text": "当圆形反复出现时，圆相关的点细化通常有两个方向：先看"
           },
           {
-            "text": "1 个切点",
-            "style": "highlight-yellow"
+            "text": "切点",
+            "style": "concept-cyan"
           },
           {
-            "text": "；②、⑤、⑥的圆与线条"
+            "text": "，不稳再看"
           },
           {
-            "text": "没有切点",
-            "style": "highlight-yellow"
+            "text": "框点",
+            "style": "concept-blue"
           },
           {
-            "text": "。"
+            "text": "。切点能一眼判断，优先级更靠前。"
           }
         ],
         [
           {
-            "text": "【对照选项】",
+            "text": "【图上怎么读】",
             "style": "strong"
           },
           {
-            "text": "B 分组①③④/②⑤⑥，符合。"
+            "text": "过程图里橙点标出的就是圆和旁边线条只有一个接触位置的地方：①③④能看出"
+          },
+          {
+            "text": "相切",
+            "style": "concept-cyan"
+          },
+          {
+            "text": "；②⑤⑥没有稳定相切关系。"
           }
         ],
         [
           {
-            "text": "【答案】",
+            "text": "【排除路径】",
             "style": "strong"
           },
           {
-            "text": "选 "
+            "text": "如果直接数所有交点，圆和线、圆和框的接触容易混在一起；这题圆的特征很明显，先按圆的细化点去分，比退回普通点数更快。"
+          }
+        ],
+        [
+          {
+            "text": "【分类验证】",
+            "style": "strong"
           },
           {
-            "text": "B",
-            "style": "highlight-green"
-          },
-          {
-            "text": "。"
+            "text": "有相切关系的是 ①③④，没有相切关系的是 ②⑤⑥，对应 B。"
           }
         ]
       ],
-      "answerVerified": true,
-      "answerSource": "answer-key",
-      "answerNote": "讲义参考答案 印104–105：第五节 数量规律 点",
       "showAnalysisToggle": true,
-      "defaultShowAnalysis": false
+      "defaultShowAnalysis": false,
+      "analysisSupplements": [
+        {
+          "id": "tuxing-c4-p5-q02-s1",
+          "insertAfterLine": 0,
+          "layout": "float-right",
+          "embeddedMedia": {
+            "src": "assets/dd3c12c4de0a1ac452e55b376bbe03138431506858acfa36e641e68b35e2e13b.png",
+            "alt": "例2解析图：标出圆和线条的相切位置",
+            "maxWidth": "26rem"
+          }
+        }
+      ],
+      "answerVerified": true,
+      "answerSource": "shanganla",
+      "answerNote": "上岸啦图推命题思维（2027）· tuxingtuili2027-c4-p5 · 页面答案 B"
     },
     {
       "id": "tuxing-c4-p5-q03",
       "type": "example-reveal",
-      "source": "【2024江苏选调】",
-      "sourceBadgeVariant": "heading",
       "title": "例3 框上点 · 讲义印57/笔记P43",
+      "source": "【2024江苏选调】",
+      "sourceBadgeVariant": "default",
       "isRealQuestion": true,
       "wrongNotebookEligible": false,
       "questionId": 3,
-      "stem": "把下面的六个图形分为两类，使每一类图形都有各自的共同特征或规律，分类正确的一项是：",
+      "stem": [
+        {
+          "text": "把下面的六个图形分为两类，使每一类图形都有各自的共同特征或规律，选择分类正确的一项。"
+        }
+      ],
       "stemMedia": {
-        "src": "assets/d5e187c3cdd70c2c542928a8b9e5495054f0b228ac0aba805ab3df09c52a6c53.png",
-        "alt": "例3 框上点 题干图",
-        "maxWidth": "min(44rem, 100%)"
+        "src": "assets/d859960e91f77f9a336ff6984fcf7ad04080f8d932bb444697b9fb8a11bdc52c.png",
+        "alt": "例3 框上点题干六图",
+        "maxWidth": "22rem"
       },
       "options": [
         {
@@ -526,118 +1128,334 @@
       "analysis": [
         [
           {
-            "text": "【识别入口】",
+            "text": "【定位入口】",
             "style": "strong"
           },
           {
-            "text": "每幅都有圆，切点不明显→数“框上点”，即内部线条与外框的交点。"
+            "text": "先问“为什么想到点”：题干每幅图都有圆，"
+          },
+          {
+            "text": "曲线思路",
+            "style": "concept-purple"
+          },
+          {
+            "text": "很强，不用从“对称轴不行→普通数量”那条宏观路线一路试。"
           }
         ],
         [
           {
-            "text": "【规律】",
+            "text": "【先分曲线类型】",
             "style": "strong"
           },
           {
-            "text": "①、③、④各有"
+            "text": "如果只是部分图有曲线，优先想"
           },
           {
-            "text": "4 个框上点",
-            "style": "highlight-yellow"
+            "text": "曲直性",
+            "style": "concept-green"
           },
           {
-            "text": "；②、⑤、⑥各有"
-          },
-          {
-            "text": "5 个框上点",
-            "style": "highlight-yellow"
-          },
-          {
-            "text": "。"
+            "text": "；但本题每幅图都有完整圆/椭圆，所以按“圆相关的点”进入数量细化。"
           }
         ],
         [
           {
-            "text": "【对照选项】",
+            "text": "【圆的两条路】",
             "style": "strong"
           },
           {
-            "text": "C 分组①③④/②⑤⑥，符合。"
+            "text": "圆相关先排查"
+          },
+          {
+            "text": "切点",
+            "style": "concept-cyan"
+          },
+          {
+            "text": "，再看"
+          },
+          {
+            "text": "框点",
+            "style": "concept-blue"
+          },
+          {
+            "text": "；本题六幅图都没有稳定相切关系，所以切点这一路先排掉。"
           }
         ],
         [
           {
-            "text": "【答案】",
+            "text": "【框点再分流】",
             "style": "strong"
           },
           {
-            "text": "选 "
+            "text": "框点有两个角度："
           },
           {
-            "text": "C",
-            "style": "highlight-green"
+            "text": "框上点",
+            "style": "concept-blue"
           },
           {
-            "text": "。"
+            "text": "和"
+          },
+          {
+            "text": "框内点",
+            "style": "concept-orange"
+          },
+          {
+            "text": "。这题圆形外框被反复画出来，内部线条打到外框上更明显，因此看"
+          },
+          {
+            "text": "内部线条与外框的交点",
+            "style": "concept-blue"
+          },
+          {
+            "text": "；外框自己的角点、圆上的点、线段端点都不算。"
+          }
+        ],
+        [
+          {
+            "text": "【图上怎么读】",
+            "style": "strong"
+          },
+          {
+            "text": "按过程图橙点数框上点：①③④都是 4 个，②⑤⑥都是 5 个；这里不是只找 C，而是先排切点，再落到框上点口径。"
+          }
+        ],
+        [
+          {
+            "text": "【分类验证】",
+            "style": "strong"
+          },
+          {
+            "text": "①③④ / ②⑤⑥，对应 C。"
           }
         ]
       ],
-      "answerVerified": true,
-      "answerSource": "answer-key",
-      "answerNote": "讲义参考答案 印104–105：第五节 数量规律 点",
       "showAnalysisToggle": true,
-      "defaultShowAnalysis": false
+      "defaultShowAnalysis": false,
+      "analysisSupplements": [
+        {
+          "id": "tuxing-c4-p5-q03-s1",
+          "insertAfterLine": 0,
+          "layout": "float-right",
+          "embeddedMedia": {
+            "src": "assets/f38104ef131b1cfdd2849f7c7b20de6e59af393802dc3f5971f6fc19759f7178.png",
+            "alt": "例3解析图：标出框上点",
+            "maxWidth": "21rem"
+          }
+        }
+      ],
+      "answerVerified": true,
+      "answerSource": "shanganla",
+      "answerNote": "上岸啦图推命题思维（2027）· tuxingtuili2027-c4-p5 · 页面答案 C"
+    },
+    {
+      "id": "tuxing-c4-p5-c4-p5-b4-polygon-frame",
+      "type": "key-point",
+      "title": "框点提醒：多边形外框也能出题",
+      "titleVariant": "section",
+      "revealVariant": "subtle",
+      "showBullet": false,
+      "sections": [
+        {
+          "layout": "media-top",
+          "mediaVerticalAlign": "start",
+          "tone": "warning",
+          "points": [],
+          "embeddedMediaItemsLayout": "row-fit",
+          "embeddedMediaItems": [
+            {
+              "src": "assets/043b33bf925c901ef77b9520b9f139c2a9019f910900e5101354723efc632390.png",
+              "alt": "圆形外框示意：圆或椭圆是框点最常见的外框载体",
+              "maxWidth": "8rem",
+              "imageLabels": [
+                [
+                  {
+                    "text": "圆形外框",
+                    "style": "concept-cyan"
+                  }
+                ]
+              ],
+              "caption": [
+                {
+                  "text": "最常见的外框是"
+                },
+                {
+                  "text": "圆、椭圆",
+                  "style": "concept-cyan"
+                },
+                {
+                  "text": "；先建立“外框 + 内部线条”的"
+                },
+                {
+                  "text": "框点",
+                  "style": "concept-blue"
+                },
+                {
+                  "text": "感。"
+                }
+              ]
+            },
+            {
+              "src": "assets/413bc909c76045529a87fc3ec3fb380c8e6c0892a33461ab809c6fef5d776ff6.png",
+              "alt": "多边形外框示意一：多边形也可以作为外框",
+              "maxWidth": "8rem",
+              "imageLabels": [
+                [
+                  {
+                    "text": "多边形外框",
+                    "style": "concept-orange"
+                  }
+                ]
+              ],
+              "caption": [
+                {
+                  "text": "“框”不只圆或椭圆；三角形、六边形等"
+                },
+                {
+                  "text": "多边形外框",
+                  "style": "concept-orange"
+                },
+                {
+                  "text": "也能作为框点载体。"
+                }
+              ]
+            },
+            {
+              "src": "assets/313d8ba31c8fb7e61cc8f5d0a1cfa9eb5579bf502279a2e8561d018c48be6870.png",
+              "alt": "多边形外框示意三：内部线条与外框边相交",
+              "maxWidth": "8rem",
+              "imageLabels": [
+                [
+                  {
+                    "text": "框上点",
+                    "style": "concept-blue"
+                  }
+                ]
+              ],
+              "caption": [
+                {
+                  "text": "多边形摆得规整时，容易干扰成"
+                },
+                {
+                  "text": "对称轴",
+                  "style": "concept-purple"
+                },
+                {
+                  "text": "、"
+                },
+                {
+                  "text": "笔画",
+                  "style": "concept-red"
+                },
+                {
+                  "text": "或"
+                },
+                {
+                  "text": "相同面",
+                  "style": "concept-teal"
+                },
+                {
+                  "text": "；但内部线条与外框边相交，点落在外框上，按"
+                },
+                {
+                  "text": "框上点",
+                  "style": "concept-blue"
+                },
+                {
+                  "text": "统计。"
+                }
+              ]
+            },
+            {
+              "src": "assets/0ec7cb159e8ec213ba6d4ec6af89d661065da2cd9f3debf4de5c8f58ad2da662.png",
+              "alt": "多边形外框示意二：内部线条形成框内点",
+              "maxWidth": "8rem",
+              "imageLabels": [
+                [
+                  {
+                    "text": "框内点",
+                    "style": "concept-orange"
+                  }
+                ]
+              ],
+              "caption": [
+                {
+                  "text": "看到内部线条被刻意下移、相交，外框感被突出，才回到"
+                },
+                {
+                  "text": "框点",
+                  "style": "concept-blue"
+                },
+                {
+                  "text": "；点落在框里面，按"
+                },
+                {
+                  "text": "框内点",
+                  "style": "concept-orange"
+                },
+                {
+                  "text": "统计。"
+                }
+              ]
+            }
+          ]
+        }
+      ]
     },
     {
       "id": "tuxing-c4-p5-q04",
       "type": "example-reveal",
+      "title": "例4 框内点：多边形 · 讲义印58/笔记P44",
       "source": "【2023联考】",
-      "sourceBadgeVariant": "heading",
-      "title": "例4 框内点（多边形） · 讲义印58/笔记P44",
+      "sourceBadgeVariant": "default",
       "isRealQuestion": true,
       "wrongNotebookEligible": false,
       "questionId": 4,
-      "stem": "从所给四个选项中，选出最合适的一个填入问号处，使之呈现一定规律性。",
+      "stem": [
+        {
+          "text": "把下面的六个图形分为两类，使每一类图形都有各自的共同特征或规律，选择分类正确的一项。"
+        }
+      ],
       "stemMedia": {
-        "src": "assets/cf005a2b35891c1561567df025322b7bb884a04dd90972dbd00bf09c878e252b.png",
-        "alt": "例4 框内点（多边形） 题干图",
-        "maxWidth": "min(44rem, 100%)"
+        "src": "assets/79458c6ddd39a5070318ca7e8d24211dc59f3ea151c035bc29a8434983951534.png",
+        "alt": "例4 框内点：多边形题干六图（不含选项，保留完整底边）",
+        "maxWidth": "36rem"
       },
       "options": [
         {
           "key": "A",
           "text": [],
           "media": {
-            "src": "assets/d21c9783fb2d057dfae23de54d6966dd638eb3c61cecb7664f8b57af8b6e3478.png",
-            "alt": "例4 框内点（多边形） 选项 A",
-            "maxWidth": "min(8.5rem, 100%)"
+            "src": "assets/ddee6f67b1e510915b04b32c25c86f7212fbf51e1f2f18dcc9a878e3e0bd6007.png",
+            "alt": "例4选项 A 图形",
+            "maxWidth": "10rem"
           }
         },
         {
           "key": "B",
           "text": [],
           "media": {
-            "src": "assets/61247b15be5965cf3cbd4bc24826aae5be1ebc78b3a37c76f50513a6f5ce017f.png",
-            "alt": "例4 框内点（多边形） 选项 B",
-            "maxWidth": "min(8.5rem, 100%)"
+            "src": "assets/760821155a3c995e9978ee8194505333fa13242be6dfa216100becf6fe7213c5.png",
+            "alt": "例4选项 B 图形",
+            "maxWidth": "10rem"
           }
         },
         {
           "key": "C",
           "text": [],
           "media": {
-            "src": "assets/aeb1b100d0d8f0f9c0ec76612f8dfba1354412558b88c18e974576000bdaec1e.png",
-            "alt": "例4 框内点（多边形） 选项 C",
-            "maxWidth": "min(8.5rem, 100%)"
+            "src": "assets/b18b5417062f76de29f817e96362849cde3914d905f7816a97e99a5c3741a2e0.png",
+            "alt": "例4选项 C 图形",
+            "maxWidth": "10rem"
           }
         },
         {
           "key": "D",
           "text": [],
           "media": {
-            "src": "assets/1ba6bb5eaf6503f6c3c584c363f6c8c36e1e8dad4a25daa3de6fb94bc53fc2cf.png",
-            "alt": "例4 框内点（多边形） 选项 D",
-            "maxWidth": "min(8.5rem, 100%)"
+            "src": "assets/be38e86b1fa78b3e36c5e0d84d06c98c3a67f6f6d922867e4f4cce2caa9d8198.png",
+            "alt": "例4选项 D 图形",
+            "maxWidth": "10rem"
           }
         }
       ],
@@ -645,43 +1463,96 @@
       "analysis": [
         [
           {
-            "text": "【识别入口】",
+            "text": "【入口观察】",
             "style": "strong"
           },
           {
-            "text": "外框边数逐渐增加，内部有明显“凑点”→数框内点。"
+            "text": "先别急着数。题干每幅都像“"
+          },
+          {
+            "text": "多边形外框",
+            "style": "concept-orange"
+          },
+          {
+            "text": " + 内部线条”的结构；如果没有这个外框感，这题就容易被带去别的方向。"
           }
         ],
         [
           {
-            "text": "【规律】",
+            "text": "【关键提示】",
             "style": "strong"
           },
           {
-            "text": "框内点依次为"
+            "text": "第③幅最明显：内部线条像在刻意“凑点”，想碰又不完全碰，说明出题者不是随便画线，而是在提示我们看"
           },
           {
-            "text": "1、2、3、4、5",
-            "style": "highlight-yellow"
+            "text": "内部线条",
+            "style": "concept-blue"
           },
           {
-            "text": "，问号处应为"
-          },
-          {
-            "text": "6",
-            "style": "highlight-yellow"
-          },
-          {
-            "text": "个。"
+            "text": "在外框里面形成的交点。"
           }
         ],
         [
           {
-            "text": "【对照选项】",
+            "text": "【排除干扰】",
             "style": "strong"
           },
           {
-            "text": "D 的框内点数为 6；A、B、C 分别为 3、4、5。"
+            "text": "多边形摆得规整时，会干扰到"
+          },
+          {
+            "text": "对称轴",
+            "style": "concept-purple"
+          },
+          {
+            "text": "、"
+          },
+          {
+            "text": "笔画",
+            "style": "concept-red"
+          },
+          {
+            "text": "或"
+          },
+          {
+            "text": "相同面",
+            "style": "concept-teal"
+          },
+          {
+            "text": "；但本题内部线条被刻意下移、相交，外框和内部交点的感受更强，所以这些方向先往后放。"
+          }
+        ],
+        [
+          {
+            "text": "【曲直性也要排】",
+            "style": "strong"
+          },
+          {
+            "text": "题干里确实有曲线图，比例上能想到"
+          },
+          {
+            "text": "曲直性",
+            "style": "concept-green"
+          },
+          {
+            "text": "；但选项都是纯直线图，曲直不能帮我们区分选项，因此不作为本题主线。"
+          }
+        ],
+        [
+          {
+            "text": "【计数口径】",
+            "style": "strong"
+          },
+          {
+            "text": "落到"
+          },
+          {
+            "text": "框内点",
+            "style": "concept-orange"
+          },
+          {
+            "text": "：只数内部线条在外框里面形成的交点，不把外框顶点、线段端点混进去。题干数量按 1、2、3、4、5 往上走，问号处应找 6 个框内点。"
           }
         ],
         [
@@ -690,73 +1561,279 @@
             "style": "strong"
           },
           {
-            "text": "选 "
+            "text": "A、B、C 的框内点数量都不够；D 项对应 6 个"
           },
           {
-            "text": "D",
-            "style": "highlight-green"
+            "text": "框内点",
+            "style": "concept-orange"
           },
           {
-            "text": "。"
+            "text": "，选 D。"
           }
         ]
       ],
-      "answerVerified": true,
-      "answerSource": "answer-key",
-      "answerNote": "讲义参考答案 印104–105：第五节 数量规律 点",
       "showAnalysisToggle": true,
-      "defaultShowAnalysis": false
+      "defaultShowAnalysis": false,
+      "analysisSupplements": [
+        {
+          "id": "tuxing-c4-p5-q04-s1",
+          "insertAfterLine": 0,
+          "layout": "float-right",
+          "embeddedMedia": {
+            "src": "assets/260604ba4c7699ca45a353f5730207fece96b13d38c9299e6e03710f799fc227.png",
+            "alt": "例4解析图：标出多边形框内点",
+            "maxWidth": "25rem"
+          }
+        }
+      ],
+      "answerVerified": true,
+      "answerSource": "shanganla",
+      "answerNote": "上岸啦图推命题思维（2027）· tuxingtuili2027-c4-p5 · 页面答案 D"
+    },
+    {
+      "id": "tuxing-c4-p5-c4-p5-b5",
+      "type": "key-point",
+      "title": "曲线分流：圆看框点，非圆看曲直交点",
+      "titleVariant": "section",
+      "revealVariant": "subtle",
+      "showBullet": false,
+      "sections": [
+        {
+          "layout": "media-top",
+          "mediaVerticalAlign": "start",
+          "tone": "info",
+          "points": [
+            {
+              "label": "先看曲线强特征",
+              "labelTone": "info",
+              "content": [
+                {
+                  "text": "题干每幅都有曲线时，先把它当作一个强特征；不要一上来就散着数点。先问一句：这是"
+                },
+                {
+                  "text": "圆、椭圆",
+                  "style": "concept-cyan"
+                },
+                {
+                  "text": "，还是"
+                },
+                {
+                  "text": "非圆曲线",
+                  "style": "concept-purple"
+                },
+                {
+                  "text": "？"
+                }
+              ]
+            },
+            {
+              "label": "圆 / 非圆分流",
+              "labelTone": "info",
+              "content": [
+                {
+                  "text": "完整封闭的圆、椭圆，优先看"
+                },
+                {
+                  "text": "切点",
+                  "style": "concept-cyan"
+                },
+                {
+                  "text": "、"
+                },
+                {
+                  "text": "框上点",
+                  "style": "concept-blue"
+                },
+                {
+                  "text": "、"
+                },
+                {
+                  "text": "框内点",
+                  "style": "concept-orange"
+                },
+                {
+                  "text": "；只要曲线断开、不封闭，或不是稳定圆/椭圆，就按非圆处理，优先看"
+                },
+                {
+                  "text": "曲直交点",
+                  "style": "concept-green"
+                },
+                {
+                  "text": "。"
+                }
+              ]
+            },
+            {
+              "label": "再看什么",
+              "labelTone": "info",
+              "content": [
+                {
+                  "text": "曲直交点不稳定时，再退一步看曲线数量、直线数量或运算；顺序不能跳，避免把非圆题误套成圆的切点/框点。"
+                }
+              ]
+            }
+          ],
+          "embeddedMediaItemsLayout": "row-fit",
+          "embeddedMediaItems": [
+            {
+              "src": "assets/62366669f069fa5e9e865632cc0ab99abbd09ff31e6d21aa71b8568bce68c858.png",
+              "alt": "切点示意：直线与圆相切",
+              "maxWidth": "8rem",
+              "imageLabels": [
+                [
+                  {
+                    "text": "切点",
+                    "style": "concept-cyan"
+                  }
+                ]
+              ],
+              "caption": [
+                {
+                  "text": "圆、椭圆与直线只“贴一下”，先看是否稳定出现"
+                },
+                {
+                  "text": "切点",
+                  "style": "concept-cyan"
+                },
+                {
+                  "text": "。"
+                }
+              ]
+            },
+            {
+              "src": "assets/efa54cf0e0be5626c22ac412e770762eb473ac9a40326acd7c62f52afc14be16.png",
+              "alt": "框上点示意：内部线条与圆形外框相交",
+              "maxWidth": "8rem",
+              "imageLabels": [
+                [
+                  {
+                    "text": "框上点",
+                    "style": "concept-blue"
+                  }
+                ]
+              ],
+              "caption": [
+                {
+                  "text": "内部线条打到圆形外框上，点落在框边，按"
+                },
+                {
+                  "text": "框上点",
+                  "style": "concept-blue"
+                },
+                {
+                  "text": "统计。"
+                }
+              ]
+            },
+            {
+              "src": "assets/44f35f43725331cbe80fde04213bd5597ef2b355ffa3ec226cfd4b75b8fec6be.png",
+              "alt": "框内点示意：内部线条在圆内相交",
+              "maxWidth": "8rem",
+              "imageLabels": [
+                [
+                  {
+                    "text": "框内点",
+                    "style": "concept-orange"
+                  }
+                ]
+              ],
+              "caption": [
+                {
+                  "text": "内部线条在框里面相交，点不落在框边，按"
+                },
+                {
+                  "text": "框内点",
+                  "style": "concept-orange"
+                },
+                {
+                  "text": "统计。"
+                }
+              ]
+            },
+            {
+              "src": "assets/d2a7a72c9d9805f4ce21ba9458977602d9ae0eee40c37863438d163b92b2247f.png",
+              "alt": "曲直交点示意：非圆曲线与直线相交",
+              "maxWidth": "8rem",
+              "imageLabels": [
+                [
+                  {
+                    "text": "曲直交点",
+                    "style": "concept-green"
+                  }
+                ]
+              ],
+              "caption": [
+                {
+                  "text": "非圆曲线与直线相交，优先数"
+                },
+                {
+                  "text": "曲直交点",
+                  "style": "concept-green"
+                },
+                {
+                  "text": "；不再套圆的切点/框点。"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "sectionsLayout": "stack"
     },
     {
       "id": "tuxing-c4-p5-q05",
       "type": "example-reveal",
-      "source": "【2026浙江】",
-      "sourceBadgeVariant": "heading",
       "title": "例5 曲直交点 · 讲义印58/笔记P44",
+      "source": "【2026浙江】",
+      "sourceBadgeVariant": "default",
       "isRealQuestion": true,
       "wrongNotebookEligible": false,
       "questionId": 5,
-      "stem": "从所给的四个选项中，选择最合适的一个填入问号处，使之呈现一定的规律性。",
+      "stem": [
+        {
+          "text": "把下面的六个图形分为两类，使每一类图形都有各自的共同特征或规律，选择分类正确的一项。"
+        }
+      ],
       "stemMedia": {
-        "src": "assets/b67bc7551c63b937b7ddfb3148542ab9821dda546fa826678f924079f048cded.png",
-        "alt": "例5 曲直交点 题干图",
-        "maxWidth": "min(44rem, 100%)"
+        "src": "assets/81b5d9c060b26656d2fe0e6c4f45e553a84f82f76ae1f38d5e5d1e1cc540436f.png",
+        "alt": "例5 曲直交点题干六图（不含选项）",
+        "maxWidth": "28rem"
       },
       "options": [
         {
           "key": "A",
           "text": [],
           "media": {
-            "src": "assets/fe08eda85651f97b88411c8047ca125e692e767f56551e3fe6169ca455cf0491.png",
-            "alt": "例5 曲直交点 选项 A",
-            "maxWidth": "min(8.5rem, 100%)"
+            "src": "assets/92b3307f65358bba77d11ba8c7de3d52542a138cb2230ec400ff7f2619421fc7.png",
+            "alt": "例5选项 A 图形",
+            "maxWidth": "10rem"
           }
         },
         {
           "key": "B",
           "text": [],
           "media": {
-            "src": "assets/bdbe36416256457b04782ff008f5f9b33f8281a284ca749693aedc2c8a02cfe0.png",
-            "alt": "例5 曲直交点 选项 B",
-            "maxWidth": "min(8.5rem, 100%)"
+            "src": "assets/9ee15242da14f0393ceff180d680b62b895e11b8f21381dd90abbcec071c7592.png",
+            "alt": "例5选项 B 图形",
+            "maxWidth": "10rem"
           }
         },
         {
           "key": "C",
           "text": [],
           "media": {
-            "src": "assets/e4e0b0a74340a24faa2fd071f6996dd8340c405c14cc4a5631ac9414746508f9.png",
-            "alt": "例5 曲直交点 选项 C",
-            "maxWidth": "min(8.5rem, 100%)"
+            "src": "assets/c75e6d9a792973acda05ad1ca28a2a404d7c5227ff7553200080a24e74d24c1c.png",
+            "alt": "例5选项 C 图形",
+            "maxWidth": "10rem"
           }
         },
         {
           "key": "D",
           "text": [],
           "media": {
-            "src": "assets/7247562bbedce00e3f5e19fce1b2baa1ff84f9f83f846671622bf58fd5c48d39.png",
-            "alt": "例5 曲直交点 选项 D",
-            "maxWidth": "min(8.5rem, 100%)"
+            "src": "assets/c11f285fc25159beb97eef7df746f3b90a52a7ac4d6b5fc3fe43f11e979b9e01.png",
+            "alt": "例5选项 D 图形",
+            "maxWidth": "10rem"
           }
         }
       ],
@@ -764,24 +1841,15 @@
       "analysis": [
         [
           {
-            "text": "【识别入口】",
+            "text": "【识别考点】",
             "style": "strong"
           },
           {
-            "text": "每幅都有曲线，且部分不是圆→看曲直交点。"
-          }
-        ],
-        [
-          {
-            "text": "【规律】",
-            "style": "strong"
+            "text": "这题先抓题干共性，不用一上来做“像不像、一样不一样”的硬比较。六幅图都出现曲线，曲线就是最明显的强特征，先走"
           },
           {
-            "text": "每幅的"
-          },
-          {
-            "text": "曲直交点个数都是 3",
-            "style": "highlight-yellow"
+            "text": "曲线思路",
+            "style": "concept-green"
           },
           {
             "text": "。"
@@ -789,75 +1857,369 @@
         ],
         [
           {
-            "text": "【对照选项】",
+            "text": "【圆 / 非圆分流】",
             "style": "strong"
           },
           {
-            "text": "D 有 3 个曲直交点；A、B、C 的曲直交点数不是 3。"
+            "text": "曲线先分两路：如果每幅都是完整圆、椭圆，才优先考虑切点、框上点、框内点；本题有断开的、开放的曲线，不是稳定圆/椭圆，所以按"
+          },
+          {
+            "text": "非圆曲线",
+            "style": "concept-purple"
+          },
+          {
+            "text": "处理。"
           }
         ],
         [
           {
-            "text": "【答案】",
+            "text": "【为什么看曲直交点】",
             "style": "strong"
           },
           {
-            "text": "选 "
+            "text": "非圆曲线不再套圆的框点口径，第一步看曲线和直线有没有稳定相交，也就是"
           },
           {
-            "text": "D",
-            "style": "highlight-green"
+            "text": "曲直交点",
+            "style": "concept-green"
           },
           {
-            "text": "。"
+            "text": "；如果这一步不稳，再退回曲线数量、直线数量或运算。"
+          }
+        ],
+        [
+          {
+            "text": "【题干验证】",
+            "style": "strong"
+          },
+          {
+            "text": "逐幅数曲线与直线的交点，题干六幅图都保持 3 个曲直交点，说明这个口径稳定，不是散数普通点。"
+          }
+        ],
+        [
+          {
+            "text": "【选项比较】",
+            "style": "strong"
+          },
+          {
+            "text": "A、B、C 都只有 2 个曲直交点；D 有 3 个曲直交点，能接上题干规律。"
           }
         ]
       ],
-      "answerVerified": true,
-      "answerSource": "answer-key",
-      "answerNote": "讲义参考答案 印104–105：第五节 数量规律 点",
       "showAnalysisToggle": true,
-      "defaultShowAnalysis": false
+      "defaultShowAnalysis": false,
+      "analysisSupplements": [
+        {
+          "id": "tuxing-c4-p5-q05-s1",
+          "insertAfterLine": 2,
+          "layout": "float-right",
+          "embeddedMedia": {
+            "src": "assets/51ba3956517d8703a733cf343124c6e2f8d7fdf451cf0b9beae857a180116330.png",
+            "alt": "例5解析图：标出曲直交点",
+            "maxWidth": "25rem"
+          }
+        }
+      ],
+      "answerVerified": true,
+      "answerSource": "shanganla",
+      "answerNote": "上岸啦图推命题思维（2027）· tuxingtuili2027-c4-p5 · 页面答案 D"
     },
     {
-      "id": "tuxing-c4-p5-b11",
+      "id": "tuxing-c4-p5-c4-p5-b6",
+      "type": "mind-map",
+      "title": "本节串讲：点数量",
+      "rootTitle": "点",
+      "rootSubtitle": [
+        {
+          "text": "数量细化"
+        }
+      ],
+      "rootTone": "blue",
+      "layout": "tree",
+      "maxWidth": "68rem",
+      "branches": [
+        {
+          "id": "tuxing-c4-p5-c4-p5-recap-basic",
+          "title": "点数量",
+          "tone": "blue",
+          "detailSummary": [
+            {
+              "text": "进入点数量前，先确认是真正的相交点；端点不算点，面特征、多端点容易把笔画和点混在一起。"
+            }
+          ],
+          "children": [
+            {
+              "id": "tuxing-c4-p5-c4-p5-recap-basic-signal",
+              "title": "面特征、多端点",
+              "tone": "orange",
+              "details": [
+                {
+                  "id": "tuxing-c4-p5-c4-p5-recap-basic-signal-detail",
+                  "title": "识别提醒",
+                  "tone": "orange",
+                  "subtitle": [
+                    {
+                      "text": "看到多端点或面特征，先别直接数点；笔画频率更高，笔画不稳时再回到点数量。"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "tuxing-c4-p5-c4-p5-recap-point-q1",
+              "title": "例1 · 点数量",
+              "tone": "blue",
+              "detailSummary": [
+                {
+                  "text": "例1 从多端点切入，但最终看线线相交形成的普通点；端点不混入计数。"
+                }
+              ],
+              "reviewTargetBlockId": "tuxingtuili2027-c4-point-01",
+              "reviewTargetLabel": "回看原题",
+              "detailPlacement": "map-bottom",
+              "media": [
+                {
+                  "src": "assets/25aec6934960711f22770a9a018e414b8645bcc6e2ed432f839d80dc99f4c026.png",
+                  "alt": "点数量串讲：例1 原题题图",
+                  "maxWidth": "24rem"
+                }
+              ],
+              "details": [
+                {
+                  "id": "tuxing-c4-p5-c4-p5-recap-point-q1-detail",
+                  "title": "例1 · 普通点数量",
+                  "tone": "blue",
+                  "subtitle": [
+                    {
+                      "text": "先排笔画，再数真正相交点；题干按点数分组，问号处补同类点数。"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "tuxing-c4-p5-c4-p5-recap-refine",
+          "title": "点细化",
+          "tone": "cyan",
+          "detailSummary": [
+            {
+              "text": "点的细化先看曲线类型：完整圆、椭圆走切点/框点；非圆曲线优先看曲直交点。"
+            }
+          ],
+          "children": [
+            {
+              "id": "tuxing-c4-p5-c4-p5-recap-round",
+              "title": "圆、椭圆",
+              "tone": "cyan",
+              "detailSummary": [
+                {
+                  "text": "圆、椭圆是框点最常见的外框；先看切点，切点不稳再看框点。"
+                }
+              ],
+              "children": [
+                {
+                  "id": "tuxing-c4-p5-c4-p5-recap-cutpoint",
+                  "title": "切点",
+                  "tone": "cyan",
+                  "reviewTargetBlockId": "tuxingtuili2027-c4-point-02",
+                  "reviewTargetLabel": "回看原题",
+                  "detailPlacement": "map-bottom",
+                  "media": [
+                    {
+                      "src": "assets/5bd9dbe88858f3f801edaec26222564f915907a2c371d736628211e332124e62.png",
+                      "alt": "点数量串讲：例2 切点题图",
+                      "maxWidth": "23rem"
+                    }
+                  ],
+                  "details": [
+                    {
+                      "id": "tuxing-c4-p5-c4-p5-recap-cutpoint-detail",
+                      "title": "例2 · 切点",
+                      "tone": "cyan",
+                      "subtitle": [
+                        {
+                          "text": "直线与圆只贴一下，先单独看切点数量是否稳定；不把普通交点混进来。"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "id": "tuxing-c4-p5-c4-p5-recap-frame-point",
+                  "title": "框点",
+                  "tone": "blue",
+                  "detailSummary": [
+                    {
+                      "text": "框点分为框上点和框内点；区别在于点落在外框上，还是落在框里面。"
+                    }
+                  ],
+                  "children": [
+                    {
+                      "id": "tuxing-c4-p5-c4-p5-recap-frame-edge",
+                      "title": "框上点",
+                      "tone": "blue",
+                      "reviewTargetBlockId": "tuxingtuili2027-c4-point-03",
+                      "reviewTargetLabel": "回看原题",
+                      "detailPlacement": "map-bottom",
+                      "media": [
+                        {
+                          "src": "assets/d859960e91f77f9a336ff6984fcf7ad04080f8d932bb444697b9fb8a11bdc52c.png",
+                          "alt": "点数量串讲：例3 框上点题图",
+                          "maxWidth": "21rem"
+                        }
+                      ],
+                      "details": [
+                        {
+                          "id": "tuxing-c4-p5-c4-p5-recap-frame-edge-detail",
+                          "title": "例3 · 框上点",
+                          "tone": "blue",
+                          "subtitle": [
+                            {
+                              "text": "每幅都有圆/椭圆，切点不稳后看内部线条打到外框上的点，按框上点分组。"
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "id": "tuxing-c4-p5-c4-p5-recap-frame-inside",
+                      "title": "框内点",
+                      "tone": "amber",
+                      "reviewTargetBlockId": "tuxingtuili2027-c4-point-04",
+                      "reviewTargetLabel": "回看原题",
+                      "detailPlacement": "map-bottom",
+                      "media": [
+                        {
+                          "src": "assets/79458c6ddd39a5070318ca7e8d24211dc59f3ea151c035bc29a8434983951534.png",
+                          "alt": "点数量串讲：例4 框内点题图",
+                          "maxWidth": "28rem"
+                        }
+                      ],
+                      "details": [
+                        {
+                          "id": "tuxing-c4-p5-c4-p5-recap-frame-inside-detail",
+                          "title": "例4 · 框内点",
+                          "tone": "amber",
+                          "subtitle": [
+                            {
+                              "text": "多边形也可以作为外框；内部线条刻意相交时，数落在框里面的框内点。"
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "tuxing-c4-p5-c4-p5-recap-non-round",
+              "title": "非圆曲线",
+              "tone": "purple",
+              "detailSummary": [
+                {
+                  "text": "只要曲线不是稳定完整的圆/椭圆，就按非圆处理，先看曲线和直线的交点。"
+                }
+              ],
+              "children": [
+                {
+                  "id": "tuxing-c4-p5-c4-p5-recap-curve-line",
+                  "title": "曲直交点",
+                  "tone": "purple",
+                  "reviewTargetBlockId": "tuxingtuili2027-c4-point-05",
+                  "reviewTargetLabel": "回看原题",
+                  "detailPlacement": "map-bottom",
+                  "media": [
+                    {
+                      "src": "assets/81b5d9c060b26656d2fe0e6c4f45e553a84f82f76ae1f38d5e5d1e1cc540436f.png",
+                      "alt": "点数量串讲：例5 曲直交点题图",
+                      "maxWidth": "24rem"
+                    }
+                  ],
+                  "details": [
+                    {
+                      "id": "tuxing-c4-p5-c4-p5-recap-curve-line-detail",
+                      "title": "例5 · 曲直交点",
+                      "tone": "purple",
+                      "subtitle": [
+                        {
+                          "text": "每幅都有曲线，先分圆/非圆；非圆曲线优先数曲线与直线相交的位置。"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "tuxing-c4-p5-c4-p5-recap-priority",
+          "title": "混淆顺序",
+          "tone": "slate",
+          "details": [
+            {
+              "id": "tuxing-c4-p5-c4-p5-recap-priority-detail",
+              "title": "做题顺序",
+              "tone": "slate",
+              "subtitle": [
+                {
+                  "text": "先看面是否稳定；面不稳再试笔画；笔画没规律再考虑点。点内部再按普通点、切点、框点、曲直交点分流。"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tuxing-c4-p5-c4-p5-b7",
       "type": "tip",
-      "variant": "summary",
+      "variant": "exam",
       "title": "本页总结",
       "content": [
         [
           {
-            "text": "点是交点，端点不是点；框上点、框内点、切点、曲直交点要分清。"
-          }
-        ],
-        [
+            "text": "点数量要先分清口径：普通点看线线相交，端点不算；有"
+          },
           {
-            "text": "先笔试笔画，再数点；面→笔画→点是高频顺序。"
-          }
-        ],
-        [
+            "text": "圆、椭圆",
+            "style": "concept-cyan"
+          },
           {
-            "text": "框内点 0 个也是答案，不要跳过。"
+            "text": "先看"
+          },
+          {
+            "text": "切点",
+            "style": "concept-cyan"
+          },
+          {
+            "text": "，再看"
+          },
+          {
+            "text": "框点",
+            "style": "concept-blue"
+          },
+          {
+            "text": "；遇到"
+          },
+          {
+            "text": "非圆开放曲线",
+            "style": "concept-purple"
+          },
+          {
+            "text": "时，优先看"
+          },
+          {
+            "text": "曲直交点",
+            "style": "concept-blue"
+          },
+          {
+            "text": "。"
           }
         ]
-      ]
-    },
-    {
-      "id": "tuxing-c4-p5-b12",
-      "type": "cta-panel",
-      "title": "下一讲",
-      "content": [
-        [
-          {
-            "text": "点收口。下一讲进入线：曲线/直线、横线/竖线、平行线。"
-          }
-        ]
-      ],
-      "actions": [
-        {
-          "label": "进入 4.6 线",
-          "targetPageId": "tuxing-c4-p6"
-        }
       ]
     }
   ]

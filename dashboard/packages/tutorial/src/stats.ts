@@ -26,6 +26,8 @@ export const KNOWN_BLOCK_TYPES: ReadonlySet<string> = new Set([
   "flow",
   "compare",
   "accordion",
+  "checklist",
+  "mind-map",
   "card-grid",
   "media",
   "cta-panel",

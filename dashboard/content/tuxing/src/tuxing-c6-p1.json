@@ -2,18 +2,13 @@
   "id": "tuxing-c6-p1",
   "nodeId": "tuxing-tuxing-c6-p1",
   "title": "6.1 六面体：相对面与箭头法",
-  "subtitle": "第六讲 · 6.1 六面体（讲义印77–80；笔记P63–66）",
+  "subtitle": "先用相对面排同框，再用箭头法核邻面方向。",
   "accessLevel": "free",
   "accessible": true,
   "intro": [
     [
       {
-        "text": "六面体先背答题顺序：第一步用相对面直接排除；第二步有唯一面/唯一边就用箭头法；第三步没有唯一特征，再用公共边或公共点。"
-      }
-    ],
-    [
-      {
-        "text": "相对面只能排除个别选项，箭头法才是主力；口诀只有六个字：找唯一，定方向。"
+        "text": "本页用 5 道例题建立六面体入口：相对面 → 箭头法 → 公共边复核。"
       }
     ]
   ],
@@ -22,12 +17,12 @@
     "items": [
       {
         "id": "tuxing-c6-p1-nav-1",
-        "label": "答题顺序",
+        "label": "三步走",
         "targetBlockId": "tuxing-c6-p1-b2"
       },
       {
         "id": "tuxing-c6-p1-nav-2",
-        "label": "相对面",
+        "label": "相对面：不能同时被看见",
         "targetBlockId": "tuxing-c6-p1-b3"
       },
       {
@@ -37,7 +32,7 @@
       },
       {
         "id": "tuxing-c6-p1-nav-4",
-        "label": "箭头法",
+        "label": "箭头法：找唯一，定方向",
         "targetBlockId": "tuxing-c6-p1-b5"
       },
       {
@@ -47,18 +42,37 @@
       },
       {
         "id": "tuxing-c6-p1-nav-6",
-        "label": "本页总结",
-        "targetBlockId": "tuxing-c6-p1-b8"
+        "label": "例2",
+        "targetBlockId": "tuxing-c6-p1-q02"
+      },
+      {
+        "id": "tuxing-c6-p1-nav-7",
+        "label": "例3",
+        "targetBlockId": "tuxing-c6-p1-q03"
+      },
+      {
+        "id": "tuxing-c6-p1-nav-8",
+        "label": "例4",
+        "targetBlockId": "tuxing-c6-p1-q04"
+      },
+      {
+        "id": "tuxing-c6-p1-nav-9",
+        "label": "例5",
+        "targetBlockId": "tuxing-c6-p1-q05"
+      },
+      {
+        "id": "tuxing-c6-p1-nav-10",
+        "label": "本页方法脑图",
+        "targetBlockId": "tuxing-c6-p1-mindmap"
+      },
+      {
+        "id": "tuxing-c6-p1-nav-11",
+        "label": "六面体检查清单",
+        "targetBlockId": "tuxing-c6-p1-checklist"
       }
     ]
   },
   "blocks": [
-    {
-      "id": "tuxing-c6-p1-b1",
-      "type": "section-heading",
-      "title": "一、六面体答题总顺序",
-      "subtitle": "相对面 → 箭头法 → 公共边/公共点"
-    },
     {
       "id": "tuxing-c6-p1-b2",
       "type": "flow",
@@ -118,7 +132,9 @@
             }
           ]
         }
-      ]
+      ],
+      "showBullet": false,
+      "titleVariant": "section"
     },
     {
       "id": "tuxing-c6-p1-b4",
@@ -197,7 +213,9 @@
             }
           ]
         }
-      ]
+      ],
+      "showBullet": false,
+      "titleVariant": "section"
     },
     {
       "id": "tuxing-c6-p1-q01",
@@ -210,9 +228,6 @@
       "questionId": 1,
       "stem": "左边给定的是纸盒的外表面展开图，右边哪一项能由它折叠而成？",
       "answer": "A",
-      "answerVerified": true,
-      "answerSource": "answer-key",
-      "answerNote": "讲义参考答案 印104–105：第七节 空间类 六面体",
       "showAnalysisToggle": true,
       "defaultShowAnalysis": false,
       "stemMedia": {
@@ -257,11 +272,48 @@
       "analysis": [
         [
           {
-            "text": "【识别入口】",
+            "text": "【学习重点】",
+            "style": "strong"
+          },
+          {
+            "text": "先找相对面排除，再用箭头法确定相邻面方向；本题先抓「相对面」。"
+          }
+        ],
+        [
+          {
+            "text": "【定位】",
             "style": "strong"
           },
           {
             "text": "题干是六面体展开图，选项是折成的正方体；先用相对面排除同框。"
+          }
+        ],
+        [
+          {
+            "text": "【先看选项】",
+            "style": "strong"
+          },
+          {
+            "text": "先看选项："
+          },
+          {
+            "text": "A ",
+            "style": "highlight-green"
+          },
+          {
+            "text": "项「十字、斜线方框与空白面两两相邻，图案朝向一致」；"
+          },
+          {
+            "text": "B、C、D 与之不同，先标记差异。"
+          }
+        ],
+        [
+          {
+            "text": "【选项对照】",
+            "style": "strong"
+          },
+          {
+            "text": "B、C、D 都出现了相对面同框或公共边方向矛盾；A 的三个面两两相邻，图案朝向与展开图一致。"
           }
         ],
         [
@@ -275,16 +327,34 @@
         ],
         [
           {
-            "text": "【对照选项】",
+            "text": "【排除】",
             "style": "strong"
           },
           {
-            "text": "B、C、D 都出现了相对面同框或公共边方向矛盾；A 的三个面两两相邻，图案朝向与展开图一致。"
+            "text": "逐项排除："
+          },
+          {
+            "text": "B「方框面与空白面互为相对面，折起后不能同时出现」"
+          },
+          {
+            "text": "；"
+          },
+          {
+            "text": "C「图中出现两个空白面，展开图只有一个空白面」"
+          },
+          {
+            "text": "；"
+          },
+          {
+            "text": "D「圆面与十字面互为相对面，不能相邻同现」"
+          },
+          {
+            "text": "。"
           }
         ],
         [
           {
-            "text": "【提示】",
+            "text": "【本题方法】",
             "style": "strong"
           },
           {
@@ -307,7 +377,10 @@
             "text": "。"
           }
         ]
-      ]
+      ],
+      "answerVerified": true,
+      "answerSource": "answer-key",
+      "answerNote": "讲义参考答案 印104–105"
     },
     {
       "id": "tuxing-c6-p1-q02",
@@ -320,9 +393,6 @@
       "questionId": 2,
       "stem": "左边给定的是纸盒的外表面，右边哪一项可能是它的外表面展开图？",
       "answer": "B",
-      "answerVerified": true,
-      "answerSource": "answer-key",
-      "answerNote": "讲义参考答案 印104–105：第七节 空间类 六面体",
       "showAnalysisToggle": true,
       "defaultShowAnalysis": false,
       "stemMedia": {
@@ -367,11 +437,48 @@
       "analysis": [
         [
           {
-            "text": "【识别入口】",
+            "text": "【学习重点】",
+            "style": "strong"
+          },
+          {
+            "text": "先找相对面排除，再用箭头法确定相邻面方向；本题先抓「箭头法」。"
+          }
+        ],
+        [
+          {
+            "text": "【定位】",
             "style": "strong"
           },
           {
             "text": "立体纸盒带把手，把手是唯一的“凸起面”，可作为箭头法的参照。"
+          }
+        ],
+        [
+          {
+            "text": "【先看选项】",
+            "style": "strong"
+          },
+          {
+            "text": "先看选项："
+          },
+          {
+            "text": "B ",
+            "style": "highlight-green"
+          },
+          {
+            "text": "项「把手、4、6 的相邻顺序与箭头方向一致」；"
+          },
+          {
+            "text": "A、C、D 与之不同，先标记差异。"
+          }
+        ],
+        [
+          {
+            "text": "【选项对照】",
+            "style": "strong"
+          },
+          {
+            "text": "B 项折起后把手、4、6 的相邻关系与箭头方向一致；A、C、D 都出现数字朝向或相邻面错位。"
           }
         ],
         [
@@ -385,16 +492,34 @@
         ],
         [
           {
-            "text": "【对照选项】",
+            "text": "【排除】",
             "style": "strong"
           },
           {
-            "text": "B 项折起后把手、4、6 的相邻关系与箭头方向一致；A、C、D 都出现数字朝向或相邻面错位。"
+            "text": "逐项排除："
+          },
+          {
+            "text": "A「数字 4 相对把手的朝向翻转，折起后倒置」"
+          },
+          {
+            "text": "；"
+          },
+          {
+            "text": "C「9 与 4 围绕把手的左右顺序与题干相反」"
+          },
+          {
+            "text": "；"
+          },
+          {
+            "text": "D「6 与 4 的左右顺序相反，折起后相邻面错位」"
+          },
+          {
+            "text": "。"
           }
         ],
         [
           {
-            "text": "【提示】",
+            "text": "【本题方法】",
             "style": "strong"
           },
           {
@@ -417,7 +542,10 @@
             "text": "。"
           }
         ]
-      ]
+      ],
+      "answerVerified": true,
+      "answerSource": "answer-key",
+      "answerNote": "讲义参考答案 印104–105"
     },
     {
       "id": "tuxing-c6-p1-q03",
@@ -430,9 +558,6 @@
       "questionId": 3,
       "stem": "左边给定的是纸盒的外表面，右边哪一项可能是它的外表面展开图？",
       "answer": "D",
-      "answerVerified": true,
-      "answerSource": "answer-key",
-      "answerNote": "讲义参考答案 印104–105：第七节 空间类 六面体",
       "showAnalysisToggle": true,
       "defaultShowAnalysis": false,
       "stemMedia": {
@@ -477,11 +602,48 @@
       "analysis": [
         [
           {
-            "text": "【识别入口】",
+            "text": "【学习重点】",
+            "style": "strong"
+          },
+          {
+            "text": "先找相对面排除，再用箭头法确定相邻面方向；本题先抓「箭头法」。"
+          }
+        ],
+        [
+          {
+            "text": "【定位】",
             "style": "strong"
           },
           {
             "text": "立体图三个可见面都有线条，其中带短竖线的面可作为唯一参照。"
+          }
+        ],
+        [
+          {
+            "text": "【先看选项】",
+            "style": "strong"
+          },
+          {
+            "text": "先看选项："
+          },
+          {
+            "text": "D ",
+            "style": "highlight-green"
+          },
+          {
+            "text": "项「短竖线面与斜线面的公共边方向一致」；"
+          },
+          {
+            "text": "A、B、C 与之不同，先标记差异。"
+          }
+        ],
+        [
+          {
+            "text": "【选项对照】",
+            "style": "strong"
+          },
+          {
+            "text": "D 项折起后三个面的左右关系与箭头法一致；A、B、C 的斜线方向或面序相反。"
           }
         ],
         [
@@ -495,16 +657,34 @@
         ],
         [
           {
-            "text": "【对照选项】",
+            "text": "【排除】",
             "style": "strong"
           },
           {
-            "text": "D 项折起后三个面的左右关系与箭头法一致；A、B、C 的斜线方向或面序相反。"
+            "text": "逐项排除："
+          },
+          {
+            "text": "A「斜线面的箭头方向与短竖线面相反，折起后错位」"
+          },
+          {
+            "text": "；"
+          },
+          {
+            "text": "B「斜线端点未接在公共边上，折起后多出短线」"
+          },
+          {
+            "text": "；"
+          },
+          {
+            "text": "C「斜线方向翻转，三个可见面的相邻顺序不符」"
+          },
+          {
+            "text": "。"
           }
         ],
         [
           {
-            "text": "【提示】",
+            "text": "【本题方法】",
             "style": "strong"
           },
           {
@@ -527,7 +707,10 @@
             "text": "。"
           }
         ]
-      ]
+      ],
+      "answerVerified": true,
+      "answerSource": "answer-key",
+      "answerNote": "讲义参考答案 印104–105"
     },
     {
       "id": "tuxing-c6-p1-q04",
@@ -540,9 +723,6 @@
       "questionId": 4,
       "stem": "左边给定的是纸盒的外表面展开图，右边哪一项能由它折叠而成？",
       "answer": "C",
-      "answerVerified": true,
-      "answerSource": "answer-key",
-      "answerNote": "讲义参考答案 印104–105：第七节 空间类 六面体",
       "showAnalysisToggle": true,
       "defaultShowAnalysis": false,
       "stemMedia": {
@@ -587,11 +767,48 @@
       "analysis": [
         [
           {
-            "text": "【识别入口】",
+            "text": "【学习重点】",
+            "style": "strong"
+          },
+          {
+            "text": "先找相对面排除，再用箭头法确定相邻面方向；本题先抓「箭头法」。"
+          }
+        ],
+        [
+          {
+            "text": "【定位】",
             "style": "strong"
           },
           {
             "text": "展开图中“圆+横线”的面只出现一次，且圆的位置唯一，适合做箭头参照。"
+          }
+        ],
+        [
+          {
+            "text": "【先看选项】",
+            "style": "strong"
+          },
+          {
+            "text": "先看选项："
+          },
+          {
+            "text": "C ",
+            "style": "highlight-green"
+          },
+          {
+            "text": "项「圆与横线同面，三角面的相邻朝向一致」；"
+          },
+          {
+            "text": "A、B、D 与之不同，先标记差异。"
+          }
+        ],
+        [
+          {
+            "text": "【选项对照】",
+            "style": "strong"
+          },
+          {
+            "text": "C 项三个可见面的相邻顺序和箭头方向与展开图一致；A、B、D 出现三角朝向或圆面位置错误。"
           }
         ],
         [
@@ -605,16 +822,34 @@
         ],
         [
           {
-            "text": "【对照选项】",
+            "text": "【排除】",
             "style": "strong"
           },
           {
-            "text": "C 项三个可见面的相邻顺序和箭头方向与展开图一致；A、B、D 出现三角朝向或圆面位置错误。"
+            "text": "逐项排除："
+          },
+          {
+            "text": "A「缺少圆面，正面斜线方向也与展开图不符」"
+          },
+          {
+            "text": "；"
+          },
+          {
+            "text": "B「圆画在横线下方，与展开图的上下位置相反」"
+          },
+          {
+            "text": "；"
+          },
+          {
+            "text": "D「圆面被画到顶面，与横线面分离，位置不符」"
+          },
+          {
+            "text": "。"
           }
         ],
         [
           {
-            "text": "【提示】",
+            "text": "【本题方法】",
             "style": "strong"
           },
           {
@@ -637,7 +872,10 @@
             "text": "。"
           }
         ]
-      ]
+      ],
+      "answerVerified": true,
+      "answerSource": "answer-key",
+      "answerNote": "讲义参考答案 印104–105"
     },
     {
       "id": "tuxing-c6-p1-q05",
@@ -650,9 +888,6 @@
       "questionId": 5,
       "stem": "左边给定的是纸盒的外表面展开图，右边哪一项能由它折叠而成？",
       "answer": "C",
-      "answerVerified": true,
-      "answerSource": "answer-key",
-      "answerNote": "讲义参考答案 印104–105：第七节 空间类 六面体",
       "showAnalysisToggle": true,
       "defaultShowAnalysis": false,
       "stemMedia": {
@@ -697,11 +932,48 @@
       "analysis": [
         [
           {
-            "text": "【识别入口】",
+            "text": "【学习重点】",
+            "style": "strong"
+          },
+          {
+            "text": "先找相对面排除，再用箭头法确定相邻面方向；本题先抓「箭头法」。"
+          }
+        ],
+        [
+          {
+            "text": "【定位】",
             "style": "strong"
           },
           {
             "text": "展开图由字母 E、F、T、Y、L、V 组成，字母本身带方向，适合用箭头法。"
+          }
+        ],
+        [
+          {
+            "text": "【先看选项】",
+            "style": "strong"
+          },
+          {
+            "text": "先看选项："
+          },
+          {
+            "text": "C ",
+            "style": "highlight-green"
+          },
+          {
+            "text": "项「E、L、V 的相邻顺序与字母朝向一致」；"
+          },
+          {
+            "text": "A、B、D 与之不同，先标记差异。"
+          }
+        ],
+        [
+          {
+            "text": "【选项对照】",
+            "style": "strong"
+          },
+          {
+            "text": "C 项的 E、L、T 三个面相邻关系与字母方向一致；A、B、D 都有字母倒置或相邻面错位。"
           }
         ],
         [
@@ -715,16 +987,34 @@
         ],
         [
           {
-            "text": "【对照选项】",
+            "text": "【排除】",
             "style": "strong"
           },
           {
-            "text": "C 项的 E、L、T 三个面相邻关系与字母方向一致；A、B、D 都有字母倒置或相邻面错位。"
+            "text": "逐项排除："
+          },
+          {
+            "text": "A「E 与 T 互为相对面，不能在同一视图中同现」"
+          },
+          {
+            "text": "；"
+          },
+          {
+            "text": "B「E 面出现两次，展开图中只有一个 E 面」"
+          },
+          {
+            "text": "；"
+          },
+          {
+            "text": "D「T 的横竖方向翻转，与 F 面的相邻朝向不符」"
+          },
+          {
+            "text": "。"
           }
         ],
         [
           {
-            "text": "【提示】",
+            "text": "【本题方法】",
             "style": "strong"
           },
           {
@@ -747,6 +1037,164 @@
             "text": "。"
           }
         ]
+      ],
+      "answerVerified": true,
+      "answerSource": "answer-key",
+      "answerNote": "讲义参考答案 印104–105"
+    },
+    {
+      "id": "tuxing-c6-p1-mindmap",
+      "type": "mind-map",
+      "title": "本页方法脑图",
+      "rootTitle": "六面体：相对面与箭头法",
+      "rootSubtitle": [
+        {
+          "text": "先排同框，再核方向"
+        }
+      ],
+      "rootTone": "orange",
+      "branches": [
+        {
+          "id": "c6p1-opposite",
+          "title": "相对面",
+          "tone": "blue",
+          "children": [
+            {
+              "title": "间隔一个面",
+              "subtitle": [
+                {
+                  "text": "展开图中隔一面即相对"
+                }
+              ]
+            },
+            {
+              "title": "不能同框",
+              "subtitle": [
+                {
+                  "text": "相对面不能同时出现在相邻三面"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "c6p1-arrow",
+          "title": "箭头法",
+          "tone": "cyan",
+          "children": [
+            {
+              "title": "找唯一方向",
+              "subtitle": [
+                {
+                  "text": "选有方向感的图案作箭头"
+                }
+              ]
+            },
+            {
+              "title": "定左右",
+              "subtitle": [
+                {
+                  "text": "沿箭头看其余面在左/右"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "c6p1-edge",
+          "title": "公共边",
+          "tone": "purple",
+          "children": [
+            {
+              "title": "相邻面共有",
+              "subtitle": [
+                {
+                  "text": "两个面唯一的公共边"
+                }
+              ]
+            },
+            {
+              "title": "方向一致",
+              "subtitle": [
+                {
+                  "text": "折起后图案朝向要接上"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "c6p1-model",
+          "title": "高频模型",
+          "tone": "green",
+          "children": [
+            {
+              "title": "两个六面体",
+              "subtitle": [
+                {
+                  "text": "先比差异面"
+                }
+              ]
+            },
+            {
+              "title": "空白面",
+              "subtitle": [
+                {
+                  "text": "空白面数量与相邻关系"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "footerFlow": {
+        "title": "做题顺序",
+        "steps": [
+          {
+            "title": "相对面排除",
+            "tone": "blue"
+          },
+          {
+            "title": "箭头法定向",
+            "tone": "cyan"
+          },
+          {
+            "title": "公共边复核",
+            "tone": "orange"
+          }
+        ]
+      }
+    },
+    {
+      "id": "tuxing-c6-p1-checklist",
+      "type": "checklist",
+      "title": "六面体检查清单",
+      "variant": "warning",
+      "items": [
+        {
+          "checked": true,
+          "content": [
+            {
+              "text": "先找相对面：展开图隔一个面的两个面不能同框。"
+            }
+          ]
+        },
+        {
+          "checked": true,
+          "content": [
+            {
+              "text": "箭头法先找唯一方向，再沿箭头判断左右。"
+            }
+          ]
+        },
+        {
+          "checked": true,
+          "content": [
+            {
+              "text": "相对面排不干净时，用公共边方向复核。"
+            }
+          ]
+        }
       ]
     },
     {

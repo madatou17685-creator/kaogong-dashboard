@@ -2,230 +2,162 @@
   "id": "tuxing-c2-p3",
   "nodeId": "tuxing-tuxing-c2-p3",
   "title": "2.3 加减拔高：横纵、旋转与相同区域",
-  "subtitle": "第二讲 · 2.3 加减拔高（讲义印20–23；笔记P14–16）",
   "accessLevel": "free",
   "accessible": true,
+  "subtitle": "横向不行看纵向；一部分拆成两部分；图几动看图三。",
   "intro": [
-    [
-      {
-        "text": "横向走不通就转纵向；再看“谁在动”，最后把线条和颜色拆成两种规律分别算。"
-      }
-    ]
+    {
+      "text": "基础题能做后，难题会把方向、拆分和运动叠进来。本页按讲解顺序处理例4到例8。"
+    }
   ],
   "sectionNav": {
-    "title": "本页导航",
+    "title": "本节导航",
     "items": [
       {
-        "id": "tuxing-c2-p3-nav-1",
-        "label": "纵向",
-        "targetBlockId": "tuxing-c2-p3-b2"
+        "id": "tuxingtuili2027-c2-p3-nav-1",
+        "label": "横纵切换",
+        "targetBlockId": "tuxing-c2-p3-b0-direction-switch"
       },
       {
-        "id": "tuxing-c2-p3-nav-2",
-        "label": "谁动判定",
-        "targetBlockId": "tuxing-c2-p3-b3"
+        "id": "tuxingtuili2027-c2-p3-nav-2",
+        "label": "拆分思维",
+        "targetBlockId": "tuxing-c2-p3-b1-split-thinking"
       },
       {
-        "id": "tuxing-c2-p3-nav-3",
-        "label": "拆分",
-        "targetBlockId": "tuxing-c2-p3-b4"
+        "id": "tuxingtuili2027-c2-p3-nav-3",
+        "label": "图几动",
+        "targetBlockId": "tuxing-c2-p3-b3-motion-rules"
       },
       {
-        "id": "tuxing-c2-p3-nav-4",
-        "label": "例 4–8",
-        "targetBlockId": "tuxing-c2-p3-q01"
+        "id": "tuxingtuili2027-c2-p3-nav-4",
+        "label": "动的例题",
+        "targetBlockId": "tuxing-c2-p3-q03"
       },
       {
-        "id": "tuxing-c2-p3-nav-5",
-        "label": "本页总结",
-        "targetBlockId": "tuxing-c2-p3-b10"
+        "id": "tuxingtuili2027-c2-p3-nav-recap",
+        "label": "加减同异串讲",
+        "targetBlockId": "tuxing-c2-p3-recap"
       }
     ]
   },
   "blocks": [
     {
-      "id": "tuxing-c2-p3-b1",
-      "type": "section-heading",
-      "title": "一、横向不行，先看纵向",
-      "subtitle": "九宫格难题的常见方向"
-    },
-    {
-      "id": "tuxing-c2-p3-b2",
-      "type": "key-point",
-      "title": "纵向规律",
-      "revealVariant": "list",
-      "points": [
-        {
-          "content": [
-            [
-              "信号：",
-              "strong"
-            ],
-            "横向三幅找不到统一运算，纵向三幅反而能对上。"
-          ]
-        },
-        {
-          "content": [
-            [
-              "做法：",
-              "strong"
-            ],
-            "把每一列单独拿出来，按“图1、图2 → 图3”的运算逐列验证。"
-          ]
-        },
-        {
-          "content": [
-            [
-              "提醒：",
-              "strong"
-            ],
-            "纵向常考难题；先横后纵，不要只横看。"
-          ]
-        }
-      ]
-    },
-    {
-      "id": "tuxing-c2-p3-b3",
-      "type": "key-point",
-      "title": "谁动判定：图1和图2跟图3对比",
-      "revealVariant": "list",
-      "points": [
-        {
-          "content": [
-            [
-              "两个相同：",
-              "strong"
-            ],
-            "图3不动。"
-          ]
-        },
-        {
-          "content": [
-            [
-              "两个不同：",
-              "strong"
-            ],
-            "图3动。"
-          ]
-        },
-        {
-          "content": [
-            [
-              "1、3 相同：",
-              "strong"
-            ],
-            "图2动。"
-          ]
-        },
-        {
-          "content": [
-            [
-              "2、3 相同：",
-              "strong"
-            ],
-            "图1动。"
-          ]
-        },
-        {
-          "content": [
-            [
-              "口诀：",
-              "strong"
-            ],
-            "先找“哪两幅一样”，剩下的那一幅就是动的。"
-          ]
-        }
-      ]
-    },
-    {
-      "id": "tuxing-c2-p3-b4",
-      "type": "key-point",
-      "title": "拆分：两种规律分开算",
-      "revealVariant": "list",
-      "points": [
-        {
-          "content": [
-            [
-              "线条：",
-              "strong"
-            ],
-            "按求同/求异/加减处理。"
-          ]
-        },
-        {
-          "content": [
-            [
-              "点/颜色：",
-              "strong"
-            ],
-            "按相加/求异/黑白运算处理。"
-          ]
-        },
-        {
-          "content": [
-            [
-              "做法：",
-              "strong"
-            ],
-            "先分别算两类元素，再把结果合到同一幅图。"
-          ]
-        }
-      ]
-    },
-    {
-      "id": "tuxing-c2-p3-b5",
-      "type": "table",
-      "title": "谁动判定表",
-      "columns": [
-        "对比结果",
-        "谁动",
-        "图3怎么来"
-      ],
-      "rows": [
+      "id": "tuxing-c2-p3-b0-direction-switch",
+      "type": "compare",
+      "title": "破解出题者“小心思”",
+      "intro": [
         [
-          "图1、图2都和图3相同",
-          "图3不动",
-          "图3 = 图1 = 图2"
+          {
+            "text": "出题者“加密”：",
+            "style": "strong"
+          },
+          {
+            "text": "同一求异规律，从常见的横向改成纵向。"
+          }
         ],
         [
-          "图1、图2都和图3不同",
-          "图3动",
-          "图3 = 图1/图2 运算结果"
-        ],
-        [
-          "图1、图3相同",
-          "图2动",
-          "图3 = 图1"
-        ],
-        [
-          "图2、图3相同",
-          "图1动",
-          "图3 = 图2"
+          {
+            "text": "解题“解密”：",
+            "style": "strong"
+          },
+          {
+            "text": "9宫格要注意方向变化：横向不行，考虑纵向。",
+            "style": "concept-orange"
+          }
         ]
-      ]
+      ],
+      "leftTitle": "横向求异",
+      "rightTitle": "纵向求异",
+      "leftMedia": {
+        "src": "assets/76a1a5eef58fac1031e311fa4976d268674966e18adfff6f58c2ae12ce1b3e95.png",
+        "alt": "横向求异九宫格示例",
+        "maxWidth": "15rem"
+      },
+      "rightMedia": {
+        "src": "assets/30cc0f7f901639982b264b5c5b2bcc9d6028cc8bda8d7867a09169218e2fe893.png",
+        "alt": "纵向求异九宫格示例",
+        "maxWidth": "15rem"
+      },
+      "leftPoints": [
+        [
+          {
+            "text": "常规先按行观察图1、图2到图3的求异关系。"
+          }
+        ]
+      ],
+      "rightPoints": [
+        [
+          {
+            "text": "横向检验不成立时，马上改为逐列验证。"
+          }
+        ]
+      ],
+      "followUp": {
+        "title": "外框为什么会提示或迷惑？",
+        "points": [
+          [
+            {
+              "text": "外框提示：",
+              "style": "strong"
+            },
+            {
+              "text": "重复外框可能主动提醒方向变化，可以从横向转为纵向观察。"
+            }
+          ],
+          [
+            {
+              "text": "外框迷惑：",
+              "style": "strong"
+            },
+            {
+              "text": "外框也可能让横向求异看起来似乎成立，不能只凭第一眼硬套。"
+            }
+          ],
+          [
+            {
+              "text": "稳定检验：",
+              "style": "strong"
+            },
+            {
+              "text": "必须用第二排验证；"
+            },
+            {
+              "text": "横向不成立，就改看纵向",
+              "style": "underline-wavy"
+            },
+            {
+              "text": "。"
+            }
+          ]
+        ]
+      }
     },
     {
       "id": "tuxing-c2-p3-q01",
       "type": "example-reveal",
+      "title": "例4 纵向规律 · 讲义印21/笔记P14",
       "source": "【2024联考】",
       "sourceBadgeVariant": "heading",
-      "title": "例4 纵向规律 · 讲义印21/笔记P14",
       "isRealQuestion": true,
       "wrongNotebookEligible": false,
       "questionId": 4,
-      "stem": "从所给的四个选项中，选择最合适的一个填入问号处，使之呈现一定的规律性。",
+      "stem": [
+        {
+          "text": "从所给四个选项中，选择最合适的一个填入问号处，使之呈现一定的规律性。"
+        }
+      ],
       "stemMedia": {
-        "src": "assets/384387d16704a48f8b0c22d10347c93c9d2e11ba083d67a1ee45b6a7ccbc017a.png",
-        "alt": "例4 纵向规律 · 讲义印21/笔记P14 题干图",
-        "maxWidth": "44rem"
+        "src": "assets/f70b72e5b9c093101042930a1fb83288dd37167de3e0b87d301f178f51358f13.png",
+        "alt": "例4题干图（不含选项）",
+        "maxWidth": "20rem"
       },
       "options": [
         {
           "key": "A",
           "text": [],
           "media": {
-            "src": "assets/4bd9e4c960c074e8d51ea02329c5b9bee98cd8348f80e01a9bbaf12d31669088.png",
-            "alt": "例4 纵向规律 · 讲义印21/笔记P14 选项 A",
+            "src": "assets/ba4e5f4583bbe3b3495f7e694691f73cef88d7fdbb16ec7696d597b275c48b62.png",
+            "alt": "例4选项A图形",
             "maxWidth": "8.5rem"
           }
         },
@@ -233,8 +165,8 @@
           "key": "B",
           "text": [],
           "media": {
-            "src": "assets/8805d4a81bc078c75e654acfee6894e3408bc82eb7b9dcc0928b428458ebad2e.png",
-            "alt": "例4 纵向规律 · 讲义印21/笔记P14 选项 B",
+            "src": "assets/06d4f5edefa1eb99a4e4c77944d798c842723675cff226da4d8048c6d37847fa.png",
+            "alt": "例4选项B图形",
             "maxWidth": "8.5rem"
           }
         },
@@ -242,8 +174,8 @@
           "key": "C",
           "text": [],
           "media": {
-            "src": "assets/54b0fc4964beaab723f499c30a0331e4f717ef17e3ccee72996957d3ec67a01b.png",
-            "alt": "例4 纵向规律 · 讲义印21/笔记P14 选项 C",
+            "src": "assets/2560c2ffe16e0916bdaa7e093b3e9268ee87c1d9d11ec8cd06271001e0c7fa22.png",
+            "alt": "例4选项C图形",
             "maxWidth": "8.5rem"
           }
         },
@@ -251,8 +183,8 @@
           "key": "D",
           "text": [],
           "media": {
-            "src": "assets/8dc47dd125251a038f4dc44d139341b98153193648c76ba76239f03a61996c7a.png",
-            "alt": "例4 纵向规律 · 讲义印21/笔记P14 选项 D",
+            "src": "assets/23b8ed50a0fe58869b6225723e1c382f5711f1934b772f8dd08230549c6f61a1.png",
+            "alt": "例4选项D图形",
             "maxWidth": "8.5rem"
           }
         }
@@ -261,38 +193,56 @@
       "analysis": [
         [
           {
-            "text": "【识别入口】",
+            "text": "【学习重点】",
             "style": "strong"
           },
           {
-            "text": "九宫格，横向三幅找不到统一规律，改看纵向。"
+            "text": "本题重点是识别加减同异，并在横向走不通时改看纵向。"
           }
         ],
         [
           {
-            "text": "【规律】",
+            "text": "【定位】",
             "style": "strong"
           },
           {
-            "text": "每一列图3 = 图2去掉与图1相同的线条（求异），外框叠加：圆+方。"
+            "text": "圆、横线、十字等大量相同位置线条出现",
+            "style": "underline-wavy"
+          },
+          {
+            "text": "，定位"
+          },
+          {
+            "text": "加减同异",
+            "style": "concept-amber"
+          },
+          {
+            "text": "。"
           }
         ],
         [
           {
-            "text": "【推演】",
+            "text": "【先试横向】",
             "style": "strong"
           },
           {
-            "text": "第一列图2的十字与图1的十字相同，删去后只剩菱形；第三列图1只有竖线，图2是十字+两条斜线，删去竖线后应剩横线+两条斜线。"
+            "text": "横向看似能求异，但第二排一验证就会发现十字被保留，不能稳定成立。横向出不了答案时，不要硬套。"
           }
         ],
         [
           {
-            "text": "【对照选项】",
+            "text": "【改看纵向】",
             "style": "strong"
           },
           {
-            "text": "A 是方框+圆+横线+两条斜线；B、C、D 的线条组合都不对。"
+            "text": "纵向中，相同的十字被删掉，不同的圆、菱形、正方形外框保留，属于"
+          },
+          {
+            "text": "纵向求异",
+            "style": "concept-purple"
+          },
+          {
+            "text": "。"
           }
         ],
         [
@@ -301,45 +251,216 @@
             "style": "strong"
           },
           {
-            "text": "选 "
+            "text": "第三列同样纵向求异，保留横线、两条斜线、圆形外框和正方形外框，选 A。"
+          }
+        ]
+      ],
+      "showAnalysisToggle": true,
+      "defaultShowAnalysis": false,
+      "analysisSupplements": [
+        {
+          "id": "tuxing-c2-p3-q01-s1",
+          "insertAfterLine": 0,
+          "layout": "float-right",
+          "embeddedMedia": {
+            "src": "assets/8e60df998ec9f077e6e69d1a97dad3f470925d1a05eced8c86c7ea17a797633d.png",
+            "alt": "例4过程图：改看纵向并逐列求异",
+            "maxWidth": "20rem"
+          }
+        }
+      ],
+      "answerVerified": true,
+      "answerSource": "shanganla",
+      "answerNote": "上岸啦图推命题思维（2027）· tuxingtuili2027-c2-p3 · 页面答案 A"
+    },
+    {
+      "id": "tuxing-c2-p3-b1-split-thinking",
+      "type": "compare",
+      "title": "破解出题者“小心思”：拆分思维",
+      "intro": [
+        [
+          {
+            "text": "先看作图方式：图形从连成一部分变为明显的两部分，就是出题者给出的拆分信号。"
+          }
+        ]
+      ],
+      "leftTitle": "一部分｜整体看",
+      "rightTitle": "两部分｜拆开看",
+      "leftMedia": {
+        "src": "assets/dee7eee95f922adbfc11bc2ecffde0282450ba63b9dba7e6395e4cc74806a028.png",
+        "alt": "纯直线且连成一部分的原图",
+        "maxWidth": "20rem"
+      },
+      "rightMedia": {
+        "src": "assets/81ba6ea37aa5c93d88379a3e7dcbf68206f559422aeca8d2dda4f3eedab01076.png",
+        "alt": "曲线和直线被分成两部分的标记图",
+        "maxWidth": "20rem"
+      },
+      "leftPoints": [
+        [
+          {
+            "text": "作图信号：",
+            "style": "strong"
           },
           {
-            "text": "A",
-            "style": "highlight-green"
+            "text": "纯直线",
+            "style": "concept-cyan"
+          },
+          {
+            "text": "，整个图形连在一起，表现为一部分。"
+          }
+        ],
+        [
+          {
+            "text": "判断：",
+            "style": "strong"
+          },
+          {
+            "text": "先把整个图形作为一个整体，检验同一个规律。"
+          }
+        ]
+      ],
+      "rightPoints": [
+        [
+          {
+            "text": "作图信号：",
+            "style": "strong"
+          },
+          {
+            "text": "曲线",
+            "style": "concept-purple"
+          },
+          {
+            "text": "+"
+          },
+          {
+            "text": "直线",
+            "style": "concept-cyan"
+          },
+          {
+            "text": "，被刻意分成右上和左下两部分。"
+          }
+        ],
+        [
+          {
+            "text": "解密：",
+            "style": "strong"
+          },
+          {
+            "text": "拆分思维",
+            "style": "concept-teal"
+          },
+          {
+            "text": "。"
+          },
+          {
+            "text": "2 个部分可以走 2 个规律",
+            "style": "underline-wavy"
+          },
+          {
+            "text": "："
+          },
+          {
+            "text": "右上求异",
+            "style": "concept-purple"
+          },
+          {
+            "text": "，"
+          },
+          {
+            "text": "左下求同",
+            "style": "concept-cyan"
           },
           {
             "text": "。"
           }
         ]
       ],
-      "answerVerified": true,
-      "answerSource": "answer-key",
-      "answerNote": "讲义参考答案 印104–105：第二节 样式规律 加减同异",
-      "showAnalysisToggle": true,
-      "defaultShowAnalysis": false
+      "followUp": {
+        "title": "再拆一层：按图形对象拆分",
+        "points": [
+          [
+            {
+              "text": "拆分对象：",
+              "style": "strong"
+            },
+            {
+              "text": "除了按空间位置拆成两部分，还可以按图形对象拆成"
+            },
+            {
+              "text": "曲线",
+              "style": "concept-purple"
+            },
+            {
+              "text": "和"
+            },
+            {
+              "text": "直线",
+              "style": "concept-cyan"
+            },
+            {
+              "text": "。"
+            }
+          ],
+          [
+            {
+              "text": "运算：",
+              "style": "strong"
+            },
+            {
+              "text": "曲线求异、直线求同",
+              "style": "underline-wavy"
+            },
+            {
+              "text": "，分别运算后再合并。"
+            }
+          ],
+          [
+            {
+              "text": "结果：",
+              "style": "strong"
+            },
+            {
+              "text": "4 条共同直线全部保留",
+              "style": "underline-wavy"
+            },
+            {
+              "text": "，曲线的相同部分删除，最终只剩 4 条直线。"
+            }
+          ]
+        ],
+        "media": {
+          "src": "assets/8be46aca6d060d33361351745cd23d8d208a9aa5cc7293ab7796d78326cc2e42.png",
+          "alt": "曲线求异、直线求同后保留四条直线的结果图",
+          "maxWidth": "20rem"
+        }
+      }
     },
     {
       "id": "tuxing-c2-p3-q02",
       "type": "example-reveal",
-      "source": "【2026上海】",
+      "title": "例5 拆分思维-2种规律 · 讲义印22/笔记P15",
       "sourceBadgeVariant": "heading",
-      "title": "例5 拆分思维：两种规律 · 讲义印22/笔记P15",
       "isRealQuestion": true,
       "wrongNotebookEligible": false,
       "questionId": 5,
-      "stem": "从所给的四个选项中，选择最合适的一个填入问号处，使之呈现一定的规律性。",
+      "stem": [
+        {
+          "text": "下列选项中，符合所给图形变化规律的是。"
+        }
+      ],
       "stemMedia": {
-        "src": "assets/066910fd2f36a22e7db522563471e41e6e53114de3f1ce53799cdedfc183b9a4.png",
-        "alt": "例5 拆分思维：两种规律 · 讲义印22/笔记P15 题干图",
-        "maxWidth": "44rem"
+        "src": "assets/0d8a2a86ef626566097d4648102165bd38630072f23ba7956bd1bddc23785425.png",
+        "alt": "例5题干图（不含选项）",
+        "maxWidth": "20rem"
       },
       "options": [
         {
           "key": "A",
           "text": [],
           "media": {
-            "src": "assets/fee03971e6fdbd1dc197c4ab7ad90298853cf95ad3152744df7cc059e93d5b63.png",
-            "alt": "例5 拆分思维：两种规律 · 讲义印22/笔记P15 选项 A",
+            "src": "assets/c5470392f65f56e1b6fbaf4924fdc86a13289907ad2c30309830365873e6de8a.png",
+            "alt": "例5选项A图形",
             "maxWidth": "8.5rem"
           }
         },
@@ -347,8 +468,8 @@
           "key": "B",
           "text": [],
           "media": {
-            "src": "assets/7c3ffb6d26714a16cfa875fa199192bd1c24cf6d2fa0bedd206d88d4c1ac6d67.png",
-            "alt": "例5 拆分思维：两种规律 · 讲义印22/笔记P15 选项 B",
+            "src": "assets/d8dfaa71407768ffe33cda09eefb742985ea64883ab3b5da50a9d2e782e38042.png",
+            "alt": "例5选项B图形",
             "maxWidth": "8.5rem"
           }
         },
@@ -356,8 +477,8 @@
           "key": "C",
           "text": [],
           "media": {
-            "src": "assets/371659919f8490ef76baf48ad28b9d97429c401b63dbe7b0e022e7bbd058ac67.png",
-            "alt": "例5 拆分思维：两种规律 · 讲义印22/笔记P15 选项 C",
+            "src": "assets/279c9cb70c210b6779f638c7b0ef74d0af9919a5a83a08a8216ac0fabf5ec7f0.png",
+            "alt": "例5选项C图形",
             "maxWidth": "8.5rem"
           }
         },
@@ -365,8 +486,8 @@
           "key": "D",
           "text": [],
           "media": {
-            "src": "assets/1ed3b3c0154a4ed637493b2e16fccc196bdf40001232925504534599e3a070fa.png",
-            "alt": "例5 拆分思维：两种规律 · 讲义印22/笔记P15 选项 D",
+            "src": "assets/0c71752d2a7e07f25fa85649113182286efd387f335c6206d0f6662609b92323.png",
+            "alt": "例5选项D图形",
             "maxWidth": "8.5rem"
           }
         }
@@ -375,38 +496,85 @@
       "analysis": [
         [
           {
-            "text": "【识别入口】",
+            "text": "【学习重点】",
             "style": "strong"
           },
           {
-            "text": "九宫格，每幅有“线条”和“小圆点”两类元素，必须拆开算。"
+            "text": "本题重点是识别加减同异，并判断内部是不是要拆成两种规律。"
           }
         ],
         [
           {
-            "text": "【规律】",
+            "text": "【定位】",
             "style": "strong"
           },
           {
-            "text": "线条求同：只留图1、图2相同位置的线；圆点求异：删掉相同位置的点，只留不同的点。"
+            "text": "题干出现"
+          },
+          {
+            "text": "大量相同位置的线条和小圆",
+            "style": "underline-wavy"
+          },
+          {
+            "text": "，先定位"
+          },
+          {
+            "text": "加减同异",
+            "style": "concept-amber"
+          },
+          {
+            "text": "。"
           }
         ],
         [
           {
-            "text": "【推演】",
+            "text": "【先看线条】",
             "style": "strong"
           },
           {
-            "text": "第一行共同线是上方竖线，共同点是左上点，图3应保留竖线并删去左上点；第二行共同线是下方竖线，共同点是左上、右下；第三行两幅线条没有共同部分、四个点位置完全相同，所以图3既无线也无点。"
+            "text": "线条部分在第三幅图中保留相同内容，属于"
+          },
+          {
+            "text": "线条求同",
+            "style": "concept-cyan"
+          },
+          {
+            "text": "。"
           }
         ],
         [
           {
-            "text": "【对照选项】",
+            "text": "【再看小球】",
             "style": "strong"
           },
           {
-            "text": "D 只剩外圆；A、B、C 都多留了线或点。"
+            "text": "小球不能继续求同，否则没有答案；小球要按"
+          },
+          {
+            "text": "小球求异",
+            "style": "concept-purple"
+          },
+          {
+            "text": "处理。"
+          }
+        ],
+        [
+          {
+            "text": "【考场提醒】",
+            "style": "strong"
+          },
+          {
+            "text": "外框大圆每幅都有，可以先放下"
+          },
+          {
+            "text": "；真正决定答案的是内部线条和小球"
+          },
+          {
+            "text": "两套规律",
+            "style": "underline-wavy"
+          },
+          {
+            "text": "。"
           }
         ],
         [
@@ -415,20 +583,10 @@
             "style": "strong"
           },
           {
-            "text": "选 "
-          },
-          {
-            "text": "D",
-            "style": "highlight-green"
-          },
-          {
-            "text": "。"
+            "text": "第三排线条求同后无共同线，小球求异后四个小球都抵消，选 D。"
           }
         ]
       ],
-      "answerVerified": true,
-      "answerSource": "answer-key",
-      "answerNote": "讲义参考答案 印104–105：第二节 样式规律 加减同异",
       "showAnalysisToggle": true,
       "defaultShowAnalysis": false,
       "analysisSupplements": [
@@ -437,35 +595,516 @@
           "insertAfterLine": 0,
           "layout": "float-right",
           "embeddedMedia": {
-            "src": "assets/724db23b21615d10c89e6502687b9d70e64bf584f98f5de70012ed9e61a932d9.png",
-            "alt": "例5 拆分思维：两种规律 · 讲义印22/笔记P15 解析图",
-            "maxWidth": "30rem"
+            "src": "assets/d388d463a6b0f6ef1db86de8a94bcf7359a3884bec46d77f7e5a77ee323d28db.png",
+            "alt": "例5过程图：线条求同、小球求异",
+            "maxWidth": "20rem"
           }
+        }
+      ],
+      "source": "【2026上海】",
+      "answerVerified": true,
+      "answerSource": "shanganla",
+      "answerNote": "上岸啦图推命题思维（2027）· tuxingtuili2027-c2-p3 · 页面答案 D"
+    },
+    {
+      "id": "tuxing-c2-p3-b2",
+      "type": "key-point",
+      "title": "加减拔高的三种“小心思”与考情",
+      "titleVariant": "section",
+      "revealVariant": "subtle",
+      "showBullet": true,
+      "points": [
+        {
+          "content": [
+            {
+              "text": "① "
+            },
+            {
+              "text": "纵向",
+              "style": "concept-orange"
+            },
+            {
+              "text": "：九宫格横向不行，就改看纵向；"
+            },
+            {
+              "text": "广东、联考",
+              "style": "strong"
+            },
+            {
+              "text": "考得较多。"
+            }
+          ]
+        },
+        {
+          "content": [
+            {
+              "text": "② "
+            },
+            {
+              "text": "拆分思维",
+              "style": "concept-purple"
+            },
+            {
+              "text": "：图案被刻意做成两部分，或内部出现线条、小球两类对象，就可能一部分走一个规律；"
+            },
+            {
+              "text": "上海",
+              "style": "strong"
+            },
+            {
+              "text": "考得较多，其他省份相对少。"
+            }
+          ]
+        },
+        {
+          "content": [
+            {
+              "text": "③ "
+            },
+            {
+              "text": "图几动",
+              "style": "concept-teal"
+            },
+            {
+              "text": "：通过图3反推它和前两图的关系，是当前"
+            },
+            {
+              "text": "难题主流方向",
+              "style": "underline-wavy"
+            },
+            {
+              "text": "；四川、浙江、北京、山东等都会考，江苏很早就开始考，其他省份也要掌握。"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tuxing-c2-p3-b3-motion-rules",
+      "type": "key-point",
+      "title": "图几动：比较对应局部，判断谁需要旋转",
+      "titleVariant": "section",
+      "revealVariant": "subtle",
+      "showBullet": false,
+      "points": [],
+      "sectionsLayout": "grid-2",
+      "sections": [
+        {
+          "layout": "media-top",
+          "columnSpan": "full",
+          "tone": "warning",
+          "embeddedMedia": {
+            "src": "assets/1be542109bb90b41f2b864ecec1ea363cf6e9f40f8cae0873df5812b26e25448.png",
+            "alt": "图几动四种判断关系脑图",
+            "maxWidth": "52rem"
+          },
+          "points": [
+            {
+              "label": "① 先找对应局部",
+              "labelTone": "warning",
+              "labelAlign": "left",
+              "contentAlign": "left",
+              "content": [
+                {
+                  "text": "图3是运算结果。"
+                },
+                {
+                  "text": "不是比较三幅图整体是否一样",
+                  "style": "underline-wavy"
+                },
+                {
+                  "text": "，而要分别从图1、图2中找到能够与图3对应的局部，再比较这些局部的位置和朝向；"
+                },
+                {
+                  "text": "位置和朝向都一致才算对齐",
+                  "style": "strong"
+                },
+                {
+                  "text": "。"
+                }
+              ]
+            },
+            {
+              "label": "② 再判断谁旋转",
+              "labelTone": "info",
+              "labelAlign": "left",
+              "contentAlign": "left",
+              "content": [
+                {
+                  "text": "两个对应局部都对齐："
+                },
+                {
+                  "text": "无需旋转",
+                  "style": "strong"
+                },
+                {
+                  "text": "；两个都没对齐："
+                },
+                {
+                  "text": "旋转图3",
+                  "style": "strong"
+                },
+                {
+                  "text": "；只对齐一个：已经对齐的那一幅保持不动，"
+                },
+                {
+                  "text": "旋转另一幅",
+                  "style": "strong"
+                }
+              ]
+            },
+            {
+              "label": "③ 最后完成运算",
+              "labelTone": "success",
+              "labelAlign": "left",
+              "contentAlign": "left",
+              "content": [
+                {
+                  "text": "优先选择"
+                },
+                {
+                  "text": "最小旋转角度",
+                  "style": "underline-wavy"
+                },
+                {
+                  "text": "，不先考虑翻转；位置对齐后，再根据题目确定"
+                },
+                {
+                  "text": "求同还是求异",
+                  "style": "strong"
+                },
+                {
+                  "text": "，完成运算。"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "layout": "media-top",
+          "tone": "success",
+          "embeddedMedia": {
+            "src": "assets/e7fed6086cfaaafff84c0a7f1a35b7c5f7058e92f96964b4f25ba78c2e11138c.png",
+            "alt": "三角形和L形对应轮廓均已对齐的原图示例",
+            "maxWidth": "22rem"
+          },
+          "points": [
+            {
+              "label": "① 三角形、L形都已对齐｜无需旋转",
+              "labelTone": "success",
+              "labelAlign": "center",
+              "contentAlign": "left",
+              "content": [
+                {
+                  "text": "先比三角形："
+                },
+                {
+                  "text": "图1的三角形",
+                  "style": "concept-purple"
+                },
+                {
+                  "text": "与图3中的三角形轮廓对齐；再比L形："
+                },
+                {
+                  "text": "图2的L形",
+                  "style": "concept-teal"
+                },
+                {
+                  "text": "与图3中的L形轮廓也对齐。"
+                }
+              ]
+            },
+            {
+              "contentAlign": "left",
+              "content": [
+                {
+                  "text": "两处都已对齐，所以"
+                },
+                {
+                  "text": "不需要旋转",
+                  "style": "underline-wavy"
+                },
+                {
+                  "text": "，直接进行求异。"
+                },
+                {
+                  "text": "求异结果中，"
+                },
+                {
+                  "text": "相同部分变白",
+                  "style": "strong"
+                },
+                {
+                  "text": "，"
+                },
+                {
+                  "text": "不同部分变黑",
+                  "style": "strong"
+                },
+                {
+                  "text": "。"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "layout": "media-top",
+          "tone": "danger",
+          "embeddedMedia": {
+            "src": "assets/4be9848ae65298593441b709e4bd99682b5b25fd7d7cd484b7a55f821626b87d.png",
+            "alt": "三角形和L形对应轮廓均未对齐、需要旋转图3的原图示例",
+            "maxWidth": "22rem"
+          },
+          "points": [
+            {
+              "label": "② 两个轮廓都未对齐｜旋转图3",
+              "labelTone": "danger",
+              "labelAlign": "center",
+              "contentAlign": "left",
+              "content": [
+                {
+                  "text": "图1的三角形",
+                  "style": "concept-purple"
+                },
+                {
+                  "text": "、"
+                },
+                {
+                  "text": "图2的L形",
+                  "style": "concept-teal"
+                },
+                {
+                  "text": "都无法与图3中的对应轮廓对齐。"
+                }
+              ]
+            },
+            {
+              "contentAlign": "left",
+              "content": [
+                {
+                  "text": "这说明需要调整的是"
+                },
+                {
+                  "text": "图3",
+                  "style": "underline-wavy"
+                },
+                {
+                  "text": "。"
+                },
+                {
+                  "text": "图3顺时针旋转90°",
+                  "style": "strong"
+                },
+                {
+                  "text": "后，两个轮廓同时对齐，再进行求异。"
+                },
+                {
+                  "text": "求异结果中，"
+                },
+                {
+                  "text": "相同部分变白",
+                  "style": "strong"
+                },
+                {
+                  "text": "，"
+                },
+                {
+                  "text": "不同部分变黑",
+                  "style": "strong"
+                },
+                {
+                  "text": "。"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "layout": "media-top",
+          "tone": "info",
+          "embeddedMedia": {
+            "src": "assets/db024c79c9c211f54cedd0bbbdfe2af88b0eb2185965ab64e6551c4bd2df6d5e.png",
+            "alt": "只有L形轮廓对齐、需要旋转图1的原图示例",
+            "maxWidth": "22rem"
+          },
+          "points": [
+            {
+              "label": "③ 只有L形对齐｜旋转图1",
+              "labelTone": "info",
+              "labelAlign": "center",
+              "contentAlign": "left",
+              "content": [
+                {
+                  "text": "脑图中的"
+                },
+                {
+                  "text": "“23相同”",
+                  "style": "strong"
+                },
+                {
+                  "text": "，就是先比L形："
+                },
+                {
+                  "text": "图2的L形",
+                  "style": "concept-teal"
+                },
+                {
+                  "text": "与图3中的L形轮廓对齐；再比三角形："
+                },
+                {
+                  "text": "图1的三角形",
+                  "style": "concept-purple"
+                },
+                {
+                  "text": "不能与图3中的三角形轮廓对齐。"
+                }
+              ]
+            },
+            {
+              "contentAlign": "left",
+              "content": [
+                {
+                  "text": "图2已经对齐，保持不动；"
+                },
+                {
+                  "text": "只旋转图1",
+                  "style": "underline-wavy"
+                },
+                {
+                  "text": "，使三角形对齐后再进行求异。"
+                },
+                {
+                  "text": "求异结果中，"
+                },
+                {
+                  "text": "相同部分变白",
+                  "style": "strong"
+                },
+                {
+                  "text": "，"
+                },
+                {
+                  "text": "不同部分变黑",
+                  "style": "strong"
+                },
+                {
+                  "text": "。"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "layout": "media-top",
+          "tone": "info",
+          "embeddedMedia": {
+            "src": "assets/8e6dd170f20e974a1b3c7c0fe0267dea0ebdce310bcb0743c0cef27179856677.png",
+            "alt": "只有三角形轮廓对齐、需要旋转图2的原图示例",
+            "maxWidth": "22rem"
+          },
+          "points": [
+            {
+              "label": "④ 只有三角形对齐｜旋转图2",
+              "labelTone": "info",
+              "labelAlign": "center",
+              "contentAlign": "left",
+              "content": [
+                {
+                  "text": "脑图中的"
+                },
+                {
+                  "text": "“13相同”",
+                  "style": "strong"
+                },
+                {
+                  "text": "，就是先比三角形："
+                },
+                {
+                  "text": "图1的三角形",
+                  "style": "concept-purple"
+                },
+                {
+                  "text": "与图3中的三角形轮廓对齐；再比L形："
+                },
+                {
+                  "text": "图2的L形",
+                  "style": "concept-teal"
+                },
+                {
+                  "text": "不能与图3中的L形轮廓对齐。"
+                }
+              ]
+            },
+            {
+              "contentAlign": "left",
+              "content": [
+                {
+                  "text": "图1已经对齐，保持不动；"
+                },
+                {
+                  "text": "只旋转图2",
+                  "style": "underline-wavy"
+                },
+                {
+                  "text": "。本图中，"
+                },
+                {
+                  "text": "图2顺时针旋转90°",
+                  "style": "strong"
+                },
+                {
+                  "text": "，使L形对齐后再进行求异。"
+                },
+                {
+                  "text": "求异结果中，"
+                },
+                {
+                  "text": "相同部分变白",
+                  "style": "strong"
+                },
+                {
+                  "text": "，"
+                },
+                {
+                  "text": "不同部分变黑",
+                  "style": "strong"
+                },
+                {
+                  "text": "。"
+                }
+              ]
+            }
+          ]
         }
       ]
     },
     {
       "id": "tuxing-c2-p3-q03",
       "type": "example-reveal",
+      "title": "例6 图1动 · 讲义印23/笔记P15",
       "source": "【2020江苏】",
       "sourceBadgeVariant": "heading",
-      "title": "例6 图1动 · 讲义印23/笔记P15",
       "isRealQuestion": true,
       "wrongNotebookEligible": false,
       "questionId": 6,
-      "stem": "从所给的四个选项中，选择最合适的一个填入问号处，使之呈现一定的规律性。",
+      "stem": [
+        {
+          "text": "请从所给的四个选项中，选出最恰当的一项填入问号处，使之呈现一定的规律性。"
+        }
+      ],
       "stemMedia": {
-        "src": "assets/0338f8216ce1bc5169df9b1e3a4f2b73bb7fa7d056d5586b5ac79174afd3350d.png",
-        "alt": "例6 图1动 · 讲义印23/笔记P15 题干图",
-        "maxWidth": "44rem"
+        "src": "assets/04be5d3433bbae9bcbcc2677c6f5cdd1a4815e2b1bb9dad8eb053eb5c0da7306.png",
+        "alt": "例6题干图（不含选项）",
+        "maxWidth": "20rem"
       },
       "options": [
         {
           "key": "A",
           "text": [],
           "media": {
-            "src": "assets/59bc5493fb8e5d8e480ca689f1223d17f7861852f61e05764c545d6ec617ca6e.png",
-            "alt": "例6 图1动 · 讲义印23/笔记P15 选项 A",
+            "src": "assets/fb28f4456164526e8b5540032564a7ee788fa0ed32ac57b1c1361564576da762.png",
+            "alt": "例6选项A图形",
             "maxWidth": "8.5rem"
           }
         },
@@ -473,8 +1112,8 @@
           "key": "B",
           "text": [],
           "media": {
-            "src": "assets/f9e215e938d18d0bd890df17e879a2608b423bde670fbd629cb26e05fc097e0d.png",
-            "alt": "例6 图1动 · 讲义印23/笔记P15 选项 B",
+            "src": "assets/629d2d6337c13de2b8cf30606cda78781690d5b9d66594bedba2b537724951bd.png",
+            "alt": "例6选项B图形",
             "maxWidth": "8.5rem"
           }
         },
@@ -482,8 +1121,8 @@
           "key": "C",
           "text": [],
           "media": {
-            "src": "assets/e0864aa9c2cdcf26548e3d00e90e3c0d6b94e70433060e9d18e1d69fb5e3811b.png",
-            "alt": "例6 图1动 · 讲义印23/笔记P15 选项 C",
+            "src": "assets/97418f553b27c71df971e73ad7d8044de8678e9d7c472f7b8df95bf9664acfe3.png",
+            "alt": "例6选项C图形",
             "maxWidth": "8.5rem"
           }
         },
@@ -491,8 +1130,8 @@
           "key": "D",
           "text": [],
           "media": {
-            "src": "assets/d67285d39753c0fab89d35ff6e72f689c016af7b9e8b702efe3ec7e8b4de5d3c.png",
-            "alt": "例6 图1动 · 讲义印23/笔记P15 选项 D",
+            "src": "assets/33578fab5378bf0f05efc253097f24d4bab82258a21ed44e6bed962c0647c463.png",
+            "alt": "例6选项D图形",
             "maxWidth": "8.5rem"
           }
         }
@@ -501,38 +1140,184 @@
       "analysis": [
         [
           {
-            "text": "【识别入口】",
+            "text": "【学习重点】",
             "style": "strong"
           },
           {
-            "text": "九宫格，每幅是“小圆+连线”的组合，先判断谁在动。"
+            "text": "① 如何识别考点；② 判断加减同异中的具体运算，再判断谁动。"
           }
         ],
         [
           {
-            "text": "【规律】",
+            "text": "【定位考点】",
             "style": "strong"
           },
           {
-            "text": "按“谁动”判定：图2与图3对应同一组元素，图1是发生移动的那幅；把图1的移动量还原到图2，就得到图3。"
+            "text": "题干中的圆形外框与内部线条共同形成"
+          },
+          {
+            "text": "大量相同位置的线条",
+            "style": "underline-wavy"
+          },
+          {
+            "text": "这一特征，说明要按对应位置观察运算，因此定位"
+          },
+          {
+            "text": "加减同异",
+            "style": "concept-amber"
+          },
+          {
+            "text": "。"
           }
         ],
         [
           {
-            "text": "【推演】",
+            "text": "【先定方向】",
             "style": "strong"
           },
           {
-            "text": "第一行图2的竖链与图3的上下两点对应，图1只是把链横过来；第三行图1竖链、图2斜链，图3应回到“中心一点+左右短线”的基准形。"
+            "text": "先"
+          },
+          {
+            "text": "横向看",
+            "style": "strong"
+          },
+          {
+            "text": "：每排"
+          },
+          {
+            "text": "第1/2/3列",
+            "style": "strong"
+          },
+          {
+            "text": "分别是"
+          },
+          {
+            "text": "图1/图2/图3",
+            "style": "strong"
+          },
+          {
+            "text": "，图3是本排结果。"
           }
         ],
         [
           {
-            "text": "【对照选项】",
+            "text": "【先判运算】",
             "style": "strong"
           },
           {
-            "text": "A 是中心小圆加左右短线；B、C、D 的圆点数量/黑白关系都还原不了。"
+            "text": "先看已有结果的图3：图3保留前两图不同的内容，相同内容会抵消，说明本题考查"
+          },
+          {
+            "text": "求异",
+            "style": "concept-purple"
+          },
+          {
+            "text": "。做题顺序必须是"
+          },
+          {
+            "text": "先确定具体运算，再判断谁动",
+            "style": "strong"
+          },
+          {
+            "text": "。"
+          }
+        ],
+        [
+          {
+            "text": "【判断谁动】",
+            "style": "strong"
+          },
+          {
+            "text": "分别把图1、图2与图3的对应小球比较：图2的黑球与图3对齐，图1的白球与图3未对齐，形成“一处对齐、一处未对齐”。按"
+          },
+          {
+            "text": "已对齐的不动，未对齐的动",
+            "style": "underline-wavy"
+          },
+          {
+            "text": "，"
+          },
+          {
+            "text": "图2保持不动，图1需要旋转",
+            "style": "strong"
+          },
+          {
+            "text": "。"
+          }
+        ],
+        [
+          {
+            "text": "【确定旋转】",
+            "style": "strong"
+          },
+          {
+            "text": "要让图1的小球位置与图3对应，优先选择"
+          },
+          {
+            "text": "最小旋转角度",
+            "style": "strong"
+          },
+          {
+            "text": "："
+          },
+          {
+            "text": "图1动",
+            "style": "concept-teal"
+          },
+          {
+            "text": "，"
+          },
+          {
+            "text": "逆时针旋转 90°",
+            "style": "concept-orange"
+          },
+          {
+            "text": "，再与图2求异，不用先考虑翻转。"
+          }
+        ],
+        [
+          {
+            "text": "【逐行验证】",
+            "style": "strong"
+          }
+        ],
+        [
+          {
+            "text": "① 横向第一排（第1行）：图1旋转后，中间白球与图2的中间白球抵消，保留上方黑球和下方白球，得到图3。"
+          }
+        ],
+        [
+          {
+            "text": "② 横向第二排（第2行）：图1旋转后，中间白球与图2的中间白球抵消，保留上、左、右三个白球和下方黑球，得到图3。"
+          }
+        ],
+        [
+          {
+            "text": "③ 横向第三排（第3行）：图1旋转后成为横向“白球-白球-黑球”，再与图2求异，左侧白球与右侧黑球分别抵消，"
+          },
+          {
+            "text": "只剩中间白球和横线",
+            "style": "strong"
+          },
+          {
+            "text": "，对应 A。"
+          }
+        ],
+        [
+          {
+            "text": "【外框处理】",
+            "style": "strong"
+          },
+          {
+            "text": "外框每格都有且始终保留，"
+          },
+          {
+            "text": "不参与本题求异",
+            "style": "strong"
+          },
+          {
+            "text": "，运算时先放下。"
           }
         ],
         [
@@ -541,45 +1326,54 @@
             "style": "strong"
           },
           {
-            "text": "选 "
-          },
-          {
-            "text": "A",
-            "style": "highlight-green"
-          },
-          {
-            "text": "。"
+            "text": "选 A。"
           }
         ]
       ],
-      "answerVerified": true,
-      "answerSource": "answer-key",
-      "answerNote": "讲义参考答案 印104–105：第二节 样式规律 加减同异",
       "showAnalysisToggle": true,
-      "defaultShowAnalysis": false
+      "defaultShowAnalysis": false,
+      "analysisSupplements": [
+        {
+          "id": "tuxing-c2-p3-q03-s1",
+          "insertAfterLine": 0,
+          "layout": "float-right",
+          "embeddedMedia": {
+            "src": "assets/8eb76f71cff7b3793c256103094082b7af41c591f41fa688a78d1ee17a49c1ce.png",
+            "alt": "例6完整逐行验证图：图1旋转后的三排图形、题干对应图与选项",
+            "maxWidth": "20rem"
+          }
+        }
+      ],
+      "answerVerified": true,
+      "answerSource": "shanganla",
+      "answerNote": "上岸啦图推命题思维（2027）· tuxingtuili2027-c2-p3 · 页面答案 A"
     },
     {
       "id": "tuxing-c2-p3-q04",
       "type": "example-reveal",
+      "title": "例7 图2动 · 讲义印23/笔记P16",
       "source": "【2021江苏】",
       "sourceBadgeVariant": "heading",
-      "title": "例7 图2动 · 讲义印23/笔记P16",
       "isRealQuestion": true,
       "wrongNotebookEligible": false,
       "questionId": 7,
-      "stem": "从所给的四个选项中，选择最合适的一个填入问号处，使之呈现一定的规律性。",
+      "stem": [
+        {
+          "text": "从所给的四个选项中，选择最合适的一个填入问号处，使之呈现一定的规律性。"
+        }
+      ],
       "stemMedia": {
-        "src": "assets/3dd7ae04d9dd7b9678d0d4a31465e28217c057b196a1355aae583e81e137f67f.png",
-        "alt": "例7 图2动 · 讲义印23/笔记P16 题干图",
-        "maxWidth": "44rem"
+        "src": "assets/6a4e1a68f9e3ab7817315f4a8f9e14a8fac58f74eaf8a818be5a9e60806a287d.png",
+        "alt": "例7题干图（不含选项）",
+        "maxWidth": "20rem"
       },
       "options": [
         {
           "key": "A",
           "text": [],
           "media": {
-            "src": "assets/41365ad125e5ebbc55ae0cab0fe2bd9e815103df64875829d3214522d11a6dda.png",
-            "alt": "例7 图2动 · 讲义印23/笔记P16 选项 A",
+            "src": "assets/a47fe75f64113c8ecc3f15ca17a6f0089ae2756a41aa5f1ca5a578a038f9b41f.png",
+            "alt": "例7选项A图形",
             "maxWidth": "8.5rem"
           }
         },
@@ -587,8 +1381,8 @@
           "key": "B",
           "text": [],
           "media": {
-            "src": "assets/4ec0219cf9d550c41760d6573f7c2aef50e5be61d6c26702bd2b20aa1c4ab812.png",
-            "alt": "例7 图2动 · 讲义印23/笔记P16 选项 B",
+            "src": "assets/4a3902ce2143d0b555d15a36e9edda8354fc51819be9b20f29008f7bcb0ddd08.png",
+            "alt": "例7选项B图形",
             "maxWidth": "8.5rem"
           }
         },
@@ -596,8 +1390,8 @@
           "key": "C",
           "text": [],
           "media": {
-            "src": "assets/05288393d40f70effb1eb21d44cde90970a64273737ed5caef3207af68b0e95b.png",
-            "alt": "例7 图2动 · 讲义印23/笔记P16 选项 C",
+            "src": "assets/5681659c1dac6a1c96f72b44d6c4628012aaadbeb7a71aeaef2c851d370a88e4.png",
+            "alt": "例7选项C图形",
             "maxWidth": "8.5rem"
           }
         },
@@ -605,8 +1399,8 @@
           "key": "D",
           "text": [],
           "media": {
-            "src": "assets/95444fa7b6c12fe64d49d7c01fab872fd4b95df71ed23febb4ad5b26304d82d8.png",
-            "alt": "例7 图2动 · 讲义印23/笔记P16 选项 D",
+            "src": "assets/89fa02f27ae0ab5bc131f2c5976eca307f0cb3ced401ffcef67333dad04f9704.png",
+            "alt": "例7选项D图形",
             "maxWidth": "8.5rem"
           }
         }
@@ -615,38 +1409,153 @@
       "analysis": [
         [
           {
-            "text": "【识别入口】",
+            "text": "【学习重点】",
             "style": "strong"
-          },
-          {
-            "text": "九宫格，外框和内部线条都在变，先找哪一幅是“动”的那幅。"
           }
         ],
         [
           {
-            "text": "【规律】",
-            "style": "strong"
+            "text": "① 如何识别考点？题干中"
           },
           {
-            "text": "图1与图3对应同一组元素，图2是移动的那幅；把图2的位移还原，图3应保留图1的圆、方框和对角线。"
+            "text": "相同位置的线条",
+            "style": "underline-wavy"
+          },
+          {
+            "text": "反复出现，定位"
+          },
+          {
+            "text": "加减同异",
+            "style": "concept-amber"
+          },
+          {
+            "text": "。"
           }
         ],
         [
           {
-            "text": "【推演】",
-            "style": "strong"
+            "text": "② 加减同异？谁动？图3保留前两图不同部分，反推"
           },
           {
-            "text": "第三行图1是圆+对角线，图2是菱形+竖线；还原图2的旋转后，图3应同时出现圆、方框和一条对角线。"
+            "text": "求异",
+            "style": "concept-purple"
+          },
+          {
+            "text": "；再把图1、图2分别与图3对比，"
+          },
+          {
+            "text": "一个对齐、一个未对齐",
+            "style": "underline-wavy"
+          },
+          {
+            "text": "，所以"
+          },
+          {
+            "text": "图2动",
+            "style": "concept-teal"
+          },
+          {
+            "text": "。"
           }
         ],
         [
           {
-            "text": "【对照选项】",
+            "text": "【先定方向】",
             "style": "strong"
           },
           {
-            "text": "C 的圆、方框、对角线组合正确；A 多一条对角线，B、D 的外框方向不对。"
+            "text": "先横向看：每排第1/2/3列是图1/图2/图3，图3为结果。"
+          }
+        ],
+        [
+          {
+            "text": "【定位并判运算】",
+            "style": "strong"
+          },
+          {
+            "text": "相同位置的线条",
+            "style": "underline-wavy"
+          },
+          {
+            "text": "反复出现，定位"
+          },
+          {
+            "text": "加减同异",
+            "style": "concept-amber"
+          },
+          {
+            "text": "；图3保留图1、图2中不同的部分，相同内容抵消，判定"
+          },
+          {
+            "text": "求异",
+            "style": "concept-purple"
+          },
+          {
+            "text": "。"
+          }
+        ],
+        [
+          {
+            "text": "【判断谁动】",
+            "style": "strong"
+          },
+          {
+            "text": "第二排更好看：图1和图3的正方形外框能对齐，图2的斜向日字形和图3对不上。"
+          },
+          {
+            "text": "一个对齐、一个未对齐，未对齐的那幅动",
+            "style": "underline-wavy"
+          },
+          {
+            "text": "，所以是"
+          },
+          {
+            "text": "图2动",
+            "style": "concept-teal"
+          },
+          {
+            "text": "。"
+          }
+        ],
+        [
+          {
+            "text": "【确定旋转】",
+            "style": "strong"
+          },
+          {
+            "text": "按"
+          },
+          {
+            "text": "最小角度",
+            "style": "strong"
+          },
+          {
+            "text": "，图2往左转更近，因此"
+          },
+          {
+            "text": "逆时针 45°",
+            "style": "concept-orange"
+          },
+          {
+            "text": "。"
+          }
+        ],
+        [
+          {
+            "text": "【回看验证】",
+            "style": "strong"
+          },
+          {
+            "text": "第一排图2的“T”形逆时针转 45°，多出的线与图1抵消，得到图3。"
+          }
+        ],
+        [
+          {
+            "text": "【第三排落地】",
+            "style": "strong"
+          },
+          {
+            "text": "第三排照同样方法：图2逆时针 45°后与图1求异。实战不必全画，抓特殊线条并比较菱形位置：相同斜线抵消、不同部分保留，右侧关键线应保留，对应 C。"
           }
         ],
         [
@@ -655,45 +1564,54 @@
             "style": "strong"
           },
           {
-            "text": "选 "
-          },
-          {
-            "text": "C",
-            "style": "highlight-green"
-          },
-          {
-            "text": "。"
+            "text": "选 C。"
           }
         ]
       ],
-      "answerVerified": true,
-      "answerSource": "answer-key",
-      "answerNote": "讲义参考答案 印104–105：第二节 样式规律 加减同异",
       "showAnalysisToggle": true,
-      "defaultShowAnalysis": false
+      "defaultShowAnalysis": false,
+      "analysisSupplements": [
+        {
+          "id": "tuxing-c2-p3-q04-s1",
+          "insertAfterLine": 0,
+          "layout": "float-right",
+          "embeddedMedia": {
+            "src": "assets/5d91de62874cbdde89989331214d654f918b74307b41c576d030789f14041fe1.png",
+            "alt": "例7过程图：转动图2后再求异",
+            "maxWidth": "22rem"
+          }
+        }
+      ],
+      "answerVerified": true,
+      "answerSource": "shanganla",
+      "answerNote": "上岸啦图推命题思维（2027）· tuxingtuili2027-c2-p3 · 页面答案 C"
     },
     {
       "id": "tuxing-c2-p3-q05",
       "type": "example-reveal",
+      "title": "例8 图3动 · 讲义印24/笔记P16",
       "source": "【2026国考】",
       "sourceBadgeVariant": "heading",
-      "title": "例8 图3动 · 讲义印24/笔记P16",
       "isRealQuestion": true,
       "wrongNotebookEligible": false,
       "questionId": 8,
-      "stem": "从所给的四个选项中，选择最合适的一个填入问号处，使之呈现一定的规律性。",
+      "stem": [
+        {
+          "text": "从所给的四个选项中，选择最合适的一个填入问号处，使之呈现一定的规律性。"
+        }
+      ],
       "stemMedia": {
-        "src": "assets/3f9a977ef5dc230c02a222f6fe26138a576ea006b5951c6e283a2f52532c4476.png",
-        "alt": "例8 图3动 · 讲义印24/笔记P16 题干图",
-        "maxWidth": "44rem"
+        "src": "assets/69a8258e303b095332a9c3a93eb127df784c1663ce10a5707942407636115897.png",
+        "alt": "例8题干图（不含选项）",
+        "maxWidth": "20rem"
       },
       "options": [
         {
           "key": "A",
           "text": [],
           "media": {
-            "src": "assets/3e170f3e8af636dc6a1377f506dde70bf7e194e96dd925972913250cbf588db6.png",
-            "alt": "例8 图3动 · 讲义印24/笔记P16 选项 A",
+            "src": "assets/733fd2c44addc453b8afef0bc87058c7961615ece4a4464a90f65e209c329373.png",
+            "alt": "例8选项A图形",
             "maxWidth": "8.5rem"
           }
         },
@@ -701,8 +1619,8 @@
           "key": "B",
           "text": [],
           "media": {
-            "src": "assets/dcbb570e8788b86b9dbb78cd693eea68e219ab16652f81eb22cd8ed276e57af8.png",
-            "alt": "例8 图3动 · 讲义印24/笔记P16 选项 B",
+            "src": "assets/b28cf77363b82f2266d66b9e04b74358aa306547e1c5e4af488a5fba840eb0ea.png",
+            "alt": "例8选项B图形",
             "maxWidth": "8.5rem"
           }
         },
@@ -710,8 +1628,8 @@
           "key": "C",
           "text": [],
           "media": {
-            "src": "assets/661dcea701412430c3f8a62811f12a7083a932c8d0c3cf4126ca5e698ee23621.png",
-            "alt": "例8 图3动 · 讲义印24/笔记P16 选项 C",
+            "src": "assets/1d0081583eeeb308faed7f40b60bc9aa1cc7ac2e4baba6fc4484fdab4171d45a.png",
+            "alt": "例8选项C图形",
             "maxWidth": "8.5rem"
           }
         },
@@ -719,8 +1637,8 @@
           "key": "D",
           "text": [],
           "media": {
-            "src": "assets/7866b7b755f6336b8393e94d657d2a16d9856978dee1cc02430481f0d5049883.png",
-            "alt": "例8 图3动 · 讲义印24/笔记P16 选项 D",
+            "src": "assets/82e7259c89c335af3877f498579d632228eb59425e9010591574f1275b9630fe.png",
+            "alt": "例8选项D图形",
             "maxWidth": "8.5rem"
           }
         }
@@ -729,38 +1647,153 @@
       "analysis": [
         [
           {
-            "text": "【识别入口】",
+            "text": "【学习重点】",
             "style": "strong"
-          },
-          {
-            "text": "九宫格，图形由折线/三角形组成，图1和图2形状相近，图3是移动的那幅。"
           }
         ],
         [
           {
-            "text": "【规律】",
-            "style": "strong"
+            "text": "① 如何识别考点？题干中"
           },
           {
-            "text": "图1与图2保持同一基准形，图3在图2基础上旋转/翻转并重新组合；用“相同位置线条”逐段对应。"
+            "text": "相同位置的线条",
+            "style": "underline-wavy"
+          },
+          {
+            "text": "反复出现，定位"
+          },
+          {
+            "text": "加减同异",
+            "style": "concept-amber"
+          },
+          {
+            "text": "。"
           }
         ],
         [
           {
-            "text": "【推演】",
-            "style": "strong"
+            "text": "② 加减同异？谁动？图3保留前两图不同部分，反推"
           },
           {
-            "text": "第三行图1是带尖角的四边形，图2是直角三角形；图3应把图2的斜边与图1的尖角拼接，形成带菱形和折线的图形。"
+            "text": "求异",
+            "style": "concept-purple"
+          },
+          {
+            "text": "；再把图1、图2分别与图3对比，"
+          },
+          {
+            "text": "两个都未对齐",
+            "style": "underline-wavy"
+          },
+          {
+            "text": "，所以"
+          },
+          {
+            "text": "图3动",
+            "style": "concept-teal"
+          },
+          {
+            "text": "。"
           }
         ],
         [
           {
-            "text": "【对照选项】",
+            "text": "【先定方向】",
             "style": "strong"
           },
           {
-            "text": "C 的菱形+折线组合能接上两幅；A、B、D 都缺一条关键边。"
+            "text": "先横向看：每排第1/2/3列是图1/图2/图3，图3为结果。"
+          }
+        ],
+        [
+          {
+            "text": "【定位并判运算】",
+            "style": "strong"
+          },
+          {
+            "text": "相同位置的线条",
+            "style": "underline-wavy"
+          },
+          {
+            "text": "反复出现，定位"
+          },
+          {
+            "text": "加减同异",
+            "style": "concept-amber"
+          },
+          {
+            "text": "；图3中完整轮廓被删掉一部分，相同部分抵消、不同部分保留，判定"
+          },
+          {
+            "text": "求异",
+            "style": "concept-purple"
+          },
+          {
+            "text": "。"
+          }
+        ],
+        [
+          {
+            "text": "【判断谁动】",
+            "style": "strong"
+          },
+          {
+            "text": "图2的轮廓方向、图1的位置都与图3对不上，形成"
+          },
+          {
+            "text": "两个都未对齐",
+            "style": "underline-wavy"
+          },
+          {
+            "text": "，所以"
+          },
+          {
+            "text": "图3动",
+            "style": "concept-teal"
+          },
+          {
+            "text": "；第一排只能看出“结果要转”，顺逆都可能，方向不稳。"
+          }
+        ],
+        [
+          {
+            "text": "【第二排定方向】",
+            "style": "strong"
+          },
+          {
+            "text": "第二排先做求异：相同部分抵消后，正常结果应朝下，但图3呈现为朝右，因此结果要"
+          },
+          {
+            "text": "逆时针 90°",
+            "style": "concept-orange"
+          },
+          {
+            "text": "。"
+          }
+        ],
+        [
+          {
+            "text": "【第三排排选项】",
+            "style": "strong"
+          },
+          {
+            "text": "图3必须转，A、B 没有体现旋转，先排；C、D 只比较关键线是否保留。"
+          }
+        ],
+        [
+          {
+            "text": "【抓关键线】",
+            "style": "strong"
+          },
+          {
+            "text": "第三排前两图求异后，关键线和外轮廓的差异应保留，再按"
+          },
+          {
+            "text": "逆时针 90°",
+            "style": "concept-orange"
+          },
+          {
+            "text": "转到结果位置。C 保留了应有的菱形/关键线关系，D 缺少对应结构，所以选 C。实战只抓特殊线条，不必全画。"
           }
         ],
         [
@@ -769,61 +1802,446 @@
             "style": "strong"
           },
           {
-            "text": "选 "
-          },
-          {
-            "text": "C",
-            "style": "highlight-green"
-          },
-          {
-            "text": "。"
+            "text": "选 C。"
           }
         ]
+      ],
+      "showAnalysisToggle": true,
+      "defaultShowAnalysis": false,
+      "analysisSupplements": [
+        {
+          "id": "tuxing-c2-p3-q05-s1",
+          "insertAfterLine": 0,
+          "layout": "float-right",
+          "embeddedMedia": {
+            "src": "assets/fe49fdc1451b99cc0bf85ca36f2c1e31a5e8770c7f6b0677663bc4d759d23d74.png",
+            "alt": "例8过程图：转动图3并排除选项",
+            "maxWidth": "22rem"
+          }
+        }
       ],
       "answerVerified": true,
-      "answerSource": "answer-key",
-      "answerNote": "讲义参考答案 印104–105：第二节 样式规律 加减同异",
-      "showAnalysisToggle": true,
-      "defaultShowAnalysis": false
+      "answerSource": "shanganla",
+      "answerNote": "上岸啦图推命题思维（2027）· tuxingtuili2027-c2-p3 · 页面答案 C"
     },
     {
-      "id": "tuxing-c2-p3-b10",
-      "type": "tip",
-      "variant": "summary",
-      "title": "本页总结",
-      "content": [
-        [
-          {
-            "text": "横向不行看纵向；纵向三幅逐列验证。"
-          }
-        ],
-        [
-          {
-            "text": "谁动判定：先找哪两幅一样，剩下那幅就是动的。"
-          }
-        ],
-        [
-          {
-            "text": "线条和点/颜色拆成两种规律，分别算再合并。"
-          }
-        ]
-      ]
-    },
-    {
-      "id": "tuxing-c2-p3-b11",
-      "type": "cta-panel",
-      "title": "下一讲",
-      "content": [
-        [
-          {
-            "text": "下一讲进入黑白运算：外轮廓一样、内部黑块数量不同；用相同位置逐格运算，并掌握“对比选项找差异”的提速技巧。"
-          }
-        ]
-      ],
-      "actions": [
+      "id": "tuxing-c2-p3-recap",
+      "type": "mind-map",
+      "title": "加减同异串讲",
+      "rootTitle": "样式（运算）",
+      "layout": "tree",
+      "rootTone": "amber",
+      "maxWidth": "72rem",
+      "branches": [
         {
-          "label": "进入 2.4 黑白运算",
-          "targetPageId": "tuxing-c2-p4"
+          "id": "tuxing-c2-p3-c2-recap-outline",
+          "title": "外轮廓一样，内部个数不一样",
+          "tone": "orange",
+          "children": [
+            {
+              "id": "tuxing-c2-p3-c2-recap-black-white",
+              "title": "黑白运算",
+              "tone": "slate",
+              "children": [
+                {
+                  "id": "tuxing-c2-p3-c2-recap-black-white-tip",
+                  "title": "技巧：相同区域/对比选项",
+                  "tone": "rose"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "tuxing-c2-p3-c2-recap-lines",
+          "title": "相同位置的线条",
+          "tone": "rose",
+          "children": [
+            {
+              "id": "tuxing-c2-p3-c2-recap-add-subtract",
+              "title": "加减同异",
+              "tone": "slate",
+              "details": [
+                {
+                  "id": "tuxing-c2-p3-c2-recap-add-q1",
+                  "title": "相加",
+                  "tone": "orange",
+                  "detailPlacement": "map-bottom",
+                  "media": [
+                    {
+                      "src": "assets/3963f093dd8f889613020399f7e3cb91d418b0d587c89c6d7ec0dbb346219db4.png",
+                      "alt": "例1相加原题",
+                      "maxWidth": "18rem"
+                    }
+                  ],
+                  "details": [
+                    {
+                      "id": "tuxing-c2-p3-c2-recap-add-q1-detail",
+                      "title": "例1 · 识别与落地",
+                      "subtitle": [
+                        {
+                          "text": "九宫格先看图1、图2到图3的对应位置。图3仍保留相同外框，不能按求异；应把两图线条相加，并处理重叠黑色区域变白，答案 A。"
+                        }
+                      ],
+                      "tone": "orange"
+                    }
+                  ]
+                },
+                {
+                  "id": "tuxing-c2-p3-c2-recap-same-q2",
+                  "title": "求同",
+                  "tone": "cyan",
+                  "detailPlacement": "map-bottom",
+                  "media": [
+                    {
+                      "src": "assets/70e84fc7ffdd571234d1eb49e6b4ba1a4746ca8f254032737f710d8e3a7ec5b8.png",
+                      "alt": "例2求同原题",
+                      "maxWidth": "17rem"
+                    }
+                  ],
+                  "details": [
+                    {
+                      "id": "tuxing-c2-p3-c2-recap-same-q2-detail",
+                      "title": "例2 · 图3反推",
+                      "subtitle": [
+                        {
+                          "text": "图3只留下图1、图2相同位置的部分，说明相同保留、不同删除。第三排只有中间白色部分能同时对应，答案 D。"
+                        }
+                      ],
+                      "tone": "cyan"
+                    }
+                  ]
+                },
+                {
+                  "id": "tuxing-c2-p3-c2-recap-diff-q3",
+                  "title": "求异",
+                  "tone": "purple",
+                  "detailPlacement": "map-bottom",
+                  "media": [
+                    {
+                      "src": "assets/5740802f1adbba3a377e8eb2fd70f9800bc9414dc0787cb10113cd64c88252c6.png",
+                      "alt": "例3求异原题",
+                      "maxWidth": "29rem"
+                    }
+                  ],
+                  "details": [
+                    {
+                      "id": "tuxing-c2-p3-c2-recap-diff-q3-detail",
+                      "title": "例3 · 重点掌握",
+                      "subtitle": [
+                        {
+                          "text": "两组图先看图1、图2到图3。图3保留不同部分，说明相同线条抵消、不同线条留下；A、B 的区别线在前两图都出现，应抵消，答案 A。"
+                        }
+                      ],
+                      "tone": "purple"
+                    }
+                  ]
+                },
+                {
+                  "id": "tuxing-c2-p3-c2-recap-subtract",
+                  "title": "相减",
+                  "tone": "slate",
+                  "details": [
+                    {
+                      "id": "tuxing-c2-p3-c2-recap-subtract-detail",
+                      "title": "考试权重 · 几乎不考",
+                      "subtitle": [
+                        {
+                          "text": "相减在考试中几乎不单独出现；部分图形里相减与求异结果相同，优先掌握相加、求同、求异。"
+                        }
+                      ],
+                      "tone": "slate"
+                    }
+                  ]
+                }
+              ],
+              "children": [
+                {
+                  "id": "tuxing-c2-p3-c2-recap-position",
+                  "title": "① 位置",
+                  "tone": "blue",
+                  "children": [
+                    {
+                      "id": "tuxing-c2-p3-c2-recap-position-compare",
+                      "title": "图1和图2跟图3对比",
+                      "tone": "slate",
+                      "details": [
+                        {
+                          "id": "tuxing-c2-p3-c2-recap-position-compare-detail",
+                          "title": "判断方法",
+                          "subtitle": [
+                            {
+                              "text": "图1、图2分别与图3的对应局部比较。"
+                            }
+                          ],
+                          "tone": "slate"
+                        }
+                      ],
+                      "children": [
+                        {
+                          "id": "tuxing-c2-p3-c2-recap-position-both-aligned",
+                          "title": "两个相同",
+                          "tone": "green",
+                          "details": [
+                            {
+                              "id": "tuxing-c2-p3-c2-recap-position-both-aligned-detail",
+                              "title": "两个都对齐",
+                              "subtitle": [
+                                {
+                                  "text": "图3不动。"
+                                }
+                              ],
+                              "tone": "green"
+                            }
+                          ],
+                          "children": [
+                            {
+                              "id": "tuxing-c2-p3-c2-recap-position-aligned",
+                              "title": "图3不动",
+                              "tone": "rose",
+                              "details": [
+                                {
+                                  "id": "tuxing-c2-p3-c2-recap-position-aligned-detail",
+                                  "title": "判断依据",
+                                  "subtitle": [
+                                    {
+                                      "text": "图1与图3、图2与图3的对应局部都能对齐，说明结果图方向已经正确，图3不需要再旋转。"
+                                    }
+                                  ],
+                                  "tone": "green"
+                                }
+                              ]
+                            }
+                          ]
+                        },
+                        {
+                          "id": "tuxing-c2-p3-c2-recap-position-both-different",
+                          "title": "两个不同",
+                          "tone": "orange",
+                          "details": [
+                            {
+                              "id": "tuxing-c2-p3-c2-recap-position-both-different-detail",
+                              "title": "两个都未对齐",
+                              "subtitle": [
+                                {
+                                  "text": "图3动。"
+                                }
+                              ],
+                              "tone": "orange"
+                            }
+                          ],
+                          "children": [
+                            {
+                              "id": "tuxing-c2-p3-c2-recap-move-fig3-q8",
+                              "title": "图3动",
+                              "tone": "rose",
+                              "detailPlacement": "map-bottom",
+                              "media": [
+                                {
+                                  "src": "assets/57b450c372af604b182a5d988e1b602715fe61b3b4b97a07b7e4aa54eac79eff.png",
+                                  "alt": "例8图3动原题",
+                                  "maxWidth": "16rem"
+                                }
+                              ],
+                              "details": [
+                                {
+                                  "id": "tuxing-c2-p3-c2-recap-move-fig3-q8-detail-1",
+                                  "title": "例8 · 先定位，再判断谁动",
+                                  "subtitle": [
+                                    {
+                                      "text": "先横向看，第1/2/3列分别是图1/图2/图3。相同位置线条反复出现，定位加减同异；图3保留不同部分，先定求异。图1、图2与图3都未对齐，所以图3动。"
+                                    }
+                                  ],
+                                  "tone": "purple"
+                                },
+                                {
+                                  "id": "tuxing-c2-p3-c2-recap-move-fig3-q8-detail-2",
+                                  "title": "再定旋转方向",
+                                  "subtitle": [
+                                    {
+                                      "text": "第一排只能判断结果要转，顺逆不稳；用第二排验证，求异后的正常结果朝下，而图3朝右，因此图3逆时针旋转90°。第三排抓关键线排除，答案 C。"
+                                    }
+                                  ],
+                                  "tone": "orange"
+                                }
+                              ]
+                            }
+                          ]
+                        },
+                        {
+                          "id": "tuxing-c2-p3-c2-recap-position-one-aligned",
+                          "title": "一个相同，一个不同",
+                          "tone": "slate",
+                          "details": [
+                            {
+                              "id": "tuxing-c2-p3-c2-recap-position-one-aligned-detail",
+                              "title": "一个对齐、一个未对齐",
+                              "subtitle": [
+                                {
+                                  "text": "已对齐的图不动，旋转未对齐的那一幅。"
+                                }
+                              ],
+                              "tone": "slate"
+                            }
+                          ],
+                          "children": [
+                            {
+                              "id": "tuxing-c2-p3-c2-recap-position-13-same",
+                              "title": "13相同",
+                              "tone": "cyan",
+                              "children": [
+                                {
+                                  "id": "tuxing-c2-p3-c2-recap-move-fig2-q7",
+                                  "title": "图2动",
+                                  "tone": "rose",
+                                  "detailPlacement": "map-bottom",
+                                  "media": [
+                                    {
+                                      "src": "assets/6af7c12bcb29512909d84851b0e6805f20b8ef0700d835a2b9982c453f283864.png",
+                                      "alt": "例7图2动原题",
+                                      "maxWidth": "16rem"
+                                    }
+                                  ],
+                                  "details": [
+                                    {
+                                      "id": "tuxing-c2-p3-c2-recap-move-fig2-q7-detail-1",
+                                      "title": "例7 · 先定方向与运算",
+                                      "subtitle": [
+                                        {
+                                          "text": "先横向看，第1/2/3列分别是图1/图2/图3。相同位置线条反复出现，定位加减同异；图3保留不同部分，判定求异。"
+                                        }
+                                      ],
+                                      "tone": "purple"
+                                    },
+                                    {
+                                      "id": "tuxing-c2-p3-c2-recap-move-fig2-q7-detail-2",
+                                      "title": "比较对应局部",
+                                      "subtitle": [
+                                        {
+                                          "text": "第二排中图1与图3的正方形外框对齐，图2与图3未对齐，即13相同、图2动。图2按最小角度逆时针旋转45°后再与图1求异，第三排抓特殊线条，答案 C。"
+                                        }
+                                      ],
+                                      "tone": "cyan"
+                                    }
+                                  ]
+                                }
+                              ]
+                            },
+                            {
+                              "id": "tuxing-c2-p3-c2-recap-position-23-same",
+                              "title": "23相同",
+                              "tone": "orange",
+                              "children": [
+                                {
+                                  "id": "tuxing-c2-p3-c2-recap-move-fig1-q6",
+                                  "title": "图1动",
+                                  "tone": "rose",
+                                  "detailPlacement": "map-bottom",
+                                  "media": [
+                                    {
+                                      "src": "assets/8e5d48f08c93f199f87c3826743c63badb20fa296cbbf778d432ac68dc1c129b.png",
+                                      "alt": "例6图1动原题",
+                                      "maxWidth": "16rem"
+                                    }
+                                  ],
+                                  "details": [
+                                    {
+                                      "id": "tuxing-c2-p3-c2-recap-move-fig1-q6-detail-1",
+                                      "title": "例6 · 先定方向与运算",
+                                      "subtitle": [
+                                        {
+                                          "text": "先横向看，第1/2/3列分别是图1/图2/图3。相同位置线条反复出现，定位加减同异；图3保留不同部分，判定求异。"
+                                        }
+                                      ],
+                                      "tone": "purple"
+                                    },
+                                    {
+                                      "id": "tuxing-c2-p3-c2-recap-move-fig1-q6-detail-2",
+                                      "title": "比较对应局部",
+                                      "subtitle": [
+                                        {
+                                          "text": "图2的黑球与图3对齐，图1的白球与图3未对齐，即23相同、图1动。图1按最小角度逆时针旋转90°后再与图2求异；外框始终保留，不参与运算，答案 A。"
+                                        }
+                                      ],
+                                      "tone": "rose"
+                                    }
+                                  ]
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "id": "tuxing-c2-p3-c2-recap-vertical",
+                  "title": "② 纵向",
+                  "tone": "blue",
+                  "children": [
+                    {
+                      "id": "tuxing-c2-p3-c2-recap-vertical-q4",
+                      "title": "横向不行，考虑纵向",
+                      "tone": "orange",
+                      "detailPlacement": "map-bottom",
+                      "media": [
+                        {
+                          "src": "assets/298733835ae100b9be2a7c152234f4d6ca6e05079e24f741cd426a7d7f64d7f9.png",
+                          "alt": "例4纵向规律原题",
+                          "maxWidth": "17rem"
+                        }
+                      ],
+                      "details": [
+                        {
+                          "id": "tuxing-c2-p3-c2-recap-vertical-q4-detail",
+                          "title": "例4 · 换方向验证",
+                          "subtitle": [
+                            {
+                              "text": "大量相同位置线条出现，先定位加减同异。横向第二排无法稳定成立时改看纵向：相同十字删除，不同外框保留，属于纵向求异，第三列同理，答案 A。"
+                            }
+                          ],
+                          "tone": "orange"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "id": "tuxing-c2-p3-c2-recap-split",
+                  "title": "③ 拆分",
+                  "tone": "blue",
+                  "children": [
+                    {
+                      "id": "tuxing-c2-p3-c2-recap-split-q5",
+                      "title": "2种规律",
+                      "tone": "cyan",
+                      "detailPlacement": "map-bottom",
+                      "media": [
+                        {
+                          "src": "assets/c869afc68912936a63a0b9ca4a748f11227d925deff2a2ac27efb519dff8e675.png",
+                          "alt": "例5拆分思维原题",
+                          "maxWidth": "17rem"
+                        }
+                      ],
+                      "details": [
+                        {
+                          "id": "tuxing-c2-p3-c2-recap-split-q5-detail",
+                          "title": "例5 · 分对象运算",
+                          "subtitle": [
+                            {
+                              "text": "题干同时出现线条和小球，不必强迫两类对象走同一规律。线条保留相同内容，按求同；小球删除相同内容，按求异。外圈每幅都有可先放下，答案 D。"
+                            }
+                          ],
+                          "tone": "cyan"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
         }
       ]
     }

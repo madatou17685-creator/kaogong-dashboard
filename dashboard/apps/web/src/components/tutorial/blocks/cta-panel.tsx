@@ -22,10 +22,19 @@ export function CtaPanelBlock({
       </div>
 
       {block.embeddedMedia ? (
-        <Figure media={block.embeddedMedia} className="mt-3" />
+        <Figure
+          media={block.embeddedMedia}
+          tutorialKey={tutorialKey}
+          className="mt-3"
+        />
       ) : null}
       {block.embeddedMediaItems?.map((media, index) => (
-        <Figure key={index} media={media} className="mt-3" />
+        <Figure
+          key={index}
+          media={media}
+          tutorialKey={tutorialKey}
+          className="mt-3"
+        />
       ))}
 
       {block.actions.length > 0 ? (

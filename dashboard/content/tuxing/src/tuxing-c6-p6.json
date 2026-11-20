@@ -2,18 +2,13 @@
   "id": "tuxing-c6-p6",
   "nodeId": "tuxing-tuxing-c6-p6",
   "title": "6.6 立体拼合",
-  "subtitle": "第六讲 · 6.6 立体拼合（讲义印96–99；笔记P84–86）",
+  "subtitle": "立体拼合先找特殊块，再用正/后视图和数量核对。",
   "accessLevel": "free",
   "accessible": true,
   "intro": [
     [
       {
-        "text": "立体拼合不是一块块试，而是“找特殊”：先找题干中最大或最抽象的方块，优先代入。"
-      }
-    ],
-    [
-      {
-        "text": "越大的方块位置局限性越大，越抽象的方块越难替换；先安顿它们，剩余空间自然缩小。"
+        "text": "本页用 6 道例题建立立体拼合入口：找特殊 → 视图核对 → 数量排除。"
       }
     ]
   ],
@@ -32,28 +27,42 @@
       },
       {
         "id": "tuxing-c6-p6-nav-3",
+        "label": "例2",
+        "targetBlockId": "tuxing-c6-p6-q02"
+      },
+      {
+        "id": "tuxing-c6-p6-nav-4",
         "label": "例3",
         "targetBlockId": "tuxing-c6-p6-q03"
       },
       {
-        "id": "tuxing-c6-p6-nav-4",
+        "id": "tuxing-c6-p6-nav-5",
+        "label": "例4",
+        "targetBlockId": "tuxing-c6-p6-q04"
+      },
+      {
+        "id": "tuxing-c6-p6-nav-6",
+        "label": "例5",
+        "targetBlockId": "tuxing-c6-p6-q05"
+      },
+      {
+        "id": "tuxing-c6-p6-nav-7",
         "label": "例6",
         "targetBlockId": "tuxing-c6-p6-q06"
       },
       {
-        "id": "tuxing-c6-p6-nav-5",
-        "label": "本页总结",
-        "targetBlockId": "tuxing-c6-p6-b8"
+        "id": "tuxing-c6-p6-nav-8",
+        "label": "本页方法脑图",
+        "targetBlockId": "tuxing-c6-p6-mindmap"
+      },
+      {
+        "id": "tuxing-c6-p6-nav-9",
+        "label": "立体拼合检查清单",
+        "targetBlockId": "tuxing-c6-p6-checklist"
       }
     ]
   },
   "blocks": [
-    {
-      "id": "tuxing-c6-p6-b1",
-      "type": "section-heading",
-      "title": "一、答题思路：找特殊",
-      "subtitle": "最大或最抽象的方块优先代入"
-    },
     {
       "id": "tuxing-c6-p6-b2",
       "type": "key-point",
@@ -93,7 +102,9 @@
             }
           ]
         }
-      ]
+      ],
+      "showBullet": false,
+      "titleVariant": "section"
     },
     {
       "id": "tuxing-c6-p6-q01",
@@ -106,9 +117,6 @@
       "questionId": 1,
       "stem": "左边的立体图形是由①、②和③组成的，下列哪项可以填入问号处？",
       "answer": "A",
-      "answerVerified": true,
-      "answerSource": "answer-key",
-      "answerNote": "讲义参考答案 印104–105：第七节 空间类 立体拼合",
       "showAnalysisToggle": true,
       "defaultShowAnalysis": false,
       "stemMedia": {
@@ -153,11 +161,39 @@
       "analysis": [
         [
           {
-            "text": "【识别入口】",
+            "text": "【学习重点】",
+            "style": "strong"
+          },
+          {
+            "text": "先找特殊块，再用正视图/后视图和数量核对；本题先抓「立体拼合」。"
+          }
+        ],
+        [
+          {
+            "text": "【定位】",
             "style": "strong"
           },
           {
             "text": "题干给出整体和两块，问第三块；先找整体中最大/最抽象的缺口。"
+          }
+        ],
+        [
+          {
+            "text": "【先看选项】",
+            "style": "strong"
+          },
+          {
+            "text": "先看选项："
+          },
+          {
+            "text": "A ",
+            "style": "highlight-green"
+          },
+          {
+            "text": "项「左端立柱接右侧横排，高度与缺口底座刚好吻合」；"
+          },
+          {
+            "text": "B、C、D 与之不同，先标记差异。"
           }
         ],
         [
@@ -189,6 +225,15 @@
         ],
         [
           {
+            "text": "【本题方法】",
+            "style": "strong"
+          },
+          {
+            "text": "先找特殊块定位，再用正/后视图和数量排除。"
+          }
+        ],
+        [
+          {
             "text": "【答案】",
             "style": "strong"
           },
@@ -203,7 +248,10 @@
             "text": "。"
           }
         ]
-      ]
+      ],
+      "answerVerified": true,
+      "answerSource": "answer-key",
+      "answerNote": "讲义参考答案 印104–105"
     },
     {
       "id": "tuxing-c6-p6-q02",
@@ -216,9 +264,6 @@
       "questionId": 2,
       "stem": "左边的立体图形是由①、②和③组成的，下列哪项可以填入问号处？",
       "answer": "B",
-      "answerVerified": true,
-      "answerSource": "answer-key",
-      "answerNote": "讲义参考答案 印104–105：第七节 空间类 立体拼合",
       "showAnalysisToggle": true,
       "defaultShowAnalysis": false,
       "stemMedia": {
@@ -263,11 +308,39 @@
       "analysis": [
         [
           {
-            "text": "【识别入口】",
+            "text": "【学习重点】",
+            "style": "strong"
+          },
+          {
+            "text": "先找特殊块，再用正视图/后视图和数量核对；本题先抓「立体拼合」。"
+          }
+        ],
+        [
+          {
+            "text": "【定位】",
             "style": "strong"
           },
           {
             "text": "整体是阶梯形，先安顿最高的一列。"
+          }
+        ],
+        [
+          {
+            "text": "【先看选项】",
+            "style": "strong"
+          },
+          {
+            "text": "先看选项："
+          },
+          {
+            "text": "B ",
+            "style": "highlight-green"
+          },
+          {
+            "text": "项「两层结构正好与最高列齐平，底座宽度刚好」；"
+          },
+          {
+            "text": "A、C、D 与之不同，先标记差异。"
           }
         ],
         [
@@ -299,6 +372,15 @@
         ],
         [
           {
+            "text": "【本题方法】",
+            "style": "strong"
+          },
+          {
+            "text": "先找特殊块定位，再用正/后视图和数量排除。"
+          }
+        ],
+        [
+          {
             "text": "【答案】",
             "style": "strong"
           },
@@ -313,7 +395,10 @@
             "text": "。"
           }
         ]
-      ]
+      ],
+      "answerVerified": true,
+      "answerSource": "answer-key",
+      "answerNote": "讲义参考答案 印104–105"
     },
     {
       "id": "tuxing-c6-p6-q03",
@@ -326,9 +411,6 @@
       "questionId": 3,
       "stem": "左图给定的是由相同正方体堆叠而成多面体的正视图和后视图。该多面体可以由①、②和③三个多面体组合而成，问以下哪一项能填入问号处？",
       "answer": "B",
-      "answerVerified": true,
-      "answerSource": "answer-key",
-      "answerNote": "讲义参考答案 印104–105：第七节 空间类 立体拼合",
       "showAnalysisToggle": true,
       "defaultShowAnalysis": false,
       "stemMedia": {
@@ -373,11 +455,39 @@
       "analysis": [
         [
           {
-            "text": "【识别入口】",
+            "text": "【学习重点】",
+            "style": "strong"
+          },
+          {
+            "text": "先找特殊块，再用正视图/后视图和数量核对；本题先抓「正视图+后视图」。"
+          }
+        ],
+        [
+          {
+            "text": "【定位】",
             "style": "strong"
           },
           {
             "text": "只给正视图和后视图，先根据两视图补出整体的三维轮廓。"
+          }
+        ],
+        [
+          {
+            "text": "【先看选项】",
+            "style": "strong"
+          },
+          {
+            "text": "先看选项："
+          },
+          {
+            "text": "B ",
+            "style": "highlight-green"
+          },
+          {
+            "text": "项「三层阶梯逐级降低，正好补上最深处一列」；"
+          },
+          {
+            "text": "A、C、D 与之不同，先标记差异。"
           }
         ],
         [
@@ -409,6 +519,15 @@
         ],
         [
           {
+            "text": "【本题方法】",
+            "style": "strong"
+          },
+          {
+            "text": "先找特殊块定位，再用正/后视图和数量排除。"
+          }
+        ],
+        [
+          {
             "text": "【答案】",
             "style": "strong"
           },
@@ -423,7 +542,10 @@
             "text": "。"
           }
         ]
-      ]
+      ],
+      "answerVerified": true,
+      "answerSource": "answer-key",
+      "answerNote": "讲义参考答案 印104–105"
     },
     {
       "id": "tuxing-c6-p6-q04",
@@ -436,9 +558,6 @@
       "questionId": 4,
       "stem": "左图给定的是由相同正方体堆叠而成多面体的正视图和后视图。该多面体可以由①、②和③三个多面体组合而成，问以下哪一项能填入问号处？",
       "answer": "C",
-      "answerVerified": true,
-      "answerSource": "answer-key",
-      "answerNote": "讲义参考答案 印104–105：第七节 空间类 立体拼合",
       "showAnalysisToggle": true,
       "defaultShowAnalysis": false,
       "stemMedia": {
@@ -483,11 +602,39 @@
       "analysis": [
         [
           {
-            "text": "【识别入口】",
+            "text": "【学习重点】",
+            "style": "strong"
+          },
+          {
+            "text": "先找特殊块，再用正视图/后视图和数量核对；本题先抓「正视图+后视图」。"
+          }
+        ],
+        [
+          {
+            "text": "【定位】",
             "style": "strong"
           },
           {
             "text": "与例3同一模型，先补整体轮廓，再看剩余缺口。"
+          }
+        ],
+        [
+          {
+            "text": "【先看选项】",
+            "style": "strong"
+          },
+          {
+            "text": "先看选项："
+          },
+          {
+            "text": "C ",
+            "style": "highlight-green"
+          },
+          {
+            "text": "项「左侧三层凸起，与整体左上角最高点吻合」；"
+          },
+          {
+            "text": "A、B、D 与之不同，先标记差异。"
           }
         ],
         [
@@ -519,6 +666,15 @@
         ],
         [
           {
+            "text": "【本题方法】",
+            "style": "strong"
+          },
+          {
+            "text": "先找特殊块定位，再用正/后视图和数量排除。"
+          }
+        ],
+        [
+          {
             "text": "【答案】",
             "style": "strong"
           },
@@ -533,7 +689,10 @@
             "text": "。"
           }
         ]
-      ]
+      ],
+      "answerVerified": true,
+      "answerSource": "answer-key",
+      "answerNote": "讲义参考答案 印104–105"
     },
     {
       "id": "tuxing-c6-p6-q05",
@@ -546,9 +705,6 @@
       "questionId": 5,
       "stem": "左图为等大的 3 个灰色正方体和 15 个白色正方体组合成的多面体，其可以切割为①、②和③三个小多面体，问②代表的多面体可能是：",
       "answer": "A",
-      "answerVerified": true,
-      "answerSource": "answer-key",
-      "answerNote": "讲义参考答案 印104–105：第七节 空间类 立体拼合",
       "showAnalysisToggle": true,
       "defaultShowAnalysis": false,
       "stemMedia": {
@@ -593,11 +749,39 @@
       "analysis": [
         [
           {
-            "text": "【识别入口】",
+            "text": "【学习重点】",
+            "style": "strong"
+          },
+          {
+            "text": "先找特殊块，再用正视图/后视图和数量核对；本题先抓「3灰15白」。"
+          }
+        ],
+        [
+          {
+            "text": "【定位】",
             "style": "strong"
           },
           {
             "text": "18 个小方块切成三块，先看灰色方块的位置。"
+          }
+        ],
+        [
+          {
+            "text": "【先看选项】",
+            "style": "strong"
+          },
+          {
+            "text": "先看选项："
+          },
+          {
+            "text": "A ",
+            "style": "highlight-green"
+          },
+          {
+            "text": "项「灰块位于顶部立柱，数量与位置都和②的切口一致」；"
+          },
+          {
+            "text": "B、C、D 与之不同，先标记差异。"
           }
         ],
         [
@@ -629,6 +813,15 @@
         ],
         [
           {
+            "text": "【本题方法】",
+            "style": "strong"
+          },
+          {
+            "text": "先找特殊块定位，再用正/后视图和数量排除。"
+          }
+        ],
+        [
+          {
             "text": "【答案】",
             "style": "strong"
           },
@@ -643,7 +836,10 @@
             "text": "。"
           }
         ]
-      ]
+      ],
+      "answerVerified": true,
+      "answerSource": "answer-key",
+      "answerNote": "讲义参考答案 印104–105"
     },
     {
       "id": "tuxing-c6-p6-q06",
@@ -656,9 +852,6 @@
       "questionId": 6,
       "stem": "左边为由 12 个白色正方体和 3 个灰色正方体组合而成的多面体前后两面直观图，问其可以由除哪项外的三个多面体组合而成？",
       "answer": "C",
-      "answerVerified": true,
-      "answerSource": "answer-key",
-      "answerNote": "讲义参考答案 印104–105：第七节 空间类 立体拼合",
       "showAnalysisToggle": true,
       "defaultShowAnalysis": false,
       "stemMedia": {
@@ -703,11 +896,48 @@
       "analysis": [
         [
           {
-            "text": "【识别入口】",
+            "text": "【学习重点】",
+            "style": "strong"
+          },
+          {
+            "text": "先找特殊块，再用正视图/后视图和数量核对；本题先抓「12白3灰」。"
+          }
+        ],
+        [
+          {
+            "text": "【定位】",
             "style": "strong"
           },
           {
             "text": "题目问“除哪项外”，先确认整体是 15 个小方块。"
+          }
+        ],
+        [
+          {
+            "text": "【先看选项】",
+            "style": "strong"
+          },
+          {
+            "text": "先看选项："
+          },
+          {
+            "text": "C ",
+            "style": "highlight-green"
+          },
+          {
+            "text": "项「灰块在十字中心，与整体灰块位置冲突，无法组合」；"
+          },
+          {
+            "text": "A、B、D 与之不同，先标记差异。"
+          }
+        ],
+        [
+          {
+            "text": "【选项对照】",
+            "style": "strong"
+          },
+          {
+            "text": "C 的灰块数量/位置与整体图无法同时满足，剩余三块无法补齐。"
           }
         ],
         [
@@ -721,20 +951,20 @@
         ],
         [
           {
-            "text": "【对照选项】",
-            "style": "strong"
-          },
-          {
-            "text": "C 的灰块数量/位置与整体图无法同时满足，剩余三块无法补齐。"
-          }
-        ],
-        [
-          {
-            "text": "【排除】",
+            "text": "【对照】",
             "style": "strong"
           },
           {
             "text": "A、B、D 都能与另外两块拼成整体。"
+          }
+        ],
+        [
+          {
+            "text": "【本题方法】",
+            "style": "strong"
+          },
+          {
+            "text": "本题是选非/找不同：先按方法逐项对照，再把唯一不同的选项留下。"
           }
         ],
         [
@@ -753,6 +983,141 @@
             "text": "。"
           }
         ]
+      ],
+      "answerVerified": true,
+      "answerSource": "answer-key",
+      "answerNote": "讲义参考答案 印104–105"
+    },
+    {
+      "id": "tuxing-c6-p6-mindmap",
+      "type": "mind-map",
+      "title": "本页方法脑图",
+      "rootTitle": "立体拼合",
+      "rootSubtitle": [
+        {
+          "text": "先找特殊，再视图/数量核对"
+        }
+      ],
+      "rootTone": "orange",
+      "branches": [
+        {
+          "id": "c6p6-special",
+          "title": "找特殊",
+          "tone": "blue",
+          "children": [
+            {
+              "title": "最大/最小块",
+              "subtitle": [
+                {
+                  "text": "先定位特殊形状"
+                }
+              ]
+            },
+            {
+              "title": "凸起/凹槽",
+              "subtitle": [
+                {
+                  "text": "看能否嵌入"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "c6p6-view",
+          "title": "正/后视图",
+          "tone": "cyan",
+          "children": [
+            {
+              "title": "正视图",
+              "subtitle": [
+                {
+                  "text": "从前往后看轮廓"
+                }
+              ]
+            },
+            {
+              "title": "后视图",
+              "subtitle": [
+                {
+                  "text": "从后往前看轮廓"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "c6p6-count",
+          "title": "数量核对",
+          "tone": "purple",
+          "children": [
+            {
+              "title": "白/灰块",
+              "subtitle": [
+                {
+                  "text": "数颜色块数量"
+                }
+              ]
+            },
+            {
+              "title": "层/列",
+              "subtitle": [
+                {
+                  "text": "按层或列核对"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "footerFlow": {
+        "title": "做题顺序",
+        "steps": [
+          {
+            "title": "找特殊",
+            "tone": "blue"
+          },
+          {
+            "title": "视图核对",
+            "tone": "cyan"
+          },
+          {
+            "title": "数量排除",
+            "tone": "orange"
+          }
+        ]
+      }
+    },
+    {
+      "id": "tuxing-c6-p6-checklist",
+      "type": "checklist",
+      "title": "立体拼合检查清单",
+      "variant": "warning",
+      "items": [
+        {
+          "checked": true,
+          "content": [
+            {
+              "text": "先找最大/最小或带凸起凹槽的特殊块。"
+            }
+          ]
+        },
+        {
+          "checked": true,
+          "content": [
+            {
+              "text": "用正视图/后视图核对轮廓，再看数量。"
+            }
+          ]
+        },
+        {
+          "checked": true,
+          "content": [
+            {
+              "text": "白/灰块数量要逐项核对，不能只看形状。"
+            }
+          ]
+        }
       ]
     },
     {

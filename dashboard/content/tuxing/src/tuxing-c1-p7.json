@@ -2,47 +2,50 @@
   "id": "tuxing-c1-p7",
   "nodeId": "tuxing-tuxing-c1-p7",
   "title": "1.7 相邻比较：不动定位、移动与颜色互换",
-  "subtitle": "第一讲 · 1.7 相邻比较（讲义印15–16；笔记P11–12）",
   "accessLevel": "free",
   "accessible": true,
+  "subtitle": "例题 16-17：先找不动，再分移动与颜色互换",
   "intro": [
-    [
-      {
-        "text": "位置规律通常“都在动”；一旦发现相邻两幅有图案不动，先走相邻比较：找不动，再看动的是位置还是颜色。"
-      }
-    ]
+    {
+      "text": "相邻比较放在位置规律之后，是因为两者第一眼很像。判断时抓住一句话：位置规律是“都在动”，相邻比较是“有不动”。"
+    }
   ],
   "sectionNav": {
-    "title": "本页导航",
+    "title": "本节导航",
     "items": [
       {
-        "id": "tuxing-c1-p7-nav-1",
-        "label": "相邻比较",
-        "targetBlockId": "tuxing-c1-p7-b2"
+        "id": "tuxingtuili2027-c1-p6-nav-1",
+        "label": "怎么区分",
+        "targetBlockId": "tuxing-c1-p7-b1"
       },
       {
-        "id": "tuxing-c1-p7-nav-2",
-        "label": "比较顺序",
-        "targetBlockId": "tuxing-c1-p7-b3"
+        "id": "tuxingtuili2027-c1-p6-nav-2",
+        "label": "判断顺序",
+        "targetBlockId": "tuxing-c1-p7-b1-signals"
       },
       {
-        "id": "tuxing-c1-p7-nav-3",
-        "label": "例 16",
+        "id": "tuxingtuili2027-c1-p6-nav-3",
+        "label": "例16：移动",
         "targetBlockId": "tuxing-c1-p7-q01"
       },
       {
-        "id": "tuxing-c1-p7-nav-4",
-        "label": "例 17",
+        "id": "tuxingtuili2027-c1-p6-nav-4",
+        "label": "同样的规律还能怎么加难",
+        "targetBlockId": "tuxing-c1-p7-b5"
+      },
+      {
+        "id": "tuxingtuili2027-c1-p6-nav-5",
+        "label": "颜色互换",
+        "targetBlockId": "tuxing-c1-p7-b2-color"
+      },
+      {
+        "id": "tuxingtuili2027-c1-p6-nav-6",
+        "label": "例17：颜色",
         "targetBlockId": "tuxing-c1-p7-q02"
       },
       {
-        "id": "tuxing-c1-p7-nav-5",
-        "label": "章末导图",
-        "targetBlockId": "tuxing-c1-p7-b8"
-      },
-      {
-        "id": "tuxing-c1-p7-nav-6",
-        "label": "本页总结",
+        "id": "tuxingtuili2027-c1-p6-nav-9",
+        "label": "串讲脑图",
         "targetBlockId": "tuxing-c1-p7-b9"
       }
     ]
@@ -50,192 +53,179 @@
   "blocks": [
     {
       "id": "tuxing-c1-p7-b1",
-      "type": "section-heading",
-      "title": "一、有图案不动，就先相邻比较",
-      "subtitle": "位置规律的最后一类"
-    },
-    {
-      "id": "tuxing-c1-p7-b2",
-      "type": "key-point",
-      "title": "相邻比较的识别",
-      "revealVariant": "list",
-      "points": [
-        {
-          "content": [
-            [
-              "教材原话：",
-              "strong"
-            ],
-            "位置规律，都在动；相邻比较，有不动。"
-          ]
-        },
-        {
-          "content": [
-            [
-              "信号：",
-              "strong"
-            ],
-            "相邻两幅里有黑块/图案保持原位，或有格子只变颜色不变位置。"
-          ]
-        },
-        {
-          "content": [
-            [
-              "做法：",
-              "strong"
-            ],
-            "先找不动部分当锚点，再看动的部分是“移动”还是“颜色互换”。"
-          ]
-        }
-      ]
-    },
-    {
-      "id": "tuxing-c1-p7-b3",
-      "type": "key-point",
-      "title": "比较顺序：先不动，后动",
-      "revealVariant": "list",
-      "points": [
-        {
-          "content": [
-            [
-              "① 找不动：",
-              "strong"
-            ],
-            "相邻两幅逐格对比，圈出位置不变的图案。"
-          ]
-        },
-        {
-          "content": [
-            [
-              "② 看动的部分：",
-              "strong"
-            ],
-            "是整体平移、局部旋转，还是黑白互换。"
-          ]
-        },
-        {
-          "content": [
-            [
-              "③ 验缺项：",
-              "strong"
-            ],
-            "用不动的锚点定位，再代入动的部分。"
-          ]
-        },
-        {
-          "content": [
-            [
-              "避免：",
-              "strong"
-            ],
-            "一上来就所有图案一起追，结果把不动的锚点也带跑了。"
-          ]
-        }
-      ]
-    },
-    {
-      "id": "tuxing-c1-p7-b4",
       "type": "compare",
-      "title": "移动 vs 颜色互换",
-      "leftTitle": "移动：位置变了",
-      "rightTitle": "颜色互换：位置不变",
-      "leftItems": [
+      "title": "位置规律和相邻比较怎么区分",
+      "intro": [
         {
-          "content": [
-            {
-              "text": "图案的格子位置发生变化。"
-            }
-          ]
-        },
-        {
-          "content": [
-            {
-              "text": "黑白/颜色保持不变。"
-            }
-          ]
-        },
-        {
-          "content": [
-            {
-              "text": "用相邻两幅的位移量验证。"
-            }
-          ]
+          "text": "两类题的图案组成通常都一样，区别不在“像不像”，而在相邻两幅图之间有没有图案保持不动。"
         }
       ],
-      "rightItems": [
+      "leftTitle": "位置规律：都在动",
+      "leftMedia": {
+        "src": "assets/0b5a0f0098be37493a1b4e2cdea87550375cf4b35276480c593db6f4032d1f28.png",
+        "alt": "位置规律：每个黑块都在动",
+        "maxWidth": "16rem"
+      },
+      "leftPoints": [
+        [
+          {
+            "text": "相邻两幅图中的图案"
+          },
+          {
+            "text": "全部换了位置",
+            "style": "concept-orange"
+          },
+          {
+            "text": "，没有固定不变的部分。"
+          }
+        ],
+        [
+          {
+            "text": "继续看方向、步数或角度，判断后面几幅图是否连续成立。"
+          }
+        ]
+      ],
+      "rightTitle": "相邻比较：有不动",
+      "rightMedia": {
+        "src": "assets/33d2ac8239080be88343f258308934e8daa832ebc39e2ca10b81808ada7c56b0.png",
+        "alt": "相邻比较：橙圈黑块保持不动",
+        "maxWidth": "16rem"
+      },
+      "rightPoints": [
+        [
+          {
+            "text": "相邻两幅图中有一部分"
+          },
+          {
+            "text": "保持不动",
+            "style": "concept-teal"
+          },
+          {
+            "text": "，前后图会显得很像。"
+          }
+        ],
+        [
+          {
+            "text": "先用不动部分定位考点，再决定看不动的部分，还是看发生变化的部分。"
+          }
+        ]
+      ]
+    },
+    {
+      "id": "tuxing-c1-p7-b1-signals",
+      "type": "key-point",
+      "title": "判断顺序：先分动与不动",
+      "titleVariant": "section",
+      "revealVariant": "subtle",
+      "showBullet": true,
+      "points": [
         {
+          "label": "1. 先定位考点",
           "content": [
             {
-              "text": "格子位置不变，只有黑白互换。"
+              "text": "只要相邻两幅图里出现"
+            },
+            {
+              "text": "部分图案不动",
+              "style": "concept-teal"
+            },
+            {
+              "text": "，就优先考虑相邻比较。"
             }
           ]
         },
         {
+          "label": "2. 再判断变化方式",
           "content": [
             {
-              "text": "先找哪些格子翻转。"
+              "text": "把图案分成“动”和“不动”两部分，动的部分主要有两种变化："
+            },
+            {
+              "text": "移动",
+              "style": "concept-orange"
+            },
+            {
+              "text": "或"
+            },
+            {
+              "text": "黑白互换",
+              "style": "concept-purple"
+            },
+            {
+              "text": "。"
             }
           ]
         },
         {
+          "label": "3. 看更简单的一边",
           "content": [
             {
-              "text": "翻转的格子通常成组出现。"
+              "text": "不动部分少、规律清楚时先看不动；不动部分太多、只有一小块变化时，就直接看发生变化的部分。"
+            },
+            {
+              "text": "哪边信息少，就先看哪边",
+              "style": "underline-wavy"
+            },
+            {
+              "text": "。"
             }
           ]
         }
       ]
     },
     {
-      "id": "tuxing-c1-p7-q01",
       "type": "example-reveal",
-      "source": "【2025联考】",
-      "sourceBadgeVariant": "heading",
-      "title": "例16 相邻比较 + 移动 · 讲义印16/笔记P11",
       "isRealQuestion": true,
       "wrongNotebookEligible": false,
-      "questionId": 16,
-      "stem": "从所给的四个选项中，选择最合适的一个填入问号处，使之呈现一定的规律性。",
+      "sourceBadgeVariant": "heading",
+      "showAnalysisToggle": true,
+      "id": "tuxing-c1-p7-q01",
+      "source": "【2025联考-50%】",
+      "stem": [
+        {
+          "text": "从所给的四个选项中，选择最合适的一个填入问号处，使之呈现一定规律性。"
+        }
+      ],
       "stemMedia": {
-        "src": "assets/9cbe574fba7cda5127ad4b21e2a8d9ac9e688aa69ba25a6f9c23d814ed27ff47.png",
-        "alt": "例16 相邻比较 + 移动 · 讲义印16/笔记P11 题干图",
-        "maxWidth": "44rem"
+        "src": "assets/602afc7d47c10e34078f298a6056015d8c2f20a42501287aeaa02e2e14fc13ba.png",
+        "alt": "例16题干：小球相邻比较拔高题",
+        "maxWidth": "42rem"
       },
       "options": [
         {
           "key": "A",
           "text": [],
           "media": {
-            "src": "assets/f573f5db6a7c03e07b5814d6551b4e626df4e7a963c3a6cd9f0a48915da60a8c.png",
-            "alt": "例16 相邻比较 + 移动 · 讲义印16/笔记P11 选项 A",
-            "maxWidth": "8.5rem"
+            "src": "assets/5ed30ebab03b1efa0254c2d944c7574b5ece1e47bd2068cc042910829a4cf8a2.png",
+            "alt": "例16选项A图形",
+            "maxWidth": "8rem"
           }
         },
         {
           "key": "B",
           "text": [],
           "media": {
-            "src": "assets/1e3c690021f5ce4b4981b5978a75a3026a6863e32a2b0994157f82598888b0a5.png",
-            "alt": "例16 相邻比较 + 移动 · 讲义印16/笔记P11 选项 B",
-            "maxWidth": "8.5rem"
+            "src": "assets/006beb945d6e34be67707f70835bd38736219cf1c17e8e3b65d0cba0b1f245b9.png",
+            "alt": "例16选项B图形",
+            "maxWidth": "8rem"
           }
         },
         {
           "key": "C",
           "text": [],
           "media": {
-            "src": "assets/e15331d27f93c48390c077c74efafcce4d3e407285b28b4b0693294fe641d7c4.png",
-            "alt": "例16 相邻比较 + 移动 · 讲义印16/笔记P11 选项 C",
-            "maxWidth": "8.5rem"
+            "src": "assets/2106ecdc67bdf6770751f98a0c5f3459e28301bd3d8907663f6d4f56a6e1d2d0.png",
+            "alt": "例16选项C图形",
+            "maxWidth": "8rem"
           }
         },
         {
           "key": "D",
           "text": [],
           "media": {
-            "src": "assets/7eb3edc0d7cbcb4196cf5273c202114e33081444a63472c3e342b2c6425d12e0.png",
-            "alt": "例16 相邻比较 + 移动 · 讲义印16/笔记P11 选项 D",
-            "maxWidth": "8.5rem"
+            "src": "assets/447d9a47ec2bbc3dc758d744520e27b29e9b4fb3bc38d5afcc847f59601d7a96.png",
+            "alt": "例16选项D图形",
+            "maxWidth": "8rem"
           }
         }
       ],
@@ -243,132 +233,286 @@
       "analysis": [
         [
           {
-            "text": "【识别入口】",
+            "text": "【定位考点】",
             "style": "strong"
           },
           {
-            "text": "4×4 宫格里有多个小圆，部分圆在相邻两幅中位置不变，优先相邻比较。"
-          }
-        ],
-        [
-          {
-            "text": "【规律】",
-            "style": "strong"
+            "text": "每幅图都是四个小球，容易先想到"
           },
           {
-            "text": "先找不动的圆：左下角小圆五幅都在原位，作为锚点；其余三个圆相对锚点做平移。"
-          }
-        ],
-        [
-          {
-            "text": "【推演】",
-            "style": "strong"
-          },
-          {
-            "text": "相邻两幅逐一对应，三个动圆每步各走 "
-          },
-          {
-            "text": "1 格",
-            "style": "highlight-yellow"
-          },
-          {
-            "text": "；第 5 幅后应继续同方向走一格。"
-          }
-        ],
-        [
-          {
-            "text": "【对照选项】",
-            "style": "strong"
-          },
-          {
-            "text": "A 保持左下锚点不动，另外三个圆的位置也接上；B、C、D 都动了锚点或步数不对。"
-          }
-        ],
-        [
-          {
-            "text": "【答案】",
-            "style": "strong"
-          },
-          {
-            "text": "选 "
-          },
-          {
-            "text": "A",
-            "style": "highlight-green"
+            "text": "位置规律",
+            "style": "concept-orange"
           },
           {
             "text": "。"
           }
+        ],
+        [
+          {
+            "text": "【先确认不动】",
+            "style": "strong"
+          },
+          {
+            "text": "比较图 1-2，下面两个小球保持不动，说明不是“都在动”，应转为"
+          },
+          {
+            "text": "相邻比较",
+            "style": "concept-teal"
+          },
+          {
+            "text": "。"
+          }
+        ],
+        [
+          {
+            "text": "【不动区域怎么变】",
+            "style": "strong"
+          },
+          {
+            "text": "图 1-2 是下面不动，图 2-3 是左边不动，图 3-4 是上面不动，图 4-5 是右边不动。"
+          },
+          {
+            "text": "不动区域按顺时针轮换",
+            "style": "underline-wavy"
+          },
+          {
+            "text": "，问号处回到下面不动，先排 C、D。"
+          }
+        ],
+        [
+          {
+            "text": "【A、B 取舍】",
+            "style": "strong"
+          },
+          {
+            "text": "只看不动区域还不能唯一确定 A、B。再看动的小球，它按"
+          },
+          {
+            "text": "顺时针 1 步平移",
+            "style": "underline-wavy"
+          },
+          {
+            "text": "，下一步到左上角，对应 A。这里是平移，不是整体翻转。"
+          }
         ]
       ],
-      "answerVerified": true,
-      "answerSource": "answer-key",
-      "answerNote": "讲义参考答案 印104–105：第一节 位置规律与相邻比较 相邻比较",
-      "showAnalysisToggle": true,
-      "defaultShowAnalysis": false,
       "analysisSupplements": [
         {
           "id": "tuxing-c1-p7-q01-s1",
-          "insertAfterLine": 0,
-          "layout": "float-right",
+          "insertAfterLine": 1,
+          "layout": "media-right",
+          "mediaVerticalAlign": "center",
+          "mergeAnalysisLine": true,
           "embeddedMedia": {
-            "src": "assets/a4e18655d840de44a5813251d6001ae1277a94ae7d687adc8431b39b0dd6aa3b.png",
-            "alt": "例16 相邻比较 + 移动 · 讲义印16/笔记P11 解析图",
-            "maxWidth": "30rem"
+            "src": "assets/62a76c54f5250ac87d70fd383901b06bb4e69c4c297bb101333068cbd121b7b4.png",
+            "alt": "例16解析图：不动区域顺时针轮换",
+            "maxWidth": "28rem"
           }
+        },
+        {
+          "id": "tuxing-c1-p7-q01-s2",
+          "insertAfterLine": 2,
+          "layout": "media-right",
+          "mediaVerticalAlign": "center",
+          "mergeAnalysisLine": true,
+          "embeddedMedia": {
+            "src": "assets/d26faedeb7e71c63968684be0b8fe7b6c0b06f0416f31f263805ea9466a10f76.png",
+            "alt": "例16解析图：不动区域依次轮换并检验选项",
+            "maxWidth": "28rem"
+          }
+        }
+      ],
+      "title": "例16 相邻比较 + 移动 · 讲义印16/笔记P11",
+      "answerVerified": true,
+      "answerSource": "shanganla",
+      "answerNote": "上岸啦图推命题思维（2027）· tuxingtuili2027-c1-p6 · 页面答案 A"
+    },
+    {
+      "id": "tuxing-c1-p7-b5",
+      "type": "key-point",
+      "title": "同一道母题怎么加难",
+      "titleVariant": "section",
+      "showBullet": false,
+      "sections": [
+        {
+          "layout": "media-left",
+          "embeddedMedia": {
+            "src": "assets/aee24485401c5bf73dc90a59d05f79e781802719f0189d55001bfd4b586418f2.png",
+            "alt": "相邻比较加难示意：把十六宫格拆成四个区域",
+            "maxWidth": "46rem"
+          },
+          "points": [
+            {
+              "label": "1. 把一条清楚的路线拆进四块",
+              "content": [
+                {
+                  "text": "母题只有一条清楚的正方形路线，移动方向和角度一眼就能看出来。加难时"
+                },
+                {
+                  "text": "不换规律，只把路线拆进四个区域",
+                  "style": "underline-wavy"
+                },
+                {
+                  "text": "：把 16 宫格按上下左右分成四块，让每块内部都使用同一套运动。学生要先识别分区，再分别还原路线，题目就更难定位。"
+                }
+              ]
+            },
+            {
+              "content": [
+                {
+                  "text": "这类改法目前属于"
+                },
+                {
+                  "text": "低频补充",
+                  "style": "underline-wavy"
+                },
+                {
+                  "text": "，重点是理解出题人如何把“看得见的路线”变成“藏在区域里的路线”。"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "layout": "media-left",
+          "embeddedMedia": {
+            "src": "assets/45517d3c8c653e077f775d0b307098e819e36300fccd8723f25d512e7c24724b.png",
+            "alt": "相邻比较加难对比：小球题换成黑白块",
+            "maxWidth": "38rem"
+          },
+          "points": [
+            {
+              "label": "2. 把小球运动藏进黑白块",
+              "content": [
+                {
+                  "text": "左边与右边本质上是"
+                },
+                {
+                  "text": "同一道母题",
+                  "style": "concept-teal"
+                },
+                {
+                  "text": "。小球题里四个运动对象很显眼。换成密集的"
+                },
+                {
+                  "text": "黑白块",
+                  "style": "concept-purple"
+                },
+                {
+                  "text": "后，位置关系被外观遮住，第一眼更像黑白运算。"
+                }
+              ]
+            },
+            {
+              "content": [
+                {
+                  "text": "规律不变，题面变难",
+                  "style": "underline-wavy"
+                },
+                {
+                  "text": "：仍然先比较相邻两图，找出哪些黑块没有动，再分析剩余黑块按什么方向、角度移动。"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tuxing-c1-p7-b2-color",
+      "type": "key-point",
+      "title": "相邻比较还会考颜色互换",
+      "titleVariant": "section",
+      "showBullet": false,
+      "sections": [
+        {
+          "layout": "media-left",
+          "embeddedMedia": {
+            "src": "assets/57481aef420e58453c575ce8f387aba5408061705ab62711234f291b06cd9fbc.png",
+            "alt": "相邻比较颜色变化示意：同一排黑白互换",
+            "maxWidth": "17rem"
+          },
+          "points": [
+            {
+              "label": "1. 动的部分不一定移动",
+              "content": [
+                {
+                  "text": "相邻比较中的“动”表示发生变化，可以是位置移动，也可以是同一位置上的"
+                },
+                {
+                  "text": "黑白互换",
+                  "style": "concept-purple"
+                },
+                {
+                  "text": "。"
+                }
+              ]
+            },
+            {
+              "label": "2. 先找变化区域",
+              "content": [
+                {
+                  "text": "先确定哪一排或哪一块发生变化，再看这一部分是移动，还是黑色变白色、白色变黑色。"
+                }
+              ]
+            }
+          ]
         }
       ]
     },
     {
       "id": "tuxing-c1-p7-q02",
       "type": "example-reveal",
-      "source": "【2025联考事业】",
-      "sourceBadgeVariant": "heading",
-      "title": "例17 相邻比较 + 颜色 · 讲义印17/笔记P12",
       "isRealQuestion": true,
       "wrongNotebookEligible": false,
-      "questionId": 17,
-      "stem": "从所给的四个选项中，选择最合适的一个填入问号处，使之呈现一定的规律性。",
+      "sourceBadgeVariant": "heading",
+      "showAnalysisToggle": true,
+      "source": "【2025联考事业】",
+      "stem": [
+        {
+          "text": "从所给的四个选项中，选择最合适的一个填入括号处，使之呈现一定的规律性。"
+        }
+      ],
       "stemMedia": {
-        "src": "assets/d94927726482f20907abdd34436970c10c669e704874527200ad56e55b3c8019.png",
-        "alt": "例17 相邻比较 + 颜色 · 讲义印17/笔记P12 题干图",
-        "maxWidth": "44rem"
+        "src": "assets/52ed9d939f675dd5bcb8a7b00902d496ff753b23ae74f745c24bd2c2fbe3d4df.png",
+        "alt": "例17题干：黑白方格按行进行颜色互换",
+        "maxWidth": "46rem"
       },
       "options": [
         {
           "key": "A",
           "text": [],
           "media": {
-            "src": "assets/07ebaa7c9eaeb661bd2c6f8e5026502bfe6153974b3c8f9b2ce68b81c827e85f.png",
-            "alt": "例17 相邻比较 + 颜色 · 讲义印17/笔记P12 选项 A",
-            "maxWidth": "8.5rem"
+            "src": "assets/5cc704798591504fb2c6391990d36068a3fca5c90395e83bbc410cbf132854d4.png",
+            "alt": "例17选项A图形",
+            "maxWidth": "7.5rem"
           }
         },
         {
           "key": "B",
           "text": [],
           "media": {
-            "src": "assets/eb9d602aeab02f1f239cb1e4249cfce20e259d824d2638e654683ef90cfe80dc.png",
-            "alt": "例17 相邻比较 + 颜色 · 讲义印17/笔记P12 选项 B",
-            "maxWidth": "8.5rem"
+            "src": "assets/3613e5ba09ba78c7e6af4d5214c5d53277da66198fed0ca1d168b712190dc7f2.png",
+            "alt": "例17选项B图形",
+            "maxWidth": "7.5rem"
           }
         },
         {
           "key": "C",
           "text": [],
           "media": {
-            "src": "assets/8994589531640b6691c57d2ed72c55b8e766fd61baf4997c2fc7bc56e34e2e0c.png",
-            "alt": "例17 相邻比较 + 颜色 · 讲义印17/笔记P12 选项 C",
-            "maxWidth": "8.5rem"
+            "src": "assets/2e94293e99ccc4c55681778a8a2d31a711c84a9d61c04ae4766fcab4f681c930.png",
+            "alt": "例17选项C图形",
+            "maxWidth": "7.5rem"
           }
         },
         {
           "key": "D",
           "text": [],
           "media": {
-            "src": "assets/77c008c560f1c4ea6a4eadb31cfaf40f386e211d8bc8478b0d0689afd85e64ed.png",
-            "alt": "例17 相邻比较 + 颜色 · 讲义印17/笔记P12 选项 D",
-            "maxWidth": "8.5rem"
+            "src": "assets/367f5f99d1e6402d9bb9045459002ae962c363c63ca005b414c49da8187370a5.png",
+            "alt": "例17选项D图形",
+            "maxWidth": "7.5rem"
           }
         }
       ],
@@ -376,110 +520,575 @@
       "analysis": [
         [
           {
-            "text": "【识别入口】",
+            "text": "【定位考点】",
             "style": "strong"
           },
           {
-            "text": "6 列 × 5 行黑白格，黑块位置大部分不变，少数格子颜色互换，走相邻比较。"
-          }
-        ],
-        [
-          {
-            "text": "【规律】",
-            "style": "strong"
+            "text": "相邻两幅图的大部分黑白格保持不变，只有一排发生变化，属于"
           },
           {
-            "text": "先找不动的黑块定位，再逐格比较相邻两幅，统计哪些格子发生黑白互换。"
-          }
-        ],
-        [
-          {
-            "text": "【推演】",
-            "style": "strong"
-          },
-          {
-            "text": "第 4→5 幅有固定的一组格子翻转；第 6 幅应继续翻转同一组，其余黑块保持不动。"
-          }
-        ],
-        [
-          {
-            "text": "【对照选项】",
-            "style": "strong"
-          },
-          {
-            "text": "A 的黑块分布与“只翻转该组”一致；B、C、D 都多翻或少翻了格子。"
-          }
-        ],
-        [
-          {
-            "text": "【答案】",
-            "style": "strong"
-          },
-          {
-            "text": "选 "
-          },
-          {
-            "text": "A",
-            "style": "highlight-green"
+            "text": "相邻比较",
+            "style": "concept-orange"
           },
           {
             "text": "。"
           }
+        ],
+        [
+          {
+            "text": "【先看变化少的部分】",
+            "style": "strong"
+          },
+          {
+            "text": "不动区域太多，逐格核对反而慢；本题每次只有一排变化，直接看发生变化的那一排。"
+          }
+        ],
+        [
+          {
+            "text": "【前两步】",
+            "style": "strong"
+          },
+          {
+            "text": "图 1-2 是第一排黑白互换，图 2-3 是第二排黑白互换。"
+          }
+        ],
+        [
+          {
+            "text": "【继续往下】",
+            "style": "strong"
+          },
+          {
+            "text": "图 3-4 轮到第三排，图 4-5 轮到第四排，变化区域依次向下。"
+          }
+        ],
+        [
+          {
+            "text": "【推出问号】",
+            "style": "strong"
+          },
+          {
+            "text": "下一步轮到第五排进行"
+          },
+          {
+            "text": "黑白互换",
+            "style": "concept-purple"
+          },
+          {
+            "text": "，其余四排保持不变，对应 A。"
+          }
+        ],
+        [
+          {
+            "text": "【秒题思路】",
+            "style": "strong"
+          },
+          {
+            "text": "确定本题属于"
+          },
+          {
+            "text": "相邻比较",
+            "style": "concept-orange"
+          },
+          {
+            "text": "、每次只变一排后，可以抓住一个“像”字：正确选项应与题干最后一幅图"
+          },
+          {
+            "text": "最像",
+            "style": "underline-wavy"
+          },
+          {
+            "text": "。四个选项中，A 保留的相同区域最多，可以快速锁定。这个方法只在已经确定是相邻比较、且变化区域很少时使用。"
+          }
         ]
       ],
+      "analysisSupplements": [
+        {
+          "id": "tuxing-c1-p7-q02-s1",
+          "insertAfterLine": 2,
+          "embeddedMedia": {
+            "src": "assets/52ed9d939f675dd5bcb8a7b00902d496ff753b23ae74f745c24bd2c2fbe3d4df.png",
+            "alt": "例17过程图：第一排黑白互换",
+            "maxWidth": "18rem"
+          }
+        },
+        {
+          "id": "tuxing-c1-p7-q02-s2",
+          "insertAfterLine": 2,
+          "embeddedMedia": {
+            "src": "assets/d3ae131c2016ec41979c866caf87f229702d8b353d759dd1ae5cf07e72878bee.png",
+            "alt": "例17过程图：第二排黑白互换",
+            "maxWidth": "18rem"
+          }
+        },
+        {
+          "id": "tuxing-c1-p7-q02-s3",
+          "insertAfterLine": 3,
+          "embeddedMedia": {
+            "src": "assets/5e7d2a644b386de23044a37740e465d3dbecf2eaa684f64d7c8645240e76f629.png",
+            "alt": "例17过程图：第三排黑白互换",
+            "maxWidth": "18rem"
+          }
+        },
+        {
+          "id": "tuxing-c1-p7-q02-s4",
+          "insertAfterLine": 3,
+          "embeddedMedia": {
+            "src": "assets/7cb5537c30da3ac539fbb32308eb07863773cbd2e4f368ef364bb0895e6fefba.png",
+            "alt": "例17过程图：第四排黑白互换",
+            "maxWidth": "18rem"
+          }
+        },
+        {
+          "id": "tuxing-c1-p7-q02-s5",
+          "insertAfterLine": 4,
+          "embeddedMedia": {
+            "src": "assets/ccaa642f447418cd3b0049162879ab862d501ab9d52a2e2fd2807e1ff587b5de.png",
+            "alt": "例17过程图：第五排黑白互换后选择A",
+            "maxWidth": "27rem"
+          }
+        }
+      ],
+      "title": "例17 相邻比较 + 颜色 · 讲义印17/笔记P12",
       "answerVerified": true,
-      "answerSource": "answer-key",
-      "answerNote": "讲义参考答案 印104–105：第一节 位置规律与相邻比较 相邻比较",
-      "showAnalysisToggle": true,
-      "defaultShowAnalysis": false
-    },
-    {
-      "id": "tuxing-c1-p7-b8",
-      "type": "media",
-      "title": "第一讲章末：相邻比较思维导图",
-      "src": "assets/293a31240d1827bee89104064a2ac79560131a83c07b947c3ccb5ab6120b8815.png",
-      "alt": "相邻比较思维导图",
-      "maxWidth": "46rem",
-      "caption": "讲义印17：部分图案不动 → 相邻比较；再看动的是颜色还是移动。"
+      "answerSource": "shanganla",
+      "answerNote": "上岸啦图推命题思维（2027）· tuxingtuili2027-c1-p6 · 页面答案 A"
     },
     {
       "id": "tuxing-c1-p7-b9",
-      "type": "tip",
-      "variant": "summary",
-      "title": "本页总结",
-      "content": [
-        [
-          {
-            "text": "有图案不动 → 相邻比较；先找不动，再看动的是移动还是颜色。"
-          }
-        ],
-        [
-          {
-            "text": "相邻两幅逐格对比，锚点不动，其余图案按位移量/翻转组验证。"
-          }
-        ],
-        [
-          {
-            "text": "第一讲收口：位置规律 = 平移 + 旋转/翻转 + 相邻比较。"
-          }
-        ]
-      ]
-    },
-    {
-      "id": "tuxing-c1-p7-b10",
-      "type": "cta-panel",
-      "title": "下一讲",
-      "content": [
-        [
-          {
-            "text": "第一讲结束。下一讲从“完全一样”转到“部分一样”：先补位置规律，再进入样式规律（加减同异/黑白运算）。"
-          }
-        ]
-      ],
-      "actions": [
+      "type": "mind-map",
+      "title": "本讲串讲脑图",
+      "rootTitle": "位置规律与相邻比较",
+      "rootSubtitle": [
         {
-          "label": "进入第二讲 2.1",
-          "targetPageId": "tuxing-c2-p1"
+          "text": "先分平移、旋转与翻转。看到部分图案不动，再转到相邻比较"
+        }
+      ],
+      "rootTone": "orange",
+      "maxWidth": "72rem",
+      "branches": [
+        {
+          "id": "tuxing-c1-p7-position-recap-translation",
+          "title": "平移",
+          "tone": "orange",
+          "children": [
+            {
+              "id": "tuxing-c1-p7-position-recap-grid",
+              "title": "宫格类：9 / 16 / 25 / 蜂窝",
+              "tone": "cyan",
+              "children": [
+                {
+                  "id": "tuxing-c1-p7-position-recap-grid-regular",
+                  "title": "内部有规律",
+                  "titleTags": [
+                    {
+                      "text": "内外分开看",
+                      "style": "concept-orange"
+                    }
+                  ],
+                  "tone": "blue",
+                  "collapseChildren": true,
+                  "children": [
+                    {
+                      "id": "tuxing-c1-p7-position-recap-grid-regular-16",
+                      "title": "16 宫格",
+                      "tone": "blue",
+                      "children": [
+                        {
+                          "id": "tuxing-c1-p7-position-recap-q16-stars",
+                          "title": "元素移动（C）",
+                          "subtitle": [
+                            {
+                              "text": "内部五角星有规律，先内外分开；选项内部相同，再看外圈，先分析数量少的交叉，最后比较 A、C。"
+                            }
+                          ],
+                          "media": [
+                            {
+                              "src": "assets/a6998c4a50a4c8a3ddf619d5e46054bf7277f9dda0bceb0711e1ef39a22018d9.png",
+                              "alt": "串讲题图：16 宫格五角星与交叉内外分开题",
+                              "maxWidth": "26rem"
+                            }
+                          ],
+                          "tone": "blue"
+                        },
+                        {
+                          "id": "tuxing-c1-p7-position-recap-q16-endpoints",
+                          "title": "端点移动（B）",
+                          "subtitle": [
+                            {
+                              "text": "每幅图都有两个端点；内部端点逆时针一步，外部端点顺时针一步。"
+                            }
+                          ],
+                          "media": [
+                            {
+                              "src": "assets/fcbc165ed93aa34998a8e3b557b8af15a4847ca319e4ac096f830074acf6067a.png",
+                              "alt": "串讲题图：16 宫格内外端点反向移动题",
+                              "maxWidth": "26rem"
+                            }
+                          ],
+                          "tone": "cyan"
+                        },
+                        {
+                          "id": "tuxing-c1-p7-position-recap-q16-vertices",
+                          "title": "顶点移动（A）",
+                          "subtitle": [
+                            {
+                              "text": "面积、周长都不适合作为规律，转看三个顶点；内部共同顶点逆时针一步即可确定答案。"
+                            }
+                          ],
+                          "media": [
+                            {
+                              "src": "assets/08ae5d9dada70ef7928a0c67bf0d4a89ce8ce6c4c5c2e0dbb3c674647b9948da.png",
+                              "alt": "串讲题图：16 宫格三角形顶点移动题",
+                              "maxWidth": "24rem"
+                            }
+                          ],
+                          "tone": "orange"
+                        }
+                      ]
+                    },
+                    {
+                      "id": "tuxing-c1-p7-position-recap-q25-inner-outer",
+                      "title": "25 宫格｜内外分开（A）",
+                      "subtitle": [
+                        {
+                          "text": "内部均有 5 个小球；先看内圈唯一的相邻二连块，再看外圈唯一的二连块。"
+                        }
+                      ],
+                      "media": [
+                        {
+                          "src": "assets/e5da7fbd1fdd01aa173ed83d458f35e1017c5d2b5645c167daa669e6aa358749.png",
+                          "alt": "串讲题图：25 宫格内外二连块移动题",
+                          "maxWidth": "26rem"
+                        }
+                      ],
+                      "tone": "blue"
+                    },
+                    {
+                      "id": "tuxing-c1-p7-position-recap-q-honeycomb-inner-outer",
+                      "title": "蜂窝类｜内外分开（A）",
+                      "subtitle": [
+                        {
+                          "text": "总数相同且内部均有 1 个三角形；内部逆时针一步即可确定答案。"
+                        }
+                      ],
+                      "media": [
+                        {
+                          "src": "assets/8abccef45a791a9a3681115c4b68376fccd97ce57b27a5ff2d7008649a4eee3d.png",
+                          "alt": "串讲题图：蜂窝类内部三角形移动题",
+                          "maxWidth": "20rem"
+                        }
+                      ],
+                      "tone": "cyan"
+                    }
+                  ]
+                },
+                {
+                  "id": "tuxing-c1-p7-position-recap-grid-irregular",
+                  "title": "内部无规律",
+                  "tone": "orange",
+                  "children": [
+                    {
+                      "id": "tuxing-c1-p7-position-recap-grid-normal",
+                      "title": "常规平移",
+                      "subtitle": [
+                        {
+                          "text": "上下左右、斜向运动，方向可以变化 "
+                        },
+                        {
+                          "text": "① 大图案",
+                          "style": "concept-teal"
+                        },
+                        {
+                          "text": " "
+                        },
+                        {
+                          "text": "② 数个数",
+                          "style": "concept-blue"
+                        }
+                      ],
+                      "tone": "orange",
+                      "collapseChildren": true,
+                      "children": [
+                        {
+                          "id": "tuxing-c1-p7-position-recap-q-regular-vertical",
+                          "title": "上下移动（C）",
+                          "subtitle": [
+                            {
+                              "text": "内部无规律时回到常规平移，本题按竖直方向移动。"
+                            }
+                          ],
+                          "media": [
+                            {
+                              "src": "assets/8463f99b759856e2d5e5dfea0a8005172b5d92cdafbc421cf209b67ab3ae3ffe.png",
+                              "alt": "串讲题图：常规平移上下移动题",
+                              "maxWidth": "25rem"
+                            }
+                          ],
+                          "tone": "orange"
+                        },
+                        {
+                          "id": "tuxing-c1-p7-position-recap-q-regular-direction-change",
+                          "title": "方向变化（B）",
+                          "subtitle": [
+                            {
+                              "text": "先用图形较少的一排判断“右上、右下”交替；图形较多时找 C 形、菱形等大图案。"
+                            }
+                          ],
+                          "media": [
+                            {
+                              "src": "assets/b00ad8f4bd566b094952d29546af29f18994a397e849638f7a3bdd165d38ff06.png",
+                              "alt": "串讲题图：常规平移方向变化题",
+                              "maxWidth": "11rem"
+                            }
+                          ],
+                          "tone": "amber"
+                        }
+                      ]
+                    },
+                    {
+                      "id": "tuxing-c1-p7-position-recap-grid-unusual",
+                      "title": "非常规平移",
+                      "subtitle": [
+                        {
+                          "text": "低频变形 "
+                        },
+                        {
+                          "text": "16 宫格拆成两部分",
+                          "style": "concept-green"
+                        }
+                      ],
+                      "tone": "green",
+                      "collapseChildren": true,
+                      "children": [
+                        {
+                          "id": "tuxing-c1-p7-position-recap-q-split-two",
+                          "title": "拆分两部分（A）",
+                          "subtitle": [
+                            {
+                              "text": "横向拆开代表两个规律：上半部分绕圈转，下半部分整体向左移动。"
+                            }
+                          ],
+                          "media": [
+                            {
+                              "src": "assets/bc216cf654b33f45b4f12c4f26ddb01420ef70c8a1a47f261821b68948154a9a.png",
+                              "alt": "串讲题图：16 宫格上下两部分分别变化题",
+                              "maxWidth": "11rem"
+                            }
+                          ],
+                          "tone": "green"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "tuxing-c1-p7-position-recap-hidden-frame",
+              "title": "隐藏外框",
+              "subtitle": [
+                {
+                  "text": "先分内部、外部 "
+                },
+                {
+                  "text": "① 就近原则",
+                  "style": "concept-teal"
+                },
+                {
+                  "text": " "
+                },
+                {
+                  "text": "② 找特殊",
+                  "style": "concept-cyan"
+                }
+              ],
+              "tone": "green",
+              "collapseChildren": true,
+              "children": [
+                {
+                  "id": "tuxing-c1-p7-position-recap-q-hidden-basic",
+                  "title": "内外分开（A）",
+                  "subtitle": [
+                    {
+                      "text": "内圈逆时针两步，外圈顺时针一步；头部不好判断时，可以反过来看尾部。"
+                    }
+                  ],
+                  "media": [
+                    {
+                      "src": "assets/667fa4ad3299c44c3c53a7ba0ec8302df2bd404087d6af40ec35df4c312a51ad.png",
+                      "alt": "串讲题图：隐藏外框内外分别移动题",
+                      "maxWidth": "24rem"
+                    }
+                  ],
+                  "tone": "green"
+                },
+                {
+                  "id": "tuxing-c1-p7-position-recap-q-hidden-special",
+                  "title": "找特殊（A）",
+                  "subtitle": [
+                    {
+                      "text": "先找唯一的斜线；出现两根候选斜线时，优先取离原位置更近的一根，恢复菱形轨迹。"
+                    }
+                  ],
+                  "media": [
+                    {
+                      "src": "assets/9a6ff9b89ea09672c45a3648350a25e55d67715130b50cd9318bd15b05209a08.png",
+                      "alt": "串讲题图：隐藏外框找特殊与就近判断题",
+                      "maxWidth": "22rem"
+                    }
+                  ],
+                  "tone": "cyan"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "tuxing-c1-p7-position-recap-rotation",
+          "title": "旋转 / 翻转",
+          "titleTags": [
+            {
+              "text": "时针法",
+              "style": "concept-teal"
+            },
+            {
+              "text": " "
+            },
+            {
+              "text": "箭头法",
+              "style": "concept-cyan"
+            }
+          ],
+          "tone": "purple",
+          "collapseChildren": true,
+          "children": [
+            {
+              "id": "tuxing-c1-p7-position-recap-rotation-group",
+              "title": "旋转",
+              "tone": "purple",
+              "children": [
+                {
+                  "id": "tuxing-c1-p7-position-recap-q-rotation-basic",
+                  "title": "内外反向（B）",
+                  "subtitle": [
+                    {
+                      "text": "外部顺时针旋转 90°，内部逆时针旋转 90°。"
+                    }
+                  ],
+                  "media": [
+                    {
+                      "src": "assets/1e9920825d762ed8bcd8d8073e0d40561190c3bd4ba3968897069e2bb81af823.png",
+                      "alt": "串讲题图：内外反向旋转题",
+                      "maxWidth": "13rem"
+                    }
+                  ],
+                  "tone": "purple"
+                },
+                {
+                  "id": "tuxing-c1-p7-position-recap-q-rotation-move",
+                  "title": "结合移动（A）",
+                  "subtitle": [
+                    {
+                      "text": "三角形整体下移，同时顺时针旋转 90°。"
+                    }
+                  ],
+                  "media": [
+                    {
+                      "src": "assets/d7e925240f914788708cd6a95e48299358ebe6420151bac7768115ac19ab532e.png",
+                      "alt": "串讲题图：旋转加移动题",
+                      "maxWidth": "25rem"
+                    }
+                  ],
+                  "tone": "orange"
+                }
+              ]
+            },
+            {
+              "id": "tuxing-c1-p7-position-recap-q-distinguish-rotation-flip",
+              "title": "区分旋转与翻转（D）",
+              "subtitle": [
+                {
+                  "text": "用箭头法比较半圆在箭头左边还是右边，先分出 1、3、5 和 2、4、6；再看整体逆时针旋转 90°确定 D。"
+                }
+              ],
+              "media": [
+                {
+                  "src": "assets/993cc042f3df741a9c0fe5c34e2ae1e8728357dd0e7732b98829122b2e5adc85.png",
+                  "alt": "串讲题图：用箭头法区分旋转与翻转题",
+                  "maxWidth": "24rem"
+                }
+              ],
+              "tone": "cyan"
+            }
+          ]
+        },
+        {
+          "id": "tuxing-c1-p7-position-recap-adjacent",
+          "title": "相邻比较",
+          "subtitle": [
+            {
+              "text": "判定信号 "
+            },
+            {
+              "text": "部分图案不动",
+              "style": "concept-orange"
+            }
+          ],
+          "tone": "rose",
+          "children": [
+            {
+              "id": "tuxing-c1-p7-position-recap-adjacent-moving",
+              "title": "动的部分",
+              "tone": "orange",
+              "collapseChildren": true,
+              "children": [
+                {
+                  "id": "tuxing-c1-p7-position-recap-q-adjacent-move",
+                  "title": "位置移动（A）",
+                  "subtitle": [
+                    {
+                      "text": "先找不动区域，按“下、左、上、右”轮换；再看动的小球统一顺时针旋转 90°。"
+                    }
+                  ],
+                  "media": [
+                    {
+                      "src": "assets/fd41548cdb3fef6bcaca33ce3300e2f906bc4bd859afff85318d9e51afd1fde5.png",
+                      "alt": "串讲题图：相邻比较位置移动题",
+                      "maxWidth": "24rem"
+                    }
+                  ],
+                  "tone": "orange"
+                },
+                {
+                  "id": "tuxing-c1-p7-position-recap-q-adjacent-color",
+                  "title": "颜色互换（A）",
+                  "subtitle": [
+                    {
+                      "text": "大部分不动时只看正在变化的一排；变化位置逐排下移，每次黑白互换。"
+                    }
+                  ],
+                  "media": [
+                    {
+                      "src": "assets/1d6774b57cb54da66d11b85fbfe33cc1ead27e002559469673ab627f27c558b1.png",
+                      "alt": "串讲题图：相邻比较颜色互换题",
+                      "maxWidth": "24rem"
+                    }
+                  ],
+                  "tone": "purple"
+                }
+              ]
+            },
+            {
+              "id": "tuxing-c1-p7-position-recap-adjacent-static",
+              "title": "不动的部分",
+              "subtitle": [
+                {
+                  "text": "先找哪些保持不变"
+                }
+              ],
+              "tone": "blue"
+            }
+          ]
         }
       ]
     }
