@@ -1,0 +1,298 @@
+"use client";
+
+import { useMemo, useState } from "react";
+import { Grid3X3, Keyboard, PenTool, Send } from "lucide-react";
+import { createDefaultProfile, layoutBlock } from "@kg/tutorial/shenlun-layout";
+import type { ShenlunInputMedium } from "@kg/db";
+import { cn } from "@/lib/cn";
+
+const GRID_PROFILE = createDefaultProfile();
+
+function layoutShenlunText(text: string, capacity: number) {
+  return layoutBlock(
+    { blockId: "shenlun-answer", blockTitle: "作答", text, capacity },
+    GRID_PROFILE,
+  );
+}
+
+export function countNonSpaceChars(text: string): number {
+  return text.replace(/\s+/g, "").length;
+}
+
+export function WritingEditor({
+  answerText,
+  inputMedium,
+  wordLimitMax,
+  wordLimitLabel,
+  placeholder,
+  submitLabel,
+  submitting,
+  onChangeText,
+  onChangeMedium,
+  onSubmit,
+}: {
+  answerText: string;
+  inputMedium: ShenlunInputMedium;
+  wordLimitMax: number | null;
+  wordLimitLabel: string | null;
+  placeholder: string;
+  submitLabel: string;
+  submitting: boolean;
+  onChangeText: (text: string, charCount: number, gridCells: number) => void;
+  onChangeMedium: (medium: ShenlunInputMedium) => void;
+  onSubmit: (paperEstimatedChars?: number) => void;
+}) {
+  const [viewMode, setViewMode] = useState<"text" | "grid">("text");
+  const [paperChars, setPaperChars] = useState(
+    wordLimitMax ? String(Math.round(wordLimitMax * 0.9)) : "",
+  );
+
+  const charCount = useMemo(() => countNonSpaceChars(answerText), [answerText]);
+
+  const gridLayout = useMemo(() => {
+    const capacity = wordLimitMax ?? 1200;
+    return layoutShenlunText(answerText, capacity);
+  }, [answerText, wordLimitMax]);
+
+  const gridCells = gridLayout.occupiedCellCount;
+  const limit = wordLimitMax ?? 0;
+  const ratio = limit > 0 ? charCount / limit : 0;
+  const isOverflow = limit > 0 && charCount > limit;
+  const isSweetSpot = limit > 0 && ratio >= 0.85 && ratio <= 1.0;
+
+  // 仅渲染已占行 + 2 行缓冲（大作文 1200 字也保持流畅）
+  const visibleRows = useMemo(() => {
+    const lastNonEmpty = gridLayout.rows.reduce(
+      (last, row, idx) =>
+        row.cells.some((c) => !c.empty) ? idx : last,
+      -1,
+    );
+    const count = Math.max(8, Math.min(gridLayout.rows.length, lastNonEmpty + 3));
+    return gridLayout.rows.slice(0, count);
+  }, [gridLayout.rows]);
+
+  return (
+    <div data-shenlun-editor className="flex flex-1 flex-col space-y-2.5">
+      {/* 媒介切换 + 字数红线指示 */}
+      <div className="flex flex-wrap items-center justify-between gap-2 text-2xs">
+        <div className="inline-flex rounded-control border border-line bg-surface-2 p-0.5">
+          <button
+            type="button"
+            onClick={() => onChangeMedium("keyboard")}
+            className={cn(
+              "inline-flex items-center gap-1 rounded-[4px] px-2 py-1 font-medium transition-colors",
+              inputMedium === "keyboard"
+                ? "bg-surface text-ink"
+                : "text-muted hover:text-ink",
+            )}
+          >
+            <Keyboard className="size-3" />
+            电脑作答
+          </button>
+          <button
+            type="button"
+            data-shenlun-paper-medium-btn
+            onClick={() => onChangeMedium("paper")}
+            className={cn(
+              "inline-flex items-center gap-1 rounded-[4px] px-2 py-1 font-medium transition-colors",
+              inputMedium === "paper"
+                ? "bg-surface text-ink"
+                : "text-muted hover:text-ink",
+            )}
+          >
+            <PenTool className="size-3" />
+            纸笔手写
+          </button>
+        </div>
+
+        {inputMedium === "keyboard" && (
+          <div className="flex items-center gap-2">
+            <button
+              type="button"
+              onClick={() =>
+                setViewMode((v) => (v === "text" ? "grid" : "text"))
+              }
+              className={cn(
+                "inline-flex items-center gap-1 rounded-control border px-2 py-1 transition-colors",
+                viewMode === "grid"
+                  ? "border-mark/50 bg-mark/15 text-mark"
+                  : "border-line text-muted hover:text-ink",
+              )}
+            >
+              <Grid3X3 className="size-3" />
+              {viewMode === "grid" ? "返回编辑" : "25格答题纸"}
+            </button>
+            <span
+              className={cn(
+                "num font-medium",
+                isOverflow
+                  ? "text-negative"
+                  : isSweetSpot
+                    ? "text-positive"
+                    : "text-muted",
+              )}
+            >
+              {charCount} 字 / {gridCells} 格
+              {wordLimitLabel ? `（${wordLimitLabel}）` : ""}
+            </span>
+          </div>
+        )}
+      </div>
+
+      {/* 字数进度条 */}
+      {inputMedium === "keyboard" && limit > 0 && (
+        <div className="h-1 w-full overflow-hidden rounded-full bg-surface-2">
+          <div
+            className={cn(
+              "h-full transition-[width]",
+              isOverflow
+                ? "bg-negative"
+                : isSweetSpot
+                  ? "bg-positive"
+                  : "bg-accent",
+            )}
+            style={{ width: `${Math.min(100, Math.round(ratio * 100))}%` }}
+          />
+        </div>
+      )}
+
+      {/* 主书写区 */}
+      {inputMedium === "paper" ? (
+        <div
+          data-shenlun-paper-panel
+          className="flex flex-1 flex-col justify-between gap-4 rounded-card border border-dashed border-line bg-surface-2/40 p-5"
+        >
+          <div className="space-y-2">
+            <p className="text-sm font-medium text-ink">
+              纸笔手写模式（在纸质方格纸上独立作答）
+            </p>
+            <p className="text-xs leading-6 text-muted">
+              左侧材料与顶部计时器正常运转。写完后无需重新敲字，直接点击下方「交卷并进入复盘」，即可逐点对照参考答案、标记统一错因，或复制外部
+              AI 精批 Prompt 配合照片批改。
+            </p>
+            <div className="pt-2">
+              <label className="block text-2xs text-subtle">
+                估算手写字数（可选）
+              </label>
+              <input
+                type="number"
+                min={0}
+                value={paperChars}
+                onChange={(e) => setPaperChars(e.target.value)}
+                placeholder="例如 240"
+                className="mt-1 w-36 rounded-control border border-line bg-surface px-2.5 py-1.5 text-xs text-ink num"
+              />
+            </div>
+            <div className="pt-1">
+              <label className="block text-2xs text-subtle">
+                可选：粘贴 OCR 识别文本（用于二稿 Diff 或 AI 精批）
+              </label>
+              <textarea
+                value={answerText}
+                onChange={(e) => {
+                  const val = e.target.value;
+                  const c = countNonSpaceChars(val);
+                  const g = layoutShenlunText(val, wordLimitMax ?? 1200).occupiedCellCount;
+                  onChangeText(val, c, g);
+                }}
+                rows={4}
+                placeholder="留空也可以直接交卷进入复盘…"
+                className="mt-1 w-full rounded-control border border-line bg-surface p-2.5 text-xs leading-6 text-ink focus:border-accent"
+              />
+            </div>
+          </div>
+          <div className="flex justify-end">
+            <button
+              type="button"
+              disabled={submitting}
+              data-shenlun-submit
+              onClick={() => onSubmit(Number(paperChars) || charCount)}
+              className="inline-flex min-h-10 items-center gap-1.5 rounded-control bg-accent px-4 text-xs font-medium text-accent-ink transition-opacity hover:opacity-90 disabled:opacity-40"
+            >
+              <Send className="size-3.5" />
+              {submitting ? "提交中…" : submitLabel}
+            </button>
+          </div>
+        </div>
+      ) : viewMode === "grid" ? (
+        <div className="flex flex-1 flex-col justify-between gap-2">
+          <div
+            data-shenlun-grid-view
+            className="max-h-[460px] flex-1 overflow-y-auto rounded-card border border-line bg-surface-2/60 p-2"
+          >
+            {visibleRows.map((row) => (
+              <div
+                key={row.index}
+                className="grid gap-px"
+                style={{ gridTemplateColumns: "repeat(25, minmax(0, 1fr))" }}
+              >
+                {row.cells.map((cell) => (
+                  <span
+                    key={`${row.index}-${cell.column}`}
+                    className={cn(
+                      "flex aspect-square items-center justify-center border text-[11px] leading-none",
+                      cell.empty
+                        ? "border-line/50 text-transparent"
+                        : cell.overflow
+                          ? "border-negative/50 bg-negative/15 text-negative"
+                          : "border-line bg-surface text-ink",
+                    )}
+                  >
+                    {cell.empty ? "·" : cell.display}
+                  </span>
+                ))}
+              </div>
+            ))}
+          </div>
+          <div className="flex items-center justify-between text-2xs text-subtle">
+            <span>25 格/行 · 标点挤格按常规申论答题纸排布</span>
+            <button
+              type="button"
+              disabled={submitting || answerText.trim().length === 0}
+              data-shenlun-submit
+              onClick={() => onSubmit()}
+              className="inline-flex min-h-9 items-center gap-1.5 rounded-control bg-accent px-4 text-xs font-medium text-accent-ink disabled:opacity-40"
+            >
+              <Send className="size-3.5" />
+              {submitting ? "提交中…" : submitLabel}
+            </button>
+          </div>
+        </div>
+      ) : (
+        <div className="flex flex-1 flex-col gap-2">
+          <textarea
+            data-shenlun-textarea
+            value={answerText}
+            onChange={(e) => {
+              const val = e.target.value;
+              const c = countNonSpaceChars(val);
+              const g = layoutShenlunText(val, wordLimitMax ?? 1200).occupiedCellCount;
+              onChangeText(val, c, g);
+            }}
+            placeholder={placeholder}
+            className="min-h-[280px] flex-1 resize-none rounded-card border border-line bg-surface p-3.5 text-[14.5px] leading-[1.85] text-ink focus:border-accent"
+          />
+          <div className="flex items-center justify-between gap-2">
+            <span className="text-2xs text-subtle">
+              {isOverflow
+                ? `已超出上限 ${charCount - limit} 字，建议精简`
+                : isSweetSpot
+                  ? "字数已进入理想区（85%–100%）"
+                  : "自动保存草稿至本机 learning.db"}
+            </span>
+            <button
+              type="button"
+              disabled={submitting || answerText.trim().length === 0}
+              data-shenlun-submit
+              onClick={() => onSubmit()}
+              className="inline-flex min-h-10 items-center gap-1.5 rounded-control bg-accent px-4 text-xs font-medium text-accent-ink transition-opacity hover:opacity-90 disabled:opacity-40"
+            >
+              <Send className="size-3.5" />
+              {submitting ? "提交中…" : submitLabel}
+            </button>
+          </div>
+        </div>
+      )}
+    </div>
+  );
+}

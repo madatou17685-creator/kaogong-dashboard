@@ -148,7 +148,7 @@ export const tutorialPracticeGroup: CheckGroup = {
         );
         const keepsShenlun =
           review.includes("shenlun-fangfa") &&
-          review.includes("ReviewCenter");
+          (review.includes("ReviewCenter") || review.includes('redirect("/shenlun/review")'));
         const redirectsXingce =
           review.includes("redirect(`/tutorials/notebook") &&
           review.includes("redirect(`/tutorials/practice") &&

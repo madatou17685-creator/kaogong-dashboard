@@ -3,7 +3,6 @@
 import { useState } from "react";
 import { Download } from "lucide-react";
 import { readStoredProgress } from "@/components/tutorial/use-tutorial-progress";
-import { readStoredShenlunProgress } from "@/components/tutorial/use-shenlun-progress";
 import { readStoredDrillProgress } from "@/components/tutorial/drill-storage";
 import { DRILL_TUTORIAL_KEYS } from "@/lib/tutorial-drill";
 import { buildTutorialProgressExport } from "@/lib/tutorial-progress-export";
@@ -28,19 +27,10 @@ export function ExportProgressButton({
         (key) => [key, readStoredDrillProgress(key)],
       ),
     );
-    const shenlun = includesShenlun
-      ? readStoredShenlunProgress()
-      : null;
     const payload = buildTutorialProgressExport({
       tutorials,
       drills,
-      shenlun: shenlun
-        ? {
-            storageKey: "kg:shenlun:v1",
-            progress: shenlun.progress,
-            error: shenlun.error,
-          }
-        : null,
+      shenlun: null,
       exportedAt: new Date().toISOString(),
     });
     const blob = new Blob([JSON.stringify(payload, null, 2)], {

@@ -1,0 +1,153 @@
+import type {
+  RawShenlunEssayCriterion,
+  RawShenlunReference,
+  RawShenlunRubricPoint,
+  ShenlunBankProvince,
+  ShenlunMaterial,
+  ShenlunWordLimit,
+} from "@kg/tutorial";
+import type { ShenlunEssayDrill } from "@kg/tutorial/shenlun-essay-drills";
+import type { ShenlunMethodModelArtifact } from "@kg/tutorial/shenlun-method-model";
+
+export type ShenlunProvinceFilter = "all" | ShenlunBankProvince;
+
+export interface ShenlunAuditScaffold {
+  scope: string;
+  object: string;
+  questionType: string;
+  form: string;
+}
+
+export interface ShenlunEssayOutlineScaffold {
+  themeType: string;
+  title: string;
+  thesis: string;
+  points: [string, string, string];
+  materialBasis: string;
+}
+
+export interface ShenlunScaffoldData {
+  audit?: ShenlunAuditScaffold;
+  essayOutline?: ShenlunEssayOutlineScaffold;
+}
+
+export interface ShenlunUnifiedQuestionProjection {
+  questionKey: string;
+  paperId: string;
+  paperTitle: string;
+  province: ShenlunBankProvince;
+  provinceLabel: string;
+  year: number;
+  questionId: string;
+  ordinal: number;
+  questionType: string;
+  isEssay: boolean;
+  isShortReview: boolean;
+  title: string;
+  prompt: string;
+  requirements: readonly string[];
+  wordLimit: ShenlunWordLimit | null;
+  maxScore: number | null;
+  questionHash: string;
+  rubricVersion: string;
+  reviewMode: "coverage" | "essay";
+  questionMaterialIds: readonly string[];
+  paperMaterials: readonly ShenlunMaterial[];
+  references: readonly RawShenlunReference[];
+  points: readonly RawShenlunRubricPoint[];
+  essayCriteria: readonly RawShenlunEssayCriterion[];
+  answerNote: string | null;
+  sourceLabel: string;
+  isRecollection: boolean;
+  /** 可选：来自 20 份 method-models 的审题与陷阱句透视资产 */
+  methodModel: ShenlunMethodModelArtifact | null;
+  /** 可选：来自 11 份大作文拆题的范文结构解剖 */
+  essayDrill: ShenlunEssayDrill | null;
+  /** 同卷前后题导航 */
+  neighbors: {
+    previousQuestionId: string | null;
+    nextQuestionId: string | null;
+    index: number;
+    total: number;
+  };
+}
+
+import type {
+  ShenlunAnnotationTag,
+  ShenlunUnifiedErrorCause,
+} from "@kg/db";
+
+export const SHENLUN_UNIFIED_ERROR_CAUSES: readonly ShenlunUnifiedErrorCause[] =
+  [
+    "audit-drift",
+    "material-miss",
+    "process-as-result",
+    "grouping-weak",
+    "word-overflow",
+    "format-defect",
+  ] as const;
+
+export const SHENLUN_ERROR_CAUSE_META: Record<
+  ShenlunUnifiedErrorCause,
+  { label: string; shortLabel: string; hint: string }
+> = {
+  "audit-drift": {
+    label: "审题偏差",
+    shortLabel: "审题偏差",
+    hint: "作答对象、材料范围、文体或限定要求抓偏",
+  },
+  "material-miss": {
+    label: "材料漏读",
+    shortLabel: "材料漏读",
+    hint: "遗漏关键段落或藏在事例背后的隐含采分点",
+  },
+  "process-as-result": {
+    label: "要素混淆",
+    shortLabel: "要素混淆",
+    hint: "把做法/流程/背景当成效，或把现象当原因",
+  },
+  "grouping-weak": {
+    label: "归并失序",
+    shortLabel: "归并失序",
+    hint: "分类维度混乱、总括词不准或要点重复堆砌",
+  },
+  "word-overflow": {
+    label: "表达冗余",
+    shortLabel: "表达冗余",
+    hint: "超字数红线、大白话照抄或语言不够精炼规范",
+  },
+  "format-defect": {
+    label: "格式/结构缺漏",
+    shortLabel: "格式结构",
+    hint: "公文缺标题/称谓/落款，或大作文论点结构失衡",
+  },
+};
+
+export const SHENLUN_ANNOTATION_TAGS: readonly ShenlunAnnotationTag[] = [
+  "problem",
+  "cause",
+  "measure",
+  "effect",
+  "quote",
+] as const;
+
+export const SHENLUN_ANNOTATION_TAG_META: Record<
+  ShenlunAnnotationTag,
+  { label: string; shortcut: string }
+> = {
+  problem: { label: "问题/短板", shortcut: "1" },
+  cause: { label: "原因/背景", shortcut: "2" },
+  measure: { label: "做法/对策", shortcut: "3" },
+  effect: { label: "成效/意义", shortcut: "4" },
+  quote: { label: "观点/金句", shortcut: "5" },
+};
+
+export function isShenlunShortReviewTitle(title: string): boolean {
+  return /短评|微评论/u.test(title);
+}
+
+export function shenlunProvinceShortLabel(
+  province: ShenlunBankProvince,
+): string {
+  return province === "zhejiang-a" ? "浙江 A" : "江苏 A";
+}

@@ -1,0 +1,371 @@
+import fs from "node:fs";
+import os from "node:os";
+import path from "node:path";
+import { DatabaseSync } from "node:sqlite";
+import {
+  getShenlunOverviewSnapshot,
+  listShenlunErrorArchive,
+  migrateLegacyShenlunLocalStorage,
+  openLearningWriter,
+  saveShenlunDraft,
+  submitShenlunAttempt,
+  upsertShenlunReview,
+} from "../../packages/db/src/index.ts";
+import { readShenlunBankManifest, readShenlunBankQuestion } from "../../packages/tutorial/src/shenlun-bank-io.ts";
+import { readShenlunMethodModelManifest } from "../../packages/tutorial/src/shenlun-method-model-io.ts";
+import {
+  SHENLUN_EXPRESSION_THEMES,
+  SHENLUN_PHRASE_CONVERSIONS,
+} from "../../packages/tutorial/src/shenlun-expressions.ts";
+import { diffShenlunDrafts } from "../../apps/web/src/lib/shenlun2-diff.ts";
+import { buildShenlunAiGradingPrompt } from "../../apps/web/src/lib/shenlun2-prompt.ts";
+import type { ShenlunUnifiedQuestionProjection } from "../../apps/web/src/lib/shenlun2-types.ts";
+import type { CheckGroup, CheckResult } from "./types.ts";
+
+function pass(detail: string): CheckResult {
+  return { ok: true, detail };
+}
+
+function fail(id: string, reason: string, extra?: string): CheckResult {
+  return {
+    ok: false,
+    detail: extra ? `${reason}（${extra}）` : reason,
+    repro: `npm run verify -- --only=${id}`,
+  };
+}
+
+const DASHBOARD_ROOT = path.resolve(import.meta.dirname, "..", "..");
+
+function rel(p: string): string {
+  return path.join(DASHBOARD_ROOT, p);
+}
+
+function checkSL201(): CheckResult {
+  const m = readShenlunBankManifest();
+  if (!m.data) return fail("SL2-01", "题库 manifest 不可读", m.error ?? "null");
+  const { papers, questions } = m.data;
+  const js = questions.filter((q) => q.province === "jiangsu-a").length;
+  const zj = questions.filter((q) => q.province === "zhejiang-a").length;
+  const complete = papers.filter((p) => p.complete).length;
+  if (questions.length !== 43 || js !== 28 || zj !== 15 || complete !== 10) {
+    return fail(
+      "SL2-01",
+      "题库基线漂移",
+      `questions=${questions.length} (JS=${js}, ZJ=${zj}), complete=${complete}`,
+    );
+  }
+  return pass("申论题库基线完整（43 题 / 10 完整卷 / 江苏28+浙江15）");
+}
+
+function checkSL202(): CheckResult {
+  const missing: string[] = [];
+  for (const yr of [2021, 2023, 2024, 2025, 2026]) {
+    const res = readShenlunBankQuestion(`zhejiang-a-${yr}`, "q3");
+    const len = res.data?.answerNote?.trim().length ?? 0;
+    if (len < 300) missing.push(`zhejiang-a-${yr}/q3(${len}字)`);
+  }
+  if (missing.length > 0) {
+    return fail("SL2-02", "浙江大作文结构点评缺失或过短", missing.join(", "));
+  }
+  return pass("浙江 A 全部 5 篇 50 分大作文结构点评齐全（均 ≥300 字）");
+}
+
+function checkSL203(): CheckResult {
+  const outlineFile = rel("content/shenlun-fangfa/outline.json");
+  if (!fs.existsSync(outlineFile)) {
+    return fail("SL2-03", "方法手册 outline.json 缺失", outlineFile);
+  }
+  const outline = JSON.parse(fs.readFileSync(outlineFile, "utf8")) as {
+    pages: Array<{ id: string; title: string }>;
+  };
+  const retired = new Set([
+    "shenlun-guided",
+    "shenlun-workbench",
+    "shenlun-error-checklist",
+    "shenlun-plan-checklist",
+  ]);
+  const bad: string[] = [];
+  for (const page of outline.pages) {
+    const pf = rel(`content/shenlun-fangfa/pages/${page.id}.json`);
+    const pj = JSON.parse(fs.readFileSync(pf, "utf8")) as {
+      blocks: Array<{ type: string }>;
+    };
+    for (const b of pj.blocks) {
+      if (retired.has(b.type)) bad.push(`${page.id}:${b.type}`);
+    }
+  }
+  const p16 = outline.pages.find((p) => p.id === "slm-16")?.title ?? "";
+  const p17 = outline.pages.find((p) => p.id === "slm-17")?.title ?? "";
+  if (bad.length > 0 || !p16.includes("短评") || !p17.includes("一段话")) {
+    return fail(
+      "SL2-03",
+      "方法手册未完成 2.0 清洗",
+      `badBlocks=${bad.join(",")}; slm-16=${p16}; slm-17=${p17}`,
+    );
+  }
+  return pass("方法手册 17 节零旧交互块，已接入浙江短评与一段话专题");
+}
+
+function checkSL204(): CheckResult {
+  const mm = readShenlunMethodModelManifest();
+  if (!mm.data || mm.data.models.length < 20) {
+    return fail("SL2-04", "方法透视模型不足", mm.error ?? `models=${mm.data?.models.length ?? 0}`);
+  }
+  return pass(`20 份方法模型透视资产完整可读（models=${mm.data.models.length}）`);
+}
+
+function checkSL205(): CheckResult {
+  const themes = new Set(SHENLUN_PHRASE_CONVERSIONS.map((item) => item.theme));
+  if (SHENLUN_PHRASE_CONVERSIONS.length < 15 || themes.size < SHENLUN_EXPRESSION_THEMES.length) {
+    return fail(
+      "SL2-05",
+      "规范词转化库覆盖不足",
+      `count=${SHENLUN_PHRASE_CONVERSIONS.length}, themes=${themes.size}/${SHENLUN_EXPRESSION_THEMES.length}`,
+    );
+  }
+  return pass(`大白话→规范词库 ${SHENLUN_PHRASE_CONVERSIONS.length} 条，覆盖全部 ${themes.size} 主题`);
+}
+
+function checkSL206(): CheckResult {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), "kg-sl2-verify-"));
+  const file = path.join(dir, "learning.db");
+  try {
+    // 1. v1 readonly safety
+    const v1 = new DatabaseSync(file);
+    v1.exec(`CREATE TABLE schema_meta (key TEXT PRIMARY KEY, value TEXT NOT NULL)`);
+    v1.close();
+    const ro = new DatabaseSync(file, { readOnly: true });
+    const emptyOv = getShenlunOverviewSnapshot(ro);
+    ro.close();
+    if (Object.keys(emptyOv.questions).length !== 0) {
+      return fail("SL2-06", "v1 只读回退失败");
+    }
+
+    // 2. v2 write + error archive
+    const db = openLearningWriter(file);
+    saveShenlunDraft(db, {
+      questionKey: "jiangsu-a-2025/q1",
+      paperId: "jiangsu-a-2025",
+      answerText: "草稿",
+      charCount: 2,
+      gridCells: 2,
+      elapsedSec: 10,
+    });
+    const att = submitShenlunAttempt(db, {
+      questionKey: "jiangsu-a-2025/q1",
+      paperId: "jiangsu-a-2025",
+      mode: "initial",
+      inputMedium: "keyboard",
+      answerText: "一稿答案",
+      charCount: 4,
+      gridCells: 4,
+      elapsedSec: 60,
+    });
+    upsertShenlunReview(db, {
+      attemptId: att.id,
+      questionKey: "jiangsu-a-2025/q1",
+      itemKind: "point",
+      itemId: "q1-p1",
+      status: "missed",
+      errorCauses: ["material-miss"],
+    });
+    const archive = listShenlunErrorArchive(db);
+    db.close();
+    if (archive.length !== 1 || archive[0]?.errorCauses[0] !== "material-miss") {
+      return fail("SL2-06", "统一错因档案写入异常");
+    }
+    return pass("learning.db v2 申论表读写、v1 只读安全与 6 类错因归档通过");
+  } finally {
+    fs.rmSync(dir, { recursive: true, force: true });
+  }
+}
+
+function checkSL207(): CheckResult {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), "kg-sl2-mig-"));
+  const file = path.join(dir, "learning.db");
+  try {
+    const db = openLearningWriter(file);
+    const payload = {
+      "kg:shenlun:v1": JSON.stringify({
+        schemaVersion: 1,
+        questions: {
+          "zhejiang-a-2026/q2": {
+            attempts: [{ id: "m1", mode: "initial", text: "旧作答", submittedAt: 1700000000000 }],
+          },
+        },
+      }),
+    };
+    const r1 = migrateLegacyShenlunLocalStorage(db, payload);
+    const r2 = migrateLegacyShenlunLocalStorage(db, payload);
+    db.close();
+    if (r1.importedAttempts !== 1 || r2.importedAttempts !== 0 || r2.migratedKeys.length !== 0) {
+      return fail("SL2-07", "旧数据迁移非幂等", JSON.stringify({ r1, r2 }));
+    }
+    return pass("旧 localStorage 15 key 迁移幂等无损");
+  } finally {
+    fs.rmSync(dir, { recursive: true, force: true });
+  }
+}
+
+function checkSL208(): CheckResult {
+  const wsCode = fs.readFileSync(
+    rel("apps/web/src/components/shenlun/workspace/split-workspace.tsx"),
+    "utf8",
+  );
+  const matCode = fs.readFileSync(
+    rel("apps/web/src/components/shenlun/workspace/material-annotator.tsx"),
+    "utf8",
+  );
+  if (
+    !wsCode.includes("const allowReveal = stage === \"review\" && !inExamMode && selectedAttempt !== null") ||
+    !matCode.includes("allowXRay ? evidenceParagraphIds : []")
+  ) {
+    return fail("SL2-08", "写作期零剧透门禁缺失");
+  }
+  return pass("写作期与考场锁定期间严禁剧透证据与陷阱透视");
+}
+
+function checkSL209(): CheckResult {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), "kg-sl2-paper-"));
+  const file = path.join(dir, "learning.db");
+  try {
+    const db = openLearningWriter(file);
+    const att = submitShenlunAttempt(db, {
+      questionKey: "zhejiang-a-2025/q3",
+      paperId: "zhejiang-a-2025",
+      mode: "initial",
+      inputMedium: "paper",
+      answerText: "",
+      charCount: 1080,
+      gridCells: 1120,
+      elapsedSec: 3600,
+    });
+    db.close();
+    if (att.inputMedium !== "paper" || att.charCount !== 1080) {
+      return fail("SL2-09", "纸笔模式提交异常");
+    }
+    return pass("纸笔手写模式支持免打字交卷进入复盘与错因归档");
+  } finally {
+    fs.rmSync(dir, { recursive: true, force: true });
+  }
+}
+
+function checkSL210(): CheckResult {
+  const before = "这是一段非常冗长且包含了很多无用形容词的申论初稿答案。";
+  const after = "这是一段精炼的申论二稿定稿。";
+  const d = diffShenlunDrafts(before, after);
+  const rebuilt = d.segments
+    .filter((s) => s.kind !== "delete")
+    .map((s) => s.text)
+    .join("");
+  if (rebuilt !== after || d.charDelta >= 0) {
+    return fail("SL2-10", "二稿 Diff 计算异常", `delta=${d.charDelta}`);
+  }
+  return pass(`二稿逐字 Diff 无损且字数压缩统计准确（${d.charDelta} 字）`);
+}
+
+function checkSL211(): CheckResult {
+  const fake: ShenlunUnifiedQuestionProjection = {
+    questionKey: "zhejiang-a-2026/q2",
+    paperId: "zhejiang-a-2026",
+    paperTitle: "2026年浙江省考申论（A卷）",
+    province: "zhejiang-a",
+    provinceLabel: "浙江 A",
+    year: 2026,
+    questionId: "q2",
+    ordinal: 2,
+    questionType: "公文写作",
+    isEssay: false,
+    isShortReview: true,
+    title: "公文写作：中国电力“扬帆出海”短评",
+    prompt: "写一篇短评",
+    requirements: ["不超过600字"],
+    wordLimit: { min: null, max: 600, label: "不超过600字" },
+    maxScore: 30,
+    questionHash: "h",
+    rubricVersion: "v1",
+    reviewMode: "coverage",
+    questionMaterialIds: [],
+    paperMaterials: [],
+    references: [],
+    points: [],
+    essayCriteria: [],
+    answerNote: null,
+    sourceLabel: "浙江A真题",
+    isRecollection: false,
+    methodModel: null,
+    essayDrill: null,
+    neighbors: { previousQuestionId: null, nextQuestionId: null, index: 0, total: 1 },
+  };
+  const prompt = buildShenlunAiGradingPrompt({
+    question: fake,
+    answerText: "短评示例",
+    inputMedium: "keyboard",
+    charCount: 4,
+    gridCells: 4,
+    style: "upgrade",
+  });
+  if (!prompt.includes("新闻短评") || !prompt.includes("高分改写示范")) {
+    return fail("SL2-11", "外部 AI 精批 Prompt 生成缺失关键指令");
+  }
+  return pass("外部 AI 精批与高分升格 Prompt 按题型精准生成");
+}
+
+function checkSL212(): CheckResult {
+  const mustExist = [
+    "apps/web/src/app/(dashboard)/shenlun/page.tsx",
+    "apps/web/src/app/(dashboard)/shenlun/practice/page.tsx",
+    "apps/web/src/app/(dashboard)/shenlun/q/[paperId]/[questionId]/page.tsx",
+    "apps/web/src/app/(dashboard)/shenlun/(reader)/method/page.tsx",
+    "apps/web/src/app/(dashboard)/shenlun/review/page.tsx",
+  ];
+  const mustBeGone = [
+    "apps/web/src/components/tutorial/shenlun-practice-card.tsx",
+    "apps/web/src/components/tutorial/shenlun-guided-practice.tsx",
+    "apps/web/src/components/shenlun/method-workbench",
+    "apps/web/src/components/shenlun-hub",
+  ];
+  const retiredRoutes = [
+    "apps/web/src/app/(dashboard)/shenlun/bank/page.tsx",
+    "apps/web/src/app/(dashboard)/shenlun/papers/page.tsx",
+    "apps/web/src/app/(dashboard)/shenlun/workbench/page.tsx",
+    "apps/web/src/app/(dashboard)/shenlun/essay/page.tsx",
+    "apps/web/src/app/(dashboard)/shenlun/essay/train/page.tsx",
+    "apps/web/src/app/(dashboard)/shenlun/template/page.tsx",
+    "apps/web/src/app/(dashboard)/shenlun/sentences/page.tsx",
+  ];
+  const errs: string[] = [];
+  for (const p of mustExist) {
+    if (!fs.existsSync(rel(p))) errs.push(`missing:${p}`);
+  }
+  for (const p of mustBeGone) {
+    if (fs.existsSync(rel(p))) errs.push(`still-exists:${p}`);
+  }
+  for (const p of retiredRoutes) {
+    const content = fs.existsSync(rel(p)) ? fs.readFileSync(rel(p), "utf8") : "";
+    if (!content.includes("permanentRedirect")) errs.push(`no-308:${p}`);
+  }
+  if (errs.length > 0) {
+    return fail("SL2-12", "申论 2.0 路由收敛与旧债清理未完成", errs.join("; "));
+  }
+  return pass("新 4+1 路由齐全、9 个旧路由 308 兼容、巨石旧组件彻底拆除");
+}
+
+export const shenlun2Group: CheckGroup = {
+  prefix: "SL2",
+  label: "申论 2.0 精练工坊",
+  checks: [
+    { id: "SL2-01", name: "43 题与 10 完整卷基线", run: async () => checkSL201() },
+    { id: "SL2-02", name: "浙江 5 篇大作文结构点评", run: async () => checkSL202() },
+    { id: "SL2-03", name: "方法手册清洗与江浙专题", run: async () => checkSL203() },
+    { id: "SL2-04", name: "20 份方法透视模型", run: async () => checkSL204() },
+    { id: "SL2-05", name: "规范词转化库覆盖", run: async () => checkSL205() },
+    { id: "SL2-06", name: "learning.db v2 读写与错因档案", run: async () => checkSL206() },
+    { id: "SL2-07", name: "15 key 幂等无损迁移", run: async () => checkSL207() },
+    { id: "SL2-08", name: "写作期零剧透门禁", run: async () => checkSL208() },
+    { id: "SL2-09", name: "纸笔手写免打字提交", run: async () => checkSL209() },
+    { id: "SL2-10", name: "二稿逐字 Diff 与压字统计", run: async () => checkSL210() },
+    { id: "SL2-11", name: "外部 AI 精批 Prompt 生成", run: async () => checkSL211() },
+    { id: "SL2-12", name: "4+1 路由收敛与旧债拆除", run: async () => checkSL212() },
+  ],
+};

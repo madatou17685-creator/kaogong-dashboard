@@ -38,16 +38,7 @@ import { m4Group } from "./checks/m4.ts";
 import { m5Group } from "./checks/m5.ts";
 import { webGroup } from "./checks/web.ts";
 import { uiGroup } from "./checks/ui.ts";
-import { shenlunGroup } from "./checks/shenlun.ts";
-import { shenlunHubGroup } from "./checks/shenlun-hub.ts";
-import { shenlunBankGroup } from "./checks/shenlun-bank.ts";
-import { shenlunExperienceGroup } from "./checks/shenlun-experience.ts";
-import { shenlunMethodGroup } from "./checks/shenlun-method.ts";
-import { shenlunEssayGroup } from "./checks/shenlun-essay.ts";
-import { shenlunEssayTrainGroup } from "./checks/shenlun-essay-train.ts";
-import { shenlunTemplateGroup } from "./checks/shenlun-template.ts";
-import { shenlunAnnotationGroup } from "./checks/shenlun-annotation.ts";
-import { shenlunEvidenceGroup } from "./checks/shenlun-evidence.ts";
+import { shenlun2Group } from "./checks/shenlun2.ts";
 import { suansuanGroup } from "./checks/suansuan.ts";
 import {
   dingyiGroup,
@@ -58,7 +49,6 @@ import { tutorialPracticeGroup } from "./checks/tutorial-practice.ts";
 import {
   lunzhengGroup,
   m15Group,
-  shenlunFangfaGroup,
   shuliangGroup,
   tutorialGroup,
   tuxingGroup,
@@ -299,17 +289,7 @@ async function main(): Promise<void> {
     irGroup,
     tutorialWorkbenchGroup,
     tutorialPracticeGroup,
-    shenlunFangfaGroup,
-    shenlunGroup,
-    shenlunHubGroup,
-    shenlunBankGroup,
-    shenlunExperienceGroup,
-    shenlunMethodGroup,
-    shenlunEssayGroup,
-    shenlunEssayTrainGroup,
-    shenlunTemplateGroup,
-    shenlunAnnotationGroup,
-    shenlunEvidenceGroup,
+    shenlun2Group,
     m15Group,
     suansuanGroup,
     ziliaofenxiEnhancementGroup,

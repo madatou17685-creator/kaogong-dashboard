@@ -1,66 +1,70 @@
 import type { Metadata } from "next";
 import { io } from "next/cache";
-import { readShenlunMethodModelManifest } from "@kg/tutorial/shenlun-method-model-io";
-import { ShenlunHubPage } from "@/components/shenlun/hub-page";
-import { getShenlunBankManifest } from "@/lib/shenlun-bank";
 import {
-  buildShenlunProvinceSwitchOptions,
-  readShenlunProvince,
-  sliceManifestForProvince,
-} from "@/lib/shenlun-province";
-import { buildTutorialLearningCatalog } from "@/lib/tutorial-learning-catalog";
+  emptyShenlunOverviewSnapshot,
+  getCourseLearningSnapshot,
+  getShenlunOverviewSnapshot,
+} from "@kg/db";
+import { Panel } from "@/components/panel";
+import { EmptyState } from "@/components/states";
+import { ShenlunHomeView } from "@/components/shenlun/shenlun-home-view";
+import { withLearningReader } from "@/lib/learning-db";
+import { SHENLUN_BANK_BUILD_COMMAND } from "@/lib/shenlun-bank-command";
+import { loadShenlunManifest } from "@/lib/shenlun2-projection";
 
 export const metadata: Metadata = {
-  title: "申论",
-  description: "江苏 / 浙江 A 类申论真题题库：题型专项、整卷、一站式作答。",
+  title: "申论精练台",
+  description: "江苏 A / 浙江 A 申论真题精练、整卷模考、统一错因诊断与二稿精修。",
 };
 
-// 题库与个人进度都在本机，按请求读取，不做静态预渲染。
 export const instant = false;
 
-export default async function ShenlunRoute({
-  searchParams,
-}: {
-  searchParams: Promise<Record<string, string | string[] | undefined>>;
-}) {
+export default async function ShenlunHomeRoute() {
   await io();
-  const [params, result, catalog] = await Promise.all([
-    searchParams,
-    getShenlunBankManifest(),
-    buildTutorialLearningCatalog(["shenlun-fangfa"]),
-  ]);
-  const province = readShenlunProvince(params.province);
-  const fullManifest = result.data;
-  const manifest = fullManifest
-    ? sliceManifestForProvince(fullManifest, province)
-    : null;
-  const provinceOptions = fullManifest
-    ? buildShenlunProvinceSwitchOptions(
-        fullManifest,
-        province,
-        "/shenlun",
-      )
-    : [];
-  const methodCatalog = {
-    tutorials: catalog.tutorials.filter(
-      (tutorial) => tutorial.tutorialKey === "shenlun-fangfa",
-    ),
-  };
-  const workbenchManifest = readShenlunMethodModelManifest();
-  const workbenchModels =
-    workbenchManifest.data?.models.map((entry) => ({
-      questionKey: entry.questionKey,
-      paperId: entry.paperId,
-      methodVersion: entry.methodVersion,
-    })) ?? [];
+  const { manifest, error } = await loadShenlunManifest();
+
+  if (!manifest) {
+    return (
+      <Panel title="申论题库未就绪">
+        <EmptyState
+          title="还没有可练习的申论题"
+          description={
+            <span>
+              {error ?? "题库未构建。"}
+              <br />
+              运行{" "}
+              <code className="rounded bg-surface-2 px-1 py-0.5 text-xs text-ink">
+                {SHENLUN_BANK_BUILD_COMMAND}
+              </code>
+              ，然后刷新本页。
+            </span>
+          }
+        />
+      </Panel>
+    );
+  }
+
+  const { overview, methodReadCount } = withLearningReader(
+    (db) => {
+      const ov = getShenlunOverviewSnapshot(db);
+      const methodSnap = getCourseLearningSnapshot(db, "shenlun-fangfa");
+      const readCount = Object.values(methodSnap.lessons).filter(
+        (l) => l.status !== "unstarted",
+      ).length;
+      return { overview: ov, methodReadCount: readCount };
+    },
+    {
+      overview: emptyShenlunOverviewSnapshot(),
+      methodReadCount: 0,
+    },
+  );
+
   return (
-    <ShenlunHubPage
+    <ShenlunHomeView
       manifest={manifest}
-      error={result.error}
-      province={province}
-      provinceOptions={provinceOptions}
-      methodCatalog={methodCatalog}
-      workbenchModels={workbenchModels}
+      overview={overview}
+      methodReadCount={methodReadCount}
+      methodTotalCount={17}
     />
   );
 }

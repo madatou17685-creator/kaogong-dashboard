@@ -1,0 +1,399 @@
+import {
+  deleteShenlunAnnotation,
+  emptyShenlunOverviewSnapshot,
+  finishShenlunPaperSession,
+  getShenlunOverviewSnapshot,
+  getShenlunQuestionWorkspaceData,
+  listShenlunAnnotations,
+  listShenlunErrorArchive,
+  migrateLegacyShenlunLocalStorage,
+  saveShenlunDraft,
+  setShenlunPref,
+  startShenlunPaperSession,
+  submitShenlunAttempt,
+  upsertShenlunAnnotation,
+  upsertShenlunReview,
+  type ShenlunAnnotationTag,
+  type ShenlunAttemptMode,
+  type ShenlunInputMedium,
+  type ShenlunReviewItemKind,
+  type ShenlunReviewStatus,
+} from "@kg/db";
+import { withLearningReader, withLearningWriter } from "@/lib/learning-db";
+
+const NO_STORE = { "Cache-Control": "no-store" };
+
+function isRecord(value: unknown): value is Record<string, unknown> {
+  return typeof value === "object" && value !== null && !Array.isArray(value);
+}
+
+function str(value: unknown): string | null {
+  if (typeof value !== "string") return null;
+  const trimmed = value.trim();
+  return trimmed.length > 0 ? trimmed : null;
+}
+
+function num(value: unknown, fallback = 0): number {
+  return typeof value === "number" && Number.isFinite(value) ? value : fallback;
+}
+
+function strArray(value: unknown): string[] {
+  if (!Array.isArray(value)) return [];
+  return value.filter((item): item is string => typeof item === "string");
+}
+
+function isSameOrigin(request: Request): boolean {
+  const expectedOrigin = new URL(request.url).origin;
+  const origin = request.headers.get("origin");
+  if (origin) return origin === expectedOrigin;
+  const referer = request.headers.get("referer");
+  if (referer) {
+    try {
+      return new URL(referer).origin === expectedOrigin;
+    } catch {
+      return false;
+    }
+  }
+  return request.headers.get("sec-fetch-site") !== "cross-site";
+}
+
+/**
+ * 申论 2.0 本地持久化接口（GET 严格只读不建库；POST 事务写入 learning.db）
+ *
+ * GET:
+ *  - ?mode=overview
+ *  - ?mode=workspace&questionKey=jiangsu-a-2025/q1&paperId=jiangsu-a-2025
+ *  - ?mode=annotations[&questionKey=...][&starred=1]
+ *  - ?mode=errors
+ */
+export async function GET(request: Request): Promise<Response> {
+  try {
+    const url = new URL(request.url);
+    const mode = str(url.searchParams.get("mode")) ?? "overview";
+
+    if (mode === "overview") {
+      const data = withLearningReader(
+        (db) => getShenlunOverviewSnapshot(db),
+        emptyShenlunOverviewSnapshot(),
+      );
+      return Response.json(data, { headers: NO_STORE });
+    }
+
+    if (mode === "workspace") {
+      const questionKey = str(url.searchParams.get("questionKey"));
+      const paperId =
+        str(url.searchParams.get("paperId")) ??
+        questionKey?.split("/")[0] ??
+        null;
+      if (!questionKey || !paperId) {
+        return Response.json(
+          { error: "缺少 questionKey 或 paperId" },
+          { status: 400, headers: NO_STORE },
+        );
+      }
+      const data = withLearningReader(
+        (db) => getShenlunQuestionWorkspaceData(db, questionKey, paperId),
+        {
+          questionKey,
+          draft: null,
+          attempts: [],
+          reviewsByAttempt: {},
+          annotations: [],
+          activePaperSession: null,
+        },
+      );
+      return Response.json(data, { headers: NO_STORE });
+    }
+
+    if (mode === "annotations") {
+      const questionKey = str(url.searchParams.get("questionKey")) ?? undefined;
+      const starredOnly = url.searchParams.get("starred") === "1";
+      const items = withLearningReader(
+        (db) => listShenlunAnnotations(db, { questionKey, starredOnly }),
+        [],
+      );
+      return Response.json({ items }, { headers: NO_STORE });
+    }
+
+    if (mode === "errors") {
+      const items = withLearningReader(
+        (db) => listShenlunErrorArchive(db),
+        [],
+      );
+      return Response.json({ items }, { headers: NO_STORE });
+    }
+
+    return Response.json(
+      { error: `不支持的 mode: ${mode}` },
+      { status: 400, headers: NO_STORE },
+    );
+  } catch (error) {
+    return Response.json(
+      {
+        error:
+          error instanceof Error ? error.message : "读取申论数据失败",
+      },
+      { status: 500, headers: NO_STORE },
+    );
+  }
+}
+
+export async function POST(request: Request): Promise<Response> {
+  if (!isSameOrigin(request)) {
+    return Response.json(
+      { error: "仅允许同源请求" },
+      { status: 403, headers: NO_STORE },
+    );
+  }
+
+  let body: unknown;
+  try {
+    body = await request.json();
+  } catch {
+    return Response.json(
+      { error: "请求体不是有效 JSON" },
+      { status: 400, headers: NO_STORE },
+    );
+  }
+
+  if (!isRecord(body)) {
+    return Response.json(
+      { error: "请求体格式无效" },
+      { status: 400, headers: NO_STORE },
+    );
+  }
+
+  const action = str(body.action);
+  if (!action) {
+    return Response.json(
+      { error: "缺少 action" },
+      { status: 400, headers: NO_STORE },
+    );
+  }
+
+  try {
+    if (action === "saveDraft") {
+      const questionKey = str(body.questionKey);
+      const paperId = str(body.paperId) ?? questionKey?.split("/")[0] ?? null;
+      if (!questionKey || !paperId) {
+        return Response.json(
+          { error: "缺少 questionKey" },
+          { status: 400, headers: NO_STORE },
+        );
+      }
+      const draft = withLearningWriter((db) =>
+        saveShenlunDraft(db, {
+          questionKey,
+          paperId,
+          paperSessionId: str(body.paperSessionId),
+          inputMedium:
+            body.inputMedium === "paper" ? "paper" : ("keyboard" as ShenlunInputMedium),
+          answerText: typeof body.answerText === "string" ? body.answerText : "",
+          charCount: num(body.charCount),
+          gridCells: num(body.gridCells),
+          elapsedSec: num(body.elapsedSec),
+          scaffoldJson:
+            typeof body.scaffoldJson === "string" ? body.scaffoldJson : null,
+          questionHash: str(body.questionHash),
+          rubricVersion: str(body.rubricVersion),
+        }),
+      );
+      return Response.json({ ok: true, draft }, { headers: NO_STORE });
+    }
+
+    if (action === "submitAttempt") {
+      const questionKey = str(body.questionKey);
+      const paperId = str(body.paperId) ?? questionKey?.split("/")[0] ?? null;
+      if (!questionKey || !paperId) {
+        return Response.json(
+          { error: "缺少 questionKey" },
+          { status: 400, headers: NO_STORE },
+        );
+      }
+      const rawMode = str(body.mode);
+      const mode: Exclude<ShenlunAttemptMode, "draft"> =
+        rawMode === "revision" || rawMode === "retest" ? rawMode : "initial";
+      const inputMedium: ShenlunInputMedium =
+        body.inputMedium === "paper" ? "paper" : "keyboard";
+      const answerText =
+        typeof body.answerText === "string" ? body.answerText : "";
+      if (inputMedium === "keyboard" && answerText.trim().length === 0) {
+        return Response.json(
+          { error: "键盘作答模式提交内容不能为空" },
+          { status: 400, headers: NO_STORE },
+        );
+      }
+      const attempt = withLearningWriter((db) =>
+        submitShenlunAttempt(db, {
+          questionKey,
+          paperId,
+          paperSessionId: str(body.paperSessionId),
+          mode,
+          inputMedium,
+          answerText,
+          charCount: num(body.charCount),
+          gridCells: num(body.gridCells),
+          elapsedSec: num(body.elapsedSec),
+          scaffoldJson:
+            typeof body.scaffoldJson === "string" ? body.scaffoldJson : null,
+          questionHash: str(body.questionHash),
+          rubricVersion: str(body.rubricVersion),
+        }),
+      );
+      return Response.json({ ok: true, attempt }, { headers: NO_STORE });
+    }
+
+    if (action === "upsertReview") {
+      const attemptId = str(body.attemptId);
+      const questionKey = str(body.questionKey);
+      const itemId = str(body.itemId);
+      const status = str(body.status) as ShenlunReviewStatus | null;
+      if (!attemptId || !questionKey || !itemId || !status) {
+        return Response.json(
+          { error: "缺少自评必填字段" },
+          { status: 400, headers: NO_STORE },
+        );
+      }
+      const itemKind: ShenlunReviewItemKind =
+        body.itemKind === "essay_criterion" ? "essay_criterion" : "point";
+      const review = withLearningWriter((db) =>
+        upsertShenlunReview(db, {
+          attemptId,
+          questionKey,
+          itemKind,
+          itemId,
+          status,
+          errorCauses: strArray(body.errorCauses),
+          matchedQuote:
+            typeof body.matchedQuote === "string" ? body.matchedQuote : null,
+          note: typeof body.note === "string" ? body.note : null,
+        }),
+      );
+      return Response.json({ ok: true, review }, { headers: NO_STORE });
+    }
+
+    if (action === "upsertAnnotation") {
+      const questionKey = str(body.questionKey);
+      const paperId = str(body.paperId) ?? questionKey?.split("/")[0] ?? null;
+      const materialId = str(body.materialId);
+      const paragraphId = str(body.paragraphId);
+      const quote = str(body.quote);
+      if (!questionKey || !paperId || !materialId || !paragraphId || !quote) {
+        return Response.json(
+          { error: "缺少批注必填字段" },
+          { status: 400, headers: NO_STORE },
+        );
+      }
+      const annotation = withLearningWriter((db) =>
+        upsertShenlunAnnotation(db, {
+          id: str(body.id) ?? undefined,
+          questionKey,
+          paperId,
+          materialId,
+          paragraphId,
+          startOffset: num(body.startOffset),
+          endOffset: num(body.endOffset, quote.length),
+          quote,
+          tag: (str(body.tag) ?? "quote") as ShenlunAnnotationTag,
+          refinedPhrase:
+            typeof body.refinedPhrase === "string"
+              ? body.refinedPhrase
+              : null,
+          starred: body.starred === true,
+        }),
+      );
+      return Response.json({ ok: true, annotation }, { headers: NO_STORE });
+    }
+
+    if (action === "deleteAnnotation") {
+      const id = str(body.id);
+      if (!id) {
+        return Response.json(
+          { error: "缺少批注 id" },
+          { status: 400, headers: NO_STORE },
+        );
+      }
+      const deleted = withLearningWriter((db) =>
+        deleteShenlunAnnotation(db, id),
+      );
+      return Response.json({ ok: true, deleted }, { headers: NO_STORE });
+    }
+
+    if (action === "startPaperSession") {
+      const paperId = str(body.paperId);
+      const province = str(body.province) ?? (paperId?.startsWith("zhejiang") ? "zhejiang-a" : "jiangsu-a");
+      if (!paperId) {
+        return Response.json(
+          { error: "缺少 paperId" },
+          { status: 400, headers: NO_STORE },
+        );
+      }
+      const session = withLearningWriter((db) =>
+        startShenlunPaperSession(db, {
+          paperId,
+          province,
+          examMode: body.examMode !== false,
+          durationLimitSec: num(body.durationLimitSec, 9000),
+        }),
+      );
+      return Response.json({ ok: true, session }, { headers: NO_STORE });
+    }
+
+    if (action === "finishPaperSession") {
+      const sessionId = str(body.sessionId);
+      const outcome = body.outcome === "abandon" ? "abandon" : "complete";
+      if (!sessionId) {
+        return Response.json(
+          { error: "缺少 sessionId" },
+          { status: 400, headers: NO_STORE },
+        );
+      }
+      const session = withLearningWriter((db) =>
+        finishShenlunPaperSession(db, sessionId, outcome),
+      );
+      return Response.json({ ok: true, session }, { headers: NO_STORE });
+    }
+
+    if (action === "setPref") {
+      const key = str(body.key);
+      if (!key) {
+        return Response.json(
+          { error: "缺少 pref key" },
+          { status: 400, headers: NO_STORE },
+        );
+      }
+      withLearningWriter((db) => setShenlunPref(db, key, body.value));
+      return Response.json({ ok: true }, { headers: NO_STORE });
+    }
+
+    if (action === "migrateLegacy") {
+      if (!isRecord(body.stores)) {
+        return Response.json(
+          { error: "缺少 stores 映射" },
+          { status: 400, headers: NO_STORE },
+        );
+      }
+      const stores: Record<string, string> = {};
+      for (const [k, v] of Object.entries(body.stores)) {
+        if (typeof v === "string") stores[k] = v;
+      }
+      const result = withLearningWriter((db) =>
+        migrateLegacyShenlunLocalStorage(db, stores),
+      );
+      return Response.json({ ok: true, result }, { headers: NO_STORE });
+    }
+
+    return Response.json(
+      { error: `不支持的 action: ${action}` },
+      { status: 400, headers: NO_STORE },
+    );
+  } catch (error) {
+    return Response.json(
+      {
+        error:
+          error instanceof Error ? error.message : "写入申论数据失败",
+      },
+      { status: 500, headers: NO_STORE },
+    );
+  }
+}

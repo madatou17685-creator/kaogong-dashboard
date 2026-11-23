@@ -1,0 +1,572 @@
+"use client";
+
+import Link from "next/link";
+import { useEffect, useMemo, useRef, useState } from "react";
+import {
+  ArrowLeft,
+  ChevronLeft,
+  ChevronRight,
+  Clock3,
+  GripVertical,
+} from "lucide-react";
+import type {
+  ShenlunInputMedium,
+  ShenlunQuestionWorkspaceData,
+} from "@kg/db";
+import type {
+  ShenlunScaffoldData,
+  ShenlunUnifiedQuestionProjection,
+} from "@/lib/shenlun2-types";
+import {
+  parseScaffold,
+  useShenlunWorkspace,
+} from "@/components/shenlun/workspace/use-shenlun-workspace";
+import { MaterialAnnotator } from "@/components/shenlun/workspace/material-annotator";
+import { ScaffoldDrawer } from "@/components/shenlun/workspace/scaffold-drawer";
+import {
+  WritingEditor,
+  countNonSpaceChars,
+} from "@/components/shenlun/workspace/writing-editor";
+import { DiagnosisPanel } from "@/components/shenlun/workspace/diagnosis-panel";
+import { ShenlunLegacyMigrator } from "@/components/shenlun/shenlun-legacy-migrator";
+import { cn } from "@/lib/cn";
+
+function formatClock(sec: number): string {
+  const safe = Math.max(0, Math.floor(sec));
+  const h = Math.floor(safe / 3600);
+  const m = Math.floor((safe % 3600) / 60);
+  const s = safe % 60;
+  if (h > 0) {
+    return `${h}:${String(m).padStart(2, "0")}:${String(s).padStart(2, "0")}`;
+  }
+  return `${String(m).padStart(2, "0")}:${String(s).padStart(2, "0")}`;
+}
+
+export function SplitWorkspace({
+  question,
+  initialData,
+  migratedKeys,
+  initialStage,
+}: {
+  question: ShenlunUnifiedQuestionProjection;
+  initialData: ShenlunQuestionWorkspaceData;
+  migratedKeys: readonly string[];
+  initialStage?: "write" | "review" | "revise";
+}) {
+  const ws = useShenlunWorkspace({
+    questionKey: question.questionKey,
+    paperId: question.paperId,
+    questionHash: question.questionHash,
+    rubricVersion: question.rubricVersion,
+    initial: initialData,
+  });
+
+  const inExamMode =
+    ws.activePaperSession !== null && ws.activePaperSession.examMode;
+
+  const defaultStage = (): "write" | "review" => {
+    if (initialStage === "revise") return "write";
+    if (initialStage === "review" && ws.attempts.length > 0 && !inExamMode) {
+      return "review";
+    }
+    if (!inExamMode && ws.attempts.length > 0 && !ws.draft) return "review";
+    return "write";
+  };
+
+  const [stage, setStage] = useState<"write" | "review">(defaultStage);
+  const [writeMode, setWriteMode] = useState<"initial" | "revision" | "retest">(
+    initialStage === "revise" && ws.attempts.length > 0
+      ? "revision"
+      : ws.attempts.length > 0
+        ? "revision"
+        : "initial",
+  );
+  const [selectedAttemptId, setSelectedAttemptId] = useState<string | null>(
+    ws.attempts[0]?.id ?? null,
+  );
+  const [answerText, setAnswerText] = useState<string>(() => {
+    if (ws.draft?.answerText) return ws.draft.answerText;
+    if (initialStage === "revise" && ws.attempts[0]) {
+      return ws.attempts[0].answerText;
+    }
+    return "";
+  });
+  const [inputMedium, setInputMedium] = useState<ShenlunInputMedium>(
+    ws.draft?.inputMedium ?? "keyboard",
+  );
+  const [scaffold, setScaffold] = useState<ShenlunScaffoldData>(() =>
+    parseScaffold(ws.draft?.scaffoldJson ?? null),
+  );
+  const [elapsedSec, setElapsedSec] = useState<number>(
+    ws.draft?.elapsedSec ?? 0,
+  );
+  const [nowMs, setNowMs] = useState<number>(() => Date.now());
+  const [submitting, setSubmitting] = useState(false);
+  const [focusedParagraphId, setFocusedParagraphId] = useState<string | null>(
+    null,
+  );
+  const [mobilePane, setMobilePane] = useState<"material" | "work">("work");
+  const [splitPct, setSplitPct] = useState<number>(52);
+  const draggingRef = useRef(false);
+  const containerRef = useRef<HTMLDivElement | null>(null);
+
+  // 单题计时 / 整卷 150 分钟倒计时
+  useEffect(() => {
+    const id = window.setInterval(() => {
+      setNowMs(Date.now());
+      if (stage === "write") {
+        setElapsedSec((prev) => prev + 1);
+      }
+    }, 1000);
+    return () => window.clearInterval(id);
+  }, [stage]);
+
+  // 桌面分栏拖拽
+  useEffect(() => {
+    const onMove = (e: MouseEvent) => {
+      if (!draggingRef.current || !containerRef.current) return;
+      const rect = containerRef.current.getBoundingClientRect();
+      const pct = ((e.clientX - rect.left) / rect.width) * 100;
+      setSplitPct(Math.max(32, Math.min(68, Math.round(pct))));
+    };
+    const onUp = () => {
+      draggingRef.current = false;
+    };
+    window.addEventListener("mousemove", onMove);
+    window.addEventListener("mouseup", onUp);
+    return () => {
+      window.removeEventListener("mousemove", onMove);
+      window.removeEventListener("mouseup", onUp);
+    };
+  }, []);
+
+  const selectedAttempt = useMemo(() => {
+    if (selectedAttemptId) {
+      const found = ws.attempts.find((a) => a.id === selectedAttemptId);
+      if (found) return found;
+    }
+    return ws.attempts[0] ?? null;
+  }, [selectedAttemptId, ws.attempts]);
+
+  const currentReviews = selectedAttempt
+    ? (ws.reviewsByAttempt[selectedAttempt.id] ?? [])
+    : [];
+
+  // 二稿精修时，钉住上一稿标为遗漏/部分/待改进的要点
+  const pinnedWeakLabels = useMemo(() => {
+    if (stage !== "write" || writeMode !== "revision" || !ws.attempts[0]) {
+      return [];
+    }
+    const latestReviews = ws.reviewsByAttempt[ws.attempts[0].id] ?? [];
+    const weakIds = new Set(
+      latestReviews
+        .filter(
+          (r) =>
+            r.status === "missed" ||
+            r.status === "partial" ||
+            r.status === "needs-work",
+        )
+        .map((r) => r.itemId),
+    );
+    if (weakIds.size === 0) return [];
+    if (question.isEssay) {
+      return question.essayCriteria
+        .filter((c) => weakIds.has(c.criterionId))
+        .map((c) => c.label);
+    }
+    return question.points
+      .filter((p) => weakIds.has(p.pointId))
+      .map((p) => p.label);
+  }, [question.essayCriteria, question.isEssay, question.points, stage, writeMode, ws.attempts, ws.reviewsByAttempt]);
+
+  const allEvidenceParagraphIds = useMemo(
+    () =>
+      question.points.flatMap((p) =>
+        p.materialEvidence.map((e) => e.paragraphId),
+      ),
+    [question.points],
+  );
+
+  const handleChangeText = (
+    nextText: string,
+    charCount: number,
+    gridCells: number,
+  ) => {
+    setAnswerText(nextText);
+    ws.scheduleDraftSave({
+      answerText: nextText,
+      charCount,
+      gridCells,
+      elapsedSec,
+      inputMedium,
+      scaffoldJson: JSON.stringify(scaffold),
+    });
+  };
+
+  const handleInsertText = (snippet: string) => {
+    const trimmed = snippet.trim();
+    if (!trimmed) return;
+    const sep = answerText.trim().length > 0 ? "；" : "";
+    const next = `${answerText}${sep}${trimmed}`;
+    handleChangeText(next, countNonSpaceChars(next), countNonSpaceChars(next));
+  };
+
+  const handleChangeScaffold = (next: ShenlunScaffoldData) => {
+    setScaffold(next);
+    ws.scheduleDraftSave({
+      answerText,
+      charCount: countNonSpaceChars(answerText),
+      gridCells: countNonSpaceChars(answerText),
+      elapsedSec,
+      inputMedium,
+      scaffoldJson: JSON.stringify(next),
+    });
+  };
+
+  const handleSubmit = async (paperEstimatedChars?: number) => {
+    setSubmitting(true);
+    const charCount =
+      inputMedium === "paper"
+        ? (paperEstimatedChars ?? countNonSpaceChars(answerText))
+        : countNonSpaceChars(answerText);
+    const created = await ws.submitAttempt({
+      mode: writeMode,
+      inputMedium,
+      answerText,
+      charCount,
+      gridCells: charCount,
+      elapsedSec,
+      scaffoldJson: JSON.stringify(scaffold),
+    });
+    setSubmitting(false);
+    if (created) {
+      setSelectedAttemptId(created.id);
+      if (!inExamMode) {
+        setStage("review");
+      }
+    }
+  };
+
+  const handleStartRevision = (mode: "revision" | "retest") => {
+    setWriteMode(mode);
+    setAnswerText(
+      mode === "revision" && selectedAttempt ? selectedAttempt.answerText : "",
+    );
+    setElapsedSec(0);
+    setStage("write");
+  };
+
+  const examRemainingSec = ws.activePaperSession
+    ? Math.max(
+        0,
+        ws.activePaperSession.durationLimitSec -
+          Math.floor((nowMs - ws.activePaperSession.startedAt) / 1000),
+      )
+    : null;
+
+  const allowReveal = stage === "review" && !inExamMode && selectedAttempt !== null;
+
+  return (
+    <div
+      data-shenlun-workspace={question.questionKey}
+      className="flex h-[calc(100vh-3.5rem)] flex-col overflow-hidden"
+    >
+      <ShenlunLegacyMigrator migratedKeys={migratedKeys} />
+
+      {/* 极简顶栏 */}
+      <header className="flex flex-wrap items-center justify-between gap-2 border-b border-line bg-surface px-4 py-2.5">
+        <div className="flex min-w-0 items-center gap-3">
+          <Link
+            href="/shenlun/practice"
+            className="inline-flex items-center gap-1 text-xs text-muted hover:text-ink"
+          >
+            <ArrowLeft className="size-3.5" />
+            题库
+          </Link>
+          <span className="text-line">/</span>
+          <div className="min-w-0">
+            <h1 className="truncate font-serif text-sm font-semibold text-ink">
+              {question.year} {question.provinceLabel} · 第 {question.ordinal} 题
+              · {question.isShortReview ? "浙江短评" : question.questionType}
+            </h1>
+          </div>
+        </div>
+
+        <div className="flex flex-wrap items-center gap-2 text-2xs">
+          {/* 计时器 */}
+          <span
+            className={cn(
+              "inline-flex items-center gap-1 rounded-control border px-2 py-1 num",
+              inExamMode
+                ? "border-mark/50 bg-mark/15 font-medium text-mark"
+                : "border-line bg-surface-2 text-muted",
+            )}
+          >
+            <Clock3 className="size-3" />
+            {inExamMode && examRemainingSec !== null
+              ? `考场剩余 ${formatClock(examRemainingSec)}`
+              : formatClock(elapsedSec)}
+          </span>
+
+          {/* 整卷考场模式下的一键交卷 */}
+          {inExamMode && (
+            <button
+              type="button"
+              onClick={() => {
+                void ws.finishPaperSession("complete").then(() => {
+                  if (ws.attempts.length > 0) setStage("review");
+                });
+              }}
+              className="rounded-control border border-accent/50 bg-accent/15 px-2.5 py-1 font-medium text-accent hover:bg-accent/20"
+            >
+              交卷并解锁全部复盘
+            </button>
+          )}
+
+          {/* 阶段切换（未交卷/考场锁定期间不可偷看复盘） */}
+          {!inExamMode && ws.attempts.length > 0 && (
+            <div className="inline-flex rounded-control border border-line bg-surface-2 p-0.5">
+              <button
+                type="button"
+                onClick={() => setStage("write")}
+                className={cn(
+                  "rounded-[4px] px-2 py-0.5 font-medium",
+                  stage === "write" ? "bg-surface text-ink" : "text-muted",
+                )}
+              >
+                写作
+              </button>
+              <button
+                type="button"
+                onClick={() => setStage("review")}
+                className={cn(
+                  "rounded-[4px] px-2 py-0.5 font-medium",
+                  stage === "review" ? "bg-surface text-ink" : "text-muted",
+                )}
+              >
+                对照复盘 ({ws.attempts.length})
+              </button>
+            </div>
+          )}
+
+          {/* 同卷前后题 */}
+          <div className="inline-flex items-center gap-1">
+            {question.neighbors.previousQuestionId ? (
+              <Link
+                href={`/shenlun/q/${question.paperId}/${question.neighbors.previousQuestionId}`}
+                className="inline-flex items-center rounded-control border border-line px-1.5 py-1 text-muted hover:text-ink"
+                title="上一题"
+              >
+                <ChevronLeft className="size-3.5" />
+              </Link>
+            ) : null}
+            <span className="px-1 text-subtle num">
+              {question.neighbors.index + 1}/{question.neighbors.total}
+            </span>
+            {question.neighbors.nextQuestionId ? (
+              <Link
+                href={`/shenlun/q/${question.paperId}/${question.neighbors.nextQuestionId}`}
+                className="inline-flex items-center rounded-control border border-line px-1.5 py-1 text-muted hover:text-ink"
+                title="下一题"
+              >
+                <ChevronRight className="size-3.5" />
+              </Link>
+            ) : null}
+          </div>
+        </div>
+      </header>
+
+      {/* 窄屏切换条 */}
+      <div className="grid grid-cols-2 border-b border-line bg-surface-2 text-xs lg:hidden">
+        <button
+          type="button"
+          onClick={() => setMobilePane("material")}
+          className={cn(
+            "py-2 font-medium",
+            mobilePane === "material"
+              ? "border-b-2 border-mark text-mark"
+              : "text-muted",
+          )}
+        >
+          给定资料 ({ws.annotations.length})
+        </button>
+        <button
+          type="button"
+          onClick={() => setMobilePane("work")}
+          className={cn(
+            "py-2 font-medium",
+            mobilePane === "work"
+              ? "border-b-2 border-mark text-mark"
+              : "text-muted",
+          )}
+        >
+          {stage === "review" ? "对照与复盘" : "审题与作答"}
+        </button>
+      </div>
+
+      {/* 主双栏区域 */}
+      <div
+        ref={containerRef}
+        className="flex min-h-0 flex-1 overflow-hidden"
+      >
+        {/* 左栏：材料阅览与四色划词 */}
+        <div
+          style={{ width: `${splitPct}%` }}
+          className={cn(
+            "min-h-0 border-r border-line max-lg:!w-full",
+            mobilePane === "material" ? "block" : "hidden lg:block",
+          )}
+        >
+          <MaterialAnnotator
+            materials={question.paperMaterials}
+            questionMaterialIds={question.questionMaterialIds}
+            isEssay={question.isEssay}
+            annotations={ws.annotations}
+            allowXRay={allowReveal}
+            focusedParagraphId={focusedParagraphId}
+            evidenceParagraphIds={allEvidenceParagraphIds}
+            methodModel={question.methodModel}
+            onCreateAnnotation={(payload) => ws.upsertAnnotation(payload)}
+            onUpdateAnnotation={async (ann, patch) => {
+              await ws.upsertAnnotation({
+                id: ann.id,
+                materialId: ann.materialId,
+                paragraphId: ann.paragraphId,
+                startOffset: ann.startOffset,
+                endOffset: ann.endOffset,
+                quote: ann.quote,
+                tag: patch.tag ?? ann.tag,
+                refinedPhrase:
+                  patch.refinedPhrase !== undefined
+                    ? patch.refinedPhrase
+                    : ann.refinedPhrase,
+                starred:
+                  patch.starred !== undefined ? patch.starred : ann.starred,
+              });
+            }}
+            onDeleteAnnotation={(id) => ws.removeAnnotation(id)}
+            onInsertPhrase={stage === "write" ? handleInsertText : undefined}
+          />
+        </div>
+
+        {/* 桌面可拖拽分隔柄 */}
+        <div
+          role="separator"
+          aria-orientation="vertical"
+          onMouseDown={() => {
+            draggingRef.current = true;
+          }}
+          className="hidden w-1.5 cursor-col-resize items-center justify-center bg-surface-2/60 hover:bg-accent/20 lg:flex"
+        >
+          <GripVertical className="size-3 text-subtle" />
+        </div>
+
+        {/* 右栏：题干 + 写作 / 对照诊断 / 二稿精修 */}
+        <div
+          style={{ width: `${100 - splitPct}%` }}
+          className={cn(
+            "flex min-h-0 flex-1 flex-col overflow-y-auto bg-canvas/40 px-5 py-4 max-lg:!w-full",
+            mobilePane === "work" ? "flex" : "hidden lg:flex",
+          )}
+        >
+          {/* 题干与作答要求卡 */}
+          <section className="mb-3 space-y-2 rounded-card border border-line bg-surface p-3.5">
+            <div className="flex flex-wrap items-baseline justify-between gap-2 text-2xs text-subtle">
+              <span>
+                {question.maxScore !== null ? `${question.maxScore} 分` : ""}
+                {question.wordLimit ? ` · ${question.wordLimit.label}` : ""}
+              </span>
+              <span>{question.sourceLabel}</span>
+            </div>
+            <p className="text-sm font-medium leading-6 text-ink">
+              {question.prompt}
+            </p>
+            {question.requirements.length > 0 && (
+              <ul className="list-disc space-y-0.5 pl-4 text-xs leading-5 text-muted">
+                {question.requirements.map((req) => (
+                  <li key={req}>{req}</li>
+                ))}
+              </ul>
+            )}
+          </section>
+
+          {ws.saveError && (
+            <p className="mb-3 rounded-control border border-negative/40 bg-negative/10 px-3 py-1.5 text-2xs text-negative">
+              {ws.saveError}
+            </p>
+          )}
+
+          {stage === "write" ? (
+            <div className="flex flex-1 flex-col space-y-3">
+              {/* 二稿精修置顶漏点提醒条 */}
+              {pinnedWeakLabels.length > 0 && (
+                <div className="rounded-card border border-mark/40 bg-mark/10 px-3 py-2 text-2xs">
+                  <p className="font-semibold text-mark">
+                    二稿精修目标（优先补齐上一稿未达标项）：
+                  </p>
+                  <ul className="mt-1 list-disc space-y-0.5 pl-4 text-ink/90">
+                    {pinnedWeakLabels.map((label) => (
+                      <li key={label}>{label}</li>
+                    ))}
+                  </ul>
+                </div>
+              )}
+
+              {/* 可选脚手架（考场模式下隐藏） */}
+              {!inExamMode && (
+                <ScaffoldDrawer
+                  isEssay={question.isEssay}
+                  scaffold={scaffold}
+                  annotations={ws.annotations}
+                  methodModel={question.methodModel}
+                  onChangeScaffold={handleChangeScaffold}
+                  onInsertText={handleInsertText}
+                />
+              )}
+
+              {/* 主编辑器 */}
+              <WritingEditor
+                answerText={answerText}
+                inputMedium={inputMedium}
+                wordLimitMax={question.wordLimit?.max ?? null}
+                wordLimitLabel={question.wordLimit?.label ?? null}
+                placeholder={
+                  question.isEssay
+                    ? "结合左侧给定资料与立意提纲，直接起笔成文…"
+                    : "紧扣题干与左侧材料划词要点，直接精炼作答…"
+                }
+                submitLabel={
+                  inExamMode
+                    ? "保存本题答卷"
+                    : writeMode === "revision"
+                      ? "提交二稿并查看 Diff"
+                      : "提交并进入对照复盘"
+                }
+                submitting={submitting}
+                onChangeText={handleChangeText}
+                onChangeMedium={setInputMedium}
+                onSubmit={(chars) => void handleSubmit(chars)}
+              />
+            </div>
+          ) : (
+            selectedAttempt && (
+              <DiagnosisPanel
+                question={question}
+                attempts={ws.attempts}
+                selectedAttempt={selectedAttempt}
+                reviews={currentReviews}
+                onSelectAttempt={setSelectedAttemptId}
+                onUpsertReview={ws.upsertReview}
+                onLocateParagraph={(pid) => {
+                  setFocusedParagraphId(pid);
+                  setMobilePane("material");
+                }}
+                onStartRevision={handleStartRevision}
+              />
+            )
+          )}
+        </div>
+      </div>
+    </div>
+  );
+}

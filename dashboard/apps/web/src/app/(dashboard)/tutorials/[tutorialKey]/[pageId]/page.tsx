@@ -1,11 +1,9 @@
 import type { Metadata } from "next";
 import { io } from "next/cache";
-import { notFound } from "next/navigation";
-import { TutorialReaderPage } from "@/components/tutorial/tutorial-reader-page";
+import { notFound, permanentRedirect } from "next/navigation";
 import { IrTeachContent } from "@/components/tutorial/workbench/ir-teach-renderer";
 import { LessonWorkbench } from "@/components/tutorial/workbench/lesson-workbench";
 import { getTutorialDefinition } from "@kg/tutorial";
-import { getShenlunGuidedPageData } from "@/lib/shenlun-guided";
 import { getCourseManifestIR, getLessonIR } from "@/lib/tutorial-ir";
 import { loadLessonWorkbenchData } from "@/lib/queries/tutorial-workbench";
 
@@ -65,15 +63,8 @@ export default async function TutorialPage({
     );
   }
 
-  const guided =
-    tutorialKey === "shenlun-fangfa"
-      ? await getShenlunGuidedPageData(pageId)
-      : null;
-  return (
-    <TutorialReaderPage
-      tutorialKey={tutorialKey}
-      pageId={pageId}
-      guided={guided}
-    />
-  );
+  if (tutorialKey === "shenlun-fangfa") {
+    permanentRedirect(`/shenlun/method/${pageId}`);
+  }
+  permanentRedirect("/shenlun");
 }

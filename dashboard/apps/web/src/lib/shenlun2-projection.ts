@@ -1,0 +1,102 @@
+import "server-only";
+
+import {
+  computeShenlunBankQuestionHash,
+  resolveShenlunPaperProvenance,
+  type ShenlunBankManifest,
+} from "@kg/tutorial";
+import { findShenlunEssayDrill } from "@kg/tutorial/shenlun-essay-drills";
+import { readShenlunMethodModel } from "@kg/tutorial/shenlun-method-model-io";
+import {
+  getShenlunBankManifest,
+  getShenlunBankNeighbors,
+  getShenlunBankPaper,
+  getShenlunBankQuestion,
+} from "@/lib/shenlun-bank";
+import {
+  isShenlunShortReviewTitle,
+  shenlunProvinceShortLabel,
+  type ShenlunUnifiedQuestionProjection,
+} from "@/lib/shenlun2-types";
+
+export async function loadShenlunUnifiedQuestion(
+  paperId: string,
+  questionId: string,
+): Promise<{ data: ShenlunUnifiedQuestionProjection | null; error: string | null }> {
+  const [entryResult, paperResult, manifestResult] = await Promise.all([
+    getShenlunBankQuestion(paperId, questionId),
+    getShenlunBankPaper(paperId),
+    getShenlunBankManifest(),
+  ]);
+
+  if (!entryResult.data || !paperResult.data) {
+    return {
+      data: null,
+      error: entryResult.error ?? paperResult.error ?? "题目不存在或题库未构建",
+    };
+  }
+
+  const entry = entryResult.data;
+  const paper = paperResult.data;
+  const q = entry.question;
+  const questionKey = entry.questionKey;
+  const isEssay =
+    q.rubric.reviewMode === "essay" || q.questionType === "综合写作";
+
+  const methodModelResult = readShenlunMethodModel(paperId, questionId);
+  const essayDrill = isEssay ? findShenlunEssayDrill(questionKey) : null;
+  const neighbors = getShenlunBankNeighbors(paper, q.questionId);
+  const provenance = manifestResult.data
+    ? resolveShenlunPaperProvenance(manifestResult.data, paperId, entry.province)
+    : null;
+  const isRecollection = provenance?.sourceKind === "fenbi-recollection";
+
+  const sourceParts = [
+    provenance?.displayName ?? entry.source.volume,
+    isRecollection ? "回忆版整理" : null,
+  ].filter((part): part is string => Boolean(part));
+
+  return {
+    data: {
+      questionKey,
+      paperId: entry.paperId,
+      paperTitle: paper.title,
+      province: entry.province,
+      provinceLabel: shenlunProvinceShortLabel(entry.province),
+      year: entry.year,
+      questionId: q.questionId,
+      ordinal: q.ordinal,
+      questionType: q.questionType,
+      isEssay,
+      isShortReview: isShenlunShortReviewTitle(q.title),
+      title: q.title,
+      prompt: q.prompt,
+      requirements: q.requirements,
+      wordLimit: q.wordLimit,
+      maxScore: q.maxScore,
+      questionHash: computeShenlunBankQuestionHash(entry),
+      rubricVersion: q.rubric.rubricVersion,
+      reviewMode: q.rubric.reviewMode,
+      questionMaterialIds: entry.materials.map((m) => m.materialId),
+      paperMaterials: paper.materials,
+      references: q.references,
+      points: q.rubric.points,
+      essayCriteria: q.rubric.essayCriteria,
+      answerNote: entry.answerNote,
+      sourceLabel: sourceParts.join(" · "),
+      isRecollection,
+      methodModel: methodModelResult.data,
+      essayDrill,
+      neighbors,
+    },
+    error: null,
+  };
+}
+
+export async function loadShenlunManifest(): Promise<{
+  manifest: ShenlunBankManifest | null;
+  error: string | null;
+}> {
+  const res = await getShenlunBankManifest();
+  return { manifest: res.data, error: res.error };
+}

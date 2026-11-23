@@ -12,7 +12,6 @@ import { ReaderToolbar } from "@/components/tutorial/reader-toolbar";
 import { RichParagraph } from "@/components/tutorial/rich-text";
 import { TutorialProgressProvider } from "@/components/tutorial/use-tutorial-progress";
 import type { TutorialLearningBlock } from "@/lib/tutorial-learning";
-import type { ShenlunGuidedProjection } from "@kg/tutorial/shenlun-fangfa/guided-practice";
 import {
   countQuestions,
   getPageNeighbours,
@@ -115,7 +114,7 @@ export async function TutorialReaderPage({
   backLabel?: string;
   /** 可选：服务端解析好的申论带做投影；其他教程传 null 时零影响。 */
   guided?: {
-    projection: ShenlunGuidedProjection | null;
+    projection: unknown;
     error: string | null;
     planned: boolean;
   } | null;
@@ -188,16 +187,7 @@ export async function TutorialReaderPage({
   const wide =
     isShenlunMethod &&
     page.blocks.some((block) => block.type === "shenlun-guided");
-  const guidedPageStatus = guided?.projection
-    ? {
-        guideId: guided.projection.guideId,
-        guideVersion: guided.projection.guideVersion,
-        steps: guided.projection.steps.map((step) => ({
-          stepId: step.stepId,
-          kind: step.kind,
-        })),
-      }
-    : null;
+  const guidedPageStatus = null;
   const isShenlun = definition.moduleName === null;
   const isLegacyShenlunRoute =
     (tutorialKey === "shenlun" || tutorialKey === "shenlun-fangfa") &&

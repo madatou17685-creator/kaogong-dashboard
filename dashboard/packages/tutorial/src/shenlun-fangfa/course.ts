@@ -4133,168 +4133,104 @@ const SLM15: RawPage = {
 const SLM16: RawPage = {
   id: "slm-16",
   nodeId: "slm-node-16",
-  title: "错题库：记录、归因与复发提醒",
-  subtitle: "A–H 分类 · 四类归因 · 复发状态",
+  title: "浙江高频：短评与微评论写作",
+  subtitle: "200 字微评论 vs 600 字新闻短评 · 夹叙夹议",
   accessLevel: "free",
   accessible: true,
   sectionNav: {
     title: "本页",
     items: [
-      { id: "slm-16-nav-1", label: "怎么记", targetBlockId: "slm-16-type" },
-      { id: "slm-16-nav-2", label: "A–H 分类", targetBlockId: "slm-16-cat" },
-      { id: "slm-16-nav-3", label: "记录表", targetBlockId: "slm-16-checklist" },
-      { id: "slm-16-nav-4", label: "归因与状态", targetBlockId: "slm-16-cause" },
-      { id: "slm-16-nav-5", label: "三条纪律", targetBlockId: "slm-16-rules" },
-      { id: "slm-16-nav-6", label: "记录写在哪", targetBlockId: "slm-16-scope" },
+      { id: "slm-16-nav-1", label: "为什么必考", targetBlockId: "slm-16-intro" },
+      { id: "slm-16-nav-2", label: "微评论 vs 短评", targetBlockId: "slm-16-compare" },
+      { id: "slm-16-nav-3", label: "四步骨架", targetBlockId: "slm-16-flow" },
+      { id: "slm-16-nav-4", label: "避坑铁律", targetBlockId: "slm-16-rules" },
+      { id: "slm-16-nav-5", label: "真题直达", targetBlockId: "slm-16-links" },
     ],
   },
   blocks: [
     {
-      id: "slm-16-type",
+      id: "slm-16-intro",
       type: "prose",
-      title: "错题库记类型，不记具体错误",
+      title: "浙江 A 卷的“半壁江山”：新闻短评与微评论",
       paragraphs: [
         p(
-          t("记「漏了『数据汇聚共享』这个点」，", "strong"),
-          t("只对这一道题有用；记「A1 漏采分点」，才能跨题累积、看出短板。"),
+          t("在近 5 套浙江 A 真题（15 题）中，公文写作占 8 题，其中「短评 / 微评论」独占 4 题", "strong"),
+          t("（2023 Q2、2024 Q1、2025 Q2、2026 Q2），分值高达 20–30 分。它不是普通归纳概括，而是“带观点、有温度、夹叙夹议”的新闻评论。"),
         ),
         plain(
-          "同一个类型在不同题目上反复出现，才说明是真问题。所以每条记录必须落到编号，而不是写一句「这题没答好」。",
+          "写短评最常见的丢分，是把它写成干巴巴的“1. 2. 3. 做法清单”，或者脱离材料纯喊口号。高分短评必须做到：事实来自材料，观点立在段首，评论紧扣事实。",
         ),
       ],
     },
     {
-      id: "slm-16-cat",
+      id: "slm-16-compare",
       type: "table",
-      title: "A–H 分类",
-      columns: ["维度", "编号", "失分点"],
+      title: "200 字微评论 vs 600 字新闻短评",
+      columns: ["维度", "微评论（约 200 字，如 2024 Q1 杭州亚运）", "新闻短评（约 600 字，如 2023/2025/2026 Q2）"],
       rows: [
-        ["A 找点", "A1–A4", "漏采分点、找错位置、自我脑补、未用材料原词"],
-        ["B 归并", "B1–B4", "无统一句式、分类逻辑混乱、条数不当、未按材料骨架归类"],
-        [
-          "C 结构",
-          "C1–C5",
-          "总括句误用、总括与分论不对应、段落比例失衡、层次不分明、第三层展开不足",
-        ],
-        ["D 要素", "D1–D4", "漏要素、要素配对错乱、对策无来源、影响层级不足"],
-        ["E 材料", "E1–E2", "未扣材料、范围找错"],
-        ["F 表述", "F1–F3", "口语化、字数违规、未落实形式要求"],
-        ["G 立意", "G1–G4", "偏题跑题、标题与总论点不一致、无明确中心论点、中心论点虚化"],
-        ["H 论证", "H1 / H3 / H4", "只举未证、论证深度不足、素材陈旧"],
+        ["篇幅与段落", "通常 1 段成篇，不写冗长标题或仅用极简短标题", "独立标题 + 3–4 个自然段（开篇破题 + 主体评析 + 结尾升华）"],
+        ["核心动作", "一句话亮立场 + 2–3 个材料高频亮点浓缩 + 一句点睛收束", "亮明总观点 + 2–3 层夹叙夹议（先叙材料事实/数据，再评意义/价值） + 展望号召"],
+        ["语言风格", "短句为主、节奏明快、一针见血", "平实大气、有新闻时评的锐度与画面感，善用短句与精准动词"],
       ],
-      caption:
-        "H2「分论点并列无递进」已并入 C4「层次不分明」，不再单独使用，避免同一问题记两次。",
     },
     {
-      id: "slm-16-checklist",
-      type: "shenlun-error-checklist",
-      title: "本机错题记录（可勾选）",
-      paperId: SHENLUN_ERROR_PAPER_ID,
-      questions: SHENLUN_ERROR_QUESTIONS.map((question) => ({ ...question })),
-      categories: SHENLUN_ERROR_CATEGORIES.map((category) => ({
-        code: category.code,
-        title: category.title,
-        items: category.items.map((item) => ({ ...item })),
-      })),
-      retiredCodes: SHENLUN_ERROR_RETIRED_CODES.map((entry) => ({ ...entry })),
-    },
-    {
-      id: "slm-16-cause",
-      type: "table",
-      title: "归因四类：为什么丢",
-      columns: ["归因", "说明", "对策"],
-      rows: [
-        ["知识盲区", "不会这个方法，或不知道有这条规则", "重学规则，再找 2 道同类题验证"],
-        ["技巧不熟", "知道怎么做，但写的时候忘了用", "集中 3–5 道同类题，只练这一点"],
-        ["粗心大意", "会也熟，但看错题、写漏、算错字数", "建立交卷前自查清单"],
-        ["时间不够", "做不完，仓促作答导致质量下降", "限时训练，先 1.2 倍时间再逐步压缩"],
-      ],
-      caption:
-        "归因是推测不是事实。证据不足（比如只批过一篇）就标「暂不确定」，不要硬套四类，更不要轻易判知识盲区。",
-    },
-    {
-      id: "slm-16-state",
+      id: "slm-16-flow",
       type: "flow",
-      title: "状态与处理",
+      title: "浙江短评四步骨架",
       steps: [
         {
-          title: "1 次 · 初现",
-          description: "正常记录，给单题改进建议。",
+          title: "1. 拟好吸睛但克制的标题",
+          description: "点明核心对象 + 价值判断（如《服务型制造点亮“浙江智造”》《中国电力“扬帆出海”底气何来》），切忌假大空。",
         },
         {
-          title: "2 次 · 复发",
-          description: "主动提醒，并指出上次出现在哪道题。",
+          title: "2. 开篇由事入评，亮明主旨",
+          description: "用 2–3 句话交代新闻由头（材料中的标志性事件/数据），顺势抛出整篇短评的核心观点。",
         },
         {
-          title: "≥3 次 · 顽固",
-          description: "给专项训练方案：练什么、怎么练、练到什么标准。",
+          title: "3. 主体分层“夹叙夹议”",
+          description: "每一层先用一句话高度概括材料事实（叙），紧跟一句剖析其背后的规律、经验或价值（议）；要点全覆盖且自然融入行文，不生硬列“一、二、三”。",
+        },
+        {
+          title: "4. 结尾立足当下、面向未来",
+          description: "用 2 句话拔高意义或发出务实倡议，回扣标题与材料主题，干净收束。",
         },
       ],
     },
     {
       id: "slm-16-rules",
       type: "key-point",
-      title: "三条执行纪律",
+      title: "浙江短评三条避坑铁律",
       points: [
         {
           content: p(
-            t("同一条记录不重复累加：", "strong"),
-            t(
-              "同一题同一错因反复批改只更新归因或备注，不按批改次数计数；只有你再次确认同类错误并点「再次出现」，才计下一次。",
-            ),
+            t("严禁写成机械分条概括：", "strong"),
+            t("短评重行文流畅与评论感，把采分点编织进自然段与过渡句中，不要满篇“（1）（2）（3）”。"),
           ),
         },
         {
           content: p(
-            t("误记要撤销：", "strong"),
-            t(
-              "取消勾选或点「撤销」会删除该条记录，不保留虚假复发次数；不要把删除当成一次复发。",
-            ),
+            t("严禁脱离材料空发议论：", "strong"),
+            t("浙江短评依然按材料采分点给分！600 字里至少 60% 的信息量必须锚定材料中的具体做法、成效与亮点，再用评论句串联拔高。"),
           ),
         },
         {
           content: p(
-            t("必须写改进动作：", "strong"),
-            t(
-              "一句具体可执行的话，例如「每条概括词控制在 4–6 字且句式一致」，不写「注意规范」。",
-            ),
+            t("严控字数红线：", "strong"),
+            t("600 字短评建议控制在 540–590 字，200 字微评论控制在 175–195 字；用二稿精修反复练“删形容词、留关键词”。"),
           ),
         },
       ],
     },
     {
-      id: "slm-16-scope",
-      type: "callout",
-      variant: "note",
-      title: "本页记录只存本机",
-      content: [
-        plain(
-          "上方 A–H 勾选是本机人工训练记录：只用于回看错因和复发状态，不进入行测错题本，不计算正确率或预测分。",
-        ),
-        plain(
-          "真题卷的逐点自评与复盘状态仍以《申论 · 2025 江苏 A 卷》作答页为准，两边不互相覆盖。",
-        ),
-      ],
-    },
-    {
-      id: "slm-16-q1",
-      type: "example-reveal",
-      title: "自测 13 · 累计 2 次",
-      source: "本教程自测",
-      isRealQuestion: false,
-      wrongNotebookEligible: false,
-      stem: "同一类失分点在错题库里累计到 2 次，状态是什么？",
-      options: [
-        { key: "A", text: "初现" },
-        { key: "B", text: "复发" },
-        { key: "C", text: "顽固" },
-        { key: "D", text: "直接移出，不再记录" },
-      ],
-      answer: "B",
-      analysis: [
-        plain(
-          "1 次初现、2 次复发（要主动提醒并指出上次出处）、≥3 次顽固（要给专项训练方案）。",
-        ),
+      id: "slm-16-links",
+      type: "shenlun-question-links",
+      title: "直接进入 4 道浙江短评真题精练",
+      description: "点击直达双栏精练工作台，先独立限字成文，再逐点对照与二稿精修。",
+      items: [
+        { questionKey: "zhejiang-a-2026/q2", label: "2026 浙江 A Q2 · 600字短评", note: "中国电力“扬帆出海”短评" },
+        { questionKey: "zhejiang-a-2025/q2", label: "2025 浙江 A Q2 · 600字短评", note: "服务型制造的浙江实践短评" },
+        { questionKey: "zhejiang-a-2024/q1", label: "2024 浙江 A Q1 · 200字微评论", note: "关于杭州亚运的微评论" },
+        { questionKey: "zhejiang-a-2023/q2", label: "2023 浙江 A Q2 · 600字短评", note: "为《N市日报》新闻报道配发短评" },
       ],
     },
   ],
@@ -4303,179 +4239,108 @@ const SLM16: RawPage = {
 const SLM17: RawPage = {
   id: "slm-17",
   nodeId: "slm-node-17",
-  title: "命题预判与 4 周训练计划",
-  subtitle: "三来源 · 按层级定角度 · 4 周计划",
+  title: "江浙双省考情策略与一段话压缩",
+  subtitle: "江苏一段话铁律 · 150 分钟配速 · 二稿精修法",
   accessLevel: "free",
   accessible: true,
   sectionNav: {
     title: "本页",
     items: [
-      { id: "slm-17-nav-1", label: "三来源", targetBlockId: "slm-17-sources" },
-      { id: "slm-17-nav-2", label: "按层级定角度", targetBlockId: "slm-17-level" },
-      { id: "slm-17-nav-3", label: "执行四步", targetBlockId: "slm-17-steps" },
-      { id: "slm-17-nav-4", label: "4 周计划", targetBlockId: "slm-17-plan" },
-      { id: "slm-17-nav-5", label: "下一步", targetBlockId: "slm-17-next" },
+      { id: "slm-17-nav-1", label: "双省差异", targetBlockId: "slm-17-diff" },
+      { id: "slm-17-nav-2", label: "一段话压缩", targetBlockId: "slm-17-compress" },
+      { id: "slm-17-nav-3", label: "150 分钟配速", targetBlockId: "slm-17-pace" },
+      { id: "slm-17-nav-4", label: "提分闭环", targetBlockId: "slm-17-loop" },
     ],
   },
   blocks: [
     {
-      id: "slm-17-intro",
-      type: "prose",
-      title: "预判是概率研判，不是押题",
-      paragraphs: [
-        p(
-          t("命题预判回答的是「今年大概往哪考」，", "strong"),
-          t("不是「今年一定考什么」。方向对了，素材和结构能用上；方向错了，方法仍然用得上。"),
-        ),
-        plain(
-          "所以预判的产出是 3–4 个方向，每个附概率、依据、切入角度和素材，而不是一份背诵清单。",
-        ),
+      id: "slm-17-diff",
+      type: "table",
+      title: "江苏 A vs 浙江 A 考情核心差异",
+      columns: ["维度", "江苏省考 A 卷", "浙江省考 A 卷"],
+      rows: [
+        ["题量与分值", "4 题（20 + 20 + 20 + 40 = 100 分）", "3 题（20 + 30 + 50 = 100 分）"],
+        ["小题特色", "Q1 常考「一段话」归纳概括（250–300 字）；Q2 偏深度综合分析；Q3 偏务实公文", "前两题高频考公文/短评/微评论（15 题中占 8 题），要求语言流畅且评论感强"],
+        ["大作文特色", "40 分，1000 字左右，重基层治理、文化与实干主题，反空泛套话", "50 分，1000–1200 字，极重经济产业与时代主旨转化，决定总分成败"],
+        ["对策题考频", "独立提出对策题极少（库内 0 题），对策能力主要融入综合分析与公文写作", "独立提出对策题极少（库内 0 题），对策多作为公文/大作文的落脚层出现"],
       ],
     },
     {
-      id: "slm-17-sources",
+      id: "slm-17-compress",
       type: "key-point",
-      title: "三个来源",
+      title: "江苏高频：一段话限字压缩四刀法",
       points: [
         {
           content: p(
-            t("历年真题主题演变：", "strong"),
-            t("看趋势。近 3–5 年该考试考过什么，主题怎么变。"),
+            t("第一刀·去空帽：", "strong"),
+            t("题干要求「用一段话归纳概括」时，直接切入要点，不写占 20 字却零采分点的空泛总起句。"),
           ),
         },
         {
           content: p(
-            t("当年政府工作报告：", "strong"),
-            t("看重点。报告里的任务清单就是命题的素材库。"),
+            t("第二刀·留果删程：", "strong"),
+            t("题干问“成效”就死盯变化、数据与影响，大刀砍掉“召开会议、投入资金、领取披风”等流程动作。"),
           ),
         },
         {
           content: p(
-            t("领导人年内讲话：", "strong"),
-            t("看高频关键词。反复出现的词，往往是题干主题词的来源。"),
+            t("第三刀·去虚换实：", "strong"),
+            t("把“非常显著地提升了广大群众的……”压缩为“显著提升群众……”，把修饰形容词换成材料里的硬核动词与名词。"),
+          ),
+        },
+        {
+          content: p(
+            t("第四刀·分号控节：", "strong"),
+            t("一段话不分自然段、不加小标题，用分号（；）清晰隔开不同地区或维度，让阅卷人一眼数清你的 5–6 个采分点。"),
           ),
         },
       ],
     },
     {
-      id: "slm-17-mnemonic",
-      type: "callout",
-      variant: "note",
-      title: "口诀",
-      content: [p(t("看三年，定方向；看当年，定重点；看层级，定角度。", "strong"))],
-    },
-    {
-      id: "slm-17-level",
+      id: "slm-17-pace",
       type: "table",
-      title: "按层级定角度",
-      columns: ["层级", "命题侧重"],
+      title: "150 分钟整卷考场配速参考",
+      columns: ["阶段", "江苏 A（4 题）", "浙江 A（3 题）"],
       rows: [
-        ["国考副省级", "宏观政策、理论深度"],
-        ["国考地市级", "基层治理、实操导向"],
-        ["国考行政执法", "法治建设、执法规范化"],
-        ["省考", "本省特色工作、区域发展"],
+        ["通读审题 + 划要素", "10 分钟", "10 分钟"],
+        ["Q1 + Q2 + Q3（小题/公文）", "75 分钟（25 + 25 + 25）", "65 分钟（Q1 25 分 + Q2 40 分）"],
+        ["大作文（立意 + 成文）", "60 分钟（40 分，1000 字）", "70 分钟（50 分，1100 字）"],
+        ["检查字数与格式", "5 分钟", "5 分钟"],
       ],
     },
     {
-      id: "slm-17-steps",
+      id: "slm-17-loop",
       type: "flow",
-      title: "执行四步",
+      title: "申论真正提分的四步闭环",
       steps: [
         {
-          title: "确认场景",
-          description:
-            "考试类型、层级、卷别：国考副省 / 地市 / 行政执法，或某省 A / B / C 卷。",
+          title: "1. 带题划词",
+          description: "在双栏工作台左栏用四色荧光笔标出问题/原因/做法/成效/金句，自动汇入右侧要点草稿箱。",
         },
         {
-          title: "历年趋势（权重 60%）",
-          description: "回顾近 3–5 年主题，标出反复出现的领域和演变规律。",
+          title: "2. 限时限格写一稿",
+          description: "切到 25 格答题纸（或纸笔模式），在字数红线与倒计时内独立完成一稿。",
         },
         {
-          title: "当年热点（权重 40%）",
-          description:
-            "重大政策、重要会议、领导人讲话；排除过于敏感、个案化、纯技术性话题。",
+          title: "3. 多版对照 + 统一错因",
+          description: "对比粉笔/小马哥/白鹭多版答案，逐点三态自评并标记 6 类错因；需要深度点评时一键复制外部 AI 精批 Prompt。",
         },
         {
-          title: "综合研判",
-          description:
-            "趋势与热点交叉，给 3–4 个方向，每个附概率、依据、切入角度、素材。",
+          title: "4. 红笔二稿精修看 Diff",
+          description: "写 10 道新题不如改 3 遍旧题！钉住漏点进入二稿删改，用逐字 Diff 亲眼验证字数压缩与要点补齐。",
         },
       ],
     },
     {
-      id: "slm-17-output",
-      type: "key-point",
-      title: "输出格式：四块",
-      sections: [
-        {
-          title: "趋势回顾",
-          points: [{ content: plain("近 3–5 年主题回顾 + 演变规律。") }],
-        },
-        {
-          title: "热点扫描",
-          points: [{ content: plain("当年与申论相关的重大热点，注明出处。") }],
-        },
-        {
-          title: "预判方向",
-          points: [
-            {
-              content: plain(
-                "每个方向写：概率（高 / 中 / 低）、判断依据、可能切入角度、核心素材。",
-              ),
-            },
-          ],
-        },
-        {
-          title: "备考建议",
-          points: [{ content: plain("按方向安排练什么，落到周计划。") }],
-        },
-      ],
-    },
-    {
-      id: "slm-17-plan",
-      type: "shenlun-plan-checklist",
-      title: "4 周计划（可勾选）",
-      weeks: SHENLUN_PLAN_WEEKS.map((week) => ({
-        week: week.week,
-        title: week.title,
-        note: week.note,
-        items: week.items.map((item) => ({ ...item })),
-      })),
-    },
-    {
-      id: "slm-17-limits",
-      type: "callout",
-      variant: "warning",
-      title: "预判的三条边界",
-      content: [
-        plain("是概率不是押题：方向只给「高 / 中 / 低」，不写「必考」。"),
-        plain(
-          "不编造当年热点：热点必须有出处（报告、会议、讲话）；查不到就写「待补」，不要凭印象造。",
-        ),
-        plain("方向不超过 4 个：给多了等于没预判，也没法安排训练。"),
-      ],
-    },
-    {
-      id: "slm-17-next",
-      type: "prose",
-      title: "下一步：回到真题卷",
-      paragraphs: [
-        plain(
-          "方法到这里讲完。接下来回教程首页，打开《申论 · 2025 江苏 A 卷》，按真实材料做一遍：先独立书写，再看参考答案与评分点。",
-        ),
-        plain(
-          "做完把失分点按 A–H 记下来，回到第 16 节对一遍状态；下一轮预判时，再回本页更新方向。",
-        ),
-      ],
-    },
-    {
-      id: "slm-17-cta",
-      type: "cta-panel",
-      title: "回到本教程",
-      content: [plain("想重看总纲，回第 1 节；想做复盘，回第 16 节。")],
-      actions: [
-        { label: "回到第 1 节 · 课程导览", targetPageId: "slm-01" },
-        { label: "回到第 16 节 · 错题库", targetPageId: "slm-16" },
+      id: "slm-17-links",
+      type: "shenlun-question-links",
+      title: "立刻实战：江浙代表真题",
+      description: "挑一道代表真题进入双栏工作台，走完「划词 → 限格写 → 多版对照 → 二稿精修」闭环。",
+      items: [
+        { questionKey: "jiangsu-a-2026/q1", label: "2026 江苏 A Q1 · 一段话归纳", note: "不超过 300 字限字压缩实战" },
+        { questionKey: "jiangsu-a-2025/q1", label: "2025 江苏 A Q1 · 一段话归纳", note: "三版名师对照（粉笔/小马哥/白鹭）" },
+        { questionKey: "zhejiang-a-2026/q3", label: "2026 浙江 A Q3 · 50分大作文", note: "“电力自由”带来产业竞争优势" },
+        { questionKey: "jiangsu-a-2025/q4", label: "2025 江苏 A Q4 · 40分大作文", note: "大作文立意与材料案例转化" },
       ],
     },
   ],
@@ -4499,7 +4364,7 @@ export const SHENLUN_FANGFA_CHAPTERS: readonly ShenlunFangfaChapter[] = [
   },
   {
     id: "slm-c4",
-    title: "训练闭环",
+    title: "江浙省考专题",
     pages: [SLM16, SLM17],
   },
 ];

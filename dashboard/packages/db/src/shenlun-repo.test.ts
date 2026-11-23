@@ -1,0 +1,225 @@
+import assert from "node:assert/strict";
+import fs from "node:fs";
+import os from "node:os";
+import path from "node:path";
+import test from "node:test";
+import { DatabaseSync } from "node:sqlite";
+import { openLearningWriter } from "./learning-db.ts";
+import {
+  deleteShenlunAnnotation,
+  finishShenlunPaperSession,
+  getShenlunOverviewSnapshot,
+  getShenlunQuestionWorkspaceData,
+  listShenlunAnnotations,
+  listShenlunErrorArchive,
+  migrateLegacyShenlunLocalStorage,
+  saveShenlunDraft,
+  setShenlunPref,
+  startShenlunPaperSession,
+  submitShenlunAttempt,
+  upsertShenlunAnnotation,
+  upsertShenlunReview,
+} from "./shenlun-repo.ts";
+
+function makeTempDb(): { file: string; cleanup: () => void } {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), "kg-shenlun-repo-"));
+  const file = path.join(dir, "learning.db");
+  return {
+    file,
+    cleanup: () => fs.rmSync(dir, { recursive: true, force: true }),
+  };
+}
+
+test("v1 readonly database without shenlun tables safely returns empty state", () => {
+  const { file, cleanup } = makeTempDb();
+  try {
+    const v1 = new DatabaseSync(file);
+    v1.exec(`CREATE TABLE schema_meta (key TEXT PRIMARY KEY, value TEXT NOT NULL)`);
+    v1.close();
+
+    const ro = new DatabaseSync(file, { readOnly: true });
+    const overview = getShenlunOverviewSnapshot(ro);
+    assert.deepEqual(overview.questions, {});
+    assert.deepEqual(overview.sessions, []);
+    const ws = getShenlunQuestionWorkspaceData(ro, "jiangsu-a-2025/q1", "jiangsu-a-2025");
+    assert.equal(ws.draft, null);
+    assert.deepEqual(ws.attempts, []);
+    assert.deepEqual(listShenlunErrorArchive(ro), []);
+    ro.close();
+  } finally {
+    cleanup();
+  }
+});
+
+test("draft → submit → review → revision lifecycle and unified error archive", () => {
+  const { file, cleanup } = makeTempDb();
+  try {
+    const db = openLearningWriter(file);
+    const qk = "jiangsu-a-2025/q1";
+
+    const draft = saveShenlunDraft(db, {
+      questionKey: qk,
+      paperId: "jiangsu-a-2025",
+      answerText: "南京沉浸体验；西安对诗活动。",
+      charCount: 14,
+      gridCells: 14,
+      elapsedSec: 120,
+      scaffoldJson: JSON.stringify({ scope: "资料1-4" }),
+    });
+    assert.equal(draft.mode, "draft");
+
+    const updatedDraft = saveShenlunDraft(db, {
+      questionKey: qk,
+      paperId: "jiangsu-a-2025",
+      answerText: "南京沉浸体验；西安对诗活动；山西悟空文旅。",
+      charCount: 21,
+      gridCells: 21,
+      elapsedSec: 240,
+    });
+    assert.equal(updatedDraft.id, draft.id);
+
+    const first = submitShenlunAttempt(db, {
+      questionKey: qk,
+      paperId: "jiangsu-a-2025",
+      mode: "initial",
+      inputMedium: "keyboard",
+      answerText: updatedDraft.answerText,
+      charCount: 21,
+      gridCells: 21,
+      elapsedSec: 300,
+    });
+    assert.equal(first.mode, "initial");
+
+    // Draft should be cleared on submit
+    const wsAfterSubmit = getShenlunQuestionWorkspaceData(db, qk, "jiangsu-a-2025");
+    assert.equal(wsAfterSubmit.draft, null);
+    assert.equal(wsAfterSubmit.attempts.length, 1);
+
+    upsertShenlunReview(db, {
+      attemptId: first.id,
+      questionKey: qk,
+      itemKind: "point",
+      itemId: "q1-p1",
+      status: "covered",
+    });
+    upsertShenlunReview(db, {
+      attemptId: first.id,
+      questionKey: qk,
+      itemKind: "point",
+      itemId: "q1-p4",
+      status: "missed",
+      errorCauses: ["material-miss", "process-as-result"],
+      note: "漏了自贡恐龙IP",
+    });
+
+    const archive1 = listShenlunErrorArchive(db);
+    assert.equal(archive1.length, 1);
+    assert.deepEqual(archive1[0]?.errorCauses, ["material-miss", "process-as-result"]);
+
+    const overview1 = getShenlunOverviewSnapshot(db);
+    assert.equal(overview1.questions[qk]?.stage, "needs-revision");
+    assert.equal(overview1.errorCauseCounts["material-miss"], 1);
+
+    // Paper mode revision clears the error once reviewed as covered
+    const rev = submitShenlunAttempt(db, {
+      questionKey: qk,
+      paperId: "jiangsu-a-2025",
+      mode: "revision",
+      inputMedium: "paper",
+      answerText: "",
+      charCount: 230,
+      gridCells: 240,
+      elapsedSec: 600,
+      now: Date.now() + 1000,
+    });
+    assert.equal(rev.inputMedium, "paper");
+    upsertShenlunReview(db, {
+      attemptId: rev.id,
+      questionKey: qk,
+      itemKind: "point",
+      itemId: "q1-p4",
+      status: "covered",
+    });
+
+    const overview2 = getShenlunOverviewSnapshot(db);
+    assert.equal(overview2.questions[qk]?.stage, "revised");
+    assert.equal(listShenlunErrorArchive(db).length, 0);
+
+    db.close();
+  } finally {
+    cleanup();
+  }
+});
+
+test("annotations, paper sessions, prefs, and idempotent legacy migration", () => {
+  const { file, cleanup } = makeTempDb();
+  try {
+    const db = openLearningWriter(file);
+
+    const ann = upsertShenlunAnnotation(db, {
+      questionKey: "zhejiang-a-2026/q2",
+      paperId: "zhejiang-a-2026",
+      materialId: "m3",
+      paragraphId: "m3-p2",
+      startOffset: 0,
+      endOffset: 12,
+      quote: "中国电力扬帆出海",
+      tag: "quote",
+      refinedPhrase: "电力装备出海提升国际竞争力",
+      starred: true,
+    });
+    assert.equal(ann.starred, true);
+    assert.equal(listShenlunAnnotations(db, { starredOnly: true }).length, 1);
+    assert.equal(deleteShenlunAnnotation(db, ann.id), true);
+
+    const ses = startShenlunPaperSession(db, {
+      paperId: "zhejiang-a-2026",
+      province: "zhejiang-a",
+      examMode: true,
+    });
+    assert.equal(ses.completedAt, null);
+    const done = finishShenlunPaperSession(db, ses.id, "complete");
+    assert.ok(done?.completedAt);
+
+    setShenlunPref(db, "province", "zhejiang-a");
+    assert.equal(getShenlunOverviewSnapshot(db).prefs.province, "zhejiang-a");
+
+    const legacyPayload: Record<string, string> = {
+      "kg:shenlun:v1": JSON.stringify({
+        schemaVersion: 1,
+        questions: {
+          "jiangsu-a-2024/q1": {
+            attempts: [
+              {
+                id: "leg_1",
+                mode: "initial",
+                text: "旧系统作答文本",
+                submittedAt: 1700000000000,
+                pointReviews: {
+                  "q1-p1": { status: "missed", cause: "missing-point" },
+                },
+              },
+            ],
+          },
+        },
+      }),
+      "kg:tutorial:v1:shenlun-fangfa": JSON.stringify({
+        pages: { "slm-01": { read: true, readPercent: 100 } },
+      }),
+    };
+
+    const m1 = migrateLegacyShenlunLocalStorage(db, legacyPayload);
+    assert.equal(m1.importedAttempts, 1);
+    assert.equal(m1.importedReviews, 1);
+    assert.equal(m1.importedMethodLessons, 1);
+
+    // Second run is strictly idempotent
+    const m2 = migrateLegacyShenlunLocalStorage(db, legacyPayload);
+    assert.equal(m2.migratedKeys.length, 0);
+    assert.equal(m2.importedAttempts, 0);
+
+    db.close();
+  } finally {
+    cleanup();
+  }
+});

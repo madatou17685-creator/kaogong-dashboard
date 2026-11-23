@@ -1,7 +1,5 @@
 import type { RawBlock } from "@kg/tutorial";
-import { isBlockOfType, tutorialBasePath } from "@kg/tutorial";
-import type { ShenlunGuidedProjection } from "@kg/tutorial/shenlun-fangfa/guided-practice";
-import { EmptyState } from "@/components/states";
+import { isBlockOfType } from "@kg/tutorial";
 import { AccordionBlock } from "@/components/tutorial/blocks/accordion";
 import { CalloutBlock } from "@/components/tutorial/blocks/callout";
 import { CardGridBlock } from "@/components/tutorial/blocks/card-grid";
@@ -20,16 +18,7 @@ import { SectionHeadingBlock } from "@/components/tutorial/blocks/section-headin
 import { SourceCompareBlock } from "@/components/tutorial/blocks/source-compare";
 import { TipBlock } from "@/components/tutorial/blocks/tip";
 import { UnknownBlock } from "@/components/tutorial/blocks/unknown";
-import {
-  GuidedPracticeBlock,
-  HeavyBlock,
-} from "@/components/tutorial/heavy-block";
-import { ShenlunMaterialBlock } from "@/components/tutorial/shenlun-material";
-import { ShenlunMethodBridgeBlock } from "@/components/tutorial/shenlun-method-bridge";
-import { ShenlunReviewGuideBlock } from "@/components/tutorial/shenlun-review-guide";
-import { ShenlunErrorChecklistBlock } from "@/components/shenlun/shenlun-error-checklist";
-import { ShenlunPlanChecklistBlock } from "@/components/shenlun/shenlun-plan-checklist";
-import { ShenlunWorkbenchEntryBlock } from "@/components/tutorial/shenlun-workbench-entry";
+import { HeavyBlock } from "@/components/tutorial/heavy-block";
 import { ShenlunQuestionLinksBlock } from "@/components/tutorial/shenlun-question-links";
 import { BlockNote } from "@/components/tutorial/block-note";
 
@@ -144,64 +133,14 @@ function renderBlock(
   if (isBlockOfType(block, "material-highlight")) {
     return <HeavyBlock block={block} tutorialKey={tutorialKey} />;
   }
-  if (isBlockOfType(block, "shenlun-material")) {
-    return <ShenlunMaterialBlock block={block} />;
-  }
-  if (isBlockOfType(block, "shenlun-method-bridge")) {
-    return <ShenlunMethodBridgeBlock block={block} />;
-  }
-  if (isBlockOfType(block, "shenlun-review-guide")) {
-    return <ShenlunReviewGuideBlock block={block} />;
-  }
-  if (isBlockOfType(block, "shenlun-error-checklist")) {
-    return <ShenlunErrorChecklistBlock block={block} />;
-  }
-  if (isBlockOfType(block, "shenlun-plan-checklist")) {
-    return (
-      <ShenlunPlanChecklistBlock
-        block={block}
-        basePath={tutorialBasePath(tutorialKey)}
-      />
-    );
-  }
-  if (isBlockOfType(block, "shenlun-practice")) {
-    return <HeavyBlock block={block} tutorialKey={tutorialKey} />;
-  }
-  if (isBlockOfType(block, "shenlun-review")) {
-    return <HeavyBlock block={block} tutorialKey={tutorialKey} />;
-  }
-  if (isBlockOfType(block, "shenlun-guided")) {
-    if (guided?.projection) {
-      return <GuidedPracticeBlock projection={guided.projection} />;
-    }
-    return (
-      <section className="rounded-card border border-line bg-surface p-5">
-        <EmptyState
-          title={
-            guided?.planned ? "本节带做尚未接入" : "带做内容暂不可用"
-          }
-          description={
-            guided?.planned ? (
-              "这一节已在计划里，但本会话还没有写可操作步骤；阅读和自测不受影响，后续会话接入后这里会显示真题带做。"
-            ) : (
-              <span>
-                {guided?.error ??
-                  "没有拿到题库投影。请从 /shenlun/method 打开本节，并确认已运行 npm run shenlun:bank:build 与 npm run tutorial:build:shenlun-fangfa。"}
-              </span>
-            )
-          }
-        />
-      </section>
-    );
-  }
-  if (isBlockOfType(block, "shenlun-workbench")) {
-    return <ShenlunWorkbenchEntryBlock block={block} />;
-  }
   if (isBlockOfType(block, "shenlun-question-links")) {
     return <ShenlunQuestionLinksBlock block={block} />;
   }
+  if (block.type.startsWith("shenlun-")) {
+    return null;
+  }
 
-  return <UnknownBlock block={block} />;
+  return <UnknownBlock block={block as Extract<RawBlock, { type: string }> & Record<string, unknown>} />;
 }
 
 const NOTE_BLOCK_TYPES = new Set([
@@ -225,7 +164,7 @@ const NOTE_BLOCK_TYPES = new Set([
 ]);
 
 interface GuidedBlockData {
-  projection: ShenlunGuidedProjection | null;
+  projection: unknown;
   error: string | null;
   planned: boolean;
 }

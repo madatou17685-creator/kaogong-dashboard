@@ -417,7 +417,7 @@ export const webGroup: CheckGroup = {
           "app/(dashboard)/overview/page.tsx",
         );
         const planFile = path.join(SRC_DIR, "app/(dashboard)/plan/page.tsx");
-        const hubFile = path.join(SRC_DIR, "components/shenlun/hub-page.tsx");
+        const hubFile = path.join(SRC_DIR, "components/shenlun/shenlun-home-view.tsx");
         const scoreBoardFile = path.join(
           SRC_DIR,
           "components/score-board.tsx",
@@ -457,9 +457,9 @@ export const webGroup: CheckGroup = {
         const planTableIndex = plan.indexOf('title="6 周冲刺计划"');
         const planOrder = planTodayIndex >= 0 && planTodayIndex < planTableIndex;
 
-        const hubNextIndex = hub.indexOf("data-shenlun-next");
-        const hubGuideIndex = hub.indexOf("<ShenlunProvinceGuideCard");
-        const hubOrder = hubNextIndex >= 0 && hubNextIndex < hubGuideIndex;
+        const hubNextIndex = hub.indexOf("<NextActionCard");
+        const hubStatIndex = hub.indexOf("<StatRibbon");
+        const hubOrder = hubNextIndex >= 0 && hubNextIndex < hubStatIndex;
 
         const okAll = overviewOrder && topLink && planOrder && hubOrder;
         const detail =

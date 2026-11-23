@@ -41,8 +41,15 @@ import {
   TUTORIAL_MAX_DURATION_MS,
   type TutorialErrorTag,
 } from "@/lib/tutorial-learning";
-import { canRevealShenlunSelfTestAnalysis } from "@/lib/shenlun-review-layout";
 import { cn } from "@/lib/cn";
+
+function canRevealShenlunSelfTestAnalysis(input: {
+  hasAnswered?: boolean;
+  submitted?: boolean;
+  tutorialKey?: string;
+}): boolean {
+  return Boolean(input.hasAnswered || input.submitted);
+}
 
 /** 题卡来源标签去掉冗余的“· 原稿 p.N”；回源按钮会单独显示页码 */
 function sourceLabelWithoutPage(source: string | undefined): string | undefined {

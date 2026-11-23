@@ -6,7 +6,7 @@
  *  - learning.db 只记录个人教程学习进度、答题历史、间隔复习排期、笔记、批注与训练记录。
  */
 
-export const LEARNING_SCHEMA_VERSION = 1;
+export const LEARNING_SCHEMA_VERSION = 2;
 
 export const LEARNING_SCHEMA_SQL = `
 CREATE TABLE IF NOT EXISTS schema_meta (
@@ -107,5 +107,94 @@ CREATE TABLE IF NOT EXISTS migration_log (
   storage_key TEXT PRIMARY KEY,
   migrated_at INTEGER NOT NULL,
   item_count INTEGER NOT NULL DEFAULT 0
+);
+
+-- ============================================================
+-- 申论 2.0 统一持久化表（Schema v2）
+-- ============================================================
+
+CREATE TABLE IF NOT EXISTS shenlun_attempts (
+  id TEXT PRIMARY KEY,
+  question_key TEXT NOT NULL,
+  paper_id TEXT NOT NULL,
+  paper_session_id TEXT,
+  mode TEXT NOT NULL CHECK(mode IN ('draft', 'initial', 'revision', 'retest')),
+  input_medium TEXT NOT NULL DEFAULT 'keyboard' CHECK(input_medium IN ('keyboard', 'paper')),
+  answer_text TEXT NOT NULL DEFAULT '',
+  char_count INTEGER NOT NULL DEFAULT 0,
+  grid_cells INTEGER NOT NULL DEFAULT 0,
+  elapsed_sec INTEGER NOT NULL DEFAULT 0,
+  scaffold_json TEXT,
+  question_hash TEXT,
+  rubric_version TEXT,
+  created_at INTEGER NOT NULL,
+  updated_at INTEGER NOT NULL,
+  submitted_at INTEGER
+);
+
+CREATE INDEX IF NOT EXISTS idx_sl_attempts_q
+  ON shenlun_attempts (question_key, updated_at DESC);
+
+CREATE INDEX IF NOT EXISTS idx_sl_attempts_session
+  ON shenlun_attempts (paper_session_id)
+  WHERE paper_session_id IS NOT NULL;
+
+CREATE TABLE IF NOT EXISTS shenlun_reviews (
+  attempt_id TEXT NOT NULL REFERENCES shenlun_attempts(id) ON DELETE CASCADE,
+  question_key TEXT NOT NULL,
+  item_kind TEXT NOT NULL CHECK(item_kind IN ('point', 'essay_criterion')),
+  item_id TEXT NOT NULL,
+  status TEXT NOT NULL CHECK(status IN ('covered', 'partial', 'missed', 'strong', 'adequate', 'needs-work')),
+  error_causes_json TEXT,
+  matched_quote TEXT,
+  note TEXT,
+  updated_at INTEGER NOT NULL,
+  PRIMARY KEY (attempt_id, item_kind, item_id)
+);
+
+CREATE INDEX IF NOT EXISTS idx_sl_reviews_q
+  ON shenlun_reviews (question_key, status);
+
+CREATE TABLE IF NOT EXISTS shenlun_annotations (
+  id TEXT PRIMARY KEY,
+  question_key TEXT NOT NULL,
+  paper_id TEXT NOT NULL,
+  material_id TEXT NOT NULL,
+  paragraph_id TEXT NOT NULL,
+  start_offset INTEGER NOT NULL,
+  end_offset INTEGER NOT NULL,
+  quote TEXT NOT NULL,
+  tag TEXT NOT NULL CHECK(tag IN ('problem', 'cause', 'measure', 'effect', 'quote')),
+  refined_phrase TEXT,
+  starred INTEGER NOT NULL DEFAULT 0,
+  created_at INTEGER NOT NULL,
+  updated_at INTEGER NOT NULL
+);
+
+CREATE INDEX IF NOT EXISTS idx_sl_ann_q
+  ON shenlun_annotations (question_key, paragraph_id);
+
+CREATE INDEX IF NOT EXISTS idx_sl_ann_starred
+  ON shenlun_annotations (starred, updated_at DESC)
+  WHERE starred = 1;
+
+CREATE TABLE IF NOT EXISTS shenlun_paper_sessions (
+  id TEXT PRIMARY KEY,
+  paper_id TEXT NOT NULL,
+  province TEXT NOT NULL,
+  exam_mode INTEGER NOT NULL DEFAULT 1,
+  duration_limit_sec INTEGER NOT NULL DEFAULT 9000,
+  started_at INTEGER NOT NULL,
+  completed_at INTEGER,
+  abandoned_at INTEGER
+);
+
+CREATE INDEX IF NOT EXISTS idx_sl_sessions_paper
+  ON shenlun_paper_sessions (paper_id, started_at DESC);
+
+CREATE TABLE IF NOT EXISTS shenlun_prefs (
+  key TEXT PRIMARY KEY,
+  value_json TEXT NOT NULL,
+  updated_at INTEGER NOT NULL
 );
 `;

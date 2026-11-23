@@ -2,7 +2,6 @@
 
 import dynamic from "next/dynamic";
 import type { RawBlock, RawKnownBlock } from "@kg/tutorial";
-import type { ShenlunGuidedProjection } from "@kg/tutorial/shenlun-fangfa/guided-practice";
 import type { PdfPageEntry } from "@/components/tutorial/pdf-page-viewer";
 import { BlockSkeleton } from "@/components/tutorial/block-skeleton";
 
@@ -22,30 +21,6 @@ import { BlockSkeleton } from "@/components/tutorial/block-skeleton";
 const QuestionCard = dynamic(
   () => import("@/components/tutorial/question-card").then((m) => m.QuestionCard),
   { loading: () => <BlockSkeleton height={320} /> },
-);
-
-const ShenlunPracticeCard = dynamic(
-  () =>
-    import("@/components/tutorial/shenlun-practice-card").then(
-      (m) => m.ShenlunPracticeCard,
-    ),
-  { loading: () => <BlockSkeleton height={420} /> },
-);
-
-const ShenlunGuidedPractice = dynamic(
-  () =>
-    import("@/components/tutorial/shenlun-guided-practice").then(
-      (m) => m.ShenlunGuidedPractice,
-    ),
-  { loading: () => <BlockSkeleton height={360} /> },
-);
-
-const ShenlunPaperReview = dynamic(
-  () =>
-    import("@/components/tutorial/shenlun-paper-review").then(
-      (m) => m.ShenlunPaperReview,
-    ),
-  { loading: () => <BlockSkeleton height={360} /> },
 );
 
 const PdfPageBlock = dynamic(
@@ -119,12 +94,6 @@ export function HeavyBlock({
   if (isType(block, "example-reveal")) {
     return <QuestionCard block={block} tutorialKey={tutorialKey} />;
   }
-  if (isType(block, "shenlun-practice")) {
-    return <ShenlunPracticeCard block={block} tutorialKey={tutorialKey} />;
-  }
-  if (isType(block, "shenlun-review")) {
-    return <ShenlunPaperReview block={block} tutorialKey={tutorialKey} />;
-  }
   if (isType(block, "pdf-page")) {
     return (
       <PdfPageBlock
@@ -150,13 +119,4 @@ export function HeavyBlock({
     return <MaterialHighlightBlock block={block} />;
   }
   return null;
-}
-
-/** 带做块需要服务端投影，不来自 RawBlock 本身，单独出口。 */
-export function GuidedPracticeBlock({
-  projection,
-}: {
-  projection: ShenlunGuidedProjection;
-}) {
-  return <ShenlunGuidedPractice projection={projection} />;
 }

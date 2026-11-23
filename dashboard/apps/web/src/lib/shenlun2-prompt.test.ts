@@ -1,0 +1,107 @@
+import assert from "node:assert/strict";
+import test from "node:test";
+import { buildShenlunAiGradingPrompt } from "./shenlun2-prompt.ts";
+import type { ShenlunUnifiedQuestionProjection } from "./shenlun2-types.ts";
+
+function makeProjection(
+  overrides: Partial<ShenlunUnifiedQuestionProjection> = {},
+): ShenlunUnifiedQuestionProjection {
+  return {
+    questionKey: "zhejiang-a-2026/q2",
+    paperId: "zhejiang-a-2026",
+    paperTitle: "2026年浙江省考申论（A卷）",
+    province: "zhejiang-a",
+    provinceLabel: "浙江 A",
+    year: 2026,
+    questionId: "q2",
+    ordinal: 2,
+    questionType: "公文写作",
+    isEssay: false,
+    isShortReview: true,
+    title: "公文写作：中国电力“扬帆出海”短评",
+    prompt: "请结合给定资料，围绕中国电力“扬帆出海”写一篇短评。",
+    requirements: ["观点鲜明", "不超过600字"],
+    wordLimit: { min: null, max: 600, label: "不超过600字" },
+    maxScore: 30,
+    questionHash: "abc123",
+    rubricVersion: "2026.1",
+    reviewMode: "coverage",
+    questionMaterialIds: ["m1"],
+    paperMaterials: [],
+    references: [
+      {
+        referenceId: "r1",
+        organization: "粉笔参考",
+        answerText: "参考短评全文示例。",
+        sourceName: "粉笔",
+        sourceUrl: null,
+        sourceKind: "institution",
+        independence: "same-source",
+        referenceGroup: "fenbi",
+        reviewed: true,
+        notes: null,
+      },
+    ],
+    points: [
+      {
+        pointId: "p1",
+        label: "特高压技术标准走出去",
+        materialEvidence: [
+          {
+            materialId: "m1",
+            paragraphId: "m1-p1",
+            quote: "中国特高压标准成为国际标准",
+            occurrence: null,
+          },
+        ],
+        referenceIds: ["r1"],
+        note: null,
+      },
+    ],
+    essayCriteria: [],
+    answerNote: null,
+    sourceLabel: "浙江省考真题",
+    isRecollection: false,
+    methodModel: null,
+    essayDrill: null,
+    neighbors: { previousQuestionId: "q1", nextQuestionId: "q3", index: 1, total: 3 },
+    ...overrides,
+  };
+}
+
+test("buildShenlunAiGradingPrompt tailors short-review upgrade prompt", () => {
+  const prompt = buildShenlunAiGradingPrompt({
+    question: makeProjection(),
+    answerText: "中国电力正从装备出口迈向标准出海。",
+    inputMedium: "keyboard",
+    charCount: 18,
+    gridCells: 18,
+    style: "upgrade",
+  });
+  assert.match(prompt, /浙江省考申论 A 卷/);
+  assert.match(prompt, /新闻短评 \/ 微评论/);
+  assert.match(prompt, /短评文体与破题诊断/);
+  assert.match(prompt, /高分改写示范/);
+  assert.match(prompt, /特高压技术标准走出去/);
+});
+
+test("buildShenlunAiGradingPrompt handles paper mode essay prompt", () => {
+  const prompt = buildShenlunAiGradingPrompt({
+    question: makeProjection({
+      questionKey: "jiangsu-a-2025/q4",
+      province: "jiangsu-a",
+      provinceLabel: "江苏 A",
+      questionType: "综合写作",
+      isEssay: true,
+      isShortReview: false,
+    }),
+    answerText: "",
+    inputMedium: "paper",
+    charCount: 1050,
+    gridCells: 1100,
+    style: "standard",
+  });
+  assert.match(prompt, /纸笔手写作答/);
+  assert.match(prompt, /立意与档位预判/);
+  assert.match(prompt, /总分论点逻辑诊断/);
+});

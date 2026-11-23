@@ -1,37 +1,18 @@
 import type { Metadata } from "next";
 import { io } from "next/cache";
-import {
-  ShenlunReviewPage,
-  type ShenlunReviewTab,
-} from "@/components/shenlun/review-page";
-import { getShenlunBankManifest } from "@/lib/shenlun-bank";
-import {
-  buildShenlunProvinceSwitchOptions,
-  readShenlunProvince,
-  sliceManifestForProvince,
-} from "@/lib/shenlun-province";
-import { buildTutorialLearningCatalog } from "@/lib/tutorial-learning-catalog";
+import { listShenlunAnnotations, listShenlunErrorArchive } from "@kg/db";
+import { Panel } from "@/components/panel";
+import { EmptyState } from "@/components/states";
+import { ReviewCenterView } from "@/components/shenlun/review-center-view";
+import { withLearningReader } from "@/lib/learning-db";
+import { SHENLUN_BANK_BUILD_COMMAND } from "@/lib/shenlun-bank-command";
+import { loadShenlunManifest } from "@/lib/shenlun2-projection";
 
 export const metadata: Metadata = {
-  title: "复盘 · 申论",
-  description: "申论待改进、待自评、错题本与 4 周计划汇总。",
+  title: "复盘与积累 · 申论",
 };
 
 export const instant = false;
-
-const REVIEW_TABS: readonly ShenlunReviewTab[] = [
-  "weak",
-  "pending",
-  "errors",
-  "plan",
-];
-
-function readTab(value: string | string[] | undefined): ShenlunReviewTab {
-  return typeof value === "string" &&
-    (REVIEW_TABS as readonly string[]).includes(value)
-    ? (value as ShenlunReviewTab)
-    : "weak";
-}
 
 export default async function ShenlunReviewRoute({
   searchParams,
@@ -39,34 +20,48 @@ export default async function ShenlunReviewRoute({
   searchParams: Promise<Record<string, string | string[] | undefined>>;
 }) {
   await io();
-  const [params, result, catalog] = await Promise.all([
+  const [params, { manifest, error }] = await Promise.all([
     searchParams,
-    getShenlunBankManifest(),
-    buildTutorialLearningCatalog(["shenlun-fangfa"]),
+    loadShenlunManifest(),
   ]);
-  const province = readShenlunProvince(params.province);
-  const fullManifest = result.data;
-  const manifest = fullManifest
-    ? sliceManifestForProvince(fullManifest, province)
-    : null;
-  const provinceOptions = fullManifest
-    ? buildShenlunProvinceSwitchOptions(
-        fullManifest,
-        province,
-        "/shenlun/review",
-      )
-    : [];
-  const methodTutorial = catalog.tutorials.find(
-    (tutorial) => tutorial.tutorialKey === "shenlun-fangfa",
+
+  if (!manifest) {
+    return (
+      <Panel title="题库未就绪">
+        <EmptyState
+          title="还没有可复盘的申论数据"
+          description={
+            <span>
+              {error ?? "题库未构建。"}
+              <br />
+              运行{" "}
+              <code className="rounded bg-surface-2 px-1 py-0.5 text-xs text-ink">
+                {SHENLUN_BANK_BUILD_COMMAND}
+              </code>
+              ，然后刷新本页。
+            </span>
+          }
+        />
+      </Panel>
+    );
+  }
+
+  const { errorItems, starredAnnotations } = withLearningReader(
+    (db) => ({
+      errorItems: listShenlunErrorArchive(db),
+      starredAnnotations: listShenlunAnnotations(db, { starredOnly: true }),
+    }),
+    { errorItems: [], starredAnnotations: [] },
   );
+
+  const initialTab = params.tab === "notebook" ? "notebook" : "errors";
+
   return (
-    <ShenlunReviewPage
+    <ReviewCenterView
       manifest={manifest}
-      error={result.error}
-      province={province}
-      provinceOptions={provinceOptions}
-      methodAvailable={methodTutorial?.available === true}
-      initialTab={readTab(params.tab)}
+      errorItems={errorItems}
+      starredAnnotations={starredAnnotations}
+      initialTab={initialTab}
     />
   );
 }

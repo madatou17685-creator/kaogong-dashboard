@@ -1,0 +1,145 @@
+import type { ShenlunUnifiedQuestionProjection } from "./shenlun2-types.ts";
+
+export type ShenlunAiPromptStyle = "standard" | "upgrade";
+
+/**
+ * 外部 AI 精批 Prompt 构建器（纯本地拼装，零模型调用）
+ *
+ * 将真实考情、题干、作答要求、考生作答、参考答案与采分点结构化打包，
+ * 供一键复制到外部 AI（Gemini / Claude / ChatGPT 等）做深度批改与升格。
+ */
+export function buildShenlunAiGradingPrompt(input: {
+  question: ShenlunUnifiedQuestionProjection;
+  answerText: string;
+  inputMedium: "keyboard" | "paper";
+  charCount: number;
+  gridCells: number;
+  style: ShenlunAiPromptStyle;
+  outlineSummary?: string | null;
+}): string {
+  const { question, answerText, inputMedium, charCount, gridCells, style } =
+    input;
+  const examLabel =
+    question.province === "zhejiang-a"
+      ? "浙江省考申论 A 卷"
+      : "江苏省考申论 A 卷";
+  const subType = question.isShortReview
+    ? "公文写作（新闻短评 / 微评论）"
+    : question.isEssay
+      ? "大作文（申发论述）"
+      : question.questionType;
+
+  const lines: string[] = [];
+  lines.push(
+    `请你担任「${examLabel}」资深申论阅卷组长，按江浙 A 类真实阅卷标准（重材料转化、重逻辑精准、反空洞套话），对我的以下作答进行${
+      style === "upgrade" ? "深度提档精批与高分升格改写" : "逐项客观精批"
+    }。`,
+  );
+  lines.push("");
+  lines.push("## 一、题目信息");
+  lines.push(`- 试卷：${question.paperTitle}（${question.year}）`);
+  lines.push(
+    `- 题型：${subType}｜分值：${question.maxScore ?? "未知"} 分｜字数要求：${question.wordLimit?.label ?? "见题干"}`,
+  );
+  lines.push(`- 题干：${question.prompt}`);
+  if (question.requirements.length > 0) {
+    lines.push(`- 作答要求：${question.requirements.join("；")}`);
+  }
+
+  lines.push("");
+  lines.push("## 二、我的作答");
+  if (inputMedium === "paper" && answerText.trim().length === 0) {
+    lines.push(
+      `（本题为纸笔手写作答，约 ${charCount} 字；请在下方粘贴我的手写照片或 OCR 文本后再批改）`,
+    );
+  } else {
+    lines.push(
+      `（实际字数：${charCount} 字${gridCells > 0 ? ` / 约占 ${gridCells} 格` : ""}）`,
+    );
+    if (input.outlineSummary) {
+      lines.push("");
+      lines.push("### 我的立意与提纲");
+      lines.push(input.outlineSummary);
+    }
+    lines.push("");
+    lines.push(answerText.trim());
+  }
+
+  lines.push("");
+  lines.push("## 三、参考采分点与范文依据（仅供比对，不必拘泥字面重合）");
+  if (question.points.length > 0) {
+    for (const [idx, point] of question.points.entries()) {
+      const evidenceQuotes = point.materialEvidence
+        .slice(0, 2)
+        .map((e) => `「${e.quote}」`)
+        .join(" / ");
+      lines.push(
+        `${idx + 1}. ${point.label}${evidenceQuotes ? ` —— 材料依据：${evidenceQuotes}` : ""}`,
+      );
+    }
+  }
+  if (question.essayDrill) {
+    lines.push(`- 主题类型：${question.essayDrill.themeType}`);
+    lines.push(`- 参考立意：${question.essayDrill.referenceThesis}`);
+    lines.push(
+      `- 参考分论点：${question.essayDrill.referencePoints.map((p) => p.text).join(" ｜ ")}`,
+    );
+  }
+  if (question.references.length > 0) {
+    const primaryRef = question.references[0]!;
+    lines.push("");
+    lines.push(`### 参考答案示例（${primaryRef.organization}）`);
+    lines.push(primaryRef.answerText);
+  }
+
+  lines.push("");
+  lines.push("## 四、请按以下结构输出批改结果");
+  if (question.isEssay) {
+    lines.push(
+      "1. **立意与档位预判**：明确判断是否切题、紧扣全卷材料主旨，给出江浙阅卷预估档位（一/二/三/四类文）及核心依据。",
+    );
+    lines.push(
+      "2. **总分论点逻辑诊断**：检查标题、总论点与三分论点是否逻辑严密，是否存在套话空转或脱离材料。",
+    );
+    lines.push(
+      "3. **材料转化与论证点评**：指出哪些段落把材料用活了，哪些段落沦为了简单堆砌或空喊口号。",
+    );
+    lines.push(
+      style === "upgrade"
+        ? "4. **升格示范**：保留我的核心立意，重点重写「标题 + 开头段 + 最弱的一个分论点主体段」，展示如何升格至江浙一类文表达。"
+        : "4. **最优先的 3 条修改清单**：按提分性价比排序，给出可直接动笔修改的具体指令。",
+    );
+  } else if (question.isShortReview) {
+    lines.push(
+      "1. **短评文体与破题诊断**：是否做到开篇亮明观点、夹叙夹议、有新闻评论的锐度与温度，还是写成了普通归纳概括。",
+    );
+    lines.push(
+      "2. **采分点逐条核验**：用 ✅覆盖 / ⚠️不精准 / ❌遗漏 逐条对照，并指出我漏掉的要点应如何融入评论段落。",
+    );
+    lines.push(
+      "3. **删冗压字与金句打磨**：标出可以压缩的废话，给出精准控制在字数红线内的改写建议。",
+    );
+    if (style === "upgrade") {
+      lines.push(
+        "4. **高分改写示范**：在保留我主线的基础上，输出一版严格符合字数限制、符合浙江短评高分风格的标准改写稿。",
+      );
+    }
+  } else {
+    lines.push(
+      "1. **采分点逐条核验**：用 ✅覆盖 / ⚠️表述不准 / ❌遗漏 逐条核对，明确指出是否把「做法/背景」错写成「成效」或审题偏差。",
+    );
+    lines.push(
+      "2. **归并与格式诊断**：评价总括词提炼、分类逻辑及公文/一段话格式是否到位。",
+    );
+    lines.push(
+      "3. **逐句删冗压字**：指出哪些表述占格子不给分，如何把大白话替换为申论规范词。",
+    );
+    lines.push(
+      style === "upgrade"
+        ? "4. **高分定稿示范**：在保留我原有思路的基础上，输出一版严格不超过字数上限、要点全覆盖的高分定稿（附最终字数）。"
+        : "4. **二稿修改清单**：给出 3 条最关键的改稿动作。",
+    );
+  }
+
+  return lines.join("\n");
+}

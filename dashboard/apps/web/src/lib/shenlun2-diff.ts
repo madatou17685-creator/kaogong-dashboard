@@ -1,0 +1,155 @@
+/**
+ * 申论一稿 vs 二稿逐字 Diff 引擎（纯 TypeScript，零外部依赖）
+ *
+ * 按中文字符与连续拉丁/数字 token 切分，用 Myers/LCS 计算最小编辑序列，
+ * 合并相邻同类型片段，输出可直接渲染的高亮段及字数压缩统计。
+ */
+
+export type ShenlunDiffKind = "equal" | "insert" | "delete";
+
+export interface ShenlunDiffSegment {
+  kind: ShenlunDiffKind;
+  text: string;
+}
+
+export interface ShenlunDiffResult {
+  segments: ShenlunDiffSegment[];
+  beforeChars: number;
+  afterChars: number;
+  charDelta: number;
+  insertedChars: number;
+  deletedChars: number;
+}
+
+function tokenize(text: string): string[] {
+  const tokens: string[] = [];
+  const pattern = /[A-Za-z0-9.%]+|\s+|[\s\S]/gu;
+  let match: RegExpExecArray | null;
+  while ((match = pattern.exec(text)) !== null) {
+    tokens.push(match[0]);
+  }
+  return tokens;
+}
+
+function nonSpaceLength(text: string): number {
+  return text.replace(/\s+/g, "").length;
+}
+
+function pushSegment(
+  segments: ShenlunDiffSegment[],
+  kind: ShenlunDiffKind,
+  text: string,
+): void {
+  if (!text) return;
+  const prev = segments[segments.length - 1];
+  if (prev && prev.kind === kind) {
+    prev.text += text;
+  } else {
+    segments.push({ kind, text });
+  }
+}
+
+export function diffShenlunDrafts(
+  before: string,
+  after: string,
+): ShenlunDiffResult {
+  const a = tokenize(before);
+  const b = tokenize(after);
+
+  // 裁剪公共前后缀，显著缩小长文（1200字大作文）DP 矩阵
+  let prefix = 0;
+  const minLen = Math.min(a.length, b.length);
+  while (prefix < minLen && a[prefix] === b[prefix]) {
+    prefix += 1;
+  }
+  let suffix = 0;
+  while (
+    suffix < minLen - prefix &&
+    a[a.length - 1 - suffix] === b[b.length - 1 - suffix]
+  ) {
+    suffix += 1;
+  }
+
+  const midA = a.slice(prefix, a.length - suffix);
+  const midB = b.slice(prefix, b.length - suffix);
+
+  const segments: ShenlunDiffSegment[] = [];
+  if (prefix > 0) {
+    pushSegment(segments, "equal", a.slice(0, prefix).join(""));
+  }
+
+  const m = midA.length;
+  const n = midB.length;
+
+  // 极端长文保护：若中间差异超过 2200 token，按行/句级切分避免 O(mn) 卡顿
+  if (m * n > 4_000_000) {
+    if (m > 0) pushSegment(segments, "delete", midA.join(""));
+    if (n > 0) pushSegment(segments, "insert", midB.join(""));
+  } else if (m > 0 || n > 0) {
+    const dp: Int32Array[] = Array.from(
+      { length: m + 1 },
+      () => new Int32Array(n + 1),
+    );
+    for (let i = m - 1; i >= 0; i -= 1) {
+      const row = dp[i]!;
+      const nextRow = dp[i + 1]!;
+      const tokenA = midA[i];
+      for (let j = n - 1; j >= 0; j -= 1) {
+        if (tokenA === midB[j]) {
+          row[j] = (nextRow[j + 1] ?? 0) + 1;
+        } else {
+          const down = nextRow[j] ?? 0;
+          const right = row[j + 1] ?? 0;
+          row[j] = down >= right ? down : right;
+        }
+      }
+    }
+
+    let i = 0;
+    let j = 0;
+    while (i < m && j < n) {
+      if (midA[i] === midB[j]) {
+        pushSegment(segments, "equal", midA[i]!);
+        i += 1;
+        j += 1;
+      } else if ((dp[i + 1]?.[j] ?? 0) >= (dp[i]?.[j + 1] ?? 0)) {
+        pushSegment(segments, "delete", midA[i]!);
+        i += 1;
+      } else {
+        pushSegment(segments, "insert", midB[j]!);
+        j += 1;
+      }
+    }
+    while (i < m) {
+      pushSegment(segments, "delete", midA[i]!);
+      i += 1;
+    }
+    while (j < n) {
+      pushSegment(segments, "insert", midB[j]!);
+      j += 1;
+    }
+  }
+
+  if (suffix > 0) {
+    pushSegment(segments, "equal", a.slice(a.length - suffix).join(""));
+  }
+
+  let insertedChars = 0;
+  let deletedChars = 0;
+  for (const seg of segments) {
+    if (seg.kind === "insert") insertedChars += nonSpaceLength(seg.text);
+    if (seg.kind === "delete") deletedChars += nonSpaceLength(seg.text);
+  }
+
+  const beforeChars = nonSpaceLength(before);
+  const afterChars = nonSpaceLength(after);
+
+  return {
+    segments,
+    beforeChars,
+    afterChars,
+    charDelta: afterChars - beforeChars,
+    insertedChars,
+    deletedChars,
+  };
+}

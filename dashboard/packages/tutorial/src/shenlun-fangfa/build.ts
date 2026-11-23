@@ -34,9 +34,9 @@ export const SHENLUN_FANGFA_TUTORIAL_ID = 8;
 export const SHENLUN_FANGFA_DEFAULT_PAGE_ID = "slm-01";
 export const SHENLUN_FANGFA_TITLE = "申论方法论 · 小题与大作文";
 export const SHENLUN_FANGFA_SUBTITLE =
-  "方法论 · 17 节 / 小题 + 大作文 + 训练闭环";
+  "方法论 · 17 节 / 通用 + 小题 + 大作文 + 江浙专题";
 export const SHENLUN_FANGFA_DESCRIPTION =
-  "从审题、阅读、作答到小题、大作文与训练闭环的申论方法论教程；只讲方法，不替代真题答案。";
+  "从审题、阅读、作答到小题、大作文与江浙高频专题的申论方法论手册；纯静读讲义，一键直达真题精练。";
 
 const PAGE_ID_PATTERN = /^[a-z0-9][a-z0-9-]*$/u;
 
@@ -94,10 +94,10 @@ export const SHENLUN_FANGFA_PLAN: readonly ShenlunFangfaPlanChapter[] = [
   },
   {
     id: "slm-c4",
-    title: "训练闭环",
+    title: "江浙省考专题",
     pages: [
-      { id: "slm-16", title: "错题库：记录、归因与复发提醒" },
-      { id: "slm-17", title: "命题预判与 4 周训练计划" },
+      { id: "slm-16", title: "浙江高频：短评与微评论写作" },
+      { id: "slm-17", title: "江浙双省考情策略与一段话压缩" },
     ],
   },
 ];
@@ -112,8 +112,37 @@ export interface ShenlunFangfaContent {
   outline: RawOutline;
 }
 
+const RETIRED_METHOD_BLOCK_TYPES = new Set([
+  "shenlun-guided",
+  "shenlun-workbench",
+  "shenlun-error-checklist",
+  "shenlun-plan-checklist",
+]);
+
+function stripRetiredBlocks(page: RawPage): RawPage {
+  const blocks = page.blocks.filter(
+    (block) => !RETIRED_METHOD_BLOCK_TYPES.has(block.type),
+  );
+  const keptIds = new Set(blocks.map((block) => block.id));
+  const sectionNav = page.sectionNav
+    ? {
+        ...page.sectionNav,
+        items: page.sectionNav.items.filter((item) =>
+          keptIds.has(item.targetBlockId),
+        ),
+      }
+    : undefined;
+  return {
+    ...page,
+    blocks,
+    ...(sectionNav ? { sectionNav } : {}),
+  };
+}
+
 export function buildShenlunFangfaContent(): ShenlunFangfaContent {
-  const pages = SHENLUN_FANGFA_CHAPTERS.flatMap((chapter) => chapter.pages);
+  const pages = SHENLUN_FANGFA_CHAPTERS.flatMap((chapter) =>
+    chapter.pages.map(stripRetiredBlocks),
+  );
 
   const toc: RawTocNode[] = SHENLUN_FANGFA_PLAN.map((chapter) => ({
     id: chapter.id,
@@ -633,8 +662,6 @@ export function validateShenlunFangfaContent(
   for (const page of pages) {
     problems.push(...collectPageProblems(page, pageIds));
   }
-
-  problems.push(...validateShenlunGuideBlocks(pages));
 
   const outlineIds = outline.pages.map((page) => page.id);
   const outlineIdSet = new Set(outlineIds);

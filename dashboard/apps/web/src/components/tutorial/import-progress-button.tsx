@@ -3,7 +3,6 @@
 import { useEffect, useRef, useState } from "react";
 import { AlertTriangle, Download, Upload, X } from "lucide-react";
 import { readStoredProgress } from "@/components/tutorial/use-tutorial-progress";
-import { readStoredShenlunProgress } from "@/components/tutorial/use-shenlun-progress";
 import { readStoredDrillProgress } from "@/components/tutorial/drill-storage";
 import { buildTutorialProgressExport } from "@/lib/tutorial-progress-export";
 import {
@@ -58,19 +57,10 @@ function buildBackupPayload(tutorialKeys: readonly string[]): Record<string, unk
       (key) => [key, readStoredDrillProgress(key)],
     ),
   );
-  const shenlun = tutorialKeys.includes("shenlun")
-    ? readStoredShenlunProgress()
-    : null;
   return buildTutorialProgressExport({
     tutorials,
     drills,
-    shenlun: shenlun
-      ? {
-          storageKey: "kg:shenlun:v1",
-          progress: shenlun.progress,
-          error: shenlun.error,
-        }
-      : null,
+    shenlun: null,
     exportedAt: new Date().toISOString(),
   });
 }
