@@ -20,6 +20,7 @@ import {
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState, type ReactNode } from "react";
+import { BRAND_NAME, BrandMark } from "@/components/brand-mark";
 import { RefreshButton } from "@/components/refresh-button";
 import { ThemeToggle } from "@/components/theme-toggle";
 import { cn } from "@/lib/cn";
@@ -65,16 +66,11 @@ function Brand({ collapsed }: { collapsed: boolean }) {
         collapsed ? "justify-center px-0" : "gap-3 px-5",
       )}
     >
-      <span
-        aria-hidden
-        className="grid size-8 shrink-0 place-items-center rounded-control border border-mark/40 bg-mark-soft font-display text-base font-semibold text-mark"
-      >
-        考
-      </span>
+      <BrandMark className="size-8 shrink-0" />
       {collapsed ? null : (
         <span className="min-w-0">
-          <span className="block truncate text-sm font-semibold tracking-tight text-shell-ink">
-            考公仪表盘
+          <span className="block truncate text-[15px] font-semibold tracking-[0.12em] text-shell-ink">
+            {BRAND_NAME}
           </span>
           <span className="mt-0.5 block text-2xs tracking-wide text-shell-muted">
             江苏 A · 本机
@@ -442,17 +438,12 @@ export function AppShell({
           >
             <div className="flex h-16 items-center justify-between border-b border-line px-4">
               <div className="flex items-center gap-3">
-                <span
-                  aria-hidden
-                  className="grid size-8 place-items-center rounded-control border border-mark/40 bg-mark-soft font-display text-base font-semibold text-mark"
-                >
-                  考
-                </span>
+                <BrandMark className="size-8 shrink-0" />
                 <span
                   id="mobile-nav-title"
-                  className="text-sm font-semibold text-shell-ink"
+                  className="text-[15px] font-semibold tracking-[0.12em] text-shell-ink"
                 >
-                  考公仪表盘
+                  {BRAND_NAME}
                 </span>
               </div>
               <button

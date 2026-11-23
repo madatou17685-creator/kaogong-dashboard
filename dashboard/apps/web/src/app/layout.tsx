@@ -1,11 +1,12 @@
 import type { Metadata, Viewport } from "next";
+import { BRAND_NAME } from "@/components/brand-mark";
 import { ThemeProvider } from "@/components/theme-provider";
 import "./globals.css";
 
 export const metadata: Metadata = {
   title: {
-    default: "考公仪表盘",
-    template: "%s · 考公仪表盘",
+    default: BRAND_NAME,
+    template: `%s · ${BRAND_NAME}`,
   },
   description: "江苏 A 备考台账：报告口径与单场口径分列的本机学习仪表盘",
 };
