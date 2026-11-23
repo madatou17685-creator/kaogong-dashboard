@@ -6,7 +6,7 @@
  *  - learning.db 只记录个人教程学习进度、答题历史、间隔复习排期、笔记、批注与训练记录。
  */
 
-export const LEARNING_SCHEMA_VERSION = 2;
+export const LEARNING_SCHEMA_VERSION = 3;
 
 export const LEARNING_SCHEMA_SQL = `
 CREATE TABLE IF NOT EXISTS schema_meta (
@@ -197,4 +197,30 @@ CREATE TABLE IF NOT EXISTS shenlun_prefs (
   value_json TEXT NOT NULL,
   updated_at INTEGER NOT NULL
 );
+
+-- ============================================================
+-- 申论 2.0 大作文冲刺兜底工坊表（Schema v3）
+-- ============================================================
+
+CREATE TABLE IF NOT EXISTS shenlun_essay_work (
+  question_key TEXT PRIMARY KEY,
+  drill_json TEXT,
+  template_id TEXT,
+  genre TEXT,
+  slots_json TEXT,
+  updated_at INTEGER NOT NULL
+);
+
+CREATE TABLE IF NOT EXISTS shenlun_essay_assets (
+  id TEXT PRIMARY KEY,
+  kind TEXT NOT NULL CHECK(kind IN ('saved_template', 'custom_material')),
+  title TEXT NOT NULL,
+  theme TEXT,
+  payload_json TEXT NOT NULL,
+  created_at INTEGER NOT NULL,
+  updated_at INTEGER NOT NULL
+);
+
+CREATE INDEX IF NOT EXISTS idx_sl_essay_assets_kind
+  ON shenlun_essay_assets (kind, updated_at DESC);
 `;

@@ -3,12 +3,16 @@ import os from "node:os";
 import path from "node:path";
 import { DatabaseSync } from "node:sqlite";
 import {
+  deleteShenlunEssayAsset,
+  getShenlunEssayStudioSnapshot,
   getShenlunOverviewSnapshot,
   listShenlunErrorArchive,
   migrateLegacyShenlunLocalStorage,
   openLearningWriter,
   saveShenlunDraft,
+  saveShenlunEssayWork,
   submitShenlunAttempt,
+  upsertShenlunEssayAsset,
   upsertShenlunReview,
 } from "../../packages/db/src/index.ts";
 import { readShenlunBankManifest, readShenlunBankQuestion } from "../../packages/tutorial/src/shenlun-bank-io.ts";
@@ -17,6 +21,13 @@ import {
   SHENLUN_EXPRESSION_THEMES,
   SHENLUN_PHRASE_CONVERSIONS,
 } from "../../packages/tutorial/src/shenlun-expressions.ts";
+import {
+  ESSAY_AUTHORITATIVE_QUOTES,
+  ESSAY_CLASSIC_CASES,
+  ESSAY_MASTER_CHEAT_SHEETS,
+  ESSAY_MATERIAL_THEMES,
+} from "../../packages/tutorial/src/shenlun-essay-materials.ts";
+import { SHENLUN_ESSAY_DRILLS } from "../../packages/tutorial/src/shenlun-essay-drills.ts";
 import { diffShenlunDrafts } from "../../apps/web/src/lib/shenlun2-diff.ts";
 import { buildShenlunAiGradingPrompt } from "../../apps/web/src/lib/shenlun2-prompt.ts";
 import type { ShenlunUnifiedQuestionProjection } from "../../apps/web/src/lib/shenlun2-types.ts";
@@ -315,6 +326,7 @@ function checkSL212(): CheckResult {
   const mustExist = [
     "apps/web/src/app/(dashboard)/shenlun/page.tsx",
     "apps/web/src/app/(dashboard)/shenlun/practice/page.tsx",
+    "apps/web/src/app/(dashboard)/shenlun/essay/page.tsx",
     "apps/web/src/app/(dashboard)/shenlun/q/[paperId]/[questionId]/page.tsx",
     "apps/web/src/app/(dashboard)/shenlun/(reader)/method/page.tsx",
     "apps/web/src/app/(dashboard)/shenlun/review/page.tsx",
@@ -329,7 +341,6 @@ function checkSL212(): CheckResult {
     "apps/web/src/app/(dashboard)/shenlun/bank/page.tsx",
     "apps/web/src/app/(dashboard)/shenlun/papers/page.tsx",
     "apps/web/src/app/(dashboard)/shenlun/workbench/page.tsx",
-    "apps/web/src/app/(dashboard)/shenlun/essay/page.tsx",
     "apps/web/src/app/(dashboard)/shenlun/essay/train/page.tsx",
     "apps/web/src/app/(dashboard)/shenlun/template/page.tsx",
     "apps/web/src/app/(dashboard)/shenlun/sentences/page.tsx",
@@ -348,7 +359,74 @@ function checkSL212(): CheckResult {
   if (errs.length > 0) {
     return fail("SL2-12", "申论 2.0 路由收敛与旧债清理未完成", errs.join("; "));
   }
-  return pass("新 4+1 路由齐全、9 个旧路由 308 兼容、巨石旧组件彻底拆除");
+  return pass("新 5+1 路由齐全、旧路由 308 兼容、巨石旧组件彻底拆除");
+}
+
+function checkSL213(): CheckResult {
+  const caseThemes = new Set(ESSAY_CLASSIC_CASES.map((c) => c.theme));
+  const quoteThemes = new Set(ESSAY_AUTHORITATIVE_QUOTES.map((q) => q.theme));
+  if (
+    SHENLUN_ESSAY_DRILLS.length !== 11 ||
+    ESSAY_CLASSIC_CASES.length < 24 ||
+    ESSAY_AUTHORITATIVE_QUOTES.length < 24 ||
+    ESSAY_MASTER_CHEAT_SHEETS.length !== 4 ||
+    caseThemes.size !== ESSAY_MATERIAL_THEMES.length ||
+    quoteThemes.size !== ESSAY_MATERIAL_THEMES.length
+  ) {
+    return fail(
+      "SL2-13",
+      "大作文冲刺素材库或拆题基线不足",
+      `drills=${SHENLUN_ESSAY_DRILLS.length}, cases=${ESSAY_CLASSIC_CASES.length}, quotes=${ESSAY_AUTHORITATIVE_QUOTES.length}`,
+    );
+  }
+  return pass(
+    `11 道江浙大作文拆题 + 24 案例 + 24 金句 + 4 套速背母版齐全（覆盖 ${caseThemes.size} 主题）`,
+  );
+}
+
+function checkSL214(): CheckResult {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), "kg-sl2-v3-"));
+  const file = path.join(dir, "learning.db");
+  try {
+    const db = openLearningWriter(file);
+    saveShenlunEssayWork(db, {
+      questionKey: "zhejiang-a-2026/q3",
+      drillJson: JSON.stringify({ themePassed: true }),
+      templateId: "dual-ab",
+      genre: "议论文",
+      slotsJson: JSON.stringify({ title: "以电力自由筑牢产业竞争优势" }),
+    });
+    const asset = upsertShenlunEssayAsset(db, {
+      kind: "saved_template",
+      title: "考前兜底母版",
+      theme: "双主题 AB",
+      payloadJson: JSON.stringify({ genre: "议论文" }),
+    });
+    const snap = getShenlunEssayStudioSnapshot(db);
+    const deleted = deleteShenlunEssayAsset(db, asset.id);
+    db.close();
+    if (!snap.workByQuestion["zhejiang-a-2026/q3"] || snap.assets.length !== 1 || !deleted) {
+      return fail("SL2-14", "learning.db v3 大作文读写异常");
+    }
+    return pass("learning.db v3 大作文拆题/模板/自定义素材 CRUD 全通");
+  } finally {
+    fs.rmSync(dir, { recursive: true, force: true });
+  }
+}
+
+function checkSL215(): CheckResult {
+  const writeCode = fs.readFileSync(
+    rel("apps/web/src/components/shenlun/essay/essay-step-write.tsx"),
+    "utf8",
+  );
+  if (
+    !writeCode.includes("WritingEditor") ||
+    !writeCode.includes("DiagnosisPanel") ||
+    !writeCode.includes("useShenlunWorkspace")
+  ) {
+    return fail("SL2-15", "大作文第 3 步未复用申论 2.0 统一作答与复盘引擎");
+  }
+  return pass("大作文工坊第 3 步复用 WritingEditor + DiagnosisPanel，成文直入 shenlun_attempts");
 }
 
 export const shenlun2Group: CheckGroup = {
@@ -366,6 +444,9 @@ export const shenlun2Group: CheckGroup = {
     { id: "SL2-09", name: "纸笔手写免打字提交", run: async () => checkSL209() },
     { id: "SL2-10", name: "二稿逐字 Diff 与压字统计", run: async () => checkSL210() },
     { id: "SL2-11", name: "外部 AI 精批 Prompt 生成", run: async () => checkSL211() },
-    { id: "SL2-12", name: "4+1 路由收敛与旧债拆除", run: async () => checkSL212() },
+    { id: "SL2-12", name: "5+1 路由收敛与旧债拆除", run: async () => checkSL212() },
+    { id: "SL2-13", name: "大作文冲刺素材库与 11 题拆题", run: async () => checkSL213() },
+    { id: "SL2-14", name: "learning.db v3 大作文工作台读写", run: async () => checkSL214() },
+    { id: "SL2-15", name: "大作文成文与题库复盘同源", run: async () => checkSL215() },
   ],
 };

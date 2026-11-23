@@ -7,17 +7,21 @@ import { DatabaseSync } from "node:sqlite";
 import { openLearningWriter } from "./learning-db.ts";
 import {
   deleteShenlunAnnotation,
+  deleteShenlunEssayAsset,
   finishShenlunPaperSession,
+  getShenlunEssayStudioSnapshot,
   getShenlunOverviewSnapshot,
   getShenlunQuestionWorkspaceData,
   listShenlunAnnotations,
   listShenlunErrorArchive,
   migrateLegacyShenlunLocalStorage,
   saveShenlunDraft,
+  saveShenlunEssayWork,
   setShenlunPref,
   startShenlunPaperSession,
   submitShenlunAttempt,
   upsertShenlunAnnotation,
+  upsertShenlunEssayAsset,
   upsertShenlunReview,
 } from "./shenlun-repo.ts";
 
@@ -223,3 +227,46 @@ test("annotations, paper sessions, prefs, and idempotent legacy migration", () =
     cleanup();
   }
 });
+
+test("essay studio v3 work and custom assets CRUD", () => {
+  const { file, cleanup } = makeTempDb();
+  try {
+    const db = openLearningWriter(file);
+
+    const w1 = saveShenlunEssayWork(db, {
+      questionKey: "zhejiang-a-2026/q3",
+      drillJson: JSON.stringify({ themePassed: true, skeletonPassed: true }),
+      templateId: "dual-ab",
+      genre: "议论文",
+    });
+    assert.equal(w1.templateId, "dual-ab");
+
+    // Partial update preserves drillJson
+    const w2 = saveShenlunEssayWork(db, {
+      questionKey: "zhejiang-a-2026/q3",
+      slotsJson: JSON.stringify({ title: "以电力自由筑牢产业竞争优势" }),
+    });
+    assert.ok(w2.drillJson?.includes("themePassed"));
+    assert.ok(w2.slotsJson?.includes("电力自由"));
+
+    const asset = upsertShenlunEssayAsset(db, {
+      kind: "custom_material",
+      title: "浙江绿电微电网案例",
+      theme: "生态绿色",
+      payloadJson: JSON.stringify({ text: "绿色微电网降本降碳" }),
+    });
+    assert.equal(asset.kind, "custom_material");
+
+    const snap = getShenlunEssayStudioSnapshot(db);
+    assert.ok(snap.workByQuestion["zhejiang-a-2026/q3"]);
+    assert.equal(snap.assets.length, 1);
+
+    assert.equal(deleteShenlunEssayAsset(db, asset.id), true);
+    assert.equal(getShenlunEssayStudioSnapshot(db).assets.length, 0);
+
+    db.close();
+  } finally {
+    cleanup();
+  }
+});
+

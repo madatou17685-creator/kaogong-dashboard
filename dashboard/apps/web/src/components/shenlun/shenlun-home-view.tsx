@@ -230,14 +230,24 @@ export function ShenlunHomeView({
         href={prescription.href}
         cta={prescription.cta}
         secondary={
-          <ButtonLink
-            href="/shenlun/practice?view=papers"
-            prefetch={false}
-            variant="secondary"
-            size="sm"
-          >
-            150 分钟整卷模考
-          </ButtonLink>
+          <>
+            <ButtonLink
+              href="/shenlun/essay"
+              prefetch={false}
+              variant="secondary"
+              size="sm"
+            >
+              大作文模板兜底
+            </ButtonLink>
+            <ButtonLink
+              href="/shenlun/practice?view=papers"
+              prefetch={false}
+              variant="ghost"
+              size="sm"
+            >
+              150 分钟整卷模考
+            </ButtonLink>
+          </>
         }
       />
 
@@ -304,7 +314,11 @@ export function ShenlunHomeView({
             return (
               <Link
                 key={type}
-                href={`/shenlun/practice?view=questions&type=${encodeURIComponent(type)}`}
+                href={
+                  type === "综合写作"
+                    ? "/shenlun/essay"
+                    : `/shenlun/practice?view=questions&type=${encodeURIComponent(type)}`
+                }
                 prefetch={false}
                 className="group flex flex-col gap-2 bg-surface p-4 transition-colors hover:bg-surface-2/40"
               >

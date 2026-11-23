@@ -1,20 +1,26 @@
 import {
   deleteShenlunAnnotation,
+  deleteShenlunEssayAsset,
+  emptyShenlunEssayStudioSnapshot,
   emptyShenlunOverviewSnapshot,
   finishShenlunPaperSession,
+  getShenlunEssayStudioSnapshot,
   getShenlunOverviewSnapshot,
   getShenlunQuestionWorkspaceData,
   listShenlunAnnotations,
   listShenlunErrorArchive,
   migrateLegacyShenlunLocalStorage,
   saveShenlunDraft,
+  saveShenlunEssayWork,
   setShenlunPref,
   startShenlunPaperSession,
   submitShenlunAttempt,
   upsertShenlunAnnotation,
+  upsertShenlunEssayAsset,
   upsertShenlunReview,
   type ShenlunAnnotationTag,
   type ShenlunAttemptMode,
+  type ShenlunEssayAssetKind,
   type ShenlunInputMedium,
   type ShenlunReviewItemKind,
   type ShenlunReviewStatus,
@@ -121,6 +127,14 @@ export async function GET(request: Request): Promise<Response> {
         [],
       );
       return Response.json({ items }, { headers: NO_STORE });
+    }
+
+    if (mode === "essay") {
+      const data = withLearningReader(
+        (db) => getShenlunEssayStudioSnapshot(db),
+        emptyShenlunEssayStudioSnapshot(),
+      );
+      return Response.json(data, { headers: NO_STORE });
     }
 
     return Response.json(
@@ -364,6 +378,75 @@ export async function POST(request: Request): Promise<Response> {
       }
       withLearningWriter((db) => setShenlunPref(db, key, body.value));
       return Response.json({ ok: true }, { headers: NO_STORE });
+    }
+
+    if (action === "saveEssayWork") {
+      const questionKey = str(body.questionKey);
+      if (!questionKey) {
+        return Response.json(
+          { error: "缺少 questionKey" },
+          { status: 400, headers: NO_STORE },
+        );
+      }
+      const work = withLearningWriter((db) =>
+        saveShenlunEssayWork(db, {
+          questionKey,
+          drillJson:
+            body.drillJson === undefined
+              ? undefined
+              : typeof body.drillJson === "string"
+                ? body.drillJson
+                : null,
+          templateId:
+            body.templateId === undefined ? undefined : str(body.templateId),
+          genre: body.genre === undefined ? undefined : str(body.genre),
+          slotsJson:
+            body.slotsJson === undefined
+              ? undefined
+              : typeof body.slotsJson === "string"
+                ? body.slotsJson
+                : null,
+        }),
+      );
+      return Response.json({ ok: true, work }, { headers: NO_STORE });
+    }
+
+    if (action === "upsertEssayAsset") {
+      const title = str(body.title);
+      const kind: ShenlunEssayAssetKind =
+        body.kind === "custom_material" ? "custom_material" : "saved_template";
+      const payloadJson =
+        typeof body.payloadJson === "string" ? body.payloadJson : "{}";
+      if (!title) {
+        return Response.json(
+          { error: "缺少素材或母版标题" },
+          { status: 400, headers: NO_STORE },
+        );
+      }
+      const asset = withLearningWriter((db) =>
+        upsertShenlunEssayAsset(db, {
+          id: str(body.id) ?? undefined,
+          kind,
+          title,
+          theme: str(body.theme),
+          payloadJson,
+        }),
+      );
+      return Response.json({ ok: true, asset }, { headers: NO_STORE });
+    }
+
+    if (action === "deleteEssayAsset") {
+      const id = str(body.id);
+      if (!id) {
+        return Response.json(
+          { error: "缺少 asset id" },
+          { status: 400, headers: NO_STORE },
+        );
+      }
+      const deleted = withLearningWriter((db) =>
+        deleteShenlunEssayAsset(db, id),
+      );
+      return Response.json({ ok: true, deleted }, { headers: NO_STORE });
     }
 
     if (action === "migrateLegacy") {

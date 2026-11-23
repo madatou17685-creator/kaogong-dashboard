@@ -1,0 +1,311 @@
+"use client";
+
+import { useState } from "react";
+import { ArrowRight, BookOpen, CheckCircle2 } from "lucide-react";
+import {
+  SHENLUN_ESSAY_ROLE_KEYS,
+  SHENLUN_ESSAY_ROLE_LABELS,
+  SHENLUN_ESSAY_SKELETON_BY_THEME,
+  SHENLUN_ESSAY_SKELETON_OPTIONS,
+  SHENLUN_ESSAY_THEME_TYPES,
+  type ShenlunEssayDrill,
+  type ShenlunEssayRoleKey,
+  type ShenlunEssayThemeType,
+} from "@kg/tutorial/shenlun-essay-drills";
+import type { ShenlunUnifiedQuestionProjection } from "@/lib/shenlun2-types";
+import { cn } from "@/lib/cn";
+
+export interface EssayDrillProgressState {
+  selectedTheme?: ShenlunEssayThemeType;
+  themePassed?: boolean;
+  chunkRoles?: Record<number, ShenlunEssayRoleKey | null>;
+  chunksChecked?: boolean;
+  selectedSkeleton?: number;
+  skeletonPassed?: boolean;
+}
+
+const ROLE_TONE: Record<ShenlunEssayRoleKey, string> = {
+  material: "border-accent/50 bg-accent/15 text-accent",
+  topic: "border-mark/60 bg-mark/20 text-mark",
+  limit: "border-warning/50 bg-warning/15 text-warning",
+  task: "border-positive/50 bg-positive/15 text-positive",
+};
+
+export function EssayStepDrill({
+  question,
+  drill,
+  state,
+  onChangeState,
+  onGoTemplate,
+}: {
+  question: ShenlunUnifiedQuestionProjection;
+  drill: ShenlunEssayDrill;
+  state: EssayDrillProgressState;
+  onChangeState: (next: EssayDrillProgressState) => void;
+  onGoTemplate: () => void;
+}) {
+  const [activeRole, setActiveRole] = useState<ShenlunEssayRoleKey>("topic");
+  const [showMaterials, setShowMaterials] = useState(false);
+
+  const expectedSkeleton = SHENLUN_ESSAY_SKELETON_BY_THEME[drill.themeType];
+  const chunkRoles = state.chunkRoles ?? {};
+  const allStepsTouched =
+    state.themePassed === true && state.skeletonPassed === true;
+
+  const toggleChunk = (idx: number) => {
+    const current = chunkRoles[idx] ?? null;
+    const nextVal = current === activeRole ? null : activeRole;
+    onChangeState({
+      ...state,
+      chunkRoles: { ...chunkRoles, [idx]: nextVal },
+    });
+  };
+
+  return (
+    <div data-shenlun-essay-step="drill" className="space-y-4">
+      {/* 题干 + 可折叠材料脉络速览 */}
+      <section className="space-y-2.5 rounded-card border border-line bg-surface p-4">
+        <div className="flex flex-wrap items-center justify-between gap-2 text-2xs text-subtle">
+          <span>
+            {question.year} {question.provinceLabel} · 第 {question.ordinal} 题 ·{" "}
+            {question.maxScore ?? 40} 分 · {question.wordLimit?.label ?? "1000字"}
+          </span>
+          <button
+            type="button"
+            onClick={() => setShowMaterials((v) => !v)}
+            className="inline-flex items-center gap-1 rounded-control border border-line bg-surface-2 px-2 py-1 text-2xs text-muted hover:text-ink"
+          >
+            <BookOpen className="size-3" />
+            {showMaterials
+              ? "收起本卷材料脉络"
+              : `速览本卷 ${question.paperMaterials.length} 份给定资料`}
+          </button>
+        </div>
+        <p className="text-sm font-medium leading-6 text-ink">
+          {question.prompt}
+        </p>
+        {showMaterials && (
+          <div className="max-h-60 space-y-2 overflow-y-auto rounded-[2px] border border-line bg-surface-2/40 p-3 text-xs">
+            {question.paperMaterials.map((m) => (
+              <div key={m.materialId} className="space-y-0.5">
+                <p className="font-semibold text-ink">
+                  {m.label}
+                  {m.title ? ` · ${m.title}` : ""}
+                </p>
+                <p className="line-clamp-2 text-2xs leading-5 text-muted">
+                  {m.paragraphs[0]?.text ?? ""}
+                </p>
+              </div>
+            ))}
+          </div>
+        )}
+      </section>
+
+      {/* 快拆 1：判主题类型 */}
+      <section className="space-y-2.5 rounded-card border border-line bg-surface p-4">
+        <div className="flex items-center justify-between">
+          <h3 className="text-xs font-semibold text-ink">
+            1. 判主题类型（决定套哪套兜底母版）
+          </h3>
+          {state.themePassed && (
+            <span className="inline-flex items-center gap-1 text-2xs text-positive">
+              <CheckCircle2 className="size-3.5" />
+              已判对：{drill.themeType}
+            </span>
+          )}
+        </div>
+        <div className="flex flex-wrap gap-2">
+          {SHENLUN_ESSAY_THEME_TYPES.map((t) => {
+            const selected = state.selectedTheme === t;
+            const correct = t === drill.themeType;
+            return (
+              <button
+                key={t}
+                type="button"
+                onClick={() =>
+                  onChangeState({
+                    ...state,
+                    selectedTheme: t,
+                    themePassed: t === drill.themeType,
+                  })
+                }
+                className={cn(
+                  "rounded-control border px-3 py-1.5 text-xs font-medium transition-colors",
+                  selected && correct
+                    ? "border-positive/50 bg-positive/15 text-positive"
+                    : selected && !correct
+                      ? "border-negative/50 bg-negative/15 text-negative"
+                      : "border-line bg-surface-2/40 text-muted hover:text-ink",
+                )}
+              >
+                {t}
+              </button>
+            );
+          })}
+        </div>
+        {state.selectedTheme && !state.themePassed && (
+          <p className="text-2xs text-negative">
+            再看题干关键词：本题核心词为「{drill.keywords.a}
+            {drill.keywords.b ? ` / ${drill.keywords.b}` : ""}
+            {drill.keywords.c ? ` → ${drill.keywords.c}` : ""}」，属于{" "}
+            <strong>{drill.themeType}</strong>。
+          </p>
+        )}
+      </section>
+
+      {/* 快拆 2：圈题干四角色 */}
+      <section className="space-y-2.5 rounded-card border border-line bg-surface p-4">
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <h3 className="text-xs font-semibold text-ink">
+            2. 圈出题干关键词（防漏词跑题）
+          </h3>
+          <div className="flex flex-wrap gap-1 text-2xs">
+            {SHENLUN_ESSAY_ROLE_KEYS.map((role) => (
+              <button
+                key={role}
+                type="button"
+                onClick={() => setActiveRole(role)}
+                className={cn(
+                  "rounded-control border px-2 py-0.5 font-medium",
+                  activeRole === role
+                    ? ROLE_TONE[role]
+                    : "border-line text-muted hover:text-ink",
+                )}
+              >
+                {SHENLUN_ESSAY_ROLE_LABELS[role]}
+              </button>
+            ))}
+          </div>
+        </div>
+
+        <div className="flex flex-wrap gap-1.5 rounded-[2px] border border-line bg-surface-2/30 p-3 text-sm leading-7">
+          {drill.chunks.map((chunk, idx) => {
+            const picked = chunkRoles[idx] ?? null;
+            return (
+              <button
+                key={idx}
+                type="button"
+                onClick={() => toggleChunk(idx)}
+                className={cn(
+                  "rounded-[3px] border px-1.5 py-0.5 text-left transition-colors",
+                  picked
+                    ? ROLE_TONE[picked]
+                    : "border-dashed border-line text-ink hover:border-accent/50",
+                )}
+              >
+                {chunk.text}
+                {picked && (
+                  <span className="ml-1 text-2xs opacity-80">
+                    [{SHENLUN_ESSAY_ROLE_LABELS[picked]}]
+                  </span>
+                )}
+              </button>
+            );
+          })}
+        </div>
+
+        <div className="flex items-center justify-between text-2xs">
+          <button
+            type="button"
+            onClick={() =>
+              onChangeState({ ...state, chunksChecked: !state.chunksChecked })
+            }
+            className="text-accent underline underline-offset-4"
+          >
+            {state.chunksChecked ? "收起参考圈词" : "核对参考题干关键词"}
+          </button>
+          <span className="text-subtle">
+            核心词：{drill.keywords.a}
+            {drill.keywords.b ? ` · ${drill.keywords.b}` : ""}
+            {drill.keywords.c ? ` · ${drill.keywords.c}` : ""}
+          </span>
+        </div>
+
+        {state.chunksChecked && (
+          <div className="flex flex-wrap gap-1.5 rounded-[2px] border border-line bg-surface-2/40 p-2.5 text-2xs">
+            {drill.chunks
+              .filter((c) => c.role !== null)
+              .map((c, idx) => (
+                <span
+                  key={idx}
+                  className={cn(
+                    "rounded-[2px] border px-1.5 py-0.5",
+                    ROLE_TONE[c.role!],
+                  )}
+                >
+                  {SHENLUN_ESSAY_ROLE_LABELS[c.role!]}：{c.text}
+                </span>
+              ))}
+          </div>
+        )}
+      </section>
+
+      {/* 快拆 3：定论证骨架与文体 */}
+      <section className="space-y-2.5 rounded-card border border-line bg-surface p-4">
+        <div className="flex items-center justify-between">
+          <h3 className="text-xs font-semibold text-ink">
+            3. 定分论点骨架（推荐文体：{drill.genre}）
+          </h3>
+          {state.skeletonPassed && (
+            <span className="inline-flex items-center gap-1 text-2xs text-positive">
+              <CheckCircle2 className="size-3.5" />
+              骨架已锁定
+            </span>
+          )}
+        </div>
+        <div className="grid gap-2 sm:grid-cols-2">
+          {SHENLUN_ESSAY_SKELETON_OPTIONS.map((opt, idx) => {
+            const selected = state.selectedSkeleton === idx;
+            const correct = idx === expectedSkeleton;
+            return (
+              <button
+                key={opt}
+                type="button"
+                onClick={() =>
+                  onChangeState({
+                    ...state,
+                    selectedSkeleton: idx,
+                    skeletonPassed: idx === expectedSkeleton,
+                  })
+                }
+                className={cn(
+                  "rounded-card border px-3 py-2 text-left text-xs transition-colors",
+                  selected && correct
+                    ? "border-positive/50 bg-positive/15 font-medium text-positive"
+                    : selected && !correct
+                      ? "border-negative/50 bg-negative/15 text-negative"
+                      : "border-line bg-surface-2/30 text-muted hover:text-ink",
+                )}
+              >
+                {opt}
+              </button>
+            );
+          })}
+        </div>
+        <p className="text-2xs text-subtle">文体提示：{drill.genreReason}</p>
+      </section>
+
+      {/* 完成提示 & 直通第 2 步 */}
+      <div className="flex flex-wrap items-center justify-between gap-3 rounded-card border border-mark/40 bg-mark/10 p-3.5">
+        <div className="min-w-0 text-xs">
+          <p className="font-semibold text-ink">
+            {allStepsTouched
+              ? "快拆完成！核心关键词与推荐母版已就绪"
+              : "也可以随时跳过快拆，直接进入填模板"}
+          </p>
+          <p className="mt-0.5 text-2xs text-muted">
+            参考立意：{drill.referenceTitle} —— {drill.referenceThesis}
+          </p>
+        </div>
+        <button
+          type="button"
+          onClick={onGoTemplate}
+          className="inline-flex min-h-9 shrink-0 items-center gap-1.5 rounded-control bg-accent px-4 text-xs font-medium text-accent-ink hover:opacity-90"
+        >
+          带入主题词，去填兜底模板
+          <ArrowRight className="size-3.5" />
+        </button>
+      </div>
+    </div>
+  );
+}

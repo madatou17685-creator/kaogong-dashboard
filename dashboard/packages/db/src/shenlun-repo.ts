@@ -1375,3 +1375,211 @@ export function migrateLegacyShenlunLocalStorage(
     return result;
   });
 }
+
+// ============================================================
+// 申论 2.0 大作文冲刺兜底工坊（Schema v3）
+// ============================================================
+
+export type ShenlunEssayAssetKind = "saved_template" | "custom_material";
+
+export interface ShenlunEssayWorkRecord {
+  questionKey: string;
+  drillJson: string | null;
+  templateId: string | null;
+  genre: string | null;
+  slotsJson: string | null;
+  updatedAt: number;
+}
+
+export interface ShenlunEssayAssetRecord {
+  id: string;
+  kind: ShenlunEssayAssetKind;
+  title: string;
+  theme: string | null;
+  payloadJson: string;
+  createdAt: number;
+  updatedAt: number;
+}
+
+export interface ShenlunEssayStudioSnapshot {
+  workByQuestion: Record<string, ShenlunEssayWorkRecord>;
+  assets: ShenlunEssayAssetRecord[];
+  starredAnnotations: ShenlunAnnotationRecord[];
+}
+
+export function hasShenlunEssayTables(db: DatabaseSync): boolean {
+  const row = db
+    .prepare(
+      `SELECT name FROM sqlite_master WHERE type = 'table' AND name = 'shenlun_essay_work'`,
+    )
+    .get() as { name?: string } | undefined;
+  return row?.name === "shenlun_essay_work";
+}
+
+function mapEssayWorkRow(row: Record<string, unknown>): ShenlunEssayWorkRecord {
+  return {
+    questionKey: String(row.question_key),
+    drillJson: typeof row.drill_json === "string" ? row.drill_json : null,
+    templateId: typeof row.template_id === "string" ? row.template_id : null,
+    genre: typeof row.genre === "string" ? row.genre : null,
+    slotsJson: typeof row.slots_json === "string" ? row.slots_json : null,
+    updatedAt: Number(row.updated_at ?? 0),
+  };
+}
+
+function mapEssayAssetRow(
+  row: Record<string, unknown>,
+): ShenlunEssayAssetRecord {
+  return {
+    id: String(row.id),
+    kind:
+      row.kind === "custom_material" ? "custom_material" : "saved_template",
+    title: String(row.title ?? ""),
+    theme: typeof row.theme === "string" ? row.theme : null,
+    payloadJson: String(row.payload_json ?? "{}"),
+    createdAt: Number(row.created_at ?? 0),
+    updatedAt: Number(row.updated_at ?? 0),
+  };
+}
+
+export function emptyShenlunEssayStudioSnapshot(): ShenlunEssayStudioSnapshot {
+  return {
+    workByQuestion: {},
+    assets: [],
+    starredAnnotations: [],
+  };
+}
+
+export function getShenlunEssayStudioSnapshot(
+  db: DatabaseSync,
+): ShenlunEssayStudioSnapshot {
+  const starredAnnotations = listShenlunAnnotations(db, { starredOnly: true });
+  if (!hasShenlunEssayTables(db)) {
+    return {
+      workByQuestion: {},
+      assets: [],
+      starredAnnotations,
+    };
+  }
+
+  const workRows = db
+    .prepare(`SELECT * FROM shenlun_essay_work ORDER BY updated_at DESC`)
+    .all() as Record<string, unknown>[];
+  const workByQuestion: Record<string, ShenlunEssayWorkRecord> = {};
+  for (const row of workRows) {
+    const rec = mapEssayWorkRow(row);
+    workByQuestion[rec.questionKey] = rec;
+  }
+
+  const assetRows = db
+    .prepare(`SELECT * FROM shenlun_essay_assets ORDER BY updated_at DESC`)
+    .all() as Record<string, unknown>[];
+  const assets = assetRows.map(mapEssayAssetRow);
+
+  return {
+    workByQuestion,
+    assets,
+    starredAnnotations,
+  };
+}
+
+export function saveShenlunEssayWork(
+  db: DatabaseSync,
+  input: {
+    questionKey: string;
+    drillJson?: string | null;
+    templateId?: string | null;
+    genre?: string | null;
+    slotsJson?: string | null;
+    now?: number;
+  },
+): ShenlunEssayWorkRecord {
+  const now = input.now ?? Date.now();
+  return withTransaction(db, () => {
+    const existing = db
+      .prepare(`SELECT * FROM shenlun_essay_work WHERE question_key = ?`)
+      .get(input.questionKey) as Record<string, unknown> | undefined;
+    const prev = existing ? mapEssayWorkRow(existing) : null;
+
+    const drillJson =
+      input.drillJson !== undefined ? input.drillJson : (prev?.drillJson ?? null);
+    const templateId =
+      input.templateId !== undefined
+        ? input.templateId
+        : (prev?.templateId ?? null);
+    const genre =
+      input.genre !== undefined ? input.genre : (prev?.genre ?? null);
+    const slotsJson =
+      input.slotsJson !== undefined ? input.slotsJson : (prev?.slotsJson ?? null);
+
+    db.prepare(
+      `INSERT INTO shenlun_essay_work (
+         question_key, drill_json, template_id, genre, slots_json, updated_at
+       ) VALUES (?, ?, ?, ?, ?, ?)
+       ON CONFLICT(question_key) DO UPDATE SET
+         drill_json = excluded.drill_json,
+         template_id = excluded.template_id,
+         genre = excluded.genre,
+         slots_json = excluded.slots_json,
+         updated_at = excluded.updated_at`,
+    ).run(input.questionKey, drillJson, templateId, genre, slotsJson, now);
+
+    const row = db
+      .prepare(`SELECT * FROM shenlun_essay_work WHERE question_key = ?`)
+      .get(input.questionKey) as Record<string, unknown>;
+    return mapEssayWorkRow(row);
+  });
+}
+
+export function upsertShenlunEssayAsset(
+  db: DatabaseSync,
+  input: {
+    id?: string;
+    kind: ShenlunEssayAssetKind;
+    title: string;
+    theme?: string | null;
+    payloadJson: string;
+    now?: number;
+  },
+): ShenlunEssayAssetRecord {
+  const now = input.now ?? Date.now();
+  const id =
+    input.id && input.id.trim().length > 0
+      ? input.id.trim()
+      : makeId(input.kind === "saved_template" ? "sltpl" : "slmat");
+  return withTransaction(db, () => {
+    db.prepare(
+      `INSERT INTO shenlun_essay_assets (
+         id, kind, title, theme, payload_json, created_at, updated_at
+       ) VALUES (?, ?, ?, ?, ?, ?, ?)
+       ON CONFLICT(id) DO UPDATE SET
+         title = excluded.title,
+         theme = excluded.theme,
+         payload_json = excluded.payload_json,
+         updated_at = excluded.updated_at`,
+    ).run(
+      id,
+      input.kind,
+      input.title.trim(),
+      input.theme ?? null,
+      input.payloadJson,
+      now,
+      now,
+    );
+    const row = db
+      .prepare(`SELECT * FROM shenlun_essay_assets WHERE id = ?`)
+      .get(id) as Record<string, unknown>;
+    return mapEssayAssetRow(row);
+  });
+}
+
+export function deleteShenlunEssayAsset(
+  db: DatabaseSync,
+  id: string,
+): boolean {
+  const res = db
+    .prepare(`DELETE FROM shenlun_essay_assets WHERE id = ?`)
+    .run(id);
+  return Number(res.changes ?? 0) > 0;
+}
+

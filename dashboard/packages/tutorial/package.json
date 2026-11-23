@@ -25,6 +25,7 @@
     "./shenlun-province-guide": "./src/shenlun-province-guide.ts",
     "./shenlun-sentences": "./src/shenlun-sentences.ts",
     "./shenlun-expressions": "./src/shenlun-expressions.ts",
+    "./shenlun-essay-materials": "./src/shenlun-essay-materials.ts",
     "./shenlun-templates": "./src/shenlun-templates.ts"
   }
 }
