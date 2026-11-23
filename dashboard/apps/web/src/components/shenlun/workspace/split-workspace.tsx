@@ -516,6 +516,8 @@ export function SplitWorkspace({
               {!inExamMode && (
                 <ScaffoldDrawer
                   isEssay={question.isEssay}
+                  questionType={question.questionType}
+                  isShortReview={question.isShortReview}
                   scaffold={scaffold}
                   annotations={ws.annotations}
                   methodModel={question.methodModel}

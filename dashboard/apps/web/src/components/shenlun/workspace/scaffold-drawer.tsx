@@ -1,9 +1,11 @@
 "use client";
 
 import { useState } from "react";
-import { ChevronDown, ChevronRight, Plus, Search } from "lucide-react";
+import { BookOpenCheck, ChevronDown, ChevronRight, Plus, Search } from "lucide-react";
 import type { ShenlunAnnotationRecord } from "@kg/db";
+import { getCheatsheetTabForQuestionType } from "@kg/tutorial/shenlun-method";
 import { SHENLUN_ANNOTATION_TAG_META } from "@/lib/shenlun2-types";
+import { ShenlunCheatsheetDrawer } from "@/components/shenlun/method/cheatsheet-drawer";
 import {
   SHENLUN_EXPRESSION_THEMES,
   SHENLUN_PHRASE_CONVERSIONS,
@@ -34,6 +36,8 @@ const EMPTY_OUTLINE: ShenlunEssayOutlineScaffold = {
 
 export function ScaffoldDrawer({
   isEssay,
+  questionType = "",
+  isShortReview = false,
   scaffold,
   annotations,
   methodModel,
@@ -41,6 +45,8 @@ export function ScaffoldDrawer({
   onInsertText,
 }: {
   isEssay: boolean;
+  questionType?: string;
+  isShortReview?: boolean;
   scaffold: ShenlunScaffoldData;
   annotations: readonly ShenlunAnnotationRecord[];
   methodModel: ShenlunMethodModelArtifact | null;
@@ -48,6 +54,7 @@ export function ScaffoldDrawer({
   onInsertText: (text: string) => void;
 }) {
   const [open, setOpen] = useState(false);
+  const [cheatsheetOpen, setCheatsheetOpen] = useState(false);
   const [tab, setTab] = useState<"primary" | "secondary">("primary");
   const [showAuditRef, setShowAuditRef] = useState(false);
   const [exprTheme, setExprTheme] = useState<"全部" | ShenlunExpressionTheme>(
@@ -84,25 +91,50 @@ export function ScaffoldDrawer({
       data-shenlun-scaffold
       className="rounded-card border border-line bg-surface-2/40"
     >
-      <button
-        type="button"
-        onClick={() => setOpen((v) => !v)}
-        className="flex w-full items-center justify-between px-3 py-2 text-xs font-medium text-muted hover:text-ink"
-      >
-        <span className="flex items-center gap-1.5">
+      <div className="flex items-center justify-between gap-2 px-3 py-2">
+        <button
+          type="button"
+          onClick={() => setOpen((v) => !v)}
+          className="flex min-w-0 flex-1 items-center gap-1.5 text-left text-xs font-medium text-muted hover:text-ink"
+        >
           {open ? (
-            <ChevronDown className="size-3.5" />
+            <ChevronDown className="size-3.5 shrink-0" />
           ) : (
-            <ChevronRight className="size-3.5" />
+            <ChevronRight className="size-3.5 shrink-0" />
           )}
-          {isEssay
-            ? "立意提纲与规范表达抽屉（可选，无门禁）"
-            : `要点草稿箱 (${annotations.length}) 与审题便签`}
-        </span>
-        <span className="text-2xs text-subtle">
-          {open ? "收起" : "展开辅助"}
-        </span>
-      </button>
+          <span className="truncate">
+            {isEssay
+              ? "立意提纲与规范表达抽屉（可选，无门禁）"
+              : `要点草稿箱 (${annotations.length}) 与审题便签`}
+          </span>
+        </button>
+        <div className="flex shrink-0 items-center gap-2">
+          <button
+            type="button"
+            onClick={() => setCheatsheetOpen(true)}
+            className="inline-flex items-center gap-1 rounded-control border border-mark/40 bg-mark/10 px-2 py-0.5 text-2xs font-medium text-mark hover:bg-mark/20"
+          >
+            <BookOpenCheck className="size-3" />
+            方法速查
+          </button>
+          <button
+            type="button"
+            onClick={() => setOpen((v) => !v)}
+            className="text-2xs text-subtle hover:text-ink"
+          >
+            {open ? "收起" : "展开"}
+          </button>
+        </div>
+      </div>
+
+      <ShenlunCheatsheetDrawer
+        open={cheatsheetOpen}
+        onClose={() => setCheatsheetOpen(false)}
+        initialTab={getCheatsheetTabForQuestionType(
+          isEssay ? "综合写作" : questionType,
+          isShortReview,
+        )}
+      />
 
       {open && (
         <div className="space-y-3 border-t border-line p-3">

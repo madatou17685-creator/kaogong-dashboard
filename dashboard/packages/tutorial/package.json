@@ -15,6 +15,7 @@
     "./shenlun-fangfa": "./src/shenlun-fangfa/build.ts",
     "./shenlun-fangfa/checklists": "./src/shenlun-fangfa/checklists.ts",
     "./shenlun-fangfa/guided-practice": "./src/shenlun-fangfa/guided-practice.ts",
+    "./shenlun-method": "./src/shenlun-method/index.ts",
     "./shenlun-bank-io": "./src/shenlun-bank-io.ts",
     "./shenlun-bank": "./src/shenlun-bank.ts",
     "./shenlun-bank-meta": "./src/shenlun-bank-meta.ts",

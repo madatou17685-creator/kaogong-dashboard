@@ -5,6 +5,10 @@ import {
   getCourseLearningSnapshot,
   getShenlunOverviewSnapshot,
 } from "@kg/db";
+import {
+  SHENLUN_METHOD_COURSE_KEY,
+  SHENLUN_METHOD_LESSONS,
+} from "@kg/tutorial/shenlun-method";
 import { Panel } from "@/components/panel";
 import { EmptyState } from "@/components/states";
 import { ShenlunHomeView } from "@/components/shenlun/shenlun-home-view";
@@ -47,7 +51,7 @@ export default async function ShenlunHomeRoute() {
   const { overview, methodReadCount } = withLearningReader(
     (db) => {
       const ov = getShenlunOverviewSnapshot(db);
-      const methodSnap = getCourseLearningSnapshot(db, "shenlun-fangfa");
+      const methodSnap = getCourseLearningSnapshot(db, SHENLUN_METHOD_COURSE_KEY);
       const readCount = Object.values(methodSnap.lessons).filter(
         (l) => l.status !== "unstarted",
       ).length;
@@ -64,7 +68,7 @@ export default async function ShenlunHomeRoute() {
       manifest={manifest}
       overview={overview}
       methodReadCount={methodReadCount}
-      methodTotalCount={17}
+      methodTotalCount={SHENLUN_METHOD_LESSONS.length}
     />
   );
 }

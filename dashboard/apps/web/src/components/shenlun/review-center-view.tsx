@@ -19,6 +19,7 @@ import {
   SHENLUN_PHRASE_CONVERSIONS,
   type ShenlunExpressionTheme,
 } from "@kg/tutorial/shenlun-expressions";
+import { PRIMARY_LESSON_FOR_ERROR_CAUSE } from "@kg/tutorial/shenlun-method";
 import { Panel } from "@/components/panel";
 import { EmptyState } from "@/components/states";
 import { ShenlunPage } from "@/components/shenlun/shenlun-page";
@@ -216,14 +217,25 @@ export function ReviewCenterView({
                           <p className="text-xs text-muted">{item.note}</p>
                         )}
                       </div>
-                      <Link
-                        href={`/shenlun/q/${item.paperId}/${qid}?stage=revise`}
-                        prefetch={false}
-                        className="inline-flex min-h-9 shrink-0 items-center gap-1 rounded-control border border-mark/50 bg-mark/15 px-3 text-xs font-medium text-mark hover:bg-mark/20"
-                      >
-                        去二稿精修
-                        <ArrowRight className="size-3.5" />
-                      </Link>
+                      <div className="flex shrink-0 items-center gap-2">
+                        {item.errorCauses[0] && (
+                          <Link
+                            href={`/shenlun/method/${PRIMARY_LESSON_FOR_ERROR_CAUSE[item.errorCauses[0]]}`}
+                            prefetch={false}
+                            className="inline-flex min-h-9 items-center gap-1 rounded-control border border-line bg-surface-2 px-2.5 text-xs text-muted hover:border-accent/50 hover:text-accent"
+                          >
+                            回看方法
+                          </Link>
+                        )}
+                        <Link
+                          href={`/shenlun/q/${item.paperId}/${qid}?stage=revise`}
+                          prefetch={false}
+                          className="inline-flex min-h-9 items-center gap-1 rounded-control border border-mark/50 bg-mark/15 px-3 text-xs font-medium text-mark hover:bg-mark/20"
+                        >
+                          去二稿精修
+                          <ArrowRight className="size-3.5" />
+                        </Link>
+                      </div>
                     </li>
                   );
                 })}

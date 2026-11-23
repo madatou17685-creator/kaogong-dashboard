@@ -1,8 +1,6 @@
-import "katex/dist/katex.min.css";
-import "../../tutorials/reader.css";
 import type { ReactNode } from "react";
 
-/** 申论方法论阅读子树：只在这里引入 KaTeX 与 reader.css，不污染 hub/题库 */
+/** 申论方法手册 2.0 子树：原生申论组件，不再引入行测 KaTeX 与 reader.css */
 export default function ShenlunReaderLayout({
   children,
 }: {
