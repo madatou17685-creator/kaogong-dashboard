@@ -30,7 +30,10 @@ import {
   HighlightedParagraph,
 } from "@/components/tutorial/hint-highlight-context";
 import { RichParagraph, RichText } from "@/components/tutorial/rich-text";
-import { LazyQuestionScratchpad } from "@/components/tutorial/workbench/lazy-scratchpad";
+import {
+  LazyQuestionScratchpad,
+  LazyQuestionScratchpadButton,
+} from "@/components/tutorial/workbench/lazy-scratchpad";
 import { useOptionalLearningSession } from "@/components/tutorial/workbench/use-learning-session";
 import { cn } from "@/lib/cn";
 
@@ -150,8 +153,14 @@ export function PracticeQuestionView({
     qState?.draftPayload ?? "",
   );
   const [showEstimateHint, setShowEstimateHint] = useState(false);
+  const [scratchpadEditing, setScratchpadEditing] = useState(false);
   const [elapsedSec, setElapsedSec] = useState(0);
   const startedAtRef = useRef<number>(Date.now());
+
+  // 切题时复位手写编辑态
+  useEffect(() => {
+    setScratchpadEditing(false);
+  }, [question.id]);
 
   // 切题或重做时复位计时与草稿输入
   useEffect(() => {
@@ -258,9 +267,13 @@ export function PracticeQuestionView({
     <HintHighlightProvider>
       <article
         data-practice-question={question.id}
-        className="space-y-4 rounded-card border border-line bg-surface p-5"
+        className={cn(
+          "relative rounded-card border bg-surface p-5 transition-colors",
+          scratchpadEditing ? "border-accent/60" : "border-line",
+        )}
       >
-        {/* 顶部元信息行：题号 + 题源分级 + 原稿页跳转 + 计时/收藏 */}
+        <div className="space-y-4">
+          {/* 顶部元信息行：题号 + 题源分级 + 原稿页跳转 + 计时/草稿/收藏 */}
         <div className="flex flex-wrap items-center justify-between gap-2 border-b border-line pb-3">
           <div className="flex flex-wrap items-center gap-2">
             <span className="rounded-[2px] bg-surface-2 px-2 py-0.5 font-mono text-xs font-medium num text-ink">
@@ -315,6 +328,14 @@ export function PracticeQuestionView({
                 )}
               </span>
             )}
+
+            {showScratchpad ? (
+              <LazyQuestionScratchpadButton
+                questionId={question.id}
+                editing={scratchpadEditing}
+                onToggle={() => setScratchpadEditing((v) => !v)}
+              />
+            ) : null}
 
             <button
               type="button"
@@ -686,9 +707,16 @@ export function PracticeQuestionView({
             </div>
           </div>
         ) : null}
+        </div>
 
-        {/* 按需懒加载手写草稿板 */}
-        {showScratchpad ? <LazyQuestionScratchpad questionId={question.id} /> : null}
+        {/* 按需懒加载整卡透明手写叠加层 */}
+        {showScratchpad ? (
+          <LazyQuestionScratchpad
+            questionId={question.id}
+            editing={scratchpadEditing}
+            onExit={() => setScratchpadEditing(false)}
+          />
+        ) : null}
       </article>
     </HintHighlightProvider>
   );

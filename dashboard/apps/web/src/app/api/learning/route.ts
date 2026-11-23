@@ -23,6 +23,7 @@ import {
   type LegacyStorageEntry,
   type LessonStatus,
 } from "@kg/db";
+import { isSameOrigin } from "@/lib/same-origin";
 import { withLearningReader, withLearningWriter } from "@/lib/learning-db";
 
 const NO_STORE = { "Cache-Control": "no-store" };
@@ -60,23 +61,6 @@ function asOptionalNumber(value: unknown): number | undefined {
 function asStringArray(value: unknown): string[] {
   if (!Array.isArray(value)) return [];
   return value.filter((item): item is string => typeof item === "string");
-}
-
-function isSameOrigin(request: Request): boolean {
-  const expectedOrigin = new URL(request.url).origin;
-  const origin = request.headers.get("origin");
-  if (origin) return origin === expectedOrigin;
-
-  const referer = request.headers.get("referer");
-  if (referer) {
-    try {
-      return new URL(referer).origin === expectedOrigin;
-    } catch {
-      return false;
-    }
-  }
-
-  return request.headers.get("sec-fetch-site") !== "cross-site";
 }
 
 function emptySnapshot(courseKey: string): CourseLearningSnapshot {

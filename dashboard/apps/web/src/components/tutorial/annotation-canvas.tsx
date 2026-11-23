@@ -8,7 +8,6 @@ import {
   type PointerEvent as ReactPointerEvent,
 } from "react";
 import {
-  INK_DEFAULT_COLOR,
   INK_MIN_POINT_DISTANCE,
   INK_REFERENCE_WIDTH,
   INK_RULED_SPACING_PX,
@@ -16,13 +15,20 @@ import {
   eraserWidth,
   inkSignature,
   isEraseStroke,
-  normalizeInkColor,
   prepareStrokes,
   resolveAspect,
   strokeDotDiameter,
   strokePixels,
   type TutorialStroke,
 } from "@/lib/annotation/ink";
+import {
+  INK_COLOR_PRESETS,
+  INK_COLOR_STORAGE_KEY,
+  INK_DEFAULT_COLOR_ID,
+  resolveInkPresetHex,
+  sanitizeInkColorId,
+  type InkColorId,
+} from "@/lib/annotation/ink-colors";
 import { inkStrokeWidth } from "@/lib/annotation/ink-settings";
 import {
   clientToPixel,
@@ -74,13 +80,12 @@ import { cn } from "@/lib/cn";
 
 type DrawingTool = "brush" | "eraser";
 
-/** 批注默认墨色读取 `--annotation-ink`（M35.3）；读不到时回退默认青绿。 */
-function annotationInkColor(): string {
-  if (typeof document === "undefined") return INK_DEFAULT_COLOR;
-  const value = getComputedStyle(document.documentElement)
-    .getPropertyValue("--annotation-ink")
+/** 读取根元素 CSS 变量值，用于按主题解析画笔墨色。 */
+function readRootCssVar(name: string): string {
+  if (typeof document === "undefined") return "";
+  return getComputedStyle(document.documentElement)
+    .getPropertyValue(name)
     .trim();
-  return normalizeInkColor(value) ?? INK_DEFAULT_COLOR;
 }
 
 interface ActiveGesture {
@@ -130,10 +135,12 @@ export function AnnotationCanvas({
   blockId,
   editing,
   onExit,
+  showRuledLines = true,
 }: {
   blockId: string;
   editing: boolean;
   onExit: () => void;
+  showRuledLines?: boolean;
 }) {
   const { progress, setAnnotation } = useTutorialProgress();
   const annotation = progress.annotations[blockId];
@@ -145,11 +152,21 @@ export function AnnotationCanvas({
   const [strokes, setStrokes] = useState<TutorialStroke[]>([]);
   const [history, setHistory] = useState<InkHistory>(() => createHistory([]));
   const [tool, setTool] = useState<AnnotationTool>("brush");
+  const [colorId, setColorId] = useState<InkColorId>(INK_DEFAULT_COLOR_ID);
   const {
     settings: inkSettings,
     update: updateInkSettings,
     reset: resetInkSettings,
   } = useInkSettings();
+
+  useEffect(() => {
+    try {
+      const saved = window.localStorage.getItem(INK_COLOR_STORAGE_KEY);
+      if (saved) setColorId(sanitizeInkColorId(saved));
+    } catch {
+      // 隐私模式读失败时保持默认主墨色
+    }
+  }, []);
 
   // 批注编辑时隐藏移动底栏与题卡 sticky 操作行（M35.4）。
   useEffect(() => {
@@ -529,7 +546,7 @@ export function AnnotationCanvas({
     const isErase = tool === "eraser";
     const stroke: TutorialStroke = {
       points: [[point.x / canvas.width, point.y / canvas.width]],
-      color: annotationInkColor(),
+      color: resolveInkPresetHex(colorId, readRootCssVar),
       // 落笔时换算：之后调参数不影响这一笔
       width: isErase
         ? eraserWidth(rect.width)
@@ -690,6 +707,18 @@ export function AnnotationCanvas({
     finishRef.current();
     setTool(next);
   };
+  const chooseColor = (next: InkColorId) => {
+    finishRef.current();
+    setColorId(next);
+    try {
+      window.localStorage.setItem(INK_COLOR_STORAGE_KEY, next);
+    } catch {
+      // 隐私模式写失败只影响下次默认值
+    }
+    if (tool !== "brush") {
+      setTool("brush");
+    }
+  };
   const handleExit = () => {
     finishRef.current();
     onExit();
@@ -701,8 +730,8 @@ export function AnnotationCanvas({
         ref={containerRef}
         className="pointer-events-none absolute inset-0 z-10"
       >
-        <div className="absolute inset-0 overflow-hidden">
-          {ruledCount > 0 ? (
+        <div className="absolute inset-0 overflow-hidden rounded-card">
+          {showRuledLines && ruledCount > 0 ? (
             <svg
               aria-hidden="true"
               className="pointer-events-none absolute inset-0 h-full w-full text-line"
@@ -770,6 +799,9 @@ export function AnnotationCanvas({
           onRedo={handleRedo}
           onClear={handleClear}
           onExit={handleExit}
+          colorId={colorId}
+          colorPresets={INK_COLOR_PRESETS}
+          onColorChange={chooseColor}
           settingsSlot={
             <InkSettingsButton
               settings={inkSettings}

@@ -10,6 +10,7 @@ import {
   Undo2,
 } from "lucide-react";
 import type { ReactNode } from "react";
+import type { InkColorId, InkColorPreset } from "@/lib/annotation/ink-colors";
 import { cn } from "@/lib/cn";
 
 /**
@@ -38,6 +39,12 @@ export interface AnnotationToolbarProps {
   onExit: () => void;
   /** 笔触设置按钮（M20.8）；不传则不渲染 */
   settingsSlot?: ReactNode;
+  /** 当前画笔颜色 ID（可选） */
+  colorId?: InkColorId;
+  /** 可选画笔颜色预设 */
+  colorPresets?: readonly InkColorPreset[];
+  /** 切换画笔颜色 */
+  onColorChange?: (colorId: InkColorId) => void;
 }
 
 export function AnnotationToolbar({
@@ -50,12 +57,58 @@ export function AnnotationToolbar({
   onClear,
   onExit,
   settingsSlot,
+  colorId,
+  colorPresets,
+  onColorChange,
 }: AnnotationToolbarProps) {
+  const activePreset =
+    colorPresets && colorId
+      ? colorPresets.find((preset) => preset.id === colorId)
+      : undefined;
+
   return (
     <div
-      className="fixed inset-x-0 bottom-0 z-40 flex justify-center px-2"
+      className="fixed inset-x-0 bottom-0 z-40 flex flex-col items-center gap-1.5 px-2"
       style={{ paddingBottom: "max(0.5rem, env(safe-area-inset-bottom))" }}
     >
+      {colorPresets && colorId && onColorChange ? (
+        <div
+          role="radiogroup"
+          aria-label="画笔颜色"
+          className="flex max-w-[calc(100vw-1rem)] flex-wrap items-center justify-center gap-1 rounded-card border border-line bg-canvas/95 px-1.5 py-1"
+        >
+          {colorPresets.map((preset) => {
+            const active = colorId === preset.id;
+            return (
+              <button
+                key={preset.id}
+                type="button"
+                role="radio"
+                aria-checked={active}
+                aria-label={`画笔颜色：${preset.label}`}
+                title={preset.label}
+                onClick={() => onColorChange(preset.id)}
+                className={cn(
+                  "inline-flex size-8 shrink-0 items-center justify-center rounded-control border transition-colors",
+                  active
+                    ? "border-mark bg-mark-soft"
+                    : "border-transparent hover:border-line hover:bg-surface-2",
+                )}
+              >
+                <span
+                  aria-hidden
+                  className={cn(
+                    "size-4 rounded-full border border-line-strong",
+                    active && "ring-2 ring-mark ring-offset-1 ring-offset-canvas",
+                  )}
+                  style={{ backgroundColor: preset.swatch }}
+                />
+              </button>
+            );
+          })}
+        </div>
+      ) : null}
+
       <div
         role="toolbar"
         aria-label="批注工具"
@@ -72,10 +125,18 @@ export function AnnotationToolbar({
           aria-label="画笔"
           className={cn(
             BASE_BUTTON,
+            "relative",
             tool === "brush" ? ACTIVE_BUTTON : INACTIVE_BUTTON,
           )}
         >
           <Pencil className="size-5" aria-hidden />
+          {activePreset ? (
+            <span
+              aria-hidden
+              className="absolute right-1.5 bottom-1.5 size-2 rounded-full border border-canvas"
+              style={{ backgroundColor: activePreset.swatch }}
+            />
+          ) : null}
         </button>
 
         <button
