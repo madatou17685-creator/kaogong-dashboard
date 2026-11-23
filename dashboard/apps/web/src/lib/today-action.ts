@@ -1,3 +1,4 @@
+import { resolveKeypointTutorialLink } from "@kg/tutorial";
 import { formatDateTime, formatPercent } from "./format.ts";
 
 export interface TodayActionIncomplete {
@@ -11,6 +12,7 @@ export interface TodayActionKeypoint {
   gap: number;
   n: number;
   rawAccuracy: number | null;
+  path?: string;
 }
 
 export type TodayAction =
@@ -21,6 +23,8 @@ export type TodayAction =
       title: string;
       detail: string;
       cta: string;
+      tutorialHref?: string;
+      tutorialLabel?: string;
     }
   | {
       kind: "incomplete-session";
@@ -46,6 +50,7 @@ export interface TodayActionInput {
 export function pickTodayAction(input: TodayActionInput): TodayAction | null {
   const top = input.topRoi[0];
   if (top) {
+    const tutorial = top.path ? resolveKeypointTutorialLink(top.path) : null;
     return {
       kind: "keypoint",
       eyebrow: "今天先做",
@@ -56,6 +61,9 @@ export function pickTodayAction(input: TodayActionInput): TodayAction | null {
         1,
       )}`,
       cta: "看考点",
+      ...(tutorial
+        ? { tutorialHref: tutorial.href, tutorialLabel: tutorial.label }
+        : {}),
     };
   }
 

@@ -26,6 +26,7 @@ import {
 } from "@/lib/queries/module-detail";
 import { KEYPOINT_PAGE_SIZE } from "@kg/db";
 import type { ModuleBranchRow } from "@kg/db";
+import { resolveModuleTutorialLink } from "@kg/tutorial";
 
 // 动态模块名无法在构建期得知；允许该段阻塞在服务端渲染。
 export const instant = false;
@@ -166,9 +167,7 @@ async function ModuleDetailContent({
       <section className="grid gap-4 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.65fr)]">
         <ModuleCard
           data={data.card}
-          tutorialHref={
-            moduleName === "资料分析" ? "/tutorials/ziliaofenxi" : undefined
-          }
+          tutorialHref={resolveModuleTutorialLink(moduleName)?.href ?? undefined}
         />
 
         <Panel

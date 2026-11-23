@@ -1,18 +1,18 @@
 import type { Metadata } from "next";
 import { io } from "next/cache";
-import { TutorialHome } from "@/components/tutorial/tutorial-home";
-import { buildTutorialLearningCatalog } from "@/lib/tutorial-learning-catalog";
+import { WorkbenchHome } from "@/components/tutorial/workbench/workbench-home";
+import { loadTutorialWorkbenchHomeData } from "@/lib/queries/tutorial-workbench";
 
 export const metadata: Metadata = {
   title: "教程",
 };
 
-// 本地快照在请求时读取；不做静态预渲染，避免 build 时把内容烤进 HTML。
+// 动态读取本机 fenbi.db（只读）+ learning.db（读写分离）
 export const instant = false;
 
 export default async function TutorialsPage() {
   await io();
-  const catalog = await buildTutorialLearningCatalog();
+  const data = loadTutorialWorkbenchHomeData();
 
-  return <TutorialHome catalog={catalog} reviewHref="/tutorials/review" />;
+  return <WorkbenchHome data={data} />;
 }

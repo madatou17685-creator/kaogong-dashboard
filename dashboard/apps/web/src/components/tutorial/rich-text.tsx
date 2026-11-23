@@ -17,13 +17,20 @@ import { normalizeTokens, tokenClass } from "@/components/tutorial/rich-text-sty
  * - 未知 style 按普通文本渲染
  */
 
-function TokenMedia({ token }: { token: RawRichToken }) {
+function TokenMedia({
+  token,
+  courseKey,
+}: {
+  token: RawRichToken;
+  courseKey?: string;
+}) {
   if (!token.media) return null;
-  // 阅读页 URL 是 /tutorials/{key}/{pageId}，相对 assets/ 会自然落到
-  // /tutorials/{key}/assets/；这样 token 内嵌图不再依赖组件传 tutorialKey。
-  const src = token.media.src.startsWith("assets/")
-    ? token.media.src
-    : toAssetUrl(token.media.src);
+  // 显式传入 courseKey 时一律解析为 /tutorials/{key}/assets/...，避免嵌套路由或首页相对路径 404
+  const src = courseKey
+    ? toAssetUrl(token.media.src, courseKey)
+    : token.media.src.startsWith("assets/")
+      ? token.media.src
+      : toAssetUrl(token.media.src);
   return (
     <span className="my-1 inline-block max-w-full rounded-card border border-line bg-media-paper p-1.5 align-middle">
       {/* 本地哈希图片；不做 next/image 二次优化（任务书 §8.6） */}
@@ -49,21 +56,27 @@ function textWithBreaks(text: string): ReactNode {
   ));
 }
 
-function Token({ token }: { token: RawRichToken }) {
+function Token({
+  token,
+  courseKey,
+}: {
+  token: RawRichToken;
+  courseKey?: string;
+}) {
   if (token.fraction) {
     return (
       <span className="mx-0.5 inline-flex flex-col items-center align-middle text-[0.92em] leading-tight">
         <span className="px-1">
-          <RichText tokens={token.fraction.numerator} />
+          <RichText tokens={token.fraction.numerator} courseKey={courseKey} />
         </span>
         <span className="w-full border-t border-ink/60 px-1 pt-px">
-          <RichText tokens={token.fraction.denominator} />
+          <RichText tokens={token.fraction.denominator} courseKey={courseKey} />
         </span>
       </span>
     );
   }
 
-  if (token.media) return <TokenMedia token={token} />;
+  if (token.media) return <TokenMedia token={token} courseKey={courseKey} />;
   if (!token.text) return null;
 
   const className = tokenClass(token);
@@ -87,11 +100,17 @@ function Token({ token }: { token: RawRichToken }) {
   return <>{textWithBreaks(token.text)}</>;
 }
 
-export function RichText({ tokens }: { tokens: RawRichToken[] }): ReactNode {
+export function RichText({
+  tokens,
+  courseKey,
+}: {
+  tokens: RawRichToken[];
+  courseKey?: string;
+}): ReactNode {
   return (
     <>
       {normalizeTokens(tokens).map((token, index) => (
-        <Token key={index} token={token} />
+        <Token key={index} token={token} courseKey={courseKey} />
       ))}
     </>
   );
@@ -100,13 +119,15 @@ export function RichText({ tokens }: { tokens: RawRichToken[] }): ReactNode {
 export function RichParagraph({
   tokens,
   className,
+  courseKey,
 }: {
   tokens: RawRichParagraph;
   className?: string;
+  courseKey?: string;
 }) {
   return (
     <p className={cn("text-[15px] leading-[1.9] text-ink", className)}>
-      <RichText tokens={tokens} />
+      <RichText tokens={tokens} courseKey={courseKey} />
     </p>
   );
 }
@@ -115,10 +136,12 @@ export function RichParagraphs({
   paragraphs,
   className,
   compact,
+  courseKey,
 }: {
   paragraphs: RawRichParagraphs;
   className?: string;
   compact?: boolean;
+  courseKey?: string;
 }) {
   return (
     <div className={cn(compact ? "space-y-1.5" : "space-y-2.5", className)}>
@@ -126,6 +149,7 @@ export function RichParagraphs({
         <RichParagraph
           key={index}
           tokens={paragraph}
+          courseKey={courseKey}
           className={compact ? "text-[13.5px] leading-[1.8]" : undefined}
         />
       ))}

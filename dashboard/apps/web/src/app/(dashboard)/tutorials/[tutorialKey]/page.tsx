@@ -4,9 +4,11 @@ import { notFound } from "next/navigation";
 import { BookOpen } from "lucide-react";
 import { EmptyState } from "@/components/states";
 import { TutorialCourseDetail } from "@/components/tutorial/tutorial-course-detail";
+import { CourseWorkbenchOverview } from "@/components/tutorial/workbench/course-workbench-overview";
 import { getTutorialDefinition } from "@kg/tutorial";
 import { getTutorialIndex } from "@/lib/tutorial";
 import { buildTutorialLearningCatalog } from "@/lib/tutorial-learning-catalog";
+import { loadCourseWorkbenchData } from "@/lib/queries/tutorial-workbench";
 
 export const instant = false;
 
@@ -18,19 +20,15 @@ export async function generateMetadata({
   const { tutorialKey } = await params;
   const definition = getTutorialDefinition(tutorialKey);
   return {
-    title: definition
-      ? `${definition.title} · 教程`
-      : "教程",
+    title: definition ? `${definition.title} · 教程` : "教程",
     description: definition?.subtitle ?? undefined,
   };
 }
 
 /**
- * /tutorials/[tutorialKey]：课程详情页（M35.1）
- *
- * 未知 key → notFound()（Next 16 PPR 下为 404 UI，HTTP 可能 200）；
- * 无内容 → EmptyState + 构建命令；有内容 → 章节/页行/双进度/来源折叠。
- * 阅读路由仍由 /tutorials/[tutorialKey]/[pageId] 承担。
+ * /tutorials/[tutorialKey]：
+ * - 7 门行测课程走诊断化课程工作台（IR + fenbi.db + learning.db）
+ * - 申论（shenlun / shenlun-fangfa）保留原课程组件，领域彻底解耦
  */
 export default async function TutorialCoursePage({
   params,
@@ -42,6 +40,28 @@ export default async function TutorialCoursePage({
   const { tutorialKey } = await params;
   const definition = getTutorialDefinition(tutorialKey);
   if (!definition) notFound();
+
+  if (definition.moduleName !== null) {
+    const data = loadCourseWorkbenchData(tutorialKey);
+    if (!data) {
+      return (
+        <section className="rounded-card border border-line bg-surface p-5">
+          <EmptyState
+            icon={<BookOpen className="size-6" aria-hidden />}
+            title="教程内容尚未构建"
+            description={
+              <span>
+                请先在 dashboard 下执行{" "}
+                <code className="text-muted">npm run tutorial:ir</code>{" "}
+                后刷新本页。
+              </span>
+            }
+          />
+        </section>
+      );
+    }
+    return <CourseWorkbenchOverview data={data} />;
+  }
 
   const index = getTutorialIndex(tutorialKey);
   const catalog = await buildTutorialLearningCatalog([tutorialKey]);
@@ -59,10 +79,7 @@ export default async function TutorialCoursePage({
             <span>
               运行{" "}
               <code className="text-muted">
-                {tutorial?.buildCommand ??
-                  (tutorialKey === "ziliaofenxi"
-                    ? "npm run tutorial:import -- --all"
-                    : `npm run tutorial:build -- --tutorial ${tutorialKey} --all`)}
+                {tutorial?.buildCommand ?? "npm run tutorial:build:shenlun"}
               </code>{" "}
               后再回到本页。
             </span>

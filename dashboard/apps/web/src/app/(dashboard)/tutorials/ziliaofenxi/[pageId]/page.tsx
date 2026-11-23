@@ -1,19 +1,50 @@
 import type { Metadata } from "next";
-import { TutorialReaderPage } from "@/components/tutorial/tutorial-reader-page";
+import { io } from "next/cache";
+import { notFound, redirect } from "next/navigation";
+import { IrTeachContent } from "@/components/tutorial/workbench/ir-teach-renderer";
+import { LessonWorkbench } from "@/components/tutorial/workbench/lesson-workbench";
+import { getCourseManifestIR, getLessonIR } from "@/lib/tutorial-ir";
+import { loadLessonWorkbenchData } from "@/lib/queries/tutorial-workbench";
 
-export const metadata: Metadata = {
-  title: "资料分析（小P）· 教程",
-};
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ pageId: string }>;
+}): Promise<Metadata> {
+  const { pageId } = await params;
+  const lesson = getLessonIR("ziliaofenxi", pageId);
+  const manifest = getCourseManifestIR("ziliaofenxi");
+  if (lesson && manifest) {
+    return { title: `${lesson.title} · ${manifest.title}` };
+  }
+  return { title: "资料分析（小P）· 教程" };
+}
 
-// 动态 pageId 无法在构建期得知；允许该段阻塞在服务端渲染。
 export const instant = false;
 
-/** 资料分析旧路由：URL / 书签 / 进度 key 全部保持不变（T10.1） */
+/** 资料分析旧路由 URL 保持兼容，内容全面切至行测 2.0 双模工作台 */
 export default async function ZiliaofenxiTutorialPage({
   params,
 }: {
   params: Promise<{ pageId: string }>;
 }) {
+  await io();
   const { pageId } = await params;
-  return <TutorialReaderPage tutorialKey="ziliaofenxi" pageId={pageId} />;
+  if (pageId === "drills") {
+    redirect("/tutorials/practice?mode=recognize&course=ziliaofenxi");
+  }
+  const data = loadLessonWorkbenchData("ziliaofenxi", pageId);
+  if (!data) notFound();
+  return (
+    <LessonWorkbench
+      manifest={data.manifest}
+      lesson={data.lesson}
+      prevLesson={data.prevLesson}
+      nextLesson={data.nextLesson}
+      initialSnapshot={data.snapshot}
+      lessonDiagnostics={data.lessonDiagnostics}
+      courseDiagnostic={data.courseDiagnostic}
+      teachSlot={<IrTeachContent lesson={data.lesson} />}
+    />
+  );
 }

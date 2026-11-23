@@ -867,7 +867,7 @@ export const webGroup: CheckGroup = {
           blueprint: path.join(SRC_DIR, "components/blueprint-form.tsx"),
           tutorial: path.join(
             SRC_DIR,
-            "components/tutorial/tutorial-home.tsx",
+            "components/tutorial/workbench/workbench-home.tsx",
           ),
           session: path.join(
             SRC_DIR,

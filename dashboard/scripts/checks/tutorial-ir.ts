@@ -1,0 +1,512 @@
+import { existsSync, readFileSync } from "node:fs";
+import path from "node:path";
+import {
+  DASHBOARD_ROOT,
+  getTutorialDefinition,
+  resolveKeypointTutorialLink,
+  tutorialContentDir,
+  verifyTutorial,
+} from "@kg/tutorial";
+import {
+  listXingceCourseKeys,
+  loadCourseManifestIR,
+  loadLessonIR,
+} from "@kg/tutorial/ir";
+import { richTextToPlain } from "@kg/tutorial/interactive-blocks";
+import type { TeachBlockTypeIR } from "@kg/tutorial/ir-types";
+import { getTutorialCheatsheet } from "../../apps/web/src/lib/tutorial-cheatsheet.ts";
+import { openReadOnlyDb, type CheckGroup } from "./types.ts";
+
+const ALLOWED_TEACH_TYPES = new Set<TeachBlockTypeIR>([
+  "heading",
+  "prose",
+  "callout",
+  "formula",
+  "table",
+  "compare",
+  "diagram",
+  "media",
+  "interactive-drill",
+]);
+
+const PLACEHOLDER_RE = /来源待考|待复核|待对原稿复核|TODO|TBD|暂缺|example-reveal|block\s*id/iu;
+const LEAK_ID_RE = /\b(?:qq\d+|q\d{2,3})\b/iu;
+
+const SKIP_TEXT_KEYS = new Set([
+  "id",
+  "type",
+  "src",
+  "style",
+  "tone",
+  "variant",
+  "key",
+  "href",
+  "targetBlockId",
+  "targetPageId",
+  "markerId",
+  "markerTone",
+  "diagramKind",
+  "drillKind",
+  "ratio",
+  "mediaType",
+  "maxWidth",
+]);
+
+function extractVisibleText(value: unknown, out: string[] = [], key?: string): string {
+  if (key && SKIP_TEXT_KEYS.has(key)) return out.join(" ");
+  if (typeof value === "string") {
+    out.push(value);
+  } else if (Array.isArray(value)) {
+    for (const item of value) extractVisibleText(item, out, key);
+  } else if (typeof value === "object" && value !== null) {
+    for (const [k, v] of Object.entries(value)) extractVisibleText(v, out, k);
+  }
+  return out.join(" ");
+}
+
+function loadAllLessons() {
+  const keys = listXingceCourseKeys();
+  return keys.map((key) => {
+    const manifest = loadCourseManifestIR(key, DASHBOARD_ROOT);
+    const lessons = (manifest?.lessons ?? [])
+      .map((item) => loadLessonIR(key, item.lessonId, DASHBOARD_ROOT))
+      .filter((l): l is NonNullable<typeof l> => l !== null);
+    return { key, manifest, lessons };
+  });
+}
+
+export const irGroup: CheckGroup = {
+  prefix: "IR",
+  label: "Tutorial 2.0 Lesson IR 清洗与结构收敛",
+  checks: [
+    {
+      id: "IR-01",
+      name: "全部 7 门行测课 IR 产物落盘完整可读",
+      run: async () => {
+        const keys = listXingceCourseKeys();
+        if (keys.length !== 7) {
+          return {
+            ok: false,
+            detail: `行测课程数=${keys.length}，期望 7（${keys.join(", ")}）`,
+          };
+        }
+        const problems: string[] = [];
+        let totalLessons = 0;
+        let totalQuestions = 0;
+        for (const key of keys) {
+          const manifestFile = path.join(
+            DASHBOARD_ROOT,
+            "content",
+            ".ir",
+            key,
+            "manifest.json",
+          );
+          if (!existsSync(manifestFile)) {
+            problems.push(`${key}: 缺少 .ir/${key}/manifest.json`);
+            continue;
+          }
+          const manifest = JSON.parse(readFileSync(manifestFile, "utf8")) as {
+            lessons: Array<{ lessonId: string }>;
+            totals: { practiceQuestions: number };
+          };
+          for (const entry of manifest.lessons) {
+            const lessonFile = path.join(
+              DASHBOARD_ROOT,
+              "content",
+              ".ir",
+              key,
+              "lessons",
+              `${entry.lessonId}.json`,
+            );
+            if (!existsSync(lessonFile)) {
+              problems.push(`${key}: 缺少 lesson ${entry.lessonId}.json`);
+            }
+          }
+          totalLessons += manifest.lessons.length;
+          totalQuestions += manifest.totals.practiceQuestions;
+        }
+        return {
+          ok: problems.length === 0,
+          detail:
+            problems.length === 0
+              ? `7 门行测课落盘 ${totalLessons} 节 / ${totalQuestions} 题`
+              : problems.slice(0, 5).join("；"),
+          ...(problems.length > 0 ? { repro: "npm run tutorial:ir" } : {}),
+        };
+      },
+    },
+    {
+      id: "IR-02",
+      name: "teachBlocks 严格收敛为 9 种正交行测原语（0 申论/0 原稿/0 冗余块）",
+      run: async () => {
+        const courses = loadAllLessons();
+        const invalid: string[] = [];
+        let totalTeach = 0;
+        for (const { key, lessons } of courses) {
+          for (const lesson of lessons) {
+            for (const block of lesson.teachBlocks) {
+              totalTeach += 1;
+              if (!ALLOWED_TEACH_TYPES.has(block.type)) {
+                invalid.push(`${key}/${lesson.lessonId}#${block.id}:${block.type}`);
+              }
+            }
+          }
+        }
+        return {
+          ok: invalid.length === 0,
+          detail:
+            invalid.length === 0
+              ? `${totalTeach} 个教学块全部属于 9 种行测 IR 原语`
+              : invalid.slice(0, 6).join("；"),
+        };
+      },
+    },
+    {
+      id: "IR-03",
+      name: "IR 文本 0 qq01/q120 编号泄漏、0 来源待考、0 待复核占位",
+      run: async () => {
+        const courses = loadAllLessons();
+        const problems: string[] = [];
+        for (const { key, lessons } of courses) {
+          for (const lesson of lessons) {
+            for (const block of lesson.teachBlocks) {
+              const text = extractVisibleText(block);
+              if (LEAK_ID_RE.test(text)) {
+                problems.push(`${key}/${lesson.lessonId}#${block.id}: 含内部编号泄漏`);
+              }
+              if (PLACEHOLDER_RE.test(text)) {
+                problems.push(`${key}/${lesson.lessonId}#${block.id}: 含占位词`);
+              }
+            }
+            for (const q of lesson.practiceQuestions) {
+              if (PLACEHOLDER_RE.test(q.sourceLabel)) {
+                problems.push(`${key}/${lesson.lessonId}#${q.id}: sourceLabel=${q.sourceLabel}`);
+              }
+              for (const opt of q.options) {
+                const note = opt.note !== undefined ? richTextToPlain(opt.note) : "";
+                if (PLACEHOLDER_RE.test(note)) {
+                  problems.push(`${key}/${lesson.lessonId}#${q.id}.${opt.key}: 选项诊断含占位词`);
+                }
+              }
+            }
+          }
+        }
+        return {
+          ok: problems.length === 0,
+          detail:
+            problems.length === 0
+              ? "全部 7 门课 0 编号泄漏、0 待考、0 待复核占位"
+              : problems.slice(0, 6).join("；"),
+        };
+      },
+    },
+    {
+      id: "IR-04",
+      name: "清理全部 231 处单源 source-compare 与全部 198 处 step-drill",
+      run: async () => {
+        const courses = loadAllLessons();
+        let removedSc = 0;
+        let removedSd = 0;
+        for (const { manifest } of courses) {
+          if (!manifest) continue;
+          removedSc += manifest.totals.removedSourceCompare;
+          removedSd += manifest.totals.removedStepDrill;
+        }
+        const ok = removedSc === 231 && removedSd === 198;
+        return {
+          ok,
+          detail: `removedSourceCompare=${removedSc}（期望 231），removedStepDrill=${removedSd}（期望 198）`,
+        };
+      },
+    },
+    {
+      id: "IR-05",
+      name: "精准移除言语 24 处剧透式 argument-structure，保留论证 12 处独立拆解",
+      run: async () => {
+        const yanyu = loadCourseManifestIR("yanyu", DASHBOARD_ROOT);
+        const lunzheng = loadCourseManifestIR("lunzheng", DASHBOARD_ROOT);
+        if (!yanyu || !lunzheng) {
+          return { ok: false, detail: "缺少 yanyu 或 lunzheng IR" };
+        }
+        const yRemoved = yanyu.totals.removedDuplicateArgStructure;
+        const lLessons = yanyu.lessons.length;
+        const lzLessons = lunzheng.lessons
+          .map((l) => loadLessonIR("lunzheng", l.lessonId, DASHBOARD_ROOT))
+          .filter((l): l is NonNullable<typeof l> => l !== null);
+        const lzKept = lzLessons
+          .flatMap((l) => l.teachBlocks)
+          .filter(
+            (b) => b.type === "interactive-drill" && b.drillKind === "argument-structure",
+          ).length;
+
+        const ok = yRemoved === 24 && lunzheng.totals.removedDuplicateArgStructure === 0 && lzKept === 12;
+        return {
+          ok,
+          detail: `yanyu 删重合=${yRemoved}（${lLessons} 节），lunzheng 保留独立拆解=${lzKept}`,
+        };
+      },
+    },
+    {
+      id: "IR-06",
+      name: "资料分析 calc-input 去重 62 题，保留 19 道独立估算题并入统一题池",
+      run: async () => {
+        const zlx = loadCourseManifestIR("ziliaofenxi", DASHBOARD_ROOT);
+        if (!zlx) return { ok: false, detail: "缺少 ziliaofenxi IR" };
+        const ok =
+          zlx.totals.removedDuplicateCalcInput === 62 &&
+          zlx.totals.convertedCalcInput === 19;
+        return {
+          ok,
+          detail: `去重=${zlx.totals.removedDuplicateCalcInput}，新数转入题池=${zlx.totals.convertedCalcInput}`,
+        };
+      },
+    },
+    {
+      id: "IR-07",
+      name: "原稿 pdf-page 全量抽离至 lesson.sourcePages[]",
+      run: async () => {
+        const counts = {
+          yanyu: loadCourseManifestIR("yanyu", DASHBOARD_ROOT)?.totals.sourcePages ?? -1,
+          xingshi: loadCourseManifestIR("xingshi", DASHBOARD_ROOT)?.totals.sourcePages ?? -1,
+          lunzheng: loadCourseManifestIR("lunzheng", DASHBOARD_ROOT)?.totals.sourcePages ?? -1,
+          shuliang: loadCourseManifestIR("shuliang", DASHBOARD_ROOT)?.totals.sourcePages ?? -1,
+        };
+        const ok =
+          counts.yanyu === 70 &&
+          counts.xingshi === 80 &&
+          counts.lunzheng === 200 &&
+          counts.shuliang === 144;
+        return {
+          ok,
+          detail: `sourcePages: yanyu=${counts.yanyu}, xingshi=${counts.xingshi}, lunzheng=${counts.lunzheng}, shuliang=${counts.shuliang}`,
+        };
+      },
+    },
+    {
+      id: "IR-08",
+      name: "图形推理恢复 644/644 选项逐项诊断，且 noteTone 与答案极性 100% 一致",
+      run: async () => {
+        const manifest = loadCourseManifestIR("tuxing", DASHBOARD_ROOT);
+        if (!manifest) return { ok: false, detail: "缺少 tuxing IR" };
+        const lessons = manifest.lessons
+          .map((item) => loadLessonIR("tuxing", item.lessonId, DASHBOARD_ROOT))
+          .filter((l): l is NonNullable<typeof l> => l !== null);
+
+        let totalOpts = 0;
+        let notedOpts = 0;
+        const mismatch: string[] = [];
+
+        for (const lesson of lessons) {
+          for (const q of lesson.practiceQuestions) {
+            for (const opt of q.options) {
+              totalOpts += 1;
+              const note = opt.note !== undefined ? richTextToPlain(opt.note) : "";
+              if (note.length > 0) notedOpts += 1;
+              const expectedTone = opt.key === q.answer ? "positive" : "negative";
+              if (opt.noteTone !== expectedTone) {
+                mismatch.push(`${q.id}.${opt.key}:${String(opt.noteTone)}!=${expectedTone}`);
+              }
+            }
+          }
+        }
+
+        const ok =
+          manifest.totals.restoredOptionNotes === 644 &&
+          notedOpts === 644 &&
+          totalOpts === 644 &&
+          mismatch.length === 0;
+        return {
+          ok,
+          detail:
+            mismatch.length === 0
+              ? `恢复选项诊断 ${notedOpts}/${totalOpts}，极性 100% 一致（含 q10/q12 纠偏）`
+              : mismatch.join("；"),
+        };
+      },
+    },
+    {
+      id: "IR-09",
+      name: "全部 >8 题长页均已拆分为 <=8 题/组（含全部 17 个 >=10 题作业页）",
+      run: async () => {
+        const courses = loadAllLessons();
+        let splitPages = 0;
+        const oversize: string[] = [];
+        for (const { key, lessons } of courses) {
+          for (const lesson of lessons) {
+            if (lesson.practiceGroups.length > 1) splitPages += 1;
+            for (const group of lesson.practiceGroups) {
+              if (group.questionIds.length > 8) {
+                oversize.push(`${key}/${lesson.lessonId}#${group.id}=${group.questionIds.length}`);
+              }
+            }
+          }
+        }
+        return {
+          ok: splitPages >= 17 && oversize.length === 0,
+          detail:
+            oversize.length === 0
+              ? `共拆分 ${splitPages} 个长页，所有分组均 <=8 题`
+              : oversize.join("；"),
+        };
+      },
+    },
+    {
+      id: "IR-10",
+      name: "形式与论证全部 5 选项 / 管综 GMAT 题标记 sourceTier='gmat-ext'",
+      run: async () => {
+        const xingshi = loadCourseManifestIR("xingshi", DASHBOARD_ROOT);
+        const lunzheng = loadCourseManifestIR("lunzheng", DASHBOARD_ROOT);
+        if (!xingshi || !lunzheng) {
+          return { ok: false, detail: "缺少 xingshi 或 lunzheng IR" };
+        }
+        const ok =
+          xingshi.totals.gmatExtQuestions === 24 &&
+          xingshi.totals.fiveOptionQuestions === 24 &&
+          lunzheng.totals.gmatExtQuestions === 55 &&
+          lunzheng.totals.fiveOptionQuestions === 52;
+        return {
+          ok,
+          detail: `xingshi gmatExt=${xingshi.totals.gmatExtQuestions}(5选${xingshi.totals.fiveOptionQuestions}), lunzheng gmatExt=${lunzheng.totals.gmatExtQuestions}(5选${lunzheng.totals.fiveOptionQuestions})`,
+        };
+      },
+    },
+  ],
+};
+
+export const dingyiGroup: CheckGroup = {
+  prefix: "DY",
+  label: "判断推理 · 定义判断突破微课（dingyi）",
+  checks: [
+    {
+      id: "DY-01",
+      name: "content/dingyi 6 讲结构完整并通过通用校验",
+      run: async () => {
+        const def = getTutorialDefinition("dingyi");
+        if (!def) return { ok: false, detail: "registry 未注册 dingyi" };
+        const dir = tutorialContentDir(def);
+        const result = verifyTutorial({ contentDir: dir });
+        return {
+          ok: result.ok && result.counts.pages === 6 && result.counts.questions === 26,
+          detail: result.ok
+            ? `${result.counts.pages} 讲 / ${result.counts.questions} 题，通用校验全过`
+            : result.checks.filter((c) => !c.ok).map((c) => c.detail).join("；"),
+          ...(!result.ok ? { repro: "npm run tutorial:build:dingyi" } : {}),
+        };
+      },
+    },
+    {
+      id: "DY-02",
+      name: "覆盖粉笔江苏 A「定义判断」全部 9 个叶子考点与 3 父节点（真实入库校验）",
+      run: async () => {
+        const def = getTutorialDefinition("dingyi");
+        if (!def) return { ok: false, detail: "registry 未注册 dingyi" };
+        const paths = [...new Set(Object.values(def.keypoints).flat())];
+        if (paths.length !== 12) {
+          return { ok: false, detail: `dingyi 映射路径 ${paths.length} 条，期望 12` };
+        }
+        const opened = await openReadOnlyDb();
+        if (!opened.db) {
+          return {
+            ok: true,
+            skipped: true,
+            detail: `skip: 只读库不可用（${opened.error ?? "unknown"}）`,
+          };
+        }
+        try {
+          const allCatalog = opened.db
+            .prepare(
+              `SELECT path FROM keypoint_catalog WHERE path LIKE '判断推理 > 定义判断%'`,
+            )
+            .all() as Array<{ path: string }>;
+          const catalogSet = new Set(allCatalog.map((r) => r.path));
+          const missing = [...catalogSet].filter((p) => !paths.includes(p));
+          const phantom = paths.filter((p) => !catalogSet.has(p));
+          return {
+            ok: missing.length === 0 && phantom.length === 0,
+            detail:
+              missing.length === 0 && phantom.length === 0
+                ? `12/12 节点精确覆盖真实 keypoint_catalog（含 9 个叶子）`
+                : `缺失=${missing.join(",")}; 虚构=${phantom.join(",")}`,
+          };
+        } finally {
+          opened.db.close();
+        }
+      },
+    },
+    {
+      id: "DY-03",
+      name: "26 题全部诚实标为讲义精编、4 选项、104/104 逐项诊断与极性一致",
+      run: async () => {
+        const manifest = loadCourseManifestIR("dingyi", DASHBOARD_ROOT);
+        if (!manifest) return { ok: false, detail: "缺少 dingyi IR" };
+        let opts = 0;
+        let noted = 0;
+        const bad: string[] = [];
+        for (const item of manifest.lessons) {
+          const lesson = loadLessonIR("dingyi", item.lessonId, DASHBOARD_ROOT);
+          if (!lesson) continue;
+          for (const q of lesson.practiceQuestions) {
+            if (q.isRealQuestion) bad.push(`${q.id}: isRealQuestion 应为 false`);
+            if (q.options.length !== 4) bad.push(`${q.id}: 选项数 ${q.options.length}`);
+            for (const o of q.options) {
+              opts += 1;
+              const txt = o.note !== undefined ? richTextToPlain(o.note) : "";
+              if (txt.length > 0) noted += 1;
+              const exp = o.key === q.answer ? "positive" : "negative";
+              if (o.noteTone !== exp) bad.push(`${q.id}.${o.key}: tone mismatch`);
+            }
+          }
+        }
+        return {
+          ok: bad.length === 0 && opts === 104 && noted === 104,
+          detail:
+            bad.length === 0
+              ? `26 题 · ${noted}/${opts} 选项诊断一致`
+              : bad.slice(0, 5).join("；"),
+        };
+      },
+    },
+    {
+      id: "DY-04",
+      name: "keypoint-links 将「判断推理 > 定义判断」全部 9 叶子直连 dingyi",
+      run: async () => {
+        const leafChecks: Array<[string, string]> = [
+          ["判断推理 > 定义判断 > 单定义 > 主客体", "dingyi-c1-p1"],
+          ["判断推理 > 定义判断 > 单定义 > 大前提", "dingyi-c1-p1"],
+          ["判断推理 > 定义判断 > 单定义 > 方式目的", "dingyi-c2-p1"],
+          ["判断推理 > 定义判断 > 单定义 > 原因结果", "dingyi-c2-p1"],
+          ["判断推理 > 定义判断 > 单定义 > 单定义-其他句式", "dingyi-c3-p1"],
+          ["判断推理 > 定义判断 > 单定义 > 拆词", "dingyi-c4-p1"],
+          ["判断推理 > 定义判断 > 单定义 > 故事类", "dingyi-c4-p1"],
+          ["判断推理 > 定义判断 > 多定义 > 常规问法", "dingyi-c5-p1"],
+          ["判断推理 > 定义判断 > 多定义 > 特殊问法", "dingyi-c6-p1"],
+        ];
+        const bad: string[] = [];
+        for (const [kp, pageId] of leafChecks) {
+          const hit = resolveKeypointTutorialLink(kp);
+          if (!hit || hit.courseKey !== "dingyi" || hit.pageId !== pageId) {
+            bad.push(`${kp} -> ${hit?.pageId ?? "null"}`);
+          }
+        }
+        return {
+          ok: bad.length === 0,
+          detail: bad.length === 0 ? "9/9 定义判断叶子精确链接" : bad.join("；"),
+        };
+      },
+    },
+    {
+      id: "DY-05",
+      name: "定义判断速查表（3 节）齐全有效",
+      run: async () => {
+        const sections = getTutorialCheatsheet("dingyi");
+        const nonEmpty = sections.every(
+          (s) => s.rows.length > 0 && s.rows.every((r) => r.left.trim() && r.right.trim()),
+        );
+        return {
+          ok: sections.length === 3 && nonEmpty,
+          detail: `sections=${sections.length}, nonEmpty=${nonEmpty}`,
+        };
+      },
+    },
+  ],
+};

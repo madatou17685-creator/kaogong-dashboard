@@ -1,0 +1,77 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import { existsSync, readFileSync } from "node:fs";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
+import {
+  resolveKeypointTutorialLink,
+  resolveModuleTutorialLink,
+} from "./keypoint-links.ts";
+
+const DASHBOARD_ROOT = path.resolve(
+  path.dirname(fileURLToPath(import.meta.url)),
+  "../../..",
+);
+
+function loadManifestPages(courseKey: string): Set<string> {
+  const file = path.join(DASHBOARD_ROOT, "content", courseKey, "manifest.json");
+  const raw = JSON.parse(readFileSync(file, "utf8")) as { pages: string[] };
+  return new Set(raw.pages);
+}
+
+test("resolveModuleTutorialLink 覆盖全部主要模块且不误标", () => {
+  assert.equal(resolveModuleTutorialLink("资料分析")?.href, "/tutorials/ziliaofenxi");
+  assert.equal(resolveModuleTutorialLink("言语理解与表达")?.href, "/tutorials/yanyu");
+  assert.equal(resolveModuleTutorialLink("数量关系")?.href, "/tutorials/shuliang");
+  assert.equal(resolveModuleTutorialLink("判断推理")?.href, "/tutorials");
+  assert.equal(resolveModuleTutorialLink("申论")?.href, "/shenlun");
+  assert.equal(resolveModuleTutorialLink("常识判断"), null);
+});
+
+test("resolveKeypointTutorialLink 精准落到真实存在的方法页", () => {
+  const cases: Array<[string, string, string]> = [
+    ["资料分析 > 增长率 > 混合增长率", "ziliaofenxi", "ziliaofenxi-c16-p1"],
+    ["言语理解与表达 > 片段阅读 > 中心理解题 > 关联词-转折", "yanyu", "yanyu-c4-p1"],
+    ["判断推理 > 图形推理 > 位置规律 > 位置规律-旋转", "tuxing", "tuxing-c1-p6"],
+    ["判断推理 > 逻辑判断 > 翻译推理", "xingshi", "xingshi-c2-p1"],
+    ["判断推理 > 逻辑判断 > 加强题型 > 搭桥", "lunzheng", "lunzheng-c2-p1"],
+    ["数量关系 > 数学运算 > 工程问题", "shuliang", "shuliang-c4-p3"],
+    ["判断推理 > 定义判断 > 单定义 > 主客体", "dingyi", "dingyi-c1-p1"],
+    ["判断推理 > 定义判断 > 单定义 > 方式目的", "dingyi", "dingyi-c2-p1"],
+    ["判断推理 > 定义判断 > 单定义 > 原因结果", "dingyi", "dingyi-c2-p1"],
+    ["判断推理 > 定义判断 > 单定义 > 单定义-其他句式", "dingyi", "dingyi-c3-p1"],
+    ["判断推理 > 定义判断 > 单定义 > 拆词", "dingyi", "dingyi-c4-p1"],
+    ["判断推理 > 定义判断 > 单定义 > 故事类", "dingyi", "dingyi-c4-p1"],
+    ["判断推理 > 定义判断 > 多定义 > 常规问法", "dingyi", "dingyi-c5-p1"],
+    ["判断推理 > 定义判断 > 多定义 > 特殊问法", "dingyi", "dingyi-c6-p1"],
+  ];
+
+  const cache = new Map<string, Set<string>>();
+  for (const [kpPath, expectedCourse, expectedPage] of cases) {
+    const target = resolveKeypointTutorialLink(kpPath);
+    assert.ok(target, `未能匹配考点: ${kpPath}`);
+    assert.equal(target.courseKey, expectedCourse);
+    assert.equal(target.pageId, expectedPage);
+
+    let pages = cache.get(expectedCourse);
+    if (!pages) {
+      pages = loadManifestPages(expectedCourse);
+      cache.set(expectedCourse, pages);
+    }
+    assert.ok(
+      pages.has(expectedPage),
+      `生成的页面 ${expectedPage} 不存在于 ${expectedCourse}/manifest.json`,
+    );
+    assert.ok(
+      existsSync(
+        path.join(DASHBOARD_ROOT, "content", expectedCourse, "pages", `${expectedPage}.json`),
+      ),
+      `页面 JSON 不存在: ${expectedPage}.json`,
+    );
+  }
+});
+
+test("尚未上线专项教程的分支（类比推理 / 常识）不误导去图形推理", () => {
+  assert.equal(resolveKeypointTutorialLink("判断推理 > 类比推理 > 语义关系"), null);
+  assert.equal(resolveKeypointTutorialLink("常识判断 > 法律"), null);
+});

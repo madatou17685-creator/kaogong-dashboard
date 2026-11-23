@@ -10,6 +10,8 @@ export * from "./xingshi-keypoints.ts";
 export * from "./lunzheng-keypoints.ts";
 export * from "./tuxing-keypoints.ts";
 export * from "./shuliang-keypoints.ts";
+export * from "./dingyi-keypoints.ts";
+export * from "./keypoint-links.ts";
 export * from "./stats.ts";
 export * from "./latex-theme.ts";
 export * from "./verify.ts";

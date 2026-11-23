@@ -33,6 +33,7 @@ import {
 import { loadOverview } from "@/lib/queries/overview-loader";
 import { sheetTypeLabel } from "@/lib/sheet-type";
 import { pickTodayAction } from "@/lib/today-action";
+import { resolveKeypointTutorialLink } from "@kg/tutorial";
 import { cn } from "@/lib/cn";
 
 export const metadata: Metadata = {
@@ -340,68 +341,84 @@ async function OverviewContent() {
             />
           ) : (
             <ol className="divide-y divide-line">
-              {topRoi.map((row) => (
-                <li key={row.keypointId}>
-                  <Link
-                    href="/modules#keypoints"
-                    className="group -mx-2 block rounded-lg px-2 py-4 transition-colors hover:bg-surface-2/40 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+              {topRoi.map((row) => {
+                const tutorial = resolveKeypointTutorialLink(row.path);
+                return (
+                  <li
+                    key={row.keypointId}
+                    className="flex items-start justify-between gap-2 py-4"
                   >
-                    <div className="flex items-start justify-between gap-3">
-                      <div className="flex min-w-0 items-start gap-3">
-                        <span className="mt-0.5 grid size-6 shrink-0 place-items-center rounded-md bg-surface-2 font-mono text-xs num text-muted">
-                          {row.rank}
-                        </span>
-                        <div className="min-w-0">
-                          <p className="truncate text-sm font-medium text-ink transition-colors group-hover:text-accent">
-                            {row.name}
-                            {row.lowSample ? (
-                              <Badge tone="warning" className="ml-2">
-                                样本不足
-                              </Badge>
-                            ) : null}
-                          </p>
-                          <p
-                            className="truncate text-2xs text-subtle"
-                            title={row.path}
-                          >
-                            {row.path}
-                          </p>
+                    <Link
+                      href="/modules#keypoints"
+                      className="group -mx-2 -my-1.5 min-w-0 flex-1 rounded-lg px-2 py-1.5 transition-colors hover:bg-surface-2/40 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+                    >
+                      <div className="flex items-start justify-between gap-3">
+                        <div className="flex min-w-0 items-start gap-3">
+                          <span className="mt-0.5 grid size-6 shrink-0 place-items-center rounded-md bg-surface-2 font-mono text-xs num text-muted">
+                            {row.rank}
+                          </span>
+                          <div className="min-w-0">
+                            <p className="truncate text-sm font-medium text-ink transition-colors group-hover:text-accent">
+                              {row.name}
+                              {row.lowSample ? (
+                                <Badge tone="warning" className="ml-2">
+                                  样本不足
+                                </Badge>
+                              ) : null}
+                            </p>
+                            <p
+                              className="truncate text-2xs text-subtle"
+                              title={row.path}
+                            >
+                              {row.path}
+                            </p>
+                          </div>
                         </div>
+                        <span
+                          className="shrink-0 font-mono text-2xs num text-subtle"
+                          title="优先级指数：排序用，不是提分预测"
+                        >
+                          {formatIndex(row.roi)}
+                        </span>
                       </div>
-                      <span
-                        className="shrink-0 font-mono text-2xs num text-subtle"
-                        title="优先级指数：排序用，不是提分预测"
-                      >
-                        {formatIndex(row.roi)}
-                      </span>
-                    </div>
 
-                    <div className="mt-2 flex flex-wrap gap-x-4 gap-y-1 pl-9 text-xs text-muted">
-                      <span>
-                        缺口{" "}
-                        <span className="num text-negative">
-                          {(row.gap * 100).toFixed(1)}pt
+                      <div className="mt-2 flex flex-wrap gap-x-4 gap-y-1 pl-9 text-xs text-muted">
+                        <span>
+                          缺口{" "}
+                          <span className="num text-negative">
+                            {(row.gap * 100).toFixed(1)}pt
+                          </span>
                         </span>
-                      </span>
-                      <span>
-                        n <span className="num text-ink">{row.n}</span>
-                      </span>
-                      <span>
-                        正确率{" "}
-                        <span className="num text-ink">
-                          {formatPercent(row.rawAccuracy, 1)}
+                        <span>
+                          n <span className="num text-ink">{row.n}</span>
                         </span>
-                      </span>
-                      <span>
-                        目标{" "}
-                        <span className="num text-ink">
-                          {formatPercent(row.target, 0)}
+                        <span>
+                          正确率{" "}
+                          <span className="num text-ink">
+                            {formatPercent(row.rawAccuracy, 1)}
+                          </span>
                         </span>
-                      </span>
-                    </div>
-                  </Link>
-                </li>
-              ))}
+                        <span>
+                          目标{" "}
+                          <span className="num text-ink">
+                            {formatPercent(row.target, 0)}
+                          </span>
+                        </span>
+                      </div>
+                    </Link>
+
+                    {tutorial ? (
+                      <Link
+                        href={tutorial.href}
+                        className="mt-0.5 shrink-0 rounded-[6px] border border-line bg-surface px-2 py-1 text-2xs text-accent transition-colors hover:border-accent/60 hover:bg-surface-2 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+                        title={`打开${tutorial.label}：${tutorial.pageId ?? tutorial.courseTitle}`}
+                      >
+                        学方法 →
+                      </Link>
+                    ) : null}
+                  </li>
+                );
+              })}
             </ol>
           )}
         </section>

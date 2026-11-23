@@ -37,6 +37,18 @@ export function TodayActionPanel({ action }: { action: TodayAction }) {
           <ArrowRight className="size-4" aria-hidden />
         </span>
       </Link>
+
+      {action.kind === "keypoint" && action.tutorialHref ? (
+        <Link
+          href={action.tutorialHref}
+          className="mt-2.5 inline-flex items-center justify-between rounded-[6px] border border-mark/30 bg-surface-2/60 px-3 py-1.5 text-xs text-today-ink transition-colors hover:border-mark hover:bg-surface-2 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-mark"
+        >
+          <span className="truncate">
+            去教程补方法：{action.tutorialLabel ?? "查看相关课时"}
+          </span>
+          <ArrowRight className="ml-2 size-3.5 shrink-0" aria-hidden />
+        </Link>
+      ) : null}
     </section>
   );
 }

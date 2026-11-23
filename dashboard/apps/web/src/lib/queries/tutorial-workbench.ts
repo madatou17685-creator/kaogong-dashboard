@@ -1,0 +1,351 @@
+import "server-only";
+
+import {
+  getAllCourseSummaries,
+  getCourseLearningSnapshot,
+  getDueReviewQueue,
+  getTopRoi,
+  getTutorialContext,
+  type CourseLearningSummary,
+  type DueReviewItem,
+} from "@kg/db";
+import { resolveKeypointTutorialLink } from "@kg/tutorial";
+import { withReader } from "@/lib/db";
+import { withLearningReader } from "@/lib/learning-db";
+import {
+  getAllXingceCourseManifestsIR,
+  getCourseManifestIR,
+  getLessonIR,
+} from "@/lib/tutorial-ir";
+import {
+  COURSE_DIAGNOSTIC_MAP,
+  buildTodayPrescription,
+  emptyCourseSnapshot,
+  emptyCourseSummary,
+  type CourseCardWorkbenchModel,
+  type CourseWorkbenchData,
+  type FenbiDiagnosticMetric,
+  type LessonWorkbenchData,
+  type WeakRecommendation,
+  type WorkbenchHomeData,
+} from "@/lib/queries/tutorial-workbench-core";
+
+function readFenbiHomeFacts(): {
+  hasFenbiDb: boolean;
+  metricsByPath: Record<string, FenbiDiagnosticMetric>;
+  activeWrongByModule: Record<string, number>;
+  weakCandidates: WeakRecommendation[];
+} {
+  const specs = Object.values(COURSE_DIAGNOSTIC_MAP);
+  const paths = [...new Set(specs.map((s) => s.primaryPath))];
+  const modules = [...new Set(specs.map((s) => s.moduleName))];
+
+  try {
+    return withReader((db) => {
+      const ctx = getTutorialContext(db, paths, "资料分析");
+      const metricsByPath: Record<string, FenbiDiagnosticMetric> = {};
+      for (const spec of specs) {
+        const hit = ctx.byPath[spec.primaryPath];
+        if (!hit) continue;
+        metricsByPath[spec.primaryPath] = {
+          path: hit.path,
+          label: spec.pathLabel,
+          n: hit.n,
+          correct: hit.correct,
+          accuracyPct: hit.accuracy,
+          targetPct: hit.target,
+          gapPt: hit.gap,
+        };
+      }
+
+      const activeWrongByModule: Record<string, number> = {};
+      for (const mod of modules) {
+        const row = db
+          .prepare(
+            `SELECT COUNT(*) AS c FROM wrong_questions WHERE cleared_at IS NULL AND module = ?`,
+          )
+          .get(mod) as { c: number } | undefined;
+        activeWrongByModule[mod] = row?.c ?? 0;
+      }
+
+      const topRoi = getTopRoi(db, 20);
+      const seenLessons = new Set<string>();
+      const weakCandidates: WeakRecommendation[] = [];
+      for (const row of topRoi) {
+        if (row.gap <= 0) continue;
+        const target = resolveKeypointTutorialLink(row.path);
+        if (!target || !target.pageId) continue;
+        const dedupeKey = `${target.courseKey}/${target.pageId}`;
+        if (seenLessons.has(dedupeKey)) continue;
+        seenLessons.add(dedupeKey);
+        weakCandidates.push({
+          title: row.name,
+          keypointPath: row.path,
+          gapPt: Number((row.gap * 100).toFixed(1)),
+          n: row.n,
+          accuracyPct:
+            row.rawAccuracy !== null ? Number((row.rawAccuracy * 100).toFixed(1)) : null,
+          courseKey: target.courseKey,
+          courseTitle: target.courseTitle,
+          lessonId: target.pageId,
+          href: target.href,
+        });
+      }
+
+      return {
+        hasFenbiDb: true,
+        metricsByPath,
+        activeWrongByModule,
+        weakCandidates,
+      };
+    });
+  } catch {
+    return {
+      hasFenbiDb: false,
+      metricsByPath: {},
+      activeWrongByModule: {},
+      weakCandidates: [],
+    };
+  }
+}
+
+export function loadTutorialWorkbenchHomeData(): WorkbenchHomeData {
+  const manifests = getAllXingceCourseManifestsIR();
+  const fenbi = readFenbiHomeFacts();
+
+  const { summaries, dueItems } = withLearningReader<{
+    summaries: Record<string, CourseLearningSummary>;
+    dueItems: DueReviewItem[];
+  }>(
+    (db) => ({
+      summaries: getAllCourseSummaries(db),
+      dueItems: getDueReviewQueue(db),
+    }),
+    { summaries: {}, dueItems: [] },
+  );
+
+  const courses: CourseCardWorkbenchModel[] = manifests.map((manifest) => {
+    const spec = COURSE_DIAGNOSTIC_MAP[manifest.courseKey];
+    const diagnostic = spec
+      ? (fenbi.metricsByPath[spec.primaryPath] ?? null)
+      : null;
+    const moduleActiveWrong = spec
+      ? (fenbi.activeWrongByModule[spec.moduleName] ?? null)
+      : null;
+    const learning =
+      summaries[manifest.courseKey] ?? emptyCourseSummary(manifest.courseKey);
+
+    // 推荐起点：优先续学页面，其次弱项推荐页，最后本课第 1 讲
+    const weakMatch = fenbi.weakCandidates.find(
+      (w) => w.courseKey === manifest.courseKey,
+    );
+    const validLast =
+      learning.lastLessonId &&
+      manifest.lessons.some((l) => l.lessonId === learning.lastLessonId)
+        ? learning.lastLessonId
+        : null;
+    const recommendedLessonId =
+      validLast ??
+      weakMatch?.lessonId ??
+      manifest.lessons[0]?.lessonId ??
+      "";
+    const recommendedHref = recommendedLessonId
+      ? `${manifest.basePath}/${recommendedLessonId}`
+      : manifest.basePath;
+
+    return {
+      manifest,
+      diagnostic,
+      moduleActiveWrong,
+      learning,
+      recommendedLessonId,
+      recommendedHref,
+    };
+  });
+
+  // 按报告缺口大小自然排序（缺口最大且最值得先学的在前面；无报告数据时保持注册顺序）
+  const orderedCourses = [...courses].sort((a, b) => {
+    const gapA = a.diagnostic?.gapPt ?? -1;
+    const gapB = b.diagnostic?.gapPt ?? -1;
+    if (gapB !== gapA) return gapB - gapA;
+    return 0;
+  });
+
+  const prescription = buildTodayPrescription({
+    dueItems,
+    weakCandidates: fenbi.weakCandidates,
+    courses: orderedCourses,
+  });
+
+  const totalMasteredLessons = orderedCourses.reduce(
+    (sum, c) => sum + c.learning.masteredLessons,
+    0,
+  );
+  const totalLessons = orderedCourses.reduce(
+    (sum, c) => sum + c.manifest.totals.lessons,
+    0,
+  );
+  const totalQuestions = orderedCourses.reduce(
+    (sum, c) => sum + c.manifest.totals.practiceQuestions,
+    0,
+  );
+
+  return {
+    courses: orderedCourses,
+    prescription,
+    hasFenbiDb: fenbi.hasFenbiDb,
+    totalDueReviews: prescription.dueReviewCount,
+    totalMasteredLessons,
+    totalLessons,
+    totalQuestions,
+  };
+}
+
+export function loadCourseWorkbenchData(
+  courseKey: string,
+): CourseWorkbenchData | null {
+  const manifest = getCourseManifestIR(courseKey);
+  if (!manifest) return null;
+
+  const snapshot = withLearningReader(
+    (db) => getCourseLearningSnapshot(db, courseKey),
+    emptyCourseSnapshot(courseKey),
+  );
+  const dueCount = withLearningReader(
+    (db) => getDueReviewQueue(db, { courseKey }).filter((i) => i.isDue).length,
+    0,
+  );
+
+  const spec = COURSE_DIAGNOSTIC_MAP[courseKey];
+  const allPaths = [
+    ...(spec ? [spec.primaryPath] : []),
+    ...new Set(manifest.lessons.flatMap((l) => l.keypoints)),
+  ];
+
+  let hasFenbiDb = false;
+  let diagnosticOverall: FenbiDiagnosticMetric | null = null;
+  const diagnosticsByPath: Record<string, FenbiDiagnosticMetric> = {};
+
+  if (allPaths.length > 0) {
+    try {
+      withReader((db) => {
+        hasFenbiDb = true;
+        const ctx = getTutorialContext(
+          db,
+          allPaths,
+          spec?.moduleName ?? manifest.moduleName,
+        );
+        for (const [k, row] of Object.entries(ctx.byPath)) {
+          diagnosticsByPath[k] = {
+            path: row.path,
+            label: row.name,
+            n: row.n,
+            correct: row.correct,
+            accuracyPct: row.accuracy,
+            targetPct: row.target,
+            gapPt: row.gap,
+          };
+        }
+        if (spec && diagnosticsByPath[spec.primaryPath]) {
+          diagnosticOverall = {
+            ...diagnosticsByPath[spec.primaryPath]!,
+            label: spec.pathLabel,
+          };
+        }
+      });
+    } catch {
+      hasFenbiDb = false;
+    }
+  }
+
+  return {
+    manifest,
+    snapshot,
+    diagnosticOverall,
+    diagnosticsByPath,
+    dueCount,
+    hasFenbiDb,
+  };
+}
+
+export function loadLessonWorkbenchData(
+  courseKey: string,
+  lessonId: string,
+): LessonWorkbenchData | null {
+  const manifest = getCourseManifestIR(courseKey);
+  const lesson = getLessonIR(courseKey, lessonId);
+  if (!manifest || !lesson) return null;
+
+  const idx = manifest.lessons.findIndex((l) => l.lessonId === lessonId);
+  const prevMeta = idx > 0 ? manifest.lessons[idx - 1] : null;
+  const nextMeta =
+    idx >= 0 && idx < manifest.lessons.length - 1
+      ? manifest.lessons[idx + 1]
+      : null;
+
+  const snapshot = withLearningReader(
+    (db) => getCourseLearningSnapshot(db, courseKey),
+    emptyCourseSnapshot(courseKey),
+  );
+
+  const spec = COURSE_DIAGNOSTIC_MAP[courseKey];
+  const queryPaths = [
+    ...(spec ? [spec.primaryPath] : []),
+    ...lesson.keypoints,
+  ];
+  const lessonDiagnostics: FenbiDiagnosticMetric[] = [];
+  let courseDiagnostic: FenbiDiagnosticMetric | null = null;
+
+  if (queryPaths.length > 0) {
+    try {
+      withReader((db) => {
+        const ctx = getTutorialContext(
+          db,
+          queryPaths,
+          spec?.moduleName ?? manifest.moduleName,
+        );
+        if (spec && ctx.byPath[spec.primaryPath]) {
+          const d = ctx.byPath[spec.primaryPath]!;
+          courseDiagnostic = {
+            path: d.path,
+            label: spec.pathLabel,
+            n: d.n,
+            correct: d.correct,
+            accuracyPct: d.accuracy,
+            targetPct: d.target,
+            gapPt: d.gap,
+          };
+        }
+        for (const kp of lesson.keypoints) {
+          const hit = ctx.byPath[kp];
+          if (!hit) continue;
+          lessonDiagnostics.push({
+            path: hit.path,
+            label: hit.name,
+            n: hit.n,
+            correct: hit.correct,
+            accuracyPct: hit.accuracy,
+            targetPct: hit.target,
+            gapPt: hit.gap,
+          });
+        }
+      });
+    } catch {
+      // fenbi.db 不可用时不影响学习工作台打开
+    }
+  }
+
+  return {
+    manifest,
+    lesson,
+    prevLesson: prevMeta
+      ? { lessonId: prevMeta.lessonId, title: prevMeta.title }
+      : null,
+    nextLesson: nextMeta
+      ? { lessonId: nextMeta.lessonId, title: nextMeta.title }
+      : null,
+    snapshot,
+    lessonDiagnostics,
+    courseDiagnostic,
+  };
+}

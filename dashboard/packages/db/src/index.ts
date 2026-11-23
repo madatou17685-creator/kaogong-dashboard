@@ -24,3 +24,6 @@ export * from "./queries/keypoints.ts";
 export * from "./queries/module-keypoints.ts";
 export * from "./queries/blueprint-edit.ts";
 export * from "./queries/tutorial-context.ts";
+export * from "./learning-schema.ts";
+export * from "./learning-db.ts";
+export * from "./learning-repo.ts";

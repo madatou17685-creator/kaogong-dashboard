@@ -1,0 +1,200 @@
+import assert from "node:assert/strict";
+import test from "node:test";
+import { loadAllXingceCourseManifestsIR, loadLessonIR } from "@kg/tutorial/ir";
+import { DASHBOARD_ROOT } from "@kg/tutorial";
+import {
+  COURSE_RECOGNITION_CATEGORIES,
+  buildRecognitionOptionsForCandidate,
+  resolveRecognitionCategory,
+  selectPracticeQueue,
+  type PracticeCandidate,
+} from "./practice-engine.ts";
+
+test("practice-engine: 全 7 门行测课互斥识别分类覆盖完整且无作业/重复陷阱", () => {
+  const manifests = loadAllXingceCourseManifestsIR(DASHBOARD_ROOT);
+  assert.equal(manifests.length, 7);
+
+  for (const manifest of manifests) {
+    const categories = COURSE_RECOGNITION_CATEGORIES[manifest.courseKey] ?? [];
+    assert.ok(
+      categories.length >= 6 && categories.length <= 10,
+      `${manifest.courseKey} 识别分类数 ${categories.length} 应在 6–10 之间`,
+    );
+    const labels = new Set(categories.map((c) => c.label));
+    assert.equal(labels.size, categories.length, `${manifest.courseKey} 分类名称存在重复`);
+
+    const matchedCategories = new Set<string>();
+    for (const lessonMeta of manifest.lessons) {
+      const lesson = loadLessonIR(manifest.courseKey, lessonMeta.lessonId, DASHBOARD_ROOT);
+      assert.ok(lesson, `缺少 IR 课节 ${manifest.courseKey}/${lessonMeta.lessonId}`);
+      if (lesson.practiceQuestions.length === 0) continue;
+
+      const resolved = resolveRecognitionCategory({
+        courseKey: manifest.courseKey,
+        lessonId: lesson.lessonId,
+        chapterTitle: lesson.chapterTitle,
+      });
+      assert.ok(
+        categories.some((c) => c.key === resolved.key),
+        `${manifest.courseKey}/${lesson.lessonId} 映射到了未知分类 ${resolved.key}`,
+      );
+      matchedCategories.add(resolved.key);
+    }
+
+    assert.ok(
+      matchedCategories.size >= 6,
+      `${manifest.courseKey} 有题课节至少命中 6 个互斥识别分类（实际 ${matchedCategories.size}）`,
+    );
+  }
+});
+
+function makeStubCandidate(overrides: {
+  id: string;
+  courseKey: string;
+  lessonId: string;
+  chapterTitle?: string | null;
+  isFiveOption?: boolean;
+  maxGapPt?: number;
+  isDue?: boolean;
+  dueAt?: number | null;
+  errorTags?: string[];
+  latestAttemptCorrect?: boolean | null;
+}): PracticeCandidate {
+  return {
+    question: {
+      id: overrides.id,
+      courseKey: overrides.courseKey,
+      lessonId: overrides.lessonId,
+      kind: "choice",
+      methodHintTitle: "提示标题",
+      sourceLabel: "2024 江苏真题",
+      sourceTier: "real-exam",
+      isRealQuestion: true,
+      isFiveOption: overrides.isFiveOption ?? false,
+      sourcePageNumbers: [],
+      keypoints: [],
+      stem: `题干 ${overrides.id}`,
+      options: [
+        { key: "A", text: "A" },
+        { key: "B", text: "B" },
+        { key: "C", text: "C" },
+        { key: "D", text: "D" },
+      ],
+      answer: "A",
+      analysis: [],
+    },
+    lessonTitle: `课节 ${overrides.lessonId}`,
+    chapterTitle: overrides.chapterTitle ?? "第一讲 · 方程思维",
+    maxGapPt: overrides.maxGapPt ?? 0,
+    triggerSignals: ["信号词"],
+    progress:
+      overrides.dueAt !== undefined ||
+      overrides.errorTags !== undefined ||
+      overrides.latestAttemptCorrect !== undefined
+        ? {
+            courseKey: overrides.courseKey,
+            questionId: overrides.id,
+            lessonId: overrides.lessonId,
+            dueAt: overrides.dueAt ?? null,
+            isDue: overrides.isDue ?? false,
+            streak: 0,
+            favorite: false,
+            errorTags: overrides.errorTags ?? [],
+            attemptCount: 1,
+            firstAttemptCorrect: false,
+            latestAttemptCorrect: overrides.latestAttemptCorrect ?? false,
+            latestAttemptAt: 1000,
+          }
+        : null,
+  };
+}
+
+test("practice-engine: recognize 模式生成 4 选 1 互斥选项，其他模式遵循过滤与排序", () => {
+  const candidates: PracticeCandidate[] = [
+    makeStubCandidate({
+      id: "q1",
+      courseKey: "dingyi",
+      lessonId: "dingyi-c1-p1",
+      dueAt: 500,
+      isDue: true,
+      errorTags: ["审题"],
+      maxGapPt: 18,
+    }),
+    makeStubCandidate({
+      id: "q2",
+      courseKey: "xingshi",
+      lessonId: "xingshi-c2-p1",
+      chapterTitle: "第 2 章 · 代入事实真进行推理",
+      isFiveOption: true,
+      dueAt: 800,
+      isDue: false,
+      maxGapPt: 5,
+    }),
+    makeStubCandidate({
+      id: "q3",
+      courseKey: "shuliang",
+      lessonId: "shuliang-c2-p1",
+      chapterTitle: "第二讲 · 和差倍比",
+      maxGapPt: 25,
+    }),
+  ];
+
+  // 1) due 模式默认只返回到期题
+  const dueOnly = selectPracticeQueue(candidates, {
+    mode: "due",
+    courseKey: "all",
+    chapterTitle: null,
+    errorTag: null,
+    onlyFourOption: false,
+    includeScheduled: false,
+    favoritesOnly: false,
+    size: 10,
+    seed: 42,
+  });
+  assert.deepEqual(
+    dueOnly.map((q) => q.question.id),
+    ["q1"],
+  );
+
+  // 2) onlyFourOption 过滤掉 5 选项拓展题
+  const timedFourOnly = selectPracticeQueue(candidates, {
+    mode: "timed",
+    courseKey: "all",
+    chapterTitle: null,
+    errorTag: null,
+    onlyFourOption: true,
+    includeScheduled: false,
+    favoritesOnly: false,
+    size: 10,
+    seed: 42,
+  });
+  assert.equal(timedFourOnly.some((q) => q.question.id === "q2"), false);
+
+  // 3) error-tag 按错因标签精确过滤
+  const byTag = selectPracticeQueue(candidates, {
+    mode: "error-tag",
+    courseKey: "all",
+    chapterTitle: null,
+    errorTag: "审题",
+    onlyFourOption: false,
+    includeScheduled: false,
+    favoritesOnly: false,
+    size: 10,
+    seed: 42,
+  });
+  assert.deepEqual(
+    byTag.map((q) => q.question.id),
+    ["q1"],
+  );
+
+  // 4) recognize 为 dingyi-c1-p1 生成 4 个不重复选项，且正确答案准确包含在内
+  const recog = buildRecognitionOptionsForCandidate(candidates[0]!, () => 0.37);
+  assert.equal(recog.options.length, 4);
+  assert.equal(
+    new Set(recog.options.map((o) => o.categoryKey)).size,
+    4,
+  );
+  assert.ok(
+    recog.options.some((o) => o.categoryKey === recog.correctCategoryKey),
+  );
+});

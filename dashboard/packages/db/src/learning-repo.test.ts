@@ -1,0 +1,375 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import { mkdtempSync, rmSync } from "node:fs";
+import { tmpdir } from "node:os";
+import path from "node:path";
+import { openLearningReadonly, openLearningWriter } from "./learning-db.ts";
+import {
+  exportAllLearningData,
+  getAllCourseSummaries,
+  getCourseLearningSnapshot,
+  getDueReviewQueue,
+  getNotebookSnapshot,
+  getPracticeLedgerSnapshot,
+  importLegacyLocalStorage,
+  listMigratedStorageKeys,
+  recordDrillRun,
+  recordLessonVisit,
+  recordQuestionAttempt,
+  redoQuestions,
+  saveQuestionDraft,
+  saveUserAnnotation,
+  saveUserNote,
+  setLessonStatus,
+  setQuestionErrorTags,
+  toggleLessonBookmark,
+  toggleQuestionFavorite,
+} from "./learning-repo.ts";
+
+function withTempDb(fn: (dbFile: string) => void): void {
+  const dir = mkdtempSync(path.join(tmpdir(), "kg-learning-test-"));
+  const file = path.join(dir, "learning.db");
+  try {
+    fn(file);
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
+}
+
+test("learning-db: readonly 在库不存在时返回 null，写入后可读", () => {
+  withTempDb((file) => {
+    assert.equal(openLearningReadonly(file), null);
+    const writer = openLearningWriter(file);
+    recordLessonVisit(writer, {
+      courseKey: "ziliaofenxi",
+      lessonId: "ziliaofenxi-c7-p1",
+      at: 1_700_000_000_000,
+    });
+    writer.close();
+
+    const reader = openLearningReadonly(file);
+    assert.ok(reader);
+    const snap = getCourseLearningSnapshot(reader, "ziliaofenxi");
+    assert.equal(snap.lastLessonId, "ziliaofenxi-c7-p1");
+    assert.equal(snap.lastVisitedAt, 1_700_000_000_000);
+    reader.close();
+  });
+});
+
+test("learning-repo: 作答、错题立即到期、连对 3/7/14 天调度与重做保留历史", () => {
+  withTempDb((file) => {
+    const db = openLearningWriter(file);
+    const t0 = 1_700_000_000_000;
+    const DAY = 24 * 60 * 60 * 1000;
+
+    saveQuestionDraft(db, {
+      courseKey: "yanyu",
+      questionId: "yanyu-c1-p1-q01",
+      lessonId: "yanyu-c1-p1",
+      choice: "A",
+      excludedKeys: ["B"],
+      at: t0,
+    });
+
+    const r1 = recordQuestionAttempt(db, {
+      courseKey: "yanyu",
+      questionId: "yanyu-c1-p1-q01",
+      lessonId: "yanyu-c1-p1",
+      choice: "A",
+      correct: false,
+      durationMs: 25_000,
+      at: t0 + 1000,
+    });
+    assert.equal(r1.streak, 0);
+    assert.equal(r1.dueAt, t0 + 1000);
+
+    // 错题立即进待复习队列
+    const due1 = getDueReviewQueue(db, { now: t0 + 2000 });
+    assert.equal(due1.length, 1);
+    assert.equal(due1[0]?.isDue, true);
+
+    // 答对一次 -> +3 天
+    const r2 = recordQuestionAttempt(db, {
+      courseKey: "yanyu",
+      questionId: "yanyu-c1-p1-q01",
+      source: "practice",
+      choice: "D",
+      correct: true,
+      durationMs: 18_000,
+      at: t0 + 5000,
+    });
+    assert.equal(r2.streak, 1);
+    assert.equal(r2.dueAt, t0 + 5000 + 3 * DAY);
+
+    // 连续答对二次 -> +7 天
+    const r3 = recordQuestionAttempt(db, {
+      courseKey: "yanyu",
+      questionId: "yanyu-c1-p1-q01",
+      source: "practice",
+      choice: "D",
+      correct: true,
+      at: t0 + 4 * DAY,
+    });
+    assert.equal(r3.streak, 2);
+    assert.equal(r3.dueAt, t0 + 11 * DAY);
+
+    // 重做清空当前作答，但保留首答正确率、历史尝试与排期
+    redoQuestions(db, {
+      courseKey: "yanyu",
+      questionIds: ["yanyu-c1-p1-q01"],
+    });
+    const snap = getCourseLearningSnapshot(db, "yanyu");
+    const q = snap.questions["yanyu-c1-p1-q01"];
+    assert.equal(q?.currentChoice, null);
+    assert.equal(q?.attemptCount, 3);
+    assert.equal(q?.firstAttemptCorrect, false);
+    assert.equal(q?.latestAttemptCorrect, true);
+
+    db.close();
+  });
+});
+
+test("learning-repo: 课节状态、笔记、收藏、书签、批注与训练记录", () => {
+  withTempDb((file) => {
+    const db = openLearningWriter(file);
+    setLessonStatus(db, {
+      courseKey: "dingyi",
+      lessonId: "dingyi-c1-p1",
+      status: "methods_read",
+      at: 1000,
+    });
+    // 不允许降级回退
+    setLessonStatus(db, {
+      courseKey: "dingyi",
+      lessonId: "dingyi-c1-p1",
+      status: "unstarted",
+      at: 2000,
+    });
+    setLessonStatus(db, {
+      courseKey: "dingyi",
+      lessonId: "dingyi-c1-p1",
+      status: "mastered",
+      at: 3000,
+    });
+    assert.equal(toggleLessonBookmark(db, { courseKey: "dingyi", lessonId: "dingyi-c1-p1" }), true);
+    assert.equal(toggleQuestionFavorite(db, { courseKey: "dingyi", questionId: "dingyi-q1" }), true);
+    assert.deepEqual(
+      setQuestionErrorTags(db, {
+        courseKey: "dingyi",
+        questionId: "dingyi-q1",
+        tags: ["审题", "无效标签", "审题", "计算"],
+      }),
+      ["审题", "计算"],
+    );
+    saveUserNote(db, {
+      courseKey: "dingyi",
+      targetId: "dingyi-q1",
+      lessonId: "dingyi-c1-p1",
+      text: "注意主体与客体对应",
+    });
+    saveUserAnnotation(db, {
+      courseKey: "dingyi",
+      targetId: "dingyi-q1",
+      strokesJson: JSON.stringify([{ points: [[0.1, 0.1], [0.2, 0.2]] }]),
+      aspect: 1.5,
+    });
+    recordDrillRun(db, {
+      id: "run-1",
+      courseKey: "dingyi",
+      kind: "recognize",
+      chapter: null,
+      size: 10,
+      correct: 8,
+      durationMs: 42_000,
+      at: 4000,
+    });
+
+    const summaries = getAllCourseSummaries(db);
+    assert.equal(summaries.dingyi?.masteredLessons, 1);
+    assert.equal(summaries.dingyi?.bookmarksCount, 1);
+    assert.equal(summaries.dingyi?.favoritesCount, 1);
+    assert.equal(summaries.dingyi?.notesCount, 1);
+
+    const exported = exportAllLearningData(db);
+    assert.equal(exported.schemaVersion, 2);
+    db.close();
+  });
+});
+
+test("learning-repo: 旧 localStorage 数据幂等无损迁移", () => {
+  withTempDb((file) => {
+    const db = openLearningWriter(file);
+    const legacyPayload = {
+      schemaVersion: 3,
+      lastPageId: "shuliang-c2-p1",
+      lastVisitedAt: 1_700_000_010_000,
+      pages: {
+        "shuliang-c2-p1": { readAt: 1_700_000_010_000, percent: 100 },
+      },
+      answers: {
+        "shuliang-c2-p1-q01": {
+          choice: "B",
+          correct: true,
+          at: 1_700_000_020_000,
+        },
+      },
+      attempts: {
+        "shuliang-c2-p1-q01": [
+          {
+            choice: "A",
+            correct: false,
+            at: 1_700_000_015_000,
+            attempt: 1,
+            durationMs: 31_000,
+          },
+          {
+            choice: "B",
+            correct: true,
+            at: 1_700_000_020_000,
+            attempt: 2,
+            durationMs: 12_000,
+          },
+        ],
+      },
+      bookmarks: ["shuliang-c2-p1"],
+      favorites: ["shuliang-c2-p1-q01"],
+      notes: {
+        "shuliang-c2-p1-q01": { text: "先找差值", updatedAt: 1_700_000_025_000 },
+      },
+      errorTags: {
+        "shuliang-c2-p1-q01": { tags: ["审题"], updatedAt: 1_700_000_016_000 },
+      },
+    };
+
+    const first = importLegacyLocalStorage(db, [
+      {
+        storageKey: "kg:tutorial:v1:shuliang",
+        rawJson: JSON.stringify(legacyPayload),
+      },
+      {
+        storageKey: "kg:tutorial:v1:shuliang:ui",
+        rawJson: JSON.stringify({ fontScale: 1.1 }),
+      },
+    ]);
+    assert.deepEqual(first.migratedKeys, ["kg:tutorial:v1:shuliang"]);
+    assert.deepEqual(first.skippedKeys, ["kg:tutorial:v1:shuliang:ui"]);
+    assert.ok(first.importedItems >= 4);
+
+    // 重复导入必须幂等跳过
+    const second = importLegacyLocalStorage(db, [
+      {
+        storageKey: "kg:tutorial:v1:shuliang",
+        rawJson: JSON.stringify(legacyPayload),
+      },
+    ]);
+    assert.deepEqual(second.migratedKeys, []);
+    assert.deepEqual(second.skippedKeys, ["kg:tutorial:v1:shuliang"]);
+    assert.deepEqual(listMigratedStorageKeys(db), ["kg:tutorial:v1:shuliang"]);
+
+    const snap = getCourseLearningSnapshot(db, "shuliang");
+    assert.equal(snap.lastLessonId, "shuliang-c2-p1");
+    assert.equal(snap.questions["shuliang-c2-p1-q01"]?.attemptCount, 2);
+    assert.equal(snap.questions["shuliang-c2-p1-q01"]?.firstAttemptCorrect, false);
+    assert.equal(snap.questions["shuliang-c2-p1-q01"]?.latestAttemptCorrect, true);
+    assert.equal(snap.questions["shuliang-c2-p1-q01"]?.streak, 1);
+    assert.equal(snap.notes["shuliang-c2-p1-q01"]?.noteText, "先找差值");
+
+    db.close();
+  });
+});
+
+test("learning-repo: getPracticeLedgerSnapshot 与 getNotebookSnapshot 跨课聚合", () => {
+  withTempDb((file) => {
+    const db = openLearningWriter(file);
+    const t0 = 1_700_000_000_000;
+    const DAY = 24 * 60 * 60 * 1000;
+
+    // 题目 1：做错后立即到期 + 贴错因 + 收藏 + 笔记
+    recordQuestionAttempt(db, {
+      courseKey: "dingyi",
+      questionId: "dingyi-c1-p1-q01",
+      lessonId: "dingyi-c1-p1",
+      choice: "B",
+      correct: false,
+      at: t0,
+    });
+    setQuestionErrorTags(db, {
+      courseKey: "dingyi",
+      questionId: "dingyi-c1-p1-q01",
+      tags: ["审题"],
+      at: t0 + 100,
+    });
+    toggleQuestionFavorite(db, {
+      courseKey: "dingyi",
+      questionId: "dingyi-c1-p1-q01",
+      lessonId: "dingyi-c1-p1",
+    });
+    saveUserNote(db, {
+      courseKey: "dingyi",
+      targetId: "dingyi-c1-p1-q01",
+      lessonId: "dingyi-c1-p1",
+      text: "主客体限定看第一句",
+      at: t0 + 200,
+    });
+
+    // 题目 2：首次答错，重做答对已排期到 +3 天
+    recordQuestionAttempt(db, {
+      courseKey: "shuliang",
+      questionId: "shuliang-c2-p1-q01",
+      lessonId: "shuliang-c2-p1",
+      choice: "C",
+      correct: false,
+      at: t0,
+    });
+    recordQuestionAttempt(db, {
+      courseKey: "shuliang",
+      questionId: "shuliang-c2-p1-q01",
+      lessonId: "shuliang-c2-p1",
+      source: "practice",
+      choice: "A",
+      correct: true,
+      at: t0 + 1000,
+    });
+
+    // 题目 3：一次做对且无错因（不进错题档案）
+    recordQuestionAttempt(db, {
+      courseKey: "yanyu",
+      questionId: "yanyu-c1-p1-q01",
+      lessonId: "yanyu-c1-p1",
+      choice: "D",
+      correct: true,
+      at: t0 + 2000,
+    });
+
+    toggleLessonBookmark(db, { courseKey: "yanyu", lessonId: "yanyu-c1-p1" });
+    recordDrillRun(db, {
+      id: "pr-1",
+      courseKey: "dingyi",
+      kind: "recognize",
+      chapter: null,
+      size: 6,
+      correct: 5,
+      durationMs: 38_000,
+      at: t0 + 3000,
+    });
+
+    const ledger = getPracticeLedgerSnapshot(db, t0 + 5000);
+    assert.equal(ledger.questions.length, 3);
+    assert.equal(ledger.recentRuns.length, 1);
+    assert.equal(ledger.recentRuns[0]?.id, "pr-1");
+
+    const notebook = getNotebookSnapshot(db, t0 + 5000);
+    assert.equal(notebook.wrongQuestions.length, 2);
+    // 到期题应排在已排期题之前
+    assert.equal(notebook.wrongQuestions[0]?.questionId, "dingyi-c1-p1-q01");
+    assert.equal(notebook.wrongQuestions[0]?.isDue, true);
+    assert.equal(notebook.wrongQuestions[1]?.questionId, "shuliang-c2-p1-q01");
+    assert.equal(notebook.wrongQuestions[1]?.isDue, false);
+    assert.ok((notebook.wrongQuestions[1]?.dueAt ?? 0) > t0 + 2 * DAY);
+    assert.equal(notebook.favorites.length, 1);
+    assert.equal(notebook.notes.length, 1);
+    assert.equal(notebook.bookmarks.length, 1);
+
+    db.close();
+  });
+});

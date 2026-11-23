@@ -27,6 +27,10 @@ import {
   SHULIANG_KEYPOINTS,
   resolveShuliangKeypointPaths,
 } from "./shuliang-keypoints.ts";
+import {
+  DINGYI_KEYPOINTS,
+  resolveDingyiKeypointPaths,
+} from "./dingyi-keypoints.ts";
 
 /**
  * dashboard/：本文件位于 packages/tutorial/src/registry.ts → 向上三级。
@@ -135,6 +139,17 @@ export const TUTORIAL_REGISTRY: readonly TutorialDefinition[] = [
     keypoints: SHULIANG_KEYPOINTS,
   },
   {
+    key: "dingyi",
+    contentDirName: "dingyi",
+    title: "定义判断 · 江苏 A 突破",
+    subtitle: "判断推理 · 6 讲 / 单定义 6 要素 & 多定义秒排",
+    moduleName: "判断推理",
+    basePath: "/tutorials/dingyi",
+    sourceLabel:
+      "本站教研自编微课（对齐粉笔江苏 A 报告树「定义判断」全部 9 个叶子考点，仅个人本地学习使用）。",
+    keypoints: DINGYI_KEYPOINTS,
+  },
+  {
     key: "shenlun",
     contentDirName: "shenlun",
     title: "申论 · 2025 江苏 A 卷",
@@ -189,6 +204,7 @@ export function resolveTutorialKeypointPaths(
   if (tutorialKey === "lunzheng") return resolveLunzhengKeypointPaths(pageId);
   if (tutorialKey === "tuxing") return resolveTuxingKeypointPaths(pageId);
   if (tutorialKey === "shuliang") return resolveShuliangKeypointPaths(pageId);
+  if (tutorialKey === "dingyi") return resolveDingyiKeypointPaths(pageId);
   return [];
 }
 

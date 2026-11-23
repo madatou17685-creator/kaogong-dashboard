@@ -20,6 +20,7 @@ import { PageHeader } from "@/components/ui/page-header";
 import { formatPercent } from "@/lib/format";
 import { moduleHref } from "@/lib/module-routes";
 import { KEYPOINT_PAGE_SIZE } from "@kg/db";
+import { resolveModuleTutorialLink } from "@kg/tutorial";
 import { loadModules } from "@/lib/queries/modules-loader";
 
 export const metadata: Metadata = {
@@ -103,7 +104,7 @@ async function ModulesContent({
             data={card}
             href={card.present ? moduleHref(card.module) : undefined}
             tutorialHref={
-              card.module === "资料分析" ? "/tutorials/ziliaofenxi" : undefined
+              resolveModuleTutorialLink(card.module)?.href ?? undefined
             }
           />
         ))}

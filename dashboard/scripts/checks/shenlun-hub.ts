@@ -59,7 +59,8 @@ function readText(relative: string): string | null {
 }
 
 const HUB_ROUTE = "apps/web/src/app/(dashboard)/tutorials/shenlun-hub/page.tsx";
-const HOME_COMPONENT = "apps/web/src/components/tutorial/tutorial-home.tsx";
+const HOME_COMPONENT =
+  "apps/web/src/components/tutorial/workbench/workbench-home.tsx";
 
 const slh01 = (): CheckResult => {
   const problems: string[] = [];
@@ -92,15 +93,15 @@ const slh01 = (): CheckResult => {
 
 const slh02 = (): CheckResult => {
   const problems: string[] = [];
-  if (TUTORIAL_REGISTRY.length !== 8) {
-    problems.push(`registry ${TUTORIAL_REGISTRY.length} 个教程，期望 8`);
+  if (TUTORIAL_REGISTRY.length !== 9) {
+    problems.push(`registry ${TUTORIAL_REGISTRY.length} 个教程，期望 9`);
   }
   const nonShenlun = TUTORIAL_REGISTRY.filter(
     (definition) =>
       definition.key !== "shenlun" && definition.key !== "shenlun-fangfa",
   );
-  if (nonShenlun.length !== 6) {
-    problems.push(`非申论教程 ${nonShenlun.length} 个，期望 6`);
+  if (nonShenlun.length !== 7) {
+    problems.push(`非申论教程 ${nonShenlun.length} 个，期望 7`);
   }
   const home = readText(HOME_COMPONENT);
   if (home === null) {
@@ -112,21 +113,21 @@ const slh02 = (): CheckResult => {
     if (home.includes("mergeShenlun")) {
       problems.push("首页仍保留 mergeShenlun 分支");
     }
-    if (!home.includes('tutorial.tutorialKey !== "shenlun"')) {
+    if (!home.includes('c.manifest.courseKey !== "shenlun"')) {
       problems.push("首页未过滤 shenlun 卡");
     }
-    if (!home.includes('tutorial.tutorialKey !== "shenlun-fangfa"')) {
+    if (!home.includes('c.manifest.courseKey !== "shenlun-fangfa"')) {
       problems.push("首页未过滤 shenlun-fangfa 卡");
     }
-    if (!home.includes("visibleTutorials.map")) {
-      problems.push("首页未渲染 6 张行测卡");
+    if (!home.includes("visibleCourses.map")) {
+      problems.push("首页未渲染行测课程矩阵");
     }
   }
   return {
     ok: problems.length === 0,
     detail:
       problems.length === 0
-        ? "registry 8 教程；首页已移除申论合并卡，只渲染 6 张行测卡"
+        ? "registry 9 教程；首页已移除申论合并卡，只渲染 7 张行测卡"
         : problems.join("；"),
     ...(problems.length > 0
       ? { repro: "grep -n 'mergeShenlun\\|ShenlunHubCard' apps/web/src/components/tutorial/tutorial-home.tsx" }

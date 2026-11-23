@@ -1,0 +1,402 @@
+"use client";
+
+import Link from "next/link";
+import { useEffect, useMemo, useState } from "react";
+import {
+  ArrowLeft,
+  ArrowRight,
+  CheckCircle2,
+  Filter,
+  LayoutList,
+  Play,
+  RotateCcw,
+} from "lucide-react";
+import type {
+  PracticeGroupIR,
+  PracticeQuestionIR,
+} from "@kg/tutorial/ir-types";
+import { PracticeQuestionView } from "@/components/tutorial/workbench/practice-question-view";
+import { useLearningSession } from "@/components/tutorial/workbench/use-learning-session";
+import { cn } from "@/lib/cn";
+
+type RunnerLayout = "focus" | "list";
+
+export function PracticeRunner({
+  courseKey,
+  lessonId,
+  basePath,
+  questions,
+  groups,
+  hasFiveOptionExt,
+  nextLesson,
+  onOpenSourcePage,
+  onCompletionEvaluated,
+}: {
+  courseKey: string;
+  lessonId: string;
+  basePath: string;
+  questions: PracticeQuestionIR[];
+  groups: PracticeGroupIR[];
+  hasFiveOptionExt: boolean;
+  nextLesson?: { lessonId: string; title: string } | null;
+  onOpenSourcePage?: (pageNumber: number) => void;
+  onCompletionEvaluated?: (accuracyPct: number) => void;
+}) {
+  const { snapshot, redoQuestions } = useLearningSession();
+
+  const [activeGroupId, setActiveGroupId] = useState<string>(
+    groups[0]?.id ?? "core",
+  );
+  const [fourOptionOnly, setFourOptionOnly] = useState(false);
+  const [layout, setLayout] = useState<RunnerLayout>("focus");
+  const [cursor, setCursor] = useState(0);
+
+  useEffect(() => {
+    setActiveGroupId(groups[0]?.id ?? "core");
+    setCursor(0);
+  }, [lessonId, groups]);
+
+  const questionMap = useMemo(
+    () => new Map(questions.map((q) => [q.id, q])),
+    [questions],
+  );
+
+  const visibleQuestions = useMemo(() => {
+    const group =
+      groups.find((g) => g.id === activeGroupId) ?? groups[0] ?? null;
+    const rawList = group
+      ? group.questionIds
+          .map((id) => questionMap.get(id))
+          .filter((q): q is PracticeQuestionIR => q !== undefined)
+      : questions;
+
+    if (!fourOptionOnly) return rawList;
+    return rawList.filter((q) => q.sourceTier !== "gmat-ext" && !q.isFiveOption);
+  }, [activeGroupId, fourOptionOnly, groups, questionMap, questions]);
+
+  useEffect(() => {
+    if (cursor >= visibleQuestions.length) {
+      setCursor(Math.max(0, visibleQuestions.length - 1));
+    }
+  }, [cursor, visibleQuestions.length]);
+
+  // 统计本节全量作答进度（用于自动判定过关）
+  const lessonSummary = useMemo(() => {
+    let answered = 0;
+    let latestCorrect = 0;
+    let firstSamples = 0;
+    let firstCorrect = 0;
+    let dueCount = 0;
+    const wrongIds: string[] = [];
+    const now = Date.now();
+
+    for (const q of questions) {
+      const s = snapshot.questions[q.id];
+      if (!s) continue;
+      if (s.currentChoice !== null) {
+        answered += 1;
+        if (s.currentCorrect) latestCorrect += 1;
+        else wrongIds.push(q.id);
+      }
+      if (s.firstAttemptCorrect !== null) {
+        firstSamples += 1;
+        if (s.firstAttemptCorrect) firstCorrect += 1;
+      }
+      if (s.dueAt !== null && s.dueAt <= now) dueCount += 1;
+    }
+
+    const total = questions.length;
+    const allAnswered = total > 0 && answered === total;
+    const latestPct = total > 0 ? (latestCorrect / total) * 100 : 0;
+    const firstPct =
+      firstSamples > 0 ? (firstCorrect / firstSamples) * 100 : null;
+
+    return {
+      total,
+      answered,
+      latestCorrect,
+      allAnswered,
+      latestPct,
+      firstPct,
+      dueCount,
+      wrongIds,
+    };
+  }, [questions, snapshot.questions]);
+
+  useEffect(() => {
+    if (lessonSummary.allAnswered) {
+      onCompletionEvaluated?.(lessonSummary.latestPct);
+    }
+  }, [lessonSummary.allAnswered, lessonSummary.latestPct, onCompletionEvaluated]);
+
+  // 键盘切题（仅逐题模式且焦点不在输入框时）
+  useEffect(() => {
+    if (layout !== "focus") return;
+    const onKeyDown = (event: KeyboardEvent) => {
+      const target = event.target as HTMLElement | null;
+      if (
+        target &&
+        (target.tagName === "INPUT" ||
+          target.tagName === "TEXTAREA" ||
+          target.isContentEditable)
+      ) {
+        return;
+      }
+      if (event.key === "ArrowLeft") {
+        setCursor((c) => Math.max(0, c - 1));
+      } else if (event.key === "ArrowRight") {
+        setCursor((c) => Math.min(visibleQuestions.length - 1, c + 1));
+      }
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [layout, visibleQuestions.length]);
+
+  if (questions.length === 0) {
+    return (
+      <div className="rounded-card border border-line bg-surface p-6 text-center text-sm text-muted">
+        本节为方法导学页，没有独立盲测题。
+      </div>
+    );
+  }
+
+  const currentQuestion = visibleQuestions[cursor] ?? null;
+
+  return (
+    <div className="space-y-4">
+      {/* 控制条：分组 + 公考 4 选过滤 + 逐题/整组视图切换 */}
+      <div className="flex flex-wrap items-center justify-between gap-3 rounded-card border border-line bg-surface px-4 py-3">
+        <div className="flex flex-wrap items-center gap-1.5">
+          {groups.length > 1
+            ? groups.map((group) => {
+                const doneInGroup = group.questionIds.filter(
+                  (id) => snapshot.questions[id]?.currentChoice !== null && snapshot.questions[id]?.currentChoice !== undefined,
+                ).length;
+                const active = group.id === activeGroupId;
+                return (
+                  <button
+                    key={group.id}
+                    type="button"
+                    onClick={() => {
+                      setActiveGroupId(group.id);
+                      setCursor(0);
+                    }}
+                    className={cn(
+                      "rounded-control border px-2.5 py-1 text-xs transition-colors",
+                      active
+                        ? "border-mark bg-mark-soft font-medium text-ink"
+                        : "border-line bg-surface text-muted hover:text-ink",
+                    )}
+                  >
+                    {group.title}{" "}
+                    <span className="font-mono text-2xs num text-subtle">
+                      ({doneInGroup}/{group.questionIds.length})
+                    </span>
+                  </button>
+                );
+              })
+            : (
+                <span className="font-mono text-xs num text-muted">
+                  本节进度：{lessonSummary.answered}/{lessonSummary.total} 题 · 对{" "}
+                  {lessonSummary.latestCorrect}
+                </span>
+              )}
+        </div>
+
+        <div className="flex flex-wrap items-center gap-2">
+          {hasFiveOptionExt ? (
+            <button
+              type="button"
+              onClick={() => {
+                setFourOptionOnly((v) => !v);
+                setCursor(0);
+              }}
+              aria-pressed={fourOptionOnly}
+              className={cn(
+                "inline-flex items-center gap-1 rounded-control border px-2.5 py-1 text-xs transition-colors",
+                fourOptionOnly
+                  ? "border-accent bg-accent-soft font-medium text-accent"
+                  : "border-line text-muted hover:text-ink",
+              )}
+            >
+              <Filter className="size-3" aria-hidden />
+              仅刷 4 选项公考题
+            </button>
+          ) : null}
+
+          <div
+            role="group"
+            aria-label="做题视图模式"
+            className="inline-flex rounded-control border border-line bg-surface-2 p-0.5 text-xs"
+          >
+            <button
+              type="button"
+              onClick={() => setLayout("focus")}
+              className={cn(
+                "inline-flex items-center gap-1 rounded-[4px] px-2.5 py-1 transition-colors",
+                layout === "focus"
+                  ? "bg-surface font-medium text-ink"
+                  : "text-muted hover:text-ink",
+              )}
+            >
+              <Play className="size-3" aria-hidden />
+              逐题专注
+            </button>
+            <button
+              type="button"
+              onClick={() => setLayout("list")}
+              className={cn(
+                "inline-flex items-center gap-1 rounded-[4px] px-2.5 py-1 transition-colors",
+                layout === "list"
+                  ? "bg-surface font-medium text-ink"
+                  : "text-muted hover:text-ink",
+              )}
+            >
+              <LayoutList className="size-3" aria-hidden />
+              整组视图
+            </button>
+          </div>
+        </div>
+      </div>
+
+      {/* 题目展示区 */}
+      {visibleQuestions.length === 0 ? (
+        <div className="rounded-card border border-line bg-surface p-6 text-center text-sm text-muted">
+          当前过滤条件下暂无题目；关闭「仅刷 4 选项公考题」或切换其他题组即可查看。
+        </div>
+      ) : layout === "focus" && currentQuestion ? (
+        <div className="space-y-3">
+          {/* 题号圆点导航条 */}
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <div className="flex flex-wrap gap-1.5">
+              {visibleQuestions.map((vq, idx) => {
+                const st = snapshot.questions[vq.id];
+                const isCur = idx === cursor;
+                const done = st?.currentChoice !== null && st?.currentChoice !== undefined;
+                const ok = st?.currentCorrect === true;
+
+                return (
+                  <button
+                    key={vq.id}
+                    type="button"
+                    onClick={() => setCursor(idx)}
+                    className={cn(
+                      "grid size-7 place-items-center rounded-[4px] border font-mono text-xs num transition-colors",
+                      isCur
+                        ? "border-mark bg-mark font-semibold text-mark-ink"
+                        : done
+                          ? ok
+                            ? "border-positive/40 bg-positive-soft text-positive"
+                            : "border-negative/40 bg-negative-soft text-negative"
+                          : "border-line bg-surface text-muted hover:text-ink",
+                    )}
+                  >
+                    {idx + 1}
+                  </button>
+                );
+              })}
+            </div>
+
+            <div className="flex items-center gap-1.5">
+              <button
+                type="button"
+                disabled={cursor <= 0}
+                onClick={() => setCursor((c) => Math.max(0, c - 1))}
+                className="inline-flex items-center gap-1 rounded-control border border-line bg-surface px-2.5 py-1 text-xs text-ink disabled:opacity-40"
+              >
+                <ArrowLeft className="size-3" aria-hidden />
+                上一题
+              </button>
+              <button
+                type="button"
+                disabled={cursor >= visibleQuestions.length - 1}
+                onClick={() =>
+                  setCursor((c) => Math.min(visibleQuestions.length - 1, c + 1))
+                }
+                className="inline-flex items-center gap-1 rounded-control border border-line bg-surface px-2.5 py-1 text-xs text-ink disabled:opacity-40"
+              >
+                下一题
+                <ArrowRight className="size-3" aria-hidden />
+              </button>
+            </div>
+          </div>
+
+          <PracticeQuestionView
+            key={currentQuestion.id}
+            question={currentQuestion}
+            indexLabel={`第 ${cursor + 1} / ${visibleQuestions.length} 题`}
+            courseKey={courseKey}
+            onOpenSourcePage={onOpenSourcePage}
+          />
+        </div>
+      ) : (
+        <div className="space-y-4">
+          {visibleQuestions.map((vq, idx) => (
+            <PracticeQuestionView
+              key={vq.id}
+              question={vq}
+              indexLabel={`第 ${idx + 1} / ${visibleQuestions.length} 题`}
+              courseKey={courseKey}
+              onOpenSourcePage={onOpenSourcePage}
+            />
+          ))}
+        </div>
+      )}
+
+      {/* 本节盲测全部作答后显示结算卡片 */}
+      {lessonSummary.allAnswered ? (
+        <section
+          data-lesson-summary
+          className="rounded-card border border-positive/40 bg-positive-soft p-5"
+        >
+          <div className="flex flex-wrap items-start justify-between gap-4">
+            <div className="space-y-1">
+              <p className="flex items-center gap-1.5 text-sm font-semibold text-positive">
+                <CheckCircle2 className="size-4" aria-hidden />
+                本节盲测已全部作答（{lessonSummary.total} 题）
+              </p>
+              <p className="font-mono text-xs num text-ink">
+                当前正确率 {lessonSummary.latestPct.toFixed(1)}%（
+                {lessonSummary.latestCorrect}/{lessonSummary.total}）
+                {lessonSummary.firstPct !== null
+                  ? ` · 历史首答 ${lessonSummary.firstPct.toFixed(1)}%`
+                  : ""}
+                {lessonSummary.latestPct >= 80
+                  ? " · 已达到「已过关」标准 ✓"
+                  : " · 错题已自动排入 3/7/14 天复习队列"}
+              </p>
+            </div>
+
+            <div className="flex flex-wrap items-center gap-2">
+              {lessonSummary.wrongIds.length > 0 ? (
+                <button
+                  type="button"
+                  onClick={() => redoQuestions(lessonSummary.wrongIds)}
+                  className="inline-flex items-center gap-1 rounded-control border border-negative/40 bg-surface px-3 py-1.5 text-xs font-medium text-negative hover:bg-negative-soft"
+                >
+                  <RotateCcw className="size-3.5" aria-hidden />
+                  一键重做 {lessonSummary.wrongIds.length} 道错题
+                </button>
+              ) : null}
+              <Link
+                href={`/tutorials/notebook?tab=wrong&course=${courseKey}`}
+                className="inline-flex items-center gap-1 rounded-control border border-line bg-surface px-3 py-1.5 text-xs text-ink hover:bg-surface-2"
+              >
+                打开讲义夹
+              </Link>
+              {nextLesson ? (
+                <Link
+                  href={`${basePath}/${nextLesson.lessonId}`}
+                  className="inline-flex items-center gap-1.5 rounded-control bg-accent px-3.5 py-1.5 text-xs font-medium text-accent-ink hover:bg-accent-strong"
+                >
+                  下一讲：{nextLesson.title}
+                  <ArrowRight className="size-3.5" aria-hidden />
+                </Link>
+              ) : null}
+            </div>
+          </div>
+        </section>
+      ) : null}
+    </div>
+  );
+}

@@ -94,9 +94,8 @@ interface TutorialProgressValue {
   exportProgress: () => string;
 }
 
-const TutorialProgressContext = createContext<TutorialProgressValue | null>(
-  null,
-);
+export const TutorialProgressContext =
+  createContext<TutorialProgressValue | null>(null);
 
 export function TutorialProgressProvider({
   tutorialKey,

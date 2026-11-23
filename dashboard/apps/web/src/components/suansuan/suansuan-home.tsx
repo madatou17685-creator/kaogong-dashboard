@@ -984,6 +984,24 @@ export function SuansuanHome({
         <Link href="/tutorials/ziliaofenxi" className="tap-control inline-flex items-center hover:text-ink">
           资料分析教程
         </Link>
+        <Link
+          href="/tutorials/ziliaofenxi/ziliaofenxi-c7-p1"
+          className="tap-control inline-flex items-center hover:text-ink"
+        >
+          4.1 化除为乘
+        </Link>
+        <Link
+          href="/tutorials/ziliaofenxi/ziliaofenxi-c7-p3"
+          className="tap-control inline-flex items-center hover:text-ink"
+        >
+          4.3 百化分
+        </Link>
+        <Link
+          href="/tutorials/ziliaofenxi/ziliaofenxi-c3-p2"
+          className="tap-control inline-flex items-center hover:text-ink"
+        >
+          2.2 截位调整
+        </Link>
         <Link href="/tutorials" className="tap-control inline-flex items-center hover:text-ink">
           返回教程列表
         </Link>

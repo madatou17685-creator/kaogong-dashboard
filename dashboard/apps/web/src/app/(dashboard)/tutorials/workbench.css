@@ -1,0 +1,13 @@
+/* 行测 2.0 学习工作台：语义字号变量缩放（不覆盖 Tailwind 类名） */
+.tutorial-workbench {
+  --wb-scale: 1;
+}
+
+.tutorial-workbench .workbench-prose {
+  font-size: calc(15px * var(--wb-scale, 1));
+  line-height: 1.85;
+}
+
+.tutorial-workbench [data-practice-question] {
+  font-size: calc(15px * var(--wb-scale, 1));
+}

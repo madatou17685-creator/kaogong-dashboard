@@ -1,0 +1,695 @@
+"use client";
+
+import Link from "next/link";
+import { useEffect, useMemo, useRef, useState } from "react";
+import {
+  ArrowUpRight,
+  Bookmark,
+  Check,
+  CheckCircle2,
+  Clock,
+  FileImage,
+  Lightbulb,
+  RotateCcw,
+  Star,
+  X,
+  XCircle,
+} from "lucide-react";
+import type {
+  AttemptSource,
+  LearningErrorTag,
+  LearningQuestionState,
+} from "@kg/db";
+import type { PracticeQuestionIR } from "@kg/tutorial/ir-types";
+import { TUTORIAL_ERROR_TAGS } from "@/lib/tutorial-learning";
+import { AnalysisSupplements } from "@/components/tutorial/analysis-supplements";
+import { DataTable } from "@/components/tutorial/blocks/data-table";
+import { Figure } from "@/components/tutorial/figure";
+import {
+  HintHighlightProvider,
+  HighlightedParagraph,
+} from "@/components/tutorial/hint-highlight-context";
+import { RichParagraph, RichText } from "@/components/tutorial/rich-text";
+import { LazyQuestionScratchpad } from "@/components/tutorial/workbench/lazy-scratchpad";
+import { useOptionalLearningSession } from "@/components/tutorial/workbench/use-learning-session";
+import { cn } from "@/lib/cn";
+
+export interface PracticeQuestionSessionAdapter {
+  questionState: LearningQuestionState | undefined;
+  submitAnswer: (input: {
+    questionId: string;
+    lessonId: string;
+    source?: AttemptSource;
+    choice: string;
+    correct: boolean;
+    durationMs?: number | null;
+  }) => void;
+  saveDraft: (input: {
+    questionId: string;
+    lessonId: string;
+    choice: string | null;
+    excludedKeys: string[];
+    payload?: string | null;
+  }) => void;
+  redoQuestions: (questionIds: string[]) => void;
+  setErrorTags: (questionId: string, tags: LearningErrorTag[]) => void;
+  toggleFavorite: (questionId: string, lessonId?: string) => void;
+}
+
+function SourceBadge({ question }: { question: PracticeQuestionIR }) {
+  const tone =
+    question.sourceTier === "real-exam"
+      ? "border-accent/35 bg-accent-soft text-accent"
+      : question.sourceTier === "gmat-ext"
+        ? "border-warning/35 bg-warning-soft text-warning"
+        : "border-line bg-surface-2 text-muted";
+
+  return (
+    <span
+      className={cn(
+        "inline-flex items-center rounded-[2px] border px-1.5 py-0.5 text-2xs font-medium",
+        tone,
+      )}
+    >
+      {question.sourceLabel}
+    </span>
+  );
+}
+
+export function PracticeQuestionView({
+  question,
+  indexLabel,
+  courseKey,
+  showHintBeforeSubmit = false,
+  attemptSource = "lesson",
+  sessionAdapter,
+  lessonHref,
+  lessonLabel,
+  scheduleFeedback,
+  showScratchpad = true,
+  zoomable,
+  onOpenSourcePage,
+  onSubmitted,
+}: {
+  question: PracticeQuestionIR;
+  indexLabel: string;
+  courseKey: string;
+  /** 仅特殊复习视角可传 true；教程内盲测一律默认 false，防剧透考点 */
+  showHintBeforeSubmit?: boolean;
+  attemptSource?: AttemptSource;
+  /** 跨课刷题引擎注入自定义适配器；省略时自动读取单课 LearningSessionProvider */
+  sessionAdapter?: PracticeQuestionSessionAdapter;
+  lessonHref?: string;
+  lessonLabel?: string;
+  scheduleFeedback?: string | null;
+  showScratchpad?: boolean;
+  zoomable?: boolean;
+  onOpenSourcePage?: (pageNumber: number) => void;
+  onSubmitted?: (correct: boolean) => void;
+}) {
+  const contextSession = useOptionalLearningSession();
+  const activeAdapter = useMemo<PracticeQuestionSessionAdapter>(() => {
+    if (sessionAdapter) return sessionAdapter;
+    if (!contextSession) {
+      throw new Error(
+        "PracticeQuestionView 必须在 LearningSessionProvider 内使用，或传入 sessionAdapter",
+      );
+    }
+    return {
+      questionState: contextSession.snapshot.questions[question.id],
+      submitAnswer: contextSession.submitAnswer,
+      saveDraft: contextSession.saveDraft,
+      redoQuestions: contextSession.redoQuestions,
+      setErrorTags: contextSession.setErrorTags,
+      toggleFavorite: contextSession.toggleFavorite,
+    };
+  }, [contextSession, question.id, sessionAdapter]);
+
+  const {
+    questionState: qState,
+    submitAnswer,
+    saveDraft,
+    redoQuestions,
+    setErrorTags,
+    toggleFavorite,
+  } = activeAdapter;
+  const submittedChoice = qState?.currentChoice ?? null;
+  const submitted = submittedChoice !== null;
+  const isCorrect = qState?.currentCorrect ?? false;
+  const excludedSet = useMemo(
+    () => new Set(qState?.draftExcludedKeys ?? []),
+    [qState?.draftExcludedKeys],
+  );
+  const errorTags = qState?.errorTags ?? [];
+  const favorite = qState?.favorite ?? false;
+
+  const [pendingChoice, setPendingChoice] = useState<string | null>(
+    qState?.draftChoice ?? null,
+  );
+  const [estimateInput, setEstimateInput] = useState<string>(
+    qState?.draftPayload ?? "",
+  );
+  const [showEstimateHint, setShowEstimateHint] = useState(false);
+  const [elapsedSec, setElapsedSec] = useState(0);
+  const startedAtRef = useRef<number>(Date.now());
+
+  // 切题或重做时复位计时与草稿输入
+  useEffect(() => {
+    setPendingChoice(qState?.draftChoice ?? null);
+    setEstimateInput(qState?.draftPayload ?? "");
+    setShowEstimateHint(false);
+    if (!submitted) {
+      startedAtRef.current = Date.now();
+      setElapsedSec(0);
+    }
+  }, [question.id, submitted, qState?.draftChoice, qState?.draftPayload]);
+
+  useEffect(() => {
+    if (submitted) return;
+    const timer = window.setInterval(() => {
+      setElapsedSec(Math.floor((Date.now() - startedAtRef.current) / 1000));
+    }, 1000);
+    return () => window.clearInterval(timer);
+  }, [submitted, question.id]);
+
+  const selectChoice = (key: string) => {
+    if (submitted) return;
+    const next = pendingChoice === key ? null : key;
+    setPendingChoice(next);
+    // 如果之前被标记排除，直接取消该排除
+    const nextExcluded = excludedSet.has(key)
+      ? [...excludedSet].filter((k) => k !== key)
+      : [...excludedSet];
+    saveDraft({
+      questionId: question.id,
+      lessonId: question.lessonId,
+      choice: next,
+      excludedKeys: nextExcluded,
+    });
+  };
+
+  const toggleExclude = (key: string) => {
+    if (submitted) return;
+    const next = new Set(excludedSet);
+    if (next.has(key)) {
+      next.delete(key);
+    } else {
+      // 保留至少 1 个未排除选项
+      if (question.options.length - next.size <= 1) return;
+      next.add(key);
+      if (pendingChoice === key) setPendingChoice(null);
+    }
+    saveDraft({
+      questionId: question.id,
+      lessonId: question.lessonId,
+      choice: pendingChoice === key ? null : pendingChoice,
+      excludedKeys: [...next],
+    });
+  };
+
+  const handleSubmitChoice = () => {
+    if (submitted || !pendingChoice) return;
+    const correct = pendingChoice === question.answer;
+    const durationMs = Math.max(0, Date.now() - startedAtRef.current);
+    submitAnswer({
+      questionId: question.id,
+      lessonId: question.lessonId,
+      source: attemptSource,
+      choice: pendingChoice,
+      correct,
+      durationMs,
+    });
+    onSubmitted?.(correct);
+  };
+
+  const handleSubmitEstimate = () => {
+    if (submitted || !question.estimateSpec) return;
+    const cleaned = estimateInput.trim().replace(/,/gu, "");
+    const numeric = Number(cleaned);
+    if (!Number.isFinite(numeric) || cleaned.length === 0) return;
+    const diff = Math.abs(numeric - question.estimateSpec.answerValue);
+    const correct = diff <= question.estimateSpec.tolerance;
+    const durationMs = Math.max(0, Date.now() - startedAtRef.current);
+    submitAnswer({
+      questionId: question.id,
+      lessonId: question.lessonId,
+      source: attemptSource,
+      choice: cleaned,
+      correct,
+      durationMs,
+    });
+    onSubmitted?.(correct);
+  };
+
+  const toggleErrorTag = (tag: LearningErrorTag) => {
+    const next = errorTags.includes(tag)
+      ? errorTags.filter((t) => t !== tag)
+      : [...errorTags, tag];
+    setErrorTags(question.id, next);
+  };
+
+  const resolvedZoomable =
+    zoomable ??
+    (Boolean(question.stemMedia) ||
+      question.options.some((opt) => Boolean(opt.media)));
+  const revealHint = submitted || showHintBeforeSubmit;
+
+  return (
+    <HintHighlightProvider>
+      <article
+        data-practice-question={question.id}
+        className="space-y-4 rounded-card border border-line bg-surface p-5"
+      >
+        {/* 顶部元信息行：题号 + 题源分级 + 原稿页跳转 + 计时/收藏 */}
+        <div className="flex flex-wrap items-center justify-between gap-2 border-b border-line pb-3">
+          <div className="flex flex-wrap items-center gap-2">
+            <span className="rounded-[2px] bg-surface-2 px-2 py-0.5 font-mono text-xs font-medium num text-ink">
+              {indexLabel}
+            </span>
+            <SourceBadge question={question} />
+            {question.isFiveOption ? (
+              <span className="rounded-[2px] border border-warning/30 bg-warning-soft px-1.5 py-0.5 text-2xs text-warning">
+                5 选项拓展
+              </span>
+            ) : null}
+            {question.sourcePageNumbers.map((pn) =>
+              onOpenSourcePage ? (
+                <button
+                  key={pn}
+                  type="button"
+                  onClick={() => onOpenSourcePage(pn)}
+                  className="inline-flex items-center gap-1 rounded-[2px] border border-line px-1.5 py-0.5 font-mono text-2xs num text-muted hover:border-accent/50 hover:text-accent"
+                >
+                  <FileImage className="size-3" aria-hidden />
+                  原稿 p.{pn}
+                </button>
+              ) : null,
+            )}
+          </div>
+
+          <div className="flex items-center gap-2">
+            {!submitted ? (
+              <span className="inline-flex items-center gap-1 font-mono text-xs num text-subtle">
+                <Clock className="size-3.5" aria-hidden />
+                {elapsedSec}s
+              </span>
+            ) : (
+              <span
+                className={cn(
+                  "inline-flex items-center gap-1 rounded-[2px] px-2 py-0.5 text-xs font-medium",
+                  isCorrect
+                    ? "bg-positive-soft text-positive"
+                    : "bg-negative-soft text-negative",
+                )}
+              >
+                {isCorrect ? (
+                  <>
+                    <CheckCircle2 className="size-3.5" aria-hidden />
+                    答对
+                  </>
+                ) : (
+                  <>
+                    <XCircle className="size-3.5" aria-hidden />
+                    答错 · 答案 {question.answer}
+                  </>
+                )}
+              </span>
+            )}
+
+            <button
+              type="button"
+              onClick={() => toggleFavorite(question.id, question.lessonId)}
+              aria-pressed={favorite}
+              title={favorite ? "取消收藏" : "收藏本题"}
+              className={cn(
+                "tap-control inline-flex items-center gap-1 rounded-control border px-2 py-1 text-xs transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent",
+                favorite
+                  ? "border-mark/50 bg-mark-soft text-mark"
+                  : "border-line text-muted hover:text-ink",
+              )}
+            >
+              <Star
+                className={cn("size-3.5", favorite && "fill-mark")}
+                aria-hidden
+              />
+            </button>
+          </div>
+        </div>
+
+        {/* 剧透防护：提交后才揭晓原 block.title 里的考点/方法提示 */}
+        {revealHint && question.methodHintTitle ? (
+          <p className="rounded-control border border-accent/25 bg-accent-soft px-3 py-1.5 text-xs text-accent">
+            考点/解法定位：{question.methodHintTitle}
+          </p>
+        ) : null}
+
+        {/* 题干与图表 */}
+        <div className="space-y-3">
+          {question.stemMedia && question.stemMediaLayout === "above" ? (
+            <Figure
+              media={question.stemMedia}
+              tutorialKey={courseKey}
+              zoomable={resolvedZoomable}
+            />
+          ) : null}
+
+          {typeof question.stem === "string" ? (
+            <div className="whitespace-pre-wrap text-[15px] leading-[1.9] text-ink">
+              {question.stem}
+            </div>
+          ) : (
+            <RichParagraph tokens={question.stem} courseKey={courseKey} />
+          )}
+
+          {question.stemTable ? <DataTable table={question.stemTable} /> : null}
+
+          {question.stemMedia && question.stemMediaLayout !== "above" ? (
+            <Figure
+              media={question.stemMedia}
+              tutorialKey={courseKey}
+              zoomable={resolvedZoomable}
+            />
+          ) : null}
+        </div>
+
+        {/* 交互作答区：选择题 vs 数值估算 */}
+        {question.kind === "numeric-estimate" && question.estimateSpec ? (
+          <div className="space-y-3 rounded-control border border-line bg-surface-2/40 p-4">
+            <div className="flex flex-wrap items-center gap-2">
+              <label
+                htmlFor={`est-${question.id}`}
+                className="text-xs font-medium text-ink"
+              >
+                输入估算数值：
+              </label>
+              <input
+                id={`est-${question.id}`}
+                type="text"
+                inputMode="decimal"
+                disabled={submitted}
+                value={submitted ? (submittedChoice ?? "") : estimateInput}
+                onChange={(e) => {
+                  setEstimateInput(e.target.value);
+                  saveDraft({
+                    questionId: question.id,
+                    lessonId: question.lessonId,
+                    choice: null,
+                    excludedKeys: [],
+                    payload: e.target.value,
+                  });
+                }}
+                onKeyDown={(e) => {
+                  if (e.key === "Enter") handleSubmitEstimate();
+                }}
+                placeholder="例如 597"
+                className="h-9 w-36 rounded-control border border-line bg-surface px-3 font-mono text-sm num text-ink focus:border-accent"
+              />
+              {question.estimateSpec.unit ? (
+                <span className="text-xs text-muted">
+                  {question.estimateSpec.unit}
+                </span>
+              ) : null}
+              {!submitted ? (
+                <button
+                  type="button"
+                  onClick={handleSubmitEstimate}
+                  disabled={estimateInput.trim().length === 0}
+                  className="tap-control ml-auto rounded-control bg-accent px-4 py-1.5 text-xs font-medium text-accent-ink transition-colors hover:bg-accent-strong disabled:opacity-40"
+                >
+                  提交估算
+                </button>
+              ) : null}
+            </div>
+
+            {!submitted && question.estimateSpec.hint ? (
+              <div>
+                <button
+                  type="button"
+                  onClick={() => setShowEstimateHint((v) => !v)}
+                  className="inline-flex items-center gap-1 text-2xs text-accent hover:underline"
+                >
+                  <Lightbulb className="size-3" aria-hidden />
+                  {showEstimateHint ? "收起方向提示" : "需要算前方向提示？"}
+                </button>
+                {showEstimateHint ? (
+                  <div className="mt-1.5 text-xs text-muted">
+                    {typeof question.estimateSpec.hint === "string" ? (
+                      question.estimateSpec.hint
+                    ) : (
+                      <RichText
+                        tokens={question.estimateSpec.hint}
+                        courseKey={courseKey}
+                      />
+                    )}
+                  </div>
+                ) : null}
+              </div>
+            ) : null}
+
+            {submitted ? (
+              <p className="font-mono text-xs num text-muted">
+                参考答案：{question.estimateSpec.answerValue}{" "}
+                {question.estimateSpec.unit ?? ""}（允许容差 ±
+                {question.estimateSpec.tolerance}）
+              </p>
+            ) : null}
+          </div>
+        ) : (
+          <div className="space-y-2.5">
+            <ul className="space-y-2">
+              {question.options.map((opt) => {
+                const isSelected = submitted
+                  ? submittedChoice === opt.key
+                  : pendingChoice === opt.key;
+                const isAnswer = opt.key === question.answer;
+                const isExcluded = !submitted && excludedSet.has(opt.key);
+                const notePlain =
+                  opt.note !== undefined
+                    ? typeof opt.note === "string"
+                      ? opt.note
+                      : opt.note.map((t) => t.text).join("")
+                    : "";
+
+                let rowStyle =
+                  "border-line bg-surface hover:border-line-strong";
+                if (submitted) {
+                  if (isAnswer) {
+                    rowStyle = "border-positive/60 bg-positive-soft";
+                  } else if (isSelected && !isAnswer) {
+                    rowStyle = "border-negative/60 bg-negative-soft";
+                  } else {
+                    rowStyle = "border-line bg-surface/60 opacity-85";
+                  }
+                } else if (isSelected) {
+                  rowStyle = "border-accent bg-accent-soft";
+                } else if (isExcluded) {
+                  rowStyle = "border-line bg-surface-2/40 opacity-50";
+                }
+
+                return (
+                  <li key={opt.key}>
+                    <div
+                      className={cn(
+                        "flex items-start gap-2 rounded-control border p-3 transition-colors",
+                        rowStyle,
+                      )}
+                    >
+                      <button
+                        type="button"
+                        disabled={submitted}
+                        onClick={() => selectChoice(opt.key)}
+                        aria-pressed={isSelected}
+                        className="flex min-w-0 flex-1 items-start gap-2.5 text-left focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+                      >
+                        <span
+                          className={cn(
+                            "mt-0.5 grid size-6 shrink-0 place-items-center rounded-[4px] border font-mono text-xs font-medium",
+                            submitted && isAnswer
+                              ? "border-positive bg-positive text-accent-ink"
+                              : submitted && isSelected && !isAnswer
+                                ? "border-negative bg-negative text-accent-ink"
+                                : isSelected
+                                  ? "border-accent bg-accent text-accent-ink"
+                                  : "border-line bg-surface-2 text-ink",
+                          )}
+                        >
+                          {opt.key}
+                        </span>
+
+                        <div className="min-w-0 flex-1 space-y-1.5">
+                          {opt.text !== undefined ? (
+                            <div
+                              className={cn(
+                                "text-[14.5px] leading-[1.7] text-ink",
+                                isExcluded && "line-through",
+                              )}
+                            >
+                              {typeof opt.text === "string" ? (
+                                opt.text
+                              ) : (
+                                <RichText
+                                  tokens={opt.text}
+                                  courseKey={courseKey}
+                                />
+                              )}
+                            </div>
+                          ) : null}
+
+                          {opt.media ? (
+                            <Figure
+                              media={opt.media}
+                              tutorialKey={courseKey}
+                              zoomable={resolvedZoomable}
+                            />
+                          ) : null}
+
+                          {/* 提交后统一呈现逐项选项诊断 */}
+                          {submitted && notePlain.length > 0 ? (
+                            <p
+                              data-option-note={opt.key}
+                              className={cn(
+                                "rounded-[4px] px-2.5 py-1.5 text-xs leading-5",
+                                opt.noteTone === "positive"
+                                  ? "bg-positive/10 text-positive"
+                                  : opt.noteTone === "negative"
+                                    ? "bg-negative/10 text-negative"
+                                    : "bg-surface-2 text-muted",
+                              )}
+                            >
+                              {typeof opt.note === "string" ? (
+                                opt.note
+                              ) : (
+                                <RichText
+                                  tokens={opt.note!}
+                                  courseKey={courseKey}
+                                />
+                              )}
+                            </p>
+                          ) : null}
+                        </div>
+                      </button>
+
+                      {!submitted ? (
+                        <button
+                          type="button"
+                          onClick={() => toggleExclude(opt.key)}
+                          aria-pressed={isExcluded}
+                          title={isExcluded ? "取消排除" : "排除此项"}
+                          className={cn(
+                            "mt-0.5 shrink-0 rounded-[4px] border p-1 text-2xs transition-colors",
+                            isExcluded
+                              ? "border-warning/40 bg-warning-soft text-warning"
+                              : "border-transparent text-subtle hover:border-line hover:text-ink",
+                          )}
+                        >
+                          <X className="size-3.5" aria-hidden />
+                        </button>
+                      ) : null}
+                    </div>
+                  </li>
+                );
+              })}
+            </ul>
+
+            {!submitted ? (
+              <div className="flex flex-wrap items-center justify-between gap-2 pt-1">
+                <span className="text-2xs text-subtle">
+                  提示：点击选项选定，点右侧 × 可排除干扰项；按 Enter 提交
+                </span>
+                <button
+                  type="button"
+                  disabled={!pendingChoice}
+                  onClick={handleSubmitChoice}
+                  className="tap-control inline-flex items-center gap-1.5 rounded-control bg-accent px-4 py-2 text-xs font-medium text-accent-ink transition-colors hover:bg-accent-strong disabled:opacity-40 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+                >
+                  <Check className="size-3.5" aria-hidden />
+                  提交判定
+                </button>
+              </div>
+            ) : null}
+          </div>
+        )}
+
+        {/* 提交后：排期反馈 + 完整解析 + 快捷错因标签 + 原课直达 / 重做 */}
+        {submitted ? (
+          <div className="space-y-4 border-t border-line pt-4">
+            {scheduleFeedback || lessonHref ? (
+              <div className="flex flex-wrap items-center justify-between gap-2 rounded-control border border-line bg-surface-2/40 px-3 py-2 text-xs">
+                <span className="text-muted">
+                  {scheduleFeedback ?? "作答已同步至学习账本"}
+                </span>
+                {lessonHref ? (
+                  <Link
+                    href={lessonHref}
+                    className="inline-flex items-center gap-1 font-medium text-accent hover:underline"
+                  >
+                    回原课看方法{lessonLabel ? ` · ${lessonLabel}` : ""}
+                    <ArrowUpRight className="size-3.5" aria-hidden />
+                  </Link>
+                ) : null}
+              </div>
+            ) : null}
+
+            <div className="space-y-2">
+              <p className="text-xs font-semibold tracking-wide text-accent">
+                解析拆解
+              </p>
+              <div className="space-y-2">
+                {question.analysis.map((para, i) => (
+                  <HighlightedParagraph key={i} tokens={para} />
+                ))}
+              </div>
+              {question.analysisSupplements ? (
+                <AnalysisSupplements
+                  supplements={question.analysisSupplements}
+                  tutorialKey={courseKey}
+                />
+              ) : null}
+            </div>
+
+            {/* 一键错因标签（点即写入 learning.db，无需多一步弹窗） */}
+            <div className="flex flex-wrap items-center justify-between gap-3 rounded-control border border-line bg-surface-2/50 px-3.5 py-2.5">
+              <div className="flex flex-wrap items-center gap-1.5">
+                <span className="mr-1 text-2xs text-subtle">
+                  <Bookmark className="mr-1 inline size-3" aria-hidden />
+                  {isCorrect ? "复盘标签（可选）：" : "记录错因（自动排期复习）："}
+                </span>
+                {TUTORIAL_ERROR_TAGS.map((tag) => {
+                  const active = errorTags.includes(tag);
+                  return (
+                    <button
+                      key={tag}
+                      type="button"
+                      onClick={() => toggleErrorTag(tag)}
+                      aria-pressed={active}
+                      className={cn(
+                        "rounded-[4px] border px-2 py-0.5 text-2xs transition-colors",
+                        active
+                          ? "border-mark bg-mark-soft font-medium text-ink"
+                          : "border-line bg-surface text-muted hover:text-ink",
+                      )}
+                    >
+                      {tag}
+                    </button>
+                  );
+                })}
+              </div>
+
+              <button
+                type="button"
+                onClick={() => redoQuestions([question.id])}
+                className="inline-flex items-center gap-1 text-2xs text-muted hover:text-ink"
+              >
+                <RotateCcw className="size-3" aria-hidden />
+                重做本题（保留首答记录）
+              </button>
+            </div>
+          </div>
+        ) : null}
+
+        {/* 按需懒加载手写草稿板 */}
+        {showScratchpad ? <LazyQuestionScratchpad questionId={question.id} /> : null}
+      </article>
+    </HintHighlightProvider>
+  );
+}

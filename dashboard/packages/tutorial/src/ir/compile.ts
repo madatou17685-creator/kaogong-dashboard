@@ -1,0 +1,907 @@
+import { richTextToPlain } from "../interactive-blocks.ts";
+import { isBlockOfType } from "../raw-types.ts";
+import type {
+  RawArgumentStructureBlock,
+  RawBlock,
+  RawCalcInputBlock,
+  RawExampleRevealBlock,
+  RawPage,
+  RawSourceCompareBlock,
+} from "../raw-types.ts";
+import type { TuxingOptionNotesMap } from "./tuxing-option-notes.ts";
+import {
+  IR_SCHEMA_VERSION,
+  type CourseCapabilitiesIR,
+  type CourseLessonSummaryIR,
+  type CourseManifestIR,
+  type LessonCleaningStats,
+  type LessonIR,
+  type PracticeGroupIR,
+  type PracticeOptionIR,
+  type PracticeQuestionIR,
+  type PracticeSourceTier,
+  type SourcePageRefIR,
+  type TeachBlockIR,
+  type TriggerCardIR,
+} from "./types.ts";
+
+export interface CompilePageInput {
+  page: RawPage;
+  order: number;
+  chapterTitle: string | null;
+  groupTitle: string | null;
+  keypoints: string[];
+}
+
+export interface CompileCourseContext {
+  courseKey: string;
+  title: string;
+  subtitle: string | null;
+  moduleName: string;
+  basePath: string;
+  sourceLabel: string;
+  sourceNote?: string;
+  capabilities: CourseCapabilitiesIR;
+  pages: CompilePageInput[];
+  tuxingOptionNotes?: TuxingOptionNotesMap;
+  generatedAt?: string;
+}
+
+const WAIT_CHECK_RE = /来源待考|暂未标明来源|待考/u;
+const GMAT_RE = /(?:GMAT|管综|MBA|MPA|MPAcc|经济类联考|管理类联考)/iu;
+const REAL_EXAM_RE =
+  /(?:(?:19\d\d|20[0-3]\d)[\s.·年]*(?:国考|国家|联考|省联考|省考|江苏|浙江|山东|广东|四川|河南|河北|安徽|福建|江西|湖北|湖南|山西|陕西|辽宁|吉林|黑龙江|云南|贵州|广西|海南|甘肃|青海|宁夏|新疆|内蒙古|北京|上海|天津|重庆|选调|事业|广州|深圳|成都|杭州|南京|水利部|执法|行政执法|公安|地市|副省|真题|回忆)|真题[\s.·]*(?:19\d\d|20[0-3]\d))/u;
+
+function normalizeCompactText(value: unknown): string {
+  return richTextToPlain(value).replace(/\s+/gu, "");
+}
+
+function isDuplicateArgumentStructure(
+  block: RawArgumentStructureBlock,
+  samePageStemsCompact: readonly string[],
+): boolean {
+  const segText = block.segments
+    .map((segment) => normalizeCompactText(segment.text))
+    .join("");
+  const probe = segText.slice(0, 18);
+  if (probe.length < 10) return false;
+  return samePageStemsCompact.some((stem) => stem.includes(probe));
+}
+
+function extractNumericTokens(text: string): string[] {
+  const matches = text.match(/\d+(?:\.\d+)?/gu) ?? [];
+  return matches.filter((token) => {
+    // 排除 19xx / 20xx 年份整数干扰查重
+    if (/^(?:19|20)\d{2}$/u.test(token)) return false;
+    return token.length >= 3 || token.includes(".");
+  });
+}
+
+function isDuplicateCalcInput(
+  block: RawCalcInputBlock,
+  samePageStems: readonly string[],
+  allCourseStems: readonly string[],
+): boolean {
+  const promptText = richTextToPlain(block.prompt);
+  const nums = extractNumericTokens(promptText);
+  if (nums.length === 0) return false;
+
+  const minOverlap = Math.min(2, nums.length);
+  const countMatches = (stems: readonly string[]): number => {
+    const joined = stems.join("\n");
+    return nums.filter((token) => joined.includes(token)).length;
+  };
+
+  if (countMatches(samePageStems) >= minOverlap) return true;
+  // 跨页复用完全相同的数值题干也视为重复题（如 c9 / c1 相互挪用）
+  return nums.length >= 2 && countMatches(allCourseStems) >= minOverlap;
+}
+
+function hasSecondarySource(block: RawSourceCompareBlock): boolean {
+  return (
+    Array.isArray(block.quotes) &&
+    block.quotes.some((quote) => quote.sourceKind === "secondary")
+  );
+}
+
+function extractSourcePages(rawSource: string): number[] {
+  const nums = new Set<number>();
+  const patterns = [
+    /原稿\s*[pP]\.?\s*(\d+)/gu,
+    /笔记\s*[pP](\d+)/gu,
+    /讲义印\s*(\d+)/gu,
+  ];
+  for (const re of patterns) {
+    for (const match of rawSource.matchAll(re)) {
+      const value = Number(match[1]);
+      if (Number.isInteger(value) && value > 0) {
+        nums.add(value);
+      }
+    }
+  }
+  return [...nums];
+}
+
+function normalizeQuestionSource(
+  block: RawExampleRevealBlock,
+  optionsCount: number,
+): {
+  sourceLabel: string;
+  sourceTier: PracticeSourceTier;
+  isRealQuestion: boolean;
+  isFiveOption: boolean;
+  normalized: boolean;
+  markedGmatOrFive: boolean;
+} {
+  const raw = (block.source ?? "").trim();
+  const isFiveOption = optionsCount >= 5;
+  const isGmatText = GMAT_RE.test(raw);
+
+  if (isFiveOption || isGmatText) {
+    const cleanRaw = raw.length > 0 ? raw : "管综 / 5 选项拓展";
+    return {
+      sourceLabel: cleanRaw,
+      sourceTier: "gmat-ext",
+      isRealQuestion: false,
+      isFiveOption,
+      normalized: false,
+      markedGmatOrFive: true,
+    };
+  }
+
+  if (raw.length === 0 || WAIT_CHECK_RE.test(raw)) {
+    return {
+      sourceLabel: "讲义练习",
+      sourceTier: "handout-drill",
+      isRealQuestion: false,
+      isFiveOption: false,
+      normalized: raw.length > 0,
+      markedGmatOrFive: false,
+    };
+  }
+
+  if (block.isRealQuestion === false) {
+    return {
+      sourceLabel: raw,
+      sourceTier: "handout-drill",
+      isRealQuestion: false,
+      isFiveOption: false,
+      normalized: false,
+      markedGmatOrFive: false,
+    };
+  }
+
+  const looksLikeRealExam =
+    REAL_EXAM_RE.test(raw) ||
+    (/(?:^|[^\d])(?:19\d\d|20[0-3]\d)(?:[^\d]|$)/u.test(raw) &&
+      block.isRealQuestion === true);
+  if (looksLikeRealExam) {
+    return {
+      sourceLabel: raw,
+      sourceTier: "real-exam",
+      isRealQuestion: true,
+      isFiveOption: false,
+      normalized: false,
+      markedGmatOrFive: false,
+    };
+  }
+
+  return {
+    sourceLabel: raw,
+    sourceTier: "handout-drill",
+    isRealQuestion: false,
+    isFiveOption: false,
+    normalized: false,
+    markedGmatOrFive: false,
+  };
+}
+
+function deriveTriggerCard(
+  page: RawPage,
+  teachBlocks: readonly TeachBlockIR[],
+): TriggerCardIR | null {
+  const summary =
+    (page.intro ? richTextToPlain(page.intro) : "") ||
+    (page.subtitle ?? "").trim();
+
+  const signals: string[] = [];
+  const redLines: string[] = [];
+
+  for (const block of teachBlocks) {
+    if (block.type === "callout") {
+      const title = block.title ?? "";
+      const isWarning =
+        block.tone === "warning" ||
+        /易错|陷阱|红线|误区|注意|避坑/u.test(title);
+      const target = isWarning ? redLines : signals;
+      const limit = isWarning ? 3 : 4;
+
+      if (block.points && block.points.length > 0) {
+        for (const pt of block.points) {
+          if (target.length >= limit) break;
+          const label = pt.label ? `${pt.label}：` : "";
+          const text = richTextToPlain(pt.content);
+          if (text.length > 0) target.push(`${label}${text}`.slice(0, 96));
+        }
+      } else if (block.content && block.content.length > 0) {
+        for (const para of block.content) {
+          if (target.length >= limit) break;
+          const text = richTextToPlain(para);
+          if (text.length > 0) target.push(text.slice(0, 96));
+        }
+      } else if (block.checklistItems && block.checklistItems.length > 0) {
+        for (const item of block.checklistItems) {
+          if (target.length >= limit) break;
+          const text = richTextToPlain(item.content);
+          if (text.length > 0) target.push(text.slice(0, 96));
+        }
+      }
+    }
+    if (signals.length >= 4 && redLines.length >= 3) break;
+  }
+
+  if (summary.length === 0 && signals.length === 0 && redLines.length === 0) {
+    return null;
+  }
+
+  return {
+    summary: summary || `${page.title}：按识别信号定位解法`,
+    signals,
+    redLines,
+  };
+}
+
+function sanitizeTeachString(text: string): string {
+  return text
+    .replace(/若后续[^。]*?example-reveal[^。]*。?/gu, "")
+    .replace(/[（(]block\s*id[^）)]*[）)]/giu, "")
+    .replace(/（\s*q(\d{2,3})\s*的\s*([A-E])\s*）/giu, "（第 $1 例选项 $2）")
+    .replace(/\bqq0*(\d+)\b/giu, "第 $1 例")
+    .replace(/\bq(\d{2,3})\b/giu, "原稿第 $1 题")
+    .replace(/\s{2,}/gu, " ")
+    .trim();
+}
+
+const SKIP_SANITIZE_KEYS = new Set([
+  "id",
+  "type",
+  "src",
+  "style",
+  "tone",
+  "variant",
+  "key",
+  "href",
+  "targetBlockId",
+  "targetPageId",
+  "markerId",
+  "markerTone",
+  "layout",
+  "rootTone",
+  "diagramKind",
+  "drillKind",
+  "ratio",
+  "mediaType",
+  "maxWidth",
+]);
+
+function sanitizeTeachNode<T>(value: T, fieldKey?: string): T {
+  if (fieldKey && SKIP_SANITIZE_KEYS.has(fieldKey)) return value;
+  if (typeof value === "string") {
+    return sanitizeTeachString(value) as T;
+  }
+  if (Array.isArray(value)) {
+    return value.map((item) => sanitizeTeachNode(item, fieldKey)) as T;
+  }
+  if (typeof value === "object" && value !== null) {
+    const out: Record<string, unknown> = {};
+    for (const [k, v] of Object.entries(value)) {
+      out[k] = sanitizeTeachNode(v, k);
+    }
+    return out as T;
+  }
+  return value;
+}
+
+function buildPracticeGroups(
+  questions: readonly PracticeQuestionIR[],
+): { groups: PracticeGroupIR[]; splitCount: number } {
+  if (questions.length === 0) {
+    return { groups: [], splitCount: 0 };
+  }
+  // 每组严格控制在 <=8 题；超过 8 题按 6 题/组拆分（尾巴 <=2 合并进上一组）
+  if (questions.length <= 8) {
+    return {
+      groups: [
+        {
+          id: "core",
+          title: `本节盲测精练（${questions.length} 题）`,
+          kind: "core",
+          questionIds: questions.map((q) => q.id),
+        },
+      ],
+      splitCount: 0,
+    };
+  }
+
+  const targetSize = 6;
+  const chunks: PracticeQuestionIR[][] = [];
+  for (let i = 0; i < questions.length; i += targetSize) {
+    chunks.push(questions.slice(i, i + targetSize));
+  }
+  // 尾巴只有 1–2 题时合并到上一组（最多 8 题），避免出现 1 题碎片组
+  if (chunks.length >= 2) {
+    const last = chunks[chunks.length - 1]!;
+    const prev = chunks[chunks.length - 2]!;
+    if (last.length <= 2 && prev.length + last.length <= 8) {
+      prev.push(...last);
+      chunks.pop();
+    }
+  }
+
+  const groups: PracticeGroupIR[] = chunks.map((chunk, idx) => ({
+    id: idx === 0 ? "core" : `ext-${idx + 1}`,
+    title:
+      idx === 0
+        ? `核心精练 · 第 1 组（${chunk.length} 题）`
+        : `进阶题组 ${idx + 1}（${chunk.length} 题）`,
+    kind: idx === 0 ? "core" : "extended",
+    questionIds: chunk.map((q) => q.id),
+  }));
+
+  return { groups, splitCount: groups.length };
+}
+
+function trimTrailingOrphanHeadings(blocks: TeachBlockIR[]): TeachBlockIR[] {
+  const result = [...blocks];
+  while (result.length > 0 && result[result.length - 1]!.type === "heading") {
+    result.pop();
+  }
+  return result;
+}
+
+function convertRawBlockToTeachBlock(
+  block: RawBlock,
+): TeachBlockIR | null {
+  if (isBlockOfType(block, "section-heading")) {
+    return {
+      id: block.id,
+      type: "heading",
+      title: block.title,
+      ...(block.subtitle ? { subtitle: block.subtitle } : {}),
+    };
+  }
+
+  if (isBlockOfType(block, "prose")) {
+    return {
+      id: block.id,
+      type: "prose",
+      ...(block.title ? { title: block.title } : {}),
+      paragraphs: block.paragraphs,
+    };
+  }
+
+  if (isBlockOfType(block, "callout")) {
+    return {
+      id: block.id,
+      type: "callout",
+      tone: block.variant || "note",
+      ...(block.title ? { title: block.title } : {}),
+      content: block.content,
+    };
+  }
+
+  if (isBlockOfType(block, "tip")) {
+    return {
+      id: block.id,
+      type: "callout",
+      tone: block.variant === "warning" ? "warning" : "tip",
+      ...(block.title ? { title: block.title } : {}),
+      content: block.content,
+    };
+  }
+
+  if (isBlockOfType(block, "key-point")) {
+    return {
+      id: block.id,
+      type: "callout",
+      tone: "key-point",
+      title: block.title,
+      ...(block.points ? { points: block.points } : {}),
+      ...(block.sections ? { sections: block.sections } : {}),
+      ...(block.revealVariant ? { revealVariant: block.revealVariant } : {}),
+      ...(block.showBullet !== undefined ? { showBullet: block.showBullet } : {}),
+    };
+  }
+
+  if (isBlockOfType(block, "checklist")) {
+    return {
+      id: block.id,
+      type: "callout",
+      tone: "checklist",
+      ...(block.title ? { title: block.title } : {}),
+      checklistItems: block.items,
+    };
+  }
+
+  if (isBlockOfType(block, "formula")) {
+    return {
+      id: block.id,
+      type: "formula",
+      ...(block.title ? { title: block.title } : {}),
+      items: block.items,
+    };
+  }
+
+  if (isBlockOfType(block, "table")) {
+    const { id: _id, type: _type, title, ...tableData } = block;
+    return {
+      id: block.id,
+      type: "table",
+      ...(typeof title === "string" ? { title } : {}),
+      table: tableData,
+    };
+  }
+
+  if (isBlockOfType(block, "compare")) {
+    return {
+      id: block.id,
+      type: "compare",
+      ...(block.title ? { title: block.title } : {}),
+      ...(block.layout ? { layout: block.layout } : {}),
+      leftTitle: block.leftTitle,
+      rightTitle: block.rightTitle,
+      ...(block.keyPointRevealVariant
+        ? { keyPointRevealVariant: block.keyPointRevealVariant }
+        : {}),
+      ...(block.leftItems ? { leftItems: block.leftItems } : {}),
+      ...(block.rightItems ? { rightItems: block.rightItems } : {}),
+      ...(block.leftPoints ? { leftPoints: block.leftPoints } : {}),
+      ...(block.rightPoints ? { rightPoints: block.rightPoints } : {}),
+      ...(block.leftMedia ? { leftMedia: block.leftMedia } : {}),
+      ...(block.rightMedia ? { rightMedia: block.rightMedia } : {}),
+    };
+  }
+
+  if (isBlockOfType(block, "flow")) {
+    return {
+      id: block.id,
+      type: "diagram",
+      diagramKind: "flow",
+      title: block.title,
+      ...(block.layout ? { layout: block.layout } : {}),
+      steps: block.steps,
+    };
+  }
+
+  if (isBlockOfType(block, "mind-map")) {
+    return {
+      id: block.id,
+      type: "diagram",
+      diagramKind: "mind-map",
+      ...(block.title ? { title: block.title } : {}),
+      rootTitle: block.rootTitle,
+      ...(block.rootSubtitle ? { rootSubtitle: block.rootSubtitle } : {}),
+      ...(block.rootTone ? { rootTone: block.rootTone } : {}),
+      ...(block.maxWidth ? { maxWidth: block.maxWidth } : {}),
+      branches: block.branches,
+      ...(block.footerFlow ? { footerFlow: block.footerFlow } : {}),
+      ...(block.modeToggle ? { modeToggle: block.modeToggle } : {}),
+    };
+  }
+
+  if (isBlockOfType(block, "card-grid")) {
+    return {
+      id: block.id,
+      type: "diagram",
+      diagramKind: "card-grid",
+      ...(block.title ? { title: block.title } : {}),
+      ...(block.columns !== undefined ? { columns: block.columns } : {}),
+      cards: block.cards,
+    };
+  }
+
+  if (isBlockOfType(block, "accordion")) {
+    return {
+      id: block.id,
+      type: "diagram",
+      diagramKind: "accordion",
+      ...(block.title ? { title: block.title } : {}),
+      ...(block.allowMultiple !== undefined
+        ? { allowMultiple: block.allowMultiple }
+        : {}),
+      items: block.items,
+    };
+  }
+
+  if (isBlockOfType(block, "media")) {
+    return {
+      id: block.id,
+      type: "media",
+      ...(block.title ? { title: block.title } : {}),
+      src: block.src,
+      alt: block.alt,
+      ...(block.caption ? { caption: block.caption } : {}),
+      ...(block.maxWidth ? { maxWidth: block.maxWidth } : {}),
+      ...(block.ratio ? { ratio: block.ratio } : {}),
+      ...(block.mediaType ? { mediaType: block.mediaType } : {}),
+    };
+  }
+
+  if (
+    isBlockOfType(block, "argument-structure") ||
+    isBlockOfType(block, "argument-sort") ||
+    isBlockOfType(block, "material-highlight") ||
+    isBlockOfType(block, "cta-panel")
+  ) {
+    return {
+      id: block.id,
+      type: "interactive-drill",
+      drillKind: block.type,
+      ...(block.title ? { title: block.title } : {}),
+      payload: block,
+    };
+  }
+
+  return null;
+}
+
+export function compileLessonIR(
+  input: CompilePageInput,
+  options: {
+    courseKey: string;
+    allCourseStems: readonly string[];
+    tuxingOptionNotes?: TuxingOptionNotesMap;
+  },
+): LessonIR {
+  const { page, order, chapterTitle, groupTitle, keypoints } = input;
+  const { courseKey, allCourseStems, tuxingOptionNotes } = options;
+
+  const samePageExampleStems = page.blocks
+    .filter((block): block is RawExampleRevealBlock =>
+      isBlockOfType(block, "example-reveal"),
+    )
+    .map((block) => richTextToPlain(block.stem));
+  const samePageExampleStemsCompact = samePageExampleStems.map((s) =>
+    s.replace(/\s+/gu, ""),
+  );
+
+  const stats: LessonCleaningStats = {
+    originalBlockCount: page.blocks.length,
+    teachBlockCount: 0,
+    practiceQuestionCount: 0,
+    removedSourceCompare: 0,
+    removedStepDrill: 0,
+    removedDuplicateArgStructure: 0,
+    removedDuplicateCalcInput: 0,
+    convertedCalcInput: 0,
+    extractedPdfPages: 0,
+    restoredOptionNotes: 0,
+    normalizedSourceLabels: 0,
+    markedGmatOrFiveOption: 0,
+    splitPracticeGroups: 0,
+  };
+
+  const teachBlocks: TeachBlockIR[] = [];
+  const practiceQuestions: PracticeQuestionIR[] = [];
+  const sourcePages: SourcePageRefIR[] = [];
+  const seenSourcePageNums = new Set<number>();
+
+  for (const block of page.blocks) {
+    // 1. 彻底清除申论块与归档工程来源元块（-provenance）
+    if (block.type.startsWith("shenlun-") || block.id.endsWith("-provenance")) {
+      continue;
+    }
+
+    // 2. 清除单源/自我引用的 source-compare（保留真正有 secondary 对照源的）
+    if (isBlockOfType(block, "source-compare")) {
+      if (!hasSecondarySource(block)) {
+        stats.removedSourceCompare += 1;
+        continue;
+      }
+      teachBlocks.push({
+        id: block.id,
+        type: "compare",
+        ...(block.title ? { title: block.title } : {}),
+        leftTitle: block.leftTitle ?? "其他流派 / 原稿",
+        rightTitle: block.rightTitle ?? "本站精讲",
+        leftItems: block.quotes.map((q) => ({
+          content: [
+            { text: `[${q.sourceName}] `, style: "strong" },
+            ...(typeof q.text === "string" ? [{ text: q.text }] : q.text),
+          ],
+        })),
+        rightItems: block.ourReading.map((p) => ({ content: p })),
+      });
+      continue;
+    }
+
+    // 3. 清除 step-drill（防止先剧透或题后重复刷 & qq01/q120 泄漏）
+    if (isBlockOfType(block, "step-drill")) {
+      stats.removedStepDrill += 1;
+      continue;
+    }
+
+    // 4. 精准剔除剧透同页例题的 argument-structure
+    if (
+      isBlockOfType(block, "argument-structure") &&
+      isDuplicateArgumentStructure(block, samePageExampleStemsCompact)
+    ) {
+      stats.removedDuplicateArgStructure += 1;
+      continue;
+    }
+
+    // 5. 抽离原稿 pdf-page 到 sourcePages[]
+    if (isBlockOfType(block, "pdf-page")) {
+      stats.extractedPdfPages += 1;
+      if (!seenSourcePageNums.has(block.pageNumber)) {
+        seenSourcePageNums.add(block.pageNumber);
+        sourcePages.push({
+          id: block.id,
+          pageNumber: block.pageNumber,
+          ...(block.title ? { title: block.title } : {}),
+          ...(block.sourceLabel ? { sourceLabel: block.sourceLabel } : {}),
+          src: block.src,
+          alt: block.alt,
+          ...(block.caption ? { caption: block.caption } : {}),
+          ocrText: block.ocrText,
+          ...(block.width !== undefined ? { width: block.width } : {}),
+          ...(block.height !== undefined ? { height: block.height } : {}),
+        });
+      }
+      continue;
+    }
+
+    // 6. 资料分析 calc-input：去重，保留独立新题转化为 PracticeQuestionIR
+    if (isBlockOfType(block, "calc-input")) {
+      if (isDuplicateCalcInput(block, samePageExampleStems, allCourseStems)) {
+        stats.removedDuplicateCalcInput += 1;
+        continue;
+      }
+      stats.convertedCalcInput += 1;
+      const rawSource = (block.source ?? "").trim();
+      const sourceLabel =
+        rawSource.length === 0 || WAIT_CHECK_RE.test(rawSource)
+          ? "讲义估算练"
+          : rawSource;
+      practiceQuestions.push({
+        id: block.id,
+        courseKey,
+        lessonId: page.id,
+        kind: "numeric-estimate",
+        methodHintTitle: block.title?.trim() || null,
+        sourceLabel,
+        sourceTier: "handout-drill",
+        isRealQuestion: false,
+        isFiveOption: false,
+        sourcePageNumbers: extractSourcePages(rawSource),
+        keypoints,
+        stem: block.prompt,
+        options: [],
+        answer: String(block.answerValue),
+        estimateSpec: {
+          answerValue: block.answerValue,
+          tolerance: block.tolerance,
+          ...(block.unit ? { unit: block.unit } : {}),
+          ...(block.hint ? { hint: block.hint } : {}),
+        },
+        analysis: block.explanation,
+      });
+      continue;
+    }
+
+    // 7. 标准选择题 example-reveal -> PracticeQuestionIR（剥离剧透标题 + 恢复图形 644 条选项解析 + 题源分级）
+    if (isBlockOfType(block, "example-reveal")) {
+      const rawOptions = block.options ?? [];
+      const srcMeta = normalizeQuestionSource(block, rawOptions.length);
+      if (srcMeta.normalized) stats.normalizedSourceLabels += 1;
+      if (srcMeta.markedGmatOrFive) stats.markedGmatOrFiveOption += 1;
+
+      const tuxingFallback =
+        courseKey === "tuxing" && tuxingOptionNotes
+          ? tuxingOptionNotes[block.id]
+          : undefined;
+
+      const options: PracticeOptionIR[] = rawOptions.map((opt) => {
+        const existingPlain =
+          opt.note !== undefined ? richTextToPlain(opt.note) : "";
+        const fallback = tuxingFallback?.[opt.key];
+
+        if (existingPlain.length === 0 && fallback && fallback.note.trim().length > 0) {
+          stats.restoredOptionNotes += 1;
+          return {
+            key: opt.key,
+            ...(opt.text !== undefined ? { text: opt.text } : {}),
+            ...(opt.media ? { media: opt.media } : {}),
+            note: fallback.note,
+            noteTone:
+              opt.key === block.answer ? "positive" : "negative",
+          };
+        }
+
+        const resolvedTone =
+          existingPlain.length > 0
+            ? (opt.noteTone ?? (opt.key === block.answer ? "positive" : "negative"))
+            : opt.noteTone;
+
+        return {
+          key: opt.key,
+          ...(opt.text !== undefined ? { text: opt.text } : {}),
+          ...(opt.media ? { media: opt.media } : {}),
+          ...(opt.note !== undefined ? { note: opt.note } : {}),
+          ...(resolvedTone ? { noteTone: resolvedTone } : {}),
+        };
+      });
+
+      const methodHintTitle = block.title?.trim() || null;
+
+      practiceQuestions.push({
+        id: block.id,
+        courseKey,
+        lessonId: page.id,
+        kind: "choice",
+        methodHintTitle,
+        sourceLabel: srcMeta.sourceLabel,
+        sourceTier: srcMeta.sourceTier,
+        isRealQuestion: srcMeta.isRealQuestion,
+        isFiveOption: srcMeta.isFiveOption,
+        sourcePageNumbers: extractSourcePages(block.source ?? ""),
+        keypoints,
+        stem: block.stem,
+        ...(block.stemTable ? { stemTable: block.stemTable } : {}),
+        ...(block.stemMedia ? { stemMedia: block.stemMedia } : {}),
+        ...(block.stemMediaLayout
+          ? { stemMediaLayout: block.stemMediaLayout }
+          : {}),
+        options,
+        answer: block.answer,
+        analysis: block.analysis,
+        ...(block.analysisSupplements
+          ? { analysisSupplements: block.analysisSupplements }
+          : {}),
+        ...(block.hintTerms ? { hintTerms: block.hintTerms } : {}),
+        ...(block.reviewOf ? { reviewOf: block.reviewOf } : {}),
+        ...(block.variantOf ? { variantOf: block.variantOf } : {}),
+        ...(block.sharedMedia !== undefined
+          ? { sharedMedia: block.sharedMedia }
+          : {}),
+      });
+      continue;
+    }
+
+    // 8. 剩余合法教学块收敛至 9 种正交原语
+    const converted = convertRawBlockToTeachBlock(block);
+    if (converted) {
+      teachBlocks.push(converted);
+    }
+  }
+
+  const trimmedTeachBlocks = trimTrailingOrphanHeadings(teachBlocks).map((b) =>
+    sanitizeTeachNode(b),
+  );
+  const { groups: practiceGroups, splitCount } =
+    buildPracticeGroups(practiceQuestions);
+
+  sourcePages.sort((a, b) => a.pageNumber - b.pageNumber);
+
+  stats.teachBlockCount = trimmedTeachBlocks.length;
+  stats.practiceQuestionCount = practiceQuestions.length;
+  stats.splitPracticeGroups = splitCount;
+
+  return {
+    irVersion: IR_SCHEMA_VERSION,
+    courseKey,
+    lessonId: page.id,
+    title: page.title,
+    subtitle: page.subtitle ?? null,
+    chapterTitle,
+    groupTitle,
+    order,
+    keypoints,
+    intro: page.intro ?? null,
+    triggerCard: deriveTriggerCard(page, trimmedTeachBlocks),
+    teachBlocks: trimmedTeachBlocks,
+    practiceQuestions,
+    practiceGroups,
+    sourcePages,
+    cleaning: stats,
+  };
+}
+
+export function compileCourseIR(context: CompileCourseContext): {
+  manifest: CourseManifestIR;
+  lessons: LessonIR[];
+} {
+  const allCourseStems: string[] = [];
+  for (const item of context.pages) {
+    for (const block of item.page.blocks) {
+      if (isBlockOfType(block, "example-reveal")) {
+        allCourseStems.push(richTextToPlain(block.stem));
+      }
+    }
+  }
+
+  const lessons = context.pages.map((pageInput) =>
+    compileLessonIR(pageInput, {
+      courseKey: context.courseKey,
+      allCourseStems,
+      tuxingOptionNotes: context.tuxingOptionNotes,
+    }),
+  );
+
+  const lessonSummaries: CourseLessonSummaryIR[] = lessons.map((lesson) => ({
+    lessonId: lesson.lessonId,
+    title: lesson.title,
+    chapterTitle: lesson.chapterTitle,
+    groupTitle: lesson.groupTitle,
+    order: lesson.order,
+    keypoints: lesson.keypoints,
+    teachBlockCount: lesson.teachBlocks.length,
+    questionCount: lesson.practiceQuestions.length,
+    practiceGroupCount: lesson.practiceGroups.length,
+    sourcePageCount: lesson.sourcePages.length,
+  }));
+
+  const totals: CourseManifestIR["totals"] = {
+    lessons: lessons.length,
+    teachBlocks: 0,
+    practiceQuestions: 0,
+    realExamQuestions: 0,
+    handoutDrillQuestions: 0,
+    gmatExtQuestions: 0,
+    fiveOptionQuestions: 0,
+    sourcePages: 0,
+    removedSourceCompare: 0,
+    removedStepDrill: 0,
+    removedDuplicateArgStructure: 0,
+    removedDuplicateCalcInput: 0,
+    convertedCalcInput: 0,
+    restoredOptionNotes: 0,
+    normalizedSourceLabels: 0,
+    splitPagesCount: 0,
+  };
+
+  for (const lesson of lessons) {
+    totals.teachBlocks += lesson.teachBlocks.length;
+    totals.practiceQuestions += lesson.practiceQuestions.length;
+    totals.sourcePages += lesson.sourcePages.length;
+    totals.removedSourceCompare += lesson.cleaning.removedSourceCompare;
+    totals.removedStepDrill += lesson.cleaning.removedStepDrill;
+    totals.removedDuplicateArgStructure +=
+      lesson.cleaning.removedDuplicateArgStructure;
+    totals.removedDuplicateCalcInput += lesson.cleaning.removedDuplicateCalcInput;
+    totals.convertedCalcInput += lesson.cleaning.convertedCalcInput;
+    totals.restoredOptionNotes += lesson.cleaning.restoredOptionNotes;
+    totals.normalizedSourceLabels += lesson.cleaning.normalizedSourceLabels;
+    if (lesson.practiceGroups.length > 1) totals.splitPagesCount += 1;
+
+    for (const q of lesson.practiceQuestions) {
+      if (q.sourceTier === "real-exam") totals.realExamQuestions += 1;
+      else if (q.sourceTier === "gmat-ext") totals.gmatExtQuestions += 1;
+      else totals.handoutDrillQuestions += 1;
+      if (q.isFiveOption) totals.fiveOptionQuestions += 1;
+    }
+  }
+
+  const manifest: CourseManifestIR = {
+    irVersion: IR_SCHEMA_VERSION,
+    generatedAt: context.generatedAt ?? new Date().toISOString(),
+    courseKey: context.courseKey,
+    title: context.title,
+    subtitle: context.subtitle,
+    moduleName: context.moduleName,
+    basePath: context.basePath,
+    sourceLabel: context.sourceLabel,
+    ...(context.sourceNote ? { sourceNote: context.sourceNote } : {}),
+    capabilities: {
+      ...context.capabilities,
+      hasPdfSources: totals.sourcePages > 0,
+      supportsCalcEstimate:
+        context.capabilities.supportsCalcEstimate || totals.convertedCalcInput > 0,
+      hasFiveOptionExt: totals.fiveOptionQuestions > 0 || totals.gmatExtQuestions > 0,
+    },
+    lessons: lessonSummaries,
+    totals,
+  };
+
+  return { manifest, lessons };
+}

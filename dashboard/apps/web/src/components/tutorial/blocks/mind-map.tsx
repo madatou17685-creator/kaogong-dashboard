@@ -47,7 +47,7 @@ const TONE_BADGE: Record<string, string> = {
 };
 
 function toneBorder(tone?: string): string {
-  return (tone && TONE_BORDER[tone]) || "border-laccent";
+  return (tone && TONE_BORDER[tone]) || "border-l-accent";
 }
 
 function toneBadge(tone?: string): string {

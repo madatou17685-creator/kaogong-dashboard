@@ -14,6 +14,10 @@ import { EMPTY, formatInt, formatPercent } from "@/lib/format";
 import { loadErrorsPage } from "@/lib/queries/errors-loader";
 import type { ErrorsPageData } from "@/lib/queries/errors";
 import { formatTopCluster } from "@/lib/top-cluster";
+import {
+  resolveKeypointTutorialLink,
+  resolveModuleTutorialLink,
+} from "@kg/tutorial";
 
 export const metadata: Metadata = {
   title: "错题",
@@ -104,15 +108,26 @@ function ModuleDistribution({ data }: { data: ErrorsPageData }) {
       <ul className="space-y-3">
         {rows.map((row) => {
           const pct = total > 0 ? row.active / total : 0;
+          const moduleTutorial = resolveModuleTutorialLink(row.module);
           return (
             <li key={row.module} className="min-w-0">
               <div className="flex items-baseline justify-between gap-3 text-xs">
-                <span
-                  className="min-w-0 truncate text-ink"
-                  title={row.module}
-                >
-                  {moduleLabel(row.module)}
-                </span>
+                <div className="flex min-w-0 items-baseline gap-2">
+                  <span
+                    className="min-w-0 truncate text-ink"
+                    title={row.module}
+                  >
+                    {moduleLabel(row.module)}
+                  </span>
+                  {moduleTutorial ? (
+                    <Link
+                      href={moduleTutorial.href}
+                      className="shrink-0 text-2xs text-accent hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+                    >
+                      学方法 →
+                    </Link>
+                  ) : null}
+                </div>
                 <span className="shrink-0 num text-muted">
                   <span className="text-ink">{formatInt(row.active)}</span> 道
                   <span className="mx-1 text-subtle">·</span>
@@ -274,36 +289,50 @@ function ClusterTable({ data }: { data: ErrorsPageData }) {
             </tr>
           </thead>
           <tbody>
-            {data.clusters.map((row, index) => (
-              <tr
-                key={`${row.keypointId}-${row.path}`}
-                className="border-b border-line/70 transition-colors last:border-b-0 hover:bg-surface-2/50"
-              >
-                <td className="px-3 py-3 num text-subtle">
-                  {index + 1}
-                </td>
-                <td className="min-w-0 px-3 py-3">
-                  <p className="truncate text-ink" title={row.path}>
-                    {row.leafName}
-                  </p>
-                  <p
-                    className="hidden truncate text-2xs text-subtle sm:block"
-                    title={row.path}
-                  >
-                    {row.path}
-                  </p>
-                </td>
-                <td className="hidden px-3 py-3 text-xs text-muted sm:table-cell">
-                  {moduleLabel(row.module)}
-                </td>
-                <td className="px-3 py-3 text-right font-medium num text-ink">
-                  {formatInt(row.n)}
-                </td>
-                <td className="px-3 py-3 text-right num text-muted">
-                  {formatPercent(row.share, 2)}
-                </td>
-              </tr>
-            ))}
+            {data.clusters.map((row, index) => {
+              const tutorial = resolveKeypointTutorialLink(row.path);
+              return (
+                <tr
+                  key={`${row.keypointId}-${row.path}`}
+                  className="border-b border-line/70 transition-colors last:border-b-0 hover:bg-surface-2/50"
+                >
+                  <td className="px-3 py-3 num text-subtle">
+                    {index + 1}
+                  </td>
+                  <td className="min-w-0 px-3 py-3">
+                    <div className="flex items-baseline gap-2">
+                      <p className="min-w-0 truncate text-ink" title={row.path}>
+                        {row.leafName}
+                      </p>
+                      {tutorial ? (
+                        <Link
+                          href={tutorial.href}
+                          className="shrink-0 rounded-[4px] border border-line px-1.5 py-0.5 text-2xs text-accent hover:border-accent/60 hover:bg-surface-2 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+                          title={`前往${tutorial.label}`}
+                        >
+                          教程 →
+                        </Link>
+                      ) : null}
+                    </div>
+                    <p
+                      className="hidden truncate text-2xs text-subtle sm:block"
+                      title={row.path}
+                    >
+                      {row.path}
+                    </p>
+                  </td>
+                  <td className="hidden px-3 py-3 text-xs text-muted sm:table-cell">
+                    {moduleLabel(row.module)}
+                  </td>
+                  <td className="px-3 py-3 text-right font-medium num text-ink">
+                    {formatInt(row.n)}
+                  </td>
+                  <td className="px-3 py-3 text-right num text-muted">
+                    {formatPercent(row.share, 2)}
+                  </td>
+                </tr>
+              );
+            })}
           </tbody>
         </table>
       </div>

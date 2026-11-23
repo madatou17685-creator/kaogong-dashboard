@@ -50,6 +50,12 @@ import { shenlunAnnotationGroup } from "./checks/shenlun-annotation.ts";
 import { shenlunEvidenceGroup } from "./checks/shenlun-evidence.ts";
 import { suansuanGroup } from "./checks/suansuan.ts";
 import {
+  dingyiGroup,
+  irGroup,
+} from "./checks/tutorial-ir.ts";
+import { tutorialWorkbenchGroup } from "./checks/tutorial-workbench.ts";
+import { tutorialPracticeGroup } from "./checks/tutorial-practice.ts";
+import {
   lunzhengGroup,
   m15Group,
   shenlunFangfaGroup,
@@ -289,6 +295,10 @@ async function main(): Promise<void> {
     lunzhengGroup,
     tuxingGroup,
     shuliangGroup,
+    dingyiGroup,
+    irGroup,
+    tutorialWorkbenchGroup,
+    tutorialPracticeGroup,
     shenlunFangfaGroup,
     shenlunGroup,
     shenlunHubGroup,
