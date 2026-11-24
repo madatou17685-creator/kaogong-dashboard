@@ -505,6 +505,89 @@ const DINGYI: CheatsheetSection[] = [
   },
 ];
 
+const YITUOWU: CheatsheetSection[] = [
+  {
+    id: "ytw-intro",
+    title: "一、一拖五四大问法与一步推理铁律",
+    rows: [
+      {
+        left: "四类设问策略",
+        right: "①一定为真→据条件顺推（禁代入）；②一定为假→代入找矛盾；③可能为真→填满不矛盾即选；④紧盯独立附加条件",
+      },
+      {
+        left: "跨问条件继承",
+        right: "无附加条件的第 1 问结论可直接带入后续各问；凡带「如果……」附加条件的结论仅限该问",
+      },
+      {
+        left: "核心一步推理",
+        right: "A or B ⇔ ¬A → B；¬(A → B) ⇔ A 且 ¬B；假设 A 同时推出 B 与 ¬B ⇒ 事实真必为 ¬A",
+      },
+    ],
+  },
+  {
+    id: "ytw-queue",
+    title: "二、队列型五大条件与大跨度相交",
+    rows: [
+      {
+        left: "统一符号方向",
+        right: "全题只用“＜”或只用“＞”；先定确定位→顺序压缩首尾→[绑定块]（注意是否可互换）→隔离→推理",
+      },
+      {
+        left: "大跨度绑定相交",
+        right: "两间隔绑定块占格数之和 ＞ 队列总长 ⇒ 二者必须相交（优先枚举仅有的 ~2 种交叠构型）",
+      },
+      {
+        left: "空间满额与隔离",
+        right: "互斥两类总数 == 容器数 ⇒ 每格必含其一；剩余元素总数亦等长时，剩余元素互相绝对隔离",
+      },
+      {
+        left: "圆桌环形定向",
+        right: "面向圆心：左手边＝顺时针数，右手边＝逆时针数；利用位置冲突排重",
+      },
+    ],
+  },
+  {
+    id: "ytw-group",
+    title: "三、分组型四大套路与等价转换",
+    rows: [
+      {
+        left: "套路 1–2：标准 & 两次分组找交集",
+        right: "仅剩 2 席且 2 元素各占 1 边 ⇒ 二者不同组；多维选拔分两次建组，人数交叠卡唯一交集",
+      },
+      {
+        left: "套路 3：先定组空间规模",
+        right: "不给固定组数时先列 5 分 3 组（2,2,1）或 7 分 3 组（1,2,4/1,3,3/2,2,3），再用后件占 1 席必假逆否反推",
+      },
+      {
+        left: "套路 4：分类分组传递链",
+        right: "A ≠ B 且 B = C ⇒ A ≠ C；同类别不共组 + 绑定块整移 + 对称平行元素同步排除",
+      },
+      {
+        left: "至多/至少转换",
+        right: "至少 1 个在 1 组 ⇔ 至多 1 个不在 1 组 ⇔ ¬A₁ → B₁；至多 1 个在 1 组 ⇔ 至少 1 个不在 1 组",
+      },
+    ],
+  },
+  {
+    id: "ytw-hybrid-sudoku",
+    title: "四、队列 + 分组混合型与数独秒杀技",
+    rows: [
+      {
+        left: "混合型两步走",
+        right: "先贴 3~4 组时间队列上下界，再用组内名额上限（2 席绑定块进不去余 1 席组）一锤定音",
+      },
+      {
+        left: "标准与对角线数独",
+        right: "围绕目标格找交叉：缺一锁定 / 同行剩 2 排 1（高频） / 同行剩 3 排 2 / 对角线压中间格",
+      },
+      {
+        left: "异形粗线宫拐角法",
+        right: "优先盯住拐角/L 形区：当同一直线上 4 格被同线已知元素屏蔽时，拐角独苗直接锁定",
+      },
+    ],
+  },
+];
+
 const CHEATSHEETS: Record<string, CheatsheetSection[]> = {
   xingshi: XINGSHI,
   lunzheng: LUNZHENG,
@@ -513,6 +596,7 @@ const CHEATSHEETS: Record<string, CheatsheetSection[]> = {
   ziliaofenxi: ZILIAOFENXI,
   shuliang: SHULIANG,
   dingyi: DINGYI,
+  yituowu: YITUOWU,
 };
 
 export function getTutorialCheatsheet(

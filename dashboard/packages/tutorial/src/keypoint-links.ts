@@ -4,6 +4,7 @@ import { SHULIANG_KEYPOINTS } from "./shuliang-keypoints.ts";
 import { TUXING_KEYPOINTS } from "./tuxing-keypoints.ts";
 import { XINGSHI_KEYPOINTS } from "./xingshi-keypoints.ts";
 import { YANYU_KEYPOINTS } from "./yanyu-keypoints.ts";
+import { YITUOWU_KEYPOINTS } from "./yituowu-keypoints.ts";
 import { ZILIAOFENXI_KEYPOINTS } from "./ziliaofenxi-keypoints.ts";
 
 export interface TutorialLinkTarget {
@@ -55,6 +56,11 @@ const COURSE_META: Record<string, CourseLinkMeta> = {
     courseKey: "dingyi",
     courseTitle: "定义判断",
     basePath: "/tutorials/dingyi",
+  },
+  yituowu: {
+    courseKey: "yituowu",
+    courseTitle: "一拖五（薛睿）",
+    basePath: "/tutorials/yituowu",
   },
 };
 
@@ -110,6 +116,7 @@ function buildReverseIndex(): {
   }> = [
     { courseKey: "ziliaofenxi", table: ZILIAOFENXI_KEYPOINTS },
     { courseKey: "yanyu", table: YANYU_KEYPOINTS },
+    { courseKey: "yituowu", table: YITUOWU_KEYPOINTS },
     { courseKey: "xingshi", table: XINGSHI_KEYPOINTS },
     { courseKey: "lunzheng", table: LUNZHENG_KEYPOINTS },
     { courseKey: "tuxing", table: TUXING_KEYPOINTS },
@@ -253,7 +260,7 @@ export function resolveKeypointTutorialLink(
     return toTarget("tuxing", "tuxing-c1-p0", "图形推理方法");
   }
   if (normalized.startsWith("判断推理 > 逻辑判断 > 组合排列")) {
-    return toTarget("xingshi", "xingshi-c7-p1", "形式逻辑 · 组合排列");
+    return toTarget("yituowu", "yituowu-c1-p1", "一拖五（薛睿）· 组合排列");
   }
   if (normalized.startsWith("判断推理 > 逻辑判断")) {
     return toTarget("lunzheng", "lunzheng-c0-p1", "逻辑判断方法");

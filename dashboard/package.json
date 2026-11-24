@@ -63,6 +63,7 @@
     "tutorial:build:tuxing": "node --experimental-strip-types scripts/build-tuxing.ts",
     "tutorial:build:shuliang": "node --experimental-strip-types scripts/build-shuliang.ts",
     "tutorial:build:dingyi": "node --experimental-strip-types scripts/build-dingyi.ts",
+    "tutorial:build:yituowu": "node --experimental-strip-types scripts/build-yituowu.ts",
     "tutorial:ir": "node --experimental-strip-types scripts/build-tutorial-ir.ts",
     "tutorial:build:shenlun": "node --experimental-strip-types scripts/build-shenlun.ts",
     "tutorial:build:shenlun-fangfa": "node --experimental-strip-types scripts/build-shenlun-fangfa.ts",

@@ -249,7 +249,7 @@ export function NotebookWorkbench({
           </Link>
         }
         title="个人讲义夹"
-        description="沉淀错题档案、收藏母题、上下文随堂笔记与全 7 门行测考前总速查手册（均持久化在 learning.db）。"
+        description={`沉淀错题档案、收藏母题、上下文随堂笔记与全 ${data.cheatsheetCourses.length} 门行测考前总速查手册（均持久化在 learning.db）。`}
         actions={
           <Link
             href="/tutorials/practice?mode=due"
@@ -283,7 +283,7 @@ export function NotebookWorkbench({
                 `笔记与书签 (${noteItems.length + bookmarkItems.length})`,
                 NotebookPen,
               ],
-              ["cheatsheet", "全行测速查手册 (7 课)", BookOpen],
+              ["cheatsheet", `全行测速查手册 (${data.cheatsheetCourses.length} 课)`, BookOpen],
             ] as const
           ).map(([id, label, Icon]) => {
             const active = tab === id;
@@ -316,7 +316,7 @@ export function NotebookWorkbench({
               onChange={(e) => setCourseFilter(e.target.value)}
               className="h-8 rounded-control border border-line bg-surface px-2.5 text-xs text-ink"
             >
-              <option value="all">全部 7 门课程</option>
+              <option value="all">全部 {data.cheatsheetCourses.length} 门课程</option>
               {data.courses.map((c) => (
                 <option key={c.courseKey} value={c.courseKey}>
                   {c.title}

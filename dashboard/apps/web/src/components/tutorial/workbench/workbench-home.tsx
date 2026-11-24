@@ -125,7 +125,7 @@ export function WorkbenchHome({ data }: { data: WorkbenchHomeData }) {
   return (
     <div className="space-y-8">
       <PageHeader
-        eyebrow="学习工作台 / 行测 7 课"
+        eyebrow={`学习工作台 / 行测 ${visibleCourses.length} 课`}
         title="行测诊断学习台"
         description={
           <span className="num">

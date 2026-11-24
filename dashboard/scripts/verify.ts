@@ -43,6 +43,7 @@ import { suansuanGroup } from "./checks/suansuan.ts";
 import {
   dingyiGroup,
   irGroup,
+  yituowuGroup,
 } from "./checks/tutorial-ir.ts";
 import { tutorialWorkbenchGroup } from "./checks/tutorial-workbench.ts";
 import { tutorialPracticeGroup } from "./checks/tutorial-practice.ts";
@@ -286,6 +287,7 @@ async function main(): Promise<void> {
     tuxingGroup,
     shuliangGroup,
     dingyiGroup,
+    yituowuGroup,
     irGroup,
     tutorialWorkbenchGroup,
     tutorialPracticeGroup,

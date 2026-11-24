@@ -151,6 +151,16 @@ export const COURSE_RECOGNITION_CATEGORIES: Record<
     { key: "dy-multi-std", label: "多定义常规锁定", hint: "直奔问法指明的目标定义，警惕平行定义项偷换" },
     { key: "dy-multi-hard", label: "多定义硬特征排他", hint: "多例证匹配先挑主体最窄、条件最硬的定义破局" },
   ],
+  yituowu: [
+    { key: "ytw-intro", label: "导学与前置形式逻辑", hint: "区分一定真（顺推）、一定假（代入找矛盾）、可能真（填满不冲突）与一步推理" },
+    { key: "ytw-queue-method", label: "队列型五大条件与大跨度", hint: "确定/顺序/绑定/隔离/推理五条件，空间和超长则两跨度必相交" },
+    { key: "ytw-queue-exam", label: "队列型国考真题", hint: "首问直接代入排除送分，无附加条件结论向下传递" },
+    { key: "ytw-group-method", label: "分组型四大套路", hint: "标准分组、两次分组找交集、先定组空间规模、分类分组传递链" },
+    { key: "ytw-group-exam", label: "分组型国考真题", hint: "盯死人数分布（1+1+3 / 1+2+2），利用最小组与逆否入口切入" },
+    { key: "ytw-hybrid", label: "队列+分组混合型", hint: "先贴 3~4 组时间队列，再卡组内席位上限与局部先后顺序" },
+    { key: "ytw-sudoku", label: "数独与异形拐角宫", hint: "行列交叉缺一锁定、同行剩 2/3 排斥，异形数独先攻拐角格" },
+    { key: "ytw-drills", label: "17 套题本实战演练", hint: "队列 10 套、分组 3 套、混合 4 套，强化极限时间下模型迁移" },
+  ],
 };
 
 function findCategory(
@@ -290,6 +300,18 @@ export function resolveRecognitionCategory(input: {
       if (lessonId === "dingyi-c5-p1") return findCategory(courseKey, "dy-multi-std");
       if (lessonId === "dingyi-c6-p1") return findCategory(courseKey, "dy-multi-hard");
       return findCategory(courseKey, "dy-subject");
+    }
+
+    case "yituowu": {
+      if (lessonId.startsWith("yituowu-c1")) return findCategory(courseKey, "ytw-intro");
+      if (lessonId.startsWith("yituowu-c2")) return findCategory(courseKey, "ytw-queue-method");
+      if (lessonId.startsWith("yituowu-c3")) return findCategory(courseKey, "ytw-queue-exam");
+      if (lessonId.startsWith("yituowu-c4")) return findCategory(courseKey, "ytw-group-method");
+      if (lessonId.startsWith("yituowu-c5")) return findCategory(courseKey, "ytw-group-exam");
+      if (lessonId.startsWith("yituowu-c6")) return findCategory(courseKey, "ytw-hybrid");
+      if (lessonId.startsWith("yituowu-c7")) return findCategory(courseKey, "ytw-sudoku");
+      if (lessonId.startsWith("yituowu-c8")) return findCategory(courseKey, "ytw-drills");
+      return findCategory(courseKey, "ytw-intro");
     }
 
     default:

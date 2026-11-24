@@ -53,7 +53,7 @@ const MODE_OPTIONS: Array<{
   {
     mode: "recognize",
     label: "题型秒判",
-    desc: "隐去选项，15 秒内锁定全 7 课互斥解题模型，专治考场想不到方法",
+    desc: "隐去选项，15 秒内锁定全行测互斥解题模型，专治考场想不到方法",
     icon: Zap,
   },
   {
@@ -573,7 +573,7 @@ export function PracticeHub({
         title="统一刷题与复习引擎"
         description={
           <span className="num">
-            全 7 门行测通用原地刷题 · 题库共 {homeData.totalQuestions} 题 · 今日到期{" "}
+            全 {homeData.courses.length} 门行测通用原地刷题 · 题库共 {homeData.totalQuestions} 题 · 今日到期{" "}
             {homeData.totalDue} 题 · 已排期 {homeData.totalScheduled} 题
           </span>
         }
@@ -663,7 +663,7 @@ export function PracticeHub({
               onChange={(e) => setCourseKey(e.target.value)}
               className="h-9 rounded-control border border-line bg-surface-2 px-2.5 text-xs text-ink"
             >
-              <option value="all">全部 7 门行测 ({homeData.totalQuestions} 题)</option>
+              <option value="all">全部 {homeData.courses.length} 门行测 ({homeData.totalQuestions} 题)</option>
               {homeData.courses.map((c) => (
                 <option key={c.courseKey} value={c.courseKey}>
                   {c.title} ({c.questionCount} 题

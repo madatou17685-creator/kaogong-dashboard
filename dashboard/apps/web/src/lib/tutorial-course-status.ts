@@ -15,6 +15,8 @@ const TUTORIAL_COURSE_CODES: Record<string, string> = {
   lunzheng: "LZ",
   tuxing: "TX",
   shuliang: "SL",
+  dingyi: "DY",
+  yituowu: "YTW",
 };
 
 export function tutorialCourseCode(tutorialKey: string): string {

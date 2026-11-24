@@ -10,9 +10,9 @@ import {
   type PracticeCandidate,
 } from "./practice-engine.ts";
 
-test("practice-engine: 全 7 门行测课互斥识别分类覆盖完整且无作业/重复陷阱", () => {
+test("practice-engine: 全 8 门行测课互斥识别分类覆盖完整且无作业/重复陷阱", () => {
   const manifests = loadAllXingceCourseManifestsIR(DASHBOARD_ROOT);
-  assert.equal(manifests.length, 7);
+  assert.equal(manifests.length, 8);
 
   for (const manifest of manifests) {
     const categories = COURSE_RECOGNITION_CATEGORIES[manifest.courseKey] ?? [];

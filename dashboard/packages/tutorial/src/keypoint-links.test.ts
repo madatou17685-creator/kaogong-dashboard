@@ -75,3 +75,9 @@ test("尚未上线专项教程的分支（类比推理 / 常识）不误导去�
   assert.equal(resolveKeypointTutorialLink("判断推理 > 类比推理 > 语义关系"), null);
   assert.equal(resolveKeypointTutorialLink("常识判断 > 法律"), null);
 });
+
+test("组合排列考点优先跳转到一拖五（薛睿）课程页", () => {
+  const target = resolveKeypointTutorialLink("判断推理 > 逻辑判断 > 组合排列-材料");
+  assert.ok(target);
+  assert.equal(target.courseKey, "yituowu");
+});

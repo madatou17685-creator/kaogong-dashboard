@@ -31,6 +31,10 @@ import {
   DINGYI_KEYPOINTS,
   resolveDingyiKeypointPaths,
 } from "./dingyi-keypoints.ts";
+import {
+  YITUOWU_KEYPOINTS,
+  resolveYituowuKeypointPaths,
+} from "./yituowu-keypoints.ts";
 
 /**
  * dashboard/：本文件位于 packages/tutorial/src/registry.ts → 向上三级。
@@ -150,6 +154,17 @@ export const TUTORIAL_REGISTRY: readonly TutorialDefinition[] = [
     keypoints: DINGYI_KEYPOINTS,
   },
   {
+    key: "yituowu",
+    contentDirName: "yituowu",
+    title: "一拖五（薛睿）· 国考突破",
+    subtitle: "判断推理 · 8 章 26 讲 / 队列·分组·混合·数独 & 17 套真题演练",
+    moduleName: "判断推理",
+    basePath: "/tutorials/yituowu",
+    sourceLabel:
+      "基于薛睿 2027 国考一拖五系统理论课讲义、课堂笔记及精选 17 套练习题整理（对齐粉笔「组合排列」全部 9 个考点路径，仅个人本地学习使用）。",
+    keypoints: YITUOWU_KEYPOINTS,
+  },
+  {
     key: "shenlun",
     contentDirName: "shenlun",
     title: "申论 · 2025 江苏 A 卷",
@@ -205,6 +220,7 @@ export function resolveTutorialKeypointPaths(
   if (tutorialKey === "tuxing") return resolveTuxingKeypointPaths(pageId);
   if (tutorialKey === "shuliang") return resolveShuliangKeypointPaths(pageId);
   if (tutorialKey === "dingyi") return resolveDingyiKeypointPaths(pageId);
+  if (tutorialKey === "yituowu") return resolveYituowuKeypointPaths(pageId);
   return [];
 }
 

@@ -1,7 +1,8 @@
-import { existsSync, readFileSync } from "node:fs";
+import { existsSync, readdirSync, readFileSync } from "node:fs";
 import path from "node:path";
 import {
   DASHBOARD_ROOT,
+  YITUOWU_KEYPOINTS,
   getTutorialDefinition,
   resolveKeypointTutorialLink,
   tutorialContentDir,
@@ -14,6 +15,7 @@ import {
 } from "@kg/tutorial/ir";
 import { richTextToPlain } from "@kg/tutorial/interactive-blocks";
 import type { TeachBlockTypeIR } from "@kg/tutorial/ir-types";
+import { COURSE_RECOGNITION_CATEGORIES } from "../../apps/web/src/lib/practice-engine.ts";
 import { getTutorialCheatsheet } from "../../apps/web/src/lib/tutorial-cheatsheet.ts";
 import { openReadOnlyDb, type CheckGroup } from "./types.ts";
 
@@ -81,13 +83,13 @@ export const irGroup: CheckGroup = {
   checks: [
     {
       id: "IR-01",
-      name: "全部 7 门行测课 IR 产物落盘完整可读",
+      name: "全部 8 门行测课 IR 产物落盘完整可读",
       run: async () => {
         const keys = listXingceCourseKeys();
-        if (keys.length !== 7) {
+        if (keys.length !== 8) {
           return {
             ok: false,
-            detail: `行测课程数=${keys.length}，期望 7（${keys.join(", ")}）`,
+            detail: `行测课程数=${keys.length}，期望 8（${keys.join(", ")}）`,
           };
         }
         const problems: string[] = [];
@@ -505,6 +507,176 @@ export const dingyiGroup: CheckGroup = {
         return {
           ok: sections.length === 3 && nonEmpty,
           detail: `sections=${sections.length}, nonEmpty=${nonEmpty}`,
+        };
+      },
+    },
+  ],
+};
+
+function scanJsonText(
+  node: unknown,
+  pathLabel: string,
+  hits: string[],
+  regex: RegExp,
+): void {
+  if (typeof node === "string") {
+    const m = node.match(regex);
+    if (m) hits.push(`${pathLabel}: "${m[0]}"`);
+    return;
+  }
+  if (Array.isArray(node)) {
+    for (let i = 0; i < node.length; i += 1) {
+      scanJsonText(node[i], `${pathLabel}[${i}]`, hits, regex);
+    }
+    return;
+  }
+  if (node && typeof node === "object") {
+    for (const [k, v] of Object.entries(node as Record<string, unknown>)) {
+      if (SKIP_TEXT_KEYS.has(k)) continue;
+      scanJsonText(v, `${pathLabel}.${k}`, hits, regex);
+    }
+  }
+}
+
+export const yituowuGroup: CheckGroup = {
+  prefix: "YTW",
+  label: "判断推理 · 一拖五（薛睿）（yituowu）",
+  checks: [
+    {
+      id: "YTW-01",
+      name: "content/yituowu 26 讲结构完整并通过通用校验",
+      run: async () => {
+        const def = getTutorialDefinition("yituowu");
+        if (!def) return { ok: false, detail: "yituowu 未注册到 TUTORIAL_REGISTRY" };
+        const dir = tutorialContentDir(def);
+        const verified = verifyTutorial({ contentDir: dir });
+        const failed = verified.checks.filter((c) => !c.ok);
+        return {
+          ok: verified.ok && verified.counts.pages === 26 && verified.counts.unknownBlocks === 0,
+          detail: verified.ok
+            ? `26 页 / ${verified.counts.questions} 题 / ${verified.counts.stemTables} stemTables / unknown=0`
+            : failed.map((c) => `${c.id}:${c.detail}`).join("；"),
+        };
+      },
+    },
+    {
+      id: "YTW-02",
+      name: "yituowu IR 共 26 节、>=210 题，100% 选项诊断与解析 >=80 字且 >=12 道数独表格题",
+      run: async () => {
+        const manifest = loadCourseManifestIR("yituowu", DASHBOARD_ROOT);
+        if (!manifest || manifest.lessons.length !== 26) {
+          return {
+            ok: false,
+            detail: `lessons=${manifest?.lessons.length ?? 0}，期望 26`,
+          };
+        }
+        let totalQuestions = 0;
+        let stemTables = 0;
+        const bad: string[] = [];
+        for (const meta of manifest.lessons) {
+          const ir = loadLessonIR("yituowu", meta.lessonId, DASHBOARD_ROOT);
+          if (!ir) {
+            bad.push(`missing:${meta.lessonId}`);
+            continue;
+          }
+          for (const q of ir.practiceQuestions) {
+            totalQuestions += 1;
+            if (q.stemTable) stemTables += 1;
+            if (q.options.length !== 4 && q.options.length !== 5) {
+              bad.push(`${meta.lessonId}/${q.id}:opts=${q.options.length}`);
+            }
+            const analysisText = q.analysis.map((p) => richTextToPlain(p)).join("\n").trim();
+            if (analysisText.length < 80) {
+              bad.push(`${meta.lessonId}/${q.id}:analysis=${analysisText.length}`);
+            }
+            for (const opt of q.options) {
+              const noteText = opt.note !== undefined ? richTextToPlain(opt.note) : "";
+              if (noteText.trim().length === 0) {
+                bad.push(`${meta.lessonId}/${q.id}:${opt.key}无诊断`);
+              }
+            }
+          }
+        }
+        return {
+          ok: bad.length === 0 && totalQuestions >= 210 && stemTables >= 12,
+          detail:
+            bad.length === 0
+              ? `26 节 / ${totalQuestions} 题 / ${stemTables} 道数独 stemTable / 诊断与解析全合规`
+              : bad.slice(0, 5).join("；"),
+        };
+      },
+    },
+    {
+      id: "YTW-03",
+      name: "YITUOWU_KEYPOINTS 映射路径 100% 存在于 data/fenbi.db 考点树",
+      run: async () => {
+        const opened = await openReadOnlyDb();
+        if (!opened.db) {
+          return {
+            ok: true,
+            skipped: true,
+            detail: `skip: 只读库不可用（${opened.error ?? "unknown"}）`,
+          };
+        }
+        try {
+          const allPaths = new Set<string>();
+          for (const paths of Object.values(YITUOWU_KEYPOINTS)) {
+            for (const p of paths) allPaths.add(p);
+          }
+          const rows = opened.db
+            .prepare("SELECT path FROM keypoint_catalog WHERE path LIKE '判断推理 > 逻辑判断 > 组合排列%'")
+            .all() as Array<{ path: string }>;
+          const dbPaths = new Set(rows.map((r) => r.path));
+          const missing = [...allPaths].filter((p) => !dbPaths.has(p));
+          const linkHit = resolveKeypointTutorialLink("判断推理 > 逻辑判断 > 组合排列-材料");
+          const ok = missing.length === 0 && allPaths.size === 9 && linkHit?.courseKey === "yituowu";
+          return {
+            ok,
+            detail: ok
+              ? `全部 ${allPaths.size} 条真实「组合排列*」路径 100% 命中且链接归属 yituowu`
+              : `missing=${missing.join(",")}; mapped=${allPaths.size}; link=${linkHit?.courseKey ?? "null"}`,
+          };
+        } finally {
+          opened.db.close();
+        }
+      },
+    },
+    {
+      id: "YTW-04",
+      name: "yituowu 识别训练分类（8 类）与速查手册（4 节）齐全有效",
+      run: async () => {
+        const cats = COURSE_RECOGNITION_CATEGORIES.yituowu ?? [];
+        const sections = getTutorialCheatsheet("yituowu");
+        const nonEmpty = sections.every(
+          (s) => s.rows.length > 0 && s.rows.every((r) => r.left.trim() && r.right.trim()),
+        );
+        return {
+          ok: cats.length === 8 && sections.length === 4 && nonEmpty,
+          detail: `recognitionCats=${cats.length}, cheatsheetSections=${sections.length}, nonEmpty=${nonEmpty}`,
+        };
+      },
+    },
+    {
+      id: "YTW-05",
+      name: "content/yituowu/pages/*.json 零占位符、零泄漏题号、零草稿口吻",
+      run: async () => {
+        const pagesDir = path.join(DASHBOARD_ROOT, "content", "yituowu", "pages");
+        const files = readdirSync(pagesDir).filter((f) => f.endsWith(".json")).sort();
+        const combinedRe = new RegExp(
+          `${PLACEHOLDER_RE.source}|${LEAK_ID_RE.source}|Wait|等等|等一下|？不行|？不对|重排：|试试 `,
+          "iu",
+        );
+        const hits: string[] = [];
+        for (const file of files) {
+          const parsed = JSON.parse(readFileSync(path.join(pagesDir, file), "utf8")) as unknown;
+          scanJsonText(parsed, file, hits, combinedRe);
+        }
+        return {
+          ok: files.length === 26 && hits.length === 0,
+          detail:
+            hits.length === 0
+              ? `${files.length} 个页面 JSON 0 处违规文案`
+              : hits.slice(0, 5).join("；"),
         };
       },
     },

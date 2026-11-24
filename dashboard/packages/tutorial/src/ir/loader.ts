@@ -88,6 +88,14 @@ const DEFAULT_CAPABILITIES: Record<string, CourseCapabilitiesIR> = {
     externalDrillHref: null,
     externalDrillLabel: null,
   },
+  yituowu: {
+    hasPdfSources: false,
+    hasVisualOptions: false,
+    supportsCalcEstimate: false,
+    hasFiveOptionExt: true,
+    externalDrillHref: null,
+    externalDrillLabel: null,
+  },
 };
 
 function collectTocLabels(

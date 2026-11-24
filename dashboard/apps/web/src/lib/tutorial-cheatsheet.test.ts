@@ -2,7 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { getTutorialCheatsheet } from "./tutorial-cheatsheet.ts";
 
-test("7 门行测核心课程速查表全部存在且每节非空", () => {
+test("8 门行测核心课程速查表全部存在且每节非空", () => {
   const keys = [
     "xingshi",
     "lunzheng",
@@ -11,6 +11,7 @@ test("7 门行测核心课程速查表全部存在且每节非空", () => {
     "ziliaofenxi",
     "shuliang",
     "dingyi",
+    "yituowu",
   ];
   for (const key of keys) {
     const sections = getTutorialCheatsheet(key);
