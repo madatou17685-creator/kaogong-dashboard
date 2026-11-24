@@ -25,6 +25,8 @@ export interface TutorialSearchHit {
   snippet: string;
   source: TutorialSearchSource;
   match: TutorialSearchMatch;
+  /** 优先跳转锚点（IR 块 #ir-block-* 或练习 tab ?tab=practice&q=*） */
+  href?: string;
 }
 
 const MATCH_RANK: Record<TutorialSearchMatch, number> = {
@@ -52,7 +54,7 @@ export function dedupeAndRankSearchHits(
   return unique.slice(0, Math.max(0, limit));
 }
 
-/** 全局搜索只含 6 个行测教程；申论（moduleName=null）不参与 */
+/** 全局搜索选出行测教程；申论（moduleName=null）不参与 */
 export function selectGlobalTutorialKeys(
   definitions: readonly { key: string; moduleName: string | null }[],
 ): string[] {

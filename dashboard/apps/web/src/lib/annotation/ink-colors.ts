@@ -25,7 +25,7 @@ export const INK_DEFAULT_COLOR_ID: InkColorId = "default";
 export const INK_COLOR_PRESETS: readonly InkColorPreset[] = [
   {
     id: "default",
-    label: "主墨蓝",
+    label: "主笔陶土",
     cssVar: "--annotation-ink",
     swatch: "var(--annotation-ink)",
   },
@@ -37,7 +37,7 @@ export const INK_COLOR_PRESETS: readonly InkColorPreset[] = [
   },
   {
     id: "brass",
-    label: "黄铜金",
+    label: "琥珀金",
     hex: "#D6A63E",
     swatch: "#D6A63E",
   },

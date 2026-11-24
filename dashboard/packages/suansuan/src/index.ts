@@ -12,3 +12,4 @@ export * from "./storage.ts";
 export * from "./stats.ts";
 export * from "./methods.ts";
 export * from "./rubric.ts";
+export * from "./infinite-drill.ts";

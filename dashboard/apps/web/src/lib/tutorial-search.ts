@@ -9,7 +9,9 @@ import {
   readManifest,
   tutorialContentDir,
 } from "@kg/tutorial";
+import { loadCourseManifestIR, loadLessonIR } from "@kg/tutorial/ir";
 import type { RawBlock, RawPage } from "@kg/tutorial";
+import { getDashboardRoot } from "@/lib/db";
 import { buildSearchSignature } from "@/lib/search-signature";
 import {
   dedupeAndRankSearchHits,
@@ -35,6 +37,7 @@ interface SearchDoc {
   text: string;
   source: "note" | "scan";
   match: TutorialSearchMatch;
+  href?: string;
 }
 
 const EXCLUDED_KEYS = new Set([
@@ -162,6 +165,122 @@ function contentSignature(contentDir: string): string {
 
 const caches = new Map<string, { signature: string; docs: SearchDoc[] }>();
 
+function irSearchDocs(
+  tutorialKey: string,
+  basePath: string,
+): SearchDoc[] | null {
+  const root = getDashboardRoot();
+  const manifest = loadCourseManifestIR(tutorialKey, root);
+  if (!manifest || manifest.lessons.length === 0) return null;
+
+  const docs: SearchDoc[] = [];
+  for (const lessonMeta of manifest.lessons) {
+    const lesson = loadLessonIR(tutorialKey, lessonMeta.lessonId, root);
+    if (!lesson) continue;
+
+    const titleParts = [
+      lesson.title,
+      lesson.subtitle ?? "",
+      lesson.triggerCard?.summary ?? "",
+      ...(lesson.triggerCard?.signals ?? []),
+    ]
+      .join(" ")
+      .replace(/\s+/g, " ")
+      .trim();
+
+    docs.push({
+      pageId: lesson.lessonId,
+      pageTitle: lesson.title,
+      blockId: lesson.teachBlocks[0]?.id ?? "top",
+      blockType: null,
+      text: titleParts,
+      source: "note",
+      match: "title",
+      href: `${basePath}/${lesson.lessonId}`,
+    });
+
+    for (const block of lesson.teachBlocks) {
+      const parts: string[] = [];
+      collectText(block, parts, undefined, INTERACTIVE_SKIP_KEYS);
+      const text = parts.join(" ").replace(/\s+/g, " ").trim();
+      if (text.length > 0) {
+        docs.push({
+          pageId: lesson.lessonId,
+          pageTitle: lesson.title,
+          blockId: block.id,
+          blockType: block.type,
+          text,
+          source: "note",
+          match: "stem",
+          href: `${basePath}/${lesson.lessonId}#ir-block-${block.id}`,
+        });
+      }
+    }
+
+    for (const q of lesson.practiceQuestions) {
+      const stemParts: string[] = [];
+      collectText(
+        {
+          stem: q.stem,
+          stemTable: q.stemTable,
+          options: q.options.map((opt) => ({
+            key: opt.key,
+            text: opt.text,
+          })),
+        },
+        stemParts,
+      );
+      const stemText = stemParts.join(" ").replace(/\s+/g, " ").trim();
+      if (stemText.length > 0) {
+        docs.push({
+          pageId: lesson.lessonId,
+          pageTitle: lesson.title,
+          blockId: q.id,
+          blockType: "example-reveal",
+          text: stemText,
+          source: "note",
+          match: "stem",
+          href: `${basePath}/${lesson.lessonId}?tab=practice&q=${encodeURIComponent(q.id)}`,
+        });
+      }
+
+      const analysisParts: string[] = [];
+      collectText(q.analysis, analysisParts);
+      collectText(q.analysisSupplements, analysisParts);
+      const analysisStr = analysisParts.join(" ").replace(/\s+/g, " ").trim();
+      if (analysisStr.length > 0) {
+        docs.push({
+          pageId: lesson.lessonId,
+          pageTitle: lesson.title,
+          blockId: q.id,
+          blockType: "example-reveal",
+          text: analysisStr,
+          source: "note",
+          match: "analysis",
+          href: `${basePath}/${lesson.lessonId}?tab=practice&q=${encodeURIComponent(q.id)}`,
+        });
+      }
+    }
+
+    for (const page of lesson.sourcePages) {
+      if (page.ocrText.trim().length > 0) {
+        docs.push({
+          pageId: lesson.lessonId,
+          pageTitle: lesson.title,
+          blockId: page.id,
+          blockType: "pdf-page",
+          text: page.ocrText,
+          source: "scan",
+          match: "scan",
+          href: `${basePath}/${lesson.lessonId}`,
+        });
+      }
+    }
+  }
+
+  return docs;
+}
+
 export function getSearchIndex(contentDir: string): SearchDoc[] {
   const signature = contentSignature(contentDir);
   const cached = caches.get(contentDir);
@@ -247,6 +366,25 @@ export function getSearchIndex(contentDir: string): SearchDoc[] {
   return docs;
 }
 
+function getDocsForTutorial(
+  tutorialKey: string,
+  basePath: string,
+  contentDir: string,
+): SearchDoc[] {
+  const irKey = `ir:${tutorialKey}`;
+  const signature = contentSignature(contentDir);
+  const cached = caches.get(irKey);
+  if (cached?.signature === signature) return cached.docs;
+
+  const irDocs = irSearchDocs(tutorialKey, basePath);
+  if (irDocs && irDocs.length > 0) {
+    caches.set(irKey, { signature, docs: irDocs });
+    return irDocs;
+  }
+
+  return getSearchIndex(contentDir);
+}
+
 function makeSnippet(text: string, index: number, queryLength: number): string {
   const start = Math.max(0, index - 40);
   const end = Math.min(text.length, index + queryLength + 40);
@@ -274,7 +412,11 @@ export function searchTutorial({
   const results: TutorialSearchResult[] = [];
   const seen = new Set<string>();
 
-  for (const doc of getSearchIndex(contentDir)) {
+  for (const doc of getDocsForTutorial(
+    definition.key,
+    definition.basePath,
+    contentDir,
+  )) {
     const haystack = doc.text.toLocaleLowerCase();
     const index = haystack.indexOf(needle);
     if (index === -1) continue;
@@ -294,6 +436,7 @@ export function searchTutorial({
       snippet: makeSnippet(doc.text, index, needle.length),
       source: doc.source,
       match: doc.match,
+      ...(doc.href ? { href: doc.href } : {}),
     });
 
     if (results.length >= limit) break;

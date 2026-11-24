@@ -9,6 +9,7 @@ import { NoDataGuide, SectionEmpty } from "@/components/db-states";
 import { LoadErrorState } from "@/components/load-error-state";
 import { Heatmap } from "@/components/heatmap";
 import { Panel } from "@/components/panel";
+import { PracticeSubnav } from "@/components/section-subnav";
 import { Skeleton } from "@/components/states";
 import { Badge } from "@/components/ui/badge";
 import { PageHeader } from "@/components/ui/page-header";
@@ -124,6 +125,7 @@ async function TrendContent({
   return (
     <div className="space-y-8">
       {header}
+      <PracticeSubnav />
 
       {data.fallback ? (
         <div className="flex items-start gap-2 rounded-control border border-warning/25 bg-warning-soft px-3.5 py-2.5 text-xs leading-5 text-warning">

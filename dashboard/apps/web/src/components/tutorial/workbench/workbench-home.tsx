@@ -1,7 +1,8 @@
 "use client";
 
 import Link from "next/link";
-import { useState } from "react";
+import { useRouter } from "next/navigation";
+import { useRef, useState } from "react";
 import {
   ArrowRight,
   BookMarked,
@@ -11,6 +12,7 @@ import {
   Flame,
   RotateCcw,
   Sparkles,
+  Upload,
   Zap,
 } from "lucide-react";
 import { TutorialSearch } from "@/components/tutorial/search-dialog";
@@ -27,8 +29,12 @@ function formatPct(value: number | null | undefined, digits = 1): string {
 }
 
 export function WorkbenchHome({ data }: { data: WorkbenchHomeData }) {
+  const router = useRouter();
   const [exporting, setExporting] = useState(false);
+  const [importing, setImporting] = useState(false);
   const [exportError, setExportError] = useState<string | null>(null);
+  const [importMessage, setImportMessage] = useState<string | null>(null);
+  const fileInputRef = useRef<HTMLInputElement | null>(null);
 
   // 严格只渲染行测 7 门课（申论独立归口 /shenlun，绝不混入行测工作台）
   const visibleCourses = data.courses.filter(
@@ -62,6 +68,54 @@ export function WorkbenchHome({ data }: { data: WorkbenchHomeData }) {
       );
     } finally {
       setExporting(false);
+    }
+  };
+
+  const handleImportFile = async (
+    event: React.ChangeEvent<HTMLInputElement>,
+  ) => {
+    const file = event.target.files?.[0];
+    event.target.value = "";
+    if (!file) return;
+    if (
+      typeof window !== "undefined" &&
+      !window.confirm(
+        `确认从「${file.name}」恢复学习进度并合并写入本机 learning.db？`,
+      )
+    ) {
+      return;
+    }
+
+    setImporting(true);
+    setExportError(null);
+    setImportMessage(null);
+    try {
+      const text = await file.text();
+      const payload: unknown = JSON.parse(text);
+      const res = await fetch("/api/learning", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ action: "import-backup", payload }),
+      });
+      const json = (await res.json()) as {
+        ok?: boolean;
+        error?: string;
+        imported?: Record<string, number>;
+      };
+      if (!res.ok || !json.ok || !json.imported) {
+        throw new Error(json.error ?? `HTTP ${res.status}`);
+      }
+      const counts = json.imported;
+      setImportMessage(
+        `恢复成功：课时 ${counts.lessonProgress ?? 0} 条、题目状态 ${counts.questionStates ?? 0} 条、答题历史 ${counts.questionAttempts ?? 0} 条、笔记 ${counts.userNotes ?? 0} 条。`,
+      );
+      router.refresh();
+    } catch (err) {
+      setExportError(
+        err instanceof Error ? err.message : "恢复备份失败，请确认文件格式",
+      );
+    } finally {
+      setImporting(false);
     }
   };
 
@@ -110,13 +164,34 @@ export function WorkbenchHome({ data }: { data: WorkbenchHomeData }) {
               <Download className="size-3.5" aria-hidden />
               {exporting ? "导出中..." : "备份进度"}
             </button>
+            <input
+              ref={fileInputRef}
+              type="file"
+              accept="application/json"
+              className="hidden"
+              onChange={(event) => void handleImportFile(event)}
+            />
+            <button
+              type="button"
+              onClick={() => fileInputRef.current?.click()}
+              disabled={importing}
+              className="tap-control inline-flex items-center gap-1.5 rounded-control border border-line bg-surface px-3 py-1.5 text-xs text-muted transition-colors hover:border-line-strong hover:text-ink disabled:opacity-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+            >
+              <Upload className="size-3.5" aria-hidden />
+              {importing ? "恢复中..." : "恢复备份"}
+            </button>
           </>
         }
       />
 
       {exportError ? (
         <p className="rounded-control border border-negative/40 bg-negative-soft px-3 py-2 text-xs text-negative">
-          导出失败：{exportError}
+          操作失败：{exportError}
+        </p>
+      ) : null}
+      {importMessage ? (
+        <p className="rounded-control border border-positive/30 bg-positive-soft px-3 py-2 text-xs text-positive">
+          {importMessage}
         </p>
       ) : null}
 
@@ -130,7 +205,7 @@ export function WorkbenchHome({ data }: { data: WorkbenchHomeData }) {
           <div className="space-y-4">
             <span
               aria-hidden
-              className="inline-flex w-fit items-center gap-1.5 rounded-md border border-accent/25 bg-accent-soft px-2 py-0.5 text-2xs font-medium text-accent-strong dark:text-accent"
+              className="inline-flex w-fit items-center gap-1.5 rounded-control border border-accent/25 bg-accent-soft px-2 py-0.5 text-2xs font-medium text-accent-strong dark:text-accent"
             >
               <span className="size-1.5 rounded-full bg-accent" />
               今日处方

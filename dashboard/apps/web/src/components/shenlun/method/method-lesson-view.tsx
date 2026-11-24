@@ -213,11 +213,11 @@ export function ShenlunMethodLessonView({
     const nextMap = { ...answeredMap, [blockId]: correct };
     setAnsweredMap(nextMap);
 
-    // 完成本节所有微练题自动升级为 mastered
-    const allDone =
+    // 完成本节所有微练题且全部答对才自动升级为 mastered；存在错题保持 methods_read
+    const allCorrect =
       microPracticeBlocks.length > 0 &&
-      microPracticeBlocks.every((mp) => mp.id in nextMap);
-    if (allDone && status !== "mastered") {
+      microPracticeBlocks.every((mp) => nextMap[mp.id] === true);
+    if (allCorrect && status !== "mastered") {
       autoMarkedReadRef.current = true;
       persistLessonStatus("mastered", 100);
     }
@@ -378,7 +378,7 @@ export function ShenlunMethodLessonView({
               {block.pairs.map((pair, idx) => (
                 <div key={idx} className="space-y-1.5 px-4 py-3">
                   {pair.label && (
-                    <span className="inline-block rounded-md bg-surface-2 px-1.5 py-0.5 font-mono text-2xs text-subtle">
+                    <span className="inline-block rounded-control bg-surface-2 px-1.5 py-0.5 font-mono text-2xs text-subtle">
                       {pair.label}
                     </span>
                   )}
@@ -672,7 +672,7 @@ export function ShenlunMethodLessonView({
               {lesson.errorCauses.slice(0, 3).map((c) => (
                 <span
                   key={c}
-                  className="rounded-md border border-line bg-surface-2 px-1.5 py-0.5 text-2xs text-muted"
+                  className="rounded-control border border-line bg-surface-2 px-1.5 py-0.5 text-2xs text-muted"
                 >
                   治「{SHENLUN_ERROR_CAUSE_META[c].shortLabel}」
                 </span>
@@ -743,7 +743,7 @@ export function ShenlunMethodLessonView({
                       </span>
                       <span
                         className={cn(
-                          "shrink-0 rounded-md px-1.5 py-0.5 text-2xs font-medium",
+                          "shrink-0 rounded-control px-1.5 py-0.5 text-2xs font-medium",
                           badge.cls,
                         )}
                       >

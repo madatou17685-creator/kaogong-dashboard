@@ -6,6 +6,7 @@ import { AlertTriangle, Info, Tags } from "lucide-react";
 import { SectionEmpty } from "@/components/db-states";
 import { LoadErrorState } from "@/components/load-error-state";
 import { Panel } from "@/components/panel";
+import { WeaknessSubnav } from "@/components/section-subnav";
 import { EmptyState, Skeleton } from "@/components/states";
 import { ButtonLink } from "@/components/ui/button";
 import { PageHeader } from "@/components/ui/page-header";
@@ -191,8 +192,9 @@ function WeeklyAndAging({ data }: { data: ErrorsPageData }) {
               aria-hidden
             />
             <span>
-              自 {debt.trackingSinceDate ?? EMPTY} 起跟踪，不足 7 天
-              {debt.trackingDays > 0 ? `（tracking_days=${debt.trackingDays}）` : ""}；
+              {debt.trackingDays < 7
+                ? `自 ${debt.trackingSinceDate ?? EMPTY} 起跟踪，不足 7 天${debt.trackingDays > 0 ? `（tracking_days=${debt.trackingDays}）` : ""}；`
+                : `自 ${debt.trackingSinceDate ?? EMPTY} 起已跟踪 ${debt.trackingDays} 天，当前仅成功观测 ${debt.observationCount} 次（需至少 2 次错题本同步）；`}
               本周新增/清除返回「—」，不返回 0。
             </span>
           </p>
@@ -385,7 +387,7 @@ async function ErrorsContent() {
               </>
             }
             action={
-              <code className="rounded-md bg-surface-2 px-3 py-1.5 font-mono text-xs text-muted">
+              <code className="rounded-control bg-surface-2 px-3 py-1.5 font-mono text-xs text-muted">
                 npm run sync -- --errors
               </code>
             }
@@ -398,6 +400,7 @@ async function ErrorsContent() {
   return (
     <div className="space-y-8">
       <Header />
+      <WeaknessSubnav />
       <ScopeNotice />
 
       <StatRibbon label="错题负债指标" columns={3}>

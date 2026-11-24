@@ -1,8 +1,9 @@
 "use client";
 
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { useMemo, useState } from "react";
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, Timer } from "lucide-react";
 import type { ShenlunBankManifest } from "@kg/tutorial";
 import type { ShenlunOverviewSnapshot } from "@kg/db";
 import {
@@ -41,18 +42,55 @@ export function ShenlunHomeView({
   overview,
   methodReadCount,
   methodTotalCount,
+  defaultProvince = "all",
 }: {
   manifest: ShenlunBankManifest;
   overview: ShenlunOverviewSnapshot;
   methodReadCount: number;
   methodTotalCount: number;
+  defaultProvince?: ShenlunProvinceFilter;
 }) {
+  const router = useRouter();
   const initialPref = overview.prefs.province;
   const [province, setProvince] = useState<ShenlunProvinceFilter>(
     initialPref === "jiangsu-a" || initialPref === "zhejiang-a"
       ? initialPref
-      : "all",
+      : defaultProvince,
   );
+  const [startingPaperId, setStartingPaperId] = useState<string | null>(null);
+  const [sessionError, setSessionError] = useState<string | null>(null);
+
+  const handleStartExam = async (
+    paperId: string,
+    paperProvince: string,
+    firstQuestionHref: string,
+  ) => {
+    setStartingPaperId(paperId);
+    setSessionError(null);
+    try {
+      const res = await fetch("/api/shenlun", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          action: "startPaperSession",
+          paperId,
+          province: paperProvince,
+          examMode: true,
+          durationLimitSec: 9000,
+        }),
+      });
+      if (!res.ok) {
+        const json = (await res.json().catch(() => null)) as { error?: string } | null;
+        throw new Error(json?.error ?? `HTTP ${res.status}`);
+      }
+      router.push(firstQuestionHref);
+    } catch (err) {
+      setSessionError(
+        `开启整卷模考失败：${err instanceof Error ? err.message : "网络错误"}`,
+      );
+      setStartingPaperId(null);
+    }
+  };
 
   const handleProvinceChange = (next: ShenlunProvinceFilter) => {
     setProvince(next);
@@ -207,7 +245,7 @@ export function ShenlunHomeView({
               type="button"
               onClick={() => handleProvinceChange(opt.value)}
               className={cn(
-                "rounded-[6px] px-2.5 py-1 font-medium transition-colors",
+                "rounded-control px-2.5 py-1 font-medium transition-colors",
                 province === opt.value
                   ? "border border-line bg-surface text-ink"
                   : "border border-transparent text-muted hover:text-ink",
@@ -364,50 +402,84 @@ export function ShenlunHomeView({
           </ButtonLink>
         }
       >
-        <div className="grid gap-2 sm:grid-cols-2 lg:grid-cols-5">
+        {sessionError ? (
+          <p className="mb-3 rounded-control border border-negative/40 bg-negative-soft px-3 py-2 text-xs text-negative">
+            {sessionError}
+          </p>
+        ) : null}
+        <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5">
           {completePapers.map((paper) => {
-            const pQs = manifest.questions.filter(
-              (q) => q.paperId === paper.paperId,
-            );
-            const firstQ = pQs.sort((a, b) => a.ordinal - b.ordinal)[0];
+            const pQs = manifest.questions
+              .filter((q) => q.paperId === paper.paperId)
+              .sort((a, b) => a.ordinal - b.ordinal);
+            const firstQ = pQs[0];
+            const firstHref = firstQ
+              ? questionHref(paper.paperId, firstQ.questionKey)
+              : "/shenlun/practice?view=papers";
             const isDone = completedPaperIds.has(paper.paperId);
             const isActive = activePaperIds.has(paper.paperId);
             const answered = pQs.filter(
               (q) => (overview.questions[q.questionKey]?.submittedCount ?? 0) > 0,
             ).length;
+            const starting = startingPaperId === paper.paperId;
             return (
-              <Link
+              <div
                 key={paper.paperId}
-                href={
-                  firstQ
-                    ? questionHref(paper.paperId, firstQ.questionKey)
-                    : "/shenlun/practice?view=papers"
-                }
-                prefetch={false}
-                className="flex flex-col justify-between gap-2 rounded-card border border-line bg-surface-2/40 p-3 transition-colors hover:border-accent/40 hover:bg-surface-2/80"
+                className="flex flex-col justify-between gap-3 rounded-card border border-line bg-surface-2/40 p-3.5"
               >
-                <div className="flex items-center justify-between gap-1 text-2xs">
-                  <span className="font-mono text-subtle">
-                    {paper.year} ·{" "}
-                    {paper.province === "zhejiang-a" ? "浙江 A" : "江苏 A"}
-                  </span>
-                  <span
-                    className={cn(
-                      "rounded-[2px] px-1.5 py-0.5 text-2xs",
-                      isActive
-                        ? "bg-mark/15 text-mark"
-                        : isDone
-                          ? "bg-positive/15 text-positive"
-                          : "bg-surface text-subtle",
-                    )}
-                  >
-                    {isActive ? "进行中" : isDone ? "已模考" : "未模考"}
-                  </span>
+                <div className="space-y-1">
+                  <div className="flex items-center justify-between gap-1 text-2xs">
+                    <span className="font-mono text-subtle">
+                      {paper.year} ·{" "}
+                      {paper.province === "zhejiang-a" ? "浙江 A" : "江苏 A"}
+                    </span>
+                    <span
+                      className={cn(
+                        "rounded-[2px] px-1.5 py-0.5 text-2xs",
+                        isActive
+                          ? "bg-mark/15 text-mark"
+                          : isDone
+                            ? "bg-positive/15 text-positive"
+                            : "bg-surface text-subtle",
+                      )}
+                    >
+                      {isActive ? "模考进行中" : isDone ? "已模考" : "未模考"}
+                    </span>
+                  </div>
+                  <p className="text-xs font-medium text-ink">
+                    已写 <span className="num">{answered}/{pQs.length}</span> 题
+                  </p>
                 </div>
-                <p className="text-xs font-medium text-ink">
-                  已写 <span className="num">{answered}/{pQs.length}</span> 题
-                </p>
-              </Link>
+
+                <div className="flex flex-wrap items-center gap-1.5 pt-1">
+                  <Link
+                    href={firstHref}
+                    prefetch={false}
+                    className="inline-flex flex-1 items-center justify-center rounded-control border border-line bg-surface px-2 py-1.5 text-2xs font-medium text-ink transition-colors hover:border-line-strong hover:bg-surface-2"
+                  >
+                    自由单题练
+                  </Link>
+                  <button
+                    type="button"
+                    disabled={starting || !firstQ}
+                    onClick={() =>
+                      void handleStartExam(
+                        paper.paperId,
+                        paper.province,
+                        firstHref,
+                      )
+                    }
+                    className="inline-flex flex-1 items-center justify-center gap-1 rounded-control bg-accent px-2 py-1.5 text-2xs font-medium text-accent-ink transition-colors hover:bg-accent-strong disabled:opacity-50"
+                  >
+                    <Timer className="size-3" aria-hidden />
+                    {isActive
+                      ? "继续模考"
+                      : starting
+                        ? "启动中…"
+                        : "150分钟模考"}
+                  </button>
+                </div>
+              </div>
             );
           })}
         </div>

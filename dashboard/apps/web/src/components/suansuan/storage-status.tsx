@@ -31,7 +31,7 @@ export function SuansuanSaveBadge({
     <span
       aria-live="polite"
       data-suansuan-save-state={state}
-      className={`inline-flex items-center rounded-md border px-1.5 py-0.5 text-2xs ${tone}`}
+      className={`inline-flex items-center rounded-control border px-1.5 py-0.5 text-2xs ${tone}`}
     >
       {label}
     </span>
@@ -76,7 +76,7 @@ export function SuansuanStorageErrorBanner({
   return (
     <div
       role="alert"
-      className="rounded-md border border-negative/40 bg-negative/10 px-3 py-2 text-xs leading-5 text-negative"
+      className="rounded-control border border-negative/40 bg-negative/10 px-3 py-2 text-xs leading-5 text-negative"
     >
       <p className="font-medium">保存失败</p>
       <p className="mt-0.5 break-words">{message}</p>
@@ -84,14 +84,14 @@ export function SuansuanStorageErrorBanner({
         <button
           type="button"
           onClick={onCopy}
-          className="inline-flex min-h-11 items-center rounded-md border border-negative/40 px-2.5 text-xs font-medium hover:bg-negative/10"
+          className="inline-flex min-h-11 items-center rounded-control border border-negative/40 px-2.5 text-xs font-medium hover:bg-negative/10"
         >
           复制备份
         </button>
         <button
           type="button"
           onClick={onRetry}
-          className="inline-flex min-h-11 items-center rounded-md border border-line px-2.5 text-xs text-muted hover:text-ink"
+          className="inline-flex min-h-11 items-center rounded-control border border-line px-2.5 text-xs text-muted hover:text-ink"
         >
           重试保存
         </button>

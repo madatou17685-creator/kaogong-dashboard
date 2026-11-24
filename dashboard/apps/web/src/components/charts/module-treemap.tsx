@@ -146,7 +146,7 @@ export function ModuleTreemap({
           >
             <div
               data-treemap-label
-              className="w-fit max-w-full rounded-[6px] border border-line bg-surface/95 px-2 py-1"
+              className="w-fit max-w-full rounded-control border border-line bg-surface/95 px-2 py-1"
             >
               <p
                 className={cn(

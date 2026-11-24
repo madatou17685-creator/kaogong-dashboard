@@ -2,6 +2,7 @@
 
 import { useEffect, useRef } from "react";
 import { usePathname, useRouter } from "next/navigation";
+import { shouldSkipAutoRefreshPath } from "@/lib/auto-refresh-guard";
 import { shouldSkipFocusedElement } from "@/lib/focus-guard";
 
 const REFRESH_INTERVAL_MS = 60_000;
@@ -41,7 +42,7 @@ export function AutoRefresh() {
     lastRefreshAtRef.current = Date.now() - 1_000;
 
     const maybeRefresh = (): void => {
-      if (pathname.startsWith("/settings")) return;
+      if (shouldSkipAutoRefreshPath(pathname)) return;
       if (shouldSkip()) return;
 
       const now = Date.now();

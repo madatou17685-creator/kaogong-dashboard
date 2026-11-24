@@ -11,11 +11,14 @@ import {
   getDueReviewQueue,
   getNotebookSnapshot,
   getPracticeLedgerSnapshot,
+  getSuansuanSummary,
+  importAllLearningData,
   importLegacyLocalStorage,
   listMigratedStorageKeys,
   recordDrillRun,
   recordLessonVisit,
   recordQuestionAttempt,
+  recordSuansuanRun,
   redoQuestions,
   saveQuestionDraft,
   saveUserAnnotation,
@@ -56,7 +59,7 @@ test("learning-db: readonly 在库不存在时返回 null，写入后可读", ()
   });
 });
 
-test("learning-repo: 作答、错题立即到期、连对 3/7/14 天调度与重做保留历史", () => {
+test("learning-repo: 作答、错题次日到期、首答对不入队、连对 3/7/14 天后毕业与重做保留历史", () => {
   withTempDb((file) => {
     const db = openLearningWriter(file);
     const t0 = 1_700_000_000_000;
@@ -81,10 +84,18 @@ test("learning-repo: 作答、错题立即到期、连对 3/7/14 天调度与重
       at: t0 + 1000,
     });
     assert.equal(r1.streak, 0);
-    assert.equal(r1.dueAt, t0 + 1000);
+    assert.equal(r1.dueAt, t0 + 1000 + DAY);
 
-    // 错题立即进待复习队列
-    const due1 = getDueReviewQueue(db, { now: t0 + 2000 });
+    // 错题立即进排期但尚未到期（+1 天）
+    const scheduled = getDueReviewQueue(db, {
+      now: t0 + 2000,
+      includeScheduled: true,
+    });
+    assert.equal(scheduled.length, 1);
+    assert.equal(scheduled[0]?.isDue, false);
+
+    // 次日到期
+    const due1 = getDueReviewQueue(db, { now: t0 + 2000 + DAY });
     assert.equal(due1.length, 1);
     assert.equal(due1[0]?.isDue, true);
 
@@ -96,10 +107,10 @@ test("learning-repo: 作答、错题立即到期、连对 3/7/14 天调度与重
       choice: "D",
       correct: true,
       durationMs: 18_000,
-      at: t0 + 5000,
+      at: t0 + 5000 + DAY,
     });
     assert.equal(r2.streak, 1);
-    assert.equal(r2.dueAt, t0 + 5000 + 3 * DAY);
+    assert.equal(r2.dueAt, t0 + 5000 + 4 * DAY);
 
     // 连续答对二次 -> +7 天
     const r3 = recordQuestionAttempt(db, {
@@ -108,10 +119,45 @@ test("learning-repo: 作答、错题立即到期、连对 3/7/14 天调度与重
       source: "practice",
       choice: "D",
       correct: true,
-      at: t0 + 4 * DAY,
+      at: t0 + 5 * DAY,
     });
     assert.equal(r3.streak, 2);
-    assert.equal(r3.dueAt, t0 + 11 * DAY);
+    assert.equal(r3.dueAt, t0 + 12 * DAY);
+
+    // 连续答对三次 -> +14 天，第四次正式毕业出队
+    const r4 = recordQuestionAttempt(db, {
+      courseKey: "yanyu",
+      questionId: "yanyu-c1-p1-q01",
+      source: "practice",
+      choice: "D",
+      correct: true,
+      at: t0 + 13 * DAY,
+    });
+    assert.equal(r4.streak, 3);
+    assert.equal(r4.dueAt, t0 + 27 * DAY);
+
+    const r5 = recordQuestionAttempt(db, {
+      courseKey: "yanyu",
+      questionId: "yanyu-c1-p1-q01",
+      source: "practice",
+      choice: "D",
+      correct: true,
+      at: t0 + 28 * DAY,
+    });
+    assert.equal(r5.streak, 4);
+    assert.equal(r5.dueAt, null);
+
+    // 首答做对不入队列
+    const rFresh = recordQuestionAttempt(db, {
+      courseKey: "yanyu",
+      questionId: "yanyu-c1-p1-q02",
+      lessonId: "yanyu-c1-p1",
+      choice: "B",
+      correct: true,
+      at: t0 + 1000,
+    });
+    assert.equal(rFresh.streak, 0);
+    assert.equal(rFresh.dueAt, null);
 
     // 重做清空当前作答，但保留首答正确率、历史尝试与排期
     redoQuestions(db, {
@@ -121,7 +167,7 @@ test("learning-repo: 作答、错题立即到期、连对 3/7/14 天调度与重
     const snap = getCourseLearningSnapshot(db, "yanyu");
     const q = snap.questions["yanyu-c1-p1-q01"];
     assert.equal(q?.currentChoice, null);
-    assert.equal(q?.attemptCount, 3);
+    assert.equal(q?.attemptCount, 5);
     assert.equal(q?.firstAttemptCorrect, false);
     assert.equal(q?.latestAttemptCorrect, true);
 
@@ -358,7 +404,7 @@ test("learning-repo: getPracticeLedgerSnapshot 与 getNotebookSnapshot 跨课聚
     assert.equal(ledger.recentRuns.length, 1);
     assert.equal(ledger.recentRuns[0]?.id, "pr-1");
 
-    const notebook = getNotebookSnapshot(db, t0 + 5000);
+    const notebook = getNotebookSnapshot(db, t0 + DAY + 5000);
     assert.equal(notebook.wrongQuestions.length, 2);
     // 到期题应排在已排期题之前
     assert.equal(notebook.wrongQuestions[0]?.questionId, "dingyi-c1-p1-q01");
@@ -371,5 +417,76 @@ test("learning-repo: getPracticeLedgerSnapshot 与 getNotebookSnapshot 跨课聚
     assert.equal(notebook.bookmarks.length, 1);
 
     db.close();
+  });
+});
+
+test("learning-repo: suansuan_runs 写入汇总与 JSON v2 备份导出/恢复往返", () => {
+  withTempDb((fileA) => {
+    const dbA = openLearningWriter(fileA);
+    const now = 1_750_000_000_000;
+
+    setLessonStatus(dbA, {
+      courseKey: "yanyu",
+      lessonId: "yanyu-c1-p1",
+      status: "mastered",
+      readPercent: 100,
+      at: now - 1000,
+    });
+    recordQuestionAttempt(dbA, {
+      courseKey: "yanyu",
+      questionId: "yanyu-c1-p1-q01",
+      lessonId: "yanyu-c1-p1",
+      choice: "B",
+      correct: false,
+      at: now - 500,
+    });
+    saveUserNote(dbA, {
+      courseKey: "yanyu",
+      targetId: "yanyu-c1-p1-q01",
+      lessonId: "yanyu-c1-p1",
+      text: "因果倒置排除",
+      at: now - 400,
+    });
+    recordSuansuanRun(dbA, {
+      id: "ss-test-1",
+      mode: "infinite",
+      practiceMode: "practice",
+      label: "资料高频无限练 · 截位直除",
+      itemCount: 10,
+      answeredCount: 10,
+      correctCount: 9,
+      activeMs: 95_000,
+      at: now - 1000,
+    });
+
+    const summaryA = getSuansuanSummary(dbA, now);
+    assert.equal(summaryA.totalRuns, 1);
+    assert.equal(summaryA.last7dRuns, 1);
+    assert.equal(summaryA.last7dQuestions, 10);
+    assert.equal(summaryA.last7dCorrect, 9);
+
+    const exported = exportAllLearningData(dbA);
+    dbA.close();
+
+    withTempDb((fileB) => {
+      const dbB = openLearningWriter(fileB);
+      const res = importAllLearningData(dbB, exported);
+      assert.equal(res.imported.lessonProgress, 1);
+      assert.equal(res.imported.questionStates, 1);
+      assert.equal(res.imported.questionAttempts, 1);
+      assert.equal(res.imported.userNotes, 1);
+      assert.equal(res.imported.suansuanRuns, 1);
+
+      // 重复导入不重复追加 question_attempts
+      const res2 = importAllLearningData(dbB, exported);
+      assert.equal(res2.imported.questionAttempts, 0);
+
+      const snapB = getCourseLearningSnapshot(dbB, "yanyu");
+      assert.equal(snapB.notes["yanyu-c1-p1-q01"]?.noteText, "因果倒置排除");
+      const summaryB = getSuansuanSummary(dbB, now);
+      assert.equal(summaryB.totalRuns, 1);
+      assert.equal(summaryB.totalCorrect, 9);
+      dbB.close();
+    });
   });
 });

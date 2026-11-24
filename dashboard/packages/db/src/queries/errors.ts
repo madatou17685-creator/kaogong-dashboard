@@ -184,7 +184,9 @@ export function getWrongDebt(
     : null;
 
   const firstSeenRows = db
-    .prepare(`SELECT first_seen_at FROM wrong_questions`)
+    .prepare(
+      `SELECT first_seen_at FROM wrong_questions WHERE cleared_at IS NULL`,
+    )
     .all() as unknown as Array<{ first_seen_at: number | null }>;
   const buckets: WrongAgeBucket[] = [
     { label: "0-6 天", minDays: 0, maxDays: 6, count: 0 },

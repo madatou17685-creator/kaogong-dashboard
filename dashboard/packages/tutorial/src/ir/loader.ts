@@ -1,8 +1,8 @@
 import {
-  existsSync,
   mkdirSync,
   readFileSync,
   rmSync,
+  statSync,
   writeFileSync,
 } from "node:fs";
 import path from "node:path";
@@ -195,6 +195,13 @@ export function writeCourseIRToDisk(
   rmSync(lessonsDir, { recursive: true, force: true });
   mkdirSync(lessonsDir, { recursive: true });
 
+  const prefix = `${outDir}${path.sep}`;
+  for (const key of prebuiltJsonCache.keys()) {
+    if (key.startsWith(prefix)) {
+      prebuiltJsonCache.delete(key);
+    }
+  }
+
   writeFileSync(
     path.join(outDir, "manifest.json"),
     `${JSON.stringify(compiled.manifest, null, 2)}\n`,
@@ -217,11 +224,33 @@ const memoryCompiledCache = new Map<
   { manifest: CourseManifestIR; lessonMap: Map<string, LessonIR> }
 >();
 
+const prebuiltJsonCache = new Map<
+  string,
+  { mtimeMs: number; size: number; value: unknown }
+>();
+
 function readJsonIfExists<T>(filePath: string): T | null {
-  if (!existsSync(filePath)) return null;
+  const stat = statSync(filePath, { throwIfNoEntry: false });
+  if (!stat) {
+    prebuiltJsonCache.delete(filePath);
+    return null;
+  }
+
+  const cached = prebuiltJsonCache.get(filePath);
+  if (cached && cached.mtimeMs === stat.mtimeMs && cached.size === stat.size) {
+    return cached.value as T;
+  }
+
   try {
-    return JSON.parse(readFileSync(filePath, "utf8")) as T;
+    const parsed = JSON.parse(readFileSync(filePath, "utf8")) as T;
+    prebuiltJsonCache.set(filePath, {
+      mtimeMs: stat.mtimeMs,
+      size: stat.size,
+      value: parsed,
+    });
+    return parsed;
   } catch {
+    prebuiltJsonCache.delete(filePath);
     return null;
   }
 }
@@ -290,4 +319,5 @@ export function loadAllXingceCourseManifestsIR(
 
 export function invalidateIRMemoryCache(): void {
   memoryCompiledCache.clear();
+  prebuiltJsonCache.clear();
 }

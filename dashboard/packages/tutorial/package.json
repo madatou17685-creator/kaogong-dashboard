@@ -11,6 +11,7 @@
     "./asset-url": "./src/asset-url.ts",
     "./argument-blocks": "./src/argument-blocks.ts",
     "./interactive-blocks": "./src/interactive-blocks.ts",
+    "./keypoint-links": "./src/keypoint-links.ts",
     "./shenlun-layout": "./src/shenlun-layout/index.ts",
     "./shenlun-fangfa": "./src/shenlun-fangfa/build.ts",
     "./shenlun-fangfa/checklists": "./src/shenlun-fangfa/checklists.ts",

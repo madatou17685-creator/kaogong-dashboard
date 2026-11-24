@@ -73,19 +73,28 @@ export function fillWeekdayDistribution(
   }));
 }
 
+export interface HabitDistributionOptions {
+  /** 仅统计实际作答过题目的场次（answer_count > 0），排除只开卷未答的占位记录 */
+  answeredOnly?: boolean;
+}
+
 /**
  * 时段分布：sessions.updated_time 按 Asia/Shanghai 小时聚合。
  *
  * SQLite 的 `+8 hours` 是固定偏移（中国无夏令时），与 D6 的归日口径一致。
- * 含未完成场次：375 场都有 updated_time。
  */
-export function getTimeOfDay(db: DatabaseSync): TimeOfDaySessionBucket[] {
+export function getTimeOfDay(
+  db: DatabaseSync,
+  options: HabitDistributionOptions = {},
+): TimeOfDaySessionBucket[] {
+  const answeredClause = options.answeredOnly ? "AND answer_count > 0" : "";
   const rows = db
     .prepare(
       `SELECT CAST(strftime('%H', updated_time / 1000, 'unixepoch', '+8 hours') AS INTEGER) AS hour,
               COUNT(*) AS sessions
          FROM sessions
         WHERE updated_time IS NOT NULL
+          ${answeredClause}
         GROUP BY hour
         ORDER BY hour`,
     )
@@ -95,15 +104,19 @@ export function getTimeOfDay(db: DatabaseSync): TimeOfDaySessionBucket[] {
 
 /**
  * 星期分布：0=周日 … 6=周六，Asia/Shanghai。
- * 与 getTimeOfDay 一样含未完成场次，不按窗口过滤。
  */
-export function getWeekday(db: DatabaseSync): WeekdaySessionBucket[] {
+export function getWeekday(
+  db: DatabaseSync,
+  options: HabitDistributionOptions = {},
+): WeekdaySessionBucket[] {
+  const answeredClause = options.answeredOnly ? "AND answer_count > 0" : "";
   const rows = db
     .prepare(
       `SELECT CAST(strftime('%w', updated_time / 1000, 'unixepoch', '+8 hours') AS INTEGER) AS dow,
               COUNT(*) AS sessions
          FROM sessions
         WHERE updated_time IS NOT NULL
+          ${answeredClause}
         GROUP BY dow
         ORDER BY dow`,
     )

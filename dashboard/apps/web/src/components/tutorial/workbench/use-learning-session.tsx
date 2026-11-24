@@ -77,15 +77,17 @@ function computeNextSchedule(
   at: number,
 ): { streak: number; dueAt: number | null } {
   if (!correct) {
-    return { streak: 0, dueAt: at };
+    return { streak: 0, dueAt: at + DAY_MS };
   }
   const hadSchedule = prevDueAt !== null || prevStreak > 0;
   if (!hadSchedule) {
     return { streak: 0, dueAt: null };
   }
   const nextStreak = prevStreak + 1;
-  const days =
-    INTERVAL_DAYS[Math.min(nextStreak - 1, INTERVAL_DAYS.length - 1)] ?? 14;
+  if (nextStreak > INTERVAL_DAYS.length) {
+    return { streak: nextStreak, dueAt: null };
+  }
+  const days = INTERVAL_DAYS[nextStreak - 1] ?? 14;
   return { streak: nextStreak, dueAt: at + days * DAY_MS };
 }
 

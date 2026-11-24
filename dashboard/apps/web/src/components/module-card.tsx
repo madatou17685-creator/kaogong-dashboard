@@ -77,7 +77,7 @@ export function ModuleCard({
           <span className="h-7 w-14 shrink-0" aria-hidden />
         ) : (
           <span
-            className="shrink-0 rounded-md bg-surface-2 px-1.5 py-0.5 font-mono text-2xs num text-subtle"
+            className="shrink-0 rounded-control bg-surface-2 px-1.5 py-0.5 font-mono text-2xs num text-subtle"
             title="优先级指数：只用于排序，不是提分预测"
           >
             {data.roi.toFixed(4)}

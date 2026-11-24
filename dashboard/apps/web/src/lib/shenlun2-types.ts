@@ -31,6 +31,64 @@ export interface ShenlunScaffoldData {
   essayOutline?: ShenlunEssayOutlineScaffold;
 }
 
+export function resolveEffectiveWordLimit(
+  wordLimit: ShenlunWordLimit | null,
+  isEssay = false,
+): ShenlunWordLimit | null {
+  if (!wordLimit) {
+    return isEssay ? { min: 900, max: 1100, label: "1000字左右" } : null;
+  }
+  if (wordLimit.max !== null && wordLimit.max > 0) {
+    return wordLimit;
+  }
+  const label = wordLimit.label ?? "";
+  const rangeMatch = /(\d+)\s*[—\-～~至]\s*(\d+)\s*字/u.exec(label);
+  if (rangeMatch) {
+    const low = Number(rangeMatch[1]);
+    const high = Number(rangeMatch[2]);
+    return {
+      min: wordLimit.min ?? low,
+      max: Math.max(low, high),
+      label: wordLimit.label,
+    };
+  }
+  const approxMatch = /(?:约\s*(\d+)\s*字|(\d+)\s*字左右)/u.exec(label);
+  if (approxMatch) {
+    const target = Number(approxMatch[1] ?? approxMatch[2]);
+    return {
+      min: wordLimit.min ?? Math.round(target * 0.9),
+      max: Math.round(target * 1.1),
+      label: wordLimit.label,
+    };
+  }
+  const maxOnlyMatch = /(?:不超过\s*(\d+)\s*字|(\d+)\s*字以内)/u.exec(label);
+  if (maxOnlyMatch) {
+    const limit = Number(maxOnlyMatch[1] ?? maxOnlyMatch[2]);
+    return {
+      min: wordLimit.min,
+      max: limit,
+      label: wordLimit.label,
+    };
+  }
+  const singleMatch = /(\d+)\s*字/u.exec(label);
+  if (singleMatch) {
+    const target = Number(singleMatch[1]);
+    return {
+      min: wordLimit.min ?? Math.round(target * 0.9),
+      max: Math.round(target * 1.1),
+      label: wordLimit.label,
+    };
+  }
+  if (isEssay) {
+    return {
+      min: wordLimit.min ?? 900,
+      max: 1100,
+      label: wordLimit.label || "1000字左右",
+    };
+  }
+  return wordLimit;
+}
+
 export interface ShenlunUnifiedQuestionProjection {
   questionKey: string;
   paperId: string;

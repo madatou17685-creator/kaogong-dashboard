@@ -35,13 +35,13 @@ export default function DashboardError({
             <button
               type="button"
               onClick={() => reset()}
-              className="inline-flex h-9 items-center rounded-lg bg-accent px-3 text-xs font-medium text-accent-ink transition-colors hover:opacity-90"
+              className="inline-flex h-9 items-center rounded-control bg-accent px-3 text-xs font-medium text-accent-ink transition-colors hover:opacity-90"
             >
               重试
             </button>
             <Link
               href="/overview"
-              className="inline-flex h-9 items-center rounded-lg border border-line bg-surface px-3 text-xs text-ink transition-colors hover:border-line-strong hover:bg-surface-2"
+              className="inline-flex h-9 items-center rounded-control border border-line bg-surface px-3 text-xs text-ink transition-colors hover:border-line-strong hover:bg-surface-2"
             >
               回总览
             </Link>

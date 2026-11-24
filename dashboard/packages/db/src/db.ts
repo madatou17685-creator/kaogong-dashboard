@@ -61,6 +61,11 @@ export function openReader(file: string = dbPath()): DatabaseSync {
     timeout: 5000,
   });
   db.exec("PRAGMA busy_timeout = 5000");
+  try {
+    db.exec("PRAGMA query_only = ON");
+  } catch {
+    // readOnly: true 已限制写入；query_only 供只读查询缓存识别连接只读状态
+  }
   return db;
 }
 

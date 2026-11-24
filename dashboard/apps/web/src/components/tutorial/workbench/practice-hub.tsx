@@ -109,7 +109,7 @@ function formatScheduleText(
   correct: boolean,
 ): string {
   if (!correct) {
-    return "答错已重置至今日待复习队列（streak 清零）";
+    return "答错已加入明日复习队列（24 小时后到期，streak 清零）";
   }
   if (dueAt !== null) {
     const days = Math.max(
@@ -118,7 +118,10 @@ function formatScheduleText(
     );
     return `答对（连续第 ${Math.max(1, streak)} 次）· 下次复习：${days} 天后`;
   }
-  return "答对 · 已更新学习记录";
+  if (streak > 0) {
+    return "复习连续达标，已从复习队列毕业";
+  }
+  return "首答掌握，不重复排期";
 }
 
 function formatSeconds(sec: number): string {
@@ -167,6 +170,7 @@ export function PracticeHub({
   const [questionStates, setQuestionStates] = useState<
     Record<string, LearningQuestionState>
   >({});
+  const [questionNotes, setQuestionNotes] = useState<Record<string, string>>({});
   const [scheduleNotes, setScheduleNotes] = useState<Record<string, string>>(
     {},
   );
@@ -522,8 +526,19 @@ export function PracticeHub({
           lessonId,
         });
       },
+      noteText: questionNotes[item.question.id] ?? "",
+      onSaveNote: (questionId, text, lessonId) => {
+        setQuestionNotes((prev) => ({ ...prev, [questionId]: text }));
+        void postLearning({
+          action: "note",
+          courseKey: item.question.courseKey,
+          targetId: questionId,
+          lessonId,
+          text,
+        });
+      },
     }),
-    [postLearning, questionStates],
+    [postLearning, questionNotes, questionStates],
   );
 
   // 回炉重刷本次做错题
@@ -1027,7 +1042,8 @@ export function PracticeHub({
                   scheduleFeedback={
                     scheduleNotes[currentItem.question.id] ?? null
                   }
-                  showScratchpad={false}
+                  globalShortcuts
+                  showScratchpad={true}
                 />
               )}
             </div>

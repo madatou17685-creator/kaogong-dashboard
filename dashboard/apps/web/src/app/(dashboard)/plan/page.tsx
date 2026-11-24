@@ -10,6 +10,7 @@ import {
 } from "@/components/db-states";
 import { Panel } from "@/components/panel";
 import { ScenarioSimulator } from "@/components/scenario-simulator";
+import { WeaknessSubnav } from "@/components/section-subnav";
 import { EmptyState, Skeleton } from "@/components/states";
 import { Badge } from "@/components/ui/badge";
 import { ButtonLink } from "@/components/ui/button";
@@ -27,6 +28,8 @@ import {
 import { loadPlan } from "@/lib/queries/plan-loader";
 import type { PlanPageData, PlanWeekRow } from "@/lib/queries/plan";
 import { pickTopCluster } from "@/lib/top-cluster";
+import { resolveExamPresetByName } from "@kg/db";
+import { resolveKeypointTutorialLink } from "@kg/tutorial";
 
 export const metadata: Metadata = {
   title: "计划",
@@ -344,12 +347,15 @@ function TodayAdvice({ data }: { data: PlanPageData }) {
   const topCluster = pickTopCluster(data.clusters);
   const lastAnswered = data.habits.streak.lastAnsweredDate;
   const since = data.habits.streak.daysSinceLastAnswered;
-  const resumeHint =
-    incomplete?.name.includes("江苏") === true
-      ? `先把「${incomplete.name}」做完，比继续开新卷更划算。`
-      : current?.note
-        ? `本周计划：${current.note}；按计划推进，比继续开新卷更划算。`
-        : "按当前计划周推进，比继续开新卷更划算。";
+  const preset = resolveExamPresetByName(data.projection?.blueprintName);
+  const matchesPreset =
+    incomplete !== null &&
+    preset.sessionMatchKeywords.some((kw) => incomplete.name.includes(kw));
+  const resumeHint = matchesPreset
+    ? `可在粉笔 App 继续完成「${incomplete.name}」，再点右上角同步拉取明细。`
+    : current?.note
+      ? `本周计划：${current.note}；按计划推进，比盲目开新卷更划算。`
+      : "按当前计划周推进，比盲目开新卷更划算。";
 
   return (
     <Panel
@@ -380,40 +386,56 @@ function TodayAdvice({ data }: { data: PlanPageData }) {
             />
           ) : (
             <ol className="mt-2 divide-y divide-line">
-              {data.topRoi.map((row) => (
-                <li key={row.keypointId} className="py-2.5 first:pt-0 last:pb-0">
-                  <div className="flex items-start justify-between gap-3">
-                    <div className="flex min-w-0 items-start gap-2">
-                      <span className="mt-0.5 grid size-6 shrink-0 place-items-center rounded-md bg-surface-2 font-mono text-xs num text-muted">
-                        {row.rank}
-                      </span>
-                      <div className="min-w-0">
-                        <p className="truncate text-sm text-ink">
-                          {row.name}
-                          {row.lowSample ? (
-                            <Badge tone="warning" className="ml-2">
-                              样本不足
-                            </Badge>
-                          ) : null}
-                        </p>
-                        <p className="truncate text-2xs text-subtle" title={row.path}>
-                          {row.path}
-                        </p>
+              {data.topRoi.map((row) => {
+                const tutorial = resolveKeypointTutorialLink(row.path);
+                return (
+                  <li key={row.keypointId} className="flex items-start justify-between gap-2 py-2.5 first:pt-0 last:pb-0">
+                    <Link
+                      href={`/modules/${encodeURIComponent(row.module)}?kp=${row.keypointId}`}
+                      className="group -mx-2 -my-1 min-w-0 flex-1 rounded-control px-2 py-1 transition-colors hover:bg-surface-2/60"
+                    >
+                      <div className="flex items-start justify-between gap-3">
+                        <div className="flex min-w-0 items-start gap-2">
+                          <span className="mt-0.5 grid size-6 shrink-0 place-items-center rounded-control bg-surface-2 font-mono text-xs num text-muted">
+                            {row.rank}
+                          </span>
+                          <div className="min-w-0">
+                            <p className="truncate text-sm text-ink transition-colors group-hover:text-accent">
+                              {row.name}
+                              {row.lowSample ? (
+                                <Badge tone="warning" className="ml-2">
+                                  样本不足
+                                </Badge>
+                              ) : null}
+                            </p>
+                            <p className="truncate text-2xs text-subtle" title={row.path}>
+                              {row.path}
+                            </p>
+                          </div>
+                        </div>
+                        <span className="shrink-0 font-mono text-2xs num text-subtle">
+                          {formatIndex(row.roi)}
+                        </span>
                       </div>
-                    </div>
-                    <span className="shrink-0 font-mono text-2xs num text-subtle">
-                      {formatIndex(row.roi)}
-                    </span>
-                  </div>
-                  <div className="mt-1 flex flex-wrap gap-x-3 gap-y-0.5 pl-9 text-2xs num text-muted">
-                    <span>n {row.n}</span>
-                    <span>当前 {formatPercent(row.rawAccuracy, 1)}</span>
-                    <span className="text-negative">
-                      缺口 {(row.gap * 100).toFixed(1)}pt
-                    </span>
-                  </div>
-                </li>
-              ))}
+                      <div className="mt-1 flex flex-wrap gap-x-3 gap-y-0.5 pl-8 text-2xs num text-muted">
+                        <span>n {row.n}</span>
+                        <span>当前 {formatPercent(row.rawAccuracy, 1)}</span>
+                        <span className="text-negative">
+                          缺口 {(row.gap * 100).toFixed(1)}pt
+                        </span>
+                      </div>
+                    </Link>
+                    {tutorial ? (
+                      <Link
+                        href={tutorial.href}
+                        className="mt-0.5 shrink-0 rounded-control border border-line bg-surface px-2 py-1 text-2xs font-medium text-accent transition-colors hover:border-accent/50 hover:bg-surface-2"
+                      >
+                        学方法 →
+                      </Link>
+                    ) : null}
+                  </li>
+                );
+              })}
             </ol>
           )}
         </div>
@@ -446,7 +468,7 @@ function TodayAdvice({ data }: { data: PlanPageData }) {
                   className="mt-0.5 size-3.5 shrink-0 text-warning"
                   aria-hidden
                 />
-                已开卷未作答
+                未完成套卷
               </p>
               <p className="mt-1 line-clamp-2 text-xs leading-5 text-muted" title={incomplete.name}>
                 {incomplete.name}
@@ -454,13 +476,17 @@ function TodayAdvice({ data }: { data: PlanPageData }) {
               <p className="mt-1 text-2xs num text-subtle">
                 最后更新 {formatDateTime(incomplete.updatedTime)}
                 <span className="mx-1">·</span>
-                0 / {incomplete.questionCount > 0 ? incomplete.questionCount : data.totalQuestions} 题
+                已答 {formatInt(incomplete.answerCount)} /{" "}
+                {incomplete.questionCount > 0 ? incomplete.questionCount : data.totalQuestions} 题
+              </p>
+              <p className="mt-1 text-2xs text-subtle">
+                需在粉笔 App 内继续作答；点击可查看该场当前明细。
               </p>
               <Link
                 href={`/sessions/${incomplete.exerciseId}`}
                 className="tap-control mt-2 inline-flex items-center gap-1 text-xs text-accent transition-colors hover:text-accent-strong"
               >
-                去完成这套
+                查看套卷明细
                 <ArrowUpRight className="size-3" aria-hidden />
               </Link>
             </div>
@@ -523,7 +549,7 @@ async function PlanContent() {
             title="计划未初始化"
             description="plan_weeks 为空；先跑一次迁移，6 周计划会随 0007 种子写入。"
             action={
-              <code className="rounded-md bg-surface-2 px-3 py-1.5 font-mono text-2xs text-muted">
+              <code className="rounded-control bg-surface-2 px-3 py-1.5 font-mono text-2xs text-muted">
                 npm run db:migrate
               </code>
             }
@@ -536,6 +562,7 @@ async function PlanContent() {
   return (
     <div className="space-y-8">
       <Header />
+      <WeaknessSubnav />
       <ScopeNotice />
       <CountdownCards data={data} />
 

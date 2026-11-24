@@ -1,5 +1,4 @@
 import "katex/dist/katex.min.css";
-import "./reader.css";
 import "./workbench.css";
 import type { ReactNode } from "react";
 import { LearningMigrator } from "@/components/tutorial/learning-migrator";

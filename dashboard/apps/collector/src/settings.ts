@@ -19,7 +19,9 @@
 import { existsSync } from "node:fs";
 import type { DatabaseSync } from "node:sqlite";
 import {
+  applyExamPreset,
   dbPath,
+  getExamPreset,
   isValidExamDate,
   loadActiveBlueprint,
   openWriter,
@@ -42,6 +44,7 @@ interface RawPayload {
   action?: unknown;
   examDate?: unknown;
   modules?: unknown;
+  presetId?: unknown;
 }
 
 interface RawModule {
@@ -212,6 +215,28 @@ function updateExamDate(
   };
 }
 
+function runApplyPreset(
+  db: DatabaseSync,
+  payload: RawPayload,
+): WriterOk | WriterFail {
+  const presetId =
+    typeof payload.presetId === "string" ? payload.presetId.trim() : "";
+  const preset = getExamPreset(presetId);
+  if (!preset) {
+    return fail(`未知考情预设：${presetId || "(空)"}`);
+  }
+
+  const applied = applyExamPreset(db, preset.id);
+  const next = loadActiveBlueprint(db);
+  return {
+    ok: true,
+    action: "applyPreset",
+    blueprintId: applied.blueprintId,
+    moduleCount: applied.moduleCount,
+    examDate: next.examDate,
+  };
+}
+
 function emit(result: WriterOk | WriterFail, exitCode?: number): void {
   process.stdout.write(`${JSON.stringify(result)}\n`);
   process.exitCode = exitCode ?? (result.ok ? 0 : 1);
@@ -253,6 +278,9 @@ async function main(): Promise<void> {
         }
         if (payload.action === "updateExamDate") {
           return updateExamDate(db, payload);
+        }
+        if (payload.action === "applyPreset") {
+          return runApplyPreset(db, payload);
         }
         return fail(`未知 action：${String(payload.action)}`);
       });

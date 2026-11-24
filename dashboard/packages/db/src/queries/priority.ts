@@ -21,7 +21,13 @@
  * ROI 只用于排序，不对外显示绝对值。
  */
 import type { DatabaseSync } from "node:sqlite";
-import { getCoverageTree, getModuleCoverage } from "./coverage.ts";
+import {
+  REPORT_MODULE_ORDER,
+  gapAgainstTarget,
+  getCoverageTree,
+  type CoverageNode,
+} from "./coverage.ts";
+import { readCachedQuery } from "./read-cache.ts";
 
 export interface BlueprintModuleRow {
   module: string;
@@ -97,88 +103,90 @@ export function hasActiveBlueprint(db: DatabaseSync): boolean {
  * projection 也复用同一个 loader，避免两处各写一套校验。
  */
 export function loadActiveBlueprint(db: DatabaseSync): ActiveBlueprint {
-  const head = db
-    .prepare(
-      `SELECT id, name, exam_date, total_questions, duration_min
-         FROM blueprints WHERE is_active = 1
-        ORDER BY id LIMIT 1`,
-    )
-    .get() as unknown as BlueprintHeadRow | undefined;
+  return readCachedQuery(db, "activeBlueprint", () => {
+    const head = db
+      .prepare(
+        `SELECT id, name, exam_date, total_questions, duration_min
+           FROM blueprints WHERE is_active = 1
+          ORDER BY id LIMIT 1`,
+      )
+      .get() as unknown as BlueprintHeadRow | undefined;
 
-  if (!head) {
-    throw new NoActiveBlueprintError();
-  }
+    if (!head) {
+      throw new NoActiveBlueprintError();
+    }
 
-  const rows = db
-    .prepare(
-      `SELECT module, parent_module, question_count, target_accuracy, sort_order, note
-         FROM blueprint_modules
-        WHERE blueprint_id = ?
-        ORDER BY sort_order, module`,
-    )
-    .all(head.id) as unknown as BlueprintModuleDbRow[];
+    const rows = db
+      .prepare(
+        `SELECT module, parent_module, question_count, target_accuracy, sort_order, note
+           FROM blueprint_modules
+          WHERE blueprint_id = ?
+          ORDER BY sort_order, module`,
+      )
+      .all(head.id) as unknown as BlueprintModuleDbRow[];
 
-  if (rows.length === 0) {
-    throw new Error(`蓝图 ${head.id} 没有模块行`);
-  }
+    if (rows.length === 0) {
+      throw new Error(`蓝图 ${head.id} 没有模块行`);
+    }
 
-  const modules: BlueprintModuleRow[] = rows.map((r) => ({
-    module: r.module,
-    parentModule: r.parent_module,
-    questionCount: r.question_count,
-    targetAccuracy: r.target_accuracy,
-    sortOrder: r.sort_order,
-    note: r.note,
-  }));
+    const modules: BlueprintModuleRow[] = rows.map((r) => ({
+      module: r.module,
+      parentModule: r.parent_module,
+      questionCount: r.question_count,
+      targetAccuracy: r.target_accuracy,
+      sortOrder: r.sort_order,
+      note: r.note,
+    }));
 
-  const topLevel = modules.filter((m) => m.parentModule === null);
-  const childrenByParent = new Map<string, BlueprintModuleRow[]>();
-  for (const m of modules) {
-    if (m.parentModule === null) continue;
-    const list = childrenByParent.get(m.parentModule) ?? [];
-    list.push(m);
-    childrenByParent.set(m.parentModule, list);
-  }
+    const topLevel = modules.filter((m) => m.parentModule === null);
+    const childrenByParent = new Map<string, BlueprintModuleRow[]>();
+    for (const m of modules) {
+      if (m.parentModule === null) continue;
+      const list = childrenByParent.get(m.parentModule) ?? [];
+      list.push(m);
+      childrenByParent.set(m.parentModule, list);
+    }
 
-  const topNames = new Set(topLevel.map((m) => m.module));
-  for (const child of modules) {
-    if (child.parentModule !== null && !topNames.has(child.parentModule)) {
+    const topNames = new Set(topLevel.map((m) => m.module));
+    for (const child of modules) {
+      if (child.parentModule !== null && !topNames.has(child.parentModule)) {
+        throw new Error(
+          `蓝图子行 ${child.module} 的 parent_module=${child.parentModule} 不存在`,
+        );
+      }
+    }
+
+    const effectiveQ = new Map<string, number>();
+    for (const parent of topLevel) {
+      const children = childrenByParent.get(parent.module) ?? [];
+      const childSum = children.reduce((sum, c) => sum + c.questionCount, 0);
+      if (childSum > parent.questionCount) {
+        throw new Error(
+          `蓝图父行 ${parent.module} 的子行题量和 ${childSum} 超过父行 ${parent.questionCount}`,
+        );
+      }
+      effectiveQ.set(parent.module, parent.questionCount - childSum);
+    }
+
+    const topSum = topLevel.reduce((sum, m) => sum + m.questionCount, 0);
+    if (topSum !== head.total_questions) {
       throw new Error(
-        `蓝图子行 ${child.module} 的 parent_module=${child.parentModule} 不存在`,
+        `蓝图一级模块题量和 ${topSum} != total_questions ${head.total_questions}`,
       );
     }
-  }
 
-  const effectiveQ = new Map<string, number>();
-  for (const parent of topLevel) {
-    const children = childrenByParent.get(parent.module) ?? [];
-    const childSum = children.reduce((sum, c) => sum + c.questionCount, 0);
-    if (childSum > parent.questionCount) {
-      throw new Error(
-        `蓝图父行 ${parent.module} 的子行题量和 ${childSum} 超过父行 ${parent.questionCount}`,
-      );
-    }
-    effectiveQ.set(parent.module, parent.questionCount - childSum);
-  }
-
-  const topSum = topLevel.reduce((sum, m) => sum + m.questionCount, 0);
-  if (topSum !== head.total_questions) {
-    throw new Error(
-      `蓝图一级模块题量和 ${topSum} != total_questions ${head.total_questions}`,
-    );
-  }
-
-  return {
-    id: head.id,
-    name: head.name,
-    examDate: head.exam_date,
-    totalQuestions: head.total_questions,
-    durationMin: head.duration_min,
-    modules,
-    topLevel,
-    childrenByParent,
-    effectiveQ,
-  };
+    return {
+      id: head.id,
+      name: head.name,
+      examDate: head.exam_date,
+      totalQuestions: head.total_questions,
+      durationMin: head.duration_min,
+      modules,
+      topLevel,
+      childrenByParent,
+      effectiveQ,
+    };
+  });
 }
 
 export interface ModulePriorityRow {
@@ -259,20 +267,79 @@ export function roiScore(
   return (gap * effectiveQ * share) / (1 + Math.log(1 + unanswered));
 }
 
+function resolveEffectiveQ(
+  parent: BlueprintModuleRow,
+  children: readonly BlueprintModuleRow[],
+  moduleNode: CoverageNode | undefined,
+  tree: readonly CoverageNode[],
+): number {
+  if (children.length === 0) return parent.questionCount;
+  if (!moduleNode) {
+    const childSum = children.reduce((sum, c) => sum + c.questionCount, 0);
+    return Math.max(0, parent.questionCount - childSum);
+  }
+  let missingChildSum = 0;
+  for (const child of children) {
+    const existsInTree = tree.some(
+      (n) => n.parentId === moduleNode.keypointId && n.name === child.module,
+    );
+    if (!existsInTree) {
+      missingChildSum += child.questionCount;
+    }
+  }
+  return Math.max(0, parent.questionCount - missingChildSum);
+}
+
+function resolveBlueprintTarget(
+  node: CoverageNode,
+  blueprint: ActiveBlueprint,
+): number {
+  const children = blueprint.childrenByParent.get(node.module) ?? [];
+  for (const child of children) {
+    if (
+      node.name === child.module ||
+      node.path.includes(` > ${child.module}`)
+    ) {
+      if (child.targetAccuracy > 0) return child.targetAccuracy / 100;
+    }
+  }
+  const parent = blueprint.topLevel.find((m) => m.module === node.module);
+  if (parent && parent.targetAccuracy > 0) {
+    return parent.targetAccuracy / 100;
+  }
+  return node.target;
+}
+
+function sortRootModules(tree: readonly CoverageNode[]): CoverageNode[] {
+  const order = new Map<string, number>(
+    REPORT_MODULE_ORDER.map((name, i) => [name, i]),
+  );
+  return tree
+    .filter((n) => n.depth === 0)
+    .sort((a, b) => {
+      const ai = order.get(a.name) ?? Number.MAX_SAFE_INTEGER;
+      const bi = order.get(b.name) ?? Number.MAX_SAFE_INTEGER;
+      if (ai !== bi) return ai - bi;
+      return a.name.localeCompare(b.name);
+    });
+}
+
 /**
  * 模块级 ROI。
  *
- * 模块级 share=1，unans 用模块自己的 q−n；blueprintQ 用 effective_q。
- * 结果按 ROI 降序，供模块卡排序。判断推理 gap=0，ROI=0。
+ * 优先读取蓝图配置的 target_accuracy 计算缺口；若报告树已包含子模块直接节点，
+ * 则保留父模块完整题量（不再错误扣除子模块题量）。
  */
 export function getModulePriority(db: DatabaseSync): ModulePriorityRow[] {
   const blueprint = loadActiveBlueprint(db);
-  const modules = getModuleCoverage(db);
+  const tree = getCoverageTree(db);
+  const modules = sortRootModules(tree);
   const byName = new Map(modules.map((m) => [m.name, m]));
 
   const rows: ModulePriorityRow[] = blueprint.topLevel.map((parent) => {
     const node = byName.get(parent.module);
-    const effectiveQ = blueprint.effectiveQ.get(parent.module) ?? 0;
+    const children = blueprint.childrenByParent.get(parent.module) ?? [];
+    const effectiveQ = resolveEffectiveQ(parent, children, node, tree);
 
     if (!node) {
       return {
@@ -293,6 +360,9 @@ export function getModulePriority(db: DatabaseSync): ModulePriorityRow[] {
       };
     }
 
+    const target =
+      parent.targetAccuracy > 0 ? parent.targetAccuracy / 100 : node.target;
+    const gap = gapAgainstTarget(node.shrunkAccuracy, target);
     const unanswered = Math.max(0, node.q - node.n);
     return {
       module: node.name,
@@ -302,12 +372,12 @@ export function getModulePriority(db: DatabaseSync): ModulePriorityRow[] {
       coverage: node.coverage,
       rawAccuracy: node.rawAccuracy,
       shrunkAccuracy: node.shrunkAccuracy,
-      target: node.target,
-      gap: node.gap,
+      target,
+      gap,
       unanswered,
       blueprintQ: effectiveQ,
       blueprintFullQ: parent.questionCount,
-      roi: roiScore(node.gap, effectiveQ, 1, unanswered),
+      roi: roiScore(gap, effectiveQ, 1, unanswered),
       missing: false,
     };
   });
@@ -321,14 +391,22 @@ export function getModulePriority(db: DatabaseSync): ModulePriorityRow[] {
 /**
  * 叶子考点 ROI（n>0）。
  *
- * 叶子 = 当前快照内没有子节点。这样父/子不会同时占 Top10；
- * 分类节点仍可在覆盖率树里看。n<10 保留，但 lowSample=true。
+ * 叶子 = 当前快照内没有子节点。目标优先取蓝图模块/子模块 target_accuracy。
  */
 export function getLeafPriority(db: DatabaseSync): KeypointPriorityRow[] {
   const blueprint = loadActiveBlueprint(db);
   const tree = getCoverageTree(db);
-  const modules = getModuleCoverage(db);
+  const modules = sortRootModules(tree);
   const moduleByName = new Map(modules.map((m) => [m.name, m]));
+
+  const effectiveQByModule = new Map<string, number>();
+  for (const parent of blueprint.topLevel) {
+    const children = blueprint.childrenByParent.get(parent.module) ?? [];
+    effectiveQByModule.set(
+      parent.module,
+      resolveEffectiveQ(parent, children, moduleByName.get(parent.module), tree),
+    );
+  }
 
   const rows: Omit<KeypointPriorityRow, "rank">[] = [];
 
@@ -343,10 +421,12 @@ export function getLeafPriority(db: DatabaseSync): KeypointPriorityRow[] {
       );
     }
 
-    const effectiveQ = blueprint.effectiveQ.get(node.module) ?? 0;
+    const effectiveQ = effectiveQByModule.get(node.module) ?? 0;
     const share = node.q / moduleNode.q;
     const unanswered = Math.max(0, node.q - node.n);
-    const roi = roiScore(node.gap, effectiveQ, share, unanswered);
+    const target = resolveBlueprintTarget(node, blueprint);
+    const gap = gapAgainstTarget(node.shrunkAccuracy, target);
+    const roi = roiScore(gap, effectiveQ, share, unanswered);
 
     rows.push({
       keypointId: node.keypointId,
@@ -358,8 +438,8 @@ export function getLeafPriority(db: DatabaseSync): KeypointPriorityRow[] {
       q: node.q,
       rawAccuracy: node.rawAccuracy,
       shrunkAccuracy: node.shrunkAccuracy,
-      target: node.target,
-      gap: node.gap,
+      target,
+      gap,
       coverage: node.coverage,
       unanswered,
       share,
@@ -392,23 +472,27 @@ export function getTopRoi(db: DatabaseSync, limit = 10): KeypointPriorityRow[] {
  * 不参与 Top10，也不计算 ROI；只给覆盖/先验/缺口，供计划页决定先学什么。
  */
 export function getUnseenKeypoints(db: DatabaseSync): UnseenKeypointRow[] {
+  const blueprint = hasActiveBlueprint(db) ? loadActiveBlueprint(db) : null;
   const tree = getCoverageTree(db);
   return tree
     .filter((n) => n.isLeaf && n.n === 0)
-    .map((n) => ({
-      keypointId: n.keypointId,
-      name: n.name,
-      path: n.path,
-      module: n.module,
-      n: 0 as const,
-      q: n.q,
-      coverage: n.coverage,
-      target: n.target,
-      shrunkAccuracy: n.shrunkAccuracy,
-      gap: n.gap,
-      priorFrom: n.priorFrom,
-      priorN: n.priorN,
-    }))
+    .map((n) => {
+      const target = blueprint ? resolveBlueprintTarget(n, blueprint) : n.target;
+      return {
+        keypointId: n.keypointId,
+        name: n.name,
+        path: n.path,
+        module: n.module,
+        n: 0 as const,
+        q: n.q,
+        coverage: n.coverage,
+        target,
+        shrunkAccuracy: n.shrunkAccuracy,
+        gap: gapAgainstTarget(n.shrunkAccuracy, target),
+        priorFrom: n.priorFrom,
+        priorN: n.priorN,
+      };
+    })
     .sort((a, b) => {
       if (a.module !== b.module) return a.module.localeCompare(b.module);
       if (b.q !== a.q) return b.q - a.q;

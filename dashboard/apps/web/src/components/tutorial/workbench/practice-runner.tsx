@@ -28,6 +28,7 @@ export function PracticeRunner({
   questions,
   groups,
   hasFiveOptionExt,
+  targetQuestionId,
   nextLesson,
   onOpenSourcePage,
   onCompletionEvaluated,
@@ -38,6 +39,7 @@ export function PracticeRunner({
   questions: PracticeQuestionIR[];
   groups: PracticeGroupIR[];
   hasFiveOptionExt: boolean;
+  targetQuestionId?: string | null;
   nextLesson?: { lessonId: string; title: string } | null;
   onOpenSourcePage?: (pageNumber: number) => void;
   onCompletionEvaluated?: (accuracyPct: number) => void;
@@ -52,9 +54,23 @@ export function PracticeRunner({
   const [cursor, setCursor] = useState(0);
 
   useEffect(() => {
-    setActiveGroupId(groups[0]?.id ?? "core");
-    setCursor(0);
-  }, [lessonId, groups]);
+    if (!targetQuestionId) {
+      setActiveGroupId(groups[0]?.id ?? "core");
+      setCursor(0);
+      return;
+    }
+    const matchedGroup =
+      groups.find((g) => g.questionIds.includes(targetQuestionId)) ?? groups[0];
+    const qObj = questions.find((q) => q.id === targetQuestionId);
+    if (qObj && (qObj.sourceTier === "gmat-ext" || qObj.isFiveOption)) {
+      setFourOptionOnly(false);
+    }
+    if (matchedGroup) {
+      setActiveGroupId(matchedGroup.id);
+      const idx = matchedGroup.questionIds.indexOf(targetQuestionId);
+      setCursor(idx >= 0 ? idx : 0);
+    }
+  }, [lessonId, groups, questions, targetQuestionId]);
 
   const questionMap = useMemo(
     () => new Map(questions.map((q) => [q.id, q])),

@@ -8,6 +8,7 @@ import { TimeOfDayChart } from "@/components/charts/time-of-day-chart";
 import { WeekdayRadarChart } from "@/components/charts/weekday-radar-chart";
 import { LoadErrorState } from "@/components/load-error-state";
 import { Panel } from "@/components/panel";
+import { PracticeSubnav } from "@/components/section-subnav";
 import { EmptyState, Skeleton } from "@/components/states";
 import { Badge } from "@/components/ui/badge";
 import { PageHeader } from "@/components/ui/page-header";
@@ -17,10 +18,10 @@ import { cn } from "@/lib/cn";
 import { formatInt, formatPercent } from "@/lib/format";
 import { sheetTypeLabel } from "@/lib/sheet-type";
 import {
+  IDLE_ANSWER_SECONDS,
   SLOW_QUESTION_SECONDS,
-  SPEED_SLOW_SECONDS,
   SPEED_TARGET_PCT,
-  speedQuadrant,
+  moduleSpeedQuadrant,
   type SpeedQuadrant,
 } from "@/lib/speed";
 import type { SpeedWindow } from "@kg/db";
@@ -121,14 +122,16 @@ async function SpeedContent({
   const scatterPoints = summary.modules.flatMap((module) => {
     const scoreRatePct =
       module.paperScoreRate === null ? null : module.paperScoreRate * 100;
-    const quadrant = speedQuadrant(
+    const evalResult = moduleSpeedQuadrant(
+      module.module,
       module.secondsPerPaperQuestion,
       scoreRatePct,
+      data.preset,
     );
     if (
       module.secondsPerPaperQuestion === null ||
       scoreRatePct === null ||
-      quadrant === null
+      evalResult === null
     ) {
       return [];
     }
@@ -138,7 +141,9 @@ async function SpeedContent({
         secondsPerQuestion: module.secondsPerPaperQuestion,
         scoreRatePct,
         paperQuestions: module.paperQuestions,
-        quadrant,
+        quadrant: evalResult.quadrant,
+        budgetSec: evalResult.budgetSec,
+        paceRatio: evalResult.paceRatio,
       },
     ];
   });
@@ -159,6 +164,7 @@ async function SpeedContent({
   return (
     <div className="space-y-8">
       {header}
+      <PracticeSubnav />
 
       <div className="flex items-start gap-2 rounded-control border border-line bg-surface-2/50 px-3.5 py-2.5 text-xs leading-5 text-muted">
         <Info className="mt-0.5 size-3.5 shrink-0 text-accent" aria-hidden />
@@ -201,9 +207,10 @@ async function SpeedContent({
         title="模块速度 × 得分率"
         description={
           <span>
-            x = 秒/卷面题（0–130），y = 卷面得分率（0–100%），气泡 = 卷面题量
+            x = 秒/卷面题（自适应轴，不截断），y = 卷面得分率（0–100%），气泡 = 卷面题量
             <span className="mx-1 text-subtle">·</span>
-            阈值 x={SPEED_SLOW_SECONDS}s（江苏A 135 题 / 120 分钟）、y={SPEED_TARGET_PCT}%（目标加权取整）
+            整卷均线 x={data.avgBudgetSeconds}s（{data.preset.shortLabel} {data.preset.totalQuestions} 题 / {data.preset.examMinutes} 分钟）、y={SPEED_TARGET_PCT}%；
+            各模块按考场配速预算独立判定象限
           </span>
         }
         className="min-w-0"
@@ -217,12 +224,36 @@ async function SpeedContent({
         ) : (
           <>
             <div className="hidden md:block">
-              <SpeedScatterChart points={scatterPoints} />
+              <SpeedScatterChart
+                points={scatterPoints}
+                avgBudgetSeconds={data.avgBudgetSeconds}
+              />
+              <div className="mt-4 grid gap-2 border-t border-line pt-3 sm:grid-cols-3 lg:grid-cols-6">
+                {scatterPoints.map((point) => (
+                  <div
+                    key={point.name}
+                    className="rounded-control border border-line bg-surface-2/40 px-2.5 py-2 text-xs"
+                  >
+                    <p className="truncate font-medium text-ink">{point.name}</p>
+                    <p className="mt-0.5 num text-muted">
+                      实测 {point.secondsPerQuestion.toFixed(1)}s · 预算 {point.budgetSec}s
+                    </p>
+                    <p
+                      className={cn(
+                        "mt-0.5 text-2xs num",
+                        QUADRANT_CLASS[point.quadrant],
+                      )}
+                    >
+                      {point.quadrant}（{point.paceRatio.toFixed(2)}×）
+                    </p>
+                  </div>
+                ))}
+              </div>
             </div>
             <div className="md:hidden">
               <div className="grid grid-cols-[minmax(0,1fr)_52px_52px_58px] gap-2 border-b border-line pb-2 text-2xs text-subtle">
                 <span>模块</span>
-                <span className="text-right">秒/题</span>
+                <span className="text-right">实/预</span>
                 <span className="text-right">得分率</span>
                 <span className="text-right">象限</span>
               </div>
@@ -236,7 +267,7 @@ async function SpeedContent({
                       {point.name}
                     </span>
                     <span className="text-right num text-muted">
-                      {point.secondsPerQuestion.toFixed(1)}
+                      {point.secondsPerQuestion.toFixed(0)}/{point.budgetSec}s
                     </span>
                     <span className="text-right num text-muted">
                       {point.scoreRatePct.toFixed(1)}%
@@ -253,7 +284,7 @@ async function SpeedContent({
                 ))}
               </ul>
               <p className="mt-2 text-2xs leading-4 text-subtle">
-                390 下用清单替代散点；阈值 x&gt;{SPEED_SLOW_SECONDS}s、y&lt;{SPEED_TARGET_PCT}% 为「慢且错」。
+                390 下用清单替代散点；按模块独立配速预算与蓝图目标判定「慢且错」。
               </p>
             </div>
           </>
@@ -265,7 +296,7 @@ async function SpeedContent({
           title="时段分布"
           description={
             <span>
-              按 updated_time 的小时（Asia/Shanghai）聚合，含未完成场次
+              按 updated_time 的小时（Asia/Shanghai）聚合，仅统计已作答场次（answer_count &gt; 0）
               {peakHour ? (
                 <>
                   <span className="mx-1 text-subtle">·</span>
@@ -290,7 +321,7 @@ async function SpeedContent({
                 时段分布：峰值 {peakHour?.hour ?? "—"} 点（
                 {peakHour?.sessions ?? 0} 场）；共{" "}
                 {data.timeOfDay.reduce((sum, row) => sum + row.sessions, 0)} 场，
-                含未完成场次。
+                已排除仅开卷未作答记录。
               </p>
             </>
           )}
@@ -300,7 +331,7 @@ async function SpeedContent({
           title="每周节奏"
           description={
             <span>
-              按 updated_time 的星期聚合，含未完成场次
+              按 updated_time 的星期聚合，仅统计已作答场次（answer_count &gt; 0）
               <span className="mx-1 text-subtle">·</span>
               0=周日
               <span className="mx-1 text-subtle">·</span>
@@ -382,7 +413,12 @@ async function SpeedContent({
                     className="border-b border-line transition-colors last:border-0 hover:bg-surface-2/40"
                   >
                     <td className="whitespace-nowrap px-4 py-3 text-right font-mono num text-ink">
-                      {slowestTime(row.timeSec)}
+                      <span>{slowestTime(row.timeSec)}</span>
+                      {row.timeSec > IDLE_ANSWER_SECONDS ? (
+                        <Badge tone="warning" className="ml-2">
+                          疑似离开
+                        </Badge>
+                      ) : null}
                     </td>
                     <td className="whitespace-nowrap px-4 py-3">
                       <Badge tone={row.correct === 1 ? "positive" : "negative"}>

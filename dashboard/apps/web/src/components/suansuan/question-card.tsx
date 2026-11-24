@@ -30,7 +30,7 @@ export interface QuestionCardProps {
 }
 
 const inputClass =
-  "w-full min-h-11 rounded-lg border border-line bg-surface px-3 py-2 text-right text-xl num text-ink focus-visible:border-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent disabled:opacity-60";
+  "w-full min-h-11 rounded-control border border-line bg-surface px-3 py-2 text-right text-xl num text-ink focus-visible:border-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent disabled:opacity-60";
 
 function Fraction({
   numerator,
@@ -298,7 +298,7 @@ export function QuestionCard({
               disabled={disabled}
               onClick={() => onCompare("<")}
               aria-pressed={compareValue === "<"}
-              className="min-h-12 rounded-lg border border-line bg-surface px-3 py-2 text-base font-medium text-ink hover:border-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent disabled:opacity-60"
+              className="min-h-12 rounded-control border border-line bg-surface px-3 py-2 text-base font-medium text-ink hover:border-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent disabled:opacity-60"
             >
               小于 <span aria-hidden>&lt;</span>
             </button>
@@ -307,7 +307,7 @@ export function QuestionCard({
               disabled={disabled}
               onClick={() => onCompare(">")}
               aria-pressed={compareValue === ">"}
-              className="min-h-12 rounded-lg border border-line bg-surface px-3 py-2 text-base font-medium text-ink hover:border-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent disabled:opacity-60"
+              className="min-h-12 rounded-control border border-line bg-surface px-3 py-2 text-base font-medium text-ink hover:border-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent disabled:opacity-60"
             >
               大于 <span aria-hidden>&gt;</span>
             </button>
@@ -374,30 +374,49 @@ export function QuestionCard({
           >
             变化量 X（整数，负增长可为负）
           </label>
-          <input
-            id={`${formId}-x`}
-            ref={xRef}
-            type="text"
-            inputMode="numeric"
-            autoComplete="off"
-            enterKeyHint="done"
-            value={pairX}
-            disabled={disabled}
-            onChange={(event) =>
-              onDraftChange({ kind: "pair", a: pairA, x: event.target.value })
-            }
-            onKeyDown={(event) => {
-              if (event.key === "Enter") {
-                event.preventDefault();
-                onSubmit();
+          <div className="mt-1 flex items-center gap-1.5">
+            <button
+              type="button"
+              disabled={disabled}
+              aria-label="切换变化量 X 正负号"
+              title="切换正负号（负增长点此加减号）"
+              onClick={() => {
+                const trimmed = pairX.trimStart();
+                const toggled = trimmed.startsWith("-")
+                  ? trimmed.slice(1)
+                  : `-${trimmed}`;
+                onDraftChange({ kind: "pair", a: pairA, x: toggled });
+                xRef.current?.focus();
+              }}
+              className="tap-control inline-flex h-11 min-w-11 shrink-0 items-center justify-center rounded-control border border-line bg-surface-2 px-2.5 font-mono text-sm font-medium text-ink transition-colors hover:border-line-strong disabled:opacity-50"
+            >
+              ±
+            </button>
+            <input
+              id={`${formId}-x`}
+              ref={xRef}
+              type="text"
+              inputMode="text"
+              autoComplete="off"
+              enterKeyHint="done"
+              value={pairX}
+              disabled={disabled}
+              onChange={(event) =>
+                onDraftChange({ kind: "pair", a: pairA, x: event.target.value })
               }
-            }}
-            className={`mt-1 ${inputClass}`}
-          />
+              onKeyDown={(event) => {
+                if (event.key === "Enter") {
+                  event.preventDefault();
+                  onSubmit();
+                }
+              }}
+              className={inputClass}
+            />
+          </div>
         </div>
       </div>
       <p className="text-xs text-subtle">
-        提示：A、X 分别允许与精确值相差 1% 以内。
+        提示：基期量 A 允许与精确值相差 1% 以内；变化量 X 沿用基期量 A 精确值的 1% 作为容差。
       </p>
     </div>
   );

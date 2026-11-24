@@ -88,6 +88,14 @@ test("richTextToPlain：拼接 token 文本并归一空白", () => {
     "如果 A，那么 B。",
   );
   assert.equal(richTextToPlain("原稿 p.1"), "原稿 p.1");
+  assert.equal(
+    richTextToPlain([
+      { text: "基期值", style: "color-blue", hintTerms: ["基期"] },
+      { text: "：", style: "strong" },
+      { text: "特定对象", style: "underline-wavy", markerTone: "rose" },
+    ]),
+    "基期值：特定对象",
+  );
 });
 
 test("source-compare：合法块通过", () => {

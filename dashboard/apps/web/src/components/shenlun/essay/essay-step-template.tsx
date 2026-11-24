@@ -131,11 +131,27 @@ export function EssayStepTemplate({
     SHENLUN_TEMPLATES[0]!;
   const patterns = template.pointPatterns[genre];
 
-  // 实时 5 项防跑题体检
+  // 实时 5 项防跑题体检（覆盖全部核心词 A / B / C）
   const checks = useMemo(() => {
-    const kwA = drill.keywords.a.replace(/（.*?）/gu, "").trim();
-    const hasKwTitle = kwA.length > 0 && slots.title.includes(kwA);
-    const hasKwThesis = kwA.length > 0 && slots.thesis.includes(kwA);
+    const cleanKw = (raw?: string | null) =>
+      (raw ?? "").replace(/（.*?）/gu, "").trim();
+    const requiredKws = [
+      cleanKw(drill.keywords.a),
+      cleanKw(drill.keywords.b),
+      cleanKw(drill.keywords.c),
+    ].filter((kw) => kw.length > 0);
+    const kwJoin = requiredKws.join(" · ");
+
+    const missingInTitle = requiredKws.filter((kw) => !slots.title.includes(kw));
+    const missingInThesis = requiredKws.filter(
+      (kw) => !slots.thesis.includes(kw),
+    );
+    const missingInEnding = requiredKws.filter(
+      (kw) => !slots.ending.includes(kw),
+    );
+
+    const hasKwTitle = requiredKws.length > 0 && missingInTitle.length === 0;
+    const hasKwThesis = requiredKws.length > 0 && missingInThesis.length === 0;
     const allThreePoints =
       slots.point1.trim().length >= 6 &&
       slots.point2.trim().length >= 6 &&
@@ -144,16 +160,36 @@ export function EssayStepTemplate({
       (c) => c.evidence.trim().length >= 15,
     );
     const endingEcho =
-      slots.ending.trim().length >= 10 &&
-      (kwA.length === 0 || slots.ending.includes(kwA));
+      slots.ending.trim().length >= 10 && missingInEnding.length === 0;
+
     return [
-      { label: `标题含关键词「${kwA}」`, ok: hasKwTitle },
-      { label: `总论点紧扣「${kwA}」`, ok: hasKwThesis },
+      {
+        label:
+          missingInTitle.length > 0
+            ? `标题需含全部核心词（缺：${missingInTitle.join("、")}）`
+            : `标题含全部核心词「${kwJoin}」`,
+        ok: hasKwTitle,
+      },
+      {
+        label:
+          missingInThesis.length > 0
+            ? `总论点需扣紧「${missingInThesis.join("、")}」`
+            : `总论点扣紧「${kwJoin}」`,
+        ok: hasKwThesis,
+      },
       { label: "三条分论点已填齐", ok: allThreePoints },
       { label: "主体段已嵌入案例/论据", ok: hasEvidence },
-      { label: "结尾回扣主题词", ok: endingEcho },
+      {
+        label:
+          slots.ending.trim().length < 10
+            ? "结尾回扣主题词（至少 10 字）"
+            : missingInEnding.length > 0
+              ? `结尾需回扣核心词（缺：${missingInEnding.join("、")}）`
+              : "结尾已回扣全部主题词",
+        ok: endingEcho,
+      },
     ];
-  }, [drill.keywords.a, slots]);
+  }, [drill.keywords.a, drill.keywords.b, drill.keywords.c, slots]);
 
   const applyPatterns = () => {
     onChangeSlots({
@@ -302,7 +338,7 @@ export function EssayStepTemplate({
               onChange={(e) =>
                 onChangeSlots({ ...slots, title: e.target.value })
               }
-              placeholder={`例：${drill.referenceTitle}`}
+              placeholder="请结合全卷材料自拟标题（需包含全部核心主题词，建议对仗或点明中心论点）"
               className={cn(
                 "w-full rounded-control border bg-surface px-3 py-2 text-sm text-ink",
                 activeField === "title" ? "border-mark" : "border-line",
@@ -331,7 +367,7 @@ export function EssayStepTemplate({
               onChange={(e) =>
                 onChangeSlots({ ...slots, thesis: e.target.value })
               }
-              placeholder={`例：${drill.referenceThesis}`}
+              placeholder="用一句话点明核心词之间的内在逻辑关系（例如：以 A 为抓手，实现 B 与 C 的协同推进）"
               className={cn(
                 "w-full rounded-control border bg-surface px-3 py-2 text-xs text-ink",
                 activeField === "thesis" ? "border-mark" : "border-line",
@@ -362,7 +398,7 @@ export function EssayStepTemplate({
               onChange={(e) =>
                 onChangeSlots({ ...slots, opening: e.target.value })
               }
-              placeholder={drill.opening.text}
+              placeholder="引导结构：切入材料背景/名言引题（约50字）→ 结合题干矛盾过渡分析（约60字）→ 亮明总论点（约40字）"
               className={cn(
                 "w-full rounded-control border bg-surface p-2.5 text-xs leading-6 text-ink",
                 activeField === "opening" ? "border-mark" : "border-line",
@@ -412,7 +448,7 @@ export function EssayStepTemplate({
                 onChange={(e) =>
                   onChangeSlots({ ...slots, [fieldKey]: e.target.value })
                 }
-                placeholder={`参考方向：${drill.referencePoints[idx]?.text ?? ""}`}
+                placeholder={`请围绕本卷材料凝练第 ${idx + 1} 条分论点（参考骨架：${patterns[idx]}）`}
                 className={cn(
                   "w-full rounded-control border bg-surface px-3 py-2 text-xs text-ink",
                   activeField === fieldKey ? "border-mark" : "border-line",
@@ -515,7 +551,7 @@ export function EssayStepTemplate({
             onChange={(e) =>
               onChangeSlots({ ...slots, ending: e.target.value })
             }
-            placeholder={drill.ending.text}
+            placeholder="引导结构：重申核心论点与标题呼应（约40字）→ 联系时代背景升华意义（约50字）→ 落脚青年/治理实践展望（约40字）"
             className={cn(
               "w-full rounded-control border bg-surface p-2.5 text-xs leading-6 text-ink",
               activeField === "ending" ? "border-mark" : "border-line",

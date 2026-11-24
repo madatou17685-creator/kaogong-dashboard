@@ -36,8 +36,10 @@ export interface TopbarMeta {
   dataAsOf: number | null;
   /** 该时间来自 sync_runs 还是 report_snapshots 回退 */
   dataAsOfSource: "sync_runs" | "report_snapshots" | "none";
-  /** 最新报告快照的采集时间（仅页脚/排查） */
+  /** 最新报告快照的采集时间（仅页脚/排查与新鲜度校验） */
   reportSnapshotAt: number | null;
+  /** 最新错题本成功同步时间 */
+  wrongSyncAt: number | null;
   /** 最新 daily_rollup 重算时间（仅调试） */
   rollupAt: number | null;
   /** MAX(daily_rollup.date)，YYYY-MM-DD（Asia/Shanghai） */
@@ -67,6 +69,16 @@ export function readTopbarMeta(db: DatabaseSync): TopbarMeta {
       `SELECT MAX(captured_at) AS reportSnapshotAt FROM report_snapshots`,
     )
     .get() as { reportSnapshotAt: number | null } | undefined;
+
+  const wrongRow = db
+    .prepare(
+      `SELECT MAX(finished_at) AS wrongSyncAt
+         FROM sync_runs
+        WHERE mode = 'wrong_questions'
+          AND status = 'ok'
+          AND finished_at IS NOT NULL`,
+    )
+    .get() as { wrongSyncAt: number | null } | undefined;
 
   const rollupRow = db
     .prepare(
@@ -108,6 +120,7 @@ export function readTopbarMeta(db: DatabaseSync): TopbarMeta {
         ? "report_snapshots"
         : "none",
     reportSnapshotAt,
+    wrongSyncAt: wrongRow?.wrongSyncAt ?? null,
     rollupAt: rollupRow?.rollupAt ?? null,
     latestRollupDate: rollupRow?.latestRollupDate ?? null,
     lastRun: lastRunRow

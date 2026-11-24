@@ -3,19 +3,36 @@ import { ArrowRight } from "lucide-react";
 import { buttonStyles } from "@/components/ui/button";
 import type { TodayAction } from "@/lib/today-action";
 
-export function TodayActionPanel({ action }: { action: TodayAction }) {
+export function TodayActionPanel({
+  action,
+  secondaryActions = [],
+  daysLeft = null,
+}: {
+  action: TodayAction;
+  secondaryActions?: readonly TodayAction[];
+  daysLeft?: number | null;
+}) {
+  const isSprint = daysLeft !== null && daysLeft >= 0 && daysLeft <= 14;
+
   return (
     <section
       data-today-action={action.kind}
       className="relative flex h-full flex-col rounded-card border border-accent/25 bg-today-surface p-6 text-today-ink"
     >
-      <span
-        aria-hidden
-        className="inline-flex w-fit items-center gap-1.5 rounded-md border border-accent/25 bg-accent-soft px-2 py-0.5 text-2xs font-medium text-accent-strong dark:text-accent"
-      >
-        <span className="size-1.5 rounded-full bg-accent" />
-        今日建议
-      </span>
+      <div className="flex flex-wrap items-center justify-between gap-2">
+        <span
+          aria-hidden
+          className="inline-flex w-fit items-center gap-1.5 rounded-control border border-accent/25 bg-accent-soft px-2 py-0.5 text-2xs font-medium text-accent-strong dark:text-accent"
+        >
+          <span className="size-1.5 rounded-full bg-accent" />
+          {action.eyebrow}
+        </span>
+        {isSprint ? (
+          <span className="rounded-control border border-warning/30 bg-warning-soft px-2 py-0.5 text-2xs font-medium num text-warning">
+            冲刺 · 距考 {daysLeft} 天
+          </span>
+        ) : null}
+      </div>
 
       <Link
         href={action.href}
@@ -31,7 +48,7 @@ export function TodayActionPanel({ action }: { action: TodayAction }) {
           className={buttonStyles({
             variant: "mark",
             size: "md",
-            className: "mt-auto pt-0 w-full justify-between",
+            className: "mt-auto w-full justify-between pt-0",
           })}
         >
           {action.cta}
@@ -49,6 +66,25 @@ export function TodayActionPanel({ action }: { action: TodayAction }) {
           </span>
           <ArrowRight className="ml-2 size-3.5 shrink-0 text-muted" aria-hidden />
         </Link>
+      ) : null}
+
+      {secondaryActions.length > 0 ? (
+        <div className="mt-3 space-y-1.5 border-t border-line/70 pt-3">
+          {secondaryActions.map((extra) => (
+            <Link
+              key={`${extra.kind}-${extra.href}`}
+              href={extra.href}
+              className="flex items-center justify-between gap-2 rounded-control px-2 py-1 text-2xs text-today-muted transition-colors hover:bg-surface/60 hover:text-today-ink"
+            >
+              <span className="truncate">
+                <span className="font-medium text-accent">{extra.eyebrow}</span>
+                <span className="mx-1 text-subtle">·</span>
+                {extra.title}
+              </span>
+              <ArrowRight className="size-3 shrink-0" aria-hidden />
+            </Link>
+          ))}
+        </div>
       ) : null}
     </section>
   );

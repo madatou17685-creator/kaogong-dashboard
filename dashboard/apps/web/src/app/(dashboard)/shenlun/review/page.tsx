@@ -5,6 +5,7 @@ import { Panel } from "@/components/panel";
 import { EmptyState } from "@/components/states";
 import { ReviewCenterView } from "@/components/shenlun/review-center-view";
 import { withLearningReader } from "@/lib/learning-db";
+import { getShenlunBankQuestion } from "@/lib/shenlun-bank";
 import { SHENLUN_BANK_BUILD_COMMAND } from "@/lib/shenlun-bank-command";
 import { loadShenlunManifest } from "@/lib/shenlun2-projection";
 
@@ -54,12 +55,32 @@ export default async function ShenlunReviewRoute({
     { errorItems: [], starredAnnotations: [] },
   );
 
+  // 为错因条目解析具体评分点 / 大作文评分维度名称（pointId/criterionId -> label）
+  const pointLabelMap: Record<string, string> = {};
+  const distinctKeys = [...new Set(errorItems.map((item) => item.questionKey))];
+  await Promise.all(
+    distinctKeys.map(async (qKey) => {
+      const [paperId, qid] = qKey.split("/");
+      if (!paperId || !qid) return;
+      const res = await getShenlunBankQuestion(paperId, qid);
+      const q = res.data?.question;
+      if (!q) return;
+      for (const p of q.rubric.points) {
+        pointLabelMap[`${qKey}|point|${p.pointId}`] = p.label;
+      }
+      for (const c of q.rubric.essayCriteria) {
+        pointLabelMap[`${qKey}|essay_criterion|${c.criterionId}`] = c.label;
+      }
+    }),
+  );
+
   const initialTab = params.tab === "notebook" ? "notebook" : "errors";
 
   return (
     <ReviewCenterView
       manifest={manifest}
       errorItems={errorItems}
+      pointLabelMap={pointLabelMap}
       starredAnnotations={starredAnnotations}
       initialTab={initialTab}
     />

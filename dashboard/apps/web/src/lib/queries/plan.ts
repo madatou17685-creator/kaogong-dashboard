@@ -214,6 +214,8 @@ export function readPlan(
        FROM sessions
       WHERE status = 1
         AND sheet_type IN (1, 2)
+        AND question_count > 0
+        AND answer_count * 10 >= question_count * 9
         AND date(updated_time / 1000, 'unixepoch', '+8 hours')
             BETWEEN ? AND ?`,
   );

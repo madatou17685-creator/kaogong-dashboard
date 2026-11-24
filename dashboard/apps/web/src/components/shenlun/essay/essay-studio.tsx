@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import {
   BookMarked,
   Check,
@@ -13,11 +13,13 @@ import {
   X,
 } from "lucide-react";
 import type {
+  ShenlunAttemptRecord,
   ShenlunEssayAssetRecord,
   ShenlunEssayStudioSnapshot,
   ShenlunEssayWorkRecord,
   ShenlunQuestionWorkspaceData,
 } from "@kg/db";
+import type { ShenlunBankProvince } from "@kg/tutorial/shenlun-bank";
 import type { ShenlunEssayDrill } from "@kg/tutorial/shenlun-essay-drills";
 import {
   ESSAY_MASTER_CHEAT_SHEETS,
@@ -48,6 +50,16 @@ import { cn } from "@/lib/cn";
 
 export type EssayStudioStep = "drill" | "template" | "write";
 
+export interface EssayStudioSummary {
+  questionKey: string;
+  paperId: string;
+  questionId: string;
+  year: number;
+  province: ShenlunBankProvince;
+  keywordA: string;
+  themeType: ShenlunEssayDrill["themeType"];
+}
+
 export interface EssayStudioItem {
   question: ShenlunUnifiedQuestionProjection;
   drill: ShenlunEssayDrill;
@@ -64,26 +76,33 @@ function parseJson<T>(raw: string | null | undefined, fallback: T): T {
 }
 
 export function EssayStudio({
-  items,
+  summaries,
+  initialItem,
+  initialSubmittedKeys,
   initialSnapshot,
-  initialQuestionKey,
   initialStep,
   initialOpenMaterials,
 }: {
-  items: readonly EssayStudioItem[];
+  summaries: readonly EssayStudioSummary[];
+  initialItem: EssayStudioItem;
+  initialSubmittedKeys: readonly string[];
   initialSnapshot: ShenlunEssayStudioSnapshot;
-  initialQuestionKey: string | null;
   initialStep: EssayStudioStep;
   initialOpenMaterials: boolean;
 }) {
+  const [loadedItems, setLoadedItems] = useState<
+    Record<string, EssayStudioItem>
+  >(() => ({
+    [initialItem.question.questionKey]: initialItem,
+  }));
   const [provinceFilter, setProvinceFilter] = useState<
     "all" | "jiangsu-a" | "zhejiang-a"
   >("all");
   const [questionKey, setQuestionKey] = useState<string>(
-    initialQuestionKey && items.some((i) => i.question.questionKey === initialQuestionKey)
-      ? initialQuestionKey
-      : (items[0]?.question.questionKey ?? ""),
+    initialItem.question.questionKey,
   );
+  const [loadingKey, setLoadingKey] = useState<string | null>(null);
+  const [loadError, setLoadError] = useState<string | null>(null);
   const [step, setStep] = useState<EssayStudioStep>(initialStep);
   const [workByQ, setWorkByQ] = useState<
     Record<string, ShenlunEssayWorkRecord>
@@ -106,28 +125,135 @@ export function EssayStudio({
   } | null>(null);
   const [cheatSheetOpen, setCheatSheetOpen] = useState(false);
   const [copiedCheatId, setCopiedCheatId] = useState<string | null>(null);
+  const [saveError, setSaveError] = useState<string | null>(null);
   const [submittedKeys, setSubmittedKeys] = useState<Set<string>>(
-    () =>
-      new Set(
-        items
-          .filter((i) => i.workspace.attempts.length > 0)
-          .map((i) => i.question.questionKey),
-      ),
+    () => new Set(initialSubmittedKeys),
   );
-  const saveTimerRef = useRef<number | null>(null);
+  type WorkPatch = {
+    drillJson?: string;
+    templateId?: string;
+    genre?: string;
+    slotsJson?: string;
+  };
+  const pendingPatchesRef = useRef<Map<string, WorkPatch>>(new Map());
+  const timersRef = useRef<Map<string, number>>(new Map());
+  const activeFetchKeyRef = useRef<string | null>(null);
 
-  const visibleItems = useMemo(
+  const sendWorkPatch = useCallback(async (qk: string, patch: WorkPatch) => {
+    try {
+      const res = await fetch("/api/shenlun", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          action: "saveEssayWork",
+          questionKey: qk,
+          ...patch,
+        }),
+      });
+      if (!res.ok) {
+        throw new Error(`HTTP ${res.status}`);
+      }
+      setSaveError(null);
+    } catch (err) {
+      setSaveError(
+        `大作文草稿保存失败（${err instanceof Error ? err.message : "网络异常"}），可点击右侧重试`,
+      );
+    }
+  }, []);
+
+  const flushWork = useCallback(
+    (targetKey?: string) => {
+      const keys = targetKey
+        ? [targetKey]
+        : [...pendingPatchesRef.current.keys()];
+      for (const qk of keys) {
+        const timer = timersRef.current.get(qk);
+        if (timer !== undefined) {
+          window.clearTimeout(timer);
+          timersRef.current.delete(qk);
+        }
+        const patch = pendingPatchesRef.current.get(qk);
+        if (patch) {
+          pendingPatchesRef.current.delete(qk);
+          void sendWorkPatch(qk, patch);
+        }
+      }
+    },
+    [sendWorkPatch],
+  );
+
+  useEffect(() => {
+    const onUnload = () => flushWork();
+    window.addEventListener("beforeunload", onUnload);
+    return () => {
+      window.removeEventListener("beforeunload", onUnload);
+      flushWork();
+    };
+  }, [flushWork]);
+
+  const ensureQuestionLoaded = useCallback(
+    async (targetKey: string) => {
+      if (loadedItems[targetKey]) {
+        setLoadingKey(null);
+        setLoadError(null);
+        return;
+      }
+      activeFetchKeyRef.current = targetKey;
+      setLoadingKey(targetKey);
+      setLoadError(null);
+      try {
+        const res = await fetch(
+          `/api/shenlun?mode=essay-item&questionKey=${encodeURIComponent(targetKey)}`,
+          { cache: "no-store" },
+        );
+        if (!res.ok) {
+          throw new Error(`HTTP ${res.status}`);
+        }
+        const payload = (await res.json()) as EssayStudioItem;
+        setLoadedItems((prev) => ({
+          ...prev,
+          [targetKey]: payload,
+        }));
+        if (payload.workspace.attempts.length > 0) {
+          setSubmittedKeys((prev) => new Set(prev).add(targetKey));
+        }
+      } catch (err) {
+        if (activeFetchKeyRef.current === targetKey) {
+          setLoadError(
+            `题目加载失败（${err instanceof Error ? err.message : "网络异常"}）`,
+          );
+        }
+      } finally {
+        if (activeFetchKeyRef.current === targetKey) {
+          setLoadingKey(null);
+        }
+      }
+    },
+    [loadedItems],
+  );
+
+  const selectQuestion = (qk: string) => {
+    flushWork(questionKey);
+    setQuestionKey(qk);
+    setAssembledDraft(null);
+    void ensureQuestionLoaded(qk);
+  };
+
+  const visibleSummaries = useMemo(
     () =>
       provinceFilter === "all"
-        ? items
-        : items.filter((i) => i.question.province === provinceFilter),
-    [items, provinceFilter],
+        ? summaries
+        : summaries.filter((s) => s.province === provinceFilter),
+    [provinceFilter, summaries],
   );
 
-  const activeItem =
-    items.find((i) => i.question.questionKey === questionKey) ?? items[0];
+  const activeSummary =
+    summaries.find((s) => s.questionKey === questionKey) ?? summaries[0];
+  const activeItem = activeSummary
+    ? (loadedItems[activeSummary.questionKey] ?? null)
+    : null;
 
-  if (!activeItem) {
+  if (!activeSummary) {
     return (
       <ShenlunPage
         active="essay"
@@ -139,29 +265,27 @@ export function EssayStudio({
     );
   }
 
-  const currentWork = workByQ[activeItem.question.questionKey] ?? null;
+  const currentWork = workByQ[activeSummary.questionKey] ?? null;
   const drillState = parseJson<EssayDrillProgressState>(
     currentWork?.drillJson,
     {},
   );
   const templateId =
     currentWork?.templateId ??
-    shenlunTemplateIdForThemeType(activeItem.drill.themeType) ??
+    shenlunTemplateIdForThemeType(
+      activeItem?.drill.themeType ?? activeSummary.themeType,
+    ) ??
     SHENLUN_TEMPLATES[0].templateId;
   const genre = (currentWork?.genre ??
-    activeItem.drill.genre) as ShenlunTemplateGenre;
+    activeItem?.drill.genre ??
+    "议论文") as ShenlunTemplateGenre;
   const slots = parseJson<EssayTemplateSlots>(
     currentWork?.slotsJson,
     emptyEssaySlots(),
   );
 
-  const persistWork = (patch: {
-    drillJson?: string;
-    templateId?: string;
-    genre?: string;
-    slotsJson?: string;
-  }) => {
-    const qk = activeItem.question.questionKey;
+  const persistWork = (patch: WorkPatch) => {
+    const qk = activeSummary.questionKey;
     setWorkByQ((prev) => {
       const base = prev[qk] ?? {
         questionKey: qk,
@@ -177,20 +301,20 @@ export function EssayStudio({
       };
     });
 
-    if (saveTimerRef.current !== null) {
-      window.clearTimeout(saveTimerRef.current);
+    const merged = { ...(pendingPatchesRef.current.get(qk) ?? {}), ...patch };
+    pendingPatchesRef.current.set(qk, merged);
+    const prevTimer = timersRef.current.get(qk);
+    if (prevTimer !== undefined) {
+      window.clearTimeout(prevTimer);
     }
-    saveTimerRef.current = window.setTimeout(() => {
-      void fetch("/api/shenlun", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          action: "saveEssayWork",
-          questionKey: qk,
-          ...patch,
-        }),
-      }).catch(() => {});
+    const nextTimer = window.setTimeout(() => {
+      timersRef.current.delete(qk);
+      const toSend = pendingPatchesRef.current.get(qk);
+      if (!toSend) return;
+      pendingPatchesRef.current.delete(qk);
+      void sendWorkPatch(qk, toSend);
     }, 350);
+    timersRef.current.set(qk, nextTimer);
   };
 
   const handleInsertFromDrawer = (text: string) => {
@@ -245,7 +369,7 @@ export function EssayStudio({
         action: "upsertEssayAsset",
         kind: "saved_template",
         title,
-        theme: activeItem.drill.themeType,
+        theme: activeItem?.drill.themeType ?? activeSummary.themeType,
         payloadJson: JSON.stringify({ templateId, genre, slots }),
       }),
     });
@@ -479,9 +603,15 @@ export function EssayStudio({
             <span className="text-subtle">选择真题</span>
             {(
               [
-                ["all", `全部 (${items.length})`],
-                ["jiangsu-a", "江苏 A (6)"],
-                ["zhejiang-a", "浙江 A (5)"],
+                ["all", `全部 (${summaries.length})`],
+                [
+                  "jiangsu-a",
+                  `江苏 A (${summaries.filter((s) => s.province === "jiangsu-a").length})`,
+                ],
+                [
+                  "zhejiang-a",
+                  `浙江 A (${summaries.filter((s) => s.province === "zhejiang-a").length})`,
+                ],
               ] as const
             ).map(([val, label]) => (
               <button
@@ -503,9 +633,9 @@ export function EssayStudio({
         </div>
 
         <div className="flex flex-wrap gap-1.5">
-          {visibleItems.map((item) => {
-            const qk = item.question.questionKey;
-            const active = qk === activeItem.question.questionKey;
+          {visibleSummaries.map((item) => {
+            const qk = item.questionKey;
+            const active = qk === activeSummary.questionKey;
             const w = workByQ[qk];
             const d = parseJson<EssayDrillProgressState>(w?.drillJson, {});
             const s = parseJson<EssayTemplateSlots>(w?.slotsJson, emptyEssaySlots());
@@ -516,10 +646,7 @@ export function EssayStudio({
               <button
                 key={qk}
                 type="button"
-                onClick={() => {
-                  setQuestionKey(qk);
-                  setAssembledDraft(null);
-                }}
+                onClick={() => selectQuestion(qk)}
                 className={cn(
                   "inline-flex items-center gap-2 rounded-control border px-2.5 py-1.5 text-2xs transition-colors",
                   active
@@ -528,11 +655,11 @@ export function EssayStudio({
                 )}
               >
                 <span className="font-mono">
-                  {item.question.year}
-                  {item.question.province === "zhejiang-a" ? "浙" : "苏"}
+                  {item.year}
+                  {item.province === "zhejiang-a" ? "浙" : "苏"}
                 </span>
                 <span className="max-w-[110px] truncate">
-                  {item.drill.keywords.a}
+                  {item.keywordA}
                 </span>
                 <span className="inline-flex items-center gap-0.5 text-2xs">
                   <span className={hasDrill ? "text-positive" : "opacity-30"}>拆</span>
@@ -544,6 +671,29 @@ export function EssayStudio({
           })}
         </div>
       </section>
+
+      {saveError && (
+        <div className="flex flex-wrap items-center justify-between gap-2 rounded-control border border-negative/40 bg-negative-soft px-3.5 py-2 text-xs text-negative">
+          <span>{saveError}</span>
+          <button
+            type="button"
+            onClick={() => {
+              const w = workByQ[activeSummary.questionKey];
+              if (w) {
+                void sendWorkPatch(activeSummary.questionKey, {
+                  drillJson: w.drillJson ?? undefined,
+                  templateId: w.templateId ?? undefined,
+                  genre: w.genre ?? undefined,
+                  slotsJson: w.slotsJson ?? undefined,
+                });
+              }
+            }}
+            className="rounded-control border border-negative/40 bg-surface px-2.5 py-1 text-2xs font-medium text-negative hover:bg-negative/10"
+          >
+            立即重试保存
+          </button>
+        </div>
+      )}
 
       {/* 三步无门禁导航条 */}
       <div className="grid grid-cols-3 gap-2">
@@ -598,63 +748,119 @@ export function EssayStudio({
         )}
       >
         <div className="min-w-0">
-          {step === "drill" && (
-            <EssayStepDrill
-              key={activeItem.question.questionKey}
-              question={activeItem.question}
-              drill={activeItem.drill}
-              state={drillState}
-              onChangeState={(next) =>
-                persistWork({ drillJson: JSON.stringify(next) })
-              }
-              onGoTemplate={() => setStep("template")}
-            />
-          )}
+          {!activeItem ? (
+            <div className="rounded-card border border-line bg-surface p-6 text-xs text-muted">
+              {loadError ? (
+                <div className="flex flex-wrap items-center justify-between gap-3">
+                  <span className="text-negative">{loadError}</span>
+                  <button
+                    type="button"
+                    onClick={() => void ensureQuestionLoaded(activeSummary.questionKey)}
+                    className="rounded-control border border-line bg-surface-2 px-3 py-1.5 font-medium text-ink hover:border-accent/50"
+                  >
+                    重新加载该真题
+                  </button>
+                </div>
+              ) : (
+                <span>
+                  正在按需加载 {activeSummary.year}
+                  {activeSummary.province === "zhejiang-a" ? "浙" : "苏"}（
+                  {activeSummary.keywordA}）材料与作答记录
+                  {loadingKey === activeSummary.questionKey ? "…" : ""}
+                </span>
+              )}
+            </div>
+          ) : (
+            <>
+              {step === "drill" && (
+                <EssayStepDrill
+                  key={activeItem.question.questionKey}
+                  question={activeItem.question}
+                  drill={activeItem.drill}
+                  state={drillState}
+                  onChangeState={(next) =>
+                    persistWork({ drillJson: JSON.stringify(next) })
+                  }
+                  onGoTemplate={() => setStep("template")}
+                />
+              )}
 
-          {step === "template" && (
-            <EssayStepTemplate
-              key={activeItem.question.questionKey}
-              question={activeItem.question}
-              drill={activeItem.drill}
-              templateId={templateId}
-              genre={genre}
-              slots={slots}
-              activeField={activeField.id}
-              onChangeTemplateId={(nextId) =>
-                persistWork({ templateId: nextId })
-              }
-              onChangeGenre={(nextGenre) => persistWork({ genre: nextGenre })}
-              onChangeSlots={(nextSlots) =>
-                persistWork({ slotsJson: JSON.stringify(nextSlots) })
-              }
-              onFocusField={(id, label) => setActiveField({ id, label })}
-              onRequestMaterial={(tab, category) => {
-                setDrawerOpen(true);
-                setDrawerTab(tab);
-                if (category) setDrawerCategory(category);
-              }}
-              onAssembleAndWrite={(text) => {
-                setAssembledDraft(text);
-                setStep("write");
-              }}
-              onSaveMasterTemplate={handleSaveMasterTemplate}
-            />
-          )}
+              {step === "template" && (
+                <EssayStepTemplate
+                  key={activeItem.question.questionKey}
+                  question={activeItem.question}
+                  drill={activeItem.drill}
+                  templateId={templateId}
+                  genre={genre}
+                  slots={slots}
+                  activeField={activeField.id}
+                  onChangeTemplateId={(nextId) =>
+                    persistWork({ templateId: nextId })
+                  }
+                  onChangeGenre={(nextGenre) => persistWork({ genre: nextGenre })}
+                  onChangeSlots={(nextSlots) =>
+                    persistWork({ slotsJson: JSON.stringify(nextSlots) })
+                  }
+                  onFocusField={(id, label) => setActiveField({ id, label })}
+                  onRequestMaterial={(tab, category) => {
+                    setDrawerOpen(true);
+                    setDrawerTab(tab);
+                    if (category) setDrawerCategory(category);
+                  }}
+                  onAssembleAndWrite={(text) => {
+                    setAssembledDraft(text);
+                    setStep("write");
+                  }}
+                  onSaveMasterTemplate={handleSaveMasterTemplate}
+                />
+              )}
 
-          {step === "write" && (
-            <EssayStepWrite
-              key={activeItem.question.questionKey}
-              question={activeItem.question}
-              initialWorkspace={activeItem.workspace}
-              assembledFromTemplate={assembledDraft}
-              externalInsertText={writeInsert}
-              onConsumedInsert={() => setWriteInsert(null)}
-              onSubmitted={() =>
-                setSubmittedKeys((prev) =>
-                  new Set(prev).add(activeItem.question.questionKey),
-                )
-              }
-            />
+              {step === "write" && (
+                <EssayStepWrite
+                  key={activeItem.question.questionKey}
+                  question={activeItem.question}
+                  initialWorkspace={activeItem.workspace}
+                  assembledFromTemplate={assembledDraft}
+                  outlineScaffoldJson={JSON.stringify({
+                    essayOutline: {
+                      themeType: activeItem.drill.themeType,
+                      title: slots.title,
+                      thesis: slots.thesis,
+                      points: [slots.point1, slots.point2, slots.point3].filter(
+                        (p) => p.trim().length > 0,
+                      ),
+                      materialBasis: slots.opening,
+                    },
+                  })}
+                  externalInsertText={writeInsert}
+                  onConsumedInsert={() => setWriteInsert(null)}
+                  onSubmitted={(createdAttempt: ShenlunAttemptRecord) => {
+                    const qk = activeItem.question.questionKey;
+                    setSubmittedKeys((prev) => new Set(prev).add(qk));
+                    setLoadedItems((prev) => {
+                      const cur = prev[qk];
+                      if (!cur) return prev;
+                      return {
+                        ...prev,
+                        [qk]: {
+                          ...cur,
+                          workspace: {
+                            ...cur.workspace,
+                            draft: null,
+                            attempts: [
+                              createdAttempt,
+                              ...cur.workspace.attempts.filter(
+                                (a) => a.id !== createdAttempt.id,
+                              ),
+                            ],
+                          },
+                        },
+                      };
+                    });
+                  }}
+                />
+              )}
+            </>
           )}
         </div>
 

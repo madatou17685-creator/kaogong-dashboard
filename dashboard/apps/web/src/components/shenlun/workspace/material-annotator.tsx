@@ -213,10 +213,19 @@ export function MaterialAnnotator({
     }
   }, [focusedParagraphId]);
 
-  // 键盘快捷键 1-5 快速标色
+  // 键盘快捷键 1-5 快速标色（排除正在输入文本框的场景）
   useEffect(() => {
     if (!pending) return;
     const onKeyDown = (event: KeyboardEvent) => {
+      const target = event.target;
+      if (
+        target instanceof HTMLElement &&
+        target.closest(
+          'input, textarea, select, [contenteditable="true"], [contenteditable=""]',
+        )
+      ) {
+        return;
+      }
       if (event.key === "Escape") {
         setPending(null);
         return;
@@ -238,17 +247,51 @@ export function MaterialAnnotator({
     return () => window.removeEventListener("keydown", onKeyDown);
   }, [onCreateAnnotation, pending]);
 
-  const handleMouseUp = (
+  const captureParagraphSelection = (
+    containerEl: HTMLElement,
     materialId: string,
     paragraphId: string,
     paragraphText: string,
   ) => {
     const selection = window.getSelection();
-    if (!selection || selection.isCollapsed) return;
-    const selectedText = selection.toString().trim();
+    if (!selection || selection.isCollapsed || selection.rangeCount === 0) {
+      return;
+    }
+    const range = selection.getRangeAt(0);
+    const bodyEl = containerEl.querySelector("[data-para-body]");
+    const rawText = selection.toString();
+    const selectedText = rawText.trim();
     if (selectedText.length < 2) return;
-    const startOffset = paragraphText.indexOf(selectedText);
+
+    let startOffset = -1;
+    if (
+      bodyEl &&
+      bodyEl.contains(range.startContainer) &&
+      bodyEl.contains(range.endContainer)
+    ) {
+      const preRange = range.cloneRange();
+      preRange.selectNodeContents(bodyEl);
+      preRange.setEnd(range.startContainer, range.startOffset);
+      const leadingTrim = rawText.length - rawText.trimStart().length;
+      const candidate = preRange.toString().length + leadingTrim;
+      if (
+        paragraphText.slice(candidate, candidate + selectedText.length) ===
+        selectedText
+      ) {
+        startOffset = candidate;
+      } else {
+        startOffset = paragraphText.indexOf(
+          selectedText,
+          Math.max(0, candidate - 4),
+        );
+      }
+    }
+
+    if (startOffset < 0) {
+      startOffset = paragraphText.indexOf(selectedText);
+    }
     if (startOffset < 0) return;
+
     setActiveAnnId(null);
     setPending({
       materialId,
@@ -487,8 +530,17 @@ export function MaterialAnnotator({
                   <div
                     key={paragraph.paragraphId}
                     id={`sl2-para-${paragraph.paragraphId}`}
-                    onMouseUp={() =>
-                      handleMouseUp(
+                    onMouseUp={(e) =>
+                      captureParagraphSelection(
+                        e.currentTarget,
+                        material.materialId,
+                        paragraph.paragraphId,
+                        paragraph.text,
+                      )
+                    }
+                    onTouchEnd={(e) =>
+                      captureParagraphSelection(
+                        e.currentTarget,
                         material.materialId,
                         paragraph.paragraphId,
                         paragraph.text,
@@ -507,15 +559,17 @@ export function MaterialAnnotator({
                       <span className="mr-2 select-none font-mono text-2xs text-subtle">
                         {String(idx + 1).padStart(2, "0")}
                       </span>
-                      {renderHighlightedParagraph(
-                        paragraph.text,
-                        pAnns,
-                        (ann) => {
-                          setPending(null);
-                          setActiveAnnId(ann.id);
-                          setEditingPhrase(ann.refinedPhrase ?? "");
-                        },
-                      )}
+                      <span data-para-body={paragraph.paragraphId}>
+                        {renderHighlightedParagraph(
+                          paragraph.text,
+                          pAnns,
+                          (ann) => {
+                            setPending(null);
+                            setActiveAnnId(ann.id);
+                            setEditingPhrase(ann.refinedPhrase ?? "");
+                          },
+                        )}
+                      </span>
                     </p>
                     {xrayItems.length > 0 && (
                       <div className="mt-2 space-y-1 border-t border-dashed border-line pt-1.5 text-2xs">

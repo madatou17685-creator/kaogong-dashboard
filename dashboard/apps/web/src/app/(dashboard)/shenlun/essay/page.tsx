@@ -3,6 +3,7 @@ import { io } from "next/cache";
 import {
   emptyShenlunEssayStudioSnapshot,
   getShenlunEssayStudioSnapshot,
+  getShenlunOverviewSnapshot,
   getShenlunQuestionWorkspaceData,
 } from "@kg/db";
 import { SHENLUN_ESSAY_DRILLS } from "@kg/tutorial/shenlun-essay-drills";
@@ -12,6 +13,7 @@ import {
   EssayStudio,
   type EssayStudioItem,
   type EssayStudioStep,
+  type EssayStudioSummary,
 } from "@/components/shenlun/essay/essay-studio";
 import { withLearningReader } from "@/lib/learning-db";
 import { SHENLUN_BANK_BUILD_COMMAND } from "@/lib/shenlun-bank-command";
@@ -32,21 +34,40 @@ export default async function ShenlunEssayRoute({
   await io();
   const params = await searchParams;
 
-  const loaded = await Promise.all(
-    SHENLUN_ESSAY_DRILLS.map(async (drill) => {
+  const orderedDrills = [...SHENLUN_ESSAY_DRILLS].sort((a, b) => b.year - a.year);
+  const summaries: EssayStudioSummary[] = orderedDrills
+    .map((drill) => {
       const [paperId, questionId] = drill.questionKey.split("/");
       if (!paperId || !questionId) return null;
-      const res = await loadShenlunUnifiedQuestion(paperId, questionId);
-      if (!res.data) return null;
-      return { question: res.data, drill };
-    }),
-  );
+      return {
+        questionKey: drill.questionKey,
+        paperId,
+        questionId,
+        year: drill.year,
+        province: drill.province,
+        keywordA: drill.keywords.a,
+        themeType: drill.themeType,
+      };
+    })
+    .filter((entry): entry is EssayStudioSummary => entry !== null);
 
-  const valid = loaded
-    .filter((entry): entry is NonNullable<typeof entry> => entry !== null)
-    .sort((a, b) => b.question.year - a.question.year);
+  const requestedKey =
+    typeof params.question === "string" &&
+    summaries.some((s) => s.questionKey === params.question)
+      ? params.question
+      : summaries[0]?.questionKey;
 
-  if (valid.length === 0) {
+  const initialDrill = orderedDrills.find((d) => d.questionKey === requestedKey);
+  const [initialPaperId, initialQuestionId] = requestedKey
+    ? requestedKey.split("/")
+    : [];
+
+  const initialLoaded =
+    initialPaperId && initialQuestionId && initialDrill
+      ? await loadShenlunUnifiedQuestion(initialPaperId, initialQuestionId)
+      : { data: null, error: null };
+
+  if (!initialLoaded.data || !initialDrill || summaries.length === 0) {
     return (
       <Panel title="大作文题库未就绪">
         <EmptyState
@@ -65,49 +86,57 @@ export default async function ShenlunEssayRoute({
     );
   }
 
-  const { snapshot, items } = withLearningReader(
+  const initialQuestion = initialLoaded.data;
+
+  const { snapshot, initialWorkspace, submittedKeys } = withLearningReader(
     (db) => {
       const snap = getShenlunEssayStudioSnapshot(db);
-      const list: EssayStudioItem[] = valid.map((entry) => ({
-        question: entry.question,
-        drill: entry.drill,
-        workspace: getShenlunQuestionWorkspaceData(
-          db,
-          entry.question.questionKey,
-          entry.question.paperId,
-        ),
-      }));
-      return { snapshot: snap, items: list };
+      const overview = getShenlunOverviewSnapshot(db);
+      const submitted = Object.entries(overview.questions)
+        .filter(([, q]) => q.submittedCount > 0)
+        .map(([qk]) => qk);
+      const workspace = getShenlunQuestionWorkspaceData(
+        db,
+        initialQuestion.questionKey,
+        initialQuestion.paperId,
+      );
+      return {
+        snapshot: snap,
+        initialWorkspace: workspace,
+        submittedKeys: submitted,
+      };
     },
     {
       snapshot: emptyShenlunEssayStudioSnapshot(),
-      items: valid.map((entry) => ({
-        question: entry.question,
-        drill: entry.drill,
-        workspace: {
-          questionKey: entry.question.questionKey,
-          draft: null,
-          attempts: [],
-          reviewsByAttempt: {},
-          annotations: [],
-          activePaperSession: null,
-        },
-      })),
+      initialWorkspace: {
+        questionKey: initialQuestion.questionKey,
+        draft: null,
+        attempts: [],
+        reviewsByAttempt: {},
+        annotations: [],
+        activePaperSession: null,
+      },
+      submittedKeys: [],
     },
   );
+
+  const initialItem: EssayStudioItem = {
+    question: initialQuestion,
+    drill: initialDrill,
+    workspace: initialWorkspace,
+  };
 
   const rawStep = typeof params.step === "string" ? params.step : "drill";
   const initialStep: EssayStudioStep =
     rawStep === "template" || rawStep === "write" ? rawStep : "drill";
-  const initialQuestion =
-    typeof params.question === "string" ? params.question : null;
   const initialOpenMaterials = params.materials === "1";
 
   return (
     <EssayStudio
-      items={items}
+      summaries={summaries}
+      initialItem={initialItem}
+      initialSubmittedKeys={submittedKeys}
       initialSnapshot={snapshot}
-      initialQuestionKey={initialQuestion}
       initialStep={initialStep}
       initialOpenMaterials={initialOpenMaterials}
     />

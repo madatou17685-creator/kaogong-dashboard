@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import {
   ArrowUpRight,
   Bookmark,
@@ -20,6 +20,7 @@ import type {
   LearningErrorTag,
   LearningQuestionState,
 } from "@kg/db";
+import { analyzeCalcInput } from "@kg/tutorial/interactive-blocks";
 import type { PracticeQuestionIR } from "@kg/tutorial/ir-types";
 import { TUTORIAL_ERROR_TAGS } from "@/lib/tutorial-learning";
 import { AnalysisSupplements } from "@/components/tutorial/analysis-supplements";
@@ -28,8 +29,9 @@ import { Figure } from "@/components/tutorial/figure";
 import {
   HintHighlightProvider,
   HighlightedParagraph,
+  HighlightedRichText,
 } from "@/components/tutorial/hint-highlight-context";
-import { RichParagraph, RichText } from "@/components/tutorial/rich-text";
+import { RichText } from "@/components/tutorial/rich-text";
 import {
   LazyQuestionScratchpad,
   LazyQuestionScratchpadButton,
@@ -57,6 +59,8 @@ export interface PracticeQuestionSessionAdapter {
   redoQuestions: (questionIds: string[]) => void;
   setErrorTags: (questionId: string, tags: LearningErrorTag[]) => void;
   toggleFavorite: (questionId: string, lessonId?: string) => void;
+  noteText?: string;
+  onSaveNote?: (questionId: string, text: string, lessonId?: string) => void;
 }
 
 function SourceBadge({ question }: { question: PracticeQuestionIR }) {
@@ -90,6 +94,7 @@ export function PracticeQuestionView({
   lessonLabel,
   scheduleFeedback,
   showScratchpad = true,
+  globalShortcuts = false,
   zoomable,
   onOpenSourcePage,
   onSubmitted,
@@ -106,6 +111,8 @@ export function PracticeQuestionView({
   lessonLabel?: string;
   scheduleFeedback?: string | null;
   showScratchpad?: boolean;
+  /** 单题专注视图可开启全局 A-E/1-5/Enter 快捷键 */
+  globalShortcuts?: boolean;
   zoomable?: boolean;
   onOpenSourcePage?: (pageNumber: number) => void;
   onSubmitted?: (correct: boolean) => void;
@@ -125,6 +132,8 @@ export function PracticeQuestionView({
       redoQuestions: contextSession.redoQuestions,
       setErrorTags: contextSession.setErrorTags,
       toggleFavorite: contextSession.toggleFavorite,
+      noteText: contextSession.snapshot.notes[question.id]?.noteText ?? "",
+      onSaveNote: contextSession.saveNote,
     };
   }, [contextSession, question.id, sessionAdapter]);
 
@@ -135,6 +144,8 @@ export function PracticeQuestionView({
     redoQuestions,
     setErrorTags,
     toggleFavorite,
+    noteText: adapterNoteText,
+    onSaveNote,
   } = activeAdapter;
   const submittedChoice = qState?.currentChoice ?? null;
   const submitted = submittedChoice !== null;
@@ -154,24 +165,39 @@ export function PracticeQuestionView({
   );
   const [showEstimateHint, setShowEstimateHint] = useState(false);
   const [scratchpadEditing, setScratchpadEditing] = useState(false);
+  const [noteOpen, setNoteOpen] = useState<boolean>(
+    () => Boolean(adapterNoteText && adapterNoteText.trim().length > 0),
+  );
+  const [noteDraft, setNoteDraft] = useState<string>(adapterNoteText ?? "");
+  const [noteSaved, setNoteSaved] = useState(false);
   const [elapsedSec, setElapsedSec] = useState(0);
   const startedAtRef = useRef<number>(Date.now());
+  const draftChoiceRef = useRef(qState?.draftChoice ?? null);
+  const draftPayloadRef = useRef(qState?.draftPayload ?? "");
+  draftChoiceRef.current = qState?.draftChoice ?? null;
+  draftPayloadRef.current = qState?.draftPayload ?? "";
+
+  useEffect(() => {
+    setNoteDraft(adapterNoteText ?? "");
+    setNoteOpen(Boolean(adapterNoteText && adapterNoteText.trim().length > 0));
+    setNoteSaved(false);
+  }, [question.id, adapterNoteText]);
 
   // 切题时复位手写编辑态
   useEffect(() => {
     setScratchpadEditing(false);
   }, [question.id]);
 
-  // 切题或重做时复位计时与草稿输入
+  // 仅在切题或提交态切换（如重做）时复位计时与草稿输入；点选/输入草稿绝不清零计时器
   useEffect(() => {
-    setPendingChoice(qState?.draftChoice ?? null);
-    setEstimateInput(qState?.draftPayload ?? "");
+    setPendingChoice(draftChoiceRef.current);
+    setEstimateInput(draftPayloadRef.current);
     setShowEstimateHint(false);
     if (!submitted) {
       startedAtRef.current = Date.now();
       setElapsedSec(0);
     }
-  }, [question.id, submitted, qState?.draftChoice, qState?.draftPayload]);
+  }, [question.id, submitted]);
 
   useEffect(() => {
     if (submitted) return;
@@ -181,21 +207,24 @@ export function PracticeQuestionView({
     return () => window.clearInterval(timer);
   }, [submitted, question.id]);
 
-  const selectChoice = (key: string) => {
-    if (submitted) return;
-    const next = pendingChoice === key ? null : key;
-    setPendingChoice(next);
-    // 如果之前被标记排除，直接取消该排除
-    const nextExcluded = excludedSet.has(key)
-      ? [...excludedSet].filter((k) => k !== key)
-      : [...excludedSet];
-    saveDraft({
-      questionId: question.id,
-      lessonId: question.lessonId,
-      choice: next,
-      excludedKeys: nextExcluded,
-    });
-  };
+  const selectChoice = useCallback(
+    (key: string) => {
+      if (submitted) return;
+      const next = pendingChoice === key ? null : key;
+      setPendingChoice(next);
+      // 如果之前被标记排除，直接取消该排除
+      const nextExcluded = excludedSet.has(key)
+        ? [...excludedSet].filter((k) => k !== key)
+        : [...excludedSet];
+      saveDraft({
+        questionId: question.id,
+        lessonId: question.lessonId,
+        choice: next,
+        excludedKeys: nextExcluded,
+      });
+    },
+    [excludedSet, pendingChoice, question.id, question.lessonId, saveDraft, submitted],
+  );
 
   const toggleExclude = (key: string) => {
     if (submitted) return;
@@ -216,7 +245,7 @@ export function PracticeQuestionView({
     });
   };
 
-  const handleSubmitChoice = () => {
+  const handleSubmitChoice = useCallback(() => {
     if (submitted || !pendingChoice) return;
     const correct = pendingChoice === question.answer;
     const durationMs = Math.max(0, Date.now() - startedAtRef.current);
@@ -229,26 +258,105 @@ export function PracticeQuestionView({
       durationMs,
     });
     onSubmitted?.(correct);
-  };
+  }, [
+    attemptSource,
+    onSubmitted,
+    pendingChoice,
+    question.answer,
+    question.id,
+    question.lessonId,
+    submitAnswer,
+    submitted,
+  ]);
+
+  const handleShortcutKey = useCallback(
+    (key: string, target: EventTarget | null, preventDefault: () => void) => {
+      if (submitted || question.kind === "numeric-estimate") return;
+      if (
+        target instanceof HTMLElement &&
+        target.closest('input, textarea, select, [contenteditable="true"], [contenteditable=""]')
+      ) {
+        return;
+      }
+      if (key === "Enter") {
+        if (pendingChoice) {
+          preventDefault();
+          handleSubmitChoice();
+        }
+        return;
+      }
+      const upper = key.toUpperCase();
+      let matchedKey: string | null = null;
+      if (["A", "B", "C", "D", "E"].includes(upper)) {
+        if (question.options.some((opt) => opt.key === upper)) {
+          matchedKey = upper;
+        }
+      } else if (/^[1-5]$/.test(key)) {
+        const opt = question.options[Number(key) - 1];
+        if (opt) matchedKey = opt.key;
+      }
+      if (matchedKey) {
+        preventDefault();
+        selectChoice(matchedKey);
+      }
+    },
+    [
+      handleSubmitChoice,
+      pendingChoice,
+      question.kind,
+      question.options,
+      selectChoice,
+      submitted,
+    ],
+  );
+
+  useEffect(() => {
+    if (!globalShortcuts) return;
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.metaKey || event.ctrlKey || event.altKey) return;
+      handleShortcutKey(event.key, event.target, () => event.preventDefault());
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [globalShortcuts, handleShortcutKey]);
 
   const handleSubmitEstimate = () => {
     if (submitted || !question.estimateSpec) return;
     const cleaned = estimateInput.trim().replace(/,/gu, "");
-    const numeric = Number(cleaned);
-    if (!Number.isFinite(numeric) || cleaned.length === 0) return;
-    const diff = Math.abs(numeric - question.estimateSpec.answerValue);
-    const correct = diff <= question.estimateSpec.tolerance;
+    const analysis = analyzeCalcInput(
+      {
+        answerValue: question.estimateSpec.answerValue,
+        tolerance: question.estimateSpec.tolerance,
+        unit: question.estimateSpec.unit,
+      },
+      cleaned,
+    );
+    if (analysis.value === null) return;
     const durationMs = Math.max(0, Date.now() - startedAtRef.current);
     submitAnswer({
       questionId: question.id,
       lessonId: question.lessonId,
       source: attemptSource,
       choice: cleaned,
-      correct,
+      correct: analysis.correct,
       durationMs,
     });
-    onSubmitted?.(correct);
+    onSubmitted?.(analysis.correct);
   };
+
+  const estimateAnalysis = useMemo(() => {
+    if (!submitted || !question.estimateSpec || submittedChoice === null) {
+      return null;
+    }
+    return analyzeCalcInput(
+      {
+        answerValue: question.estimateSpec.answerValue,
+        tolerance: question.estimateSpec.tolerance,
+        unit: question.estimateSpec.unit,
+      },
+      submittedChoice,
+    );
+  }, [question.estimateSpec, submitted, submittedChoice]);
 
   const toggleErrorTag = (tag: LearningErrorTag) => {
     const next = errorTags.includes(tag)
@@ -266,9 +374,14 @@ export function PracticeQuestionView({
   return (
     <HintHighlightProvider>
       <article
+        tabIndex={-1}
         data-practice-question={question.id}
+        onKeyDown={(e) => {
+          if (globalShortcuts || e.metaKey || e.ctrlKey || e.altKey) return;
+          handleShortcutKey(e.key, e.target, () => e.preventDefault());
+        }}
         className={cn(
-          "relative rounded-card border bg-surface p-5 transition-colors",
+          "relative rounded-card border bg-surface p-5 transition-colors outline-none",
           scratchpadEditing ? "border-accent/60" : "border-line",
         )}
       >
@@ -332,6 +445,7 @@ export function PracticeQuestionView({
             {showScratchpad ? (
               <LazyQuestionScratchpadButton
                 questionId={question.id}
+                courseKey={courseKey}
                 editing={scratchpadEditing}
                 onToggle={() => setScratchpadEditing((v) => !v)}
               />
@@ -379,10 +493,21 @@ export function PracticeQuestionView({
               {question.stem}
             </div>
           ) : (
-            <RichParagraph tokens={question.stem} courseKey={courseKey} />
+            <HighlightedParagraph
+              tokens={question.stem}
+              tutorialKey={courseKey}
+              className="text-[15px] leading-[1.9]"
+            />
           )}
 
-          {question.stemTable ? <DataTable table={question.stemTable} /> : null}
+          {question.stemTable ? (
+            <DataTable
+              table={question.stemTable}
+              renderText={(tokens) => (
+                <HighlightedRichText tokens={tokens} tutorialKey={courseKey} />
+              )}
+            />
+          ) : null}
 
           {question.stemMedia && question.stemMediaLayout !== "above" ? (
             <Figure
@@ -468,11 +593,31 @@ export function PracticeQuestionView({
             ) : null}
 
             {submitted ? (
-              <p className="font-mono text-xs num text-muted">
-                参考答案：{question.estimateSpec.answerValue}{" "}
-                {question.estimateSpec.unit ?? ""}（允许容差 ±
-                {question.estimateSpec.tolerance}）
-              </p>
+              <div className="space-y-1.5 text-xs">
+                <p className="font-mono num text-muted">
+                  参考答案：{question.estimateSpec.answerValue}{" "}
+                  {question.estimateSpec.unit ?? ""}（允许容差 ±
+                  {question.estimateSpec.tolerance}）
+                </p>
+                {estimateAnalysis ? (
+                  <p className="text-muted">
+                    {estimateAnalysis.direction === "exact"
+                      ? "精确命中！"
+                      : estimateAnalysis.direction === "over"
+                        ? `偏高 ${Math.abs(estimateAnalysis.diff ?? 0).toFixed(2).replace(/\.00$/, "")}`
+                        : `偏低 ${Math.abs(estimateAnalysis.diff ?? 0).toFixed(2).replace(/\.00$/, "")}`}
+                    {estimateAnalysis.relativeError !== null
+                      ? `（相对误差 ${(estimateAnalysis.relativeError * 100).toFixed(1)}%）`
+                      : ""}
+                    {estimateAnalysis.magnitudeFactor !== null
+                      ? ` · 疑似数量级差 ${estimateAnalysis.magnitudeFactor} 倍（检查小数点或单位换算）`
+                      : ""}
+                    {estimateAnalysis.percentLooksDecimal
+                      ? " · 单位为 %，请填百分数数值（如 12.5 而非 0.125）"
+                      : ""}
+                  </p>
+                ) : null}
+              </div>
             ) : null}
           </div>
         ) : (
@@ -519,6 +664,13 @@ export function PracticeQuestionView({
                         type="button"
                         disabled={submitted}
                         onClick={() => selectChoice(opt.key)}
+                        onKeyDown={(e) => {
+                          if (e.key === "Enter" && isSelected && !submitted) {
+                            e.preventDefault();
+                            e.stopPropagation();
+                            handleSubmitChoice();
+                          }
+                        }}
                         aria-pressed={isSelected}
                         className="flex min-w-0 flex-1 items-start gap-2.5 text-left focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
                       >
@@ -548,9 +700,9 @@ export function PracticeQuestionView({
                               {typeof opt.text === "string" ? (
                                 opt.text
                               ) : (
-                                <RichText
+                                <HighlightedRichText
                                   tokens={opt.text}
-                                  courseKey={courseKey}
+                                  tutorialKey={courseKey}
                                 />
                               )}
                             </div>
@@ -657,7 +809,11 @@ export function PracticeQuestionView({
               </p>
               <div className="space-y-2">
                 {question.analysis.map((para, i) => (
-                  <HighlightedParagraph key={i} tokens={para} />
+                  <HighlightedParagraph
+                    key={i}
+                    tokens={para}
+                    tutorialKey={courseKey}
+                  />
                 ))}
               </div>
               {question.analysisSupplements ? (
@@ -705,6 +861,57 @@ export function PracticeQuestionView({
                 重做本题（保留首答记录）
               </button>
             </div>
+
+            {onSaveNote ? (
+              <div className="rounded-control border border-line bg-surface-2/30 px-3.5 py-2.5">
+                <div className="flex items-center justify-between gap-2">
+                  <button
+                    type="button"
+                    onClick={() => setNoteOpen((v) => !v)}
+                    aria-expanded={noteOpen}
+                    className="text-xs font-medium text-muted transition-colors hover:text-ink"
+                  >
+                    {noteOpen ? "收起本题笔记" : noteDraft.trim() ? "查看 / 编辑本题笔记" : "+ 添加本题笔记 / 错因复盘"}
+                  </button>
+                  {noteSaved ? (
+                    <span className="text-2xs text-positive">已保存至 learning.db</span>
+                  ) : null}
+                </div>
+                {noteOpen ? (
+                  <div className="mt-2.5 space-y-2">
+                    <textarea
+                      rows={3}
+                      value={noteDraft}
+                      onChange={(e) => {
+                        setNoteDraft(e.target.value);
+                        setNoteSaved(false);
+                      }}
+                      onBlur={() => {
+                        if (noteDraft !== (adapterNoteText ?? "")) {
+                          onSaveNote(question.id, noteDraft, question.lessonId);
+                          setNoteSaved(true);
+                        }
+                      }}
+                      placeholder="记录本题题眼、干扰项特征或个人易错思路…"
+                      className="w-full rounded-control border border-line bg-canvas/60 px-3 py-2 text-xs leading-5 text-ink placeholder:text-subtle focus:border-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+                    />
+                    <div className="flex justify-end">
+                      <button
+                        type="button"
+                        onClick={() => {
+                          onSaveNote(question.id, noteDraft, question.lessonId);
+                          setNoteSaved(true);
+                        }}
+                        className="inline-flex items-center gap-1 rounded-control border border-line bg-surface px-2.5 py-1 text-2xs font-medium text-ink transition-colors hover:border-accent/50 hover:text-accent"
+                      >
+                        <Check className="size-3" aria-hidden />
+                        保存笔记
+                      </button>
+                    </div>
+                  </div>
+                ) : null}
+              </div>
+            ) : null}
           </div>
         ) : null}
         </div>
@@ -713,6 +920,7 @@ export function PracticeQuestionView({
         {showScratchpad ? (
           <LazyQuestionScratchpad
             questionId={question.id}
+            courseKey={courseKey}
             editing={scratchpadEditing}
             onExit={() => setScratchpadEditing(false)}
           />

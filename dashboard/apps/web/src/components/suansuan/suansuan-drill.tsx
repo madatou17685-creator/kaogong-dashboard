@@ -249,6 +249,26 @@ export function SuansuanDrill({
     if (!sessionSavedRef.current) {
       sessionSavedRef.current = true;
       storage.recordSession(built);
+      void fetch("/api/learning", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          action: "suansuan-run",
+          run: {
+            id: built.id,
+            mode: built.mode,
+            practiceMode: built.practiceMode,
+            label: suansuanConfigLabel(config),
+            itemCount: built.itemCount,
+            answeredCount: built.answeredCount,
+            correctCount: built.correctCount,
+            activeMs: Math.round(built.activeMs),
+            at: built.at,
+          },
+        }),
+      }).catch(() => {
+        // IndexedDB 已落盘，后台写入 learning.db 失败不阻断界面
+      });
     }
     setPhase("finished");
   }, [config, questions, storage]);
@@ -593,7 +613,7 @@ export function SuansuanDrill({
             <button
               type="button"
               onClick={onExit}
-              className="inline-flex min-h-11 items-center rounded-lg border border-line bg-surface px-3 text-xs text-muted hover:text-ink"
+              className="inline-flex min-h-11 items-center rounded-control border border-line bg-surface px-3 text-xs text-muted hover:text-ink"
             >
               退出
             </button>
@@ -613,7 +633,7 @@ export function SuansuanDrill({
       {droppedUnknown > 0 ? (
         <p
           role="status"
-          className="rounded-md border border-line bg-surface-2 px-3 py-2 text-xs text-muted"
+          className="rounded-control border border-line bg-surface-2 px-3 py-2 text-xs text-muted"
         >
           题库已更新：{droppedUnknown} 道题不在当前题库，已从本组跳过。
         </p>
@@ -748,7 +768,7 @@ export function SuansuanDrill({
             </p>
           ) : null}
           {computedOnlyCount > 0 ? (
-            <p className="mt-2 rounded-md border border-line bg-surface-2 px-2.5 py-2 text-xs leading-5 text-muted">
+            <p className="mt-2 rounded-control border border-line bg-surface-2 px-2.5 py-2 text-xs leading-5 text-muted">
               该套答案 PDF 缺失，{computedOnlyCount} 题答案由公式计算；判分用公式精确值。
             </p>
           ) : null}
@@ -802,7 +822,7 @@ export function SuansuanDrill({
             <div className="flex items-center gap-2">
               <span
                 aria-live="off"
-                className="inline-flex min-w-16 justify-end rounded-md border border-line bg-surface-2 px-2 py-1 text-sm num text-ink"
+                className="inline-flex min-w-16 justify-end rounded-control border border-line bg-surface-2 px-2 py-1 text-sm num text-ink"
                 title="有效用时：暂停与切后台不计"
               >
                 {formatSuansuanDuration(elapsedDisplay)}
@@ -811,7 +831,7 @@ export function SuansuanDrill({
                 type="button"
                 onClick={() => pause("manual")}
                 disabled={phase !== "answering"}
-                className="inline-flex min-h-11 items-center gap-1 rounded-lg border border-line bg-surface px-3 text-xs text-muted hover:text-ink disabled:opacity-50"
+                className="inline-flex min-h-11 items-center gap-1 rounded-control border border-line bg-surface px-3 text-xs text-muted hover:text-ink disabled:opacity-50"
               >
                 <Pause className="size-3.5" aria-hidden />
                 暂停
@@ -823,7 +843,7 @@ export function SuansuanDrill({
                   skip();
                 }}
                 disabled={phase !== "answering"}
-                className="inline-flex min-h-11 items-center gap-1 rounded-lg border border-line bg-surface px-3 text-xs text-muted hover:text-ink disabled:opacity-50"
+                className="inline-flex min-h-11 items-center gap-1 rounded-control border border-line bg-surface px-3 text-xs text-muted hover:text-ink disabled:opacity-50"
               >
                 <SkipForward className="size-3.5" aria-hidden />
                 跳过
@@ -874,7 +894,7 @@ export function SuansuanDrill({
           {inputError !== null && phase === "answering" ? (
             <p
               role="alert"
-              className="mt-2 rounded-md border border-negative/40 bg-negative/10 px-2.5 py-2 text-xs text-negative"
+              className="mt-2 rounded-control border border-negative/40 bg-negative/10 px-2.5 py-2 text-xs text-negative"
             >
               {inputError}
             </p>
@@ -913,7 +933,7 @@ export function SuansuanDrill({
                     ? "correct"
                     : "wrong"
               }
-              className={`mt-4 rounded-lg border px-3 py-3 ${
+              className={`mt-4 rounded-card border px-3 py-3 ${
                 feedback.skipped
                   ? "border-line bg-surface-2"
                   : feedback.grade.correct

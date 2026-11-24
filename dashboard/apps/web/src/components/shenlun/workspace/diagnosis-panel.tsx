@@ -130,6 +130,52 @@ export function DiagnosisPanel({
   }, [attempts, selectedAttempt.id]);
 
   const handleCopyPrompt = (style: ShenlunAiPromptStyle) => {
+    let outlineSummary: string | null = null;
+    if (selectedAttempt.scaffoldJson) {
+      try {
+        const parsed = JSON.parse(selectedAttempt.scaffoldJson) as {
+          audit?: {
+            scope?: string;
+            object?: string;
+            questionType?: string;
+            form?: string;
+          };
+          essayOutline?: {
+            themeType?: string;
+            title?: string;
+            thesis?: string;
+            points?: string[];
+            materialBasis?: string;
+          };
+        };
+        const parts: string[] = [];
+        if (parsed.essayOutline) {
+          const eo = parsed.essayOutline;
+          if (eo.themeType) parts.push(`主题类型：${eo.themeType}`);
+          if (eo.title) parts.push(`拟定标题：${eo.title}`);
+          if (eo.thesis) parts.push(`总论点：${eo.thesis}`);
+          const pts = (eo.points ?? []).filter((p) => p && p.trim().length > 0);
+          if (pts.length > 0) parts.push(`分论点：${pts.join(" ｜ ")}`);
+          if (eo.materialBasis) parts.push(`材料依据：${eo.materialBasis}`);
+        }
+        if (parsed.audit) {
+          const au = parsed.audit;
+          const auditBits = [
+            au.scope && `范围=${au.scope}`,
+            au.object && `对象=${au.object}`,
+            au.questionType && `题型=${au.questionType}`,
+            au.form && `格式=${au.form}`,
+          ].filter(Boolean);
+          if (auditBits.length > 0) {
+            parts.push(`审题定位：${auditBits.join(" · ")}`);
+          }
+        }
+        if (parts.length > 0) outlineSummary = parts.join("\n");
+      } catch {
+        // ignore invalid scaffold json
+      }
+    }
+
     const text = buildShenlunAiGradingPrompt({
       question,
       answerText: selectedAttempt.answerText,
@@ -137,6 +183,8 @@ export function DiagnosisPanel({
       charCount: selectedAttempt.charCount,
       gridCells: selectedAttempt.gridCells,
       style,
+      outlineSummary,
+      materials: question.paperMaterials,
     });
     void navigator.clipboard.writeText(text).then(() => {
       setCopiedStyle(style);
@@ -150,6 +198,7 @@ export function DiagnosisPanel({
     currentStatus: ShenlunReviewStatus,
     currentCauses: readonly ShenlunUnifiedErrorCause[],
     cause: ShenlunUnifiedErrorCause,
+    currentNote: string | null,
   ) => {
     const exists = currentCauses.includes(cause);
     const next = exists
@@ -161,6 +210,25 @@ export function DiagnosisPanel({
       itemId,
       status: currentStatus,
       errorCauses: next,
+      note: currentNote,
+    });
+  };
+
+  const [noteDrafts, setNoteDrafts] = useState<Record<string, string>>({});
+  const savePointNote = (
+    itemKind: ShenlunReviewItemKind,
+    itemId: string,
+    currentStatus: ShenlunReviewStatus,
+    currentCauses: readonly ShenlunUnifiedErrorCause[],
+    noteText: string,
+  ) => {
+    void onUpsertReview({
+      attemptId: selectedAttempt.id,
+      itemKind,
+      itemId,
+      status: currentStatus,
+      errorCauses: [...currentCauses],
+      note: noteText.trim() || null,
     });
   };
 
@@ -469,6 +537,7 @@ export function DiagnosisPanel({
                                 status: opt.value,
                                 errorCauses:
                                   opt.value === "covered" ? [] : causes,
+                                note: rec?.note ?? null,
                               })
                             }
                             className={cn(
@@ -485,34 +554,63 @@ export function DiagnosisPanel({
                     </div>
 
                     {isWeak && (
-                      <div className="flex flex-wrap items-center gap-1 border-t border-line/70 pt-2">
-                        <span className="mr-1 text-2xs text-subtle">错因：</span>
-                        {SHENLUN_UNIFIED_ERROR_CAUSES.map((cause) => {
-                          const selected = causes.includes(cause);
-                          return (
-                            <button
-                              key={cause}
-                              type="button"
-                              onClick={() =>
-                                toggleCause(
-                                  "point",
-                                  point.pointId,
-                                  status,
-                                  causes,
-                                  cause,
-                                )
-                              }
-                              className={cn(
-                                "rounded-control border px-2 py-0.5 text-2xs transition-colors",
-                                selected
-                                  ? "border-negative/50 bg-negative/15 text-negative"
-                                  : "border-line bg-surface text-subtle hover:text-ink",
-                              )}
-                            >
-                              {SHENLUN_ERROR_CAUSE_META[cause].shortLabel}
-                            </button>
-                          );
-                        })}
+                      <div className="space-y-2 border-t border-line/70 pt-2">
+                        <div className="flex flex-wrap items-center gap-1">
+                          <span className="mr-1 text-2xs text-subtle">错因：</span>
+                          {SHENLUN_UNIFIED_ERROR_CAUSES.map((cause) => {
+                            const selected = causes.includes(cause);
+                            return (
+                              <button
+                                key={cause}
+                                type="button"
+                                onClick={() =>
+                                  toggleCause(
+                                    "point",
+                                    point.pointId,
+                                    status,
+                                    causes,
+                                    cause,
+                                    rec?.note ?? null,
+                                  )
+                                }
+                                className={cn(
+                                  "rounded-control border px-2 py-0.5 text-2xs transition-colors",
+                                  selected
+                                    ? "border-negative/50 bg-negative/15 text-negative"
+                                    : "border-line bg-surface text-subtle hover:text-ink",
+                                )}
+                              >
+                                {SHENLUN_ERROR_CAUSE_META[cause].shortLabel}
+                              </button>
+                            );
+                          })}
+                        </div>
+                        <input
+                          type="text"
+                          value={
+                            noteDrafts[`${selectedAttempt.id}:point:${point.pointId}`] ??
+                            rec?.note ??
+                            ""
+                          }
+                          onChange={(e) => {
+                            const key = `${selectedAttempt.id}:point:${point.pointId}`;
+                            setNoteDrafts((prev) => ({
+                              ...prev,
+                              [key]: e.target.value,
+                            }));
+                          }}
+                          onBlur={(e) =>
+                            savePointNote(
+                              "point",
+                              point.pointId,
+                              status,
+                              causes,
+                              e.target.value,
+                            )
+                          }
+                          placeholder="记录漏点/提炼失误原因（失焦自动保存至复盘档案）…"
+                          className="w-full rounded-control border border-line bg-canvas/60 px-2.5 py-1 text-2xs text-ink placeholder:text-subtle focus:border-accent focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-accent"
+                        />
                       </div>
                     )}
                   </div>
@@ -557,6 +655,7 @@ export function DiagnosisPanel({
                                 status: opt.value,
                                 errorCauses:
                                   opt.value === "needs-work" ? causes : [],
+                                note: rec?.note ?? null,
                               })
                             }
                             className={cn(
@@ -572,34 +671,65 @@ export function DiagnosisPanel({
                       </div>
                     </div>
                     {isWeak && (
-                      <div className="flex flex-wrap items-center gap-1 border-t border-line/70 pt-2">
-                        <span className="mr-1 text-2xs text-subtle">错因：</span>
-                        {SHENLUN_UNIFIED_ERROR_CAUSES.map((cause) => {
-                          const selected = causes.includes(cause);
-                          return (
-                            <button
-                              key={cause}
-                              type="button"
-                              onClick={() =>
-                                toggleCause(
-                                  "essay_criterion",
-                                  criterion.criterionId,
-                                  status,
-                                  causes,
-                                  cause,
-                                )
-                              }
-                              className={cn(
-                                "rounded-control border px-2 py-0.5 text-2xs transition-colors",
-                                selected
-                                  ? "border-negative/50 bg-negative/15 text-negative"
-                                  : "border-line bg-surface text-subtle hover:text-ink",
-                              )}
-                            >
-                              {SHENLUN_ERROR_CAUSE_META[cause].shortLabel}
-                            </button>
-                          );
-                        })}
+                      <div className="space-y-2 border-t border-line/70 pt-2">
+                        <div className="flex flex-wrap items-center gap-1">
+                          <span className="mr-1 text-2xs text-subtle">错因：</span>
+                          {SHENLUN_UNIFIED_ERROR_CAUSES.map((cause) => {
+                            const selected = causes.includes(cause);
+                            return (
+                              <button
+                                key={cause}
+                                type="button"
+                                onClick={() =>
+                                  toggleCause(
+                                    "essay_criterion",
+                                    criterion.criterionId,
+                                    status,
+                                    causes,
+                                    cause,
+                                    rec?.note ?? null,
+                                  )
+                                }
+                                className={cn(
+                                  "rounded-control border px-2 py-0.5 text-2xs transition-colors",
+                                  selected
+                                    ? "border-negative/50 bg-negative/15 text-negative"
+                                    : "border-line bg-surface text-subtle hover:text-ink",
+                                )}
+                              >
+                                {SHENLUN_ERROR_CAUSE_META[cause].shortLabel}
+                              </button>
+                            );
+                          })}
+                        </div>
+                        <input
+                          type="text"
+                          value={
+                            noteDrafts[
+                              `${selectedAttempt.id}:essay:${criterion.criterionId}`
+                            ] ??
+                            rec?.note ??
+                            ""
+                          }
+                          onChange={(e) => {
+                            const key = `${selectedAttempt.id}:essay:${criterion.criterionId}`;
+                            setNoteDrafts((prev) => ({
+                              ...prev,
+                              [key]: e.target.value,
+                            }));
+                          }}
+                          onBlur={(e) =>
+                            savePointNote(
+                              "essay_criterion",
+                              criterion.criterionId,
+                              status,
+                              causes,
+                              e.target.value,
+                            )
+                          }
+                          placeholder="记录该评分维度失分原因（失焦自动保存）…"
+                          className="w-full rounded-control border border-line bg-canvas/60 px-2.5 py-1 text-2xs text-ink placeholder:text-subtle focus:border-accent focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-accent"
+                        />
                       </div>
                     )}
                   </div>

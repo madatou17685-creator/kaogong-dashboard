@@ -6,7 +6,7 @@
  *  - learning.db 只记录个人教程学习进度、答题历史、间隔复习排期、笔记、批注与训练记录。
  */
 
-export const LEARNING_SCHEMA_VERSION = 3;
+export const LEARNING_SCHEMA_VERSION = 4;
 
 export const LEARNING_SCHEMA_SQL = `
 CREATE TABLE IF NOT EXISTS schema_meta (
@@ -223,4 +223,23 @@ CREATE TABLE IF NOT EXISTS shenlun_essay_assets (
 
 CREATE INDEX IF NOT EXISTS idx_sl_essay_assets_kind
   ON shenlun_essay_assets (kind, updated_at DESC);
+
+-- ============================================================
+-- 速算练习统计表（Schema v4）
+-- ============================================================
+
+CREATE TABLE IF NOT EXISTS suansuan_runs (
+  id TEXT PRIMARY KEY,
+  mode TEXT NOT NULL,
+  practice_mode TEXT NOT NULL,
+  label TEXT NOT NULL,
+  item_count INTEGER NOT NULL,
+  answered_count INTEGER NOT NULL,
+  correct_count INTEGER NOT NULL,
+  active_ms INTEGER NOT NULL,
+  at INTEGER NOT NULL
+);
+
+CREATE INDEX IF NOT EXISTS idx_suansuan_runs_at
+  ON suansuan_runs (at DESC);
 `;

@@ -270,6 +270,10 @@ export function TutorialProgressProvider({
   );
 }
 
+export function useOptionalTutorialProgress(): TutorialProgressValue | null {
+  return useContext(TutorialProgressContext);
+}
+
 export function useTutorialProgress(): TutorialProgressValue {
   const context = useContext(TutorialProgressContext);
   if (!context) {

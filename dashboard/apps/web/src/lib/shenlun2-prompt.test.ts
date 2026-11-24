@@ -1,7 +1,10 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 import { buildShenlunAiGradingPrompt } from "./shenlun2-prompt.ts";
-import type { ShenlunUnifiedQuestionProjection } from "./shenlun2-types.ts";
+import {
+  resolveEffectiveWordLimit,
+  type ShenlunUnifiedQuestionProjection,
+} from "./shenlun2-types.ts";
 
 function makeProjection(
   overrides: Partial<ShenlunUnifiedQuestionProjection> = {},
@@ -104,4 +107,48 @@ test("buildShenlunAiGradingPrompt handles paper mode essay prompt", () => {
   assert.match(prompt, /纸笔手写作答/);
   assert.match(prompt, /立意与档位预判/);
   assert.match(prompt, /总分论点逻辑诊断/);
+});
+
+test("buildShenlunAiGradingPrompt includes associated materials and resolveEffectiveWordLimit parses 左右", () => {
+  const prompt = buildShenlunAiGradingPrompt({
+    question: makeProjection({
+      paperMaterials: [
+        {
+          materialId: "m1",
+          ordinal: 1,
+          label: "给定资料 1",
+          title: "电力出海",
+          paragraphs: [
+            { paragraphId: "m1-p1", text: "中国特高压标准成为国际标准，推动全产业链出海。" },
+          ],
+        },
+        {
+          materialId: "m2",
+          ordinal: 2,
+          label: "给定资料 2",
+          title: "无关材料",
+          paragraphs: [
+            { paragraphId: "m2-p1", text: "这段材料仅用于另一题。" },
+          ],
+        },
+      ],
+    }),
+    answerText: "测试作答。",
+    inputMedium: "keyboard",
+    charCount: 5,
+    gridCells: 5,
+    style: "standard",
+  });
+  assert.match(prompt, /给定资料原文/);
+  assert.match(prompt, /推动全产业链出海/);
+  assert.doesNotMatch(prompt, /这段材料仅用于另一题/);
+
+  assert.deepEqual(
+    resolveEffectiveWordLimit({ min: null, max: null, label: "250字左右" }),
+    { min: 225, max: 275, label: "250字左右" },
+  );
+  assert.deepEqual(
+    resolveEffectiveWordLimit({ min: null, max: null, label: "1000字左右" }, true),
+    { min: 900, max: 1100, label: "1000字左右" },
+  );
 });

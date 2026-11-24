@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useMemo, useRef, useState } from "react";
 import { Grid3X3, Keyboard, PenTool, Send } from "lucide-react";
 import { createDefaultProfile, layoutBlock } from "@kg/tutorial/shenlun-layout";
 import type { ShenlunInputMedium } from "@kg/db";
@@ -8,7 +8,7 @@ import { cn } from "@/lib/cn";
 
 const GRID_PROFILE = createDefaultProfile();
 
-function layoutShenlunText(text: string, capacity: number) {
+export function layoutShenlunText(text: string, capacity: number) {
   return layoutBlock(
     { blockId: "shenlun-answer", blockTitle: "作答", text, capacity },
     GRID_PROFILE,
@@ -48,20 +48,45 @@ export function WritingEditor({
   );
 
   const charCount = useMemo(() => countNonSpaceChars(answerText), [answerText]);
+  const capacity = wordLimitMax ?? 1200;
+  const lastCellCalcRef = useRef<{
+    text: string;
+    capacity: number;
+    cells: number;
+  }>({ text: "", capacity: 0, cells: 0 });
 
   const gridLayout = useMemo(() => {
-    const capacity = wordLimitMax ?? 1200;
-    return layoutShenlunText(answerText, capacity);
-  }, [answerText, wordLimitMax]);
+    if (viewMode !== "grid") return null;
+    const layout = layoutShenlunText(answerText, capacity);
+    lastCellCalcRef.current = {
+      text: answerText,
+      capacity,
+      cells: layout.occupiedCellCount,
+    };
+    return layout;
+  }, [answerText, capacity, viewMode]);
 
-  const gridCells = gridLayout.occupiedCellCount;
+  const gridCells = useMemo(() => {
+    if (gridLayout) return gridLayout.occupiedCellCount;
+    if (
+      lastCellCalcRef.current.text === answerText &&
+      lastCellCalcRef.current.capacity === capacity
+    ) {
+      return lastCellCalcRef.current.cells;
+    }
+    const cells = layoutShenlunText(answerText, capacity).occupiedCellCount;
+    lastCellCalcRef.current = { text: answerText, capacity, cells };
+    return cells;
+  }, [answerText, capacity, gridLayout]);
+
   const limit = wordLimitMax ?? 0;
-  const ratio = limit > 0 ? charCount / limit : 0;
-  const isOverflow = limit > 0 && charCount > limit;
+  const ratio = limit > 0 ? gridCells / limit : 0;
+  const isOverflow = limit > 0 && gridCells > limit;
   const isSweetSpot = limit > 0 && ratio >= 0.85 && ratio <= 1.0;
 
   // 仅渲染已占行 + 2 行缓冲（大作文 1200 字也保持流畅）
   const visibleRows = useMemo(() => {
+    if (!gridLayout) return [];
     const lastNonEmpty = gridLayout.rows.reduce(
       (last, row, idx) =>
         row.cells.some((c) => !c.empty) ? idx : last,
@@ -69,7 +94,7 @@ export function WritingEditor({
     );
     const count = Math.max(8, Math.min(gridLayout.rows.length, lastNonEmpty + 3));
     return gridLayout.rows.slice(0, count);
-  }, [gridLayout.rows]);
+  }, [gridLayout]);
 
   return (
     <div data-shenlun-editor className="flex flex-1 flex-col space-y-2.5">
@@ -132,7 +157,8 @@ export function WritingEditor({
                     : "text-muted",
               )}
             >
-              {charCount} 字 / {gridCells} 格
+              {charCount} 字 · 占 {gridCells}
+              {limit > 0 ? ` / ${limit}` : ""} 格
               {wordLimitLabel ? `（${wordLimitLabel}）` : ""}
             </span>
           </div>
@@ -192,7 +218,8 @@ export function WritingEditor({
                 onChange={(e) => {
                   const val = e.target.value;
                   const c = countNonSpaceChars(val);
-                  const g = layoutShenlunText(val, wordLimitMax ?? 1200).occupiedCellCount;
+                  const g = layoutShenlunText(val, capacity).occupiedCellCount;
+                  lastCellCalcRef.current = { text: val, capacity, cells: g };
                   onChangeText(val, c, g);
                 }}
                 rows={4}
@@ -218,31 +245,47 @@ export function WritingEditor({
         <div className="flex flex-1 flex-col justify-between gap-2">
           <div
             data-shenlun-grid-view
-            className="max-h-[460px] flex-1 overflow-y-auto rounded-card border border-line bg-surface-2/60 p-2"
+            className="max-h-[460px] flex-1 overflow-auto rounded-card border border-line bg-surface-2/60 p-2"
           >
-            {visibleRows.map((row) => (
-              <div
-                key={row.index}
-                className="grid gap-px"
-                style={{ gridTemplateColumns: "repeat(25, minmax(0, 1fr))" }}
-              >
-                {row.cells.map((cell) => (
-                  <span
-                    key={`${row.index}-${cell.column}`}
-                    className={cn(
-                      "flex aspect-square items-center justify-center border text-[11px] leading-none",
-                      cell.empty
-                        ? "border-line/50 text-transparent"
-                        : cell.overflow
-                          ? "border-negative/50 bg-negative/15 text-negative"
-                          : "border-line bg-surface text-ink",
+            <div className="min-w-[560px] space-y-0.5">
+              {visibleRows.map((row) => {
+                const endCell = (row.index + 1) * 25;
+                const isRuler = endCell % 100 === 0;
+                const isLimitRow =
+                  limit > 0 && row.index * 25 < limit && endCell >= limit;
+                return (
+                  <div key={row.index} className="space-y-0.5">
+                    <div
+                      className="grid gap-px"
+                      style={{ gridTemplateColumns: "repeat(25, minmax(0, 1fr))" }}
+                    >
+                      {row.cells.map((cell) => (
+                        <span
+                          key={`${row.index}-${cell.column}`}
+                          className={cn(
+                            "flex aspect-square items-center justify-center border text-[11px] leading-none",
+                            cell.empty
+                              ? "border-line/50 text-transparent"
+                              : cell.overflow
+                                ? "border-negative/50 bg-negative/15 text-negative"
+                                : "border-line bg-surface text-ink",
+                          )}
+                        >
+                          {cell.empty ? "·" : cell.display}
+                        </span>
+                      ))}
+                    </div>
+                    {(isRuler || isLimitRow) && (
+                      <div className="flex justify-end pr-0.5 font-mono text-[10px] num text-subtle">
+                        {isLimitRow
+                          ? `▲ 第 ${endCell} 格（红线 ${limit} 格）`
+                          : `${endCell} 格`}
+                      </div>
                     )}
-                  >
-                    {cell.empty ? "·" : cell.display}
-                  </span>
-                ))}
-              </div>
-            ))}
+                  </div>
+                );
+              })}
+            </div>
           </div>
           <div className="flex items-center justify-between text-2xs text-subtle">
             <span>25 格/行 · 标点挤格按常规申论答题纸排布</span>
@@ -266,7 +309,8 @@ export function WritingEditor({
             onChange={(e) => {
               const val = e.target.value;
               const c = countNonSpaceChars(val);
-              const g = layoutShenlunText(val, wordLimitMax ?? 1200).occupiedCellCount;
+              const g = layoutShenlunText(val, capacity).occupiedCellCount;
+              lastCellCalcRef.current = { text: val, capacity, cells: g };
               onChangeText(val, c, g);
             }}
             placeholder={placeholder}
@@ -275,9 +319,9 @@ export function WritingEditor({
           <div className="flex items-center justify-between gap-2">
             <span className="text-2xs text-subtle">
               {isOverflow
-                ? `已超出上限 ${charCount - limit} 字，建议精简`
+                ? `占格已超红线 ${gridCells - limit} 格（${charCount} 字 / ${gridCells} 格），建议精简`
                 : isSweetSpot
-                  ? "字数已进入理想区（85%–100%）"
+                  ? `占格已进入理想区（${gridCells} / ${limit} 格）`
                   : "自动保存草稿至本机 learning.db"}
             </span>
             <button

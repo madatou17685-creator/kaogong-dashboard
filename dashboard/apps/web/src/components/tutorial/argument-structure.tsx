@@ -141,7 +141,7 @@ export function ArgumentStructureBlock({
             <div
               key={segment.id}
               className={cn(
-                "rounded-lg border px-3 py-2.5",
+                "rounded-control border px-3 py-2.5",
                 submitted
                   ? segmentCorrect
                     ? "border-positive/40 bg-positive/5"
@@ -150,7 +150,7 @@ export function ArgumentStructureBlock({
               )}
             >
               <div className="flex items-start gap-2">
-                <span className="mt-0.5 inline-flex size-5 shrink-0 items-center justify-center rounded-md border border-line bg-surface text-2xs num text-subtle">
+                <span className="mt-0.5 inline-flex size-5 shrink-0 items-center justify-center rounded-control border border-line bg-surface text-2xs num text-subtle">
                   {index + 1}
                 </span>
                 <div className="min-w-0 flex-1 text-[13.5px] leading-[1.8] text-ink">
@@ -181,7 +181,7 @@ export function ArgumentStructureBlock({
                     disabled={submitted}
                     aria-pressed={picked === role}
                     className={cn(
-                      "rounded-lg border px-2 py-1 text-xs transition-colors disabled:cursor-default",
+                      "rounded-control border px-2 py-1 text-xs transition-colors disabled:cursor-default",
                       segmentClass(segment.id, role),
                     )}
                   >
@@ -209,7 +209,7 @@ export function ArgumentStructureBlock({
             type="button"
             onClick={submit}
             disabled={!ready || !complete}
-            className="inline-flex items-center rounded-lg border border-accent/40 bg-accent/10 px-3 py-1.5 text-xs font-medium text-accent disabled:cursor-not-allowed disabled:opacity-40"
+            className="inline-flex items-center rounded-control border border-accent/40 bg-accent/10 px-3 py-1.5 text-xs font-medium text-accent disabled:cursor-not-allowed disabled:opacity-40"
           >
             提交结构
           </button>
@@ -228,7 +228,7 @@ export function ArgumentStructureBlock({
           <button
             type="button"
             onClick={redo}
-            className="inline-flex items-center gap-1 rounded-lg border border-line px-2 py-1 text-xs text-muted hover:bg-surface-2 hover:text-ink"
+            className="inline-flex items-center gap-1 rounded-control border border-line px-2 py-1 text-xs text-muted hover:bg-surface-2 hover:text-ink"
           >
             <RotateCcw className="size-3" aria-hidden />
             重做

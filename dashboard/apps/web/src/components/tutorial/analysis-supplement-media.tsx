@@ -41,7 +41,7 @@ export function AnalysisSupplementMedia({
           decoding="async"
           className="mx-auto block h-auto max-h-40 w-auto max-w-full object-contain"
         />
-        <span className="pointer-events-none absolute bottom-1.5 right-1.5 rounded-md bg-black/70 px-1.5 py-0.5 text-2xs text-white">
+        <span className="pointer-events-none absolute bottom-1.5 right-1.5 rounded-control bg-black/70 px-1.5 py-0.5 text-2xs text-white">
           查看解析图
         </span>
       </button>

@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useEffect, useState } from "react";
 import { BookOpen, ExternalLink, FileDown } from "lucide-react";
 import type {
+  ShenlunAttemptRecord,
   ShenlunInputMedium,
   ShenlunQuestionWorkspaceData,
 } from "@kg/db";
@@ -12,6 +13,7 @@ import { useShenlunWorkspace } from "@/components/shenlun/workspace/use-shenlun-
 import {
   WritingEditor,
   countNonSpaceChars,
+  layoutShenlunText,
 } from "@/components/shenlun/workspace/writing-editor";
 import { DiagnosisPanel } from "@/components/shenlun/workspace/diagnosis-panel";
 import { cn } from "@/lib/cn";
@@ -20,6 +22,7 @@ export function EssayStepWrite({
   question,
   initialWorkspace,
   assembledFromTemplate,
+  outlineScaffoldJson,
   externalInsertText,
   onConsumedInsert,
   onSubmitted,
@@ -27,10 +30,13 @@ export function EssayStepWrite({
   question: ShenlunUnifiedQuestionProjection;
   initialWorkspace: ShenlunQuestionWorkspaceData;
   assembledFromTemplate: string | null;
+  outlineScaffoldJson?: string | null;
   externalInsertText: { seq: number; text: string } | null;
   onConsumedInsert: () => void;
-  onSubmitted?: () => void;
+  onSubmitted?: (attempt: ShenlunAttemptRecord) => void;
 }) {
+  const effectiveScaffoldJson =
+    outlineScaffoldJson ?? initialWorkspace.draft?.scaffoldJson ?? null;
   const ws = useShenlunWorkspace({
     questionKey: question.questionKey,
     paperId: question.paperId,
@@ -71,6 +77,8 @@ export function EssayStepWrite({
     return () => window.clearInterval(id);
   }, [stage]);
 
+  const wordLimitCapacity = question.wordLimit?.max ?? 1200;
+
   // 承接从第 2 步一键拼装过来的底稿
   useEffect(() => {
     if (!assembledFromTemplate || assembledFromTemplate.trim().length === 0) {
@@ -79,13 +87,17 @@ export function EssayStepWrite({
     setAnswerText(assembledFromTemplate);
     setStage("write");
     const c = countNonSpaceChars(assembledFromTemplate);
+    const g = layoutShenlunText(
+      assembledFromTemplate,
+      wordLimitCapacity,
+    ).occupiedCellCount;
     ws.scheduleDraftSave({
       answerText: assembledFromTemplate,
       charCount: c,
-      gridCells: c,
+      gridCells: g,
       elapsedSec,
       inputMedium,
-      scaffoldJson: null,
+      scaffoldJson: effectiveScaffoldJson,
     });
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [assembledFromTemplate]);
@@ -97,13 +109,14 @@ export function EssayStepWrite({
       const sep = prev.trim().length > 0 ? "\n" : "";
       const next = `${prev}${sep}${externalInsertText.text}`;
       const c = countNonSpaceChars(next);
+      const g = layoutShenlunText(next, wordLimitCapacity).occupiedCellCount;
       ws.scheduleDraftSave({
         answerText: next,
         charCount: c,
-        gridCells: c,
+        gridCells: g,
         elapsedSec,
         inputMedium,
-        scaffoldJson: null,
+        scaffoldJson: effectiveScaffoldJson,
       });
       return next;
     });
@@ -122,20 +135,26 @@ export function EssayStepWrite({
       inputMedium === "paper"
         ? (paperChars ?? countNonSpaceChars(answerText))
         : countNonSpaceChars(answerText);
+    const gridCells =
+      inputMedium === "paper"
+        ? answerText.trim().length > 0
+          ? layoutShenlunText(answerText, wordLimitCapacity).occupiedCellCount
+          : chars
+        : layoutShenlunText(answerText, wordLimitCapacity).occupiedCellCount;
     const created = await ws.submitAttempt({
       mode: writeMode,
       inputMedium,
       answerText,
       charCount: chars,
-      gridCells: chars,
+      gridCells,
       elapsedSec,
-      scaffoldJson: null,
+      scaffoldJson: effectiveScaffoldJson,
     });
     setSubmitting(false);
     if (created) {
       setSelectedAttemptId(created.id);
       setStage("review");
-      onSubmitted?.();
+      onSubmitted?.(created);
     }
   };
 
@@ -242,7 +261,7 @@ export function EssayStepWrite({
                 gridCells,
                 elapsedSec,
                 inputMedium,
-                scaffoldJson: null,
+                scaffoldJson: effectiveScaffoldJson,
               });
             }}
             onChangeMedium={setInputMedium}

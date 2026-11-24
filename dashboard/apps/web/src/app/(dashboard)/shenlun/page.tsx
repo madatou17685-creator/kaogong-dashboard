@@ -4,7 +4,10 @@ import {
   emptyShenlunOverviewSnapshot,
   getCourseLearningSnapshot,
   getShenlunOverviewSnapshot,
+  loadActiveBlueprint,
+  resolveExamPresetByName,
 } from "@kg/db";
+import { withReader } from "@/lib/db";
 import {
   SHENLUN_METHOD_COURSE_KEY,
   SHENLUN_METHOD_LESSONS,
@@ -63,12 +66,23 @@ export default async function ShenlunHomeRoute() {
     },
   );
 
+  let defaultProvince: "all" | "jiangsu-a" | "zhejiang-a" = "all";
+  try {
+    const bp = withReader(loadActiveBlueprint);
+    const preset = resolveExamPresetByName(bp.name);
+    if (preset.id === "zhejiang-a") defaultProvince = "zhejiang-a";
+    else if (preset.id === "jiangsu-a") defaultProvince = "jiangsu-a";
+  } catch {
+    defaultProvince = "all";
+  }
+
   return (
     <ShenlunHomeView
       manifest={manifest}
       overview={overview}
       methodReadCount={methodReadCount}
       methodTotalCount={SHENLUN_METHOD_LESSONS.length}
+      defaultProvince={defaultProvince}
     />
   );
 }

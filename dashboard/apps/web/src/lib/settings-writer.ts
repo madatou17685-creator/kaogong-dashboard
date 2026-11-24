@@ -2,7 +2,7 @@ import "server-only";
 
 import { spawn } from "node:child_process";
 import path from "node:path";
-import type { BlueprintEditError } from "@kg/db";
+import type { BlueprintEditError, ExamPresetId } from "@kg/db";
 import { getDashboardRoot } from "@/lib/db";
 
 export type SettingsWriterPayload =
@@ -18,6 +18,10 @@ export type SettingsWriterPayload =
   | {
       action: "updateExamDate";
       examDate: string | null;
+    }
+  | {
+      action: "applyPreset";
+      presetId: ExamPresetId;
     };
 
 export type SettingsWriterResult =

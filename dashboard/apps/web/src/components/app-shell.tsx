@@ -1,11 +1,9 @@
 "use client";
 
 import {
-  AlertTriangle,
   BookOpen,
   BookOpenText,
   Calculator,
-  CalendarCheck,
   FileText,
   Layers,
   LayoutDashboard,
@@ -13,9 +11,8 @@ import {
   PanelLeftClose,
   PanelLeftOpen,
   Settings,
-  Timer,
-  TrendingUp,
   X,
+  type LucideIcon,
 } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
@@ -25,40 +22,67 @@ import { RefreshButton } from "@/components/refresh-button";
 import { ThemeToggle } from "@/components/theme-toggle";
 import { cn } from "@/lib/cn";
 
-const NAV_GROUPS = [
+interface NavItemDef {
+  href: string;
+  label: string;
+  icon: LucideIcon;
+  matchPrefixes?: readonly string[];
+}
+
+interface NavGroupDef {
+  label: string;
+  items: readonly NavItemDef[];
+}
+
+const NAV_GROUPS: readonly NavGroupDef[] = [
   {
-    label: "数据",
+    label: "备考",
     items: [
-      { href: "/overview", label: "总览", icon: LayoutDashboard },
-      { href: "/trend", label: "趋势", icon: TrendingUp },
-      { href: "/modules", label: "模块考点", icon: Layers },
-      { href: "/sessions", label: "套卷", icon: FileText },
-      { href: "/speed", label: "速度习惯", icon: Timer },
-      { href: "/errors", label: "错题", icon: AlertTriangle },
-      { href: "/plan", label: "计划", icon: CalendarCheck },
+      { href: "/overview", label: "今日作战台", icon: LayoutDashboard },
+      {
+        href: "/modules",
+        label: "薄弱与错题",
+        icon: Layers,
+        matchPrefixes: ["/modules", "/errors", "/plan"],
+      },
+      {
+        href: "/sessions",
+        label: "套卷与配速",
+        icon: FileText,
+        matchPrefixes: ["/sessions", "/speed", "/trend"],
+      },
     ],
   },
   {
-    label: "学习",
+    label: "工坊",
     items: [
-      { href: "/tutorials", label: "教程", icon: BookOpen },
-      { href: "/shenlun", label: "申论", icon: BookOpenText },
+      { href: "/tutorials", label: "行测教程", icon: BookOpen },
+      { href: "/shenlun", label: "申论工坊", icon: BookOpenText },
       { href: "/suansuan", label: "速算练习", icon: Calculator },
     ],
   },
   {
     label: "系统",
-    items: [{ href: "/settings", label: "设置", icon: Settings }],
+    items: [{ href: "/settings", label: "设置与考情", icon: Settings }],
   },
-] as const;
+];
 
 const SIDEBAR_STORAGE_KEY = "kg:shell:v1:sidebar";
 
-function isActive(pathname: string, href: string): boolean {
-  return pathname === href || pathname.startsWith(`${href}/`);
+function isActive(pathname: string, item: NavItemDef): boolean {
+  const prefixes = item.matchPrefixes ?? [item.href];
+  return prefixes.some(
+    (prefix) => pathname === prefix || pathname.startsWith(`${prefix}/`),
+  );
 }
 
-function Brand({ collapsed }: { collapsed: boolean }) {
+function Brand({
+  collapsed,
+  brandSubtitle,
+}: {
+  collapsed: boolean;
+  brandSubtitle?: ReactNode;
+}) {
   return (
     <div
       className={cn(
@@ -72,9 +96,11 @@ function Brand({ collapsed }: { collapsed: boolean }) {
           <span className="block truncate font-display text-[17px] font-medium tracking-normal text-shell-ink">
             {BRAND_NAME}
           </span>
-          <span className="block text-2xs text-shell-muted">
-            江苏 A · 本机
-          </span>
+          {brandSubtitle ?? (
+            <span className="block truncate text-2xs text-shell-muted">
+              备考看板 · 本机
+            </span>
+          )}
         </span>
       )}
     </div>
@@ -171,7 +197,7 @@ function NavItems({
 
           <div className="space-y-0.5">
             {group.items.map((item) => {
-              const active = isActive(pathname, item.href);
+              const active = isActive(pathname, item);
               const Icon = item.icon;
 
               return (
@@ -219,9 +245,11 @@ function NavItems({
 
 export function AppShell({
   topbarMeta,
+  brandSubtitle,
   children,
 }: {
   topbarMeta: ReactNode;
+  brandSubtitle?: ReactNode;
   children: ReactNode;
 }) {
   const pathname = usePathname();
@@ -377,7 +405,7 @@ export function AppShell({
           sidebarCollapsed ? "w-16" : "w-[232px]",
         )}
       >
-        <Brand collapsed={sidebarCollapsed} />
+        <Brand collapsed={sidebarCollapsed} brandSubtitle={brandSubtitle} />
         <NavItems pathname={pathname} collapsed={sidebarCollapsed} />
         <SidebarFooter
           collapsed={sidebarCollapsed}

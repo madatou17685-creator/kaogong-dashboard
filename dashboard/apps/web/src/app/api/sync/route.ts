@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { DbUnavailableError } from "@/lib/db";
 import { runManualSync } from "@/lib/manual-sync";
+import { isSameOrigin } from "@/lib/same-origin";
 import { syncResultToHttp } from "@/lib/sync-http";
 
 // Next 16 的 cacheComponents 禁止 route segment config `runtime` / `dynamic`；
@@ -19,26 +20,6 @@ function json(
     status,
     headers: { ...NO_STORE, ...extraHeaders },
   });
-}
-
-/**
- * 只允许同源浏览器请求；curl 等不带 Origin 的请求放行。
- *
- * 带 Origin 时，`new URL(origin).host` 必须与 Host 头完全一致（含端口）。
- * 这条检查只防跨站页面误触发，不是认证：服务仍只监听 127.0.0.1。
- */
-function isSameOrigin(request: Request): boolean {
-  const origin = request.headers.get("origin");
-  if (origin === null) return true;
-
-  const host = request.headers.get("host");
-  if (host === null) return false;
-
-  try {
-    return new URL(origin).host === host;
-  } catch {
-    return false;
-  }
 }
 
 export async function POST(request: Request): Promise<NextResponse> {

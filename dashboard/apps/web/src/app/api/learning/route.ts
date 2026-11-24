@@ -4,11 +4,13 @@ import {
   getAllCourseSummaries,
   getCourseLearningSnapshot,
   getDueReviewQueue,
+  importAllLearningData,
   importLegacyLocalStorage,
   listMigratedStorageKeys,
   recordDrillRun,
   recordLessonVisit,
   recordQuestionAttempt,
+  recordSuansuanRun,
   redoQuestions,
   saveQuestionDraft,
   saveUserAnnotation,
@@ -470,6 +472,60 @@ export async function POST(request: Request): Promise<Response> {
             size,
             correct,
             durationMs,
+            at: asOptionalNumber(rawRun.at) ?? Date.now(),
+          }),
+        );
+        return Response.json({ ok: true }, { headers: NO_STORE });
+      }
+
+      case "import-backup": {
+        if (!isRecord(body.payload)) {
+          return Response.json(
+            { ok: false, error: "payload 必须为合法备份 JSON 对象" },
+            { status: 400, headers: NO_STORE },
+          );
+        }
+        const result = withLearningWriter((db) =>
+          importAllLearningData(db, body.payload),
+        );
+        return Response.json({ ok: true, ...result }, { headers: NO_STORE });
+      }
+
+      case "suansuan-run": {
+        const rawRun = isRecord(body.run) ? body.run : body;
+        const id = asNonEmptyString(rawRun.id);
+        const mode = asNonEmptyString(rawRun.mode);
+        const practiceMode = asNonEmptyString(rawRun.practiceMode);
+        const label = asNonEmptyString(rawRun.label);
+        const itemCount = asOptionalNumber(rawRun.itemCount);
+        const answeredCount = asOptionalNumber(rawRun.answeredCount);
+        const correctCount = asOptionalNumber(rawRun.correctCount);
+        const activeMs = asOptionalNumber(rawRun.activeMs);
+        if (
+          !id ||
+          !mode ||
+          !practiceMode ||
+          !label ||
+          itemCount === undefined ||
+          answeredCount === undefined ||
+          correctCount === undefined ||
+          activeMs === undefined
+        ) {
+          return Response.json(
+            { ok: false, error: "suansuan-run 缺少必要字段" },
+            { status: 400, headers: NO_STORE },
+          );
+        }
+        withLearningWriter((db) =>
+          recordSuansuanRun(db, {
+            id,
+            mode,
+            practiceMode,
+            label,
+            itemCount,
+            answeredCount,
+            correctCount,
+            activeMs,
             at: asOptionalNumber(rawRun.at) ?? Date.now(),
           }),
         );

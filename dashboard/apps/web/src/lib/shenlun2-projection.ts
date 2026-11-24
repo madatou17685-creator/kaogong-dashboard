@@ -15,6 +15,7 @@ import {
 } from "@/lib/shenlun-bank";
 import {
   isShenlunShortReviewTitle,
+  resolveEffectiveWordLimit,
   shenlunProvinceShortLabel,
   type ShenlunUnifiedQuestionProjection,
 } from "@/lib/shenlun2-types";
@@ -72,7 +73,7 @@ export async function loadShenlunUnifiedQuestion(
       title: q.title,
       prompt: q.prompt,
       requirements: q.requirements,
-      wordLimit: q.wordLimit,
+      wordLimit: resolveEffectiveWordLimit(q.wordLimit, isEssay),
       maxScore: q.maxScore,
       questionHash: computeShenlunBankQuestionHash(entry),
       rubricVersion: q.rubric.rubricVersion,

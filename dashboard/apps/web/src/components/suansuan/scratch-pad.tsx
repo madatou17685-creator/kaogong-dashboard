@@ -115,7 +115,7 @@ export interface ScratchPadProps extends QuestionScratchProps {
 }
 
 const TOOL_BUTTON =
-  "inline-flex size-11 shrink-0 items-center justify-center rounded-[8px] transition-colors";
+  "inline-flex size-11 shrink-0 items-center justify-center rounded-control transition-colors";
 const ACTIVE_BUTTON = "bg-accent/15 text-accent";
 const INACTIVE_BUTTON = "text-muted hover:bg-surface hover:text-ink";
 
@@ -644,7 +644,7 @@ export function ScratchPad({
       aria-label={open ? "手写草稿" : undefined}
     >
       {open ? (
-        <div className="mb-2 flex flex-wrap items-center justify-between gap-2 rounded-lg border border-line bg-surface-2 px-2 py-1">
+        <div className="mb-2 flex flex-wrap items-center justify-between gap-2 rounded-control border border-line bg-surface-2 px-2 py-1">
           <div
             role="toolbar"
             aria-label="草稿工具"
@@ -709,7 +709,7 @@ export function ScratchPad({
             type="button"
             onClick={onClose}
             aria-label="收起草稿"
-            className="inline-flex min-h-11 items-center gap-1 rounded-[8px] border border-line bg-surface px-3 text-xs text-muted hover:text-ink"
+            className="inline-flex min-h-11 items-center gap-1 rounded-control border border-line bg-surface px-3 text-xs text-muted hover:text-ink"
           >
             <ChevronUp className="size-4" aria-hidden />
             收起
@@ -722,7 +722,7 @@ export function ScratchPad({
           role="img"
           aria-label={label}
           className={cn(
-            "rounded-lg border border-line bg-surface-2 px-4 py-4 text-center text-2xl font-medium num text-ink",
+            "rounded-card border border-line bg-surface-2 px-4 py-4 text-center text-2xl font-medium num text-ink",
             open && "min-h-72 sm:min-h-80",
           )}
         >
@@ -734,7 +734,7 @@ export function ScratchPad({
             ref={surfaceRef}
             data-suansuan-scratch-surface="true"
             data-suansuan-scratch-tool={tool}
-            className="absolute inset-0 overflow-hidden rounded-lg"
+            className="absolute inset-0 overflow-hidden rounded-card"
           >
             {ruledCount > 0 ? (
               <svg

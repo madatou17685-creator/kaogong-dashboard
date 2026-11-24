@@ -1,53 +1,53 @@
 ---
-name: 考公仪表盘
-description: 江苏 A 备考讲义档案：报告口径与单场口径分列的本机学习仪表盘
+name: 岸标
+description: 备考台账与学习工作台：报告口径与单场口径分列的本机学习仪表盘
 colors:
-  canvas-light: "#F1EBDD"
-  surface-light: "#FBF7ED"
-  surface-2-light: "#E9E1D1"
-  surface-3-light: "#DED3BE"
-  shell-light: "#E9E1D1"
-  ink-light: "#1C1A16"
-  muted-light: "#5E594E"
-  subtle-light: "#665F52"
-  accent-light: "#1D4E63"
-  accent-strong-light: "#163D4E"
+  canvas-light: "#FAF9F5"
+  surface-light: "#FFFFFF"
+  surface-2-light: "#F0EFEA"
+  surface-3-light: "#E6E4DC"
+  shell-light: "#F4F3EE"
+  ink-light: "#141413"
+  muted-light: "#5E5D59"
+  subtle-light: "#5F5E58"
+  accent-light: "#B54825"
+  accent-strong-light: "#99391B"
   accent-ink-light: "#FFFFFF"
-  mark-light: "#7A5A16"
-  mark-strong-light: "#5F450F"
+  mark-light: "#2A5C73"
+  mark-strong-light: "#1F485B"
   mark-ink-light: "#FFFFFF"
-  today-surface-light: "#1D4E63"
-  today-ink-light: "#FBF7ED"
-  today-muted-light: "#D6E2E6"
-  positive-light: "#2C6B4F"
-  negative-light: "#A33B2B"
-  warning-light: "#7A5312"
-  line-light: "rgb(28 26 22 / 14%)"
-  line-strong-light: "rgb(28 26 22 / 24%)"
-  focus-light: "#1D4E63"
-  canvas-dark: "#101612"
-  surface-dark: "#18201A"
-  surface-2-dark: "#202A22"
-  surface-3-dark: "#2A352C"
-  shell-dark: "#0B100D"
-  ink-dark: "#EDE7D8"
-  muted-dark: "#B7B0A0"
-  subtle-dark: "#9A9384"
-  accent-dark: "#8FB6C6"
-  accent-strong-dark: "#B3D1DD"
-  accent-ink-dark: "#0C1A20"
-  mark-dark: "#D6B25E"
-  mark-strong-dark: "#E7C97C"
-  mark-ink-dark: "#1A1508"
-  today-surface-dark: "#0B100D"
-  today-ink-dark: "#EDE7D8"
-  today-muted-dark: "#B7B0A0"
-  positive-dark: "#7FC8A2"
-  negative-dark: "#E3917F"
-  warning-dark: "#E0B45C"
-  line-dark: "rgb(237 231 216 / 12%)"
-  line-strong-dark: "rgb(237 231 216 / 22%)"
-  focus-dark: "#D6B25E"
+  today-surface-light: "#F4F3EE"
+  today-ink-light: "#141413"
+  today-muted-light: "#5E5D59"
+  positive-light: "#2D6A4F"
+  negative-light: "#B54332"
+  warning-light: "#9A6324"
+  line-light: "rgb(20 20 19 / 9%)"
+  line-strong-light: "rgb(20 20 19 / 17%)"
+  focus-light: "#B54825"
+  canvas-dark: "#1B1A18"
+  surface-dark: "#23221F"
+  surface-2-dark: "#2B2A26"
+  surface-3-dark: "#36342F"
+  shell-dark: "#161513"
+  ink-dark: "#F2F0E8"
+  muted-dark: "#B5B2A8"
+  subtle-dark: "#9D9A90"
+  accent-dark: "#DF8867"
+  accent-strong-dark: "#EA9F82"
+  accent-ink-dark: "#1A120E"
+  mark-dark: "#7CB2CC"
+  mark-strong-dark: "#9BC7DC"
+  mark-ink-dark: "#0F1920"
+  today-surface-dark: "#262420"
+  today-ink-dark: "#F2F0E8"
+  today-muted-dark: "#B5B2A8"
+  positive-dark: "#74B996"
+  negative-dark: "#E08272"
+  warning-dark: "#DFAD60"
+  line-dark: "rgb(242 240 232 / 10%)"
+  line-strong-dark: "rgb(242 240 232 / 18%)"
+  focus-dark: "#DF8867"
 typography:
   display:
     fontFamily: "Songti SC, STSong, Noto Serif CJK SC, Source Han Serif SC, Iowan Old Style, Georgia, serif"
@@ -105,8 +105,8 @@ typography:
     lineHeight: 1.4
     letterSpacing: "0.12em"
 rounded:
-  card: "2px"
-  control: "6px"
+  card: "12px"
+  control: "8px"
   pill: "999px"
 spacing:
   xs: "4px"
@@ -149,15 +149,15 @@ components:
     padding: "8px"
 ---
 
-# Design System: 考公仪表盘
+# Design System: 岸标
 
 ## Overview
 
-**Creative North Star: "讲义与索引卡 / Reading Room Catalogue"**
+**Creative North Star: "暖白讲义与索引台账 / Warm Alabaster Reading Room"**
 
-这套界面不是通用 SaaS 仪表盘，而是一份可检索的个人备考讲义档案：两个口径是指标卡，续学是索引卡，复习是归还记录，今天要做的事是唯一被黄铜标记的条目。深色是夜间阅览室（绿黑地面、骨白文字、阅读灯黄铜），浅色是日间讲义（马尼拉纸、墨黑文字、普鲁士蓝链接）。
+这套界面不是通用 SaaS 仪表盘，而是一份可检索的个人备考讲义档案：两个口径是指标卡，续学是索引卡，复习是归还记录，今天要做的事有清晰的主行动聚焦。浅色是温润暖白画布（`#FAF9F5` 画布、`#FFFFFF` 卡片、`#F4F3EE` 侧栏），深色是暖炭黑阅览室（`#1B1A18` 画布、`#23221F` 卡片、`#161513` 侧栏）。
 
-视觉权威来自结构而不是装饰：宋体只承担章节与页眉层级，正文始终是系统无衬线；SF Mono 只做索书号、样本量 n 与时间戳；黄铜只标记“今天 / 选中 / 当前路径”，普通链接与阅读状态继续使用 accent、positive、negative、warning。卡片是 2px 直角的纸卡，控件是 6px，分隔线是 1px 装订线；没有渐变、重阴影、玻璃拟态或发光。
+视觉权威来自结构而不是装饰：宋体只承担章节与页眉层级，正文始终是系统无衬线；SF Mono 只做索书号、样本量 n 与时间戳；主强调使用克制的深暖陶土橙（`--accent`，浅色 `#B54825` / 深色 `#DF8867`）负责主行动与链接，次强调使用石板青蓝（`--mark`，浅色 `#2A5C73` / 深色 `#7CB2CC`）负责当前选中、当前路径与高亮区分（确保双色永不撞色且全线对比度 `>= 4.5:1`）。卡片为 `12px`（`rounded-card`），控件为 `8px`（`rounded-control`），分隔线为 1px 暖石细线；没有渐变、重阴影、玻璃拟态或发光。
 
 **Key Characteristics:**
 

@@ -27,6 +27,8 @@ export interface SpeedScatterPoint {
   scoreRatePct: number;
   paperQuestions: number;
   quadrant: SpeedQuadrant;
+  budgetSec?: number;
+  paceRatio?: number;
 }
 
 const AXIS_TICK = { fill: "var(--subtle)", fontSize: 11 } as const;
@@ -44,6 +46,18 @@ function ScatterTooltip({ active, payload }: TooltipContentProps) {
         {point.secondsPerQuestion.toFixed(1)}s/题 ·{" "}
         {point.scoreRatePct.toFixed(1)}%
       </p>
+      {point.budgetSec !== undefined && point.paceRatio !== undefined ? (
+        <p className="mt-0.5 num text-muted">
+          模块预算 {point.budgetSec}s/题 ·{" "}
+          <span
+            className={
+              point.paceRatio > 1.05 ? "text-negative" : "text-positive"
+            }
+          >
+            {point.paceRatio.toFixed(2)}× 预算
+          </span>
+        </p>
+      ) : null}
       <p className="mt-0.5 num text-subtle">
         {formatInt(point.paperQuestions)} 卷面题 · {point.quadrant}
       </p>
@@ -52,18 +66,23 @@ function ScatterTooltip({ active, payload }: TooltipContentProps) {
 }
 
 /**
- * 模块速度/正确率散点（T4.6）。
- *
- * 阈值线 x=53.3s（江苏A 135 题/120 分钟）、y=75%（目标加权取整）。
- * 背景四块只是象限提示；没有渐变、没有额外依赖。
+ * 模块速度/正确率散点（T4.6 / 动态考场参考线 + 不截断 X 轴）。
  */
 export function SpeedScatterChart({
   points,
+  avgBudgetSeconds = SPEED_SLOW_SECONDS,
   ariaLabel = "模块秒每卷面题与卷面得分率散点图",
 }: {
   points: readonly SpeedScatterPoint[];
+  avgBudgetSeconds?: number;
   ariaLabel?: string;
 }) {
+  const maxSeconds = points.reduce(
+    (max, p) => Math.max(max, p.secondsPerQuestion),
+    0,
+  );
+  const xMax = Math.max(130, Math.ceil(maxSeconds / 10) * 10 + 10);
+
   return (
     <div className="h-[340px] w-full min-w-0" role="img" aria-label={ariaLabel}>
       <ResponsiveContainer width="100%" height="100%">
@@ -75,7 +94,7 @@ export function SpeedScatterChart({
 
           <ReferenceArea
             x1={0}
-            x2={SPEED_SLOW_SECONDS}
+            x2={avgBudgetSeconds}
             y1={SPEED_TARGET_PCT}
             y2={100}
             fill="var(--positive)"
@@ -89,8 +108,8 @@ export function SpeedScatterChart({
             }}
           />
           <ReferenceArea
-            x1={SPEED_SLOW_SECONDS}
-            x2={130}
+            x1={avgBudgetSeconds}
+            x2={xMax}
             y1={SPEED_TARGET_PCT}
             y2={100}
             fill="var(--positive)"
@@ -105,7 +124,7 @@ export function SpeedScatterChart({
           />
           <ReferenceArea
             x1={0}
-            x2={SPEED_SLOW_SECONDS}
+            x2={avgBudgetSeconds}
             y1={0}
             y2={SPEED_TARGET_PCT}
             fill="var(--negative)"
@@ -119,8 +138,8 @@ export function SpeedScatterChart({
             }}
           />
           <ReferenceArea
-            x1={SPEED_SLOW_SECONDS}
-            x2={130}
+            x1={avgBudgetSeconds}
+            x2={xMax}
             y1={0}
             y2={SPEED_TARGET_PCT}
             fill="var(--negative)"
@@ -135,7 +154,7 @@ export function SpeedScatterChart({
           />
 
           <ReferenceLine
-            x={SPEED_SLOW_SECONDS}
+            x={avgBudgetSeconds}
             stroke="var(--line)"
             strokeDasharray="4 4"
           />
@@ -149,7 +168,7 @@ export function SpeedScatterChart({
             type="number"
             dataKey="secondsPerQuestion"
             name="秒/卷面题"
-            domain={[0, 130]}
+            domain={[0, xMax]}
             tick={AXIS_TICK}
             axisLine={{ stroke: GRID_STROKE }}
             tickLine={false}

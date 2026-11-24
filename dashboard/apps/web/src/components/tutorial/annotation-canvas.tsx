@@ -62,7 +62,9 @@ import {
   AnnotationToolbar,
   type AnnotationTool,
 } from "@/components/tutorial/annotation-toolbar";
-import { useTutorialProgress } from "@/components/tutorial/use-tutorial-progress";
+import {
+  useOptionalTutorialProgress,
+} from "@/components/tutorial/use-tutorial-progress";
 import { cn } from "@/lib/cn";
 
 /**
@@ -131,22 +133,51 @@ function prepareContext(
   return ctx;
 }
 
+export interface ExternalAnnotationStorage {
+  annotation?: {
+    strokes: TutorialStroke[];
+    aspect?: number;
+    updatedAt?: number;
+  };
+  onSave: (strokes: TutorialStroke[], aspect?: number) => void;
+}
+
 export function AnnotationCanvas({
   blockId,
   editing,
   onExit,
   showRuledLines = true,
+  externalStorage,
 }: {
   blockId: string;
   editing: boolean;
   onExit: () => void;
   showRuledLines?: boolean;
+  externalStorage?: ExternalAnnotationStorage;
 }) {
-  const { progress, setAnnotation } = useTutorialProgress();
-  const annotation = progress.annotations[blockId];
+  const ctxProgress = useOptionalTutorialProgress();
+  if (!externalStorage && !ctxProgress) {
+    throw new Error(
+      "AnnotationCanvas 必须在 TutorialProgressProvider 内使用，或传入 externalStorage",
+    );
+  }
+  const annotation = externalStorage
+    ? externalStorage.annotation
+    : ctxProgress!.progress.annotations[blockId];
   const savedStrokes = annotation?.strokes;
   const savedAspect = annotation?.aspect;
   const savedUpdatedAt = annotation?.updatedAt;
+
+  const setAnnotation = useCallback(
+    (id: string, nextStrokes: TutorialStroke[], aspect?: number) => {
+      if (externalStorage) {
+        externalStorage.onSave(nextStrokes, aspect);
+        return;
+      }
+      ctxProgress!.setAnnotation(id, nextStrokes, aspect);
+    },
+    [ctxProgress, externalStorage],
+  );
 
   const [size, setSize] = useState({ width: 0, height: 0 });
   const [strokes, setStrokes] = useState<TutorialStroke[]>([]);

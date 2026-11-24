@@ -1,5 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
+import { getWrongDebt } from "../queries/errors.ts";
 import {
   flattenWrongTags,
   flattenWrongTree,
@@ -197,6 +198,21 @@ test("incrementMisses: 已 cleared 的题不再计入", () => {
     assert.equal(row.miss_count, 2);
     assert.equal(row.last_miss_at, clearedAt);
     assert.equal(row.cleared_at, clearedAt);
+  } finally {
+    db.close();
+  }
+});
+
+test("getWrongDebt: 观测账龄只统计活跃错题（排除已清除题）", () => {
+  const db = openTestDb();
+  try {
+    seedWrong(db, 1, { clearedAt: null });
+    seedWrong(db, 2, { clearedAt: NOW - 86_400_000 });
+    const debt = getWrongDebt(db, NOW);
+    assert.equal(debt.active, 1);
+    assert.equal(debt.cleared, 1);
+    const bucketSum = debt.ageBuckets.reduce((s, b) => s + b.count, 0);
+    assert.equal(bucketSum, 1);
   } finally {
     db.close();
   }

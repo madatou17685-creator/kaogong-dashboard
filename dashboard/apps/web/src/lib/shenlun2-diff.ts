@@ -49,6 +49,69 @@ function pushSegment(
   }
 }
 
+function splitSentences(text: string): string[] {
+  const units: string[] = [];
+  const pattern = /[^\n。！？；]+[。！？；]?|\n+/gu;
+  let match: RegExpExecArray | null;
+  while ((match = pattern.exec(text)) !== null) {
+    units.push(match[0]);
+  }
+  return units;
+}
+
+function lcsDiffTokens(
+  tokensA: readonly string[],
+  tokensB: readonly string[],
+  segments: ShenlunDiffSegment[],
+): void {
+  const m = tokensA.length;
+  const n = tokensB.length;
+  if (m === 0 && n === 0) return;
+
+  const dp: Int32Array[] = Array.from(
+    { length: m + 1 },
+    () => new Int32Array(n + 1),
+  );
+  for (let i = m - 1; i >= 0; i -= 1) {
+    const row = dp[i]!;
+    const nextRow = dp[i + 1]!;
+    const tokenA = tokensA[i];
+    for (let j = n - 1; j >= 0; j -= 1) {
+      if (tokenA === tokensB[j]) {
+        row[j] = (nextRow[j + 1] ?? 0) + 1;
+      } else {
+        const down = nextRow[j] ?? 0;
+        const right = row[j + 1] ?? 0;
+        row[j] = down >= right ? down : right;
+      }
+    }
+  }
+
+  let i = 0;
+  let j = 0;
+  while (i < m && j < n) {
+    if (tokensA[i] === tokensB[j]) {
+      pushSegment(segments, "equal", tokensA[i]!);
+      i += 1;
+      j += 1;
+    } else if ((dp[i + 1]?.[j] ?? 0) >= (dp[i]?.[j + 1] ?? 0)) {
+      pushSegment(segments, "delete", tokensA[i]!);
+      i += 1;
+    } else {
+      pushSegment(segments, "insert", tokensB[j]!);
+      j += 1;
+    }
+  }
+  while (i < m) {
+    pushSegment(segments, "delete", tokensA[i]!);
+    i += 1;
+  }
+  while (j < n) {
+    pushSegment(segments, "insert", tokensB[j]!);
+    j += 1;
+  }
+}
+
 export function diffShenlunDrafts(
   before: string,
   after: string,
@@ -81,53 +144,18 @@ export function diffShenlunDrafts(
   const m = midA.length;
   const n = midB.length;
 
-  // 极端长文保护：若中间差异超过 2200 token，按行/句级切分避免 O(mn) 卡顿
+  // 极端长文保护：若中间差异超过阈值，按句/行级切分运行 LCS，避免整段全删全增或 O(mn) 卡顿
   if (m * n > 4_000_000) {
-    if (m > 0) pushSegment(segments, "delete", midA.join(""));
-    if (n > 0) pushSegment(segments, "insert", midB.join(""));
+    const sentA = splitSentences(midA.join(""));
+    const sentB = splitSentences(midB.join(""));
+    if (sentA.length * sentB.length <= 4_000_000) {
+      lcsDiffTokens(sentA, sentB, segments);
+    } else {
+      if (m > 0) pushSegment(segments, "delete", midA.join(""));
+      if (n > 0) pushSegment(segments, "insert", midB.join(""));
+    }
   } else if (m > 0 || n > 0) {
-    const dp: Int32Array[] = Array.from(
-      { length: m + 1 },
-      () => new Int32Array(n + 1),
-    );
-    for (let i = m - 1; i >= 0; i -= 1) {
-      const row = dp[i]!;
-      const nextRow = dp[i + 1]!;
-      const tokenA = midA[i];
-      for (let j = n - 1; j >= 0; j -= 1) {
-        if (tokenA === midB[j]) {
-          row[j] = (nextRow[j + 1] ?? 0) + 1;
-        } else {
-          const down = nextRow[j] ?? 0;
-          const right = row[j + 1] ?? 0;
-          row[j] = down >= right ? down : right;
-        }
-      }
-    }
-
-    let i = 0;
-    let j = 0;
-    while (i < m && j < n) {
-      if (midA[i] === midB[j]) {
-        pushSegment(segments, "equal", midA[i]!);
-        i += 1;
-        j += 1;
-      } else if ((dp[i + 1]?.[j] ?? 0) >= (dp[i]?.[j + 1] ?? 0)) {
-        pushSegment(segments, "delete", midA[i]!);
-        i += 1;
-      } else {
-        pushSegment(segments, "insert", midB[j]!);
-        j += 1;
-      }
-    }
-    while (i < m) {
-      pushSegment(segments, "delete", midA[i]!);
-      i += 1;
-    }
-    while (j < n) {
-      pushSegment(segments, "insert", midB[j]!);
-      j += 1;
-    }
+    lcsDiffTokens(midA, midB, segments);
   }
 
   if (suffix > 0) {

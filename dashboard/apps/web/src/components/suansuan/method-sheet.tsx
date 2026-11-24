@@ -17,7 +17,7 @@ export function MethodSheet({
         <details
           key={card.type}
           data-suansuan-method={card.type}
-          className="group rounded-lg border border-line bg-surface-2 px-3 py-2 open:border-accent/40"
+          className="group rounded-control border border-line bg-surface-2 px-3 py-2 open:border-accent/40"
         >
           <summary className="flex min-h-11 cursor-pointer list-none items-center justify-between gap-2 text-sm font-medium text-ink">
             <span>{card.title}</span>
@@ -35,7 +35,7 @@ export function MethodSheet({
               </li>
             ))}
           </ol>
-          <div className="mt-2 rounded-md border border-line bg-surface px-2.5 py-2 text-xs leading-5">
+          <div className="mt-2 rounded-control border border-line bg-surface px-2.5 py-2 text-xs leading-5">
             <p className="text-2xs tracking-wide text-accent">示例</p>
             <p className="mt-0.5 font-mono num text-ink">
               {card.example.prompt} → {card.example.answer}

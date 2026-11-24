@@ -35,6 +35,7 @@ import { EmptyState, ErrorState, Skeleton } from "@/components/states";
 import { PageHeader } from "@/components/ui/page-header";
 import { Stat, StatRibbon } from "@/components/ui/stat";
 import { formatSuansuanDuration } from "@/components/suansuan/duration";
+import { InfiniteDrillPanel } from "@/components/suansuan/infinite-drill-panel";
 import { MethodSheet } from "@/components/suansuan/method-sheet";
 import {
   SuansuanSaveBadge,
@@ -200,7 +201,7 @@ export function SuansuanHome({
           retry={
             <div className="space-y-2">
               <p className="text-2xs text-muted">构建命令</p>
-              <code className="block break-all rounded-md bg-surface-2 px-2.5 py-2 font-mono text-2xs leading-5 text-muted">
+              <code className="block break-all rounded-control bg-surface-2 px-2.5 py-2 font-mono text-2xs leading-5 text-muted">
                 npm run suansuan:build -- --source
                 {` "/Users/faust/Downloads/考公资料/速算练习"`}
               </code>
@@ -385,7 +386,7 @@ export function SuansuanHome({
           <button
             type="button"
             onClick={startNextAction}
-            className="inline-flex min-h-11 items-center gap-1.5 rounded-lg border border-accent bg-accent px-4 text-sm font-semibold text-accent-ink transition-colors hover:border-accent-strong hover:bg-accent-strong focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+            className="inline-flex min-h-11 items-center gap-1.5 rounded-control border border-accent bg-accent px-4 text-sm font-semibold text-accent-ink transition-colors hover:border-accent-strong hover:bg-accent-strong focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
           >
             {nextActionLabel}
             <ArrowRight className="size-4" aria-hidden />
@@ -553,7 +554,7 @@ export function SuansuanHome({
           </button>
           {selectedAssignment !== undefined &&
           selectedAssignment.computedOnly > 0 ? (
-            <p className="mt-2 rounded-md border border-line bg-surface-2 px-2.5 py-2 text-2xs leading-5 text-muted">
+            <p className="mt-2 rounded-control border border-line bg-surface-2 px-2.5 py-2 text-2xs leading-5 text-muted">
               该套答案 PDF 缺失，{selectedAssignment.computedOnly}{" "}
               题答案由公式计算；判分用公式精确值。
             </p>
@@ -778,6 +779,13 @@ export function SuansuanHome({
       </Panel>
 
       <Panel
+        title="资料分析高频速算无限练"
+        description="按真题高频场景动态生成：截位直除、间隔增长率、混合增长率、两期比重差；完成后自动记录至 learning.db。"
+      >
+        <InfiniteDrillPanel />
+      </Panel>
+
+      <Panel
         title="分题型统计"
         description="本机记录 · 按作答次数；中位用时只取有效作答（elapsedMs>0）。"
         bodyClassName="p-0"
@@ -859,7 +867,7 @@ export function SuansuanHome({
             <div
               role="group"
               aria-label={`近 14 天活跃：共 ${total14} 次作答，${activeDays} 天有练习`}
-              className="rounded-lg border border-line bg-surface-2 px-3 pb-2 pt-3"
+              className="rounded-card border border-line bg-surface-2 px-3 pb-2 pt-3"
             >
               <ul className="flex h-20 items-end gap-1">
                 {days.map((day) => {

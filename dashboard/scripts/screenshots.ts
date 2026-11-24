@@ -22,12 +22,38 @@ import path from "node:path";
 import { PROJECT_ROOT } from "@kg/db";
 import { buildShenlunPages, isBlockOfType, parseShenlunPaper } from "@kg/tutorial";
 import { createDefaultProfile, layoutBlock } from "@kg/tutorial/shenlun-layout";
-import {
-  shenlunQuestionKey,
-  type ShenlunAttempt,
-  type ShenlunPointReview,
-  type ShenlunProgressV1,
-} from "../apps/web/src/lib/shenlun-learning.ts";
+
+interface ShenlunPointReview {
+  status: "covered" | "partial" | "missed";
+  cause: string | null;
+  note: string;
+  updatedAt: number;
+}
+
+interface ShenlunAttempt {
+  attemptId: string;
+  questionKey: string;
+  questionHash: string;
+  rubricVersion: string;
+  answerText: string;
+  logicalCharacterCount: number;
+  usedCellCount: number;
+  startedAt: number;
+  submittedAt: number;
+  durationSeconds: number;
+  reviews: Record<string, ShenlunPointReview>;
+  reviewCompletedAt: number | null;
+}
+
+interface ShenlunProgressV1 {
+  schemaVersion: 1;
+  drafts: Record<string, unknown>;
+  attempts: Record<string, ShenlunAttempt[]>;
+}
+
+function shenlunQuestionKey(paperId: string, questionId: string): string {
+  return `${paperId}/${questionId}`;
+}
 
 interface Args {
   base: string;

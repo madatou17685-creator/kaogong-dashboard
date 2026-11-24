@@ -81,12 +81,18 @@ function markerLabel(markerId: string): string {
   return /\d+/.exec(markerId)?.[0] ?? "•";
 }
 
-function TokenMedia({ token }: { token: RawRichToken }) {
+function TokenMedia({
+  token,
+  tutorialKey,
+}: {
+  token: RawRichToken;
+  tutorialKey?: string;
+}) {
   if (!token.media) return null;
   return (
     <span className="my-1 inline-block max-w-full rounded-card border border-line bg-media-paper p-1.5 align-middle">
       <img
-        src={toAssetUrl(token.media.src)}
+        src={toAssetUrl(token.media.src, tutorialKey)}
         alt={token.media.alt}
         loading="lazy"
         decoding="async"
@@ -156,9 +162,11 @@ function MarkerBadge({
 function Token({
   token,
   marker,
+  tutorialKey,
 }: {
   token: RawRichToken;
   marker: MarkerOptions;
+  tutorialKey?: string;
 }) {
   const { activeTerms, setActiveTerms, clear } = useHintHighlight();
 
@@ -166,16 +174,24 @@ function Token({
     return (
       <span className="mx-0.5 inline-flex flex-col items-center align-middle text-[0.92em] leading-tight">
         <span className="px-1">
-          <HighlightedRichText tokens={token.fraction.numerator} marker={marker} />
+          <HighlightedRichText
+            tokens={token.fraction.numerator}
+            marker={marker}
+            tutorialKey={tutorialKey}
+          />
         </span>
         <span className="w-full border-t border-ink/60 px-1 pt-px">
-          <HighlightedRichText tokens={token.fraction.denominator} marker={marker} />
+          <HighlightedRichText
+            tokens={token.fraction.denominator}
+            marker={marker}
+            tutorialKey={tutorialKey}
+          />
         </span>
       </span>
     );
   }
 
-  if (token.media) return <TokenMedia token={token} />;
+  if (token.media) return <TokenMedia token={token} tutorialKey={tutorialKey} />;
   if (!token.text) return null;
 
   const active = isMarkerActive(marker.activeMarkerId, token.markerId);
@@ -212,14 +228,21 @@ function Token({
 export function HighlightedRichText({
   tokens,
   marker = {},
+  tutorialKey,
 }: {
   tokens: RawRichToken[] | string;
   marker?: MarkerOptions;
+  tutorialKey?: string;
 }): ReactNode {
   return (
     <>
       {normalizeTokens(tokens).map((token, index) => (
-        <Token key={index} token={token} marker={marker} />
+        <Token
+          key={index}
+          token={token}
+          marker={marker}
+          tutorialKey={tutorialKey}
+        />
       ))}
     </>
   );
@@ -229,14 +252,20 @@ export function HighlightedParagraph({
   tokens,
   className,
   marker,
+  tutorialKey,
 }: {
   tokens: RawRichParagraph;
   className?: string;
   marker?: MarkerOptions;
+  tutorialKey?: string;
 }) {
   return (
     <p className={cn("text-[13.5px] leading-[1.8] text-ink", className)}>
-      <HighlightedRichText tokens={tokens} marker={marker} />
+      <HighlightedRichText
+        tokens={tokens}
+        marker={marker}
+        tutorialKey={tutorialKey}
+      />
     </p>
   );
 }

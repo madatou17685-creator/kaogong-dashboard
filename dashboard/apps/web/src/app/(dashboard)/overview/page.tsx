@@ -31,29 +31,30 @@ import {
   percentValue,
 } from "@/lib/format";
 import { loadOverview } from "@/lib/queries/overview-loader";
+import { readOverviewLearningSummary } from "@/lib/queries/overview-learning";
 import { sheetTypeLabel } from "@/lib/sheet-type";
-import { pickTodayAction } from "@/lib/today-action";
+import { pickTodayAction, pickTodayActions } from "@/lib/today-action";
 import { resolveKeypointTutorialLink } from "@kg/tutorial";
 import { cn } from "@/lib/cn";
 
 export const metadata: Metadata = {
-  title: "总览",
+  title: "今日作战台",
 };
 
 function Header() {
   return (
     <PageHeader
-      eyebrow="数据 / 总览"
-      title="学习总览"
-      description="报告口径掌握度 + 单场行为，两个口径分列，不混算。"
+      eyebrow="作战台 / 总览"
+      title="今日作战台"
+      description="报告口径掌握度、单场行为与本机工坊进度分栏呈现，永不混算。"
       actions={
         <>
-          <ButtonLink href="/trend" variant="secondary" size="sm">
-            趋势
+          <ButtonLink href="/plan" variant="secondary" size="sm">
+            冲刺计划
             <ArrowUpRight className="size-3" aria-hidden />
           </ButtonLink>
           <ButtonLink href="/modules" variant="secondary" size="sm">
-            模块考点
+            薄弱与错题
             <ArrowUpRight className="size-3" aria-hidden />
           </ButtonLink>
         </>
@@ -146,7 +147,23 @@ async function OverviewContent() {
     projection === null
       ? "蓝图缺失，无法折算"
       : `${projection.blueprintName} · 加权正确 ${projection.weightedCorrect.toFixed(4)} / ${projection.totalQuestions} 题`;
-  const todayAction = pickTodayAction({ topRoi, latestIncomplete });
+  const learningSummary = readOverviewLearningSummary();
+  const actionInput = {
+    topRoi,
+    latestIncomplete,
+    daysLeft: data.daysLeft,
+    dueReviewCount: learningSummary.tutorial.dueReviews,
+    pendingShenlunDiagnosis: learningSummary.shenlun.pendingDiagnosis,
+    activeWrong: debt.active,
+    dataAnalysisPaceRatio: data.dataAnalysisPaceRatio,
+  };
+  const todayAction = pickTodayAction(actionInput);
+  const secondaryActions = pickTodayActions(actionInput).filter(
+    (item) =>
+      !todayAction ||
+      item.kind !== todayAction.kind ||
+      item.href !== todayAction.href,
+  );
   const reportSample =
     snapshot === null
       ? null
@@ -172,7 +189,11 @@ async function OverviewContent() {
           data-today-action-compact={todayAction.kind}
           className="lg:hidden"
         >
-          <TodayActionPanel action={todayAction} />
+          <TodayActionPanel
+            action={todayAction}
+            secondaryActions={secondaryActions}
+            daysLeft={data.daysLeft}
+          />
         </div>
       ) : null}
 
@@ -188,7 +209,101 @@ async function OverviewContent() {
         totalQuestions={projection?.totalQuestions ?? null}
         projection={projection}
         todayAction={todayAction}
+        secondaryActions={secondaryActions}
+        daysLeft={data.daysLeft}
       />
+
+      <section aria-labelledby="workshop-summary-title" className="space-y-3">
+        <div className="flex flex-wrap items-baseline justify-between gap-2">
+          <h2
+            id="workshop-summary-title"
+            className="text-xs font-medium tracking-wide text-muted"
+          >
+            本机工坊进度（learning.db · 独立口径，不与粉笔采集混算）
+          </h2>
+          <span className="text-2xs text-subtle">
+            {data.daysLeft !== null && data.daysLeft >= 0
+              ? `距考 ${data.daysLeft} 天`
+              : "未设置考期"}
+          </span>
+        </div>
+        <div className="grid gap-3 md:grid-cols-3">
+          <Link
+            href="/tutorials"
+            className="group rounded-card border border-line bg-surface p-4 transition-colors hover:border-line-strong hover:bg-surface-2/40"
+          >
+            <div className="flex items-center justify-between gap-2">
+              <span className="text-xs font-medium text-muted">行测教程</span>
+              {learningSummary.tutorial.dueReviews > 0 ? (
+                <Badge tone="warning">
+                  待复习 {formatInt(learningSummary.tutorial.dueReviews)}
+                </Badge>
+              ) : (
+                <Badge tone="neutral">SRS 已清</Badge>
+              )}
+            </div>
+            <p className="mt-2 text-lg font-medium num text-ink group-hover:text-accent">
+              已掌握 {formatInt(learningSummary.tutorial.masteredLessons)} 课
+            </p>
+            <p className="mt-1 text-2xs num text-subtle">
+              已开启 {formatInt(learningSummary.tutorial.startedLessons)} 课 · 累计作答{" "}
+              {formatInt(learningSummary.tutorial.answeredQuestions)} 题
+            </p>
+          </Link>
+
+          <Link
+            href={
+              learningSummary.shenlun.pendingDiagnosis > 0
+                ? "/shenlun/review"
+                : "/shenlun"
+            }
+            className="group rounded-card border border-line bg-surface p-4 transition-colors hover:border-line-strong hover:bg-surface-2/40"
+          >
+            <div className="flex items-center justify-between gap-2">
+              <span className="text-xs font-medium text-muted">申论工坊</span>
+              {learningSummary.shenlun.pendingDiagnosis > 0 ? (
+                <Badge tone="warning">
+                  待自批 {formatInt(learningSummary.shenlun.pendingDiagnosis)} 题
+                </Badge>
+              ) : (
+                <Badge tone="neutral">闭环中</Badge>
+              )}
+            </div>
+            <p className="mt-2 text-lg font-medium num text-ink group-hover:text-accent">
+              已练 {formatInt(learningSummary.shenlun.answeredQuestions)} 题
+            </p>
+            <p className="mt-1 text-2xs num text-subtle">
+              已自批 {formatInt(learningSummary.shenlun.reviewedQuestions)} 题 · 总提交/草稿{" "}
+              {formatInt(learningSummary.shenlun.totalAttempts)} 次
+            </p>
+          </Link>
+
+          <Link
+            href="/suansuan"
+            className="group rounded-card border border-line bg-surface p-4 transition-colors hover:border-line-strong hover:bg-surface-2/40"
+          >
+            <div className="flex items-center justify-between gap-2">
+              <span className="text-xs font-medium text-muted">速算练习</span>
+              <Badge tone="neutral">
+                近 7 天 {formatInt(learningSummary.suansuan.last7dRuns)} 轮
+              </Badge>
+            </div>
+            <p className="mt-2 text-lg font-medium num text-ink group-hover:text-accent">
+              近 7 天 {formatInt(learningSummary.suansuan.last7dQuestions)} 题
+            </p>
+            <p className="mt-1 text-2xs num text-subtle">
+              累计 {formatInt(learningSummary.suansuan.totalRuns)} 轮
+              {learningSummary.suansuan.last7dQuestions > 0
+                ? ` · 近 7 天正确率 ${formatPercent(
+                    learningSummary.suansuan.last7dCorrect /
+                      learningSummary.suansuan.last7dQuestions,
+                    0,
+                  )}`
+                : " · 点击进入资料速算与无限练习"}
+            </p>
+          </Link>
+        </div>
+      </section>
 
       <StatRibbon label="核心指标" columns={4}>
         <Stat
@@ -349,12 +464,12 @@ async function OverviewContent() {
                     className="flex items-start justify-between gap-2 py-4"
                   >
                     <Link
-                      href="/modules#keypoints"
+                      href={`/modules/${encodeURIComponent(row.module)}?kp=${row.keypointId}`}
                       className="group -mx-2 -my-1.5 min-w-0 flex-1 rounded-control px-2.5 py-1.5 transition-colors hover:bg-surface-2/60 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
                     >
                       <div className="flex items-start justify-between gap-3">
                         <div className="flex min-w-0 items-start gap-3">
-                          <span className="mt-0.5 grid size-6 shrink-0 place-items-center rounded-md border border-line bg-surface-2/70 font-mono text-xs num text-muted">
+                          <span className="mt-0.5 grid size-6 shrink-0 place-items-center rounded-control border border-line bg-surface-2/70 font-mono text-xs num text-muted">
                             {row.rank}
                           </span>
                           <div className="min-w-0">
@@ -429,6 +544,15 @@ async function OverviewContent() {
             id="recent-sessions-title"
             title="最近 5 场"
             description="按最后更新时间倒序；未完成场次不显示分数"
+            actions={
+              <Link
+                href="/sessions"
+                className="inline-flex items-center gap-1 text-xs text-accent transition-colors hover:text-accent-strong"
+              >
+                全部套卷
+                <ArrowUpRight className="size-3" aria-hidden />
+              </Link>
+            }
           />
           {recentSessions.length === 0 ? (
             <SectionEmpty
@@ -447,48 +571,50 @@ async function OverviewContent() {
                     : `${session.correctCount}/${session.questionCount}`;
 
                 return (
-                  <li
-                    key={session.exerciseId}
-                    className="flex items-start justify-between gap-3 py-4"
-                  >
-                    <div className="min-w-0">
-                      <p
-                        className="truncate text-sm text-ink"
-                        title={session.name}
-                      >
-                        {session.name}
-                      </p>
-                      <p className="mt-1 flex flex-wrap items-center gap-x-2 text-2xs text-subtle">
-                        <span>{sheetTypeLabel(session.sheetType)}</span>
-                        <span aria-hidden>·</span>
-                        <span className="num">
-                          {formatDateTime(session.updatedTime)}
-                        </span>
-                        {done && session.questionCount > 0 ? (
-                          <>
-                            <span aria-hidden>·</span>
-                            <span className="num">
-                              答 {session.answerCount}/{session.questionCount}
-                            </span>
-                          </>
-                        ) : null}
-                      </p>
-                    </div>
-                    <span
-                      className={cn(
-                        "shrink-0 text-sm font-medium num",
-                        done ? "text-ink" : "text-subtle",
-                      )}
-                      title={
-                        done
-                          ? session.score > 0
-                            ? "报告 score 原值"
-                            : "该类型无 score，显示 正确/卷面"
-                          : "status=0：未完成"
-                      }
+                  <li key={session.exerciseId} className="py-2.5">
+                    <Link
+                      href={`/sessions/${session.exerciseId}`}
+                      className="group -mx-2.5 flex items-start justify-between gap-3 rounded-control px-2.5 py-2 transition-colors hover:bg-surface-2/60 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
                     >
-                      {scoreText}
-                    </span>
+                      <div className="min-w-0">
+                        <p
+                          className="truncate text-sm text-ink transition-colors group-hover:text-accent"
+                          title={session.name}
+                        >
+                          {session.name}
+                        </p>
+                        <p className="mt-1 flex flex-wrap items-center gap-x-2 text-2xs text-subtle">
+                          <span>{sheetTypeLabel(session.sheetType)}</span>
+                          <span aria-hidden>·</span>
+                          <span className="num">
+                            {formatDateTime(session.updatedTime)}
+                          </span>
+                          {done && session.questionCount > 0 ? (
+                            <>
+                              <span aria-hidden>·</span>
+                              <span className="num">
+                                答 {session.answerCount}/{session.questionCount}
+                              </span>
+                            </>
+                          ) : null}
+                        </p>
+                      </div>
+                      <span
+                        className={cn(
+                          "shrink-0 text-sm font-medium num",
+                          done ? "text-ink" : "text-subtle",
+                        )}
+                        title={
+                          done
+                            ? session.score > 0
+                              ? "报告 score 原值"
+                              : "该类型无 score，显示 正确/卷面"
+                            : "status=0：未完成"
+                        }
+                      >
+                        {scoreText}
+                      </span>
+                    </Link>
                   </li>
                 );
               })}

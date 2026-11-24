@@ -46,11 +46,13 @@ export function EssayStepDrill({
 }) {
   const [activeRole, setActiveRole] = useState<ShenlunEssayRoleKey>("topic");
   const [showMaterials, setShowMaterials] = useState(false);
+  const [showReferenceThesis, setShowReferenceThesis] = useState(false);
 
   const expectedSkeleton = SHENLUN_ESSAY_SKELETON_BY_THEME[drill.themeType];
   const chunkRoles = state.chunkRoles ?? {};
   const allStepsTouched =
     state.themePassed === true && state.skeletonPassed === true;
+  const skeletonRevealed = state.selectedSkeleton !== undefined;
 
   const toggleChunk = (idx: number) => {
     const current = chunkRoles[idx] ?? null;
@@ -215,9 +217,15 @@ export function EssayStepDrill({
             {state.chunksChecked ? "收起参考圈词" : "核对参考题干关键词"}
           </button>
           <span className="text-subtle">
-            核心词：{drill.keywords.a}
-            {drill.keywords.b ? ` · ${drill.keywords.b}` : ""}
-            {drill.keywords.c ? ` · ${drill.keywords.c}` : ""}
+            {state.chunksChecked ? (
+              <>
+                核心词：{drill.keywords.a}
+                {drill.keywords.b ? ` · ${drill.keywords.b}` : ""}
+                {drill.keywords.c ? ` · ${drill.keywords.c}` : ""}
+              </>
+            ) : (
+              "先点击题干词块完成圈词，再点左侧核对"
+            )}
           </span>
         </div>
 
@@ -244,7 +252,8 @@ export function EssayStepDrill({
       <section className="space-y-2.5 rounded-card border border-line bg-surface p-4">
         <div className="flex items-center justify-between">
           <h3 className="text-xs font-semibold text-ink">
-            3. 定分论点骨架（推荐文体：{drill.genre}）
+            3. 定分论点骨架
+            {skeletonRevealed ? `（推荐文体：${drill.genre}）` : "（先选定论证逻辑）"}
           </h3>
           {state.skeletonPassed && (
             <span className="inline-flex items-center gap-1 text-2xs text-positive">
@@ -282,20 +291,35 @@ export function EssayStepDrill({
             );
           })}
         </div>
-        <p className="text-2xs text-subtle">文体提示：{drill.genreReason}</p>
+        {skeletonRevealed ? (
+          <p className="text-2xs text-subtle">文体提示：{drill.genreReason}</p>
+        ) : (
+          <p className="text-2xs text-subtle">
+            选定论证骨架后，揭晓推荐文体与拆题理由。
+          </p>
+        )}
       </section>
 
       {/* 完成提示 & 直通第 2 步 */}
       <div className="flex flex-wrap items-center justify-between gap-3 rounded-card border border-mark/40 bg-mark/10 p-3.5">
-        <div className="min-w-0 text-xs">
+        <div className="min-w-0 flex-1 space-y-1 text-xs">
           <p className="font-semibold text-ink">
             {allStepsTouched
-              ? "快拆完成！核心关键词与推荐母版已就绪"
-              : "也可以随时跳过快拆，直接进入填模板"}
+              ? "快拆完成！可独立构思总论点，或展开参考立意对照"
+              : "先独立审题拆词；也可随时进入第 2 步填模板"}
           </p>
-          <p className="mt-0.5 text-2xs text-muted">
-            参考立意：{drill.referenceTitle} —— {drill.referenceThesis}
-          </p>
+          {showReferenceThesis ? (
+            <p className="text-2xs text-muted">
+              参考立意：{drill.referenceTitle} —— {drill.referenceThesis}
+            </p>
+          ) : null}
+          <button
+            type="button"
+            onClick={() => setShowReferenceThesis((v) => !v)}
+            className="text-2xs text-accent underline underline-offset-4"
+          >
+            {showReferenceThesis ? "收起参考立意" : "展开参考立意对照"}
+          </button>
         </div>
         <button
           type="button"

@@ -35,7 +35,9 @@ import type { DatabaseSync } from "node:sqlite";
 import { openWriter } from "@kg/db";
 import { AuthError } from "@kg/fenbi";
 import { syncDetail } from "./syncDetail.ts";
+import { syncErrors } from "./syncErrors.ts";
 import { syncHistory } from "./syncHistory.ts";
+import { syncReport } from "./syncReport.ts";
 import { syncSession } from "./syncSession.ts";
 import { LOCK_STALE_MS, findRunningWrite } from "./run-lock.ts";
 
@@ -43,6 +45,12 @@ import { LOCK_STALE_MS, findRunningWrite } from "./run-lock.ts";
 const DEFAULT_BUDGET = 40;
 /** 增量 history 最多翻 3 页（90 条） */
 const DEFAULT_MAX_PAGES = 3;
+/** 报告快照与错题本在增量同步中的默认刷新周期（6 小时） */
+const SNAPSHOT_INTERVAL_MS = 6 * 60 * 60 * 1000;
+/** 有新场次入库时错题本的最小重拉间隔（1 小时） */
+const ERRORS_ON_NEW_DATA_MIN_INTERVAL_MS = 60 * 60 * 1000;
+/** 保留最近 N 条 incremental sync_runs，防止表无限膨胀 */
+const KEEP_INCREMENTAL_RUNS = 500;
 
 export interface SyncIncrementalOptions {
   /** 每类（report / detail）最多处理几场，默认 40 */
@@ -89,7 +97,22 @@ export interface SyncIncrementalResult {
     error: number;
     skipped: number;
   };
-  /** 实际发出的总请求数（history + report + detail） */
+  snapshot: {
+    ran: boolean;
+    ok: boolean;
+    snapshotId: number | null;
+    skippedReason: string | null;
+    error: string | null;
+  };
+  errors: {
+    ran: boolean;
+    ok: boolean;
+    present: number;
+    cleared: number;
+    skippedReason: string | null;
+    error: string | null;
+  };
+  /** 实际发出的总请求数（history + report + detail + snapshot + errors） */
   totalRequests: number;
   error: string | null;
 }
@@ -133,6 +156,21 @@ export async function syncIncremental(
       invalid: 0,
       error: 0,
       skipped: 0,
+    },
+    snapshot: {
+      ran: false,
+      ok: false,
+      snapshotId: null,
+      skippedReason: null,
+      error: null,
+    },
+    errors: {
+      ran: false,
+      ok: false,
+      present: 0,
+      cleared: 0,
+      skippedReason: null,
+      error: null,
     },
     totalRequests: 0,
     error: null,
@@ -252,20 +290,156 @@ export async function syncIncremental(
     return result;
   }
 
-  // ── 4. 汇总状态 ────────────────────────────────────────────────────
+  const hasNewPractice =
+    hist.inserted > 0 || hist.updated > 0 || rep.okCount > 0;
+
+  // ── 4. report_snapshot：有新练习或距上次超 6 小时即拉 1 次 ─────────
+  const latestSnapshotAt = (
+    db
+      .prepare("SELECT MAX(captured_at) AS t FROM report_snapshots")
+      .get() as unknown as { t: number | null }
+  ).t;
+  const shouldSyncSnapshot =
+    hasNewPractice ||
+    latestSnapshotAt === null ||
+    now - latestSnapshotAt >= SNAPSHOT_INTERVAL_MS;
+
+  if (shouldSyncSnapshot) {
+    result.snapshot.ran = true;
+    const snapStartedAt = Date.now();
+    try {
+      const snapRes = await syncReport(db, { verbose: options.verbose });
+      result.totalRequests += 1;
+      result.snapshot.ok = snapRes.ok;
+      result.snapshot.snapshotId = snapRes.snapshotId;
+      result.snapshot.error = snapRes.error;
+      if (snapRes.ok) {
+        db.prepare(
+          `INSERT INTO sync_runs (mode, started_at, finished_at, status, requests, failed, error)
+           VALUES ('report_snapshot', ?, ?, 'ok', 1, 0, NULL)`,
+        ).run(snapStartedAt, Date.now());
+      } else {
+        db.prepare(
+          `INSERT INTO sync_runs (mode, started_at, finished_at, status, requests, failed, error)
+           VALUES ('report_snapshot', ?, ?, 'failed', 1, 1, ?)`,
+        ).run(snapStartedAt, Date.now(), snapRes.error);
+      }
+    } catch (e) {
+      result.totalRequests += 1;
+      if (e instanceof AuthError) {
+        result.ok = false;
+        result.status = "auth_error";
+        result.snapshot.error = e.message;
+        result.error = e.message;
+        return result;
+      }
+      result.snapshot.ok = false;
+      result.snapshot.error = e instanceof Error ? e.message : String(e);
+    }
+  } else {
+    result.snapshot.skippedReason = "距上次快照不足 6 小时且无新练习";
+  }
+
+  // ── 5. wrong_questions：按 6h 节流（有新练习时 1h 节流）拉取并留痕 ─
+  const latestWrongAt = (
+    db
+      .prepare(
+        `SELECT MAX(finished_at) AS t
+           FROM sync_runs
+          WHERE mode = 'wrong_questions' AND status = 'ok' AND finished_at IS NOT NULL`,
+      )
+      .get() as unknown as { t: number | null }
+  ).t;
+  const wrongInterval = hasNewPractice
+    ? ERRORS_ON_NEW_DATA_MIN_INTERVAL_MS
+    : SNAPSHOT_INTERVAL_MS;
+  const shouldSyncErrors =
+    latestWrongAt === null || now - latestWrongAt >= wrongInterval;
+
+  if (shouldSyncErrors) {
+    result.errors.ran = true;
+    const errStartedAt = Date.now();
+    try {
+      const errRes = await syncErrors(db, { verbose: options.verbose });
+      result.totalRequests += 2;
+      result.errors.ok = errRes.ok;
+      result.errors.present = errRes.present;
+      result.errors.cleared = errRes.cleared;
+      result.errors.error = errRes.error;
+      if (errRes.ok) {
+        // 写入独立 wrong_questions 成功记录，使 getWrongDebt 的 observationCount 真实累加
+        db.prepare(
+          `INSERT INTO sync_runs (mode, started_at, finished_at, status, requests, failed, error)
+           VALUES ('wrong_questions', ?, ?, 'ok', 2, 0, ?)`,
+        ).run(errStartedAt, Date.now(), errRes.error);
+      } else {
+        db.prepare(
+          `INSERT INTO sync_runs (mode, started_at, finished_at, status, requests, failed, error)
+           VALUES ('wrong_questions', ?, ?, 'failed', 2, 1, ?)`,
+        ).run(errStartedAt, Date.now(), errRes.error);
+      }
+    } catch (e) {
+      result.totalRequests += 2;
+      if (e instanceof AuthError) {
+        result.ok = false;
+        result.status = "auth_error";
+        result.errors.error = e.message;
+        result.error = e.message;
+        return result;
+      }
+      result.errors.ok = false;
+      result.errors.error = e instanceof Error ? e.message : String(e);
+    }
+  } else {
+    result.errors.skippedReason = "距上次错题本同步未到节流窗口";
+  }
+
+  // ── 6. 汇总状态 ────────────────────────────────────────────────────
   const failed =
     rep.absentCount +
     rep.invalidCount +
     rep.errorCount +
     det.absentCount +
     det.invalidCount +
-    det.errorCount;
+    det.errorCount +
+    (result.snapshot.ran && !result.snapshot.ok ? 1 : 0) +
+    (result.errors.ran && !result.errors.ok ? 1 : 0);
 
   if (failed > 0) {
     result.status = "partial";
     result.ok = false;
-    result.error = `report 失败 ${rep.absentCount + rep.invalidCount + rep.errorCount} 场，` +
-      `detail 失败 ${det.absentCount + det.invalidCount + det.errorCount} 场`;
+    const parts: string[] = [];
+    const repFail = rep.absentCount + rep.invalidCount + rep.errorCount;
+    const detFail = det.absentCount + det.invalidCount + det.errorCount;
+    if (repFail > 0) parts.push(`report 失败 ${repFail} 场`);
+    if (detFail > 0) parts.push(`detail 失败 ${detFail} 场`);
+    if (result.snapshot.ran && !result.snapshot.ok) {
+      parts.push(`snapshot 失败（${result.snapshot.error ?? "未知"}）`);
+    }
+    if (result.errors.ran && !result.errors.ok) {
+      parts.push(`wrong_questions 失败（${result.errors.error ?? "未知"}）`);
+    }
+    result.error = parts.join("，");
+  }
+
+  // ── 7. 清理过期 incremental 日志并做 WAL 被动检查点 ────────────────
+  // 注意：只清理 mode='incremental' 且非 running 的超额历史行，
+  // 绝不删除 wrong_questions 等其它 mode 的观测记录。
+  try {
+    db.prepare(
+      `DELETE FROM sync_runs
+        WHERE mode = 'incremental'
+          AND status != 'running'
+          AND id NOT IN (
+            SELECT id FROM sync_runs
+             WHERE mode = 'incremental'
+             ORDER BY id DESC
+             LIMIT ?
+          )`,
+    ).run(KEEP_INCREMENTAL_RUNS);
+    db.exec("PRAGMA wal_checkpoint(PASSIVE)");
+  } catch {
+    // 维护步骤失败不影响主同步结果
   }
 
   return result;
@@ -284,6 +458,20 @@ export function formatIncrementalResult(r: SyncIncrementalResult): string[] {
   lines.push(
     `detail:  requests=${r.detail.requests} ok=${r.detail.ok} remaining=${r.detail.remaining}`,
   );
+  if (r.snapshot.ran) {
+    lines.push(
+      `snapshot: ${r.snapshot.ok ? `ok id=${r.snapshot.snapshotId}` : `failed (${r.snapshot.error})`}`,
+    );
+  } else if (r.snapshot.skippedReason) {
+    lines.push(`snapshot: skipped (${r.snapshot.skippedReason})`);
+  }
+  if (r.errors.ran) {
+    lines.push(
+      `errors:   ${r.errors.ok ? `ok present=${r.errors.present} cleared=${r.errors.cleared}` : `failed (${r.errors.error})`}`,
+    );
+  } else if (r.errors.skippedReason) {
+    lines.push(`errors:   skipped (${r.errors.skippedReason})`);
+  }
   lines.push(`total requests=${r.totalRequests}`);
   if (r.history.truncated) {
     lines.push(

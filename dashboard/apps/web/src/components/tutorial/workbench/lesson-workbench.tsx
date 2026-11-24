@@ -90,6 +90,7 @@ function WorkbenchBody({
   } = useLearningSession();
 
   const [mode, setMode] = useState<WorkbenchMode>("study");
+  const [targetQuestionId, setTargetQuestionId] = useState<string | null>(null);
   const [drawer, setDrawer] = useState<WorkbenchDrawerTab>(null);
   const [sourceTargetPage, setSourceTargetPage] = useState<number | null>(null);
   const [scaleIdx, setScaleIdx] = useState<number>(1);
@@ -99,7 +100,11 @@ function WorkbenchBody({
   const bookmarked = lessonState?.bookmarked ?? false;
 
   useEffect(() => {
-    setMode("study");
+    const params = new URLSearchParams(window.location.search);
+    const requestedTab = params.get("tab");
+    const requestedQ = params.get("q");
+    setMode(requestedTab === "practice" ? "practice" : "study");
+    setTargetQuestionId(requestedQ);
     setDrawer(null);
     setSourceTargetPage(null);
     recordVisit(lesson.lessonId);
@@ -377,6 +382,7 @@ function WorkbenchBody({
             questions={lesson.practiceQuestions}
             groups={lesson.practiceGroups}
             hasFiveOptionExt={manifest.capabilities.hasFiveOptionExt}
+            targetQuestionId={targetQuestionId}
             nextLesson={nextLesson}
             onOpenSourcePage={
               lesson.sourcePages.length > 0 ? openSourcePage : undefined

@@ -21,7 +21,7 @@ import { cn } from "@/lib/cn";
  */
 
 const BUTTON =
-  "inline-flex size-11 shrink-0 items-center justify-center rounded-[8px] transition-colors text-muted hover:bg-surface hover:text-ink";
+  "inline-flex size-11 shrink-0 items-center justify-center rounded-control transition-colors text-muted hover:bg-surface hover:text-ink";
 
 const SETTING_KEYS: InkSettingKey[] = ["sizePx"];
 
@@ -141,7 +141,7 @@ export function InkSettingsPanel({
           type="button"
           onClick={onReset}
           aria-label="恢复默认笔触"
-          className="inline-flex min-h-9 items-center gap-1 rounded-lg border border-line bg-surface-2 px-2 text-xs text-muted hover:text-ink"
+          className="inline-flex min-h-9 items-center gap-1 rounded-control border border-line bg-surface-2 px-2 text-xs text-muted hover:text-ink"
         >
           <RotateCcw className="size-3.5" aria-hidden />
           恢复默认

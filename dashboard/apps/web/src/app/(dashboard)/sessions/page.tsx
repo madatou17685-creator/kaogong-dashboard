@@ -4,9 +4,11 @@ import Link from "next/link";
 import { Suspense } from "react";
 import { AlertTriangle, Info } from "lucide-react";
 import { DataTable, type DataTableColumn } from "@/components/data-table";
+import { SessionScoreChart } from "@/components/charts/session-score-chart";
 import { SectionEmpty } from "@/components/db-states";
 import { LoadErrorState } from "@/components/load-error-state";
 import { Panel } from "@/components/panel";
+import { PracticeSubnav } from "@/components/section-subnav";
 import { Skeleton } from "@/components/states";
 import { Badge } from "@/components/ui/badge";
 import { PageHeader } from "@/components/ui/page-header";
@@ -277,6 +279,8 @@ async function SessionsContent({
         actions={<ViewTabs active={params.view} />}
       />
 
+      <PracticeSubnav />
+
       <div className="flex items-start gap-2 rounded-control border border-line bg-surface-2/50 px-3.5 py-2.5 text-xs leading-5 text-muted">
         <Info className="mt-0.5 size-3.5 shrink-0 text-accent" aria-hidden />
         <p>
@@ -288,6 +292,57 @@ async function SessionsContent({
       </div>
 
       <OverviewStrip overview={overview} />
+
+      {data.validStats ? (
+        <div className="space-y-4">
+          <StatRibbon label="有效套卷成绩统计" columns={4}>
+            <Stat
+              label="有效套卷均分"
+              value={formatScore(data.validStats.meanScore, 2)}
+              unit="分"
+              note={`完成度 ≥90% 共 ${formatInt(data.validStats.count)} 场`}
+            />
+            <Stat
+              label="最高 / 最低分"
+              value={`${formatScore(data.validStats.maxScore, 1)} / ${formatScore(data.validStats.minScore, 1)}`}
+              note="有效套卷区间"
+            />
+            <Stat
+              label="成绩稳定性（总体 σ）"
+              value={
+                data.validStats.stdDev === null
+                  ? "—"
+                  : data.validStats.stdDev.toFixed(2)
+              }
+              note="越小越稳定（总体标准差）"
+            />
+            <Stat
+              label="平均全站击败率"
+              value={
+                data.validStats.avgPercentile === null
+                  ? "—"
+                  : `${data.validStats.avgPercentile.toFixed(1)}%`
+              }
+              note={`样本 ${formatInt(data.validStats.percentileN)} 场（paper_rank_pct）`}
+            />
+          </StatRibbon>
+
+          {data.validTrend.length >= 2 ? (
+            <Panel
+              title="有效套卷分数趋势"
+              description={
+                <span>
+                  实线 = 我的得分 · 虚线 = 全站均分（按更新时间升序，共{" "}
+                  <span className="num">{data.validTrend.length}</span> 场）
+                </span>
+              }
+              className="min-w-0"
+            >
+              <SessionScoreChart data={data.validTrend} />
+            </Panel>
+          ) : null}
+        </div>
+      ) : null}
 
       {data.fallback ? (
         <div className="flex items-start gap-2 rounded-control border border-warning/25 bg-warning-soft px-3.5 py-2.5 text-xs leading-5 text-warning">

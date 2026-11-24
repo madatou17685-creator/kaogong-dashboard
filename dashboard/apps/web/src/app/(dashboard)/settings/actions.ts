@@ -1,7 +1,7 @@
 "use server";
 
 import { revalidatePath, revalidateTag } from "next/cache";
-import { isValidExamDate } from "@kg/db";
+import { getExamPreset, isValidExamDate } from "@kg/db";
 import type { BlueprintEditError } from "@kg/db";
 import { runSettingsWriter } from "@/lib/settings-writer";
 import type { SettingsActionState } from "@/lib/settings-action-state";
@@ -9,10 +9,14 @@ import type { SettingsActionState } from "@/lib/settings-action-state";
 function revalidateBlueprintPages(): void {
   revalidateTag("blueprint", "max");
   revalidateTag("plan", "max");
+  revalidatePath("/", "layout");
   revalidatePath("/settings");
   revalidatePath("/overview");
   revalidatePath("/modules");
   revalidatePath("/plan");
+  revalidatePath("/speed");
+  revalidatePath("/sessions");
+  revalidatePath("/shenlun");
 }
 
 function errorState(
@@ -110,6 +114,38 @@ export async function saveExamDateAction(
     return {
       status: "success",
       message: examDate === "" ? "考期已清空。" : `考期已保存为 ${examDate}。`,
+    };
+  } catch (error) {
+    return errorState(
+      error instanceof Error ? error.message : String(error),
+    );
+  }
+}
+
+/** 一键切换省考/国考考情蓝图预设 */
+export async function applyExamPresetAction(
+  _prev: SettingsActionState,
+  formData: FormData,
+): Promise<SettingsActionState> {
+  const raw = formData.get("presetId");
+  const presetId = typeof raw === "string" ? raw.trim() : "";
+  const preset = getExamPreset(presetId);
+  if (!preset) {
+    return errorState(`未知考情预设：${presetId || "(空)"}`);
+  }
+
+  try {
+    const result = await runSettingsWriter({
+      action: "applyPreset",
+      presetId: preset.id,
+    });
+    if (!result.ok) {
+      return errorState(result.message, result.errors);
+    }
+    revalidateBlueprintPages();
+    return {
+      status: "success",
+      message: `已切换为「${preset.name}（${preset.totalQuestions} 题 / ${preset.examMinutes} 分钟）」，侧栏与折算模型已同步更新。`,
     };
   } catch (error) {
     return errorState(

@@ -340,12 +340,12 @@ export function ShenlunMethodHomeView({
                               {lesson.code}
                             </span>
                             {pBadge && (
-                              <span className="rounded-md border border-mark/30 bg-mark-soft px-1.5 py-0.5 text-2xs font-medium text-mark">
+                              <span className="rounded-control border border-mark/30 bg-mark-soft px-1.5 py-0.5 text-2xs font-medium text-mark">
                                 {pBadge}
                               </span>
                             )}
                             {matchedErrorCause && (
-                              <span className="rounded-md border border-negative/30 bg-negative-soft px-1.5 py-0.5 text-2xs font-medium text-negative">
+                              <span className="rounded-control border border-negative/30 bg-negative-soft px-1.5 py-0.5 text-2xs font-medium text-negative">
                                 补「
                                 {
                                   SHENLUN_ERROR_CAUSE_META[matchedErrorCause]

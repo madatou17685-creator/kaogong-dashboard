@@ -1,11 +1,29 @@
+import type { ShenlunMaterial } from "@kg/tutorial";
 import type { ShenlunUnifiedQuestionProjection } from "./shenlun2-types.ts";
 
 export type ShenlunAiPromptStyle = "standard" | "upgrade";
 
+const MAX_MATERIAL_CHARS = 12_000;
+
+function selectPromptMaterials(
+  question: ShenlunUnifiedQuestionProjection,
+  explicit?: readonly ShenlunMaterial[],
+): readonly ShenlunMaterial[] {
+  if (explicit && explicit.length > 0) return explicit;
+  if (question.isEssay || question.questionMaterialIds.length === 0) {
+    return question.paperMaterials;
+  }
+  const idSet = new Set(question.questionMaterialIds);
+  const filtered = question.paperMaterials.filter((m) =>
+    idSet.has(m.materialId),
+  );
+  return filtered.length > 0 ? filtered : question.paperMaterials;
+}
+
 /**
  * 外部 AI 精批 Prompt 构建器（纯本地拼装，零模型调用）
  *
- * 将真实考情、题干、作答要求、考生作答、参考答案与采分点结构化打包，
+ * 将真实考情、题干、给定资料原文、作答要求、考生作答、参考答案与采分点结构化打包，
  * 供一键复制到外部 AI（Gemini / Claude / ChatGPT 等）做深度批改与升格。
  */
 export function buildShenlunAiGradingPrompt(input: {
@@ -16,6 +34,7 @@ export function buildShenlunAiGradingPrompt(input: {
   gridCells: number;
   style: ShenlunAiPromptStyle;
   outlineSummary?: string | null;
+  materials?: readonly ShenlunMaterial[];
 }): string {
   const { question, answerText, inputMedium, charCount, gridCells, style } =
     input;
@@ -44,6 +63,33 @@ export function buildShenlunAiGradingPrompt(input: {
   lines.push(`- 题干：${question.prompt}`);
   if (question.requirements.length > 0) {
     lines.push(`- 作答要求：${question.requirements.join("；")}`);
+  }
+
+  const promptMaterials = selectPromptMaterials(question, input.materials);
+  if (promptMaterials.length > 0) {
+    lines.push("");
+    lines.push(
+      "### 给定资料原文（请对照材料核验是否脱离材料或遗漏隐含要点）",
+    );
+    let totalChars = 0;
+    let truncated = false;
+    for (const mat of promptMaterials) {
+      if (truncated) break;
+      const heading = `${mat.label}${mat.title ? ` · ${mat.title}` : ""}`;
+      lines.push("");
+      lines.push(`#### ${heading}`);
+      for (const para of mat.paragraphs) {
+        if (totalChars + para.text.length > MAX_MATERIAL_CHARS) {
+          truncated = true;
+          break;
+        }
+        lines.push(para.text);
+        totalChars += para.text.length;
+      }
+    }
+    if (truncated) {
+      lines.push("……（给定资料较长，后续段落已安全截断）");
+    }
   }
 
   lines.push("");

@@ -84,15 +84,29 @@ export async function TopbarMeta() {
 
     const stamp = formatDateTime(meta.dataAsOf);
     const label = `数据截至 ${stamp}${sourceNote}`;
+    const snapshotStale =
+      meta.reportSnapshotAt === null ||
+      now - meta.reportSnapshotAt > 24 * 60 * 60 * 1000;
+    const snapshotNote =
+      meta.reportSnapshotAt === null
+        ? "；报告快照：尚未采集"
+        : `；报告快照：${formatDateTime(meta.reportSnapshotAt)}${snapshotStale ? "（已超 24h，建议点右侧同步）" : ""}`;
+    const wrongNote =
+      meta.wrongSyncAt === null
+        ? "；错题本：尚未同步"
+        : `；错题本：${formatDateTime(meta.wrongSyncAt)}`;
 
     return (
       <span
         className="inline-flex min-w-0 items-center gap-2 rounded-full border border-line bg-surface px-2.5 py-1 text-2xs text-muted"
-        title={`${label}，${tone.statusLong}；${runNote}${errorNote}；口径：最后一次成功的数据写入，不含汇总重算`}
+        title={`${label}，${tone.statusLong}；${runNote}${snapshotNote}${wrongNote}${errorNote}；口径：最后一次成功的数据写入，不含汇总重算`}
         aria-label={`${label}，${tone.statusLong}；${runNote}`}
       >
         <span
-          className={cn("size-1.5 shrink-0 rounded-full", tone.dotClass)}
+          className={cn(
+            "size-1.5 shrink-0 rounded-full",
+            tone.level === "fresh" && snapshotStale ? "bg-warning" : tone.dotClass,
+          )}
           title={tone.statusLong}
           aria-hidden
         />
@@ -103,6 +117,8 @@ export async function TopbarMeta() {
             <span className={cn("ml-1", tone.toneClass)}>
               · {tone.statusText}
             </span>
+          ) : snapshotStale ? (
+            <span className="ml-1 text-warning">· 快照待更新</span>
           ) : null}
         </span>
       </span>

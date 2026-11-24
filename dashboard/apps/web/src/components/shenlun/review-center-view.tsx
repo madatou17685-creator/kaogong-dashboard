@@ -30,11 +30,13 @@ type ReviewTab = "errors" | "notebook";
 export function ReviewCenterView({
   manifest,
   errorItems,
+  pointLabelMap = {},
   starredAnnotations,
   initialTab,
 }: {
   manifest: ShenlunBankManifest;
   errorItems: readonly ShenlunErrorArchiveItem[];
+  pointLabelMap?: Readonly<Record<string, string>>;
   starredAnnotations: readonly ShenlunAnnotationRecord[];
   initialTab: ReviewTab;
 }) {
@@ -182,6 +184,9 @@ export function ReviewCenterView({
                 {filteredErrors.map((item) => {
                   const q = questionByKey.get(item.questionKey);
                   const qid = item.questionKey.split("/")[1] ?? "q1";
+                  const itemLabel =
+                    pointLabelMap[`${item.questionKey}|${item.itemKind}|${item.itemId}`] ??
+                    item.itemId;
                   return (
                     <li
                       key={`${item.attemptId}-${item.itemKind}-${item.itemId}`}
@@ -210,11 +215,16 @@ export function ReviewCenterView({
                             </span>
                           ))}
                         </div>
-                        <p className="truncate text-sm font-medium text-ink">
+                        <p className="text-sm font-medium text-ink">
+                          {itemLabel}
+                        </p>
+                        <p className="truncate text-2xs text-subtle">
                           {q?.title ?? item.questionKey}
                         </p>
                         {item.note && (
-                          <p className="text-xs text-muted">{item.note}</p>
+                          <p className="rounded-control border border-line bg-surface-2/50 px-2.5 py-1 text-xs text-muted">
+                            复盘笔记：{item.note}
+                          </p>
                         )}
                       </div>
                       <div className="flex shrink-0 items-center gap-2">

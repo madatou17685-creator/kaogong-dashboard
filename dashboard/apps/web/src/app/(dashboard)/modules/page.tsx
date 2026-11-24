@@ -15,6 +15,7 @@ import { KeypointDrawerProvider } from "@/components/keypoint-drawer";
 import { buildKeypointColumns } from "@/components/keypoint-table-columns";
 import { ModuleCard } from "@/components/module-card";
 import { Panel } from "@/components/panel";
+import { WeaknessSubnav } from "@/components/section-subnav";
 import { Skeleton } from "@/components/states";
 import { PageHeader } from "@/components/ui/page-header";
 import { formatPercent } from "@/lib/format";
@@ -91,6 +92,7 @@ async function ModulesContent({
   return (
     <div className="space-y-8">
       <Header />
+      <WeaknessSubnav />
       <ScopeBar />
 
       {/* ── 6 张模块卡（报告顺序） ────────────────────────────────── */}

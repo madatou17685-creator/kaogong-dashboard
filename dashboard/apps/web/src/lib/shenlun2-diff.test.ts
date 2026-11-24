@@ -40,3 +40,23 @@ test("diffShenlunDrafts handles identical and empty texts", () => {
   assert.equal(empty.afterChars, 4);
   assert.equal(empty.insertedChars, 4);
 });
+
+test("diffShenlunDrafts falls back to sentence-level LCS on very long texts", () => {
+  const shared = "材料指出基层治理必须坚持以人民为中心的发展思想。";
+  const before = `${"甲句先分析旧问题。".repeat(250)}${shared}${"乙句末尾补充说明。".repeat(20)}`;
+  const after = `${"丙句先提出新对策。".repeat(250)}${shared}${"乙句末尾补充说明。".repeat(20)}`;
+  const res = diffShenlunDrafts(before, after);
+
+  // 句级切分应保留共享句为 equal，而不是整段标全删全增
+  assert.ok(res.segments.some((s) => s.kind === "equal" && s.text.includes(shared)));
+  const rebuiltBefore = res.segments
+    .filter((s) => s.kind !== "insert")
+    .map((s) => s.text)
+    .join("");
+  const rebuiltAfter = res.segments
+    .filter((s) => s.kind !== "delete")
+    .map((s) => s.text)
+    .join("");
+  assert.equal(rebuiltBefore, before);
+  assert.equal(rebuiltAfter, after);
+});

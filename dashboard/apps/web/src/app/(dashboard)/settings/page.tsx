@@ -10,6 +10,7 @@ import {
   DbErrorState,
 } from "@/components/db-states";
 import { ExamDateForm } from "@/components/exam-date-form";
+import { ExamPresetPicker } from "@/components/exam-preset-picker";
 import { Panel } from "@/components/panel";
 import { EmptyState, Skeleton } from "@/components/states";
 import { ButtonLink } from "@/components/ui/button";
@@ -52,7 +53,7 @@ function ScopeNotice() {
         <span className="font-medium text-ink">写路径</span>
         <span className="mx-2 text-subtle">·</span>
         Server Action 只做转发；collector 的 settings writer 重新校验后单事务写库。
-        蓝图表只接受白名单 7 行（当前江苏A），模块名/父子关系只读。
+        支持切换江苏 A / 浙江 A / 国考行政执法蓝图预设；模块表格只改题量与目标正确率。
       </p>
     </div>
   );
@@ -252,7 +253,7 @@ async function SettingsContent() {
             title="蓝图未初始化"
             description="blueprints 没有 active 行；先跑迁移写入江苏A 135 题种子。"
             action={
-              <code className="rounded-md bg-surface-2 px-3 py-1.5 font-mono text-2xs text-muted">
+              <code className="rounded-control bg-surface-2 px-3 py-1.5 font-mono text-2xs text-muted">
                 npm run db:migrate
               </code>
             }
@@ -270,6 +271,17 @@ async function SettingsContent() {
       <div className="grid items-start gap-6 xl:grid-cols-[1.6fr_1fr]">
         <div className="space-y-6">
           <Panel
+            title="考情蓝图预设"
+            description="一键切换目标考区；同步更新总题量、模块题量目标、速度预算与申论默认考区"
+            className="min-w-0"
+          >
+            <ExamPresetPicker
+              currentBlueprintName={data.blueprint.name}
+              currentTotalQuestions={data.blueprint.totalQuestions}
+            />
+          </Panel>
+
+          <Panel
             title={`${data.blueprint.name} · 蓝图模块`}
             description={
               <span className="num">
@@ -284,6 +296,7 @@ async function SettingsContent() {
             className="min-w-0"
           >
             <BlueprintForm
+              key={`${data.blueprint.name}-${data.blueprint.totalQuestions}-${data.blueprint.modules.length}`}
               rows={data.blueprint.modules}
               totalQuestions={data.blueprint.totalQuestions}
             />

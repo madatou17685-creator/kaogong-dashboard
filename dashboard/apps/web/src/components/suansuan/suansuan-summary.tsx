@@ -147,7 +147,7 @@ export function SuansuanSummary({
         </p>
 
         <dl className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-4">
-          <div className="rounded-lg border border-line bg-surface-2 px-3 py-2">
+          <div className="rounded-control border border-line bg-surface-2 px-3 py-2">
             <dt className="text-xs text-muted">本组正确率</dt>
             <dd className="mt-1 text-2xl font-semibold num text-ink">
               {accuracyText}
@@ -156,7 +156,7 @@ export function SuansuanSummary({
               {correct} / {answered}，n={answered}
             </dd>
           </div>
-          <div className="rounded-lg border border-line bg-surface-2 px-3 py-2">
+          <div className="rounded-control border border-line bg-surface-2 px-3 py-2">
             <dt className="text-xs text-muted">未作答</dt>
             <dd className="mt-1 text-2xl font-semibold num text-ink">
               {skipped}
@@ -165,14 +165,14 @@ export function SuansuanSummary({
               共 {session.itemCount} 题；跳过不计作答
             </dd>
           </div>
-          <div className="rounded-lg border border-line bg-surface-2 px-3 py-2">
+          <div className="rounded-control border border-line bg-surface-2 px-3 py-2">
             <dt className="text-xs text-muted">有效用时</dt>
             <dd className="mt-1 text-2xl font-semibold num text-ink">
               {formatSuansuanDuration(activeMs)}
             </dd>
             <dd className="mt-0.5 text-2xs text-subtle">暂停与后台不计</dd>
           </div>
-          <div className="rounded-lg border border-line bg-surface-2 px-3 py-2">
+          <div className="rounded-control border border-line bg-surface-2 px-3 py-2">
             <dt className="text-xs text-muted">单题中位用时</dt>
             <dd className="mt-1 text-2xl font-semibold num text-ink">
               {median === null ? "—" : formatSuansuanDuration(median)}
@@ -306,7 +306,7 @@ export function SuansuanSummary({
               return (
                 <li
                   key={item.questionId}
-                  className="rounded-lg border border-line bg-surface-2 px-3 py-2.5"
+                  className="rounded-card border border-line bg-surface-2 px-3 py-2.5"
                 >
                   <div className="flex flex-wrap items-start justify-between gap-2">
                     <p className="font-mono text-sm num text-ink">

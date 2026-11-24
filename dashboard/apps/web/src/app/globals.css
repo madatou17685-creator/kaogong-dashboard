@@ -26,16 +26,16 @@
 
   --ink: #141413;
   --muted: #5e5d59;
-  --subtle: #73726c;
+  --subtle: #5f5e58;
 
-  --accent: #d97757;
-  --accent-strong: #c6613f;
-  --accent-soft: rgb(217 119 87 / 10%);
+  --accent: #b54825;
+  --accent-strong: #99391b;
+  --accent-soft: rgb(181 72 37 / 10%);
   --accent-ink: #ffffff;
 
-  --mark: #c6613f;
-  --mark-strong: #a94f31;
-  --mark-soft: rgb(217 119 87 / 10%);
+  --mark: #2a5c73;
+  --mark-strong: #1f485b;
+  --mark-soft: rgb(42 92 115 / 10%);
   --mark-ink: #ffffff;
 
   --today-surface: #f4f3ee;
@@ -49,7 +49,7 @@
   --warning: #9a6324;
   --warning-soft: rgb(154 99 36 / 10%);
 
-  --focus: #d97757;
+  --focus: #b54825;
   --chart-grid: rgb(20 20 19 / 7%);
 
   /* 教程内容介质与语义 token（M35.3）
@@ -78,17 +78,17 @@
 
   --ink: #f2f0e8;
   --muted: #b5b2a8;
-  --subtle: #8f8c82;
+  --subtle: #9d9a90;
 
   --accent: #df8867;
   --accent-strong: #ea9f82;
   --accent-soft: rgb(223 136 103 / 13%);
   --accent-ink: #1a120e;
 
-  --mark: #df8867;
-  --mark-strong: #ea9f82;
-  --mark-soft: rgb(223 136 103 / 13%);
-  --mark-ink: #1a120e;
+  --mark: #7cb2cc;
+  --mark-strong: #9bc7dc;
+  --mark-soft: rgb(124 178 204 / 14%);
+  --mark-ink: #0f1920;
 
   --today-surface: #262420;
   --today-ink: #f2f0e8;

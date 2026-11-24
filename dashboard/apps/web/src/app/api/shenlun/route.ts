@@ -1,4 +1,5 @@
 import {
+  SHENLUN_ANNOTATION_TAGS,
   deleteShenlunAnnotation,
   deleteShenlunEssayAsset,
   emptyShenlunEssayStudioSnapshot,
@@ -25,10 +26,22 @@ import {
   type ShenlunReviewItemKind,
   type ShenlunReviewStatus,
 } from "@kg/db";
+import { findShenlunEssayDrill } from "@kg/tutorial/shenlun-essay-drills";
 import { isSameOrigin } from "@/lib/same-origin";
 import { withLearningReader, withLearningWriter } from "@/lib/learning-db";
+import { loadShenlunUnifiedQuestion } from "@/lib/shenlun2-projection";
 
 const NO_STORE = { "Cache-Control": "no-store" };
+
+const VALID_REVIEW_STATUSES = new Set<string>([
+  "covered",
+  "partial",
+  "missed",
+  "strong",
+  "adequate",
+  "needs-work",
+]);
+const VALID_ANNOTATION_TAGS = new Set<string>(SHENLUN_ANNOTATION_TAGS);
 
 function isRecord(value: unknown): value is Record<string, unknown> {
   return typeof value === "object" && value !== null && !Array.isArray(value);
@@ -121,6 +134,47 @@ export async function GET(request: Request): Promise<Response> {
         emptyShenlunEssayStudioSnapshot(),
       );
       return Response.json(data, { headers: NO_STORE });
+    }
+
+    if (mode === "essay-item") {
+      const questionKey = str(url.searchParams.get("questionKey"));
+      const drill = questionKey ? findShenlunEssayDrill(questionKey) : null;
+      const [paperId, questionId] = questionKey ? questionKey.split("/") : [];
+      if (!questionKey || !drill || !paperId || !questionId) {
+        return Response.json(
+          { error: "无效的大作文 questionKey" },
+          { status: 400, headers: NO_STORE },
+        );
+      }
+
+      const loaded = await loadShenlunUnifiedQuestion(paperId, questionId);
+      if (!loaded.data) {
+        return Response.json(
+          { error: loaded.error ?? "大作文题目未就绪" },
+          { status: 404, headers: NO_STORE },
+        );
+      }
+
+      const workspace = withLearningReader(
+        (db) => getShenlunQuestionWorkspaceData(db, questionKey, paperId),
+        {
+          questionKey,
+          draft: null,
+          attempts: [],
+          reviewsByAttempt: {},
+          annotations: [],
+          activePaperSession: null,
+        },
+      );
+
+      return Response.json(
+        {
+          question: loaded.data,
+          drill,
+          workspace,
+        },
+        { headers: NO_STORE },
+      );
     }
 
     return Response.json(
@@ -247,13 +301,20 @@ export async function POST(request: Request): Promise<Response> {
       const attemptId = str(body.attemptId);
       const questionKey = str(body.questionKey);
       const itemId = str(body.itemId);
-      const status = str(body.status) as ShenlunReviewStatus | null;
-      if (!attemptId || !questionKey || !itemId || !status) {
+      const rawStatus = str(body.status);
+      if (
+        !attemptId ||
+        !questionKey ||
+        !itemId ||
+        !rawStatus ||
+        !VALID_REVIEW_STATUSES.has(rawStatus)
+      ) {
         return Response.json(
-          { error: "缺少自评必填字段" },
+          { error: "缺少或非法的自评必填字段" },
           { status: 400, headers: NO_STORE },
         );
       }
+      const status = rawStatus as ShenlunReviewStatus;
       const itemKind: ShenlunReviewItemKind =
         body.itemKind === "essay_criterion" ? "essay_criterion" : "point";
       const review = withLearningWriter((db) =>
@@ -284,6 +345,13 @@ export async function POST(request: Request): Promise<Response> {
           { status: 400, headers: NO_STORE },
         );
       }
+      const rawTag = str(body.tag) ?? "quote";
+      if (!VALID_ANNOTATION_TAGS.has(rawTag)) {
+        return Response.json(
+          { error: `不支持的批注标签: ${rawTag}` },
+          { status: 400, headers: NO_STORE },
+        );
+      }
       const annotation = withLearningWriter((db) =>
         upsertShenlunAnnotation(db, {
           id: str(body.id) ?? undefined,
@@ -294,7 +362,7 @@ export async function POST(request: Request): Promise<Response> {
           startOffset: num(body.startOffset),
           endOffset: num(body.endOffset, quote.length),
           quote,
-          tag: (str(body.tag) ?? "quote") as ShenlunAnnotationTag,
+          tag: rawTag as ShenlunAnnotationTag,
           refinedPhrase:
             typeof body.refinedPhrase === "string"
               ? body.refinedPhrase

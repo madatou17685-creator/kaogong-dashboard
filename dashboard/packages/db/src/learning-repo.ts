@@ -181,17 +181,27 @@ function normalizeErrorTags(tags: readonly string[]): LearningErrorTag[] {
   return out;
 }
 
-function computeNextSchedule(
+export function computeNextReviewSchedule(
   prevStreak: number,
+  prevDueAt: number | null,
   correct: boolean,
   at: number,
-): { streak: number; dueAt: number } {
+): { streak: number; dueAt: number | null } {
   if (!correct) {
-    return { streak: 0, dueAt: at };
+    // 答错安排次日（24h 后）进入复习，避免 0 秒立即到期破坏间隔提取效应
+    return { streak: 0, dueAt: at + DAY_MS };
+  }
+  const inReviewQueue = prevDueAt !== null || prevStreak > 0;
+  if (!inReviewQueue) {
+    // 首答一次做对，不进入间隔复习队列
+    return { streak: 0, dueAt: null };
   }
   const streak = prevStreak + 1;
-  const idx = Math.min(streak, LEARNING_REVIEW_INTERVAL_DAYS.length) - 1;
-  const days = LEARNING_REVIEW_INTERVAL_DAYS[idx] ?? 14;
+  if (streak > LEARNING_REVIEW_INTERVAL_DAYS.length) {
+    // 连续答对走完 3→7→14 天共 3 轮复习后正式毕业，清出队列
+    return { streak, dueAt: null };
+  }
+  const days = LEARNING_REVIEW_INTERVAL_DAYS[streak - 1] ?? 14;
   return { streak, dueAt: at + days * DAY_MS };
 }
 
@@ -334,23 +344,27 @@ export function recordQuestionAttempt(
     durationMs?: number | null;
     at?: number;
   },
-): { streak: number; dueAt: number } {
+): { streak: number; dueAt: number | null } {
   const at = input.at ?? Date.now();
   const source = input.source ?? "lesson";
   const durationMs = clampDurationMs(input.durationMs);
-  let schedule = { streak: 0, dueAt: at };
+  let schedule: { streak: number; dueAt: number | null } = {
+    streak: 0,
+    dueAt: null,
+  };
 
   withTransaction(db, () => {
     const existing = db
       .prepare(
-        `SELECT streak, lesson_id FROM question_states WHERE course_key = ? AND question_id = ?`,
+        `SELECT streak, due_at, lesson_id FROM question_states WHERE course_key = ? AND question_id = ?`,
       )
       .get(input.courseKey, input.questionId) as
-      | { streak: number; lesson_id: string | null }
+      | { streak: number; due_at: number | null; lesson_id: string | null }
       | undefined;
 
-    schedule = computeNextSchedule(
+    schedule = computeNextReviewSchedule(
       existing?.streak ?? 0,
+      existing?.due_at ?? null,
       input.correct,
       at,
     );
@@ -1405,7 +1419,12 @@ export function importLegacyLocalStorage(
                 item.durationMs,
                 item.at,
               );
-              const next = computeNextSchedule(streak, item.correct, item.at);
+              const next = computeNextReviewSchedule(
+                streak,
+                dueAt,
+                item.correct,
+                item.at,
+              );
               streak = next.streak;
               dueAt = next.dueAt;
             }
@@ -1585,6 +1604,109 @@ export function listMigratedStorageKeys(db: DatabaseSync): string[] {
   return rows.map((row) => row.storage_key);
 }
 
+export interface SuansuanRunRecord {
+  id: string;
+  mode: string;
+  practiceMode: string;
+  label: string;
+  itemCount: number;
+  answeredCount: number;
+  correctCount: number;
+  activeMs: number;
+  at: number;
+}
+
+export interface SuansuanSummary {
+  totalRuns: number;
+  totalQuestions: number;
+  totalCorrect: number;
+  last7dRuns: number;
+  last7dQuestions: number;
+  last7dCorrect: number;
+  lastRunAt: number | null;
+}
+
+export function recordSuansuanRun(
+  db: DatabaseSync,
+  input: SuansuanRunRecord,
+): void {
+  withTransaction(db, () => {
+    db.prepare(
+      `INSERT OR REPLACE INTO suansuan_runs (
+         id, mode, practice_mode, label, item_count, answered_count, correct_count, active_ms, at
+       ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+    ).run(
+      input.id,
+      input.mode,
+      input.practiceMode,
+      input.label,
+      Math.max(0, Math.trunc(input.itemCount)),
+      Math.max(0, Math.trunc(input.answeredCount)),
+      Math.max(0, Math.trunc(input.correctCount)),
+      Math.max(0, Math.round(input.activeMs)),
+      Math.trunc(input.at),
+    );
+  });
+}
+
+export function getSuansuanSummary(
+  db: DatabaseSync,
+  nowMs: number = Date.now(),
+): SuansuanSummary {
+  if (!hasTable(db, "suansuan_runs")) {
+    return {
+      totalRuns: 0,
+      totalQuestions: 0,
+      totalCorrect: 0,
+      last7dRuns: 0,
+      last7dQuestions: 0,
+      last7dCorrect: 0,
+      lastRunAt: null,
+    };
+  }
+
+  const sinceMs = nowMs - 7 * DAY_MS;
+  const row = db
+    .prepare(
+      `SELECT COUNT(*) AS totalRuns,
+              COALESCE(SUM(answered_count), 0) AS totalQuestions,
+              COALESCE(SUM(correct_count), 0) AS totalCorrect,
+              COALESCE(SUM(CASE WHEN at >= ? THEN 1 ELSE 0 END), 0) AS last7dRuns,
+              COALESCE(SUM(CASE WHEN at >= ? THEN answered_count ELSE 0 END), 0) AS last7dQuestions,
+              COALESCE(SUM(CASE WHEN at >= ? THEN correct_count ELSE 0 END), 0) AS last7dCorrect,
+              MAX(at) AS lastRunAt
+         FROM suansuan_runs`,
+    )
+    .get(sinceMs, sinceMs, sinceMs) as
+    | {
+        totalRuns: number;
+        totalQuestions: number;
+        totalCorrect: number;
+        last7dRuns: number;
+        last7dQuestions: number;
+        last7dCorrect: number;
+        lastRunAt: number | null;
+      }
+    | undefined;
+
+  return {
+    totalRuns: Number(row?.totalRuns ?? 0),
+    totalQuestions: Number(row?.totalQuestions ?? 0),
+    totalCorrect: Number(row?.totalCorrect ?? 0),
+    last7dRuns: Number(row?.last7dRuns ?? 0),
+    last7dQuestions: Number(row?.last7dQuestions ?? 0),
+    last7dCorrect: Number(row?.last7dCorrect ?? 0),
+    lastRunAt: row?.lastRunAt ?? null,
+  };
+}
+
+function hasTable(db: DatabaseSync, tableName: string): boolean {
+  const row = db
+    .prepare("SELECT 1 AS ok FROM sqlite_master WHERE type='table' AND name=?")
+    .get(tableName) as { ok: number } | undefined;
+  return Boolean(row);
+}
+
 export function exportAllLearningData(db: DatabaseSync): Record<string, unknown> {
   return {
     schemaVersion: 2,
@@ -1596,5 +1718,345 @@ export function exportAllLearningData(db: DatabaseSync): Record<string, unknown>
     userNotes: db.prepare(`SELECT * FROM user_notes`).all(),
     userAnnotations: db.prepare(`SELECT * FROM user_annotations`).all(),
     drillRuns: db.prepare(`SELECT * FROM drill_runs`).all(),
+    suansuanRuns: hasTable(db, "suansuan_runs")
+      ? db.prepare(`SELECT * FROM suansuan_runs`).all()
+      : [],
   };
+}
+
+function asBackupRecord(value: unknown): Record<string, unknown> | null {
+  return typeof value === "object" && value !== null && !Array.isArray(value)
+    ? (value as Record<string, unknown>)
+    : null;
+}
+
+function asBackupString(value: unknown): string | null {
+  return typeof value === "string" && value.trim().length > 0 ? value : null;
+}
+
+function asBackupNullableString(value: unknown): string | null {
+  return typeof value === "string" ? value : null;
+}
+
+function asBackupNullableNumber(value: unknown): number | null {
+  return typeof value === "number" && Number.isFinite(value) ? value : null;
+}
+
+function asBackupInt(value: unknown, fallback = 0): number {
+  return typeof value === "number" && Number.isFinite(value)
+    ? Math.trunc(value)
+    : fallback;
+}
+
+export interface LearningBackupImportResult {
+  imported: {
+    courseMeta: number;
+    lessonProgress: number;
+    questionStates: number;
+    questionAttempts: number;
+    userNotes: number;
+    userAnnotations: number;
+    drillRuns: number;
+    suansuanRuns: number;
+  };
+}
+
+/**
+ * 从 `exportAllLearningData()` 导出的 JSON 恢复本地学习数据。
+ * 单事务幂等 upsert，历史答题记录按 (course_key, question_id, at, choice) 去重。
+ */
+export function importAllLearningData(
+  db: DatabaseSync,
+  rawPayload: unknown,
+): LearningBackupImportResult {
+  const payload = asBackupRecord(rawPayload);
+  if (!payload) {
+    throw new Error("备份文件必须是合法 JSON 对象");
+  }
+  const version = asBackupNullableNumber(payload.schemaVersion);
+  if (version === null || version < 1) {
+    throw new Error("备份文件缺少有效的 schemaVersion");
+  }
+
+  const imported = {
+    courseMeta: 0,
+    lessonProgress: 0,
+    questionStates: 0,
+    questionAttempts: 0,
+    userNotes: 0,
+    userAnnotations: 0,
+    drillRuns: 0,
+    suansuanRuns: 0,
+  };
+
+  withTransaction(db, () => {
+    if (Array.isArray(payload.courseMeta)) {
+      const stmt = db.prepare(
+        `INSERT INTO course_meta (course_key, last_lesson_id, last_visited_at)
+         VALUES (?, ?, ?)
+         ON CONFLICT(course_key) DO UPDATE SET
+           last_lesson_id = COALESCE(excluded.last_lesson_id, course_meta.last_lesson_id),
+           last_visited_at = CASE
+             WHEN excluded.last_visited_at IS NOT NULL
+              AND (course_meta.last_visited_at IS NULL OR excluded.last_visited_at > course_meta.last_visited_at)
+             THEN excluded.last_visited_at
+             ELSE course_meta.last_visited_at
+           END`,
+      );
+      for (const raw of payload.courseMeta) {
+        const row = asBackupRecord(raw);
+        if (!row) continue;
+        const courseKey = asBackupString(row.course_key);
+        if (!courseKey) continue;
+        stmt.run(
+          courseKey,
+          asBackupNullableString(row.last_lesson_id),
+          asBackupNullableNumber(row.last_visited_at),
+        );
+        imported.courseMeta += 1;
+      }
+    }
+
+    if (Array.isArray(payload.lessonProgress)) {
+      const stmt = db.prepare(
+        `INSERT INTO lesson_progress (
+           course_key, lesson_id, status, read_percent, bookmarked,
+           last_visited_at, methods_read_at, mastered_at
+         ) VALUES (?, ?, ?, ?, ?, ?, ?, ?)
+         ON CONFLICT(course_key, lesson_id) DO UPDATE SET
+           status = excluded.status,
+           read_percent = MAX(lesson_progress.read_percent, excluded.read_percent),
+           bookmarked = MAX(lesson_progress.bookmarked, excluded.bookmarked),
+           last_visited_at = COALESCE(excluded.last_visited_at, lesson_progress.last_visited_at),
+           methods_read_at = COALESCE(excluded.methods_read_at, lesson_progress.methods_read_at),
+           mastered_at = COALESCE(excluded.mastered_at, lesson_progress.mastered_at)`,
+      );
+      for (const raw of payload.lessonProgress) {
+        const row = asBackupRecord(raw);
+        if (!row) continue;
+        const courseKey = asBackupString(row.course_key);
+        const lessonId = asBackupString(row.lesson_id);
+        if (!courseKey || !lessonId) continue;
+        const rawStatus = asBackupString(row.status);
+        const status =
+          rawStatus === "methods_read" || rawStatus === "mastered"
+            ? rawStatus
+            : "unstarted";
+        stmt.run(
+          courseKey,
+          lessonId,
+          status,
+          asBackupInt(row.read_percent, 0),
+          asBackupInt(row.bookmarked, 0) ? 1 : 0,
+          asBackupNullableNumber(row.last_visited_at),
+          asBackupNullableNumber(row.methods_read_at),
+          asBackupNullableNumber(row.mastered_at),
+        );
+        imported.lessonProgress += 1;
+      }
+    }
+
+    if (Array.isArray(payload.questionStates)) {
+      const stmt = db.prepare(
+        `INSERT INTO question_states (
+           course_key, question_id, lesson_id, current_choice, current_correct,
+           current_at, draft_choice, draft_excluded_json, draft_payload,
+           draft_updated_at, favorite, error_tags_json, error_tags_updated_at,
+           due_at, streak, first_attempt_untraceable
+         ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+         ON CONFLICT(course_key, question_id) DO UPDATE SET
+           lesson_id = COALESCE(excluded.lesson_id, question_states.lesson_id),
+           current_choice = excluded.current_choice,
+           current_correct = excluded.current_correct,
+           current_at = excluded.current_at,
+           draft_choice = excluded.draft_choice,
+           draft_excluded_json = excluded.draft_excluded_json,
+           draft_payload = excluded.draft_payload,
+           draft_updated_at = excluded.draft_updated_at,
+           favorite = excluded.favorite,
+           error_tags_json = excluded.error_tags_json,
+           error_tags_updated_at = excluded.error_tags_updated_at,
+           due_at = excluded.due_at,
+           streak = excluded.streak,
+           first_attempt_untraceable = excluded.first_attempt_untraceable`,
+      );
+      for (const raw of payload.questionStates) {
+        const row = asBackupRecord(raw);
+        if (!row) continue;
+        const courseKey = asBackupString(row.course_key);
+        const questionId = asBackupString(row.question_id);
+        if (!courseKey || !questionId) continue;
+        stmt.run(
+          courseKey,
+          questionId,
+          asBackupNullableString(row.lesson_id),
+          asBackupNullableString(row.current_choice),
+          asBackupNullableNumber(row.current_correct),
+          asBackupNullableNumber(row.current_at),
+          asBackupNullableString(row.draft_choice),
+          asBackupNullableString(row.draft_excluded_json),
+          asBackupNullableString(row.draft_payload),
+          asBackupNullableNumber(row.draft_updated_at),
+          asBackupInt(row.favorite, 0) ? 1 : 0,
+          asBackupNullableString(row.error_tags_json),
+          asBackupNullableNumber(row.error_tags_updated_at),
+          asBackupNullableNumber(row.due_at),
+          asBackupInt(row.streak, 0),
+          asBackupInt(row.first_attempt_untraceable, 0) ? 1 : 0,
+        );
+        imported.questionStates += 1;
+      }
+    }
+
+    if (Array.isArray(payload.questionAttempts)) {
+      const checkStmt = db.prepare(
+        `SELECT 1 AS hit FROM question_attempts
+          WHERE course_key = ? AND question_id = ? AND at = ? AND choice = ?
+          LIMIT 1`,
+      );
+      const insertStmt = db.prepare(
+        `INSERT INTO question_attempts (
+           course_key, question_id, lesson_id, source, choice, correct, duration_ms, at
+         ) VALUES (?, ?, ?, ?, ?, ?, ?, ?)`,
+      );
+      for (const raw of payload.questionAttempts) {
+        const row = asBackupRecord(raw);
+        if (!row) continue;
+        const courseKey = asBackupString(row.course_key);
+        const questionId = asBackupString(row.question_id);
+        const choice = asBackupString(row.choice);
+        const at = asBackupNullableNumber(row.at);
+        if (!courseKey || !questionId || !choice || at === null) continue;
+        if (checkStmt.get(courseKey, questionId, at, choice)) continue;
+        const rawSource = asBackupString(row.source);
+        const source =
+          rawSource === "practice" || rawSource === "drill" ? rawSource : "lesson";
+        insertStmt.run(
+          courseKey,
+          questionId,
+          asBackupNullableString(row.lesson_id),
+          source,
+          choice,
+          asBackupInt(row.correct, 0) ? 1 : 0,
+          asBackupNullableNumber(row.duration_ms),
+          at,
+        );
+        imported.questionAttempts += 1;
+      }
+    }
+
+    if (Array.isArray(payload.userNotes)) {
+      const stmt = db.prepare(
+        `INSERT INTO user_notes (course_key, target_id, lesson_id, note_text, updated_at)
+         VALUES (?, ?, ?, ?, ?)
+         ON CONFLICT(course_key, target_id) DO UPDATE SET
+           lesson_id = COALESCE(excluded.lesson_id, user_notes.lesson_id),
+           note_text = excluded.note_text,
+           updated_at = excluded.updated_at`,
+      );
+      for (const raw of payload.userNotes) {
+        const row = asBackupRecord(raw);
+        if (!row) continue;
+        const courseKey = asBackupString(row.course_key);
+        const targetId = asBackupString(row.target_id);
+        const noteText =
+          typeof row.note_text === "string" ? row.note_text : null;
+        if (!courseKey || !targetId || noteText === null) continue;
+        stmt.run(
+          courseKey,
+          targetId,
+          asBackupNullableString(row.lesson_id),
+          noteText,
+          asBackupInt(row.updated_at, Date.now()),
+        );
+        imported.userNotes += 1;
+      }
+    }
+
+    if (Array.isArray(payload.userAnnotations)) {
+      const stmt = db.prepare(
+        `INSERT INTO user_annotations (course_key, target_id, strokes_json, aspect, updated_at)
+         VALUES (?, ?, ?, ?, ?)
+         ON CONFLICT(course_key, target_id) DO UPDATE SET
+           strokes_json = excluded.strokes_json,
+           aspect = excluded.aspect,
+           updated_at = excluded.updated_at`,
+      );
+      for (const raw of payload.userAnnotations) {
+        const row = asBackupRecord(raw);
+        if (!row) continue;
+        const courseKey = asBackupString(row.course_key);
+        const targetId = asBackupString(row.target_id);
+        const strokesJson =
+          typeof row.strokes_json === "string" ? row.strokes_json : null;
+        if (!courseKey || !targetId || strokesJson === null) continue;
+        stmt.run(
+          courseKey,
+          targetId,
+          strokesJson,
+          asBackupNullableNumber(row.aspect),
+          asBackupInt(row.updated_at, Date.now()),
+        );
+        imported.userAnnotations += 1;
+      }
+    }
+
+    if (Array.isArray(payload.drillRuns)) {
+      const stmt = db.prepare(
+        `INSERT OR REPLACE INTO drill_runs (
+           id, course_key, kind, chapter, size, correct, duration_ms, at
+         ) VALUES (?, ?, ?, ?, ?, ?, ?, ?)`,
+      );
+      for (const raw of payload.drillRuns) {
+        const row = asBackupRecord(raw);
+        if (!row) continue;
+        const id = asBackupString(row.id);
+        const courseKey = asBackupString(row.course_key);
+        const kind = asBackupString(row.kind);
+        if (!id || !courseKey || !kind) continue;
+        stmt.run(
+          id,
+          courseKey,
+          kind,
+          asBackupNullableNumber(row.chapter),
+          asBackupInt(row.size, 0),
+          asBackupInt(row.correct, 0),
+          asBackupInt(row.duration_ms, 0),
+          asBackupInt(row.at, Date.now()),
+        );
+        imported.drillRuns += 1;
+      }
+    }
+
+    if (Array.isArray(payload.suansuanRuns) && hasTable(db, "suansuan_runs")) {
+      const stmt = db.prepare(
+        `INSERT OR REPLACE INTO suansuan_runs (
+           id, mode, practice_mode, label, item_count, answered_count, correct_count, active_ms, at
+         ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+      );
+      for (const raw of payload.suansuanRuns) {
+        const row = asBackupRecord(raw);
+        if (!row) continue;
+        const id = asBackupString(row.id);
+        const mode = asBackupString(row.mode);
+        const practiceMode = asBackupString(row.practice_mode);
+        const label = asBackupString(row.label);
+        if (!id || !mode || !practiceMode || !label) continue;
+        stmt.run(
+          id,
+          mode,
+          practiceMode,
+          label,
+          asBackupInt(row.item_count, 0),
+          asBackupInt(row.answered_count, 0),
+          asBackupInt(row.correct_count, 0),
+          asBackupInt(row.active_ms, 0),
+          asBackupInt(row.at, Date.now()),
+        );
+        imported.suansuanRuns += 1;
+      }
+    }
+  });
+
+  return { imported };
 }

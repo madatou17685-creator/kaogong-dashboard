@@ -17,7 +17,8 @@
  * 本文件只读。
  */
 import type { DatabaseSync } from "node:sqlite";
-import { getCoverageTree } from "./coverage.ts";
+import { resolveExamPresetByName } from "../exam-presets.ts";
+import { getCoverageTree, shrinkAccuracy } from "./coverage.ts";
 import type { CoverageNode } from "./coverage.ts";
 import { loadActiveBlueprint } from "./priority.ts";
 
@@ -55,9 +56,34 @@ export interface ProjectionResult {
   totalQuestions: number;
   weightedCorrect: number;
   score: number;
+  /** 按考区预设分值权重估算的折算分（仅供参考，非官方公布权重） */
+  estimatedWeightedScore: number;
+  estimatedWeightNote: string;
   lines: ProjectionLine[];
   missing: ProjectionMissing[];
   sourceCounts: Record<ProjectionSource, number>;
+}
+
+export interface WeightedProjectionPart {
+  questionCount: number;
+  accuracy: number;
+  weight: number;
+}
+
+/** 纯函数：按估算单题分值加权，归一化到 100 分制 */
+export function weightedProjectionScore(
+  parts: readonly WeightedProjectionPart[],
+): number {
+  const denom = parts.reduce(
+    (sum, p) => sum + p.questionCount * p.weight,
+    0,
+  );
+  if (denom <= 0) return 0;
+  const numer = parts.reduce(
+    (sum, p) => sum + p.questionCount * p.weight * p.accuracy,
+    0,
+  );
+  return (numer / denom) * 100;
 }
 
 export interface ProjectionOptions {
@@ -134,6 +160,11 @@ export function getProjection(
     tree.filter((n) => n.depth === 0).map((n) => [n.name, n]),
   );
 
+  const preset = resolveExamPresetByName(blueprint.name);
+  const weightByModule = new Map(
+    preset.modules.map((m) => [m.module, m.estimatedPointWeight]),
+  );
+
   const result: ProjectionResult = {
     accuracyMode,
     blueprintId: blueprint.id,
@@ -141,6 +172,8 @@ export function getProjection(
     totalQuestions: blueprint.totalQuestions,
     weightedCorrect: 0,
     score: 0,
+    estimatedWeightedScore: 0,
+    estimatedWeightNote: `${preset.shortLabel} 估算单题权重归一化（非官方公布权重）`,
     lines: [],
     missing: [],
     sourceCounts: { report: 0, session: 0, zero: 0, scenario: 0 },
@@ -247,13 +280,24 @@ export function getProjection(
     if (residualQ > 0) {
       if (moduleNode && moduleAcc !== null) {
         const residualN = moduleNode.n - childN;
-        const acc = residualAccuracy(
+        const rawResidual = residualAccuracy(
           moduleNode.correct,
           moduleNode.n,
           childCorrect,
           childN,
           moduleAcc,
         );
+        const acc =
+          accuracyMode === "shrunk" && residualN > 0
+            ? shrinkAccuracy(
+                Math.max(
+                  0,
+                  Math.min(residualN, moduleNode.correct - childCorrect),
+                ),
+                residualN,
+                moduleNode.prior,
+              )
+            : rawResidual;
         pushLine(result, {
           module: parent.module,
           parentModule: null,
@@ -290,5 +334,12 @@ export function getProjection(
 
   // 与纯函数 projectionScore 共用同一公式：Σ(q×acc)/Σq×100
   result.score = projectionScore(result.lines);
+  result.estimatedWeightedScore = weightedProjectionScore(
+    result.lines.map((line) => ({
+      questionCount: line.questionCount,
+      accuracy: line.accuracy,
+      weight: weightByModule.get(line.module) ?? 1,
+    })),
+  );
   return result;
 }

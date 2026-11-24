@@ -7,13 +7,18 @@ import {
   parseSessionListParams,
 } from "@kg/db";
 import type {
+  ExamStats,
   SessionListParams,
   SessionListRow,
   SessionOverview,
 } from "@kg/db";
+import { formatDate } from "@/lib/format";
+import type { SessionScorePoint } from "@/components/charts/session-score-chart";
 
 export interface SessionsPageData {
   overview: SessionOverview;
+  validStats: ExamStats | null;
+  validTrend: SessionScorePoint[];
   rows: SessionListRow[];
   total: number;
   totalPages: number;
@@ -40,9 +45,21 @@ export function readSessions(
   const parsed = parseSessionListParams(rawParams);
   const result = listSessions(db, parsed);
   const summary = getExamSessionSummary(db);
+  const validTrend: SessionScorePoint[] = [...summary.valid.sessions]
+    .sort((a, b) => a.updatedTime - b.updatedTime || a.exerciseId - b.exerciseId)
+    .map((s) => ({
+      exerciseId: s.exerciseId,
+      date: formatDate(s.updatedTime),
+      name: s.name,
+      score: s.score,
+      paperAvgScore: s.paperAvgScore,
+      paperRankPct: s.paperRankPct,
+    }));
 
   return {
     overview: summary.overview,
+    validStats: summary.valid.stats,
+    validTrend,
     rows: result.rows,
     total: result.total,
     totalPages: result.totalPages,

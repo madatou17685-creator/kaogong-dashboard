@@ -10,7 +10,9 @@ import {
   useState,
   type ReactNode,
 } from "react";
-import { X } from "lucide-react";
+import Link from "next/link";
+import { ArrowUpRight, BookOpen, Calculator, X } from "lucide-react";
+import { resolveKeypointTutorialLink } from "@kg/tutorial/keypoint-links";
 import { cn } from "@/lib/cn";
 import type {
   KeypointDrawerItem,
@@ -51,6 +53,17 @@ export function KeypointDrawerProvider({
     () => new Map(items.map((item) => [item.keypointId, item])),
     [items],
   );
+
+  // 支持从 /overview、/plan 通过 ?kp=<keypointId> 直达展开抽屉
+  useEffect(() => {
+    if (typeof window === "undefined") return;
+    const raw = new URLSearchParams(window.location.search).get("kp");
+    if (!raw) return;
+    const parsedId = Number(raw);
+    if (Number.isInteger(parsedId) && byId.has(parsedId)) {
+      setOpenId(parsedId);
+    }
+  }, [byId]);
 
   const open = useCallback((keypointId: number) => {
     if (openIdRef.current === null) {
@@ -109,7 +122,7 @@ export function KeypointRowTrigger({
       aria-controls="keypoint-drawer"
       onClick={() => ctx?.open(keypointId)}
       className={cn(
-        "block w-full rounded-md px-1 py-0.5 text-left",
+        "block w-full rounded-control px-1 py-0.5 text-left",
         "after:absolute after:inset-0 after:content-['']",
         "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent",
         active ? "bg-surface-2" : undefined,
@@ -282,7 +295,7 @@ function KeypointDrawerPanel({
                 onSwitch={(id) => ctx?.switchTo(id)}
               />
               <WrongSection item={item} />
-              <AdviceSection advice={item.advice} />
+              <AdviceSection advice={item.advice} item={item} />
             </div>
           ) : (
             <p className="text-sm text-muted">该考点的抽屉数据未加载。</p>
@@ -492,22 +505,19 @@ function TrendLine({ trend }: { trend: readonly KeypointTrendPoint[] }) {
 }
 
 function ChildrenSection({ item }: { item: KeypointDrawerItem }) {
+  if (item.children.length === 0) return null;
   return (
     <DrawerSection title="子考点">
-      {item.children.length === 0 ? (
-        <p className="text-xs text-muted">该考点为叶子节点，无子考点。</p>
-      ) : (
-        <ul className="divide-y divide-line rounded-control border border-line">
-          {item.children.map((child) => (
-            <li
-              key={child.keypointId}
-              className="px-3 py-2 text-xs text-ink"
-            >
-              {child.name}
-            </li>
-          ))}
-        </ul>
-      )}
+      <ul className="divide-y divide-line rounded-control border border-line">
+        {item.children.map((child) => (
+          <li
+            key={child.keypointId}
+            className="px-3 py-2 text-xs text-ink"
+          >
+            {child.name}
+          </li>
+        ))}
+      </ul>
     </DrawerSection>
   );
 }
@@ -573,12 +583,45 @@ function WrongSection({ item }: { item: KeypointDrawerItem }) {
   );
 }
 
-function AdviceSection({ advice }: { advice: string }) {
+function AdviceSection({
+  advice,
+  item,
+}: {
+  advice: string;
+  item: KeypointDrawerItem;
+}) {
+  const tutorial = resolveKeypointTutorialLink(item.path);
+  const isDataAnalysis = item.module === "资料分析";
+
   return (
-    <DrawerSection title="建议动作">
+    <DrawerSection title="建议动作与训练入口">
       <p className="rounded-control border border-accent/25 bg-accent-soft px-3.5 py-3 text-sm leading-6 text-ink">
         {advice || EMPTY}
       </p>
+      {(tutorial || isDataAnalysis) ? (
+        <div className="mt-3 flex flex-wrap gap-2">
+          {tutorial ? (
+            <Link
+              href={tutorial.href}
+              className="inline-flex items-center gap-1.5 rounded-control border border-accent/40 bg-surface px-3 py-1.5 text-xs font-medium text-accent transition-colors hover:bg-surface-2 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+            >
+              <BookOpen className="size-3.5" aria-hidden />
+              去教程补方法：{tutorial.label}
+              <ArrowUpRight className="size-3" aria-hidden />
+            </Link>
+          ) : null}
+          {isDataAnalysis ? (
+            <Link
+              href="/suansuan"
+              className="inline-flex items-center gap-1.5 rounded-control border border-line bg-surface px-3 py-1.5 text-xs font-medium text-ink transition-colors hover:border-line-strong hover:bg-surface-2"
+            >
+              <Calculator className="size-3.5 text-accent" aria-hidden />
+              资料分析高频速算练习
+              <ArrowUpRight className="size-3" aria-hidden />
+            </Link>
+          ) : null}
+        </div>
+      ) : null}
       <p className="mt-2 text-xs leading-4 text-subtle">
         规则由缺口、样本量与原始正确率生成，不调用模型。
       </p>

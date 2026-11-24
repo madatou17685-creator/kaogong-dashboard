@@ -7,10 +7,14 @@ import {
   getDailyRollup,
   getHabits,
   getLatestSnapshot,
+  getModuleSpeedBudgetSec,
   getProjection,
   getRecentSessions,
+  getSpeedSummary,
   getTopRoi,
   getWrongDebt,
+  loadActiveBlueprint,
+  resolveExamPresetByName,
   todayShanghai,
 } from "@kg/db";
 import type {
@@ -71,6 +75,11 @@ export interface OverviewData {
   dataAsOf: number | null;
   /** 最近一次数据同步（不含 rollup）；T5.1 横幅判断失败用 */
   lastRun: SyncRunSummary | null;
+  /** 蓝图考期与倒计时（天） */
+  examDate: string | null;
+  daysLeft: number | null;
+  /** 资料分析近 60 场实测秒/题与考场预算之比 */
+  dataAnalysisPaceRatio: number | null;
 }
 
 function dayDiff(from: string, to: string): number {
@@ -105,10 +114,30 @@ export function readOverview(
 
   // 蓝图缺失时 getProjection 会抛错；总览不应该因此整页 500。
   let projection: ProjectionResult | null = null;
+  let examDate: string | null = null;
+  let daysLeft: number | null = null;
+  let presetName: string | null = null;
   try {
+    const bp = loadActiveBlueprint(db);
+    examDate = bp.examDate;
+    presetName = bp.name;
+    daysLeft = examDate === null ? null : dayDiff(asOf, examDate);
     projection = getProjection(db);
   } catch {
     projection = null;
+  }
+
+  let dataAnalysisPaceRatio: number | null = null;
+  try {
+    const preset = resolveExamPresetByName(presetName);
+    const speed = getSpeedSummary(db, "last60");
+    const da = speed.modules.find((m) => m.module === "资料分析");
+    const budget = getModuleSpeedBudgetSec("资料分析", preset);
+    if (da?.secondsPerPaperQuestion != null && budget > 0) {
+      dataAnalysisPaceRatio = da.secondsPerPaperQuestion / budget;
+    }
+  } catch {
+    dataAnalysisPaceRatio = null;
   }
 
   const daily = getDailyRollup(db);
@@ -159,5 +188,8 @@ export function readOverview(
     rollupAt: meta.rollupAt,
     dataAsOf: meta.dataAsOf,
     lastRun: meta.lastRun,
+    examDate,
+    daysLeft,
+    dataAnalysisPaceRatio,
   };
 }

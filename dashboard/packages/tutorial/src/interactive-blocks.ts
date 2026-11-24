@@ -33,6 +33,36 @@ function isRecord(value: unknown): value is Record<string, unknown> {
   return typeof value === "object" && value !== null && !Array.isArray(value);
 }
 
+const NON_TEXT_KEYS = new Set([
+  "id",
+  "type",
+  "style",
+  "tone",
+  "noteTone",
+  "variant",
+  "hintTerms",
+  "markerId",
+  "markerTone",
+  "hideHintUnderline",
+  "disableHintLink",
+  "annotation",
+  "media",
+  "key",
+  "answer",
+  "sourceTier",
+  "sourceLabel",
+  "sourceKind",
+  "sourceBlockId",
+  "src",
+  "maxWidth",
+  "ratio",
+  "mediaType",
+  "aspect",
+  "layout",
+  "stemMediaLayout",
+  "kind",
+]);
+
 function collectRichText(value: unknown, out: string[]): void {
   if (typeof value === "string") {
     out.push(value);
@@ -43,9 +73,24 @@ function collectRichText(value: unknown, out: string[]): void {
     return;
   }
   if (!isRecord(value)) return;
-  if (typeof value.text === "string") out.push(value.text);
+
+  // 若是富文本 token（带 text 字符串字段），仅提取 text 与白名单结构字段，
+  // 绝不把 style（如 color-blue / strong / underline-wavy）、hintTerms、markerTone 等拼进文本。
+  if (typeof value.text === "string") {
+    out.push(value.text);
+    if (isRecord(value.fraction)) {
+      collectRichText(value.fraction.numerator, out);
+      out.push("/");
+      collectRichText(value.fraction.denominator, out);
+    }
+    if (Array.isArray(value.tokens)) collectRichText(value.tokens, out);
+    if (Array.isArray(value.children)) collectRichText(value.children, out);
+    if (Array.isArray(value.spans)) collectRichText(value.spans, out);
+    return;
+  }
+
   for (const [key, child] of Object.entries(value)) {
-    if (key === "text") continue;
+    if (NON_TEXT_KEYS.has(key)) continue;
     collectRichText(child, out);
   }
 }

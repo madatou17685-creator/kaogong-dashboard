@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState, type MutableRefObject } from "react";
 import {
   ArrowLeft,
   ChevronLeft,
@@ -26,6 +26,7 @@ import { ScaffoldDrawer } from "@/components/shenlun/workspace/scaffold-drawer";
 import {
   WritingEditor,
   countNonSpaceChars,
+  layoutShenlunText,
 } from "@/components/shenlun/workspace/writing-editor";
 import { DiagnosisPanel } from "@/components/shenlun/workspace/diagnosis-panel";
 import { ShenlunLegacyMigrator } from "@/components/shenlun/shenlun-legacy-migrator";
@@ -40,6 +41,70 @@ function formatClock(sec: number): string {
     return `${h}:${String(m).padStart(2, "0")}:${String(s).padStart(2, "0")}`;
   }
   return `${String(m).padStart(2, "0")}:${String(s).padStart(2, "0")}`;
+}
+
+/** 隔离 1 秒计时状态，避免每秒触发整棵材料与编辑器重渲染 */
+function WorkspaceTimer({
+  initialElapsedSec,
+  running,
+  resetToken,
+  inExamMode,
+  activePaperSession,
+  elapsedSecRef,
+}: {
+  initialElapsedSec: number;
+  running: boolean;
+  resetToken: number;
+  inExamMode: boolean;
+  activePaperSession: { startedAt: number; durationLimitSec: number } | null;
+  elapsedSecRef: MutableRefObject<number>;
+}) {
+  const [displaySec, setDisplaySec] = useState<number>(initialElapsedSec);
+  const [nowMs, setNowMs] = useState<number>(() => Date.now());
+  const prevResetRef = useRef(resetToken);
+
+  useEffect(() => {
+    if (prevResetRef.current !== resetToken) {
+      prevResetRef.current = resetToken;
+      elapsedSecRef.current = 0;
+      setDisplaySec(0);
+    }
+  }, [elapsedSecRef, resetToken]);
+
+  useEffect(() => {
+    const id = window.setInterval(() => {
+      setNowMs(Date.now());
+      if (running) {
+        elapsedSecRef.current += 1;
+        setDisplaySec(elapsedSecRef.current);
+      }
+    }, 1000);
+    return () => window.clearInterval(id);
+  }, [elapsedSecRef, running]);
+
+  const examRemainingSec = activePaperSession
+    ? Math.max(
+        0,
+        activePaperSession.durationLimitSec -
+          Math.floor((nowMs - activePaperSession.startedAt) / 1000),
+      )
+    : null;
+
+  return (
+    <span
+      className={cn(
+        "inline-flex items-center gap-1 rounded-control border px-2 py-1 num",
+        inExamMode
+          ? "border-mark/50 bg-mark/15 font-medium text-mark"
+          : "border-line bg-surface-2 text-muted",
+      )}
+    >
+      <Clock3 className="size-3" />
+      {inExamMode && examRemainingSec !== null
+        ? `考场剩余 ${formatClock(examRemainingSec)}`
+        : formatClock(displaySec)}
+    </span>
+  );
 }
 
 export function SplitWorkspace({
@@ -97,11 +162,11 @@ export function SplitWorkspace({
   const [scaffold, setScaffold] = useState<ShenlunScaffoldData>(() =>
     parseScaffold(ws.draft?.scaffoldJson ?? null),
   );
-  const [elapsedSec, setElapsedSec] = useState<number>(
-    ws.draft?.elapsedSec ?? 0,
-  );
-  const [nowMs, setNowMs] = useState<number>(() => Date.now());
+  const elapsedSecRef = useRef<number>(ws.draft?.elapsedSec ?? 0);
+  const [timerResetToken, setTimerResetToken] = useState(0);
   const [submitting, setSubmitting] = useState(false);
+  const [finishingExam, setFinishingExam] = useState(false);
+  const [examSavedFeedback, setExamSavedFeedback] = useState(false);
   const [focusedParagraphId, setFocusedParagraphId] = useState<string | null>(
     null,
   );
@@ -109,17 +174,6 @@ export function SplitWorkspace({
   const [splitPct, setSplitPct] = useState<number>(52);
   const draggingRef = useRef(false);
   const containerRef = useRef<HTMLDivElement | null>(null);
-
-  // 单题计时 / 整卷 150 分钟倒计时
-  useEffect(() => {
-    const id = window.setInterval(() => {
-      setNowMs(Date.now());
-      if (stage === "write") {
-        setElapsedSec((prev) => prev + 1);
-      }
-    }, 1000);
-    return () => window.clearInterval(id);
-  }, [stage]);
 
   // 桌面分栏拖拽
   useEffect(() => {
@@ -197,27 +251,37 @@ export function SplitWorkspace({
       answerText: nextText,
       charCount,
       gridCells,
-      elapsedSec,
+      elapsedSec: elapsedSecRef.current,
       inputMedium,
       scaffoldJson: JSON.stringify(scaffold),
     });
   };
+
+  const wordLimitCapacity = question.wordLimit?.max ?? 1200;
 
   const handleInsertText = (snippet: string) => {
     const trimmed = snippet.trim();
     if (!trimmed) return;
     const sep = answerText.trim().length > 0 ? "；" : "";
     const next = `${answerText}${sep}${trimmed}`;
-    handleChangeText(next, countNonSpaceChars(next), countNonSpaceChars(next));
+    const gridCells = layoutShenlunText(
+      next,
+      wordLimitCapacity,
+    ).occupiedCellCount;
+    handleChangeText(next, countNonSpaceChars(next), gridCells);
   };
 
   const handleChangeScaffold = (next: ShenlunScaffoldData) => {
     setScaffold(next);
+    const gridCells = layoutShenlunText(
+      answerText,
+      wordLimitCapacity,
+    ).occupiedCellCount;
     ws.scheduleDraftSave({
       answerText,
       charCount: countNonSpaceChars(answerText),
-      gridCells: countNonSpaceChars(answerText),
-      elapsedSec,
+      gridCells,
+      elapsedSec: elapsedSecRef.current,
       inputMedium,
       scaffoldJson: JSON.stringify(next),
     });
@@ -229,21 +293,62 @@ export function SplitWorkspace({
       inputMedium === "paper"
         ? (paperEstimatedChars ?? countNonSpaceChars(answerText))
         : countNonSpaceChars(answerText);
+    const gridCells =
+      inputMedium === "paper"
+        ? answerText.trim().length > 0
+          ? layoutShenlunText(answerText, wordLimitCapacity).occupiedCellCount
+          : charCount
+        : layoutShenlunText(answerText, wordLimitCapacity).occupiedCellCount;
     const created = await ws.submitAttempt({
       mode: writeMode,
       inputMedium,
       answerText,
       charCount,
-      gridCells: charCount,
-      elapsedSec,
+      gridCells,
+      elapsedSec: elapsedSecRef.current,
       scaffoldJson: JSON.stringify(scaffold),
     });
     setSubmitting(false);
     if (created) {
       setSelectedAttemptId(created.id);
-      if (!inExamMode) {
+      if (inExamMode) {
+        setExamSavedFeedback(true);
+      } else {
         setStage("review");
       }
+    }
+  };
+
+  const handleFinishPaperExam = async () => {
+    setFinishingExam(true);
+    try {
+      let submittedNow = false;
+      if (answerText.trim().length > 0 && stage === "write") {
+        const charCount = countNonSpaceChars(answerText);
+        const gridCells = layoutShenlunText(
+          answerText,
+          wordLimitCapacity,
+        ).occupiedCellCount;
+        const created = await ws.submitAttempt({
+          mode: writeMode,
+          inputMedium,
+          answerText,
+          charCount,
+          gridCells,
+          elapsedSec: elapsedSecRef.current,
+          scaffoldJson: JSON.stringify(scaffold),
+        });
+        if (created) {
+          setSelectedAttemptId(created.id);
+          submittedNow = true;
+        }
+      }
+      await ws.finishPaperSession("complete");
+      if (submittedNow || ws.attempts.length > 0) {
+        setStage("review");
+      }
+    } finally {
+      setFinishingExam(false);
     }
   };
 
@@ -252,17 +357,10 @@ export function SplitWorkspace({
     setAnswerText(
       mode === "revision" && selectedAttempt ? selectedAttempt.answerText : "",
     );
-    setElapsedSec(0);
+    elapsedSecRef.current = 0;
+    setTimerResetToken((prev) => prev + 1);
     setStage("write");
   };
-
-  const examRemainingSec = ws.activePaperSession
-    ? Math.max(
-        0,
-        ws.activePaperSession.durationLimitSec -
-          Math.floor((nowMs - ws.activePaperSession.startedAt) / 1000),
-      )
-    : null;
 
   const allowReveal = stage === "review" && !inExamMode && selectedAttempt !== null;
 
@@ -293,33 +391,25 @@ export function SplitWorkspace({
         </div>
 
         <div className="flex flex-wrap items-center gap-2 text-2xs">
-          {/* 计时器 */}
-          <span
-            className={cn(
-              "inline-flex items-center gap-1 rounded-control border px-2 py-1 num",
-              inExamMode
-                ? "border-mark/50 bg-mark/15 font-medium text-mark"
-                : "border-line bg-surface-2 text-muted",
-            )}
-          >
-            <Clock3 className="size-3" />
-            {inExamMode && examRemainingSec !== null
-              ? `考场剩余 ${formatClock(examRemainingSec)}`
-              : formatClock(elapsedSec)}
-          </span>
+          {/* 计时器（独立子组件隔离每秒状态） */}
+          <WorkspaceTimer
+            initialElapsedSec={ws.draft?.elapsedSec ?? 0}
+            running={stage === "write"}
+            resetToken={timerResetToken}
+            inExamMode={inExamMode}
+            activePaperSession={ws.activePaperSession}
+            elapsedSecRef={elapsedSecRef}
+          />
 
-          {/* 整卷考场模式下的一键交卷 */}
+          {/* 整卷考场模式下的一键交卷（交卷前自动保存当前题未提交答卷） */}
           {inExamMode && (
             <button
               type="button"
-              onClick={() => {
-                void ws.finishPaperSession("complete").then(() => {
-                  if (ws.attempts.length > 0) setStage("review");
-                });
-              }}
-              className="rounded-control border border-accent/50 bg-accent/15 px-2.5 py-1 font-medium text-accent hover:bg-accent/20"
+              disabled={finishingExam}
+              onClick={() => void handleFinishPaperExam()}
+              className="rounded-control border border-accent/50 bg-accent/15 px-2.5 py-1 font-medium text-accent hover:bg-accent/20 disabled:opacity-50"
             >
-              交卷并解锁全部复盘
+              {finishingExam ? "交卷保存中…" : "交卷并解锁全部复盘"}
             </button>
           )}
 
@@ -494,6 +584,30 @@ export function SplitWorkspace({
             <p className="mb-3 rounded-control border border-negative/40 bg-negative/10 px-3 py-1.5 text-2xs text-negative">
               {ws.saveError}
             </p>
+          )}
+
+          {inExamMode && examSavedFeedback && (
+            <div className="mb-3 flex flex-wrap items-center justify-between gap-2 rounded-control border border-positive/35 bg-positive-soft px-3 py-2 text-xs text-positive">
+              <span>已保存本题答卷（模考锁定期间暂不揭示参考解析）</span>
+              {question.neighbors.nextQuestionId ? (
+                <Link
+                  href={`/shenlun/q/${question.paperId}/${question.neighbors.nextQuestionId}`}
+                  className="inline-flex items-center gap-1 rounded-control bg-accent px-2.5 py-1 text-2xs font-medium text-accent-ink hover:bg-accent-strong"
+                >
+                  前往下一题
+                  <ChevronRight className="size-3.5" aria-hidden />
+                </Link>
+              ) : (
+                <button
+                  type="button"
+                  disabled={finishingExam}
+                  onClick={() => void handleFinishPaperExam()}
+                  className="inline-flex items-center gap-1 rounded-control bg-accent px-2.5 py-1 text-2xs font-medium text-accent-ink hover:bg-accent-strong"
+                >
+                  已完成最后一题，立即交卷
+                </button>
+              )}
+            </div>
           )}
 
           {stage === "write" ? (

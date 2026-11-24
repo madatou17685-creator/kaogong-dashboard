@@ -258,7 +258,7 @@ async function ModuleDetailContent({
                 <Link
                   href={clearBranchHref}
                   prefetch={false}
-                  className="tap-control rounded-md px-1.5 py-0.5 text-muted transition-colors hover:text-ink"
+                  className="tap-control rounded-control px-1.5 py-0.5 text-muted transition-colors hover:text-ink"
                 >
                   清除筛选
                 </Link>

@@ -51,7 +51,7 @@ function DrillError({
           showBuild ? (
             <div className="space-y-2">
               <p className="text-2xs text-muted">构建命令</p>
-              <code className="block break-all rounded-md bg-surface-2 px-3 py-2 font-mono text-2xs leading-5 text-muted">
+              <code className="block break-all rounded-control bg-surface-2 px-3 py-2 font-mono text-2xs leading-5 text-muted">
                 {SUANSUAN_BUILD_COMMAND}
               </code>
             </div>

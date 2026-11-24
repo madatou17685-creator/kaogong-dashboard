@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { ChevronDown } from "lucide-react";
 import type { ProjectionResult } from "@kg/db";
+import { resolveExamPresetByName } from "@kg/db/exam-presets";
 import { ScoreComposition } from "@/components/score-composition";
 import { TodayActionPanel } from "@/components/today-action";
 import { Badge } from "@/components/ui/badge";
@@ -33,6 +34,8 @@ export function ScoreBoard({
   totalQuestions,
   projection,
   todayAction,
+  secondaryActions = [],
+  daysLeft = null,
 }: {
   forecast: number | null;
   forecastTitle: string;
@@ -45,9 +48,18 @@ export function ScoreBoard({
   totalQuestions: number | null;
   projection: ProjectionResult | null;
   todayAction: TodayAction | null;
+  secondaryActions?: readonly TodayAction[];
+  daysLeft?: number | null;
 }) {
   const [compositionOpen, setCompositionOpen] = useState(false);
+  const [scoringMode, setScoringMode] = useState<"equal" | "weighted">("equal");
   const scoreColumn = todayAction ? "lg:col-span-4" : "lg:col-span-6";
+  const preset = resolveExamPresetByName(blueprintName);
+  const displayProjectionScore =
+    scoringMode === "weighted" && projection
+      ? projection.estimatedWeightedScore
+      : projectionScore;
+  const projectionLabel = blueprintName ? `${preset.shortLabel} 折算分` : "蓝图折算分";
 
   return (
     <div className="space-y-4">
@@ -104,23 +116,65 @@ export function ScoreBoard({
           )}
         >
           <div className="flex flex-wrap items-center justify-between gap-2">
-            <p className="text-xs font-medium text-muted">江苏 A 折算分</p>
-            <Badge tone="accent">{formatInt(totalQuestions)} 题加权</Badge>
+            <p className="text-xs font-medium text-muted">{projectionLabel}</p>
+            <div className="flex items-center gap-1.5">
+              {projection ? (
+                <div
+                  role="group"
+                  aria-label="折算分口径切换"
+                  className="inline-flex rounded-control border border-line bg-surface-2/70 p-0.5 text-2xs"
+                >
+                  <button
+                    type="button"
+                    onClick={() => setScoringMode("equal")}
+                    aria-pressed={scoringMode === "equal"}
+                    className={cn(
+                      "rounded-[4px] px-1.5 py-0.5 transition-colors",
+                      scoringMode === "equal"
+                        ? "bg-surface font-medium text-ink"
+                        : "text-muted hover:text-ink",
+                    )}
+                  >
+                    等权
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setScoringMode("weighted")}
+                    aria-pressed={scoringMode === "weighted"}
+                    className={cn(
+                      "rounded-[4px] px-1.5 py-0.5 transition-colors",
+                      scoringMode === "weighted"
+                        ? "bg-surface font-medium text-ink"
+                        : "text-muted hover:text-ink",
+                    )}
+                  >
+                    估算加权
+                  </button>
+                </div>
+              ) : null}
+              <Badge tone="accent">{formatInt(totalQuestions)} 题</Badge>
+            </div>
           </div>
 
           <p
             className="mt-5 font-display text-5xl font-normal leading-none tracking-tight num text-ink xl:text-[3.5rem]"
-            title={projectionTitle}
+            title={
+              scoringMode === "weighted" && projection
+                ? projection.estimatedWeightNote
+                : projectionTitle
+            }
           >
-            {formatScore(projectionScore, 2)}
+            {formatScore(displayProjectionScore, 2)}
           </p>
           <p className="mt-3 text-xs text-muted">
             {blueprintName ?? "蓝图缺失"}
             <span className="mx-1.5 text-subtle">·</span>
-            {totalQuestions ?? "—"} 题自算
+            {totalQuestions ?? "—"} 题{scoringMode === "weighted" ? "估算加权" : "自算"}
           </p>
           <p className="mt-1 text-2xs leading-5 text-subtle">
-            各模块 n 不同，不合计为总分样本
+            {scoringMode === "weighted" && projection
+              ? projection.estimatedWeightNote
+              : "各模块 n 不同，不合计为总分样本"}
           </p>
 
           {projection ? (
@@ -157,7 +211,11 @@ export function ScoreBoard({
 
         {todayAction ? (
           <div className="hidden lg:flex lg:col-span-4">
-            <TodayActionPanel action={todayAction} />
+            <TodayActionPanel
+              action={todayAction}
+              secondaryActions={secondaryActions}
+              daysLeft={daysLeft}
+            />
           </div>
         ) : null}
       </div>

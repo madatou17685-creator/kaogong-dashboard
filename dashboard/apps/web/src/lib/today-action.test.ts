@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { pickTodayAction } from "./today-action.ts";
+import { pickTodayAction, pickTodayActions } from "./today-action.ts";
 
 const TOP = {
   name: "和差倍比",
@@ -58,4 +58,36 @@ test("today action: Top1 与未完成场次都为空 → 不渲染", () => {
   });
 
   assert.equal(action, null);
+});
+
+test("today action: 带 module/keypointId 时直达模块抽屉链接", () => {
+  const action = pickTodayAction({
+    topRoi: [{ ...TOP, module: "资料分析", keypointId: 901 }],
+    latestIncomplete: null,
+  });
+
+  assert.equal(
+    action?.href,
+    "/modules/%E8%B5%84%E6%96%99%E5%88%86%E6%9E%90?kp=901",
+  );
+});
+
+test("today action: 冲刺期且有到期复习 ≥5 题时优先推复习清零，并输出多信号建议", () => {
+  const input = {
+    topRoi: [{ ...TOP, module: "数量关系", keypointId: 42 }],
+    latestIncomplete: INCOMPLETE,
+    daysLeft: 12,
+    dueReviewCount: 7,
+    pendingShenlunDiagnosis: 2,
+    dataAnalysisPaceRatio: 1.25,
+  };
+  const primary = pickTodayAction(input);
+  assert.equal(primary?.kind, "due-reviews");
+
+  const list = pickTodayActions(input);
+  assert.equal(list.length, 3);
+  assert.deepEqual(
+    list.map((item) => item.kind),
+    ["due-reviews", "keypoint", "shenlun-diagnosis"],
+  );
 });

@@ -41,7 +41,7 @@ function isExamType(sheetType: number | null): boolean {
 function StatusBadge({ session }: { session: SessionDetailRow }) {
   if (session.status !== 1) {
     return (
-      <span className="inline-flex rounded-md border border-line bg-surface-2 px-1.5 py-0.5 text-xs text-subtle">
+      <span className="inline-flex rounded-control border border-line bg-surface-2 px-1.5 py-0.5 text-xs text-subtle">
         未完成
       </span>
     );
@@ -50,14 +50,14 @@ function StatusBadge({ session }: { session: SessionDetailRow }) {
   if (isExamType(session.sheetType)) {
     return session.isValid ? (
       <span
-        className="inline-flex rounded-md border border-positive/30 bg-positive/10 px-1.5 py-0.5 text-xs text-positive"
+        className="inline-flex rounded-control border border-positive/30 bg-positive/10 px-1.5 py-0.5 text-xs text-positive"
         title="完成度≥90%"
       >
         已完成 · 有效
       </span>
     ) : (
       <span
-        className="inline-flex rounded-md border border-warning/30 bg-warning/10 px-1.5 py-0.5 text-xs text-warning"
+        className="inline-flex rounded-control border border-warning/30 bg-warning/10 px-1.5 py-0.5 text-xs text-warning"
         title="完成度<90%，只作参考"
       >
         已完成 · 部分
@@ -66,7 +66,7 @@ function StatusBadge({ session }: { session: SessionDetailRow }) {
   }
 
   return (
-    <span className="inline-flex rounded-md border border-positive/30 bg-positive/10 px-1.5 py-0.5 text-xs text-positive">
+    <span className="inline-flex rounded-control border border-positive/30 bg-positive/10 px-1.5 py-0.5 text-xs text-positive">
       已完成
     </span>
   );

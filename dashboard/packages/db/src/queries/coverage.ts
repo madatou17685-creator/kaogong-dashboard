@@ -15,6 +15,7 @@
  */
 import type { DatabaseSync } from "node:sqlite";
 import { getLatestSnapshot } from "../repo/reports.ts";
+import { readCachedQuery } from "./read-cache.ts";
 
 /** 报告六模块的展示顺序（与任务书 §1.2 一致） */
 export const REPORT_MODULE_ORDER = [
@@ -201,59 +202,61 @@ function rootOf(row: StatRow, byId: Map<number, StatRow>): StatRow {
  * UI 可用 parentId 自行组树；本函数不做子节点求和。
  */
 export function getCoverageTree(db: DatabaseSync): CoverageNode[] {
-  const snapshot = getLatestSnapshot(db);
-  if (!snapshot) return [];
+  return readCachedQuery(db, "coverageTree", () => {
+    const snapshot = getLatestSnapshot(db);
+    if (!snapshot) return [];
 
-  const rows = db
-    .prepare(
-      `SELECT keypoint_id, parent_id, name, path, depth,
-              answer_count, correct_count, question_count,
-              correct_ratio, target_ratio
-         FROM keypoint_stats
-        WHERE snapshot_id = ?
-        ORDER BY depth, path`,
-    )
-    .all(snapshot.id) as unknown as StatRow[];
+    const rows = db
+      .prepare(
+        `SELECT keypoint_id, parent_id, name, path, depth,
+                answer_count, correct_count, question_count,
+                correct_ratio, target_ratio
+           FROM keypoint_stats
+          WHERE snapshot_id = ?
+          ORDER BY depth, path`,
+      )
+      .all(snapshot.id) as unknown as StatRow[];
 
-  const byId = new Map(rows.map((r) => [r.keypoint_id, r]));
-  const childrenCount = new Map<number, number>();
-  for (const row of rows) {
-    if (row.parent_id === null) continue;
-    childrenCount.set(row.parent_id, (childrenCount.get(row.parent_id) ?? 0) + 1);
-  }
+    const byId = new Map(rows.map((r) => [r.keypoint_id, r]));
+    const childrenCount = new Map<number, number>();
+    for (const row of rows) {
+      if (row.parent_id === null) continue;
+      childrenCount.set(row.parent_id, (childrenCount.get(row.parent_id) ?? 0) + 1);
+    }
 
-  return rows.map((row) => {
-    const n = numberOrZero(row.answer_count);
-    const correct = numberOrZero(row.correct_count);
-    const q = numberOrZero(row.question_count);
-    const priorInfo = buildPrior(row, byId);
-    const shrunk = shrinkAccuracy(correct, n, priorInfo.prior);
-    const target = buildTarget(row, byId);
-    const root = rootOf(row, byId);
-    const children = childrenCount.get(row.keypoint_id) ?? 0;
+    return rows.map((row) => {
+      const n = numberOrZero(row.answer_count);
+      const correct = numberOrZero(row.correct_count);
+      const q = numberOrZero(row.question_count);
+      const priorInfo = buildPrior(row, byId);
+      const shrunk = shrinkAccuracy(correct, n, priorInfo.prior);
+      const target = buildTarget(row, byId);
+      const root = rootOf(row, byId);
+      const children = childrenCount.get(row.keypoint_id) ?? 0;
 
-    return {
-      keypointId: row.keypoint_id,
-      parentId: row.parent_id,
-      name: row.name,
-      path: row.path,
-      depth: row.depth,
-      module: root.name,
-      n,
-      correct,
-      q,
-      coverage: coverageRatio(n, q),
-      rawAccuracy:
-        n > 0 && row.correct_ratio !== null ? row.correct_ratio / 100 : null,
-      shrunkAccuracy: shrunk,
-      prior: priorInfo.prior,
-      priorFrom: priorInfo.from,
-      priorN: priorInfo.n,
-      target,
-      gap: Math.max(0, target - shrunk),
-      isLeaf: children === 0,
-      childrenCount: children,
-    };
+      return {
+        keypointId: row.keypoint_id,
+        parentId: row.parent_id,
+        name: row.name,
+        path: row.path,
+        depth: row.depth,
+        module: root.name,
+        n,
+        correct,
+        q,
+        coverage: coverageRatio(n, q),
+        rawAccuracy:
+          n > 0 && row.correct_ratio !== null ? row.correct_ratio / 100 : null,
+        shrunkAccuracy: shrunk,
+        prior: priorInfo.prior,
+        priorFrom: priorInfo.from,
+        priorN: priorInfo.n,
+        target,
+        gap: Math.max(0, target - shrunk),
+        isLeaf: children === 0,
+        childrenCount: children,
+      };
+    });
   });
 }
 

@@ -107,7 +107,7 @@ export function AnalysisSupplements({
       {supplements.map((supplement, index) => (
         <div
           key={supplement.id ?? index}
-          className="rounded-lg border border-line bg-surface-2 px-3 py-2.5"
+          className="rounded-card border border-line bg-surface-2 px-3 py-2.5"
         >
           <SupplementBody supplement={supplement} tutorialKey={tutorialKey} />
         </div>

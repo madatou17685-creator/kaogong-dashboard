@@ -314,7 +314,7 @@ export function TutorialSearch({
         ref={triggerRef}
         type="button"
         onClick={() => setOpen(true)}
-        className="inline-flex size-11 items-center justify-center gap-1 rounded-lg border border-line text-xs text-muted hover:bg-surface-2 hover:text-ink xl:size-auto xl:px-2 xl:py-1"
+        className="inline-flex size-11 items-center justify-center gap-1 rounded-control border border-line text-xs text-muted hover:bg-surface-2 hover:text-ink xl:size-auto xl:px-2 xl:py-1"
         aria-label="搜索教程"
         title="搜索教程（⌘K）"
       >
@@ -348,7 +348,7 @@ export function TutorialSearch({
                     onChange={(event) => setQuery(event.target.value)}
                     placeholder={
                       scope === "all" || !tutorialKey
-                        ? "搜索 6 个行测教程，例如「比重」"
+                        ? "搜索 7 个行测教程，例如「比重」"
                         : "搜索标题与正文，例如「比重」"
                     }
                     aria-label="搜索关键词"
@@ -358,7 +358,7 @@ export function TutorialSearch({
                     type="button"
                     onClick={() => setOpen(false)}
                     aria-label="关闭搜索"
-                    className="inline-flex size-7 items-center justify-center rounded-md text-muted hover:bg-surface-2 hover:text-ink"
+                    className="inline-flex size-7 items-center justify-center rounded-control text-muted hover:bg-surface-2 hover:text-ink"
                   >
                     <X className="size-4" aria-hidden />
                   </button>
@@ -374,7 +374,7 @@ export function TutorialSearch({
                       onClick={() => setScope(option.id)}
                       aria-pressed={scope === option.id}
                       className={cn(
-                        "rounded-md border px-2 py-1 text-2xs",
+                        "rounded-control border px-2 py-1 text-2xs",
                         scope === option.id
                           ? "border-accent/40 bg-accent/10 text-accent"
                           : "border-line text-muted hover:bg-surface-2 hover:text-ink",
@@ -395,7 +395,7 @@ export function TutorialSearch({
                       onClick={() => setFilter(option.id)}
                       aria-pressed={filter === option.id}
                       className={cn(
-                        "rounded-md border px-2 py-1 text-2xs",
+                        "rounded-control border px-2 py-1 text-2xs",
                         filter === option.id
                           ? "border-accent/40 bg-accent/10 text-accent"
                           : "border-line text-muted hover:bg-surface-2 hover:text-ink",
@@ -417,7 +417,7 @@ export function TutorialSearch({
                             key={item}
                             type="button"
                             onClick={() => setQuery(item)}
-                            className="flex w-full items-center gap-2 rounded-lg px-2 py-1.5 text-left text-sm text-muted hover:bg-surface-2 hover:text-ink"
+                            className="flex w-full items-center gap-2 rounded-control px-2 py-1.5 text-left text-sm text-muted hover:bg-surface-2 hover:text-ink"
                           >
                             <Clock className="size-3.5 text-subtle" aria-hidden />
                             {item}
@@ -472,13 +472,16 @@ export function TutorialSearch({
                                 {page.hits.map((hit) => (
                                   <li key={`${hit.pageId}-${hit.blockId}-${hit.match}`}>
                                     <Link
-                                      href={`${hit.basePath}/${hit.pageId}#tutorial-block-${hit.blockId}`}
+                                      href={
+                                        hit.href ??
+                                        `${hit.basePath}/${hit.pageId}#ir-block-${hit.blockId}`
+                                      }
                                       prefetch={false}
                                       onClick={() => {
                                         remember(query.trim());
                                         setOpen(false);
                                       }}
-                                      className="block rounded-lg px-2 py-2 hover:bg-surface-2"
+                                      className="block rounded-control px-2 py-2 hover:bg-surface-2"
                                     >
                                       <p className="flex flex-wrap items-center gap-2 text-2xs text-subtle">
                                         <span className="rounded border border-line bg-surface-2 px-1 py-0.5">
@@ -507,7 +510,7 @@ export function TutorialSearch({
                 <div className="flex items-center justify-between border-t border-line px-3 py-1.5 text-2xs text-subtle">
                   <span>
                     {scope === "all"
-                      ? "6 个行测教程 · 标题 > 正文 > 解析 > 原稿 · 最多 30 条"
+                      ? "7 个行测教程 · 标题 > 正文 > 解析 > 原稿 · 最多 30 条"
                       : "当前教程 · 最多 20 条"}
                   </span>
                   <span>Esc 关闭</span>

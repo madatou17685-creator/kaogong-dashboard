@@ -54,10 +54,21 @@ export function MonthlyBarChart({
   height = 220,
   ariaLabel,
 }: MonthlyBarChartProps) {
-  // 全期 50 个月，逐月标会糊成一片：只标 1 月（带年份）与 7 月。
-  const ticks = data
-    .map((d) => d.month)
-    .filter((m) => m.endsWith("-01") || m.endsWith("-07"));
+  // 短期区间（≤12个月）展示全部月份；全期跨度较长时按 1 月/7 月抽稀，若无命中则等步长采样。
+  const months = data.map((d) => d.month);
+  const filteredTicks =
+    months.length <= 12
+      ? months
+      : months.filter((m) => m.endsWith("-01") || m.endsWith("-07"));
+  const ticks =
+    filteredTicks.length > 0
+      ? filteredTicks
+      : months.filter(
+          (_, idx) =>
+            idx === 0 ||
+            idx === months.length - 1 ||
+            idx % Math.max(1, Math.ceil(months.length / 6)) === 0,
+        );
 
   return (
     <div
