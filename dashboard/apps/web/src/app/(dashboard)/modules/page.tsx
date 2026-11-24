@@ -39,11 +39,11 @@ function Header() {
 
 function ScopeBar() {
   return (
-    <div className="flex items-start gap-2 border-l border-accent/40 pl-3 text-xs leading-5 text-muted">
+    <div className="flex items-start gap-2 rounded-control border border-line bg-surface-2/50 px-3.5 py-2.5 text-xs leading-5 text-muted">
       <Info className="mt-0.5 size-3.5 shrink-0 text-accent" aria-hidden />
       <p>
         <span className="font-medium text-ink">口径</span>
-        <span className="mx-2 text-subtle">|</span>
+        <span className="mx-2 text-subtle">·</span>
         模块/考点掌握度用报告口径（已答为分母）；覆盖率分母是题库量；
         优先级指数只用于排序，不是提分预测。
       </p>
@@ -89,7 +89,7 @@ async function ModulesContent({
   };
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-8">
       <Header />
       <ScopeBar />
 
@@ -242,7 +242,7 @@ async function ModulesContent({
 
 function ModulesSkeleton() {
   return (
-    <div className="space-y-6">
+    <div className="space-y-8">
       <Skeleton className="h-12" />
       <Skeleton className="h-10" />
       <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">

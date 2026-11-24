@@ -31,7 +31,9 @@ export function PageHeader({
               {eyebrow}
             </nav>
           ) : null}
-          <h1 className="mt-2 font-display text-display text-ink">{title}</h1>
+          <h1 className="mt-1.5 font-display text-display font-normal text-ink">
+            {title}
+          </h1>
           {description ? (
             <p className="mt-2 text-sm leading-6 text-muted">{description}</p>
           ) : null}

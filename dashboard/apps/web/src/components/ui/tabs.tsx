@@ -15,7 +15,7 @@ export function Tabs({
     <nav
       aria-label={label}
       className={cn(
-        "inline-flex items-center gap-0.5 rounded-control border border-line bg-surface p-1",
+        "inline-flex items-center gap-1 rounded-control border border-line bg-surface-2/75 p-1",
         className,
       )}
     >
@@ -41,10 +41,10 @@ export function TabLink({
       prefetch={false}
       aria-current={active ? "page" : undefined}
       className={cn(
-        "tap-control inline-flex h-8 items-center rounded-[2px] px-3 text-xs transition-colors duration-150",
+        "tap-control inline-flex h-7 items-center rounded-[6px] px-3 text-xs transition-colors duration-150",
         active
-          ? "bg-mark text-mark-ink"
-          : "text-muted hover:bg-surface-2 hover:text-ink",
+          ? "border border-line bg-surface font-medium text-ink"
+          : "border border-transparent text-muted hover:text-ink",
         className,
       )}
     >

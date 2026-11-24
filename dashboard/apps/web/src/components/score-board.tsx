@@ -59,20 +59,17 @@ export function ScoreBoard({
           data-score-card="report"
           aria-label="报告口径分数"
           className={cn(
-            "flex h-full flex-col rounded-card border border-line bg-surface p-5",
+            "flex h-full flex-col rounded-card border border-line bg-surface p-6",
             scoreColumn,
           )}
         >
-          <div className="flex flex-wrap items-start justify-between gap-2">
-            <div className="min-w-0">
-              <p className="catalog-no">RPT-01 / 报告口径</p>
-              <p className="mt-3 text-xs text-muted">预测分</p>
-            </div>
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <p className="text-xs font-medium text-muted">预测分</p>
             <Badge tone="neutral">报告原值</Badge>
           </div>
 
           <p
-            className="mt-6 font-display text-5xl leading-none tracking-tight num text-ink xl:text-6xl"
+            className="mt-5 font-display text-5xl font-normal leading-none tracking-tight num text-ink xl:text-[3.5rem]"
             title={
               forecast === null
                 ? forecastTitle
@@ -93,7 +90,7 @@ export function ScoreBoard({
             <span className="mx-1">·</span>
             快照 {formatDate(capturedAt)}
           </p>
-          <p className="mt-auto border-t border-line pt-3 text-2xs leading-4 text-subtle">
+          <p className="mt-auto border-t border-line pt-3.5 text-2xs leading-4 text-subtle">
             来源：粉笔报告快照；数值按报告原值保留 2 位。
           </p>
         </section>
@@ -102,20 +99,17 @@ export function ScoreBoard({
           data-score-card="projection"
           aria-label="折算口径分数"
           className={cn(
-            "flex h-full flex-col rounded-card border border-line bg-surface p-5",
+            "flex h-full flex-col rounded-card border border-line bg-surface p-6",
             scoreColumn,
           )}
         >
-          <div className="flex flex-wrap items-start justify-between gap-2">
-            <div className="min-w-0">
-              <p className="catalog-no">PRJ-02 / 折算口径</p>
-              <p className="mt-3 text-xs text-muted">江苏 A 折算分</p>
-            </div>
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <p className="text-xs font-medium text-muted">江苏 A 折算分</p>
             <Badge tone="accent">{formatInt(totalQuestions)} 题加权</Badge>
           </div>
 
           <p
-            className="mt-6 font-display text-5xl leading-none tracking-tight num text-ink xl:text-6xl"
+            className="mt-5 font-display text-5xl font-normal leading-none tracking-tight num text-ink xl:text-[3.5rem]"
             title={projectionTitle}
           >
             {formatScore(projectionScore, 2)}
@@ -136,7 +130,7 @@ export function ScoreBoard({
               aria-expanded={compositionOpen}
               aria-controls="score-composition"
               onClick={() => setCompositionOpen((value) => !value)}
-              className="tap-control mt-auto flex min-h-11 w-full items-center justify-between gap-3 border-t border-line pt-3 text-left text-xs text-accent transition-colors hover:text-accent-strong focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+              className="tap-control mt-auto flex min-h-10 w-full items-center justify-between gap-3 border-t border-line pt-3.5 text-left text-xs font-medium text-accent transition-colors hover:text-accent-strong focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
             >
               <span>
                 {compositionOpen ? "收起构成" : "查看构成"} ·{" "}

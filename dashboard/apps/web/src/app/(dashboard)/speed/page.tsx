@@ -157,24 +157,22 @@ async function SpeedContent({
   );
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-8">
       {header}
 
-      <div className="flex items-start gap-2 border-l border-accent/40 pl-3 text-xs leading-5 text-muted">
+      <div className="flex items-start gap-2 rounded-control border border-line bg-surface-2/50 px-3.5 py-2.5 text-xs leading-5 text-muted">
         <Info className="mt-0.5 size-3.5 shrink-0 text-accent" aria-hidden />
         <p>
           <span className="font-medium text-ink">口径</span>
-          <span className="mx-2 text-subtle">|</span>
+          <span className="mx-2 text-subtle">·</span>
           last60 = 最近 60 套练习；all = 全部练习。当前窗口{" "}
           <span className="num">{formatInt(summary.sessionCount)}</span> 套。
-          真题/模考永不计入速度统计。
-          <span className="mx-2 text-subtle">|</span>
-          仅智能练习有逐题耗时；真题/模考 time 恒为 0，已排除；耗时是客户端计时，可能包含中途离开。
+          真题/模考永不计入速度统计（仅智能练习有逐题耗时，客户端计时可能包含中途离开）。
         </p>
       </div>
 
       {data.fallback ? (
-        <div className="flex items-start gap-2 border-l border-warning/50 pl-3 text-xs leading-5 text-warning">
+        <div className="flex items-start gap-2 rounded-control border border-warning/25 bg-warning-soft px-3.5 py-2.5 text-xs leading-5 text-warning">
           <AlertTriangle className="mt-0.5 size-3.5 shrink-0" aria-hidden />
           <span>window 参数无效，已回退到 last60。</span>
         </div>
@@ -356,7 +354,7 @@ async function SpeedContent({
               <caption className="sr-only">
                 单题耗时最长的 10 道题
               </caption>
-              <thead className="bg-surface-2">
+              <thead className="bg-surface-2/60">
                 <tr>
                   {[
                     { label: "耗时", align: "text-right" },
@@ -368,7 +366,7 @@ async function SpeedContent({
                       key={column.label}
                       scope="col"
                       className={cn(
-                        "whitespace-nowrap border-b border-line px-3 py-2.5 text-xs font-medium tracking-wide text-subtle",
+                        "whitespace-nowrap border-b border-line px-4 py-2.5 text-xs font-medium tracking-wide text-muted",
                         column.align,
                       )}
                     >
@@ -381,17 +379,17 @@ async function SpeedContent({
                 {data.slowest.map((row) => (
                   <tr
                     key={`${row.sessionId}-${row.questionId}`}
-                    className="border-b border-line/70 transition-colors last:border-0 hover:bg-surface-2/50"
+                    className="border-b border-line transition-colors last:border-0 hover:bg-surface-2/40"
                   >
-                    <td className="whitespace-nowrap px-3 py-3 text-right font-mono num text-ink">
+                    <td className="whitespace-nowrap px-4 py-3 text-right font-mono num text-ink">
                       {slowestTime(row.timeSec)}
                     </td>
-                    <td className="whitespace-nowrap px-3 py-3">
+                    <td className="whitespace-nowrap px-4 py-3">
                       <Badge tone={row.correct === 1 ? "positive" : "negative"}>
                         {row.correct === 1 ? "正确" : "错误"}
                       </Badge>
                     </td>
-                    <td className="px-3 py-3">
+                    <td className="px-4 py-3">
                       <Link
                         href={`/sessions/${row.sessionId}`}
                         className="tap-control block max-w-[120px] truncate text-xs text-ink transition-colors hover:text-accent sm:max-w-[320px]"
@@ -403,7 +401,7 @@ async function SpeedContent({
                         {sheetTypeLabel(row.sheetType)}
                       </span>
                     </td>
-                    <td className="whitespace-nowrap px-3 py-3 text-right font-mono text-xs num text-muted">
+                    <td className="whitespace-nowrap px-4 py-3 text-right font-mono text-xs num text-muted">
                       {row.questionId}
                     </td>
                   </tr>

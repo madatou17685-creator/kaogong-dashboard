@@ -224,7 +224,7 @@ function KeypointDrawerPanel({
         aria-hidden
         onClick={() => ctx?.close()}
         className={cn(
-          "fixed inset-0 z-40 bg-black/60 transition-opacity duration-200",
+          "fixed inset-0 z-40 bg-ink/30 transition-opacity duration-200 dark:bg-black/60",
           isOpen
             ? "opacity-100"
             : "pointer-events-none opacity-0",
@@ -247,16 +247,16 @@ function KeypointDrawerPanel({
           isOpen ? "translate-x-0" : "translate-x-full",
         )}
       >
-        <header className="flex items-start justify-between gap-3 border-b border-line p-4">
+        <header className="flex items-start justify-between gap-3 border-b border-line px-6 py-5">
           <div className="min-w-0">
             <h2
               id="keypoint-drawer-title"
               aria-live="polite"
-              className="break-words text-base font-semibold text-ink"
+              className="break-words font-display text-xl font-medium tracking-tight text-ink"
             >
               {item?.name ?? "考点详情"}
             </h2>
-            <p className="mt-1 break-words text-xs leading-4 text-subtle">
+            <p className="mt-1 break-words text-xs leading-5 text-subtle">
               {item?.path ?? "数据未加载"}
             </p>
           </div>
@@ -265,13 +265,13 @@ function KeypointDrawerPanel({
             type="button"
             aria-label="关闭考点详情"
             onClick={() => ctx?.close()}
-            className="shrink-0 rounded-lg p-1.5 text-muted hover:bg-surface-2 hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+            className="shrink-0 rounded-control p-1.5 text-muted transition-colors hover:bg-surface-2 hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
           >
             <X className="size-4" aria-hidden />
           </button>
         </header>
 
-        <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain p-4">
+        <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-6 py-5">
           {item ? (
             <div className="space-y-6">
               <Stats item={item} />
@@ -367,7 +367,7 @@ function Stat({
   children: ReactNode;
 }) {
   return (
-    <div className="bg-surface-2 px-3 py-2.5">
+    <div className="bg-surface px-3.5 py-3">
       <dt className="text-2xs text-subtle">{label}</dt>
       <dd className="mt-0.5 text-sm font-medium">{children}</dd>
       {hint ? (
@@ -385,9 +385,9 @@ function DrawerSection({
   children: ReactNode;
 }) {
   return (
-    <section>
+    <section className="border-t border-line pt-5">
       <h3 className="text-xs font-medium text-muted">{title}</h3>
-      <div className="mt-2">{children}</div>
+      <div className="mt-2.5">{children}</div>
     </section>
   );
 }
@@ -398,12 +398,12 @@ function TrendSection({ trend }: { trend: readonly KeypointTrendPoint[] }) {
   return (
     <DrawerSection title="走势">
       {trend.length === 0 ? (
-        <p className="rounded-card border border-line bg-surface-2 px-3 py-4 text-xs leading-5 text-muted">
+        <p className="rounded-control border border-line bg-surface-2/50 px-3 py-4 text-xs leading-5 text-muted">
           暂无快照数据；完成一次报告快照同步后生成走势。
         </p>
       ) : trend.length === 1 && latest ? (
         <>
-          <div className="relative flex h-24 items-center justify-center rounded-card border border-line bg-surface-2">
+          <div className="relative flex h-24 items-center justify-center rounded-control border border-line bg-surface-2/50">
             <span
               className="size-2.5 rounded-full bg-accent"
               title={`${latest.date}：n=${latest.n}，正确率 ${formatPercent(
@@ -495,15 +495,13 @@ function ChildrenSection({ item }: { item: KeypointDrawerItem }) {
   return (
     <DrawerSection title="子考点">
       {item.children.length === 0 ? (
-        <p className="rounded-card border border-line bg-surface-2 px-3 py-3 text-xs text-muted">
-          该考点为叶子节点，无子考点。
-        </p>
+        <p className="text-xs text-muted">该考点为叶子节点，无子考点。</p>
       ) : (
-        <ul className="space-y-1.5">
+        <ul className="divide-y divide-line rounded-control border border-line">
           {item.children.map((child) => (
             <li
               key={child.keypointId}
-              className="rounded-card border border-line bg-surface-2 px-3 py-2 text-xs text-ink"
+              className="px-3 py-2 text-xs text-ink"
             >
               {child.name}
             </li>
@@ -524,9 +522,7 @@ function SiblingsSection({
   return (
     <DrawerSection title="同模块其他薄弱考点 Top3">
       {siblings.length === 0 ? (
-        <p className="rounded-card border border-line bg-surface-2 px-3 py-3 text-xs text-muted">
-          同模块暂无 n≥10 的其他考点。
-        </p>
+        <p className="text-xs text-muted">同模块暂无 n≥10 的其他考点。</p>
       ) : (
         <ul className="space-y-1.5">
           {siblings.map((sibling) => (
@@ -534,7 +530,7 @@ function SiblingsSection({
               <button
                 type="button"
                 onClick={() => onSwitch(sibling.keypointId)}
-                className="flex w-full items-center justify-between gap-3 rounded-card border border-line bg-surface-2 px-3 py-2 text-left text-xs hover:border-accent/40 hover:bg-surface focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+                className="flex w-full items-center justify-between gap-3 rounded-control border border-line bg-surface px-3 py-2 text-left text-xs transition-colors hover:border-accent/40 hover:bg-surface-2/60 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
               >
                 <span className="min-w-0 truncate text-ink">
                   {sibling.name}
@@ -563,12 +559,12 @@ function SiblingsSection({
 function WrongSection({ item }: { item: KeypointDrawerItem }) {
   return (
     <DrawerSection title="相关错题">
-      <div className="rounded-card border border-line bg-surface-2 px-3 py-3">
-        <p className="text-lg font-semibold num text-ink">
+      <div className="flex items-baseline justify-between gap-3">
+        <p className="text-lg font-medium num text-ink">
           {item.wrongCount}
           <span className="ml-1 text-xs font-normal text-muted">道</span>
         </p>
-        <p className="mt-1 text-xs leading-4 text-subtle">
+        <p className="text-xs leading-4 text-subtle">
           按 full_path 前缀匹配
           {item.wrongCount === 0 ? "；当前没有活跃错题。" : "。"}
         </p>
@@ -580,7 +576,7 @@ function WrongSection({ item }: { item: KeypointDrawerItem }) {
 function AdviceSection({ advice }: { advice: string }) {
   return (
     <DrawerSection title="建议动作">
-      <p className="rounded-card border border-accent/25 bg-accent/5 px-3 py-3 text-sm leading-6 text-ink">
+      <p className="rounded-control border border-accent/25 bg-accent-soft px-3.5 py-3 text-sm leading-6 text-ink">
         {advice || EMPTY}
       </p>
       <p className="mt-2 text-xs leading-4 text-subtle">

@@ -126,19 +126,20 @@ export function WorkbenchHome({ data }: { data: WorkbenchHomeData }) {
         aria-label="今日学习处方"
         className="grid gap-4 lg:grid-cols-12"
       >
-        <div className="relative flex flex-col justify-between rounded-card border border-mark/40 bg-today-surface p-5 text-today-ink lg:col-span-8">
-          <span
-            aria-hidden
-            className="absolute right-0 top-0 rounded-bl-[2px] bg-mark px-2.5 py-1 font-mono text-2xs tracking-[0.12em] text-mark-ink"
-          >
-            今日处方
-          </span>
-
+        <div className="relative flex flex-col justify-between rounded-card border border-accent/25 bg-today-surface p-6 text-today-ink lg:col-span-8">
           <div className="space-y-4">
+            <span
+              aria-hidden
+              className="inline-flex w-fit items-center gap-1.5 rounded-md border border-accent/25 bg-accent-soft px-2 py-0.5 text-2xs font-medium text-accent-strong dark:text-accent"
+            >
+              <span className="size-1.5 rounded-full bg-accent" />
+              今日处方
+            </span>
+
             {prescription.dueReviewCount > 0 ? (
-              <div className="flex flex-wrap items-center justify-between gap-3 rounded-control border border-mark/40 bg-surface-2/15 px-3.5 py-2.5">
-                <div className="flex items-center gap-2 text-sm">
-                  <Flame className="size-4 shrink-0 text-mark" aria-hidden />
+              <div className="flex flex-wrap items-center justify-between gap-3 rounded-control border border-accent/25 bg-surface px-3.5 py-2.5">
+                <div className="flex items-center gap-2 text-sm text-ink">
+                  <Flame className="size-4 shrink-0 text-accent" aria-hidden />
                   <span>
                     今日到期复习{" "}
                     <strong className="font-mono num">
@@ -149,7 +150,7 @@ export function WorkbenchHome({ data }: { data: WorkbenchHomeData }) {
                 </div>
                 <Link
                   href={prescription.dueReviewHref}
-                  className="inline-flex items-center gap-1 rounded-control bg-mark px-3 py-1 text-xs font-medium text-mark-ink transition-opacity hover:opacity-90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-mark"
+                  className="inline-flex items-center gap-1 rounded-control bg-accent px-3 py-1.5 text-xs font-medium text-accent-ink transition-colors hover:bg-accent-strong focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
                 >
                   立即复习清零
                   <ArrowRight className="size-3.5" aria-hidden />
@@ -159,11 +160,11 @@ export function WorkbenchHome({ data }: { data: WorkbenchHomeData }) {
 
             {prescription.primaryWeak ? (
               <div>
-                <p className="font-mono text-2xs uppercase tracking-wider text-today-muted">
+                <p className="text-2xs font-medium tracking-wide text-today-muted">
                   粉笔报告头号提分目标 · {prescription.primaryWeak.courseTitle}
                 </p>
                 <div className="mt-1.5 flex flex-wrap items-baseline justify-between gap-3">
-                  <h2 className="font-display text-2xl leading-tight text-today-ink">
+                  <h2 className="font-display text-2xl font-normal leading-tight text-today-ink">
                     先补「{prescription.primaryWeak.title}」
                   </h2>
                   <span className="font-mono text-xs num text-today-muted">
@@ -179,7 +180,7 @@ export function WorkbenchHome({ data }: { data: WorkbenchHomeData }) {
                 <div className="mt-4 flex flex-wrap items-center gap-2.5">
                   <Link
                     href={prescription.primaryWeak.href}
-                    className="inline-flex items-center gap-2 rounded-control bg-mark px-4 py-2 text-xs font-medium text-mark-ink transition-opacity hover:opacity-90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-mark"
+                    className="inline-flex items-center gap-2 rounded-control bg-accent px-4 py-2 text-xs font-medium text-accent-ink transition-colors hover:bg-accent-strong focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
                   >
                     进入对症课节（学方法 → 盲测）
                     <ArrowRight className="size-3.5" aria-hidden />
@@ -188,10 +189,10 @@ export function WorkbenchHome({ data }: { data: WorkbenchHomeData }) {
                     <Link
                       key={`${item.courseKey}/${item.lessonId}`}
                       href={item.href}
-                      className="inline-flex items-center gap-1.5 rounded-control border border-today-muted/30 px-2.5 py-1.5 text-xs text-today-ink transition-colors hover:border-today-ink/60 hover:bg-surface-2/15 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-mark"
+                      className="inline-flex items-center gap-1.5 rounded-control border border-line bg-surface px-2.5 py-1.5 text-xs text-ink transition-colors hover:border-line-strong hover:bg-surface-2 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
                     >
                       <span className="truncate">{item.title}</span>
-                      <span className="font-mono text-2xs num text-today-muted">
+                      <span className="font-mono text-2xs num text-muted">
                         -{item.gapPt.toFixed(1)}pt
                       </span>
                     </Link>
@@ -200,7 +201,7 @@ export function WorkbenchHome({ data }: { data: WorkbenchHomeData }) {
               </div>
             ) : (
               <div>
-                <h2 className="font-display text-xl text-today-ink">
+                <h2 className="font-display text-xl font-normal text-today-ink">
                   保持规律节奏，逐节推进盲测过关
                 </h2>
                 <p className="mt-1.5 text-xs text-today-muted">
@@ -212,7 +213,7 @@ export function WorkbenchHome({ data }: { data: WorkbenchHomeData }) {
         </div>
 
         {/* 右侧：续学卡片 + 学习库总览 */}
-        <div className="flex flex-col justify-between rounded-card border border-line bg-surface p-5 lg:col-span-4">
+        <div className="flex flex-col justify-between rounded-card border border-line bg-surface p-6 lg:col-span-4">
           {continueTarget !== null && continueTarget.lastVisitedAt !== null ? (
             <div>
               <p className="flex items-center gap-1.5 text-2xs text-subtle">

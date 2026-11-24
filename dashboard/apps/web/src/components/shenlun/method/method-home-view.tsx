@@ -237,7 +237,7 @@ export function ShenlunMethodHomeView({
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             placeholder="搜索方法：短评、一段话、AB/ABC、倡议书..."
-            className="h-9 w-full rounded-control border border-line bg-surface pl-8 pr-3 text-xs text-ink placeholder:text-subtle focus:border-accent focus:outline-none"
+            className="h-9 w-full rounded-control border border-line bg-surface pl-8 pr-3 text-xs text-ink placeholder:text-subtle focus:border-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
           />
         </div>
       </div>
@@ -340,12 +340,12 @@ export function ShenlunMethodHomeView({
                               {lesson.code}
                             </span>
                             {pBadge && (
-                              <span className="rounded-[2px] border border-mark/40 bg-mark/10 px-1.5 py-0.5 text-[10px] font-medium text-mark">
+                              <span className="rounded-md border border-mark/30 bg-mark-soft px-1.5 py-0.5 text-2xs font-medium text-mark">
                                 {pBadge}
                               </span>
                             )}
                             {matchedErrorCause && (
-                              <span className="rounded-[2px] border border-negative/40 bg-negative/10 px-1.5 py-0.5 text-[10px] font-medium text-negative">
+                              <span className="rounded-md border border-negative/30 bg-negative-soft px-1.5 py-0.5 text-2xs font-medium text-negative">
                                 补「
                                 {
                                   SHENLUN_ERROR_CAUSE_META[matchedErrorCause]

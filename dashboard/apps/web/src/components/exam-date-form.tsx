@@ -30,7 +30,7 @@ export function ExamDateForm({ examDate }: ExamDateFormProps) {
             defaultValue={examDate ?? ""}
             aria-invalid={fieldError !== undefined}
             className={cn(
-              "w-full rounded-lg border bg-surface-2 px-3 py-2 text-sm num text-ink focus:border-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent",
+              "w-full rounded-control border bg-canvas/50 px-3 py-2 text-sm num text-ink focus:border-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent",
               fieldError ? "border-negative" : "border-line",
             )}
           />
@@ -38,7 +38,7 @@ export function ExamDateForm({ examDate }: ExamDateFormProps) {
         <button
           type="submit"
           disabled={pending}
-          className="inline-flex items-center gap-1.5 rounded-lg border border-line px-3 py-2 text-xs text-muted transition-colors hover:text-ink disabled:cursor-not-allowed disabled:opacity-60"
+          className="inline-flex h-[38px] items-center gap-1.5 rounded-control border border-line bg-surface px-3 text-xs text-muted transition-colors hover:border-line-strong hover:bg-surface-2 hover:text-ink disabled:cursor-not-allowed disabled:opacity-60"
         >
           <CalendarDays className="size-3.5" aria-hidden />
           {pending ? "保存中…" : "保存考期"}

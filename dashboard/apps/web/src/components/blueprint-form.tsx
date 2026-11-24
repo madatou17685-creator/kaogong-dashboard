@@ -98,7 +98,7 @@ export function BlueprintForm({ rows, totalQuestions }: BlueprintFormProps) {
         <button
           type="submit"
           disabled={pending}
-          className="inline-flex items-center gap-1.5 rounded-lg bg-accent px-3 py-1.5 text-xs font-medium text-canvas transition-opacity hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-60"
+          className="inline-flex h-8 items-center gap-1.5 rounded-control bg-accent px-3.5 text-xs font-medium text-accent-ink transition-colors hover:bg-accent-strong disabled:cursor-not-allowed disabled:opacity-60"
         >
           <Save className="size-3.5" aria-hidden />
           {pending ? "保存中…" : "保存蓝图"}
@@ -108,7 +108,7 @@ export function BlueprintForm({ rows, totalQuestions }: BlueprintFormProps) {
       {state.status === "success" ? (
         <p
           role="status"
-          className="flex items-start gap-2 rounded-lg border border-positive/30 bg-positive/5 px-3 py-2 text-xs leading-5 text-positive"
+          className="flex items-start gap-2 rounded-control border border-positive/25 bg-positive-soft px-3 py-2 text-xs leading-5 text-positive"
         >
           <CheckCircle2 className="mt-0.5 size-3.5 shrink-0" aria-hidden />
           {state.message}
@@ -118,7 +118,7 @@ export function BlueprintForm({ rows, totalQuestions }: BlueprintFormProps) {
       {state.status === "error" ? (
         <div
           role="alert"
-          className="rounded-lg border border-negative/30 bg-negative/5 px-3 py-2 text-xs leading-5 text-negative"
+          className="rounded-control border border-negative/25 bg-negative-soft px-3 py-2 text-xs leading-5 text-negative"
         >
           {state.message ?? "保存失败，未写入"}
         </div>
@@ -184,7 +184,7 @@ export function BlueprintForm({ rows, totalQuestions }: BlueprintFormProps) {
                       aria-label={`${row.module} 题量`}
                       aria-invalid={qError !== null}
                       className={cn(
-                        "w-full rounded-md border bg-surface-2 px-2 py-1 text-right num text-ink focus:border-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent",
+                        "w-full rounded-control border bg-canvas/50 px-2.5 py-1 text-right num text-ink focus:border-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent",
                         qError ? "border-negative" : "border-line",
                       )}
                     />
@@ -209,7 +209,7 @@ export function BlueprintForm({ rows, totalQuestions }: BlueprintFormProps) {
                         aria-label={`${row.module} 目标正确率`}
                         aria-invalid={tError !== null}
                         className={cn(
-                          "w-full rounded-md border bg-surface-2 px-2 py-1 text-right num text-ink focus:border-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent",
+                          "w-full rounded-control border bg-canvas/50 px-2.5 py-1 text-right num text-ink focus:border-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent",
                           tError ? "border-negative" : "border-line",
                         )}
                       />

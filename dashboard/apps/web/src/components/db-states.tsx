@@ -21,11 +21,11 @@ const SYNC_COMMANDS = [
 
 function CommandList({ commands }: { commands: readonly string[] }) {
   return (
-    <ol className="mx-auto mt-4 w-full max-w-lg overflow-hidden rounded-lg border border-line bg-surface-2 text-left">
+    <ol className="mx-auto mt-4 w-full max-w-lg overflow-hidden rounded-card border border-line bg-surface-2/60 text-left">
       {commands.map((command, index) => (
         <li
           key={command}
-          className="flex items-baseline gap-2 border-b border-line/60 px-3 py-2 font-mono text-xs leading-5 text-muted last:border-b-0"
+          className="flex items-baseline gap-2 border-b border-line px-3.5 py-2 font-mono text-xs leading-5 text-muted last:border-b-0"
         >
           <span className="w-4 shrink-0 text-subtle">{index + 1}.</span>
           <code className="break-all">{command}</code>
@@ -46,7 +46,7 @@ export function DbErrorState({ detail }: { detail?: string }) {
           <CommandList commands={SYNC_COMMANDS.slice(0, 2)} />
           <Link
             href="/settings"
-            className="inline-flex h-9 items-center rounded-lg border border-line bg-surface px-3 text-xs text-ink transition-colors hover:border-line-strong hover:bg-surface-2"
+            className="inline-flex h-9 items-center rounded-control border border-line bg-surface px-3 text-xs text-ink transition-colors hover:border-line-strong hover:bg-surface-2"
           >
             查看设置与数据口径
           </Link>
@@ -64,7 +64,7 @@ export function BlueprintMissingState() {
         title="蓝图未初始化"
         description="blueprints 没有 active 行；先跑迁移写入江苏A 135 题种子。"
         action={
-          <code className="rounded-md bg-surface-2 px-3 py-1.5 font-mono text-2xs text-muted">
+          <code className="rounded-control border border-line bg-surface-2/70 px-3 py-1.5 font-mono text-2xs text-muted">
             npm run db:migrate
           </code>
         }

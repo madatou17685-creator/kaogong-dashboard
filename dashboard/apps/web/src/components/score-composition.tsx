@@ -35,10 +35,9 @@ export function ScoreComposition({
       aria-label="折算分构成"
       className="rounded-card border border-line bg-surface"
     >
-      <header className="flex flex-wrap items-end justify-between gap-3 border-b border-line px-5 py-4">
+      <header className="flex flex-wrap items-end justify-between gap-3 border-b border-line px-6 py-4">
         <div className="min-w-0">
-          <p className="catalog-no">PRJ-02 / 折算分构成</p>
-          <h2 className="mt-1 text-base font-semibold tracking-tight text-ink">
+          <h2 className="font-display text-[17px] font-medium tracking-tight text-ink">
             折算分构成
           </h2>
           <p className="mt-1 text-xs leading-5 text-muted">
@@ -57,7 +56,7 @@ export function ScoreComposition({
           <li
             key={`${line.parentModule ?? ""}:${line.module}`}
             data-score-line={line.module}
-            className="grid gap-1.5 px-5 py-3 sm:grid-cols-[minmax(0,1fr)_auto_auto_auto] sm:items-baseline sm:gap-4"
+            className="grid gap-1.5 px-6 py-3.5 sm:grid-cols-[minmax(0,1fr)_auto_auto_auto] sm:items-baseline sm:gap-4"
           >
             <div className="min-w-0">
               <p className="break-words text-sm text-ink">

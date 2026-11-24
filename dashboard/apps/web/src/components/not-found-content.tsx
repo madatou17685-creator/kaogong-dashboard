@@ -9,8 +9,8 @@ import Link from "next/link";
 export function NotFoundContent() {
   return (
     <div className="w-full max-w-md rounded-card border border-line bg-surface px-6 py-10 text-center">
-      <p className="font-mono text-4xl font-semibold num text-subtle">404</p>
-      <h1 className="mt-4 text-xl font-semibold tracking-tight text-ink">
+      <p className="font-mono text-3xl font-normal num text-subtle">404</p>
+      <h1 className="mt-4 font-display text-2xl font-normal tracking-tight text-ink">
         页面不存在
       </h1>
       <p className="mt-2 text-sm leading-6 text-muted">
@@ -19,13 +19,13 @@ export function NotFoundContent() {
       <div className="mt-6 flex flex-wrap items-center justify-center gap-3 text-sm">
         <Link
           href="/sessions"
-          className="tap-control inline-flex min-h-11 items-center justify-center rounded-card border border-line bg-surface-2 px-3 py-2 text-ink hover:border-accent/40 hover:text-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+          className="tap-control inline-flex min-h-10 items-center justify-center rounded-control border border-line bg-surface-2 px-3.5 py-2 text-ink transition-colors hover:border-line-strong hover:text-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
         >
           ← 返回套卷列表
         </Link>
         <Link
           href="/overview"
-          className="tap-control inline-flex min-h-11 items-center justify-center rounded-card border border-line px-3 py-2 text-muted hover:border-accent/40 hover:text-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+          className="tap-control inline-flex min-h-10 items-center justify-center rounded-control border border-line bg-surface px-3.5 py-2 text-muted transition-colors hover:border-line-strong hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
         >
           去总览
         </Link>

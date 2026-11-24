@@ -75,11 +75,11 @@ function ScopeNotice({
   outlineBank: number | null;
 }) {
   return (
-    <div className="flex items-start gap-2 border-l border-accent/40 pl-3 text-xs leading-5 text-muted">
+    <div className="flex items-start gap-2 rounded-control border border-line bg-surface-2/50 px-3.5 py-2.5 text-xs leading-5 text-muted">
       <Info className="mt-0.5 size-3.5 shrink-0 text-accent" aria-hidden />
       <p>
         <span className="font-medium text-ink">口径</span>
-        <span className="mx-2 text-subtle">|</span>
+        <span className="mx-2 text-subtle">·</span>
         报告口径 = {quizName ?? "报告快照缺失"}；折算分按{" "}
         {blueprintName ?? "蓝图缺失"} {totalQuestions ?? "—"} 题自算；
         覆盖率分母是题库量（
@@ -157,7 +157,7 @@ async function OverviewContent() {
         };
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-8">
       <Header />
       <SyncBanner state={syncBanner} />
       <ScopeNotice
@@ -350,11 +350,11 @@ async function OverviewContent() {
                   >
                     <Link
                       href="/modules#keypoints"
-                      className="group -mx-2 -my-1.5 min-w-0 flex-1 rounded-lg px-2 py-1.5 transition-colors hover:bg-surface-2/40 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+                      className="group -mx-2 -my-1.5 min-w-0 flex-1 rounded-control px-2.5 py-1.5 transition-colors hover:bg-surface-2/60 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
                     >
                       <div className="flex items-start justify-between gap-3">
                         <div className="flex min-w-0 items-start gap-3">
-                          <span className="mt-0.5 grid size-6 shrink-0 place-items-center rounded-md bg-surface-2 font-mono text-xs num text-muted">
+                          <span className="mt-0.5 grid size-6 shrink-0 place-items-center rounded-md border border-line bg-surface-2/70 font-mono text-xs num text-muted">
                             {row.rank}
                           </span>
                           <div className="min-w-0">
@@ -410,7 +410,7 @@ async function OverviewContent() {
                     {tutorial ? (
                       <Link
                         href={tutorial.href}
-                        className="mt-0.5 shrink-0 rounded-[6px] border border-line bg-surface px-2 py-1 text-2xs text-accent transition-colors hover:border-accent/60 hover:bg-surface-2 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+                        className="mt-0.5 shrink-0 rounded-control border border-line bg-surface px-2.5 py-1 text-2xs font-medium text-accent transition-colors hover:border-accent/50 hover:bg-surface-2 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
                         title={`打开${tutorial.label}：${tutorial.pageId ?? tutorial.courseTitle}`}
                       >
                         学方法 →
@@ -517,7 +517,7 @@ async function OverviewContent() {
 
 function OverviewSkeleton() {
   return (
-    <div className="space-y-6">
+    <div className="space-y-8">
       <Header />
       <Skeleton className="h-10" />
       <div className="grid gap-4 lg:grid-cols-3">

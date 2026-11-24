@@ -269,7 +269,7 @@ async function SessionsContent({
       : "当前视图没有记录；切换到「全部」或先回填练习历史。";
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-8">
       <PageHeader
         eyebrow="数据 / 套卷"
         title="套卷"
@@ -277,11 +277,11 @@ async function SessionsContent({
         actions={<ViewTabs active={params.view} />}
       />
 
-      <div className="flex items-start gap-2 border-l border-accent/40 pl-3 text-xs leading-5 text-muted">
+      <div className="flex items-start gap-2 rounded-control border border-line bg-surface-2/50 px-3.5 py-2.5 text-xs leading-5 text-muted">
         <Info className="mt-0.5 size-3.5 shrink-0 text-accent" aria-hidden />
         <p>
           <span className="font-medium text-ink">口径</span>
-          <span className="mx-2 text-subtle">|</span>
+          <span className="mx-2 text-subtle">·</span>
           完成度 = 已答/卷面题；分数优先显示 score/full_mark，练习场没有满分时
           显示正确/卷面；全站百分位取 report 的 paper_rank_pct。
         </p>
@@ -290,7 +290,7 @@ async function SessionsContent({
       <OverviewStrip overview={overview} />
 
       {data.fallback ? (
-        <div className="flex items-start gap-2 border-l border-warning/50 pl-3 text-xs leading-5 text-warning">
+        <div className="flex items-start gap-2 rounded-control border border-warning/25 bg-warning-soft px-3.5 py-2.5 text-xs leading-5 text-warning">
           <AlertTriangle className="mt-0.5 size-3.5 shrink-0" aria-hidden />
           <span>
             view / sort / dir / page 中有非法参数，已回退到合法默认值。

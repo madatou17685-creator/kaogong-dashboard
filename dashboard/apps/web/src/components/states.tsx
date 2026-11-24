@@ -28,7 +28,7 @@ export function EmptyState({
       )}
     >
       {icon ? (
-        <div className="mb-4 grid size-10 place-items-center rounded-control border border-line bg-surface-2 text-subtle">
+        <div className="mb-4 grid size-10 place-items-center rounded-control border border-line bg-surface-2/70 text-subtle">
           {icon}
         </div>
       ) : null}
@@ -67,7 +67,7 @@ export function Skeleton({
           <div
             key={index}
             className={cn(
-              "h-3 rounded-md",
+              "h-3 rounded-control",
               base,
               index === lines - 1 && lines > 1 ? "w-2/3" : "w-full",
             )}
@@ -88,7 +88,7 @@ export function Skeleton({
 
   return (
     <div
-      className={cn("h-24 w-full rounded-control", base, className)}
+      className={cn("h-24 w-full rounded-card", base, className)}
       aria-hidden
     />
   );
@@ -117,7 +117,7 @@ export function ErrorState({
   return (
     <div
       className={cn(
-        "rounded-card border border-negative/30 bg-surface p-5",
+        "rounded-card border border-negative/25 bg-surface p-6",
         className,
       )}
       role="alert"
@@ -130,7 +130,7 @@ export function ErrorState({
           <Title className="text-sm font-medium text-ink">{title}</Title>
           <p className="mt-1 text-sm leading-6 text-muted">{message}</p>
           {detail ? (
-            <pre className="mt-3 max-h-48 overflow-auto whitespace-pre-wrap break-words rounded-md bg-surface-2 p-3 font-mono text-xs leading-5 text-subtle">
+            <pre className="mt-3 max-h-48 overflow-auto whitespace-pre-wrap break-words rounded-control border border-line bg-surface-2/60 p-3 font-mono text-xs leading-5 text-subtle">
               {detail}
             </pre>
           ) : null}

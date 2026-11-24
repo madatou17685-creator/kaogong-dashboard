@@ -26,7 +26,7 @@ export interface MonthlyBarChartProps {
 }
 
 const AXIS_TICK = { fill: "var(--subtle)", fontSize: 11 } as const;
-const GRID_STROKE = "var(--line)";
+const GRID_STROKE = "var(--chart-grid)";
 
 function MonthTooltip({ active, payload, label }: TooltipContentProps) {
   if (!active || !payload || payload.length === 0) return null;
@@ -34,7 +34,7 @@ function MonthTooltip({ active, payload, label }: TooltipContentProps) {
   if (!row) return null;
 
   return (
-    <div className="rounded-card border border-line bg-surface px-3 py-2 text-xs text-ink">
+    <div className="rounded-control border border-line bg-surface px-3 py-2 text-xs text-ink">
       <p className="font-medium num">{String(label ?? row.month)}</p>
       <p className="mt-1 text-muted">
         题量 <span className="num text-ink">{formatInt(row.answered)}</span>
@@ -112,10 +112,10 @@ export function MonthlyBarChart({
             dataKey="answered"
             name="题量"
             fill="var(--accent)"
-            fillOpacity={0.45}
+            fillOpacity={0.32}
             stroke="var(--accent)"
-            strokeOpacity={0.6}
-            radius={[2, 2, 0, 0]}
+            strokeOpacity={0.5}
+            radius={[3, 3, 0, 0]}
             maxBarSize={26}
             isAnimationActive={false}
           />

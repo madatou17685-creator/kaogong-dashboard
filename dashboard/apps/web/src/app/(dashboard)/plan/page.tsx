@@ -12,6 +12,7 @@ import { Panel } from "@/components/panel";
 import { ScenarioSimulator } from "@/components/scenario-simulator";
 import { EmptyState, Skeleton } from "@/components/states";
 import { Badge } from "@/components/ui/badge";
+import { ButtonLink } from "@/components/ui/button";
 import { PageHeader } from "@/components/ui/page-header";
 import { Stat, StatRibbon } from "@/components/ui/stat";
 import { cn } from "@/lib/cn";
@@ -39,18 +40,12 @@ function Header() {
       description="6 周冲刺目标、今日建议与折算分情景模拟。"
       actions={
         <>
-          <Link
-            href="/errors"
-            className="inline-flex h-8 items-center rounded-lg border border-line bg-surface px-2.5 text-xs text-muted transition-colors hover:border-line-strong hover:text-ink"
-          >
+          <ButtonLink href="/errors" variant="secondary" size="sm">
             错题
-          </Link>
-          <Link
-            href="/modules"
-            className="inline-flex h-8 items-center rounded-lg border border-line bg-surface px-2.5 text-xs text-muted transition-colors hover:border-line-strong hover:text-ink"
-          >
+          </ButtonLink>
+          <ButtonLink href="/modules" variant="secondary" size="sm">
             模块考点
-          </Link>
+          </ButtonLink>
         </>
       }
     />
@@ -59,11 +54,11 @@ function Header() {
 
 function ScopeNotice() {
   return (
-    <div className="flex items-start gap-2 border-l border-accent/40 pl-3 text-xs leading-5 text-muted">
+    <div className="flex items-start gap-2 rounded-control border border-line bg-surface-2/50 px-3.5 py-2.5 text-xs leading-5 text-muted">
       <Info className="mt-0.5 size-3.5 shrink-0 text-accent" aria-hidden />
       <p>
         <span className="font-medium text-ink">口径</span>
-        <span className="mx-2 text-subtle">|</span>
+        <span className="mx-2 text-subtle">·</span>
         折算分按 active 蓝图题量自算；模块正确率用报告口径（已答为分母）；
         周实际作答来自 daily_rollup，套卷数另查 sessions；目标题量为「—」表示计划未给。
       </p>
@@ -119,17 +114,17 @@ function WeekTable({ weeks }: { weeks: PlanWeekRow[] }) {
           <caption className="sr-only">
             {weeks.length} 周冲刺计划：每周日期、主题、目标与实际套卷、题量与完成场次
           </caption>
-          <thead className="bg-surface-2">
+          <thead className="bg-surface-2/60">
             <tr className="border-b border-line text-left">
-              <th scope="col" className="px-3 py-2.5 text-xs font-medium tracking-wide text-subtle">周次</th>
-              <th scope="col" className="px-3 py-2.5 text-xs font-medium tracking-wide text-subtle">日期</th>
-              <th scope="col" className="px-3 py-2.5 text-xs font-medium tracking-wide text-subtle">主题</th>
-              <th scope="col" className="px-3 py-2.5 text-right text-xs font-medium tracking-wide text-subtle">目标套卷</th>
-              <th scope="col" className="px-3 py-2.5 text-right text-xs font-medium tracking-wide text-subtle">实际套卷</th>
-              <th scope="col" className="px-3 py-2.5 text-right text-xs font-medium tracking-wide text-subtle">目标题量</th>
-              <th scope="col" className="px-3 py-2.5 text-right text-xs font-medium tracking-wide text-subtle">实际作答</th>
-              <th scope="col" className="px-3 py-2.5 text-right text-xs font-medium tracking-wide text-subtle">完成场次</th>
-              <th scope="col" className="px-3 py-2.5 text-xs font-medium tracking-wide text-subtle">状态</th>
+              <th scope="col" className="px-3 py-2.5 text-xs font-medium tracking-wide text-muted">周次</th>
+              <th scope="col" className="px-3 py-2.5 text-xs font-medium tracking-wide text-muted">日期</th>
+              <th scope="col" className="px-3 py-2.5 text-xs font-medium tracking-wide text-muted">主题</th>
+              <th scope="col" className="px-3 py-2.5 text-right text-xs font-medium tracking-wide text-muted">目标套卷</th>
+              <th scope="col" className="px-3 py-2.5 text-right text-xs font-medium tracking-wide text-muted">实际套卷</th>
+              <th scope="col" className="px-3 py-2.5 text-right text-xs font-medium tracking-wide text-muted">目标题量</th>
+              <th scope="col" className="px-3 py-2.5 text-right text-xs font-medium tracking-wide text-muted">实际作答</th>
+              <th scope="col" className="px-3 py-2.5 text-right text-xs font-medium tracking-wide text-muted">完成场次</th>
+              <th scope="col" className="px-3 py-2.5 text-xs font-medium tracking-wide text-muted">状态</th>
             </tr>
           </thead>
           <tbody>
@@ -137,8 +132,8 @@ function WeekTable({ weeks }: { weeks: PlanWeekRow[] }) {
               <tr
                 key={week.weekNo}
                 className={cn(
-                  "border-b border-line/70 last:border-b-0",
-                  week.status === "current" && "bg-surface-2/60",
+                  "border-b border-line last:border-b-0",
+                  week.status === "current" && "bg-accent-soft/50",
                 )}
               >
                 <td className="px-3 py-3 font-medium num text-ink">
@@ -423,7 +418,7 @@ function TodayAdvice({ data }: { data: PlanPageData }) {
           )}
         </div>
 
-        <div className="divide-y divide-line overflow-hidden rounded-lg bg-surface-2">
+        <div className="divide-y divide-line overflow-hidden rounded-card border border-line bg-surface-2/40">
           <div className="p-4">
             <p className="text-xs text-muted">待复习错题</p>
             <p className="mt-1 text-2xl font-semibold tracking-tight num text-ink">
@@ -539,7 +534,7 @@ async function PlanContent() {
   }
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-8">
       <Header />
       <ScopeNotice />
       <CountdownCards data={data} />
@@ -605,7 +600,7 @@ async function PlanContent() {
 
 function PlanSkeleton() {
   return (
-    <div className="space-y-6">
+    <div className="space-y-8">
       <Skeleton className="h-12" />
       <Skeleton className="h-10" />
       <div className="grid gap-px overflow-hidden rounded-card border border-line bg-line sm:grid-cols-3">

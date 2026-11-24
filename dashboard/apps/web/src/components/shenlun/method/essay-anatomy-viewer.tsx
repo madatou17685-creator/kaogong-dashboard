@@ -85,7 +85,7 @@ export function EssayAnatomyViewer({
           <div className="space-y-3">
             {block.paragraphs.map((para) => (
               <div key={para.id} className="space-y-1">
-                <span className="inline-block rounded-[2px] bg-surface-2 px-1.5 py-0.5 font-mono text-[10px] text-subtle">
+                <span className="inline-block rounded-md bg-surface-2 px-1.5 py-0.5 font-mono text-2xs text-subtle">
                   {para.roleLabel}
                 </span>
                 <p className="text-[14px] leading-7 text-ink">

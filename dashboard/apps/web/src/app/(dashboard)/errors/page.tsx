@@ -7,6 +7,7 @@ import { SectionEmpty } from "@/components/db-states";
 import { LoadErrorState } from "@/components/load-error-state";
 import { Panel } from "@/components/panel";
 import { EmptyState, Skeleton } from "@/components/states";
+import { ButtonLink } from "@/components/ui/button";
 import { PageHeader } from "@/components/ui/page-header";
 import { Stat, StatRibbon } from "@/components/ui/stat";
 import { cn } from "@/lib/cn";
@@ -31,18 +32,12 @@ function Header() {
       description="负债、模块分布与多标签聚类；聚类计数不可相加当负债总数。"
       actions={
         <>
-          <Link
-            href="/modules"
-            className="inline-flex h-8 items-center rounded-lg border border-line bg-surface px-2.5 text-xs text-muted transition-colors hover:border-line-strong hover:text-ink"
-          >
+          <ButtonLink href="/modules" variant="secondary" size="sm">
             模块考点
-          </Link>
-          <Link
-            href="/plan"
-            className="inline-flex h-8 items-center rounded-lg border border-line bg-surface px-2.5 text-xs text-muted transition-colors hover:border-line-strong hover:text-ink"
-          >
+          </ButtonLink>
+          <ButtonLink href="/plan" variant="secondary" size="sm">
             计划
-          </Link>
+          </ButtonLink>
         </>
       }
     />
@@ -52,11 +47,11 @@ function Header() {
 /** 口径提示条：常驻，不可关闭 */
 function ScopeNotice() {
   return (
-    <div className="flex items-start gap-2 border-l border-accent/40 pl-3 text-xs leading-5 text-muted">
+    <div className="flex items-start gap-2 rounded-control border border-line bg-surface-2/50 px-3.5 py-2.5 text-xs leading-5 text-muted">
       <Info className="mt-0.5 size-3.5 shrink-0 text-accent" aria-hidden />
       <p>
         <span className="font-medium text-ink">口径</span>
-        <span className="mx-2 text-subtle">|</span>
+        <span className="mx-2 text-subtle">·</span>
         负债按 <code className="font-mono text-xs">wrong_questions</code>{" "}
         去重；聚类按接口叶子标签多标签计数。两者不是同一个分母。
       </p>
@@ -271,19 +266,19 @@ function ClusterTable({ data }: { data: ErrorsPageData }) {
           <caption className="sr-only">
             错题聚类：叶子考点、模块、题数与占活跃错题比例
           </caption>
-          <thead className="bg-surface-2">
+          <thead className="bg-surface-2/60">
             <tr className="border-b border-line text-left">
-              <th scope="col" className="w-8 px-3 py-2.5 text-xs font-medium tracking-wide text-subtle">#</th>
-              <th scope="col" className="px-3 py-2.5 text-xs font-medium tracking-wide text-subtle">
+              <th scope="col" className="w-8 px-4 py-2.5 text-xs font-medium tracking-wide text-muted">#</th>
+              <th scope="col" className="px-4 py-2.5 text-xs font-medium tracking-wide text-muted">
                 聚类（叶子考点）
               </th>
-              <th scope="col" className="hidden w-28 px-3 py-2.5 text-xs font-medium tracking-wide text-subtle sm:table-cell">
+              <th scope="col" className="hidden w-28 px-4 py-2.5 text-xs font-medium tracking-wide text-muted sm:table-cell">
                 模块
               </th>
-              <th scope="col" className="w-12 px-3 py-2.5 text-right text-xs font-medium tracking-wide text-subtle">
+              <th scope="col" className="w-14 px-4 py-2.5 text-right text-xs font-medium tracking-wide text-muted">
                 题数
               </th>
-              <th scope="col" className="w-16 px-3 py-2.5 text-right text-xs font-medium tracking-wide text-subtle sm:w-20">
+              <th scope="col" className="w-20 px-4 py-2.5 text-right text-xs font-medium tracking-wide text-muted sm:w-24">
                 占活跃错题
               </th>
             </tr>
@@ -294,12 +289,12 @@ function ClusterTable({ data }: { data: ErrorsPageData }) {
               return (
                 <tr
                   key={`${row.keypointId}-${row.path}`}
-                  className="border-b border-line/70 transition-colors last:border-b-0 hover:bg-surface-2/50"
+                  className="border-b border-line transition-colors last:border-b-0 hover:bg-surface-2/40"
                 >
-                  <td className="px-3 py-3 num text-subtle">
+                  <td className="px-4 py-3 num text-subtle">
                     {index + 1}
                   </td>
-                  <td className="min-w-0 px-3 py-3">
+                  <td className="min-w-0 px-4 py-3">
                     <div className="flex items-baseline gap-2">
                       <p className="min-w-0 truncate text-ink" title={row.path}>
                         {row.leafName}
@@ -307,7 +302,7 @@ function ClusterTable({ data }: { data: ErrorsPageData }) {
                       {tutorial ? (
                         <Link
                           href={tutorial.href}
-                          className="shrink-0 rounded-[4px] border border-line px-1.5 py-0.5 text-2xs text-accent hover:border-accent/60 hover:bg-surface-2 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+                          className="shrink-0 rounded-control border border-line px-1.5 py-0.5 text-2xs text-accent hover:border-accent/50 hover:bg-surface-2 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
                           title={`前往${tutorial.label}`}
                         >
                           教程 →
@@ -321,13 +316,13 @@ function ClusterTable({ data }: { data: ErrorsPageData }) {
                       {row.path}
                     </p>
                   </td>
-                  <td className="hidden px-3 py-3 text-xs text-muted sm:table-cell">
+                  <td className="hidden px-4 py-3 text-xs text-muted sm:table-cell">
                     {moduleLabel(row.module)}
                   </td>
-                  <td className="px-3 py-3 text-right font-medium num text-ink">
+                  <td className="px-4 py-3 text-right font-medium num text-ink">
                     {formatInt(row.n)}
                   </td>
-                  <td className="px-3 py-3 text-right num text-muted">
+                  <td className="px-4 py-3 text-right num text-muted">
                     {formatPercent(row.share, 2)}
                   </td>
                 </tr>
@@ -337,7 +332,7 @@ function ClusterTable({ data }: { data: ErrorsPageData }) {
         </table>
       </div>
 
-      <div className="mt-3 space-y-1 border-t border-line pt-3 text-2xs leading-5 text-subtle">
+      <div className="space-y-1 border-t border-line px-6 py-4 text-2xs leading-5 text-subtle">
         <p className="num">
           多标签叶子，合计 {formatInt(data.tagStats.leafRows)} 次 /{" "}
           {formatInt(data.tagStats.leafTaggedQuestions)} 道唯一题，不可相加当负债总数
@@ -401,7 +396,7 @@ async function ErrorsContent() {
   }
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-8">
       <Header />
       <ScopeNotice />
 
@@ -460,7 +455,7 @@ async function ErrorsContent() {
 
 function ErrorsSkeleton() {
   return (
-    <div className="space-y-6">
+    <div className="space-y-8">
       <Skeleton className="h-12" />
       <Skeleton className="h-10" />
       <div className="grid gap-px overflow-hidden rounded-card border border-line bg-line sm:grid-cols-3">

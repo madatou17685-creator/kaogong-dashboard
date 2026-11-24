@@ -31,7 +31,7 @@ export interface CumulativeChartProps {
 }
 
 const AXIS_TICK = { fill: "var(--subtle)", fontSize: 11 } as const;
-const GRID_STROKE = "var(--line)";
+const GRID_STROKE = "var(--chart-grid)";
 
 function CumulativeTooltip({ active, payload, label }: TooltipContentProps) {
   if (!active || !payload || payload.length === 0) return null;
@@ -39,7 +39,7 @@ function CumulativeTooltip({ active, payload, label }: TooltipContentProps) {
   if (!row) return null;
 
   return (
-    <div className="rounded-card border border-line bg-surface px-3 py-2 text-xs text-ink">
+    <div className="rounded-control border border-line bg-surface px-3 py-2 text-xs text-ink">
       <p className="font-medium num">{String(label ?? row.date)}</p>
       <p className="mt-1 text-muted">
         累计作答{" "}

@@ -36,28 +36,28 @@ export function NextActionCard({
     <section
       data-learning-next-action
       className={cn(
-        "relative overflow-hidden rounded-card border border-line bg-surface p-5 sm:p-6",
+        "relative overflow-hidden rounded-card border border-line bg-surface p-6",
         className,
       )}
     >
       <span
         aria-hidden
-        className="absolute inset-y-5 left-0 w-px bg-mark"
+        className="absolute inset-y-6 left-0 w-[2px] rounded-full bg-accent"
       />
       <div className="grid gap-5 lg:grid-cols-[minmax(0,1fr)_auto] lg:items-end">
         <div className="min-w-0">
           {index || eyebrow ? (
             <div className="flex flex-wrap items-center gap-2">
-              {index ? <span className="catalog-no text-mark">{index}</span> : null}
+              {index ? <span className="catalog-no text-accent">{index}</span> : null}
               {index ? (
-                <span aria-hidden className="h-px w-6 bg-mark/60" />
+                <span aria-hidden className="h-px w-5 bg-accent/50" />
               ) : null}
               {eyebrow ? <Badge tone="neutral">{eyebrow}</Badge> : null}
             </div>
           ) : null}
           <h2
             className={cn(
-              "break-words font-display text-2xl tracking-tight text-ink sm:text-[1.75rem]",
+              "break-words font-display text-2xl font-normal tracking-tight text-ink sm:text-[1.75rem]",
               index || eyebrow ? "mt-3" : "mt-0",
             )}
           >
@@ -67,7 +67,7 @@ export function NextActionCard({
             {detail}
           </p>
           {meta ? (
-            <div className="catalog-no mt-2 flex flex-wrap gap-x-4 gap-y-1">
+            <div className="catalog-no mt-2.5 flex flex-wrap gap-x-4 gap-y-1">
               {meta}
             </div>
           ) : null}

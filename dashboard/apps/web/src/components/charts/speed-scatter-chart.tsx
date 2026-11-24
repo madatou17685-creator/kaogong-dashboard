@@ -30,7 +30,7 @@ export interface SpeedScatterPoint {
 }
 
 const AXIS_TICK = { fill: "var(--subtle)", fontSize: 11 } as const;
-const GRID_STROKE = "var(--line)";
+const GRID_STROKE = "var(--chart-grid)";
 
 function ScatterTooltip({ active, payload }: TooltipContentProps) {
   if (!active || !payload || payload.length === 0) return null;
@@ -38,7 +38,7 @@ function ScatterTooltip({ active, payload }: TooltipContentProps) {
   if (!point) return null;
 
   return (
-    <div className="rounded-lg border border-line bg-surface px-3 py-2 text-xs shadow-none">
+    <div className="rounded-control border border-line bg-surface px-3 py-2 text-xs shadow-none">
       <p className="font-medium text-ink">{point.name}</p>
       <p className="mt-1 num text-muted">
         {point.secondsPerQuestion.toFixed(1)}s/题 ·{" "}

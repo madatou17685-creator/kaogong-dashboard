@@ -57,31 +57,31 @@ export function ScenarioSimulator({
   };
 
   return (
-    <div className="space-y-4">
-      <div className="grid gap-3 sm:grid-cols-3">
-        <div className="rounded-card border border-line bg-surface-2 px-3 py-3">
+    <div className="space-y-5">
+      <div className="grid gap-px overflow-hidden rounded-card border border-line bg-line sm:grid-cols-3">
+        <div className="bg-surface px-4 py-4">
           <p className="text-xs text-muted">当前折算分</p>
-          <p className="mt-1 text-2xl font-semibold num text-ink">
+          <p className="mt-1.5 text-2xl font-medium num text-ink">
             {formatScore(currentScore, 2)}
           </p>
           <p className="mt-1 text-xs num text-subtle">
             报告口径 · {totalQuestions} 题
           </p>
         </div>
-        <div className="rounded-card border border-line bg-surface-2 px-3 py-3">
+        <div className="bg-surface px-4 py-4">
           <p className="text-xs text-muted">模拟折算分</p>
-          <p className="mt-1 text-2xl font-semibold num text-ink">
+          <p className="mt-1.5 text-2xl font-medium num text-ink">
             {formatScore(simulated.score, 2)}
           </p>
           <p className="mt-1 text-xs num text-subtle">
             Σ 加权 {simulated.weightedCorrect.toFixed(2)} / {totalQuestions} 题
           </p>
         </div>
-        <div className="rounded-card border border-line bg-surface-2 px-3 py-3">
+        <div className="bg-surface px-4 py-4">
           <p className="text-xs text-muted">差值</p>
           <p
             className={cn(
-              "mt-1 text-2xl font-semibold num",
+              "mt-1.5 text-2xl font-medium num",
               delta > 0
                 ? "text-positive"
                 : delta < 0
@@ -104,20 +104,20 @@ export function ScenarioSimulator({
             <div
               key={line.key}
               className={cn(
-                "rounded-card border border-line bg-surface-2 px-3 py-3",
+                "rounded-control border border-line bg-surface px-4 py-3.5",
                 disabled && "opacity-60",
               )}
             >
               <div className="flex flex-wrap items-baseline justify-between gap-2">
                 <div className="min-w-0">
-                  <p className="truncate text-sm text-ink" title={line.label}>
+                  <p className="truncate text-sm font-medium text-ink" title={line.label}>
                     {line.label}
                   </p>
                   <p className="mt-0.5 text-xs text-subtle">
                     {line.questionCount} 题 · {SOURCE_LABEL[line.source]}
                   </p>
                 </div>
-                <span className="shrink-0 font-mono text-sm num text-accent">
+                <span className="shrink-0 font-mono text-sm font-medium num text-accent">
                   {value.toFixed(2)}%
                 </span>
               </div>
@@ -130,7 +130,7 @@ export function ScenarioSimulator({
                 disabled={disabled}
                 onChange={(event) => update(index, Number(event.target.value))}
                 aria-label={`${line.label} 正确率`}
-                className="mt-3 h-2 w-full cursor-pointer appearance-none rounded-full bg-surface accent-accent disabled:cursor-not-allowed"
+                className="mt-3 h-2 w-full cursor-pointer appearance-none rounded-full bg-transparent accent-accent disabled:cursor-not-allowed"
               />
               <div className="mt-1 flex justify-between text-2xs num text-subtle">
                 <span>0%</span>
@@ -153,7 +153,7 @@ export function ScenarioSimulator({
               lines.map((line) => Math.round(line.accuracy * 10000) / 100),
             )
           }
-          className="inline-flex items-center gap-1 rounded-lg border border-line px-2.5 py-1.5 text-xs text-muted transition-colors hover:text-ink"
+          className="inline-flex h-8 items-center gap-1.5 rounded-control border border-line bg-surface px-3 text-xs text-muted transition-colors hover:border-line-strong hover:bg-surface-2 hover:text-ink"
         >
           <RotateCcw className="size-3" aria-hidden />
           重置为当前

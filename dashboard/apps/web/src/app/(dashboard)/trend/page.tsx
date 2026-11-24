@@ -57,7 +57,7 @@ function GapCard({
 }) {
   if (!gap) {
     return (
-      <div className="rounded-lg bg-surface-2 p-4">
+      <div className="rounded-control border border-line bg-surface-2/40 p-4">
         <p className="text-xs font-medium text-ink">{label}</p>
         <p className="mt-1 text-sm text-muted">暂无断档记录</p>
       </div>
@@ -65,7 +65,7 @@ function GapCard({
   }
 
   return (
-    <div className="rounded-lg bg-surface-2 p-4">
+    <div className="rounded-control border border-line bg-surface-2/40 p-4">
       <div className="flex items-start justify-between gap-2">
         <p className="text-xs font-medium text-ink">{label}</p>
         <Badge tone="warning">{gap.days} 天</Badge>
@@ -122,11 +122,11 @@ async function TrendContent({
     data.range === "all" ? "全部" : `${data.range} 天`;
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-8">
       {header}
 
       {data.fallback ? (
-        <div className="flex items-start gap-2 border-l border-warning/50 pl-3 text-xs leading-5 text-warning">
+        <div className="flex items-start gap-2 rounded-control border border-warning/25 bg-warning-soft px-3.5 py-2.5 text-xs leading-5 text-warning">
           <AlertTriangle className="mt-0.5 size-3.5 shrink-0" aria-hidden />
           <span>
             区间参数无效，已回退到 30 天。可选值：7 / 30 / 90 / all。
@@ -134,11 +134,11 @@ async function TrendContent({
         </div>
       ) : null}
 
-      <div className="flex items-start gap-2 border-l border-accent/40 pl-3 text-xs leading-5 text-muted">
+      <div className="flex items-start gap-2 rounded-control border border-line bg-surface-2/50 px-3.5 py-2.5 text-xs leading-5 text-muted">
         <Info className="mt-0.5 size-3.5 shrink-0 text-accent" aria-hidden />
         <p>
           <span className="font-medium text-ink">窗口</span>
-          <span className="mx-2 text-subtle">|</span>
+          <span className="mx-2 text-subtle">·</span>
           <span className="num">
             窗口终点 {data.anchor}
             <span className="mx-1 text-subtle">·</span>

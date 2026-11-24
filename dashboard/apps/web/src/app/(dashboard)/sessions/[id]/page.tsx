@@ -82,9 +82,9 @@ function Metric({
   note?: string;
 }) {
   return (
-    <div className="rounded-card border border-line bg-surface px-3 py-3">
+    <div className="rounded-card border border-line bg-surface px-4 py-4">
       <p className="text-xs text-subtle">{label}</p>
-      <p className="mt-1 text-lg font-semibold num text-ink">
+      <p className="mt-1.5 text-lg font-medium num text-ink">
         {value}
       </p>
       {note ? <p className="mt-0.5 text-2xs text-subtle">{note}</p> : null}
@@ -131,7 +131,7 @@ function ChapterTable({
     <div className="w-full overflow-x-auto">
       <table className="w-full min-w-[320px] border-collapse text-sm sm:min-w-[520px]">
         <caption className="sr-only">章节题量、正确数、得分与耗时</caption>
-        <thead className="bg-surface-2">
+        <thead className="bg-surface-2/60">
           <tr>
             {[
               { label: "章节", align: "text-left", visibility: "" },
@@ -264,7 +264,7 @@ function AnswerGrid({
   return (
     <div className="space-y-3">
       {isExam ? (
-        <p className="rounded-lg border border-line bg-surface-2 px-3 py-2 text-xs leading-5 text-muted">
+        <p className="rounded-control border border-line bg-surface-2/50 px-3 py-2 text-xs leading-5 text-muted">
           真题未记录逐题序号，按题目 ID 排列。
         </p>
       ) : (
@@ -385,13 +385,13 @@ async function SessionDetailContent({
       : `${formatInt(session.correctCount)}/${formatInt(session.questionCount)}`;
 
   return (
-    <div className="space-y-4">
+    <div className="space-y-6">
       <BackLink />
 
-      <header className="space-y-2">
+      <header className="space-y-2 border-b border-line pb-5">
         <div className="flex flex-wrap items-start justify-between gap-3">
           <div className="min-w-0">
-            <h1 className="break-words text-xl font-semibold tracking-tight">
+            <h1 className="break-words font-display text-2xl font-normal tracking-tight text-ink sm:text-[1.75rem]">
               {session.name}
             </h1>
             <p className="mt-1 flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-muted">

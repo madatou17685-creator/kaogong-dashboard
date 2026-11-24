@@ -199,7 +199,7 @@ export function ShenlunHomeView({
         <div
           role="group"
           aria-label="省份范围"
-          className="inline-flex rounded-control border border-line bg-surface-2 p-0.5 text-2xs"
+          className="inline-flex rounded-control border border-line bg-surface-2/75 p-1 text-2xs"
         >
           {PROVINCE_OPTIONS.map((opt) => (
             <button
@@ -207,10 +207,10 @@ export function ShenlunHomeView({
               type="button"
               onClick={() => handleProvinceChange(opt.value)}
               className={cn(
-                "rounded-[4px] px-2.5 py-1 font-medium transition-colors",
+                "rounded-[6px] px-2.5 py-1 font-medium transition-colors",
                 province === opt.value
-                  ? "bg-surface text-mark"
-                  : "text-muted hover:text-ink",
+                  ? "border border-line bg-surface text-ink"
+                  : "border border-transparent text-muted hover:text-ink",
               )}
             >
               {opt.label}

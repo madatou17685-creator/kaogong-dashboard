@@ -97,7 +97,7 @@ export function Heatmap({
               key={level}
               title={LEVEL_TEXT[level]}
               className={cn(
-                "size-[9px] rounded-[2px]",
+                "size-[9px] rounded-[3px]",
                 LEVEL_CLASS[level],
               )}
             />
@@ -151,7 +151,7 @@ export function Heatmap({
                       : `${day.date}：${day.value}${unit ?? ""}`
                   }
                   className={cn(
-                    "size-[11px] rounded-[2px]",
+                    "size-[11px] rounded-[3px]",
                     LEVEL_CLASS[day.level],
                   )}
                 />

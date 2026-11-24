@@ -1,5 +1,6 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
+import { ArrowDown, ArrowUp, ArrowUpDown } from "lucide-react";
 import { cn } from "@/lib/cn";
 
 export interface DataTableColumn<T> {
@@ -77,7 +78,7 @@ export function DataTable<T>({
           )}
         >
           {caption ? <caption className="sr-only">{caption}</caption> : null}
-          <thead className="bg-surface-2">
+          <thead className="bg-surface-2/60">
             <tr>
               {columns.map((column) => {
                 const active = sort?.key === column.key;
@@ -88,6 +89,11 @@ export function DataTable<T>({
                   : "none";
                 const nextDir =
                   active && sort?.dir === "desc" ? "asc" : "desc";
+                const SortIcon = active
+                  ? sort?.dir === "asc"
+                    ? ArrowUp
+                    : ArrowDown
+                  : ArrowUpDown;
 
                 return (
                   <th
@@ -95,7 +101,7 @@ export function DataTable<T>({
                     scope="col"
                     aria-sort={column.sortable ? ariaSort : undefined}
                     className={cn(
-                      "whitespace-nowrap border-b border-line px-4 py-2.5 text-xs font-medium tracking-wide text-subtle",
+                      "whitespace-nowrap border-b border-line px-4 py-2.5 text-xs font-medium tracking-wide text-muted",
                       ALIGN_CLASS[column.align ?? "left"],
                       column.hideBelow
                         ? HIDE_CLASS[column.hideBelow]
@@ -109,12 +115,16 @@ export function DataTable<T>({
                           dir: nextDir,
                           page: 1,
                         })}
-                        className="tap-control inline-flex items-center gap-1 transition-colors hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+                        className="tap-control inline-flex items-center gap-1.5 transition-colors hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
                       >
                         {column.header}
-                        <span aria-hidden className="text-2xs">
-                          {active ? (sort?.dir === "asc" ? "↑" : "↓") : "↕"}
-                        </span>
+                        <SortIcon
+                          className={cn(
+                            "size-3 shrink-0",
+                            active ? "text-accent" : "text-subtle",
+                          )}
+                          aria-hidden
+                        />
                       </Link>
                     ) : (
                       column.header
@@ -140,7 +150,7 @@ export function DataTable<T>({
                 <tr
                   key={rowKey(row)}
                   className={cn(
-                    "border-b border-line/70 transition-colors last:border-0 hover:bg-surface-2/50",
+                    "border-b border-line transition-colors last:border-0 hover:bg-surface-2/40",
                     rowClassName,
                   )}
                 >
@@ -172,12 +182,12 @@ export function DataTable<T>({
             {currentPage > 1 ? (
               <Link
                 href={hrefFor({ page: currentPage - 1 })}
-                className="tap-control inline-flex h-8 items-center rounded-md border border-line bg-surface px-2.5 text-xs text-muted transition-colors hover:border-line-strong hover:text-ink"
+                className="tap-control inline-flex h-8 items-center rounded-control border border-line bg-surface px-3 text-xs text-muted transition-colors hover:border-line-strong hover:text-ink"
               >
                 上一页
               </Link>
             ) : (
-              <span className="inline-flex h-8 items-center rounded-md border border-line px-2.5 text-xs text-subtle opacity-40">
+              <span className="inline-flex h-8 items-center rounded-control border border-line px-3 text-xs text-subtle opacity-40">
                 上一页
               </span>
             )}
@@ -187,12 +197,12 @@ export function DataTable<T>({
             {currentPage < totalPages ? (
               <Link
                 href={hrefFor({ page: currentPage + 1 })}
-                className="tap-control inline-flex h-8 items-center rounded-md border border-line bg-surface px-2.5 text-xs text-muted transition-colors hover:border-line-strong hover:text-ink"
+                className="tap-control inline-flex h-8 items-center rounded-control border border-line bg-surface px-3 text-xs text-muted transition-colors hover:border-line-strong hover:text-ink"
               >
                 下一页
               </Link>
             ) : (
-              <span className="inline-flex h-8 items-center rounded-md border border-line px-2.5 text-xs text-subtle opacity-40">
+              <span className="inline-flex h-8 items-center rounded-control border border-line px-3 text-xs text-subtle opacity-40">
                 下一页
               </span>
             )}

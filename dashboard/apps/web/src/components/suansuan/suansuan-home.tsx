@@ -59,7 +59,7 @@ export interface SuansuanHomeProps {
 }
 
 const selectClass =
-  "min-h-11 w-full rounded-lg border border-line bg-surface px-3 text-sm text-ink focus-visible:border-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent disabled:opacity-60";
+  "min-h-10 w-full rounded-control border border-line bg-surface px-3 text-sm text-ink focus-visible:border-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent disabled:opacity-60";
 const labelClass = "text-2xs font-medium text-muted";
 
 function createSeed(): string {
@@ -283,7 +283,7 @@ export function SuansuanHome({
         : "开始一组";
 
   return (
-    <div className="space-y-6" data-suansuan-home data-suansuan-ready="true">
+    <div className="space-y-8" data-suansuan-home data-suansuan-ready="true">
       <PageHeader
         eyebrow="学习 / 速算练习"
         title="速算练习"

@@ -98,12 +98,12 @@ function layout(data: readonly TreemapDatum[]): Tile[] {
   return out;
 }
 
-/** 缺口 0 → 中性；缺口 ≥ 25pt → 最深的负向色（仍是同一色相，不引入新颜色） */
+/** 缺口 0 → 中性；缺口 ≥ 25pt → 柔和负向暖砖色（不刺眼） */
 function gapBackground(gap: number): string {
   if (gap <= 0) return "var(--surface-2)";
   const ratio = Math.min(1, gap / 0.25);
   return `color-mix(in oklab, var(--negative) ${Math.round(
-    18 + ratio * 44,
+    12 + ratio * 32,
   )}%, var(--surface-2))`;
 }
 
@@ -122,7 +122,7 @@ export function ModuleTreemap({
         ariaLabel ??
         `六模块题库量 Treemap，合计 ${sum} 题；颜色越深缺口越大`
       }
-      className="relative w-full overflow-hidden rounded-lg border border-line"
+      className="relative w-full overflow-hidden rounded-card border border-line"
       style={{ height }}
     >
       {tiles.map((tile) => {
@@ -131,7 +131,7 @@ export function ModuleTreemap({
         return (
           <div
             key={tile.datum.name}
-            className="absolute overflow-hidden border border-canvas/60 p-2"
+            className="absolute overflow-hidden border border-canvas/80 p-2.5"
             style={{
               left: `${tile.x}%`,
               top: `${tile.y}%`,
@@ -146,11 +146,11 @@ export function ModuleTreemap({
           >
             <div
               data-treemap-label
-              className="w-fit max-w-full rounded-[4px] bg-surface px-1.5 py-1"
+              className="w-fit max-w-full rounded-[6px] border border-line bg-surface/95 px-2 py-1"
             >
               <p
                 className={cn(
-                  "truncate text-[12px] font-semibold text-ink",
+                  "truncate text-[12px] font-medium text-ink",
                   showDetails ? undefined : "text-2xs",
                 )}
               >

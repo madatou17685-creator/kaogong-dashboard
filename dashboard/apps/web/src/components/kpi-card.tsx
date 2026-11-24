@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import { ArrowDown, ArrowRight, ArrowUp } from "lucide-react";
 import { Sparkline } from "@/components/sparkline";
 import { cn } from "@/lib/cn";
 
@@ -29,7 +30,7 @@ const TONE_CLASS: Record<KpiDelta["tone"], string> = {
 };
 
 function DeltaBadge({ delta }: { delta: KpiDelta }) {
-  const arrow = delta.value > 0 ? "↑" : delta.value < 0 ? "↓" : "→";
+  const Icon = delta.value > 0 ? ArrowUp : delta.value < 0 ? ArrowDown : ArrowRight;
   const sign = delta.value > 0 ? "+" : "";
 
   return (
@@ -39,7 +40,7 @@ function DeltaBadge({ delta }: { delta: KpiDelta }) {
         TONE_CLASS[delta.tone],
       )}
     >
-      <span aria-hidden>{arrow}</span>
+      <Icon className="size-3 shrink-0" aria-hidden />
       <span>
         {sign}
         {delta.value}
@@ -64,19 +65,19 @@ export function KpiCard({
   return (
     <div
       className={cn(
-        "flex flex-col rounded-card border border-line bg-surface p-5",
+        "flex flex-col rounded-card border border-line bg-surface p-5 sm:p-6",
         className,
       )}
     >
       <div className="flex items-start justify-between gap-3">
-        <p className="text-xs text-muted">{title}</p>
+        <p className="text-xs font-medium text-muted">{title}</p>
         {sparkline && sparkline.length > 0 ? (
           <Sparkline values={sparkline} label={sparklineLabel} />
         ) : null}
       </div>
 
       <p
-        className="mt-3 flex items-baseline gap-1.5 text-3xl font-semibold tracking-tight num text-ink"
+        className="mt-3 flex items-baseline gap-1.5 text-[1.75rem] font-medium leading-tight tracking-tight num text-ink"
         title={valueTitle}
       >
         <span>{value}</span>

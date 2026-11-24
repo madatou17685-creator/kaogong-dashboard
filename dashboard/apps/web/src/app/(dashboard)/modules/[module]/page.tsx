@@ -67,7 +67,7 @@ function Header({
         <Link
           href="/modules"
           prefetch={false}
-          className="tap-control inline-flex h-9 items-center gap-1.5 rounded-lg border border-line bg-surface px-3 text-xs text-muted transition-colors hover:border-line-strong hover:text-ink"
+          className="tap-control inline-flex h-9 items-center gap-1.5 rounded-control border border-line bg-surface px-3 text-xs text-muted transition-colors hover:border-line-strong hover:bg-surface-2 hover:text-ink"
         >
           <ArrowLeft className="size-3.5" aria-hidden />
           返回模块总览
@@ -79,11 +79,11 @@ function Header({
 
 function ScopeBar() {
   return (
-    <div className="flex items-start gap-2 border-l border-accent/40 pl-3 text-xs leading-5 text-muted">
+    <div className="flex items-start gap-2 rounded-control border border-line bg-surface-2/50 px-3.5 py-2.5 text-xs leading-5 text-muted">
       <Info className="mt-0.5 size-3.5 shrink-0 text-accent" aria-hidden />
       <p>
         <span className="font-medium text-ink">口径</span>
-        <span className="mx-2 text-subtle">|</span>
+        <span className="mx-2 text-subtle">·</span>
         模块/考点掌握度用报告口径（已答为分母）；覆盖率分母是题库量；
         优先级指数只用于排序，不是提分预测。未接触考点 n=0，不显示正确率。
       </p>
@@ -156,7 +156,7 @@ async function ModuleDetailContent({
   };
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-8">
       <Header
         moduleName={moduleName}
         capturedAt={data.snapshotCapturedAt}

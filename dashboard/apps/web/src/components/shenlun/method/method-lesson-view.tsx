@@ -378,7 +378,7 @@ export function ShenlunMethodLessonView({
               {block.pairs.map((pair, idx) => (
                 <div key={idx} className="space-y-1.5 px-4 py-3">
                   {pair.label && (
-                    <span className="inline-block rounded-[2px] bg-surface-2 px-1.5 py-0.5 font-mono text-[10px] text-subtle">
+                    <span className="inline-block rounded-md bg-surface-2 px-1.5 py-0.5 font-mono text-2xs text-subtle">
                       {pair.label}
                     </span>
                   )}
@@ -609,7 +609,7 @@ export function ShenlunMethodLessonView({
                 );
                 return (
                   <div key={p.id} className="space-y-1">
-                    <p className="px-2 font-mono text-[10px] uppercase tracking-wider text-subtle">
+                    <p className="px-2 font-mono text-2xs uppercase tracking-wider text-subtle">
                       {p.ordinal} · {p.title}
                     </p>
                     <ul className="space-y-0.5">
@@ -634,7 +634,7 @@ export function ShenlunMethodLessonView({
                               )}
                             >
                               <span className="flex min-w-0 items-center gap-1.5">
-                                <span className="font-mono text-[10px] opacity-75">
+                                <span className="font-mono text-2xs opacity-75">
                                   {item.code}
                                 </span>
                                 <span className="truncate">
@@ -672,20 +672,20 @@ export function ShenlunMethodLessonView({
               {lesson.errorCauses.slice(0, 3).map((c) => (
                 <span
                   key={c}
-                  className="rounded-[2px] border border-line bg-surface-2 px-1.5 py-0.5 text-[10px] text-muted"
+                  className="rounded-md border border-line bg-surface-2 px-1.5 py-0.5 text-2xs text-muted"
                 >
                   治「{SHENLUN_ERROR_CAUSE_META[c].shortLabel}」
                 </span>
               ))}
             </div>
-            <h1 className="font-display text-2xl font-semibold tracking-tight text-ink">
+            <h1 className="font-display text-2xl font-normal tracking-tight text-ink">
               {lesson.code} · {lesson.title}
             </h1>
             <p className="text-sm leading-6 text-muted">{lesson.summary}</p>
 
             {/* 顶部 3 条硬核心法 */}
-            <div className="rounded-card border border-mark/35 bg-mark/5 p-3.5">
-              <p className="font-mono text-[10px] font-semibold uppercase tracking-wider text-mark">
+            <div className="rounded-card border border-accent/25 bg-accent-soft p-4">
+              <p className="font-mono text-2xs font-medium uppercase tracking-wider text-accent-strong dark:text-accent">
                 本节核心心法（考前 10 秒速记）
               </p>
               <ul className="mt-2 space-y-1.5 text-xs leading-5 text-ink">
@@ -743,7 +743,7 @@ export function ShenlunMethodLessonView({
                       </span>
                       <span
                         className={cn(
-                          "shrink-0 rounded-[2px] px-1.5 py-0.5 text-[10px] font-medium",
+                          "shrink-0 rounded-md px-1.5 py-0.5 text-2xs font-medium",
                           badge.cls,
                         )}
                       >
@@ -830,7 +830,7 @@ export function ShenlunMethodLessonView({
                   setNoteSavedHint("");
                 }}
                 placeholder="记下你最容易忘的一条口诀或常踩的坑…"
-                className="w-full rounded-control border border-line bg-canvas/60 px-3 py-2 text-xs leading-5 text-ink placeholder:text-subtle focus:border-accent focus:outline-none"
+                className="w-full rounded-control border border-line bg-canvas/60 px-3 py-2 text-xs leading-5 text-ink placeholder:text-subtle focus:border-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
               />
               <div className="flex justify-end">
                 <button

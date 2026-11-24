@@ -38,7 +38,7 @@ export interface VolumeAccuracyChartProps {
 }
 
 const AXIS_TICK = { fill: "var(--subtle)", fontSize: 11 } as const;
-const GRID_STROKE = "var(--line)";
+const GRID_STROKE = "var(--chart-grid)";
 
 function tickDates(dates: readonly string[]): string[] {
   if (dates.length <= 1) return [...dates];
@@ -64,7 +64,7 @@ function ChartTooltip({
   if (!row) return null;
 
   return (
-    <div className="rounded-card border border-line bg-surface px-3 py-2 text-xs text-ink shadow-none">
+    <div className="rounded-control border border-line bg-surface px-3 py-2 text-xs text-ink shadow-none">
       <p className="font-medium num">{String(label ?? row.date)}</p>
       <p className="mt-1 text-muted">
         题量 <span className="num text-ink">{formatInt(row.answered)}</span>
@@ -163,10 +163,10 @@ export function VolumeAccuracyChart({
             dataKey="answered"
             name="题量"
             fill="var(--accent)"
-            fillOpacity={0.35}
+            fillOpacity={0.24}
             stroke="var(--accent)"
-            strokeOpacity={0.6}
-            radius={[2, 2, 0, 0]}
+            strokeOpacity={0.45}
+            radius={[3, 3, 0, 0]}
             maxBarSize={18}
             isAnimationActive={false}
           />

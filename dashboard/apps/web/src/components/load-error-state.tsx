@@ -27,7 +27,7 @@ export function LoadErrorState({ failure }: { failure: LoadFailure }) {
       retry={
         <Link
           href="/overview"
-          className="inline-flex h-9 items-center rounded-lg border border-line bg-surface px-3 text-xs text-ink transition-colors hover:border-line-strong hover:bg-surface-2"
+          className="inline-flex h-9 items-center rounded-control border border-line bg-surface px-3 text-xs text-ink transition-colors hover:border-line-strong hover:bg-surface-2"
         >
           回总览
         </Link>

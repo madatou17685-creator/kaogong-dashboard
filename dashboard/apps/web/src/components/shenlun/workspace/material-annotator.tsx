@@ -464,7 +464,7 @@ export function MaterialAnnotator({
             id={`sl2-mat-${material.materialId}`}
             className="space-y-3"
           >
-            <header className="sticky top-0 z-10 -mx-5 border-y border-line/70 bg-surface/95 px-5 py-1.5 backdrop-blur-xs">
+            <header className="sticky top-0 z-10 -mx-5 border-y border-line bg-surface px-5 py-2">
               <div className="flex items-baseline justify-between gap-2">
                 <h3 className="font-serif text-sm font-semibold text-ink">
                   {material.label}

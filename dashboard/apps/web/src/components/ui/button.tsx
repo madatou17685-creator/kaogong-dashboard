@@ -12,21 +12,21 @@ export type ButtonSize = "sm" | "md" | "lg" | "icon";
 
 const VARIANT_CLASS: Record<ButtonVariant, string> = {
   primary:
-    "border-accent bg-accent text-accent-ink hover:border-accent-strong hover:bg-accent-strong",
-  mark: "border-mark bg-mark text-mark-ink hover:border-mark-strong hover:bg-mark-strong",
+    "border-ink bg-ink text-canvas hover:opacity-90",
+  mark: "border-accent bg-accent text-accent-ink hover:border-accent-strong hover:bg-accent-strong",
   secondary:
     "border-line bg-surface text-ink hover:border-line-strong hover:bg-surface-2",
   ghost:
     "border-transparent bg-transparent text-muted hover:bg-surface-2 hover:text-ink",
   danger:
-    "border-negative/40 bg-negative-soft text-negative hover:bg-negative/15",
+    "border-negative/30 bg-negative-soft text-negative hover:bg-negative/15",
 };
 
 const SIZE_CLASS: Record<ButtonSize, string> = {
-  sm: "h-8 px-2.5 text-xs",
-  md: "h-10 px-4 text-sm",
+  sm: "h-8 px-3 text-xs",
+  md: "h-9 px-4 text-sm",
   lg: "h-11 px-5 text-sm",
-  icon: "size-10",
+  icon: "size-9",
 };
 
 export function buttonStyles({

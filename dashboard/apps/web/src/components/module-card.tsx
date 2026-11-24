@@ -87,7 +87,7 @@ export function ModuleCard({
 
       <div className="mt-5 flex items-baseline justify-between gap-3">
         <div>
-          <p className="text-[2.5rem] font-semibold leading-none tracking-tight num text-ink">
+          <p className="font-display text-[2.25rem] font-normal leading-none tracking-tight num text-ink">
             {formatPercent(data.accuracy, 1)}
           </p>
           <p className="mt-1.5 text-2xs text-subtle">正确率 · 已答为分母</p>
@@ -98,13 +98,13 @@ export function ModuleCard({
       </div>
 
       <div className="mt-5">
-        <div className="relative h-1.5 rounded-full bg-surface-3">
+        <div className="relative h-1 rounded-full bg-surface-3">
           <div
             className="absolute inset-y-0 left-0 rounded-full bg-accent"
             style={{ width: `${accuracyPct}%` }}
           />
           <span
-            className="absolute top-1/2 h-3 w-px -translate-y-1/2 bg-ink/50"
+            className="absolute top-1/2 h-2.5 w-px -translate-y-1/2 bg-ink/50"
             style={{ left: `${targetPct}%` }}
             title={`目标 ${formatPercent(data.target, 0)}`}
             aria-hidden
@@ -171,7 +171,7 @@ export function ModuleCard({
   );
 
   const shellClass =
-    "flex h-full flex-col rounded-card border border-line bg-surface p-5 transition-colors duration-150";
+    "flex h-full flex-col rounded-card border border-line bg-surface p-6 transition-colors duration-150";
 
   return (
     <div className="group relative h-full">
@@ -182,7 +182,7 @@ export function ModuleCard({
           aria-label={`查看${data.module}的考点明细`}
           className={cn(
             shellClass,
-            "hover:border-line-strong focus-visible:border-accent/50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent",
+            "hover:border-accent/40 focus-visible:border-accent/50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent",
           )}
         >
           {content}
@@ -195,7 +195,7 @@ export function ModuleCard({
         <Link
           href={tutorialHref}
           prefetch={false}
-          className="tap-control absolute right-5 top-5 z-10 inline-flex h-7 items-center gap-1 rounded-md border border-line bg-surface px-2 text-2xs text-muted transition-colors hover:border-line-strong hover:text-ink"
+          className="tap-control absolute right-5 top-5 z-10 inline-flex h-7 items-center gap-1 rounded-control border border-line bg-surface px-2.5 text-2xs text-muted transition-colors hover:border-line-strong hover:bg-surface-2 hover:text-ink"
         >
           去学
           <ArrowRight className="size-3" aria-hidden />

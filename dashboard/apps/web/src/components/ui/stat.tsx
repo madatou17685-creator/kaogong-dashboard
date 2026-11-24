@@ -58,9 +58,9 @@ export function Stat({
   className?: string;
 }) {
   return (
-    <div className={cn("flex flex-col justify-between gap-4 bg-surface p-5", className)}>
+    <div className={cn("flex flex-col justify-between gap-4 bg-surface p-5 sm:p-6", className)}>
       <div className="flex items-start justify-between gap-3">
-        <p className="text-xs text-muted">{label}</p>
+        <p className="text-xs font-medium text-muted">{label}</p>
         {delta ? (
           <span
             className={cn(
@@ -78,9 +78,9 @@ export function Stat({
       <div>
         <p
           className={cn(
-            "flex items-baseline gap-1.5 font-semibold tracking-tight num",
+            "flex items-baseline gap-1.5 font-medium tracking-tight num",
             tone === "accent" ? "text-accent" : "text-ink",
-            "text-3xl",
+            "text-[1.75rem] leading-tight",
           )}
         >
           {value}
@@ -97,7 +97,7 @@ export function Stat({
           />
         ) : null}
         {note ? (
-          <div className="mt-2 text-2xs leading-4 text-subtle">{note}</div>
+          <div className="mt-2.5 text-2xs leading-4 text-subtle">{note}</div>
         ) : null}
       </div>
     </div>

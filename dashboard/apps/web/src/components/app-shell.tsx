@@ -62,17 +62,17 @@ function Brand({ collapsed }: { collapsed: boolean }) {
   return (
     <div
       className={cn(
-        "flex h-16 items-center border-b border-line",
+        "flex h-14 items-center border-b border-line",
         collapsed ? "justify-center px-0" : "gap-3 px-5",
       )}
     >
-      <BrandMark className="size-8 shrink-0" />
+      <BrandMark className="size-7 shrink-0" />
       {collapsed ? null : (
         <span className="min-w-0">
-          <span className="block truncate text-[15px] font-semibold tracking-[0.12em] text-shell-ink">
+          <span className="block truncate font-display text-[17px] font-medium tracking-normal text-shell-ink">
             {BRAND_NAME}
           </span>
-          <span className="mt-0.5 block text-2xs tracking-wide text-shell-muted">
+          <span className="block text-2xs text-shell-muted">
             江苏 A · 本机
           </span>
         </span>
@@ -121,7 +121,7 @@ function SidebarFooter({
           aria-controls="desktop-sidebar"
           aria-keyshortcuts="["
           title={`${label}（[）`}
-          className="tap-control inline-flex size-10 shrink-0 items-center justify-center rounded-control text-shell-muted transition-colors hover:bg-ink/5 hover:text-shell-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-mark"
+          className="tap-control inline-flex size-9 shrink-0 items-center justify-center rounded-control text-shell-muted transition-colors hover:bg-ink/[0.05] hover:text-shell-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
         >
           {collapsed ? (
             <PanelLeftOpen className="size-4" aria-hidden />
@@ -164,7 +164,7 @@ function NavItems({
               <div className="mx-2 mb-2 h-px bg-line" aria-hidden />
             ) : null
           ) : (
-            <p className="px-3 pb-1 font-mono text-2xs tracking-[0.16em] text-shell-muted">
+            <p className="px-3 pb-1.5 text-2xs font-medium tracking-wide text-subtle">
               {group.label}
             </p>
           )}
@@ -183,24 +183,24 @@ function NavItems({
                   aria-current={active ? "page" : undefined}
                   title={collapsed ? item.label : undefined}
                   className={cn(
-                    "tap-control relative flex min-h-10 items-center rounded-control text-sm transition-colors duration-150",
-                    "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-mark",
+                    "tap-control relative flex min-h-9 items-center rounded-control text-[13.5px] transition-colors duration-150",
+                    "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent",
                     collapsed ? "justify-center px-0" : "gap-3 px-3",
                     active
-                      ? "bg-mark-soft text-shell-ink"
-                      : "text-shell-muted hover:bg-ink/5 hover:text-shell-ink",
+                      ? "bg-ink/[0.06] font-medium text-shell-ink"
+                      : "text-shell-muted hover:bg-ink/[0.04] hover:text-shell-ink",
                   )}
                 >
                   {active ? (
                     <span
-                      className="absolute left-0 top-1/2 h-6 w-px -translate-y-1/2 rounded-full bg-mark"
+                      className="absolute left-0 top-1/2 h-4 w-[2px] -translate-y-1/2 rounded-full bg-accent"
                       aria-hidden
                     />
                   ) : null}
                   <Icon
                     className={cn(
                       "size-4 shrink-0",
-                      active ? "text-mark" : "text-shell-muted",
+                      active ? "text-accent" : "text-shell-muted",
                     )}
                     aria-hidden
                   />
@@ -374,7 +374,7 @@ export function AppShell({
         data-shell-chrome
         className={cn(
           "sticky top-0 hidden h-dvh shrink-0 flex-col overflow-hidden border-r border-line bg-shell transition-[width] duration-150 motion-reduce:transition-none lg:flex",
-          sidebarCollapsed ? "w-16" : "w-[236px]",
+          sidebarCollapsed ? "w-16" : "w-[232px]",
         )}
       >
         <Brand collapsed={sidebarCollapsed} />
@@ -397,7 +397,7 @@ export function AppShell({
             aria-label="打开导航"
             aria-expanded={open}
             aria-controls="mobile-nav"
-            className="inline-flex size-11 shrink-0 items-center justify-center rounded-control border border-line bg-surface text-muted transition-colors hover:text-ink lg:hidden"
+            className="inline-flex size-10 shrink-0 items-center justify-center rounded-control border border-line bg-surface text-muted transition-colors hover:border-line-strong hover:text-ink lg:hidden"
           >
             <Menu className="size-4" aria-hidden />
           </button>
@@ -413,7 +413,7 @@ export function AppShell({
         <main
           id="main-content"
           tabIndex={-1}
-          className="mx-auto w-full max-w-[1360px] flex-1 px-5 py-6 lg:px-10 lg:py-8"
+          className="mx-auto w-full max-w-[1280px] flex-1 px-5 py-7 lg:px-10 lg:py-9"
         >
           {children}
         </main>
@@ -424,7 +424,7 @@ export function AppShell({
           <div
             aria-hidden
             onClick={() => setOpen(false)}
-            className="absolute inset-0 bg-black/60"
+            className="absolute inset-0 bg-ink/30 dark:bg-black/60"
           />
 
           <aside
@@ -436,12 +436,12 @@ export function AppShell({
             tabIndex={-1}
             className="relative flex h-full w-[min(86vw,300px)] flex-col border-r border-line bg-shell"
           >
-            <div className="flex h-16 items-center justify-between border-b border-line px-4">
+            <div className="flex h-14 items-center justify-between border-b border-line px-4">
               <div className="flex items-center gap-3">
-                <BrandMark className="size-8 shrink-0" />
+                <BrandMark className="size-7 shrink-0" />
                 <span
                   id="mobile-nav-title"
-                  className="text-[15px] font-semibold tracking-[0.12em] text-shell-ink"
+                  className="font-display text-[17px] font-medium tracking-normal text-shell-ink"
                 >
                   {BRAND_NAME}
                 </span>
@@ -451,7 +451,7 @@ export function AppShell({
                 type="button"
                 onClick={() => setOpen(false)}
                 aria-label="关闭导航"
-                className="inline-flex size-11 items-center justify-center rounded-control text-shell-muted transition-colors hover:bg-mark-soft hover:text-shell-ink"
+                className="inline-flex size-10 items-center justify-center rounded-control text-shell-muted transition-colors hover:bg-ink/[0.05] hover:text-shell-ink"
               >
                 <X className="size-4" aria-hidden />
               </button>

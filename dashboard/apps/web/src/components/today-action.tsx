@@ -7,30 +7,31 @@ export function TodayActionPanel({ action }: { action: TodayAction }) {
   return (
     <section
       data-today-action={action.kind}
-      className="relative flex h-full flex-col rounded-card border border-mark/40 bg-today-surface p-5 text-today-ink"
+      className="relative flex h-full flex-col rounded-card border border-accent/25 bg-today-surface p-6 text-today-ink"
     >
       <span
         aria-hidden
-        className="absolute right-0 top-0 rounded-bl-[2px] bg-mark px-2 py-1 font-mono text-2xs tracking-[0.12em] text-mark-ink"
+        className="inline-flex w-fit items-center gap-1.5 rounded-md border border-accent/25 bg-accent-soft px-2 py-0.5 text-2xs font-medium text-accent-strong dark:text-accent"
       >
-        今日
+        <span className="size-1.5 rounded-full bg-accent" />
+        今日建议
       </span>
 
       <Link
         href={action.href}
-        className="group mt-3 flex min-h-0 flex-1 flex-col rounded-[2px] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-mark"
+        className="group mt-4 flex min-h-0 flex-1 flex-col rounded-control focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent"
       >
-        <h2 className="break-words font-display text-[1.75rem] leading-tight tracking-tight text-today-ink group-hover:underline group-hover:decoration-mark group-hover:underline-offset-4">
+        <h2 className="break-words font-display text-[1.625rem] font-normal leading-snug tracking-tight text-today-ink group-hover:underline group-hover:decoration-accent group-hover:underline-offset-4">
           {action.title}
         </h2>
-        <p className="mt-2 break-words text-sm leading-6 text-today-muted">
+        <p className="mt-2.5 break-words text-sm leading-6 text-today-muted">
           {action.detail}
         </p>
         <span
           className={buttonStyles({
             variant: "mark",
             size: "md",
-            className: "mt-auto w-full justify-between",
+            className: "mt-auto pt-0 w-full justify-between",
           })}
         >
           {action.cta}
@@ -41,12 +42,12 @@ export function TodayActionPanel({ action }: { action: TodayAction }) {
       {action.kind === "keypoint" && action.tutorialHref ? (
         <Link
           href={action.tutorialHref}
-          className="mt-2.5 inline-flex items-center justify-between rounded-[6px] border border-mark/30 bg-surface-2/60 px-3 py-1.5 text-xs text-today-ink transition-colors hover:border-mark hover:bg-surface-2 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-mark"
+          className="mt-3 inline-flex items-center justify-between rounded-control border border-line bg-surface px-3 py-2 text-xs text-ink transition-colors hover:border-line-strong hover:bg-surface-2 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
         >
           <span className="truncate">
             去教程补方法：{action.tutorialLabel ?? "查看相关课时"}
           </span>
-          <ArrowRight className="ml-2 size-3.5 shrink-0" aria-hidden />
+          <ArrowRight className="ml-2 size-3.5 shrink-0 text-muted" aria-hidden />
         </Link>
       ) : null}
     </section>

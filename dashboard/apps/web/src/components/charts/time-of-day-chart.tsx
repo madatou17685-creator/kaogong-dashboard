@@ -24,7 +24,7 @@ function HourTooltip({ active, payload }: TooltipContentProps) {
   const point = payload[0]?.payload as unknown as TimeOfDayPoint | undefined;
   if (!point) return null;
   return (
-    <div className="rounded-lg border border-line bg-surface px-3 py-2 text-xs">
+    <div className="rounded-control border border-line bg-surface px-3 py-2 text-xs">
       <p className="num text-ink">
         {String(point.hour).padStart(2, "0")}:00–{String(point.hour).padStart(2, "0")}:59
       </p>
@@ -88,14 +88,14 @@ export function TimeOfDayChart({
             cursor={{ fill: "var(--surface-2)" }}
             content={(props: TooltipContentProps) => <HourTooltip {...props} />}
           />
-          <Bar dataKey="sessions" isAnimationActive={false} radius={[2, 2, 0, 0]}>
+          <Bar dataKey="sessions" isAnimationActive={false} radius={[3, 3, 0, 0]}>
             {data.map((point) => (
               <Cell
                 key={point.hour}
                 fill={
                   point.hour === peakHour ? "var(--accent)" : "var(--muted)"
                 }
-                fillOpacity={point.hour === peakHour ? 1 : 0.35}
+                fillOpacity={point.hour === peakHour ? 1 : 0.25}
               />
             ))}
           </Bar>

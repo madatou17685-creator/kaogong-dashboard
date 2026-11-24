@@ -12,6 +12,7 @@ import {
 import { ExamDateForm } from "@/components/exam-date-form";
 import { Panel } from "@/components/panel";
 import { EmptyState, Skeleton } from "@/components/states";
+import { ButtonLink } from "@/components/ui/button";
 import { PageHeader } from "@/components/ui/page-header";
 import { cn } from "@/lib/cn";
 import { formatDateTime, formatInt } from "@/lib/format";
@@ -31,20 +32,12 @@ function Header() {
       description="蓝图、考期与同步状态；写库由 collector 执行，页面本身只读。"
       actions={
         <>
-          <Link
-            href="/plan"
-            prefetch={false}
-            className="inline-flex h-8 items-center rounded-lg border border-line bg-surface px-2.5 text-xs text-muted transition-colors hover:border-line-strong hover:text-ink"
-          >
+          <ButtonLink href="/plan" prefetch={false} variant="secondary" size="sm">
             计划
-          </Link>
-          <Link
-            href="/overview"
-            prefetch={false}
-            className="inline-flex h-8 items-center rounded-lg border border-line bg-surface px-2.5 text-xs text-muted transition-colors hover:border-line-strong hover:text-ink"
-          >
+          </ButtonLink>
+          <ButtonLink href="/overview" prefetch={false} variant="secondary" size="sm">
             总览
-          </Link>
+          </ButtonLink>
         </>
       }
     />
@@ -53,11 +46,11 @@ function Header() {
 
 function ScopeNotice() {
   return (
-    <div className="flex items-start gap-2 border-l border-accent/40 pl-3 text-xs leading-5 text-muted">
+    <div className="flex items-start gap-2 rounded-control border border-line bg-surface-2/50 px-3.5 py-2.5 text-xs leading-5 text-muted">
       <Info className="mt-0.5 size-3.5 shrink-0 text-accent" aria-hidden />
       <p>
         <span className="font-medium text-ink">写路径</span>
-        <span className="mx-2 text-subtle">|</span>
+        <span className="mx-2 text-subtle">·</span>
         Server Action 只做转发；collector 的 settings writer 重新校验后单事务写库。
         蓝图表只接受白名单 7 行（当前江苏A），模块名/父子关系只读。
       </p>
@@ -81,7 +74,7 @@ function RunLine({
   hint?: string;
 }) {
   return (
-    <div className="rounded-lg bg-surface-2 px-3 py-2.5">
+    <div className="rounded-control border border-line bg-surface-2/40 px-3.5 py-3">
       <div className="flex items-baseline justify-between gap-2">
         <p className="text-xs text-muted">{label}</p>
         {run ? (
@@ -132,9 +125,9 @@ function SyncStatus({ data }: { data: SettingsPageData }) {
 
   return (
     <div className="space-y-4">
-      <div className="rounded-lg bg-surface-2 p-4">
+      <div className="rounded-control border border-line bg-surface-2/40 p-4">
         <p className="text-xs text-muted">数据截至</p>
-        <p className="mt-1 text-2xl font-semibold tracking-tight num text-ink">
+        <p className="mt-1 text-2xl font-medium tracking-tight num text-ink">
           {formatDateTime(sync.dataAsOf)}
         </p>
         <p className="mt-1 text-2xs text-subtle">
@@ -143,7 +136,7 @@ function SyncStatus({ data }: { data: SettingsPageData }) {
       </div>
 
       {sync.dataAsOf === null ? (
-        <p className="border-l border-warning/50 pl-3 text-2xs leading-5 text-warning">
+        <p className="rounded-control border border-warning/25 bg-warning-soft px-3 py-2 text-2xs leading-5 text-warning">
           还没有成功同步过数据。首次请按总览页引导跑全量（history → reports →
           details）；之后可用右上角刷新或{" "}
           <code className="font-mono">npm run sync -- --incremental</code>。
@@ -151,15 +144,15 @@ function SyncStatus({ data }: { data: SettingsPageData }) {
       ) : null}
 
       <div className="grid gap-3 sm:grid-cols-2">
-        <div className="rounded-lg bg-surface-2 p-4">
+        <div className="rounded-control border border-line bg-surface-2/40 p-4">
           <p className="text-xs text-muted">待处理 report</p>
-          <p className="mt-1 text-2xl font-semibold tracking-tight num text-ink">
+          <p className="mt-1 text-2xl font-medium tracking-tight num text-ink">
             {formatInt(sync.pendingReport)}
           </p>
         </div>
-        <div className="rounded-lg bg-surface-2 p-4">
+        <div className="rounded-control border border-line bg-surface-2/40 p-4">
           <p className="text-xs text-muted">待处理 detail</p>
-          <p className="mt-1 text-2xl font-semibold tracking-tight num text-ink">
+          <p className="mt-1 text-2xl font-medium tracking-tight num text-ink">
             {formatInt(sync.pendingDetail)}
           </p>
         </div>
@@ -207,11 +200,11 @@ function LocalDocs() {
   ];
 
   return (
-    <ul className="divide-y divide-line overflow-hidden rounded-lg bg-surface-2">
+    <ul className="divide-y divide-line overflow-hidden rounded-control border border-line bg-surface">
       {docs.map((doc) => (
         <li
           key={doc.file}
-          className="p-3"
+          className="p-3.5"
         >
           <p className="text-xs font-medium text-ink">{doc.label}</p>
           <a
@@ -270,7 +263,7 @@ async function SettingsContent() {
   }
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-8">
       <Header />
       <ScopeNotice />
 
@@ -346,7 +339,7 @@ async function SettingsContent() {
 
 function SettingsSkeleton() {
   return (
-    <div className="space-y-6">
+    <div className="space-y-8">
       <Skeleton className="h-12" />
       <Skeleton className="h-10" />
       <div className="grid gap-6 xl:grid-cols-[1.6fr_1fr]">
