@@ -1,7 +1,14 @@
 import type {
   RawBlock,
+  RawChecklistBlock,
+  RawCompareBlock,
+  RawCtaPanelBlock,
   RawExampleRevealBlock,
+  RawFlowBlock,
+  RawKeyPointBlock,
   RawMaterialGroup,
+  RawMindMapBlock,
+  RawMindMapNode,
   RawPage,
   RawRichParagraph,
   RawRichParagraphs,
@@ -129,6 +136,199 @@ export function gridTable(
     columns,
     rows,
     ...extra,
+  };
+}
+
+export interface KeyPointItemSpec {
+  label?: string;
+  text: string;
+}
+
+export function keyPointBlock(
+  id: string,
+  title: string,
+  points: readonly KeyPointItemSpec[],
+): RawKeyPointBlock {
+  return {
+    id,
+    type: "key-point",
+    title,
+    points: points.map((pt) => ({
+      ...(pt.label ? { label: pt.label } : {}),
+      content: p(pt.text),
+    })),
+  };
+}
+
+export function warningBlock(
+  id: string,
+  title: string,
+  lines: readonly string[],
+): RawBlock {
+  return {
+    id,
+    type: "callout",
+    variant: "warning",
+    title,
+    content: ps(...lines),
+  };
+}
+
+export function checklistBlock(
+  id: string,
+  title: string,
+  items: readonly string[],
+): RawChecklistBlock {
+  return {
+    id,
+    type: "checklist",
+    title,
+    items: items.map((text, idx) => ({
+      id: `${id}-item-${idx + 1}`,
+      checked: true,
+      content: p(text),
+    })),
+  };
+}
+
+export function flowBlock(
+  id: string,
+  title: string,
+  steps: ReadonlyArray<{ title: string; desc: string }>,
+  layout: "horizontal" | "vertical" = "horizontal",
+): RawFlowBlock {
+  return {
+    id,
+    type: "flow",
+    title,
+    layout,
+    steps: steps.map((s) => ({
+      title: s.title,
+      description: p(s.desc),
+    })),
+  };
+}
+
+export function compareBlock(
+  id: string,
+  spec: {
+    title: string;
+    leftTitle: string;
+    rightTitle: string;
+    leftItems: readonly string[];
+    rightItems: readonly string[];
+  },
+): RawCompareBlock {
+  return {
+    id,
+    type: "compare",
+    title: spec.title,
+    leftTitle: spec.leftTitle,
+    rightTitle: spec.rightTitle,
+    leftItems: spec.leftItems.map((text) => ({ content: p(text) })),
+    rightItems: spec.rightItems.map((text) => ({ content: p(text) })),
+  };
+}
+
+export interface MindMapChildSpec {
+  id?: string;
+  title: string;
+  subtitle?: string;
+  badge?: string;
+  tone?: string;
+  compactHidden?: boolean;
+}
+
+export interface MindMapBranchSpec {
+  id?: string;
+  title: string;
+  subtitle?: string;
+  badge?: string;
+  tone?: string;
+  compactHidden?: boolean;
+  children?: readonly MindMapChildSpec[];
+}
+
+export function mindMapBlock(
+  id: string,
+  spec: {
+    title: string;
+    rootTitle: string;
+    rootSubtitle?: string;
+    rootTone?: string;
+    branches: readonly MindMapBranchSpec[];
+    footerFlow?: {
+      title?: string;
+      steps: ReadonlyArray<{ title: string; tone?: string }>;
+    };
+    withToggle?: boolean;
+  },
+): RawMindMapBlock {
+  const branches: RawMindMapNode[] = spec.branches.map((b, bIdx) => ({
+    id: b.id ?? `${id}-b${bIdx + 1}`,
+    title: b.title,
+    ...(b.subtitle ? { subtitle: p(b.subtitle) } : {}),
+    ...(b.badge ? { badge: b.badge } : {}),
+    ...(b.tone ? { tone: b.tone } : {}),
+    ...(b.compactHidden ? { compactHidden: true } : {}),
+    ...(b.children
+      ? {
+          children: b.children.map((c, cIdx) => ({
+            id: c.id ?? `${id}-b${bIdx + 1}-c${cIdx + 1}`,
+            title: c.title,
+            ...(c.subtitle ? { subtitle: p(c.subtitle) } : {}),
+            ...(c.badge ? { badge: c.badge } : {}),
+            ...(c.tone ? { tone: c.tone } : {}),
+            ...(c.compactHidden ? { compactHidden: true } : {}),
+          })),
+        }
+      : {}),
+  }));
+
+  const hasCompactHidden = spec.branches.some(
+    (b) => b.compactHidden || b.children?.some((c) => c.compactHidden),
+  );
+
+  return {
+    id,
+    type: "mind-map",
+    title: spec.title,
+    rootTitle: spec.rootTitle,
+    ...(spec.rootSubtitle ? { rootSubtitle: p(spec.rootSubtitle) } : {}),
+    rootTone: spec.rootTone ?? "orange",
+    branches,
+    ...(spec.footerFlow
+      ? {
+          footerFlow: {
+            ...(spec.footerFlow.title ? { title: spec.footerFlow.title } : {}),
+            steps: [...spec.footerFlow.steps],
+          },
+        }
+      : {}),
+    ...(spec.withToggle || hasCompactHidden
+      ? {
+          modeToggle: {
+            defaultMode: "compact",
+            compactLabel: "精简口诀",
+            fullLabel: "完整细节",
+          },
+        }
+      : {}),
+  };
+}
+
+export function ctaNextLesson(
+  id: string,
+  title: string,
+  description: string,
+  actions: ReadonlyArray<{ label: string; targetPageId: string }>,
+): RawCtaPanelBlock {
+  return {
+    id,
+    type: "cta-panel",
+    title,
+    content: [p(description)],
+    actions: [...actions],
   };
 }
 

@@ -1,4 +1,17 @@
-import { p, ps, q, materialSet, gridTable, type YituowuLessonPlan } from "./helpers.ts";
+import {
+  p,
+  ps,
+  q,
+  materialSet,
+  gridTable,
+  keyPointBlock,
+  warningBlock,
+  checklistBlock,
+  flowBlock,
+  mindMapBlock,
+  ctaNextLesson,
+  type YituowuLessonPlan,
+} from "./helpers.ts";
 
 export const CH2_LESSONS: YituowuLessonPlan[] = [
   // =========================================================================
@@ -98,6 +111,75 @@ export const CH2_LESSONS: YituowuLessonPlan[] = [
             { title: "4. 推理/推矛盾", description: p("由确定件触发箭头或逆否，排掉矛盾分支。") },
           ],
         },
+        keyPointBlock("ytw-c2-p1-key", "队列条件读题瞬间反应表", [
+          {
+            label: "确定切分",
+            text: "给出 A＝3 立刻左右切段；给出 A＝2 or 4，另一人占 2 瞬间锁定 A＝4。",
+          },
+          {
+            label: "跨度绑定",
+            text: "「中间隔 k 人」等价于位置差 k＋1；先挑跨度最大的绑定块进剩余空格卡位。",
+          },
+          {
+            label: "隔离封锁",
+            text: "已知 X 位置且 X / Y，第一时间划掉 X 的左右紧邻两格。",
+          },
+        ]),
+        mindMapBlock("ytw-c2-p1-mindmap", {
+          title: "队列五类条件决策脑图",
+          rootTitle: "队列一步推理系统",
+          rootSubtitle: "读条件先翻译成符号，再压出隐含禁区",
+          withToggle: true,
+          branches: [
+            {
+              title: "优先落位层",
+              badge: "先读先用",
+              tone: "orange",
+              children: [
+                { title: "确定类 A＝k / A≠k", subtitle: "直接填格并切割左右连续区间" },
+                { title: "二选一 A＝2 or 4", subtitle: "只要 2 被别人占走立刻确定 4" },
+              ],
+            },
+            {
+              title: "空间压缩层",
+              badge: "中枢联动",
+              tone: "blue",
+              children: [
+                { title: "顺序串联 A＜B＜C", subtitle: "全题只用同一个＜方向，瞬间卡掉首尾禁区" },
+                { title: "绑定（A B）/ [E _ _ F]", subtitle: "先辨可否互换，再用跨度＝间隔＋1试放" },
+              ],
+            },
+            {
+              title: "碰撞收口层",
+              badge: "绝杀排除",
+              tone: "green",
+              children: [
+                { title: "隔离 A / B", subtitle: "与「恰隔 1 个（A _ B）」彻底分开，定一封两邻" },
+                { title: "逻辑箭头 P→Q", subtitle: "假设某位置代入后件撞绑定，直接推翻前件", compactHidden: true },
+              ],
+            },
+          ],
+          footerFlow: {
+            title: "标号落位动作链",
+            steps: [
+              { title: "定格切段", tone: "orange" },
+              { title: "串联去头尾", tone: "blue" },
+              { title: "大块塞空", tone: "green" },
+              { title: "逆否收尾", tone: "slate" },
+            ],
+          },
+        }),
+        checklistBlock("ytw-c2-p1-checklist", "队列基础题考场自检清单", [
+          "全题所有顺序条件已统一为同一个不等号方向（全部＜或全部＞），没有半路反写。",
+          "“相邻”已标明（可互换）还是 [固定前后]，没有漏掉另一种顺序。",
+          "“间隔 2 个”已按位置差 +3 计算，“紧挨前后”和“之前某位置”没有混为一谈。",
+        ]),
+        ctaNextLesson(
+          "ytw-c2-p1-cta",
+          "下一节：纯顺序、身份约束与对称元素",
+          "把五类条件熟练变成条件反射后，继续进阶「2.2 纯顺序、顺序+身份与对称元素技巧」。",
+          [{ label: "进入 2.2 纯顺序与对称元素 →", targetPageId: "yituowu-c2-p2" }],
+        ),
         {
           id: "ytw-c2-p1-h3",
           type: "section-heading",
@@ -342,6 +424,56 @@ export const CH2_LESSONS: YituowuLessonPlan[] = [
             },
           ],
         },
+        warningBlock("ytw-c2-p2-warn", "纯顺序与身份题四大踩坑红线", [
+          "“条件未提及元素”是万能自由人：题干没提的书/人可以插在任一未锁死空位，禁止误选「一定在某位」。",
+          "“每人之间相隔”与“某身份前必是另一身份”要注意首尾边界（例如“每个外国选手前一名都是中国选手”直接否决外国=第 1 位）。",
+          "选非题（以下除哪项外均可推出）问的是找“推不出”，三个成立选项只是可能或必真，唯一那个能举出反例的就是答案。",
+        ]),
+        mindMapBlock("ytw-c2-p2-mindmap", {
+          title: "顺序+身份与对称元素速判脑图",
+          rootTitle: "属性叠加三大秒杀技",
+          rootSubtitle: "识别对称与身份占格，少枚举一半情况",
+          withToggle: true,
+          branches: [
+            {
+              title: "对称元素同进同出",
+              badge: "秒排半数选项",
+              tone: "orange",
+              children: [
+                { title: "判定条件", subtitle: "A 与 B 出现的所有条件完全对称、互换不改题意" },
+                { title: "秒杀用法", subtitle: "必真题排除只含 A 不含 B 的项；可真题 A/B 同位置等价" },
+              ],
+            },
+            {
+              title: "身份计数绑定",
+              badge: "卡死首尾",
+              tone: "blue",
+              children: [
+                { title: "同性不相邻", subtitle: "k 个同性别不相邻至少需 2k−1 个空位，男多必呈穿插交替" },
+                { title: "身份嵌套绑定", subtitle: "先合并 [A 前必为 B] 成大块，直接划掉 A=1 或 B=末位" },
+              ],
+            },
+            {
+              title: "隐身自由人排查",
+              badge: "防挖坑",
+              tone: "rose",
+              children: [
+                { title: "未提元素", subtitle: "自由落入空缝，常是“一定在第 N 位”干扰项的爆破点", compactHidden: true },
+              ],
+            },
+          ],
+        }),
+        checklistBlock("ytw-c2-p2-checklist", "2.2 做题过程防错检查清单", [
+          "已圈出题干中的“对称元素对”（限制条件完全一致的两人或两物），避免单独选中其中一个。",
+          "“男不相邻 / 某国籍不首位”等身份限制已先算最小占格长度，再往总位次里放。",
+          "遇到只字未提的自由元素时，已尝试把它放到最首或最尾来反驳“一定为真”干扰项。",
+        ]),
+        ctaNextLesson(
+          "ytw-c2-p2-cta",
+          "下一节：空间满额隔离与大跨度相交",
+          "当常规顺序推不动时，多半触发了数量满额或跨度超长必相交——进入「2.3 进阶高能三大模型」。",
+          [{ label: "进入 2.3 三大进阶模型 →", targetPageId: "yituowu-c2-p3" }],
+        ),
         {
           id: "ytw-c2-p2-h2",
           type: "section-heading",
@@ -561,6 +693,57 @@ export const CH2_LESSONS: YituowuLessonPlan[] = [
             },
           ],
         },
+        warningBlock("ytw-c2-p3-warn", "三大进阶模型高危误区红线", [
+          "圆桌面向圆心就坐时，最易把“A 的左侧”错看成逆时针！记住口诀：低头坐进圆里看，左顺右逆、对面相隔 N/2。",
+          "空间满额模型里，若两个元素之和恰好等于容器总数 N，先核查“同一容器是否禁止双份同元素（或两者互斥）”，两条件全齐才能触发剩余元素全隔离。",
+          "大跨度相交题绝不只存在一种交错方式，务必先试左靠与右靠两极端交叠构型。",
+        ]),
+        mindMapBlock("ytw-c2-p3-mindmap", {
+          title: "高难题三大破局触发器脑图",
+          rootTitle: "一眼识别天花板题型",
+          rootSubtitle: "见到“每天2场 / 超长间隔 / 圆桌左右”即切换高级模板",
+          withToggle: true,
+          branches: [
+            {
+              title: "空间满额隔离",
+              badge: "Σ=容器数",
+              tone: "orange",
+              children: [
+                { title: "触发器：m + n = N", subtitle: "互斥两类元素数之和等于 N 个槽位" },
+                { title: "直接结论", subtitle: "每槽各占 1 席 ⇒ 剩余元素每槽至多 1 个，两两永不同槽" },
+              ],
+            },
+            {
+              title: "大跨度必相交",
+              badge: "m+n＞N",
+              tone: "blue",
+              children: [
+                { title: "触发器：两跨度之和超总长", subtitle: "平铺放不下，只能把短块插进长块内部或两侧交错" },
+                { title: "收敛结论", subtitle: "全盘瞬间收敛至 2 类主干结构", compactHidden: true },
+              ],
+            },
+            {
+              title: "圆桌环形排列",
+              badge: "左顺右逆",
+              tone: "green",
+              children: [
+                { title: "面向圆心坐标系", subtitle: "左手边＝顺时针；右手边＝逆时针；相对＝正对面" },
+                { title: "落笔动作", subtitle: "先固定第 1 个确定人物在 12 点钟方向，再挂绑定" },
+              ],
+            },
+          ],
+        }),
+        checklistBlock("ytw-c2-p3-checklist", "高能进阶题考前复核清单", [
+          "每天放 2 个元素但总数凑齐时，第一时间核对某互斥双色总数是否等于天数。",
+          "两个“间隔 3/4 人”的零件共存时，优先加总最小跨度看是否超过队列总长。",
+          "圆桌题先固定唯一锚点在正上方，顺逆时针标号写清后再动笔连线。",
+        ]),
+        ctaNextLesson(
+          "ytw-c2-p3-cta",
+          "下一节：天花板综合实战 · 2021 国考 8 房间",
+          "带着“大跨度必相交”模型，进入「2.4 大跨度难题专练：2021 国考 8 房间全解（5 问）」。",
+          [{ label: "进入 2.4 8 房间真题精讲 →", targetPageId: "yituowu-c2-p4" }],
+        ),
         {
           id: "ytw-c2-p3-h2",
           type: "section-heading",
@@ -855,6 +1038,74 @@ export const CH2_LESSONS: YituowuLessonPlan[] = [
             "2021 国考 8 房间合法主干构型总览（①内甲↔丙可互换、④内辛↔戊可互换）",
           ),
         },
+        keyPointBlock("ytw-c2-p4-key", "8 房间破局核心三步", [
+          {
+            label: "第一步 · 算跨度总账",
+            text: "①（甲 _ _ _ 丙）占 5 格，②（乙 _ _ 己）占 4 格，③ [丁 _ _ 庚] 占 4 格，④（辛 _ 戊）占 3 格；若①④平铺占满 8 格，剩下的散落空位放不下任何跨度 4 零件。",
+          },
+          {
+            label: "第二步 · 锁定两种交叠",
+            text: "①④必须交错共占 6 格，只在左侧或右侧留出 2 个对称空位；正好让跨度 4 的②和③以交错（1-4/2-5 或 4-7/5-8）填入，全局只剩 2 类主干。",
+          },
+          {
+            label: "第三步 · 无附加问可继承",
+            text: "第 1 问无附加条件，其排出的全部主干就是第 2~5 问的通用底图；后面每问只要在底图上筛选满足附加条件的分支即可秒杀。",
+          },
+        ]),
+        flowBlock("ytw-c2-p4-flow", "2021 国考 8 房间主干推导链", [
+          { title: "1. 标零件跨度", desc: "①=5格、②=4格、③=4格(单向)、④=3格" },
+          { title: "2. 否决①④平铺", desc: "5+3=8 导致中间被①隔断，②③无连续4格跨度" },
+          { title: "3. 相交留空 1,2,4,5 / 4,5,7,8", desc: "①④咬合占6格，②③互插占余4格" },
+          { title: "4. 携带底图刷 5 问", desc: "问2~问5只在两种底图内过滤对称互换" },
+        ]),
+        warningBlock("ytw-c2-p4-warn", "8 房间最常见失分红线", [
+          "忽略「丁在庚左」的单向性与①④可互换性：③是固定 [丁 _ _ 庚]，绝不能翻转；而①（甲↔丙）和④（辛↔戊）均可内部对调，共 32 个合法排列。",
+          "丢掉某一种主干：很多考生只画出 1a/1b 忘了镜像对称的 2a/2b，导致问 1、问 4 漏选或问 5 算错最小间隔。",
+        ]),
+        mindMapBlock("ytw-c2-p4-mindmap", {
+          title: "2021 国考 8 房间完整结构脑图",
+          rootTitle: "8 房间 4 零件咬合模型",
+          rootSubtitle: "①5＋④3＝8 不能并排 ⇒ 咬合占 6 格，余 4 格插②③",
+          branches: [
+            {
+              title: "左咬合主干（情况 1）",
+              badge: "空 {1,2,4,5}",
+              tone: "orange",
+              children: [
+                { title: "①④落位", subtitle: "3(甲/丙)、6(辛/戊)、7(丙/甲)、8(戊/辛)" },
+                { title: "②③互插", subtitle: "占 (1,4) 与 (2,5)，丁必在 1 或 2" },
+              ],
+            },
+            {
+              title: "右咬合主干（情况 2）",
+              badge: "空 {4,5,7,8}",
+              tone: "blue",
+              children: [
+                { title: "①④落位", subtitle: "1(辛/戊)、2(甲/丙)、3(戊/辛)、6(丙/甲)" },
+                { title: "②③互插", subtitle: "占 (4,7) 与 (5,8)，丁必在 4 或 5" },
+              ],
+            },
+          ],
+          footerFlow: {
+            title: "全篇五问用图路线",
+            steps: [
+              { title: "先画双主干", tone: "orange" },
+              { title: "标可互换对", tone: "blue" },
+              { title: "过滤附加问", tone: "green" },
+            ],
+          },
+        }),
+        checklistBlock("ytw-c2-p4-checklist", "大跨度母题通关核验清单", [
+          "已亲自画出“情况 1（丁=1 or 2）”与“情况 2（丁=4 or 5）”两组镜像骨架。",
+          "明确区分①④内部双向可互换，与③“丁在庚左”单向锁死。",
+          "切到盲测练前已记熟：第 1 问无附加条件结论可全局沿用，第 2/3/4 问各自独立。",
+        ]),
+        ctaNextLesson(
+          "ytw-c2-p4-cta",
+          "第 2 章收官：进入第 3 章国考队列真题整套精练",
+          "打通队列理论与 8 房间后，下面按近五年国考真题节奏限时突破队列套卷。",
+          [{ label: "进入 3.1 2023 国考一拖五 →", targetPageId: "yituowu-c3-p1" }],
+        ),
         {
           id: "ytw-c2-p4-h2",
           type: "section-heading",

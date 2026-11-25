@@ -80,6 +80,37 @@ function assertNoLeakedTokens(text: string, location: string): void {
   }
 }
 
+const SKIP_SCAN_KEYS = new Set([
+  "id",
+  "type",
+  "variant",
+  "layout",
+  "tone",
+  "rootTone",
+  "targetPageId",
+  "targetBlockId",
+  "defaultMode",
+]);
+
+function scanBlockText(node: unknown, location: string): void {
+  if (typeof node === "string") {
+    assertNoLeakedTokens(node, location);
+    return;
+  }
+  if (Array.isArray(node)) {
+    for (let i = 0; i < node.length; i += 1) {
+      scanBlockText(node[i], `${location}[${i}]`);
+    }
+    return;
+  }
+  if (node && typeof node === "object") {
+    for (const [key, value] of Object.entries(node as Record<string, unknown>)) {
+      if (SKIP_SCAN_KEYS.has(key)) continue;
+      scanBlockText(value, `${location}.${key}`);
+    }
+  }
+}
+
 function validateMaterialGroup(mg: RawMaterialGroup, loc: string): void {
   if (!mg.id.trim() || !mg.title.trim()) {
     throw new Error(`${loc}.materialGroup: missing id or title`);
@@ -197,7 +228,10 @@ function validateExampleRevealBlock(
   }
 }
 
-function validatePage(page: RawPage): {
+function validatePage(
+  page: RawPage,
+  knownPageIds: ReadonlySet<string>,
+): {
   blocks: number;
   questions: number;
   tables: number;
@@ -234,6 +268,30 @@ function validatePage(page: RawPage): {
     } else if (block.type === "prose") {
       const b = block as RawProseBlock;
       assertNoLeakedTokens(paragraphsText(b.paragraphs), `${page.id}#${b.id}`);
+    } else {
+      scanBlockText(block, `${page.id}#${block.id}`);
+      if (block.type === "mind-map") {
+        const b = block as { branches?: unknown[] };
+        if (!Array.isArray(b.branches) || b.branches.length === 0) {
+          throw new Error(`${page.id}#${block.id}: mind-map branches empty`);
+        }
+      } else if (block.type === "checklist") {
+        const b = block as { items?: unknown[] };
+        if (!Array.isArray(b.items) || b.items.length === 0) {
+          throw new Error(`${page.id}#${block.id}: checklist items empty`);
+        }
+      } else if (block.type === "cta-panel") {
+        const b = block as {
+          actions?: Array<{ label?: string; targetPageId?: string }>;
+        };
+        for (const action of b.actions ?? []) {
+          if (!action.targetPageId || !knownPageIds.has(action.targetPageId)) {
+            throw new Error(
+              `${page.id}#${block.id}: invalid cta targetPageId "${action.targetPageId ?? ""}"`,
+            );
+          }
+        }
+      }
     }
   }
 
@@ -332,9 +390,11 @@ export function buildYituowuTutorial(outDir: string): BuildYituowuResult {
   let totalStemTables = 0;
   const pageHashes: string[] = [];
 
+  const knownPageIds = new Set(YITUOWU_LESSONS.map((l) => l.id));
+
   for (const lesson of YITUOWU_LESSONS) {
     const page: RawPage = lesson.page;
-    const stats = validatePage(page);
+    const stats = validatePage(page, knownPageIds);
     totalBlocks += stats.blocks;
     totalQuestions += stats.questions;
     totalTables += stats.tables;

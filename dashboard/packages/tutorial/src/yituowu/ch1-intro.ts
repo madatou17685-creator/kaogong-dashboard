@@ -1,4 +1,14 @@
-import { p, ps, q, gridTable, type YituowuLessonPlan } from "./helpers.ts";
+import {
+  p,
+  ps,
+  q,
+  gridTable,
+  warningBlock,
+  checklistBlock,
+  mindMapBlock,
+  ctaNextLesson,
+  type YituowuLessonPlan,
+} from "./helpers.ts";
 
 export const CH1_LESSONS: YituowuLessonPlan[] = [
   {
@@ -20,6 +30,7 @@ export const CH1_LESSONS: YituowuLessonPlan[] = [
           { id: "nav-exam", label: "考情分布", targetBlockId: "ytw-c1-p1-h1" },
           { id: "nav-strategy", label: "四种问法策略", targetBlockId: "ytw-c1-p1-h2" },
           { id: "nav-logic", label: "前置形式逻辑", targetBlockId: "ytw-c1-p1-h3" },
+          { id: "nav-map", label: "导学总控脑图", targetBlockId: "ytw-c1-p1-mindmap" },
           { id: "nav-practice", label: "前置母题精练（5 题）", targetBlockId: "ytw-c1-p1-q01" },
         ],
       },
@@ -112,6 +123,69 @@ export const CH1_LESSONS: YituowuLessonPlan[] = [
             { content: p("选言辨析：不去丹麦和去冰岛=¬丹麦∧冰岛；不去丹麦和冰岛=¬丹麦∧¬冰岛；不同时去丹麦和冰岛=¬丹麦∨¬冰岛。") },
           ],
         },
+        warningBlock("ytw-c1-p1-warn", "导学四大高发陷阱红线", [
+          "混淆「可能为真」与「一定为真」：用特例验证只能证明“可能”，排除“一定”，绝不能直接选作“一定为真”。",
+          "把某一问自己的「如果……」附加条件顺延带入下一问，导致整套后半段全盘链式错位。",
+          "“不同时去甲和乙”误译为“都不去（¬甲∧¬乙）”，正解应为至少有一地不去（¬甲∨¬乙，即甲→¬乙）。",
+        ]),
+        mindMapBlock("ytw-c1-p1-mindmap", {
+          title: "一拖五总控方法脑图",
+          rootTitle: "一拖五底层三步",
+          rootSubtitle: "先看问法边界，再翻译底盘，最后填槽找矛盾",
+          withToggle: true,
+          branches: [
+            {
+              title: "问法判定树",
+              badge: "先看问法",
+              tone: "orange",
+              children: [
+                { title: "一定为真", subtitle: "正向顺推或仅剩 2 路取交集，禁止单特例拍脑袋" },
+                { title: "一定为假 / 不可能", subtitle: "代选项撞边界，或对比前置已锁定的禁入位" },
+                { title: "可能为真", subtitle: "直接代选项把余空填满，不撞墙即选；撞墙立刻排" },
+                { title: "无附加问 conclusion", subtitle: "无「如果…」前问推出的全局边界可继续继承", compactHidden: true },
+              ],
+            },
+            {
+              title: "三大题型映射",
+              badge: "认架构",
+              tone: "blue",
+              children: [
+                { title: "队列型", subtitle: "一一对应升级版（序位/间隔/绑定/隔离）" },
+                { title: "分组型", subtitle: "入选名额升级版（组容量/全管/交集/二选一）" },
+                { title: "混合型", subtitle: "先定小规模队列或组空间，再交叉补全属性", compactHidden: true },
+              ],
+            },
+            {
+              title: "形式逻辑发动机",
+              badge: "一步推理",
+              tone: "green",
+              children: [
+                { title: "A or B ⇒ ¬A→B", subtitle: "选言立刻转箭头，配合确定信息联动" },
+                { title: "推矛盾 & 殊途同归", subtitle: "假设某分支前后冲突⇒假设为假；两支同果⇒必然成立" },
+              ],
+            },
+          ],
+          footerFlow: {
+            title: "考场 7 分钟标准节奏",
+            steps: [
+              { title: "辨问法", tone: "orange" },
+              { title: "译条件", tone: "blue" },
+              { title: "锁主干", tone: "green" },
+              { title: "逐问隔离", tone: "slate" },
+            ],
+          },
+        }),
+        checklistBlock("ytw-c1-p1-checklist", "导学课动手前自检清单", [
+          "已圈出队列总槽位数（如 6/7/8）或每组容量的上下限，明确“边界碰撞源”。",
+          "已按“一定真 / 一定假 / 可能真”区分使用正向推导还是选项代入验证。",
+          "每切换新一问前，先划清“公共主干结论”与“上一问专属附加条件”的界线。",
+        ]),
+        ctaNextLesson(
+          "ytw-c1-p1-cta",
+          "下一节：进入队列型第一讲",
+          "打通前置推理与四种问法后，下一步进入「2.1 队列五类条件与一步推理」，建立统一的队列符号系统。",
+          [{ label: "进入 2.1 队列五类条件 →", targetPageId: "yituowu-c2-p1" }],
+        ),
         {
           id: "ytw-c1-p1-h4",
           type: "section-heading",
