@@ -1,5 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
+import { richTextToPlain } from "../interactive-blocks.ts";
 import { compileCourseIR, compileLessonIR } from "./compile.ts";
 import { loadTuxingOptionNotes } from "./tuxing-option-notes.ts";
 import { DASHBOARD_ROOT } from "../loader.ts";
@@ -284,4 +285,290 @@ test("compileCourseIR: materialGroup 原子成组不被 6 题拆分撕裂", () =
     assert.equal(groups[i]!.materialGroupId, `set-${i + 1}`);
     assert.equal(groups[i]!.targetSeconds, 420);
   }
+});
+
+test("richTextToPlain: 正确序列化纯 fraction 节点且不丢失斜杠", () => {
+  const plain = richTextToPlain([
+    { text: "常用基准值如 1、" },
+    { fraction: { numerator: [{ text: "1" }], denominator: [{ text: "2" }] } },
+    { text: "、" },
+    { fraction: { numerator: [{ text: "1" }], denominator: [{ text: "10" }] } },
+  ]);
+  assert.equal(plain, "常用基准值如 1、1/2、1/10");
+});
+
+test("compileLessonIR: worked-example 正确关联题干快照并校验 sourceQuestionId", () => {
+  const page: RawPage = {
+    id: "we-demo",
+    nodeId: "n1",
+    title: "母题测试",
+    triggerCard: {
+      summary: "显式摘要",
+      signals: ["信号一"],
+      redLines: ["红线一"],
+    },
+    blocks: [
+      {
+        id: "we-1",
+        type: "worked-example",
+        title: "母题精讲 1",
+        sourceQuestionId: "we-q01",
+        teachingFocus: "聚焦焦点",
+        steps: [
+          { title: "第一步", content: [[{ text: "拆解第一步" }]] },
+          { title: "第二步", content: [[{ text: "锁定答案" }]] },
+        ],
+        takeaway: "迁移口诀",
+      },
+      {
+        id: "ck-1",
+        type: "checklist",
+        title: "自检",
+        items: [{ id: "i1", checked: true, content: [{ text: "不要进信号卡" }] }],
+      },
+      makeChoice("we-q01", "示例题", "测试题干内容", "B", "2024 国考"),
+    ],
+  };
+
+  const ir = compileLessonIR(
+    {
+      page,
+      order: 1,
+      chapterTitle: "第一章",
+      groupTitle: null,
+      keypoints: ["判断推理 > 组合排列"],
+    },
+    { courseKey: "yituowu", allCourseStems: [] },
+  );
+
+  assert.equal(ir.triggerCard?.summary, "显式摘要");
+  assert.deepEqual(ir.triggerCard?.signals, ["信号一"]);
+  const we = ir.teachBlocks.find((b) => b.type === "worked-example");
+  assert.ok(we && we.type === "worked-example");
+  assert.equal(we.sourceQuestionId, "we-q01");
+  assert.equal(we.question.id, "we-q01");
+  assert.equal(we.question.answer, "B");
+  assert.equal(we.question.sourceLabel, "2024 国考");
+
+  const brokenPage: RawPage = {
+    ...page,
+    blocks: [page.blocks[0]!],
+  };
+  assert.throws(
+    () =>
+      compileLessonIR(
+        {
+          page: brokenPage,
+          order: 1,
+          chapterTitle: "第一章",
+          groupTitle: null,
+          keypoints: [],
+        },
+        { courseKey: "yituowu", allCourseStems: [] },
+      ),
+    /不在本页题池中/,
+  );
+});
+
+test("compileLessonIR: 自动推导 triggerCard 时跳过 checklist 块", () => {
+  const page: RawPage = {
+    id: "ck-skip",
+    nodeId: "n1",
+    title: "跳过清单",
+    blocks: [
+      {
+        id: "ck-1",
+        type: "checklist",
+        title: "自检清单",
+        items: [{ id: "i1", checked: true, content: [{ text: "清单项不应进入识别卡" }] }],
+      },
+      {
+        id: "kp-1",
+        type: "key-point",
+        title: "要点",
+        points: [{ label: "信号", content: [{ text: "核心判断标准" }] }],
+      },
+    ],
+  };
+
+  const ir = compileLessonIR(
+    {
+      page,
+      order: 1,
+      chapterTitle: "第一章",
+      groupTitle: null,
+      keypoints: [],
+    },
+    { courseKey: "dingyi", allCourseStems: [] },
+  );
+
+  assert.equal(ir.triggerCard?.signals.length, 1);
+  assert.equal(ir.triggerCard?.signals[0], "信号：核心判断标准");
+});
+
+test("compileLessonIR: 数量关系自动在「二、例题」标题下注入 worked-example 并带 calc-steps", () => {
+  const page: RawPage = {
+    id: "sl-demo",
+    nodeId: "n1",
+    title: "利润问题",
+    blocks: [
+      { id: "h1", type: "section-heading", title: "一、公式" },
+      { id: "p1", type: "prose", paragraphs: [[{ text: "总利润=总收入−总成本" }]] },
+      { id: "h2", type: "section-heading", title: "二、例题：基础利润" },
+      { id: "warn1", type: "callout", variant: "warning", title: "本页易错点", content: [[{ text: "运费别漏算" }]] },
+      {
+        id: "sl-q1",
+        type: "example-reveal",
+        title: "总利润求解",
+        source: "讲义例1",
+        stem: "进价 3.5，卖 5 元，共 100 件。",
+        options: [
+          { key: "A", text: "140", note: "漏掉运费" },
+          { key: "B", text: "50", note: "计算正确", noteTone: "positive" },
+          { key: "C", text: "60" },
+          { key: "D", text: "70" },
+        ],
+        answer: "B",
+        analysis: [
+          [{ text: "破题点：用总收入减去总成本与运费。" }],
+          [{ text: "列式：收入=5×100=500；成本=350+100=450；利润=500−450=50。" }],
+          [{ text: "易错点：运费必须算入总成本。" }],
+        ],
+      },
+    ],
+  };
+
+  const ir = compileLessonIR(
+    { page, order: 1, chapterTitle: "第一章", groupTitle: null, keypoints: [] },
+    { courseKey: "shuliang", allCourseStems: [] },
+  );
+
+  const h2Idx = ir.teachBlocks.findIndex((b) => b.id === "h2");
+  assert.ok(h2Idx >= 0);
+  const next = ir.teachBlocks[h2Idx + 1];
+  assert.ok(next && next.type === "worked-example");
+  assert.equal(next.sourceQuestionId, "sl-q1");
+  assert.equal(next.steps.length, 3);
+  assert.equal(next.steps[1]?.visual?.kind, "calc-steps");
+});
+
+test("compileLessonIR: 形式逻辑生成 logic-chain、论证逻辑生成 argument-xray", () => {
+  const xsPage: RawPage = {
+    id: "xs-demo",
+    nodeId: "n1",
+    title: "推理测试",
+    blocks: [
+      { id: "h1", type: "section-heading", title: "一、方法" },
+      { id: "p1", type: "prose", paragraphs: [[{ text: "逆否等价" }]] },
+      {
+        id: "xs-q1",
+        type: "example-reveal",
+        title: "茶叶推理",
+        source: "2017 江苏",
+        stem: "白茶在 3 号，黑茶在哪？",
+        options: [
+          { key: "A", text: "1号" },
+          { key: "B", text: "2号" },
+          { key: "C", text: "4号" },
+          { key: "D", text: "5号" },
+        ],
+        answer: "A",
+        analysis: [
+          [{ text: "白3 → 绿5 → 黑≠5。" }],
+          [{ text: "红4 → 黄2 → 黑1。" }],
+        ],
+      },
+    ],
+  };
+  const xsIr = compileLessonIR(
+    { page: xsPage, order: 1, chapterTitle: "一", groupTitle: null, keypoints: [] },
+    { courseKey: "xingshi", allCourseStems: [] },
+  );
+  const xsWe = xsIr.teachBlocks.find((b) => b.type === "worked-example");
+  assert.ok(xsWe && xsWe.type === "worked-example");
+  assert.equal(xsWe.steps.length, 2);
+  assert.equal(xsWe.steps[0]?.visual?.kind, "logic-chain");
+
+  const lzPage: RawPage = {
+    id: "lz-demo",
+    nodeId: "n2",
+    title: "论证测试",
+    blocks: [
+      { id: "h1", type: "section-heading", title: "一、搭桥" },
+      { id: "p1", type: "prose", paragraphs: [[{ text: "补缺口" }]] },
+      {
+        id: "lz-q1",
+        type: "example-reveal",
+        title: "气候变暖",
+        source: "2024 联考",
+        stem: "支持项是？",
+        options: [
+          { key: "A", text: "A" },
+          { key: "B", text: "B" },
+          { key: "C", text: "C" },
+          { key: "D", text: "D" },
+        ],
+        answer: "C",
+        analysis: [
+          [{ text: "论据：浮游植物增多导致海水变绿；结论：气候变暖导致海水变绿，支持需要搭桥。" }],
+          [{ text: "C 项直接建立气候变暖到浮游植物增多的联系。" }],
+        ],
+      },
+    ],
+  };
+  const lzIr = compileLessonIR(
+    { page: lzPage, order: 1, chapterTitle: "一", groupTitle: null, keypoints: [] },
+    { courseKey: "lunzheng", allCourseStems: [] },
+  );
+  const lzWe = lzIr.teachBlocks.find((b) => b.type === "worked-example");
+  assert.ok(lzWe && lzWe.type === "worked-example");
+  assert.equal(lzWe.steps.length, 2);
+  assert.equal(lzWe.steps[0]?.visual?.kind, "argument-xray");
+});
+
+test("compileLessonIR: 图形推理拆解【标签】步骤并透传 analysisSupplements 与图形选项", () => {
+  const txPage: RawPage = {
+    id: "tx-demo",
+    nodeId: "n1",
+    title: "面数量",
+    blocks: [
+      { id: "kp", type: "key-point", title: "要点", points: [{ content: [{ text: "白色封闭区域" }] }] },
+      {
+        id: "tx-q1",
+        type: "example-reveal",
+        title: "例1 面数量",
+        source: "2023 安徽",
+        stem: "问号处应选？",
+        stemMedia: { src: "assets/stem.png", alt: "题干图" },
+        options: [
+          { key: "A", media: { src: "assets/a.png", alt: "A" }, note: "3个面" },
+          { key: "B", media: { src: "assets/b.png", alt: "B" }, note: "5个面" },
+          { key: "C", media: { src: "assets/c.png", alt: "C" }, note: "6个面" },
+          { key: "D", media: { src: "assets/d.png", alt: "D" }, note: "7个面" },
+        ],
+        answer: "D",
+        analysis: [
+          [{ text: "【识别入口】图案不同先看属性，排除对称。" }],
+          [{ text: "【计数】面数量依次为 3、4、5、6，应选 7 个面。" }],
+          [{ text: "【答案】选 D。" }],
+        ],
+        analysisSupplements: [
+          { id: "s1", layout: "float-right", embeddedMedia: { src: "assets/sup.png", alt: "标注图" } },
+        ],
+      },
+    ],
+  };
+
+  const ir = compileLessonIR(
+    { page: txPage, order: 1, chapterTitle: "四", groupTitle: null, keypoints: [] },
+    { courseKey: "tuxing", allCourseStems: [] },
+  );
+
+  const we = ir.teachBlocks.find((b) => b.type === "worked-example");
+  assert.ok(we && we.type === "worked-example");
+  assert.equal(we.steps.length, 2);
+  assert.equal(we.steps[0]?.ruleTag, "识别入口");
+  assert.equal(we.steps[1]?.ruleTag, "计数");
+  assert.equal(we.question.options[0]?.media?.src, "assets/a.png");
+  assert.equal(we.question.analysisSupplements?.length, 1);
 });

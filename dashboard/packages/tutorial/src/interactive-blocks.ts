@@ -61,6 +61,13 @@ const NON_TEXT_KEYS = new Set([
   "layout",
   "stemMediaLayout",
   "kind",
+  "sourceQuestionId",
+  "visualKind",
+  "status",
+  "verdict",
+  "answerKey",
+  "isAnswer",
+  "checks",
 ]);
 
 function collectRichText(value: unknown, out: string[]): void {
@@ -74,10 +81,10 @@ function collectRichText(value: unknown, out: string[]): void {
   }
   if (!isRecord(value)) return;
 
-  // 若是富文本 token（带 text 字符串字段），仅提取 text 与白名单结构字段，
+  // 若是富文本 token（带 text 字符串字段或纯 fraction 节点），仅提取 text 与白名单结构字段，
   // 绝不把 style（如 color-blue / strong / underline-wavy）、hintTerms、markerTone 等拼进文本。
-  if (typeof value.text === "string") {
-    out.push(value.text);
+  if (typeof value.text === "string" || isRecord(value.fraction)) {
+    if (typeof value.text === "string") out.push(value.text);
     if (isRecord(value.fraction)) {
       collectRichText(value.fraction.numerator, out);
       out.push("/");

@@ -39,6 +39,7 @@ export const KNOWN_BLOCK_TYPES: ReadonlySet<string> = new Set([
   "source-compare",
   "step-drill",
   "calc-input",
+  "worked-example",
   "shenlun-material",
   "shenlun-practice",
   "shenlun-review",

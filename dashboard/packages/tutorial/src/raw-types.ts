@@ -339,6 +339,92 @@ export interface RawMaterialHighlightBlock extends RawBlockBase {
   footer?: RawRichParagraph;
 }
 
+export interface RawWorkedExampleGroupSlotItem {
+  label: string;
+  status?: "fixed" | "new" | "pair" | "overflow" | "empty";
+}
+
+export interface RawWorkedExampleGroupSlotVisual {
+  kind: "group-slots";
+  caption?: string;
+  groups: Array<{
+    name: string;
+    capacity: string;
+    items: RawWorkedExampleGroupSlotItem[];
+    overflow?: boolean;
+  }>;
+  note?: string;
+}
+
+export interface RawWorkedExampleCriteriaMatrixVisual {
+  kind: "criteria-matrix";
+  caption?: string;
+  criteria: string[];
+  rows: Array<{
+    optionKey: string;
+    label: string;
+    checks: Array<"pass" | "fail" | "na">;
+    verdict: string;
+    isAnswer?: boolean;
+  }>;
+}
+
+export interface RawWorkedExampleLogicChainVisual {
+  kind: "logic-chain";
+  caption?: string;
+  nodes: Array<{
+    label: string;
+    detail?: string;
+    tone?: "default" | "accent" | "positive" | "negative";
+  }>;
+  note?: string;
+}
+
+export interface RawWorkedExampleArgumentXrayVisual {
+  kind: "argument-xray";
+  caption?: string;
+  cards: Array<{
+    role: string;
+    text: string;
+    tone?: "default" | "accent" | "positive" | "negative";
+  }>;
+}
+
+export interface RawWorkedExampleCalcStepsVisual {
+  kind: "calc-steps";
+  caption?: string;
+  items: Array<{
+    label: string;
+    expr: string;
+    note?: string;
+    tone?: "default" | "accent" | "positive" | "negative";
+  }>;
+}
+
+export type RawWorkedExampleVisual =
+  | RawWorkedExampleGroupSlotVisual
+  | RawWorkedExampleCriteriaMatrixVisual
+  | RawWorkedExampleLogicChainVisual
+  | RawWorkedExampleArgumentXrayVisual
+  | RawWorkedExampleCalcStepsVisual;
+
+export interface RawWorkedExampleStep {
+  title: string;
+  ruleTag?: string;
+  content: RawRichParagraphs;
+  visual?: RawWorkedExampleVisual;
+}
+
+export interface RawWorkedExampleBlock extends RawBlockBase {
+  type: "worked-example";
+  title: string;
+  sourceQuestionId: string;
+  teachingFocus: string;
+  entryPoint?: string;
+  steps: RawWorkedExampleStep[];
+  takeaway: string;
+}
+
 /** 原稿扫描页（T10.2）：整页图片 + 只用于搜索/无障碍的 OCR 文本 */
 export interface RawPdfPageBlock extends RawBlockBase {
   type: "pdf-page";
@@ -895,6 +981,7 @@ export type RawKnownBlock =
   | RawSourceCompareBlock
   | RawStepDrillBlock
   | RawCalcInputBlock
+  | RawWorkedExampleBlock
   | RawShenlunMaterialBlock
   | RawShenlunPracticeBlock
   | RawShenlunReviewBlock
@@ -972,6 +1059,12 @@ export interface RawSectionNavItem {
   targetBlockId: string;
 }
 
+export interface RawTriggerCard {
+  summary: string;
+  signals: string[];
+  redLines: string[];
+}
+
 export interface RawPage {
   id: string;
   nodeId: string;
@@ -980,6 +1073,7 @@ export interface RawPage {
   accessLevel?: string;
   accessible?: boolean;
   intro?: RawRichParagraph;
+  triggerCard?: RawTriggerCard;
   renderProfile?: {
     maxHighlightTokens?: number;
     maxAccentTokens?: number;

@@ -9,6 +9,7 @@ import {
   checklistBlock,
   mindMapBlock,
   ctaNextLesson,
+  workedExampleBlock,
   type YituowuLessonPlan,
 } from "./helpers.ts";
 
@@ -29,10 +30,24 @@ export const CH4_LESSONS: YituowuLessonPlan[] = [
       intro: p(
         "分组型题干就像“把若干乒乓球放进 2～3 个框里”。与队列型相比，组内不排序，核心抓手变成了“各组剩余空间数”。尤其在只有 2 组时，一个互斥条件（A≠B）就能同时把两组空间各减 1，迅速挤爆某组的容量上限。",
       ),
+      triggerCard: {
+        summary: "看到「若干人分进 2～3 个不排序组 + 固定容积/人数限制」时，立刻按“画框标空位 → 互斥扣名额 → 塞绑定/看爆仓”推演。",
+        signals: [
+          "识别信号：题干出现“分成两组/三组”“每组 X 人”“A 与 B 不同组”“至多/至少有 1 人在某组”。",
+          "第一动作：画出各组框格并在括号标明总席位（如 1队[3] / 2队[4]），每落 1 人或 1 对互斥就立刻划减余空。",
+          "秒杀信号：推到最后两组恰好各只剩 1 个空位时，最后 2 个元素必定不同组（各占 1 边）。",
+        ],
+        redLines: [
+          "看清「至多 1 个不在甲组」≡「至少 1 个在甲组」，和「至多 1 个在甲组」语义完全相反。",
+          "只有 2 组且满额时，甲组排除谁就等于直接把谁送进乙组，别漏掉互补关系。",
+          "“每组至少 1 人”的弹性分组题，先算总人数扣掉底线后的分布（如 6 人分 3 组可为 1-1-4 / 1-2-3 / 2-2-2）。",
+        ],
+      },
       sectionNav: {
         title: "本节导航",
         items: [
           { id: "nav-cond", label: "四类条件与至多至少", targetBlockId: "ytw-c4-p1-h1" },
+          { id: "nav-we", label: "母题步进精讲（2 例）", targetBlockId: "ytw-c4-p1-h-we" },
           { id: "nav-flow", label: "分组解题五步法", targetBlockId: "ytw-c4-p1-h2" },
           { id: "nav-practice", label: "套路 1 精练（7 题）", targetBlockId: "ytw-c4-p1-q01" },
         ],
@@ -50,7 +65,7 @@ export const CH4_LESSONS: YituowuLessonPlan[] = [
             ["条件类型", "标准符号", "一步推理与空间变化"],
             [
               ["1. 确定类", "A＝1，B≠2，C＝2 or 3", "A＝1 ⇒ 第 1 组空位 −1；若只有 2 组，B≠2 直接等价于 B＝1。"],
-              ["2. 绑定类", "A＝B，毛豆＝红椒 or 韭菜", "绑成大小为 2 的大零件；若 1 组只剩 1 空位，A＝B 只能整块放第 2 组。"],
+              ["2. 绑定类", "A＝B（如 丁＝庚）", "绑成大小为 2 的大零件；若 1 组只剩 1 空位，A＝B 只能整块放第 2 组。"],
               ["3. 隔离/互斥类（高频）", "A≠B（非同组）", "若只有 2 组，A≠B 必一组一个，两组空间各减 1；若两两互斥（A≠B 且 B≠C），在两组中必得 A＝C。"],
               ["4. 推理类", "A＝2 → B≠3（写逆否）", "前件真→后件真；后件假→前件假；假设前件真会撑爆某组名额上限，则前件必假。"],
             ],
@@ -72,9 +87,282 @@ export const CH4_LESSONS: YituowuLessonPlan[] = [
           ),
         },
         {
+          id: "ytw-c4-p1-h-we",
+          type: "section-heading",
+          title: "二、母题精讲：手把手演示草稿框扣减与秒杀",
+          subtitle: "点击「逐帧演练」可按步观察组框空位变化与红框爆仓点",
+        },
+        workedExampleBlock("ytw-c4-p1-we1", {
+          title: "母题 1：绑定块撞爆容量上线，触发逆否秒杀",
+          sourceQuestionId: "ytw-c4-p1-q02",
+          teachingFocus: "演示「画组框 → 互斥扣减双方各 1 空 → 大块试塞爆仓逆否」标准分组全流程。",
+          entryPoint: "不要急着假设甲和丙谁去哪队！2 组环境下「甲≠丙」直接锁定每队先扣掉 1 个名额，加上固定项「己＝2」，两边各只剩 2 个空位。",
+          steps: [
+            {
+              title: "框定组空间并落入确定项",
+              ruleTag: "第 1–2 步 · 框空间+填确定",
+              lines: [
+                "7 艘舰艇分 2 队：第一编队 3 席，第二编队 4 席。",
+                "先填确定条件（4）“己必须在第二编队”，第 2 队立刻变成 3 个空位。",
+              ],
+              visual: {
+                kind: "group-slots",
+                caption: "草稿框第 1 帧：落入确定项「己＝2」",
+                groups: [
+                  {
+                    name: "第一编队",
+                    capacity: "共 3 席 · 剩 3 空",
+                    items: [
+                      { label: "空位", status: "empty" },
+                      { label: "空位", status: "empty" },
+                      { label: "空位", status: "empty" },
+                    ],
+                  },
+                  {
+                    name: "第二编队",
+                    capacity: "共 4 席 · 剩 3 空",
+                    items: [
+                      { label: "己", status: "fixed" },
+                      { label: "空位", status: "empty" },
+                      { label: "空位", status: "empty" },
+                      { label: "空位", status: "empty" },
+                    ],
+                  },
+                ],
+              },
+            },
+            {
+              title: "用「2 组互斥」同步扣减两边各 1 席",
+              ruleTag: "第 3 步 · 互斥扣减",
+              lines: [
+                "条件（1）“甲和丙不在同一编队”，在只有 2 组时意味着第 1 队和第 2 队各被（甲/丙）占走 1 席。",
+                "此时不用管甲和丙谁左谁右，直接记成“各占 1 边”，第一编队剩 2 空、第二编队也只剩 2 空。",
+              ],
+              visual: {
+                kind: "group-slots",
+                caption: "草稿框第 2 帧：甲/丙互斥占去两边各 1 空",
+                groups: [
+                  {
+                    name: "第一编队",
+                    capacity: "共 3 席 · 剩 2 空",
+                    items: [
+                      { label: "甲/丙", status: "pair" },
+                      { label: "空位", status: "empty" },
+                      { label: "空位", status: "empty" },
+                    ],
+                  },
+                  {
+                    name: "第二编队",
+                    capacity: "共 4 席 · 剩 2 空",
+                    items: [
+                      { label: "己", status: "fixed" },
+                      { label: "丙/甲", status: "pair" },
+                      { label: "空位", status: "empty" },
+                      { label: "空位", status: "empty" },
+                    ],
+                  },
+                ],
+              },
+            },
+            {
+              title: "绑定块试塞第 2 队，触发后件爆仓秒逆否",
+              ruleTag: "第 4–5 步 · 绑定+爆仓逆否",
+              lines: [
+                "把条件（2）“乙＝1 → 丁＝1”写出逆否命题：「丁＝2 → 乙＝2」。",
+                "本问附加“丁＝庚”（大小为 2 的大块）。若把（丁、庚）放进第 2 队，第 2 队 2 个空位刚满，但丁＝2 会逼出乙＝2，第 2 队直接变成 5 艘船（5 > 4 爆仓）！",
+              ],
+              visual: {
+                kind: "group-slots",
+                caption: "反证演示：若 丁＝庚＝2，触发 丁＝2 → 乙＝2 瞬间爆仓",
+                groups: [
+                  {
+                    name: "第一编队",
+                    capacity: "共 3 席 · 剩 2 空",
+                    items: [
+                      { label: "甲/丙", status: "pair" },
+                      { label: "空位", status: "empty" },
+                      { label: "空位", status: "empty" },
+                    ],
+                  },
+                  {
+                    name: "第二编队（超容 5 > 4）",
+                    capacity: "爆仓！5 / 4 席",
+                    overflow: true,
+                    items: [
+                      { label: "己", status: "fixed" },
+                      { label: "丙/甲", status: "pair" },
+                      { label: "丁", status: "overflow" },
+                      { label: "庚", status: "overflow" },
+                      { label: "乙(逆否带入)", status: "overflow" },
+                    ],
+                  },
+                ],
+                note: "第 2 队装不下「丁、庚 + 被逆否带入的乙」，故假设不成立！",
+              },
+            },
+            {
+              title: "锁定丁、庚入 1 队满员，逼出剩余元素全部落 2 队",
+              ruleTag: "收口 · 满额互补",
+              lines: [
+                "既然进不了第 2 队，丁和庚只能整块放进第一编队，把第 1 队最后的 2 个空位全部填满（3/3 满员）。",
+                "因为第 1 队已无空位，剩下的乙和戊全部只能进入第二编队，直接锁定 D 项「戊在第二编队」。",
+              ],
+              visual: {
+                kind: "group-slots",
+                caption: "最终稳态图：1 队满员 3 席，剩余全进 2 队",
+                groups: [
+                  {
+                    name: "第一编队",
+                    capacity: "3 / 3 满员",
+                    items: [
+                      { label: "甲/丙", status: "pair" },
+                      { label: "丁", status: "new" },
+                      { label: "庚", status: "new" },
+                    ],
+                  },
+                  {
+                    name: "第二编队",
+                    capacity: "4 / 4 满员",
+                    items: [
+                      { label: "己", status: "fixed" },
+                      { label: "丙/甲", status: "pair" },
+                      { label: "乙", status: "new" },
+                      { label: "戊(必真)", status: "new" },
+                    ],
+                  },
+                ],
+              },
+            },
+          ],
+          takeaway: "2 组题目优先用「互斥各占 1 席」压缩空位；遇到带箭头的绑定块，优先往“空位吃紧且会触发逆否超员”的那一组试塞，一撞就破。",
+        }),
+        workedExampleBlock("ytw-c4-p1-we2", {
+          title: "母题 2：“仅剩 2 空各占 1 边”秒杀三组分配题",
+          sourceQuestionId: "ytw-c4-p1-q05",
+          teachingFocus: "拆解 3 组场景下“互斥 + 排除 1 组 = 定向占 2 组”，从而快速打满丙组、秒杀剩余 2 元素。",
+          entryPoint: "看到「6 个项目分 3 组，每组 2 个」且每个条件都给「A≠E 且都不去某 1 组」，不用列举全部排列，直接画 3 个各 2 席的框格填入配对标记。",
+          steps: [
+            {
+              title: "处理条件（1）：A、E 封锁甲丙各 1 席",
+              ruleTag: "3 组变 2 组互斥",
+              lines: [
+                "A≠E 且都不在乙组，相当于 A 和 E 只能在｛甲、丙｝2 组中选，一边一个。",
+                "因此甲组和丙组各自提前被占掉 1 个名额（各剩 1 空）。",
+              ],
+              visual: {
+                kind: "group-slots",
+                caption: "第 1 帧：A、E 占满甲和丙各 1 个名额",
+                groups: [
+                  {
+                    name: "甲项目组",
+                    capacity: "2 席 · 剩 1 空",
+                    items: [
+                      { label: "A/E", status: "pair" },
+                      { label: "空位", status: "empty" },
+                    ],
+                  },
+                  {
+                    name: "乙项目组",
+                    capacity: "2 席 · 剩 2 空",
+                    items: [
+                      { label: "空位", status: "empty" },
+                      { label: "空位", status: "empty" },
+                    ],
+                  },
+                  {
+                    name: "丙项目组",
+                    capacity: "2 席 · 剩 1 空",
+                    items: [
+                      { label: "E/A", status: "pair" },
+                      { label: "空位", status: "empty" },
+                    ],
+                  },
+                ],
+              },
+            },
+            {
+              title: "处理条件（2）：B、D 占满丙组并剩甲乙各 1 空",
+              ruleTag: "名额挤满",
+              lines: [
+                "同理 B≠D 且都不在甲组，于是 B 和 D 只能分占乙组和丙组各 1 席。",
+                "此时丙组已有「1 个 A/E」+「1 个 B/D」= 2 席全满！全盘只剩甲组 1 空、乙组 1 空。",
+              ],
+              visual: {
+                kind: "group-slots",
+                caption: "第 2 帧：丙组 2/2 满额，全盘仅剩 2 空各占 1 边",
+                groups: [
+                  {
+                    name: "甲项目组",
+                    capacity: "2 席 · 剩 1 空",
+                    items: [
+                      { label: "A/E", status: "pair" },
+                      { label: "空位(1)", status: "empty" },
+                    ],
+                  },
+                  {
+                    name: "乙项目组",
+                    capacity: "2 席 · 剩 1 空",
+                    items: [
+                      { label: "B/D", status: "pair" },
+                      { label: "空位(2)", status: "empty" },
+                    ],
+                  },
+                  {
+                    name: "丙项目组",
+                    capacity: "2 / 2 满额",
+                    items: [
+                      { label: "E/A", status: "fixed" },
+                      { label: "D/B", status: "fixed" },
+                    ],
+                  },
+                ],
+              },
+            },
+            {
+              title: "套用“仅剩 2 空各占 1 边”秒选不可能项",
+              ruleTag: "收口 · 仅剩 2 空各占 1 边",
+              lines: [
+                "尚未分配的 C 和 F 只能分别落入甲组最后 1 空和乙组最后 1 空，即 C 与 F 必定不同组。",
+                "题目问“以下哪项是不可能的”，直接秒选 B 项「C、F 分配给同一个项目组」。",
+              ],
+              visual: {
+                kind: "group-slots",
+                caption: "终局状态：C 和 F 被物理分隔在甲、乙两组",
+                groups: [
+                  {
+                    name: "甲项目组",
+                    capacity: "2 / 2",
+                    items: [
+                      { label: "A/E", status: "pair" },
+                      { label: "C/F", status: "new" },
+                    ],
+                  },
+                  {
+                    name: "乙项目组",
+                    capacity: "2 / 2",
+                    items: [
+                      { label: "B/D", status: "pair" },
+                      { label: "F/C", status: "new" },
+                    ],
+                  },
+                  {
+                    name: "丙项目组",
+                    capacity: "2 / 2 满额",
+                    items: [
+                      { label: "E/A", status: "fixed" },
+                      { label: "D/B", status: "fixed" },
+                    ],
+                  },
+                ],
+              },
+            },
+          ],
+          takeaway: "3 组题目一旦把其中 1 组塞满，就退化成「剩 2 组各 1 空」的局面——剩下最后 2 个自由元素绝对不可能同组，这是联考和省考最常考的秒杀结构。",
+        }),
+        {
           id: "ytw-c4-p1-h2",
           type: "section-heading",
-          title: "二、分组解题五步法与“套路 1：标准分组”",
+          title: "三、分组解题五步法与脑图速记",
         },
         {
           id: "ytw-c4-p1-flow",
@@ -91,22 +379,17 @@ export const CH4_LESSONS: YituowuLessonPlan[] = [
         },
         keyPointBlock("ytw-c4-p1-key", "分组型底层空间反应口诀", [
           {
-            label: "2 组互斥扣减",
-            text: "只要分成 2 组且条件给出 A≠B，等于提前锁定每组各被占走 1 席，余下位置同步缩水。",
+            label: "仅剩 2 空各占 1 边",
+            text: "推完固定、互斥与满额组后，若只剩两个组各有 1 个空位，最后两个元素绝不同组。",
           },
           {
-            label: "至多至少等价转换",
-            text: "「至多一个在 1 组」等价于「A≠1 or B≠1」（至少 1 个在 2 组）；「至多一个不在 1 组」等价于「至少 1 个在 1 组（A=1 or B=1）」。",
-          },
-          {
-            label: "后件爆仓秒逆否",
-            text: "若出现“某元素进某组 → 该组仅存 1 席/全盘超容”，立即对比当前组人数，容不下就直接逆否推翻前件！",
+            label: "否定肯定式",
+            text: "把「A 或 B 在甲组」当选言命题用：只要发现 A 去了乙组，立刻无条件推出 B 必在甲组。",
           },
         ]),
-        warningBlock("ytw-c4-p1-warn", "分组型三大高发陷阱红线", [
-          "把「A、B 至多 1 个不在甲组」误看成「至多 1 个在甲组」：一字之差语义彻底相反，先找“在/不在”的负号消元后再画箭头。",
-          "只看题目写了“每组至少 1 人”却忘记算总人数减去各组底线（如 6 人分 3 组每组至少 1 人，允许 1-1-4 或 1-2-3 或 2-2-2），漏算空间分布会导致错排。",
-          "在“2 组满额”下忘了两组是互补关系：甲组不要谁，谁就必须全部挤进乙组。",
+        warningBlock("ytw-c4-p1-warn", "考场高频失分提醒", [
+          "遇到「至多有 1 人不在某组」时，先动手划掉“不在”写等价式，不要靠嘴里默念硬转。",
+          "三组环境下「A≠B 且 B≠C」不能推出 A＝C（两组时才可以），别把 2 组结论直接搬到 3 组。",
         ]),
         mindMapBlock("ytw-c4-p1-mindmap", {
           title: "分组型条件转化与套路 1 脑图",
@@ -156,7 +439,7 @@ export const CH4_LESSONS: YituowuLessonPlan[] = [
         {
           id: "ytw-c4-p1-h3",
           type: "section-heading",
-          title: "三、套路 1（标准分组）精选精练（7 题）",
+          title: "四、套路 1（标准分组）精选精练（7 题）",
         },
         ...materialSet(
           {
@@ -330,10 +613,23 @@ export const CH4_LESSONS: YituowuLessonPlan[] = [
       intro: p(
         "“有且只有 1 人同时分管所有部门”和“两次按不同属性分组后找交集”是国省考与联考极其偏爱的两种模板：前者靠空位总差算出必重用人数，后者用两张极简二元分组表各自锁出确定元素，再把目标属性取交集秒出人选。",
       ),
+      triggerCard: {
+        summary: "遇到「每人至少管 1 组 + 恰有 1 人全管」或「两组互不干扰的人数特征 + 找交集人选」，直接套用模板秒出唯一解。",
+        signals: [
+          "全管型信号：出现“恰有 1 人同时分管全部部门”+ 多组“A≠B（不同部门）”。",
+          "双维度交集信号：给出男/女、博/本等两套人头比例，且各自附带“X＝Y＝Z，A≠B”。",
+          "落笔动作：全管型先淘汰所有互斥项；交集题画两张 2 栏小表各抓落单者，最后取交集。",
+        ],
+        redLines: [
+          "全管型总席次 3×3=9 分给 6 人，分布只能是 {3,2,1,1,1,1}，绝不会有两个人各管 2 组。",
+          "3 部门下的 A≠B 与 A≠C 不能推出 B＝C，不要把 2 组互补结论套进 3 部门。",
+        ],
+      },
       sectionNav: {
         title: "本节导航",
         items: [
           { id: "nav-templates", label: "两大高频模型", targetBlockId: "ytw-c4-p2-h1" },
+          { id: "nav-we", label: "母题步进精讲（2 例）", targetBlockId: "ytw-c4-p2-h-we" },
           { id: "nav-practice", label: "双套路精练（12 题）", targetBlockId: "ytw-c4-p2-q01" },
         ],
       },
@@ -360,6 +656,182 @@ export const CH4_LESSONS: YituowuLessonPlan[] = [
             { content: p("收口：求两个目标集合（如“女生 ∩ 博士”）的唯一交集元素，30 秒稳拿 1 分。") },
           ],
         },
+        {
+          id: "ytw-c4-p2-h-we",
+          type: "section-heading",
+          title: "二、母题精讲：全管排除法与双维度求交集",
+        },
+        workedExampleBlock("ytw-c4-p2-we1", {
+          title: "母题 1：全管型母题——用互斥对一刀锁死全管者",
+          sourceQuestionId: "ytw-c4-p2-q02",
+          teachingFocus: "展示如何用「全管者与所有人必共管至少 1 部门」的排他规律，绕开复杂枚举直出答案。",
+          entryPoint: "不要去排 3 个部门各有哪些人！只要看到「恰有 1 人分管全部 3 部门」，全管者绝对不可能出现在任何“不同部门”关系里。",
+          steps: [
+            {
+              title: "先定 9 个席位的溢出分布骨架",
+              ruleTag: "席次结构 · {3,2,1,1,1,1}",
+              lines: [
+                "3 个部门、每部门 3 人，共 9 个工作席位；6 位助理每人至少 1 席。",
+                "唯一全管者占 3 席，剩下 5 人分 6 席，必然只有 1 人兼 2 部门、4 人只管 1 部门。",
+              ],
+              visual: {
+                kind: "group-slots",
+                caption: "全管者席位特征：1、2、3 部门全在岗",
+                groups: [
+                  {
+                    name: "部门 1（3 席）",
+                    capacity: "全管者必在",
+                    items: [
+                      { label: "全管者", status: "new" },
+                      { label: "空位", status: "empty" },
+                      { label: "空位", status: "empty" },
+                    ],
+                  },
+                  {
+                    name: "部门 2（3 席）",
+                    capacity: "全管者必在",
+                    items: [
+                      { label: "全管者", status: "new" },
+                      { label: "空位", status: "empty" },
+                      { label: "空位", status: "empty" },
+                    ],
+                  },
+                  {
+                    name: "部门 3（3 席）",
+                    capacity: "全管者必在",
+                    items: [
+                      { label: "全管者", status: "new" },
+                      { label: "空位", status: "empty" },
+                      { label: "空位", status: "empty" },
+                    ],
+                  },
+                ],
+              },
+            },
+            {
+              title: "用互斥对淘汰 5 位非全管者",
+              ruleTag: "排斥剪枝 · 互斥必非全管",
+              lines: [
+                "因为全管者覆盖全部 3 个部门，任何人只要在至少 1 个部门，就必然和全管者共事！",
+                "结合条件（2）F≠G、（3）H≠I 及附加条件 F≠M，这 5 人都有“不同部门”的对象，全部被淘汰出全管候选，唯一全管者只能是 P。",
+              ],
+              visual: {
+                kind: "group-slots",
+                caption: "候选池淘汰后只剩 P 为唯一全管者",
+                groups: [
+                  {
+                    name: "被互斥淘汰（5 人）",
+                    capacity: "非全管",
+                    items: [
+                      { label: "F (F≠G)", status: "overflow" },
+                      { label: "G (F≠G)", status: "overflow" },
+                      { label: "H (H≠I)", status: "overflow" },
+                      { label: "I (H≠I)", status: "overflow" },
+                      { label: "M (F≠M)", status: "overflow" },
+                    ],
+                  },
+                  {
+                    name: "唯一全管者",
+                    capacity: "分管全部 3 部门",
+                    items: [{ label: "P（锁死）", status: "new" }],
+                  },
+                ],
+              },
+            },
+            {
+              title: "利用“全管者交集全员”秒选必然结论",
+              ruleTag: "收口 · 必共管",
+              lines: [
+                "既然 P 管全部 3 个部门，且题干规定 I 至少分管 1 个部门，无论 I 在哪个部门，I 和 P 必定分管同一部门。",
+                "直接锁定 C 项「I 和 P 分管同一部门」（同时注意 D 项 M=G 是错觉，3 组内 F≠G 且 F≠M 推不出 M=G）。",
+              ],
+            },
+          ],
+          takeaway: "全管型题型（如 2008 管综与 2025 福建）的通用钥匙：所有出现在 A≠B 条件里的人都不可能是全管者，数出被淘汰人数就能瞬间认出全管者。",
+        }),
+        workedExampleBlock("ytw-c4-p2-we2", {
+          title: "母题 2：双维度两次分组求交集（2010 江苏省考）",
+          sourceQuestionId: "ytw-c4-p2-q04",
+          teachingFocus: "把年龄和性别拆成两张互不干扰的 2 栏小表，看清「大组吃相等 + 小组留落单」再取交集。",
+          entryPoint: "两套属性互不干扰！千万别在一张表里同时标年龄和性别，先只看年龄，再只看性别。",
+          steps: [
+            {
+              title: "维度 1：按年龄分组（18 岁 4 人 / 17 岁 3 人）",
+              ruleTag: "第一表 · 17 岁集合",
+              lines: [
+                "乙≠庚说明乙、庚一边占 1 个，于是 17 岁（共 3 席）只剩 2 个空位。",
+                "题目给出「甲＝丙＝戊」（大小为 3 的相等块），17 岁装不下 3 人，只能整块放进 18 岁组！剩下丁、己必为 17 岁。",
+              ],
+              visual: {
+                kind: "group-slots",
+                caption: "维度 1 年龄表：锁定 17 岁候选集合",
+                groups: [
+                  {
+                    name: "18 岁（4 人）",
+                    capacity: "4 / 4 满员",
+                    items: [
+                      { label: "甲", status: "fixed" },
+                      { label: "丙", status: "fixed" },
+                      { label: "戊", status: "fixed" },
+                      { label: "乙/庚", status: "pair" },
+                    ],
+                  },
+                  {
+                    name: "17 岁（3 人）",
+                    capacity: "目标集合 A",
+                    items: [
+                      { label: "丁", status: "new" },
+                      { label: "己", status: "new" },
+                      { label: "庚/乙", status: "pair" },
+                    ],
+                  },
+                ],
+              },
+            },
+            {
+              title: "维度 2：按性别分组（男生 4 人 / 女生 3 人）",
+              ruleTag: "第二表 · 女生集合",
+              lines: [
+                "同理，甲≠庚各占 1 席，女生组（共 3 席）只剩 2 个空位，装不下「乙＝丁＝己」这 3 人。",
+                "因此乙、丁、己必全为男生，剩下的丙和戊必为女生。",
+              ],
+              visual: {
+                kind: "group-slots",
+                caption: "维度 2 性别表：锁定女生候选集合",
+                groups: [
+                  {
+                    name: "男生（4 人）",
+                    capacity: "4 / 4 满员",
+                    items: [
+                      { label: "乙", status: "fixed" },
+                      { label: "丁", status: "fixed" },
+                      { label: "己", status: "fixed" },
+                      { label: "甲/庚", status: "pair" },
+                    ],
+                  },
+                  {
+                    name: "女生（3 人）",
+                    capacity: "目标集合 B",
+                    items: [
+                      { label: "丙", status: "new" },
+                      { label: "戊", status: "new" },
+                      { label: "庚/甲", status: "pair" },
+                    ],
+                  },
+                ],
+              },
+            },
+            {
+              title: "两集合求交集：17 岁 ∩ 女生",
+              ruleTag: "收口 · 唯一交集",
+              lines: [
+                "对比两个目标集合：17 岁＝｛丁, 己, 乙/庚｝；女生＝｛丙, 戊, 甲/庚｝。",
+                "丁和己是男生（淘汰），丙和戊是 18 岁（淘汰），同时出现在两个目标集合中的唯一元素只能是庚，直接选 A。",
+              ],
+            },
+          ],
+          takeaway: "套路 2 是公考复现率极高的送分模板：两张表各自用「相等 3 人组进 4 人大组」把大组填满，目标小组就只剩 2 个落单+1 个互斥二选一，两集合一交必出唯一答案。",
+        }),
         keyPointBlock("ytw-c4-p2-key", "套路 1 深化 & 套路 2 考场触发信号", [
           {
             label: "全管型（仅 1 人管全部组）",
@@ -413,7 +885,7 @@ export const CH4_LESSONS: YituowuLessonPlan[] = [
         {
           id: "ytw-c4-p2-h2",
           type: "section-heading",
-          title: "二、全管型与双维度交集专项精练（12 题）",
+          title: "三、全管型与双维度交集专项精练（12 题）",
         },
         ...materialSet(
           {
@@ -695,10 +1167,23 @@ export const CH4_LESSONS: YituowuLessonPlan[] = [
       intro: p(
         "套路 3 的题干往往不直接告诉你每组有几个人，而是给“每组 1～2 人”加一个“A 组比 B 组多”的大小比较，或者给“总票数/总人数分配”。第一步先把各组准确人数确定下来（如 2, 2, 1），紧接着题目里那条“若……则只有某一人在某组”的后件就必然超载为假，全盘瞬间打穿。",
       ),
+      triggerCard: {
+        summary: "题干只给「总人数 + 每组上下限（如 1～2 人） + 组间大小比较」，第一步先求各组精确人数，再用组容积撞破“只有某 1 人在 X 组”条件。",
+        signals: [
+          "枚举信号：5 人分 3 组各 1～2 人 ⇒ 必为 (2,2,1)；6 人分 4 组各 1～2 人 ⇒ 必为 (2,2,1,1)。",
+          "爆仓信号：看到「若 P，则只有 X 在丙组」，立刻核对丙组容积是不是已被定成 2！",
+          "上限信号：出现多个部门/组上限且给出「至少需要 M 人」，优先算前件为真时的全盘最大人数。",
+        ],
+        redLines: [
+          "未先算出各组准确数字就急着列人名分支，容易多出无效假设。",
+          "出现“只有戊选陈”等价于「陈＝1 且选中者为戊」，只要陈＝2 整条后件立刻为假。",
+        ],
+      },
       sectionNav: {
         title: "本节导航",
         items: [
           { id: "nav-rule", label: "组空间与单逻辑秘诀", targetBlockId: "ytw-c4-p3-h1" },
+          { id: "nav-we", label: "母题步进精讲（2 例）", targetBlockId: "ytw-c4-p3-h-we" },
           { id: "nav-practice", label: "套路 3 精练（10 题）", targetBlockId: "ytw-c4-p3-q01" },
         ],
       },
@@ -723,6 +1208,144 @@ export const CH4_LESSONS: YituowuLessonPlan[] = [
             },
           ],
         },
+        {
+          id: "ytw-c4-p3-h-we",
+          type: "section-heading",
+          title: "二、母题精讲：容积定数撞爆单逻辑后件/前件",
+        },
+        workedExampleBlock("ytw-c4-p3-we1", {
+          title: "母题 1：5 人选 3 导师——容积 2 撞破“只有 1 人”后件",
+          sourceQuestionId: "ytw-c4-p3-q01",
+          teachingFocus: "展示套路 3 最经典动作：先用总数和大小比较锁定 (2,1,2)，再一击打穿（3）的后件并沿（2）连环逆否。",
+          entryPoint: "5 个人找谁当导师完全没给具体名额！第一步不填人名，先看（1）“陆＞张”把张、陆、陈三组的精确容量定下来。",
+          steps: [
+            {
+              title: "只填容积数字：锁定张＝1、陆＝2、陈＝2",
+              ruleTag: "第 1 步 · 先定组空间",
+              lines: [
+                "5 人分 3 组、每组 1～2 人，总容量拆分唯一只能是｛2, 2, 1｝。",
+                "由（1）“选陆比选张多”，陆必然是 2、张必然是 1，剩下陈老师也只能是 2 个名额。",
+              ],
+              visual: {
+                kind: "group-slots",
+                caption: "第 1 帧：不填人名，先把 3 组容积锁成 1 / 2 / 2",
+                groups: [
+                  { name: "张老师", capacity: "定容 1 席", items: [{ label: "空位", status: "empty" }] },
+                  {
+                    name: "陆老师",
+                    capacity: "定容 2 席",
+                    items: [{ label: "空位", status: "empty" }, { label: "空位", status: "empty" }],
+                  },
+                  {
+                    name: "陈老师",
+                    capacity: "定容 2 席",
+                    items: [{ label: "空位", status: "empty" }, { label: "空位", status: "empty" }],
+                  },
+                ],
+              },
+            },
+            {
+              title: "陈＝2 直接撞爆（3）的后件，逆否锁死陆组",
+              ruleTag: "第 2 步 · 后件爆仓逆否",
+              lines: [
+                "条件（3）后件说“只有戊选择陈老师”，这要求陈组容积为 1！但陈组已锁定有 2 席，故（3）后件必然为假。",
+                "触发（3）逆否命题：甲、丙、丁全都不选陆老师 ⇒ 陆老师的 2 个席位只能由乙和戊全部占满！",
+              ],
+              visual: {
+                kind: "group-slots",
+                caption: "第 2 帧：陈＝2 打穿“只有戊” ⇒ 乙、戊落陆组",
+                groups: [
+                  { name: "张老师", capacity: "1 席 · 剩 1 空", items: [{ label: "空位", status: "empty" }] },
+                  {
+                    name: "陆老师",
+                    capacity: "2 / 2 满员",
+                    items: [{ label: "乙", status: "new" }, { label: "戊", status: "new" }],
+                  },
+                  {
+                    name: "陈老师（撞爆“仅1席”）",
+                    capacity: "定容 2 席 ≠ 仅戊",
+                    overflow: true,
+                    items: [{ label: "空位", status: "empty" }, { label: "空位", status: "empty" }],
+                  },
+                ],
+              },
+            },
+            {
+              title: "乙＝陆触发（2）逆否，剩下全落位",
+              ruleTag: "收口 · 串联逆否",
+              lines: [
+                "既然乙选陆，则乙≠陈，否定条件（2）的后件 ⇒ 丙、丁均不选张老师。",
+                "丙和丁既不选陆（满员且已排除）、又不选张，只能全部进入陈老师（2/2 满员），最后张老师 1 席归甲！直接选 E 项「丙、丁选择陈老师」。",
+              ],
+              visual: {
+                kind: "group-slots",
+                caption: "终局状态：5 人全盘唯一锁定",
+                groups: [
+                  { name: "张老师", capacity: "1 / 1", items: [{ label: "甲", status: "new" }] },
+                  {
+                    name: "陆老师",
+                    capacity: "2 / 2",
+                    items: [{ label: "乙", status: "fixed" }, { label: "戊", status: "fixed" }],
+                  },
+                  {
+                    name: "陈老师",
+                    capacity: "2 / 2",
+                    items: [{ label: "丙", status: "new" }, { label: "丁", status: "new" }],
+                  },
+                ],
+              },
+            },
+          ],
+          takeaway: "碰到“每组 1～2 人 + 大小比较 + 长单逻辑箭头”，永远先定出每组精确容量数字，90% 的题在第二步就能直接撞假一条后件。",
+        }),
+        workedExampleBlock("ytw-c4-p3-we2", {
+          title: "母题 2：极值上限推翻前件（2023 上海 · 8 部门推选 12 人）",
+          sourceQuestionId: "ytw-c4-p3-q07",
+          teachingFocus: "展示如何用“全盘总上限 < 题干目标数 12”直接证伪长条件的前件。",
+          entryPoint: "8 个部门分成三大块，不要逐个部门试！直接按「最多能出多少人」算极值上限。",
+          steps: [
+            {
+              title: "把 8 部门压成 3 个容积大框",
+              ruleTag: "合并同类框",
+              lines: [
+                "框 A「甲、乙、丁、辛」：4 部门合计固定出 2 人。",
+                "框 B「丙」：最多出 4 人；框 C「戊、己、庚」：每部门最多 4 人，全盘总目标 12 人。",
+              ],
+              visual: {
+                kind: "group-slots",
+                caption: "假设（3）前件为真时的极值上限：2 + 4 + 4 ＝ 10 < 12",
+                groups: [
+                  { name: "甲乙丁辛", capacity: "合计 2 人", items: [{ label: "共2人", status: "fixed" }] },
+                  { name: "丙", capacity: "至多 4 人", items: [{ label: "≤4人", status: "pair" }] },
+                  {
+                    name: "戊己庚（至多 1 部门）",
+                    capacity: "总额爆冷 10 < 12",
+                    overflow: true,
+                    items: [{ label: "至多4人", status: "overflow" }],
+                  },
+                ],
+                note: "总和上限仅 10 人，凑不够题干要求的 12 名候选人！",
+              },
+            },
+            {
+              title: "证伪（3）前件，锁定甲＝丙＝0",
+              ruleTag: "极值反证",
+              lines: [
+                "若（3）前件“甲或丙出人”为真，后件触发“戊、己、庚至多 1 部门出人（≤4）”，全单位最多 2＋4＋4＝10 人，不足 12 人，矛盾！",
+                "故（3）前件必假 ⇒ 甲＝0 且 丙＝0，于是 乙＋丁＋辛＝2，剩下的 10 个名额全由戊、己、庚扛起。",
+              ],
+            },
+            {
+              title: "10 名额塞进 3 个上限为 4 的部门",
+              ruleTag: "鸽巢收口",
+              lines: [
+                "戊＋己＋庚＝10，且每部门至多 4 人（2 个部门最多只出 8 人）。",
+                "所以戊、己、庚 3 个部门必须全部都推选出了候选人（3-3-4 或 2-4-4），直接选 A 项「戊和己」。",
+              ],
+            },
+          ],
+          takeaway: "看到“各部门有上限 + 总体达标总数 + 若P则至多1个部门出人”，优先假设 P 真并算上限，一旦最大值小于目标总数，P 必假。",
+        }),
         warningBlock("ytw-c4-p3-warn", "定组空间规模最常见错误红线", [
           "空间规模分布没算全就急着填人：如 5 人分 3 组且各 1–2 人，名额分布只能是 (2, 2, 1)，再结合比较条件“甲＞乙”，甲必＝2、乙必＝1、丙必＝2！",
           "只看“至少 1 人”条件就盲目枚举人名，忘了先看“只有某 1 人在 X 组”把组规模锁死到 1，直接与组规模 ≥2 碰撞。",
@@ -764,7 +1387,7 @@ export const CH4_LESSONS: YituowuLessonPlan[] = [
         {
           id: "ytw-c4-p3-h2",
           type: "section-heading",
-          title: "二、套路 3 经典真题精练（10 题）",
+          title: "三、套路 3 经典真题精练（10 题）",
         },
         q({
           id: "ytw-c4-p3-q01",
@@ -1002,10 +1625,23 @@ export const CH4_LESSONS: YituowuLessonPlan[] = [
       intro: p(
         "分类分组的特征是“先按属性分好大类（如蔬菜按末字分 4 类、国家按大洲分 3 类），再规定同类不能同组”，相当于白送了一组隐形互斥条件。此外，近年省考非常喜欢直接套用结构复杂的单题模板（2021 浙江→2025 浙江→预测题），结构越复杂，改编变动就越小。",
       ),
+      triggerCard: {
+        summary: "看到「若干元素天然分成 K 类且同类不同组」或「双层选择（先选类再选数）+ 同异限制」，立刻画矩阵表逐类消元并传递互斥链。",
+        signals: [
+          "满覆盖信号：4 类各 3 个分进 3 组且同类不同组 ⇒ 每组必恰好包含每类各 1 个！",
+          "互斥传递链：条件给「A≠B」与「B＝C」，顺手推出「A≠C」（等号继承不等号禁区）。",
+          "伴随条件信号：见到「有男必有女」「有学生必有老师」，立刻把缺少伴侣的独行组合踢掉。",
+        ],
+        redLines: [
+          "忘掉题干首句的隐含互斥（如“末字相同为一类，同类不同组”或“每大洲各选一个”）。",
+          "在双层分配题里把“第一层类别”和“第二层数量”混在一张表里，导致数字配额看漏。",
+        ],
+      },
       sectionNav: {
         title: "本节导航",
         items: [
           { id: "nav-rule", label: "分类分组核心规律", targetBlockId: "ytw-c4-p4-h1" },
+          { id: "nav-we", label: "母题步进精讲（2 例）", targetBlockId: "ytw-c4-p4-h-we" },
           { id: "nav-practice", label: "套路 4 与单题精练（11 题）", targetBlockId: "ytw-c4-p4-q01" },
         ],
       },
@@ -1025,6 +1661,188 @@ export const CH4_LESSONS: YituowuLessonPlan[] = [
             { label: "单题模板", content: p("结构越复杂的题（如 4 人选 3 类各选 1–3 个），省考改编时逻辑骨架几乎原封不动；碰到“有男必有女 / 有师必有生”立刻反应“某方不能单独出现”。") },
           ],
         },
+        {
+          id: "ytw-c4-p4-h-we",
+          type: "section-heading",
+          title: "二、母题精讲：分类矩阵消元与双层单题模板",
+        },
+        workedExampleBlock("ytw-c4-p4-we1", {
+          title: "母题 1：12 种蔬菜分 3 餐——同类不同组如何一格格“卡”出来",
+          sourceQuestionId: "ytw-c4-p4-q03",
+          teachingFocus: "演练多类别分组的唯一正确画法：把组框写成「菜 / 椒 / 瓜 / 豆」4 槽，逐类消元填满全表。",
+          entryPoint: "4 类蔬菜（菜、椒、瓜、豆）每类 3 种，分 3 组且同类不同组，所以每组天然就是「1菜+1椒+1瓜+1豆」4 个固定槽！",
+          steps: [
+            {
+              title: "落入组 1 已知元素，并由条件（3）锁出红椒",
+              ruleTag: "同类不同组 · 槽位消元",
+              lines: [
+                "将「菠菜、黄瓜、毛豆」放进第 1 组（占满第 1 组的菜、瓜、豆槽）。",
+                "因为第 1 组已有菜类（菠菜），不能再进韭菜；代入（3）“毛豆＝红椒 or 韭菜”，故第 1 组的椒类槽只能是红椒！",
+              ],
+              visual: {
+                kind: "group-slots",
+                caption: "第 1 帧：第 1 组 4 槽全部锁死",
+                groups: [
+                  {
+                    name: "第 1 组",
+                    capacity: "菜/椒/瓜/豆 4/4",
+                    items: [
+                      { label: "菠菜", status: "fixed" },
+                      { label: "红椒(必入)", status: "new" },
+                      { label: "黄瓜", status: "fixed" },
+                      { label: "毛豆", status: "fixed" },
+                    ],
+                  },
+                  {
+                    name: "第 2 组",
+                    capacity: "4 槽待填",
+                    items: [{ label: "菜/椒/瓜/豆", status: "empty" }],
+                  },
+                  {
+                    name: "第 3 组",
+                    capacity: "4 槽待填",
+                    items: [{ label: "菜/椒/瓜/豆", status: "empty" }],
+                  },
+                ],
+              },
+            },
+            {
+              title: "处理绑定块「黄椒＝豇豆」，顺手定出扁豆",
+              ruleTag: "绑定占槽",
+              lines: [
+                "第 1 组已有红椒和毛豆，所以绑定块（黄椒＝豇豆）进不了第 1 组，只能整块放进第 2 组（剩第 3 组椒=青椒、豆=扁豆）。",
+              ],
+              visual: {
+                kind: "group-slots",
+                caption: "第 2 帧：椒类和豆类全部定位",
+                groups: [
+                  {
+                    name: "第 1 组",
+                    capacity: "4 / 4 满",
+                    items: [
+                      { label: "菠菜", status: "fixed" },
+                      { label: "红椒", status: "fixed" },
+                      { label: "黄瓜", status: "fixed" },
+                      { label: "毛豆", status: "fixed" },
+                    ],
+                  },
+                  {
+                    name: "第 2 组",
+                    capacity: "椒·豆已落",
+                    items: [
+                      { label: "黄椒", status: "new" },
+                      { label: "豇豆", status: "new" },
+                    ],
+                  },
+                  {
+                    name: "第 3 组",
+                    capacity: "椒·豆已落",
+                    items: [
+                      { label: "青椒", status: "new" },
+                      { label: "扁豆", status: "new" },
+                    ],
+                  },
+                ],
+              },
+            },
+            {
+              title: "用互斥条件（2）把剩下的菜类和瓜类全盘锁死",
+              ruleTag: "收口 · 互斥落位",
+              lines: [
+                "菜类剩芹菜、韭菜分第 2/3 组：由（2）芹菜≠黄椒（组 2），故 芹菜＝组 3，韭菜＝组 2。",
+                "瓜类剩冬瓜、丝瓜分第 2/3 组：由（2）冬瓜≠扁豆（组 3），故 冬瓜＝组 2，丝瓜＝组 3。第 2 组全盘为｛韭菜、黄椒、豇豆、冬瓜｝，直接选 C。",
+              ],
+              visual: {
+                kind: "group-slots",
+                caption: "终局全表：12 种蔬菜 100% 唯一落位",
+                groups: [
+                  {
+                    name: "第 1 组",
+                    capacity: "4 / 4",
+                    items: [
+                      { label: "菠菜", status: "fixed" },
+                      { label: "红椒", status: "fixed" },
+                      { label: "黄瓜", status: "fixed" },
+                      { label: "毛豆", status: "fixed" },
+                    ],
+                  },
+                  {
+                    name: "第 2 组",
+                    capacity: "4 / 4",
+                    items: [
+                      { label: "韭菜", status: "new" },
+                      { label: "黄椒", status: "fixed" },
+                      { label: "冬瓜", status: "new" },
+                      { label: "豇豆", status: "fixed" },
+                    ],
+                  },
+                  {
+                    name: "第 3 组",
+                    capacity: "4 / 4",
+                    items: [
+                      { label: "芹菜", status: "new" },
+                      { label: "青椒", status: "fixed" },
+                      { label: "丝瓜", status: "new" },
+                      { label: "扁豆", status: "fixed" },
+                    ],
+                  },
+                ],
+              },
+            },
+          ],
+          takeaway: "多类别等分分组题（蔬菜/大洲/学科），先在每组框里写好「类别小槽」，再逐类把 2 选 1 填完，思路最稳、绝不漏看同类互斥。",
+        }),
+        workedExampleBlock("ytw-c4-p4-we2", {
+          title: "母题 2：2021 浙江双层模板——书名与专题数分表秒杀",
+          sourceQuestionId: "ytw-c4-p4-q06",
+          teachingFocus: "拆解省考高频复现的双层单题：把“选书”和“选专题数”剥离成两层独立分组，30 秒锁定唯一解。",
+          entryPoint: "4 人同时决定「挑哪本书」和「选几个专题」两个维度，先切分出两张互不干扰的小表。",
+          steps: [
+            {
+              title: "第一层（选书）：由“每本都有人挑”锁全员",
+              ruleTag: "第 1 层 · 满覆盖",
+              lines: [
+                "共 3 本书、4 个人，且每本书都有人选。由（4）小王＝小赵＝第一卷，（3）小李＝第三卷。",
+                "唯一无人挑的第二卷只能归小张，选书层瞬间全定。",
+              ],
+              visual: {
+                kind: "group-slots",
+                caption: "第一层选书分配结果",
+                groups: [
+                  { name: "第一卷", capacity: "2 人", items: [{ label: "小王", status: "fixed" }, { label: "小赵", status: "fixed" }] },
+                  { name: "第二卷", capacity: "1 人", items: [{ label: "小张(补缺)", status: "new" }] },
+                  { name: "第三卷", capacity: "1 人", items: [{ label: "小李", status: "fixed" }] },
+                ],
+              },
+            },
+            {
+              title: "第二层（专题数）：先凑齐 {1, 2, 2, 3} 分布",
+              ruleTag: "第 2 层 · 互斥吃名额",
+              lines: [
+                "4 个人的专题数分布：由（2）1 人选 1 个、2 人选 2 个，再加（3）小李选 3 个，刚好凑满 4 人｛1, 2, 2, 3｝。",
+                "扣掉小李＝3 后，剩下小张、小王、小赵 3 人对应｛1, 2, 2｝。",
+              ],
+            },
+            {
+              title: "用「张≠赵」吃掉｛1, 2｝，逼出小王＝2",
+              ruleTag: "收口 · 落单锁定",
+              lines: [
+                "由（1）小张和小赵选择的专题数不同，他俩必定一占 1 个、一占 2 个（吃掉｛1, 2｝）。",
+                "那么｛1, 2, 2｝里剩下的唯一名额「2 个专题」只能属于小王！直接秒选 B 项。",
+              ],
+              visual: {
+                kind: "group-slots",
+                caption: "第二层专题数：张/赵吃掉 1 和 2，小王唯一落 2",
+                groups: [
+                  { name: "1 个专题", capacity: "1 席", items: [{ label: "张/赵", status: "pair" }] },
+                  { name: "2 个专题", capacity: "2 席", items: [{ label: "赵/张", status: "pair" }, { label: "小王(必真)", status: "new" }] },
+                  { name: "3 个专题", capacity: "1 席", items: [{ label: "小李", status: "fixed" }] },
+                ],
+              },
+            },
+          ],
+          takeaway: "本节练习里 2021 浙江、2025 浙江和预测题全都是同一套骨相：1 人占 3 席，剩 3 人分｛1,2,2｝且其中 2 人互斥，互斥双人吃掉 1 和 2，第 3 人必定落进 2。",
+        }),
         warningBlock("ytw-c4-p4-warn", "分类分组与改编单题高发红线", [
           "忘掉“隐形同名/同大洲/同类别互斥”条件：看到“每个大洲至少 1 个 / 按末字同类别不在一组”，先按类别把全员分组列表写清。",
           "只看明面条件忘了「A≠B 且 B＝C ⇒ A≠C」传递：绑定搭档 B＝C 不仅捆在一起，还会一起继承彼此的互斥对象。",
@@ -1067,7 +1885,7 @@ export const CH4_LESSONS: YituowuLessonPlan[] = [
         {
           id: "ytw-c4-p4-h2",
           type: "section-heading",
-          title: "二、分类分组与高频单题精练（11 题）",
+          title: "三、分类分组与高频单题精练（11 题）",
         },
         ...materialSet(
           {

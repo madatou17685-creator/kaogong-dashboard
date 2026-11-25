@@ -41,6 +41,14 @@ function validateLessons(pages: readonly RawPage[]): {
     pageIds.add(page.id);
 
     const blockIds = new Set<string>();
+    const questionIds = new Set<string>();
+    const workedExamples: Array<{
+      id: string;
+      sourceQuestionId?: string;
+      steps?: unknown[];
+      takeaway?: string;
+    }> = [];
+
     for (const block of page.blocks) {
       if (blockIds.has(block.id)) {
         throw new Error(`${page.id}: 重复 block id ${block.id}`);
@@ -52,7 +60,12 @@ function validateLessons(pages: readonly RawPage[]): {
         throw new Error(`${page.id}#${block.id}: 含未清理占位词`);
       }
 
+      if (isBlockOfType(block, "worked-example")) {
+        workedExamples.push(block);
+      }
+
       if (isBlockOfType(block, "example-reveal")) {
+        questionIds.add(block.id);
         questionCount += 1;
         const options = block.options ?? [];
         if (options.length !== 4) {
@@ -85,6 +98,20 @@ function validateLessons(pages: readonly RawPage[]): {
             );
           }
         }
+      }
+    }
+
+    for (const we of workedExamples) {
+      if (!we.sourceQuestionId || !questionIds.has(we.sourceQuestionId)) {
+        throw new Error(
+          `${page.id}#${we.id}: worked-example sourceQuestionId=${String(we.sourceQuestionId)} 不在本页题池内`,
+        );
+      }
+      if (!Array.isArray(we.steps) || we.steps.length < 2) {
+        throw new Error(`${page.id}#${we.id}: worked-example 至少需要 2 步推演`);
+      }
+      if (!we.takeaway || we.takeaway.trim().length === 0) {
+        throw new Error(`${page.id}#${we.id}: worked-example 缺少 takeaway`);
       }
     }
 

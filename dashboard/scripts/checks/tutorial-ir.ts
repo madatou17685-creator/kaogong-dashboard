@@ -29,6 +29,7 @@ const ALLOWED_TEACH_TYPES = new Set<TeachBlockTypeIR>([
   "diagram",
   "media",
   "interactive-drill",
+  "worked-example",
 ]);
 
 const PLACEHOLDER_RE = /来源待考|待复核|待对原稿复核|TODO|TBD|暂缺|example-reveal|block\s*id/iu;
@@ -52,6 +53,13 @@ const SKIP_TEXT_KEYS = new Set([
   "ratio",
   "mediaType",
   "maxWidth",
+  "sourceQuestionId",
+  "kind",
+  "status",
+  "checks",
+  "optionKey",
+  "answer",
+  "isAnswer",
 ]);
 
 function extractVisibleText(value: unknown, out: string[] = [], key?: string): string {
@@ -139,7 +147,7 @@ export const irGroup: CheckGroup = {
     },
     {
       id: "IR-02",
-      name: "teachBlocks 严格收敛为 9 种正交行测原语（0 申论/0 原稿/0 冗余块）",
+      name: "teachBlocks 严格收敛为 10 种正交行测原语（0 申论/0 原稿/0 冗余块）",
       run: async () => {
         const courses = loadAllLessons();
         const invalid: string[] = [];
@@ -158,7 +166,7 @@ export const irGroup: CheckGroup = {
           ok: invalid.length === 0,
           detail:
             invalid.length === 0
-              ? `${totalTeach} 个教学块全部属于 9 种行测 IR 原语`
+              ? `${totalTeach} 个教学块全部属于 10 种行测 IR 原语`
               : invalid.slice(0, 6).join("；"),
         };
       },
@@ -369,6 +377,110 @@ export const irGroup: CheckGroup = {
         return {
           ok,
           detail: `xingshi gmatExt=${xingshi.totals.gmatExtQuestions}(5选${xingshi.totals.fiveOptionQuestions}), lunzheng gmatExt=${lunzheng.totals.gmatExtQuestions}(5选${lunzheng.totals.fiveOptionQuestions})`,
+        };
+      },
+    },
+    {
+      id: "IR-11",
+      name: "全部 6+2 门行测课有题课节 100% 覆盖 worked-example 母题精讲（262/262 讲）",
+      run: async () => {
+        const courses = loadAllLessons();
+        const bad: string[] = [];
+        let totalWorked = 0;
+        let dingyiCovered = 0;
+        let ytwCh4Covered = 0;
+        const synthCounts: Record<string, { covered: number; expected: number }> = {
+          shuliang: { covered: 0, expected: 0 },
+          xingshi: { covered: 0, expected: 0 },
+          ziliaofenxi: { covered: 0, expected: 0 },
+          lunzheng: { covered: 0, expected: 0 },
+          yanyu: { covered: 0, expected: 0 },
+          tuxing: { covered: 0, expected: 0 },
+        };
+
+        for (const { key, lessons } of courses) {
+          for (const lesson of lessons) {
+            const worked = lesson.teachBlocks.filter(
+              (b) => b.type === "worked-example",
+            );
+            totalWorked += worked.length;
+            for (const w of worked) {
+              if (w.type !== "worked-example") continue;
+              if (!w.question || w.question.id !== w.sourceQuestionId) {
+                bad.push(`${lesson.lessonId}#${w.id}: question snapshot mismatch`);
+              }
+              if (w.steps.length < 2) {
+                bad.push(`${lesson.lessonId}#${w.id}: steps=${w.steps.length}`);
+              }
+              if (!w.takeaway || w.takeaway.trim().length === 0) {
+                bad.push(`${lesson.lessonId}#${w.id}: empty takeaway`);
+              }
+            }
+            if (key === "dingyi" && worked.length > 0) dingyiCovered += 1;
+            if (
+              key === "yituowu" &&
+              lesson.lessonId.startsWith("yituowu-c4-") &&
+              worked.length > 0
+            ) {
+              ytwCh4Covered += 1;
+            }
+            const bucket = synthCounts[key];
+            if (bucket && lesson.practiceQuestions.length > 0) {
+              bucket.expected += 1;
+              if (worked.length > 0) {
+                bucket.covered += 1;
+              } else {
+                bad.push(`${lesson.lessonId}: 有题但缺少 worked-example`);
+              }
+            }
+          }
+        }
+
+        const allSynthCovered = Object.values(synthCounts).every(
+          (s) => s.expected > 0 && s.covered === s.expected,
+        );
+        const totalCovered =
+          dingyiCovered +
+          ytwCh4Covered +
+          Object.values(synthCounts).reduce((acc, s) => acc + s.covered, 0);
+        const ok =
+          bad.length === 0 &&
+          dingyiCovered === 6 &&
+          ytwCh4Covered === 4 &&
+          allSynthCovered &&
+          totalCovered === 262;
+        return {
+          ok,
+          detail:
+            bad.length === 0
+              ? `262/262 有题课节已覆盖 worked-example（共 ${totalWorked} 个母题精讲块）`
+              : bad.slice(0, 5).join("；"),
+        };
+      },
+    },
+    {
+      id: "IR-12",
+      name: "资料分析 triggerCard 分数序列化正确（如 1/2、1/10 不拼成 12、110）",
+      run: async () => {
+        const manifest = loadCourseManifestIR("ziliaofenxi", DASHBOARD_ROOT);
+        if (!manifest) return { ok: false, detail: "缺少 ziliaofenxi IR" };
+        const c19p3 = loadLessonIR("ziliaofenxi", "ziliaofenxi-c19-p3", DASHBOARD_ROOT);
+        if (!c19p3?.triggerCard) {
+          return { ok: false, detail: "缺少 ziliaofenxi-c19-p3 triggerCard" };
+        }
+        const joined = [
+          c19p3.triggerCard.summary,
+          ...c19p3.triggerCard.signals,
+        ].join(" ");
+        const hasValidFraction =
+          joined.includes("1/2") && joined.includes("1/10");
+        const hasBroken = /如1、12、110|12、110、13、14/.test(joined);
+        return {
+          ok: hasValidFraction && !hasBroken,
+          detail:
+            hasValidFraction && !hasBroken
+              ? "c19-p3 识别卡分数格式正确（含 1/2、1/10）"
+              : `异常文本：${joined.slice(0, 120)}`,
         };
       },
     },

@@ -15,6 +15,8 @@ import type {
   RawSudokuSpec,
   RawTableCell,
   RawTableData,
+  RawWorkedExampleBlock,
+  RawWorkedExampleVisual,
 } from "../raw-types.ts";
 
 export function p(text: string): RawRichParagraph {
@@ -329,6 +331,41 @@ export function ctaNextLesson(
     title,
     content: [p(description)],
     actions: [...actions],
+  };
+}
+
+export interface WorkedExampleStepSpec {
+  title: string;
+  ruleTag?: string;
+  lines: readonly string[];
+  visual?: RawWorkedExampleVisual;
+}
+
+export function workedExampleBlock(
+  id: string,
+  spec: {
+    title: string;
+    sourceQuestionId: string;
+    teachingFocus: string;
+    entryPoint?: string;
+    steps: readonly WorkedExampleStepSpec[];
+    takeaway: string;
+  },
+): RawWorkedExampleBlock {
+  return {
+    id,
+    type: "worked-example",
+    title: spec.title,
+    sourceQuestionId: spec.sourceQuestionId,
+    teachingFocus: spec.teachingFocus,
+    ...(spec.entryPoint ? { entryPoint: spec.entryPoint } : {}),
+    steps: spec.steps.map((s) => ({
+      title: s.title,
+      ...(s.ruleTag ? { ruleTag: s.ruleTag } : {}),
+      content: ps(...s.lines),
+      ...(s.visual ? { visual: s.visual } : {}),
+    })),
+    takeaway: spec.takeaway,
   };
 }
 

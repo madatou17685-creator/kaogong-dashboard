@@ -7,8 +7,13 @@ import type {
   RawExampleRevealBlock,
   RawPage,
   RawSourceCompareBlock,
+  RawWorkedExampleBlock,
 } from "../raw-types.ts";
 import type { TuxingOptionNotesMap } from "./tuxing-option-notes.ts";
+import {
+  buildWorkedExampleQuestionSnapshot,
+  injectSynthesizedWorkedExamples,
+} from "./worked-example-synth.ts";
 import {
   IR_SCHEMA_VERSION,
   type CourseCapabilitiesIR,
@@ -22,6 +27,7 @@ import {
   type PracticeSourceTier,
   type SourcePageRefIR,
   type TeachBlockIR,
+  type TeachWorkedExampleBlockIR,
   type TriggerCardIR,
 } from "./types.ts";
 
@@ -196,10 +202,35 @@ function normalizeQuestionSource(
   };
 }
 
+function truncateCleanly(text: string, maxLen = 96): string {
+  const trimmed = text.trim();
+  if (trimmed.length <= maxLen) return trimmed;
+  const slice = trimmed.slice(0, maxLen);
+  const punctIdx = Math.max(
+    slice.lastIndexOf("；"),
+    slice.lastIndexOf("。"),
+    slice.lastIndexOf("！"),
+    slice.lastIndexOf("，"),
+    slice.lastIndexOf("、"),
+  );
+  if (punctIdx >= Math.floor(maxLen * 0.55)) {
+    return slice.slice(0, punctIdx).trim();
+  }
+  return `${slice.slice(0, maxLen - 1).trim()}…`;
+}
+
 function deriveTriggerCard(
   page: RawPage,
   teachBlocks: readonly TeachBlockIR[],
 ): TriggerCardIR | null {
+  if (page.triggerCard) {
+    return {
+      summary: sanitizeTeachString(page.triggerCard.summary),
+      signals: page.triggerCard.signals.map((s) => sanitizeTeachString(s)),
+      redLines: page.triggerCard.redLines.map((r) => sanitizeTeachString(r)),
+    };
+  }
+
   const summary =
     (page.intro ? richTextToPlain(page.intro) : "") ||
     (page.subtitle ?? "").trim();
@@ -209,6 +240,7 @@ function deriveTriggerCard(
 
   for (const block of teachBlocks) {
     if (block.type === "callout") {
+      if (block.tone === "checklist") continue;
       const title = block.title ?? "";
       const isWarning =
         block.tone === "warning" ||
@@ -221,19 +253,13 @@ function deriveTriggerCard(
           if (target.length >= limit) break;
           const label = pt.label ? `${pt.label}：` : "";
           const text = richTextToPlain(pt.content);
-          if (text.length > 0) target.push(`${label}${text}`.slice(0, 96));
+          if (text.length > 0) target.push(truncateCleanly(`${label}${text}`, 96));
         }
       } else if (block.content && block.content.length > 0) {
         for (const para of block.content) {
           if (target.length >= limit) break;
           const text = richTextToPlain(para);
-          if (text.length > 0) target.push(text.slice(0, 96));
-        }
-      } else if (block.checklistItems && block.checklistItems.length > 0) {
-        for (const item of block.checklistItems) {
-          if (target.length >= limit) break;
-          const text = richTextToPlain(item.content);
-          if (text.length > 0) target.push(text.slice(0, 96));
+          if (text.length > 0) target.push(truncateCleanly(text, 96));
         }
       }
     }
@@ -282,6 +308,13 @@ const SKIP_SANITIZE_KEYS = new Set([
   "ratio",
   "mediaType",
   "maxWidth",
+  "sourceQuestionId",
+  "kind",
+  "status",
+  "checks",
+  "optionKey",
+  "answer",
+  "isAnswer",
 ]);
 
 function sanitizeTeachNode<T>(value: T, fieldKey?: string): T {
@@ -676,6 +709,10 @@ export function compileLessonIR(
   };
 
   const teachBlocks: TeachBlockIR[] = [];
+  const pendingWorkedExamples: Array<{
+    index: number;
+    raw: RawWorkedExampleBlock;
+  }> = [];
   const practiceQuestions: PracticeQuestionIR[] = [];
   const sourcePages: SourcePageRefIR[] = [];
   const seenSourcePageNums = new Set<number>();
@@ -683,6 +720,17 @@ export function compileLessonIR(
   for (const block of page.blocks) {
     // 1. 彻底清除申论块与归档工程来源元块（-provenance）
     if (block.type.startsWith("shenlun-") || block.id.endsWith("-provenance")) {
+      continue;
+    }
+
+    if (isBlockOfType(block, "worked-example")) {
+      pendingWorkedExamples.push({ index: teachBlocks.length, raw: block });
+      // 占位保持原始教学块顺序，循环结束后解析对应母题快照
+      teachBlocks.push({
+        id: block.id,
+        type: "heading",
+        title: block.title,
+      });
       continue;
     }
 
@@ -869,14 +917,46 @@ export function compileLessonIR(
       continue;
     }
 
-    // 8. 剩余合法教学块收敛至 9 种正交原语
+    // 8. 剩余合法教学块收敛至 10 种正交原语
     const converted = convertRawBlockToTeachBlock(block);
     if (converted) {
       teachBlocks.push(converted);
     }
   }
 
-  const trimmedTeachBlocks = trimTrailingOrphanHeadings(teachBlocks).map((b) =>
+  if (pendingWorkedExamples.length > 0) {
+    const questionById = new Map(practiceQuestions.map((q) => [q.id, q]));
+    for (const entry of pendingWorkedExamples) {
+      const { index, raw } = entry;
+      const targetQ = questionById.get(raw.sourceQuestionId);
+      if (!targetQ) {
+        throw new Error(
+          `${page.id}#${raw.id}: worked-example 引用的 sourceQuestionId=${raw.sourceQuestionId} 不在本页题池中`,
+        );
+      }
+      const workedBlock: TeachWorkedExampleBlockIR = {
+        id: raw.id,
+        type: "worked-example",
+        title: raw.title,
+        sourceQuestionId: raw.sourceQuestionId,
+        teachingFocus: raw.teachingFocus,
+        ...(raw.entryPoint ? { entryPoint: raw.entryPoint } : {}),
+        steps: raw.steps,
+        takeaway: raw.takeaway,
+        question: buildWorkedExampleQuestionSnapshot(targetQ),
+      };
+      teachBlocks[index] = workedBlock;
+    }
+  }
+
+  const trimmedBase = trimTrailingOrphanHeadings(teachBlocks);
+  const withSynthesized = injectSynthesizedWorkedExamples(
+    courseKey,
+    page.id,
+    trimmedBase,
+    practiceQuestions,
+  );
+  const trimmedTeachBlocks = withSynthesized.map((b) =>
     sanitizeTeachNode(b),
   );
   const { groups: practiceGroups, splitCount } =

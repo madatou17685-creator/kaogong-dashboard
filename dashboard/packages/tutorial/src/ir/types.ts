@@ -21,6 +21,7 @@ import type {
   RawRichParagraphs,
   RawSudokuSpec,
   RawTableData,
+  RawWorkedExampleStep,
 } from "../raw-types.ts";
 
 export const IR_SCHEMA_VERSION = 1;
@@ -34,7 +35,8 @@ export type TeachBlockTypeIR =
   | "compare"
   | "diagram"
   | "media"
-  | "interactive-drill";
+  | "interactive-drill"
+  | "worked-example";
 
 export interface TeachBlockBaseIR {
   id: string;
@@ -136,6 +138,31 @@ export interface TeachInteractiveDrillBlockIR extends TeachBlockBaseIR {
   payload: TeachInteractivePayloadIR;
 }
 
+export interface WorkedExampleQuestionSnapshotIR {
+  id: string;
+  sourceLabel: string;
+  materialTitle?: string;
+  materialStem?: string | RawRichParagraph;
+  materialStemTable?: RawTableData;
+  stem: string | RawRichParagraph;
+  stemTable?: RawTableData;
+  stemMedia?: RawMedia;
+  options: PracticeOptionIR[];
+  answer: string;
+  analysisSupplements?: RawAnalysisSupplement[];
+}
+
+export interface TeachWorkedExampleBlockIR extends TeachBlockBaseIR {
+  type: "worked-example";
+  title: string;
+  sourceQuestionId: string;
+  teachingFocus: string;
+  entryPoint?: string;
+  steps: RawWorkedExampleStep[];
+  takeaway: string;
+  question: WorkedExampleQuestionSnapshotIR;
+}
+
 export type TeachBlockIR =
   | TeachHeadingBlockIR
   | TeachProseBlockIR
@@ -145,7 +172,8 @@ export type TeachBlockIR =
   | TeachCompareBlockIR
   | TeachDiagramBlockIR
   | TeachMediaBlockIR
-  | TeachInteractiveDrillBlockIR;
+  | TeachInteractiveDrillBlockIR
+  | TeachWorkedExampleBlockIR;
 
 export interface TriggerCardIR {
   summary: string;

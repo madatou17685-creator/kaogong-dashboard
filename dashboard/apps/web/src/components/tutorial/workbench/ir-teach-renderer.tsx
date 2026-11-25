@@ -19,6 +19,7 @@ import { MindMapBlock } from "@/components/tutorial/blocks/mind-map";
 import { ProseBlock } from "@/components/tutorial/blocks/prose";
 import { SectionHeadingBlock } from "@/components/tutorial/blocks/section-heading";
 import { TipBlock } from "@/components/tutorial/blocks/tip";
+import { WorkedExampleBlock } from "@/components/tutorial/blocks/worked-example";
 import { ArgumentSortBlock } from "@/components/tutorial/argument-sort";
 import { ArgumentStructureBlock } from "@/components/tutorial/argument-structure";
 import { MaterialHighlightBlock } from "@/components/tutorial/material-highlight";
@@ -46,20 +47,23 @@ function TriggerCard({ card }: { card: TriggerCardIR }) {
           </p>
 
           {card.signals.length > 0 ? (
-            <ul className="space-y-1 border-t border-line pt-2 text-xs leading-5 text-muted">
-              {card.signals.map((sig, idx) => (
-                <li key={idx} className="flex gap-2">
-                  <span className="font-mono text-accent">•</span>
-                  <span>{sig}</span>
-                </li>
-              ))}
-            </ul>
+            <div className="space-y-1 border-t border-line pt-2">
+              <p className="text-2xs font-medium text-subtle">识别信号</p>
+              <ul className="space-y-1 text-xs leading-5 text-muted">
+                {card.signals.map((sig, idx) => (
+                  <li key={idx} className="flex gap-2">
+                    <span className="font-mono text-accent">•</span>
+                    <span>{sig}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
           ) : null}
 
           {card.redLines.length > 0 ? (
             <div className="rounded-control border border-warning/30 bg-warning-soft px-3 py-2 text-xs text-ink">
               <p className="flex items-center gap-1 font-medium text-warning">
-                <ShieldAlert className="size-3.5" aria-hidden />
+                <ShieldAlert className="size-3.5" strokeWidth={1.5} aria-hidden />
                 避坑红线
               </p>
               <ul className="mt-1 space-y-0.5 text-muted">
@@ -78,9 +82,11 @@ function TriggerCard({ card }: { card: TriggerCardIR }) {
 function TeachBlockItem({
   block,
   courseKey,
+  hasPracticeQuestions,
 }: {
   block: TeachBlockIR;
   courseKey: string;
+  hasPracticeQuestions: boolean;
 }) {
   const zoomable = courseKey === "tuxing";
 
@@ -307,10 +313,21 @@ function TeachBlockItem({
         return <MaterialHighlightBlock block={p} />;
       }
       if (p.type === "cta-panel") {
+        // 本节已有盲测练时，底部已有主行动按钮引导进盲测，避免正文内「进入下一节」与之抢流
+        if (hasPracticeQuestions) return null;
         return <CtaPanelBlock block={p} tutorialKey={courseKey} />;
       }
       return null;
     }
+
+    case "worked-example":
+      return (
+        <WorkedExampleBlock
+          block={block}
+          courseKey={courseKey}
+          zoomable={zoomable}
+        />
+      );
   }
 }
 
@@ -319,6 +336,13 @@ function TeachBlockItem({
  * KaTeX 与全部静态表格/脑图保留在服务端，零客户端打包开销。
  */
 export function IrTeachContent({ lesson }: { lesson: LessonIR }) {
+  const hasPracticeQuestions = lesson.practiceQuestions.length > 0;
+  const visibleBlocks = hasPracticeQuestions
+    ? lesson.teachBlocks.filter(
+        (b) => !(b.type === "interactive-drill" && b.drillKind === "cta-panel"),
+      )
+    : lesson.teachBlocks;
+
   return (
     <div className="space-y-6">
       {lesson.triggerCard ? (
@@ -329,15 +353,19 @@ export function IrTeachContent({ lesson }: { lesson: LessonIR }) {
         </div>
       ) : null}
 
-      {lesson.teachBlocks.length === 0 ? (
+      {visibleBlocks.length === 0 ? (
         <div className="rounded-card border border-line bg-surface p-5 text-sm text-muted">
           本节以专项刷题巩固为主，可直接切换至「盲测练」开始作答。
         </div>
       ) : (
         <div className="space-y-6">
-          {lesson.teachBlocks.map((block) => (
+          {visibleBlocks.map((block) => (
             <div key={block.id} id={`ir-block-${block.id}`}>
-              <TeachBlockItem block={block} courseKey={lesson.courseKey} />
+              <TeachBlockItem
+                block={block}
+                courseKey={lesson.courseKey}
+                hasPracticeQuestions={hasPracticeQuestions}
+              />
             </div>
           ))}
         </div>

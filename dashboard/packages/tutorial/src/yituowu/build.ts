@@ -90,6 +90,13 @@ const SKIP_SCAN_KEYS = new Set([
   "targetPageId",
   "targetBlockId",
   "defaultMode",
+  "sourceQuestionId",
+  "kind",
+  "status",
+  "checks",
+  "optionKey",
+  "answer",
+  "isAnswer",
 ]);
 
 function scanBlockText(node: unknown, location: string): void {
@@ -245,6 +252,14 @@ function validatePage(
   assertNoLeakedTokens(page.subtitle ?? "", `${page.id}.subtitle`);
   assertNoLeakedTokens(paragraphText(page.intro), `${page.id}.intro`);
 
+  const questionIds = new Set<string>();
+  const workedExamples: Array<{
+    id: string;
+    sourceQuestionId?: string;
+    steps?: unknown[];
+    takeaway?: string;
+  }> = [];
+
   for (const block of page.blocks) {
     if (block.type === "section-heading") {
       const b = block as RawSectionHeadingBlock;
@@ -262,6 +277,7 @@ function validatePage(
       assertTableIntegrity(block as RawTableBlock, `${page.id}#${block.id}`);
     } else if (block.type === "example-reveal") {
       questions += 1;
+      questionIds.add(block.id);
       const b = block as RawExampleRevealBlock;
       validateExampleRevealBlock(b, page.id);
       if (b.stemTable) stemTables += 1;
@@ -270,7 +286,16 @@ function validatePage(
       assertNoLeakedTokens(paragraphsText(b.paragraphs), `${page.id}#${b.id}`);
     } else {
       scanBlockText(block, `${page.id}#${block.id}`);
-      if (block.type === "mind-map") {
+      if (block.type === "worked-example") {
+        workedExamples.push(
+          block as {
+            id: string;
+            sourceQuestionId?: string;
+            steps?: unknown[];
+            takeaway?: string;
+          },
+        );
+      } else if (block.type === "mind-map") {
         const b = block as { branches?: unknown[] };
         if (!Array.isArray(b.branches) || b.branches.length === 0) {
           throw new Error(`${page.id}#${block.id}: mind-map branches empty`);
@@ -292,6 +317,20 @@ function validatePage(
           }
         }
       }
+    }
+  }
+
+  for (const we of workedExamples) {
+    if (!we.sourceQuestionId || !questionIds.has(we.sourceQuestionId)) {
+      throw new Error(
+        `${page.id}#${we.id}: worked-example sourceQuestionId="${we.sourceQuestionId ?? ""}" not found in page questions`,
+      );
+    }
+    if (!Array.isArray(we.steps) || we.steps.length < 2) {
+      throw new Error(`${page.id}#${we.id}: worked-example needs >= 2 steps`);
+    }
+    if (!we.takeaway || we.takeaway.trim().length === 0) {
+      throw new Error(`${page.id}#${we.id}: worked-example takeaway empty`);
     }
   }
 

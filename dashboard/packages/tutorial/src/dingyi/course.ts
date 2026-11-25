@@ -4,6 +4,8 @@ import type {
   RawPage,
   RawRichParagraph,
   RawRichParagraphs,
+  RawWorkedExampleBlock,
+  RawWorkedExampleVisual,
 } from "../raw-types.ts";
 
 function p(text: string): RawRichParagraph {
@@ -12,6 +14,39 @@ function p(text: string): RawRichParagraph {
 
 function ps(...lines: string[]): RawRichParagraphs {
   return lines.map((line) => [{ text: line }]);
+}
+
+function workedExample(
+  id: string,
+  spec: {
+    title: string;
+    sourceQuestionId: string;
+    teachingFocus: string;
+    entryPoint?: string;
+    steps: ReadonlyArray<{
+      title: string;
+      ruleTag?: string;
+      lines: readonly string[];
+      visual?: RawWorkedExampleVisual;
+    }>;
+    takeaway: string;
+  },
+): RawWorkedExampleBlock {
+  return {
+    id,
+    type: "worked-example",
+    title: spec.title,
+    sourceQuestionId: spec.sourceQuestionId,
+    teachingFocus: spec.teachingFocus,
+    ...(spec.entryPoint ? { entryPoint: spec.entryPoint } : {}),
+    steps: spec.steps.map((s) => ({
+      title: s.title,
+      ...(s.ruleTag ? { ruleTag: s.ruleTag } : {}),
+      content: ps(...s.lines),
+      ...(s.visual ? { visual: s.visual } : {}),
+    })),
+    takeaway: spec.takeaway,
+  };
 }
 
 interface QuestionSpec {
@@ -71,11 +106,24 @@ export const DINGYI_LESSONS: DingyiLessonPlan[] = [
       intro: p(
         "定义判断不是常识题。哪怕题干定义听起来反直觉，也 100% 以题干字面限定为准；先划出主体、客体与大前提（属概念+前置条件），80% 的硬伤选项能在 10 秒内直接排除。",
       ),
+      triggerCard: {
+        summary: "先圈设问正反，再抓「主体 / 客体 / 大前提」三大硬边界，不靠生活常识猜选项。",
+        signals: [
+          "先圈问法：看清「属于 / 符合」还是「不属于 / 不符合」，再读定义。",
+          "优先扫硬要件：主体身份（行政机关/企业）、作用对象、前置事实条件。",
+          "先排除后精比：用 1 个硬伤秒排 2～3 项，剩余再对细节。",
+        ],
+        redLines: [
+          "别用日常常识脑补：题干没写的限制别自己加，题干明写的资格不能放水。",
+          "小心「主体与客体互换」：动作一模一样，但谁委托谁、谁管谁彻底颠倒。",
+        ],
+      },
       sectionNav: {
         title: "本节导航",
         items: [
           { id: "nav-rules", label: "核心铁律", targetBlockId: "dingyi-c1-p1-h1" },
           { id: "nav-elements", label: "主客体与大前提", targetBlockId: "dingyi-c1-p1-table" },
+          { id: "nav-we", label: "母题示范（2 例）", targetBlockId: "dingyi-c1-p1-h-we" },
           { id: "nav-practice", label: "专项精练（4 题）", targetBlockId: "dingyi-c1-p1-q01" },
         ],
       },
@@ -139,9 +187,86 @@ export const DINGYI_LESSONS: DingyiLessonPlan[] = [
           ],
         },
         {
+          id: "dingyi-c1-p1-h-we",
+          type: "section-heading",
+          title: "三、母题精讲：要件矩阵 10 秒秒排",
+        },
+        workedExample("dingyi-c1-p1-we1", {
+          title: "母题 1：主客体硬要件秒排（行政指导）",
+          sourceQuestionId: "dingyi-c1-p1-q01",
+          teachingFocus: "演示如何先卡「主体=行政机关」直接踢掉半数选项，再核「非强制性」收口。",
+          entryPoint: "先圈设问「属于」，再把定义切为 3 个硬要件：① 行政机关（主体）；② 公民/法人/其他组织（客体）；③ 非强制性引导（性质）。",
+          steps: [
+            {
+              title: "第一刀：先卡「主体＝行政机关」",
+              ruleTag: "主体秒排",
+              lines: [
+                "扫描四个选项的主语：A 是「市消协」（社会团体，非行政机关）；D 是「国有银行网点」（企业法人，非行政机关）。",
+                "不看后面具体干了什么，A、D 仅凭主体资格就已在 5 秒内淘汰。",
+              ],
+            },
+            {
+              title: "第二刀：用「非强制性引导」淘汰 C、锁定 B",
+              ruleTag: "性质核验",
+              lines: [
+                "C 项区市场监管局虽是行政机关，但动作是「罚款 5000 元」（强制行政处罚），违背「非强制性」。",
+                "B 项省农业农村厅（行政机关）+ 印发指南建议农户（非强制引导），全部要件命中。",
+              ],
+              visual: {
+                kind: "criteria-matrix",
+                caption: "要件对照矩阵：先用硬要件打叉，一眼锁死 B",
+                criteria: ["行政机关", "对象符合", "非强制引导"],
+                rows: [
+                  { optionKey: "A", label: "市消协发警示", checks: ["fail", "pass", "pass"], verdict: "消协是社团，主体不符" },
+                  { optionKey: "B", label: "省农业厅发指南", checks: ["pass", "pass", "pass"], verdict: "三要件全中，当选", isAnswer: true },
+                  { optionKey: "C", label: "市监局罚款5000", checks: ["pass", "pass", "fail"], verdict: "罚款属强制处罚" },
+                  { optionKey: "D", label: "国有银行发折页", checks: ["fail", "pass", "pass"], verdict: "银行属企业，主体不符" },
+                ],
+              },
+            },
+          ],
+          takeaway: "看到定义给出明确的「行政机关 / 金融机构 / 行业协会」主体词时，先用第一刀扫主语，常常直接干掉 2 个干扰项。",
+        }),
+        workedExample("dingyi-c1-p1-we2", {
+          title: "母题 2：大前提前置限定拆解（恢复性司法修复）",
+          sourceQuestionId: "dingyi-c1-p1-q03",
+          teachingFocus: "演示「在……前提下 / 通过……程序」类长定义，如何用大前提三联卡一眼排错。",
+          entryPoint: "定义开头「在已查明犯罪事实且加害人自愿认罪悔过的前提下」就是最硬的前置门槛，缺一个就不是。",
+          steps: [
+            {
+              title: "拆出前置大前提与程序要件",
+              ruleTag: "大前提拆分",
+              lines: [
+                "大前提①：已查明犯罪事实（排除未查明、排除纯民事小打闹）；",
+                "大前提②：加害人自愿认罪悔过；程序③：司法机关主持 + 道歉签协议。",
+              ],
+            },
+            {
+              title: "逐项过筛大前提矩阵",
+              ruleTag: "要件矩阵排错",
+              lines: [
+                "A 尚处侦查存疑阶段且私下转账（缺①③）；B 始终拒不认罪且直接判刑（缺②③）；D 中学生打闹由班主任调解（非犯罪也非司法机关）。",
+                "只有 C（检察官主持 + 事实清楚 + 当庭认罪悔过 + 赔礼签协议）四格全绿。",
+              ],
+              visual: {
+                kind: "criteria-matrix",
+                caption: "大前提四要件逐项核对表",
+                criteria: ["犯罪事实清楚", "自愿认罪悔过", "司法机关主持", "道歉+协议"],
+                rows: [
+                  { optionKey: "A", label: "侦查存疑私下转账", checks: ["fail", "na", "fail", "fail"], verdict: "未查明+私下沟通" },
+                  { optionKey: "B", label: "拒不认罪法院判刑", checks: ["pass", "fail", "pass", "fail"], verdict: "缺自愿认罪" },
+                  { optionKey: "C", label: "检察官主持认罪赔礼", checks: ["pass", "pass", "pass", "pass"], verdict: "四要件全满", isAnswer: true },
+                  { optionKey: "D", label: "学生打闹班主任调解", checks: ["fail", "na", "fail", "pass"], verdict: "非犯罪+非司法机关" },
+                ],
+              },
+            },
+          ],
+          takeaway: "遇到带「在……前提下」「经……认定后」的定义，先把大前提圈出来当第一道筛子，比从后半句抠字眼快一倍。",
+        }),
+        {
           id: "dingyi-c1-p1-h3",
           type: "section-heading",
-          title: "三、盲测精练",
+          title: "四、盲测精练（4 题）",
         },
         q({
           id: "dingyi-c1-p1-q01",
@@ -295,10 +420,23 @@ export const DINGYI_LESSONS: DingyiLessonPlan[] = [
       intro: p(
         "单定义里「方式目的」与「原因结果」在江苏考题中占极高比重。干扰项常常给你编一个看起来很合理的场景，却悄悄换掉了动作手段、偷换了主观目的，甚至把前因后果倒过来。",
       ),
+      triggerCard: {
+        summary: "紧盯「通过/利用（方式）→ 为了/旨在（目的）」与「由于（因）→ 导致（果）」两条链，专打目的篡改与因果倒置。",
+        signals: [
+          "方式目的链：圈出「通过……」「以……形式」和「为了/旨在……」，两边都必须对齐。",
+          "原因结果链：圈出「由于……」「导致/引发……」，先看事情发生的前后时间顺序。",
+          "主客观核验：定义要求「导致……受损」，选项只是“担心会/意图做”均不算已成结果。",
+        ],
+        redLines: [
+          "警惕「手段相同但目的相反」：动作看着一模一样，一个为救急、一个为摆烂或牟利，直接淘汰。",
+          "严防「因果倒置」：定义是“玩手机导致失眠”，选项写成“因为失眠所以玩手机”，方向反了。",
+        ],
+      },
       sectionNav: {
         title: "本节导航",
         items: [
           { id: "nav-compare", label: "两类逻辑链对比", targetBlockId: "dingyi-c2-p1-cmp" },
+          { id: "nav-we", label: "母题示范（2 例）", targetBlockId: "dingyi-c2-p1-h-we" },
           { id: "nav-tip", label: "秒杀口诀", targetBlockId: "dingyi-c2-p1-tip" },
           { id: "nav-practice", label: "专项精练（5 题）", targetBlockId: "dingyi-c2-p1-q01" },
         ],
@@ -336,9 +474,85 @@ export const DINGYI_LESSONS: DingyiLessonPlan[] = [
           ),
         },
         {
+          id: "dingyi-c2-p1-h-we",
+          type: "section-heading",
+          title: "二、母题精讲：看破「同动作不同目的」与「因果倒置」",
+        },
+        workedExample("dingyi-c2-p1-we1", {
+          title: "母题 1：方式对但目的跑偏（防御性悲观）",
+          sourceQuestionId: "dingyi-c2-p1-q02",
+          teachingFocus: "专门识别“前半句都在悲观设想，后半句一个摆烂、一个做周全预案”的典型目的陷阱。",
+          entryPoint: "定义里「借此缓解焦虑并驱动自己制定更周全应对预案」是目的核心——A 项开头同样在悲观，千万别扫到“觉得过不了”就误选！",
+          steps: [
+            {
+              title: "拆出「时间 + 方式 + 目的」三要件",
+              ruleTag: "方式目的链",
+              lines: [
+                "时间：重要任务开始前；方式：设低预期、设想最坏结果；目的：缓解焦虑 + 驱动制定应对预案。",
+              ],
+            },
+            {
+              title: "用目的列一击打掉 A 项强干扰",
+              ruleTag: "矩阵核验",
+              lines: [
+                "A 项“觉得过不了就放弃打游戏”满足悲观预期，但目的结果是摆烂而非做预案（×）；C 项盲目乐观（×）；D 项是任务结束后复盘，时间不符（×）。",
+                "B 项在演讲前预演「忘词/断电」最坏结果，并背熟应急方案，三要件全对。",
+              ],
+              visual: {
+                kind: "criteria-matrix",
+                caption: "防御性悲观要件矩阵：A 项死在「目的结果」列",
+                criteria: ["任务开始前", "设想最坏结果", "驱动制定预案"],
+                rows: [
+                  { optionKey: "A", label: "小周放弃准备打游戏", checks: ["pass", "pass", "fail"], verdict: "放弃摆烂，无预案" },
+                  { optionKey: "B", label: "林某预演忘词断电背预案", checks: ["pass", "pass", "pass"], verdict: "时间/方式/目的全中", isAnswer: true },
+                  { optionKey: "C", label: "经理盲目乐观不做预演", checks: ["pass", "fail", "fail"], verdict: "反向操作" },
+                  { optionKey: "D", label: "医生手术结束后复盘", checks: ["fail", "na", "pass"], verdict: "事后复盘非事前" },
+                ],
+              },
+            },
+          ],
+          takeaway: "做方式目的题，读选项一定要读到最后半句的结果/意图，很多高干扰项专门模仿前半句的动作、在最后一句话偷偷反水。",
+        }),
+        workedExample("dingyi-c2-p1-we2", {
+          title: "母题 2：抓出「因果倒置」强干扰（数字疲劳）",
+          sourceQuestionId: "dingyi-c2-p1-q04",
+          teachingFocus: "训练对「因为 X → 导致 Y」因果箭头的敏感度，一眼辨别“先有果、后有因”的 A 项。",
+          entryPoint: "定义箭头是「长期高强度盯屏/高频推送（因）→ 注意力涣散/烦躁/失眠（果）」，看选项时先画谁先谁后。",
+          steps: [
+            {
+              title: "划出定义「因 → 果」时间线",
+              ruleTag: "因果箭头锁定",
+              lines: [
+                "因（在先）：长期高强度使用电子屏幕 ＋ 高频即时信息推送；",
+                "果（在后）：注意力涣散、情绪烦躁、睡眠质量下降。",
+              ],
+            },
+            {
+              title: "用因果方向矩阵干掉「因果倒置」A 项",
+              ruleTag: "因果方向判定",
+              lines: [
+                "A 项写“长期失眠睡不着，于是拿手机刷短视频”，方向是「失眠 → 刷手机」，与定义完全倒置！",
+                "C 项“偶尔周末玩一小时”达不到长期高强度（且次日精力充沛，无后果）；D 项“从不用智能机”，直接缺因。只有 B 先盯屏 12 小时且弹窗不断、后烦躁失眠，方向精准。",
+              ],
+              visual: {
+                kind: "criteria-matrix",
+                caption: "因果链核对表：A 项是经典因果倒置",
+                criteria: ["长期高频盯屏(因)", "身心不适/失眠(果)", "因果方向一致"],
+                rows: [
+                  { optionKey: "A", label: "先失眠后半夜刷手机", checks: ["pass", "pass", "fail"], verdict: "果→因，因果倒置" },
+                  { optionKey: "B", label: "盯屏12h弹窗后烦躁失眠", checks: ["pass", "pass", "pass"], verdict: "因→果方向精准", isAnswer: true },
+                  { optionKey: "C", label: "偶尔玩1小时次日精力足", checks: ["fail", "fail", "na"], verdict: "程度不够+无不适果" },
+                  { optionKey: "D", label: "不用智能机因退休失眠", checks: ["fail", "pass", "fail"], verdict: "与电子屏无关" },
+                ],
+              },
+            },
+          ],
+          takeaway: "选项同时出现题干的“因词”和“果词”（如手机+失眠）时，先看连接词是“导致”还是“于是/因此”，3 秒识别因果倒置。",
+        }),
+        {
           id: "dingyi-c2-p1-h2",
           type: "section-heading",
-          title: "二、盲测精练",
+          title: "三、盲测精练（5 题）",
         },
         q({
           id: "dingyi-c2-p1-q01",
@@ -525,10 +739,23 @@ export const DINGYI_LESSONS: DingyiLessonPlan[] = [
       intro: p(
         "粉笔体系中「单定义-其他句式」是丢分最高的一类——题目并不一定考主客体，而是把关键条件藏在「或者/以及」「不包括/除外」「不仅……而且……」等逻辑连词里。",
       ),
+      triggerCard: {
+        summary: "读定义时把逻辑连词用括号标出：「以及/并且」= 全部必中（且）；「或者/之一」= 满足其一即可（或）；「不包括/除外」= 一票否决线。",
+        signals: [
+          "且关系标志：「以及」「并且」「①…②…③…全部条件」，缺 1 项直接淘汰。",
+          "或关系标志：「或者」「……之一」，选项只中 1 条就是对的，别拿另一条去毙掉它。",
+          "显式除外标志：「注：……除外」「但不包括……」，考「不属于」时除外项常直接是答案。",
+        ],
+        redLines: [
+          "最常见错法：把「或者」当成「以及」，误把只占其中一项的正解淘汰掉。",
+          "看到「主要通过 / 通常表现为」等柔性词，走「最优比较」挑硬伤最少项，不当死扣字眼的杠精。",
+        ],
+      },
       sectionNav: {
         title: "本节导航",
         items: [
           { id: "nav-syntax", label: "句式逻辑连词表", targetBlockId: "dingyi-c3-p1-table" },
+          { id: "nav-we", label: "母题示范（2 例）", targetBlockId: "dingyi-c3-p1-h-we" },
           { id: "nav-practice", label: "专项精练（5 题）", targetBlockId: "dingyi-c3-p1-q01" },
         ],
       },
@@ -551,9 +778,85 @@ export const DINGYI_LESSONS: DingyiLessonPlan[] = [
           ],
         },
         {
+          id: "dingyi-c3-p1-h-we",
+          type: "section-heading",
+          title: "二、母题精讲：「或」关系放行 vs「且」关系严卡",
+        },
+        workedExample("dingyi-c3-p1-we1", {
+          title: "母题 1：「或者」连词放行（公共应急征用）",
+          sourceQuestionId: "dingyi-c3-p1-q02",
+          teachingFocus: "警惕把「财产，或者……劳务」当成两者都必须同时征用，导致误排正解 A。",
+          entryPoint: "读到「强制使用……财产，或者强制调用……劳务」时立刻画个斜杠「财产 / 劳务（二选一即可）」。",
+          steps: [
+            {
+              title: "拆解「且」框架里的「或」分支",
+              ruleTag: "或关系识别",
+              lines: [
+                "必备框架（且）：① 行政机关；② 突发公共事件；③ 依法强制；④ 承诺事后补偿。",
+                "对象分支（或）：财产（房屋/车辆/医疗物资） OR 专门人员劳务（满足其一即过关）。",
+              ],
+            },
+            {
+              title: "逐项核验：只叫货车不叫人员照样全对",
+              ruleTag: "矩阵秒排",
+              lines: [
+                "A 项防汛指挥部（行政机关）+ 突发防汛 + 紧急调用 20 辆大货车（命中财产项）+ 登记汛后结算补偿，全要件完美达标！",
+                "B 车主自发且婉拒报酬（无强制无补偿）；C 民营物业非行政机关；D 广场改造非突发事件且不赔偿。",
+              ],
+              visual: {
+                kind: "criteria-matrix",
+                caption: "公共应急征用矩阵：「财产或劳务」满足其一即打 ✓",
+                criteria: ["行政机关", "突发事件", "财产或劳务", "强制+补偿"],
+                rows: [
+                  { optionKey: "A", label: "防汛办调20辆货车计酬", checks: ["pass", "pass", "pass", "pass"], verdict: "全中（只征车也过关）", isAnswer: true },
+                  { optionKey: "B", label: "车主自发志愿婉拒报酬", checks: ["fail", "pass", "pass", "fail"], verdict: "非行政强制+无补偿" },
+                  { optionKey: "C", label: "物业配合消防演练封门", checks: ["fail", "fail", "na", "fail"], verdict: "民营物业非行政机关" },
+                  { optionKey: "D", label: "镇政府改造拆棚不赔偿", checks: ["pass", "fail", "pass", "fail"], verdict: "非突发+不补偿" },
+                ],
+              },
+            },
+          ],
+          takeaway: "看到定义出现「或者 / 及其之一 / 等」，用括号标出「满足任一即可」，考场最忌自我加戏把“或”读成“且”。",
+        }),
+        workedExample("dingyi-c3-p1-we2", {
+          title: "母题 2：序号并列「且」要件缺一不可（实质性派生品种）",
+          sourceQuestionId: "dingyi-c3-p1-q03",
+          teachingFocus: "面对 ①②③ 编号并列「满足全部条件」的长定义，演练一格一格卡死三条件。",
+          entryPoint: "题干明确说「满足下列全部条件：①… ②… ③…」，相当于 3 道铁闸，只要某项破了一个洞立刻淘汰。",
+          steps: [
+            {
+              title: "把 ①②③ 提炼成 3 个短标签",
+              ruleTag: "序号并列且关系",
+              lines: [
+                "① 基因高度一致；② 有明显可区分差异；③ 核心特性保持一致。",
+              ],
+            },
+            {
+              title: "一选项一格点杀 A、C、D",
+              ruleTag: "逐列排除",
+              lines: [
+                "A 项“整体遗传一致性仅剩 52%”→ 破①；C 项“无任何可区分差异”→ 破②；D 项“抗寒性与香味已完全丧失”→ 破③。",
+                "只有 B 项“仅豆荚色泽变为浅灰可辨（满足②），其余基因组与高油酸核心特性高度一致（满足①③）”。",
+              ],
+              visual: {
+                kind: "criteria-matrix",
+                caption: "三闸门点杀表：A/C/D 恰好各自缺一条",
+                criteria: ["①遗传高度一致", "②存在可辨差异", "③核心特性一致"],
+                rows: [
+                  { optionKey: "A", label: "杂交后一致性仅52%", checks: ["fail", "pass", "na"], verdict: "违背①高度一致" },
+                  { optionKey: "B", label: "单基因微调仅色泽变浅灰", checks: ["pass", "pass", "pass"], verdict: "三闸门全通", isAnswer: true },
+                  { optionKey: "C", label: "无性嫁接无任何差异", checks: ["pass", "fail", "pass"], verdict: "违背②无差异" },
+                  { optionKey: "D", label: "诱变致核心抗寒香味丧失", checks: ["na", "pass", "fail"], verdict: "违背③核心特性丧失" },
+                ],
+              },
+            },
+          ],
+          takeaway: "凡带 ①②③ 序号的定义，出题人几乎必给 3 个干扰项分别精准破坏 ①、②、③ 各一条，对着序号点杀最不易看花眼。",
+        }),
+        {
           id: "dingyi-c3-p1-h2",
           type: "section-heading",
-          title: "二、盲测精练",
+          title: "三、盲测精练（5 题）",
         },
         q({
           id: "dingyi-c3-p1-q01",
@@ -740,10 +1043,23 @@ export const DINGYI_LESSONS: DingyiLessonPlan[] = [
       intro: p(
         "遇到冗长专业名词或一长段实验故事时，千万别一字一句瞎读：生僻术语先用「拆词法」从定义词本身拆解 2–3 个核心语素；故事/实验类定义则跳过人物细节，只抽「变量怎么变 → 结果怎么变」的底层规则。",
       ),
+      triggerCard: {
+        summary: "生僻词用「拆词切语素 + 核正文边界」，实验寓言用「去人名地名，只抽 X→Y 底层机制」。",
+        signals: [
+          "拆词信号：定义名称是合成词（如「情绪-劳动」「逆向-选择」），先掰开词根抓 80% 意思。",
+          "故事/实验信号：开头讲猴子/汽车/青蛙实验，跳过琐碎情节直接抽两阶段对比规律。",
+          "防过度简化：拆词定方向后，必须回正文看一眼「发生阶段/限定对象」防止邻近概念混淆。",
+        ],
+        redLines: [
+          "不能只靠拆词直接选！如「逆向选择」拆字很宽，但正文限定了「签约前信息不对称」，签约后松懈是道德风险。",
+          "故事题不能只选“表面场景像”的选项（如题干讲汽车选修车、讲青蛙选动物），必须选结构机理同构的选项。",
+        ],
+      },
       sectionNav: {
         title: "本节导航",
         items: [
           { id: "nav-flow", label: "两步拆解路径", targetBlockId: "dingyi-c4-p1-flow" },
+          { id: "nav-we", label: "母题示范（2 例）", targetBlockId: "dingyi-c4-p1-h-we" },
           { id: "nav-practice", label: "专项精练（4 题）", targetBlockId: "dingyi-c4-p1-q01" },
         ],
       },
@@ -774,9 +1090,85 @@ export const DINGYI_LESSONS: DingyiLessonPlan[] = [
           ],
         },
         {
+          id: "dingyi-c4-p1-h-we",
+          type: "section-heading",
+          title: "二、母题精讲：拆词防踩坑 & 故事抽骨架",
+        },
+        workedExample("dingyi-c4-p1-we1", {
+          title: "母题 1：拆词 + 签约阶段边界（逆向选择 vs 道德风险）",
+          sourceQuestionId: "dingyi-c4-p1-q02",
+          teachingFocus: "示范「先拆“逆向/选择”找大方向，再用正文“签约前信息不对称+优退劣留”卡死 C 项」。",
+          entryPoint: "定义词「逆向选择」已经剧透一半：选反了方向（好的走了、差的留下）；再看正文补充限定：发生在「信息不对称签约阶段」。",
+          steps: [
+            {
+              title: "拆词定锚 + 回正文补时间边界",
+              ruleTag: "拆词+补边界",
+              lines: [
+                "语素 1「选择」：市场在签约筛选时挑出一方；语素 2「逆向」：由于信息不对称，结果导致优质退出、劣质留存。",
+                "关键边界：必须是「签约筛选阶段」的优退劣留，而不是签约之后才懒惰放松（那是道德风险）。",
+              ],
+            },
+            {
+              title: "用矩阵精准排掉最强干扰项 C",
+              ruleTag: "边界对比",
+              lines: [
+                "C 项司机「买了车损险之后」开车不小心的行为，发生在签约之后（道德风险），且未出现“优质主体退出市场”机制。",
+                "B 项二手车市场买家看不出暗病（信息不对称）→ 优质车主退出、隐患车充斥，全要素精准命中。",
+              ],
+              visual: {
+                kind: "criteria-matrix",
+                caption: "逆向选择要件核验：靠「签约阶段+优退劣留」秒排 C",
+                criteria: ["信息不对称", "签约筛选阶段", "优退劣留"],
+                rows: [
+                  { optionKey: "A", label: "网购鞋底偏硬不适", checks: ["na", "fail", "fail"], verdict: "无隐藏欺瞒与市场退化" },
+                  { optionKey: "B", label: "二手车暗病致好车退出", checks: ["pass", "pass", "pass"], verdict: "信息不对称+劣币驱良币", isAnswer: true },
+                  { optionKey: "C", label: "买全险后停车变毛躁", checks: ["fail", "fail", "fail"], verdict: "签约后行为松懈(道德风险)" },
+                  { optionKey: "D", label: "明码标价按预算下单", checks: ["fail", "pass", "fail"], verdict: "信息透明" },
+                ],
+              },
+            },
+          ],
+          takeaway: "拆词法是「3 秒破题器」，但拆完词一定花 2 秒回正文找“时间/主体/机制”限定词，专门防 C 项这种近亲概念混淆。",
+        }),
+        workedExample("dingyi-c4-p1-we2", {
+          title: "母题 2：实验故事抽骨架（破窗效应）",
+          sourceQuestionId: "dingyi-c4-p1-q03",
+          teachingFocus: "示范如何跳过“汽车、街区、一周、涂鸦”等表面故事细节，抽取三步底层因果骨架。",
+          entryPoint: "故事里根本没有定义句！立刻拿笔把对照实验压缩成一句话：「完好无人动 vs 小破损无人管 → 引来众人跟风大破坏」。",
+          steps: [
+            {
+              title: "去故事，抽三步机理骨架",
+              ruleTag: "去细节抽骨",
+              lines: [
+                "① 初始出现微小破损/失序信号；② 长期无人修补清理（传递“没人管”暗示）；③ 诱发旁人纷纷效仿、破坏迅速扩大。",
+              ],
+            },
+            {
+              title: "拿三步骨架对照四个生活场景",
+              ruleTag: "同构匹配",
+              lines: [
+                "A 自然老化（无跟风破坏）；C 机械故障停产（无失序传染）；D 及时修补清理（反向遏制）。",
+                "B 街角两袋垃圾无人清 → 路人跟着全扔那堆成垃圾山，三步骨架 100% 同构。",
+              ],
+              visual: {
+                kind: "criteria-matrix",
+                caption: "故事机制同构对照表",
+                criteria: ["初始小失序", "无人管暗示", "他人跟风扩大"],
+                rows: [
+                  { optionKey: "A", label: "老电瓶车电池老化", checks: ["fail", "na", "fail"], verdict: "物理自然损耗" },
+                  { optionKey: "B", label: "两袋垃圾未清引众人跟扔", checks: ["pass", "pass", "pass"], verdict: "三步机理完全同构", isAnswer: true },
+                  { optionKey: "C", label: "设备老化致停产换线", checks: ["fail", "na", "fail"], verdict: "机械故障，无传染" },
+                  { optionKey: "D", label: "物业及时清扫修补墙皮", checks: ["pass", "fail", "fail"], verdict: "及时干预，方向相反" },
+                ],
+              },
+            },
+          ],
+          takeaway: "寓言或实验类定义，选项里出现和故事相同名词（如汽车、青蛙、水）的往往是无关干扰，真正考的是跨场景的「因果骨相」。",
+        }),
+        {
           id: "dingyi-c4-p1-h2",
           type: "section-heading",
-          title: "二、盲测精练",
+          title: "三、盲测精练（4 题）",
         },
         q({
           id: "dingyi-c4-p1-q01",
@@ -930,10 +1322,23 @@ export const DINGYI_LESSONS: DingyiLessonPlan[] = [
       intro: p(
         "多定义题字数虽多，但若提问方式是「下列属于上述定义【甲】的是」，考试时间最宝贵——千万不要从头到尾精读全部三个定义！先看清设问点名谁，精读目标定义；其它并列定义的用处只有一个：给你提示出题人故意拿什么近义概念做干扰选项。",
       ),
+      triggerCard: {
+        summary: "问哪一个就只精读哪一个（倒序读题省 50% 时间），其余并列定义只用来识别「串门干扰项」。",
+        signals: [
+          "倒序定位：先看最后一句话「下列属于【X】的是」，直接跳到定义（X）划要件。",
+          "差异锚定：其余定义只扫 1 眼它们和（X）最核心的区别词（如「赋权 vs 证明」）。",
+          "串门排除：选项只要明显符合「平行定义乙」，立刻标为“串门项”划掉。",
+        ],
+        redLines: [
+          "别从头精读全部 3 段定义：既费 40 秒时间，又极易把甲和乙的限定条件记串。",
+          "当心「不属于【X】」问法：此时完全符合「平行定义乙」的选项往往就是正确解！",
+        ],
+      },
       sectionNav: {
         title: "本节导航",
         items: [
           { id: "nav-method", label: "两步提速法", targetBlockId: "dingyi-c5-p1-kp" },
+          { id: "nav-we", label: "母题示范（1 例）", targetBlockId: "dingyi-c5-p1-h-we" },
           { id: "nav-practice", label: "专项精练（4 题）", targetBlockId: "dingyi-c5-p1-q01" },
         ],
       },
@@ -963,9 +1368,50 @@ export const DINGYI_LESSONS: DingyiLessonPlan[] = [
           ],
         },
         {
+          id: "dingyi-c5-p1-h-we",
+          type: "section-heading",
+          title: "二、母题精讲：倒序单读 + 识破平行串门干扰",
+        },
+        workedExample("dingyi-c5-p1-we1", {
+          title: "母题：三选一如何不混记（行政确认 vs 许可 vs 备案）",
+          sourceQuestionId: "dingyi-c5-p1-q02",
+          teachingFocus: "演练倒序读题：只精读（2）行政确认，再用“赋权 / 备查”一字差异秒辨 B、C 串门项。",
+          entryPoint: "最后一句话问「属于【行政确认】的是」——跳过（1）和（3）的大段描述，直接圈出（2）重点：「既有事实/关系 + 甄别核查 + 正式证明」。",
+          steps: [
+            {
+              title: "只抓核心分水岭：赋权 vs 证明 vs 备案",
+              ruleTag: "一字分水岭",
+              lines: [
+                "（2）行政确认（目标）：对「既有事实」的甄别证明；",
+                "（1）行政许可：准予新活动（重点在「赋权」）；（3）行政备案：交材料留底备查，不做实质审批。",
+              ],
+            },
+            {
+              title: "矩阵标识串门项，瞬间锁定 A",
+              ruleTag: "串门识别",
+              lines: [
+                "B 项发《医疗机构执业许可证》是赋权开诊所（串门到定义 1 行政许可）；C 项交名册后台存档留底（串门到定义 3 行政备案）；D 项停产整顿是行政处罚。",
+                "只有 A 项交警出具《交通事故责任认定书》，属于对已发生碰撞事实的核查与正式证明，精准命中（2）。",
+              ],
+              visual: {
+                kind: "criteria-matrix",
+                caption: "多定义平行串门对照表",
+                criteria: ["既有事实/状态", "甄别正式证明", "非赋权/非仅备查"],
+                rows: [
+                  { optionKey: "A", label: "交警出事故责任认定书", checks: ["pass", "pass", "pass"], verdict: "命中(2)行政确认", isAnswer: true },
+                  { optionKey: "B", label: "卫健委发诊所执业许可", checks: ["fail", "fail", "fail"], verdict: "属(1)行政许可(赋权)" },
+                  { optionKey: "C", label: "机构在线交教师名册存档", checks: ["pass", "fail", "fail"], verdict: "属(3)行政备案(备查)" },
+                  { optionKey: "D", label: "环保部门责令停产15日", checks: ["pass", "fail", "na"], verdict: "属行政处罚" },
+                ],
+              },
+            },
+          ],
+          takeaway: "多定义常规题记住一句话：「目标定义精读要件，平行定义只记差异动词」。看见“发许可证/备案存档”，立刻识别出那是邻居家概念来串门的。",
+        }),
+        {
           id: "dingyi-c5-p1-h2",
           type: "section-heading",
-          title: "二、盲测精练",
+          title: "三、盲测精练（4 题）",
         },
         q({
           id: "dingyi-c5-p1-q01",
@@ -1119,10 +1565,23 @@ export const DINGYI_LESSONS: DingyiLessonPlan[] = [
       intro: p(
         "江苏省考和国考近年高频在多定义里出「例证 ①②③ 分别对应哪几个定义」或「对应关系正确的有几项」。如果按 ①→②→③ 逐个把全部定义比一遍要算 9 次；学会「先挑特征最死、限制最窄的那个定义或例证当第一刀」，很多题只看 1 个例证就能直接淘汰 2–3 个选项。",
       ),
+      triggerCard: {
+        summary: "面对「对应正确有几项 / ①②③ 分别对应谁」，拒绝 3×3 暴力比对：分别对应题抓“最窄特征先定 1 项”；计数题每项必核 2 个硬要件。",
+        signals: [
+          "分别对应型：找最带刚性特征（数字/专属动作/特定身份）的例证，定 1 个即可排 2～3 项。",
+          "计数型（有几项正确）：常混入近义概念互换（如把负强化标成惩罚），必须看方向/结果。",
+          "易混双生词：先用 2 秒写出两个易混定义的核心反义词（如增↑ vs 减↓；撤坏 vs 给坏）。",
+        ],
+        redLines: [
+          "计数题最怕“看着顺眼就打勾”：只要少核 1 个结果方向（行为增加还是减少），计数就会多 1 或少 1。",
+          "别忘了题干里可能有「均不符合」的陷阱例证（见第 3 题全站畅销榜）。",
+        ],
+      },
       sectionNav: {
         title: "本节导航",
         items: [
           { id: "nav-strategy", label: "秒杀三步策略", targetBlockId: "dingyi-c6-p1-kp" },
+          { id: "nav-we", label: "母题示范（1 例）", targetBlockId: "dingyi-c6-p1-h-we" },
           { id: "nav-practice", label: "专项精练（4 题）", targetBlockId: "dingyi-c6-p1-q01" },
         ],
       },
@@ -1152,9 +1611,53 @@ export const DINGYI_LESSONS: DingyiLessonPlan[] = [
           ],
         },
         {
+          id: "dingyi-c6-p1-h-we",
+          type: "section-heading",
+          title: "二、母题精讲：「对应有几项」的双轴核对法",
+        },
+        workedExample("dingyi-c6-p1-we1", {
+          title: "母题：正强化 / 负强化 / 惩罚——双轴矩阵 100% 精准计数",
+          sourceQuestionId: "dingyi-c6-p1-q02",
+          teachingFocus: "专门攻克计数题里最易搞混的「负强化 vs 惩罚」：不背文字绕口令，只看「行为增减 × 刺激给撤」2 个开关。",
+          entryPoint: "先把三个定义压缩成双轴开关：① 让行为【增加】的是强化（给愉快=正强化，撤厌恶=负强化）；② 让行为【减少】的才是惩罚！",
+          steps: [
+            {
+              title: "画出 2 轴判定标尺（行为方向 × 刺激操作）",
+              ruleTag: "双轴判定尺",
+              lines: [
+                "正强化 ＝ 给予愉快刺激 ＋ 行为概率【提高】；",
+                "负强化 ＝ 撤销厌恶刺激 ＋ 行为概率【提高】；",
+                "惩罚 ＝ 施加厌恶 / 撤愉快 ＋ 行为概率【降低】。",
+              ],
+            },
+            {
+              title: "对①②③④逐项查双轴，看破②和④互换设坑",
+              ruleTag: "逐项计数",
+              lines: [
+                "① 免除周末加班（撤厌恶）→ 干劲更大（提高）= 负强化，标（2）√；",
+                "② 停掉刺耳警报（撤厌恶）→ 主动系安全带（提高）= 负强化！题干标（3）惩罚 ×；",
+                "③ 奖贴纸（给愉快）→ 整理更积极（提高）= 正强化，标（1）√；",
+                "④ 公开通报罚没（施厌恶）→ 违规未再出现（降低）= 惩罚！题干标（2）负强化 ×。",
+              ],
+              visual: {
+                kind: "criteria-matrix",
+                caption: "四条例证双轴核对矩阵：正确共 2 项（①③）",
+                criteria: ["刺激操作准确", "行为增减方向一致", "标称定义匹配"],
+                rows: [
+                  { optionKey: "①", label: "免除周末加班→干劲大", checks: ["pass", "pass", "pass"], verdict: "撤厌恶+提高=负强化 ✓", isAnswer: true },
+                  { optionKey: "②", label: "停刺耳警报→系安全带", checks: ["pass", "fail", "fail"], verdict: "实为(2)负强化，非惩罚 ✗" },
+                  { optionKey: "③", label: "奖小红花→积极整理", checks: ["pass", "pass", "pass"], verdict: "给愉快+提高=正强化 ✓", isAnswer: true },
+                  { optionKey: "④", label: "罚没违法所得→不再违规", checks: ["pass", "fail", "fail"], verdict: "实为(3)惩罚，非负强化 ✗" },
+                ],
+              },
+            },
+          ],
+          takeaway: "「有几项正确」题没有捷径可跳，但只要把并列定义压成 2 个简明开关（如增/减、给/撤），逐项打勾打叉只需 25 秒且零失误。",
+        }),
+        {
           id: "dingyi-c6-p1-h2",
           type: "section-heading",
-          title: "二、盲测精练",
+          title: "三、盲测精练（4 题）",
         },
         q({
           id: "dingyi-c6-p1-q01",
