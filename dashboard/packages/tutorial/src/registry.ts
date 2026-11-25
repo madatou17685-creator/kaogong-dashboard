@@ -157,11 +157,13 @@ export const TUTORIAL_REGISTRY: readonly TutorialDefinition[] = [
     key: "yituowu",
     contentDirName: "yituowu",
     title: "一拖五（薛睿）· 国考突破",
-    subtitle: "判断推理 · 8 章 26 讲 / 队列·分组·混合·数独 & 17 套真题演练",
+    subtitle: "判断推理 · 8 章 26 讲 / 队列·分组·混合·数独 & 17 套精选演练",
     moduleName: "判断推理",
     basePath: "/tutorials/yituowu",
     sourceLabel:
       "基于薛睿 2027 国考一拖五系统理论课讲义、课堂笔记及精选 17 套练习题整理（对齐粉笔「组合排列」全部 9 个考点路径，仅个人本地学习使用）。",
+    sourceNote:
+      "全课共 216 题：98 道真题（国考/江苏/浙江/上海/山东/四川/广东/天津/省联考）+ 75 道《一拖五精选练习题》套练（含 13 套五问、1 套四问、3 套二问）+ 43 道管综/经综 5 选拓展。校勘记录：① 原题本部分印刷将字母 J 误印为 T、2019 管综 6×6 D 项误印重复及选项标号误作 B 处，均已按解析与求解器核正；② 2023 经综 5×5 方阵手写笔记误标处已按拉丁方阵唯一解核正为 B。",
     keypoints: YITUOWU_KEYPOINTS,
   },
   {

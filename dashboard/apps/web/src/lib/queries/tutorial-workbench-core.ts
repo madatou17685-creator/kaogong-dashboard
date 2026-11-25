@@ -50,7 +50,7 @@ export const COURSE_DIAGNOSTIC_MAP: Record<string, CourseDiagnosticSpec> = {
   yituowu: {
     moduleName: "判断推理",
     primaryPath: "判断推理 > 逻辑判断 > 组合排列-材料",
-    pathLabel: "报告·组合排列",
+    pathLabel: "报告·组合排列-材料",
   },
 };
 

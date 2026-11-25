@@ -4,6 +4,7 @@ import path from "node:path";
 import type {
   RawCalloutBlock,
   RawExampleRevealBlock,
+  RawMaterialGroup,
   RawOutline,
   RawOutlinePage,
   RawPage,
@@ -11,6 +12,7 @@ import type {
   RawRichParagraph,
   RawRichParagraphs,
   RawSectionHeadingBlock,
+  RawSudokuSpec,
   RawTableBlock,
   RawTableCell,
   RawTableData,
@@ -21,7 +23,10 @@ import { YITUOWU_LESSONS } from "./course.ts";
 import type { YituowuLessonPlan } from "./helpers.ts";
 
 const FORBIDDEN_TEXT_RE =
-  /待复核|待核|待补充|TODO|FIXME|TBD|暂缺|来源待考|占位|aa\.a%|example-reveal|block\s*id|\b(?:qq\d+|q\d{2,3})\b|Wait|等等|等一下|？不行|？不对|重排：|试试 /iu;
+  /待复核|待核|待补充|TODO|FIXME|TBD|暂缺|来源待考|占位|aa\.a%|example-reveal|block\s*id|\b(?:qq\d+|q\d{2,3})\b|Wait|等等|等一下|？不行|\?不行|？不对|\?不对|\? 不|？不[，,]|[(（]不[，,]|等下[：:]|话——|手误|温馨提示|手写整理|纠错核验|共同题干同上|偶把|误印|重排：|试试 /iu;
+
+const FORBIDDEN_SOURCE_SPOILER_RE =
+  /绑定|推矛盾|占格|排他|顺推|逆否|满额|隔离|大跨度|相交|对称|圆桌|标准分组|交集|组空间|分情况|前件假|分类分组|双层分组|伴随|一一对应|直言命题|两难|全管型|至多至少|代入排除|直推|纯顺序|队列练习|分组练习|队列\+分组练习/u;
 
 function sha256(content: string): string {
   return crypto.createHash("sha256").update(content, "utf8").digest("hex");
@@ -75,6 +80,64 @@ function assertNoLeakedTokens(text: string, location: string): void {
   }
 }
 
+function validateMaterialGroup(mg: RawMaterialGroup, loc: string): void {
+  if (!mg.id.trim() || !mg.title.trim()) {
+    throw new Error(`${loc}.materialGroup: missing id or title`);
+  }
+  const stemText = paragraphText(mg.stem).trim();
+  if (stemText.length === 0) {
+    throw new Error(`${loc}.materialGroup: empty stem`);
+  }
+  assertNoLeakedTokens(mg.title, `${loc}.materialGroup.title`);
+  assertNoLeakedTokens(stemText, `${loc}.materialGroup.stem`);
+  if (
+    !Number.isInteger(mg.questionIndex) ||
+    !Number.isInteger(mg.totalInGroup) ||
+    mg.questionIndex < 1 ||
+    mg.questionIndex > mg.totalInGroup
+  ) {
+    throw new Error(
+      `${loc}.materialGroup: invalid questionIndex ${mg.questionIndex}/${mg.totalInGroup}`,
+    );
+  }
+  if (mg.stemTable) {
+    assertTableIntegrity(mg.stemTable, `${loc}.materialGroup.stemTable`);
+  }
+}
+
+function validateSudokuSpec(spec: RawSudokuSpec, loc: string): void {
+  const { size, symbols, cells, regions } = spec;
+  if (size !== 4 && size !== 5 && size !== 6) {
+    throw new Error(`${loc}.sudokuSpec: invalid size ${size}`);
+  }
+  if (symbols.length !== size) {
+    throw new Error(
+      `${loc}.sudokuSpec: symbols.length=${symbols.length} != size=${size}`,
+    );
+  }
+  if (cells.length !== size || cells.some((r) => r.length !== size)) {
+    throw new Error(`${loc}.sudokuSpec: cells matrix must be ${size}x${size}`);
+  }
+  if (regions) {
+    if (regions.length !== size || regions.some((r) => r.length !== size)) {
+      throw new Error(
+        `${loc}.sudokuSpec: regions matrix must be ${size}x${size}`,
+      );
+    }
+    const counts = new Map<number, number>();
+    for (const row of regions) {
+      for (const id of row) counts.set(id, (counts.get(id) ?? 0) + 1);
+    }
+    for (const [rid, cnt] of counts) {
+      if (cnt !== size) {
+        throw new Error(
+          `${loc}.sudokuSpec: region ${rid} has ${cnt} cells, expected ${size}`,
+        );
+      }
+    }
+  }
+}
+
 function validateExampleRevealBlock(
   block: RawExampleRevealBlock,
   pageId: string,
@@ -98,8 +161,21 @@ function validateExampleRevealBlock(
   }
   assertNoLeakedTokens(block.title ?? "", `${loc}.title`);
   assertNoLeakedTokens(block.source ?? "", `${loc}.source`);
+  const srcMatch = (block.source ?? "").match(FORBIDDEN_SOURCE_SPOILER_RE);
+  if (srcMatch) {
+    throw new Error(
+      `${loc}.source: method spoiler "${srcMatch[0]}" found in source="${block.source}"`,
+    );
+  }
   assertNoLeakedTokens(paragraphText(block.stem), `${loc}.stem`);
   assertNoLeakedTokens(paragraphsText(block.analysis), `${loc}.analysis`);
+
+  if (block.materialGroup) {
+    validateMaterialGroup(block.materialGroup, loc);
+  }
+  if (block.sudokuSpec) {
+    validateSudokuSpec(block.sudokuSpec, loc);
+  }
 
   for (const opt of options) {
     const noteStr = paragraphText(opt.note);

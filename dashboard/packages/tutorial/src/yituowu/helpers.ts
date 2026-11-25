@@ -1,9 +1,11 @@
 import type {
   RawBlock,
   RawExampleRevealBlock,
+  RawMaterialGroup,
   RawPage,
   RawRichParagraph,
   RawRichParagraphs,
+  RawSudokuSpec,
   RawTableCell,
   RawTableData,
 } from "../raw-types.ts";
@@ -29,6 +31,9 @@ export interface QuestionSpec {
   isRealQuestion?: boolean;
   stem: string;
   stemTable?: RawTableData;
+  materialGroup?: RawMaterialGroup;
+  sudokuSpec?: RawSudokuSpec;
+  recognitionCategoryKey?: string;
   options: YituowuOptionSpec[];
   answer: "A" | "B" | "C" | "D" | "E";
   analysis: string | string[];
@@ -46,6 +51,11 @@ export function q(spec: QuestionSpec): RawExampleRevealBlock {
     isRealQuestion: spec.isRealQuestion ?? false,
     stem: spec.stem,
     ...(spec.stemTable ? { stemTable: spec.stemTable } : {}),
+    ...(spec.materialGroup ? { materialGroup: spec.materialGroup } : {}),
+    ...(spec.sudokuSpec ? { sudokuSpec: spec.sudokuSpec } : {}),
+    ...(spec.recognitionCategoryKey
+      ? { recognitionCategoryKey: spec.recognitionCategoryKey }
+      : {}),
     options: spec.options.map((opt) => ({
       key: opt.key,
       text: opt.text,
@@ -55,6 +65,57 @@ export function q(spec: QuestionSpec): RawExampleRevealBlock {
     answer: spec.answer,
     analysis: analysisLines.map((line) => [{ text: line }]),
   };
+}
+
+export interface MaterialSetMeta {
+  id: string;
+  title: string;
+  source: string;
+  isRealQuestion?: boolean;
+  stem: string;
+  stemTable?: RawTableData;
+  targetSeconds?: number;
+  layoutHint?: "queue" | "group" | "hybrid";
+  slots?: number;
+  groupNames?: string[];
+  recognitionCategoryKey?: string;
+}
+
+export type MaterialSubQuestionSpec = Omit<
+  QuestionSpec,
+  "source" | "materialGroup"
+> & {
+  source?: string;
+};
+
+export function materialSet(
+  meta: MaterialSetMeta,
+  questions: readonly MaterialSubQuestionSpec[],
+): RawExampleRevealBlock[] {
+  const totalInGroup = questions.length;
+  const targetSeconds =
+    meta.targetSeconds ?? (totalInGroup >= 5 ? 420 : totalInGroup * 90);
+  return questions.map((sub, idx) =>
+    q({
+      ...sub,
+      source: sub.source ?? meta.source,
+      isRealQuestion: sub.isRealQuestion ?? meta.isRealQuestion ?? false,
+      recognitionCategoryKey:
+        sub.recognitionCategoryKey ?? meta.recognitionCategoryKey,
+      materialGroup: {
+        id: meta.id,
+        title: meta.title,
+        stem: meta.stem,
+        ...(meta.stemTable ? { stemTable: meta.stemTable } : {}),
+        questionIndex: idx + 1,
+        totalInGroup,
+        targetSeconds,
+        ...(meta.layoutHint ? { layoutHint: meta.layoutHint } : {}),
+        ...(meta.slots !== undefined ? { slots: meta.slots } : {}),
+        ...(meta.groupNames ? { groupNames: meta.groupNames } : {}),
+      },
+    }),
+  );
 }
 
 export function gridTable(
