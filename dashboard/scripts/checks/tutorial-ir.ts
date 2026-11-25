@@ -796,5 +796,50 @@ export const yituowuGroup: CheckGroup = {
         };
       },
     },
+    {
+      id: "YTW-08",
+      name: "yituowu 26 讲教研升维齐全（全覆盖 triggerCard / 脑图 / 清单 / 下一步闭环）",
+      run: async () => {
+        const manifest = loadCourseManifestIR("yituowu", DASHBOARD_ROOT);
+        const lessons = (manifest?.lessons ?? [])
+          .map((item) => loadLessonIR("yituowu", item.lessonId, DASHBOARD_ROOT))
+          .filter((l): l is NonNullable<typeof l> => l !== null);
+
+        let mindMaps = 0;
+        let checklists = 0;
+        let ctas = 0;
+        const weak: string[] = [];
+
+        for (const lesson of lessons) {
+          if (lesson.teachBlocks.length < 4) {
+            weak.push(`${lesson.lessonId}:teach=${lesson.teachBlocks.length}`);
+          }
+          const sigs = lesson.triggerCard?.signals?.length ?? 0;
+          const reds = lesson.triggerCard?.redLines?.length ?? 0;
+          if (sigs < 2 || reds < 1) {
+            weak.push(`${lesson.lessonId}:trigger(${sigs}/${reds})`);
+          }
+          for (const b of lesson.teachBlocks) {
+            if (b.type === "diagram" && b.diagramKind === "mind-map") mindMaps += 1;
+            if (b.type === "callout" && b.tone === "checklist") checklists += 1;
+            if (b.type === "interactive-drill" && b.drillKind === "cta-panel") ctas += 1;
+          }
+        }
+
+        const ok =
+          lessons.length === 26 &&
+          weak.length === 0 &&
+          mindMaps >= 16 &&
+          checklists === 26 &&
+          ctas >= 26;
+
+        return {
+          ok,
+          detail: ok
+            ? `26/26 节触发卡与教学密度达标（mindMaps=${mindMaps}, checklists=${checklists}, ctas=${ctas}）`
+            : `weak=[${weak.join(",")}], mindMaps=${mindMaps}, checklists=${checklists}, ctas=${ctas}`,
+        };
+      },
+    },
   ],
 };

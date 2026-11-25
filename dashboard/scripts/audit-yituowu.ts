@@ -336,11 +336,31 @@ function main(): void {
     );
   }
 
-  // IR 整组不拆验证
+  // IR 整组不拆 + Phase 3 教研密度（26 节均含 triggerCard signals+redLines / teachBlocks≥4 / mind-map≥16 / checklist=26 / cta-panel≥26）
   const irFiles = readdirSync(IR_DIR).filter((f) => f.endsWith(".json")).sort();
   assert(irFiles.length === 26, `IR lessons expected 26, got ${irFiles.length}`, failures);
+  let mindMapCount = 0;
+  let checklistCount = 0;
+  let ctaCount = 0;
   for (const file of irFiles) {
     const lesson = JSON.parse(readFileSync(path.join(IR_DIR, file), "utf8")) as LessonIR;
+    assert(
+      lesson.teachBlocks.length >= 4,
+      `${lesson.lessonId} teachBlocks=${lesson.teachBlocks.length} < 4`,
+      failures,
+    );
+    const sigCnt = lesson.triggerCard?.signals?.length ?? 0;
+    const redCnt = lesson.triggerCard?.redLines?.length ?? 0;
+    assert(
+      sigCnt >= 2 && redCnt >= 1,
+      `${lesson.lessonId} triggerCard signals=${sigCnt}, redLines=${redCnt}`,
+      failures,
+    );
+    for (const b of lesson.teachBlocks) {
+      if (b.type === "diagram" && b.diagramKind === "mind-map") mindMapCount += 1;
+      if (b.type === "callout" && b.tone === "checklist") checklistCount += 1;
+      if (b.type === "interactive-drill" && b.drillKind === "cta-panel") ctaCount += 1;
+    }
     const qMap = new Map<string, PracticeQuestionIR>(
       lesson.practiceQuestions.map((q) => [q.id, q]),
     );
@@ -362,6 +382,9 @@ function main(): void {
       );
     }
   }
+  assert(mindMapCount >= 16, `expected >=16 mind-maps, got ${mindMapCount}`, failures);
+  assert(checklistCount === 26, `expected 26 checklists, got ${checklistCount}`, failures);
+  assert(ctaCount >= 26, `expected >=26 cta-panels, got ${ctaCount}`, failures);
 
   // 数独回溯求解器验算全部 12 题
   assert(sudokuQuestions.length === 12, `expected 12 sudokuSpecs, got ${sudokuQuestions.length}`, failures);
@@ -433,7 +456,7 @@ function main(): void {
   }
 
   console.log(
-    `[audit-yituowu] PASS: pages=26, questions=${questionCount}, materialSets=${sets.size}, sudokuSolved=${sudokuQuestions.length}/12, eightRoomPerms=${eightRoomCount}, visualTokenFiles=${scannedTokenFiles} (0 hits)`,
+    `[audit-yituowu] PASS: pages=26, questions=${questionCount}, materialSets=${sets.size}, mindMaps=${mindMapCount}, checklists=${checklistCount}, ctas=${ctaCount}, sudokuSolved=${sudokuQuestions.length}/12, eightRoomPerms=${eightRoomCount}, visualTokenFiles=${scannedTokenFiles} (0 hits)`,
   );
 }
 

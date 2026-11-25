@@ -199,8 +199,38 @@ async function main(): Promise<void> {
       pageErrors.push(`RuntimeException: ${JSON.stringify(params)}`);
     });
 
-    // 1) Split-pane MaterialSetRunner on yituowu-c3-p1
+    // 1) Teach-mode MindMap compact/full toggle + CTA + split-pane MaterialSetRunner on yituowu-c3-p1
     await navigate(cdp, `${base}/tutorials/yituowu/yituowu-c3-p1`);
+    await waitFor(
+      cdp,
+      `Boolean(document.querySelector('[aria-label="脑图显示模式"]'))`,
+    );
+    const compactHiddenBefore = await evaluate<boolean>(
+      cdp,
+      `(document.body.innerText || '').includes('有研发 ⇒ [研发 后勤 法务]')`,
+    );
+    assert(!compactHiddenBefore, "精简模式下 compactHidden 节点应默认折叠");
+    const clickedFullToggle = await evaluate<boolean>(
+      cdp,
+      `(() => {
+        const toggleGroup = document.querySelector('[aria-label="脑图显示模式"]');
+        const fullBtn = Array.from(toggleGroup?.querySelectorAll('button') || []).find((b) => (b.textContent || '').includes('完整细节'));
+        if (!fullBtn) return false;
+        fullBtn.click();
+        return true;
+      })()`,
+    );
+    assert(clickedFullToggle, "应存在脑图「完整细节」切换按钮");
+    await waitFor(
+      cdp,
+      `(document.body.innerText || '').includes('有研发 ⇒ [研发 后勤 法务]')`,
+    );
+    const hasCtaHref = await evaluate<boolean>(
+      cdp,
+      `Boolean(Array.from(document.querySelectorAll('a')).find((a) => (a.getAttribute('href') || '').includes('yituowu-c3-p2')))`,
+    );
+    assert(hasCtaHref, "c3-p1 缺少指向 yituowu-c3-p2 的 CTA 链接");
+
     const clickedPractice1 = await evaluate<boolean>(
       cdp,
       `(() => {

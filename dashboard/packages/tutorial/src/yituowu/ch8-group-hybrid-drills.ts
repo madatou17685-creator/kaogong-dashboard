@@ -1,4 +1,16 @@
-import { p, ps, q, materialSet, type YituowuLessonPlan } from "./helpers.ts";
+import {
+  p,
+  ps,
+  q,
+  gridTable,
+  materialSet,
+  keyPointBlock,
+  warningBlock,
+  checklistBlock,
+  mindMapBlock,
+  ctaNextLesson,
+  type YituowuLessonPlan,
+} from "./helpers.ts";
 
 export const CH8_GROUP_HYBRID_DRILLS: YituowuLessonPlan[] = [
   {
@@ -23,6 +35,74 @@ export const CH8_GROUP_HYBRID_DRILLS: YituowuLessonPlan[] = [
         ],
       },
       blocks: [
+        {
+          id: "ytw-c8-p4-h1",
+          type: "section-heading",
+          title: "一、8.4 分组实战配速表与切入提示（无剧透）",
+          subtitle: "综合调动套路 1（标准互斥）、套路 2（异组交叠）与套路 4（属性伴随）",
+        },
+        {
+          id: "ytw-c8-p4-t1",
+          type: "table",
+          ...gridTable(
+            ["套题", "分组空间容量", "建议耗时", "第一切入触发器"],
+            [
+              ["练 11 · 7 名新兵", "通信(1) / 工程(3) / 运输(3)", "6–7 min", "先看 1 席通信兵：绑定 [H=Y]（占 2 席）直接踢出通信兵，F 确定进工程后结合 F≠G 看 G"],
+              ["练 12 · 春节值班", "初一(2) / 初二(2) / 初三(2)", "6–7 min", "两对互斥共减名额 + 逻辑箭头逆否，注意每组仅容 2 人极易满仓"],
+              ["练 13 · 7 患配 4 医", "张(≤2)/李(≤1)/王(≤2)/刘(≤2)", "7–8 min", "先数 7 人填 7 个名额上限＝满额锁定(2,1,2,2)！再标男女与成人/儿童属性"],
+            ],
+            "8.4 分组专项（练 11–13）审题建模指南",
+          ),
+        },
+        keyPointBlock("ytw-c8-p4-key", "8.4 分组三大秒反应扳机", [
+          {
+            label: "满额总账瞬间锁定每组容量",
+            text: "如练 13：4 位医生接诊上限分别是 2、1、2、2，总和刚好等于 7 名患者！这意味着没人有空闲名额，每人必须严格接满上限。",
+          },
+          {
+            label: "绑定块排斥“唯一独苗组”",
+            text: "只要出现容量只有 1 席的小组（如练 11 通信兵=1），题干任何「必须同组（H=Y）」绑定块都绝对进不去该 1 席组。",
+          },
+        ]),
+        warningBlock("ytw-c8-p4-warn", "分组专项最常见失分红线", [
+          "练 13 漏掉隐藏背景：7 人必须塞进总共恰为 2+1+2+2=7 个接诊位里——这意味着只要看到哪个条件要求某医生接 0 人或 3 人，直接秒判违例。",
+          "在 3 天/3 组结构里处理“甲≠乙”时，不要盲目套用「2 组必各占 1 边」结论——那是 2 组特例，3 组必须用满员或确定归属来推。",
+        ]),
+        mindMapBlock("ytw-c8-p4-mindmap", {
+          title: "8.4 分组专项破题决策图",
+          rootTitle: "先数总容量，再塞绑定＆身份",
+          rootSubtitle: "7-7满额、1席排捆绑、属性伴随三管齐下",
+          withToggle: true,
+          branches: [
+            {
+              title: "容量刚性套路（练 11 / 练 13）",
+              badge: "先定坑位",
+              tone: "orange",
+              children: [
+                { title: "练 11：1+3+3 模型", subtitle: "[H=Y]占 2 席必在工程或运输，F=工程 + F≠G ⇒ G 在通信或运输" },
+                { title: "练 13：2+1+2+2 满额", subtitle: "李医生固定只看 1 人（立刻拒绝所有需要“同组搭伴/陪护”的儿童）" },
+              ],
+            },
+            {
+              title: "均分 2+2+2＋箭头（练 12）",
+              badge: "满 2 挤出",
+              tone: "blue",
+              children: [
+                { title: "三组各 2 席", subtitle: "任一组凑满 2 人即刻对所有含箭头元素形成反逼", compactHidden: true },
+              ],
+            },
+          ],
+        }),
+        checklistBlock("ytw-c8-p4-checklist", "8.4 分组专项盲测清单", [
+          "已在槽位草稿板确认三组/四组名额上限，练 13 标记“满额 2/1/2/2”。",
+          "练 11 已标记 F=工程、G≠工程，且通信兵仅 1 席容不下 [H=Y]。",
+        ]),
+        ctaNextLesson(
+          "ytw-c8-p4-cta",
+          "下一节：8.5 混合专项全真收官（练习 14–17）",
+          "进入最后一节「8.5 混合专项实战（练习 14–17，共 11 问）」，综合冲刺 5 选 1 管综级混合题组。",
+          [{ label: "进入 8.5 混合专项收官 →", targetPageId: "yituowu-c8-p5" }],
+        ),
         ...materialSet(
           {
             id: "ytw-c8-p4-s1",
@@ -301,6 +381,86 @@ export const CH8_GROUP_HYBRID_DRILLS: YituowuLessonPlan[] = [
         ],
       },
       blocks: [
+        {
+          id: "ytw-c8-p5-h1",
+          type: "section-heading",
+          title: "一、8.5 混合收官实战表与同构说明（无剧透）",
+          subtitle: "收官 4 套覆盖公考（练 14）与 5 选 1 管综高阶（练 15–17）；含一组同构对照训练",
+        },
+        {
+          id: "ytw-c8-p5-t1",
+          type: "table",
+          ...gridTable(
+            ["套题", "混合框架", "建议耗时", "结构亮点（盲测切入点）"],
+            [
+              ["练 14 · 4 天露营", "4 天 × 各 2 人（共 8 席）", "7 min", "先看互斥对、连续两天限制与固定天成员，注意时间顺序是 D1→D4"],
+              ["练 15 · 3 展期 8 画作", "展期 1(3)/展期 2(3)/展期 3(2)", "4–5 min", "2+3+3 分 3 期；第 3 展期仅 2 席，优先关注谁占去有限的同组/异组席位"],
+              ["练 16 · 7 病房巡查", "上午(1-2)/下午(3-5)/晚上(6-7)", "4–5 min", "既有 3 组容积差 (2,3,2)，又含全序房间号 1~7，属混合双轴联动"],
+              ["练 17 · 3 期 8 评委", "第 1 期(3)/第 2 期(3)/第 3 期(2)", "4–5 min", "与练 15 为同构逻辑结构，刻意保留作“脱敏迁移验证”——看能否换壳不掉速"],
+            ],
+            "8.5 混合实战（练 14–17）训练指南",
+          ),
+        },
+        keyPointBlock("ytw-c8-p5-key", "混合型压轴训练核心要领", [
+          {
+            label: "抓最窄容量期（2 席）做筛子",
+            text: "在 (3, 3, 2) 或 (2, 3, 2) 不等容量框架里，容量只有 2 的那一组最脆弱——装进 1 对绑定/相邻就瞬间满仓。",
+          },
+          {
+            label: "练 15 ↔ 练 17 同构迁移测试",
+            text: "公考与管综真题常把成熟母题换外衣重考；先盲测练 15 提取通用骨架，再刷练 17 验证自己是否真正掌握逻辑同构而非背答案。",
+          },
+        ]),
+        warningBlock("ytw-c8-p5-warn", "混合压轴最常见两处误区", [
+          "练 16（1-7 号病房分早/中/晚）：上午=1~2、下午=3~5、晚上=6~7；必须同时追踪「时段（组）」和「病房号（序）」，忽略房间号顺序直接丢解。",
+          "做 5 选 1 管综压轴时因前两个选项验证耗时过久导致心态焦躁：务必按“紧邻绑定＋容量最小组”优先排掉硬伤项。",
+        ]),
+        mindMapBlock("ytw-c8-p5-mindmap", {
+          title: "8.5 混合实战总收官脑图",
+          rootTitle: "一拖五终极闭环",
+          rootSubtitle: "时间队列定框架 × 分组容量限卡位 × 同构外衣剥壳",
+          withToggle: true,
+          branches: [
+            {
+              title: "双轴联动（练 14 / 练 16）",
+              badge: "期数＋序号",
+              tone: "orange",
+              children: [
+                { title: "二维同步建表", subtitle: "时间/时段放表头，连续序位或同天成员紧盯上限" },
+              ],
+            },
+            {
+              title: "同构剥壳（练 15 / 练 17）",
+              badge: "(3,3,2) 母题",
+              tone: "blue",
+              children: [
+                { title: "先看最窄 2 席第 3 期", subtitle: "识别结构同构后直接抽象成符号 A–H 加快建图速度", compactHidden: true },
+              ],
+            },
+          ],
+          footerFlow: {
+            title: "全课闭环复盘路径",
+            steps: [
+              { title: "盲测全完卷", tone: "orange" },
+              { title: "错因按 4 类归档", tone: "blue" },
+              { title: "二刷 8 房间/数独", tone: "green" },
+            ],
+          },
+        }),
+        checklistBlock("ytw-c8-p5-checklist", "全课 26 讲终极毕业自检清单", [
+          "能不看标签在 15 秒内秒判 8 大题型（基础队列/大跨度队列/标准分组/规模分组/分类分组/混合型/数独/推矛盾）。",
+          "已完整打通 17 套题本与 2017–2025 全部 9 套国考一拖五真题，无遗留低级符号反转错误。",
+        ]),
+        ctaNextLesson(
+          "ytw-c8-p5-cta",
+          "全课 26 讲收官：复盘核心难点与导学总览",
+          "恭喜完结 8 章 26 讲！如需二次加固高难模型，可直达导学总控台、2021 八房间或数独变体复盘，或前往「专项练」进行题型秒判冲刺。",
+          [
+            { label: "回 1.1 导学总图复习", targetPageId: "yituowu-c1-p1" },
+            { label: "二刷 2.4 8 房间天花板", targetPageId: "yituowu-c2-p4" },
+            { label: "二刷 7.2 异形宫数独", targetPageId: "yituowu-c7-p2" },
+          ],
+        ),
         ...materialSet(
           {
             id: "ytw-c8-p5-s1",

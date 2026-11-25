@@ -1,4 +1,16 @@
-import { p, ps, q, gridTable, materialSet, type YituowuLessonPlan } from "./helpers.ts";
+import {
+  p,
+  ps,
+  q,
+  gridTable,
+  materialSet,
+  keyPointBlock,
+  warningBlock,
+  checklistBlock,
+  mindMapBlock,
+  ctaNextLesson,
+  type YituowuLessonPlan,
+} from "./helpers.ts";
 
 export const CH8_QUEUE_DRILLS: YituowuLessonPlan[] = [
   {
@@ -24,6 +36,84 @@ export const CH8_QUEUE_DRILLS: YituowuLessonPlan[] = [
         ],
       },
       blocks: [
+        {
+          id: "ytw-c8-p1-h1",
+          type: "section-heading",
+          title: "一、8.1 四套实战配速表与切入提示（无剧透）",
+          subtitle: "仅提供题干槽位建模方向与第一切入触发器；请切「盲测练」独立完卷后核对解析",
+        },
+        {
+          id: "ytw-c8-p1-t1",
+          type: "table",
+          ...gridTable(
+            ["套题", "槽位与结构", "建议耗时", "第一切入触发器"],
+            [
+              ["练 1 · 学者演讲", "6 席（午3＋后3）", "6–7 min", "先盯「午餐前仅 3 席」与 (M _ N) 隔 1 格绑定"],
+              ["练 2 · 5 火山岛", "5 席（北→南单向）", "5–6 min", "合并 [FH] 固定块 + (IE) 可互换块，再看 G＜F 压缩北端"],
+              ["练 3 · 6 块菜池", "6 席（奇数优先）", "6–7 min", "先看 B＝1/3/5（奇数位）与 F≠1/2 划出禁区，连带压缩绑定块"],
+              ["练 4 · 5km 决赛", "7 席（红绿染色约束）", "7 min", "抓「红衣≥2 且红衣不相邻」「非第一/非连续」建立交替染色骨架"],
+            ],
+            "8.1 队列实战（练 1–4）审题建模指南",
+          ),
+        },
+        keyPointBlock("ytw-c8-p1-key", "8.1 多套并刷公共破题信号", [
+          {
+            label: "半场分割锁名额",
+            text: "出现“午餐前 3 位 / 后 3 位”时，一旦前场或后场累计落入 3 人，其余元素全部自动被挤入另一半场。",
+          },
+          {
+            label: "相邻染色约束",
+            text: "出现“穿相同颜色衣服的选手不相邻”且人数达 4/7 等过半比例时，立刻联想到必须按奇数/偶数交替染色。",
+          },
+        ]),
+        warningBlock("ytw-c8-p1-warn", "实战拉练最易失分两条红线", [
+          "连续刷 4 套题时切忌靠记忆串联不同题干：每切换到下一套前，把左侧公共草稿一键清空重标槽位长度。",
+          "严防把单问附加条件（如果第 1 问假设“J=1”）沿用到第 2、3 问；只有题干原生条件与无附加首问结论才全套通用。",
+        ]),
+        mindMapBlock("ytw-c8-p1-mindmap", {
+          title: "8.1 队列基础与染色实战策略图",
+          rootTitle: "20 分钟限时 4 套 20 问",
+          rootSubtitle: "看清分段界线、绑定方向与相邻颜色限制",
+          withToggle: true,
+          branches: [
+            {
+              title: "空间界线型（练 1 / 练 3）",
+              badge: "先划半区/奇偶",
+              tone: "orange",
+              children: [
+                { title: "练 1：午3 / 后3 分水岭", subtitle: "F∈{1,3}、G≤3 配合任何第 3 人即可满员挤走余员" },
+                { title: "练 3：奇数位限定", subtitle: "B∈{1,3,5} 定点切分后，大零件自然挤进大区间" },
+              ],
+            },
+            {
+              title: "染色/捆绑枚举（练 2 / 练 4）",
+              badge: "先拼块再染色",
+              tone: "blue",
+              children: [
+                { title: "练 2：5 格插双块", subtitle: "区别单向 [FH] 与双向 (IE)" },
+                { title: "练 4：红绿服交替限制", subtitle: "先定位置序，再叠红不相邻与同色不连续颜色层", compactHidden: true },
+              ],
+            },
+          ],
+          footerFlow: {
+            title: "盲测实战节奏",
+            steps: [
+              { title: "填表框位", tone: "orange" },
+              { title: "标公共约束", tone: "blue" },
+              { title: "独立验五问", tone: "green" },
+            ],
+          },
+        }),
+        checklistBlock("ytw-c8-p1-checklist", "8.1 开刷前考场检查清单", [
+          "草稿纸或双层槽位板已分套清空，第 1~4 套槽位数依次为 6 / 5 / 6 / 7 格。",
+          "练 1 隔 1 人、练 2 单向紧邻 [FH]、练 4 红绿衣规则均已在左侧草稿先标明。",
+        ]),
+        ctaNextLesson(
+          "ytw-c8-p1-cta",
+          "下一节：8.2 队列进阶实战（练习 5–7）",
+          "完成前 4 套后继续「8.2 队列专项实战（练习 5–7，共 15 问）」，训练箭头反向推矛盾与长序链卡位。",
+          [{ label: "进入 8.2 队列练 5–7 →", targetPageId: "yituowu-c8-p2" }],
+        ),
         ...materialSet(
           {
             id: "ytw-c8-p1-s1",
@@ -385,6 +475,74 @@ export const CH8_QUEUE_DRILLS: YituowuLessonPlan[] = [
         ],
       },
       blocks: [
+        {
+          id: "ytw-c8-p2-h1",
+          type: "section-heading",
+          title: "一、8.2 三套实战配速表与切入提示（无剧透）",
+          subtitle: "重点攻克“条件箭头反推矛盾”“多隔离叠加固定锚点”与“长序链卡位”",
+        },
+        {
+          id: "ytw-c8-p2-t1",
+          type: "table",
+          ...gridTable(
+            ["套题", "槽位与核心结构", "建议耗时", "第一切入触发器"],
+            [
+              ["练 5 · 6 座工厂", "6 天 × 6 厂（含箭头）", "6–7 min", "盯紧「G=3 → Q=5」的逆否链与相邻 (QR) 撞车"],
+              ["练 6 · 7 周剧目", "7 周 × 7 剧（双端切分）", "7 min", "固定 G=3 切两段，先放紧邻 (FJ) 与不相邻 (O/S)"],
+              ["练 7 · 7 张唱片", "7 天 × 7 张（长链）", "6–7 min", "串起最长顺序链 H＜L＜M，直接划掉各自首尾禁区"],
+            ],
+            "8.2 队列实战（练 5–7）审题建模指南",
+          ),
+        },
+        keyPointBlock("ytw-c8-p2-key", "8.2 推理链＋固定锚点切入技巧", [
+          {
+            label: "条件箭头直接找冲突",
+            text: "练 5 同时给到充分箭头与紧邻块，验证某位置是否合法时，先假定前件成立看能否把相邻块撞飞。",
+          },
+          {
+            label: "定格切分大空间",
+            text: "练 6 第 3 位被锁死后，左侧只余 1–2 两格（正好考察双人紧邻绑定能不能塞进去），右侧 4–7 余 4 格。",
+          },
+        ]),
+        warningBlock("ytw-c8-p2-warn", "8.2 最容易踩坑的两个误区", [
+          "看错「不相邻」与「隔 1 天」：某两个元素“不能连续两天”只排紧邻，允许隔 1 天、隔 2 天等任何更远距离。",
+          "串联多条顺序条件时忘掉把同一条链上全部上下界划入总槽位表，导致枚举重复位置。",
+        ]),
+        mindMapBlock("ytw-c8-p2-mindmap", {
+          title: "8.2 中高强度队列破题脑图",
+          rootTitle: "18 分钟 3 套 15 问",
+          rootSubtitle: "抓假言触发器、固定切割位、最长不等号链",
+          withToggle: true,
+          branches: [
+            {
+              title: "触发器优先（练 5）",
+              badge: "P→Q",
+              tone: "orange",
+              children: [
+                { title: "假言+相邻碰撞", subtitle: "Q=5 时，绑定 (QR) 只能逼着 R 去 4 或 6，立刻与前后约束碰撞" },
+              ],
+            },
+            {
+              title: "切割＋长链（练 6 / 练 7）",
+              badge: "A＜B＜C",
+              tone: "blue",
+              children: [
+                { title: "练 6：固定第 3 位切 2+4 两段", subtitle: "2 人绑定进左端则整套仅余右边排布" },
+                { title: "练 7：长串压掉头尾", subtitle: "先标各要素最前/最后合法界限再逐问筛选", compactHidden: true },
+              ],
+            },
+          ],
+        }),
+        checklistBlock("ytw-c8-p2-checklist", "8.2 盲测自检清单", [
+          "练 5 所有「如果…那么…」条件均已完成逆否翻译。",
+          "练 6、练 7 已在草稿格提前标出不可入位（×）再进入第一问。",
+        ]),
+        ctaNextLesson(
+          "ytw-c8-p2-cta",
+          "下一节：8.3 队列收官实战（练习 8–10）",
+          "进入「8.3 队列专项实战（练习 8–10，共 14 问）」，攻克多枝序链、跨度相交与 5 选项纵排楼层题。",
+          [{ label: "进入 8.3 队列练 8–10 →", targetPageId: "yituowu-c8-p3" }],
+        ),
         ...materialSet(
           {
             id: "ytw-c8-p2-s1",
@@ -662,6 +820,74 @@ export const CH8_QUEUE_DRILLS: YituowuLessonPlan[] = [
         ],
       },
       blocks: [
+        {
+          id: "ytw-c8-p3-h1",
+          type: "section-heading",
+          title: "一、8.3 三套实战配速表与切入提示（无剧透）",
+          subtitle: "收官队列专项：聚焦树状大小链、双跨度必相交与 5 选项纵排楼层（A–E）",
+        },
+        {
+          id: "ytw-c8-p3-t1",
+          type: "table",
+          ...gridTable(
+            ["套题", "槽位与难度特征", "建议耗时", "第一切入触发器"],
+            [
+              ["练 8 · 6 间库房", "6 席（树状不等号链）", "6 min", "先合并 T＜L＜G 与 F＜P 且 T 紧贴 P，迅速卡死 T/P 位置"],
+              ["练 9 · 8 位嘉宾", "8 席（双跨度相交）", "7–8 min", "(孙 _ 李) 占 3 格、(周 _ _ 吴) 占 4 格，先算两者与王的左右压迫"],
+              ["练 10 · 6 层楼（5选）", "6 席（纵排高楼·5 选项）", "7–8 min", "纵排用 1 层→6 层编号，先锁定「间隔几层」大零件再排不相邻"],
+            ],
+            "8.3 队列收官实战（练 8–10）指南",
+          ),
+        },
+        keyPointBlock("ytw-c8-p3-key", "8.3 收官队列三大核心提醒", [
+          {
+            label: "相邻块嵌进不等号",
+            text: "练 8 中既有 F＜P 又有 [P 与 T 相邻]：把“谁紧挨着谁”套回大于小于链上，能直接消灭一多半非法排序。",
+          },
+          {
+            label: "5 选项（A–E）防疲劳",
+            text: "练 10 源自 5 选项题本，做「哪项一定错误/可能为真」时先按高频错点扫视端点层，再逐项带入，不要手算 5 遍全盘。",
+          },
+        ]),
+        warningBlock("ytw-c8-p3-warn", "8.3 高危误区红线", [
+          "练 10 纵排楼层把「第 1 层在最下面、第 6 层在最上面」的“高/低”“上/下”方向写反——务必始终标「1＜2＜3＜4＜5＜6」。",
+          "练 9 的 8 席宾客题若题目未说明左右单向，双向绑定 (孙 _ 李) 必须同时保留“孙左李右”与“李左孙右”两种对称排法。",
+        ]),
+        mindMapBlock("ytw-c8-p3-mindmap", {
+          title: "8.3 队列高阶套题策略脑图",
+          rootTitle: "树状序＋双跨度＋纵排高楼",
+          rootSubtitle: "稳住方向一致性，压缩大零件剩余空档",
+          withToggle: true,
+          branches: [
+            {
+              title: "树状与紧邻嵌套（练 8）",
+              badge: "T＜L＜G",
+              tone: "orange",
+              children: [
+                { title: "合并双线链", subtitle: "把 T 紧贴 P 引入 F＜P＜… 体系中枚举 T,P 紧邻对" },
+              ],
+            },
+            {
+              title: "8 席双跨度 & 6 层纵排（练 9–10）",
+              badge: "方向＋跨度",
+              tone: "blue",
+              children: [
+                { title: "练 9：双块 3+4 压缩 8 席", subtitle: "留意李、吴＜王对右端的挤占" },
+                { title: "练 10：纵排 1~6 层", subtitle: "支持「仅刷 4 选项过滤」，也可盲练 5 选项强化耐力", compactHidden: true },
+              ],
+            },
+          ],
+        }),
+        checklistBlock("ytw-c8-p3-checklist", "队列专项总收官自检清单", [
+          "共 10 套队列专项题的顺序符号全程一致（从头到尾同向不等号）。",
+          "双跨度或纵排楼层题已在左侧公共草稿上写清方向，避免上下/左右反看。",
+        ]),
+        ctaNextLesson(
+          "ytw-c8-p3-cta",
+          "下一节：8.4 分组专项实战（练习 11–13）",
+          "10 套队列练圆满收官！下面切换分组思维，进入「8.4 分组专项实战（练习 11–13，共 15 问）」。",
+          [{ label: "进入 8.4 分组专项实战 →", targetPageId: "yituowu-c8-p4" }],
+        ),
         ...materialSet(
           {
             id: "ytw-c8-p3-s1",
