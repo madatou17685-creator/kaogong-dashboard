@@ -170,6 +170,9 @@ export interface PracticeEstimateSpecIR {
   hint?: string | RawRichParagraph;
 }
 
+export type MaterialGroupIR = RawMaterialGroup;
+export type SudokuSpecIR = RawSudokuSpec;
+
 export interface PracticeQuestionIR {
   id: string;
   courseKey: string;
@@ -196,8 +199,8 @@ export interface PracticeQuestionIR {
   reviewOf?: string;
   variantOf?: string;
   sharedMedia?: boolean;
-  materialGroup?: RawMaterialGroup;
-  sudokuSpec?: RawSudokuSpec;
+  materialGroup?: MaterialGroupIR;
+  sudokuSpec?: SudokuSpecIR;
   recognitionCategoryKey?: string;
 }
 

@@ -25,6 +25,7 @@ import type { PracticeQuestionIR } from "@kg/tutorial/ir-types";
 import { TUTORIAL_ERROR_TAGS } from "@/lib/tutorial-learning";
 import { AnalysisSupplements } from "@/components/tutorial/analysis-supplements";
 import { DataTable } from "@/components/tutorial/blocks/data-table";
+import { SudokuGrid } from "@/components/tutorial/blocks/sudoku-grid";
 import { Figure } from "@/components/tutorial/figure";
 import {
   HintHighlightProvider,
@@ -539,7 +540,13 @@ export function PracticeQuestionView({
             />
           )}
 
-          {question.stemTable ? (
+          {question.sudokuSpec ? (
+            <SudokuGrid
+              spec={question.sudokuSpec}
+              interactive={!submitted}
+              submitted={submitted}
+            />
+          ) : question.stemTable ? (
             <DataTable
               table={question.stemTable}
               renderText={(tokens) => (

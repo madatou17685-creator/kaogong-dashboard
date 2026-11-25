@@ -11,6 +11,7 @@ import {
   XCircle,
 } from "lucide-react";
 import { DataTable } from "@/components/tutorial/blocks/data-table";
+import { SudokuGrid } from "@/components/tutorial/blocks/sudoku-grid";
 import { Figure } from "@/components/tutorial/figure";
 import { RichParagraph } from "@/components/tutorial/rich-text";
 import type { PracticeQueueItem } from "@/lib/practice-engine";
@@ -221,7 +222,15 @@ export function RecognitionDrillCard({
           <RichParagraph tokens={question.stem} courseKey={question.courseKey} />
         )}
 
-        {question.stemTable ? <DataTable table={question.stemTable} /> : null}
+        {question.sudokuSpec ? (
+          <SudokuGrid
+            spec={question.sudokuSpec}
+            interactive={false}
+            submitted={Boolean(answered)}
+          />
+        ) : question.stemTable ? (
+          <DataTable table={question.stemTable} />
+        ) : null}
 
         {question.stemMedia && question.stemMediaLayout !== "above" ? (
           <Figure

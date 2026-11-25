@@ -680,5 +680,121 @@ export const yituowuGroup: CheckGroup = {
         };
       },
     },
+    {
+      id: "YTW-06",
+      name: "yituowu 共享材料题组完整、IR 不拆组且 12 道数独全部结构化 sudokuSpec",
+      run: async () => {
+        const pagesDir = path.join(DASHBOARD_ROOT, "content", "yituowu", "pages");
+        const pageFiles = readdirSync(pagesDir).filter((f) => f.endsWith(".json")).sort();
+        let loneStemCount = 0;
+        let sudokuSpecCount = 0;
+        const rawSets = new Map<string, { count: number; total: number }>();
+
+        for (const file of pageFiles) {
+          const parsed = JSON.parse(readFileSync(path.join(pagesDir, file), "utf8")) as {
+            blocks?: Array<{
+              type?: string;
+              stem?: unknown;
+              materialGroup?: { id: string; totalInGroup: number };
+              sudokuSpec?: { size: number; cells: string[][] };
+            }>;
+          };
+          for (const block of parsed.blocks ?? []) {
+            if (block.type !== "example-reveal") continue;
+            const stemText = typeof block.stem === "string" ? block.stem : "";
+            if (stemText.includes("共同题干同上")) loneStemCount += 1;
+            if (block.sudokuSpec && block.sudokuSpec.cells.length === block.sudokuSpec.size) {
+              sudokuSpecCount += 1;
+            }
+            if (block.materialGroup) {
+              const key = block.materialGroup.id;
+              const prev = rawSets.get(key);
+              if (!prev) {
+                rawSets.set(key, {
+                  count: 1,
+                  total: block.materialGroup.totalInGroup,
+                });
+              } else {
+                prev.count += 1;
+              }
+            }
+          }
+        }
+
+        const setCountMismatch = [...rawSets.entries()].filter(
+          ([, info]) => info.count !== info.total,
+        );
+
+        const manifest = loadCourseManifestIR("yituowu", DASHBOARD_ROOT);
+        const lessons = (manifest?.lessons ?? [])
+          .map((item) => loadLessonIR("yituowu", item.lessonId, DASHBOARD_ROOT))
+          .filter((l): l is NonNullable<typeof l> => l !== null);
+        const splitMaterialSets: string[] = [];
+        for (const lesson of lessons) {
+          const qToSet = new Map<string, string>();
+          for (const q of lesson.practiceQuestions) {
+            if (q.materialGroup) qToSet.set(q.id, q.materialGroup.id);
+          }
+          const setToGroups = new Map<string, Set<string>>();
+          for (const g of lesson.practiceGroups) {
+            for (const qid of g.questionIds) {
+              const sid = qToSet.get(qid);
+              if (!sid) continue;
+              const s = setToGroups.get(sid) ?? new Set<string>();
+              s.add(g.id);
+              setToGroups.set(sid, s);
+            }
+          }
+          for (const [sid, gids] of setToGroups.entries()) {
+            if (gids.size > 1) splitMaterialSets.push(`${lesson.lessonId}:${sid}`);
+          }
+        }
+
+        const ok =
+          loneStemCount === 0 &&
+          rawSets.size >= 40 &&
+          setCountMismatch.length === 0 &&
+          splitMaterialSets.length === 0 &&
+          sudokuSpecCount === 12;
+
+        return {
+          ok,
+          detail: `loneStem=${loneStemCount}, sets=${rawSets.size}, mismatch=${setCountMismatch.length}, irSplits=${splitMaterialSets.length}, sudokuSpecs=${sudokuSpecCount}`,
+        };
+      },
+    },
+    {
+      id: "YTW-07",
+      name: "content/yituowu/pages/*.json 零来源方法剧透且零自问草稿残留",
+      run: async () => {
+        const pagesDir = path.join(DASHBOARD_ROOT, "content", "yituowu", "pages");
+        const files = readdirSync(pagesDir).filter((f) => f.endsWith(".json")).sort();
+        const sourceSpoilerRe =
+          /(?:·\s*(?:代入排除|队列|分组|混合|优先|套路|全管|跨度|绑定|对称|双层|分类|组空间|伴随|票数|直接|秒杀|二选一|至多至少|矛盾))|队列练习|分组练习|队列\+分组练习/u;
+        const draftLeakRe =
+          /\?\s*(?:不|换|等下|对)|？\s*(?:不|换|等下|对|需核|或每次)|（纠错核验）|温馨提示：个别手写|原题本打印|题本第\s*\d+\s*问原印刷|已丙/u;
+
+        const hits: string[] = [];
+        for (const file of files) {
+          const parsed = JSON.parse(readFileSync(path.join(pagesDir, file), "utf8")) as {
+            blocks?: Array<{ id?: string; type?: string; source?: string }>;
+          };
+          for (const b of parsed.blocks ?? []) {
+            if (b.type === "example-reveal" && b.source && sourceSpoilerRe.test(b.source)) {
+              hits.push(`${file}#${b.id} source剧透: ${b.source}`);
+            }
+          }
+          scanJsonText(parsed, file, hits, draftLeakRe);
+        }
+
+        return {
+          ok: files.length === 26 && hits.length === 0,
+          detail:
+            hits.length === 0
+              ? `${files.length} 页 0 处来源剧透 / 0 处草稿自问残留`
+              : hits.slice(0, 5).join("；"),
+        };
+      },
+    },
   ],
 };

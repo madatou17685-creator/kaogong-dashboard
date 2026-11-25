@@ -235,7 +235,7 @@ export function MaterialSlotScratchpad({
                     onChange={(e) => updateCommon(slot.key, e.target.value)}
                     placeholder="—"
                     aria-label={`公共草稿 ${slot.label}`}
-                    className="w-full bg-transparent text-xs text-ink outline-none placeholder:text-subtle/60"
+                    className="w-full rounded-[2px] bg-transparent text-xs text-ink placeholder:text-subtle/60 focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent"
                   />
                 </label>
               ))}
@@ -295,7 +295,7 @@ export function MaterialSlotScratchpad({
                     }
                     placeholder="—"
                     aria-label={`本题附加 ${slot.label}`}
-                    className="w-full bg-transparent text-xs text-ink outline-none placeholder:text-subtle/60"
+                    className="w-full rounded-[2px] bg-transparent text-xs text-ink placeholder:text-subtle/60 focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent"
                   />
                 </label>
               ))}
