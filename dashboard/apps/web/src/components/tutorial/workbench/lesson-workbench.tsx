@@ -374,7 +374,13 @@ function WorkbenchBody({
           </section>
         </div>
       ) : (
-        <div className="mx-auto max-w-[840px]">
+        <div
+          className={
+            lesson.practiceGroups.some((g) => Boolean(g.materialGroupId))
+              ? "mx-auto max-w-[1200px]"
+              : "mx-auto max-w-[840px]"
+          }
+        >
           <PracticeRunner
             courseKey={manifest.courseKey}
             lessonId={lesson.lessonId}

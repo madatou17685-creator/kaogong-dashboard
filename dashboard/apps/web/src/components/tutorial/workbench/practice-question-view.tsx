@@ -94,6 +94,7 @@ export function PracticeQuestionView({
   lessonLabel,
   scheduleFeedback,
   showScratchpad = true,
+  hideSharedMaterial = false,
   globalShortcuts = false,
   zoomable,
   onOpenSourcePage,
@@ -111,6 +112,8 @@ export function PracticeQuestionView({
   lessonLabel?: string;
   scheduleFeedback?: string | null;
   showScratchpad?: boolean;
+  /** 在分屏 MaterialSetRunner 内嵌子问时设为 true，避免重复渲染共享材料 */
+  hideSharedMaterial?: boolean;
   /** 单题专注视图可开启全局 A-E/1-5/Enter 快捷键 */
   globalShortcuts?: boolean;
   zoomable?: boolean;
@@ -480,6 +483,42 @@ export function PracticeQuestionView({
 
         {/* 题干与图表 */}
         <div className="space-y-3">
+          {!hideSharedMaterial && question.materialGroup ? (
+            <div className="space-y-2.5 rounded-control border border-line bg-surface-2/60 p-3">
+              <div className="flex flex-wrap items-center justify-between gap-2 border-b border-line/70 pb-1.5">
+                <span className="text-xs font-medium text-ink">
+                  {question.materialGroup.title}
+                </span>
+                <span className="rounded-[4px] border border-accent/25 bg-accent-soft px-1.5 py-0.5 font-mono text-[11px] num text-accent">
+                  第 {question.materialGroup.questionIndex} /{" "}
+                  {question.materialGroup.totalInGroup} 问
+                </span>
+              </div>
+              {typeof question.materialGroup.stem === "string" ? (
+                <div className="whitespace-pre-wrap text-[14px] leading-[1.85] text-ink">
+                  {question.materialGroup.stem}
+                </div>
+              ) : (
+                <HighlightedParagraph
+                  tokens={question.materialGroup.stem}
+                  tutorialKey={courseKey}
+                  className="text-[14px] leading-[1.85]"
+                />
+              )}
+              {question.materialGroup.stemTable ? (
+                <DataTable
+                  table={question.materialGroup.stemTable}
+                  renderText={(tokens) => (
+                    <HighlightedRichText
+                      tokens={tokens}
+                      tutorialKey={courseKey}
+                    />
+                  )}
+                />
+              ) : null}
+            </div>
+          ) : null}
+
           {question.stemMedia && question.stemMediaLayout === "above" ? (
             <Figure
               media={question.stemMedia}

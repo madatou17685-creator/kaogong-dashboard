@@ -15,6 +15,7 @@ import type {
   PracticeGroupIR,
   PracticeQuestionIR,
 } from "@kg/tutorial/ir-types";
+import { MaterialSetRunner } from "@/components/tutorial/workbench/material-set-runner";
 import { PracticeQuestionView } from "@/components/tutorial/workbench/practice-question-view";
 import { useLearningSession } from "@/components/tutorial/workbench/use-learning-session";
 import { cn } from "@/lib/cn";
@@ -77,18 +78,35 @@ export function PracticeRunner({
     [questions],
   );
 
-  const visibleQuestions = useMemo(() => {
-    const group =
-      groups.find((g) => g.id === activeGroupId) ?? groups[0] ?? null;
-    const rawList = group
-      ? group.questionIds
-          .map((id) => questionMap.get(id))
-          .filter((q): q is PracticeQuestionIR => q !== undefined)
-      : questions;
+  const activeGroup = useMemo(
+    () => groups.find((g) => g.id === activeGroupId) ?? groups[0] ?? null,
+    [activeGroupId, groups],
+  );
 
-    if (!fourOptionOnly) return rawList;
-    return rawList.filter((q) => q.sourceTier !== "gmat-ext" && !q.isFiveOption);
-  }, [activeGroupId, fourOptionOnly, groups, questionMap, questions]);
+  const rawGroupQuestions = useMemo(
+    () =>
+      activeGroup
+        ? activeGroup.questionIds
+            .map((id) => questionMap.get(id))
+            .filter((q): q is PracticeQuestionIR => q !== undefined)
+        : questions,
+    [activeGroup, questionMap, questions],
+  );
+
+  const visibleQuestions = useMemo(() => {
+    if (!fourOptionOnly) return rawGroupQuestions;
+    return rawGroupQuestions.filter(
+      (q) => q.sourceTier !== "gmat-ext" && !q.isFiveOption,
+    );
+  }, [fourOptionOnly, rawGroupQuestions]);
+
+  const hiddenFiveOptionCount = rawGroupQuestions.length - visibleQuestions.length;
+  const activeMaterialGroup =
+    Boolean(activeGroup?.materialGroupId) &&
+    visibleQuestions.length > 0 &&
+    visibleQuestions[0]?.materialGroup
+      ? visibleQuestions[0].materialGroup
+      : null;
 
   useEffect(() => {
     if (cursor >= visibleQuestions.length) {
@@ -277,9 +295,37 @@ export function PracticeRunner({
 
       {/* 题目展示区 */}
       {visibleQuestions.length === 0 ? (
-        <div className="rounded-card border border-line bg-surface p-6 text-center text-sm text-muted">
-          当前过滤条件下暂无题目；关闭「仅刷 4 选项公考题」或切换其他题组即可查看。
+        <div className="space-y-3 rounded-card border border-line bg-surface p-6 text-center text-sm text-muted">
+          <p>
+            当前题组全部为 5 选项/管综拓展题（已隐藏{" "}
+            <span className="font-mono num text-ink">
+              {hiddenFiveOptionCount}
+            </span>{" "}
+            题）；关闭「仅刷 4 选项公考题」或切换其他题组即可查看。
+          </p>
+          {fourOptionOnly && rawGroupQuestions.length > 0 ? (
+            <button
+              type="button"
+              onClick={() => {
+                setFourOptionOnly(false);
+                setCursor(0);
+              }}
+              className="inline-flex items-center gap-1.5 rounded-control border border-accent bg-accent-soft px-3 py-1.5 text-xs font-medium text-accent transition-colors hover:opacity-90"
+            >
+              关闭过滤，显示全部 {rawGroupQuestions.length} 题
+            </button>
+          ) : null}
         </div>
+      ) : layout === "focus" && activeMaterialGroup ? (
+        <MaterialSetRunner
+          key={activeMaterialGroup.id}
+          materialGroup={activeMaterialGroup}
+          questions={visibleQuestions}
+          courseKey={courseKey}
+          cursor={cursor}
+          onCursorChange={setCursor}
+          onOpenSourcePage={onOpenSourcePage}
+        />
       ) : layout === "focus" && currentQuestion ? (
         <div className="space-y-3">
           {/* 题号圆点导航条 */}
