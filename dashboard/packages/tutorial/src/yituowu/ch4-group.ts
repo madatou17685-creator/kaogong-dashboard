@@ -1,4 +1,16 @@
-import { p, ps, q, gridTable, materialSet, type YituowuLessonPlan } from "./helpers.ts";
+import {
+  p,
+  ps,
+  q,
+  gridTable,
+  materialSet,
+  keyPointBlock,
+  warningBlock,
+  checklistBlock,
+  mindMapBlock,
+  ctaNextLesson,
+  type YituowuLessonPlan,
+} from "./helpers.ts";
 
 export const CH4_LESSONS: YituowuLessonPlan[] = [
   // =========================================================================
@@ -77,6 +89,70 @@ export const CH4_LESSONS: YituowuLessonPlan[] = [
             { title: "5. 推理/推矛盾", description: p("用后件超载或“仅剩 2 空各占 1 边”收口。") },
           ],
         },
+        keyPointBlock("ytw-c4-p1-key", "分组型底层空间反应口诀", [
+          {
+            label: "2 组互斥扣减",
+            text: "只要分成 2 组且条件给出 A≠B，等于提前锁定每组各被占走 1 席，余下位置同步缩水。",
+          },
+          {
+            label: "至多至少等价转换",
+            text: "「至多一个在 1 组」等价于「A≠1 or B≠1」（至少 1 个在 2 组）；「至多一个不在 1 组」等价于「至少 1 个在 1 组（A=1 or B=1）」。",
+          },
+          {
+            label: "后件爆仓秒逆否",
+            text: "若出现“某元素进某组 → 该组仅存 1 席/全盘超容”，立即对比当前组人数，容不下就直接逆否推翻前件！",
+          },
+        ]),
+        warningBlock("ytw-c4-p1-warn", "分组型三大高发陷阱红线", [
+          "把「A、B 至多 1 个不在甲组」误看成「至多 1 个在甲组」：一字之差语义彻底相反，先找“在/不在”的负号消元后再画箭头。",
+          "只看题目写了“每组至少 1 人”却忘记算总人数减去各组底线（如 6 人分 3 组每组至少 1 人，允许 1-1-4 或 1-2-3 或 2-2-2），漏算空间分布会导致错排。",
+          "在“2 组满额”下忘了两组是互补关系：甲组不要谁，谁就必须全部挤进乙组。",
+        ]),
+        mindMapBlock("ytw-c4-p1-mindmap", {
+          title: "分组型条件转化与套路 1 脑图",
+          rootTitle: "分组题先定容积，再填元素",
+          rootSubtitle: "看清总元素数、分几组、每组上限与下限",
+          withToggle: true,
+          branches: [
+            {
+              title: "空间底数盘点",
+              badge: "第一步",
+              tone: "orange",
+              children: [
+                { title: "固定容积", subtitle: "如每组各 3 席，用满即止、不能再塞" },
+                { title: "弹性容积", subtitle: "如每组至少 1 席，互斥对各占席后剩余自由分配" },
+              ],
+            },
+            {
+              title: "四大条件算子",
+              badge: "第二步",
+              tone: "blue",
+              children: [
+                { title: "绑定 A＝B 与互斥 A≠B", subtitle: "2 组环境下 A≠B 立刻锁死两组各减 1 空" },
+                { title: "至多至少选言拆解", subtitle: "拆成 P∨Q 再写成 ¬P→Q 推矛盾", compactHidden: true },
+              ],
+            },
+          ],
+          footerFlow: {
+            title: "标准分组落笔顺序",
+            steps: [
+              { title: "画组框", tone: "orange" },
+              { title: "填固定+扣互斥", tone: "blue" },
+              { title: "塞绑定大块", tone: "green" },
+            ],
+          },
+        }),
+        checklistBlock("ytw-c4-p1-checklist", "4.1 标准分组盲测自检清单", [
+          "已画好分组栏格并标出每组容积上限/下限。",
+          "所有「至多有一个不 / 至少有一个」都已完成等价选言翻译。",
+          "2 组题中的互斥关系已各自扣减对应组空位。",
+        ]),
+        ctaNextLesson(
+          "ytw-c4-p1-cta",
+          "下一节：全管型与双维度交集",
+          "掌握标准分组底盘后，进入「4.2 全管型与分组两次找交集」，收割公考考场秒杀模板。",
+          [{ label: "进入 4.2 全管与交集套路 →", targetPageId: "yituowu-c4-p2" }],
+        ),
         {
           id: "ytw-c4-p1-h3",
           type: "section-heading",
@@ -284,6 +360,56 @@ export const CH4_LESSONS: YituowuLessonPlan[] = [
             { content: p("收口：求两个目标集合（如“女生 ∩ 博士”）的唯一交集元素，30 秒稳拿 1 分。") },
           ],
         },
+        keyPointBlock("ytw-c4-p2-key", "套路 1 深化 & 套路 2 考场触发信号", [
+          {
+            label: "全管型（仅 1 人管全部组）",
+            text: "凡条件中同时存在「恰有 1 人分管全部 3 组」和「若干互斥对 A≠B」，互斥双方全被淘汰出“全管者”候选，往往瞬间锁出唯一全管者！",
+          },
+          {
+            label: "双维度找交集",
+            text: "只要题干出现互不重叠的双分类（男/女 + 博/本，或中/外 + 文/理），且各带“相同数量=不同数量”，立刻分两张表找孤立落单并求交集。",
+          },
+        ]),
+        warningBlock("ytw-c4-p2-warn", "全管型与交集题两大错觉红线", [
+          "在全管型里把总兼职席次算错：6 人分管 3 个各 3 席部门＝共 9 席；1 人占 3 席，剩下 5 人占 6 席，分布只能是「3, 2, 1, 1, 1, 1」，不可能同时出现两个 2 席者。",
+          "在“分组两次找交集”中没区分清楚“至多 3 人同一属性”与“只有两种对立属性”：求男生∩博士时，若只排除不符条件，要检查人数是否刚好顶格。",
+        ]),
+        mindMapBlock("ytw-c4-p2-mindmap", {
+          title: "全管型 & 分组找交集模板脑图",
+          rootTitle: "秒杀双套路结构",
+          rootSubtitle: "看清席位溢出分配与双维度集合交集",
+          withToggle: true,
+          branches: [
+            {
+              title: "套路 1 深化：全管型",
+              badge: "9 席分 6 人",
+              tone: "orange",
+              children: [
+                { title: "席次结构：{3, 2, 1, 1, 1, 1}", subtitle: "全管者占 3 组，与所有人交集≥1" },
+                { title: "排斥剪枝：A≠B ⇒ 均非全管", subtitle: "直接淘汰所有出现“不同组/不共事”的元素" },
+              ],
+            },
+            {
+              title: "套路 2：两次分组找交集",
+              badge: "公考复现 6 次",
+              tone: "blue",
+              children: [
+                { title: "维度 1：X=Y, Z≠W", subtitle: "拆成 2 组后，同一阵营里抓唯一不从众者" },
+                { title: "维度 2：P=Q, R≠S", subtitle: "两集合一交集，直接交出唯一目标人选", compactHidden: true },
+              ],
+            },
+          ],
+        }),
+        checklistBlock("ytw-c4-p2-checklist", "4.2 双套路做题前自检清单", [
+          "遇到“仅 1 人分管全部组”先做减法，算出剩余每人各管几组再排互斥项。",
+          "遇到双分类人数题先分开各自锁定 2 组名额人数，最后再交叉取交集。",
+        ]),
+        ctaNextLesson(
+          "ytw-c4-p2-cta",
+          "下一节：套路 3 · 先确定组空间数量",
+          "进入「4.3 套路 3：先确定组空间数量」，掌握先定“每组各几人”再分配具体元素的降维解法。",
+          [{ label: "进入 4.3 定组空间规模 →", targetPageId: "yituowu-c4-p3" }],
+        ),
         {
           id: "ytw-c4-p2-h2",
           type: "section-heading",
@@ -597,6 +723,44 @@ export const CH4_LESSONS: YituowuLessonPlan[] = [
             },
           ],
         },
+        warningBlock("ytw-c4-p3-warn", "定组空间规模最常见错误红线", [
+          "空间规模分布没算全就急着填人：如 5 人分 3 组且各 1–2 人，名额分布只能是 (2, 2, 1)，再结合比较条件“甲＞乙”，甲必＝2、乙必＝1、丙必＝2！",
+          "只看“至少 1 人”条件就盲目枚举人名，忘了先看“只有某 1 人在 X 组”把组规模锁死到 1，直接与组规模 ≥2 碰撞。",
+        ]),
+        mindMapBlock("ytw-c4-p3-mindmap", {
+          title: "套路 3 · 先定空间规模判定树",
+          rootTitle: "名额数量 → 人选落位",
+          rootSubtitle: "不问具体谁是谁，先定出每组精确容量",
+          withToggle: true,
+          branches: [
+            {
+              title: "第一步：锁容积比",
+              badge: "定数字",
+              tone: "orange",
+              children: [
+                { title: "Σ人数 + 上下限 + 大小比较", subtitle: "例：5 人分 3 组各 1~2 人且 陆＞张 ⇒ 张=1, 陆=2, 陈=2" },
+              ],
+            },
+            {
+              title: "第二步：碰撞“唯一”后件",
+              badge: "爆仓逆否",
+              tone: "blue",
+              children: [
+                { title: "若 P 则“仅 X 在某组（容积=1）”", subtitle: "只要第一步已锁定该组=2 席，后件必假 ⇒ ¬P（A,B,C全禁止）", compactHidden: true },
+              ],
+            },
+          ],
+        }),
+        checklistBlock("ytw-c4-p3-checklist", "4.3 空间规模套路自检清单", [
+          "遇到“每组至少 1 至多 2 / A 组人数多于 B 组”先写出所有组的确定数字（不先填名字）。",
+          "已检查是否存在“若…则只有某人在某组”的后件容量冲突。",
+        ]),
+        ctaNextLesson(
+          "ytw-c4-p3-cta",
+          "下一节：套路 4 · 分类分组与省考高频单题",
+          "进入「4.4 套路 4：分类分组与省考高频改编单题」，学透同类异组传递链与单题模板。",
+          [{ label: "进入 4.4 分类分组与单题 →", targetPageId: "yituowu-c4-p4" }],
+        ),
         {
           id: "ytw-c4-p3-h2",
           type: "section-heading",
@@ -861,6 +1025,45 @@ export const CH4_LESSONS: YituowuLessonPlan[] = [
             { label: "单题模板", content: p("结构越复杂的题（如 4 人选 3 类各选 1–3 个），省考改编时逻辑骨架几乎原封不动；碰到“有男必有女 / 有师必有生”立刻反应“某方不能单独出现”。") },
           ],
         },
+        warningBlock("ytw-c4-p4-warn", "分类分组与改编单题高发红线", [
+          "忘掉“隐形同名/同大洲/同类别互斥”条件：看到“每个大洲至少 1 个 / 按末字同类别不在一组”，先按类别把全员分组列表写清。",
+          "只看明面条件忘了「A≠B 且 B＝C ⇒ A≠C」传递：绑定搭档 B＝C 不仅捆在一起，还会一起继承彼此的互斥对象。",
+        ]),
+        mindMapBlock("ytw-c4-p4-mindmap", {
+          title: "套路 4 · 分类分组与模板单题脑图",
+          rootTitle: "天然分类 = 隐形互斥",
+          rootSubtitle: "类别数与分组数凑齐时，每组强制“全类别各 1”",
+          withToggle: true,
+          branches: [
+            {
+              title: "类别互斥传递链",
+              badge: "A≠B,B=C⇒A≠C",
+              tone: "orange",
+              children: [
+                { title: "等号继承不等号", subtitle: "绑定对象（B=C）立刻共享禁区，快速缩窄落组范围" },
+                { title: "满额全覆盖", subtitle: "4 类各 3 个分 3 组 ⇒ 每组必含 4 类各 1 个", compactHidden: true },
+              ],
+            },
+            {
+              title: "复杂多选单题模板",
+              badge: "有男必有女",
+              tone: "blue",
+              children: [
+                { title: "单边禁止触发", subtitle: "某类元素（如女生/老师）被锁死“不能单独入选”，立刻排除仅选另1人的组合" },
+              ],
+            },
+          ],
+        }),
+        checklistBlock("ytw-c4-p4-checklist", "4.4 分类分组盲测核验清单", [
+          "已把所有元素先按“自然属性类别”（末字/大洲/男女/专兼）标分组标签。",
+          "遇到“绑定 A=B 且 B≠C”时，顺手标出了“A≠C”。",
+        ]),
+        ctaNextLesson(
+          "ytw-c4-p4-cta",
+          "第 4 章收官：进入第 5 章分组型国考真题精讲",
+          "掌握全套分组四大套路后，下一步进入「5.1 2024 国考行政执法：城市结对（5 问）」。",
+          [{ label: "进入 5.1 2024 国考一拖五 →", targetPageId: "yituowu-c5-p1" }],
+        ),
         {
           id: "ytw-c4-p4-h2",
           type: "section-heading",

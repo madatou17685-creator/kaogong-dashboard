@@ -1,4 +1,16 @@
-import { p, ps, q, materialSet, gridTable, type YituowuLessonPlan } from "./helpers.ts";
+import {
+  p,
+  ps,
+  q,
+  materialSet,
+  gridTable,
+  warningBlock,
+  checklistBlock,
+  flowBlock,
+  mindMapBlock,
+  ctaNextLesson,
+  type YituowuLessonPlan,
+} from "./helpers.ts";
 
 export const CH3_LESSONS: YituowuLessonPlan[] = [
   // =========================================================================
@@ -40,6 +52,67 @@ export const CH3_LESSONS: YituowuLessonPlan[] = [
             { label: "条件（3）", content: p("可以没有研发；若有研发，必为 [研发 后勤 法务] ⇒ 一步推理：研发 ≠ 2、5、6（后勤只能在第 2、4、5 天，且 1研发 2后勤 3法务 合法，故研发仅能排第 1、3、4 天）。") },
           ],
         },
+        flowBlock("ytw-c3-p1-flow", "2023 国考 6 天值班四步破题节奏", [
+          { title: "1. 标定法务禁区", desc: "先划掉 2、4 号格里的法务，压缩后勤可选天。" },
+          { title: "2. 接续绑定链条", desc: "有后勤必接法务，有研发必拖带后勤与法务 3 连串。" },
+          { title: "3. 识别“无后勤/可空缺”", desc: "题目只说“若有则紧邻”，没强制所有部门必出场。" },
+          { title: "4. 逐问带入验证", desc: "把各问附加天代进 {1,3,5,6} 链表，一撞即排。" },
+        ]),
+        warningBlock("ytw-c3-p1-warn", "2023 国考三大高频踩坑红线", [
+          "误把假言当作“必出场”：条件（2）（3）说“若安排后勤/研发…”，没规定这 6 部门每家都要派人，不排研发或不排后勤均合法。",
+          "误将第 3 天当成后勤禁区外位置：法务只能在 1、3、5、6，但第 1 天前没有第 0 天，故法务=1 不能带出后勤，后勤实际只有 {2, 4, 5}。",
+          "把“研发可在第 3 天（3研发 4后勤 5法务）”漏看，误以为研发只能在第 1 天。",
+        ]),
+        mindMapBlock("ytw-c3-p1-mindmap", {
+          title: "2023 国考链式绑定结构脑图",
+          rootTitle: "6 天值班链式锁扣",
+          rootSubtitle: "由充分假言触发 2 连 / 3 连紧邻块",
+          withToggle: true,
+          branches: [
+            {
+              title: "法务可落位置",
+              badge: "根节点",
+              tone: "orange",
+              children: [
+                { title: "法务 ∈ {1, 3, 5, 6}", subtitle: "条件(1)直接封死第 2、4 天" },
+              ],
+            },
+            {
+              title: "后勤触发链",
+              badge: "2 连模块",
+              tone: "blue",
+              children: [
+                { title: "有后勤 ⇒ [后勤 法务]", subtitle: "后勤只能在 {2, 4, 5}，带法务落在 {3, 5, 6}" },
+              ],
+            },
+            {
+              title: "研发触发链",
+              badge: "3 连模块",
+              tone: "green",
+              children: [
+                { title: "有研发 ⇒ [研发 后勤 法务]", subtitle: "研发 ∈ {1, 3, 4}，一口气占掉连续 3 天", compactHidden: true },
+              ],
+            },
+          ],
+          footerFlow: {
+            title: "考场 7 分钟过关动作",
+            steps: [
+              { title: "标 1/3/5/6", tone: "orange" },
+              { title: "算 2/3 连块", tone: "blue" },
+              { title: "单问独立验", tone: "green" },
+            ],
+          },
+        }),
+        checklistBlock("ytw-c3-p1-checklist", "2023 国考盲测前核对清单", [
+          "草稿纸已固定好 1~6 天槽位，并标出法务≠2,4、后勤∈{2,4,5}、研发∈{1,3,4}。",
+          "已牢记条件（2）（3）只限制“如果安排了怎么办”，未强制全员出场。",
+        ]),
+        ctaNextLesson(
+          "ytw-c3-p1-cta",
+          "下一节：2020 国考 6 栋办公楼",
+          "练熟链式假言触发后，进入「3.2 2020 年国考一拖五」，演练双选言紧邻如何并发锁死布局。",
+          [{ label: "进入 3.2 2020 国考真题 →", targetPageId: "yituowu-c3-p2" }],
+        ),
         {
           id: "ytw-c3-p1-h2",
           type: "section-heading",
@@ -188,6 +261,52 @@ export const CH3_LESSONS: YituowuLessonPlan[] = [
             { label: "条件（3）", content: p("[法务 研发] 或 [法务 销售] ⇒ 若法务后面不是研发，必是 [法务 销售]；反之亦然。") },
           ],
         },
+        flowBlock("ytw-c3-p2-flow", "2020 国考双条件并发联动流程", [
+          { title: "1. 转文字为 1~6 数字", desc: "戊1 己2 庚3 辛4 壬5 癸6，别在天干字眼上走神" },
+          { title: "2. 抓单向顺序", desc: "销售＜财务 且 销售＜生产 ⇒ 销售∈{1,2,3,4}" },
+          { title: "3. 看“研发”谁抱走了", desc: "人事与法务都要盯研发；谁被拆开就逼出另一半固定" },
+          { title: "4. 一图两用速扫", desc: "第一问若无附加条件先穷举骨架，后问直接套" },
+        ]),
+        warningBlock("ytw-c3-p2-warn", "2020 国考最易丢失分数的坑", [
+          "条件（2）“紧接在研发或生产后”与条件（3）“紧接在法务后是研发或销售”都是单向 [前 后] 顺序块，绝不能反过来当成可互换绑定！",
+          "若法务紧跟着销售（即 [法务 销售]），销售前面多出 1 格法务，且法务不能在 6 号癸字楼。",
+          "优先验证条件限定最死的那个选项（通常带多个位置锁定或把研发放错端点）。",
+        ]),
+        mindMapBlock("ytw-c3-p2-mindmap", {
+          title: "2020 国考或型紧邻联动脑图",
+          rootTitle: "6 栋楼双开关互斥",
+          rootSubtitle: "研发是同时连接「法务」与「人事」的中心枢纽",
+          withToggle: true,
+          branches: [
+            {
+              title: "分支 A：[法务 研发]",
+              badge: "研发接在法务后",
+              tone: "orange",
+              children: [
+                { title: "人事只能配生产或研发", subtitle: "若 [法务 研发 人事] 三连，则人事满足(2)；否则 [生产 人事]" },
+              ],
+            },
+            {
+              title: "分支 B：[法务 销售]",
+              badge: "研发没跟法务",
+              tone: "blue",
+              children: [
+                { title: "销售被拖带", subtitle: "销售后至少留 2 栋给财务、生产 ⇒ [法务 销售] 至多占 (3,4) 或更前" },
+                { title: "人事配研发/生产", subtitle: "同时需留足 1~6 互不重叠的紧邻空间", compactHidden: true },
+              ],
+            },
+          ],
+        }),
+        checklistBlock("ytw-c3-p2-checklist", "2020 国考盲测前核对清单", [
+          "草稿已写成数字 1~6（不再用戊己庚辛壬癸硬读），销售已划掉 5、6 位。",
+          "已看清两处“紧接在……之后/之前”均为固定单向序，不能双向互换。",
+        ]),
+        ctaNextLesson(
+          "ytw-c3-p2-cta",
+          "下一节：2022 国考 7 排货架",
+          "进入「3.3 2022 年国考一拖五」，体验两个跨度绑定零件互相卡位的原卷节奏。",
+          [{ label: "进入 3.3 2022 国考真题 →", targetPageId: "yituowu-c3-p3" }],
+        ),
         {
           id: "ytw-c3-p2-h2",
           type: "section-heading",
@@ -337,6 +456,52 @@ export const CH3_LESSONS: YituowuLessonPlan[] = [
             { label: "（4）紧邻绑定", content: p("（日用品类、文具类）：可互换，注意它会与题中额外给的相邻条件形成“三连连锁”。") },
           ],
         },
+        flowBlock("ytw-c3-p3-flow", "2022 国考 7 排货架破题四步", [
+          { title: "1. 分辨有向与无向", desc: "文具与调料可双向互换；零食必在粮油前且不可互换" },
+          { title: "2. 算出真实位置差", desc: "“中间隔 3 排”＝位置差 4，“中间隔 2 排”＝位置差 3" },
+          { title: "3. 对齐边界枚举", desc: "7 格里位置差 4 只有 (1,5)/(2,6)/(3,7) 三对落点" },
+          { title: "4. 触发三连紧邻链", desc: "先放文具，日用品立刻贴边，并顺便封死酒＜调料" },
+        ]),
+        warningBlock("ytw-c3-p3-warn", "2022 国考经典丢分点红线", [
+          "把（文具 _ _ _ 调料）误当成单向顺序 [文具→调料]！题干只说“中间隔着 3 排”，调料在文具前也是合法的（但条件(1)要求酒＜调料）。",
+          "忽略 7 格极少对称落点：跨度 5（差 4）在 7 排里总共只剩 3 组槽位对：(1,5)、(2,6)、(3,7)，直接穷举这 3 对远快于硬想。",
+        ]),
+        mindMapBlock("ytw-c3-p3-mindmap", {
+          title: "2022 国考大跨度落位结构脑图",
+          rootTitle: "7 排货架三组引擎",
+          rootSubtitle: "先卡跨度差 4 的三对落点，其余零件自动填空",
+          withToggle: true,
+          branches: [
+            {
+              title: "第一主件：差 4 双向块",
+              badge: "仅 3 对槽位",
+              tone: "orange",
+              children: [
+                { title: "(文具, 调料) 可互换", subtitle: "位置对仅可能为 (1,5)、(2,6)、(3,7)" },
+                { title: "拖带日用品", subtitle: "日用品必紧贴文具，直接再占相邻 1 格" },
+              ],
+            },
+            {
+              title: "第二主件：差 3 单向块",
+              badge: "4 对槽位",
+              tone: "blue",
+              children: [
+                { title: "[零食 _ _ 粮油]", subtitle: "仅可能占 (1,4)、(2,5)、(3,6)、(4,7)" },
+                { title: "避开调料占第 1 排", subtitle: "酒＜调料 禁止调料=1，进一步砍掉大量非法拼合", compactHidden: true },
+              ],
+            },
+          ],
+        }),
+        checklistBlock("ytw-c3-p3-checklist", "2022 国考考场防错核验清单", [
+          "“文具与调料隔 3 排”已标为双向可互换（位置差 4），共 (1,5)/(2,6)/(3,7) 三种骨架。",
+          "“粮油在零食后隔 2 排”已标为单向 [零食 _ _ 粮油]（位置差 3）。",
+        ]),
+        ctaNextLesson(
+          "ytw-c3-p3-cta",
+          "下一节：2019 国考史地知识竞赛",
+          "进入「3.4 2019 年国考一拖五」，学习先定交替底板 + 三种题量配额分配的经典模板。",
+          [{ label: "进入 3.4 2019 国考真题 →", targetPageId: "yituowu-c3-p4" }],
+        ),
         {
           id: "ytw-c3-p3-h2",
           type: "section-heading",
@@ -492,6 +657,46 @@ export const CH3_LESSONS: YituowuLessonPlan[] = [
             { label: "三种分配组合", content: p("由王＝1、赵≥2、陈≥2 且总数＝7，只存在三种题量分布：(赵2, 陈4, 王1)、(赵3, 陈3, 王1)、(赵4, 陈2, 王1)。") },
           ],
         },
+        warningBlock("ytw-c3-p4-warn", "2019 国考极易疏忽的两条细节红线", [
+          "没有先把 1~7 题“史-地-史-地-史-地-史”的奇偶交替底板画出来：3 地+4 史且不连着出同科，位置被唯一锁死，历史只在 {1,3,5,7}，地理只在 {2,4,6}。",
+          "忽略「王冰不能连答两题（因为只答 1 题）且每人不能连续答 3 题」：陈佳若连续答多道历史/地理夹击题，很容易触发三连答违例。",
+        ]),
+        mindMapBlock("ytw-c3-p4-mindmap", {
+          title: "2019 国考交替底板与数量配额脑图",
+          rootTitle: "史地 7 题双层锁定",
+          rootSubtitle: "先看奇偶学科序列，再看 (赵, 陈, 王) 三套配额",
+          withToggle: true,
+          branches: [
+            {
+              title: "底板序列层",
+              badge: "唯一交错",
+              tone: "orange",
+              children: [
+                { title: "奇数位 1,3,5,7 ＝ 历史（4 题）", subtitle: "赵义只从这 4 题中挑题作答" },
+                { title: "偶数位 2,4,6 ＝ 地理（3 题）", subtitle: "只能由王冰（至多1）和陈佳分担" },
+              ],
+            },
+            {
+              title: "人数与连答约束",
+              badge: "防三连答",
+              tone: "blue",
+              children: [
+                { title: "配额 (赵, 陈, 王)", subtitle: "(2,4,1) / (3,3,1) / (4,2,1) 共三种总盘" },
+                { title: "连答上限＝2", subtitle: "同一选手绝不能连答 3 题，地理 3 题常迫使王冰插空破三连", compactHidden: true },
+              ],
+            },
+          ],
+        }),
+        checklistBlock("ytw-c3-p4-checklist", "2019 国考盲测前核对清单", [
+          "已在草稿纸标清奇数为历史（1,3,5,7）、偶数为地理（2,4,6）。",
+          "已算清赵义≥2、王冰＝1、陈佳≥2 的 3 组配额分配，并警惕“连续三题同人”违例。",
+        ]),
+        ctaNextLesson(
+          "ytw-c3-p4-cta",
+          "第 3 章收官：进入第 4 章分组型四大套路",
+          "队列国考全部通透！下一步进入「4.1 分组四类条件、至多至少与套路 1：标准分组」。",
+          [{ label: "进入 4.1 分组四大套路 →", targetPageId: "yituowu-c4-p1" }],
+        ),
         {
           id: "ytw-c3-p4-h2",
           type: "section-heading",
