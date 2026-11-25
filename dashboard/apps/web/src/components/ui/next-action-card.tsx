@@ -36,7 +36,7 @@ export function NextActionCard({
     <section
       data-learning-next-action
       className={cn(
-        "relative overflow-hidden rounded-card border border-line bg-surface p-6",
+        "group relative overflow-hidden rounded-card border border-line bg-surface p-6 shadow-card transition-[border-color,box-shadow] duration-[180ms] ease-[cubic-bezier(0.22,1,0.36,1)] hover:border-line-strong hover:shadow-card-hover",
         className,
       )}
     >
@@ -80,9 +80,13 @@ export function NextActionCard({
               prefetch={false}
               variant="mark"
               size="md"
+              className="group/cta"
             >
               {cta}
-              <ArrowRight className="size-4" aria-hidden />
+              <ArrowRight
+                className="size-4 transition-transform duration-[160ms] ease-[cubic-bezier(0.22,1,0.36,1)] group-hover/cta:translate-x-0.5 motion-reduce:transition-none"
+                aria-hidden
+              />
             </ButtonLink>
           ) : null}
           {secondary}

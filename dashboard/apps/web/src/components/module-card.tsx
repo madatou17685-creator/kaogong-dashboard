@@ -171,7 +171,7 @@ export function ModuleCard({
   );
 
   const shellClass =
-    "flex h-full flex-col rounded-card border border-line bg-surface p-6 transition-colors duration-150";
+    "flex h-full flex-col rounded-card border border-line bg-surface p-6 shadow-card transition-[border-color,box-shadow] duration-[180ms] ease-[cubic-bezier(0.22,1,0.36,1)]";
 
   return (
     <div className="group relative h-full">
@@ -182,7 +182,7 @@ export function ModuleCard({
           aria-label={`查看${data.module}的考点明细`}
           className={cn(
             shellClass,
-            "hover:border-accent/40 focus-visible:border-accent/50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent",
+            "hover:border-accent/40 hover:shadow-card-hover focus-visible:border-accent/50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent",
           )}
         >
           {content}
@@ -195,10 +195,10 @@ export function ModuleCard({
         <Link
           href={tutorialHref}
           prefetch={false}
-          className="tap-control absolute right-5 top-5 z-10 inline-flex h-7 items-center gap-1 rounded-control border border-line bg-surface px-2.5 text-2xs text-muted transition-colors hover:border-line-strong hover:bg-surface-2 hover:text-ink"
+          className="tap-control group/tut absolute right-5 top-5 z-10 inline-flex h-7 items-center gap-1 rounded-control border border-line bg-surface px-2.5 text-2xs text-muted shadow-control transition-[color,background-color,border-color] duration-[160ms] hover:border-line-strong hover:bg-surface-2 hover:text-ink"
         >
           去学
-          <ArrowRight className="size-3" aria-hidden />
+          <ArrowRight className="size-3 transition-transform duration-[160ms] group-hover/tut:translate-x-0.5 motion-reduce:transition-none" aria-hidden />
         </Link>
       ) : null}
     </div>

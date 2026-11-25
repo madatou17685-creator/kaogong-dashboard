@@ -28,11 +28,11 @@ export function EmptyState({
       )}
     >
       {icon ? (
-        <div className="mb-4 grid size-10 place-items-center rounded-control border border-line bg-surface-2/70 text-subtle">
+        <div className="mb-4 grid size-11 place-items-center rounded-card border border-line bg-surface-2/80 text-muted shadow-control">
           {icon}
         </div>
       ) : null}
-      <p className="text-sm font-medium text-ink">{title}</p>
+      <p className="font-display text-base font-medium text-ink">{title}</p>
       {description ? (
         <div className="mt-1.5 max-w-md text-sm leading-6 text-muted">
           {description}
@@ -58,7 +58,7 @@ export function Skeleton({
   lines = 1,
   variant = "block",
 }: SkeletonProps) {
-  const base = "animate-pulse motion-reduce:animate-none bg-surface-2";
+  const base = "skeleton-shimmer";
 
   if (variant === "text") {
     return (
@@ -67,9 +67,9 @@ export function Skeleton({
           <div
             key={index}
             className={cn(
-              "h-3 rounded-control",
+              "h-3 rounded-[5px]",
               base,
-              index === lines - 1 && lines > 1 ? "w-2/3" : "w-full",
+              index === lines - 1 && lines > 1 ? "w-3/5" : "w-full",
             )}
           />
         ))}
@@ -117,7 +117,7 @@ export function ErrorState({
   return (
     <div
       className={cn(
-        "rounded-card border border-negative/25 bg-surface p-6",
+        "rounded-card border border-negative/25 bg-surface p-6 shadow-card",
         className,
       )}
       role="alert"

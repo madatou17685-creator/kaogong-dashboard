@@ -16,46 +16,52 @@
 
   --canvas: #faf9f5;
   --surface: #ffffff;
-  --surface-2: #f0efea;
-  --surface-3: #e6e4dc;
-  --shell: #f4f3ee;
-  --shell-ink: #141413;
-  --shell-muted: #5e5d59;
-  --line: rgb(20 20 19 / 9%);
-  --line-strong: rgb(20 20 19 / 17%);
+  --surface-2: #f0efe9;
+  --surface-3: #e5e3da;
+  --shell: #f3f2ec;
+  --shell-ink: #1f1e1b;
+  --shell-muted: #595751;
+  --line: rgb(31 30 27 / 9%);
+  --line-strong: rgb(31 30 27 / 16%);
 
-  --ink: #141413;
-  --muted: #5e5d59;
-  --subtle: #5f5e58;
+  --ink: #1f1e1b;
+  --muted: #595751;
+  --subtle: #64615a;
 
   --accent: #b54825;
-  --accent-strong: #99391b;
+  --accent-strong: #97381a;
   --accent-soft: rgb(181 72 37 / 10%);
   --accent-ink: #ffffff;
 
   --mark: #2a5c73;
-  --mark-strong: #1f485b;
+  --mark-strong: #1e4658;
   --mark-soft: rgb(42 92 115 / 10%);
   --mark-ink: #ffffff;
 
-  --today-surface: #f4f3ee;
-  --today-ink: #141413;
-  --today-muted: #5e5d59;
+  --today-surface: #f5f3ec;
+  --today-ink: #1f1e1b;
+  --today-muted: #595751;
 
   --positive: #2d6a4f;
   --positive-soft: rgb(45 106 79 / 10%);
   --negative: #b54332;
   --negative-soft: rgb(181 67 50 / 9%);
   --warning: #9a6324;
-  --warning-soft: rgb(154 99 36 / 10%);
+  --warning-soft: rgb(154 99 36 / 11%);
 
   --focus: #b54825;
-  --chart-grid: rgb(20 20 19 / 7%);
+  --chart-grid: rgb(31 30 27 / 7%);
+
+  --shadow-card: 0 1px 2px rgb(31 30 27 / 3.5%), 0 1px 1px rgb(31 30 27 / 2%);
+  --shadow-card-hover: 0 3px 10px -2px rgb(31 30 27 / 6%), 0 1px 2px rgb(31 30 27 / 3%);
+  --shadow-control: 0 1px 1.5px rgb(31 30 27 / 3%);
+  --skeleton-base: #eceae2;
+  --skeleton-sheen: rgb(255 254 250 / 68%);
 
   /* 教程内容介质与语义 token（M35.3）
    * media-paper 是线稿/PDF/图片底，两主题同值；table-stripe 深色单独覆盖。 */
   --media-paper: #faf9f5;
-  --table-stripe: rgb(20 20 19 / 2.5%);
+  --table-stripe: rgb(31 30 27 / 2.5%);
   --annotation-ink: var(--accent);
   --formula-positive: var(--positive);
   --formula-base: var(--accent);
@@ -66,51 +72,57 @@
 .dark {
   color-scheme: dark;
 
-  --canvas: #1b1a18;
-  --surface: #23221f;
+  --canvas: #181715;
+  --surface: #22211e;
   --surface-2: #2b2a26;
-  --surface-3: #36342f;
-  --shell: #161513;
-  --shell-ink: #f2f0e8;
-  --shell-muted: #b5b2a8;
-  --line: rgb(242 240 232 / 10%);
-  --line-strong: rgb(242 240 232 / 18%);
+  --surface-3: #36342e;
+  --shell: #131210;
+  --shell-ink: #f0ede5;
+  --shell-muted: #b4b0a6;
+  --line: rgb(240 237 229 / 10%);
+  --line-strong: rgb(240 237 229 / 18%);
 
-  --ink: #f2f0e8;
-  --muted: #b5b2a8;
-  --subtle: #9d9a90;
+  --ink: #f0ede5;
+  --muted: #b4b0a6;
+  --subtle: #969288;
 
   --accent: #df8867;
-  --accent-strong: #ea9f82;
+  --accent-strong: #eb9e80;
   --accent-soft: rgb(223 136 103 / 13%);
   --accent-ink: #1a120e;
 
   --mark: #7cb2cc;
-  --mark-strong: #9bc7dc;
+  --mark-strong: #9ac6db;
   --mark-soft: rgb(124 178 204 / 14%);
   --mark-ink: #0f1920;
 
-  --today-surface: #262420;
-  --today-ink: #f2f0e8;
-  --today-muted: #b5b2a8;
+  --today-surface: #272521;
+  --today-ink: #f0ede5;
+  --today-muted: #b4b0a6;
 
   --positive: #74b996;
   --positive-soft: rgb(116 185 150 / 12%);
   --negative: #e08272;
   --negative-soft: rgb(224 130 114 / 12%);
   --warning: #dfad60;
-  --warning-soft: rgb(223 173 96 / 12%);
+  --warning-soft: rgb(223 173 96 / 13%);
 
   --focus: #df8867;
-  --chart-grid: rgb(242 240 232 / 7%);
+  --chart-grid: rgb(240 237 229 / 7%);
+
+  --shadow-card: inset 0 1px 0 rgb(255 253 245 / 3.5%), 0 1px 2px rgb(0 0 0 / 24%);
+  --shadow-card-hover: inset 0 1px 0 rgb(255 253 245 / 5%), 0 4px 12px -2px rgb(0 0 0 / 36%);
+  --shadow-control: inset 0 1px 0 rgb(255 253 245 / 3%), 0 1px 1.5px rgb(0 0 0 / 18%);
+  --skeleton-base: #2a2925;
+  --skeleton-sheen: rgb(240 237 229 / 7%);
 
   /* media-paper 两主题同值，不覆盖。 */
-  --table-stripe: rgb(242 240 232 / 3%);
+  --table-stripe: rgb(240 237 229 / 3%);
 }
 
 @theme {
   --font-sans:
-    -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB",
+    "SF Pro Text", -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB",
     "Noto Sans CJK SC", "Segoe UI", sans-serif;
   --font-display:
     "Iowan Old Style", Georgia, "Songti SC", "STSong", "Noto Serif CJK SC",
@@ -175,6 +187,10 @@
   --color-formula-base: var(--formula-base);
   --color-formula-delta: var(--formula-delta);
   --color-formula-negative: var(--formula-negative);
+
+  --shadow-card: var(--shadow-card);
+  --shadow-card-hover: var(--shadow-card-hover);
+  --shadow-control: var(--shadow-control);
 }
 
 @layer base {
@@ -194,6 +210,7 @@ body {
   color: var(--ink);
   font-family: var(--font-sans);
   font-feature-settings: "kern", "liga", "calt";
+  text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
@@ -326,6 +343,54 @@ input[type="range"]::-moz-range-thumb {
     background: var(--accent-soft);
     color: var(--accent-strong);
   }
+
+  /* 纸面卡片质感与微交互 */
+  .paper-card {
+    box-shadow: var(--shadow-card);
+  }
+
+  .paper-card-interactive {
+    box-shadow: var(--shadow-card);
+    transition:
+      border-color 180ms cubic-bezier(0.22, 1, 0.36, 1),
+      background-color 180ms cubic-bezier(0.22, 1, 0.36, 1),
+      box-shadow 180ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .paper-card-interactive:hover {
+    box-shadow: var(--shadow-card-hover);
+  }
+
+  /* 柔和单色暖石骨架扫光 */
+  .skeleton-shimmer {
+    position: relative;
+    overflow: hidden;
+    background-color: var(--skeleton-base);
+  }
+
+  .skeleton-shimmer::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    transform: translateX(-100%);
+    background: linear-gradient(
+      90deg,
+      transparent 0%,
+      var(--skeleton-sheen) 50%,
+      transparent 100%
+    );
+    animation: skeleton-sweep 1.8s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+    pointer-events: none;
+  }
+}
+
+@keyframes skeleton-sweep {
+  from {
+    transform: translateX(-100%);
+  }
+  to {
+    transform: translateX(100%);
+  }
 }
 
 /* 发丝分隔线 */
@@ -410,10 +475,15 @@ input[type="range"]::-moz-range-thumb {
   }
 }
 
-/* 只关掉空间滚动；颜色/背景/边框/opacity 的过渡保留。
+/* 只关掉空间滚动与骨架扫光；颜色/背景/边框/opacity 的过渡保留。
    位移/缩放动画在各自组件上用 motion-reduce:transition-none 逐条处理。 */
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
+  }
+
+  .skeleton-shimmer::after {
+    animation: none;
+    display: none;
   }
 }

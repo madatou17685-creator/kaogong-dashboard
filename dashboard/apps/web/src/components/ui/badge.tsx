@@ -12,7 +12,7 @@ export type BadgeTone =
 const TONE_CLASS: Record<BadgeTone, string> = {
   neutral: "border-line bg-surface-2/80 text-muted",
   accent: "border-accent/25 bg-accent-soft text-accent-strong dark:text-accent",
-  mark: "border-accent/25 bg-accent-soft text-accent-strong dark:text-accent",
+  mark: "border-mark/25 bg-mark-soft text-mark-strong dark:text-mark",
   positive: "border-positive/25 bg-positive-soft text-positive",
   negative: "border-negative/25 bg-negative-soft text-negative",
   warning: "border-warning/25 bg-warning-soft text-warning",
@@ -33,7 +33,7 @@ export function Badge({
     <span
       title={title}
       className={cn(
-        "inline-flex items-center gap-1 rounded-control border px-2 py-0.5 text-2xs font-normal leading-4",
+        "inline-flex items-center gap-1 rounded-control border px-2 py-0.5 text-2xs font-medium leading-4",
         TONE_CLASS[tone],
         className,
       )}

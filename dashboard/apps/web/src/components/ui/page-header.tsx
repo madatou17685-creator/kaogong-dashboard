@@ -31,11 +31,11 @@ export function PageHeader({
               {eyebrow}
             </nav>
           ) : null}
-          <h1 className="mt-1.5 font-display text-display font-normal text-ink">
+          <h1 className="mt-1.5 font-display text-display font-normal leading-[1.2] text-ink">
             {title}
           </h1>
           {description ? (
-            <p className="mt-2 text-sm leading-6 text-muted">{description}</p>
+            <p className="mt-2 text-sm leading-[1.65] text-muted">{description}</p>
           ) : null}
           {catalog ? (
             <div className="catalog-no mt-3 flex flex-wrap items-center gap-x-4 gap-y-1">

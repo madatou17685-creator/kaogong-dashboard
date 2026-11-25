@@ -15,7 +15,7 @@ export interface PanelProps {
 }
 
 const VARIANT_CLASS = {
-  panel: "rounded-card border border-line bg-surface",
+  panel: "rounded-card border border-line bg-surface shadow-card",
   well: "rounded-card border border-line bg-surface-2/60",
   plain: "",
 } as const;
@@ -49,12 +49,12 @@ export function Panel({
           <div className="min-w-0">
             {eyebrow ? <p className="eyebrow mb-1">{eyebrow}</p> : null}
             {title ? (
-              <h2 className="font-display text-[17px] font-medium tracking-tight text-ink">
+              <h2 className="font-display text-[17px] font-medium tracking-[-0.01em] text-ink">
                 {title}
               </h2>
             ) : null}
             {description ? (
-              <div className="mt-1 text-xs leading-5 text-muted">
+              <div className="mt-1 text-xs leading-[1.6] text-muted">
                 {description}
               </div>
             ) : null}

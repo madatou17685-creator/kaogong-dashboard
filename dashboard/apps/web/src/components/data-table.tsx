@@ -78,7 +78,7 @@ export function DataTable<T>({
           )}
         >
           {caption ? <caption className="sr-only">{caption}</caption> : null}
-          <thead className="bg-surface-2/60">
+          <thead className="bg-surface-2/65">
             <tr>
               {columns.map((column) => {
                 const active = sort?.key === column.key;
@@ -150,7 +150,7 @@ export function DataTable<T>({
                 <tr
                   key={rowKey(row)}
                   className={cn(
-                    "border-b border-line transition-colors last:border-0 hover:bg-surface-2/40",
+                    "border-b border-line transition-[background-color] duration-[140ms] last:border-0 hover:bg-surface-2/45",
                     rowClassName,
                   )}
                 >
@@ -182,7 +182,7 @@ export function DataTable<T>({
             {currentPage > 1 ? (
               <Link
                 href={hrefFor({ page: currentPage - 1 })}
-                className="tap-control inline-flex h-8 items-center rounded-control border border-line bg-surface px-3 text-xs text-muted transition-colors hover:border-line-strong hover:text-ink"
+                className="tap-control inline-flex h-8 items-center rounded-control border border-line bg-surface px-3 text-xs text-muted shadow-control transition-[color,border-color,background-color] duration-[150ms] hover:border-line-strong hover:bg-surface-2 hover:text-ink"
               >
                 上一页
               </Link>
@@ -197,7 +197,7 @@ export function DataTable<T>({
             {currentPage < totalPages ? (
               <Link
                 href={hrefFor({ page: currentPage + 1 })}
-                className="tap-control inline-flex h-8 items-center rounded-control border border-line bg-surface px-3 text-xs text-muted transition-colors hover:border-line-strong hover:text-ink"
+                className="tap-control inline-flex h-8 items-center rounded-control border border-line bg-surface px-3 text-xs text-muted shadow-control transition-[color,border-color,background-color] duration-[150ms] hover:border-line-strong hover:bg-surface-2 hover:text-ink"
               >
                 下一页
               </Link>

@@ -12,10 +12,10 @@ export type ButtonSize = "sm" | "md" | "lg" | "icon";
 
 const VARIANT_CLASS: Record<ButtonVariant, string> = {
   primary:
-    "border-ink bg-ink text-canvas hover:opacity-90",
-  mark: "border-accent bg-accent text-accent-ink hover:border-accent-strong hover:bg-accent-strong",
+    "border-ink bg-ink text-canvas shadow-control hover:bg-ink/90",
+  mark: "border-accent bg-accent text-accent-ink shadow-control hover:border-accent-strong hover:bg-accent-strong",
   secondary:
-    "border-line bg-surface text-ink hover:border-line-strong hover:bg-surface-2",
+    "border-line bg-surface text-ink shadow-control hover:border-line-strong hover:bg-surface-2",
   ghost:
     "border-transparent bg-transparent text-muted hover:bg-surface-2 hover:text-ink",
   danger:
@@ -39,7 +39,7 @@ export function buttonStyles({
   className?: string;
 } = {}): string {
   return cn(
-    "inline-flex shrink-0 items-center justify-center gap-1.5 rounded-control border font-medium transition-colors duration-150",
+    "inline-flex shrink-0 items-center justify-center gap-1.5 rounded-control border font-medium transition-[color,background-color,border-color,box-shadow,transform] duration-[160ms] ease-[cubic-bezier(0.22,1,0.36,1)] active:scale-[0.985] motion-reduce:transition-none motion-reduce:transform-none",
     "tap-control",
     "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent",
     "disabled:pointer-events-none disabled:opacity-50",

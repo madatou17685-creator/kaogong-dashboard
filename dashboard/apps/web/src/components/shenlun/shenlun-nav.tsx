@@ -24,9 +24,9 @@ export function ShenlunNav({ active }: { active: ShenlunNavKey }) {
   return (
     <nav
       aria-label="申论模块"
-      className="grid grid-cols-2 gap-px overflow-hidden rounded-card border border-line bg-line sm:grid-cols-5"
+      className="grid grid-cols-2 gap-px overflow-hidden rounded-card border border-line bg-line shadow-card sm:grid-cols-5"
     >
-      {NAV_ITEMS.map((item) => {
+      {NAV_ITEMS.map((item, idx) => {
         const current = item.key === active;
         return (
           <Link
@@ -36,13 +36,20 @@ export function ShenlunNav({ active }: { active: ShenlunNavKey }) {
             aria-current={current ? "page" : undefined}
             data-shenlun-nav={item.key}
             className={cn(
-              "tap-control flex min-h-11 items-center justify-center bg-surface px-3 text-xs transition-colors",
+              "tap-control relative flex min-h-11 items-center justify-center bg-surface px-3 text-xs transition-[background-color,color] duration-[160ms]",
+              idx === NAV_ITEMS.length - 1 && "col-span-2 sm:col-span-1",
               current
-                ? "bg-mark/10 font-medium text-mark"
-                : "text-muted hover:bg-surface-2 hover:text-ink",
+                ? "bg-mark-soft/75 font-medium text-mark-strong dark:text-mark"
+                : "text-muted hover:bg-surface-2/80 hover:text-ink",
             )}
           >
             {item.label}
+            {current ? (
+              <span
+                aria-hidden
+                className="absolute inset-x-4 bottom-0 h-[2px] rounded-full bg-mark"
+              />
+            ) : null}
           </Link>
         );
       })}

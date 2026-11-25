@@ -245,9 +245,9 @@ export function ShenlunHomeView({
               type="button"
               onClick={() => handleProvinceChange(opt.value)}
               className={cn(
-                "rounded-control px-2.5 py-1 font-medium transition-colors",
+                "rounded-[6px] px-2.5 py-1 font-medium transition-[color,background-color,border-color,box-shadow] duration-[150ms]",
                 province === opt.value
-                  ? "border border-line bg-surface text-ink"
+                  ? "border border-line bg-surface text-ink shadow-control"
                   : "border border-transparent text-muted hover:text-ink",
               )}
             >
@@ -358,7 +358,7 @@ export function ShenlunHomeView({
                     : `/shenlun/practice?view=questions&type=${encodeURIComponent(type)}`
                 }
                 prefetch={false}
-                className="group flex flex-col gap-2 bg-surface p-4 transition-colors hover:bg-surface-2/40"
+                className="group flex flex-col gap-2 bg-surface p-5 transition-[background-color,color] duration-[160ms] hover:bg-surface-2/50"
               >
                 <div className="flex items-baseline justify-between gap-2">
                   <span className="catalog-no">
@@ -369,10 +369,10 @@ export function ShenlunHomeView({
                   </span>
                 </div>
                 <div className="flex items-center justify-between gap-2">
-                  <h3 className="text-sm font-semibold text-ink">
+                  <h3 className="text-sm font-semibold text-ink transition-colors duration-[160ms] group-hover:text-accent">
                     {type === "综合写作" ? "大作文（综合写作）" : type}
                   </h3>
-                  <ArrowRight className="size-3.5 text-subtle transition-transform group-hover:translate-x-0.5" />
+                  <ArrowRight className="size-3.5 text-subtle transition-[transform,color] duration-[160ms] ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:translate-x-0.5 group-hover:text-accent motion-reduce:transition-none" />
                 </div>
                 <Progress value={pct} label={`${type} 完成进度`} />
                 <p className="text-2xs num text-muted">
@@ -407,7 +407,7 @@ export function ShenlunHomeView({
             {sessionError}
           </p>
         ) : null}
-        <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5">
+        <div className="grid gap-3.5 sm:grid-cols-2 lg:grid-cols-3 2xl:grid-cols-5">
           {completePapers.map((paper) => {
             const pQs = manifest.questions
               .filter((q) => q.paperId === paper.paperId)
@@ -425,7 +425,7 @@ export function ShenlunHomeView({
             return (
               <div
                 key={paper.paperId}
-                className="flex flex-col justify-between gap-3 rounded-card border border-line bg-surface-2/40 p-3.5"
+                className="paper-card-interactive flex flex-col justify-between gap-3 rounded-card border border-line bg-surface p-4 hover:border-line-strong"
               >
                 <div className="space-y-1">
                   <div className="flex items-center justify-between gap-1 text-2xs">
@@ -435,12 +435,12 @@ export function ShenlunHomeView({
                     </span>
                     <span
                       className={cn(
-                        "rounded-[2px] px-1.5 py-0.5 text-2xs",
+                        "rounded-[4px] border px-1.5 py-0.5 text-2xs font-medium",
                         isActive
-                          ? "bg-mark/15 text-mark"
+                          ? "border-mark/25 bg-mark-soft text-mark-strong dark:text-mark"
                           : isDone
-                            ? "bg-positive/15 text-positive"
-                            : "bg-surface text-subtle",
+                            ? "border-positive/25 bg-positive-soft text-positive"
+                            : "border-line bg-surface-2/80 text-subtle",
                       )}
                     >
                       {isActive ? "模考进行中" : isDone ? "已模考" : "未模考"}
@@ -455,7 +455,7 @@ export function ShenlunHomeView({
                   <Link
                     href={firstHref}
                     prefetch={false}
-                    className="inline-flex flex-1 items-center justify-center rounded-control border border-line bg-surface px-2 py-1.5 text-2xs font-medium text-ink transition-colors hover:border-line-strong hover:bg-surface-2"
+                    className="inline-flex flex-1 items-center justify-center rounded-control border border-line bg-surface px-2 py-1.5 text-2xs font-medium text-ink shadow-control transition-[color,background-color,border-color,transform] duration-[150ms] hover:border-line-strong hover:bg-surface-2 active:scale-[0.98] motion-reduce:transition-none motion-reduce:transform-none"
                   >
                     自由单题练
                   </Link>
@@ -469,7 +469,7 @@ export function ShenlunHomeView({
                         firstHref,
                       )
                     }
-                    className="inline-flex flex-1 items-center justify-center gap-1 rounded-control bg-accent px-2 py-1.5 text-2xs font-medium text-accent-ink transition-colors hover:bg-accent-strong disabled:opacity-50"
+                    className="inline-flex flex-1 items-center justify-center gap-1 rounded-control bg-accent px-2 py-1.5 text-2xs font-medium text-accent-ink shadow-control transition-[background-color,transform] duration-[150ms] hover:bg-accent-strong active:scale-[0.98] disabled:opacity-50 motion-reduce:transition-none motion-reduce:transform-none"
                   >
                     <Timer className="size-3" aria-hidden />
                     {isActive

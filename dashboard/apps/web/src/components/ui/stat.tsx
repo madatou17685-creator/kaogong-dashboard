@@ -24,7 +24,7 @@ export function StatRibbon({
     <section
       aria-label={label}
       className={cn(
-        "grid gap-px overflow-hidden rounded-card border border-line bg-line",
+        "grid gap-px overflow-hidden rounded-card border border-line bg-line shadow-card",
         columnClass,
         className,
       )}
@@ -78,9 +78,9 @@ export function Stat({
       <div>
         <p
           className={cn(
-            "flex items-baseline gap-1.5 font-medium tracking-tight num",
+            "flex items-baseline gap-1.5 font-semibold tracking-tight num",
             tone === "accent" ? "text-accent" : "text-ink",
-            "text-[1.75rem] leading-tight",
+            "text-[1.875rem] leading-none",
           )}
         >
           {value}

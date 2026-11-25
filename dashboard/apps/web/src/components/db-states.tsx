@@ -25,7 +25,7 @@ function CommandList({ commands }: { commands: readonly string[] }) {
       {commands.map((command, index) => (
         <li
           key={command}
-          className="flex items-baseline gap-2 border-b border-line px-3.5 py-2 font-mono text-xs leading-5 text-muted last:border-b-0"
+          className="flex items-baseline gap-2.5 border-b border-line px-3.5 py-2.5 font-mono text-xs leading-5 text-muted transition-colors duration-[140ms] last:border-b-0 hover:bg-surface/60"
         >
           <span className="w-4 shrink-0 text-subtle">{index + 1}.</span>
           <code className="break-all">{command}</code>
@@ -58,7 +58,7 @@ export function DbErrorState({ detail }: { detail?: string }) {
 
 export function BlueprintMissingState() {
   return (
-    <section className="rounded-card border border-line bg-surface px-5 py-10">
+    <section className="rounded-card border border-line bg-surface px-5 py-10 shadow-card">
       <EmptyState
         icon={<Database className="size-5" aria-hidden />}
         title="蓝图未初始化"
@@ -75,7 +75,7 @@ export function BlueprintMissingState() {
 
 export function NoDataGuide({ scope }: { scope: string }) {
   return (
-    <section className="rounded-card border border-line bg-surface px-5 py-10">
+    <section className="rounded-card border border-line bg-surface px-5 py-10 shadow-card">
       <EmptyState
         icon={<Database className="size-5" aria-hidden />}
         title="还没有学习数据"

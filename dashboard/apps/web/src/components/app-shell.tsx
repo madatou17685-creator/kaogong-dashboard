@@ -147,7 +147,7 @@ function SidebarFooter({
           aria-controls="desktop-sidebar"
           aria-keyshortcuts="["
           title={`${label}（[）`}
-          className="tap-control inline-flex size-9 shrink-0 items-center justify-center rounded-control text-shell-muted transition-colors hover:bg-ink/[0.05] hover:text-shell-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+          className="tap-control inline-flex size-9 shrink-0 items-center justify-center rounded-control border border-transparent text-shell-muted transition-[color,background-color,border-color,transform] duration-[160ms] ease-[cubic-bezier(0.22,1,0.36,1)] hover:border-line hover:bg-surface hover:text-shell-ink active:scale-[0.97] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent motion-reduce:transition-none motion-reduce:transform-none"
         >
           {collapsed ? (
             <PanelLeftOpen className="size-4" aria-hidden />
@@ -190,7 +190,7 @@ function NavItems({
               <div className="mx-2 mb-2 h-px bg-line" aria-hidden />
             ) : null
           ) : (
-            <p className="px-3 pb-1.5 text-2xs font-medium tracking-wide text-subtle">
+            <p className="px-3 pb-1.5 text-2xs font-medium tracking-[0.06em] text-subtle">
               {group.label}
             </p>
           )}
@@ -209,24 +209,26 @@ function NavItems({
                   aria-current={active ? "page" : undefined}
                   title={collapsed ? item.label : undefined}
                   className={cn(
-                    "tap-control relative flex min-h-9 items-center rounded-control text-[13.5px] transition-colors duration-150",
+                    "tap-control group relative flex min-h-9 items-center rounded-control border text-[13.5px] transition-[color,background-color,border-color,box-shadow] duration-[160ms] ease-[cubic-bezier(0.22,1,0.36,1)]",
                     "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent",
                     collapsed ? "justify-center px-0" : "gap-3 px-3",
                     active
-                      ? "bg-ink/[0.06] font-medium text-shell-ink"
-                      : "text-shell-muted hover:bg-ink/[0.04] hover:text-shell-ink",
+                      ? "border-line/80 bg-surface font-medium text-shell-ink shadow-control"
+                      : "border-transparent text-shell-muted hover:bg-ink/[0.04] hover:text-shell-ink",
                   )}
                 >
                   {active ? (
                     <span
-                      className="absolute left-0 top-1/2 h-4 w-[2px] -translate-y-1/2 rounded-full bg-accent"
+                      className="absolute left-0 top-1/2 h-4 w-[2.5px] -translate-y-1/2 rounded-full bg-accent"
                       aria-hidden
                     />
                   ) : null}
                   <Icon
                     className={cn(
-                      "size-4 shrink-0",
-                      active ? "text-accent" : "text-shell-muted",
+                      "size-4 shrink-0 transition-colors duration-[160ms]",
+                      active
+                        ? "text-accent"
+                        : "text-shell-muted group-hover:text-shell-ink",
                     )}
                     aria-hidden
                   />
@@ -416,7 +418,7 @@ export function AppShell({
       <div className="flex min-w-0 flex-1 flex-col">
         <header
           data-shell-chrome
-          className="sticky top-0 z-30 flex h-14 items-center gap-3 border-b border-line bg-canvas px-4 lg:px-10"
+          className="sticky top-0 z-30 flex h-14 items-center gap-2.5 border-b border-line bg-canvas px-4 lg:px-10"
         >
           <button
             ref={menuRef}
@@ -425,7 +427,7 @@ export function AppShell({
             aria-label="打开导航"
             aria-expanded={open}
             aria-controls="mobile-nav"
-            className="inline-flex size-10 shrink-0 items-center justify-center rounded-control border border-line bg-surface text-muted transition-colors hover:border-line-strong hover:text-ink lg:hidden"
+            className="tap-control inline-flex size-9 shrink-0 items-center justify-center rounded-control border border-line bg-surface text-muted shadow-control transition-[color,background-color,border-color,transform] duration-[160ms] ease-[cubic-bezier(0.22,1,0.36,1)] hover:border-line-strong hover:bg-surface-2 hover:text-ink active:scale-[0.97] motion-reduce:transition-none motion-reduce:transform-none lg:hidden"
           >
             <Menu className="size-4" aria-hidden />
           </button>
@@ -479,7 +481,7 @@ export function AppShell({
                 type="button"
                 onClick={() => setOpen(false)}
                 aria-label="关闭导航"
-                className="inline-flex size-10 items-center justify-center rounded-control text-shell-muted transition-colors hover:bg-ink/[0.05] hover:text-shell-ink"
+                className="tap-control inline-flex size-9 items-center justify-center rounded-control border border-transparent text-shell-muted transition-[color,background-color,border-color,transform] duration-[160ms] ease-[cubic-bezier(0.22,1,0.36,1)] hover:border-line hover:bg-surface hover:text-shell-ink active:scale-[0.97] motion-reduce:transition-none motion-reduce:transform-none"
               >
                 <X className="size-4" aria-hidden />
               </button>

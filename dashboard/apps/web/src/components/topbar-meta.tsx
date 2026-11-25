@@ -19,11 +19,11 @@ function lastRunNote(run: SyncRunSummary | null): string {
 export function TopbarMetaSkeleton() {
   return (
     <span
-      className="inline-flex items-center gap-2 rounded-full border border-line bg-surface px-2.5 py-1"
+      className="inline-flex h-7 items-center gap-2 rounded-full border border-line bg-surface px-3 shadow-control"
       aria-hidden
     >
-      <span className="h-2.5 w-24 animate-pulse rounded bg-line sm:w-32" />
-      <span className="size-1.5 rounded-full bg-line" />
+      <span className="size-1.5 rounded-full bg-surface-3" />
+      <span className="skeleton-shimmer h-2.5 w-24 rounded-full sm:w-32" />
     </span>
   );
 }
@@ -31,11 +31,14 @@ export function TopbarMetaSkeleton() {
 export function TopbarMetaError() {
   return (
     <span
-      className="inline-flex min-w-0 items-center gap-2 rounded-full border border-negative/30 bg-negative-soft px-2.5 py-1 text-2xs text-negative"
+      className="inline-flex h-7 min-w-0 items-center gap-2 rounded-full border border-negative/25 bg-negative-soft/80 px-3 text-2xs leading-none text-negative"
       title="数据库不可用"
     >
-      <span className="size-1.5 shrink-0 rounded-full bg-negative" aria-hidden />
-      <span className="truncate">数据库不可用</span>
+      <span
+        className="size-1.5 shrink-0 rounded-full bg-negative ring-2 ring-negative/20"
+        aria-hidden
+      />
+      <span className="truncate font-medium">数据库不可用</span>
     </span>
   );
 }
@@ -58,22 +61,34 @@ export async function TopbarMeta() {
         : "";
 
     if (meta.dataAsOf === null) {
+      const pillTone =
+        tone.level === "stale"
+          ? "border-negative/25 bg-negative-soft/75 text-negative"
+          : "border-warning/30 bg-warning-soft/80 text-ink";
+
       return (
         <span
-          className="inline-flex min-w-0 items-center gap-2 rounded-full border border-line bg-surface px-2.5 py-1 text-2xs text-muted"
+          className={cn(
+            "inline-flex h-7 max-w-full min-w-0 items-center gap-2 rounded-full border px-3 text-2xs leading-none shadow-control transition-[border-color,background-color] duration-[160ms] hover:border-line-strong",
+            pillTone,
+          )}
           title={`数据截至 —，${tone.statusLong}；${runNote}${errorNote}`}
           aria-label={`数据截至 —，${tone.statusLong}；${runNote}`}
         >
           <span
-            className={cn("size-1.5 shrink-0 rounded-full", tone.dotClass)}
+            className={cn(
+              "size-1.5 shrink-0 rounded-full ring-2",
+              tone.dotClass,
+              tone.level === "stale" ? "ring-negative/20" : "ring-warning/20",
+            )}
             title={tone.statusLong}
             aria-hidden
           />
-          <span className="truncate">
+          <span className="truncate text-muted">
             <span className="hidden sm:inline">数据截至 </span>
-            <span>—</span>
+            <span className="num text-ink">—</span>
             {tone.statusText ? (
-              <span className={cn("ml-1", tone.toneClass)}>
+              <span className={cn("ml-1.5 font-medium", tone.toneClass)}>
                 · {tone.statusText}
               </span>
             ) : null}
@@ -96,29 +111,54 @@ export async function TopbarMeta() {
         ? "；错题本：尚未同步"
         : `；错题本：${formatDateTime(meta.wrongSyncAt)}`;
 
+    const isWarningState =
+      tone.level === "warning" ||
+      tone.level === "unknown" ||
+      (tone.level === "fresh" && snapshotStale);
+
+    const pillClass =
+      tone.level === "stale"
+        ? "border-negative/25 bg-negative-soft/75 text-negative"
+        : isWarningState
+          ? "border-warning/30 bg-warning-soft/80 text-ink"
+          : "border-line bg-surface text-muted shadow-control";
+
+    const dotRingClass =
+      tone.level === "stale"
+        ? "ring-negative/20"
+        : isWarningState
+          ? "ring-warning/25"
+          : "ring-positive/20";
+
     return (
       <span
-        className="inline-flex min-w-0 items-center gap-2 rounded-full border border-line bg-surface px-2.5 py-1 text-2xs text-muted"
+        className={cn(
+          "inline-flex h-7 max-w-full min-w-0 items-center gap-2 rounded-full border px-3 text-2xs leading-none transition-[border-color,background-color] duration-[160ms] hover:border-line-strong",
+          pillClass,
+        )}
         title={`${label}，${tone.statusLong}；${runNote}${snapshotNote}${wrongNote}${errorNote}；口径：最后一次成功的数据写入，不含汇总重算`}
         aria-label={`${label}，${tone.statusLong}；${runNote}`}
       >
         <span
           className={cn(
-            "size-1.5 shrink-0 rounded-full",
+            "size-1.5 shrink-0 rounded-full ring-2",
             tone.level === "fresh" && snapshotStale ? "bg-warning" : tone.dotClass,
+            dotRingClass,
           )}
           title={tone.statusLong}
           aria-hidden
         />
-        <span className="truncate">
+        <span className="truncate text-muted">
           <span className="hidden sm:inline">数据截至 </span>
-          <span className="num">{stamp}</span>
+          <span className="num text-ink">{stamp}</span>
           {tone.statusText ? (
-            <span className={cn("ml-1", tone.toneClass)}>
+            <span className={cn("ml-1.5 font-medium", tone.toneClass)}>
               · {tone.statusText}
             </span>
           ) : snapshotStale ? (
-            <span className="ml-1 text-warning">· 快照待更新</span>
+            <span className="ml-1.5 font-medium text-warning">
+              · 快照待更新
+            </span>
           ) : null}
         </span>
       </span>

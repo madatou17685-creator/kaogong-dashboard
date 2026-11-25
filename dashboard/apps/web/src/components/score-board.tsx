@@ -71,7 +71,7 @@ export function ScoreBoard({
           data-score-card="report"
           aria-label="报告口径分数"
           className={cn(
-            "flex h-full flex-col rounded-card border border-line bg-surface p-6",
+            "flex h-full flex-col rounded-card border border-line bg-surface p-6 shadow-card",
             scoreColumn,
           )}
         >
@@ -111,7 +111,7 @@ export function ScoreBoard({
           data-score-card="projection"
           aria-label="折算口径分数"
           className={cn(
-            "flex h-full flex-col rounded-card border border-line bg-surface p-6",
+            "flex h-full flex-col rounded-card border border-line bg-surface p-6 shadow-card",
             scoreColumn,
           )}
         >
@@ -129,9 +129,9 @@ export function ScoreBoard({
                     onClick={() => setScoringMode("equal")}
                     aria-pressed={scoringMode === "equal"}
                     className={cn(
-                      "rounded-[4px] px-1.5 py-0.5 transition-colors",
+                      "rounded-[5px] px-2 py-0.5 transition-[color,background-color,box-shadow] duration-[150ms]",
                       scoringMode === "equal"
-                        ? "bg-surface font-medium text-ink"
+                        ? "bg-surface font-medium text-ink shadow-control"
                         : "text-muted hover:text-ink",
                     )}
                   >
@@ -142,9 +142,9 @@ export function ScoreBoard({
                     onClick={() => setScoringMode("weighted")}
                     aria-pressed={scoringMode === "weighted"}
                     className={cn(
-                      "rounded-[4px] px-1.5 py-0.5 transition-colors",
+                      "rounded-[5px] px-2 py-0.5 transition-[color,background-color,box-shadow] duration-[150ms]",
                       scoringMode === "weighted"
-                        ? "bg-surface font-medium text-ink"
+                        ? "bg-surface font-medium text-ink shadow-control"
                         : "text-muted hover:text-ink",
                     )}
                   >
@@ -196,7 +196,7 @@ export function ScoreBoard({
               </span>
               <ChevronDown
                 className={cn(
-                  "size-3.5 shrink-0 transition-transform motion-reduce:transition-none",
+                  "size-3.5 shrink-0 transition-transform duration-[180ms] ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none",
                   compositionOpen && "rotate-180",
                 )}
                 aria-hidden
