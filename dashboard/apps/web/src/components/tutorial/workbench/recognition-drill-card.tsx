@@ -123,7 +123,9 @@ export function RecognitionDrillCard({
           <span className="rounded-[2px] border border-accent/30 bg-accent-soft px-2 py-0.5 text-2xs font-medium text-accent">
             {courseTitle} · 题型秒判（隐去原选项）
           </span>
-          <span className="text-2xs text-subtle">{question.sourceLabel}</span>
+          {answered ? (
+            <span className="text-2xs text-subtle">{question.sourceLabel}</span>
+          ) : null}
         </div>
 
         <div className="flex items-center gap-2">
@@ -181,6 +183,28 @@ export function RecognitionDrillCard({
 
       {/* 只展示题干、表格与图表（刻意隐藏题干方法标题与 4 个作答选项） */}
       <div className="space-y-3">
+        {question.materialGroup ? (
+          <div className="space-y-2 rounded-control border border-line bg-surface-2/50 p-3.5">
+            <p className="text-2xs font-medium text-subtle">
+              共用材料（第 {question.materialGroup.questionIndex}/
+              {question.materialGroup.totalInGroup} 问）
+            </p>
+            {typeof question.materialGroup.stem === "string" ? (
+              <div className="whitespace-pre-wrap text-[14.5px] leading-[1.85] text-ink">
+                {question.materialGroup.stem}
+              </div>
+            ) : (
+              <RichParagraph
+                tokens={question.materialGroup.stem}
+                courseKey={question.courseKey}
+              />
+            )}
+            {question.materialGroup.stemTable ? (
+              <DataTable table={question.materialGroup.stemTable} />
+            ) : null}
+          </div>
+        ) : null}
+
         {question.stemMedia && question.stemMediaLayout === "above" ? (
           <Figure
             media={question.stemMedia}

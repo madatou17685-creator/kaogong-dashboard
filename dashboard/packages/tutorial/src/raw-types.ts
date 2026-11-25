@@ -387,6 +387,32 @@ export interface RawQuestionHintTerms {
   [key: string]: unknown;
 }
 
+export interface RawMaterialGroup {
+  id: string;
+  title: string;
+  stem: string | RawRichParagraph;
+  stemTable?: RawTableData;
+  questionIndex: number;
+  totalInGroup: number;
+  targetSeconds?: number;
+  layoutHint?: "queue" | "group" | "hybrid";
+  slots?: number;
+  groupNames?: string[];
+}
+
+export interface RawSudokuSpec {
+  size: 4 | 5 | 6;
+  symbols: string[];
+  /** size x size 字符串矩阵（"" 为空格，"①"~"⑤" 为目标格） */
+  cells: string[][];
+  rowHeaders?: string[];
+  colHeaders?: string[];
+  diagonals?: boolean;
+  /** size x size 整数宫编号矩阵（相邻编号不同则渲染粗线宫界） */
+  regions?: number[][];
+  variantLabel?: string;
+}
+
 export interface RawExampleRevealBlock extends RawBlockBase {
   type: "example-reveal";
   source?: string;
@@ -404,6 +430,12 @@ export interface RawExampleRevealBlock extends RawBlockBase {
   reviewNote?: string;
   /** 同一材料图被多道非重复题复用；TUT-21 白名单，需逐条写理由 */
   sharedMedia?: boolean;
+  /** 共享材料题组（如一拖五） */
+  materialGroup?: RawMaterialGroup;
+  /** 结构化数独/拉丁方阵数据 */
+  sudokuSpec?: RawSudokuSpec;
+  /** 题级识别模型键（覆盖课节级映射） */
+  recognitionCategoryKey?: string;
   stem: string | RawRichParagraph;
   stemTable?: RawTableData;
   stemMedia?: RawMedia;

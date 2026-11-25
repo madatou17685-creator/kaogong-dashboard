@@ -220,3 +220,68 @@ test("loadTuxingOptionNotes: 包含 161 题且已修复 q10/q12 极性与占位�
   assert.equal(notes["tuxing-c3-p2-q12"]?.A?.tone, "positive");
   assert.equal(notes["tuxing-c3-p2-q12"]?.D?.tone, "negative");
 });
+
+test("compileCourseIR: materialGroup 原子成组不被 6 题拆分撕裂", () => {
+  const blocks: RawExampleRevealBlock[] = [];
+  for (let setIdx = 1; setIdx <= 3; setIdx += 1) {
+    const mgId = `set-${setIdx}`;
+    for (let qIdx = 1; qIdx <= 5; qIdx += 1) {
+      blocks.push({
+        id: `m-${setIdx}-${qIdx}`,
+        type: "example-reveal",
+        source: `练习 ${setIdx}`,
+        stem: `第 ${setIdx} 套第 ${qIdx} 问`,
+        materialGroup: {
+          id: mgId,
+          title: `套题 ${setIdx}`,
+          stem: `共用材料 ${setIdx}`,
+          questionIndex: qIdx,
+          totalInGroup: 5,
+          targetSeconds: 420,
+        },
+        options: [
+          { key: "A", text: "1" },
+          { key: "B", text: "2" },
+          { key: "C", text: "3" },
+          { key: "D", text: "4" },
+        ],
+        answer: "A",
+        analysis: [[{ text: "解析" }]],
+      });
+    }
+  }
+
+  const { lessons } = compileCourseIR({
+    courseKey: "yituowu",
+    title: "一拖五",
+    subtitle: null,
+    moduleName: "判断推理",
+    basePath: "/tutorials/yituowu",
+    sourceLabel: "测试",
+    capabilities: {
+      hasPdfSources: false,
+      hasVisualOptions: false,
+      supportsCalcEstimate: false,
+      hasFiveOptionExt: false,
+      externalDrillHref: null,
+      externalDrillLabel: null,
+    },
+    pages: [
+      {
+        page: { id: "ytw-test", nodeId: "n1", title: "套题测试", blocks },
+        order: 1,
+        chapterTitle: "第 8 章",
+        groupTitle: null,
+        keypoints: ["判断推理 > 逻辑判断 > 组合排列-材料"],
+      },
+    ],
+  });
+
+  const groups = lessons[0]!.practiceGroups;
+  assert.equal(groups.length, 3);
+  for (let i = 0; i < 3; i += 1) {
+    assert.equal(groups[i]!.questionIds.length, 5);
+    assert.equal(groups[i]!.materialGroupId, `set-${i + 1}`);
+    assert.equal(groups[i]!.targetSeconds, 420);
+  }
+});

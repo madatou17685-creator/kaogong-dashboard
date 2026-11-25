@@ -308,6 +308,100 @@ function buildPracticeGroups(
   if (questions.length === 0) {
     return { groups: [], splitCount: 0 };
   }
+
+  const hasMaterialGroups = questions.some((q) => Boolean(q.materialGroup));
+  if (hasMaterialGroups) {
+    interface AtomicUnit {
+      materialGroup: PracticeQuestionIR["materialGroup"] | null;
+      questions: PracticeQuestionIR[];
+    }
+    const units: AtomicUnit[] = [];
+    for (const q of questions) {
+      const mg = q.materialGroup ?? null;
+      const prev = units[units.length - 1];
+      if (mg && prev?.materialGroup && prev.materialGroup.id === mg.id) {
+        prev.questions.push(q);
+      } else {
+        units.push({ materialGroup: mg, questions: [q] });
+      }
+    }
+
+    // 全节均为材料题组时，严格按套题切分（1 套 1 组），绝不跨套撕裂
+    if (units.every((u) => u.materialGroup !== null)) {
+      const groups: PracticeGroupIR[] = units.map((unit, idx) => {
+        const mg = unit.materialGroup!;
+        return {
+          id: idx === 0 ? "core" : `set-${idx + 1}`,
+          title:
+            units.length === 1
+              ? `${mg.title}（${unit.questions.length} 问）`
+              : `${mg.title}（${unit.questions.length} 问）`,
+          kind: idx === 0 ? "core" : "extended",
+          questionIds: unit.questions.map((q) => q.id),
+          materialGroupId: mg.id,
+          ...(mg.targetSeconds !== undefined
+            ? { targetSeconds: mg.targetSeconds }
+            : {}),
+        };
+      });
+      return { groups, splitCount: groups.length > 1 ? groups.length : 0 };
+    }
+
+    // 单题与材料题混排：若总数 <=8 直接成 1 组，否则按原子单元装箱（<=8 题/组，绝不撕裂同材料题组）
+    if (questions.length <= 8) {
+      return {
+        groups: [
+          {
+            id: "core",
+            title: `本节盲测精练（${questions.length} 题）`,
+            kind: "core",
+            questionIds: questions.map((q) => q.id),
+          },
+        ],
+        splitCount: 0,
+      };
+    }
+
+    const packed: AtomicUnit[][] = [];
+    let current: AtomicUnit[] = [];
+    let currentSize = 0;
+    for (const unit of units) {
+      if (current.length > 0 && currentSize + unit.questions.length > 8) {
+        packed.push(current);
+        current = [];
+        currentSize = 0;
+      }
+      current.push(unit);
+      currentSize += unit.questions.length;
+    }
+    if (current.length > 0) packed.push(current);
+
+    const groups: PracticeGroupIR[] = packed.map((chunkUnits, idx) => {
+      const flat = chunkUnits.flatMap((u) => u.questions);
+      const singleMg =
+        chunkUnits.length === 1 ? chunkUnits[0]!.materialGroup : null;
+      return {
+        id: idx === 0 ? "core" : `ext-${idx + 1}`,
+        title: singleMg
+          ? `${singleMg.title}（${flat.length} 问）`
+          : idx === 0
+            ? `核心精练 · 第 1 组（${flat.length} 题）`
+            : `进阶题组 ${idx + 1}（${flat.length} 题）`,
+        kind: idx === 0 ? "core" : "extended",
+        questionIds: flat.map((q) => q.id),
+        ...(singleMg
+          ? {
+              materialGroupId: singleMg.id,
+              ...(singleMg.targetSeconds !== undefined
+                ? { targetSeconds: singleMg.targetSeconds }
+                : {}),
+            }
+          : {}),
+      };
+    });
+    return { groups, splitCount: groups.length > 1 ? groups.length : 0 };
+  }
+
   // 每组严格控制在 <=8 题；超过 8 题按 6 题/组拆分（尾巴 <=2 合并进上一组）
   if (questions.length <= 8) {
     return {
@@ -763,6 +857,13 @@ export function compileLessonIR(
         ...(block.variantOf ? { variantOf: block.variantOf } : {}),
         ...(block.sharedMedia !== undefined
           ? { sharedMedia: block.sharedMedia }
+          : {}),
+        ...(block.materialGroup
+          ? { materialGroup: sanitizeTeachNode(block.materialGroup) }
+          : {}),
+        ...(block.sudokuSpec ? { sudokuSpec: block.sudokuSpec } : {}),
+        ...(block.recognitionCategoryKey
+          ? { recognitionCategoryKey: block.recognitionCategoryKey }
           : {}),
       });
       continue;

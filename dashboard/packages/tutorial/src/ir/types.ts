@@ -11,6 +11,7 @@ import type {
   RawFormulaItem,
   RawKeyPointItem,
   RawKeyPointSection,
+  RawMaterialGroup,
   RawMaterialHighlightBlock,
   RawMedia,
   RawMindMapFlowStep,
@@ -18,6 +19,7 @@ import type {
   RawQuestionHintTerms,
   RawRichParagraph,
   RawRichParagraphs,
+  RawSudokuSpec,
   RawTableData,
 } from "../raw-types.ts";
 
@@ -194,6 +196,9 @@ export interface PracticeQuestionIR {
   reviewOf?: string;
   variantOf?: string;
   sharedMedia?: boolean;
+  materialGroup?: RawMaterialGroup;
+  sudokuSpec?: RawSudokuSpec;
+  recognitionCategoryKey?: string;
 }
 
 export interface PracticeGroupIR {
@@ -201,6 +206,8 @@ export interface PracticeGroupIR {
   title: string;
   kind: "core" | "extended";
   questionIds: string[];
+  materialGroupId?: string;
+  targetSeconds?: number;
 }
 
 export interface SourcePageRefIR {

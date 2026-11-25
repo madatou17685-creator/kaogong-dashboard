@@ -152,14 +152,14 @@ export const COURSE_RECOGNITION_CATEGORIES: Record<
     { key: "dy-multi-hard", label: "多定义硬特征排他", hint: "多例证匹配先挑主体最窄、条件最硬的定义破局" },
   ],
   yituowu: [
-    { key: "ytw-intro", label: "导学与前置形式逻辑", hint: "区分一定真（顺推）、一定假（代入找矛盾）、可能真（填满不冲突）与一步推理" },
-    { key: "ytw-queue-method", label: "队列型五大条件与大跨度", hint: "确定/顺序/绑定/隔离/推理五条件，空间和超长则两跨度必相交" },
-    { key: "ytw-queue-exam", label: "队列型国考真题", hint: "首问直接代入排除送分，无附加条件结论向下传递" },
-    { key: "ytw-group-method", label: "分组型四大套路", hint: "标准分组、两次分组找交集、先定组空间规模、分类分组传递链" },
-    { key: "ytw-group-exam", label: "分组型国考真题", hint: "盯死人数分布（1+1+3 / 1+2+2），利用最小组与逆否入口切入" },
-    { key: "ytw-hybrid", label: "队列+分组混合型", hint: "先贴 3~4 组时间队列，再卡组内席位上限与局部先后顺序" },
-    { key: "ytw-sudoku", label: "数独与异形拐角宫", hint: "行列交叉缺一锁定、同行剩 2/3 排斥，异形数独先攻拐角格" },
-    { key: "ytw-drills", label: "17 套题本实战演练", hint: "队列 10 套、分组 3 套、混合 4 套，强化极限时间下模型迁移" },
+    { key: "ytw-logic-base", label: "前置形式逻辑（一一对应/两难）", hint: "区分一定真（顺推）、一定假（代入找矛盾）、可能真（填满不冲突）与逆否/两难推理" },
+    { key: "ytw-queue-basic", label: "队列·确定/顺序/常规绑定", hint: "先填确定位→顺序压缩首尾→[绑定块]试放→隔离与条件触发" },
+    { key: "ytw-queue-span", label: "队列·大跨度相交/满额隔离/环形", hint: "两跨度占格和超队列长必相交；互斥满额各占 1 格且余者隔离；圆桌定左右" },
+    { key: "ytw-group-std", label: "分组·标准与两次分组找交集", hint: "2 组互斥各减 1 席、仅剩 2 空各占 1 边，或多维度分组卡唯一交集" },
+    { key: "ytw-group-size", label: "分组·不定量先定组空间规模", hint: "先枚举人数分布（如 1+2+4 / 1+3+3 / 2+2+3），再用后件占席爆仓逆否反推" },
+    { key: "ytw-group-class", label: "分组·分类/双层与伴随传递", hint: "同类别不共组、绑定块整移、A≠B 且 B=C 传递及双向伴随制约" },
+    { key: "ytw-hybrid", label: "队列+分组混合型", hint: "先贴 3~4 组时间队列上下界，再用组内席位上限与局部先后一锤定音" },
+    { key: "ytw-sudoku", label: "数独与异形宫格方阵", hint: "行列交叉缺一锁定、同行剩 2/3 排斥，对角线与异形拐角格优先破局" },
   ],
 };
 
@@ -303,15 +303,50 @@ export function resolveRecognitionCategory(input: {
     }
 
     case "yituowu": {
-      if (lessonId.startsWith("yituowu-c1")) return findCategory(courseKey, "ytw-intro");
-      if (lessonId.startsWith("yituowu-c2")) return findCategory(courseKey, "ytw-queue-method");
-      if (lessonId.startsWith("yituowu-c3")) return findCategory(courseKey, "ytw-queue-exam");
-      if (lessonId.startsWith("yituowu-c4")) return findCategory(courseKey, "ytw-group-method");
-      if (lessonId.startsWith("yituowu-c5")) return findCategory(courseKey, "ytw-group-exam");
-      if (lessonId.startsWith("yituowu-c6")) return findCategory(courseKey, "ytw-hybrid");
-      if (lessonId.startsWith("yituowu-c7")) return findCategory(courseKey, "ytw-sudoku");
-      if (lessonId.startsWith("yituowu-c8")) return findCategory(courseKey, "ytw-drills");
-      return findCategory(courseKey, "ytw-intro");
+      if (lessonId.startsWith("yituowu-c1")) return findCategory(courseKey, "ytw-logic-base");
+      if (
+        lessonId === "yituowu-c2-p1" ||
+        lessonId === "yituowu-c2-p2" ||
+        lessonId === "yituowu-c3-p1" ||
+        lessonId === "yituowu-c3-p2" ||
+        lessonId === "yituowu-c8-p1" ||
+        lessonId === "yituowu-c8-p2"
+      ) {
+        return findCategory(courseKey, "ytw-queue-basic");
+      }
+      if (
+        lessonId === "yituowu-c2-p3" ||
+        lessonId === "yituowu-c2-p4" ||
+        lessonId === "yituowu-c3-p3" ||
+        lessonId === "yituowu-c3-p4" ||
+        lessonId === "yituowu-c8-p3"
+      ) {
+        return findCategory(courseKey, "ytw-queue-span");
+      }
+      if (
+        lessonId === "yituowu-c4-p1" ||
+        lessonId === "yituowu-c4-p2" ||
+        lessonId === "yituowu-c5-p1"
+      ) {
+        return findCategory(courseKey, "ytw-group-std");
+      }
+      if (
+        lessonId === "yituowu-c4-p3" ||
+        lessonId === "yituowu-c5-p2" ||
+        lessonId === "yituowu-c5-p3"
+      ) {
+        return findCategory(courseKey, "ytw-group-size");
+      }
+      if (lessonId === "yituowu-c4-p4" || lessonId === "yituowu-c8-p4") {
+        return findCategory(courseKey, "ytw-group-class");
+      }
+      if (lessonId.startsWith("yituowu-c6") || lessonId === "yituowu-c8-p5") {
+        return findCategory(courseKey, "ytw-hybrid");
+      }
+      if (lessonId.startsWith("yituowu-c7")) {
+        return findCategory(courseKey, "ytw-sudoku");
+      }
+      return findCategory(courseKey, "ytw-logic-base");
     }
 
     default:
@@ -341,15 +376,19 @@ export function buildRecognitionOptionsForCandidate(
   candidate: PracticeCandidate,
   rng: () => number,
 ): NonNullable<PracticeQueueItem["recognition"]> {
-  const { courseKey, lessonId } = candidate.question;
-  const correctCat = resolveRecognitionCategory({
-    courseKey,
-    lessonId,
-    chapterTitle: candidate.chapterTitle,
-  });
-  const pool = (COURSE_RECOGNITION_CATEGORIES[courseKey] ?? []).filter(
-    (c) => c.key !== correctCat.key,
-  );
+  const { courseKey, lessonId, recognitionCategoryKey } = candidate.question;
+  const list = COURSE_RECOGNITION_CATEGORIES[courseKey] ?? [];
+  const questionOverride = recognitionCategoryKey
+    ? list.find((c) => c.key === recognitionCategoryKey)
+    : undefined;
+  const correctCat =
+    questionOverride ??
+    resolveRecognitionCategory({
+      courseKey,
+      lessonId,
+      chapterTitle: candidate.chapterTitle,
+    });
+  const pool = list.filter((c) => c.key !== correctCat.key);
   const distractors = shuffleWithRng(pool, rng).slice(0, 3);
   const combined = shuffleWithRng([correctCat, ...distractors], rng);
   return {
@@ -386,11 +425,17 @@ function sampleBalancedByCategory(
 ): PracticeCandidate[] {
   const buckets = new Map<string, PracticeCandidate[]>();
   for (const item of candidates) {
-    const cat = resolveRecognitionCategory({
-      courseKey: item.question.courseKey,
-      lessonId: item.question.lessonId,
-      chapterTitle: item.chapterTitle,
-    });
+    const catList = COURSE_RECOGNITION_CATEGORIES[item.question.courseKey] ?? [];
+    const override = item.question.recognitionCategoryKey
+      ? catList.find((c) => c.key === item.question.recognitionCategoryKey)
+      : undefined;
+    const cat =
+      override ??
+      resolveRecognitionCategory({
+        courseKey: item.question.courseKey,
+        lessonId: item.question.lessonId,
+        chapterTitle: item.chapterTitle,
+      });
     const bucketKey = `${item.question.courseKey}::${cat.key}`;
     const list = buckets.get(bucketKey) ?? [];
     list.push(item);
