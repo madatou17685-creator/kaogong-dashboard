@@ -1,4 +1,15 @@
-import { p, ps, q, gridTable, type YituowuLessonPlan } from "./helpers.ts";
+import {
+  p,
+  q,
+  gridTable,
+  keyPointBlock,
+  warningBlock,
+  checklistBlock,
+  flowBlock,
+  mindMapBlock,
+  ctaNextLesson,
+  type YituowuLessonPlan,
+} from "./helpers.ts";
 
 export const CH7_LESSONS: YituowuLessonPlan[] = [
   {
@@ -42,6 +53,65 @@ export const CH7_LESSONS: YituowuLessonPlan[] = [
             "数独/拉丁方阵考场秒杀技法",
           ),
         },
+        keyPointBlock("ytw-c7-p1-key", "标准方阵考场 30 秒动作优先级", [
+          {
+            label: "先做行列排查再填格",
+            text: "拿到 ①②③④⑤ 定位问，先用每一目标格同行/同列已出现的词直接淘汰 2~3 个错误选项，剩 2 选 1 再局部推理。",
+          },
+          {
+            label: "盯住“剩 2 空格”的行或列",
+            text: "凡某行/列已有 3 词只余 2 空，横向/纵向只需撞见其中一个缺词，两格一次性全部锁死。",
+          },
+          {
+            label: "活用“同行剩 3”二次推演",
+            text: "某行/列余 3 空时，若其中 2 格均被同列（或同行）已有词 A 封死，则第 3 格直接唯一锁定为 A！",
+          },
+        ]),
+        flowBlock("ytw-c7-p1-flow", "考场数独不填满秒杀四步流", [
+          { title: "1. 标定目标①~⑤所在行列", desc: "先只关注要问的几个格子，拒绝盲填全表" },
+          { title: "2. 扫选项直接排冲突", desc: "把同行/同列已有词直接划出对应选项" },
+          { title: "3. 找最满的残缺行/列", desc: "优先处理只差 1 格或差 2 格的十字路口" },
+          { title: "4. 锁定区分点即交卷", desc: "两强选项只要有一格分出胜负立刻作答" },
+        ]),
+        warningBlock("ytw-c7-p1-warn", "标准方阵最常见失分红线", [
+          "把每行每列当成“对角线也不能重复”：标准拉丁方阵（4×4/5×5）只要求每行、每列不重复，没有明说对角线不重复的题，对角线完全允许相同！",
+          "面对“某人×某城市＝某月份”文字描述题时没画出“人物×城市”二维拉丁表，只靠文字硬想，极易漏掉横竖双重排除。",
+        ]),
+        mindMapBlock("ytw-c7-p1-mindmap", {
+          title: "标准拉丁方阵秒杀技树状脑图",
+          rootTitle: "不填满原则：围绕目标格突破",
+          rootSubtitle: "选项排除 → 缺一 → 剩二 → 剩三",
+          withToggle: true,
+          branches: [
+            {
+              title: "第一轮：直接排除",
+              badge: "10 秒排 2 项",
+              tone: "orange",
+              children: [
+                { title: "单格交叉排除", subtitle: "目标格①所在行或列已出现的词，选项中若在①位置出现直接叉掉" },
+              ],
+            },
+            {
+              title: "第二轮：十字路口突破",
+              badge: "高效率点杀",
+              tone: "blue",
+              children: [
+                { title: "缺一锁定", subtitle: "行+列合并已有 N−1 种词 ⇒ 该交叉格唯一确定" },
+                { title: "剩二/剩三排位", subtitle: "余 2 空看垂直排除；余 3 空找两格同禁点", compactHidden: true },
+              ],
+            },
+          ],
+        }),
+        checklistBlock("ytw-c7-p1-checklist", "7.1 标准数独盲测动手清单", [
+          "先检查题干是否给出“人物×属性×时间”文字矩阵，若是，先用 4×4/5×5 方格表把条件填进去。",
+          "切到盲测练可点击空格打草稿（红色标示冲突格），练就只推必要格的好习惯。",
+        ]),
+        ctaNextLesson(
+          "ytw-c7-p1-cta",
+          "下一节：6×6、对角线与异形粗线宫",
+          "标准拉丁方阵练熟后，进入「7.2 进阶变体方阵」，利用斜线与异形粗线拐角实现更快收敛。",
+          [{ label: "进入 7.2 进阶变体方阵 →", targetPageId: "yituowu-c7-p2" }],
+        ),
         q({
           id: "ytw-c7-p1-q01",
           title: "例 1·2024 国考长三角调研 4×4 方阵",
@@ -325,6 +395,68 @@ export const CH7_LESSONS: YituowuLessonPlan[] = [
             "三大数独变体突破策略表",
           ),
         },
+        keyPointBlock("ytw-c7-p2-key", "变体数独新增约束转化技巧", [
+          {
+            label: "对角线数独盯中心",
+            text: "5×5 对角线数独中，中心格 (3,3) 同时处于第 3 行、第 3 列、主对角线和副对角线交汇处，四线并查往往最快锁死！",
+          },
+          {
+            label: "异形粗线宫找拐角",
+            text: "看到粗线围住的“L 形 / 拐角宫”中若有 3~4 格在同一列，则同列其他行出现的新词，立刻逼迫这 1 词只能跳进旁边的拐角格里。",
+          },
+          {
+            label: "多解题目抓共有必然",
+            text: "极少数方阵（如 6×6 或 5×5 五岳异形宫）其余格允许多组互补排列，但题干所问特定目标格 ①~⑤（或某两格的对应排除项）必然保持唯一或选项唯一自洽。",
+          },
+        ]),
+        warningBlock("ytw-c7-p2-warn", "变体数独常见踩坑红线", [
+          "画对角线数独时忘掉“副对角线（右上到左下）”：主对角线 (1,1)…(5,5) 与副对角线 (1,5)…(5,1) 两条线都要单独检验不重复！",
+          "看异形粗线宫时把常规方形宫的经验套上去，漏掉跨行跨列的曲折粗线边界。",
+        ]),
+        mindMapBlock("ytw-c7-p2-mindmap", {
+          title: "三类变体数独极速锁格脑图",
+          rootTitle: "约束越强，切入越快",
+          rootSubtitle: "利用新增对角线与异形宫形成额外排斥",
+          withToggle: true,
+          branches: [
+            {
+              title: "对角线数独（4/5 阶）",
+              badge: "主副斜线",
+              tone: "orange",
+              children: [
+                { title: "交叉核中心点 (3,3)", subtitle: "受行、列、主对角、副对角 4 条线联查" },
+                { title: "两条斜线先填满", subtitle: "斜线上出现 3 词后，只看垂直交叉立刻锁余 2 格" },
+              ],
+            },
+            {
+              title: "异形粗线宫（4/5 阶）",
+              badge: "拐角独苗",
+              tone: "blue",
+              children: [
+                { title: "寻「一字+单拐」宫形", subtitle: "同列/行已有词排走长臂，直接把该词挤入拐角格" },
+                { title: "跨宫传递", subtitle: "某粗线宫仅差 2 词时，借交叉行/列一格带两格", compactHidden: true },
+              ],
+            },
+          ],
+          footerFlow: {
+            title: "变体做题顺序",
+            steps: [
+              { title: "查目标格", tone: "orange" },
+              { title: "看斜线/拐角", tone: "blue" },
+              { title: "余格验证", tone: "green" },
+            ],
+          },
+        }),
+        checklistBlock("ytw-c7-p2-checklist", "7.2 变体数独盲测动手清单", [
+          "对角线数独已看清高亮底纹标出的主、副两条斜线，不漏查对角冲突。",
+          "异形粗线宫已沿着粗实线界逐宫核查，没有把邻格跨线混淆。",
+        ]),
+        ctaNextLesson(
+          "ytw-c7-p2-cta",
+          "第 7 章收官：进入第 8 章全真 17 套实战",
+          "全部理论、国考真题与数独变体已贯通！下面进入第 8 章「17 套配套精选练习实战（75 问）」限时拉练。",
+          [{ label: "进入 8.1 队列实战（练习 1–4） →", targetPageId: "yituowu-c8-p1" }],
+        ),
         q({
           id: "ytw-c7-p2-q01",
           title: "例 1·2019 考研管综 6×6 六艺方阵",

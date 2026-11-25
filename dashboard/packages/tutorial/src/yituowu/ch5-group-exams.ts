@@ -1,4 +1,16 @@
-import { p, ps, q, gridTable, materialSet, type YituowuLessonPlan } from "./helpers.ts";
+import {
+  p,
+  q,
+  gridTable,
+  materialSet,
+  keyPointBlock,
+  warningBlock,
+  checklistBlock,
+  flowBlock,
+  mindMapBlock,
+  ctaNextLesson,
+  type YituowuLessonPlan,
+} from "./helpers.ts";
 
 export const CH5_LESSONS: YituowuLessonPlan[] = [
   {
@@ -43,6 +55,62 @@ export const CH5_LESSONS: YituowuLessonPlan[] = [
             "2024 国考行政执法一拖五条件翻译表",
           ),
         },
+        keyPointBlock("ytw-c5-p1-key", "2024 国考核心突破信号", [
+          {
+            label: "联动锚点（2）",
+            text: "“甲的结对城市不是乙就是丙”等价于：任何含丁、戊、己的年份组均不能含甲；2021 年已禁止甲、乙，因此 2021 只能是{丙,丁,戊,己}。",
+          },
+          {
+            label: "双向边界封锁",
+            text: "2021 禁用甲乙、2023 禁用丁戊，2022 没有任何直接禁入城市，往往成为收容受挤城市的中转站。",
+          },
+        ]),
+        flowBlock("ytw-c5-p1-flow", "2024 国考四步破局流", [
+          { title: "1. 标定三组 2 席栏", desc: "固定每期恰好 2 席，任何年满 2 人立即封仓" },
+          { title: "2. 标清首尾黑名单", desc: "2021≠甲乙（剩丙丁戊己）；2023≠丁戊（剩甲乙丙己）" },
+          { title: "3. 锁定甲的唯一搭档", desc: "甲∈{2022, 2023}，搭档只能是乙或丙" },
+          { title: "4. 触发“占 1 席挤走甲”", desc: "只要丁/戊/己占了 2023 年 1 席，甲被迫只能待在 2022" },
+        ]),
+        warningBlock("ytw-c5-p1-warn", "2024 国考三大高频踩坑红线", [
+          "忽略「乙≠丁」在三组 2 席下的威力：如果丁占了 2022、乙不能在 2021 也不能同丁在 2022，乙瞬间被迫去 2023。",
+          "看漏“甲只能配乙或丙”的双向封口作用：一经发现某年已被丁、戊、己其中之一占走 1 席，就该立刻划掉该年的甲。",
+        ]),
+        mindMapBlock("ytw-c5-p1-mindmap", {
+          title: "2024 国考城市结对决策脑图",
+          rootTitle: "2021 / 2022 / 2023（各 2 席）",
+          rootSubtitle: "甲只配乙或丙 + 首尾黑名单双向压缩",
+          withToggle: true,
+          branches: [
+            {
+              title: "甲的两种配对骨架",
+              badge: "非乙即丙",
+              tone: "orange",
+              children: [
+                { title: "甲配乙", subtitle: "都在 2022 或 2023；2021 全员选自{丙,丁,戊,己}" },
+                { title: "甲配丙", subtitle: "都在 2022 或 2023；乙≠2021 且乙≠丁" },
+              ],
+            },
+            {
+              title: "首尾年份允许候选池",
+              badge: "4 选 2",
+              tone: "blue",
+              children: [
+                { title: "2021 候选：{丙, 丁, 戊, 己}", subtitle: "绝无甲、绝无乙" },
+                { title: "2023 候选：{甲, 乙, 丙, 己}", subtitle: "绝无丁、绝无戊", compactHidden: true },
+              ],
+            },
+          ],
+        }),
+        checklistBlock("ytw-c5-p1-checklist", "2024 国考盲测前核对清单", [
+          "已标出 2021≠甲乙、2023≠丁戊，每组严格只填 2 个城市。",
+          "已牢记条件（2）推论：丁/戊/己进入某年 ⇒ 甲绝不能进该年。",
+        ]),
+        ctaNextLesson(
+          "ytw-c5-p1-cta",
+          "下一节：2021 国考部门分管",
+          "进入「5.2 2021 国考一拖五」，体验先枚举 7 分 3 组空间规模再秒杀的套路 3 实战。",
+          [{ label: "进入 5.2 2021 国考真题 →", targetPageId: "yituowu-c5-p2" }],
+        ),
         ...materialSet(
           {
             id: "ytw-c5-p1-s1",
@@ -172,6 +240,64 @@ export const CH5_LESSONS: YituowuLessonPlan[] = [
             "2021 国考分管数量结构可行性表",
           ),
         },
+        keyPointBlock("ytw-c5-p2-key", "2021 国考核心两步推演", [
+          {
+            label: "条件捆绑缩元素",
+            text: "(教育,财务) 同组、(宣传,后勤) 同组，相当于 7 个部门被合并为 5 个单位：A=[教财]、B=[宣后]、人事、科研、工会。",
+          },
+          {
+            label: "数量底线排除（1,1,5）",
+            text: "由（4）（5）知王≥1、卫≥1，且（4）限制王管教或工、（5）限制卫管工或后；加上丁＞卫≥1，丁最大只能分管 4 部门（即王/卫/丁人数只剩 1-2-4 / 1-3-3 / 2-2-3 变体）。",
+          },
+        ]),
+        warningBlock("ytw-c5-p2-warn", "2021 国考最容易漏算的两条红线", [
+          "忽略「王=1、卫=1」同时触发工会撞车：若王和卫都只管 1 个，王要从{教,工}选、卫要从{工,后}选；而教带着财(占 2 席)、后带着宣(占 2 席)，会逼迫两人都抢独苗「工会」，直接矛盾！",
+          "把条件（4）（5）当成“王只能管教育或工会中的一个”而不能管别的部门——原话是“两者之中至少/恰有一个由王管”，王完全可以再兼管人事或科研！",
+        ]),
+        mindMapBlock("ytw-c5-p2-mindmap", {
+          title: "2021 国考 7 部门分组空间脑图",
+          rootTitle: "5 单位分 3 组（卫＜丁）",
+          rootSubtitle: "2 个双部门绑定块 + 3 个单部门，丁至多管 4 个",
+          withToggle: true,
+          branches: [
+            {
+              title: "双绑定压缩",
+              badge: "7 部门 → 5 单位",
+              tone: "orange",
+              children: [
+                { title: "[教育 财务] 同进同出", subtitle: "谁分管教育就自动拿满至少 2 席" },
+                { title: "[宣传 后勤] 同进同出", subtitle: "谁分管后勤就自动拿满至少 2 席" },
+              ],
+            },
+            {
+              title: "选言触底排除",
+              badge: "王≠1且卫≠1同立",
+              tone: "blue",
+              children: [
+                { title: "王管 1 席 ⇒ 必是工会", subtitle: "若管教育会绑定财务变 2 席，与“1 席”矛盾" },
+                { title: "卫管 1 席 ⇒ 必是工会", subtitle: "同理若管后勤必变 2 席 ⇒ 王、卫不能同为 1 席", compactHidden: true },
+              ],
+            },
+          ],
+          footerFlow: {
+            title: "考场推演三步走",
+            steps: [
+              { title: "合并两大块", tone: "orange" },
+              { title: "排掉 1-1-5", tone: "blue" },
+              { title: "盯工会归属", tone: "green" },
+            ],
+          },
+        }),
+        checklistBlock("ytw-c5-p2-checklist", "2021 国考盲测前核对清单", [
+          "已在题旁写出两个必同组搭档：[教育 财务]、[宣传 后勤]。",
+          "清楚知道卫只分管 1 个部门时必是工会，且王此时不可能也只管 1 个。",
+        ]),
+        ctaNextLesson(
+          "ytw-c5-p2-cta",
+          "下一节：2017 国考任务分工",
+          "进入「5.3 2017 国考地市级真题」，演练仅 5 项任务如何在极小空间内玩出逻辑连锁。",
+          [{ label: "进入 5.3 2017 国考真题 →", targetPageId: "yituowu-c5-p3" }],
+        ),
         ...materialSet(
           {
             id: "ytw-c5-p2-s1",
@@ -300,6 +426,55 @@ export const CH5_LESSONS: YituowuLessonPlan[] = [
             "2017 国考一拖五核心推演表",
           ),
         },
+        keyPointBlock("ytw-c5-p3-key", "2017 国考双保险推理法则", [
+          {
+            label: "最小规模禁教育",
+            text: "5 项工作分给 3 人，每人至少 1 项，必然至少有 1 个人仅做 1 项；凡是只做 1 项的那个人，由条件④绝不能做教育。",
+          },
+          {
+            label: "王莉候选仅剩 3 项",
+            text: "由②王莉不做人事、不做管理，王莉仅能从{网络, 财务, 教育}选；若王莉只做 1 项，连教育也被否决，只剩{网络, 财务}二选一！",
+          },
+        ]),
+        warningBlock("ytw-c5-p3-warn", "2017 国考两处高频疏忽红线", [
+          "忽略「王莉只做 1 项 ⇒ 不能做教育 ⇒ 只能网络或财务」这条隐含一步推理，白白多讨论一种情况。",
+          "漏看③「丁=人事 → 李=财务」的逆否方向：只要李明没分到财务，不仅丁勇不能做人事，反手把人事全塞给李明（因②王莉也不做人事）！",
+        ]),
+        mindMapBlock("ytw-c5-p3-mindmap", {
+          title: "2017 国考任务分工结构脑图",
+          rootTitle: "5 任务分 3 人（每人≥1）",
+          rootSubtitle: "分布仅 (1,1,3) 或 (1,2,2)；抓紧教育≥2 与王莉禁忌",
+          withToggle: true,
+          branches: [
+            {
+              title: "数量与下限锁扣",
+              badge: "名额分配",
+              tone: "orange",
+              children: [
+                { title: "仅做 1 项者 ≠ 教育", subtitle: "由④做教育必须搭另一项（合计≥2）" },
+                { title: "人事、管理 ⊂ {李明, 丁勇}", subtitle: "王莉只碰 {网络, 财务, 教育}" },
+              ],
+            },
+            {
+              title: "核心链：李明 ≠ 财务",
+              badge: "逆否收紧",
+              tone: "blue",
+              children: [
+                { title: "李明不做财务 ⇒ 丁勇≠人事", subtitle: "结合王莉≠人事 ⇒ 李明必做人事", compactHidden: true },
+              ],
+            },
+          ],
+        }),
+        checklistBlock("ytw-c5-p3-checklist", "2017 国考盲测前核对清单", [
+          "明确每名工作人员仅可取 1~3 项任务，名额只有（1,1,3）和（1,2,2）两类。",
+          "见到某问给出“李明不做财务”或“每人至多 2 项”时，第一时间按逆否反应出李明做人事。",
+        ]),
+        ctaNextLesson(
+          "ytw-c5-p3-cta",
+          "第 5 章收官：进入第 6 章混合型一拖五",
+          "纯队列与纯分组真题已全部打通，下一步进入「6.1 混合型模型拆解：先定队列再填组空间」。",
+          [{ label: "进入 6.1 混合型拆解 →", targetPageId: "yituowu-c6-p1" }],
+        ),
         ...materialSet(
           {
             id: "ytw-c5-p3-s1",
